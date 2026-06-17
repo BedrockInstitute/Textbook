@@ -6,7 +6,9 @@
 ![Status: early](https://img.shields.io/badge/status-early-orange)
 [![Agda](https://img.shields.io/badge/Agda-2.8.0-blue)](https://github.com/agda/agda)
 [![cubical](https://img.shields.io/badge/cubical-0.9-blue)](https://github.com/agda/cubical)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Code: AGPL-3.0-only](https://img.shields.io/badge/code-AGPL--3.0--only-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
+[![REUSE status](https://api.reuse.software/badge/github.com/choukh/Bedrock)](https://api.reuse.software/info/github.com/choukh/Bedrock)
 
 *V の形而上学に礎を据える。*
 
@@ -52,8 +54,9 @@
 | --- | --- |
 | [Agda](https://github.com/agda/agda) | 2.8.0 |
 | [cubical](https://github.com/agda/cubical) | 0.9 |
+| [Python](https://www.python.org) | 3.11+ |
 
-プッシュのたびに、[GitHub Actions](../../.github/workflows/typecheck.yml) によって上記のバージョンに対して型検査される。
+`make check` とサイトのビルドは Python 3.11+ を必要とする。開発用ツール (`reuse` リンター) は [requirements-dev.txt](../../requirements-dev.txt) に固定され、`make venv` でローカルの仮想環境に導入される (クローンごとに一度実行すればよい)。プッシュのたびに、[GitHub Actions](../../.github/workflows/typecheck.yml) によって上記のバージョンに対して型検査される。
 
 ## 貢献
 
@@ -61,8 +64,12 @@ AI エージェントは [AGENTS.md](../../AGENTS.md) を、人間の貢献者�
 
 ## ライセンス
 
-数学的開発と文章は、ソースコードも文章も区別なく、[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) のもとで公開される。その Agda 開発は、従来型のソフトウェアではなく一篇の数学的文章として扱われ、それに即して許諾される。
+Bedrock は複数ライセンスを採用しており、ファイルごとの条項は [`REUSE.toml`](../../REUSE.toml) に宣言され、`reuse lint` が検証する。要するに、
 
-ドキュメントサイトのレンダラーは [1lab](https://1lab.dev) を改変したフロントエンド資産を再利用しており、これらは AGPL-3.0 のもとにある。該当部分は AGPL-3.0 のままであり、ここでは単なる集合体として組み合わされている。詳しくは [NOTICE](../../NOTICE) を参照。
+- **数学的開発と文章** (`src/`、`docs/`、この `README`) およびブランドマーク (`site/static/favicon.svg`) は [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) で許諾される。その Agda 開発は、従来型のソフトウェアではなく一篇の数学的文章として扱われる。
+- **プロジェクト自身のコードと構成のすべて** (ツールチェイン、サイトのフロントエンド、ビルドおよび開発用ファイル) は [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html) である。これには [1lab](https://1lab.dev) を改変したフロントエンド資産と、`site/vendor/1lab/` 以下に取り込んだ 1lab のツリーが含まれ、ここでは単なる集合体として組み合わされている。
+- **自己ホストのウェブフォント** (`site/static/fonts/`) は第三者のものであり、[OFL-1.1](https://openfontlicense.org) のもとにある。
 
-© 2026 choukh (19528659+choukh@users.noreply.github.com)。非営利目的であれば本作品を共有・改変してよいが、適切なクレジットを表示し、同一の条件のもとで派生物を許諾することを条件とする。
+完全なライセンス本文は [`LICENSES/`](../../LICENSES/) にある。第三者のクレジットと AGPL 第 13 条の対応ソース表明は [NOTICE](../../NOTICE) を参照。
+
+© 2026 choukh (19528659+choukh@users.noreply.github.com)。
