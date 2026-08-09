@@ -63,8 +63,7 @@ open import Cubical.Foundations.Equiv using ( _≃_; invEq; equivFun )
 open import Cubical.Functions.Logic using ( ⇔toPath )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ⟪_⟫; ⟪_⟫↪ )
-open import V.Presentation {ℓ} using ( fiber )
+  using ( ∈-asFiber; ⟪_⟫; ⟪_⟫↪ )
 
 open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ
@@ -162,7 +161,7 @@ module Bound (a : S) where
     where
     vsub : ⟨ ModelV._⊆ˢ_ (fst x) A ⟩
     vsub v v∈ = x⊆a (v , isL-trans {x = fst x} {y = v} v∈ (x .snd)) v∈
-    fib = fiber P
+    fib = ∈-asFiber {a = fst x} {b = P}
             (subst ⟨_⟩ (sym (Pow.power-spec A (fst x))) vsub)
     pa : ⟪ P ⟫↪ (fib .fst) ≡ fst x
     pa = fib .snd
