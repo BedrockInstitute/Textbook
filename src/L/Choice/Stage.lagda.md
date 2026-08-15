@@ -141,70 +141,9 @@ opaque
 ```
 
 <!--en-->
-## A first appearance is a successor
+## The predecessor of a least stage
 <!--zh-->
-## 首次现身处是后继
-<!--/-->
-
-<!--en-->
-Take a member of the cell that has appeared by the least stage. Membership in a
-stage is membership in the definable subsets of some earlier stage, and the
-successor identity says those definable subsets are the next stage; so that
-member has already appeared one stage above the earlier one, and the cell is
-already met there. Minimality forbids that stage from being strictly below the
-least one, and a member's successor cannot overshoot: it belongs to the least
-stage or it *is* it. The first case is the one minimality just refuted, so the
-second holds, and the least stage is a successor.
-
-The refuted case is a named helper with its conclusion written down. That is the
-discipline the stages chapter set for every split coming out of trichotomy, and
-the split here is one: `suc∈or≡`{.Agda} is a comparison in disguise.
-<!--zh-->
-取该格中一个到最小阶段为止已现身的成员。属于一个阶段，就是属于某个更早阶段的可定义子集，而后继恒等式说那些可定义子集就是下一个阶段；故那个成员在那个更早阶段之上一级就已现身，该格在那里就已被相交。极小性禁止那个阶段严格低于最小阶段，而成员的后继又不会越过头：它或属于最小阶段，或**就是**最小阶段。前一种情形正是极小性刚刚反驳的，故后一种成立，于是最小阶段是后继。
-
-被反驳的那一支写成写明结论的具名辅助件。这是阶段那一章为每个出自三歧的分情形定下的纪律，而此处的分情形正是其一：`suc∈or≡`{.Agda} 是乔装的比较。
-<!--/-->
-
-```agda
-IsPredOf : S → S → Type (ℓ-suc ℓ)
-IsPredOf σ δ = IsOrd δ × (sucV δ ≡ σ)
-
-private
-  below-case : (u σ δ : S) → isLeastOrd (meets u) σ → IsOrd δ
-             → ⟨ meets u (sucV δ) ⟩ → ⟨ sucV δ ∈ˢ σ ⟩ → sucV δ ≡ σ
-  below-case u σ δ least ordδ m s∈σ =
-    Empty.rec (least (sucV δ) (suc-ord ordδ) m s∈σ)
-
-  same-case : (u σ δ : S) → sucV δ ≡ σ → sucV δ ≡ σ
-  same-case u σ δ e = e
-
-meet-suc : (u σ : S) → IsOrd σ → ⟨ meets u σ ⟩ → isLeastOrd (meets u) σ
-         → ∥ Σ[ δ ∈ S ] IsPredOf σ δ ∥₁
-meet-suc u σ ordσ m least = PT.rec squash₁ atMember m
-  where
-  atCarve : (z : S) → ⟨ z ∈ˢ u ⟩
-          → Σ[ δ ∈ S ] (⟨ δ ∈ˢ σ ⟩ × ⟨ z ∈ˢ 𝒟ₒ (Lset δ) ⟩)
-          → Σ[ δ ∈ S ] IsPredOf σ δ
-  atCarve z z∈u (δ , (δ∈σ , z∈𝒟ₒδ)) = δ , (ordδ , suc≡σ)
-    where
-    ordδ : IsOrd δ
-    ordδ = mem-ord {A = σ} ordσ δ δ∈σ
-    metAtSuc : ⟨ meets u (sucV δ) ⟩
-    metAtSuc = ∣ z , (z∈u
-      , subst (λ w → ⟨ z ∈ˢ w ⟩) (sym (Lset-suc δ)) z∈𝒟ₒδ) ∣₁
-    suc≡σ : sucV δ ≡ σ
-    suc≡σ = Sum.rec (below-case u σ δ least ordδ metAtSuc) (same-case u σ δ)
-      (suc∈or≡ δ σ ordδ ordσ δ∈σ)
-
-  atMember : Σ[ z ∈ S ] (⟨ z ∈ˢ u ⟩ × ⟨ z ∈ˢ Lset σ ⟩)
-           → ∥ Σ[ δ ∈ S ] IsPredOf σ δ ∥₁
-  atMember (z , (z∈u , z∈Lσ)) = PT.map (atCarve z z∈u) (Lset-out σ z z∈Lσ)
-```
-
-<!--en-->
-## The stage a first appearance is defined over
-<!--zh-->
-## 首次现身所依据的那个阶段
+## 最小阶段的前一阶段
 <!--/-->
 
 <!--en-->
@@ -212,20 +151,43 @@ A successor determines what it succeeds, at least among ordinals. Compare a
 candidate predecessor with another: each belongs to the successor of the other,
 so each is a member of the other or equal to it, and two ordinals cannot be
 members of each other, since transitivity would then make one a member of
-itself. So being the predecessor of a given ordinal is a proposition, and the
-predecessor of the least stage may be extracted from the merely-existing one the
-previous section produced.
+itself. So being the predecessor of a given ordinal is a proposition, which is
+what lets a merely-existing predecessor be read as a definite one.
 
-That extraction is what makes `defStage`{.Agda} a function: the *definition
-stage* of a cell, the stage over which the cell's first members are written. It
-is sealed with its two properties beside it, as `μ`{.Agda} was.
+That a least stage has a predecessor at all is the argument this chapter was
+written for, and it uses nothing about cells. Take anything that has appeared by
+the least stage at which some property of ordinals holds. Membership in a stage
+is membership in the definable subsets of some earlier stage, and the successor
+identity says those definable subsets are the next stage; so the thing has
+already appeared one stage above the earlier one, and the property already holds
+there. Minimality forbids that stage from being strictly below the least one,
+and a successor cannot overshoot: it belongs to the least stage or it *is* it.
+The first case is the one minimality just refuted, so the second holds, and the
+least stage is a successor. The refuted case is a named helper with its
+conclusion written down: that is the discipline the stages chapter set for every
+split coming out of trichotomy, and `suc∈or≡`{.Agda} is a comparison in
+disguise.
+
+Since the property is never read, it is a parameter, and the argument is written
+once for every instance of the least-ordinal operator. `Carved`{.Agda} is the
+datum it runs on: an ordinal below the least stage whose successor already has
+the property. `carveAt`{.Agda} produces that datum, by reading a member out of
+the least stage and renaming the carve to a successor; `predOf`{.Agda} consumes
+it and closes the truncation on the uniqueness above. They are halves of one
+operation rather than two operations, because `carveAt`{.Agda} builds exactly
+what `predOf`{.Agda} takes, and no site has ever wanted one of them alone.
 <!--zh-->
-后继决定它所后继的东西，至少在序数之内如此。把一个候选前一阶段与另一个相比：各自属于对方的后继，故各自或是对方的成员、或与对方相等；而两个序数不能互为成员，否则传递性会使其一属于自身。于是「是给定序数的前一阶段」是命题，而最小阶段的前一阶段可以从上一节造出的那个仅仅存在者中取出。
+后继决定它所后继的东西，至少在序数之内如此。把一个候选前一阶段与另一个相比：各自属于对方的后继，故各自或是对方的成员、或与对方相等；而两个序数不能互为成员，否则传递性会使其一属于自身。于是「是给定序数的前一阶段」是命题，正是这一点使一个仅仅存在的前一阶段可以被读作一个确定的前一阶段。
 
-正是这次取出使 `defStage`{.Agda} 成为函数：一格的**定义阶段**，即该格最先现身的诸成员所依据写出的那个阶段。它连同两条性质一并封印，与 `μ`{.Agda} 当初一样。
+最小阶段究竟凭什么有前一阶段，这正是本章为之而写的那个论证，而它没有用到关于格的任何东西。取任何一样到「某条序数性质成立的最小阶段」为止已现身的东西。属于一个阶段，就是属于某个更早阶段的可定义子集，而后继恒等式说那些可定义子集就是下一个阶段；故那样东西在那个更早阶段之上一级就已现身，而那条性质在那里就已成立。极小性禁止那个阶段严格低于最小阶段，而一个后继又不会越过头：它或属于最小阶段，或**就是**最小阶段。前一种情形正是极小性刚刚反驳的，故后一种成立，于是最小阶段是后继。被反驳的那一支写成写明结论的具名辅助件：这是阶段那一章为每个出自三歧的分情形定下的纪律，而 `suc∈or≡`{.Agda} 是乔装的比较。
+
+既然那条性质从未被读取，它就是一个参数，于是这个论证为最小序数算子的每个实例只写一遍。`Carved`{.Agda} 是它运行其上的那个数据：最小阶段以下的一个序数，其后继已具备那条性质。`carveAt`{.Agda} 产出那个数据，办法是从最小阶段中读出一个成员，再把那次雕出改名为一个后继；`predOf`{.Agda} 消费它，并按上面那条唯一性把截断闭合。它们是一次操作的两半、而不是两次操作，因为 `carveAt`{.Agda} 造出的恰是 `predOf`{.Agda} 所取用的，而从没有哪个用处只要其中一半。
 <!--/-->
 
 ```agda
+IsPredOf : S → S → Type (ℓ-suc ℓ)
+IsPredOf σ δ = IsOrd δ × (sucV δ ≡ σ)
+
 private
   cycle₂ : (a b : S) → IsOrd a → ⟨ a ∈ˢ b ⟩ → ⟨ b ∈ˢ a ⟩ → Empty.⊥
   cycle₂ a b orda a∈b b∈a = ∈-irrefl a (orda .fst a∈b b∈a)
@@ -252,10 +214,91 @@ isPropPredOf σ (δ , (ordδ , e)) (δ' , (ordδ' , e')) =
   Σ≡Prop (λ d → isProp× (isPropIsOrd d) (setIsSet (sucV d) σ))
     (ord-suc-inj δ δ' ordδ (e ∙ sym e'))
 
+module _ (P : S → Ω) where
+
+  Carved : S → Type (ℓ-suc ℓ)
+  Carved σ = Σ[ δ ∈ S ] (⟨ δ ∈ˢ σ ⟩ × ⟨ P (sucV δ) ⟩)
+
+  private
+    below-case : (σ δ : S) → isLeastOrd P σ → IsOrd δ → ⟨ P (sucV δ) ⟩
+               → ⟨ sucV δ ∈ˢ σ ⟩ → sucV δ ≡ σ
+    below-case σ δ least ordδ m s∈σ =
+      Empty.rec (least (sucV δ) (suc-ord ordδ) m s∈σ)
+
+    same-case : (σ δ : S) → sucV δ ≡ σ → sucV δ ≡ σ
+    same-case σ δ e = e
+
+    atCarve : (σ : S) → IsOrd σ → isLeastOrd P σ
+            → Carved σ → Σ[ δ ∈ S ] IsPredOf σ δ
+    atCarve σ ordσ least (δ , (δ∈σ , m)) = δ , (ordδ , suc≡σ)
+      where
+      ordδ : IsOrd δ
+      ordδ = mem-ord {A = σ} ordσ δ δ∈σ
+      suc≡σ : sucV δ ≡ σ
+      suc≡σ = Sum.rec (below-case σ δ least ordδ m) (same-case σ δ)
+        (suc∈or≡ δ σ ordδ ordσ δ∈σ)
+
+  predOf : (σ : S) → IsOrd σ → isLeastOrd P σ → ∥ Carved σ ∥₁
+         → Σ[ δ ∈ S ] IsPredOf σ δ
+  predOf σ ordσ least = PT.rec (isPropPredOf σ) (atCarve σ ordσ least)
+
+  carveAt : (σ z : S) → ⟨ z ∈ˢ Lset σ ⟩
+          → ((δ : S) → ⟨ z ∈ˢ Lset (sucV δ) ⟩ → ⟨ P (sucV δ) ⟩)
+          → ∥ Carved σ ∥₁
+  carveAt σ z z∈Lσ k = PT.map
+    (λ { (δ , (δ∈σ , z∈𝒟)) → δ , (δ∈σ
+      , k δ (subst (λ w → ⟨ z ∈ˢ w ⟩) (sym (Lset-suc δ)) z∈𝒟)) })
+    (Lset-out σ z z∈Lσ)
+```
+
+<!--en-->
+## A first appearance is a successor
+<!--zh-->
+## 首次现身处是后继
+<!--/-->
+
+<!--en-->
+The cell's case is one application, and its only work is a truncation. A cell is
+met at a stage by *some* member, so the member has to be brought out of a
+truncation before `carveAt`{.Agda} can read it, and put back into one afterwards;
+`carveMeets`{.Agda} is that step, and it is the whole difference between this
+instance and a bare membership. `meet-suc`{.Agda} then states the conclusion in
+the shape this chapter has always exported it in.
+<!--zh-->
+格的这一情形是一次施用，而它唯一要干的活是一次截断。一格在一个阶段处是被**某个**成员相交的，故那个成员必须先从一个截断中取出，`carveAt`{.Agda} 才读得到它，此后再放回一个截断里；`carveMeets`{.Agda} 就是那一步，而它就是这个实例与「光秃秃的隶属」之间的全部差别。随后 `meet-suc`{.Agda} 把结论陈述成本章一贯导出的那个形状。
+<!--/-->
+
+```agda
+carveMeets : (u σ : S) → ⟨ meets u σ ⟩ → ∥ Carved (meets u) σ ∥₁
+carveMeets u σ = PT.rec squash₁
+  (λ { (z , (z∈u , z∈Lσ)) → carveAt (meets u) σ z z∈Lσ
+    (λ δ hz → ∣ z , (z∈u , hz) ∣₁) })
+
+meet-suc : (u σ : S) → IsOrd σ → ⟨ meets u σ ⟩ → isLeastOrd (meets u) σ
+         → ∥ Σ[ δ ∈ S ] IsPredOf σ δ ∥₁
+meet-suc u σ ordσ m least = ∣ predOf (meets u) σ ordσ least (carveMeets u σ m) ∣₁
+```
+
+<!--en-->
+## The stage a first appearance is defined over
+<!--zh-->
+## 首次现身所依据的那个阶段
+<!--/-->
+
+<!--en-->
+Applying the argument at `μ`{.Agda} itself hands the predecessor over outright,
+and that is what makes `defStage`{.Agda} a function: the *definition stage* of a
+cell, the stage over which the cell's first members are written. It is sealed
+with its two properties beside it, as `μ`{.Agda} was.
+<!--zh-->
+把那个论证径直施用在 `μ`{.Agda} 处，前一阶段就当场交出，而正是这一点使 `defStage`{.Agda} 成为函数：一格的**定义阶段**，即该格最先现身的诸成员所依据写出的那个阶段。它连同两条性质一并封印，与 `μ`{.Agda} 当初一样。
+<!--/-->
+
+```agda
 thePred : (u : S) (pu : ⟨ isL u ⟩) (h : Inhabited u)
         → Σ[ δ ∈ S ] IsPredOf (μ u pu h) δ
-thePred u pu h = PT.rec (isPropPredOf (μ u pu h)) (λ d → d)
-  (meet-suc u (μ u pu h) (μ-ord u pu h) (μ-meets u pu h) (μ-earliest u pu h))
+thePred u pu h = predOf (meets u) (μ u pu h) (μ-ord u pu h) (μ-earliest u pu h)
+  (carveMeets u (μ u pu h) (μ-meets u pu h))
 
 opaque
   defStage : (u : S) → ⟨ isL u ⟩ → Inhabited u → S
@@ -344,12 +387,16 @@ bound-below₂ a p x y y∈x x∈a =
 <!--en-->
 `μ`{.Agda} is the earliest stage at which a set of `L` has a member, and
 `meet-suc`{.Agda} says that stage is a successor, because a set enters the tower
-only by being carved out of the stage below. `defStage`{.Agda} is the stage it
-succeeds, a function because a successor determines what it succeeds among
-ordinals (`ord-suc-inj`{.Agda}), and `Lset-μ`{.Agda} identifies the stage of
-first appearance with the definable powerset over it. So every set that first
-appears there carries a name written over one fixed stage, which is what the
-choosing device will compare. `stageBound`{.Agda} supplies the ordinal the
+only by being carved out of the stage below. That argument reads nothing about
+cells, so it is written once over any property of ordinals: `carveAt`{.Agda}
+carves a witness below the least stage, and `predOf`{.Agda} turns the carve into
+the predecessor, closing the truncation on `isPropPredOf`{.Agda}. The next
+chapter is its second instance, at plain membership in the tower.
+`defStage`{.Agda} is the stage `μ`{.Agda} succeeds, a function because a
+successor determines what it succeeds among ordinals (`ord-suc-inj`{.Agda}), and
+`Lset-μ`{.Agda} identifies the stage of first appearance with the definable
+powerset over it. So every set that first appears there carries a name written
+over one fixed stage, which is what the choosing device will compare. `stageBound`{.Agda} supplies the ordinal the
 bookkeeping runs in: above a set's own stage, hence above its members and
 theirs, and above the tower's limit level, where the names themselves live.
 
@@ -357,7 +404,7 @@ Nothing here states a relation on `L`, and nothing here is a recursion. The
 comparison and the recursion both arrive in the next chapters, and both are
 confined to the material this one has located.
 <!--zh-->
-`μ`{.Agda} 是 `L` 的一个集合拥有成员的最早阶段，而 `meet-suc`{.Agda} 说那个阶段是后继，因为集合进入塔的唯一途径是从它下面那个阶段中被雕出。`defStage`{.Agda} 是它所后继的那个阶段，之所以是函数，是因为在序数之内后继决定它所后继的东西 (`ord-suc-inj`{.Agda})；而 `Lset-μ`{.Agda} 把首次现身的那个阶段与其上的可定义幂集认同。于是每个首次现身于该处的集合，都带着一个写在单一固定阶段之上的名字，而那正是选取装置将要比较的东西。`stageBound`{.Agda} 供应记账所在的序数：在一个集合自身的阶段之上，从而在它的成员及其成员之上，也在塔的极限层之上，而诸名字自身正住在那里。
+`μ`{.Agda} 是 `L` 的一个集合拥有成员的最早阶段，而 `meet-suc`{.Agda} 说那个阶段是后继，因为集合进入塔的唯一途径是从它下面那个阶段中被雕出。那个论证不读取关于格的任何东西，故它对任意一条序数性质只写一遍：`carveAt`{.Agda} 在最小阶段之下雕出一个见证，而 `predOf`{.Agda} 把那次雕出变成前一阶段，并按 `isPropPredOf`{.Agda} 把截断闭合。下一章就是它的第二个实例，取在塔中光秃秃的隶属上。`defStage`{.Agda} 是 `μ`{.Agda} 所后继的那个阶段，之所以是函数，是因为在序数之内后继决定它所后继的东西 (`ord-suc-inj`{.Agda})；而 `Lset-μ`{.Agda} 把首次现身的那个阶段与其上的可定义幂集认同。于是每个首次现身于该处的集合，都带着一个写在单一固定阶段之上的名字，而那正是选取装置将要比较的东西。`stageBound`{.Agda} 供应记账所在的序数：在一个集合自身的阶段之上，从而在它的成员及其成员之上，也在塔的极限层之上，而诸名字自身正住在那里。
 
 此处没有一条陈述涉及 `L` 上的关系，也没有一处是递归。比较与递归都在后面几章到场，而两者都被限制在本章所定位的材料之内。
 <!--/-->

@@ -47,13 +47,12 @@ open import FOL.ZFStructure using ( module hPropStructure )
 open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-induction-compute )
 open import V.Model {ℓ} using ( self∈sucV )
 open import L.Constructible {ℓ}
-  using ( IsOrd; isPropIsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} using ( mem-ord; suc-ord )
+  using ( IsOrd; isPropIsOrd; isL; Lset; Lset-mono; Lset→isL )
+open import L.Ordinal {ℓ} using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} lem using ( ord-tri )
-open import L.Ordinal.Stages {ℓ} lem using ( suc∈or≡ )
 open import L.Stage {ℓ} lem using ( stage; stage-ord; stage-mem; stage-earliest )
 open import L.Axioms.Basic {ℓ} using ( Lset-suc )
-open import L.Choice.Stage {ℓ} lem using ( IsPredOf; isPropPredOf )
+open import L.Choice.Stage {ℓ} lem using ( IsPredOf; predOf; carveAt )
 open import L.Choice.Finite {ℓ} lem using ( Tri-map )
 open import L.Choice.Name {ℓ} lem using ( module Naming )
 open import L.WellOrder.Base {ℓ-suc ℓ}
@@ -87,47 +86,39 @@ open hPropStructure 𝒮ᵥ
 <!--en-->
 The stage chapter gave every constructible set its earliest stage, and the
 choice-stage chapter showed, for a cell, that the earliest stage meeting it is a
-successor. The argument applies verbatim to a single set, and for the same
-reason: a set enters the tower only by being carved out of the stage below, so if
-it is there at all by its earliest stage, that stage has a predecessor and the
-set is one of the definable subsets over it.
+successor. Neither of those arguments was ever about cells or about single sets.
+Both take a property of ordinals, its least stage, and a witness carved below
+that stage, and both conclude that the least stage is a successor; so the
+argument is written once, there, and this chapter is its second instance.
 
-The one split in the argument is a comparison in disguise, and it is written as a
-named helper with its conclusion spelled out: either the candidate's successor
-lies strictly below the earliest stage, which minimality refutes, or it is that
-stage.
+The property here is plain membership in the tower, and it is the *simpler* of
+the two. A cell is met by *some* member, so the choice-stage chapter has a
+truncation to strip before it can hand the argument a witness; a set is its own
+witness, and there is nothing to strip. The application there is eleven lines and
+the one here is four. What this chapter used to claim, that the argument applies
+verbatim to a single set, was true of the split and of the carve and false of the
+interface: `meet-suc`{.Agda} asks for a cell that is met, and a single set cannot
+supply one, so the reuse it named was never available until the argument itself
+was written over the property.
+
+Two names cross the boundary and no more. `carveAt`{.Agda} reads the set out of
+its earliest stage and renames the carve to a successor, and `predOf`{.Agda}
+turns that into the predecessor, refuting the low branch by minimality. The split
+inside is still a comparison in disguise, written as a named helper with its
+conclusion spelled out, and it is now written in one place rather than two.
 <!--zh-->
-阶段那一章为每个可构造集给出了它的最早阶段，而选取阶段那一章为一格证明了与它相交的最早阶段是后继。同一论证逐字适用于单个集合，理由也相同：集合进入塔的唯一途径是从下面那个阶段中被雕出，故它若到最早阶段为止已在那里，那个阶段就有前一阶段，而该集合是其上的可定义子集之一。
+阶段那一章为每个可构造集给出了它的最早阶段，而选取阶段那一章为一格证明了与它相交的最早阶段是后继。那两个论证从来都不是关于格、也不是关于单个集合的。两者收下的都是一条序数的性质、它的最小阶段，以及在那个阶段之下雕出的一个见证，而两者的结论都是「最小阶段是后继」；故那个论证只在那边写一遍，而本章是它的第二个实例。
 
-论证中唯一的分情形是乔装的比较，它写成写明结论的具名辅助件：候选者的后继或严格落在最早阶段之下，这被极小性反驳；或就是那个阶段。
+此处的那条性质，就是塔中光秃秃的隶属，而它是两者中**较简单**的一个。一格是被**某个**成员相交的，故选取阶段那一章要先剥掉一层截断，才交得出论证所要的见证；而一个集合就是它自己的见证，无可剥。那边的施用十一行，此处的施用四行。本章从前所声称的「同一论证逐字适用于单个集合」，这话对分情形与雕出而言为真，对接口而言为假：`meet-suc`{.Agda} 要的是一个被相交的格，而单个集合供不出来，故它所点名的那次复用，在论证本身被写成架在性质之上以前，从来就不存在。
+
+跨过边界的只有两个名字，再无其他。`carveAt`{.Agda} 把该集合从它的最早阶段中读出，并把那次雕出改名为一个后继，而 `predOf`{.Agda} 把它变成前一阶段，途中按极小性反驳低的那一支。里面的分情形依然是乔装的比较，写成写明结论的具名辅助件，只是如今写在一处，而不是两处。
 <!--/-->
 
 ```agda
-private
-  decideSuc : (x : S) (p : ⟨ isL x ⟩) (δ : S) → IsOrd δ
-            → ⟨ x ∈ˢ Lset (sucV δ) ⟩
-            → ⟨ sucV δ ∈ˢ stage x p ⟩ ⊎ (sucV δ ≡ stage x p)
-            → sucV δ ≡ stage x p
-  decideSuc x p δ ordδ m (inl s∈) =
-    Empty.rec (stage-earliest x p (sucV δ) (suc-ord ordδ) m s∈)
-  decideSuc x p δ ordδ m (inr e) = e
-
-  atCarve : (x : S) (p : ⟨ isL x ⟩)
-          → Σ[ δ ∈ S ] (⟨ δ ∈ˢ stage x p ⟩ × ⟨ x ∈ˢ 𝒟ₒ (Lset δ) ⟩)
-          → Σ[ δ ∈ S ] IsPredOf (stage x p) δ
-  atCarve x p (δ , (δ∈ , x∈)) = δ , (ordδ , suc≡)
-    where
-    ordδ : IsOrd δ
-    ordδ = mem-ord {A = stage x p} (stage-ord x p) δ δ∈
-    atSuc : ⟨ x ∈ˢ Lset (sucV δ) ⟩
-    atSuc = subst (λ w → ⟨ x ∈ˢ w ⟩) (sym (Lset-suc δ)) x∈
-    suc≡ : sucV δ ≡ stage x p
-    suc≡ = decideSuc x p δ ordδ atSuc
-      (suc∈or≡ δ (stage x p) ordδ (stage-ord x p) δ∈)
-
 theCarve : (x : S) (p : ⟨ isL x ⟩) → Σ[ δ ∈ S ] IsPredOf (stage x p) δ
-theCarve x p = PT.rec (isPropPredOf (stage x p)) (atCarve x p)
-  (Lset-out (stage x p) x (stage-mem x p))
+theCarve x p = predOf (λ σ → x ∈ˢ Lset σ) (stage x p) (stage-ord x p)
+  (stage-earliest x p)
+  (carveAt (λ σ → x ∈ˢ Lset σ) (stage x p) x (stage-mem x p) (λ δ hz → hz))
 
 opaque
   birth : (x : S) → ⟨ isL x ⟩ → S
@@ -854,9 +845,13 @@ module _ (γ β : S) (oγ : IsOrd γ) (oβ : IsOrd β) (i : ⟨ γ ∈ˢ β ⟩)
 <!--en-->
 `birth`{.Agda} is the ordinal a constructible set is carved over, one below the
 earliest stage containing it, and it exists because a set enters the tower only
-by being carved out (`theCarve`{.Agda}). `birth-in`{.Agda} places it strictly
-below any stage the set belongs to, and `birth-proof`{.Agda} says it does not
-depend on the constructibility proof supplied.
+by being carved out. `theCarve`{.Agda} is that extraction, and it is the
+choice-stage chapter's `carveAt`{.Agda} and `predOf`{.Agda} applied at plain
+membership in the tower: the simpler of the operator's two instances, four lines
+here against eleven there, because nothing has to be brought out of a truncation
+first. `birth-in`{.Agda} places it strictly below any stage the set belongs to,
+and `birth-proof`{.Agda} says it does not depend on the constructibility proof
+supplied.
 
 `stepAt`{.Agda} is the step: a well-order of `Lset (sucV δ)`{.Agda} out of one of
 `Lset δ`{.Agda}, at every stage by the previous chapter's name order pulled back
@@ -891,7 +886,7 @@ at every stage at once. The argument ahead takes the one stage the choice-stage
 chapter singled out, hands `stageOrder`{.Agda} to the names written over it, and
 picks the least name.
 <!--zh-->
-`birth`{.Agda} 是一个可构造集据以被雕出的那个序数，比包含它的最早阶段低一级；它之所以存在，是因为集合进入塔的唯一途径就是被雕出 (`theCarve`{.Agda})。`birth-in`{.Agda} 把它安置在该集合所属的任何阶段之下且严格更低，而 `birth-proof`{.Agda} 说它不依赖于所供给的那份可构造性证明。
+`birth`{.Agda} 是一个可构造集据以被雕出的那个序数，比包含它的最早阶段低一级；它之所以存在，是因为集合进入塔的唯一途径就是被雕出。`theCarve`{.Agda} 就是那次取出，而它是选取阶段那一章的 `carveAt`{.Agda} 与 `predOf`{.Agda} 施用在塔中光秃秃的隶属上：那个算子两个实例中较简单的一个，此处四行，那边十一行，因为此处无须先把什么从截断中取出来。`birth-in`{.Agda} 把它安置在该集合所属的任何阶段之下且严格更低，而 `birth-proof`{.Agda} 说它不依赖于所供给的那份可构造性证明。
 
 `stepAt`{.Agda} 就是步进：由 `Lset δ`{.Agda} 上的一个良序造出 `Lset (sucV δ)`{.Agda} 上的一个，在**每一个**阶段处都是上一章的名字序沿**最小名字**拉回，而最小名字之所以是函数，是因为只要下面那个阶段已被良序化，诸名字就已被良序化。它当初写着「极限阶段以下另有一支」，而那一支被实测为多余并删去；正文说了为什么。`pullOrder`{.Agda} 沿一个单射搬运良序，是本章写下的唯一一次搬运；步进用它，`carry`{.Agda} 也用它，后者把一个阶段的诸成员呈现为命名那一章所取的索引类型。
 
