@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Golden tests for the glossary checker (scripts/check-glossary.py).
+"""Golden tests for the glossary checker (scripts/gate/check-glossary.py).
 
 Run: python3 scripts/tests/test_glossary.py   (or: make test)
 """
@@ -20,7 +20,7 @@ def _load(modname, filename):
     return mod
 
 
-cg = _load("check_glossary", "check-glossary.py")  # noqa: E402
+cg = _load("check_glossary", "gate/check-glossary.py")  # noqa: E402
 
 # Golden glossary rows (term, zh, ja, avoid-list, presence), exercising tagged and untagged avoids.
 ROWS = [

@@ -48,7 +48,7 @@ jobs:
 
       - name: Link check
         shell: bash
-        run: python3 scripts/link-check.py _build/site
+        run: python3 scripts/site/link-check.py _build/site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

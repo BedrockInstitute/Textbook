@@ -8,4 +8,4 @@
 PY=python3
 [ -x .venv/bin/python ] && PY=.venv/bin/python
 
-exec $PY scripts/check-agents-guard.py --msg-file "$1"
+exec $PY scripts/gate/check-agents-guard.py --msg-file "$1"
