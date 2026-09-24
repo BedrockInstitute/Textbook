@@ -25,7 +25,6 @@ open PT using ( ∣_∣₁ )
 import CardinalBridge
 import K7.CardinalOrder
 import K9.NameGround
-import K9.IndexedNames
 import K9.PairNames
 import K9.RealNames
 import K9.GraphNames
@@ -34,13 +33,11 @@ open TruthAlgebra (hPropAlgebra ℓ)
 open hPropStructure 𝒮
 module Ground = K9.NameGround 𝒮 families accessible images pow κ w
   using ( module GS; module K; module P; module PS; module AtGeneric )
-module Indexed = K9.IndexedNames 𝒮 families accessible images pow κ w
-  using ( module AtGeneric )
 module Pair = K9.PairNames 𝒮 families accessible images pow κ w
   using ( pairNm; module AtGeneric )
 module Real = K9.RealNames 𝒮 families accessible images pow κ w using ( real )
 module Graph = K9.GraphNames 𝒮 families accessible images pow κ w
-  using ( checkNm; vertex; graph; graphCode )
+  using ( checkNm; vertex; graph; graphCode; module AtGeneric )
 private module K = Ground.K
 
 module Injection
@@ -54,7 +51,7 @@ module Injection
     ( _≈[G]_; _∈[G]_; ≈-refl; ≈-sym; ≈-trans; ∈-congˡ; ∈-congʳ )
   module Copy = A.Copy.WithPos positive using
     ( check-value; check-≈-inj; check-faithful; chk-≈ )
-  module Values = Indexed.AtGeneric G positive using ( indexed-value )
+  module Values = Graph.AtGeneric G positive using ( graph-value )
   module Pairs = Pair.AtGeneric G using ( pair-value; isKPair )
   module CB = CardinalBridge Ground.PS.𝒮ᴾ[ G ] using
     ( isSingleton; isPair; isKPair; isRelation; isInjection; isSubset; isPowerSet )
@@ -67,7 +64,7 @@ module Injection
 
   graph-value : (χ : S) → (χ E.∈[G] Graph.graphCode)
     ≡ ⋁ S (λ α → (α ∈ˢ κ) ⊓ (χ E.≈[G] fst (Graph.vertex α)))
-  graph-value = Values.indexed-value κ (λ α → fst (Graph.vertex α))
+  graph-value = Values.graph-value
 
   private
     kpair-cong : (q p x y : K.Name) → ⟨ fst q E.≈[G] fst p ⟩

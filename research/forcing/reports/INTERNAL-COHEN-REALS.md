@@ -78,7 +78,13 @@ aliases to the actual supplier and forwarded endpoint modules made the named
 check pass with exit 0 at that same limit. No mathematical hypothesis or result
 was changed. The heap diagnostic and successful retry log are retained.
 
-## Next mathematical obligations
+## Follow-up
+
+The 2026-09-24 continuation supplies the actual vertex graph, internal indexed
+family and generic graph value. See [INTERNAL-COHEN-GRAPH.md](INTERNAL-COHEN-GRAPH.md).
+The following paragraph records the next step as identified at this checkpoint.
+
+## Next mathematical obligations at this checkpoint
 
 The actual indexed graph uses ordered pairs of check α and realCode α. Its
 vertex family needs a proved defining formula and an image construction;

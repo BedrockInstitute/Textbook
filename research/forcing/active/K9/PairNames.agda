@@ -23,6 +23,7 @@ open PT using ( ∣_∣₁ )
 import CardinalBridge
 import K7.CardinalOrder
 import K9.NameGround
+import InternalNamePairs
 
 open TruthAlgebra (hPropAlgebra ℓ)
 open hPropStructure 𝒮
@@ -38,70 +39,10 @@ private
   ≈ˢ-refl : (x : S) → ⟨ x ≈ˢ x ⟩
   ≈ˢ-refl x = subst ⟨_⟩ (sym (Ground.≈ˢ-paths x x)) refl
 
-layer : S → S → Ω
-layer x e = ⋁ S (λ p → (p ∈ˢ C.carrier) ⊓ (e ≈ˢ K.entry x p))
-
-opaque
-  singleCode : S → S
-  singleCode = Check.spread
-
-  single-spec : (x e : S) → (e ∈ˢ singleCode x) ≡ layer x e
-  single-spec = Check.spread-spec
-
-single-name : (σ : K.Name) → ⟨ K.IsName (singleCode (fst σ)) ⟩
-single-name σ = Ground.entries-name (singleCode (fst σ)) λ e he →
-  PT.map (λ { (p , hp , eq) → fst σ , p , GS.≈→≡ eq , hp , snd σ })
-    (subst ⟨_⟩ (single-spec (fst σ) e) he)
-
-singleNm : K.Name → K.Name
-singleNm σ = singleCode (fst σ) , single-name σ
-
-opaque
-  pairLayers : S → S → S
-  pairLayers m n = GS.pairOf (Check.spread m) (Check.spread n)
-
-  pairCode : S → S → S
-  pairCode m n = Union.bigUnion (pairLayers m n)
-
-  pair-spec : (m n e : S) → (e ∈ˢ pairCode m n) ≡ (layer m e ⊔ layer n e)
-  pair-spec m n e = ⇔toPath forward backward
-    where
-    target : Ω
-    target = layer m e ⊔ layer n e
-
-    forward : ⟨ e ∈ˢ pairCode m n ⟩ → ⟨ target ⟩
-    forward he = PT.rec (snd target)
-      (λ { (u , hu , eu) → PT.rec (snd target)
-        (λ { (inl eq) → ∣ inl (subst ⟨_⟩ (Check.spread-spec m e)
-                (subst (λ j → ⟨ e ∈ˢ j ⟩) (GS.≈→≡ eq) eu)) ∣₁
-           ; (inr eq) → ∣ inr (subst ⟨_⟩ (Check.spread-spec n e)
-                (subst (λ j → ⟨ e ∈ˢ j ⟩) (GS.≈→≡ eq) eu)) ∣₁ })
-        (GS.pairOf-out (Check.spread m) (Check.spread n) u hu) })
-      (subst ⟨_⟩ (Union.bigUnion-spec (pairLayers m n) e) he)
-
-    backward : ⟨ target ⟩ → ⟨ e ∈ˢ pairCode m n ⟩
-    backward = PT.rec (snd (e ∈ˢ pairCode m n)) λ
-      { (inl hm) → subst ⟨_⟩ (sym (Union.bigUnion-spec (pairLayers m n) e))
-          ∣ Check.spread m , GS.pairOf-inˡ (Check.spread m) (Check.spread n) ,
-            subst ⟨_⟩ (sym (Check.spread-spec m e)) hm ∣₁
-      ; (inr hn) → subst ⟨_⟩ (sym (Union.bigUnion-spec (pairLayers m n) e))
-          ∣ Check.spread n , GS.pairOf-inʳ (Check.spread m) (Check.spread n) ,
-            subst ⟨_⟩ (sym (Check.spread-spec n e)) hn ∣₁ }
-
-pair-name : (σ τ : K.Name) → ⟨ K.IsName (pairCode (fst σ) (fst τ)) ⟩
-pair-name σ τ = Ground.entries-name (pairCode (fst σ) (fst τ)) λ e he →
-  PT.rec PT.squash₁
-    (λ { (inl hm) → PT.map
-            (λ { (p , hp , eq) → fst σ , p , GS.≈→≡ eq , hp , snd σ }) hm
-       ; (inr hn) → PT.map
-            (λ { (p , hp , eq) → fst τ , p , GS.≈→≡ eq , hp , snd τ }) hn })
-    (subst ⟨_⟩ (pair-spec (fst σ) (fst τ) e) he)
-
-pairNm : K.Name → K.Name → K.Name
-pairNm σ τ = pairCode (fst σ) (fst τ) , pair-name σ τ
-
-orderedNm : K.Name → K.Name → K.Name
-orderedNm σ τ = pairNm (singleNm σ) (pairNm σ τ)
+module Defined = InternalNamePairs 𝒮 families accessible pow κ w
+  using ( layer; singleCode; single-spec; single-name; singleNm
+        ; pairLayers; pairCode; pair-spec; pair-name; pairNm; orderedNm )
+open Defined public
 
 module AtGeneric (G : Ground.P.Sub) where
   module A = Ground.AtGeneric G

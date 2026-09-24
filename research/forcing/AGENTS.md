@@ -8,13 +8,17 @@ before making completion claims. K10 and the full K11 integration remain open.
   `containers.json`, or `provenance.json`; they preserve original external bytes.
 * Run `python3 archive.py prepare` to restore historical source dependencies.
   Never repair a proof by modifying `active/reference-production/` unnoticed.
-* Preserve current main's `src/` and its L ZFC/GCH Milestones.
+* Preserve current main's `src/` and its L ZFC/GCH exports in `Origin`.
 * Every accepted Agda file keeps `--safe`. No holes, postulates, unsafe
   termination pragmas, or added host choice principles.
-* Use `GHCRTS='-A64m -I0 -M8g' agda <file>` from `active/`, counting machine-wide
-  Agda processes before launch. At most two may run concurrently.
-* Drafting agents are read-only. Follow the root model guidance; the most recent
-  GLM request failed because its subscription expired. Do not retry in a loop.
+* Use the repository's `_build/outcrop-agda/bin/outcrop-agda` and local
+  `_build/agda-home` registry, with `GHCRTS='-A64m -I0 -M8g'`. The runner
+  `active/verify-k10-k11.sh` configures these paths and counts machine-wide
+  `agda` and `outcrop-agda` processes. At most two may run concurrently.
+* Put fresh logs under ignored `_build/forcing-validation/`; retain concise
+  results and source hashes in reports. Do not remove historical evidence.
+* Follow current root collaboration guidance; old drafting-service failures
+  do not impose a prerequisite on current research.
 * Distinguish conditional theorem endpoints, supplied capabilities, actual
   suppliers, historical checks, and fresh checks. A typechecked conditional
   theorem does not discharge its inputs.

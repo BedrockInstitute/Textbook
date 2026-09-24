@@ -1,11 +1,11 @@
 # Research inventory and acceptance audit
 
-Audit date: 2026-09-20. Historical completion reports describe isolated proof
+Audit date: 2026-09-24. Historical completion reports describe isolated proof
 gates, often with explicit capabilities. They do not establish the complete
 ordinary-model constructor. None of K0-K11 has been integrated into the current
 trilingual production tree by this preservation operation.
 
-The final continuation regression passes 80 positive endpoint modules and
+The latest continuation regression passes 88 positive endpoint modules and
 four expected-failure controls. This is verified component progress, not
 completion of K10 or the full K11 integration contract.
 
@@ -21,8 +21,8 @@ completion of K10 or the full K11 integration contract.
 | K7 | Possible-value bounds and cardinal-preservation components | Local interface repair checked historically; consumers must supply the required functions/readings |
 | K8 | Internal Cohen finite maps, density and ccc | Historical isolated gate closed, 62 modules reported |
 | K9 | Set-coded family of distinct Cohen reals | Historical isolated gate closed, 19 modules reported; MemberImage and extension PowerSet remain explicit |
-| K10 | Singleton and full-weight internal check recursion, definable generic and real names, compiler, atomic agreement, reverse translation, Boolean subset/powerset components, conditional theorem | OPEN: final assumptions listed below |
-| K11 | Least-index construction, enumerated generic filter, carrier-enumeration corollaries and conditional K10 specialization | Generic construction and conditional assembly exist; ordinary-model acceptance inherits the OPEN K10 inputs |
+| K10 | Singleton and full-weight internal check recursion, definable generic, real and indexed graph names, compiler, atomic agreement, reverse translation, Boolean subset/powerset components, conditional theorem | OPEN: final assumptions listed below |
+| K11 | Least-index construction, enumerated generic filter, carrier-enumeration corollaries, an actual generic graph value without MemberImage, and conditional K10 specialization | Generic construction and conditional assembly exist; ordinary-model acceptance inherits the OPEN K10 inputs |
 | K12-K15 | Roadmap only in this inventory | No completion claimed |
 
 The detailed historical reports and roadmap are readable in `notes/`; original
@@ -121,10 +121,28 @@ implementation, and its layer API uses singleton Cartesian products.
 removing the image call from that finite operation. The standalone real-name
 supplier has no MemberImage parameter.
 
+The actual indexed vertex family is now supplied by `InternalCohenGraph`.
+`DefinableGraphOperations.combine` composes unary defining graphs with a binary
+one. `InternalNamePairs.pair-graph` defines the ordinary finite name pair;
+combining it with the checked check graph and real graph defines the actual
+ordered vertex. `InternalIndexedNames.Definable` obtains its image by Collection
+and Separation and forms the product with the condition carrier. Name validity,
+entry membership and the support bound are proved. `K9.GraphNames`,
+`K9.GraphInjection`, and `K10.BooleanGraph` now consume this actual construction.
+The arbitrary-host-function `K9.IndexedNames` API remains separate; it is no
+longer the supplier of the actual Cohen graph.
+
+`InternalCohenValues.graph-value` gives the exact indexed membership equation
+at any positive set of conditions, without MemberImage. `K11.CountableGraph`
+instantiates it at the generic actually constructed from the carrier enumeration.
+It requires Families, equality-path realization, Accessibility, PowerSet, LEM
+and the enumeration, but neither MemberImage nor a supplied generic. This is a
+checked generic graph component, not an ordinary ZFC + non-CH model. The existing
+`K11.CountableExtension` endpoint still inherits its unresolved K10 inputs.
+See `reports/INTERNAL-COHEN-GRAPH.md`.
+
 The next image obligations concern recursive name translations and the actual
-indexed vertex family, combining check α with realCode α in an ordered name.
-IndexedNames still permits arbitrary host functions; its actual vertex graph
-must be supplied. See `reports/INTERNAL-COHEN-REALS.md`.
+Boolean value families.
 
 The Boolean side has a separate issue: `K4.ValueSets.ValueSets.attain` covers
 every host function, whereas `ValueGraph` and `graph→valueSet` close one

@@ -30,7 +30,6 @@ import K9.BooleanNameGround
 import K9.BooleanReals
 import K9.BooleanSeparation
 import K9.GraphNames
-import K9.IndexedNames
 import K9.RealNames
 import K10.BooleanPairs
 
@@ -42,9 +41,7 @@ module BG = K9.BooleanNameGround 𝒮 families accessible images pow κ w lem
         ; translated-check-distinct; module NG; module IC; module BK; module Atomic
         ; module Laws; module Translation; module BSupport; module Base )
 module Graph = K9.GraphNames 𝒮 families accessible images pow κ w
-  using ( graph; graphCode; vertex )
-module Indexed = K9.IndexedNames 𝒮 families accessible images pow κ w
-  using ( indexed-spec; indexed-entry )
+  using ( graph; graphCode; vertex; graph-spec; graph-entry )
 module Reals = K9.BooleanReals 𝒮 families accessible images pow κ w lem
   using ( realB; module DenseDistinct )
 module SourceReals = K9.RealNames 𝒮 families accessible images pow κ w using ( realCode )
@@ -113,7 +110,7 @@ graphB-entry α hα p = subst ⟨_⟩ (sym (BG.Translation.trᴮ-entries Graph.g
   source : ⟨ BG.BK.entry (fst (Graph.vertex α)) (fst p) ∈ˢ Graph.graphCode ⟩
   source = subst (λ e → ⟨ e ∈ˢ Graph.graphCode ⟩)
     (sym (BG.entry-agrees (fst (Graph.vertex α)) (fst p)))
-    (Indexed.indexed-entry κ (λ a → fst (Graph.vertex a)) α (fst p) hα (snd p))
+    (Graph.graph-entry α (fst p) hα (snd p))
 
 EntryIndex : S → Pt BG.B → Type ℓ
 EntryIndex x b = ∥ Σ[ α ∈ S ] (⟨ α ∈ˢ κ ⟩ × (Σ[ p ∈ Cond ]
@@ -137,7 +134,7 @@ graphB-entry-out x b he = PT.rec PT.squash₁
         fst (BG.BK.entry-inj (≈→≡ path)) ∙
           cong BG.Translation.trᴮ (fst (BG.NG.K.entry-inj (≈→≡ sourcepath))) ,
         Pt≡ (snd (BG.BK.entry-inj (≈→≡ path))) ∣₁ }) rest })
-    (subst ⟨_⟩ (Indexed.indexed-spec κ (λ a → fst (Graph.vertex a)) _)
+    (subst ⟨_⟩ (Graph.graph-spec _)
       (subst (λ e → ⟨ e ∈ˢ Graph.graphCode ⟩) (BG.entry-agrees z p) source))
 
 graphB-entry-spec : (x : S) (b : Pt BG.B)

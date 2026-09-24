@@ -206,3 +206,50 @@ No production source changed. The latest K11 specialization supplies its generic
 from the enumeration; it still forwards all K10 extension-axiom and
 cardinal-preservation inputs. Ordinary-model completion remains open as recorded
 in `INTERNAL-COHEN-REALS.md` and `STATUS.md`.
+
+## Back merge and internal indexed graph (2026-09-24)
+
+* `d44e4c4d` merges main `eeff0533`; `6ac19883` additionally merges main
+  `69114be2`, which arrived during validation. The latter changes only Outcrop
+  styling and its instance documentation, not compiler or mathematical sources.
+* Final Outcrop pin: `4b30033953c0522be92693837b51fea8aa1be025`. Agda 2.8.0,
+  cubical 0.9, repository-local compiler and library registry. Compiler identity
+  is included in `indexed-graph-checks.json`.
+* `sh research/forcing/active/verify-k10-k11.sh`: exit 0. All 88 positive
+  modules exited 0, including the actual K9/K10 graph consumers and both K11
+  countable endpoints. All four negative controls exited 42 with their required
+  `[UnequalTerms]` diagnostics. Fresh source and log hashes are in
+  `indexed-graph-checks.json`; full logs are ignored local files under
+  `_build/forcing-validation/k10-k11-logs/`.
+* The gate is incremental validation, not a cold benchmark. It keeps
+  `GHCRTS="-A64m -I0 -M8g"`, serial launches and the machine-wide two-process
+  guard. The new proofs passed named checks first. A draft layout parse error
+  was fixed before acceptance; there were no holes or added mathematical inputs.
+* On the final merged tree, `make lint LOCAL_PARALLEL=0` and `make test` each
+  exited 0. Logs: `_build/forcing-validation/final-lint.log` and
+  `final-tests.log`. No full production Origin typecheck was rerun: production
+  Agda source is identical to main, while the changed research closure was
+  checked by the complete research regression.
+* `python3 research/forcing/archive.py verify`: exit 0, 12,461 entries and
+  1,090 unique objects verified. Immutable preserved files were not edited.
+* `git diff main --quiet -- src`, the main-ancestor check, and
+  `git diff --check`: exit 0. The final active-source inventory has 437 files
+  unchanged from the original archived checkpoint and 29 added or changed files.
+
+See `INTERNAL-COHEN-GRAPH.md` for the construction and the remaining mathematical
+obligations. These checks do not discharge the conditional K10 endpoint inputs
+or establish completion of the full K11 ordinary-model contract.
+
+### Commit gate
+
+`GHCRTS='-A64m -I0 -M8g' make check LOCAL_PARALLEL=0` subsequently exited 0
+before the requested local commit. This includes the full production Origin
+closure, all lint gates and tests. Its pure-check cache was independently copied
+from main after verifying that all 120 source files matched exactly; no HTML or
+trace cache was used. The local library dependency was also checked. The research
+Agda registry is now an independent directory with its own dependency path.
+Log: ignored `_build/forcing-validation/precommit-check.log`.
+
+The research sources still match all hashes in `indexed-graph-checks.json`.
+No proof edits followed that regression. This commit is local only; no push was
+requested or performed.

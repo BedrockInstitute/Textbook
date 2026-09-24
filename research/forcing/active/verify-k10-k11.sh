@@ -2,13 +2,18 @@
 set -eu
 cd "$(dirname "$0")"
 python3 ../archive.py prepare
-mkdir -p k10-k11-logs
+project_root=$(cd ../../.. && pwd)
+AGDA=${AGDA:-"$project_root/_build/outcrop-agda/bin/outcrop-agda"}
+AGDA_DIR=${AGDA_DIR:-"$project_root/_build/agda-home"}
+export AGDA_DIR
+log_dir=${FORCING_LOG_DIR:-"$project_root/_build/forcing-validation/k10-k11-logs"}
+mkdir -p "$log_dir"
 
 check_slots() {
   announced=0
   while :; do
     processes=$(ps -axo comm) || exit 1
-    active=$(printf '%s\n' "$processes" | awk '$0 ~ /(^|\/)agda$/ {n++} END {print n+0}')
+    active=$(printf '%s\n' "$processes" | awk '$0 ~ /(^|\/)(outcrop-)?agda$/ {n++} END {print n+0}')
     if [ "$active" -lt 2 ]; then
       return
     fi
@@ -28,6 +33,14 @@ for source in \
   InternalWeightedCheck.agda \
   K9/NameGround.agda \
   InternalCohenReals.agda \
+  InternalIndexedNames.agda \
+  DefinableGraphOperations.agda \
+  InternalNamePairs.agda \
+  InternalCohenGraph.agda \
+  InternalCohenValues.agda \
+  K9/GraphInjection.agda \
+  K10/BooleanGraph.agda \
+  K11/CountableGraph.agda \
   K9/RealNames.agda \
   K9/PairNames.agda \
   K11/CohenGeneric.agda \
@@ -106,11 +119,11 @@ do
   check_slots
   name=$(printf '%s' "$source" | tr '/' '_')
   exitcode=0
-  GHCRTS='-A64m -I0 -M8g' agda "$source" > "k10-k11-logs/$name.log" 2>&1 || exitcode=$?
-  printf '\nEXIT=%s\n' "$exitcode" >> "k10-k11-logs/$name.log"
+  GHCRTS='-A64m -I0 -M8g' "$AGDA" "$source" > "$log_dir/$name.log" 2>&1 || exitcode=$?
+  printf '\nEXIT=%s\n' "$exitcode" >> "$log_dir/$name.log"
   printf '%-42s exit=%s\n' "$source" "$exitcode"
   if [ "$exitcode" -ne 0 ]; then
-    sed -n '1,100p' "k10-k11-logs/$name.log"
+    sed -n '1,100p' "$log_dir/$name.log"
     exit "$exitcode"
   fi
   count=$((count + 1))
@@ -121,10 +134,10 @@ check_negative() {
   fixture=$1
   pattern=$2
   exitcode=0
-  GHCRTS='-A64m -I0 -M8g' agda "Controls/Negative/$fixture.agda" > "k10-k11-logs/$fixture.log" 2>&1 || exitcode=$?
-  printf '\nEXIT=%s\n' "$exitcode" >> "k10-k11-logs/$fixture.log"
-  if [ "$exitcode" -ne 42 ] || ! grep -F -q "$pattern" "k10-k11-logs/$fixture.log" || ! grep -F -q '[UnequalTerms]' "k10-k11-logs/$fixture.log"; then
-    sed -n '1,100p' "k10-k11-logs/$fixture.log"
+  GHCRTS='-A64m -I0 -M8g' "$AGDA" "Controls/Negative/$fixture.agda" > "$log_dir/$fixture.log" 2>&1 || exitcode=$?
+  printf '\nEXIT=%s\n' "$exitcode" >> "$log_dir/$fixture.log"
+  if [ "$exitcode" -ne 42 ] || ! grep -F -q "$pattern" "$log_dir/$fixture.log" || ! grep -F -q '[UnequalTerms]' "$log_dir/$fixture.log"; then
+    sed -n '1,100p' "$log_dir/$fixture.log"
     printf 'Negative control %s did not fail as expected.\n' "$fixture"
     exit 1
   fi

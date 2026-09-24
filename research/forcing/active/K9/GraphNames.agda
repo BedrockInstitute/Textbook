@@ -15,38 +15,9 @@ module K9.GraphNames
   (κ w : ZFStructure.S 𝒮)
   where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-import K9.NameGround
-import K9.IndexedNames
-import K9.PairNames
-import K9.RealNames
+import InternalCohenGraph
+import InternalCohenValues
 
-open TruthAlgebra (hPropAlgebra ℓ)
-open hPropStructure 𝒮
-module Ground = K9.NameGround 𝒮 families accessible images pow κ w
-  using ( module K; module Check; chk-name )
-module Indexed = K9.IndexedNames 𝒮 families accessible images pow κ w
-  using ( indexed; supportBound; indexed-support )
-module Pair = K9.PairNames 𝒮 families accessible images pow κ w using ( orderedNm )
-module Real = K9.RealNames 𝒮 families accessible images pow κ w using ( real )
-private
-  module K = Ground.K
-  module Check = Ground.Check
-
-checkNm : S → K.Name
-checkNm a = Check.chk a , Ground.chk-name a
-
-vertex : S → K.Name
-vertex α = Pair.orderedNm (checkNm α) (Real.real α)
-
-graph : K.Name
-graph = Indexed.indexed κ vertex
-
-graphCode : S
-graphCode = fst graph
-
-graphSupport : S
-graphSupport = Indexed.supportBound κ (λ α → fst (vertex α))
-
-graph-support : (x : S) → K.Child x graphCode → ⟨ x ∈ˢ graphSupport ⟩
-graph-support x = Indexed.indexed-support κ (λ α → fst (vertex α)) x
+open InternalCohenGraph 𝒮 families accessible pow κ w public
+  using ( checkNm; vertex; graph; graphCode; graph-spec; graph-entry; graphSupport; graph-support )
+open InternalCohenValues 𝒮 families accessible pow κ w public using ( module AtGeneric )

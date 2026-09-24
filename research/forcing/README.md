@@ -5,7 +5,7 @@ repository at `.worktrees/forcing-cohen-k0`. Its original research checkpoint is
 `cbd1510efd048c77a7c3e7af972166f44f7b9338`. The continuation was transferred from
 the temporary `forcing` branch, which has been deleted. Its older production
 foundation is retained under `active/reference-production/src`; the current
-book and its two Milestones remain unchanged.
+book and its two theorem exports remain unchanged by research edits.
 
 ## Reproducible preservation
 
@@ -39,10 +39,18 @@ the ignored historical production foundation from verified archive objects.
 It has its own library file and archived source dependencies, so it does not depend on either
 external directory. Historical logs remain available through the object store.
 
+Initialize the pinned Outcrop submodule and local compiler with the repository's
+`make bootstrap` before the proof gate. It uses the repository compiler and
+local library registry; it does not modify the global Agda configuration.
+
+```sh
+sh research/forcing/active/verify-k10-k11.sh
 ```
-cd research/forcing/active
-sh verify-k10-k11.sh
-```
+
+Fresh logs default to ignored `_build/forcing-validation/k10-k11-logs/`.
+`AGDA`, `AGDA_DIR`, and `FORCING_LOG_DIR` may select an explicit compatible
+compiler, registry, or log destination. The mathematical dependency source
+remains the verified historical `active/reference-production/` tree.
 
 This gate checks the listed endpoint modules and four expected-failure controls.
 It is not a claim that the mathematical completion contract is satisfied: a safe,
