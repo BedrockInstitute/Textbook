@@ -1,342 +1,504 @@
-<!--en-->
-# The classical boundary
-
-Excluded middle says that every proposition is either true or false. Cubical type theory does not assume it, so chapters that use classical reasoning receive it explicitly. This chapter defines that assumption and derives the two smallness principles needed later: a small classifier for propositions and propositional resizing.
-<!--zh-->
-# 经典逻辑的边界
-
-排中律说每个命题要么真，要么假。Cubical 类型论并不预设它，因此使用经典推理的章节会显式接收这项假设。本章定义排中律，并由它推出后文所需的两条小性原理：命题的小分类器与命题降层。
-<!--ja-->
-# 古典論理との境界
-
-排中律は、すべての命題が真または偽であると述べます。Cubical 型理論は排中律を仮定しないため、古典的推論を使う章はこの仮定を明示的に受け取ります。本章では排中律を定義し、後で必要となる命題の小分類子と命題リサイズを導きます。
-<!--/-->
-
 ```agda
 {-# OPTIONS --cubical --safe --guardedness #-}
-
 module Base.Classical where
-
-open import Base.Prelude
-open import Base.Truth
-open import Base.Impredicativity
-  using ( isSmall; Resizing; HPropSmallness; Impredicativity )
-open import Cubical.Data.Sum using ( _⊎_; inl; inr )
-import Cubical.Data.Empty as Empty
-open import Cubical.Data.Bool using ( Bool; true; false )
-open import Cubical.Data.Unit using ( tt* )
-open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
-open import Cubical.Foundations.Isomorphism using ( iso; isoToEquiv )
-open import Cubical.Functions.Logic using ( ⇔toPath )
 ```
 
 <!--en-->
-## The statement
-
-`LEM ℓ`{.Agda} decides every proposition in `hProp ℓ`{.Agda}. Its level index records exactly where classical reasoning enters a later theorem.
+# The classical boundary
 <!--zh-->
-## 陈述
-
-`LEM ℓ`{.Agda} 判定 `hProp ℓ`{.Agda} 中的每个命题。层级指标准确记录经典推理在后续定理中从何处进入。
+# 经典逻辑的边界
 <!--ja-->
-## 排中律の主張
+# 古典論理との境界
+<!--/-->
 
-`LEM ℓ`{.Agda} は `hProp ℓ`{.Agda} の各命題を判定します。レベルの添字により、後の定理で古典的推論がどこから入るかが明示されます。
+```agda
+open import Base.Prelude
+open import Base.Impredicativity
+  using ( Resizing; ΩResizing; ΩResizing→Resizing )
+```
+
+<!--en-->
+
+This book develops classical set theory inside constructive Cubical type theory. Keeping the ambient foundation constructive makes the boundary of classical reasoning visible: definitions and proofs that do not need excluded middle remain constructive, while a theorem that does need it receives it as an explicit parameter. If classical logic were built into the ambient theory from the outset, the statements themselves would no longer reveal that distinction.
+<!--zh-->
+
+本书以构造主义的 Cubical 类型论为基础，在其中发展经典集合论。保留构造主义的基础，可以清楚划出经典推理的边界：不需要排中律的定义和证明仍然是构造主义的；真正需要排中律的定理，则把它作为显式参数。如果一开始就在基础理论中预设经典逻辑，定理的陈述本身就无法再显示这种区别。
+<!--ja-->
+
+本書は、構成的な Cubical 型理論を基礎として、その中で古典集合論を展開する。基礎を構成的なまま保つことで、古典的推論との境界が明確になる。排中律を必要としない定義と証明は構成的なまま残り、排中律を本当に必要とする定理だけが、それを明示的な引数として受け取る。初めから基礎理論に古典論理を組み込めば、定理の主張そのものからこの違いを読み取れなくなる。
+<!--/-->
+
+<!--en-->
+Besides marking the point at which the development becomes classical, excluded middle resolves the two smallness questions left open in the preceding chapter:
+
+- Propositional resizing: given `P : hProp ℓ₁`{.Agda}, can we find a proposition at a chosen level `ℓ₂`{.Agda} whose underlying type is equivalent to that of `P`{.Agda}?
+- Ω-resizing: can the whole type `hProp ℓ₁`{.Agda} be presented by a single type in `Type ℓ₂`{.Agda}?
+<!--zh-->
+排中律不仅标志着本书进入经典推理之处，还能解决上一章留下的两个命题大小问题：
+
+- 命题换级：给定 `P : hProp ℓ₁`{.Agda}，能否在指定层级 `ℓ₂`{.Agda} 找到一个命题，使其底层类型与 `P`{.Agda} 的底层类型等价？
+- 命题宇宙换级：能否用 `Type ℓ₂`{.Agda} 中的单一类型呈现整个 `hProp ℓ₁`{.Agda}？
+<!--ja-->
+排中律は、本書が古典的推論へ移る箇所を示すだけでなく、前章に残された命題の小ささに関する二つの問題も解決する。
+
+- 命題リサイズ：`P : hProp ℓ₁`{.Agda} が与えられたとき、指定したレベル `ℓ₂`{.Agda} に、基礎型が `P`{.Agda} の基礎型と同値な命題を見つけられるか。
+- 命題宇宙リサイズ：型 `hProp ℓ₁`{.Agda} 全体を `Type ℓ₂`{.Agda} の一つの型で提示できるか。
+<!--/-->
+
+<!--en-->
+## Excluded middle
+
+Excluded middle supplies a decision for every proposition. Since propositions inhabit different universes, this principle must be stated one level at a time.
+
+**Definition** (`LEM`{.Agda}) We write `LEM ℓ`{.Agda} for excluded middle at level `ℓ`{.Agda}, and define it as the dependent function below. For each `P : hProp ℓ`{.Agda}, it returns a decision `Dec ⟨ P ⟩`{.Agda}: `yes`{.Agda} carries a proof of `P`{.Agda}, while `no`{.Agda} carries a refutation. Because the function ranges over the whole proposition universe `hProp ℓ`{.Agda}, `LEM ℓ`{.Agda} inhabits `Type (ℓ-suc ℓ)`{.Agda}. Its level index therefore records exactly which propositions the classical assumption can decide.
+<!--zh-->
+## 排中律
+
+排中律为每个命题给出真假的判定。命题分居不同的宇宙，因此这条原理需要逐层陈述。
+
+**定义** (`LEM`{.Agda}) 我们把「`ℓ`{.Agda} 层的排中律」记作 `LEM ℓ`{.Agda}，并将其定义为以下依值函数：对每个 `P : hProp ℓ`{.Agda}，它返回判定 `Dec ⟨ P ⟩`{.Agda}；`yes`{.Agda} 携带 `P`{.Agda} 的证明，`no`{.Agda} 则携带它的反驳。由于这个函数量化整个命题宇宙 `hProp ℓ`{.Agda}，`LEM ℓ`{.Agda} 位于 `Type (ℓ-suc ℓ)`{.Agda}。它的层级指标因而准确标明了这项经典假设可以判定哪些命题。
+<!--ja-->
+## 排中律
+
+排中律は、各命題に真偽の判定を与える。命題は異なる宇宙に住むため、この原理はレベルごとに述べる必要がある。
+
+**定義** (`LEM`{.Agda}) ここでは「レベル `ℓ`{.Agda} での排中律」を `LEM ℓ`{.Agda} と表し、次の依存関数として定義する。各 `P : hProp ℓ`{.Agda} に対して判定 `Dec ⟨ P ⟩`{.Agda} を返し、`yes`{.Agda} は `P`{.Agda} の証明を、`no`{.Agda} はその反証を運ぶ。この関数は命題宇宙 `hProp ℓ`{.Agda} 全体を量化するので、`LEM ℓ`{.Agda} は `Type (ℓ-suc ℓ)`{.Agda} に住む。したがって、そのレベル添字は、この古典的仮定がどの命題を判定できるかを正確に記録する。
 <!--/-->
 
 ```agda
 LEM : ∀ ℓ → Type (ℓ-suc ℓ)
-LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → Empty.⊥)
+LEM ℓ = (P : hProp ℓ) → Dec ⟨ P ⟩
+```
+
+∎
+
+<!--en-->
+**Fact** (`isPropLEM`{.Agda}) At every level `ℓ`{.Agda}, excluded middle `LEM ℓ`{.Agda} is itself a proposition.
+<!--zh-->
+**事实** (`isPropLEM`{.Agda}) 对每个层级 `ℓ`{.Agda}，排中律 `LEM ℓ`{.Agda} 本身也是命题。
+<!--ja-->
+**事実** (`isPropLEM`{.Agda}) 各レベル `ℓ`{.Agda} で、排中律 `LEM ℓ`{.Agda} 自体も命題である。
+<!--/-->
+
+```agda
+isPropLEM : ∀ {ℓ} → isProp (LEM ℓ)
 ```
 
 <!--en-->
-`LEM ℓ`{.Agda} says: every proposition at level `ℓ` is either true or false. Why
-this particular form? In univalent foundations a type-level global choice or
-excluded middle is inconsistent with univalence; what can consistently be assumed is
-exactly this propositional form, quantified over `hProp`{.Agda}. The foundation
-itself forces the honest phrasing.
-
-A chapter that works classically takes `(lem : ∀ {ℓ} → LEM ℓ)`{.Agda} in its module
-telescope and passes it along when importing other classical chapters. The
-consequence is worth pausing on: **whether a theorem uses excluded middle is a
-compile-time fact.** The classical debt is part of a chapter's type, visible at
-every import site, instead of an invisible global axiom; and since nothing is
-postulated, the whole book carries Agda's `--safe` seal.
+**Proof** For each `P : hProp ℓ`{.Agda}, `isPropDec`{.Agda} makes `Dec ⟨ P ⟩`{.Agda} a proposition. The closure of propositions under dependent functions, `isPropΠ`{.Agda}, then proves the claim pointwise.
 <!--zh-->
-`LEM ℓ`{.Agda} 说的是：层级 `ℓ` 上的每个命题要么真要么假。为什么取这个形式？在 univalent 基础中，类型层的全局选择或排中律与 univalence 不相容；能够一致地假设的恰是这个对 `hProp`{.Agda} 量化的命题形式。是基础本身逼出了这个诚实的措辞。
-
-经典论证的章节在模块参数表中取 `(lem : ∀ {ℓ} → LEM ℓ)`{.Agda}，并在导入其他经典章节时把它传递下去。这带来一个值得停下体会的后果：**一条定理是否用了排中律，是编译期事实。**经典债务是章节类型的一部分，在每个导入处可见，而不是一条看不见的全局公理；又因为无一处 postulate，全书佩戴 Agda 的 `--safe` 印章。
+**证明** 对每个 `P : hProp ℓ`{.Agda}，`isPropDec`{.Agda} 说明 `Dec ⟨ P ⟩`{.Agda} 是命题。再由命题对依赖函数的封闭性 `isPropΠ`{.Agda} 逐点证明结论。
+<!--ja-->
+**証明** 各 `P : hProp ℓ`{.Agda} に対して、`isPropDec`{.Agda} は `Dec ⟨ P ⟩`{.Agda} が命題であることを示す。命題の依存関数に対する閉性 `isPropΠ`{.Agda} を用いれば、主張が各点で従う。
 <!--/-->
 
+```agda
+isPropLEM {ℓ} = isPropΠ λ P → isPropDec ⟨ P ⟩isProp
+```
+
+∎
+
 <!--en-->
-One transfer lemma before the dividends. Excluded middle passes **downward**
-through the levels: to decide a small proposition, lift its underlying type one
-universe up, decide there, and lower the verdict. So a single instance of
-`LEM`{.Agda} at a higher level silently covers every level below it, a fact the
-end of this chapter spends.
+**Lemma** (`lowerLEM`{.Agda}) Excluded middle at a successor level implies excluded middle at the level immediately below. Repeating the lemma descends through further successor levels.
 <!--zh-->
-红利之前先备一条传递引理。排中律沿层级**向下**通行：要判定一个小命题，把其底层类型抬高一层宇宙，在那里判定，再把裁决降回来。于是较高层级上的单个 `LEM`{.Agda} 实例默默覆盖其下每一层，本章结尾就要花掉这个事实。
+**引理** (`lowerLEM`{.Agda}) 后继层级上的排中律蕴含紧邻低一层的排中律。反复应用该引理，即可继续逐层下降。
+<!--ja-->
+**補題** (`lowerLEM`{.Agda}) 後続レベルでの排中律から、直下のレベルでの排中律が従う。この補題を繰り返し適用すれば、さらに一段ずつ下降できる。
 <!--/-->
 
 ```agda
 lowerLEM : ∀ {ℓ} → LEM (ℓ-suc ℓ) → LEM ℓ
-lowerLEM {ℓ} lem P = fromLifted (lem lifted)
-  where
-  lifted : hProp (ℓ-suc ℓ)
-  lifted = Lift ⟨ P ⟩ , λ x y → cong lift (P .snd (lower x) (lower y))
-  fromLifted : ⟨ lifted ⟩ ⊎ (⟨ lifted ⟩ → Empty.⊥) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → Empty.⊥)
-  fromLifted (inl p)  = inl (lower p)
-  fromLifted (inr np) = inr (λ p → np (lift p))
 ```
 
 <!--en-->
-## The first dividend: a small classifier
+**Proof** Let `lem : LEM (ℓ-suc ℓ)`{.Agda} be given, and fix `P : hProp ℓ`{.Agda}. The hypothesis cannot decide `P`{.Agda} directly because it expects a proposition at level `ℓ-suc ℓ`{.Agda}. We therefore form the higher-level proposition whose underlying type is `Lift ⟨ P ⟩`{.Agda}; its propositionhood certificate is `isOfHLevelLift 1 ⟨ P ⟩isProp`{.Agda}. Applying `lem`{.Agda} to this pair decides the lifted copy of `P`{.Agda}.
 
-A classical proposition has one of two truth values. This section turns that observation into an equivalence between `hProp ℓ`{.Agda} and the small type `Lift Bool`{.Agda}.
+The two panels below show how to turn that decision into `Dec ⟨ P ⟩`{.Agda}. The positive branch uses `lower`{.Agda}; the negative branch assumes a proof of `P`{.Agda} and refutes its lifted image. The function `mapDec`{.Agda} assembles these conversions.
 <!--zh-->
-## 第一笔红利：小分类器
+**证明** 给定 `lem : LEM (ℓ-suc ℓ)`{.Agda}，并固定 `P : hProp ℓ`{.Agda}。`lem`{.Agda} 要求输入 `ℓ-suc ℓ`{.Agda} 层的命题，因而不能直接判定 `P`{.Agda}。为此，构造一个高层命题：其底层类型是 `Lift ⟨ P ⟩`{.Agda}，命题性证书是 `isOfHLevelLift 1 ⟨ P ⟩isProp`{.Agda}。把这一对交给 `lem`{.Agda}，便得到 `P`{.Agda} 的抬升副本的判定。
 
-经典命题只有两个真值。本节把这一观察化为 `hProp ℓ`{.Agda} 与小类型 `Lift Bool`{.Agda} 之间的等价。
+下图的两个分支说明如何把这一判定转回 `Dec ⟨ P ⟩`{.Agda}：肯定分支使用 `lower`{.Agda}，否定分支则假设 `P`{.Agda} 的证明，并反驳其抬升后的像。函数 `mapDec`{.Agda} 把这两种转换合在一起。
 <!--ja-->
-## 第一の帰結：小分類子
+**証明** `lem : LEM (ℓ-suc ℓ)`{.Agda} が与えられたとし、`P : hProp ℓ`{.Agda} を固定する。`lem`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題を要求するため、`P`{.Agda} を直接判定することはできない。そこで、基礎型を `Lift ⟨ P ⟩`{.Agda}、命題性の証明を `isOfHLevelLift 1 ⟨ P ⟩isProp`{.Agda} とする上位レベルの命題を作る。この対を `lem`{.Agda} に渡せば、`P`{.Agda} の持ち上げられたコピーを判定できる。
 
-古典的な命題の真理値は二つです。この節では、その事実を `hProp ℓ`{.Agda} と小さな型 `Lift Bool`{.Agda} の同値として表します。
-<!--/-->
-
-<!--en-->
-Classically a proposition has only two possible values, and that innocent remark
-has universe-level teeth. First the classifier: `HPropSmallness ℓ`{.Agda}, named
-in the previous chapter, asks for a small type equivalent to `hProp ℓ`{.Agda}.
-Classically it is `Lift Bool`{.Agda}, at **every** level `ℓ`. The
-construction is arranged so that all the real work is constructive: the four
-helpers below take a **decision** of a proposition (a proof, or a refutation) as
-an ordinary argument, and excluded middle enters only at the final assembly, to
-supply those decisions.
-<!--zh-->
-经典地看，命题只有两个可能的值，而这句不起眼的话在宇宙层级上有实实在在的后果。先看分类器：上一章命名的 `HPropSmallness ℓ`{.Agda}，索要一个与 `hProp ℓ`{.Agda} 等价的小类型。经典地看它就是 `Lift Bool`{.Agda}，在**每一个**层级 `ℓ` 上皆然。构造被刻意安排为：全部实际工作都是构造性的，下面四个助手把命题的**判定** (一个证明，或一个反驳) 当作普通参数接收；排中律只在最后的总装处出场，负责供应这些判定。
-<!--/-->
-
-<!--en-->
-First the chapter cashes the promise of the scope discipline: it opens the
-canonical instance, taking exactly its `⊤`{.Agda} and `⊥`{.Agda}. From here on the
-two symbols mean the hProp algebra's truth values, and by definitional transparency
-this `⊥`{.Agda} is the pair `(⊥* , isProp⊥*)`{.Agda} itself. Then the decoding
-direction, from Booleans to propositions: `decodeB`{.Agda} sends `true`{.Agda} to
-`⊤`{.Agda} and `false`{.Agda} to `⊥`{.Agda}. The domain is
-`Lift {ℓ-zero} {ℓ} Bool`{.Agda} rather than bare `Bool`{.Agda} because `Bool`{.Agda}
-lives at the bottom level while the propositions live at `ℓ`: the lifted copy is
-what lets the two ends of the coming equivalence share a universe.
-<!--zh-->
-本章先兑现作用域纪律的承诺：打开典范实例，恰取其中的 `⊤`{.Agda} 与 `⊥`{.Agda}。自此这两个符号就是 hProp 代数的真值，且由定义性透明，这个 `⊥`{.Agda} 就是 `(⊥* , isProp⊥*)`{.Agda} 这个对本身。然后做解码方向，从布尔值到命题：`decodeB`{.Agda} 把 `true`{.Agda} 送到 `⊤`{.Agda}、`false`{.Agda} 送到 `⊥`{.Agda}。定义域取 `Lift {ℓ-zero} {ℓ} Bool`{.Agda} 而非裸 `Bool`{.Agda}，因为 `Bool`{.Agda} 住在最底层而命题住在 `ℓ` 层：正是这份提升的副本，让即将登场的等价两端住进同一个宇宙。
+下図の二つの分岐は、この判定を `Dec ⟨ P ⟩`{.Agda} へ戻す方法を示す。肯定の分岐では `lower`{.Agda} を用い、否定の分岐では `P`{.Agda} の証明を仮定してその持ち上げた像を反駁する。関数 `mapDec`{.Agda} が二つの変換をまとめる。
 <!--/-->
 
 ```agda
-open module Canonical {ℓ : Level} = TruthAlgebra (hPropAlgebra ℓ) using ( ⊤; ⊥ )
+lowerLEM {ℓ} lem P =
+  mapDec lower (λ np p → np (lift p))
+    (lem (Lift ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp))
+```
 
-private
-  decodeB : ∀ {ℓ} → Lift {ℓ-zero} {ℓ} Bool → hProp ℓ
+∎
+
+<figure class="book-diagram type-comparison path-figure" id="fig-lower-lem" aria-describedby="fig-lower-lem-caption">
+<div class="diagram-framed">
+<div class="type-comparison-panels">
+<section class="type-comparison-panel">
+
+$$\operatorname{yes}\,x$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:360/260">
+<svg viewBox="0 0 360 260" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="15" y="10" width="330" height="85"/>
+<rect class="diagram-space-shape" x="15" y="165" width="330" height="85"/>
+<path class="diagram-map-line" d="M180 74 L180 216"/>
+<path class="diagram-map-tip" d="M176 209 L180 216 L184 209"/>
+<circle class="diagram-point" cx="180" cy="70" r="4"/>
+<circle class="diagram-point" cx="180" cy="220" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:12.6923%">$\operatorname{Lift}\langle P\rangle$</span>
+<span class="path-label" style="left:60.5556%;top:26.9231%">$x$</span>
+<span class="path-label" style="left:65.8333%;top:50%">$\operatorname{lower}$</span>
+<span class="path-label" style="left:16.6667%;top:71.9231%">$\langle P\rangle$</span>
+<span class="path-label" style="left:67.2222%;top:84.6154%">$\operatorname{lower}\,x$</span>
+</div>
+
+$$\operatorname{yes}\,(\operatorname{lower}\,x)$$
+
+</section>
+<section class="type-comparison-panel">
+
+$$\operatorname{no}\,\mathit{np}$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:360/260">
+<svg viewBox="0 0 360 260" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="15" y="10" width="330" height="85"/>
+<rect class="diagram-space-shape" x="15" y="165" width="330" height="85"/>
+<path class="diagram-map-line" d="M180 216 L180 74"/>
+<path class="diagram-map-tip" d="M184 81 L180 74 L176 81"/>
+<circle class="diagram-point" cx="180" cy="70" r="4"/>
+<circle class="diagram-point" cx="180" cy="220" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:12.6923%">$\operatorname{Lift}\langle P\rangle$</span>
+<span class="path-label" style="left:66.9444%;top:26.9231%">$\operatorname{lift}\,p$</span>
+<span class="path-label" style="left:64.4444%;top:50%">$\operatorname{lift}$</span>
+<span class="path-label" style="left:16.6667%;top:71.9231%">$\langle P\rangle$</span>
+<span class="path-label" style="left:60.5556%;top:84.6154%">$p$</span>
+</div>
+
+$$\mathit{np}\,(\operatorname{lift}\,p):\bot_0$$
+
+</section>
+</div>
+</div>
+<figcaption id="fig-lower-lem-caption">
+<!--en-->
+A positive decision sends its proof downward by `lower`{.Agda}. A negative decision refutes a hypothetical `p : ⟨ P ⟩`{.Agda} by sending it upward with `lift`{.Agda} and applying `np`{.Agda}.
+<!--zh-->
+肯定判定通过 `lower`{.Agda} 把证明向下搬移。否定判定则临时假设 `p : ⟨ P ⟩`{.Agda}，经 `lift`{.Agda} 向上搬移，再由 `np`{.Agda} 得到矛盾。
+<!--ja-->
+肯定の判定では `lower`{.Agda} で証明を下へ移す。否定の判定では `p : ⟨ P ⟩`{.Agda} を一時的に仮定し、`lift`{.Agda} で上へ移して `np`{.Agda} を適用し、矛盾を得る。
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+## Ω-resizing from excluded middle
+
+Once every proposition at the source level can be decided, each can be represented by one of two Boolean labels. For arbitrary levels `ℓ₁`{.Agda} and `ℓ₂`{.Agda}, `ΩResizing ℓ₁ ℓ₂`{.Agda} asks for one type in `Type ℓ₂`{.Agda} equivalent to the entire type `hProp ℓ₁`{.Agda}. This chapter constructs such a classifier from excluded middle at `ℓ₁`{.Agda}. The general theorem `ΩResizing→Resizing`{.Agda} then turns this small presentation of the proposition universe into `Resizing ℓ₁ ℓ₂`{.Agda}: every source-level proposition receives an equivalent representative at the target level.
+
+The classifier uses the previously introduced type `Bool`{.Agda}, whose two constructors `true`{.Agda} and `false`{.Agda} serve as its labels.
+<!--zh-->
+## 由排中律得到命题宇宙换级
+
+一旦源层的每个命题都可以判定，就能用两个布尔标签之一来代表它。对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，`ΩResizing ℓ₁ ℓ₂`{.Agda} 要求 `Type ℓ₂`{.Agda} 中有一个与整个 `hProp ℓ₁`{.Agda} 类型等价的类型。本章从 `ℓ₁`{.Agda} 层的排中律构造这样的分类器，再应用一般定理 `ΩResizing→Resizing`{.Agda}，把这个对命题宇宙的小表示转化为 `Resizing ℓ₁ ℓ₂`{.Agda}：源层的每个命题在目标层都有一个与之类型等价的代表。
+
+分类器采用前文引入的类型 `Bool`{.Agda}，以它的两个构造子 `true`{.Agda} 与 `false`{.Agda} 作为标签。
+<!--ja-->
+## 排中律から得られる命題宇宙リサイズ
+
+始域レベルのすべての命題を判定できれば、それぞれを二つのブールラベルの一方で表せる。任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、`ΩResizing ℓ₁ ℓ₂`{.Agda} は型 `hProp ℓ₁`{.Agda} 全体と同値な一つの型を `Type ℓ₂`{.Agda} に要求する。本章は `ℓ₁`{.Agda} での排中律からそのような分類子を構成し、一般定理 `ΩResizing→Resizing`{.Agda} によって、この命題宇宙の小さな表示を `Resizing ℓ₁ ℓ₂`{.Agda} へ移す。すなわち、始域レベルの各命題が終域レベルに同値な代表をもつ。
+
+分類子には先に導入した型 `Bool`{.Agda} を用い、その二つの構成子 `true`{.Agda} と `false`{.Agda} をラベルとする。
+<!--/-->
+
+<!--en-->
+The labels are codes, not themselves propositions in `hProp ℓ₁`{.Agda}. Since `Bool`{.Agda} lies in `Type ℓ-zero`{.Agda}, the code type is lifted to `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} in the target universe `Type ℓ₂`{.Agda}. Its two labels will represent `⊤`{.Agda} and `⊥`{.Agda}, both available in `hProp ℓ₁`{.Agda} at every level. Constructing an equivalence between this target-level code type and the proposition universe will therefore give the required Ω-resizing.
+<!--zh-->
+这些标签只是编码，并非 `hProp ℓ₁`{.Agda} 中的命题。`Bool`{.Agda} 位于 `Type ℓ-zero`{.Agda}，所以要把编码类型提升为目标宇宙 `Type ℓ₂`{.Agda} 中的 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda}。它的两个标签将分别代表 `hProp ℓ₁`{.Agda} 中的 `⊤`{.Agda} 与 `⊥`{.Agda}，而这两个命题可用于任意层级。只要构造出这个目标层编码类型与命题宇宙之间的等价，就得到了所需的命题宇宙换级。
+<!--ja-->
+これらのラベルは符号であり、それ自体が `hProp ℓ₁`{.Agda} の命題なのではない。`Bool`{.Agda} は `Type ℓ-zero`{.Agda} に住むため、符号の型を終域宇宙 `Type ℓ₂`{.Agda} の `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} へ持ち上げる。その二つのラベルは、任意のレベルで使える `hProp ℓ₁`{.Agda} の `⊤`{.Agda} と `⊥`{.Agda} をそれぞれ表す。この終域レベルの符号の型と命題宇宙との同値を構成すれば、求める命題宇宙リサイズが得られる。
+<!--/-->
+
+<!--en-->
+The construction has two stages. First we define encoding from an explicit decision `Dec ⟨ P ⟩`{.Agda}, then decoding, and finally the two round-trip laws. We collect these four auxiliary results in the private module `BooleanCodes`{.Agda}; none uses excluded middle. The public theorem then invokes excluded middle to supply a decision for every `P`{.Agda} and assembles the four results into the equivalence.
+<!--zh-->
+构造分为两步。第一步先根据显式判定 `Dec ⟨ P ⟩`{.Agda} 定义编码，再定义解码，最后证明两条往返律。我们把这四项辅助结果放在私有子模块 `BooleanCodes`{.Agda} 中，它们都不使用排中律。第二步的公开定理才调用排中律，为每个 `P`{.Agda} 统一给出判定，并把这四项结果组装成所需的等价。
+<!--ja-->
+構成は二段階に分かれる。第一段階では、まず明示的な判定 `Dec ⟨ P ⟩`{.Agda} から符号化を定義し、次に復号を定義し、最後に二つの往復則を証明する。この四つの補助結果を非公開の部分モジュール `BooleanCodes`{.Agda} にまとめる。いずれも排中律を使わない。第二段階の公開定理で初めて排中律を呼び出し、各 `P`{.Agda} に判定を一様に与え、この四つの結果を求める同値へ組み立てる。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+private module BooleanCodes where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Lemma** (`encodeB`{.Agda}) There is an encoding operation that takes a proposition `P`{.Agda} together with its decision and returns a code in `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda}.
+<!--zh-->
+**引理** (`encodeB`{.Agda}) 存在一个编码操作，它以命题 `P`{.Agda} 及其判定为输入，返回 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} 中的编码。
+<!--ja-->
+**補題** (`encodeB`{.Agda}) 命題 `P`{.Agda} とその判定を入力として受け取り、`Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} の符号を返す符号化操作が存在する。
+<!--/-->
+
+```agda
+  encodeB : ∀ {ℓ₁ ℓ₂} (P : hProp ℓ₁) → Dec ⟨ P ⟩ → Lift {ℓ-zero} {ℓ₂} Bool
+```
+
+<!--en-->
+**Proof** Inspect the supplied decision. The `yes`{.Agda} branch returns `lift true`{.Agda}, while the `no`{.Agda} branch returns `lift false`{.Agda}. Both branches discard the particular proof or refutation and retain only which outcome holds. Because the decision is supplied explicitly, encoding uses no excluded middle.
+<!--zh-->
+**证明** 考察给定的判定。`yes`{.Agda} 分支返回 `lift true`{.Agda}，`no`{.Agda} 分支返回 `lift false`{.Agda}。两个分支都舍去具体的证明或反驳，只保留哪一种结果成立。由于判定是显式给出的，编码过程不使用排中律。
+<!--ja-->
+**証明** 与えられた判定を調べる。`yes`{.Agda} の枝は `lift true`{.Agda} を返し、`no`{.Agda} の枝は `lift false`{.Agda} を返す。どちらの枝も具体的な証明や反証を捨て、どちらの結果が成り立つかだけを保持する。判定は明示的に与えられるため、符号化は排中律を使わない。
+<!--/-->
+
+```agda
+  encodeB P (yes _) = lift true
+  encodeB P (no _)  = lift false
+```
+
+∎
+
+<!--en-->
+**Lemma** (`decodeB`{.Agda}) There is a decoding operation that takes a code in `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} and returns a proposition in `hProp ℓ₁`{.Agda}.
+<!--zh-->
+**引理** (`decodeB`{.Agda}) 存在一个解码操作，它以 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} 中的编码为输入，返回 `hProp ℓ₁`{.Agda} 中的命题。
+<!--ja-->
+**補題** (`decodeB`{.Agda}) `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} の符号を入力として受け取り、`hProp ℓ₁`{.Agda} の命題を返す復号操作が存在する。
+<!--/-->
+
+```agda
+  decodeB : ∀ {ℓ₁ ℓ₂} → Lift {ℓ-zero} {ℓ₂} Bool → hProp ℓ₁
+```
+
+<!--en-->
+**Proof** Inspect the supplied code. The `lift true`{.Agda} branch returns `⊤`{.Agda}, while the `lift false`{.Agda} branch returns `⊥`{.Agda}. Both branches discard the label and retain only the proposition it represents. Because the two cases are handled directly, decoding also uses no excluded middle.
+<!--zh-->
+**证明** 考察给定的编码。`lift true`{.Agda} 分支返回 `⊤`{.Agda}，`lift false`{.Agda} 分支返回 `⊥`{.Agda}。两个分支都舍去标签，只保留它所代表的命题。由于两种情形都是直接给出的，解码过程同样不使用排中律。
+<!--ja-->
+**証明** 与えられた符号を調べる。`lift true`{.Agda} の枝は `⊤`{.Agda} を返し、`lift false`{.Agda} の枝は `⊥`{.Agda} を返す。どちらの枝もラベルを捨て、それが表す命題だけを保持する。二つの場合を直接与えるため、復号も排中律を使わない。
+<!--/-->
+
+```agda
   decodeB (lift true)  = ⊤
   decodeB (lift false) = ⊥
 ```
 
-<!--en-->
-The encoding direction hides an asymmetry. Its would-be signature is
-`hProp ℓ → Lift Bool`{.Agda}, the exact inverse of `decodeB`{.Agda}, but no such
-function can be defined: unlike `lift true`{.Agda} and `lift false`{.Agda}, an
-arbitrary proposition `P` is not a pattern one can match on, so there is no case
-split "if `P` holds, otherwise" to write. `encodeB`{.Agda} therefore takes one
-extra argument, a decision `d` of `P`, and matches on **that**: a proof gives
-`true`{.Agda}, a refutation gives `false`{.Agda}. The shape mirrors
-`decodeB`{.Agda}, but the thing being inspected is the handed-over decision, never
-the proposition itself. No excluded middle here; the decision is an input.
-<!--zh-->
-编码方向藏着一处不对称。它「本该」有签名 `hProp ℓ → Lift Bool`{.Agda}，即 `decodeB`{.Agda} 的严格逆向，但这样的函数定义不出来：与 `lift true`{.Agda}、`lift false`{.Agda} 不同，任意命题 `P` 不是可供模式匹配的东西，写不出「若 `P` 成立、否则如何」的分支。所以 `encodeB`{.Agda} 多收一个参数，即 `P` 的判定 `d`，转而对**它**做匹配：有证明就是 `true`{.Agda}，有反驳就是 `false`{.Agda}。形状与 `decodeB`{.Agda} 相仿，但被检视的对象是递来的判定，从来不是命题本身。这里没有排中律；判定是输入。
-<!--/-->
-
-```agda
-  encodeB : ∀ {ℓ} (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → Empty.⊥) → Lift {ℓ-zero} {ℓ} Bool
-  encodeB P (inl _) = lift true
-  encodeB P (inr _) = lift false
-```
+∎
 
 <!--en-->
-One round trip: decoding the encoding of `P` gives back `P` itself. The tool is
-`⇔toPath`{.Agda}, the library's propositional extensionality: between propositions,
-maps in both directions already make a path (in this book that principle is a
-theorem, not an axiom). If the decision is a proof `p`, the goal is
-`⊤ ≡ P`{.Agda}, and both directions are trivial: from `⊤`{.Agda} to `P` the
-answer `p` is already in hand, and back the other way everything maps to
-`tt*`{.Agda}, the inhabitant of `⊤`{.Agda}. If the decision is a refutation `np`, the
-goal is `⊥ ≡ P`{.Agda}: out of `⊥*`{.Agda} nothing needs saying,
-which is what the absurd pattern `λ ()` says, and any alleged proof `p` of `P` is
-crushed by `np`, with `Empty.rec`{.Agda} eliminating the resulting absurdity.
+**Lemma** (`secB`{.Agda}) For every proposition `P`{.Agda} and decision `d`{.Agda}, encoding with `encodeB`{.Agda} and then decoding with `decodeB`{.Agda} recovers `P`{.Agda} in `hProp`{.Agda}: `decodeB (encodeB P d) ≡ P`{.Agda}.
 <!--zh-->
-第一趟往返：把 `P` 编码再解码，得回 `P` 自身。工具是 `⇔toPath`{.Agda}，即库的命题外延性：命题之间，两个方向的映射就足以给出一条路径 (在本书中，这条原理是定理而非公理)。若判定是证明 `p`，目标为 `⊤ ≡ P`{.Agda}，两个方向都平凡：从 `⊤`{.Agda} 到 `P`，答案 `p` 已在手上；反向则一切送到 `⊤`{.Agda} 的居民 `tt*`{.Agda}。若判定是反驳 `np`，目标为 `⊥ ≡ P`{.Agda}：从 `⊥*`{.Agda} 出发无话可说，荒谬模式 `λ ()` 说的正是这个；而任何声称的 `P` 之证明 `p` 都被 `np` 击碎，`Empty.rec`{.Agda} 消去随之而来的荒谬。
-<!--/-->
-
-```agda
-  secB : ∀ {ℓ} (P : hProp ℓ) (d : ⟨ P ⟩ ⊎ (⟨ P ⟩ → Empty.⊥))
-       → decodeB (encodeB P d) ≡ P
-  secB P (inl p)  = ⇔toPath (λ _ → p) (λ _ → tt*)
-  secB P (inr np) = ⇔toPath (λ ()) (λ p → Empty.rec (np p))
-```
-
-<!--en-->
-The other round trip: encoding the decoding of a Boolean `b` gives back `b`. One
-subtlety deserves attention: at assembly time it is excluded middle that will decide
-`decodeB b`{.Agda}, and nothing promises which decision it hands over. So `retrB`{.Agda}
-proves the equation for **every** decision `d`, by four cases. `true`{.Agda} with a
-proof: `refl`{.Agda}. `true`{.Agda} with an alleged refutation `n⊤`: impossible,
-since `⊤`{.Agda} does hold, and `n⊤ tt*`{.Agda} is the absurdity. `false`{.Agda} with an alleged
-proof: that proof is a term of `⊥*`{.Agda}, and the absurd pattern `()` closes the
-case before any equation is owed. `false`{.Agda} with a refutation: `refl`{.Agda}.
-<!--zh-->
-另一趟往返：把布尔值 `b` 解码再编码，得回 `b`。有一处细微值得注意：总装时来判定 `decodeB b`{.Agda} 的将是排中律，而它递来哪个判定无从许诺。所以 `retrB`{.Agda} 对**每一个**判定 `d` 证明该等式，分四种情形。`true`{.Agda} 配证明：`refl`{.Agda}。`true`{.Agda} 配所谓反驳 `n⊤`：不可能，因为 `⊤`{.Agda} 明明成立，`n⊤ tt*`{.Agda} 即是荒谬。`false`{.Agda} 配所谓证明：该证明是 `⊥*`{.Agda} 的项，荒谬模式 `()` 在欠下任何等式之前就了结此案。`false`{.Agda} 配反驳：`refl`{.Agda}。
-<!--/-->
-
-```agda
-  retrB : ∀ {ℓ} (b : Lift {ℓ-zero} {ℓ} Bool)
-          (d : ⟨ decodeB b ⟩ ⊎ (⟨ decodeB b ⟩ → Empty.⊥))
-        → encodeB (decodeB b) d ≡ b
-  retrB (lift true)  (inl _)  = refl
-  retrB (lift true)  (inr n⊤) = Empty.rec (n⊤ tt*)
-  retrB (lift false) (inl ())
-  retrB (lift false) (inr _)  = refl
-```
-
-<!--en-->
-The assembly. `iso`{.Agda} packages the four pieces (decode; decide, then encode;
-the two round trips), and `isoToEquiv`{.Agda} upgrades the isomorphism to an
-equivalence. Count the occurrences of `lem`: three, and all three do the same job,
-supplying the decisions the constructive helpers asked for as inputs. That is the
-entire footprint of excluded middle in this dividend.
-<!--zh-->
-总装。`iso`{.Agda} 把四件套打包 (解码；先判定、再编码；两趟往返)，`isoToEquiv`{.Agda} 把同构升级为等价。数一数 `lem` 的出场：三次，且三次干的是同一件事，为构造性助手供应它们当作输入索要的判定。这就是排中律在这笔红利中的全部足迹。
-<!--/-->
-
-```agda
-lem→hPropSmallness : ∀ {ℓ} → LEM ℓ → HPropSmallness ℓ
-lem→hPropSmallness lem = Lift Bool , isoToEquiv (iso decodeB
-  (λ P → encodeB P (lem P))
-  (λ P → secB P (lem P))
-  (λ b → retrB b (lem (decodeB b))))
-```
-
-<!--en-->
-## The second dividend: propositional resizing
-
-Resizing replaces a proposition one universe higher by an equivalent small proposition. A decision reduces the proof to the two small propositions `⊤` and `⊥`.
-<!--zh-->
-## 第二笔红利：命题降层
-
-命题降层把高一层宇宙中的命题换成等价的小命题。判定把证明归结为两个小命题 `⊤` 与 `⊥`。
+**引理** (`secB`{.Agda}) 对任意命题 `P`{.Agda} 及其判定 `d`{.Agda}，先用 `encodeB`{.Agda} 编码，再用 `decodeB`{.Agda} 解码，会在 `hProp`{.Agda} 中恢复 `P`{.Agda}：`decodeB (encodeB P d) ≡ P`{.Agda}。
 <!--ja-->
-## 第二の帰結：命題リサイズ
-
-命題リサイズは、一段上の宇宙にある命題を同値な小さい命題に置き換えます。判定により、証明は小さい命題 `⊤` と `⊥` の二場合に帰着します。
-<!--/-->
-
-<!--en-->
-Second, `Resizing`{.Agda}: every proposition one universe up is small.
-Classically, decide the proposition: if it holds it is equivalent to `⊤`, if it
-fails to `⊥`, and both are small.
-<!--zh-->
-第二笔，`Resizing`{.Agda}：高一层的每个命题都是小的。经典地做：判定该命题，若成立则等价于 `⊤`，若不成立则等价于 `⊥`，而两者都是小的。
-<!--/-->
-
-<!--en-->
-As before, the work is done from a handed-over decision, and `P .snd`{.Agda} (the
-propositionality proof, as the Prelude promised) is used directly. If `P` holds,
-the small stand-in is the `⊤`{.Agda} of level `ℓ`: between two propositions,
-maps in both directions already form an **equivalence of underlying types**, which
-is what `propBiimpl→Equiv`{.Agda} builds from the two propositionality proofs and
-the two maps; from `P` to `⊤`{.Agda} everything goes to `tt*`{.Agda}, and back the other
-way `p` is in hand. If `P` fails, the stand-in is `⊥`{.Agda}, with the same
-two absurdity moves as in `secB`{.Agda}. Note the shift against the first dividend: there the
-output was a path between propositions (`⇔toPath`{.Agda}), here it is an
-equivalence between their underlying types, so the same pair of maps is fed to
-`propBiimpl→Equiv`{.Agda} instead.
-<!--zh-->
-与之前一样，工作从递来的判定做起，其中直接用到 `P .snd`{.Agda} (命题性证明，正如序章预告的那样)。若 `P` 成立，小替身取 `ℓ` 层的 `⊤`{.Agda}：命题之间，两个方向的映射就足以构成**底层类型的等价**，这正是 `propBiimpl→Equiv`{.Agda} 从两侧的命题性证明与两个映射装配出的东西；从 `P` 到 `⊤`{.Agda} 一切送到 `tt*`{.Agda}，反向则 `p` 已在手上。若 `P` 不成立，替身取 `⊥`{.Agda}，两手荒谬招式与 `secB`{.Agda} 相同。留意与第一笔红利的差别：那里产出的是命题之间的路径 (`⇔toPath`{.Agda})，这里产出的是底层类型之间的等价，于是同样的一对映射改喂给 `propBiimpl→Equiv`{.Agda}。
+**補題** (`secB`{.Agda}) 任意の命題 `P`{.Agda} とその判定 `d`{.Agda} に対して、`encodeB`{.Agda} で符号化してから `decodeB`{.Agda} で復号すると、`hProp`{.Agda} で `P`{.Agda} が復元される。すなわち `decodeB (encodeB P d) ≡ P`{.Agda} である。
 <!--/-->
 
 ```agda
-private
-  resizeDec : ∀ {ℓ} (P : hProp (ℓ-suc ℓ)) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → Empty.⊥)
-            → isSmall P
-  resizeDec P (inl p)  = ⊤ , propBiimpl→Equiv (P .snd) (⊤ .snd) (λ _ → tt*) (λ _ → p)
-  resizeDec P (inr np) = ⊥ , propBiimpl→Equiv (P .snd) (⊥ .snd)
-                               (λ p → Empty.rec (np p)) (λ ())
+  secB : ∀ {ℓ₁ ℓ₂} (P : hProp ℓ₁) (d : Dec ⟨ P ⟩)
+       → decodeB {ℓ₁} {ℓ₂} (encodeB {ℓ₁} {ℓ₂} P d) ≡ P
 ```
 
 <!--en-->
-The assembly is one line: decide `P` with excluded middle, hand the decision over.
-The signature is the strength bookkeeping: this dividend consumes excluded middle
-at the higher level `ℓ-suc ℓ`, once, and nothing more.
+**Proof** Split on `d`{.Agda}. If `d = yes p`{.Agda}, encoding selects `lift true`{.Agda} and decoding returns `⊤`{.Agda}, so the goal becomes `⊤ ≡ P`{.Agda}. Propositional extensionality `⇔toPath`{.Agda} constructs this path from the map returning `p`{.Agda} and the map returning `tt*`{.Agda}. If `d = no np`{.Agda}, encoding selects `lift false`{.Agda} and decoding returns `⊥`{.Agda}, so the goal becomes `⊥ ≡ P`{.Agda}. Its two maps are the absurd function `λ ()`{.Agda} and the refutation `np`{.Agda} followed by elimination from `⊥₀`{.Agda}. Thus decoding after encoding recovers a proposition equal to `P`{.Agda} in both cases.
 <!--zh-->
-总装只有一行：用排中律判定 `P`，把判定递过去。签名就是强度记账：这笔红利在较高层级 `ℓ-suc ℓ` 上消费排中律，一次，仅此而已。
-<!--/-->
-
-```agda
-lem→resizing : ∀ {ℓ} → LEM (ℓ-suc ℓ) → Resizing ℓ
-lem→resizing lem P = resizeDec P (lem P)
-```
-
-<!--en-->
-## Redeeming the packing
-
-The two consequences fill the fields of `Impredicativity ℓ`{.Agda}. The higher-level excluded middle supplies resizing directly and reaches the classifier through `lowerLEM`{.Agda}.
-<!--zh-->
-## 赎回打包
-
-这两个结论填入 `Impredicativity ℓ`{.Agda} 的字段。高层排中律直接给出命题降层，并经 `lowerLEM`{.Agda} 给出小分类器。
+**证明** 对 `d`{.Agda} 分情形。若 `d = yes p`{.Agda}，编码选出 `lift true`{.Agda}，解码得到 `⊤`{.Agda}，所以目标化为 `⊤ ≡ P`{.Agda}。命题外延性 `⇔toPath`{.Agda} 从两个方向的映射构造这条路径：一个映射返回 `p`{.Agda}，另一个映射返回 `tt*`{.Agda}。若 `d = no np`{.Agda}，编码选出 `lift false`{.Agda}，解码得到 `⊥`{.Agda}，所以目标化为 `⊥ ≡ P`{.Agda}。两个方向的映射分别是荒谬函数 `λ ()`{.Agda}，以及先应用反驳 `np`{.Agda}、再从 `⊥₀`{.Agda} 消去的函数。因此在两种情形下，先编码再解码都会恢复一个与 `P`{.Agda} 相等的命题。
 <!--ja-->
-## 二つの帰結をまとめる
-
-二つの帰結を `Impredicativity ℓ`{.Agda} のフィールドにまとめます。高いレベルの排中律から命題リサイズを直接得て、`lowerLEM`{.Agda} を通して小分類子も得ます。
-<!--/-->
-
-<!--en-->
-The previous chapter packed the two instruments as `Impredicativity`{.Agda},
-by co-consumption, not implication: neither derives the other. Only the
-excluded middle redeems both at once, and from a **single instance** at the
-higher level: resizing consumes it as is, and `lowerLEM`{.Agda} hands the
-classifier its lower copy. the cumulative-hierarchy chapters will name its exact prices in this packing.
-<!--zh-->
-上一章把两件器具打包为 `Impredicativity`{.Agda}，依据是共同消费而非相互蕴含：谁也推不出谁。唯有排中律能一次赎回两件，而且只需较高层级上的**单个实例**：降层原样消费它，`lowerLEM`{.Agda} 把它的低层副本递给分类器。累积层级诸章将用这份打包开出自己的准确价格。
+**証明** `d`{.Agda} について場合分けする。`d = yes p`{.Agda} なら、符号化は `lift true`{.Agda} を選び、復号は `⊤`{.Agda} を返すため、ゴールは `⊤ ≡ P`{.Agda} となる。命題外延性 `⇔toPath`{.Agda} は、`p`{.Agda} を返す写像と `tt*`{.Agda} を返す写像からこのパスを構成する。`d = no np`{.Agda} なら、符号化は `lift false`{.Agda} を選び、復号は `⊥`{.Agda} を返すため、ゴールは `⊥ ≡ P`{.Agda} となる。両方向の写像は、荒謬関数 `λ ()`{.Agda} と、反証 `np`{.Agda} を適用してから `⊥₀`{.Agda} から消去する関数である。したがって、どちらの場合も符号化してから復号すると `P`{.Agda} と等しい命題が復元される。
 <!--/-->
 
 ```agda
-lem→impredicativity : ∀ {ℓ} → LEM (ℓ-suc ℓ) → Impredicativity ℓ
-lem→impredicativity lem = record
-  { resizing       = lem→resizing lem
-  ; hPropSmallness = lem→hPropSmallness (lowerLEM lem) }
+  secB {ℓ₁} {ℓ₂} P (yes p) = ⇔toPath (λ _ → p) (λ _ → tt*)
+  secB {ℓ₁} {ℓ₂} P (no np) = ⇔toPath (λ ()) (λ p → ⊥₀-rec (np p))
 ```
+
+∎
+
+<!--en-->
+**Lemma** (`retrB`{.Agda}) For every code `b`{.Agda} and decision `d`{.Agda} of the proposition it decodes to, decoding with `decodeB`{.Agda} and then encoding with `encodeB`{.Agda} recovers `b`{.Agda}: `encodeB (decodeB b) d ≡ b`{.Agda}.
+<!--zh-->
+**引理** (`retrB`{.Agda}) 对任意编码 `b`{.Agda} 及其解码所得命题的判定 `d`{.Agda}，先用 `decodeB`{.Agda} 解码，再用 `encodeB`{.Agda} 编码，会恢复 `b`{.Agda}：`encodeB (decodeB b) d ≡ b`{.Agda}。
+<!--ja-->
+**補題** (`retrB`{.Agda}) 任意の符号 `b`{.Agda} と、その復号で得た命題の判定 `d`{.Agda} に対して、`decodeB`{.Agda} で復号してから `encodeB`{.Agda} で符号化すると `b`{.Agda} が復元される。すなわち `encodeB (decodeB b) d ≡ b`{.Agda} である。
+<!--/-->
+
+```agda
+  retrB : ∀ {ℓ₁ ℓ₂} (b : Lift {ℓ-zero} {ℓ₂} Bool)
+          (d : Dec ⟨ decodeB {ℓ₁} {ℓ₂} b ⟩)
+        → encodeB {ℓ₁} {ℓ₂} (decodeB {ℓ₁} {ℓ₂} b) d ≡ b
+```
+
+<!--en-->
+**Proof** Split on `b`{.Agda} and then on `d`{.Agda}, giving four cases. If `b = lift true`{.Agda}, decoding returns `⊤`{.Agda}. A proof selects `lift true`{.Agda} again, so the equality is `refl`{.Agda}; a refutation is impossible because applying it to `tt*`{.Agda} produces an element of `⊥₀`{.Agda}. If `b = lift false`{.Agda}, decoding returns `⊥`{.Agda}. A proof is impossible by the empty pattern `()`{.Agda}; a refutation selects `lift false`{.Agda} again, so the equality is `refl`{.Agda}. Thus encoding after decoding recovers the original code in every possible case.
+<!--zh-->
+**证明** 先对 `b`{.Agda} 分情形，再对 `d`{.Agda} 分情形，共有四种组合。若 `b = lift true`{.Agda}，解码得到 `⊤`{.Agda}。证明会再次选出 `lift true`{.Agda}，所以等式由 `refl`{.Agda} 成立；反驳则不可能存在，因为把它用于 `tt*`{.Agda} 就会得到 `⊥₀`{.Agda} 的元素。若 `b = lift false`{.Agda}，解码得到 `⊥`{.Agda}。证明因空模式 `()`{.Agda} 而不可能；反驳会再次选出 `lift false`{.Agda}，所以等式也由 `refl`{.Agda} 成立。因此在所有可能的情形下，先解码再编码都会恢复原编码。
+<!--ja-->
+**証明** まず `b`{.Agda} について場合分けし、次に `d`{.Agda} について場合分けするので、組合せは四つである。`b = lift true`{.Agda} なら、復号は `⊤`{.Agda} を返す。証明は再び `lift true`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。反証は `tt*`{.Agda} に適用すると `⊥₀`{.Agda} の元を生じるため不可能である。`b = lift false`{.Agda} なら、復号は `⊥`{.Agda} を返す。証明は空パターン `()`{.Agda} によって不可能であり、反証は再び `lift false`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。したがって、可能なすべての場合に復号してから符号化すると元の符号が復元される。
+<!--/-->
+
+```agda
+  retrB {ℓ₁} {ℓ₂} (lift true)  (yes _)  = refl
+  retrB {ℓ₁} {ℓ₂} (lift true)  (no n⊤) = ⊥₀-rec (n⊤ tt*)
+  retrB {ℓ₁} {ℓ₂} (lift false) (yes ())
+  retrB {ℓ₁} {ℓ₂} (lift false) (no _)  = refl
+```
+
+∎
+
+</div>
+</details>
+
+<!--en-->
+The two round-trip laws show that encoding and decoding become mutually inverse once a decision is supplied uniformly for every proposition. The resulting classifier will therefore be a genuine type equivalence, not merely a surjective labelling of propositions by two truth values.
+<!--zh-->
+两条往返律共同表明：只要能为每个命题统一给出判定，编码与解码就互为逆映射。因此，所得分类器将给出真正的类型等价，而不只是用两个真值标签满射地覆盖命题。
+<!--ja-->
+二つの往復則から、各命題に判定を一様に与えられれば、符号化と復号が互いに逆写像になることがわかる。したがって、得られる分類子は二つの真理値ラベルで命題を全射的に覆うだけではなく、真正な型同値を与える。
+<!--/-->
+
+<!--en-->
+The candidate witness is the pair `(Lift Bool , ...)`{.Agda}. Its first component lies in `Type ℓ₂`{.Agda}, and its second will be an equivalence `hProp ℓ₁ ≃ Lift Bool`{.Agda}. No ordering between `ℓ₁`{.Agda} and `ℓ₂`{.Agda} is required. The downward instance used later takes `ℓ₁ = ℓ-suc ℓ`{.Agda} and `ℓ₂ = ℓ`{.Agda}, but equal or higher target levels are allowed as well. Excluded middle has only one remaining role: it supplies the decisions used by the encoder uniformly; all four private results above are constructive.
+<!--zh-->
+候选见证是序对 `(Lift Bool , ...)`{.Agda}：第一分量位于 `Type ℓ₂`{.Agda}，第二分量将是类型等价 `hProp ℓ₁ ≃ Lift Bool`{.Agda}。这里不要求 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda} 具有任何大小关系。后文使用的向下实例取 `ℓ₁ = ℓ-suc ℓ`{.Agda}、`ℓ₂ = ℓ`{.Agda}，但目标层级也可以与源层级相同或更高。排中律只剩下一项作用：为编码器统一提供所需的判定；以上四项私有结果都是构造主义的。
+<!--ja-->
+候補となる証拠は対 `(Lift Bool , ...)`{.Agda} である。第一成分は `Type ℓ₂`{.Agda} に住み、第二成分は型同値 `hProp ℓ₁ ≃ Lift Bool`{.Agda} となる。ここでは `ℓ₁`{.Agda} と `ℓ₂`{.Agda} の大小関係を要求しない。後で使う下向きの実例では `ℓ₁ = ℓ-suc ℓ`{.Agda}、`ℓ₂ = ℓ`{.Agda} とするが、終域レベルが始域レベルと同じ場合や高い場合も許される。排中律に残された役割は一つだけであり、符号化器が必要とする判定を一様に供給することである。以上の四つの非公開な結果はいずれも構成的である。
+<!--/-->
+
+<!--en-->
+**Theorem** (`LEM→ΩResizing`{.Agda}) For arbitrary levels `ℓ₁`{.Agda} and `ℓ₂`{.Agda}, excluded middle at the source level `ℓ₁`{.Agda} implies Ω-resizing from `ℓ₁`{.Agda} to `ℓ₂`{.Agda}.
+<!--zh-->
+**定理** (`LEM→ΩResizing`{.Agda}) 对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源层 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题宇宙换级。
+<!--ja-->
+**定理** (`LEM→ΩResizing`{.Agda}) 任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、始域レベル `ℓ₁`{.Agda} での排中律は、`ℓ₁`{.Agda} から `ℓ₂`{.Agda} への命題宇宙リサイズを導く。
+<!--/-->
+
+```agda
+open BooleanCodes using ( encodeB; decodeB; secB; retrB )
+
+LEM→ΩResizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → ΩResizing ℓ₁ ℓ₂
+```
+
+<!--en-->
+**Proof** Choose `Lift Bool`{.Agda} as the first component. For the second, use `isoToEquiv`{.Agda} to turn the following isomorphism into an equivalence. Its forward map sends `P`{.Agda} to `encodeB P (lem P)`{.Agda}, and its backward map is `decodeB`{.Agda}. The round-trip laws are `retrB`{.Agda} and `secB`{.Agda}, each instantiated with the decision supplied by `lem`{.Agda}. These two components form the required witness of `ΩResizing ℓ₁ ℓ₂`{.Agda}.
+<!--zh-->
+**证明** 取 `Lift Bool`{.Agda} 为第一分量。第二分量使用 `isoToEquiv`{.Agda}，把下面的同构转化为类型等价。同构的正向映射把 `P`{.Agda} 送到 `encodeB P (lem P)`{.Agda}，逆向映射是 `decodeB`{.Agda}；两条往返律分别使用 `retrB`{.Agda} 与 `secB`{.Agda}，并以 `lem`{.Agda} 给出的判定将其具体化。这两个分量共同构成 `ΩResizing ℓ₁ ℓ₂`{.Agda} 所需的见证。
+<!--ja-->
+**証明** 第一成分として `Lift Bool`{.Agda} を選ぶ。第二成分には `isoToEquiv`{.Agda} を用い、次の同型を型同値へ変換する。同型の順写像は `P`{.Agda} を `encodeB P (lem P)`{.Agda} へ送り、逆写像は `decodeB`{.Agda} である。二つの往復則には、`lem`{.Agda} が与える判定で具体化した `retrB`{.Agda} と `secB`{.Agda} を用いる。この二つの成分が `ΩResizing ℓ₁ ℓ₂`{.Agda} に必要な証拠を構成する。
+<!--/-->
+
+```agda
+LEM→ΩResizing lem = Lift Bool , isoToEquiv (iso
+  (λ P → encodeB P (lem P)) decodeB
+  (λ b → retrB {ℓ₁ = _} b (lem (decodeB b)))
+  (λ P → secB {ℓ₂ = _} P (lem P)))
+```
+
+∎
+
+<!--en-->
+The two round-trip laws close the two triangles below. Fix `lem : LEM ℓ₁`{.Agda}, abbreviate the code type `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} by $B$, and write $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$ and $D := \operatorname{decodeB}$. Each round trip returns a point connected to its starting point by the indicated path.
+<!--zh-->
+下面两个三角形分别由两条往返律闭合。固定 `lem : LEM ℓ₁`{.Agda}，把编码类型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} 简写为 $B$，并记 $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$。每次往返所得的点，都由标出的路径与出发点相连。
+<!--ja-->
+下の二つの三角形は、それぞれ二つの往復則によって閉じる。`lem : LEM ℓ₁`{.Agda} を固定し、符号の型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} を $B$ と略記し、$E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$ と書く。各往復で得られる点は、示したパスによって出発点と結ばれる。
+<!--/-->
+
+<figure class="book-diagram type-comparison path-figure" id="fig-classical-roundtrips" aria-describedby="fig-classical-roundtrips-caption">
+<div class="type-comparison-panels classical-roundtrips">
+<div class="path-stage" style="aspect-ratio:360/300">
+<svg viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="105" y="5" width="150" height="95"/>
+<rect class="diagram-space-shape" x="5" y="145" width="350" height="150"/>
+<path class="diagram-map-line" d="M78 200 L174 89 M186 89 L282 200"/>
+<path class="diagram-map-tip" d="M166 92 L174 89 L174 97 M274 197 L282 200 L282 192"/>
+<path class="diagram-path" d="M75 205 Q180 295 285 205"/>
+<circle class="diagram-point" cx="180" cy="80" r="4"/>
+<circle class="diagram-point" cx="75" cy="205" r="4"/>
+<circle class="diagram-point" cx="285" cy="205" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:8.33%">$B$</span>
+<span class="path-label" style="left:50%;top:18.33%">$E(P)$</span>
+<span class="path-label" style="left:50%;top:56.67%">$\operatorname{hProp}\,\ell_1$</span>
+<span class="path-label" style="left:20.83%;top:82%">$P$</span>
+<span class="path-label" style="left:79.17%;top:82%">$D(E(P))$</span>
+<span class="path-label" style="left:25%;top:39%">$E$</span>
+<span class="path-label" style="left:75%;top:39%">$D$</span>
+<span class="path-label" style="left:50%;top:88.67%">$\operatorname{secB}$</span>
+</div>
+<div class="path-stage" style="aspect-ratio:360/300">
+<svg viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="105" y="5" width="150" height="95"/>
+<rect class="diagram-space-shape" x="5" y="145" width="350" height="150"/>
+<path class="diagram-map-line" d="M78 200 L174 89 M186 89 L282 200"/>
+<path class="diagram-map-tip" d="M166 92 L174 89 L174 97 M274 197 L282 200 L282 192"/>
+<path class="diagram-path" d="M75 205 Q180 295 285 205"/>
+<circle class="diagram-point" cx="180" cy="80" r="4"/>
+<circle class="diagram-point" cx="75" cy="205" r="4"/>
+<circle class="diagram-point" cx="285" cy="205" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:8.33%">$\operatorname{hProp}\,\ell_1$</span>
+<span class="path-label" style="left:50%;top:18.33%">$D(b)$</span>
+<span class="path-label" style="left:50%;top:56.67%">$B$</span>
+<span class="path-label" style="left:20.83%;top:82%">$b$</span>
+<span class="path-label" style="left:79.17%;top:82%">$E(D(b))$</span>
+<span class="path-label" style="left:25%;top:39%">$D$</span>
+<span class="path-label" style="left:75%;top:39%">$E$</span>
+<span class="path-label" style="left:50%;top:88.67%">$\operatorname{retrB}$</span>
+</div>
+</div>
+<figcaption id="fig-classical-roundtrips-caption">
+<!--en-->
+Encoding and decoding are inverse up to paths. Excluded middle supplies the decisions in $E$; with explicit decisions, encoding, decoding and both round-trip laws are constructive.
+<!--zh-->
+编码与解码在路径意义下互为逆映射。排中律为 $E$ 提供判定；给定显式判定后，编码、解码与两条往返律都是构造主义的。
+<!--ja-->
+符号化と復号はパスの意味で互いに逆となる。排中律は $E$ に判定を供給する。明示的な判定が与えられれば、符号化・復号と二つの往復則はいずれも構成的である。
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+**Corollary** (`LEM→Resizing`{.Agda}) For arbitrary levels `ℓ₁`{.Agda} and `ℓ₂`{.Agda}, excluded middle at the source level `ℓ₁`{.Agda} implies propositional resizing from `ℓ₁`{.Agda} to `ℓ₂`{.Agda}.
+<!--zh-->
+**推论** (`LEM→Resizing`{.Agda}) 对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源层 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题换级。
+<!--ja-->
+**系** (`LEM→Resizing`{.Agda}) 任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、始域レベル `ℓ₁`{.Agda} での排中律は、`ℓ₁`{.Agda} から `ℓ₂`{.Agda} への命題リサイズを導く。
+<!--/-->
+
+```agda
+LEM→Resizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → Resizing ℓ₁ ℓ₂
+```
+
+<!--en-->
+**Proof** Apply `LEM→ΩResizing`{.Agda}, then convert the resulting proposition-universe resizing with the general theorem `ΩResizing→Resizing`{.Agda}.
+<!--zh-->
+**证明** 先应用 `LEM→ΩResizing`{.Agda} 得到命题宇宙换级，再用一般定理 `ΩResizing→Resizing`{.Agda} 将其转化为命题换级。
+<!--ja-->
+**証明** まず `LEM→ΩResizing`{.Agda} を適用して命題宇宙リサイズを得てから、一般定理 `ΩResizing→Resizing`{.Agda} によって命題リサイズへ変換する。
+<!--/-->
+
+```agda
+LEM→Resizing lem = ΩResizing→Resizing (LEM→ΩResizing lem)
+```
+
+∎
 
 <!--en-->
 ## Recap
 
-Excluded middle is now an explicit, level-indexed assumption. It descends to lower levels and yields both components of the impredicativity interface used by the model chapters.
+This chapter stated excluded middle level by level as `LEM ℓ`{.Agda}, proved that it is itself a proposition, and used `lowerLEM`{.Agda} to obtain the instance immediately below a successor level. From `LEM ℓ₁`{.Agda}, `LEM→ΩResizing`{.Agda} constructs `ΩResizing ℓ₁ ℓ₂`{.Agda} at any target level `ℓ₂`{.Agda}; composing this result with `ΩResizing→Resizing`{.Agda} gives `Resizing ℓ₁ ℓ₂`{.Agda}. Thus one source-level assumption of excluded middle resolves both size questions posed at the beginning of the chapter.
 <!--zh-->
 ## 小结
 
-排中律现在是显式且带层级指标的假设。它能下降到较低层级，并给出模型章节所用非直谓性接口的两个组成部分。
+本章把排中律逐层写成 `LEM ℓ`{.Agda}，证明它本身是命题，并用 `lowerLEM`{.Agda} 从后继层级的排中律得到紧邻低一层的实例。给定 `LEM ℓ₁`{.Agda}，`LEM→ΩResizing`{.Agda} 对任意目标层级 `ℓ₂`{.Agda} 构造 `ΩResizing ℓ₁ ℓ₂`{.Agda}；再与 `ΩResizing→Resizing`{.Agda} 复合，便得到 `Resizing ℓ₁ ℓ₂`{.Agda}。因此，源层级上的同一个排中律假设解决了本章开头提出的两个大小问题。
 <!--ja-->
 ## まとめ
 
-排中律は、レベルを添えた明示的な仮定になりました。より低いレベルへ移すことができ、モデルの章で使う非可述性インターフェースの二つの要素を与えます。
-<!--/-->
-
-<!--en-->
-Excluded middle is stated as the interface `LEM`{.Agda}, taken by chapters as a
-parameter and never assumed globally; the boundary between constructive and
-classical mathematics is therefore a compile-time fact. The previous chapter's
-two interfaces are banked as dividends, the small classifier by
-`lem→hPropSmallness`{.Agda} and propositional resizing by
-`lem→resizing`{.Agda}, and the packing `Impredicativity`{.Agda} is redeemed
-whole (`lem→impredicativity`{.Agda}). the cumulative-hierarchy chapters
-will spend exactly this packing: it prices, for the cumulative hierarchy `V`,
-the smallness assumptions behind full separation and power set.
-<!--zh-->
-排中律以接口 `LEM`{.Agda} 的形式陈述，由章节作为参数领取，绝不全局假设；构造与经典数学的边界因此成为编译期事实。上一章的两个接口作为红利入账：小分类器经 `lem→hPropSmallness`{.Agda}，命题降层经 `lem→resizing`{.Agda}；打包 `Impredicativity`{.Agda} 整份赎回 (`lem→impredicativity`{.Agda})。累积层级诸章将恰好花掉这份打包：它为累积层级 `V` 给全分离与幂集背后的小性假设标价。
+本章では排中律をレベルごとに `LEM ℓ`{.Agda} と定め、それ自身が命題であることを示し、`lowerLEM`{.Agda} によって後続レベルの排中律から直下の実例を得た。`LEM ℓ₁`{.Agda} が与えられると、`LEM→ΩResizing`{.Agda} は任意の目標レベル `ℓ₂`{.Agda} に対して `ΩResizing ℓ₁ ℓ₂`{.Agda} を構成する。さらに `ΩResizing→Resizing`{.Agda} と合成すれば、`Resizing ℓ₁ ℓ₂`{.Agda} が得られる。したがって、始域レベルでの一つの排中律の仮定が、本章の冒頭で挙げた二つの大きさの問題をともに解決する。
 <!--/-->

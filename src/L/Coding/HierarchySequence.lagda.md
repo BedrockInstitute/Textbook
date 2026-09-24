@@ -1,3 +1,7 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # A sequence for the constructible hierarchy
 <!--zh-->
@@ -6,12 +10,41 @@
 # 構成可能階層を表す列
 <!--/-->
 
+```agda
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+```
+
+<!--en-->
+Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+<!--zh-->
+固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+<!--/-->
+
+```agda
+module L.Coding.HierarchySequence {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+```
+
+```agda
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
+import FOL.Absoluteness
+open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
+open import V.Coding {ℓ} using ( pr )
+open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
+open import L.Coding.Model {ℓ} using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
+open import L.Coding.Expressions {ℓ} using ( extAt; extAt-out; extAt-in; extAt-in-both )
+open import L.Coding.DefinablePowerSet {ℓ} lem using ( DefAt; DefAt-in; DefAt-out )
+```
+
 <!--en-->
 This chapter describes successive definable-power-set stages by a function graph. It characterizes partial approximations to that function and packages the graph used later to recognize initial segments of the constructible hierarchy.
 <!--zh-->
-本章用函数图描述逐次取可定义幂集所得的阶段，刻画该函数的部分逼近，并封装后面用来识别可构造层级初始段的图。
+本章用函数图描述逐次取可定义幂集所得的层，刻画该函数的部分逼近，并封装后面用来识别可构造层级初始段的图。
 <!--ja-->
-本章では、定義可能な冪集合を逐次取って得られる段階を関数グラフで記述します。その関数の部分的な近似を特徴づけ、後で構成可能階層の始切片を認識するために使うグラフを包装します。
+本章では、定義可能な冪集合を逐次取って得られる段階を関数グラフで記述する。その関数の部分的な近似を特徴づけ、後で構成可能階層の始切片を認識するために使うグラフを包装する。
 <!--/-->
 
 <!--en-->
@@ -29,46 +62,25 @@ looks at a value the function does not already record, and the tower's own value
 at `a` is then whatever the step from such an `f` yields. That is a sequence
 characterization, and it is a first-order sentence about `f` alone.
 
-Every slot in this chapter is a slot. The approximation is bound by the graph's
-one existential, the argument and the value are the graph's two free variables,
-and nothing anywhere is a named constant, which is what lets the whole
-description be spoken where the hierarchy needs it: under the binder that holds
-the stage. Every reading below is stated at a **variable** environment, for the
-reason the last two chapters were: an adequacy discharged at a concrete
-environment puts the construction of that environment inside a satisfaction, and
+Every slot in this chapter is represented by a variable. The approximation is
+bound by the graph's one existential, the argument and the value are the graph's
+two free variables, and nothing anywhere is a named constant, which is what lets
+the whole description be stated where the hierarchy needs it: under the binder
+that holds the stage. Every reading below is stated at a **variable**
+environment, for the reason the last two chapters were: an adequacy discharged at a
+concrete environment puts the construction of that environment inside a satisfaction, and
 the same statement then costs minutes instead of seconds.
 <!--zh-->
-在这条路线上，塔是唯一一个没法照满足关系那场递归的办法内化的构造。一个图不可以点名它所定义的对象，而塔在某个阶段处是由该阶段以下的塔造出来的，故直接为塔写下的图将不得不点名它自己在诸子实参处的取值。它没有可点名的取值。
+在这条路线上，塔是唯一一个没法照满足关系那场递归的办法内化的构造。一个图不可以点名它所定义的对象，而塔在某一层处是由该层以下的塔造出来的，故直接为塔写下的图将不得不点名它自己在诸子实参处的取值。它没有可点名的取值。
 
 能说出口的是**逼近**是什么。函数 `f` 是层级在 `a` 上的一个逼近，当它恰好定义在 `a` 的诸成员上，且它所记录的每个取值都是「在那个实参处、由 `f` 自身算出的那一步」。那一步只在实参以下查阅 `f`，故这个条件永不查看该函数尚未记录的取值，而塔自己在 `a` 处的取值就是「由这样一个 `f` 所得的那一步」。这是一条序列刻画，而它是一个只谈 `f` 的一阶句子。
 
-本章的每一位都是一位。逼近由图仅有的那个存在量词绑定，实参与取值是图的两个自由变元，而任何地方都没有点名的常元，正是这一点让整条描述能在层级所需之处说出口：在持有阶段的那层绑定之下。下面每一条读式都陈述在**变元**环境上，理由与前两章相同：在具体环境上解除的充分性，把那个环境的构造塞进了一个满足关系里面，同一条陈述于是从几秒变成几分钟。
+本章中的每个槽位都由变元表示。逼近由图中唯一的存在量词绑定，实参与取值是图的两个自由变元，整个描述不含任何具名常元，因此可以放在层级所需的位置，即持有层的那层绑定之下。下面每条读式也都在**变元**环境中陈述，理由与前两章相同：若在具体环境中解除充分性，环境的构造会进入满足关系，使同一陈述的检查时间从几秒增加到几分钟。
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-open import Base.Classical using ( LEM )
-
-module L.Coding.HierarchySequence {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
-
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
-open import L.Coding.Model {ℓ} using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} using ( extAt; extAt-out; extAt-in; extAt-in-both )
-open import L.Coding.DefinablePowerSet {ℓ} lem using ( DefAt; DefAt-in; DefAt-out )
-
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁; ∣_∣₁; squash₁ )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 
-open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
@@ -78,7 +90,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--en-->
 ## The successor-stage relation
 <!--zh-->
-## 后继阶段关系
+## 后继层关系
 <!--ja-->
 ## 後者段階の関係
 <!--/-->
@@ -88,7 +100,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--zh-->
 `StepAt v b f` 表示 `v` 是 `f` 定义域中的后继实参，并且 `f` 在该处的取值是其在前驱 `b` 处取值的可定义幂集。`Records`、`StepOf` 与 `PowOK` 分别揭示该陈述的三个部分。
 <!--ja-->
-`StepAt v b f` は、`v` が `f` の定義域にある後者の引数であり、そこでの `f` の値が直前の `b` での値の定義可能な冪集合であることを表します。`Records`、`StepOf`、`PowOK` がこの主張の三部分を示します。
+`StepAt v b f` は、`v` が `f` の定義域にある後者の引数であり、そこでの `f` の値が直前の `b` での値の定義可能な冪集合であることを表す。`Records`、`StepOf`、`PowOK` がこの主張の三部分を示す。
 <!--/-->
 
 <!--en-->
@@ -121,11 +133,11 @@ its members are constructible by transitivity of the class. So both directions
 ask for the same thing, `PowOK`{.Agda}, and a consumer at a stage discharges it
 with the successor identity.
 <!--zh-->
-`v` 是 `b` 处的阶段 (给定 `b` 以下的逼近 `f`)，当 `v` 的诸成员恰是「落在 `f` 于 `b` 中某个实参处所记录的某个取值的可定义幂集之中」的那些集合。三个相邻的存在量词承载它：那个实参 `c`、逼近在其处所记录的取值 `w`，以及该取值的可定义幂集 `d`。幂集必须**被绑定**，因为上一章交付的是关于它的一条描述、而不是指称它的一个词项；`DefAt` 说的是 `d` 是 `w` 的可定义幂集，故使用它的唯一办法就是对它所描述的那个东西作量化。
+`v` 是 `b` 处的层 (给定 `b` 以下的逼近 `f`)，当 `v` 的诸成员恰是「落在 `f` 于 `b` 中某个实参处所记录的某个取值的可定义幂集之中」的那些集合。这个陈述体现于三个相邻的存在量词：那个实参 `c`、逼近在其处所记录的取值 `w`，以及该取值的可定义幂集 `d`。幂集必须**被绑定**，因为上一章给出的只是关于它的一条描述、而不是指称它的一个词项；`DefAt` 说的是 `d` 是 `w` 的可定义幂集，故使用它的唯一办法就是对它所描述的那个东西作量化。
 
-整一步是**一次** `extAt`，而这是一项决定、不是图省事。阶段是一个集合，而凡取值为集合的递归，其每一条子句说的都是同一句话：这个取值恰是满足某个条件的那些东西之集。若手写成一对包含，那个条件就要出现两次、每条包含之下各一次，于是那三个存在量词被复制一份，此后对它们的每一次改动都得在两处各做一遍，而每一种读法都得由「互非逆」的两半重新拼起来。`extAt` 把条件只写一次，并把两种读法作为投影交回来，而它存在的意义恰在于此。
+整一步是**一次** `extAt`，这是一项设计决定，并非为了省事。层是一个集合，而凡取值为集合的递归，其每一条子句说的都是同一句话：这个取值恰是满足某个条件的那些东西之集。若手写成一对包含，那个条件就要出现两次、每条包含之下各一次，于是那三个存在量词被复制一份，此后对它们的每一次改动都得在两处各做一遍，而每一种读法都得由「互非逆」的两半重新拼起来。`extAt` 把条件只写一次，并把两种读法作为投影给出，它的意义正在于此。
 
-有一个旁条件随这一步一同旅行，而一条假设在两个方向上都把它解除。要满足这条描述，必须把可定义幂集**作为模型的元素**拿出来，因为对象语言的存在量词在 `L` 上取值；要把描述读回来，则需要 `DefAt` 的消去，而它的旁条件是「载体的诸可定义子集皆可构造」。前者蕴含后者：若 `𝒟ₒ w` 是 `L` 的元素，则由该类的传递性，它的诸成员皆可构造。故两个方向索取的是同一样东西，即 `PowOK`{.Agda}，而位于某个阶段处的消费方用后继恒等式把它解除。
+这一步带有一个旁条件，而同一条假设在两个方向上都能解除它。要满足这条描述，必须把可定义幂集**作为模型的元素**给出，因为对象语言的存在量词在 `L` 上取值；要把描述读回来，则需要使用 `DefAt` 的消去方向，其旁条件是「载体的诸可定义子集皆可构造」。前者蕴含后者：若 `𝒟ₒ w` 是 `L` 的元素，则由该类的传递性，它的诸成员皆可构造。因此，两个方向需要的是同一项假设 `PowOK`{.Agda}；在某一层使用它时，后继恒等式会解除这项条件。
 <!--/-->
 
 ```agda
@@ -167,11 +179,11 @@ PowOK b f γ = (c w : S) → Records b f γ c w → ⟨ isL (𝒟ₒ (fst w)) �
 <!--zh-->
 `StepAt-out` 从已满足的步骤中提取可定义幂集条件，`StepAt-in` 从该条件及所需定义域数据构造满足关系。`StepAt-back` 以后续证明所用的形式保留提取出的条件。
 <!--ja-->
-`StepAt-out` は満たされた段階から定義可能な冪集合の条件を取り出し、`StepAt-in` はその条件と必要な定義域データから充足を構成します。`StepAt-back` は取り出した条件を後の証明が使う形で保持します。
+`StepAt-out` は満たされた段階から定義可能な冪集合の条件を取り出し、`StepAt-in` はその条件と必要な定義域データから充足を構成する。`StepAt-back` は取り出した条件を後の証明が使う形で保持する。
 <!--/-->
 
 <!--en-->
-Reading the body is where the three existentials are spent, and each `PT.rec`
+Reading the body is where the three existentials are spent, and each `rec₁`
 below names the type of its payload. That is the law the Powerset chapter was
 written under and it is not a stylistic one: left to inference the payload is a
 metavariable standing for the satisfaction of a formula the elaborator has not
@@ -189,13 +201,20 @@ the step from both directions at once, since a set built by extension has to be
 re-entered member by member from both sides. The reading and the assembly of the
 body are shared between all three, so each projection is one line.
 <!--zh-->
-读体是那三个存在量词被花掉之处，而下面每一次 `PT.rec` 都为自己载荷的类型点名。这是上一章据以写下的规矩，且它不是文风问题：若交给推断，载荷就是一个元变元，代表着「某条公式的满足关系」，而消解器尚未对那条公式作出承诺，同样两行于是从两秒变成跑过两分钟。
+读体是消去那三个存在量词之处，下面每一次 `rec₁` 都明确写出自身载荷的类型。这是上一章已经采用的规则，并非文风选择：若交给推断，载荷会成为一个元变元，表示「某条公式的满足关系」，而消解器尚未确定是哪条公式；同样两行代码的检查时间便会从两秒增加到两分钟以上。
 
-装配体则是把同样三个存在量词填上。可定义幂集以 `PowOK`{.Agda} 所提供的那个模型元素供上，它自己的编码等式在那个元素处是 `refl`{.Agda}，而 `DefAt`{.Agda} 的引入别无所需。这一步的诸读法于是就是 `extAt`{.Agda} 的诸方向、把那两半插进去；而它们有三条而非两条：`StepAt-out`{.Agda} 把这一步的一个成员读作一份载荷，`StepAt-back`{.Agda} 把一份载荷放回去，而 `StepAt-in`{.Agda} 由两个方向一并造出这一步，因为一个以外延造出的集合，必须从两侧逐成员地重新进入。读体与装配体为三者所共用，故每个投影都只有一行。
+装配体则是把同样三个存在量词填上。可定义幂集由 `PowOK`{.Agda} 所提供的那个模型元素给出，它自己的编码等式在那个元素处是 `refl`{.Agda}，而 `DefAt`{.Agda} 的引入别无所需。这一步的诸读法于是就是 `extAt`{.Agda} 的诸方向：把那两半插进去；而它们有三条而非两条，`StepAt-out`{.Agda} 把这一步的一个成员读作一份载荷，`StepAt-back`{.Agda} 把一份载荷放回去，而 `StepAt-in`{.Agda} 由两个方向一并造出这一步，因为一个以外延造出的集合，必须从两侧逐成员地重新进入。读体与装配体为三者所共用，故每个投影都只有一行。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {n : ℕ} (v b f : Fin n) (γ : S ^ n) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     Φ : Formula S (suc n)
     Φ = ∃̇ (∃̇ (∃̇ (StepBody b f)))
@@ -220,7 +239,7 @@ Perf: `env` spelled out at both ends; via an abbreviation, 15 s per conversion.
 
     unfold : PowOK b f γ → (z : S)
            → ⟨ (z ∷ γ) ⊨ Φ ⟩ → ∥ StepOf b f γ z ∥₁
-    unfold ok z = PT.rec squash₁ viaArg
+    unfold ok z = rec₁ squash₁ viaArg
       where
       viaPow : (c w : S)
              → Σ[ d ∈ S ] ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨ StepBody b f ⟩
@@ -230,11 +249,11 @@ Perf: `env` spelled out at both ends; via an abbreviation, 15 s per conversion.
       viaVal : (c : S)
              → Σ[ w ∈ S ] ⟨ (w ∷ c ∷ z ∷ γ) ⊨ ∃̇ (StepBody b f) ⟩
              → ∥ StepOf b f γ z ∥₁
-      viaVal c (w , hw) = PT.rec squash₁ (viaPow c w) hw
+      viaVal c (w , hw) = rec₁ squash₁ (viaPow c w) hw
 
       viaArg : Σ[ c ∈ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (∃̇ (StepBody b f)) ⟩
              → ∥ StepOf b f γ z ∥₁
-      viaArg (c , hc) = PT.rec squash₁ (viaVal c) hc
+      viaArg (c , hc) = rec₁ squash₁ (viaVal c) hc
 
     fill : PowOK b f γ → (z : S) → StepOf b f γ z → ⟨ (z ∷ γ) ⊨ Φ ⟩
     fill ok z (c , (w , (rec , hz))) =
@@ -268,9 +287,11 @@ Perf: `env` spelled out at both ends; via an abbreviation, 15 s per conversion.
             → ((z : S) → StepOf b f γ z → ⟨ fst z ∈ fst (lookup v γ) ⟩)
             → ⟨ γ ⊨ StepAt v b f ⟩
   StepAt-in ok into back = extAt-in-both v Φ γ
-    (λ z z∈ → PT.rec (snd ((z ∷ γ) ⊨ Φ)) (fill ok z) (into z z∈))
-    (λ z h → PT.rec (snd (fst z ∈ fst (lookup v γ))) (back z) (unfold ok z h))
+    (λ z z∈ → rec₁ (snd ((z ∷ γ) ⊨ Φ)) (fill ok z) (into z z∈))
+    (λ z h → rec₁ (snd (fst z ∈ fst (lookup v γ))) (back z) (unfold ok z h))
 ```
+</div>
+</details>
 
 <!--en-->
 ## Approximations to the hierarchy sequence
@@ -285,7 +306,7 @@ Perf: `env` spelled out at both ends; via an abbreviation, 15 s per conversion.
 <!--zh-->
 `ApproxAt f a` 描述一个定义域为序数 `a` 的函数：它具有指定初值，且每个后继处的取值都由 `StepAt` 关联。`GraphAt` 以存在量词封装这类函数，其读取引理则揭示定义域、取值与步骤方程。
 <!--ja-->
-`ApproxAt f a` は、順序数 `a` を定義域とし、指定された初期値をもち、各後者での値が `StepAt` によって結ばれる関数を記述します。`GraphAt` はそのような関数を存在量化で包装し、読取り補題は定義域、値、段階方程式を示します。
+`ApproxAt f a` は、順序数 `a` を定義域とし、指定された初期値をもち、各後者での値が `StepAt` によって結ばれる関数を記述する。`GraphAt` はそのような関数を存在量化で包装し、読取り補題は定義域、値、段階方程式を示す。
 <!--/-->
 
 <!--en-->
@@ -315,22 +336,30 @@ recorded value is a step. The introduction is here rather than at the call site
 for the reason every reading is: it discharges an adequacy, and it must do so
 at a variable environment.
 <!--zh-->
-两个合取项，没有第三个。`f` 定义在 `a` 上，且 `f` 所记录的每个取值都是「在那个实参处、由 `f` 自身算出的那一步」。第二个合取项无须加上「实参落在 `a` 中」这道防护：第一个合取项已经在两个方向上把定义域钉在 `a` 上，故凡记录了东西的实参都是 `a` 的成员，再说一遍只会把句子拉长。
+两个合取项，没有第三个。`f` 定义在 `a` 上，且 `f` 所记录的每个取值都是「在那个实参处、由 `f` 自身算出的那一步」。第二个合取项无须加上「实参落在 `a` 中」这一限制：第一个合取项已经在两个方向上把定义域限制为 `a`，故凡记录了东西的实参都是 `a` 的成员，再说一遍只会把句子拉长。
 
-这一对是一条隶属**等价**，而这比看上去更要紧。若反过来陈述为「对 `a` 中的每个实参，仅仅存在一个取值是那里的那一步」，这句话就容许 `f` 在正确的对之外还持有一些垃圾对，故它并不确定 `f`，那条存在性断言不是命题，而针对它的归纳需要一条内部的函数外延性引理，才能从两个逼近走到一个。作为等价，动机是命题，而那条引理根本无须写下。
+这一对是一条隶属**等价**，而这比看上去更要紧。若反过来陈述为「对 `a` 中的每个实参，仅仅存在一个取值是那里的那一步」，这句话就容许 `f` 在正确的对之外还带有多余的对，故它并不确定 `f`，那条存在性断言不是命题，而针对它的归纳需要一条内部的函数外延性引理，才能从两个逼近得到一个。作为等价，动机是命题，而那条引理根本无须写下。
 
-此处**刻意没有单值性合取项**。它断言不出第二个合取项尚未给出的任何东西：若在同一个实参处记录了两个取值，则两者都是那个实参处的那一步，而那一步是一条集合等式，同成员的两个集合相等。带上它，等于拿三个置于满足关系之下的全称量词去换一条推论。
+此处**刻意没有单值性合取项**。它断言不出第二个合取项尚未给出的任何东西：若在同一个实参处记录了两个取值，则两者都是那个实参处的那一步，而那一步是一条集合等式，同成员的两个集合相等。若加上它，等于拿三个置于满足关系之下的全称量词去换一条推论。
 
-三个投影就是消费方要问的三个问题：有条目的实参在定义域中、定义域中的实参有条目、被记录的取值是一步。引入之所以放在此处而不放在调用处，理由与每一条读式相同：它解除一次充分性，而那必须在变元环境上做。
+这三个投影就是使用这些定义的人要问的三个问题：有条目的实参在定义域中、定义域中的实参有条目、被记录的取值是一步。把引入放在此处而不放在调用处，理由与每一条读式相同：它解除一次充分性，而那必须在变元环境上做。
 <!--/-->
 
 ```agda
 private
   sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
   sh2 i = suc (suc i)
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module RecShape (Step : ∀ {n} → Fin n → Fin n → Fin n → Formula S n) where
+```
+</summary>
+<div class="submodule-fold-content">
 
+```agda
   Domain₀ : S → V ℓ → Type (ℓ-suc ℓ)
   Domain₀ h B = (c z : S) → ⟨ pr (fst c) (fst z) ∈ fst h ⟩ → ⟨ fst c ∈ B ⟩
 
@@ -341,8 +370,17 @@ module RecShape (Step : ∀ {n} → Fin n → Fin n → Fin n → Formula S n) w
 
   GraphAt : ∀ {n} → Fin n → Fin n → Formula S n
   GraphAt w b = ∃̇ (ApproxAt zero (suc b) ∧̇ Step (suc w) (suc b) zero)
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
   module _ {n : ℕ} (f a : Fin n) (γ : S ^ n) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     ApproxAt-dom : ⟨ γ ⊨ ApproxAt f a ⟩ → Domain₀ (lookup f γ) (fst (lookup a γ))
     ApproxAt-dom h = domAt-out f a γ (h .fst)
 
@@ -363,8 +401,19 @@ module RecShape (Step : ∀ {n} → Fin n → Fin n → Fin n → Formula S n) w
                 → ⟨ γ ⊨ ApproxAt f a ⟩
     ApproxAt-in hd hs = hd , λ c z p → hs c z
       (subst ⟨_⟩ (appAt-adequate (sh2 f) (suc zero) zero (z ∷ c ∷ γ)) p)
+```
+</div>
+</details>
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
   module _ {n : ℕ} (w b : Fin n) (γ : S ^ n) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     GraphOf : Type (ℓ-suc ℓ)
     GraphOf = Σ[ f ∈ S ] ( ⟨ (f ∷ γ) ⊨ ApproxAt zero (suc b) ⟩
                          × ⟨ (f ∷ γ) ⊨ Step (suc w) (suc b) zero ⟩ )
@@ -375,12 +424,24 @@ module RecShape (Step : ∀ {n} → Fin n → Fin n → Fin n → Formula S n) w
 
     Graph-out : ⟨ γ ⊨ GraphAt w b ⟩ → ∥ GraphOf ∥₁
     Graph-out h = h
-
+```
+</div>
+</details>
+```agda
   PairGraphAt : ∀ {n} → Fin n → Fin n → Formula S n
   PairGraphAt e c = ∃̇ (prAtL (suc e) (suc c) zero ∧̇ GraphAt zero (suc c))
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
   module _ {n : ℕ} (e c : Fin n) (γ : S ^ n)
            (φ : Formula S n) (qφ : φ ≡ PairGraphAt e c) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     PairOf : Type (ℓ-suc ℓ)
     PairOf = Σ[ z ∈ S ] ( (fst (lookup e γ) ≡ pr (fst (lookup c γ)) (fst z))
                         × ⟨ (z ∷ γ) ⊨ GraphAt zero (suc c) ⟩ )
@@ -392,15 +453,20 @@ module RecShape (Step : ∀ {n} → Fin n → Fin n → Fin n → Formula S n) w
         (sym (prAtL-adequate (suc e) (suc c) zero (z ∷ γ))) q , hg) ∣₁
 
     PairGraph-out : ⟨ γ ⊨ φ ⟩ → ∥ PairOf ∥₁
-    PairGraph-out h = PT.map
+    PairGraph-out h = map₁
       (λ { (z , (hq , hg)) →
         z , (subst ⟨_⟩ (prAtL-adequate (suc e) (suc c) zero (z ∷ γ)) hq , hg) })
       (subst (λ ψ → ⟨ γ ⊨ ψ ⟩) qφ h)
+```
+</div>
+</details>
 
+</div>
+</details>
+```agda
 open RecShape StepAt public renaming ( GraphAt to LsetGraphAt
                                      ; Graph-in to LsetGraph-in
                                      ; Graph-out to LsetGraph-out )
-
 ```
 
 <!--en-->
@@ -416,7 +482,7 @@ open RecShape StepAt public renaming ( GraphAt to LsetGraphAt
 <!--zh-->
 `PairGraphAt` 识别由序数实参与逼近在该处所赋取值组成的有序对。最后的图公式恰好汇集这些有序对，把逐点逼近变成表示层级序列的集合。
 <!--ja-->
-`PairGraphAt` は、順序数の引数と近似がそこで割り当てる値との対を認識します。最後のグラフ論理式はこれらの対だけを集め、各点での近似を階層列を表す集合にします。
+`PairGraphAt` は、順序数の引数と近似がそこで割り当てる値との対を認識する。最後のグラフ論理式はこれらの対だけを集め、各点での近似を階層列を表す集合にする。
 <!--/-->
 
 <!--en-->
@@ -453,13 +519,13 @@ definable-powerset description inside it. Generic in the slots the readings neve
 meet that question, and the closed sentence is one unfolding away,
 and the concrete sentence is one unfolding away.
 <!--zh-->
-在逼近上的一个存在量词，其下是本章为之而写的那两个合取项：`f` 是那个实参上的一个逼近，而那个取值是「在那个实参处、由 `f` 算出的那一步」。取值站在第一位、实参站在第二位，这正是模型的替换字段读一个图所用的顺序，而 `LsetGraph`{.Agda} 就是把那两位填好之后的那个句子。
+在逼近上有一个存在量词，其下是本章为之而写的两个合取项：`f` 是那个实参上的一个逼近，而那个取值是「在那个实参处、由 `f` 算出的那一步」。取值排在第一位，实参排在第二位，这正是模型的替换字段读一个图时所用的顺序；`LsetGraph`{.Agda} 就是把这两个分量填好之后的那个句子。
 
-逼近被绑定，而这是不得不然。一个图不可以点名它所定义的对象，且仅当某物已知是 `L` 的元素时，它才可以断言该物存在，因为满足关系是在模型处读的。逼近正是这样一样东西：它是由较低的诸实参经替换收集起来的对之集，而不是它被用来描述的那座塔。消费方供上一个；图只说仅仅存在一个。
+逼近被绑定，而且必须如此。一个图不可以点名它所定义的对象；且仅当某物已知是 `L` 的元素时，它才可以断言该物存在，因为满足关系是在模型处读的。逼近正是这样：它是由较低的诸实参经替换收集起来的对之集，而不是它所描述的那座塔。消费方提供一个逼近，而图只断言存在一个。
 
-两种读法各只一行，因为被满足的存在量词**就是**一个截断的 sigma，被满足的合取**就是**一个对。它们买到的不是证明，而是那个名字与那一位：`GraphOf`{.Agda} 把载荷的类型写了出来、不交给推断，而两种读法都站在一个变元环境的**变元**位上，故消费方是去实例化它们，而不是去与它们作转换。
+两种读法各只一行，因为被满足的存在量词**就是**一个截断的 sigma，被满足的合取**就是**一个对。它们带来的不是证明，而是那个名字与那个分量：`GraphOf`{.Agda} 把载荷的类型写了出来，不交给推断；两种读法都占据一个变元环境的**变元**位，故消费方是去实例化它们，而不是与它们作转换。
 
-命名就是本节的全部代价，而这个数字值得留存，因为对它的第一次诊断是错的。若把图以它那个闭句别名来称呼，同样两行花掉了本章 130 秒中的 98 秒。当初怪罪的是那两位，而它们是清白的：下一章一次隔离测量把「读式落在完全具体的位上」量到十五毫秒，而把「同一条读式对着一个别名」量到五十一秒。真正花钱的是「判定别名的满足关系与它展开式的满足关系相等」，而 Agda 解决它的办法，是把一个内部装着整条可定义幂集描述的满足关系正规化。落在变元位上，诸读式根本碰不到这个问题，而那个闭句只差一次展开。
+命名是本节的全部代价，这个数字值得留存，因为对它的第一次诊断是错的。若把图以它那个闭句别名来称呼，同样两行占掉了本章 130 秒中的 98 秒。当初被怪罪的是那两个分量，而它们是清白的：下一章一次隔离测量把「读式落在完全具体的位上」量到十五毫秒，把「同一条读式对着一个别名」量到五十一秒。真正耗时的是「判定别名的满足关系与它展开式的满足关系相等」，而 Agda 解决它的办法，是把一个内部装着整条可定义幂集描述的满足关系正规化。落在变元位上，诸读式根本不会遇到这个问题，而那个闭句只差一次展开。
 <!--/-->
 
 <!--en-->
@@ -473,9 +539,9 @@ and the concrete sentence is one unfolding away.
 <!--en-->
 The resulting set-coded graph records the successive constructible stages up to an ordinal bound, with the step relation already expressed by the definable-power-set formula needed for later internal descriptions.
 <!--zh-->
-所得集合编码图记录直到某个序数界为止的逐次可构造阶段，其中步骤关系已经由后续内部描述所需的可定义幂集公式表达。
+所得集合编码图记录直到某个序数界为止的逐次可构造层，其中步骤关系已经由后续内部描述所需的可定义幂集公式表达。
 <!--ja-->
-得られた集合符号化グラフは、ある順序数の限界までの構成可能段階を順に記録し、その段階関係は後の内部記述に必要な定義可能な冪集合の論理式ですでに表されています。
+得られた集合符号化グラフは、ある順序数の限界までの構成可能段階を順に記録し、その段階関係は後の内部記述に必要な定義可能な冪集合の論理式ですでに表されている。
 <!--/-->
 
 <!--en-->
@@ -514,11 +580,11 @@ the preceding coding chapters were written under, that an adequacy is discharged
 variable argument, holds for a **statement** exactly as it does for a
 substitution.
 <!--zh-->
-`LsetGraph`{.Agda} 是对象语言中「取值是实参处的阶段」这个句子，写下来时不点名任何阶段、任何塔、任何序数。`StepAt`{.Agda} 是一次 `extAt`{.Agda} 罩住三个相邻的存在量词，即那个实参、在其处所记录的取值，以及它的可定义幂集；`ApproxAt`{.Agda} 是两个合取项，即定义域与那条步进条件，再无其他。
+`LsetGraph`{.Agda} 是对象语言中「取值是实参处的层」这个句子，写下来时不点名任何层、任何塔、任何序数。`StepAt`{.Agda} 是一次 `extAt`{.Agda} 罩住三个相邻的存在量词，即那个实参、在其处所记录的取值，以及它的可定义幂集；`ApproxAt`{.Agda} 是两个合取项，即定义域与那条步进条件，再无其他。
 
-此处没有任何东西被证两遍。可定义幂集以「落在一位上的描述」的形式从上一章到来，并按交付时的原样使用；函数机器从 `appAt`{.Agda} 与 `domAt`{.Agda} 上读出；而那一步的两种读法就是 `extAt`{.Agda} 自己的那两个。本章所贡献的是形状：一个查阅逼近、而非查阅塔的图，而那是一个图被允许拥有的唯一形状。
+此处没有任何东西被证两遍。可定义幂集以「落在一位上的描述」的形式来自上一章，并按既有形式直接使用；函数机器从 `appAt`{.Agda} 与 `domAt`{.Agda} 上读出；而那一步的两种读法就是 `extAt`{.Agda} 自己的那两个。本章所贡献的是形状：一个查阅逼近而非查阅塔的图，而那是一个图被允许拥有的唯一形状。
 
-有两条裁定被记录在读者与之相遇之处。那一步是一条隶属等价，而非一个单向的收集，这使即将到来的那场归纳的动机保持为命题，并把一条内部的函数外延性引理整个从路线上移除。以及，没有单值性合取项，因为步进条件已经把「在一个实参处记录的每个取值」钉住了，故单值性是一条推论、不是一条假设。
+有两条裁定被记录在读者与之相遇之处。那一步是一条隶属等价，而非一个单向的收集，这使即将到来的那场归纳的动机保持为命题，并把一条内部的函数外延性引理整个从证明路线中省去。此外，没有单值性合取项，因为步进条件已经唯一确定了「在一个实参处记录的每个取值」，故单值性是一条推论，不是一条假设。
 
-一次测量，而紧随本章的下一章更正了它的诊断。本章曾经花掉的每一秒，都是「同一样东西的两种写法」之间的一次转换，而 Agda 每一次都用「把一个内部装着整条可定义幂集描述的满足关系正规化」来作答：两条读法对着图的那个闭句别名而取，98 秒；每一处「假设把环境写开、而应用把它藏在一个缩写背后」，各 15 秒。具体位不是那个机制，它们分文不取。写成两侧是同一个表达式之后，本章在两秒之内、而不是 130 秒检查完毕，数学分毫未改。前几章据以写下的那条规矩，即充分性在变元实参处解除，对一条**陈述**成立，与它对一次代换成立完全一样。
+一次测量，而紧随本章的下一章更正了它的诊断。本章曾经花掉的每一秒，都是「同一样东西的两种写法」之间的一次转换，而 Agda 每一次都以「把一个内部装着整条可定义幂集描述的满足关系正规化」来应对：两条读法对着图的那个闭句别名而取，98 秒；每一处「假设把环境写开，而应用把它藏在一个缩写背后」，各 15 秒。具体位不涉及那个机制，几乎不耗时。写成两侧是同一个表达式之后，本章在两秒之内、而不是 130 秒检查完毕，数学分毫未改。前几章据以写下的那条规矩，即充分性在变元实参处解除，对一条**陈述**成立，与它对一次代换成立完全一样。
 <!--/-->

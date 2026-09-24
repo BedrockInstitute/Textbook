@@ -1,3 +1,7 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # Quantifying over coded pairs and finite formula families
 <!--zh-->
@@ -6,37 +10,23 @@
 # 符号化された順序対の成分と有限論理式族を量化する
 <!--/-->
 
-<!--en-->
-This chapter supplies the shared finite-slot machinery used by coded formulas.
-It names deeply nested slots, folds finite families into conjunctions and
-disjunctions, and defines bounded formulas that unpack coded pairs together with
-readers that hide their container witnesses.
-<!--zh-->
-本章提供码化公式共用的有穷槽位工具：为深层嵌套的槽位命名，把有穷公式族折叠成合取与析取，并定义拆出码化有序对分量的有界公式及隐藏容器见证的读式。
-<!--ja-->
-本章では、符号化された論理式が共有する有限スロットの道具を整備する。深く入れ子になったスロットに名前を付け、有限論理式族を連言と選言へ畳み込み、符号化された順序対の成分を取り出す有界論理式と、容器の証人を隠す読み補題を与える。
-<!--/-->
+```agda
+open import Base.Prelude
+```
 
 <!--en-->
-Coded syntax repeatedly quantifies over the components of a pair. Building on
-the coding vocabulary and pair expressions, this chapter develops the shared
-slot arithmetic, bounded formulas and semantic readers for those quantifiers.
-The tower specification is the first consumer; code-domain, satisfaction-clause
-and coded-graph chapters then reuse the same readers. Each can state its
-mathematics in terms of components without repeating the container witnesses
-required by bounded syntax.
+Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
 <!--zh-->
-码化语法需要反复量化一个配对的分量。本章以码化词汇与配对表达式为基础，构造这些量词共用的槽位运算、有界公式与语义读式。塔规格首先消费这些读式，随后码域、满足子句与码化图的章节继续复用。它们都可以按分量陈述数学内容，无须重复有界语法所需的容器见证。
+固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-
 module L.Coding.Quantification {ℓ : Level} where
+```
 
+```agda
 open import FOL.ZFStructure using ( module hPropStructure )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
@@ -53,14 +43,33 @@ open import L.Coding.Model {ℓ} using ( prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} using ( sucAtL; sucAtL-adequate )
 open import L.Coding.Model {ℓ} using ( container )
 import L.Coding.Expressions {ℓ} as CodingExpressions
-module E = CodingExpressions.PairExpression
+```
 
-open import Cubical.Data.Nat using ( _+_ )
-open import Cubical.Data.Vec using ( _∷_; lookup )
-open import Cubical.Data.Sigma using ( _×_ )
-open import Cubical.Data.Sum using ( inl; inr )
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁; ∣_∣₁; squash₁ )
+<!--en-->
+This chapter supplies the shared finite-slot machinery used by coded formulas.
+It names deeply nested slots, folds finite families into conjunctions and
+disjunctions, and defines bounded formulas that unpack coded pairs together with
+readers that hide their container witnesses.
+<!--zh-->
+本章提供码化公式共用的有穷槽位工具：为深层嵌套的槽位命名，把有穷公式族折叠成合取与析取，并定义拆出码化有序对分量的有界公式及隐藏容器见证的读式。
+<!--ja-->
+本章では、符号化された論理式が共有する有限スロットの道具を整備する。深く入れ子になったスロットに名前を付け、有限論理式族を連言と選言へ畳み込み、符号化された順序対の成分を取り出す有界論理式と、容器の証人を隠す読み補題を与える。
+<!--/-->
+
+<!--en-->
+Coded syntax repeatedly quantifies over the components of a pair. Building on
+the coding vocabulary and pair expressions, this chapter develops the shared
+slot arithmetic, bounded formulas and semantic readers for those quantifiers.
+The tower specification uses these readers first; code-domain, satisfaction-clause
+and coded-graph chapters then reuse the same readers. Each can state its
+mathematics in terms of components without repeating the container witnesses
+required by bounded syntax.
+<!--zh-->
+码化语法需要反复量化一个配对的分量。本章以码化词汇与配对表达式为基础，构造这些量词共用的槽位运算、有界公式与语义读式。塔规格最先使用这些读式，随后码域、满足子句与码化图诸章继续复用。它们都能按分量陈述数学内容，无须重复有界语法所需的容器见证。
+<!--/-->
+
+```agda
+module E = CodingExpressions.PairExpression
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( ⁅_,_⁆; ⁅_⁆s; module InfinitySet )
@@ -85,7 +94,7 @@ The shift operation and named inner slots organize deeply nested binders, while
 the pair and successor readers turn their atomic formulas back into set
 equalities.
 <!--zh-->
-移位运算与具名内部槽位组织深层嵌套的绑定，而有序对与后继读式把相应原子公式读回集合等式。
+移位运算与具名内部槽位组织深层嵌套的绑定，而有序对与后继读式把相应原子公式读回为集合等式。
 <!--ja-->
 シフト演算と名前の付いた内側のスロットが深く入れ子になった束縛子を整理し、順序対と後者の読み補題が対応する原子論理式を集合の等しさへ戻す。
 <!--/-->
@@ -125,7 +134,6 @@ sndS x u v e = down (down x ⁅ u , v ⁆ (subst (λ z → ⟨ ⁅ u , v ⁆ ∈
 ```
 
 ```agda
-
 sh : ∀ {m} (k : ℕ) → Fin m → Fin (k + m)
 sh zero i = i
 sh (suc k) i = suc (sh k i)
@@ -200,8 +208,17 @@ bigOr 0 φ = φ zero
 bigOr (suc n) φ = φ zero ∨̇ bigOr n (λ k → φ (suc k))
 bigAnd 0 φ = φ zero
 bigAnd (suc n) φ = φ zero ∧̇ bigAnd n (λ k → φ (suc k))
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module _ {m : ℕ} (γ : S ^ m) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   bigOr-in : (n : ℕ) (φ : Fin (suc n) → Formula S m) (k : Fin (suc n))
            → ⟨ γ ⊨ φ k ⟩ → ⟨ γ ⊨ bigOr n φ ⟩
   bigOr-in 0 φ zero h = h
@@ -211,9 +228,9 @@ module _ {m : ℕ} (γ : S ^ m) where
   bigOr-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨ bigOr n φ ⟩
             → ∥ Σ[ k ∈ Fin (suc n) ] ⟨ γ ⊨ φ k ⟩ ∥₁
   bigOr-out 0 φ h = ∣ zero , h ∣₁
-  bigOr-out (suc n) φ = PT.rec squash₁
+  bigOr-out (suc n) φ = rec₁ squash₁
     (λ { (inl h) → ∣ zero , h ∣₁
-       ; (inr h) → PT.map (λ { (k , hk) → suc k , hk }) (bigOr-out n (λ j → φ (suc j)) h) })
+       ; (inr h) → map₁ (λ { (k , hk) → suc k , hk }) (bigOr-out n (λ j → φ (suc j)) h) })
 
   bigAnd-in : (n : ℕ) (φ : Fin (suc n) → Formula S m)
             → ((k : Fin (suc n)) → ⟨ γ ⊨ φ k ⟩) → ⟨ γ ⊨ bigAnd n φ ⟩
@@ -226,6 +243,8 @@ module _ {m : ℕ} (γ : S ^ m) where
   bigAnd-out (suc n) φ h zero = h .fst
   bigAnd-out (suc n) φ h (suc k) = bigAnd-out n (λ j → φ (suc j)) (h .snd) k
 ```
+</div>
+</details>
 
 <!--en-->
 ## Bounded atoms and successor semantics
@@ -279,7 +298,7 @@ The four macros `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda}, and
 `bothAll`{.Agda} bind pair components through an internal container, in
 existential and universal forms that remain Δ₀.
 <!--zh-->
-四个宏 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 与 `bothAll`{.Agda} 通过内部容器绑定有序对分量，并以保持为 Δ₀ 的存在与全称形式给出。
+四个宏 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 与 `bothAll`{.Agda} 通过内部容器绑定有序对分量；它们给出的存在与全称形式均保持为 Δ₀。
 <!--ja-->
 四つのマクロ `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} は内部の容器を通して順序対の成分を束縛し、Δ₀ のままの存在形と全称形を与える。
 <!--/-->
@@ -322,8 +341,17 @@ bothAll x body =
 
 Δ₀-bothAll : ∀ {m} (x : Fin m) (body : Formula S (3 + m)) → Δ₀ body → Δ₀ (bothAll x body)
 Δ₀-bothAll x body d = δ-∀∈ (δ-∀∈ (δ-∀∈ (δ-⇒ (Δ₀-prAtL (sh 3 x) i1 i0) d)))
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : S ^ m) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     X = fst (lookup x γ)
     U = fst (lookup u γ)
@@ -343,7 +371,7 @@ data, recording that suitable components merely exist; the universal readers
 instead accept explicit components. The corresponding `in` lemmas rebuild
 satisfaction from explicit data, using pair injectivity to pin the values.
 <!--zh-->
-存在式的 `out` 引理从满足关系返回分量数据的命题截断，只记录合适分量的仅仅存在性；全称式读引理则接收明确分量。相应的 `in` 引理从明确数据重建满足关系，并用有序对的单射性钉住取值。
+存在式的 `out` 引理从满足关系返回分量数据的命题截断，只记录合适分量的仅仅存在性；全称式读引理则接收明确的分量。相应的 `in` 引理从明确的数据重建满足关系，并应用有序对的单射性得到相应的取值等式。
 <!--ja-->
 存在形の `out` 補題は充足関係から成分データの命題的切り詰めを返し、適切な成分が単に存在することだけを記録する。全称形の読み補題は明示された成分を受け取る。対応する `in` 補題は明示されたデータから充足関係を再構成し、順序対の単射性で値を確定する。
 <!--/-->
@@ -353,7 +381,7 @@ Out: the witness's second component is pinned by pair injectivity.
 ```agda
   sndEx-out : ⟨ γ ⊨ sndEx x u body ⟩
             → ∥ Σ[ v ∈ S ] Σ[ s ∈ S ] ((X ≡ pr U (fst v)) × ⟨ (v ∷ s ∷ γ) ⊨ body ⟩) ∥₁
-  sndEx-out = PT.rec squash₁ (λ { (s , (s∈ , h)) → PT.map
+  sndEx-out = rec₁ squash₁ (λ { (s , (s∈ , h)) → map₁
     (λ { (v , (v∈ , (e , hb))) → v , s , (pr-out (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e , hb) })
     h })
 
@@ -370,16 +398,27 @@ Out: the witness's second component is pinned by pair injectivity.
                → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩)
             → ⟨ γ ⊨ sndAll x u body ⟩
   sndAll-in k s s∈ v v∈ e = k v s s∈ v∈ (pr-out (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e)
+```
+</div>
+</details>
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : S ^ m) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     X = fst (lookup x γ)
 
   bothEx-out : ⟨ γ ⊨ bothEx x body ⟩
              → ∥ Σ[ u ∈ S ] Σ[ v ∈ S ] Σ[ s ∈ S ]
                  ((X ≡ pr (fst u) (fst v)) × ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩) ∥₁
-  bothEx-out = PT.rec squash₁ (λ { (s , (s∈ , h)) → PT.rec squash₁
-    (λ { (u , (u∈ , h')) → PT.map
+  bothEx-out = rec₁ squash₁ (λ { (s , (s∈ , h)) → rec₁ squash₁
+    (λ { (u , (u∈ , h')) → map₁
       (λ { (v , (v∈ , (e , hb))) → u , v , s , (pr-out (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e , hb) })
       h' })
     h })
@@ -399,6 +438,8 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : S ^ m) where
              → ⟨ γ ⊨ bothAll x body ⟩
   bothAll-in k s s∈ u u∈ v v∈ e = k u v s s∈ u∈ v∈ (pr-out (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e)
 ```
+</div>
+</details>
 
 <!--en-->
 ## Supplying the container witnesses
@@ -421,9 +462,16 @@ callers to reason only about its components.
 Supplying the junk: a pair at a slot, with its components as
 elements, fills any of the four.
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {m : ℕ} (x : Fin m) (γ : S ^ m) (u v : S)
          (e : fst (lookup x γ) ≡ pr (fst u) (fst v)) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     c = container (lookup x γ) u v e
 
@@ -447,6 +495,8 @@ module _ {m : ℕ} (x : Fin m) (γ : S ^ m) (u v : S)
   useBoth body h = bothAll-out x body γ h u v (c .fst) (c .snd .fst) (c .snd .snd .fst)
     (c .snd .snd .snd) e
 ```
+</div>
+</details>
 
 <!--en-->
 ## Recap

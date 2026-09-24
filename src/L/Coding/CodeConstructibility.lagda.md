@@ -1,3 +1,7 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # Constructible codes and subformula trees
 <!--zh-->
@@ -6,12 +10,44 @@
 # 構成可能なコードと部分式の木
 <!--/-->
 
+```agda
+open import Base.Prelude
+```
+
+<!--en-->
+Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
+<!--zh-->
+固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
+<!--/-->
+
+```agda
+module L.Coding.CodeConstructibility {ℓ : Level} where
+```
+
+```agda
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax
+  using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
+        ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
+open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
+open import V.Coding {ℓ} using ( pr; pr-inj; module VCode )
+open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; IsOrd; Lset )
+open import L.Coding.Model {ℓ} using ( prʟ; prʟ-fst )
+open import L.Coding.Expressions {ℓ} using ( numL )
+open import L.Axioms.Numerals {ℓ} using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
+open import L.Coding.Environment {ℓ} using ( env )
+open import L.Axioms.Basic {ℓ} using ( finSet; module FinOf )
+open import V.Model {ℓ} using ( pair-singleton; pair-spec; union-spec )
+```
+
 <!--en-->
 This chapter proves that term codes, formula codes, and finite environment graphs belong to `L`, then builds a constructible tree that gathers data over every subformula and characterizes its members.
 <!--zh-->
 本章证明词项编码、公式编码与有穷环境图属于 `L`，再构造一棵可构造的树，汇集每个子公式上的数据并刻画其成员。
 <!--ja-->
-本章では項のコード、論理式のコード、有限環境のグラフが `L` に属することを証明し、さらに各部分式上のデータを集める構成可能な木を作って、その要素を特徴づけます。
+本章では項のコード、論理式のコード、有限環境のグラフが `L` に属することを証明し、さらに各部分式上のデータを集める構成可能な木を作って、その要素を特徴づける。
 <!--/-->
 
 <!--en-->
@@ -34,45 +70,17 @@ the definable powerset construction.
 <!--zh-->
 一个码是由配对数码造出的遗传有穷集，故它理应是 `L` 的元素，而本章就这么说。证明是沿公式构造子的一次归纳，里面什么也没有；但这条陈述使后续章节能把码当作模型的寻常元素，而非当作恰好躺在那里的层级集合。
 
-它比看上去要紧。一个在 `L` 中内化的递归，其定义域取自 `L` **诸元素**的小族，而此处那个族就是诸码；而一个把码点名为常元的图，需要那个码是模型的元素，因为模型的对象语言没有别种常元。这两项要求都是这一条引理。
+它比看上去要紧。一个在 `L` 中内化的递归，其定义域取自 `L` **诸元素**的小族，而此处那个族就是诸码；一个把码点名为常元的图，需要那个码是模型的元素，因为模型的对象语言没有别种常元。这两项要求都是这一条引理。
 
 本章建立单个码的可构造性。可构造字母表上的全体码之集，由后面的 `L.Coding.CodeSet`{.Agda} 构造为 `AllCodes`{.Agda}，为可定义幂集的构造提供内部语法定义域。
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-
-module L.Coding.CodeConstructibility {ℓ : Level} where
-
-open import FOL.ZFStructure using ( module hPropStructure )
-
-open import FOL.Syntax
-  using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
-        ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Coding {ℓ} using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; IsOrd; Lset )
-open import L.Coding.Model {ℓ} using ( prʟ; prʟ-fst )
-open import L.Coding.Expressions {ℓ} using ( numL )
-open import L.Axioms.Numerals {ℓ} using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
-open import L.Coding.Environment {ℓ} using ( env )
-open import L.Axioms.Basic {ℓ} using ( finSet; module FinOf )
-
-open import Cubical.Data.FinData using ( toℕ )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_; setIsSet )
 open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( ⁅_⁆s; ⁅_,_⁆; ⋃_; _∪_; module InfinitySet )
-open import Cubical.Data.Sum using ( _⊎_; inl; inr )
-open import Cubical.Data.Unit using ( Unit*; tt* )
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∣_∣₁; ∥_∥₁; squash₁ )
-open import V.Model {ℓ} using ( pair-singleton; pair-spec; union-spec )
 open InfinitySet using ( #_; sucV )
 
-open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ using ( S )
 ```
 
@@ -89,21 +97,17 @@ open hPropStructure 𝒮ʟ using ( S )
 <!--zh-->
 `prL` 证明可构造性在编码配对下封闭，`tagL` 再把它特化为数码标签。这两条引理覆盖每个语法构造子的外层形状。
 <!--ja-->
-`prL` は符号化された対を作る操作について構成可能性が閉じていることを示し、`tagL` はそれを数項のタグに特殊化します。この二補題がすべての構文構成子の外形を扱います。
+`prL` は符号化された対を作る操作について構成可能性が閉じていることを示し、`tagL` はそれを数項のタグに特殊化する。この二補題がすべての構文構成子の外形を扱う。
 <!--/-->
 
 <!--en-->
-A numeral is constructible for the same reason, and was needed a chapter earlier,
-so it lives there. A pair is
-constructible because the model has pairing and the same equation reads it back.
-A tag is a pair with a numeral on the left, so it is both.
+A numeral is constructible for the same reason, but the result was already used a chapter earlier, so its proof is given there. A pair is constructible because the model has pairing, and the same equation reads it back. A tag is a pair with a numeral on the left, so it is both.
 
-Both are the same two-line move: build the thing inside the model, then transport
-its membership along the equation saying that reading it out gives the thing.
+Both are the same two steps: build the thing inside the model, then transport its membership along the equation saying that reading it out gives the thing.
 <!--zh-->
-数码可构造同理，而它早一章就被需要，故住在那里。对可构造，因为模型有配对，而同一条等式把它读回来。标签是左边放数码的对，故两者兼得。
+数码的可构造性同理，但这一结果早一章就已被用到，故其证明放在那一章。有序对可构造，因为模型有配对，而同一条等式又把它读回来；标签是左边放数码的对，故两者兼得。
 
-两者都是同样的两行动作：先在模型内部把东西造出来，再沿「读出来就是那个东西」这条等式把它的隶属关系搬过去。
+两者都是同样的两步：先在模型内部把它构造出来，再沿「读出来就是那个东西」这条等式把它的隶属关系搬过去。
 <!--/-->
 
 ```agda
@@ -129,38 +133,32 @@ Assuming each constant denotes a constructible set, `codeTmL` and `codeL` prove 
 <!--zh-->
 假设每个常元都指称一个可构造集合，`codeTmL` 与 `codeL` 通过结构归纳证明每个映射后的词项编码和公式编码都可构造。
 <!--ja-->
-各定数が構成可能集合を表すと仮定し、`codeTmL` と `codeL` は構造帰納法により、写像後のすべての項と論理式のコードが構成可能であることを示します。
+各定数が構成可能集合を表すと仮定し、`codeTmL` と `codeL` は構造帰納法により、写像後のすべての項と論理式のコードが構成可能であることを示す。
 <!--/-->
 
 <!--en-->
-Terms first. A term is a variable or a constant, and the two are the two tags
-that terms carry: a numeral for the variable's index, and the constant's own set
-for a constant. So a code is constructible provided the constants it names are,
-and the induction takes that as its hypothesis rather than assuming there are
-none.
+Terms first. A term is a variable or a constant, and the two are the two tags that terms carry: a numeral for the variable's index, and the constant's own set for a constant. So a code is constructible provided the constants it names are, and the induction takes that as its hypothesis rather than assuming there are none.
 
-That generality costs one clause and buys the parameters. A formula whose
-constants are members of a stage codes to a set of `L` exactly as a
-parameter-free one does, which is what lets the recursion below range over the
-formulas the constructible hierarchy is actually built from. The parameter-free
-case is the instance at the empty type.
+That generality takes one extra clause and covers the parameters. A formula whose constants are members of a stage codes to a set of `L` exactly as a parameter-free one does, which is what lets the recursion below range over the formulas the constructible hierarchy is actually built from. The parameter-free case is the instance at the empty type.
 
-Then the formulas, ten clauses and no content: each constructor's code is a
-tag on either a pair of sub-codes, a single sub-code, or a numeral, and the three
-blocks above cover all three shapes. The induction is over the parameter-free
-formula rather than its embedding, which costs nothing because embedding is a
-relabelling and commutes with every constructor definitionally.
+Then the formulas: ten clauses with no real content. Each constructor's code is a tag on either a pair of sub-codes, a single sub-code, or a numeral, and the three blocks above cover all three shapes. The induction is over the parameter-free formula rather than its embedding, which requires no extra argument because embedding is a relabelling and commutes with every constructor definitionally.
 <!--zh-->
-先看词项。一个词项要么是变元、要么是常元，而两者正是词项所携带的两个标签：变元带它的索引数码，常元带它自己那个集合。故一个码可构造，只要它所点名的诸常元可构造，而这次归纳把那一条取作假设，而非假定根本没有常元。
+先看词项。一个词项要么是变元，要么是常元，而两者正是词项所携带的两种标签：变元带它的索引数码，常元带它自己那个集合。因此，只要一个码所涉及的诸常元都可构造，这个码就可构造；本次归纳把这一点取作归纳假设，而不是假定根本没有常元。
 
-这份一般性花掉一条子句，换来的是诸参数。常元取自某阶段成员的公式，其编码与无参公式一样是 `L` 的集合，而正是这一点，使下面的递归得以遍历可构造层级实际由之造出的那些公式。无参情形是空类型处的实例。
+这份一般性多花一条子句，换来的是对诸参数的处理。常元取自某层成员的公式，其编码与无参公式的编码一样是 `L` 的集合；正是这一点，使下面的递归得以遍历可构造层级实际由之造出的那些公式。无参情形是空类型处的实例。
 
-然后是诸公式，十条子句，毫无内容：每个构造子的码，都是「子码之对」「单个子码」或「数码」三者之一上的标签，而上面三块砖覆盖了这三种形状。归纳沿无参公式而非它的嵌入进行，这不费分文，因为嵌入是一次常元改名，按定义与每个构造子交换。
+然后是诸公式：十条子句，没有实质内容。每个构造子的码都是「子码之对」「单个子码」或「数码」三者之一的标签，而前面三个基础结果覆盖这三种形状。归纳沿无参公式而非它的嵌入进行，这一步不增加任何论证，因为嵌入是一次常元改名，按定义与每个构造子交换。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) where
+```
+</summary>
+<div class="submodule-fold-content">
 
+```agda
   codeTmL : ∀ {n} (t : Term K n) → ⟨ isL VCode.⌜ mapTm f t ⌝ᵗ ⟩
   codeTmL (con c) = tagL 0 (h c)
   codeTmL (var i) = tagL 1 (numL _)
@@ -177,6 +175,8 @@ module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) wh
   codeL (∀̇∈ t φ) = tagL 8 (prL (codeTmL t) (codeL φ))
   codeL (∃̇∈ t φ) = tagL 9 (prL (codeTmL t) (codeL φ))
 ```
+</div>
+</details>
 
 <!--en-->
 ## Constructibility of environment graphs
@@ -189,9 +189,9 @@ module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) wh
 <!--en-->
 `envIsFinSet` identifies an environment graph with a finite set of coded pairs, and `envL` uses a common ordinal stage for those pairs to place the graph in `L`.
 <!--zh-->
-`envIsFinSet` 把环境图等同于编码有序对的有穷集，`envL` 再用包含这些有序对的共同序数阶段把该图放入 `L`。
+`envIsFinSet` 把环境图等同于编码有序对的有穷集，`envL` 再用包含这些有序对的共同序数层把该图放入 `L`。
 <!--ja-->
-`envIsFinSet` は環境グラフを符号化された対の有限集合と同一視し、`envL` はそれらの対を含む共通の順序数段階を用いてグラフを `L` に入れます。
+`envIsFinSet` は環境グラフを符号化された対の有限集合と同一視し、`envL` はそれらの対を含む共通の順序数段階を用いてグラフを `L` に入れる。
 <!--/-->
 
 <!--en-->
@@ -206,9 +206,9 @@ immediately: its entries are pairs of a numeral with a member of the stage, and
 both are in the stage after one step. No recursion on the length, and no
 replacement.
 <!--zh-->
-一个环境是一个有穷集：键是长度以下的诸数码，条目是诸对。事实上它**恰恰就是**那些对构成的有穷集，一分不差，因为两者是同一个被抬升的索引类型的同一个像。把这一点说出来只需一行，而正是这一行使有穷族引理无须任何进一步论证便可施于环境。
+一个环境是一个有穷集：键是长度以下的诸数码，条目是诸对。事实上它**恰恰就是**那些对构成的有穷集，不差分毫，因为两者是同一个被抬升的索引类型的同一个像。说明这一点只需一行，而正是这一行使有穷族引理无须任何进一步论证便可施于环境。
 
-由此，落在某阶段之上的环境立刻是 `L` 的元素：它的条目是「数码与该阶段的成员」之对，而两者在一步之后都落在该阶段里。不必沿长度递归，也不必用替换。
+由此，落在某层之上的环境立刻是 `L` 的元素：它的条目是「数码与该层的成员」之对，而两者在一步之后都落在该层里。不必沿长度递归，也不必用替换。
 <!--/-->
 
 ```agda
@@ -237,29 +237,22 @@ The singleton and binary-union constructors are implemented both for underlying 
 <!--zh-->
 单点集与二元并构造既在层级的底层集合上实现，也在 `L` 的元素上实现；其引入与消去引理揭示相应成员关系。
 <!--ja-->
-一元集合と二項和集合の構成を、階層の台となる集合と `L` の要素の双方について実装し、導入・除去補題によってその要素条件を明らかにします。
+一元集合と二項和集合の構成を、階層の台となる集合と `L` の要素の双方について実装し、導入・除去補題によってその要素条件を明らかにする。
 <!--/-->
 
 <!--en-->
-Two more shapes, and the model supplies both directly. A singleton is the pair of
-a thing with itself, and a binary union is the union of the pair, so each is the
-model's own operation read through the underlying set.
+Two more shapes, and the model supplies both directly. A singleton is the pair of a thing with itself, and a binary union is the union of the pair, so each is the model's own operation read through the underlying set.
 
-Each shape comes twice over. Once on the underlying set, with the two lemmas that
-read a member of a singleton or of a binary union back, and once on the model's
-own sets, where the constructibility certificate rides along and the same lemmas
-are restated through the equation that reads the underlying set out. The
-recursion below runs on the second, so a set it builds is an element of `L` by
-construction and not by a second induction.
+Each shape comes twice over. Once on the underlying set, with the two lemmas that read a member of a singleton or of a binary union back, and once on the model's own sets, where a proof of constructibility accompanies each step and the same lemmas are restated through the equation that reads the underlying set out. The recursion below runs on the second, so a set it builds is an element of `L` by construction and not by a second induction.
 <!--zh-->
-再来两种形状，而模型直接供给两者。单点集是一物与自身之对，二元并是那个对之并，故各是模型自家的运算沿底集读出。
+再来两种形状，而模型直接供给两者。单点集是一物与自身之对，二元并是那个对之并，故两者都是模型自身的运算，沿底集读出。
 
-每种形状都来两遍。一遍落在底集上，配两条把单元集或二元并的成员读回来的引理；一遍落在模型自己的集合上，此时可构造性证书一路带着，而同样那些引理经由「读出底集」那条等式重述一次。下面那个递归跑在第二遍上，故它造出的集合按构造就是 `L` 的元素，而不必再来一次归纳。
+每种形状都做两遍。一遍在底集上进行，配两条把单元集或二元并的成员读回来的引理；另一遍在模型自己的集合上进行，此时每一步都附带可构造性的证明，而同样那些引理经由「读出底集」那条等式重述一次。下面的递归在第二遍上进行，因此它造出的集合按构造就是 `L` 的元素，无须再作归纳。
 <!--/-->
 
 ```agda
 sgl-out : (a x : V ℓ) → ⟨ x ∈ ⁅ a ⁆s ⟩ → x ≡ a
-sgl-out a x h = PT.rec (setIsSet x a) (λ { (inl e) → e ; (inr e) → e })
+sgl-out a x h = rec₁ (setIsSet x a) (λ { (inl e) → e ; (inr e) → e })
   (subst ⟨_⟩ (pair-spec a a x)
     (subst (λ w → ⟨ x ∈ w ⟩) (sym (pair-singleton a)) h))
 
@@ -268,8 +261,8 @@ sgl-in a x e = subst (λ w → ⟨ x ∈ w ⟩) (pair-singleton a)
   (subst ⟨_⟩ (sym (pair-spec a a x)) ∣ inl e ∣₁)
 
 cup-out : (A B x : V ℓ) → ⟨ x ∈ (A ∪ B) ⟩ → ∥ (⟨ x ∈ A ⟩ ⊎ ⟨ x ∈ B ⟩) ∥₁
-cup-out A B x h = PT.rec squash₁
-  (λ { (v , v∈ , x∈v) → PT.map
+cup-out A B x h = rec₁ squash₁
+  (λ { (v , v∈ , x∈v) → map₁
          (λ { (inl e) → inl (subst (λ w → ⟨ x ∈ w ⟩) e x∈v)
             ; (inr e) → inr (subst (λ w → ⟨ x ∈ w ⟩) e x∈v) })
          (subst ⟨_⟩ (pair-spec A B v) v∈) })
@@ -328,7 +321,7 @@ cupʟ-out a b x h = cup-out (fst a) (fst b) x
 <!--zh-->
 `tree f φ` 对 `φ` 的每个子公式 `χ` 合并其值 `f χ`；`tree-inv` 用贡献该成员的子公式描述任意成员，而 `Parts` 记录正向包含关系。
 <!--ja-->
-`tree f φ` は `φ` の各部分式 `χ` に対する値 `f χ` を合併します。`tree-inv` は任意の要素を、それを供給した部分式によって記述し、`Parts` は順方向の包含を記録します。
+`tree f φ` は `φ` の各部分式 `χ` に対する値 `f χ` を合併する。`tree-inv` は任意の要素を、それを供給した部分式によって記述し、`Parts` は順方向の包含を記録する。
 <!--/-->
 
 <!--en-->
@@ -343,14 +336,20 @@ gathered at some subformula whose own set sits inside the one it came from.
 `tree-inv`{.Agda} proves it, and `Parts`{.Agda} carries the memberships the other
 direction needs, one for each shape a clause of the recursion produces.
 <!--zh-->
-沿十个构造子的一次递归，收集什么留作它的参数。它为每条子公式收集一样东西：给它键，得到下一节那个子公式闭包；给它条目，得到后续某章那张可满足性表。两者要的是同一次求逆，故那次求逆在此只证一次，再实例化两次。
+沿十个构造子作一次递归，收集什么由参数给出。它为每条子公式收集一样东西：给它键，得到下一节那个子公式闭包；给它条目，得到后续某章那张可满足性表。两者需要的是同一次求逆，故那次求逆在此只证一次，再实例化两次。
 
-`Of`{.Agda} 说出这种集合的成员是什么：它是被收集之物之一，收集于某条子公式处，而那条子公式自己的集合坐落于它所出自的那个之内。`tree-inv`{.Agda} 证明这一点，而 `Parts`{.Agda} 携带另一方向所需的诸隶属关系，递归的每条子句所产生的每种形状各一条。
+`Of`{.Agda} 说出这种集合的成员是什么：它是被收集之物之一，收集于某条子公式处，而那条子公式自己的集合包含于它所出自的那个集合之内。`tree-inv`{.Agda} 证明这一点，而 `Parts`{.Agda} 给出另一方向所需的诸隶属关系，递归的每条子句所产生的每种形状各一条。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {ℓ' : Level} {K : Type ℓ'} where
+```
+</summary>
+<div class="submodule-fold-content">
 
+```agda
   tree : (∀ {m} → Formula K m → S) → ∀ {n} → Formula K n → S
   tree f φ@(t ∈̇ u)  = sglʟ (f φ)
   tree f φ@(t ≐ u)  = sglʟ (f φ)
@@ -369,55 +368,74 @@ module _ {ℓ' : Level} {K : Type ℓ'} where
                    ((x ≡ fst (f χ))
                     × ((z : V ℓ) → ⟨ z ∈ fst (tree g χ) ⟩
                        → ⟨ z ∈ fst (tree g φ) ⟩))) ∥₁
+```
 
-  private
-    module _ (f g : ∀ {m} → Formula K m → S) where
-      one : ∀ {n} (φ : Formula K n) (x : V ℓ)
-          → ⟨ x ∈ fst (sglʟ (f φ)) ⟩ → Of f g φ x
-      one {n} φ x h = ∣ n , φ , sglʟ-out (f φ) x h , (λ _ hz → hz) ∣₁
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+  private module _ (f g : ∀ {m} → Formula K m → S) where
+```
+</summary>
+<div class="submodule-fold-content">
 
-      wider : ∀ {n m} (φ : Formula K n) (χ : Formula K m) {x : V ℓ}
-            → ((z : V ℓ) → ⟨ z ∈ fst (tree g χ) ⟩ → ⟨ z ∈ fst (tree g φ) ⟩)
-            → Of f g χ x → Of f g φ x
-      wider _ _ s = PT.map
-        (λ { (m , ψ , e , t) → m , ψ , e , (λ z hz → s z (t z hz)) })
+```agda
+    one : ∀ {n} (φ : Formula K n) (x : V ℓ)
+        → ⟨ x ∈ fst (sglʟ (f φ)) ⟩ → Of f g φ x
+    one {n} φ x h = ∣ n , φ , sglʟ-out (f φ) x h , (λ _ hz → hz) ∣₁
 
-      un : ∀ {n m} (φ : Formula K n) (a : Formula K m)
-         → ((z : V ℓ) → ⟨ z ∈ fst (cupʟ (sglʟ (g φ)) (tree g a)) ⟩
-            → ⟨ z ∈ fst (tree g φ) ⟩)
-         → ((x : V ℓ) → ⟨ x ∈ fst (tree f a) ⟩ → Of f g a x)
-         → (x : V ℓ) → ⟨ x ∈ fst (cupʟ (sglʟ (f φ)) (tree f a)) ⟩ → Of f g φ x
-      un φ a into ra x h = PT.rec squash₁
-        (λ { (inl e) → one φ x e
-           ; (inr e) → wider φ a
-               (λ z hz → into z (cupʟ-inr (sglʟ (g φ)) (tree g a) z hz))
-               (ra x e) })
-        (cupʟ-out (sglʟ (f φ)) (tree f a) x h)
+    wider : ∀ {n m} (φ : Formula K n) (χ : Formula K m) {x : V ℓ}
+          → ((z : V ℓ) → ⟨ z ∈ fst (tree g χ) ⟩ → ⟨ z ∈ fst (tree g φ) ⟩)
+          → Of f g χ x → Of f g φ x
+    wider _ _ s = map₁
+      (λ { (m , ψ , e , t) → m , ψ , e , (λ z hz → s z (t z hz)) })
 
-      bin : ∀ {n m} (φ : Formula K n) (a b : Formula K m)
-          → ((z : V ℓ)
-             → ⟨ z ∈ fst (cupʟ (sglʟ (g φ)) (cupʟ (tree g a) (tree g b))) ⟩
-             → ⟨ z ∈ fst (tree g φ) ⟩)
-          → ((x : V ℓ) → ⟨ x ∈ fst (tree f a) ⟩ → Of f g a x)
-          → ((x : V ℓ) → ⟨ x ∈ fst (tree f b) ⟩ → Of f g b x)
-          → (x : V ℓ)
-          → ⟨ x ∈ fst (cupʟ (sglʟ (f φ)) (cupʟ (tree f a) (tree f b))) ⟩
-          → Of f g φ x
-      bin φ a b into ra rb x h = PT.rec squash₁
-        (λ { (inl e) → one φ x e
-           ; (inr e) → PT.rec squash₁
-               (λ { (inl ea) → wider φ a (λ z hz → into z
-                      (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
-                        (cupʟ-inl (tree g a) (tree g b) z hz)))
-                      (ra x ea)
-                  ; (inr eb) → wider φ b (λ z hz → into z
-                      (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
-                        (cupʟ-inr (tree g a) (tree g b) z hz)))
-                      (rb x eb) })
-               (cupʟ-out (tree f a) (tree f b) x e) })
-        (cupʟ-out (sglʟ (f φ)) (cupʟ (tree f a) (tree f b)) x h)
+    un : ∀ {n m} (φ : Formula K n) (a : Formula K m)
+       → ((z : V ℓ) → ⟨ z ∈ fst (cupʟ (sglʟ (g φ)) (tree g a)) ⟩
+          → ⟨ z ∈ fst (tree g φ) ⟩)
+       → ((x : V ℓ) → ⟨ x ∈ fst (tree f a) ⟩ → Of f g a x)
+       → (x : V ℓ) → ⟨ x ∈ fst (cupʟ (sglʟ (f φ)) (tree f a)) ⟩ → Of f g φ x
+    un φ a into ra x h = rec₁ squash₁
+      (λ { (inl e) → one φ x e
+         ; (inr e) → wider φ a
+             (λ z hz → into z (cupʟ-inr (sglʟ (g φ)) (tree g a) z hz))
+             (ra x e) })
+      (cupʟ-out (sglʟ (f φ)) (tree f a) x h)
 
+    bin : ∀ {n m} (φ : Formula K n) (a b : Formula K m)
+        → ((z : V ℓ)
+           → ⟨ z ∈ fst (cupʟ (sglʟ (g φ)) (cupʟ (tree g a) (tree g b))) ⟩
+           → ⟨ z ∈ fst (tree g φ) ⟩)
+        → ((x : V ℓ) → ⟨ x ∈ fst (tree f a) ⟩ → Of f g a x)
+        → ((x : V ℓ) → ⟨ x ∈ fst (tree f b) ⟩ → Of f g b x)
+        → (x : V ℓ)
+        → ⟨ x ∈ fst (cupʟ (sglʟ (f φ)) (cupʟ (tree f a) (tree f b))) ⟩
+        → Of f g φ x
+    bin φ a b into ra rb x h = rec₁ squash₁
+      (λ { (inl e) → one φ x e
+         ; (inr e) → rec₁ squash₁
+             (λ { (inl ea) → wider φ a (λ z hz → into z
+                    (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
+                      (cupʟ-inl (tree g a) (tree g b) z hz)))
+                    (ra x ea)
+                ; (inr eb) → wider φ b (λ z hz → into z
+                    (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
+                      (cupʟ-inr (tree g a) (tree g b) z hz)))
+                    (rb x eb) })
+             (cupʟ-out (tree f a) (tree f b) x e) })
+      (cupʟ-out (sglʟ (f φ)) (cupʟ (tree f a) (tree f b)) x h)
+```
+</div>
+</details>
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
   module Parts (f : ∀ {m} → Formula K m → S) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     self : ∀ {n} (φ : Formula K n) → ⟨ fst (f φ) ∈ fst (tree f φ) ⟩
     self φ@(t ∈̇ u)  = sglʟ-in (f φ) _ refl
     self φ@(t ≐ u)  = sglʟ-in (f φ) _ refl
@@ -446,7 +464,10 @@ module _ {ℓ' : Level} {K : Type ℓ'} where
          → ⟨ z ∈ fst (tree f a) ⟩
          → ⟨ z ∈ fst (cupʟ (sglʟ (f χ)) (tree f a)) ⟩
     only χ a z h = cupʟ-inr (sglʟ (f χ)) (tree f a) z h
-
+```
+</div>
+</details>
+```agda
   tree-inv : (f g : ∀ {m} → Formula K m → S)
            → ∀ {n} (φ : Formula K n) (x : V ℓ)
            → ⟨ x ∈ fst (tree f φ) ⟩ → Of f g φ x
@@ -464,6 +485,8 @@ module _ {ℓ' : Level} {K : Type ℓ'} where
   tree-inv f g φ@(∀̇∈ t a) = un f g φ a (λ _ hz → hz) (tree-inv f g a)
   tree-inv f g φ@(∃̇∈ t a) = un f g φ a (λ _ hz → hz) (tree-inv f g a)
 ```
+</div>
+</details>
 
 <!--en-->
 ## The subformula closure
@@ -478,33 +501,32 @@ Specializing the generic tree to formula keys produces `closure φ`, a construct
 <!--zh-->
 把通用树特化到公式键便得到 `closure φ`：这是一个可构造集合，包含 `φ` 的键及其所有子公式的键，并为每个构造子给出显式的成员映射。
 <!--ja-->
-一般の木を論理式の鍵に特殊化して `closure φ` を得ます。これは `φ` の鍵と全部分式の鍵を含む構成可能集合であり、各構成子について明示的な要素写像を備えます。
+一般の木を論理式の鍵に特殊化して `closure φ` を得る。これは `φ` の鍵と全部分式の鍵を含む構成可能集合であり、各構成子について明示的な要素写像を備える。
 <!--/-->
 
 <!--en-->
-A recursion on codes is stated against a *slot*: a set of codes closed under
-immediate subcodes, holding the one the recursion is asked about. The smallest
-such slot is the set of codes of a formula's own subformulas, and it is the
-recursion above taken at the key.
+A recursion on codes is stated against a *slot*: a set of codes closed under immediate subcodes, holding the one the recursion is asked about. The smallest such slot is the set of codes of a formula's own subformulas, and it is the recursion above taken at the key.
 
-Each entry carries its arity, because the recursion's own key does; a binder's
-subformula therefore enters at the successor. That is the only place the
-bookkeeping is visible, and it is visible because the arity is what the frames
-bind.
+Each entry carries its arity, because the recursion's own key does; a binder's subformula therefore enters at the successor. This is the only place where a change of arity appears explicitly, and it appears there because the arity is exactly what the frames bind.
 
-Constructibility is not a second proof. The recursion above runs on the model's
-own sets, so the certificate comes out of it together with the set.
+Constructibility is not a second proof. The recursion above runs on the model's own sets, so the certificate comes out of it together with the set.
 <!--zh-->
-对码的递归是相对某个**槽**陈述的：一个对直接子码封闭、且装着被问及的那个码的码集。最小的这种槽，就是一条公式自身诸子公式的码之集，而它就是上面那个递归在键处的取值。
+对码的递归是相对某个**槽**陈述的：一个对直接子码封闭、且装着被问及的那个码的码集。最小的这种槽，就是一条公式自身诸子公式的码集，而它就是上面那个递归在键处的取值。
 
-每个条目都携带自己的元数，因为递归自己的键就携带；故绑定子的子公式在后继处进入。那是记账唯一可见之处，而它可见，是因为元数正是诸框架所绑定的东西。
+每个条目都携带元数，因为递归的键本身包含元数。因此，绑定子的子公式在后继元数处进入定义域。这是元数变化唯一显式出现的地方，因为各个框架正是按元数绑定相应数据。
 
-可构造性不是第二次证明。上面那个递归跑在模型自己的集合上，故证书随集合一并出来。
+可构造性无须另证：上面的递归在模型自身的集合上进行，证书随之一并给出。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) where
+```
+</summary>
+<div class="submodule-fold-content">
 
+```agda
   key : ∀ {n} → Formula K n → V ℓ
   key {n} φ = pr (# n) VCode.⌜ mapFo f φ ⌝
 
@@ -535,7 +557,7 @@ The results place syntax codes, environments, and subformula-indexed collections
 <!--zh-->
 这些结果把语法编码、环境及按子公式索引的汇集都放进 `L`；余下引理把闭包成员还原为具体的子公式键，供后面的有界递归使用。
 <!--ja-->
-以上により、構文コード、環境、部分式で添字づけられた集まりが `L` に入ります。残る補題は閉包の要素を具体的な部分式の鍵へ戻し、後の有界再帰に備えます。
+以上により、構文コード、環境、部分式で添字づけられた集まりが `L` に入る。残る補題は閉包の要素を具体的な部分式の鍵へ戻し、後の有界再帰に備える。
 <!--/-->
 
 <!--en-->
@@ -554,7 +576,7 @@ The set of all codes is still not an element of `L`, and is still not needed.
 <!--zh-->
 `codeL`{.Agda} 说每个码都是 `L` 的元素，而 `numL`{.Agda}、`prL`{.Agda} 与 `tagL`{.Agda} 是它所由构造的三种形状。有了它，一个码就可以被点名为模型对象语言的常元，而一族码就可以充当某个已内化递归的定义域。
 
-`envL`{.Agda} 随后把一个环境放进 `L`，既不沿长度递归，也不用替换，因为一个环境恰恰就是它诸条目构成的有穷集。`closure`{.Agda} 是「对一个码的递归」所能相对陈述的最小的槽，而 `closureL`{.Agda} 把它的证书从造出它的那个递归上读下来，不必再证第二次。
+`envL`{.Agda} 随后把一个环境放进 `L`，既不沿长度递归，也不用替换，因为一个环境恰恰就是它的诸条目构成的有穷集。`closure`{.Agda} 是「对一个码的递归」所能相对陈述的最小的槽，而 `closureL`{.Agda} 把它的证书从造出它的那个递归上读下来，不必再证第二次。
 
 全体码之集仍然不是 `L` 的元素，也仍然不需要是。
 <!--/-->
@@ -572,7 +594,7 @@ The set of all codes is still not an element of `L`, and is still not needed.
 <!--zh-->
 `closure-inv` 应用通用的树反演，证明 `closure φ` 的每个成员都是某个子公式的键，且该子公式的闭包嵌入 `φ` 的闭包。
 <!--ja-->
-`closure-inv` は一般の木の反転を適用し、`closure φ` の各要素が、閉包から `φ` の閉包への包含をもつある部分式の鍵であることを示します。
+`closure-inv` は一般の木の反転を適用し、`closure φ` の各要素が、閉包から `φ` の閉包への包含をもつある部分式の鍵であることを示す。
 <!--/-->
 
 <!--en-->
@@ -586,9 +608,9 @@ its hypothesis is available where it wants to apply it.
 It and the membership of a key in its own closure are the recursion above read
 at the key, so neither is an induction here.
 <!--zh-->
-对码的递归必须知道自己定义域的元素是什么，而「这些单元集之并恰好含有的任何东西」不是一个回答。下面这条引理就是回答：闭包的每个元素都是某条公式的键，而那条公式自己的闭包坐落在它所出自的那个之内。后一半才是归纳所消费的，因为归纳正是靠它知道自己的假设在想用的地方可用。
+对码进行递归时，必须具体知道定义域中的元素来自哪些公式。下面的引理给出所需刻画：闭包的每个元素都是某条公式的键，并且该公式自身的闭包包含在原公式的闭包中。后一个包含关系正是归纳所需的条件，它保证归纳假设在处理相应子公式时可用。
 
-它与「键属于自己的闭包」都是上面那个递归在键处的读法，故此处两者都不是归纳。
+这条结论与「键属于自身闭包」都直接来自上面递归在键处的两条读式，因此这里都不需要新的归纳。
 <!--/-->
 
 ```agda
@@ -616,7 +638,7 @@ When a set is known to equal the key of a formula, the final lemma transports th
 <!--zh-->
 已知某集合等于一个公式键时，最后的引理把该见证转化为一个显式公式，并保留其闭包到原闭包的包含关系。
 <!--ja-->
-ある集合が論理式の鍵に等しいと分かっているとき、最後の補題はその証拠を明示的な論理式へ移し、その閉包から元の閉包への包含も保ちます。
+ある集合が論理式の鍵に等しいと分かっているとき、最後の補題はその証拠を明示的な論理式へ移し、その閉包から元の閉包への包含も保つ。
 <!--/-->
 
 <!--en-->
@@ -635,11 +657,18 @@ the successor, and a constructor with no subformula demands nothing.
 <!--zh-->
 封闭性谓词提的要求以构造子标签为索引，而它所谈论的公式以构造子为索引。把这两者对上，是第一个实例里唯一真正的活；而逐条去做会是十条公式乘七项要求。不必如此，因为那项要求可以从标签**算**出来：一个以标签为索引的类型族、一个以公式为索引的函数，而键的单射性所给出的那条标签等式把后者搬到前者上。
 
-标签之下，一个键是元数与码之对，两层都由配对的单射性钉住。得出的是：保持元数的构造子在被读出的元数处索取它的诸分量，抬升元数的在后继处索取，而没有子公式的构造子什么也不索取。
+在标签之下，一个键是元数与码之对，这两层都由配对的单射性确定。由此得出：保持元数的构造子在所读出的元数处要求其诸分量，抬升元数的在后继处要求分量，而没有子公式的构造子则不要求任何分量。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
   module _ (C : V ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     BothSame : V ℓ → V ℓ → Type (ℓ-suc ℓ)
     BothSame ar p = (u v : V ℓ) → p ≡ pr u v
                   → ⟨ pr ar u ∈ C ⟩ × ⟨ pr ar v ∈ C ⟩
@@ -655,7 +684,7 @@ the successor, and a constructor with no subformula demands nothing.
     Concl 7 ar p = ⟨ pr (sucV ar) p ∈ C ⟩
     Concl 8 ar p = SecondSucc ar p
     Concl 9 ar p = SecondSucc ar p
-    Concl _  _  _ = Unit*
+    Concl _  _  _ = ⊤*
 
     private
       Below : ∀ {n} → Formula K n → Type (ℓ-suc ℓ)
@@ -756,3 +785,8 @@ the successor, and a constructor with no subformula demands nothing.
       subst (λ j → Concl j ar p) (r .fst)
         (sndUpOf φ t a below (only φ a) ar p (r .snd .fst) (r .snd .snd))
 ```
+</div>
+</details>
+
+</div>
+</details>

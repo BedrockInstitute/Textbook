@@ -1,331 +1,739 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+module Base.Choice where
+```
+
 <!--en-->
 # Choice
-
-Choice asserts that a simultaneous choice function merely exists for every family of merely inhabited fibers indexed by a set. This chapter states that principle level by level, proves that it descends to smaller universes, and derives excluded middle from it by Diaconescu’s theorem.
 <!--zh-->
 # 选择原理
-
-选择原理断言：对一个以集合为指标、每根纤维仅仅有元的族，同时选择函数也仅仅存在。本章逐宇宙层级陈述这条原理，证明它能下降到较低层级，并用 Diaconescu 定理由它推出排中律。
 <!--ja-->
 # 選択原理
-
-選択原理は、集合で添字付けられ、各ファイバーが単に要素を持つ族に対して、同時選択関数が単に存在すると主張します。本章ではこの原理を宇宙レベルごとに述べ、低いレベルへ移せることを示し、ディアコネスクの定理によって排中律を導きます。
-<!--/-->
-
-<!--en-->
-The classical boundary has a second interface. Alongside the excluded middle,
-classical mathematics runs on choice, and this chapter states the book's form of
-it, one level at a time, in the same interface style as `LEM`{.Agda}.
-**Set-level choice** says that over an h-set of indices, truncation commutes
-with the product: if every fiber is merely inhabited, then merely, every fiber
-is inhabited at once. This is the type-theoretic reading of "a family of
-nonempty sets has a choice function", and the h-set restriction on the index is
-what keeps it honest, since over arbitrary types the principle is simply false.
-Like the excluded middle, choice is never assumed globally: a chapter that needs
-it takes it as a parameter, and the first to do so is the cumulative-hierarchy model theorem.
-<!--zh-->
-经典边界还有第二个接口。经典数学除排中律外还依靠选择运转，本章陈述本书采用的形式，逐层级、与 `LEM`{.Agda} 同款的接口风格。**集合层选择**说：在 h-集索引之上，截断与乘积交换：若每根纤维都仅仅有元，则仅仅地，全体纤维一齐有元。这是「非空集族有选择函数」的类型论读法，而索引上的 h-集限制正是它诚实的关键，因为对任意类型这条原理干脆为假。与排中律一样，选择从不全局假设：需要它的章节以参数领取，而第一个领取者是累积层级的模型定理。
-<!--/-->
-
-<!--en-->
-The two interfaces are not peers, and this chapter proves it on the spot:
-**choice proves the excluded middle**. The observation is due to Diaconescu,
-with the type-theoretic form by Goodman and Myhill; it means that at each level
-the choice interface quietly carries the whole classical boundary with it.
-<!--zh-->
-两个接口并非平级，本章当场证明这一点：**选择证明排中律**。这个观察出自 Diaconescu，类型论形式归于 Goodman 与 Myhill；它意味着在每个层级上，选择接口都悄悄把整条经典边界背在身上。
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-module Base.Choice where
-
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-
-open import Cubical.Foundations.Prelude using ( Path )
-open import Cubical.Foundations.HLevels using ( isOfHLevelLift )
-open import Cubical.Data.Bool using ( Bool; true; false; _≟_ )
-open import Cubical.Data.Unit using ( Unit*; tt*; isPropUnit* )
-open import Cubical.Relation.Nullary using ( Dec; yes; no )
-import Cubical.Data.Sum as Sum
-import Cubical.Data.Empty as Empty
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁ )
-open import Cubical.HITs.SetQuotients
-  using ( _/_; [_]; eq/; squash/; []surjective; effective )
-open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
 ```
+
+<!--en-->
+
+Knowing that each type in a family has an element is different from having one function that chooses an element of every type. Propositional truncation makes the distinction precise: `∥ B x ∥₁`{.Agda} asserts existence at an individual index, while `∥ ((x : X) → B x) ∥₁`{.Agda} asserts the existence of a whole choice function. We formulate this principle for a family of h-sets indexed by an h-set, lower its universe level, and prove that it implies excluded middle. In the last step, equality of two quotient classes encodes a proposition, and choice supplies Boolean representatives to compare. Every additional principle remains an explicit hypothesis.
+<!--zh-->
+
+知道一族类型中的每个类型都有元素，与拥有一个同时为它们选取元素的函数，是不同的两件事。命题截断把区别表达得很准确：`∥ B x ∥₁`{.Agda} 断言某个指标处有元素，`∥ ((x : X) → B x) ∥₁`{.Agda} 则断言整个选择函数存在。本章先陈述以 h-集合为指标、取值也为 h-集合的选择原理，再将它降低一个宇宙层级，最后证明它蕴含排中律。最后一步把命题编码为两个商类的相等，由选择给出可供比较的布尔代表元。所用的额外原理始终是显式假设。
+<!--ja-->
+
+型の族の各型に要素があることと、すべての型から要素を選ぶ一つの関数をもつことは異なる。命題的切り詰めはこの違いを正確に表す。`∥ B x ∥₁`{.Agda} は個々の添字における存在を述べ、`∥ ((x : X) → B x) ∥₁`{.Agda} は選択関数全体の存在を述べる。本章では、h-集合で添字付けられた h-集合値の族について選択原理を定式化し、宇宙レベルを一段下げた後、それが排中律を含意することを証明する。最後の証明では命題を二つの商類の等しさに符号化し、選択によって比較できるブール代表元を得る。追加の原理はすべて明示的な仮定とする。
+<!--/-->
 
 <!--en-->
 ## The principle
 
-Like the excluded middle, choice passes **downward** through the levels: lift
-the index set and the fibers one universe up, choose there, lower the choice
-function. A single higher instance therefore covers the levels below.
+For a family `B : X → Type ℓ`{.Agda}, there are three kinds of data worth distinguishing. If an element of every `B x`{.Agda} is already given as a function of `x`{.Agda}, that function is the choice function itself. The additional principle concerns the weaker, truncated input.
+
+| Statement | What it supplies |
+| --- | --- |
+| `(x : X) → B x`{.Agda} | A choice function, which can be evaluated. |
+| `(x : X) → ∥ B x ∥₁`{.Agda} | Existence separately at each index. |
+| `∥ ((x : X) → B x) ∥₁`{.Agda} | Existence of one function on all indices. |
+
+**Definition** (`SetChoice`{.Agda}) [Choice for set-valued families]{.term-intro #set-valued-choice} at level `ℓ`{.Agda} asserts that the second row of the table above implies the third for every h-set `X : Type ℓ`{.Agda} and every <span class="prose-annotation-target">family `B : X → Type ℓ`{.Agda} whose values `B x`{.Agda} are h-sets</span><aside class="prose-annotation-note">This is the set-valued form of choice in the HoTT Book. Allowing arbitrary values is a stronger principle: it also entails that every type merely admits a surjection from an h-set. Neither use in this book needs that extra strength.</aside>.
 <!--zh-->
 ## 原理
 
-与排中律一样，选择沿层级**向下**通行：把索引集与纤维抬高一层宇宙，在那里选择，再把选择函数降回来。于是较高层级上的单个实例覆盖其下诸层。
+对于族 `B : X → Type ℓ`{.Agda}，值得区分三种数据。如果每个 `B x`{.Agda} 的元素已经作为 `x`{.Agda} 的函数给出，那么这个函数本身就是选择函数。额外的原理针对的是较弱的、经过截断的输入。
+
+| 陈述 | 给出的内容 |
+| --- | --- |
+| `(x : X) → B x`{.Agda} | 可以求值的选择函数 |
+| `(x : X) → ∥ B x ∥₁`{.Agda} | 逐个指标处的存在 |
+| `∥ ((x : X) → B x) ∥₁`{.Agda} | 一个同时处理全部指标的函数的存在 |
+
+**定义** (`SetChoice`{.Agda}) 层级 `ℓ`{.Agda} 上的[集合值族的选择]{.term-intro #set-valued-choice}断言：对每个 h-集合 `X : Type ℓ`{.Agda} 及每个<span class="prose-annotation-target">取值 `B x`{.Agda} 都是 h-集合的族 `B : X → Type ℓ`{.Agda}</span><aside class="prose-annotation-note">这是 HoTT 教材采用的集合值族版本。允许任意取值的版本更强：它还蕴含每个类型都仅仅存在一个来自 h-集合的满射。本书的两处取用都不需要这项额外强度。</aside>，上表的第二行蕴含第三行。
 <!--ja-->
 ## 原理
 
-排中律と同様に、選択原理は宇宙レベルを下向きに移せます。添字集合と各ファイバーを一つ上の宇宙へ持ち上げ、そこで選択し、その選択関数を元のレベルへ戻すため、高いレベルの一つの仮定がそれより低いレベルをすべて覆います。
+族 `B : X → Type ℓ`{.Agda} に対し、三種類のデータを区別する。各 `B x`{.Agda} の要素がすでに `x`{.Agda} の関数として与えられているなら、その関数自体が選択関数である。追加の原理が扱うのは、切り詰められた、より弱い入力である。
+
+| 主張 | 得られるもの |
+| --- | --- |
+| `(x : X) → B x`{.Agda} | 値を計算できる選択関数 |
+| `(x : X) → ∥ B x ∥₁`{.Agda} | 添字ごとの存在 |
+| `∥ ((x : X) → B x) ∥₁`{.Agda} | すべての添字を扱う一つの関数の存在 |
+
+**定義** (`SetChoice`{.Agda}) レベル `ℓ`{.Agda} の[集合値族に対する選択]{.term-intro #set-valued-choice}は、任意の h-集合 `X : Type ℓ`{.Agda} と、<span class="prose-annotation-target">各値 `B x`{.Agda} が h-集合である族 `B : X → Type ℓ`{.Agda}</span><aside class="prose-annotation-note">これは HoTT の教科書にある集合値族の形である。任意の値を許す形はより強く、すべての型が h-集合からの全射を単にもつことも含意する。本書の二つの適用には、この追加の強さは要らない。</aside>に対し、上の表の第二行から第三行が従うと主張する。
 <!--/-->
 
 ```agda
 SetChoice : ∀ ℓ → Type (ℓ-suc ℓ)
 SetChoice ℓ = (X : Type ℓ) → isSet X → (B : X → Type ℓ)
+            → ((x : X) → isSet (B x))
             → ((x : X) → ∥ B x ∥₁) → ∥ ((x : X) → B x) ∥₁
 ```
 
+∎
 
+<!--en-->
+The truncation moves outside the dependent function type; it does not disappear. A hypothesis `sc : SetChoice ℓ`{.Agda} therefore gives the [mere existence]{.term-ref #mere-existence} of a choice function. To use that existence with `rec₁`{.Agda}, we must have a proposition as our goal. Quantification over `Type ℓ`{.Agda} puts the whole principle in `Type (ℓ-suc ℓ)`{.Agda}.
+
+**Lemma** (`lowerSetChoice`{.Agda}) Choice one universe level higher implies choice at the level below.
+
+**Proof** Lift both the indices and the family before applying `sc`{.Agda}. Each part has a direct counterpart:
+
+| At level `ℓ`{.Agda} | At level `ℓ-suc ℓ`{.Agda} |
+| --- | --- |
+| `X`{.Agda} | `Lift X`{.Agda} |
+| `B x`{.Agda} | `Lift (B (lower x̂))`{.Agda}, for `x̂ : Lift X`{.Agda} |
+| `setB x`{.Agda} | `isOfHLevelLift 2 (setB (lower x̂))`{.Agda} |
+| `inh x`{.Agda} | `map₁ lift (inh (lower x̂))`{.Agda} |
+
+The proof `isOfHLevelLift 2 setX`{.Agda} preserves the h-set condition on indices; the row for `setB`{.Agda} preserves it on each value. The lifted choice function can then be lowered pointwise.
+<!--zh-->
+截断移到了依值函数类型之外，但并没有消失。因此，假设 `sc : SetChoice ℓ`{.Agda} 给出的是选择函数的[仅仅存在]{.term-ref #mere-existence}。若要用 `rec₁`{.Agda} 利用这一存在，目标就必须是命题。由于量化了 `Type ℓ`{.Agda}，整条原理位于 `Type (ℓ-suc ℓ)`{.Agda}。
+
+**引理** (`lowerSetChoice`{.Agda}) 高一个宇宙层级的选择蕴含原层级的选择。
+
+**证明** 应用 `sc`{.Agda} 之前，把指标和族一起抬升。各部分有直接的对应：
+
+| 层级 `ℓ`{.Agda} | 层级 `ℓ-suc ℓ`{.Agda} |
+| --- | --- |
+| `X`{.Agda} | `Lift X`{.Agda} |
+| `B x`{.Agda} | `Lift (B (lower x̂))`{.Agda}，其中 `x̂ : Lift X`{.Agda} |
+| `setB x`{.Agda} | `isOfHLevelLift 2 (setB (lower x̂))`{.Agda} |
+| `inh x`{.Agda} | `map₁ lift (inh (lower x̂))`{.Agda} |
+
+证明 `isOfHLevelLift 2 setX`{.Agda} 保留指标的 h-集合性；`setB`{.Agda} 一行则保留每个取值的 h-集合性。得到抬升后的选择函数，再逐点降回即可。
+<!--ja-->
+切り詰めは依存関数型の外へ移るが、消えるわけではない。したがって仮定 `sc : SetChoice ℓ`{.Agda} が与えるのは、選択関数の[単なる存在]{.term-ref #mere-existence}である。この存在を `rec₁`{.Agda} で使うには、目標が命題でなければならない。`Type ℓ`{.Agda} 全体を量化するので、原理自体は `Type (ℓ-suc ℓ)`{.Agda} に住む。
+
+**補題** (`lowerSetChoice`{.Agda}) 一つ上の宇宙レベルの選択は、一つ下のレベルの選択を含意する。
+
+**証明** `sc`{.Agda} を適用する前に、添字と族をともに持ち上げる。各部分は次のように対応する。
+
+| レベル `ℓ`{.Agda} | レベル `ℓ-suc ℓ`{.Agda} |
+| --- | --- |
+| `X`{.Agda} | `Lift X`{.Agda} |
+| `B x`{.Agda} | `Lift (B (lower x̂))`{.Agda}、ただし `x̂ : Lift X`{.Agda} |
+| `setB x`{.Agda} | `isOfHLevelLift 2 (setB (lower x̂))`{.Agda} |
+| `inh x`{.Agda} | `map₁ lift (inh (lower x̂))`{.Agda} |
+
+`isOfHLevelLift 2 setX`{.Agda} が添字の h-集合性を保ち、`setB`{.Agda} の行が各値の h-集合性を保つ。得られた選択関数を各点で降ろせばよい。
+<!--/-->
 
 ```agda
 lowerSetChoice : ∀ {ℓ} → SetChoice (ℓ-suc ℓ) → SetChoice ℓ
-lowerSetChoice sc X setX B inh =
-  PT.map (λ f x → lower (f (lift x)))
+```
+
+<!--en-->
+The function used in the outer `map₁`{.Agda} has the following value at `x`{.Agda}. Both the lifted function and the lowered one remain under truncation.
+
+<div class="single-line-code" data-note="Lift the input, evaluate f, then lower the output."><code>lower (f (lift x)) : B x</code></div>
+<!--zh-->
+外层 `map₁`{.Agda} 所用的函数在 `x`{.Agda} 处取以下值。抬升后的函数与降回的函数始终都留在截断之内。
+
+<div class="single-line-code" data-note="先抬升输入，求 f 的值，再降低输出。"><code>lower (f (lift x)) : B x</code></div>
+<!--ja-->
+外側の `map₁`{.Agda} に渡す関数は、`x`{.Agda} で次の値を取る。持ち上げた関数も降ろした関数も、切り詰めの内部に留まる。
+
+<div class="single-line-code" data-note="入力を持ち上げ、f を適用し、出力を降ろす。"><code>lower (f (lift x)) : B x</code></div>
+<!--/-->
+
+```agda
+lowerSetChoice sc X setX B setB inh = map₁ (λ f x → lower (f (lift x)))
          (sc (Lift X) (isOfHLevelLift 2 setX)
              (λ x → Lift (B (lower x)))
-             (λ x → PT.map lift (inh (lower x))))
+             (λ x → isOfHLevelLift 2 (setB (lower x)))
+             (λ x → map₁ lift (inh (lower x))))
 ```
+
+∎
 
 <!--en-->
 ## Diaconescu's theorem
 
-The theorem: given set-level choice, **any** proposition `P` can be decided,
-proved or refuted. On its face this is absurd, since a decision procedure has
-nothing to inspect: an arbitrary `P` offers no case to split on. The proof's
-idea is to make *geometry* do the inspecting. Build a little space whose very
-shape depends on `P`: it has one point if `P` holds and two points if it fails.
-Ask choice a single question about that space; the answer cannot help but leak
-the shape, and the shape is `P`.
+How can choosing representatives decide an arbitrary proposition? The preceding chapter encoded a proposition by a boolean after obtaining a decision. Here the order is reversed: we construct a quotient from the proposition without deciding it, and choice will supply the booleans whose comparison gives the decision.
+
 <!--zh-->
 ## Diaconescu 定理
 
-定理说：给定集合层选择，**任何**命题 `P` 都可判定，即或证明或反驳。乍看这很荒谬，因为判定程序无从下手：任意的 `P` 没有可分情形的把手。证明的想法是让**几何**来下手。造一个形状依赖于 `P` 的小空间：`P` 成立时它只有一个点，不成立时有两个点。然后向选择原理问一个关于这个空间的问题；答案不可能不泄露形状，而形状就是 `P`。
+选取代表元为什么能判定任意命题？上一章在取得判定之后，用布尔值编码命题。这里反过来：先由命题构造商，无须判定它，再由选择提供布尔值，最后比较这些值而得到判定。
+
 <!--ja-->
 ## ディアコネスクの定理
 
-命題 `P` に応じて二点が貼り合わされる集合商を作ります。その商上で選択した二つの値を比較すると `P` を判定できるため、集合レベルの選択原理から排中律が従います。
+代表元を選ぶことから、任意の命題をどう判定できるのだろうか。前章では判定を得てから命題をブール値で符号化した。ここでは順序が逆になる。命題を判定せずに商を構成し、選択によってブール値を得て、その比較から判定を導く。
+
 <!--/-->
 
 <!--en-->
-Concretely, fix `P`; everything below lives in a module named after the
-theorem's author. Take the two booleans and glue them together exactly when
-`P` holds. "Gluing" is a **set quotient**: the points are still `true` and
-`false`, but a path is added between them whenever the gluing relation says
-so, and the result is truncated to an h-set. The relation is best given as a
-four-entry table: trivially satisfied on the diagonal, and **literally `P`
-itself** in the two mixed squares, so that "the two points are related" and
-"`P` holds" are the same proposition by definition. That last clause is the
-whole trick, and it will pay twice below.
+To build the intermediate space, we use a [set quotient]{.term-intro #set-quotient}. Given a type `A`{.Agda} and a relation `R`{.Agda}, the type `A / R`{.Agda} has points `[ a ]`{.Agda}; a proof of `R a b`{.Agda} gives a path `[ a ] ≡ [ b ]`{.Agda}, and `squash/`{.Agda} ensures that the result is an h-set.
 <!--zh-->
-具体地，固定 `P`；以下一切都住在以定理作者命名的模块里。取两个布尔值，恰当 `P` 成立时把它们粘起来。「粘合」指**集合商**：点仍是 `true` 与 `false`，但凡粘合关系点头，两点之间就添一条路径，最后把结果截断为 h-集。粘合关系最好用一张四格表给出：对角线上平凡成立，混色的两格**就是 `P` 本身**，于是「这两点相关」与「`P` 成立」按定义是同一个命题。最后这一款是全部戏法所在，下文将两次兑付。
+中间的空间由[集合商]{.term-intro #set-quotient}构造。给定类型 `A`{.Agda} 与关系 `R`{.Agda}，类型 `A / R`{.Agda} 中有点 `[ a ]`{.Agda}；`R a b`{.Agda} 的证明给出路径 `[ a ] ≡ [ b ]`{.Agda}，`squash/`{.Agda} 则保证结果是 h-集合。
+<!--ja-->
+中間の空間には[集合商]{.term-intro #set-quotient}を用いる。型 `A`{.Agda} と関係 `R`{.Agda} に対して、型 `A / R`{.Agda} は点 `[ a ]`{.Agda} をもち、`R a b`{.Agda} の証明からパス `[ a ] ≡ [ b ]`{.Agda} が得られる。さらに `squash/`{.Agda} が結果を h-集合にする。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+private module Diaconescu {ℓ} (P : hProp ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Construction** (`_~_`{.Agda}) Fix `P : hProp ℓ`{.Agda}. On `Bool`{.Agda}, define a relation whose diagonal entries are always inhabited and whose off-diagonal entries are `⟨ P ⟩`{.Agda}. Thus `P`{.Agda} controls whether the two different booleans are related.
+<!--zh-->
+**构造** (`_~_`{.Agda}) 固定 `P : hProp ℓ`{.Agda}。在 `Bool`{.Agda} 上定义关系，对角格始终有元素，非对角格则是 `⟨ P ⟩`{.Agda}。这样，两个不同的布尔值是否相关就由 `P`{.Agda} 控制。
+<!--ja-->
+**構成** (`_~_`{.Agda}) `P : hProp ℓ`{.Agda} を固定する。`Bool`{.Agda} 上の関係を、対角成分は常に要素をもち、非対角成分は `⟨ P ⟩`{.Agda} となるように定める。異なる二つのブール値が関係をもつかどうかを `P`{.Agda} が決める。
 <!--/-->
 
 ```agda
-module Diaconescu {ℓ} (P : hProp ℓ) where
-
   _~_ : Bool → Bool → Type ℓ
-  true  ~ true  = Unit*
-  false ~ false = Unit*
+  true  ~ true  = ⊤*
+  false ~ false = ⊤*
   _     ~ _     = ⟨ P ⟩
+```
 
+∎
+
+<!--en-->
+**Construction** (`Glued`{.Agda}) Take the quotient by this relation. We want to characterize paths between its distinguished points `[ true ]`{.Agda} and `[ false ]`{.Agda} by proofs of `P`{.Agda}. The library's isomorphism theorem applies once we verify that `_~_`{.Agda} is a proposition-valued equivalence relation.
+<!--zh-->
+**构造** (`Glued`{.Agda}) 按这个关系取商。我们希望用 `P`{.Agda} 的证明来刻画两个特殊点 `[ true ]`{.Agda} 与 `[ false ]`{.Agda} 之间的路径。只要验证 `_~_`{.Agda} 是取值于命题的等价关系，就能应用库中的同构定理。
+<!--ja-->
+**構成** (`Glued`{.Agda}) この関係による商を取る。二つの点 `[ true ]`{.Agda} と `[ false ]`{.Agda} の間のパスを、`P`{.Agda} の証明によって特徴付けたい。`_~_`{.Agda} が命題値の同値関係であることを確かめれば、ライブラリの同型定理を適用できる。
+<!--/-->
+
+```agda
+  open import Cubical.HITs.SetQuotients
+    using ( _/_; [_]; squash/; []surjective; isEquivRel→effectiveIso )
+  open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
   Glued : Type ℓ
   Glued = Bool / _~_
 ```
 
+∎
+
 <!--en-->
-Because the relation is a table, its certificates are tables too: propositional
-in every square, reflexive on the diagonal, symmetric since the table is, and
-transitive by reading off whichever mixed square survives. The certificates are
-not bookkeeping: they are the ticket to the library's **effectivity** theorem,
-which says that a quotient by a propositional equivalence relation glues
-*honestly*: two points end up connected only if the relation actually related
-them, never by accident. In other words, a path in the quotient can be read
-backwards, recovering the relation that caused it.
+**Lemma** (`~-prop`{.Agda}) For the quotient just constructed, `isEquivRel→effectiveIso`{.Agda} requires a proposition-valued equivalence relation. The checks use only the definition of `_~_`{.Agda}. Each diagonal entry is the proposition `⊤*`{.Agda}; each off-diagonal entry is the proposition packaged in `P`{.Agda}.
 <!--zh-->
-关系是表，它的证书也就是表：逐格皆命题，对角线自反，表格对称故关系对称，传递性则读出幸存的那个混色格。证书不是记账：它们是库的**有效性**定理的入场券。该定理说，按命题值等价关系取商，粘合是**诚实**的：两点最终连通，只可能因为关系确实关联过它们，绝无误伤。换句话说，商里的路径可以倒着读，读回引起它的那份关系。
+**引理** (`~-prop`{.Agda}) 对于刚构造的商，`isEquivRel→effectiveIso`{.Agda} 要求关系取值于命题并满足等价律。验证只需查看 `_~_`{.Agda} 的定义：对角格是命题 `⊤*`{.Agda}，非对角格是 `P`{.Agda} 所打包的命题。
+<!--ja-->
+**補題** (`~-prop`{.Agda}) いま構成した商に `isEquivRel→effectiveIso`{.Agda} を使うには、関係が命題値で同値律を満たす必要がある。検証には `_~_`{.Agda} の定義だけを使う。対角成分は命題 `⊤*`{.Agda} であり、非対角成分は `P`{.Agda} に含まれる命題である。
 <!--/-->
 
 ```agda
   ~-prop : BinaryRelation.isPropValued _~_
-  ~-prop true  true  = isPropUnit*
-  ~-prop false false = isPropUnit*
-  ~-prop true  false = P .snd
-  ~-prop false true  = P .snd
+  ~-prop true  true  = isProp⊤*
+  ~-prop false false = isProp⊤*
+  ~-prop true  false = ⟨ P ⟩isProp
+  ~-prop false true  = ⟨ P ⟩isProp
+```
 
+∎
+
+<!--en-->
+**Lemma** (`~-refl`{.Agda}) The diagonal entries have the inhabitant `tt*`{.Agda}, which proves reflexivity.
+<!--zh-->
+**引理** (`~-refl`{.Agda}) 对角格有元素 `tt*`{.Agda}，这就证明了自反性。
+<!--ja-->
+**補題** (`~-refl`{.Agda}) 対角成分の要素 `tt*`{.Agda} が反射性を証明する。
+<!--/-->
+
+```agda
   ~-refl : (a : Bool) → a ~ a
   ~-refl true  = tt*
   ~-refl false = tt*
+```
 
+∎
+
+<!--en-->
+**Lemma** (`~-sym`{.Agda}) Swapping the inputs leaves the entry type unchanged. On the diagonal we return `tt*`{.Agda}; off the diagonal we reuse the given proof of `P`{.Agda}.
+<!--zh-->
+**引理** (`~-sym`{.Agda}) 交换输入不改变格中的类型。对角格返回 `tt*`{.Agda}，非对角格复用所给的 `P`{.Agda} 的证明。
+<!--ja-->
+**補題** (`~-sym`{.Agda}) 入力を交換しても成分の型は変わらない。対角では `tt*`{.Agda} を返し、非対角では与えられた `P`{.Agda} の証明を再利用する。
+<!--/-->
+
+```agda
   ~-sym : (a b : Bool) → a ~ b → b ~ a
   ~-sym true  true  _ = tt*
   ~-sym false false _ = tt*
   ~-sym true  false p = p
   ~-sym false true  p = p
+```
 
+∎
+
+<!--en-->
+**Lemma** (`~-trans`{.Agda}) For transitivity, first compare the endpoints `a`{.Agda} and `c`{.Agda}. If they agree, `tt*`{.Agda} proves `a ~ c`{.Agda}.
+<!--zh-->
+**引理** (`~-trans`{.Agda}) 传递性先看两端 `a`{.Agda} 与 `c`{.Agda}。两端相同时，`tt*`{.Agda} 证明 `a ~ c`{.Agda}。
+<!--ja-->
+**補題** (`~-trans`{.Agda}) 推移性では両端 `a`{.Agda} と `c`{.Agda} を見る。一致するなら `tt*`{.Agda} が `a ~ c`{.Agda} を証明する。
+<!--/-->
+
+```agda
   ~-trans : (a b c : Bool) → a ~ b → b ~ c → a ~ c
   ~-trans true  _     true  _ _ = tt*
   ~-trans false _     false _ _ = tt*
+```
+
+<!--en-->
+If the endpoints differ, the middle boolean equals one of them, so one of the two premises is already a proof of `P`{.Agda}. Return that proof.
+<!--zh-->
+两端不同时，中间的布尔值必等于其中一端，因而两个前提中已有一个是 `P`{.Agda} 的证明，返回它即可。
+<!--ja-->
+両端が異なるなら、中間のブール値はどちらか一方に等しいため、二つの前提の一方がすでに `P`{.Agda} の証明である。それを返せばよい。
+<!--/-->
+
+```agda
   ~-trans true  false false p _ = p
   ~-trans false true  true  p _ = p
   ~-trans true  true  false _ p = p
   ~-trans false false true  _ p = p
+```
 
+∎
+
+<!--en-->
+**Lemma** (`~-equivRel`{.Agda}) The three laws form the equivalence-relation record required by `isEquivRel→effectiveIso`{.Agda}.
+<!--zh-->
+**引理** (`~-equivRel`{.Agda}) 三条定律组成 `isEquivRel→effectiveIso`{.Agda} 所需的等价关系记录。
+<!--ja-->
+**補題** (`~-equivRel`{.Agda}) 三つの法則を、`isEquivRel→effectiveIso`{.Agda} が要求する同値関係のレコードにまとめる。
+<!--/-->
+
+```agda
   ~-equivRel : BinaryRelation.isEquivRel _~_
   ~-equivRel = BinaryRelation.equivRel ~-refl ~-sym ~-trans
 ```
 
+∎
+
 <!--en-->
-The heart of the construction is a two-line dictionary: **the two points of the
-quotient coincide exactly when `P` holds**. One direction: if `P` holds, the
-table relates `true` to `false`, so the quotient identifies their classes; the
-space has collapsed to a single point. The other direction: if the two classes
-coincide, honesty of the gluing says the relation must have related `true` to
-`false`, and by the table that relation *is* `P`, so `P` holds. This is where
-the mixed square pays for the first time, twice over: a `P`-witness feeds the
-path constructor directly, and the effectivity theorem's output is already a
-proof of `P`, with no decoding and no impossible case to dismiss.
+**Lemma** (`quotientPath≃P`{.Agda}) The verified laws let us apply `isEquivRel→effectiveIso`{.Agda}. It identifies the path type between `[ true ]`{.Agda} and `[ false ]`{.Agda} with `true ~ false`{.Agda}, which is defined to be `⟨ P ⟩`{.Agda}. The library also supplies the two round-trip laws; `isoToEquiv`{.Agda} gives the following type equivalence.
 <!--zh-->
-构造的心脏是一部两行的词典：**商的两个点重合，当且仅当 `P` 成立**。一个方向：若 `P` 成立，表格便判 `true` 与 `false` 相关，商随之把两个等价类等同起来，空间坍缩为一个点。另一个方向：若两个类重合，粘合的诚实性说明关系必定关联过 `true` 与 `false`，而按表格那份关系**就是** `P`，故 `P` 成立。这正是混色格第一次付账之处，还一次付了两笔：`P` 的见证直接喂给路径构造子，有效性定理的输出本身就已是 `P` 的证明，无须解码，也没有不可能情形要驳。
+**引理** (`quotientPath≃P`{.Agda}) 验证这些定律后，就能应用 `isEquivRel→effectiveIso`{.Agda}。它给出 `[ true ]`{.Agda} 与 `[ false ]`{.Agda} 之间的路径类型与 `true ~ false`{.Agda} 的同构，而后者按定义就是 `⟨ P ⟩`{.Agda}。库也提供了两条往返律，再经 `isoToEquiv`{.Agda} 得到下面的类型等价。
+<!--ja-->
+**補題** (`quotientPath≃P`{.Agda}) これらの法則を確認すると、`isEquivRel→effectiveIso`{.Agda} を適用できる。これは `[ true ]`{.Agda} と `[ false ]`{.Agda} の間のパス型と `true ~ false`{.Agda} の同型を与える。後者は定義上 `⟨ P ⟩`{.Agda} である。二つの往復則もライブラリが与えるので、`isoToEquiv`{.Agda} により次の型同値を得る。
 <!--/-->
 
 ```agda
-  glue : ⟨ P ⟩ → Path Glued [ true ] [ false ]
-  glue p = eq/ true false p
-
-  unglue : Path Glued [ true ] [ false ] → ⟨ P ⟩
-  unglue = effective ~-prop ~-equivRel true false
+  quotientPath≃P : ([ true ] ≡ [ false ]) ≃ ⟨ P ⟩
+  quotientPath≃P = isoToEquiv
+    (isEquivRel→effectiveIso ~-prop ~-equivRel true false)
 ```
 
+∎
+
 <!--en-->
-Now the choice principle enters, and here is the single question we ask it:
-*hand every point of the glued space a boolean representative.* A **pick** at a
-point is a boolean together with the guarantee that its class is that point.
-Each point separately is sure to have one, but only *merely* so: a quotient
-remembers that its points came from somewhere without remembering from where.
-Turning "each point merely has a representative" into one **function** choosing
-representatives everywhere at once is exactly what set-level choice does, and
-it applies because the glued space is an h-set by construction. Note what the
-function cannot do: it was built with no access to `P`, so it answers the same
-way whether or not `P` holds; it merely, blindly, picks.
+In the diagrams, write $e$ for `quotientPath≃P`{.Agda}: its forward map sends a path to a proof of `P`{.Agda}, and its inverse sends a proof to a path. The following panels show the consequences of a proof or a refutation of `P`{.Agda}, without presuming that either has already been obtained.
 <!--zh-->
-现在选择原理进场，我们只问它一个问题：*给粘合空间的每个点发一个布尔代表元。*某点处的一次**选取**，是一个布尔值，连同「其等价类就是该点」的保证。每个点单独看必有选取，但只是**仅仅**有：商记得自己的点各有来处，却不记得来处是谁。把「每点仅仅有代表元」变成一个一举在处处选取的**函数**，正是集合层选择的本领，而它适用是因为粘合空间按构造是 h-集。留意这个函数做不到的事：它的构造完全接触不到 `P`，故无论 `P` 成立与否它都同样作答；它只是盲目地选取。
+图中以 $e$ 简记 `quotientPath≃P`{.Agda}：正向映射把路径变为 `P`{.Agda} 的证明，逆向映射把证明变为路径。下面分别展示有 `P`{.Agda} 的证明或反驳时的情形，并不预先断定我们已经取得了其中一种。
+<!--ja-->
+図では `quotientPath≃P`{.Agda} を $e$ と略記する。順方向の写像はパスを `P`{.Agda} の証明へ、逆方向の写像は証明をパスへ送る。以下は `P`{.Agda} の証明または反証があるときの帰結を示すもので、どちらかがすでに得られているとは仮定しない。
+<!--/-->
+
+<figure class="book-diagram type-comparison path-figure" id="fig-choice-gluing" aria-describedby="fig-choice-gluing-caption">
+<div class="diagram-framed">
+
+$$([\mathsf{true}] \equiv [\mathsf{false}]) \simeq \langle P\rangle$$
+
+<div class="type-comparison-panels">
+<div class="type-comparison-panel">
+
+$$p : \langle P\rangle$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:300/190">
+<svg viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="12" y="12" width="276" height="166"/>
+<path class="diagram-path" d="M 70 115 Q 150 55 230 115"/>
+<circle class="diagram-point" cx="70" cy="115" r="4"/><circle class="diagram-point" cx="230" cy="115" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:20%">$\mathsf{Glued}$</span>
+<span class="path-label" style="left:23.33%;top:77%">$[\mathsf{true}]$</span>
+<span class="path-label" style="left:76.67%;top:77%">$[\mathsf{false}]$</span>
+<span class="path-label" style="left:50%;top:35%">$e^{-1}(p)$</span>
+</div>
+</div>
+<div class="type-comparison-panel">
+
+$$n : \neg\langle P\rangle$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:300/190">
+<svg viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="12" y="12" width="276" height="166"/>
+<circle class="diagram-point" cx="70" cy="115" r="4"/><circle class="diagram-point" cx="230" cy="115" r="4"/>
+</svg>
+<span class="path-label" style="left:50%;top:20%">$\mathsf{Glued}$</span>
+<span class="path-label" style="left:23.33%;top:77%">$[\mathsf{true}]$</span>
+<span class="path-label" style="left:76.67%;top:77%">$[\mathsf{false}]$</span>
+</div>
+</div>
+</div>
+</div>
+<figcaption id="fig-choice-gluing-caption">
+
+<!--en-->
+On the left, the inverse of $e$ supplies a path. On the right, $e$ would turn any connecting path into a proof contradicted by `n`{.Agda}.
+<!--zh-->
+左图通过 $e$ 的逆映射得到路径；右图中若存在连接路径，$e$ 就会把它变为与 `n`{.Agda} 矛盾的证明。
+<!--ja-->
+左図では $e$ の逆写像からパスを得る。右図にパスがあれば、$e$ がそれを `n`{.Agda} と矛盾する証明へ送る。
+<!--/-->
+
+</figcaption>
+</figure>
+
+<!--en-->
+**Construction** (`Pick`{.Agda}) It remains to make equality in `Glued`{.Agda} decidable. A representative of `x : Glued`{.Agda} consists of a boolean `b`{.Agda} and a path `[ b ] ≡ x`{.Agda}. Their dependent pair type `Pick x`{.Agda} is precisely the fibre of the quotient map `[_] : Bool → Glued`{.Agda} over `x`{.Agda}. Its second component certifies that the boolean represents this particular class.
+<!--zh-->
+**构造** (`Pick`{.Agda}) 接下来要使 `Glued`{.Agda} 中的相等变得可判定。点 `x : Glued`{.Agda} 的代表元由布尔值 `b`{.Agda} 与路径 `[ b ] ≡ x`{.Agda} 组成。它们的依值对类型 `Pick x`{.Agda} 恰是商映射 `[_] : Bool → Glued`{.Agda} 在 `x`{.Agda} 上的一束纤维。第二分量证明这个布尔值代表的是指定的商类。
+<!--ja-->
+**構成** (`Pick`{.Agda}) 次に `Glued`{.Agda} の等しさを判定できるようにする。点 `x : Glued`{.Agda} の代表元は、ブール値 `b`{.Agda} とパス `[ b ] ≡ x`{.Agda} の組である。その依存対型 `Pick x`{.Agda} は、商写像 `[_] : Bool → Glued`{.Agda} の `x`{.Agda} 上のファイバーにほかならない。第二成分は、そのブール値が指定した商類を代表することを保証する。
 <!--/-->
 
 ```agda
   Pick : Glued → Type ℓ
   Pick x = Σ[ b ∈ Bool ] ([ b ] ≡ x)
+```
 
+∎
+
+<!--en-->
+**Lemma** (`pickIsSet`{.Agda}) The family `Pick`{.Agda} is set-valued. Its first component is `Bool`{.Agda}, an h-set; for each boolean, its second component is a path in the h-set `Glued`{.Agda}, hence a proposition. An h-set paired with a proposition-valued family is again an h-set.
+<!--zh-->
+**引理** (`pickIsSet`{.Agda}) 族 `Pick`{.Agda} 取值于 h-集合：第一分量 `Bool`{.Agda} 是 h-集合；固定布尔值后的第二分量是 h-集合 `Glued`{.Agda} 中的路径，因而是命题。h-集合与命题值族组成的依值对仍是 h-集合。
+<!--ja-->
+**補題** (`pickIsSet`{.Agda}) 族 `Pick`{.Agda} は h-集合値である。第一成分の `Bool`{.Agda} は h-集合であり、ブール値を固定した第二成分は h-集合 `Glued`{.Agda} のパスだから命題である。h-集合と命題値族の依存対は再び h-集合になる。
+<!--/-->
+
+```agda
+  open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
+  open import Cubical.Data.Bool.Properties using ( isSetBool )
+  pickIsSet : (x : Glued) → isSet (Pick x)
+  pickIsSet x = isSetΣSndProp isSetBool (λ b → squash/ [ b ] x)
+```
+
+∎
+
+<!--en-->
+**Lemma** (`pickable`{.Agda}) Every quotient point merely has a representative, as `[]surjective`{.Agda} states.
+<!--zh-->
+**引理** (`pickable`{.Agda}) `[]surjective`{.Agda} 保证每个商点都有代表元，其存在性以命题截断表达。
+<!--ja-->
+**補題** (`pickable`{.Agda}) `[]surjective`{.Agda} によって、商の各点には代表元が単に存在する。
+<!--/-->
+
+```agda
   pickable : (x : Glued) → ∥ Pick x ∥₁
   pickable = []surjective
 ```
 
+∎
+
 <!--en-->
-The question deserves to be a lemma of its own, so that its type displays
-exactly what choice delivers: *merely*, a picking function, whole.
+**Lemma** (`merePicker`{.Agda}) Apply `sc`{.Agda} with index type `Glued`{.Agda}, its h-set certificate `squash/`{.Agda}, the family `Pick`{.Agda}, and its pointwise h-set certificate `pickIsSet`{.Agda}. This is the only application of choice within the argument for `P`{.Agda}. It yields the mere existence of a function that chooses a representative at every quotient point.
 <!--zh-->
-这个问题值得单独立为引理，好让类型原样展示选择交付的东西：**仅仅地**，一整个选取函数。
+**引理** (`merePicker`{.Agda}) 以 `Glued`{.Agda} 为指标类型，`squash/`{.Agda} 为其 h-集合性证书，`Pick`{.Agda} 为所选的族，`pickIsSet`{.Agda} 为逐点的 h-集合性证书，应用 `sc`{.Agda}。这是针对 `P`{.Agda} 的论证中唯一一次使用选择；得到的是为每个商点选取代表元的函数的仅仅存在。
+<!--ja-->
+**補題** (`merePicker`{.Agda}) 添字型を `Glued`{.Agda}、その h-集合性の証明を `squash/`{.Agda}、族を `Pick`{.Agda}、各値の h-集合性の証明を `pickIsSet`{.Agda} として `sc`{.Agda} を適用する。`P`{.Agda} についての議論で選択を使うのはここだけである。各商点で代表元を選ぶ関数の単なる存在が得られる。
 <!--/-->
 
 ```agda
   merePicker : SetChoice ℓ → ∥ ((x : Glued) → Pick x) ∥₁
-  merePicker sc = sc Glued squash/ Pick pickable
+  merePicker sc = sc Glued squash/ Pick pickIsSet pickable
 ```
 
+∎
+
 <!--en-->
-Suppose, then, that a picking function `g` is in hand. Apply it to the two
-distinguished points, the class of `true` and the class of `false`, and name
-the two boolean representatives it selects, `b₀` and `b₁`. These two booleans
-are the leak. One lemma per direction ties them to `P`. **If the
-representatives agree**, walk the guarantees: the class of `true` connects to
-the class of `b₀`, which is the class of `b₁`, which connects to the class of
-`false`; so the two points coincide, and the dictionary's backward entry turns
-that coincidence into a proof of `P`. **If `P` holds**, the two points *are*
-one single point, and a function applied to one point yields one answer, so
-`b₀` and `b₁` are forced to be the same boolean. (Formally: project `g` along
-the gluing path; both endpoints of the projection are plain booleans, so no
-transport is even needed.)
+Why not simply choose `true`{.Agda} at `[ true ]`{.Agda} and `false`{.Agda} at `[ false ]`{.Agda}? These classes may be equal, and a function on the quotient must respect that equality. Choosing on the two named representatives separately does not establish a function on `Glued`{.Agda}.
+
+Temporarily suppose such a function `g`{.Agda} is given. We will construct a decision of `P`{.Agda} from it, then justify eliminating the truncation into that decision.
+
 <!--zh-->
-于是假设选取函数 `g` 已经在手。把它作用在两个特殊的点上，即 `true` 的类与 `false` 的类，给选出的两个布尔代表元起名 `b₀` 与 `b₁`。这两个布尔值就是泄密者。每个方向一条引理把它们与 `P` 绑在一起。**若代表元一致**，就沿保证走一遍：`true` 的类接到 `b₀` 的类，即 `b₁` 的类，再接到 `false` 的类；于是两点重合，词典的反向条目把这次重合翻译成 `P` 的证明。**若 `P` 成立**，则两点**本是**同一个点，而函数作用在同一个点上只能给出同一个答案，`b₀` 与 `b₁` 被迫是同一个布尔值。(形式化地：把 `g` 沿粘合路径投影，投影的两端都是普通布尔值，连搬运都不需要。)
+为什么不直接在 `[ true ]`{.Agda} 处选 `true`{.Agda}，在 `[ false ]`{.Agda} 处选 `false`{.Agda}？这两个商类可能相等，而商上的函数必须尊重这种相等。分别在两个具名代表元处作出选取，还不能构成 `Glued`{.Agda} 上的函数。
+
+暂设这样的函数 `g`{.Agda} 已经给出。我们先由它构造 `P`{.Agda} 的判定，随后说明为什么可以把截断消去到这一判定中。
+
+<!--ja-->
+`[ true ]`{.Agda} で `true`{.Agda} を、`[ false ]`{.Agda} で `false`{.Agda} を選ぶだけではなぜ足りないのか。この二つの商類は等しいかもしれず、商上の関数はその等しさを保たなければならない。二つの代表元で別々に選んでも、`Glued`{.Agda} 上の関数を定めたことにはならない。
+
+いったん、そのような関数 `g`{.Agda} が与えられたとする。そこから `P`{.Agda} の判定を構成し、後でその判定へ切り詰めを消去できることを示す。
+
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+  private module _ (g : (x : Glued) → Pick x) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Construction** (`b₀`{.Agda} `b₁`{.Agda})
+
+- `b₀`{.Agda} is the boolean selected by `g`{.Agda} at `[ true ]`{.Agda}.
+- `b₁`{.Agda} is the boolean selected by `g`{.Agda} at `[ false ]`{.Agda}.
+<!--zh-->
+**构造** (`b₀`{.Agda} `b₁`{.Agda})
+
+- `b₀`{.Agda} 是 `g`{.Agda} 在 `[ true ]`{.Agda} 处选出的布尔值。
+- `b₁`{.Agda} 是 `g`{.Agda} 在 `[ false ]`{.Agda} 处选出的布尔值。
+<!--ja-->
+**構成** (`b₀`{.Agda} `b₁`{.Agda})
+
+- `b₀`{.Agda} は `[ true ]`{.Agda} で `g`{.Agda} が選ぶブール値である。
+- `b₁`{.Agda} は `[ false ]`{.Agda} で `g`{.Agda} が選ぶブール値である。
 <!--/-->
 
 ```agda
-  module _ (g : (x : Glued) → Pick x) where
-
     b₀ : Bool
     b₀ = g [ true ] .fst
 
     b₁ : Bool
     b₁ = g [ false ] .fst
+```
 
+∎
+
+<!--en-->
+**Construction** (`agree→P`{.Agda} `P→agree`{.Agda})
+
+- `agree→P`{.Agda} If `q : b₀ ≡ b₁`{.Agda}, the certificates stored in `g`{.Agda} connect this agreement back to the quotient. Write $s_0$ and $s_1$ in the diagram for `g [ true ] .snd`{.Agda} and `g [ false ] .snd`{.Agda}. The first certificate points from `[ b₀ ]`{.Agda} to `[ true ]`{.Agda}, so the composite must use `sym`{.Agda} there.
+- `P→agree`{.Agda} Conversely, a proof `p : ⟨ P ⟩`{.Agda} gives the path `invEq quotientPath≃P p`{.Agda}, written $e^{-1}(p)$ in the diagram. The ordinary function `λ x → g x .fst`{.Agda} sends that path to `b₀ ≡ b₁`{.Agda}. Taking the first component makes the codomain the fixed type `Bool`{.Agda}, so `cong`{.Agda} suffices.
+<!--zh-->
+**构造** (`agree→P`{.Agda} `P→agree`{.Agda})
+
+- `agree→P`{.Agda} 若有 `q : b₀ ≡ b₁`{.Agda}，`g`{.Agda} 中保存的证书就把这条相等接回商中。图中以 $s_0$、$s_1$ 分别简记 `g [ true ] .snd`{.Agda} 与 `g [ false ] .snd`{.Agda}。第一份证书从 `[ b₀ ]`{.Agda} 到 `[ true ]`{.Agda}，因此复合时要先用 `sym`{.Agda} 反向。
+- `P→agree`{.Agda} 反过来，证明 `p : ⟨ P ⟩`{.Agda} 经逆映射给出路径 `invEq quotientPath≃P p`{.Agda}，图中写作 $e^{-1}(p)$。普通函数 `λ x → g x .fst`{.Agda} 把它送到 `b₀ ≡ b₁`{.Agda}。取第一分量后，值域是固定的 `Bool`{.Agda}，因此只需使用 `cong`{.Agda}。
+<!--ja-->
+**構成** (`agree→P`{.Agda} `P→agree`{.Agda})
+
+- `agree→P`{.Agda} `q : b₀ ≡ b₁`{.Agda} があれば、`g`{.Agda} に含まれる証明によって、この一致を商のパスへ結び付けられる。図では `g [ true ] .snd`{.Agda} と `g [ false ] .snd`{.Agda} をそれぞれ $s_0$、$s_1$ と略記する。最初の証明は `[ b₀ ]`{.Agda} から `[ true ]`{.Agda} へ向かうため、合成には `sym`{.Agda} で逆にしたものを使う。
+- `P→agree`{.Agda} 逆に `p : ⟨ P ⟩`{.Agda} からは、逆写像によってパス `invEq quotientPath≃P p`{.Agda} が得られる。図ではこれを $e^{-1}(p)$ と書く。通常の関数 `λ x → g x .fst`{.Agda} はこのパスを `b₀ ≡ b₁`{.Agda} へ送る。第一成分を取れば終域は固定された型 `Bool`{.Agda} なので、`cong`{.Agda} で十分である。
+<!--/-->
+
+```agda
     agree→P : b₀ ≡ b₁ → ⟨ P ⟩
-    agree→P q = unglue (sym (g [ true ] .snd) ∙ cong [_] q ∙ g [ false ] .snd)
+    agree→P q = equivFun quotientPath≃P
+      (sym (g [ true ] .snd) ∙ cong [_] q ∙ g [ false ] .snd)
 
     P→agree : ⟨ P ⟩ → b₀ ≡ b₁
-    P→agree p i = g (glue p i) .fst
+    P→agree p = cong (λ x → g x .fst) (invEq quotientPath≃P p)
 ```
 
+∎
+
+</div>
+</details>
+
+<figure class="book-diagram type-comparison path-figure" id="fig-choice-agreement" aria-describedby="fig-choice-agreement-caption">
+<div class="diagram-framed">
+<div class="type-comparison-panels">
+<div class="type-comparison-panel">
+
+$$q:b_0\equiv b_1$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:300/370">
+<svg viewBox="0 0 300 370" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="12" y="10" width="276" height="350"/>
+<path class="diagram-path" d="M 75 72 L 75 152"/>
+<path class="diagram-path" d="M 75 152 L 75 232"/>
+<path class="diagram-path" d="M 75 232 L 75 312"/>
+<circle class="diagram-point" cx="75" cy="72" r="4"/>
+<circle class="diagram-point" cx="75" cy="152" r="4"/>
+<circle class="diagram-point" cx="75" cy="232" r="4"/>
+<circle class="diagram-point" cx="75" cy="312" r="4"/>
+
+</svg>
+<span class="path-label" style="left:50%;top:9%">$\mathsf{Glued}$</span>
+<span class="path-label" style="left:42%;top:19.46%">$[\mathsf{true}]$</span>
+<span class="path-label" style="left:42%;top:41.08%">$[b_0]$</span>
+<span class="path-label" style="left:42%;top:62.7%">$[b_1]$</span>
+<span class="path-label" style="left:42%;top:84.32%">$[\mathsf{false}]$</span>
+<span class="path-label" style="left:57%;top:30.27%">$\mathsf{sym}(s_0)$</span>
+<span class="path-label" style="left:58%;top:51.89%">$\mathsf{cong}\,[{-}]\,q$</span>
+<span class="path-label" style="left:57%;top:73.51%">$s_1$</span>
+</div>
+</div>
+<div class="type-comparison-panel">
+
+$$p:\langle P\rangle$$
+
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:300/370">
+<svg viewBox="0 0 300 370" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="12" y="10" width="276" height="145"/>
+<rect class="diagram-space-shape" x="12" y="215" width="276" height="145"/>
+<path class="diagram-path" d="M 65 94 Q 150 48 235 94"/>
+<path class="diagram-path" d="M 65 300 Q 150 254 235 300"/>
+<circle class="diagram-point" cx="65" cy="94" r="4"/><circle class="diagram-point" cx="65" cy="300" r="4"/><path class="diagram-map-line" d="M 65 145 L 65 232"/><path class="diagram-map-tip" d="M 60 224 L 65 232 L 70 224"/>
+<circle class="diagram-point" cx="235" cy="94" r="4"/><circle class="diagram-point" cx="235" cy="300" r="4"/><path class="diagram-map-line" d="M 235 145 L 235 232"/><path class="diagram-map-tip" d="M 230 224 L 235 232 L 240 224"/>
+
+</svg>
+<span class="path-label" style="left:50%;top:9%">$\mathsf{Glued}$</span>
+<span class="path-label" style="left:50%;top:15%">$e^{-1}(p)$</span>
+<span class="path-label" style="left:21.67%;top:33%">$[\mathsf{true}]$</span>
+<span class="path-label" style="left:78.33%;top:33%">$[\mathsf{false}]$</span>
+<span class="path-label" style="left:50%;top:50%">$x\mapsto g(x).\mathsf{fst}$</span>
+<span class="path-label" style="left:50%;top:65%">$\mathsf{Bool}$</span>
+<span class="path-label" style="left:21.67%;top:90%">$b_0$</span>
+<span class="path-label" style="left:78.33%;top:90%">$b_1$</span>
+</div>
+</div>
+</div>
+</div>
+<figcaption id="fig-choice-agreement-caption">
+
 <!--en-->
-Now decide `P` by looking at the two booleans, which, unlike `P`, **can** be
-inspected: two booleans are equal or they are not, mechanically. If `b₀` and
-`b₁` agree, the first lemma proves `P`. If they differ, `P` must fail, for had
-it held, the second lemma would force them to agree. Either way `P` is
-decided, and note where the classical rabbit came out of the hat: the case
-split happened on finite data that the choice function was forced to commit to,
-not on `P` itself.
+On the left, $e$ sends the composite path to a proof of `P`{.Agda}. On the right, the selected boolean varies along $e^{-1}(p)$, giving agreement.
 <!--zh-->
-现在改看那两个布尔值来判定 `P`。与 `P` 不同，它们**可以**被检视：两个布尔值要么相等要么不等，机械可判。若 `b₀` 与 `b₁` 一致，第一条引理证出 `P`。若二者相异，`P` 必不成立，因为它若成立，第二条引理将迫使二者一致。无论哪边 `P` 都被判定；请留意经典兔子从哪顶帽子里蹦出：分情形发生在选择函数被迫表态的有限数据上，从头到尾不在 `P` 自身上。
+左图由 $e$ 把复合路径送到 `P`{.Agda} 的证明；右图沿 $e^{-1}(p)$ 读取所选布尔值，得到二者相等。
+<!--ja-->
+左図では $e$ が合成したパスを `P`{.Agda} の証明へ送る。右図では $e^{-1}(p)$ に沿って選んだブール値を読み、両者の等しさを得る。
+<!--/-->
+
+</figcaption>
+</figure>
+
+<!--en-->
+**Construction** (`decide`{.Agda}) Given `g : (x : Glued) → Pick x`{.Agda}, we now decide equality of the selected booleans, using `_≟_`{.Agda}. The two private auxiliary maps just proved convert its outcomes as follows:
+
+| Boolean comparison | Decision of `P`{.Agda} |
+| --- | --- |
+| `yes q`{.Agda} | `yes (agree→P g q)`{.Agda} |
+| `no ne`{.Agda} | `no (λ p → ne (P→agree g p))`{.Agda} |
+
+In the second row, a proof of `P`{.Agda} would force the very equality that `ne`{.Agda} refutes. This is the negative map supplied to `mapDec`{.Agda}.
+<!--zh-->
+**构造** (`decide`{.Agda}) 给定 `g : (x : Glued) → Pick x`{.Agda}，现在用 `_≟_`{.Agda} 判定选出的两个布尔值是否相等。刚证明的两个私有辅助映射把比较结果转换如下：
+
+| 布尔值的比较 | 对 `P`{.Agda} 的判定 |
+| --- | --- |
+| `yes q`{.Agda} | `yes (agree→P g q)`{.Agda} |
+| `no ne`{.Agda} | `no (λ p → ne (P→agree g p))`{.Agda} |
+
+第二行中，`P`{.Agda} 的证明会迫使两个布尔值相等，而这正是 `ne`{.Agda} 所反驳的。因此得到传给 `mapDec`{.Agda} 的否定方向。
+<!--ja-->
+**構成** (`decide`{.Agda}) `g : (x : Glued) → Pick x`{.Agda} が与えられたとき、`_≟_`{.Agda} を使って選ばれた二つのブール値の等しさを判定する。証明した二つの非公開の補助写像によって、結果を次のように変換できる。
+
+| ブール値の比較 | `P`{.Agda} の判定 |
+| --- | --- |
+| `yes q`{.Agda} | `yes (agree→P g q)`{.Agda} |
+| `no ne`{.Agda} | `no (λ p → ne (P→agree g p))`{.Agda} |
+
+第二行では、`P`{.Agda} の証明があれば、`ne`{.Agda} が否定する等しさが従ってしまう。これが `mapDec`{.Agda} に渡す否定側の写像である。
 <!--/-->
 
 ```agda
-    decide : ⟨ P ⟩ Sum.⊎ (⟨ P ⟩ → Empty.⊥)
-    decide = fromDec (b₀ ≟ b₁)
-      where
-      fromDec : Dec (b₀ ≡ b₁) → ⟨ P ⟩ Sum.⊎ (⟨ P ⟩ → Empty.⊥)
-      fromDec (yes q) = Sum.inl (agree→P q)
-      fromDec (no ne) = Sum.inr (λ p → ne (P→agree p))
+  decide : ((x : Glued) → Pick x) → Dec ⟨ P ⟩
+  decide g = mapDec (agree→P g) (λ ne p → ne (P→agree g p)) (b₀ g ≟ b₁ g)
+    where
+      open import Cubical.Data.Bool using ( _≟_ )
 ```
 
+∎
+
 <!--en-->
-One last gap and the theorem assembles. Choice never hands over an actual
-picking function, only its *mere* existence. But the goal "`P` or not `P`" is
-itself a proposition: the two sides exclude each other, so between any two
-decisions there is nothing to distinguish. Into such a goal, mere existence
-eliminates as if it were actual, and the proof closes.
+**Lemma** (`decideIsProp`{.Agda}) Finally, we must use only the mere existence of `g`{.Agda}. This is possible because `Dec ⟨ P ⟩`{.Agda} is a proposition. Two positive answers agree by the propositionhood of `P`{.Agda}; two negative answers agree because negation is a proposition; a positive and a negative answer contradict each other. This is exactly `isPropDec`{.Agda}.
 <!--zh-->
-最后一道缺口，定理即合拢。选择从不真正交出选取函数，只交出它的**仅仅**存在。但目标「`P` 或非 `P`」自身是命题：两侧互斥，任何两个判定之间无可区分。对这样的目标，仅仅存在可以当作真实存在来消去，证明就此闭合。
+**引理** (`decideIsProp`{.Agda}) 最后，必须把对具体 `g`{.Agda} 的使用还原为只依赖它的仅仅存在。这是可行的，因为 `Dec ⟨ P ⟩`{.Agda} 是命题：两个肯定回答由 `P`{.Agda} 的命题性而相等，两个否定回答由否定的命题性而相等，肯定与否定回答则不能同时存在。这正是 `isPropDec`{.Agda} 的内容。
+<!--ja-->
+**補題** (`decideIsProp`{.Agda}) 最後に、具体的な `g`{.Agda} の使用を、その単なる存在だけに依存する形へ戻す。これは `Dec ⟨ P ⟩`{.Agda} が命題なので可能である。二つの肯定は `P`{.Agda} の命題性により等しく、二つの否定は否定の命題性により等しい。肯定と否定は同時には存在しない。これが `isPropDec`{.Agda} の内容である。
 <!--/-->
 
 ```agda
-  decideIsProp : isProp (⟨ P ⟩ Sum.⊎ (⟨ P ⟩ → Empty.⊥))
-  decideIsProp = Sum.isProp⊎ (P .snd) (isPropΠ (λ _ → Empty.isProp⊥)) (λ p np → np p)
+  decideIsProp : isProp (Dec ⟨ P ⟩)
+  decideIsProp = isPropDec ⟨ P ⟩isProp
+```
 
-choice→lem : ∀ {ℓ} → SetChoice ℓ → LEM ℓ
-choice→lem sc P = PT.rec decideIsProp decide (merePicker sc)
+∎
+
+</div>
+</details>
+
+
+<!--en-->
+The same factorization through truncation that appeared in the Prelude now closes the proof. In the diagram, $G$ abbreviates the type `(x : Glued) → Pick x`{.Agda}. The map `decide`{.Agda} is defined on actual functions, while `rec₁ decideIsProp decide`{.Agda} accepts their mere existence.
+<!--zh-->
+《基础词汇》中经由截断的分解，在这里完成证明。图中 $G$ 简记类型 `(x : Glued) → Pick x`{.Agda}。`decide`{.Agda} 以实际函数为输入，`rec₁ decideIsProp decide`{.Agda} 则可以接收它们的仅仅存在。
+<!--ja-->
+「基礎語彙」で見た、切り詰めを経由する分解がここで証明を完成させる。図の $G$ は型 `(x : Glued) → Pick x`{.Agda} の略記である。`decide`{.Agda} は実際の関数を受け取り、`rec₁ decideIsProp decide`{.Agda} はその単なる存在を受け取る。
+<!--/-->
+
+<figure class="book-diagram type-comparison" id="fig-choice-truncation" aria-describedby="fig-choice-truncation-caption">
+<div class="diagram-framed type-comparison-panel">
+
+<div class="factorization-stage">
+<svg viewBox="0 0 500 230" aria-hidden="true" focusable="false">
+<path class="diagram-map-line" d="M88 50 H315"/>
+<path class="diagram-map-tip" d="M306 45 L315 50 L306 55"/>
+<path class="diagram-map-line" d="M358 76 V160"/>
+<path class="diagram-map-tip" d="M353 151 L358 160 L363 151"/>
+<path class="diagram-map-line" d="M72 74 L315 177"/>
+<path class="diagram-map-tip" d="M303 179 L315 177 L308 167"/>
+</svg>
+<span class="factorization-label factorization-source">$G$</span>
+<span class="factorization-label factorization-truncated">$\|G\|_1$</span>
+<span class="factorization-label factorization-target">$\mathsf{Dec}\,\langle P\rangle$</span>
+<span class="factorization-label factorization-top-map">$|{-}|_1$</span>
+<span class="factorization-label factorization-long-map">$\mathsf{decide}$</span>
+<span class="factorization-label factorization-right-map">$\mathsf{rec}_1\,\cdots$</span>
+</div>
+
+</div>
+<figcaption id="fig-choice-truncation-caption">
+
+<!--en-->
+Choice supplies an element of $\|G\|_1$; the right-hand function returns a decision of `P`{.Agda}.
+<!--zh-->
+选择提供 $\|G\|_1$ 的元素，右侧函数由此返回 `P`{.Agda} 的判定。
+<!--ja-->
+選択が $\|G\|_1$ の要素を与え、右側の関数がそこから `P`{.Agda} の判定を返す。
+<!--/-->
+
+</figcaption>
+</figure>
+
+<!--en-->
+**Theorem** (`SetChoice→LEM`{.Agda}) Choice for set-valued families implies excluded middle at the same universe level.
+
+**Proof** Apply `rec₁ decideIsProp decide`{.Agda} to `merePicker sc`{.Agda}. Since `P`{.Agda} was arbitrary, the result is `LEM ℓ`{.Agda}.
+<!--zh-->
+**定理** (`SetChoice→LEM`{.Agda}) 集合值族的选择蕴含同一宇宙层级上的排中律。
+
+**证明** 把 `rec₁ decideIsProp decide`{.Agda} 应用于 `merePicker sc`{.Agda}。由于 `P`{.Agda} 任意，得到的正是 `LEM ℓ`{.Agda}。
+<!--ja-->
+**定理** (`SetChoice→LEM`{.Agda}) 集合値族に対する選択は、同じ宇宙レベルの排中律を含意する。
+
+**証明** `rec₁ decideIsProp decide`{.Agda} を `merePicker sc`{.Agda} に適用する。`P`{.Agda} は任意だったので、結果は `LEM ℓ`{.Agda} である。
+<!--/-->
+
+```agda
+SetChoice→LEM : ∀ {ℓ} → SetChoice ℓ → LEM ℓ
+SetChoice→LEM sc P = rec₁ decideIsProp decide (merePicker sc)
   where open Diaconescu P
 ```
+
+∎
 
 <!--en-->
 ## Recap
 
-`SetChoice`{.Agda} is the book's choice interface, one level at a time, in the
-same shape as `LEM`{.Agda}; and by `choice→lem`{.Agda} it is the stronger of the
-two: choice decides every proposition of its level, through the glued booleans,
-the `glue`{.Agda}/`unglue`{.Agda} dictionary, and one comparison of chosen
-representatives. The excluded middle does not return the favour, so the two
-interfaces remain distinct. The model chapter spends choice on its choice set,
-and closes by cashing this chapter's theorem: one instance of choice, one
-universe up, funds the entire classical bill.
+This chapter formulated `SetChoice ℓ`{.Agda} for h-set indices and h-set-valued families: pointwise mere existence of elements implies the mere existence of one choice function. `lowerSetChoice`{.Agda} transfers the principle from `ℓ-suc ℓ`{.Agda} to `ℓ`{.Agda}. To prove `SetChoice→LEM`{.Agda}, we encoded a proposition `P`{.Agda} in the equality of two quotient points. Choice provided Boolean representatives whose comparison decides `P`{.Agda}; because `Dec ⟨ P ⟩`{.Agda} is a proposition, `rec₁`{.Agda} eliminates the truncation. Thus `SetChoice ℓ`{.Agda} implies `LEM ℓ`{.Agda}.
 <!--zh-->
 ## 小结
 
-`SetChoice`{.Agda} 是本书的选择接口，逐层级陈述，与 `LEM`{.Agda} 同款形状；而经 `choice→lem`{.Agda}，它是两者中更强的那个：经由粘合布尔值、`glue`{.Agda}/`unglue`{.Agda} 词典与一次代表元比较，选择判定其层级的每个命题。排中律不回此礼，所以两个接口依然分立。模型章将把选择花在选择集上，并在收尾处兑现本章定理：高一层宇宙上的一份选择，就能付清全部经典账单。
+本章针对 h-集合指标与 h-集合值族陈述了 `SetChoice ℓ`{.Agda}：从逐点的仅仅存在，得到整个选择函数的仅仅存在。`lowerSetChoice`{.Agda} 把这条原理从 `ℓ-suc ℓ`{.Agda} 降至 `ℓ`{.Agda}。为证明 `SetChoice→LEM`{.Agda}，我们把命题 `P`{.Agda} 编码为两个商点的相等；选择给出布尔代表元，比较它们便可判定 `P`{.Agda}。由于 `Dec ⟨ P ⟩`{.Agda} 是命题，`rec₁`{.Agda} 允许消去截断。因此，`SetChoice ℓ`{.Agda} 蕴含 `LEM ℓ`{.Agda}。
 <!--ja-->
 ## まとめ
 
-集合レベルの選択原理は宇宙レベルを下へ移り、各レベルで排中律を含みます。したがって、後の `V` のモデル定理は選択原理だけを受け取っても必要な古典的推論を得られます。
+本章では、h-集合を添字とする h-集合値の族について `SetChoice ℓ`{.Agda} を定式化した。各添字で要素が単に存在することから、一つの選択関数が単に存在することが従う。`lowerSetChoice`{.Agda} は、この原理を `ℓ-suc ℓ`{.Agda} から `ℓ`{.Agda} へ下ろす。`SetChoice→LEM`{.Agda} の証明では、命題 `P`{.Agda} を二つの商点の等しさに符号化し、選択で得たブール代表元を比較して `P`{.Agda} を判定する。`Dec ⟨ P ⟩`{.Agda} は命題なので、`rec₁`{.Agda} により切り詰めを消去できる。したがって `SetChoice ℓ`{.Agda} から `LEM ℓ`{.Agda} が従う。
 <!--/-->

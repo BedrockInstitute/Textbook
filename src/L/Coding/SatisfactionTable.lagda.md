@@ -1,3 +1,7 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # Satisfaction tables over subformulas
 <!--zh-->
@@ -6,12 +10,43 @@
 # 部分式上の充足関係表
 <!--/-->
 
+```agda
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+```
+
+<!--en-->
+Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+<!--zh-->
+固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+<!--/-->
+
+```agda
+module L.Coding.SatisfactionTable {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+```
+
+```agda
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax
+  using ( Formula )
+open import V.Coding {ℓ} using ( pr; pr-inj; #-inj′ )
+open import L.Constructible {ℓ} using ( 𝒮ʟ; isL )
+open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
+open import L.Coding.Model {ℓ} using ( module LCode; prʟ; prʟ-fst )
+open import L.Coding.CodeConstructibility {ℓ}
+  using ( tree; Of; tree-inv )
+  renaming ( module Parts to TreeParts )
+open import L.Coding.Satisfaction {ℓ} lem using ( Sat )
+```
+
 <!--en-->
 For a formula `φ`, this chapter builds `satTable φ`, whose entries pair each subformula key with its recursively defined satisfaction value, and proves that a key determines the value recorded beside it.
 <!--zh-->
 给定公式 `φ`，本章构造 `satTable φ`；其中每个条目把一个子公式键与其递归定义的满足关系值配对，并证明键唯一确定旁边记录的值。
 <!--ja-->
-論理式 `φ` に対して、本章は `satTable φ` を構成します。その各項目は部分式の鍵と再帰的に定義された充足関係の値を対にし、さらに鍵が隣に記録された値を一意に定めることを示します。
+論理式 `φ` に対して、本章は `satTable φ` を構成する。その各項目は部分式の鍵と再帰的に定義された充足関係の値を対にし、さらに鍵が隣に記録された値を一意に定めることを示す。
 <!--/-->
 
 <!--en-->
@@ -39,35 +74,12 @@ two things at one key would not be a function at all.
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-open import Base.Classical using ( LEM )
-
-module L.Coding.SatisfactionTable {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
-
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Syntax
-  using ( Formula )
-open import V.Coding {ℓ} using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL )
-open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
-open import L.Coding.Model {ℓ} using ( module LCode; prʟ; prʟ-fst )
-open import L.Coding.CodeConstructibility {ℓ}
-  using ( tree; Of; tree-inv )
-  renaming ( module Parts to TreeParts )
-open import L.Coding.Satisfaction {ℓ} lem using ( Sat )
-
-open import Cubical.Data.Sigma using ( Σ≡Prop )
 open import Cubical.Foundations.Prelude using ( J )
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁ )
+
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_; setIsSet )
 open import Cubical.HITs.CumulativeHierarchy.Constructions using ( module InfinitySet )
 open InfinitySet using ( #_ )
 
-open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ using ( S )
 ```
 
@@ -84,7 +96,7 @@ open hPropStructure 𝒮ʟ using ( S )
 <!--zh-->
 `keyʟ φ` 把 `φ` 的元数与其编码配对，`ent φ` 再把该键与 `Sat B φ` 配对。对条目与键分别应用同一棵子公式树，便得到 `satTable φ` 及其索引槽位 `slot φ`。
 <!--ja-->
-`keyʟ φ` は `φ` のアリティとそのコードを対にし、`ent φ` はその鍵を `Sat B φ` と対にします。同じ部分式の木の構成を項目と鍵に適用して、`satTable φ` とその添字となる `slot φ` を得ます。
+`keyʟ φ` は `φ` のアリティとそのコードを対にし、`ent φ` はその鍵を `Sat B φ` と対にする。同じ部分式の木の構成を項目と鍵に適用して、`satTable φ` とその添字となる `slot φ` を得る。
 <!--/-->
 
 <!--en-->
@@ -98,16 +110,25 @@ gives the table, with the key it gives the **slot** the table is indexed by. The
 recursion needs both and needs them to agree constructor for constructor, which
 is why they come from one recursion rather than two.
 <!--zh-->
-一个键是元数与码之对，而那正是内部递归每条子句所读的形状。一个条目是键与取值之对。
+一个键是元数与码的对，而那正是内部递归每条子句所读的形状。一个条目是键与取值的对。
 
-两者所在的形状相同，故只写一次，且写在别处。`tree`{.Agda} 就是闭包那一章的那次递归：它为每条子公式收集一样东西，而那样东西是什么是它的参数。给它条目，得到那张表；给它键，得到表所索引的那个**槽**。递归两者都要，且要它们逐个构造子地一致，故两者出自同一次递归而非两次。
+两者所处的形状相同，故只写一次，且写在别处。`tree`{.Agda} 就是闭包那一章的那次递归：它为每条子公式收集一样东西，而那样东西是什么是它的参数。给它条目，得到那张表；给它键，得到表所索引的那个**槽**。递归两者都要，且要它们逐个构造子地一致，故两者出自同一次递归而非两次。
 <!--/-->
 
 ```agda
 keyʟ : ∀ {n} → Formula S n → S
 keyʟ {n} φ = prʟ (numeralL n) LCode.⌜ φ ⌝
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module _ (B : S) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   ent : ∀ {n} → Formula S n → S
   ent φ = prʟ (keyʟ φ) (Sat B φ)
 
@@ -131,7 +152,7 @@ The four inversion lemmas instantiate `tree-inv`: membership in a satisfaction t
 <!--zh-->
 四条反演引理都是 `tree-inv` 的实例：属于满足关系表或槽位会识别出贡献该成员的子公式，而 `slot-ent` 与 `ent-slot` 在条目及其键之间转换。
 <!--ja-->
-四つの反転補題は `tree-inv` の実例です。充足関係表またはスロットへの所属から、その要素を供給した部分式を特定し、`slot-ent` と `ent-slot` は項目とその鍵の間を移ります。
+四つの反転補題は `tree-inv` の実例である。充足関係表またはスロットへの所属から、その要素を供給した部分式を特定し、`slot-ent` と `ent-slot` は項目とその鍵の間を移る。
 <!--/-->
 
 <!--en-->
@@ -142,10 +163,20 @@ readings below are four instantiations of it and no induction runs here.
 每个成员都是被收集之物之一。那正是闭包那一章所证的求逆，且它在那里是对着两个收集同时陈述的，故下面四条读式是它的四次实例化，此处不跑归纳。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
   module Parts (f : ∀ {m} → Formula S m → S) where
-    open TreeParts f public
+```
+</summary>
+<div class="submodule-fold-content">
 
+```agda
+    open TreeParts f public
+```
+</div>
+</details>
+```agda
   satTable-inv : ∀ {n} (φ : Formula S n) (x : V ℓ)
                → ⟨ x ∈ fst (satTable φ) ⟩ → Of ent ent φ x
   satTable-inv = tree-inv ent ent
@@ -176,17 +207,17 @@ If two table entries have the same arity-code key, injectivity of pairing and of
 <!--zh-->
 若两个满足关系表条目具有相同的「元数与公式编码」键，配对及公式编码的单射性便等同它们的公式。因此 `key-determines` 证明两个条目携带相同的满足关系值。
 <!--ja-->
-二つの充足関係表の項目が同じアリティ・論理式コードの鍵をもつなら、対と論理式の符号化の単射性により二つの論理式が同一になります。したがって `key-determines` は両項目が同じ充足関係の値をもつことを示します。
+二つの充足関係表の項目が同じアリティ・論理式コードの鍵をもつなら、対と論理式の符号化の単射性により二つの論理式が同一になる。したがって `key-determines` は両項目が同じ充足関係の値をもつことを示す。
 <!--/-->
 
 <!--en-->
 Two formulas with the same key have the same value, and that is where the code
-equation's injectivity is spent. The arities come out equal from the numeral
+equation's injectivity is used. The arities come out equal from the numeral
 half of the key, and the code equation from the other half; the first is then
 eliminated by path induction so that the second can be used at a single arity,
 which is the only arity at which it is true.
 <!--zh-->
-两条键相同的公式取值相同，而码等式的单射性正是花在这里。诸元数由键的数码那一半得出相等，码等式由另一半得出；随后前者由道路归纳消掉，好让后者在单一元数处使用，而那也是它唯一为真的地方。
+两条键相同的公式取值相同，而码等式的单射性正是用在这里。诸元数由键的数码那一半得出相等，码等式由另一半得出；随后前者由道路归纳消掉，好让后者在单一元数处使用，而那也是它唯一为真的地方。
 <!--/-->
 
 ```agda
@@ -205,7 +236,7 @@ which is the only arity at which it is true.
 
   total : ∀ {n} (φ : Formula S n) (x : V ℓ) → ⟨ x ∈ fst (slot φ) ⟩
         → ∥ (Σ[ y ∈ S ] ⟨ pr x (fst y) ∈ fst (satTable φ) ⟩) ∥₁
-  total φ x h = PT.map
+  total φ x h = map₁
     (λ { (m , χ , (q , incl)) → Sat B χ
        , subst (λ w → ⟨ pr w (fst (Sat B χ)) ∈ fst (satTable φ) ⟩) (sym q)
            (incl (pr (fst (keyʟ χ)) (fst (Sat B χ)))
@@ -215,7 +246,7 @@ which is the only arity at which it is true.
 
   inSlot : ∀ {n} (φ : Formula S n) (x y : V ℓ)
          → ⟨ pr x y ∈ fst (satTable φ) ⟩ → ⟨ x ∈ fst (slot φ) ⟩
-  inSlot φ x y h = PT.rec (snd (x ∈ fst (slot φ)))
+  inSlot φ x y h = rec₁ (snd (x ∈ fst (slot φ)))
     (λ { (m , χ , (q , incl)) →
       subst (λ w → ⟨ w ∈ fst (slot φ) ⟩)
         (sym (pr-inj (q ∙ prʟ-fst (keyʟ χ) (Sat B χ)) .fst))
@@ -236,7 +267,7 @@ which is the only arity at which it is true.
   entry-out : ∀ {n m} (φ : Formula S n) (ψ : Formula S m) (y : V ℓ)
             → ⟨ pr (fst (keyʟ ψ)) y ∈ fst (satTable φ) ⟩
             → y ≡ fst (Sat B ψ)
-  entry-out φ ψ y h = PT.rec (setIsSet y (fst (Sat B ψ)))
+  entry-out φ ψ y h = rec₁ (setIsSet y (fst (Sat B ψ)))
     (λ { (m , χ , (q , _)) →
       let r = pr-inj (q ∙ prʟ-fst (keyʟ χ) (Sat B χ)) in
       r .snd ∙ cong fst (sym (key-determines ψ χ (r .fst))) })
@@ -247,6 +278,8 @@ which is the only arity at which it is true.
   entry-in φ = subst (λ w → ⟨ w ∈ fst (satTable φ) ⟩)
     (prʟ-fst (keyʟ φ) (Sat B φ)) (Parts.self ent φ)
 ```
+</div>
+</details>
 
 <!--en-->
 ## Subkeys determined by a constructor tag
@@ -259,9 +292,9 @@ which is the only arity at which it is true.
 <!--en-->
 For a key whose formula code has a specified constructor tag, the final case analysis identifies the immediate subformula keys in its slot. Binary, unary, and quantifier constructors each return the arity-adjusted keys required by the recursion clauses.
 <!--zh-->
-对于公式编码带有指定构造子标签的键，最后的分类讨论识别其槽位中的直接子公式键。二元、一元与量词构造子分别给出递归子句所需、元数经过相应调整的键。
+对于公式编码带有指定构造子标签的键，最后的分类讨论识别其槽位中的直接子公式键。二元、一元与量词构造子分别给出递归子句所需的、元数经过相应调整的键。
 <!--ja-->
-論理式コードが指定された構成子タグをもつ鍵について、最後の場合分けはそのスロットにある直接の部分式の鍵を特定します。二項、単項、量化子の各構成子は、再帰条件が要求するようにアリティを調整した鍵を返します。
+論理式コードが指定された構成子タグをもつ鍵について、最後の場合分けはそのスロットにある直接の部分式の鍵を特定する。二項、単項、量化子の各構成子は、再帰条件が要求するようにアリティを調整した鍵を返す。
 <!--/-->
 
 <!--en-->
@@ -270,20 +303,19 @@ verifications. A clause is stated at a tag and receives a key of that shape; the
 formula the key names is recovered by the inversion above, and then its
 constructor has to be matched against the tag. That match is the coding chapter's
 own device, exported rather than rebuilt: the constructor is recoverable from the
-tag, so what a formula of a given tag looks like is **computed** from the tag,
+tag, so the shape of a formula of a given tag is **computed** from the tag,
 and the tag equation carries the formula's own case to it.
 
-So one lemma serves all ten clauses, and it hands back three things: what the
+So one lemma serves all ten clauses, and it returns three things: what the
 formula's constructor is, that the arity read is the formula's, and that the
 payload read is the formula's.
 <!--zh-->
-子句所作的那次分派，也是十次验证之前的最后一块。一条子句在某个标签处陈述，收到一个那种形状的键；键所命名的公式由上面那次求逆恢复出来，随后它的构造子必须与那个标签对上。那次对上用的是编码那一章自己的装置，导出而非重造：构造子可从标签还原，故「带某个标签的公式长什么样」是从标签**算**出来的，而那条标签等式把公式自己的情形搬到它上面。
+子句所作的那次分派，是十次验证之前的最后一步。一条子句在某个标签处陈述，收到一个那种形状的键；由上面那次求逆恢复出该键所命名的公式，随后其构造子必须与那个标签一致。这一步使用编码一章已有的装置，只导出而不重造：构造子可从标签还原，故「带某个标签的公式是什么形状」可以从标签**算**出来，而那条标签等式处理的正是公式自身的情形。
 
-于是一条引理服务全部十条子句，而它交回三件东西：那条公式的构造子是什么、被读出的元数就是它的元数、被读出的载荷就是它的载荷。
+一条引理同时用于全部十条子句，它给出三件信息：那条公式的构造子是什么、被读出的元数就是它的元数、被读出的载荷就是它的载荷。
 <!--/-->
 
 ```agda
-
 keyʟ-shape : ∀ {m} (ψ : Formula S m) (k : ℕ) (ar p : V ℓ)
            → fst (keyʟ ψ) ≡ pr ar (pr (# k) p)
            → LCode.Match k ψ

@@ -1,15 +1,59 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # Recovering formulas from codes
+<!--zh-->
+# 从码恢复公式
+<!--ja-->
+# コードから論理式を復元する
+<!--/-->
+
+```agda
+open import Base.Prelude
+```
+
+<!--en-->
+Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
+<!--zh-->
+固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
+<!--/-->
+
+```agda
+module L.Coding.FormulaRecovery {ℓ : Level} where
+```
+
+```agda
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax
+  using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
+open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
+import FOL.Absoluteness
+open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-induction )
+open import V.Coding {ℓ} using ( pr; pr-inj; module VCode )
+open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
+open import L.Rank {ℓ} using ( rank )
+open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
+open import L.Coding.Model {ℓ} using ( prʟ; prʟ-fst )
+open import L.Coding.Closure {ℓ} using ( closedAt )
+open import L.Coding.Descent {ℓ} using ( payload≺; leftPart; rightPart )
+open import L.Coding.CodeShape {ℓ}
+  using ( shapedAt; isTmAt-decode; Onto; BinWit; UnWit; bothTm; zeroPay
+        ; module Peel )
+```
+
+<!--en-->
 
 A collection of well-shaped keys closed under subcodes should contain genuine formula codes. Given a key with a specified natural-number arity, this chapter proves that it codes a formula whose constants come from the chosen carrier. The proof uses induction on the rank of the code and returns the mere existence of the recovered formula.
 <!--zh-->
-# 从码恢复公式
 
 形状正确且对子码封闭的键集合应当包含真正的公式码。给定一个元数为指定自然数的键，本章证明它编码了一条常元取自指定载体的公式。证明对码的秩作归纳，所得结论是所恢复公式的仅仅存在性。
 <!--ja-->
-# コードから論理式を復元する
 
-正しい形を持ち部分コードについて閉じたキーの集合には、実際の論理式のコードが含まれるはずです。本章では、自然数のアリティを指定したキーが、選んだ台に定数を持つ論理式を符号化することを示します。コードのランクについて帰納法を行い、その論理式の単なる存在を得ます。
+正しい形を持ち部分コードについて閉じたキーの集合には、実際の論理式のコードが含まれるはずである。本章では、自然数のアリティを指定したキーが、選んだ台に定数を持つ論理式を符号化することを示す。コードのランクについて帰納法を行い、その論理式の単なる存在を得る。
 <!--/-->
 
 <!--en-->
@@ -43,9 +87,9 @@ One step is `peel`{.Agda}, one descent is the previous chapter, and the ten
 cases collapse to six, because the ten tags have six shapes between them and
 what changes inside a shape is a tag and a constructor.
 <!--zh-->
-那条公式落在哪个字母表上，是整章的要害，而它在此处定案、不在末尾。模型之上的公式会由同样六个框架还原出来，而对消费方毫无用处，因为它的索引类型是单个载体之上的诸公式。故目标在一个字母表上陈述，字母表是一个参数，而关于它的、形状谓词供不出的那一件事，即载体的诸成员就是字母表的像，作为一条假设摆在旁边。
+那条公式落在哪个字母表上，是整章的要害，而它在此处定案，而不在末尾。模型之上的公式会由同样六个框架还原出来，而对消费方毫无用处，因为它的索引类型是单个载体之上的诸公式。故目标在一个字母表上陈述，字母表是一个参数，而关于它的、形状谓词供不出的那一件事，即载体的诸成员就是字母表的像，作为一条假设摆在旁边。
 
-目标取字母表自己的编码，也使诸框架变短、而不是变长。在模型之上，每个框架先得把模型的与层级的两套编码搭起桥来，才能把一个码与一个载荷相比；在字母表之上，码本来就是层级的元素，那座桥没有了。
+目标采用字母表自身的编码，这使各框架更短。在模型上，每个框架都必须先对应模型编码与层级编码，才能比较一个码和一个载荷；在字母表上，码本来就是层级的元素，因此不需要这层对应。
 
 此处**没有**证明的是「每个成员都是这样一个键」，而欠这笔账的是那个集合。形状把元数分量存在量化、且对它不加任何条件，故一个持有「第一分量不是数码的对」的集合同样满足两半，而本定理对它什么也没说。下一章所造的那个集合从外面把元数钉住，即在一个固定元数上被索引的族之内作分离，这正是不去要求那条谓词的原因。
 
@@ -54,47 +98,17 @@ what changes inside a shape is a tag and a constructor.
 一步是 `peel`{.Agda}，一次下降是上一章，而十个情形收拢为六个，因为十个标签之间只有六种形状，而一种形状之内变动的只是一个标签与一个构造子。
 <!--/-->
 
-
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-
-module L.Coding.FormulaRecovery {ℓ : Level} where
-
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Syntax
-  using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-induction )
-open import V.Coding {ℓ} using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Rank {ℓ} using ( rank )
-open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
-open import L.Coding.Model {ℓ} using ( prʟ; prʟ-fst )
-open import L.Coding.Closure {ℓ} using ( closedAt )
-open import L.Coding.Descent {ℓ} using ( payload≺; leftPart; rightPart )
-open import L.Coding.CodeShape {ℓ}
-  using ( shapedAt; isTmAt-decode; Onto; BinWit; UnWit; bothTm; zeroPay
-        ; module Peel )
-
-import Cubical.Data.Sum as Sum
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁; ∣_∣₁; squash₁ )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( module InfinitySet )
 open InfinitySet using ( #_; sucV )
 
-open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
-
 
 <!--en-->
 ## Keys and the decoding statement
@@ -107,7 +121,7 @@ A key pairs an arity with a code. Decoding asks for a formula of that arity over
 <!--ja-->
 ## キーと復号の主張
 
-キーはアリティとコードの対です。復号では、アルファベット K 上でそのアリティを持ち、定数を階層へ写すと指定したコードになる論理式を求めます。命題的切り詰めによって、代表を選ぶことなくその存在を記録します。
+キーはアリティとコードの対である。復号では、アルファベット K 上でそのアリティを持ち、定数を階層へ写すと指定したコードになる論理式を求める。命題的切り詰めによって、代表を選ぶことなくその存在を記録する。
 <!--/-->
 
 <!--en-->
@@ -118,7 +132,6 @@ and its image code together exactly as a formula over the model does.
 <!--zh-->
 码是对该公式在层级中的像取的，那正是 `mapFo`{.Agda} 在那里做的事。它不是构造的一步：常元改名按定义与每个构造子交换，故字母表之上的一条公式连同它的像，其编码与模型之上的公式完全一样。
 <!--/-->
-
 
 ```agda
 keyOf : ℕ → S → S
@@ -131,7 +144,6 @@ Coded : {K : Type ℓ} (f : K → V ℓ) → ℕ → S → Type (ℓ-suc ℓ)
 Coded {K} f n x = ∥ Σ[ φ ∈ Formula K n ] (VCode.⌜ mapFo f φ ⌝ ≡ fst x) ∥₁
 ```
 
-
 <!--en-->
 ## Induction on the rank of a code
 
@@ -143,7 +155,7 @@ Closure provides the keys of immediate subformulas, and their ranks are strictly
 <!--ja-->
 ## コードのランクに関する帰納法
 
-閉包条件により直接の部分式のキーが得られ、そのランクは真に小さくなります。したがってランクに関する帰納法で部分式を復号した後、元の論理式を再構成できます。帰納命題ではアリティを変えられるようにし、量化子も同じ議論で扱います。
+閉包条件により直接の部分式のキーが得られ、そのランクは真に小さくなる。したがってランクに関する帰納法で部分式を復号した後、元の論理式を再構成できる。帰納命題ではアリティを変えられるようにし、量化子も同じ議論で扱う。
 <!--/-->
 
 <!--en-->
@@ -154,11 +166,17 @@ they look at them by handing the hypothesis straight to the term decode.
 字母表的两个参数出于同样的理由骑在归纳之外。六个框架里只有两个去看它们，即载荷里放着词项的那两个，而它们看的方式，是把那条假设径直递给词项解码。
 <!--/-->
 
-
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module Decode {K : Type ℓ} (f : K → V ℓ)
               {m : ℕ} (C A : Fin m) (γ : S ^ m) (onto : Onto f A γ)
               (hcl : ⟨ γ ⊨ closedAt C ⟩) (hsh : ⟨ γ ⊨ shapedAt C A ⟩) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   open Peel C A γ hcl hsh
 
   Wf : ℕ → S → Type (ℓ-suc ℓ)
@@ -171,7 +189,7 @@ module Decode {K : Type ℓ} (f : K → V ℓ)
     P r = (j : ℕ) (z : S) → rank (fst z) ≡ r → Wf j z → Coded f j z
 
     go : (r : V ℓ) → ((y : V ℓ) → ⟨ y ∈ r ⟩ → P y) → P r
-    go r IH j z qr wz = PT.rec squash₁ fill (peel (keyOf j z) wz)
+    go r IH j z qr wz = rec₁ squash₁ fill (peel (keyOf j z) wz)
       where
       D = fst (lookup C γ)
 
@@ -212,8 +230,8 @@ constructor definitionally.
                 ≡ VCode.mkTag k (pr VCode.⌜ mapTm f t ⌝ᵗ VCode.⌜ mapTm f u ⌝ᵗ))
            → BinWit k (bothTm A) γ (keyOf j z) → Coded f j z
       atom k op qop (N , (a , (b , (e , (ha , hb))))) =
-        PT.rec squash₁
-          (λ { (t , qt) → PT.map
+        rec₁ squash₁
+          (λ { (t , qt) → map₁
             (λ { (u , qu) → op t u
                , ( qop t u
                  ∙ cong (VCode.mkTag k) (cong₂ pr qt qu)
@@ -233,8 +251,8 @@ constructor definitionally.
                    ≡ VCode.mkTag k (pr VCode.⌜ mapFo f φ ⌝ VCode.⌜ mapFo f ψ ⌝))
               → BinSame k (keyOf j z) → Coded f j z
       binSame k op qop (N , (a , (b , (e , (ha , hb))))) =
-        PT.rec squash₁
-          (λ { (φ , qφ) → PT.map
+        rec₁ squash₁
+          (λ { (φ , qφ) → map₁
             (λ { (ψ , qψ) → op φ ψ
                , ( qop φ ψ
                  ∙ cong (VCode.mkTag k) (cong₂ pr qφ qψ)
@@ -254,7 +272,7 @@ constructor definitionally.
              → (∀ {i} (φ : Formula K i)
                 → VCode.⌜ mapFo f (op φ) ⌝ ≡ VCode.mkTag k VCode.⌜ mapFo f φ ⌝)
              → UnSame k (keyOf j z) → Coded f j z
-      unSame k op qop (N , (a , (e , ha))) = PT.map
+      unSame k op qop (N , (a , (e , ha))) = map₁
         (λ { (φ , qφ) → op φ
            , ( qop φ ∙ cong (VCode.mkTag k) qφ ∙ sym qx ) })
         (rec j a (subst (λ w → ⟨ rank (fst a) ∈ rank w ⟩) (sym qx)
@@ -278,7 +296,7 @@ constructor definitionally.
              → (∀ {i} (φ : Formula K (suc i))
                 → VCode.⌜ mapFo f (op φ) ⌝ ≡ VCode.mkTag k VCode.⌜ mapFo f φ ⌝)
              → UnSucc k (keyOf j z) → Coded f j z
-      unSucc k op qop (N , (a , (e , ha))) = PT.map
+      unSucc k op qop (N , (a , (e , ha))) = map₁
         (λ { (φ , qφ) → op φ
            , ( qop φ ∙ cong (VCode.mkTag k) qφ ∙ sym qx ) })
         (rec (suc j) a
@@ -296,8 +314,8 @@ constructor definitionally.
                ≡ VCode.mkTag k (pr VCode.⌜ mapTm f t ⌝ᵗ VCode.⌜ mapFo f φ ⌝))
           → BinSucc k (keyOf j z) → Coded f j z
       bnd k op qop (N , (a , (b , (e , (ha , hb))))) =
-        PT.rec squash₁
-          (λ { (t , qt) → PT.map
+        rec₁ squash₁
+          (λ { (t , qt) → map₁
             (λ { (φ , qφ) → op t φ
                , ( qop t φ
                  ∙ cong (VCode.mkTag k) (cong₂ pr qt qφ)
@@ -314,15 +332,16 @@ constructor definitionally.
 
       fill : PeelWit (keyOf j z) → Coded f j z
       fill =
-        Sum.rec (atom 0 _∈̇_ (λ _ _ → refl))
-        (Sum.rec (atom 1 _≐_ (λ _ _ → refl))
-        (Sum.rec (binSame 2 _∧̇_ (λ _ _ → refl))
-        (Sum.rec (binSame 3 _∨̇_ (λ _ _ → refl))
-        (Sum.rec (binSame 4 _⇒̇_ (λ _ _ → refl))
-        (Sum.rec (konst 5 ⊥̇ (λ _ → refl))
-        (Sum.rec (unSucc 6 ∃̇_ (λ _ → refl))
-        (Sum.rec (unSucc 7 ∀̇_ (λ _ → refl))
-        (Sum.rec (bnd 8 ∀̇∈ (λ _ _ → refl))
+        ⊎-rec (atom 0 _∈̇_ (λ _ _ → refl))
+        (⊎-rec (atom 1 _≐_ (λ _ _ → refl))
+        (⊎-rec (binSame 2 _∧̇_ (λ _ _ → refl))
+        (⊎-rec (binSame 3 _∨̇_ (λ _ _ → refl))
+        (⊎-rec (binSame 4 _⇒̇_ (λ _ _ → refl))
+        (⊎-rec (konst 5 ⊥̇ (λ _ → refl))
+        (⊎-rec (unSucc 6 ∃̇_ (λ _ → refl))
+        (⊎-rec (unSucc 7 ∀̇_ (λ _ → refl))
+        (⊎-rec (bnd 8 ∀̇∈ (λ _ _ → refl))
         (bnd 9 ∃̇∈ (λ _ _ → refl))))))))))
-
 ```
+</div>
+</details>

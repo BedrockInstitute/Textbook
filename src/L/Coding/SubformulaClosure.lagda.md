@@ -1,3 +1,7 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
 <!--en-->
 # Closure under subformulas
 <!--zh-->
@@ -5,6 +9,34 @@
 <!--ja-->
 # 部分式についての閉包
 <!--/-->
+
+```agda
+open import Base.Prelude
+```
+
+<!--en-->
+Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
+<!--zh-->
+固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+<!--ja-->
+宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
+<!--/-->
+
+```agda
+module L.Coding.SubformulaClosure {ℓ : Level} where
+```
+
+```agda
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax using ( Formula )
+import FOL.Absoluteness
+open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
+open import V.Coding {ℓ} using ( pr )
+open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Closure {ℓ} using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in )
+open import L.Coding.CodeConstructibility {ℓ}
+  using ( closure; closureL; closure-inv; byTag; Concl; key )
+```
 
 <!--en-->
 A recursion over formula codes needs an index set containing the immediate
@@ -14,7 +46,7 @@ then for the actual subformula closure of a formula.
 <!--zh-->
 公式编码上的递归需要一个索引集，其中包含每个构造子所要求的直接子公式键。本章先对任意具有 `Peel` 性质的集合证明七条对象语言闭包条件，再把结果用于公式的实际子公式闭包。
 <!--ja-->
-論理式コード上の再帰には、各構成子が要求する直接の部分式の鍵を含む添字集合が必要です。本章では、まず `Peel` 性をもつ任意の集合について対象言語の七つの閉包条件を証明し、次に論理式の実際の部分式閉包へ適用します。
+論理式コード上の再帰には、各構成子が要求する直接の部分式の鍵を含む添字集合が必要である。本章では、まず `Peel` 性をもつ任意の集合について対象言語の七つの閉包条件を証明し、次に論理式の実際の部分式閉包へ適用する。
 <!--/-->
 
 <!--en-->
@@ -25,35 +57,14 @@ which ones is computed from the shape's tag. So each of the seven clauses is the
 same four moves: take the element apart, read its tag, ask what that tag demands,
 and hand back what the formula's own closure already contains.
 <!--zh-->
-证明短，因为它所需的两半本就是为了在此处会合而造的。闭包的元素是某条公式的键，而它自带一个坐落于内的闭包；一个给定构造子形状的键有已知的诸子键，而是哪几个由那个形状的标签算出。故七条子句里的每一条都是同样四步：把元素拆开、读出它的标签、问那个标签索取什么，再把该公式自己的闭包早已含有的东西交回去。
+证明之所以短，是因为它所需的两个部分本就是为在此处结合而构造的。闭包的元素是某条公式的键，而该公式自身带有含于其中的闭包；给定构造子形状的键有已知的诸子键，具体是哪几个由该形状的标签算出。故七条子句里的每一条都是同样四步：把元素拆开、读出它的标签、由该标签确定需要什么，再给出该公式自己的闭包早已含有的那些键。
 <!--/-->
 
 ```agda
-{-# OPTIONS --cubical --safe --guardedness #-}
-
-open import Base.Prelude
-open import Base.Truth
-
-module L.Coding.SubformulaClosure {ℓ : Level} where
-
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Closure {ℓ} using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in )
-open import L.Coding.CodeConstructibility {ℓ}
-  using ( closure; closureL; closure-inv; byTag; Concl; key )
-
-open import Cubical.Foundations.HLevels using ( isProp× )
-import Cubical.HITs.PropositionalTruncation as PT
-open PT using ( ∥_∥₁ )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 open import Cubical.HITs.CumulativeHierarchy.Constructions using ( module InfinitySet )
 open InfinitySet using ( #_; sucV )
 
-open TruthAlgebra (hPropAlgebra (ℓ-suc ℓ))
 open hPropStructure 𝒮ʟ using ( S )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
@@ -75,11 +86,18 @@ be evaluated.
 <!--zh-->
 `clo φ` 把外部构造的集合 `closure f h φ` 与其可构造性证明封装起来，使其成为 `L` 的元素，因而可以在它上面求值 `closedAt`。
 <!--ja-->
-`clo φ` は外側で構成した集合 `closure f h φ` とその構成可能性の証明を組み合わせ、`closedAt` を評価できる `L` の要素にします。
+`clo φ` は外側で構成した集合 `closure f h φ` とその構成可能性の証明を組み合わせ、`closedAt` を評価できる `L` の要素にする。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
 module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     Cl : ∀ {n} → Formula K n → V ℓ
     Cl = closure f h
@@ -103,7 +121,7 @@ immediate subformula keys demanded by a constructor tag.
 <!--zh-->
 `Peel C` 表示 `C` 的每个成员都是某个公式的键，而且该公式自身的闭包包含于 `C`。这恰是根据构造子标签恢复所需直接子公式键的信息。
 <!--ja-->
-`Peel C` は、`C` の各要素がある論理式の鍵であり、その論理式自身の閉包が `C` に含まれることを表します。これは構成子のタグが要求する直接の部分式の鍵を復元するために必要な情報そのものです。
+`Peel C` は、`C` の各要素がある論理式の鍵であり、その論理式自身の閉包が `C` に含まれることを表す。これは構成子のタグが要求する直接の部分式の鍵を復元するために必要な情報そのものである。
 <!--/-->
 
 <!--en-->
@@ -114,7 +132,7 @@ keys, and `Peel`{.Agda} is what a characterization turns into. So the seven
 clauses are proved once, for any set that peels, and the closure is the first of
 the two instances rather than the subject.
 <!--zh-->
-把它单独陈述出来不是为了整洁。后面有一章从一个阶段里切出一个码集，须为它证同一条封闭性，而那个集合不是任何东西的闭包；它手上有的是「其诸成员即诸键」这条刻画，而 `Peel`{.Agda} 正是一条刻画所化成的东西。故七条子句只证一次，对任何可剥开的集合成立，而闭包是那两个实例中的头一个，不是主角。
+把它单独陈述出来不是为了整洁。后面有一章从一层里切出一个码集，须为它证同一条封闭性，而那个集合不是任何东西的闭包；它手上有的是「其诸成员即诸键」这条刻画，而 `Peel`{.Agda} 正是一条刻画所化成的东西。故七条子句只证一次，对任何可剥开的集合成立，而闭包是那两个实例中的头一个，不是主角。
 <!--/-->
 
 ```agda
@@ -137,9 +155,9 @@ The helpers `same`, `one`, `up`, and `sndUp` turn a peeled formula key into the
 subkeys required by binary, unary, arity-raising, and bounded-quantifier
 constructors. Their seven tag instances prove the seven closure conditions.
 <!--zh-->
-辅助构造 `same`、`one`、`up` 与 `sndUp` 把剥出的公式键转成二元、一元、提升元数及有界量词构造子所需的子键；它们对七个标签的实例证明七条闭包条件。
+辅助构造 `same`、`one`、`up` 与 `sndUp` 把剥出的公式键转成二元、一元、提升元数及有界量词构造子所需的子键；它们在七个标签上的实例证明七条闭包条件。
 <!--ja-->
-補助構成 `same`、`one`、`up`、`sndUp` は、取り出した論理式の鍵を、二項、単項、アリティを増やす構成子、有界量化子が要求する部分鍵へ変換します。七つのタグへの適用が七つの閉包条件を証明します。
+補助構成 `same`、`one`、`up`、`sndUp` は、取り出した論理式の鍵を、二項、単項、アリティを増やす構成子、有界量化子が要求する部分鍵へ変換する。七つのタグへの適用が七つの閉包条件を証明する。
 <!--/-->
 
 <!--en-->
@@ -150,8 +168,15 @@ is a proposition.
 剥开所返回的那个截断当场消掉，这是允许的，因为要产出的是一条隶属、或一对隶属，而隶属是命题。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
 ```agda
   module _ (D : S) (peel : Peel (fst D)) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
     private
       C : V ℓ
       C = fst D
@@ -160,7 +185,7 @@ is a proposition.
              → ⟨ fst c ∈ C ⟩ → fst c ≡ pr ar (pr (# k) p)
              → (T : Type (ℓ-suc ℓ)) → isProp T
              → (Concl f h C k ar p → T) → T
-      viaKey k c ar p c∈ sh T pT g = PT.rec pT
+      viaKey k c ar p c∈ sh T pT g = rec₁ pT
         (λ { (m , ψ , q , incl) →
           g (byTag f h C ψ k ar p incl (sym q ∙ sh)) })
         (peel (fst c) c∈)
@@ -218,7 +243,7 @@ any model element whose underlying set satisfies `Peel`; `closureClosed` supplie
 <!--zh-->
 `closedOf` 把七个标签实例合成任意底层集合满足 `Peel` 的模型元素的合取 `closedAt`；`closureClosed` 提供 `closure-inv`，得到 `clo φ` 的结论。
 <!--ja-->
-`closedOf` は七つのタグの適用を、台となる集合が `Peel` を満たす任意のモデル要素についての連言 `closedAt` にまとめます。`closureClosed` は `closure-inv` を渡して `clo φ` に対する結果を得ます。
+`closedOf` は七つのタグの適用を、台となる集合が `Peel` を満たす任意のモデル要素についての連言 `closedAt` にまとめる。`closureClosed` は `closure-inv` を渡して `clo φ` に対する結果を得る。
 <!--/-->
 
 <!--en-->
@@ -239,11 +264,16 @@ any model element whose underlying set satisfies `Peel`; `closureClosed` supplie
       , ( up γ 7 (λ _ _ r → r)
       , ( sndUp γ 8 (λ _ a b r → r a b refl)
       , sndUp γ 9 (λ _ a b r → r a b refl) )))))
-
+```
+</div>
+</details>
+```agda
   closureClosed : ∀ {n m} (φ : Formula K n) (γ : S ^ m)
                 → ⟨ (clo φ ∷ γ) ⊨ closedAt zero ⟩
   closureClosed φ γ = closedOf (clo φ) (closure-inv f h φ) γ
 ```
+</div>
+</details>
 
 <!--en-->
 ## Recap
@@ -257,10 +287,10 @@ any model element whose underlying set satisfies `Peel`; `closureClosed` supplie
 `closedOf`{.Agda} is the hypothesis a recursion over subcodes needs about its
 index set, discharged for any set that peels; `closureClosed`{.Agda} is that
 statement at a closure. Nothing in either is about satisfaction: the seven clauses
-say only which keys a key of a given shape drags in, and a set that peels holds
+say only which keys a key of a given shape brings in, and a set that peels holds
 exactly those.
 <!--zh-->
-`closedOf`{.Agda} 是「对诸子码作递归」关于其索引集所需的那条假设，对任何可剥开的集合交付；`closureClosed`{.Agda} 是那条陈述落在闭包处。两者里都没有任何关于满足关系的东西：七条子句只说一个给定形状的键会拖进哪些键，而一个可剥开的集合恰好持有那些。
+`closedOf`{.Agda} 给出对子码递归的索引集所需的假设，并适用于任何可剥开的集合；`closureClosed`{.Agda} 则将该结论用于闭包。两者都不涉及满足关系：七条子句只说明给定形状的键会引入哪些键，而可剥开的集合恰好包含这些键。
 <!--ja-->
 任意の Peel 性を持つ集合について closedOf が部分式閉包条件を証明し、closureClosed がそれを論理式の実際の閉包に適用する。内容は満足関係の値ではなく、各コード形が要求する部分鍵の包含である。
 <!--/-->

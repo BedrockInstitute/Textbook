@@ -1,0 +1,340 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Start with the proof gate alone. A main-branch backend build starts only after
+# that job has completed successfully, and the two independent site jobs then
+# fan out from one shared HTML/type-data artifact.
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Outcrop
+        run: python3 -m pip install ./outcrop
+
+      # This is the only job that builds and saves the patched Agda toolchain.
+      # site-backend starts after the post-job cache save and restores the exact
+      # same key, so a cold workflow compiles Agda only once. Restore this first
+      # so a cache hit can skip Haskell setup altogether.
+      - name: Cache outcrop-agda
+        id: outcrop_agda
+        uses: actions/cache@v6
+        with:
+          path: |
+            _build/outcrop-agda
+          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py', 'outcrop/src/outcrop/adapters/agda/archive.py') }}
+
+      - name: Cache cubical dependency
+        uses: actions/cache@v6
+        with:
+          path: _build/dependencies
+          key: cubical-source-v2-${{ runner.os }}-${{ hashFiles('site/agda-libraries.json') }}
+
+      - name: Validate restored Bedrock toolchain
+        if: steps.outcrop_agda.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x _build/outcrop-agda/bin/outcrop-agda
+          _build/outcrop-agda/bin/outcrop-agda --outcrop-version
+          # Checkout timestamps are newer than a restored cache. Mark the
+          # verified wrapper current so Make does not rebuild it without the
+          # deliberately skipped Haskell setup.
+          touch _build/outcrop-agda/bin/outcrop-agda
+
+      - name: Set up pinned Haskell toolchain
+        if: steps.outcrop_agda.outputs.cache-hit != 'true'
+        id: setup_haskell
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.4.8'
+          cabal-version: '3.12.1.0'
+          cabal-update: false
+
+      # A toolchain source change invalidates outcrop-agda, but usually leaves
+      # its Haskell dependency graph intact. Reuse Cabal's package index and
+      # compiled store so that rebuilding the patched compiler avoids fetching
+      # and recompiling unchanged dependencies.
+      - name: Cache Cabal dependencies
+        if: steps.outcrop_agda.outputs.cache-hit != 'true'
+        id: cabal
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cabal/packages
+            ${{ steps.setup_haskell.outputs['cabal-store'] }}
+          key: >-
+            bedrock-cabal-v1-${{ runner.os }}-${{ steps.setup_haskell.outputs['ghc-version'] }}-${{ steps.setup_haskell.outputs['cabal-version'] }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/manifest.json', 'site/agda-libraries.json') }}
+          restore-keys: |
+            bedrock-cabal-v1-${{ runner.os }}-${{ steps.setup_haskell.outputs['ghc-version'] }}-${{ steps.setup_haskell.outputs['cabal-version'] }}-
+
+      - name: Update Cabal package index
+        if: >-
+          steps.outcrop_agda.outputs.cache-hit != 'true' &&
+          steps.cabal.outputs.cache-hit != 'true'
+        shell: bash
+        run: cabal update
+
+      - name: Set up Bedrock toolchain
+        shell: bash
+        run: make toolchain PYTHON=python3 PY=python3
+
+      # Pure-check interfaces remain isolated from the HTML/type-trace cache.
+      - name: Cache tree interfaces
+        uses: actions/cache@v6
+        with:
+          path: _build/typecheck/_build/2.8.0/agda/src
+          key: bedrock-ifaces-v2-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/**', 'site/agda-libraries.json', 'bedrock.agda-lib') }}-${{ hashFiles('src/**/*.lagda.md') }}
+          restore-keys: |
+            bedrock-ifaces-v2-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/**', 'site/agda-libraries.json', 'bedrock.agda-lib') }}-
+
+      - name: Typecheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          make typecheck-ci PYTHON=python3 PY=python3
+
+      - name: Lint and test
+        shell: bash
+        run: |
+          set -euo pipefail
+          make lint PY=python
+          make test PY=python
+
+      - name: Check milestone consumption
+        shell: bash
+        run: |
+          set -euo pipefail
+          make milestone-lint PY=python
+
+  site-backend:
+    needs: typecheck
+    if: >-
+      success() &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Outcrop
+        run: python3 -m pip install ./outcrop
+
+      # These exact caches were restored or created by typecheck. Restore-only
+      # actions make the handoff explicit and prevent a second toolchain build.
+      - name: Restore outcrop-agda
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            _build/outcrop-agda
+          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py', 'outcrop/src/outcrop/adapters/agda/archive.py') }}
+          fail-on-cache-miss: true
+
+      - name: Restore cubical dependency
+        uses: actions/cache/restore@v6
+        with:
+          path: _build/dependencies
+          key: cubical-source-v2-${{ runner.os }}-${{ hashFiles('site/agda-libraries.json') }}
+          fail-on-cache-miss: true
+
+      - name: Configure Bedrock toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x _build/outcrop-agda/bin/outcrop-agda
+          _build/outcrop-agda/bin/outcrop-agda --outcrop-version
+          # Checkout timestamps are newer than a restored cache. Mark the
+          # verified wrapper current so Make does not mistake that for a source
+          # change and invoke Cabal on this deliberately Haskell-free runner.
+          touch _build/outcrop-agda/bin/outcrop-agda
+          make toolchain PY=python3 PYTHON=python3
+
+      - name: Cache combined site backend
+        id: site_backend
+        uses: actions/cache@v6
+        with:
+          path: |
+            _build/2.8.0/agda/src
+            _build/html
+            _build/outcrop-agda-types.jsonl
+            _build/types.json
+            _build/expression-types.json
+          key: bedrock-site-v3-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/**', 'site/agda-libraries.json', 'bedrock.agda-lib', 'Makefile', 'outcrop/src/outcrop/core/source_syntax.py', 'scripts/site/extract-types.py', 'scripts/site/extract-expression-types.py', 'outcrop/src/outcrop/adapters/*.py') }}-${{ hashFiles('src/**/*.lagda.md') }}
+          restore-keys: |
+            bedrock-site-v3-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/**', 'site/agda-libraries.json', 'bedrock.agda-lib', 'Makefile', 'outcrop/src/outcrop/core/source_syntax.py', 'scripts/site/extract-types.py', 'scripts/site/extract-expression-types.py', 'outcrop/src/outcrop/adapters/*.py') }}-
+
+      - name: Validate restored site backend
+        if: steps.site_backend.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _build/2.8.0/agda/src/Origin.agdai
+          test -f _build/html/.bedrock-checked
+          test -s _build/outcrop-agda-types.jsonl
+          test -s _build/types.json
+          test -s _build/expression-types.json
+
+      # On a partial restore, the wrapper timestamp was refreshed above only to
+      # keep Make from rebuilding the cached compiler. The restored trace is
+      # compatible because restore-keys include the complete backend/toolchain
+      # fingerprint; refresh it so Agda can reuse the restored interface tree.
+      - name: Prepare incremental site cache
+        if: steps.site_backend.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          if [[ -s _build/outcrop-agda-types.jsonl ]]; then
+            touch _build/outcrop-agda-types.jsonl
+          fi
+
+      - name: Build shared site backend
+        if: steps.site_backend.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          make site-backend-ci PY=python3 PYTHON=python3
+
+      # This artifact contains only host-neutral highlighted HTML and normalized
+      # type data. Each peer job renders, checks and deploys its own URL layout.
+      - name: Upload site backend
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-backend
+          path: |
+            _build/html
+            _build/types.json
+            _build/expression-types.json
+          include-hidden-files: true
+          retention-days: 1
+
+  pages:
+    needs: site-backend
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Outcrop
+        run: python3 -m pip install ./outcrop
+
+      - name: Download site backend
+        uses: actions/download-artifact@v7
+        with:
+          name: site-backend
+          path: _build
+
+      - name: Render Pages site
+        shell: bash
+        run: |
+          set -euo pipefail
+          make site-render BASE_URL=/${GITHUB_REPOSITORY#*/} PY=python3
+
+      - name: Link check
+        shell: bash
+        run: python3 -m outcrop check-links _build/site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _build/site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  cloudflare:
+    needs: site-backend
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Outcrop
+        run: python3 -m pip install ./outcrop
+
+      - name: Download site backend
+        uses: actions/download-artifact@v7
+        with:
+          name: site-backend
+          path: _build
+
+      - name: Render Cloudflare site
+        shell: bash
+        run: |
+          set -euo pipefail
+          make site-render BASE_URL= PY=python3
+
+      - name: Link check
+        shell: bash
+        run: python3 -m outcrop check-links _build/site
+
+      # wrangler-action installs Wrangler through npm because this repository
+      # has no Node project or lockfile. Cache npm's download store, not a
+      # synthetic node_modules tree.
+      - name: Cache Wrangler npm downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: wrangler-npm-v1-${{ runner.os }}-3.90.0
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '3.90.0'
+          command: pages deploy _build/site --project-name=bedrock

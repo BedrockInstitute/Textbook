@@ -1,45 +1,128 @@
-# site
+# Bedrock website instance
 
-The static-site **front-end assets** consumed by
-[scripts/site/render-site.py](../scripts/site/render-site.py). These are committed source; the rendered
-site they produce is generated into `_build/site/` (git-ignored). English developer doc; the
-rule set is [AGENTS.md](../AGENTS.md).
+This directory owns Bedrock's durable book/site configuration, authoring
+specifications, editorial metadata and brand assets, not reusable implementation.
+It is not limited to static assets. Temporary development work belongs in
+`dev/` and must be cleaned up when finished. The framework is
+[Outcrop](https://github.com/BedrockInstitute/Outcrop), pinned as the `outcrop/`
+Git submodule. Follow [AGENTS.md](../AGENTS.md) and the current write scope.
 
-**Read this file when your write scope names a path under `site/`.**
+## Responsibilities
 
-**The publishing pipeline runs outside `make check`:** `scripts/site/extract-types.py`,
-`gen-depmap.py`, `link-check.py`, `render-site.py`, `weave-i18n.py`, `i18n_markers.py` and
-`depmap-template.html`. `make html`, `make types`, `make site`, `make serve` and the two deploy
-workflows run them. The one exception is `weave-i18n.py --check`, which `make lint` does run,
-because a broken language marker is a defect in a master rather than in the site.
+| Bedrock owns | Outcrop owns |
+| --- | --- |
+| `site/project.json`, `site/static/assets/` | Outcrop Core: Markdown, multilingual structure, optional compiler semantics and pure lint engines |
+| `src/`, `site/reading-catalog.json`, `site/glossary.toml` | Outcrop Site: complete page shell, routes, graph, search, appearance, hover/modal, notes, diagrams, Ask AI and publication |
+| Library lock, entry/options, resource/cache policy, mathematical gates and deployment | Optional Agda toolchain/trace producer, weaving, metrics, templates, browser resources and generic site lint |
 
-The dependency map derives its graph from fenced source imports and its learning
-stages from the bilingual Everything catalog. Compact, learning-stage and namespace
-layouts share the same nodes and edges; skeleton mode preserves reachability.
-Landmarks appears at the bottom as a dependency endpoint, although readers meet
-its theorem statements first as a preview.
+The public API is `from outcrop.core import MarkdownDocument, CodeContext` and
+`from outcrop.site import SiteConfig, build_site`. Shared source lives under
+`outcrop/src/outcrop/`; resources are in `outcrop/src/outcrop/site/resources/`,
+with `static/outcrop.js`, `static/outcrop.css`, templates, fonts and vendor assets.
+Do not add a second implementation under this directory.
 
-## Contents
+Framework references:
 
-- `template.html`: the page shell. The renderer fills `%%...%%` slots (content, navigation, the
-  external-library banner, cache-busting `?v=` asset versions, and so on).
-- `static/`: assets copied verbatim to the site root.
-  - `bedrock.css`: styles (the palette and Agda token colours are **adapted from the 1lab**).
-  - `bedrock.js`: theme toggle, KaTeX, type-on-hover, fuzzy search, language switch.
-  - `assets/`: the brand marks (`favicon.svg`, `brand.svg`, `banner.png`). `brand.svg` is a
-    bottom-padded variant of the favicon mark, for inline use beside heading text in the READMEs;
-    `banner.png` is the README/social hero card.
-  - `fonts/`: self-hosted woff2 (EB Garamond, Inria Sans, JuliaMono); no runtime font CDN.
-- `vendor/1lab/`: **vendored upstream 1lab assets** kept under their own license, with the
-  upstream font and icon license texts under `vendor/1lab/static/licenses/`.
+- [Architecture and interaction contracts](../outcrop/docs/ARCHITECTURE.md)
+- [Markdown input and optional compiler evidence](../outcrop/docs/RENDERER-MARKDOWN.md)
+- [Reusable authoring recipes](../outcrop/docs/RENDERER-RECIPES.md)
+- [Configuration, CLI and independent project](../outcrop/docs/SITE-CONFIG.md)
 
-## Licensing
+## Persistent instance files
 
-All first-party code here (`template.html`, `static/bedrock.css`, `static/bedrock.js`, and the
-renderer) is **AGPL-3.0-only**, the repository's default; that folds in the front-end assets
-adapted from [the 1lab](https://1lab.dev) and the vendored 1lab tree under `vendor/1lab/` (also
-AGPL-3.0). The self-hosted fonts under `static/fonts/` are **OFL-1.1**, and the brand assets
-under `static/assets/` are **CC BY-NC-SA 4.0** (the project content
-license). Per-file terms are
-declared in [`REUSE.toml`](../REUSE.toml) and verified by `reuse lint`; attributions and the
-AGPL section 13 source statement are in [NOTICE](../NOTICE).
+| Files | Purpose |
+| --- | --- |
+| `project.json`, `static/assets/` | Website identity, framework inputs and branding |
+| `reading-catalog.json`, `TEACHING.md` | Chapters, routes, review status and teaching architecture |
+| `glossary.toml`, `GLOSSARY.md` | Canonical terminology and its maintenance contract |
+| `STYLE-agda.md`, `STYLE-i18n.md` | Formal-code and trilingual authoring rules |
+| `agda-libraries.json`, `AGDA-ENVIRONMENT.md` | Dependency lock and compiler/build policy |
+| `host-lem-inventory.json`, `inline-agda-legacy.json` | Proof classification and narrowly scoped lint allowances |
+| `ARCHITECTURE.md` | Instance boundaries, gate mapping and verification requirements |
+
+The proof and prose gates consume these same files even when no website is built.
+Directory ownership does not make configuration dependent on running a renderer.
+
+## Install and build
+
+From the Bedrock repository root:
+
+```sh
+git submodule update --init --recursive
+make venv
+make site
+make serve
+```
+
+`make venv` installs the pinned developer requirements and the local Outcrop
+package in editable mode. An existing environment can install it explicitly with
+`.venv/bin/python -m pip install -e ./outcrop`. Reinitialize submodules after a
+fresh clone and update them to the revision recorded by the consuming commit;
+do not silently track an unpinned framework branch.
+
+`make site` builds highlighted Agda and semantic data, then renders all editions
+into `_build/site`. `make site-render SITE_OUT=...` only renders existing backend
+data and is appropriate for a renderer-only change. It does not replace compiler
+regeneration when source or trace contracts change. `LANGS`, `BASE_URL` and
+`SITE_OUT` remain the instance's Make overrides.
+
+The thin commands in `scripts/site/` supply Bedrock-specific paths and policies.
+The common tools are package commands:
+
+```sh
+.venv/bin/python -m outcrop lint --config site/project.json --project-root .
+.venv/bin/python -m outcrop check-links _build/site
+.venv/bin/python -m outcrop check-search _build/site
+```
+
+## Instance policy
+
+`site/project.json` supplies the visible name, publisher, icons, source/canonical
+URLs, deployment prefix, licenses, agent text and storage namespace. Bedrock
+retains `storage_namespace: "bedrock"`, preserving existing theme, palette, route,
+language and completion preferences. The shared browser transport is now
+`window.outcrop`; its name does not determine preference keys.
+
+The source corpus remains `.lagda.md`. `Base.Prelude` is the explicit teaching
+vocabulary forwarding point. `Origin` is the configured overview embedded at
+`index.html#milestones`; definition fragments still resolve to their own anchors
+within that page. Its numbered results and visible public re-exports are explicit
+instance exceptions. The chapter catalog owns translated titles, routes, order
+and human-review status. Never set review badges merely because a test passes.
+
+`policies.level_name_convention: true` records the book-wide convention that `ℓ`
+with its supported suffixes denotes a universe-level parameter. Outcrop defaults
+this policy to false. Primitive shortening still needs semantic evidence; the
+convention does not authorize guessed AST nodes or change the original code.
+
+Statements retain the same Markdown and lint rules. Visually, the exact `∎` is a
+semi-transparent overlay inside the final code frame, reserving no extra line or
+bottom padding and fading further where code lies beneath it; code occupies the full width
+of its containing column without an external QED gutter or left outdent.
+Code frames grow vertically and scroll only horizontally. Folded
+submodules retain their own indented columns and compact declaration headers.
+See the shared recipes rather than adding chapter-specific layout fixes.
+
+## Verification
+
+`make check` includes reusable and instance lint plus both test suites, but does
+not browser-test the website. `make milestone-lint` remains the additional Origin
+closure gate. A website change also needs fresh rendering, link/search validation
+and actual browser interaction against that output.
+
+Bedrock's content-dependent browser fixtures remain under `scripts/tests/`.
+Serve them with `scripts/tests/serve-boilerplate-regression.py --site <output>`;
+redirect server stdout/stderr to a task log. Run fixtures sequentially with the
+tested tab active, and record the production runtime hash. Outcrop's independent
+example and browser fixture live under `outcrop/examples/renderer/` and
+`outcrop/tests/`; its fixture builder is
+`outcrop/scripts/build-renderer-fixtures.py`.
+
+[The Bedrock architecture guide](ARCHITECTURE.md) defines the gate
+mapping and browser acceptance matrix. Record fresh results with each change;
+past runs do not certify new code. Narrow desktop Chrome and synthetic touch
+events do not establish real iPhone Safari behavior.
+
+Bedrock brand/content licensing remains in [REUSE.toml](../REUSE.toml) and
+[NOTICE](../NOTICE); Outcrop maintains its own inherited software, font and vendor
+attributions. Moving an implementation does not relicense it.
