@@ -2,8 +2,8 @@
 module FOL.ZFStructure where
 open import Base.Prelude
 open import FOL.Syntax using ( Term; con; var )
-open import FOL.Substitution using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑ )
-open import FOL.Hyperdoctrine using ( TruthValues; Hyperdoctrine )
+open import FOL.Hyperdoctrine
+  using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine )
 
 open import Cubical.Foundations.HLevels using ( isSetΠ; isPropΠ2 )
 record ZFStructure (ℓ : Level) {ℓΩ : Level} (Ω : Type ℓΩ)

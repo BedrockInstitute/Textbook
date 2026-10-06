@@ -3,11 +3,13 @@ module Base.Sheaf where
 
 open import Base.Prelude
 
-open import Cubical.Foundations.Prelude using ( isProp→PathP )
-open import Cubical.Foundations.Path using ( isProp→SquareP )
-open import Cubical.Foundations.HLevels using ( isPropΠ2; isPropΠ3; isSetΣ )
+open import Cubical.Foundations.Prelude using ( funExt⁻ )
+open import Cubical.Functions.Logic using ( ∥_∥ₚ )
+open import Cubical.Foundations.HLevels
+  using ( isPropΠ2; isPropΠ3; isSetΣ; inhProp→isContr; Π-contractDom )
 open import Cubical.Foundations.Equiv
-  using ( isEquiv; isPropIsEquiv; invIsEq; secIsEq; retIsEq )
+  using ( isEquiv; isPropIsEquiv; invIsEq; secIsEq; compEquiv; equivΠCod; propBiimpl→Equiv )
+open import Cubical.Functions.Embedding using ( isEquiv→isEmbedding; isEmbedding→Inj )
 
 ------------------------------------------------------------------------
 -- Dense propositions: those that cannot be refuted.
@@ -43,7 +45,7 @@ stable→null ℓ₀ Q st P d f = st λ nq → d λ p → nq (f p)
 
 nullΠ : ∀ {ℓ ℓ'} (ℓ₀ : Level) {A : Type ℓ'} (Q : A → hProp ℓ)
       → ((a : A) → isNull ℓ₀ (Q a))
-      → isNull ℓ₀ (((a : A) → ⟨ Q a ⟩) , isPropΠ λ a → ⟨ Q a ⟩isProp)
+      → isNull ℓ₀ (∀[ a ∶ A ] Q a)
 nullΠ ℓ₀ Q n P d f a = n a P d λ p → f p a
 
 null∧ : ∀ {ℓ ℓ'} (ℓ₀ : Level) (Q : hProp ℓ) (R : hProp ℓ')
@@ -69,18 +71,20 @@ module _ {ℓ₀ ℓ : Level} where
 
   glueHProp♯ : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → hProp♯ ℓ₀ ℓ) → hProp♯ ℓ₀ ℓ
   glueHProp♯ P d h =
-    (((p : ⟨ P ⟩) → ⟨ h p ⟩♯) , isPropΠ λ p → ⟨ h p .fst ⟩isProp) ,
+    (∀[ p ∶ ⟨ P ⟩ ] h p .fst) ,
     nullΠ ℓ₀ (λ p → h p .fst) (λ p → h p .snd)
 
   glueHProp♯-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → hProp♯ ℓ₀ ℓ) (p : ⟨ P ⟩)
                → glueHProp♯ P d h ≡ h p
-  glueHProp♯-β P d h p =
-    hProp♯≡ {ℓ₀} {ℓ} (λ k → k p) (λ x q → subst (λ r → ⟨ h r ⟩♯) (⟨ P ⟩isProp p q) x)
+  glueHProp♯-β P d h p = hProp♯≡ {ℓ₀} {ℓ} (equivFun e) (invEq e)
+    where
+    e : ((q : ⟨ P ⟩) → ⟨ h q ⟩♯) ≃ ⟨ h p ⟩♯
+    e = Π-contractDom (inhProp→isContr p ⟨ P ⟩isProp)
 
   sepHProp♯ : (P : hProp ℓ₀) → isDense P → (A B : hProp♯ ℓ₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
   sepHProp♯ P d A B k = hProp♯≡ {ℓ₀} {ℓ}
-    (λ a → B .snd P d λ p → transport (cong (λ X → ⟨ X ⟩♯) (k p)) a)
-    (λ b → A .snd P d λ p → transport (cong (λ X → ⟨ X ⟩♯) (sym (k p))) b)
+    (λ a → B .snd P d λ p → subst ⟨_⟩♯ (k p) a)
+    (λ b → A .snd P d λ p → subst ⟨_⟩♯ (sym (k p)) b)
 
 ------------------------------------------------------------------------
 -- Sheaves: every family indexed by a small dense proposition has exactly
@@ -99,105 +103,49 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 
   glueSheaf-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩)
               → glueSheaf P d h ≡ h p
-  glueSheaf-β P d h p i = secIsEq (s P d) h i p
+  glueSheaf-β P d h p = funExt⁻ (secIsEq (s P d) h) p
 
   sepSheaf : (P : hProp ℓ₀) → isDense P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b
-  sepSheaf P d a b k =
-    sym (retIsEq (s P d) a) ∙ cong (invIsEq (s P d)) (funExt k) ∙ retIsEq (s P d) b
+  sepSheaf P d a b k = isEmbedding→Inj (isEquiv→isEmbedding (s P d)) a b (funExt k)
 
 isSheafΠ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {A : Type ℓ'} {B : A → Type ℓ}
          → ((a : A) → isSheaf ℓ₀ (B a)) → isSheaf ℓ₀ ((a : A) → B a)
-isSheafΠ {B = B} s P d = isoToEquiv (iso (λ f _ → f) inv sec ret) .snd
+isSheafΠ {B = B} s P d =
+  compEquiv (equivΠCod λ a → _ , s a P d) (isoToEquiv swap) .snd
   where
-  inv : (⟨ P ⟩ → (a : _) → B a) → (a : _) → B a
-  inv h a = glueSheaf (s a) P d (λ p → h p a)
-  sec : (h : ⟨ P ⟩ → (a : _) → B a) → (λ _ → inv h) ≡ h
-  sec h = funExt λ p → funExt λ a → glueSheaf-β (s a) P d (λ p → h p a) p
-  ret : (f : (a : _) → B a) → inv (λ _ → f) ≡ f
-  ret f = funExt λ a → retIsEq (s a P d) (f a)
+  swap : Iso ((a : _) → ⟨ P ⟩ → B a) (⟨ P ⟩ → (a : _) → B a)
+  swap = iso (λ h p a → h a p) (λ h a p → h p a) (λ _ → refl) (λ _ → refl)
 
 ------------------------------------------------------------------------
 -- A proposition is null exactly when it is a sheaf.
 
 null→isSheaf : ∀ {ℓ} {ℓ₀ : Level} (Q : hProp ℓ) → isNull ℓ₀ Q → isSheaf ℓ₀ ⟨ Q ⟩
-null→isSheaf Q n P d = isoToEquiv (iso (λ q _ → q) (n P d)
-  (λ h → funExt λ _ → ⟨ Q ⟩isProp _ _) (λ _ → ⟨ Q ⟩isProp _ _)) .snd
+null→isSheaf Q n P d =
+  propBiimpl→Equiv ⟨ Q ⟩isProp ⟨ P ⇒ Q ⟩isProp (λ q _ → q) (n P d) .snd
 
 isSheaf→null : ∀ {ℓ} {ℓ₀ : Level} (Q : hProp ℓ) → isSheaf ℓ₀ ⟨ Q ⟩ → isNull ℓ₀ Q
 isSheaf→null Q s = glueSheaf s
 
 ------------------------------------------------------------------------
--- Sheafification of a type, truncated to a set.
+-- The sheaf existential: the propositional truncation, closed under
+-- gluing along small dense propositions.
 
-data ♯[_] {ℓ} (ℓ₀ : Level) (X : Type ℓ) : Type (ℓ-max ℓ (ℓ-suc ℓ₀)) where
-  η      : X → ♯[ ℓ₀ ] X
-  glue   : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → ♯[ ℓ₀ ] X) → ♯[ ℓ₀ ] X
-  glue-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → ♯[ ℓ₀ ] X) (p : ⟨ P ⟩)
-         → glue P d h ≡ h p
-  sep    : (P : hProp ℓ₀) → isDense P → (x y : ♯[ ℓ₀ ] X) → (⟨ P ⟩ → x ≡ y) → x ≡ y
-  trunc  : isSet (♯[ ℓ₀ ] X)
-
-module _ {ℓ} {ℓ₀ : Level} {X : Type ℓ} where
-
-  isSheaf♯ : isSheaf ℓ₀ (♯[ ℓ₀ ] X)
-  isSheaf♯ P d = isoToEquiv (iso (λ x _ → x) (glue P d)
-    (λ h → funExt λ p → glue-β P d h p)
-    (λ x → sep P d (glue P d (λ _ → x)) x (glue-β P d (λ _ → x)))) .snd
-
-  -- Universal property: maps into a sheaf set extend along η.
-  module _ {ℓ'} {Y : Type ℓ'} (setY : isSet Y) (sY : isSheaf ℓ₀ Y) (f : X → Y) where
-
-    ext♯ : ♯[ ℓ₀ ] X → Y
-    ext♯ (η x) = f x
-    ext♯ (glue P d h) = glueSheaf sY P d (λ p → ext♯ (h p))
-    ext♯ (glue-β P d h p i) = glueSheaf-β sY P d (λ p → ext♯ (h p)) p i
-    ext♯ (sep P d x y k i) = sepSheaf sY P d (ext♯ x) (ext♯ y) (λ p j → ext♯ (k p j)) i
-    ext♯ (trunc x y p q i j) = setY (ext♯ x) (ext♯ y) (cong ext♯ p) (cong ext♯ q) i j
-
-  -- The sheafification of a proposition is a proposition.
-  isProp♯ : isProp X → isProp (♯[ ℓ₀ ] X)
-  isProp♯ pX = go
-    where
-    goη : (a : X) (y : ♯[ ℓ₀ ] X) → η a ≡ y
-    goη a (η b) = cong η (pX a b)
-    goη a (glue P d k) = sep P d (η a) (glue P d k) λ p → goη a (k p) ∙ sym (glue-β P d k p)
-    goη a (glue-β P d k p i) =
-      isProp→PathP (λ i → trunc (η a) (glue-β P d k p i))
-        (sep P d (η a) (glue P d k) λ p → goη a (k p) ∙ sym (glue-β P d k p)) (goη a (k p)) i
-    goη a (sep P d x y k i) = isProp→PathP (λ i → trunc (η a) (sep P d x y k i)) (goη a x) (goη a y) i
-    goη a (trunc x y p q i j) =
-      isProp→SquareP (λ i j → trunc (η a) (trunc x y p q i j))
-        (λ _ → goη a x) (λ _ → goη a y) (cong (goη a) p) (cong (goη a) q) i j
-    go : (x y : ♯[ ℓ₀ ] X) → x ≡ y
-    go (η a) = goη a
-    go (glue P d h) y = sep P d (glue P d h) y λ p → glue-β P d h p ∙ go (h p) y
-    go (glue-β P d h p i) y =
-      isProp→PathP (λ i → isPropΠ λ y → trunc (glue-β P d h p i) y)
-        (λ y → sep P d (glue P d h) y λ p → glue-β P d h p ∙ go (h p) y) (go (h p)) i y
-    go (sep P d a b k i) y =
-      isProp→PathP (λ i → isPropΠ λ y → trunc (sep P d a b k i) y) (go a) (go b) i y
-    go (trunc a b p q i j) y =
-      isProp→SquareP (λ i j → isPropΠ λ y → trunc (trunc a b p q i j) y)
-        (λ _ → go a) (λ _ → go b) (cong go p) (cong go q) i j y
-
-------------------------------------------------------------------------
--- The sheafified truncation: the existential of the sheaf logic.
-
-∥_∥♯[_] : ∀ {ℓ} (X : Type ℓ) (ℓ₀ : Level) → Type (ℓ-max ℓ (ℓ-suc ℓ₀))
-∥ X ∥♯[ ℓ₀ ] = ♯[ ℓ₀ ] ∥ X ∥₁
-
-∣_∣♯ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → X → ∥ X ∥♯[ ℓ₀ ]
-∣ x ∣♯ = η ∣ x ∣₁
+data ∥_∥♯[_] {ℓ} (X : Type ℓ) (ℓ₀ : Level) : Type (ℓ-max ℓ (ℓ-suc ℓ₀)) where
+  ∣_∣♯    : X → ∥ X ∥♯[ ℓ₀ ]
+  squash♯ : isProp ∥ X ∥♯[ ℓ₀ ]
+  dense♯  : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → ∥ X ∥♯[ ℓ₀ ]) → ∥ X ∥♯[ ℓ₀ ]
 
 ∥_∥♯ₚ[_] : ∀ {ℓ} (X : Type ℓ) (ℓ₀ : Level) → hProp (ℓ-max ℓ (ℓ-suc ℓ₀))
-∥ X ∥♯ₚ[ ℓ₀ ] = ∥ X ∥♯[ ℓ₀ ] , isProp♯ squash₁
+∥ X ∥♯ₚ[ ℓ₀ ] = ∥ X ∥♯[ ℓ₀ ] , squash♯
 
 isNull∥∥♯ : ∀ {ℓ} {ℓ₀ : Level} (X : Type ℓ) → isNull ℓ₀ ∥ X ∥♯ₚ[ ℓ₀ ]
-isNull∥∥♯ X = glue
+isNull∥∥♯ X = dense♯
 
 rec♯ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {X : Type ℓ} (Q : hProp ℓ') → isNull ℓ₀ Q
      → (X → ⟨ Q ⟩) → ∥ X ∥♯[ ℓ₀ ] → ⟨ Q ⟩
-rec♯ Q nQ f = ext♯ (isProp→isSet ⟨ Q ⟩isProp) (null→isSheaf Q nQ) (rec₁ ⟨ Q ⟩isProp f)
+rec♯ Q nQ f ∣ x ∣♯ = f x
+rec♯ Q nQ f (squash♯ a b i) = ⟨ Q ⟩isProp (rec♯ Q nQ f a) (rec♯ Q nQ f b) i
+rec♯ Q nQ f (dense♯ P d h) = nQ P d λ p → rec♯ Q nQ f (h p)
 
 bind♯ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {X : Type ℓ} {Y : Type ℓ'}
       → ∥ X ∥♯[ ℓ₀ ] → (X → ∥ Y ∥♯[ ℓ₀ ]) → ∥ Y ∥♯[ ℓ₀ ]
@@ -207,9 +155,9 @@ map♯ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {X : Type ℓ} {Y : Type ℓ'}
      → (X → Y) → ∥ X ∥♯[ ℓ₀ ] → ∥ Y ∥♯[ ℓ₀ ]
 map♯ f t = bind♯ t λ x → ∣ f x ∣♯
 
--- One direction needs no axiom: the sheafified truncation gives ¬ ¬ ∥ X ∥₁.
-∥∥♯→¬¬ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → ∥ X ∥♯[ ℓ₀ ] → ⟨ ¬ ¬ (∥ X ∥₁ , squash₁) ⟩
-∥∥♯→¬¬ {X = X} = rec♯ (¬ ¬ (∥ X ∥₁ , squash₁)) (null¬ _ (¬ (∥ X ∥₁ , squash₁)))
+-- One direction needs no axiom: the sheaf existential gives ¬ ¬ ∥ X ∥₁.
+∥∥♯→¬¬ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → ∥ X ∥♯[ ℓ₀ ] → isDense ∥ X ∥ₚ
+∥∥♯→¬¬ {X = X} = rec♯ (¬ ¬ ∥ X ∥ₚ) (null¬ _ (¬ ∥ X ∥ₚ))
   λ x nx → nx ∣ x ∣₁
 
 ------------------------------------------------------------------------
@@ -246,7 +194,7 @@ module Connectives {ℓ : Level} where
 
   -- Quantifiers range over types at the level of the sets (ℓ-suc ℓ).
   ∀♯[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∀♯[]-syntax {X} F = (((x : X) → ⟨ F x ⟩♯) , isPropΠ λ x → ⟨ F x .fst ⟩isProp) ,
+  ∀♯[]-syntax {X} F = (∀[ x ∶ X ] F x .fst) ,
                       nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
 
   ∀♯[∶]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ

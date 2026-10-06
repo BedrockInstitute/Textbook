@@ -346,3 +346,112 @@ of their own.
 - **Prototypes.** The research prototypes under `dev/resizing/*.agda` and
   `dev/resizing/L1/` keep the earlier names. They record what was checked at
   the time and are not ported.
+
+## 10. Revision of 2026-10-06, fourth round: the sheaf existential is a HIT
+
+The owner confirmed defining `∥ X ∥♯[ ℓ₀ ]` as its own HIT, with
+constructors `∣_∣♯`, `squash♯` and `dense♯`, instead of `♯ ∥ X ∥₁`. The
+evidence is in `sharp-usage-survey.md`:
+- no surveyed site needs the existential to be `♯ ∥ X ∥₁`;
+- general set-level `♯` would serve at most four eliminations, each with an
+  in-model alternative;
+- the V♯ ⊨ ZF prototype never used `♯`.
+
+`Base.Sheaf` therefore drops `♯[_]`, `isSheaf♯`, `ext♯` and `isProp♯`
+(about 40 lines). It keeps the rest:
+- `rec♯` is structural recursion over three constructors;
+- `isNull∥∥♯` is `dense♯`;
+- `bind♯`, `map♯` and `∥∥♯→¬¬` are unchanged.
+
+In `Base.InternalClassical`, `¬¬→∥∥♯` glues with `dense♯`.
+`PositivityProbe` now uses the HIT form. The V♯ prototype already takes the
+HIT existential in its `seteq` constructor. General `♯` returns only if a
+concrete need appears.
+
+## 11. Consolidated sign-off list (supersedes §2 to §5 and §7 to §10 where they differ)
+
+1. **Chapter map and badges.**
+   - Rewritten chapters, set to `human_reviewed: false`:
+     - `Origin`: new Theorem 0; Theorem 2 deleted; old Theorems 3 and 4 become
+       2 and 3; gains the charter core paragraph.
+     - `Base.Prelude`: connectives renamed with new fixities, prose to follow.
+     - `FOL.ZFStructure`: gains `hPropTruth`, `TruthView` and `Semantic`.
+   - Unchanged and still reviewed: `Base.Impredicativity`, `FOL.Syntax`, and
+     the old `Base.Classical` until the cutover.
+   - `Base.Choice` is deleted, with the §6 housekeeping. The Outcrop docs are
+     committed first.
+   - New chapters, `false`: `Base.Sheaf`, `Base.InternalClassical` (takes
+     chapter 3's place at the cutover) and `FOL.Hyperdoctrine`.
+     `FOL.Substitution` is merged into `FOL.Hyperdoctrine` (owner decision):
+     only the hyperdoctrine needs substitution.
+2. **Order.** Prelude → Impredicativity → [Classical] → Sheaf →
+   InternalClassical → Syntax → Hyperdoctrine → ZFStructure. Origin consumes
+   InternalClassical, and ZFStructure consumes Hyperdoctrine. The gate counts
+   modules, so every new chapter is covered.
+3. **Base.Sheaf, no axioms.** The chapter runs in this order:
+   - dense propositions (`isDense`);
+   - null propositions: `isNull`, `hProp♯`, `⟨_⟩♯`, `stable→null`, the closure
+     lemmas `nullΠ`, `null∧`, `null⇒`, `null⊤`, `null⊥`, `null¬`, then
+     `glueHProp♯` and `sepHProp♯`;
+   - sheaves: `isSheaf`, `glueSheaf`, `sepSheaf`, `isSheafΠ`;
+   - null ⇔ sheaf for propositions;
+   - the sheaf existential, a HIT (`∣_∣♯`, `squash♯`, `dense♯`), with
+     `rec♯`, `bind♯`, `map♯` and `∥∥♯→¬¬`;
+   - `Ω♯` and its connectives.
+4. **Base.InternalClassical, parameter `Resizing` / `ΩResizing`.** Case
+   distinction into sheaves (`caseSheaf`), the universe of sheaves `𝔅` and
+   `isSheaf𝔅` via univalence, then `null→stable`, `stable↔null`, `¬¬→∥∥♯`,
+   `excluded-middle`, `byCases` and `extract`, and Theorem 0
+   (`internal-excluded-middle`, `internal-double-negation`).
+5. **Substitutions** (first section of `FOL.Hyperdoctrine`). `Subst`,
+   `_⟨_⟩ₜ`, `ids`, `_⨾_`, `wkₜ`, `wk`, `⇑`, `pair`, `wk-lift`, `pair-⨾` and
+   `_⟪_⟫`.
+   - The section opens with why: predicates have no environments, so terms
+     enter by reindexing.
+   - Tarski semantics still needs only renaming.
+   - The opening of `FOL.Manipulation.Renaming` ("no substitution") is
+     revised in stage 3.
+6. **FOL.Hyperdoctrine.** The host connectives and quantifier syntax are
+   hidden from the Prelude. The chapter contains:
+   - `TruthValues`;
+   - `Hyperdoctrine` with interpretation `⟦_⟧`, `sub-lemma`, `Definable`, the
+     fibre algebra and `∀≡¬∃¬`;
+   - `Morphism`, with exact and one-sided preservation, `∀-from-∃` and
+     Tarski–Vaught;
+   - the toy instance `TwoElement`.
+7. **Notation.**
+   - The four operator families of §9, all with `¬` 13, `∧ ∨` 12 and `⇒` 10.
+   - Interface fields are unmarked and used qualified. The quantifiers are
+     `∀[ φ ]` and `∃[ φ ]`, the atoms `∈` and `≈`, and a morphism acts by
+     `act` / `act-*`.
+   - `♯` marks the sheaf layer, `ᶜ` classes, and `𝔅` the sheaf universe. No
+     `¬¬`-suffix names.
+8. **Terminology.**
+   - Base uses dense, null, sheaf, stable and sheaf existential.
+   - FOL keeps hyperdoctrine, Beck–Chevalley and Frobenius, explained in
+     logical terms.
+   - The zh/ja renderings come from glossary research at the start of 1b.
+9. **Prelude.** Batch 1 adds three cubical names, each used by both
+   `Base.Sheaf` and `Base.InternalClassical`: `Π-contractDom`,
+   `inhProp→isContr` and `∥_∥ₚ`. The connective rename is already in `src`
+   (`65f38cab`).
+10. **Library lemmas over hand-built paths** (owner instruction). Batch-1
+    proofs use packaged cubical lemmas:
+    - `Π-contractDom` replaces the hand-made `collapse` iso;
+    - `isProp⊎` replaces `isPropDec′`;
+    - `propBiimpl→Equiv` proves `null→isSheaf`;
+    - `isEquiv→isEmbedding` and `isEmbedding→Inj` prove `sepSheaf`;
+    - `equivΠCod` with an argument swap proves `isSheafΠ`;
+    - `funExt⁻` gives `glueSheaf-β`, and `subst` gives `sepHProp♯`;
+    - the Prelude's `∀[ x ∶ A ]` and cubical's `∥_∥ₚ` replace manual hProp
+      pairs.
+11. **Charter.** `docs/{en,zh,ja}/CHARTER.md` is revised in 1b, and its core
+    paragraph goes into Origin (draft in the plan, §1.4).
+12. **Deferred, not part of this sign-off.**
+    - Whether HIT V is kept beside V♯ after the cutover.
+    - General `♯`, reintroduced only on concrete need.
+    - The prototypes keep their old names.
+13. **Next steps.** One consolidated overlay check, then 1b: glossary research,
+    trilingual prose following `craft-base-classical-choice.md`, and
+    integration into `src`. After that comes 1c, the full gates, then review
+    point B.
