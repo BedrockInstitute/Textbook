@@ -279,3 +279,23 @@ These references must change together (craft §8, "Housekeeping"):
 - **Positivity probe** (`dev/resizing/next/PositivityProbe.agda`). A HIT
   constructor may take `♯[ ℓ ] ∥ fiber … ∥₁` (exit 0), so the stage-2 sheaf
   hierarchy can use the sheafified truncation directly.
+
+## 8. Revision of 2026-10-06, second round (owner feedback)
+
+- **`isNull` is kept as a concept** (null proposition, after the cubical
+  library and the HoTT literature), without a chapter of its own. In
+  `Base.Sheaf` it comes right after dense propositions:
+  - `isNull`, `isPropIsNull`, `hProp♯ = Σ Q, isNull ℓ₀ Q`, `stable→null`,
+    `nullΠ`, `null⊓`, `null⇒`, `null⊥`, `null¬`, `glueHProp♯`;
+  - then general sheaves;
+  - then `null→isSheaf` / `isSheaf→null` (a proposition is null exactly when
+    it is a sheaf);
+  - then sheafification and the sheafified truncation (`isNull∥∥♯`, `rec♯`
+    over a null goal).
+- **`Base.InternalClassical`** uses `null→stable`, `stable↔null`, `byCases`
+  and `extract` with null hypotheses.
+- **`isDense` is kept.** Its first use in prose notes that the cubical library
+  calls `¬ ¬ A` `NonEmpty`. "Stable" matches the library's `Stable`.
+- **Connectives in the ♯ layer** now read `⊓♯ ⊔♯ ⇒♯ ¬♯ ⊥♯ ∃♯ ∀♯`, aligned
+  with the Prelude's `⊓ ⊔ ⇒ ¬ ⊥`. Whether the `ᴴ` and `ˢ` layers follow, as
+  `⊓ᴴ ⊔ᴴ` and `⊓ˢ ⊔ˢ`, is pending.

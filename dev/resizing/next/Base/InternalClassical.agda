@@ -68,14 +68,14 @@ module _ (ℓ₀ ℓ : Level) where
     ret (Y , sY) = Σ≡Prop (isPropIsSheaf ℓ₀) (ua (invEquiv ((λ y _ → y) , sY P d)))
 
 ------------------------------------------------------------------------
--- Under resizing from ℓ₁ to ℓ₀, sheaf propositions at level ℓ₁ are
+-- Under resizing from ℓ₁ to ℓ₀, null propositions at level ℓ₁ are
 -- exactly the stable ones, and classical reasoning is available towards
 -- every sheaf goal.
 
 module Classical {ℓ₁ ℓ₀ : Level} (r : Resizing ℓ₁ ℓ₀) where
 
-  sheaf→stable : (Q : hProp ℓ₁) → isSheaf ℓ₀ ⟨ Q ⟩ → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩
-  sheaf→stable Q sQ nnq = glueSheaf sQ R dR (invEq e)
+  null→stable : (Q : hProp ℓ₁) → isNull ℓ₀ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩
+  null→stable Q nQ nnq = nQ R dR (invEq e)
     where
     R : hProp ℓ₀
     R = r Q .fst
@@ -84,10 +84,9 @@ module Classical {ℓ₁ ℓ₀ : Level} (r : Resizing ℓ₁ ℓ₀) where
     dR : isDense R
     dR nr = nnq λ q → nr (equivFun e q)
 
-  stable↔sheaf : (Q : hProp ℓ₁)
-               → ((⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → isSheaf ℓ₀ ⟨ Q ⟩)
-               × (isSheaf ℓ₀ ⟨ Q ⟩ → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩)
-  stable↔sheaf Q = stable→sheaf ℓ₀ Q , sheaf→stable Q
+  stable↔null : (Q : hProp ℓ₁)
+              → ((⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → isNull ℓ₀ Q) × (isNull ℓ₀ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩)
+  stable↔null Q = stable→null ℓ₀ Q , null→stable Q
 
   -- The double-negated existential is the sheafified one.
   ¬¬→∥∥♯ : {X : Type ℓ₁} → ⟨ ¬ ¬ (∥ X ∥₁ , squash₁) ⟩ → ∥ X ∥♯[ ℓ₀ ]
@@ -105,14 +104,14 @@ module Classical {ℓ₁ ℓ₀ : Level} (r : Resizing ℓ₁ ℓ₀) where
   excluded-middle Q = ¬¬→∥∥♯ λ k → k ∣ inr (λ q → k ∣ inl q ∣₁) ∣₁
 
   -- Case analysis on any proposition, towards any sheaf goal.
-  byCases : ∀ {ℓ'} (Q : hProp ℓ₁) (Z : hProp ℓ') → isSheaf ℓ₀ ⟨ Z ⟩
+  byCases : ∀ {ℓ'} (Q : hProp ℓ₁) (Z : hProp ℓ') → isNull ℓ₀ Z
           → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
-  byCases Q Z sZ f g = rec♯ Z sZ (⊎-rec f g) (excluded-middle Q)
+  byCases Q Z nZ f g = rec♯ Z nZ (⊎-rec f g) (excluded-middle Q)
 
   -- Definite description in a sheaf: a unique element given by the sheaf
   -- existential exists as data.
   module _ {Y : Type ℓ₁} (sY : isSheaf ℓ₀ Y) (φ : Y → hProp ℓ₁)
-           (sφ : (y : Y) → isSheaf ℓ₀ ⟨ φ y ⟩)
+           (nφ : (y : Y) → isNull ℓ₀ (φ y))
            (unique : (y y' : Y) → ⟨ φ y ⟩ → ⟨ φ y' ⟩ → y ≡ y') where
 
     private
@@ -121,7 +120,7 @@ module Classical {ℓ₁ ℓ₀ : Level} (r : Resizing ℓ₁ ℓ₀) where
             Σ≡Prop (λ z → ⟨ φ z ⟩isProp) (unique (u .fst) (v .fst) (u .snd) (v .snd))
 
     extract : ∥ Σ[ y ∶ Y ] ⟨ φ y ⟩ ∥♯[ ℓ₀ ] → Σ[ y ∶ Y ] ⟨ φ y ⟩
-    extract t = y₀ , glueSheaf (sφ y₀) R dR
+    extract t = y₀ , nφ y₀ R dR
       (λ q → subst (λ z → ⟨ φ z ⟩) (sym (glueSheaf-β sY R dR pick q)) (invEq e q .snd))
       where
       R : hProp ℓ₀
@@ -143,10 +142,10 @@ module _ {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
   open Classical (ΩResizing→Resizing Ωr)
   open Connectives {ℓ}
 
-  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ (Q ∨♯ ¬♯ Q) .fst ⟩
+  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ (Q ⊔♯ ¬♯ Q) .fst ⟩
   internal-excluded-middle Q =
     map♯ (⊎-rec inl (λ nq → inr λ q → ⊥₀-rec (nq q))) (excluded-middle (Q .fst))
 
   internal-double-negation : (Q : Ω♯ ℓ) → ⟨ (¬♯ ¬♯ Q ⇒♯ Q) .fst ⟩
   internal-double-negation Q nnq =
-    sheaf→stable (Q .fst) (Q .snd) λ nq → ⊥*-rec (nnq λ q → lift (nq q))
+    null→stable (Q .fst) (Q .snd) λ nq → ⊥*-rec (nnq λ q → lift (nq q))
