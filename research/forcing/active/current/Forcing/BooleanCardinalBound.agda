@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanCardinalBound {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanCardinalBound {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; ∃̇_; ¬̇_ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -27,7 +26,7 @@ import Forcing.ProductBounds
 import Forcing.FormulaInference
 import Forcing.FormulaRegularity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -50,7 +49,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Bound = Forcing.BooleanInjectionBound.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν using ( module Compiled; injection-bound )
         private module Formulas = Regularity.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c))
@@ -68,7 +67,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           injection-body-reading A D = refl
 
         private
-          named-cons : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+          named-cons : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
           named-cons γ named x hx zero = hx
           named-cons γ named x hx (suc i) = named i
 
@@ -76,7 +75,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → cardinalLEAt {K = K} A D ≡ ∃̇ (injection-body A D)
           cardinal-spelling A D = cong ∃̇_ (sym (injection-body-reading A D))
 
-          existential-elim : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) (p : S)
+          existential-elim : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (p : S)
             → ⟨ Positive B z p ⟩ → (P : hProp ℓ)
             → ((q : S) → ⟨ Below B R z q p ⟩ → (x : S) → ⟨ Name B x ⟩
               → ⟨ Forces φ (x ∷ γ) q ⟩ → ⟨ P ⟩)
@@ -87,13 +86,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (Inference.existential-density lem φ γ p forced p
               (Conditions.below-refl p (fst positive) (snd positive)))
 
-          negative-intro : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          negative-intro : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ((q : S) → ⟨ Below B R z q p ⟩ → ⟨ Forces φ γ q ⟩ → ⟨ ⊥ {ℓ} ⟩)
             → ⟨ Forces (¬̇ φ) γ p ⟩
           negative-intro φ γ p step = subst ⟨_⟩ (sym (Inference.Clauses.negative-reading φ γ p)) step
 
         private
-          formula-bound : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X Y p μ κ : S)
+          formula-bound : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X Y p μ κ : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → (φ : Formula K n) → φ ≡ injectionAt A D F
             → ⟨ Forces φ γ p ⟩ → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ CardinalLE Y κ ⟩
@@ -104,7 +103,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (cong (λ ψ → Forces ψ γ p) same) forced) chain indexed
 
         abstract
-          cardinal-bound : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (X Y p μ κ : S)
+          cardinal-bound : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (X Y p μ κ : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (cardinalLEAt A D) γ p ⟩
             → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ CardinalLE Y κ ⟩
@@ -119,7 +118,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (subst {x = Forces (cardinalLEAt A D) γ p} {y = Forces (∃̇ (injection-body A D)) γ p} ⟨_⟩
                 (cong (λ φ → Forces φ γ p) (cardinal-spelling A D)) forced)
 
-          non-cardinality-forcing : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (X Y p μ κ : S)
+          non-cardinality-forcing : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (X Y p μ κ : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ CardinalLE Y κ ⟩
             → (⟨ CardinalLE X (cartesian κ μ) ⟩ → ⟨ ⊥ {ℓ} ⟩)

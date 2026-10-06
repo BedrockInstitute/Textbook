@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CollectionWitnesses {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CollectionWitnesses {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt; unary; unary-reading; instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
@@ -19,7 +19,7 @@ import Forcing.Names
 import Forcing.NameFamilies
 import Forcing.FormulaCode
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -65,7 +65,7 @@ module WithOperations
 
       module Compiled = Forcing.FormulaCode.Parameters.WithConstants 𝒮 B R z K ι
 
-      module AtFormula {n} (φ : Formula K (2 + n)) (η : S ^ n) where
+      module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) where
 
         private
           forceParameters : ∀ {m} → Fin m → Fin m → Fin m → Fin (6 + n) → Term S m
@@ -77,7 +77,7 @@ module WithOperations
           forceParameters v a p (suc (suc (suc (suc (suc zero))))) = var a
           forceParameters v a p (suc (suc (suc (suc (suc (suc i)))))) = con (lookup i η)
 
-          force-fits : ∀ {m} (v a p : Fin m) (γ : S ^ m)
+          force-fits : ∀ {m} (v a p : Fin m) (γ : Vec S m)
             → Fits (forceParameters v a p) γ
               (lookup p γ ∷ z ∷ R ∷ B ∷ lookup v γ ∷ lookup a γ ∷ η)
           force-fits v a p γ zero = refl
@@ -91,7 +91,7 @@ module WithOperations
           forceFormula : ∀ {m} → Fin m → Fin m → Fin m → Formula S m
           forceFormula v a p = instantiate (forceParameters v a p) (Compiled.forceCode φ)
 
-          force-formula-reading : ∀ {m} (v a p : Fin m) (γ : S ^ m)
+          force-formula-reading : ∀ {m} (v a p : Fin m) (γ : Vec S m)
             → (γ ⊨ forceFormula v a p)
               ≡ Compiled.Forces φ (lookup v γ ∷ lookup a γ ∷ η) (lookup p γ)
           force-formula-reading v a p γ = instantiate-reading (forceParameters v a p)
@@ -105,7 +105,7 @@ module WithOperations
           namedFormula : ∀ {m} → Fin m → Formula S m
           namedFormula v = instantiate (namedParameters v) (nameAt (suc zero) zero)
 
-          named-reading : ∀ {m} (v : Fin m) (γ : S ^ m)
+          named-reading : ∀ {m} (v : Fin m) (γ : Vec S m)
             → (γ ⊨ namedFormula v) ≡ Name B (lookup v γ)
           named-reading v γ = instantiate-reading (namedParameters v) (nameAt (suc zero) zero)
             γ (lookup v γ ∷ B ∷ []) (λ { zero → refl ; (suc zero) → refl })
@@ -153,9 +153,9 @@ module WithOperations
         pool-exists : (lem : LEM ℓ) (A : S) → ⟨ ∃[ F ∶ S ] Pool A F ⟩
         pool-exists lem A = map₁ build (collect (Products.cartesian A B) witnessFormula (witness-total lem A))
           where
-          build : Σ[ T ∈ S ] ((k : S) → ⟨ k ∈ˢ Products.cartesian A B ⟩
+          build : Σ[ T ∶ S ] ((k : S) → ⟨ k ∈ˢ Products.cartesian A B ⟩
             → ⟨ ∃[ v ∶ S ] (v ∈ˢ T) ⊓ ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩)
-            → Σ[ F ∈ S ] ⟨ Pool A F ⟩
+            → Σ[ F ∶ S ] ⟨ Pool A F ⟩
           build (T , collected) = F , names , covered
             where
             F : S

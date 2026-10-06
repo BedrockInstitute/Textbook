@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ¬̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.Generic 𝒮 using ( Positive )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Neg : (B R z : S) → (S → hProp ℓ) → S → hProp ℓ
@@ -29,7 +29,7 @@ RegularSet B R z X = LowerSet B R z X ⊓ (∀[ p ∶ S ] Positive B z p
 positiveAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 positiveAt B z p = (var p ∈̇ var B) ∧̇ ¬̇ (var p ≐ var z)
 
-positive-reading : ∀ {n} (B z p : Fin n) (γ : S ^ n)
+positive-reading : ∀ {n} (B z p : Fin n) (γ : Vec S n)
   → (γ ⊨ positiveAt B z p) ≡ Positive (lookup B γ) (lookup z γ) (lookup p γ)
 positive-reading B z p γ = refl
 
@@ -51,18 +51,18 @@ regularAt B R z X = lowerAt B R z X ∧̇ (∀̇ (positiveAt (suc B) (suc z) zer
   ⇒̇ (regularizeAt (suc B) (suc R) (suc z) (suc X) zero
   ⇒̇ (var zero ∈̇ var (suc X)))))
 
-negative-reading : ∀ {n} (B R z X p : Fin n) (γ : S ^ n)
+negative-reading : ∀ {n} (B R z X p : Fin n) (γ : Vec S n)
   → (γ ⊨ negativeAt B R z X p)
     ≡ Neg (lookup B γ) (lookup R γ) (lookup z γ) (λ q → q ∈ˢ lookup X γ) (lookup p γ)
 negative-reading B R z X p γ = refl
 
-regularize-reading : ∀ {n} (B R z X p : Fin n) (γ : S ^ n)
+regularize-reading : ∀ {n} (B R z X p : Fin n) (γ : Vec S n)
   → (γ ⊨ regularizeAt B R z X p)
     ≡ Neg (lookup B γ) (lookup R γ) (lookup z γ)
       (Neg (lookup B γ) (lookup R γ) (lookup z γ) (λ q → q ∈ˢ lookup X γ)) (lookup p γ)
 regularize-reading B R z X p γ = refl
 
-regular-reading : ∀ {n} (B R z X : Fin n) (γ : S ^ n)
+regular-reading : ∀ {n} (B R z X : Fin n) (γ : Vec S n)
   → (γ ⊨ regularAt B R z X)
     ≡ RegularSet (lookup B γ) (lookup R γ) (lookup z γ) (lookup X γ)
 regular-reading B R z X γ = refl
@@ -86,7 +86,7 @@ principalGraphAt B R z p v = ∀̇ ((member ⇒̇ body) ∧̇ (body ⇒̇ member
   member = var zero ∈̇ var (suc v)
   body = positiveAt (suc B) (suc z) zero ∧̇ principalAt (suc B) (suc R) (suc z) (suc p) zero
 
-principal-graph-reading : ∀ {n} (B R z p v : Fin n) (γ : S ^ n)
+principal-graph-reading : ∀ {n} (B R z p v : Fin n) (γ : Vec S n)
   → (γ ⊨ principalGraphAt B R z p v)
     ≡ PrincipalGraph (lookup B γ) (lookup R γ) (lookup z γ) (lookup p γ) (lookup v γ)
 principal-graph-reading B R z p v γ = refl
@@ -104,7 +104,7 @@ module AtParameters (B R z : S) where
     belowParameters q p (suc (suc (suc zero))) = var q
     belowParameters q p (suc (suc (suc (suc zero)))) = var p
 
-    below-fits : ∀ {n} (q p : Fin n) (γ : S ^ n)
+    below-fits : ∀ {n} (q p : Fin n) (γ : Vec S n)
       → Fits (belowParameters q p) γ (B ∷ R ∷ z ∷ lookup q γ ∷ lookup p γ ∷ [])
     below-fits q p γ zero = refl
     below-fits q p γ (suc zero) = refl
@@ -117,7 +117,7 @@ module AtParameters (B R z : S) where
     (belowAt zero (suc zero) (suc (suc zero)) (suc (suc (suc zero)))
       (suc (suc (suc (suc zero)))))
 
-  below-formula-reading : ∀ {n} (q p : Fin n) (γ : S ^ n)
+  below-formula-reading : ∀ {n} (q p : Fin n) (γ : Vec S n)
     → (γ ⊨ belowFormula q p) ≡ Below B R z (lookup q γ) (lookup p γ)
   below-formula-reading q p γ = instantiate-reading (belowParameters q p)
     (belowAt zero (suc zero) (suc (suc zero)) (suc (suc (suc zero)))

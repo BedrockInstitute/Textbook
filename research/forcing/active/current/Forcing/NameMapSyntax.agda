@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameMapSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameMapSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Relabel : S → (S → S → hProp ℓ) → S → S → hProp ℓ
@@ -56,7 +56,7 @@ weightedAt K F x p = ∃̇ (∃̇ (entryAt (suc zero) zero (shift₂ x) ∧̇
   ∃̇ (entryAt (suc (suc zero)) zero (shift₃ F) ∧̇
     ∃̇ (entryAt (suc (suc zero)) zero (shift₄ K) ∧̇ kPairAt (shift₄ p) (suc zero) zero))))
 
-weighted-reading : ∀ {n} (K F x p : Fin n) (γ : S ^ n)
+weighted-reading : ∀ {n} (K F x p : Fin n) (γ : Vec S n)
   → (γ ⊨ weightedAt K F x p) ≡ Weighted (lookup K γ) (lookup F γ) (lookup x γ) (lookup p γ)
 weighted-reading K F x p γ = refl
 
@@ -66,7 +66,7 @@ stepAt K F x t = (∀̇ (∀̇ (entryAt (suc zero) zero (shift₂ x)
   ∧̇ (∀̇ (((var zero ∈̇ var (suc t)) ⇒̇ weightedAt (suc K) (suc F) (suc x) zero)
     ∧̇ (weightedAt (suc K) (suc F) (suc x) zero ⇒̇ (var zero ∈̇ var (suc t)))))
 
-step-reading : ∀ {n} (K F x t : Fin n) (γ : S ^ n)
+step-reading : ∀ {n} (K F x t : Fin n) (γ : Vec S n)
   → (γ ⊨ stepAt K F x t) ≡ Step (lookup K γ) (lookup F γ) (lookup x γ) (lookup t γ)
 step-reading K F x t γ = refl
 
@@ -75,13 +75,13 @@ graphAt K F = (∀̇∈ (var F) (∃̇ (∃̇ (kPairAt (suc (suc zero)) (suc zer
   ∧̇ (∀̇ (∀̇ (entryAt (suc zero) zero (shift₂ F)
     ⇒̇ stepAt (shift₂ K) (shift₂ F) (suc zero) zero)))
 
-graph-reading : ∀ {n} (K F : Fin n) (γ : S ^ n)
+graph-reading : ∀ {n} (K F : Fin n) (γ : Vec S n)
   → (γ ⊨ graphAt K F) ≡ Graph (lookup K γ) (lookup F γ)
 graph-reading K F γ = refl
 
 mappedAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 mappedAt K x t = ∃̇ (graphAt (suc K) zero ∧̇ entryAt (suc x) (suc t) zero)
 
-mapped-reading : ∀ {n} (K x t : Fin n) (γ : S ^ n)
+mapped-reading : ∀ {n} (K x t : Fin n) (γ : Vec S n)
   → (γ ⊨ mappedAt K x t) ≡ Mapped (lookup K γ) (lookup x γ) (lookup t γ)
 mapped-reading K x t γ = refl

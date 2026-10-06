@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaConstantMapping {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaConstantMapping {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import Forcing.FormulaCode 𝒮 using ( negCode; impCode; allCode )
 import Forcing.FormulaCode
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtParameters (B R z : S) where
 
@@ -22,7 +21,7 @@ module AtParameters (B R z : S) where
 
     abstract
       interpretation-agreement : (ι ν : K → S) → ((c : K) → ι c ≡ ν c)
-        → ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        → ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
         → Codes.WithConstants.Forces K ι φ γ p ≡ Codes.WithConstants.Forces K ν φ γ p
       interpretation-agreement ι ν agree φ γ p = cong
         (λ j → Codes.WithConstants.Forces K j φ γ p) (funExt agree)
@@ -69,6 +68,6 @@ module AtParameters (B R z : S) where
       code-mapping (∃̇∈ t φ) = cong negCode (cong allCode (cong negCode
         (cong₂ _∧̇_ (weakened-membership t) (code-mapping φ))))
 
-      forcing-mapping : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+      forcing-mapping : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
         → Target.Forces (mapFo f φ) γ p ≡ Source.Forces φ γ p
       forcing-mapping φ γ p = cong (λ C → Codes.Code C γ p) (code-mapping φ)

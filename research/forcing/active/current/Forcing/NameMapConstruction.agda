@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameMapConstruction {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameMapConstruction {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -25,7 +25,7 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.AxiomSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -128,7 +128,7 @@ module WithOperations
               subst ⟨_⟩ (sym (graphs-reading K F a)) (good , ∣ t , entry ∣₁) }) mapped }) (ih a b hab) })
           (subst ⟨_⟩ (Sets.children-reading x a) ha)
 
-        assembled : Σ[ D ∈ S ] ((a : S) → ⟨ a ∈ˢ Sets.children x ⟩
+        assembled : Σ[ D ∶ S ] ((a : S) → ⟨ a ∈ˢ Sets.children x ⟩
           → ⟨ ∃[ F ∶ S ] (F ∈ˢ D) ⊓ ((F ∷ a ∷ []) ⊨ graphsFormula K) ⟩)
           → ⟨ ∃[ t ∶ S ] Mapped K x t ⟩
         assembled (D , collected) = ∣ t , Graphs.adjoin K F x t good (domain , description) ∣₁
@@ -168,7 +168,7 @@ module WithOperations
                   (λ { (d , hbd , pair) → d , pair , Sets.entry-range F a c hac , bound b d hbd }) coefficients ∣₁ }) outputs }) labels })
             (fst (snd (snd good y s entry) p) hp) }) (subst ⟨_⟩ (Sets.range-reading F s) hs)) ∣₁ })
 
-  result : (K x : S) → Σ[ t ∈ S ] ⟨ Mapped K x t ⟩
+  result : (K x : S) → Σ[ t ∶ S ] ⟨ Mapped K x t ⟩
   result K x = rec₁ (λ s t → Σ≡Prop (λ v → ⟨ Mapped K x v ⟩isProp)
     (unique K x (fst s) (fst t) (snd s) (snd t))) id (exists K x)
 

@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FiniteDeletion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FiniteDeletion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading; binary; binary-reading )
@@ -19,7 +19,7 @@ import Forcing.OrdinaryNaturals
 import Forcing.GraphOperations
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Erase : S → S → S → hProp ℓ
@@ -32,13 +32,13 @@ eraseAt a X Y = ∀̇
   (((var zero ∈̇ var (suc Y)) ⇒̇ ((var zero ∈̇ var (suc X)) ∧̇ ((var zero ≐ var (suc a)) ⇒̇ ⊥̇)))
     ∧̇ (((var zero ∈̇ var (suc X)) ∧̇ ((var zero ≐ var (suc a)) ⇒̇ ⊥̇)) ⇒̇ (var zero ∈̇ var (suc Y))))
 
-erase-at-reading : ∀ {n} (a X Y : Fin n) (γ : S ^ n)
+erase-at-reading : ∀ {n} (a X Y : Fin n) (γ : Vec S n)
   → (γ ⊨ eraseAt a X Y) ≡ Erase (lookup a γ) (lookup X γ) (lookup Y γ)
 erase-at-reading a X Y γ = refl
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-  erase-constant-reading : ∀ {n} (a X Y : Fin n) (γ : S ^ n)
+  erase-constant-reading : ∀ {n} (a X Y : Fin n) (γ : Vec S n)
     → At._⊨_ K ι γ (eraseAt a X Y) ≡ Erase (lookup a γ) (lookup X γ) (lookup Y γ)
   erase-constant-reading a X Y γ = refl
 
@@ -130,8 +130,8 @@ module FromTheory
       total : (x : S) → ⟨ x ∈ˢ Y ⟩ → ⟨ ∃[ y ∶ S ] (y ∈ˢ n) ⊓ ((x ∷ y ∷ []) ⊨ movedFormula n k F) ⟩
       total x hx = map₁ pick (fst (snd original) x (fst (fst (erased x) hx)))
         where
-        pick : Σ[ y ∈ S ] ⟨ Entry x y F ⟩
-          → Σ[ z ∈ S ] ⟨ (z ∈ˢ n) ⊓ ((x ∷ z ∷ []) ⊨ movedFormula n k F) ⟩
+        pick : Σ[ y ∶ S ] ⟨ Entry x y F ⟩
+          → Σ[ z ∶ S ] ⟨ (z ∈ˢ n) ⊓ ((x ∷ z ∷ []) ⊨ movedFormula n k F) ⟩
         pick (y , entry) with lem (y ≈ˢ n)
         ... | yes same = k , moved-before x hx xn , subst ⟨_⟩ (sym (moved-reading n k F x k))
           ∣ inl (xn , realize k k refl) ∣₁

@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanPreservationValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanPreservationValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -24,7 +23,7 @@ import Forcing.BooleanValidity
 import Forcing.BooleanHartogsPreservation
 import Forcing.BooleanCheckNaturals
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -52,7 +51,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       below-top p positive = fst positive , snd positive , subst ⟨_⟩ (sym (reading p top))
         (fst positive , top-member , Lattice.⊤-greatest L (p , fst positive))
 
-    module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+    module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
       private module Preserved = Preservations.AtAlgebra.WithBase.WithConstants B L Cm Kc R reading top top-member K ν using ( module Compiled; first-hartogs; second-hartogs )
       private module Naturals = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading top top-member K ν using ( module Compiled; check-natural )
@@ -63,24 +62,24 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       open Values.Formulas using ( Named )
 
       private
-        top-from-forcing : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ
+        top-from-forcing : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
           → ((p : S) → ⟨ Positive B z p ⟩ → ⟨ Forces φ γ p ⟩)
           → Values.value φ γ ≡ Lattice.⊤ᴮ L
         top-from-forcing φ γ named forced = Valid.top-if-forced φ γ named forced
 
-        from-natural : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        from-natural : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Naturals.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
         from-natural φ γ p = id
 
       abstract
-        natural-value : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (ω : S)
+        natural-value : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (ω : S)
           → ⟨ NaturalNumbers ω ⟩ → lookup A γ ≡ Checks.check top ω
           → Values.value (naturalAt A) γ ≡ Lattice.⊤ᴮ L
         natural-value A γ named ω natural atW = top-from-forcing (naturalAt A) γ named
           (λ p positive → from-natural (naturalAt A) γ p
             (Naturals.check-natural A γ named ω p natural atW (below-top p positive)))
 
-        first-hartogs-value : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H : S)
+        first-hartogs-value : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H : S)
           → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩
           → lookup A γ ≡ Checks.check top H → lookup D γ ≡ Checks.check top ω
           → ⟨ CountableChainCondition ω B R z ⟩
@@ -90,7 +89,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (λ p positive → Preserved.first-hartogs A D γ named ω H p natural first atH atW
               (below-top p positive) chain)
 
-        second-hartogs-value : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H J : S)
+        second-hartogs-value : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H J : S)
           → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩ → ⟨ Hartogs J H ⟩
           → lookup A γ ≡ Checks.check top J → lookup D γ ≡ Checks.check top H
           → ⟨ CountableChainCondition ω B R z ⟩

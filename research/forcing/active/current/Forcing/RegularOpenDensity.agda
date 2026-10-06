@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenDensity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenDensity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -20,7 +20,7 @@ import Forcing.RegularOpenCompletion
 import Forcing.BooleanOrder
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

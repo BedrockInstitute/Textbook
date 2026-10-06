@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ExtensionCollection {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ExtensionCollection {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -23,7 +23,7 @@ import Forcing.CollectionSchema
 import FOL.Semantics
 import FOL.Manipulation.Renaming
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -94,7 +94,7 @@ module WithOperations
       (λ { (t , equal) → rec₁ squash₁ (assemble t equal) (lift-formula φ) }) (representative A)
       where
       assemble : (t : ValidName) → value t ≡ A
-        → Σ[ ψ ∈ Formula ValidName 2 ] mapFo value ψ ≡ φ
+        → Σ[ ψ ∶ Formula ValidName 2 ] mapFo value ψ ≡ φ
         → ⟨ ∃[ C ∶ Carrier ] LiteralCollection.Collects φ A C ⟩
       assemble t equal (ψ , same) = map₁
         (λ { (C , collected) → C , λ x hx → map₁

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "subject": "Trophy 3: an ordinary model of ZFC plus not CH, constructed from L",
+  "subject": "Trophies 3 and T1-T3 package: an ordinary model of ZFC plus not CH constructed from L, and semantic CH independence",
   "tree": "research/forcing/active/current",
   "roadmap": "research/forcing/notes/cohen-implementation-roadmap-2026-09.md",
   "final_instance": {
@@ -14,7 +14,8 @@
       "inhabited ordinary first-order structure",
       "all ordinary ZFC axioms and finite schemas",
       "native and original negative CH sentences"
-    ]
+    ],
+    "package": "K15.SemanticIndependence"
   },
   "milestones": {
     "K0": "accepted",
@@ -33,11 +34,11 @@
     "K12b": "accepted",
     "K13": "accepted",
     "K14": "accepted",
-    "K15": "open"
+    "K15": "accepted"
   },
   "milestone_notes": {
     "K0-K9": "Accepted through the requirement table below; their historical isolated gates remain in the archive.",
-    "K15": "Shared positive L and negative Cohen model package with one ZFC theory and one CH sentence."
+    "K15": "Shared positive L and negative Cohen model package with one ZFC theory and one CH sentence; also the omega instance of GCH."
   },
   "outside_scope": [
     "Production trilingual chapters, Origin re-export and publication",
@@ -484,12 +485,67 @@
         "models-historical-not-gch-omega"
       ],
       "scope": "The same final model satisfies the original ordinary-theory and negative CH/GCH-omega sentences."
+    },
+    {
+      "id": "l-vocabulary-comparisons",
+      "packages": [
+        "K15"
+      ],
+      "module": "K15.InjectionComparison",
+      "witnesses": [
+        "Compare"
+      ],
+      "scope": "Constructible injection, cardinal and successor-cardinal predicates agree with the historical internal vocabulary; with K15.PairComparison, K15.OrdinalComparison, K15.OmegaPowerComparison and K15.OmegaCardinal ported from the archived K1 proofs."
+    },
+    {
+      "id": "l-gch-omega",
+      "packages": [
+        "K1",
+        "K15"
+      ],
+      "module": "K15.LOmegaContinuum",
+      "witnesses": [
+        "L-gchω",
+        "L-GCHωsent"
+      ],
+      "scope": "The unchanged L⊨GCH yields the historical GCH-omega sentence at the constructible structure, with only LEM (ℓ-suc ℓ)."
+    },
+    {
+      "id": "l-continuum",
+      "packages": [
+        "K15"
+      ],
+      "module": "K15.LContinuum",
+      "witnesses": [
+        "ground",
+        "continuum",
+        "models-continuum",
+        "models-omega-continuum",
+        "models-historical-ch"
+      ],
+      "scope": "L as an ordinary ZFC model satisfies the native CH and GCH-omega sentences and the historical CH sentence."
+    },
+    {
+      "id": "semantic-independence",
+      "packages": [
+        "K15"
+      ],
+      "module": "K15.SemanticIndependence",
+      "witnesses": [
+        "CH",
+        "GCHω",
+        "OrdinaryModel",
+        "SemanticIndependence",
+        "ch-independence",
+        "gch-omega-independence"
+      ],
+      "scope": "Ordinary ZFC models of CH (L) and of not CH (the Cohen quotient), over the same ZFC sentences and the same CH sentence, and likewise for GCH-omega; only LEM (ℓ-suc ℓ)."
     }
   ],
   "gate": {
     "date": "2026-10-06",
-    "sources": 409,
-    "source_set_sha256": "5127af0d13debd54f3635b8053c931b618d4937856decc84781808c5f28e189e",
+    "sources": 417,
+    "source_set_sha256": "7c43c5090798b68082f563c55d55ea36628f9ebd40d9e7f38a4ada121a25a2de",
     "compiler": "Agda version 2.8.0-6b3b944-dirty",
     "libraries": {
       "cubical": "0.9"
@@ -497,7 +553,7 @@
     "flags": "--safe --cubical --guardedness --no-import-sorts",
     "ghcrts": "-A64m -I0 -M8g",
     "interfaces": "retained",
-    "elapsed_seconds": 1535.3,
+    "elapsed_seconds": 696.8,
     "exit_code": 0
   }
 }

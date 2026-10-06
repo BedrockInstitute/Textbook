@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanCheckNaturals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanCheckNaturals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
@@ -26,7 +25,7 @@ import Forcing.BooleanModelTransfer
 import Forcing.NaturalCriteria
 import Forcing.CheckFormulaLifting
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -48,7 +47,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Lifting = FormulaLift.AtOrder.WithConstants B R z Order.order b hb K (λ c → fst (ν c))
         private module Transfer = Models.WithConstants K ν
@@ -75,12 +74,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             Forcing.NaturalCriteria.FromZFC.natural-from-bounded 𝒯 target lem (lookup A η) bounded
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
-            → (γ : S ^ n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
+            → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
             → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
           consequence φ ψ law γ named p positive = Transfer.forcing-on-names φ ψ law γ named p positive
 
         abstract
-          check-bounded-natural : ∀ {n} (A : Fin n) (γ : S ^ n) (X p : S)
+          check-bounded-natural : ∀ {n} (A : Fin n) (γ : Vec S n) (X p : S)
             → ⟨ NaturalNumbers X ⟩ → lookup A γ ≡ Checks.check b X
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (boundedNaturalAt A) γ p ⟩
           check-bounded-natural A γ X p natural atA below =
@@ -88,7 +87,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (boundedNaturalAt A) (spelling A) γ (λ { zero → atA }) p below
               (GroundCriteria.natural-to-bounded X natural)
 
-          check-natural : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (X p : S)
+          check-natural : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (X p : S)
             → ⟨ NaturalNumbers X ⟩ → lookup A γ ≡ Checks.check b X
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (naturalAt A) γ p ⟩
           check-natural A γ named X p natural atA below =

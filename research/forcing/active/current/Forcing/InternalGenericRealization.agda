@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalGenericRealization {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalGenericRealization {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _⇒̇_; ∀̇_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Support )
@@ -27,7 +27,7 @@ import K11.SemanticTransport
 import Forcing.InternalNameValues
 import Forcing.NameValueGraphs
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -43,7 +43,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     private module Graphs = Sequences.AtGeneric B R z order U generic
     module Extension = Graphs.Extension
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Codes = Forcing.Coding Extension.structure
     private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id
 
@@ -184,13 +184,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (subst ⟨_⟩ (sym (Ground.membership-reading A (embed s))) ∣ s , hs , refl ∣₁)
               y (embed r) (value-entry s hs y valued) (Maps.image-entry s r F found)
 
-        onto : (y : Extension.Carrier) → ∥ Σ[ r ∈ S ] (embed r ≡ y) ∥₁
+        onto : (y : Extension.Carrier) → ∥ Σ[ r ∶ S ] (embed r ≡ y) ∥₁
         onto y = rec₁ squash₁ (λ { (t , same) → rec₁ squash₁
           (λ { (A , ht , supported) → with-support t same A ht supported }) (snd t) })
           (Extension.representative y)
           where
           with-support : (t : Extension.ValidName) → Extension.value t ≡ y
-            → (A : S) → ⟨ fst t ∈ˢ A ⟩ → ⟨ Support B A ⟩ → ∥ Σ[ r ∈ S ] (embed r ≡ y) ∥₁
+            → (A : S) → ⟨ fst t ∈ˢ A ⟩ → ⟨ Support B A ⟩ → ∥ Σ[ r ∶ S ] (embed r ≡ y) ∥₁
           with-support t same A ht supported = rec₁ squash₁
             (λ { (F , complete) → rec₁ squash₁
               (λ { (V , reading) → map₁ (λ { (r , found) → r , sym
@@ -199,11 +199,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (Graphs.AtBase.AtSupport.exists b hb A supported) }) (Values.AtSupport.exists B A C supported)
 
         private
-          fiber-prop : (y : Extension.Carrier) → isProp (Σ[ a ∈ S ] (embed a ≡ y))
+          fiber-prop : (y : Extension.Carrier) → isProp (Σ[ a ∶ S ] (embed a ≡ y))
           fiber-prop y (a , first) (c , second) = Σ≡Prop (λ x → Model.isSetS (embed x) y)
             (Ground.injective a c (first ∙ sym second))
 
-          fiber : (y : Extension.Carrier) → Σ[ a ∈ S ] (embed a ≡ y)
+          fiber : (y : Extension.Carrier) → Σ[ a ∶ S ] (embed a ≡ y)
           fiber y = rec₁ (fiber-prop y) id (onto y)
 
         inverse : Extension.Carrier → S

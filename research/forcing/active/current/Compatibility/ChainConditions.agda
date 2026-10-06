@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.ChainConditions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Compatibility.ChainConditions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁; injectable )
 open import Compatibility.CodedRelations 𝒮 using ( refinesΔ; orderAtˢ )
 open import Compatibility.FiniteSyntax 𝒮 using ( subsetΔ )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 compatAtˢ : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
@@ -27,7 +27,7 @@ compatibleΔ c o p q =
 Δ₀-compatAtˢ : ∀ {n} (c o p q : Fin n) → Δ₀ (compatAtˢ c o p q)
 Δ₀-compatAtˢ c o p q = checkΔ₀ (compatAtˢ c o p q) tt
 
-compatAtˢ-reading : ∀ {n} (c o p q : Fin n) (γ : S ^ n)
+compatAtˢ-reading : ∀ {n} (c o p q : Fin n) (γ : Vec S n)
                   → (γ ⊨ compatAtˢ c o p q)
                     ≡ compatibleΔ (lookup c γ) (lookup o γ)
                                   (lookup p γ) (lookup q γ)
@@ -46,7 +46,7 @@ predenseΔ c o d =
 Δ₀-predenseAtˢ : ∀ {n} (c o d : Fin n) → Δ₀ (predenseAtˢ c o d)
 Δ₀-predenseAtˢ c o d = checkΔ₀ (predenseAtˢ c o d) tt
 
-predenseAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : S ^ n)
+predenseAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : Vec S n)
                     → (γ ⊨ predenseAtˢ c o d)
                       ≡ predenseΔ (lookup c γ) (lookup o γ) (lookup d γ)
 predenseAtˢ-reading c o d γ = refl
@@ -70,7 +70,7 @@ antichainΔ c o d =
 Δ₀-antichainAtˢ : ∀ {n} (c o d : Fin n) → Δ₀ (antichainAtˢ c o d)
 Δ₀-antichainAtˢ c o d = checkΔ₀ (antichainAtˢ c o d) tt
 
-antichainAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : S ^ n)
+antichainAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : Vec S n)
                      → (γ ⊨ antichainAtˢ c o d)
                        ≡ antichainΔ (lookup c γ) (lookup o γ) (lookup d γ)
 antichainAtˢ-reading c o d γ = refl

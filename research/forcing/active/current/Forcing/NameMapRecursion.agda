@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameMapRecursion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameMapRecursion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf )
@@ -16,7 +16,7 @@ import Forcing.EntryInduction
 import Forcing.PairProperties
 import Forcing.GraphOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Unique : S → S → hProp ℓ

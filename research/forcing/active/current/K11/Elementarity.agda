@@ -2,9 +2,9 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; _↾_ )
 
-module K11.Elementarity {ℓ} (𝒮 : ZFStructure ℓ)
+module K11.Elementarity {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (P : ZFStructure.S 𝒮 → hProp ℓ) (lem : LEM ℓ) where
 
 open import FOL.Syntax
@@ -26,7 +26,7 @@ module At {ℓc} (K : Type ℓc) (ι : K → A) where
   Witness : Type (ℓ-max ℓc ℓ)
   Witness = ∀ {n} (φ : Formula K (suc n)) (γ : Vec A n)
     → ⟨ map fst γ ⊨ᴮ ∃̇ φ ⟩
-    → ∥ Σ[ x ∈ A ] ⟨ (fst x ∷ map fst γ) ⊨ᴮ φ ⟩ ∥₁
+    → ∥ Σ[ x ∶ A ] ⟨ (fst x ∷ map fst γ) ⊨ᴮ φ ⟩ ∥₁
 
   term : ∀ {n} (t : Term K n) (γ : Vec A n)
     → fst (⟦ t ⟧ᴬ γ) ≡ ⟦ t ⟧ᴮ (map fst γ)

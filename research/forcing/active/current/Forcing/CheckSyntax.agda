@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Weighted : S → S → S → S → hProp ℓ
@@ -34,7 +34,7 @@ weightedAt b F x p = ∃̇ ((var zero ∈̇ var (suc x)) ∧̇
   ∃̇ (entryAt (suc zero) zero (suc (suc F))
     ∧̇ kPairAt (suc (suc p)) zero (suc (suc b))))
 
-weighted-reading : ∀ {n} (b F x p : Fin n) (γ : S ^ n)
+weighted-reading : ∀ {n} (b F x p : Fin n) (γ : Vec S n)
   → (γ ⊨ weightedAt b F x p) ≡ Weighted (lookup b γ) (lookup F γ) (lookup x γ) (lookup p γ)
 weighted-reading b F x p γ = refl
 
@@ -43,7 +43,7 @@ stepAt b F x t = (∀̇∈ (var x) (∃̇ (entryAt (suc zero) zero (suc (suc F))
   ∧̇ (∀̇ (((var zero ∈̇ var (suc t)) ⇒̇ weightedAt (suc b) (suc F) (suc x) zero)
     ∧̇ (weightedAt (suc b) (suc F) (suc x) zero ⇒̇ (var zero ∈̇ var (suc t)))))
 
-step-reading : ∀ {n} (b F x t : Fin n) (γ : S ^ n)
+step-reading : ∀ {n} (b F x t : Fin n) (γ : Vec S n)
   → (γ ⊨ stepAt b F x t) ≡ Step (lookup b γ) (lookup F γ) (lookup x γ) (lookup t γ)
 step-reading b F x t γ = refl
 
@@ -52,14 +52,14 @@ graphAt b F = (∀̇∈ (var F) (∃̇ (∃̇ (kPairAt (suc (suc zero)) (suc zer
   ∧̇ (∀̇ (∀̇ (entryAt (suc zero) zero (suc (suc F))
     ⇒̇ stepAt (suc (suc b)) (suc (suc F)) (suc zero) zero)))
 
-graph-reading : ∀ {n} (b F : Fin n) (γ : S ^ n)
+graph-reading : ∀ {n} (b F : Fin n) (γ : Vec S n)
   → (γ ⊨ graphAt b F) ≡ Graph (lookup b γ) (lookup F γ)
 graph-reading b F γ = refl
 
 checkAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 checkAt b x t = ∃̇ (graphAt (suc b) zero ∧̇ entryAt (suc x) (suc t) zero)
 
-check-reading : ∀ {n} (b x t : Fin n) (γ : S ^ n)
+check-reading : ∀ {n} (b x t : Fin n) (γ : Vec S n)
   → (γ ⊨ checkAt b x t) ≡ Check (lookup b γ) (lookup x γ) (lookup t γ)
 check-reading b x t γ = refl
 

@@ -5,13 +5,13 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenCompletion {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 import K10.LOrdinaryZFC
 import Forcing.CohenCompletion
 import Forcing.CohenIndex
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 private module Theory = K10.LOrdinaryZFC {ℓ} lem
 private module Actual = Forcing.CohenCompletion.FromZFC 𝒮ʟ Theory.ordinaryZFC lem

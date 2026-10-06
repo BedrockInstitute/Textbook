@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryNaturals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryNaturals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _⇒̇_; _∧̇_; _∨̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Infinity 𝒮
   using ( Empty; Successor; Inductive; emptyAt; successorAt; inductiveAt )
@@ -19,7 +19,7 @@ import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.PairProperties
 
-open hPropStructure 𝒮
+open hPropView 𝒮 hiding ( Transitive )
 private module Literal = At S id
 
 NaturalNumbers : S → hProp ℓ
@@ -33,7 +33,7 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  natural-reading : ∀ {n} (ω : Fin n) (γ : S ^ n)
+  natural-reading : ∀ {n} (ω : Fin n) (γ : Vec S n)
     → (γ ⊨ naturalAt ω) ≡ NaturalNumbers (lookup ω γ)
   natural-reading ω γ = refl
 
@@ -117,7 +117,7 @@ module FromTheory
     universal-reading : (x : S) → Literal._⊨_ (x ∷ []) universal-formula ≡ universal x
     universal-reading x = refl
 
-    on-inductive : (I : S) → ⟨ Inductive I ⟩ → Σ[ A ∈ S ] ⟨ NaturalNumbers A ⟩
+    on-inductive : (I : S) → ⟨ Inductive I ⟩ → Σ[ A ∶ S ] ⟨ NaturalNumbers A ⟩
     on-inductive I hI = A , inductiveness , least
       where
       supplier = Sets.hasSeparation I universal-formula
@@ -143,12 +143,12 @@ module FromTheory
       least : (J : S) → ⟨ Inductive J ⟩ → ⟨ A ⊆ˢ J ⟩
       least J hJ x hx = snd (subst ⟨_⟩ (reading x) hx) J hJ
 
-    unique : isProp (Σ[ A ∈ S ] ⟨ NaturalNumbers A ⟩)
+    unique : isProp (Σ[ A ∶ S ] ⟨ NaturalNumbers A ⟩)
     unique (A , h) (B , k) = Σ≡Prop (λ _ → ⟨ NaturalNumbers _ ⟩isProp) (natural-unique A B h k)
 
   abstract
 
-    hasNaturals : isContr (Σ[ A ∈ S ] ⟨ NaturalNumbers A ⟩)
+    hasNaturals : isContr (Σ[ A ∶ S ] ⟨ NaturalNumbers A ⟩)
     hasNaturals = rec₁ isPropIsContr (λ h → h , unique h)
       (map₁ (λ { (I , hI) → on-inductive I hI }) Sets.hasInfinity)
 

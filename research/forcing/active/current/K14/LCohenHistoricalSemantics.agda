@@ -7,14 +7,14 @@ module K14.LCohenHistoricalSemantics {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) whe
 
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 open import L.Axioms.Basic {ℓ} using ( regularityL )
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt )
 import K14.LCohenGround
 import K14.LCohenHistoricalPresentation
 import Forcing.FormulaLawAlignment
 import Forcing.FormulaEvaluatorAlignment
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 private module Ground = K14.LCohenGround lem
 private module Names = K14.LCohenHistoricalPresentation lem
 private module Interpretation = Forcing.FormulaLawAlignment.FromZFC.AtAlgebra 𝒮ʟ Ground.ground lem Ground.B Ground.lattice Ground.complement Ground.complete Ground.R Ground.reading

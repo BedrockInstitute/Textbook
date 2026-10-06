@@ -31,7 +31,7 @@ Transitive 𝒮 M = ∀ {x y} → y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M
 _↾_ : ∀ {ℓ} (𝒮 : ZFStructure (hPropAlgebra ℓ))
     → (ZFStructure.S 𝒮 → hProp ℓ) → ZFStructure (hPropAlgebra ℓ)
 _↾_ {ℓ} 𝒮 M = record
-  { S      = Σ[ x ∈ S ] (x ∈ᶜ M)
+  { S      = Σ[ x ∶ S ] (x ∈ᶜ M)
   ; isSetS = isSetΣSndProp isSetS (λ x → (M x) .snd)
   ; _≈ˢ_   = λ a b → fst a ≈ˢ fst b
   ; _∈ˢ_   = λ a b → fst a ∈ˢ fst b }

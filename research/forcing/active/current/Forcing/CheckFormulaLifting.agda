@@ -2,14 +2,14 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckFormulaLifting {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckFormulaLifting {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.LevyHierarchy using ( Δ₀ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -21,7 +21,7 @@ import Forcing.CheckAbsoluteness
 import Forcing.FormulaRenaming
 import Forcing.FormulaConstantMapping
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 private
   empty-interpretation : ⊥₀ → S
@@ -55,7 +55,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       private
         abstract
-          checked-forcing : ∀ {n} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : S ^ n) (p : S)
+          checked-forcing : ∀ {n} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : Vec S n) (p : S)
             → ⟨ Below B R z p b ⟩ → ⟨ Ground._⊨_ η φ ⟩
             → ⟨ Delta.Compiled.Forces φ (Canonical.names η) p ⟩
           checked-forcing φ bounded η p below = subst
@@ -63,7 +63,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (sym (Delta.agreement lem φ bounded η p below))
 
           map-forcing : ∀ {n} (φ : Formula ⊥₀ n) (ψ : Formula K n)
-            → mapFo empty-map φ ≡ ψ → (γ : S ^ n) (p : S)
+            → mapFo empty-map φ ≡ ψ → (γ : Vec S n) (p : S)
             → ⟨ Delta.Compiled.Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
           map-forcing φ ψ same γ p = subst
             {x = Delta.Compiled.Forces φ γ p} {y = Forces ψ γ p} ⟨_⟩
@@ -74,16 +74,16 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               ∙ cong (λ χ → Forces χ γ p) same)
 
       abstract
-        lift-checks : ∀ {n} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : S ^ n)
+        lift-checks : ∀ {n} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : Vec S n)
           → (ψ : Formula K n) → mapFo empty-map φ ≡ ψ → (p : S)
           → ⟨ Below B R z p b ⟩ → ⟨ Ground._⊨_ η φ ⟩
           → ⟨ Forces ψ (Canonical.names η) p ⟩
         lift-checks φ bounded η ψ same p below ground =
           map-forcing φ ψ same (Canonical.names η) p (checked-forcing φ bounded η p below ground)
 
-        lift-renamed : ∀ {n m} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : S ^ n)
+        lift-renamed : ∀ {n m} (φ : Formula ⊥₀ n) → Δ₀ φ → (η : Vec S n)
           → (ρ : Fin n → Fin m) (ψ : Formula K m)
-          → renameFo ρ (mapFo empty-map φ) ≡ ψ → (γ : S ^ m)
+          → renameFo ρ (mapFo empty-map φ) ≡ ψ → (γ : Vec S m)
           → ((i : Fin n) → lookup (ρ i) γ ≡ Checks.check b (lookup i η)) → (p : S)
           → ⟨ Below B R z p b ⟩ → ⟨ Ground._⊨_ η φ ⟩ → ⟨ Forces ψ γ p ⟩
         lift-renamed φ bounded η ρ ψ same γ agree p below ground = subst

@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanCheckFunctions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanCheckFunctions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
@@ -27,7 +26,7 @@ import Forcing.BoundedFunctionSyntax
 import Forcing.BoundedConstantMapping
 import Forcing.CheckFormulaLifting
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -49,7 +48,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Lifting = FormulaLift.AtOrder.WithConstants B R z Order.order b hb K (λ c → fst (ν c))
         private module Transfer = Models.WithConstants K ν
@@ -80,12 +79,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (lookup A η) (lookup D η) (lookup F η) bounded
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
-            → (γ : S ^ n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
+            → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
             → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
           consequence φ ψ law γ named p positive = Transfer.forcing-on-names φ ψ law γ named p positive
 
         abstract
-          check-bounded-injection : ∀ {n} (A D F : Fin n) (γ : S ^ n) (X Y f p : S)
+          check-bounded-injection : ∀ {n} (A D F : Fin n) (γ : Vec S n) (X Y f p : S)
             → ⟨ Injection X Y f ⟩ → lookup A γ ≡ Checks.check b X
             → lookup D γ ≡ Checks.check b Y → lookup F γ ≡ Checks.check b f
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (boundedInjectionAt A D F) γ p ⟩
@@ -100,7 +99,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             agree (suc zero) = atD
             agree (suc (suc zero)) = atF
 
-          check-injection : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X Y f p : S)
+          check-injection : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X Y f p : S)
             → ⟨ Injection X Y f ⟩ → lookup A γ ≡ Checks.check b X
             → lookup D γ ≡ Checks.check b Y → lookup F γ ≡ Checks.check b f
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (injectionAt A D F) γ p ⟩

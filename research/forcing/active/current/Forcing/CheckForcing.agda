@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -26,7 +26,7 @@ import Forcing.CheckProperties
 import Forcing.AtomicEquivalence
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Reflection : S → S → S → S → S → hProp ℓ
@@ -75,10 +75,10 @@ module WithOperations
   private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
 
   opaque
-    checkWitness : (b x : S) → Σ[ t ∈ S ] ⟨ Check b x t ⟩
+    checkWitness : (b x : S) → Σ[ t ∶ S ] ⟨ Check b x t ⟩
     checkWitness b x = rec₁ unique (λ t → t) (Checks.exists b x)
       where
-      unique : isProp (Σ[ t ∈ S ] ⟨ Check b x t ⟩)
+      unique : isProp (Σ[ t ∶ S ] ⟨ Check b x t ⟩)
       unique (s , hs) (t , ht) = Σ≡Prop (λ a → ⟨ Check b x a ⟩isProp)
         (Recursion.unique b x s t hs ht)
 

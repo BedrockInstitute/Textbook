@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.WellOrderCollapse {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.WellOrderCollapse {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -27,7 +27,7 @@ import Forcing.OrderTypeSyntax
 import Forcing.WellOrderInduction
 import Forcing.WellOrderRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 private module Types = Forcing.OrderTypeSyntax 𝒮
 
@@ -174,8 +174,8 @@ module FromTheory
     hasOrderType : ⟨ ∃[ A ∶ S ] Types.OrderType D W A ⟩
     hasOrderType = map₁ build hasCollapse
       where
-      build : Σ[ F ∈ S ] ⟨ Syntax.Graph D Range.rangeStep F ⊓ (Coverage F D ⊓ Ordinal (range F)) ⟩
-        → Σ[ A ∈ S ] ⟨ Types.OrderType D W A ⟩
+      build : Σ[ F ∶ S ] ⟨ Syntax.Graph D Range.rangeStep F ⊓ (Coverage F D ⊓ Ordinal (range F)) ⟩
+        → Σ[ A ∶ S ] ⟨ Types.OrderType D W A ⟩
       build (F , good , coverage , ordinal) = range F , ordinal ,
         ∣ F , FromGraph.collapse F good coverage , actual-range ∣₁
         where

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameMapProperties {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameMapProperties {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( SetOf )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.EntryInduction 𝒮 using ( MembershipInduction )
@@ -18,7 +18,7 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.AxiomSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 MappedEntry : S → S → S → S → hProp ℓ
 MappedEntry K x s c = ∃[ a ∶ S ] ∃[ b ∶ S ] Entry a b x ⊓ (Mapped K a s ⊓ Entry b c K)

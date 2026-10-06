@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.UnionBounds {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.UnionBounds {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
@@ -22,7 +22,7 @@ import Forcing.Products
 import Forcing.PairProperties
 import Forcing.GraphOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Index : S → S → S → S → hProp ℓ
@@ -36,13 +36,13 @@ indexAt F G x q = ∃̇ (∃̇ (∃̇ (∃̇
       ∧̇ (entryAt (suc zero) zero (suc (suc (suc (suc G))))
         ∧̇ entryAt (suc (suc (suc (suc x)))) (suc (suc zero)) zero))))))
 
-index-at-reading : ∀ {n} (F G x q : Fin n) (γ : S ^ n)
+index-at-reading : ∀ {n} (F G x q : Fin n) (γ : Vec S n)
   → (γ ⊨ indexAt F G x q) ≡ Index (lookup F γ) (lookup G γ) (lookup x γ) (lookup q γ)
 index-at-reading F G x q γ = refl
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-  index-constant-reading : ∀ {n} (F G x q : Fin n) (γ : S ^ n)
+  index-constant-reading : ∀ {n} (F G x q : Fin n) (γ : Vec S n)
     → At._⊨_ K ι γ (indexAt F G x q)
       ≡ Index (lookup F γ) (lookup G γ) (lookup x γ) (lookup q γ)
   index-constant-reading F G x q γ = refl

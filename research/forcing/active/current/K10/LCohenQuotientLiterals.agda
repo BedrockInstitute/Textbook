@@ -5,11 +5,10 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenQuotientLiterals {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.Semantics 𝒮ʟ using ( _^_ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt; CodedComplete; Lattice )
 open import Forcing.Names 𝒮ʟ using ( Name )
@@ -22,7 +21,7 @@ import Forcing.OrdinaryQuotient
 import Forcing.Foundation
 import FOL.Semantics
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 private
   model : OrdinaryZFC
@@ -41,7 +40,7 @@ private module Literals = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilt
 
 abstract
   literal-truth : ∀ {n} (φ : Formula Carrier n) (η : Vec Carrier n)
-    → ∥ Σ[ ψ ∈ Formula ValidName n ] Σ[ γ ∈ Vec ValidName n ]
+    → ∥ Σ[ ψ ∶ Formula ValidName n ] Σ[ γ ∶ Vec ValidName n ]
       (mapFo value ψ ≡ φ) × EnvVal γ η
       × (predicate (fst (Named.boolean-value ψ (names γ))) ≡ Literals._⊨_ η φ) ∥₁
   literal-truth = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.literal-truth

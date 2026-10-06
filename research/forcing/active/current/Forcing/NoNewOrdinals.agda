@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NoNewOrdinals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NoNewOrdinals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -33,7 +33,7 @@ import Forcing.OrdinalSubsetCases
 import Forcing.OrdinalRanks
 import Forcing.NameValueGraphs
 
-open hPropStructure 𝒮
+open hPropView 𝒮 hiding ( Transitive )
 private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
@@ -52,7 +52,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     private module Sequences = Values.AtGeneric B R z order U generic
     module Extension = Sequences.Extension
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Codes = Forcing.Coding Extension.structure
     private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
     abstract
@@ -161,7 +161,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                   child = fst (Names.support-entry B A s (fst v) c supported hs edge)
                   ordinalγ = Images.image-ordinal γ (Rank.ordinal-output F complete s γ rankS)
 
-                  from-rank : Σ[ ε ∈ S ] ⟨ Entry (fst v) ε F ⟩ → ⟨ Model._∈ˢ_ δ (embed γ) ⟩
+                  from-rank : Σ[ ε ∶ S ] ⟨ Entry (fst v) ε F ⟩ → ⟨ Model._∈ˢ_ δ (embed γ) ⟩
                   from-rank (ε , rankV) = rec₁ ⟨ Model._∈ˢ_ δ (embed γ) ⟩isProp
                     (λ { (inl same) → subst (λ x → ⟨ Model._∈ˢ_ x (embed γ) ⟩) (sym same) rankBelow
                        ; (inr smaller) → TargetOrdinals.ordinal-transitive (embed γ) ordinalγ
@@ -219,7 +219,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           finish F complete V reading = rec₁ ⟨ Result ⟩isProp with-rank
             (snd complete (fst t) (includes (fst t) ht))
             where
-            with-rank : Σ[ γ ∈ S ] ⟨ Entry (fst t) γ F ⟩ → ⟨ Result ⟩
+            with-rank : Σ[ γ ∶ S ] ⟨ Entry (fst t) γ F ⟩ → ⟨ Result ⟩
             with-rank (γ , rankT) = rec₁ ⟨ Result ⟩isProp
               (λ { (inl equal) → ∣ γ , groundOrdinal , sym equal ∣₁
                  ; (inr member) → map₁ (λ { (α , hα , same) → α ,

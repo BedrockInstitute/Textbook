@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CountableInsert {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CountableInsert {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
@@ -17,7 +17,7 @@ import Forcing.OrdinaryFinite
 import Forcing.CountableBounds
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

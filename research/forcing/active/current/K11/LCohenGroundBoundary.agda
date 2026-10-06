@@ -5,17 +5,17 @@ open import Base.Classical using ( LEM )
 
 module K11.LCohenGroundBoundary {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 import Forcing.OrdinalSyntax
 import K11.LCohen
 import Forcing.CohenGroundBoundary
 
 private module Original = K11.LCohen {ℓ} lem
-open hPropStructure Original.Ground.structure
+open hPropView Original.Ground.structure
 private module Supplier = Forcing.CohenGroundBoundary.FromZFC.OnCardinal.AtGeneric Original.Ground.structure Original.Theory.ordinaryZFC lem Original.second-hartogs Original.Generic.filter Original.Generic.generic
 module Extension = Original.Family.Extension
 module Ground = Original.Family.Ground
-private module Model = hPropStructure Extension.structure
+private module Model = hPropView Extension.structure
 private module SourceOrdinals = Forcing.OrdinalSyntax Original.Ground.structure
 private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
 

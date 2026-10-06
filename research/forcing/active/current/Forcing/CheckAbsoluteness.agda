@@ -2,14 +2,14 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckAbsoluteness {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckAbsoluteness {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name )
@@ -22,7 +22,7 @@ import Forcing.FormulaRegularity
 import Forcing.ConditionOrder
 import Forcing.CheckBounded
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -49,20 +49,20 @@ module WithOperations
     private module Regularity = Regularities.AtOrder B R z order
 
     private
-      map-lookup : ∀ {n} (f : S → S) (γ : S ^ n) (i : Fin n)
+      map-lookup : ∀ {n} (f : S → S) (γ : Vec S n) (i : Fin n)
         → lookup i (map f γ) ≡ f (lookup i γ)
       map-lookup f [] ()
       map-lookup f (x ∷ γ) zero = refl
       map-lookup f (x ∷ γ) (suc i) = map-lookup f γ i
 
-    names : ∀ {n} → S ^ n → S ^ n
+    names : ∀ {n} → Vec S n → Vec S n
     names = map (Checks.check b)
 
-    names-lookup : ∀ {n} (γ : S ^ n) (i : Fin n)
+    names-lookup : ∀ {n} (γ : Vec S n) (i : Fin n)
       → lookup i (names γ) ≡ Checks.check b (lookup i γ)
     names-lookup = map-lookup (Checks.check b)
 
-    named : ∀ {n} (γ : S ^ n) (i : Fin n) → ⟨ Name B (lookup i (names γ)) ⟩
+    named : ∀ {n} (γ : Vec S n) (i : Fin n) → ⟨ Name B (lookup i (names γ)) ⟩
     named γ i = subst (λ t → ⟨ Name B t ⟩) (sym (names-lookup γ i))
       (Checks.check-name B b (lookup i γ) hb)
 
@@ -77,17 +77,17 @@ module WithOperations
       open Compiled using ( Forces )
 
       private
-        map-term : (f : S → S) → ∀ {n} (t : Term K n) (γ : S ^ n)
+        map-term : (f : S → S) → ∀ {n} (t : Term K n) (γ : Vec S n)
           → At.⟦_⟧ K (λ c → f (ι c)) t (map f γ) ≡ f (Ground.⟦ t ⟧ γ)
         map-term f (con c) γ = refl
         map-term f (var i) γ = map-lookup f γ i
 
-      term-reading : ∀ {n} (t : Term K n) (γ : S ^ n)
+      term-reading : ∀ {n} (t : Term K n) (γ : Vec S n)
         → Target.⟦ t ⟧ (names γ) ≡ Checks.check b (Ground.⟦ t ⟧ γ)
       term-reading = map-term (Checks.check b)
 
       private
-        membership-reading : ∀ {n} (t u : Term K n) (γ : S ^ n) (p : S)
+        membership-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
           → ⟨ Below B R z p b ⟩ → Forces (t ∈̇ u) (names γ) p ≡ Ground._⊨_ γ (t ∈̇ u)
         membership-reading t u γ p hp = Compiled.mem-reading t u (names γ) p
           ∙ cong₂ (MemForce B R z p) (term-reading t γ) (term-reading u γ)
@@ -99,7 +99,7 @@ module WithOperations
               (Checks.check b (Ground.⟦ t ⟧ γ)) (Checks.check b (Ground.⟦ u ⟧ γ)) p
               (Checks.checked b (Ground.⟦ t ⟧ γ)) (Checks.checked b (Ground.⟦ u ⟧ γ)) (fst hp) (snd (snd hp)))
 
-        equality-reading : ∀ {n} (t u : Term K n) (γ : S ^ n) (p : S)
+        equality-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
           → ⟨ Below B R z p b ⟩ → Forces (t ≐ u) (names γ) p ≡ Ground._⊨_ γ (t ≐ u)
         equality-reading t u γ p hp = Compiled.eq-reading t u (names γ) p
           ∙ cong₂ (EqForce B R z p) (term-reading t γ) (term-reading u γ)
@@ -113,7 +113,7 @@ module WithOperations
               (Atomic.reflexive p (Checks.check b (Ground.⟦ t ⟧ γ)) (fst hp)
                 (Checks.check-name B b (Ground.⟦ t ⟧ γ) hb)))
 
-      agreement : (lem : LEM ℓ) → ∀ {n} (φ : Formula K n) → Δ₀ φ → (γ : S ^ n) (p : S)
+      agreement : (lem : LEM ℓ) → ∀ {n} (φ : Formula K n) → Δ₀ φ → (γ : Vec S n) (p : S)
         → ⟨ Below B R z p b ⟩ → Forces φ (names γ) p ≡ Ground._⊨_ γ φ
       agreement lem (t ∈̇ u) δ-∈ γ p hp = membership-reading t u γ p hp
       agreement lem (t ≐ u) δ-≐ γ p hp = equality-reading t u γ p hp

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenQuotient {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenQuotient {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import FOL.Semantics
@@ -17,7 +17,7 @@ import Forcing.Continuum
 import Forcing.RegularOpenQuotient
 import Forcing.OrdinaryModelTransport
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

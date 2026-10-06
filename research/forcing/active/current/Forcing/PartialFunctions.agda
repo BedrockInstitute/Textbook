@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PartialFunctions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PartialFunctions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_; ℩; ℩-spec )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; unary; unary-reading )
@@ -25,7 +25,7 @@ import Forcing.Products
 import Forcing.PairProperties
 import Forcing.FiniteUnions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 PartialFunction : S → S → S → hProp ℓ
@@ -42,7 +42,7 @@ agreeAt F G = ∀̇ (∀̇ (∀̇
   (entryAt (suc (suc zero)) (suc zero) (suc (suc (suc F))) ⇒̇
     (entryAt (suc (suc zero)) zero (suc (suc (suc G))) ⇒̇ (var (suc zero) ≐ var zero)))))
 
-agree-reading : ∀ {n} (F G : Fin n) (γ : S ^ n)
+agree-reading : ∀ {n} (F G : Fin n) (γ : Vec S n)
   → (γ ⊨ agreeAt F G) ≡ Agree (lookup F γ) (lookup G γ)
 agree-reading F G γ = refl
 
@@ -52,7 +52,7 @@ partialFunctionAt X Y F = relationAt X Y F ∧̇ functionalAt F
 finiteFunctionAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Fin n → Formula K n
 finiteFunctionAt ω X Y F = partialFunctionAt X Y F ∧̇ finiteAt ω F
 
-finiteFunction-reading : ∀ {n} (ω X Y F : Fin n) (γ : S ^ n)
+finiteFunction-reading : ∀ {n} (ω X Y F : Fin n) (γ : Vec S n)
   → (γ ⊨ finiteFunctionAt ω X Y F) ≡ FiniteFunction (lookup ω γ) (lookup X γ) (lookup Y γ) (lookup F γ)
 finiteFunction-reading ω X Y F γ = refl
 
@@ -60,11 +60,11 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using () renaming ( _⊨_ to _⊨ᵏ_ )
 
-  finiteFunction-constant-reading : ∀ {n} (ω X Y F : Fin n) (γ : S ^ n)
+  finiteFunction-constant-reading : ∀ {n} (ω X Y F : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ finiteFunctionAt ω X Y F) ≡ FiniteFunction (lookup ω γ) (lookup X γ) (lookup Y γ) (lookup F γ)
   finiteFunction-constant-reading ω X Y F γ = refl
 
-  agree-constant-reading : ∀ {n} (F G : Fin n) (γ : S ^ n)
+  agree-constant-reading : ∀ {n} (F G : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ agreeAt F G) ≡ Agree (lookup F γ) (lookup G γ)
   agree-constant-reading F G γ = refl
 

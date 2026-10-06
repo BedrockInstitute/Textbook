@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanAlgebra {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanAlgebra {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Pt : S → Type ℓ
-Pt a = Σ[ x ∈ S ] ⟨ x ∈ˢ a ⟩
+Pt a = Σ[ x ∶ S ] ⟨ x ∈ˢ a ⟩
 
 isSetPt : (a : S) → isSet (Pt a)
 isSetPt a = isSetΣSndProp isSetS (λ x → snd (x ∈ˢ a))

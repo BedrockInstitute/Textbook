@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 import Forcing.BooleanAlgebra
 
 module Forcing.BooleanImplication
-  {ℓ} (𝒮 : ZFStructure ℓ)
+  {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b)
     → a ≡ b)
@@ -14,10 +14,10 @@ module Forcing.BooleanImplication
   (Cm : Forcing.BooleanAlgebra.Complement 𝒮 B L)
   where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 open Forcing.BooleanAlgebra 𝒮
   using ( Pt; isSetPt; Pt≡; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans

@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanOrder {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanOrder {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; Entry; kPairAt; unary; unary-reading )
 open import Forcing.Products 𝒮 using ( Product )
@@ -17,13 +17,13 @@ import Forcing.Products
 import Forcing.PairProperties
 import Forcing.BinaryRelations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 subsetAt : ∀ {n} → Fin n → Fin n → Formula S n
 subsetAt p q = ∀̇∈ (var p) (var zero ∈̇ var (suc q))
 
-subset-reading : ∀ {n} (p q : Fin n) (γ : S ^ n)
+subset-reading : ∀ {n} (p q : Fin n) (γ : Vec S n)
   → (γ ⊨ subsetAt p q) ≡ (lookup p γ ⊆ˢ lookup q γ)
 subset-reading p q γ = refl
 
@@ -36,7 +36,7 @@ subsetPairAt B q = ∃̇ (∃̇ ((var (suc zero) ∈̇ var (suc (suc B)))
   ∧̇ ((var zero ∈̇ var (suc (suc B)))
   ∧̇ (kPairAt (suc (suc q)) (suc zero) zero ∧̇ subsetAt (suc zero) zero))))
 
-subsetPair-reading : ∀ {n} (B q : Fin n) (γ : S ^ n)
+subsetPair-reading : ∀ {n} (B q : Fin n) (γ : Vec S n)
   → (γ ⊨ subsetPairAt B q) ≡ SubsetPair (lookup B γ) (lookup q γ)
 subsetPair-reading B q γ = refl
 

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenCompatibility {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenCompatibility {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( ¬̇_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
@@ -18,7 +18,7 @@ import Compatibility.ContinuumSyntax
 import Forcing.OrdinaryProfileAlignment
 import Forcing.ContinuumPredicateAlignment
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

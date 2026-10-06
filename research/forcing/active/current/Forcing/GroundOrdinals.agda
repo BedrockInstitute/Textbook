@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GroundOrdinals {ℓ} (𝒮 𝒩 : ZFStructure ℓ) where
+module Forcing.GroundOrdinals {ℓ} (𝒮 𝒩 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinalSyntax 𝒮
   using ( Ordinal; ordinal-transitive; ordinal-irreflexive; ordinal-relation-transitive; ordinal-comparable )
 import Forcing.OrdinalSyntax
@@ -14,8 +14,8 @@ import Forcing.OrdinaryOperations
 import Forcing.Transitivity
 open import Forcing.Foundation 𝒩 using ( HasFoundation )
 
-open hPropStructure 𝒮
-private module Model = hPropStructure 𝒩
+open hPropView 𝒮
+private module Model = hPropView 𝒩
 private module Target = Forcing.OrdinalSyntax 𝒩
 
 module WithFoundation

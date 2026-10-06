@@ -1,9 +1,9 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FunctionRenaming {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FunctionRenaming {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.Renaming using ( renameFo )

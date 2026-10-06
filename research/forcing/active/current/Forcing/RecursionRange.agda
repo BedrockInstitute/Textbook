@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RecursionRange {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RecursionRange {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
@@ -15,7 +15,7 @@ open import Forcing.RecursionSyntax 𝒮 using ( Result; module WithRelation )
 import Forcing.OrdinaryOperations
 import Forcing.GraphOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithPredecessors (ρ : Formula S 2) where
@@ -28,7 +28,7 @@ module WithPredecessors (ρ : Formula S 2) where
   bodyAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
   bodyAt F x z = ∃̇ (beforeAt zero (suc x) ∧̇ entryAt zero (suc z) (suc F))
 
-  body-reading : ∀ {n} (F x z : Fin n) (γ : S ^ n)
+  body-reading : ∀ {n} (F x z : Fin n) (γ : Vec S n)
     → (γ ⊨ bodyAt F x z) ≡ Body (lookup F γ) (lookup x γ) (lookup z γ)
   body-reading F x z γ = cong (λ P → ∃[ y ∶ S ] P y)
     (funExt (λ y → cong (_⊓ Entry y (lookup z γ) (lookup F γ))

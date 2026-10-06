@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.SeparationSchema {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.SeparationSchema {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( iff; unaryUnderTwo; separationCore; close )
@@ -20,7 +20,7 @@ import Forcing.FormulaInference
 import Forcing.SeparationForcing
 import Forcing.FormulaRenaming
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -61,10 +61,10 @@ module WithOperations
       core φ = ∀̇ (∃̇ allBody φ)
 
       private
-        environment : ∀ {n} → (A t : S) → Formula K (suc n) → S ^ n → S → S ^ (3 + n)
+        environment : ∀ {n} → (A t : S) → Formula K (suc n) → Vec S n → S → Vec S (3 + n)
         environment A t φ γ x = x ∷ separationRoot A t φ γ ∷ t ∷ γ
 
-        right-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) (x p : S)
+        right-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) (x p : S)
           → Forces (rightBody φ) (environment A t φ γ x) p
             ≡ (Forcing.AtomicSyntax.MemForce 𝒮 B R z p x t ⊓ Forces φ (x ∷ γ) p)
         right-reading {n} A t φ γ x p = cong₂ _⊓_
@@ -75,7 +75,7 @@ module WithOperations
           fit zero = refl
           fit (suc i) = refl
 
-        body-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        body-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩ → (x p : S)
           → ⟨ Name B x ⟩ → ⟨ Name B t ⟩ → ⟨ Positive B z p ⟩
           → Forces memberBody (environment A t φ γ x) p ≡ Forces (rightBody φ) (environment A t φ γ x) p
@@ -84,7 +84,7 @@ module WithOperations
           ∙ Members.separation-member A t φ γ named supported htA p x positive hx ht
           ∙ sym (right-reading A t φ γ x p)
 
-        all-forcing : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        all-forcing : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩ → ⟨ Name B t ⟩ → (p : S)
           → ⟨ Forces (allBody φ) (separationRoot A t φ γ ∷ t ∷ γ) p ⟩
         all-forcing A t φ γ named supported htA ht p = subst ⟨_⟩
@@ -97,7 +97,7 @@ module WithOperations
               (λ q hq → subst ⟨_⟩ (sym (body-reading A t φ γ named supported htA x q hx ht (fst hq , fst (snd hq))))))
 
       abstract
-        separation-forcing : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        separation-forcing : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Forces (core φ) γ p ⟩
         separation-forcing φ γ named p = subst ⟨_⟩
           (sym (Inference.Clauses.universal-reading (∃̇ allBody φ) γ p))
@@ -111,16 +111,16 @@ module WithOperations
 
       private module General = WithConstants ⊥₀ (λ ()) (λ ())
       open General.Inference.Compiled using ( Forces )
-      Named : ∀ {n} → S ^ n → Type ℓ
+      Named : ∀ {n} → Vec S n → Type ℓ
       Named γ = ∀ i → ⟨ Name B (lookup i γ) ⟩
 
       private
-        named∷ : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        named∷ : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         named∷ γ named x hx zero = hx
         named∷ γ named x hx (suc i) = named i
 
         close-forcing : ∀ {n} (φ : Formula ⊥₀ n) (p : S)
-          → ((γ : S ^ n) → Named γ → ⟨ Forces φ γ p ⟩)
+          → ((γ : Vec S n) → Named γ → ⟨ Forces φ γ p ⟩)
           → ⟨ Forces (close φ) [] p ⟩
         close-forcing {zero} φ p every = every [] (λ ())
         close-forcing {suc n} φ p every = close-forcing {n} (∀̇ φ) p

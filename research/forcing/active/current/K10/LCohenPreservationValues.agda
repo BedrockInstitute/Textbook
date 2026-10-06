@@ -5,9 +5,8 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenPreservationValues {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.Semantics 𝒮ʟ using ( _^_ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Lattice; CodedComplete )
 open import Forcing.Names 𝒮ʟ using ( Name )
@@ -25,7 +24,7 @@ import Forcing.OrdinaryHartogs
 import Forcing.CheckForcing
 import Forcing.PurePreservationValues
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 private
   model : OrdinaryZFC
@@ -46,7 +45,7 @@ H = HartogsNumbers.hartogs ω
 check : S → S
 check = Forcing.CheckForcing.FromZFC.check 𝒮ʟ model lem (fst (Lattice.⊤ᴮ lattice))
 
-Named : ∀ {n} → S ^ n → Type (ℓ-suc ℓ)
+Named : ∀ {n} → Vec S n → Type (ℓ-suc ℓ)
 Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
 
 abstract
@@ -66,19 +65,19 @@ abstract
   countable-chain-condition : ⟨ CountableChainCondition ω B R (fst (Lattice.⊥ᴮ lattice)) ⟩
   countable-chain-condition = K10.LCohenCompletionCCC.countable-chain-condition lem
 
-  natural-top : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → lookup A γ ≡ check ω
+  natural-top : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → lookup A γ ≡ check ω
     → boolean-value (naturalAt A) γ ≡ Lattice.⊤ᴮ lattice
   natural-top A γ named atW = Forcing.PurePreservationValues.FromZFC.AtAlgebra.natural-top
     𝒮ʟ model lem B lattice complement complete R order-reading A γ named ω omega-natural atW
 
-  first-hartogs-top : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ
+  first-hartogs-top : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ
     → lookup A γ ≡ check H → lookup D γ ≡ check ω
     → boolean-value (hartogsAt A D) γ ≡ Lattice.⊤ᴮ lattice
   first-hartogs-top A D γ named atH atW = Forcing.PurePreservationValues.FromZFC.AtAlgebra.first-hartogs-top
     𝒮ʟ model lem B lattice complement complete R order-reading A D γ named ω H
     omega-natural first-hartogs atH atW countable-chain-condition
 
-  second-hartogs-top : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ
+  second-hartogs-top : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ
     → lookup A γ ≡ check κ → lookup D γ ≡ check H
     → boolean-value (hartogsAt A D) γ ≡ Lattice.⊤ᴮ lattice
   second-hartogs-top A D γ named atJ atH = Forcing.PurePreservationValues.FromZFC.AtAlgebra.second-hartogs-top

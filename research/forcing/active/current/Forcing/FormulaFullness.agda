@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaFullness {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaFullness {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -16,7 +16,7 @@ import Forcing.FormulaFullnessConstruction
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryWellOrder
 
-open hPropStructure 𝒮 using ( S; _∈ˢ_ )
+open hPropView 𝒮 using ( S; _∈ˢ_ )
 
 module WithOperations = Forcing.FormulaFullnessConstruction.WithOperations 𝒮
 

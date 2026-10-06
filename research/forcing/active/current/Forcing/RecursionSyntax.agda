@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RecursionSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RecursionSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt; instantiate; instantiate-reading )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Result : Formula S 3 → S → S → S → hProp ℓ
@@ -35,7 +35,7 @@ module WithRelation (ρ : Formula S 2) where
   beforeAt : ∀ {n} → Fin n → Fin n → Formula S n
   beforeAt y x = instantiate (coordinates y x) ρ
 
-  before-reading : ∀ {n} (y x : Fin n) (γ : S ^ n)
+  before-reading : ∀ {n} (y x : Fin n) (γ : Vec S n)
     → (γ ⊨ beforeAt y x) ≡ Before (lookup y γ) (lookup x γ)
   before-reading y x γ = instantiate-reading (coordinates y x) ρ γ
     (lookup y γ ∷ lookup x γ ∷ [])
@@ -70,7 +70,7 @@ module WithRelation (ρ : Formula S 2) where
   domainAt : ∀ {n} → Fin n → Fin n → Formula S n
   domainAt F x = ∀̇ (beforeAt zero (suc x) ⇒̇ (∃̇ (entryAt (suc zero) zero (suc (suc F)))))
 
-  domain-reading : ∀ {n} (F x : Fin n) (γ : S ^ n)
+  domain-reading : ∀ {n} (F x : Fin n) (γ : Vec S n)
     → (γ ⊨ domainAt F x) ≡ Domain (lookup F γ) (lookup x γ)
   domain-reading F x γ = cong (λ P → ∀[ y ∶ S ] P y)
     (funExt (λ y → cong (_⇒ (∃[ s ∶ S ] Entry y s (lookup F γ)))
@@ -85,7 +85,7 @@ module WithRelation (ρ : Formula S 2) where
   resultAt : ∀ {n} → Formula S 3 → Fin n → Fin n → Fin n → Formula S n
   resultAt φ F x t = instantiate (positions F x t) φ
 
-  result-reading : ∀ {n} (φ : Formula S 3) (F x t : Fin n) (γ : S ^ n)
+  result-reading : ∀ {n} (φ : Formula S 3) (F x t : Fin n) (γ : Vec S n)
     → (γ ⊨ resultAt φ F x t) ≡ Result φ (lookup F γ) (lookup x γ) (lookup t γ)
   result-reading φ F x t γ = instantiate-reading (positions F x t) φ γ
     (lookup t γ ∷ lookup x γ ∷ lookup F γ ∷ [])
@@ -94,7 +94,7 @@ module WithRelation (ρ : Formula S 2) where
   stepAt : ∀ {n} → Formula S 3 → Fin n → Fin n → Fin n → Formula S n
   stepAt φ F x t = domainAt F x ∧̇ resultAt φ F x t
 
-  step-reading : ∀ {n} (φ : Formula S 3) (F x t : Fin n) (γ : S ^ n)
+  step-reading : ∀ {n} (φ : Formula S 3) (F x t : Fin n) (γ : Vec S n)
     → (γ ⊨ stepAt φ F x t) ≡ Step φ (lookup F γ) (lookup x γ) (lookup t γ)
   step-reading φ F x t γ = cong₂ _⊓_ (domain-reading F x γ) (result-reading φ F x t γ)
 
@@ -104,7 +104,7 @@ module WithRelation (ρ : Formula S 2) where
     ∧̇ (∀̇ (∀̇ (entryAt (suc zero) zero (suc (suc F))
       ⇒̇ stepAt φ (suc (suc F)) (suc zero) zero)))
 
-  graph-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (F : Fin n) (γ : S ^ n)
+  graph-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (F : Fin n) (γ : Vec S n)
     → (γ ⊨ graphAt D φ F) ≡ Graph (lookup D γ) φ (lookup F γ)
   graph-reading D φ F γ = cong ((∀[ p ∶ S ] (p ∈ˢ lookup F γ) ⇒
     (∃[ x ∶ S ] ∃[ t ∶ S ] (x ∈ˢ lookup D γ) ⊓ KPair p x t)) ⊓_)
@@ -115,7 +115,7 @@ module WithRelation (ρ : Formula S 2) where
   checkAt : ∀ {n} → Fin n → Formula S 3 → Fin n → Fin n → Formula S n
   checkAt D φ x t = ∃̇ (graphAt (suc D) φ zero ∧̇ entryAt (suc x) (suc t) zero)
 
-  check-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x t : Fin n) (γ : S ^ n)
+  check-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x t : Fin n) (γ : Vec S n)
     → (γ ⊨ checkAt D φ x t) ≡ Check (lookup D γ) φ (lookup x γ) (lookup t γ)
   check-reading D φ x t γ = cong (λ P → ∃[ F ∶ S ] P F)
     (funExt (λ F → cong (_⊓ Entry (lookup x γ) (lookup t γ) F)
@@ -129,7 +129,7 @@ module WithRelation (ρ : Formula S 2) where
     ((checkAt (suc (suc D)) φ (suc (suc x)) (suc zero)
       ∧̇ checkAt (suc (suc D)) φ (suc (suc x)) zero) ⇒̇ (var (suc zero) ≐ var zero)))
 
-  unique-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x : Fin n) (γ : S ^ n)
+  unique-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x : Fin n) (γ : Vec S n)
     → (γ ⊨ uniqueAt D φ x) ≡ Unique (lookup D γ) φ (lookup x γ)
   unique-reading D φ x γ = cong (λ P → ∀[ s ∶ S ] ∀[ t ∶ S ] P s t)
     (funExt (λ s → funExt (λ t → cong (_⇒ (s ≈ˢ t))
@@ -139,7 +139,7 @@ module WithRelation (ρ : Formula S 2) where
   existsAt : ∀ {n} → Fin n → Formula S 3 → Fin n → Formula S n
   existsAt D φ x = ∃̇ (checkAt (suc D) φ (suc x) zero)
 
-  exists-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x : Fin n) (γ : S ^ n)
+  exists-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x : Fin n) (γ : Vec S n)
     → (γ ⊨ existsAt D φ x) ≡ (∃[ t ∶ S ] Check (lookup D γ) φ (lookup x γ) t)
   exists-reading D φ x γ = cong (λ P → ∃[ t ∶ S ] P t)
     (funExt (λ t → check-reading (suc D) φ (suc x) zero (t ∷ γ)))

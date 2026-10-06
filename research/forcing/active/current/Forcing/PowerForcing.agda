@@ -1,14 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PowerForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PowerForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Base.Classical using ( LEM )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -27,7 +27,7 @@ import Forcing.NameConstruction
 import Forcing.PowerNormalization
 import Forcing.NamePowers
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -111,7 +111,7 @@ module WithOperations
           (subst ⟨_⟩ (subset-reading s P t p) subset a ha)
           (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) γ p)) member))
         where
-        γ : S ^ 4
+        γ : Vec S 4
         γ = a ∷ s ∷ P ∷ t ∷ []
         named : Rules.Named γ
         named = named-four a s P t ha hs hP ht

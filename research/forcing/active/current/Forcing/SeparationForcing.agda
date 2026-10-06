@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.SeparationForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.SeparationForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -24,7 +24,7 @@ import Forcing.FormulaRegularity
 import Forcing.FormulaCongruence
 import Forcing.Logic
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -68,11 +68,11 @@ module WithOperations
       open Separation using ( separationRoot )
 
       private
-        push-named : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        push-named : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         push-named γ named x hx zero = hx
         push-named γ named x hx (suc i) = named i
 
-        body-congr : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        body-congr : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → (p x a : S) → ⟨ Positive B z p ⟩ → ⟨ Name B x ⟩ → ⟨ Name B a ⟩
           → ⟨ EqForce B R z p x a ⟩ → Forces φ (x ∷ γ) p ≡ Forces φ (a ∷ γ) p
         body-congr φ γ named p x a positive hx ha equal =
@@ -84,7 +84,7 @@ module WithOperations
           same zero = equal
           same (suc i) = Atomic.reflexive p (lookup i γ) (fst positive) (named i)
 
-        member-density : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        member-density : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → (p x : S) → ⟨ Name B x ⟩ → ⟨ Name B t ⟩
           → ⟨ MemForce B R z p x (separationRoot A t φ γ) ⟩
           → ⟨ Conditions.Dense (λ r → MemForce B R z r x t ⊓ Forces φ (x ∷ γ) r) p ⟩
@@ -114,7 +114,7 @@ module WithOperations
             forced = Logic.Regular.lower (Formulas.regular φ (a ∷ γ) (push-named γ named a ha))
               b r (fst (snd reading)) (fst hr , fst (snd hr) , hrb) (snd (snd (snd reading)))
 
-        member-intro : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        member-intro : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩ → (p x : S)
           → ⟨ Name B x ⟩ → ⟨ Name B t ⟩
           → ⟨ MemForce B R z p x t ⟩ → ⟨ Forces φ (x ∷ γ) p ⟩
@@ -146,7 +146,7 @@ module WithOperations
               p r (fst member) (Conditions.below-trans p q r (fst member) hr hq) body
 
       abstract
-        separation-member : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+        separation-member : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩ → (p x : S) → ⟨ Positive B z p ⟩
           → ⟨ Name B x ⟩ → ⟨ Name B t ⟩
           → MemForce B R z p x (separationRoot A t φ γ)

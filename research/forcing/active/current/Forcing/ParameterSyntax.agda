@@ -6,7 +6,7 @@ open import Base.Prelude
 open import FOL.Syntax
   using ( Term; Formula; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapTm-comp; mapFo-comp )
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import Forcing.AxiomSyntax using ( PureFormula )
 open import Cubical.Data.Vec using ( _++_ )
@@ -122,25 +122,25 @@ pureFormula (∀̇ φ) = ∀̇ pureFormula φ
 pureFormula (∀̇∈ t φ) = ∀̇∈ (pureTerm t) (pureFormula φ)
 pureFormula (∃̇∈ t φ) = ∃̇∈ (pureTerm t) (pureFormula φ)
 
-module Semantics {ℓ} (𝒮 : ZFStructure ℓ) where
+module Semantics {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-  open hPropStructure 𝒮
-  open FOL.Semantics 𝒮 using ( module At; _^_ )
+  open hPropView 𝒮
+  open FOL.Semantics 𝒮 using ( module At )
   private module Pure = At ⊥₀ (⊥₀-rec {A = S})
   private module Literal = At S id
 
-  finiteTerm : ∀ {m n} → S ^ m → S ^ n → Term (Fin m) n → S
+  finiteTerm : ∀ {m n} → Vec S m → Vec S n → Term (Fin m) n → S
   finiteTerm {m} δ γ t = At.⟦_⟧ (Fin m) (λ i → lookup i δ) t γ
 
-  finiteSat : ∀ {m n} → S ^ m → S ^ n → Formula (Fin m) n → hProp ℓ
+  finiteSat : ∀ {m n} → Vec S m → Vec S n → Formula (Fin m) n → hProp ℓ
   finiteSat {m} δ γ φ = At._⊨_ (Fin m) (λ i → lookup i δ) γ φ
 
-  term-reading : ∀ {m n} (t : Term (Fin m) n) (γ : S ^ n) (δ : S ^ m)
+  term-reading : ∀ {m n} (t : Term (Fin m) n) (γ : Vec S n) (δ : Vec S m)
     → Pure.⟦ pureTerm t ⟧ (γ ++ δ) ≡ finiteTerm δ γ t
   term-reading (con i) γ δ = right-reading γ δ i
   term-reading (var i) γ δ = left-reading γ δ i
 
-  formula-reading : ∀ {m n} (φ : Formula (Fin m) n) (γ : S ^ n) (δ : S ^ m)
+  formula-reading : ∀ {m n} (φ : Formula (Fin m) n) (γ : Vec S n) (δ : Vec S m)
     → Pure._⊨_ (γ ++ δ) (pureFormula φ) ≡ finiteSat δ γ φ
   formula-reading (t ∈̇ u) γ δ = cong₂ _∈ˢ_ (term-reading t γ δ) (term-reading u γ δ)
   formula-reading (t ≐ u) γ δ = cong₂ _≈ˢ_ (term-reading t γ δ) (term-reading u γ δ)
@@ -163,9 +163,9 @@ module Semantics {ℓ} (𝒮 : ZFStructure ℓ) where
     constructor parameters
     field
       size : ℕ
-      values : S ^ size
+      values : Vec S size
       body : PureFormula (n + size)
-      reading : (γ : S ^ n) → Pure._⊨_ (γ ++ values) body ≡ At._⊨_ K ι γ φ
+      reading : (γ : Vec S n) → Pure._⊨_ (γ ++ values) body ≡ At._⊨_ K ι γ φ
 
   parameterize : ∀ {κ} {K : Type κ} {n} (ι : K → S) (φ : Formula K n) → Parameters ι φ
   parameterize ι φ with formula (mapFo ι φ)

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OmegaCardinal {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OmegaCardinal {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -22,7 +22,7 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryOrdinals
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Skip : S → S → S → hProp ℓ
@@ -132,7 +132,7 @@ module FromTheory
       → ⟨ CardinalLE Naturals.ω n ⇒ ⊥ {ℓ} ⟩ → ⟨ CardinalLE Naturals.ω (Naturals.successor n) ⇒ ⊥ {ℓ} ⟩
     successor-excluded n hn excluded = rec₁ ⟨ ⊥ {ℓ} ⟩isProp reduce
       where
-      reduce : Σ[ F ∈ S ] ⟨ Injection Naturals.ω (Naturals.successor n) F ⟩ → ⟨ ⊥ {ℓ} ⟩
+      reduce : Σ[ F ∶ S ] ⟨ Injection Naturals.ω (Naturals.successor n) F ⟩ → ⟨ ⊥ {ℓ} ⟩
       reduce (F , injection) with lem (∃[ i ∶ S ] Entry i n F)
       ... | no missing = excluded ∣ F , Functions.retarget Naturals.ω (Naturals.successor n) n F injection outputs ∣₁
         where
@@ -144,7 +144,7 @@ module FromTheory
             (snd (Functions.entry-bounds Naturals.ω (Naturals.successor n) F x y (fst (fst injection)) entry)))
       ... | yes hit = rec₁ ⟨ ⊥ {ℓ} ⟩isProp remove-hit hit
         where
-        remove-hit : Σ[ i ∈ S ] ⟨ Entry i n F ⟩ → ⟨ ⊥ {ℓ} ⟩
+        remove-hit : Σ[ i ∶ S ] ⟨ Entry i n F ⟩ → ⟨ ⊥ {ℓ} ⟩
         remove-hit (i , incoming) = excluded ∣ Combined.graph ,
           Functions.retarget Naturals.ω (Naturals.successor n) n Combined.graph Combined.injection outputs ∣₁
           where

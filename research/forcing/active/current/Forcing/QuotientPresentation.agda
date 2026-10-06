@@ -1,15 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 
-module Forcing.QuotientPresentation {ℓ κ} (𝒮 : ZFStructure ℓ)
+module Forcing.QuotientPresentation {ℓ κ} (𝒮 : ZFStructureₕ ℓ)
   (Names : Type κ) (value : Names → ZFStructure.S 𝒮)
-  (representative : (x : ZFStructure.S 𝒮) → ∥ Σ[ s ∈ Names ] value s ≡ x ∥₁) where
+  (representative : (x : ZFStructure.S 𝒮) → ∥ Σ[ s ∶ Names ] value s ≡ x ∥₁) where
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
-with-membership : (S → S → hProp ℓ) → ZFStructure ℓ
+with-membership : (S → S → hProp ℓ) → ZFStructureₕ ℓ
 with-membership member = record
   { S = S
   ; isSetS = isSetS

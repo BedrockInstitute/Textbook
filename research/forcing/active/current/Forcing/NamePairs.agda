@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NamePairs {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NamePairs {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; Entry; kPairAt )
 open import Forcing.Names 𝒮 using ( Name )
@@ -16,7 +16,7 @@ import Forcing.Products
 import Forcing.Names
 import Forcing.NameConstruction
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 PairMembers : (B a b q : S) → hProp ℓ
@@ -36,7 +36,7 @@ pairNameAt B a b t = ∀̇ (((var zero ∈̇ var (suc t))
   ∧̇ (pairMembersAt (suc B) (suc a) (suc b) zero
     ⇒̇ (var zero ∈̇ var (suc t))))
 
-pair-name-reading : ∀ {n} (B a b t : Fin n) (γ : S ^ n)
+pair-name-reading : ∀ {n} (B a b t : Fin n) (γ : Vec S n)
   → (γ ⊨ pairNameAt B a b t)
     ≡ PairName (lookup B γ) (lookup a γ) (lookup b γ) (lookup t γ)
 pair-name-reading B a b t γ = refl
@@ -51,7 +51,7 @@ orderedNameAt B a b t = ∃̇ (∃̇
   ∧̇ (pairNameAt (suc (suc B)) (suc (suc a)) (suc (suc b)) zero
   ∧̇ pairNameAt (suc (suc B)) (suc zero) zero (suc (suc t)))))
 
-ordered-name-reading : ∀ {n} (B a b t : Fin n) (γ : S ^ n)
+ordered-name-reading : ∀ {n} (B a b t : Fin n) (γ : Vec S n)
   → (γ ⊨ orderedNameAt B a b t)
     ≡ OrderedName (lookup B γ) (lookup a γ) (lookup b γ) (lookup t γ)
 ordered-name-reading B a b t γ = refl

@@ -2,15 +2,15 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalCriteria {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalCriteria {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Transitivity 𝒮 using ( Transitive; transitiveAt )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; MembershipLinear; linearAt; ordinalAt; ordinal-transitive )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
@@ -21,8 +21,7 @@ import Forcing.OrdinaryOrdinals
 import Forcing.OrdinaryHartogs
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
-
+open hPropView 𝒮 hiding ( Transitive )
 BoundedOrdinal : S → hProp ℓ
 BoundedOrdinal A = Transitive A ⊓ MembershipLinear A
 
@@ -49,11 +48,11 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  ordinal-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  ordinal-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedOrdinalAt A) ≡ BoundedOrdinal (lookup A γ)
   ordinal-reading A γ = refl
 
-  predecessor-reading : ∀ {n} (H A : Fin n) (γ : S ^ n)
+  predecessor-reading : ∀ {n} (H A : Fin n) (γ : Vec S n)
     → (γ ⊨ predecessorBoundsAt H A) ≡ PredecessorBounds (lookup H γ) (lookup A γ)
   predecessor-reading H A γ = refl
 

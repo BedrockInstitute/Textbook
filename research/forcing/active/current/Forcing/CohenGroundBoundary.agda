@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenGroundBoundary {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenGroundBoundary {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import Forcing.CohenNotCH
@@ -14,7 +14,7 @@ import Forcing.QuotientPresentation
 import Forcing.CohenOrdinals
 import Forcing.GenericName
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -35,7 +35,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       private module FilterName = Filters.AtBase Cohen.base Theorem.Family.base-generic
       module Extension = Coverage.Extension
       module Ground = Coverage.Ground
-      private module Model = hPropStructure Extension.structure
+      private module Model = hPropView Extension.structure
       private module Presentation = Forcing.QuotientPresentation Extension.structure Extension.ValidName Extension.value Extension.representative
       private module Agreement = Presentation.Along Filters.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Filters.Extension.value-membership s t))
       open Coverage public using ( no-new-ordinals )

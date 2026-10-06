@@ -6,12 +6,12 @@ open import Base.Classical using ( LEM )
 module K14.LCohenNameMaps {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Names 𝒮ʟ using ( Name )
 import K14.LCohenGround
 import Forcing.CohenNameMaps
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 private module Ground = K14.LCohenGround {ℓ} lem
 private module Maps = Forcing.CohenNameMaps.FromZFC.OnCardinal 𝒮ʟ Ground.ground lem Ground.κ using ( module Cohen; module Names; to-boolean; from-boolean; to-boolean-valid; from-boolean-valid )
 

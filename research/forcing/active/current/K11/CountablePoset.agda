@@ -2,22 +2,22 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module K11.CountablePoset {ℓ} (𝒮 : ZFStructure ℓ) (lem : LEM ℓ)
+module K11.CountablePoset {ℓ} (𝒮 : ZFStructureₕ ℓ) (lem : LEM ℓ)
   (enumeration : ℕ → ZFStructure.S 𝒮)
-  (covers : (x : ZFStructure.S 𝒮) → ∥ Σ[ n ∈ ℕ ] (enumeration n ≡ x) ∥₁)
+  (covers : (x : ZFStructure.S 𝒮) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ x) ∥₁)
   (carrier : ZFStructure.S 𝒮) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.WellOrder.Base {ℓ} using ( natOrder; module HostLeast )
 open import Cubical.Data.Nat using ( +-comm )
 
-open hPropStructure 𝒮 using ( S; _∈ˢ_ )
+open hPropView 𝒮 using ( S; _∈ˢ_ )
 private module Search = HostLeast natOrder
 
 Condition : Type ℓ
-Condition = Σ[ p ∈ S ] ⟨ p ∈ˢ carrier ⟩
+Condition = Σ[ p ∶ S ] ⟨ p ∈ˢ carrier ⟩
 
 module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
   (reflexive : (p : Condition) → ⟨ p ≤ p ⟩)
@@ -36,7 +36,7 @@ module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
   ... | no nh = ⊥₀-rec (nh h)
 
   condition-covers : (p : Condition)
-    → ∥ Σ[ n ∈ ℕ ] (condition n ≡ p) ∥₁
+    → ∥ Σ[ n ∶ ℕ ] (condition n ≡ p) ∥₁
   condition-covers (p , hp) = map₁ (λ { (n , hn) → n
     , condition-at n (subst (λ x → ⟨ x ∈ˢ carrier ⟩) (sym hn) hp)
       ∙ Σ≡Prop (λ x → ⟨ x ∈ˢ carrier ⟩isProp) hn }) (covers p)
@@ -67,14 +67,14 @@ module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
   candidate n p j = (condition j ≤ p) ⊓ (fst (condition j) ∈ˢ dense n)
 
   candidates : (n : ℕ) (p : Condition)
-    → ∥ Σ[ j ∈ ℕ ] ⟨ candidate n p j ⟩ ∥₁
+    → ∥ Σ[ j ∶ ℕ ] ⟨ candidate n p j ⟩ ∥₁
   candidates n p = rec₁ squash₁ (λ { (q , hq) → map₁
     (λ { (j , hj) → j , subst
       (λ r → ⟨ (r ≤ p) ⊓ (fst r ∈ˢ dense n) ⟩) (sym hj) hq })
       (condition-covers q) }) (dense-valid n p)
 
   step-index : (n : ℕ) (p : Condition)
-    → Σ[ j ∈ ℕ ] ⟨ candidate n p j ⟩
+    → Σ[ j ∶ ℕ ] ⟨ candidate n p j ⟩
   step-index n p = fst result , fst (snd result)
     where
     result = Search.leastOf lem (candidate n p) (candidates n p)
@@ -96,9 +96,9 @@ module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
     (fst (step-spec (k + n) (chain (k + n)))) (chain-below k n)
 
   generic : Condition → hProp ℓ
-  generic p = (∥ Σ[ n ∈ ℕ ] ⟨ chain n ≤ p ⟩ ∥₁) , squash₁
+  generic p = (∥ Σ[ n ∶ ℕ ] ⟨ chain n ≤ p ⟩ ∥₁) , squash₁
 
-  inhabited : ∥ Σ[ p ∈ Condition ] ⟨ generic p ⟩ ∥₁
+  inhabited : ∥ Σ[ p ∶ Condition ] ⟨ generic p ⟩ ∥₁
   inhabited = ∣ base , ∣ zero , reflexive base ∣₁ ∣₁
 
   upward : (p q : Condition) → ⟨ generic p ⟩ → ⟨ p ≤ q ⟩ → ⟨ generic q ⟩
@@ -106,7 +106,7 @@ module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
     (λ { (n , hn) → n , transitive _ _ _ hn hpq }) hp
 
   directed : (p q : Condition) → ⟨ generic p ⟩ → ⟨ generic q ⟩
-    → ∥ Σ[ r ∈ Condition ] (⟨ generic r ⟩ × ⟨ r ≤ p ⟩ × ⟨ r ≤ q ⟩) ∥₁
+    → ∥ Σ[ r ∶ Condition ] (⟨ generic r ⟩ × ⟨ r ≤ p ⟩ × ⟨ r ≤ q ⟩) ∥₁
   directed p q hp hq = rec₁ squash₁ (λ { (m , hm) → map₁
     (λ { (n , hn) → chain (m + n)
       , ∣ m + n , reflexive _ ∣₁
@@ -115,7 +115,7 @@ module WithOrder (_≤_ : Condition → Condition → hProp ℓ)
       , transitive _ _ _ (chain-below m n) hn }) hq }) hp
 
   meets : (d : S) → ⟨ Dense d ⟩
-    → ∥ Σ[ p ∈ Condition ] (⟨ generic p ⟩ × ⟨ fst p ∈ˢ d ⟩) ∥₁
+    → ∥ Σ[ p ∶ Condition ] (⟨ generic p ⟩ × ⟨ fst p ∈ˢ d ⟩) ∥₁
   meets d hd = rec₁ squash₁ (λ { (n , hn) →
     ∣ chain (suc n) , ∣ suc n , reflexive _ ∣₁
       , subst (λ x → ⟨ fst (chain (suc n)) ∈ˢ x ⟩)

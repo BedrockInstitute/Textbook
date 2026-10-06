@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenCompletionCCC {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenCompletionCCC {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Lattice )
 open import Forcing.ChainCondition 𝒮 using ( CountableChainCondition )
@@ -15,7 +15,7 @@ import Forcing.CohenCCC
 import Forcing.CohenCompletion
 import Forcing.RegularOpenCCC
 
-open hPropStructure 𝒮 using ( S )
+open hPropView 𝒮 using ( S )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

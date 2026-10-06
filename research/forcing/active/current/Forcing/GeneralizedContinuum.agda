@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GeneralizedContinuum {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.GeneralizedContinuum {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -25,7 +25,7 @@ import Forcing.OmegaCardinal
 import Forcing.SetFunctions
 import Forcing.OmegaContinuum
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 InfiniteCardinal : S → S → hProp ℓ
 InfiniteCardinal ω κ = Cardinal κ ⊓ CardinalLE ω κ

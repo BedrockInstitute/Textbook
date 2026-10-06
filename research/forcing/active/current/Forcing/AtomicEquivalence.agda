@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicEquivalence {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicEquivalence {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -21,7 +21,7 @@ import Forcing.Names
 import Forcing.Relations
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -194,7 +194,7 @@ module WithOperations
         hsN = as-name s hs
         hvN = as-name v hv
 
-        middle : Σ[ t ∈ S ] ⟨ Name B t ⊓ (EqForce B R z p s t ⊓ EqForce B R z p t v) ⟩
+        middle : Σ[ t ∶ S ] ⟨ Name B t ⊓ (EqForce B R z p s t ⊓ EqForce B R z p t v) ⟩
           → ⟨ Match false B R z Compose.relation p s v ⊓ Match true B R z Compose.relation p v s ⟩
         middle (t , ht , h , k) = left , right
           where

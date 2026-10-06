@@ -2,7 +2,7 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 
 module K11.LGeneric {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
@@ -102,7 +102,7 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   module Extension where
     open Quotients.AtGeneric lem B R z order filter generic public
 
-  model : ZFStructure (ℓ-suc ℓ)
+  model : ZFStructureₕ (ℓ-suc ℓ)
   model = Extension.structure
 
   model-extensional : (x y : Extension.Carrier)
@@ -113,7 +113,7 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   module Formulas {κ} (K : Type κ) (ν : K → Extension.ValidName) = Extension.WithConstants K ν
 
   private module ModelSemantics = FOL.Semantics.At model Extension.Carrier id using ( _⊨_ )
-  private module ModelStructure = hPropStructure model using ( _≈ˢ_ )
+  private module ModelStructure = hPropView model using ( _≈ˢ_ )
 
   model-empty : isContr (FOL.ZFModel.SetOf model (λ x → ⊥ {ℓ-suc ℓ}))
   model-empty = Extension.hasEmpty

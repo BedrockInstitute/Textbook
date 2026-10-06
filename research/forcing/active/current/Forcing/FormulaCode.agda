@@ -1,20 +1,20 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaCode {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaCode {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits; unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below; eqForceAt; memForceAt; belowAt )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.Definability 𝒮 using ( Defined; from-reading )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_; ⟦_⟧ )
 
 private
@@ -54,23 +54,23 @@ someCode C = ∃̇ (nameAt i₄ i₀ ∧̇ instantiate namedPermutation C)
 
 module Parameters (B R z : S) where
 
-  frame : ∀ {n} → S ^ n → S → S ^ (4 + n)
+  frame : ∀ {n} → Vec S n → S → Vec S (4 + n)
   frame γ p = p ∷ z ∷ R ∷ B ∷ γ
 
-  Code : ∀ {n} → Formula S (4 + n) → S ^ n → S → hProp ℓ
+  Code : ∀ {n} → Formula S (4 + n) → Vec S n → S → hProp ℓ
   Code C γ p = frame γ p ⊨ C
 
-  defined-code : ∀ {n} (C : Formula S (4 + n)) (γ : S ^ n) → Defined (Code C γ)
+  defined-code : ∀ {n} (C : Formula S (4 + n)) (γ : Vec S n) → Defined (Code C γ)
   defined-code C γ = from-reading (Code C γ) (unary C (z ∷ R ∷ B ∷ γ))
     (λ p → unary-reading C (z ∷ R ∷ B ∷ γ) p)
 
   private
-    recondition-fits : ∀ {n} (γ : S ^ n) (p q : S)
+    recondition-fits : ∀ {n} (γ : Vec S n) (p q : S)
       → Fits recondition (q ∷ frame γ p) (frame γ q)
     recondition-fits γ p q zero = refl
     recondition-fits γ p q (suc i) = refl
 
-    named-fits : ∀ {n} (γ : S ^ n) (p x : S)
+    named-fits : ∀ {n} (γ : Vec S n) (p x : S)
       → Fits namedPermutation (x ∷ frame γ p) (frame (x ∷ γ) p)
     named-fits γ p x zero = refl
     named-fits γ p x (suc zero) = refl
@@ -79,19 +79,19 @@ module Parameters (B R z : S) where
     named-fits γ p x (suc (suc (suc (suc zero)))) = refl
     named-fits γ p x (suc (suc (suc (suc (suc i))))) = refl
 
-  neg-reading : ∀ {n} (C : Formula S (4 + n)) (γ : S ^ n) (p : S)
+  neg-reading : ∀ {n} (C : Formula S (4 + n)) (γ : Vec S n) (p : S)
     → Code (negCode C) γ p ≡ (∀[ q ∶ S ] Below B R z q p ⇒ (Code C γ q ⇒ ⊥ {ℓ}))
   neg-reading C γ p = cong (λ P → ∀[ q ∶ S ] Below B R z q p ⇒ (P q ⇒ ⊥ {ℓ}))
     (funExt (λ q → instantiate-reading recondition C (q ∷ frame γ p) (frame γ q)
       (recondition-fits γ p q)))
 
-  all-reading : ∀ {n} (C : Formula S (5 + n)) (γ : S ^ n) (p : S)
+  all-reading : ∀ {n} (C : Formula S (5 + n)) (γ : Vec S n) (p : S)
     → Code (allCode C) γ p ≡ (∀[ x ∶ S ] Name B x ⇒ Code C (x ∷ γ) p)
   all-reading C γ p = cong (λ P → ∀[ x ∶ S ] Name B x ⇒ P x)
     (funExt (λ x → instantiate-reading namedPermutation C (x ∷ frame γ p) (frame (x ∷ γ) p)
       (named-fits γ p x)))
 
-  some-reading : ∀ {n} (C : Formula S (5 + n)) (γ : S ^ n) (p : S)
+  some-reading : ∀ {n} (C : Formula S (5 + n)) (γ : Vec S n) (p : S)
     → Code (someCode C) γ p ≡ (∃[ x ∶ S ] Name B x ⊓ Code C (x ∷ γ) p)
   some-reading C γ p = cong (λ P → ∃[ x ∶ S ] Name B x ⊓ P x)
     (funExt (λ x → instantiate-reading namedPermutation C (x ∷ frame γ p) (frame (x ∷ γ) p)
@@ -109,7 +109,7 @@ module Parameters (B R z : S) where
     termCode (con a) = con (ι a)
     termCode (var i) = var (shift₄ i)
 
-    term-reading : ∀ {n} (t : Term K n) (γ : S ^ n) (p : S)
+    term-reading : ∀ {n} (t : Term K n) (γ : Vec S n) (p : S)
       → ⟦ termCode t ⟧ (frame γ p) ≡ Source.⟦ t ⟧ γ
     term-reading (con a) γ p = refl
     term-reading (var i) γ p = refl
@@ -131,7 +131,7 @@ module Parameters (B R z : S) where
       atomicParameters t u (suc (suc (suc (suc zero)))) = var (suc (suc zero))
       atomicParameters t u (suc (suc (suc (suc (suc zero))))) = var (suc (suc (suc zero)))
 
-      atomic-fits : ∀ {n} (t u : Term K n) (γ : S ^ n) (p : S)
+      atomic-fits : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
         → Fits (atomicParameters t u) (frame γ p)
           (p ∷ Source.⟦ t ⟧ γ ∷ Source.⟦ u ⟧ γ ∷ z ∷ R ∷ B ∷ [])
       atomic-fits t u γ p zero = refl
@@ -147,13 +147,13 @@ module Parameters (B R z : S) where
     eqCode : ∀ {n} → Term K n → Term K n → Formula S (4 + n)
     eqCode t u = instantiate (atomicParameters t u) (eqForceAt j₅ j₄ j₃ j₀ j₁ j₂)
 
-    mem-reading : ∀ {n} (t u : Term K n) (γ : S ^ n) (p : S)
+    mem-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
       → Code (memCode t u) γ p ≡ MemForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
     mem-reading t u γ p = instantiate-reading (atomicParameters t u)
       (memForceAt j₅ j₄ j₃ j₀ j₁ j₂) (frame γ p)
       (p ∷ Source.⟦ t ⟧ γ ∷ Source.⟦ u ⟧ γ ∷ z ∷ R ∷ B ∷ []) (atomic-fits t u γ p)
 
-    eq-reading : ∀ {n} (t u : Term K n) (γ : S ^ n) (p : S)
+    eq-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
       → Code (eqCode t u) γ p ≡ EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
     eq-reading t u γ p = instantiate-reading (atomicParameters t u)
       (eqForceAt j₅ j₄ j₃ j₀ j₁ j₂) (frame γ p)
@@ -171,8 +171,8 @@ module Parameters (B R z : S) where
     forceCode (∀̇∈ t φ) = allCode (impCode (memCode (var zero) (weaken t)) (forceCode φ))
     forceCode (∃̇∈ t φ) = negCode (allCode (negCode (memCode (var zero) (weaken t) ∧̇ forceCode φ)))
 
-    Forces : ∀ {n} → Formula K n → S ^ n → S → hProp ℓ
+    Forces : ∀ {n} → Formula K n → Vec S n → S → hProp ℓ
     Forces φ = Code (forceCode φ)
 
-    defined-forces : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Defined (Forces φ γ)
+    defined-forces : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Defined (Forces φ γ)
     defined-forces φ γ = defined-code (forceCode φ) γ

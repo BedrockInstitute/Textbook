@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryWellOrder {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryWellOrder {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∧̇_; _∈̇_; _⇒̇_; ⊥̇; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -24,7 +24,7 @@ import Forcing.OrdinalEnumeration
 import Forcing.SetFunctions
 import Forcing.OrderPullback
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Chosen : S → S → S → S → hProp ℓ
@@ -80,8 +80,8 @@ module FromTheory
         subset i hi = fst (subst ⟨_⟩ (reading i) hi)
         nonempty : ⟨ ∃[ i ∶ S ] i ∈ˢ T ⟩
         nonempty = map₁ (λ { (i , hi , entry) → i , subst ⟨_⟩ (sym (reading i)) (hi , entry) }) (surjective x hx)
-        choose : Σ[ i ∈ S ] ⟨ (i ∈ˢ T) ⊓ (∀[ j ∶ S ] (j ∈ˢ T) ⇒ ((j ∈ˢ i) ⇒ ⊥ {ℓ})) ⟩
-          → Σ[ i ∈ S ] ⟨ (i ∈ˢ D) ⊓ ((x ∷ i ∷ []) ⊨ chosenFormula D F) ⟩
+        choose : Σ[ i ∶ S ] ⟨ (i ∈ˢ T) ⊓ (∀[ j ∶ S ] (j ∈ˢ T) ⇒ ((j ∈ˢ i) ⇒ ⊥ {ℓ})) ⟩
+          → Σ[ i ∶ S ] ⟨ (i ∈ˢ D) ⊓ ((x ∷ i ∷ []) ⊨ chosenFormula D F) ⟩
         choose (i , hi , least) = i , fst cell , subst ⟨_⟩ (sym (chosen-reading D F x i))
           (snd cell , λ j hj entry before → least j (subst ⟨_⟩ (sym (reading j)) (hj , entry)) before)
           where

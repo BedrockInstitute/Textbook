@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.StrongTheory {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.StrongTheory {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( isZFCModel; ℩; ℩-spec )
 open import Forcing.Collection 𝒮 using ( HasCollection )
 import Forcing.EntryInduction
@@ -16,7 +16,7 @@ import Forcing.Choice
 import Forcing.OrdinaryTheory
 open import Cubical.Induction.WellFounded using ( module WFI )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 private module Induction = Forcing.EntryInduction 𝒮
 private module Foundation = Forcing.Foundation 𝒮
 private module Infinity = Forcing.Infinity 𝒮
@@ -42,13 +42,13 @@ module FromModel
   hasChoice A nonempty disjoint = map₁ convert (Strong.hasChoice A nonempty overlap-equal)
     where
     overlap-equal : (a b : S) → ⟨ a ∈ˢ A ⟩ → ⟨ b ∈ˢ A ⟩
-      → ∥ Σ[ x ∈ S ] (⟨ x ∈ˢ a ⟩ × ⟨ x ∈ˢ b ⟩) ∥₁ → a ≡ b
+      → ∥ Σ[ x ∶ S ] (⟨ x ∈ˢ a ⟩ × ⟨ x ∈ˢ b ⟩) ∥₁ → a ≡ b
     overlap-equal a b ha hb = rec₁ (isSetS a b)
       (λ { (x , hx , hy) → reflect a b (disjoint a ha b hb x hx hy) })
 
-    convert : Σ[ C ∈ S ] ((a : S) → ⟨ a ∈ˢ A ⟩
-        → isContr (Σ[ x ∈ S ] ⟨ x ∈ˢ Strong._∩_ C a ⟩))
-      → Σ[ C ∈ S ] ⟨ Choice.Transversal A C ⟩
+    convert : Σ[ C ∶ S ] ((a : S) → ⟨ a ∈ˢ A ⟩
+        → isContr (Σ[ x ∶ S ] ⟨ x ∈ˢ Strong._∩_ C a ⟩))
+      → Σ[ C ∶ S ] ⟨ Choice.Transversal A C ⟩
     convert (C , fibers) = C , cell
       where
       cell : (a : S) → ⟨ a ∈ˢ A ⟩ → ⟨ ∃[ x ∶ S ] ((x ∈ˢ C) ⊓ (x ∈ˢ a))

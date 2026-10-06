@@ -1,15 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.NameRecursion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Compatibility.NameRecursion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω )
 open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded; isPropAcc; module WFI )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module WithPairing
   (pairOf : S → S → S)
@@ -33,7 +33,7 @@ module WithPairing
   entry-left x b = pairOf-left (singleOf x) (pairOf x b)
 
   Child : S → S → Type ℓ
-  Child x n = ∥ Σ[ b ∈ S ] ⟨ entry x b ∈ˢ n ⟩ ∥₁
+  Child x n = ∥ Σ[ b ∶ S ] ⟨ entry x b ∈ˢ n ⟩ ∥₁
 
   isPropChild : (x n : S) → isProp (Child x n)
   isPropChild x n = squash₁
@@ -66,7 +66,7 @@ module WithPairing
 
 
   Entryᴺ : S → Type ℓ
-  Entryᴺ e = Σ[ x ∈ S ] Σ[ b ∈ S ] (e ≡ entry x b) × ⟨ b ∈ˢ W ⟩
+  Entryᴺ e = Σ[ x ∶ S ] Σ[ b ∶ S ] (e ≡ entry x b) × ⟨ b ∈ˢ W ⟩
 
   Shape : S → Ω
   Shape n = ((e : S) → ⟨ e ∈ˢ n ⟩ → ∥ Entryᴺ e ∥₁) ,

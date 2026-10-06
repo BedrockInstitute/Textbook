@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.HostSemantics {ℓ} (𝒮 : ZFStructure ℓ)
+module Compatibility.HostSemantics {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b) → a ≡ b) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import FOL.Syntax using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω )
@@ -19,7 +19,7 @@ open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
 import Compatibility.AlgebraSemantics
 import Forcing.BooleanImplication
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module Reference
   (𝕋ᴿ : TruthAlgebra ℓ (ℓ-suc ℓ))
@@ -392,7 +392,7 @@ module Reference
   weight-≤ᴿ n x h = weight-under n x h (≈ᴿ-refl x)
 
   Name : Type ℓ
-  Name = Σ[ n ∈ S ] ⟨ IsName n ⟩
+  Name = Σ[ n ∶ S ] ⟨ IsName n ⟩
 
   isSetName : isSet Name
   isSetName = isSetΣSndProp isSetS (λ n → snd (IsName n))

@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanHartogsBounds {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanHartogsBounds {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( ¬̇_ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -23,7 +22,7 @@ import Forcing.SetFunctions
 import Forcing.BooleanCardinalBound
 import Forcing.HartogsProductObstructions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -42,17 +41,17 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Bound = Bounds.AtAlgebra.WithBase.WithConstants B L Cm Kc R reading b hb K ν
         module Compiled = Bound.Compiled
         open Compiled using ( Forces )
 
-        Named : ∀ {n} → S ^ n → Type ℓ
+        Named : ∀ {n} → Vec S n → Type ℓ
         Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
 
         abstract
-          first-hartogs-exclusion : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ
+          first-hartogs-exclusion : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ
             → (ω H p : S) → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩
             → lookup A γ ≡ Checks.check b H → lookup D γ ≡ Checks.check b ω
             → ⟨ Below B R z p b ⟩ → ⟨ CountableChainCondition ω B R z ⟩
@@ -62,7 +61,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (Functions.inclusion ω ω (λ x hx → hx))
               (Obstructions.OnNaturals.first-hartogs-exclusion ω natural H hartogs)
 
-          second-hartogs-exclusion : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ
+          second-hartogs-exclusion : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ
             → (ω H J p : S) → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩ → ⟨ Hartogs J H ⟩
             → lookup A γ ≡ Checks.check b J → lookup D γ ≡ Checks.check b H
             → ⟨ Below B R z p b ⟩ → ⟨ CountableChainCondition ω B R z ⟩

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanOrderReflection {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanOrderReflection {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; _≤ᴮ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -16,7 +16,7 @@ import Forcing.InternalBooleanFilter
 import Forcing.InternalBooleanSupplier
 import Forcing.InternalBooleanUltrafilter
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -49,7 +49,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         difference : Pt B
         difference = p ⊓ᴮ (¬ᴮ q)
 
-        reject : Σ[ U ∈ S ] ⟨ Supplier.Predicate U ⊓ (fst difference ∈ˢ U) ⟩
+        reject : Σ[ U ∶ S ] ⟨ Supplier.Predicate U ⊓ (fst difference ∈ˢ U) ⟩
           → ⟨ p ≤ᴮ q ⟩
         reject (U , good , member) = ⊥*-rec
           (Supplier.proper U good (subst (λ r → ⟨ fst r ∈ˢ U ⟩) (¬-⊓ q)

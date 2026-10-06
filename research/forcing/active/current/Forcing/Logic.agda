@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Logic {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Logic {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf )
@@ -18,7 +18,7 @@ open import Forcing.Definability 𝒮 using ( Defined )
 import Forcing.ConditionOrder
 import Forcing.Definability
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
@@ -141,7 +141,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       }
 
     ValidName : Type ℓ
-    ValidName = Σ[ x ∈ S ] ⟨ Name B x ⟩
+    ValidName = Σ[ x ∶ S ] ⟨ Name B x ⟩
 
     eval-all : (P : S → S → hProp ℓ) (Q : ValidName → hProp ℓ)
       → Defined (AllNames P) → Defined (Counterexample P)

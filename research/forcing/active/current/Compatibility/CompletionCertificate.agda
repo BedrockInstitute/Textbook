@@ -3,17 +3,17 @@
 
 open import Base.Prelude hiding ( _⊓_; _⊔_; _⇒_; ¬_; ⊤; ⊥; map )
 open import Compatibility.TruthAlgebra using ( TruthAlgebra; hPropAlgebra )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 import Compatibility.ForcingNotion as FN
 
 module Compatibility.CompletionCertificate
-  {ℓ} (𝒮 : ZFStructure ℓ)
+  {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (ext : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b) → a ≡ b)
   (paths : (x y : ZFStructure.S 𝒮)
     → ZFStructure._≈ˢ_ 𝒮 x y ≡ ((x ≡ y) , ZFStructure.isSetS 𝒮 x y)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _≐_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_; SetOf; ℩; ℩-spec )
@@ -29,7 +29,7 @@ open PT using ( ∥_∥₁; ∣_∣₁ )
 
 
 open TruthAlgebra (hPropAlgebra ℓ)
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 iff : Ω → Ω → Ω
@@ -57,7 +57,7 @@ separateOf-spec sep a φ x = ℩-spec (sep a φ) x
 
 
 Pt : S → Type ℓ
-Pt a = Σ[ x ∈ S ] ⟨ x ∈ˢ a ⟩
+Pt a = Σ[ x ∶ S ] ⟨ x ∈ˢ a ⟩
 
 isSetPt : (a : S) → isSet (Pt a)
 isSetPt a = isSetΣSndProp isSetS (λ x → snd (x ∈ˢ a))
@@ -344,9 +344,9 @@ module Over (𝔓 : Presentation) where
         step u hu = Empty.rec
           (n (PT.map pick (subst ⟨_⟩ (iImage-spec (below b) u) hu)))
           where
-            pick : Σ[ p ∈ Pt carrier ]
+            pick : Σ[ p ∶ Pt carrier ]
                      (⟨ fst p ∈ˢ below b ⟩ × ⟨ fst u ≈ˢ fst (i p) ⟩)
-                 → Σ[ p ∈ Pt carrier ] ⟨ i p ≤ᴮ b ⟩
+                 → Σ[ p ∶ Pt carrier ] ⟨ i p ≤ᴮ b ⟩
             pick (p , hp , _) = p , subst ⟨_⟩ (below-spec b p) hp
 
 
@@ -385,7 +385,7 @@ module Over (𝔓 : Presentation) where
             posd : ⟨ positiveᴮ ((i q) ⊓ᴮ (¬ᴮ (i p))) ⟩
             posd e = Empty.rec (ne e)
 
-            step : Σ[ r ∈ Pt carrier ] ⟨ i r ≤ᴮ ((i q) ⊓ᴮ (¬ᴮ (i p))) ⟩
+            step : Σ[ r ∶ Pt carrier ] ⟨ i r ≤ᴮ ((i q) ⊓ᴮ (¬ᴮ (i p))) ⟩
                  → ⟨ i q ≤ᴮ i p ⟩
             step (r , hr) = Empty.rec* (i-compat→ r p comp-rp disjoint)
               where
@@ -397,11 +397,11 @@ module Over (𝔓 : Presentation) where
                   (⊆ˢ-trans hr (⊓-lb₂ (i q) (¬ᴮ (i p))))
 
                 inner2 : (t : Pt carrier) → ⟨ t ≼ r ⟩
-                       → Σ[ u ∈ Pt carrier ] (⟨ u ≼ t ⟩ × ⟨ u ≼ p ⟩)
+                       → Σ[ u ∶ Pt carrier ] (⟨ u ≼ t ⟩ × ⟨ u ≼ p ⟩)
                        → ⟨ compatible r p ⟩
                 inner2 t t≼r (u , u≼t , u≼p) = ∣ u , ≼-trans u≼t t≼r , u≼p ∣₁
 
-                inner : Σ[ t ∈ Pt carrier ] (⟨ t ≼ r ⟩ × ⟨ t ≼ q ⟩)
+                inner : Σ[ t ∶ Pt carrier ] (⟨ t ≼ r ⟩ × ⟨ t ≼ q ⟩)
                       → ⟨ compatible r p ⟩
                 inner (t , t≼r , t≼q) =
                   PT.rec (snd (compatible r p)) (inner2 t t≼r) (h t t≼q)
@@ -484,7 +484,7 @@ module Over (𝔓 : Presentation) where
         step u hu = PT.rec (snd (u ≤ᴮ v)) pick
           (subst ⟨_⟩ (D.iImage-spec (C.below b) u) hu)
           where
-            pick : Σ[ p ∈ Pt carrier ]
+            pick : Σ[ p ∶ Pt carrier ]
                      (⟨ fst p ∈ˢ C.below b ⟩ × ⟨ fst u ≈ˢ fst (D.i p) ⟩)
                  → ⟨ u ≤ᴮ v ⟩
             pick (p , hp , heq) =
@@ -514,7 +514,7 @@ module Over (𝔓 : Presentation) where
         posd : ⟨ C.positiveᴮ ((C.i p) C.⊓ᴮ (C.¬ᴮ b)) ⟩
         posd e = Empty.rec (n (C.⊥-as-≤ (C.i p) b e))
 
-        step : Σ[ r ∈ Pt carrier ] ⟨ C.i r ≤ᴮ ((C.i p) C.⊓ᴮ (C.¬ᴮ b)) ⟩
+        step : Σ[ r ∶ Pt carrier ] ⟨ C.i r ≤ᴮ ((C.i p) C.⊓ᴮ (C.¬ᴮ b)) ⟩
              → ⟨ C.i p ≤ᴮ b ⟩
         step (r , hr) = Empty.rec* (D.i-pos r rzero)
           where
@@ -743,7 +743,7 @@ module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
       winc : ⟨ Q.incompatible w⁺ u ⟩
       winc = PT.rec (snd ⊥) collide
         where
-          collide : Σ[ t ∈ Pt B⁺set ]
+          collide : Σ[ t ∶ Pt B⁺set ]
                       (⟨ fst t ⊆ˢ fst w⁺ ⟩ × ⟨ fst t ⊆ˢ fst u ⟩) → ⟨ ⊥ ⟩
           collide (t , t≼w , t≼u) = toEl-pos t
             (sym (C.≤→⊓ (toEl t) (toEl u) t≼u)
@@ -798,7 +798,7 @@ module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
               → ⟨ C.positiveᴮ ((toEl u) C.⊓ᴮ (toEl v)) ⟩
       compat→ u v cm e = PT.rec (snd ⊥) step cm
         where
-          step : Σ[ t ∈ Pt B⁺set ]
+          step : Σ[ t ∶ Pt B⁺set ]
                    (⟨ fst t ⊆ˢ fst u ⟩ × ⟨ fst t ⊆ˢ fst v ⟩) → ⟨ ⊥ ⟩
           step (t , t≼u , t≼v) = toEl-pos t
             (C.≤⊥→≡⊥ (toEl t)
@@ -866,7 +866,7 @@ module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
               step u hu = PT.rec (snd (u ≤ᴮ C.supᴮ (iImage⁺ (below⁺ b)) h⁺))
                 pick (subst ⟨_⟩ (C.iImage-spec (C.below b) u) hu)
                 where
-                  pick : Σ[ p ∈ Pt P.carrier ]
+                  pick : Σ[ p ∶ Pt P.carrier ]
                            (⟨ fst p ∈ˢ C.below b ⟩ × ⟨ fst u ≈ˢ fst (C.i p) ⟩)
                        → ⟨ u ≤ᴮ C.supᴮ (iImage⁺ (below⁺ b)) h⁺ ⟩
                   pick (p , hp , heq) =
@@ -1097,7 +1097,7 @@ module Transport (𝔓 𝔔 : Presentation) (m : Maps.DenseMap 𝔓 𝔔)
               step u hu = PT.rec (snd (u ≤ᴮ b)) pick
                 (subst ⟨_⟩ (ispec (M.preimage (C.below b)) u) hu)
                 where
-                  pick : Σ[ p ∈ Pt P.carrier ]
+                  pick : Σ[ p ∶ Pt P.carrier ]
                            (⟨ fst p ∈ˢ M.preimage (C.below b) ⟩
                             × ⟨ fst u ≈ˢ fst (C.i (M.map p)) ⟩)
                        → ⟨ u ≤ᴮ b ⟩
@@ -1138,12 +1138,12 @@ module Transport (𝔓 𝔔 : Presentation) (m : Maps.DenseMap 𝔓 𝔔)
               posd : ⟨ C.positiveᴮ ((C.i q) C.⊓ᴮ (C.¬ᴮ sup)) ⟩
               posd e = Empty.rec (n (C.⊥-as-≤ (C.i q) sup e))
 
-              escape : Σ[ r ∈ Pt Q.carrier ]
+              escape : Σ[ r ∶ Pt Q.carrier ]
                          ⟨ C.i r ≤ᴮ ((C.i q) C.⊓ᴮ (C.¬ᴮ sup)) ⟩
                      → ⟨ C.i q ≤ᴮ sup ⟩
               escape (r , hr) = PT.rec (snd (C.i q ≤ᴮ sup)) below-r (M.dense r)
                 where
-                  below-r : Σ[ p ∈ Pt P.carrier ] ⟨ M.map p Q.≼ r ⟩
+                  below-r : Σ[ p ∶ Pt P.carrier ] ⟨ M.map p Q.≼ r ⟩
                           → ⟨ C.i q ≤ᴮ sup ⟩
                   below-r (p , hp) = Empty.rec* (C.i-pos (M.map p) zeroed)
                     where
@@ -1174,7 +1174,7 @@ module Transport (𝔓 𝔔 : Presentation) (m : Maps.DenseMap 𝔓 𝔔)
               step u hu = PT.rec (snd (u ≤ᴮ sup)) pick
                 (subst ⟨_⟩ (C.iImage-spec (C.below b) u) hu)
                 where
-                  pick : Σ[ q ∈ Pt Q.carrier ]
+                  pick : Σ[ q ∶ Pt Q.carrier ]
                            (⟨ fst q ∈ˢ C.below b ⟩ × ⟨ fst u ≈ˢ fst (C.i q) ⟩)
                        → ⟨ u ≤ᴮ sup ⟩
                   pick (q , hq , heq) =

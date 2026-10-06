@@ -1,14 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaCongruence {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaCongruence {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below )
 open import Forcing.Names 𝒮 using ( Name )
@@ -20,7 +20,7 @@ import Forcing.ConditionOrder
 import Forcing.AtomicEquivalence
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -53,28 +53,28 @@ module WithOperations
           (agree r (Conditions.below-trans p q r hp hr hq)) forced))
 
       negative-code : ∀ {n} (p : S) → ⟨ p ∈ˢ B ⟩
-        → (C : Formula S (4 + n)) (γ δ : S ^ n)
+        → (C : Formula S (4 + n)) (γ δ : Vec S n)
         → Local p (Codes.Code C γ) (Codes.Code C δ)
         → Local p (Codes.Code (negCode C) γ) (Codes.Code (negCode C) δ)
       negative-code p hp C γ δ agree q hq = Codes.neg-reading C γ q
         ∙ negative-local p hp (Codes.Code C γ) (Codes.Code C δ) agree q hq
         ∙ sym (Codes.neg-reading C δ q)
 
-      conjunction-code : ∀ {n} (p : S) (C D : Formula S (4 + n)) (γ δ : S ^ n)
+      conjunction-code : ∀ {n} (p : S) (C D : Formula S (4 + n)) (γ δ : Vec S n)
         → Local p (Codes.Code C γ) (Codes.Code C δ)
         → Local p (Codes.Code D γ) (Codes.Code D δ)
         → Local p (Codes.Code (C ∧̇ D) γ) (Codes.Code (C ∧̇ D) δ)
       conjunction-code p C D γ δ left right q hq = cong₂ _⊓_ (left q hq) (right q hq)
 
       implication-code : ∀ {n} (p : S) → ⟨ p ∈ˢ B ⟩
-        → (C D : Formula S (4 + n)) (γ δ : S ^ n)
+        → (C D : Formula S (4 + n)) (γ δ : Vec S n)
         → Local p (Codes.Code C γ) (Codes.Code C δ)
         → Local p (Codes.Code D γ) (Codes.Code D δ)
         → Local p (Codes.Code (impCode C D) γ) (Codes.Code (impCode C D) δ)
       implication-code p hp C D γ δ left right = negative-code p hp (C ∧̇ negCode D) γ δ
         (conjunction-code p C (negCode D) γ δ left (negative-code p hp D γ δ right))
 
-      all-code : ∀ {n} (p : S) (C : Formula S (5 + n)) (γ δ : S ^ n)
+      all-code : ∀ {n} (p : S) (C : Formula S (5 + n)) (γ δ : Vec S n)
         → ((x : S) → ⟨ Name B x ⟩ → Local p (Codes.Code C (x ∷ γ)) (Codes.Code C (x ∷ δ)))
         → Local p (Codes.Code (allCode C) γ) (Codes.Code (allCode C) δ)
       all-code p C γ δ agree q hq = Codes.all-reading C γ q ∙ ⇔toPath
@@ -83,7 +83,7 @@ module WithOperations
         ∙ sym (Codes.all-reading C δ q)
 
       exists-code : ∀ {n} (p : S) → ⟨ p ∈ˢ B ⟩
-        → (C : Formula S (5 + n)) (γ δ : S ^ n)
+        → (C : Formula S (5 + n)) (γ δ : Vec S n)
         → ((x : S) → ⟨ Name B x ⟩ → Local p (Codes.Code C (x ∷ γ)) (Codes.Code C (x ∷ δ)))
         → Local p (Codes.Code (negCode (allCode (negCode C))) γ)
           (Codes.Code (negCode (allCode (negCode C))) δ)
@@ -118,39 +118,39 @@ module WithOperations
       module Compiled = Codes.WithConstants K ι
       private module Source = At K ι
 
-      Named : ∀ {n} → S ^ n → Type ℓ
+      Named : ∀ {n} → Vec S n → Type ℓ
       Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
 
-      Equated : ∀ {n} → S → S ^ n → S ^ n → Type ℓ
+      Equated : ∀ {n} → S → Vec S n → Vec S n → Type ℓ
       Equated {n} p γ δ = (i : Fin n) → ⟨ EqForce B R z p (lookup i γ) (lookup i δ) ⟩
 
       private
-        push-named : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        push-named : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         push-named γ named x hx zero = hx
         push-named γ named x hx (suc i) = named i
 
-        push-equated : ∀ {n} (p : S) → ⟨ p ∈ˢ B ⟩ → (γ δ : S ^ n)
+        push-equated : ∀ {n} (p : S) → ⟨ p ∈ˢ B ⟩ → (γ δ : Vec S n)
           → Equated p γ δ → (x : S) → ⟨ Name B x ⟩ → Equated p (x ∷ γ) (x ∷ δ)
         push-equated p hp γ δ equal x hx zero = Equality.reflexive p x hp hx
         push-equated p hp γ δ equal x hx (suc i) = equal i
 
-        term-name : ∀ {n} (t : Term K n) (γ : S ^ n) → Named γ → ⟨ Name B (Source.⟦ t ⟧ γ) ⟩
+        term-name : ∀ {n} (t : Term K n) (γ : Vec S n) → Named γ → ⟨ Name B (Source.⟦ t ⟧ γ) ⟩
         term-name (con c) γ named = constants c
         term-name (var i) γ named = named i
 
-        term-equated : ∀ {n} (t : Term K n) (γ δ : S ^ n) (p : S) → ⟨ p ∈ˢ B ⟩
+        term-equated : ∀ {n} (t : Term K n) (γ δ : Vec S n) (p : S) → ⟨ p ∈ˢ B ⟩
           → Equated p γ δ → ⟨ EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ t ⟧ δ) ⟩
         term-equated (con c) γ δ p hp equal = Equality.reflexive p (ι c) hp (constants c)
         term-equated (var i) γ δ p hp equal = equal i
 
-        term-lower : ∀ {n} (t : Term K n) (γ δ : S ^ n) → Named γ → Named δ
+        term-lower : ∀ {n} (t : Term K n) (γ δ : Vec S n) → Named γ → Named δ
           → (p : S) → ⟨ p ∈ˢ B ⟩ → Equated p γ δ → (q : S) → ⟨ Below B R z q p ⟩
           → ⟨ EqForce B R z q (Source.⟦ t ⟧ γ) (Source.⟦ t ⟧ δ) ⟩
         term-lower t γ δ left right p hp equal q hq = Equality.equality-lower
           (Source.⟦ t ⟧ γ) (Source.⟦ t ⟧ δ) (term-name t γ left) (term-name t δ right)
           p q hp hq (term-equated t γ δ p hp equal)
 
-        membership-local : ∀ {n} (t u : Term K n) (γ δ : S ^ n) → Named γ → Named δ
+        membership-local : ∀ {n} (t u : Term K n) (γ δ : Vec S n) → Named γ → Named δ
           → (p : S) → ⟨ p ∈ˢ B ⟩ → Equated p γ δ
           → Local p (Compiled.Forces (t ∈̇ u) γ) (Compiled.Forces (t ∈̇ u) δ)
         membership-local t u γ δ left right p hp equal q hq = Compiled.mem-reading t u γ q
@@ -159,7 +159,7 @@ module WithOperations
             (term-lower t γ δ left right p hp equal q hq) (term-lower u γ δ left right p hp equal q hq)
           ∙ sym (Compiled.mem-reading t u δ q)
 
-      forces-congr-below : ∀ {n} (φ : Formula K n) (γ δ : S ^ n) → Named γ → Named δ
+      forces-congr-below : ∀ {n} (φ : Formula K n) (γ δ : Vec S n) → Named γ → Named δ
         → (p : S) → ⟨ p ∈ˢ B ⟩ → Equated p γ δ
         → Local p (Compiled.Forces φ γ) (Compiled.Forces φ δ)
       forces-congr-below (t ∈̇ u) γ δ left right p hp equal = membership-local t u γ δ left right p hp equal

@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckBounded {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckBounded {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below )
@@ -23,7 +23,7 @@ import Forcing.FormulaRegularity
 import Forcing.FormulaTransport
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -64,12 +64,12 @@ module WithOperations
       private module Source = At K ι
 
       private
-        weaken-reading : ∀ {n} (t : Term K n) (a : S) (γ : S ^ n)
+        weaken-reading : ∀ {n} (t : Term K n) (a : S) (γ : Vec S n)
           → Source.⟦ Compiled.weaken t ⟧ (a ∷ γ) ≡ Source.⟦ t ⟧ γ
         weaken-reading (con c) a γ = refl
         weaken-reading (var i) a γ = refl
 
-      module AtTerm {n} (γ : S ^ n) (named : Named γ) (t : Term K n) (b x : S)
+      module AtTerm {n} (γ : Vec S n) (named : Named γ) (t : Term K n) (b x : S)
         (hb : ⟨ b ∈ˢ B ⟩) (atX : Source.⟦ t ⟧ γ ≡ Checks.check b x) where
 
         private
@@ -157,7 +157,7 @@ module WithOperations
           target = ∃[ r ∶ S ] Below B R z r q ⊓ SomeChecked φ r
 
           at-name : (r : S) → ⟨ Below B R z r q ⟩
-            → Σ[ a ∈ S ] ⟨ Name B a ⊓ Forces (memberFormula ∧̇ φ) (a ∷ γ) r ⟩
+            → Σ[ a ∶ S ] ⟨ Name B a ⊓ Forces (memberFormula ∧̇ φ) (a ∷ γ) r ⟩
             → ⟨ target ⟩
           at-name r hr (a , ha , member , body) = map₁
             (λ { (s , hs , found) → s , Conditions.below-trans q r s (fst hq) hs hr ,

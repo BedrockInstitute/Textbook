@@ -5377,3 +5377,34 @@ module inputs, and the private Collection supplier of fullness.
 `dev/forcing-acceptance/acceptance.py verify` reports 409 sources,
 33 requirements and no problems. Ten sources lost a redundant blank line at
 end of file; the gate was then recorded by `acceptance.py regress`.
+
+## Main merge and K15 semantic independence on 2026-10-06
+
+The branch merged main at `57a061dd` without conflicts. Main generalizes
+`ZFStructure` over a truth-value type, names the proposition-valued instance
+`ZFStructureₕ`, renames `hPropStructure` to `hPropView`, moves `Transitive`
+into that view, replaces `S ^ n` by `Vec S n`, and writes Sigma binders as
+`Σ[ x ∶ A ] B`. The research tree was adapted mechanically to these
+interfaces. `Compatibility.AlgebraSemantics` keeps its own historical
+`_^_`; the two modules using the structure-level `Transitive` now use the
+view's form. No proof was weakened and no assumption added. The Outcrop
+submodule follows main at `8fda3ac`; its compiler identity matched the
+installed build, so no rebuild was needed.
+
+K15 adds eight modules. Five port the archived K1 comparisons of pairs,
+ordinals, injections, cardinals, omega and power sets from the historical
+vocabulary to the current `Compatibility.CardinalSyntax` at the constructible
+structure. `K15.LOmegaContinuum` re-expresses the unchanged `L⊨GCH` as the
+historical GCH-omega sentence. `K15.LContinuum` aligns it with the native
+`OmegaContinuum` and derives the native Continuum sentence for L as an
+ordinary ZFC model. `K15.SemanticIndependence` defines an ordinary ZFC model
+of a sentence and returns `ch-independence`: L satisfies `CH` and the Cohen
+quotient of K14 satisfies `CH ⇒̇ ⊥̇`, for one shared sentence and the same
+ZFC axiom sentences. `gch-omega-independence` does the same for the omega
+instance of GCH. Each module's only assumption is LEM (ℓ-suc ℓ).
+
+All 417 sources pass `dev/forcing-acceptance/acceptance.py regress` in
+696.8 wall seconds with retained interfaces; no log contains a warning,
+error or unsolved goal. `verify` reports 37 requirements and no problems.
+The integration gates of the original K15 description apply when these
+results enter `src/` and remain part of production integration.

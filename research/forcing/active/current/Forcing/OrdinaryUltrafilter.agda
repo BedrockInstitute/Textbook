@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryUltrafilter {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryUltrafilter {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Filter )
@@ -23,7 +23,7 @@ import Forcing.OrdinaryTheory
 import Forcing.Foundation
 import FOL.Semantics
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
@@ -54,7 +54,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         open Interpreted public using ( module Values; module Model; module Logical; termName )
 
         abstract
-          supplied-fullness : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n)
+          supplied-fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n)
             → Values.Formulas.Named γ → ⟨ Interpreted.FormulaValues.Fullness φ γ ⟩
           supplied-fullness φ γ named =
             Forcing.FormulaFullness.WithOperations.AtAlgebra.WithConstants.WithWitnesses.fullness 𝒮

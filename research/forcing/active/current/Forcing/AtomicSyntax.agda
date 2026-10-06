@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt; Entry; entryAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -32,7 +32,7 @@ tripleAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 tripleAt q p s t = ∃̇ (kPairAt zero (suc s) (suc t)
   ∧̇ kPairAt (suc q) (suc p) zero)
 
-triple-reading : ∀ {n} (q p s t : Fin n) (γ : S ^ n)
+triple-reading : ∀ {n} (q p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ tripleAt q p s t)
     ≡ Triple (lookup q γ) (lookup p γ) (lookup s γ) (lookup t γ)
 triple-reading q p s t γ = refl
@@ -44,7 +44,7 @@ relAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 relAt F p s t = ∃̇ (tripleAt zero (suc p) (suc s) (suc t)
   ∧̇ (var zero ∈̇ var (suc F)))
 
-rel-reading : ∀ {n} (F p s t : Fin n) (γ : S ^ n)
+rel-reading : ∀ {n} (F p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ relAt F p s t)
     ≡ Rel (lookup F γ) (lookup p γ) (lookup s γ) (lookup t γ)
 rel-reading F p s t γ = refl
@@ -56,7 +56,7 @@ belowAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Formula 
 belowAt B R z q p = (var q ∈̇ var B)
   ∧̇ ((¬̇ (var q ≐ var z)) ∧̇ entryAt q p R)
 
-below-reading : ∀ {n} (B R z q p : Fin n) (γ : S ^ n)
+below-reading : ∀ {n} (B R z q p : Fin n) (γ : Vec S n)
   → (γ ⊨ belowAt B R z q p)
     ≡ Below (lookup B γ) (lookup R γ) (lookup z γ) (lookup q γ) (lookup p γ)
 below-reading B R z q p γ = refl
@@ -81,7 +81,7 @@ matchWitnessAt k B R z F q a t = ∃̇ (∃̇ (∃̇
   ∧̇ (entryAt (suc (suc zero)) zero (shift₃ R)
   ∧̇ orientedRelAt k (shift₃ F) (suc (suc zero)) (shift₃ a) (suc zero))))))
 
-matchWitness-reading : ∀ {n} (k : Bool) (B R z F q a t : Fin n) (γ : S ^ n)
+matchWitness-reading : ∀ {n} (k : Bool) (B R z F q a t : Fin n) (γ : Vec S n)
   → (γ ⊨ matchWitnessAt k B R z F q a t)
     ≡ MatchWitness k (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup F γ) (lookup q γ) (lookup a γ) (lookup t γ)
@@ -101,7 +101,7 @@ matchAt k B R z F p s t = ∀̇ (∀̇
       matchWitnessAt k (shift₃ B) (shift₃ R) (shift₃ z) (shift₃ F)
         zero (suc (suc zero)) (shift₃ t))))))
 
-match-reading : ∀ {n} (k : Bool) (B R z F p s t : Fin n) (γ : S ^ n)
+match-reading : ∀ {n} (k : Bool) (B R z F p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ matchAt k B R z F p s t)
     ≡ Match k (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup F γ) (lookup p γ) (lookup s γ) (lookup t γ)
@@ -120,7 +120,7 @@ bisimAt B R z F = ∀̇ (∀̇ (∀̇
     matchAt true (shift₃ B) (shift₃ R) (shift₃ z) (shift₃ F)
       (suc (suc zero)) zero (suc zero)))))
 
-bisim-reading : ∀ {n} (B R z F : Fin n) (γ : S ^ n)
+bisim-reading : ∀ {n} (B R z F : Fin n) (γ : Vec S n)
   → (γ ⊨ bisimAt B R z F)
     ≡ Bisim (lookup B γ) (lookup R γ) (lookup z γ) (lookup F γ)
 bisim-reading B R z F γ = refl
@@ -132,7 +132,7 @@ eqForceAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n 
 eqForceAt B R z p s t = (var p ∈̇ var B) ∧̇ (∃̇
   (bisimAt (suc B) (suc R) (suc z) zero ∧̇ relAt zero (suc p) (suc s) (suc t)))
 
-eqForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : S ^ n)
+eqForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ eqForceAt B R z p s t)
     ≡ EqForce (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup p γ) (lookup s γ) (lookup t γ)
@@ -152,7 +152,7 @@ memForceAt B R z p s t = (var p ∈̇ var B) ∧̇ (∀̇
     ∧̇ eqForceAt (shift₄ B) (shift₄ R) (shift₄ z)
       (suc (suc zero)) (shift₄ s) (suc zero)))))))))
 
-memForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : S ^ n)
+memForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ memForceAt B R z p s t)
     ≡ MemForce (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup p γ) (lookup s γ) (lookup t γ)
@@ -170,7 +170,7 @@ stepAt B R z X F q = (var q ∈̇ var X) ∧̇ (∀̇ (∀̇ (∀̇
     matchAt true (shift₃ B) (shift₃ R) (shift₃ z) (shift₃ F)
       (suc (suc zero)) zero (suc zero))))))
 
-step-reading : ∀ {n} (B R z X F q : Fin n) (γ : S ^ n)
+step-reading : ∀ {n} (B R z X F q : Fin n) (γ : Vec S n)
   → (γ ⊨ stepAt B R z X F q)
     ≡ Step (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup X γ) (lookup F γ) (lookup q γ)
@@ -179,7 +179,7 @@ step-reading B R z X F q γ = refl
 postAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
 postAt B R z X F = ∀̇∈ (var F) (stepAt (suc B) (suc R) (suc z) (suc X) (suc F) zero)
 
-post-reading : ∀ {n} (B R z X F : Fin n) (γ : S ^ n)
+post-reading : ∀ {n} (B R z X F : Fin n) (γ : Vec S n)
   → (γ ⊨ postAt B R z X F)
     ≡ (∀[ q ∶ S ] (q ∈ˢ lookup F γ)
       ⇒ Step (lookup B γ) (lookup R γ) (lookup z γ) (lookup X γ) (lookup F γ) q)

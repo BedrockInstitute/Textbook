@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.EnumerationStep {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.EnumerationStep {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading; instantiate; instantiate-reading )
@@ -17,7 +17,7 @@ open import Forcing.OrdinaryChoice 𝒮 using ( Selected )
 open import Forcing.RecursionSyntax 𝒮 using ( Domain; Compatible; Operator; Result )
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Covered : S → S → S → hProp ℓ
@@ -43,7 +43,7 @@ residualAt : ∀ {n} → S → Fin n → Fin n → Fin n → Formula S n
 residualAt A F i T = ∀̇ (((var zero ∈̇ var (suc T)) ⇒̇ bodyAt A (suc F) (suc i) zero)
   ∧̇ (bodyAt A (suc F) (suc i) zero ⇒̇ (var zero ∈̇ var (suc T))))
 
-body-reading : ∀ {n} (A : S) (F i y : Fin n) (γ : S ^ n)
+body-reading : ∀ {n} (A : S) (F i y : Fin n) (γ : Vec S n)
   → (γ ⊨ bodyAt A F i y) ≡ Body A (lookup F γ) (lookup i γ) (lookup y γ)
 body-reading A F i y γ = refl
 

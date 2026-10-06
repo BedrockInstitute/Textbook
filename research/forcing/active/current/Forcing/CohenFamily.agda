@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenFamily {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenFamily {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
@@ -29,7 +29,7 @@ import Forcing.Coding
 import Forcing.FunctionSyntax
 import Forcing.Fibers
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -50,7 +50,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module AtGeneric (U : S → hProp ℓ) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       module Extension = Quotients.AtGeneric lem Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
-      private module Model = hPropStructure Extension.structure
+      private module Model = hPropView Extension.structure
       private module Codes = Forcing.Coding Extension.structure
       private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure
       private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id
@@ -78,7 +78,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       private module Agreement = Presentation.Along Constructor.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Constructor.Extension.value-membership s t))
 
       private
-        with-membership : (Extension.Carrier → Extension.Carrier → hProp ℓ) → ZFStructure ℓ
+        with-membership : (Extension.Carrier → Extension.Carrier → hProp ℓ) → ZFStructureₕ ℓ
         with-membership = Presentation.with-membership
 
         membership-agreement : (x y : Extension.Carrier)

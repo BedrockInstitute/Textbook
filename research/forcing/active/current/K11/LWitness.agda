@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LWitness {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics
 open import L.Constructible {ℓ} using ( 𝒮ʟ; Lset; isL; Lset→isL )
@@ -18,7 +18,7 @@ open import Cubical.HITs.CumulativeHierarchy.Properties
   using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; ∈∈ₛ; ∈ₛ⟪_⟫↪_ )
 import Cubical.HITs.PropositionalTruncation as Truncation
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 private module Semantics = FOL.Semantics 𝒮ʟ
 open Semantics.At S id using ( _⊨_ )
 
@@ -48,11 +48,11 @@ module For {n : ℕ} (φ : Formula S (suc n)) (γ : Vec S n) where
     ; reading = λ _ → refl }
 
   nonempty : ⟨ SatEx φ γ ⟩
-    → Truncation.∥ Σ[ x ∈ Candidate ] ⟨ predicate x ⟩ ∥₁
+    → Truncation.∥ Σ[ x ∶ Candidate ] ⟨ predicate x ⟩ ∥₁
   nonempty h = Truncation.map into (pickWitness φ γ h)
     where
-    into : Σ[ x ∈ S ] (⟨ fst x ∈ Lset α ⟩ × ⟨ (x ∷ γ) ⊨ φ ⟩)
-      → Σ[ x ∈ Candidate ] ⟨ predicate x ⟩
+    into : Σ[ x ∶ S ] (⟨ fst x ∈ Lset α ⟩ × ⟨ (x ∷ γ) ⊨ φ ⟩)
+      → Σ[ x ∶ Candidate ] ⟨ predicate x ⟩
     into (x , hx , hφ) = fst f
       , subst (λ y → ⟨ (y ∷ γ) ⊨ φ ⟩) (sym q) hφ
       where
@@ -60,7 +60,7 @@ module For {n : ℕ} (φ : Formula S (suc n)) (γ : Vec S n) where
       q : element (fst f) ≡ x
       q = Σ≡Prop (λ y → ⟨ isL y ⟩isProp) (snd f)
 
-  witness : ⟨ SatEx φ γ ⟩ → Σ[ x ∈ S ] ⟨ (x ∷ γ) ⊨ φ ⟩
+  witness : ⟨ SatEx φ γ ⟩ → Σ[ x ∶ S ] ⟨ (x ∷ γ) ⊨ φ ⟩
   witness h = element (fst selected) , fst (snd selected)
     where
     selected = leastOfFormula (stageOrder α oα) presented lem (nonempty h)
@@ -71,5 +71,5 @@ module For {n : ℕ} (φ : Formula S (suc n)) (γ : Vec S n) where
     (⟨ SatEx φ γ ⟩isProp h k)
 
 select : ∀ {n} (φ : Formula S (suc n)) (γ : Vec S n)
-  → ⟨ SatEx φ γ ⟩ → Σ[ x ∈ S ] ⟨ (x ∷ γ) ⊨ φ ⟩
+  → ⟨ SatEx φ γ ⟩ → Σ[ x ∶ S ] ⟨ (x ∷ γ) ⊨ φ ⟩
 select φ γ = For.witness φ γ

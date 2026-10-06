@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrderTypeFunctions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrderTypeFunctions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
@@ -19,7 +19,7 @@ import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 import Forcing.WellOrderCollapse
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -36,7 +36,7 @@ module FromTheory
     where
     module Order = Collapses.On D W order
 
-    build : Σ[ F ∈ S ] ⟨ Collapse D W F ⊓ Range A F ⟩ → ⟨ CardinalLE D A ⟩
+    build : Σ[ F ∶ S ] ⟨ Collapse D W F ⊓ Range A F ⟩ → ⟨ CardinalLE D A ⟩
     build (F , collapsed , range) = ∣ Graph.graph , Graph.function total unique , injective ∣₁
       where
       module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed))
@@ -69,7 +69,7 @@ module FromTheory
     where
     module Order = Collapses.On D W order
 
-    build : Σ[ F ∈ S ] ⟨ Collapse D W F ⊓ Range A F ⟩
+    build : Σ[ F ∶ S ] ⟨ Collapse D W F ⊓ Range A F ⟩
       → ⟨ CardinalLE A B ⟩
     build (F , collapsed , range) = ∣ Inverse.graph , Inverse.function total unique , injective ∣₁
       where

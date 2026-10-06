@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OmegaContinuum {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OmegaContinuum {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -27,7 +27,7 @@ import Forcing.OrdinaryCardinals
 import Forcing.Cantor
 import Forcing.Continuum
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 OmegaContinuum : hProp ℓ
 OmegaContinuum = ∀[ ω ∶ S ] ∀[ P ∶ S ] (NaturalNumbers ω ⊓ Power P ω) ⇒
@@ -72,7 +72,7 @@ module FromTheory
     P = Cantor.power ω
     H = Hartogs.hartogs ω
 
-    witness : Σ[ D ∈ S ] ⟨ SuccessorCardinal D ω ⊓ (CardinalLE P D ⊓ CardinalLE D P) ⟩
+    witness : Σ[ D ∶ S ] ⟨ SuccessorCardinal D ω ⊓ (CardinalLE P D ⊓ CardinalLE D P) ⟩
       → ⟨ HartogsContinuum ⟩
     witness (D , successor , bound , reverse) =
       ∣ ω , ∣ P , ∣ H , Naturals.omega-natural , Cantor.power-law ω , Hartogs.hartogs-law ω ,

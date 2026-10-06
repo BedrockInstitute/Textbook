@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameHereditary {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameHereditary {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.Names 𝒮 using ( Name; SupportEntry )
 open import Forcing.NameWeights 𝒮 using ( Child )
@@ -17,7 +17,7 @@ import Forcing.NameFamilies
 import Forcing.NameWeights
 import Forcing.NameConstruction
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Shape : S → S → hProp ℓ
 Shape B t = ∀[ q ∶ S ] (q ∈ˢ t) ⇒ (∃[ a ∶ S ] ∃[ b ∶ S ] KPair q a b ⊓ (b ∈ˢ B))

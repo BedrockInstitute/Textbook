@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InfinityForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InfinityForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
@@ -25,7 +25,7 @@ import Forcing.ConditionOrder
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Infinity 𝒮 using ( Successor; Inductive; HasInfinity )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -109,7 +109,7 @@ module WithOperations
           V = Checks.check b s
           hV : ⟨ Name B V ⟩
           hV = Checks.check-name B b s hb
-          left right : S ^ 3
+          left right : Vec S 3
           left = V ∷ a ∷ W ∷ []
           right = V ∷ X ∷ W ∷ []
           same : Congruence.Equated p left right

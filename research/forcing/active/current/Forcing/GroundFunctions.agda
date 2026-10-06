@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GroundFunctions {ℓ} (𝒮 𝒩 : ZFStructure ℓ) where
+module Forcing.GroundFunctions {ℓ} (𝒮 𝒩 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( KPair; Entry )
 open import Forcing.FunctionSyntax 𝒮 using ( Relation; Function; Injection; CardinalLE )
 import Forcing.Coding
 import Forcing.FunctionSyntax
 import Forcing.PairProperties
 
-open hPropStructure 𝒮
-private module Model = hPropStructure 𝒩
+open hPropView 𝒮
+private module Model = hPropView 𝒩
 private module Codes = Forcing.Coding 𝒩
 private module Targets = Forcing.FunctionSyntax 𝒩
 

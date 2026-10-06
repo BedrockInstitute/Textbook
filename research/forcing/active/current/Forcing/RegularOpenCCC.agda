@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenCCC {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenCCC {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -22,7 +22,7 @@ import Forcing.RegularOpenCompletion
 import Forcing.BooleanOrder
 import Forcing.ChainConditionTransfer
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -73,8 +73,8 @@ module FromTheory
         hp = positive u p hu memberU
         hq = positive v q hv memberV
 
-        common : Σ[ r ∈ S ] ⟨ Below B R z r p ⊓ Below B R z r q ⟩
-          → Σ[ s ∈ S ] ⟨ Below C T w s u ⊓ Below C T w s v ⟩
+        common : Σ[ r ∶ S ] ⟨ Below B R z r p ⊓ Below B R z r q ⟩
+          → Σ[ s ∶ S ] ⟨ Below C T w s u ⊓ Below C T w s v ⟩
         common (r , hrp , hrq) = fst (Completion.principal r) ,
           (snd (Completion.principal r) , nonzero , belowU) ,
           (snd (Completion.principal r) , nonzero , belowV)

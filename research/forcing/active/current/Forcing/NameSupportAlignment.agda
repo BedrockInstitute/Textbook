@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameSupportAlignment {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameSupportAlignment {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; unary; unary-reading )
@@ -20,7 +20,7 @@ import Forcing.OrdinaryOperations
 import Forcing.NameWeights
 import Forcing.Names
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 childAtˢ : ∀ {k} → Fin k → Fin k → Fin k → Formula S k
@@ -33,7 +33,7 @@ childΔ w n x =
 Δ₀-childAtˢ : ∀ {k} (x n w : Fin k) → Δ₀ (childAtˢ x n w)
 Δ₀-childAtˢ x n w = checkΔ₀ (childAtˢ x n w) tt
 
-childAtˢ-reading : ∀ {k} (x n w : Fin k) (γ : S ^ k)
+childAtˢ-reading : ∀ {k} (x n w : Fin k) (γ : Vec S k)
                  → (γ ⊨ childAtˢ x n w)
                  ≡ childΔ (lookup w γ) (lookup n γ) (lookup x γ)
 childAtˢ-reading x n w γ = refl
@@ -48,7 +48,7 @@ weightΔ n x b = ⋁ S (λ e → (e ∈ˢ n) ⊓ isKPairΔ e x b)
 Δ₀-weightAtˢ : ∀ {k} (b n x : Fin k) → Δ₀ (weightAtˢ b n x)
 Δ₀-weightAtˢ b n x = checkΔ₀ (weightAtˢ b n x) tt
 
-weightAtˢ-reading : ∀ {k} (b n x : Fin k) (γ : S ^ k)
+weightAtˢ-reading : ∀ {k} (b n x : Fin k) (γ : Vec S k)
                   → (γ ⊨ weightAtˢ b n x)
                   ≡ weightΔ (lookup n γ) (lookup x γ) (lookup b γ)
 weightAtˢ-reading b n x γ = refl
@@ -121,5 +121,5 @@ module FromZFC (model : OrdinaryZFC) where
       weight-agreement n x = cong join
         (Σ≡Prop (λ A → ⟨ A ⊆ˢ W ⟩isProp) (coefficients-agreement n x))
         where
-        join : (Σ[ A ∈ S ] ⟨ A ⊆ˢ W ⟩) → Pt W
+        join : (Σ[ A ∶ S ] ⟨ A ⊆ˢ W ⟩) → Pt W
         join (A , bounded) = CodedComplete.supᴮ complete A bounded

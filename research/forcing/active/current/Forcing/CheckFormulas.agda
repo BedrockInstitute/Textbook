@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CheckFormulas {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CheckFormulas {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∨̇_; _⇒̇_; ⊥̇ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
@@ -22,7 +22,7 @@ import Forcing.CheckSuccessors
 import Forcing.FormulaInference
 open import Forcing.Infinity 𝒮 using ( Empty; Successor )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -48,7 +48,7 @@ module WithOperations
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
-    empty-forcing : ∀ {n} (γ : S ^ n) (eᵢ : Fin n) (b e p : S)
+    empty-forcing : ∀ {n} (γ : Vec S n) (eᵢ : Fin n) (b e p : S)
       → lookup eᵢ γ ≡ Checks.check b e → ⟨ Empty e ⟩ → ⟨ Forces (emptyAt eᵢ) γ p ⟩
     empty-forcing γ eᵢ b e p atE empty = subst ⟨_⟩
       (sym (Inference.Clauses.universal-reading ((var zero ∈̇ var (suc eᵢ)) ⇒̇ ⊥̇) γ p))
@@ -57,7 +57,7 @@ module WithOperations
           (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc eᵢ)) (a ∷ γ) q
             ∙ cong (MemForce B R z q a) atE) member))))
 
-    module AtNames {n} (γ : S ^ n) (xᵢ sᵢ : Fin n) (b x s : S)
+    module AtNames {n} (γ : Vec S n) (xᵢ sᵢ : Fin n) (b x s : S)
       (atX : lookup xᵢ γ ≡ Checks.check b x) (atS : lookup sᵢ γ ≡ Checks.check b s) where
 
       private

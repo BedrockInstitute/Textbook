@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K10.LWellOrder {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_ )
 open import FOL.Semantics using ( presented )
 import FOL.Semantics
@@ -20,7 +20,7 @@ open import Forcing.WellOrder 𝒮ʟ using ( WellOrder; HasWellOrder )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
 open import V.Coding {ℓ} using ( pr )
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 open import FOL.ZFModel 𝒮ʟ using ( _⊆ˢ_ )
 open FOL.Semantics.At 𝒮ʟ S id using ( _⊨_ )
 
@@ -67,7 +67,7 @@ module OnSet (A : S) where
       → ⟨ ∃[ x ∶ S ] (x ∈ˢ D) ⊓ (∀[ y ∶ S ] (y ∈ˢ D) ⇒ (Entry y x W ⇒ ⊥ {ℓ-suc ℓ})) ⟩
     minimum D contained inhabited = ∣ elt m , fst least , no-predecessor ∣₁
       where
-      candidates : ∥ Σ[ n ∈ Mem (Lset B.boundOrd) ] ⟨ Cell D n ⟩ ∥₁
+      candidates : ∥ Σ[ n ∶ Mem (Lset B.boundOrd) ] ⟨ Cell D n ⟩ ∥₁
       candidates = map₁ (λ { (x , hx) → (fst x , bounded x (contained x hx)) , hx }) inhabited
       least-data = leastOfFormula B.boundOrder (definedCell D) lem candidates
       m = fst least-data

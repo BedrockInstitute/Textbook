@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenUltrafilter {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 import FOL.ZFModel
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
@@ -20,7 +20,7 @@ import Forcing.OrdinaryOperations
 import Forcing.BooleanOrder
 import Forcing.InternalBooleanSupplier
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 open FOL.ZFModel 𝒮ʟ using ( _⊆ˢ_ )
 
 private
@@ -50,7 +50,7 @@ abstract
   exists = Forcing.InternalBooleanSupplier.FromZFC.AtAlgebra.exists 𝒮ʟ model lem B lattice complement
     (K10.LCohenCompletion.nontrivial lem)
 
-  selected : Σ[ U ∈ S ] ⟨ Predicate U ⟩
+  selected : Σ[ U ∶ S ] ⟨ Predicate U ⟩
   selected = K11.LWitness.select lem formula [] exists
 
 U : S

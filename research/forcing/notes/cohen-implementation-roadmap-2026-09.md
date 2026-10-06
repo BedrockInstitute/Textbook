@@ -1,7 +1,7 @@
 # Trophy 3: construct an ordinary model of ZFC + not CH
 
-The current K10-K14 research interfaces are accepted at the 409-source gate.
-See [the current scope and verification](../reports/VALIDATION.md#research-acceptance-for-k10-k14). Earlier checkpoint
+The current K10-K15 research interfaces are accepted at the 417-source gate.
+See [the current scope and verification](../reports/VALIDATION.md#main-merge-and-k15-semantic-independence-on-2026-10-06). Earlier checkpoint
 statements below remain historical evidence at their stated revisions.
 
 Integration updated: 2026-10-04. The owner requested retaining the original

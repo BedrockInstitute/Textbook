@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NamePredicateAlignment {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NamePredicateAlignment {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Cubical.Induction.WellFounded using ( WellFounded )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.Names 𝒮 using ( Name )
@@ -16,7 +16,7 @@ import Forcing.PairProperties
 import Forcing.NameHereditary
 import Compatibility.NameRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (accessible : WellFounded _∈ᵗ_) where
 

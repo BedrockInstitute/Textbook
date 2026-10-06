@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ChainCondition {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ChainCondition {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( entryAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Compatible : S → S → S → S → S → hProp ℓ
 Compatible B R z p q = ∃[ r ∶ S ] Below B R z r p ⊓ Below B R z r q
@@ -56,27 +56,27 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  positive-reading : ∀ {n} (B z p : Fin n) (γ : S ^ n)
+  positive-reading : ∀ {n} (B z p : Fin n) (γ : Vec S n)
     → (γ ⊨ positiveAt B z p) ≡ Positive (lookup B γ) (lookup z γ) (lookup p γ)
   positive-reading B z p γ = refl
 
-  below-reading : ∀ {n} (B R z r p : Fin n) (γ : S ^ n)
+  below-reading : ∀ {n} (B R z r p : Fin n) (γ : Vec S n)
     → (γ ⊨ belowAt B R z r p) ≡ Below (lookup B γ) (lookup R γ) (lookup z γ) (lookup r γ) (lookup p γ)
   below-reading B R z r p γ = refl
 
-  compatible-reading : ∀ {n} (B R z p q : Fin n) (γ : S ^ n)
+  compatible-reading : ∀ {n} (B R z p q : Fin n) (γ : Vec S n)
     → (γ ⊨ compatibleAt B R z p q) ≡ Compatible (lookup B γ) (lookup R γ) (lookup z γ) (lookup p γ) (lookup q γ)
   compatible-reading B R z p q γ = refl
 
-  antichain-reading : ∀ {n} (B R z A : Fin n) (γ : S ^ n)
+  antichain-reading : ∀ {n} (B R z A : Fin n) (γ : Vec S n)
     → (γ ⊨ antichainAt B R z A) ≡ Antichain (lookup B γ) (lookup R γ) (lookup z γ) (lookup A γ)
   antichain-reading B R z A γ = refl
 
-  positive-subset-reading : ∀ {n} (B z A : Fin n) (γ : S ^ n)
+  positive-subset-reading : ∀ {n} (B z A : Fin n) (γ : Vec S n)
     → (γ ⊨ positiveSubsetAt B z A) ≡ PositiveSubset (lookup B γ) (lookup z γ) (lookup A γ)
   positive-subset-reading B z A γ = refl
 
-  countable-chain-reading : ∀ {n} (ω B R z : Fin n) (γ : S ^ n)
+  countable-chain-reading : ∀ {n} (ω B R z : Fin n) (γ : Vec S n)
     → (γ ⊨ countableChainAt ω B R z)
       ≡ CountableChainCondition (lookup ω γ) (lookup B γ) (lookup R γ) (lookup z γ)
   countable-chain-reading ω B R z γ = refl

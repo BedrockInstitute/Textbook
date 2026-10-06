@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Transitivity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Transitivity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 
-open hPropStructure 𝒮
-
+open hPropView 𝒮 hiding ( Transitive )
 Transitive : S → hProp ℓ
 Transitive A = ∀[ x ∶ S ] (x ∈ˢ A) ⇒ (∀[ y ∶ S ] (y ∈ˢ x) ⇒ (y ∈ˢ A))
 
@@ -21,6 +20,6 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  transitive-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  transitive-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ transitiveAt A) ≡ Transitive (lookup A γ)
   transitive-reading A γ = refl

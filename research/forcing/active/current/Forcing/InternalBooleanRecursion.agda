@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalBooleanRecursion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalBooleanRecursion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement )
 open import Forcing.RecursionSyntax 𝒮 using ( Result; module WithRelation )
@@ -18,7 +18,7 @@ import Forcing.InternalBooleanDecision
 import Forcing.RecursionRange
 import Forcing.AxiomSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -54,7 +54,7 @@ module FromTheory
       (((var zero ∈̇ var (suc H)) ⇒̇ ((var zero ∈̇ con B) ∧̇ joinedMemberAt (suc C) zero)) ∧̇
         (((var zero ∈̇ con B) ∧̇ joinedMemberAt (suc C) zero) ⇒̇ (var zero ∈̇ var (suc H))))
 
-    joined-reading : ∀ {n} (C H : Fin n) (γ : S ^ n)
+    joined-reading : ∀ {n} (C H : Fin n) (γ : Vec S n)
       → (γ ⊨ joinedAt C H) ≡ Joined (lookup C γ) (lookup H γ)
     joined-reading C H γ = refl
 

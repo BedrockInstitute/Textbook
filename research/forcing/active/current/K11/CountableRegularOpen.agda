@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module K11.CountableRegularOpen {ℓ} (𝒮 : ZFStructure ℓ) where
+module K11.CountableRegularOpen {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic; Positive )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -14,11 +14,11 @@ import Forcing.OrdinaryOperations
 import K11.GenericBridge
 import Forcing.RegularOpenGenericCorrespondence
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ)
   (enumeration : ℕ → S)
-  (covers : (x : S) → ∥ Σ[ n ∈ ℕ ] (enumeration n ≡ x) ∥₁) where
+  (covers : (x : S) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ x) ∥₁) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
   private module Supplied = K11.GenericBridge.WithSeparation 𝒮 lem enumeration covers Sets.hasSeparation

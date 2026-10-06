@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K10.LCollection {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ}
   using ( 𝒮ʟ; Lset; Lset-mono; Lset-layer; layer-trans; IsOrd )
 open import FOL.Semantics 𝒮ʟ using ( module At )
@@ -16,7 +16,7 @@ open import L.ExistentialReflection {ℓ} lem
 open import Forcing.Collection 𝒮ʟ using ( HasCollection )
 open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 open At S id using ( _⊨_ )
 
 hasCollection : HasCollection

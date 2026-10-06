@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.WellOrder {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.WellOrder {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 
-open hPropStructure 𝒮
+open hPropView 𝒮 hiding ( Transitive )
 open At S id using ( _⊨_ )
 
 Irreflexive : S → S → hProp ℓ
@@ -51,7 +51,7 @@ wellOrderAt A W =
     ∃̇ ((var zero ∈̇ var (suc zero)) ∧̇
       ∀̇∈ (var (suc zero)) (¬̇ entryAt zero (suc zero) (suc (suc (suc W)))))))))
 
-well-order-reading : ∀ {n} (A W : Fin n) (γ : S ^ n)
+well-order-reading : ∀ {n} (A W : Fin n) (γ : Vec S n)
   → (γ ⊨ wellOrderAt A W) ≡ WellOrder (lookup A γ) (lookup W γ)
 well-order-reading A W γ = refl
 

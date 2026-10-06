@@ -2,18 +2,18 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenRoundtripEntries {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenRoundtripEntries {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import Forcing.RegularOpenNames
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

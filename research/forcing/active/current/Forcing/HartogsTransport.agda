@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 
-module Forcing.HartogsTransport {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.HartogsTransport {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open import Forcing.HartogsSyntax 𝒮 using ( Hartogs )
 
 opaque

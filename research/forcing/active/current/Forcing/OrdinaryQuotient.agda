@@ -2,14 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryQuotient {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryQuotient {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -24,7 +23,7 @@ import Forcing.FormulaValueInterpretation
 import Forcing.Foundation
 import FOL.Semantics
 
-open hPropStructure 𝒮 using ( S; _∈ˢ_ )
+open hPropView 𝒮 using ( S; _∈ˢ_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -35,7 +34,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       (decides : (b : Pt B) → ⟨ U (fst b) ⊔ U (fst (Complement.¬ᴮ_ Cm b)) ⟩) where
 
       opaque
-        structure : ZFStructure ℓ
+        structure : ZFStructureₕ ℓ
         structure = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.structure
           𝒮 model lem B L Cm Kc R reading U filter decides
 
@@ -43,7 +42,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       Carrier = ZFStructure.S structure
 
       ValidName : Type ℓ
-      ValidName = Σ[ t ∈ S ] ⟨ Name B t ⟩
+      ValidName = Σ[ t ∶ S ] ⟨ Name B t ⟩
 
       opaque
         unfolding structure
@@ -52,7 +51,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         value = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.value
           𝒮 model lem B L Cm Kc R reading U filter decides
 
-        names : ∀ {n} → Vec ValidName n → S ^ n
+        names : ∀ {n} → Vec ValidName n → Vec S n
         names = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.names
           𝒮 model lem B L Cm Kc R reading U filter decides
 
@@ -66,10 +65,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       opaque
         unfolding structure
 
-        equality-reflects : (x y : Carrier) → ⟨ hPropStructure._≈ˢ_ structure x y ⟩ → x ≡ y
+        equality-reflects : (x y : Carrier) → ⟨ hPropView._≈ˢ_ structure x y ⟩ → x ≡ y
         equality-reflects x y h = h
 
-        equality-realizes : (x y : Carrier) → x ≡ y → ⟨ hPropStructure._≈ˢ_ structure x y ⟩
+        equality-realizes : (x y : Carrier) → x ≡ y → ⟨ hPropView._≈ˢ_ structure x y ⟩
         equality-realizes x y h = h
 
         inhabitant : Carrier
@@ -79,7 +78,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
         opaque
-          boolean-value : ∀ {n} → Formula K n → S ^ n → Pt B
+          boolean-value : ∀ {n} → Formula K n → Vec S n → Pt B
           boolean-value = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.WithConstants.Values.value
             𝒮 model lem B L Cm Kc R reading U filter decides K ν
 
@@ -113,13 +112,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Sentences = WithConstants ⊥₀ empty-name
       module Foundation = Forcing.Foundation structure
 
-      pure-value : ∀ {n} → PureFormula n → S ^ n → Pt B
+      pure-value : ∀ {n} → PureFormula n → Vec S n → Pt B
       pure-value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value 𝒮 model lem B L Cm Kc R reading
 
       opaque
         unfolding Sentences.boolean-value Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
 
-        pure-value-agreement : ∀ {n} (φ : PureFormula n) (γ : S ^ n)
+        pure-value-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec S n)
           → Sentences.boolean-value φ γ ≡ pure-value φ γ
         pure-value-agreement φ γ = Forcing.FormulaValueInterpretation.FromZFC.AtAlgebra.empty-interpretation-agreement
           𝒮 model lem B L Cm Kc R reading
@@ -137,7 +136,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         unfolding structure value names values Named.boolean-value
 
         literal-truth : ∀ {n} (φ : Formula Carrier n) (η : Vec Carrier n)
-          → ∥ Σ[ ψ ∈ Formula ValidName n ] Σ[ γ ∈ Vec ValidName n ]
+          → ∥ Σ[ ψ ∶ Formula ValidName n ] Σ[ γ ∶ Vec ValidName n ]
             (mapFo value ψ ≡ φ) × EnvVal γ η
             × (U (fst (Named.boolean-value ψ (names γ))) ≡ Literals._⊨_ η φ) ∥₁
         literal-truth {n} φ η = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.LiteralTruth.literal-truth

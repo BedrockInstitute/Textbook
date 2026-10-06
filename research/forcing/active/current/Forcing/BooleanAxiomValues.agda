@@ -2,12 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanAxiomValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanAxiomValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -28,7 +27,7 @@ import Forcing.BooleanReplacement
 import Forcing.BooleanChoice
 import Forcing.AxiomSyntax
 
-open hPropStructure 𝒮 using ( S; _∈ˢ_ )
+open hPropView 𝒮 using ( S; _∈ˢ_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -36,7 +35,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
     opaque
-      value : ∀ {n} → PureFormula n → S ^ n → Pt B
+      value : ∀ {n} → PureFormula n → Vec S n → Pt B
       value = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants.value
         𝒮 model lem B L Cm Kc R reading ⊥₀ (λ ()) (λ ())
 

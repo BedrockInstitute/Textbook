@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.CardinalSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Compatibility.CardinalSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ¬̇_; ∃̇_; ∀̇_
         ; ∀̇∈; ∃̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Ω : Type (ℓ-suc ℓ)

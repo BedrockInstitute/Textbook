@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Mixing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Mixing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; Below )
@@ -22,7 +22,7 @@ import Forcing.Names
 import Forcing.ConditionOrder
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -66,7 +66,7 @@ module WithOperations
       relationParameters d b (suc zero) = var b
       relationParameters d b (suc (suc zero)) = con R
 
-      relation-fits : ∀ {n} (d b : Fin n) (γ : S ^ n)
+      relation-fits : ∀ {n} (d b : Fin n) (γ : Vec S n)
         → Fits (relationParameters d b) γ (lookup d γ ∷ lookup b γ ∷ R ∷ [])
       relation-fits d b γ zero = refl
       relation-fits d b γ (suc zero) = refl
@@ -75,7 +75,7 @@ module WithOperations
       relationFormula : ∀ {n} → Fin n → Fin n → Formula S n
       relationFormula d b = instantiate (relationParameters d b) (entryAt zero (suc zero) (suc (suc zero)))
 
-      relation-reading : ∀ {n} (d b : Fin n) (γ : S ^ n)
+      relation-reading : ∀ {n} (d b : Fin n) (γ : Vec S n)
         → (γ ⊨ relationFormula d b) ≡ Entry (lookup d γ) (lookup b γ) R
       relation-reading d b γ = instantiate-reading (relationParameters d b)
         (entryAt zero (suc zero) (suc (suc zero))) γ
@@ -139,7 +139,7 @@ module WithOperations
           (snd (snd (subst ⟨_⟩ (entry-reading a d) entry)))
           where
           hd = fst (snd (subst ⟨_⟩ (entry-reading a d) entry))
-          first : Σ[ s ∈ S ] ⟨ ∃[ r ∶ S ] ∃[ b ∶ S ] (s ∈ˢ W) ⊓ ((r ∈ˢ B)
+          first : Σ[ s ∶ S ] ⟨ ∃[ r ∶ S ] ∃[ b ∶ S ] (s ∈ˢ W) ⊓ ((r ∈ˢ B)
             ⊓ (Selected s r ⊓ (Below B R z d r ⊓ (Entry a b s ⊓ Entry d b R)))) ⟩
             → ⟨ EqWitness false B R z q a t ⟩
           first (s , rest) = rec₁ ⟨ EqWitness false B R z q a t ⟩isProp

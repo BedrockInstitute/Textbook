@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.EmptyForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.EmptyForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ⊥̇ )
 open import FOL.ZFModel 𝒮 using ( SetOf )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -18,7 +18,7 @@ import Forcing.Names
 import Forcing.ConditionOrder
 import Forcing.FormulaInference
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

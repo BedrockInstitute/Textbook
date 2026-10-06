@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicRegularity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicRegularity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( EqMatch; EqWitness )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 WeightsIn : S → S → hProp ℓ
 WeightsIn B s = ∀[ a ∶ S ] ∀[ b ∶ S ] Entry a b s ⇒ (b ∈ˢ B)

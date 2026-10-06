@@ -1,22 +1,22 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BoundedFunctionSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BoundedFunctionSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 open import Forcing.FunctionSyntax 𝒮 using ( Relation; Function; Injection )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 BoundedRelation : S → S → S → hProp ℓ
 BoundedRelation A D F = ∀[ p ∶ S ] (p ∈ˢ F) ⇒
@@ -82,11 +82,11 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  function-reading : ∀ {n} (A D F : Fin n) (γ : S ^ n)
+  function-reading : ∀ {n} (A D F : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedFunctionAt A D F) ≡ BoundedFunction (lookup A γ) (lookup D γ) (lookup F γ)
   function-reading A D F γ = refl
 
-  injection-reading : ∀ {n} (A D F : Fin n) (γ : S ^ n)
+  injection-reading : ∀ {n} (A D F : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedInjectionAt A D F) ≡ BoundedInjection (lookup A γ) (lookup D γ) (lookup F γ)
   injection-reading A D F γ = refl
 

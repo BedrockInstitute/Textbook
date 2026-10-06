@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K10.LBooleanForcing {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 open import L.Axioms.Basic {ℓ} using ( hasPairL; hasUnionL; extensionalL )
 open import L.Axioms.Full {ℓ} lem using ( hasSeparationL )
@@ -22,7 +22,7 @@ import Forcing.BooleanAtomicLaws
 import Forcing.FormulaBoolean
 import Forcing.FormulaBooleanClauses
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
 extensional {a} {b} = extensionalL {a = a} {b = b}

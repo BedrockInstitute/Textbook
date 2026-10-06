@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenAtomicMatches {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenAtomicMatches {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce )
 open import Forcing.AtomicLocality 𝒮 using ( OrientedEq; EqMatch; EqWitness )
@@ -20,7 +20,7 @@ import Forcing.AtomicEquivalence
 import Forcing.RegularOpenNames
 import Forcing.RegularOpenRefinement
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

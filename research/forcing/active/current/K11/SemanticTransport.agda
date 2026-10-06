@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module K11.SemanticTransport {ℓ} (𝒜 ℬ : ZFStructure ℓ)
+module K11.SemanticTransport {ℓ} (𝒜 ℬ : ZFStructureₕ ℓ)
   (f : ZFStructure.S 𝒜 → ZFStructure.S ℬ)
-  (onto : (b : ZFStructure.S ℬ) → ∥ Σ[ a ∈ ZFStructure.S 𝒜 ] (f a ≡ b) ∥₁)
+  (onto : (b : ZFStructure.S ℬ) → ∥ Σ[ a ∶ ZFStructure.S 𝒜 ] (f a ≡ b) ∥₁)
   (equality : (a b : ZFStructure.S 𝒜)
     → ZFStructure._≈ˢ_ 𝒜 a b ≡ ZFStructure._≈ˢ_ ℬ (f a) (f b))
   (membership : (a b : ZFStructure.S 𝒜)

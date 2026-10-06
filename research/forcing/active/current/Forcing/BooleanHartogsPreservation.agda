@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanHartogsPreservation {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanHartogsPreservation {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ¬̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -31,7 +30,7 @@ import Forcing.BooleanCheckCardinality
 import Forcing.BooleanCheckOrdinals
 import Forcing.BooleanHartogsBounds
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -56,7 +55,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Card = CardinalAlgebra.WithBase.WithConstants b hb K ν
         private module Ord = Forcing.BooleanCheckOrdinals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν
@@ -76,7 +75,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               → predecessor-body D ≡ cardinalLEAt zero (suc D)
             predecessor-body-reading D = refl
 
-          cardinal-formula : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (X Y p : S)
+          cardinal-formula : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (X Y p : S)
             → ⟨ CardinalLE X Y ⟩ → lookup A γ ≡ Checks.check b X
             → lookup D γ ≡ Checks.check b Y → ⟨ Below B R z p b ⟩
             → (φ : Formula K n) → φ ≡ cardinalLEAt A D → ⟨ Forces φ γ p ⟩
@@ -85,24 +84,24 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (cong (λ ψ → Forces ψ γ p) (sym same))
             (Card.check-cardinality A D γ named X Y p bound atA atD below)
 
-          named-cons : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+          named-cons : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
           named-cons γ named x hx zero = hx
           named-cons γ named x hx (suc i) = named i
 
-          from-ordinal : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          from-ordinal : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Ord.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-ordinal φ γ p = id
 
-          from-exclusion : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          from-exclusion : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Exclusions.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-exclusion φ γ p = id
 
-          conjunction : ∀ {n} (φ ψ : Formula K n) (γ : S ^ n) (p : S)
+          conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
           conjunction φ ψ γ p left right = left , right
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
-            → (γ : S ^ n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
+            → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩
             → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
           consequence φ ψ law γ named p positive = Transfer.forcing-on-names φ ψ law γ named p positive
 
@@ -112,7 +111,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             Forcing.OrdinalCriteria.FromZFC.hartogs-from-bounds 𝒯 target lem (lookup A η) (lookup D η)
               (fst criterion) (fst (snd criterion)) (snd (snd criterion))
 
-          universal-checks : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (H : S)
+          universal-checks : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (H : S)
             → lookup A γ ≡ Checks.check b H → (φ : Formula K (suc n)) (p : S)
             → ⟨ Positive B z p ⟩
             → ((x : S) → ⟨ x ∈ˢ H ⟩ → ⟨ Forces φ (Checks.check b x ∷ γ) p ⟩)
@@ -120,7 +119,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           universal-checks A γ named H atH φ p positive all =
             Quantified.AtTerm.universal-in γ named (var A) b H hb atH φ p positive all
 
-          universal-formula : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (H : S)
+          universal-formula : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (H : S)
             → lookup A γ ≡ Checks.check b H → (φ : Formula K (suc n)) (ψ : Formula K n)
             → ψ ≡ ∀̇∈ (var A) φ → (p : S) → ⟨ Positive B z p ⟩
             → ((x : S) → ⟨ x ∈ˢ H ⟩ → ⟨ Forces φ (Checks.check b x ∷ γ) p ⟩)
@@ -131,13 +130,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (universal-checks A γ named H atH φ p positive all)
 
           conjunction-formula : ∀ {n} (χ φ ψ : Formula K n) → χ ≡ (φ ∧̇ ψ)
-            → (γ : S ^ n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
+            → (γ : Vec S n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
           conjunction-formula χ φ ψ same γ p left right = subst
             {x = Forces (φ ∧̇ ψ) γ p} {y = Forces χ γ p} ⟨_⟩
             (cong (λ θ → Forces θ γ p) (sym same)) (conjunction φ ψ γ p left right)
 
         abstract
-          check-predecessors : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (H X p : S)
+          check-predecessors : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (H X p : S)
             → ⟨ PredecessorBounds H X ⟩ → lookup A γ ≡ Checks.check b H
             → lookup D γ ≡ Checks.check b X → ⟨ Below B R z p b ⟩
             → ⟨ Forces (predecessorBoundsAt A D) γ p ⟩
@@ -149,7 +148,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (named-cons γ named (Checks.check b x) (Checks.check-name B b x hb))
                 x X p (bounds x hx) refl atX below (predecessor-body D) (predecessor-body-reading D))
 
-          preserve-hartogs : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (H X p : S)
+          preserve-hartogs : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (H X p : S)
             → ⟨ Hartogs H X ⟩ → lookup A γ ≡ Checks.check b H
             → lookup D γ ≡ Checks.check b X → ⟨ Below B R z p b ⟩
             → ⟨ Forces (¬̇ cardinalLEAt A D) γ p ⟩ → ⟨ Forces (hartogsAt A D) γ p ⟩
@@ -162,7 +161,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                   (check-predecessors A D γ named H X p (fst (GroundCriteria.hartogs-to-bounds H X hartogs)) atH atX below)
                   absent))
 
-          first-hartogs : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H p : S)
+          first-hartogs : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H p : S)
             → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩
             → lookup A γ ≡ Checks.check b H → lookup D γ ≡ Checks.check b ω
             → ⟨ Below B R z p b ⟩ → ⟨ CountableChainCondition ω B R z ⟩
@@ -172,7 +171,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (from-exclusion (¬̇ cardinalLEAt A D) γ p
                 (Exclusions.first-hartogs-exclusion A D γ named ω H p natural hartogs atH atW below chain))
 
-          second-hartogs : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H J p : S)
+          second-hartogs : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H J p : S)
             → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩ → ⟨ Hartogs J H ⟩
             → lookup A γ ≡ Checks.check b J → lookup D γ ≡ Checks.check b H
             → ⟨ Below B R z p b ⟩ → ⟨ CountableChainCondition ω B R z ⟩

@@ -2,12 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PurePreservationValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PurePreservationValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -21,7 +20,7 @@ import Forcing.BooleanAxiomValues
 import Forcing.FormulaValueInterpretation
 import Forcing.BooleanPreservationValues
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -36,37 +35,37 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     open Algebra public using ( top; top-member )
 
     private
-      empty-name : ⊥₀ → Σ[ t ∈ S ] ⟨ Name B t ⟩
+      empty-name : ⊥₀ → Σ[ t ∶ S ] ⟨ Name B t ⟩
       empty-name ()
 
     private module Preserved = Algebra.WithConstants ⊥₀ empty-name
     open Preserved.Values.Formulas public using ( Named )
 
-    value : ∀ {n} → PureFormula n → S ^ n → Pt B
+    value : ∀ {n} → PureFormula n → Vec S n → Pt B
     value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value 𝒮 model lem B L Cm Kc R reading
 
     opaque
       unfolding Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
 
-      value-agreement : ∀ {n} (φ : PureFormula n) (γ : S ^ n)
+      value-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec S n)
         → Preserved.Values.value φ γ ≡ value φ γ
       value-agreement φ γ = Forcing.FormulaValueInterpretation.FromZFC.AtAlgebra.empty-interpretation-agreement
         𝒮 model lem B L Cm Kc R reading
         ((λ c → fst (empty-name c)) , (λ c → snd (empty-name c))) ((λ ()) , (λ ())) φ γ
 
     private
-      to-pure : ∀ {n} (φ : PureFormula n) (γ : S ^ n)
+      to-pure : ∀ {n} (φ : PureFormula n) (γ : Vec S n)
         → Preserved.Values.value φ γ ≡ Lattice.⊤ᴮ L → value φ γ ≡ Lattice.⊤ᴮ L
       to-pure φ γ supplied = sym (value-agreement φ γ) ∙ supplied
 
     abstract
-      natural-top : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (ω : S)
+      natural-top : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (ω : S)
         → ⟨ NaturalNumbers ω ⟩ → lookup A γ ≡ Checks.check top ω
         → value (naturalAt A) γ ≡ Lattice.⊤ᴮ L
       natural-top A γ named ω natural atW = to-pure (naturalAt A) γ
         (Preserved.natural-value A γ named ω natural atW)
 
-      first-hartogs-top : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H : S)
+      first-hartogs-top : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H : S)
         → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩
         → lookup A γ ≡ Checks.check top H → lookup D γ ≡ Checks.check top ω
         → ⟨ CountableChainCondition ω B R (fst (Lattice.⊥ᴮ L)) ⟩
@@ -74,7 +73,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       first-hartogs-top A D γ named ω H natural first atH atW chain = to-pure (hartogsAt A D) γ
         (Preserved.first-hartogs-value A D γ named ω H natural first atH atW chain)
 
-      second-hartogs-top : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (ω H J : S)
+      second-hartogs-top : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (ω H J : S)
         → ⟨ NaturalNumbers ω ⟩ → ⟨ Hartogs H ω ⟩ → ⟨ Hartogs J H ⟩
         → lookup A γ ≡ Checks.check top J → lookup D γ ≡ Checks.check top H
         → ⟨ CountableChainCondition ω B R (fst (Lattice.⊥ᴮ L)) ⟩

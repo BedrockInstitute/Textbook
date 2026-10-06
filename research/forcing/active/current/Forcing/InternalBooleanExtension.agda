@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalBooleanExtension {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalBooleanExtension {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
@@ -19,7 +19,7 @@ import Forcing.BooleanImplication
 import Forcing.InternalBooleanFilter
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -43,7 +43,7 @@ module WithSeparation
     meetBelowAt s b p = ∀̇∈ (con B)
       (subsetAt zero (suc s) ⇒̇ (subsetAt zero (suc b) ⇒̇ subsetAt zero (suc p)))
 
-    meetBelow-reading : ∀ {n} (s b p : Fin n) (γ : S ^ n)
+    meetBelow-reading : ∀ {n} (s b p : Fin n) (γ : Vec S n)
       → (γ ⊨ meetBelowAt s b p) ≡ MeetBelow (lookup s γ) (lookup b γ) (lookup p γ)
     meetBelow-reading s b p γ = refl
 
@@ -61,7 +61,7 @@ module WithSeparation
     adjoinAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
     adjoinAt F b p = ∃̇∈ (var F) (meetBelowAt zero (suc b) (suc p))
 
-    adjoinAt-reading : ∀ {n} (F b p : Fin n) (γ : S ^ n)
+    adjoinAt-reading : ∀ {n} (F b p : Fin n) (γ : Vec S n)
       → (γ ⊨ adjoinAt F b p) ≡ AdjoinMember (lookup F γ) (lookup b γ) (lookup p γ)
     adjoinAt-reading F b p γ = refl
 

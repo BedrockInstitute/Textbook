@@ -2,18 +2,18 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenGenericCorrespondence {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenGenericCorrespondence {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import Forcing.Cohen
 import Forcing.CohenCompletion
 import Forcing.RegularOpenGenericCorrespondence
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

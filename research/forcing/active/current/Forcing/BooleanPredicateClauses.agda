@@ -2,12 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 import FOL.ZFModel
 import Forcing.BooleanAlgebra
 import Forcing.Coding
 
-module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure ℓ) (lem : LEM ℓ)
+module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructureₕ ℓ) (lem : LEM ℓ)
   (reflect : (x y : ZFStructure.S 𝒮) → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩ → x ≡ y)
   (realize : (x y : ZFStructure.S 𝒮) → x ≡ y → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩)
   (extensional : {a b : ZFStructure.S 𝒮} → ((x : ZFStructure.S 𝒮)
@@ -21,14 +21,14 @@ module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure ℓ) (lem : LEM
     ≡ (ZFStructure._∈ˢ_ 𝒮 p B ⊓ (ZFStructure._∈ˢ_ 𝒮 q B ⊓
       FOL.ZFModel._⊆ˢ_ 𝒮 p q))) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; isSetPt; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans )
 open import Forcing.BooleanImplication 𝒮 extensional B L Cm
 import Forcing.BooleanDensity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc
 module Relation = Density.AtRelation R reading

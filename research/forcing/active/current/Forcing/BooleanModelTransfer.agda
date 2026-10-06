@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanModelTransfer {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanModelTransfer {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -22,7 +21,7 @@ import Forcing.OrdinaryQuotient
 import Forcing.FormulaBoolean
 import Forcing.BooleanOrderReflection
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -35,9 +34,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     private module Decoding = Supplier.AtRelation R reading
 
     ValidName : Type ℓ
-    ValidName = Σ[ t ∈ S ] ⟨ Name B t ⟩
+    ValidName = Σ[ t ∶ S ] ⟨ Name B t ⟩
 
-    names : ∀ {n} → Vec ValidName n → S ^ n
+    names : ∀ {n} → Vec ValidName n → Vec S n
     names [] = []
     names (t ∷ γ) = fst t ∷ names γ
 
@@ -46,11 +45,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     named (t ∷ γ) zero = snd t
     named (t ∷ γ) (suc i) = named γ i
 
-    pack : ∀ {n} (γ : S ^ n) → ((i : Fin n) → ⟨ Name B (lookup i γ) ⟩) → Vec ValidName n
+    pack : ∀ {n} (γ : Vec S n) → ((i : Fin n) → ⟨ Name B (lookup i γ) ⟩) → Vec ValidName n
     pack [] valid = []
     pack (t ∷ γ) valid = (t , valid zero) ∷ pack γ (λ i → valid (suc i))
 
-    names-pack : ∀ {n} (γ : S ^ n) (valid : (i : Fin n) → ⟨ Name B (lookup i γ) ⟩)
+    names-pack : ∀ {n} (γ : Vec S n) (valid : (i : Fin n) → ⟨ Name B (lookup i γ) ⟩)
       → names (pack γ valid) ≡ γ
     names-pack [] valid = refl
     names-pack (t ∷ γ) valid = cong (t ∷_) (names-pack γ (λ i → valid (suc i)))
@@ -76,7 +75,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Compiled = Values.Compiled
 
       Consequence : ∀ {n} → Formula K n → Formula K n → Type (ℓ-max (ℓ-suc ℓ) κ)
-      Consequence {n} φ ψ = (𝒯 : ZFStructure ℓ) → Forcing.OrdinaryTheory.OrdinaryZFC 𝒯
+      Consequence {n} φ ψ = (𝒯 : ZFStructureₕ ℓ) → Forcing.OrdinaryTheory.OrdinaryZFC 𝒯
         → (ι : K → ZFStructure.S 𝒯) → (η : Vec (ZFStructure.S 𝒯) n)
         → ⟨ FOL.Semantics.At._⊨_ 𝒯 K ι η φ ⟩ → ⟨ FOL.Semantics.At._⊨_ 𝒯 K ι η ψ ⟩
 
@@ -124,7 +123,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           nonzero equal = snd positive (OrdinaryZFC.equality-realizes model p (fst (Lattice.⊥ᴮ L)) (cong fst equal))
 
         forcing-on-names : ∀ {n} (φ ψ : Formula K n) → Consequence φ ψ
-          → (γ : S ^ n) → Values.Formulas.Named γ
+          → (γ : Vec S n) → Values.Formulas.Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Compiled.Forces φ γ p ⟩ → ⟨ Compiled.Forces ψ γ p ⟩
         forcing-on-names φ ψ consequence γ valid p positive antecedent = subst

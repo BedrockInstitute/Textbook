@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GroundNaturals {ℓ} (𝒮 𝒩 : ZFStructure ℓ) where
+module Forcing.GroundNaturals {ℓ} (𝒮 𝒩 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( con; var; _∈̇_; ¬̇_ )
 open import FOL.ZFModel 𝒩 using ( ℩; ℩-spec )
 open import Forcing.Infinity 𝒮 using ( Empty; Successor )
@@ -17,8 +17,8 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.Infinity
 
-open hPropStructure 𝒮
-private module Model = hPropStructure 𝒩
+open hPropView 𝒮
+private module Model = hPropView 𝒩
 private module TargetTheory = Forcing.OrdinaryTheory 𝒩
 private module TargetInfinity = Forcing.Infinity 𝒩
 private module TargetNaturals = Forcing.OrdinaryNaturals 𝒩

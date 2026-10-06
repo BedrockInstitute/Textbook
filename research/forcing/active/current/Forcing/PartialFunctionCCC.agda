@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PartialFunctionCCC {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PartialFunctionCCC {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
@@ -29,7 +29,7 @@ import Forcing.FiniteFunctionOrder
 import Forcing.FiniteDeletion
 import Forcing.CountableBounds
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 FunctionAntichain : S → hProp ℓ
@@ -55,11 +55,11 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using () renaming ( _⊨_ to _⊨ᵏ_ )
 
-  antichain-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  antichain-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ functionAntichainAt A) ≡ FunctionAntichain (lookup A γ)
   antichain-reading A γ = refl
 
-  bounded-reading : ∀ {n} (X Y k A : Fin n) (γ : S ^ n)
+  bounded-reading : ∀ {n} (X Y k A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ boundedAt X Y k A) ≡ Bounded (lookup X γ) (lookup Y γ) (lookup k γ) (lookup A γ)
   bounded-reading X Y k A γ = refl
 

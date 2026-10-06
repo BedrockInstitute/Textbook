@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanContinuum {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanContinuum {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -25,7 +24,7 @@ import Forcing.OrdinaryHartogs
 import Forcing.BooleanModelTransfer
 import Forcing.FormulaRenaming
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 criterionAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 criterionAt W H J = naturalAt W ∧̇ (hartogsAt H W ∧̇ (hartogsAt J H ∧̇ powerInjectionAt J W))
@@ -70,17 +69,17 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (Hartogs.not-injection (lookup J η) (lookup H η) second) }) many
 
         apply-consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
-          → (γ : S ^ n) → Named γ → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
+          → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
         apply-consequence φ ψ law γ named p positive =
           Transfer.forcing-on-names φ ψ law γ named p positive
 
-        conjunction : ∀ {n} (φ ψ : Formula K n) (γ : S ^ n) (p : S)
+        conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
         conjunction φ ψ γ p left right = left , right
 
       abstract
-        not-continuum : ∀ {n} (W H J : Fin n) (γ : S ^ n) → Named γ
+        not-continuum : ∀ {n} (W H J : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (naturalAt W) γ p ⟩ → ⟨ Forces (hartogsAt H W) γ p ⟩
           → ⟨ Forces (hartogsAt J H) γ p ⟩ → ⟨ Forces (powerInjectionAt J W) γ p ⟩

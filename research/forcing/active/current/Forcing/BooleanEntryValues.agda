@@ -2,12 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanEntryValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanEntryValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt )
 open import Forcing.CheckSyntax 𝒮 using ( Check )
@@ -24,7 +23,7 @@ open import Forcing.FunctionRenaming 𝒮 using ( entry-renaming )
 import Forcing.FormulaRenaming
 import Forcing.BooleanCheckPairs
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -60,7 +59,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module CheckPairs = PairAlgebra.WithBase.WithConstants b hb K ν
         module Functions = CheckPairs.Functions
@@ -69,7 +68,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c))
 
         abstract
-          checked-pair-entry : ∀ {n} (x y F : Fin n) (γ : S ^ n)
+          checked-pair-entry : ∀ {n} (x y F : Fin n) (γ : Vec S n)
             → ((i : Fin n) → ⟨ Name B (lookup i γ) ⟩) → (w u v p : S)
             → ⟨ KPair w u v ⟩ → lookup x γ ≡ Checks.check b u → lookup y γ ≡ Checks.check b v
             → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩
@@ -87,7 +86,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             named-head zero = Checks.check-name B b w hb
             named-head (suc i) = named i
 
-          entry-reading : ∀ {n} (x y F : Fin n) (γ : S ^ n)
+          entry-reading : ∀ {n} (x y F : Fin n) (γ : Vec S n)
             → ((i : Fin n) → ⟨ Name B (lookup i γ) ⟩) → (u v p : S)
             → lookup x γ ≡ Checks.check b u → lookup y γ ≡ Checks.check b v
             → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩

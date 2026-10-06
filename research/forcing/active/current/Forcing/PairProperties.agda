@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PairProperties {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PairProperties {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec )
 open import Forcing.Coding 𝒮 using ( Singleton; Pair; KPair )
 open import Forcing.AtomicSyntax 𝒮 using ( Triple )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module WithEquality
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

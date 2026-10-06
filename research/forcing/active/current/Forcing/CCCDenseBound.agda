@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CCCDenseBound {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CCCDenseBound {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Value; Collision )
@@ -20,7 +20,7 @@ import Forcing.SetFunctions
 import Forcing.ConditionOrder
 import Forcing.CCCPossibleCover
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ReplacementImages {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ReplacementImages {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce )
@@ -21,7 +21,7 @@ import Forcing.FormulaRenaming
 import Forcing.ReplacementBounds
 import Forcing.SeparationForcing
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -63,7 +63,7 @@ module WithOperations
       imageFormula : ∀ {n} → Formula K (2 + n) → Formula K (2 + n)
       imageFormula φ = ∃̇ body φ
 
-      module AtFormula {n} (φ : Formula K (2 + n)) (η : S ^ n) (named : Named η) where
+      module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
         module Actual = Members.AtFormula φ η named
         open Actual public using ( Functional; Image )
@@ -100,7 +100,7 @@ module WithOperations
           separate-image : (lem : LEM ℓ) (t C b : S) → ⟨ Name B t ⟩ → ⟨ Name B C ⟩
             → ⟨ Actual.BoundedImage t C b ⟩
             → (D : S) → ⟨ C ∈ˢ D ⟩ → ⟨ Support B D ⟩
-            → Σ[ s ∈ S ] ⟨ Name B s ⊓ ImageSet t s b ⟩
+            → Σ[ s ∶ S ] ⟨ Name B s ⊓ ImageSet t s b ⟩
           separate-image lem t C b ht hC bounded D hCD supported = s ,
             Separation.Separation.separation-root-name D C (imageFormula φ) (t ∷ η) supported ,
             λ p hp y hy →

@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Cantor {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Cantor {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ⊥̇; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec )
@@ -18,7 +18,7 @@ import Forcing.OrdinaryOperations
 import Forcing.PairProperties
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -76,7 +76,7 @@ module FromTheory
   no-power-injection : (A P : S) → ⟨ Power P A ⟩ → ⟨ CardinalLE P A ⇒ ⊥ {ℓ} ⟩
   no-power-injection A P law = rec₁ ⟨ ⊥ {ℓ} ⟩isProp reject
     where
-    reject : Σ[ F ∈ S ] ⟨ Injection P A F ⟩ → ⟨ ⊥ {ℓ} ⟩
+    reject : Σ[ F ∶ S ] ⟨ Injection P A F ⟩ → ⟨ ⊥ {ℓ} ⟩
     reject (F , injection) = rec₁ ⟨ ⊥ {ℓ} ⟩isProp point (fst (snd (fst injection)) D member)
       where
       schema : Formula S 3
@@ -95,7 +95,7 @@ module FromTheory
       member : ⟨ D ∈ˢ P ⟩
       member = snd (law D) (λ x hx → fst (subst ⟨_⟩ (diagonal x) hx))
 
-      point : Σ[ x ∈ S ] ⟨ Entry D x F ⟩ → ⟨ ⊥ {ℓ} ⟩
+      point : Σ[ x ∶ S ] ⟨ Entry D x F ⟩ → ⟨ ⊥ {ℓ} ⟩
       point (x , entry) = not-member (subst ⟨_⟩ (sym (diagonal x)) (bound , excluded))
         where
         bound = snd (Functions.entry-bounds P A F D x (fst (fst injection)) entry)

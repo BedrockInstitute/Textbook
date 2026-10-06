@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PairingForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PairingForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∨̇_; ∀̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( EqWitness )
@@ -20,7 +20,7 @@ import Forcing.NamePairs
 import Forcing.ConditionOrder
 import Forcing.FormulaInference
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -97,7 +97,7 @@ module WithOperations
       pairBody : Formula ⊥₀ 3
       pairBody = ∀̇ (iff memberBody choicesBody)
 
-      γ : (x s t : S) → S ^ 4
+      γ : (x s t : S) → Vec S 4
       γ x s t = x ∷ Pairs.pairRoot B s t ∷ t ∷ s ∷ []
 
       member-disjunction : (p x s t : S) → ⟨ Forces memberBody (γ x s t) p ⟩

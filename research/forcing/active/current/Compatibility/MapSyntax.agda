@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.MapSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Compatibility.MapSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Compatibility.CodedRelations 𝒮 using ( refinesΔ; orderAtˢ; prAtˢ; isKPairΔ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁ )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 functional : S → S → S → Ω
@@ -43,12 +43,12 @@ functionalAt X Y f =
 domainAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 domainAt Y f x = ∃̇∈ (var Y) (orderAtˢ (suc f) (suc x) zero)
 
-functional-reading : ∀ {n} (X Y f : Fin n) (γ : S ^ n)
+functional-reading : ∀ {n} (X Y f : Fin n) (γ : Vec S n)
   → (γ ⊨ functionalAt X Y f)
     ≡ functional (lookup X γ) (lookup Y γ) (lookup f γ)
 functional-reading X Y f γ = refl
 
-domain-reading : ∀ {n} (Y f x : Fin n) (γ : S ^ n)
+domain-reading : ∀ {n} (Y f x : Fin n) (γ : Vec S n)
   → (γ ⊨ domainAt Y f x)
     ≡ domainPred (lookup Y γ) (lookup f γ) (lookup x γ)
 domain-reading Y f x γ = refl

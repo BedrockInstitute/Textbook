@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanFunctionRules {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanFunctionRules {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; kPairAt )
 open import Forcing.FunctionSyntax 𝒮 using ( functionAt; injectionAt )
@@ -23,7 +22,7 @@ import Forcing.PairProperties
 import Forcing.SetFunctions
 import Forcing.BooleanModelTransfer
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 typedTotalAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 typedTotalAt A D F = ∀̇∈ (var A) (∃̇∈ (var (suc D)) (entryAt (suc zero) zero (suc (suc F))))
@@ -86,7 +85,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           snd injection (lookup x η) (lookup y η) (lookup v η) (left , right)
 
       abstract
-        pair-unique : ∀ {n} (s t x y : Fin n) (γ : S ^ n) → Named γ
+        pair-unique : ∀ {n} (s t x y : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (kPairAt s x y) γ p ⟩ → ⟨ Forces (kPairAt t x y) γ p ⟩
           → ⟨ EqForce B R (fst (Lattice.⊥ᴮ L)) p (lookup s γ) (lookup t γ) ⟩
@@ -95,7 +94,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (Transfer.forcing-on-names (kPairAt s x y ∧̇ kPairAt t x y) (var s ≐ var t)
             (pair-consequence s t x y) γ named p positive (left , right))
 
-        entry-membership : ∀ {n} (a x y F : Fin n) (γ : S ^ n) → Named γ
+        entry-membership : ∀ {n} (a x y F : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (kPairAt a x y) γ p ⟩
           → Forces (entryAt x y F) γ p
@@ -110,13 +109,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (entryAt x y F) (member-entry-consequence a x y F) γ named p positive
             (pair , subst ⟨_⟩ (sym (Compiled.mem-reading (var a) (var F) γ p)) member))
 
-        typed-total : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ
+        typed-total : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (functionAt A D F) γ p ⟩ → ⟨ Forces (typedTotalAt A D F) γ p ⟩
         typed-total A D F γ named p positive = Transfer.forcing-on-names
           (functionAt A D F) (typedTotalAt A D F) (typed-consequence A D F) γ named p positive
 
-        injective : ∀ {n} (A D F x y v : Fin n) (γ : S ^ n) → Named γ
+        injective : ∀ {n} (A D F x y v : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (injectionAt A D F) γ p ⟩
           → ⟨ Forces (entryAt x v F) γ p ⟩ → ⟨ Forces (entryAt y v F) γ p ⟩

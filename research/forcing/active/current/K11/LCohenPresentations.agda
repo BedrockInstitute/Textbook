@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LCohenPresentations {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 import FOL.Semantics
 import Forcing.OrdinaryTheory
 import Forcing.Continuum
@@ -17,7 +17,7 @@ private module Existing = K11.LCohen {ℓ} lem
 
 private module Correspondence = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric Existing.Ground.structure Existing.Theory.ordinaryZFC lem Existing.second-hartogs Existing.Generic.filter Existing.Generic.generic using ( ordinaryZFC; not-continuum-sentence; equivalence )
 
-model : ZFStructure (ℓ-suc ℓ)
+model : ZFStructureₕ (ℓ-suc ℓ)
 model = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric.Boolean.structure
   Existing.Ground.structure Existing.Theory.ordinaryZFC lem Existing.second-hartogs
   Existing.Generic.filter Existing.Generic.generic

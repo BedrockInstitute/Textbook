@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameUnions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameUnions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -14,7 +14,7 @@ open import Forcing.Names 𝒮 using ( Name; Support )
 open import Forcing.NameSeparations 𝒮 using ( Source; sourceAt )
 import Forcing.NameConstruction
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 UnionSource : (B R z t a p : S) → hProp ℓ

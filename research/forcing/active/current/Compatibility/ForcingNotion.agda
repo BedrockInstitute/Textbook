@@ -47,7 +47,7 @@ module Structure (𝔓 : ForcingNotion) where
 
 
   compatibleData : Cond → Cond → Type ℓ
-  compatibleData p q = Σ[ r ∈ Cond ] (⟨ r ≼ p ⟩ × ⟨ r ≼ q ⟩)
+  compatibleData p q = Σ[ r ∶ Cond ] (⟨ r ≼ p ⟩ × ⟨ r ≼ q ⟩)
 
 
   witness : {p q : Cond} → compatibleData p q → ⟨ compatible p q ⟩
@@ -121,38 +121,38 @@ module Structure (𝔓 : ForcingNotion) where
   dense-predense : (D : Sub) → ⟨ dense D ⟩ → ⟨ predense D ⟩
   dense-predense D dns q = PT.map step (dns q)
     where
-    step : Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ p ≼ q ⟩)
-         → Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
+    step : Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ p ≼ q ⟩)
+         → Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
     step (p , hp , p≼q) = p , hp , ≼-compatible p q p≼q
 
 
   predense-closure : (D : Sub) → ⟨ predense D ⟩ → ⟨ dense (↓ D) ⟩
   predense-closure D pd q = PT.rec PT.isPropPropTrunc step (pd q)
     where
-    step : Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
+    step : Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
          → ⟨ ⋁ Cond (λ s → (s ∈ᴾ (↓ D)) ⊓ (s ≼ q)) ⟩
     step (p , hp , cpq) = PT.map inner cpq
       where
       inner : compatibleData p q
-            → Σ[ s ∈ Cond ] (⟨ s ∈ᴾ (↓ D) ⟩ × ⟨ s ≼ q ⟩)
+            → Σ[ s ∶ Cond ] (⟨ s ∈ᴾ (↓ D) ⟩ × ⟨ s ≼ q ⟩)
       inner (r , r≼p , r≼q) = r , ∣ p , hp , r≼p ∣₁ , r≼q
 
   closure-predense : (D : Sub) → ⟨ dense (↓ D) ⟩ → ⟨ predense D ⟩
   closure-predense D dns q = PT.rec PT.isPropPropTrunc step (dns q)
     where
-    step : Σ[ s ∈ Cond ] (⟨ s ∈ᴾ (↓ D) ⟩ × ⟨ s ≼ q ⟩)
+    step : Σ[ s ∶ Cond ] (⟨ s ∈ᴾ (↓ D) ⟩ × ⟨ s ≼ q ⟩)
          → ⟨ ⋁ Cond (λ p → (p ∈ᴾ D) ⊓ compatible p q) ⟩
     step (s , hs , s≼q) = PT.map inner hs
       where
-      inner : Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ s ≼ p ⟩)
-            → Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
+      inner : Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ s ≼ p ⟩)
+            → Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ compatible p q ⟩)
       inner (p , hp , s≼p) = p , hp , ∣ s , s≼p , s≼q ∣₁
 
   dense-mono : (D E : Sub) → ⟨ D ⊆ᴾ E ⟩ → ⟨ dense D ⟩ → ⟨ dense E ⟩
   dense-mono D E sub dns q = PT.map step (dns q)
     where
-    step : Σ[ p ∈ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ p ≼ q ⟩)
-         → Σ[ p ∈ Cond ] (⟨ p ∈ᴾ E ⟩ × ⟨ p ≼ q ⟩)
+    step : Σ[ p ∶ Cond ] (⟨ p ∈ᴾ D ⟩ × ⟨ p ≼ q ⟩)
+         → Σ[ p ∶ Cond ] (⟨ p ∈ᴾ E ⟩ × ⟨ p ≼ q ⟩)
     step (p , hp , p≼q) = p , sub p hp , p≼q
 
   denseBelow-dense : (r : Cond) (D : Sub) → ⟨ dense D ⟩ → ⟨ denseBelow r D ⟩
@@ -164,13 +164,13 @@ module Structure (𝔓 : ForcingNotion) where
   filter-compatible G fil p q hp hq =
     PT.map step (isFilter.directed fil p q hp hq)
     where
-    step : Σ[ r ∈ Cond ] (⟨ r ∈ᴾ G ⟩ × (⟨ r ≼ p ⟩ × ⟨ r ≼ q ⟩))
+    step : Σ[ r ∶ Cond ] (⟨ r ∈ᴾ G ⟩ × (⟨ r ≼ p ⟩ × ⟨ r ≼ q ⟩))
          → compatibleData p q
     step (r , _ , r≼p , r≼q) = r , r≼p , r≼q
 
 
   Top : Type ℓ
-  Top = Σ[ u ∈ Cond ] ((p : Cond) → ⟨ p ≼ u ⟩)
+  Top = Σ[ u ∶ Cond ] ((p : Cond) → ⟨ p ≼ u ⟩)
 
   antisymmetric : Type ℓ
   antisymmetric = (p q : Cond) → ⟨ p ≼ q ⟩ → ⟨ q ≼ p ⟩ → p ≡ q
@@ -215,14 +215,14 @@ module Structure (𝔓 : ForcingNotion) where
     dense-out q = PT.rec PT.isPropPropTrunc step₁ (atl q)
       where
       step₂ : (a : Cond)
-            → Σ[ b ∈ Cond ] (⟨ a ≼ q ⟩ × (⟨ b ≼ q ⟩ × ⟨ incompatible a b ⟩))
+            → Σ[ b ∶ Cond ] (⟨ a ≼ q ⟩ × (⟨ b ≼ q ⟩ × ⟨ incompatible a b ⟩))
             → ⟨ ⋁ Cond (λ p → (p ∈ᴾ out) ⊓ (p ≼ q)) ⟩
       step₂ a (b , a≼q , b≼q , inc) = pick q a b a≼q b≼q inc (lem (a ∈ᴾ G))
 
-      step₁ : Σ[ a ∈ Cond ]
+      step₁ : Σ[ a ∶ Cond ]
                 ⟨ ⋁ Cond (λ b → (a ≼ q) ⊓ ((b ≼ q) ⊓ incompatible a b)) ⟩
             → ⟨ ⋁ Cond (λ p → (p ∈ᴾ out) ⊓ (p ≼ q)) ⟩
       step₁ (a , hb) = PT.rec PT.isPropPropTrunc (step₂ a) hb
 
-    collide : Σ[ p ∈ Cond ] (⟨ p ∈ᴾ G ⟩ × ⟨ p ∈ᴾ out ⟩) → ⟨ ⊥ ⟩
+    collide : Σ[ p ∶ Cond ] (⟨ p ∈ᴾ G ⟩ × ⟨ p ∈ᴾ out ⟩) → ⟨ ⊥ ⟩
     collide (p , hg , hn) = hn hg

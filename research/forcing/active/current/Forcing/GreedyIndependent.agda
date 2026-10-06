@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GreedyIndependent {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.GreedyIndependent {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading; instantiate; instantiate-reading )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -19,7 +19,7 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.WellOrderRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module AtRelation (ψ : Formula S 2) where
@@ -43,7 +43,7 @@ module AtRelation (ψ : Formula S 2) where
   relatedAt : ∀ {n} → Fin n → Fin n → Formula S n
   relatedAt x y = instantiate (positions x y) ψ
 
-  related-reading : ∀ {n} (x y : Fin n) (γ : S ^ n)
+  related-reading : ∀ {n} (x y : Fin n) (γ : Vec S n)
     → (γ ⊨ relatedAt x y) ≡ Related (lookup x γ) (lookup y γ)
   related-reading x y γ = instantiate-reading (positions x y) ψ γ
     (lookup x γ ∷ lookup y γ ∷ []) (λ { zero → refl ; (suc zero) → refl })
@@ -78,7 +78,7 @@ module AtRelation (ψ : Formula S 2) where
       orderAt : ∀ {n} → Fin n → Fin n → Formula S n
       orderAt y x = instantiate (slot W (var y) (var x)) (entryAt zero (suc zero) (suc (suc zero)))
 
-      order-reading : ∀ {n} (y x : Fin n) (γ : S ^ n)
+      order-reading : ∀ {n} (y x : Fin n) (γ : Vec S n)
         → (γ ⊨ orderAt y x) ≡ Entry (lookup y γ) (lookup x γ) W
       order-reading y x γ = instantiate-reading (slot W (var y) (var x))
         (entryAt zero (suc zero) (suc (suc zero))) γ
@@ -93,7 +93,7 @@ module AtRelation (ψ : Formula S 2) where
       acceptedAt : ∀ {n} → Fin n → Fin n → Formula S n
       acceptedAt F y = instantiate (acceptedSlots F y) (entryAt zero (suc zero) (suc (suc zero)))
 
-      accepted-reading : ∀ {n} (F y : Fin n) (γ : S ^ n)
+      accepted-reading : ∀ {n} (F y : Fin n) (γ : Vec S n)
         → (γ ⊨ acceptedAt F y) ≡ Entry (lookup y γ) on (lookup F γ)
       accepted-reading F y γ = instantiate-reading (acceptedSlots F y)
         (entryAt zero (suc zero) (suc (suc zero))) γ
@@ -104,7 +104,7 @@ module AtRelation (ψ : Formula S 2) where
       stoppedAt F x = ∃̇∈ (con D) (orderAt zero (suc x)
         ∧̇ (acceptedAt (suc F) zero ∧̇ relatedAt zero (suc x)))
 
-      stopped-reading : ∀ {n} (F x : Fin n) (γ : S ^ n)
+      stopped-reading : ∀ {n} (F x : Fin n) (γ : Vec S n)
         → (γ ⊨ stoppedAt F x) ≡ Stopped (lookup F γ) (lookup x γ)
       stopped-reading F x γ = cong (λ P → ∃[ y ∶ S ] (y ∈ˢ D) ⊓ P y)
         (funExt (λ y → cong₂ _⊓_ (order-reading zero (suc x) (y ∷ γ))

@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Collection {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Collection {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.Manipulation.Renaming using ( renameFo )
 import FOL.Manipulation.Renaming
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 binaryIndex : Fin 2 → Fin 3
 binaryIndex zero = zero

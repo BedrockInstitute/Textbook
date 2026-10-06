@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CardinalSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CardinalSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; ordinalAt )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Cardinal : S → hProp ℓ
@@ -20,7 +20,7 @@ Cardinal A = Ordinal A ⊓ (∀[ α ∶ S ] (α ∈ˢ A) ⇒ (CardinalLE A α �
 cardinalAt : ∀ {κ} {K : Type κ} {n} → Fin n → Formula K n
 cardinalAt A = ordinalAt A ∧̇ ∀̇∈ (var A) (cardinalLEAt (suc A) zero ⇒̇ ⊥̇)
 
-cardinal-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+cardinal-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
   → (γ ⊨ cardinalAt A) ≡ Cardinal (lookup A γ)
 cardinal-reading A γ = refl
 
@@ -33,7 +33,7 @@ successorCardinalAt D A = cardinalAt D ∧̇ ((var A ∈̇ var D) ∧̇
   ∀̇ ((cardinalAt zero ∧̇ (var (suc A) ∈̇ var zero)) ⇒̇
     ((var (suc D) ≐ var zero) ∨̇ (var (suc D) ∈̇ var zero))))
 
-successor-cardinal-reading : ∀ {n} (D A : Fin n) (γ : S ^ n)
+successor-cardinal-reading : ∀ {n} (D A : Fin n) (γ : Vec S n)
   → (γ ⊨ successorCardinalAt D A) ≡ SuccessorCardinal (lookup D γ) (lookup A γ)
 successor-cardinal-reading D A γ = refl
 
@@ -41,10 +41,10 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using () renaming ( _⊨_ to _⊨ᵏ_ )
 
-  cardinal-constant-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  cardinal-constant-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ cardinalAt A) ≡ Cardinal (lookup A γ)
   cardinal-constant-reading A γ = refl
 
-  successor-cardinal-constant-reading : ∀ {n} (D A : Fin n) (γ : S ^ n)
+  successor-cardinal-constant-reading : ∀ {n} (D A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ successorCardinalAt D A) ≡ SuccessorCardinal (lookup D γ) (lookup A γ)
   successor-cardinal-constant-reading D A γ = refl

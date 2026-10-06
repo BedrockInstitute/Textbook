@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryOrdinals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryOrdinals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( con; var; _∈̇_; _⇒̇_; ⊥̇ )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -23,8 +23,7 @@ import Forcing.GraphOperations
 import Forcing.BinaryRelations
 import Forcing.WellOrder
 
-open hPropStructure 𝒮
-
+open hPropView 𝒮 hiding ( Transitive )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
@@ -101,7 +100,7 @@ module FromTheory
     where
     D = difference A B
 
-    identify : Σ[ x ∈ S ] ⟨ (x ∈ˢ D)
+    identify : Σ[ x ∶ S ] ⟨ (x ∈ˢ D)
         ⊓ (∀[ y ∶ S ] (y ∈ˢ D) ⇒ ((y ∈ˢ x) ⇒ ⊥ {ℓ})) ⟩ → ⟨ A ∈ˢ B ⟩
     identify (x , hx , minimum) = subst (λ v → ⟨ v ∈ˢ B ⟩) (sym equal) (fst cell)
       where

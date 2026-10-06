@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaFullnessConstruction {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaFullnessConstruction {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce )
@@ -24,7 +24,7 @@ import Forcing.BooleanPredicateClauses
 import Forcing.BooleanImplication
 import Forcing.Logic
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -62,11 +62,11 @@ module WithOperations
       open Values.Formulas using ( Named )
 
       private
-        push-named : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        push-named : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         push-named γ named x hx zero = hx
         push-named γ named x hx (suc i) = named i
 
-        forceParameters : ∀ {n} → S ^ n → Fin (5 + n) → Term S 2
+        forceParameters : ∀ {n} → Vec S n → Fin (5 + n) → Term S 2
         forceParameters γ zero = var zero
         forceParameters γ (suc zero) = con (fst (Lattice.⊥ᴮ L))
         forceParameters γ (suc (suc zero)) = con R
@@ -74,7 +74,7 @@ module WithOperations
         forceParameters γ (suc (suc (suc (suc zero)))) = var (suc zero)
         forceParameters γ (suc (suc (suc (suc (suc i))))) = con (lookup i γ)
 
-        force-fit : ∀ {n} (γ : S ^ n) (s p : S)
+        force-fit : ∀ {n} (γ : Vec S n) (s p : S)
           → Fits (forceParameters γ) (p ∷ s ∷ [])
             (p ∷ fst (Lattice.⊥ᴮ L) ∷ R ∷ B ∷ s ∷ γ)
         force-fit γ s p zero = refl
@@ -84,19 +84,19 @@ module WithOperations
         force-fit γ s p (suc (suc (suc (suc zero)))) = refl
         force-fit γ s p (suc (suc (suc (suc (suc i))))) = refl
 
-      forceFamily : ∀ {n} → Formula K (suc n) → S ^ n → Formula S 2
+      forceFamily : ∀ {n} → Formula K (suc n) → Vec S n → Formula S 2
       forceFamily φ γ = instantiate (forceParameters γ) (Values.Compiled.forceCode φ)
 
-      force-family-reading : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) (s p : S)
+      force-family-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (s p : S)
         → ((p ∷ s ∷ []) ⊨ forceFamily φ γ) ≡ Values.Compiled.Forces φ (s ∷ γ) p
       force-family-reading φ γ s p = instantiate-reading (forceParameters γ) (Values.Compiled.forceCode φ)
         (p ∷ s ∷ []) (p ∷ fst (Lattice.⊥ᴮ L) ∷ R ∷ B ∷ s ∷ γ) (force-fit γ s p)
 
-      Fullness : ∀ {n} → Formula K (suc n) → S ^ n → hProp ℓ
+      Fullness : ∀ {n} → Formula K (suc n) → Vec S n → hProp ℓ
       Fullness φ γ = ∃[ t ∶ S ] Name B t ⊓
         ((value φ (t ∷ γ) ≡ value (∃̇ φ) γ) , isSetPt B (value φ (t ∷ γ)) (value (∃̇ φ) γ))
 
-      module OnPool {n} (φ : Formula K (suc n)) (γ : S ^ n) (named : Named γ)
+      module OnPool {n} (φ : Formula K (suc n)) (γ : Vec S n) (named : Named γ)
         (A : S) (pool : ⟨ Pools.Pool φ γ A ⟩) (W : S) (inside : ⟨ A ⊆ˢ W ⟩)
         (supported : ⟨ Support B W ⟩) (T : S) (well : ⟨ WellOrder A T ⟩) where
 
@@ -189,7 +189,7 @@ module WithOperations
         private module Supported = Pools.WithCollection collect
 
         abstract
-          fullness : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ → ⟨ Fullness φ γ ⟩
+          fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ → ⟨ Fullness φ γ ⟩
           fullness φ γ named = rec₁ ⟨ Fullness φ γ ⟩isProp
             (λ { (A , pool , supports) → rec₁ ⟨ Fullness φ γ ⟩isProp
               (λ { (W , inside , supported) → rec₁ ⟨ Fullness φ γ ⟩isProp

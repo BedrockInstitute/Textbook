@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryHartogs {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryHartogs {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -32,7 +32,7 @@ import Forcing.OrderTypeFunctions
 import Forcing.OrderTypeSyntax
 import Forcing.CardinalSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 private module Types = Forcing.OrderTypeSyntax 𝒮
 
@@ -165,7 +165,7 @@ module FromTheory
     forward : (α : S) → ⟨ Ordinal α ⟩ → ⟨ CardinalLE α A ⟩ → ⟨ α ∈ˢ number ⟩
     forward α ordinal = rec₁ ⟨ α ∈ˢ number ⟩isProp build
       where
-      build : Σ[ F ∈ S ] ⟨ Injection α A F ⟩ → ⟨ α ∈ˢ number ⟩
+      build : Σ[ F ∶ S ] ⟨ Injection α A F ⟩ → ⟨ α ∈ˢ number ⟩
       build (F , injection) = subst ⟨_⟩ (sym (Operations.union-reading successors α))
         ∣ Naturals.successor α , subst ⟨_⟩ (sym (successors-reading (Naturals.successor α)))
           ∣ q , code-in Image.image Image.order q pair Image.image-subset Image.well-order Image.order-typed ,

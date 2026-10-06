@@ -2,16 +2,16 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NaturalCriteria {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NaturalCriteria {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Infinity 𝒮 using ( Empty; Successor; Inductive )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
@@ -22,7 +22,7 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryOrdinals
 import Forcing.OrdinalCriteria
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 BoundedSuccessor : S → S → hProp ℓ
 BoundedSuccessor x s = (x ∈ˢ s) ⊓ ((x ⊆ˢ s) ⊓
@@ -73,7 +73,7 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  natural-reading : ∀ {n} (W : Fin n) (γ : S ^ n)
+  natural-reading : ∀ {n} (W : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedNaturalAt W) ≡ BoundedNatural (lookup W γ)
   natural-reading W γ = refl
 

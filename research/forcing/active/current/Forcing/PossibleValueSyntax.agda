@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.PossibleValueSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.PossibleValueSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt )
 open import Forcing.CheckSyntax 𝒮 using ( Check; checkAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce; belowAt; memForceAt )
@@ -15,7 +15,7 @@ open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 import Forcing.ConditionOrder
 import Forcing.AtomicRegularity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Value : S → S → S → S → S → S → S → S → hProp ℓ
@@ -59,17 +59,17 @@ possibleAt B R z b f p y x = ∃̇
   (belowAt (suc B) (suc R) (suc z) zero (suc p) ∧̇
     valueAt (suc B) (suc R) (suc z) (suc b) (suc f) zero (suc y) (suc x))
 
-value-reading : ∀ {n} (B R z b f p x y : Fin n) (γ : S ^ n)
+value-reading : ∀ {n} (B R z b f p x y : Fin n) (γ : Vec S n)
   → (γ ⊨ valueAt B R z b f p x y) ≡ Value (lookup B γ) (lookup R γ) (lookup z γ)
     (lookup b γ) (lookup f γ) (lookup p γ) (lookup x γ) (lookup y γ)
 value-reading B R z b f p x y γ = refl
 
-collision-reading : ∀ {n} (B R z b f X Y p : Fin n) (γ : S ^ n)
+collision-reading : ∀ {n} (B R z b f X Y p : Fin n) (γ : Vec S n)
   → (γ ⊨ collisionAt B R z b f X Y p) ≡ Collision (lookup B γ) (lookup R γ) (lookup z γ)
     (lookup b γ) (lookup f γ) (lookup X γ) (lookup Y γ) (lookup p γ)
 collision-reading B R z b f X Y p γ = refl
 
-possible-reading : ∀ {n} (B R z b f p y x : Fin n) (γ : S ^ n)
+possible-reading : ∀ {n} (B R z b f p y x : Fin n) (γ : Vec S n)
   → (γ ⊨ possibleAt B R z b f p y x) ≡ Possible (lookup B γ) (lookup R γ) (lookup z γ)
     (lookup b γ) (lookup f γ) (lookup p γ) (lookup y γ) (lookup x γ)
 possible-reading B R z b f p y x γ = refl

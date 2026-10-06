@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GenericFunction {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.GenericFunction {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -30,7 +30,7 @@ import Forcing.NameFamilies
 import Forcing.Coding
 import Forcing.FunctionSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -98,7 +98,7 @@ module FromTheory
 
     private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic
     module Extension = GroundMaps.Extension
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Codes = Forcing.Coding Extension.structure
     private module Functions = Forcing.FunctionSyntax Extension.structure
     private module Pairing = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)

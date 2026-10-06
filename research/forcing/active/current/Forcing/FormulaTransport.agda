@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaTransport {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaTransport {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -16,7 +16,7 @@ import Forcing.FormulaCongruence
 import Forcing.FormulaInference
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -44,7 +44,7 @@ module WithOperations
       open Compiled using ( Forces )
 
       opaque
-        along : ∀ {n} (φ : Formula K n) (γ δ : S ^ n) → Named γ → Named δ
+        along : ∀ {n} (φ : Formula K n) (γ δ : Vec S n) → Named γ → Named δ
           → (p : S) → ⟨ Positive B z p ⟩ → Equated p γ δ
           → Forces φ γ p ≡ Forces φ δ p
         along φ γ δ left right p positive equal = General.forces-congr-below φ γ δ left right

@@ -1,9 +1,9 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryModelTransport {ℓ} (𝒜 ℬ : ZFStructure ℓ)
+module Forcing.OrdinaryModelTransport {ℓ} (𝒜 ℬ : ZFStructureₕ ℓ)
   (f : ZFStructure.S 𝒜 → ZFStructure.S ℬ)
   (g : ZFStructure.S ℬ → ZFStructure.S 𝒜)
   (source-roundtrip : (a : ZFStructure.S 𝒜) → g (f a) ≡ a)
@@ -26,7 +26,7 @@ private module Target = Forcing.OrdinaryTheory ℬ
 private module SourcePure = FOL.Semantics.At 𝒜 ⊥₀ (⊥₀-rec {A = A})
 private module TargetPure = FOL.Semantics.At ℬ ⊥₀ (⊥₀-rec {A = B})
 
-onto : (b : B) → ∥ Σ[ a ∈ A ] (f a ≡ b) ∥₁
+onto : (b : B) → ∥ Σ[ a ∶ A ] (f a ≡ b) ∥₁
 onto b = ∣ g b , target-roundtrip b ∣₁
 
 module Semantics = K11.SemanticTransport 𝒜 ℬ f onto equality membership

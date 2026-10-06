@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ExtensionInfinity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ExtensionInfinity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -22,7 +22,7 @@ import Forcing.CheckProperties
 import Forcing.ExtensionCollection
 import Forcing.Infinity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -52,7 +52,7 @@ module WithOperations
             ; hasSeparation; hasPower; hasEmpty; hasPair; hasUnion; hasFoundation; FoundationWitness
             ; hasCollection; source-value; emptyName; pairName; orderedName; ordered-name-value )
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
-    private module Model = hPropStructure structure
+    private module Model = hPropView structure
     private module Infinity = Forcing.Infinity structure
     open Generic generic using ( proper; inhabited )
 

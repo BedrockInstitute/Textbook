@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenBooleanSeparation {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenBooleanSeparation {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.Manipulation.Renaming using ( renameFo; liftρ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce )
@@ -27,7 +26,7 @@ import Forcing.FormulaRenaming
 import Forcing.BooleanFiberRules
 import Forcing.CohenBooleanFibers
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -50,7 +49,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     open Family.Weighted using ( b; hb )
     private module Atomic = Equivalence.AtOrder B R z order
 
-    module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+    module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
       private module Rows = Core.WithConstants K ν
       private module Rules = Forcing.BooleanFiberRules.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading K ν
@@ -86,27 +85,27 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (sym (indices-body-reading (suc (suc W)) (suc (suc G)) (suc zero) zero))
             ∙ sym (inner-body-reading A W G))
 
-        named-cons : ∀ {n} (γ : S ^ n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
+        named-cons : ∀ {n} (γ : Vec S n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
         named-cons γ named t ht zero = ht
         named-cons γ named t ht (suc i) = named i
 
-        to-rules : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        to-rules : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Forces φ γ p ⟩ → ⟨ Rules.Compiled.Forces φ γ p ⟩
         to-rules φ γ p = id
 
-        from-rules : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        from-rules : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Rules.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
         from-rules φ γ p = id
 
-        from-inference : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        from-inference : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Inference.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
         from-inference φ γ p = id
 
-        to-inference : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        to-inference : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Forces φ γ p ⟩ → ⟨ Inference.Compiled.Forces φ γ p ⟩
         to-inference φ γ p = id
 
-        universal-checks : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (X : S)
+        universal-checks : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (X : S)
           → lookup A γ ≡ Checks.check b X → (φ : Formula K (suc n)) (p : S)
           → ⟨ Positive B z p ⟩
           → ((x : S) → ⟨ x ∈ˢ X ⟩ → ⟨ Forces φ (Checks.check b x ∷ γ) p ⟩)
@@ -114,7 +113,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         universal-checks A γ named X atX φ p positive all =
           Quantified.AtTerm.universal-in γ named (var A) b X hb atX φ p positive all
 
-        universal-formula : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (X : S)
+        universal-formula : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (X : S)
           → lookup A γ ≡ Checks.check b X → (φ : Formula K (suc n)) (ψ : Formula K n)
           → ψ ≡ ∀̇∈ (var A) φ → (p : S) → ⟨ Positive B z p ⟩
           → ((x : S) → ⟨ x ∈ˢ X ⟩ → ⟨ Forces φ (Checks.check b x ∷ γ) p ⟩)
@@ -142,13 +141,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (entry-renaming (liftρ ρ) (suc J) zero (suc G)))
 
         renamed-forcing : ∀ {n m} (ρ : Fin n → Fin m) (φ : Formula K n) (ψ : Formula K m)
-          → renameFo ρ φ ≡ ψ → (δ : S ^ m) (γ : S ^ n)
+          → renameFo ρ φ ≡ ψ → (δ : Vec S m) (γ : Vec S n)
           → ((k : Fin n) → lookup (ρ k) δ ≡ lookup k γ) → (p : S)
           → Forces ψ δ p ≡ Forces φ γ p
         renamed-forcing ρ φ ψ same δ γ agree p =
           cong (λ θ → Forces θ δ p) (sym same) ∙ Renaming.forces-rename ρ φ δ γ agree p
 
-        agreement-extend : ∀ {n} (W G I J : Fin n) (γ : S ^ n) (D E p : S)
+        agreement-extend : ∀ {n} (W G I J : Fin n) (γ : Vec S n) (D E p : S)
           → Forces (rowAgreementAt W G I J) γ p
             ≡ Forces (rowAgreementAt (suc (suc W)) (suc (suc G)) (suc (suc I)) (suc (suc J))) (D ∷ E ∷ γ) p
         agreement-extend W G I J γ D E p = sym
@@ -157,7 +156,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (agreement-renaming (λ k → suc (suc k)) W G I J) (D ∷ E ∷ γ) γ (λ k → refl) p)
 
       abstract
-        fiber-equality-at : ∀ {n} (W G I J D E : Fin n) (γ : S ^ n) → Named γ
+        fiber-equality-at : ∀ {n} (W G I J D E : Fin n) (γ : Vec S n) → Named γ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j
@@ -174,7 +173,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (to-rules (rowAgreementAt W G I J) γ p agree))
 
         row-equality-along : ∀ {n m} (ρ : Fin n → Fin m) (W G I J : Fin n) (D E : Fin m)
-          → (γ : S ^ n) (δ : S ^ m) → Named δ
+          → (γ : Vec S n) (δ : Vec S m) → Named δ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup (ρ W) δ ≡ Checks.check b Naturals.ω → lookup (ρ G) δ ≡ Graph.graph-name
           → lookup (ρ I) δ ≡ Checks.check b i → lookup (ρ J) δ ≡ Checks.check b j
@@ -191,7 +190,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (rowAgreementAt (ρ W) (ρ G) (ρ I) (ρ J))
                 (agreement-renaming ρ W G I J) δ γ agrees p)) agree)
 
-        row-equality : ∀ {n} (W G I J : Fin n) (γ : S ^ n) → Named γ
+        row-equality : ∀ {n} (W G I J : Fin n) (γ : Vec S n) → Named γ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j
@@ -202,7 +201,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             i j p hi hj atW atG atI atJ refl refl (λ k → refl) positive agree
 
           where
-          δ : S ^ (suc (suc n))
+          δ : Vec S (suc (suc n))
           δ = Family.row-name i ∷ Family.row-name j ∷ γ
 
           namedδ : Named δ
@@ -210,7 +209,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (named-cons γ named (Family.row-name j) (Family.row-valid j))
             (Family.row-name i) (Family.row-valid i)
 
-        indices-equal : ∀ {n} (W G I J : Fin n) (γ : S ^ n) → Named γ
+        indices-equal : ∀ {n} (W G I J : Fin n) (γ : Vec S n) → Named γ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j
@@ -220,7 +219,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (λ equal → ⊥₀-rec (different equal)) p positive
             (row-equality W G I J γ named i j p hi hj atW atG atI atJ positive agree))
 
-        check-equality : ∀ {n} (I J : Fin n) (γ : S ^ n) (i j p : S)
+        check-equality : ∀ {n} (I J : Fin n) (γ : Vec S n) (i j p : S)
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j → i ≡ j
           → ⟨ Positive B z p ⟩ → ⟨ Forces (var I ≐ var J) γ p ⟩
         check-equality I J γ i j p atI atJ equal positive = subst ⟨_⟩
@@ -228,7 +227,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             ∙ cong₂ (EqForce B R z p) atI (atJ ∙ cong (Checks.check b) (sym equal))))
           (Atomic.reflexive p (Checks.check b i) (fst positive) (Checks.check-name B b i hb))
 
-        index-implication : ∀ {n} (W G I J : Fin n) (γ : S ^ n) → Named γ
+        index-implication : ∀ {n} (W G I J : Fin n) (γ : Vec S n) → Named γ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j
@@ -242,7 +241,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                     (fst hq , fst (snd hq)) (from-inference (rowAgreementAt W G I J) γ q same))
                   (fst hq , fst (snd hq)))))
 
-        index-formula : ∀ {n} (W G I J : Fin n) (γ : S ^ n) → Named γ
+        index-formula : ∀ {n} (W G I J : Fin n) (γ : Vec S n) → Named γ
           → (i j p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ j ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup J γ ≡ Checks.check b j
@@ -253,7 +252,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (cong (λ ψ → Forces ψ γ p) (sym same))
           (index-implication W G I J γ named i j p hi hj atW atG atI atJ)
 
-        separated-rows : ∀ {n} (A W G : Fin n) (γ : S ^ n) → Named γ
+        separated-rows : ∀ {n} (A W G : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → lookup A γ ≡ Checks.check b κ
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → ⟨ Positive B z p ⟩ → ⟨ Forces (separatedRowsAt A W G) γ p ⟩
@@ -273,7 +272,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (indices-body (suc (suc W)) (suc (suc G)) (suc zero) zero)
                 (indices-body-reading (suc (suc W)) (suc (suc G)) (suc zero) zero)))
 
-        power-injection : ∀ {n} (A W G : Fin n) (γ : S ^ n) → Named γ
+        power-injection : ∀ {n} (A W G : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → lookup A γ ≡ Checks.check b κ
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → ⟨ Positive B z p ⟩ → ⟨ Forces (powerInjectionAt A W) γ p ⟩

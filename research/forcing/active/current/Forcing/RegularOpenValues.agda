@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import Forcing.Generic 𝒮 using ( Generic; Truth; Positive )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -17,7 +16,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; _≤ᴮ_ )
 import Forcing.FormulaBoolean
 import Forcing.RegularOpenTruth
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -39,10 +38,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Formulas = Comparison.Formulas.WithConstants K ι constants
       module Boolean = Values.WithConstants K (λ c → to-boolean (ι c)) (λ c → to-boolean-valid (ι c))
 
-      value : ∀ {n} → Formula K n → S ^ n → Pt B
+      value : ∀ {n} → Formula K n → Vec S n → Pt B
       value φ γ = Boolean.value φ (Comparison.Formulas.image γ)
 
-      forcing-value : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Comparison.Formulas.Named P γ
+      forcing-value : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Comparison.Formulas.Named P γ
         → (p : S) → ⟨ Positive P w p ⟩
         → Formulas.Old.Forces φ γ p ≡ (Completion.principal p ≤ᴮ value φ γ)
       forcing-value φ γ named p positive = Formulas.agreement φ γ named p positive
@@ -54,7 +53,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         private module SourceTruth = Comparison.AtFilter.WithConstants U (Generic.filter generic) K ι constants
         private module BooleanTruth = Boolean.AtFilter (Comparison.Generics.forward U) (Generic.filter (Comparison.Generics.to-generic U generic))
 
-        generic-value : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Comparison.Formulas.Named P γ
+        generic-value : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Comparison.Formulas.Named P γ
           → Truth U (Formulas.Old.Forces φ γ) ≡ Comparison.Generics.forward U (fst (value φ γ))
         generic-value φ γ named = SourceTruth.agreement φ γ named
           ∙ BooleanTruth.value-truth φ (Comparison.Formulas.image γ) (Comparison.Formulas.image-named γ)

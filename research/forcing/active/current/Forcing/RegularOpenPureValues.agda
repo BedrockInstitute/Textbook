@@ -2,12 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenPureValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenPureValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; _≤ᴮ_; Lattice )
@@ -27,7 +26,7 @@ import Forcing.RegularOpenFormulas
 import Forcing.RegularOpenValues
 import Forcing.PureValueNormalization
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -40,10 +39,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     private module Algebra = Completion.Algebra using ( lattice; complement; complete )
     open Algebra using ( lattice )
 
-    image : ∀ {n} → S ^ n → S ^ n
+    image : ∀ {n} → Vec S n → Vec S n
     image = Forcing.RegularOpenFormulas.FromZFC.AtOrder.image 𝒮 model lem P T w given
 
-    Named : ∀ {n} → S ^ n → Type ℓ
+    Named : ∀ {n} → Vec S n → Type ℓ
     Named γ = ∀ i → ⟨ Forcing.Names.Name 𝒮 P (lookup i γ) ⟩
 
     default-reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))
@@ -54,13 +53,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       module Poset = Forcing.FormulaCode.Parameters.WithConstants 𝒮 P T w ⊥₀ ι using ( Forces )
 
-      source-value : ∀ {n} → PureFormula n → S ^ n → Pt B
+      source-value : ∀ {n} → PureFormula n → Vec S n → Pt B
       source-value = Forcing.RegularOpenValues.FromZFC.AtOrder.WithConstants.value 𝒮 model lem P T w given ⊥₀ ι constants
 
       module WithReading
         (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-        value : ∀ {n} → PureFormula n → S ^ n → Pt B
+        value : ∀ {n} → PureFormula n → Vec S n → Pt B
         value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
           𝒮 model lem B lattice Algebra.complement Algebra.complete R reading
 
@@ -68,13 +67,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           reading-path : default-reading ≡ reading
           reading-path = funExt (λ p → funExt (λ q → isSetHProp _ _ (default-reading p q) (reading p q)))
 
-        value-agreement : ∀ {n} (φ : PureFormula n) (γ : S ^ n)
+        value-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec S n)
           → source-value φ γ ≡ value φ (image γ)
         value-agreement φ γ = Forcing.PureValueNormalization.FromZFC.AtAlgebra.WithInterpretation.agreement
           𝒮 model lem B lattice Algebra.complement Algebra.complete R default-reading reading
           (λ c → Names.to-boolean (ι c)) (λ c → Names.to-boolean-valid (ι c)) φ (image γ)
 
-        forcing-value : ∀ {n} (φ : PureFormula n) (γ : S ^ n) → Named γ
+        forcing-value : ∀ {n} (φ : PureFormula n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive P w p ⟩ → Poset.Forces φ γ p ≡ (principal p ≤ᴮ value φ (image γ))
         forcing-value φ γ named p hp = Forcing.RegularOpenValues.FromZFC.AtOrder.WithConstants.forcing-value 𝒮 model lem P T w given ⊥₀ ι constants φ γ named p hp
           ∙ cong (principal p ≤ᴮ_) (value-agreement φ γ)

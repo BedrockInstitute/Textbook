@@ -2,14 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanInjectionBound {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanInjectionBound {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce )
@@ -31,7 +30,7 @@ import Forcing.CheckBounded
 open import Forcing.BooleanFunctionRules 𝒮 using ( typedTotalAt )
 import Forcing.BooleanEntryValues
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -64,7 +63,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         module Values = Entries.WithBase.WithConstants b hb K ν
         module Functions = Values.Functions
@@ -82,20 +81,20 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           shift₃ : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
           shift₃ i = suc (shift₂ i)
 
-          named-cons : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+          named-cons : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
           named-cons γ named x hx zero = hx
           named-cons γ named x hx (suc i) = named i
 
-          named-check : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → Named (Checks.check b x ∷ γ)
+          named-check : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → Named (Checks.check b x ∷ γ)
           named-check γ named x = named-cons γ named (Checks.check b x) (Checks.check-name B b x hb)
 
         private
-          lower-formula : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ → (p q : S)
+          lower-formula : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ → (p q : S)
             → ⟨ p ∈ˢ B ⟩ → ⟨ Below B R z q p ⟩ → ⟨ Forces φ γ p ⟩ → ⟨ Forces φ γ q ⟩
           lower-formula φ γ named p q hp hq = Regular.lower (Formulas.regular φ γ named) p q hp hq
 
         private
-          conjunction-first : ∀ {n} (φ ψ : Formula K n) (γ : S ^ n) (p : S)
+          conjunction-first : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Forces (φ ∧̇ ψ) γ p ⟩ → ⟨ Forces φ γ p ⟩
           conjunction-first φ ψ γ p = fst
 
@@ -103,7 +102,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → injectionAt {K = K} A D F ≡ functionAt A D F ∧̇ injectiveAt F
           injection-spelling A D F = refl
 
-          function-component : ∀ {n} (A D F : Fin n) (γ : S ^ n) (p : S)
+          function-component : ∀ {n} (A D F : Fin n) (γ : Vec S n) (p : S)
             → ⟨ Forces (injectionAt A D F) γ p ⟩ → ⟨ Forces (functionAt A D F) γ p ⟩
           function-component A D F γ p injection = conjunction-first (functionAt A D F) (injectiveAt F) γ p
             (subst {x = Forces (injectionAt A D F) γ p}
@@ -133,7 +132,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           total-spelling A D F = refl
 
         private
-          bounded-instance : ∀ {n} (A : Fin n) (γ : S ^ n) → Named γ → (X p : S)
+          bounded-instance : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (X p : S)
             → lookup A γ ≡ Checks.check b X → ⟨ Below B R z p b ⟩
             → (φ : Formula K (suc n)) → ⟨ Forces (∀̇∈ (var A) φ) γ p ⟩
             → (y : S) → ⟨ y ∈ˢ X ⟩ → ⟨ Forces φ (Checks.check b y ∷ γ) p ⟩
@@ -142,7 +141,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (fst below , fst (snd below)) (snd (snd below)) all y hy
 
         private
-          bounded-witnesses : ∀ {n} (D : Fin n) (γ : S ^ n) → Named γ → (Y p : S)
+          bounded-witnesses : ∀ {n} (D : Fin n) (γ : Vec S n) → Named γ → (Y p : S)
             → lookup D γ ≡ Checks.check b Y → (φ : Formula K (suc n))
             → ⟨ Forces (∃̇∈ (var D) φ) γ p ⟩
             → ⟨ Conditions.Dense (λ q → ∃[ x ∶ S ] (x ∈ˢ Y) ⊓ Forces φ (Checks.check b x ∷ γ) q) p ⟩
@@ -163,7 +162,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           bounded-map Y P Q step = map₁ (λ { (x , hx , value) → x , hx , step x value })
 
         private
-          nested-density : ∀ {n} (A D : Fin n) (γ : S ^ n) → Named γ → (X Y p : S)
+          nested-density : ∀ {n} (A D : Fin n) (γ : Vec S n) → Named γ → (X Y p : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → (φ : Formula K (suc (suc n)))
             → ⟨ Forces (∀̇∈ (var A) (∃̇∈ (var (suc D)) φ)) γ p ⟩
@@ -175,7 +174,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (bounded-instance A γ named X p atA below (∃̇∈ (var (suc D)) φ) all y hy)
 
         abstract
-          total-instances : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X p : S)
+          total-instances : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X p : S)
             → lookup A γ ≡ Checks.check b X → ⟨ Below B R z p b ⟩
             → ⟨ Forces (functionAt A D F) γ p ⟩ → (y : S) → ⟨ y ∈ˢ X ⟩
             → ⟨ Forces (∃̇∈ (var (suc D)) (entryAt (suc zero) zero (shift₂ F))) (Checks.check b y ∷ γ) p ⟩
@@ -187,7 +186,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             body : Formula K (suc n)
             body = ∃̇∈ (var (suc D)) (entryAt (suc zero) zero (shift₂ F))
 
-          total-density : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X Y p : S)
+          total-density : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X Y p : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (functionAt A D F) γ p ⟩
             → (y : S) → ⟨ y ∈ˢ X ⟩
@@ -219,7 +218,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (named-check (Checks.check b y ∷ γ) (named-check γ named y) x)
                 y x r refl refl (Conditions.below-trans b p r hb hr below)))
 
-          ground-injective : ∀ {n} (A D F i j k : Fin n) (γ : S ^ n) → Named γ → (u v w p : S)
+          ground-injective : ∀ {n} (A D F i j k : Fin n) (γ : Vec S n) → Named γ → (u v w p : S)
             → lookup i γ ≡ Checks.check b u → lookup j γ ≡ Checks.check b v → lookup k γ ≡ Checks.check b w
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (injectionAt A D F) γ p ⟩
             → ⟨ Value B R z b (lookup F γ) p u w ⟩ → ⟨ Value B R z b (lookup F γ) p v w ⟩ → u ≡ v
@@ -238,7 +237,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                     (sym (Values.entry-reading j k F γ named v w p atJ atK below)) right)))
 
           lifted-ground-injective : ∀ {n m} (ρ : Fin n → Fin m) (A D F : Fin n) (i j k : Fin m)
-            → (γ : S ^ n) → Named γ → (δ : S ^ m) → Named δ
+            → (γ : Vec S n) → Named γ → (δ : Vec S m) → Named δ
             → ((a : Fin n) → lookup (ρ a) δ ≡ lookup a γ) → (u v w p q : S)
             → lookup i δ ≡ Checks.check b u → lookup j δ ≡ Checks.check b v → lookup k δ ≡ Checks.check b w
             → ⟨ Below B R z p b ⟩ → ⟨ Below B R z q p ⟩ → ⟨ Forces (injectionAt A D F) γ p ⟩
@@ -260,7 +259,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                   {y = Forces (injection-formula A D F) γ p} ⟨_⟩
                   (cong (λ φ → Forces φ γ p) (sym (injection-formula-reading A D F))) injection))
 
-          no-collision : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X Y p : S)
+          no-collision : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X Y p : S)
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (injectionAt A D F) γ p ⟩
             → ⟨ Conditions.Neg (Collision B R z b (lookup F γ) Y X) p ⟩
           no-collision {n} A D F γ named X Y p below injection q hq =
@@ -278,7 +277,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (lifted-ground-injective shift₃ A D F (suc zero) zero (shift₂ zero)
                 γ named δ valid (λ i → refl) y v x p q refl refl refl below hq injection left right))
               where
-              δ : S ^ (suc (suc (suc n)))
+              δ : Vec S (suc (suc (suc n)))
               δ = Checks.check b v ∷ Checks.check b y ∷ Checks.check b x ∷ γ
 
               valid : Named δ
@@ -286,7 +285,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (named-check (Checks.check b x ∷ γ) (named-check γ named x) y) v
 
 
-          injection-bound : ∀ {n} (A D F : Fin n) (γ : S ^ n) → Named γ → (X Y p μ κ : S)
+          injection-bound : ∀ {n} (A D F : Fin n) (γ : Vec S n) → Named γ → (X Y p μ κ : S)
             → lookup A γ ≡ Checks.check b X → lookup D γ ≡ Checks.check b Y
             → ⟨ Below B R z p b ⟩ → ⟨ Forces (injectionAt A D F) γ p ⟩
             → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ CardinalLE Y κ ⟩

@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalEnumeration {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalEnumeration {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.Choice 𝒮 using ( HasChoice )
@@ -26,7 +26,7 @@ import Forcing.OrdinaryHartogs
 import Forcing.EnumerationStep
 import Forcing.BoundedRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 private module Enum = Forcing.EnumerationStep 𝒮
 
@@ -36,7 +36,7 @@ Enumeration A D F = Ordinal D ⊓ (Function D A F ⊓ Surjective D A F)
 enumerationAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 enumerationAt A D F = ordinalAt D ∧̇ (functionAt D A F ∧̇ surjectiveAt D A F)
 
-enumeration-reading : ∀ {n} (A D F : Fin n) (γ : S ^ n)
+enumeration-reading : ∀ {n} (A D F : Fin n) (γ : Vec S n)
   → (γ ⊨ enumerationAt A D F) ≡ Enumeration (lookup A γ) (lookup D γ) (lookup F γ)
 enumeration-reading A D F γ = refl
 

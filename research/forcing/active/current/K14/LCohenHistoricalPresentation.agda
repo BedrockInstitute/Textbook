@@ -7,7 +7,7 @@ module K14.LCohenHistoricalPresentation {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) 
 
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 open import L.Axioms.Basic {ℓ} using ( regularityL )
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Names 𝒮ʟ using ( Name )
 import K14.LCohenGround
 import Compatibility.ChainConditions
@@ -15,7 +15,7 @@ import Forcing.Cohen
 import Forcing.FiniteMapChainConditions
 import Forcing.NamePredicateAlignment
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 private module Ground = K14.LCohenGround lem
 private module Conditions = Forcing.Cohen.FromZFC.OnCardinal 𝒮ʟ Ground.ground lem Ground.κ
 private module Historical = Forcing.FiniteMapChainConditions.FromZFC.OnCohen 𝒮ʟ Ground.ground lem Ground.κ

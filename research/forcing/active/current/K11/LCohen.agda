@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LCohen {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 import FOL.Semantics
 import Forcing.OrdinaryTheory
 import Forcing.FiniteFunctionOrder
@@ -28,7 +28,7 @@ import K11.LGeneric
 
 module Theory = K11.LGroundTheory {ℓ} lem
 module Ground = Theory.Ground
-open hPropStructure Ground.structure
+open hPropView Ground.structure
 
 abstract
   first-hartogs : S
@@ -61,7 +61,7 @@ private
 ground-omega-cardinal : ⟨ Forcing.CardinalSyntax.Cardinal Ground.structure Theory.Naturals.ω ⟩
 ground-omega-cardinal = Theory.OmegaCardinal.omega-cardinal
 
-model : ZFStructure (ℓ-suc ℓ)
+model : ZFStructureₕ (ℓ-suc ℓ)
 model = Generic.model
 
 model-ordinary-zfc : Forcing.OrdinaryTheory.OrdinaryZFC model

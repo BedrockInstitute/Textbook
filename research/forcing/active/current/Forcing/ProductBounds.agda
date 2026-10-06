@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ProductBounds {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ProductBounds {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection; CardinalLE )
@@ -18,7 +18,7 @@ import Forcing.SetFunctions
 import Forcing.Products
 import Forcing.PairProperties
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Mapped : S → S → S → S → hProp ℓ
@@ -32,13 +32,13 @@ mappedAt F G p q = ∃̇ (∃̇ (∃̇ (∃̇
       ∧̇ (entryAt (suc (suc zero)) zero (suc (suc (suc (suc G))))
         ∧̇ kPairAt (suc (suc (suc (suc q)))) (suc zero) zero))))))
 
-mapped-at-reading : ∀ {n} (F G p q : Fin n) (γ : S ^ n)
+mapped-at-reading : ∀ {n} (F G p q : Fin n) (γ : Vec S n)
   → (γ ⊨ mappedAt F G p q) ≡ Mapped (lookup F γ) (lookup G γ) (lookup p γ) (lookup q γ)
 mapped-at-reading F G p q γ = refl
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-  mapped-constant-reading : ∀ {n} (F G p q : Fin n) (γ : S ^ n)
+  mapped-constant-reading : ∀ {n} (F G p q : Fin n) (γ : Vec S n)
     → At._⊨_ K ι γ (mappedAt F G p q)
       ≡ Mapped (lookup F γ) (lookup G γ) (lookup p γ) (lookup q γ)
   mapped-constant-reading F G p q γ = refl

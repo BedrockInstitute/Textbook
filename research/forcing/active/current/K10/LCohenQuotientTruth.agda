@@ -5,11 +5,10 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenQuotientTruth {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.Semantics 𝒮ʟ using ( _^_ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt; CodedComplete; Lattice )
 open import Forcing.Names 𝒮ʟ using ( Name )
@@ -23,7 +22,7 @@ import Forcing.OrdinaryQuotient
 import Forcing.Foundation
 import FOL.Semantics
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 private
   model : OrdinaryZFC
@@ -37,7 +36,7 @@ open import K10.LCohenQuotient lem
 
 module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
-  boolean-value : ∀ {n} → Formula K n → S ^ n → Pt B
+  boolean-value : ∀ {n} → Formula K n → Vec S n → Pt B
   boolean-value = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.WithConstants.boolean-value
     𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides K ν
 
@@ -69,7 +68,7 @@ module Foundation = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.Fou
   𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides
 
 abstract
-  pure-value-agreement : ∀ {n} (φ : PureFormula n) (γ : S ^ n)
+  pure-value-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec S n)
     → Sentences.boolean-value φ γ ≡ K10.LCohenAxiomValues.boolean-value lem φ γ
   pure-value-agreement {n} φ γ = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.pure-value-agreement
     𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides {n = n} φ γ

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GenericName {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.GenericName {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading )
@@ -22,7 +22,7 @@ import Forcing.OrdinaryOperations
 import Forcing.NameConstruction
 import Forcing.NameFamilies
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -51,7 +51,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     private module Maps = Functions.AtGeneric B R z order U generic
     module Extension = Maps.Extension
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     open Generic generic using ( proper )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where

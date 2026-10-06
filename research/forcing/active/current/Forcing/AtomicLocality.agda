@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicLocality {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicLocality {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure; Transitive )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -17,14 +17,14 @@ import Forcing.PairProperties
 import Forcing.Products
 import Forcing.AtomicClosure
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 ClosedNames : S → hProp ℓ
 ClosedNames A = ∀[ s ∶ S ] (s ∈ˢ A)
   ⇒ (∀[ a ∶ S ] ∀[ b ∶ S ] Entry a b s ⇒ (a ∈ˢ A))
 
-transitive-closed : (A : S) → Transitive 𝒮 (λ s → s ∈ˢ A) → ⟨ ClosedNames A ⟩
+transitive-closed : (A : S) → Transitive (λ s → s ∈ˢ A) → ⟨ ClosedNames A ⟩
 transitive-closed A trans s hs a b = rec₁ ⟨ a ∈ˢ A ⟩isProp
   (λ { (q , hq , hp) → rec₁ ⟨ a ∈ˢ A ⟩isProp
     (λ { (w , hw , ha) → trans (fst ha) (trans hw (trans hq hs)) }) (fst hp) })

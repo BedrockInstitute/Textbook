@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.UltrafilterAcceptance {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.UltrafilterAcceptance {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Filter )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; isSetPt; Lattice; Complement; _≤ᴮ_ )
 import Forcing.BooleanImplication
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtAlgebra
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

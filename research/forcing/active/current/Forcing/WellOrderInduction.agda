@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.WellOrderInduction {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.WellOrderInduction {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _⇒̇_; ⊥̇ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -16,7 +16,7 @@ open import Forcing.WellOrder 𝒮 using ( WellOrder )
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -46,7 +46,7 @@ module FromTheory
       → ⟨ x ∈ˢ counter ⟩
     into-counter x hx negative = subst ⟨_⟩ (sym (℩-spec supplier x)) (hx , negative)
 
-    contradiction : Σ[ y ∈ S ] ⟨ (y ∈ˢ counter)
+    contradiction : Σ[ y ∶ S ] ⟨ (y ∈ˢ counter)
         ⊓ (∀[ z ∶ S ] (z ∈ˢ counter) ⇒ (Entry z y W ⇒ ⊥ {ℓ})) ⟩
       → ⟨ Sat._⊨_ (t ∷ []) φ ⟩
     contradiction (y , hy , minimum) = ⊥*-rec (snd cell (step y (fst cell) predecessors))

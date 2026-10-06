@@ -1,15 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Infinity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Infinity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.ZFStructure using ( module hPropView )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.AxiomSyntax public using ( emptyAt; successorAt; inductiveAt; infinitySentence )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Empty : S → hProp ℓ
@@ -23,14 +23,14 @@ Inductive : S → hProp ℓ
 Inductive I = (∃[ e ∶ S ] (e ∈ˢ I) ⊓ Empty e)
   ⊓ (∀[ x ∶ S ] (x ∈ˢ I) ⇒ (∃[ s ∶ S ] (s ∈ˢ I) ⊓ Successor x s))
 
-empty-reading : ∀ {n} (e : Fin n) (γ : S ^ n) → (γ ⊨ emptyAt e) ≡ Empty (lookup e γ)
+empty-reading : ∀ {n} (e : Fin n) (γ : Vec S n) → (γ ⊨ emptyAt e) ≡ Empty (lookup e γ)
 empty-reading e γ = refl
 
-successor-reading : ∀ {n} (x s : Fin n) (γ : S ^ n)
+successor-reading : ∀ {n} (x s : Fin n) (γ : Vec S n)
   → (γ ⊨ successorAt x s) ≡ Successor (lookup x γ) (lookup s γ)
 successor-reading x s γ = refl
 
-inductive-reading : ∀ {n} (I : Fin n) (γ : S ^ n)
+inductive-reading : ∀ {n} (I : Fin n) (γ : Vec S n)
   → (γ ⊨ inductiveAt I) ≡ Inductive (lookup I γ)
 inductive-reading I γ = refl
 

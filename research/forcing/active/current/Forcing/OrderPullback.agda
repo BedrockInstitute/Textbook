@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrderPullback {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrderPullback {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_; ∃̇∈; var )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -17,7 +17,7 @@ import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.SetFunctions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -123,7 +123,7 @@ module FromTheory
           (λ { (x , hx) → map₁ (λ { (u , xu) → u , subst ⟨_⟩ (sym (reading u))
             (snd (bounds x u xu) , ∣ x , hx , xu ∣₁) }) (fst (snd function) x (subset x hx)) }) inhabited
 
-        choose : Σ[ u ∈ S ] ⟨ (u ∈ˢ U) ⊓ (∀[ v ∶ S ] (v ∈ˢ U) ⇒ (Entry v u W ⇒ ⊥ {ℓ})) ⟩
+        choose : Σ[ u ∶ S ] ⟨ (u ∈ˢ U) ⊓ (∀[ v ∶ S ] (v ∈ˢ U) ⇒ (Entry v u W ⇒ ⊥ {ℓ})) ⟩
           → ⟨ ∃[ x ∶ S ] (x ∈ˢ T) ⊓ (∀[ y ∶ S ] (y ∈ˢ T) ⇒ (Entry y x order ⇒ ⊥ {ℓ})) ⟩
         choose (u , hu , least) = rec₁ ⟨ ∃[ x ∶ S ] (x ∈ˢ T)
             ⊓ (∀[ y ∶ S ] (y ∈ˢ T) ⇒ (Entry y x order ⇒ ⊥ {ℓ})) ⟩isProp

@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.DefinableValueImages {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.DefinableValueImages {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; ∃̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -44,7 +44,7 @@ module WithSeparation
 
   module AtGraph (B : S) (φ : Formula S 3)
     (bounded : (v s t : S) → ⟨ (v ∷ s ∷ t ∷ []) ⊨ φ ⟩ → ⟨ v ∈ˢ B ⟩)
-    (unique : (s t : S) → isContr (Σ[ v ∈ S ] ⟨ (v ∷ s ∷ t ∷ []) ⊨ φ ⟩)) where
+    (unique : (s t : S) → isContr (Σ[ v ∶ S ] ⟨ (v ∷ s ∷ t ∷ []) ⊨ φ ⟩)) where
 
     value : S → S → S
     value s t = fst (fst (unique s t))

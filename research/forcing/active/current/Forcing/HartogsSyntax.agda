@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.HartogsSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.HartogsSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt )
 open import Forcing.Infinity 𝒮 using ( Successor; successorAt )
@@ -16,7 +16,7 @@ open import Forcing.WellOrder 𝒮 using ( WellOrder; subsetAt; wellOrderAt )
 open import Forcing.OrderTypeSyntax 𝒮 using ( OrderType; orderTypeAt )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Code : S → S → hProp ℓ
@@ -47,15 +47,15 @@ hartogsAt H A = ordinalAt H ∧̇ ∀̇ (ordinalAt zero ⇒̇
   (((var zero ∈̇ var (suc H)) ⇒̇ cardinalLEAt zero (suc A))
     ∧̇ (cardinalLEAt zero (suc A) ⇒̇ (var zero ∈̇ var (suc H)))))
 
-code-reading : ∀ {n} (A q : Fin n) (γ : S ^ n)
+code-reading : ∀ {n} (A q : Fin n) (γ : Vec S n)
   → (γ ⊨ codeAt A q) ≡ Code (lookup A γ) (lookup q γ)
 code-reading A q γ = refl
 
-successor-value-reading : ∀ {n} (A q t : Fin n) (γ : S ^ n)
+successor-value-reading : ∀ {n} (A q t : Fin n) (γ : Vec S n)
   → (γ ⊨ successorValueAt A q t) ≡ SuccessorValue (lookup A γ) (lookup q γ) (lookup t γ)
 successor-value-reading A q t γ = refl
 
-hartogs-reading : ∀ {n} (H A : Fin n) (γ : S ^ n)
+hartogs-reading : ∀ {n} (H A : Fin n) (γ : Vec S n)
   → (γ ⊨ hartogsAt H A) ≡ Hartogs (lookup H γ) (lookup A γ)
 hartogs-reading H A γ = refl
 
@@ -63,6 +63,6 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using () renaming ( _⊨_ to _⊨ᵏ_ )
 
-  hartogs-constant-reading : ∀ {n} (H A : Fin n) (γ : S ^ n)
+  hartogs-constant-reading : ∀ {n} (H A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ hartogsAt H A) ≡ Hartogs (lookup H γ) (lookup A γ)
   hartogs-constant-reading H A γ = refl

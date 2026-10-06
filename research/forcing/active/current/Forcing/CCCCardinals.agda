@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CCCCardinals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CCCCardinals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE )
@@ -31,7 +31,7 @@ import Forcing.FirstHartogsProducts
 import Forcing.FunctionSyntax
 import Forcing.CardinalSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -51,7 +51,7 @@ module FromTheory
 
     private module Cover = Covers.AtGeneric B R z order U generic
     module Extension = Cover.Extension
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Targets = Forcing.FunctionSyntax Extension.structure
     private module Cardinals = Forcing.CardinalSyntax Extension.structure
     private module TargetTheory = Forcing.OrdinaryTheory Extension.structure

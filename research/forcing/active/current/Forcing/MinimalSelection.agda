@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.MinimalSelection {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.MinimalSelection {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -18,7 +18,7 @@ import Forcing.ConditionOrder
 import Forcing.RegularOpenSyntax
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -36,7 +36,7 @@ module WithSeparation
       parameters p s zero = var p
       parameters p s (suc zero) = var s
 
-      parameters-fit : ∀ {n} (p s : Fin n) (γ : S ^ n)
+      parameters-fit : ∀ {n} (p s : Fin n) (γ : Vec S n)
         → Fits (parameters p s) γ (lookup p γ ∷ lookup s γ ∷ [])
       parameters-fit p s γ zero = refl
       parameters-fit p s γ (suc zero) = refl
@@ -46,7 +46,7 @@ module WithSeparation
       relationParameters T t s (suc zero) = var s
       relationParameters T t s (suc (suc zero)) = con T
 
-      relation-fit : ∀ {n} (T : S) (t s : Fin n) (γ : S ^ n)
+      relation-fit : ∀ {n} (T : S) (t s : Fin n) (γ : Vec S n)
         → Fits (relationParameters T t s) γ (lookup t γ ∷ lookup s γ ∷ T ∷ [])
       relation-fit T t s γ zero = refl
       relation-fit T t s γ (suc zero) = refl
@@ -56,7 +56,7 @@ module WithSeparation
       relationFormula T t s = instantiate (relationParameters T t s)
         (entryAt zero (suc zero) (suc (suc zero)))
 
-      relation-reading : ∀ {n} (T : S) (t s : Fin n) (γ : S ^ n)
+      relation-reading : ∀ {n} (T : S) (t s : Fin n) (γ : Vec S n)
         → (γ ⊨ relationFormula T t s) ≡ Entry (lookup t γ) (lookup s γ) T
       relation-reading T t s γ = instantiate-reading (relationParameters T t s)
         (entryAt zero (suc zero) (suc (suc zero))) γ
@@ -158,7 +158,7 @@ module WithSeparation
         nonempty = ∣ s , subst ⟨_⟩ (sym (candidates-reading q s))
           (hs , ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , lower s hs p q hp hq forced ∣₁) ∣₁
 
-        minimum : Σ[ t ∈ S ] (⟨ t ∈ˢ candidates q ⟩ ×
+        minimum : Σ[ t ∶ S ] (⟨ t ∈ˢ candidates q ⟩ ×
           ((u : S) → ⟨ u ∈ˢ candidates q ⟩ → ⟨ Entry u t T ⟩ → ⟨ ⊥ {ℓ} ⟩)) → ⟨ Result ⟩
         minimum (t , ht , earliest) = map₁
           (λ { (r , hr , body) → r , hr , ∣ t , member , body ,

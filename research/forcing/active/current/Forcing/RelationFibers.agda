@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RelationFibers {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RelationFibers {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
@@ -17,7 +17,7 @@ open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import Forcing.OrdinaryOperations
 import Forcing.Fibers
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 RelationFiber : S → S → S → S → hProp ℓ
@@ -54,21 +54,21 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   private module Semantics = At K ι
 
-  fiber-reading : ∀ {n} (W G i D : Fin n) (γ : S ^ n)
+  fiber-reading : ∀ {n} (W G i D : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (relationFiberAt W G i D)
       ≡ RelationFiber (lookup W γ) (lookup G γ) (lookup i γ) (lookup D γ)
   fiber-reading W G i D γ = refl
 
-  agreement-reading : ∀ {n} (W G i j : Fin n) (γ : S ^ n)
+  agreement-reading : ∀ {n} (W G i j : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (rowAgreementAt W G i j)
       ≡ RowAgreement (lookup W γ) (lookup G γ) (lookup i γ) (lookup j γ)
   agreement-reading W G i j γ = refl
 
-  separated-reading : ∀ {n} (A W G : Fin n) (γ : S ^ n)
+  separated-reading : ∀ {n} (A W G : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (separatedRowsAt A W G) ≡ SeparatedRows (lookup A γ) (lookup W γ) (lookup G γ)
   separated-reading A W G γ = refl
 
-  injection-reading : ∀ {n} (A W : Fin n) (γ : S ^ n)
+  injection-reading : ∀ {n} (A W : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (powerInjectionAt A W) ≡ PowerInjection (lookup A γ) (lookup W γ)
   injection-reading A W γ = refl
 

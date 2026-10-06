@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameValueGraphs {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameValueGraphs {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ∃̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -30,7 +30,7 @@ import Forcing.NameFamilies
 import Forcing.Coding
 import Forcing.PairProperties
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Output : S → S → S → S → hProp ℓ
@@ -91,7 +91,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module Extension = Quotients.AtGeneric lem B R z order U generic
     private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Codes = Forcing.Coding Extension.structure
     private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)
     private module Unique = Equality.WithPairing.WithExtensionality Extension.hasPair (λ {a} {b} agree → Extension.extensional a b agree)
@@ -162,14 +162,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         GraphReading V = (x y : Extension.Carrier) → Codes.Entry x y V
           ≡ (∃[ s ∶ S ] (s ∈ˢ A) ⊓ (Model._≈ˢ_ (embed s) x ⊓ Value s y))
 
-        exists : ∥ Σ[ V ∈ Extension.Carrier ] GraphReading V ∥₁
+        exists : ∥ Σ[ V ∶ Extension.Carrier ] GraphReading V ∥₁
         exists = rec₁ squash₁ build (Sets.hasCollection A (outputFormula B b)
           (λ s hs → ∣ canonicalRoot s , subst ⟨_⟩ (sym (output-reading B b (canonicalRoot s) s))
             (output-total s) ∣₁))
           where
-          build : Σ[ T ∈ S ] ((s : S) → ⟨ s ∈ˢ A ⟩
+          build : Σ[ T ∶ S ] ((s : S) → ⟨ s ∈ˢ A ⟩
               → ⟨ ∃[ q ∶ S ] (q ∈ˢ T) ⊓ ((q ∷ s ∷ []) ⊨ outputFormula B b) ⟩)
-            → ∥ Σ[ V ∈ Extension.Carrier ] GraphReading V ∥₁
+            → ∥ Σ[ V ∶ Extension.Carrier ] GraphReading V ∥₁
           build (T , covered) = rec₁ squash₁ bounded
             (Families.family-support B F names)
             where
@@ -183,7 +183,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             names q member = rec₁ ⟨ Name B q ⟩isProp
               (λ { (s , hs , found) → output-name q s hs found }) (snd (subst ⟨_⟩ (members q) member))
 
-            bounded : Σ[ D ∈ S ] ⟨ (F ⊆ˢ D) ⊓ Support B D ⟩ → ∥ Σ[ V ∈ Extension.Carrier ] GraphReading V ∥₁
+            bounded : Σ[ D ∶ S ] ⟨ (F ⊆ˢ D) ⊓ Support B D ⟩ → ∥ Σ[ V ∶ Extension.Carrier ] GraphReading V ∥₁
             bounded (D , includes , support) = ∣ V , reading ∣₁
               where
               module Collection = Collections.AtOrder.AtPool B R z order F D includes support names

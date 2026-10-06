@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaBoolean {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaBoolean {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; unary; unary-reading; instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name )
@@ -23,7 +23,7 @@ import Forcing.OrdinaryOperations
 import Forcing.BooleanImplication
 import Forcing.Truth
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -59,30 +59,30 @@ module WithOperations
       module Formulas = Regular.WithConstants K ι constants
       module Compiled = Formulas.Compiled
 
-      conditionsFormula : ∀ {n} → Formula K n → S ^ n → Formula S 1
+      conditionsFormula : ∀ {n} → Formula K n → Vec S n → Formula S 1
       conditionsFormula φ γ = unary (Compiled.forceCode φ) (fst ⊥ᴮ ∷ R ∷ B ∷ γ)
 
-      conditions : ∀ {n} → Formula K n → S ^ n → S
+      conditions : ∀ {n} → Formula K n → Vec S n → S
       conditions φ γ = ℩ (separate B (conditionsFormula φ γ))
 
-      conditions-reading : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+      conditions-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
         → (p ∈ˢ conditions φ γ) ≡ ((p ∈ˢ B) ⊓ Compiled.Forces φ γ p)
       conditions-reading φ γ p = ℩-spec (separate B (conditionsFormula φ γ)) p
         ∙ cong ((p ∈ˢ B) ⊓_) (unary-reading (Compiled.forceCode φ) (fst ⊥ᴮ ∷ R ∷ B ∷ γ) p)
 
-      conditions-bounded : ∀ {n} (φ : Formula K n) (γ : S ^ n) → ⟨ conditions φ γ ⊆ˢ B ⟩
+      conditions-bounded : ∀ {n} (φ : Formula K n) (γ : Vec S n) → ⟨ conditions φ γ ⊆ˢ B ⟩
       conditions-bounded φ γ p member = fst (subst ⟨_⟩ (conditions-reading φ γ p) member)
 
       private
-        members : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : Pt B)
+        members : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : Pt B)
           → (fst p ∈ˢ conditions φ γ) ≡ Compiled.Forces φ γ (fst p)
         members φ γ p = conditions-reading φ γ (fst p)
           ∙ ⇔toPath snd (λ forced → snd p , forced)
 
-      value : ∀ {n} → Formula K n → S ^ n → Pt B
+      value : ∀ {n} → Formula K n → Vec S n → Pt B
       value φ γ = supᴮ (conditions φ γ) (conditions-bounded φ γ)
 
-      value-reading : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Formulas.Named γ
+      value-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Formulas.Named γ
         → (p : Pt B) → ⟨ Density.Nonzero p ⟩
         → (p ≤ᴮ value φ γ) ≡ Compiled.Forces φ γ (fst p)
       value-reading φ γ named p nonzero = Realization.density-reading lower-law p
@@ -104,7 +104,7 @@ module WithOperations
         frameParameters (suc (suc (suc zero))) = con B
         frameParameters (suc (suc (suc (suc i)))) = var (suc (suc (suc i)))
 
-        frame-fits : ∀ {n} (γ : S ^ n) (p X v : S)
+        frame-fits : ∀ {n} (γ : Vec S n) (p X v : S)
           → Fits frameParameters (p ∷ X ∷ v ∷ γ) (Regular.Codes.frame γ p)
         frame-fits γ p X v zero = refl
         frame-fits γ p X v (suc zero) = refl
@@ -117,13 +117,13 @@ module WithOperations
         supParameters (suc zero) = var zero
         supParameters (suc (suc zero)) = var (suc zero)
 
-        sup-fits : ∀ {n} (γ : S ^ n) (X v : S)
+        sup-fits : ∀ {n} (γ : Vec S n) (X v : S)
           → Fits supParameters (X ∷ v ∷ γ) (B ∷ X ∷ v ∷ [])
         sup-fits γ X v zero = refl
         sup-fits γ X v (suc zero) = refl
         sup-fits γ X v (suc (suc zero)) = refl
 
-      ConditionSet : ∀ {n} → Formula K n → S ^ n → S → hProp ℓ
+      ConditionSet : ∀ {n} → Formula K n → Vec S n → S → hProp ℓ
       ConditionSet φ γ X = ∀[ p ∶ S ]
         ((p ∈ˢ X) ⇒ ((p ∈ˢ B) ⊓ Compiled.Forces φ γ p))
         ⊓ (((p ∈ˢ B) ⊓ Compiled.Forces φ γ p) ⇒ (p ∈ˢ X))
@@ -134,7 +134,7 @@ module WithOperations
         member = var zero ∈̇ var (suc zero)
         desired = (var zero ∈̇ con B) ∧̇ instantiate frameParameters (Compiled.forceCode φ)
 
-      condition-set-reading : ∀ {n} (φ : Formula K n) (γ : S ^ n) (X v : S)
+      condition-set-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (X v : S)
         → ((X ∷ v ∷ γ) ⊨ conditionSetFormula φ) ≡ ConditionSet φ γ X
       condition-set-reading φ γ X v = cong
         (λ F → ∀[ p ∶ S ] ((p ∈ˢ X) ⇒ ((p ∈ˢ B) ⊓ F p))
@@ -147,7 +147,7 @@ module WithOperations
         supFormula = instantiate supParameters
           (Forcing.BooleanSupremum.supremumAt 𝒮 zero (suc zero) (suc (suc zero)))
 
-        sup-reading : ∀ {n} (γ : S ^ n) (X v : S)
+        sup-reading : ∀ {n} (γ : Vec S n) (X v : S)
           → ((X ∷ v ∷ γ) ⊨ supFormula) ≡ Forcing.BooleanSupremum.Supremum 𝒮 B X v
         sup-reading γ X v = instantiate-reading supParameters
           (Forcing.BooleanSupremum.supremumAt 𝒮 zero (suc zero) (suc (suc zero)))
@@ -156,25 +156,25 @@ module WithOperations
       valueFormula : ∀ {n} → Formula K n → Formula S (1 + n)
       valueFormula φ = ∃̇ (conditionSetFormula φ ∧̇ supFormula)
 
-      value-graph-reading : ∀ {n} (φ : Formula K n) (γ : S ^ n) (v : S)
+      value-graph-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (v : S)
         → ((v ∷ γ) ⊨ valueFormula φ) ≡ (∃[ X ∶ S ] ConditionSet φ γ X
           ⊓ Forcing.BooleanSupremum.Supremum 𝒮 B X v)
       value-graph-reading φ γ v = cong (λ F → ∃[ X ∶ S ] F X)
         (funExt (λ X → cong₂ _⊓_ (condition-set-reading φ γ X v) (sup-reading γ X v)))
 
-      value-total : ∀ {n} (φ : Formula K n) (γ : S ^ n)
+      value-total : ∀ {n} (φ : Formula K n) (γ : Vec S n)
         → ⟨ (fst (value φ γ) ∷ γ) ⊨ valueFormula φ ⟩
       value-total φ γ = subst ⟨_⟩ (sym (value-graph-reading φ γ (fst (value φ γ))))
         ∣ conditions φ γ ,
           (λ p → subst ⟨_⟩ (conditions-reading φ γ p) , subst ⟨_⟩ (sym (conditions-reading φ γ p))) ,
           Suprema.supremum-total (conditions φ γ) (conditions-bounded φ γ) ∣₁
 
-      value-bounded : ∀ {n} (φ : Formula K n) (γ : S ^ n) (v : S)
+      value-bounded : ∀ {n} (φ : Formula K n) (γ : Vec S n) (v : S)
         → ⟨ (v ∷ γ) ⊨ valueFormula φ ⟩ → ⟨ v ∈ˢ B ⟩
       value-bounded φ γ v found = rec₁ ⟨ v ∈ˢ B ⟩isProp
         (λ { (X , law , supremum) → fst supremum }) (subst ⟨_⟩ (value-graph-reading φ γ v) found)
 
-      value-only : ∀ {n} (φ : Formula K n) (γ : S ^ n) (v : S)
+      value-only : ∀ {n} (φ : Formula K n) (γ : Vec S n) (v : S)
         → ⟨ (v ∷ γ) ⊨ valueFormula φ ⟩ → v ≡ fst (value φ γ)
       value-only φ γ v found = rec₁ (isSetS v (fst (value φ γ)))
         (λ { (X , law , supremum) → Suprema.supremum-only (conditions φ γ) (conditions-bounded φ γ) v
@@ -183,8 +183,8 @@ module WithOperations
               ∙ sym (conditions-reading φ γ p))) supremum) })
         (subst ⟨_⟩ (value-graph-reading φ γ v) found)
 
-      value-unique : ∀ {n} (φ : Formula K n) (γ : S ^ n)
-        → isContr (Σ[ v ∈ S ] ⟨ (v ∷ γ) ⊨ valueFormula φ ⟩)
+      value-unique : ∀ {n} (φ : Formula K n) (γ : Vec S n)
+        → isContr (Σ[ v ∶ S ] ⟨ (v ∷ γ) ⊨ valueFormula φ ⟩)
       value-unique φ γ = (fst (value φ γ) , value-total φ γ) ,
         λ { (v , found) → Σ≡Prop (λ w → ⟨ (w ∷ γ) ⊨ valueFormula φ ⟩isProp)
           (sym (value-only φ γ v found)) }
@@ -202,7 +202,7 @@ module WithOperations
           accepted-nonzero p accepted same = snd (Filter.proper filter (fst p) accepted)
             (realize (fst p) (fst ⊥ᴮ) (cong fst same))
 
-        value-truth : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Formulas.Named γ
+        value-truth : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Formulas.Named γ
           → Truth U (Compiled.Forces φ γ) ≡ U (fst (value φ γ))
         value-truth φ γ named = ⇔toPath forward backward
           where

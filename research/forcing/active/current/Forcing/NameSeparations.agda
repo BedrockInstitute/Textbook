@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameSeparations {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameSeparations {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt )
@@ -16,7 +16,7 @@ open import Forcing.Products 𝒮 using ( Product )
 import Forcing.NameConstruction
 import Forcing.FormulaCode
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Source : (B R z t a p : S) → hProp ℓ
@@ -62,7 +62,7 @@ module WithOperations
       private module Compiled = Forcing.FormulaCode.Parameters.WithConstants 𝒮 B R z K ι
 
       private
-        forceParameters : ∀ {n} → S ^ n → Fin (5 + n) → Term S 2
+        forceParameters : ∀ {n} → Vec S n → Fin (5 + n) → Term S 2
         forceParameters γ zero = var zero
         forceParameters γ (suc zero) = con z
         forceParameters γ (suc (suc zero)) = con R
@@ -70,7 +70,7 @@ module WithOperations
         forceParameters γ (suc (suc (suc (suc zero)))) = var (suc zero)
         forceParameters γ (suc (suc (suc (suc (suc i))))) = con (lookup i γ)
 
-        force-fits : ∀ {n} (γ : S ^ n) (a p : S)
+        force-fits : ∀ {n} (γ : Vec S n) (a p : S)
           → Fits (forceParameters γ) (p ∷ a ∷ []) (p ∷ z ∷ R ∷ B ∷ a ∷ γ)
         force-fits γ a p zero = refl
         force-fits γ a p (suc zero) = refl
@@ -79,35 +79,35 @@ module WithOperations
         force-fits γ a p (suc (suc (suc (suc zero)))) = refl
         force-fits γ a p (suc (suc (suc (suc (suc i))))) = refl
 
-      bodyFormula : ∀ {n} → Formula K (suc n) → S ^ n → Formula S 2
+      bodyFormula : ∀ {n} → Formula K (suc n) → Vec S n → Formula S 2
       bodyFormula φ γ = instantiate (forceParameters γ) (Compiled.forceCode φ)
 
-      body-reading : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) (a p : S)
+      body-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (a p : S)
         → ((p ∷ a ∷ []) ⊨ bodyFormula φ γ) ≡ Compiled.Forces φ (a ∷ γ) p
       body-reading φ γ a p = instantiate-reading (forceParameters γ) (Compiled.forceCode φ)
         (p ∷ a ∷ []) (p ∷ z ∷ R ∷ B ∷ a ∷ γ) (force-fits γ a p)
 
-      separationFormula : ∀ {n} → S → Formula K (suc n) → S ^ n → Formula S 2
+      separationFormula : ∀ {n} → S → Formula K (suc n) → Vec S n → Formula S 2
       separationFormula t φ γ = sourceFormula B R z t ∧̇ bodyFormula φ γ
 
-      separation-reading : ∀ {n} (t : S) (φ : Formula K (suc n)) (γ : S ^ n) (a p : S)
+      separation-reading : ∀ {n} (t : S) (φ : Formula K (suc n)) (γ : Vec S n) (a p : S)
         → ((p ∷ a ∷ []) ⊨ separationFormula t φ γ)
           ≡ (Source B R z t a p ⊓ Compiled.Forces φ (a ∷ γ) p)
       separation-reading t φ γ a p = cong₂ _⊓_
         (source-reading B R z t a p) (body-reading φ γ a p)
 
-      separationRoot : ∀ {n} → (A t : S) → Formula K (suc n) → S ^ n → S
+      separationRoot : ∀ {n} → (A t : S) → Formula K (suc n) → Vec S n → S
       separationRoot A t φ γ = Construction.comprehend A B (separationFormula t φ γ)
 
-      separation-root-name : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n)
+      separation-root-name : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n)
         → ⟨ Support B A ⟩ → ⟨ Name B (separationRoot A t φ γ) ⟩
       separation-root-name A t φ γ = Construction.name-comprehension A B (separationFormula t φ γ)
 
-      separation-root-bound : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) (q : S)
+      separation-root-bound : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) (q : S)
         → ⟨ q ∈ˢ separationRoot A t φ γ ⟩ → ⟨ Product A B q ⟩
       separation-root-bound A t φ γ = Construction.member-product A B (separationFormula t φ γ)
 
-      separation-root-entry : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : S ^ n) (a p : S)
+      separation-root-entry : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) (a p : S)
         → Entry a p (separationRoot A t φ γ)
           ≡ ((a ∈ˢ A) ⊓ ((p ∈ˢ B) ⊓ (Source B R z t a p ⊓ Compiled.Forces φ (a ∷ γ) p)))
       separation-root-entry A t φ γ a p = Construction.entry-reading A B (separationFormula t φ γ) a p

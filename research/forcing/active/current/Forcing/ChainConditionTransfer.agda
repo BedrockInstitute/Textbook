@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ChainConditionTransfer {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ChainConditionTransfer {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -22,7 +22,7 @@ import Forcing.SetFunctions
 import Forcing.GraphOperations
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromTheory
@@ -53,7 +53,7 @@ module FromTheory
       countable-chain-condition μ chain D (inside , apart) = rec₁ ⟨ CardinalLE D μ ⟩isProp
         selected (Selection.uniformize-formula D B φ (λ u hu → total u (inside u hu)))
         where
-        selected : Σ[ g ∈ S ] ⟨ Function D B g ⊓
+        selected : Σ[ g ∶ S ] ⟨ Function D B g ⊓
           (∀[ u ∶ S ] ∀[ p ∶ S ] Entry u p g ⇒ ((u ∷ p ∷ []) ⊨ φ)) ⟩
           → ⟨ CardinalLE D μ ⟩
         selected (g , function , correct) = rec₁ ⟨ CardinalLE D μ ⟩isProp

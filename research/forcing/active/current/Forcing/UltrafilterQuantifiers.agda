@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.UltrafilterQuantifiers {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.UltrafilterQuantifiers {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; ¬̇_; ∀̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -18,7 +18,7 @@ import Forcing.FormulaBooleanClauses
 import Forcing.UltrafilterAcceptance
 import Forcing.BooleanImplication
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -47,7 +47,7 @@ module WithOperations
       open Acceptance using ( Accepted )
 
       ValidName : Type ℓ
-      ValidName = Σ[ t ∈ S ] ⟨ Name B t ⟩
+      ValidName = Σ[ t ∶ S ] ⟨ Name B t ⟩
 
       module WithConstants {κ} (K : Type κ) (ι : K → S)
         (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
@@ -57,21 +57,21 @@ module WithOperations
         open Values using ( value )
         open Values.Formulas using ( Named )
 
-        Fullness : ∀ {n} → Formula K (suc n) → S ^ n → hProp ℓ
+        Fullness : ∀ {n} → Formula K (suc n) → Vec S n → hProp ℓ
         Fullness φ γ = ∃[ t ∶ S ] Name B t ⊓
           ((value φ (t ∷ γ) ≡ value (∃̇ φ) γ) , isSetPt B (value φ (t ∷ γ)) (value (∃̇ φ) γ))
 
         private
-          push-named : ∀ {n} (γ : S ^ n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
+          push-named : ∀ {n} (γ : Vec S n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
           push-named γ named t ht zero = ht
           push-named γ named t ht (suc i) = named i
 
-          double-negative-value : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ
+          double-negative-value : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
             → value (¬̇ (¬̇ φ)) γ ≡ value φ γ
           double-negative-value φ γ named = Logical.negative-value (¬̇ φ) γ named
             ∙ cong ¬ᴮ_ (Logical.negative-value φ γ named) ∙ ¬ᴮ-invol (value φ γ)
 
-          universal-double-negative : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+          universal-double-negative : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
             → value (∀̇ (¬̇ (¬̇ φ))) γ ≡ value (∀̇ φ) γ
           universal-double-negative φ γ named = ≤ᴮ-antisym
             {u = value (∀̇ (¬̇ (¬̇ φ))) γ} {v = value (∀̇ φ) γ}
@@ -84,16 +84,16 @@ module WithOperations
                 (sym (double-negative-value φ (t ∷ γ) (push-named γ named t ht)))
                 (Logical.universal-lower φ γ named t ht)))
 
-          counterexample-value : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+          counterexample-value : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
             → value (∃̇ (¬̇ φ)) γ ≡ (¬ᴮ value (∀̇ φ) γ)
           counterexample-value φ γ named = Logical.existential-duality (¬̇ φ) γ named
             ∙ cong ¬ᴮ_ (universal-double-negative φ γ named)
 
         module WithFullness
-          (fullness : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ → ⟨ Fullness φ γ ⟩) where
+          (fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ → ⟨ Fullness φ γ ⟩) where
 
           abstract
-            existential-reading : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+            existential-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
               → Accepted (value (∃̇ φ) γ) ≡ (∃[ d ∶ ValidName ] Accepted (value φ (fst d ∷ γ)))
             existential-reading φ γ named = ⇔toPath
               (λ accepted → rec₁ ⟨ ∃[ d ∶ ValidName ] Accepted (value φ (fst d ∷ γ)) ⟩isProp
@@ -103,7 +103,7 @@ module WithOperations
                 (λ { (d , accepted) → Acceptance.upward (value φ (fst d ∷ γ))
                   (value (∃̇ φ) γ) accepted (Logical.existential-upper φ γ named (fst d) (snd d)) }))
 
-            universal-reading : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) → Named γ
+            universal-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
               → Accepted (value (∀̇ φ) γ) ≡ (∀[ d ∶ ValidName ] Accepted (value φ (fst d ∷ γ)))
             universal-reading φ γ named = ⇔toPath
               (λ accepted d → Acceptance.upward (value (∀̇ φ) γ) (value φ (fst d ∷ γ))

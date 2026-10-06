@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanFiberRules {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanFiberRules {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce )
@@ -20,7 +19,7 @@ open import Forcing.RelationFibers 𝒮 using ( relationFiberAt; rowAgreementAt;
 import Forcing.BooleanModelTransfer
 import Forcing.RelationFibers
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -52,7 +51,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           Forcing.RelationFibers.FromZFC.separated-injection 𝒯 target (lookup A η) (lookup W η) (lookup G η)
 
       abstract
-        fiber-equality : ∀ {n} (W G i j D E : Fin n) (γ : S ^ n) → Named γ
+        fiber-equality : ∀ {n} (W G i j D E : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (relationFiberAt W G i D) γ p ⟩
           → ⟨ Forces (relationFiberAt W G j E) γ p ⟩
@@ -64,7 +63,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (relationFiberAt W G i D ∧̇ (relationFiberAt W G j E ∧̇ rowAgreementAt W G i j))
             (var D ≐ var E) (equality-consequence W G i j D E) γ named p positive (left , right , same))
 
-        separated-injection : ∀ {n} (A W G : Fin n) (γ : S ^ n) → Named γ
+        separated-injection : ∀ {n} (A W G : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
           → ⟨ Forces (separatedRowsAt A W G) γ p ⟩ → ⟨ Forces (powerInjectionAt A W) γ p ⟩
         separated-injection A W G γ named p positive = Transfer.forcing-on-names

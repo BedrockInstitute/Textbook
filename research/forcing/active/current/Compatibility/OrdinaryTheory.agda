@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.OrdinaryTheory {ℓ} (𝒮 : ZFStructure ℓ) where
+module Compatibility.OrdinaryTheory {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure
-  using ( module hPropStructure )
+  using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁ )
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 iff : Ω → Ω → Ω
@@ -78,9 +78,9 @@ FoundationInduction =
 ChoiceSet : Type ℓ
 ChoiceSet =
   (a : S)
-    → ((x : S) → ⟨ x ∈ˢ a ⟩ → ∥ Σ[ y ∈ S ] ⟨ y ∈ˢ x ⟩ ∥₁)
+    → ((x : S) → ⟨ x ∈ˢ a ⟩ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁)
     → ((x y : S) → ⟨ x ∈ˢ a ⟩ → ⟨ y ∈ˢ a ⟩
-         → ∥ Σ[ z ∈ S ] (⟨ z ∈ˢ x ⟩ × ⟨ z ∈ˢ y ⟩) ∥₁ → x ≡ y)
+         → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩ × ⟨ z ∈ˢ y ⟩) ∥₁ → x ≡ y)
     → ⟨ ⋁ S (λ c → ⋀ S (λ x → (x ∈ˢ a) ⇒
          ( (⋁ S (λ z → (z ∈ˢ c) ⊓ (z ∈ˢ x)))
          ⊓ (⋀ S (λ z → ⋀ S (λ z' → (((z ∈ˢ c) ⊓ (z ∈ˢ x)) ⊓ ((z' ∈ˢ c) ⊓ (z' ∈ˢ x)))

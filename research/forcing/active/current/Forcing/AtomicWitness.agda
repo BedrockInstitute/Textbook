@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicWitness {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicWitness {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce; belowAt; eqForceAt )
@@ -20,7 +20,7 @@ import Forcing.AtomicEquivalence
 import Forcing.Names
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Witness : Bool → S → S → S → S → S → S → hProp ℓ
@@ -49,7 +49,7 @@ witnessAt k B R z p s t = ∃̇ (∃̇
     (entryAt (shift₂ p) zero (shift₂ R) ∧̇
       orientedEqAt k (shift₂ B) (shift₂ R) (shift₂ z) (shift₂ p) (shift₂ s) (suc zero))))
 
-witness-reading : ∀ {n} (k : Bool) (B R z p s t : Fin n) (γ : S ^ n)
+witness-reading : ∀ {n} (k : Bool) (B R z p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ witnessAt k B R z p s t)
     ≡ Witness k (lookup B γ) (lookup R γ) (lookup z γ) (lookup p γ) (lookup s γ) (lookup t γ)
 witness-reading false B R z p s t γ = refl
@@ -62,7 +62,7 @@ badAt k B R z p s t = ∃̇ (∃̇
       (belowAt (shift₃ B) (shift₃ R) (shift₃ z) zero (shift₃ p) ⇒̇
         (witnessAt k (shift₃ B) (shift₃ R) (shift₃ z) zero (suc (suc zero)) (shift₃ t) ⇒̇ ⊥̇)))))
 
-bad-reading : ∀ {n} (k : Bool) (B R z p s t : Fin n) (γ : S ^ n)
+bad-reading : ∀ {n} (k : Bool) (B R z p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ badAt k B R z p s t)
     ≡ Bad k (lookup B γ) (lookup R γ) (lookup z γ) (lookup p γ) (lookup s γ) (lookup t γ)
 bad-reading false B R z p s t γ = refl

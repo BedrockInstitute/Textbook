@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryChoice {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryChoice {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt; unary; unary-reading; binary; binary-reading )
@@ -19,7 +19,7 @@ import Forcing.Products
 import Forcing.GraphOperations
 import Forcing.BinaryRelations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Row : S → S → hProp ℓ
@@ -34,7 +34,7 @@ rowAt T r = ∀̇
   ∧̇ ((∃̇∈ (var (suc T)) (kPairAt (suc zero) (suc (suc T)) zero))
     ⇒̇ (var zero ∈̇ var (suc r))))
 
-row-reading : ∀ {n} (T r : Fin n) (γ : S ^ n)
+row-reading : ∀ {n} (T r : Fin n) (γ : Vec S n)
   → (γ ⊨ rowAt T r) ≡ Row (lookup T γ) (lookup r γ)
 row-reading T r γ = refl
 
@@ -55,7 +55,7 @@ selectedAt A C = ∀̇
       ∀̇ (entryAt (suc (suc zero)) zero (suc (suc (suc C)))
         ⇒̇ (var zero ≐ var (suc zero))))))
 
-selected-reading : ∀ {n} (A C : Fin n) (γ : S ^ n)
+selected-reading : ∀ {n} (A C : Fin n) (γ : Vec S n)
   → (γ ⊨ selectedAt A C) ≡ Selected (lookup A γ) (lookup C γ)
 selected-reading A C γ = refl
 
@@ -64,7 +64,7 @@ legalAt A C = ∀̇ (∀̇ (entryAt (suc zero) zero (suc (suc C)) ⇒̇
   ((∀̇∈ (var (suc zero)) (var zero ∈̇ var (suc (suc (suc A)))))
     ∧̇ (var zero ∈̇ var (suc zero)))))
 
-legal-reading : ∀ {n} (A C : Fin n) (γ : S ^ n)
+legal-reading : ∀ {n} (A C : Fin n) (γ : Vec S n)
   → (γ ⊨ legalAt A C) ≡ Legal (lookup A γ) (lookup C γ)
 legal-reading A C γ = refl
 
@@ -96,7 +96,7 @@ familyLegalAt A F = ∀̇ (∀̇ (entryAt (suc zero) zero (suc (suc F)) ⇒̇
 familyChoiceAt : ∀ {n} → Fin n → Fin n → Formula S n
 familyChoiceAt A F = familyLegalAt A F ∧̇ familySelectedAt A F
 
-family-choice-reading : ∀ {n} (A F : Fin n) (γ : S ^ n)
+family-choice-reading : ∀ {n} (A F : Fin n) (γ : Vec S n)
   → (γ ⊨ familyChoiceAt A F) ≡ FamilyChoice (lookup A γ) (lookup F γ)
 family-choice-reading A F γ = refl
 
@@ -197,8 +197,8 @@ module FromTheory
     hasSelector : ⟨ ∃[ C ∶ S ] Legal A C ⊓ Selected A C ⟩
     hasSelector = map₁ normalize (choice rows inhabited disjoint)
       where
-      normalize : Σ[ C ∈ S ] ⟨ Transversal rows C ⟩
-        → Σ[ B ∈ S ] ⟨ Legal A B ⊓ Selected A B ⟩
+      normalize : Σ[ C ∶ S ] ⟨ Transversal rows C ⟩
+        → Σ[ B ∶ S ] ⟨ Legal A B ⊓ Selected A B ⟩
       normalize (C , transversal) = B , legal , selected
         where
         supplier = Sets.hasSeparation (Graphs.union rows) (var zero ∈̇ con C)
@@ -224,13 +224,13 @@ module FromTheory
           Target = ∃[ x ∶ S ] (x ∈ˢ T) ⊓ (Entry T x B
             ⊓ (∀[ y ∶ S ] Entry T y B ⇒ (y ≈ˢ x)))
 
-          from-point : Σ[ p ∈ S ] ⟨ ((p ∈ˢ C) ⊓ (p ∈ˢ row T))
+          from-point : Σ[ p ∶ S ] ⟨ ((p ∈ˢ C) ⊓ (p ∈ˢ row T))
               ⊓ (∀[ q ∶ S ] ((q ∈ˢ C) ⊓ (q ∈ˢ row T)) ⇒ (q ≈ˢ p)) ⟩
             → ⟨ Target ⟩
           from-point (p , (hpC , hpRow) , unique) = map₁ build (fst (row-spec T p) hpRow)
             where
-            build : Σ[ x ∈ S ] ⟨ (x ∈ˢ T) ⊓ KPair p T x ⟩
-              → Σ[ x ∈ S ] ⟨ (x ∈ˢ T) ⊓ (Entry T x B
+            build : Σ[ x ∶ S ] ⟨ (x ∈ˢ T) ⊓ KPair p T x ⟩
+              → Σ[ x ∶ S ] ⟨ (x ∈ˢ T) ⊓ (Entry T x B
                 ⊓ (∀[ y ∶ S ] Entry T y B ⇒ (y ≈ˢ x))) ⟩
             build (x , hx , pair) = x , hx , entry , unique-output
               where
@@ -259,8 +259,8 @@ module FromTheory
     where
     U = Graphs.union A
 
-    build : Σ[ C ∈ S ] ⟨ Legal U C ⊓ Selected U C ⟩
-      → Σ[ F ∈ S ] ⟨ FamilyChoice A F ⟩
+    build : Σ[ C ∶ S ] ⟨ Legal U C ⊓ Selected U C ⟩
+      → Σ[ F ∶ S ] ⟨ FamilyChoice A F ⟩
     build (C , legalC , selectedC) = F , legal , selected
       where
       φ = binary (entryAt zero (suc zero) (suc (suc zero))) (C ∷ [])

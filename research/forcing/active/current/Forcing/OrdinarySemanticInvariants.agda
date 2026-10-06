@@ -2,9 +2,9 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinarySemanticInvariants {ℓ} (𝒜 ℬ : ZFStructure ℓ)
+module Forcing.OrdinarySemanticInvariants {ℓ} (𝒜 ℬ : ZFStructureₕ ℓ)
   (f : ZFStructure.S 𝒜 → ZFStructure.S ℬ)
   (g : ZFStructure.S ℬ → ZFStructure.S 𝒜)
   (source-roundtrip : (a : ZFStructure.S 𝒜) → g (f a) ≡ a)

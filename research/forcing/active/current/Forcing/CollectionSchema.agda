@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CollectionSchema {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CollectionSchema {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( binaryUnderOne; binaryUnderTwo; collectionCore; close )
@@ -22,7 +22,7 @@ import Forcing.FormulaRegularity
 import Forcing.FormulaRenaming
 import Forcing.CollectionForcing
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -55,11 +55,11 @@ module WithOperations
       private module Logic = Regularity.AtOrder.Logic B R z order
 
       private
-        push-named : ∀ {m} (γ : S ^ m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        push-named : ∀ {m} (γ : Vec S m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         push-named γ named x hx zero = hx
         push-named γ named x hx (suc i) = named i
 
-        witness-intro : ∀ {m} (ψ : Formula K (suc m)) (γ : S ^ m) → Named γ
+        witness-intro : ∀ {m} (ψ : Formula K (suc m)) (γ : Vec S m) → Named γ
           → (p : S) → ⟨ p ∈ˢ B ⟩ → (v : S) → ⟨ Name B v ⟩ → ⟨ Forces ψ (v ∷ γ) p ⟩
           → ⟨ Forces (∃̇ ψ) γ p ⟩
         witness-intro ψ γ named p hp v hv body = Inference.existential-from-density ψ γ p
@@ -82,7 +82,7 @@ module WithOperations
       core : ∀ {n} → Formula K (2 + n) → Formula K n
       core φ = ∀̇ (leftBody φ ⇒̇ ∃̇ rightBody φ)
 
-      module AtFormula {n} (φ : Formula K (2 + n)) (η : S ^ n) (named : Named η) where
+      module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
         private module Actual = Members.AtFormula φ η named
 
@@ -157,12 +157,12 @@ module WithOperations
       open General using ( Named )
 
       private
-        named∷ : ∀ {n} (γ : S ^ n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        named∷ : ∀ {n} (γ : Vec S n) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         named∷ γ named x hx zero = hx
         named∷ γ named x hx (suc i) = named i
 
         close-forcing : ∀ {n} (φ : Formula ⊥₀ n) (p : S)
-          → ((γ : S ^ n) → Named γ → ⟨ Forces φ γ p ⟩)
+          → ((γ : Vec S n) → Named γ → ⟨ Forces φ γ p ⟩)
           → ⟨ Forces (close φ) [] p ⟩
         close-forcing {zero} φ p every = every [] (λ ())
         close-forcing {suc n} φ p every = close-forcing {n} (∀̇ φ) p

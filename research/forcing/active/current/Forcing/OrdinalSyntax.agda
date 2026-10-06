@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Transitivity 𝒮 using ( Transitive; transitiveAt )
 
-open hPropStructure 𝒮
-
+open hPropView 𝒮 hiding ( Transitive )
 Irreflexive : S → hProp ℓ
 Irreflexive A = ∀[ x ∶ S ] (x ∈ˢ A) ⇒ ((x ∈ˢ x) ⇒ ⊥ {ℓ})
 
@@ -63,19 +62,19 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  linear-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  linear-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ linearAt A) ≡ MembershipLinear (lookup A γ)
   linear-reading A γ = refl
 
-  minimum-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  minimum-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ membershipMinimumAt A) ≡ Minimum (lookup A γ)
   minimum-reading A γ = refl
 
-  order-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  order-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ membershipOrderAt A) ≡ MembershipOrder (lookup A γ)
   order-reading A γ = refl
 
-  ordinal-reading : ∀ {n} (A : Fin n) (γ : S ^ n)
+  ordinal-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ ordinalAt A) ≡ Ordinal (lookup A γ)
   ordinal-reading A γ = refl
 

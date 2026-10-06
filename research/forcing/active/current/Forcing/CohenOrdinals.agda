@@ -2,18 +2,18 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenOrdinals {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenOrdinals {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import Forcing.OrdinalSyntax
 import Forcing.CohenNotCH
 import Forcing.NoNewOrdinals
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -32,7 +32,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Extension = Theorem.Extension
       module Ground = Theorem.Ground
       private module Native = Ordinals.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
-      private module Model = hPropStructure Extension.structure
+      private module Model = hPropView Extension.structure
       private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
 
       private

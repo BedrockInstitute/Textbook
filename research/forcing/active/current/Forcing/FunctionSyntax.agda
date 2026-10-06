@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FunctionSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FunctionSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 open import Forcing.RecursionSyntax 𝒮 using ( Coverage )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Relation : S → S → S → hProp ℓ
@@ -65,19 +65,19 @@ surjectiveAt A B F = ∀̇∈ (var B) (∃̇
 cardinalLEAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Formula K n
 cardinalLEAt A B = ∃̇ (injectionAt (suc A) (suc B) zero)
 
-function-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+function-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
   → (γ ⊨ functionAt A B F) ≡ Function (lookup A γ) (lookup B γ) (lookup F γ)
 function-reading A B F γ = refl
 
-injection-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+injection-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
   → (γ ⊨ injectionAt A B F) ≡ Injection (lookup A γ) (lookup B γ) (lookup F γ)
 injection-reading A B F γ = refl
 
-surjective-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+surjective-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
   → (γ ⊨ surjectiveAt A B F) ≡ Surjective (lookup A γ) (lookup B γ) (lookup F γ)
 surjective-reading A B F γ = refl
 
-cardinal-reading : ∀ {n} (A B : Fin n) (γ : S ^ n)
+cardinal-reading : ∀ {n} (A B : Fin n) (γ : Vec S n)
   → (γ ⊨ cardinalLEAt A B) ≡ CardinalLE (lookup A γ) (lookup B γ)
 cardinal-reading A B γ = refl
 
@@ -85,18 +85,18 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using () renaming ( _⊨_ to _⊨ᵏ_ )
 
-  function-constant-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+  function-constant-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ functionAt A B F) ≡ Function (lookup A γ) (lookup B γ) (lookup F γ)
   function-constant-reading A B F γ = refl
 
-  injection-constant-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+  injection-constant-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ injectionAt A B F) ≡ Injection (lookup A γ) (lookup B γ) (lookup F γ)
   injection-constant-reading A B F γ = refl
 
-  surjective-constant-reading : ∀ {n} (A B F : Fin n) (γ : S ^ n)
+  surjective-constant-reading : ∀ {n} (A B F : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ surjectiveAt A B F) ≡ Surjective (lookup A γ) (lookup B γ) (lookup F γ)
   surjective-constant-reading A B F γ = refl
 
-  cardinal-constant-reading : ∀ {n} (A B : Fin n) (γ : S ^ n)
+  cardinal-constant-reading : ∀ {n} (A B : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ cardinalLEAt A B) ≡ CardinalLE (lookup A γ) (lookup B γ)
   cardinal-constant-reading A B γ = refl

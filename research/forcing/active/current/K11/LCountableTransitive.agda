@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LCountableTransitive {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; _↾_ )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_ )
 import FOL.Semantics
 open import L.Constructible {ℓ} using ( 𝒮ʟ; isL )
@@ -37,8 +37,8 @@ member-hull : (x : V ℓ) → ⟨ x ∈ uncollapsed ⟩ → Hull.Carrier
 member-hull x hx = a , map₁ into hx
   where
   a = x , member-constructible x hx
-  into : Σ[ t ∈ Lift {ℓ-zero} {ℓ} Tree ] (index t ≡ x)
-    → Σ[ t ∈ Tree ] (Hull.value t ≡ a)
+  into : Σ[ t ∶ Lift {ℓ-zero} {ℓ} Tree ] (index t ≡ x)
+    → Σ[ t ∶ Tree ] (Hull.value t ≡ a)
   into (t , ht) = lower t , Σ≡Prop (λ y → ⟨ isL y ⟩isProp) ht
 
 hull-member : (a : Hull.Carrier) → ⟨ underlying a ∈ uncollapsed ⟩
@@ -67,7 +67,7 @@ ground = C.πX
 ground-transitive : isTrans ground
 ground-transitive = C.πX-trans
 
-structure : ZFStructure (ℓ-suc ℓ)
+structure : ZFStructureₕ (ℓ-suc ℓ)
 structure = 𝒮ᵥ ↾ (λ x → x ∈ ground)
 
 Carrier : Type (ℓ-suc ℓ)
@@ -81,7 +81,7 @@ embedding-injective a b h = Σ≡Prop (λ _ → squash₁)
   (Σ≡Prop (λ x → ⟨ isL x ⟩isProp)
     (I.π-inj (underlying a) (underlying b) (hull-member a) (hull-member b) (cong fst h)))
 
-embedding-onto : (b : Carrier) → ∥ Σ[ a ∈ Hull.Carrier ] (embedding a ≡ b) ∥₁
+embedding-onto : (b : Carrier) → ∥ Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b) ∥₁
 embedding-onto (b , hb) = map₁ (λ { (x , hx , path) → member-hull x hx
   , Σ≡Prop (λ y → ⟨ y ∈ ground ⟩isProp) path }) (C.πX-member b hb)
 
@@ -95,7 +95,7 @@ membership a b = ⇔toPath
 enumeration : ℕ → Carrier
 enumeration n = embedding (Hull.enumeration n)
 
-covers : (b : Carrier) → ∥ Σ[ n ∈ ℕ ] (enumeration n ≡ b) ∥₁
+covers : (b : Carrier) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ b) ∥₁
 covers b = rec₁ squash₁ (λ { (a , path) → map₁
   (λ { (n , hn) → n , cong embedding hn ∙ path }) (Hull.covers a) })
   (embedding-onto b)
@@ -108,12 +108,12 @@ equality a b = ⇔toPath (cong C.π)
 
 private
   fiber-prop : (b : Carrier)
-    → isProp (Σ[ a ∈ Hull.Carrier ] (embedding a ≡ b))
+    → isProp (Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b))
   fiber-prop b (a , ha) (a' , ha') = Σ≡Prop
     (λ _ → ZFStructure.isSetS structure _ _)
     (embedding-injective a a' (ha ∙ sym ha'))
 
-inverse-data : (b : Carrier) → Σ[ a ∈ Hull.Carrier ] (embedding a ≡ b)
+inverse-data : (b : Carrier) → Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b)
 inverse-data b = rec₁ (fiber-prop b) id (embedding-onto b)
 
 inverse : Carrier → Hull.Carrier

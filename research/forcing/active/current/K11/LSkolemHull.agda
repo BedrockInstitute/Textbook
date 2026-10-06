@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LSkolemHull {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( ZFStructure; _↾_; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; _↾_; module hPropView )
 open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨ )
@@ -23,12 +23,12 @@ open import Cubical.Data.Nat using ( isSetℕ )
 open import Cubical.Data.Vec using ( replicate; _++_ )
 open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded )
 
-open hPropStructure 𝒮ʟ using ( S )
+open hPropView 𝒮ʟ using ( S )
 private module SemL = FOL.Semantics 𝒮ʟ
 open SemL.At S id using () renaming ( _⊨_ to _⊨ᴸ_ )
 
 private
-  syntaxCarrier : ZFStructure ℓ-zero
+  syntaxCarrier : ZFStructureₕ ℓ-zero
   syntaxCarrier = record
     { S = ℕ
     ; isSetS = isSetℕ
@@ -102,9 +102,9 @@ module FromSeed (seed : ℕ → S) where
     ∙ cong₂ (choose {n}) (FormulaDecoder.decode-encode n φ) (values-pack args)
 
   Hull : S → hProp (ℓ-suc ℓ)
-  Hull x = (∥ Σ[ t ∈ Tree ] (value t ≡ x) ∥₁) , squash₁
+  Hull x = (∥ Σ[ t ∶ Tree ] (value t ≡ x) ∥₁) , squash₁
 
-  structure : ZFStructure (ℓ-suc ℓ)
+  structure : ZFStructureₕ (ℓ-suc ℓ)
   structure = 𝒮ʟ ↾ Hull
 
   Carrier : Type (ℓ-suc ℓ)
@@ -116,11 +116,11 @@ module FromSeed (seed : ℕ → S) where
   enumeration : ℕ → Carrier
   enumeration n = element (Enumeration.enumerate n)
 
-  covers : (x : Carrier) → ∥ Σ[ n ∈ ℕ ] (enumeration n ≡ x) ∥₁
+  covers : (x : Carrier) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ x) ∥₁
   covers (x , hx) = map₁ into hx
     where
-    into : Σ[ t ∈ Tree ] (value t ≡ x)
-      → Σ[ n ∈ ℕ ] (enumeration n ≡ (x , hx))
+    into : Σ[ t ∶ Tree ] (value t ≡ x)
+      → Σ[ n ∶ ℕ ] (enumeration n ≡ (x , hx))
     into (t , h) = encodeTree t , Σ≡Prop (λ _ → squash₁)
       (cong value (Enumeration.covers t) ∙ h)
 
@@ -128,7 +128,7 @@ module FromSeed (seed : ℕ → S) where
   contains-seed n = ∣ leaf n , refl ∣₁
 
   environment-codes : ∀ {n} (γ : Vec Carrier n)
-    → ∥ Σ[ args ∈ Vec Tree n ] (map value args ≡ map fst γ) ∥₁
+    → ∥ Σ[ args ∶ Vec Tree n ] (map value args ≡ map fst γ) ∥₁
   environment-codes [] = ∣ [] , refl ∣₁
   environment-codes ((x , hx) ∷ γ) = rec₁ squash₁
     (λ { (t , ht) → map₁ (λ { (args , hs) →
@@ -136,11 +136,11 @@ module FromSeed (seed : ℕ → S) where
 
   witness : ∀ {n} (φ : Formula ℕ (suc n)) (γ : Vec Carrier n)
     → ⟨ map fst γ ⊨ᴸ ∃̇ matrix φ ⟩
-    → ∥ Σ[ x ∈ Carrier ] ⟨ (fst x ∷ map fst γ) ⊨ᴸ matrix φ ⟩ ∥₁
+    → ∥ Σ[ x ∶ Carrier ] ⟨ (fst x ∷ map fst γ) ⊨ᴸ matrix φ ⟩ ∥₁
   witness φ γ h = rec₁ squash₁ into (environment-codes γ)
     where
-    into : Σ[ args ∈ Vec Tree _ ] (map value args ≡ map fst γ)
-      → ∥ Σ[ x ∈ Carrier ] ⟨ (fst x ∷ map fst γ) ⊨ᴸ matrix φ ⟩ ∥₁
+    into : Σ[ args ∶ Vec Tree _ ] (map value args ≡ map fst γ)
+      → ∥ Σ[ x ∶ Carrier ] ⟨ (fst x ∷ map fst γ) ⊨ᴸ matrix φ ⟩ ∥₁
     into (args , path) = ∣ element (skolem φ args) , result ∣₁
       where
       found = choose-spec φ (map value args)
@@ -151,7 +151,7 @@ module FromSeed (seed : ℕ → S) where
 
   pure-witness : ∀ {n} (φ : Formula (⊥* {ℓ-zero}) (suc n)) (γ : Vec Carrier n)
     → ⟨ SemL.At._⊨_ _ ⊥*-rec (map fst γ) (∃̇ φ) ⟩
-    → ∥ Σ[ x ∈ Carrier ]
+    → ∥ Σ[ x ∶ Carrier ]
       ⟨ SemL.At._⊨_ _ ⊥*-rec (fst x ∷ map fst γ) φ ⟩ ∥₁
   pure-witness φ γ h = map₁ (λ { (x , hx) → x , subst ⟨_⟩ (path φ _) hx })
     (witness (embed φ) γ (subst ⟨_⟩ (sym (path (∃̇ φ) _)) h))
@@ -207,12 +207,12 @@ module FromSeed (seed : ℕ → S) where
 
   private
     accessibility : (x : Carrier)
-      → Acc (hPropStructure._∈ᵗ_ 𝒮ʟ) (fst x)
-      → Acc (hPropStructure._∈ᵗ_ structure) x
+      → Acc (hPropView._∈ᵗ_ 𝒮ʟ) (fst x)
+      → Acc (hPropView._∈ᵗ_ structure) x
     accessibility x (acc below) = acc
       (λ y hy → accessibility y (below (fst y) hy))
 
-  well-founded : WellFounded (hPropStructure._∈ᵗ_ structure)
+  well-founded : WellFounded (hPropView._∈ᵗ_ structure)
   well-founded x = accessibility x (regularityL (fst x))
 
 private module ModelL = FOL.ZFModel 𝒮ʟ

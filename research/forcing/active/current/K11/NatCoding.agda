@@ -22,7 +22,7 @@ walk (suc a) b c n h =
   ∙ walk a b (suc c) (suc n) (cong next h)
   ∙ cong (λ z → z , b) (+-suc a c)
 
-start : (b : ℕ) → Σ[ n ∈ ℕ ] (unpair n ≡ (zero , b))
+start : (b : ℕ) → Σ[ n ∶ ℕ ] (unpair n ≡ (zero , b))
 start zero = zero , refl
 start (suc b) = suc (b + n) , cong next finish
   where
@@ -32,7 +32,7 @@ start (suc b) = suc (b + n) , cong next finish
     (snd previous ∙ cong (λ z → zero , z) (sym (+-zero b)))
     ∙ cong (λ z → z , zero) (+-zero b)
 
-pair-witness : (a b : ℕ) → Σ[ n ∈ ℕ ] (unpair n ≡ (a , b))
+pair-witness : (a b : ℕ) → Σ[ n ∶ ℕ ] (unpair n ≡ (a , b))
 pair-witness a b = a + fst s
   , walk a b zero (fst s) (snd s)
     ∙ cong (λ z → z , b) (+-zero a)
@@ -78,7 +78,7 @@ module Decoder {ℓ} (lem : LEM ℓ) {A : Type}
   (default : A) where
 
   Fiber : ℕ → Type
-  Fiber n = Σ[ a ∈ A ] (encode a ≡ n)
+  Fiber n = Σ[ a ∶ A ] (encode a ≡ n)
 
   fiber-prop : (n : ℕ) → isProp (Fiber n)
   fiber-prop n (a , p) (b , q) = Σ≡Prop (λ _ → isSetℕ _ _)

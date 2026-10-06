@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicRecursion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicRecursion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.NameRecursion 𝒮 using ( Child; entry-child )
 open import Cubical.Induction.WellFounded using ( WellFounded )
 import Forcing.NameRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtOrder (B R z : S) where
 
@@ -83,7 +83,7 @@ module AtOrder (B R z : S) where
       Motive s t = S → hProp ℓ
 
       dependentMeet : (P : hProp ℓ) → (⟨ P ⟩ → hProp ℓ) → hProp ℓ
-      dependentMeet P Q = (Σ[ h ∈ ⟨ P ⟩ ] ⟨ Q h ⟩) ,
+      dependentMeet P Q = (Σ[ h ∶ ⟨ P ⟩ ] ⟨ Q h ⟩) ,
         isPropΣ ⟨ P ⟩isProp (λ h → ⟨ Q h ⟩isProp)
 
       Step : (s t : S)

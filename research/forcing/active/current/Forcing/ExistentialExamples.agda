@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ExistentialExamples {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ExistentialExamples {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -16,7 +16,7 @@ import FOL.ZFModel
 import FOL.Semantics
 import Forcing.NameValueGraphs
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -26,7 +26,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
     module Extension = Models.AtGeneric.Extension B R z order U generic
-    private module Target = hPropStructure Extension.structure
+    private module Target = hPropView Extension.structure
     private module Sets = FOL.ZFModel Extension.structure
     private module Literal = FOL.Semantics.At Extension.structure Extension.Carrier id
     module Named = Extension.WithConstants Extension.ValidName id
@@ -58,14 +58,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     empty-refuted = rec₁ ⟨ ⊥ {ℓ} ⟩isProp
       (λ { (x , member) → subst ⟨_⟩ (empty-reading x) member })
 
-    compiled-exists : ∥ Σ[ ψ ∈ Formula Extension.ValidName zero ] Σ[ γ ∈ Vec Extension.ValidName zero ]
+    compiled-exists : ∥ Σ[ ψ ∶ Formula Extension.ValidName zero ] Σ[ γ ∶ Vec Extension.ValidName zero ]
       (mapFo Extension.value ψ ≡ nonempty) × Extension.EnvVal γ []
       × ⟨ Truth U (Named.Compiled.Forces ψ (Extension.names γ)) ⟩ ∥₁
     compiled-exists = map₁ (λ { (ψ , γ , translated , environment , agreement) →
       ψ , γ , translated , environment , subst ⟨_⟩ (sym agreement) exists })
       (Extension.literal-truth nonempty [])
 
-    compiled-empty-refuted : ∥ Σ[ ψ ∈ Formula Extension.ValidName zero ] Σ[ γ ∈ Vec Extension.ValidName zero ]
+    compiled-empty-refuted : ∥ Σ[ ψ ∶ Formula Extension.ValidName zero ] Σ[ γ ∶ Vec Extension.ValidName zero ]
       (mapFo Extension.value ψ ≡ empty-existential) × Extension.EnvVal γ []
       × ⟨ Truth U (Named.Compiled.Forces ψ (Extension.names γ)) ⇒ ⊥ {ℓ} ⟩ ∥₁
     compiled-empty-refuted = map₁ (λ { (ψ , γ , translated , environment , agreement) →

@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K10.LAtomicForcing {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure; Transitive; ↾-reflects )
+open import FOL.ZFStructure using ( module hPropView; ↾-reflects )
 open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
 open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; Lset; Lset-layer; layer-trans; Lset-mono )
 open import L.Axioms.Basic {ℓ} using ( hasPairL; hasUnionL; LsetS; extensionalL; regularityL )
@@ -20,8 +20,7 @@ import Forcing.AtomicValueGraphs
 import Forcing.AtomicLocality
 import Forcing.AtomicAgreement
 
-open hPropStructure 𝒮ʟ
-
+open hPropView 𝒮ʟ
 reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y
 reflect x y = ↾-reflects {𝒮 = 𝒮ᵥ} {M = isL} {a = x} {b = y}
 
@@ -53,7 +52,7 @@ module ForSets (s t : S) where
   right-supported : ⟨ t ∈ˢ support ⟩
   right-supported = Lset-mono (snd (snd (snd common))) (stage-mem (fst t) (snd t))
 
-  support-transitive : Transitive 𝒮ʟ (λ x → x ∈ˢ support)
+  support-transitive : Transitive (λ x → x ∈ˢ support)
   support-transitive {x} {y} = layer-trans (Lset-layer (fst common)) {x = fst x} {y = fst y}
 
   support-closed : ⟨ ClosedNames support ⟩

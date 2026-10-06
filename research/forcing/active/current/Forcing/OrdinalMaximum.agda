@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalMaximum {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalMaximum {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinalSyntax 𝒮
   using ( Ordinal; ordinal-irreflexive; ordinal-relation-transitive; ordinal-comparable )
 open import Forcing.OrdinalPairSyntax 𝒮 using ( Maximum; Lex )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module WithEquality
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -65,7 +65,7 @@ module WithEquality
                   ; (inr ba) → ⊥*-rec (no-self a ha (trans a b a ha hb ha ab ba)) }) lower
               ; (inr (nb , rest)) → reflect m b mb ∙ sym (reflect n b nb) }) second }) first
 
-    witness : (a b : S) → ⟨ a ∈ˢ A ⟩ → ⟨ b ∈ˢ A ⟩ → Σ[ m ∈ S ] ⟨ Maximum a b m ⟩
+    witness : (a b : S) → ⟨ a ∈ˢ A ⟩ → ⟨ b ∈ˢ A ⟩ → Σ[ m ∶ S ] ⟨ Maximum a b m ⟩
     witness a b ha hb = rec₁
       (λ { (m , hm) (n , hn) → Σ≡Prop (λ z → ⟨ Maximum a b z ⟩isProp) (unique a b m n ha hb hm hn) })
       id (exists a b ha hb)

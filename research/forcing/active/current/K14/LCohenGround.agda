@@ -6,9 +6,8 @@ open import Base.Classical using ( LEM )
 module K14.LCohenGround {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮ʟ using ( _⊆ˢ_ )
-open import FOL.Semantics 𝒮ʟ using ( _^_ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt; Lattice; Complement; CodedComplete )
 open import Forcing.Coding 𝒮ʟ using ( Entry )
@@ -24,7 +23,7 @@ import Forcing.CohenBooleanValues
 import Forcing.BooleanOrder
 import Forcing.BooleanAxiomValues
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 opaque
   ground : OrdinaryZFC
@@ -70,7 +69,7 @@ abstract
     (Forcing.OrdinaryOperations.FromZFC.hasUnion 𝒮ʟ ground)
     (Forcing.OrdinaryOperations.FromZFC.hasPower 𝒮ʟ ground) B p q
 
-value : ∀ {n} → PureFormula n → S ^ n → Pt B
+value : ∀ {n} → PureFormula n → Vec S n → Pt B
 value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
   𝒮ʟ ground lem B lattice complement complete R reading
 

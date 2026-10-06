@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ChainConditionAlignment {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ChainConditionAlignment {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -13,7 +13,7 @@ open import Forcing.ChainCondition 𝒮 using ( Compatible; Antichain; PositiveS
 import Forcing.CardinalPredicateAlignment
 import Compatibility.ChainConditions
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 private module Old = Compatibility.ChainConditions 𝒮
 
 module AtPositiveCarrier (B R z : S) (positive : (p : S) → ⟨ p ∈ˢ B ⟩ → ⟨ Positive B z p ⟩) where

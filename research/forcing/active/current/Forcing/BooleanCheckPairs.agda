@@ -2,14 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanCheckPairs {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanCheckPairs {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.LevyHierarchy using ( checkΔ₀ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; kPairAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce )
@@ -26,7 +25,7 @@ import Forcing.FormulaRenaming
 import Forcing.CheckAbsoluteness
 import Forcing.BooleanFunctionRules
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -49,7 +48,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       private module Delta = Absoluteness.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Order.order b hb ⊥₀ (λ ())
 
-      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         module Functions = Rules.WithConstants K ν
         module Compiled = Functions.Compiled
@@ -72,7 +71,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (sym (Delta.agreement lem triple (checkΔ₀ triple tt) (a ∷ x ∷ y ∷ []) p positive)) pair
 
         abstract
-          check-pair : ∀ {n} (a x y : Fin n) (γ : S ^ n) (w u v p : S)
+          check-pair : ∀ {n} (a x y : Fin n) (γ : Vec S n) (w u v p : S)
             → ⟨ KPair w u v ⟩ → lookup a γ ≡ Checks.check b w
             → lookup x γ ≡ Checks.check b u → lookup y γ ≡ Checks.check b v
             → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩
@@ -90,7 +89,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             agree (suc zero) = atX
             agree (suc (suc zero)) = atY
 
-          canonical-pair : ∀ {n} (a x y : Fin n) (γ : S ^ n) (u v p : S)
+          canonical-pair : ∀ {n} (a x y : Fin n) (γ : Vec S n) (u v p : S)
             → lookup a γ ≡ Checks.check b (ordered u v)
             → lookup x γ ≡ Checks.check b u → lookup y γ ≡ Checks.check b v
             → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩

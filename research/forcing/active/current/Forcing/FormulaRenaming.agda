@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaRenaming {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaRenaming {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.Manipulation.Renaming using ( liftρ; renameTm; renameFo )
 open import Forcing.FormulaCode 𝒮 using ( negCode; impCode; allCode )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
@@ -16,7 +16,7 @@ open import Forcing.RegularOpenSyntax 𝒮 using ( Neg )
 import FOL.Manipulation.Renaming
 import Forcing.FormulaCode
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtParameters (B R z : S) where
 
@@ -25,28 +25,28 @@ module AtParameters (B R z : S) where
 
   private
     negative : ∀ {n m} (C : Formula S (4 + n)) (D : Formula S (4 + m))
-      (γ : S ^ n) (δ : S ^ m) → ((p : S) → Code C γ p ≡ Code D δ p)
+      (γ : Vec S n) (δ : Vec S m) → ((p : S) → Code C γ p ≡ Code D δ p)
       → (p : S) → Code (negCode C) γ p ≡ Code (negCode D) δ p
     negative C D γ δ agree p = Codes.neg-reading C γ p
       ∙ cong (λ P → Neg B R z P p) (funExt agree)
       ∙ sym (Codes.neg-reading D δ p)
 
     implication : ∀ {n m} (C C' : Formula S (4 + n)) (D D' : Formula S (4 + m))
-      (γ : S ^ n) (δ : S ^ m) → ((p : S) → Code C γ p ≡ Code D δ p)
+      (γ : Vec S n) (δ : Vec S m) → ((p : S) → Code C γ p ≡ Code D δ p)
       → ((p : S) → Code C' γ p ≡ Code D' δ p)
       → (p : S) → Code (impCode C C') γ p ≡ Code (impCode D D') δ p
     implication C C' D D' γ δ left right = negative (C ∧̇ negCode C') (D ∧̇ negCode D') γ δ
       (λ p → cong₂ _⊓_ (left p) (negative C' D' γ δ right p))
 
     universal : ∀ {n m} (C : Formula S (5 + n)) (D : Formula S (5 + m))
-      (γ : S ^ n) (δ : S ^ m) → ((x p : S) → Code C (x ∷ γ) p ≡ Code D (x ∷ δ) p)
+      (γ : Vec S n) (δ : Vec S m) → ((x p : S) → Code C (x ∷ γ) p ≡ Code D (x ∷ δ) p)
       → (p : S) → Code (allCode C) γ p ≡ Code (allCode D) δ p
     universal C D γ δ agree p = Codes.all-reading C γ p
       ∙ cong (λ P → ∀[ x ∶ S ] Name B x ⇒ P x) (funExt (λ x → agree x p))
       ∙ sym (Codes.all-reading D δ p)
 
     existential : ∀ {n m} (C : Formula S (5 + n)) (D : Formula S (5 + m))
-      (γ : S ^ n) (δ : S ^ m) → ((x p : S) → Code C (x ∷ γ) p ≡ Code D (x ∷ δ) p)
+      (γ : Vec S n) (δ : Vec S m) → ((x p : S) → Code C (x ∷ γ) p ≡ Code D (x ∷ δ) p)
       → (p : S) → Code (negCode (allCode (negCode C))) γ p
         ≡ Code (negCode (allCode (negCode D))) δ p
     existential C D γ δ agree = negative (allCode (negCode C)) (allCode (negCode D)) γ δ
@@ -63,26 +63,26 @@ module AtParameters (B R z : S) where
 
     private
       membership : ∀ {n m} (ρ : Fin n → Fin m) (t u : Term K n)
-        (γ : S ^ m) (δ : S ^ n) → Agrees ρ γ δ → (p : S)
+        (γ : Vec S m) (δ : Vec S n) → Agrees ρ γ δ → (p : S)
         → Code (memCode (renameTm ρ t) (renameTm ρ u)) γ p ≡ Code (memCode t u) δ p
       membership ρ t u γ δ agree p = Compiled.mem-reading (renameTm ρ t) (renameTm ρ u) γ p
         ∙ cong₂ (MemForce B R z p) (Renaming.⟦⟧-rename ρ t γ δ agree) (Renaming.⟦⟧-rename ρ u γ δ agree)
         ∙ sym (Compiled.mem-reading t u δ p)
 
       equality : ∀ {n m} (ρ : Fin n → Fin m) (t u : Term K n)
-        (γ : S ^ m) (δ : S ^ n) → Agrees ρ γ δ → (p : S)
+        (γ : Vec S m) (δ : Vec S n) → Agrees ρ γ δ → (p : S)
         → Code (eqCode (renameTm ρ t) (renameTm ρ u)) γ p ≡ Code (eqCode t u) δ p
       equality ρ t u γ δ agree p = Compiled.eq-reading (renameTm ρ t) (renameTm ρ u) γ p
         ∙ cong₂ (EqForce B R z p) (Renaming.⟦⟧-rename ρ t γ δ agree) (Renaming.⟦⟧-rename ρ u γ δ agree)
         ∙ sym (Compiled.eq-reading t u δ p)
 
-      weaken-reading : ∀ {n} (t : Term K n) (γ : S ^ n) (x : S)
+      weaken-reading : ∀ {n} (t : Term K n) (γ : Vec S n) (x : S)
         → Source.⟦ weaken t ⟧ (x ∷ γ) ≡ Source.⟦ t ⟧ γ
       weaken-reading (con c) γ x = refl
       weaken-reading (var i) γ x = refl
 
       bounded-member : ∀ {n m} (ρ : Fin n → Fin m) (t : Term K n)
-        (γ : S ^ m) (δ : S ^ n) → Agrees ρ γ δ → (x p : S)
+        (γ : Vec S m) (δ : Vec S n) → Agrees ρ γ δ → (x p : S)
         → Code (memCode (var zero) (weaken (renameTm ρ t))) (x ∷ γ) p
           ≡ Code (memCode (var zero) (weaken t)) (x ∷ δ) p
       bounded-member ρ t γ δ agree x p = Compiled.mem-reading (var zero) (weaken (renameTm ρ t)) (x ∷ γ) p
@@ -91,7 +91,7 @@ module AtParameters (B R z : S) where
         ∙ sym (Compiled.mem-reading (var zero) (weaken t) (x ∷ δ) p)
 
     forces-rename : ∀ {n m} (ρ : Fin n → Fin m) (φ : Formula K n)
-      (γ : S ^ m) (δ : S ^ n) → Agrees ρ γ δ → (p : S)
+      (γ : Vec S m) (δ : Vec S n) → Agrees ρ γ δ → (p : S)
       → Forces (renameFo ρ φ) γ p ≡ Forces φ δ p
     forces-rename ρ (t ∈̇ u) γ δ agree = membership ρ t u γ δ agree
     forces-rename ρ (t ≐ u) γ δ agree = equality ρ t u γ δ agree

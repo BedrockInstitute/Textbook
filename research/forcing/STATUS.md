@@ -1,11 +1,14 @@
 # Research inventory and acceptance audit
 
-The original K10-K14 research interfaces are complete, with 33 source-level
-requirements audited and all 409 current modules passing the full safe regression
-in session 19140, in 876.260 wall seconds with retained interfaces.
+The original K10-K15 research interfaces are complete. On 2026-10-06 the
+branch merged main and adapted every research source to its generalized
+structures, Vec environments and Sigma notation. All 417 current modules,
+including eight new K15 modules, pass the full safe regression in 696.8 wall
+seconds with retained interfaces, and the 37 acceptance requirements verify.
 K14.LCohenModel constructs an inhabited ordinary ZFC model satisfying not CH
-from L, with only the original LEM (ℓ-suc ℓ) assumption. K15 shared-model
-packaging and production integration remain separate. See [the current acceptance](reports/VALIDATION.md#research-acceptance-for-k10-k14).
+from L. K15.SemanticIndependence pairs it with L as an ordinary ZFC model
+satisfying the same CH sentence, using only the original LEM (ℓ-suc ℓ).
+Production integration remains separate. See [the K15 record](reports/VALIDATION.md#main-merge-and-k15-semantic-independence-on-2026-10-06).
 
 Earlier descriptions below preserve the history of their own checkpoints;
 the present acceptance and its scope are given above and in the linked record.
@@ -679,7 +682,7 @@ Paragraphs above it record their own earlier checkpoints.
 | K12b | Finite filter/ultrafilter/complement and recursive step codes; actual generated deciding extensions, internal proper-chain unions, all-element recursion and stage induction; internal ordinary-ultrafilter existence and actual L witness extraction/decoding | Accepted at the 409-source gate |
 | K13 | Effective proper-filter quotient, Boolean acceptance laws, fullness-based quantifier truth, all-formula ordinary-ultrafilter truth, bounded/literal clauses and ordinary-ground-ZFC supplier checked; actual L data, full truth, literal lifting and pure-value agreement pass the 210-source regression | Accepted at the 409-source gate |
 | K14 | Original actual non-CH instance: K14.LCohenModel and K14.LCohenCompatibility | Accepted at the 409-source gate, with only LEM (ℓ-suc ℓ) |
-| K15 | Semantic CH independence and release package | OPEN |
+| K15 | Semantic CH independence: K15.LContinuum and K15.SemanticIndependence | Accepted at the 417-source gate; production integration gates remain separate |
 : Preserved work packages and their qualifications at the 409-source research acceptance
 
 The detailed historical reports and roadmap are readable in `notes/`; original

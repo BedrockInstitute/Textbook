@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaValueInterpretation {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.FormulaValueInterpretation {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -17,7 +17,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; CodedCo
 import Forcing.FormulaBoolean
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -37,15 +37,15 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) where
 
       Interpretation : Type (ℓ-max κ ℓ)
-      Interpretation = Σ[ ι ∈ (K → S) ] ((c : K) → ⟨ Name B (ι c) ⟩)
+      Interpretation = Σ[ ι ∶ (K → S) ] ((c : K) → ⟨ Name B (ι c) ⟩)
 
-      value : Interpretation → ∀ {n} → Formula K n → S ^ n → Pt B
+      value : Interpretation → ∀ {n} → Formula K n → Vec S n → Pt B
       value (ι , constants) = Forcing.FormulaBoolean.WithOperations.AtAlgebra.WithConstants.value
         𝒮 reflect realize extensional pairing separate unite power lem B L Cm Kc R reading K ι constants
 
       abstract
         interpretation-agreement : (u v : Interpretation) → fst u ≡ fst v
-          → ∀ {n} (φ : Formula K n) (γ : S ^ n) → value u φ γ ≡ value v φ γ
+          → ∀ {n} (φ : Formula K n) (γ : Vec S n) → value u φ γ ≡ value v φ γ
         interpretation-agreement u v same φ γ = cong (λ w → value w φ γ)
           (Σ≡Prop (λ ι → isPropΠ (λ c → ⟨ Name B (ι c) ⟩isProp)) {u = u} {v = v} same)
 
@@ -53,7 +53,7 @@ module WithOperations
 
     abstract
       empty-interpretation-agreement : (u v : Empty.Interpretation)
-        → ∀ {n} (φ : Formula ⊥₀ n) (γ : S ^ n) → Empty.value u φ γ ≡ Empty.value v φ γ
+        → ∀ {n} (φ : Formula ⊥₀ n) (γ : Vec S n) → Empty.value u φ γ ≡ Empty.value v φ γ
       empty-interpretation-agreement u v φ γ = Empty.interpretation-agreement u v (funExt (λ ())) φ γ
 
 module FromZFC (model : OrdinaryZFC) where

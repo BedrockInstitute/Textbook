@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanValidity {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanValidity {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -17,7 +17,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt≡; isSetPt; Lattice; Complem
 import Forcing.BooleanPredicateClauses
 import Forcing.FormulaBooleanClauses
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -49,7 +49,7 @@ module WithOperations
       open Values.Formulas using ( Named )
 
       abstract
-        top-if-forced : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ
+        top-if-forced : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
           → ((p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩ → ⟨ Compiled.Forces φ γ p ⟩)
           → Values.value φ γ ≡ Lattice.⊤ᴮ L
         top-if-forced φ γ named forced = Predicates.positive-extensional (Values.value φ γ) (Lattice.⊤ᴮ L)
@@ -58,7 +58,7 @@ module WithOperations
               (forced (fst p) (snd p , λ same → positive
                 (Pt≡ {u = p} {v = Lattice.⊥ᴮ L} (reflect (fst p) (fst (Lattice.⊥ᴮ L)) same))))))
 
-        forced-from-top : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ
+        forced-from-top : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
           → Values.value φ γ ≡ Lattice.⊤ᴮ L
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩ → ⟨ Compiled.Forces φ γ p ⟩
         forced-from-top φ γ named top p positive = subst ⟨_⟩
@@ -66,7 +66,7 @@ module WithOperations
             (λ same → snd positive (realize p (fst (Lattice.⊥ᴮ L)) (cong fst same))))
           (subst (λ v → ⟨ (p , fst positive) ≤ᴮ v ⟩) (sym top)
             (Lattice.⊤-greatest L (p , fst positive)))
-        validity-reading : ∀ {n} (φ : Formula K n) (γ : S ^ n) → Named γ
+        validity-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
           → ((Values.value φ γ ≡ Lattice.⊤ᴮ L) , isSetPt B (Values.value φ γ) (Lattice.⊤ᴮ L))
             ≡ (∀[ p ∶ S ] Positive B (fst (Lattice.⊥ᴮ L)) p ⇒ Compiled.Forces φ γ p)
         validity-reading φ γ named = ⇔toPath

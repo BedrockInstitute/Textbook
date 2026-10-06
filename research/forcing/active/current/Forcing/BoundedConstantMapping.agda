@@ -1,9 +1,9 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BoundedConstantMapping {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BoundedConstantMapping {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import Forcing.BoundedFunctionSyntax 𝒮 using ( boundedFunctionAt; boundedInjectionAt )

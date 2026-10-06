@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ExtensionOperations {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ExtensionOperations {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; ⊥̇ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -20,7 +20,7 @@ import Forcing.NamePairs
 import Forcing.Names
 import Forcing.ExtensionPower
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 open import Forcing.NameUnions 𝒮 public using ( UnionSource; unionAt; unionFormula; union-reading )
@@ -51,7 +51,7 @@ module WithOperations
             ; names; values; EnvVal; env-values; lift-environment; lift-formula; literal-truth
             ; hasSeparation; hasPower; source-value )
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
-    open hPropStructure structure using () renaming ( _≈ˢ_ to _≈ᴺ_ )
+    open hPropView structure using () renaming ( _≈ˢ_ to _≈ᴺ_ )
     open import FOL.ZFModel structure using ( setOf-unique ) renaming ( SetOf to SetOfᴺ )
     open import Forcing.Coding structure using () renaming ( Pair to Pairᴺ; Singleton to Singletonᴺ; KPair to KPairᴺ )
     open Generic generic using ( proper; inhabited; directed )

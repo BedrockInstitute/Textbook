@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CCCFibers {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CCCFibers {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; binary; binary-reading )
@@ -25,7 +25,7 @@ import Forcing.GraphOperations
 import Forcing.ConditionOrder
 import Forcing.PossibleValueSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -81,7 +81,7 @@ module FromTheory
         subst ⟨_⟩ (sym (condition-reading B R z b f p x y q)) (hq , value) })
         (snd (subst ⟨_⟩ (law y) hy))
 
-      selected : Σ[ g ∈ S ] ⟨ Function D B g ⊓
+      selected : Σ[ g ∶ S ] ⟨ Function D B g ⊓
         (∀[ y ∶ S ] ∀[ q ∶ S ] Entry y q g ⇒ ((y ∷ q ∷ []) ⊨ conditionFormula B R z b f p x)) ⟩
         → ⟨ CardinalLE D μ ⟩
       selected (g , function , correct) = rec₁ ⟨ CardinalLE D μ ⟩isProp

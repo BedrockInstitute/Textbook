@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.UltrafilterTruth {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.UltrafilterTruth {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_; ∃̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
@@ -24,7 +24,7 @@ import Forcing.UltrafilterQuantifiers
 import Forcing.FiniteSyntax
 import FOL.Semantics
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -56,7 +56,7 @@ module WithOperations
       module Acceptance = Quantified.Acceptance
       open Acceptance using ( Accepted )
 
-      names : ∀ {n} → Vec ValidName n → S ^ n
+      names : ∀ {n} → Vec ValidName n → Vec S n
       names [] = []
       names (d ∷ γ) = fst d ∷ names γ
 
@@ -77,7 +77,7 @@ module WithOperations
       env-values (d ∷ γ) zero = refl
       env-values (d ∷ γ) (suc i) = env-values γ i
 
-      lift-environment : ∀ {n} (η : Vec Carrier n) → ∥ Σ[ γ ∈ Vec ValidName n ] EnvVal γ η ∥₁
+      lift-environment : ∀ {n} (η : Vec Carrier n) → ∥ Σ[ γ ∶ Vec ValidName n ] EnvVal γ η ∥₁
       lift-environment [] = ∣ [] , (λ ()) ∣₁
       lift-environment (x ∷ η) = rec₁ squash₁
         (λ { (d , equal) → map₁ (λ { (γ , h) → d ∷ γ ,
@@ -165,7 +165,7 @@ module WithOperations
             ∙ cong (membership (value d)) (weaken-value t (value d) η)
 
         module WithFullness
-          (fullness : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n)
+          (fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n)
             → Values.Formulas.Named γ → ⟨ FormulaValues.Fullness φ γ ⟩) where
 
           private module QuantifierTruth = FormulaValues.WithFullness fullness
@@ -246,17 +246,17 @@ module WithOperations
       private module Lifting = Forcing.FiniteSyntax.Along value representative
 
       lift-formula : ∀ {n} (φ : Formula Carrier n)
-        → ∥ Σ[ ψ ∈ Formula ValidName n ] mapFo value ψ ≡ φ ∥₁
+        → ∥ Σ[ ψ ∶ Formula ValidName n ] mapFo value ψ ≡ φ ∥₁
       lift-formula = Lifting.lift-formula
 
       module WithLiteralFullness
-        (fullness : ∀ {n} (φ : Formula ValidName (suc n)) (γ : S ^ n)
+        (fullness : ∀ {n} (φ : Formula ValidName (suc n)) (γ : Vec S n)
           → Named.Values.Formulas.Named γ → ⟨ Named.FormulaValues.Fullness φ γ ⟩) where
 
         private module Interpreted = Named.WithFullness fullness
 
         literal-truth : ∀ {n} (φ : Formula Carrier n) (η : Vec Carrier n)
-          → ∥ Σ[ ψ ∈ Formula ValidName n ] Σ[ γ ∈ Vec ValidName n ]
+          → ∥ Σ[ ψ ∶ Formula ValidName n ] Σ[ γ ∶ Vec ValidName n ]
             (mapFo value ψ ≡ φ) × EnvVal γ η
             × (Accepted (Named.Values.value ψ (names γ)) ≡ Literals._⊨_ η φ) ∥₁
         literal-truth φ η = rec₁ squash₁

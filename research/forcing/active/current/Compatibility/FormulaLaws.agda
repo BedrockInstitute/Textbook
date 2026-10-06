@@ -1,25 +1,25 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Compatibility.FormulaLaws {ℓ} (𝒮 : ZFStructure ℓ)
+module Compatibility.FormulaLaws {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b) → a ≡ b) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; _≤ᴮ_ )
 import Forcing.BooleanImplication
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (IsName : S → hProp ℓ) where
 
   open Forcing.BooleanImplication 𝒮 extensional B L Cm using ( _⊓ᴮ_; _⊔ᴮ_; _⇒ᴮ_; ⊥ᴮ )
 
   Name : Type ℓ
-  Name = Σ[ n ∈ S ] ⟨ IsName n ⟩
+  Name = Σ[ n ∶ S ] ⟨ IsName n ⟩
 
   Src : ℕ → Type ℓ
   Src k = Formula (⊥* {ℓ}) k

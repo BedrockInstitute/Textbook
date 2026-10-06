@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalInjection {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalInjection {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -21,7 +21,7 @@ import Forcing.SetFunctions
 import Forcing.GraphOperations
 import Forcing.OrderTypeSyntax
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 private module Types = Forcing.OrderTypeSyntax 𝒮
 
@@ -175,7 +175,7 @@ module FromTheory
             (fst (bounds x y entry) , ∣ y , hy , entry ∣₁) })
             (subst ⟨_⟩ (image-reading y) (subset y hy)) }) inhabited
 
-        choose : Σ[ u ∈ S ] ⟨ (u ∈ˢ U) ⊓ (∀[ v ∶ S ] (v ∈ˢ U) ⇒ ((v ∈ˢ u) ⇒ ⊥ {ℓ})) ⟩
+        choose : Σ[ u ∶ S ] ⟨ (u ∈ˢ U) ⊓ (∀[ v ∶ S ] (v ∈ˢ U) ⇒ ((v ∈ˢ u) ⇒ ⊥ {ℓ})) ⟩
           → ⟨ ∃[ y ∶ S ] (y ∈ˢ T) ⊓ (∀[ z ∶ S ] (z ∈ˢ T) ⇒ (Entry z y order ⇒ ⊥ {ℓ})) ⟩
         choose (u , hu , least) = rec₁ ⟨ ∃[ y ∶ S ] (y ∈ˢ T)
             ⊓ (∀[ z ∶ S ] (z ∈ˢ T) ⇒ (Entry z y order ⇒ ⊥ {ℓ})) ⟩isProp

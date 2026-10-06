@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenBooleanFibers {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenBooleanFibers {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.Coding 𝒮 using ( entryAt )
 open import Forcing.AtomicSyntax 𝒮 using ( MemForce )
@@ -25,7 +24,7 @@ import Forcing.CheckBounded
 import Forcing.FormulaInference
 import Forcing.CohenBooleanGraph
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -46,7 +45,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     open Family.Density using ( B; R; z; order; reading )
     open Family.Weighted using ( b; hb; below-top )
 
-    module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+    module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
       private module Entries = Forcing.BooleanEntryValues.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν
       private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c))
@@ -54,27 +53,27 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Compiled = Entries.Compiled
       open Compiled using ( Forces )
 
-      Named : ∀ {n} → S ^ n → Type ℓ
+      Named : ∀ {n} → Vec S n → Type ℓ
       Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
 
       private
-        named-cons : ∀ {n} (γ : S ^ n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
+        named-cons : ∀ {n} (γ : Vec S n) → Named γ → (t : S) → ⟨ Name B t ⟩ → Named (t ∷ γ)
         named-cons γ named t ht zero = ht
         named-cons γ named t ht (suc i) = named i
 
-        from-inference : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        from-inference : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Inference.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
         from-inference φ γ p = id
 
-        to-inference : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        to-inference : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Forces φ γ p ⟩ → ⟨ Inference.Compiled.Forces φ γ p ⟩
         to-inference φ γ p = id
 
-        from-quantified : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        from-quantified : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Quantified.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
         from-quantified φ γ p = id
 
-        to-quantified : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+        to-quantified : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
           → ⟨ Forces φ γ p ⟩ → ⟨ Quantified.Compiled.Forces φ γ p ⟩
         to-quantified φ γ p = id
 
@@ -87,7 +86,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → fiber-body I G D ≡ iff (entryAt (suc I) zero (suc G)) (var zero ∈̇ var (suc D))
           fiber-body-reading I G D = refl
 
-        universal-checks : ∀ {n} (W : Fin n) (γ : S ^ n) → Named γ → (X : S)
+        universal-checks : ∀ {n} (W : Fin n) (γ : Vec S n) → Named γ → (X : S)
           → lookup W γ ≡ Checks.check b X → (φ : Formula K (suc n)) (p : S)
           → ⟨ Positive B z p ⟩
           → ((x : S) → ⟨ x ∈ˢ X ⟩ → ⟨ Forces φ (Checks.check b x ∷ γ) p ⟩)
@@ -96,13 +95,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           Quantified.AtTerm.universal-in γ named (var W) b X hb atX φ p positive all
 
         conjunction-formula : ∀ {n} (χ φ ψ : Formula K n) → χ ≡ (φ ∧̇ ψ)
-          → (γ : S ^ n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
+          → (γ : Vec S n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
         conjunction-formula χ φ ψ same γ p left right = subst
           {x = Forces (φ ∧̇ ψ) γ p} {y = Forces χ γ p} ⟨_⟩
           (cong (λ θ → Forces θ γ p) (sym same)) (left , right)
 
       abstract
-        entry-member-reading : ∀ {n} (I N G D : Fin n) (γ : S ^ n) → Named γ
+        entry-member-reading : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
           → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩
           → lookup I γ ≡ Checks.check b i → lookup N γ ≡ Checks.check b k
           → lookup G γ ≡ Graph.graph-name → lookup D γ ≡ Family.row-name i
@@ -116,7 +115,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           ∙ cong₂ (MemForce B R z p) (sym atN) (sym atD)
           ∙ sym (Compiled.mem-reading (var N) (var D) γ p)
 
-        row-inclusion : ∀ {n} (N W D : Fin n) (γ : S ^ n) → Named γ
+        row-inclusion : ∀ {n} (N W D : Fin n) (γ : Vec S n) → Named γ
           → (i p : S) → lookup W γ ≡ Checks.check b Naturals.ω
           → lookup D γ ≡ Family.row-name i → ⟨ Positive B z p ⟩
           → ⟨ Forces (var N ∈̇ var D) γ p ⟩ → ⟨ Forces (var N ∈̇ var W) γ p ⟩
@@ -127,7 +126,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (subst ⟨_⟩ (Compiled.mem-reading (var N) (var D) γ p
               ∙ cong (MemForce B R z p (lookup N γ)) atD) member))
 
-        fiber-subset : ∀ {n} (W D : Fin n) (γ : S ^ n) → Named γ
+        fiber-subset : ∀ {n} (W D : Fin n) (γ : Vec S n) → Named γ
           → (i p : S) → lookup W γ ≡ Checks.check b Naturals.ω
           → lookup D γ ≡ Family.row-name i
           → ⟨ Forces (∀̇∈ (var D) (var zero ∈̇ var (suc W))) γ p ⟩
@@ -142,7 +141,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                   i q atW atD (fst hq , fst (snd hq))
                   (from-inference (var zero ∈̇ var (suc D)) (t ∷ γ) q member)))))
 
-        entry-member : ∀ {n} (I N G D : Fin n) (γ : S ^ n) → Named γ
+        entry-member : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
           → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩
           → lookup I γ ≡ Checks.check b i → lookup N γ ≡ Checks.check b k
           → lookup G γ ≡ Graph.graph-name → lookup D γ ≡ Family.row-name i
@@ -159,7 +158,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (subst ⟨_⟩ (sym (entry-member-reading I N G D γ named i k q hi hk atI atN atG atD
                   (fst hq , fst (snd hq)))) (from-inference (var N ∈̇ var D) γ q member))))
 
-        entry-member-formula : ∀ {n} (I N G D : Fin n) (γ : S ^ n) → Named γ
+        entry-member-formula : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
           → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩
           → lookup I γ ≡ Checks.check b i → lookup N γ ≡ Checks.check b k
           → lookup G γ ≡ Graph.graph-name → lookup D γ ≡ Family.row-name i
@@ -170,7 +169,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (cong (λ ψ → Forces ψ γ p) (sym same))
           (entry-member I N G D γ named i k p hi hk atI atN atG atD)
 
-        fiber : ∀ {n} (W G I D : Fin n) (γ : S ^ n) → Named γ
+        fiber : ∀ {n} (W G I D : Fin n) (γ : Vec S n) → Named γ
           → (i p : S) → ⟨ i ∈ˢ κ ⟩
           → lookup W γ ≡ Checks.check b Naturals.ω → lookup G γ ≡ Graph.graph-name
           → lookup I γ ≡ Checks.check b i → lookup D γ ≡ Family.row-name i

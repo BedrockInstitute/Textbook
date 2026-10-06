@@ -2,13 +2,12 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenBooleanNotCH {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenBooleanNotCH {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( _^_ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -33,7 +32,7 @@ import Forcing.BooleanContinuum
 import Forcing.PureBooleanValidity
 import Forcing.CohenBooleanSeparation
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -63,7 +62,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module WithReading
       (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-      module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∈ S ] ⟨ Name B t ⟩) where
+      module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Injection = Source.WithConstants K ν
         private module Natural = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν
@@ -72,24 +71,24 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         module Compiled = Continuum.Compiled
         open Compiled using ( Forces )
 
-        Named : ∀ {n} → S ^ n → Type ℓ
+        Named : ∀ {n} → Vec S n → Type ℓ
         Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
 
         private
-          from-natural : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          from-natural : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Natural.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-natural φ γ p = id
 
-          from-preserved : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          from-preserved : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Preserved.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-preserved φ γ p = id
 
-          from-injection : ∀ {n} (φ : Formula K n) (γ : S ^ n) (p : S)
+          from-injection : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
             → ⟨ Injection.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-injection φ γ p = id
 
         abstract
-          not-continuum-at : ∀ {n} (W F J G : Fin n) (γ : S ^ n) → Named γ
+          not-continuum-at : ∀ {n} (W F J G : Fin n) (γ : Vec S n) → Named γ
             → (p : S) → ⟨ Positive B z p ⟩ → ⟨ Hartogs κ H ⟩
             → lookup W γ ≡ Checks.check b ω → lookup F γ ≡ Checks.check b H
             → lookup J γ ≡ Checks.check b κ → lookup G γ ≡ Graph.graph-name
@@ -110,7 +109,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                 (Injection.power-injection J W G γ named p atJ atW atG positive))
 
         private
-          environment : S ^ 4
+          environment : Vec S 4
           environment = Checks.check b ω ∷ Checks.check b H ∷ Checks.check b κ ∷ Graph.graph-name ∷ []
 
           environment-valid : Named environment
@@ -126,11 +125,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (suc (suc (suc zero))) environment environment-valid p positive second refl refl refl refl
 
       private
-        empty-name : ⊥₀ → Σ[ t ∈ S ] ⟨ Name B t ⟩
+        empty-name : ⊥₀ → Σ[ t ∶ S ] ⟨ Name B t ⟩
         empty-name ()
 
       private module Pure = WithConstants ⊥₀ empty-name
-      value : ∀ {n} → PureFormula n → S ^ n → Pt B
+      value : ∀ {n} → PureFormula n → Vec S n → Pt B
       value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading
 
       abstract

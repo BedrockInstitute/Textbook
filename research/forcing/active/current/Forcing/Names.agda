@@ -1,20 +1,20 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.Names {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.Names {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec )
 open import Forcing.Coding 𝒮 using ( KPair; Entry; kPairAt )
 open import Forcing.AtomicLocality 𝒮 using ( ClosedNames )
 open import Forcing.AtomicRegularity 𝒮 using ( WeightsIn )
 import Forcing.PairProperties
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 SupportEntry : S → S → S → hProp ℓ
@@ -32,14 +32,14 @@ supportAt B A = ∀̇∈ (var A) (∀̇∈ (var zero) (∃̇ (∃̇
   ∧̇ ((var (suc zero) ∈̇ var (suc (suc (suc (suc A)))))
   ∧̇ (var zero ∈̇ var (suc (suc (suc (suc B))))))))))
 
-support-reading : ∀ {n} (B A : Fin n) (γ : S ^ n)
+support-reading : ∀ {n} (B A : Fin n) (γ : Vec S n)
   → (γ ⊨ supportAt B A) ≡ Support (lookup B γ) (lookup A γ)
 support-reading B A γ = refl
 
 nameAt : ∀ {n} → Fin n → Fin n → Formula S n
 nameAt B t = ∃̇ ((var (suc t) ∈̇ var zero) ∧̇ supportAt (suc B) zero)
 
-name-reading : ∀ {n} (B t : Fin n) (γ : S ^ n)
+name-reading : ∀ {n} (B t : Fin n) (γ : Vec S n)
   → (γ ⊨ nameAt B t) ≡ Name (lookup B γ) (lookup t γ)
 name-reading B t γ = refl
 

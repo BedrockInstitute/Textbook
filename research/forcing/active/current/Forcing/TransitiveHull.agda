@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.TransitiveHull {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.TransitiveHull {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _≐_; _∨̇_; _∧̇_; _⇒̇_; ∃̇_; ∃̇∈; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Transitivity 𝒮 using ( Transitive )
@@ -20,7 +20,7 @@ import Forcing.OrdinaryNaturals
 import Forcing.GraphOperations
 import Forcing.BoundedRecursion
 
-open hPropStructure 𝒮
+open hPropView 𝒮 hiding ( Transitive )
 open At S id using ( _⊨_ )
 
 Body : S → S → S → S → hProp ℓ
@@ -32,7 +32,7 @@ bodyAt a F i z = (var z ≐ con a) ∨̇ (∃̇∈ (var i) (∃̇
   (entryAt (suc zero) zero (suc (suc F))
     ∧̇ (∃̇∈ (var zero) (var (suc (suc (suc z))) ∈̇ var zero)))))
 
-body-reading : ∀ {n} (a : S) (F i z : Fin n) (γ : S ^ n)
+body-reading : ∀ {n} (a : S) (F i z : Fin n) (γ : Vec S n)
   → (γ ⊨ bodyAt a F i z) ≡ Body a (lookup F γ) (lookup i γ) (lookup z γ)
 body-reading a F i z γ = refl
 
@@ -149,8 +149,8 @@ module FromTheory
     module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 reflect realize models lem
       Naturals.ω Naturals.omega-transitive (hullStep a) (hull-operator a Naturals.ω)
 
-    build : Σ[ F ∈ S ] ⟨ Graph Naturals.ω (hullStep a) F ⊓ Domain F Naturals.ω ⟩
-      → Σ[ H ∈ S ] ⟨ (a ∈ˢ H) ⊓ Transitive H ⟩
+    build : Σ[ F ∶ S ] ⟨ Graph Naturals.ω (hullStep a) F ⊓ Domain F Naturals.ω ⟩
+      → Σ[ H ∶ S ] ⟨ (a ∈ˢ H) ⊓ Transitive H ⟩
     build (F , graph , domain) = H , contains , transitive
       where
       H = union (range F)

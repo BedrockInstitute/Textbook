@@ -1,18 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrderTypeSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrderTypeSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; ordinalAt; module WithConstants )
 open import Forcing.RecursionSyntax 𝒮 using ( Coverage )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 Bounded : S → S → hProp ℓ
@@ -63,14 +63,14 @@ rangeAt A F = ∀̇ (((var zero ∈̇ var (suc A)) ⇒̇ ∃̇ (entryAt zero (su
 orderTypeAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 orderTypeAt D W A = ordinalAt A ∧̇ ∃̇ (collapseAt (suc D) (suc W) zero ∧̇ rangeAt (suc A) zero)
 
-collapse-reading : ∀ {n} (D W F : Fin n) (γ : S ^ n)
+collapse-reading : ∀ {n} (D W F : Fin n) (γ : Vec S n)
   → (γ ⊨ collapseAt D W F) ≡ Collapse (lookup D γ) (lookup W γ) (lookup F γ)
 collapse-reading D W F γ = refl
 
-range-reading : ∀ {n} (A F : Fin n) (γ : S ^ n)
+range-reading : ∀ {n} (A F : Fin n) (γ : Vec S n)
   → (γ ⊨ rangeAt A F) ≡ Range (lookup A γ) (lookup F γ)
 range-reading A F γ = refl
 
-order-type-reading : ∀ {n} (D W A : Fin n) (γ : S ^ n)
+order-type-reading : ∀ {n} (D W A : Fin n) (γ : Vec S n)
   → (γ ⊨ orderTypeAt D W A) ≡ OrderType (lookup D γ) (lookup W γ) (lookup A γ)
 order-type-reading D W A γ = refl

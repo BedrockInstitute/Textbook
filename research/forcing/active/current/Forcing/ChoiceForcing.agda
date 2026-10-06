@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ChoiceForcing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ChoiceForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -23,7 +23,7 @@ import Forcing.AtomicEquivalence
 import Forcing.NameChoices
 import Forcing.Names
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -184,7 +184,7 @@ module WithOperations
                 (Conditions.below-trans u v w (fst hu) hw hv) hu
 
               assemble : (w : S) → ⟨ Below B R z w v ⟩ → (k : S) → ⟨ MinMember B R z A W w k a ⟩
-                → Σ[ k' ∈ S ] ⟨ Name B k' ⊓
+                → Σ[ k' ∶ S ] ⟨ Name B k' ⊓
                   ((MemForce B R z w k' Root.choiceRoot ⊓ MemForce B R z w k' t) ⊓ Unique Root.choiceRoot t k' w) ⟩
               assemble w hw k minimum = k , hk ,
                 (Root.minimum-member w k a source-a minimum ,
@@ -211,7 +211,7 @@ module WithOperations
         target : hProp ℓ
         target = ∃[ C ∶ S ] Name B C ⊓ Transversal τ C b
         assemble : (A : S) (hτA : ⟨ τ ∈ˢ A ⟩) (supported : ⟨ Support B A ⟩)
-          → (W : S) (well : ⟨ WellOrder A W ⟩) → Σ[ C ∈ S ] ⟨ Name B C ⊓ Transversal τ C b ⟩
+          → (W : S) (well : ⟨ WellOrder A W ⟩) → Σ[ C ∶ S ] ⟨ Name B C ⊓ Transversal τ C b ⟩
         assemble A hτA supported W well = Actual.Root.choiceRoot , Actual.Root.choice-root-name ,
           Actual.transversal-forcing b positive inhabited disjoint
           where

@@ -2,14 +2,14 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalBooleanDecision {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalBooleanDecision {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -18,7 +18,7 @@ import Forcing.BooleanImplication
 import Forcing.InternalBooleanExtension
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -49,7 +49,7 @@ module WithSeparation
     complementAt b c = (var c ∈̇ con B) ∧̇ (disjointAt b c ∧̇
       (∀̇∈ (con B) (disjointAt (suc b) zero ⇒̇ subsetAt zero (suc c))))
 
-    complement-reading : ∀ {n} (b c : Fin n) (γ : S ^ n)
+    complement-reading : ∀ {n} (b c : Fin n) (γ : Vec S n)
       → (γ ⊨ complementAt b c) ≡ ComplementOf (lookup b γ) (lookup c γ)
     complement-reading b c γ = refl
 
@@ -84,7 +84,7 @@ module WithSeparation
       (complementAt (suc zero) zero ⇒̇
         ((var (suc zero) ∈̇ var (suc (suc F))) ∨̇ (var zero ∈̇ var (suc (suc F))))))
 
-    decides-reading : ∀ {n} (F : Fin n) (γ : S ^ n)
+    decides-reading : ∀ {n} (F : Fin n) (γ : Vec S n)
       → (γ ⊨ decidesAt F) ≡ Decides (lookup F γ)
     decides-reading F γ = refl
 
@@ -111,7 +111,7 @@ module WithSeparation
       (((var zero ∈̇ var (suc G)) ⇒̇ ((var zero ∈̇ con B) ∧̇ adjoinAt (suc F) (suc b) zero)) ∧̇
         (((var zero ∈̇ con B) ∧̇ adjoinAt (suc F) (suc b) zero) ⇒̇ (var zero ∈̇ var (suc G))))
 
-    adjoined-reading : ∀ {n} (F b G : Fin n) (γ : S ^ n)
+    adjoined-reading : ∀ {n} (F b G : Fin n) (γ : Vec S n)
       → (γ ⊨ adjoinedAt F b G) ≡ Adjoined (lookup F γ) (lookup b γ) (lookup G γ)
     adjoined-reading F b G γ = refl
 

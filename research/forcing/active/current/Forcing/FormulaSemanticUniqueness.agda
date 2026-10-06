@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.FormulaSemanticUniqueness {ℓ} (𝒮 : ZFStructure ℓ)
+module Forcing.FormulaSemanticUniqueness {ℓ} (𝒮 : ZFStructureₕ ℓ)
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b) → a ≡ b) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; _≤ᴮ_ )
 import Forcing.BooleanImplication
 import Compatibility.FormulaLaws
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (IsName : S → hProp ℓ) where
 

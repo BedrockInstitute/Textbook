@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.RegularOpenMapSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.RegularOpenMapSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ⊥̇; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits; unary; unary-reading )
@@ -17,7 +17,7 @@ open import Forcing.Definability 𝒮 using ( Defined; from-reading )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import Forcing.RegularOpenDensity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private

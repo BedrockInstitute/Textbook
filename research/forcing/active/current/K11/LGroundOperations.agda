@@ -5,7 +5,7 @@ open import Base.Classical using ( LEM )
 
 module K11.LGroundOperations {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 import K11.LCountableTransitive
 import K11.LGroundTheory
 import Forcing.EntryInduction
@@ -13,7 +13,7 @@ import Forcing.WellOrder
 
 module Ground = K11.LCountableTransitive {ℓ} lem
 
-open hPropStructure Ground.structure
+open hPropView Ground.structure
 private module Induction = Forcing.EntryInduction Ground.structure using ( MembershipInduction )
 private module WellOrders = Forcing.WellOrder Ground.structure
 

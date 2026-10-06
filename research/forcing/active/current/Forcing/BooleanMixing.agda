@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.BooleanMixing {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.BooleanMixing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -21,7 +21,7 @@ import Forcing.BooleanImplication
 import Forcing.AtomicBoolean
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -83,7 +83,7 @@ module WithOperations
         open Congruent.Values using ( value )
         open Congruent.Values.Formulas using ( Named )
 
-        branch-value-bound : Compatible → ∀ {n} (ψ : Formula K (suc n)) (γ : S ^ n)
+        branch-value-bound : Compatible → ∀ {n} (ψ : Formula K (suc n)) (γ : Vec S n)
           → Named γ → (p : Pt B) (s : S) → ⟨ s ∈ˢ W ⟩ → ⟨ Selected s (fst p) ⟩
           → ⟨ p ≤ᴮ value ψ (s ∷ γ) ⟩ → ⟨ p ≤ᴮ value ψ (mixed ∷ γ) ⟩
         branch-value-bound compatible ψ γ named p s hs selected forced = ⊆ˢ-trans

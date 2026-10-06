@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 import Forcing.BooleanAlgebra
 
 module Forcing.BooleanDensity
-  {ℓ} (𝒮 : ZFStructure ℓ) (lem : LEM ℓ)
+  {ℓ} (𝒮 : ZFStructureₕ ℓ) (lem : LEM ℓ)
   (reflect : (x y : ZFStructure.S 𝒮) → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩ → x ≡ y)
   (realize : (x y : ZFStructure.S 𝒮) → x ≡ y → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩)
   (extensional : {a b : ZFStructure.S 𝒮}
@@ -17,7 +17,7 @@ module Forcing.BooleanDensity
   (Cm : Forcing.BooleanAlgebra.Complement 𝒮 B L)
   (Kc : Forcing.BooleanAlgebra.CodedComplete 𝒮 B L) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -26,7 +26,7 @@ open import Forcing.BooleanInfinitary 𝒮 extensional B L Cm Kc
 import Forcing.BooleanOrder
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Nonzero : Pt B → hProp ℓ
 Nonzero p = ((p ≡ ⊥ᴮ) , isSetPt B p ⊥ᴮ) ⇒ ⊥ {ℓ}

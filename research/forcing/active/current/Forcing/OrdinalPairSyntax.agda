@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinalPairSyntax {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinalPairSyntax {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Maximum : S → S → S → hProp ℓ
 Maximum a b m = ((m ≈ˢ a) ⊓ ((b ≈ˢ a) ⊔ (b ∈ˢ a)))
@@ -68,22 +68,22 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
 
-  maximum-reading : ∀ {n} (a b m : Fin n) (γ : S ^ n)
+  maximum-reading : ∀ {n} (a b m : Fin n) (γ : Vec S n)
     → (γ ⊨ maximumAt a b m) ≡ Maximum (lookup a γ) (lookup b γ) (lookup m γ)
   maximum-reading a b m γ = refl
 
-  canonical-reading : ∀ {n} (p q : Fin n) (γ : S ^ n)
+  canonical-reading : ∀ {n} (p q : Fin n) (γ : Vec S n)
     → (γ ⊨ canonicalAt p q) ≡ CanonicalLess (lookup p γ) (lookup q γ)
   canonical-reading p q γ = refl
 
-  first-reading : ∀ {n} (p a : Fin n) (γ : S ^ n)
+  first-reading : ∀ {n} (p a : Fin n) (γ : Vec S n)
     → (γ ⊨ firstAt p a) ≡ First (lookup p γ) (lookup a γ)
   first-reading p a γ = refl
 
-  second-reading : ∀ {n} (p b : Fin n) (γ : S ^ n)
+  second-reading : ∀ {n} (p b : Fin n) (γ : Vec S n)
     → (γ ⊨ secondAt p b) ≡ Second (lookup p γ) (lookup b γ)
   second-reading p b γ = refl
 
-  pair-maximum-reading : ∀ {n} (p m : Fin n) (γ : S ^ n)
+  pair-maximum-reading : ∀ {n} (p m : Fin n) (γ : Vec S n)
     → (γ ⊨ pairMaximumAt p m) ≡ PairMaximum (lookup p γ) (lookup m γ)
   pair-maximum-reading p m γ = refl

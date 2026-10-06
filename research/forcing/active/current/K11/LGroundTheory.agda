@@ -6,7 +6,7 @@ open import Base.Classical using ( LEM )
 module K11.LGroundTheory {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
 open import Forcing.AxiomSyntax using ( zfSentence; zfcSentence )
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
 import FOL.Semantics
 import FOL.ZFModel
@@ -62,7 +62,7 @@ module Ground = K11.LCountableTransitive {ℓ} lem
 module Theory = Forcing.OrdinaryTheory Ground.structure
 private module ActualL = K10.LOrdinaryZFC {ℓ} lem
 
-open hPropStructure Ground.structure
+open hPropView Ground.structure
 
 reflect : (a b : S) → ⟨ a ≈ˢ b ⟩ → a ≡ b
 reflect a b = Σ≡Prop (λ x → ⟨ x ∈ Ground.ground ⟩isProp)

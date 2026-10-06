@@ -5,9 +5,8 @@ open import Base.Classical using ( LEM )
 
 module K10.LCohenAxiomValues {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.Semantics 𝒮ʟ using ( _^_ )
 open import Forcing.OrdinaryTheory 𝒮ʟ using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt; CodedComplete; Lattice )
 open import Forcing.AxiomSyntax
@@ -18,7 +17,7 @@ import K10.LOrdinaryZFC
 import K10.LCohenCompletion
 import Forcing.BooleanAxiomValues
 
-open hPropStructure 𝒮ʟ using ( S )
+open hPropView 𝒮ʟ using ( S )
 
 private
   model : OrdinaryZFC
@@ -27,7 +26,7 @@ private
   complete : CodedComplete B lattice
   complete = K10.LCohenCompletion.complete lem
 
-boolean-value : ∀ {n} → PureFormula n → S ^ n → Pt B
+boolean-value : ∀ {n} → PureFormula n → Vec S n → Pt B
 boolean-value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
   𝒮ʟ model lem B lattice complement complete R order-reading
 

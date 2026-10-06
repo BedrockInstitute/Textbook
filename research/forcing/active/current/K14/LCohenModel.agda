@@ -6,7 +6,7 @@ open import Base.Classical using ( LEM )
 module K14.LCohenModel {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 
 open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import FOL.ZFStructure using ( ZFStructure; module hPropStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView )
 open import FOL.Syntax using ( Formula )
 open import Forcing.BooleanAlgebra 𝒮ʟ using ( Pt; Lattice; Complement )
 open import Forcing.Generic 𝒮ʟ using ( Filter )
@@ -22,7 +22,7 @@ import Forcing.InternalBooleanSupplier
 import Forcing.OrdinaryQuotient
 import Forcing.CohenOrdinaryNotCH
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 formula : Formula S 1
 formula = Forcing.InternalBooleanSupplier.FromZFC.AtAlgebra.formula
@@ -38,7 +38,7 @@ abstract
     𝒮ʟ ground lem B lattice complement
     (Forcing.CohenCompletion.FromZFC.OnCardinal.nontrivial 𝒮ʟ ground lem κ)
 
-  selected : Σ[ U ∈ S ] ⟨ Predicate U ⟩
+  selected : Σ[ U ∶ S ] ⟨ Predicate U ⟩
   selected = K11.LWitness.select lem formula [] exists
 
 U : S
@@ -57,7 +57,7 @@ abstract
   decides b = Forcing.InternalBooleanSupplier.FromZFC.AtAlgebra.decides
     𝒮ʟ ground lem B lattice complement U (snd selected) b
 
-structure : ZFStructure (ℓ-suc ℓ)
+structure : ZFStructureₕ (ℓ-suc ℓ)
 structure = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.structure
   𝒮ʟ ground lem B lattice complement complete R reading predicate filter decides
 
@@ -74,11 +74,11 @@ abstract
   inhabitant = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.inhabitant
     𝒮ʟ ground lem B lattice complement complete R reading predicate filter decides
 
-  equality-reflects : (x y : Carrier) → ⟨ hPropStructure._≈ˢ_ structure x y ⟩ → x ≡ y
+  equality-reflects : (x y : Carrier) → ⟨ hPropView._≈ˢ_ structure x y ⟩ → x ≡ y
   equality-reflects = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.equality-reflects
     𝒮ʟ ground lem B lattice complement complete R reading predicate filter decides
 
-  equality-realizes : (x y : Carrier) → x ≡ y → ⟨ hPropStructure._≈ˢ_ structure x y ⟩
+  equality-realizes : (x y : Carrier) → x ≡ y → ⟨ hPropView._≈ˢ_ structure x y ⟩
   equality-realizes = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.equality-realizes
     𝒮ʟ ground lem B lattice complement complete R reading predicate filter decides
 

@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.AtomicValueGraphs {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.AtomicValueGraphs {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _∧̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; eqForceAt; memForceAt )
 import Forcing.AtomicClosure
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 EqualityValue : S → S → S → S → S → S → hProp ℓ
@@ -34,13 +34,13 @@ membershipValueAt B R z E s t = ∀̇
   (((var zero ∈̇ var (suc E)) ⇒̇ memForceAt (suc B) (suc R) (suc z) zero (suc s) (suc t))
   ∧̇ (memForceAt (suc B) (suc R) (suc z) zero (suc s) (suc t) ⇒̇ (var zero ∈̇ var (suc E))))
 
-equalityValue-reading : ∀ {n} (B R z E s t : Fin n) (γ : S ^ n)
+equalityValue-reading : ∀ {n} (B R z E s t : Fin n) (γ : Vec S n)
   → (γ ⊨ equalityValueAt B R z E s t)
     ≡ EqualityValue (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup E γ) (lookup s γ) (lookup t γ)
 equalityValue-reading B R z E s t γ = refl
 
-membershipValue-reading : ∀ {n} (B R z E s t : Fin n) (γ : S ^ n)
+membershipValue-reading : ∀ {n} (B R z E s t : Fin n) (γ : Vec S n)
   → (γ ⊨ membershipValueAt B R z E s t)
     ≡ MembershipValue (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup E γ) (lookup s γ) (lookup t γ)
@@ -127,14 +127,14 @@ module WithSeparation
     in ⇔toPath (fst hp) (snd hp) ∙ sym (membershipConditions-reading B R z s t p))
 
   equalityGraph-unique : (B R z s t : S)
-    → isContr (Σ[ E ∈ S ] ⟨ (E ∷ s ∷ t ∷ []) ⊨ equalityGraph B R z ⟩)
+    → isContr (Σ[ E ∶ S ] ⟨ (E ∷ s ∷ t ∷ []) ⊨ equalityGraph B R z ⟩)
   equalityGraph-unique B R z s t =
     (equalityConditions B R z s t , equalityGraph-total B R z s t) ,
     λ { (E , h) → Σ≡Prop (λ E → ⟨ (E ∷ s ∷ t ∷ []) ⊨ equalityGraph B R z ⟩isProp)
       (sym (equalityGraph-only B R z E s t h)) }
 
   membershipGraph-unique : (B R z s t : S)
-    → isContr (Σ[ E ∈ S ] ⟨ (E ∷ s ∷ t ∷ []) ⊨ membershipGraph B R z ⟩)
+    → isContr (Σ[ E ∶ S ] ⟨ (E ∷ s ∷ t ∷ []) ⊨ membershipGraph B R z ⟩)
   membershipGraph-unique B R z s t =
     (membershipConditions B R z s t , membershipGraph-total B R z s t) ,
     λ { (E , h) → Σ≡Prop (λ E → ⟨ (E ∷ s ∷ t ∷ []) ⊨ membershipGraph B R z ⟩isProp)

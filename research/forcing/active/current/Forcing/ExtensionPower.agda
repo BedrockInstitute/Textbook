@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ExtensionPower {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ExtensionPower {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -20,7 +20,7 @@ import Forcing.NameConstruction
 import Forcing.NamePowers
 import Forcing.ExtensionSeparation
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -66,7 +66,7 @@ module WithOperations
 
     normalize : (A : S) (supported : ⟨ Support B A ⟩) (t : ValidName) → ⟨ fst t ∈ˢ A ⟩
       → (s : ValidName) → ⟨ value s ⊆ᴺ value t ⟩
-      → Σ[ q ∈ ValidName ] ⟨ fst q ∈ˢ pool A ⟩
+      → Σ[ q ∶ ValidName ] ⟨ fst q ∈ˢ pool A ⟩
         × ⟨ SubName B R z (fst t) (fst q) ⟩ × (value q ≡ value s)
     normalize A supported t htA s subset = q , in-pool , sub , same-value
       where

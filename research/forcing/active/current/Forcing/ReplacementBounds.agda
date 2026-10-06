@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ReplacementBounds {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ReplacementBounds {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -24,7 +24,7 @@ import Forcing.AtomicEquivalence
 import Forcing.FormulaRegularity
 import Forcing.ConditionOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -62,7 +62,7 @@ module WithOperations
       open Congruence public using ( Named )
       open Compiled using ( Forces )
 
-      module AtFormula {n} (φ : Formula K (2 + n)) (η : S ^ n) (named : Named η) where
+      module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
         private module Pools = Candidates.AtFormula φ η
 
@@ -166,7 +166,7 @@ module WithOperations
             assemble : (A : S) (htA : ⟨ t ∈ˢ A ⟩) (supported : ⟨ Support B A ⟩)
               (F : S) (pool : ⟨ Pools.Pool A F ⟩)
               (D : S) (bounded : ⟨ F ⊆ˢ D ⟩) (closed : ⟨ Support B D ⟩)
-              → Σ[ C ∈ S ] ⟨ Name B C ⊓ BoundedImage t C b ⟩
+              → Σ[ C ∶ S ] ⟨ Name B C ⊓ BoundedImage t C b ⟩
             assemble A htA supported F pool D bounded closed = Actual.Root.collectionRoot b ,
               Actual.Root.collection-root-name b , Actual.bounded-image b positive functional
               where

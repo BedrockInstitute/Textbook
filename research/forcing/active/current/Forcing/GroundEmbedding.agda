@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.GroundEmbedding {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.GroundEmbedding {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
@@ -32,7 +32,7 @@ import Forcing.Coding
 import Forcing.AtomicEquivalence
 import Forcing.ExtensionInfinity
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -55,7 +55,7 @@ module WithOperations
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
     module Extension = Quotients.AtGeneric lem B R z order U generic
-    private module Model = hPropStructure Extension.structure
+    private module Model = hPropView Extension.structure
     private module Codes = Forcing.Coding Extension.structure
     private module Atomic = Equality.AtOrder B R z order
     private module Reflection = Checks.AtOrder B R z order

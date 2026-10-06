@@ -1,11 +1,11 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.OrdinaryOperations {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.OrdinaryOperations {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; setOf-unique; _⊆ˢ_ )
@@ -22,7 +22,7 @@ open import Cubical.Foundations.Prelude using ( isPropIsContr )
 import Forcing.AxiomSyntax
 import Forcing.Collection
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 private module Syntax = Forcing.AxiomSyntax
 private module Literal = At S id
 

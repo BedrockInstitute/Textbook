@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.ChoiceSchema {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.ChoiceSchema {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( nonemptyAt; disjointAt; transversalAt; choiceSentence )
@@ -22,7 +22,7 @@ import Forcing.FormulaRegularity
 import Forcing.ChoiceForcing
 import Forcing.FormulaInference
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -54,11 +54,11 @@ module WithOperations
       private module Logic = Regularity.AtOrder.Logic B R z order
 
       private
-        push-named : ∀ {m} (γ : S ^ m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
+        push-named : ∀ {m} (γ : Vec S m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
         push-named γ named x hx zero = hx
         push-named γ named x hx (suc i) = named i
 
-        witness-intro : ∀ {m} (ψ : Formula K (suc m)) (γ : S ^ m) → Named γ
+        witness-intro : ∀ {m} (ψ : Formula K (suc m)) (γ : Vec S m) → Named γ
           → (p : S) → ⟨ p ∈ˢ B ⟩ → (v : S) → ⟨ Name B v ⟩ → ⟨ Forces ψ (v ∷ γ) p ⟩
           → ⟨ Forces (∃̇ ψ) γ p ⟩
         witness-intro ψ γ named p hp v hv body = Inference.existential-from-density ψ γ p
@@ -70,11 +70,11 @@ module WithOperations
         member : ∀ {n} → Formula K (2 + n)
         member = var zero ∈̇ var (suc zero)
 
-        all-out : ∀ {n} (φ : Formula K (suc n)) (γ : S ^ n) (p : S)
+        all-out : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (p : S)
           → ⟨ Forces (∀̇ φ) γ p ⟩ → (x : S) → ⟨ Name B x ⟩ → ⟨ Forces φ (x ∷ γ) p ⟩
         all-out φ γ p forced = subst ⟨_⟩ (Inference.Clauses.universal-reading φ γ p) forced
 
-        use : (lem : LEM ℓ) → ∀ {n} (φ ψ : Formula K n) (γ : S ^ n) → Named γ
+        use : (lem : LEM ℓ) → ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B z p ⟩
           → ⟨ Forces (φ ⇒̇ ψ) γ p ⟩ → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩
         use lem φ ψ γ named p positive = Inference.implication-elim lem φ ψ γ

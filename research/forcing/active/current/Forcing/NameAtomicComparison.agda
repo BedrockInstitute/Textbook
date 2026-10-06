@@ -1,20 +1,20 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameAtomicComparison {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameAtomicComparison {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; eqForceAt )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.NameMapSyntax 𝒮 using ( Mapped; mappedAt )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 EqualityComparison : (P T w B R z K s : S) → hProp ℓ
@@ -45,7 +45,7 @@ comparisonAt P T w B R z K s = ∀̇ (∀̇ (∀̇ (∀̇ (∀̇
             ∧̇ (eqForceAt (shift₅ B) (shift₅ R) (shift₅ z) i₀ i₃ i₂
               ⇒̇ eqForceAt (shift₅ P) (shift₅ T) (shift₅ w) i₁ (shift₅ s) i₄))))))))))))
 
-comparison-reading : ∀ {n} (P T w B R z K s : Fin n) (γ : S ^ n)
+comparison-reading : ∀ {n} (P T w B R z K s : Fin n) (γ : Vec S n)
   → (γ ⊨ comparisonAt P T w B R z K s)
     ≡ EqualityComparison (lookup P γ) (lookup T γ) (lookup w γ) (lookup B γ)
       (lookup R γ) (lookup z γ) (lookup K γ) (lookup s γ)

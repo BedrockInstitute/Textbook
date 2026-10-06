@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameFamilies {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameFamilies {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _∧̇_ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name; Support; SupportEntry; supportAt )
 open import Forcing.Collection 𝒮 using ( HasCollection )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 private
@@ -21,7 +21,7 @@ private
   supportParameters B A zero = var A
   supportParameters B A (suc zero) = con B
 
-  support-fits : ∀ {n} (B : S) (A : Fin n) (γ : S ^ n)
+  support-fits : ∀ {n} (B : S) (A : Fin n) (γ : Vec S n)
     → Fits (supportParameters B A) γ (lookup A γ ∷ B ∷ [])
   support-fits B A γ zero = refl
   support-fits B A γ (suc zero) = refl
@@ -29,7 +29,7 @@ private
 supportFormula : ∀ {n} → S → Fin n → Formula S n
 supportFormula B A = instantiate (supportParameters B A) (supportAt (suc zero) zero)
 
-support-formula-reading : ∀ {n} (B : S) (A : Fin n) (γ : S ^ n)
+support-formula-reading : ∀ {n} (B : S) (A : Fin n) (γ : Vec S n)
   → (γ ⊨ supportFormula B A) ≡ Support B (lookup A γ)
 support-formula-reading B A γ = instantiate-reading (supportParameters B A)
   (supportAt (suc zero) zero) γ (lookup A γ ∷ B ∷ []) (support-fits B A γ)
@@ -59,7 +59,7 @@ module WithOperations
       (λ { (A , hA) → A , subst ⟨_⟩ (sym (family-formula-reading B A t)) hA })
       (names t ht)))
     where
-    build : Σ[ E ∈ S ] ((t : S) → ⟨ t ∈ˢ D ⟩
+    build : Σ[ E ∶ S ] ((t : S) → ⟨ t ∈ˢ D ⟩
       → ⟨ ∃[ A ∶ S ] (A ∈ˢ E) ⊓ ((A ∷ t ∷ []) ⊨ familyFormula B) ⟩)
       → ⟨ FamilySupport B D ⟩
     build (E , collected) = ∣ A , bounded , supported ∣₁

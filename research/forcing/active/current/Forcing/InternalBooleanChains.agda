@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalBooleanChains {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalBooleanChains {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∨̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
@@ -18,7 +18,7 @@ import Forcing.BooleanImplication
 import Forcing.InternalBooleanFilter
 import Forcing.OrdinaryOperations
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -42,7 +42,7 @@ module WithSeparation
     chainAt C = ∀̇∈ (var C) (∀̇∈ (var (suc C))
       (subsetAt (suc zero) zero ∨̇ subsetAt zero (suc zero)))
 
-    chain-reading : ∀ {n} (C : Fin n) (γ : S ^ n)
+    chain-reading : ∀ {n} (C : Fin n) (γ : Vec S n)
       → (γ ⊨ chainAt C) ≡ Chain (lookup C γ)
     chain-reading C γ = refl
 

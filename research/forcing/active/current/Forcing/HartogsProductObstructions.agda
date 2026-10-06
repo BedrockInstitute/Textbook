@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.HartogsProductObstructions {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.HartogsProductObstructions {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
 open import Forcing.HartogsSyntax 𝒮 using ( Hartogs )
@@ -17,7 +17,7 @@ import Forcing.ProductBounds
 import Forcing.CountableBounds
 import Forcing.FirstHartogsProducts
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 

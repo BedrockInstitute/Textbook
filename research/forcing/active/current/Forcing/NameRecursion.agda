@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.NameRecursion {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.NameRecursion {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; Singleton )
 open import Cubical.Induction.WellFounded
   using ( Acc; acc; WellFounded; isPropAcc; module WFI )
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 Child : S → S → Type ℓ
 Child a s = ⟨ ∃[ b ∶ S ] Entry a b s ⟩

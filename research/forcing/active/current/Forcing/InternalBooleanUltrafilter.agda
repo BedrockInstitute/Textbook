@@ -2,13 +2,13 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.InternalBooleanUltrafilter {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.InternalBooleanUltrafilter {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 using ( module At; _^_ )
+open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; kPairAt; instantiate; instantiate-reading )
 open import Forcing.WellOrder 𝒮 using ( WellOrder; subsetAt )
@@ -24,7 +24,7 @@ import Forcing.WellOrderRecursion
 import Forcing.WellOrderInduction
 import Forcing.OrdinaryWellOrder
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
@@ -71,7 +71,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             filterAt : ∀ {n} → Fin n → Formula S n
             filterAt t = instantiate (λ { zero → var t }) Decisions.Extension.Filters.filterFormula
 
-            filterAt-reading : ∀ {n} (t : Fin n) (γ : S ^ n)
+            filterAt-reading : ∀ {n} (t : Fin n) (γ : Vec S n)
               → (γ ⊨ filterAt t) ≡ IsFilter (lookup t γ)
             filterAt-reading t γ = instantiate-reading (λ { zero → var t })
               Decisions.Extension.Filters.filterFormula γ (lookup t γ ∷ []) (λ { zero → refl })
@@ -80,7 +80,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             nestedAt x t = ∀̇ (beforeAt zero (suc x) ⇒̇
               (∀̇ (entryInAt (suc zero) zero ⇒̇ subsetAt zero (suc (suc t)))))
 
-            nested-reading : ∀ {n} (x t : Fin n) (γ : S ^ n)
+            nested-reading : ∀ {n} (x t : Fin n) (γ : Vec S n)
               → (γ ⊨ nestedAt x t) ≡ Nested (lookup x γ) (lookup t γ)
             nested-reading x t γ = cong (λ P → ∀[ y ∶ S ] P y)
               (funExt (λ y → cong (_⇒ (∀[ s ∶ S ] Entry y s F ⇒ (s ⊆ˢ lookup t γ)))
@@ -94,7 +94,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             stageAt x t = filterAt t ∧̇ ((¬̇ (con (fst (Lattice.⊥ᴮ L)) ∈̇ var t)) ∧̇
               ((∀̇∈ (con seed) (var zero ∈̇ var (suc t))) ∧̇ (nestedAt x t ∧̇ pointAt x t)))
 
-            stage-reading : ∀ {n} (x t : Fin n) (γ : S ^ n)
+            stage-reading : ∀ {n} (x t : Fin n) (γ : Vec S n)
               → (γ ⊨ stageAt x t) ≡ Stage (lookup x γ) (lookup t γ)
             stage-reading x t γ = cong₂ _⊓_ (filterAt-reading t γ)
               (cong (Proper (lookup t γ) ⊓_) (cong ((seed ⊆ˢ lookup t γ) ⊓_)

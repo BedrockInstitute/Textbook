@@ -2,12 +2,11 @@
 
 open import Base.Prelude
 open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 
-module Forcing.CohenBooleanValues {ℓ} (𝒮 : ZFStructure ℓ) where
+module Forcing.CohenBooleanValues {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
-open import FOL.ZFStructure using ( module hPropStructure )
-open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -21,7 +20,7 @@ import Forcing.OrdinaryHartogs
 import Forcing.BooleanAxiomValues
 import Forcing.CohenBooleanNotCH
 
-open hPropStructure 𝒮
+open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
@@ -51,7 +50,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module WithReading
       (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-      value : ∀ {n} → PureFormula n → S ^ n → Pt B
+      value : ∀ {n} → PureFormula n → Vec S n → Pt B
       value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value
         𝒮 model lem B lattice complement complete R reading
 
