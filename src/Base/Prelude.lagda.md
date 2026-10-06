@@ -13,63 +13,63 @@ module Base.Prelude where
 
 <!--en-->
 
-In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct models of set theory, interpret their sentences and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic model.
+In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct models of set theory, interpret their [sentences]{.term-ref #object-sentence} and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic model.
 
 This chapter introduces that vocabulary through its mathematical meaning and use. There is no need to memorize every symbol: later chapters import these notions together from `Base.Prelude`{.Agda}, and you can return here whenever a definition needs refreshing.
 
 ## Reading guide
 
-Read the prose first, then the code immediately below it: the code makes the preceding explanation precise. A ∎ closes a definition, construction or proof. Submodules can be folded to keep the larger argument in view.
+Read the prose first; the code immediately below gives it a precise form. A definition with a type signature and defining equations automatically displays ∎ at its end.
 
-Use the [interactive contents](index.html#reading-explorer) to choose a route, or the [dependency graph](index.html#dependency-map) to inspect prerequisites. The learning route at the top of each chapter lists its direct prerequisites and possible continuations. Dashed chapter titles reveal the formal setup or `import`{.Agda} statements without interrupting the prose; parameterized module declarations stay in the body.
+Choose a route in the [interactive contents](index.html#reading-explorer), or use the [dependency graph](index.html#dependency-map) to see how chapters depend on one another. Each chapter's learning route lists its direct prerequisites and optional next chapters.
 
-Hover over a marked name or expression to inspect its type, and continue through names inside the popup. On a phone, tap to open this information and hold a highlighted node while sliding sideways to select a smaller or larger expression. To inspect a definition, click its name on desktop or use the popup's window button on mobile. The definition window supports back and forward; its enter button, or another click on the same definition inside it, takes you to the actual page.
+Hover over a marked name or expression to see its type; names in the popup can be explored in the same way.
 
-Keywords and syntax symbols offer short explanations with links to the Agda manual. Terms link back to their introductions. The basic vocabulary first leads here, where its meaning is explained; the visible Cubical imports then lead to the library's original definitions when you want to look deeper.
+Keywords and syntax symbols offer brief explanations and links to the official Agda manual, while terms lead back to where they are first introduced. Basic vocabulary leads first to its explanation in this chapter; to explore a library definition further, follow the visible Cubical imports to its source.
 <!--zh-->
 
-本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的模型，解释其语句，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论模型内部的对象。
+本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的模型，解释其中的[句子]{.term-ref #object-sentence}，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论模型内部的对象。
 
 本章从数学含义和实际用法两方面介绍这些词汇。不必一次记住所有符号：后续章节会从 `Base.Prelude`{.Agda} 统一引入它们，遇到不熟悉的概念时，再回到这里查阅即可。
 
 ## 阅读指南
 
-阅读时，先看文字，再看紧随其后的代码：代码是前文解释的精确表达。∎ 标记一项定义、构造或证明的结束；子模块可以折叠，方便把握整体论证。
+先读文字，再看紧随其后的代码；代码给出前文的精确表达。带有类型声明和定义等式的定义，在结束处会自动显示 ∎。
 
-可以在[交互式目录](index.html#reading-explorer)中选择阅读路线，也可以用[依赖图](index.html#dependency-map)查看先修关系。每章顶部的学习路线列出直接先修和可选后续章节。带虚线的章节标题可以显示形式化设置或 `import`{.Agda} 语句，不打断正文；带参数的模块声明则保留在正文中。
+可以在[交互式目录](index.html#reading-explorer)中选择阅读路线，也可以用[依赖图](index.html#dependency-map)查看章节间的先修关系。每章顶部的学习路线列出直接先修和可选后续章节。
 
-悬停在带标记的名称或表达式上可以查看类型，也可以继续查看弹窗中的名称。手机上轻触即可打开这些信息，按住色块左右滑动可选择更小或更大的表达式。查看定义时，桌面端点击名称，手机端使用提示窗里的窗口按钮。定义窗口支持前进和后退；点击其跳转按钮，或在窗内再次点击当前定义，才会进入实际页面。
+悬停在带标记的名称或表达式上，可以查看类型；弹窗里的名称也可以继续悬停查看。
 
-关键字和语法符号附有简短解释与 Agda 官方文档链接，术语则可以追溯到首次引入的位置。基础词汇先指向本章的讲解；想进一步了解库内部的定义时，再沿可见的 Cubical 导入代码进入原文。
+关键字和语法符号附有简短解释及 Agda 官方文档链接，术语则链接到首次引入的位置。基础词汇先指向本章的讲解；若想进一步了解库中的定义，可以沿可见的 Cubical 导入代码进入原文。
 <!--ja-->
 
-本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論のモデルを構成し、その文を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論のモデル内部の対象とは異なる。
+本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論のモデルを構成し、その[文]{.term-ref #object-sentence}を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論のモデル内部の対象とは異なる。
 
 本章では、その語彙を数学的な意味と使い方から紹介する。記号を一度に覚える必要はない。後の章では `Base.Prelude`{.Agda} からまとめて導入するので、必要なときにここへ戻り、意味を確かめればよい。
 
 ## 読書案内
 
-まず文章を読み、直後のコードでその精確な表現を確かめる。∎ は定義、構成、証明の終わりを示す。部分モジュールを折り畳むと、議論の全体を見渡しやすい。
+まず文章を読み、直後のコードでその正確な形を確かめる。型宣言と定義等式を持つ定義には、終わりに ∎ が自動的に表示される。
 
-[対話型目次](index.html#reading-explorer)で学習ルートを選び、[依存グラフ](index.html#dependency-map)で前提関係を確認できる。各章の冒頭には直接の前提と次に進める章がある。破線の付いた章題から形式化の設定や `import`{.Agda} 文を確認でき、パラメータ付きモジュールの宣言は本文に残る。
+[対話型目次](index.html#reading-explorer)で学習ルートを選ぶことも、[依存グラフ](index.html#dependency-map)で章どうしの前提関係を確かめることもできる。各章の冒頭にある学習ルートには、直接の前提となる章と次に読む候補の章が並ぶ。
 
-印のある名前や式にポインタを重ねると型が現れ、その中の名前も続けて調べられる。携帯端末ではタップして情報を開き、色の付いた節点を押さえたまま左右に動かすと、より小さい式や大きい式を選べる。定義を見るには、デスクトップでは名前をクリックし、携帯端末ではポップアップのウィンドウボタンを使う。定義ウィンドウには前後移動があり、移動ボタン、または本文中の同じ定義の再クリックで実際のページへ進む。
+印のある名前や式にポインタを重ねると型を確認でき、ポップアップ内の名前も同じように調べられる。
 
-キーワードと構文記号には短い説明と Agda 公式文書へのリンクがあり、用語からは最初の導入箇所へ戻れる。基礎語彙はまず本章の説明へ導く。ライブラリ内部の定義をさらに調べたいときは、表示された Cubical の import コードから原文へ進める。
+キーワードと構文記号には短い説明と Agda 公式文書へのリンクがあり、用語からは最初の導入箇所へ戻れる。基礎語彙はまず本章の説明へ導く。ライブラリの定義をさらに調べたいときは、表示されている Cubical の `open import`{.Agda} 文をたどって原文へ進める。
 <!--/-->
 
 <!--en-->
-We now explore the mathematical notions collected in this module one at a time.
+With these pointers in hand, we turn to the mathematical notions collected in this module.
 <!--zh-->
-下面逐个认识本模块汇集的数学概念。
+有了这些线索，下面就从本模块汇集的数学概念读起。
 <!--ja-->
-ここから本モジュールに集めた数学的な概念を一つずつ見ていこう。
+これを手掛かりに、本モジュールに集めた数学的な概念を見ていく。
 <!--/-->
 
 <!--en-->
 ## [Universe levels]{.term-intro #universe-level}
 
-Type theory must distinguish the sizes of types. A type that quantifies over all types would contain itself, so the host sorts types into universes `Type ℓ`{.Agda}, one for each level `ℓ : Level`{.Agda}. Algebraically, universe levels form a join-semilattice with a bottom element, equipped with a successor operator: `ℓ-zero`{.Agda} is the bottom element, `ℓ-suc`{.Agda} is the successor operator and `ℓ-max`{.Agda} is the binary join. Each universe is itself a type:
+Type theory must distinguish the sizes of types. A type that quantifies over all types would contain itself, so the host sorts types into universes `Type ℓ`{.Agda}, one for each level `ℓ : Level`{.Agda}. Algebraically, universe levels form a join-semilattice with a bottom element, equipped with a successor operator: `ℓ-zero`{.Agda} is the bottom element, `ℓ-suc`{.Agda} is the successor operator and `ℓ-max`{.Agda} is the binary join. The source expression `ℓ-suc ℓ`{.Agda .raw-notation} appears on this site as the compact `ℓ-suc ℓ`{.Agda}; hovering reveals the original code. Each universe is itself a type:
 
 <div class="single-line-code" data-note="This reader-facing line is Agda-like pseudocode, not a formal Agda code block. It is closer to code than a traditional mathematical display, but it is not promised to compile on its own. In formal precision, it lies between a conventional mathematical display and complete Agda code."><code>Type ℓ : Type (ℓ-suc ℓ)</code></div>
 
@@ -78,7 +78,7 @@ Whenever the book surveys a totality such as "all sets" or "all propositions", t
 <!--zh-->
 ## [宇宙层级]{.term-intro #universe-level}
 
-类型论必须区分类型的大小。若一个类型能够无条件地量化所有类型，它就会包含自身；因此，宿主把类型分入宇宙 `Type ℓ`{.Agda}，每个层级 `ℓ : Level`{.Agda} 对应一个宇宙。从代数上看，宇宙层级形成一个带后继算子的有底并半格：`ℓ-zero`{.Agda} 是底元，`ℓ-suc`{.Agda} 是后继算子，`ℓ-max`{.Agda} 是二元并运算。每个宇宙本身也是类型：
+类型论必须区分类型的大小。若一个类型能够无条件地量化所有类型，它就会包含自身；因此，宿主把类型分入宇宙 `Type ℓ`{.Agda}，每个层级 `ℓ : Level`{.Agda} 对应一个宇宙。从代数上看，宇宙层级形成一个带后继算子的有底并半格：`ℓ-zero`{.Agda} 是底元，`ℓ-suc`{.Agda} 是后继算子，`ℓ-max`{.Agda} 是二元并运算。源码写法 `ℓ-suc ℓ`{.Agda .raw-notation} 在本站紧凑显示为 `ℓ-suc ℓ`{.Agda}；悬停仍可查看原始代码。每个宇宙本身也是类型：
 
 <div class="single-line-code" data-note="这一行是面向读者的记号，不是正式的 Agda 代码块。它是一种接近 Agda 的伪代码：比传统数学公式更贴近代码，但不保证单独编译通过。就形式化的严格程度而言，它处于通常的数学展示和完整 Agda 代码之间。"><code>Type ℓ : Type (ℓ-suc ℓ)</code></div>
 
@@ -87,7 +87,7 @@ Whenever the book surveys a totality such as "all sets" or "all propositions", t
 <!--ja-->
 ## [宇宙レベル]{.term-intro #universe-level}
 
-型理論では、型の大きさを区別しなければならない。すべての型を量化する型があれば、それは自分自身を含んでしまう。そこでホストは、各レベル `ℓ : Level`{.Agda} に一つずつある宇宙 `Type ℓ`{.Agda} へ型を分類する。代数的には、宇宙レベルは後続演算を備えた最小元付き結び半束をなす。`ℓ-zero`{.Agda} が最小元、`ℓ-suc`{.Agda} が後続演算、`ℓ-max`{.Agda} が二項の結びである。各宇宙はそれ自身も型である。
+型理論では、型の大きさを区別しなければならない。すべての型を量化する型があれば、それは自分自身を含んでしまう。そこでホストは、各レベル `ℓ : Level`{.Agda} に一つずつある宇宙 `Type ℓ`{.Agda} へ型を分類する。代数的には、宇宙レベルは後続演算を備えた最小元付き結び半束をなす。`ℓ-zero`{.Agda} が最小元、`ℓ-suc`{.Agda} が後続演算、`ℓ-max`{.Agda} が二項の結びである。元の式 `ℓ-suc ℓ`{.Agda .raw-notation} は、サイトでは簡潔な `ℓ-suc ℓ`{.Agda} と表示され、ホバーすると元のコードを確認できる。各宇宙はそれ自身も型である。
 
 <div class="single-line-code" data-note="この一行は読者のための表記であり、正式な Agda コードブロックではない。Agda に近い擬似コードで、通常の数学の式よりコードに近い表記だが、それだけでコンパイルできるとは限らない。形式化の厳密さという点では、通常の数学的な表示と、完全な Agda コードの間に位置する。"><code>Type ℓ : Type (ℓ-suc ℓ)</code></div>
 
@@ -261,7 +261,7 @@ Many constructions later in the book need to keep a particular object together w
 
 Given a type `A`{.Agda} and a type `B x`{.Agda} for each `x : A`{.Agda}, we form the Σ type:
 
-<div class="single-line-code"><code>`Σ (x : A) B x`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ x ∶ A ] B x`{.Agda}</code></div>
 
 An element of a Σ type is called a **[dependent pair]{.term-intro #dependent-pair}**. It is built in two steps: choose `a : A`{.Agda}, then choose an element `b`{.Agda} of `B a`{.Agda}; the resulting pair is written `(a , b)`{.Agda}. We call `a`{.Agda} the **[first component]{.term-intro #first-component}** and `b`{.Agda} the **[second component]{.term-intro #second-component}**. Because the type of the second component depends on `a`{.Agda}, only after fixing the first component do we know the type in which the second must lie.
 
@@ -269,9 +269,9 @@ The second component may itself be a proof of a property of the first. This book
 
 When `B`{.Agda} does not depend on `x`{.Agda}, every second component lies in the same type, and the dependent pair specialises to an ordinary product:
 
-<div class="single-line-code"><code>`A × B = Σ (_ : A) B`{.Agda}</code></div>
+<div class="single-line-code"><code>`A × B = Σ[ _ ∶ A ] B`{.Agda}</code></div>
 
-An ordinary product places two independent elements together; a Σ type places a particular `a`{.Agda} together with data belonging to the corresponding type `B a`{.Agda}. Dependent pairs are built with `_,_`{.Agda}, `fst`{.Agda} extracts the first component, and `snd`{.Agda} extracts the second.
+An ordinary product places two independent elements together; a Σ type places a particular `a`{.Agda} together with data belonging to the corresponding type `B a`{.Agda}. Dependent pairs are built with `_,_`{.Agda}. For a pair `p`, write `p .fst`{.Agda .raw-notation} and `p .snd`{.Agda .raw-notation} to extract its first and second components. After a single-letter name, the page displays these compactly as `p .fst`{.Agda} and `p .snd`{.Agda}; hovering reveals the original Agda spelling.
 
 <!--zh-->
 ### [Σ 类型]{.term-intro #sigma-type}
@@ -280,7 +280,7 @@ An ordinary product places two independent elements together; a Σ type places a
 
 给定一个类型 `A`{.Agda}，以及对每个 `x : A`{.Agda} 指定的类型 `B x`{.Agda}，我们可以构造 Σ 类型：
 
-<div class="single-line-code"><code>`Σ (x : A) B x`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ x ∶ A ] B x`{.Agda}</code></div>
 
 Σ 类型的元素称为**[依值对]{.term-intro #dependent-pair}**。它先给出一个 `a : A`{.Agda}，再给出一个属于 `B a`{.Agda} 的元素 `b`{.Agda}，所得的对写作 `(a , b)`{.Agda}。我们把 `a`{.Agda} 称为**[第一分量]{.term-intro #first-component}**，把 `b`{.Agda} 称为**[第二分量]{.term-intro #second-component}**。由于第二分量的类型取决于 `a`{.Agda}，只有确定第一分量以后，才能确定第二分量应当属于哪个类型。
 
@@ -288,9 +288,9 @@ An ordinary product places two independent elements together; a Σ type places a
 
 当 `B`{.Agda} 不依赖 `x`{.Agda} 时，所有第二分量都属于同一个类型，依值对便特化为普通的积：
 
-<div class="single-line-code"><code>`A × B = Σ (_ : A) B`{.Agda}</code></div>
+<div class="single-line-code"><code>`A × B = Σ[ _ ∶ A ] B`{.Agda}</code></div>
 
-普通的积把两个彼此独立的元素放在一起；Σ 类型则把某个 `a`{.Agda} 与属于相应类型 `B a`{.Agda} 的数据放在一起。依值对用 `_,_`{.Agda} 构造，用 `fst`{.Agda} 取出第一分量，用 `snd`{.Agda} 取出第二分量。
+普通的积把两个彼此独立的元素放在一起；Σ 类型则把某个 `a`{.Agda} 与属于相应类型 `B a`{.Agda} 的数据放在一起。依值对用 `_,_`{.Agda} 构造。给定依值对 `p`，用 `p .fst`{.Agda .raw-notation} 与 `p .snd`{.Agda .raw-notation} 分别取出它的第一分量和第二分量。对于单字母名称，页面将它们紧凑显示为 `p .fst`{.Agda} 与 `p .snd`{.Agda}；悬停即可查看原始 Agda 写法。
 
 <!--ja-->
 ### [Σ 型]{.term-intro #sigma-type}
@@ -299,7 +299,7 @@ An ordinary product places two independent elements together; a Σ type places a
 
 型 `A`{.Agda} と、各 `x : A`{.Agda} に対して指定された型 `B x`{.Agda} があるとき、Σ 型を作る。
 
-<div class="single-line-code"><code>`Σ (x : A) B x`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ x ∶ A ] B x`{.Agda}</code></div>
 
 Σ 型の元を**[依存対]{.term-intro #dependent-pair}**と呼ぶ。まず `a : A`{.Agda} を選び、次に `B a`{.Agda} の元 `b`{.Agda} を選ぶ。得られた対を `(a , b)`{.Agda} と書く。`a`{.Agda} を**[第一成分]{.term-intro #first-component}**、`b`{.Agda} を**[第二成分]{.term-intro #second-component}**と呼ぶ。第二成分の型は `a`{.Agda} に依存するため、第一成分を定めて初めて、第二成分がどの型に属すべきかが決まる。
 
@@ -307,15 +307,43 @@ An ordinary product places two independent elements together; a Σ type places a
 
 `B`{.Agda} が `x`{.Agda} に依存しない場合、すべての第二成分は同じ型に属し、依存対は通常の積に特化する。
 
-<div class="single-line-code"><code>`A × B = Σ (_ : A) B`{.Agda}</code></div>
+<div class="single-line-code"><code>`A × B = Σ[ _ ∶ A ] B`{.Agda}</code></div>
 
-通常の積は互いに独立した二つの元を一緒にするが、Σ 型は、ある `a`{.Agda} と、対応する型 `B a`{.Agda} に属するデータを一緒にする。依存対は `_,_`{.Agda} で作り、`fst`{.Agda} で第一成分を、`snd`{.Agda} で第二成分を取り出す。
+通常の積は互いに独立した二つの元を一緒にするが、Σ 型は、ある `a`{.Agda} と、対応する型 `B a`{.Agda} に属するデータを一緒にする。依存対は `_,_`{.Agda} で作る。依存対 `p` に対し、`p .fst`{.Agda .raw-notation} と `p .snd`{.Agda .raw-notation} はそれぞれ第一成分と第二成分を取り出す。名前が一文字の場合、ページ上では `p .fst`{.Agda} と `p .snd`{.Agda} とコンパクトに表示する。ホバーすると元の Agda の書き方を確認できる。
 
 <!--/-->
 
 ```agda
 open import Cubical.Data.Sigma public
-  using ( Σ; Σ-syntax; _×_; _,_; fst; snd )
+  using ( Σ; _×_; _,_; fst; snd )
+```
+
+<!--en-->
+The code block below defines two binding forms for Σ types. It shows only the [precedence]{.term-intro #syntax-precedence} declaration at first; readers who want the implementation can expand the rest. In `Σ[ x ∶ A ] B x`{.Agda}, the first component's type is explicit; in `Σ[ x ] B x`{.Agda}, Agda infers it. Both construct the same dependent-pair type.
+
+<!--zh-->
+下面的代码块定义了 Σ 类型的两种绑定写法：默认只露出[优先级]{.term-intro #syntax-precedence}声明，感兴趣时可以展开阅读具体实现。`Σ[ x ∶ A ] B x`{.Agda} 明确给出第一分量的类型，`Σ[ x ] B x`{.Agda} 则让 Agda 推断；两者构造同一个依值对类型。
+
+<!--ja-->
+次のコードブロックで Σ 型の二つの束縛表記を定義する。最初は[優先順位]{.term-intro #syntax-precedence}の宣言だけを示し、実装の詳細は展開して読める。`Σ[ x ∶ A ] B x`{.Agda} は第一成分の型を明示し、`Σ[ x ] B x`{.Agda} はその推論を Agda に任せる。両者は同じ依存対型を作る。
+
+<!--/-->
+
+<!-- outcrop:agda-preview-lines=1 -->
+
+```agda
+infix 2 Σ[]-syntax Σ[∶]-syntax
+
+Σ[]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
+  → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
+Σ[]-syntax {A = A} B = Σ A B
+
+Σ[∶]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
+  → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
+Σ[∶]-syntax = Σ[]-syntax
+
+syntax Σ[∶]-syntax {A = A} (λ x → B) = Σ[ x ∶ A ] B
+syntax Σ[]-syntax (λ x → B) = Σ[ x ] B
 ```
 
 <figure class="book-diagram type-comparison" id="fig-pi-sigma" aria-describedby="fig-pi-sigma-caption">
@@ -348,11 +376,11 @@ $$(a,b) : \sum_{x:A} B(x)$$
 </div>
 <figcaption id="fig-pi-sigma-caption">
 <!--en-->
-A Π type handles "for every `x`{.Agda}, give data depending on `x`{.Agda}"; a Σ type handles "choose an `x`{.Agda}, and keep it together with data depending on it".
+A Π type handles "for every `x`{.Agda}, give data depending on `x`{.Agda}"; a Σ type handles "choose an `x`{.Agda}, and keep it together with data depending on it"
 <!--zh-->
-Π 类型处理的是「对每个 `x`{.Agda}，给出依赖于 `x`{.Agda} 的数据」；Σ 类型处理的是「选定某个 `x`{.Agda}，并将依赖于它的数据与它放在一起」。
+Π 类型处理的是「对每个 `x`{.Agda}，给出依赖于 `x`{.Agda} 的数据」；Σ 类型处理的是「选定某个 `x`{.Agda}，并将依赖于它的数据与它放在一起」
 <!--ja-->
-Π 型が扱うのは「すべての `x`{.Agda} に対して、`x`{.Agda} に依存するデータを与えること」である。Σ 型が扱うのは「一つの `x`{.Agda} を選び、それに依存するデータと一緒に収めること」である。
+Π 型が扱うのは「すべての `x`{.Agda} に対して、`x`{.Agda} に依存するデータを与えること」である。Σ 型が扱うのは「一つの `x`{.Agda} を選び、それに依存するデータと一緒に収めること」である
 <!--/-->
 </figcaption>
 </figure>
@@ -426,7 +454,7 @@ open import Cubical.Data.Sum public
 <!--en-->
 A record type can be understood as syntactic sugar for several nested Σ types. For example, suppose we want to package an element `a : A`{.Agda}, an element `b : B a`{.Agda} depending on `a`{.Agda}, and a proof `c : C a b`{.Agda} depending on both. The corresponding nested type is:
 
-<div class="single-line-code"><code>`Σ (a : A) Σ (b : B a) C a b`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] Σ[ b ∶ B a ] C a b`{.Agda}</code></div>
 
 Its elements have the shape:
 
@@ -440,7 +468,7 @@ This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, withou
 <!--zh-->
 记录类型可以看作多重嵌套的 Σ 类型的语法糖。例如，要把一个元素 `a : A`{.Agda}、一个依赖于 `a`{.Agda} 的元素 `b : B a`{.Agda}，以及一个依赖于前两者的证明 `c : C a b`{.Agda} 放在一起，可以使用类型：
 
-<div class="single-line-code"><code>`Σ (a : A) Σ (b : B a) C a b`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] Σ[ b ∶ B a ] C a b`{.Agda}</code></div>
 
 其中的元素具有如下嵌套形状：
 
@@ -454,7 +482,7 @@ This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, withou
 <!--ja-->
 レコード型は、複数の Σ 型を入れ子にしたものに対する構文糖と考えられる。たとえば、元 `a : A`{.Agda}、`a`{.Agda} に依存する元 `b : B a`{.Agda}、さらにその両方に依存する証明 `c : C a b`{.Agda} を一緒にまとめるとする。対応する入れ子の型は次のものである。
 
-<div class="single-line-code"><code>`Σ (a : A) Σ (b : B a) C a b`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] Σ[ b ∶ B a ] C a b`{.Agda}</code></div>
 
 その元は次の形になる。
 
@@ -576,11 +604,11 @@ $$\begin{gathered}p:x\equiv y,\quad q:y\equiv z\\[3pt]p\mathbin{\cdot}q:x\equiv 
 </div>
 <figcaption id="fig-path-operations-caption">
 <!--en-->
-Three basic path operations: reflexivity, reversal and composition.
+Three basic path operations: reflexivity, reversal and composition
 <!--zh-->
-路径的三种基本操作：自反、反转与复合。
+路径的三种基本操作：自反、反转与复合
 <!--ja-->
-パスの三つの基本操作：反射、反転、合成。
+パスの三つの基本操作：反射、反転、合成
 <!--/-->
 </figcaption>
 </figure>
@@ -628,11 +656,11 @@ $$f : A\to B,\qquad p:x\equiv y$$
 </div>
 <figcaption id="fig-path-cong-caption">
 <!--en-->
-`cong`{.Agda}: a function sends a path to a path between the images of its endpoints.
+`cong`{.Agda}: a function sends a path to a path between the images of its endpoints
 <!--zh-->
-`cong`{.Agda}：函数把路径送到端点的像之间的路径。
+`cong`{.Agda}：函数把路径送到端点的像之间的路径
 <!--ja-->
-`cong`{.Agda}：関数はパスを、その端点の像の間のパスに送る。
+`cong`{.Agda}：関数はパスを、その端点の像の間のパスに送る
 <!--/-->
 </figcaption>
 </figure>
@@ -710,11 +738,11 @@ $$b := \operatorname{transport}\,p\,a$$
 </div>
 <figcaption id="fig-type-transport-caption">
 <!--en-->
-`transport`{.Agda}: a path between types gives a function between their elements.
+`transport`{.Agda}: a path between types gives a function between their elements
 <!--zh-->
-`transport`{.Agda}：类型之间的路径给出搬移元素的函数。
+`transport`{.Agda}：类型之间的路径给出搬移元素的函数
 <!--ja-->
-`transport`{.Agda}：型の間のパスから、要素を移す関数を得る。
+`transport`{.Agda}：型の間のパスから、要素を移す関数を得る
 <!--/-->
 </figcaption>
 </figure>
@@ -788,11 +816,11 @@ $$v := \operatorname{subst}\,B\,p\,u$$
 </div>
 <figcaption id="fig-path-transport-caption">
 <!--en-->
-`subst`{.Agda}: a path between indices gives a function between the corresponding types.
+`subst`{.Agda}: a path between indices gives a function between the corresponding types
 <!--zh-->
-`subst`{.Agda}：指标之间的路径给出相应类型之间的函数。
+`subst`{.Agda}：指标之间的路径给出相应类型之间的函数
 <!--ja-->
-`subst`{.Agda}：添字の間のパスから、対応する型の間の関数を得る。
+`subst`{.Agda}：添字の間のパスから、対応する型の間の関数を得る
 <!--/-->
 </figcaption>
 </figure>
@@ -839,11 +867,11 @@ $$B : A \to \operatorname{Type}_{\ell}, \qquad x,y:A$$
 <figcaption id="fig-subst-factorization-caption">
 
 <!--en-->
-For each input `p`{.Agda}, the two routes give functions of the same type `B x → B y`{.Agda}. The blue line represents a path between these functions. The proof is omitted here.
+For each input `p`{.Agda}, the two routes give functions of the same type `B x → B y`{.Agda}. The blue line represents a path between these functions. The proof is omitted here
 <!--zh-->
-对每个输入 `p`{.Agda}，两条路线所得的函数都属于同一类型 `B x → B y`{.Agda}。蓝线表示这两个函数之间存在路径。此处省略证明。
+对每个输入 `p`{.Agda}，两条路线所得的函数都属于同一类型 `B x → B y`{.Agda}。蓝线表示这两个函数之间存在路径。此处省略证明
 <!--ja-->
-各入力 `p`{.Agda} に対し、二つの経路から得られる関数は同じ型 `B x → B y`{.Agda} に属する。青い線は、これらの関数の間にパスが存在することを表す。ここでは証明を省略する。
+各入力 `p`{.Agda} に対し、二つの経路から得られる関数は同じ型 `B x → B y`{.Agda} に属する。青い線は、これらの関数の間にパスが存在することを表す。ここでは証明を省略する
 <!--/-->
 
 </figcaption>
@@ -914,11 +942,11 @@ $$\operatorname{funExt}\,h : f\equiv g$$
 </div>
 <figcaption id="fig-path-funext-caption">
 <!--en-->
-`funExt`{.Agda}: paths at every input together give a path between functions.
+`funExt`{.Agda}: paths at every input together give a path between functions
 <!--zh-->
-`funExt`{.Agda}：每个输入处的路径共同给出函数之间的路径。
+`funExt`{.Agda}：每个输入处的路径共同给出函数之间的路径
 <!--ja-->
-`funExt`{.Agda}：すべての入力におけるパスから、関数の間のパスを得る。
+`funExt`{.Agda}：すべての入力におけるパスから、関数の間のパスを得る
 <!--/-->
 </figcaption>
 </figure>
@@ -955,19 +983,19 @@ Paths are themselves elements of types, so new paths can in turn relate paths. H
 
 - **`isContr A`{.Agda}: `A`{.Agda} is [contractible]{.term-intro #contractible}.** This requires a chosen centre in `A`{.Agda} and, for every `x : A`{.Agda}, a path from the centre to `x`{.Agda}. Thus `A`{.Agda} must be inhabited, and every element is equal to the chosen centre, so no two elements can be distinguished by equality. This book reads the data carried by `isContr`{.Agda} as **[unique existence]{.term-intro #unique-existence}**: the centre supplies existence, and the paths from the centre to every element supply uniqueness.
 - **`isProp A`{.Agda}: `A`{.Agda} is a [proposition]{.term-intro #proposition}.** This requires any two elements of `A`{.Agda} to be equal. It neither chooses a centre nor requires `A`{.Agda} to be inhabited; it says only that if proofs of `A`{.Agda} exist, no distinction remains between them. A proposition may therefore have no proof or have a proof, but it cannot have two distinguishable proofs.
-- **`isSet A`{.Agda}: `A`{.Agda} is an [h-set]{.term-intro #h-set}.** The prefix marks a notion of the host: an h-set is a type satisfying `isSet`{.Agda}, not a set of the set theory being modelled. The condition does not require every two elements of `A`{.Agda} to be equal. Instead, it requires the path type between any two elements to be a proposition. Elements of `A`{.Agda} may differ, and paths may connect some of them; but once the same source and target are fixed, any two such paths are equal. Distinctions may remain among elements, while no further distinguishable structure remains among their equality proofs.
+- **`isSet A`{.Agda}: `A`{.Agda} is an [h-set]{.term-intro #h-set}.** Conventionally, the h stands for homotopy. In this book, it can also serve as a reminder of the host: an h-set is a type satisfying `isSet`{.Agda} in the host, not a set of the set theory introduced later. The condition does not require every two elements of `A`{.Agda} to be equal. Instead, it requires the path type between any two elements to be a proposition. Elements of `A`{.Agda} may differ, and paths may connect some of them; but once the same source and target are fixed, any two such paths are equal. Distinctions may remain among elements, while no further distinguishable structure remains among their equality proofs.
 <!--zh-->
 路径本身也是类型中的元素，所以路径之间还可以形成新的路径。同伦层级按照这些相等证明还能保留多少可区分的结构，对类型进行分类。这里衡量的不是类型的大小；类型的大小由宇宙层级处理，同伦层级关心的是元素及其相等证明如何彼此区分。
 
 - **`isContr A`{.Agda}：`A`{.Agda} 是[可缩]{.term-intro #contractible}的。** 这要求在 `A`{.Agda} 中选定一个中心，并为每个 `x : A`{.Agda} 给出一条从中心到 `x`{.Agda} 的路径。因此，`A`{.Agda} 不仅必须有元素，而且所有元素都与选定的中心相等，彼此之间也就无法通过相等加以区分。本书把 `isContr`{.Agda} 携带的这组数据读作**[唯一存在]{.term-intro #unique-existence}**：中心给出存在性，所有元素都等于中心则给出唯一性。
 - **`isProp A`{.Agda}：`A`{.Agda} 是[命题]{.term-intro #proposition}。** 这要求 `A`{.Agda} 中任意两个元素都相等。它不要求预先选定中心，甚至不要求 `A`{.Agda} 一定有元素；它只说明，一旦 `A`{.Agda} 有证明，这些证明之间便没有可区分的差别。因此，一个命题可以没有证明，也可以有证明，但不能有两个彼此不同的证明。
-- **`isSet A`{.Agda}：`A`{.Agda} 是 [h-集合]{.term-intro #h-set}。** 前缀标明这是宿主层的概念：h-集合指满足 `isSet`{.Agda} 的类型，而不是所建模的集合论中的集合。这不要求 `A`{.Agda} 中任意两个元素都相等，而是要求任意两个元素之间的路径类型本身为命题。换言之，`A`{.Agda} 的元素可以彼此不同，也可以存在连接某些元素的路径；但给定相同的起点和终点以后，两条这样的路径必定相等。元素层面仍可保留差别，相等证明之间则不再保留可区分的更高结构。
+- **`isSet A`{.Agda}：`A`{.Agda} 是 [h-集合]{.term-intro #h-set}。** 通常，h 取自 homotopy (同伦)。在本书中，也可以把它联想为 host (宿主)：h-集合是宿主中满足 `isSet`{.Agda} 的类型，而不是后文要介绍的集合论中的集合。这不要求 `A`{.Agda} 中任意两个元素都相等，而是要求任意两个元素之间的路径类型本身为命题。换言之，`A`{.Agda} 的元素可以彼此不同，也可以存在连接某些元素的路径；但给定相同的起点和终点以后，两条这样的路径必定相等。元素层面仍可保留差别，相等证明之间则不再保留可区分的更高结构。
 <!--ja-->
 パス自身も型の要素なので、パスどうしの間にさらにパスを作れる。ホモトピーレベルは、このような等しさの証明に区別できる構造がどれだけ残るかによって型を分類する。型の大きさを測るものではない。大きさを扱うのは宇宙レベルであり、ホモトピーレベルが扱うのは要素とその等しさの証明をどこまで区別できるかである。
 
 - **`isContr A`{.Agda}：`A`{.Agda} は[可縮]{.term-intro #contractible}である。** これは `A`{.Agda} の中に中心を一つ選び、すべての `x : A`{.Agda} に対して中心から `x`{.Agda} へのパスを与えることを要求する。したがって `A`{.Agda} には要素が存在し、すべての要素が選ばれた中心と等しいので、等しさによって要素を区別できない。本書では `isContr`{.Agda} が持つこのデータを**[一意存在]{.term-intro #unique-existence}**と読む。中心が存在を与え、すべての要素へのパスが一意性を与える。
 - **`isProp A`{.Agda}：`A`{.Agda} は[命題]{.term-intro #proposition}である。** これは `A`{.Agda} の任意の二要素が等しいことを要求する。中心を選ぶ必要はなく、`A`{.Agda} に要素が存在することさえ要求しない。`A`{.Agda} の証明が存在するなら、それらの間に区別が残らないことだけを述べる。したがって命題には証明がないことも、証明があることもあるが、互いに区別できる二つの証明はあり得ない。
-- **`isSet A`{.Agda}：`A`{.Agda} は [h-集合]{.term-intro #h-set}である。** 接頭辞はホストレベルの概念であることを示す。h-集合とは `isSet`{.Agda} を満たす型であり、モデル化される集合論の集合ではない。これは `A`{.Agda} の任意の二要素が等しいことを要求するのではなく、任意の二要素の間のパス型が命題であることを要求する。`A`{.Agda} の要素は互いに異なっていてよく、その一部を結ぶパスが存在してもかまわない。しかし始点と終点を同じものに固定すれば、その間の任意の二つのパスは等しくなる。要素の間には区別が残り得るが、等しさの証明の間には、それ以上区別できる構造が残らない。
+- **`isSet A`{.Agda}：`A`{.Agda} は [h-集合]{.term-intro #h-set}である。** 通常、h は homotopy (ホモトピー) の頭文字である。本書では host (ホスト) を連想するための手掛かりともなる。h-集合はホストにおいて `isSet`{.Agda} を満たす型であり、後に扱う集合論の集合とは異なるからである。これは `A`{.Agda} の任意の二要素が等しいことを要求するのではなく、任意の二要素の間のパス型が命題であることを要求する。`A`{.Agda} の要素は互いに異なっていてよく、その一部を結ぶパスが存在してもかまわない。しかし始点と終点を同じものに固定すれば、その間の任意の二つのパスは等しくなる。要素の間には区別が残り得るが、等しさの証明の間には、それ以上区別できる構造が残らない。
 <!--/-->
 
 <figure class="book-diagram type-comparison hlevel-comparison" id="fig-hlevel-distinction" aria-describedby="fig-hlevel-distinction-caption">
@@ -1086,11 +1114,11 @@ $$h : \prod_{x,y:A}\operatorname{isProp}(x\equiv y)$$
 </div>
 <figcaption id="fig-hlevel-distinction-caption">
 <!--en-->
-A chosen centre, equality of elements, equality of paths: these conditions become successively weaker.
+A chosen centre, equality of elements, equality of paths: these conditions become successively weaker
 <!--zh-->
-选定中心、元素相等、路径相等：这三个条件依次减弱。
+选定中心、元素相等、路径相等：这三个条件依次减弱
 <!--ja-->
-中心の選択、要素の等しさ、パスの等しさ：これらの条件は順に弱くなる。
+中心の選択、要素の等しさ、パスの等しさ：これらの条件は順に弱くなる
 <!--/-->
 </figcaption>
 </figure>
@@ -1169,11 +1197,11 @@ $$\operatorname{isSet}(A)$$
 </div>
 <figcaption id="fig-universe-homotopy-caption">
 <!--en-->
-`Lift`{.Agda} changes the universe in which a type is presented and produces a record copy carrying the same data; `isProp→isSet`{.Agda} changes neither the type nor its universe, but derives one equality property from another.
+`Lift`{.Agda} changes the universe in which a type is presented and produces a record copy carrying the same data; `isProp→isSet`{.Agda} changes neither the type nor its universe, but derives one equality property from another
 <!--zh-->
-`Lift`{.Agda} 改变类型所在的宇宙，并产生一个携带同样数据的记录副本；`isProp→isSet`{.Agda} 不改变类型，也不改变它所在的宇宙，只是从已有的相等性质推出另一个相等性质。
+`Lift`{.Agda} 改变类型所在的宇宙，并产生一个携带同样数据的记录副本；`isProp→isSet`{.Agda} 不改变类型，也不改变它所在的宇宙，只是从已有的相等性质推出另一个相等性质
 <!--ja-->
-`Lift`{.Agda} は型を提示する宇宙を変え、同じデータをもつレコードのコピーを作る。`isProp→isSet`{.Agda} は型もその宇宙も変えず、一つの等しさの性質から別の性質を導くだけである。
+`Lift`{.Agda} は型を提示する宇宙を変え、同じデータをもつレコードのコピーを作る。`isProp→isSet`{.Agda} は型もその宇宙も変えず、一つの等しさの性質から別の性質を導くだけである
 <!--/-->
 </figcaption>
 </figure>
@@ -1213,21 +1241,21 @@ For types `A`{.Agda} and `B`{.Agda}, `A ≃ B`{.Agda} is a [dependent pair]{.ter
 <!--en-->
 For a fixed `b : B`{.Agda}, the **[fibre]{.term-intro #fiber}** of `f`{.Agda} over `b`{.Agda} is the dependent pair type:
 
-<div class="single-line-code"><code>`Σ (a : A) (f a ≡ b)`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] (f a ≡ b)`{.Agda}</code></div>
 
 An element of the fibre has two components. The first is a candidate preimage `a : A`{.Agda}; the second is a path `f a ≡ b`{.Agda} witnessing that this candidate really maps to `b`{.Agda}. An empty fibre means that `b`{.Agda} has no preimage. Elements of a fibre that cannot be identified by a path represent substantively different ways to return from `b`{.Agda} to `A`{.Agda}.
 
 <!--zh-->
 对固定的 `b : B`{.Agda}，`f`{.Agda} 在 `b`{.Agda} 上的**[纤维]{.term-intro #fiber}**是下面这个依值对类型：
 
-<div class="single-line-code"><code>`Σ (a : A) (f a ≡ b)`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] (f a ≡ b)`{.Agda}</code></div>
 
 纤维的一个元素由两部分组成：第一分量是一个候选原像 `a : A`{.Agda}，第二分量是一条路径 `f a ≡ b`{.Agda}，证明这个 `a`{.Agda} 的确映到 `b`{.Agda}。纤维为空，表示 `b`{.Agda} 没有原像；纤维中若有彼此不能通过路径等同的元素，则表示从 `b`{.Agda} 返回 `A`{.Agda} 时存在实质不同的选择。
 
 <!--ja-->
 固定した `b : B`{.Agda} 上の `f`{.Agda} の**[ファイバー]{.term-intro #fiber}**は、次の依存対型である。
 
-<div class="single-line-code"><code>`Σ (a : A) (f a ≡ b)`{.Agda}</code></div>
+<div class="single-line-code"><code>`Σ[ a ∶ A ] (f a ≡ b)`{.Agda}</code></div>
 
 ファイバーの要素は二つの成分を持つ。第一成分は原像の候補 `a : A`{.Agda}、第二成分はその候補が実際に `b`{.Agda} へ写ることを示すパス `f a ≡ b`{.Agda} である。ファイバーが空なら `b`{.Agda} に原像はない。ファイバーにパスで同一視できない要素があれば、`b`{.Agda} から `A`{.Agda} へ戻る方法に本質的な違いが残っている。
 
@@ -1361,21 +1389,21 @@ $$F_b=\sum_{a:A}\bigl(f(a)\equiv b\bigr)$$
 </div>
 <figcaption id="fig-fiber-general-caption">
 <!--en-->
-Click the pulsing fibres to contract; click again to expand. The paths in each tuft merge into a single path $p_i$ from $f(a_i)$ to $b_i$, while the candidate preimages merge into $a_i$. The coincidence depicts equality by paths. The condition for $f$ to be an equivalence is that every fibre is contractible.
+Click the pulsing fibres to contract; click again to expand. The paths in each tuft merge into a single path $p_i$ from $f(a_i)$ to $b_i$, while the candidate preimages merge into $a_i$. The coincidence depicts equality by paths. The condition for $f$ to be an equivalence is that every fibre is contractible
 <!--zh-->
-点击闪烁的三束纤维收拢，再次点击展开。每束路径合并为连接 $f(a_i)$ 与 $b_i$ 的一条路径 $p_i$，原像候选则合并为 $a_i$。这里的重合表示路径意义下的相等。每束纤维可缩，正是 $f$ 成为等价的条件。
+点击闪烁的三束纤维收拢，再次点击展开。每束路径合并为连接 $f(a_i)$ 与 $b_i$ 的一条路径 $p_i$，原像候选则合并为 $a_i$。这里的重合表示路径意义下的相等。每束纤维可缩，正是 $f$ 成为等价的条件
 <!--ja-->
-点滅するファイバーをクリックすると収縮し、もう一度クリックすると広がる。各毛束のパスは $f(a_i)$ と $b_i$ を結ぶ一本のパス $p_i$ に合流し、原像の候補は $a_i$ に合流する。重なりはパスによる等しさを表す。各ファイバーが可縮であることが、$f$ が同値となる条件である。
+点滅するファイバーをクリックすると収縮し、もう一度クリックすると広がる。各毛束のパスは $f(a_i)$ と $b_i$ を結ぶ一本のパス $p_i$ に合流し、原像の候補は $a_i$ に合流する。重なりはパスによる等しさを表す。各ファイバーが可縮であることが、$f$ が同値となる条件である
 <!--/-->
 </figcaption>
 </figure>
 
 <!--en-->
-This notion should be distinguished from an [isomorphism]{.term-intro #type-isomorphism}, which explicitly presents maps $f:A→B$ and $g:B→A$ and the two [round-trip laws]{.term-intro #round-trip-law}: paths $g(f(a))≡a$ for every $a:A$ and $f(g(b))≡b$ for every $b:B$. The constructor uses the order `iso f g s r`{.Agda}, where `s : (b : B) → f (g b) ≡ b`{.Agda} and `r : (a : A) → g (f a) ≡ a`{.Agda}. The two notions are related as follows: `iso`{.Agda} packages those data as `Iso A B`{.Agda}, and `isoToEquiv`{.Agda} converts the result into `A ≃ B`{.Agda}. Explicit maps make isomorphisms convenient for constructing examples, while the cubical library uses equivalences as the common interface for transporting type structure.
+This notion should be distinguished from an [isomorphism]{.term-intro #type-isomorphism}, which explicitly presents maps `f : A → B`{.Agda} and `g : B → A`{.Agda} and the two [round-trip laws]{.term-intro #round-trip-law}: paths `g (f a) ≡ a`{.Agda} for every `a : A`{.Agda} and `f (g b) ≡ b`{.Agda} for every `b : B`{.Agda}. The constructor uses the order `iso f g s r`{.Agda}, where `s : (b : B) → f (g b) ≡ b`{.Agda} and `r : (a : A) → g (f a) ≡ a`{.Agda}. The two notions are related as follows: `iso`{.Agda} packages those data as `Iso A B`{.Agda}, and `isoToEquiv`{.Agda} converts the result into `A ≃ B`{.Agda}. Explicit maps make isomorphisms convenient for constructing examples, while the cubical library uses equivalences as the common interface for transporting type structure.
 <!--zh-->
-这里的[类型等价]{.term-ref #type-equivalence}需要与[同构]{.term-intro #type-isomorphism}区分：同构显式给出映射 $f:A→B$、$g:B→A$ 和两条[往返律]{.term-intro #round-trip-law}：对每个 $a:A$ 有路径 $g(f(a))≡a$，对每个 $b:B$ 有路径 $f(g(b))≡b$。构造子的参数顺序是 `iso f g s r`{.Agda}，其中 `s : (b : B) → f (g b) ≡ b`{.Agda}，`r : (a : A) → g (f a) ≡ a`{.Agda}。二者的联系在于：`iso`{.Agda} 把这些数据打包成 `Iso A B`{.Agda}，`isoToEquiv`{.Agda} 再把所得同构转换为 `A ≃ B`{.Agda}。显式列出映射使同构便于构造具体例子，立方库则以[类型等价]{.term-ref #type-equivalence}作为搬运类型结构的统一接口。
+这里的[类型等价]{.term-ref #type-equivalence}需要与[同构]{.term-intro #type-isomorphism}区分：同构显式给出映射 `f : A → B`{.Agda}、`g : B → A`{.Agda} 和两条[往返律]{.term-intro #round-trip-law}：对每个 `a : A`{.Agda} 有路径 `g (f a) ≡ a`{.Agda}，对每个 `b : B`{.Agda} 有路径 `f (g b) ≡ b`{.Agda}。构造子的参数顺序是 `iso f g s r`{.Agda}，其中 `s : (b : B) → f (g b) ≡ b`{.Agda}，`r : (a : A) → g (f a) ≡ a`{.Agda}。二者的联系在于：`iso`{.Agda} 把这些数据打包成 `Iso A B`{.Agda}，`isoToEquiv`{.Agda} 再把所得同构转换为 `A ≃ B`{.Agda}。显式列出映射使同构便于构造具体例子，立方库则以[类型等价]{.term-ref #type-equivalence}作为搬运类型结构的统一接口。
 <!--ja-->
-この[型同値]{.term-ref #type-equivalence}は[同型]{.term-intro #type-isomorphism}と区別する必要がある。同型は写像 $f:A→B$、$g:B→A$ と二つの[往復則]{.term-intro #round-trip-law}を明示的に与える。すなわち、各 $a:A$ に対するパス $g(f(a))≡a$ と、各 $b:B$ に対するパス $f(g(b))≡b$ である。構成子の引数は `iso f g s r`{.Agda} の順であり、`s : (b : B) → f (g b) ≡ b`{.Agda}、`r : (a : A) → g (f a) ≡ a`{.Agda} である。両者の関係は次のとおりである。`iso`{.Agda} はこれらのデータを `Iso A B`{.Agda} にまとめ、`isoToEquiv`{.Agda} は得られた同型を `A ≃ B`{.Agda} へ変換する。写像を明示する同型は具体例の構成に便利であり、Cubical ライブラリは型の構造を運ぶ共通のインターフェースとして型同値を用いる。
+この[型同値]{.term-ref #type-equivalence}は[同型]{.term-intro #type-isomorphism}と区別する必要がある。同型は写像 `f : A → B`{.Agda}、`g : B → A`{.Agda} と二つの[往復則]{.term-intro #round-trip-law}を明示的に与える。すなわち、各 `a : A`{.Agda} に対するパス `g (f a) ≡ a`{.Agda} と、各 `b : B`{.Agda} に対するパス `f (g b) ≡ b`{.Agda} である。構成子の引数は `iso f g s r`{.Agda} の順であり、`s : (b : B) → f (g b) ≡ b`{.Agda}、`r : (a : A) → g (f a) ≡ a`{.Agda} である。両者の関係は次のとおりである。`iso`{.Agda} はこれらのデータを `Iso A B`{.Agda} にまとめ、`isoToEquiv`{.Agda} は得られた同型を `A ≃ B`{.Agda} へ変換する。写像を明示する同型は具体例の構成に便利であり、Cubical ライブラリは型の構造を運ぶ共通のインターフェースとして型同値を用いる。
 <!--/-->
 
 ```agda
@@ -1467,7 +1495,7 @@ Four closure principles recur later in the book:
 
 - `isPropΠ`{.Agda} says that propositions are closed under Π types. If every `B x`{.Agda} is a proposition, then `(x : A) → B x`{.Agda} is also a proposition. Universally quantifying a family of propositions therefore produces another proposition.
 - `isProp→`{.Agda} is the non-dependent specialization of `isPropΠ`{.Agda}. If `B`{.Agda} is a proposition, then the function type `A → B`{.Agda} is a proposition, with no propositionhood requirement on its source type `A`{.Agda}.
-- `isPropΣ`{.Agda} handles dependent pairs. If `A`{.Agda} and every `B x`{.Agda} are propositions, then `Σ (x : A) (B x)`{.Agda} is also a proposition.
+- `isPropΣ`{.Agda} handles dependent pairs. If `A`{.Agda} and every `B x`{.Agda} are propositions, then `Σ[ x ∶ A ] B x`{.Agda} is also a proposition.
 - `isProp×`{.Agda} is the non-dependent specialization of `isPropΣ`{.Agda}. If `A`{.Agda} and `B`{.Agda} are propositions, then a pair consisting of a proof of each is again a proposition: any two such pairs are equal componentwise.
 <!--zh-->
 在立方类型论中，命题是满足 `isProp`{.Agda} 的类型。这个条件保证该类型的任意两个元素都相等，因此其中只保留「是否存在证明」这一逻辑信息，不再区分不同的证明。类型具有元素时，相应命题成立；无法构造元素时，则尚未得到该命题的证明。
@@ -1476,7 +1504,7 @@ Four closure principles recur later in the book:
 
 - `isPropΠ`{.Agda} 表明命题对 Π 类型封闭。若每个 `B x`{.Agda} 都是命题，那么 `(x : A) → B x`{.Agda} 也是命题。因此，对一族命题作全称量化，所得结果仍然是命题。
 - `isProp→`{.Agda} 是 `isPropΠ`{.Agda} 不带依赖时的特例。只要值域 `B`{.Agda} 是命题，函数类型 `A → B`{.Agda} 就是命题，而无须要求定义域 `A`{.Agda} 也是命题。
-- `isPropΣ`{.Agda} 处理依值对。若 `A`{.Agda} 和每个 `B x`{.Agda} 都是命题，那么 `Σ (x : A) (B x)`{.Agda} 仍是命题。
+- `isPropΣ`{.Agda} 处理依值对。若 `A`{.Agda} 和每个 `B x`{.Agda} 都是命题，那么 `Σ[ x ∶ A ] B x`{.Agda} 仍是命题。
 - `isProp×`{.Agda} 是 `isPropΣ`{.Agda} 不带依赖时的特例。若 `A`{.Agda} 与 `B`{.Agda} 都是命题，那么同时包含二者证明的对仍是命题：任意两个这样的对都逐分量相等。
 <!--ja-->
 立方型理論では、命題とは `isProp`{.Agda} を満たす型である。この条件により、その型の任意の二つの元は等しくなる。したがって、証明どうしを区別せず、証明が存在するかどうかという論理的な情報だけが残る。型の元を構成すれば対応する命題が成り立つことが示され、元をまだ構成できなければ、その命題の証明はまだ得られていない。
@@ -1485,7 +1513,7 @@ Four closure principles recur later in the book:
 
 - `isPropΠ`{.Agda} は、命題が Π 型に対して閉じていることを示す。すべての `B x`{.Agda} が命題なら、`(x : A) → B x`{.Agda} も命題である。したがって、命題の族を全称量化して得られる結果も命題である。
 - `isProp→`{.Agda} は `isPropΠ`{.Agda} の依存しない特別な場合である。終域 `B`{.Agda} が命題なら、定義域 `A`{.Agda} が命題であることを仮定しなくても、関数型 `A → B`{.Agda} は命題になる。
-- `isPropΣ`{.Agda} は依存対を扱う。`A`{.Agda} と各 `B x`{.Agda} が命題なら、`Σ (x : A) (B x)`{.Agda} も命題になる。
+- `isPropΣ`{.Agda} は依存対を扱う。`A`{.Agda} と各 `B x`{.Agda} が命題なら、`Σ[ x ∶ A ] B x`{.Agda} も命題になる。
 - `isProp×`{.Agda} は `isPropΣ`{.Agda} の依存しない特別な場合である。`A`{.Agda} と `B`{.Agda} が命題なら、それぞれの証明を組にした型も命題である。そのような二つの組は成分ごとに等しくなる。
 <!--/-->
 
@@ -1624,11 +1652,11 @@ $$h_Q:\operatorname{isProp}\langle Q\rangle$$
 </div>
 <figcaption id="fig-proposition-and-proof-caption">
 <!--en-->
-The certificate $h_Q$ assigns a path to any two proofs; the curve shows its value $h_Q\,p\,q$ at $p$ and $q$.
+The certificate $h_Q$ assigns a path to any two proofs; the curve shows its value $h_Q\,p\,q$ at $p$ and $q$
 <!--zh-->
-证书 $h_Q$ 为任意两个证明给出路径；右图的曲线表示它在 $p$、$q$ 上的值 $h_Q\,p\,q$。
+证书 $h_Q$ 为任意两个证明给出路径；右图的曲线表示它在 $p$、$q$ 上的值 $h_Q\,p\,q$
 <!--ja-->
-証明書 $h_Q$ は任意の二つの証明にパスを与える。右図の曲線は、その $p$、$q$ における値 $h_Q\,p\,q$ を表す。
+証明書 $h_Q$ は任意の二つの証明にパスを与える。右図の曲線は、その $p$、$q$ における値 $h_Q\,p\,q$ を表す
 <!--/-->
 </figcaption>
 </figure>
@@ -1648,7 +1676,7 @@ $$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$
 
 Consequently `∥ A ∥₁`{.Agda} is always a proposition, even when `A`{.Agda} carries distinguishable data.
 
-By the **[mere existence]{.term-intro #mere-existence}** of an element of `A`{.Agda}, we mean an element of `∥ A ∥₁`{.Agda}, without specifying an element of `A`{.Agda}. Likewise, saying that an `x : A`{.Agda} satisfying `P x`{.Agda} merely exists means that `∥ Σ[ x ∈ A ] P x ∥₁`{.Agda} has an element. When `P x`{.Agda} is a proposition, this truncated type underlies the logical existential quantification `∃[ x ∶ A ] P x`{.Agda} introduced below.
+By the **[mere existence]{.term-intro #mere-existence}** of an element of `A`{.Agda}, we mean an element of `∥ A ∥₁`{.Agda}, without specifying an element of `A`{.Agda}. Likewise, saying that an `x : A`{.Agda} satisfying `P x`{.Agda} merely exists means that `∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} has an element. When `P x`{.Agda} is a proposition, this truncated type underlies the logical existential quantification `∃[ x ∶ A ] P x`{.Agda} introduced below.
 <!--zh-->
 一个类型所携带的信息可能多于命题应当保留的信息。[命题截断]{.term-ref #propositional-truncation} `∥ A ∥₁`{.Agda} 记录 `A`{.Agda} 具有元素，却有意忘去具体是哪一个元素。它是一种[高阶归纳类型]{.term-intro #higher-inductive-type}，简称 HIT：生成它的不仅有点，还有点之间的路径。点构造子 `∣_∣₁`{.Agda} 把每个 `a : A`{.Agda} 送到 `∣ a ∣₁ : ∥ A ∥₁`{.Agda}；路径构造子 `squash₁`{.Agda} 把截断中的任意两个元素认同起来。其定义规则为
 
@@ -1656,7 +1684,7 @@ $$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$
 
 因此，即使 `A`{.Agda} 携带可区分的资料，`∥ A ∥₁`{.Agda} 仍然总是命题。
 
-本书说 `A`{.Agda} 的元素**[仅仅存在]{.term-intro #mere-existence}**，意指 `∥ A ∥₁`{.Agda} 有元素，而没有指定 `A`{.Agda} 中的某个元素。同样，说满足 `P x`{.Agda} 的 `x : A`{.Agda} 仅仅存在，意指 `∥ Σ[ x ∈ A ] P x ∥₁`{.Agda} 有元素。当 `P x`{.Agda} 是命题时，这个截断类型就是后文引入的逻辑存在量化 `∃[ x ∶ A ] P x`{.Agda} 的底层类型。
+本书说 `A`{.Agda} 的元素**[仅仅存在]{.term-intro #mere-existence}**，意指 `∥ A ∥₁`{.Agda} 有元素，而没有指定 `A`{.Agda} 中的某个元素。同样，说满足 `P x`{.Agda} 的 `x : A`{.Agda} 仅仅存在，意指 `∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} 有元素。当 `P x`{.Agda} 是命题时，这个截断类型就是后文引入的逻辑存在量化 `∃[ x ∶ A ] P x`{.Agda} 的底层类型。
 <!--ja-->
 型は、命題が保持すべき情報より多くの情報をもつことがある。[命題的切り詰め]{.term-ref #propositional-truncation} `∥ A ∥₁`{.Agda} は、`A`{.Agda} に要素があることを記録しつつ、それがどの要素かを意図的に忘れる。これは[高階帰納型]{.term-intro #higher-inductive-type}、略して HIT である。その生成子には点だけでなく、点の間のパスも含まれる。点構成子 `∣_∣₁`{.Agda} は各 `a : A`{.Agda} を `∣ a ∣₁ : ∥ A ∥₁`{.Agda} へ送り、パス構成子 `squash₁`{.Agda} は切り詰めの任意の二要素を同一視する。その定義規則は次のとおりである。
 
@@ -1664,7 +1692,7 @@ $$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$
 
 したがって `A`{.Agda} が区別可能なデータをもっていても、`∥ A ∥₁`{.Agda} は常に命題である。
 
-本書で `A`{.Agda} の要素の**[単なる存在]{.term-intro #mere-existence}**と言うときは、`A`{.Agda} の特定の要素ではなく、`∥ A ∥₁`{.Agda} の要素が与えられることを意味する。同様に、`P x`{.Agda} を満たす `x : A`{.Agda} が単に存在するとは、`∥ Σ[ x ∈ A ] P x ∥₁`{.Agda} に要素があることを意味する。`P x`{.Agda} が命題であるとき、この切り詰められた型が、後で導入する論理的な存在量化 `∃[ x ∶ A ] P x`{.Agda} の基礎となる型である。
+本書で `A`{.Agda} の要素の**[単なる存在]{.term-intro #mere-existence}**と言うときは、`A`{.Agda} の特定の要素ではなく、`∥ A ∥₁`{.Agda} の要素が与えられることを意味する。同様に、`P x`{.Agda} を満たす `x : A`{.Agda} が単に存在するとは、`∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} に要素があることを意味する。`P x`{.Agda} が命題であるとき、この切り詰められた型が、後で導入する論理的な存在量化 `∃[ x ∶ A ] P x`{.Agda} の基礎となる型である。
 <!--/-->
 
 <figure class="book-diagram type-comparison path-figure" id="fig-truncation-witnesses" aria-describedby="fig-truncation-witnesses-caption">
@@ -1695,11 +1723,11 @@ $$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$
 </div>
 <figcaption id="fig-truncation-witnesses-caption">
 <!--en-->
-Given `a b : A`{.Agda}, their images in the truncation are joined by the displayed path. The two images need not be judgmentally equal; `squash₁`{.Agda} supplies their equality proof.
+Given `a b : A`{.Agda}, their images in the truncation are joined by the displayed path. The two images need not be judgmentally equal; `squash₁`{.Agda} supplies their equality proof
 <!--zh-->
-给定 `a b : A`{.Agda}，它们在截断中的像由图示路径相连。这两个像未必判断相等；`squash₁`{.Agda} 给出它们之间的相等证明。
+给定 `a b : A`{.Agda}，它们在截断中的像由图示路径相连。这两个像未必判断相等；`squash₁`{.Agda} 给出它们之间的相等证明
 <!--ja-->
-`a b : A`{.Agda} が与えられると、切り詰めでの像は図のパスで結ばれる。二つの像が判断的に等しいとは限らず、`squash₁`{.Agda} がその等しさの証明を与える。
+`a b : A`{.Agda} が与えられると、切り詰めでの像は図のパスで結ばれる。二つの像が判断的に等しいとは限らず、`squash₁`{.Agda} がその等しさの証明を与える
 <!--/-->
 </figcaption>
 </figure>
@@ -1745,11 +1773,11 @@ $$\operatorname{rec}_1\,h\,f\,(|a|_1) = f(a) \qquad (a : A)$$
 </div>
 <figcaption id="fig-truncation-rec-caption">
 <!--en-->
-`rec₁`{.Agda} factors `f : A → P`{.Agda} through the truncation, provided that `P`{.Agda} is a proposition. Both routes give `f a`{.Agda} on a representative `a`{.Agda}.
+`rec₁`{.Agda} factors `f : A → P`{.Agda} through the truncation, provided that `P`{.Agda} is a proposition. Both routes give `f a`{.Agda} on a representative `a`{.Agda}
 <!--zh-->
-当 `P`{.Agda} 是命题时，`rec₁`{.Agda} 使 `f : A → P`{.Agda} 经由截断分解。对代表 `a`{.Agda}，两条路线都得到 `f a`{.Agda}。
+当 `P`{.Agda} 是命题时，`rec₁`{.Agda} 使 `f : A → P`{.Agda} 经由截断分解。对代表 `a`{.Agda}，两条路线都得到 `f a`{.Agda}
 <!--ja-->
-`P`{.Agda} が命題ならば、`rec₁`{.Agda} によって `f : A → P`{.Agda} は切り詰めを経由して分解される。代表 `a`{.Agda} に対し、どちらの経路も `f a`{.Agda} を与える。
+`P`{.Agda} が命題ならば、`rec₁`{.Agda} によって `f : A → P`{.Agda} は切り詰めを経由して分解される。代表 `a`{.Agda} に対し、どちらの経路も `f a`{.Agda} を与える
 <!--/-->
 </figcaption>
 </figure>
@@ -2047,7 +2075,7 @@ Class membership is written `x ∈ᶜ M`{.Agda} and read "`x`{.Agda} belongs to 
 
 <div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
 
-To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a model of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the object language.
+To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a model of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the [object language]{.term-ref #object-language}.
 <!--zh-->
 一个随对象变化的命题，可以从给定的一批对象中挑出恰好使它成立的对象。集合论把这种由性质划定的对象范围称为类。
 
@@ -2087,12 +2115,25 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 <div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
 
-したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。前者は対象がある性質を満たすかを述べ、後者は対象言語の関係である。
+したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。前者は対象がある性質を満たすかを述べ、後者は[対象言語]{.term-ref #object-language}の関係である。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Powerset public
   using () renaming ( _∈_ to _∈ᶜ_ )
+```
+
+<!--en-->
+A class also determines a host type of its members, `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}. Its elements pair an object `x` with evidence that it satisfies `M`; this is not a set representing `M` inside the object theory. If `A` is an h-set, the Cubical lemma `isSetΣSndProp`{.Agda} shows that this Σ-type is also an h-set, since the underlying type of each `M x`{.Agda} is a proposition. We expose the lemma as `isSetClass`{.Agda}.
+<!--zh-->
+类还确定了由其元素组成的宿主类型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}。其中的元素把对象 `x` 与它满足 `M` 的证据配成一对；这个类型不是对象理论中表示 `M` 的集合。若 `A` 是 h-集合，由于每个 `M x`{.Agda} 的底层类型都是命题，Cubical 的引理 `isSetΣSndProp`{.Agda} 保证这个 Σ 类型仍是 h-集合。本书将该引理公开为 `isSetClass`{.Agda}。
+<!--ja-->
+クラスからは、その元のホスト側の型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda} も得られる。その元は対象 `x` と、それが `M` を満たす証拠の対であり、この型は対象理論の内部で `M` を表す集合ではない。`A` が h-集合なら、各 `M x`{.Agda} の基礎型は命題なので、Cubical の補題 `isSetΣSndProp`{.Agda} により、この Σ 型も h-集合となる。本書では、この補題を `isSetClass`{.Agda} と改名して公開する。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.HLevels public
+  using () renaming ( isSetΣSndProp to isSetClass )
 ```
 
 <!--en-->
@@ -2200,29 +2241,35 @@ open import Cubical.Data.Bool public using ( Bool; true; false )
 <!--/-->
 
 <!--en-->
-The natural numbers `ℕ`{.Agda} form an inductive type generated by two constructors. The constructor `zero`{.Agda} is an element of `ℕ`{.Agda}; the constructor `suc`{.Agda} takes any `n : ℕ`{.Agda} to another element `suc n : ℕ`{.Agda}. The rules are
+The natural numbers `ℕ`{.Agda} form an inductive type with the original Agda constructors `zero : ℕ`{.Agda .raw-notation} and `suc : ℕ → ℕ`{.Agda .raw-notation}. The first gives a natural number directly; the second takes `n : ℕ`{.Agda} to `suc n : ℕ`{.Agda .raw-notation}. Their rules are
 
 $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\mathbb{N}}$$
 
-Every element of `ℕ`{.Agda} is generated from these constructors. Its induction principle accordingly has a case for `zero`{.Agda} and a step that passes from `n`{.Agda} to `suc n`{.Agda}.
+Every element of `ℕ`{.Agda} is generated from these constructors. Its induction principle accordingly has a case for `zero`{.Agda type="ℕ"} and a step that passes from `n`{.Agda} to `suc n`{.Agda type="ℕ"}.
+
+Agda also lets us write the closed `ℕ`{.Agda} values `zero`{.Agda .raw-notation}, `suc zero`{.Agda .raw-notation} and `suc (suc zero)`{.Agda .raw-notation} as the numeric literals `0`{.Agda}, `1`{.Agda} and `2`{.Agda}, respectively. With a variable, the raw expression `suc (suc (suc n))`{.Agda .raw-notation type="ℕ"} can instead appear here in compact form as `suc (suc (suc n))`{.Agda type="ℕ"}; hovering over that notation still reveals the original Agda code.
 <!--zh-->
-自然数 `ℕ`{.Agda} 是由两个构造子生成的归纳类型。构造子 `zero`{.Agda} 是 `ℕ`{.Agda} 的元素；构造子 `suc`{.Agda} 把任意 `n : ℕ`{.Agda} 变为另一个元素 `suc n : ℕ`{.Agda}。构造规则为
+自然数 `ℕ`{.Agda} 是归纳类型，它在 Agda 中的原始构造子为 `zero : ℕ`{.Agda .raw-notation} 与 `suc : ℕ → ℕ`{.Agda .raw-notation}。前者直接给出一个自然数；后者把 `n : ℕ`{.Agda} 变为 `suc n : ℕ`{.Agda .raw-notation}。构造规则为
 
 $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\mathbb{N}}$$
 
-`ℕ`{.Agda} 的每个元素都由这两个构造子生成。相应的归纳原理包含 `zero`{.Agda} 情形，以及从 `n`{.Agda} 过渡到 `suc n`{.Agda} 的归纳步骤。
+`ℕ`{.Agda} 的每个元素都由这两个构造子生成。相应的归纳原理包含 `zero`{.Agda type="ℕ"} 情形，以及从 `n`{.Agda} 过渡到 `suc n`{.Agda type="ℕ"} 的归纳步骤。
+
+对于类型为 `ℕ`{.Agda} 的闭合值，Agda 还允许把 `zero`{.Agda .raw-notation}、`suc zero`{.Agda .raw-notation}、`suc (suc zero)`{.Agda .raw-notation} 分别写成数字字面量 `0`{.Agda}、`1`{.Agda}、`2`{.Agda}。含变量时，原始写法 `suc (suc (suc n))`{.Agda .raw-notation type="ℕ"} 在这里也可紧凑显示为 `suc (suc (suc n))`{.Agda type="ℕ"}；悬停仍能看到未改动的 Agda 代码。
 <!--ja-->
-自然数 `ℕ`{.Agda} は、二つの構成子から生成される帰納型である。構成子 `zero`{.Agda} は `ℕ`{.Agda} の要素であり、構成子 `suc`{.Agda} は任意の `n : ℕ`{.Agda} から別の要素 `suc n : ℕ`{.Agda} を作る。構成規則は次のとおりである。
+自然数 `ℕ`{.Agda} は帰納型であり、Agda における元の構成子は `zero : ℕ`{.Agda .raw-notation} と `suc : ℕ → ℕ`{.Agda .raw-notation} である。前者は自然数を直接与え、後者は `n : ℕ`{.Agda} から `suc n : ℕ`{.Agda .raw-notation} を作る。構成規則は次のとおりである。
 
 $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\mathbb{N}}$$
 
-`ℕ`{.Agda} のすべての要素は、この二つの構成子から生成される。対応する帰納原理は、`zero`{.Agda} の場合と、`n`{.Agda} から `suc n`{.Agda} へ進む帰納段階からなる。
+`ℕ`{.Agda} のすべての要素は、この二つの構成子から生成される。対応する帰納原理は、`zero`{.Agda type="ℕ"} の場合と、`n`{.Agda} から `suc n`{.Agda type="ℕ"} へ進む帰納段階からなる。
+
+型が `ℕ`{.Agda} である閉じた値 `zero`{.Agda .raw-notation}、`suc zero`{.Agda .raw-notation}、`suc (suc zero)`{.Agda .raw-notation} は、Agda ではそれぞれ数値リテラル `0`{.Agda}、`1`{.Agda}、`2`{.Agda} と書ける。変数を含む元の式 `suc (suc (suc n))`{.Agda .raw-notation type="ℕ"} も、ここでは `suc (suc (suc n))`{.Agda type="ℕ"} のように簡潔に表示できる。この表記をホバーすると元の Agda コードを確認できる。
 <!--/-->
 
 <!--en-->
-To define a function from `ℕ`{.Agda} by recursion, it is therefore enough to give its value at `zero`{.Agda} and to give the value at `suc n`{.Agda} from the value already obtained at `n`{.Agda}.
+To define a function from `ℕ`{.Agda} by recursion, it is therefore enough to give its value at `zero`{.Agda type="ℕ"} and to give the value at `suc n`{.Agda type="ℕ"} from the value already obtained at `n`{.Agda}.
 
-Addition `_+_`{.Agda} combines two natural-number sizes and is used throughout the syntax chapters to compute the number of available variables after contexts are extended or combined.
+Addition `_+_`{.Agda} combines two natural-number sizes and is used throughout the syntax chapters to compute the number of available variables after [contexts]{.term-ref #variable-context} are extended or combined.
 
 $$\mathord{+}:\mathbb N\to\mathbb N\to\mathbb N$$
 
@@ -2232,9 +2279,9 @@ n, & m=0,\\
 \operatorname{suc}(m'+n), & m=\operatorname{suc}(m')
 \end{cases}$$
 <!--zh-->
-因此，要递归定义从 `ℕ`{.Agda} 出发的函数，只需给出函数在 `zero`{.Agda} 处的值，并说明如何由已经得到的 `n`{.Agda} 处之值构造 `suc n`{.Agda} 处之值。
+因此，要递归定义从 `ℕ`{.Agda} 出发的函数，只需给出函数在 `zero`{.Agda type="ℕ"} 处的值，并说明如何由已经得到的 `n`{.Agda} 处之值构造 `suc n`{.Agda type="ℕ"} 处之值。
 
-加法 `_+_`{.Agda} 合并两个自然数大小；在后续句法章节中，扩张或拼接语境时可用它计算可用变元的数量。
+加法 `_+_`{.Agda} 合并两个自然数大小；在后续句法章节中，扩张或拼接[语境]{.term-ref #variable-context}时可用它计算可用变元的数量。
 
 $$\mathord{+}:\mathbb N\to\mathbb N\to\mathbb N$$
 
@@ -2244,9 +2291,9 @@ n, & m=0,\\
 \operatorname{suc}(m'+n), & m=\operatorname{suc}(m')
 \end{cases}$$
 <!--ja-->
-したがって、`ℕ`{.Agda} からの関数を再帰的に定義するには、`zero`{.Agda} での値と、すでに得られた `n`{.Agda} での値から `suc n`{.Agda} での値を作る方法を与えれば十分である。
+したがって、`ℕ`{.Agda} からの関数を再帰的に定義するには、`zero`{.Agda type="ℕ"} での値と、すでに得られた `n`{.Agda} での値から `suc n`{.Agda type="ℕ"} での値を作る方法を与えれば十分である。
 
-加法 `_+_`{.Agda} は二つの自然数の大きさを合わせる。後の構文の章では、文脈を拡張したり連結したりした後に使える変数の個数を計算するために用いる。
+加法 `_+_`{.Agda} は二つの自然数の大きさを合わせる。後の構文の章では、[文脈]{.term-ref #variable-context}を拡張したり連結したりした後に使える変数の個数を計算するために用いる。
 
 $$\mathord{+}:\mathbb N\to\mathbb N\to\mathbb N$$
 
@@ -2271,11 +2318,13 @@ open import Cubical.Data.Nat public
 <!--/-->
 
 <!--en-->
-`Fin`{.Agda} is a family of types indexed by natural numbers. The type `Fin zero`{.Agda} has no constructors. At an index `suc n`{.Agda}, the constructor `zero`{.Agda} gives an element directly, while `suc`{.Agda} sends each element of `Fin n`{.Agda} to an element of `Fin (suc n)`{.Agda}. These constructors obey the rules
+`Fin`{.Agda} is a family of inductive types indexed by natural numbers. Agda allows constructor <span class="prose-annotation-target">overloading</span><aside class="prose-annotation-note">The same written name can denote different constructors, much as 0 can denote zero in different number systems. When enough type information is available, Agda uses it to decide which constructor is meant.</aside>: the constructors of `Fin`{.Agda} share the names `zero`{.Agda .raw-notation type="Fin (suc n)"} and `suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"} with those of `ℕ`{.Agda}. The type `Fin zero`{.Agda} has no constructors. At an index `suc n`{.Agda}, the constructor `zero`{.Agda .raw-notation type="Fin (suc n)"} gives an element directly, while `suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"} sends each element of `Fin n`{.Agda} to an element of `Fin (suc n)`{.Agda}. These constructors obey the rules
 
 $$\frac{}{\mathsf{zero}:\operatorname{Fin}(\operatorname{suc}\,n)}\qquad\frac{i:\operatorname{Fin}(n)}{\mathsf{suc}\,i:\operatorname{Fin}(\operatorname{suc}\,n)}$$
 
-Consequently `Fin n`{.Agda} has exactly `n`{.Agda} elements: none when `n`{.Agda} is `zero`{.Agda}, and one new element together with a copy of every element of `Fin n`{.Agda} when the index is `suc n`{.Agda}.
+Consequently `Fin n`{.Agda} has exactly `n`{.Agda} elements: none when `n`{.Agda} is `zero`{.Agda type="ℕ"}, and one new element together with a copy of every element of `Fin n`{.Agda} when the index is `suc n`{.Agda type="ℕ"}.
+
+For elements of `Fin 3`{.Agda}, the original expressions `zero`{.Agda .raw-notation type="Fin 3"}, `suc zero`{.Agda .raw-notation type="Fin 3"} and `suc (suc zero)`{.Agda .raw-notation type="Fin 3"} appear in compact form as `zero`{.Agda type="Fin 3"}, `suc zero`{.Agda type="Fin 3"} and `suc (suc zero)`{.Agda type="Fin 3"}. Hovering shows the original constructor expression and its explicitly marked type.
 
 The function `toℕ`{.Agda} forgets the bound and reads a finite index as a natural number. This forgetful map preserves the numerical position while its result no longer carries the bound in its type.
 
@@ -2287,11 +2336,13 @@ $$\operatorname{to\mathbb N}(i)=
 \operatorname{suc}(\operatorname{to\mathbb N}(j)), & i=\mathsf{suc}\,j
 \end{cases}$$
 <!--zh-->
-`Fin`{.Agda} 是以自然数为索引的一族类型。`Fin zero`{.Agda} 没有构造子；当索引为 `suc n`{.Agda} 时，构造子 `zero`{.Agda} 直接给出一个元素，而 `suc`{.Agda} 把 `Fin n`{.Agda} 的每个元素变为 `Fin (suc n)`{.Agda} 的元素。构造规则为
+`Fin`{.Agda} 是以自然数为索引的一族归纳类型。Agda 支持构造子<span class="prose-annotation-target">重载</span><aside class="prose-annotation-note">同一个名称可以指不同的构造子，就像数学中的 0 可以表示不同数系的零。当上下文提供足够的类型信息时，Agda 据此判断所指的是哪一个。</aside>：`Fin`{.Agda} 的构造子与 `ℕ`{.Agda} 的构造子同名，都叫 `zero`{.Agda .raw-notation type="Fin (suc n)"} 和 `suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"}。`Fin zero`{.Agda} 没有构造子；当索引为 `suc n`{.Agda} 时，构造子 `zero`{.Agda .raw-notation type="Fin (suc n)"} 直接给出一个元素，而 `suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"} 把 `Fin n`{.Agda} 的每个元素变为 `Fin (suc n)`{.Agda} 的元素。构造规则为
 
 $$\frac{}{\mathsf{zero}:\operatorname{Fin}(\operatorname{suc}\,n)}\qquad\frac{i:\operatorname{Fin}(n)}{\mathsf{suc}\,i:\operatorname{Fin}(\operatorname{suc}\,n)}$$
 
-因此，`Fin n`{.Agda} 恰有 `n`{.Agda} 个元素：索引为 `zero`{.Agda} 时没有元素；索引由 `n`{.Agda} 变为 `suc n`{.Agda} 时，新增一个元素，并保留由 `Fin n`{.Agda} 的每个元素经 `suc`{.Agda} 构造出的元素。
+因此，`Fin n`{.Agda} 恰有 `n`{.Agda} 个元素：索引为 `zero`{.Agda type="ℕ"} 时没有元素；索引由 `n`{.Agda} 变为 `suc n`{.Agda type="ℕ"} 时，新增一个元素，并保留由 `Fin n`{.Agda} 的每个元素经 `suc`{.Agda type="Fin n → Fin (suc n)"} 构造出的元素。
+
+对于类型为 `Fin 3`{.Agda} 的元素，原始表达式 `zero`{.Agda .raw-notation type="Fin 3"}、`suc zero`{.Agda .raw-notation type="Fin 3"}、`suc (suc zero)`{.Agda .raw-notation type="Fin 3"} 会分别紧凑显示为 `zero`{.Agda type="Fin 3"}、`suc zero`{.Agda type="Fin 3"}、`suc (suc zero)`{.Agda type="Fin 3"}。悬停可查看原始构造子表达式及显式标注的类型。
 
 函数 `toℕ`{.Agda} 忘去界限，把有限索引读作自然数。这个遗忘映射保留索引的数值位置，但结果的类型不再记录原来的界限。
 
@@ -2303,11 +2354,13 @@ $$\operatorname{to\mathbb N}(i)=
 \operatorname{suc}(\operatorname{to\mathbb N}(j)), & i=\mathsf{suc}\,j
 \end{cases}$$
 <!--ja-->
-`Fin`{.Agda} は自然数を添字とする型の族である。`Fin zero`{.Agda} には構成子がない。添字が `suc n`{.Agda} のとき、構成子 `zero`{.Agda} が一つの要素を直接与え、`suc`{.Agda} は `Fin n`{.Agda} の各要素を `Fin (suc n)`{.Agda} の要素へ送る。構成規則は次のとおりである。
+`Fin`{.Agda} は自然数を添字とする帰納型の族である。Agda は構成子の<span class="prose-annotation-target">オーバーロード</span><aside class="prose-annotation-note">同じ名前が異なる構成子を表せることをいう。数学で 0 が異なる数体系の零を表せるのと同様に、十分な型情報があれば Agda はどの構成子かを判別できる。</aside>を許す。`Fin`{.Agda} の構成子 `zero`{.Agda .raw-notation type="Fin (suc n)"} と `suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"} は、`ℕ`{.Agda} の構成子と同じ名前である。`Fin zero`{.Agda} には構成子がない。添字が `suc n`{.Agda} のとき、構成子 `zero`{.Agda .raw-notation type="Fin (suc n)"} が一つの要素を直接与え、`suc`{.Agda .raw-notation type="Fin n → Fin (suc n)"} は `Fin n`{.Agda} の各要素を `Fin (suc n)`{.Agda} の要素へ送る。構成規則は次のとおりである。
 
 $$\frac{}{\mathsf{zero}:\operatorname{Fin}(\operatorname{suc}\,n)}\qquad\frac{i:\operatorname{Fin}(n)}{\mathsf{suc}\,i:\operatorname{Fin}(\operatorname{suc}\,n)}$$
 
-したがって `Fin n`{.Agda} はちょうど `n`{.Agda} 個の要素をもつ。添字が `zero`{.Agda} のとき要素はなく、`n`{.Agda} から `suc n`{.Agda} へ移ると、一つの新しい要素と、`Fin n`{.Agda} の各要素から `suc`{.Agda} で作られる要素が得られる。
+したがって `Fin n`{.Agda} はちょうど `n`{.Agda} 個の要素をもつ。添字が `zero`{.Agda type="ℕ"} のとき要素はなく、`n`{.Agda} から `suc n`{.Agda type="ℕ"} へ移ると、一つの新しい要素と、`Fin n`{.Agda} の各要素から `suc`{.Agda type="Fin n → Fin (suc n)"} で作られる要素が得られる。
+
+型が `Fin 3`{.Agda} である元について、元の式 `zero`{.Agda .raw-notation type="Fin 3"}、`suc zero`{.Agda .raw-notation type="Fin 3"}、`suc (suc zero)`{.Agda .raw-notation type="Fin 3"} は、それぞれ `zero`{.Agda type="Fin 3"}、`suc zero`{.Agda type="Fin 3"}、`suc (suc zero)`{.Agda type="Fin 3"} と簡潔に表示される。ホバーすると元の構成子の式と明示した型を確認できる。
 
 関数 `toℕ`{.Agda} は上界を忘れ、有限添字を自然数として読む。この忘却写像は数としての位置を保つが、結果の型には元の上界が記録されない。
 
@@ -2334,15 +2387,17 @@ open import Cubical.Data.FinData public
 <!--/-->
 
 <!--en-->
-A vector `Vec A n`{.Agda} is a list of elements of `A`{.Agda} whose length is part of its type. Its two constructors are expressed by the rules
+A vector `Vec A n`{.Agda .raw-notation} is a list of elements of `A`{.Agda} whose length is part of its type. When both parameters are single letters, the website displays this type as `Vec A n`{.Agda}, read as the power of `A`{.Agda} with exponent `n`{.Agda}. This is only a display convention: hovering or tapping reveals the original Agda code. Its two constructors are expressed by the rules
 
-$$\frac{}{[]:\operatorname{Vec}(A,0)}\qquad\frac{a:A\quad v:\operatorname{Vec}(A,n)}{a∷v:\operatorname{Vec}(A,\operatorname{suc}\,n)}$$
+$$\frac{}{[]:A^{0}}\qquad\frac{a:A\quad v:A^{n}}{a∷v:A^{n^{+}}}$$
 
 The constructor `[]`{.Agda} produces an element of `Vec A zero`{.Agda}. Given `a : A`{.Agda} and `v : Vec A n`{.Agda}, the constructor `_∷_`{.Agda} produces `a ∷ v : Vec A (suc n)`{.Agda}. Thus the natural-number index is determined together with the vector. The function `lookup`{.Agda} has type `Fin n → Vec A n → A`{.Agda}; its shared index requires its two arguments to have the same `n`{.Agda}.
 
+For a short vector written out in full, the website displays `a ∷ b ∷ c ∷ []`{.Agda .raw-notation type="Vec A 3"} as `a ∷ b ∷ c ∷ []`{.Agda type="Vec A 3"}. Hovering or tapping this bracket notation reveals the original constructors and the type. An expression such as `a ∷ v`{.Agda}, whose tail is not written out, retains its original form.
+
 These indices make the standard vector operations carry useful guarantees. An out-of-range `lookup`{.Agda} cannot be stated because its index must inhabit `Fin n`{.Agda}.
 
-$$\operatorname{lookup}:\operatorname{Fin}(n)\to\operatorname{Vec}(A,n)\to A$$
+$$\operatorname{lookup}:\operatorname{Fin}(n)\to A^{n}\to A$$
 
 $$\operatorname{lookup}(i,a\mathbin{∷}v)=
 \begin{cases}
@@ -2350,15 +2405,17 @@ a, & i=\mathsf{zero},\\
 \operatorname{lookup}(j,v), & i=\mathsf{suc}\,j
 \end{cases}$$
 <!--zh-->
-向量 `Vec A n`{.Agda} 是由 `A`{.Agda} 的元素组成、且长度写入类型的列表。它的两个构造规则可以写成
+向量 `Vec A n`{.Agda .raw-notation} 是由 `A`{.Agda} 的元素组成、且长度写入类型的列表。两个参数均为单字母时，网页将这个类型简记为 `Vec A n`{.Agda}，读作「`A`{.Agda} 的 `n`{.Agda} 次幂」。这只是显示约定，悬停或轻触可查看原始 Agda 代码。它的两个构造规则可以写成
 
-$$\frac{}{[]:\operatorname{Vec}(A,0)}\qquad\frac{a:A\quad v:\operatorname{Vec}(A,n)}{a∷v:\operatorname{Vec}(A,\operatorname{suc}\,n)}$$
+$$\frac{}{[]:A^{0}}\qquad\frac{a:A\quad v:A^{n}}{a∷v:A^{n^{+}}}$$
 
 构造子 `[]`{.Agda} 给出 `Vec A zero`{.Agda} 的元素。给定 `a : A`{.Agda} 和 `v : Vec A n`{.Agda}，构造子 `_∷_`{.Agda} 给出 `a ∷ v : Vec A (suc n)`{.Agda}。自然数索引由此与向量一同确定。函数 `lookup`{.Agda} 的类型是 `Fin n → Vec A n → A`{.Agda}；两个参数共享同一个索引 `n`{.Agda}。
 
+对于逐项写出的短向量，网页把 `a ∷ b ∷ c ∷ []`{.Agda .raw-notation type="Vec A 3"} 显示为 `a ∷ b ∷ c ∷ []`{.Agda type="Vec A 3"}。悬停或轻触这个方括号记号，可以查看原始构造子写法和类型。`a ∷ v`{.Agda} 这样的表达式没有逐项写出尾部，仍保留原样。
+
 这些索引使常用的向量操作自带有用的保证。`lookup`{.Agda} 的索引必须属于 `Fin n`{.Agda}，所以越界访问根本无法写出。
 
-$$\operatorname{lookup}:\operatorname{Fin}(n)\to\operatorname{Vec}(A,n)\to A$$
+$$\operatorname{lookup}:\operatorname{Fin}(n)\to A^{n}\to A$$
 
 $$\operatorname{lookup}(i,a\mathbin{∷}v)=
 \begin{cases}
@@ -2366,15 +2423,17 @@ a, & i=\mathsf{zero},\\
 \operatorname{lookup}(j,v), & i=\mathsf{suc}\,j
 \end{cases}$$
 <!--ja-->
-ベクトル `Vec A n`{.Agda} は `A`{.Agda} の元からなるリストで、その長さが型の一部になっている。その二つの構成子は、次の推論式で表せる。
+ベクトル `Vec A n`{.Agda .raw-notation} は `A`{.Agda} の元からなるリストで、その長さが型の一部になっている。両方の引数が一文字のとき、ウェブ版ではこの型を `Vec A n`{.Agda} と表示し、「`A`{.Agda} の `n`{.Agda} 乗」と読む。これは表示上の約束にすぎず、カーソルを合わせるかタップすると元の Agda コードを確認できる。その二つの構成子は、次の推論式で表せる。
 
-$$\frac{}{[]:\operatorname{Vec}(A,0)}\qquad\frac{a:A\quad v:\operatorname{Vec}(A,n)}{a∷v:\operatorname{Vec}(A,\operatorname{suc}\,n)}$$
+$$\frac{}{[]:A^{0}}\qquad\frac{a:A\quad v:A^{n}}{a∷v:A^{n^{+}}}$$
 
 構成子 `[]`{.Agda} は `Vec A zero`{.Agda} の要素を与える。`a : A`{.Agda} と `v : Vec A n`{.Agda} が与えられると、構成子 `_∷_`{.Agda} は `a ∷ v : Vec A (suc n)`{.Agda} を与える。このように自然数の添字はベクトルとともに定まる。関数 `lookup`{.Agda} の型は `Fin n → Vec A n → A`{.Agda} であり、二つの引数は同じ添字 `n`{.Agda} を共有する。
 
+成分をすべて書き並べた短いベクトルでは、ウェブ版は `a ∷ b ∷ c ∷ []`{.Agda .raw-notation type="Vec A 3"} を `a ∷ b ∷ c ∷ []`{.Agda type="Vec A 3"} と表示する。この角括弧の記法にカーソルを合わせるかタップすると、元の構成子による表記と型を確認できる。末尾の成分を列挙していない `a ∷ v`{.Agda} などは元の表記を保つ。
+
 これらの添字により、標準的なベクトル操作そのものが有用な保証を伴う。`lookup`{.Agda} の添字は `Fin n`{.Agda} の元でなければならないため、範囲外の参照はそもそも記述できない。
 
-$$\operatorname{lookup}:\operatorname{Fin}(n)\to\operatorname{Vec}(A,n)\to A$$
+$$\operatorname{lookup}:\operatorname{Fin}(n)\to A^{n}\to A$$
 
 $$\operatorname{lookup}(i,a\mathbin{∷}v)=
 \begin{cases}
@@ -2384,18 +2443,18 @@ a, & i=\mathsf{zero},\\
 <!--/-->
 
 <!--en-->
-For the length-three vector below, the labels $0,1,2$ abbreviate the `Fin 3`{.Agda} constructors `zero`{.Agda}, `suc zero`{.Agda}, and `suc (suc zero)`{.Agda}.
+The figure below uses finite indices to select positions in a length-three vector.
 <!--zh-->
-下面取一个长度为三的向量；图中的 $0,1,2$ 分别简写 `Fin 3`{.Agda} 的构造子 `zero`{.Agda}、`suc zero`{.Agda}、`suc (suc zero)`{.Agda}。
+下图用有限索引选取长度为三的向量中的位置。
 <!--ja-->
-下図では長さ三のベクトルを取る。図の $0,1,2$ は `Fin 3`{.Agda} の構成子 `zero`{.Agda}、`suc zero`{.Agda}、`suc (suc zero)`{.Agda} の略記である。
+下図では有限添字を用い、長さ三のベクトルから位置を選ぶ。
 <!--/-->
 
 <figure class="book-diagram type-comparison path-figure" id="fig-fin-vector-lookup" aria-describedby="fig-fin-vector-lookup-caption">
 <div class="diagram-framed">
 <div class="diagram-indexed">
 
-$$v=a\mathbin{∷}b\mathbin{∷}c\mathbin{∷}[]:\operatorname{Vec}(A,3)$$
+$$v=a\mathbin{∷}b\mathbin{∷}c\mathbin{∷}[]:A^{3}$$
 
 <div class="vector-slots"><span>$a$</span><span>$b$</span><span>$c$</span></div>
 
@@ -2431,11 +2490,11 @@ $$i\mapsto\operatorname{lookup}\,i\,v$$
 </div>
 <figcaption id="fig-fin-vector-lookup-caption">
 <!--en-->
-Each column follows one position through the vector, its index, and its lookup result. `Fin 3`{.Agda} provides exactly the three valid indices; the entries `a`{.Agda}, `b`{.Agda}, and `c`{.Agda} may coincide.
+Each column follows one position through the vector, its index, and its lookup result. `Fin 3`{.Agda} provides exactly the three valid indices; the entries `a`{.Agda}, `b`{.Agda}, and `c`{.Agda} may coincide
 <!--zh-->
-每一列对齐向量中的一个位置、它的索引和查找结果。`Fin 3`{.Agda} 恰好提供三个合法索引；分量 `a`{.Agda}、`b`{.Agda}、`c`{.Agda} 本身可以相同。
+每一列对齐向量中的一个位置、它的索引和查找结果。`Fin 3`{.Agda} 恰好提供三个合法索引；分量 `a`{.Agda}、`b`{.Agda}、`c`{.Agda} 本身可以相同
 <!--ja-->
-各列はベクトルの一つの位置、その添字、参照結果を揃えている。`Fin 3`{.Agda} が与えるのは三つの有効な添字だけであり、成分 `a`{.Agda}、`b`{.Agda}、`c`{.Agda} 自体は同じでもよい。
+各列はベクトルの一つの位置、その添字、参照結果を揃えている。`Fin 3`{.Agda} が与えるのは三つの有効な添字だけであり、成分 `a`{.Agda}、`b`{.Agda}、`c`{.Agda} 自体は同じでもよい
 <!--/-->
 </figcaption>
 </figure>
@@ -2443,7 +2502,7 @@ Each column follows one position through the vector, its index, and its lookup r
 <!--en-->
 The function `map`{.Agda} applies one function to every entry without changing the length.
 
-$$\operatorname{map}:(A\to B)\to\operatorname{Vec}(A,n)\to\operatorname{Vec}(B,n)$$
+$$\operatorname{map}:(A\to B)\to A^{n}\to B^{n}$$
 
 $$\operatorname{map}(f,v)=
 \begin{cases}
@@ -2453,7 +2512,7 @@ f(a)\mathbin{∷}\operatorname{map}(f,w), & v=a\mathbin{∷}w
 <!--zh-->
 函数 `map`{.Agda} 对每个分量应用同一个函数而不改变长度。
 
-$$\operatorname{map}:(A\to B)\to\operatorname{Vec}(A,n)\to\operatorname{Vec}(B,n)$$
+$$\operatorname{map}:(A\to B)\to A^{n}\to B^{n}$$
 
 $$\operatorname{map}(f,v)=
 \begin{cases}
@@ -2463,7 +2522,7 @@ f(a)\mathbin{∷}\operatorname{map}(f,w), & v=a\mathbin{∷}w
 <!--ja-->
 関数 `map`{.Agda} は長さを変えずに各成分へ同じ関数を適用する。
 
-$$\operatorname{map}:(A\to B)\to\operatorname{Vec}(A,n)\to\operatorname{Vec}(B,n)$$
+$$\operatorname{map}:(A\to B)\to A^{n}\to B^{n}$$
 
 $$\operatorname{map}(f,v)=
 \begin{cases}

@@ -70,7 +70,6 @@ LEM : ∀ ℓ → Type (ℓ-suc ℓ)
 LEM ℓ = (P : hProp ℓ) → Dec ⟨ P ⟩
 ```
 
-∎
 
 <!--en-->
 **Fact** (`isPropLEM`{.Agda}) At every level `ℓ`{.Agda}, excluded middle `LEM ℓ`{.Agda} is itself a proposition.
@@ -96,7 +95,6 @@ isPropLEM : ∀ {ℓ} → isProp (LEM ℓ)
 isPropLEM {ℓ} = isPropΠ λ P → isPropDec ⟨ P ⟩isProp
 ```
 
-∎
 
 <!--en-->
 **Lemma** (`lowerLEM`{.Agda}) Excluded middle at a successor level implies excluded middle at the level immediately below. Repeating the lemma descends through further successor levels.
@@ -130,14 +128,13 @@ lowerLEM {ℓ} lem P =
     (lem (Lift ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp))
 ```
 
-∎
 
 <figure class="book-diagram type-comparison path-figure" id="fig-lower-lem" aria-describedby="fig-lower-lem-caption">
 <div class="diagram-framed">
 <div class="type-comparison-panels">
 <section class="type-comparison-panel">
 
-$$\operatorname{yes}\,x$$
+$$\operatorname{yes}\,\hat x$$
 
 <div class="path-stage diagram-compact-stage" style="aspect-ratio:360/260">
 <svg viewBox="0 0 360 260" aria-hidden="true" focusable="false">
@@ -149,13 +146,13 @@ $$\operatorname{yes}\,x$$
 <circle class="diagram-point" cx="180" cy="220" r="4"/>
 </svg>
 <span class="path-label" style="left:50%;top:12.6923%">$\operatorname{Lift}\langle P\rangle$</span>
-<span class="path-label" style="left:60.5556%;top:26.9231%">$x$</span>
+<span class="path-label" style="left:60.5556%;top:26.9231%">$\hat x$</span>
 <span class="path-label" style="left:65.8333%;top:50%">$\operatorname{lower}$</span>
 <span class="path-label" style="left:16.6667%;top:71.9231%">$\langle P\rangle$</span>
-<span class="path-label" style="left:67.2222%;top:84.6154%">$\operatorname{lower}\,x$</span>
+<span class="path-label" style="left:67.2222%;top:84.6154%">$\operatorname{lower}\,\hat x$</span>
 </div>
 
-$$\operatorname{yes}\,(\operatorname{lower}\,x)$$
+$$\operatorname{yes}\,(\operatorname{lower}\,\hat x)$$
 
 </section>
 <section class="type-comparison-panel">
@@ -185,11 +182,11 @@ $$\mathit{np}\,(\operatorname{lift}\,p):\bot_0$$
 </div>
 <figcaption id="fig-lower-lem-caption">
 <!--en-->
-A positive decision sends its proof downward by `lower`{.Agda}. A negative decision refutes a hypothetical `p : ⟨ P ⟩`{.Agda} by sending it upward with `lift`{.Agda} and applying `np`{.Agda}.
+A positive decision sends its proof downward by `lower`{.Agda}. A negative decision refutes a hypothetical `p : ⟨ P ⟩`{.Agda} by sending it upward with `lift`{.Agda} and applying `np`{.Agda}
 <!--zh-->
-肯定判定通过 `lower`{.Agda} 把证明向下搬移。否定判定则临时假设 `p : ⟨ P ⟩`{.Agda}，经 `lift`{.Agda} 向上搬移，再由 `np`{.Agda} 得到矛盾。
+肯定判定通过 `lower`{.Agda} 把证明向下搬移。否定判定则临时假设 `p : ⟨ P ⟩`{.Agda}，经 `lift`{.Agda} 向上搬移，再由 `np`{.Agda} 得到矛盾
 <!--ja-->
-肯定の判定では `lower`{.Agda} で証明を下へ移す。否定の判定では `p : ⟨ P ⟩`{.Agda} を一時的に仮定し、`lift`{.Agda} で上へ移して `np`{.Agda} を適用し、矛盾を得る。
+肯定の判定では `lower`{.Agda} で証明を下へ移す。否定の判定では `p : ⟨ P ⟩`{.Agda} を一時的に仮定し、`lift`{.Agda} で上へ移して `np`{.Agda} を適用し、矛盾を得る
 <!--/-->
 </figcaption>
 </figure>
@@ -263,7 +260,6 @@ private module BooleanCodes where
   encodeB P (no _)  = lift false
 ```
 
-∎
 
 <!--en-->
 **Lemma** (`decodeB`{.Agda}) There is a decoding operation that takes a code in `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} and returns a proposition in `hProp ℓ₁`{.Agda}.
@@ -290,7 +286,6 @@ private module BooleanCodes where
   decodeB (lift false) = ⊥
 ```
 
-∎
 
 <!--en-->
 **Lemma** (`secB`{.Agda}) For every proposition `P`{.Agda} and decision `d`{.Agda}, encoding with `encodeB`{.Agda} and then decoding with `decodeB`{.Agda} recovers `P`{.Agda} in `hProp`{.Agda}: `decodeB (encodeB P d) ≡ P`{.Agda}.
@@ -318,28 +313,27 @@ private module BooleanCodes where
   secB {ℓ₁} {ℓ₂} P (no np) = ⇔toPath (λ ()) (λ p → ⊥₀-rec (np p))
 ```
 
-∎
 
 <!--en-->
-**Lemma** (`retrB`{.Agda}) For every code `b`{.Agda} and decision `d`{.Agda} of the proposition it decodes to, decoding with `decodeB`{.Agda} and then encoding with `encodeB`{.Agda} recovers `b`{.Agda}: `encodeB (decodeB b) d ≡ b`{.Agda}.
+**Lemma** (`retrB`{.Agda}) For every code `b̂`{.Agda} and decision `d`{.Agda} of the proposition it decodes to, decoding with `decodeB`{.Agda} and then encoding with `encodeB`{.Agda} recovers `b̂`{.Agda}: `encodeB (decodeB b̂) d ≡ b̂`{.Agda}.
 <!--zh-->
-**引理** (`retrB`{.Agda}) 对任意编码 `b`{.Agda} 及其解码所得命题的判定 `d`{.Agda}，先用 `decodeB`{.Agda} 解码，再用 `encodeB`{.Agda} 编码，会恢复 `b`{.Agda}：`encodeB (decodeB b) d ≡ b`{.Agda}。
+**引理** (`retrB`{.Agda}) 对任意编码 `b̂`{.Agda} 及其解码所得命题的判定 `d`{.Agda}，先用 `decodeB`{.Agda} 解码，再用 `encodeB`{.Agda} 编码，会恢复 `b̂`{.Agda}：`encodeB (decodeB b̂) d ≡ b̂`{.Agda}。
 <!--ja-->
-**補題** (`retrB`{.Agda}) 任意の符号 `b`{.Agda} と、その復号で得た命題の判定 `d`{.Agda} に対して、`decodeB`{.Agda} で復号してから `encodeB`{.Agda} で符号化すると `b`{.Agda} が復元される。すなわち `encodeB (decodeB b) d ≡ b`{.Agda} である。
+**補題** (`retrB`{.Agda}) 任意の符号 `b̂`{.Agda} と、その復号で得た命題の判定 `d`{.Agda} に対して、`decodeB`{.Agda} で復号してから `encodeB`{.Agda} で符号化すると `b̂`{.Agda} が復元される。すなわち `encodeB (decodeB b̂) d ≡ b̂`{.Agda} である。
 <!--/-->
 
 ```agda
-  retrB : ∀ {ℓ₁ ℓ₂} (b : Lift {ℓ-zero} {ℓ₂} Bool)
-          (d : Dec ⟨ decodeB {ℓ₁} {ℓ₂} b ⟩)
-        → encodeB {ℓ₁} {ℓ₂} (decodeB {ℓ₁} {ℓ₂} b) d ≡ b
+  retrB : ∀ {ℓ₁ ℓ₂} (b̂ : Lift {ℓ-zero} {ℓ₂} Bool)
+          (d : Dec ⟨ decodeB {ℓ₁} {ℓ₂} b̂ ⟩)
+        → encodeB {ℓ₁} {ℓ₂} (decodeB {ℓ₁} {ℓ₂} b̂) d ≡ b̂
 ```
 
 <!--en-->
-**Proof** Split on `b`{.Agda} and then on `d`{.Agda}, giving four cases. If `b = lift true`{.Agda}, decoding returns `⊤`{.Agda}. A proof selects `lift true`{.Agda} again, so the equality is `refl`{.Agda}; a refutation is impossible because applying it to `tt*`{.Agda} produces an element of `⊥₀`{.Agda}. If `b = lift false`{.Agda}, decoding returns `⊥`{.Agda}. A proof is impossible by the empty pattern `()`{.Agda}; a refutation selects `lift false`{.Agda} again, so the equality is `refl`{.Agda}. Thus encoding after decoding recovers the original code in every possible case.
+**Proof** Split on `b̂`{.Agda} and then on `d`{.Agda}, giving four cases. If `b̂ = lift true`{.Agda}, decoding returns `⊤`{.Agda}. A proof selects `lift true`{.Agda} again, so the equality is `refl`{.Agda}; a refutation is impossible because applying it to `tt*`{.Agda} produces an element of `⊥₀`{.Agda}. If `b̂ = lift false`{.Agda}, decoding returns `⊥`{.Agda}. A proof is impossible by the empty pattern `()`{.Agda}; a refutation selects `lift false`{.Agda} again, so the equality is `refl`{.Agda}. Thus encoding after decoding recovers the original code in every possible case.
 <!--zh-->
-**证明** 先对 `b`{.Agda} 分情形，再对 `d`{.Agda} 分情形，共有四种组合。若 `b = lift true`{.Agda}，解码得到 `⊤`{.Agda}。证明会再次选出 `lift true`{.Agda}，所以等式由 `refl`{.Agda} 成立；反驳则不可能存在，因为把它用于 `tt*`{.Agda} 就会得到 `⊥₀`{.Agda} 的元素。若 `b = lift false`{.Agda}，解码得到 `⊥`{.Agda}。证明因空模式 `()`{.Agda} 而不可能；反驳会再次选出 `lift false`{.Agda}，所以等式也由 `refl`{.Agda} 成立。因此在所有可能的情形下，先解码再编码都会恢复原编码。
+**证明** 先对 `b̂`{.Agda} 分情形，再对 `d`{.Agda} 分情形，共有四种组合。若 `b̂ = lift true`{.Agda}，解码得到 `⊤`{.Agda}。证明会再次选出 `lift true`{.Agda}，所以等式由 `refl`{.Agda} 成立；反驳则不可能存在，因为把它用于 `tt*`{.Agda} 就会得到 `⊥₀`{.Agda} 的元素。若 `b̂ = lift false`{.Agda}，解码得到 `⊥`{.Agda}。证明因空模式 `()`{.Agda} 而不可能；反驳会再次选出 `lift false`{.Agda}，所以等式也由 `refl`{.Agda} 成立。因此在所有可能的情形下，先解码再编码都会恢复原编码。
 <!--ja-->
-**証明** まず `b`{.Agda} について場合分けし、次に `d`{.Agda} について場合分けするので、組合せは四つである。`b = lift true`{.Agda} なら、復号は `⊤`{.Agda} を返す。証明は再び `lift true`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。反証は `tt*`{.Agda} に適用すると `⊥₀`{.Agda} の元を生じるため不可能である。`b = lift false`{.Agda} なら、復号は `⊥`{.Agda} を返す。証明は空パターン `()`{.Agda} によって不可能であり、反証は再び `lift false`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。したがって、可能なすべての場合に復号してから符号化すると元の符号が復元される。
+**証明** まず `b̂`{.Agda} について場合分けし、次に `d`{.Agda} について場合分けするので、組合せは四つである。`b̂ = lift true`{.Agda} なら、復号は `⊤`{.Agda} を返す。証明は再び `lift true`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。反証は `tt*`{.Agda} に適用すると `⊥₀`{.Agda} の元を生じるため不可能である。`b̂ = lift false`{.Agda} なら、復号は `⊥`{.Agda} を返す。証明は空パターン `()`{.Agda} によって不可能であり、反証は再び `lift false`{.Agda} を選ぶため、等式は `refl`{.Agda} で成り立つ。したがって、可能なすべての場合に復号してから符号化すると元の符号が復元される。
 <!--/-->
 
 ```agda
@@ -349,7 +343,6 @@ private module BooleanCodes where
   retrB {ℓ₁} {ℓ₂} (lift false) (no _)  = refl
 ```
 
-∎
 
 </div>
 </details>
@@ -379,8 +372,6 @@ The candidate witness is the pair `(Lift Bool , ...)`{.Agda}. Its first componen
 <!--/-->
 
 ```agda
-open BooleanCodes using ( encodeB; decodeB; secB; retrB )
-
 LEM→ΩResizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → ΩResizing ℓ₁ ℓ₂
 ```
 
@@ -397,16 +388,16 @@ LEM→ΩResizing lem = Lift Bool , isoToEquiv (iso
   (λ P → encodeB P (lem P)) decodeB
   (λ b → retrB {ℓ₁ = _} b (lem (decodeB b)))
   (λ P → secB {ℓ₂ = _} P (lem P)))
+  where open BooleanCodes
 ```
 
-∎
 
 <!--en-->
-The two round-trip laws close the two triangles below. Fix `lem : LEM ℓ₁`{.Agda}, abbreviate the code type `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} by $B$, and write $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$ and $D := \operatorname{decodeB}$. Each round trip returns a point connected to its starting point by the indicated path.
+The two round-trip laws close the two triangles in the figure below. Fix `lem : LEM ℓ₁`{.Agda}, abbreviate the code type `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} by $B$, and write $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$ and $D := \operatorname{decodeB}$. Each round trip returns a point connected to its starting point by the indicated path.
 <!--zh-->
-下面两个三角形分别由两条往返律闭合。固定 `lem : LEM ℓ₁`{.Agda}，把编码类型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} 简写为 $B$，并记 $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$。每次往返所得的点，都由标出的路径与出发点相连。
+下图中的两个三角形分别由两条往返律闭合。固定 `lem : LEM ℓ₁`{.Agda}，把编码类型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} 简写为 $B$，并记 $E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$。每次往返所得的点，都由标出的路径与出发点相连。
 <!--ja-->
-下の二つの三角形は、それぞれ二つの往復則によって閉じる。`lem : LEM ℓ₁`{.Agda} を固定し、符号の型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} を $B$ と略記し、$E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$ と書く。各往復で得られる点は、示したパスによって出発点と結ばれる。
+図中の二つの三角形は、それぞれ二つの往復則によって閉じる。`lem : LEM ℓ₁`{.Agda} を固定し、符号の型 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} を $B$ と略記し、$E(P) := \operatorname{encodeB}\,P\,(\operatorname{lem}\,P)$、$D := \operatorname{decodeB}$ と書く。各往復で得られる点は、示したパスによって出発点と結ばれる。
 <!--/-->
 
 <figure class="book-diagram type-comparison path-figure" id="fig-classical-roundtrips" aria-describedby="fig-classical-roundtrips-caption">
@@ -454,11 +445,11 @@ The two round-trip laws close the two triangles below. Fix `lem : LEM ℓ₁`{.A
 </div>
 <figcaption id="fig-classical-roundtrips-caption">
 <!--en-->
-Encoding and decoding are inverse up to paths. Excluded middle supplies the decisions in $E$; with explicit decisions, encoding, decoding and both round-trip laws are constructive.
+Encoding and decoding are inverse up to paths. Excluded middle supplies the decisions in $E$; with explicit decisions, encoding, decoding and both round-trip laws are constructive
 <!--zh-->
-编码与解码在路径意义下互为逆映射。排中律为 $E$ 提供判定；给定显式判定后，编码、解码与两条往返律都是构造主义的。
+编码与解码在路径意义下互为逆映射。排中律为 $E$ 提供判定；给定显式判定后，编码、解码与两条往返律都是构造主义的
 <!--ja-->
-符号化と復号はパスの意味で互いに逆となる。排中律は $E$ に判定を供給する。明示的な判定が与えられれば、符号化・復号と二つの往復則はいずれも構成的である。
+符号化と復号はパスの意味で互いに逆となる。排中律は $E$ に判定を供給する。明示的な判定が与えられれば、符号化・復号と二つの往復則はいずれも構成的である
 <!--/-->
 </figcaption>
 </figure>
@@ -471,10 +462,6 @@ Encoding and decoding are inverse up to paths. Excluded middle supplies the deci
 **系** (`LEM→Resizing`{.Agda}) 任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、始域レベル `ℓ₁`{.Agda} での排中律は、`ℓ₁`{.Agda} から `ℓ₂`{.Agda} への命題リサイズを導く。
 <!--/-->
 
-```agda
-LEM→Resizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → Resizing ℓ₁ ℓ₂
-```
-
 <!--en-->
 **Proof** Apply `LEM→ΩResizing`{.Agda}, then convert the resulting proposition-universe resizing with the general theorem `ΩResizing→Resizing`{.Agda}.
 <!--zh-->
@@ -484,10 +471,10 @@ LEM→Resizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → Resizing ℓ₁ ℓ₂
 <!--/-->
 
 ```agda
+LEM→Resizing : ∀ {ℓ₁ ℓ₂} → LEM ℓ₁ → Resizing ℓ₁ ℓ₂
 LEM→Resizing lem = ΩResizing→Resizing (LEM→ΩResizing lem)
 ```
 
-∎
 
 <!--en-->
 ## Recap

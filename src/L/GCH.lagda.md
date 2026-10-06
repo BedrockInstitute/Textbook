@@ -28,7 +28,7 @@ module L.GCH {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
 open import L.Constructible {ℓ} using ( 𝒮ʟ; IsOrd )
@@ -54,10 +54,6 @@ The notions of internal cardinal, successor cardinal, and coded injection are al
 内部基数、後続基数、符号化された単射はいずれも、ここで選んだ排中律の実例に相対して定義される。したがって、この主張は先に展開した基数論と同じ古典的な前提のもとにあり、それ以外の古典的仮定を加えない。
 <!--/-->
 
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
-```
-
 <!--en-->
 The quantifier ranges over the carrier of the constructible structure. Such an element consists of an ambient set together with a proof of constructibility. Membership in `ω` is read through the ambient membership relation; its negation supplies the condition that the cardinal is infinite.
 <!--zh-->
@@ -75,14 +71,14 @@ open InfinitySet {ℓ} using ( ω )
 <!--en-->
 A ZF model supplies its own power-set operation. For a model proof `zf`, the notation `𝒫 κ` denotes the set that the power-set axiom of that model assigns to `κ`. Consequently, every set and every membership assertion in the comparison remains internal to the constructible structure.
 <!--zh-->
-ZF 模型带有自身的幂集运算。给定模型证明 `zf`，记号 `𝒫 κ` 表示该模型的幂集公理为 `κ` 给出的集合。因此，这一比较中的集合与成员陈述都留在可构造结构内部。
+ZF 模型带有自身的幂集运算。给定模型证明 `zf`，记号 `𝒫 κ` 表示该模型的幂集公理为 `κ` 给出的集合。因此，这一比较中的集合与成员关系陈述都留在可构造结构内部。
 <!--ja-->
 ZF モデルはそれ自身の冪集合演算を備える。モデルの証明 `zf` に対して、`𝒫 κ` はそのモデルの冪集合公理が `κ` に与える集合を表す。したがって、この比較に現れる集合と所属の主張は、すべて構成可能構造の内部にとどまる。
 <!--/-->
 
 ```agda
-open hPropStructure 𝒮ᵥ using ( _∈ˢ_ )
-open hPropStructure 𝒮ʟ using ( S )
+open hPropView 𝒮ᵥ using ( _∈ˢ_ )
+open hPropView 𝒮ʟ using ( S )
 
 module ModelL = FOL.ZFModel 𝒮ʟ
 GCHStatement : ModelL.isZFModel → Type (ℓ-suc ℓ)
@@ -99,9 +95,9 @@ The hypotheses on `κ` can be read in order. Its underlying set is an ordinal. I
 ```agda
 GCHStatement zf =
   (κ : S)
-  → IsOrd (fst κ)
+  → IsOrd (κ .fst)
   → IsCardinalL κ
-  → (⟨ fst κ ∈ˢ ω ⟩ → ⊥₀)
+  → (⟨ κ .fst ∈ˢ ω ⟩ → ⊥₀)
 ```
 
 <!--en-->
@@ -113,7 +109,7 @@ The conclusion says, merely, that an internal successor cardinal `δ` of `κ` ex
 <!--/-->
 
 ```agda
-  → ∥ Σ[ δ ∈ S ]
+  → ∥ Σ[ δ ∶ S ]
        ( SuccCardL δ κ
        × InjL (𝒫 κ) δ
        × InjL δ (𝒫 κ) ) ∥₁

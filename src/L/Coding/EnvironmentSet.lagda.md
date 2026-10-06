@@ -28,7 +28,7 @@ module L.Coding.EnvironmentSet {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
 import FOL.ZFModel
@@ -51,7 +51,7 @@ open import L.Coding.Expressions {ℓ} using ( numL )
 <!--en-->
 For a constructible set `B` and a natural number `n`, this chapter constructs an element `envSet n` of `L` whose members are exactly the length-`n` environments with values in `B`.
 <!--zh-->
-给定可构造集合 `B` 与自然数 `n`，本章构造 `L` 的元素 `envSet n`，其成员恰为取值于 `B` 的长度 `n` 环境。
+给定可构造集合 `B` 与自然数 `n`，本章构造 `L` 的元素 `envSet n`，其元素恰为取值于 `B` 的长度 `n` 环境。
 <!--ja-->
 構成可能集合 `B` と自然数 `n` に対し、本章は `L` の要素 `envSet n` を構成し、その要素がちょうど `B` に値を取る長さ `n` の環境であることを示す。
 <!--/-->
@@ -83,7 +83,7 @@ open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( module InfinitySet )
 open InfinitySet using ( #_ )
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 module ModelL = FOL.ZFModel 𝒮ʟ
 
@@ -102,7 +102,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--en-->
 `stageFor` finds one ordinal stage containing every member of any small family of constructible sets, providing the common ambient stage needed by separation.
 <!--zh-->
-`stageFor` 找到一个包含任意可构造集合小族所有成员的序数层，从而提供分离所需的共同外围层。
+`stageFor` 找到一个包含任意可构造集合小族所有元素的序数层，从而提供分离所需的共同外围层。
 <!--ja-->
 `stageFor` は構成可能集合からなる任意の小さい族の全要素を含む一つの順序数段階を見つけ、分出に必要な共通の周囲の段階を与える。
 <!--/-->
@@ -117,17 +117,17 @@ of the model.
 
 ```agda
 stageFor : (X : Type ℓ) (f : X → S)
-         → Σ[ β ∈ V ℓ ] (IsOrd β × ((x : X) → ⟨ fst (f x) ∈ Lset β ⟩))
+         → Σ[ β ∶ V ℓ ] (IsOrd β × ((x : X) → ⟨ (f x) .fst ∈ Lset β ⟩))
 stageFor X f = β , (oβ , mem)
   where
-  b = boundingOrd X (λ x → stage (fst (f x)) (f x .snd))
-        (λ x → stage-ord (fst (f x)) (f x .snd))
+  b = boundingOrd X (λ x → stage ((f x) .fst) (f x .snd))
+        (λ x → stage-ord ((f x) .fst) (f x .snd))
   β = b .fst
   oβ : IsOrd β
   oβ = b .snd .fst
-  mem : (x : X) → ⟨ fst (f x) ∈ Lset β ⟩
-  mem x = Lset-mono {α = β} {β = stage (fst (f x)) (f x .snd)} (b .snd .snd x)
-            (stage-mem (fst (f x)) (f x .snd))
+  mem : (x : X) → ⟨ (f x) .fst ∈ Lset β ⟩
+  mem x = Lset-mono {α = β} {β = stage ((f x) .fst) (f x .snd)} (b .snd .snd x)
+            (stage-mem ((f x) .fst) (f x .snd))
 ```
 
 <!--en-->
@@ -151,7 +151,7 @@ An environment over a set of `L` is a finite set of pairs of a numeral with a
 member, and a member of an element of `L` is an element of `L`, so the pairs are
 too and the stage lemma above closes it.
 <!--zh-->
-落在 `L` 的某集合之上的环境是由「数码与成员」之对组成的有穷集；而 `L` 之元素的成员仍是 `L` 的元素，故这些对也是，于是前一条层引理恰好适用于此。
+落在 `L` 的某集合之上的环境是由「数码与元素」之对组成的有穷集；而 `L` 之元素的元素仍是 `L` 的元素，故这些对也是，于是前一条层引理恰好适用于此。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -164,23 +164,23 @@ module _ (B : S) where
 
 ```agda
   private
-    ix : ⟪ fst B ⟫ → S
-    ix m = ⟪ fst B ⟫↪ m
-         , isL-trans (∈∈ₛ {a = ⟪ fst B ⟫↪ m} {b = fst B} .snd (∈ₛ⟪ fst B ⟫↪ m))
-             (snd B)
+    ix : ⟪ B .fst ⟫ → S
+    ix m = ⟪ B .fst ⟫↪ m
+         , isL-trans (∈∈ₛ {a = ⟪ B .fst ⟫↪ m} {b = B .fst} .snd (∈ₛ⟪ B .fst ⟫↪ m))
+             (B .snd)
 
   Ix : ℕ → Type ℓ
-  Ix n = Fin n → ⟪ fst B ⟫
+  Ix n = Fin n → ⟪ B .fst ⟫
 
   opaque
-    envSL : {n : ℕ} (g : Ix n) → ⟨ isL (env (λ i → fst (ix (g i)))) ⟩
-    envSL {n} g = envL β oβ (λ i → fst (ix (g i))) mem
+    envSL : {n : ℕ} (g : Ix n) → ⟨ isL (env (λ i → (ix (g i)) .fst)) ⟩
+    envSL {n} g = envL β oβ (λ i → (ix (g i)) .fst) mem
       where
       pairs : Lift {ℓ-zero} {ℓ} (Fin n) → S
       pairs i = prʟ (numeralL (toℕ (lower i))) (ix (g (lower i)))
 
-      sf : Σ[ b ∈ V ℓ ] (IsOrd b
-         × ((i : Lift {ℓ-zero} {ℓ} (Fin n)) → ⟨ fst (pairs i) ∈ Lset b ⟩))
+      sf : Σ[ b ∶ V ℓ ] (IsOrd b
+         × ((i : Lift {ℓ-zero} {ℓ} (Fin n)) → ⟨ (pairs i) .fst ∈ Lset b ⟩))
       sf = stageFor (Lift {ℓ-zero} {ℓ} (Fin n)) pairs
 
       β : V ℓ
@@ -189,14 +189,14 @@ module _ (B : S) where
       oβ : IsOrd β
       oβ = sf .snd .fst
 
-      mem : (i : Fin n) → ⟨ pr (# (toℕ i)) (fst (ix (g i))) ∈ Lset β ⟩
+      mem : (i : Fin n) → ⟨ pr (# (toℕ i)) ((ix (g i)) .fst) ∈ Lset β ⟩
       mem i = subst (λ w → ⟨ w ∈ Lset β ⟩)
         (prʟ-fst (numeralL (toℕ i)) (ix (g i))
           ∙ cong₂ pr (numeralL-fst (toℕ i)) refl)
         (sf .snd .snd (lift i))
 
   envS : {n : ℕ} → Ix n → S
-  envS g = env (λ i → fst (ix (g i))) , envSL g
+  envS g = env (λ i → (ix (g i)) .fst) , envSL g
 ```
 
 <!--en-->
@@ -210,7 +210,7 @@ module _ (B : S) where
 <!--en-->
 `envFo n` specializes `envOverAt` to the fixed length `n` and base set `B`; separation in the common stage defines `envSet n` and its membership equation.
 <!--zh-->
-`envFo n` 把 `envOverAt` 特化到固定长度 `n` 与基集合 `B`；在共同层中的分离定义 `envSet n` 及其成员等式。
+`envFo n` 把 `envOverAt` 特化到固定长度 `n` 与基集合 `B`；在共同层中的分离定义 `envSet n` 及其成员关系等式。
 <!--ja-->
 `envFo n` は `envOverAt` を固定された長さ `n` と基礎集合 `B` に特殊化し、共通の段階での分出が `envSet n` とその要素条件を定義する。
 <!--/-->
@@ -234,7 +234,7 @@ description as the chapter wrote it, which is worth more than saving them.
                  ∧̇ envOverAt (suc (suc zero)) (suc zero) zero) ))
 
   private
-    sf : (n : ℕ) → Σ[ β ∈ V ℓ ] (IsOrd β × ((g : Ix n) → ⟨ fst (envS g) ∈ Lset β ⟩))
+    sf : (n : ℕ) → Σ[ β ∶ V ℓ ] (IsOrd β × ((g : Ix n) → ⟨ (envS g) .fst ∈ Lset β ⟩))
     sf n = stageFor (Ix n) envS
 
     amb : (n : ℕ) → S
@@ -272,7 +272,7 @@ membership specification, which is `refl`{.Agda}; the domain is the only one tha
 does arithmetic, because saying the domain is the numeral `n` means saying that
 the indices below `n` are exactly the numerals below `n`.
 <!--zh-->
-四个合取项，而每一条都只是把那条描述对着「环境究竟是什么」读一遍。单值性与那两条包含关系直接由成员规格得出，而后者是 `refl`{.Agda}；只有定义域那一条需要算术，因为「定义域是数码 `n`」说的正是「`n` 以下的诸序号恰是 `n` 以下的诸数码」。
+四个合取项，而每一条都只是把那条描述对着「环境究竟是什么」读一遍。单值性与那两条包含关系直接由成员关系规格得出，而后者是 `refl`{.Agda}；只有定义域那一条需要算术，因为「定义域是数码 `n`」说的正是「`n` 以下的诸序号恰是 `n` 以下的诸数码」。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -285,17 +285,17 @@ the indices below `n` are exactly the numerals below `n`.
 
 ```agda
     private
-      out : (s : V ℓ) → ⟨ s ∈ fst (envS g) ⟩
-          → ∥ (Σ[ i ∈ Fin n ] (pr (# (toℕ i)) (fst (ix (g i))) ≡ s)) ∥₁
+      out : (s : V ℓ) → ⟨ s ∈ (envS g) .fst ⟩
+          → ∥ (Σ[ i ∶ Fin n ] (pr (# (toℕ i)) ((ix (g i)) .fst) ≡ s)) ∥₁
       out s = map₁ (λ { (li , e) → lower li , e })
 
-      into : (i : Fin n) → ⟨ pr (# (toℕ i)) (fst (ix (g i))) ∈ fst (envS g) ⟩
+      into : (i : Fin n) → ⟨ pr (# (toℕ i)) ((ix (g i)) .fst) ∈ (envS g) .fst ⟩
       into i = ∣ lift i , refl ∣₁
 
-      val∈ : (i : Fin n) → ⟨ fst (ix (g i)) ∈ fst B ⟩
-      val∈ i = ∈∈ₛ {a = ⟪ fst B ⟫↪ (g i)} {b = fst B} .snd (∈ₛ⟪ fst B ⟫↪ (g i))
+      val∈ : (i : Fin n) → ⟨ (ix (g i)) .fst ∈ B .fst ⟩
+      val∈ i = ∈∈ₛ {a = ⟪ B .fst ⟫↪ (g i)} {b = B .fst} .snd (∈ₛ⟪ B .fst ⟫↪ (g i))
 
-      δ : S ^ 3
+      δ : Vec S 3
       δ = B ∷ nn n ∷ envS g ∷ []
 
       E : Fin 3
@@ -306,40 +306,40 @@ the indices below `n` are exactly the numerals below `n`.
       where
       sv : ⟨ δ ⊨ svAt E ⟩
       sv = svAt-in E δ (λ x y y' p q →
-        rec₁ (setIsSet (fst y) (fst y'))
-          (λ { (i , ei) → rec₁ (setIsSet (fst y) (fst y'))
+        rec₁ (setIsSet (y .fst) (y' .fst))
+          (λ { (i , ei) → rec₁ (setIsSet (y .fst) (y' .fst))
             (λ { (j , ej) → sym (pr-inj ei .snd)
-               ∙ cong (λ k → fst (ix (g k)))
+               ∙ cong (λ k → (ix (g k)) .fst)
                    (inj-toℕ (#-inj′ (pr-inj ei .fst ∙ sym (pr-inj ej .fst))))
                ∙ pr-inj ej .snd })
-            (out (pr (fst x) (fst y')) q) })
-          (out (pr (fst x) (fst y)) p))
+            (out (pr (x .fst) (y' .fst)) q) })
+          (out (pr (x .fst) (y .fst)) p))
 
       dom : ⟨ δ ⊨ domAt E (suc zero) ⟩
       dom x = fwd , bwd
         where
-        fwd : ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩ → ⟨ fst x ∈ (# n) ⟩
-        fwd hd = rec₁ (snd (fst x ∈ (# n)))
-          (λ { (y , p) → rec₁ (snd (fst x ∈ (# n)))
+        fwd : ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩ → ⟨ x .fst ∈ (# n) ⟩
+        fwd hd = rec₁ ((x .fst ∈ (# n)) .snd)
+          (λ { (y , p) → rec₁ ((x .fst ∈ (# n)) .snd)
             (λ { (i , ei) → subst (λ w → ⟨ w ∈ (# n) ⟩) (pr-inj ei .fst)
                    (#mono (toℕ i) n (toℕ<n i)) })
-            (out (pr (fst x) (fst y)) p) })
+            (out (pr (x .fst) (y .fst)) p) })
           (subst ⟨_⟩ (inDomAt-adequate (suc E) zero (x ∷ δ)) hd)
 
-        bwd : ⟨ fst x ∈ (# n) ⟩ → ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩
+        bwd : ⟨ x .fst ∈ (# n) ⟩ → ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩
         bwd hx = subst ⟨_⟩ (sym (inDomAt-adequate (suc E) zero (x ∷ δ)))
           (map₁
             (λ { (m , m<n , e) →
               ix (g (fromℕ' n m m<n))
-              , subst (λ w → ⟨ pr w (fst (ix (g (fromℕ' n m m<n))))
-                                 ∈ fst (envS g) ⟩)
+              , subst (λ w → ⟨ pr w ((ix (g (fromℕ' n m m<n))) .fst)
+                                 ∈ (envS g) .fst ⟩)
                   (cong #_ (toFromId' n m m<n) ∙ sym e) (into (fromℕ' n m m<n)) })
-            (∈#-elim n (fst x) hx))
+            (∈#-elim n (x .fst) hx))
 
       vals : ⟨ δ ⊨ valuesInAt E zero ⟩
-      vals x y hp = rec₁ (snd (fst y ∈ fst B))
-        (λ { (i , ei) → subst (λ w → ⟨ w ∈ fst B ⟩) (pr-inj ei .snd) (val∈ i) })
-        (out (pr (fst x) (fst y))
+      vals x y hp = rec₁ ((y .fst ∈ B .fst) .snd)
+        (λ { (i , ei) → subst (λ w → ⟨ w ∈ B .fst ⟩) (pr-inj ei .snd) (val∈ i) })
+        (out (pr (x .fst) (y .fst))
           (subst ⟨_⟩ (appAt-adequate (suc (suc E)) (suc zero) zero (y ∷ x ∷ δ))
             hp))
 
@@ -349,7 +349,7 @@ the indices below `n` are exactly the numerals below `n`.
           (λ { (i , ei) → nn (toℕ i)
              , ( ix (g i)
                , ( #mono (toℕ i) n (toℕ<n i) , (val∈ i , sym ei) ) ) })
-          (out (fst s) s∈))
+          (out (s .fst) s∈))
 
     envSetIn : ⟨ (envS g ∷ []) ⊨ envFo n ⟩
     envSetIn = ∣ nn n , ∣ B , (refl , (refl , envOver)) ∣₁ ∣₁
@@ -360,7 +360,7 @@ the indices below `n` are exactly the numerals below `n`.
 <!--en-->
 ## Recovering an environment from a member
 <!--zh-->
-## 从成员恢复环境
+## 从元素恢复环境
 <!--ja-->
 ## 要素から環境を復元する
 <!--/-->
@@ -368,7 +368,7 @@ the indices below `n` are exactly the numerals below `n`.
 <!--en-->
 Conversely, the four `envOverAt` clauses for a member `x` determine a function `g : Fin n → ⟪ B ⟫`, and extensionality identifies `x` with `envS g`.
 <!--zh-->
-反过来，成员 `x` 满足的四条 `envOverAt` 子句确定函数 `g : Fin n → ⟪ B ⟫`，外延性再把 `x` 与 `envS g` 等同起来。
+反过来，元素 `x` 满足的四条 `envOverAt` 子句确定函数 `g : Fin n → ⟪ B ⟫`，外延性再把 `x` 与 `envS g` 等同起来。
 <!--ja-->
 逆に、要素 `x` が満たす `envOverAt` の四条件から関数 `g : Fin n → ⟪ B ⟫` が定まり、外延性によって `x` と `envS g` が同一視される。
 <!--/-->
@@ -392,7 +392,7 @@ Extensionality completes the proof: one direction comes from the entries and
 the other from the pairs conjunct, which is the conjunct without which
 unwanted elements could enter.
 <!--zh-->
-另一个方向也是四条子句从环境中读出被绑定变元时所需的；另有七条子句以较弱的形式使用它：子句绑定自己的周遭集合，只断言其成员恰为这些环境，因此使用该子句时必须把这项描述识别为**这个**集合。两种用途来自同一个恢复过程。这也解释了为何环境和三个槽位作为参数给出，而不固定为特定对象：各子句可以把它们放在自身框架要求的位置。满足该描述的集合是一个函数图。恢复这个函数是四个合取项唯一需要共同作用之处：定义域条件说明长度以下的每个序号都有条目，单值性说明条目至多一个，所以「该条目存在」是**命题**，可以消去定义域条件给出的截断。随后由隶属关系取得索引；这里无需截断，因为集合自身索引的纤维本来就是不截断的。
+另一个方向也是四条子句从环境中读出被绑定变元时所需的；另有七条子句以较弱的形式使用它：子句绑定自己的周遭集合，只断言其元素恰为这些环境，因此使用该子句时必须把这项描述识别为**这个**集合。两种用途来自同一个恢复过程。这也解释了为何环境和三个槽位作为参数给出，而不固定为特定对象：各子句可以把它们放在自身框架要求的位置。满足该描述的集合是一个函数图。恢复这个函数是四个合取项唯一需要共同作用之处：定义域条件说明长度以下的每个序号都有条目，单值性说明条目至多一个，所以「该条目存在」是**命题**，可以消去定义域条件给出的截断。随后由成员关系取得索引；这里无需截断，因为集合自身索引的纤维本来就是不截断的。
 
 外延性补全证明：一个方向来自诸条目，另一个来自「由诸对构成」那一条，而若缺了那一条，不需要的元素就会混进来。
 <!--/-->
@@ -400,8 +400,8 @@ unwanted elements could enter.
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Recover (n : ℕ) {k : ℕ} (γ : S ^ k) (Ei di bi : Fin k)
-    (qd : fst (lookup di γ) ≡ # n) (qb : fst (lookup bi γ) ≡ fst B)
+  module Recover (n : ℕ) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k)
+    (qd : (lookup di γ) .fst ≡ # n) (qb : (lookup bi γ) .fst ≡ B .fst)
     (h : ⟨ γ ⊨ envOverAt Ei di bi ⟩)
     where
 ```
@@ -414,12 +414,12 @@ unwanted elements could enter.
       e = lookup Ei γ
 
       Entry : Fin n → Type (ℓ-suc ℓ)
-      Entry i = Σ[ y ∈ S ] ⟨ pr (# (toℕ i)) (fst y) ∈ fst e ⟩
+      Entry i = Σ[ y ∶ S ] ⟨ pr (# (toℕ i)) (y .fst) ∈ e .fst ⟩
 
       isPropEntry : (i : Fin n) → isProp (Entry i)
       isPropEntry i (y , p) (y' , p') =
-        Σ≡Prop (λ w → snd (pr (# (toℕ i)) (fst w) ∈ fst e))
-          (Σ≡Prop (λ v → snd (isL v))
+        Σ≡Prop (λ w → (pr (# (toℕ i)) (w .fst) ∈ e .fst) .snd)
+          (Σ≡Prop (λ v → (isL v) .snd)
             (svAt-out Ei γ (envOver-sv Ei di bi γ h)
               (nn (toℕ i)) y y' p p'))
 
@@ -429,9 +429,9 @@ unwanted elements could enter.
           (nn (toℕ i)) (subst (λ z → ⟨ (# (toℕ i)) ∈ z ⟩) (sym qd)
             (#mono (toℕ i) n (toℕ<n i))))
 
-      fib : (i : Fin n) → Σ[ m ∈ ⟪ fst B ⟫ ] (⟪ fst B ⟫↪ m ≡ fst (entry i .fst))
-      fib i = ∈-asFiber {a = fst (entry i .fst)} {b = fst B}
-        (subst (λ z → ⟨ fst (entry i .fst) ∈ z ⟩) qb
+      fib : (i : Fin n) → Σ[ m ∶ ⟪ B .fst ⟫ ] (⟪ B .fst ⟫↪ m ≡ (entry i .fst) .fst)
+      fib i = ∈-asFiber {a = (entry i .fst) .fst} {b = B .fst}
+        (subst (λ z → ⟨ (entry i .fst) .fst ∈ z ⟩) qb
           (valuesInAt-out Ei bi γ (envOver-values Ei di bi γ h)
             (nn (toℕ i)) (entry i .fst) (entry i .snd)))
 
@@ -439,36 +439,36 @@ unwanted elements could enter.
     g i = fib i .fst
 
     private
-      val≡ : (i : Fin n) → fst (ix (g i)) ≡ fst (entry i .fst)
+      val≡ : (i : Fin n) → (ix (g i)) .fst ≡ (entry i .fst) .fst
       val≡ i = fib i .snd
 
-      fwd : (w : V ℓ) → ⟨ w ∈ fst (envS g) ⟩ → ⟨ w ∈ fst e ⟩
-      fwd w = rec₁ (snd (w ∈ fst e))
-        (λ { (li , q) → subst (λ z → ⟨ z ∈ fst e ⟩)
+      fwd : (w : V ℓ) → ⟨ w ∈ (envS g) .fst ⟩ → ⟨ w ∈ e .fst ⟩
+      fwd w = rec₁ ((w ∈ e .fst) .snd)
+        (λ { (li , q) → subst (λ z → ⟨ z ∈ e .fst ⟩)
                (cong (pr (# (toℕ (lower li)))) (sym (val≡ (lower li))) ∙ q)
                (entry (lower li) .snd) })
 
-      bwd : (w : V ℓ) → ⟨ w ∈ fst e ⟩ → ⟨ w ∈ fst (envS g) ⟩
+      bwd : (w : V ℓ) → ⟨ w ∈ e .fst ⟩ → ⟨ w ∈ (envS g) .fst ⟩
       bwd w hw = rec₁ squash₁
         (λ { (u , (v , (u∈ , (v∈ , eq)))) → rec₁ squash₁
           (λ { (m , (m<n , um)) →
             let i = fromℕ' n m m<n
-                iu : # (toℕ i) ≡ fst u
+                iu : # (toℕ i) ≡ u .fst
                 iu = cong #_ (toFromId' n m m<n) ∙ sym um
-                hv : ⟨ pr (# (toℕ i)) (fst v) ∈ fst e ⟩
-                hv = subst (λ z → ⟨ z ∈ fst e ⟩)
-                       (eq ∙ cong (λ z → pr z (fst v)) (sym iu)) hw
-                same : fst v ≡ fst (entry i .fst)
+                hv : ⟨ pr (# (toℕ i)) (v .fst) ∈ e .fst ⟩
+                hv = subst (λ z → ⟨ z ∈ e .fst ⟩)
+                       (eq ∙ cong (λ z → pr z (v .fst)) (sym iu)) hw
+                same : v .fst ≡ (entry i .fst) .fst
                 same = svAt-out Ei γ (envOver-sv Ei di bi γ h)
                          (nn (toℕ i)) v (entry i .fst) hv (entry i .snd)
             in ∣ lift i , cong (pr (# (toℕ i))) (val≡ i ∙ sym same)
-                        ∙ cong (λ z → pr z (fst v)) iu ∙ sym eq ∣₁ })
-          (∈#-elim n (fst u) (subst (λ z → ⟨ fst u ∈ z ⟩) qd u∈)) })
+                        ∙ cong (λ z → pr z (v .fst)) iu ∙ sym eq ∣₁ })
+          (∈#-elim n (u .fst) (subst (λ z → ⟨ u .fst ∈ z ⟩) qd u∈)) })
         (pairsIn-out Ei di bi γ
           (envOver-pairs Ei di bi γ h)
-          (w , isL-trans {x = fst e} {y = w} hw (snd e)) hw)
+          (w , isL-trans {x = e .fst} {y = w} hw (e .snd)) hw)
 
-    recovers : fst e ≡ fst (envS g)
+    recovers : e .fst ≡ (envS g) .fst
     recovers = extensionalV (λ w → ⇔toPath (bwd w) (fwd w))
 ```
 </div>
@@ -479,7 +479,7 @@ unwanted elements could enter.
     (sf n .snd .snd g , envSetIn g)
 
   envSet-out : (n : ℕ) (x : S) → ⟨ x ∈ˢ envSet n ⟩
-             → ∥ (Σ[ g ∈ Ix n ] (fst x ≡ fst (envS g))) ∥₁
+             → ∥ (Σ[ g ∶ Ix n ] (x .fst ≡ (envS g) .fst)) ∥₁
   envSet-out n x hx = rec₁ squash₁
     (λ { (d , hd) → map₁
       (λ { (b , (qd , (qb , hov))) →
@@ -528,7 +528,7 @@ sufficient. The recovery is written the same way, with the description's two
 constant slots left as parameters constrained by equations rather than written in,
 so that nothing substitutes underneath a satisfaction at a concrete environment.
 <!--zh-->
-`envSet`{.Agda} 是诸负子句取补集所在的那个周遭集合，而它双向可读：`envSet-in`{.Agda} 把载体之上的每个环境放进去，`envSet-out`{.Agda} 从任一成员恢复出「它是其图」的那个函数。后者正是四条子句在从环境读出被绑变元时所要的，也是唯一需要那条描述的四个合取项协同上阵的一条。
+`envSet`{.Agda} 是诸负子句取补集所在的那个周遭集合，而它双向可读：`envSet-in`{.Agda} 把载体之上的每个环境放进去，`envSet-out`{.Agda} 从任一元素恢复出「它是其图」的那个函数。后者正是四条子句在从环境读出被绑变元时所要的，也是唯一需要那条描述的四个合取项协同上阵的一条。
 
 这里记录两次测量，第二次把本书已有的一条规则说得更精确。把环境固定为具体值后证明第四个合取项，**十分钟仍未完成**；先在环境为**变元**时证明同一引理，再将其应用，耗时则几乎无法测出。沿充分性等式替换满足关系时，替换必须发生在自变量仍是变元之处；若写在具体元素上，归一化会展开整套绝对性结果以及这些元素的可构造性证书。只在构造处封装证书仍不足以避免这一点。恢复部分采用同样的写法：那条描述的两个常元槽保留为由等式约束的参数，而不固定为具体对象，因此不会在具体环境的满足关系之下发生替换。
 <!--/-->

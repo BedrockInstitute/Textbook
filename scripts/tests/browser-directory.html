@@ -12,6 +12,43 @@
   const button=selector=>root.querySelector(selector), view=()=>canvas.querySelector('svg').getAttribute('viewBox').split(' ').map(Number);
   check('interactive contents title',doc.querySelector('h1').textContent==='交互式目录');
   check('module tree removed, current route retained',!doc.querySelector('.modnav')&&doc.querySelector('.current-route'));
+  const routeLinks=[...doc.querySelectorAll('.current-route .route-nav [data-chapter]')];
+  const routeLink=id=>routeLinks.find(link=>link.dataset.chapter===id);
+  const routeStatus=id=>routeLink(id)?.parentElement.querySelector('.route-statuses');
+  check('every current-route chapter has reading and review icons',routeLinks.length>0&&routeLinks.every(link=>
+    link.parentElement.querySelector('.route-statuses .route-reading-status')&&
+    link.parentElement.querySelector('.route-statuses .route-review-status')&&
+    !link.contains(link.parentElement.querySelector('.route-statuses'))));
+  check('review icon comes before reading icon in each route link',routeLinks.every(link=>
+    [...link.parentElement.querySelector('.route-statuses').children].map(icon=>icon.classList[0]).join('|')===
+    'route-review-status|route-reading-status'));
+  check('compact status buttons keep original spacing outside chapter link hit regions',routeLinks.every(link=>{
+    const buttons=[...link.parentElement.querySelectorAll('.route-statuses > button')];
+    if(buttons.length!==2) return false;
+    const first=buttons[0].getBoundingClientRect();
+    const second=buttons[1].getBoundingClientRect();
+    const rem=parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
+    return Math.abs(first.width-rem)<1&&Math.abs(second.width-rem)<1&&
+      Math.abs(second.left-first.right-rem/4)<1&&
+      link.getBoundingClientRect().right<=first.left;
+  }));
+  check('sidebar statuses use prerequisites and human-review catalog data',
+    routeStatus('Base.Prelude')?.querySelector('.route-reading-status.is-available')&&
+    routeStatus('Base.Prelude')?.querySelector('.route-review-status.is-reviewed')&&
+    routeStatus('FOL.ZFStructure')?.querySelector('.route-reading-status.is-pending')&&
+    routeStatus('FOL.ZFStructure')?.querySelector('.route-review-status.is-unreviewed'));
+  if(win.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    check('sidebar status hover help is localized',
+      win.getComputedStyle(routeStatus('Base.Prelude').querySelector('.route-review-status'),'::after').content==='"已人工校阅"'&&
+      win.getComputedStyle(routeStatus('Base.Prelude').querySelector('.route-reading-status'),'::after').content==='"可以开始"');
+  }
+  const reviewButton=routeStatus('Base.Prelude').querySelector('.route-review-status');
+  const currentUrl=win.location.href;
+  reviewButton.click();
+  check('status tap opens help without chapter navigation',reviewButton.classList.contains('is-tip-open')&&
+    win.getComputedStyle(reviewButton,'::after').visibility==='visible'&&win.location.href===currentUrl);
+  doc.querySelector('article').click();
+  check('outside tap closes status help',!reviewButton.classList.contains('is-tip-open'));
   check('graph title matches tab',doc.querySelector('#tab-dependency-map').textContent===root.querySelector('h2').textContent);
   check('namespace default with every chapter',button('[data-depmap-layout]').value==='namespace'&&canvas.querySelectorAll('.depmap-node').length===120);
   check('secondary controls folded',!root.querySelector('.depmap-options').open);
@@ -40,6 +77,14 @@
   frame.style.width='390px';await delay(180);check('390px no page overflow',doc.documentElement.scrollWidth<=win.innerWidth+1);
   button('[data-depmap-fullscreen]').click();await delay(100);check('390px full-screen graph remains usable',canvas.clientHeight>=180&&doc.querySelector('dialog[open]').scrollWidth<=win.innerWidth+1);button('[data-depmap-fullscreen]').click();
   doc.querySelector('#tab-milestones').click();await delay(80);
+  check('Origin uses site brand for heading and document title',doc.querySelector('h1').textContent==='Bedrock' && doc.title==='Bedrock');
+  check('Origin tagline is plain text, not a definition',doc.querySelector('.book-tagline').textContent==='为 𝑉 的形而上学奠基' && !doc.querySelector('.book-tagline a'));
+  check('homepage lead replaces guide instructions',!doc.querySelector('[data-home-intro]').hidden && doc.querySelector('[data-guide-intro]').hidden);
+  for (const panel of ['reading-explorer','dependency-map','term-glossary']) {
+    doc.querySelector('#tab-'+panel).click();
+    check(panel+' uses interactive contents title',doc.querySelector('h1').textContent==='交互式目录' && doc.title==='交互式目录 · Bedrock' && doc.querySelector('[data-home-intro]').hidden);
+  }
+  doc.querySelector('#tab-milestones').click();
   check('Origin has Preface then Milestones', [...doc.querySelectorAll('#milestones h3')].map(e=>e.textContent).join('|')==='前言|里程碑');
   for(const name of ['SetChoice','LEM','ΩResizing'])check(name+' is linked in Origin prose',[...doc.querySelectorAll('#milestones .inline-ref[data-type]')].some(e=>e.textContent===name));
   for(const model of ['isZFModel','isZFCModel']){
@@ -58,12 +103,27 @@
     await until(()=>frame.contentDocument?.documentElement.lang===language && frame.contentDocument?.querySelector('#section-menu'));
     const d=frame.contentDocument, w=frame.contentWindow;
     await d.fonts.ready;
+    frame.style.maxWidth='none';
+    for(const width of [1280,1440,1512,1728]) {
+      frame.style.width=width+'px';await delay(120);
+      // This page was loaded in the preceding narrow iframe. Explicitly open
+      // the sidebar before measuring it; responsive/remembered collapse is valid.
+      if(d.body.classList.contains('nav-collapsed')) {
+        d.querySelector('#nav-toggle').click();await delay(250);
+      }
+      const sidebar=d.querySelector('#toc'), article=d.querySelector('article');
+      const side=sidebar.getBoundingClientRect(), body=article.getBoundingClientRect();
+      check(language+' '+width+' real chapter keeps an adaptive sidebar',w.getComputedStyle(sidebar).position==='sticky'&&side.width>=160&&side.width<=320);
+      check(language+' '+width+' long contents fit beside centered prose',sidebar.scrollWidth<=sidebar.clientWidth+1&&side.right<body.left&&Math.abs((body.left+body.right)/2-width/2)<1&&d.documentElement.scrollWidth<=width);
+    }
+    frame.style.maxWidth='';
     const recordLink=d.querySelector('article .term-ref[data-term="record-type"]'), recordIntro=d.querySelector('#term-record-type');
     check(language+' explicit record-type lookup precedes and links to its introduction',
       recordLink && recordIntro && recordLink.getAttribute('href').endsWith('#term-record-type') &&
       !!(recordLink.compareDocumentPosition(recordIntro)&w.Node.DOCUMENT_POSITION_FOLLOWING));
     for (const width of [1100,375]) {
-      frame.style.width=width+'px'; d.body.classList.remove('nav-collapsed');
+      frame.style.width=width+'px'; await delay(120);
+      d.body.classList.remove('nav-collapsed');
       d.body.classList.add('nav-open'); await delay(250);
       const branch=d.querySelector('#toc .toc-branch'), summary=branch.querySelector('summary'), title=summary.querySelector('a');
       // Do not scroll the article via scrollIntoView: its scrollspy may open

@@ -28,7 +28,7 @@ module L.Coding.DefinablePowerSet {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
@@ -93,7 +93,7 @@ and a lemma's worth of difference.
 <!--zh-->
 这就是整条路线为之存在的那一步。在它之前的每一章，构造的都是调用方**持有**的载体上的一个组件：`L` 的一个集合，在公式里被点名为常元。内部层级无法那样持有自己的层。它的图把层绑定起来，因为一个图不能点名它所定义的那个对象，而集合进入公式的唯一方式是被点名。故可定义幂集的描述必须能**在那层绑定之下**表述出来，其中载体只占周遭环境的一个位置，此外没有别的。
 
-那条描述所说的，就是这个算子本身。`u` 是载体的可定义幂集，其诸成员恰是「由一条公式在载体中定义出的那些集合」：仅仅存在载体之上的一个码 `c` 与一个取值 `v`，该取值就是满足关系那场递归在那个码处所记录的东西，而 `u` 的那个成员是「其单条目环境落在 `v` 中的载体诸成员」之集。三个合取项，而每一个都是某章早已给出的东西，只是读在一位上、不读在常元上。
+那条描述所说的，就是这个算子本身。`u` 是载体的可定义幂集，其诸元素恰是「由一条公式在载体中定义出的那些集合」：仅仅存在载体之上的一个码 `c` 与一个取值 `v`，该取值就是满足关系那场递归在那个码处所记录的东西，而 `u` 的那个元素是「其单条目环境落在 `v` 中的载体诸元素」之集。三个合取项，而每一个都是某章早已给出的东西，只是读在一位上、不读在常元上。
 
 有一处形状上的修正是必须的，值得在公式出现之前先讲。码与取值由**相邻的**两个存在量词绑定，中间不隔任何合取项。若中间隔一个合取项再嵌套，那两条假设就会落在不同的环境上，于是这条路线将平白多出一条它永远用不着的弱化引理：同一条公式、同样的合取项数目、同样的深度，差别恰好是多出一条引理。
 <!--/-->
@@ -106,7 +106,7 @@ open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( module InfinitySet )
 open InfinitySet using ( #_ )
 
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
@@ -147,9 +147,9 @@ finite functions and vectors the same statement walled a chapter at over eight
 minutes, and the chapter that met it wrote its two clauses by hand instead. This
 one does the same.
 <!--zh-->
-元数一处的可定义性，问的是一条公式对单个成员是否成立，而满足关系那场递归是在**环境**处作答的；把两者接起来的，正是「把那个成员指派给仅有的那一个变元」的环境。环境就是它的图，而长度为一的图只是一个对：数码零配上那个取值。
+元数一处的可定义性，问的是一条公式对单个元素是否成立，而满足关系那场递归是在**环境**处作答的；把两者接起来的，正是「把那个元素指派给仅有的那一个变元」的环境。环境就是它的图，而长度为一的图只是一个对：数码零配上那个取值。
 
-于是读式只有一行。「这一位上的集合，其成员恰是诸对 `(0, y)`」就是 `extAt`{.Agda} 施于标签读式，而标签读式本来就给出底集之间的那条等式，故这里完全不必再证任何关于对的事。
+于是读式只有一行。「这一位上的集合，其元素恰是诸对 `(0, y)`」就是 `extAt`{.Agda} 施于标签读式，而标签读式本来就给出底集之间的那条等式，故这里完全不必再证任何关于对的事。
 
 定义的两个方向都在那个单元素索引类型上手工写出，这是基于实测的取舍，而非风格偏好。把「属于一个单条目集合」解码回来，只需一次两分支的情形分析，其中一支不可能出现；若改走库里「有穷函数与向量」的路线，同一条陈述曾使某一章的处理耗时超过八分钟，遇到它的那一章于是改为手写两条子句。本章沿用这一做法。
 <!--/-->
@@ -165,7 +165,7 @@ envOneAt e y = extAt e (tagAtL zero 0 (suc y))
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {n : ℕ} (e y : Fin n) (γ : S ^ n) where
+module _ {n : ℕ} (e y : Fin n) (γ : Vec S n) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -176,44 +176,44 @@ module _ {n : ℕ} (e y : Fin n) (γ : S ^ n) where
     E = lookup e γ
 
     v : V ℓ
-    v = fst (lookup y γ)
+    v = (lookup y γ) .fst
 
-    readEntry : (z : S) → ⟨ fst z ∈ envOne v ⟩ → fst z ≡ pr (# 0) v
-    readEntry z = rec₁ (setIsSet (fst z) (pr (# 0) v))
+    readEntry : (z : S) → ⟨ z .fst ∈ envOne v ⟩ → z .fst ≡ pr (# 0) v
+    readEntry z = rec₁ (setIsSet (z .fst) (pr (# 0) v))
       (λ { (lift zero , q) → sym q ; (lift (suc ()) , _) })
 
-    entry∈ : (z : S) → fst z ≡ pr (# 0) v → ⟨ fst z ∈ envOne v ⟩
+    entry∈ : (z : S) → z .fst ≡ pr (# 0) v → ⟨ z .fst ∈ envOne v ⟩
     entry∈ z q = ∣ lift zero , sym q ∣₁
 
-  envOneAt-in : fst E ≡ envOne v → ⟨ γ ⊨ envOneAt e y ⟩
+  envOneAt-in : E .fst ≡ envOne v → ⟨ γ ⊨ envOneAt e y ⟩
   envOneAt-in q = extAt-in-both e (tagAtL zero 0 (suc y)) γ fwd bwd
     where
-    fwd : (z : S) → ⟨ fst z ∈ fst E ⟩ → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩
+    fwd : (z : S) → ⟨ z .fst ∈ E .fst ⟩ → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩
     fwd z z∈ = subst ⟨_⟩ (sym (tagAtL-adequate zero 0 (suc y) (z ∷ γ)))
-      (readEntry z (subst (λ w → ⟨ fst z ∈ w ⟩) q z∈))
+      (readEntry z (subst (λ w → ⟨ z .fst ∈ w ⟩) q z∈))
 
-    bwd : (z : S) → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩ → ⟨ fst z ∈ fst E ⟩
-    bwd z h = subst (λ w → ⟨ fst z ∈ w ⟩) (sym q)
+    bwd : (z : S) → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩ → ⟨ z .fst ∈ E .fst ⟩
+    bwd z h = subst (λ w → ⟨ z .fst ∈ w ⟩) (sym q)
       (entry∈ z (subst ⟨_⟩ (tagAtL-adequate zero 0 (suc y) (z ∷ γ)) h))
 
-  envOneAt-out : ⟨ γ ⊨ envOneAt e y ⟩ → fst E ≡ envOne v
+  envOneAt-out : ⟨ γ ⊨ envOneAt e y ⟩ → E .fst ≡ envOne v
   envOneAt-out h = extensionalV (λ w → ⇔toPath (sub₁ w) (sub₂ w))
     where
-    sub₁ : (w : V ℓ) → ⟨ w ∈ fst E ⟩ → ⟨ w ∈ envOne v ⟩
+    sub₁ : (w : V ℓ) → ⟨ w ∈ E .fst ⟩ → ⟨ w ∈ envOne v ⟩
     sub₁ w w∈ = entry∈ wS (subst ⟨_⟩
         (tagAtL-adequate zero 0 (suc y) (wS ∷ γ))
         (extAt-out e (tagAtL zero 0 (suc y)) γ h wS w∈))
       where
       wS : S
-      wS = w , isL-trans {x = fst E} {y = w} w∈ (snd E)
+      wS = w , isL-trans {x = E .fst} {y = w} w∈ (E .snd)
 
-    sub₂ : (w : V ℓ) → ⟨ w ∈ envOne v ⟩ → ⟨ w ∈ fst E ⟩
-    sub₂ w = rec₁ (snd (w ∈ fst E))
+    sub₂ : (w : V ℓ) → ⟨ w ∈ envOne v ⟩ → ⟨ w ∈ E .fst ⟩
+    sub₂ w = rec₁ ((w ∈ E .fst) .snd)
         (λ { (lift zero , q) →
-               subst (λ u → ⟨ u ∈ fst E ⟩) (keyOf-fst 0 (lookup y γ) ∙ q) hasKey
+               subst (λ u → ⟨ u ∈ E .fst ⟩) (keyOf-fst 0 (lookup y γ) ∙ q) hasKey
            ; (lift (suc ()) , _) })
       where
-      hasKey : ⟨ fst (keyOf 0 (lookup y γ)) ∈ fst E ⟩
+      hasKey : ⟨ (keyOf 0 (lookup y γ)) .fst ∈ E .fst ⟩
       hasKey = extAt-in e (tagAtL zero 0 (suc y)) γ h (keyOf 0 (lookup y γ))
         (subst ⟨_⟩
           (sym (tagAtL-adequate zero 0 (suc y) (keyOf 0 (lookup y γ) ∷ γ)))
@@ -254,9 +254,9 @@ Its two directions are `extAt`{.Agda}'s own two, and the existential inside the
 condition is read by the previous section. Nothing here inspects the value, which
 is why this section knows nothing about codes.
 <!--zh-->
-单独取出第三个合取项来看，它涉及三样东西：那个成员、载体，以及满足关系递归所记录的取值。它说的是：那个成员恰是「其单条目环境落在该取值之中」的那些载体成员之集，也就是把可定义子集逐字写出，只是用递归取值代替了满足关系。
+单独取出第三个合取项来看，它涉及三样东西：那个元素、载体，以及满足关系递归所记录的取值。它说的是：那个元素恰是「其单条目环境落在该取值之中」的那些载体元素之集，也就是把可定义子集逐字写出，只是用递归取值代替了满足关系。
 
-那个条件是一个合取而非单独一条子句，因为「属于载体」这一点不能由其余部分推出。递归取值的成员是一个环境，不是载体的子集，故仅凭后半句，对那个成员来自何处毫无说明；可定义子集本就取自载体，公式必须把这一点明确说出。
+那个条件是一个合取而非单独一条子句，因为「属于载体」这一点不能由其余部分推出。递归取值的元素是一个环境，不是载体的子集，故仅凭后半句，对那个元素来自何处毫无说明；可定义子集本就取自载体，公式必须把这一点明确说出。
 
 它的两个方向就是 `extAt`{.Agda} 自身的两个方向，条件中的存在量词由上一节读出。这里的任何步骤都不去查看那个取值，正因如此，本节无须涉及码的具体内容。
 <!--/-->
@@ -271,7 +271,7 @@ DefinesAt x w v = extAt x ( (var zero ∈̇ var (suc w))
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {n : ℕ} (x w v : Fin n) (γ : S ^ n) where
+module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -285,43 +285,43 @@ module _ {n : ℕ} (x w v : Fin n) (γ : S ^ n) where
     body = (var zero ∈̇ var (suc w)) ∧̇ inner
 
     Holds : S → Type (ℓ-suc ℓ)
-    Holds z = ⟨ fst z ∈ fst (lookup w γ) ⟩
-              × ⟨ envOne (fst z) ∈ fst (lookup v γ) ⟩
+    Holds z = ⟨ z .fst ∈ (lookup w γ) .fst ⟩
+              × ⟨ envOne (z .fst) ∈ (lookup v γ) .fst ⟩
 
     readInner : (z : S) → ⟨ (z ∷ γ) ⊨ inner ⟩
-              → ⟨ envOne (fst z) ∈ fst (lookup v γ) ⟩
-    readInner z = rec₁ (snd (envOne (fst z) ∈ fst (lookup v γ))) step
+              → ⟨ envOne (z .fst) ∈ (lookup v γ) .fst ⟩
+    readInner z = rec₁ ((envOne (z .fst) ∈ (lookup v γ) .fst) .snd) step
       where
-      step : Σ[ E ∈ S ] ⟨ (E ∷ z ∷ γ)
+      step : Σ[ E ∶ S ] ⟨ (E ∷ z ∷ γ)
                ⊨ (envOneAt zero (suc zero) ∧̇ (var zero ∈̇ var (suc (suc v)))) ⟩
-           → ⟨ envOne (fst z) ∈ fst (lookup v γ) ⟩
-      step (E , (hE , E∈)) = subst (λ u → ⟨ u ∈ fst (lookup v γ) ⟩)
+           → ⟨ envOne (z .fst) ∈ (lookup v γ) .fst ⟩
+      step (E , (hE , E∈)) = subst (λ u → ⟨ u ∈ (lookup v γ) .fst ⟩)
         (envOneAt-out zero (suc zero) (E ∷ z ∷ γ) hE) E∈
 
-    fillInner : (z : S) → ⟨ envOne (fst z) ∈ fst (lookup v γ) ⟩
+    fillInner : (z : S) → ⟨ envOne (z .fst) ∈ (lookup v γ) .fst ⟩
               → ⟨ (z ∷ γ) ⊨ inner ⟩
     fillInner z h =
       ∣ E , (envOneAt-in zero (suc zero) (E ∷ z ∷ γ) refl , h) ∣₁
       where
       E : S
-      E = envOne (fst z)
-        , isL-trans {x = fst (lookup v γ)} {y = envOne (fst z)} h
-            (snd (lookup v γ))
+      E = envOne (z .fst)
+        , isL-trans {x = (lookup v γ) .fst} {y = envOne (z .fst)} h
+            ((lookup v γ) .snd)
 
   DefinesAt-out : ⟨ γ ⊨ DefinesAt x w v ⟩
-                → (z : S) → ⟨ fst z ∈ fst (lookup x γ) ⟩ → Holds z
+                → (z : S) → ⟨ z .fst ∈ (lookup x γ) .fst ⟩ → Holds z
   DefinesAt-out h z z∈ = hz .fst , readInner z (hz .snd)
     where
     hz : ⟨ (z ∷ γ) ⊨ body ⟩
     hz = extAt-out x body γ h z z∈
 
   DefinesAt-in : ⟨ γ ⊨ DefinesAt x w v ⟩
-               → (z : S) → Holds z → ⟨ fst z ∈ fst (lookup x γ) ⟩
+               → (z : S) → Holds z → ⟨ z .fst ∈ (lookup x γ) .fst ⟩
   DefinesAt-in h z (hw , hv) =
     extAt-in x body γ h z (hw , fillInner z hv)
 
-  DefinesAt-both : ((z : S) → ⟨ fst z ∈ fst (lookup x γ) ⟩ → Holds z)
-                 → ((z : S) → Holds z → ⟨ fst z ∈ fst (lookup x γ) ⟩)
+  DefinesAt-both : ((z : S) → ⟨ z .fst ∈ (lookup x γ) .fst ⟩ → Holds z)
+                 → ((z : S) → Holds z → ⟨ z .fst ∈ (lookup x γ) .fst ⟩)
                  → ⟨ γ ⊨ DefinesAt x w v ⟩
   DefinesAt-both f g = extAt-in-both x body γ
     (λ z z∈ → f z z∈ .fst , fillInner z (f z z∈ .snd))
@@ -376,24 +376,24 @@ module _ (A : S) where
 <div class="submodule-fold-content">
 
 ```agda
-  codeAt-in : ∀ {n} (c w : Fin n) (γ : S ^ n)
-            → fst (lookup w γ) ≡ fst A
-            → (ψ : Formula ⟪ fst A ⟫ 1) → fst (lookup c γ) ≡ fst (keyS A ψ)
+  codeAt-in : ∀ {n} (c w : Fin n) (γ : Vec S n)
+            → (lookup w γ) .fst ≡ A .fst
+            → (ψ : Formula ⟪ A .fst ⟫ 1) → (lookup c γ) .fst ≡ (keyS A ψ) .fst
             → ⟨ γ ⊨ isCodeAt c w ⟩
   codeAt-in c w γ qw ψ qc =
     keyArityAtL-in c 1 γ (codeS A ψ) qc , witnessAt-in A w c γ ψ qw qc
 
-  codeAt-out : ∀ {n} (c w : Fin n) (γ : S ^ n)
-             → fst (lookup w γ) ≡ fst A
+  codeAt-out : ∀ {n} (c w : Fin n) (γ : Vec S n)
+             → (lookup w γ) .fst ≡ A .fst
              → ⟨ γ ⊨ isCodeAt c w ⟩
-             → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ]
-                   (fst (lookup c γ) ≡ fst (keyS A ψ))) ∥₁
+             → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ]
+                   ((lookup c γ) .fst ≡ (keyS A ψ) .fst)) ∥₁
   codeAt-out c w γ qw (hk , hw) =
     rec₁ squash₁ step (keyArityAtL-out c 1 γ hk)
     where
-    step : Σ[ z ∈ S ] (fst (lookup c γ) ≡ pr (# 1) (fst z))
-         → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ]
-               (fst (lookup c γ) ≡ fst (keyS A ψ))) ∥₁
+    step : Σ[ z ∶ S ] ((lookup c γ) .fst ≡ pr (# 1) (z .fst))
+         → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ]
+               ((lookup c γ) .fst ≡ (keyS A ψ) .fst)) ∥₁
     step (z , qz) = witnessAt-out A w c γ qw hw 1 z qz
 ```
 </div>
@@ -410,7 +410,7 @@ module _ (A : S) where
 <!--en-->
 Given a formula over members of the carrier stored at `w`, `graphAt-holds` supplies its formula key and uniform satisfaction value in the graph, while `graphAt-unique` proves that this value is unique.
 <!--zh-->
-给定一条公式，其常元取自槽位 `w` 中载体的成员，`graphAt-holds` 在图中给出该公式的键与一致满足关系的取值，`graphAt-unique` 则证明此取值唯一。
+给定一条公式，其常元取自槽位 `w` 中载体的元素，`graphAt-holds` 在图中给出该公式的键与一致满足关系的取值，`graphAt-unique` 则证明此取值唯一。
 <!--ja-->
 スロット `w` にある台の要素を定数とする論理式について、`graphAt-holds` はグラフ内の論理式の鍵と一様な充足関係の値を与え、`graphAt-unique` はその値の一意性を示す。
 <!--/-->
@@ -444,13 +444,13 @@ module _ (B : S) where
 
 ```agda
   private
-    toB : ∀ {n} → Formula ⟪ fst B ⟫ n → Formula S n
+    toB : ∀ {n} → Formula ⟪ B .fst ⟫ n → Formula S n
     toB = mapFo (asConst B)
 
-  graphAt-holds : ∀ {m n} (ψ : Formula ⟪ fst B ⟫ m) (w c v : Fin n) (γ : S ^ n)
-                → fst (lookup w γ) ≡ fst B
-                → fst (lookup c γ) ≡ fst (keyʟ (toB ψ))
-                → fst (lookup v γ) ≡ fst (Sat B (toB ψ))
+  graphAt-holds : ∀ {m n} (ψ : Formula ⟪ B .fst ⟫ m) (w c v : Fin n) (γ : Vec S n)
+                → (lookup w γ) .fst ≡ B .fst
+                → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
+                → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
                 → ⟨ γ ⊨ satGraphAt w c v ⟩
   graphAt-holds {m} {n} ψ w c v γ qw qc qv = graphAt-in w c v γ
     ∣ numν
@@ -471,26 +471,26 @@ module _ (B : S) where
     φ : Formula S m
     φ = toB ψ
 
-    entry : ⟨ pr (fst (lookup c γ)) (fst (lookup v γ)) ∈ fst (satTable B φ) ⟩
-    entry = subst2 (λ a b → ⟨ pr a b ∈ fst (satTable B φ) ⟩)
+    entry : ⟨ pr ((lookup c γ) .fst) ((lookup v γ) .fst) ∈ (satTable B φ) .fst ⟩
+    entry = subst2 (λ a b → ⟨ pr a b ∈ (satTable B φ) .fst ⟩)
       (sym qc) (sym qv) (entry-in B φ)
 
-  graphAt-unique : ∀ {m n} (ψ : Formula ⟪ fst B ⟫ m) (w c v : Fin n) (γ : S ^ n)
-                 → fst (lookup w γ) ≡ fst B
-                 → fst (lookup c γ) ≡ fst (keyʟ (toB ψ))
+  graphAt-unique : ∀ {m n} (ψ : Formula ⟪ B .fst ⟫ m) (w c v : Fin n) (γ : Vec S n)
+                 → (lookup w γ) .fst ≡ B .fst
+                 → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
                  → ⟨ γ ⊨ satGraphAt w c v ⟩
-                 → fst (lookup v γ) ≡ fst (Sat B (toB ψ))
+                 → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
   graphAt-unique {m} {n} ψ w c v γ qw qc h =
-    rec₁ (setIsSet (fst (lookup v γ)) (fst (Sat B (toB ψ)))) step
+    rec₁ (setIsSet ((lookup v γ) .fst) ((Sat B (toB ψ)) .fst)) step
       (graphAt-out w c v γ h)
     where
-    step : GraphWitAt w c v γ → fst (lookup v γ) ≡ fst (Sat B (toB ψ))
+    step : GraphWitAt w c v γ → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
     step (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12)))))))))))
       = SatSoundC.pinned Ti Bi Ci Ei NN (ev ν E C T b γ) B (eb ∙ qw) tg hE hc h12
-          ψ (subst (λ u → ⟨ u ∈ fst C ⟩) (qc ∙ sym (keyBridge B ψ))
+          ψ (subst (λ u → ⟨ u ∈ C .fst ⟩) (qc ∙ sym (keyBridge B ψ))
                (domAt-out Ti Ci (ev ν E C T b γ) hd (lookup c γ) (lookup v γ) ha))
           (lookup v γ)
-          (subst (λ u → ⟨ pr u (fst (lookup v γ)) ∈ fst T ⟩)
+          (subst (λ u → ⟨ pr u ((lookup v γ) .fst) ∈ T .fst ⟩)
              (qc ∙ sym (keyBridge B ψ)) ha)
 ```
 </div>
@@ -507,7 +507,7 @@ module _ (B : S) where
 <!--en-->
 `DefAt u w` says that every member of `u` is defined over the carrier at `w` by some one-variable code and its graph value. `DefOK` records the constructibility condition required to interpret this description for a general carrier.
 <!--zh-->
-`DefAt u w` 表示 `u` 的每个成员都由某个单自由变元编码及其图中取值在槽位 `w` 的载体上定义。`DefOK` 记录对一般载体解释该描述所需的可构造性条件。
+`DefAt u w` 表示 `u` 的每个元素都由某个单自由变元编码及其图中取值在槽位 `w` 的载体上定义。`DefOK` 记录对一般载体解释该描述所需的可构造性条件。
 <!--ja-->
 `DefAt u w` は、`u` の各要素が、スロット `w` の台上で自由変数一つのコードとそのグラフ値によって定義されることを表す。`DefOK` は一般の台でこの記述を解釈するために必要な構成可能性の条件を記録する。
 <!--/-->
@@ -539,7 +539,7 @@ would have needed is implied by its own hypothesis.
 
 那个旁条件关乎对象语言的量词能取到哪些对象。描述里的每个存在量词都在 `L` 上取值，故这条描述所刻画的集合只能包含可构造集。若载体的某个可定义子集不可构造，这条描述仍会被满足，只是满足它的将是「诸可构造者之集」，于是它对一个并非可定义幂集的东西成立。`DefOK`{.Agda} 所说的正是这一缺口不会出现。
 
-能在调用处取得载体的调用方无须**写出**这样的条件，因为持有载体的调用方同时掌握关于它的定理。处于一位上的载体则是周遭环境放在那里的任何东西，在那层绑定之下没有关于它的定理可用，故这个条件必须作为假设随证明传递，并在该位被填上之处解除。这个条件只附加在消去那一半：引入方向被给定 `u` **就是**可定义幂集，且 `u` 是 `L` 的元素，故其成员本就可构造，它本会需要的那个条件由它自身的假设蕴含。
+能在调用处取得载体的调用方无须**写出**这样的条件，因为持有载体的调用方同时掌握关于它的定理。处于一位上的载体则是周遭环境放在那里的任何东西，在那层绑定之下没有关于它的定理可用，故这个条件必须作为假设随证明传递，并在该位被填上之处解除。这个条件只附加在消去那一半：引入方向被给定 `u` **就是**可定义幂集，且 `u` 是 `L` 的元素，故其元素本就可构造，它本会需要的那个条件由它自身的假设蕴含。
 <!--/-->
 
 ```agda
@@ -556,7 +556,7 @@ DefAt : ∀ {n} → Fin n → Fin n → Formula S n
 DefAt u w = extAt u (∃̇ (∃̇ (DefBody w)))
 
 DefOK : S → Type (ℓ-suc ℓ)
-DefOK A = (x : V ℓ) → ⟨ x ∈ 𝒟ₒ (fst A) ⟩ → ⟨ isL x ⟩
+DefOK A = (x : V ℓ) → ⟨ x ∈ 𝒟ₒ (A .fst) ⟩ → ⟨ isL x ⟩
 ```
 
 <!--en-->
@@ -601,34 +601,34 @@ module _ (A : S) where
 <div class="submodule-fold-content">
 
 ```agda
-  private module DA = DefOf (fst A)
+  private module DA = DefOf (A .fst)
 
   private
-    toS : Formula ⟪ fst A ⟫ 1 → Formula S 1
+    toS : Formula ⟪ A .fst ⟫ 1 → Formula S 1
     toS ψ = mapFo (asConst A) ψ
 
-    defined-membership : (ψ : Formula ⟪ fst A ⟫ 1) (y : V ℓ)
+    defined-membership : (ψ : Formula ⟪ A .fst ⟫ 1) (y : V ℓ)
                        → (y ∈ DA.defSet ψ)
-                       ≡ ((y ∈ fst A) ⊓ (envOne y ∈ fst (Sat A (toS ψ))))
+                       ≡ ((y ∈ A .fst) ⊓ (envOne y ∈ (Sat A (toS ψ)) .fst))
     defined-membership ψ y = ⇔toPath out inn
       where
-      at : ⟨ y ∈ fst A ⟩ → (y ∈ DA.defSet ψ) ≡ (envOne y ∈ fst (Sat A (toS ψ)))
+      at : ⟨ y ∈ A .fst ⟩ → (y ∈ DA.defSet ψ) ≡ (envOne y ∈ (Sat A (toS ψ)) .fst)
       at hy = cong (λ u → u ∈ DA.defSet ψ) (sym e)
-        ∙ defSet-Sat A ψ m ∙ cong (λ u → envOne u ∈ fst (Sat A (toS ψ))) e
+        ∙ defSet-Sat A ψ m ∙ cong (λ u → envOne u ∈ (Sat A (toS ψ)) .fst) e
         where
-        m = ∈-asFiber {a = y} {b = fst A} hy .fst
-        e = ∈-asFiber {a = y} {b = fst A} hy .snd
-      out : ⟨ y ∈ DA.defSet ψ ⟩ → ⟨ y ∈ fst A ⟩ × ⟨ envOne y ∈ fst (Sat A (toS ψ)) ⟩
+        m = ∈-asFiber {a = y} {b = A .fst} hy .fst
+        e = ∈-asFiber {a = y} {b = A .fst} hy .snd
+      out : ⟨ y ∈ DA.defSet ψ ⟩ → ⟨ y ∈ A .fst ⟩ × ⟨ envOne y ∈ (Sat A (toS ψ)) .fst ⟩
       out h = DA.defSet⊆A ψ y h , subst ⟨_⟩ (at (DA.defSet⊆A ψ y h)) h
-      inn : ⟨ y ∈ fst A ⟩ × ⟨ envOne y ∈ fst (Sat A (toS ψ)) ⟩ → ⟨ y ∈ DA.defSet ψ ⟩
+      inn : ⟨ y ∈ A .fst ⟩ × ⟨ envOne y ∈ (Sat A (toS ψ)) .fst ⟩ → ⟨ y ∈ DA.defSet ψ ⟩
       inn (hy , h) = subst ⟨_⟩ (sym (at hy)) h
 
-  fill : ∀ {n} (w : Fin n) (γ : S ^ n) → fst (lookup w γ) ≡ fst A
-       → (z : S) (ψ : Formula ⟪ fst A ⟫ 1) → DA.defSet ψ ≡ fst z
+  fill : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
+       → (z : S) (ψ : Formula ⟪ A .fst ⟫ 1) → DA.defSet ψ ≡ z .fst
        → ⟨ (Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ) ⊨ DefBody w ⟩
   fill {n} w γ qw z ψ qz = hcode , (hgraph , hdef)
     where
-    δ : S ^ (suc (suc (suc n)))
+    δ : Vec S (suc (suc (suc n)))
     δ = Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ
 
     hcode : ⟨ δ ⊨ isCodeAt (suc zero) (sh3 w) ⟩
@@ -639,55 +639,55 @@ module _ (A : S) where
                (keyBridge A ψ) refl
 
     Holds : S → Type (ℓ-suc ℓ)
-    Holds y = ⟨ fst y ∈ fst (lookup w γ) ⟩
-              × ⟨ envOne (fst y) ∈ fst (Sat A (toS ψ)) ⟩
+    Holds y = ⟨ y .fst ∈ (lookup w γ) .fst ⟩
+              × ⟨ envOne (y .fst) ∈ (Sat A (toS ψ)) .fst ⟩
 
-    agrees : (y : S) → (fst y ∈ fst z)
-           ≡ ((fst y ∈ fst (lookup w γ)) ⊓ (envOne (fst y) ∈ fst (Sat A (toS ψ))))
-    agrees y = cong (λ X → fst y ∈ X) (sym qz)
-      ∙ defined-membership ψ (fst y)
-      ∙ cong (λ X → (fst y ∈ X) ⊓ (envOne (fst y) ∈ fst (Sat A (toS ψ)))) (sym qw)
+    agrees : (y : S) → (y .fst ∈ z .fst)
+           ≡ ((y .fst ∈ (lookup w γ) .fst) ⊓ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst))
+    agrees y = cong (λ X → y .fst ∈ X) (sym qz)
+      ∙ defined-membership ψ (y .fst)
+      ∙ cong (λ X → (y .fst ∈ X) ⊓ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst)) (sym qw)
 
-    into : (y : S) → ⟨ fst y ∈ fst z ⟩ → Holds y
+    into : (y : S) → ⟨ y .fst ∈ z .fst ⟩ → Holds y
     into y = subst ⟨_⟩ (agrees y)
 
-    back : (y : S) → Holds y → ⟨ fst y ∈ fst z ⟩
+    back : (y : S) → Holds y → ⟨ y .fst ∈ z .fst ⟩
     back y = subst ⟨_⟩ (sym (agrees y))
 
     hdef : ⟨ δ ⊨ DefinesAt (suc (suc zero)) (sh3 w) zero ⟩
     hdef = DefinesAt-both (suc (suc zero)) (sh3 w) zero δ into back
 
-  read : ∀ {n} (w : Fin n) (γ : S ^ n) → fst (lookup w γ) ≡ fst A
+  read : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
        → (z c v : S) → ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩
-       → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)) ∥₁
+       → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥₁
   read {n} w γ qw z c v (hcode , (hgraph , hdef)) =
     rec₁ squash₁ step (codeAt-out A (suc zero) (sh3 w) δ qw hcode)
     where
-    δ : S ^ (suc (suc (suc n)))
+    δ : Vec S (suc (suc (suc n)))
     δ = v ∷ c ∷ z ∷ γ
 
-    step : Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (fst c ≡ fst (keyS A ψ))
-         → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)) ∥₁
+    step : Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (c .fst ≡ (keyS A ψ) .fst)
+         → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥₁
     step (ψ , qc) = ∣ ψ , extensionalV (λ y → ⇔toPath (into y) (back y)) ∣₁
       where
-      qv : fst v ≡ fst (Sat A (toS ψ))
+      qv : v .fst ≡ (Sat A (toS ψ)) .fst
       qv = graphAt-unique A ψ (sh3 w) (suc zero) zero δ qw
              (qc ∙ keyBridge A ψ) hgraph
 
-      into : (y : V ℓ) → ⟨ y ∈ DA.defSet ψ ⟩ → ⟨ y ∈ fst z ⟩
+      into : (y : V ℓ) → ⟨ y ∈ DA.defSet ψ ⟩ → ⟨ y ∈ z .fst ⟩
       into y hy = DefinesAt-in (suc (suc zero)) (sh3 w) zero δ hdef
-        (y , isL-trans (DA.defSet⊆A ψ y hy) (snd A))
+        (y , isL-trans (DA.defSet⊆A ψ y hy) (A .snd))
         (subst (λ X → ⟨ y ∈ X ⟩) (sym qw) (h .fst)
         , subst (λ X → ⟨ envOne y ∈ X ⟩) (sym qv) (h .snd))
         where h = subst ⟨_⟩ (defined-membership ψ y) hy
 
-      back : (y : V ℓ) → ⟨ y ∈ fst z ⟩ → ⟨ y ∈ DA.defSet ψ ⟩
+      back : (y : V ℓ) → ⟨ y ∈ z .fst ⟩ → ⟨ y ∈ DA.defSet ψ ⟩
       back y hy = subst ⟨_⟩ (sym (defined-membership ψ y))
         (subst (λ X → ⟨ y ∈ X ⟩) qw (h .fst)
         , subst (λ X → ⟨ envOne y ∈ X ⟩) qv (h .snd))
         where
         h = DefinesAt-out (suc (suc zero)) (sh3 w) zero δ hdef
-          (y , isL-trans hy (snd z)) hy
+          (y , isL-trans hy (z .snd)) hy
 ```
 
 <!--en-->
@@ -716,71 +716,71 @@ condition is for, since a set the description holds of has to be re-entered
 member by member, and each member either is an element of `L` or is absent
 altogether.
 <!--zh-->
-装配与描述是处理逐成员情形的两半，两种读法就是把它们分别放到 `extAt`{.Agda} 自身的两个方向上。引入方向说：可定义幂集满足这条描述，即它的每个成员都是一个可定义子集，而那三个合取项由「定义它的那条公式」给出。消去方向说：别的东西都不满足；这里正是那个旁条件起作用的地方，因为一个满足描述的集合要逐成员地重新进入，而每个成员要么是 `L` 的元素，要么根本不在其中。
+装配与描述是处理逐元素情形的两半，两种读法就是把它们分别放到 `extAt`{.Agda} 自身的两个方向上。引入方向说：可定义幂集满足这条描述，即它的每个元素都是一个可定义子集，而那三个合取项由「定义它的那条公式」给出。消去方向说：别的东西都不满足；这里正是那个旁条件起作用的地方，因为一个满足描述的集合要逐元素地重新进入，而每个元素要么是 `L` 的元素，要么根本不在其中。
 <!--/-->
 
 ```agda
   private
-    describe : ∀ {n} (w : Fin n) (γ : S ^ n) → fst (lookup w γ) ≡ fst A
+    describe : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
              → (z : S) → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩
-             → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)) ∥₁
+             → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥₁
     describe w γ qw z = rec₁ squash₁ viaCode
       where
       Target : Type (ℓ-suc ℓ)
-      Target = ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)) ∥₁
+      Target = ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥₁
 
       viaValue : (c : S)
-               → Σ[ v ∈ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩ → Target
+               → Σ[ v ∶ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩ → Target
       viaValue c (v , hv) = read w γ qw z c v hv
 
-      viaCode : Σ[ c ∈ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (DefBody w) ⟩ → Target
+      viaCode : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (DefBody w) ⟩ → Target
       viaCode (c , hc) = rec₁ squash₁ (viaValue c) hc
 
-    assemble : ∀ {n} (w : Fin n) (γ : S ^ n) → fst (lookup w γ) ≡ fst A
+    assemble : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
              → (z : S)
-             → ∥ (Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)) ∥₁
+             → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥₁
              → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩
-    assemble w γ qw z = rec₁ (snd ((z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)))) step
+    assemble w γ qw z = rec₁ (((z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w))) .snd) step
       where
-      step : Σ[ ψ ∈ Formula ⟪ fst A ⟫ 1 ] (DA.defSet ψ ≡ fst z)
+      step : Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)
            → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩
       step (ψ , qψ) = ∣ keyS A ψ , ∣ Sat A (toS ψ) , fill w γ qw z ψ qψ ∣₁ ∣₁
 
-  DefAt-in : ∀ {n} (u w : Fin n) (γ : S ^ n)
-           → fst (lookup w γ) ≡ fst A
-           → fst (lookup u γ) ≡ 𝒟ₒ (fst A)
+  DefAt-in : ∀ {n} (u w : Fin n) (γ : Vec S n)
+           → (lookup w γ) .fst ≡ A .fst
+           → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
            → ⟨ γ ⊨ DefAt u w ⟩
   DefAt-in {n} u w γ qw qu = extAt-in-both u Φ γ f g
     where
     Φ : Formula S (suc n)
     Φ = ∃̇ (∃̇ (DefBody w))
 
-    f : (z : S) → ⟨ fst z ∈ fst (lookup u γ) ⟩ → ⟨ (z ∷ γ) ⊨ Φ ⟩
+    f : (z : S) → ⟨ z .fst ∈ (lookup u γ) .fst ⟩ → ⟨ (z ∷ γ) ⊨ Φ ⟩
     f z z∈ = assemble w γ qw z
-      (𝒟ₒ-inv (fst A) (fst z) (subst (λ X → ⟨ fst z ∈ X ⟩) qu z∈))
+      (𝒟ₒ-inv (A .fst) (z .fst) (subst (λ X → ⟨ z .fst ∈ X ⟩) qu z∈))
 
-    g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩ → ⟨ fst z ∈ fst (lookup u γ) ⟩
-    g z hz = subst (λ X → ⟨ fst z ∈ X ⟩) (sym qu)
-      (𝒟ₒ-intro (fst A) (fst z) (describe w γ qw z hz))
+    g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩ → ⟨ z .fst ∈ (lookup u γ) .fst ⟩
+    g z hz = subst (λ X → ⟨ z .fst ∈ X ⟩) (sym qu)
+      (𝒟ₒ-intro (A .fst) (z .fst) (describe w γ qw z hz))
 
-  DefAt-out : ∀ {n} (u w : Fin n) (γ : S ^ n) → DefOK A
-            → fst (lookup w γ) ≡ fst A
+  DefAt-out : ∀ {n} (u w : Fin n) (γ : Vec S n) → DefOK A
+            → (lookup w γ) .fst ≡ A .fst
             → ⟨ γ ⊨ DefAt u w ⟩
-            → fst (lookup u γ) ≡ 𝒟ₒ (fst A)
+            → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
   DefAt-out {n} u w γ ok qw h =
     extensionalV (λ y → ⇔toPath (sub₁ y) (sub₂ y))
     where
     Φ : Formula S (suc n)
     Φ = ∃̇ (∃̇ (DefBody w))
 
-    sub₁ : (y : V ℓ) → ⟨ y ∈ fst (lookup u γ) ⟩ → ⟨ y ∈ 𝒟ₒ (fst A) ⟩
-    sub₁ y y∈ = 𝒟ₒ-intro (fst A) y (describe w γ qw yS (extAt-out u Φ γ h yS y∈))
+    sub₁ : (y : V ℓ) → ⟨ y ∈ (lookup u γ) .fst ⟩ → ⟨ y ∈ 𝒟ₒ (A .fst) ⟩
+    sub₁ y y∈ = 𝒟ₒ-intro (A .fst) y (describe w γ qw yS (extAt-out u Φ γ h yS y∈))
       where
       yS : S
-      yS = y , isL-trans {x = fst (lookup u γ)} {y = y} y∈ (snd (lookup u γ))
+      yS = y , isL-trans {x = (lookup u γ) .fst} {y = y} y∈ ((lookup u γ) .snd)
 
-    sub₂ : (y : V ℓ) → ⟨ y ∈ 𝒟ₒ (fst A) ⟩ → ⟨ y ∈ fst (lookup u γ) ⟩
-    sub₂ y y∈ = extAt-in u Φ γ h yS (assemble w γ qw yS (𝒟ₒ-inv (fst A) y y∈))
+    sub₂ : (y : V ℓ) → ⟨ y ∈ 𝒟ₒ (A .fst) ⟩ → ⟨ y ∈ (lookup u γ) .fst ⟩
+    sub₂ y y∈ = extAt-in u Φ γ h yS (assemble w γ qw yS (𝒟ₒ-inv (A .fst) y y∈))
       where
       yS : S
       yS = y , ok y y∈
@@ -824,11 +824,11 @@ to a stage at all.
 <!--/-->
 
 ```agda
-DefAt-stage : (β : V ℓ) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : S ^ n)
-            → fst (lookup w γ) ≡ Lset β
+DefAt-stage : (β : V ℓ) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : Vec S n)
+            → (lookup w γ) .fst ≡ Lset β
             → (γ ⊨ DefAt u w)
-              ≡ ( (fst (lookup u γ) ≡ 𝒟ₒ (Lset β))
-                , setIsSet (fst (lookup u γ)) (𝒟ₒ (Lset β)) )
+              ≡ ( ((lookup u γ) .fst ≡ 𝒟ₒ (Lset β))
+                , setIsSet ((lookup u γ) .fst) (𝒟ₒ (Lset β)) )
 DefAt-stage β oβ u w γ qw = ⇔toPath
   (DefAt-out (LsetS β oβ) u w γ (𝒟ₒ→isL β oβ) qw)
   (DefAt-in (LsetS β oβ) u w γ qw)

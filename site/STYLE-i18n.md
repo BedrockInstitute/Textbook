@@ -56,6 +56,9 @@ English prose.
 ## Prose conventions
 
 Write titles, introductions and detailed explanations in `en`, `zh` and `ja`.
+Give each Markdown table an immediately following `: description` line in its
+own language branch. The renderer places that description centered below the table;
+the shared prose lint requires it for every table, including tables in folds.
 Each language must retain the mathematical substance of the whole passage;
 adding a short Japanese summary to a long bilingual group would hide the rest
 of that passage in the Japanese book. The chapter-framework gate checks matching
@@ -71,7 +74,11 @@ The paragraphs must form a continuous explanation even when the code is hidden;
 the code supplies the corresponding formal expression. Do not turn each chunk
 into an independent annotation of imports, declarations or implementation steps.
 Explain Agda syntax where the learner needs it, without repeating language-setup
-lessons in every chapter. Read the complete module and the actual definitions of relevant
+lessons in every chapter. Forward references in the body must be fulfilled within
+the same chapter. Cross-chapter previews belong only in the closing recap and
+may point only to the immediately following chapter; remove vague promises of
+material to be explained later. Apply this rule in all three languages.
+Read the complete module and the actual definitions of relevant
 dependencies before writing; existing prose is not evidence that a mathematical
 claim is correct. Chapter introductions and local explanations should complement
 each other rather than repeat the same facts.
@@ -93,22 +100,42 @@ CJK prose (zh and ja) follows the repository's house style enforced by
 CJK characters. Japanese prose consistently uses plain style (である体). It does not use polite
 です・ます forms. Agda code blocks are English-only. See the gate commands in `Makefile`.
 
+In Chinese first-order syntax, pair **`变元`** with **`常元`**: use `变元位置`,
+`自由变元`, `约束变元`, `常元名` and `常元域` consistently. This distinguishes
+object-language symbols from a general mathematical or Agda `变量` and from a fixed quantity
+called a `常量`. Do not rewrite `自变量`, `不变量`, or a numerical `常量` merely to
+make the character stems match. The reader glossary is authoritative for the
+registered compounds.
+
+For Chinese set-theoretic prose, use `成员关系` for the relation, `元素`
+for an object in a set or class, and `属于` as the verb in a statement.
+Use `成员关系命题` and `成员关系证明` for a membership proposition and its proof.
+Do not use `成员` as a rival object noun for `元素`.
+`成员关系` is this book's editorial choice for the relation name. The object
+noun `元素` and sentence verb `属于` follow the usage in
+[Tsinghua University Press's sets chapter](https://www.tup.com.cn/upload/books/yz/075970-01.pdf).
+
 Standalone definition, construction, lemma, theorem and corollary labels name the corresponding Agda declaration and
 contain no period: `**Lemma** (`name`{.Agda}) Text`, with `引理` or `補題` in the
 parallel routes. Fact labels use the same form with `Fact`, `事实` or `事実`, and
 construction labels use `Construction`, `构造` or `構成`. Corollary labels use
 `Corollary`, `推论` or `系`.
+A theorem with an established common name may include it inside the bold label,
+before its separate Agda declaration name: `**Theorem (Diaconescu)** (`SetChoice→LEM`{.Agda})`;
+use `**定理 (Diaconescu)**` in both Chinese and Japanese. The common name is part
+of the theorem label, not an unbolded aside or a substitute for the Agda name.
 Proof labels use `**Proof** Text`, `**证明** 正文` or `**証明** 本文`.
 Every definition, construction, fact, lemma, theorem and corollary encloses at
-least one Agda code block and ends with its own standalone `∎`, immediately
-after its final code block. Only blank lines may separate the code and mark.
-A Proof continues its statement and shares that ending, but must itself contain
-code after the Proof label; a standalone Proof has the same code and ending rule.
-Explanatory prose after the mark is outside the statement. All three language
-routes are checked. Folded submodules and numbered labels have no exemption.
-Put each nested statement's mark inside its own fold, before closing the fold.
+least one Agda code block. A Proof continues its statement, but must itself
+contain code after the Proof label; a standalone Proof has the same code rule.
+The next statement, heading or enclosing fold boundary ends that prose scope.
+All three language routes are checked, including folded submodules and numbered
+labels. Do not write standalone `∎` in Markdown. QED decoration is generated
+from Agda definition semantics, independently of these prose scopes. Completed
+`data` declarations receive a mark; data-containing mutual and
+inductive-recursive groups receive one mark after the whole group.
 
-Do not stack parallel statement labels and share one mark. Group related names
+Do not stack empty parallel statement labels. Group related names
 under one Construction label, with space-separated, individually styled names
 and one bullet per name in the same order:
 
@@ -123,21 +150,26 @@ first = value₁
 second = value₂
 ```
 
-∎
 ````
 
-Outcrop places the exact rectangular mark semi-transparently inside the final
-code frame at its lower right, with bottom padding that keeps source text clear.
-This visual change does not change the standalone source mark or any statement
-lint rule. Ordinary code and statement-ending code both span their containing
+Outcrop places the exact rectangular mark at the lower right of each eligible
+declaration's final code line, including intermediate lines of a code block.
+Functions require an explicit type signature followed by equation clauses;
+their where bodies belong to the enclosing function, and where-local functions
+receive no independent mark. Every completed `data` declaration also receives
+a mark. A data-containing mutual or inductive-recursive group receives only one
+mark at the end of the whole group. Submodule declarations are included. The
+mark has opacity 0.25 and reserves no line or
+padding, even over code. Prose Proof paragraphs keep their tight code spacing,
+without depending on a mark or special frame. All code blocks span their containing
 column without a left outdent or external QED gutter. Each folded submodule keeps
 its own indented width and compact declaration header; it is not aligned forcibly
 with code outside its fold. Horizontal scrolling preserves both frame gutters.
 `Origin` retains numbered Theorem 0–4 labels (定理0–4 in Chinese and Japanese)
 as the sole result-registry exception to named labels. Each statement is followed
-by its visible public re-export code and its own `∎`; these imports expose the
+by its visible public re-export code; these imports expose the
 already-proved results, rather than supplying new local proofs. The chapter
-opening and statement/QED rules still apply.
+opening and statement/code rules still apply. Imports do not receive automatic QED.
 
 ## Foldable submodules
 
@@ -152,7 +184,7 @@ even across literate fences. Keep the privacy of sibling declarations when
 splitting an existing private block. Rendered body code aligns exactly as in
 a public submodule. Use
 `div.submodule-fold-content`, and close that container immediately after the
-submodule's last Agda code block and its closing `∎`, when it ends a statement.
+submodule's last Agda code block, without an authored end mark.
 Leave a blank line before the opening `<details>` when it follows an Agda fence;
 otherwise Markdown treats it as inline text rather than a fold.
 An inner submodule uses the same fold inside its parent's content, but folds
@@ -192,8 +224,8 @@ The renderer renders `` `_+_`{.Agda} `` highlighted and hyperlinked to its
 definition. A temporary variable such as `` `x`{.Agda} `` has the same code styling
 but no link. Every inline code span that uses
 Agda notation carries `{.Agda}`; this includes bound variables, complete expressions,
-keywords and module names. Ordinary mathematical notation belongs in inline LaTeX
-instead of an unmarked code span.
+keywords and module names. Ordinary mathematical notation uses standalone display
+math or a figure; inline LaTeX follows the Math policy below, not an unmarked code span.
 
 Write each expression once, without per-token help markup. Inline and single-line
 code automatically annotate syntax such as `:`, `=` and `→`, and names exported
@@ -201,6 +233,13 @@ by `Base.Prelude`, including occurrences in Prelude's own exposition. Infix
 spellings such as `x ≡ y` resolve to `_≡_`; mixfix parts are paired with their
 corresponding definition, including compiler-declared syntax. Existing explicit
 links take precedence. Quoted text, comments and ambiguous matches stay untouched.
+
+At a notation's first introduction, show its original Agda form before relying
+on the Site's mathematical display transforms. Use `` `suc n`{.Agda .raw-notation} ``
+for an inline source example or `data-outcrop-notation="source"` on a displayed
+code surface; see the [renderer contract](../outcrop/docs/RENDERER-MARKDOWN.md).
+Later examples keep ordinary `{.Agda}` markup. Never author a transformed label
+such as `n⁺³` in place of its source expression.
 
 When the reader-facing label differs from the declaration name, use
 `[V](V.Hierarchy.html#𝒮ᵥ){.Agda}`. The link and type hover resolve to `𝒮ᵥ`, while
@@ -229,6 +268,9 @@ chapter, as with the record-type link in the discussion of `Lift`. Prefer that d
 lookup to an opaque paraphrase or an unlinked promise of an explanation below.
 The term gate still validates the audited label and unique trilingual introduction;
 bare occurrences must still follow their introduction or its prerequisite chapter.
+Chapter-level headings do not receive automatic glossary links; subsection
+headings do. Explicit `term-intro` or `term-ref` markers in a chapter heading
+remain available when the title itself is the formal introduction or reference.
 
 ## Centered single-line code
 
@@ -258,16 +300,63 @@ it solely with the act of assigning a definition. A path `p : x ≡ y` is an
 inhabitant of an equality type, whereas judgmental equality is a judgment of the
 type system. Introduce this convention in Base.Prelude, Equality and paths.
 
-Use bare Unicode for single symbols where possible. Reserve LaTeX for real expressions:
-`$...$` inline and `$$...$$` (kept blank-line-separated) for display. Math is rendered at
-reading time by KaTeX; both GitHub and the standard Agda toolchain also pass it through.
+Use bare Unicode for single symbols where possible. LaTeX is allowed in figures
+and standalone `$$...$$` display blocks, kept blank-line-separated. A display
+block may wrap across source lines; putting display delimiters inside a prose
+sentence does not exempt it. Math is rendered at reading time by KaTeX.
 Choose inline code or LaTeX by the notation used, not by whether the passage is
 mathematical. Expressions following Agda conventions, such as `x ≡ y`,
 `p : x ≡ y`, `refl`, and references to Agda variables, keep inline code styling.
-The book's Agda-style defining `=` also keeps that styling. Use inline LaTeX for
-ordinary mathematical notation being contrasted with Agda, such as `$x = y$`,
-`$\mathrel{:=}$`, or a lambda expression written with a dot rather than Agda's
-arrow. Do not convert a mixed passage wholesale to either format.
+The book's Agda-style defining `=` also keeps that styling. Do not convert a mixed
+passage wholesale to either format.
+
+### Figure-reference paragraphs
+
+A paragraph explaining notation in a figure may use inline LaTeX without
+per-occurrence approval when its prose contains the localized fixed wording:
+
+| Language | Required wording | Example |
+| --- | --- | --- |
+| Chinese | `图中的` | `图中的 $e$ 表示这个映射。` |
+| English | `in the figure` | `In the figure, $e$ denotes this map.` |
+| Japanese | `図中の` | `図中の $e$ はこの写像を表す。` |
+
+English matching ignores case and permits whitespace/soft wraps between words.
+Near-synonyms such as `图中`, `in the diagram`, and `図の` do not qualify. Use the
+wording naturally, only for an actual figure explanation; do not add it to
+unrelated prose to bypass lint. Agda expressions still use `{.Agda}` spans.
+
+The allowance covers only that paragraph (one list item when applicable), never
+the next paragraph, another language variant, a heading's section or the entire
+chapter. The phrase must occur in prose, not code, a comment, an HTML attribute,
+a link destination or LaTeX itself. Lint checks this mechanical convention, not
+whether each formula actually appears in the referenced figure; authors retain
+that responsibility. The inventory labels this allowance separately from human
+approval. The first-four-chapter migration changes wording only, not formulas.
+
+### Explicit approvals and temporary migration allowances
+
+Other inline `$...$` outside figures requires prior, explicit human approval, including
+ordinary notation contrasted with Agda. Report its exact expression and context
+before adding it. Record approved occurrences in `site/inline-latex-approvals.json`
+with chapter, fingerprint, reviewer and reason; neither existing usage nor an
+agent's judgment counts as approval. Source-context changes require renewed review.
+The shared lint and Bedrock prose gate enforce the same rule. Generate the review
+inventory with `outcrop lint --inline-math-inventory markdown` and the project's
+explicit configuration. Pending occurrences are errors except for the following
+explicitly authorized migration policy.
+
+The first four chapters (`Base.Prelude`, `Base.Impredicativity`, `Base.Classical`,
+`Base.Choice`) stay strict. Existing inline LaTeX in later chapters may be
+temporarily allowed only by an explicit `temporary` record in the same registry,
+with `until: "human_reviewed"`. The authoritative state is `human_reviewed` in
+`site/reading-catalog.json`. While false, source edits and bulk replacements do
+not end the allowance. Setting it to true disables the temporary allowance and
+makes remaining nonconforming, unapproved inline LaTeX fail lint. Resolve those uses or obtain
+explicit per-occurrence human approval before marking the chapter reviewed;
+unrelated lint rules stay active. Do not change a chapter back to unreviewed merely
+to bypass this gate. Remove the temporary record after migration. This deferral
+does not certify the formulas as reviewed; the audit inventory labels it separately.
 
 In diagrams, arrowheads are reserved for functions and their action on elements.
 Do not use them merely to connect related objects. Use equivalence notation for
@@ -291,6 +380,8 @@ Every textbook figure uses `book-diagram`, a stable `fig-*` id, and a direct
 and hypotheses before the figure; use the caption for a short, recognizable
 takeaway. Do not introduce the next topic in a caption. Separate successive
 figures with substantive prose, without adding formulaic transition paragraphs.
+The short description beneath a figure or table ends without a sentence-final
+period (`.`, `。`, `．` or `｡`) in every language; shared lint enforces this.
 Never place an Agda code block immediately after a figure. Place the code directly
 after the prose that explains it, before the associated illustration, or reorganize
 the surrounding paragraphs so the next code block has its own preceding explanation.
@@ -322,6 +413,12 @@ the overall background or their containing type spaces. Use
 and resume whenever another activation is available, including after contraction.
 Keep ordinary paths blue and their endpoint dots white. Print output is static.
 Use responsive layout for narrow screens; display math inside figures keeps visible overflow.
+The `fig-lower-set-choice` flow in `Base.Choice` is an instance-specific layout:
+`site/static/bedrock-diagrams.css` places its four spaces and three steps as a
+rise–cross–descent on wide screens and a vertical sequence on narrow screens.
+Keep `map₁` on both sides of `sc`, with the premise and goal at the original
+level, and retain the trilingual caption. The stylesheet is explicitly listed
+in `site/project.json`; it is not part of Outcrop's generic figure vocabulary.
 SVG geometry uses `viewBox`; its shared role classes are `diagram-path`,
 `diagram-point`, `diagram-map-line`, `diagram-map-tip`, `diagram-guide`,
 `diagram-centre-ring`, `diagram-higher-path`, `diagram-path-space`, and `diagram-space-shape`.
@@ -336,8 +433,9 @@ captions, unstyled figures, ad hoc paint, missing path endpoints and nested
 decorative panels. Regression tests exercise rejected examples. This enforces
 the visual grammar, not the mathematical meaning of an arrow or the quality of
 the surrounding argument: those still require source review and desktop/mobile
-preview in all three languages. Extend the shared components when a new layout
-is needed; do not bypass the gate with a figure-local style.
+preview in all three languages. Extend shared components for reusable layouts;
+keep genuinely chapter-specific CSS in configured instance stylesheets so the
+same gate can inspect it. Do not bypass the gate with untracked figure-local paint.
 
 The 2026-09-22 styling pass used
 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md),

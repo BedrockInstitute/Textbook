@@ -21,7 +21,19 @@ FIXTURES = {
     '/universe-regression': 'browser-universe-levels.html',
     '/fonts-regression': 'browser-fonts.html',
     '/mobile-reader': 'browser-mobile-reader.html',
+    '/header-shell-regression': 'browser-header-shell.html',
+    '/punctuation-regression': 'browser-punctuation-wrap.html',
+    '/notes-regression': 'browser-notes.html',
+    '/mathematical-notation-regression': 'browser-mathematical-notation.html',
 }
+OUTCROP_FIXTURES = {
+    '/projection-regression': ROOT / 'outcrop/tests/browser-projections.html',
+    '/ask-ai-regression': ROOT / 'outcrop/tests/browser-ask-ai.html',
+}
+
+
+def fixture_path(path):
+    return OUTCROP_FIXTURES.get(path) or ROOT / 'scripts/tests' / FIXTURES[path]
 
 
 def main():
@@ -40,6 +52,12 @@ def main():
         def __init__(self, *positional, **kwargs):
             super().__init__(*positional, directory=str(args.site.resolve()), **kwargs)
 
+        def guess_type(self, path):
+            kind = super().guess_type(path)
+            if path.endswith(('.txt', '.md')) and 'charset=' not in kind:
+                return kind + '; charset=utf-8'
+            return kind
+
         def end_headers(self):
             # History entries can reuse an iframe URL. Keep the artificial
             # loading delay observable even when the browser has seen it before.
@@ -48,14 +66,15 @@ def main():
 
         def do_GET(self):
             url = urlsplit(self.path)
-            if url.path in FIXTURES:
+            if url.path in FIXTURES or url.path in OUTCROP_FIXTURES:
                 # Exercise the exact production generation, not mutable source
                 # copies. Popup iframe pages already reference this same hash.
                 page = (args.site / 'en/index.html').read_text(encoding='utf-8')
                 runtime = re.search(r'/static/(runtime/[0-9a-f]+)/outcrop.js', page)
-                fixture = (ROOT / 'scripts/tests' / FIXTURES[url.path]).read_text(encoding='utf-8')
+                fixture = fixture_path(url.path).read_text(encoding='utf-8')
                 fixture = fixture.replace('/site/static/', '/static/')
                 if runtime:
+                    fixture = fixture.replace('__OUTCROP_RUNTIME__', runtime[1])
                     fixture = re.sub(r'/static/([a-z-]+\.js)',
                         lambda match: '/static/' + runtime[1] + '/' + match[1], fixture)
                 payload = fixture.encode('utf-8')
@@ -85,9 +104,9 @@ def main():
             super().do_GET()
 
         def translate_path(self, path):
-            fixture = FIXTURES.get(urlsplit(path).path)
-            if fixture:
-                return str(ROOT / 'scripts/tests' / fixture)
+            fixture = urlsplit(path).path
+            if fixture in FIXTURES or fixture in OUTCROP_FIXTURES:
+                return str(fixture_path(fixture))
             result = Path(super().translate_path(path))
             candidate = result.with_suffix(result.suffix + '.html')
             return str(candidate if not result.exists() and candidate.is_file() else result)

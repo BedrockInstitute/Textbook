@@ -8,6 +8,8 @@ import importlib.util
 import os
 import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -22,6 +24,8 @@ def _load(modname, filename):
 cg = _load("check_glossary", "gate/check-glossary.py")  # noqa: E402
 
 from outcrop.core import glossary_lint as glossary_rules
+from outcrop.core.markdown_core import auto_link_terms
+from outcrop.core.term_registry import load_entries
 # Golden glossary rows (term, zh, ja, avoid-list, presence), exercising tagged and untagged avoids.
 ROWS = [
     ("charter", "纲领", "綱領", ["zh:宪章", "ja:憲章"], True),
@@ -43,6 +47,19 @@ def msgs(violations):
 
 
 class FileCheckTests(unittest.TestCase):
+    def test_extras_only_preserves_route_metadata_and_doc_presence(self):
+        master = str(Path(__file__).resolve().parents[2] / 'src/Base/Prelude.lagda.md')
+        with patch.object(cg, 'target_files', return_value=[master]), \
+                patch.object(cg, 'check_file') as text, \
+                patch.object(cg, 'master_presence_violations') as master_presence, \
+                patch.object(cg, 'route_metadata_violations', return_value=['bad route translation']) as metadata, \
+                patch.object(cg, 'build_presence', return_value=['required']), \
+                patch.object(cg, 'discover_presence_targets', return_value=[(master, 'zh', master)]), \
+                patch.object(cg, 'presence_violations', return_value=[]) as docs:
+            self.assertEqual(cg.main(['--extras-only']), 1)
+            text.assert_not_called(); master_presence.assert_not_called()
+            metadata.assert_called_once(); docs.assert_called_once()
+
     def test_zh_doc_flags_avoided_term(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = write(tmp, "docs/zh/CHARTER.md", "# Bedrock 宪章\n")
@@ -96,3 +113,28 @@ class FileCheckTests(unittest.TestCase):
             other = write(tmp, "docs/zh/Y.md", "散文 <!-- glossary-ignore: charter -->\n")
             self.assertEqual(cg.check_file(ok, CHECKS), [])
             self.assertEqual(len(cg.check_file(other, CHECKS)), 1)  # prose still flagged
+
+    def test_object_language_terms_avoid_unrelated_compounds(self):
+        glossary = Path(__file__).resolve().parents[2] / 'site/glossary.toml'
+        entries = load_entries(glossary)
+        term = next(item for item in entries if item.get('id') == 'object-term')
+        sentence = next(item for item in entries if item.get('id') == 'object-sentence')
+
+        japanese = auto_link_terms('<p>項と数項、連言項、単項、項目、一項、2 項結合子。</p>',
+                                   'ja', 'FOL.Syntax', [term])
+        self.assertEqual(japanese.count('data-term="object-term"'), 1)
+        self.assertIn('>項</a>と数項', japanese)
+
+        english = auto_link_terms('<p>A term, proof term, and in terms of syntax.</p>',
+                                  'en', 'FOL.Syntax', [term])
+        self.assertEqual(english.count('data-term="object-term"'), 1)
+
+        self.assertNotIn('data-term="object-sentence"',
+                         auto_link_terms('<p>文、本文、文章、文脈。</p>',
+                                         'ja', 'FOL.Syntax', [sentence]))
+        self.assertIn('data-term="object-sentence"',
+                      auto_link_terms('<p>A sentence can contain names.</p>',
+                                      'en', 'FOL.Syntax', [sentence]))
+        self.assertIn('data-term="object-sentence"',
+                      auto_link_terms('<p>这个句子可以含有常元。</p>',
+                                      'zh', 'FOL.Syntax', [sentence]))

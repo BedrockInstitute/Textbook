@@ -13,7 +13,7 @@ module FOL.Manipulation.Relativization where
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 open import FOL.Syntax using
   ( con; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using
@@ -26,7 +26,7 @@ import FOL.Semantics
 Relativization replaces each unbounded quantifier by one bounded by a chosen constant. The transformed formula is Δ₀, and its ordinary satisfaction agrees with a semantics in which the original formula's unbounded quantifiers range only over members of the chosen set. The chapter builds three pieces in order: the rewriting operator itself, a witness that its output lies in the Δ₀ class of the Lévy hierarchy (see the chapter on that hierarchy for the definition of bounded formulas), and the correctness theorem identifying the meaning of the rewrite with bounded quantification over the chosen set. The setting is deliberately general: formulas may have constants from any type `K`, and the semantics may take values in the proposition universe `hProp ℓ` through a structure `𝒮`, so the theorem applies wherever a genuine ZF-like structure is later supplied.
 <!--zh-->
 
-相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的成员上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层级中 Δ₀ 类的见证 (有界公式的定义见该层级一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义也可以通过结构 `𝒮` 取值于命题宇宙 `hProp ℓ`。
+相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的元素上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层级中 Δ₀ 类的见证 (有界公式的定义见该层级一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义也可以通过结构 `𝒮` 取值于命题宇宙 `hProp ℓ`。
 <!--ja-->
 
 相対化は、各非有界量化子を選んだ定数で有界化する。変換後の論理式は Δ₀ であり、その通常の充足関係は、元の論理式の非有界量化子を選んだ集合の要素だけにわたらせる意味論と一致する。本章は三つの要素をこの順に構築する。すなわち、書き換え演算子そのもの、その出力が Lévy 階層の Δ₀ クラスに属することの証拠 (有界論理式の定義は階層の章を参照)、そして書き換えの意味を選んだ集合の上の有界量化と同一視する正当性定理である。議論は一般的に保たれている。論理式は任意の型 `K` の定数を持つことができ、意味論も構造 `𝒮` を通じて命題宇宙 `hProp ℓ` に値をとれる。
@@ -55,7 +55,7 @@ Rewriting one unbounded quantifier at one spot is easy; the task here is to do i
 <!--zh-->
 ## 算子
 
-`relativize c` 保持原子公式与已有的有界量词不变，同时把 `∃̇` 和 `∀̇` 替换为受 `con c` 约束的量词。由于界是常元，进入约束子时无须随变量移动而调整。定义是对十个公式构造子的简单递归，读代码之前值得先陈述它的不动点这一语法不变量：相对化之后，结果中的每个量词都有界，而且引入的界限只有 `con c` 本身的出现。
+`relativize c` 保持原子公式与已有的有界量词不变，同时把 `∃̇` 和 `∀̇` 替换为受 `con c` 约束的量词。由于界是常元，进入约束子时无须随变元移动而调整。定义是对十个公式构造子的简单递归，读代码之前值得先陈述它的不动点这一语法不变量：相对化之后，结果中的每个量词都有界，而且引入的界限只有 `con c` 本身的出现。
 <!--ja-->
 ## 演算子
 
@@ -81,7 +81,7 @@ relativize c (φ ∨̇ ψ)  = relativize c φ ∨̇ relativize c ψ
 <!--en-->
 The two unbounded clauses carry the whole point. `∃̇ φ` becomes `∃̇∈ (con c) φ′` and `∀̇ φ` becomes `∀̇∈ (con c) φ′`, where `φ′` is the relativization of the body: the quantifier now ranges only over elements of the constant `con c`. The two already bounded clauses keep their original bound term `t` untouched, precisely because it already restricts the quantifier; only the body is relativized. Note that the bound `con c` is a term, not a variable, so extending the environment with a freshly bound value never disturbs it: no de Bruijn style reindexing is needed anywhere in the transformation.
 <!--zh-->
-两条无界子句承载了整个要点。`∃̇ φ` 变为 `∃̇∈ (con c) φ′`，`∀̇ φ` 变为 `∀̇∈ (con c) φ′`，其中 `φ′` 是主体的相对化：量词现在只在常元 `con c` 的元素上取值。两条本就有界的子句保持原界限词项 `t` 不动，正因为它已经约束了量词；只有主体被相对化。注意界限 `con c` 是词项而非变量，所以用新绑定值扩展环境时它不受任何干扰：整个变换无须任何 de Bruijn 式的重编号。
+两条无界子句承载了整个要点。`∃̇ φ` 变为 `∃̇∈ (con c) φ′`，`∀̇ φ` 变为 `∀̇∈ (con c) φ′`，其中 `φ′` 是主体的相对化：量词现在只在常元 `con c` 的元素上取值。两条本就有界的子句保持原界限词项 `t` 不动，正因为它已经约束了量词；只有主体被相对化。注意界限 `con c` 是词项而非变元，所以用新绑定值扩展环境时它不受任何干扰：整个变换无须任何 de Bruijn 式的重编号。
 <!--ja-->
 非有界な二つの節が要点すべてを担う。`∃̇ φ` は `∃̇∈ (con c) φ′` へ、`∀̇ φ` は `∀̇∈ (con c) φ′` へ変わる。ここで `φ′` は本体の相対化であり、量化子は今や定数 `con c` の要素の上だけをわたる。既に有界な二つの節は、元の境界の項 `t` をそのまま保つ。それはすでに量化子を制限しているからで、相対化されるのは本体だけである。境界の `con c` は変数ではなく項なので、新しく束縛した値で環境を拡張してもまったく乱されない。変換のどこでも de Bruijn 流の再索引付けは不要である。
 <!--/-->
@@ -183,7 +183,7 @@ To compare the two readings, fix a proposition-valued ZF structure `𝒮` with d
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Correct {ℓ} (𝒮 : ZFStructure ℓ)
+module Correct {ℓ} (𝒮 : ZFStructureₕ ℓ)
                {ℓc} {K : Type ℓc} (ι : K → ZFStructure.S 𝒮) (c : K) where
 ```
 </summary>
@@ -191,15 +191,15 @@ module Correct {ℓ} (𝒮 : ZFStructure ℓ)
 
 ```agda
   open ZFStructure 𝒮
-  open module Sem = FOL.Semantics 𝒮 using ( module At; _^_ )
+  open module Sem = FOL.Semantics 𝒮 using ( module At )
 ```
 
 <!--en-->
-The bound is named once and for all: `A = ι c`, the carrier element denoted by the chosen constant. The relation `γ ⊨ᴬ φ` takes an environment `γ : S ^ n` and a formula `φ` of the same arity `n`, and returns a proposition in `hProp ℓ`, just as the standard satisfaction does. The superscript ᴬ records that quantifiers are relativized to `A`; the clauses follow, and only the unbounded quantifier clauses will differ from the standard ones.
+The bound is named once and for all: `A = ι c`{.Agda}, the carrier element denoted by the chosen constant. The relation `γ ⊨ᴬ φ`{.Agda} takes an environment `γ : Vec S n`{.Agda} and a formula `φ`{.Agda} of the same arity `n`{.Agda}, and returns a proposition in `hProp ℓ`{.Agda}, just as the standard satisfaction does. The superscript ᴬ records that quantifiers are relativized to `A`{.Agda}; the clauses follow, and only the unbounded quantifier clauses will differ from the standard ones.
 <!--zh-->
-界限被一次性命名：`A = ι c`，即所选常元指称的载体元素。关系 `γ ⊨ᴬ φ` 取环境 `γ : S ^ n` 与同元数 `n` 的公式 `φ`，返回命题宇宙 `hProp ℓ` 中的命题，与标准满足关系一样。上标 ᴬ 记录量词被相对化到 `A`；下面给出各子句，其中只有无界量词子句与标准者不同。
+界限被一次性命名：`A = ι c`{.Agda}，即所选常元指称的载体元素。关系 `γ ⊨ᴬ φ`{.Agda} 取环境 `γ : Vec S n`{.Agda} 与同元数 `n`{.Agda} 的公式 `φ`{.Agda}，返回命题宇宙 `hProp ℓ`{.Agda} 中的命题，与标准满足关系一样。上标 ᴬ 记录量词被相对化到 `A`{.Agda}；下面给出各子句，其中只有无界量词子句与标准者不同。
 <!--ja-->
-境界は一度だけ名付けられる。`A = ι c`、すなわち選んだ定数が表示する台の要素である。関係 `γ ⊨ᴬ φ` は環境 `γ : S ^ n` と同じアリティ `n` の論理式 `φ` を取り、標準の充足と同様に命題宇宙 `hProp ℓ` の命題を返す。上付きの ᴬ は量化子が `A` に相対化されていることを示す。続く節のうち、標準と異なるのは非有界量化子の節だけである。
+境界は一度だけ名付けられる。`A = ι c`{.Agda}、すなわち選んだ定数が表示する台の要素である。関係 `γ ⊨ᴬ φ`{.Agda} は環境 `γ : Vec S n`{.Agda} と同じアリティ `n`{.Agda} の論理式 `φ`{.Agda} を取り、標準の充足と同様に命題宇宙 `hProp ℓ`{.Agda} の命題を返す。上付きの ᴬ は量化子が `A`{.Agda} に相対化されていることを示す。続く節のうち、標準と異なるのは非有界量化子の節だけである。
 <!--/-->
 
 ```agda
@@ -208,8 +208,8 @@ The bound is named once and for all: `A = ι c`, the carrier element denoted by 
   A : S
   A = ι c
 
-  infix 6 _⊨ᴬ_
-  _⊨ᴬ_ : ∀ {n} → S ^ n → Formula K n → hProp ℓ
+  infix 4 _⊨ᴬ_
+  _⊨ᴬ_ : ∀ {n} → Vec S n → Formula K n → hProp ℓ
 ```
 
 <!--en-->
@@ -261,7 +261,7 @@ The statement quantifies over both the formula φ and the environment γ, and as
 <!--/-->
 
 ```agda
-  relativize-correct : ∀ {n} (φ : Formula K n) (γ : S ^ n)
+  relativize-correct : ∀ {n} (φ : Formula K n) (γ : Vec S n)
                      → (γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)
   relativize-correct (t ∈̇ u)  γ = refl
   relativize-correct (t ≐ u)  γ = refl

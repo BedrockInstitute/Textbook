@@ -28,7 +28,7 @@ module L.ExistentialReflection {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax using ( Formula; ∃̇_ )
 import FOL.Semantics
 import FOL.Absoluteness
@@ -87,7 +87,7 @@ open import Cubical.HITs.CumulativeHierarchy.Properties
 open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( ∅; ⋃_ )
 
-open hPropStructure 𝒮ʟ using ( S )
+open hPropView 𝒮ʟ using ( S )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
@@ -104,7 +104,7 @@ vector over one.
 <!--zh-->
 ## 取自一层的环境
 
-参数取自层的索引集，索引元组则给出环境：层的一个元素经塔的隶属判据成为类模型的一个元素。正是这一点使下面的界层引理得以适用：诸元组构成周遭大小的类型，因为它正是其上的向量。
+参数取自层的索引集，索引元组则给出环境：层的一个元素经塔的成员关系判据成为类模型的一个元素。正是这一点使下面的界层引理得以适用：诸元组构成周遭大小的类型，因为它正是其上的向量。
 <!--ja-->
 ## 環境を一つの段階から取る
 
@@ -128,26 +128,26 @@ LsetElt σ oσ m = ⟪ Lset σ ⟫↪ m
                , Lset→isL σ oσ (⟪ Lset σ ⟫↪ m)
                    (∈∈ₛ {a = ⟪ Lset σ ⟫↪ m} {b = Lset σ} .snd (∈ₛ⟪ Lset σ ⟫↪ m))
 
-LsetEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} → ⟪ Lset σ ⟫ ^ k → S ^ k
+LsetEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} → Vec (⟪ Lset σ ⟫) k → Vec S k
 LsetEnv σ oσ []       = []
 LsetEnv σ oσ (m ∷ ms) = LsetElt σ oσ m ∷ LsetEnv σ oσ ms
 
-Below : (σ : V ℓ) {k : ℕ} → S ^ k → Type (ℓ-suc ℓ)
+Below : (σ : V ℓ) {k : ℕ} → Vec S k → Type (ℓ-suc ℓ)
 Below σ []      = ⊤*
-Below σ (p ∷ ρ) = ⟨ fst p ∈ Lset σ ⟩ × Below σ ρ
+Below σ (p ∷ ρ) = ⟨ p .fst ∈ Lset σ ⟩ × Below σ ρ
 
-Below-mono : {σ τ : V ℓ} → ⟨ σ ∈ τ ⟩ → {k : ℕ} {ρ : S ^ k}
+Below-mono : {σ τ : V ℓ} → ⟨ σ ∈ τ ⟩ → {k : ℕ} {ρ : Vec S k}
            → Below σ ρ → Below τ ρ
 Below-mono σ∈τ {ρ = []}    _         = tt*
 Below-mono σ∈τ {ρ = p ∷ ρ} (h , hs) =
   Lset-mono σ∈τ h , Below-mono σ∈τ hs
 
-indexEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} (ρ : S ^ k) → Below σ ρ
-         → Σ[ ms ∈ ⟪ Lset σ ⟫ ^ k ] (LsetEnv σ oσ ms ≡ ρ)
+indexEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} (ρ : Vec S k) → Below σ ρ
+         → Σ[ ms ∶ Vec (⟪ Lset σ ⟫) k ] (LsetEnv σ oσ ms ≡ ρ)
 indexEnv σ oσ []      _        = [] , refl
-indexEnv σ oσ (p ∷ ρ) (h , hs) = (m ∷ fst rest) , cong₂ _∷_ eltEq (snd rest)
+indexEnv σ oσ (p ∷ ρ) (h , hs) = (m ∷ rest .fst) , cong₂ _∷_ eltEq (rest .snd)
   where
-  fib = ∈-asFiber {a = fst p} {b = Lset σ} h
+  fib = ∈-asFiber {a = p .fst} {b = Lset σ} h
   m   = fib .fst
   eltEq : LsetElt σ oσ m ≡ p
   eltEq = Σ≡Prop (λ x → ⟨ isL x ⟩isProp) (fib .snd)
@@ -182,45 +182,45 @@ below has to name the very same decision value and match on it.
 <!--/-->
 
 ```agda
-Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → S → hProp (ℓ-suc ℓ)
+Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → hProp (ℓ-suc ℓ)
 Sat ψ ρ q = (q ∷ ρ) ⊨ ψ
 
-SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → hProp (ℓ-suc ℓ)
+SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → hProp (ℓ-suc ℓ)
 SatEx ψ ρ = ∃[ q ∶ S ] Sat ψ ρ q
 
-satExDecision : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k)
+satExDecision : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
               → Dec ⟨ SatEx ψ ρ ⟩
 satExDecision ψ ρ = FOL.Semantics.decideSatisfaction 𝒮ʟ id lem ρ (∃̇ ψ)
 
-Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → V ℓ → hProp (ℓ-suc ℓ)
-Wit ψ ρ σ = ∃[ q ∶ S ] ((fst q ∈ Lset σ) ⊓ Sat ψ ρ q)
+Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V ℓ → hProp (ℓ-suc ℓ)
+Wit ψ ρ σ = ∃[ q ∶ S ] ((q .fst ∈ Lset σ) ⊓ Sat ψ ρ q)
 
-witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → ⟨ SatEx ψ ρ ⟩
-          → ∥ (Σ[ α ∈ V ℓ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩)) ∥₁
+witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
+          → ∥ (Σ[ α ∶ V ℓ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩)) ∥₁
 witnessed ψ ρ = rec₁ squash₁
   (λ { (q , satq) → map₁
       (λ { (α , (oα , q∈Lα)) → α , (oα , ∣ q , (q∈Lα , satq) ∣₁) })
       (q .snd) })
 
-pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → ⟨ SatEx ψ ρ ⟩
+pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
      → LeastOrd (Wit ψ ρ)
 pick ψ ρ sat = leastOrd (Wit ψ ρ) (witnessed ψ ρ sat)
 
-decideStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k)
+decideStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
             → Dec ⟨ SatEx ψ ρ ⟩ → V ℓ
 decideStage ψ ρ (yes sat) = pick ψ ρ sat .fst
 decideStage ψ ρ (no _)    = ∅
 
-pickStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → V ℓ
+pickStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V ℓ
 pickStage ψ ρ = decideStage ψ ρ (satExDecision ψ ρ)
 
-decideStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k)
+decideStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
                   (d : Dec ⟨ SatEx ψ ρ ⟩)
                 → IsOrd (decideStage ψ ρ d)
 decideStage-ord ψ ρ (yes sat) = pick ψ ρ sat .snd .fst
 decideStage-ord ψ ρ (no _)    = ∅-ord
 
-pickStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k)
+pickStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
               → IsOrd (pickStage ψ ρ)
 pickStage-ord ψ ρ = decideStage-ord ψ ρ (satExDecision ψ ρ)
 ```
@@ -238,7 +238,7 @@ refutes itself.
 <!--/-->
 
 ```agda
-pickWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : S ^ k) → ⟨ SatEx ψ ρ ⟩
+pickWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
             → ⟨ Wit ψ ρ (pickStage ψ ρ) ⟩
 pickWitness ψ ρ sat = go (satExDecision ψ ρ) refl
   where
@@ -286,7 +286,7 @@ chapter builds its ladder and gets the argument, rather than running it again.
 
 ```agda
 ClosedFor : (β : V ℓ) {k : ℕ} (ψ : Formula S (suc k)) → Type (ℓ-suc ℓ)
-ClosedFor β {k} ψ = (ρ : S ^ k) → Below β ρ → ⟨ SatEx ψ ρ ⟩ → ⟨ Wit ψ ρ β ⟩
+ClosedFor β {k} ψ = (ρ : Vec S k) → Below β ρ → ⟨ SatEx ψ ρ ⟩ → ⟨ Wit ψ ρ β ⟩
 ```
 
 <details open class="submodule-fold">
@@ -300,7 +300,7 @@ module Ladder (G : ℕ → V ℓ) (G-ord : (n : ℕ) → IsOrd (G n))
 
 ```agda
   reach : (n d : ℕ) → ⟨ G n ∈ G (suc (d + n)) ⟩
-  reach n zero    = G-up n
+  reach n 0    = G-up n
   reach n (suc d) =
     G-ord (suc (suc (d + n))) .fst {x = G (suc (d + n))} {y = G n}
       (reach n d) (G-up (suc (d + n)))
@@ -337,33 +337,33 @@ tuple merges all of them, and monotonicity carries the earlier entries up.
 <!--/-->
 
 ```agda
-  δ∈top→fin : (δ : V ℓ) → ⟨ δ ∈ top ⟩ → ∥ (Σ[ N ∈ ℕ ] ⟨ δ ∈ G N ⟩) ∥₁
+  δ∈top→fin : (δ : V ℓ) → ⟨ δ ∈ top ⟩ → ∥ (Σ[ N ∶ ℕ ] ⟨ δ ∈ G N ⟩) ∥₁
   δ∈top→fin δ δ∈ = map₁ (λ { (i , h) → lower i , h })
     (union-family-out (Lift {ℓ-zero} {ℓ} ℕ) fam δ δ∈)
 
-  localize₁ : (e : V ℓ) → ⟨ e ∈ Lset top ⟩ → ∥ (Σ[ N ∈ ℕ ] ⟨ e ∈ Lset (G N) ⟩) ∥₁
+  localize₁ : (e : V ℓ) → ⟨ e ∈ Lset top ⟩ → ∥ (Σ[ N ∶ ℕ ] ⟨ e ∈ Lset (G N) ⟩) ∥₁
   localize₁ e e∈ = rec₁ squash₁
     (λ { (δ , (δ∈top , e∈𝒟ₒδ)) → map₁
         (λ { (N , δ∈GN) → N , Lset-in (G N) δ e δ∈GN e∈𝒟ₒδ })
         (δ∈top→fin δ δ∈top) })
     (Lset-out top e e∈)
 
-  localize : {j : ℕ} (ρ : S ^ j) → Below top ρ → ∥ (Σ[ N ∈ ℕ ] Below (G N) ρ) ∥₁
+  localize : {j : ℕ} (ρ : Vec S j) → Below top ρ → ∥ (Σ[ N ∶ ℕ ] Below (G N) ρ) ∥₁
   localize []      _        = ∣ zero , tt* ∣₁
   localize (p ∷ ρ) (h , hs) = rec₁ squash₁
     (λ { (N , h') → map₁ (merge N h') (localize ρ hs) })
-    (localize₁ (fst p) h)
+    (localize₁ (p .fst) h)
     where
-    merge : (N : ℕ) → ⟨ fst p ∈ Lset (G N) ⟩
-          → Σ[ M ∈ ℕ ] Below (G M) ρ
-          → Σ[ M ∈ ℕ ] Below (G M) (p ∷ ρ)
+    merge : (N : ℕ) → ⟨ p .fst ∈ Lset (G N) ⟩
+          → Σ[ M ∶ ℕ ] Below (G M) ρ
+          → Σ[ M ∶ ℕ ] Below (G M) (p ∷ ρ)
     merge N h' (M , hs') = suc (M + N)
       , ( Lset-mono (reach N M) h'
         , Below-mono (subst (λ n → ⟨ G M ∈ G (suc n) ⟩) (+-comm N M)
                         (reach M N)) hs' )
 
   land : (q : S) (σ τ : V ℓ)
-       → ⟨ fst q ∈ Lset σ ⟩ → ⟨ σ ∈ τ ⟩ → ⟨ τ ∈ top ⟩ → ⟨ fst q ∈ Lset top ⟩
+       → ⟨ q .fst ∈ Lset σ ⟩ → ⟨ σ ∈ τ ⟩ → ⟨ τ ∈ top ⟩ → ⟨ q .fst ∈ Lset top ⟩
   land q σ τ fq∈σ σ∈τ τ∈top =
     Lset-mono {α = top} {β = τ} τ∈top (Lset-mono {α = τ} {β = σ} σ∈τ fq∈σ)
 ```
@@ -400,7 +400,7 @@ monotonicity, and the equation transported back.
 <summary class="submodule-fold-heading">
 ```agda
   module _ {k : ℕ} (ψ : Formula S (suc k))
-           (answers : (n : ℕ) (ms : ⟪ Lset (G n) ⟫ ^ k)
+           (answers : (n : ℕ) (ms : Vec (⟪ Lset (G n) ⟫) k)
                     → ⟨ pickStage ψ (LsetEnv (G n) (G-ord n) ms) ∈ G (suc n) ⟩)
            where
 ```
@@ -411,18 +411,18 @@ monotonicity, and the equation transported back.
     closure : ClosedFor top ψ
     closure ρ below sat = rec₁ squash₁ atRung (localize ρ below)
       where
-      atRung : Σ[ N ∈ ℕ ] Below (G N) ρ → ⟨ Wit ψ ρ top ⟩
+      atRung : Σ[ N ∶ ℕ ] Below (G N) ρ → ⟨ Wit ψ ρ top ⟩
       atRung (N , belowN) = map₁ found (pickWitness ψ ρₘ satₘ)
         where
         idx = indexEnv (G N) (G-ord N) ρ belowN
-        ρₘ : S ^ k
+        ρₘ : Vec S k
         ρₘ = LsetEnv (G N) (G-ord N) (idx .fst)
         e : ρₘ ≡ ρ
         e = idx .snd
         satₘ : ⟨ SatEx ψ ρₘ ⟩
         satₘ = subst (λ r → ⟨ SatEx ψ r ⟩) (sym e) sat
-        found : Σ[ q ∈ S ] (⟨ fst q ∈ Lset (pickStage ψ ρₘ) ⟩ × ⟨ Sat ψ ρₘ q ⟩)
-              → Σ[ q ∈ S ] (⟨ fst q ∈ Lset top ⟩ × ⟨ Sat ψ ρ q ⟩)
+        found : Σ[ q ∶ S ] (⟨ q .fst ∈ Lset (pickStage ψ ρₘ) ⟩ × ⟨ Sat ψ ρₘ q ⟩)
+              → Σ[ q ∶ S ] (⟨ q .fst ∈ Lset top ⟩ × ⟨ Sat ψ ρ q ⟩)
         found (q , (fq∈pick , satq)) = q
           , ( land q (pickStage ψ ρₘ) (G (suc N))
                 fq∈pick (answers N (idx .fst)) (G∈top (suc N))
@@ -447,10 +447,10 @@ syntax and the meta-level requires no further work.
 <!--/-->
 
 ```agda
-    reflect-bwd : (ρ : S ^ k) → ⟨ Wit ψ ρ top ⟩ → ⟨ ρ ⊨ (∃̇ ψ) ⟩
+    reflect-bwd : (ρ : Vec S k) → ⟨ Wit ψ ρ top ⟩ → ⟨ ρ ⊨ (∃̇ ψ) ⟩
     reflect-bwd ρ = map₁ (λ { (q , (_ , satq)) → q , satq })
 
-    reflect : (ρ : S ^ k) → Below top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
+    reflect : (ρ : Vec S k) → Below top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
     reflect ρ below = ⇔toPath (closure ρ below) (reflect-bwd ρ)
 ```
 </div>
@@ -499,9 +499,9 @@ module Single {k : ℕ} (ψ : Formula S (suc k)) where
 
 ```agda
   Fbnd : (σ : V ℓ) (oσ : IsOrd σ)
-       → Σ[ β ∈ V ℓ ] (IsOrd β × ((ms : ⟪ Lset σ ⟫ ^ k)
+       → Σ[ β ∶ V ℓ ] (IsOrd β × ((ms : Vec (⟪ Lset σ ⟫) k)
                                  → ⟨ pickStage ψ (LsetEnv σ oσ ms) ∈ β ⟩))
-  Fbnd σ oσ = boundingOrd (⟪ Lset σ ⟫ ^ k)
+  Fbnd σ oσ = boundingOrd (Vec (⟪ Lset σ ⟫) k)
                 (λ ms → pickStage ψ (LsetEnv σ oσ ms))
                 (λ ms → pickStage-ord ψ (LsetEnv σ oσ ms))
 
@@ -515,7 +515,7 @@ module Single {k : ℕ} (ψ : Formula S (suc k)) where
     Fstep-ord : (σ : V ℓ) (oσ : IsOrd σ) → IsOrd (Fstep σ oσ)
     Fstep-ord σ oσ = bound2 (Fbnd σ oσ .fst) σ (Fbnd σ oσ .snd .fst) oσ .snd .fst
 
-    pickLand : (σ : V ℓ) (oσ : IsOrd σ) (ms : ⟪ Lset σ ⟫ ^ k)
+    pickLand : (σ : V ℓ) (oσ : IsOrd σ) (ms : Vec (⟪ Lset σ ⟫) k)
              → ⟨ pickStage ψ (LsetEnv σ oσ ms) ∈ Fstep σ oσ ⟩
     pickLand σ oσ ms =
       Fstep-ord σ oσ .fst {x = Fbnd σ oσ .fst}

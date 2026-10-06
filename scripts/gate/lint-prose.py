@@ -25,9 +25,9 @@ Rules (apply to Markdown prose, `*.md` / `*.lagda.md`; the verbatim LICENSE is e
      period. Fact, lemma, theorem and corollary labels must immediately name an Agda declaration:
      `**Fact** (`name`{.Agda}) Text` (likewise in Chinese and Japanese).         [report only]
  10. Every definition, construction, fact, lemma, theorem, corollary or proof
-     encloses Agda code and ends with standalone ∎ directly after its final block.
+     encloses Agda code; semantic definition endings require no prose end mark.
      Folded helpers obey the same rule. Parallel names use one Construction
-     header and a bullet per name, never several labels sharing one QED.       [report only]
+     header and a bullet per name, never several empty parallel labels.       [report only]
  11. Foldable
      submodules use a single-line Agda declaration as their summary and close
      after the submodule's last code block.                                      [report only]
@@ -36,6 +36,9 @@ Rules (apply to Markdown prose, `*.md` / `*.lagda.md`; the verbatim LICENSE is e
      annotations and equations use one complete inline-code span.             [report only]
  14. In every chapter, standalone symbolic variables in prose use inline Agda
      markup. Exact pre-existing lines are tracked as a shrinking legacy list. [report only]
+ 15. Inline LaTeX outside figures requires an explicit human approval tied to
+     its exact context. Explicit temporary chapter allowances end when the
+     catalog marks human_reviewed true. Standalone display math is allowed.  [report only]
 
 "Chinese context" = the punctuation is adjacent to (or, for quotes/parens, wraps) a
 CJK ideograph or CJK punctuation, looking past whitespace, markdown emphasis markers,
@@ -72,6 +75,8 @@ from outcrop.core.prose_lint import EXCLUDE_BASENAMES, ProsePolicy
 from outcrop.core.prose_lint import analyze as analyze_prose, theorem_label_violations as label_violations
 from outcrop.core.prose_lint import new_bare_variable_violations as bare_variable_policy_violations
 from outcrop.core.i18n_markers import shared_cjk_errors
+from outcrop.site.math_review import load_math_review
+_MATH_APPROVALS, _MATH_TEMPORARY = load_math_review(_SITE_CONFIG)
 def load_bare_variable_legacy():
     """Exact old prose lines, never chapter-level exclusions."""
     with _BARE_VARIABLE_LEGACY_PATH.open(encoding="utf-8") as source:
@@ -102,7 +107,11 @@ def analyze(text, path=None):
             pass
     policy = ProsePolicy(chapter=chapter or '', numbered_theorems=tuple(range(5)) if chapter == 'Origin.lagda.md' else (),
                          require_submodules=chapter is not None, variables=chapter is not None,
+                         table_captions=chapter is not None,
                          inline_code=path is None or chapter is not None,
+                         inline_math_review=chapter is not None and _SITE_CONFIG.policies.get('inline_math_review', True),
+                         math_approvals=_MATH_APPROVALS,
+                         math_temporary=_MATH_TEMPORARY,
                          variable_legacy=_BARE_VARIABLE_LEGACY)
     return analyze_prose(text, policy=policy)
 
@@ -155,6 +164,7 @@ def target_files(explicit, staged):
 def main(argv):
     mode = "check"
     staged = False
+    docs_only = False
     paths = []
     for a in argv:
         if a == "--check":
@@ -163,6 +173,8 @@ def main(argv):
             mode = "fix"
         elif a == "--staged":
             staged = True
+        elif a == "--docs-only":
+            docs_only = True
         elif a.startswith("-"):
             sys.stderr.write(f"unknown option: {a}\n")
             return 2
@@ -170,6 +182,8 @@ def main(argv):
             paths.append(a)
 
     files = target_files(paths, staged)
+    if docs_only:
+        files = [path for path in files if not Path(path).resolve().is_relative_to(SRC)]
     total_fixable = 0
     total_manual = 0
     fixed_files = []
@@ -222,7 +236,7 @@ def main(argv):
         # C-8, the shared-CJK check. It reads every master under src/ and not the
         # file list, so a caller that NAMES files gets the lint alone. `make check`
         # and the pre-commit hook both name none, which is why this fires at both.
-        if not paths:
+        if not paths and not docs_only:
             cjk = check_shared_cjk()
             for msg in cjk:
                 print(msg, file=sys.stderr)

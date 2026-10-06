@@ -111,12 +111,24 @@ checks, shows it beside the full name in the website glossary, and includes it i
 glossary search and `terms.json`. State the abbreviation alongside the full name at
 its first introduction, so the reader learns the relationship before seeing the short form.
 
-Use `matching = "auto"` only when every occurrence of the canonical rendering has the same
-technical meaning. The renderer links those later occurrences automatically, preferring longer
+Use `matching = "auto"` only when the canonical rendering has the same technical meaning
+outside any explicitly audited exclusions. The renderer links those later occurrences automatically, preferring longer
 forms. Use `matching = "explicit"` for short or ambiguous forms such as Chinese 层. Such an
 occurrence must use an explicit term-reference marker. Optional `forms_en`, `forms_zh` and
 `forms_ja` arrays list audited inflected or alternate surface forms. Use the structured
 `abbreviations` field for a short name instead of repeating it in `forms_*`.
+If ambiguity is language-specific, keep `matching = "auto"` and set
+`auto_languages` to the unambiguous subset of `en`, `zh`, `ja`; omitted languages
+still accept explicit `term-ref` markers. For example, the logical sentence is
+automatic in English and Chinese, while Japanese `文` is explicit because it also
+occurs in unrelated words such as `本文` and `文脈`.
+For an otherwise automatic term that appears inside an unrelated fixed phrase,
+list that whole phrase in `auto_exclude_en`, `auto_exclude_zh` or
+`auto_exclude_ja`. The renderer and prerequisite lint then skip only the term
+form inside that phrase; other occurrences on the same line still link. Audit
+the phrase rather than imposing CJK word boundaries, which would also hide
+legitimate mathematical compounds. For example, Japanese `台` remains the
+carrier term in `台の要素` but not in `土台` or `舞台`.
 
 How often a term occurs is not a criterion (owner ruling, 2026-09-12). A page carrying many
 term links is acceptable and useful: the link marks the word as a registered term rather than
@@ -137,6 +149,12 @@ The first introduction is marked in each language with the same stable identifie
 [宿主]{.term-intro #host-environment}
 [ホスト]{.term-intro #host-environment}
 ```
+
+Do not put either term marker in a chapter-level `#` title. The title can already
+reveal source code through its separate code mark; introduce the term in the first
+relevant prose paragraph below it, where the dotted underline and term hover
+describe the same interaction.
+Subsection headings may still introduce terms.
 
 For an explicitly matched later occurrence, replace `term-intro` with `term-ref`. The
 `check-term-introductions.py` gate requires exactly one introduction in every language, checks

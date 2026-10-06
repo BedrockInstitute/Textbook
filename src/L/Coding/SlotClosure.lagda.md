@@ -28,7 +28,7 @@ module L.Coding.SlotClosure {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Term; Formula; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
@@ -57,7 +57,7 @@ Seven of the language's constructors carry subformulas; the other three do not, 
 <!--zh-->
 抽象的闭合原理在这里落实到具体对象：由公式语法树生成的诸键满足 `closedAt`{.Agda}。这正是沿这些键递归定义图时所需的闭合前提。
 
-语言的构造子中有七个带子公式，其余三个不带，对后者无可闭合。七条子句各是四个动作：把槽位的成员求逆回「它是谁的键」的那条公式、从子句的标签算出那条公式的构造子、把部件的键放回复合公式自己的槽位、再把它们提升到整体的槽位。
+语言的构造子中有七个带子公式，其余三个不带，对后者无可闭合。七条子句各是四个动作：把槽位的元素求逆回「它是谁的键」的那条公式、从子句的标签算出那条公式的构造子、把部件的键放回复合公式自己的槽位、再把它们提升到整体的槽位。
 <!--ja-->
 抽象的な閉包原理を、ここでは具体的な対象に適用する。論理式の構文木が生成する鍵の集合が `closedAt`{.Agda} を満たすことを示す。これは、それらの鍵に沿ってグラフを再帰的に定義するために必要な閉包条件そのものである。
 
@@ -91,7 +91,7 @@ Ordered pairs code the keys, with recoverable components, so a key can be taken 
 <!--en-->
 The satisfaction table chapter is the source of the three central objects. It defines the key `keyʟ`{.Agda} of a formula, the shape lemma `keyʟ-shape`{.Agda} that decomposes a formula by its constructor tag, the slot `slot`{.Agda} attached to a formula at a bound, the inversion `slot-inv`{.Agda} that returns a slot member to the formula it is a key of, and the parts lemmas `Parts`{.Agda} on the key tree.
 <!--zh-->
-满足表一章是三个核心对象的出处。它定义了公式的键 `keyʟ`{.Agda}、按构造子标签分解公式的形状引理 `keyʟ-shape`{.Agda}、挂在公式与某个界上的槽位 `slot`{.Agda}、把槽位成员求逆回其键所属公式的 `slot-inv`{.Agda}，以及关于键树的部件引理 `Parts`{.Agda}。
+满足表一章是三个核心对象的出处。它定义了公式的键 `keyʟ`{.Agda}、按构造子标签分解公式的形状引理 `keyʟ-shape`{.Agda}、挂在公式与某个界上的槽位 `slot`{.Agda}、把槽位元素求逆回其键所属公式的 `slot-inv`{.Agda}，以及关于键树的部件引理 `Parts`{.Agda}。
 <!--ja-->
 充足表の章は、三つの中心の対象の出所である。そこでは、論理式の鍵 `keyʟ`{.Agda}、構成子の標識で論理式を分解する形状の補題 `keyʟ-shape`{.Agda}、論理式と上界に付けられたスロット `slot`{.Agda}、スロットの要素をその鍵である論理式へ戻す `slot-inv`{.Agda}、そして鍵の木についての部品の補題 `Parts`{.Agda} が定義される。
 <!--/-->
@@ -99,7 +99,7 @@ The satisfaction table chapter is the source of the three central objects. It de
 <!--en-->
 A slot member can be inverted only under propositional truncation, so every clause eliminates that truncation into a proposition. The binary same-arity case has a conjunction of two membership propositions; each unary or bounded case has one membership proposition.
 <!--zh-->
-槽位成员只能在命题截断下求逆，因此每条子句都把该截断消去到一个命题。保持元数的二元情形以两个隶属命题的合取为目标；一元情形与有界情形的目标则各是一个隶属命题。
+槽位元素只能在命题截断下求逆，因此每条子句都把该截断消去到一个命题。保持元数的二元情形以两个成员关系命题的合取为目标；一元情形与有界情形的目标则各是一个成员关系命题。
 <!--ja-->
 スロットの要素は命題的切り詰めのもとでのみ逆にたどれるので、各場合はその切り詰めを命題へ消去する。アリティを保つ二項の場合の目標は二つの所属命題の連言であり、一項の場合と有界の場合の目標はそれぞれ一つの所属命題である。
 <!--/-->
@@ -131,20 +131,20 @@ The carrier of the constructible structure is the type on which every code, key,
 <!--/-->
 
 ```agda
-open hPropStructure 𝒮ʟ
+open hPropView 𝒮ʟ
 ```
 
 <!--en-->
-Here `S ^ n`{.Agda} denotes a length-`n` environment vector. The relation renamed to `_⊨_`{.Agda} is satisfaction in the restricted constructible structure, evaluated under such an environment.
+Here `Vec S n`{.Agda} denotes a length-`n`{.Agda} environment vector. The relation renamed to `_⊨_`{.Agda} is satisfaction in the restricted constructible structure, evaluated under such an environment.
 <!--zh-->
-这里的 `S ^ n`{.Agda} 表示长度为 `n` 的环境向量；重命名为 `_⊨_`{.Agda} 的关系，则是在这种环境下读取限制可构造结构中的满足。
+这里的 `Vec S n`{.Agda} 表示长度为 `n`{.Agda} 的环境向量；重命名为 `_⊨_`{.Agda} 的关系，则是在这种环境下读取限制可构造结构中的满足。
 <!--ja-->
-ここで `S ^ n`{.Agda} は長さ `n` の環境ベクトルを表す。`_⊨_`{.Agda} と改名された関係は、その環境のもとで制限された構成可能構造の充足を読むものである。
+ここで `Vec S n`{.Agda} は長さ `n`{.Agda} の環境ベクトルを表す。`_⊨_`{.Agda} と改名された関係は、その環境のもとで制限された構成可能構造の充足を読むものである。
 <!--/-->
 
 ```agda
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using ( _^_ ) renaming ( _⊨ᵐ_ to _⊨_ )
+open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
@@ -176,16 +176,16 @@ module _ (B : S) where
 ```
 
 <!--en-->
-The key computation, stated for a formula `χ` of arity `j`: any pair whose first component is the arity numeral `# j` and whose second component is the code component of `⌜ χ ⌝`{.Agda} equals the key `fst (keyʟ χ)`. Note the three quantities are distinct: `⌜ χ ⌝`{.Agda} is the code of the formula, its first component is what enters the key, and the key is the ordered pair with the numeral in front.
+The key computation, stated for a formula `χ` of arity `j`: any pair whose first component is the arity numeral `# j` and whose second component is the code component of `⌜ χ ⌝`{.Agda} equals the key `(keyʟ χ) .fst`. Note the three quantities are distinct: `⌜ χ ⌝`{.Agda} is the code of the formula, its first component is what enters the key, and the key is the ordered pair with the numeral in front.
 <!--zh-->
-键的计算，就元数为 `j` 的公式 `χ` 陈述：凡第一分量为元数数码 `# j`、第二分量为 `⌜ χ ⌝`{.Agda} 的编码分量的对，都等于键 `fst (keyʟ χ)`。注意三个量互不相同：`⌜ χ ⌝`{.Agda} 是公式的编码，其第一分量才是进入键的那个量，而键是数码居前的有序对。
+键的计算，就元数为 `j` 的公式 `χ` 陈述：凡第一分量为元数数码 `# j`、第二分量为 `⌜ χ ⌝`{.Agda} 的编码分量的对，都等于键 `(keyʟ χ) .fst`。注意三个量互不相同：`⌜ χ ⌝`{.Agda} 是公式的编码，其第一分量才是进入键的那个量，而键是数码居前的有序对。
 <!--ja-->
-鍵の計算は、アリティ `j` の論理式 `χ` について次のように述べる。第一成分がアリティの数項 `# j`、第二成分が `⌜ χ ⌝`{.Agda} のコードの成分であるような対は、すべて鍵 `fst (keyʟ χ)` と等しくなる。三つの量は互いに別物である。`⌜ χ ⌝`{.Agda} は論理式のコードであり、その第一成分が鍵に入る量であり、鍵は数項を先頭に置く順序対である。
+鍵の計算は、アリティ `j` の論理式 `χ` について次のように述べる。第一成分がアリティの数項 `# j`、第二成分が `⌜ χ ⌝`{.Agda} のコードの成分であるような対は、すべて鍵 `(keyʟ χ) .fst` と等しくなる。三つの量は互いに別物である。`⌜ χ ⌝`{.Agda} は論理式のコードであり、その第一成分が鍵に入る量であり、鍵は数項を先頭に置く順序対である。
 <!--/-->
 
 ```agda
   key≡ : ∀ {j} (χ : Formula S j) (ar p : V ℓ) → # j ≡ ar
-       → p ≡ fst LCode.⌜ χ ⌝ → pr ar p ≡ fst (keyʟ χ)
+       → p ≡ (LCode.⌜ χ ⌝) .fst → pr ar p ≡ (keyʟ χ) .fst
 ```
 
 <!--en-->
@@ -199,7 +199,7 @@ Both hypotheses are needed, the arity equation and the code-component equation, 
 ```agda
   key≡ {j} χ ar p qa qp =
       cong₂ pr (sym qa) qp
-    ∙ cong (λ w → pr w (fst LCode.⌜ χ ⌝)) (sym (numeralL-fst j))
+    ∙ cong (λ w → pr w ((LCode.⌜ χ ⌝) .fst)) (sym (numeralL-fst j))
     ∙ sym (prʟ-fst (numeralL j) LCode.⌜ χ ⌝)
 ```
 
@@ -213,7 +213,7 @@ The raised form states the same for a formula `χ` of arity `suc j`: the key's f
 
 ```agda
   keyS≡ : ∀ {j} (χ : Formula S (suc j)) (ar p : V ℓ) → # j ≡ ar
-        → p ≡ fst LCode.⌜ χ ⌝ → pr (sucV ar) p ≡ fst (keyʟ χ)
+        → p ≡ (LCode.⌜ χ ⌝) .fst → pr (sucV ar) p ≡ (keyʟ χ) .fst
 ```
 
 <!--en-->
@@ -227,7 +227,7 @@ The chain is the same, with the successor pushed through the arity equation: the
 ```agda
   keyS≡ {j} χ ar p qa qp =
       cong₂ pr (cong sucV (sym qa)) qp
-    ∙ cong (λ w → pr w (fst LCode.⌜ χ ⌝)) (sym (numeralL-fst (suc j)))
+    ∙ cong (λ w → pr w ((LCode.⌜ χ ⌝) .fst)) (sym (numeralL-fst (suc j)))
     ∙ sym (prʟ-fst (numeralL (suc j)) LCode.⌜ χ ⌝)
 ```
 
@@ -238,7 +238,7 @@ The clauses are organized by the shape of the closure each constructor demands. 
 <!--zh-->
 ## 七条子句
 
-子句按各构造子所要求的闭合形状组织。共证明四个主体，每种形状一个：保持元数的二元构造子、保持元数的一元构造子、抬升元数的一元构造子、把项与抬升元数公式配对的二元构造子。同一主体下两条子句的不同只在构造子的标签与其交还的部件，而两者都是参数。每条子句经四个动作运行：把槽位成员求逆成一条公式、按标签读出其构造子、把部件的键放回该公式自己的槽位、再提升到整体的槽位。
+子句按各构造子所要求的闭合形状组织。共证明四个主体，每种形状一个：保持元数的二元构造子、保持元数的一元构造子、抬升元数的一元构造子、把项与抬升元数公式配对的二元构造子。同一主体下两条子句的不同只在构造子的标签与其交还的部件，而两者都是参数。每条子句经四个动作运行：把槽位元素求逆成一条公式、按标签读出其构造子、把部件的键放回该公式自己的槽位、再提升到整体的槽位。
 <!--ja-->
 ## 七つの場合
 
@@ -248,14 +248,14 @@ The clauses are organized by the shape of the closure each constructor demands. 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module _ {n : ℕ} (φ : Formula S n) {k : ℕ} (γ : S ^ k) where
+  module _ {n : ℕ} (φ : Formula S n) {k : ℕ} (γ : Vec S k) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
     private
-      δ : S ^ (suc (suc (suc k)))
+      δ : Vec S (suc (suc (suc k)))
       δ = B ∷ satTable B φ ∷ Sl φ ∷ γ
 ```
 
@@ -283,7 +283,7 @@ The position `Ci` is the index of the slot inside this environment, and every cl
 ```agda
     binSame : (k' : ℕ) (op : ∀ {m} → Formula S m → Formula S m → Formula S m)
             → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-               → Σ[ a' ∈ Formula S m ] (Σ[ b' ∈ Formula S m ] (ψ ≡ op a' b')))
+               → Σ[ a' ∶ Formula S m ] (Σ[ b' ∶ Formula S m ] (ψ ≡ op a' b')))
             → (∀ {m} (a' b' : Formula S m)
                → LCode.payOf (op a' b') ≡ prʟ LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
 ```
@@ -298,9 +298,9 @@ The first body covers a binary constructor that keeps the arity, the shape of co
 
 ```agda
             → (∀ {m} (a' b' : Formula S m) (z : V ℓ)
-               → ⟨ z ∈ fst (Sl a') ⟩ → ⟨ z ∈ fst (Sl (op a' b')) ⟩)
+               → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a' b')) .fst ⟩)
             → (∀ {m} (a' b' : Formula S m) (z : V ℓ)
-               → ⟨ z ∈ fst (Sl b') ⟩ → ⟨ z ∈ fst (Sl (op a' b')) ⟩)
+               → ⟨ z ∈ (Sl b') .fst ⟩ → ⟨ z ∈ (Sl (op a' b')) .fst ⟩)
             → ⟨ δ ⊨ binShapeAt Ci k' (bothSameAt Ci) ⟩
 ```
 
@@ -315,21 +315,21 @@ The two closure directions are the subtree inclusions from the parts lemmas, for
 ```agda
     binSame k' op get payOp inL inR = binSameClosed-in Ci k' δ
       (λ c ar a b c∈ sh → rec₁
-        (isProp× (snd (pr (fst ar) (fst a) ∈ fst (Sl φ)))
-                 (snd (pr (fst ar) (fst b) ∈ fst (Sl φ))))
+        (isProp× ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) .snd)
+                 ((pr (ar .fst) (b .fst) ∈ (Sl φ) .fst) .snd))
         (λ { (m , ψ , (q , incl)) →
 ```
 
 <!--en-->
 The first move inverts a member `c` of the slot. It is, merely, the key of some formula `ψ` of arity `m`, and the inversion returns that key's membership in the slot of `φ`. The goal is a conjunction of two memberships, a proposition by `isProp×`, which is what licenses eliminating the truncation.
 <!--zh-->
-第一步对槽位成员 `c` 求逆。它仅仅地是某条元数为 `m` 的公式 `ψ` 的键，求逆同时返回该键属于 `φ` 的槽位。目标是两个隶属的合取，由 `isProp×` 是命题，这使截断消去合法。
+第一步对槽位元素 `c` 求逆。它仅仅地是某条元数为 `m` 的公式 `ψ` 的键，求逆同时返回该键属于 `φ` 的槽位。目标是两个成员关系的合取，由 `isProp×` 是命题，这使截断消去合法。
 <!--ja-->
 最初の動きは、スロットの要素 `c` を逆にたどることである。それは、単に、あるアリティ `m` の論理式 `ψ` の鍵であり、逆にたどる操作は、その鍵が `φ` のスロットに属することを返す。目標は二つの所属の連言で、`isProp×` により命題である。これが切り詰めの消去を正当にする。
 <!--/-->
 
 ```agda
-          let r  = keyʟ-shape ψ k' (fst ar) (pr (fst a) (fst b)) (sym q ∙ sh)
+          let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
               a' = g .fst
               b' = g .snd .fst
@@ -346,53 +346,53 @@ The second move computes the constructor. The shape lemma matches `ψ` against t
 
 ```agda
               pay = sym (prʟ-fst LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
-                  ∙ cong fst (sym (payOp a' b'))
-                  ∙ cong (λ w → fst (LCode.payOf w)) (sym eψ) ∙ r .snd .snd
+                  ∙ cong (λ p → p .fst) (sym (payOp a' b'))
+                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
 ```
 
 <!--en-->
 The third move is the shared computation on the payload. The member `c` is a key-shaped pair whose payload component records the two parts' code components, and the chain proves that those recorded components are, componentwise, the codes `⌜ a' ⌝`{.Agda} and `⌜ b' ⌝`{.Agda}: the payload of `ψ` is the pair of the two parts' codes by the constructor's own payload law, and the shape lemma's payload equation connects it to the pair read from `c`. Do not conflate the three quantities at play: the code `⌜ ψ ⌝`{.Agda} of the whole formula, the payload component inside it, and the final key, which carries the arity in its first slot.
 <!--zh-->
-第三步是关于载荷的共享计算。成员 `c` 是键形的对，其载荷分量记录着两个部件的编码分量；链条证明这些被记录的分量按分量分别是编码 `⌜ a' ⌝`{.Agda} 与 `⌜ b' ⌝`{.Agda}：由构造子自身的载荷法则，`ψ` 的载荷是两个部件编码构成的对，而形状引理的载荷等式把它与从 `c` 读出的对连接起来。此处切莫混淆三个量：整条公式的编码 `⌜ ψ ⌝`{.Agda}、位于其中的载荷分量，以及第一槽携带元数的最终的键。
+第三步是关于载荷的共享计算。元素 `c` 是键形的对，其载荷分量记录着两个部件的编码分量；链条证明这些被记录的分量按分量分别是编码 `⌜ a' ⌝`{.Agda} 与 `⌜ b' ⌝`{.Agda}：由构造子自身的载荷法则，`ψ` 的载荷是两个部件编码构成的对，而形状引理的载荷等式把它与从 `c` 读出的对连接起来。此处切莫混淆三个量：整条公式的编码 `⌜ ψ ⌝`{.Agda}、位于其中的载荷分量，以及第一槽携带元数的最终的键。
 <!--ja-->
 第三の動きは、ペイロードについての共有の計算である。要素 `c` は鍵の形の対であり、そのペイロードの成分は二つの部分のコードの成分を記録している。連鎖は、記録された成分が、成分ごとにコード `⌜ a' ⌝`{.Agda} と `⌜ b' ⌝`{.Agda} であることを証明する。構成子自身のペイロードの法則により `ψ` のペイロードは二つの部分のコードの対であり、形状の補題のペイロードの等式がそれを、`c` から読んだ対と結ぶのである。ここで三つの量を混同してはいけない。論理式全体のコード `⌜ ψ ⌝`{.Agda}、その中のペイロードの成分、そして第一の枠にアリティを運ぶ最終の鍵である。
 <!--/-->
 
 ```agda
-              inψ : (χ : Formula S m) → ⟨ fst (keyʟ χ) ∈ fst (Sl ψ) ⟩
-                  → ⟨ fst (keyʟ χ) ∈ fst (Sl φ) ⟩
-              inψ χ h = incl (fst (keyʟ χ)) h
-          in subst (λ w → ⟨ w ∈ fst (Sl φ) ⟩)
-               (sym (key≡ a' (fst ar) (fst a) (r .snd .fst) (sym (pr-inj pay .fst))))
+              inψ : (χ : Formula S m) → ⟨ (keyʟ χ) .fst ∈ (Sl ψ) .fst ⟩
+                  → ⟨ (keyʟ χ) .fst ∈ (Sl φ) .fst ⟩
+              inψ χ h = incl ((keyʟ χ) .fst) h
+          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+               (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym (pr-inj pay .fst))))
 ```
 
 <!--en-->
 The fourth move carries keys back. A helper first lifts a key from the slot of any formula of arity `m` to the slot of `φ`, using the inclusion returned by the inversion. The arity equation from the shape lemma and the first component equality supplied by injectivity of the coding feed `key≡`, which rewrites the membership of the pair the clause reads into the membership of the key of `a'`.
 <!--zh-->
-第四个动作把键送回。先由辅助函数借求逆返回的包含，把任一同元数公式的键从其槽位提升到 `φ` 的槽位；再由形状引理的元数等式与编码单射性供给的第一分量等式喂给 `key≡`，把子句所读对的隶属改写为 `a'` 的键的隶属。
+第四个动作把键送回。先由辅助函数借求逆返回的包含，把任一同元数公式的键从其槽位提升到 `φ` 的槽位；再由形状引理的元数等式与编码单射性供给的第一分量等式喂给 `key≡`，把子句所读对的成员关系改写为 `a'` 的键的成员关系。
 <!--ja-->
 第四の動きは鍵を戻す。まず補助が、逆にたどる操作が返す包含を使って、アリティ `m` の任意の論理式の鍵をそのスロットから `φ` のスロットへ持ち上げる。そして形状の補題のアリティの等式と、符号化の単射性が供給する第一成分の等式が `key≡` に渡り、場合の読む対の所属が `a'` の鍵の所属へ書き換わる。
 <!--/-->
 
 ```agda
-               (inψ a' (subst (λ w → ⟨ fst (keyʟ a') ∈ fst (Sl w) ⟩) (sym eψ)
+               (inψ a' (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
                  (inL a' b' _ (Parts.self B keyʟ a'))))
-           , subst (λ w → ⟨ w ∈ fst (Sl φ) ⟩)
-               (sym (key≡ b' (fst ar) (fst b) (r .snd .fst) (sym (pr-inj pay .snd))))
+           , subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+               (sym (key≡ b' (ar .fst) (b .fst) (r .snd .fst) (sym (pr-inj pay .snd))))
 ```
 
 <!--en-->
 The right component repeats the assembly with the right closure direction and the second component equality supplied by the injectivity, rewriting to the membership of the pair with `b'`. The two halves close the clause.
 <!--zh-->
-右分量以右侧闭合方向与单射性供给的第二分量等式重复同一组装，改写为含 `b'` 那个对的隶属。两半合拢，子句证毕。
+右分量以右侧闭合方向与单射性供给的第二分量等式重复同一组装，改写为含 `b'` 那个对的成员关系。两半合拢，子句证毕。
 <!--ja-->
 右の成分は、右の閉包の向きと、単射性が供給する第二成分の等式で同じ組み立てを繰り返し、`b'` を含む対の所属へ書き換える。二つの半分が揃って、場合は証明される。
 <!--/-->
 
 ```agda
-               (inψ b' (subst (λ w → ⟨ fst (keyʟ b') ∈ fst (Sl w) ⟩) (sym eψ)
+               (inψ b' (subst (λ w → ⟨ (keyʟ b') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
                  (inR a' b' _ (Parts.self B keyʟ b')))) })
-        (slot-inv B φ (fst c) c∈))
+        (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
@@ -451,7 +451,7 @@ Implication is the third: the slot of `a' ⇒̇ b'` contains the slots' keys of 
 ```agda
     unSame : (k' : ℕ) (op : ∀ {m} → Formula S m → Formula S m)
            → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-              → Σ[ a' ∈ Formula S m ] (ψ ≡ op a'))
+              → Σ[ a' ∶ Formula S m ] (ψ ≡ op a'))
            → (∀ {m} (a' : Formula S m) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
 ```
 
@@ -465,7 +465,7 @@ The helper `unSame`{.Agda} proves the analogous closure principle for a hypothet
 
 ```agda
            → (∀ {m} (a' : Formula S m) (z : V ℓ)
-              → ⟨ z ∈ fst (Sl a') ⟩ → ⟨ z ∈ fst (Sl (op a')) ⟩)
+              → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a')) .fst ⟩)
            → ⟨ δ ⊨ unShapeAt Ci k' (oneSameAt Ci) ⟩
 ```
 
@@ -479,9 +479,9 @@ The closure direction and the conclusion are the one-component shape: only the s
 
 ```agda
     unSame k' op get payOp inA = unSameClosed-in Ci k' δ
-      (λ c ar a c∈ sh → rec₁ (snd (pr (fst ar) (fst a) ∈ fst (Sl φ)))
+      (λ c ar a c∈ sh → rec₁ ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) .snd)
         (λ { (m , ψ , (q , incl)) →
-          let r  = keyʟ-shape ψ k' (fst ar) (fst a) (sym q ∙ sh)
+          let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
               g  = get ψ (r .fst)
 ```
 
@@ -496,25 +496,25 @@ The proof runs the same four moves with one component. The inversion produces `�
 ```agda
               a' = g .fst
               eψ = g .snd
-              pay = cong fst (sym (payOp a'))
-                  ∙ cong (λ w → fst (LCode.payOf w)) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ fst (Sl φ) ⟩)
+              pay = cong (λ p → p .fst) (sym (payOp a'))
+                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
 ```
 
 <!--en-->
 The shared computation is shorter here: the payload of `op a'` is the code of `a'` alone, so the chain identifies the code component recorded in the member `c` with the code component of `a'`, with no pair to split.
 <!--zh-->
-这里的共享计算更短：`op a'` 的载荷就是 `a'` 自己的编码，故链条把成员 `c` 中记录的编码分量直接认同为 `a'` 的编码分量，无须拆分任何对。
+这里的共享计算更短：`op a'` 的载荷就是 `a'` 自己的编码，故链条把元素 `c` 中记录的编码分量直接认同为 `a'` 的编码分量，无须拆分任何对。
 <!--ja-->
 ここでの共有の計算はより短い。`op a'` のペイロードは `a'` 自身のコードなので、連鎖は、要素 `c` に記録されたコードの成分を `a'` のコードの成分と同一視する。対を分解する必要はない。
 <!--/-->
 
 ```agda
-               (sym (key≡ a' (fst ar) (fst a) (r .snd .fst) (sym pay)))
-               (incl (fst (keyʟ a'))
-                 (subst (λ w → ⟨ fst (keyʟ a') ∈ fst (Sl w) ⟩) (sym eψ)
+               (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
+               (incl ((keyʟ a') .fst)
+                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
                    (inA a' _ (Parts.self B keyʟ a')))) })
-        (slot-inv B φ (fst c) c∈))
+        (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
@@ -528,7 +528,7 @@ The fourth move assembles the case at once: the key of `a'` lies in its own slot
 ```agda
     unSucc : (k' : ℕ) (op : ∀ {m} → Formula S (suc m) → Formula S m)
            → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-              → Σ[ a' ∈ Formula S (suc m) ] (ψ ≡ op a'))
+              → Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op a'))
            → (∀ {m} (a' : Formula S (suc m)) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
            → (∀ {m} (a' : Formula S (suc m)) (z : V ℓ)
 ```
@@ -542,7 +542,7 @@ The third body covers a unary constructor that raises the arity, the shape of th
 <!--/-->
 
 ```agda
-              → ⟨ z ∈ fst (Sl a') ⟩ → ⟨ z ∈ fst (Sl (op a')) ⟩)
+              → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a')) .fst ⟩)
            → ⟨ δ ⊨ unShapeAt Ci k' (oneSuccAt Ci) ⟩
 ```
 
@@ -556,16 +556,16 @@ The reading and the conclusion use the raised form: the clause reads the pair wh
 
 ```agda
     unSucc k' op get payOp inA = unSuccClosed-in Ci k' δ
-      (λ c ar a c∈ sh → rec₁ (snd (pr (sucV (fst ar)) (fst a) ∈ fst (Sl φ)))
+      (λ c ar a c∈ sh → rec₁ ((pr (sucV (ar .fst)) (a .fst) ∈ (Sl φ) .fst) .snd)
         (λ { (m , ψ , (q , incl)) →
-          let r  = keyʟ-shape ψ k' (fst ar) (fst a) (sym q ∙ sh)
+          let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
               g  = get ψ (r .fst)
 ```
 
 <!--en-->
 The first two moves are as before: invert the member into a formula, and decompose it by the tag into the single subformula of raised arity.
 <!--zh-->
-前两个动作照旧：把成员求逆成公式，再按标签分解出唯一的、元数抬升的子公式。
+前两个动作照旧：把元素求逆成公式，再按标签分解出唯一的、元数抬升的子公式。
 <!--ja-->
 最初の二つの動きは同様である。要素を論理式へ逆にたどり、標識で、アリティの上がったただ一つの部分論理式へ分解する。
 <!--/-->
@@ -573,40 +573,40 @@ The first two moves are as before: invert the member into a formula, and decompo
 ```agda
               a' = g .fst
               eψ = g .snd
-              pay = cong fst (sym (payOp a'))
-                  ∙ cong (λ w → fst (LCode.payOf w)) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ fst (Sl φ) ⟩)
+              pay = cong (λ p → p .fst) (sym (payOp a'))
+                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
 ```
 
 <!--en-->
-The payload computation identifies the recorded code component with the subformula's code. Separately, the shape equation gives `# m ≡ fst ar`; the successor is introduced only when `keyS≡`{.Agda} applies `sucV` to that equality.
+The payload computation identifies the recorded code component with the subformula's code. Separately, the shape equation gives `# m ≡ ar .fst`; the successor is introduced only when `keyS≡`{.Agda} applies `sucV` to that equality.
 <!--zh-->
-载荷计算把被记录的编码分量认同为子公式的编码。另一方面，形状等式给出 `# m ≡ fst ar`；只有 `keyS≡`{.Agda} 对该等式施加 `sucV` 时，后继才被引入。
+载荷计算把被记录的编码分量认同为子公式的编码。另一方面，形状等式给出 `# m ≡ ar .fst`；只有 `keyS≡`{.Agda} 对该等式施加 `sucV` 时，后继才被引入。
 <!--ja-->
-ペイロードの計算は、記録されたコード成分を部分論理式のコードと同一視する。一方、形の等式が与えるのは `# m ≡ fst ar` である。後者が現れるのは、`keyS≡`{.Agda} がこの等式に `sucV` を作用させるときだけである。
+ペイロードの計算は、記録されたコード成分を部分論理式のコードと同一視する。一方、形の等式が与えるのは `# m ≡ ar .fst` である。後者が現れるのは、`keyS≡`{.Agda} がこの等式に `sucV` を作用させるときだけである。
 <!--/-->
 
 ```agda
-               (sym (keyS≡ a' (fst ar) (fst a) (r .snd .fst) (sym pay)))
-               (incl (fst (keyʟ a'))
-                 (subst (λ w → ⟨ fst (keyʟ a') ∈ fst (Sl w) ⟩) (sym eψ)
+               (sym (keyS≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
+               (incl ((keyʟ a') .fst)
+                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
                    (inA a' _ (Parts.self B keyʟ a')))) })
-        (slot-inv B φ (fst c) c∈))
+        (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
-The rewriting goes through `keyS≡`{.Agda}: it applies `sucV` to `# m ≡ fst ar`, combines the result with the code-component equality, and thereby identifies the pair read by the clause with the key of `a'`.
+The rewriting goes through `keyS≡`{.Agda}: it applies `sucV` to `# m ≡ ar .fst`, combines the result with the code-component equality, and thereby identifies the pair read by the clause with the key of `a'`.
 <!--zh-->
-改写经由 `keyS≡`{.Agda} 完成：它对 `# m ≡ fst ar` 施加 `sucV`，再与编码分量等式合并，从而把子句所读的对认同为 `a'` 的键。
+改写经由 `keyS≡`{.Agda} 完成：它对 `# m ≡ ar .fst` 施加 `sucV`，再与编码分量等式合并，从而把子句所读的对认同为 `a'` 的键。
 <!--ja-->
-書き換えは `keyS≡`{.Agda} を通る。これは `# m ≡ fst ar` に `sucV` を作用させ、その結果をコード成分の等式と合わせて、場合が読む対を `a'` の鍵と同一視する。
+書き換えは `keyS≡`{.Agda} を通る。これは `# m ≡ ar .fst` に `sucV` を作用させ、その結果をコード成分の等式と合わせて、場合が読む対を `a'` の鍵と同一視する。
 <!--/-->
 
 ```agda
     binSucc : (k' : ℕ)
             → (op : ∀ {m} → Term S m → Formula S (suc m) → Formula S m)
             → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-               → Σ[ t ∈ Term S m ] (Σ[ a' ∈ Formula S (suc m) ] (ψ ≡ op t a')))
+               → Σ[ t ∶ Term S m ] (Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op t a')))
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m))
 ```
 
@@ -621,7 +621,7 @@ The fourth body covers the bounded quantifiers, whose constructors pair a term w
 ```agda
                → LCode.payOf (op t a') ≡ prʟ LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m)) (z : V ℓ)
-               → ⟨ z ∈ fst (Sl a') ⟩ → ⟨ z ∈ fst (Sl (op t a')) ⟩)
+               → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op t a')) .fst ⟩)
             → ⟨ δ ⊨ binShapeAt Ci k' (succSndAt Ci) ⟩
 ```
 
@@ -635,16 +635,16 @@ The conclusion is the second-component shape: the clause reads the pair with the
 
 ```agda
     binSucc k' op get payOp inA = binSuccClosed-in Ci k' δ
-      (λ c ar a b c∈ sh → rec₁ (snd (pr (sucV (fst ar)) (fst b) ∈ fst (Sl φ)))
+      (λ c ar a b c∈ sh → rec₁ ((pr (sucV (ar .fst)) (b .fst) ∈ (Sl φ) .fst) .snd)
         (λ { (m , ψ , (q , incl)) →
-          let r  = keyʟ-shape ψ k' (fst ar) (pr (fst a) (fst b)) (sym q ∙ sh)
+          let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
 ```
 
 <!--en-->
 The member `c` is a key-shaped pair whose payload carries two components: the code component of the term `t` in front, and the code component of the subformula `a'` behind. The clause reads the raised arity together with the second component.
 <!--zh-->
-成员 `c` 是键形的对，其载荷携带两个分量：居前的项 `t` 的编码分量，与居后的子公式 `a'` 的编码分量。子句读取的是抬升元数连同第二分量。
+元素 `c` 是键形的对，其载荷携带两个分量：居前的项 `t` 的编码分量，与居后的子公式 `a'` 的编码分量。子句读取的是抬升元数连同第二分量。
 <!--ja-->
 要素 `c` は鍵の形の対であり、そのペイロードは二つの成分を運ぶ。前に項 `t` のコードの成分、後に部分論理式 `a'` のコードの成分である。場合が読むのは、持ち上げられたアリティと第二成分である。
 <!--/-->
@@ -654,37 +654,37 @@ The member `c` is a key-shaped pair whose payload carries two components: the co
               a' = g .snd .fst
               eψ = g .snd .snd
               pay = sym (prʟ-fst LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
-                  ∙ cong fst (sym (payOp t a'))
+                  ∙ cong (λ p → p .fst) (sym (payOp t a'))
 ```
 
 <!--en-->
 The shared computation identifies the payload recorded in the member, componentwise, with the coded pair of `⌜ t ⌝ᵗ`{.Agda} and `⌜ a' ⌝`{.Agda}. The second component equality, supplied by the injectivity of the coding, is what the rewriting consumes; the term rides in the first component and drops out.
 <!--zh-->
-共享计算把成员中记录的载荷按分量认同为 `⌜ t ⌝ᵗ`{.Agda} 与 `⌜ a' ⌝`{.Agda} 的编码对。改写所消耗的是由编码单射性供给的第二分量等式；项乘坐在第一分量里，随后退出。
+共享计算把元素中记录的载荷按分量认同为 `⌜ t ⌝ᵗ`{.Agda} 与 `⌜ a' ⌝`{.Agda} 的编码对。改写所消耗的是由编码单射性供给的第二分量等式；项乘坐在第一分量里，随后退出。
 <!--ja-->
 共有の計算は、要素に記録されたペイロードを成分ごとに、`⌜ t ⌝ᵗ`{.Agda} と `⌜ a' ⌝`{.Agda} の符号化された対と同一視する。書き換えが消費するのは、符号化の単射性が供給する第二成分の等式である。項は第一成分に乗っていて、ここから外れる。
 <!--/-->
 
 ```agda
-                  ∙ cong (λ w → fst (LCode.payOf w)) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ fst (Sl φ) ⟩)
-               (sym (keyS≡ a' (fst ar) (fst b) (r .snd .fst)
+                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+               (sym (keyS≡ a' (ar .fst) (b .fst) (r .snd .fst)
                  (sym (pr-inj pay .snd))))
-               (incl (fst (keyʟ a'))
+               (incl ((keyʟ a') .fst)
 ```
 
 <!--en-->
 The rewriting by `keyS≡` uses the arity equation and the second component equality, landing at the membership of the pair the clause reads. The fourth move then carries the key of `a'` up to the slot of `φ` through its own slot and the closure direction, and the inversion supplies the inclusion.
 <!--zh-->
-`keyS≡` 的改写使用元数等式与第二分量等式，落定为子句所读对的隶属。第四个动作随后把 `a'` 的键经它自己的槽位与闭合方向提升到 `φ` 的槽位，而求逆供给那条包含。
+`keyS≡` 的改写使用元数等式与第二分量等式，落定为子句所读对的成员关系。第四个动作随后把 `a'` 的键经它自己的槽位与闭合方向提升到 `φ` 的槽位，而求逆供给那条包含。
 <!--ja-->
 `keyS≡` による書き換えは、アリティの等式と第二成分の等式を使い、場合の読む対の所属に着地する。第四の動きが、`a'` の鍵を自分のスロットと閉包の向きを通して `φ` のスロットへ持ち上げ、逆にたどる操作が包含を供給する。
 <!--/-->
 
 ```agda
-                 (subst (λ w → ⟨ fst (keyʟ a') ∈ fst (Sl w) ⟩) (sym eψ)
+                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
                    (inA t a' _ (Parts.self B keyʟ a')))) })
-        (slot-inv B φ (fst c) c∈))
+        (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->

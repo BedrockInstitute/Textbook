@@ -28,7 +28,7 @@ module L.GCH.OmegaRecursion {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFStructure using ( module hPropView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
@@ -54,7 +54,7 @@ open import L.Coding.Expressions {ℓ} using ( sucAtL; sucAtL-adequate; numL )
 A definable step on constructible sets and a starting point determine, by recursion on the host natural numbers, a sequence of finite iterates. This chapter represents each iterate inside `L`: finite correct tables establish existence and uniqueness at the internal numerals, replacement gathers their values and their indexed graph, and union forms the set containing every member reached at a finite stage.
 <!--zh-->
 
-可构造集合上的可定义步骤与一个起点，通过宿主自然数上的递归确定一列有限次迭代。本章在 `L` 内表示每次迭代：有限的正确表证明内部数码处取值的存在性与唯一性，替换收集这些值及其带索引的图，并集则组成包含每个有限阶段所得成员的集合。
+可构造集合上的可定义步骤与一个起点，通过宿主自然数上的递归确定一列有限次迭代。本章在 `L` 内表示每次迭代：有限的正确表证明内部数码处取值的存在性与唯一性，替换收集这些值及其带索引的图，并集则组成包含每个有限阶段所得元素的集合。
 <!--ja-->
 
 構成可能集合上の定義可能な操作と始点から、ホスト側の自然数に関する再帰によって有限反復の列が定まる。本章では各反復を `L` の内部で表す。有限な正しい表によって内部の数項における値の存在と一意性を示し、置換によって値と添字付きグラフを集め、和集合によって有限段階で得られるすべての要素を含む集合を作る。
@@ -68,12 +68,6 @@ The base library is opened, and excluded middle is received as an explicit hypot
 基礎ライブラリを開き、本書の常の形式に従って、排中律を明示的な仮定として受け取る。
 <!--/-->
 
-```agda
-open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
-```
-
-
-
 <!--en-->
 The description of the iteration is written in the object language, whose formulas use equality, conjunction, implication, and the unbounded existential and universal quantifiers; formula renaming and absoluteness support reading the same formula under different environments.
 <!--zh-->
@@ -85,7 +79,7 @@ The description of the iteration is written in the object language, whose formul
 <!--en-->
 The ambient hierarchy supplies membership and the numerals, ordered pairs have injective components, and the constructible structure carries the stage machinery with its transitivity and monotonicity.
 <!--zh-->
-外围层级供给隶属与数码，有序对的分量可单射恢复，可构造结构承载层机制及其传递性与单调性。
+外围层级供给成员关系与数码，有序对的分量可单射恢复，可构造结构承载层机制及其传递性与单调性。
 <!--ja-->
 周囲の階層が所属と数項を供給し、順序対の成分は単射に復元でき、構成可能な構造が段階の仕組みとその推移性・単調性を運ぶ。
 <!--/-->
@@ -148,13 +142,13 @@ open InfinitySet {ℓ} using ( sucV; #_ )
 <!--en-->
 The constructible carrier is opened with its membership, since every iterate is an element of `L`.
 <!--zh-->
-可构造载体连同其隶属被打开，因为每次迭代都是 `L` 的元素。
+可构造载体连同其成员关系被打开，因为每次迭代都是 `L` 的元素。
 <!--ja-->
 構成可能な台がその所属とともに開かれる。それぞれの反復は `L` の要素だからである。
 <!--/-->
 
 ```agda
-open hPropStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open hPropView 𝒮ʟ using ( S; _∈ˢ_ )
 ```
 
 <!--en-->
@@ -167,7 +161,7 @@ The absoluteness reading is imported under two names, for formulas read inside `
 
 ```agda
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using ( _^_ ) renaming ( _⊨ᵐ_ to _⊨_ )
+open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
@@ -183,16 +177,16 @@ module Ren = Sat 𝒮ʟ id
 ```
 
 <!--en-->
-The carrier is an h-set, since the hierarchy is an h-set and constructibility is propositional; equalities of constructible sets are therefore propositions.
+Applying `isSetClass`{.Agda} to the hierarchy and constructibility predicate makes the carrier an h-set.
 <!--zh-->
-载体是 h-集合，因为层级是 h-集合且可构造性是命题；因此可构造集合之间的相等是命题。
+对层级与可构造性谓词应用 `isSetClass`{.Agda}，可知载体是 h-集合。
 <!--ja-->
-台は h-集合である。階層が h-集合であり、構成可能性が命題だからである。したがって構成可能な集合の間の等式は命題になる。
+階層と構成可能性の述語に `isSetClass`{.Agda} を適用し、台が h-集合であることを得る。
 <!--/-->
 
 ```agda
 isSetS : isSet S
-isSetS = isSetΣSndProp setIsSet (λ v → snd (isL v))
+isSetS = isSetClass setIsSet (λ v → (isL v) .snd)
 ```
 
 <!--en-->
@@ -204,8 +198,8 @@ Equal underlying sets make equal constructible sets, by the propositionhood of t
 <!--/-->
 
 ```agda
-S≡ : {x y : S} → fst x ≡ fst y → x ≡ y
-S≡ = Σ≡Prop (λ v → snd (isL v))
+S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
+S≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 <!--en-->
@@ -218,7 +212,7 @@ A coded graph records the input first and the value second: `Holds F x y` means 
 
 ```agda
 Holds : S → S → S → Type (ℓ-suc ℓ)
-Holds F x y = ⟨ pr (fst x) (fst y) ∈ fst F ⟩
+Holds F x y = ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
 ```
 
 <!--en-->
@@ -243,38 +237,38 @@ An element enters the internal unordered pair `pairʟ a b` once its underlying s
 <!--/-->
 
 ```agda
-pairʟ-in : (a b y : S) → (fst y ≡ fst a) ⊎ (fst y ≡ fst b) → ⟨ y ∈ˢ pairʟ a b ⟩
-pairʟ-in a b y k = subst (λ w → ⟨ fst y ∈ w ⟩) (sym (pairʟ-fst a b))
-  (subst ⟨_⟩ (sym (pair-spec (fst a) (fst b) (fst y))) ∣ k ∣₁)
+pairʟ-in : (a b y : S) → (y .fst ≡ a .fst) ⊎ (y .fst ≡ b .fst) → ⟨ y ∈ˢ pairʟ a b ⟩
+pairʟ-in a b y k = subst (λ w → ⟨ y .fst ∈ w ⟩) (sym (pairʟ-fst a b))
+  (subst ⟨_⟩ (sym (pair-spec (a .fst) (b .fst) (y .fst))) ∣ k ∣₁)
 ```
 
 <!--en-->
 To place `y` in the internal union of `A`, it suffices to exhibit a particular constructible set `B` with `B ∈ A` and `y ∈ B`. The two memberships form the usual witness for membership in a union and are transported through the underlying-set equation for `unionʟ A`.
 <!--zh-->
-要把 `y` 放入 `A` 的内部并，只需给出一个明确的可构造集合 `B`，满足 `B ∈ A` 且 `y ∈ B`。这两条隶属构成并集隶属的通常见证，再沿 `unionʟ A` 的底层集合等式搬运。
+要把 `y` 放入 `A` 的内部并，只需给出一个明确的可构造集合 `B`，满足 `B ∈ A` 且 `y ∈ B`。这两条成员关系构成并集成员关系的通常见证，再沿 `unionʟ A` 的底层集合等式搬运。
 <!--ja-->
 `y` を `A` の内部和集合に入れるには、`B ∈ A` かつ `y ∈ B` を満たす具体的な構成可能集合 `B` を示せば十分である。この二つの所属が和集合への所属の通常の証人となり、`unionʟ A` の台集合に関する等式に沿って輸送される。
 <!--/-->
 
 ```agda
-unionʟ-in : (A y B : S) → ⟨ fst B ∈ fst A ⟩ → ⟨ fst y ∈ fst B ⟩ → ⟨ y ∈ˢ unionʟ A ⟩
-unionʟ-in A y B hB hy = subst (λ w → ⟨ fst y ∈ w ⟩) (sym (unionʟ-fst A))
-  (subst ⟨_⟩ (sym (union-spec (fst A) (fst y))) ∣ fst B , (hB , hy) ∣₁)
+unionʟ-in : (A y B : S) → ⟨ B .fst ∈ A .fst ⟩ → ⟨ y .fst ∈ B .fst ⟩ → ⟨ y ∈ˢ unionʟ A ⟩
+unionʟ-in A y B hB hy = subst (λ w → ⟨ y .fst ∈ w ⟩) (sym (unionʟ-fst A))
+  (subst ⟨_⟩ (sym (union-spec (A .fst) (y .fst))) ∣ B .fst , (hB , hy) ∣₁)
 ```
 
 <!--en-->
 Membership in a union yields, merely, an intermediate set containing the element; the intermediate set is an ambient element, without a constructibility proof of its own.
 <!--zh-->
-并中的隶属仅仅给出包含该元素的某个中间集合；中间集合是外围元素，自身不带可构造性证明。
+并中的成员关系仅仅给出包含该元素的某个中间集合；中间集合是外围元素，自身不带可构造性证明。
 <!--ja-->
 和の中の所属からは、その要素を含む中間の集合が単に得られる。中間の集合は周囲の要素であり、それ自身の構成可能性の証明は持たない。
 <!--/-->
 
 ```agda
 unionʟ-out : (A y : S) → ⟨ y ∈ˢ unionʟ A ⟩
-           → ∥ Σ[ B ∈ V ℓ ] (⟨ B ∈ fst A ⟩ × ⟨ fst y ∈ B ⟩) ∥₁
-unionʟ-out A y h = subst ⟨_⟩ (union-spec (fst A) (fst y))
-  (subst (λ w → ⟨ fst y ∈ w ⟩) (unionʟ-fst A) h)
+           → ∥ Σ[ B ∶ V ℓ ] (⟨ B ∈ A .fst ⟩ × ⟨ y .fst ∈ B ⟩) ∥₁
+unionʟ-out A y h = subst ⟨_⟩ (union-spec (A .fst) (y .fst))
+  (subst (λ w → ⟨ y .fst ∈ w ⟩) (unionʟ-fst A) h)
 ```
 
 <!--en-->
@@ -313,7 +307,7 @@ The iteration sequence is a host-level recursion on the natural numbers: it star
 
 ```agda
   it : ℕ → S
-  it zero    = a
+  it 0    = a
   it (suc n) = step (it n)
 ```
 
@@ -327,7 +321,7 @@ The zero clause says that every value recorded at the zeroth numeral has the sam
 
 ```agda
   Zero : S → Type (ℓ-suc ℓ)
-  Zero F = (v : S) → Holds F (nn 0) v → fst v ≡ fst a
+  Zero F = (v : S) → Holds F (nn 0) v → v .fst ≡ a .fst
 ```
 
 <!--en-->
@@ -341,7 +335,7 @@ The successor clause says that whenever the table records both `(x, v)` and `(x'
 ```agda
   Step : S → Type (ℓ-suc ℓ)
   Step F = (x v x' v' : S) → Holds F x v → Holds F x' v'
-         → fst x' ≡ sucV (fst x) → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩
+         → x' .fst ≡ sucV (x .fst) → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩
 ```
 
 <!--en-->
@@ -354,8 +348,8 @@ The downward clause says that below every recorded entry, a recorded value exist
 
 ```agda
   Down : S → Type (ℓ-suc ℓ)
-  Down F = (x' v' x : S) → Holds F x' v' → ⟨ fst x ∈ fst x' ⟩
-         → ∥ Σ[ v ∈ S ] Holds F x v ∥₁
+  Down F = (x' v' x : S) → Holds F x' v' → ⟨ x .fst ∈ x' .fst ⟩
+         → ∥ Σ[ v ∶ S ] Holds F x v ∥₁
 ```
 
 <!--en-->
@@ -395,7 +389,7 @@ Reading the zero clause applies it at the numeral zero and transports the applic
 <!--/-->
 
 ```agda
-    zero-out : ∀ {n} (f : Fin n) (γ : S ^ n) → ⟨ γ ⊨ zeroAt f ⟩ → Zero (lookup f γ)
+    zero-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ zeroAt f ⟩ → Zero (lookup f γ)
     zero-out f γ h v hv = h (nn 0) refl v
       (subst ⟨_⟩ (sym (appAt-adequate (suc (suc f)) (suc zero) zero (v ∷ nn 0 ∷ γ))) hv)
 ```
@@ -403,15 +397,15 @@ Reading the zero clause applies it at the numeral zero and transports the applic
 <!--en-->
 Conversely, a host-level proof of the zero clause fills the object-language formula. The quantified set `z` is rewritten along the premise `z = nn 0`, and the graph membership at zero is transported into the application atom before the clause identifies its value with `a`.
 <!--zh-->
-反过来，宿主层的零点子句可填入对象语言公式。先沿前提 `z = nn 0` 改写被量化集合 `z`，再把零点处的图隶属搬入应用原子，最后由该子句把其值认同为 `a`。
+反过来，宿主层的零点子句可填入对象语言公式。先沿前提 `z = nn 0` 改写被量化集合 `z`，再把零点处的图成员关系搬入应用原子，最后由该子句把其值认同为 `a`。
 <!--ja-->
 逆に、ホスト側のゼロの節から対象言語の論理式を満たせる。量化された集合 `z` を前提 `z = nn 0` に沿って書き換え、ゼロにおけるグラフへの所属を適用のアトムへ輸送してから、その値を `a` と同一視する。
 <!--/-->
 
 ```agda
-    zero-in : ∀ {n} (f : Fin n) (γ : S ^ n) → Zero (lookup f γ) → ⟨ γ ⊨ zeroAt f ⟩
+    zero-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Zero (lookup f γ) → ⟨ γ ⊨ zeroAt f ⟩
     zero-in f γ h z ez v hv = h v
-      (subst (λ t → ⟨ pr t (fst v) ∈ fst (lookup f γ) ⟩) ez
+      (subst (λ t → ⟨ pr t (v .fst) ∈ (lookup f γ) .fst ⟩) ez
         (subst ⟨_⟩ (appAt-adequate (suc (suc f)) (suc zero) zero (v ∷ z ∷ γ)) hv))
 ```
 
@@ -439,7 +433,7 @@ The renaming agreement checks that the two environments agree on the renamed slo
 <!--/-->
 
 ```agda
-    ag : ∀ {n} (γ : S ^ n) (x v x' v' : S)
+    ag : ∀ {n} (γ : Vec S n) (x v x' v' : S)
        → Ren.Agrees ρ (v' ∷ x' ∷ v ∷ x ∷ γ) (v' ∷ v ∷ [])
     ag γ x v x' v' zero       = refl
     ag γ x v x' v' (suc zero) = refl
@@ -484,7 +478,7 @@ The renaming path is proved by the renaming semantics: satisfaction of the renam
 
 ```agda
     private
-      gr : ∀ {n} (γ : S ^ n) (x v x' v' : S)
+      gr : ∀ {n} (γ : Vec S n) (x v x' v' : S)
          → ⟨ (v' ∷ x' ∷ v ∷ x ∷ γ) ⊨ renameFo ρ stepFo ⟩ ≡ ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩
       gr γ x v x' v' = cong ⟨_⟩
         (Ren.⊨-rename ρ stepFo (v' ∷ x' ∷ v ∷ x ∷ γ) (v' ∷ v ∷ []) (ag γ x v x' v'))
@@ -499,7 +493,7 @@ Reading the successor clause transports the two application atoms against their 
 <!--/-->
 
 ```agda
-    step-out : ∀ {n} (f : Fin n) (γ : S ^ n) → ⟨ γ ⊨ stepAt f ⟩ → Step (lookup f γ)
+    step-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ stepAt f ⟩ → Step (lookup f γ)
     step-out f γ h x v x' v' p q s = transport (gr γ x v x' v')
       (h x v x' v'
         (subst ⟨_⟩ (sym (appAt-adequate (suc (suc (suc (suc f)))) (suc (suc (suc zero))) (suc (suc zero)) (v' ∷ x' ∷ v ∷ x ∷ γ))) p)
@@ -509,7 +503,7 @@ Reading the successor clause transports the two application atoms against their 
 <!--en-->
 The last premise recognizes `x'` as the set-theoretic successor of `x`. Together with the two table memberships, it is exactly the hypothesis needed to compare adjacent rows, so the semantic reading yields the step relation between their values.
 <!--zh-->
-最后一项前提将 `x'` 认作 `x` 的集合论后继。它与两条表隶属关系合在一起，恰好构成比较相邻两行所需的假设，因此语义读法给出两行取值之间的步进关系。
+最后一项前提将 `x'` 认作 `x` 的集合论后继。它与两条表成员关系合在一起，恰好构成比较相邻两行所需的假设，因此语义读法给出两行取值之间的步进关系。
 <!--ja-->
 最後の前提は、`x'` が `x` の集合論的な後者であることを表す。二つの表所属と合わせると、これは隣接する行を比較するためにちょうど必要な仮定となり、意味論的な読みから二つの値の間のステップ関係が得られる。
 <!--/-->
@@ -527,7 +521,7 @@ Filling the successor clause runs the same transports in reverse, starting from 
 <!--/-->
 
 ```agda
-    step-in : ∀ {n} (f : Fin n) (γ : S ^ n) → Step (lookup f γ) → ⟨ γ ⊨ stepAt f ⟩
+    step-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Step (lookup f γ) → ⟨ γ ⊨ stepAt f ⟩
     step-in f γ h x v x' v' p q s = transport (sym (gr γ x v x' v'))
       (h x v x' v'
         (subst ⟨_⟩ (appAt-adequate (suc (suc (suc (suc f)))) (suc (suc (suc zero))) (suc (suc zero)) (v' ∷ x' ∷ v ∷ x ∷ γ)) p)
@@ -577,13 +571,13 @@ The existential conclusion is exactly a truncated existence of a recorded value.
 <!--en-->
 Reading the downward formula preserves the existential as a propositional truncation. It maps each hidden witness value and its application atom to the corresponding host-level graph membership, without selecting a witness outside the truncation.
 <!--zh-->
-读取向下公式时，存在量词仍保留为命题截断。证明把截断中的每个见证值及其应用原子映到相应的宿主层图隶属，而不从截断外部选取见证。
+读取向下公式时，存在量词仍保留为命题截断。证明把截断中的每个见证值及其应用原子映到相应的宿主层图成员关系，而不从截断外部选取见证。
 <!--ja-->
 下向きの論理式を読むとき、存在量化子は命題的切り詰めのまま保たれる。切り詰めの内部にある各証人の値と適用のアトムを、対応するホスト側のグラフ所属へ写し、切り詰めの外で証人を選ぶことはしない。
 <!--/-->
 
 ```agda
-    down-out : ∀ {n} (f : Fin n) (γ : S ^ n) → ⟨ γ ⊨ downAt f ⟩ → Down (lookup f γ)
+    down-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ downAt f ⟩ → Down (lookup f γ)
     down-out f γ h x' v' x p m = map₁
       (λ { (v , q) → v , subst ⟨_⟩ (appAt-adequate (suc (suc (suc (suc f)))) (suc zero) zero (v ∷ x ∷ v' ∷ x' ∷ γ)) q })
       (h x' v' x (subst ⟨_⟩ (sym (appAt-adequate (suc (suc (suc f))) (suc (suc zero)) (suc zero) (x ∷ v' ∷ x' ∷ γ))) p) m)
@@ -598,7 +592,7 @@ Filling runs the transport the other way, from the host-level truncated entry to
 <!--/-->
 
 ```agda
-    down-in : ∀ {n} (f : Fin n) (γ : S ^ n) → Down (lookup f γ) → ⟨ γ ⊨ downAt f ⟩
+    down-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Down (lookup f γ) → ⟨ γ ⊨ downAt f ⟩
     down-in f γ h x' v' x p m = map₁
       (λ { (v , q) → v , subst ⟨_⟩ (sym (appAt-adequate (suc (suc (suc (suc f)))) (suc zero) zero (v ∷ x ∷ v' ∷ x' ∷ γ))) q })
       (h x' v' x (subst ⟨_⟩ (appAt-adequate (suc (suc (suc f))) (suc (suc zero)) (suc zero) (x ∷ v' ∷ x' ∷ γ)) p) m)
@@ -627,7 +621,7 @@ The three conjuncts recover exactly the semantic conditions already isolated as 
 <!--/-->
 
 ```agda
-    corr-out : ∀ {n} (f : Fin n) (γ : S ^ n) → ⟨ γ ⊨ corrAt f ⟩ → Correct (lookup f γ)
+    corr-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ corrAt f ⟩ → Correct (lookup f γ)
     corr-out f γ (z , (s , d)) = zero-out f γ z , (step-out f γ s , down-out f γ d)
 ```
 
@@ -640,7 +634,7 @@ The converse direction shows that these three semantic conditions suffice to sat
 <!--/-->
 
 ```agda
-    corr-in : ∀ {n} (f : Fin n) (γ : S ^ n) → Correct (lookup f γ) → ⟨ γ ⊨ corrAt f ⟩
+    corr-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Correct (lookup f γ) → ⟨ γ ⊨ corrAt f ⟩
     corr-in f γ (z , (s , d)) = zero-in f γ z , (step-in f γ s , down-in f γ d)
 ```
 
@@ -668,7 +662,7 @@ From a satisfaction of `itFo` one recovers only the propositional truncation of 
 
 ```agda
     itFo-out : (y q : S) → ⟨ (y ∷ q ∷ []) ⊨ itFo ⟩
-             → ∥ Σ[ F ∈ S ] (Correct F × Holds F q y) ∥₁
+             → ∥ Σ[ F ∶ S ] (Correct F × Holds F q y) ∥₁
     itFo-out y q = map₁ (λ { (F , (hc , ha)) → F
       , ( corr-out zero (F ∷ y ∷ q ∷ []) hc
         , subst ⟨_⟩ (appAt-adequate zero (suc (suc zero)) (suc zero) (F ∷ y ∷ q ∷ [])) ha ) })
@@ -713,10 +707,10 @@ The uniqueness lemma begins by cases on the iterate index: at zero, the zero cla
 
 ```agda
   corr-val : (F : S) → Correct F → (k : ℕ) (v : S)
-           → Holds F (nn k) v → fst v ≡ fst (it k)
-  corr-val F (z , (s , d)) zero    v h = z v h
+           → Holds F (nn k) v → v .fst ≡ (it k) .fst
+  corr-val F (z , (s , d)) 0    v h = z v h
   corr-val F (z , (s , d)) (suc k) v h =
-    rec₁ (setIsSet (fst v) (fst (it (suc k)))) read
+    rec₁ (setIsSet (v .fst) ((it (suc k)) .fst)) read
 ```
 
 <!--en-->
@@ -730,8 +724,8 @@ At a successor index, `Down` supplies, under propositional truncation, a value r
 ```agda
       (d (nn (suc k)) v (nn k) h (self∈sucV (# k)))
     where
-    read : Σ[ u ∈ S ] Holds F (nn k) u → fst v ≡ fst (it (suc k))
-    read (u , hu) = cong fst (only (it k) v
+    read : Σ[ u ∶ S ] Holds F (nn k) u → v .fst ≡ (it (suc k)) .fst
+    read (u , hu) = cong (λ p → p .fst) (only (it k) v
       (subst (λ t → ⟨ (v ∷ t ∷ []) ⊨ stepFo ⟩)
 ```
 
@@ -757,8 +751,8 @@ The value at a canonical numeral is unique: any satisfaction of the iteration fo
 <!--/-->
 
 ```agda
-  itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨ itFo ⟩ → fst v ≡ fst (it k)
-  itFo-val k v h = rec₁ (setIsSet (fst v) (fst (it k)))
+  itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨ itFo ⟩ → v .fst ≡ (it k) .fst
+  itFo-val k v h = rec₁ (setIsSet (v .fst) ((it k) .fst))
     (λ { (F , (hc , hv)) → corr-val F hc k v hv }) (itFo-out v (nn k) h)
 ```
 
@@ -787,8 +781,8 @@ The bounding ordinal for all entry stages is assembled by the bounding lemma app
 ```agda
   private
     entryStages = boundingOrd (Lift {ℓ-zero} {ℓ} ℕ)
-      (λ k → stage (fst (e (lower k))) (e (lower k) .snd))
-      (λ k → stage-ord (fst (e (lower k))) (e (lower k) .snd))
+      (λ k → stage ((e (lower k)) .fst) (e (lower k) .snd))
+      (λ k → stage-ord ((e (lower k)) .fst) (e (lower k) .snd))
 ```
 
 <!--en-->
@@ -820,15 +814,15 @@ The bound is itself an ordinal, as required for it to index a constructible leve
 <!--en-->
 Each entry belongs to the constructible level indexed by the common bound. Indeed, its own stage contains it, and monotonicity of `Lset` carries that membership along the comparison supplied by `boundingOrd`.
 <!--zh-->
-每个条目都属于公共上界所索引的可构造层。具体而言，条目属于其自身的层，而 `Lset` 的单调性沿 `boundingOrd` 给出的序数比较将该隶属关系送入公共层。
+每个条目都属于公共上界所索引的可构造层。具体而言，条目属于其自身的层，而 `Lset` 的单调性沿 `boundingOrd` 给出的序数比较将该成员关系送入公共层。
 <!--ja-->
 各項目は、共通の上界を添字とする構成可能階層に属する。実際、項目はまずそれ自身の段階に属し、`Lset` の単調性によって、`boundingOrd` が与える順序数の比較に沿って共通の段階へ移される。
 <!--/-->
 
 ```agda
-    entry-in-bound : (k : ℕ) → ⟨ fst (e k) ∈ Lset entryBound ⟩
+    entry-in-bound : (k : ℕ) → ⟨ (e k) .fst ∈ Lset entryBound ⟩
     entry-in-bound k = Lset-mono (entryStages .snd .snd (lift k))
-      (stage-mem (fst (e k)) (e k .snd))
+      (stage-mem ((e k) .fst) (e k .snd))
 ```
 
 <!--en-->
@@ -841,9 +835,9 @@ For a fixed `n`, the table `Fn n` is the finite set of entry pairs with indices 
 
 ```agda
   Fn : ℕ → S
-  Fn n = finSet (suc n) (λ i → fst (e (toℕ i))) ,
+  Fn n = finSet (suc n) (λ i → (e (toℕ i)) .fst) ,
     FinOf.finSetL entryBound entryBound-ord
-      (suc n) (λ i → fst (e (toℕ i))) (λ i → entry-in-bound (toℕ i))
+      (suc n) (λ i → (e (toℕ i)) .fst) (λ i → entry-in-bound (toℕ i))
 ```
 
 <!--en-->
@@ -856,26 +850,26 @@ If `k ≤ n`, the canonical entry `(nn k, it k)` occurs in `Fn n`. Thus the tabl
 
 ```agda
   Fn-in : (n k : ℕ) → k ≤ n → Holds (Fn n) (nn k) (it k)
-  Fn-in n k p = subst (λ w → ⟨ w ∈ fst (Fn n) ⟩) (prʟ-fst (nn k) (it k))
-    (finSet-in (suc n) (λ i → fst (e (toℕ i))) (fst (e k))
+  Fn-in n k p = subst (λ w → ⟨ w ∈ (Fn n) .fst ⟩) (prʟ-fst (nn k) (it k))
+    (finSet-in (suc n) (λ i → (e (toℕ i)) .fst) ((e k) .fst)
       ∣ fromℕ' (suc n) k (suc-≤-suc p)
-      , cong (λ j → fst (e j)) (toFromId' (suc n) k (suc-≤-suc p)) ∣₁)
+      , cong (λ j → (e j) .fst) (toFromId' (suc n) k (suc-≤-suc p)) ∣₁)
 ```
 
 <!--en-->
 The outward reading decomposes any member into a bounded index and its iterate value, both recovered under truncation.
 <!--zh-->
-向外读法把任何成员分解为有界索引及其迭代取值，均在截断下恢复。
+向外读法把任何元素分解为有界索引及其迭代取值，均在截断下恢复。
 <!--ja-->
 外向きの読み出しは、すべての要素を、有界な添字とその反復の値へ分解する。どちらも切り詰めの下で復元される。
 <!--/-->
 
 ```agda
   Fn-out : (n : ℕ) (y : S) → ⟨ y ∈ˢ Fn n ⟩
-         → ∥ Σ[ k ∈ ℕ ] ((k ≤ n) × (fst y ≡ pr (# k) (fst (it k)))) ∥₁
+         → ∥ Σ[ k ∶ ℕ ] ((k ≤ n) × (y .fst ≡ pr (# k) ((it k) .fst))) ∥₁
   Fn-out n y h = map₁ (λ { (i , q) → toℕ i
     , (pred-≤-pred (toℕ<n i) , sym q ∙ prʟ-fst (nn (toℕ i)) (it (toℕ i))) })
-    (finSet-out (suc n) (λ i → fst (e (toℕ i))) (fst y) h)
+    (finSet-out (suc n) (λ i → (e (toℕ i)) .fst) (y .fst) h)
 ```
 
 <!--en-->
@@ -888,9 +882,9 @@ The pair reading decomposes any entry of the finite table into a bounded index a
 
 ```agda
   Fn-pair : (n : ℕ) (x v : S) → Holds (Fn n) x v
-          → ∥ Σ[ k ∈ ℕ ] ((k ≤ n) × ((fst x ≡ # k) × (fst v ≡ fst (it k)))) ∥₁
+          → ∥ Σ[ k ∶ ℕ ] ((k ≤ n) × ((x .fst ≡ # k) × (v .fst ≡ (it k) .fst))) ∥₁
   Fn-pair n x v h = map₁ (λ { (k , (p , q)) → k , (p , pr-inj (sym (prʟ-fst x v) ∙ q)) })
-    (Fn-out n (prʟ x v) (subst (λ w → ⟨ w ∈ fst (Fn n) ⟩) (sym (prʟ-fst x v)) h))
+    (Fn-out n (prʟ x v) (subst (λ w → ⟨ w ∈ (Fn n) .fst ⟩) (sym (prʟ-fst x v)) h))
 ```
 
 <!--en-->
@@ -906,7 +900,7 @@ The finite table is correct: the three clauses are assembled from the pair readi
   Fn-correct n = zeroC , (stepC , downC)
     where
     zeroC : Zero (Fn n)
-    zeroC v h = rec₁ (setIsSet (fst v) (fst a))
+    zeroC v h = rec₁ (setIsSet (v .fst) (a .fst))
 ```
 
 <!--en-->
@@ -918,7 +912,7 @@ For the zero clause, reading an entry at `nn 0` yields some index `k` whose nume
 <!--/-->
 
 ```agda
-      (λ { (k , (_ , (ex , ev))) → ev ∙ cong (λ j → fst (it j)) (sym (#-inj 0 k ex)) })
+      (λ { (k , (_ , (ex , ev))) → ev ∙ cong (λ j → (it j) .fst) (sym (#-inj 0 k ex)) })
       (Fn-pair n (nn 0) v h)
 ```
 
@@ -932,9 +926,9 @@ For the step clause, read the two table entries under propositional truncation. 
 
 ```agda
     stepC : Step (Fn n)
-    stepC x v x' v' hxv hx'v' s = rec₁ (snd ((v' ∷ v ∷ []) ⊨ stepFo)) outer (Fn-pair n x v hxv)
+    stepC x v x' v' hxv hx'v' s = rec₁ (((v' ∷ v ∷ []) ⊨ stepFo) .snd) outer (Fn-pair n x v hxv)
       where
-      outer : Σ[ k ∈ ℕ ] ((k ≤ n) × ((fst x ≡ # k) × (fst v ≡ fst (it k))))
+      outer : Σ[ k ∶ ℕ ] ((k ≤ n) × ((x .fst ≡ # k) × (v .fst ≡ (it k) .fst)))
             → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩
 ```
 
@@ -947,9 +941,9 @@ After the first reading has exposed `k`, the second exposes an index `k'` for th
 <!--/-->
 
 ```agda
-      outer (k , (_ , (ex , ev))) = rec₁ (snd ((v' ∷ v ∷ []) ⊨ stepFo)) inner (Fn-pair n x' v' hx'v')
+      outer (k , (_ , (ex , ev))) = rec₁ (((v' ∷ v ∷ []) ⊨ stepFo) .snd) inner (Fn-pair n x' v' hx'v')
         where
-        inner : Σ[ k' ∈ ℕ ] ((k' ≤ n) × ((fst x' ≡ # k') × (fst v' ≡ fst (it k'))))
+        inner : Σ[ k' ∶ ℕ ] ((k' ≤ n) × ((x' .fst ≡ # k') × (v' .fst ≡ (it k') .fst)))
               → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩
         inner (k' , (_ , (ex' , ev'))) =
 ```
@@ -964,7 +958,7 @@ The two table readings identify `v` with `it k` and `v'` with `it k'`. The succe
 
 ```agda
           subst2 (λ p q → ⟨ (p ∷ q ∷ []) ⊨ stepFo ⟩)
-            (S≡ (sym (ev' ∙ cong (λ j → fst (it j)) k'≡)))
+            (S≡ (sym (ev' ∙ cong (λ j → (it j) .fst) k'≡)))
             (S≡ (sym ev))
             (defines (it k))
           where
@@ -995,8 +989,8 @@ The downward clause is proved by eliminating the truncated pair reading and find
     downC : Down (Fn n)
     downC x' v' x h m = rec₁ squash₁ outer (Fn-pair n x' v' h)
       where
-      outer : Σ[ k' ∈ ℕ ] ((k' ≤ n) × ((fst x' ≡ # k') × (fst v' ≡ fst (it k'))))
-            → ∥ Σ[ v ∈ S ] Holds (Fn n) x v ∥₁
+      outer : Σ[ k' ∶ ℕ ] ((k' ≤ n) × ((x' .fst ≡ # k') × (v' .fst ≡ (it k') .fst)))
+            → ∥ Σ[ v ∶ S ] Holds (Fn n) x v ∥₁
 ```
 
 <!--en-->
@@ -1010,9 +1004,9 @@ The smaller index's entry is produced by the inward reading of the finite table,
 ```agda
       outer (k' , (p' , (ex' , _))) = map₁
         (λ { (j , (j< , ej)) → it j
-           , subst (λ t → ⟨ pr t (fst (it j)) ∈ fst (Fn n) ⟩) (sym ej)
+           , subst (λ t → ⟨ pr t ((it j) .fst) ∈ (Fn n) .fst ⟩) (sym ej)
                (Fn-in n j (≤-trans (<-weaken j<) p')) })
-        (∈#-elim k' (fst x) (subst (λ w → ⟨ fst x ∈ w ⟩) ex' m))
+        (∈#-elim k' (x .fst) (subst (λ w → ⟨ x .fst ∈ w ⟩) ex' m))
 ```
 
 <!--en-->
@@ -1038,7 +1032,7 @@ A numeral representation is an explicit pair of a natural number with the equati
 
 ```agda
   Num : S → Type (ℓ-suc ℓ)
-  Num q = Σ[ k ∈ ℕ ] (nn k ≡ q)
+  Num q = Σ[ k ∶ ℕ ] (nn k ≡ q)
 ```
 
 <!--en-->
@@ -1082,7 +1076,7 @@ Functionality is assembled from a merely-existing numeral representation: the de
       ; funct = λ q q∈ → mereFunct itFo q (map₁ (wit q) (ω-num q q∈)) }
       where
       wit : (q : S) → Num q
-          → Σ[ y ∈ S ] (⟨ (y ∷ q ∷ []) ⊨ itFo ⟩
+          → Σ[ y ∶ S ] (⟨ (y ∷ q ∷ []) ⊨ itFo ⟩
                        × ((y' : S) → ⟨ (y' ∷ q ∷ []) ⊨ itFo ⟩ → y' ≡ y))
 ```
 
@@ -1103,7 +1097,7 @@ For a displayed representation `nn k ≡ q`, take `it k` as the centre of the fi
 <!--en-->
 The general Replacement construction associated with `valR` now provides a set containing its values, together with exact membership rules. These rules will connect the internally collected set with the host-defined sequence `it`.
 <!--zh-->
-与 `valR` 关联的一般替换构造现在给出一个收集其取值的集合，并附带精确的隶属规则。这些规则将内部收集所得的集合与宿主侧定义的序列 `it` 联系起来。
+与 `valR` 关联的一般替换构造现在给出一个收集其取值的集合，并附带精确的成员关系规则。这些规则将内部收集所得的集合与宿主侧定义的序列 `it` 联系起来。
 <!--ja-->
 `valR` に付随する一般の置換構成から、その値を集めた集合と、正確な所属規則が得られる。これらの規則によって、内部で集めた集合と、ホスト側で定義した列 `it` とが結び付く。
 <!--/-->
@@ -1128,26 +1122,26 @@ The set `values` is the Replacement image of `ωʟ` under the relation `itFo`: i
 <!--en-->
 Every host-defined iterate belongs to this value set. At the internal numeral `nn n`, membership follows from `nn n ∈ ωʟ` together with the finite-table witness `it-graph n`.
 <!--zh-->
-每个宿主侧定义的迭代都属于这个取值集合。在内部数码 `nn n` 处，`nn n ∈ ωʟ` 与有限表见证 `it-graph n` 共同给出该隶属关系。
+每个宿主侧定义的迭代都属于这个取值集合。在内部数码 `nn n` 处，`nn n ∈ ωʟ` 与有限表见证 `it-graph n` 共同给出该成员关系。
 <!--ja-->
 ホスト側で定義した各反復は、この値の集合に属する。内部の数項 `nn n` について、`nn n ∈ ωʟ` と有限表による証明 `it-graph n` を合わせることで、この所属が得られる。
 <!--/-->
 
 ```agda
-  values-in : (n : ℕ) → ⟨ fst (it n) ∈ fst values ⟩
+  values-in : (n : ℕ) → ⟨ (it n) .fst ∈ values .fst ⟩
   values-in n = VR.table-in (nn n) (it n) (#∈ω n) (it-graph n)
 ```
 
 <!--en-->
 Every member of the value domain is, merely, some iterate value: the outward reading recovers the numeral representation and the iteration formula satisfaction, and the uniqueness lemma identifies the value.
 <!--zh-->
-值域的每个成员仅是某次迭代的取值：向外读法恢复数码表示与迭代公式满足，唯一性引理认同取值。
+值域的每个元素仅是某次迭代的取值：向外读法恢复数码表示与迭代公式满足，唯一性引理认同取值。
 <!--ja-->
 値の領域のすべての要素は、単に、なんらかの反復の値である。外向きの読み出しが数項の表示と反復の論理式の充足を復元し、一意性の補題が値を同定する。
 <!--/-->
 
 ```agda
-  values-out : (y : S) → ⟨ y ∈ˢ values ⟩ → ∥ Σ[ n ∈ ℕ ] (fst y ≡ fst (it n)) ∥₁
+  values-out : (y : S) → ⟨ y ∈ˢ values ⟩ → ∥ Σ[ n ∶ ℕ ] (y .fst ≡ (it n) .fst) ∥₁
   values-out y hy = rec₁ squash₁
     (λ { (q , (q∈ , h)) → map₁
       (λ { (k , eq) → k , itFo-val k y (itFo-at y (sym eq) h) }) (ω-num q q∈) })
@@ -1170,30 +1164,30 @@ The union of the value domain is a set of `L`, formed by the model's union opera
 <!--en-->
 Every member of a finite iterate belongs to `iterUnion`: first `values-in` places that iterate itself in `values`, and then the defining membership rule for union places each of its members in the union. Notice that this proves `it n ⊆ iterUnion`, rather than that `it n` itself is a member of `iterUnion`.
 <!--zh-->
-每次有限迭代的所有成员都属于 `iterUnion`：先由 `values-in` 将该迭代本身放入 `values`，再由并的隶属规则将它的每个成员放入并中。这里证明的是 `it n ⊆ iterUnion`，并非 `it n` 本身属于 `iterUnion`。
+每次有限迭代的所有元素都属于 `iterUnion`：先由 `values-in` 将该迭代本身放入 `values`，再由并的成员关系规则将它的每个元素放入并中。这里证明的是 `it n ⊆ iterUnion`，并非 `it n` 本身属于 `iterUnion`。
 <!--ja-->
 各有限反復のすべての要素は `iterUnion` に属する。まず `values-in` により反復そのものが `values` に入り、次に和集合の所属規則により、その各要素が和集合に入る。ここで示されるのは `it n ⊆ iterUnion` であり、`it n` 自身が `iterUnion` の要素だということではない。
 <!--/-->
 
 ```agda
-  iterUnion-in : (n : ℕ) (z : S) → ⟨ fst z ∈ fst (it n) ⟩ → ⟨ z ∈ˢ iterUnion ⟩
+  iterUnion-in : (n : ℕ) (z : S) → ⟨ z .fst ∈ (it n) .fst ⟩ → ⟨ z ∈ˢ iterUnion ⟩
   iterUnion-in n z hz = unionʟ-in values z (it n) (values-in n) hz
 ```
 
 <!--en-->
 Every member of the union merely lies in some finite iterate. The proof eliminates the union membership to find the intermediate set, packages it as constructible, and reads it through the value domain's outward reading.
 <!--zh-->
-并的每个成员仅属于某次有限迭代。证明消去并的隶属以找到中间集合，将其打包为可构造，再经值域向外读法读取。
+并的每个元素仅属于某次有限迭代。证明消去并的成员关系以找到中间集合，将其打包为可构造，再经值域向外读法读取。
 <!--ja-->
 合併のすべての要素は、単に、ある有限の反復の中にある。証明は、合併の所属を消去して中間の集合を見つけ、それを構成可能として包み、値の領域の外向きの読み出しで読む。
 <!--/-->
 
 ```agda
-  iterUnion-out : (z : S) → ⟨ z ∈ˢ iterUnion ⟩ → ∥ Σ[ n ∈ ℕ ] ⟨ fst z ∈ fst (it n) ⟩ ∥₁
+  iterUnion-out : (z : S) → ⟨ z ∈ˢ iterUnion ⟩ → ∥ Σ[ n ∶ ℕ ] ⟨ z .fst ∈ (it n) .fst ⟩ ∥₁
   iterUnion-out z h = rec₁ squash₁
     (λ { (B , (hB , hz)) → map₁
-      (λ { (n , eB) → n , subst (λ w → ⟨ fst z ∈ w ⟩) eB hz })
-      (values-out (B , isL-trans {x = fst values} {y = B} hB (snd values)) hB) })
+      (λ { (n , eB) → n , subst (λ w → ⟨ z .fst ∈ w ⟩) eB hz })
+      (values-out (B , isL-trans {x = values .fst} {y = B} hB (values .snd)) hB) })
 ```
 
 <!--en-->
@@ -1244,43 +1238,43 @@ The function graph collects the ordered pairs of numerals and iterate values.
 <!--en-->
 Every canonical pair is a member of the graph, transported along the uniqueness of the replacement value.
 <!--zh-->
-每条正準对都是图的成员，沿替换取值的唯一性运输。
+每条正準对都是图的元素，沿替换取值的唯一性运输。
 <!--ja-->
 それぞれの正準な対は、グラフの要素である。置換の値の一意性に沿って運ばれる。
 <!--/-->
 
 ```agda
-  iter-in : (n : ℕ) → ⟨ pr (# n) (fst (it n)) ∈ fst iter ⟩
-  iter-in n = subst (λ v → ⟨ pr (# n) (fst v) ∈ fst iter ⟩)
+  iter-in : (n : ℕ) → ⟨ pr (# n) ((it n) .fst) ∈ iter .fst ⟩
+  iter-in n = subst (λ v → ⟨ pr (# n) (v .fst) ∈ iter .fst ⟩)
     (VR.val-uniq (nn n) (#∈ω n) (it n) (it-graph n)) (TR.F-in (nn n) (#∈ω n))
 ```
 
 <!--en-->
 Conversely, every graph member is merely equal to a canonical pair `(# n, it n)` for some natural number `n`. The source supplied by the general graph rule and its numeral representation both remain under propositional truncation, and value uniqueness identifies the second component without exposing `n` outside that truncation.
 <!--zh-->
-反过来，图的每个成员都仅仅等于某个自然数 `n` 对应的正準有序对 `(# n, it n)`。一般图规则给出的源及其数码表示始终留在命题截断之下，而取值唯一性认同第二分量，却不会把 `n` 暴露到截断之外。
+反过来，图的每个元素都仅仅等于某个自然数 `n` 对应的正準有序对 `(# n, it n)`。一般图规则给出的源及其数码表示始终留在命题截断之下，而取值唯一性认同第二分量，却不会把 `n` 暴露到截断之外。
 <!--ja-->
 逆に、グラフの各要素は、ある自然数 `n` に対する標準的な対 `(# n, it n)` に単に等しい。一般のグラフ規則から得られる始域の要素とその数項表示は、どちらも命題的切り詰めの内側に保たれる。値の一意性により第二成分を同一視できるが、`n` が切り詰めの外へ取り出されることはない。
 <!--/-->
 
 ```agda
-  iter-out : (y : S) → ⟨ y ∈ˢ iter ⟩ → ∥ Σ[ n ∈ ℕ ] (fst y ≡ pr (# n) (fst (it n))) ∥₁
+  iter-out : (y : S) → ⟨ y ∈ˢ iter ⟩ → ∥ Σ[ n ∶ ℕ ] (y .fst ≡ pr (# n) ((it n) .fst)) ∥₁
   iter-out y hy = rec₁ squash₁
     (λ { (q , q∈ , e) → map₁ (λ { (k , eq) → k
-      , e ∙ cong₂ pr (cong fst (sym eq))
-        (cong fst (VR.val-uniq q q∈ (it k) (itFo-at (it k) eq (it-graph k)))) }) (ω-num q q∈) })
+      , e ∙ cong₂ pr (cong (λ p → p .fst) (sym eq))
+        (cong (λ p → p .fst) (VR.val-uniq q q∈ (it k) (itFo-at (it k) eq (it-graph k)))) }) (ω-num q q∈) })
 ```
 
 <!--en-->
 The outward membership rule for the general graph first supplies a source `q ∈ ωʟ` and the encoded pair involving its unique value. Decoding `q` as a numeral and using value uniqueness turns this into the stated canonical pair, while the natural-number index remains under propositional truncation.
 <!--zh-->
-一般函数图的向外隶属规则先给出一个源 `q ∈ ωʟ`，以及由它的唯一取值组成的编码有序对。将 `q` 解码为数码并使用取值唯一性，便得到所述正準有序对；自然数指标始终留在命题截断之下。
+一般函数图的向外成员关系规则先给出一个源 `q ∈ ωʟ`，以及由它的唯一取值组成的编码有序对。将 `q` 解码为数码并使用取值唯一性，便得到所述正準有序对；自然数指标始终留在命题截断之下。
 <!--ja-->
 一般の関数グラフの外向き所属規則から、まず始域の要素 `q ∈ ωʟ` と、その一意な値を含む符号化された対が得られる。`q` を数項として復号し、値の一意性を使えば、主張された標準的な対になる。自然数の添字は最後まで命題的切り詰めの内側に保たれる。
 <!--/-->
 
 ```agda
-    (TR.F-out (fst y) hy)
+    (TR.F-out (y .fst) hy)
 ```
 
 <!--en-->
@@ -1294,7 +1288,7 @@ The growth module is parameterized by the hypothesis that each set is contained 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Closure (grows : (x z : S) → ⟨ fst z ∈ fst x ⟩ → ⟨ fst z ∈ fst (step x) ⟩) where
+  module Closure (grows : (x z : S) → ⟨ z .fst ∈ x .fst ⟩ → ⟨ z .fst ∈ (step x) .fst ⟩) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1302,13 +1296,13 @@ The growth module is parameterized by the hypothesis that each set is contained 
 <!--en-->
 The growth hypothesis gives one-way containment between adjacent iterates: every member of `it n` also belongs to `it (suc n)`. No reverse containment, fixed-point property, or closure of `iterUnion` under `step` follows from this statement.
 <!--zh-->
-增长假设给出相邻迭代之间的单向包含：`it n` 的每个成员也属于 `it (suc n)`。该结论不蕴含反向包含、不动点性质，也不蕴含 `iterUnion` 对 `step` 封闭。
+增长假设给出相邻迭代之间的单向包含：`it n` 的每个元素也属于 `it (suc n)`。该结论不蕴含反向包含、不动点性质，也不蕴含 `iterUnion` 对 `step` 封闭。
 <!--ja-->
 成長の仮定から、隣り合う反復の間の一方向の包含が得られる。すなわち `it n` の各要素は `it (suc n)` にも属する。この主張から逆向きの包含、不動点性、あるいは `iterUnion` の `step` による閉性は導かれない。
 <!--/-->
 
 ```agda
-    it-mono : (n : ℕ) (z : S) → ⟨ fst z ∈ fst (it n) ⟩ → ⟨ fst z ∈ fst (it (suc n)) ⟩
+    it-mono : (n : ℕ) (z : S) → ⟨ z .fst ∈ (it n) .fst ⟩ → ⟨ z .fst ∈ (it (suc n)) .fst ⟩
     it-mono n z = grows (it n) z
 ```
 
@@ -1321,8 +1315,8 @@ Iterating the adjacent containment `k` times proves `it n ⊆ it (k + n)`. The i
 <!--/-->
 
 ```agda
-    it-up : (n k : ℕ) (z : S) → ⟨ fst z ∈ fst (it n) ⟩ → ⟨ fst z ∈ fst (it (k + n)) ⟩
-    it-up n zero    z h = h
+    it-up : (n k : ℕ) (z : S) → ⟨ z .fst ∈ (it n) .fst ⟩ → ⟨ z .fst ∈ (it (k + n)) .fst ⟩
+    it-up n 0    z h = h
     it-up n (suc k) z h = it-mono (k + n) z (it-up n k z h)
 ```
 </div>

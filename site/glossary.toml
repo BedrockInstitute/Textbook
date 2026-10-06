@@ -759,7 +759,7 @@ forms_en = ["fiber", "fibres", "fibers"]
 recap_en = "The fibre of f : A → B over b : B is the dependent pair type Σ (a : A) (f a ≡ b), whose elements are preimages together with paths witnessing their images."
 recap_zh = "映射 f : A → B 在 b : B 上的纤维是依值对类型 Σ (a : A) (f a ≡ b)；它的元素由原像及其确实映到 b 的路径组成。"
 recap_ja = "写像 f : A → B の b : B 上のファイバーは依存対型 Σ (a : A) (f a ≡ b) であり、その要素は原像と、それが b へ写ることを示すパスからなる。"
-notes = "Cubical Agda defines the fibre of f at y as Σ[ x ∈ A ] f x ≡ y and defines isEquiv by contractibility of every fibre: https://github.com/agda/cubical/blob/master/Cubical/Foundations/Equiv/Base.agda . Chinese classifier: use 一束纤维 / 每束纤维, not 一条纤维 / 每条纤维; this does not introduce the distinct technical term fibre bundle. Scope decision 2026-09-22: in the introductory chapters, reserve fibre / 纤维 / ファイバー for this explicitly defined fibre of a map over a target point. Refer to a family value directly as B x or P x instead of calling it a fibre. The broader terminology is standard, not an error: HoTT Book section 2.3 views a type family as a fibration, and Lemma 4.8.1 proves fiber(fst, x) ≃ B x for fst : Σ A B → A. This is an equivalence, not the defining expression for the fibre. Evidence: https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf (section 2.3 and Lemma 4.8.1). Base.Prelude uses direct family-value wording; the first fibre definition, moved with the type-equivalence subsection by owner request, is introduced in Base.Prelude. The narrower wording keeps the introductory definition and automatic glossary explanations consistent."
+notes = "Cubical Agda defines the fibre of f at y as Σ[ x ∈ A ] f x ≡ y (Bedrock writes Σ[ x ∶ A ] after importing its own syntax) and defines isEquiv by contractibility of every fibre: https://github.com/agda/cubical/blob/master/Cubical/Foundations/Equiv/Base.agda . Chinese classifier: use 一束纤维 / 每束纤维, not 一条纤维 / 每条纤维; this does not introduce the distinct technical term fibre bundle. Scope decision 2026-09-22: in the introductory chapters, reserve fibre / 纤维 / ファイバー for this explicitly defined fibre of a map over a target point. Refer to a family value directly as B x or P x instead of calling it a fibre. The broader terminology is standard, not an error: HoTT Book section 2.3 views a type family as a fibration, and Lemma 4.8.1 proves fiber(fst, x) ≃ B x for fst : Σ A B → A. This is an equivalence, not the defining expression for the fibre. Evidence: https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf (section 2.3 and Lemma 4.8.1). Base.Prelude uses direct family-value wording; the first fibre definition, moved with the type-equivalence subsection by owner request, is introduced in Base.Prelude. The narrower wording keeps the introductory definition and automatic glossary explanations consistent."
 
 [[term]]
 category = "Type theory"
@@ -863,7 +863,14 @@ category = "Logic and philosophy"
 en = "satisfaction"
 zh = "满足关系"
 ja = "充足関係"
-notes = "zh 满足 vs ja 充足 (deliberate)"
+id = "formula-satisfaction"
+audience = "reader"
+introduced_in = "FOL.Semantics"
+matching = "auto"
+recap_en = "With a structure and constant interpretation fixed, γ ⊨ φ is the proposition that φ holds under the variable assignment γ; its interpretation is not itself a decision of truth."
+recap_zh = "固定结构与常元解释后，γ ⊨ φ 是公式 φ 在环境 γ 下成立的命题；赋予这一含义本身并不判定真假。"
+recap_ja = "構造と定数解釈を固定したとき、γ ⊨ φ は環境 γ のもとで φ が成り立つという命題。意味を与えること自体は真偽の判定ではない。"
+notes = "zh 满足 vs ja 充足 (deliberate). Attested in https://www.math.pku.edu.cn/teachers/linzq/teaching/ml/list.html and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html . Assignment-dependent satisfaction: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html . The constructive hProp-valued specialization follows the actual FOL.Semantics definition."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1001,52 +1008,291 @@ notes = "the metaphor; the project name Bedrock stays untranslated"
 
 [[term]]
 category = "Logic and philosophy"
+id = "object-language"
+audience = "reader"
+en = "object language"
+zh = "对象语言"
+ja = "対象言語"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+recap_en = "The formal language whose terms and formulas describe set-theoretic claims; their meaning is supplied separately."
+recap_zh = "用词项和公式写出集合论陈述的形式语言；这些写法的含义另行给出。"
+recap_ja = "項と論理式で集合論の主張を書く形式言語。その意味は別に与える。"
+notes = "The syntactic language of FOL.Syntax, distinct from the set theory called the object theory in Base.Prelude."
+
+[[term]]
+category = "Logic and philosophy"
+id = "object-term"
+audience = "reader"
 en = "term"
 zh = "词项"
 ja = "項"
-notes = "of the object language"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["terms"]
+auto_exclude_en = ["terms lead back", "which terms may be its elements", "the term `isOfHLevelLift", "proof term", "proof terms", "in terms of"]
+auto_exclude_ja = ["一項", "二項", "三項", "単項", "零項", "0 項", "1 項", "2 項", "3 項", "数項", "連言項", "項目", "事項", "条項", "どの項がその要素", "証明項", "第零項", "第一項", "第二項", "第三項"]
+recap_en = "A written expression referring to one object, built here from a constant name or a variable position."
+recap_zh = "指代单个对象的写法；在这里由常元名或变元位置构成。"
+recap_ja = "一つの対象を指す書き方。ここでは定数名か変数位置から作る。"
+notes = "Of the object language. Japanese 項 is excluded inside unrelated compounds such as 項目 and 二項. English glossary terms and host type-theoretic terms in Base.Prelude are excluded. Japanese 項 is attested in Kyoto University first-order logic notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf ."
 
 [[term]]
 category = "Logic and philosophy"
+id = "object-formula"
+audience = "reader"
 en = "formula"
 zh = "公式"
 ja = "論理式"
-notes = "zh 公式 vs ja 論理式 (deliberate)"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["formulas"]
+recap_en = "A written claim built from atomic comparisons, connectives and quantifiers; syntax alone does not say whether it holds."
+recap_zh = "由原子比较、联结词和量词组成的书面陈述；语法本身不判断它是否成立。"
+recap_ja = "原子的な比較、結合子、量化子から作る主張の書き方。構文だけでは成否は決まらない。"
+notes = "zh 公式 vs ja 論理式 (deliberate); the first-order formation rules are attested in https://logic.fudan.edu.cn/doc/Course/2020/mathlogic/Lecture10h.pdf ."
 
 [[term]]
 category = "Logic and philosophy"
+id = "atomic-formula"
+audience = "reader"
+en = "atomic formula"
+zh = "原子公式"
+ja = "原子論理式"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["atomic formulas"]
+recap_en = "A formula formed directly by comparing two terms with membership or equality, before connectives or quantifiers are added."
+recap_zh = "直接用成员关系或相等比较两个词项而形成的公式，尚未加入联结词或量词。"
+recap_ja = "二つの項を所属または等号で直接比較した論理式。結合子や量化子はまだ加えていない。"
+notes = "The membership and equality constructors of Formula; Chinese 原子公式 is used in Fudan first-order logic notes, https://logic.fudan.edu.cn/doc/Course/2020/mathlogic/Lecture10h.pdf ."
+
+[[term]]
+category = "Logic and philosophy"
+id = "object-sentence"
+audience = "reader"
 en = "sentence"
 zh = "句子"
 ja = "文"
-notes = "a formula with no free variables; zh 句子 per the owner's math-logic convention"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+auto_languages = ["en", "zh"]
+forms_en = ["sentences"]
+recap_en = "A formula with no free variables; it may still contain constant names."
+recap_zh = "没有自由变元的公式；它仍可以含有常元名。"
+recap_ja = "自由変数をもたない論理式。定数名は含んでよい。"
+notes = "A formula with no free variables; zh 句子 per the owner's math-logic convention. The one-character Japanese 文 is too ambiguous for corpus-wide automatic matching: it also occurs in 文章, 本文, 文脈 and 文書. Kyoto University first-order logic notes use 文 in this sense: https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf ."
 
 [[term]]
 category = "Logic and philosophy"
+id = "parameter-free-formula"
+audience = "reader"
 en = "parameter-free"
 zh = "无参"
 ja = "無パラメータ"
-notes = "无参公式, formulas with constant domain ⊥*; like sentences, no named definition (owner ruling 2026-07-19), spelt Formula ⊥* n; ja tentative"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["parameter-free formula", "parameter-free formulas"]
+forms_zh = ["无参公式"]
+forms_ja = ["パラメータを持たない論理式"]
+recap_en = "A formula without constant names, written here with the empty constant domain; it may still have free variables."
+recap_zh = "不含常元名的公式，在这里把常元域取为空类型；它仍可以有自由变元。"
+recap_ja = "定数名を含まない論理式。ここでは定数域を空型とし、自由変数は残ってよい。"
+notes = "Formulas with constant domain ⊥*; unlike sentences, they may have free variables. No named definition (owner ruling 2026-07-19), spelt Formula ⊥* n; ja tentative."
 
 [[term]]
 category = "Logic and philosophy"
+id = "constant-domain"
+audience = "reader"
 en = "constant domain"
 zh = "常元域"
 ja = "定数域"
 avoid = ["zh:常量域"]
+introduced_in = "FOL.Syntax"
+matching = "auto"
+recap_en = "The type K of constant names available when building a term or formula; it need not be a model's carrier."
+recap_zh = "构造词项或公式时可用的常元名所组成的类型 K；它不必是模型的载体。"
+recap_ja = "項や論理式を作るときに使える定数名の型 K。モデルの台である必要はない。"
 notes = "The K parameter indexing constant symbols in syntax. Chinese 常元 follows Wang Wei, first-order languages and expansion by parameters: https://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0727.pdf . Japanese 定数 is attested in https://www.jaist.ac.jp/~y-keita/I211-2020/I211-lecnote.pdf ; the domain compounds are descriptive, not claimed as fixed literature headwords."
 
 [[term]]
 category = "Logic and philosophy"
+id = "bounded-quantifier"
+audience = "reader"
 en = "bounded quantifier"
 zh = "有界量词"
 ja = "有界量化子"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["bounded quantifiers"]
+recap_en = "A quantifier ranging over members of a set named by a term, rather than over every object."
+recap_zh = "只在某个词项所描述的集合的元素中量化，而非遍及所有对象的量词。"
+recap_ja = "すべての対象ではなく、項が表す集合の要素に範囲を限る量化子。"
+
+[[term]]
+category = "Logic and philosophy"
+id = "constant-name"
+audience = "reader"
+en = "constant name"
+zh = "常元名"
+ja = "定数名"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["constant names"]
+recap_en = "A symbol selected from K for a term; its denoted object is not fixed by the syntax alone."
+recap_zh = "从 K 中选取、用来构造词项的符号；语法本身并未指定它所指的对象。"
+recap_ja = "K から選んで項を作る記号。構文だけでは、それが指す対象は決まらない。"
+notes = "The name, not its eventual denotation. Chinese 常元 follows Wang Wei's first-order language notes and Japanese 定数名 follows standard 定数記号 usage; see constant-domain entry."
+
+[[term]]
+category = "Logic and philosophy"
+id = "variable-context"
+audience = "reader"
+en = "context"
+zh = "语境"
+ja = "文脈"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["contexts"]
+recap_en = "The finite list of variable positions currently available to an expression; n is its length."
+recap_zh = "表达式当前可用的变元位置的有限序列，其长度为 n。"
+recap_ja = "式で現在使える変数位置の有限列。その長さが n である。"
+avoid = ["zh:变量语境"]
+notes = "In this syntax chapter, context is a de Bruijn variable context, not a general rhetorical context."
+
+[[term]]
+category = "Logic and philosophy"
+id = "variable-position"
+audience = "reader"
+en = "variable position"
+zh = "变元位置"
+ja = "変数位置"
+avoid = ["zh:变量位置"]
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["variable positions"]
+recap_en = "A numbered slot available in the current context, represented by an element of Fin n."
+recap_zh = "当前语境中一个可用的编号槽位，由 Fin n 的元素表示。"
+recap_ja = "現在の文脈で使える番号付きの場所。Fin n の元で表す。"
+notes = "Chinese 变元 pairs with 常元 for first-order syntactic symbols; Peking University's discrete mathematics syllabus explicitly uses 个体变元 and 个体常元 together: https://courseweb.pku.edu.cn/course/CourseAction.do?course_id=47&dispatch=toIndex&longa=1&view=%2Fopencourse2%2Fcourse.jsp . Generic mathematical 变量 is a separate sense."
+
+[[term]]
+category = "Logic and philosophy"
+id = "syntax-precedence"
+audience = "reader"
+en = "precedence"
+zh = "优先级"
+ja = "優先順位"
+introduced_in = "Base.Prelude"
+matching = "auto"
+recap_en = "The rule for grouping operators when parentheses are omitted; it does not change which expressions are legal."
+recap_zh = "省去括号时决定运算符如何分组的规则；它不改变哪些表达式可以构成。"
+recap_ja = "括弧を省いたときの演算子のまとまり方を決める規則。作れる式の種類は変わらない。"
+notes = "Agda's mixfix operator fixity: https://agda.readthedocs.io/en/v2.8.0/language/mixfix-operators.html ."
+
+[[term]]
+category = "Logic and philosophy"
+id = "object-quantifier"
+audience = "reader"
+en = "quantifier"
+zh = "量词"
+ja = "量化子"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["quantifiers"]
+auto_exclude_en = ["quantifier over every"]
+recap_en = "A syntax form for every or some object; its body receives one new variable position."
+recap_zh = "表达「对每一个」或「存在某个」的语法形式，其公式体新增一个变元位置。"
+recap_ja = "「すべて」や「ある」を表す構文。本体には変数位置が一つ増える。"
+
+[[term]]
+category = "Logic and philosophy"
+id = "bound-variable"
+audience = "reader"
+en = "bound variable"
+zh = "约束变元"
+ja = "束縛変数"
+avoid = ["zh:约束变量"]
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["bound variables"]
+recap_en = "A variable occurrence whose object is supplied by an enclosing quantifier."
+recap_zh = "由外层量词提供所指对象的变元出现。"
+recap_ja = "外側の量化子によって指す対象が与えられる変数の出現。"
+notes = "The distinction between bound and free variable occurrences is standard in first-order logic; see https://plato.stanford.edu/entries/quantification/ and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic8.html ."
+
+[[term]]
+category = "Logic and philosophy"
+id = "free-variable"
+audience = "reader"
+en = "free variable"
+zh = "自由变元"
+ja = "自由変数"
+avoid = ["zh:自由变量"]
+introduced_in = "FOL.Syntax"
+matching = "auto"
+forms_en = ["free variables"]
+recap_en = "A variable occurrence not supplied by the quantifier under discussion; its value comes from the outer context."
+recap_zh = "不由当前讨论的量词提供所指对象的变元出现；其值来自外层语境。"
+recap_ja = "いま扱う量化子に束縛されず、外側の文脈から値を受け取る変数の出現。"
+notes = "Free is relative to the quantifier/scope under discussion, not a claim that the variable is unbound everywhere."
+
+[[term]]
+category = "Logic and philosophy"
+id = "de-bruijn-indexing"
+audience = "reader"
+en = "de Bruijn indexing"
+zh = "de Bruijn 索引"
+ja = "de Bruijn 添字"
+introduced_in = "FOL.Syntax"
+matching = "auto"
+recap_en = "Representing variables by the number of binders between their occurrence and the binder they refer to, instead of storing names."
+recap_zh = "用变元出现处到其约束者之间的层数来表示变元，而不保存变元名。"
+recap_ja = "変数名を保存せず、出現位置から対応する束縛子までの距離を番号で表す方法。"
+notes = "Agda 2.8.0 documentation uses de Bruijn indices in a typed syntax example: https://agda.readthedocs.io/en/v2.8.0/language/syntactic-sugar.html ."
 
 [[term]]
 category = "Logic and philosophy"
 en = "environment"
 zh = "环境"
 ja = "環境"
-notes = "an assignment of carrier elements to free variables"
+id = "variable-environment"
+audience = "reader"
+introduced_in = "FOL.Semantics"
+matching = "explicit"
+recap_en = "A vector assigning a carrier element to each available variable position. Its length agrees with the context length of the term or formula."
+recap_zh = "为每个可用变元位置指定载体元素的向量；其长度与词项或公式的语境长度一致。"
+recap_ja = "利用できる各変数位置に台の要素を割り当てるベクトル。長さは項や論理式の文脈の長さと一致する。"
+notes = "Retains the established project term for a vector representation of variable assignment, as defined in FOL.Semantics. Explicit matching distinguishes this from the host's working environment and ambient types, already used in Base.Prelude. Variable assignments: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html ; Chinese 赋值: https://feihe.github.io/teaching/ProgramVerification/s23/lectures/3-first-order-logic.handout.pdf ; Japanese 変数割当: https://www.kl.i.is.nagoya-u.ac.jp/person/toyama/lecture/kb12/121016.pdf ."
+
+[[term]]
+category = "Logic and philosophy"
+en = "constant interpretation"
+zh = "常元解释"
+ja = "定数解釈"
+id = "constant-interpretation"
+audience = "reader"
+introduced_in = "FOL.Semantics"
+matching = "auto"
+forms_en = ["constant interpretations"]
+recap_en = "A function ι : K → S assigning a carrier element to each constant name. It remains fixed when quantifiers extend the variable environment."
+recap_zh = "函数 ι : K → S 为每个常元名指定载体元素；量词扩展变元环境时，这些取值保持不变。"
+recap_ja = "各定数名に台の要素を割り当てる関数 ι : K → S。量化子が変数の環境を拡張しても、この割当は変わらない。"
+notes = "Descriptive compound of the established constant-name terminology and interpretation, not a new mathematical object. Interpretation of constants is attested in https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html and https://feihe.github.io/teaching/ProgramVerification/s23/lectures/3-first-order-logic.handout.pdf . Bedrock separates this function from the structure's relation fields."
+
+[[term]]
+category = "Logic and philosophy"
+en = "term evaluation"
+zh = "词项求值"
+ja = "項の評価"
+id = "term-evaluation"
+audience = "reader"
+introduced_in = "FOL.Semantics"
+matching = "auto"
+recap_en = "The carrier value ⟦ t ⟧ γ of a term: a constant is read through ι, and a variable through its position in γ."
+recap_zh = "求出词项的载体值 ⟦ t ⟧ γ：常元通过 ι 取值，变元通过 γ 中的位置取值。"
+recap_ja = "項の台における値 ⟦ t ⟧ γ を求めること。定数の値は ι から、変数の値は γ の対応する位置から得る。"
+notes = "Descriptive name for the existing ⟦_⟧ function, retaining the chapter's evaluation / 求值 / 評価 vocabulary. Recursive interpretation of terms and formulas: https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html and https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html ."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1081,10 +1327,11 @@ avoid = ["ja:担体", "ja:キャリア"]
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["carriers"]
+auto_exclude_ja = ["土台", "舞台"]
 recap_en = "The underlying type of objects on which the relations and operations of a structure are defined."
 recap_zh = "承载一个结构的对象，并供该结构的关系与运算在其上定义的底层类型。"
 recap_ja = "構造の対象を担い、その関係や演算が定義される基礎の型。"
-notes = "Of a structure; ja 台 as in 台集合. Automatic matching of the single Japanese character 台 can also mark unrelated compounds. Owner ruling 2026-09-12 unified the Japanese rendering on 台: 24 occurrences of 担体 and one of キャリア were converted the same day, and the avoid list keeps them out."
+notes = "Of a structure; ja 台 abbreviates the attested 台集合 (carrier set), not the sole established full translation. Primary evidence: https://www.jstage.jst.go.jp/article/jssst/25/2/25_2_2_14/_pdf and https://mizar-jp.org/journal/MMA-WiP/j2020.2.1 . The unrelated compounds 土台 and 舞台 are excluded from automatic term matching. Owner ruling 2026-09-12 unified the Japanese rendering on 台: 24 occurrences of 担体 and one of キャリア were converted the same day, and the avoid list keeps them out."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1519,7 +1766,7 @@ notes = "Owner-delegated ruling 2026-08-07 (T152/T153). ja 層 is the sheaf head
 [[term]]
 category = "Set theory"
 en = "membership formula"
-zh = "隶属公式"
+zh = "成员关系公式"
 ja = "帰属論理式"
 avoid = ["ja:所属式"]
 notes = "A formula expressing membership. Japanese is a composed label based on 帰属関係を表す論理式 in https://dspace.jaist.ac.jp/dspace/bitstream/10119/17662/5/paper.pdf . The shortened compound 帰属論理式 is editorial, not claimed verbatim. 所属 is valid ordinary membership prose; 所属式 remains an excluded rival label for this particular formula."
@@ -1670,9 +1917,9 @@ zh = "仅仅存在"
 ja = "単なる存在"
 introduced_in = "Base.Prelude"
 matching = "explicit"
-recap_en = "Existence expressed by propositional truncation: ∥ A ∥₁ says that A has an element without specifying one; for a predicate P, ∥ Σ[ x ∈ A ] P x ∥₁ says that a witness merely exists."
-recap_zh = "用命题截断表达的存在：∥ A ∥₁ 只说 A 有元素而不指定哪一个；对谓词 P，∥ Σ[ x ∈ A ] P x ∥₁ 说满足 P 的见证仅仅存在。"
-recap_ja = "命題的切り詰めで表す存在。∥ A ∥₁ は要素を指定せずに A に要素があることを述べ、∥ Σ[ x ∈ A ] P x ∥₁ は P を満たす証人の単なる存在を述べる。"
+recap_en = "Existence expressed by propositional truncation: ∥ A ∥₁ says that A has an element without specifying one; for a predicate P, ∥ Σ[ x ∶ A ] P x ∥₁ says that a witness merely exists."
+recap_zh = "用命题截断表达的存在：∥ A ∥₁ 只说 A 有元素而不指定哪一个；对谓词 P，∥ Σ[ x ∶ A ] P x ∥₁ 说满足 P 的见证仅仅存在。"
+recap_ja = "命題的切り詰めで表す存在。∥ A ∥₁ は要素を指定せずに A に要素があることを述べ、∥ Σ[ x ∶ A ] P x ∥₁ は P を満たす証人の単なる存在を述べる。"
 notes = "HoTT Book section 3.10 explicitly defines the adverb merely as a signal of propositional truncation, including mere inhabitation and truncated dependent sums: https://homotopytypetheory.org/book/ . Cubical.Data.Sigma.Base labels ∃ A B = ∥ Σ A B ∥₁ as Mere existence: https://agda.github.io/cubical/Cubical.Data.Sigma.Base.html . The Chinese and Japanese expressions are project reading conventions for that precise sense, not claims of separately attested fixed translations. Explicit matching avoids linking ordinary rhetorical uses such as 仅仅存在两个方向的函数. A truncated witness can be recovered with additional hypotheses, for example when its witness type is a proposition."
 
 [[term]]
@@ -1740,6 +1987,6 @@ forms_en = ["isomorphism"]
 forms_zh = ["同构"]
 forms_ja = ["同型"]
 recap_en = "A bijection between the carriers that preserves and reflects the structure's relations; here the relation is membership."
-recap_zh = "载体之间保持并反映结构关系的双射；此处的关系是隶属。"
+recap_zh = "载体之间保持并反映结构关系的双射；此处的关系是成员关系。"
 recap_ja = "構造の関係を保存し反映する台の間の全単射。ここでの関係は所属である。"
 notes = "Release audit 2026-09-22 distinguishes relational Mostowski isomorphism from Cubical Agda's Iso record. Primary mathematical evidence: https://isa-afp.org/entries/Mostowski_Collapse.html and https://www.math.uni-bonn.de/people/koepke/Preprints/Simplified_constructibility_theory_minicourse_Helsinki.pdf . Japanese 同型 in the Mostowski context: https://www.forcing.nagoya/book_C92.pdf . Queries Mostowski collapse theorem isomorphism structures Hamkins, Mostowski 崩壊 同型 集合論 pdf, and Mostowski 塌缩 同构 关系 结构 pdf were checked. The qualified Chinese and Japanese labels compose the established structure/isomorphism terms rather than claiming a separately attested fixed phrase. Explicit matching disambiguates short forms from type-isomorphism; the chapter proves injectivity and preservation/reflection of membership, not a packaged Cubical Iso record."

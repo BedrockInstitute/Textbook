@@ -11,6 +11,39 @@ retired task ledger or goal code as current project policy.
 The mechanical subset of these rules (the OPTIONS header, the import discipline of
 §2, and the forbidden constructs of §1) is machine-enforced by `scripts/gate/lint-agda.py`
 as part of `make check` and the pre-commit hook.
+The natural-number literal rule below is checked separately during the compiler
+semantic extraction in `make site`: a pure source scan cannot distinguish the
+overloaded `zero`/`suc` constructors of `ℕ` and `Fin` reliably.
+
+Closed expressions that the compiler certifies as `ℕ`, such as `zero`,
+`suc zero` and `suc (suc zero)`, must instead be authored as `0`, `1` and `2`.
+This is a source rule, not a display-only substitution. Keep `Fin` constructors
+and recursive patterns in constructor form. Open natural successors remain Agda
+source; the site may display `suc n` as `n⁺`, `suc (suc n)` as `n⁺⁺`, and three
+or more successors as `n⁺³`, `n⁺⁴`, etc., with the original code in the hover.
+That display requires compiler-certified expression type data in fenced code,
+or an explicit `type="ℕ"` annotation on the complete inline expression. A
+constructor link by itself is not evidence for the whole expression's type.
+For an inline demonstration of the overloaded `Fin` constructors, supply the
+actual result type explicitly, for example `` `suc zero`{.Agda type="Fin 3"} ``.
+This is an authored hover-type assertion and yields the numeral `1` in the site;
+use `.raw-notation` alongside it when first showing the constructor spelling.
+It never replaces a compiler-checked type for fenced Agda code.
+The typed marker also chooses uniquely compiler-indexed `Nat.zero`/`Nat.suc`
+or `Fin.zero`/`Fin.suc` links, including configured Prelude forwarding. An
+unmarked `{.Agda}` expression retains the established reference inference as
+a compatibility fallback; do not assert a type that the mathematics does not
+justify. Long Agda fences may use the reusable `outcrop:agda-preview-lines=N`
+directive documented in Outcrop's Markdown contract; it changes visibility,
+not Agda source or compiler semantics.
+
+The SPDX-header gate applies only to Bedrock-owned files, including new untracked
+files and hidden configuration. Both full and staged scans exclude independent
+Git checkouts/submodules/worktrees, symlinks, and these directory boundaries at
+any depth: `.git`, `.worktrees`, `_build`, `build`, `dist`, `.venv`, `__pycache__`, `.wrangler`,
+`node_modules`, `dependencies`, `vendor`, `third_party`, `third-party`, `LICENSES`.
+Traversal is pruned at those boundaries, not merely filtered after reading.
+Third-party license headers must remain intact; Outcrop owns its separate checks.
 
 ## 0. Meta-principles
 
@@ -72,9 +105,10 @@ as part of `make check` and the pre-commit hook.
   It still uses the standard OPTIONS/module/title opening.
 - **Just-in-time introduction** (owner ruling, 2026-07-17): every definition lives in
   the chapter where it is first motivated, never earlier. The hubs in particular are
-  **pure re-export surfaces** and define nothing of their own (so `_^_` belongs to
-  the semantics chapter that needs environments, and `absurd` to the syntax chapter
-  whose closed constant domain it serves; neither belongs to `Base.Prelude`).
+  **pure re-export surfaces** and define nothing of their own (for example,
+  `absurd` belongs to the syntax chapter whose closed constant domain it serves,
+  not to `Base.Prelude`). Use `Vec A n` directly for vector types; their compact
+  power notation is a presentation rule, not a separately defined Agda alias.
 - **Hub admission** (owner question, 2026-07-17): a name enters `Base.Prelude` only
   if it is **statement-ambient**, needed to read definitions and theorem statements
   throughout the book (universes, paths, homotopy levels, `hProp` with `⟨_⟩`, pairs, the
@@ -93,6 +127,12 @@ as part of `make check` and the pre-commit hook.
   `_≃_`, `Iso`, `iso`, `isoToEquiv`, `equivFun`, `invEq`, `congEquiv`, and
   `isOfHLevelRespectEquiv` are public vocabulary. Do not import these names again,
   including through their lower-level re-export modules or renamed aliases.
+  `isSetClass` is the Prelude's public name for
+  `Cubical.Foundations.HLevels.isSetΣSndProp`: an h-set restricted by any
+  proposition-valued family remains an h-set. Only `Base.Prelude` imports the
+  library name; all consumers, including `where`-local proofs, use `isSetClass`
+  from the Prelude. The ownership lint checks direct, qualified and renamed
+  imports of the library name.
   A consumer may hide a public name when preserving an existing local definition:
   `V.Collapse` uses `open import Base.Prelude hiding ( iso )` for its local
   membership-preservation lemma, leaving the library constructor public elsewhere.
@@ -153,6 +193,21 @@ Local variable / module parameter?
 High-frequency concept too long for signatures?
   → only entries in the registered abbreviation list.
 ```
+
+`ZFStructureₕ` is the named hProp specialization of the sole `ZFStructure`
+record: its subscript means `Ω = hProp ℓ`. Keep both names in
+`FOL.ZFStructure`; use `ZFStructure` for record fields and `ZFStructureₕ`
+for proposition-valued type signatures. Do not duplicate the record or its
+projection namespace for this specialization.
+
+`hPropView 𝒮` fixes an existing `ZFStructureₕ` value, re-exports its
+`ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_`
+and the proposition-valued class predicate `Transitive`.
+Keep the type alias outside this instance-dependent view.
+Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
+for arbitrary truth-value types. Their class-selection predicate remains
+proposition-valued at the carrier level; it is distinct from the truth-value
+type of the structure's relations.
 
 **Three naming rules that the decision tree does not decide.** This file is
 their canonical home. A name says what the thing
@@ -222,6 +277,11 @@ Three semantic layers, one marking each:
 - `Base.Prelude` re-exports the direct `hProp` operations
   `⊓ ⊔ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
   `∀[ x ] …` / `∃[ x ] …`, so each logic symbol has one meaning throughout the book.
+- `Base.Prelude` defines `Σ[]-syntax` and `Σ[∶]-syntax`: write
+  `Σ[ x ] B x` when the type of `x` is inferable, otherwise
+  `Σ[ x ∶ A ] B x`. Both are actual Agda syntax for the ordinary dependent
+  pair, not visual substitutions. Do not use the library's `Σ[ x ∈ A ] B x`
+  spelling: its `∈` conflicts visually with set membership in this book.
 - For `P : hProp ℓ`, write `⟨ P ⟩isProp` for the propositionhood certificate.
   The representation-level projection `P .snd` is forbidden for this purpose;
   `.snd` remains available for ordinary dependent pairs.
@@ -239,8 +299,21 @@ systems, `⊩` forcing, `∈ᴮ ≈ᴮ` and the `ᴮ` family for Boolean-valued 
 postfix `↑` weakening. `⌜_⌝` belongs to the coding chapters.
 
 Fixity is centralized: one table in the syntax chapter, quoted in its prose.
+Every `infix`, `infixl` or `infixr` declaration must precede the corresponding
+name's first declaration (including its type signature or constructor), except
+that fixities in a record's own namespace have no ordering restriction.
+It need not be adjacent: explanatory prose and other declarations may intervene.
+The `fixity-order` lint checks the concatenated formal code across fences, with
+separate module/record and local scopes. The record exception does not relax
+the rule for ordinary functions outside that namespace.
 Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20.
 Corresponding operations across layers share a level (`∧̇` with `⊓`, `⇒̇` with `⇒`).
+Satisfaction `_⊨_` and its restricted counterpart `_⊨ᴬ_` have precedence 4,
+below both vector cons (5) and the object-language connectives.
+Write `γ ⊨ t ∈̇ u` and `γ ⊨ φ ∧̇ ψ` without redundant grouping around the
+formula operand; likewise write `x ∷ γ ⊨ φ` without grouping the environment.
+Retain grouping between separate satisfaction propositions,
+as in `(γ ⊨ φ) ⊓ (γ ⊨ ψ)`.
 
 ## 5. Symbol introduction discipline
 
@@ -269,6 +342,14 @@ code stream, including declarations separated by literary text.
   the closing fence are rejected by `lint-agda`.
 - Record instances prefer record literals (`record { ... }`) over copatterns unless
   field dependencies force an order.
+- Pair projections use postfix syntax: `p .fst`, `p .snd`, and
+  `p .snd .fst`, never `fst p` or `snd p`. This applies to formal fences and
+  complete inline/display Agda expressions. When passing a projection as a
+  function, write `(λ p → p .fst)` or `(λ p → p .snd)`; `.fst` alone is not
+  an Agda expression. Import lists, field declarations and single-name prose
+  references still use the actual API names. The configurable
+  `postfix-projection` lint enforces this rule. Compact numeric postfixes on
+  the website are presentation only, never authored Agda source.
 - Proofs prefer `where` with **named, type-annotated** sub-terms over nested `let`.
 - Implicit-argument discipline: implicits passed through `⟨_⟩`/`fst` projections are
   given explicitly in hProp-instance proofs (a known unification trap).
@@ -281,9 +362,12 @@ code stream, including declarations separated by literary text.
   qualified as a value (`Acc Vmem._∈ᵗ_ u`). Passing an operator **as a value**
   (`WellFounded _∈ᵗ_`, `cong₂ _⊓_ p q`), sections (`(x ∈ˢ_)`), and the
   left-hand side of the operator's own defining clause (`_↾_ {ℓ} 𝒮 M = …`) are
-  all fine: the ban is on application. Application cannot be told from
-  value-passing by a regex, so this rule is enforced in review, not by
-  `lint-agda`.
+  all fine: the ban is on application. The opt-in `infix-application` source lint
+  checks application-head positions in formal fences and complete `{.Agda}`
+  expressions, including qualified names and grouped heads. Specializing only
+  implicit parameters when passing an operator as a value remains legal.
+  This is a grouping/token check, not Agda's scope-resolved fixity parser;
+  unusual identifier-based mixfix boundaries still require code review.
 
 ## 7. Performance idioms (provisional)
 
@@ -323,7 +407,8 @@ STYLE-i18n; code fences are language-neutral and English-only):
    direct-prerequisite titles expose actual compiler-highlighted imports,
    including necessary pre-module imports. The plain Markdown keeps the code.
    In `Origin`, only the header is hidden: theorem re-export blocks are body
-   code, each preceded by its statement and followed by its own `∎`.
+   code, each preceded by its statement. Do not add Markdown QED marks;
+   equation-definition endings are derived from compiler semantics.
 2. **Prose leads, code follows** (owner ruling, 2026-07-17, reversing the same-day
    code-first ruling): each code block is immediately preceded by the passage that
    explains it, one passage per block (one import statement per block in a hub).
