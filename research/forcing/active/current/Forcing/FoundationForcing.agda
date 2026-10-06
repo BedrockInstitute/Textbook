@@ -90,7 +90,7 @@ module WithOperations
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
     private module Atomic = Equivalence.AtOrder B R z order
     private module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ (λ ())
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 

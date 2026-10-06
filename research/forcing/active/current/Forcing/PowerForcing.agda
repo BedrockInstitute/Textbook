@@ -26,6 +26,7 @@ import Forcing.Logic
 import Forcing.NameConstruction
 import Forcing.PowerNormalization
 import Forcing.NamePowers
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -52,9 +53,9 @@ module WithOperations
     private module Powers = PowerNames.AtParameters B R z
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
     private module Atomic = Equivalence.AtOrder B R z order
-    private module Rules = Regularity.AtOrder.WithConstants B R z order ⊥₀ (λ ()) (λ ())
+    private module Rules = Regularity.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
     private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular )
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ (λ ())
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 

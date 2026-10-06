@@ -19,6 +19,7 @@ import Forcing.BooleanValidity
 import Forcing.FoundationForcing
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -43,7 +44,7 @@ module WithOperations
 
     private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
     private module Foundation = FoundationForces.AtOrder lem B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order
-    private module Sentences = Algebra.WithConstants ⊥₀ (λ ()) (λ ())
+    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
     module Values = Sentences.Values
 
     abstract

@@ -22,6 +22,7 @@ import Forcing.BooleanAxiomValues
 import Forcing.FormulaValueInterpretation
 import Forcing.Foundation
 import FOL.Semantics
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮 using ( S; _∈ˢ_ )
 
@@ -122,7 +123,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           → Sentences.boolean-value φ γ ≡ pure-value φ γ
         pure-value-agreement φ γ = Forcing.FormulaValueInterpretation.FromZFC.AtAlgebra.empty-interpretation-agreement
           𝒮 model lem B L Cm Kc R reading
-          ((λ c → fst (empty-name c)) , (λ c → snd (empty-name c))) ((λ ()) , (λ ())) φ γ
+          ((λ c → fst (empty-name c)) , (λ c → snd (empty-name c))) (⊥₀-rec , ⊥₀-elim) φ γ
 
       abstract
         foundation-from-top : Sentences.boolean-value foundationSentence [] ≡ Lattice.⊤ᴮ L

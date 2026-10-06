@@ -37,7 +37,7 @@ module WithOperations
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ (λ ())
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 

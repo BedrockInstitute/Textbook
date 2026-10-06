@@ -46,7 +46,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      private module Delta = Absoluteness.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Order.order b hb ⊥₀ (λ ())
+      private module Delta = Absoluteness.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Order.order b hb ⊥₀ ⊥₀-rec
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 

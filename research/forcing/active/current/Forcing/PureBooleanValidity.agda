@@ -18,6 +18,7 @@ import Forcing.OrdinaryOperations
 import Forcing.BooleanValidity
 import Forcing.BooleanAxiomValues
 import Forcing.FormulaValueInterpretation
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 
@@ -48,7 +49,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           → Valid.Values.value φ γ ≡ value φ γ
         value-agreement φ γ = Forcing.FormulaValueInterpretation.FromZFC.AtAlgebra.empty-interpretation-agreement
           𝒮 model lem B L Cm Kc R reading
-          ((λ c → fst (ν c)) , (λ c → snd (ν c))) ((λ ()) , (λ ())) φ γ
+          ((λ c → fst (ν c)) , (λ c → snd (ν c))) (⊥₀-rec , ⊥₀-elim) φ γ
 
       abstract
         top-if-forced : ∀ {n} (φ : PureFormula n) (γ : Vec S n) → Named γ

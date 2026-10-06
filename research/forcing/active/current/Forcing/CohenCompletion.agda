@@ -23,6 +23,7 @@ import Forcing.FormulaBooleanClauses
 import Forcing.FormulaBooleanQuantifiers
 import Forcing.FormulaFullness
 import Forcing.OrdinaryWellOrder
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -64,7 +65,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module Values = Formulas.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
     module Logical = Clauses.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
     module Quantifiers = QuantifierValues.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
-    module Sentences = Quantifiers.WithConstants ⊥₀ (λ ()) (λ ())
+    module Sentences = Quantifiers.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
     module FormulaPools = Sentences.WithCollection Operations.hasCollection
     module Maximum where
 
@@ -81,7 +82,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → FormulaValues.Formulas.Named γ → ⟨ Fullness φ γ ⟩
           fullness = Supplied.fullness
 
-    module SentenceMaximum = Maximum.WithConstants ⊥₀ (λ ()) (λ ())
+    module SentenceMaximum = Maximum.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
     private module Map = Relations.FromFormula Cohen.carrier B Completion.graphFormula
 
     abstract

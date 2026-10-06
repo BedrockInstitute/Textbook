@@ -19,6 +19,7 @@ open import Forcing.AxiomSyntax using ( PureFormula )
 import Forcing.BooleanAxiomValues
 import Forcing.FormulaValueInterpretation
 import Forcing.BooleanPreservationValues
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 
@@ -51,7 +52,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         → Preserved.Values.value φ γ ≡ value φ γ
       value-agreement φ γ = Forcing.FormulaValueInterpretation.FromZFC.AtAlgebra.empty-interpretation-agreement
         𝒮 model lem B L Cm Kc R reading
-        ((λ c → fst (empty-name c)) , (λ c → snd (empty-name c))) ((λ ()) , (λ ())) φ γ
+        ((λ c → fst (empty-name c)) , (λ c → snd (empty-name c))) (⊥₀-rec , ⊥₀-elim) φ γ
 
     private
       to-pure : ∀ {n} (φ : PureFormula n) (γ : Vec S n)

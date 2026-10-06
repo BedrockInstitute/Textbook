@@ -68,7 +68,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       private module Named = WithConstants ValidName id
       module LiteralTruth = Constructed.WithLiteralFullness Named.supplied-fullness
-      module Sentences = WithConstants ⊥₀ (λ ())
+      module Sentences = WithConstants ⊥₀ ⊥₀-rec
       module Theory = Forcing.OrdinaryTheory structure
       module Foundation = Forcing.Foundation structure
 

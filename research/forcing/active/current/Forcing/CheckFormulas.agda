@@ -44,7 +44,7 @@ module WithOperations
 
     private module Core = Members.AtOrder B R z order
     private module Steps = Successors.AtOrder B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ (λ ())
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 

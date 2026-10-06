@@ -24,6 +24,7 @@ import Forcing.AtomicEquivalence
 import Forcing.ConditionOrder
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Infinity 𝒮 using ( Successor; Inductive; HasInfinity )
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -49,7 +50,7 @@ module WithOperations
 
     private module Core = Members.AtOrder B R z order
     private module Forms = Formulas.AtOrder B R z order
-    private module Congruence = Congruences.AtOrder.WithConstants B R z order ⊥₀ (λ ()) (λ ())
+    private module Congruence = Congruences.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
     private module Atomic = Equality.AtOrder B R z order
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
     module Inference = Congruence.Inference

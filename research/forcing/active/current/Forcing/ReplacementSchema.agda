@@ -21,6 +21,7 @@ import Forcing.ConditionOrder
 import Forcing.FormulaRegularity
 import Forcing.FormulaRenaming
 import Forcing.ReplacementImages
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -186,7 +187,7 @@ module WithOperations
 
     module Pure where
 
-      private module General = WithConstants ⊥₀ (λ ()) (λ ())
+      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
       open General.Inference.Compiled using ( Forces )
       open General using ( Named )
 

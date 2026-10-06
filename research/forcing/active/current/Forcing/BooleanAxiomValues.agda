@@ -26,6 +26,7 @@ import Forcing.BooleanCollection
 import Forcing.BooleanReplacement
 import Forcing.BooleanChoice
 import Forcing.AxiomSyntax
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮 using ( S; _∈ˢ_ )
 
@@ -37,7 +38,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     opaque
       value : ∀ {n} → PureFormula n → Vec S n → Pt B
       value = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants.value
-        𝒮 model lem B L Cm Kc R reading ⊥₀ (λ ()) (λ ())
+        𝒮 model lem B L Cm Kc R reading ⊥₀ ⊥₀-rec ⊥₀-elim
 
     opaque
       unfolding value

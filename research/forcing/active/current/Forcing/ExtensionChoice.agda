@@ -23,6 +23,7 @@ open hPropView 𝒮
 open At S id using ( _⊨_ )
 
 open import Forcing.NameChoices 𝒮 public using ( Selection; selectionFormula; selection-reading )
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -51,8 +52,8 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
     private module Choice = Forcing.Choice structure
     private module UniqueChoice = Choice.WithEquality (λ x y equal → equal)
-    private module Pure = Extension.WithConstants ⊥₀ (λ ())
-    private module Forced = Schemas.AtOrder.WithConstants B R z order ⊥₀ (λ ()) (λ ())
+    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec
+    private module Forced = Schemas.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
     open Generic generic using ( inhabited )
 
     hasChoice : Choice.HasChoice

@@ -77,7 +77,7 @@ module WithOperations
           (map₁ (λ { (s , child , equal) → s , ∣ b , Properties.entry-in b x (fst t) (fst s) b checked
             (realize b b refl , ∣ y , hy , child ∣₁) , hb , equal ∣₁ }) valueY) })
 
-    private module Pure = Extension.WithConstants ⊥₀ (λ ())
+    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec
     private module Forced = Forces.AtOrder B R z order
 
     hasInfinity : Infinity.HasInfinity

@@ -19,6 +19,7 @@ import Forcing.AtomicSyntax
 import Forcing.FormulaInference
 import Forcing.SeparationForcing
 import Forcing.FormulaRenaming
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -109,7 +110,7 @@ module WithOperations
 
     module Pure where
 
-      private module General = WithConstants ⊥₀ (λ ()) (λ ())
+      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
       open General.Inference.Compiled using ( Forces )
       Named : ∀ {n} → Vec S n → Type ℓ
       Named γ = ∀ i → ⟨ Name B (lookup i γ) ⟩

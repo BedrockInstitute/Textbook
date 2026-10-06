@@ -17,6 +17,7 @@ open import Forcing.NamePowers 𝒮 using ( SubName )
 import Forcing.SeparationForcing
 import Forcing.NamePowers
 import Forcing.AtomicExtensionality
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -36,7 +37,7 @@ module WithOperations
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Separation = Separations.AtOrder.WithConstants B R z order ⊥₀ (λ ()) (λ ())
+    private module Separation = Separations.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
     private module Roots = Separation.Separation
     private module Compiled = Separation.Formulas.Compiled
     private module Equality = Extensionalities.AtOrder B R z order

@@ -19,6 +19,7 @@ import Forcing.BooleanValidity
 import Forcing.ChoiceSchema
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryWellOrder
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -42,8 +43,8 @@ module WithOperations
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
     private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
-    private module Choice = ChoiceForces.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order ⊥₀ (λ ()) (λ ())
-    private module Sentences = Algebra.WithConstants ⊥₀ (λ ()) (λ ())
+    private module Choice = ChoiceForces.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order ⊥₀ ⊥₀-rec ⊥₀-elim
+    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
     module Values = Sentences.Values
 
     abstract

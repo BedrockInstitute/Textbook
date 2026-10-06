@@ -18,6 +18,7 @@ open import Forcing.Collection 𝒮 using ( HasCollection )
 import Forcing.BooleanValidity
 import Forcing.CollectionSchema
 import Forcing.OrdinaryOperations
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -42,7 +43,7 @@ module WithOperations
 
     private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
     private module Collection = CollectionForces.AtOrder.Pure B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order
-    private module Sentences = Algebra.WithConstants ⊥₀ (λ ()) (λ ())
+    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
     module Values = Sentences.Values
 
     abstract
