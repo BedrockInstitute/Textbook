@@ -466,7 +466,7 @@
         "zh": "结构",
         "ja": "構造"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
       "id": "FOL.Semantics",

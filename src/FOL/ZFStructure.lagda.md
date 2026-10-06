@@ -13,6 +13,9 @@ module FOL.ZFStructure where
 
 ```agda
 open import Base.Prelude
+open import FOL.Syntax using ( Term; con; var )
+open import FOL.Hyperdoctrine
+  using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine )
 ```
 
 <!--en-->
@@ -226,6 +229,434 @@ The similar membership signs now play different roles. In particular, a [class]{
 | `x ∈ᶜ M`{.Agda} | 元とクラス | `M x`{.Agda} の基礎となる証明の型 |
 : 四つの所属記法とそれぞれの役割
 <!--/-->
+
+<!--en-->
+## Truth values and interpretation
+
+The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carries the operations of a [truth-value object]{.term-ref #truth-value-object}, the structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine} whose predicates are functions from environments to `Ω`{.Agda}. This section constructs it; its operations are computed pointwise, exactly as in Tarski's definition of truth.
+
+**Construction** (`hPropTruth`{.Agda}) The propositions of the host form a truth-value object over any carrier. The underlying type is `⟨_⟩`{.Agda}, and propositions with equivalent underlying types are equal by `⇔toPath`{.Agda}; the connectives are those of the Prelude.
+<!--zh-->
+## 真值与解释
+
+结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
+
+**构造** (`hPropTruth`{.Agda}) 宿主的命题在任意载体上构成真值对象。底层类型是 `⟨_⟩`{.Agda}，底层类型等价的命题由 `⇔toPath`{.Agda} 相等；联结词就是基础词汇中的联结词。
+<!--ja-->
+## 真理値と解釈
+
+構造の関係は `Ω`{.Agda} に値をとる。`Ω`{.Agda} が[真理値対象]{.term-ref #truth-value-object}の演算を備えるとき、構造は、環境から `Ω`{.Agda} への関数を述語とする[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。本節ではそれを構成する。その演算は各点で計算され、Tarski の真理の定義とまったく同じである。
+
+**構成** (`hPropTruth`{.Agda}) ホストの命題は、任意の台の上で真理値対象をなす。基礎型は `⟨_⟩`{.Agda} であり、基礎型が同値な命題は `⇔toPath`{.Agda} によって等しい。結合子は基礎語彙の結合子である。
+<!--/-->
+
+```agda
+hPropTruth : ∀ {ℓ} (S : Type ℓ) → TruthValues S (hProp ℓ) ℓ
+hPropTruth S = record
+  { isSetΩ = isSetHProp ; ⟨_⟩ = ⟨_⟩ ; ⟨_⟩isProp = ⟨_⟩isProp ; Ω-ext = ⇔toPath
+  ; ⊤ = ⊤ ; ⊥ = ⊥ ; _∧_ = _∧_ ; _∨_ = _∨_ ; _⇒_ = _⇒_
+```
+
+<!--en-->
+Truth is proved by `tt*`{.Agda} and falsity yields the empty type; conjunction is a pair. Disjunction and existence are truncations, eliminated into a proposition with `rec₁`{.Agda}.
+<!--zh-->
+真由 `tt*`{.Agda} 证明，假导出空类型；合取是序对。析取与存在是截断，用 `rec₁`{.Agda} 消去到命题中。
+<!--ja-->
+真は `tt*`{.Agda} で証明され、偽からは空型が導かれる。連言は対である。選言と存在は切り詰めであり、`rec₁`{.Agda} で命題へ除去される。
+<!--/-->
+
+```agda
+  ; ⊤-in = tt* ; ⊥-out = ⊥*-rec
+  ; ∧-in = _,_ ; ∧-fst = λ p → p .fst ; ∧-snd = λ p → p .snd
+  ; ∨-inl = λ a → ∣ inl a ∣₁ ; ∨-inr = λ b → ∣ inr b ∣₁
+  ; ∨-elim = λ {c = c} f g → rec₁ ⟨ c ⟩isProp (⊎-rec f g)
+  ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
+```
+
+<!--en-->
+The quantifiers are the Prelude's quantifications over the carrier.
+<!--zh-->
+量化就是基础词汇中在载体上的量化。
+<!--ja-->
+量化は、基礎語彙による台の上の量化である。
+<!--/-->
+
+```agda
+  ; ∃[_] = λ f → ∃[ x ∶ S ] f x ; ∀[_] = λ f → ∀[ x ∶ S ] f x
+  ; ∃-intro = λ x fx → ∣ x , fx ∣₁
+  ; ∃-elim = λ {c = c} f → rec₁ ⟨ c ⟩isProp (λ p → f (p .fst) (p .snd))
+  ; ∀-intro = λ f → f ; ∀-elim = λ f → f
+  }
+```
+
+<!--en-->
+The membership vocabulary of the proposition-valued view carries over to any truth-value object. The module below fixes a structure and a truth-value object for its relations.
+<!--zh-->
+命题值视图中的成员关系词汇可以推广到任意真值对象。下面的模块固定一个结构以及其关系所用的真值对象。
+<!--ja-->
+命題値の見方での所属の語彙は、任意の真理値対象へ引き継がれる。次のモジュールは、構造とその関係のための真理値対象を固定する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module TruthView {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+                 (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The structure's fields are re-exported, and the truth-value object is used under the name `T`{.Agda}.
+<!--zh-->
+结构的字段被重新导出，真值对象以名字 `T`{.Agda} 使用。
+<!--ja-->
+構造のフィールドは再エクスポートされ、真理値対象は名前 `T`{.Agda} のもとで使われる。
+<!--/-->
+
+```agda
+  open ZFStructure 𝒮 public
+  private module T = TruthValues 𝒯
+```
+
+<!--en-->
+**Construction** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
+
+- `_∈ᵗ_`{.Agda} is the underlying type of a membership truth value.
+- `Transitive`{.Agda} says that a class contains every member of each of its elements.
+<!--zh-->
+**构造** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
+
+- `_∈ᵗ_`{.Agda} 是成员关系真值的底层类型。
+- `Transitive`{.Agda} 说一个类包含其每个元素的所有成员。
+<!--ja-->
+**構成** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
+
+- `_∈ᵗ_`{.Agda} は所属の真理値の基礎型である。
+- `Transitive`{.Agda} は、クラスがその各元のすべての要素を含むことを述べる。
+<!--/-->
+
+```agda
+  infix 20 _∈ᵗ_
+  _∈ᵗ_ : S → S → Type ℓT
+  x ∈ᵗ y = T.⟨ x ∈ˢ y ⟩
+  Transitive : (S → hProp ℓ) → Type (ℓ-max ℓ ℓT)
+  Transitive M = ∀ {x y} → y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M
+```
+
+</div>
+</details>
+
+<!--en-->
+The semantic hyperdoctrine of a structure needs, besides the structure and a truth-value object, an interpretation `ι`{.Agda} of the constants. The module below fixes the three.
+<!--zh-->
+结构的语义语境谓词层，除了结构与真值对象之外，还需要常元的解释 `ι`{.Agda}。下面的模块固定这三者。
+<!--ja-->
+構造の意味論的なハイパードクトリンには、構造と真理値対象に加えて、定数の解釈 `ι`{.Agda} が必要である。次のモジュールはこの三つを固定する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Semantic {ℓ ℓΩ ℓT ℓK} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+                (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT)
+                {K : Type ℓK} (ι : K → ZFStructure.S 𝒮) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The structure is opened, and the truth-value object is used under the name `T`{.Agda}, because its operations share their names with the Prelude's.
+<!--zh-->
+结构被打开，真值对象以名字 `T`{.Agda} 使用，因为它的运算与基础词汇中的运算同名。
+<!--ja-->
+構造を開き、真理値対象は名前 `T`{.Agda} のもとで使う。その演算は基礎語彙の演算と同じ名前だからである。
+<!--/-->
+
+```agda
+  open ZFStructure 𝒮
+  private module T = TruthValues 𝒯
+```
+
+<!--en-->
+**Construction** (`Env`{.Agda} `cons`{.Agda})
+
+- `Env`{.Agda} The type `Env n`{.Agda} assigns an element of the carrier to each of `n`{.Agda} variables.
+- `cons`{.Agda} extends an environment by a value for the new variable `zero`{.Agda}.
+<!--zh-->
+**构造** (`Env`{.Agda} `cons`{.Agda})
+
+- `Env`{.Agda} 类型 `Env n`{.Agda} 给 `n`{.Agda} 个变元中的每一个指派载体的一个元素。
+- `cons`{.Agda} 用新变元 `zero`{.Agda} 的值扩展环境。
+<!--ja-->
+**構成** (`Env`{.Agda} `cons`{.Agda})
+
+- `Env`{.Agda} 型 `Env n`{.Agda} は、`n`{.Agda} 個の変数のそれぞれに台の元を割り当てる。
+- `cons`{.Agda} は、新しい変数 `zero`{.Agda} の値で環境を拡張する。
+<!--/-->
+
+```agda
+  Env : ℕ → Type ℓ
+  Env n = Fin n → S
+  cons : {n : ℕ} → S → Env n → Env (suc n)
+  cons x ρ zero = x
+  cons x ρ (suc i) = ρ i
+```
+
+<!--en-->
+**Construction** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
+
+- `⟦_⟧ₜ`{.Agda} evaluates a term in an environment: a constant by `ι`{.Agda}, a variable by lookup.
+- `env`{.Agda} The environment `env σ ρ`{.Agda} is the one obtained by evaluating the terms of a substitution `σ`{.Agda} in `ρ`{.Agda}.
+<!--zh-->
+**构造** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
+
+- `⟦_⟧ₜ`{.Agda} 在环境中对项求值：常元由 `ι`{.Agda} 求值，变元通过查找求值。
+- `env`{.Agda} 环境 `env σ ρ`{.Agda} 是把代入 `σ`{.Agda} 的各项在 `ρ`{.Agda} 中求值所得的环境。
+<!--ja-->
+**構成** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
+
+- `⟦_⟧ₜ`{.Agda} は環境の中で項を評価する。定数は `ι`{.Agda} で、変数は参照で評価する。
+- `env`{.Agda} 環境 `env σ ρ`{.Agda} は、代入 `σ`{.Agda} の項を `ρ`{.Agda} で評価して得られる環境である。
+<!--/-->
+
+```agda
+  ⟦_⟧ₜ : {n : ℕ} → Term K n → Env n → S
+  ⟦ con c ⟧ₜ ρ = ι c
+  ⟦ var i ⟧ₜ ρ = ρ i
+  env : {n m : ℕ} → Subst {K = K} n m → Env m → Env n
+  env σ ρ i = ⟦ σ i ⟧ₜ ρ
+```
+
+<!--en-->
+Four computations relate evaluation to substitution; each holds by definition at constants and variables. First, evaluating a substituted term is evaluating the term in the environment of the substitution.
+<!--zh-->
+四个计算把求值与代入联系起来；每一个在常元与变元处都按定义成立。第一，对代入后的项求值，就是在代入所给的环境中对原项求值。
+<!--ja-->
+四つの計算が評価と代入を結びつける。どれも定数と変数で定義どおりに成り立つ。第一に、代入した項を評価することは、代入の環境で元の項を評価することである。
+<!--/-->
+
+```agda
+  private
+    ev-sub : {n m : ℕ} (t : Term K n) (σ : Subst n m) (ρ : Env m)
+           → ⟦ t ⟨ σ ⟩ₜ ⟧ₜ ρ ≡ ⟦ t ⟧ₜ (env σ ρ)
+    ev-sub (con c) σ ρ = refl
+    ev-sub (var i) σ ρ = refl
+```
+
+<!--en-->
+Second, a weakened term ignores the value of the new variable.
+<!--zh-->
+第二，弱化后的项不理会新变元的值。
+<!--ja-->
+第二に、弱化した項は新しい変数の値を無視する。
+<!--/-->
+
+```agda
+    ev-wk : {n : ℕ} (t : Term K n) (x : S) (ρ : Env n) → ⟦ wkₜ t ⟧ₜ (cons x ρ) ≡ ⟦ t ⟧ₜ ρ
+    ev-wk (con c) x ρ = refl
+    ev-wk (var i) x ρ = refl
+```
+
+<!--en-->
+Third, the environment of a lifted substitution is the extended environment of the original one. Fourth, an environment is recovered from its first value and its weakened rest.
+<!--zh-->
+第三，提升后代入的环境，就是原代入环境的扩展。第四，环境可由它的第一个值与弱化后的其余部分复原。
+<!--ja-->
+第三に、持ち上げた代入の環境は、元の代入の環境を拡張したものである。第四に、環境はその最初の値と弱化した残りから復元される。
+<!--/-->
+
+```agda
+    env-⇑ : {n m : ℕ} (σ : Subst n m) (x : S) (ρ : Env m) → env (⇑ σ) (cons x ρ) ≡ cons x (env σ ρ)
+    env-⇑ σ x ρ = funExt λ { zero → refl ; (suc i) → ev-wk (σ i) x ρ }
+    env-wk : {n : ℕ} (ρ : Env (suc n)) → cons (ρ zero) (env wk ρ) ≡ ρ
+    env-wk ρ = funExt λ { zero → refl ; (suc i) → refl }
+```
+
+<!--en-->
+**Definition** (`Predicate`{.Agda}) A predicate in context `n`{.Agda} assigns a truth value to each environment.
+<!--zh-->
+**定义** (`Predicate`{.Agda}) 语境 `n`{.Agda} 中的谓词给每个环境指派一个真值。
+<!--ja-->
+**定義** (`Predicate`{.Agda}) 文脈 `n`{.Agda} の述語は、各環境に真理値を割り当てる。
+<!--/-->
+
+```agda
+  Predicate : ℕ → Type (ℓ-max ℓ ℓΩ)
+  Predicate n = Env n → Ω
+```
+
+<!--en-->
+**Construction** (`hyperdoctrine`{.Agda}) The semantic hyperdoctrine of the structure. Its predicates form a set because `Ω`{.Agda} is one; entailment is pointwise implication of underlying propositions, and antisymmetry is extensionality of truth values.
+<!--zh-->
+**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是底层命题的逐点蕴涵，反对称性就是真值的外延性。
+<!--ja-->
+**構成** (`hyperdoctrine`{.Agda}) 構造の意味論的なハイパードクトリン。`Ω`{.Agda} が集合なので述語は集合をなす。含意関係は基礎命題の各点での含意であり、反対称律は真理値の外延性である。
+<!--/-->
+
+```agda
+  open import Cubical.Foundations.HLevels using ( isSetΠ; isPropΠ2 )
+
+  hyperdoctrine : Hyperdoctrine K (ℓ-max ℓ ℓΩ) (ℓ-max ℓ ℓT)
+  hyperdoctrine = record
+    { Pred      = Predicate
+```
+
+<!--en-->
+The predicates form a set, entailment is pointwise implication of underlying propositions, and the order laws hold pointwise.
+<!--zh-->
+谓词构成集合，蕴含关系是底层命题的逐点蕴涵，序的规律逐点成立。
+<!--ja-->
+述語は集合をなし、含意関係は基礎命題の各点での含意であり、順序の法則は各点で成り立つ。
+<!--/-->
+
+```agda
+    ; isSetPred = isSetΠ λ _ → T.isSetΩ
+    ; _≤_       = λ p q → (ρ : Env _) → T.⟨ p ρ ⟩ → T.⟨ q ρ ⟩
+    ; isProp≤   = isPropΠ2 λ ρ _ → T.⟨ _ ⟩isProp
+    ; ≤-refl    = λ ρ x → x
+    ; ≤-trans   = λ f g ρ x → g ρ (f ρ x)
+```
+
+<!--en-->
+The connectives are those of `T`{.Agda}, applied in each environment.
+<!--zh-->
+联结词就是 `T`{.Agda} 的联结词，在每个环境中作用。
+<!--ja-->
+結合子は、各環境で適用した `T`{.Agda} の結合子である。
+<!--/-->
+
+```agda
+    ; ≤-antisym = λ f g → funExt λ ρ → T.Ω-ext (f ρ) (g ρ)
+    ; ⊤         = λ _ → T.⊤
+    ; ⊥         = λ _ → T.⊥
+    ; _∧_       = λ p q ρ → p ρ T.∧ q ρ
+    ; _∨_       = λ p q ρ → p ρ T.∨ q ρ
+```
+
+<!--en-->
+Their rules follow from the introduction and elimination laws of `T`{.Agda} in each environment.
+<!--zh-->
+它们的规则由 `T`{.Agda} 在每个环境中的引入与消去规律得到。
+<!--ja-->
+それらの規則は、各環境での `T`{.Agda} の導入則と除去則から従う。
+<!--/-->
+
+```agda
+    ; _⇒_       = λ p q ρ → p ρ T.⇒ q ρ
+    ; ⊤-max     = λ ρ _ → T.⊤-in
+    ; ⊥-min     = λ ρ x → ⊥₀-rec (T.⊥-out x)
+    ; ∧-intro   = λ f g ρ x → T.∧-in (f ρ x) (g ρ x)
+    ; ∧-fst     = λ ρ → T.∧-fst
+```
+
+<!--en-->
+The remaining rules of conjunction, disjunction and implication are likewise those of `T`{.Agda}.
+<!--zh-->
+合取、析取与蕴涵的其余规则同样是 `T`{.Agda} 的规则。
+<!--ja-->
+連言、選言、含意の残りの規則も同様に `T`{.Agda} の規則である。
+<!--/-->
+
+```agda
+    ; ∧-snd     = λ ρ → T.∧-snd
+    ; ∨-inl     = λ ρ → T.∨-inl
+    ; ∨-inr     = λ ρ → T.∨-inr
+    ; ∨-elim    = λ f g ρ → T.∨-elim (f ρ) (g ρ)
+    ; ⇒-intro   = λ f ρ c → T.⇒-intro λ a → f ρ (T.∧-in c a)
+```
+
+<!--en-->
+Reindexing along `σ`{.Agda} precomposes a predicate with `env σ`{.Agda}. Its laws hold by computation, except composition, which uses `ev-sub`{.Agda}.
+<!--zh-->
+沿 `σ`{.Agda} 的重新索引就是把谓词与 `env σ`{.Agda} 预复合。它的规律按计算成立，只有复合律要用到 `ev-sub`{.Agda}。
+<!--ja-->
+`σ`{.Agda} に沿った再添字付けは、述語に `env σ`{.Agda} を前合成することである。その法則は計算で成り立つが、合成則だけは `ev-sub`{.Agda} を使う。
+<!--/-->
+
+```agda
+    ; ⇒-elim    = λ ρ x → T.⇒-elim (T.∧-fst x) (T.∧-snd x)
+    ; _[_]      = λ p σ ρ → p (env σ ρ)
+    ; []-mono   = λ σ f ρ → f (env σ ρ)
+    ; []-id     = λ a → refl
+    ; []-comp   = λ a σ τ → funExt λ ρ → cong a (funExt λ i → sym (ev-sub (σ i) τ ρ))
+```
+
+<!--en-->
+Reindexing commutes with each connective by computation, since both sides apply the same operation in the environment `env σ ρ`{.Agda}.
+<!--zh-->
+重新索引与每个联结词按计算交换，因为两边都在环境 `env σ ρ`{.Agda} 中作用同一个运算。
+<!--ja-->
+再添字付けは計算によって各結合子と可換である。両辺とも環境 `env σ ρ`{.Agda} で同じ演算を適用するからである。
+<!--/-->
+
+```agda
+    ; []-⊤      = λ σ → refl
+    ; []-⊥      = λ σ → refl
+    ; []-∧      = λ a b σ → refl
+    ; []-∨      = λ a b σ → refl
+    ; []-⇒      = λ a b σ → refl
+```
+
+<!--en-->
+The quantifiers range over the value of the new variable through `cons`{.Agda}. Their unit and counit use `env-wk`{.Agda}, and Beck–Chevalley uses `env-⇑`{.Agda}.
+<!--zh-->
+量化通过 `cons`{.Agda} 遍历新变元的值。它们的单位与余单位用到 `env-wk`{.Agda}，Beck–Chevalley 条件用到 `env-⇑`{.Agda}。
+<!--ja-->
+量化は `cons`{.Agda} を通じて新しい変数の値を動く。その単位と余単位は `env-wk`{.Agda} を、Beck–Chevalley 条件は `env-⇑`{.Agda} を使う。
+<!--/-->
+
+```agda
+    ; ∃[_]      = λ p ρ → T.∃[ (λ x → p (cons x ρ)) ]
+    ; ∀[_]      = λ p ρ → T.∀[ (λ x → p (cons x ρ)) ]
+    ; ∃-unit    = λ a ρ x → T.∃-intro (ρ zero) (subst (λ r → T.⟨ a r ⟩) (sym (env-wk ρ)) x)
+    ; ∃-elim    = λ f ρ → T.∃-elim λ x h → f (cons x ρ) h
+    ; ∀-counit  = λ a ρ h → subst (λ r → T.⟨ a r ⟩) (env-wk ρ) (T.∀-elim h (ρ zero))
+```
+
+<!--en-->
+The universal is introduced pointwise, and both Beck–Chevalley equations follow from `env-⇑`{.Agda} under the quantifier.
+<!--zh-->
+全称逐点引入，两个 Beck–Chevalley 等式都由量化之下的 `env-⇑`{.Agda} 得到。
+<!--ja-->
+全称は各点で導入され、二つの Beck–Chevalley 等式はどちらも量化の下での `env-⇑`{.Agda} から従う。
+<!--/-->
+
+```agda
+    ; ∀-intro   = λ f ρ h → T.∀-intro λ x → f (cons x ρ) h
+    ; BC-∃      = λ a σ → funExt λ ρ → cong T.∃[_] (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
+    ; BC-∀      = λ a σ → funExt λ ρ → cong T.∀[_] (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
+```
+
+<!--en-->
+The atoms read the structure's relations at the two variables.
+<!--zh-->
+原子在两个变元处读取结构的关系。
+<!--ja-->
+原子は、二つの変数で構造の関係を読む。
+<!--/-->
+
+```agda
+    ; ∈         = λ ρ → ρ zero ∈ˢ ρ (suc zero)
+    ; ≈         = λ ρ → ρ zero ≈ˢ ρ (suc zero)
+    }
+```
+
+<!--en-->
+**Lemma** (`boolean`{.Agda}) If the truth-value object is classical, the semantic hyperdoctrine is Boolean: excluded middle holds in every environment.
+<!--zh-->
+**引理** (`boolean`{.Agda}) 若真值对象是经典的，语义语境谓词层就是布尔的：排中律在每个环境中都成立。
+<!--ja-->
+**補題** (`boolean`{.Agda}) 真理値対象が古典的なら、意味論的なハイパードクトリンはブール的である。排中律が各環境で成り立つからである。
+<!--/-->
+
+```agda
+  boolean : T.isClassical → Hyperdoctrine.isBoolean hyperdoctrine
+  boolean em a ρ _ = em (a ρ)
+```
+
+</div>
+</details>
 
 <!--en-->
 ## Substructures

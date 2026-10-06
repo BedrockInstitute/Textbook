@@ -2200,6 +2200,7 @@ en = "hyperdoctrine"
 forms_en = ["hyperdoctrines"]
 zh = "语境谓词层"
 ja = "ハイパードクトリン"
+coined_zh = true
 introduced_in = "FOL.Hyperdoctrine"
 matching = "auto"
 recap_en = "Lawvere's algebraic semantics of first-order logic: for each context a Heyting algebra of predicates, reindexing along substitutions, and quantifiers along projections as adjoints to weakening, subject to the Beck–Chevalley condition."
