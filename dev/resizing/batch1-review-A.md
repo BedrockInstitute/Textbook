@@ -1,5 +1,17 @@
 # Batch 1, review point A: code structure, names and chapter outlines
 
+> **Revised 2026-10-06 after owner feedback.**
+> - `Base.Null` is merged into `Base.Sheaf`.
+> - The term "null proposition" is dropped: a proposition is a sheaf. The
+>   remaining terms are dense, sheaf, sheafification and stable.
+> - `∥ X ∥♯` is now `♯ ∥ X ∥₁`.
+> - `𝔅` and `caseSheaf` moved to `Base.InternalClassical`.
+> - Category-theory terms in the FOL chapters are kept, with logic
+>   explanations in the prose.
+>
+> Sections 3 and 4 below are superseded where they mention `Base.Null`,
+> `isNull` or `hProp♯` via nullness. See section 7.
+
 Status 2026-10-06. Batch-1 code is in the overlay `dev/resizing/next/`, written
 as plain `.agda` without prose. Module paths match `src/`. Nothing in `src/` has
 been changed yet. In 1b each module becomes a trilingual `.lagda.md` in `src/`,
@@ -250,3 +262,20 @@ These references must change together (craft §8, "Housekeeping"):
   `outcrop/docs/RENDERER-RECIPES.md` (first-use links to Base.Choice). Changing
   these requires an Outcrop commit before the Bedrock pointer update. I propose
   re-pointing the examples to another chapter in 1b.
+
+## 7. Revision of 2026-10-06 (owner feedback on terminology)
+
+| Chapter | Content after the revision |
+| --- | --- |
+| `Base.Sheaf` (no axioms) | dense propositions → sheaves (`isSheaf`, `glueSheaf`, `sepSheaf`, `isSheafΠ`) → sheaf propositions (`sheafProp`, `hProp♯`, `stable→sheaf`, `sheaf⊓`, `sheaf⊥`, `sheaf¬`, `glueHProp♯`) → sheafification `♯[_]` (`isSheaf♯`, `ext♯`, `isProp♯`) → sheafified truncation `∥ X ∥♯ = ♯ ∥ X ∥₁` (`∣_∣♯`, `rec♯`, `bind♯`, `map♯`, `∥∥♯→¬¬`) → `Ω♯` and its connectives |
+| `Base.InternalClassical` | case distinction (`decProp`, `denseDec`, `caseSheaf`) → the universe of sheaves `𝔅`, `isSheaf𝔅` → `module Classical (r : Resizing ℓ₁ ℓ₀)`: `sheaf→stable`, `stable↔sheaf`, `¬¬→∥∥♯`, `excluded-middle`, `byCases`, `extract` → Theorem 0 |
+
+- **Sizes** (nonblank non-comment code lines): Sheaf ≈ 140, InternalClassical
+  ≈ 100. The existing non-Prelude Base chapters have at most 76 (Choice).
+  Merging both would exceed that, so they stay two chapters.
+- **Prelude.** No additions. The one name both chapters needed,
+  `isoToIsEquiv`, is written `isoToEquiv … .snd` with existing Prelude
+  vocabulary.
+- **Positivity probe** (`dev/resizing/next/PositivityProbe.agda`). A HIT
+  constructor may take `♯[ ℓ ] ∥ fiber … ∥₁` (exit 0), so the stage-2 sheaf
+  hierarchy can use the sheafified truncation directly.
