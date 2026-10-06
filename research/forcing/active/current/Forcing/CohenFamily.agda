@@ -33,34 +33,34 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model lem
-  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model lem
-  private module Quotients = Forcing.ExtensionTheory.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity WellOrders.hasWellOrder
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( omega-natural; ω; natural-unique )
+  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem using ( hasWellOrder )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem using ( bit-distinct; bits; one-bit; zero-bit; zero-member; module OnCardinal )
+  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model lem using ( module AtGeneric )
+  private module Quotients = Forcing.ExtensionTheory.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity WellOrders.hasWellOrder using ( module AtGeneric )
 
   module OnCardinal (κ : S) where
 
     module Cohen = Application.OnCardinal κ
-    private module Rows = Coordinates.OnCardinal κ
+    private module Rows = Coordinates.OnCardinal κ using ( module AtGeneric )
 
     module AtGeneric (U : S → hProp ℓ) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
-      module Extension = Quotients.AtGeneric lem Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
-      private module Model = hPropView Extension.structure
-      private module Codes = Forcing.Coding Extension.structure
-      private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure
-      private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id
-      private module Fibers = Forcing.Fibers.FromZFC Extension.structure Extension.ordinaryZFC
-      private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)
-      private module Pairing = Equality.WithPairing Extension.hasPair
-      private module Unique = Pairing.WithExtensionality (λ {s} {t} agree → Extension.extensional s t agree)
-      private module Input = Cohen.AtGeneric U generic
-      private module Splitting = Rows.AtGeneric U generic
-      private module Constructor = Functions.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
+      module Extension = Quotients.AtGeneric lem Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( Carrier; FoundationWitness; ValidName; extensional; hasChoice; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; hasUniqueChoice; membership; modelsZF; modelsZFC; ordinaryZFC; point; representative; structure; value; value-membership; module Theory; module WithConstants )
+      private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+      private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; binary; binary-reading; entryAt; kPairAt )
+      private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure using ( Function; Injection; Injective )
+      private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id using ( _⊨_ )
+      private module Fibers = Forcing.Fibers.FromZFC Extension.structure Extension.ordinaryZFC using ( module Family )
+      private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( module WithPairing )
+      private module Pairing = Equality.WithPairing Extension.hasPair using ( module WithExtensionality )
+      private module Unique = Pairing.WithExtensionality (λ {s} {t} agree → Extension.extensional s t agree) using ( kpair-unique )
+      private module Input = Cohen.AtGeneric U generic using ( coordinate-value )
+      private module Splitting = Rows.AtGeneric U generic using ( rows-split )
+      private module Constructor = Functions.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase; module Extension )
       open Generic generic using ( inhabited; proper; upward )
 
       base-generic : ⟨ U Cohen.base ⟩
@@ -70,12 +70,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module Function = Constructor.AtBase Cohen.base base-generic Cohen.coordinates Application.bits
         (λ p hp → fst (subst ⟨_⟩ (Cohen.carrier-reading p) (fst (proper p hp))))
         (λ p q entry → snd (snd (subst ⟨_⟩ (Cohen.entry-reading p q) entry)))
-        (λ a ha → Input.coordinate-value a Application.zero-bit ha Application.zero-member)
+        (λ a ha → Input.coordinate-value a Application.zero-bit ha Application.zero-member) using ( entry-reading; function; graph; module Ground )
 
       module Ground = Function.Ground
-      open Ground using ( embed )
-      private module Presentation = Forcing.QuotientPresentation Extension.structure Extension.ValidName Extension.value Extension.representative
-      private module Agreement = Presentation.Along Constructor.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Constructor.Extension.value-membership s t))
+      open Ground using ( embed; checked-value )
+      private module Presentation = Forcing.QuotientPresentation Extension.structure Extension.ValidName Extension.value Extension.representative using ( with-membership; module Along )
+      private module Agreement = Presentation.Along Constructor.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Constructor.Extension.value-membership s t)) using ( agreement; membership-path )
 
       private
         with-membership : (Extension.Carrier → Extension.Carrier → hProp ℓ) → ZFStructureₕ ℓ
@@ -107,7 +107,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       ground-membership : (a b : S) → Extension.membership (embed a) (embed b) ≡ (a ∈ˢ b)
       ground-membership a b = membership-agreement (embed a) (embed b) ∙ Ground.ground-membership a b
 
-      generic-function : ⟨ FunctionSyntax.Function (embed Cohen.coordinates) (embed Application.bits) Function.graph ⟩
+      GenericFunctionLaw : Type _
+      GenericFunctionLaw = ⟨ FunctionSyntax.Function (embed Cohen.coordinates) (embed Application.bits) Function.graph ⟩
+
+      generic-function : GenericFunctionLaw
       generic-function = subst ⟨_⟩
         (cong (λ member → Forcing.FunctionSyntax.Function (with-membership member)
           (embed Cohen.coordinates) (embed Application.bits) Function.graph) (sym membership-path)) Function.function
@@ -125,9 +128,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (∃[ a ∶ Extension.Carrier ] Codes.KPair a i n ⊓ Codes.Entry a o F)
       row-reading o F i n = Codes.binary-reading rowSchema (o ∷ F ∷ []) i n
 
-      module Family = Fibers.Family (embed κ) (embed Naturals.ω) (rowFormula (embed Application.one-bit) Function.graph)
+      module Family = Fibers.Family (embed κ) (embed Naturals.ω) (rowFormula (embed Application.one-bit) Function.graph) using ( entry-reading; function; graph; power; power-law )
 
-      embedded-omega-natural : ⟨ Forcing.OrdinaryNaturals.NaturalNumbers Extension.structure (embed Naturals.ω) ⟩
+      EmbeddedOmegaNatural : Type _
+      EmbeddedOmegaNatural = ⟨ Forcing.OrdinaryNaturals.NaturalNumbers Extension.structure (embed Naturals.ω) ⟩
+
+      embedded-omega-natural : EmbeddedOmegaNatural
       embedded-omega-natural = Forcing.GroundNaturals.FromTheory.image-natural
         𝒮 Extension.structure (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
         (λ axiom → OrdinaryZFC.axioms model (Forcing.AxiomSyntax.zf axiom))
@@ -135,7 +141,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         Naturals.ω Naturals.omega-natural embed
         members
 
-      power-law : ⟨ Forcing.PowerSyntax.Power Extension.structure Family.power (embed Naturals.ω) ⟩
+      FamilyPowerLaw : Type _
+      FamilyPowerLaw = ⟨ Forcing.PowerSyntax.Power Extension.structure Family.power (embed Naturals.ω) ⟩
+
+      power-law : FamilyPowerLaw
       power-law = Family.power-law
 
       row-member : (i n a : S) → ⟨ n ∈ˢ Naturals.ω ⟩ → ⟨ KPair a i n ⟩
@@ -231,5 +240,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (subst ⟨_⟩ (members κ x)
             (fst (subst ⟨_⟩ (Family.entry-reading x D) first)))
 
-      injection : ⟨ FunctionSyntax.Injection (embed κ) Family.power Family.graph ⟩
+      FamilyInjection : Type _
+      FamilyInjection = ⟨ FunctionSyntax.Injection (embed κ) Family.power Family.graph ⟩
+
+      injection : FamilyInjection
       injection = Family.function , injective

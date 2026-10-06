@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 module Forcing.InfinityForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -40,20 +40,20 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) where
 
-  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Formulas = Forcing.CheckFormulas.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Congruences = Forcing.FormulaTransport.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  module Checks = Members.Checks
+  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder; module Checks )
+  private module Formulas = Forcing.CheckFormulas.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder )
+  private module Congruences = Forcing.FormulaTransport.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  module Checks = Members.Checks using ( check; check-name; checked )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Core = Members.AtOrder B R z order
-    private module Forms = Formulas.AtOrder B R z order
-    private module Congruence = Congruences.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    module Inference = Congruence.Inference
+    private module Core = Members.AtOrder B R z order using ( member-density; witness-member )
+    private module Forms = Formulas.AtOrder B R z order using ( empty-forcing; module AtNames )
+    private module Congruence = Congruences.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim using ( Equated; Named; along; module Inference )
+    private module Atomic = Equality.AtOrder B R z order using ( reflexive )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
+    module Inference = Congruence.Inference using ( Witnesses; existential-density; existential-from-density; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -101,10 +101,12 @@ module WithOperations
         produce : (s : S) → ⟨ s ∈ˢ I ⟩ → ⟨ Successor x s ⟩
           → ⟨ Forces successorBody (Checks.check b s ∷ a ∷ W ∷ []) p ⟩
         produce s hs successor = subst ⟨_⟩ (sym agreement)
+          (subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc zero)))
+            (successorAt (suc zero) zero) right p))
           (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc (suc zero))) right p))
             (check-member b s I p hb (fst positive) hpb hs) ,
           Forms.AtNames.successor-forcing right (suc zero) zero b x s refl refl
-            lem p hb (fst positive) hpb successor)
+            lem p hb (fst positive) hpb successor))
           where
           V : S
           V = Checks.check b s
@@ -141,25 +143,30 @@ module WithOperations
         (λ { (e , he , empty) → Inference.existential-from-density emptyBody (Checks.check b I ∷ []) p
           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
             ∣ Checks.check b e , Checks.check-name B b e hb ,
-              subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero))
+              subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading memberBody (emptyAt zero)
+                (Checks.check b e ∷ Checks.check b I ∷ []) q))
+              (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero))
                 (Checks.check b e ∷ Checks.check b I ∷ []) q))
                 (check-member b e I q hb (fst hq)
                   (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) he) ,
-              Forms.empty-forcing (Checks.check b e ∷ Checks.check b I ∷ []) zero b e q refl empty ∣₁ ∣₁) })
+              Forms.empty-forcing (Checks.check b e ∷ Checks.check b I ∷ []) zero b e q refl empty) ∣₁ ∣₁) })
         (fst inductiveI)
 
     abstract
       inductive-forcing : (lem : LEM ℓ) (b I p : S) → ⟨ b ∈ˢ B ⟩ → ⟨ p ∈ˢ B ⟩
         → ⟨ Entry p b R ⟩ → ⟨ Inductive I ⟩
         → ⟨ Forces (inductiveAt zero) (Checks.check b I ∷ []) p ⟩
-      inductive-forcing lem b I p hb hp hpb inductiveI = empty-forcing b I p hb hp hpb inductiveI ,
+      inductive-forcing lem b I p hb hp hpb inductiveI = subst ⟨_⟩
+        (sym (Inference.Clauses.conjunction-reading (∃̇ emptyBody) (∀̇∈ (var zero) closedBody)
+          (Checks.check b I ∷ []) p))
+        (empty-forcing b I p hb hp hpb inductiveI ,
         subst ⟨_⟩ (sym (Inference.Clauses.bounded-universal-reading (var zero) closedBody
           (Checks.check b I ∷ []) p
           ∙ Inference.Clauses.universal-reading (memberBody ⇒̇ closedBody) (Checks.check b I ∷ []) p))
           (λ a ha → Inference.implication-intro memberBody closedBody (a ∷ Checks.check b I ∷ []) p
             (λ q hq member → closed-forcing lem b I a q hb (fst hq)
               (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) ha inductiveI
-              (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (a ∷ Checks.check b I ∷ []) q) member)))
+              (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (a ∷ Checks.check b I ∷ []) q) member))))
 
       infinity-forcing : (lem : LEM ℓ) (p : S) → ⟨ Forces infinitySentence [] p ⟩
       infinity-forcing lem p = Inference.existential-from-density (inductiveAt zero) [] p

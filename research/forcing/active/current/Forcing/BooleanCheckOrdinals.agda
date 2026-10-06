@@ -31,8 +31,8 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional )
-  private module FormulaLift = Forcing.CheckFormulaLifting.FromZFC 𝒮 model lem
-  module Checks = FormulaLift.Checks
+  private module FormulaLift = Forcing.CheckFormulaLifting.FromZFC 𝒮 model lem using ( module AtOrder; module Checks )
+  module Checks = FormulaLift.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -42,17 +42,17 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       z : S
       z = fst (Lattice.⊥ᴮ L)
 
-    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading
-    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading
+    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading using ( order )
+    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading using ( module WithConstants )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        private module Lifting = FormulaLift.AtOrder.WithConstants B R z Order.order b hb K (λ c → fst (ν c))
-        private module Transfer = Models.WithConstants K ν
-        private module SyntaxMapping = Forcing.BoundedConstantMapping 𝒮
-        module Compiled = Lifting.Compiled
+        private module Lifting = FormulaLift.AtOrder.WithConstants B R z Order.order b hb K (λ c → fst (ν c)) using ( empty-map; lift-renamed; module Compiled )
+        private module Transfer = Models.WithConstants K ν using ( Consequence; forcing-on-names; module Values )
+        private module SyntaxMapping = Forcing.BoundedConstantMapping 𝒮 using ( ordinal-mapping )
+        module Compiled = Lifting.Compiled using ( Forces )
         open Compiled using ( Forces )
         open Transfer.Values.Formulas using ( Named )
 

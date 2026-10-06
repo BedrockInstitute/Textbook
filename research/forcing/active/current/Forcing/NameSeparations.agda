@@ -59,7 +59,7 @@ module WithOperations
 
     module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-      private module Compiled = Forcing.FormulaCode.Parameters.WithConstants 𝒮 B R z K ι
+      private module Compiled = Forcing.FormulaCode.Parameters.WithConstants 𝒮 B R z K ι using ( Forces; forceCode )
 
       private
         forceParameters : ∀ {n} → Vec S n → Fin (5 + n) → Term S 2
@@ -82,10 +82,12 @@ module WithOperations
       bodyFormula : ∀ {n} → Formula K (suc n) → Vec S n → Formula S 2
       bodyFormula φ γ = instantiate (forceParameters γ) (Compiled.forceCode φ)
 
-      body-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (a p : S)
-        → ((p ∷ a ∷ []) ⊨ bodyFormula φ γ) ≡ Compiled.Forces φ (a ∷ γ) p
-      body-reading φ γ a p = instantiate-reading (forceParameters γ) (Compiled.forceCode φ)
-        (p ∷ a ∷ []) (p ∷ z ∷ R ∷ B ∷ a ∷ γ) (force-fits γ a p)
+      opaque
+       unfolding Compiled.Forces
+       body-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (a p : S)
+         → ((p ∷ a ∷ []) ⊨ bodyFormula φ γ) ≡ Compiled.Forces φ (a ∷ γ) p
+       body-reading φ γ a p = instantiate-reading (forceParameters γ) (Compiled.forceCode φ)
+         (p ∷ a ∷ []) (p ∷ z ∷ R ∷ B ∷ a ∷ γ) (force-fits γ a p)
 
       separationFormula : ∀ {n} → S → Formula K (suc n) → Vec S n → Formula S 2
       separationFormula t φ γ = sourceFormula B R z t ∧̇ bodyFormula φ γ

@@ -52,9 +52,9 @@ module AtRelation (ψ : Formula S 2) where
     (D W : S) (well : ⟨ WellOrder D W ⟩) where
 
     open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-    private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-    private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-    private module Rec = WithRelation (predecessorFormula D W)
+    private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+    private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( successor; successor-law; zero-empty; zero-set )
+    private module Rec = WithRelation (predecessorFormula D W) using ( Compatible; Domain; Graph; Operator; module Operator )
 
     off on : S
     off = Naturals.zero-set
@@ -166,7 +166,7 @@ module AtRelation (ψ : Formula S 2) where
     Rec.Operator.functional operator F x s t hx domain first second = unique F x s t
       (subst ⟨_⟩ (step-reading F x s) first) (subst ⟨_⟩ (step-reading F x t) second)
 
-    private module Recursion = Forcing.WellOrderRecursion.FromZFC.On 𝒮 model lem D W well stepFormula operator
+    private module Recursion = Forcing.WellOrderRecursion.FromZFC.On 𝒮 model lem D W well stepFormula operator using ( complete )
 
     module FromGraph (F : S) (good : ⟨ Rec.Graph D stepFormula F ⟩) (coverage : ⟨ Coverage F D ⟩) where
 

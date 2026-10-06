@@ -19,7 +19,7 @@ WeightsIn B s = ∀[ a ∶ S ] ∀[ b ∶ S ] Entry a b s ⇒ (b ∈ˢ B)
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Lower; Neg; below-refl; below-trans; dense-intro; neg-lower )
   open Conditions using ( Dense; Lower; below-refl; below-trans; dense-intro )
   open ConditionOrder order using ( transitive )
 

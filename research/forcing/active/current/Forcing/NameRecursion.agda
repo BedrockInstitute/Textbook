@@ -56,7 +56,7 @@ module WithAccessibility (accessible : WellFounded _∈ᵗ_) where
         → (t : S) → P s t
       firstStep s below t = step s t (λ a d left right → below a left d)
 
-    private module First = Recursion (λ s → (t : S) → P s t) firstStep
+    private module First = Recursion (λ s → (t : S) → P s t) firstStep using ( computation; result )
 
     result : (s t : S) → P s t
     result = First.result

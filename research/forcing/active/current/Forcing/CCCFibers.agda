@@ -57,15 +57,15 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasSeparation; hasUnion )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice using ( uniformize-formula )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Values = Forcing.PossibleValueSyntax.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg; below-refl; below-trans )
+    private module Values = Forcing.PossibleValueSyntax.AtOrder 𝒮 B R z order using ( value-lower )
 
     fiber-bound : (μ b f p X Y x D : S)
       → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ p ∈ˢ B ⟩ → ⟨ x ∈ˢ X ⟩

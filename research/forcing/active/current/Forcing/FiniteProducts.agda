@@ -46,20 +46,20 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Induction = Forcing.FiniteInduction.FromTheory 𝒮 reflect realize models lem
-  private module Unions = Forcing.FiniteUnions.FromTheory 𝒮 reflect realize models lem
-  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( zero-empty; zero-set; natural-unique )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( insert; insert-reading; module OnNaturals )
+  private module Induction = Forcing.FiniteInduction.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Unions = Forcing.FiniteUnions.FromTheory 𝒮 reflect realize models lem using ( combine; combine-left; combine-reading; combine-right; module OnNaturals )
+  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models using ( cartesian; cartesian-law; cartesian-reading; module Row )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( inclusion )
   open Products public using ( cartesian; cartesian-reading; cartesian-law )
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module FiniteInduction = Induction.OnNaturals ω natural
-    private module FiniteUnions = Unions.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-bound; finite-empty )
+    private module FiniteInduction = Induction.OnNaturals ω natural using ( formula-induction )
+    private module FiniteUnions = Unions.OnNaturals ω natural using ( finite-combine )
 
     finite-product : (X Y P : S) → ⟨ Finite ω X ⟩ → ⟨ Finite ω Y ⟩
       → ⟨ Cartesian X Y P ⟩ → ⟨ Finite ω P ⟩
@@ -77,7 +77,7 @@ module FromTheory
         (λ D law → subst (λ C → ⟨ Finite ω C ⟩) (sym (same D law))
           (FiniteUnions.finite-combine old Row.row finiteOld finiteRow))
         where
-        module Row = Products.Row a Y
+        module Row = Products.Row a Y using ( bound; row; row-reading )
         old = cartesian A Y
         joined = Unions.combine old Row.row
 

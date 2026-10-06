@@ -61,14 +61,14 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem
-  private module Checks = Forcing.CheckForcing.FromTheory 𝒮 reflect realize models lem
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize Sets.extensional Induction.membership-induction
-  private module Embeddings = Forcing.GroundEmbedding.FromTheory 𝒮 reflect realize models lem
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem using ( membership-induction )
+  private module Checks = Forcing.CheckForcing.FromTheory 𝒮 reflect realize models lem using ( check; check-name; checked )
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize Sets.extensional Induction.membership-induction using ( unique )
+  private module Embeddings = Forcing.GroundEmbedding.FromTheory 𝒮 reflect realize models lem using ( module AtGeneric )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( comprehend; entry-reading; member-product; name-bounded )
+  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
 
   module CheckImage (b A : S) where
 
@@ -96,12 +96,12 @@ module FromTheory
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic
-    module Extension = GroundMaps.Extension
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module Functions = Forcing.FunctionSyntax Extension.structure
-    private module Pairing = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)
+    private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic using ( module AtBase; module Extension )
+    module Extension = GroundMaps.Extension using ( Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; point; representative; structure; value; value-entry-reading; value-membership; module WithConstants )
+    private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair )
+    private module Functions = Forcing.FunctionSyntax Extension.structure using ( Function; Functional; Relation )
+    private module Pairing = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( kPair-injective )
     open Generic generic using ( proper; directed )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) (X Y : S)
@@ -110,8 +110,8 @@ module FromTheory
       (input : (a : S) → ⟨ a ∈ˢ X ⟩ → ⟨ ∃[ p ∶ S ] U p ⊓ (∃[ c ∶ S ] Entry a c p) ⟩) where
 
       module Ground = GroundMaps.AtBase b hb
-      open Ground using ( embed )
-      private module Image = CheckImage b (Products.cartesian X Y)
+      open Ground using ( embed; checked-value )
+      private module Image = CheckImage b (Products.cartesian X Y) using ( image; image-member; image-names )
 
       private
         root = Construction.comprehend Image.image B (sourceFormula b)

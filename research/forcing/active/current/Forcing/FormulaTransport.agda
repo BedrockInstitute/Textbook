@@ -28,17 +28,17 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Congruences = Forcing.FormulaCongruence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Congruences = Forcing.FormulaCongruence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module General = Congruences.AtOrder.WithConstants B R z order K ι constants
-      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι
+      private module General = Congruences.AtOrder.WithConstants B R z order K ι constants using ( Equated; Named; forces-congr-below )
+      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι using ( Witnesses; disjunction-density; disjunction-from-density; existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open General public using ( Named; Equated )
       open Compiled using ( Forces )

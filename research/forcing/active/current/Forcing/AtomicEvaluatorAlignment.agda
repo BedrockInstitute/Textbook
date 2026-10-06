@@ -27,19 +27,19 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _∈ᵗ_) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible
-  private module Supports = Forcing.NameSupportAlignment.FromZFC 𝒮 model
-  private module Historical = Compatibility.AtomicRecursion.WithEquality 𝒮 equality-reflects equality-realizes Sets.extensional
-  private module Uniqueness = Forcing.AtomicSemanticUniqueness.FromZFC 𝒮 model lem accessible
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional )
+  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible using ( module PairRecursion )
+  private module Supports = Forcing.NameSupportAlignment.FromZFC 𝒮 model using ( module AtWeights )
+  private module Historical = Compatibility.AtomicRecursion.WithEquality 𝒮 equality-reflects equality-realizes Sets.extensional using ( module Atomic )
+  private module Uniqueness = Forcing.AtomicSemanticUniqueness.FromZFC 𝒮 model lem accessible using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (complete : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Support = Supports.AtWeights B
-    private module Weight = Support.AtAlgebra L complete
-    private module Compare = Uniqueness.AtAlgebra B L Cm complete R reading
-    module Native = Compare.Native
+    private module Support = Supports.AtWeights B using ( support; support-agreement; support-out; module AtAlgebra )
+    private module Weight = Support.AtAlgebra L complete using ( weight; weight-agreement )
+    private module Compare = Uniqueness.AtAlgebra B L Cm complete R reading using ( module AtValues; module Native )
+    module Native = Compare.Native using ( children; weight )
     open Forcing.BooleanImplication 𝒮 Sets.extensional B L Cm using ( _⊓ᴮ_; _⇒ᴮ_ )
 
     module AtImages
@@ -50,7 +50,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _
 
       module Old = Historical.Atomic B L Cm complete attain attain-sub attain-spec
         Child isPropChild Recursion.PairRecursion.result Recursion.PairRecursion.computation
-        Support.support Support.support-out Weight.weight
+        Support.support Support.support-out Weight.weight using ( _∈ᴮ_; _≈ᴮ_; ∈ᴮ-lub; ∈ᴮ-ub; ≈ᴮ-glb; ≈ᴮ-lbʳ; ≈ᴮ-lbˡ; ≈ᴮ-sym )
 
       private
         into-support : (n : S) → ⟨ Name B n ⟩ → (x : S)
@@ -102,6 +102,6 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _
           (λ a ha → subst (λ w → ⟨ u ≤ᴮ (w ⇒ᴮ (Old._∈ᴮ_ a s)) ⟩) (sym (Weight.weight-agreement t a))
             (right a (out-of-support t ht a ha)))
 
-      private module Agreement = Compare.AtValues Old._≈ᴮ_ Old._∈ᴮ_ member-upper member-least equality-left equality-right equality-greatest (λ s t _ _ → Old.≈ᴮ-sym s t)
+      private module Agreement = Compare.AtValues Old._≈ᴮ_ Old._∈ᴮ_ member-upper member-least equality-left equality-right equality-greatest (λ s t _ _ → Old.≈ᴮ-sym s t) using ( equality-agreement; membership-agreement )
 
       open Agreement public using ( equality-agreement; membership-agreement )

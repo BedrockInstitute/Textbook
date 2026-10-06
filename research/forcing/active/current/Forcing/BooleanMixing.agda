@@ -34,18 +34,18 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Mixers = Forcing.Mixing.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Atomics = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power
-  private module Formulas = Forcing.FormulaBooleanCongruence.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Mixers = Forcing.Mixing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Atomics = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
+  private module Formulas = Forcing.FormulaBooleanCongruence.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    module Atomic = Atomics.AtAlgebra lem B L Cm Kc R reading
-    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading
-    module Mixing = Mixers.AtOrder B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order
-    module FormulaValues = Formulas.AtAlgebra lem B L Cm Kc R reading
+    module Atomic = Atomics.AtAlgebra lem B L Cm Kc R reading using ( equality; name-equality-reading )
+    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading using ( module Relation )
+    module Mixing = Mixers.AtOrder B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order using ( module Equality; module OnSelection )
+    module FormulaValues = Formulas.AtAlgebra lem B L Cm Kc R reading using ( module WithConstants )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
 
     module OnSelection (W : S) (supported : ⟨ Support B W ⟩) (φ : Formula S 2) where
@@ -79,7 +79,7 @@ module WithOperations
       module WithConstants {κ} (K : Type κ) (ι : K → S)
         (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-        module Congruent = FormulaValues.WithConstants K ι constants
+        module Congruent = FormulaValues.WithConstants K ι constants using ( unary-substitution; module Values )
         open Congruent.Values using ( value )
         open Congruent.Values.Formulas using ( Named )
 
@@ -100,6 +100,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

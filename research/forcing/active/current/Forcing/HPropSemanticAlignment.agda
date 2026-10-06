@@ -19,8 +19,8 @@ structure = record { S = S; isSetS = isSetS; _≈ˢ_ = _≈ˢ_; _∈ˢ_ = _∈ˢ
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-  private module Current = FOL.Semantics.At 𝒮 K ι
-  private module Historical = Compatibility.AlgebraSemantics.At (hPropAlgebra ℓ) structure K ι
+  private module Current = FOL.Semantics.At 𝒮 K ι using ( _⊨_; ⟦_⟧ )
+  private module Historical = Compatibility.AlgebraSemantics.At (hPropAlgebra ℓ) structure K ι using ( _⊨_; ⟦_⟧ )
 
   term-agreement : ∀ {n} (t : Term K n) (γ : Vec S n) → Historical.⟦ t ⟧ γ ≡ Current.⟦ t ⟧ γ
   term-agreement (con c) γ = refl

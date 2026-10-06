@@ -15,8 +15,8 @@ import Forcing.Transitivity
 open import Forcing.Foundation 𝒩 using ( HasFoundation )
 
 open hPropView 𝒮
-private module Model = hPropView 𝒩
-private module Target = Forcing.OrdinalSyntax 𝒩
+private module Model = hPropView 𝒩 using ( S; _∈ˢ_; _≈ˢ_ )
+private module Target = Forcing.OrdinalSyntax 𝒩 using ( Comparable; Irreflexive; Ordinal; RelationTransitive )
 
 module WithFoundation
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -98,5 +98,5 @@ module WithEmbedding
   (members : (a : S) (x : Model.S) → Model._∈ˢ_ x (embed a)
     ≡ (∃[ c ∶ S ] (c ∈ˢ a) ⊓ Model._≈ˢ_ (embed c) x)) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒩 target-reflect target-models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒩 target-reflect target-models using ( hasFoundation )
   open WithFoundation reflect target-reflect target-realize Sets.hasFoundation embed injective members public

@@ -31,7 +31,7 @@ module WithSeparation
 
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     module Filters = Forcing.InternalBooleanFilter.WithSeparation.AtAlgebra
-      𝒮 reflect extensional separate B L Cm
+      𝒮 reflect extensional separate B L Cm using ( IsFilter; Nonzero; Proper; principal; principal-filter; principal-proper; principal-self; module OnSet )
     open Filters using ( IsFilter; Proper; module OnSet )
 
     Chain : S → hProp ℓ
@@ -150,5 +150,5 @@ module WithSeparation
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.extensional Sets.hasSeparation public

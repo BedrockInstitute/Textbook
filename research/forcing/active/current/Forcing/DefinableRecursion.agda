@@ -37,10 +37,10 @@ module FromTheory
 
   open WithRelation ρ
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasCollection; hasPair; hasSeparation; hasUnion; hasReplacement )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( insert; insert-reading; inserted-entry; union; union-entry-in; union-entry-out; union-reading )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
   open Operations using ( union; union-reading; union-entry-in; union-entry-out; insert; insert-reading; inserted-entry )
 
   graph-domain : (F x t : S) → ⟨ Graph D φ F ⟩ → ⟨ Entry x t F ⟩ → ⟨ x ∈ˢ D ⟩

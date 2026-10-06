@@ -36,16 +36,16 @@ module WithOperations
   (induction : MembershipInduction) (collect : HasCollection)
   (infinity : HasInfinity) (wellOrder : HasWellOrder) where
 
-  private module Quotients = Forcing.ExtensionInfinity.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity
-  private module Choices = Forcing.ExtensionChoice.WithOperations 𝒮 reflect realize pairing separate unite power induction collect wellOrder
+  private module Quotients = Forcing.ExtensionInfinity.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity using ( module AtGeneric )
+  private module Choices = Forcing.ExtensionChoice.WithOperations 𝒮 reflect realize pairing separate unite power induction collect wellOrder using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
     open Quotients.AtGeneric lem B R z order U generic public
     open Choices.AtGeneric lem B R z order U generic public using ( hasChoice; hasUniqueChoice )
-    module Theory = Forcing.OrdinaryTheory structure
-    private module Actual = Theory.FromOperations (λ x y equal → equal) (λ x y equal → equal) (λ {a} {b} agree → extensional a b agree) hasEmpty hasPair hasUnion hasPower hasSeparation hasCollection hasInfinity hasFoundation
+    module Theory = Forcing.OrdinaryTheory structure using ( ModelsZF; ModelsZFC; OrdinaryZFC; module FromOperations )
+    private module Actual = Theory.FromOperations (λ x y equal → equal) (λ x y equal → equal) (λ {a} {b} agree → extensional a b agree) hasEmpty hasPair hasUnion hasPower hasSeparation hasCollection hasInfinity hasFoundation using ( modelsZF; modelsZFC; ordinaryZFC )
 
     modelsZF : Theory.ModelsZF
     modelsZF = Actual.modelsZF

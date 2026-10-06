@@ -18,10 +18,10 @@ import Forcing.OrdinaryNaturals
 import Forcing.Infinity
 
 open hPropView 𝒮
-private module Model = hPropView 𝒩
-private module TargetTheory = Forcing.OrdinaryTheory 𝒩
-private module TargetInfinity = Forcing.Infinity 𝒩
-private module TargetNaturals = Forcing.OrdinaryNaturals 𝒩
+private module Model = hPropView 𝒩 using ( S; _∈ˢ_; _≈ˢ_ )
+private module TargetTheory = Forcing.OrdinaryTheory 𝒩 using ( ModelsZF; OrdinaryZFC; module OrdinaryZFC )
+private module TargetInfinity = Forcing.Infinity 𝒩 using ( Empty; Inductive; Successor )
+private module TargetNaturals = Forcing.OrdinaryNaturals 𝒩 using ( NaturalNumbers )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -35,9 +35,9 @@ module FromTheory
   (members : (a : S) (y : Model.S) → Model._∈ˢ_ y (embed a)
     ≡ (∃[ c ∶ S ] (c ∈ˢ a) ⊓ Model._≈ˢ_ (embed c) y)) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒩 target-reflect target-models
-  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒩 target-reflect target-realize target-models
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( inductive-successor; inductive-zero; natural-unique; omega-natural; successor; successor-law; zero-empty; zero-or-successor; zero-set; ω )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒩 target-reflect target-models using ( hasFoundation; hasSeparation; hasReplacement )
+  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒩 target-reflect target-realize target-models using ( empty-unique; inductive-successor; inductive-zero; successor-unique )
 
   private
     old-step : (a : S) → ⟨ a ∈ˢ ω ⟩

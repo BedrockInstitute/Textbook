@@ -75,7 +75,7 @@ open import FOL.ZFModel Ground.structure using ( ℩; ℩-spec )
 
 module OnCarrier (carrier : Ground.Carrier) where
   module Poset = K11.CountablePoset Ground.structure lem
-    Ground.enumeration Ground.covers carrier
+    Ground.enumeration Ground.covers carrier using ( Condition; module WithOrder )
 
   module WithOrder
     (order : Poset.Condition → Poset.Condition → hProp (ℓ-suc ℓ))
@@ -138,7 +138,7 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   model-choice : Forcing.Choice.HasChoice model
   model-choice = Extension.hasChoice
 
-  private module ModelChoice = Forcing.Choice.WithEquality model (λ x y equal → equal)
+  private module ModelChoice = Forcing.Choice.WithEquality model (λ x y equal → equal) using ( HasUniqueChoice )
 
   model-choice-unique : ModelChoice.HasUniqueChoice
   model-choice-unique = Extension.hasUniqueChoice
@@ -168,27 +168,27 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   model-ordinary-zfc : Extension.Theory.OrdinaryZFC
   model-ordinary-zfc = Extension.ordinaryZFC
 
-  module Naturals = Forcing.OrdinaryNaturals.FromZFC model model-ordinary-zfc
-  module BoundedInduction = Forcing.BoundedInduction.FromZFC model model-ordinary-zfc lem
-  module Induction = Forcing.OrdinaryInduction.FromZFC model model-ordinary-zfc lem
-  module Choice = Forcing.OrdinaryChoice.FromZFC model model-ordinary-zfc
-  module Ordinals = Forcing.OrdinaryOrdinals.FromZFC model model-ordinary-zfc lem
-  module OrderInduction = Forcing.WellOrderInduction.FromZFC model model-ordinary-zfc lem
-  module OrderRecursion = Forcing.WellOrderRecursion.FromZFC model model-ordinary-zfc lem
-  module OrderTypes = Forcing.WellOrderCollapse.FromZFC model model-ordinary-zfc lem
+  module Naturals = Forcing.OrdinaryNaturals.FromZFC model model-ordinary-zfc using ( omega-natural; omega-transitive; ω; natural-unique )
+  module BoundedInduction = Forcing.BoundedInduction.FromZFC model model-ordinary-zfc lem using ( formula-induction )
+  module Induction = Forcing.OrdinaryInduction.FromZFC model model-ordinary-zfc lem using ( membership-induction )
+  module Choice = Forcing.OrdinaryChoice.FromZFC model model-ordinary-zfc using ( hasFamilyChoice; hasSelectors )
+  module Ordinals = Forcing.OrdinaryOrdinals.FromZFC model model-ordinary-zfc lem using ( member-ordinal; membership-graph; omega-coded-well-order; omega-ordinal )
+  module OrderInduction = Forcing.WellOrderInduction.FromZFC model model-ordinary-zfc lem using ( formula-induction )
+  module OrderRecursion = Forcing.WellOrderRecursion.FromZFC model model-ordinary-zfc lem using ( module On )
+  module OrderTypes = Forcing.WellOrderCollapse.FromZFC model model-ordinary-zfc lem using ( module On )
   module Functions = Forcing.SetFunctions.FromZFC model model-ordinary-zfc
-  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc lem
-  module Enumerations = Forcing.OrdinalEnumeration.FromZFC model model-ordinary-zfc lem
-  module WellOrders = Forcing.OrdinaryWellOrder.FromZFC model model-ordinary-zfc lem
-  module Cardinals = Forcing.OrdinaryCardinals.FromZFC model model-ordinary-zfc lem
-  module Cantor = Forcing.Cantor.FromZFC model model-ordinary-zfc
-  module Continuum = Forcing.Continuum.FromZFC model model-ordinary-zfc lem
+  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc lem using ( cardinal-above; hartogs; hartogs-cardinal; hartogs-law; not-injection; hartogs-unique )
+  module Enumerations = Forcing.OrdinalEnumeration.FromZFC model model-ordinary-zfc lem using ( hasEnumerations )
+  module WellOrders = Forcing.OrdinaryWellOrder.FromZFC model model-ordinary-zfc lem using ( hasWellOrder )
+  module Cardinals = Forcing.OrdinaryCardinals.FromZFC model model-ordinary-zfc lem using ( hartogs-successor )
+  module Cantor = Forcing.Cantor.FromZFC model model-ordinary-zfc using ( no-power-injection; power; power-law )
+  module Continuum = Forcing.Continuum.FromZFC model model-ordinary-zfc lem using ( continuum-equivalence )
   module Finite = Forcing.OrdinaryFinite.FromZFC model model-ordinary-zfc lem
   module PartialFunctions = Forcing.PartialFunctions.FromZFC model model-ordinary-zfc lem
   module SubsetOrder = Forcing.SubsetOrder.FromZFC model model-ordinary-zfc
   module FiniteFunctionOrder = Forcing.FiniteFunctionOrder.FromZFC model model-ordinary-zfc lem
-  module Cohen = Forcing.Cohen.FromZFC model model-ordinary-zfc lem
-  module OmegaCardinal = Forcing.OmegaCardinal.FromZFC model model-ordinary-zfc lem
+  module Cohen = Forcing.Cohen.FromZFC model model-ordinary-zfc lem using ( zero-bit; zero-member; one-bit; bits )
+  module OmegaCardinal = Forcing.OmegaCardinal.FromZFC model model-ordinary-zfc lem using ( omega-cardinal )
   module Uniformization = Forcing.Uniformization.FromZFC model model-ordinary-zfc
   module FiniteAvoidance = Forcing.FiniteAvoidance.FromZFC model model-ordinary-zfc lem
   module FiniteDeletion = Forcing.FiniteDeletion.FromZFC model model-ordinary-zfc lem
@@ -199,14 +199,14 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   module UnionBounds = Forcing.UnionBounds.FromZFC model model-ordinary-zfc
   module CoverBounds = Forcing.CoverBounds.FromZFC model model-ordinary-zfc
   module ProductBounds = Forcing.ProductBounds.FromZFC model model-ordinary-zfc
-  module FiniteProducts = Forcing.FiniteProducts.FromZFC model model-ordinary-zfc lem
+  module FiniteProducts = Forcing.FiniteProducts.FromZFC model model-ordinary-zfc lem using ( module OnNaturals; cartesian )
   module FiniteInitialOrder = Forcing.FiniteInitialOrder.FromZFC model model-ordinary-zfc lem
   module CanonicalPairOrder = Forcing.CanonicalPairOrder.FromZFC model model-ordinary-zfc
-  module OmegaProducts = Forcing.OmegaProducts.FromZFC model model-ordinary-zfc lem
-  module CountableBounds = Forcing.CountableBounds.FromZFC model model-ordinary-zfc lem
+  module OmegaProducts = Forcing.OmegaProducts.FromZFC model model-ordinary-zfc lem using ( cartesian; module OnNaturals )
+  module CountableBounds = Forcing.CountableBounds.FromZFC model model-ordinary-zfc lem using ( module OnNaturals; cartesian; union )
   module PartialFunctionCCC = Forcing.PartialFunctionCCC.FromZFC model model-ordinary-zfc lem
   module CohenCCC = Forcing.CohenCCC.FromZFC model model-ordinary-zfc lem
-  module CohenCoordinates = Forcing.CohenCoordinates.FromZFC model model-ordinary-zfc lem
+  module CohenCoordinates = Forcing.CohenCoordinates.FromZFC model model-ordinary-zfc lem using ( module OnCardinal )
 
   model-subset-choice : Forcing.OrdinaryChoice.HasSelectors model
   model-subset-choice = Choice.hasSelectors
@@ -312,7 +312,7 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   model-omega-order-induction = OrderInduction.formula-induction model-omega model-omega-order model-omega-well-order
 
   module OmegaRecursionSyntax = Forcing.RecursionSyntax.WithRelation model
-    (Forcing.WellOrderRecursion.predecessorFormula model model-omega model-omega-order)
+    (Forcing.WellOrderRecursion.predecessorFormula model model-omega model-omega-order) using ( Graph; Operator )
 
   model-omega-recursion : (φ : Formula Extension.Carrier 3)
     → OmegaRecursionSyntax.Operator model-omega φ

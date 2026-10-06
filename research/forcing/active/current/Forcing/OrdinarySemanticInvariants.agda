@@ -24,7 +24,7 @@ import Forcing.OrdinaryModelTransport
 
 private
   A = ZFStructure.S 𝒜
-private module Transfer = Forcing.OrdinaryModelTransport 𝒜 ℬ f g source-roundtrip target-roundtrip equality membership
+private module Transfer = Forcing.OrdinaryModelTransport 𝒜 ℬ f g source-roundtrip target-roundtrip equality membership using ( pure-agreement; module FromZFC )
 
 natural : (ω : A) → Forcing.OrdinaryNaturals.NaturalNumbers 𝒜 ω
   ≡ Forcing.OrdinaryNaturals.NaturalNumbers ℬ (f ω)
@@ -37,10 +37,20 @@ hartogs H X = Transfer.pure-agreement (Forcing.HartogsSyntax.hartogsAt 𝒜 zero
 power : (P X : A) → Forcing.PowerSyntax.Power 𝒜 P X ≡ Forcing.PowerSyntax.Power ℬ (f P) (f X)
 power P X = Transfer.pure-agreement (Forcing.PowerSyntax.powerAt 𝒜 zero (suc zero)) (P ∷ X ∷ [])
 
-injection : (X Y F : A) → Forcing.FunctionSyntax.Injection 𝒜 X Y F
-  ≡ Forcing.FunctionSyntax.Injection ℬ (f X) (f Y) (f F)
+TargetInjection : (X Y F : A) → hProp ℓ
+TargetInjection X Y F = Forcing.FunctionSyntax.Injection ℬ (f X) (f Y) (f F)
+
+injection : (X Y F : A) → Forcing.FunctionSyntax.Injection 𝒜 X Y F ≡ TargetInjection X Y F
 injection X Y F = Transfer.pure-agreement
   (Forcing.FunctionSyntax.injectionAt 𝒜 zero (suc zero) (suc (suc zero))) (X ∷ Y ∷ F ∷ [])
+
+function : (X Y F : A) → Forcing.FunctionSyntax.Function 𝒜 X Y F
+  ≡ Forcing.FunctionSyntax.Function ℬ (f X) (f Y) (f F)
+function X Y F = Transfer.pure-agreement
+  (Forcing.FunctionSyntax.functionAt 𝒜 zero (suc zero) (suc (suc zero))) (X ∷ Y ∷ F ∷ [])
+
+injective : (F : A) → Forcing.FunctionSyntax.Injective 𝒜 F ≡ Forcing.FunctionSyntax.Injective ℬ (f F)
+injective F = Transfer.pure-agreement (Forcing.FunctionSyntax.injectiveAt 𝒜 zero) (F ∷ [])
 
 cardinal-le : (X Y : A) → Forcing.FunctionSyntax.CardinalLE 𝒜 X Y
   ≡ Forcing.FunctionSyntax.CardinalLE ℬ (f X) (f Y)
@@ -51,10 +61,10 @@ module FromZFC (model : Forcing.OrdinaryTheory.OrdinaryZFC 𝒜) (lem : LEM ℓ)
   target-model : Forcing.OrdinaryTheory.OrdinaryZFC ℬ
   target-model = Transfer.FromZFC.ordinaryZFC model
 
-  private module SourceNaturals = Forcing.OrdinaryNaturals.FromZFC 𝒜 model
-  private module TargetNaturals = Forcing.OrdinaryNaturals.FromZFC ℬ target-model
-  private module SourceHartogs = Forcing.OrdinaryHartogs.FromZFC 𝒜 model lem
-  private module TargetHartogs = Forcing.OrdinaryHartogs.FromZFC ℬ target-model lem
+  private module SourceNaturals = Forcing.OrdinaryNaturals.FromZFC 𝒜 model using ( omega-natural; ω )
+  private module TargetNaturals = Forcing.OrdinaryNaturals.FromZFC ℬ target-model using ( natural-unique; omega-natural; ω )
+  private module SourceHartogs = Forcing.OrdinaryHartogs.FromZFC 𝒜 model lem using ( hartogs; hartogs-law )
+  private module TargetHartogs = Forcing.OrdinaryHartogs.FromZFC ℬ target-model lem using ( hartogs; hartogs-law; hartogs-unique )
 
   omega : f SourceNaturals.ω ≡ TargetNaturals.ω
   omega = TargetNaturals.natural-unique (f SourceNaturals.ω) TargetNaturals.ω

@@ -11,11 +11,11 @@ import Forcing.Cohen
 import Forcing.OrdinaryOperations
 import Forcing.CompletionCertificate
 
-private module Cohen = Forcing.Cohen.FromZFC.OnCardinal 𝒮ʟ ground lem κ
-private module Supplied = Forcing.CompletionCertificate.FromZFC.AtOrder 𝒮ʟ ground lem Cohen.carrier Cohen.relation Cohen.carrier Cohen.order ∣ Cohen.base , Cohen.base-positive ∣₁
+private module Cohen = Forcing.Cohen.FromZFC.OnCardinal 𝒮ʟ ground lem κ using ( base; base-positive; carrier; order; relation )
+private module Supplied = Forcing.CompletionCertificate.FromZFC.AtOrder 𝒮ʟ ground lem Cohen.carrier Cohen.relation Cohen.carrier Cohen.order ∣ Cohen.base , Cohen.base-positive ∣₁ using ( certificate; presentation; module Source )
 
-module Certificates = Forcing.CompletionCertificate.FromZFC.Certificates 𝒮ʟ ground
-module Source = Supplied.Source
+module Certificates = Forcing.CompletionCertificate.FromZFC.Certificates 𝒮ʟ ground using ( Pt; module Nonzero )
+module Source = Supplied.Source using ( CertifiedCompletion; compare; compare-id; module CertifiedCompletion )
 
 abstract
   certificate : Source.CertifiedCompletion

@@ -32,7 +32,7 @@ module WithSeparation
 
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     module Extension = Forcing.InternalBooleanExtension.WithSeparation.AtAlgebra
-      𝒮 reflect extensional separate B L Cm
+      𝒮 reflect extensional separate B L Cm using ( AdjoinMember; Maximal; MeetBelow; adjoin; adjoin-reading; adjoinAt; decides-maximal; meetBelow-bound; meetBelow-from-bound; module Filters; module OnFilter; module WithLEM )
     open Extension using ( MeetBelow; AdjoinMember; adjoinAt; adjoin; adjoin-reading; Maximal )
     open Extension.Filters using ( IsFilter; Proper; filterFormula; properFormula )
 
@@ -190,7 +190,7 @@ module WithSeparation
         subst ⟨_⟩ (sym (Generated.adjoin-proper b)) (λ hc → ⊥₀-rec (absent hc)) ,
         Generated.adjoin-contains b , ∣ inl (Generated.adjoin-generator b) ∣₁
         where
-        module Generated = Extension.OnFilter F filter
+        module Generated = Extension.OnFilter F filter using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
 
       next-good : (F : S) → ⟨ IsFilter F ⟩ → ⟨ Proper F ⟩
         → (b : Pt B) (G : S) → ⟨ Next F (fst b) G ⟩ → ⟨ StepGood F b G ⟩
@@ -200,6 +200,6 @@ module WithSeparation
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model)
     (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasSeparation public

@@ -52,7 +52,7 @@ powerInjectionAt A W = ∃̇ (powerAt zero (suc W) ∧̇ cardinalLEAt (suc A) ze
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-  private module Semantics = At K ι
+  private module Semantics = At K ι using ( _⊨_ )
 
   fiber-reading : ∀ {n} (W G i D : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (relationFiberAt W G i D)
@@ -75,8 +75,8 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 module FromZFC (model : OrdinaryZFC) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Fibers = Forcing.Fibers.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional )
+  private module Fibers = Forcing.Fibers.FromZFC 𝒮 model using ( module Family )
 
   entryFormula : S → Formula S 2
   entryFormula G = binary (entryAt zero (suc zero) (suc (suc zero))) (G ∷ [])
@@ -110,7 +110,7 @@ module FromZFC (model : OrdinaryZFC) where
     separated-injection A W G separated = ∣ Family.power , Family.power-law ,
       ∣ Family.graph , Family.function , injective ∣₁ ∣₁
       where
-      module Family = Fibers.Family A W (entryFormula G)
+      module Family = Fibers.Family A W (entryFormula G) using ( entry-reading; function; graph; power; power-law )
 
       injective : (i j D : S) → ⟨ Entry i D Family.graph ⊓ Entry j D Family.graph ⟩ → ⟨ i ≈ˢ j ⟩
       injective i j D (left , right) = separated i (fst first) j (fst second)

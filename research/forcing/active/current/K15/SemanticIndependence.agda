@@ -34,7 +34,7 @@ record SemanticIndependence (φ : Sentence) : Type (ℓ-suc (ℓ-suc ℓ)) where
     positive : OrdinaryModel φ
     negative : OrdinaryModel (φ ⇒̇ ⊥̇)
 
-private module N = K14.LCohenModel lem
+private module N = K14.LCohenModel lem using ( models-not-continuum; ordinaryZFC; structure )
 
 constructible : OrdinaryModel CH
 constructible = record

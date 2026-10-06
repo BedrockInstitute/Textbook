@@ -27,20 +27,20 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Refinement = Refinements.AtOrder P T w given
+    module Refinement = Refinements.AtOrder P T w given using ( below-member; member-below; refine; module Density )
     module Density = Refinement.Density
     module Completion = Density.Completion
-    module Algebra = Completion.Algebra
-    private module Classical = Completion.WithClassical lem
+    module Algebra = Completion.Algebra using ( bottom-empty; complement; complete; lattice; regular; bottom )
+    private module Classical = Completion.WithClassical lem using ( regularize-dense )
     open Density using ( B; R; z; order; principal; principal-member; principal-positive; reading )
     private module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given
     private module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module DefinedSource = Forcing.Definability.AtOrder.WithSeparation 𝒮 P T w given Sets.hasSeparation
+    private module DefinedSource = Forcing.Definability.AtOrder.WithSeparation 𝒮 P T w given Sets.hasSeparation using ( module AtGeneric )
 
     forward : (S → hProp ℓ) → S → hProp ℓ
     forward U u = (u ∈ˢ B) ⊓ Truth U (λ p → p ∈ˢ u)
@@ -74,8 +74,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module FromGeneric (U : S → hProp ℓ) (generic : Generic P T w U) where
 
-      private module G = Generic generic
-      private module Decisions = DefinedSource.AtGeneric lem U generic
+      private module G = Generic generic using ( directed; inhabited; meets; proper; upward )
+      private module Decisions = DefinedSource.AtGeneric lem U generic using ( generic-pick )
 
       image : S → hProp ℓ
       image = forward U

@@ -26,14 +26,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (complete : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Values = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm complete R reading (⊥* {ℓ}) ⊥*-rec (λ c → ⊥*-rec c)
-    private module Clauses = Forcing.FormulaLawAlignment.FromZFC.AtAlgebra 𝒮 model lem B L Cm complete R reading
-    module Atomic = Clauses.Atomic
+    private module Values = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm complete R reading (⊥* {ℓ}) ⊥*-rec (λ c → ⊥*-rec c) using ( value-only; value-total; valueFormula )
+    private module Clauses = Forcing.FormulaLawAlignment.FromZFC.AtAlgebra 𝒮 model lem B L Cm complete R reading using ( module AtNames; module Atomic )
+    module Atomic = Clauses.Atomic using ( equality; membership )
 
     module AtNames (IsName : S → hProp ℓ) (names-agree : (n : S) → IsName n ≡ NativeName B n) where
 
-      module Interface = Compatibility.CompilerInterface.AtNames 𝒮 B IsName
-      module Laws = Clauses.AtNames IsName names-agree
+      module Interface = Compatibility.CompilerInterface.AtNames 𝒮 B IsName using ( Env; Interp; Src; codes )
+      module Laws = Clauses.AtNames IsName names-agree using ( codes; laws; value; module Interface )
       open Interface using ( Src; Env; codes; Interp )
 
       private

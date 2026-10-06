@@ -14,13 +14,12 @@ import K10.LOrdinaryZFC
 import Forcing.OrdinaryNaturals
 import Forcing.CohenCompletionCCC
 
-private
-  model : OrdinaryZFC
-  model = K10.LOrdinaryZFC.ordinaryZFC lem
+private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮ʟ (K10.LOrdinaryZFC.ordinaryZFC lem) using ( ω )
 
-private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮ʟ model
+ChainCondition : Type (ℓ-suc ℓ)
+ChainCondition = ⟨ CountableChainCondition Naturals.ω B R (fst (Lattice.⊥ᴮ lattice)) ⟩
 
 abstract
-  countable-chain-condition : ⟨ CountableChainCondition Naturals.ω B R (fst (Lattice.⊥ᴮ lattice)) ⟩
+  countable-chain-condition : ChainCondition
   countable-chain-condition = Forcing.CohenCompletionCCC.FromZFC.OnCardinal.countable-chain-condition
-    𝒮ʟ model lem κ
+    𝒮ʟ (K10.LOrdinaryZFC.ordinaryZFC lem) lem κ

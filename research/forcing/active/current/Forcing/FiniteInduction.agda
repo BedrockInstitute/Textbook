@@ -45,10 +45,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models lem
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( empty-unique; formula-induction; omega-natural; successor; zero-empty; zero-set; ω; natural-unique )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( insert; insert-reading )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds )
+  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models lem using ( delete-bound; erase; erase-law; reinsert )
   open FiniteSets public using ( insert; insert-reading )
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where

@@ -22,6 +22,7 @@ import Forcing.DefinableValueImages
 import Forcing.OrdinaryOperations
 import Forcing.BooleanImplication
 import Forcing.Truth
+open import Cubical.Foundations.Prelude using ( isProp→PathP )
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
@@ -37,8 +38,8 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Extensions = Forcing.Truth.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Extensions = Forcing.Truth.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtGeneric )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
@@ -46,12 +47,12 @@ module WithOperations
 
     open Lattice L using ( ⊥ᴮ )
     open CodedComplete Kc using ( supᴮ )
-    private module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc
-    private module Relation = Density.AtRelation R reading
-    private module Suprema = Forcing.BooleanSupremum.AtComplete 𝒮 extensional B L Kc
-    private module Implication = Forcing.BooleanImplication 𝒮 extensional B L Cm
-    module Regular = Regularity.AtOrder B R (fst ⊥ᴮ) Relation.Order.order
-    private module Conditions = Relation.Conditions
+    private module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
+    private module Relation = Density.AtRelation R reading using ( module Conditions; module OnSet; module Order )
+    private module Suprema = Forcing.BooleanSupremum.AtComplete 𝒮 extensional B L Kc using ( supremum-only; supremum-total )
+    private module Implication = Forcing.BooleanImplication 𝒮 extensional B L Cm using ( ≤⊥→≡⊥ )
+    module Regular = Regularity.AtOrder B R (fst ⊥ᴮ) Relation.Order.order using ( module Codes; module Logic; module WithConstants )
+    private module Conditions = Relation.Conditions using ( dense-intro )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
@@ -65,10 +66,12 @@ module WithOperations
       conditions : ∀ {n} → Formula K n → Vec S n → S
       conditions φ γ = ℩ (separate B (conditionsFormula φ γ))
 
-      conditions-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
-        → (p ∈ˢ conditions φ γ) ≡ ((p ∈ˢ B) ⊓ Compiled.Forces φ γ p)
-      conditions-reading φ γ p = ℩-spec (separate B (conditionsFormula φ γ)) p
-        ∙ cong ((p ∈ˢ B) ⊓_) (unary-reading (Compiled.forceCode φ) (fst ⊥ᴮ ∷ R ∷ B ∷ γ) p)
+      opaque
+       unfolding Compiled.Forces
+       conditions-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
+         → (p ∈ˢ conditions φ γ) ≡ ((p ∈ˢ B) ⊓ Compiled.Forces φ γ p)
+       conditions-reading φ γ p = ℩-spec (separate B (conditionsFormula φ γ)) p
+         ∙ cong ((p ∈ˢ B) ⊓_) (unary-reading (Compiled.forceCode φ) (fst ⊥ᴮ ∷ R ∷ B ∷ γ) p)
 
       conditions-bounded : ∀ {n} (φ : Formula K n) (γ : Vec S n) → ⟨ conditions φ γ ⊆ˢ B ⟩
       conditions-bounded φ γ p member = fst (subst ⟨_⟩ (conditions-reading φ γ p) member)
@@ -82,6 +85,11 @@ module WithOperations
       value : ∀ {n} → Formula K n → Vec S n → Pt B
       value φ γ = supᴮ (conditions φ γ) (conditions-bounded φ γ)
 
+      value-by-conditions : ∀ {n m} (φ : Formula K n) (γ : Vec S n) (ψ : Formula K m) (δ : Vec S m)
+        → conditions φ γ ≡ conditions ψ δ → value φ γ ≡ value ψ δ
+      value-by-conditions φ γ ψ δ same i = supᴮ (same i)
+        (isProp→PathP (λ j → ⟨ same j ⊆ˢ B ⟩isProp) (conditions-bounded φ γ) (conditions-bounded ψ δ) i)
+
       value-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Formulas.Named γ
         → (p : Pt B) → ⟨ Density.Nonzero p ⟩
         → (p ≤ᴮ value φ γ) ≡ Compiled.Forces φ γ (fst p)
@@ -94,7 +102,7 @@ module WithOperations
         certificate = Formulas.regular φ γ named
         lower-law = Regular.Logic.Regular.lower certificate
         module Realization = Relation.OnSet (conditions φ γ) (conditions-bounded φ γ)
-          (Compiled.Forces φ γ) (members φ γ)
+          (Compiled.Forces φ γ) (members φ γ) using ( density-reading )
 
       private
         frameParameters : ∀ {n} → Fin (4 + n) → Term S (3 + n)
@@ -134,13 +142,15 @@ module WithOperations
         member = var zero ∈̇ var (suc zero)
         desired = (var zero ∈̇ con B) ∧̇ instantiate frameParameters (Compiled.forceCode φ)
 
-      condition-set-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (X v : S)
-        → ((X ∷ v ∷ γ) ⊨ conditionSetFormula φ) ≡ ConditionSet φ γ X
-      condition-set-reading φ γ X v = cong
-        (λ F → ∀[ p ∶ S ] ((p ∈ˢ X) ⇒ ((p ∈ˢ B) ⊓ F p))
-          ⊓ (((p ∈ˢ B) ⊓ F p) ⇒ (p ∈ˢ X)))
-        (funExt (λ p → instantiate-reading frameParameters (Compiled.forceCode φ)
-          (p ∷ X ∷ v ∷ γ) (Regular.Codes.frame γ p) (frame-fits γ p X v)))
+      opaque
+       unfolding Compiled.Forces
+       condition-set-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (X v : S)
+         → ((X ∷ v ∷ γ) ⊨ conditionSetFormula φ) ≡ ConditionSet φ γ X
+       condition-set-reading φ γ X v = cong
+         (λ F → ∀[ p ∶ S ] ((p ∈ˢ X) ⇒ ((p ∈ˢ B) ⊓ F p))
+           ⊓ (((p ∈ˢ B) ⊓ F p) ⇒ (p ∈ˢ X)))
+         (funExt (λ p → instantiate-reading frameParameters (Compiled.forceCode φ)
+           (p ∷ X ∷ v ∷ γ) (Regular.Codes.frame γ p) (frame-fits γ p X v)))
 
       private
         supFormula : ∀ {n} → Formula S (2 + n)
@@ -191,9 +201,6 @@ module WithOperations
 
       module OnBinaryFormula (φ : Formula K 2) where
 
-        module Images = Forcing.DefinableValueImages.WithSeparation.AtGraph 𝒮 separate B (valueFormula φ)
-          (λ v s t → value-bounded φ (s ∷ t ∷ []) v)
-          (λ s t → value-unique φ (s ∷ t ∷ []))
 
       module AtFilter (U : S → hProp ℓ) (filter : Filter B R (fst ⊥ᴮ) U) where
 
@@ -231,7 +238,7 @@ module WithOperations
 
         module Quotient = Extensions.AtGeneric lem B R (fst ⊥ᴮ) Relation.Order.order U generic
         module Interpreted = Quotient.WithConstants K (λ c → ι c , constants c)
-        private module Accepted = AtFilter U (Generic.filter generic)
+        private module Accepted = AtFilter U (Generic.filter generic) using ( value-truth )
 
         private
           named-environment : ∀ {n} (γ : Vec Quotient.ValidName n)
@@ -248,6 +255,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

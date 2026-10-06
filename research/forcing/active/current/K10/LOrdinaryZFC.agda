@@ -53,51 +53,32 @@ import Forcing.GroundEmbedding
 import Forcing.GenericFunction
 import Forcing.CohenFamily
 
-private module Collection = K10.LCollection {ℓ} lem
-private module Actual = Forcing.StrongTheory.FromModel 𝒮ʟ L⊨ZFC (λ x y equal → Σ≡Prop (λ _ → squash₁) equal) (λ x y path → cong fst path) lem Collection.hasCollection
+private module Collection = K10.LCollection {ℓ} lem using ( hasCollection )
+private module Actual = Forcing.StrongTheory.FromModel 𝒮ʟ L⊨ZFC (λ x y equal → Σ≡Prop (λ _ → squash₁) equal) (λ x y path → cong fst path) lem Collection.hasCollection using ( hasChoice; modelsZF; modelsZFC; ordinaryZFC )
 
 open Actual public using ( modelsZF; modelsZFC; ordinaryZFC; hasChoice )
 
-module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮ʟ ordinaryZFC
-module BoundedInduction = Forcing.BoundedInduction.FromZFC 𝒮ʟ ordinaryZFC lem
-module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮ʟ ordinaryZFC lem
-module Choice = Forcing.OrdinaryChoice.FromZFC 𝒮ʟ ordinaryZFC
-module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮ʟ ordinaryZFC lem
-module OrderInduction = Forcing.WellOrderInduction.FromZFC 𝒮ʟ ordinaryZFC lem
-module OrderRecursion = Forcing.WellOrderRecursion.FromZFC 𝒮ʟ ordinaryZFC lem
-module OrderTypes = Forcing.WellOrderCollapse.FromZFC 𝒮ʟ ordinaryZFC lem
+module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮ʟ ordinaryZFC using ( omega-natural; omega-transitive; ω; natural-unique )
+module BoundedInduction = Forcing.BoundedInduction.FromZFC 𝒮ʟ ordinaryZFC lem using ( formula-induction )
+module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮ʟ ordinaryZFC lem using ( membership-induction )
+module Choice = Forcing.OrdinaryChoice.FromZFC 𝒮ʟ ordinaryZFC using ( hasFamilyChoice; hasSelectors )
+module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮ʟ ordinaryZFC lem using ( member-ordinal; membership-graph; omega-coded-well-order; omega-ordinal )
+module OrderInduction = Forcing.WellOrderInduction.FromZFC 𝒮ʟ ordinaryZFC lem using ( formula-induction )
+module OrderRecursion = Forcing.WellOrderRecursion.FromZFC 𝒮ʟ ordinaryZFC lem using ( module On )
+module OrderTypes = Forcing.WellOrderCollapse.FromZFC 𝒮ʟ ordinaryZFC lem using ( module On )
 module Functions = Forcing.SetFunctions.FromZFC 𝒮ʟ ordinaryZFC
-module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒮ʟ ordinaryZFC lem
-module Enumerations = Forcing.OrdinalEnumeration.FromZFC 𝒮ʟ ordinaryZFC lem
-module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮ʟ ordinaryZFC lem
-module Cardinals = Forcing.OrdinaryCardinals.FromZFC 𝒮ʟ ordinaryZFC lem
-module Cantor = Forcing.Cantor.FromZFC 𝒮ʟ ordinaryZFC
-module Continuum = Forcing.Continuum.FromZFC 𝒮ʟ ordinaryZFC lem
+module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒮ʟ ordinaryZFC lem using ( cardinal-above; hartogs; hartogs-cardinal; hartogs-law; not-injection; hartogs-unique )
+module Enumerations = Forcing.OrdinalEnumeration.FromZFC 𝒮ʟ ordinaryZFC lem using ( hasEnumerations )
+module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮ʟ ordinaryZFC lem using ( hasWellOrder )
+module Cardinals = Forcing.OrdinaryCardinals.FromZFC 𝒮ʟ ordinaryZFC lem using ( hartogs-successor )
+module Cantor = Forcing.Cantor.FromZFC 𝒮ʟ ordinaryZFC using ( no-power-injection; power; power-law )
+module Continuum = Forcing.Continuum.FromZFC 𝒮ʟ ordinaryZFC lem using ( continuum-equivalence )
 module Finite = Forcing.OrdinaryFinite.FromZFC 𝒮ʟ ordinaryZFC lem
-module PartialFunctions = Forcing.PartialFunctions.FromZFC 𝒮ʟ ordinaryZFC lem
-module SubsetOrder = Forcing.SubsetOrder.FromZFC 𝒮ʟ ordinaryZFC
-module FiniteFunctionOrder = Forcing.FiniteFunctionOrder.FromZFC 𝒮ʟ ordinaryZFC lem
-module Cohen = Forcing.Cohen.FromZFC 𝒮ʟ ordinaryZFC lem
-module OmegaCardinal = Forcing.OmegaCardinal.FromZFC 𝒮ʟ ordinaryZFC lem
-module Uniformization = Forcing.Uniformization.FromZFC 𝒮ʟ ordinaryZFC
-module FiniteAvoidance = Forcing.FiniteAvoidance.FromZFC 𝒮ʟ ordinaryZFC lem
-module FiniteDeletion = Forcing.FiniteDeletion.FromZFC 𝒮ʟ ordinaryZFC lem
-module FiniteInduction = Forcing.FiniteInduction.FromZFC 𝒮ʟ ordinaryZFC lem
-module FiniteUnions = Forcing.FiniteUnions.FromZFC 𝒮ʟ ordinaryZFC lem
-module Fibers = Forcing.Fibers.FromZFC 𝒮ʟ ordinaryZFC
-module SurjectionBounds = Forcing.SurjectionBounds.FromZFC 𝒮ʟ ordinaryZFC
-module UnionBounds = Forcing.UnionBounds.FromZFC 𝒮ʟ ordinaryZFC
-module CoverBounds = Forcing.CoverBounds.FromZFC 𝒮ʟ ordinaryZFC
-module ProductBounds = Forcing.ProductBounds.FromZFC 𝒮ʟ ordinaryZFC
-module FiniteProducts = Forcing.FiniteProducts.FromZFC 𝒮ʟ ordinaryZFC lem
-module FiniteInitialOrder = Forcing.FiniteInitialOrder.FromZFC 𝒮ʟ ordinaryZFC lem
-module CanonicalPairOrder = Forcing.CanonicalPairOrder.FromZFC 𝒮ʟ ordinaryZFC
-module OmegaProducts = Forcing.OmegaProducts.FromZFC 𝒮ʟ ordinaryZFC lem
-module CountableBounds = Forcing.CountableBounds.FromZFC 𝒮ʟ ordinaryZFC lem
-module PartialFunctionCCC = Forcing.PartialFunctionCCC.FromZFC 𝒮ʟ ordinaryZFC lem
-module CohenCCC = Forcing.CohenCCC.FromZFC 𝒮ʟ ordinaryZFC lem
-module CohenCoordinates = Forcing.CohenCoordinates.FromZFC 𝒮ʟ ordinaryZFC lem
-module CheckForcing = Forcing.CheckForcing.FromZFC 𝒮ʟ ordinaryZFC lem
-module GroundEmbedding = Forcing.GroundEmbedding.FromZFC 𝒮ʟ ordinaryZFC lem
-module GenericFunction = Forcing.GenericFunction.FromZFC 𝒮ʟ ordinaryZFC lem
-module CohenFamily = Forcing.CohenFamily.FromZFC 𝒮ʟ ordinaryZFC lem
+module Cohen = Forcing.Cohen.FromZFC 𝒮ʟ ordinaryZFC lem using ( zero-bit; zero-member; one-bit; bits )
+module OmegaCardinal = Forcing.OmegaCardinal.FromZFC 𝒮ʟ ordinaryZFC lem using ( omega-cardinal )
+module FiniteProducts = Forcing.FiniteProducts.FromZFC 𝒮ʟ ordinaryZFC lem using ( module OnNaturals; cartesian )
+module OmegaProducts = Forcing.OmegaProducts.FromZFC 𝒮ʟ ordinaryZFC lem using ( cartesian; module OnNaturals )
+module CountableBounds = Forcing.CountableBounds.FromZFC 𝒮ʟ ordinaryZFC lem using ( module OnNaturals; cartesian; union )
+module CohenCCC = Forcing.CohenCCC.FromZFC 𝒮ʟ ordinaryZFC lem using ( module OnCardinal )
+module CohenCoordinates = Forcing.CohenCoordinates.FromZFC 𝒮ʟ ordinaryZFC lem using ( module OnCardinal )
+module CohenFamily = Forcing.CohenFamily.FromZFC 𝒮ʟ ordinaryZFC lem using ( module OnCardinal )

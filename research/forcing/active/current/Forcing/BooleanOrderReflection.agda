@@ -20,14 +20,14 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) where
 
-    private module Algebra = Forcing.BooleanImplication 𝒮 Sets.extensional B L Cm
-    private module Filters = Forcing.InternalBooleanFilter.FromZFC.AtAlgebra 𝒮 model B L Cm
-    private module Extensions = Forcing.InternalBooleanUltrafilter.FromZFC.AtAlgebra 𝒮 model lem B L Cm
-    module Supplier = Forcing.InternalBooleanSupplier.FromZFC.AtAlgebra 𝒮 model lem B L Cm
+    private module Algebra = Forcing.BooleanImplication 𝒮 Sets.extensional B L Cm using ( _⊓ᴮ_; ¬-⊓; ¬ᴮ_; ⊓-lb₁; ⊓-lb₂; ⊥-as-≤; ⊥ᴮ )
+    private module Filters = Forcing.InternalBooleanFilter.FromZFC.AtAlgebra 𝒮 model B L Cm using ( Nonzero; principal; principal-filter; principal-proper; principal-self; module OnSet )
+    private module Extensions = Forcing.InternalBooleanUltrafilter.FromZFC.AtAlgebra 𝒮 model lem B L Cm using ( module OnSeed )
+    module Supplier = Forcing.InternalBooleanSupplier.FromZFC.AtAlgebra 𝒮 model lem B L Cm using ( Predicate; decides; filter; proper; module AtRelation )
     open Algebra using ( ⊥ᴮ; _⊓ᴮ_; ¬ᴮ_; ⊓-lb₁; ⊓-lb₂; ¬-⊓; ⊥-as-≤ )
 
     abstract
@@ -57,4 +57,4 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (transfer U good (Accepted.contains-upward difference p member (⊓-lb₁ p (¬ᴮ q))))
               (Accepted.contains-upward difference (¬ᴮ q) member (⊓-lb₂ p (¬ᴮ q))))))
           where
-          module Accepted = Filters.OnSet U (Supplier.filter U good)
+          module Accepted = Filters.OnSet U (Supplier.filter U good) using ( contains-meet; contains-upward )

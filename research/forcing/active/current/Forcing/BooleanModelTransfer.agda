@@ -29,9 +29,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Reflection = Forcing.BooleanOrderReflection.FromZFC.AtAlgebra 𝒮 model lem B L Cm
-    private module Supplier = Reflection.Supplier
-    private module Decoding = Supplier.AtRelation R reading
+    private module Reflection = Forcing.BooleanOrderReflection.FromZFC.AtAlgebra 𝒮 model lem B L Cm using ( order-from-ultrafilters; module Supplier )
+    private module Supplier = Reflection.Supplier using ( Predicate; decides; module AtRelation )
+    private module Decoding = Supplier.AtRelation R reading using ( decoded )
 
     ValidName : Type ℓ
     ValidName = Σ[ t ∶ S ] ⟨ Name B t ⟩
@@ -71,7 +71,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
-      module Values = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K (λ c → fst (ν c)) (λ c → snd (ν c))
+      module Values = Forcing.FormulaBoolean.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( value; value-reading; module Compiled; module Formulas )
       module Compiled = Values.Compiled
 
       Consequence : ∀ {n} → Formula K n → Formula K n → Type (ℓ-max (ℓ-suc ℓ) κ)
@@ -81,9 +81,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       module Interpreted (U : S) (good : ⟨ Supplier.Predicate U ⟩) where
 
-        private module Supplied = AtUltrafilter U good
-        module Quotient = Supplied.Quotient
-        module Formulas = Quotient.WithConstants K ν
+        private module Supplied = AtUltrafilter U good using ( names-agreement; ordinaryZFC; module Quotient )
+        module Quotient = Supplied.Quotient using ( Carrier; inhabitant; names; structure; values; module Sentences; module WithConstants; value )
+        module Formulas = Quotient.WithConstants K ν using ( boolean-truth; module Model )
         open Supplied using ( ordinaryZFC )
 
         abstract
@@ -106,7 +106,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (λ c → Target.Quotient.value (ν c)) (Target.Quotient.values γ)
               (subst ⟨_⟩ (Target.truth φ γ) antecedent))
             where
-            module Target = Interpreted U good
+            module Target = Interpreted U good using ( truth; module Quotient )
 
         forcing-consequence : ∀ {n} (φ ψ : Formula K n) → Consequence φ ψ
           → (γ : Vec ValidName n) (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩

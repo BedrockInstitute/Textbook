@@ -30,12 +30,12 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( comprehend; entry-reading; name-comprehension )
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Atomic = Equality.AtOrder B R z order using ( membership-entry; membership-left; symmetric; module Regularity )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-trans )
 
     module AtPool (F D : S) (bounded : ⟨ F ⊆ˢ D ⟩) (supported : ⟨ Support B D ⟩)
       (names : (v : S) → ⟨ v ∈ˢ F ⟩ → ⟨ Name B v ⟩) where

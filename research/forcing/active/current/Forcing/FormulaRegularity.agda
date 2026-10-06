@@ -35,14 +35,14 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Equality = Equivalence.AtOrder B R z order
-    private module Membership = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z
+    private module Equality = Equivalence.AtOrder B R z order using ( equality-dense; equality-lower; symmetric )
+    private module Membership = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-dense; membership-lower )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg )
+    module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Code; all-reading; empty-constants; neg-reading; module WithConstants; frame )
     module Logic = Forcing.Logic.AtOrder 𝒮 B R z order
     open Logic using ( Regular )
 
@@ -87,7 +87,7 @@ module WithOperations
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
       module Compiled = Codes.WithConstants K ι
-      private module Source = At K ι
+      private module Source = At K ι using ( ⟦_⟧ )
 
       Named : ∀ {n} → Vec S n → Type ℓ
       Named γ = ∀ i → ⟨ Name B (lookup i γ) ⟩
@@ -107,7 +107,7 @@ module WithOperations
         mem-regular t u γ = regular-congr
           (λ p → MemForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ))
           (Codes.Code (Compiled.memCode t u) γ)
-          (λ p → sym (Compiled.mem-reading t u γ p))
+          (λ p → sym (Compiled.code-mem-reading t u γ p))
           (record
             { lower = Membership.membership-lower (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
             ; closed = λ p hp → Membership.membership-dense (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ) p (fst hp)
@@ -118,7 +118,7 @@ module WithOperations
         eq-regular t u γ named = regular-congr
           (λ p → EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ))
           (Codes.Code (Compiled.eqCode t u) γ)
-          (λ p → sym (Compiled.eq-reading t u γ p))
+          (λ p → sym (Compiled.code-eq-reading t u γ p))
           (record
             { lower = Equality.equality-lower (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
                 (term-name t γ named) (term-name u γ named)
@@ -126,35 +126,37 @@ module WithOperations
                 (term-name t γ named) (term-name u γ named) p (fst hp)
             })
 
-      regular : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ → Regular (Compiled.Forces φ γ)
-      regular (t ∈̇ u) γ named = mem-regular t u γ
-      regular (t ≐ u) γ named = eq-regular t u γ named
-      regular (φ ∧̇ ψ) γ named = code-conjunction (Compiled.forceCode φ) (Compiled.forceCode ψ) γ
-        (regular φ γ named) (regular ψ γ named)
-      regular (φ ∨̇ ψ) γ named = code-negative (negCode (Compiled.forceCode φ) ∧̇ negCode (Compiled.forceCode ψ)) γ
-        (code-conjunction (negCode (Compiled.forceCode φ)) (negCode (Compiled.forceCode ψ)) γ
-          (code-negative (Compiled.forceCode φ) γ (regular φ γ named))
-          (code-negative (Compiled.forceCode ψ) γ (regular ψ γ named)))
-      regular (φ ⇒̇ ψ) γ named = code-implication (Compiled.forceCode φ) (Compiled.forceCode ψ) γ
-        (regular φ γ named) (regular ψ γ named)
-      regular ⊥̇ γ named = Logic.false-regular
-      regular (∃̇ φ) γ named = code-exists (Compiled.forceCode φ) γ
-        (λ x hx → regular φ (x ∷ γ) (push-named γ named x hx))
-      regular (∀̇ φ) γ named = code-all (Compiled.forceCode φ) γ
-        (λ x hx → regular φ (x ∷ γ) (push-named γ named x hx))
-      regular (∀̇∈ t φ) γ named = code-all
-        (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) γ
-        (λ x hx → code-implication (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (x ∷ γ) (mem-regular (var zero) (Compiled.weaken t) (x ∷ γ))
-          (regular φ (x ∷ γ) (push-named γ named x hx)))
-      regular (∃̇∈ t φ) γ named = code-exists
-        (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) γ
-        (λ x hx → code-conjunction (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (x ∷ γ) (mem-regular (var zero) (Compiled.weaken t) (x ∷ γ))
-          (regular φ (x ∷ γ) (push-named γ named x hx)))
+      opaque
+       unfolding Compiled.Forces
+       regular : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ → Regular (Compiled.Forces φ γ)
+       regular (t ∈̇ u) γ named = mem-regular t u γ
+       regular (t ≐ u) γ named = eq-regular t u γ named
+       regular (φ ∧̇ ψ) γ named = code-conjunction (Compiled.forceCode φ) (Compiled.forceCode ψ) γ
+         (regular φ γ named) (regular ψ γ named)
+       regular (φ ∨̇ ψ) γ named = code-negative (negCode (Compiled.forceCode φ) ∧̇ negCode (Compiled.forceCode ψ)) γ
+         (code-conjunction (negCode (Compiled.forceCode φ)) (negCode (Compiled.forceCode ψ)) γ
+           (code-negative (Compiled.forceCode φ) γ (regular φ γ named))
+           (code-negative (Compiled.forceCode ψ) γ (regular ψ γ named)))
+       regular (φ ⇒̇ ψ) γ named = code-implication (Compiled.forceCode φ) (Compiled.forceCode ψ) γ
+         (regular φ γ named) (regular ψ γ named)
+       regular ⊥̇ γ named = Logic.false-regular
+       regular (∃̇ φ) γ named = code-exists (Compiled.forceCode φ) γ
+         (λ x hx → regular φ (x ∷ γ) (push-named γ named x hx))
+       regular (∀̇ φ) γ named = code-all (Compiled.forceCode φ) γ
+         (λ x hx → regular φ (x ∷ γ) (push-named γ named x hx))
+       regular (∀̇∈ t φ) γ named = code-all
+         (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) γ
+         (λ x hx → code-implication (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (x ∷ γ) (mem-regular (var zero) (Compiled.weaken t) (x ∷ γ))
+           (regular φ (x ∷ γ) (push-named γ named x hx)))
+       regular (∃̇∈ t φ) γ named = code-exists
+         (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) γ
+         (λ x hx → code-conjunction (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (x ∷ γ) (mem-regular (var zero) (Compiled.weaken t) (x ∷ γ))
+           (regular φ (x ∷ γ) (push-named γ named x hx)))
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

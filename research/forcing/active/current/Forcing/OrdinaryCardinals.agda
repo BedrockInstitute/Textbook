@@ -31,10 +31,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( no-self-member; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( trichotomy )
+  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem using ( cardinal-above; hartogs; hartogs-law; hartogs-unique )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; inclusion )
 
   compose-le : (A B C : S) → ⟨ CardinalLE A B ⟩ → ⟨ CardinalLE B C ⟩ → ⟨ CardinalLE A C ⟩
   compose-le A B C first second = rec₁ ⟨ CardinalLE A C ⟩isProp
@@ -82,9 +82,9 @@ module FromTheory
       (λ { (β , type) → split W order β type }) (Collapses.On.hasOrderType X W order) })
     (WellOrders.hasWellOrder X)
     where
-    module WellOrders = Forcing.OrdinaryWellOrder.FromTheory 𝒮 reflect realize models choice lem
-    module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem
-    module Types = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models lem
+    module WellOrders = Forcing.OrdinaryWellOrder.FromTheory 𝒮 reflect realize models choice lem using ( hasWellOrder )
+    module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem using ( module On )
+    module Types = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models lem using ( forward-injection; inverse-injection )
 
     split : (W : S) → ⟨ Forcing.WellOrder.WellOrder 𝒮 X W ⟩ → (β : S)
       → ⟨ Forcing.OrderTypeSyntax.OrderType 𝒮 X W β ⟩ → ⟨ CardinalLE X A ⊔ CardinalLE H X ⟩

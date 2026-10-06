@@ -23,17 +23,17 @@ import Compatibility.CardinalSyntax
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.CardinalSyntax 𝒮
+private module Old = Compatibility.CardinalSyntax 𝒮 using ( injectable; isInductive; isInjection; isKPair; isOmega; isPowerSet; isRelation; isSuccOf )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing 𝒮 reflect realize Sets.hasPair
-  private module Unique = Pairs.WithExtensionality Sets.extensional
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair )
+  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing 𝒮 reflect realize Sets.hasPair using ( unordered; unordered-pair; unordered-singleton; module WithExtensionality )
+  private module Unique = Pairs.WithExtensionality Sets.extensional using ( singleton-unique; unordered-unique )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
 
   pair-from-old : (p x y : S) → ⟨ Old.isKPair p x y ⟩ → ⟨ KPair p x y ⟩
   pair-from-old p x y law =
@@ -92,7 +92,7 @@ module FromTheory
 
   module Restricted (F A B : S) (law : ⟨ Old.isInjection F A B ⟩) where
 
-    private module Graph = Functions.Defined A B (restrictionFormula F)
+    private module Graph = Functions.Defined A B (restrictionFormula F) using ( entry-reading; function; graph )
 
     graph : S
     graph = Graph.graph

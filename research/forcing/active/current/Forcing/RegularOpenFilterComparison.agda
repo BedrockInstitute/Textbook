@@ -19,13 +19,13 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module PredicateSupplier = Forcing.RegularOpenPredicateTransport.FromZFC 𝒮 model lem
-  private module GenericSupplier = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem
+  private module PredicateSupplier = Forcing.RegularOpenPredicateTransport.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module GenericSupplier = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
     module Logic = PredicateSupplier.AtOrder P T w given
-    module Generics = GenericSupplier.AtOrder P T w given
+    module Generics = GenericSupplier.AtOrder P T w given using ( forward; to-generic )
     module Names = Logic.Names
     open Names using ( B; R; z )
     open Names.Density using ( principal; principal-member )

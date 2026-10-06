@@ -27,9 +27,9 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model using ( inclusion )
-  private module Obstructions = Forcing.HartogsProductObstructions.FromZFC 𝒮 model lem
-  module Bounds = Forcing.BooleanCardinalBound.FromZFC 𝒮 model lem
-  module Checks = Bounds.Checks
+  private module Obstructions = Forcing.HartogsProductObstructions.FromZFC 𝒮 model lem using ( module OnNaturals )
+  module Bounds = Forcing.BooleanCardinalBound.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
+  module Checks = Bounds.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -43,8 +43,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        private module Bound = Bounds.AtAlgebra.WithBase.WithConstants B L Cm Kc R reading b hb K ν
-        module Compiled = Bound.Compiled
+        private module Bound = Bounds.AtAlgebra.WithBase.WithConstants B L Cm Kc R reading b hb K ν using ( non-cardinality-forcing; module Compiled )
+        module Compiled = Bound.Compiled using ( Forces )
         open Compiled using ( Forces )
 
         Named : ∀ {n} → Vec S n → Type ℓ

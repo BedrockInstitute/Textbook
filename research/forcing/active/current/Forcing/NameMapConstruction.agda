@@ -40,12 +40,12 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
-  private module Recursion = Forcing.NameMapRecursion.WithInduction 𝒮 reflect realize extensional induction
-  private module Graphs = Recursion.WithOperations pairing separate unite
-  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction
-  private module Sets = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Recursion = Forcing.NameMapRecursion.WithInduction 𝒮 reflect realize extensional induction using ( member-in; member-out; member-reading; unique; module WithOperations )
+  private module Graphs = Recursion.WithOperations pairing separate unite using ( adjoin; union-good )
+  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction using ( entry-induction )
+  private module Sets = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite using ( children; children-reading; entry-range; range; range-reading; union )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite using ( union-entry-in )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power using ( cartesian; cartesian-reading )
   open Recursion public using ( unique; member-out; member-in; member-reading )
   open Operations using ( union-entry-in )
 
@@ -187,8 +187,8 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Induction.membership-induction
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Sets.hasCollection public
 

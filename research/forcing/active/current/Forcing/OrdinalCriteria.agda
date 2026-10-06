@@ -58,10 +58,10 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem
-  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasFoundation )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem using ( member-ordinal; trichotomy )
+  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem using ( not-injection )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model using ( restrict )
 
   ordinal-from-bounded : (A : S) → ⟨ BoundedOrdinal A ⟩ → ⟨ Ordinal A ⟩
   ordinal-from-bounded A bounded = fst bounded , snd bounded , λ D body → Sets.hasFoundation D (snd body)

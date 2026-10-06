@@ -20,15 +20,15 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ)
   (enumeration : ℕ → S)
   (covers : (x : S) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ x) ∥₁) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Supplied = K11.GenericBridge.WithSeparation 𝒮 lem enumeration covers Sets.hasSeparation
-  private module Bridges = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+  private module Supplied = K11.GenericBridge.WithSeparation 𝒮 lem enumeration covers Sets.hasSeparation using ( module AtOrder )
+  private module Bridges = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (order : ConditionOrder P T w)
     (base : S) (positive : ⟨ Positive P w base ⟩) where
 
-    module Poset = Supplied.AtOrder P T w order base positive
-    module Bridge = Bridges.AtOrder P T w order
+    module Poset = Supplied.AtOrder P T w order base positive using ( filter; generic )
+    module Bridge = Bridges.AtOrder P T w order using ( B; R; backward; forward; source-roundtrip; target-roundtrip; to-generic; z )
 
     poset-filter : S → hProp ℓ
     poset-filter = Poset.filter

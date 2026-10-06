@@ -28,7 +28,7 @@ open At S id using ( _⊨_ )
 childFormula : Formula S 2
 childFormula = ∃̇ (entryAt (suc zero) zero (suc (suc zero)))
 
-private module RecursionSyntax = WithRelation childFormula
+private module RecursionSyntax = WithRelation childFormula using ( Before; Compatible; Domain; Graph; Operator )
 
 Body : S → S → S → S → hProp ℓ
 Body C F x r = ∃[ a ∶ S ] ∃[ p ∶ S ] Entry a p x ⊓ ((p ∈ˢ C) ⊓ Entry a r F)
@@ -49,11 +49,11 @@ valueStep C = ∀̇ (((var zero ∈̇ var (suc zero))
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction
-  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction using ( entry-induction )
+  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( support-entry )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
 
   private
     bodyFormula : (C F x : S) → Formula S 1
@@ -115,7 +115,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           (λ { (p , edge) → ih a p edge (bounded y hy a ∣ p , edge ∣₁) }) child)) x hx
 
     module Recursion = Forcing.DefinableRecursion.FromTheory 𝒮 equality-reflects equality-realizes
-      (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) A childFormula bounded induction (valueStep C) (operator A C)
+      (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) A childFormula bounded induction (valueStep C) (operator A C) using ( complete )
 
     CompleteGraph : S → hProp ℓ
     CompleteGraph F = RecursionSyntax.Graph A (valueStep C) F ⊓ Coverage F A

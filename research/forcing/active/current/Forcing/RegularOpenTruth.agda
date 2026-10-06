@@ -19,14 +19,14 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module FormulaSupplier = Forcing.RegularOpenFormulas.FromZFC 𝒮 model lem
-  private module FilterSupplier = Forcing.RegularOpenFilterComparison.FromZFC 𝒮 model lem
+  private module FormulaSupplier = Forcing.RegularOpenFormulas.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module FilterSupplier = Forcing.RegularOpenFilterComparison.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Formulas = FormulaSupplier.AtOrder P T w given
-    private module Filters = FilterSupplier.AtOrder P T w given
-    module Generics = Filters.Generics
+    module Formulas = FormulaSupplier.AtOrder P T w given using ( Named; image; image-named; module Logic; module Names; module WithConstants )
+    private module Filters = FilterSupplier.AtOrder P T w given using ( module AtFilter; module Generics )
+    module Generics = Filters.Generics using ( forward; to-generic )
     module Names = Formulas.Names
     module Logic = Formulas.Logic
     open Names using ( B; R; z )
@@ -39,7 +39,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module WithConstants {κ} (K : Type κ) (ι : K → S)
         (constants : (c : K) → ⟨ Name P (ι c) ⟩) where
 
-        module Compiled = Formulas.WithConstants K ι constants
+        module Compiled = Formulas.WithConstants K ι constants using ( agreement; forcing-lower; module New; module Old )
 
         agreement : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Formulas.Named P γ
           → Truth U (Compiled.Old.Forces φ γ)

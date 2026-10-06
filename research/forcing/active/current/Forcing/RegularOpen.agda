@@ -32,7 +32,7 @@ module WithOperations
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Lower; below-refl; neg-lower )
-    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z
+    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z using ( negative-formula-reading; negativeFormula; regularize-formula-reading; regularizeFormula )
     open Conditions using ( Lower; below-refl )
 
     N : (S → hProp ℓ) → S → hProp ℓ
@@ -368,5 +368,5 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPower; hasSeparation )
   open WithOperations Operations.extensional Operations.hasSeparation Operations.hasPower public

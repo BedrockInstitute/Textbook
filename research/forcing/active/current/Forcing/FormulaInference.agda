@@ -20,13 +20,13 @@ open hPropView 𝒮
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-  private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-  private module Syntax = Forcing.FormulaForcingClauses.AtParameters 𝒮 B R z
+  private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl )
+  private module Syntax = Forcing.FormulaForcingClauses.AtParameters 𝒮 B R z using ( module WithConstants )
   private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular )
 
   module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-    module Clauses = Syntax.WithConstants K ι
+    module Clauses = Syntax.WithConstants K ι using ( disjunction-reading; existential-reading; implication-reading; module Compiled; universal-reading; conjunction-reading; bounded-universal-reading; negative-reading; bounded-existential-reading )
     module Compiled = Clauses.Compiled
     open Compiled using ( Forces )
 

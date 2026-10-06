@@ -73,13 +73,13 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice using ( uniformize-formula )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( union; union-reading )
   open Products public using ( cartesian; cartesian-reading )
   open Graphs public using ( union; union-reading )
 

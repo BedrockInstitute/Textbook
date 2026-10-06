@@ -95,12 +95,12 @@ module WithSeparation
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))) where
 
-  module Sets = Forcing.AtomicValueGraphs.WithSeparation 𝒮 extensional separate
+  module Sets = Forcing.AtomicValueGraphs.WithSeparation 𝒮 extensional separate using ( equalityConditions; equalityConditions-bounded; equalityGraph-only; equalityGraph-total; membershipConditions; membershipConditions-bounded; membershipGraph-only; membershipGraph-total )
 
   module AtComplete (B R z : S) (L : Lattice B) (complete : CodedComplete B L) where
 
     open CodedComplete complete
-    module Suprema = Forcing.BooleanSupremum.AtComplete 𝒮 extensional B L complete
+    module Suprema = Forcing.BooleanSupremum.AtComplete 𝒮 extensional B L complete using ( supremum-only; supremum-total )
 
     equalitySet : S → S → S
     equalitySet = Sets.equalityConditions B R z

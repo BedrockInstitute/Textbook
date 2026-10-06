@@ -12,7 +12,7 @@ import K14.LCohenGround
 import Forcing.CohenNameMaps
 
 open hPropView 𝒮ʟ
-private module Ground = K14.LCohenGround {ℓ} lem
+private module Ground = K14.LCohenGround {ℓ} lem using ( B; R; ground; κ )
 private module Maps = Forcing.CohenNameMaps.FromZFC.OnCardinal 𝒮ʟ Ground.ground lem Ground.κ using ( module Cohen; module Names; to-boolean; from-boolean; to-boolean-valid; from-boolean-valid )
 
 poset-carrier : S

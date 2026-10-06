@@ -21,13 +21,19 @@ import Compatibility.ContinuumSyntax
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.ContinuumSyntax 𝒮
-private module Cardinals = Compatibility.CardinalSyntax 𝒮
+private module Old = Compatibility.ContinuumSyntax 𝒮 using ( CH-agrees; CHsent; GCHω-agrees; GCHωsent; chValue; gchωValue; ¬CHsent )
+private module Cardinals = Compatibility.CardinalSyntax 𝒮 using ( injectable; isSuccCardinal )
+
+CHSentence NotCHSentence GCHωSentence NotGCHωSentence : hProp ℓ
+CHSentence = [] ⊨ Old.CHsent
+NotCHSentence = [] ⊨ Old.¬CHsent
+GCHωSentence = [] ⊨ Old.GCHωsent
+NotGCHωSentence = [] ⊨ ¬̇ Old.GCHωsent
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Comparisons = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model
-  private module Ordinals = Forcing.OrdinalPredicateAlignment.FromZFC 𝒮 model lem
+  private module Comparisons = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model using ( cardinal-agreement; omega-agreement )
+  private module Ordinals = Forcing.OrdinalPredicateAlignment.FromZFC 𝒮 model lem using ( successor-cardinal-agreement )
 
   private
     continuumSchema : (S → hProp ℓ) → (S → S → hProp ℓ) → hProp ℓ
@@ -52,14 +58,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         (funExt (λ A → funExt (Comparisons.cardinal-agreement A)))
         (funExt (λ D → funExt (Ordinals.successor-cardinal-agreement D)))
 
-    ch-sentence-reading : ([] ⊨ Old.CHsent) ≡ Continuum
+    ch-sentence-reading : CHSentence ≡ Continuum
     ch-sentence-reading = Old.CH-agrees ∙ continuum-agreement
 
-    not-ch-sentence-reading : ([] ⊨ Old.¬CHsent) ≡ (Continuum ⇒ ⊥ {ℓ})
+    not-ch-sentence-reading : NotCHSentence ≡ (Continuum ⇒ ⊥ {ℓ})
     not-ch-sentence-reading = cong (_⇒ ⊥ {ℓ}) ch-sentence-reading
 
-    omega-sentence-reading : ([] ⊨ Old.GCHωsent) ≡ OmegaContinuum
+    omega-sentence-reading : GCHωSentence ≡ OmegaContinuum
     omega-sentence-reading = Old.GCHω-agrees ∙ omega-continuum-agreement
 
-    not-omega-sentence-reading : ([] ⊨ ¬̇ Old.GCHωsent) ≡ (OmegaContinuum ⇒ ⊥ {ℓ})
+    not-omega-sentence-reading : NotGCHωSentence ≡ (OmegaContinuum ⇒ ⊥ {ℓ})
     not-omega-sentence-reading = cong (_⇒ ⊥ {ℓ}) omega-sentence-reading

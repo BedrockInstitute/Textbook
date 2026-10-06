@@ -24,7 +24,7 @@ open import Cubical.Data.Vec using ( replicate; _++_ )
 open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded )
 
 open hPropView 𝒮ʟ using ( S )
-private module SemL = FOL.Semantics 𝒮ʟ
+private module SemL = FOL.Semantics 𝒮ʟ using ( module At )
 open SemL.At S id using () renaming ( _⊨_ to _⊨ᴸ_ )
 
 private
@@ -35,9 +35,9 @@ private
     ; _≈ˢ_ = λ a b → (a ≡ b) , isSetℕ a b
     ; _∈ˢ_ = λ _ _ → ⊥ }
 
-private module Coding = FOL.Coding syntaxCarrier pair (λ {a} {b} {c} {d} → pair-inj a b c d) id (λ p → p)
+private module Coding = FOL.Coding syntaxCarrier pair (λ {a} {b} {c} {d} → pair-inj a b c d) id (λ p → p) using ( ⌜_⌝; ⌜_⌝ᵗ; ⌜⌝-inj )
 private module FormulaDecoder (n : ℕ) = Decoder lem (Coding.⌜_⌝ {n = suc n}) (Coding.⌜⌝-inj {n = suc n}) ⊥̇
-private module Enumeration = Trees lem
+private module Enumeration = Trees lem using ( covers; enumerate )
 
 private
   map-concat : ∀ {ℓa ℓb} {A : Type ℓa} {B : Type ℓb} {n m}
@@ -169,8 +169,8 @@ module FromSeed (seed : ℕ → S) where
       ιᴸ : K → S
       ιᴸ k = fst (ι k)
 
-    private module Criterion = K11.Elementarity 𝒮ʟ Hull lem
-    private module C = Criterion.At K ι
+    private module Criterion = K11.Elementarity 𝒮ʟ Hull lem using ( module At )
+    private module C = Criterion.At K ι using ( Witness; module FromWitness )
 
     witnesses : C.Witness
     witnesses {n} φ γ h = map₁ (λ { (x , hx) → x
@@ -193,7 +193,7 @@ module FromSeed (seed : ℕ → S) where
         (λ δ → SemL.At._⊨_ _ ⊥*-rec (x ∷ δ) (absFo φ)) parameters-path
         ∙ sym (⊨-abs 𝒮ʟ ιᴸ φ (x ∷ map fst γ))
 
-    private module E = C.FromWitness witnesses
+    private module E = C.FromWitness witnesses using ( agree )
 
     elementary : ∀ {n} (φ : Formula K n) (γ : Vec Carrier n)
       → FOL.Semantics.At._⊨_ structure K ι γ φ
@@ -215,7 +215,7 @@ module FromSeed (seed : ℕ → S) where
   well-founded : WellFounded (hPropView._∈ᵗ_ structure)
   well-founded x = accessibility x (regularityL (fst x))
 
-private module ModelL = FOL.ZFModel 𝒮ʟ
+private module ModelL = FOL.ZFModel 𝒮ʟ using ( ℩ )
 
 emptyL : S
 emptyL = ModelL.℩ hasEmptyL

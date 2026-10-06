@@ -36,17 +36,17 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularities = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularities = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
-    private module Rules = Regularities.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; symmetric; unfold )
+    private module Rules = Regularities.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim using ( Named; regular )
     private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular )
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( existential-density; implication-elim; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -84,6 +84,13 @@ module WithOperations
           (Logic.Regular.lower (Rules.regular sameMembers (t ∷ s ∷ []) (named-two s t hs ht))
             p q (fst positive) hq common) a ha
 
+        common-both : (a q : S) → ⟨ Name B a ⟩ → ⟨ Below B R z q p ⟩
+          → ⟨ Forces (leftMember ⇒̇ rightMember) (a ∷ t ∷ s ∷ []) q
+            ⊓ Forces (rightMember ⇒̇ leftMember) (a ∷ t ∷ s ∷ []) q ⟩
+        common-both a q ha hq = subst ⟨_⟩
+          (Inference.Clauses.conjunction-reading (leftMember ⇒̇ rightMember) (rightMember ⇒̇ leftMember)
+            (a ∷ t ∷ s ∷ []) q) (common-at a q ha hq)
+
         left : ⟨ EqMatch false B R z p s t ⟩
         left a b entry q hq hqb = snd targetMember q (Conditions.below-refl q (fst hq) (fst (snd hq)))
           where
@@ -95,7 +102,7 @@ module WithOperations
           targetForced = Inference.implication-elim lem leftMember rightMember (a ∷ t ∷ s ∷ [])
             (Rules.regular leftMember (a ∷ t ∷ s ∷ []) named)
             (Rules.regular rightMember (a ∷ t ∷ s ∷ []) named)
-            q (fst hq , fst (snd hq)) (fst (common-at a q (fst info) hq)) sourceForced
+            q (fst hq , fst (snd hq)) (fst (common-both a q (fst info) hq)) sourceForced
           targetMember = subst ⟨_⟩
             (Compiled.mem-reading (var zero) (var (suc zero)) (a ∷ t ∷ s ∷ []) q) targetForced
 
@@ -114,7 +121,7 @@ module WithOperations
           targetForced = Inference.implication-elim lem rightMember leftMember (a ∷ t ∷ s ∷ [])
             (Rules.regular rightMember (a ∷ t ∷ s ∷ []) named)
             (Rules.regular leftMember (a ∷ t ∷ s ∷ []) named)
-            q (fst hq , fst (snd hq)) (snd (common-at a q (fst info) hq)) sourceForced
+            q (fst hq , fst (snd hq)) (snd (common-both a q (fst info) hq)) sourceForced
           targetMember = subst ⟨_⟩
             (Compiled.mem-reading (var zero) (var (suc (suc zero))) (a ∷ t ∷ s ∷ []) q) targetForced
 

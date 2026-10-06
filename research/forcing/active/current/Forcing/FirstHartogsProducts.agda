@@ -30,14 +30,14 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem
-  private module Insertion = Forcing.CountableInsert.FromTheory 𝒮 reflect realize models choice lem
-  private module InitialOrders = Forcing.InitialOrderBounds.FromTheory 𝒮 reflect realize models lem
-  private module PairOrders = Forcing.CanonicalPairOrder.FromTheory 𝒮 reflect realize models
-  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( natural-unique; omega-natural; successor; ω )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( member-ordinal; omega-ordinal )
+  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem using ( module OnNaturals )
+  private module Insertion = Forcing.CountableInsert.FromTheory 𝒮 reflect realize models choice lem using ( module OnNaturals )
+  private module InitialOrders = Forcing.InitialOrderBounds.FromTheory 𝒮 reflect realize models lem using ( predecessor-reading; predecessors; module OnHartogs )
+  private module PairOrders = Forcing.CanonicalPairOrder.FromTheory 𝒮 reflect realize models using ( module OnOrdinal )
+  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models using ( cartesian; cartesian-reading; product-bound )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; inclusion )
   open Products public using ( cartesian; cartesian-reading )
 
   private
@@ -48,8 +48,8 @@ module FromTheory
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Bounds = Countable.OnNaturals ω natural
-    private module Insertions = Insertion.OnNaturals ω natural
+    private module Bounds = Countable.OnNaturals ω natural using ( countable-product-bound )
+    private module Insertions = Insertion.OnNaturals ω natural using ( successor-bound )
 
     private
       omega-ordinal : ⟨ Ordinal ω ⟩
@@ -58,8 +58,8 @@ module FromTheory
 
     module OnHartogs (H : S) (hartogs : ⟨ Hartogs H ω ⟩) where
 
-      private module Order = PairOrders.OnOrdinal H (fst hartogs)
-      private module Initial = InitialOrders.OnHartogs H ω hartogs
+      private module Order = PairOrders.OnOrdinal H (fst hartogs) using ( carrier; predecessor-square; relation; well-order )
+      private module Initial = InitialOrders.OnHartogs H ω hartogs using ( initial-order-bound )
 
       countable-predecessors : (p : S) → ⟨ p ∈ˢ Order.carrier ⟩
         → ⟨ CardinalLE (InitialOrders.predecessors Order.carrier Order.relation p) ω ⟩

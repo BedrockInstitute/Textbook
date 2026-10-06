@@ -39,7 +39,7 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) where
 
-  private module Minimum = Forcing.FoundationForcing.WithOperations 𝒮 reflect realize pairing separate unite power induction
+  private module Minimum = Forcing.FoundationForcing.WithOperations 𝒮 reflect realize pairing separate unite power induction using ( module AtOrder )
   private module Quotients = Forcing.ExtensionOperations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)

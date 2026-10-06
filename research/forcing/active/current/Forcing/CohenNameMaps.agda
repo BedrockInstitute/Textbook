@@ -16,15 +16,15 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem
-  private module Mappings = Forcing.RegularOpenNames.FromZFC 𝒮 model lem
+  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Mappings = Forcing.RegularOpenNames.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Conditions.OnCardinal κ
-    module Completion = Completions.OnCardinal κ
-    module Names = Mappings.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order
+    module Cohen = Conditions.OnCardinal κ using ( carrier; order; relation )
+    module Completion = Completions.OnCardinal κ using ( B; R; principal-graph )
+    module Names = Mappings.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( B; R; backward-entry; backward-graph; backward-tag-reading; forward-entry; forward-graph; forward-tag-reading; from-boolean; from-boolean-reading; from-boolean-valid; to-boolean; to-boolean-reading; to-boolean-valid )
     open Names public using ( forward-graph; backward-graph; to-boolean; from-boolean
       ; to-boolean-valid; from-boolean-valid; to-boolean-reading; from-boolean-reading
       ; forward-tag-reading; backward-tag-reading; forward-entry; backward-entry )

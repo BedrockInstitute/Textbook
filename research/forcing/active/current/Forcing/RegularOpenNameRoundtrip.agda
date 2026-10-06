@@ -29,17 +29,17 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Valid = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction
-  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem
-  private module Transports = Forcing.RegularOpenAtomicMatches.FromZFC 𝒮 model lem
-  private module Roundtrips = Forcing.RegularOpenRoundtripEntries.FromZFC 𝒮 model lem
+  private module Valid = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( name-entry )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction using ( entry-induction )
+  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem using ( mapped-as-equality )
+  private module Transports = Forcing.RegularOpenAtomicMatches.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Roundtrips = Forcing.RegularOpenRoundtripEntries.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Match = Transports.AtOrder P T w given
-    module Stages = Roundtrips.AtOrder P T w given
+    module Match = Transports.AtOrder P T w given using ( module Refinement; module Source; module Target; module TargetAtomic )
+    module Stages = Roundtrips.AtOrder P T w given using ( entry-in; entry-out; roundtrip; module Names )
     module Names = Stages.Names
     open Stages using ( roundtrip )
     open Names using ( B; R; z; order; to-boolean; from-boolean; forward-graph; backward-graph
@@ -97,13 +97,16 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             ih a b hab (fst (Valid.name-entry B x a b hx hab)) (principal r) (principal-member r) ∣₁ ∣₁ })
           (principal-dense q (fst hq , fst (snd hq)))
 
+      StepType : Type ℓ
+      StepType = (x : S) → ((a b : S) → ⟨ Entry a b x ⟩
+        → ⟨ (a ∷ []) ⊨ roundtripFormula B R z forward-graph backward-graph ⟩)
+        → ⟨ (x ∷ []) ⊨ roundtripFormula B R z forward-graph backward-graph ⟩
+
       equality : (x : S) → Computed x
       equality x = decode x (subst ⟨_⟩ (roundtrip-reading B R z forward-graph backward-graph x)
         (Entries.entry-induction (roundtripFormula B R z forward-graph backward-graph) step x))
         where
-        step : (x : S) → ((a b : S) → ⟨ Entry a b x ⟩
-          → ⟨ (a ∷ []) ⊨ roundtripFormula B R z forward-graph backward-graph ⟩)
-          → ⟨ (x ∷ []) ⊨ roundtripFormula B R z forward-graph backward-graph ⟩
+        step : StepType
         step x ih = subst ⟨_⟩ (sym (roundtrip-reading B R z forward-graph backward-graph x))
           (encode x (from-children x (λ a b hab → decode a
             (subst ⟨_⟩ (roundtrip-reading B R z forward-graph backward-graph a) (ih a b hab)))))

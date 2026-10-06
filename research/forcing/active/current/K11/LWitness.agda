@@ -19,7 +19,7 @@ open import Cubical.HITs.CumulativeHierarchy.Properties
 import Cubical.HITs.PropositionalTruncation as Truncation
 
 open hPropView 𝒮ʟ
-private module Semantics = FOL.Semantics 𝒮ʟ
+private module Semantics = FOL.Semantics 𝒮ʟ using ( FormulaPredicate; module At )
 open Semantics.At S id using ( _⊨_ )
 
 module For {n : ℕ} (φ : Formula S (suc n)) (γ : Vec S n) where

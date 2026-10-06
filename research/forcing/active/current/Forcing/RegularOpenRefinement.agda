@@ -20,7 +20,7 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem
+  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
@@ -28,8 +28,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module Completion = Density.Completion
     open Density using ( B; R; z; order; principal; principal-member; principal-positive
       ; principal-below; principal-monotone; principal-dense; compatible-from-below; reading )
-    private module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given
-    private module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given using ( below-trans )
+    private module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
 
     below-subset : (u v : S) → ⟨ Below B R z u v ⟩ → ⟨ u ⊆ˢ v ⟩
     below-subset u v h = snd (snd (subst ⟨_⟩ (reading u v) (snd (snd h))))

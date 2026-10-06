@@ -20,7 +20,7 @@ import Forcing.OrdinaryOperations
 import Forcing.PairProperties
 
 open hPropView 𝒮 hiding ( Transitive )
-private module Literal = At S id
+private module Literal = At S id using ( _⊨_ )
 
 NaturalNumbers : S → hProp ℓ
 NaturalNumbers ω = Inductive ω ⊓ (∀[ A ∶ S ] Inductive A ⇒ (ω ⊆ˢ A))
@@ -44,9 +44,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairs = Equality.WithPairing Sets.hasPair
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasEmpty; hasFoundation; hasInfinity; hasPair; hasSeparation; hasUnion; separateWithConstants; hasReplacement )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+  private module Pairs = Equality.WithPairing Sets.hasPair using ( unordered; unordered-pair; unordered-singleton )
 
   zero-set : S
   zero-set = ℩ Sets.hasEmpty

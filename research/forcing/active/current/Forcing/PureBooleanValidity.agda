@@ -25,8 +25,8 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -38,8 +38,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module WithNames (ν : ⊥₀ → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
       private module Valid = Validity.AtAlgebra.WithConstants lem B L Cm Kc R reading
-                                ⊥₀ (λ c → fst (ν c)) (λ c → snd (ν c))
-      module Compiled = Valid.Compiled
+                                ⊥₀ (λ c → fst (ν c)) (λ c → snd (ν c)) using ( top-if-forced; module Compiled; module Values )
+      module Compiled = Valid.Compiled using ( Forces )
       open Valid.Values.Formulas using ( Named )
 
       opaque

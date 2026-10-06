@@ -56,9 +56,9 @@ weightAtˢ-reading b n x γ = refl
 module FromZFC (model : OrdinaryZFC) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  module Native = Forcing.NameWeights.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasSeparation Sets.hasUnion
-  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasSeparation; hasUnion )
+  module Native = Forcing.NameWeights.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasSeparation Sets.hasUnion using ( children; children-reading; coefficients; coefficients-reading; entry-child-bound; union; module AtComplete )
+  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( name-weights )
 
   module AtWeights (W : S) where
 

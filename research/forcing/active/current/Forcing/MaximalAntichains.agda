@@ -19,20 +19,20 @@ import Forcing.GreedyIndependent
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.ChainConditions 𝒮
+private module Old = Compatibility.ChainConditions 𝒮 using ( antichainΔ; compatAtˢ; compatibleΔ; maximalΔ; predenseΔ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem using ( hasWellOrder )
 
   module AtPreorder (B R : S) (reflexive : (p : S) → ⟨ p ∈ˢ B ⟩ → ⟨ Entry p p R ⟩) where
 
     private
       ψ : Formula S 2
       ψ = binary (Old.compatAtˢ (suc (suc zero)) (suc (suc (suc zero))) zero (suc zero)) (B ∷ R ∷ [])
-    private module Relation = Forcing.GreedyIndependent.AtRelation 𝒮 ψ
+    private module Relation = Forcing.GreedyIndependent.AtRelation 𝒮 ψ using ( Related; related-reading; relatedAt; module FromZFC )
 
     related-reading : (p q : S) → Relation.Related p q ≡ Old.compatibleΔ B R p q
     related-reading p q = binary-reading

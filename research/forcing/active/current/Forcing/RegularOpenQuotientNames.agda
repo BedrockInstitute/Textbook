@@ -25,15 +25,15 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Quotients = Forcing.GenericQuotient.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Equalities = Forcing.RegularOpenEquality.FromZFC 𝒮 model lem
-  private module Memberships = Forcing.RegularOpenMembership.FromZFC 𝒮 model lem
-  private module Comparisons = Forcing.RegularOpenFilterComparison.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Quotients = Forcing.GenericQuotient.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtGeneric )
+  private module Equalities = Forcing.RegularOpenEquality.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Memberships = Forcing.RegularOpenMembership.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Comparisons = Forcing.RegularOpenFilterComparison.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Comparison = Comparisons.AtOrder P T w given
+    module Comparison = Comparisons.AtOrder P T w given using ( module AtFilter; module Generics; module Logic; module Names )
     private module Equality = Equalities.AtOrder P T w given using ( equality )
     private module Membership = Memberships.AtOrder P T w given using ( membership )
     module Names = Comparison.Names using ( B; R; z; order; to-boolean; from-boolean; to-boolean-valid; from-boolean-valid )
@@ -44,9 +44,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       boolean-generic : Generic B R z (Comparison.Generics.forward U)
       boolean-generic = Comparison.Generics.to-generic U generic
 
-      module Poset = Quotients.AtGeneric P T w given U generic
-      module Boolean = Quotients.AtGeneric B R z order (Comparison.Generics.forward U) boolean-generic
-      module Truth = Comparison.AtFilter U (Generic.filter generic)
+      module Poset = Quotients.AtGeneric P T w given U generic using ( Carrier; NameEquality; NameMembership; ValidName; membership; representative; structure; value; value-membership )
+      module Boolean = Quotients.AtGeneric B R z order (Comparison.Generics.forward U) boolean-generic using ( Carrier; NameEquality; NameMembership; ValidName; membership; name-symmetric; name-transitive; structure; module Equality; module Regularity )
+      module Truth = Comparison.AtFilter U (Generic.filter generic) using ( truth )
 
       forward-name : Poset.ValidName → Boolean.ValidName
       forward-name s = to-boolean (fst s) , to-boolean-valid (fst s)

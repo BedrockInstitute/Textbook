@@ -40,7 +40,7 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( entry-reading )
-  private module Roots = Forcing.NameSeparations.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Roots = Forcing.NameSeparations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
   private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; support-entry )
   private module Quotients = Forcing.Truth.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtGeneric )
 
@@ -73,12 +73,12 @@ module WithOperations
 
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
-      module Formulas = Extension.WithConstants K ν
+      module Formulas = Extension.WithConstants K ν using ( canonical-truth; forcing-truth; formula-eval; termName; module Compiled; module Model )
       open Formulas public using ( termName; formula-eval; forcing-truth; canonical-truth )
       module Compiled = Formulas.Compiled
-      module Model = Formulas.Model
+      module Model = Formulas.Model using ( _⊨_ )
 
-      private module SeparationNames = Roots.AtParameters.WithConstants B R z K (λ c → fst (ν c))
+      private module SeparationNames = Roots.AtParameters.WithConstants B R z K (λ c → fst (ν c)) using ( separation-reading; separation-root-bound; separation-root-name; separationFormula; separationRoot )
 
       private
         separationFormula : ∀ {n} → ValidName → Formula K (suc n) → Vec ValidName n → Formula S 2
@@ -167,7 +167,7 @@ module WithOperations
         Q : Carrier → hProp ℓ
         Q x = membership x (value t) ⊓ Model._⊨_ (x ∷ η) φ
 
-    private module Named = WithConstants ValidName id
+    private module Named = WithConstants ValidName id using ( named-separation )
 
     hasSeparation : (a : Carrier) (φ : Formula Carrier 1)
       → isContr (SetOfᴺ (λ x → membership x a ⊓ Literals._⊨_ (x ∷ []) φ))

@@ -18,7 +18,7 @@ import K14.LCohenGround
 import Forcing.CohenPureValues
 
 open hPropView 𝒮ʟ
-private module Ground = K14.LCohenGround {ℓ} lem
+private module Ground = K14.LCohenGround {ℓ} lem using ( B; R; complement; complete; ground; lattice; not-continuum-top; reading; value; κ )
 module Cohen = Forcing.Cohen.FromZFC.OnCardinal 𝒮ʟ Ground.ground lem Ground.κ using ( carrier; relation )
 module Poset = Forcing.FormulaCode.Parameters.WithConstants 𝒮ʟ Cohen.carrier Cohen.relation Cohen.carrier ⊥₀ ⊥₀-rec using ( Forces )
 

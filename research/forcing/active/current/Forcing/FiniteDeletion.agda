@@ -47,10 +47,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasReplacement; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( successor; successor-spec; natural-unique )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( insert; insert-reading )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
 
   private
     exclusionSchema : Formula S 2
@@ -113,7 +113,7 @@ module FromTheory
     (injection : ⟨ Injection X (Naturals.successor n) F ⟩)
     (incoming : ⟨ Entry a k F ⟩) (erased : ⟨ Erase a X Y ⟩) where
 
-    private module Graph = Functions.Defined Y n (movedFormula n k F)
+    private module Graph = Functions.Defined Y n (movedFormula n k F) using ( entry-reading; function; graph )
     private
       original = fst injection
 
@@ -210,7 +210,7 @@ module FromTheory
       relation-reading : (X Y : S) → ((X ∷ Y ∷ []) ⊨ relationFormula) ≡ Erase a X Y
       relation-reading X Y = binary-reading (eraseAt (suc (suc zero)) zero (suc zero)) (a ∷ []) X Y
 
-    private module Graph = Functions.Defined A image relationFormula
+    private module Graph = Functions.Defined A image relationFormula using ( entry-reading; function; graph )
     private
       total : (X : S) → ⟨ X ∈ˢ A ⟩
         → ⟨ ∃[ Y ∶ S ] (Y ∈ˢ image) ⊓ ((X ∷ Y ∷ []) ⊨ relationFormula) ⟩

@@ -25,8 +25,8 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasSeparation )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
 
   module On (A B F W : S) (injection : ⟨ Injection A B F ⟩) (originalOrder : ⟨ WellOrder B W ⟩) where
 
@@ -41,7 +41,7 @@ module FromTheory
           ∧̇ entryAt (suc zero) zero (suc (suc (suc (suc (suc zero))))))))
       formula : Formula S 2
       formula = binary schema (F ∷ W ∷ [])
-    private module Built = Functions.Defined A A formula
+    private module Built = Functions.Defined A A formula using ( entry-reading; graph )
 
     private
       Witness : S → S → hProp ℓ

@@ -27,28 +27,28 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem
-  private module Syntax = Forcing.RegularOpenMapSyntax.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Syntax = Forcing.RegularOpenMapSyntax.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Refinement = Refinements.AtOrder P T w given
+    module Refinement = Refinements.AtOrder P T w given using ( below-member; refine-two; module Density )
     module Density = Refinement.Density
-    private module Map = Syntax.AtOrder P T w given
+    private module Map = Syntax.AtOrder P T w given using ( common-defined; principal-defined )
     open Density using ( B; R; z; order; principal; principal-member; principal-positive
       ; principal-monotone; principal-dense; PrincipalWitness; transfer-density )
-    private module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given
-    private module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module DefinedTarget = Forcing.Definability.AtOrder.WithSeparation 𝒮 B R z order Sets.hasSeparation
+    private module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given using ( below-refl )
+    private module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-trans )
+    private module DefinedTarget = Forcing.Definability.AtOrder.WithSeparation 𝒮 B R z order Sets.hasSeparation using ( module AtGeneric )
 
     backward : (S → hProp ℓ) → S → hProp ℓ
     backward U p = Positive P w p ⊓ U (principal p)
 
     module FromGeneric (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-      private module G = Generic generic
-      private module Decisions = DefinedTarget.AtGeneric lem U generic
+      private module G = Generic generic using ( directed; inhabited; proper; upward )
+      private module Decisions = DefinedTarget.AtGeneric lem U generic using ( generic-pick )
 
       preimage : S → hProp ℓ
       preimage = backward U

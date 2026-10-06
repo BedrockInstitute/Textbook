@@ -44,17 +44,17 @@ private
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem
-  private module Constructors = Forcing.CheckRelationForcing.FromZFC 𝒮 model lem
-  module Checks = Constructors.Checks
+  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Constructors = Forcing.CheckRelationForcing.FromZFC 𝒮 model lem using ( module AtOrder; module Checks )
+  module Checks = Constructors.Checks using ( check; check-name )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Density = Densities.AtOrder P T w given
-    module Completion = Density.Completion
+    module Density = Densities.AtOrder P T w given using ( B; R; compatible-from-below; order; principal; principal-member; principal-positive; reading; transfer-density; z; module Completion )
+    module Completion = Density.Completion using ( graphFormula; principal-only; principal-total; module Algebra )
     open Density using ( B; R; z; order; principal; principal-member; reading )
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Relations = Constructors.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
+    private module Relations = Constructors.AtOrder B R z order using ( module OnRelation )
 
     b : S
     b = fst (Lattice.⊤ᴮ Completion.Algebra.lattice)
@@ -90,7 +90,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module OnRelation (A : S) (φ : Formula S 2) where
 
-      module Relation = Relations.OnRelation b A hb (coefficientFormula φ)
+      module Relation = Relations.OnRelation b A hb (coefficientFormula φ) using ( Coefficient; checked-membership-reading; coefficient-member; module Data; bounded-member )
       open Relation.Data public using ( name; name-valid )
 
       abstract

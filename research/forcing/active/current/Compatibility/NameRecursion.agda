@@ -78,7 +78,7 @@ module WithPairing
     isProp× (snd (Shape n))
       (isPropΠ (λ x → isPropΠ (λ edge → snd (below x edge))))
 
-  module NameDefinition = RawRec (λ _ → Ω) nameStep
+  module NameDefinition = RawRec (λ _ → Ω) nameStep using ( computation; result )
 
 
   opaque

@@ -34,13 +34,13 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Logic = Clauses.AtAlgebra lem B L Cm Kc R reading
+    private module Logic = Clauses.AtAlgebra lem B L Cm Kc R reading using ( module WithConstants )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm using ( ≤ᴮ-antisym )
     open CodedComplete Kc
 
@@ -65,8 +65,8 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Logical = Logic.WithConstants K ι constants
-      module Values = Logical.Values
+      module Logical = Logic.WithConstants K ι constants using ( existential-least; existential-upper; universal-greatest; universal-lower; module Values )
+      module Values = Logical.Values using ( value; value-bounded; value-only; value-reading; value-total; valueFormula; module Compiled; module Formulas )
       open Values using ( value; valueFormula; value-bounded; value-total; value-only )
       open Values.Formulas using ( Named )
 
@@ -160,7 +160,7 @@ module WithOperations
 
       module WithCollection (collect : HasCollection) where
 
-        private module Families = Forcing.NameFamilies.WithOperations 𝒮 separate unite collect
+        private module Families = Forcing.NameFamilies.WithOperations 𝒮 separate unite collect using ( family-support )
 
         pool-exists : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → ⟨ ∃[ A ∶ S ] Pool φ γ A ⟩
         pool-exists φ γ = rec₁ ⟨ ∃[ A ∶ S ] Pool φ γ A ⟩isProp build
@@ -193,6 +193,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

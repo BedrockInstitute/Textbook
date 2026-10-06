@@ -26,10 +26,10 @@ module WithOperations
   (unite : (a : S)
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)))) where
 
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing pairing
-  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 reflect realize pairing unite
-  private module Values = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair; unordered; unordered-spec )
+  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 reflect realize pairing unite using ( combine; combine-reading )
+  private module Values = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite using ( entry-range; range; range-reading; union; union-reading )
   open Values public using ( union; union-reading; range; range-reading; entry-range )
 
   union-entry-out : (C x t : S) → ⟨ Entry x t (union C) ⟩

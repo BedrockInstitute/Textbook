@@ -36,17 +36,17 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) where
 
-  module Checks = Forcing.CheckForcing.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularities = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Bounded = Forcing.CheckBounded.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
+  module Checks = Forcing.CheckForcing.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( check; check-name; checked; module AtOrder )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularities = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Bounded = Forcing.CheckBounded.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-    private module Atomic = Equivalence.AtOrder B R z order
-    private module Checked = Checks.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Regularity = Regularities.AtOrder B R z order
+    private module Atomic = Equivalence.AtOrder B R z order using ( reflexive )
+    private module Checked = Checks.AtOrder B R z order using ( equality-reflects; membership-forces; membership-reflects )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
+    private module Regularity = Regularities.AtOrder B R z order using ( module WithConstants )
 
     private
       map-lookup : ∀ {n} (f : S → S) (γ : Vec S n) (i : Fin n)
@@ -68,12 +68,12 @@ module WithOperations
 
     module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
-      private module Ground = At K ι
-      private module Target = At K (λ c → Checks.check b (ι c))
-      private module Bounds = Bounded.AtOrder.WithConstants B R z order K (λ c → Checks.check b (ι c)) (λ c → Checks.check-name B b (ι c) hb)
-      private module Formulas = Regularity.WithConstants K (λ c → Checks.check b (ι c)) (λ c → Checks.check-name B b (ι c) hb)
-      module Inference = Bounds.Inference
-      module Compiled = Inference.Compiled
+      private module Ground = At K ι using ( _⊨_; ⟦_⟧ )
+      private module Target = At K (λ c → Checks.check b (ι c)) using ( ⟦_⟧ )
+      private module Bounds = Bounded.AtOrder.WithConstants B R z order K (λ c → Checks.check b (ι c)) (λ c → Checks.check-name B b (ι c) hb) using ( module AtTerm; module Inference )
+      private module Formulas = Regularity.WithConstants K (λ c → Checks.check b (ι c)) (λ c → Checks.check-name B b (ι c) hb) using ( regular )
+      module Inference = Bounds.Inference using ( disjunction-density; disjunction-from-density; existential-density; implication-elim; implication-intro; module Clauses; module Compiled )
+      module Compiled = Inference.Compiled using ( Forces; eq-reading; mem-reading )
       open Compiled using ( Forces )
 
       private
@@ -113,54 +113,56 @@ module WithOperations
               (Atomic.reflexive p (Checks.check b (Ground.⟦ t ⟧ γ)) (fst hp)
                 (Checks.check-name B b (Ground.⟦ t ⟧ γ) hb)))
 
-      agreement : (lem : LEM ℓ) → ∀ {n} (φ : Formula K n) → Δ₀ φ → (γ : Vec S n) (p : S)
-        → ⟨ Below B R z p b ⟩ → Forces φ (names γ) p ≡ Ground._⊨_ γ φ
-      agreement lem (t ∈̇ u) δ-∈ γ p hp = membership-reading t u γ p hp
-      agreement lem (t ≐ u) δ-≐ γ p hp = equality-reading t u γ p hp
-      agreement lem (φ ∧̇ ψ) (δ-∧ left right) γ p hp = cong₂ _⊓_
-        (agreement lem φ left γ p hp) (agreement lem ψ right γ p hp)
-      agreement lem (φ ∨̇ ψ) (δ-∨ left right) γ p hp = ⇔toPath forward backward
-        where
-        forward : ⟨ Forces (φ ∨̇ ψ) (names γ) p ⟩ → ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩
-        forward forced = rec₁ ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩isProp
-          (λ { (q , hq , choices) → map₁
-            (λ { (inl h) → inl (subst ⟨_⟩ (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp)) h)
-               ; (inr h) → inr (subst ⟨_⟩ (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp)) h) }) choices })
-          (Inference.disjunction-density lem φ ψ (names γ) p forced p
-            (Conditions.below-refl p (fst hp) (fst (snd hp))))
+      opaque
+       unfolding Forces
+       agreement : (lem : LEM ℓ) → ∀ {n} (φ : Formula K n) → Δ₀ φ → (γ : Vec S n) (p : S)
+         → ⟨ Below B R z p b ⟩ → Forces φ (names γ) p ≡ Ground._⊨_ γ φ
+       agreement lem (t ∈̇ u) δ-∈ γ p hp = membership-reading t u γ p hp
+       agreement lem (t ≐ u) δ-≐ γ p hp = equality-reading t u γ p hp
+       agreement lem (φ ∧̇ ψ) (δ-∧ left right) γ p hp = cong₂ _⊓_
+         (agreement lem φ left γ p hp) (agreement lem ψ right γ p hp)
+       agreement lem (φ ∨̇ ψ) (δ-∨ left right) γ p hp = ⇔toPath forward backward
+         where
+         forward : ⟨ Forces (φ ∨̇ ψ) (names γ) p ⟩ → ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩
+         forward forced = rec₁ ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩isProp
+           (λ { (q , hq , choices) → map₁
+             (λ { (inl h) → inl (subst ⟨_⟩ (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp)) h)
+                ; (inr h) → inr (subst ⟨_⟩ (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp)) h) }) choices })
+           (Inference.disjunction-density lem φ ψ (names γ) p forced p
+             (Conditions.below-refl p (fst hp) (fst (snd hp))))
 
-        backward : ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩ → ⟨ Forces (φ ∨̇ ψ) (names γ) p ⟩
-        backward choice = Inference.disjunction-from-density φ ψ (names γ) p
-          (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , map₁
-            (λ { (inl h) → inl (subst ⟨_⟩ (sym (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp))) h)
-               ; (inr h) → inr (subst ⟨_⟩ (sym (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp))) h) }) choice ∣₁)
-      agreement lem (φ ⇒̇ ψ) (δ-⇒ left right) γ p hp = ⇔toPath
-        (λ implication antecedent → subst ⟨_⟩ (agreement lem ψ right γ p hp)
-          (Inference.implication-elim lem φ ψ (names γ)
-            (Formulas.regular φ (names γ) (named γ)) (Formulas.regular ψ (names γ) (named γ))
-            p (fst hp , fst (snd hp)) implication
-            (subst ⟨_⟩ (sym (agreement lem φ left γ p hp)) antecedent)))
-        (λ implication → Inference.implication-intro φ ψ (names γ) p
-          (λ q hq antecedent → subst ⟨_⟩ (sym (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp)))
-            (implication (subst ⟨_⟩ (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp)) antecedent))))
-      agreement lem ⊥̇ δ-⊥ γ p hp = refl
-      agreement lem (∀̇∈ t φ) (δ-∀∈ bounded) γ p hp =
-        Bounds.AtTerm.universal-reading (names γ) (named γ) t b (Ground.⟦ t ⟧ γ) hb (term-reading t γ)
-          lem φ p (fst hp , fst (snd hp)) (snd (snd hp))
-        ∙ cong (λ P → ∀[ y ∶ S ] (y ∈ˢ Ground.⟦ t ⟧ γ) ⇒ P y)
-          (funExt (λ y → agreement lem φ bounded (y ∷ γ) p hp))
-      agreement lem (∃̇∈ t φ) (δ-∃∈ bounded) γ p hp = ⇔toPath forward backward
-        where
-        module Reading = Bounds.AtTerm (names γ) (named γ) t b (Ground.⟦ t ⟧ γ) hb (term-reading t γ)
+         backward : ⟨ Ground._⊨_ γ (φ ∨̇ ψ) ⟩ → ⟨ Forces (φ ∨̇ ψ) (names γ) p ⟩
+         backward choice = Inference.disjunction-from-density φ ψ (names γ) p
+           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , map₁
+             (λ { (inl h) → inl (subst ⟨_⟩ (sym (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp))) h)
+                ; (inr h) → inr (subst ⟨_⟩ (sym (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp))) h) }) choice ∣₁)
+       agreement lem (φ ⇒̇ ψ) (δ-⇒ left right) γ p hp = ⇔toPath
+         (λ implication antecedent → subst ⟨_⟩ (agreement lem ψ right γ p hp)
+           (Inference.implication-elim lem φ ψ (names γ)
+             (Formulas.regular φ (names γ) (named γ)) (Formulas.regular ψ (names γ) (named γ))
+             p (fst hp , fst (snd hp)) implication
+             (subst ⟨_⟩ (sym (agreement lem φ left γ p hp)) antecedent)))
+         (λ implication → Inference.implication-intro φ ψ (names γ) p
+           (λ q hq antecedent → subst ⟨_⟩ (sym (agreement lem ψ right γ q (Conditions.below-trans b p q hb hq hp)))
+             (implication (subst ⟨_⟩ (agreement lem φ left γ q (Conditions.below-trans b p q hb hq hp)) antecedent))))
+       agreement lem ⊥̇ δ-⊥ γ p hp = refl
+       agreement lem (∀̇∈ t φ) (δ-∀∈ bounded) γ p hp =
+         Bounds.AtTerm.universal-reading (names γ) (named γ) t b (Ground.⟦ t ⟧ γ) hb (term-reading t γ)
+           lem φ p (fst hp , fst (snd hp)) (snd (snd hp))
+         ∙ cong (λ P → ∀[ y ∶ S ] (y ∈ˢ Ground.⟦ t ⟧ γ) ⇒ P y)
+           (funExt (λ y → agreement lem φ bounded (y ∷ γ) p hp))
+       agreement lem (∃̇∈ t φ) (δ-∃∈ bounded) γ p hp = ⇔toPath forward backward
+         where
+         module Reading = Bounds.AtTerm (names γ) (named γ) t b (Ground.⟦ t ⟧ γ) hb (term-reading t γ) using ( existential-density; existential-from-density )
 
-        forward : ⟨ Forces (∃̇∈ t φ) (names γ) p ⟩ → ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩
-        forward forced = rec₁ ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩isProp
-          (λ { (q , hq , found) → map₁ (λ { (y , hy , body) → y , hy ,
-            subst ⟨_⟩ (agreement lem φ bounded (y ∷ γ) q (Conditions.below-trans b p q hb hq hp)) body }) found })
-          (Reading.existential-density lem φ p forced p (Conditions.below-refl p (fst hp) (fst (snd hp))))
+         forward : ⟨ Forces (∃̇∈ t φ) (names γ) p ⟩ → ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩
+         forward forced = rec₁ ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩isProp
+           (λ { (q , hq , found) → map₁ (λ { (y , hy , body) → y , hy ,
+             subst ⟨_⟩ (agreement lem φ bounded (y ∷ γ) q (Conditions.below-trans b p q hb hq hp)) body }) found })
+           (Reading.existential-density lem φ p forced p (Conditions.below-refl p (fst hp) (fst (snd hp))))
 
-        backward : ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩ → ⟨ Forces (∃̇∈ t φ) (names γ) p ⟩
-        backward found = Reading.existential-from-density φ p (fst hp , fst (snd hp)) (snd (snd hp))
-          (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , map₁
-            (λ { (y , hy , body) → y , hy , subst ⟨_⟩
-              (sym (agreement lem φ bounded (y ∷ γ) q (Conditions.below-trans b p q hb hq hp))) body }) found ∣₁)
+         backward : ⟨ Ground._⊨_ γ (∃̇∈ t φ) ⟩ → ⟨ Forces (∃̇∈ t φ) (names γ) p ⟩
+         backward found = Reading.existential-from-density φ p (fst hp , fst (snd hp)) (snd (snd hp))
+           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , map₁
+             (λ { (y , hy , body) → y , hy , subst ⟨_⟩
+               (sym (agreement lem φ bounded (y ∷ γ) q (Conditions.below-trans b p q hb hq hp))) body }) found ∣₁)

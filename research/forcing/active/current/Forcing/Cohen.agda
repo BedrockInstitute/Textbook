@@ -24,12 +24,12 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( omega-natural; successor; successor-spec; zero-empty; zero-set; ω; natural-unique )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair; unordered; unordered-spec )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian-reading; cartesian )
+  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models lem using ( module OnSets )
 
   zero-bit : S
   zero-bit = Naturals.zero-set
@@ -59,7 +59,7 @@ module FromTheory
     coordinates : S
     coordinates = Products.cartesian κ Naturals.ω
 
-    module Order = Orders.OnSets Naturals.ω coordinates bits Naturals.omega-natural
+    module Order = Orders.OnSets Naturals.ω coordinates bits Naturals.omega-natural using ( base; base-member; base-positive; carrier; carrier-reading; common-extension; common-value; coordinate-dense; coordinate-set; coordinate-set-reading; entry-monotone; entry-reading; greatest; order; positive; relation; module AtGeneric; module Maps )
     open Order public using
       ( carrier; relation; carrier-reading; entry-reading; order; positive; base; base-member; base-positive; greatest
       ; coordinate-set; coordinate-set-reading; entry-monotone; common-extension; module AtGeneric )

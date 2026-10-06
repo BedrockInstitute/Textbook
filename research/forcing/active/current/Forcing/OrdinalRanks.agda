@@ -48,11 +48,11 @@ rank-step-reading F x t = refl
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasUnion
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem
-  private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasSeparation; hasUnion )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading; union; union-reading )
+  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasUnion using ( combine; combine-reading )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem using ( from-ordinal-members; member-ordinal )
+  private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model lem using ( formula-induction )
   open Operations using ( range; range-reading; entry-range; union; union-reading )
 
   private
@@ -158,7 +158,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module AtHull (D : S) (trans : ⟨ Transitive D ⟩) where
 
-    module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 equality-reflects equality-realizes (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) lem D trans rankStep (rank-operator D)
+    module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 equality-reflects equality-realizes (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) lem D trans rankStep (rank-operator D) using ( complete; graph-domain )
 
     CompleteGraph : S → hProp ℓ
     CompleteGraph F = Graph D rankStep F ⊓ Coverage F D

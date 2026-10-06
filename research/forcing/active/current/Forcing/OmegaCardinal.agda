@@ -44,9 +44,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( formula-induction; no-self-member; omega-natural; omega-successor; omega-zero; successor; successor-law; successor-spec; successor-unique; zero-empty; zero-set; ω; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( natural-ordinal; omega-ordinal; successor-injective; trichotomy )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds; inclusion; retarget; module Composition; module Defined )
 
   private
     predecessor-member : (x y : S) → ⟨ Successor x y ⟩ → ⟨ x ∈ˢ y ⟩
@@ -54,7 +54,7 @@ module FromTheory
 
   module AtIndex (i : S) (hi : ⟨ i ∈ˢ Naturals.ω ⟩) where
 
-    private module Graph = Functions.Defined Naturals.ω Naturals.ω (skipFormula i)
+    private module Graph = Functions.Defined Naturals.ω Naturals.ω (skipFormula i) using ( entry-reading; function; graph )
 
     private
       total : (x : S) → ⟨ x ∈ˢ Naturals.ω ⟩
@@ -148,9 +148,9 @@ module FromTheory
         remove-hit (i , incoming) = excluded ∣ Combined.graph ,
           Functions.retarget Naturals.ω (Naturals.successor n) n Combined.graph Combined.injection outputs ∣₁
           where
-          module Skipped = AtIndex i (fst (Functions.entry-bounds Naturals.ω (Naturals.successor n) F i n (fst (fst injection)) incoming))
+          module Skipped = AtIndex i (fst (Functions.entry-bounds Naturals.ω (Naturals.successor n) F i n (fst (fst injection)) incoming)) using ( graph; injection; skipped )
           module Combined = Functions.Composition Naturals.ω Naturals.ω (Naturals.successor n)
-            Skipped.graph F Skipped.injection injection
+            Skipped.graph F Skipped.injection injection using ( entry-reading; graph; injection )
 
           outputs : (x y : S) → ⟨ Entry x y Combined.graph ⟩ → ⟨ y ∈ˢ n ⟩
           outputs x y entry = rec₁ ⟨ y ∈ˢ n ⟩isProp

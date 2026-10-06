@@ -28,13 +28,13 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction
-  private module Transport = Forcing.RegularOpenAtomicMatches.FromZFC 𝒮 model lem
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Entries = Forcing.EntryInduction.WithInduction 𝒮 Induction.membership-induction using ( entry-induction )
+  private module Transport = Forcing.RegularOpenAtomicMatches.FromZFC 𝒮 model lem using ( module AtOrder; module Atomic )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Match = Transport.AtOrder P T w given
+    module Match = Transport.AtOrder P T w given using ( ChildComparison; backward-match; forward-entry-in; forward-match; positive-above; positive-from-image; module Density; module Names; module Refinement; module SourceAtomic; module Target; module TargetAtomic )
     module Names = Match.Names
     open Names using ( B; R; z; to-boolean; forward-graph; to-boolean-valid; to-boolean-reading )
     open Match.Density using ( principal; principal-member )
@@ -88,13 +88,16 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               Match.backward-match false s t hs ht left p hp (fst (snd unfolded)) ,
               Match.backward-match true t s ht hs right p hp (snd (snd unfolded))))
 
+      StepType : Type ℓ
+      StepType = (s : S) → ((a b : S) → ⟨ Entry a b s ⟩
+        → ⟨ (a ∷ []) ⊨ comparisonFormula P T w B R z forward-graph ⟩)
+        → ⟨ (s ∷ []) ⊨ comparisonFormula P T w B R z forward-graph ⟩
+
       equality : (s : S) → Comparison s
       equality s = decode s (subst ⟨_⟩ (formula-reading P T w B R z forward-graph s)
         (Entries.entry-induction (comparisonFormula P T w B R z forward-graph) step s))
         where
-        step : (s : S) → ((a b : S) → ⟨ Entry a b s ⟩
-          → ⟨ (a ∷ []) ⊨ comparisonFormula P T w B R z forward-graph ⟩)
-          → ⟨ (s ∷ []) ⊨ comparisonFormula P T w B R z forward-graph ⟩
+        step : StepType
         step s ih = subst ⟨_⟩ (sym (formula-reading P T w B R z forward-graph s))
           (encode s (λ t hs ht → from-children s t hs ht
             (λ a b d c hab hdc → decode a

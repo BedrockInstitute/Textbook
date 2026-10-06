@@ -27,9 +27,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ)
 
   module Cohen = Forcing.Cohen.FromZFC.OnCardinal 𝒮 model lem second-hartogs using ( carrier; relation; order; base; base-positive )
   module Generic = K11.CountableRegularOpen.FromZFC.AtOrder 𝒮 model lem enumeration covers
-    Cohen.carrier Cohen.relation Cohen.carrier Cohen.order Cohen.base Cohen.base-positive
+    Cohen.carrier Cohen.relation Cohen.carrier Cohen.order Cohen.base Cohen.base-positive using ( poset-filter; poset-generic )
   module Correspondence = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric
-    𝒮 model lem second-hartogs Generic.poset-filter Generic.poset-generic
+    𝒮 model lem second-hartogs Generic.poset-filter Generic.poset-generic using ( NotContinuumSentence; not-continuum-sentence; ordinaryZFC; module Boolean; module Poset; module Source )
 
   poset-model : ZFStructureₕ ℓ
   poset-model = Correspondence.Poset.structure
@@ -43,10 +43,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ)
   boolean-ordinary-zfc : Forcing.OrdinaryTheory.OrdinaryZFC boolean-model
   boolean-ordinary-zfc = Correspondence.ordinaryZFC
 
-  poset-not-continuum : ⟨ FOL.Semantics.At._⊨_ poset-model ⊥₀ ⊥₀-rec []
-    (Forcing.Continuum.notContinuumSentence poset-model) ⟩
+  poset-not-continuum : Correspondence.Source.NotContinuumSentence
   poset-not-continuum = Correspondence.Source.not-continuum-sentence refl
 
-  boolean-not-continuum : ⟨ FOL.Semantics.At._⊨_ boolean-model ⊥₀ ⊥₀-rec []
-    (Forcing.Continuum.notContinuumSentence boolean-model) ⟩
+  boolean-not-continuum : Correspondence.NotContinuumSentence
   boolean-not-continuum = Correspondence.not-continuum-sentence refl

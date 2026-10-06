@@ -47,9 +47,9 @@ module WithOperations
   (induction : MembershipInduction)
   (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ⊔ (x ≈ˢ v)))) where
 
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing pairing
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction using ( member-in; member-out )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair )
 
   entry-out : (b x t s c : S) → ⟨ Check b x t ⟩ → ⟨ Entry s c t ⟩ → ⟨ CheckedEntry b x s c ⟩
   entry-out b x t s c checked = rec₁ ⟨ CheckedEntry b x s c ⟩isProp

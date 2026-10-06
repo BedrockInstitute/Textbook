@@ -25,21 +25,21 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module General = Forcing.BooleanPreservationValues.FromZFC 𝒮 model lem
-  module Checks = General.Checks
+  private module General = Forcing.BooleanPreservationValues.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
+  module Checks = General.Checks using ( check )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Algebra = General.AtAlgebra B L Cm Kc R reading
+    private module Algebra = General.AtAlgebra B L Cm Kc R reading using ( top; top-member; module WithConstants )
     open Algebra public using ( top; top-member )
 
     private
       empty-name : ⊥₀ → Σ[ t ∶ S ] ⟨ Name B t ⟩
       empty-name ()
 
-    private module Preserved = Algebra.WithConstants ⊥₀ empty-name
+    private module Preserved = Algebra.WithConstants ⊥₀ empty-name using ( first-hartogs-value; natural-value; second-hartogs-value; module Values )
     open Preserved.Values.Formulas public using ( Named )
 
     value : ∀ {n} → PureFormula n → Vec S n → Pt B

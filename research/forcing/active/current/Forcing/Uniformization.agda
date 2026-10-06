@@ -52,15 +52,15 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Choice = Forcing.OrdinaryChoice.FromTheory 𝒮 reflect realize models choice
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Choice = Forcing.OrdinaryChoice.FromTheory 𝒮 reflect realize models choice using ( hasSelectors )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( module Defined )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
 
   module AtSelector (A B R C : S) (selected : ⟨ Selected B C ⟩)
     (total : (x : S) → ⟨ x ∈ˢ A ⟩ → ⟨ ∃[ y ∶ S ] (y ∈ˢ B) ⊓ Entry x y R ⟩) where
 
-    private module Graph = Functions.Defined A B (chosenFormula B R C)
+    private module Graph = Functions.Defined A B (chosenFormula B R C) using ( entry-reading; function; graph )
 
     private
       fiberSchema : Formula S 3
@@ -131,7 +131,7 @@ module FromTheory
     (uniformize A B Relation.relation (λ x hx → map₁ (λ { (y , hy , body) → y , hy ,
       subst ⟨_⟩ (sym (Relation.entry-reading x y)) (hx , hy , body) }) (total x hx)))
     where
-    module Relation = Relations.FromFormula A B φ
+    module Relation = Relations.FromFormula A B φ using ( entry-reading; relation )
 
 module FromZFC (model : OrdinaryZFC) where
 

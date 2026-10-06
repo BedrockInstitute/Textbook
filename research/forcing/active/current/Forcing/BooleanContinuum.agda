@@ -35,13 +35,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading
+    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading using ( ValidName; module WithConstants )
 
     module WithConstants {κ} (K : Type κ) (ν : K → Models.ValidName) where
 
-      private module Transfer = Models.WithConstants K ν
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c))
-      module Compiled = Transfer.Compiled
+      private module Transfer = Models.WithConstants K ν using ( Consequence; forcing-on-names; module Compiled; module Values )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c)) using ( forces-rename )
+      module Compiled = Transfer.Compiled using ( Forces )
       open Compiled using ( Forces )
       open Transfer.Values.Formulas using ( Named )
 
@@ -59,8 +59,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (Forcing.Continuum.notContinuumSentence 𝒯) η [] (λ ())))
           (subst ⟨_⟩ (sym (Forcing.Continuum.WithConstants.not-continuum-reading 𝒯 K ι)) not-ch)
           where
-          module Continuum = Forcing.Continuum.FromZFC 𝒯 target lem
-          module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒯 target lem
+          module Continuum = Forcing.Continuum.FromZFC 𝒯 target lem using ( not-continuum )
+          module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒯 target lem using ( not-injection )
 
           not-ch : ⟨ Forcing.Continuum.Continuum 𝒯 ⇒ ⊥ {ℓ} ⟩
           not-ch = rec₁ ⟨ Forcing.Continuum.Continuum 𝒯 ⇒ ⊥ {ℓ} ⟩isProp
@@ -74,9 +74,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         apply-consequence φ ψ law γ named p positive =
           Transfer.forcing-on-names φ ψ law γ named p positive
 
-        conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
-          → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
-        conjunction φ ψ γ p left right = left , right
+        opaque
+         unfolding Forces
+         conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
+           → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
+         conjunction φ ψ γ p left right = left , right
 
       abstract
         not-continuum : ∀ {n} (W H J : Fin n) (γ : Vec S n) → Named γ

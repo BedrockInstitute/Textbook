@@ -26,10 +26,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian-reading; cartesian )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective )
 
   entry-bounds : (A B F x y : S) → ⟨ Relation A B F ⟩ → ⟨ Entry x y F ⟩
     → ⟨ (x ∈ˢ A) ⊓ (y ∈ˢ B) ⟩
@@ -43,7 +43,7 @@ module FromTheory
 
   module Defined (A B : S) (φ : Formula S 2) where
 
-    private module Built = Relations.FromFormula A B φ
+    private module Built = Relations.FromFormula A B φ using ( bounded; entry-reading; relation )
     graph : S
     graph = Built.relation
 
@@ -123,7 +123,7 @@ module FromTheory
 
   module Composition (A B C F G : S) (first : ⟨ Injection A B F ⟩) (second : ⟨ Injection B C G ⟩) where
 
-    private module Graph = Defined A C (compositionFormula F G)
+    private module Graph = Defined A C (compositionFormula F G) using ( entry-reading; function; graph )
     private
       functionF = fst first
       functionG = fst second

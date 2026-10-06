@@ -26,10 +26,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( unordered; unordered-singleton )
 
   power : S → S
   power A = ℩ (Sets.hasPower A)
@@ -49,7 +49,7 @@ module FromTheory
     formula = singletonAt (suc zero) zero
     reading : (x y : S) → ((x ∷ y ∷ []) ⊨ formula) ≡ Singleton y x
     reading x y = refl
-    module Graph = Functions.Defined A P formula
+    module Graph = Functions.Defined A P formula using ( entry-reading; function; graph )
 
     total : (x : S) → ⟨ x ∈ˢ A ⟩ → ⟨ ∃[ y ∶ S ] (y ∈ˢ P) ⊓ ((x ∷ y ∷ []) ⊨ formula) ⟩
     total x hx = ∣ Pairing.unordered x x , snd (law (Pairing.unordered x x))

@@ -57,9 +57,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasSeparation; hasUnion; hasReplacement )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( omega-successor; omega-transitive; omega-zero; successor; successor-spec; zero-set; ω; natural-unique )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; insert; insert-reading; range; range-reading; union; union-reading )
   open Operations using ( union; union-reading; range; range-reading; entry-range; insert; insert-reading )
 
   private
@@ -147,7 +147,7 @@ module FromTheory
   hasHulls a = map₁ build Recursion.complete
     where
     module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 reflect realize models lem
-      Naturals.ω Naturals.omega-transitive (hullStep a) (hull-operator a Naturals.ω)
+      Naturals.ω Naturals.omega-transitive (hullStep a) (hull-operator a Naturals.ω) using ( complete; graph-domain; unique )
 
     build : Σ[ F ∶ S ] ⟨ Graph Naturals.ω (hullStep a) F ⊓ Domain F Naturals.ω ⟩
       → Σ[ H ∶ S ] ⟨ (a ∈ˢ H) ⊓ Transitive H ⟩

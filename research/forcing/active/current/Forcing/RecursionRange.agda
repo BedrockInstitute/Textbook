@@ -54,8 +54,8 @@ module WithPredecessors (ρ : Formula S 2) where
     (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
     (models : ModelsZF) where
 
-    private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-    private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+    private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasSeparation; hasUnion )
+    private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
 
     private
       formula : S → S → Formula S 1

@@ -39,7 +39,7 @@ module WithInduction
   (extensional : {s t : S} → ((p : S) → (p ∈ˢ s) ≡ (p ∈ˢ t)) → s ≡ t)
   (induction : MembershipInduction) where
 
-  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction
+  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction using ( entry-induction )
 
   abstract
     unique : (K x s t : S) → ⟨ Mapped K x s ⟩ → ⟨ Mapped K x t ⟩ → s ≡ t
@@ -91,9 +91,9 @@ module WithInduction
       → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ))))
     (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)))) where
 
-    private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-    private module Pairing = Equality.WithPairing pairing
-    private module Sets = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite
+    private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+    private module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair )
+    private module Sets = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite using ( insert; insert-reading; inserted-entry; union; union-entry-in; union-entry-out; union-reading )
     open Sets using ( union; union-reading; union-entry-in; union-entry-out; insert; insert-reading; inserted-entry )
 
     abstract

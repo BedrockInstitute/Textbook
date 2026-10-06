@@ -28,12 +28,12 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction
-  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional
-  private module Checked = Forcing.BooleanCheckPairs.FromZFC 𝒮 model lem
-  module Checks = Checked.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction using ( unique )
+  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional using ( ordered-unique )
+  private module Checked = Forcing.BooleanCheckPairs.FromZFC 𝒮 model lem using ( ordered; ordered-pair; module AtAlgebra; module Checks )
+  module Checks = Checked.Checks using ( check; check-name; checked )
   open Checked public using ( ordered; ordered-pair )
 
   abstract
@@ -54,18 +54,18 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module PairAlgebra = Checked.AtAlgebra B L Cm Kc R reading
-    module Order = PairAlgebra.Order
+    private module PairAlgebra = Checked.AtAlgebra B L Cm Kc R reading using ( module Order; module WithBase )
+    module Order = PairAlgebra.Order using ( order )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        private module CheckPairs = PairAlgebra.WithBase.WithConstants b hb K ν
-        module Functions = CheckPairs.Functions
-        module Compiled = Functions.Compiled
+        private module CheckPairs = PairAlgebra.WithBase.WithConstants b hb K ν using ( check-pair; module Functions )
+        module Functions = CheckPairs.Functions using ( entry-membership; injective; typed-total; module Compiled )
+        module Compiled = Functions.Compiled using ( Forces; eq-reading; mem-reading )
         open Compiled using ( Forces )
-        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c))
+        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c)) using ( forces-rename )
 
         abstract
           checked-pair-entry : ∀ {n} (x y F : Fin n) (γ : Vec S n)

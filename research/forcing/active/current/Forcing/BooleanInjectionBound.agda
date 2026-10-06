@@ -35,13 +35,13 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Bounded = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module RawChecks = Forcing.CheckForcing.FromZFC 𝒮 model lem
-  private module EntryValues = Forcing.BooleanEntryValues.FromZFC 𝒮 model lem
-  private module DenseBounds = Forcing.CCCDenseBound.FromZFC 𝒮 model lem
-  module Checks = EntryValues.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Bounded = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  private module RawChecks = Forcing.CheckForcing.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module EntryValues = Forcing.BooleanEntryValues.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
+  private module DenseBounds = Forcing.CCCDenseBound.FromZFC 𝒮 model lem using ( cartesian; module AtOrder )
+  module Checks = EntryValues.Checks using ( check; check-name; checked )
   open DenseBounds public using ( cartesian )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -52,26 +52,26 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       z : S
       z = fst (Lattice.⊥ᴮ L)
 
-    private module Entries = EntryValues.AtAlgebra B L Cm Kc R reading
-    module Order = Entries.Order
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z Order.order
-    private module CheckOrder = RawChecks.AtOrder B R z Order.order
-    private module BoundOrder = Bounded.AtOrder B R z Order.order
-    private module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model B R z Order.order
-    private module Covers = DenseBounds.AtOrder B R z Order.order
+    private module Entries = EntryValues.AtAlgebra B L Cm Kc R reading using ( module Order; module WithBase )
+    module Order = Entries.Order using ( order )
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z Order.order using ( Dense; Neg; below-refl; below-trans )
+    private module CheckOrder = RawChecks.AtOrder B R z Order.order using ( equality-reflects )
+    private module BoundOrder = Bounded.AtOrder B R z Order.order using ( module WithConstants )
+    private module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model B R z Order.order using ( module Logic; module WithConstants )
+    private module Covers = DenseBounds.AtOrder B R z Order.order using ( module AtCondition )
     open Regularity.Logic using ( Regular )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        module Values = Entries.WithBase.WithConstants b hb K ν
-        module Functions = Values.Functions
-        module Compiled = Values.Compiled
+        module Values = Entries.WithBase.WithConstants b hb K ν using ( entry-reading; module Compiled; module Functions )
+        module Functions = Values.Functions using ( injective; typed-total )
+        module Compiled = Values.Compiled using ( Forces )
         open Compiled using ( Forces )
-        private module Bounds = BoundOrder.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c))
-        private module Formulas = Regularity.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c))
-        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c))
+        private module Bounds = BoundOrder.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
+        private module Formulas = Regularity.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( Named; regular )
+        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c)) using ( forces-rename )
         open Formulas using ( Named )
 
         private
@@ -94,9 +94,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           lower-formula φ γ named p q hp hq = Regular.lower (Formulas.regular φ γ named) p q hp hq
 
         private
-          conjunction-first : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
-            → ⟨ Forces (φ ∧̇ ψ) γ p ⟩ → ⟨ Forces φ γ p ⟩
-          conjunction-first φ ψ γ p = fst
+          opaque
+           unfolding Forces
+           conjunction-first : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
+             → ⟨ Forces (φ ∧̇ ψ) γ p ⟩ → ⟨ Forces φ γ p ⟩
+           conjunction-first φ ψ γ p = fst
 
           injection-spelling : ∀ {n} (A D F : Fin n)
             → injectionAt {K = K} A D F ≡ functionAt A D F ∧̇ injectiveAt F
@@ -293,4 +295,4 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           injection-bound A D F γ named X Y p μ κ atA atD below injection chain indexed =
             Bound.injection-bound μ κ chain indexed (no-collision A D F γ named X Y p below injection)
             where
-            module Bound = Covers.AtCondition b (lookup F γ) p Y X (fst below , fst (snd below)) (total-density A D F γ named X Y p atA atD below (function-component A D F γ p injection))
+            module Bound = Covers.AtCondition b (lookup F γ) p Y X (fst below , fst (snd below)) (total-density A D F γ named X Y p atA atD below (function-component A D F γ p injection)) using ( injection-bound )

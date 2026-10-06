@@ -24,14 +24,14 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _∈ᵗ_) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible
-  private module Values = Forcing.BooleanAtomicLaws.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible using ( module PairRecursion )
+  private module Values = Forcing.BooleanAtomicLaws.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (complete : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    module Native = Values.AtAlgebra lem B L Cm complete R reading
+    module Native = Values.AtAlgebra lem B L Cm complete R reading using ( child-name; children; children-reading; equality; equality-symmetric; membership; weight; weighted-equality-greatest; weighted-equality-left; weighted-equality-right; weighted-membership-least; weighted-membership-upper )
     open Forcing.BooleanImplication 𝒮 Sets.extensional B L Cm using ( _⊓ᴮ_; _⇒ᴮ_; ≤ᴮ-antisym )
     open Native using ( children; weight )
 

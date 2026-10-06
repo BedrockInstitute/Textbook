@@ -32,33 +32,33 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Values = Forcing.InternalNameValues.FromZFC 𝒮 model lem
-  private module Sequences = Forcing.NameValueGraphs.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasSeparation; hasUnion )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
+  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( support-entry )
+  private module Values = Forcing.InternalNameValues.FromZFC 𝒮 model lem using ( module AtSupport )
+  private module Sequences = Forcing.NameValueGraphs.FromZFC 𝒮 model lem using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Graphs = Sequences.AtGeneric B R z order U generic
+    private module Graphs = Sequences.AtGeneric B R z order U generic using ( Value; value-intro; module AtBase; module Extension )
     module Extension = Graphs.Extension
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id
+    private module Model = hPropView Extension.structure using ( _∈ˢ_; _≈ˢ_; isSetS )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry; entryAt; unary; unary-reading )
+    private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id using ( _⊨_ )
 
     abstract
       target-ZF : Forcing.OrdinaryTheory.ModelsZF Extension.structure
       target-ZF = Extension.modelsZF
 
-    private module Induction = Forcing.OrdinaryInduction.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) target-ZF lem
-    private module Entries = Forcing.EntryInduction.WithInduction Extension.structure Induction.membership-induction
+    private module Induction = Forcing.OrdinaryInduction.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) target-ZF lem using ( membership-induction )
+    private module Entries = Forcing.EntryInduction.WithInduction Extension.structure Induction.membership-induction using ( entry-induction )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
       module Ground = Graphs.AtBase.Ground b hb
       open Ground using ( embed )
-      private module Maps = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair
+      private module Maps = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair using ( entry-reading; image-entry; image-member )
 
       module AtInternal (C : S) (readingU : (p : S) → U p ≡ (p ∈ˢ C)) where
 
@@ -82,7 +82,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
         module AtSupport (A : S) (supported : ⟨ Support B A ⟩) where
 
-          private module Source = Values.AtSupport B A C supported
+          private module Source = Values.AtSupport B A C supported using ( CompleteGraph; output-reading )
 
           module AtGraphs (F : S) (complete : ⟨ Source.CompleteGraph F ⟩)
             (V : Extension.Carrier) (reading : Graphs.AtBase.AtSupport.GraphReading b hb A supported V) where

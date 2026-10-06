@@ -26,19 +26,19 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasSeparation )
 
   module WithPredecessors (ρ : Formula S 2)
     (B : S) (L : Lattice B) (Cm : Complement B L) (seed : S) where
 
     open WithRelation ρ using ( Domain; Compatible; Operator; resultAt; result-reading )
-    module Ranges = Forcing.RecursionRange.WithPredecessors 𝒮 ρ
-    module RangeValues = Ranges.FromTheory reflect realize models
+    module Ranges = Forcing.RecursionRange.WithPredecessors 𝒮 ρ using ( RangeStep; range-step-reading; rangeStep; module FromTheory )
+    module RangeValues = Ranges.FromTheory reflect realize models using ( operator; value; value-reading )
     module Chains = Forcing.InternalBooleanChains.WithSeparation.AtAlgebra
-      𝒮 reflect Sets.extensional Sets.hasSeparation B L Cm
+      𝒮 reflect Sets.extensional Sets.hasSeparation B L Cm using ( SeedMember; join; join-reading; module OnChain; Chain )
     module Decisions = Forcing.InternalBooleanDecision.WithSeparation.AtAlgebra
-      𝒮 reflect realize Sets.extensional Sets.hasSeparation B L Cm
-    module NextValues = Decisions.WithLEM lem
+      𝒮 reflect realize Sets.extensional Sets.hasSeparation B L Cm using ( ComplementOf; Decides; IsUltrafilter; Next; coded-complement-unique; complementAt; next-reading; nextFormula; module Extension; module WithLEM )
+    module NextValues = Decisions.WithLEM lem using ( decision; decision-next; next-unique; StepGood; next-good )
 
     Joined : S → S → hProp ℓ
     Joined C H = ∀[ p ∶ S ]

@@ -46,19 +46,19 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) where
 
-  private module Checks = Forcing.CheckForcing.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Quotients = Forcing.ExtensionInfinity.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect infinity
+  private module Checks = Forcing.CheckForcing.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( check; check-name; checked; module AtOrder )
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction using ( unique )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Quotients = Forcing.ExtensionInfinity.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect infinity using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
     module Extension = Quotients.AtGeneric lem B R z order U generic
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module Atomic = Equality.AtOrder B R z order
-    private module Reflection = Checks.AtOrder B R z order
+    private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; Pair; Singleton )
+    private module Atomic = Equality.AtOrder B R z order using ( equality-lower )
+    private module Reflection = Checks.AtOrder B R z order using ( equality-reflects )
     open Generic generic using ( proper; directed )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
@@ -159,8 +159,8 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Sets.hasPair Sets.hasSeparation
     Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity public
 

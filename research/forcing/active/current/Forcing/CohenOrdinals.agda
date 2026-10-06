@@ -17,9 +17,9 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module CohenTheorem = Forcing.CohenNotCH.FromZFC 𝒮 model lem
-  private module Ordinals = Forcing.NoNewOrdinals.FromZFC 𝒮 model lem
-  private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮
+  private module CohenTheorem = Forcing.CohenNotCH.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Ordinals = Forcing.NoNewOrdinals.FromZFC 𝒮 model lem using ( module AtGeneric )
+  private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
 
   module OnCardinal (κ : S) where
 
@@ -28,12 +28,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module AtGeneric (U : S → hProp ℓ)
       (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
-      private module Theorem = CohenTheorem.OnCardinal.AtGeneric κ U generic
-      module Extension = Theorem.Extension
-      module Ground = Theorem.Ground
-      private module Native = Ordinals.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
-      private module Model = hPropView Extension.structure
-      private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
+      private module Theorem = CohenTheorem.OnCardinal.AtGeneric κ U generic using ( module Extension; module Family; module Ground )
+      module Extension = Theorem.Extension using ( Carrier; ValidName; membership; representative; structure; value; value-membership )
+      module Ground = Theorem.Ground using ( embed; value-reading; checked-value )
+      private module Native = Ordinals.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase )
+      private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+      private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure using ( Ordinal )
 
       private
         ground-agreement : (a : S) → Native.AtBase.Ground.embed Cohen.base Theorem.Family.base-generic a ≡ Ground.embed a

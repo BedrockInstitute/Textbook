@@ -32,18 +32,18 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module EmptyForces = Forcing.EmptyForcing.WithOperations 𝒮 reflect realize pairing unite
-  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module EmptyForces = Forcing.EmptyForcing.WithOperations 𝒮 reflect realize pairing unite using ( module AtOrder )
+  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q))))
     (e : S) (empty : (q : S) → ⟨ q ∈ˢ e ⟩ → ⟨ ⊥ {ℓ} ⟩) where
 
-    private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
-    private module Empty = EmptyForces.AtOrder B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order e empty
-    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
-    module Values = Sentences.Values
+    private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading using ( module Order; module WithConstants )
+    private module Empty = EmptyForces.AtOrder B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order e empty using ( empty-sentence-forcing )
+    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( top-if-forced; module Values )
+    module Values = Sentences.Values using ( value; value-reading; module Compiled; module Formulas )
 
     abstract
       empty-top : Values.value emptySentence [] ≡ Lattice.⊤ᴮ L
@@ -51,8 +51,8 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module General = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasEmpty; hasPair; hasPower; hasSeparation; hasUnion )
+  private module General = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtAlgebra )
 
   private
     e : S

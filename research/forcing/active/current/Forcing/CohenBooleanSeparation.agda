@@ -31,32 +31,32 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module Fibers = Forcing.CohenBooleanFibers.FromZFC 𝒮 model lem
-  module Checks = Fibers.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( ω )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  private module Fibers = Forcing.CohenBooleanFibers.FromZFC 𝒮 model lem using ( module Checks; module OnCardinal )
+  module Checks = Fibers.Checks using ( check; check-name )
 
   module OnCardinal (κ : S) where
 
-    private module Core = Fibers.OnCardinal κ
-    module Family = Core.Family
-    module Graph = Core.Graph
-    private module Algebra = Family.Weighted.Completion.Algebra
+    private module Core = Fibers.OnCardinal κ using ( module Family; module Graph; module WithConstants )
+    module Family = Core.Family using ( distinct-rows; row-name; row-valid; module Density; module Weighted )
+    module Graph = Core.Graph using ( graph-name; graph-valid )
+    private module Algebra = Family.Weighted.Completion.Algebra using ( complement; complete; lattice )
     open Family.Density using ( B; R; z; order; reading )
     open Family.Weighted using ( b; hb )
-    private module Atomic = Equivalence.AtOrder B R z order
+    private module Atomic = Equivalence.AtOrder B R z order using ( reflexive )
 
     module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-      private module Rows = Core.WithConstants K ν
-      private module Rules = Forcing.BooleanFiberRules.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading K ν
-      private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c))
-      private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c))
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c))
-      module Compiled = Rows.Compiled
+      private module Rows = Core.WithConstants K ν using ( Named; fiber; module Compiled )
+      private module Rules = Forcing.BooleanFiberRules.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( fiber-equality; separated-injection; module Compiled )
+      private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
+      private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c)) using ( implication-intro; module Compiled )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c)) using ( forces-rename )
+      module Compiled = Rows.Compiled using ( Forces; eq-reading )
       open Compiled using ( Forces )
       open Rows using ( Named )
 

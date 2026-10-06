@@ -21,15 +21,15 @@ import Forcing.CardinalPredicateAlignment
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.CardinalSyntax 𝒮
+private module Old = Compatibility.CardinalSyntax 𝒮 using ( injectable; isCardinal; isOrdinal; isSuccCardinal; ¬-as-⇒⊥ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using () renaming ( equality-reflects to reflect; equality-realizes to realize )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Cardinal = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasFoundation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( no-self-member )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Cardinal = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model using ( cardinal-agreement )
 
   no-two-cycle : (x y : S) → ⟨ x ∈ˢ y ⟩ → ⟨ y ∈ˢ x ⟩ → ⟨ ⊥ {ℓ} ⟩
   no-two-cycle x y xy yx = fst (Induction.membership-induction φ step x) (realize x x refl)

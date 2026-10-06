@@ -25,23 +25,23 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  module Atomic = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem
-  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion )
+  module Atomic = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder; module Names )
+  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Refinements = Forcing.RegularOpenRefinement.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
     module Names = Constructions.AtOrder P T w given
-    module Refinement = Refinements.AtOrder P T w given
-    module Density = Names.Density
+    module Refinement = Refinements.AtOrder P T w given using ( below-member; refine-two; member-below; refine )
+    module Density = Names.Density using ( principal; principal-dense; principal-member; principal-monotone; principal-positive; module Completion )
     module Completion = Density.Completion
     open Names using ( B; R; z; order; to-boolean; forward-entry; to-boolean-valid )
     open Density using ( principal; principal-member; principal-positive; principal-monotone; principal-dense )
-    module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given
-    module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given using ( Neg; below-refl )
+    module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Lower; Neg; below-refl; below-trans; neg-lower )
     module SourceAtomic = Atomic.AtOrder P T w given
-    module TargetAtomic = Atomic.AtOrder B R z order
+    module TargetAtomic = Atomic.AtOrder B R z order using ( equality-lower; unfold; reflexive )
 
     positive-above : (p q : S) → ⟨ p ∈ˢ P ⟩ → ⟨ Below P T w q p ⟩ → ⟨ Positive P w p ⟩
     positive-above p q hp hq = hp , λ equal → fst (snd hq)

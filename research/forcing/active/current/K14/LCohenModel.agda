@@ -64,7 +64,7 @@ structure = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.structure
 Carrier : Type (ℓ-suc ℓ)
 Carrier = ZFStructure.S structure
 
-module Model = FOL.Semantics.At structure ⊥₀ ⊥₀-rec
+module Model = FOL.Semantics.At structure ⊥₀ ⊥₀-rec using ( _⊨_ )
 
 negativeSentence : PureFormula zero
 negativeSentence = Forcing.Continuum.notContinuumSentence structure

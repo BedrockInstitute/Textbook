@@ -25,11 +25,11 @@ import FOL.Manipulation.Renaming
 import Forcing.AxiomSyntax
 
 open hPropView 𝒮
-private module Pure = At ⊥₀ (⊥₀-rec {A = S})
-private module Literal = At S id
-private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (⊥₀-rec {A = S})
-private module LiteralRenaming = FOL.Manipulation.Renaming.Sat 𝒮 id
-private module Syntax = Forcing.AxiomSyntax
+private module Pure = At ⊥₀ (⊥₀-rec {A = S}) using ( _⊨_ )
+private module Literal = At S id using ( _⊨_ )
+private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (⊥₀-rec {A = S}) using ( ⊨-rename )
+private module LiteralRenaming = FOL.Manipulation.Renaming.Sat 𝒮 id using ( ⊨-rename )
+private module Syntax = Forcing.AxiomSyntax using ( choice; collection; empty; extensionality; foundation; infinity; pairing; power; replacement; separation; union; zf )
 open Pure using ( _⊨_ )
 
 ModelsZF : Type ℓ

@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 module Forcing.PairingForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∨̇_; ∀̇_; ∃̇_ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∨̇_; _⇒̇_; ∀̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -36,8 +36,8 @@ module WithOperations
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl )
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( disjunction-density; disjunction-from-density; existential-density; existential-from-density; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -128,10 +128,12 @@ module WithOperations
       pair-body-forcing lem p s t positive = subst ⟨_⟩
         (sym (Inference.Clauses.universal-reading (iff memberBody choicesBody)
           (Pairs.pairRoot B s t ∷ t ∷ s ∷ []) p))
-        (λ x _ → Inference.implication-intro memberBody choicesBody (γ x s t) p
+        (λ x _ → subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (memberBody ⇒̇ choicesBody)
+            (choicesBody ⇒̇ memberBody) (γ x s t) p))
+          (Inference.implication-intro memberBody choicesBody (γ x s t) p
             (λ q hq → member-disjunction q x s t) ,
           Inference.implication-intro choicesBody memberBody (γ x s t) p
-            (λ q hq → disjunction-member lem q x s t (fst hq , fst (snd hq))))
+            (λ q hq → disjunction-member lem q x s t (fst hq , fst (snd hq)))))
 
     abstract
       pairing-forcing : (lem : LEM ℓ) → (p : S) → ⟨ Positive B z p ⟩ → ⟨ Forces pairingSentence [] p ⟩

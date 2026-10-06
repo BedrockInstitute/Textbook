@@ -19,6 +19,8 @@ import Forcing.ExtensionCollection
 import Forcing.Choice
 import Forcing.ChoiceSchema
 
+import Forcing.FormulaCode
+
 open hPropView 𝒮
 open At S id using ( _⊨_ )
 
@@ -36,7 +38,7 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) (well-order : HasWellOrder) where
 
-  private module Schemas = Forcing.ChoiceSchema.WithOperations 𝒮 reflect realize pairing separate unite power well-order
+  private module Schemas = Forcing.ChoiceSchema.WithOperations 𝒮 reflect realize pairing separate unite power well-order using ( module AtOrder )
   private module Quotients = Forcing.ExtensionCollection.WithOperations 𝒮 reflect realize pairing separate unite power induction collect using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
@@ -50,15 +52,16 @@ module WithOperations
             ; hasSeparation; hasPower; hasEmpty; hasPair; hasUnion; hasFoundation; FoundationWitness
             ; hasCollection; source-value; emptyName; pairName; orderedName; ordered-name-value )
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
-    private module Choice = Forcing.Choice structure
-    private module UniqueChoice = Choice.WithEquality (λ x y equal → equal)
-    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec
-    private module Forced = Schemas.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
+    private module Choice = Forcing.Choice structure using ( HasChoice; choiceSentence; module WithEquality )
+    private module UniqueChoice = Choice.WithEquality (λ x y equal → equal) using ( HasUniqueChoice; unique-choice )
+    private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( empty-constants )
+    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec using ( canonical-truth )
+    private module Forced = Schemas.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim using ( choice-forcing )
     open Generic generic using ( inhabited )
 
     hasChoice : Choice.HasChoice
     hasChoice = subst ⟨_⟩ (Pure.canonical-truth Choice.choiceSentence [])
-      (map₁ (λ { (p , hp) → p , hp , Forced.choice-forcing lem p }) inhabited)
+      (map₁ (λ { (p , hp) → p , hp , subst ⟨_⟩ (Codes.empty-constants ⊥₀-rec (λ c → fst (⊥₀-rec c)) Choice.choiceSentence [] p) (Forced.choice-forcing lem p) }) inhabited)
 
     hasUniqueChoice : UniqueChoice.HasUniqueChoice
     hasUniqueChoice = UniqueChoice.unique-choice hasChoice

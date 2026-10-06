@@ -27,23 +27,23 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _∈ᵗ_) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible
-  private module Supports = Forcing.NameSupportAlignment.FromZFC 𝒮 model
-  private module FormulaComparison = Forcing.FormulaEvaluatorAlignment.FromZFC 𝒮 model lem accessible
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional )
+  private module Recursion = Forcing.NameRecursion.WithAccessibility 𝒮 accessible using ( module PairRecursion; module Recursion )
+  private module Supports = Forcing.NameSupportAlignment.FromZFC 𝒮 model using ( module AtWeights )
+  private module FormulaComparison = Forcing.FormulaEvaluatorAlignment.FromZFC 𝒮 model lem accessible using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (complete : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Support = Supports.AtWeights B
-    private module Weight = Support.AtAlgebra L complete
-    private module Compare = FormulaComparison.AtAlgebra B L Cm complete R reading
+    private module Support = Supports.AtWeights B using ( support; support-out; module AtAlgebra )
+    private module Weight = Support.AtAlgebra L complete using ( weight )
+    private module Compare = FormulaComparison.AtAlgebra B L Cm complete R reading using ( module AtNames )
     open Lattice L
     open Complement Cm
 
     module AtNames (IsName : S → hProp ℓ) (names-agree : (n : S) → IsName n ≡ Name B n) where
 
-      module Values = Compare.AtNames IsName names-agree
+      module Values = Compare.AtNames IsName names-agree using ( module AtImages; module Native )
 
       module AtImages
         (attain : (a : S) (f : Pt a → Pt B) → S)
@@ -51,15 +51,15 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _
         (attain-spec : (a : S) (f : Pt a → Pt B) (b : S)
           → (b ∈ˢ attain a f) ≡ ⋁ S (λ x → ⋁ ⟨ x ∈ˢ a ⟩ (λ h → b ≈ˢ fst (f (x , h))))) where
 
-        module Old = Values.AtImages attain attain-sub attain-spec
-        private module Atomic = Old.Old
+        module Old = Values.AtImages attain attain-sub attain-spec using ( module AtInterpretation; module Old )
+        private module Atomic = Old.Old using ( _∈ᴮ_; _≈ᴮ_; ∈ᴮ-lub; ∈ᴮ-ub; ≈ᴮ-glb; ≈ᴮ-lbʳ; ≈ᴮ-lbˡ; ≈ᴮ-sym )
 
         module AtReference (𝕋 : TruthAlgebra ℓ (ℓ-suc ℓ))
           (boolean : BooleanAlgebra.BooleanLaws 𝕋)
           (host-complete : BooleanAlgebra.CompleteHost 𝕋) where
 
-          private module Truth = TruthAlgebra 𝕋
-          private module Algebra = BooleanAlgebra 𝕋
+          private module Truth = TruthAlgebra 𝕋 using ( _⊓_; _⊔_; ¬_; Ω; ⊤; ⊥ )
+          private module Algebra = BooleanAlgebra 𝕋 using ( _≤_ )
 
           module AtReading
             (_⊑ᴿ_ : Truth.Ω → Truth.Ω → Type ℓ)
@@ -76,15 +76,15 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) (accessible : WellFounded _
             (reads-order : (u v : Pt B) → ⟨ u ≤ᴮ v ⟩ → reads u ⊑ᴿ reads v)
             (reads-reflects-order : (u v : Pt B) → reads u ⊑ᴿ reads v → ⟨ u ≤ᴮ v ⟩) where
 
-            module Host = Compatibility.HostSemantics.Reference 𝒮 Sets.extensional 𝕋 boolean host-complete IsName Child Recursion.Recursion.result Recursion.PairRecursion.result Recursion.PairRecursion.computation Support.support Support.support-out (λ n x → reads (Weight.weight n x))
-            module Agreement = Host.Coded.Agreement B L Cm complete Weight.weight _⊑ᴿ_ isProp⊑ᴿ to-order from-order reads reads-injective reads-top reads-bottom reads-meet reads-complement reads-join reads-order reads-reflects-order (λ n x → refl) Atomic._≈ᴮ_ Atomic._∈ᴮ_ Atomic.∈ᴮ-ub Atomic.∈ᴮ-lub Atomic.≈ᴮ-lbˡ Atomic.≈ᴮ-lbʳ Atomic.≈ᴮ-glb Atomic.≈ᴮ-sym
+            module Host = Compatibility.HostSemantics.Reference 𝒮 Sets.extensional 𝕋 boolean host-complete IsName Child Recursion.Recursion.result Recursion.PairRecursion.result Recursion.PairRecursion.computation Support.support Support.support-out (λ n x → reads (Weight.weight n x)) using ( Env; Src; _⊫_; module Coded )
+            module Agreement = Host.Coded.Agreement B L Cm complete Weight.weight _⊑ᴿ_ isProp⊑ᴿ to-order from-order reads reads-injective reads-top reads-bottom reads-meet reads-complement reads-join reads-order reads-reflects-order (λ n x → refl) Atomic._≈ᴮ_ Atomic._∈ᴮ_ Atomic.∈ᴮ-ub Atomic.∈ᴮ-lub Atomic.≈ᴮ-lbˡ Atomic.≈ᴮ-lbʳ Atomic.≈ᴮ-glb Atomic.≈ᴮ-sym using ( ReadsInf; ReadsSup; module Formulas )
 
             module AtInterpretation (old : ∀ {k} → Host.Src k → Host.Env k → Pt B)
               (laws : Values.Native.Interface.AtValues.InterpLaws Atomic._≈ᴮ_ Atomic._∈ᴮ_ old) where
 
-              private module Clauses = Values.Native.Interface.AtValues.InterpLaws laws
-              private module Comparison = Old.AtInterpretation old laws
-              private module Formulas = Agreement.Formulas old Clauses.law-∈ Clauses.law-≐ Clauses.law-∧ Clauses.law-∨ Clauses.law-⇒ Clauses.law-⊥ Clauses.law-∃-ub Clauses.law-∃-lub Clauses.law-∀-lb Clauses.law-∀-glb Clauses.law-∃∈-ub Clauses.law-∃∈-lub Clauses.law-∀∈-lb Clauses.law-∀∈-glb
+              private module Clauses = Values.Native.Interface.AtValues.InterpLaws laws using ( law-⇒; law-∀-glb; law-∀-lb; law-∀∈-glb; law-∀∈-lb; law-∃-lub; law-∃-ub; law-∃∈-lub; law-∃∈-ub; law-∈; law-∧; law-∨; law-≐; law-⊥ )
+              private module Comparison = Old.AtInterpretation old laws using ( agreement )
+              private module Formulas = Agreement.Formulas old Clauses.law-∈ Clauses.law-≐ Clauses.law-∧ Clauses.law-∨ Clauses.law-⇒ Clauses.law-⊥ Clauses.law-∃-ub Clauses.law-∃-lub Clauses.law-∀-lb Clauses.law-∀-glb Clauses.law-∃∈-ub Clauses.law-∃∈-lub Clauses.law-∀∈-lb Clauses.law-∀∈-glb using ( formula-agrees )
 
               agreement : Agreement.ReadsSup → Agreement.ReadsInf
                 → ∀ {k} (φ : Host.Src k) (ν : Host.Env k)

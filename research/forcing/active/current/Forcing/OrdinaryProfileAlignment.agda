@@ -18,13 +18,13 @@ import Compatibility.OrdinaryTheory
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.OrdinaryTheory 𝒮
+private module Old = Compatibility.OrdinaryTheory 𝒮 using ( ChoiceSet; Infinity; OrdinaryZF; OrdinaryZFC; Separation; spec-to-iff )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( axioms ) renaming ( equality-reflects to reflect; equality-realizes to realize )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasChoice; hasCollection; hasInfinity; hasSeparation )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
 
   infinity : Old.Infinity
   infinity = map₁ (λ { (I , empty , next) → I , empty , λ x hx → map₁

@@ -13,9 +13,9 @@ import Forcing.CohenNotCH
 import K11.LCohen
 import Forcing.CohenQuotient
 
-private module Existing = K11.LCohen {ℓ} lem
+private module Existing = K11.LCohen {ℓ} lem using ( first-hartogs-reading; second-hartogs; second-hartogs-reading; module Generic; module Ground; module Theory )
 
-private module Correspondence = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric Existing.Ground.structure Existing.Theory.ordinaryZFC lem Existing.second-hartogs Existing.Generic.filter Existing.Generic.generic using ( ordinaryZFC; not-continuum-sentence; equivalence )
+module Correspondence = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric Existing.Ground.structure Existing.Theory.ordinaryZFC lem Existing.second-hartogs Existing.Generic.filter Existing.Generic.generic using ( NotContinuumSentence; ordinaryZFC; not-continuum-sentence; equivalence )
 
 model : ZFStructureₕ (ℓ-suc ℓ)
 model = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric.Boolean.structure
@@ -31,5 +31,5 @@ private
   canonical-second = Existing.second-hartogs-reading
     ∙ cong Existing.Theory.Hartogs.hartogs Existing.first-hartogs-reading
 
-not-continuum : ⟨ FOL.Semantics.At._⊨_ model ⊥₀ ⊥₀-rec [] (Forcing.Continuum.notContinuumSentence model) ⟩
+not-continuum : Correspondence.NotContinuumSentence
 not-continuum = Correspondence.not-continuum-sentence canonical-second

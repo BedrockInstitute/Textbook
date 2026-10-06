@@ -35,17 +35,17 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (well-order : HasWellOrder) where
 
-  private module ChoiceForces = Forcing.ChoiceSchema.WithOperations 𝒮 reflect realize pairing separate unite power well-order
-  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module ChoiceForces = Forcing.ChoiceSchema.WithOperations 𝒮 reflect realize pairing separate unite power well-order using ( module AtOrder )
+  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
-    private module Choice = ChoiceForces.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order ⊥₀ ⊥₀-rec ⊥₀-elim
-    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
-    module Values = Sentences.Values
+    private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading using ( module Order; module WithConstants )
+    private module Choice = ChoiceForces.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order ⊥₀ ⊥₀-rec ⊥₀-elim using ( choice-forcing )
+    private module Sentences = Algebra.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( top-if-forced; module Values )
+    module Values = Sentences.Values using ( value; value-reading; module Compiled; module Formulas )
 
     abstract
       choice-top : Values.value choiceSentence [] ≡ Lattice.⊤ᴮ L
@@ -54,9 +54,9 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Orders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem
-  private module General = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Orders.hasWellOrder
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Orders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem using ( hasWellOrder )
+  private module General = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Orders.hasWellOrder using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)

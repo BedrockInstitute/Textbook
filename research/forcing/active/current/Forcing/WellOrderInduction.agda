@@ -22,7 +22,7 @@ module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( separateWithConstants )
 
   inductionWithConstants : ∀ {κ} {K : Type κ} (ι : K → S)
     (A W : S) → ⟨ WellOrder A W ⟩ → (φ : Formula K 1)
@@ -35,7 +35,7 @@ module FromTheory
   ... | no absent = rec₁ ⟨ Sat._⊨_ (t ∷ []) φ ⟩isProp contradiction
     (snd (snd (snd order)) counter (subset , ∣ t , into-counter t ht (λ body → lift (absent body)) ∣₁))
     where
-    module Sat = At K ι
+    module Sat = At K ι using ( _⊨_ )
     supplier = Sets.separateWithConstants ι A (φ ⇒̇ ⊥̇)
     counter = ℩ supplier
 

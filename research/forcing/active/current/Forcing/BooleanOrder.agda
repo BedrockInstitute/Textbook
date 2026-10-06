@@ -73,11 +73,11 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power
-  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  module Pairing = Equality.WithPairing pairing
+  module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power using ( cartesian; cartesian-components; cartesian-reading )
+  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+  module Pairing = Equality.WithPairing pairing using ( ordered-pair; module WithExtensionality )
 
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module FromFormula )
   private module Constructed (B : S) = Relations.FromFormula B B (subsetAt zero (suc zero))
 
   relation : S → S

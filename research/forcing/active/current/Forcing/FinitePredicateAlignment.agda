@@ -22,7 +22,7 @@ import Compatibility.FiniteSyntax
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.FiniteSyntax 𝒮
+private module Old = Compatibility.FiniteSyntax 𝒮 using ( adjoinPred; closedPred; finiteIn; subsetAtˢ )
 
 private
   closureSchema : Formula S 3
@@ -43,10 +43,10 @@ private
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module FiniteSets = Forcing.OrdinaryFinite.FromZFC 𝒮 model lem
-  private module Induction = Forcing.FiniteInduction.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPower; hasSeparation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( zero-empty; zero-set )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromZFC 𝒮 model lem using ( insert; insert-reading; module OnNaturals )
+  private module Induction = Forcing.FiniteInduction.FromZFC 𝒮 model lem using ( module OnNaturals )
 
   abstract
     insert-adjoin : (A x : S) → ⟨ Old.adjoinPred (FiniteSets.insert A x) A x ⟩
@@ -65,8 +65,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module Induct = Induction.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-empty; finite-insert )
+    private module Induct = Induction.OnNaturals ω natural using ( formula-induction )
 
     abstract
       native-to-closure : (X A : S) → ⟨ A ⊆ˢ X ⟩ → ⟨ Finite ω A ⟩ → ⟨ Old.finiteIn X A ⟩

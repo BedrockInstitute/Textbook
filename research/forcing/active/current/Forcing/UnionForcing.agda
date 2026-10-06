@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 module Forcing.UnionForcing {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇_; ∃̇_ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -37,15 +37,15 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Unions = Forcing.NameUnions.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Unions = Forcing.NameUnions.WithOperations 𝒮 reflect realize pairing separate unite power using ( union-root-entry; union-root-name; unionRoot )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; support-entry )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; membership-left; membership-right; symmetric; module Regularity )
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( existential-density; existential-from-density; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -165,10 +165,10 @@ module WithOperations
         → ⟨ Forces memberBody (γ A x t) p ⟩ → ⟨ Forces existsBody (γ A x t) p ⟩
       member-exists A p x t hx ht forced = Inference.existential-from-density chainBody (γ A x t) p
         (λ q hq → map₁ (λ { (r , hr , witnesses) → r , hr , map₁
-          (λ { (s , hs , outer , inner) → s , hs ,
-            subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc (suc (suc zero))))
+          (λ { (s , hs , outer , inner) → s , hs , subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (var (suc zero) ∈̇ var zero) (s ∷ γ A x t) r))
+            (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc (suc (suc zero))))
               (s ∷ γ A x t) r)) outer ,
-            subst ⟨_⟩ (sym (Compiled.mem-reading (var (suc zero)) (var zero) (s ∷ γ A x t) r)) inner })
+            subst ⟨_⟩ (sym (Compiled.mem-reading (var (suc zero)) (var zero) (s ∷ γ A x t) r)) inner) })
           witnesses }) (member-chain-density A p x t hx ht
             (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (γ A x t) p) forced) q hq))
 
@@ -179,10 +179,11 @@ module WithOperations
         (sym (Compiled.mem-reading (var zero) (var (suc zero)) (γ A x t) p))
         (density-member A supported p x t htA hx ht (fst positive)
           (λ q hq → map₁ (λ { (r , hr , witnesses) → r , hr , map₁
-            (λ { (s , hs , outer , inner) → s , hs ,
+            (λ { (s , hs , chain) → s , hs ,
               subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc (suc zero))))
-                (s ∷ γ A x t) r) outer ,
-              subst ⟨_⟩ (Compiled.mem-reading (var (suc zero)) (var zero) (s ∷ γ A x t) r) inner })
+                (s ∷ γ A x t) r) (fst (subst ⟨_⟩ (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (var (suc zero) ∈̇ var zero) (s ∷ γ A x t) r) chain)) ,
+              subst ⟨_⟩ (Compiled.mem-reading (var (suc zero)) (var zero) (s ∷ γ A x t) r)
+                (snd (subst ⟨_⟩ (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (var (suc zero) ∈̇ var zero) (s ∷ γ A x t) r) chain)) })
             witnesses }) (Inference.existential-density lem chainBody (γ A x t) p forced q hq)))
 
       union-body-forcing : (lem : LEM ℓ) (A : S) (supported : ⟨ Support B A ⟩) (p t : S)
@@ -191,10 +192,12 @@ module WithOperations
       union-body-forcing lem A supported p t htA ht positive = subst ⟨_⟩
         (sym (Inference.Clauses.universal-reading (iff memberBody existsBody)
           (Unions.unionRoot A B R z t ∷ t ∷ []) p))
-        (λ x hx → Inference.implication-intro memberBody existsBody (γ A x t) p
+        (λ x hx → subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (memberBody ⇒̇ existsBody)
+            (existsBody ⇒̇ memberBody) (γ A x t) p))
+          (Inference.implication-intro memberBody existsBody (γ A x t) p
             (λ q hq → member-exists A q x t hx ht) ,
           Inference.implication-intro existsBody memberBody (γ A x t) p
-            (λ q hq → exists-member lem A supported q x t htA hx ht (fst hq , fst (snd hq))))
+            (λ q hq → exists-member lem A supported q x t htA hx ht (fst hq , fst (snd hq)))))
 
     abstract
       union-forcing : (lem : LEM ℓ) (p : S) → ⟨ Positive B z p ⟩ → ⟨ Forces unionSentence [] p ⟩

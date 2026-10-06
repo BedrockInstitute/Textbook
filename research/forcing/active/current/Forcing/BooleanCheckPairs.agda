@@ -30,10 +30,10 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  private module Pairs = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered; ordered-pair )
   module Checks = Forcing.CheckForcing.FromZFC 𝒮 model lem using ( check; checked; check-name )
   open Pairs public using ( ordered; ordered-pair )
 
@@ -41,18 +41,18 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional equality-realizes reading
-    private module Rules = Forcing.BooleanFunctionRules.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading
+    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional equality-realizes reading using ( order )
+    private module Rules = Forcing.BooleanFunctionRules.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading using ( module WithConstants )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-      private module Delta = Absoluteness.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Order.order b hb ⊥₀ ⊥₀-rec
+      private module Delta = Absoluteness.AtOrder.WithConstants B R (fst (Lattice.⊥ᴮ L)) Order.order b hb ⊥₀ ⊥₀-rec using ( agreement )
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        module Functions = Rules.WithConstants K ν
-        module Compiled = Functions.Compiled
-        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c))
+        module Functions = Rules.WithConstants K ν using ( entry-membership; injective; typed-total; module Compiled )
+        module Compiled = Functions.Compiled using ( Forces; eq-reading; mem-reading )
+        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R (fst (Lattice.⊥ᴮ L)) K (λ c → fst (ν c)) using ( forces-rename )
         open Compiled using ( Forces )
 
         private
@@ -64,11 +64,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           select a x y (suc zero) = x
           select a x y (suc (suc zero)) = y
 
-          checked-pair : (a x y p : S) → ⟨ KPair a x y ⟩ → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩
-            → ⟨ Forces (kPairAt zero (suc zero) (suc (suc zero)))
-              (Checks.check b a ∷ Checks.check b x ∷ Checks.check b y ∷ []) p ⟩
-          checked-pair a x y p pair positive = subst ⟨_⟩
-            (sym (Delta.agreement lem triple (checkΔ₀ triple tt) (a ∷ x ∷ y ∷ []) p positive)) pair
+          opaque
+           unfolding Forces
+           checked-pair : (a x y p : S) → ⟨ KPair a x y ⟩ → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) p b ⟩
+             → ⟨ Forces (kPairAt zero (suc zero) (suc (suc zero)))
+               (Checks.check b a ∷ Checks.check b x ∷ Checks.check b y ∷ []) p ⟩
+           checked-pair a x y p pair positive = subst ⟨_⟩
+             (sym (Delta.agreement lem triple (checkΔ₀ triple tt) (a ∷ x ∷ y ∷ []) p positive)) pair
 
         abstract
           check-pair : ∀ {n} (a x y : Fin n) (γ : Vec S n) (w u v p : S)

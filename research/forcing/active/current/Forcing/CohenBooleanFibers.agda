@@ -29,28 +29,28 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair
-  private module Graphs = Forcing.CohenBooleanGraph.FromZFC 𝒮 model lem
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  module Checks = Graphs.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( ω )
+  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered-pair )
+  private module Graphs = Forcing.CohenBooleanGraph.FromZFC 𝒮 model lem using ( module Checks; module OnCardinal )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  module Checks = Graphs.Checks using ( check; check-name )
 
   module OnCardinal (κ : S) where
 
-    module Graph = Graphs.OnCardinal κ
-    module Family = Graph.Family
-    private module Algebra = Family.Weighted.Completion.Algebra
+    module Graph = Graphs.OnCardinal κ using ( graph-name; graph-valid; row-membership; module Family )
+    module Family = Graph.Family using ( distinct-rows; row-bounded; row-name; row-valid; module Cohen; module Density; module Weighted )
+    private module Algebra = Family.Weighted.Completion.Algebra using ( complement; complete; lattice )
     open Family.Density using ( B; R; z; order; reading )
     open Family.Weighted using ( b; hb; below-top )
 
     module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-      private module Entries = Forcing.BooleanEntryValues.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν
-      private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c))
-      private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c))
-      module Compiled = Entries.Compiled
+      private module Entries = Forcing.BooleanEntryValues.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( checked-pair-entry; module Compiled )
+      private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm; module Compiled )
+      private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c)) using ( implication-intro; module Clauses; module Compiled )
+      module Compiled = Entries.Compiled using ( Forces; eq-reading; mem-reading )
       open Compiled using ( Forces )
 
       Named : ∀ {n} → Vec S n → Type ℓ
@@ -94,11 +94,13 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         universal-checks W γ named X atX φ p positive all =
           Quantified.AtTerm.universal-in γ named (var W) b X hb atX φ p positive all
 
-        conjunction-formula : ∀ {n} (χ φ ψ : Formula K n) → χ ≡ (φ ∧̇ ψ)
-          → (γ : Vec S n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
-        conjunction-formula χ φ ψ same γ p left right = subst
-          {x = Forces (φ ∧̇ ψ) γ p} {y = Forces χ γ p} ⟨_⟩
-          (cong (λ θ → Forces θ γ p) (sym same)) (left , right)
+        opaque
+         unfolding Forces
+         conjunction-formula : ∀ {n} (χ φ ψ : Formula K n) → χ ≡ (φ ∧̇ ψ)
+           → (γ : Vec S n) (p : S) → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces χ γ p ⟩
+         conjunction-formula χ φ ψ same γ p left right = subst
+           {x = Forces (φ ∧̇ ψ) γ p} {y = Forces χ γ p} ⟨_⟩
+           (cong (λ θ → Forces θ γ p) (sym same)) (left , right)
 
       abstract
         entry-member-reading : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
@@ -132,6 +134,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           → ⟨ Forces (∀̇∈ (var D) (var zero ∈̇ var (suc W))) γ p ⟩
         fiber-subset W D γ named i p atW atD = from-inference
           (∀̇∈ (var D) (var zero ∈̇ var (suc W))) γ p
+          (subst ⟨_⟩ (sym (Inference.Clauses.bounded-universal-reading (var D) (var zero ∈̇ var (suc W)) γ p))
           (subst ⟨_⟩ (sym (Inference.Clauses.universal-reading
             ((var zero ∈̇ var (suc D)) ⇒̇ (var zero ∈̇ var (suc W))) γ p))
             (λ t ht → Inference.implication-intro (var zero ∈̇ var (suc D))
@@ -139,24 +142,26 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               (λ q hq member → to-inference (var zero ∈̇ var (suc W)) (t ∷ γ) q
                 (row-inclusion zero (suc W) (suc D) (t ∷ γ) (named-cons γ named t ht)
                   i q atW atD (fst hq , fst (snd hq))
-                  (from-inference (var zero ∈̇ var (suc D)) (t ∷ γ) q member)))))
+                  (from-inference (var zero ∈̇ var (suc D)) (t ∷ γ) q member))))))
 
-        entry-member : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
-          → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩
-          → lookup I γ ≡ Checks.check b i → lookup N γ ≡ Checks.check b k
-          → lookup G γ ≡ Graph.graph-name → lookup D γ ≡ Family.row-name i
-          → ⟨ Forces (iff (entryAt I N G) (var N ∈̇ var D)) γ p ⟩
-        entry-member I N G D γ named i k p hi hk atI atN atG atD =
-          from-inference (entryAt I N G ⇒̇ (var N ∈̇ var D)) γ p
-            (Inference.implication-intro (entryAt I N G) (var N ∈̇ var D) γ p
-              (λ q hq entry → to-inference (var N ∈̇ var D) γ q
-                (subst ⟨_⟩ (entry-member-reading I N G D γ named i k q hi hk atI atN atG atD
-                  (fst hq , fst (snd hq))) (from-inference (entryAt I N G) γ q entry)))) ,
-          from-inference ((var N ∈̇ var D) ⇒̇ entryAt I N G) γ p
-            (Inference.implication-intro (var N ∈̇ var D) (entryAt I N G) γ p
-              (λ q hq member → to-inference (entryAt I N G) γ q
-                (subst ⟨_⟩ (sym (entry-member-reading I N G D γ named i k q hi hk atI atN atG atD
-                  (fst hq , fst (snd hq)))) (from-inference (var N ∈̇ var D) γ q member))))
+        opaque
+         unfolding Forces
+         entry-member : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
+           → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩
+           → lookup I γ ≡ Checks.check b i → lookup N γ ≡ Checks.check b k
+           → lookup G γ ≡ Graph.graph-name → lookup D γ ≡ Family.row-name i
+           → ⟨ Forces (iff (entryAt I N G) (var N ∈̇ var D)) γ p ⟩
+         entry-member I N G D γ named i k p hi hk atI atN atG atD =
+           from-inference (entryAt I N G ⇒̇ (var N ∈̇ var D)) γ p
+             (Inference.implication-intro (entryAt I N G) (var N ∈̇ var D) γ p
+               (λ q hq entry → to-inference (var N ∈̇ var D) γ q
+                 (subst ⟨_⟩ (entry-member-reading I N G D γ named i k q hi hk atI atN atG atD
+                   (fst hq , fst (snd hq))) (from-inference (entryAt I N G) γ q entry)))) ,
+           from-inference ((var N ∈̇ var D) ⇒̇ entryAt I N G) γ p
+             (Inference.implication-intro (var N ∈̇ var D) (entryAt I N G) γ p
+               (λ q hq member → to-inference (entryAt I N G) γ q
+                 (subst ⟨_⟩ (sym (entry-member-reading I N G D γ named i k q hi hk atI atN atG atD
+                   (fst hq , fst (snd hq)))) (from-inference (var N ∈̇ var D) γ q member))))
 
         entry-member-formula : ∀ {n} (I N G D : Fin n) (γ : Vec S n) → Named γ
           → (i k p : S) → ⟨ i ∈ˢ κ ⟩ → ⟨ k ∈ˢ Naturals.ω ⟩

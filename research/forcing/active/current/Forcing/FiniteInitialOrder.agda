@@ -42,11 +42,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Naturals = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem
-  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( module Defined )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Naturals = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models using ( module Family )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem using ( module On )
 
   predecessors : S → S → S → S
   predecessors D W = Fibers.Family.fiber D D (inverseFormula W)
@@ -58,23 +58,23 @@ module FromTheory
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module Omega = Naturals.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-bound )
+    private module Omega = Naturals.OnNaturals ω natural using ( finite-ordinal-member )
 
     module OnOrder (D W : S) (order : ⟨ WellOrder D W ⟩)
       (finitePredecessors : (x : S) → ⟨ x ∈ˢ D ⟩ → ⟨ Finite ω (predecessors D W x) ⟩) where
 
-      private module Order = Collapses.On D W order
+      private module Order = Collapses.On D W order using ( graph-from-collapse; hasOrderType; module FromGraph )
 
       module AtCollapse (F : S) (collapsed : ⟨ Collapse D W F ⟩) where
 
-        private module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed))
+        private module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed)) using ( domain; functional; injective; member-out; value-ordinal )
 
         module AtValue (x t : S) (root : ⟨ Entry x t F ⟩) where
 
           private
             P = predecessors D W x
-          private module Inverse = Functions.Defined t P (inverseFormula F)
+          private module Inverse = Functions.Defined t P (inverseFormula F) using ( entry-reading; function; graph )
 
           private
             total : (z : S) → ⟨ z ∈ˢ t ⟩
@@ -105,7 +105,7 @@ module FromTheory
           natural-member = Omega.finite-ordinal-member t
             (Original.value-ordinal x (Original.domain x t root) t root) finite
 
-        private module Built = Functions.Defined D ω (entryFormula F)
+        private module Built = Functions.Defined D ω (entryFormula F) using ( entry-reading; function; graph )
 
         graph : S
         graph = Built.graph

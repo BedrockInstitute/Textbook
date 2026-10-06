@@ -20,7 +20,7 @@ module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasFoundation; separateWithConstants; hasReplacement )
 
   inductionWithConstants : ∀ {κ} {K : Type κ} (ι : K → S)
     (D : S) → ⟨ Transitive D ⟩ → (φ : Formula K 1)
@@ -33,7 +33,7 @@ module FromTheory
   ... | no absent = rec₁ ⟨ Sat._⊨_ (t ∷ []) φ ⟩isProp contradiction
     (Sets.hasFoundation counter ∣ t , into-counter t ht (λ body → lift (absent body)) ∣₁)
     where
-    module Sat = At K ι
+    module Sat = At K ι using ( _⊨_ )
     supplier = Sets.separateWithConstants ι D (φ ⇒̇ ⊥̇)
     counter = ℩ supplier
 

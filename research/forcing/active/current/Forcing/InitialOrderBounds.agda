@@ -39,9 +39,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; module Defined )
+  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models using ( module Family )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem using ( module On )
 
   predecessors : S → S → S → S
   predecessors D W = Fibers.Family.fiber D D (inverseFormula W)
@@ -56,17 +56,17 @@ module FromTheory
     module OnOrder (D W : S) (order : ⟨ WellOrder D W ⟩)
       (smallPredecessors : (x : S) → ⟨ x ∈ˢ D ⟩ → ⟨ CardinalLE (predecessors D W x) A ⟩) where
 
-      private module Order = Collapses.On D W order
+      private module Order = Collapses.On D W order using ( graph-from-collapse; hasOrderType; module FromGraph )
 
       module AtCollapse (F : S) (collapsed : ⟨ Collapse D W F ⟩) where
 
-        private module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed))
+        private module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed)) using ( domain; functional; injective; member-out; value-ordinal )
 
         module AtValue (x t : S) (root : ⟨ Entry x t F ⟩) where
 
           private
             P = predecessors D W x
-          private module Inverse = Functions.Defined t P (inverseFormula F)
+          private module Inverse = Functions.Defined t P (inverseFormula F) using ( entry-reading; function; graph )
 
           private
             total : (z : S) → ⟨ z ∈ˢ t ⟩
@@ -98,7 +98,7 @@ module FromTheory
           hartogs-member = snd (snd hartogs t
             (Original.value-ordinal x (Original.domain x t root) t root)) bound
 
-        private module Built = Functions.Defined D H (entryFormula F)
+        private module Built = Functions.Defined D H (entryFormula F) using ( entry-reading; function; graph )
 
         graph : S
         graph = Built.graph

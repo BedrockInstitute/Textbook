@@ -30,10 +30,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasSeparation; hasUnion )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice using ( uniformize-formula )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading )
 
   module AlongRelation (B R z : S) (order : ConditionOrder B R z) (C T w : S)
     (φ : Formula S 2)
@@ -45,7 +45,7 @@ module FromTheory
       → ⟨ (u ∷ p ∷ []) ⊨ φ ⟩ → ⟨ (v ∷ q ∷ []) ⊨ φ ⟩
       → ⟨ Compatible B R z p q ⟩ → ⟨ Compatible C T w u v ⟩) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     abstract
       countable-chain-condition : (μ : S) → ⟨ CountableChainCondition μ B R z ⟩

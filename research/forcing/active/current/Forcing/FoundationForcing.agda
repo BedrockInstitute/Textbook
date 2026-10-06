@@ -81,16 +81,16 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) where
 
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; support-entry )
+  private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction using ( entry-minimum )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
-    private module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; membership-left )
+    private module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower )
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( Witnesses; existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -168,21 +168,23 @@ module WithOperations
         (snd hya q (Conditions.below-refl q (fst hqp) (fst (snd hqp))))
 
     abstract
-      minimum-forces : (p a t : S) → ⟨ Positive B z p ⟩ → ⟨ Name B t ⟩
-        → ⟨ MinName B R z p a t ⟩ → ⟨ Forces minimumBody (a ∷ t ∷ []) p ⟩
-      minimum-forces p a t positive ht minimum =
-        subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (a ∷ t ∷ []) p))
-          (fst (snd minimum)) ,
-        subst ⟨_⟩ (sym (Inference.Clauses.universal-reading disjointBody (a ∷ t ∷ []) p))
-          (λ y hy → Inference.implication-intro inTarget (inMinimum ⇒̇ ⊥̇) (y ∷ a ∷ t ∷ []) p
-            (λ q hqp forcedTarget → Inference.implication-intro inMinimum ⊥̇ (y ∷ a ∷ t ∷ []) q
-              (λ r hrq forcedMinimum → reject-common p a t y r (fst minimum) ht hy minimum
-                (Conditions.below-trans p q r (fst positive) hrq hqp)
-                (Regularity.membership-lower y t q r (fst hqp) hrq
-                  (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (y ∷ a ∷ t ∷ []) q)
-                    forcedTarget))
-                (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ a ∷ t ∷ []) r)
-                  forcedMinimum))))
+      opaque
+       unfolding Forces
+       minimum-forces : (p a t : S) → ⟨ Positive B z p ⟩ → ⟨ Name B t ⟩
+         → ⟨ MinName B R z p a t ⟩ → ⟨ Forces minimumBody (a ∷ t ∷ []) p ⟩
+       minimum-forces p a t positive ht minimum =
+         subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (a ∷ t ∷ []) p))
+           (fst (snd minimum)) ,
+         subst ⟨_⟩ (sym (Inference.Clauses.universal-reading disjointBody (a ∷ t ∷ []) p))
+           (λ y hy → Inference.implication-intro inTarget (inMinimum ⇒̇ ⊥̇) (y ∷ a ∷ t ∷ []) p
+             (λ q hqp forcedTarget → Inference.implication-intro inMinimum ⊥̇ (y ∷ a ∷ t ∷ []) q
+               (λ r hrq forcedMinimum → reject-common p a t y r (fst minimum) ht hy minimum
+                 (Conditions.below-trans p q r (fst positive) hrq hqp)
+                 (Regularity.membership-lower y t q r (fst hqp) hrq
+                   (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (y ∷ a ∷ t ∷ []) q)
+                     forcedTarget))
+                 (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ a ∷ t ∷ []) r)
+                   forcedMinimum))))
 
       foundation-witness-density : (t p : S) → ⟨ Name B t ⟩
         → ⟨ Forces (∃̇ memberBody) (t ∷ []) p ⟩

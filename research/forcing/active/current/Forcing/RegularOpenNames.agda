@@ -27,11 +27,11 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem
-  module Maps = Forcing.NameMapConstruction.FromZFC 𝒮 model lem
-  private module Properties = Forcing.NameMapProperties.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
+  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model lem using ( module AtOrder )
+  module Maps = Forcing.NameMapConstruction.FromZFC 𝒮 model lem using ( transform; transform-name; transform-reading; unique )
+  private module Properties = Forcing.NameMapProperties.FromZFC 𝒮 model lem using ( entry-reading )
 
   abstract
     mapped-as-equality : (K x s : S) → Mapped K x s ≡ (s ≈ˢ Maps.transform K x)
@@ -52,14 +52,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module Density = Densities.AtOrder P T w given
     module Completion = Density.Completion
     open Density public using ( B; R; z; order; principal )
-    private module Forward = Relations.FromFormula P B Completion.graphFormula
+    private module Forward = Relations.FromFormula P B Completion.graphFormula using ( entry-reading; relation )
 
     private
       backwardFormula : Formula S 2
       backwardFormula = (var (suc zero) ∈̇ var zero)
         ∧̇ ((var (suc zero) ∈̇ con P) ∧̇ ((var (suc zero) ≐ con w) ⇒̇ ⊥̇))
 
-    private module Backward = Relations.FromFormula B P backwardFormula
+    private module Backward = Relations.FromFormula B P backwardFormula using ( entry-reading; relation )
 
     forward-graph backward-graph : S
     forward-graph = Forward.relation

@@ -34,8 +34,8 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Constructor = Forcing.FormulaBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power
-  private module Atomics = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Constructor = Forcing.FormulaBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
+  private module Atomics = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
@@ -43,16 +43,16 @@ module WithOperations
 
     module Constructed = Constructor.AtAlgebra lem B L Cm Kc R reading
     module Atomic = Atomics.AtAlgebra lem B L Cm Kc R reading
-    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading
-    private module Syntax = Forcing.FormulaForcingClauses.AtParameters 𝒮 B R (fst (Lattice.⊥ᴮ L))
+    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading using ( false-order; meet-order; negative-order; positive-bound; positive-extensional; module Density )
+    private module Syntax = Forcing.FormulaForcingClauses.AtParameters 𝒮 B R (fst (Lattice.⊥ᴮ L)) using ( N; module WithConstants )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Values = Constructed.WithConstants K ι constants
-      private module Forcing = Syntax.WithConstants K ι
-      private module Source = At K ι
+      module Values = Constructed.WithConstants K ι constants using ( value; value-bounded; value-by-conditions; value-only; value-reading; value-total; valueFormula; module AtFilter; module Compiled; module Formulas )
+      private module Forcing = Syntax.WithConstants K ι using ( disjunction-reading; existential-duality; implication-reading; negative-reading; universal-reading; module Compiled )
+      private module Source = At K ι using ( ⟦_⟧ )
       open Values using ( value; value-reading )
       open Values.Formulas using ( Named )
       open Predicates using ( positive-bound; positive-extensional; negative-order; meet-order )
@@ -90,16 +90,20 @@ module WithOperations
           ∙ sym (Atomic.name-equality-reading (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
             (term-name t γ named) (term-name u γ named) p))
 
-      false-value : ∀ {n} (γ : Vec S n) → Named γ → value ⊥̇ γ ≡ ⊥ᴮ
-      false-value γ named = positive-extensional (value ⊥̇ γ) ⊥ᴮ
-        (λ p hp → value-reading ⊥̇ γ named p hp ∙ sym (Predicates.false-order p hp))
+      opaque
+       unfolding Forcing.Compiled.Forces Values.Compiled.Forces
+       false-value : ∀ {n} (γ : Vec S n) → Named γ → value ⊥̇ γ ≡ ⊥ᴮ
+       false-value γ named = positive-extensional (value ⊥̇ γ) ⊥ᴮ
+         (λ p hp → value-reading ⊥̇ γ named p hp ∙ sym (Predicates.false-order p hp))
 
-      conjunction-value : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) → Named γ
-        → value (φ ∧̇ ψ) γ ≡ (value φ γ ⊓ᴮ value ψ γ)
-      conjunction-value φ ψ γ named = positive-extensional (value (φ ∧̇ ψ) γ) (value φ γ ⊓ᴮ value ψ γ)
-        (λ p hp → value-reading (φ ∧̇ ψ) γ named p hp
-          ∙ cong₂ _⊓_ (sym (value-reading φ γ named p hp)) (sym (value-reading ψ γ named p hp))
-          ∙ sym (meet-order p (value φ γ) (value ψ γ)))
+      opaque
+       unfolding Forcing.Compiled.Forces Values.Compiled.Forces
+       conjunction-value : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) → Named γ
+         → value (φ ∧̇ ψ) γ ≡ (value φ γ ⊓ᴮ value ψ γ)
+       conjunction-value φ ψ γ named = positive-extensional (value (φ ∧̇ ψ) γ) (value φ γ ⊓ᴮ value ψ γ)
+         (λ p hp → value-reading (φ ∧̇ ψ) γ named p hp
+           ∙ cong₂ _⊓_ (sym (value-reading φ γ named p hp)) (sym (value-reading ψ γ named p hp))
+           ∙ sym (meet-order p (value φ γ) (value ψ γ)))
 
       negative-value : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Named γ
         → value (¬̇ φ) γ ≡ (¬ᴮ value φ γ)
@@ -193,14 +197,14 @@ module WithOperations
 
       bounded-universal-value : ∀ {n} (t : Term K n) (φ : Formula K (suc n)) (γ : Vec S n)
         → value (∀̇∈ t φ) γ ≡ value (∀̇ ((var zero ∈̇ Values.Compiled.weaken t) ⇒̇ φ)) γ
-      bounded-universal-value t φ γ = refl
+      bounded-universal-value t φ γ = Values.value-by-conditions _ γ _ γ refl
 
       bounded-existential-value : ∀ {n} (t : Term K n) (φ : Formula K (suc n)) (γ : Vec S n)
         → value (∃̇∈ t φ) γ ≡ value (∃̇ ((var zero ∈̇ Values.Compiled.weaken t) ∧̇ φ)) γ
-      bounded-existential-value t φ γ = refl
+      bounded-existential-value t φ γ = Values.value-by-conditions _ γ _ γ refl
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

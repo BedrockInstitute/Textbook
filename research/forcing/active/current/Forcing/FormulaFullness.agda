@@ -18,24 +18,23 @@ import Forcing.OrdinaryWellOrder
 
 open hPropView 𝒮 using ( S; _∈ˢ_ )
 
-module WithOperations = Forcing.FormulaFullnessConstruction.WithOperations 𝒮
-
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  module Constructed = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
-    Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasSeparation; hasUnion; hasPower; hasCollection )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    module General = Constructed.AtAlgebra lem B L Cm Kc R reading
-    open General public using ( module Quantifiers; module Mixing )
-
     module WithConstants {κ} (K : Type κ) (ι : K → S) (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Formulas = General.WithConstants K ι constants
-      module Supplied = Formulas.WithWitnesses Sets.hasCollection
-        (Forcing.OrdinaryWellOrder.FromZFC.hasWellOrder 𝒮 model lem)
-      open Formulas public using ( Fullness; module Pools; module Values; forceFamily; force-family-reading )
+      private module Formulas = Forcing.FormulaFullnessConstruction.WithOperations.AtAlgebra.WithConstants 𝒮
+                (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
+                Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+                lem B L Cm Kc R reading K ι constants using ( Fullness )
+      private module Supplied = Forcing.FormulaFullnessConstruction.WithOperations.AtAlgebra.WithConstants.WithWitnesses 𝒮
+                (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
+                Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+                lem B L Cm Kc R reading K ι constants Sets.hasCollection
+                (Forcing.OrdinaryWellOrder.FromZFC.hasWellOrder 𝒮 model lem) using ( fullness )
+      open Formulas public using ( Fullness )
       open Supplied public using ( fullness )

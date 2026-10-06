@@ -32,7 +32,7 @@ import K15.OmegaPowerComparison
 open hPropView 𝒮ʟ using ( S )
 open hPropView 𝒮ᵥ using () renaming ( _∈ˢ_ to _∈ᵥ_ )
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ using ( module isZFModel; isZFModel )
 
 open import FOL.Semantics 𝒮ʟ using ( module At )
 open At S id using ( _⊨_ )
@@ -44,7 +44,7 @@ module Main (lem : LEM (ℓ-suc ℓ)) where
 
   module PC  = K15.PairComparison {ℓ}
   module OC  = K15.OrdinalComparison {ℓ}
-  module Inj = K15.InjectionComparison {ℓ} lem
+  module Inj = K15.InjectionComparison {ℓ} lem using ( module Compare )
   module Om  = K15.OmegaPowerComparison {ℓ} lem
 
   open Om public using ( ωʟ; ωʟ-fst; isOmega-pins; isPowerSet-pins )

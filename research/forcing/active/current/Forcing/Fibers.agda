@@ -80,9 +80,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( module Defined )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( range; range-reading )
 
   module Family (J X : S) (φ : Formula S 2) where
 
@@ -103,7 +103,7 @@ module FromTheory
     fiber-law : (i : S) → ⟨ Fiber φ X i (fiber i) ⟩
     fiber-law i x = subst ⟨_⟩ (fiber-reading i x) , subst ⟨_⟩ (sym (fiber-reading i x))
 
-    private module Built = Functions.Defined J power (fiberFormula φ X)
+    private module Built = Functions.Defined J power (fiberFormula φ X) using ( entry-reading; function; graph )
 
     private
       subset : (i D : S) → ⟨ Fiber φ X i D ⟩ → ⟨ D ⊆ˢ X ⟩

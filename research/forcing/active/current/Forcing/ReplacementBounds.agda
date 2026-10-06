@@ -37,34 +37,34 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
-  private module Witnesses = Forcing.CollectionWitnesses.WithOperations 𝒮 reflect realize pairing separate unite power collect
-  private module Collections = Forcing.NameCollections.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Congruences = Forcing.FormulaTransport.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Witnesses = Forcing.CollectionWitnesses.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtParameters )
+  private module Collections = Forcing.NameCollections.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Congruences = Forcing.FormulaTransport.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( support-entry )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equality.AtOrder B R z order
-    private module Roots = Collections.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-trans )
+    private module Atomic = Equality.AtOrder B R z order using ( reflexive; module Regularity )
+    private module Roots = Collections.AtOrder B R z order using ( module AtPool )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module Congruence = Congruences.AtOrder.WithConstants B R z order K ι constants
-      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants
-      private module Logic = Regularity.AtOrder.Logic B R z order
-      private module Candidates = Witnesses.AtParameters.WithConstants B R z K ι
-      module Inference = Congruence.Inference
+      private module Congruence = Congruences.AtOrder.WithConstants B R z order K ι constants using ( Equated; Named; along; module Inference )
+      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants using ( regular )
+      private module Logic = Regularity.AtOrder.Logic B R z order using ( module Regular )
+      private module Candidates = Witnesses.AtParameters.WithConstants B R z K ι using ( module AtFormula )
+      module Inference = Congruence.Inference using ( existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open Congruence public using ( Named )
       open Compiled using ( Forces )
 
       module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
-        private module Pools = Candidates.AtFormula φ η
+        private module Pools = Candidates.AtFormula φ η using ( Pool; pool-witness; supported-pool )
 
         Functional : S → hProp ℓ
         Functional b = ∀[ p ∶ S ] Below B R z p b ⇒
@@ -102,8 +102,7 @@ module WithOperations
           (F : S) (pool : ⟨ Pools.Pool A F ⟩)
           (D : S) (bounded : ⟨ F ⊆ˢ D ⟩) (closed : ⟨ Support B D ⟩) where
 
-          module Root = Roots.AtPool F D bounded closed (fst pool)
-
+          module Root = Roots.AtPool F D bounded closed (fst pool) using ( collectionRoot; witness-member; collection-root-name )
           single-image-member : (b : S) → ⟨ Positive B z b ⟩ → ⟨ Functional b ⟩
             → (p x y : S) → ⟨ Below B R z p b ⟩ → ⟨ Name B x ⟩ → ⟨ Name B y ⟩
             → ⟨ MemForce B R z p x t ⟩ → ⟨ Forces φ (y ∷ x ∷ η) p ⟩
@@ -170,4 +169,4 @@ module WithOperations
             assemble A htA supported F pool D bounded closed = Actual.Root.collectionRoot b ,
               Actual.Root.collection-root-name b , Actual.bounded-image b positive functional
               where
-              module Actual = OnSupport t A htA supported F pool D bounded closed
+              module Actual = OnSupport t A htA supported F pool D bounded closed using ( bounded-image; module Root )

@@ -37,7 +37,7 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module OrderInduction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models lem
+  private module OrderInduction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models lem using ( formula-induction )
 
   module On (D W : S) (order : ⟨ WellOrder D W ⟩)
     (φ : Formula S 3)

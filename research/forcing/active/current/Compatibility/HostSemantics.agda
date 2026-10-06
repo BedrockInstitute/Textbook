@@ -43,8 +43,8 @@ module Reference
   (wtᴿ : (n x : S) → TruthAlgebra.Ω 𝕋ᴿ)
   where
 
-  private module RA = BooleanAlgebra 𝕋ᴿ
-  private module RT = RA.BooleanTheory roLaws
+  private module RA = BooleanAlgebra 𝕋ᴿ using ( module BooleanTheory; module CompleteHost )
+  private module RT = RA.BooleanTheory roLaws using ( ⇒-curry; ⇒-def; ⇒-uncurry; ≤-antisym; ≤-refl; ≤-trans; ⊓-comm; ⊓-greatest; ⊓-idem; ⊓-≤-l; ⊓-≤-r; ⊤-greatest; ⊤-unit )
 
   open RA.CompleteHost roComplete using ( ⋁-sup ; ⋀-inf )
 
@@ -404,9 +404,9 @@ module Reference
     ; _≈ˢ_   = λ τ σ → (fst τ) ≈ᴿ (fst σ)
     ; _∈ˢ_   = λ τ σ → (fst τ) ∈ᴿ (fst σ) }
 
-  module HostSem = Compatibility.AlgebraSemantics 𝕋ᴿ 𝒱
+  module HostSem = Compatibility.AlgebraSemantics 𝕋ᴿ 𝒱 using ( module At )
 
-  module HAt = HostSem.At (⊥* {ℓ}) ⊥*-rec
+  module HAt = HostSem.At (⊥* {ℓ}) ⊥*-rec using ( _⊨_ )
 
   Src : ℕ → Type ℓ
   Src k = Formula (⊥* {ℓ}) k

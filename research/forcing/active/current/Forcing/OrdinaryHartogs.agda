@@ -34,24 +34,24 @@ import Forcing.CardinalSyntax
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Types = Forcing.OrderTypeSyntax 𝒮
+private module Types = Forcing.OrderTypeSyntax 𝒮 using ( OrderType )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Realizations = Forcing.OrdinalInjection.FromTheory 𝒮 reflect realize models
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem
-  private module Inverses = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasPower; hasReplacement; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( no-self-member; successor; successor-law; successor-spec; successor-unique; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( member-ordinal; successor-ordinal; trichotomy; union-ordinal )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( union; union-reading )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; inclusion; restrict )
+  private module Realizations = Forcing.OrdinalInjection.FromTheory 𝒮 reflect realize models using ( module On )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem using ( module On )
+  private module Inverses = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models lem using ( inverse-injection )
 
   not-injection : (H A : S) → ⟨ Hartogs H A ⟩ → ⟨ CardinalLE H A ⇒ ⊥ {ℓ} ⟩
   not-injection H A law injection = Naturals.no-self-member H (snd (snd law H (fst law)) injection)
@@ -173,7 +173,7 @@ module FromTheory
               Image.order-type , Naturals.successor-law α ∣₁ ∣₁ ∣₁ ∣₁ ,
           subst ⟨_⟩ (sym (Naturals.successor-spec α α)) ∣ inr (realize α α refl) ∣₁ ∣₁
         where
-        module Image = Realizations.On α A F ordinal injection
+        module Image = Realizations.On α A F ordinal injection using ( image; image-subset; order; order-type; order-typed; well-order )
         q = Pairing.ordered Image.image Image.order
         pair = Pairing.ordered-pair Image.image Image.order
 

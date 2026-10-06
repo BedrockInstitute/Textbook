@@ -73,12 +73,12 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Avoidance = Forcing.FiniteAvoidance.FromTheory 𝒮 reflect realize models choice lem
-  private module Application = Forcing.Cohen.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasSeparation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( omega-natural; ω; natural-unique )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
+  private module Avoidance = Forcing.FiniteAvoidance.FromTheory 𝒮 reflect realize models choice lem using ( avoid )
+  private module Application = Forcing.Cohen.FromTheory 𝒮 reflect realize models lem using ( one-bit; one-member; zero-bit; zero-member; module OnCardinal )
 
   fresh-rows : (F i j : S) → ⟨ Finite Naturals.ω F ⟩
     → ⟨ ∃[ n ∶ S ] (n ∈ˢ Naturals.ω) ⊓
@@ -150,7 +150,7 @@ module FromTheory
         where
         module First = Cohen.Order.Maps.Insert F (Cohen.coordinate i n) Application.zero-bit
           (subst ⟨_⟩ (Cohen.carrier-reading F) (fst positive))
-          (Cohen.coordinate-member i n hi hn) Application.zero-member freshI
+          (Cohen.coordinate-member i n hi hn) Application.zero-member freshI using ( entry-reading; extends; finite-function; graph; inserted )
 
         fresh-next : (c : S) → ⟨ Entry (Cohen.coordinate j n) c First.graph ⟩ → ⟨ ⊥ {ℓ} ⟩
         fresh-next c entry = rec₁ ⟨ ⊥ {ℓ} ⟩isProp
@@ -162,7 +162,7 @@ module FromTheory
           (subst ⟨_⟩ (First.entry-reading (Cohen.coordinate j n) c) entry)
 
         module Last = Cohen.Order.Maps.Insert First.graph (Cohen.coordinate j n) Application.one-bit First.finite-function
-          (Cohen.coordinate-member j n hj hn) Application.one-member fresh-next
+          (Cohen.coordinate-member j n hj hn) Application.one-member fresh-next using ( extends; graph; inserted; member )
 
     module AtGeneric (U : S → hProp ℓ) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 

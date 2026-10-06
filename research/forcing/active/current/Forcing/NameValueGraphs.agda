@@ -63,16 +63,16 @@ pool-reading A B b q = unary-reading poolSchema (A ∷ B ∷ b ∷ []) q
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Orders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem
-  private module Checks = Forcing.CheckForcing.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction
-  private module Pairs = Forcing.NamePairs.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection
-  private module Collections = Forcing.NameCollections.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Embeddings = Forcing.GroundEmbedding.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity
-  private module Quotients = Forcing.ExtensionTheory.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity Orders.hasWellOrder
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Orders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model lem using ( hasWellOrder )
+  private module Checks = Forcing.CheckForcing.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( check; checked )
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction using ( unique )
+  private module Pairs = Forcing.NamePairs.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( ordered-root-spec; orderedRoot; pair-root-spec; pairRoot )
+  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
+  private module Collections = Forcing.NameCollections.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
+  private module Embeddings = Forcing.GroundEmbedding.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity using ( module AtGeneric )
+  private module Quotients = Forcing.ExtensionTheory.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity Orders.hasWellOrder using ( module AtGeneric )
 
   private
     pair-unique : (B a b t : S) → ⟨ PairName B a b t ⟩ → t ≡ Pairs.pairRoot B a b
@@ -90,11 +90,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
     module Extension = Quotients.AtGeneric lem B R z order U generic
-    private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)
-    private module Unique = Equality.WithPairing.WithExtensionality Extension.hasPair (λ {a} {b} agree → Extension.extensional a b agree)
+    private module GroundMaps = Embeddings.AtGeneric lem B R z order U generic using ( module AtBase )
+    private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair )
+    private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( kPair-injective; module WithPairing )
+    private module Unique = Equality.WithPairing.WithExtensionality Extension.hasPair (λ {a} {b} agree → Extension.extensional a b agree) using ( kpair-unique )
     open Generic generic using ( proper )
 
     Value : S → Extension.Carrier → hProp ℓ
@@ -112,12 +112,15 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
       module Ground = GroundMaps.AtBase b hb
-      open Ground using ( embed )
+      open Ground using ( embed; checked-value )
 
       private
-        ordered-value : (s : S) (d : Extension.ValidName)
+        OrderedValue : Type _
+        OrderedValue = (s : S) (d : Extension.ValidName)
           → ⟨ Codes.KPair (Extension.value (Extension.orderedName (Ground.checkName s) d))
             (embed s) (Extension.value d) ⟩
+
+        ordered-value : OrderedValue
         ordered-value s d = subst
           (λ x → ⟨ Codes.KPair (Extension.value (Extension.orderedName (Ground.checkName s) d))
             x (Extension.value d) ⟩)
@@ -149,9 +152,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           output-name q s hs found = subst (λ q → ⟨ Name B q ⟩) (sym (output-code q s found))
             (snd (canonical s hs))
 
-          output-pair : (q s : S) (hs : ⟨ s ∈ˢ A ⟩) (found : ⟨ Output B b q s ⟩)
+          OutputPair : Type _
+          OutputPair = (q s : S) (hs : ⟨ s ∈ˢ A ⟩) (found : ⟨ Output B b q s ⟩)
             (d : Extension.ValidName) → fst d ≡ q
             → ⟨ Codes.KPair (Extension.value d) (embed s) (Extension.value (nameAt s hs)) ⟩
+
+          output-pair : OutputPair
           output-pair q s hs found d same = subst
             (λ v → ⟨ Codes.KPair v (embed s) (Extension.value (nameAt s hs)) ⟩)
             (sym (cong Extension.value (Σ≡Prop (λ q → ⟨ Name B q ⟩isProp)
@@ -186,7 +192,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             bounded : Σ[ D ∶ S ] ⟨ (F ⊆ˢ D) ⊓ Support B D ⟩ → ∥ Σ[ V ∶ Extension.Carrier ] GraphReading V ∥₁
             bounded (D , includes , support) = ∣ V , reading ∣₁
               where
-              module Collection = Collections.AtOrder.AtPool B R z order F D includes support names
+              module Collection = Collections.AtOrder.AtPool B R z order F D includes support names using ( collection-root-entry; collection-root-name; collectionRoot )
               root : Extension.ValidName
               root = Collection.collectionRoot b , Collection.collection-root-name b
 

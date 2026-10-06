@@ -24,16 +24,16 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Numbers = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( successor; successor-spec; zero-empty; zero-set )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( insert; insert-reading; module OnNaturals )
+  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem using ( union; union-reading; module OnNaturals )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; inclusion )
   open FiniteSets public using ( insert; insert-reading )
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module Bounds = Countable.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-countable; finite-empty; finite-insert )
+    private module Bounds = Countable.OnNaturals ω natural using ( countable-union-bound )
 
     insertion-bound : (X a : S) → ⟨ CardinalLE X ω ⟩ → ⟨ CardinalLE (insert X a) ω ⟩
     insertion-bound X a small = rec₁ ⟨ CardinalLE (insert X a) ω ⟩isProp

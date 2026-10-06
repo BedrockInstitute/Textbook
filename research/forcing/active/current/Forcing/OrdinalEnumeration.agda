@@ -28,7 +28,7 @@ import Forcing.BoundedRecursion
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Enum = Forcing.EnumerationStep 𝒮
+private module Enum = Forcing.EnumerationStep 𝒮 using ( Covered; Residual; enumStep; step-reading; module FromTheory )
 
 Enumeration : S → S → S → hProp ℓ
 Enumeration A D F = Ordinal D ⊓ (Function D A F ⊓ Surjective D A F)
@@ -48,19 +48,18 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Choice = Forcing.OrdinaryChoice.FromTheory 𝒮 reflect realize models choice
-  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem
-
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( zero-empty; zero-set; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( zero-ordinal )
+  private module Choice = Forcing.OrdinaryChoice.FromTheory 𝒮 reflect realize models choice using ( hasSelectors )
+  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem using ( hartogs-law; not-injection; hartogs; hartogs-unique )
   private module Nonempty (A C a : S) (ha : ⟨ a ∈ˢ A ⟩) (selector : ⟨ Selected A C ⟩) where
 
     D = Hartogs.hartogs A
     ordinal = fst (Hartogs.hartogs-law A)
     φ = Enum.enumStep A C a
-    module Step = Enum.FromTheory reflect realize models lem A C a selector
+    module Step = Enum.FromTheory reflect realize models lem A C a selector using ( operator )
     module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 reflect realize models lem
-      D (ordinal-transitive D ordinal) φ (Step.operator D)
+      D (ordinal-transitive D ordinal) φ (Step.operator D) using ( complete; graph-domain; unique )
 
     module FromGraph (F : S) (good : ⟨ Graph D φ F ⟩) (coverage : ⟨ Coverage F D ⟩) where
 
@@ -132,6 +131,6 @@ module FromTheory
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasChoice )
   open FromTheory equality-reflects equality-realizes
     (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) Sets.hasChoice lem public

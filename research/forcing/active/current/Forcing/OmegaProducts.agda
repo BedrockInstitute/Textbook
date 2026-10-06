@@ -29,14 +29,14 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module FiniteProducts = Forcing.FiniteProducts.FromTheory 𝒮 reflect realize models lem
-  private module InitialOrders = Forcing.FiniteInitialOrder.FromTheory 𝒮 reflect realize models lem
-  private module PairOrders = Forcing.CanonicalPairOrder.FromTheory 𝒮 reflect realize models
-  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( inductive-successor; natural-unique; omega-natural; successor; ω )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( omega-ordinal )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module FiniteProducts = Forcing.FiniteProducts.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals; cartesian )
+  private module InitialOrders = Forcing.FiniteInitialOrder.FromTheory 𝒮 reflect realize models lem using ( predecessor-reading; predecessors; module OnNaturals )
+  private module PairOrders = Forcing.CanonicalPairOrder.FromTheory 𝒮 reflect realize models using ( module OnOrdinal )
+  private module Products = Forcing.ProductBounds.FromTheory 𝒮 reflect realize models using ( cartesian; cartesian-reading; product-bound )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; inclusion )
   open Products public using ( cartesian; cartesian-reading )
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
@@ -46,10 +46,10 @@ module FromTheory
       ordinal = subst (λ x → ⟨ Ordinal x ⟩)
         (Naturals.natural-unique Naturals.ω ω Naturals.omega-natural natural) Ordinals.omega-ordinal
 
-    private module Order = PairOrders.OnOrdinal ω ordinal
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module Squares = FiniteProducts.OnNaturals ω natural
-    private module Initial = InitialOrders.OnNaturals ω natural
+    private module Order = PairOrders.OnOrdinal ω ordinal using ( carrier; predecessor-square; relation; well-order )
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-subset )
+    private module Squares = FiniteProducts.OnNaturals ω natural using ( finite-cartesian; finite-natural )
+    private module Initial = InitialOrders.OnNaturals ω natural using ( finite-initial-order-bound )
 
     finite-predecessors : (p : S) → ⟨ p ∈ˢ Order.carrier ⟩
       → ⟨ Finite ω (InitialOrders.predecessors Order.carrier Order.relation p) ⟩

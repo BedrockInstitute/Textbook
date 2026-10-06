@@ -50,8 +50,7 @@ module WithEquality
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩) where
 
-  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-
+  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
   support-entry : (B A t a b : S) → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩
     → ⟨ Entry a b t ⟩ → ⟨ (a ∈ˢ A) ⊓ (b ∈ˢ B) ⟩
   support-entry B A t a b supported ht = rec₁ ⟨ (a ∈ˢ A) ⊓ (b ∈ˢ B) ⟩isProp
@@ -83,7 +82,7 @@ module WithEquality
     (unite : (a : S)
       → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)))) where
 
-    module Pairing = Equality.WithPairing pairing
+    module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair; unordered; unordered-pair; unordered-spec; module WithExtensionality )
 
     combine : S → S → S
     combine A D = ℩ (unite (Pairing.unordered A D))

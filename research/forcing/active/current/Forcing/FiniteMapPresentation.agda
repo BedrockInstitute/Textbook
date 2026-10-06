@@ -25,17 +25,17 @@ import Compatibility.ChainConditions
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Closure = Compatibility.FiniteSyntax 𝒮
-private module Maps = Compatibility.MapSyntax 𝒮
-private module Chains = Compatibility.ChainConditions 𝒮
+private module Closure = Compatibility.FiniteSyntax 𝒮 using ( finiteAt; finiteIn; subsetAtˢ )
+private module Maps = Compatibility.MapSyntax 𝒮 using ( functional; functionalAt )
+private module Chains = Compatibility.ChainConditions 𝒮 using ( compatibleΔ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Agreement = Forcing.PartialMapAlignment.FromZFC 𝒮 model lem
-  private module Pairs = Forcing.PairProperties.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Pairing = Pairs.WithPairing Sets.hasPair
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation )
+  private module Agreement = Forcing.PartialMapAlignment.FromZFC 𝒮 model lem using ( cartesian; cartesian-reading; module OnNaturals )
+  private module Pairs = Forcing.PairProperties.WithEquality 𝒮 equality-reflects equality-realizes using ( kPair-injective; module WithPairing )
+  private module Pairing = Pairs.WithPairing Sets.hasPair using ( ordered; ordered-pair )
 
   finiteFormula : S → Formula S 1
   finiteFormula X = unary (Closure.finiteAt (suc zero) zero) (X ∷ [])

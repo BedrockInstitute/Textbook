@@ -28,9 +28,9 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Preservations = Forcing.BooleanHartogsPreservation.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtAlgebra )
+  private module Preservations = Forcing.BooleanHartogsPreservation.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
   module Checks = Preservations.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -55,9 +55,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       private module Preserved = Preservations.AtAlgebra.WithBase.WithConstants B L Cm Kc R reading top top-member K ν using ( module Compiled; first-hartogs; second-hartogs )
       private module Naturals = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading top top-member K ν using ( module Compiled; check-natural )
-      private module Valid = Validity.AtAlgebra.WithConstants lem B L Cm Kc R reading K (λ c → fst (ν c)) (λ c → snd (ν c))
-      module Compiled = Preserved.Compiled
-      module Values = Valid.Values
+      private module Valid = Validity.AtAlgebra.WithConstants lem B L Cm Kc R reading K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( top-if-forced; module Values )
+      module Compiled = Preserved.Compiled using ( Forces )
+      module Values = Valid.Values using ( value; module Formulas )
       open Compiled using ( Forces )
       open Values.Formulas using ( Named )
 

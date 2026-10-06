@@ -52,10 +52,10 @@ module WithOperations
     open Extension public
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; extensional; value-entry-reading )
-    private module Equality = Equivalence.AtOrder B R z order using ( equality-lower; equality-dense )
+    private module Equality = Equivalence.AtOrder B R z order using ( equality-lower; equality-dense; symmetric )
     private module Membership = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower; membership-dense )
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg )
-    private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Code; defined-code; neg-reading; all-reading; some-reading; module WithConstants )
+    private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Code; defined-code; neg-reading; all-reading; some-reading; module WithConstants; frame )
     private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular; AllNames; Counterexample; module AtGeneric )
     private module Evaluations = Logic.AtGeneric lem U generic separate using ( Evaluation; evaluation; result-congr; predicate-congr; eval-negative; eval-conjunction; eval-false; eval-all; implication-reading; disjunction-reading; existential-reading )
     open Evaluations using ( Evaluation; evaluation; result-congr; predicate-congr )
@@ -155,7 +155,7 @@ module WithOperations
 
       module Compiled = Codes.WithConstants K (λ c → fst (ν c))
       private module Ground = At K (λ c → fst (ν c)) using ( ⟦_⟧ )
-      module Model = FOL.Semantics.At structure K (λ c → value (ν c))
+      module Model = FOL.Semantics.At structure K (λ c → value (ν c)) using ( _⊨_; ⟦_⟧ )
       open Model using () renaming ( _⊨_ to _⊨ᴺ_; ⟦_⟧ to ⟦_⟧ᴺ )
 
       termName : ∀ {n} → Term K n → Vec ValidName n → ValidName
@@ -187,7 +187,7 @@ module WithOperations
           → EnvVal γ η → Evaluation (Codes.Code (Compiled.memCode t u) (names γ)) (η ⊨ᴺ (t ∈̇ u))
         mem-evaluation t u γ η h = predicate-congr (λ p → MemForce B R z p (fst s) (fst v))
           (Codes.Code (Compiled.memCode t u) (names γ)) (η ⊨ᴺ (t ∈̇ u))
-          (λ p → sym (Compiled.mem-reading t u (names γ) p
+          (λ p → sym (Compiled.code-mem-reading t u (names γ) p
             ∙ cong₂ (MemForce B R z p) (term-ground t γ) (term-ground u γ)))
           (evaluation (λ p → MemForce B R z p (fst s) (fst v)) (η ⊨ᴺ (t ∈̇ u))
             (record { lower = Membership.membership-lower (fst s) (fst v)
@@ -201,7 +201,7 @@ module WithOperations
           → EnvVal γ η → Evaluation (Codes.Code (Compiled.eqCode t u) (names γ)) (η ⊨ᴺ (t ≐ u))
         eq-evaluation t u γ η h = predicate-congr (λ p → EqForce B R z p (fst s) (fst v))
           (Codes.Code (Compiled.eqCode t u) (names γ)) (η ⊨ᴺ (t ≐ u))
-          (λ p → sym (Compiled.eq-reading t u (names γ) p
+          (λ p → sym (Compiled.code-eq-reading t u (names γ) p
             ∙ cong₂ (EqForce B R z p) (term-ground t γ) (term-ground u γ)))
           (evaluation (λ p → EqForce B R z p (fst s) (fst v)) (η ⊨ᴺ (t ≐ u))
             (record { lower = Equality.equality-lower (fst s) (fst v) (snd s) (snd v)
@@ -222,33 +222,35 @@ module WithOperations
           (membership (value d) (⟦ t ⟧ᴺ η)) (cong (membership (value d)) (weaken-value t (value d) η))
           (mem-evaluation (var zero) (Compiled.weaken t) (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
 
-      formula-eval : ∀ {n} (φ : Formula K n) (γ : Vec ValidName n) (η : Vec Carrier n)
-        → EnvVal γ η → Evaluation (Compiled.Forces φ (names γ)) (η ⊨ᴺ φ)
-      formula-eval (t ∈̇ u) γ η h = mem-evaluation t u γ η h
-      formula-eval (t ≐ u) γ η h = eq-evaluation t u γ η h
-      formula-eval (φ ∧̇ ψ) γ η h = code-conjunction (Compiled.forceCode φ) (Compiled.forceCode ψ)
-        (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
-      formula-eval (φ ∨̇ ψ) γ η h = code-disjunction (Compiled.forceCode φ) (Compiled.forceCode ψ)
-        (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
-      formula-eval (φ ⇒̇ ψ) γ η h = code-implication (Compiled.forceCode φ) (Compiled.forceCode ψ)
-        (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
-      formula-eval ⊥̇ γ η h = Evaluations.eval-false
-      formula-eval (∃̇ φ) γ η h = code-exists (Compiled.forceCode φ) (names γ)
-        (λ x → (x ∷ η) ⊨ᴺ φ) (λ d → formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
-      formula-eval (∀̇ φ) γ η h = code-all (Compiled.forceCode φ) (names γ)
-        (λ x → (x ∷ η) ⊨ᴺ φ) (λ d → formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
-      formula-eval (∀̇∈ t φ) γ η h = code-all
-        (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) (names γ)
-        (λ x → membership x (⟦ t ⟧ᴺ η) ⇒ ((x ∷ η) ⊨ᴺ φ))
-        (λ d → code-implication (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (fst d ∷ names γ) (membership (value d) (⟦ t ⟧ᴺ η)) ((value d ∷ η) ⊨ᴺ φ)
-          (bounded-membership t d γ η h) (formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d)))
-      formula-eval (∃̇∈ t φ) γ η h = code-exists
-        (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) (names γ)
-        (λ x → membership x (⟦ t ⟧ᴺ η) ⊓ ((x ∷ η) ⊨ᴺ φ))
-        (λ d → code-conjunction (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (fst d ∷ names γ) (membership (value d) (⟦ t ⟧ᴺ η)) ((value d ∷ η) ⊨ᴺ φ)
-          (bounded-membership t d γ η h) (formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d)))
+      opaque
+       unfolding Compiled.Forces
+       formula-eval : ∀ {n} (φ : Formula K n) (γ : Vec ValidName n) (η : Vec Carrier n)
+         → EnvVal γ η → Evaluation (Compiled.Forces φ (names γ)) (η ⊨ᴺ φ)
+       formula-eval (t ∈̇ u) γ η h = mem-evaluation t u γ η h
+       formula-eval (t ≐ u) γ η h = eq-evaluation t u γ η h
+       formula-eval (φ ∧̇ ψ) γ η h = code-conjunction (Compiled.forceCode φ) (Compiled.forceCode ψ)
+         (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
+       formula-eval (φ ∨̇ ψ) γ η h = code-disjunction (Compiled.forceCode φ) (Compiled.forceCode ψ)
+         (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
+       formula-eval (φ ⇒̇ ψ) γ η h = code-implication (Compiled.forceCode φ) (Compiled.forceCode ψ)
+         (names γ) (η ⊨ᴺ φ) (η ⊨ᴺ ψ) (formula-eval φ γ η h) (formula-eval ψ γ η h)
+       formula-eval ⊥̇ γ η h = Evaluations.eval-false
+       formula-eval (∃̇ φ) γ η h = code-exists (Compiled.forceCode φ) (names γ)
+         (λ x → (x ∷ η) ⊨ᴺ φ) (λ d → formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
+       formula-eval (∀̇ φ) γ η h = code-all (Compiled.forceCode φ) (names γ)
+         (λ x → (x ∷ η) ⊨ᴺ φ) (λ d → formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
+       formula-eval (∀̇∈ t φ) γ η h = code-all
+         (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) (names γ)
+         (λ x → membership x (⟦ t ⟧ᴺ η) ⇒ ((x ∷ η) ⊨ᴺ φ))
+         (λ d → code-implication (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (fst d ∷ names γ) (membership (value d) (⟦ t ⟧ᴺ η)) ((value d ∷ η) ⊨ᴺ φ)
+           (bounded-membership t d γ η h) (formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d)))
+       formula-eval (∃̇∈ t φ) γ η h = code-exists
+         (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) (names γ)
+         (λ x → membership x (⟦ t ⟧ᴺ η) ⊓ ((x ∷ η) ⊨ᴺ φ))
+         (λ d → code-conjunction (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (fst d ∷ names γ) (membership (value d) (⟦ t ⟧ᴺ η)) ((value d ∷ η) ⊨ᴺ φ)
+           (bounded-membership t d γ η h) (formula-eval φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d)))
 
       forcing-truth : ∀ {n} (φ : Formula K n) (γ : Vec ValidName n) (η : Vec Carrier n)
         → EnvVal γ η → Truth U (Compiled.Forces φ (names γ)) ≡ (η ⊨ᴺ φ)
@@ -258,7 +260,7 @@ module WithOperations
         → Truth U (Compiled.Forces φ (names γ)) ≡ (values γ ⊨ᴺ φ)
       canonical-truth φ γ = forcing-truth φ γ (values γ) (env-values γ)
 
-    private module Named = WithConstants ValidName id
+    private module Named = WithConstants ValidName id using ( forcing-truth; module Compiled )
     private module Literals = FOL.Semantics.At structure Carrier id using ( _⊨_ )
     private module Lifting = Forcing.FiniteSyntax.Along value representative using ( lift-formula )
 

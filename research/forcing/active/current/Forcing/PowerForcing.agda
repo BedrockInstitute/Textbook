@@ -40,22 +40,22 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Normalizations = Forcing.PowerNormalization.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Normalizations = Forcing.PowerNormalization.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( adjoin-right )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Normalization = Normalizations.AtOrder B R z order
-    private module Powers = PowerNames.AtParameters B R z
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
-    private module Rules = Regularity.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
+    private module Normalization = Normalizations.AtOrder B R z order using ( normalize; normalize-equality; normalize-in-pool; normalize-name; normalize-subname )
+    private module Powers = PowerNames.AtParameters B R z using ( pool; pool-member-name; power-root-entry; power-root-name; powerRoot )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
+    private module Atomic = Equivalence.AtOrder B R z order using ( equality-lower; membership-entry; membership-left; membership-right; symmetric; module Regularity )
+    private module Rules = Regularity.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim using ( Named; regular )
     private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular )
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -200,14 +200,15 @@ module WithOperations
         → ⟨ Forces allBody (Powers.powerRoot A t b ∷ t ∷ []) p ⟩
       all-forcing lem A t b p supported htA ht hp hb hpb = subst ⟨_⟩
         (sym (Inference.Clauses.universal-reading (iff memberBody subsetBody) (root ∷ t ∷ []) p))
-        (λ s hs → Inference.implication-intro memberBody subsetBody (s ∷ root ∷ t ∷ []) p
+        (λ s hs → subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (memberBody ⇒̇ subsetBody)
+            (subsetBody ⇒̇ memberBody) (s ∷ root ∷ t ∷ []) p)) (Inference.implication-intro memberBody subsetBody (s ∷ root ∷ t ∷ []) p
             (λ q hq forced → power-member-subset A t b s q supported ht hs (fst hq , fst (snd hq))
               (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc zero)) (s ∷ root ∷ t ∷ []) q) forced)) ,
           Inference.implication-intro subsetBody memberBody (s ∷ root ∷ t ∷ []) p
             (λ q hq forced → subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero))
               (s ∷ root ∷ t ∷ []) q))
               (subset-power-member lem A t b s q supported htA ht hs (fst hq) hb
-                (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) forced)))
+                (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) forced))))
         where
         root : S
         root = Powers.powerRoot A t b

@@ -33,15 +33,15 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Covers = Forcing.CoverBounds.FromTheory 𝒮 reflect realize models choice
-  private module Fibers = Forcing.CCCFibers.FromTheory 𝒮 reflect realize models choice lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasSeparation )
+  private module Covers = Forcing.CoverBounds.FromTheory 𝒮 reflect realize models choice using ( actual-cover-bound; cartesian; cartesian-reading )
+  private module Fibers = Forcing.CCCFibers.FromTheory 𝒮 reflect realize models choice lem using ( module AtOrder )
   open Covers public using ( cartesian; cartesian-reading )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Bounds = Fibers.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg )
+    private module Bounds = Fibers.AtOrder B R z order using ( fiber-bound )
 
     module AtCondition (b f p A X : S) where
 

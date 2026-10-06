@@ -17,7 +17,7 @@ open import K11.NatCoding using ( Tree )
 import K11.LSkolemHull
 import K11.SemanticTransport
 
-module Hull = K11.LSkolemHull.Canonical {ℓ} lem
+module Hull = K11.LSkolemHull.Canonical {ℓ} lem using ( Carrier; covers; enumeration; structure; value; module At )
 
 private
   underlying : Hull.Carrier → V ℓ
@@ -58,8 +58,8 @@ uncollapsed-extensional x y hx hy xy yx = cong fst
   inner c = xy (underlying c) (hull-member c) , yx (underlying c) (hull-member c)
   outer = subst ⟨_⟩ (Hull.At.elementary Hull.Carrier id φ []) inner
 
-private module C = Collapse uncollapsed
-private module I = C.InjExt uncollapsed-extensional
+private module C = Collapse uncollapsed using ( π; πX; πX-intro; πX-member; πX-trans; π∈-fwd; module InjExt )
+private module I = C.InjExt uncollapsed-extensional using ( π-inj; π∈-bwd )
 
 ground : V ℓ
 ground = C.πX
@@ -125,7 +125,7 @@ inverse-hit b = snd (inverse-data b)
 intoL : Carrier → ZFStructure.S 𝒮ʟ
 intoL b = fst (inverse b)
 
-private module Transport = K11.SemanticTransport Hull.structure structure embedding embedding-onto equality membership
+private module Transport = K11.SemanticTransport Hull.structure structure embedding embedding-onto equality membership using ( module At )
 
 private
   environment-hit : ∀ {n} (γ : Vec Carrier n)
@@ -144,8 +144,8 @@ module At {ℓc} (K : Type ℓc) (ι : K → Carrier) where
     ιHull : K → Hull.Carrier
     ιHull k = inverse (ι k)
 
-  private module T = Transport.At K ιHull
-  private module H = Hull.At K ιHull
+  private module T = Transport.At K ιHull using ( agree )
+  private module H = Hull.At K ιHull using ( elementary )
 
   elementary : ∀ {n} (φ : Formula K n) (γ : Vec Carrier n)
     → FOL.Semantics.At._⊨_ structure K ι γ φ

@@ -15,7 +15,7 @@ open hPropView 𝒮
 
 module AtParameters (B R z : S) where
 
-  private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z
+  private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Code; module WithConstants )
 
   module WithConstants {κ} (K : Type κ) where
 
@@ -28,8 +28,8 @@ module AtParameters (B R z : S) where
 
   module Along {κ κ'} (K : Type κ) (K' : Type κ') (f : K → K') (ι : K' → S) where
 
-    module Source = Codes.WithConstants K (λ c → ι (f c))
-    module Target = Codes.WithConstants K' ι
+    module Source = Codes.WithConstants K (λ c → ι (f c)) using ( Forces; eqCode; forceCode; memCode; weaken )
+    module Target = Codes.WithConstants K' ι using ( Forces; eqCode; forceCode; memCode; weaken )
 
     private
       membership-code : ∀ {n} (t u : Term K n)
@@ -68,6 +68,8 @@ module AtParameters (B R z : S) where
       code-mapping (∃̇∈ t φ) = cong negCode (cong allCode (cong negCode
         (cong₂ _∧̇_ (weakened-membership t) (code-mapping φ))))
 
-      forcing-mapping : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
-        → Target.Forces (mapFo f φ) γ p ≡ Source.Forces φ γ p
-      forcing-mapping φ γ p = cong (λ C → Codes.Code C γ p) (code-mapping φ)
+      opaque
+       unfolding Source.Forces Target.Forces
+       forcing-mapping : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S)
+         → Target.Forces (mapFo f φ) γ p ≡ Source.Forces φ γ p
+       forcing-mapping φ γ p = cong (λ C → Codes.Code C γ p) (code-mapping φ)

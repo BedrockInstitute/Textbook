@@ -93,7 +93,7 @@ incompatibleFormula-reading B R z p q = unary-reading incompatibleSchema (p ∷ 
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Lower; Neg; below-refl; below-trans; dense-intro; neg-lower )
   open Conditions using ( Dense; Neg; Lower; below-refl; below-trans )
 
   defined-negative : (P : S → hProp ℓ) → Defined P → Defined (Neg P)

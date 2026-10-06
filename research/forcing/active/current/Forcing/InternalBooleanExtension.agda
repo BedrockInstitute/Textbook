@@ -32,7 +32,7 @@ module WithSeparation
 
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     module Filters = Forcing.InternalBooleanFilter.WithSeparation.AtAlgebra
-      𝒮 reflect extensional separate B L Cm
+      𝒮 reflect extensional separate B L Cm using ( IsFilter; Nonzero; Proper; filterFormula; principal; principal-filter; principal-proper; principal-self; properFormula; module OnSet )
     open Filters using ( IsFilter; Proper; module OnSet )
 
     MeetBelow : S → S → S → hProp ℓ
@@ -85,7 +85,7 @@ module WithSeparation
 
     module OnFilter (F : S) (filter : ⟨ IsFilter F ⟩) where
 
-      private module Members = OnSet F filter
+      private module Members = OnSet F filter using ( contains-meet; contains-top; contains-upward )
 
       adjoin-contains : (b : Pt B) → ⟨ F ⊆ˢ adjoin F b ⟩
       adjoin-contains b p hp = subst ⟨_⟩ (sym (adjoin-reading F b p))
@@ -148,7 +148,7 @@ module WithSeparation
           (meetBelow-bound (s′ s hs) b p′ below) })
         (snd (subst ⟨_⟩ (adjoin-reading F b p) hp))
         where
-        module Target = OnSet G good
+        module Target = OnSet G good using ( contains-meet; contains-upward )
         p′ = p , fst (subst ⟨_⟩ (adjoin-reading F b p) hp)
         s′ : (s : S) → ⟨ s ∈ˢ F ⟩ → Pt B
         s′ s hs = s , fst filter s hs
@@ -191,7 +191,7 @@ module WithSeparation
           (subst ⟨_⟩ (sym (Extension.adjoin-proper b)) (λ hc → ⊥₀-rec (absent hc)))
           (Extension.adjoin-contains b) (fst b) (Extension.adjoin-generator b)) ∣₁
         where
-        module Extension = OnFilter F (fst maximal)
+        module Extension = OnFilter F (fst maximal) using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
 
     decides-maximal : (F : S) → ⟨ IsFilter F ⟩ → ⟨ Proper F ⟩
       → ((b : Pt B) → ⟨ (fst b ∈ˢ F) ⊔ (fst (¬ᴮ b) ∈ˢ F) ⟩) → ⟨ Maximal F ⟩
@@ -210,5 +210,5 @@ module WithSeparation
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.extensional Sets.hasSeparation public

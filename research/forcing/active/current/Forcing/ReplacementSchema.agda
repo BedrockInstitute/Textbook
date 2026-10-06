@@ -36,24 +36,24 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
-  private module Images = Forcing.ReplacementImages.WithOperations 𝒮 reflect realize pairing separate unite power collect
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Images = Forcing.ReplacementImages.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Members = Images.AtOrder.WithConstants B R z order K ι constants
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι
-      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants
-      module Inference = Members.Inference
+      module Members = Images.AtOrder.WithConstants B R z order K ι constants using ( Named; module AtFormula; module Inference )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι using ( forces-rename )
+      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants using ( regular )
+      module Inference = Members.Inference using ( existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open Members public using ( Named )
       open Compiled using ( Forces )
-      private module Logic = Regularity.AtOrder.Logic B R z order
+      private module Logic = Regularity.AtOrder.Logic B R z order using ( module Regular )
 
       private
         push-named : ∀ {m} (γ : Vec S m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
@@ -94,7 +94,7 @@ module WithOperations
 
       module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
-        private module Actual = Members.AtFormula φ η named
+        private module Actual = Members.AtFormula φ η named using ( Functional; Image; ImageSet; image-name )
 
         private
           named-three : (x y v : S) → ⟨ Name B x ⟩ → ⟨ Name B y ⟩ → ⟨ Name B v ⟩
@@ -107,11 +107,13 @@ module WithOperations
           comparison-reading : (x y v p : S)
             → Forces (comparisonBody φ) (v ∷ y ∷ x ∷ η) p
               ≡ (Forces φ (y ∷ x ∷ η) p ⊓ Forces φ (v ∷ x ∷ η) p)
-          comparison-reading x y v p = cong₂ _⊓_
-            (Renaming.forces-rename firstOutput φ (v ∷ y ∷ x ∷ η) (y ∷ x ∷ η)
-              (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
-            (Renaming.forces-rename secondOutput φ (v ∷ y ∷ x ∷ η) (v ∷ x ∷ η)
-              (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
+          comparison-reading x y v p =
+            Inference.Clauses.conjunction-reading (renameFo firstOutput φ) (renameFo secondOutput φ) (v ∷ y ∷ x ∷ η) p
+            ∙ cong₂ _⊓_
+              (Renaming.forces-rename firstOutput φ (v ∷ y ∷ x ∷ η) (y ∷ x ∷ η)
+                (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
+              (Renaming.forces-rename secondOutput φ (v ∷ y ∷ x ∷ η) (v ∷ x ∷ η)
+                (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
           functional-reading : (lem : LEM ℓ) (b : S) → ⟨ Positive B z b ⟩
             → ⟨ Forces (functionalBody φ) η b ⟩ → ⟨ Actual.Functional b ⟩
@@ -141,34 +143,40 @@ module WithOperations
           result-witness-reading : (x y s t p : S)
             → Forces resultWitness (x ∷ y ∷ s ∷ t ∷ η) p
               ≡ (MemForce B R z p x t ⊓ Forces φ (y ∷ x ∷ η) p)
-          result-witness-reading x y s t p = cong₂ _⊓_
-            (Compiled.mem-reading (var zero) (var (suc (suc (suc zero)))) (x ∷ y ∷ s ∷ t ∷ η) p)
-            (Renaming.forces-rename imageBody φ (x ∷ y ∷ s ∷ t ∷ η) (y ∷ x ∷ η)
-              (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
+          result-witness-reading x y s t p =
+            Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (renameFo imageBody φ)
+              (x ∷ y ∷ s ∷ t ∷ η) p
+            ∙ cong₂ _⊓_
+              (Compiled.mem-reading (var zero) (var (suc (suc (suc zero)))) (x ∷ y ∷ s ∷ t ∷ η) p)
+              (Renaming.forces-rename imageBody φ (x ∷ y ∷ s ∷ t ∷ η) (y ∷ x ∷ η)
+                (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
           result-reading : (lem : LEM ℓ) (y s t p : S)
             → Forces (resultBody φ) (y ∷ s ∷ t ∷ η) p ≡ Actual.Image t y p
-          result-reading lem y s t p = ⇔toPath
-            (λ forced q hq → map₁ (λ { (r , hr , found) → r , hr , map₁
-              (λ { (x , hx , piece) → x , hx , subst ⟨_⟩ (result-witness-reading x y s t r) piece }) found })
-              (Inference.existential-density lem resultWitness (y ∷ s ∷ t ∷ η) p forced q hq))
-            (λ image → Inference.existential-from-density resultWitness (y ∷ s ∷ t ∷ η) p
-              (λ q hq → map₁ (λ { (r , hr , found) → r , hr , map₁
-                (λ { (x , hx , piece) → x , hx , subst ⟨_⟩ (sym (result-witness-reading x y s t r)) piece }) found }) (image q hq)))
+          result-reading lem y s t p =
+            Inference.Clauses.bounded-existential-reading (var (suc (suc zero))) (renameFo imageBody φ) (y ∷ s ∷ t ∷ η) p
+            ∙ ⇔toPath
+              (λ forced q hq → map₁ (λ { (r , hr , found) → r , hr , map₁
+                (λ { (x , hx , piece) → x , hx , subst ⟨_⟩ (result-witness-reading x y s t r) piece }) found })
+                (Inference.existential-density lem resultWitness (y ∷ s ∷ t ∷ η) p forced q hq))
+              (λ image → Inference.existential-from-density resultWitness (y ∷ s ∷ t ∷ η) p
+                (λ q hq → map₁ (λ { (r , hr , found) → r , hr , map₁
+                  (λ { (x , hx , piece) → x , hx , subst ⟨_⟩ (sym (result-witness-reading x y s t r)) piece }) found }) (image q hq)))
 
           all-forcing : (lem : LEM ℓ) (t s b : S) → ⟨ Actual.ImageSet t s b ⟩
             → ⟨ Forces (allBody φ) (s ∷ t ∷ η) b ⟩
           all-forcing lem t s b image = subst ⟨_⟩
             (sym (Inference.Clauses.universal-reading (iff memberBody (resultBody φ)) (s ∷ t ∷ η) b))
-            (λ y hy →
-              Inference.implication-intro memberBody (resultBody φ) (y ∷ s ∷ t ∷ η) b
+            (λ y hy → subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading
+                (memberBody ⇒̇ resultBody φ) (resultBody φ ⇒̇ memberBody) (y ∷ s ∷ t ∷ η) b))
+              (Inference.implication-intro memberBody (resultBody φ) (y ∷ s ∷ t ∷ η) b
                 (λ p hp member → subst ⟨_⟩ (sym (result-reading lem y s t p))
                   (fst (image p hp y hy) (subst ⟨_⟩
                     (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ s ∷ t ∷ η) p) member))) ,
               Inference.implication-intro (resultBody φ) memberBody (y ∷ s ∷ t ∷ η) b
                 (λ p hp exists → subst ⟨_⟩
                   (sym (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ s ∷ t ∷ η) p))
-                  (snd (image p hp y hy) (subst ⟨_⟩ (result-reading lem y s t p) exists))))
+                  (snd (image p hp y hy) (subst ⟨_⟩ (result-reading lem y s t p) exists)))))
 
           output-forcing : (lem : LEM ℓ) (b : S) → ⟨ Positive B z b ⟩
             → ⟨ Actual.Functional b ⟩ → ⟨ Forces (outputBody φ) η b ⟩
@@ -187,7 +195,7 @@ module WithOperations
 
     module Pure where
 
-      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
+      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( Named; module AtFormula; module Inference )
       open General.Inference.Compiled using ( Forces )
       open General using ( Named )
 

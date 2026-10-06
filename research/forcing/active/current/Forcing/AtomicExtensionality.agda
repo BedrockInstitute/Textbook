@@ -29,13 +29,13 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; symmetric; unfold )
 
     opaque
       equality-from-members : (p s t : S) → ⟨ p ∈ˢ B ⟩

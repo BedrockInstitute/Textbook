@@ -23,17 +23,16 @@ import Forcing.OrderTypeSyntax
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Types = Forcing.OrderTypeSyntax 𝒮
+private module Types = Forcing.OrderTypeSyntax 𝒮 using ( Body; Collapse; OrderType; Range; Steps )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasSeparation; hasUnion )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range-reading; range )
   module On (A B F : S) (ordinal : ⟨ Ordinal A ⟩) (injection : ⟨ Injection A B F ⟩) where
 
     image : S
@@ -56,7 +55,7 @@ module FromTheory
       inverseSchema = entryAt (suc zero) zero (suc (suc zero))
       inverseFormula : Formula S 2
       inverseFormula = binary inverseSchema (F ∷ [])
-    private module Inverse = Functions.Defined image A inverseFormula
+    private module Inverse = Functions.Defined image A inverseFormula using ( entry-reading; graph; typed )
 
     private
       inverse-reading : (y x : S) → ((y ∷ x ∷ []) ⊨ inverseFormula) ≡ Entry x y F
@@ -84,7 +83,7 @@ module FromTheory
             ∧̇ (var (suc zero) ∈̇ var zero))))
       orderFormula : Formula S 2
       orderFormula = binary orderSchema (F ∷ [])
-    private module Ordered = Functions.Defined image image orderFormula
+    private module Ordered = Functions.Defined image image orderFormula using ( entry-reading; graph; typed )
 
     private
       orderFormula-reading : (x y : S) → ((x ∷ y ∷ []) ⊨ orderFormula)

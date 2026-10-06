@@ -22,8 +22,8 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Hulls = Forcing.TransitiveHull.FromTheory 𝒮 reflect realize models lem
-  private module Bounded = Forcing.BoundedInduction.FromTheory 𝒮 reflect models lem
+  private module Hulls = Forcing.TransitiveHull.FromTheory 𝒮 reflect realize models lem using ( hasHulls )
+  private module Bounded = Forcing.BoundedInduction.FromTheory 𝒮 reflect models lem using ( inductionWithConstants )
   open Hulls public using ( hasHulls )
 
   inductionWithConstants : ∀ {κ} {K : Type κ} (ι : K → S) (φ : Formula K 1)

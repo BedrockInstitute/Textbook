@@ -15,9 +15,9 @@ module Ground = K11.LCountableTransitive {ℓ} lem
 
 open hPropView Ground.structure
 private module Induction = Forcing.EntryInduction Ground.structure using ( MembershipInduction )
-private module WellOrders = Forcing.WellOrder Ground.structure
+private module WellOrders = Forcing.WellOrder Ground.structure using ( HasWellOrder )
 
-private module Ordinary = K11.LGroundTheory {ℓ} lem
+private module Ordinary = K11.LGroundTheory {ℓ} lem using ( realize; reflect; module Induction; module Operations; module WellOrders )
 open Ordinary public using ( reflect; realize )
 open Ordinary.Operations public
   using ( extensional; hasEmpty; hasPair; hasUnion; hasSeparation; hasPower; hasCollection; hasReplacement; hasInfinity )

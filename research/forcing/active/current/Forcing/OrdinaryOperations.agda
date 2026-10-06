@@ -23,8 +23,8 @@ import Forcing.AxiomSyntax
 import Forcing.Collection
 
 open hPropView 𝒮
-private module Syntax = Forcing.AxiomSyntax
-private module Literal = At S id
+private module Syntax = Forcing.AxiomSyntax using ( choice; collection; empty; extensionality; foundation; infinity; pairing; power; replacement; separation; union; zf )
+private module Literal = At S id using ( _⊨_ )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)

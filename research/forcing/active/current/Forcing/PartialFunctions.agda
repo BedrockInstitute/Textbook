@@ -82,13 +82,13 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Unions = Forcing.FiniteUnions.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( insert-reading; inserted-entry; insert )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Unions = Forcing.FiniteUnions.FromTheory 𝒮 reflect realize models lem using ( combine-left; combine-reading; combine-right; module OnNaturals; combine )
 
   partial-bounded : (X Y F : S) → ⟨ PartialFunction X Y F ⟩ → ⟨ F ⊆ˢ Products.cartesian X Y ⟩
   partial-bounded X Y F partial p hp = subst ⟨_⟩ (sym (Products.cartesian-reading X Y p))
@@ -121,8 +121,8 @@ module FromTheory
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module FiniteUnions = Unions.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-empty; finite-insert; finite-subset )
+    private module FiniteUnions = Unions.OnNaturals ω natural using ( finite-combine )
     private
       product = Products.cartesian X Y
       bound = ℩ (Sets.hasPower product)

@@ -28,16 +28,16 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Products = Forcing.OmegaProducts.FromTheory 𝒮 reflect realize models lem
-  private module Unions = Forcing.UnionBounds.FromTheory 𝒮 reflect realize models choice
-  private module Covers = Forcing.CoverBounds.FromTheory 𝒮 reflect realize models choice
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Products = Forcing.OmegaProducts.FromTheory 𝒮 reflect realize models lem using ( cartesian; cartesian-reading; module OnNaturals )
+  private module Unions = Forcing.UnionBounds.FromTheory 𝒮 reflect realize models choice using ( compressed-union-bound; union; union-reading )
+  private module Covers = Forcing.CoverBounds.FromTheory 𝒮 reflect realize models choice using ( compressed-cover-bound; coverWithConstants )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose )
   open Unions public using ( union; union-reading )
   open Products public using ( cartesian; cartesian-reading )
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Squares = Products.OnNaturals ω natural
+    private module Squares = Products.OnNaturals ω natural using ( countable-product-bound; finite-countable-bound; omega-square-bound )
     open Squares public using ( omega-square-bound; countable-product-bound; finite-countable-bound )
 
     countable-union-bound : (A : S) → ⟨ CardinalLE A ω ⟩

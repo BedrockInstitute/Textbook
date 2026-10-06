@@ -27,12 +27,12 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading
+    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading using ( ValidName; module WithConstants )
 
     module WithConstants {κ} (K : Type κ) (ν : K → Models.ValidName) where
 
-      private module Transfer = Models.WithConstants K ν
-      module Compiled = Transfer.Compiled
+      private module Transfer = Models.WithConstants K ν using ( Consequence; forcing-on-names; module Compiled; module Values )
+      module Compiled = Transfer.Compiled using ( Forces; eq-reading )
       open Compiled using ( Forces )
       open Transfer.Values.Formulas using ( Named )
 
@@ -51,17 +51,19 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           Forcing.RelationFibers.FromZFC.separated-injection 𝒯 target (lookup A η) (lookup W η) (lookup G η)
 
       abstract
-        fiber-equality : ∀ {n} (W G i j D E : Fin n) (γ : Vec S n) → Named γ
-          → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
-          → ⟨ Forces (relationFiberAt W G i D) γ p ⟩
-          → ⟨ Forces (relationFiberAt W G j E) γ p ⟩
-          → ⟨ Forces (rowAgreementAt W G i j) γ p ⟩
-          → ⟨ EqForce B R (fst (Lattice.⊥ᴮ L)) p (lookup D γ) (lookup E γ) ⟩
-        fiber-equality W G i j D E γ named p positive left right same = subst ⟨_⟩
-          (Compiled.eq-reading (var D) (var E) γ p)
-          (Transfer.forcing-on-names
-            (relationFiberAt W G i D ∧̇ (relationFiberAt W G j E ∧̇ rowAgreementAt W G i j))
-            (var D ≐ var E) (equality-consequence W G i j D E) γ named p positive (left , right , same))
+        opaque
+         unfolding Forces
+         fiber-equality : ∀ {n} (W G i j D E : Fin n) (γ : Vec S n) → Named γ
+           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
+           → ⟨ Forces (relationFiberAt W G i D) γ p ⟩
+           → ⟨ Forces (relationFiberAt W G j E) γ p ⟩
+           → ⟨ Forces (rowAgreementAt W G i j) γ p ⟩
+           → ⟨ EqForce B R (fst (Lattice.⊥ᴮ L)) p (lookup D γ) (lookup E γ) ⟩
+         fiber-equality W G i j D E γ named p positive left right same = subst ⟨_⟩
+           (Compiled.eq-reading (var D) (var E) γ p)
+           (Transfer.forcing-on-names
+             (relationFiberAt W G i D ∧̇ (relationFiberAt W G j E ∧̇ rowAgreementAt W G i j))
+             (var D ≐ var E) (equality-consequence W G i j D E) γ named p positive (left , right , same))
 
         separated-injection : ∀ {n} (A W G : Fin n) (γ : Vec S n) → Named γ
           → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩

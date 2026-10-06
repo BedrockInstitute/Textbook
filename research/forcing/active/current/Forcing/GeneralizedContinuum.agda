@@ -62,11 +62,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models lem
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Continuum = Forcing.OmegaContinuum.FromTheory 𝒮 reflect realize models choice lem
+  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models lem using ( order-injection )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( trichotomy )
+  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( inclusion )
+  private module Continuum = Forcing.OmegaContinuum.FromTheory 𝒮 reflect realize models choice lem using ( omega-implies-continuum )
 
   infinite-cardinal-equivalence : (ω κ : S) → ⟨ NaturalNumbers ω ⟩
     → InfiniteCardinal ω κ ≡ (Cardinal κ ⊓ ((κ ∈ˢ ω) ⇒ ⊥ {ℓ}))
@@ -98,6 +98,6 @@ module FromTheory
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasChoice )
   open FromTheory equality-reflects equality-realizes
     (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) Sets.hasChoice lem public

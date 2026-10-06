@@ -21,14 +21,14 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (accessible : WellFounded _∈ᵗ_) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair
-  private module Native = Forcing.NameHereditary.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair )
+  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered; ordered-pair; unordered; unordered-spec; module WithExtensionality )
+  private module Native = Forcing.NameHereditary.FromZFC 𝒮 model using ( child-is-name; name-intro; name-shape )
 
   module OnWeights (W : S) (pairOf : S → S → S)
     (pairOf-spec : (a b x : S) → (x ∈ˢ pairOf a b) ≡ ((x ≈ˢ a) ⊔ (x ≈ˢ b))) where
 
-    module Old = Compatibility.NameRecursion.WithPairing 𝒮 pairOf pairOf-spec equality-realizes accessible W
+    module Old = Compatibility.NameRecursion.WithPairing 𝒮 pairOf pairOf-spec equality-realizes accessible W using ( Child; IsName; Shape; child-is-name; entry; name-intro; name-shape; module RawRec )
 
     abstract
       pair-agreement : (a b : S) → pairOf a b ≡ Pairing.unordered a b

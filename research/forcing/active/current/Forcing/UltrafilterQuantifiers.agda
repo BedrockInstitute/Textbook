@@ -31,19 +31,19 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Constructed = Clauses.AtAlgebra lem B L Cm Kc R reading
+    private module Constructed = Clauses.AtAlgebra lem B L Cm Kc R reading using ( module WithConstants )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
 
     module AtUltrafilter (U : S → hProp ℓ) (filter : Filter B R (fst ⊥ᴮ) U)
       (decides : (b : Pt B) → ⟨ U (fst b) ⊔ U (fst (¬ᴮ b)) ⟩) where
 
-      module Acceptance = Forcing.UltrafilterAcceptance.AtAlgebra.AtUltrafilter 𝒮 reflect realize extensional B L Cm R reading U filter decides
+      module Acceptance = Forcing.UltrafilterAcceptance.AtAlgebra.AtUltrafilter 𝒮 reflect realize extensional B L Cm R reading U filter decides using ( Accepted; conjunction-reading; disjunction-reading; false-reading; implication-reading; negative-reading; top-accepted; upward )
       open Acceptance using ( Accepted )
 
       ValidName : Type ℓ
@@ -52,8 +52,8 @@ module WithOperations
       module WithConstants {κ} (K : Type κ) (ι : K → S)
         (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-        module Logical = Constructed.WithConstants K ι constants
-        module Values = Logical.Values
+        module Logical = Constructed.WithConstants K ι constants using ( bounded-existential-value; bounded-universal-value; conjunction-value; disjunction-value; existential-duality; existential-upper; false-value; implication-value; negative-value; universal-greatest; universal-lower; module Values )
+        module Values = Logical.Values using ( value; value-reading; module AtFilter; module Compiled; module Formulas )
         open Values using ( value )
         open Values.Formulas using ( Named )
 

@@ -30,16 +30,16 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 Sets.extensional Sets.hasSeparation Sets.hasPower
-  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Transfer = Forcing.ChainConditionTransfer.FromTheory 𝒮 reflect realize models choice
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 Sets.extensional Sets.hasSeparation Sets.hasPower using ( module AtOrder )
+  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( entry-reading; relation )
+  private module Transfer = Forcing.ChainConditionTransfer.FromTheory 𝒮 reflect realize models choice using ( module AlongRelation )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Completion = Completions.AtOrder B R z order
-    private module Algebra = Completion.Algebra
-    private module Density = Completion.WithClassical lem
+    private module Completion = Completions.AtOrder B R z order using ( principal; principal-bound; principal-nonzero; principal-self; module Algebra; module WithClassical )
+    private module Algebra = Completion.Algebra using ( bottom; completion; positive-member; regular )
+    private module Density = Completion.WithClassical lem using ( principal-dense )
 
     private
       C : S

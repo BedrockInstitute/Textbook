@@ -80,9 +80,9 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem
-  private module Criteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model lem
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( natural-unique; no-self-member; omega-least; omega-natural; omega-successor; omega-zero; successor-unique; zero-or-successor; zero-set; ω )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem using ( omega-ordinal; trichotomy )
+  private module Criteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model lem using ( ordinal-from-bounded; ordinal-to-bounded )
 
   successor-in : (x s : S) → ⟨ Successor x s ⟩ → ⟨ BoundedSuccessor x s ⟩
   successor-in x s law = snd (law x) ∣ inr (equality-realizes x x refl) ∣₁ ,

@@ -18,14 +18,14 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects )
-  private module Forward = Forcing.RegularOpenGenericForward.FromZFC 𝒮 model lem
-  private module Backward = Forcing.RegularOpenGenericBackward.FromZFC 𝒮 model lem
+  private module Forward = Forcing.RegularOpenGenericForward.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Backward = Forcing.RegularOpenGenericBackward.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    private module Image = Forward.AtOrder P T w given
-    private module Preimage = Backward.AtOrder P T w given
-    module Density = Image.Density
+    private module Image = Forward.AtOrder P T w given using ( forward; module Algebra; module Density; module FromGeneric; module Refinement )
+    private module Preimage = Backward.AtOrder P T w given using ( backward; module FromGeneric )
+    module Density = Image.Density using ( B; R; order; principal; principal-member; z; module Completion )
     open Density public using ( B; R; z; order; principal )
     open Image public using ( forward )
     open Preimage public using ( backward )

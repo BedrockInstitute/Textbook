@@ -27,30 +27,30 @@ private
   empty-interpretation : ⊥₀ → S
   empty-interpretation ()
 
-module Ground = At ⊥₀ empty-interpretation
+module Ground = At ⊥₀ empty-interpretation using ( _⊨_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder; module Checks )
   module Checks = Absoluteness.Checks using ( check; checked; check-name )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
     private module Canonical = Absoluteness.AtOrder B R z order b hb using ( names; names-lookup; module WithConstants )
-    private module Delta = Canonical.WithConstants ⊥₀ empty-interpretation
-    private module Constants = Forcing.FormulaConstantMapping.AtParameters 𝒮 B R z
+    private module Delta = Canonical.WithConstants ⊥₀ empty-interpretation using ( agreement; module Compiled )
+    private module Constants = Forcing.FormulaConstantMapping.AtParameters 𝒮 B R z using ( module Along; module WithConstants )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
       empty-map : ⊥₀ → K
       empty-map ()
 
-      private module Mapping = Constants.Along ⊥₀ K empty-map ι
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι
-      module Compiled = Mapping.Target
+      private module Mapping = Constants.Along ⊥₀ K empty-map ι using ( forcing-mapping; module Target )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι using ( forces-rename )
+      module Compiled = Mapping.Target using ( Forces )
       open Compiled using ( Forces )
 
       private

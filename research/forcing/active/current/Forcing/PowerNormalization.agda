@@ -31,17 +31,17 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Extensionalities = Forcing.AtomicExtensionality.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
+  private module Extensionalities = Forcing.AtomicExtensionality.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Separation = Separations.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim
-    private module Roots = Separation.Separation
-    private module Compiled = Separation.Formulas.Compiled
-    private module Equality = Extensionalities.AtOrder B R z order
-    module Powers = PowerNames.AtParameters B R z
+    private module Separation = Separations.AtOrder.WithConstants B R z order ⊥₀ ⊥₀-rec ⊥₀-elim using ( separation-member; module Formulas; module Separation )
+    private module Roots = Separation.Separation using ( separation-root-bound; separation-root-entry; separation-root-name; separationRoot )
+    private module Compiled = Separation.Formulas.Compiled using ( mem-reading )
+    private module Equality = Extensionalities.AtOrder B R z order using ( equality-from-members )
+    module Powers = PowerNames.AtParameters B R z using ( pool; pool-intro; pool-member-name; power-root-entry; power-root-name; powerRoot )
 
     private
       memberFormula : Formula ⊥₀ 2

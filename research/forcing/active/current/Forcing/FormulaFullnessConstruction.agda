@@ -37,27 +37,27 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Families = Forcing.FormulaBooleanQuantifiers.WithOperations 𝒮 reflect realize extensional pairing separate unite power
-  private module Mixers = Forcing.BooleanMixing.WithOperations 𝒮 reflect realize extensional pairing separate unite power
-  private module Selections = Forcing.MinimalSelection.WithSeparation 𝒮 reflect separate
+  private module Families = Forcing.FormulaBooleanQuantifiers.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
+  private module Mixers = Forcing.BooleanMixing.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
+  private module Selections = Forcing.MinimalSelection.WithSeparation 𝒮 reflect separate using ( module AtOrder )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    module Quantifiers = Families.AtAlgebra lem B L Cm Kc R reading
-    module Mixing = Mixers.AtAlgebra lem B L Cm Kc R reading
-    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading
-    private module Selectors = Selections.AtOrder B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order
-    private module Logic = Forcing.Logic.AtOrder 𝒮 B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order
+    module Quantifiers = Families.AtAlgebra lem B L Cm Kc R reading using ( module WithConstants )
+    module Mixing = Mixers.AtAlgebra lem B L Cm Kc R reading using ( module Atomic; module Mixing; module OnSelection )
+    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading using ( positive-bound; module Density; module Relation )
+    private module Selectors = Selections.AtOrder B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order using ( module Conditions; module OnFamily )
+    private module Logic = Forcing.Logic.AtOrder 𝒮 B R (fst (Lattice.⊥ᴮ L)) Predicates.Relation.Order.order using ( module Regular )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     open CodedComplete Kc using ( supᴮ; sup-lub )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Pools = Quantifiers.WithConstants K ι constants
-      module Values = Pools.Values
+      module Pools = Quantifiers.WithConstants K ι constants using ( Pool; existential-value; image; image-bounded; module Logical; module Values; module WithCollection )
+      module Values = Pools.Values using ( value; value-only; value-reading; module Compiled; module Formulas )
       open Values using ( value; value-reading; value-only )
       open Values.Formulas using ( Named )
 
@@ -87,10 +87,12 @@ module WithOperations
       forceFamily : ∀ {n} → Formula K (suc n) → Vec S n → Formula S 2
       forceFamily φ γ = instantiate (forceParameters γ) (Values.Compiled.forceCode φ)
 
-      force-family-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (s p : S)
-        → ((p ∷ s ∷ []) ⊨ forceFamily φ γ) ≡ Values.Compiled.Forces φ (s ∷ γ) p
-      force-family-reading φ γ s p = instantiate-reading (forceParameters γ) (Values.Compiled.forceCode φ)
-        (p ∷ s ∷ []) (p ∷ fst (Lattice.⊥ᴮ L) ∷ R ∷ B ∷ s ∷ γ) (force-fit γ s p)
+      opaque
+       unfolding Values.Compiled.Forces
+       force-family-reading : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (s p : S)
+         → ((p ∷ s ∷ []) ⊨ forceFamily φ γ) ≡ Values.Compiled.Forces φ (s ∷ γ) p
+       force-family-reading φ γ s p = instantiate-reading (forceParameters γ) (Values.Compiled.forceCode φ)
+         (p ∷ s ∷ []) (p ∷ fst (Lattice.⊥ᴮ L) ∷ R ∷ B ∷ s ∷ γ) (force-fit γ s p)
 
       Fullness : ∀ {n} → Formula K (suc n) → Vec S n → hProp ℓ
       Fullness φ γ = ∃[ t ∶ S ] Name B t ⊓
@@ -110,9 +112,9 @@ module WithOperations
             (Logic.Regular.lower (Values.Formulas.regular φ (s ∷ γ) (push-named γ named s (source-name s hs)))
               p q hp hq (subst ⟨_⟩ (force-family-reading φ γ s p) forced))
 
-        module Selection = Selectors.OnFamily A T well (forceFamily φ γ) force-lower
-        module Mixed = Mixing.OnSelection W supported Selection.chosenFormula
-        module Branches = Mixed.WithConstants K ι constants
+        module Selection = Selectors.OnFamily A T well (forceFamily φ γ) force-lower using ( Chosen; chosen-compatible; chosen-dense; chosen-reading; chosenFormula )
+        module Mixed = Mixing.OnSelection W supported Selection.chosenFormula using ( Compatible; Selected; mixed; mixed-name; module Constructed; module WithConstants )
+        module Branches = Mixed.WithConstants K ι constants using ( branch-value-bound )
 
         private
           chosen : (s p : S) → ⟨ Mixed.Selected s p ⟩ → ⟨ Selection.Chosen s p ⟩
@@ -186,7 +188,7 @@ module WithOperations
 
       module WithWitnesses (collect : HasCollection) (wellOrders : HasWellOrder) where
 
-        private module Supported = Pools.WithCollection collect
+        private module Supported = Pools.WithCollection collect using ( supported-pool )
 
         abstract
           fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ → ⟨ Fullness φ γ ⟩
@@ -200,4 +202,4 @@ module WithOperations
               → ⟨ Support B W ⟩ → (T : S) → ⟨ WellOrder A T ⟩ → ⟨ Fullness φ γ ⟩
             witness A pool W inside supported T well = ∣ Actual.mixed , Actual.mixed-name , Actual.attained ∣₁
               where
-              module Actual = OnPool φ γ named A pool W inside supported T well
+              module Actual = OnPool φ γ named A pool W inside supported T well using ( attained; mixed; mixed-name )

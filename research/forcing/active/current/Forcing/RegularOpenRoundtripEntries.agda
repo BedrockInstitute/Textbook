@@ -18,7 +18,7 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem
+  private module Constructions = Forcing.RegularOpenNames.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 

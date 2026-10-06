@@ -41,7 +41,7 @@ module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
     𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides K ν
 
   module Model = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.WithConstants.Model
-    𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides K ν
+    𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides K ν using ( _⊨_ )
 
   abstract
     boolean-model-truth : ∀ {n} (φ : Formula K n) (γ : Vec ValidName n) (η : Vec Carrier n)
@@ -63,9 +63,9 @@ module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
         𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides K ν φ top
 
 module Sentences = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.Sentences
-  𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides
+  𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides using ( boolean-value; sentence-from-top; module Model )
 module Foundation = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.Foundation
-  𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides
+  𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides using ( HasFoundation )
 
 abstract
   pure-value-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec S n)

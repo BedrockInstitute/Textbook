@@ -21,10 +21,10 @@ import K11.SemanticTransport
 private
   A = ZFStructure.S 𝒜
   B = ZFStructure.S ℬ
-private module Source = Forcing.OrdinaryTheory 𝒜
-private module Target = Forcing.OrdinaryTheory ℬ
-private module SourcePure = FOL.Semantics.At 𝒜 ⊥₀ (⊥₀-rec {A = A})
-private module TargetPure = FOL.Semantics.At ℬ ⊥₀ (⊥₀-rec {A = B})
+private module Source = Forcing.OrdinaryTheory 𝒜 using ( module OrdinaryZFC; OrdinaryZFC )
+private module Target = Forcing.OrdinaryTheory ℬ using ( OrdinaryZFC )
+private module SourcePure = FOL.Semantics.At 𝒜 ⊥₀ ⊥₀-rec using ( _⊨_ )
+private module TargetPure = FOL.Semantics.At ℬ ⊥₀ ⊥₀-rec using ( _⊨_ )
 
 onto : (b : B) → ∥ Σ[ a ∶ A ] (f a ≡ b) ∥₁
 onto b = ∣ g b , target-roundtrip b ∣₁
@@ -36,9 +36,16 @@ pure-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec A n)
 pure-agreement φ γ = Semantics.At.agree ⊥₀ ⊥₀-rec φ γ
   ∙ cong (λ ι → FOL.Semantics.At._⊨_ ℬ ⊥₀ ι (map f γ) φ) (funExt (λ ()))
 
+SourceSentence TargetSentence : PureFormula zero → hProp ℓ
+SourceSentence φ = FOL.Semantics.At._⊨_ 𝒜 ⊥₀ ⊥₀-rec [] φ
+TargetSentence φ = FOL.Semantics.At._⊨_ ℬ ⊥₀ ⊥₀-rec [] φ
+
+pure-sentence-agreement : (φ : PureFormula zero) → SourceSentence φ ≡ TargetSentence φ
+pure-sentence-agreement φ = pure-agreement φ []
+
 module FromZFC (model : Source.OrdinaryZFC) where
 
-  private module Ground = Source.OrdinaryZFC model
+  private module Ground = Source.OrdinaryZFC model using ( axioms; equality-realizes; equality-reflects; point )
 
   equality-reflects : (b c : B) → ⟨ ZFStructure._≈ˢ_ ℬ b c ⟩ → b ≡ c
   equality-reflects b c equal = sym (target-roundtrip b)
@@ -58,5 +65,5 @@ module FromZFC (model : Source.OrdinaryZFC) where
     { point = f Ground.point
     ; equality-reflects = equality-reflects
     ; equality-realizes = equality-realizes
-    ; axioms = λ axiom → subst ⟨_⟩ (pure-agreement (zfcSentence axiom) []) (Ground.axioms axiom)
+    ; axioms = λ axiom → subst ⟨_⟩ (pure-sentence-agreement (zfcSentence axiom)) (Ground.axioms axiom)
     }

@@ -126,8 +126,8 @@ module Semantics {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
   open hPropView 𝒮
   open FOL.Semantics 𝒮 using ( module At )
-  private module Pure = At ⊥₀ (⊥₀-rec {A = S})
-  private module Literal = At S id
+  private module Pure = At ⊥₀ (⊥₀-rec {A = S}) using ( _⊨_; ⟦_⟧ )
+  private module Literal = At S id using ( _⊨_ )
 
   finiteTerm : ∀ {m n} → Vec S m → Vec S n → Term (Fin m) n → S
   finiteTerm {m} δ γ t = At.⟦_⟧ (Fin m) (λ i → lookup i δ) t γ

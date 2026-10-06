@@ -30,9 +30,9 @@ module WithOperations
   (induction : MembershipInduction)
   (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ⊔ (x ≈ˢ v)))) where
 
-  private module Recursion = Forcing.NameMapRecursion.WithInduction 𝒮 reflect realize extensional induction
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing pairing
+  private module Recursion = Forcing.NameMapRecursion.WithInduction 𝒮 reflect realize extensional induction using ( member-in; member-out )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair )
 
   abstract
     entry-out : (K x t s c : S) → ⟨ Mapped K x t ⟩ → ⟨ Entry s c t ⟩ → ⟨ MappedEntry K x s c ⟩
@@ -61,8 +61,8 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Induction.membership-induction Sets.hasPair public
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where

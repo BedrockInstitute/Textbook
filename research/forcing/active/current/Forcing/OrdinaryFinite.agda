@@ -32,11 +32,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasPair; hasSeparation; hasUnion; hasReplacement )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( inductive-successor; inductive-zero; natural-unique; no-self-member; omega-natural; successor; successor-spec; zero-set; ω )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( omega-ordinal )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds; inclusion; restrict; module Defined )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( insert; insert-reading )
   open Operations public using ( insert; insert-reading )
 
   private
@@ -58,7 +58,7 @@ module FromTheory
     private
       Y = insert X a
       m = Naturals.successor n
-    private module Graph = Functions.Defined Y m (insertFormula a n F)
+    private module Graph = Functions.Defined Y m (insertFormula a n F) using ( entry-reading; function; graph )
     private
       original = fst injection
 

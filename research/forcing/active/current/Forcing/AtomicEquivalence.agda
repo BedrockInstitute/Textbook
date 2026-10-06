@@ -89,16 +89,15 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  module Supports = Names.WithOperations pairing unite
-  module Relations = Forcing.Relations.WithOperations 𝒮 reflect realize pairing separate unite power
-  module Locality = Forcing.AtomicLocality.WithOperations 𝒮 reflect realize pairing separate unite power
+  module Supports = Names.WithOperations pairing unite using ( common-support; name-empty )
+  module Relations = Forcing.Relations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module FromFormula )
+  module Locality = Forcing.AtomicLocality.WithOperations 𝒮 reflect realize pairing separate unite power using ( module OnClosedNames )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Lower; Neg; below-refl; below-trans; dense-intro )
     open Conditions using ( below-refl; below-trans )
-    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
-
+    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower; module ForNames; membership-dense )
     unfold : (p s t : S) → ⟨ Name B s ⟩ → ⟨ Name B t ⟩
       → EqForce B R z p s t
         ≡ ((p ∈ˢ B) ⊓ (EqMatch false B R z p s t ⊓ EqMatch true B R z p t s))
@@ -112,7 +111,7 @@ module WithOperations
     equality-lower s t hs ht = Instance.equality-lower
       where
       module Instance = Regularity.ForNames s t (λ p → unfold p s t hs ht)
-        (Names.name-weights B s hs) (Names.name-weights B t ht)
+        (Names.name-weights B s hs) (Names.name-weights B t ht) using ( equality-dense; equality-lower )
 
     equality-dense : (s t : S) → ⟨ Name B s ⟩ → ⟨ Name B t ⟩ → (p : S)
       → ⟨ p ∈ˢ B ⟩ → ⟨ Conditions.Dense (λ q → EqForce B R z q s t) p ⟩
@@ -120,7 +119,7 @@ module WithOperations
     equality-dense s t hs ht = Instance.equality-dense
       where
       module Instance = Regularity.ForNames s t (λ p → unfold p s t hs ht)
-        (Names.name-weights B s hs) (Names.name-weights B t ht)
+        (Names.name-weights B s hs) (Names.name-weights B t ht) using ( equality-dense; equality-lower )
 
     module OnSupport (A : S) (supported : ⟨ Support B A ⟩) where
 
@@ -130,9 +129,9 @@ module WithOperations
       as-name : (s : S) → ⟨ s ∈ˢ A ⟩ → ⟨ Name B s ⟩
       as-name s hs = ∣ A , hs , supported ∣₁
 
-      module Diagonal = Relations.FromFormula B A diagonalFormula
-      module Flip = Relations.FromFormula B A (flipFormula B R z)
-      module Compose = Relations.FromFormula B A (compositionFormula B R z)
+      module Diagonal = Relations.FromFormula B A diagonalFormula using ( rel-reading; relation )
+      module Flip = Relations.FromFormula B A (flipFormula B R z) using ( rel-reading; relation )
+      module Compose = Relations.FromFormula B A (compositionFormula B R z) using ( rel-reading; relation )
 
       flip-rel : (p s t : S) → Rel Flip.relation p s t
         ≡ ((p ∈ˢ B) ⊓ ((s ∈ˢ A) ⊓ ((t ∈ˢ A) ⊓ EqForce B R z p t s)))

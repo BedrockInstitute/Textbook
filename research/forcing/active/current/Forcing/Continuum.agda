@@ -64,11 +64,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem
-  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models lem
-  private module Cantor = Forcing.Cantor.FromTheory 𝒮 reflect realize models
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( natural-unique; omega-natural; ω )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( omega-ordinal )
+  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem using ( cardinal-above; hartogs; hartogs-law; hartogs-unique; not-injection )
+  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models lem using ( compose-le; hartogs-dichotomy; order-injection )
+  private module Cantor = Forcing.Cantor.FromTheory 𝒮 reflect realize models using ( no-power-injection; power; power-law; power-unique )
 
   bounds-imply-continuum : (ω P H : S) → ⟨ NaturalNumbers ω ⟩ → ⟨ Power P ω ⟩
     → ⟨ Hartogs H ω ⟩ → ⟨ CardinalLE P H ⟩ → ⟨ Continuum ⟩
@@ -142,6 +142,6 @@ module FromTheory
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasChoice )
   open FromTheory equality-reflects equality-realizes
     (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) Sets.hasChoice lem public

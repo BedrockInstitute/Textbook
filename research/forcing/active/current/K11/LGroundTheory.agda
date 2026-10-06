@@ -59,8 +59,8 @@ import K10.LOrdinaryZFC
 import K11.LCountableTransitive
 
 module Ground = K11.LCountableTransitive {ℓ} lem
-module Theory = Forcing.OrdinaryTheory Ground.structure
-private module ActualL = K10.LOrdinaryZFC {ℓ} lem
+module Theory = Forcing.OrdinaryTheory Ground.structure using ( ModelsZF; ModelsZFC; OrdinaryZFC )
+private module ActualL = K10.LOrdinaryZFC {ℓ} lem using ( modelsZF; modelsZFC )
 
 open hPropView Ground.structure
 
@@ -93,46 +93,30 @@ abstract
     ; axioms = modelsZFC
     }
 
-module Naturals = Forcing.OrdinaryNaturals.FromZFC Ground.structure ordinaryZFC
-module BoundedInduction = Forcing.BoundedInduction.FromZFC Ground.structure ordinaryZFC lem
-module Induction = Forcing.OrdinaryInduction.FromZFC Ground.structure ordinaryZFC lem
-module Choice = Forcing.OrdinaryChoice.FromZFC Ground.structure ordinaryZFC
-module Ordinals = Forcing.OrdinaryOrdinals.FromZFC Ground.structure ordinaryZFC lem
-module OrderInduction = Forcing.WellOrderInduction.FromZFC Ground.structure ordinaryZFC lem
-module OrderRecursion = Forcing.WellOrderRecursion.FromZFC Ground.structure ordinaryZFC lem
-module OrderTypes = Forcing.WellOrderCollapse.FromZFC Ground.structure ordinaryZFC lem
+module Naturals = Forcing.OrdinaryNaturals.FromZFC Ground.structure ordinaryZFC using ( omega-natural; omega-transitive; ω; natural-unique )
+module BoundedInduction = Forcing.BoundedInduction.FromZFC Ground.structure ordinaryZFC lem using ( formula-induction )
+module Induction = Forcing.OrdinaryInduction.FromZFC Ground.structure ordinaryZFC lem using ( membership-induction )
+module Choice = Forcing.OrdinaryChoice.FromZFC Ground.structure ordinaryZFC using ( hasFamilyChoice; hasSelectors )
+module Ordinals = Forcing.OrdinaryOrdinals.FromZFC Ground.structure ordinaryZFC lem using ( member-ordinal; membership-graph; omega-coded-well-order; omega-ordinal )
+module OrderInduction = Forcing.WellOrderInduction.FromZFC Ground.structure ordinaryZFC lem using ( formula-induction )
+module OrderRecursion = Forcing.WellOrderRecursion.FromZFC Ground.structure ordinaryZFC lem using ( module On )
+module OrderTypes = Forcing.WellOrderCollapse.FromZFC Ground.structure ordinaryZFC lem using ( module On )
 module Functions = Forcing.SetFunctions.FromZFC Ground.structure ordinaryZFC
-module Hartogs = Forcing.OrdinaryHartogs.FromZFC Ground.structure ordinaryZFC lem
-module Enumerations = Forcing.OrdinalEnumeration.FromZFC Ground.structure ordinaryZFC lem
-module WellOrders = Forcing.OrdinaryWellOrder.FromZFC Ground.structure ordinaryZFC lem
-module Cardinals = Forcing.OrdinaryCardinals.FromZFC Ground.structure ordinaryZFC lem
-module Cantor = Forcing.Cantor.FromZFC Ground.structure ordinaryZFC
-module Continuum = Forcing.Continuum.FromZFC Ground.structure ordinaryZFC lem
+module Hartogs = Forcing.OrdinaryHartogs.FromZFC Ground.structure ordinaryZFC lem using ( cardinal-above; hartogs; hartogs-cardinal; hartogs-law; not-injection; hartogs-unique )
+module Enumerations = Forcing.OrdinalEnumeration.FromZFC Ground.structure ordinaryZFC lem using ( hasEnumerations )
+module WellOrders = Forcing.OrdinaryWellOrder.FromZFC Ground.structure ordinaryZFC lem using ( hasWellOrder )
+module Cardinals = Forcing.OrdinaryCardinals.FromZFC Ground.structure ordinaryZFC lem using ( hartogs-successor )
+module Cantor = Forcing.Cantor.FromZFC Ground.structure ordinaryZFC using ( no-power-injection; power; power-law )
+module Continuum = Forcing.Continuum.FromZFC Ground.structure ordinaryZFC lem using ( continuum-equivalence )
 module Finite = Forcing.OrdinaryFinite.FromZFC Ground.structure ordinaryZFC lem
-module PartialFunctions = Forcing.PartialFunctions.FromZFC Ground.structure ordinaryZFC lem
-module SubsetOrder = Forcing.SubsetOrder.FromZFC Ground.structure ordinaryZFC
-module FiniteFunctionOrder = Forcing.FiniteFunctionOrder.FromZFC Ground.structure ordinaryZFC lem
-module Cohen = Forcing.Cohen.FromZFC Ground.structure ordinaryZFC lem
-module OmegaCardinal = Forcing.OmegaCardinal.FromZFC Ground.structure ordinaryZFC lem
-module Uniformization = Forcing.Uniformization.FromZFC Ground.structure ordinaryZFC
-module FiniteAvoidance = Forcing.FiniteAvoidance.FromZFC Ground.structure ordinaryZFC lem
-module FiniteDeletion = Forcing.FiniteDeletion.FromZFC Ground.structure ordinaryZFC lem
-module FiniteInduction = Forcing.FiniteInduction.FromZFC Ground.structure ordinaryZFC lem
-module FiniteUnions = Forcing.FiniteUnions.FromZFC Ground.structure ordinaryZFC lem
-module Fibers = Forcing.Fibers.FromZFC Ground.structure ordinaryZFC
-module SurjectionBounds = Forcing.SurjectionBounds.FromZFC Ground.structure ordinaryZFC
-module UnionBounds = Forcing.UnionBounds.FromZFC Ground.structure ordinaryZFC
-module CoverBounds = Forcing.CoverBounds.FromZFC Ground.structure ordinaryZFC
-module ProductBounds = Forcing.ProductBounds.FromZFC Ground.structure ordinaryZFC
-module FiniteProducts = Forcing.FiniteProducts.FromZFC Ground.structure ordinaryZFC lem
-module FiniteInitialOrder = Forcing.FiniteInitialOrder.FromZFC Ground.structure ordinaryZFC lem
-module CanonicalPairOrder = Forcing.CanonicalPairOrder.FromZFC Ground.structure ordinaryZFC
-module OmegaProducts = Forcing.OmegaProducts.FromZFC Ground.structure ordinaryZFC lem
-module CountableBounds = Forcing.CountableBounds.FromZFC Ground.structure ordinaryZFC lem
-module PartialFunctionCCC = Forcing.PartialFunctionCCC.FromZFC Ground.structure ordinaryZFC lem
-module CohenCCC = Forcing.CohenCCC.FromZFC Ground.structure ordinaryZFC lem
-module CohenCoordinates = Forcing.CohenCoordinates.FromZFC Ground.structure ordinaryZFC lem
+module Cohen = Forcing.Cohen.FromZFC Ground.structure ordinaryZFC lem using ( zero-bit; zero-member; one-bit; bits )
+module OmegaCardinal = Forcing.OmegaCardinal.FromZFC Ground.structure ordinaryZFC lem using ( omega-cardinal )
+module FiniteProducts = Forcing.FiniteProducts.FromZFC Ground.structure ordinaryZFC lem using ( module OnNaturals; cartesian )
+module OmegaProducts = Forcing.OmegaProducts.FromZFC Ground.structure ordinaryZFC lem using ( cartesian; module OnNaturals )
+module CountableBounds = Forcing.CountableBounds.FromZFC Ground.structure ordinaryZFC lem using ( module OnNaturals; cartesian; union )
+module CohenCCC = Forcing.CohenCCC.FromZFC Ground.structure ordinaryZFC lem using ( module OnCardinal )
+module CohenCoordinates = Forcing.CohenCoordinates.FromZFC Ground.structure ordinaryZFC lem using ( module OnCardinal )
 module CheckForcing = Forcing.CheckForcing.FromZFC Ground.structure ordinaryZFC lem
 module GroundEmbedding = Forcing.GroundEmbedding.FromZFC Ground.structure ordinaryZFC lem
 module GenericFunction = Forcing.GenericFunction.FromZFC Ground.structure ordinaryZFC lem
-module CohenFamily = Forcing.CohenFamily.FromZFC Ground.structure ordinaryZFC lem
+module CohenFamily = Forcing.CohenFamily.FromZFC Ground.structure ordinaryZFC lem using ( module OnCardinal )

@@ -32,10 +32,9 @@ module Conditions = Forcing.AtomicValueGraphs.WithSeparation 𝒮ʟ
 open Conditions public
   using ( equalityConditions; equalityConditions-reading; membershipConditions; membershipConditions-reading )
 
-module ValueGraphs = Conditions
 
 module Locality = Forcing.AtomicLocality.WithOperations 𝒮ʟ reflect realize
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( module OnClosedNames )
 
 module ForSets (s t : S) where
 
@@ -63,16 +62,16 @@ module ForSets (s t : S) where
 supports : (s t : S) → ⟨ Supports s t ⟩
 supports s t = ∣ Sets.support , Sets.support-closed , Sets.left-supported , Sets.right-supported ∣₁
   where
-  module Sets = ForSets s t
+  module Sets = ForSets s t using ( left-supported; right-supported; support; support-closed )
 
 module Recursive = Forcing.AtomicAgreement.WithOperations 𝒮ʟ reflect realize
-  hasPairL hasSeparationL hasUnionL hasPowerL regularityL supports
+  hasPairL hasSeparationL hasUnionL hasPowerL regularityL supports using ( module AtOrder )
 
 module ForNames (B R z s t : S) where
 
   open ForSets s t public
-  module Equation = Locality.OnClosedNames B R z support support-closed
-  module Agreement = Recursive.AtOrder B R z
+  module Equation = Locality.OnClosedNames B R z support support-closed using ( eqForce-unfold )
+  module Agreement = Recursive.AtOrder B R z using ( equality-agreement; module Evaluation )
 
   eqForce-unfold : (p : S) → EqForce B R z p s t
     ≡ ((p ∈ˢ B) ⊓ (EqMatch false B R z p s t ⊓ EqMatch true B R z p t s))

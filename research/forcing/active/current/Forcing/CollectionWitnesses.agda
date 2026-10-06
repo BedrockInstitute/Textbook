@@ -91,12 +91,14 @@ module WithOperations
           forceFormula : ∀ {m} → Fin m → Fin m → Fin m → Formula S m
           forceFormula v a p = instantiate (forceParameters v a p) (Compiled.forceCode φ)
 
-          force-formula-reading : ∀ {m} (v a p : Fin m) (γ : Vec S m)
-            → (γ ⊨ forceFormula v a p)
-              ≡ Compiled.Forces φ (lookup v γ ∷ lookup a γ ∷ η) (lookup p γ)
-          force-formula-reading v a p γ = instantiate-reading (forceParameters v a p)
-            (Compiled.forceCode φ) γ
-            (lookup p γ ∷ z ∷ R ∷ B ∷ lookup v γ ∷ lookup a γ ∷ η) (force-fits v a p γ)
+          opaque
+           unfolding Compiled.Forces
+           force-formula-reading : ∀ {m} (v a p : Fin m) (γ : Vec S m)
+             → (γ ⊨ forceFormula v a p)
+               ≡ Compiled.Forces φ (lookup v γ ∷ lookup a γ ∷ η) (lookup p γ)
+           force-formula-reading v a p γ = instantiate-reading (forceParameters v a p)
+             (Compiled.forceCode φ) γ
+             (lookup p γ ∷ z ∷ R ∷ B ∷ lookup v γ ∷ lookup a γ ∷ η) (force-fits v a p γ)
 
           namedParameters : ∀ {m} → Fin m → Fin 2 → Term S m
           namedParameters v zero = var v

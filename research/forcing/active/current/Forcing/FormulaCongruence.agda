@@ -32,13 +32,13 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    module Equality = Equivalence.AtOrder B R z order
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z
+    module Equality = Equivalence.AtOrder B R z order using ( equality-lower; membership-left; membership-right; reflexive; symmetric; transitive )
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Neg; below-refl; below-trans )
+    module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Code; all-reading; empty-constants; neg-reading; module WithConstants )
 
     Local : S → (S → hProp ℓ) → (S → hProp ℓ) → Type (ℓ-suc ℓ)
     Local p P Q = (q : S) → ⟨ Below B R z q p ⟩ → P q ≡ Q q
@@ -116,7 +116,7 @@ module WithOperations
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
       module Compiled = Codes.WithConstants K ι
-      private module Source = At K ι
+      private module Source = At K ι using ( ⟦_⟧ )
 
       Named : ∀ {n} → Vec S n → Type ℓ
       Named {n} γ = (i : Fin n) → ⟨ Name B (lookup i γ) ⟩
@@ -159,52 +159,54 @@ module WithOperations
             (term-lower t γ δ left right p hp equal q hq) (term-lower u γ δ left right p hp equal q hq)
           ∙ sym (Compiled.mem-reading t u δ q)
 
-      forces-congr-below : ∀ {n} (φ : Formula K n) (γ δ : Vec S n) → Named γ → Named δ
-        → (p : S) → ⟨ p ∈ˢ B ⟩ → Equated p γ δ
-        → Local p (Compiled.Forces φ γ) (Compiled.Forces φ δ)
-      forces-congr-below (t ∈̇ u) γ δ left right p hp equal = membership-local t u γ δ left right p hp equal
-      forces-congr-below (t ≐ u) γ δ left right p hp equal q hq = Compiled.eq-reading t u γ q
-        ∙ equality-congr q (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ) (Source.⟦ t ⟧ δ) (Source.⟦ u ⟧ δ)
-          (term-name t γ left) (term-name u γ left) (term-name t δ right) (term-name u δ right)
-          (term-lower t γ δ left right p hp equal q hq) (term-lower u γ δ left right p hp equal q hq)
-        ∙ sym (Compiled.eq-reading t u δ q)
-      forces-congr-below (φ ∧̇ ψ) γ δ left right p hp equal = conjunction-code p
-        (Compiled.forceCode φ) (Compiled.forceCode ψ) γ δ
-        (forces-congr-below φ γ δ left right p hp equal) (forces-congr-below ψ γ δ left right p hp equal)
-      forces-congr-below (φ ∨̇ ψ) γ δ left right p hp equal = negative-code p hp
-        (negCode (Compiled.forceCode φ) ∧̇ negCode (Compiled.forceCode ψ)) γ δ
-        (conjunction-code p (negCode (Compiled.forceCode φ)) (negCode (Compiled.forceCode ψ)) γ δ
-          (negative-code p hp (Compiled.forceCode φ) γ δ (forces-congr-below φ γ δ left right p hp equal))
-          (negative-code p hp (Compiled.forceCode ψ) γ δ (forces-congr-below ψ γ δ left right p hp equal)))
-      forces-congr-below (φ ⇒̇ ψ) γ δ left right p hp equal = implication-code p hp
-        (Compiled.forceCode φ) (Compiled.forceCode ψ) γ δ
-        (forces-congr-below φ γ δ left right p hp equal) (forces-congr-below ψ γ δ left right p hp equal)
-      forces-congr-below ⊥̇ γ δ left right p hp equal q hq = refl
-      forces-congr-below (∃̇ φ) γ δ left right p hp equal = exists-code p hp (Compiled.forceCode φ) γ δ
-        (λ x hx → forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
-          p hp (push-equated p hp γ δ equal x hx))
-      forces-congr-below (∀̇ φ) γ δ left right p hp equal = all-code p (Compiled.forceCode φ) γ δ
-        (λ x hx → forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
-          p hp (push-equated p hp γ δ equal x hx))
-      forces-congr-below (∀̇∈ t φ) γ δ left right p hp equal = all-code p
-        (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) γ δ
-        (λ x hx → implication-code p hp (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (x ∷ γ) (x ∷ δ)
-          (membership-local (var zero) (Compiled.weaken t) (x ∷ γ) (x ∷ δ)
-            (push-named γ left x hx) (push-named δ right x hx) p hp (push-equated p hp γ δ equal x hx))
-          (forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
-            p hp (push-equated p hp γ δ equal x hx)))
-      forces-congr-below (∃̇∈ t φ) γ δ left right p hp equal = exists-code p hp
-        (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) γ δ
-        (λ x hx → conjunction-code p (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
-          (x ∷ γ) (x ∷ δ)
-          (membership-local (var zero) (Compiled.weaken t) (x ∷ γ) (x ∷ δ)
-            (push-named γ left x hx) (push-named δ right x hx) p hp (push-equated p hp γ δ equal x hx))
-          (forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
-            p hp (push-equated p hp γ δ equal x hx)))
+      opaque
+       unfolding Compiled.Forces
+       forces-congr-below : ∀ {n} (φ : Formula K n) (γ δ : Vec S n) → Named γ → Named δ
+         → (p : S) → ⟨ p ∈ˢ B ⟩ → Equated p γ δ
+         → Local p (Compiled.Forces φ γ) (Compiled.Forces φ δ)
+       forces-congr-below (t ∈̇ u) γ δ left right p hp equal = membership-local t u γ δ left right p hp equal
+       forces-congr-below (t ≐ u) γ δ left right p hp equal q hq = Compiled.eq-reading t u γ q
+         ∙ equality-congr q (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ) (Source.⟦ t ⟧ δ) (Source.⟦ u ⟧ δ)
+           (term-name t γ left) (term-name u γ left) (term-name t δ right) (term-name u δ right)
+           (term-lower t γ δ left right p hp equal q hq) (term-lower u γ δ left right p hp equal q hq)
+         ∙ sym (Compiled.eq-reading t u δ q)
+       forces-congr-below (φ ∧̇ ψ) γ δ left right p hp equal = conjunction-code p
+         (Compiled.forceCode φ) (Compiled.forceCode ψ) γ δ
+         (forces-congr-below φ γ δ left right p hp equal) (forces-congr-below ψ γ δ left right p hp equal)
+       forces-congr-below (φ ∨̇ ψ) γ δ left right p hp equal = negative-code p hp
+         (negCode (Compiled.forceCode φ) ∧̇ negCode (Compiled.forceCode ψ)) γ δ
+         (conjunction-code p (negCode (Compiled.forceCode φ)) (negCode (Compiled.forceCode ψ)) γ δ
+           (negative-code p hp (Compiled.forceCode φ) γ δ (forces-congr-below φ γ δ left right p hp equal))
+           (negative-code p hp (Compiled.forceCode ψ) γ δ (forces-congr-below ψ γ δ left right p hp equal)))
+       forces-congr-below (φ ⇒̇ ψ) γ δ left right p hp equal = implication-code p hp
+         (Compiled.forceCode φ) (Compiled.forceCode ψ) γ δ
+         (forces-congr-below φ γ δ left right p hp equal) (forces-congr-below ψ γ δ left right p hp equal)
+       forces-congr-below ⊥̇ γ δ left right p hp equal q hq = refl
+       forces-congr-below (∃̇ φ) γ δ left right p hp equal = exists-code p hp (Compiled.forceCode φ) γ δ
+         (λ x hx → forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
+           p hp (push-equated p hp γ δ equal x hx))
+       forces-congr-below (∀̇ φ) γ δ left right p hp equal = all-code p (Compiled.forceCode φ) γ δ
+         (λ x hx → forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
+           p hp (push-equated p hp γ δ equal x hx))
+       forces-congr-below (∀̇∈ t φ) γ δ left right p hp equal = all-code p
+         (impCode (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)) γ δ
+         (λ x hx → implication-code p hp (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (x ∷ γ) (x ∷ δ)
+           (membership-local (var zero) (Compiled.weaken t) (x ∷ γ) (x ∷ δ)
+             (push-named γ left x hx) (push-named δ right x hx) p hp (push-equated p hp γ δ equal x hx))
+           (forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
+             p hp (push-equated p hp γ δ equal x hx)))
+       forces-congr-below (∃̇∈ t φ) γ δ left right p hp equal = exists-code p hp
+         (Compiled.memCode (var zero) (Compiled.weaken t) ∧̇ Compiled.forceCode φ) γ δ
+         (λ x hx → conjunction-code p (Compiled.memCode (var zero) (Compiled.weaken t)) (Compiled.forceCode φ)
+           (x ∷ γ) (x ∷ δ)
+           (membership-local (var zero) (Compiled.weaken t) (x ∷ γ) (x ∷ δ)
+             (push-named γ left x hx) (push-named δ right x hx) p hp (push-equated p hp γ δ equal x hx))
+           (forces-congr-below φ (x ∷ γ) (x ∷ δ) (push-named γ left x hx) (push-named δ right x hx)
+             p hp (push-equated p hp γ δ equal x hx)))
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

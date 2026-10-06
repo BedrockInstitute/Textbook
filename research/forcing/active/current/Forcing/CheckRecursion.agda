@@ -105,11 +105,11 @@ module WithInduction
     (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
     (collect : HasCollection) where
 
-    private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-    private module Pairing = Equality.WithPairing pairing
-    private module Sets = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite
-    private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite
-    private module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power
+    private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( module WithPairing )
+    private module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair; unordered; unordered-pair )
+    private module Sets = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite using ( entry-range; range; range-reading; union; union-reading )
+    private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize pairing separate unite using ( insert; insert-reading; inserted-entry; union-entry-in; union-entry-out )
+    private module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power using ( cartesian; cartesian-reading )
 
     open Graphs public using ( union-entry-out; union-entry-in )
 

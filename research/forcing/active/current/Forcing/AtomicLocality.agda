@@ -51,17 +51,17 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  module Pairing = Equality.WithPairing pairing
-  module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power
-  module Closure = Forcing.AtomicClosure.WithOperations 𝒮 separate unite power
+  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; triple-injective; module WithPairing )
+  module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair; triple; triple-spec; unordered; unordered-pair; unordered-spec; module WithExtensionality )
+  module Products = Forcing.Products.WithOperations 𝒮 reflect realize pairing separate unite power using ( cartesian; cartesian-law; cartesian-reading; tripleCarrier-components; tripleCarrier-in; module Equality; module Pairing; tripleCarrier )
+  module Closure = Forcing.AtomicClosure.WithOperations 𝒮 separate unite power using ( module Bounded )
 
   module OnClosedNames (B R z A : S) (closed : ⟨ ClosedNames A ⟩) where
 
     X : S
     X = Products.tripleCarrier B A
 
-    module Maximum = Closure.Bounded B R z X
+    module Maximum = Closure.Bounded B R z X using ( fixed; greatest-bisim; maximum; maximum-bisim; maximum-bounded )
     open Maximum using ( maximum; maximum-bounded; maximum-bisim; greatest-bisim; fixed )
 
     carrier-in : (q p s t : S) → ⟨ p ∈ˢ B ⟩ → ⟨ s ∈ˢ A ⟩ → ⟨ t ∈ˢ A ⟩
@@ -178,5 +178,5 @@ module WithOperations
   support-independent B R z A A′ closed closed′ p s t hp hs ht hs′ ht′ =
     sym (Left.eqForce-local p s t hp hs ht) ∙ Right.eqForce-local p s t hp hs′ ht′
     where
-    module Left = OnClosedNames B R z A closed
-    module Right = OnClosedNames B R z A′ closed′
+    module Left = OnClosedNames B R z A closed using ( eqForce-local )
+    module Right = OnClosedNames B R z A′ closed′ using ( eqForce-local )

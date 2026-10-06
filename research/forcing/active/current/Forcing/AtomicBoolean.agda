@@ -37,11 +37,11 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Sets = Forcing.AtomicValueGraphs.WithSeparation 𝒮 extensional separate
+  module Sets = Forcing.AtomicValueGraphs.WithSeparation 𝒮 extensional separate using ( equalityConditions; equalityConditions-bounded; equalityConditions-reading; membershipConditions; membershipConditions-bounded; membershipConditions-reading )
   module Locality = Forcing.AtomicLocality.WithOperations 𝒮 reflect realize
-    pairing separate unite power
-  module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  module Supports = Names.WithOperations pairing unite
+    pairing separate unite power using ( module OnClosedNames )
+  module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; name-weights; support-closed; module WithOperations )
+  module Supports = Names.WithOperations pairing unite using ( common-support )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
@@ -49,9 +49,9 @@ module WithOperations
 
     open Lattice L
     open CodedComplete Kc
-    module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc
-    module Relation = Density.AtRelation R reading
-    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R (fst ⊥ᴮ) Relation.Order.order
+    module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
+    module Relation = Density.AtRelation R reading using ( below-nonzero; below-order; dense-bound; positive-below; module OnSet; module Order )
+    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R (fst ⊥ᴮ) Relation.Order.order using ( membership-dense; membership-lower; module ForNames )
 
     equalitySet : S → S → S
     equalitySet = Sets.equalityConditions B R (fst ⊥ᴮ)
@@ -78,20 +78,20 @@ module WithOperations
       where
       module Realization = Relation.OnSet (membershipSet s t) (membershipSet-bounded s t)
         (λ p → MemForce B R (fst ⊥ᴮ) p s t)
-        (λ p → Sets.membershipConditions-reading B R (fst ⊥ᴮ) s t (fst p))
+        (λ p → Sets.membershipConditions-reading B R (fst ⊥ᴮ) s t (fst p)) using ( regular-reading )
 
     module OnClosedNames (A : S) (closed : ⟨ ClosedNames A ⟩) where
 
-      module Equation = Locality.OnClosedNames B R (fst ⊥ᴮ) A closed
+      module Equation = Locality.OnClosedNames B R (fst ⊥ᴮ) A closed using ( eqForce-unfold )
 
       module ForNames (s t : S) (hs : ⟨ s ∈ˢ A ⟩) (ht : ⟨ t ∈ˢ A ⟩)
         (left-weights : ⟨ WeightsIn B s ⟩) (right-weights : ⟨ WeightsIn B t ⟩) where
 
         module Regular = Regularity.ForNames s t
-          (λ p → Equation.eqForce-unfold p s t hs ht) left-weights right-weights
+          (λ p → Equation.eqForce-unfold p s t hs ht) left-weights right-weights using ( equality-dense; equality-lower )
         module Realization = Relation.OnSet (equalitySet s t) (equalitySet-bounded s t)
           (λ p → EqForce B R (fst ⊥ᴮ) p s t)
-          (λ p → Sets.equalityConditions-reading B R (fst ⊥ᴮ) s t (fst p))
+          (λ p → Sets.equalityConditions-reading B R (fst ⊥ᴮ) s t (fst p)) using ( regular-reading )
 
         equality-reading : (p : Pt B)
           → (p ≤ᴮ equality s t) ≡ EqForce B R (fst ⊥ᴮ) (fst p) s t

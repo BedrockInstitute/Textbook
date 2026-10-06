@@ -454,8 +454,8 @@ module Over (𝔓 : Presentation) where
 
 
   module _ (c c′ : CertifiedCompletion) where
-    module C = Theory c
-    module D = Theory c′
+    module C = Theory c using ( B; _⊓ᴮ_; below; below-spec; below-sub; boolean; complete; dense-form; disjoint-of-≤; i; i-compat←; i-compat→; i-mono; i-pos; iImage; iImage-spec; iImage-sub; lattice; nontrivial; positiveᴮ; recover; semantic-order; sup-lub; sup-ub; supᴮ; ¬ᴮ_; ≤¬→⊓⊥; ≤→⊓; ≤⊥→≡⊥; ⊓-glb; ⊓-lb₁; ⊓-lb₂; ⊤-greatest; ⊤-positive; ⊤ᴮ; ⊥-as-≤; ⊥ᴮ )
+    module D = Theory c′ using ( B; _⊓ᴮ_; i; i-compat←; i-pos; iImage; iImage-spec; iImage-sub; semantic-order; sup-lub; sup-ub; supᴮ; ¬ᴮ_; ≤¬→⊓⊥; ⊓-idem; ⊓⊥→≤¬; ⊥ᴮ )
 
     compare : Pt C.B → Pt D.B
     compare b = D.supᴮ (D.iImage (C.below b))
@@ -575,8 +575,8 @@ module Over (𝔓 : Presentation) where
 
 
   module _ (c c′ : CertifiedCompletion) where
-    module G = Theory c
-    module H = Theory c′
+    module G = Theory c using ( B; i )
+    module H = Theory c′ using ( B; i )
 
     compare-unique :
         (f : Pt G.B → Pt H.B) (g : Pt H.B → Pt G.B)
@@ -605,8 +605,8 @@ module Over (𝔓 : Presentation) where
 
 
   module _ (c c′ : CertifiedCompletion) (lem : LEM ℓ) where
-    module E = Theory c
-    module F = Theory c′
+    module E = Theory c using ( B; _⊓ᴮ_; _⊔ᴮ_; ¬-⊓; ¬-⊔; ¬ᴮ_; ⊓-glb; ⊓-lb₁; ⊓-lb₂; ⊔-lub; ⊔-ub₁; ⊔-ub₂; ⊤-greatest; ⊤ᴮ; ⊥-least; ⊥ᴮ )
+    module F = Theory c′ using ( _⊓ᴮ_; _⊔ᴮ_; complement-unique; ¬-⊓; ¬-⊔; ¬ᴮ_; ⊓-glb; ⊓-lb₁; ⊓-lb₂; ⊔-lub; ⊔-ub₁; ⊔-ub₂; ⊤-greatest; ⊤ᴮ; ⊥-least; ⊥ᴮ )
 
     compare-⊓ : (u v : Pt E.B)
       → compare c c′ (u E.⊓ᴮ v) ≡ ((compare c c′ u) F.⊓ᴮ (compare c c′ v))
@@ -689,8 +689,8 @@ module Over (𝔓 : Presentation) where
 module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
                (sep : Separation) where
 
-  module P = Over 𝔓
-  module C = P.Theory c
+  module P = Over 𝔓 using ( CertifiedCompletion; Embedding; _≼_; carrier; compatible; module Theory )
+  module C = P.Theory c using ( B; _⊓ᴮ_; below; below-spec; below-sub; boolean; complete; dense-form; disjoint-of-≤; i; i-compat←; i-compat→; i-mono; i-pos; iImage; iImage-spec; iImage-sub; lattice; nontrivial; positiveᴮ; recover; semantic-order; sup-lub; sup-ub; supᴮ; ¬ᴮ_; ≤¬→⊓⊥; ≤→⊓; ≤⊥→≡⊥; ⊓-glb; ⊓-lb₁; ⊓-lb₂; ⊤-greatest; ⊤-positive; ⊤ᴮ; ⊥-as-≤; ⊥ᴮ )
 
 
   botCode : S
@@ -725,7 +725,7 @@ module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
     ; ≼-trans   = ⊆ˢ-trans
     ; inhabited = ∣ fromEl C.⊤ᴮ C.⊤-positive ∣₁ }
 
-  module Q = Over B⁺
+  module Q = Over B⁺ using ( CertifiedCompletion; Embedding; Top; _≼_; carrier; compatible; incompatible; separative; module Theory )
 
 
   B⁺-separative : Q.separative
@@ -898,8 +898,8 @@ module Nonzero (𝔓 : Presentation) (c : Over.CertifiedCompletion 𝔓)
 
 module Maps (𝔓 𝔔 : Presentation) where
 
-  module P = Over 𝔓
-  module Q = Over 𝔔
+  module P = Over 𝔓 using ( CertifiedCompletion; Embedding; _≼_; carrier; compatible; module Theory )
+  module Q = Over 𝔔 using ( CertifiedCompletion; Embedding; Top; _≼_; carrier; compatible; incompatible; separative; module Theory )
 
   record DenseMap : Type (ℓ-suc ℓ) where
     field
@@ -967,9 +967,9 @@ _∘ᴰ_ {𝔓} {𝔔} {ℛ} g f = record
       F.preimage-spec (G.preimage e) (G.preimage-sub e h) p
       ∙ G.preimage-spec e h (F.map p) }
   where
-    module F = Maps.DenseMap {𝔓} {𝔔} f
-    module G = Maps.DenseMap {𝔔} {ℛ} g
-    module R = Over ℛ
+    module F = Maps.DenseMap {𝔓} {𝔔} f using ( compat←; compat→; dense; image; image-spec; image-sub; map; mono; preimage; preimage-spec; preimage-sub )
+    module G = Maps.DenseMap {𝔔} {ℛ} g using ( compat←; compat→; dense; image; image-spec; image-sub; map; mono; preimage; preimage-spec; preimage-sub )
+    module R = Over ℛ using ( _≼_; ≼-trans )
 
     dns : (r : Pt (Over.carrier ℛ))
         → ⟨ ⋁ (Pt (Over.carrier 𝔓)) (λ p → G.map (F.map p) R.≼ r) ⟩
@@ -1016,10 +1016,10 @@ _∘ᴰ_ {𝔓} {𝔔} {ℛ} g f = record
 module Transport (𝔓 𝔔 : Presentation) (m : Maps.DenseMap 𝔓 𝔔)
                  (c : Over.CertifiedCompletion 𝔔) where
 
-  module P = Over 𝔓
-  module Q = Over 𝔔
-  module M = Maps.DenseMap {𝔓} {𝔔} m
-  module C = Q.Theory c
+  module P = Over 𝔓 using ( CertifiedCompletion; Embedding; _≼_; carrier; compatible; module Theory )
+  module Q = Over 𝔔 using ( CertifiedCompletion; Embedding; Top; _≼_; carrier; compatible; incompatible; separative; module Theory )
+  module M = Maps.DenseMap {𝔓} {𝔔} m using ( compat←; compat→; dense; image; image-spec; image-sub; map; mono; preimage; preimage-spec; preimage-sub )
+  module C = Q.Theory c using ( B; _⊓ᴮ_; below; below-spec; below-sub; boolean; complete; dense-form; disjoint-of-≤; i; i-compat←; i-compat→; i-mono; i-pos; iImage; iImage-spec; iImage-sub; lattice; nontrivial; positiveᴮ; recover; semantic-order; sup-lub; sup-ub; supᴮ; ¬ᴮ_; ≤¬→⊓⊥; ≤→⊓; ≤⊥→≡⊥; ⊓-glb; ⊓-lb₁; ⊓-lb₂; ⊤-greatest; ⊤-positive; ⊤ᴮ; ⊥-as-≤; ⊥ᴮ )
 
   private
     imgOf : Pt C.B → S

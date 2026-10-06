@@ -83,7 +83,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           boolean-value = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.WithConstants.Values.value
             𝒮 model lem B L Cm Kc R reading U filter decides K ν
 
-        module Model = FOL.Semantics.At structure K (λ c → value (ν c))
+        module Model = FOL.Semantics.At structure K (λ c → value (ν c)) using ( _⊨_ )
 
         opaque
           unfolding structure value names values boolean-value
@@ -110,8 +110,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         empty-name : ⊥₀ → ValidName
         empty-name ()
 
-      module Sentences = WithConstants ⊥₀ empty-name
-      module Foundation = Forcing.Foundation structure
+      module Sentences = WithConstants ⊥₀ empty-name using ( boolean-value; sentence-from-top; module Model )
+      module Foundation = Forcing.Foundation structure using ( HasFoundation )
 
       pure-value : ∀ {n} → PureFormula n → Vec S n → Pt B
       pure-value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value 𝒮 model lem B L Cm Kc R reading
@@ -130,8 +130,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
           → Foundation.HasFoundation
         foundation-from-top = Sentences.sentence-from-top foundationSentence
 
-      private module Named = WithConstants ValidName id
-      module Literals = FOL.Semantics.At structure Carrier id
+      private module Named = WithConstants ValidName id using ( boolean-value )
+      module Literals = FOL.Semantics.At structure Carrier id using ( _⊨_ )
 
       opaque
         unfolding structure value names values Named.boolean-value
@@ -143,7 +143,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         literal-truth {n} φ η = Forcing.OrdinaryUltrafilter.FromZFC.AtAlgebra.AtUltrafilter.LiteralTruth.literal-truth
           𝒮 model lem B L Cm Kc R reading U filter decides {n = n} φ η
 
-      module Theory = Forcing.OrdinaryTheory structure
+      module Theory = Forcing.OrdinaryTheory structure using ( ModelsZFC; OrdinaryZFC )
 
       abstract
         zfc-top : (axiom : ZFCAxiom) → Sentences.boolean-value (zfcSentence axiom) [] ≡ Lattice.⊤ᴮ L

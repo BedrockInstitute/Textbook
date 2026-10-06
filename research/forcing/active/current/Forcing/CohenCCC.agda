@@ -24,10 +24,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Cohen = Forcing.Cohen.FromTheory 𝒮 reflect realize models lem
-  private module Partial = Forcing.PartialFunctionCCC.FromTheory 𝒮 reflect realize models choice lem
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( omega-natural; omega-successor; omega-zero; zero-set; ω; natural-unique )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( inclusion )
+  private module Cohen = Forcing.Cohen.FromTheory 𝒮 reflect realize models lem using ( bits; bits-reading; one-bit; zero-bit; module OnCardinal; zero-member )
+  private module Partial = Forcing.PartialFunctionCCC.FromTheory 𝒮 reflect realize models choice lem using ( module OnSets )
 
   bits-countable : ⟨ CardinalLE Cohen.bits Naturals.ω ⟩
   bits-countable = Functions.inclusion Cohen.bits Naturals.ω (λ x hx → rec₁ ⟨ x ∈ˢ Naturals.ω ⟩isProp
@@ -38,8 +38,8 @@ module FromTheory
 
   module OnCardinal (κ : S) where
 
-    private module Conditions = Cohen.OnCardinal κ
-    private module Maps = Partial.OnSets Naturals.ω Conditions.coordinates Cohen.bits Naturals.omega-natural bits-countable
+    private module Conditions = Cohen.OnCardinal κ using ( carrier; coordinates; relation )
+    private module Maps = Partial.OnSets Naturals.ω Conditions.coordinates Cohen.bits Naturals.omega-natural bits-countable using ( countable-chain-condition )
 
     countable-chain-condition : ⟨ CountableChainCondition Naturals.ω Conditions.carrier Conditions.relation Conditions.carrier ⟩
     countable-chain-condition = Maps.countable-chain-condition

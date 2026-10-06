@@ -22,12 +22,12 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Source = Forcing.CohenNotCH.FromZFC 𝒮 model lem
-  private module Consequences = Forcing.CohenGenericConsequences.FromZFC 𝒮 model lem
+  private module Source = Forcing.CohenNotCH.FromZFC 𝒮 model lem using ( second-hartogs )
+  private module Consequences = Forcing.CohenGenericConsequences.FromZFC 𝒮 model lem using ( module OnCardinal )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Consequences.OnCardinal.Cohen κ
+    module Cohen = Consequences.OnCardinal.Cohen κ using ( carrier; relation )
 
     module AtGeneric (U : S → hProp ℓ)
       (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
@@ -38,18 +38,24 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
               ; embedded-omega-canonical; embedded-first-hartogs-canonical; embedded-second-hartogs-canonical
               ; not-continuum; not-omega-continuum; not-generalized-continuum
               ; models-not-omega-continuum; models-not-generalized-continuum )
-      private module Theory = Compatibility.OrdinaryTheory Extension.structure
-      private module Sentences = Compatibility.ContinuumSyntax Extension.structure
-      private module Literal = FOL.Semantics.At Extension.structure Extension.Carrier id
-      private module Agreement = Forcing.ContinuumPredicateAlignment.FromZFC Extension.structure Extension.ordinaryZFC lem
+      private module Theory = Compatibility.OrdinaryTheory Extension.structure using ( OrdinaryZFC )
+      private module Sentences = Compatibility.ContinuumSyntax Extension.structure using ( GCHωsent; ¬CHsent )
+      private module Literal = FOL.Semantics.At Extension.structure Extension.Carrier id using ( _⊨_ )
 
       historical-ordinary-zfc : Theory.OrdinaryZFC
       historical-ordinary-zfc = Forcing.OrdinaryProfileAlignment.FromZFC.ordinaryZFC Extension.structure Extension.ordinaryZFC lem
 
-      models-historical-not-ch : κ ≡ Source.second-hartogs → ⟨ Literal._⊨_ [] Sentences.¬CHsent ⟩
-      models-historical-not-ch same = subst ⟨_⟩ (sym Agreement.not-ch-sentence-reading) (not-continuum same)
+      ModelsHistoricalNotCH : Type _
+      ModelsHistoricalNotCH = κ ≡ Source.second-hartogs
+        → ⟨ Forcing.ContinuumPredicateAlignment.NotCHSentence Extension.structure ⟩
 
-      models-historical-not-gch-omega : κ ≡ Source.second-hartogs
-        → ⟨ Literal._⊨_ [] (¬̇ Sentences.GCHωsent) ⟩
-      models-historical-not-gch-omega same = subst ⟨_⟩ (sym Agreement.not-omega-sentence-reading)
+      models-historical-not-ch : ModelsHistoricalNotCH
+      models-historical-not-ch same = subst ⟨_⟩ (sym (Forcing.ContinuumPredicateAlignment.FromZFC.not-ch-sentence-reading Extension.structure Extension.ordinaryZFC lem)) (not-continuum same)
+
+      ModelsHistoricalNotGCHω : Type _
+      ModelsHistoricalNotGCHω = κ ≡ Source.second-hartogs
+        → ⟨ Forcing.ContinuumPredicateAlignment.NotGCHωSentence Extension.structure ⟩
+
+      models-historical-not-gch-omega : ModelsHistoricalNotGCHω
+      models-historical-not-gch-omega same = subst ⟨_⟩ (sym (Forcing.ContinuumPredicateAlignment.FromZFC.not-omega-sentence-reading Extension.structure Extension.ordinaryZFC lem))
         (not-omega-continuum same)

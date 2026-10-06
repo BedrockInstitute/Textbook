@@ -30,8 +30,8 @@ import Forcing.BooleanDensity
 
 open hPropView 𝒮
 
-module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc
-module Relation = Density.AtRelation R reading
+module Density = Forcing.BooleanDensity 𝒮 lem reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
+module Relation = Density.AtRelation R reading using ( below-nonzero; below-order; positive-below; module Conditions; module Order )
 open Density using ( Nonzero )
 open Relation.Conditions using ( Neg )
 

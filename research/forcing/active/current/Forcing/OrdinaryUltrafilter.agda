@@ -17,6 +17,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; CodedCo
 open import Forcing.AxiomSyntax using ( ZFCAxiom; zfcSentence; foundationSentence )
 import Forcing.UltrafilterTruth
 import Forcing.FormulaFullness
+import Forcing.FormulaFullnessConstruction
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryWellOrder
 import Forcing.OrdinaryTheory
@@ -28,13 +29,13 @@ open At S id using ( _⊨_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Truths = Forcing.UltrafilterTruth.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasEmpty; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Truths = Forcing.UltrafilterTruth.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtAlgebra )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module General = Truths.AtAlgebra lem B L Cm Kc R reading
+    private module General = Truths.AtAlgebra lem B L Cm Kc R reading using ( module AtUltrafilter )
 
     module AtUltrafilter (U : S → hProp ℓ) (filter : Filter B R (fst (Lattice.⊥ᴮ L)) U)
       (decides : (b : Pt B) → ⟨ U (fst b) ⊔ U (fst (Complement.¬ᴮ_ Cm b)) ⟩) where
@@ -50,14 +51,14 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
-        private module Interpreted = Constructed.WithConstants K ν
+        private module Interpreted = Constructed.WithConstants K ν using ( termName; module FormulaValues; module Logical; module Model; module Values; module WithFullness )
         open Interpreted public using ( module Values; module Model; module Logical; termName )
 
         abstract
           supplied-fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n)
             → Values.Formulas.Named γ → ⟨ Interpreted.FormulaValues.Fullness φ γ ⟩
           supplied-fullness φ γ named =
-            Forcing.FormulaFullness.WithOperations.AtAlgebra.WithConstants.WithWitnesses.fullness 𝒮
+            Forcing.FormulaFullnessConstruction.WithOperations.AtAlgebra.WithConstants.WithWitnesses.fullness 𝒮
               (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
               Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
               lem B L Cm Kc R reading K (λ c → fst (ν c)) (λ c → snd (ν c))
@@ -66,11 +67,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         open Interpreted.WithFullness supplied-fullness public
           using ( boolean-model-truth; boolean-truth; forcing-truth; sentence-from-top )
 
-      private module Named = WithConstants ValidName id
+      private module Named = WithConstants ValidName id using ( supplied-fullness )
       module LiteralTruth = Constructed.WithLiteralFullness Named.supplied-fullness
-      module Sentences = WithConstants ⊥₀ ⊥₀-rec
-      module Theory = Forcing.OrdinaryTheory structure
-      module Foundation = Forcing.Foundation structure
+      module Sentences = WithConstants ⊥₀ ⊥₀-rec using ( sentence-from-top; module Model; module Values )
+      module Theory = Forcing.OrdinaryTheory structure using ( ModelsZFC; OrdinaryZFC )
+      module Foundation = Forcing.Foundation structure using ( HasFoundation )
 
       foundation-from-top : Sentences.Values.value foundationSentence [] ≡ Lattice.⊤ᴮ L
         → Foundation.HasFoundation

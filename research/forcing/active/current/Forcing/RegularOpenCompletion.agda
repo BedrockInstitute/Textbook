@@ -175,23 +175,27 @@ module WithOperations
 
       principal-dense : (u : Pt completion) → ⟨ Nonzero u ⟩
         → ⟨ ∃[ p ∶ S ] Positive B z p ⊓ (principal p ≤ᴮ u) ⟩
-      principal-dense u nonzero with lem (∃[ p ∶ S ] p ∈ˢ fst u)
-      ... | yes found = map₁ (λ { (p , member) → p , positive-member u p member ,
-        subst ⟨_⟩ (sym (principal-bound p (positive-member u p member) u)) member }) found
-      ... | no absent = ⊥*-rec (nonzero (≤-antisym u bottom
-        (λ p member → ⊥₀-rec (absent ∣ p , member ∣₁)) (Lattice.⊥-least Algebra.lattice u)))
+      principal-dense u nonzero = decide (lem (∃[ p ∶ S ] p ∈ˢ fst u))
+        where
+        decide : Dec ⟨ ∃[ p ∶ S ] p ∈ˢ fst u ⟩ → ⟨ ∃[ p ∶ S ] Positive B z p ⊓ (principal p ≤ᴮ u) ⟩
+        decide (yes found) = map₁ (λ { (p , member) → p , positive-member u p member ,
+          subst ⟨_⟩ (sym (principal-bound p (positive-member u p member) u)) member }) found
+        decide (no absent) = ⊥*-rec (nonzero (≤-antisym u bottom
+          (λ p member → ⊥₀-rec (absent ∣ p , member ∣₁)) (Lattice.⊥-least Algebra.lattice u)))
 
       compatibility-reading : (p q : S) → ⟨ Positive B z p ⟩ → ⟨ Positive B z q ⟩
         → Nonzero (meet (principal p) (principal q)) ≡ Compatible p q
       compatibility-reading p q hp hq = ⇔toPath forward (compatible-meet p q hp hq)
         where
         forward : ⟨ Nonzero (meet (principal p) (principal q)) ⟩ → ⟨ Compatible p q ⟩
-        forward nonzero with lem (Compatible p q)
-        ... | yes common = common
-        ... | no absent = ⊥*-rec (nonzero (incompatible-meet p q hp hq
-          (λ h → ⊥₀-rec (absent h))))
+        forward nonzero = decide (lem (Compatible p q))
+          where
+          decide : Dec ⟨ Compatible p q ⟩ → ⟨ Compatible p q ⟩
+          decide (yes common) = common
+          decide (no absent) = ⊥*-rec (nonzero (incompatible-meet p q hp hq
+            (λ h → ⊥₀-rec (absent h))))
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPower; hasSeparation )
   open WithOperations Operations.extensional Operations.hasSeparation Operations.hasPower public

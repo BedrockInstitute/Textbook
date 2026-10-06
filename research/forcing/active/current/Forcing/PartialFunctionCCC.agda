@@ -100,25 +100,25 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Unique = Pairing.WithExtensionality Sets.extensional
-  private module Maps = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models lem
-  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models lem
-  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models lem
-  private module CountableSets = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( formula-induction; inductive-successor; inductive-zero; natural-unique; omega-natural; successor; zero-empty; zero-set; ω )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds; inclusion; module Defined )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair; module WithExtensionality )
+  private module Unique = Pairing.WithExtensionality Sets.extensional using ( ordered-unique )
+  private module Maps = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models lem using ( agree-restore; partial-subset )
+  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models lem using ( module OnSets )
+  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models lem using ( delete-bound; erase-unique; module FamilyImage )
+  private module CountableSets = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem using ( cartesian-reading; module OnNaturals; cartesian )
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩) (smallY : ⟨ CardinalLE Y ω ⟩) where
 
-    private module Countable = CountableSets.OnNaturals ω natural
-    private module Order = Orders.OnSets ω X Y natural
+    private module Countable = CountableSets.OnNaturals ω natural using ( countable-cover-bound; countable-product-bound; finite-countable-bound )
+    private module Order = Orders.OnSets ω X Y natural using ( carrier; carrier-reading; common-extension; relation )
 
     private module Subsingleton (A : S) (same : (p q : S) → ⟨ p ∈ˢ A ⟩ → ⟨ q ∈ˢ A ⟩ → ⟨ p ≈ˢ q ⟩) where
 
-      private module Graph = Functions.Defined A ω (var (suc zero) ≐ con Naturals.zero-set)
+      private module Graph = Functions.Defined A ω (var (suc zero) ≐ con Naturals.zero-set) using ( entry-reading; function; graph )
 
       bound : ⟨ CardinalLE A ω ⟩
       bound = ∣ Graph.graph , Graph.function
@@ -142,7 +142,7 @@ module FromTheory
 
     private module SharedEntry (n D a x v : S) (previous : ⟨ CountableBound ω X Y n ⟩) (bounded : ⟨ Bounded X Y (Naturals.successor n) D ⟩) (pair : ⟨ KPair a x v ⟩) (contains : (q : S) → ⟨ q ∈ˢ D ⟩ → ⟨ a ∈ˢ q ⟩) where
 
-      private module Image = Deletion.FamilyImage D a contains
+      private module Image = Deletion.FamilyImage D a contains using ( family-bound; image; image-reading )
 
       private
         image-bounded : ⟨ Bounded X Y n Image.image ⟩

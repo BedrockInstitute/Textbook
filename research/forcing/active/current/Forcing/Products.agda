@@ -74,8 +74,8 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  module Pairing = Equality.WithPairing pairing
+  module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; triple-injective; module WithPairing )
+  module Pairing = Equality.WithPairing pairing using ( ordered; ordered-pair; triple; triple-spec; unordered; unordered-pair; unordered-singleton; unordered-spec; module WithExtensionality )
   open Pairing using ( unordered; unordered-pair )
 
   bound : S → S → S

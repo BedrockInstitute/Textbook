@@ -38,32 +38,32 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models choice lem
-  private module Readings = Forcing.PossibleValueTruth.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasSeparation )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; restrict )
+  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models choice lem using ( cartesian; cartesian-reading; module AtOrder )
+  private module Readings = Forcing.PossibleValueTruth.FromTheory 𝒮 reflect realize models lem using ( module AtGeneric )
   open Covers public using ( cartesian; cartesian-reading )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Reading = Readings.AtGeneric B R z order U generic
-    module Extension = Reading.Extension
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Bounds = Covers.AtOrder B R z order
-    private module Values = Forcing.PossibleValueSyntax.AtOrder 𝒮 B R z order
-    private module Definitions = Forcing.Definability.AtOrder.WithSeparation.AtGeneric 𝒮 B R z order Sets.hasSeparation lem U generic
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module Targets = Forcing.FunctionSyntax Extension.structure
-    private module Pairs = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal)
+    private module Reading = Readings.AtGeneric B R z order U generic using ( module AtBase; module Extension )
+    module Extension = Reading.Extension using ( Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg )
+    private module Bounds = Covers.AtOrder B R z order using ( module AtCondition )
+    private module Values = Forcing.PossibleValueSyntax.AtOrder 𝒮 B R z order using ( value-lower )
+    private module Definitions = Forcing.Definability.AtOrder.WithSeparation.AtGeneric 𝒮 B R z order Sets.hasSeparation lem U generic using ( generic-decide )
+    private module Model = hPropView Extension.structure using ( _∈ˢ_ )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry )
+    private module Targets = Forcing.FunctionSyntax Extension.structure using ( CardinalLE; Injection )
+    private module Pairs = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( kPair-injective )
     open Generic generic using ( proper; directed )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
-      private module Entries = Reading.AtBase b hb
+      private module Entries = Reading.AtBase b hb using ( entry-reading; module Ground )
       module Ground = Entries.Ground
-      open Ground using ( embed )
+      open Ground using ( embed; checked-value )
 
       set-cover : (μ κ A X : S) (T : Extension.Carrier)
         → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ CardinalLE A κ ⟩
@@ -119,7 +119,7 @@ module FromTheory
           at-condition : (p : S) → ⟨ U p ⟩ → ⟨ Conditions.Neg CollisionOf p ⟩ → ⟨ Result ⟩
           at-condition p hp absent = ∣ Y , (λ y hy → fst (subst ⟨_⟩ (reading y) hy)) , bound , covers ∣₁
             where
-            module Pool = Bounds.AtCondition b (fst f) p A X
+            module Pool = Bounds.AtCondition b (fst f) p A X using ( bound; cover; reading )
             Y = Pool.cover
 
             reading : (y : S) → (y ∈ˢ Y)

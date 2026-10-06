@@ -61,17 +61,17 @@ source-reading b A φ s p = cong (λ P → ∃[ a ∶ S ] (a ∈ˢ A) ⊓ P a)
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
   private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction using ( unique )
   private module Images = Forcing.GenericFunction.FromZFC 𝒮 model lem using ( module CheckImage )
-  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection
+  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( comprehend; entry-reading; member-product; name-bounded )
+  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
   module Checks = Forcing.CheckForcing.FromZFC 𝒮 model lem using ( check; checked; check-name )
 
   module OnRelation (B b A : S) (hb : ⟨ b ∈ˢ B ⟩) (φ : Formula S 2) where
 
-    private module Image = Images.CheckImage b A
+    private module Image = Images.CheckImage b A using ( image; image-names; image-reading )
 
     opaque
       name : S

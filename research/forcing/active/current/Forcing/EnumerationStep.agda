@@ -75,7 +75,7 @@ module FromTheory
   (models : ModelsZF) (lem : LEM ℓ)
   (A C a : S) (selector : ⟨ Selected A C ⟩) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasSeparation )
 
   private
     residualSchema : Formula S 3

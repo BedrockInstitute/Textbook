@@ -22,6 +22,8 @@ import Forcing.CheckProperties
 import Forcing.ExtensionCollection
 import Forcing.Infinity
 
+import Forcing.FormulaCode
+
 open hPropView 𝒮
 open At S id using ( _⊨_ )
 
@@ -37,9 +39,9 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) where
 
-  private module Forces = Forcing.InfinityForcing.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity
-  private module Properties = Forcing.CheckProperties.WithOperations 𝒮 reflect realize ground-extensional induction pairing
-  private module Quotients = Forcing.ExtensionCollection.WithOperations 𝒮 reflect realize pairing separate unite power induction collect
+  private module Forces = Forcing.InfinityForcing.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity using ( module AtOrder )
+  private module Properties = Forcing.CheckProperties.WithOperations 𝒮 reflect realize ground-extensional induction pairing using ( entry-in; entry-out )
+  private module Quotients = Forcing.ExtensionCollection.WithOperations 𝒮 reflect realize pairing separate unite power induction collect using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
@@ -52,8 +54,8 @@ module WithOperations
             ; hasSeparation; hasPower; hasEmpty; hasPair; hasUnion; hasFoundation; FoundationWitness
             ; hasCollection; source-value; emptyName; pairName; orderedName; ordered-name-value )
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
-    private module Model = hPropView structure
-    private module Infinity = Forcing.Infinity structure
+    private module Model = hPropView structure using ( _≈ˢ_ )
+    private module Infinity = Forcing.Infinity structure using ( HasInfinity )
     open Generic generic using ( proper; inhabited )
 
     CheckedValue : S → S → Carrier → hProp ℓ
@@ -77,9 +79,10 @@ module WithOperations
           (map₁ (λ { (s , child , equal) → s , ∣ b , Properties.entry-in b x (fst t) (fst s) b checked
             (realize b b refl , ∣ y , hy , child ∣₁) , hb , equal ∣₁ }) valueY) })
 
-    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec
-    private module Forced = Forces.AtOrder B R z order
+    private module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( empty-constants )
+    private module Pure = Extension.WithConstants ⊥₀ ⊥₀-rec using ( canonical-truth )
+    private module Forced = Forces.AtOrder B R z order using ( infinity-forcing )
 
     hasInfinity : Infinity.HasInfinity
     hasInfinity = subst ⟨_⟩ (Pure.canonical-truth infinitySentence [])
-      (map₁ (λ { (p , hp) → p , hp , Forced.infinity-forcing lem p }) inhabited)
+      (map₁ (λ { (p , hp) → p , hp , subst ⟨_⟩ (Codes.empty-constants ⊥₀-rec (λ c → fst (⊥₀-rec c)) infinitySentence [] p) (Forced.infinity-forcing lem p) }) inhabited)

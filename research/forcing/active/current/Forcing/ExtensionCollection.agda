@@ -37,7 +37,7 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) where
 
-  private module Schemas = Forcing.CollectionSchema.WithOperations 𝒮 reflect realize pairing separate unite power collect
+  private module Schemas = Forcing.CollectionSchema.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
   private module Quotients = Forcing.ExtensionFoundation.WithOperations 𝒮 reflect realize pairing separate unite power induction using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
@@ -51,7 +51,7 @@ module WithOperations
             ; hasSeparation; hasPower; hasEmpty; hasPair; hasUnion; hasFoundation; FoundationWitness
             ; source-value; emptyName; pairName; orderedName; ordered-name-value )
     private module Literals = FOL.Semantics.At structure Carrier id using ( _⊨_ )
-    private module LiteralCollection = Forcing.Collection.WithConstants structure Carrier id
+    private module LiteralCollection = Forcing.Collection.WithConstants structure Carrier id using ( Collects )
     open Literals using () renaming ( _⊨_ to _⊨ᴸ_ )
     open Generic generic using ( inhabited )
 
@@ -60,9 +60,9 @@ module WithOperations
       private module Inherited = Extension.WithConstants K ν
       open Inherited public
       open Model using () renaming ( _⊨_ to _⊨ᴺ_ )
-      private module Collections = Forcing.Collection.WithConstants structure K (λ c → value (ν c))
-      private module Core = Schemas.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c))
-      private module Renaming = FOL.Manipulation.Renaming.Sat structure (λ c → value (ν c))
+      private module Collections = Forcing.Collection.WithConstants structure K (λ c → value (ν c)) using ( Collects; Total )
+      private module Core = Schemas.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( core; module AtFormula )
+      private module Renaming = FOL.Manipulation.Renaming.Sat structure (λ c → value (ν c)) using ( ⊨-rename )
 
       private
         core-reading : (φ : Formula K 2) → ([] ⊨ᴺ Core.core φ) ≡
@@ -85,7 +85,7 @@ module WithOperations
         → ⟨ ∃[ C ∶ Carrier ] Collections.Collects φ (value t) C ⟩
       named-collection φ t = subst ⟨_⟩ (core-reading φ) (core-models φ) (value t)
 
-    private module Named = WithConstants ValidName id
+    private module Named = WithConstants ValidName id using ( named-collection; module Model )
     private module NamedSemantics = Named.Model using ( _⊨_ )
     open NamedSemantics using () renaming ( _⊨_ to _⊨ᴰ_ )
 

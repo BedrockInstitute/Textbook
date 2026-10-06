@@ -9,11 +9,11 @@ import K11.LCohen
 import Forcing.Generic
 import Forcing.CohenGenericCorrespondence
 
-private module Existing = K11.LCohen {ℓ} lem
-private module Bridges = Forcing.CohenGenericCorrespondence.FromZFC Existing.Ground.structure Existing.Theory.ordinaryZFC lem
+private module Existing = K11.LCohen {ℓ} lem using ( second-hartogs; module Generic; module Ground; module Theory )
+private module Bridges = Forcing.CohenGenericCorrespondence.FromZFC Existing.Ground.structure Existing.Theory.ordinaryZFC lem using ( module OnCardinal )
 
-module Bridge = Bridges.OnCardinal Existing.second-hartogs
-private module G = Forcing.Generic Existing.Ground.structure
+module Bridge = Bridges.OnCardinal Existing.second-hartogs using ( backward; forward; source-roundtrip; target-roundtrip; to-generic; module Completion )
+private module G = Forcing.Generic Existing.Ground.structure using ( Generic )
 
 boolean-filter : Existing.Ground.Carrier → hProp (ℓ-suc ℓ)
 boolean-filter = Bridge.forward Existing.Generic.filter

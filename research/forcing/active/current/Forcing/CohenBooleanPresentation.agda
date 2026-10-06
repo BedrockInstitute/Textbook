@@ -38,8 +38,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     module AtGeneric (U : S → hProp ℓ) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       module Bridge = Forcing.CohenQuotient.FromZFC.OnCardinal.AtGeneric 𝒮 model lem κ U generic
-      module Poset = Bridge.Poset
-      module Boolean = Bridge.Boolean
+      open Bridge public using ( module Poset; module Boolean )
       open Bridge using ( forward; backward )
 
       opaque
@@ -48,9 +47,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       private module Conclusion = Forcing.CohenNotCH.FromZFC.OnCardinal.AtGeneric 𝒮 model lem κ U generic using ( module Family; module Ground; embedded-first-hartogs; embedded-second-hartogs )
       module Invariants = Forcing.OrdinarySemanticInvariants Poset.structure Boolean.structure
-        forward backward Bridge.source-roundtrip Bridge.target-roundtrip Bridge.equality-agreement Bridge.membership-agreement using ( natural; hartogs; injection )
-      private module Naturals = Forcing.OrdinaryNaturals.FromZFC Boolean.structure ordinaryZFC
-      private module Hartogs = Forcing.OrdinaryHartogs.FromZFC Boolean.structure ordinaryZFC lem
+        forward backward Bridge.source-roundtrip Bridge.target-roundtrip Bridge.equality-agreement Bridge.membership-agreement using ( natural; hartogs; function; injective )
+      private module Naturals = Forcing.OrdinaryNaturals.FromZFC Boolean.structure ordinaryZFC using ( natural-unique; omega-natural; ω )
+      private module Hartogs = Forcing.OrdinaryHartogs.FromZFC Boolean.structure ordinaryZFC lem using ( hartogs; hartogs-law; hartogs-unique )
 
       embed : S → Boolean.Carrier
       embed x = forward (Conclusion.Ground.embed x)
@@ -94,33 +93,42 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       family-power = forward Conclusion.Family.Family.power
       family-graph = forward Conclusion.Family.Family.graph
 
-      family-injection : ⟨ Forcing.FunctionSyntax.Injection Boolean.structure (embed κ) family-power family-graph ⟩
-      family-injection = subst ⟨_⟩
-        (Invariants.injection (Conclusion.Ground.embed κ) Conclusion.Family.Family.power Conclusion.Family.Family.graph)
-        Conclusion.Family.injection
+      FamilyInjection : Type ℓ
+      FamilyInjection = ⟨ Forcing.FunctionSyntax.Injection Boolean.structure (embed κ) family-power family-graph ⟩
 
-      not-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem
-        → ⟨ Forcing.Continuum.Continuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+      family-injection : FamilyInjection
+      family-injection =
+        subst ⟨_⟩ (Invariants.function (Conclusion.Ground.embed κ) Conclusion.Family.Family.power Conclusion.Family.Family.graph)
+          (fst Conclusion.Family.injection) ,
+        subst ⟨_⟩ (Invariants.injective Conclusion.Family.Family.graph) (snd Conclusion.Family.injection)
+
+      NotContinuum NotOmegaContinuum NotGeneralizedContinuum : Type ℓ
+      NotContinuum = ⟨ Forcing.Continuum.Continuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+      NotOmegaContinuum = ⟨ Forcing.OmegaContinuum.OmegaContinuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+      NotGeneralizedContinuum = ⟨ Forcing.GeneralizedContinuum.GeneralizedContinuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+
+      not-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem → NotContinuum
       not-continuum same = subst ⟨_⟩
         (Forcing.Continuum.WithConstants.not-continuum-reading Boolean.structure ⊥₀ ⊥₀-rec)
         (Bridge.not-continuum-sentence same)
 
-      not-omega-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem
-        → ⟨ Forcing.OmegaContinuum.OmegaContinuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+      not-omega-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem → NotOmegaContinuum
       not-omega-continuum same = Forcing.OmegaContinuum.FromZFC.not-continuum-implies-not-omega
         Boolean.structure ordinaryZFC lem (not-continuum same)
 
-      not-generalized-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem
-        → ⟨ Forcing.GeneralizedContinuum.GeneralizedContinuum Boolean.structure ⇒ ⊥ {ℓ} ⟩
+      not-generalized-continuum : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem → NotGeneralizedContinuum
       not-generalized-continuum same = Forcing.GeneralizedContinuum.FromZFC.not-continuum-implies-not-generalized
         Boolean.structure ordinaryZFC lem (not-continuum same)
 
       historical-ordinary-zfc : Compatibility.OrdinaryTheory.OrdinaryZFC Boolean.structure
       historical-ordinary-zfc = Forcing.OrdinaryProfileAlignment.FromZFC.ordinaryZFC Boolean.structure ordinaryZFC lem
 
+      ModelsHistoricalNotCH : Type ℓ
+      ModelsHistoricalNotCH = ⟨ FOL.Semantics.At._⊨_ Boolean.structure (ZFStructure.S Boolean.structure) id []
+        (Compatibility.ContinuumSyntax.¬CHsent Boolean.structure) ⟩
+
       models-historical-not-ch : κ ≡ Forcing.CohenNotCH.FromZFC.second-hartogs 𝒮 model lem
-        → ⟨ FOL.Semantics.At._⊨_ Boolean.structure Boolean.Carrier id []
-          (Compatibility.ContinuumSyntax.¬CHsent Boolean.structure) ⟩
+        → ModelsHistoricalNotCH
       models-historical-not-ch same = subst ⟨_⟩
         (sym (Forcing.ContinuumPredicateAlignment.FromZFC.not-ch-sentence-reading Boolean.structure ordinaryZFC lem))
         (not-continuum same)

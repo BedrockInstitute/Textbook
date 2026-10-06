@@ -25,15 +25,15 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Examples = Forcing.RegularOpenExamples.FromZFC 𝒮 model
-  private module Realizers = Forcing.InternalGenericRealization.FromZFC 𝒮 model lem
-  private module Correspondences = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem
-  private module Quotients = Forcing.RegularOpenQuotient.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair )
+  private module Examples = Forcing.RegularOpenExamples.FromZFC 𝒮 model using ( module IndiscreteOnSet; module TwoConditions )
+  private module Realizers = Forcing.InternalGenericRealization.FromZFC 𝒮 model lem using ( module AtGeneric )
+  private module Correspondences = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem using ( module AtOrder )
+  private module Quotients = Forcing.RegularOpenQuotient.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module OnSet (B b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
-    module Poset = Examples.IndiscreteOnSet B
+    module Poset = Examples.IndiscreteOnSet B using ( R; entry-reading; positive; order )
 
     abstract
       order : ConditionOrder B Poset.R B
@@ -57,10 +57,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             (dense b (Poset.positive b hb))
         }
 
-    private module Actual = Realizers.AtGeneric B Poset.R B order U generic
+    private module Actual = Realizers.AtGeneric B Poset.R B order U generic using ( module AtBase; module Extension )
     module Extension = Actual.Extension
     module Ground = Actual.AtBase.Ground b hb
-    module Fixed = Actual.AtBase.AtInternal b hb B (λ p → refl)
+    module Fixed = Actual.AtBase.AtInternal b hb B (λ p → refl) using ( inverse; isomorphism; onto; source-roundtrip; target-roundtrip; module Transport )
     open Fixed public using ( onto; inverse; source-roundtrip; target-roundtrip; isomorphism; module Transport )
 
     module GenericCorrespondence = Correspondences.AtOrder B Poset.R B order
@@ -87,11 +87,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module TwoConditions where
 
-    private module Bits = Forcing.Cohen.FromZFC 𝒮 model lem
+    private module Bits = Forcing.Cohen.FromZFC 𝒮 model lem using ( bit-distinct; bits; one-bit; zero-bit; zero-member )
     module Example = OnSet Bits.bits Bits.zero-bit Bits.zero-member
 
     distinct : ⟨ (Bits.zero-bit ≈ˢ Bits.one-bit) ⇒ ⊥ {ℓ} ⟩
     distinct = Bits.bit-distinct
 
-    identified : Example.Poset.Completion.principal Bits.zero-bit ≡ Example.Poset.Completion.principal Bits.one-bit
-    identified = Examples.TwoConditions.identified lem
+    open Examples.TwoConditions lem public using ( identified )

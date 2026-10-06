@@ -33,15 +33,15 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  module Supports = Names.WithOperations pairing unite
+  module Supports = Names.WithOperations pairing unite using ( name-empty )
 
   module AtFilter (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (filter : Filter B R z U) where
 
-    module Equality = Equivalence.AtOrder B R z order
-    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
+    module Equality = Equivalence.AtOrder B R z order using ( equality-dense; equality-lower; membership-left; membership-right; reflexive; symmetric; transitive; membership-entry )
+    module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower; membership-dense )
     open Filter filter using ( inhabited; proper; directed )
 
     ValidName : Type ℓ
@@ -71,7 +71,7 @@ module WithOperations
             (Equality.equality-lower (fst t) (fst v) (snd t) (snd v) q r (fst hf) hrq hf) })
           (directed p q hp hq) }) right }) left
 
-    private module Relation = BinaryRelation (λ s t → ⟨ NameEquality s t ⟩)
+    private module Relation = BinaryRelation (λ s t → ⟨ NameEquality s t ⟩) using ( equivRel; isEquivRel )
 
     equivalence : Relation.isEquivRel
     equivalence = Relation.equivRel name-reflexive name-symmetric name-transitive

@@ -17,15 +17,15 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem
-  private module Bridges = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem
+  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Bridges = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Conditions.OnCardinal κ
-    module Completion = Completions.OnCardinal κ
-    module Bridge = Bridges.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order
+    module Cohen = Conditions.OnCardinal κ using ( carrier; order; relation )
+    module Completion = Completions.OnCardinal κ using ( B; R; module Algebra )
+    module Bridge = Bridges.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( B; R; backward; forward; from-generic; source-roundtrip; target-roundtrip; to-generic )
     open Bridge public using ( forward; backward; source-roundtrip; target-roundtrip )
 
     carrier-agreement : Bridge.B ≡ Completion.B

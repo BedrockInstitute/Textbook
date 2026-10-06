@@ -27,20 +27,20 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models choice lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models choice lem using ( cartesian; module AtOrder )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( restrict )
   open Covers public using ( cartesian )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Pools = Covers.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Neg; below-refl )
+    private module Pools = Covers.AtOrder B R z order using ( module AtCondition )
 
     module AtCondition (b f p A X : S) (positive : ⟨ Positive B z p ⟩)
       (total : (y : S) → ⟨ y ∈ˢ X ⟩
         → ⟨ Conditions.Dense (λ q → ∃[ x ∶ S ] (x ∈ˢ A) ⊓ Value B R z b f q y x) p ⟩) where
 
-      private module Pool = Pools.AtCondition b f p A X
+      private module Pool = Pools.AtCondition b f p A X using ( bound; cover; value-member )
 
       abstract
         covers-all : ⟨ X ⊆ˢ Pool.cover ⟩

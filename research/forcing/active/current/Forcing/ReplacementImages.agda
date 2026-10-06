@@ -34,8 +34,8 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
-  private module Bounds = Forcing.ReplacementBounds.WithOperations 𝒮 reflect realize pairing separate unite power collect
-  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Bounds = Forcing.ReplacementBounds.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
+  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
@@ -44,10 +44,10 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Members = Bounds.AtOrder.WithConstants B R z order K ι constants
-      private module Separation = Separations.AtOrder.WithConstants B R z order K ι constants
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι
-      module Inference = Members.Inference
+      module Members = Bounds.AtOrder.WithConstants B R z order K ι constants using ( Named; module AtFormula; module Inference )
+      private module Separation = Separations.AtOrder.WithConstants B R z order K ι constants using ( separation-member; module Separation )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι using ( forces-rename )
+      module Inference = Members.Inference using ( existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open Members public using ( Named )
       open Compiled using ( Forces )
@@ -65,7 +65,7 @@ module WithOperations
 
       module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
-        module Actual = Members.AtFormula φ η named
+        module Actual = Members.AtFormula φ η named using ( BoundedImage; Functional; Image; image-bound )
         open Actual public using ( Functional; Image )
 
         private
@@ -76,10 +76,12 @@ module WithOperations
           body-reading : (x y t p : S)
             → Forces (body φ) (x ∷ y ∷ t ∷ η) p
               ≡ (MemForce B R z p x t ⊓ Forces φ (y ∷ x ∷ η) p)
-          body-reading x y t p = cong₂ _⊓_
-            (Compiled.mem-reading (var zero) (var (suc (suc zero))) (x ∷ y ∷ t ∷ η) p)
-            (Renaming.forces-rename imageMap φ (x ∷ y ∷ t ∷ η) (y ∷ x ∷ η)
-              (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
+          body-reading x y t p =
+            Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc zero))) (renameFo imageMap φ) (x ∷ y ∷ t ∷ η) p
+            ∙ cong₂ _⊓_
+             (Compiled.mem-reading (var zero) (var (suc (suc zero))) (x ∷ y ∷ t ∷ η) p)
+             (Renaming.forces-rename imageMap φ (x ∷ y ∷ t ∷ η) (y ∷ x ∷ η)
+               (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
         image-reading : (lem : LEM ℓ) (t y p : S)
           → Forces (imageFormula φ) (y ∷ t ∷ η) p ≡ Image t y p

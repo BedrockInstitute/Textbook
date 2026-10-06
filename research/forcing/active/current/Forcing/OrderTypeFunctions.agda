@@ -27,24 +27,24 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( module Defined )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models lem using ( module On )
 
   forward-injection : (D W A : S) → ⟨ WellOrder D W ⟩
     → ⟨ OrderType D W A ⟩ → ⟨ CardinalLE D A ⟩
   forward-injection D W A order type = rec₁ ⟨ CardinalLE D A ⟩isProp build (snd type)
     where
-    module Order = Collapses.On D W order
+    module Order = Collapses.On D W order using ( graph-from-collapse; module FromGraph )
 
     build : Σ[ F ∶ S ] ⟨ Collapse D W F ⊓ Range A F ⟩ → ⟨ CardinalLE D A ⟩
     build (F , collapsed , range) = ∣ Graph.graph , Graph.function total unique , injective ∣₁
       where
-      module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed))
+      module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed)) using ( domain; functional; injective )
       schema : Formula S 3
       schema = entryAt zero (suc zero) (suc (suc zero))
       formula : Formula S 2
       formula = binary schema (F ∷ [])
-      module Graph = Functions.Defined D A formula
+      module Graph = Functions.Defined D A formula using ( entry-reading; function; graph )
 
       reading : (x y : S) → ((x ∷ y ∷ []) ⊨ formula) ≡ Entry x y F
       reading x y = binary-reading schema (F ∷ []) x y
@@ -67,18 +67,18 @@ module FromTheory
     → ⟨ OrderType D W A ⟩ → ⟨ CardinalLE A B ⟩
   inverse-injection D W A B order subset type = rec₁ ⟨ CardinalLE A B ⟩isProp build (snd type)
     where
-    module Order = Collapses.On D W order
+    module Order = Collapses.On D W order using ( graph-from-collapse; module FromGraph )
 
     build : Σ[ F ∶ S ] ⟨ Collapse D W F ⊓ Range A F ⟩
       → ⟨ CardinalLE A B ⟩
     build (F , collapsed , range) = ∣ Inverse.graph , Inverse.function total unique , injective ∣₁
       where
-      module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed))
+      module Original = Order.FromGraph F (Order.graph-from-collapse F collapsed) (fst (snd collapsed)) using ( domain; functional; injective )
       schema : Formula S 3
       schema = entryAt (suc zero) zero (suc (suc zero))
       formula : Formula S 2
       formula = binary schema (F ∷ [])
-      module Inverse = Functions.Defined A B formula
+      module Inverse = Functions.Defined A B formula using ( entry-reading; function; graph )
 
       reading : (x y : S) → ((x ∷ y ∷ []) ⊨ formula) ≡ Entry y x F
       reading x y = binary-reading schema (F ∷ []) x y

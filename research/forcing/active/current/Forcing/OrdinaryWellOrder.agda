@@ -47,11 +47,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Enumerations = Forcing.OrdinalEnumeration.FromTheory 𝒮 reflect realize models choice lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Pullbacks = Forcing.OrderPullback.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasSeparation )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( coded-well-order; membership-graph )
+  private module Enumerations = Forcing.OrdinalEnumeration.FromTheory 𝒮 reflect realize models choice lem using ( hasEnumerations )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
+  private module Pullbacks = Forcing.OrderPullback.FromTheory 𝒮 reflect realize models using ( module On )
 
   module FromEnumeration (A D F : S) (enumeration : ⟨ Enumeration A D F ⟩) where
 
@@ -59,7 +59,7 @@ module FromTheory
       ordinal = fst enumeration
       function = fst (snd enumeration)
       surjective = snd (snd enumeration)
-    private module Graph = Functions.Defined A D (chosenFormula D F)
+    private module Graph = Functions.Defined A D (chosenFormula D F) using ( entry-reading; function; graph )
 
     private
       fiberSchema : Formula S 3
@@ -108,7 +108,7 @@ module FromTheory
       (fst (subst ⟨_⟩ (chosen-reading D F x i) (snd (snd (subst ⟨_⟩ (Graph.entry-reading x i) hx)))) ,
         fst (subst ⟨_⟩ (chosen-reading D F y i) (snd (snd (subst ⟨_⟩ (Graph.entry-reading y i) hy)))))
 
-    private module Order = Pullbacks.On A D least-preimage (Ordinals.membership-graph D) least-preimage-injection (Ordinals.coded-well-order D ordinal)
+    private module Order = Pullbacks.On A D least-preimage (Ordinals.membership-graph D) least-preimage-injection (Ordinals.coded-well-order D ordinal) using ( order; well-order )
 
     order : S
     order = Order.order
@@ -124,6 +124,6 @@ module FromTheory
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasChoice; hasSeparation )
   open FromTheory equality-reflects equality-realizes
     (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) Sets.hasChoice lem public

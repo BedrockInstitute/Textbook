@@ -95,7 +95,7 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds )
 
   relation-out : (A D F : S) → ⟨ BoundedRelation A D F ⟩ → ⟨ Relation A D F ⟩
   relation-out A D F bounded p hp = map₁

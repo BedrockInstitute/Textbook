@@ -119,7 +119,7 @@ module WithOperations
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Equality = Equivalence.AtOrder B R z order using ( unfold; symmetric; equality-lower )
+    private module Equality = Equivalence.AtOrder B R z order using ( unfold; symmetric; equality-lower; membership-entry )
     module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Neg; Lower; below-refl )
     open Conditions using ( Dense; Neg; Lower; below-refl )
     open ConditionOrder order using ( transitive )

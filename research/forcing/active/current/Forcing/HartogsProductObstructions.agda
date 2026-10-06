@@ -21,11 +21,11 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model
-  private module Numbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem
-  private module Products = Forcing.ProductBounds.FromZFC 𝒮 model
-  private module Countable = Forcing.CountableBounds.FromZFC 𝒮 model lem
-  private module First = Forcing.FirstHartogsProducts.FromZFC 𝒮 model lem
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model using ( compose )
+  private module Numbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem using ( not-injection )
+  private module Products = Forcing.ProductBounds.FromZFC 𝒮 model using ( cartesian )
+  private module Countable = Forcing.CountableBounds.FromZFC 𝒮 model lem using ( module OnNaturals )
+  private module First = Forcing.FirstHartogsProducts.FromZFC 𝒮 model lem using ( module OnNaturals )
   open Products public using ( cartesian )
 
   compose-bound : (A D E : S) → ⟨ CardinalLE A D ⟩ → ⟨ CardinalLE D E ⟩ → ⟨ CardinalLE A E ⟩
@@ -40,7 +40,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module CountableProducts = Countable.OnNaturals ω natural
+    private module CountableProducts = Countable.OnNaturals ω natural using ( omega-square-bound )
 
     first-hartogs-exclusion : (H : S) → ⟨ Hartogs H ω ⟩
       → ⟨ CardinalLE H (cartesian ω ω) ⟩ → ⟨ ⊥ {ℓ} ⟩

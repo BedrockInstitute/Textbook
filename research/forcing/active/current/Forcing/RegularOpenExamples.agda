@@ -22,14 +22,14 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( no-self-member )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model using ( module AtOrder )
 
   module IndiscreteOnSet (B : S) where
 
-    private module Built = Relations.FromFormula B B ⊤̇
+    private module Built = Relations.FromFormula B B ⊤̇ using ( entry-reading; relation )
 
     R : S
     R = Built.relation
@@ -50,8 +50,8 @@ module FromZFC (model : OrdinaryZFC) where
           (snd (subst ⟨_⟩ (entry-reading p B) incoming)))
       }
 
-    module Completion = Completions.AtOrder B R B order
-    module Algebra = Completion.Algebra
+    module Completion = Completions.AtOrder B R B order using ( principal; principal-member; module Algebra )
+    module Algebra = Completion.Algebra using ( bounded; positives-reading; top; ≤-antisym )
 
     principal-top : (p : S) → ⟨ p ∈ˢ B ⟩ → Completion.principal p ≡ Algebra.top
     principal-top p hp = Algebra.≤-antisym (Completion.principal p) Algebra.top
@@ -64,8 +64,8 @@ module FromZFC (model : OrdinaryZFC) where
 
   module TwoConditions (lem : LEM ℓ) where
 
-    private module Bits = Forcing.Cohen.FromZFC 𝒮 model lem
-    module Indiscrete = IndiscreteOnSet Bits.bits
+    private module Bits = Forcing.Cohen.FromZFC 𝒮 model lem using ( bit-distinct; bits; one-bit; one-member; zero-bit; zero-member )
+    module Indiscrete = IndiscreteOnSet Bits.bits using ( R; entry-reading; principal-top; module Completion )
 
     p q : S
     p = Bits.zero-bit

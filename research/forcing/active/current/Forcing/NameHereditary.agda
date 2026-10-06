@@ -28,11 +28,11 @@ Hereditary B t = Shape B t ⊓ (∀[ a ∶ S ] Child t a ⇒ Name B a)
 module FromZFC (model : OrdinaryZFC) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection
-  private module Weights = Forcing.NameWeights.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasSeparation Sets.hasUnion
-  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( name-entry )
+  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
+  private module Weights = Forcing.NameWeights.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasSeparation Sets.hasUnion using ( children; children-reading; entry-child )
+  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( name-bounded )
 
   abstract
     name-shape : (B t : S) → ⟨ Name B t ⟩ → ⟨ Shape B t ⟩

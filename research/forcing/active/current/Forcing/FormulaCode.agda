@@ -13,6 +13,7 @@ open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits; 
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below; eqForceAt; memForceAt; belowAt )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.Definability 𝒮 using ( Defined; from-reading )
+open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
 
 open hPropView 𝒮
 open At S id using ( _⊨_; ⟦_⟧ )
@@ -147,15 +148,15 @@ module Parameters (B R z : S) where
     eqCode : ∀ {n} → Term K n → Term K n → Formula S (4 + n)
     eqCode t u = instantiate (atomicParameters t u) (eqForceAt j₅ j₄ j₃ j₀ j₁ j₂)
 
-    mem-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
+    code-mem-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
       → Code (memCode t u) γ p ≡ MemForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
-    mem-reading t u γ p = instantiate-reading (atomicParameters t u)
+    code-mem-reading t u γ p = instantiate-reading (atomicParameters t u)
       (memForceAt j₅ j₄ j₃ j₀ j₁ j₂) (frame γ p)
       (p ∷ Source.⟦ t ⟧ γ ∷ Source.⟦ u ⟧ γ ∷ z ∷ R ∷ B ∷ []) (atomic-fits t u γ p)
 
-    eq-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
+    code-eq-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
       → Code (eqCode t u) γ p ≡ EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
-    eq-reading t u γ p = instantiate-reading (atomicParameters t u)
+    code-eq-reading t u γ p = instantiate-reading (atomicParameters t u)
       (eqForceAt j₅ j₄ j₃ j₀ j₁ j₂) (frame γ p)
       (p ∷ Source.⟦ t ⟧ γ ∷ Source.⟦ u ⟧ γ ∷ z ∷ R ∷ B ∷ []) (atomic-fits t u γ p)
 
@@ -171,8 +172,31 @@ module Parameters (B R z : S) where
     forceCode (∀̇∈ t φ) = allCode (impCode (memCode (var zero) (weaken t)) (forceCode φ))
     forceCode (∃̇∈ t φ) = negCode (allCode (negCode (memCode (var zero) (weaken t) ∧̇ forceCode φ)))
 
-    Forces : ∀ {n} → Formula K n → Vec S n → S → hProp ℓ
-    Forces φ = Code (forceCode φ)
+    opaque
+      Forces : ∀ {n} → Formula K n → Vec S n → S → hProp ℓ
+      Forces φ = Code (forceCode φ)
 
-    defined-forces : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Defined (Forces φ γ)
-    defined-forces φ γ = defined-code (forceCode φ) γ
+    opaque
+      unfolding Forces
+
+      forces-reading : ∀ {n} (φ : Formula K n) (γ : Vec S n) (p : S) → Forces φ γ p ≡ Code (forceCode φ) γ p
+      forces-reading φ γ p = refl
+
+      code-forces : ∀ {n} (φ ψ : Formula K n) → forceCode φ ≡ forceCode ψ
+        → (γ : Vec S n) (p : S) → Forces φ γ p ≡ Forces ψ γ p
+      code-forces φ ψ same γ p = cong (λ C → Code C γ p) same
+
+      mem-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
+        → Forces (t ∈̇ u) γ p ≡ MemForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
+      mem-reading t u γ p = code-mem-reading t u γ p
+
+      eq-reading : ∀ {n} (t u : Term K n) (γ : Vec S n) (p : S)
+        → Forces (t ≐ u) γ p ≡ EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
+      eq-reading t u γ p = code-eq-reading t u γ p
+
+      defined-forces : ∀ {n} (φ : Formula K n) (γ : Vec S n) → Defined (Forces φ γ)
+      defined-forces φ γ = defined-code (forceCode φ) γ
+
+  empty-constants : ∀ {n} (ι ι' : ⊥₀ → S) (φ : Formula ⊥₀ n) (γ : Vec S n) (p : S)
+    → WithConstants.Forces ⊥₀ ι φ γ p ≡ WithConstants.Forces ⊥₀ ι' φ γ p
+  empty-constants ι ι' φ γ p = cong (λ κ → WithConstants.Forces ⊥₀ κ φ γ p) (funExt ⊥₀-elim)

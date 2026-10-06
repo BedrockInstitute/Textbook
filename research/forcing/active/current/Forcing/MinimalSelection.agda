@@ -28,8 +28,8 @@ module WithSeparation
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; Lower; Neg; below-refl; below-trans )
+    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z using ( below-formula-reading; belowFormula )
 
     private
       parameters : ∀ {n} → Fin n → Fin n → Fin 2 → Term S n
@@ -171,5 +171,5 @@ module WithSeparation
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.hasSeparation public

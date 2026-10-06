@@ -34,15 +34,15 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) where
 
-  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder; module Checks )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   module Checks = Members.Checks
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Core = Members.AtOrder B R z order
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Core = Members.AtOrder B R z order using ( member-density; subset-member; witness-member )
+    private module Atomic = Equality.AtOrder B R z order using ( module Regularity )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-trans )
 
     Choice : (b x a p : S) → hProp ℓ
     Choice b x a p = MemForce B R z p a (Checks.check b x) ⊔ EqForce B R z p a (Checks.check b x)

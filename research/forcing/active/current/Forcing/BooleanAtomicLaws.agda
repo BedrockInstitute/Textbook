@@ -36,19 +36,19 @@ module WithOperations
     → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  module Values = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power
-  module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  module Coefficients = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite
+  module Values = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra; module Sets )
+  module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; name-weights )
+  module Coefficients = Forcing.NameWeights.WithOperations 𝒮 reflect realize separate unite using ( child-name; children; children-reading; entry-child; module AtComplete )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (complete : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
     module Atomic = Values.AtAlgebra lem B L Cm complete R reading
-    module Relation = Atomic.Relation
-    module Eq = Equivalence.AtOrder B R (fst (Lattice.⊥ᴮ L)) Relation.Order.order
-    module Weights = Coefficients.AtComplete B L complete
+    module Relation = Atomic.Relation using ( below-nonzero; below-order; dense-bound; positive-below; module Order )
+    module Eq = Equivalence.AtOrder B R (fst (Lattice.⊥ᴮ L)) Relation.Order.order using ( membership-entry; membership-left; membership-right; reflexive; symmetric; transitive; unfold; module Conditions )
+    module Weights = Coefficients.AtComplete B L complete using ( weight; weight-least; weight-upper )
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     open Atomic public using ( equality; membership; name-equality-reading; membership-reading )
     open Coefficients public using ( children; children-reading; child-name )

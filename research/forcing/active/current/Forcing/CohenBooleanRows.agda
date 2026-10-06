@@ -43,25 +43,25 @@ row-reading i o p n = binary-reading rowSchema (i ∷ o ∷ []) p n
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model lem
-  private module Constructors = Forcing.RegularOpenRelation.FromZFC 𝒮 model lem
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional
-  module Checks = Constructors.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( ω )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem using ( one-bit; zero-bit; module OnCardinal )
+  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Constructors = Forcing.RegularOpenRelation.FromZFC 𝒮 model lem using ( module AtOrder; module Checks )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
+  private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional using ( kpair-unique )
+  module Checks = Constructors.Checks using ( check; check-name )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Application.OnCardinal κ
-    private module RawRows = Coordinates.OnCardinal κ
-    module Weighted = Constructors.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order
-    module Density = Weighted.Density
+    module Cohen = Application.OnCardinal κ using ( base; base-positive; carrier; coordinate; coordinate-member; coordinates; opposite-incompatible; order; relation )
+    private module RawRows = Coordinates.OnCardinal κ using ( split-dense; split-set; split-set-reading )
+    module Weighted = Constructors.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( b; below-top; coefficient-reading; coefficientFormula; hb; module Density; module OnRelation; module Completion )
+    module Density = Weighted.Density using ( B; R; order; principal; principal-member; principal-positive; reading; transfer-density; z )
     open Density using ( B; R; z; order; principal; principal-member )
     open Weighted using ( b; hb )
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
+    private module Atomic = Equivalence.AtOrder B R z order using ( equality-lower; membership-right; symmetric )
     module Rows (i : S) = Weighted.OnRelation Naturals.ω (rowFormula i Application.one-bit)
 
     row-name : S → S

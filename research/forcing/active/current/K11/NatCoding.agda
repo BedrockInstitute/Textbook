@@ -102,7 +102,7 @@ module Decoder {ℓ} (lem : LEM ℓ) {A : Type}
   ... | no h = ⊥₀-rec (h ∣ a , refl ∣₁)
 
 module Trees {ℓ} (lem : LEM ℓ) where
-  private module D = Decoder lem encodeTree encodeTree-inj (leaf zero)
+  private module D = Decoder lem encodeTree encodeTree-inj (leaf zero) using ( decode-encode; decode )
 
   enumerate : ℕ → Tree
   enumerate = D.decode

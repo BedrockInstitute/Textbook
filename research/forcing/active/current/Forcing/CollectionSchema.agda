@@ -36,24 +36,24 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
-  private module Collections = Forcing.CollectionForcing.WithOperations 𝒮 reflect realize pairing separate unite power collect
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Collections = Forcing.CollectionForcing.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module Members = Collections.AtOrder.WithConstants B R z order K ι constants
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι
-      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants
-      module Inference = Members.Inference
+      private module Members = Collections.AtOrder.WithConstants B R z order K ι constants using ( Named; module AtFormula; module Inference )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι using ( forces-rename )
+      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants using ( regular )
+      module Inference = Members.Inference using ( existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open Members public using ( Named )
       open Compiled using ( Forces )
-      private module Logic = Regularity.AtOrder.Logic B R z order
+      private module Logic = Regularity.AtOrder.Logic B R z order using ( module Regular )
 
       private
         push-named : ∀ {m} (γ : Vec S m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
@@ -85,7 +85,7 @@ module WithOperations
 
       module AtFormula {n} (φ : Formula K (2 + n)) (η : Vec S n) (named : Named η) where
 
-        private module Actual = Members.AtFormula φ η named
+        private module Actual = Members.AtFormula φ η named using ( Collects; Total; collection-name )
 
         private
           left-reading : (v x t p : S)
@@ -96,10 +96,12 @@ module WithOperations
           result-reading : (v x C t p : S)
             → Forces (resultBody φ) (v ∷ x ∷ C ∷ t ∷ η) p
               ≡ (MemForce B R z p v C ⊓ Forces φ (v ∷ x ∷ η) p)
-          result-reading v x C t p = cong₂ _⊓_
-            (Compiled.mem-reading (var zero) (var (suc (suc zero))) (v ∷ x ∷ C ∷ t ∷ η) p)
-            (Renaming.forces-rename binaryUnderTwo φ (v ∷ x ∷ C ∷ t ∷ η) (v ∷ x ∷ η)
-              (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
+          result-reading v x C t p =
+            Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc zero))) (renameFo binaryUnderTwo φ) (v ∷ x ∷ C ∷ t ∷ η) p
+            ∙ cong₂ _⊓_
+             (Compiled.mem-reading (var zero) (var (suc (suc zero))) (v ∷ x ∷ C ∷ t ∷ η) p)
+             (Renaming.forces-rename binaryUnderTwo φ (v ∷ x ∷ C ∷ t ∷ η) (v ∷ x ∷ η)
+               (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
           total-reading : (lem : LEM ℓ) (t b : S) → ⟨ Name B t ⟩ → ⟨ Positive B z b ⟩
             → ⟨ Forces (leftBody φ) (t ∷ η) b ⟩ → ⟨ Actual.Total t b ⟩
@@ -153,7 +155,7 @@ module WithOperations
 
     module Pure where
 
-      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
+      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( Named; module AtFormula; module Inference )
       open General.Inference.Compiled using ( Forces )
       open General using ( Named )
 

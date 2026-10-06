@@ -44,15 +44,15 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Functions = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models lem
-  private module Orders = Forcing.SubsetOrder.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( hasSeparation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( zero-empty; zero-set; natural-unique )
+  private module Functions = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models lem using ( module OnSets )
+  private module Orders = Forcing.SubsetOrder.FromTheory 𝒮 reflect realize models using ( module OnSet )
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    module Maps = Functions.OnSets ω X Y natural
-    private module Order = Orders.OnSet Maps.carrier
+    module Maps = Functions.OnSets ω X Y natural using ( carrier; carrier-reading; empty-function; module Insert; module Merge )
+    private module Order = Orders.OnSet Maps.carrier using ( entry-reading; order; positive; relation )
 
     carrier : S
     carrier = Maps.carrier
@@ -104,7 +104,7 @@ module FromTheory
       (Joined.member , snd (positive Joined.graph Joined.member) ,
         subst ⟨_⟩ (sym (entry-reading Joined.graph q)) (Joined.member , hq , Joined.extends-right)) ∣₁
       where
-      module Joined = Maps.Merge p q (subst ⟨_⟩ (carrier-reading p) hp) (subst ⟨_⟩ (carrier-reading q) hq) agreeing
+      module Joined = Maps.Merge p q (subst ⟨_⟩ (carrier-reading p) hp) (subst ⟨_⟩ (carrier-reading q) hq) agreeing using ( extends-left; extends-right; graph; member )
 
     coordinate-set : S → S
     coordinate-set x = ℩ (Sets.hasSeparation carrier (coveredFormula x))
@@ -125,7 +125,7 @@ module FromTheory
         (Inserted.member , ∣ y , Inserted.inserted ∣₁) ∣₁
       where
       module Inserted = Maps.Insert p x y (subst ⟨_⟩ (carrier-reading p) (fst hp)) hx hy
-        (λ t entry → ⊥₀-rec (missing ∣ t , entry ∣₁))
+        (λ t entry → ⊥₀-rec (missing ∣ t , entry ∣₁)) using ( extends; graph; inserted; member )
 
     module AtGeneric (U : S → hProp ℓ) (generic : Generic carrier relation carrier U) where
 

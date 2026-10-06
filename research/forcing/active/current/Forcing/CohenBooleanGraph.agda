@@ -34,22 +34,22 @@ graph-reading o p a = binary-reading (entryAt (suc zero) (suc (suc zero)) zero) 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Families = Forcing.CohenBooleanRows.FromZFC 𝒮 model lem
-  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair
-  private module Unique = Pairing.WithExtensionality Sets.extensional
-  module Checks = Families.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( ω )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model lem using ( one-bit )
+  private module Families = Forcing.CohenBooleanRows.FromZFC 𝒮 model lem using ( module Checks; module OnCardinal )
+  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered-pair; module WithExtensionality )
+  private module Unique = Pairing.WithExtensionality Sets.extensional using ( kpair-unique )
+  module Checks = Families.Checks using ( check; check-name )
 
   module OnCardinal (κ : S) where
 
-    module Family = Families.OnCardinal κ
-    module Cohen = Family.Cohen
-    module Weighted = Family.Weighted
+    module Family = Families.OnCardinal κ using ( distinct-rows; row-bounded; row-name; row-valid; module Cohen; module Density; module Rows; module Weighted )
+    module Cohen = Family.Cohen using ( base; base-positive; carrier; coordinate; coordinate-member; coordinates; order; relation )
+    module Weighted = Family.Weighted using ( b; below-top; coefficient-reading; coefficientFormula; hb; module OnRelation; module Completion )
     open Family.Density using ( B; R; z; order; principal )
     open Weighted using ( b; hb )
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense )
     module Graph = Weighted.OnRelation Cohen.coordinates (graphFormula Application.one-bit)
     open Graph public renaming ( name to graph-name; name-valid to graph-valid ) using ()
 

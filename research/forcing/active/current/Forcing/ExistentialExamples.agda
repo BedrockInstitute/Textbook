@@ -20,16 +20,16 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Models = Forcing.NameValueGraphs.FromZFC 𝒮 model lem
+  private module Models = Forcing.NameValueGraphs.FromZFC 𝒮 model lem using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    module Extension = Models.AtGeneric.Extension B R z order U generic
-    private module Target = hPropView Extension.structure
-    private module Sets = FOL.ZFModel Extension.structure
-    private module Literal = FOL.Semantics.At Extension.structure Extension.Carrier id
-    module Named = Extension.WithConstants Extension.ValidName id
+    module Extension = Models.AtGeneric.Extension B R z order U generic using ( Carrier; EnvVal; ValidName; hasEmpty; hasPair; literal-truth; membership; names; structure; value; module WithConstants )
+    private module Target = hPropView Extension.structure using ( _≈ˢ_ )
+    private module Sets = FOL.ZFModel Extension.structure using ( ℩; ℩-spec )
+    private module Literal = FOL.Semantics.At Extension.structure Extension.Carrier id using ( _⊨_ )
+    module Named = Extension.WithConstants Extension.ValidName id using ( module Compiled )
 
     abstract
       empty : Extension.Carrier

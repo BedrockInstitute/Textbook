@@ -16,6 +16,8 @@ import Forcing.PowerSyntax
 import Forcing.OrdinaryNaturals
 import Forcing.HartogsSyntax
 import Forcing.HartogsTransport
+import Forcing.OrdinarySemanticInvariants
+import Forcing.OrdinaryModelTransport
 import Forcing.Continuum
 import Forcing.CohenNotCH
 import Forcing.QuotientPresentation
@@ -26,7 +28,7 @@ import Forcing.AtomicSyntax
 import K11.LGroundTheory
 import K11.LGeneric
 
-module Theory = K11.LGroundTheory {ℓ} lem
+module Theory = K11.LGroundTheory {ℓ} lem using ( ordinaryZFC; module Cohen; module CohenCCC; module CohenCoordinates; module CohenFamily; module CountableBounds; module FiniteProducts; module Ground; module Hartogs; module Naturals; module OmegaCardinal )
 module Ground = Theory.Ground
 open hPropView Ground.structure
 
@@ -43,16 +45,16 @@ abstract
   second-hartogs-reading : second-hartogs ≡ Theory.Hartogs.hartogs first-hartogs
   second-hartogs-reading = refl
 
-module FamilyCardinal = Theory.CohenFamily.OnCardinal second-hartogs
-module Cohen = FamilyCardinal.Cohen
+module FamilyCardinal = Theory.CohenFamily.OnCardinal second-hartogs using ( module AtGeneric; module Cohen )
+module Cohen = FamilyCardinal.Cohen using ( base; base-positive; carrier; common-extension; coordinate; coordinate-member; coordinates; order; relation; module AtGeneric )
 module Generic = K11.LGeneric.OnPositiveOrder {ℓ} lem
-  Cohen.carrier Cohen.relation Cohen.carrier Cohen.order Cohen.base Cohen.base-positive
-module Coordinates = Cohen.AtGeneric Generic.filter Generic.generic
-module Rows = Theory.CohenCoordinates.OnCardinal second-hartogs
-module Splitting = Rows.AtGeneric Generic.filter Generic.generic
-module Family = FamilyCardinal.AtGeneric Generic.filter Generic.generic
-private module NonCH = Forcing.CohenNotCH.FromZFC Ground.structure Theory.ordinaryZFC lem
-private module Conclusion = NonCH.OnCardinal.AtGeneric second-hartogs Generic.filter Generic.generic
+  Cohen.carrier Cohen.relation Cohen.carrier Cohen.order Cohen.base Cohen.base-positive using ( filter; generic; model; model-first-hartogs; model-hartogs-law; model-omega; model-omega-natural; model-ordinary-zfc; model-second-hartogs; module Extension; module Hartogs; module Naturals )
+module Coordinates = Cohen.AtGeneric Generic.filter Generic.generic using ( coordinate-value; unique-value )
+module Rows = Theory.CohenCoordinates.OnCardinal second-hartogs using ( module AtGeneric )
+module Splitting = Rows.AtGeneric Generic.filter Generic.generic using ( rows-split )
+module Family = FamilyCardinal.AtGeneric Generic.filter Generic.generic using ( embedded-omega-natural; generic-function; ground-membership; injection; power-law; module Extension; module Family; module Function; module Ground )
+private module NonCH = Forcing.CohenNotCH.FromZFC Ground.structure Theory.ordinaryZFC lem using ( first-hartogs; second-hartogs; module OnCardinal )
+private module Conclusion = NonCH.OnCardinal.AtGeneric second-hartogs Generic.filter Generic.generic using ( embedded-first-hartogs; embedded-second-hartogs; not-continuum-sentence; module Extension )
 
 private
   canonical-second-reading : second-hartogs ≡ NonCH.second-hartogs
@@ -61,14 +63,12 @@ private
 ground-omega-cardinal : ⟨ Forcing.CardinalSyntax.Cardinal Ground.structure Theory.Naturals.ω ⟩
 ground-omega-cardinal = Theory.OmegaCardinal.omega-cardinal
 
-model : ZFStructureₕ (ℓ-suc ℓ)
-model = Generic.model
+open Generic public using ( model; model-ordinary-zfc )
 
-model-ordinary-zfc : Forcing.OrdinaryTheory.OrdinaryZFC model
-model-ordinary-zfc = Generic.model-ordinary-zfc
-
-private module Presentation = Forcing.QuotientPresentation model Generic.Extension.ValidName Generic.Extension.value Generic.Extension.representative
-private module Agreement = Presentation.Along Family.Extension.membership (λ s t → Generic.Extension.value-membership s t ∙ sym (Family.Extension.value-membership s t))
+private module Presentation = Forcing.QuotientPresentation model Generic.Extension.ValidName Generic.Extension.value Generic.Extension.representative using ( module Along )
+private module Agreement = Presentation.Along Family.Extension.membership (λ s t → Generic.Extension.value-membership s t ∙ sym (Family.Extension.value-membership s t)) using ( agreement )
+module Invariants = Forcing.OrdinarySemanticInvariants Family.Extension.structure model (λ x → x) (λ x → x) (λ _ → refl) (λ _ → refl) (λ _ _ → refl) (λ a b → sym (Agreement.agreement a b)) using ( natural; hartogs; power; function; injective )
+module Transfer = Forcing.OrdinaryModelTransport Conclusion.Extension.structure model (λ x → x) (λ x → x) (λ _ → refl) (λ _ → refl) (λ _ _ → refl) (λ a b → sym (Agreement.agreement a b)) using ( pure-sentence-agreement; TargetSentence )
 private module FamilyTransport = Forcing.HartogsTransport Family.Extension.structure using ( along )
 private module ModelTransport = Forcing.HartogsTransport model using ( along )
 
@@ -94,14 +94,14 @@ ground-common-extension : (p q : S) → ⟨ p ∈ˢ Cohen.carrier ⟩ → ⟨ q 
     ⊓ Forcing.AtomicSyntax.Below Ground.structure Cohen.carrier Cohen.relation Cohen.carrier r q ⟩
 ground-common-extension = Cohen.common-extension
 
-private module GroundFiniteProducts = Theory.FiniteProducts.OnNaturals Theory.Naturals.ω Theory.Naturals.omega-natural
+private module GroundFiniteProducts = Theory.FiniteProducts.OnNaturals Theory.Naturals.ω Theory.Naturals.omega-natural using ( finite-square-bound )
 
 ground-finite-square-bound : (n : S) → ⟨ n ∈ˢ Theory.Naturals.ω ⟩
   → ⟨ ∃[ m ∶ S ] (m ∈ˢ Theory.Naturals.ω) ⊓ Forcing.FunctionSyntax.CardinalLE Ground.structure
     (Theory.FiniteProducts.cartesian n n) m ⟩
 ground-finite-square-bound = GroundFiniteProducts.finite-square-bound
 
-module Countable = Theory.CountableBounds.OnNaturals Theory.Naturals.ω Theory.Naturals.omega-natural
+module Countable = Theory.CountableBounds.OnNaturals Theory.Naturals.ω Theory.Naturals.omega-natural using ( countable-product-bound; countable-union-bound; omega-square-bound )
 
 ground-omega-square-bound : ⟨ Forcing.FunctionSyntax.CardinalLE Ground.structure
   (Theory.CountableBounds.cartesian Theory.Naturals.ω Theory.Naturals.ω) Theory.Naturals.ω ⟩
@@ -123,8 +123,7 @@ ground-cohen-ccc : ⟨ Forcing.ChainCondition.CountableChainCondition Ground.str
   Theory.Naturals.ω Cohen.carrier Cohen.relation Cohen.carrier ⟩
 ground-cohen-ccc = Theory.CohenCCC.OnCardinal.countable-chain-condition second-hartogs
 
-ground-embed : S → Generic.Extension.Carrier
-ground-embed = Family.Ground.embed
+open Family.Ground public using () renaming ( embed to ground-embed )
 
 ground-embed-injective : (a b : S) → ground-embed a ≡ ground-embed b → a ≡ b
 ground-embed-injective = Family.Ground.injective
@@ -133,59 +132,57 @@ ground-embed-membership : (a b : S)
   → Generic.Extension.membership (ground-embed a) (ground-embed b) ≡ (a ∈ˢ b)
 ground-embed-membership a b = Agreement.agreement (ground-embed a) (ground-embed b) ∙ Family.ground-membership a b
 
-generic-function-graph : Generic.Extension.Carrier
-generic-function-graph = Family.Function.graph
+open Family.Function public using () renaming ( graph to generic-function-graph )
+open Family.Family public using () renaming ( power to cohen-family-power; graph to cohen-family-graph )
 
-generic-function : ⟨ Forcing.FunctionSyntax.Function model
+GenericFunction CohenRealFamilyInjection EmbeddedOmegaNatural CohenRealFamilyPower : Type (ℓ-suc ℓ)
+GenericFunction = ⟨ Forcing.FunctionSyntax.Function model
   (ground-embed Cohen.coordinates) (ground-embed Theory.Cohen.bits) generic-function-graph ⟩
-generic-function = Agreement.to-left
-  (λ member → Forcing.FunctionSyntax.Function (Presentation.with-membership member)
-    (ground-embed Cohen.coordinates) (ground-embed Theory.Cohen.bits) generic-function-graph) Family.generic-function
-
-cohen-family-power : Generic.Extension.Carrier
-cohen-family-power = Family.Family.power
-
-cohen-family-graph : Generic.Extension.Carrier
-cohen-family-graph = Family.Family.graph
-
-cohen-real-family-injection : ⟨ Forcing.FunctionSyntax.Injection model
+CohenRealFamilyInjection = ⟨ Forcing.FunctionSyntax.Injection model
   (ground-embed second-hartogs) cohen-family-power cohen-family-graph ⟩
-cohen-real-family-injection = Agreement.to-left
-  (λ member → Forcing.FunctionSyntax.Injection (Presentation.with-membership member)
-    (ground-embed second-hartogs) cohen-family-power cohen-family-graph) Family.injection
+EmbeddedOmegaNatural = ⟨ Forcing.OrdinaryNaturals.NaturalNumbers model (ground-embed Theory.Naturals.ω) ⟩
+CohenRealFamilyPower = ⟨ Forcing.PowerSyntax.Power model cohen-family-power (ground-embed Theory.Naturals.ω) ⟩
 
-embedded-omega-natural : ⟨ Forcing.OrdinaryNaturals.NaturalNumbers model (ground-embed Theory.Naturals.ω) ⟩
-embedded-omega-natural = Agreement.to-left
-  (λ member → Forcing.OrdinaryNaturals.NaturalNumbers (Presentation.with-membership member)
-    (ground-embed Theory.Naturals.ω)) Family.embedded-omega-natural
+EmbeddedFirstHartogs EmbeddedSecondHartogs ModelNotContinuum : Type (ℓ-suc ℓ)
+EmbeddedFirstHartogs = ⟨ Forcing.HartogsSyntax.Hartogs model
+  (ground-embed first-hartogs) (ground-embed Theory.Naturals.ω) ⟩
+EmbeddedSecondHartogs = ⟨ Forcing.HartogsSyntax.Hartogs model
+  (ground-embed second-hartogs) (ground-embed first-hartogs) ⟩
+ModelNotContinuum = ⟨ Transfer.TargetSentence (Forcing.Continuum.notContinuumSentence Conclusion.Extension.structure) ⟩
+
+generic-function : GenericFunction
+generic-function = subst ⟨_⟩
+  (Invariants.function (ground-embed Cohen.coordinates) (ground-embed Theory.Cohen.bits) generic-function-graph)
+  Family.generic-function
+
+cohen-real-family-injection : CohenRealFamilyInjection
+cohen-real-family-injection =
+  subst ⟨_⟩ (Invariants.function (ground-embed second-hartogs) cohen-family-power cohen-family-graph)
+    (fst Family.injection) ,
+  subst ⟨_⟩ (Invariants.injective cohen-family-graph) (snd Family.injection)
+
+embedded-omega-natural : EmbeddedOmegaNatural
+embedded-omega-natural = subst ⟨_⟩ (Invariants.natural (ground-embed Theory.Naturals.ω)) Family.embedded-omega-natural
 
 embedded-omega-canonical : ground-embed Theory.Naturals.ω ≡ Generic.model-omega
 embedded-omega-canonical = Generic.Naturals.natural-unique (ground-embed Theory.Naturals.ω) Generic.model-omega
   embedded-omega-natural Generic.model-omega-natural
 
-cohen-real-family-power : ⟨ Forcing.PowerSyntax.Power model cohen-family-power (ground-embed Theory.Naturals.ω) ⟩
-cohen-real-family-power = Agreement.to-left
-  (λ member → Forcing.PowerSyntax.Power (Presentation.with-membership member)
-    cohen-family-power (ground-embed Theory.Naturals.ω)) Family.power-law
+cohen-real-family-power : CohenRealFamilyPower
+cohen-real-family-power = subst ⟨_⟩ (Invariants.power cohen-family-power (ground-embed Theory.Naturals.ω)) Family.power-law
 
-embedded-first-hartogs : ⟨ Forcing.HartogsSyntax.Hartogs model
-  (ground-embed first-hartogs) (ground-embed Theory.Naturals.ω) ⟩
-embedded-first-hartogs = Agreement.to-left
-  (λ member → Forcing.HartogsSyntax.Hartogs (Presentation.with-membership member)
-    (ground-embed first-hartogs) (ground-embed Theory.Naturals.ω))
+embedded-first-hartogs : EmbeddedFirstHartogs
+embedded-first-hartogs = subst ⟨_⟩ (Invariants.hartogs (ground-embed first-hartogs) (ground-embed Theory.Naturals.ω))
   (FamilyTransport.along
-    (ground-embed (Theory.Hartogs.hartogs Theory.Naturals.ω)) (ground-embed first-hartogs)
+    (ground-embed NonCH.first-hartogs) (ground-embed first-hartogs)
     (ground-embed Theory.Naturals.ω) (ground-embed Theory.Naturals.ω)
     (cong ground-embed (sym first-hartogs-reading)) refl Conclusion.embedded-first-hartogs)
 
-embedded-second-hartogs : ⟨ Forcing.HartogsSyntax.Hartogs model
-  (ground-embed second-hartogs) (ground-embed first-hartogs) ⟩
-embedded-second-hartogs = Agreement.to-left
-  (λ member → Forcing.HartogsSyntax.Hartogs (Presentation.with-membership member)
-    (ground-embed second-hartogs) (ground-embed first-hartogs))
+embedded-second-hartogs : EmbeddedSecondHartogs
+embedded-second-hartogs = subst ⟨_⟩ (Invariants.hartogs (ground-embed second-hartogs) (ground-embed first-hartogs))
   (FamilyTransport.along
     (ground-embed NonCH.second-hartogs) (ground-embed second-hartogs)
-    (ground-embed (Theory.Hartogs.hartogs Theory.Naturals.ω)) (ground-embed first-hartogs)
+    (ground-embed NonCH.first-hartogs) (ground-embed first-hartogs)
     (cong ground-embed (sym canonical-second-reading))
     (cong ground-embed (sym first-hartogs-reading)) Conclusion.embedded-second-hartogs)
 
@@ -204,9 +201,6 @@ embedded-second-hartogs-canonical = Generic.Hartogs.hartogs-unique
     embedded-first-hartogs-canonical embedded-second-hartogs)
   (Generic.model-hartogs-law Generic.model-first-hartogs)
 
-model-not-continuum : ⟨ FOL.Semantics.At._⊨_ model ⊥₀ ⊥₀-rec []
-  (Forcing.Continuum.notContinuumSentence model) ⟩
-model-not-continuum = Agreement.to-left
-  (λ member → FOL.Semantics.At._⊨_ (Presentation.with-membership member) ⊥₀ ⊥₀-rec []
-    (Forcing.Continuum.notContinuumSentence (Presentation.with-membership member)))
+model-not-continuum : ModelNotContinuum
+model-not-continuum = subst ⟨_⟩ (Transfer.pure-sentence-agreement (Forcing.Continuum.notContinuumSentence Conclusion.Extension.structure))
   (Conclusion.not-continuum-sentence canonical-second-reading)

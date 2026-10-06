@@ -37,12 +37,12 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem
-  private module Separated = Forcing.CohenBooleanSeparation.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( omega-natural; ω )
+  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model lem using ( hartogs; hartogs-law )
+  private module Separated = Forcing.CohenBooleanSeparation.FromZFC 𝒮 model lem using ( module Checks; module OnCardinal )
   private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  module Checks = Separated.Checks
+  module Checks = Separated.Checks using ( check; check-name )
 
   ω : S
   ω = Naturals.ω
@@ -52,10 +52,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module OnCardinal (κ : S) where
 
-    private module Source = Separated.OnCardinal κ
-    module Family = Source.Family
-    module Graph = Source.Graph
-    module Algebra = Family.Weighted.Completion.Algebra
+    private module Source = Separated.OnCardinal κ using ( module Family; module Graph; module WithConstants )
+    module Family = Source.Family using ( module Density; module Weighted )
+    module Graph = Source.Graph using ( graph-name; graph-valid )
+    module Algebra = Family.Weighted.Completion.Algebra using ( complement; complete; lattice )
     open Family.Density using ( B; R; z )
     open Family.Weighted using ( b; hb; below-top )
 
@@ -64,11 +64,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
       module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        private module Injection = Source.WithConstants K ν
-        private module Natural = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν
-        private module Preserved = Forcing.BooleanHartogsPreservation.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν
-        private module Continuum = Forcing.BooleanContinuum.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading K ν
-        module Compiled = Continuum.Compiled
+        private module Injection = Source.WithConstants K ν using ( power-injection; module Compiled )
+        private module Natural = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( check-natural; module Compiled )
+        private module Preserved = Forcing.BooleanHartogsPreservation.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( first-hartogs; second-hartogs; module Compiled )
+        private module Continuum = Forcing.BooleanContinuum.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( not-continuum; module Compiled )
+        module Compiled = Continuum.Compiled using ( Forces )
         open Compiled using ( Forces )
 
         Named : ∀ {n} → Vec S n → Type ℓ
@@ -128,7 +128,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
         empty-name : ⊥₀ → Σ[ t ∶ S ] ⟨ Name B t ⟩
         empty-name ()
 
-      private module Pure = WithConstants ⊥₀ empty-name
+      private module Pure = WithConstants ⊥₀ empty-name using ( not-continuum )
       value : ∀ {n} → PureFormula n → Vec S n → Pt B
       value = Forcing.BooleanAxiomValues.FromZFC.AtAlgebra.value 𝒮 model lem B Algebra.lattice Algebra.complement Algebra.complete R reading
 

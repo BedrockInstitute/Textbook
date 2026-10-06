@@ -27,27 +27,27 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem
-  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize Sets.extensional Induction.membership-induction
-  private module RawChecks = Recursion.WithOperations Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Sets.hasCollection
-  private module Checks = Forcing.CheckForcing.FromTheory 𝒮 reflect realize models lem
-  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 reflect realize Sets.hasPair
-  private module Embeddings = Forcing.GroundEmbedding.FromTheory 𝒮 reflect realize models lem
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models lem using ( membership-induction )
+  private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize Sets.extensional Induction.membership-induction using ( module WithOperations )
+  private module RawChecks = Recursion.WithOperations Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Sets.hasCollection using ( name )
+  private module Checks = Forcing.CheckForcing.FromTheory 𝒮 reflect realize models lem using ( checked )
+  private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 reflect realize Sets.hasPair using ( ordered; ordered-pair )
+  private module Embeddings = Forcing.GroundEmbedding.FromTheory 𝒮 reflect realize models lem using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Maps = Embeddings.AtGeneric lem B R z order U generic
-    module Extension = Maps.Extension
-    private module Codes = Forcing.Coding Extension.structure
-    private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality Extension.structure (λ x y equal → equal) (λ x y equal → equal) Extension.hasPair (λ {x} {y} → Extension.extensional x y)
+    private module Maps = Embeddings.AtGeneric lem B R z order U generic using ( module AtBase; module Extension )
+    module Extension = Maps.Extension using ( Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry )
+    private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality Extension.structure (λ x y equal → equal) (λ x y equal → equal) Extension.hasPair (λ {x} {y} → Extension.extensional x y) using ( kpair-unique )
     open Generic generic using ( proper )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
       module Ground = Maps.AtBase b hb
-      open Ground using ( embed )
+      open Ground using ( embed; checked-value )
 
       entry-reading : (f : Extension.ValidName) (x y : S)
         → (∃[ p ∶ S ] U p ⊓ Value B R z b (fst f) p x y)

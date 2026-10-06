@@ -38,15 +38,15 @@ module WithOperations
   (induction : MembershipInduction) (collect : HasCollection) where
 
   private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction using ( unique )
-  private module Properties = Forcing.CheckProperties.WithOperations 𝒮 reflect realize extensional induction pairing
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Properties = Forcing.CheckProperties.WithOperations 𝒮 reflect realize extensional induction pairing using ( entry-in; entry-out )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module Checks = Forcing.CheckForcing.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( check; checked; check-name )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Atomic = Equality.AtOrder B R z order using ( membership-entry; membership-left; symmetric; module Regularity )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
 
     Witness : (b t a p : S) → hProp ℓ
     Witness b t a p = ∃[ x ∶ S ] (x ∈ˢ t) ⊓ EqForce B R z p a (Checks.check b x)

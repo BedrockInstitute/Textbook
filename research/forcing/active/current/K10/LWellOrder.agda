@@ -30,8 +30,8 @@ entry-ambient x y W = sym (entry-reading zero (suc zero) (suc (suc zero)) (x ∷
 
 module OnSet (A : S) where
 
-  private module B = Bound (fst A) (snd A)
-  private module Order = SWO B.boundOrder
+  private module B = Bound (fst A) (snd A) using ( boundOrd; boundOrd-ord; boundOrder; orderL; orderL-fill; orderL-rep )
+  private module Order = SWO B.boundOrder using ( irr∙; trans∙; tri∙ )
 
   W : S
   W = B.orderL

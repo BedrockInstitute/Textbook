@@ -21,16 +21,16 @@ import K15.LOmegaContinuum
 
 open hPropView 𝒮ʟ
 
-private module Old = Compatibility.ContinuumSyntax 𝒮ʟ
-private module Literal = FOL.Semantics.At 𝒮ʟ S id
+private module Old = Compatibility.ContinuumSyntax 𝒮ʟ using ( CHsent; GCHωsent )
+private module Literal = FOL.Semantics.At 𝒮ʟ S id using ( _⊨_ )
 
-module Model = FOL.Semantics.At 𝒮ʟ ⊥₀ ⊥₀-rec
+module Model = FOL.Semantics.At 𝒮ʟ ⊥₀ ⊥₀-rec using ( _⊨_ )
 
 ground : OrdinaryZFC
 ground = K10.LOrdinaryZFC.ordinaryZFC lem
 
-private module Alignment = Forcing.ContinuumPredicateAlignment.FromZFC 𝒮ʟ ground lem
-private module Omega = Forcing.OmegaContinuum.FromZFC 𝒮ʟ ground lem
+private module Alignment = Forcing.ContinuumPredicateAlignment.FromZFC 𝒮ʟ ground lem using ( ch-sentence-reading; omega-sentence-reading )
+private module Omega = Forcing.OmegaContinuum.FromZFC 𝒮ʟ ground lem using ( omega-implies-continuum )
 
 abstract
   models-historical-gch-omega : ⟨ Literal._⊨_ [] Old.GCHωsent ⟩

@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 module Forcing.SeparationSchema {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇_; ∃̇_ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
@@ -33,18 +33,18 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Separations = Forcing.SeparationForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module Members = Separations.AtOrder.WithConstants B R z order K ι constants
-      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι
-      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι
+      private module Members = Separations.AtOrder.WithConstants B R z order K ι constants using ( separation-member; module Formulas; module Separation )
+      private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K ι using ( forces-rename )
+      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι using ( existential-density; existential-from-density; implication-intro; module Clauses; module Compiled )
       open Inference.Compiled using ( Forces )
       open Members.Formulas using ( Named )
       open Members.Separation using ( separationRoot; separation-root-name )
@@ -65,16 +65,18 @@ module WithOperations
         environment : ∀ {n} → (A t : S) → Formula K (suc n) → Vec S n → S → Vec S (3 + n)
         environment A t φ γ x = x ∷ separationRoot A t φ γ ∷ t ∷ γ
 
-        right-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) (x p : S)
-          → Forces (rightBody φ) (environment A t φ γ x) p
-            ≡ (Forcing.AtomicSyntax.MemForce 𝒮 B R z p x t ⊓ Forces φ (x ∷ γ) p)
-        right-reading {n} A t φ γ x p = cong₂ _⊓_
-          (Inference.Compiled.mem-reading (var zero) (var (suc (suc zero))) (environment A t φ γ x) p)
-          (Renaming.forces-rename unaryUnderTwo φ (environment A t φ γ x) (x ∷ γ) fit p)
-          where
-          fit : (i : Fin (suc n)) → lookup (unaryUnderTwo i) (environment A t φ γ x) ≡ lookup i (x ∷ γ)
-          fit zero = refl
-          fit (suc i) = refl
+        opaque
+         unfolding Forces
+         right-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) (x p : S)
+           → Forces (rightBody φ) (environment A t φ γ x) p
+             ≡ (Forcing.AtomicSyntax.MemForce 𝒮 B R z p x t ⊓ Forces φ (x ∷ γ) p)
+         right-reading {n} A t φ γ x p = cong₂ _⊓_
+           (Inference.Compiled.mem-reading (var zero) (var (suc (suc zero))) (environment A t φ γ x) p)
+           (Renaming.forces-rename unaryUnderTwo φ (environment A t φ γ x) (x ∷ γ) fit p)
+           where
+           fit : (i : Fin (suc n)) → lookup (unaryUnderTwo i) (environment A t φ γ x) ≡ lookup i (x ∷ γ)
+           fit zero = refl
+           fit (suc i) = refl
 
         body-reading : ∀ {n} (A t : S) (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
           → ⟨ Support B A ⟩ → ⟨ t ∈ˢ A ⟩ → (x p : S)
@@ -91,11 +93,12 @@ module WithOperations
         all-forcing A t φ γ named supported htA ht p = subst ⟨_⟩
           (sym (Inference.Clauses.universal-reading (iff memberBody (rightBody φ))
             (separationRoot A t φ γ ∷ t ∷ γ) p))
-          (λ x hx →
-            Inference.implication-intro memberBody (rightBody φ) (environment A t φ γ x) p
+          (λ x hx → subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading
+              (memberBody ⇒̇ rightBody φ) (rightBody φ ⇒̇ memberBody) (environment A t φ γ x) p))
+            (Inference.implication-intro memberBody (rightBody φ) (environment A t φ γ x) p
               (λ q hq → subst ⟨_⟩ (body-reading A t φ γ named supported htA x q hx ht (fst hq , fst (snd hq)))) ,
             Inference.implication-intro (rightBody φ) memberBody (environment A t φ γ x) p
-              (λ q hq → subst ⟨_⟩ (sym (body-reading A t φ γ named supported htA x q hx ht (fst hq , fst (snd hq))))))
+              (λ q hq → subst ⟨_⟩ (sym (body-reading A t φ γ named supported htA x q hx ht (fst hq , fst (snd hq)))))))
 
       abstract
         separation-forcing : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) → Named γ
@@ -110,7 +113,7 @@ module WithOperations
 
     module Pure where
 
-      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
+      private module General = WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( separation-forcing; module Inference )
       open General.Inference.Compiled using ( Forces )
       Named : ∀ {n} → Vec S n → Type ℓ
       Named γ = ∀ i → ⟨ Name B (lookup i γ) ⟩

@@ -29,7 +29,7 @@ import Forcing.OrdinaryNaturals
 open hPropView 𝒮 hiding ( Transitive )
 open At S id using ( _⊨_ )
 
-private module Reading = Forcing.OrdinalPairSyntax.WithConstants 𝒮 S id
+private module Reading = Forcing.OrdinalPairSyntax.WithConstants 𝒮 S id using ( canonical-reading; first-reading; pair-maximum-reading; second-reading )
 
 private
   foldLess : {P : hProp ℓ} (p q : S)
@@ -48,18 +48,18 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Unique = Pairing.WithExtensionality Sets.extensional
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Maxima = Forcing.OrdinalMaximum.WithEquality 𝒮 reflect realize
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; module WithExtensionality )
+  private module Unique = Pairing.WithExtensionality Sets.extensional using ( ordered-unique )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
+  private module Maxima = Forcing.OrdinalMaximum.WithEquality 𝒮 reflect realize using ( left-bound; right-bound; module OnOrdinal )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( successor; successor-spec; natural-unique )
 
   module OnOrdinal (A : S) (ordinal : ⟨ Ordinal A ⟩) where
 
-    private module Max = Maxima.OnOrdinal A ordinal
+    private module Max = Maxima.OnOrdinal A ordinal using ( lex-irreflexive; lex-transitive; maximum-law; maximum-member; unique; maximum )
 
     carrier : S
     carrier = Products.cartesian A A
@@ -68,7 +68,7 @@ module FromTheory
       → (p ∈ˢ carrier) ≡ Forcing.Products.Product 𝒮 A A p
     carrier-reading = Products.cartesian-reading A A
 
-    private module Built = Relations.FromFormula carrier carrier (canonicalAt zero (suc zero))
+    private module Built = Relations.FromFormula carrier carrier (canonicalAt zero (suc zero)) using ( entry-reading; relation )
 
     relation : S
     relation = Built.relation
@@ -220,9 +220,9 @@ module FromTheory
           rec₁ ⟨ ∃[ z ∶ S ] z ∈ˢ image D ⟩isProp
             (λ { (p , hp) → map₁ (λ { (z , hz , body) → z , image-in D p z hp hz body }) (total p hp) }) nonempty)
 
-    private module MaximumProjection = Projection (pairMaximumAt zero (suc zero)) PairMaximum (λ p m → Reading.pair-maximum-reading zero (suc zero) (p ∷ m ∷ []))
-    private module FirstProjection = Projection (firstAt zero (suc zero)) First (λ p a → Reading.first-reading zero (suc zero) (p ∷ a ∷ []))
-    private module SecondProjection = Projection (secondAt zero (suc zero)) Second (λ p b → Reading.second-reading zero (suc zero) (p ∷ b ∷ []))
+    private module MaximumProjection = Projection (pairMaximumAt zero (suc zero)) PairMaximum (λ p m → Reading.pair-maximum-reading zero (suc zero) (p ∷ m ∷ [])) using ( image; image-in; least; slice-nonempty; slice-reading; slice )
+    private module FirstProjection = Projection (firstAt zero (suc zero)) First (λ p a → Reading.first-reading zero (suc zero) (p ∷ a ∷ [])) using ( image; image-in; image-reading; least; slice-nonempty; slice-reading; slice )
+    private module SecondProjection = Projection (secondAt zero (suc zero)) Second (λ p b → Reading.second-reading zero (suc zero) (p ∷ b ∷ [])) using ( image; image-in; image-reading; least )
 
     private
       maximum-total : (p : S) → ⟨ p ∈ˢ carrier ⟩ → ⟨ ∃[ m ∶ S ] (m ∈ˢ A) ⊓ PairMaximum p m ⟩

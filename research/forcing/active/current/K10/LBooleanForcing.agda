@@ -28,23 +28,23 @@ extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ 
 extensional {a} {b} = extensionalL {a = a} {b = b}
 
 module Orders = Forcing.BooleanOrder.WithOperations 𝒮ʟ reflect realize
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( entry-reading; relation )
 
 module Values = Forcing.AtomicBoolean.WithOperations 𝒮ʟ reflect realize extensional
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( module AtAlgebra )
 
-module ValueGraphs = Forcing.BooleanValueGraphs.WithSeparation 𝒮ʟ extensional hasSeparationL
+module ValueGraphs = Forcing.BooleanValueGraphs.WithSeparation 𝒮ʟ extensional hasSeparationL using ( module AtComplete )
 
-module Images = Forcing.DefinableValueImages.WithSeparation 𝒮ʟ hasSeparationL
+module Images = Forcing.DefinableValueImages.WithSeparation 𝒮ʟ hasSeparationL using ( module AtGraph )
 
 module AtomicLaws = Forcing.BooleanAtomicLaws.WithOperations 𝒮ʟ reflect realize extensional
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( module AtAlgebra )
 
 module FormulaValues = Forcing.FormulaBoolean.WithOperations 𝒮ʟ reflect realize extensional
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( module AtAlgebra )
 
 module FormulaClauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮ʟ reflect realize extensional
-  hasPairL hasSeparationL hasUnionL hasPowerL
+  hasPairL hasSeparationL hasUnionL hasPowerL using ( module AtAlgebra )
 
 module WithCodedAlgebra (B : S) (L : Lattice B)
   (Cm : Complement B L) (complete : CodedComplete B L) where
@@ -54,20 +54,20 @@ module WithCodedAlgebra (B : S) (L : Lattice B)
   R : S
   R = Orders.relation B
 
-  module Atomic = Values.AtAlgebra lem B L Cm complete R (Orders.entry-reading B)
-  module Graphs = ValueGraphs.AtComplete B R (fst ⊥ᴮ) L complete
-  module Evaluation = Recursive.AtOrder B R (fst ⊥ᴮ)
+  module Atomic = Values.AtAlgebra lem B L Cm complete R (Orders.entry-reading B) using ( equality; membership; membership-reading; name-equality-reading; module OnClosedNames )
+  module Graphs = ValueGraphs.AtComplete B R (fst ⊥ᴮ) L complete using ( equality; equality-bounded; equality-unique; membership; membership-bounded; membership-unique )
+  module Evaluation = Recursive.AtOrder B R (fst ⊥ᴮ) using ( equality-agreement; membership-agreement; module Evaluation )
   module Laws = AtomicLaws.AtAlgebra lem B L Cm complete R (Orders.entry-reading B)
   module Formulas = FormulaValues.AtAlgebra lem B L Cm complete R (Orders.entry-reading B)
   module Logical = FormulaClauses.AtAlgebra lem B L Cm complete R (Orders.entry-reading B)
 
   module EqualityImages = Images.AtGraph B
     (Forcing.BooleanValueGraphs.equalityGraph 𝒮ʟ B R (fst ⊥ᴮ))
-    Graphs.equality-bounded Graphs.equality-unique
+    Graphs.equality-bounded Graphs.equality-unique using ( value )
 
   module MembershipImages = Images.AtGraph B
     (Forcing.BooleanValueGraphs.membershipGraph 𝒮ʟ B R (fst ⊥ᴮ))
-    Graphs.membership-bounded Graphs.membership-unique
+    Graphs.membership-bounded Graphs.membership-unique using ( value )
 
   open Atomic public using ( equality; membership; membership-reading; name-equality-reading )
   open Laws public
@@ -99,9 +99,9 @@ module WithCodedAlgebra (B : S) (L : Lattice B)
   module ForNames (s t : S) (left-weights : ⟨ WeightsIn B s ⟩)
     (right-weights : ⟨ WeightsIn B t ⟩) where
 
-    module Support = ForSets s t
+    module Support = ForSets s t using ( left-supported; right-supported; support; support-closed )
     module Reading = Atomic.OnClosedNames.ForNames Support.support Support.support-closed
-      s t Support.left-supported Support.right-supported left-weights right-weights
+      s t Support.left-supported Support.right-supported left-weights right-weights using ( equality-reading )
 
     open Reading public using ( equality-reading )
 

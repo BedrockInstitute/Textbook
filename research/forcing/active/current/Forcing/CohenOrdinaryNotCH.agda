@@ -23,25 +23,25 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Source = Forcing.CohenBooleanValues.FromZFC 𝒮 model lem
+  private module Source = Forcing.CohenBooleanValues.FromZFC 𝒮 model lem using ( H; module OnCardinal )
   open Source using ( H )
 
   module OnCardinal (κ : S) where
 
-    private module Cohen = Source.OnCardinal κ
+    private module Cohen = Source.OnCardinal κ using ( B; R; complement; complete; lattice; module WithReading )
     open Cohen using ( B; R; lattice; complement; complete )
 
     module WithReading
       (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-      private module Booleans = Cohen.WithReading reading
+      private module Booleans = Cohen.WithReading reading using ( not-continuum-top )
 
       module AtUltrafilter (U : S → hProp ℓ) (filter : Filter B R (fst (Lattice.⊥ᴮ lattice)) U)
         (decides : (b : Pt B) → ⟨ U (fst b) ⊔ U (fst (Complement.¬ᴮ_ complement b)) ⟩) where
 
-        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model lem B lattice complement complete R reading U filter decides
+        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model lem B lattice complement complete R reading U filter decides using ( Carrier; equality-realizes; equality-reflects; inhabitant; modelsZFC; ordinaryZFC; pure-value; pure-value-agreement; structure; module Sentences )
         open Quotient public using ( structure; Carrier; inhabitant; equality-reflects; equality-realizes; modelsZFC; ordinaryZFC )
-        module Model = FOL.Semantics.At structure ⊥₀ ⊥₀-rec
+        module Model = FOL.Semantics.At structure ⊥₀ ⊥₀-rec using ( _⊨_ )
 
         negativeSentence : PureFormula zero
         negativeSentence = Forcing.Continuum.notContinuumSentence structure

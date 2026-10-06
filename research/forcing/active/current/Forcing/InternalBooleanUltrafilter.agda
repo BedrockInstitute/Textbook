@@ -30,13 +30,13 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Induction = Forcing.WellOrderInduction.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasSeparation; hasUnion )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range-reading; range )
+  private module Induction = Forcing.WellOrderInduction.FromZFC 𝒮 model lem using ( formula-induction )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) where
 
-    module Decisions = Forcing.InternalBooleanDecision.FromZFC.AtAlgebra 𝒮 model B L Cm
+    module Decisions = Forcing.InternalBooleanDecision.FromZFC.AtAlgebra 𝒮 model B L Cm using ( ComplementOf; Decides; IsUltrafilter; Next; coded-complement-unique; complementAt; module Extension )
     open Decisions.Extension.Filters using ( IsFilter; Proper )
     open Decisions using ( IsUltrafilter )
 
@@ -49,8 +49,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
         private ρ = predecessorFormula B W
         open WithRelation ρ using ( Before; beforeAt; before-reading; Graph )
-        module Rec = Forcing.InternalBooleanRecursion.FromZFC.WithPredecessors 𝒮 model lem ρ B L Cm seed
-        module Computed = Forcing.WellOrderRecursion.FromZFC.On 𝒮 model lem B W order Rec.stepFormula Rec.operator
+        module Rec = Forcing.InternalBooleanRecursion.FromZFC.WithPredecessors 𝒮 model lem ρ B L Cm seed using ( Joined; joined-equality; operator; step-reading; stepFormula; module Chains; module NextValues; module Ranges )
+        module Computed = Forcing.WellOrderRecursion.FromZFC.On 𝒮 model lem B W order Rec.stepFormula Rec.operator using ( complete; graph-domain; unique )
 
         module OnGraph (F : S) (graph : ⟨ Graph B Rec.stepFormula F ⟩) where
 
@@ -166,7 +166,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                         rootY rootZ (prior y beforeY G rootY) (prior z beforeZ H rootZ) })
                       (fst (range H) hH) }) (fst (range G) hG)
 
-                  module Prefix = Rec.Chains.OnChain seed C seed-filter seed-proper chain members proper contains
+                  module Prefix = Rec.Chains.OnChain seed C seed-filter seed-proper chain members proper contains using ( contains-member; contains-seed; join-filter; join-proper )
 
                   sameH : H ≡ Rec.Chains.join seed C
                   sameH = Rec.joined-equality C H joined
@@ -228,7 +228,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
                   (subst ⟨_⟩ (Graphs.range-reading F H) hH) })
                 (subst ⟨_⟩ (Graphs.range-reading F G) hG)
 
-            module AllStages = Rec.Chains.OnChain seed C seed-filter seed-proper chain members proper contains
+            module AllStages = Rec.Chains.OnChain seed C seed-filter seed-proper chain members proper contains using ( contains-member; contains-seed; join-filter; join-proper )
 
             U : S
             U = Rec.Chains.join seed C

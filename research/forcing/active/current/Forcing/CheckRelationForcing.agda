@@ -28,24 +28,24 @@ open At S id using ( _⊨_ )
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Constructors = Forcing.CheckRelationName.FromZFC 𝒮 model lem
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Members = Forcing.CheckMembership.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module Reflection = Forcing.CheckForcing.FromZFC 𝒮 model lem
-  module Checks = Constructors.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Constructors = Forcing.CheckRelationName.FromZFC 𝒮 model lem using ( module Checks; module OnRelation )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
+  private module Members = Forcing.CheckMembership.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  private module Reflection = Forcing.CheckForcing.FromZFC 𝒮 model lem using ( module AtOrder )
+  module Checks = Constructors.Checks using ( check; check-name; checked )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Atomic = Equivalence.AtOrder B R z order
-    private module Checked = Members.AtOrder B R z order
-    private module Reflect = Reflection.AtOrder B R z order
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; membership-left; reflexive; symmetric; module Regularity )
+    private module Checked = Members.AtOrder B R z order using ( density-member )
+    private module Reflect = Reflection.AtOrder B R z order using ( equality-reflects )
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
 
     module OnRelation (b A : S) (hb : ⟨ b ∈ˢ B ⟩) (φ : Formula S 2) where
 
-      module Data = Constructors.OnRelation B b A hb φ
+      module Data = Constructors.OnRelation B b A hb φ using ( child-reading; entry-in; entry-reading; name; name-valid )
       open Data using ( name; name-valid )
 
       Witness : S → S → hProp ℓ

@@ -13,9 +13,9 @@ import Forcing.FunctionSyntax
 import Forcing.PairProperties
 
 open hPropView 𝒮
-private module Model = hPropView 𝒩
-private module Codes = Forcing.Coding 𝒩
-private module Targets = Forcing.FunctionSyntax 𝒩
+private module Model = hPropView 𝒩 using ( S; _∈ˢ_; _≈ˢ_ )
+private module Codes = Forcing.Coding 𝒩 using ( Entry; KPair )
+private module Targets = Forcing.FunctionSyntax 𝒩 using ( CardinalLE; Function; Functional; Injection; Injective; Relation )
 
 module WithEmbedding
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
@@ -27,7 +27,7 @@ module WithEmbedding
     ≡ (∃[ c ∶ S ] (c ∈ˢ a) ⊓ Model._≈ˢ_ (embed c) x))
   (image-kpair : (p a b : S) → ⟨ KPair p a b ⟩ → ⟨ Codes.KPair (embed p) (embed a) (embed b) ⟩) where
 
-  private module Pairs = Forcing.PairProperties.WithEquality 𝒩 target-reflect target-realize
+  private module Pairs = Forcing.PairProperties.WithEquality 𝒩 target-reflect target-realize using ( kPair-injective )
 
   image-member : (a b : S) → ⟨ a ∈ˢ b ⟩ → ⟨ Model._∈ˢ_ (embed a) (embed b) ⟩
   image-member a b member = subst ⟨_⟩ (sym (members b (embed a)))

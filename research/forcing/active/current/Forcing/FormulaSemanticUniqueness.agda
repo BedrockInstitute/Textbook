@@ -48,8 +48,8 @@ module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (IsName : S → h
     (equalities : (σ τ : Name) → eqOld (fst σ) (fst τ) ≡ eqNew (fst σ) (fst τ))
     (memberships : (σ τ : Name) → memOld (fst σ) (fst τ) ≡ memNew (fst σ) (fst τ)) where
 
-    private module Old = AtValues.InterpLaws oldLaws
-    private module New = AtValues.InterpLaws newLaws
+    private module Old = AtValues.InterpLaws oldLaws using ( law-⇒; law-∀-glb; law-∀-lb; law-∀∈-glb; law-∀∈-lb; law-∃-lub; law-∃-ub; law-∃∈-lub; law-∃∈-ub; law-∈; law-∧; law-∨; law-≐; law-⊥ )
+    private module New = AtValues.InterpLaws newLaws using ( law-⇒; law-∀-glb; law-∀-lb; law-∀∈-glb; law-∀∈-lb; law-∃-lub; law-∃-ub; law-∃∈-lub; law-∃∈-ub; law-∈; law-∧; law-∨; law-≐; law-⊥ )
 
     agreement : ∀ {k} (φ : Src k) (ν : Env k) → old φ ν ≡ new φ ν
     agreement (con () ∈̇ u) ν

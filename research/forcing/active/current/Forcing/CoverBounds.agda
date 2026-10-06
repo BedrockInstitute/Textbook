@@ -29,10 +29,10 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models
-  private module Surjections = Forcing.SurjectionBounds.FromTheory 𝒮 reflect realize models choice
-  private module Unions = Forcing.UnionBounds.FromTheory 𝒮 reflect realize models choice
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose )
+  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models using ( module Family )
+  private module Surjections = Forcing.SurjectionBounds.FromTheory 𝒮 reflect realize models choice using ( range-bound )
+  private module Unions = Forcing.UnionBounds.FromTheory 𝒮 reflect realize models choice using ( cartesian; cartesian-reading; union-bound )
   open Unions public using ( cartesian; cartesian-reading )
 
   module AtCover (J X κ μ : S) (φ : Formula S 2)
@@ -40,8 +40,7 @@ module FromTheory
     (small : (i : S) → ⟨ i ∈ˢ J ⟩ → (D : S) → ⟨ Fiber φ X i D ⟩ → ⟨ CardinalLE D μ ⟩)
     (covered : (x : S) → ⟨ x ∈ˢ X ⟩ → ⟨ ∃[ i ∶ S ] (i ∈ˢ J) ⊓ ((i ∷ x ∷ []) ⊨ φ) ⟩) where
 
-    module FibersOf = Fibers.Family J X φ
-
+    module FibersOf = Fibers.Family J X φ using ( family-reading; fiber; fiber-law; fiber-reading; function; graph; power; family )
     family : S
     family = FibersOf.family
 

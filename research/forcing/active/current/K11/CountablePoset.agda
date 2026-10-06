@@ -14,7 +14,7 @@ open import L.WellOrder.Base {ℓ} using ( natOrder; module HostLeast )
 open import Cubical.Data.Nat using ( +-comm )
 
 open hPropView 𝒮 using ( S; _∈ˢ_ )
-private module Search = HostLeast natOrder
+private module Search = HostLeast natOrder using ( leastOf )
 
 Condition : Type ℓ
 Condition = Σ[ p ∶ S ] ⟨ p ∈ˢ carrier ⟩

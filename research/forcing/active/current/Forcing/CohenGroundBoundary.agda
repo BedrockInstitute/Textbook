@@ -18,26 +18,26 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Ordinals = Forcing.CohenOrdinals.FromZFC 𝒮 model lem
-  private module Names = Forcing.GenericName.FromZFC 𝒮 model lem
-  private module Theorems = Forcing.CohenNotCH.FromZFC 𝒮 model lem
+  private module Ordinals = Forcing.CohenOrdinals.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Names = Forcing.GenericName.FromZFC 𝒮 model lem using ( module AtGeneric )
+  private module Theorems = Forcing.CohenNotCH.FromZFC 𝒮 model lem using ( module OnCardinal )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Ordinals.OnCardinal.Cohen κ
+    module Cohen = Ordinals.OnCardinal.Cohen κ using ( base; carrier; order; relation )
 
     module AtGeneric (U : S → hProp ℓ)
       (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
-      private module Coverage = Ordinals.OnCardinal.AtGeneric κ U generic
-      private module Theorem = Theorems.OnCardinal.AtGeneric κ U generic
-      private module Filters = Names.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic
-      private module FilterName = Filters.AtBase Cohen.base Theorem.Family.base-generic
-      module Extension = Coverage.Extension
-      module Ground = Coverage.Ground
-      private module Model = hPropView Extension.structure
-      private module Presentation = Forcing.QuotientPresentation Extension.structure Extension.ValidName Extension.value Extension.representative
-      private module Agreement = Presentation.Along Filters.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Filters.Extension.value-membership s t))
+      private module Coverage = Ordinals.OnCardinal.AtGeneric κ U generic using ( no-new-ordinals; module Extension; module Ground )
+      private module Theorem = Theorems.OnCardinal.AtGeneric κ U generic using ( module Family )
+      private module Filters = Names.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase; module Extension )
+      private module FilterName = Filters.AtBase Cohen.base Theorem.Family.base-generic using ( generic-name-reading; generic-set; module Ground )
+      module Extension = Coverage.Extension using ( Carrier; ValidName; membership; representative; structure; value; value-membership )
+      module Ground = Coverage.Ground using ( embed; value-reading; checked-value )
+      private module Model = hPropView Extension.structure using ( _≈ˢ_; isSetS )
+      private module Presentation = Forcing.QuotientPresentation Extension.structure Extension.ValidName Extension.value Extension.representative using ( module Along )
+      private module Agreement = Presentation.Along Filters.Extension.membership (λ s t → Extension.value-membership s t ∙ sym (Filters.Extension.value-membership s t)) using ( agreement )
       open Coverage public using ( no-new-ordinals )
 
       private

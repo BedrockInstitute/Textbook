@@ -90,7 +90,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       choice-top = Forcing.BooleanChoice.FromZFC.AtAlgebra.choice-top
         𝒮 model lem B L Cm Kc R reading
 
-    private module Syntax = Forcing.AxiomSyntax
+    private module Syntax = Forcing.AxiomSyntax using ( choice; collection; empty; extensionality; foundation; infinity; pairing; power; replacement; separation; union; zf )
 
     abstract
       zf-top : (axiom : ZFAxiom) → value (zfSentence axiom) [] ≡ Lattice.⊤ᴮ L

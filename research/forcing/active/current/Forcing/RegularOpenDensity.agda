@@ -25,15 +25,15 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model
-  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model using ( module AtOrder )
+  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( entry-reading; relation; module AtLattice )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
     module Completion = Completions.AtOrder P T w given
-    private module Algebra = Completion.Algebra
-    private module Classical = Completion.WithClassical lem
+    private module Algebra = Completion.Algebra using ( bottom; completion; lattice; meet; ≤-antisym )
+    private module Classical = Completion.WithClassical lem using ( compatibility-reading; principal-dense )
 
     B : S
     B = Algebra.completion
@@ -47,7 +47,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     order : ConditionOrder B R z
     order = Orders.AtLattice.order B Algebra.lattice Sets.extensional
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-trans )
 
     reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))
     reading = Orders.entry-reading B

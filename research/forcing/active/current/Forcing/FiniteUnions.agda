@@ -60,11 +60,11 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem
-  private module Induction = Forcing.FiniteInduction.FromTheory 𝒮 reflect realize models lem
-  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasUnion; hasReplacement )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( zero-empty; zero-set; natural-unique )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models lem using ( insert; insert-reading; module OnNaturals )
+  private module Induction = Forcing.FiniteInduction.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Combined = Forcing.Names.WithEquality.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasUnion using ( combine; combine-left; combine-reading; combine-right )
   open Combined public using ( combine; combine-reading; combine-left; combine-right )
 
   combine-law : (X Y : S) → ⟨ UnionOfTwo X Y (combine X Y) ⟩
@@ -77,8 +77,8 @@ module FromTheory
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
 
-    private module Finite = FiniteSets.OnNaturals ω natural
-    private module FiniteInduction = Induction.OnNaturals ω natural
+    private module Finite = FiniteSets.OnNaturals ω natural using ( finite-insert )
+    private module FiniteInduction = Induction.OnNaturals ω natural using ( formula-induction )
 
     finite-union : (X Y Z : S) → ⟨ Finite ω X ⟩ → ⟨ Finite ω Y ⟩
       → ⟨ UnionOfTwo X Y Z ⟩ → ⟨ Finite ω Z ⟩

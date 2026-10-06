@@ -35,12 +35,12 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection
-  private module GroundCriteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model lem
-  private module Cardinals = Forcing.BooleanCheckCardinality.FromZFC 𝒮 model lem
-  module Checks = Cardinals.Checks
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( membership-induction )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection using ( module AtOrder )
+  private module GroundCriteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model lem using ( hartogs-to-bounds )
+  private module Cardinals = Forcing.BooleanCheckCardinality.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
+  module Checks = Cardinals.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -50,19 +50,19 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       z : S
       z = fst (Lattice.⊥ᴮ L)
 
-    private module CardinalAlgebra = Cardinals.AtAlgebra B L Cm Kc R reading
-    module Order = CardinalAlgebra.Order
+    private module CardinalAlgebra = Cardinals.AtAlgebra B L Cm Kc R reading using ( module Order; module WithBase )
+    module Order = CardinalAlgebra.Order using ( order )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
-        private module Card = CardinalAlgebra.WithBase.WithConstants b hb K ν
-        private module Ord = Forcing.BooleanCheckOrdinals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν
-        private module Exclusions = Forcing.BooleanHartogsBounds.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν
-        private module Transfer = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K ν
-        private module Quantified = Quantifiers.AtOrder.WithConstants B R z Order.order K (λ c → fst (ν c)) (λ c → snd (ν c))
-        module Compiled = Card.Compiled
+        private module Card = CardinalAlgebra.WithBase.WithConstants b hb K ν using ( Named; check-cardinality; module Compiled )
+        private module Ord = Forcing.BooleanCheckOrdinals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν using ( check-ordinal; module Compiled )
+        private module Exclusions = Forcing.BooleanHartogsBounds.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν using ( first-hartogs-exclusion; second-hartogs-exclusion; module Compiled )
+        private module Transfer = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
+        private module Quantified = Quantifiers.AtOrder.WithConstants B R z Order.order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
+        module Compiled = Card.Compiled using ( Forces )
         open Compiled using ( Forces )
         open Card using ( Named )
 
@@ -96,9 +96,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → ⟨ Exclusions.Compiled.Forces φ γ p ⟩ → ⟨ Forces φ γ p ⟩
           from-exclusion φ γ p = id
 
-          conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
-            → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
-          conjunction φ ψ γ p left right = left , right
+          opaque
+           unfolding Forces
+           conjunction : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
+             → ⟨ Forces φ γ p ⟩ → ⟨ Forces ψ γ p ⟩ → ⟨ Forces (φ ∧̇ ψ) γ p ⟩
+           conjunction φ ψ γ p left right = left , right
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
             → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩

@@ -10,14 +10,14 @@ import Forcing.OrdinalSyntax
 import K11.LCohen
 import Forcing.CohenGroundBoundary
 
-private module Original = K11.LCohen {ℓ} lem
+private module Original = K11.LCohen {ℓ} lem using ( second-hartogs; module Family; module Generic; module Ground; module Theory )
 open hPropView Original.Ground.structure
-private module Supplier = Forcing.CohenGroundBoundary.FromZFC.OnCardinal.AtGeneric Original.Ground.structure Original.Theory.ordinaryZFC lem Original.second-hartogs Original.Generic.filter Original.Generic.generic
-module Extension = Original.Family.Extension
-module Ground = Original.Family.Ground
-private module Model = hPropView Extension.structure
-private module SourceOrdinals = Forcing.OrdinalSyntax Original.Ground.structure
-private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
+private module Supplier = Forcing.CohenGroundBoundary.FromZFC.OnCardinal.AtGeneric Original.Ground.structure Original.Theory.ordinaryZFC lem Original.second-hartogs Original.Generic.filter Original.Generic.generic using ( generic-name-reading; generic-set; no-new-ordinals )
+module Extension = Original.Family.Extension using ( Carrier; membership; structure )
+module Ground = Original.Family.Ground using ( embed )
+private module Model = hPropView Extension.structure using ( _≈ˢ_ )
+private module SourceOrdinals = Forcing.OrdinalSyntax Original.Ground.structure using ( Ordinal )
+private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure using ( Ordinal )
 
 no-new-ordinals : (y : Extension.Carrier) → ⟨ TargetOrdinals.Ordinal y ⟩
   → ⟨ ∃[ α ∶ S ] SourceOrdinals.Ordinal α ⊓ Model._≈ˢ_ (Ground.embed α) y ⟩

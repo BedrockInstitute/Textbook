@@ -21,7 +21,7 @@ open import Cubical.Functions.Logic using ( ⇔toPath )
 import Cubical.Induction.WellFounded as WF
 
 
-module Amb = hPropView 𝒮ᵥ
+module Amb = hPropView 𝒮ᵥ using ( _∈ˢ_; S )
 
 open hPropView 𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
 

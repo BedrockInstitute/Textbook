@@ -108,12 +108,12 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairs = Equality.WithPairing Sets.hasPair
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairs = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair; unordered; unordered-singleton )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( union; union-reading; range )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
 
   private
     row : S → S
@@ -264,7 +264,7 @@ module FromTheory
     build (C , legalC , selectedC) = F , legal , selected
       where
       φ = binary (entryAt zero (suc zero) (suc (suc zero))) (C ∷ [])
-      module Relation = Relations.FromFormula A U φ
+      module Relation = Relations.FromFormula A U φ using ( entry-reading; relation )
       F = Relation.relation
 
       reading : (a x : S) → Entry a x F ≡ ((a ∈ˢ A) ⊓ ((x ∈ˢ U) ⊓ Entry a x C))
@@ -288,7 +288,7 @@ module FromTheory
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasChoice; hasPair; hasPower; hasSeparation; hasUnion )
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
     (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) Sets.hasChoice public

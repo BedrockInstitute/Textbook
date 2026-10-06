@@ -17,15 +17,15 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Roundtrips = Forcing.RegularOpenNameRoundtrip.FromZFC 𝒮 model lem
+  private module Roundtrips = Forcing.RegularOpenNameRoundtrip.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
-    module Roundtrip = Roundtrips.AtOrder P T w given
+    module Roundtrip = Roundtrips.AtOrder P T w given using ( module Match; module Names; module Stages; equality )
     module Names = Roundtrip.Names
-    module Match = Roundtrip.Match
-    module Source = Match.Source
-    module Target = Match.Target
+    module Match = Roundtrip.Match using ( module Refinement; module Source; module Target; module TargetAtomic )
+    module Source = Match.Source using ( Neg )
+    module Target = Match.Target using ( Lower; Neg; below-refl; neg-lower )
     open Names using ( B; R; z; to-boolean; from-boolean; to-boolean-valid; from-boolean-valid )
     open Names.Density using ( principal; principal-monotone )
 

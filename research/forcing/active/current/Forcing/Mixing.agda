@@ -34,15 +34,15 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( comprehend; entry-reading; name-comprehension )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( support-entry )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    module Equality = Equivalence.AtOrder B R z order
-    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    module Equality = Equivalence.AtOrder B R z order using ( reflexive; unfold; symmetric )
+    private module Syntax = Forcing.RegularOpenSyntax.AtParameters 𝒮 B R z using ( below-formula-reading; belowFormula )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
 
     private
       i₀ i₁ i₂ i₃ i₄ : Fin 5
@@ -165,6 +165,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

@@ -76,8 +76,8 @@ possible-reading B R z b f p y x γ = refl
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-  private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-  private module Atomic = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order
+  private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Lower )
+  private module Atomic = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower )
 
   value-lower : (b f x y : S) → ⟨ Conditions.Lower (λ p → Value B R z b f p x y) ⟩
   value-lower b f x y p q hp hq = map₁ (λ { (a , rest) → a , map₁

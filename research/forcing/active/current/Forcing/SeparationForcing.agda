@@ -36,16 +36,16 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Roots = Forcing.NameSeparations.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Congruences = Forcing.FormulaCongruence.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Roots = Forcing.NameSeparations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; support-entry )
+  private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Congruences = Forcing.FormulaCongruence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Atomic = Equivalence.AtOrder B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
+    private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; membership-left; reflexive; symmetric; module Regularity )
     private module Logic = Forcing.Logic.AtOrder 𝒮 B R z order using ( Regular )
 
     private
@@ -60,9 +60,9 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      module Separation = Roots.AtParameters.WithConstants B R z K ι
-      module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants
-      private module Congruence = Congruences.AtOrder.WithConstants B R z order K ι constants
+      module Separation = Roots.AtParameters.WithConstants B R z K ι using ( separation-root-bound; separation-root-entry; separation-root-name; separationRoot )
+      module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants using ( Named; regular; module Compiled )
+      private module Congruence = Congruences.AtOrder.WithConstants B R z order K ι constants using ( Equated; forces-congr-below )
       open Formulas using ( Named )
       open Formulas.Compiled using ( Forces )
       open Separation using ( separationRoot )

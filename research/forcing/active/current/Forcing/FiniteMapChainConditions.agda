@@ -23,17 +23,17 @@ import Forcing.CohenCCC
 import Forcing.CCCEquivalence
 
 open hPropView 𝒮
-private module Old = Compatibility.ChainConditions 𝒮
+private module Old = Compatibility.ChainConditions 𝒮 using ( CCC₁ᴵ; CCC₂ᴵ; CCC₃ᴵ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model
+  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model using ( cardinal-agreement )
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩) (countableY : ⟨ CardinalLE Y ω ⟩) where
 
-    module Presentation = Forcing.FiniteMapPresentation.FromZFC.OnSets 𝒮 model lem ω X Y natural
-    private module Native = Forcing.FiniteFunctionOrder.FromZFC.OnSets 𝒮 model lem ω X Y natural
-    private module CCC = Forcing.PartialFunctionCCC.FromZFC.OnSets 𝒮 model lem ω X Y natural countableY
+    module Presentation = Forcing.FiniteMapPresentation.FromZFC.OnSets 𝒮 model lem ω X Y natural using ( carrier; carrier-agreement; compatible-agreement; entry-agreement; order; order-entry-reading )
+    private module Native = Forcing.FiniteFunctionOrder.FromZFC.OnSets 𝒮 model lem ω X Y natural using ( positive )
+    private module CCC = Forcing.PartialFunctionCCC.FromZFC.OnSets 𝒮 model lem ω X Y natural countableY using ( countable-chain-condition )
     open Presentation public using ( carrier; order; carrier-agreement; entry-agreement; compatible-agreement )
 
     reflexive : (p : S) → ⟨ p ∈ˢ carrier ⟩ → ⟨ Entry p p order ⟩
@@ -45,7 +45,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       (hp , hr , λ x hx → snd (snd (subst ⟨_⟩ (Presentation.order-entry-reading p q) pq)) x
         (snd (snd (subst ⟨_⟩ (Presentation.order-entry-reading q r) qr)) x hx))
 
-    module Equivalence = Forcing.CCCEquivalence.FromZFC.AtPreorder 𝒮 model lem carrier order reflexive transitive
+    module Equivalence = Forcing.CCCEquivalence.FromZFC.AtPreorder 𝒮 model lem carrier order reflexive transitive using ( ccc₂→ccc₁; ccc₂→ccc₃ )
 
     abstract
       ccc₂ : ⟨ Old.CCC₂ᴵ carrier order ω ⟩
@@ -63,9 +63,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module OnCohen (κ : S) where
 
-    private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-    private module Cohen = Forcing.Cohen.FromZFC 𝒮 model lem
-    private module CCC = Forcing.CohenCCC.FromZFC 𝒮 model lem
-    private module Conditions = Cohen.OnCardinal κ
+    private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( omega-natural; ω )
+    private module Cohen = Forcing.Cohen.FromZFC 𝒮 model lem using ( bits; module OnCardinal )
+    private module CCC = Forcing.CohenCCC.FromZFC 𝒮 model lem using ( bits-countable )
+    private module Conditions = Cohen.OnCardinal κ using ( coordinates )
 
     open OnSets Naturals.ω Conditions.coordinates Cohen.bits Naturals.omega-natural CCC.bits-countable public

@@ -34,9 +34,9 @@ Nonzero p = ((p ≡ ⊥ᴮ) , isSetPt B p ⊥ᴮ) ⇒ ⊥ {ℓ}
 module AtRelation (R : S)
   (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-  module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L extensional realize reading
+  module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L extensional realize reading using ( order )
   open Order using ( order )
-  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R (fst ⊥ᴮ) order
+  module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R (fst ⊥ᴮ) order using ( Dense; Lower; Neg; below-refl; below-trans; dense-intro )
   open Conditions using ( Dense; Lower )
 
   below-order : (p q : Pt B) → ⟨ Below B R (fst ⊥ᴮ) (fst p) (fst q) ⟩ → ⟨ p ≤ᴮ q ⟩

@@ -12,8 +12,8 @@ open import L.Axioms.Infinity {ℓ} lem using ( ωʟ; ω-specL )
 import Forcing.Infinity
 
 open hPropView 𝒮ʟ
-private module Infinity = Forcing.Infinity 𝒮ʟ
-private module Chain = Infinity.WithChain (λ x y equal → Σ≡Prop (λ _ → squash₁) equal) (λ x y path → cong fst path) numeralL numeralL-zero numeralL-suc ωʟ ω-specL
+private module Infinity = Forcing.Infinity 𝒮ʟ using ( HasInfinity; module WithChain )
+private module Chain = Infinity.WithChain (λ x y equal → Σ≡Prop (λ _ → squash₁) equal) (λ x y path → cong fst path) numeralL numeralL-zero numeralL-suc ωʟ ω-specL using ( hasInfinity )
 
 hasInfinity : Infinity.HasInfinity
 hasInfinity = Chain.hasInfinity

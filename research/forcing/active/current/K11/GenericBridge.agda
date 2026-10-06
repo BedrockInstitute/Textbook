@@ -27,7 +27,7 @@ module WithSeparation
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))) where
 
-  module PositiveSets = Forcing.Generic.WithSeparation 𝒮 separate
+  module PositiveSets = Forcing.Generic.WithSeparation 𝒮 separate using ( positiveCarrier-reading; positiveCarrier )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z)
     (base : S) (base-positive : ⟨ Positive B z base ⟩) where
@@ -38,7 +38,7 @@ module WithSeparation
     carrier-reading : (p : S) → (p ∈ˢ carrier) ≡ Positive B z p
     carrier-reading = PositiveSets.positiveCarrier-reading B z
 
-    module Poset = K11.CountablePoset 𝒮 lem enumeration covers carrier
+    module Poset = K11.CountablePoset 𝒮 lem enumeration covers carrier using ( Condition; module WithOrder )
 
     condition-order : Poset.Condition → Poset.Condition → hProp ℓ
     condition-order p q = Entry (fst p) (fst q) R
@@ -57,7 +57,7 @@ module WithSeparation
     base-condition : Poset.Condition
     base-condition = base , subst ⟨_⟩ (sym (carrier-reading base)) base-positive
 
-    module Chain = Poset.WithOrder condition-order reflexive transitive base-condition
+    module Chain = Poset.WithOrder condition-order reflexive transitive base-condition using ( directed; generic; inhabited; meets; upward )
 
     abstract
       filter : S → hProp ℓ
@@ -114,8 +114,8 @@ module WithSeparation
         ; meets = meets
         }
 
-    module Definitions = Forcing.Definability.AtOrder 𝒮 B R z order
-    module Sets = Definitions.WithSeparation separate
-    module Truth = Sets.AtGeneric lem filter generic
+    module Definitions = Forcing.Definability.AtOrder 𝒮 B R z order using ( module WithSeparation )
+    module Sets = Definitions.WithSeparation separate using ( module AtGeneric )
+    module Truth = Sets.AtGeneric lem filter generic using ( generic-conjunction; generic-decide; generic-dense; generic-negative; generic-pick )
 
     open Truth public using ( generic-pick; generic-decide; generic-negative; generic-dense; generic-conjunction )

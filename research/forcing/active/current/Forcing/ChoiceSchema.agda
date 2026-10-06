@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
 module Forcing.ChoiceSchema {ℓ} (𝒮 : ZFStructureₕ ℓ) where
 
 open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
@@ -35,23 +35,23 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (well-order : HasWellOrder) where
 
-  private module Choices = Forcing.ChoiceForcing.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module Choices = Forcing.ChoiceForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Regularity = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module Actual = Choices.AtOrder B R z order
-      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants
-      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι
+      private module Actual = Choices.AtOrder B R z order using ( Disjoint; Nonempty; Selected; Transversal; Unique; choice-name )
+      private module Formulas = Regularity.AtOrder.WithConstants B R z order K ι constants using ( Named; regular )
+      module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K ι using ( Witnesses; existential-density; existential-from-density; implication-elim; implication-intro; module Clauses; module Compiled )
       module Compiled = Inference.Compiled
       open Formulas using ( Named )
       open Compiled using ( Forces )
-      private module Logic = Regularity.AtOrder.Logic B R z order
+      private module Logic = Regularity.AtOrder.Logic B R z order using ( module Regular )
 
       private
         push-named : ∀ {m} (γ : Vec S m) → Named γ → (x : S) → ⟨ Name B x ⟩ → Named (x ∷ γ)
@@ -97,7 +97,8 @@ module WithOperations
           at-p = Logic.Regular.lower (Formulas.regular (nonemptyAt zero) (τ ∷ []) (one τ hτ)) b p (fst positive) hp forced
           exists : ⟨ Forces (∃̇ member) (t ∷ τ ∷ []) p ⟩
           exists = use lem member (∃̇ member) (t ∷ τ ∷ []) named p (fst hp , fst (snd hp))
-            (all-out (member ⇒̇ ∃̇ member) (τ ∷ []) p at-p t ht)
+            (all-out (member ⇒̇ ∃̇ member) (τ ∷ []) p
+              (subst ⟨_⟩ (Inference.Clauses.bounded-universal-reading (var zero) (∃̇ member) (τ ∷ []) p) at-p) t ht)
             (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (t ∷ τ ∷ []) p)) member-t)
 
         disjointLeaf : Formula K 4
@@ -129,9 +130,11 @@ module WithOperations
           at-p : ⟨ Forces (disjointAt zero) (τ ∷ []) p ⟩
           at-p = Logic.Regular.lower (Formulas.regular (disjointAt zero) (τ ∷ []) (one τ hτ)) b p (fst positive) hp forced
           after-t : ⟨ Forces (∀̇ disjointSecond) (t ∷ τ ∷ []) p ⟩
-          after-t = use lem member (∀̇ disjointSecond) (t ∷ τ ∷ []) named-t p positive-p
-            (all-out disjointFirst (τ ∷ []) p at-p t ht)
-            (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (t ∷ τ ∷ []) p)) member-t)
+          after-t = subst ⟨_⟩ (Inference.Clauses.bounded-universal-reading (var (suc zero)) (∀̇ disjointLeaf) (t ∷ τ ∷ []) p)
+            (use lem member (∀̇∈ (var (suc zero)) (∀̇ disjointLeaf)) (t ∷ τ ∷ []) named-t p positive-p
+            (all-out (member ⇒̇ ∀̇∈ (var (suc zero)) (∀̇ disjointLeaf)) (τ ∷ []) p
+              (subst ⟨_⟩ (Inference.Clauses.bounded-universal-reading (var zero) (∀̇∈ (var (suc zero)) (∀̇ disjointLeaf)) (τ ∷ []) p) at-p) t ht)
+            (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (t ∷ τ ∷ []) p)) member-t))
           after-w : ⟨ Forces (∀̇ disjointLeaf) (w ∷ t ∷ τ ∷ []) p ⟩
           after-w = use lem (var zero ∈̇ var (suc (suc zero))) (∀̇ disjointLeaf) (w ∷ t ∷ τ ∷ []) named-w p positive-p
             (all-out disjointSecond (t ∷ τ ∷ []) p after-t w hw)
@@ -164,25 +167,30 @@ module WithOperations
             (λ q hq pair → subst ⟨_⟩
               (sym (Compiled.eq-reading (var zero) (var (suc zero)) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q))
               (unique q hq y hy
-                (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc (suc zero)))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) (fst pair) ,
-                  subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) (snd pair)))))
+                (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc (suc zero)))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) (fst (subst ⟨_⟩ (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (var zero ∈̇ var (suc (suc zero))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) pair)) ,
+                  subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) (snd (subst ⟨_⟩ (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc (suc zero)))) (var zero ∈̇ var (suc (suc zero))) (y ∷ v ∷ t ∷ C ∷ τ ∷ []) q) pair))))))
 
         selected-in : (τ C t p : S) → ⟨ Actual.Selected C t p ⟩
           → ⟨ Inference.Witnesses selectedBody (t ∷ C ∷ τ ∷ []) p ⟩
         selected-in τ C t p = map₁ (λ { (v , hv , member-pair , unique) → v , hv ,
+          subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading ((var zero ∈̇ var (suc (suc zero))) ∧̇ (var zero ∈̇ var (suc zero)))
+            (∀̇ uniqueBody) (v ∷ t ∷ C ∷ τ ∷ []) p))
+          (subst ⟨_⟩ (sym (Inference.Clauses.conjunction-reading (var zero ∈̇ var (suc (suc zero))) (var zero ∈̇ var (suc zero))
+            (v ∷ t ∷ C ∷ τ ∷ []) p))
           (subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc (suc zero))) (v ∷ t ∷ C ∷ τ ∷ []) p)) (fst member-pair) ,
             subst ⟨_⟩ (sym (Compiled.mem-reading (var zero) (var (suc zero)) (v ∷ t ∷ C ∷ τ ∷ []) p)) (snd member-pair)) ,
-          unique-in τ C t v p unique })
+          unique-in τ C t v p unique) })
 
         transversal-in : (τ C b : S) → ⟨ Actual.Transversal τ C b ⟩
           → ⟨ Forces (transversalAt (suc zero) zero) (C ∷ τ ∷ []) b ⟩
         transversal-in τ C b transversal = subst ⟨_⟩
+          (sym (Inference.Clauses.bounded-universal-reading (var (suc zero)) (∃̇ selectedBody) (C ∷ τ ∷ []) b)) (subst ⟨_⟩
           (sym (Inference.Clauses.universal-reading transversalFirst (C ∷ τ ∷ []) b))
           (λ t ht → Inference.implication-intro (var zero ∈̇ var (suc (suc zero))) (∃̇ selectedBody) (t ∷ C ∷ τ ∷ []) b
             (λ p hp member-t → Inference.existential-from-density selectedBody (t ∷ C ∷ τ ∷ []) p
               (λ q hq → map₁ (λ { (r , hr , selected) → r , hr , selected-in τ C t r selected })
                 (transversal p hp t ht
-                  (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (t ∷ C ∷ τ ∷ []) p) member-t) q hq))))
+                  (subst ⟨_⟩ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (t ∷ C ∷ τ ∷ []) p) member-t) q hq)))))
 
         choice-at-name : (lem : LEM ℓ) (τ p : S) → ⟨ Name B τ ⟩
           → ⟨ Forces ((nonemptyAt zero) ⇒̇ ((disjointAt zero) ⇒̇ ∃̇ transversalAt (suc zero) zero)) (τ ∷ []) p ⟩

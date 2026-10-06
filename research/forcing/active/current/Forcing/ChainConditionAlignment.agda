@@ -14,7 +14,7 @@ import Forcing.CardinalPredicateAlignment
 import Compatibility.ChainConditions
 
 open hPropView 𝒮
-private module Old = Compatibility.ChainConditions 𝒮
+private module Old = Compatibility.ChainConditions 𝒮 using ( CCC₁ᴵ; CCC₂ᴵ; antichainΔ; compatibleΔ )
 
 module AtPositiveCarrier (B R z : S) (positive : (p : S) → ⟨ p ∈ˢ B ⟩ → ⟨ Positive B z p ⟩) where
 
@@ -38,7 +38,7 @@ module AtPositiveCarrier (B R z : S) (positive : (p : S) → ⟨ p ∈ˢ B ⟩ �
 
   module FromZFC (model : OrdinaryZFC) where
 
-    private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model
+    private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model using ( cardinal-agreement )
 
     abstract
       ccc₂-agreement : (ω : S) → Old.CCC₂ᴵ B R ω ≡ CountableChainCondition ω B R z

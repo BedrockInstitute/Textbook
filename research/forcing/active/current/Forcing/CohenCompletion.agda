@@ -30,21 +30,20 @@ open At S id using ( _⊨_ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model
-  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower
-  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower
-  private module Formulas = Forcing.FormulaBoolean.FromZFC 𝒮 model
-  private module Clauses = Forcing.FormulaBooleanClauses.FromZFC 𝒮 model
-  private module QuantifierValues = Forcing.FormulaBooleanQuantifiers.FromZFC 𝒮 model
+  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model using ( module AtOrder )
+  private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower using ( entry-reading; relation; module AtLattice )
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower using ( module FromFormula )
+  private module Formulas = Forcing.FormulaBoolean.FromZFC 𝒮 model using ( module AtAlgebra )
+  private module Clauses = Forcing.FormulaBooleanClauses.FromZFC 𝒮 model using ( module AtAlgebra )
+  private module QuantifierValues = Forcing.FormulaBooleanQuantifiers.FromZFC 𝒮 model using ( module AtAlgebra )
 
   module OnCardinal (κ : S) where
 
-    module Cohen = Conditions.OnCardinal κ
-    module Completion = Completions.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order
-    module Algebra = Completion.Algebra
-    module Density = Completion.WithClassical lem
+    module Cohen = Conditions.OnCardinal κ using ( base; base-positive; carrier; order; positive; relation )
+    module Completion = Completions.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( Nonzero; graphFormula; principal; principal-nonzero; principal-only; principal-total; module Algebra; module WithClassical )
+    module Algebra = Completion.Algebra using ( bottom-empty; complement; complete; completion; lattice; positives-reading; top; bottom )
 
     B : S
     B = Algebra.completion
@@ -62,16 +61,16 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     R = Orders.relation B
 
     module BooleanConditions = Orders.AtLattice B lattice Operations.extensional
-    module Values = Formulas.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
+    module Values = Formulas.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B) using ( module WithConstants )
     module Logical = Clauses.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
-    module Quantifiers = QuantifierValues.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B)
-    module Sentences = Quantifiers.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
+    module Quantifiers = QuantifierValues.AtAlgebra lem B lattice complement complete R (Orders.entry-reading B) using ( module WithConstants )
+    module Sentences = Quantifiers.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( module WithCollection )
     module FormulaPools = Sentences.WithCollection Operations.hasCollection
     module Maximum where
 
       module WithConstants {κ} (K : Type κ) (ι : K → S) (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-        private module FormulaValues = Values.WithConstants K ι constants
+        private module FormulaValues = Values.WithConstants K ι constants using ( module Formulas )
         private module Supplied = Forcing.FormulaFullness.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B lattice complement complete R (Orders.entry-reading B) K ι constants using ( Fullness; fullness )
 
         Fullness : ∀ {n} → Formula K (suc n) → Vec S n → hProp ℓ
@@ -82,8 +81,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
             → FormulaValues.Formulas.Named γ → ⟨ Fullness φ γ ⟩
           fullness = Supplied.fullness
 
-    module SentenceMaximum = Maximum.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim
-    private module Map = Relations.FromFormula Cohen.carrier B Completion.graphFormula
+    module SentenceMaximum = Maximum.WithConstants ⊥₀ ⊥₀-rec ⊥₀-elim using ( Fullness; fullness )
+    private module Map = Relations.FromFormula Cohen.carrier B Completion.graphFormula using ( entry-reading; relation )
 
     abstract
       sentence-fullness : (φ : Formula ⊥₀ 1) → ⟨ SentenceMaximum.Fullness φ [] ⟩

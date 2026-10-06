@@ -30,9 +30,9 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( compose; entry-bounds )
+  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models lem using ( module OnNaturals )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models choice using ( uniformize-formula )
 
   avoid : (ω X : S) → ⟨ NaturalNumbers ω ⟩ → ⟨ Finite ω X ⟩ → (φ : Formula S 2)
     → ((n m x : S) → ⟨ n ∈ˢ ω ⟩ → ⟨ m ∈ˢ ω ⟩ → ⟨ x ∈ˢ X ⟩
@@ -52,7 +52,7 @@ module FromTheory
               (correct n x first) (correct m x second)) injection)) }) graphs }) finite })
     (Selection.uniformize-formula ω X φ total)
     where
-    module Numbers = Omega.OnNaturals ω natural
+    module Numbers = Omega.OnNaturals ω natural using ( no-finite-injection )
 
     total : (n : S) → ⟨ n ∈ˢ ω ⟩ → ⟨ ∃[ x ∶ S ] (x ∈ˢ X) ⊓ ((n ∷ x ∷ []) ⊨ φ) ⟩
     total n hn with lem (∃[ x ∶ S ] (x ∈ˢ X) ⊓ ((n ∷ x ∷ []) ⊨ φ))

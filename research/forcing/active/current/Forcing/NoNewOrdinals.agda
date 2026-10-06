@@ -34,27 +34,27 @@ import Forcing.OrdinalRanks
 import Forcing.NameValueGraphs
 
 open hPropView 𝒮 hiding ( Transitive )
-private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮
+private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion
-  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes
-  private module Ranks = Forcing.OrdinalRanks.FromZFC 𝒮 model lem
-  private module Values = Forcing.NameValueGraphs.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasPair; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model lem using ( hasHulls )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem using ( member-ordinal )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
+  private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( support-entry )
+  private module Ranks = Forcing.OrdinalRanks.FromZFC 𝒮 model lem using ( module AtHull )
+  private module Values = Forcing.NameValueGraphs.FromZFC 𝒮 model lem using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Sequences = Values.AtGeneric B R z order U generic
-    module Extension = Sequences.Extension
-    private module Model = hPropView Extension.structure
-    private module Codes = Forcing.Coding Extension.structure
-    private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure
+    private module Sequences = Values.AtGeneric B R z order U generic using ( Value; module AtBase; module Extension )
+    module Extension = Sequences.Extension using ( Carrier; ValidName; membership; modelsZF; ordinaryZFC; representative; structure; value; value-entry-reading; value-membership )
+    private module Model = hPropView Extension.structure using ( _∈ˢ_; _≈ˢ_ )
+    private module Codes = Forcing.Coding Extension.structure using ( Entry; entryAt; unary; unary-reading )
+    private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure using ( Ordinal; ordinal-transitive; ordinalAt )
     abstract
       target-model : Forcing.OrdinaryTheory.OrdinaryZFC Extension.structure
       target-model = Extension.ordinaryZFC
@@ -62,11 +62,11 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       target-ZF : Forcing.OrdinaryTheory.ModelsZF Extension.structure
       target-ZF = Extension.modelsZF
 
-    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model lem
-    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model lem
-    private module Entries = Forcing.EntryInduction.WithInduction Extension.structure TargetInduction.membership-induction
-    private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id
-    private module TargetSets = FOL.ZFModel Extension.structure
+    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model lem using ( member-ordinal )
+    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model lem using ( membership-induction )
+    private module Entries = Forcing.EntryInduction.WithInduction Extension.structure TargetInduction.membership-induction using ( entry-induction )
+    private module Semantics = FOL.Semantics.At Extension.structure Extension.Carrier id using ( _⊨_ )
+    private module TargetSets = FOL.ZFModel Extension.structure using ( _⊆ˢ_ )
 
     private
       subset-cases : (x y : Extension.Carrier) → ⟨ TargetOrdinals.Ordinal x ⟩
@@ -76,10 +76,10 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
-      module Ground = Sequences.AtBase.Ground b hb
+      module Ground = Sequences.AtBase.Ground b hb using ( embed; image-kpair; injective; membership-reading; value-reading; checked-value )
       open Ground using ( embed )
-      private module Maps = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair
-      private module Images = Forcing.GroundOrdinals.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) target-ZF embed Ground.injective Ground.membership-reading
+      private module Maps = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair using ( entry-reading; image-entry; image-member )
+      private module Images = Forcing.GroundOrdinals.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) target-ZF embed Ground.injective Ground.membership-reading using ( image-ordinal )
 
       private
         boundSchema : Formula Extension.Carrier 4
@@ -103,7 +103,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module AtRankGraph (D : S) (trans : ⟨ Transitive D ⟩) (F : S)
         (complete : ⟨ Ranks.AtHull.CompleteGraph D trans F ⟩) where
 
-        private module Rank = Ranks.AtHull D trans
+        private module Rank = Ranks.AtHull D trans using ( entry-drop; ordinal-output )
 
         private
           typed : ⟨ Relation D (Operations.range F) F ⟩

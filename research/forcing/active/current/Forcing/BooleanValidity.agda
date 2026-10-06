@@ -30,21 +30,21 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Clauses = Forcing.FormulaBooleanClauses.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading
-    private module Logical = Clauses.AtAlgebra lem B L Cm Kc R reading
-    module Order = Predicates.Relation.Order
+    private module Predicates = Forcing.BooleanPredicateClauses 𝒮 lem reflect realize extensional B L Cm Kc R reading using ( positive-extensional; module Relation )
+    private module Logical = Clauses.AtAlgebra lem B L Cm Kc R reading using ( module WithConstants )
+    module Order = Predicates.Relation.Order using ( order )
 
     module WithConstants {κ} (K : Type κ) (ι : K → S)
       (constants : (c : K) → ⟨ Name B (ι c) ⟩) where
 
-      private module Formulas = Logical.WithConstants K ι constants
-      module Values = Formulas.Values
+      private module Formulas = Logical.WithConstants K ι constants using ( module Values )
+      module Values = Formulas.Values using ( value; value-reading; module Compiled; module Formulas )
       module Compiled = Values.Compiled
       open Values.Formulas using ( Named )
 

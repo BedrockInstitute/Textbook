@@ -37,23 +37,23 @@ module WithOperations
   (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
-  private module Quotients = Forcing.GenericQuotient.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module QuantifierValues = Forcing.UltrafilterQuantifiers.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+  private module Quotients = Forcing.GenericQuotient.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtFilter )
+  private module QuantifierValues = Forcing.UltrafilterQuantifiers.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
   module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
 
-    private module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L extensional realize reading
-    private module Quantifiers = QuantifierValues.AtAlgebra lem B L Cm Kc R reading
+    private module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L extensional realize reading using ( order )
+    private module Quantifiers = QuantifierValues.AtAlgebra lem B L Cm Kc R reading using ( module AtUltrafilter )
 
     module AtUltrafilter (U : S → hProp ℓ) (filter : Filter B R (fst (Lattice.⊥ᴮ L)) U)
       (decides : (b : Pt B) → ⟨ U (fst b) ⊔ U (fst (Complement.¬ᴮ_ Cm b)) ⟩) where
 
       module Quotient = Quotients.AtFilter B R (fst (Lattice.⊥ᴮ L)) Order.order U filter
       open Quotient public using ( ValidName; Carrier; value; membership; structure; representative; point )
-      private module Quantified = Quantifiers.AtUltrafilter U filter decides
-      module Acceptance = Quantified.Acceptance
+      private module Quantified = Quantifiers.AtUltrafilter U filter decides using ( module Acceptance; module WithConstants )
+      module Acceptance = Quantified.Acceptance using ( Accepted; conjunction-reading; disjunction-reading; false-reading; implication-reading; top-accepted )
       open Acceptance using ( Accepted )
 
       names : ∀ {n} → Vec ValidName n → Vec S n
@@ -100,12 +100,12 @@ module WithOperations
 
       module WithConstants {κ} (K : Type κ) (ν : K → ValidName) where
 
-        module FormulaValues = Quantified.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c))
-        module Logical = FormulaValues.Logical
-        module Values = FormulaValues.Values
-        private module AcceptedValues = Values.AtFilter U filter
-        private module Ground = At K (λ c → fst (ν c))
-        module Model = FOL.Semantics.At structure K (λ c → value (ν c))
+        module FormulaValues = Quantified.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( Fullness; module Logical; module Values; module WithFullness )
+        module Logical = FormulaValues.Logical using ( bounded-existential-value; bounded-universal-value; conjunction-value; disjunction-value; false-value; implication-value )
+        module Values = FormulaValues.Values using ( value; value-reading; module AtFilter; module Compiled; module Formulas )
+        private module AcceptedValues = Values.AtFilter U filter using ( value-truth )
+        private module Ground = At K (λ c → fst (ν c)) using ( ⟦_⟧ )
+        module Model = FOL.Semantics.At structure K (λ c → value (ν c)) using ( _⊨_; ⟦_⟧ )
         open Model using () renaming ( _⊨_ to _⊨ᴺ_; ⟦_⟧ to ⟦_⟧ᴺ )
 
         termName : ∀ {n} → Term K n → Vec ValidName n → ValidName
@@ -168,8 +168,7 @@ module WithOperations
           (fullness : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n)
             → Values.Formulas.Named γ → ⟨ FormulaValues.Fullness φ γ ⟩) where
 
-          private module QuantifierTruth = FormulaValues.WithFullness fullness
-
+          private module QuantifierTruth = FormulaValues.WithFullness fullness using ( existential-reading; universal-reading )
           private
             universal-clause : ∀ {n} (φ : Formula K (suc n)) (γ : Vec ValidName n) (Q : Carrier → hProp ℓ)
               → ((d : ValidName) → Accepted (Values.value φ (fst d ∷ names γ)) ≡ Q (value d))
@@ -206,7 +205,7 @@ module WithOperations
               (λ d → boolean-model-truth φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
             boolean-model-truth (∃̇ φ) γ η h = existential-clause φ γ (λ x → (x ∷ η) ⊨ᴺ φ)
               (λ d → boolean-model-truth φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d))
-            boolean-model-truth (∀̇∈ t φ) γ η h = universal-clause
+            boolean-model-truth (∀̇∈ t φ) γ η h = cong Accepted (Logical.bounded-universal-value t φ (names γ)) ∙ universal-clause
               ((var zero ∈̇ Values.Compiled.weaken t) ⇒̇ φ) γ
               (λ x → membership x (⟦ t ⟧ᴺ η) ⇒ ((x ∷ η) ⊨ᴺ φ))
               (λ d → cong Accepted (Logical.implication-value (var zero ∈̇ Values.Compiled.weaken t) φ
@@ -216,7 +215,7 @@ module WithOperations
                   (Values.value φ (fst d ∷ names γ))
                 ∙ cong₂ _⇒_ (bounded-membership t d γ η h)
                   (boolean-model-truth φ (d ∷ γ) (value d ∷ η) (env-cons γ η h d)))
-            boolean-model-truth (∃̇∈ t φ) γ η h = existential-clause
+            boolean-model-truth (∃̇∈ t φ) γ η h = cong Accepted (Logical.bounded-existential-value t φ (names γ)) ∙ existential-clause
               ((var zero ∈̇ Values.Compiled.weaken t) ∧̇ φ) γ
               (λ x → membership x (⟦ t ⟧ᴺ η) ⊓ ((x ∷ η) ⊨ᴺ φ))
               (λ d → cong Accepted (Logical.conjunction-value (var zero ∈̇ Values.Compiled.weaken t) φ
@@ -241,9 +240,9 @@ module WithOperations
             sentence-from-top φ top = subst ⟨_⟩ (boolean-truth φ [])
               (subst (λ b → ⟨ Accepted b ⟩) (sym top) Acceptance.top-accepted)
 
-      private module Named = WithConstants ValidName id
-      private module Literals = FOL.Semantics.At structure Carrier id
-      private module Lifting = Forcing.FiniteSyntax.Along value representative
+      private module Named = WithConstants ValidName id using ( module FormulaValues; module Values; module WithFullness )
+      private module Literals = FOL.Semantics.At structure Carrier id using ( _⊨_ )
+      private module Lifting = Forcing.FiniteSyntax.Along value representative using ( lift-formula )
 
       lift-formula : ∀ {n} (φ : Formula Carrier n)
         → ∥ Σ[ ψ ∶ Formula ValidName n ] mapFo value ψ ≡ φ ∥₁
@@ -253,7 +252,7 @@ module WithOperations
         (fullness : ∀ {n} (φ : Formula ValidName (suc n)) (γ : Vec S n)
           → Named.Values.Formulas.Named γ → ⟨ Named.FormulaValues.Fullness φ γ ⟩) where
 
-        private module Interpreted = Named.WithFullness fullness
+        private module Interpreted = Named.WithFullness fullness using ( boolean-model-truth )
 
         literal-truth : ∀ {n} (φ : Formula Carrier n) (η : Vec Carrier n)
           → ∥ Σ[ ψ ∶ Formula ValidName n ] Σ[ γ ∶ Vec ValidName n ]

@@ -36,15 +36,15 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) (collect : HasCollection) where
 
-  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
-  private module Successors = Forcing.CheckSuccessors.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect
+  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder; module Checks )
+  private module Successors = Forcing.CheckSuccessors.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect using ( module AtOrder )
   module Checks = Members.Checks
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Core = Members.AtOrder B R z order
-    private module Steps = Successors.AtOrder B R z order
-    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec
+    private module Core = Members.AtOrder B R z order using ( empty-member-absurd )
+    private module Steps = Successors.AtOrder B R z order using ( density-member; member-density )
+    module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order ⊥₀ ⊥₀-rec using ( Witnesses; disjunction-density; disjunction-from-density; existential-density; existential-from-density; implication-intro; module Clauses; module Compiled )
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
@@ -97,13 +97,15 @@ module WithOperations
               (Inference.disjunction-density lem memX eqX (a ∷ γ) p choice q hq)))
 
       abstract
-        successor-forcing : (lem : LEM ℓ) (p : S) → ⟨ b ∈ˢ B ⟩ → ⟨ p ∈ˢ B ⟩ → ⟨ Entry p b R ⟩
-          → ⟨ Successor x s ⟩ → ⟨ Forces (successorAt xᵢ sᵢ) γ p ⟩
-        successor-forcing lem p hb hp hpb successor = subst ⟨_⟩
-          (sym (Inference.Clauses.universal-reading (iff memS (memX ∨̇ eqX)) γ p))
-          (λ a ha → Inference.implication-intro memS (memX ∨̇ eqX) (a ∷ γ) p
-              (λ q hq → member-disjunction a q hb (fst hq)
-                (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) ha successor) ,
-            Inference.implication-intro (memX ∨̇ eqX) memS (a ∷ γ) p
-              (λ q hq → disjunction-member lem a q hb (fst hq)
-                (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) ha successor))
+        opaque
+         unfolding Forces
+         successor-forcing : (lem : LEM ℓ) (p : S) → ⟨ b ∈ˢ B ⟩ → ⟨ p ∈ˢ B ⟩ → ⟨ Entry p b R ⟩
+           → ⟨ Successor x s ⟩ → ⟨ Forces (successorAt xᵢ sᵢ) γ p ⟩
+         successor-forcing lem p hb hp hpb successor = subst ⟨_⟩
+           (sym (Inference.Clauses.universal-reading (iff memS (memX ∨̇ eqX)) γ p))
+           (λ a ha → Inference.implication-intro memS (memX ∨̇ eqX) (a ∷ γ) p
+               (λ q hq → member-disjunction a q hb (fst hq)
+                 (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) ha successor) ,
+             Inference.implication-intro (memX ∨̇ eqX) memS (a ∷ γ) p
+               (λ q hq → disjunction-member lem a q hb (fst hq)
+                 (ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb) ha successor))

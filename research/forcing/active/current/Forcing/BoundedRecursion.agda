@@ -30,7 +30,7 @@ module FromTheory
   (D : S) (trans : ⟨ Transitive D ⟩)
   (φ : Formula S 3) (operator : Operator D φ) where
 
-  private module Induction = Forcing.BoundedInduction.FromTheory 𝒮 reflect models lem
+  private module Induction = Forcing.BoundedInduction.FromTheory 𝒮 reflect models lem using ( formula-induction )
 
   open Forcing.DefinableRecursion.FromTheory 𝒮 reflect realize models D membership
     (λ x hx y hy → trans x hx y hy)

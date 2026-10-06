@@ -38,34 +38,34 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
 
-  private module Covers = Forcing.CCCSetCover.FromTheory 𝒮 reflect realize models choice lem
-  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem
-  private module OldOrdinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Squares = Forcing.FirstHartogsProducts.FromTheory 𝒮 reflect realize models choice lem
+  private module Covers = Forcing.CCCSetCover.FromTheory 𝒮 reflect realize models choice lem using ( cartesian; cartesian-reading; module AtGeneric )
+  private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models lem using ( hartogs; hartogs-cardinal; hartogs-law; not-injection; hartogs-unique )
+  private module OldOrdinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( member-ordinal )
+  private module Countable = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models choice lem using ( module OnNaturals )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( inclusion )
+  private module Squares = Forcing.FirstHartogsProducts.FromTheory 𝒮 reflect realize models choice lem using ( module OnNaturals )
   open Covers public using ( cartesian; cartesian-reading )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Cover = Covers.AtGeneric B R z order U generic
-    module Extension = Cover.Extension
-    private module Model = hPropView Extension.structure
-    private module Targets = Forcing.FunctionSyntax Extension.structure
-    private module Cardinals = Forcing.CardinalSyntax Extension.structure
-    private module TargetTheory = Forcing.OrdinaryTheory Extension.structure
-    private module Actual = TargetTheory.FromOperations (λ x y equal → equal) (λ x y equal → equal) (λ {a} {b} agree → Extension.extensional a b agree) Extension.hasEmpty Extension.hasPair Extension.hasUnion Extension.hasPower Extension.hasSeparation Extension.hasCollection Extension.hasInfinity Extension.hasFoundation
-    private module TargetCardinals = Forcing.OrdinaryCardinals.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) Actual.modelsZF lem
-    private module TargetHartogs = Forcing.HartogsSyntax Extension.structure
+    private module Cover = Covers.AtGeneric B R z order U generic using ( module AtBase; module Extension )
+    module Extension = Cover.Extension using ( Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    private module Model = hPropView Extension.structure using ( S; _∈ˢ_ )
+    private module Targets = Forcing.FunctionSyntax Extension.structure using ( CardinalLE )
+    private module Cardinals = Forcing.CardinalSyntax Extension.structure using ( Cardinal )
+    private module TargetTheory = Forcing.OrdinaryTheory Extension.structure using ( module FromOperations )
+    private module Actual = TargetTheory.FromOperations (λ x y equal → equal) (λ x y equal → equal) (λ {a} {b} agree → Extension.extensional a b agree) Extension.hasEmpty Extension.hasPair Extension.hasUnion Extension.hasPower Extension.hasSeparation Extension.hasCollection Extension.hasInfinity Extension.hasFoundation using ( modelsZF )
+    private module TargetCardinals = Forcing.OrdinaryCardinals.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) Actual.modelsZF lem using ( hartogs-bound )
+    private module TargetHartogs = Forcing.HartogsSyntax Extension.structure using ( Hartogs )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
-      private module Bounds = Cover.AtBase b hb
+      private module Bounds = Cover.AtBase b hb using ( compressed-injection-bound; module Ground )
       module Ground = Bounds.Ground
-      open Ground using ( embed )
-      private module Ordinals = Forcing.GroundOrdinals.WithFoundation 𝒮 Extension.structure reflect (λ x y equal → equal) (λ x y equal → equal) Extension.hasFoundation embed Ground.injective Ground.membership-reading
-      private module OldFunctions = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure reflect (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair
+      open Ground using ( embed; checked-value )
+      private module Ordinals = Forcing.GroundOrdinals.WithFoundation 𝒮 Extension.structure reflect (λ x y equal → equal) (λ x y equal → equal) Extension.hasFoundation embed Ground.injective Ground.membership-reading using ( image-ordinal )
+      private module OldFunctions = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure reflect (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair using ( image-cardinal-bound )
 
       image-cardinal : (μ K : S) → ⟨ CountableChainCondition μ B R z ⟩ → ⟨ Cardinal K ⟩
         → ((α : S) → ⟨ α ∈ˢ K ⟩

@@ -19,19 +19,22 @@ open hPropView 𝒮 using ( S )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
-  private module Ground = Forcing.CohenCCC.FromZFC 𝒮 model lem
-  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem
-  private module Transfer = Forcing.RegularOpenCCC.FromZFC 𝒮 model lem
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model using ( ω )
+  private module Ground = Forcing.CohenCCC.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem using ( module OnCardinal )
+  private module Transfer = Forcing.RegularOpenCCC.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module OnCardinal (κ : S) where
 
-    private module Completed = Completions.OnCardinal κ
-    private module Conditions = Completed.Cohen
+    private module Completed = Completions.OnCardinal κ using ( B; R; lattice; module Cohen )
+    private module Conditions = Completed.Cohen using ( carrier; order; relation )
+
+    ChainConditionLaw : Type ℓ
+    ChainConditionLaw = ⟨ CountableChainCondition Naturals.ω
+      Completed.B Completed.R (fst (Lattice.⊥ᴮ Completed.lattice)) ⟩
 
     abstract
-      countable-chain-condition : ⟨ CountableChainCondition Naturals.ω
-        Completed.B Completed.R (fst (Lattice.⊥ᴮ Completed.lattice)) ⟩
+      countable-chain-condition : ChainConditionLaw
       countable-chain-condition = Transfer.AtOrder.countable-chain-condition
         Conditions.carrier Conditions.relation Conditions.carrier Conditions.order Naturals.ω
         (Ground.OnCardinal.countable-chain-condition κ)

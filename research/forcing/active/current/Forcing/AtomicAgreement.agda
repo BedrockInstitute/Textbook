@@ -34,12 +34,12 @@ module WithOperations
   (supports : (s t : S) → ⟨ Supports s t ⟩) where
 
   module Locality = Forcing.AtomicLocality.WithOperations 𝒮 reflect realize
-    pairing separate unite power
+    pairing separate unite power using ( module OnClosedNames )
 
   module AtOrder (B R z : S) where
 
-    module Clauses = Forcing.AtomicRecursion.AtOrder 𝒮 B R z
-    module Evaluation = Clauses.WithAccessibility accessible
+    module Clauses = Forcing.AtomicRecursion.AtOrder 𝒮 B R z using ( EqualityClause; membership-agree; module WithAccessibility )
+    module Evaluation = Clauses.WithAccessibility accessible using ( equality; membership; unique )
 
     finite-equation : (p s t : S)
       → EqForce B R z p s t ≡ Clauses.EqualityClause (EqForce B R z) p s t

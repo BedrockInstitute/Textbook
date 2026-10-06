@@ -16,7 +16,7 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model lem using ( proper-subset-member )
 
   subset-cases : (x y : S) → ⟨ Ordinal x ⟩ → ⟨ Ordinal y ⟩ → ⟨ x ⊆ˢ y ⟩
     → ⟨ (x ≈ˢ y) ⊔ (x ∈ˢ y) ⟩

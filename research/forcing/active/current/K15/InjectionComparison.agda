@@ -31,10 +31,10 @@ open PT using ( ∣_∣₁; ∥_∥₁; squash₁ )
 
 open hPropView 𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ using ( _⊆ˢ_; module isZFModel; isZFModel )
 open ModelL using ( _⊆ˢ_ )
 
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
+module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 
 open import Compatibility.CardinalSyntax 𝒮ʟ
@@ -134,7 +134,7 @@ module Compare
     fill x y e (h , m) =
       subst ⟨_⟩ (sym (appC-adequate F (suc zero) zero (y ∷ x ∷ e ∷ []))) h , m
 
-    module R = Relation a b φ P read fill
+    module R = Relation a b φ P read fill using ( into; out; pair-out; rel )
 
     G : S
     G = R.rel

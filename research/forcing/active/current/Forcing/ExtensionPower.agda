@@ -34,13 +34,13 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( adjoin-right )
-  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power
+  private module PowerNames = Forcing.NamePowers.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
   private module Quotients = Forcing.ExtensionSeparation.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtGeneric )
 
   module AtGeneric (lem : LEM ℓ) (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Powers = PowerNames.AtParameters B R z
+    private module Powers = PowerNames.AtParameters B R z using ( pool; pool-intro; pool-supported; poolSupport; power-root-entry; power-root-name; powerRoot )
 
     module Extension = Quotients.AtGeneric lem B R z order U generic
     open Extension public
@@ -49,7 +49,7 @@ module WithOperations
             ; names; values; EnvVal; env-values; lift-environment; lift-formula; literal-truth
             ; hasSeparation; source-value )
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
-    private module Normalizers = Extension.WithConstants ValidName id
+    private module Normalizers = Extension.WithConstants ValidName id using ( separation-name-bound; separation-name-reading; separation-name-source; separationName )
     open import FOL.ZFModel structure using ( setOf-unique )
       renaming ( SetOf to SetOfᴺ; _⊆ˢ_ to _⊆ᴺ_ )
     open Generic generic using ( proper; inhabited )

@@ -23,16 +23,16 @@ import Forcing.MaximalAntichains
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Old = Compatibility.ChainConditions 𝒮
+private module Old = Compatibility.ChainConditions 𝒮 using ( CCC₁ᴵ; CCC₂ᴵ; CCC₃ᴵ; antichainΔ; compatibleΔ; countableΔ; predenseΔ )
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model
-  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model
-  private module Selection = Forcing.Uniformization.FromZFC 𝒮 model
-  private module Images = Forcing.SurjectionBounds.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasSeparation )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model using ( compose; entry-bounds; restrict )
+  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model using ( cardinal-agreement )
+  private module Selection = Forcing.Uniformization.FromZFC 𝒮 model using ( uniformize-formula )
+  private module Images = Forcing.SurjectionBounds.FromZFC 𝒮 model using ( range-bound; range-reading; range )
 
   private
     compose-le : (A B C : S) → ⟨ CardinalLE A B ⟩ → ⟨ CardinalLE B C ⟩ → ⟨ CardinalLE A C ⟩
@@ -50,7 +50,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
     (transitive : (p q r : S) → ⟨ p ∈ˢ B ⟩ → ⟨ q ∈ˢ B ⟩ → ⟨ r ∈ˢ B ⟩
       → ⟨ Entry p q R ⟩ → ⟨ Entry q r R ⟩ → ⟨ Entry p r R ⟩) where
 
-    private module Maximal = Forcing.MaximalAntichains.FromZFC.AtPreorder 𝒮 model lem B R reflexive
+    private module Maximal = Forcing.MaximalAntichains.FromZFC.AtPreorder 𝒮 model lem B R reflexive using ( PredenseIn; hasAntichain; maximal-extension )
 
     ccc₂→ccc₁ : (ω : S) → ⟨ Old.CCC₂ᴵ B R ω ⟩ → ⟨ Old.CCC₁ᴵ B R ω ⟩
     ccc₂→ccc₁ ω ccc A (subset , chain , dense) = ccc A (subset , chain)

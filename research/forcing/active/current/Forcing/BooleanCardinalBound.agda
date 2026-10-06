@@ -43,18 +43,18 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       z : S
       z = fst (Lattice.⊥ᴮ L)
 
-    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading
-    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z Order.order
-    private module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model B R z Order.order
+    module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading using ( order )
+    module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z Order.order using ( below-refl; below-trans )
+    private module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model B R z Order.order using ( module WithConstants )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
 
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Bound = Forcing.BooleanInjectionBound.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model lem B L Cm Kc R reading b hb K ν using ( module Compiled; injection-bound )
-        private module Formulas = Regularity.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c))
-        module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z Order.order K (λ c → fst (ν c))
-        module Compiled = Bound.Compiled
+        private module Formulas = Regularity.WithConstants K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( Named )
+        module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z Order.order K (λ c → fst (ν c)) using ( existential-density; module Clauses )
+        module Compiled = Bound.Compiled using ( Forces )
         open Compiled using ( Forces )
         open Formulas using ( Named )
 

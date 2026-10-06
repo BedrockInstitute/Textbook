@@ -26,8 +26,8 @@ open hPropView 𝒮
 
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
-  private module Functions = Forcing.BooleanCheckFunctions.FromZFC 𝒮 model lem
-  module Checks = Functions.Checks
+  private module Functions = Forcing.BooleanCheckFunctions.FromZFC 𝒮 model lem using ( module AtAlgebra; module Checks )
+  module Checks = Functions.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -37,8 +37,8 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       z : S
       z = fst (Lattice.⊥ᴮ L)
 
-    private module CheckFunctions = Functions.AtAlgebra B L Cm Kc R reading
-    module Order = CheckFunctions.Order
+    private module CheckFunctions = Functions.AtAlgebra B L Cm Kc R reading using ( module Order; module WithBase )
+    module Order = CheckFunctions.Order using ( order )
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z Order.order
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩) where
@@ -46,9 +46,9 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩) where
 
         private module Checked = CheckFunctions.WithBase.WithConstants b hb K ν using ( module Compiled; check-injection )
-        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c))
-        private module Transfer = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K ν
-        module Compiled = Checked.Compiled
+        private module Renaming = Forcing.FormulaRenaming.AtParameters.WithConstants 𝒮 B R z K (λ c → fst (ν c)) using ( forces-rename )
+        private module Transfer = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra.WithConstants 𝒮 model lem B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
+        module Compiled = Checked.Compiled using ( Forces )
         open Compiled using ( Forces )
 
         Named : ∀ {n} → Vec S n → Type ℓ

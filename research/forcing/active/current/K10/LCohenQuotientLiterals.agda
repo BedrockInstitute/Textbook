@@ -35,8 +35,8 @@ open import K10.LCohenQuotient lem
 
 import K10.LCohenQuotientTruth
 
-private module Named = K10.LCohenQuotientTruth.WithConstants lem ValidName id
-private module Literals = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.Literals 𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides
+private module Named = K10.LCohenQuotientTruth.WithConstants lem ValidName id using ( boolean-value )
+private module Literals = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter.Literals 𝒮ʟ model lem B lattice complement complete R order-reading predicate filter decides using ( _⊨_ )
 
 abstract
   literal-truth : ∀ {n} (φ : Formula Carrier n) (η : Vec Carrier n)

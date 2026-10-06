@@ -31,15 +31,15 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Certificates = Compatibility.CompletionCertificate 𝒮 extensional
-    (λ x y → ⇔toPath (reflect x y) (realize x y))
-  private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 extensional separate power
+    (λ x y → ⇔toPath (reflect x y) (realize x y)) using ( BoundedLattice; CompleteForCoded; IsBoolean; Nontrivial; Presentation; Pt; module Nonzero; module Over )
+  private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 extensional separate power using ( module AtOrder )
 
   module AtOrder (lem : LEM ℓ) (P T w : S) (given : ConditionOrder P T w)
     (inhabited : ⟨ ∃[ p ∶ S ] Positive P w p ⟩) where
 
-    module Completion = Completions.AtOrder P T w given
-    module Algebra = Completion.Algebra
-    private module Classical = Completion.WithClassical lem
+    module Completion = Completions.AtOrder P T w given using ( compatible-meet; graphFormula; principal; principal-bound; principal-monotone; principal-nonzero; principal-only; principal-self; principal-total; module Algebra; module WithClassical )
+    module Algebra = Completion.Algebra using ( bottom; complement; complete; completion; lattice; positive-member; ≤-antisym )
+    private module Classical = Completion.WithClassical lem using ( compatibility-reading )
 
     positive-carrier : S
     positive-carrier = ℩ (separate P (positiveFormula P w))
@@ -63,7 +63,7 @@ module WithOperations
       ; inhabited = map₁ (λ { (p , hp) → p , subst ⟨_⟩ (sym (positive-reading p)) hp }) inhabited
       }
 
-    module Source = Certificates.Over presentation
+    module Source = Certificates.Over presentation using ( CertifiedCompletion; Embedding; compare; compare-id; module CertifiedCompletion )
 
     lattice : Certificates.BoundedLattice Algebra.completion
     lattice = record
@@ -203,6 +203,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPower; hasSeparation )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasSeparation Sets.hasPower public

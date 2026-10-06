@@ -15,8 +15,8 @@ import FOL.Semantics
 private
   A = ZFStructure.S (𝒮 ↾ P)
   B = ZFStructure.S 𝒮
-private module Inner = FOL.Semantics (𝒮 ↾ P)
-private module Outer = FOL.Semantics 𝒮
+private module Inner = FOL.Semantics (𝒮 ↾ P) using ( module At )
+private module Outer = FOL.Semantics 𝒮 using ( module At )
 
 module At {ℓc} (K : Type ℓc) (ι : K → A) where
   open Inner.At K ι using () renaming ( _⊨_ to _⊨ᴬ_; ⟦_⟧ to ⟦_⟧ᴬ )

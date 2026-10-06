@@ -64,15 +64,15 @@ module WithOperations
   where
 
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( comprehend; entry-reading; name-comprehension )
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Minima = Forcing.MinSelection.WithSeparation 𝒮 separate
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry )
+  private module Minima = Forcing.MinSelection.WithSeparation 𝒮 separate using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Minimum = Minima.AtOrder B R z order
+    private module Atomic = Equality.AtOrder B R z order using ( membership-entry; membership-right; symmetric )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl )
+    private module Minimum = Minima.AtOrder B R z order using ( minimum-lower )
 
     abstract
       minimum-unique : (A W : S) → ⟨ WellOrder A W ⟩ → (p s t v w : S)

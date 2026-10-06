@@ -49,7 +49,7 @@ module WithOperations
         interpretation-agreement u v same φ γ = cong (λ w → value w φ γ)
           (Σ≡Prop (λ ι → isPropΠ (λ c → ⟨ Name B (ι c) ⟩isProp)) {u = u} {v = v} same)
 
-    private module Empty = WithConstants ⊥₀
+    private module Empty = WithConstants ⊥₀ using ( Interpretation; interpretation-agreement; value )
 
     abstract
       empty-interpretation-agreement : (u v : Empty.Interpretation)
@@ -58,6 +58,6 @@ module WithOperations
 
 module FromZFC (model : OrdinaryZFC) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

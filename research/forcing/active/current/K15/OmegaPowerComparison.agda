@@ -26,7 +26,7 @@ open InfinitySet using ( ω )
 
 open hPropView 𝒮ʟ
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFCModel; ℩-spec; module isZFCModel; module isZFModel; isZFModel )
 open ModelL using ( ℩-spec )
 
 private
@@ -38,7 +38,7 @@ private
 
 open ModelL.isZFModel zf using ( extensional; hasPower; 𝒫 )
 
-module Inf = L.Axioms.Infinity lem
+module Inf = L.Axioms.Infinity lem using ( ω-specL; ωʟ )
 
 ωʟ : S
 ωʟ = Inf.ωʟ

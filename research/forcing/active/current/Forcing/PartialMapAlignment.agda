@@ -24,9 +24,9 @@ import Compatibility.MapSyntax
 import Forcing.FinitePredicateAlignment
 
 open hPropView 𝒮
-private module Coded = Compatibility.CodedRelations 𝒮
-private module Old = Compatibility.MapSyntax 𝒮
-private module Closure = Compatibility.FiniteSyntax 𝒮
+private module Coded = Compatibility.CodedRelations 𝒮 using ( isKPairΔ; refinesΔ )
+private module Old = Compatibility.MapSyntax 𝒮 using ( agrees; domainPred; functional )
+private module Closure = Compatibility.FiniteSyntax 𝒮 using ( finiteIn )
 
 entry-agreement : (F x y : S) → Coded.refinesΔ F x y ≡ Entry x y F
 entry-agreement F x y = refl
@@ -37,11 +37,11 @@ pair-agreement p x y = refl
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Products = Forcing.Products.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model
-  private module Partial = Forcing.PartialFunctions.FromZFC 𝒮 model lem
-  private module Finite = Forcing.FinitePredicateAlignment.FromZFC 𝒮 model lem
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Products = Forcing.Products.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model using ( entry-bounds )
+  private module Partial = Forcing.PartialFunctions.FromZFC 𝒮 model lem using ( module OnSets )
+  private module Finite = Forcing.FinitePredicateAlignment.FromZFC 𝒮 model lem using ( module OnNaturals )
 
   open Products public using ( cartesian; cartesian-reading )
 

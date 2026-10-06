@@ -29,28 +29,27 @@ import Forcing.WellOrderRecursion
 
 open hPropView 𝒮
 open At S id using ( _⊨_ )
-private module Types = Forcing.OrderTypeSyntax 𝒮
+private module Types = Forcing.OrderTypeSyntax 𝒮 using ( Body; Collapse; OrderType; Range )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) (lem : LEM ℓ) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem
-  private module Induction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models lem
-  private module Recursion = Forcing.WellOrderRecursion.FromTheory 𝒮 reflect realize models lem
-  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models using ( no-self-member; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models lem using ( from-ordinal-members )
+  private module Induction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models lem using ( formula-induction )
+  private module Recursion = Forcing.WellOrderRecursion.FromTheory 𝒮 reflect realize models lem using ( module On )
+  private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading )
   open Operations public using ( range; range-reading; entry-range )
 
   module On (D W : S) (order : ⟨ WellOrder D W ⟩) where
 
-    module Syntax = WithRelation (predecessorFormula D W)
-    module Range = Forcing.RecursionRange.WithPredecessors 𝒮 (predecessorFormula D W)
-    private module ActualRange = Range.FromTheory reflect realize models
-    private module ActualRecursion = Recursion.On D W order Range.rangeStep (ActualRange.operator D)
-
+    module Syntax = WithRelation (predecessorFormula D W) using ( Graph )
+    module Range = Forcing.RecursionRange.WithPredecessors 𝒮 (predecessorFormula D W) using ( Body; RangeStep; range-step-reading; rangeStep; module FromTheory )
+    private module ActualRange = Range.FromTheory reflect realize models using ( operator )
+    private module ActualRecursion = Recursion.On D W order Range.rangeStep (ActualRange.operator D) using ( complete; unique; graph-domain )
     private
       body-forward : (F x z : S) → ⟨ Range.Body F x z ⟩ → ⟨ Types.Body D W F x z ⟩
       body-forward F x z = map₁ (λ { (y , before , entry) → y ,

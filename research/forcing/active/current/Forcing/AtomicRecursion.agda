@@ -76,7 +76,7 @@ module AtOrder (B R z : S) where
 
   module WithAccessibility (accessible : WellFounded _∈ᵗ_) where
 
-    module Names = Forcing.NameRecursion.WithAccessibility 𝒮 accessible
+    module Names = Forcing.NameRecursion.WithAccessibility 𝒮 accessible using ( module PairRecursion )
 
     private
       Motive : S → S → Type (ℓ-suc ℓ)
@@ -98,7 +98,7 @@ module AtOrder (B R z : S) where
             Below B R z r q ⊓ dependentMeet (Entry d c s) (λ hdc → Entry r c R
               ⊓ (ih d a (entry-child d c s hdc) (entry-child a b t hab) r)))))))
 
-    module Rec = Names.PairRecursion Motive Step
+    module Rec = Names.PairRecursion Motive Step using ( computation; result )
 
     equality : Predicate
     equality p s t = Rec.result s t p
@@ -120,4 +120,4 @@ module AtOrder (B R z : S) where
       compare s t ih r = equation r s t ∙ clause-agree E equality s t ih r
         ∙ sym (equality-step r s t)
 
-      module Agreement = Names.PairRecursion (λ s t → (r : S) → E r s t ≡ equality r s t) compare
+      module Agreement = Names.PairRecursion (λ s t → (r : S) → E r s t ≡ equality r s t) compare using ( result )

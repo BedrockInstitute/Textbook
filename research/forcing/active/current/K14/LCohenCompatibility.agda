@@ -16,9 +16,9 @@ import Forcing.OrdinaryProfileAlignment
 import Forcing.ContinuumPredicateAlignment
 import K14.LCohenContinuum
 
-private module Theory = Compatibility.OrdinaryTheory structure
-private module Sentences = Compatibility.ContinuumSyntax structure
-private module Literal = FOL.Semantics.At structure Carrier id
+private module Theory = Compatibility.OrdinaryTheory structure using ( OrdinaryZFC )
+private module Sentences = Compatibility.ContinuumSyntax structure using ( GCHωsent; ¬CHsent )
+private module Literal = FOL.Semantics.At structure Carrier id using ( _⊨_ )
 
 abstract
   historical-ordinary-zfc : Theory.OrdinaryZFC

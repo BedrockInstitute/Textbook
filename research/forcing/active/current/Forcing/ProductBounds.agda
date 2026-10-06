@@ -68,12 +68,12 @@ module FromTheory
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
   (models : ModelsZF) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
-  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize
-  private module Pairing = Equality.WithPairing Sets.hasPair
-  private module Unique = Pairing.WithExtensionality Sets.extensional
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models using ( entry-bounds; module Defined )
+  private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-law; cartesian-reading )
+  private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
+  private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair; unordered-singleton; module WithExtensionality; unordered )
+  private module Unique = Pairing.WithExtensionality Sets.extensional using ( ordered-unique )
   open Products public using ( cartesian; cartesian-reading; cartesian-law )
 
   module AtGraphs (X Y A B F G : S)
@@ -82,7 +82,7 @@ module FromTheory
     private
       source = cartesian X Y
       target = cartesian A B
-    private module Built = Functions.Defined source target (mappedFormula F G)
+    private module Built = Functions.Defined source target (mappedFormula F G) using ( entry-reading; function; graph )
 
     private
       total : (p : S) → ⟨ p ∈ˢ source ⟩
@@ -175,7 +175,7 @@ module FromTheory
       reading : (q b : S) → ((q ∷ b ∷ []) ⊨ formula) ≡ KPair q a b
       reading q b = binary-reading rowSchema (a ∷ []) q b
 
-    private module Built = Functions.Defined row B formula
+    private module Built = Functions.Defined row B formula using ( entry-reading; function; graph )
 
     graph : S
     graph = Built.graph

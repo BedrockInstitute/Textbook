@@ -21,13 +21,13 @@ open hPropView 𝒮
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects )
-  private module Valid = Forcing.Names.WithEquality 𝒮 equality-reflects (OrdinaryZFC.equality-realizes model)
-  private module Equality = Forcing.RegularOpenEquality.FromZFC 𝒮 model lem
+  private module Valid = Forcing.Names.WithEquality 𝒮 equality-reflects (OrdinaryZFC.equality-realizes model) using ( name-entry )
+  private module Equality = Forcing.RegularOpenEquality.FromZFC 𝒮 model lem using ( module AtOrder )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
     module Comparison = Equality.AtOrder P T w given
-    module Match = Comparison.Match
+    module Match = Comparison.Match using ( forward-entry-in; positive-above; positive-from-image; module Density; module Names; module Refinement; module Target; module TargetAtomic )
     module Names = Match.Names
     open Names using ( B; R; z; to-boolean; to-boolean-valid; forward-entry )
     open Match.Density using ( principal; principal-member; principal-monotone )

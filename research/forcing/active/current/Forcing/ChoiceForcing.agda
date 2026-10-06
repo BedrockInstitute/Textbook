@@ -36,17 +36,17 @@ module WithOperations
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   where
 
-  private module Roots = Forcing.NameChoices.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power
-  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize
-  private module Minima = Forcing.MinSelection.WithSeparation 𝒮 separate
+  private module Roots = Forcing.NameChoices.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Equality = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
+  private module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; support-entry )
+  private module Minima = Forcing.MinSelection.WithSeparation 𝒮 separate using ( module AtOrder )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Choices = Roots.AtOrder B R z order
-    private module Atomic = Equality.AtOrder B R z order
-    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order
-    private module Minimum = Minima.AtOrder B R z order
+    private module Choices = Roots.AtOrder B R z order using ( minimum-unique; module AtSupport )
+    private module Atomic = Equality.AtOrder B R z order using ( equality-dense; equality-lower; membership-entry; membership-left; membership-right; symmetric; module Regularity )
+    private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
+    private module Minimum = Minima.AtOrder B R z order using ( minimum-density; minimum-lower )
 
     Nonempty : (τ b : S) → hProp ℓ
     Nonempty τ b = ∀[ p ∶ S ] Below B R z p b ⇒
@@ -79,8 +79,7 @@ module WithOperations
         hτ : ⟨ Name B τ ⟩
         hτ = ∣ A , hτA , supported ∣₁
 
-      module Root = Choices.AtSupport A W τ supported hτ
-
+      module Root = Choices.AtSupport A W τ supported hτ using ( choiceRoot; member-density; minimum-member; choice-root-name )
       private
         source-info : (p t : S) → ⟨ Source B R z τ t p ⟩
           → ⟨ Name B t ⊓ MemForce B R z p t τ ⟩
@@ -215,4 +214,4 @@ module WithOperations
         assemble A hτA supported W well = Actual.Root.choiceRoot , Actual.Root.choice-root-name ,
           Actual.transversal-forcing b positive inhabited disjoint
           where
-          module Actual = AtSupport τ A hτA supported W well
+          module Actual = AtSupport τ A hτA supported W well using ( transversal-forcing; module Root )

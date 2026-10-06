@@ -41,25 +41,25 @@ formula-reading b s p = instantiate-reading swap (Forcing.GenericFunction.checkF
 module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
-  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model lem
-  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
-  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model using ( hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model lem using ( module AtGeneric; module CheckImage )
+  private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( comprehend; entry-reading; member-product; name-bounded )
+  private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → hProp ℓ) (generic : Generic B R z U) where
 
-    private module Maps = Functions.AtGeneric B R z order U generic
-    module Extension = Maps.Extension
-    private module Model = hPropView Extension.structure
+    private module Maps = Functions.AtGeneric B R z order U generic using ( module Extension )
+    module Extension = Maps.Extension using ( Carrier; ValidName; membership; representative; structure; value; value-entry-reading; value-membership )
+    private module Model = hPropView Extension.structure using ( _≈ˢ_ )
     open Generic generic using ( proper )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩) where
 
-      private module GroundMaps = Forcing.GroundEmbedding.FromZFC.AtGeneric 𝒮 model lem lem B R z order U generic
-      module Ground = GroundMaps.AtBase b hb
+      private module GroundMaps = Forcing.GroundEmbedding.FromZFC.AtGeneric 𝒮 model lem lem B R z order U generic using ( module AtBase )
+      module Ground = GroundMaps.AtBase b hb using ( checkName; embed; value-reading; checked-value )
       open Ground using ( embed )
-      private module Image = Functions.CheckImage b B
+      private module Image = Functions.CheckImage b B using ( image; image-member; image-names )
 
       private
         root : S
