@@ -1,41 +1,26 @@
 # Cubical Agda Performance Handbook: Typechecking Time and Memory
 
 This handbook collects measured lessons about typechecking time and memory in Cubical Agda. They
-come from an archived development of about a hundred modules and up to about 50,000 lines (including
-retired subtrees), checked with Agda 2.8.0 and the cubical library (0.9) on a 64 GB macOS machine.
-Most runs used `GHCRTS="-A64m -I0 -M8g"`; later runs used caps of `-M4g` and `-M2g`. Every rule here
-is restated in general terms. The figures are the archive's own measurements. Where a figure was
-quoted from an earlier project and never re-measured, the rule says so.
+come from a large Cubical Agda development of about a hundred modules and up to about 50,000 lines
+(including retired subtrees), checked with Agda 2.8.0 and the cubical library 0.9 on a 64 GB macOS
+machine. Most runs used `GHCRTS="-A64m -I0 -M8g"`; later runs used caps of `-M4g` and `-M2g`. Every
+rule is stated in general terms, independent of that development's code. The figures are the
+development's own measurements. Where a figure was quoted from an earlier project and never
+re-measured, the rule says so.
 
 The figures show orders of magnitude and are not constants. A cure that was worth 1,000x at one site
-was often worth nothing at the next one. The most repeated lesson of the archive is this: measure at
-the site, and do not transfer a cure by analogy (Q-19).
+was often worth nothing at the next one. The most repeated lesson is this: measure at the site, and
+do not transfer a cure by analogy (Q-19). When new measurements confirm, refute or refine a rule,
+update its evidence.
 
-Status: working reference, 2026-10-06. Measure before applying a rule: the archive's most repeated
-finding is that a cure which helped at one site often did nothing at another (Q-19). When new
-measurements confirm, refute or refine a rule, update its evidence. Promote any rule that becomes a
-project convention into `site/STYLE-agda.md`.
+## Sources
 
-## Sources and coverage
-
-The rules were extracted from the owner's local Bedrock archive: the retired development's lesson
-book, memos, journals and measurement records, three archived source trees, the batch logs, and
-about 1,240 task directories of reports and probes. Nine read-only passes covered:
-
-| Archive part | Entries extracted |
-|---|---:|
-| `pod-2026-09-04/dev/LESSONS.md` | 73 |
-| other `pod-2026-09-04/`, `dev/`, `scripts/` and top-level notes | 64 |
-| `src/`, `src-2026-09-05/`, `src-2026-09-06/` | 39 |
-| `agents-2026-09-05/tasks/POD-BATCH/` | 17 |
-| `agents-2026-09-05/tasks/archive/` | 93 |
-| the remaining `agents-2026-09-05/tasks/` directories | 123 |
-
-All 409 extracted entries map to at least one rule, and every rule is supported by at least one
-entry; none was excluded. Each rule cites its archive locations in relative form
-(`archive: <path> <entry>`). Long probe sources were searched by keyword rather than read in full,
-and raw timing files were read through the reports that cite them. The per-pass extraction notes
-and the entry-to-rule map are local working files, not part of the repository.
+The rules were extracted from the development's lesson book, design memos, journals and
+measurement records, its archived source trees, its batch logs, and the reports and probes of about
+1,240 investigation tasks. Duplicate findings were merged, and every distinct finding maps to at
+least one rule; nothing was excluded. Each Evidence field cites where the figure was recorded, in
+the form `archive: <path> <entry>`. The archive itself is not published; the citations show that
+each figure has a recorded source.
 
 ## How to read a rule
 
