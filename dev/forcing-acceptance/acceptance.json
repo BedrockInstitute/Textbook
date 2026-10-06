@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "subject": "Trophy 3: an ordinary model of ZFC plus not CH, constructed from L",
+  "tree": "research/forcing/active/current",
+  "roadmap": "research/forcing/notes/cohen-implementation-roadmap-2026-09.md",
+  "final_instance": {
+    "module": "K14.LCohenModel",
+    "compatibility": "K14.LCohenCompatibility",
+    "parameters": [
+      "LEM (ℓ-suc ℓ)"
+    ],
+    "host": "Cubical Agda with --safe; no postulates, host choice or supplied ground, generic or ultrafilter",
+    "properties": [
+      "inhabited ordinary first-order structure",
+      "all ordinary ZFC axioms and finite schemas",
+      "native and original negative CH sentences"
+    ]
+  },
+  "milestones": {
+    "K0": "accepted",
+    "K1": "accepted",
+    "K2": "accepted",
+    "K3": "accepted",
+    "K4": "accepted",
+    "K5": "accepted",
+    "K6": "accepted",
+    "K7": "accepted",
+    "K8": "accepted",
+    "K9": "accepted",
+    "K10": "accepted",
+    "K11": "accepted",
+    "K12a": "accepted",
+    "K12b": "accepted",
+    "K13": "accepted",
+    "K14": "accepted",
+    "K15": "open"
+  },
+  "milestone_notes": {
+    "K0-K9": "Accepted through the requirement table below; their historical isolated gates remain in the archive.",
+    "K15": "Shared positive L and negative Cohen model package with one ZFC theory and one CH sentence."
+  },
+  "outside_scope": [
+    "Production trilingual chapters, Origin re-export and publication",
+    "Ground-model definability (G1-G4) and extension calculus (F7/F8)"
+  ],
+  "not_claimed": [
+    "Ambient not CH",
+    "An L-generic over the ambient proper class",
+    "External well-foundedness of the ordinary-ultrafilter quotient",
+    "Unconditional arbitrary host-family image/join preservation",
+    "A wholesale port of every legacy implementation dependency"
+  ],
+  "requirements": [
+    {
+      "id": "representation",
+      "packages": [
+        "K0",
+        "K3"
+      ],
+      "module": "Forcing.Names",
+      "witnesses": [
+        "Name",
+        "Support"
+      ],
+      "scope": "Internally coded supported names; no unrestricted host name carrier or arbitrary-family image assumption."
+    },
+    {
+      "id": "completion",
+      "packages": [
+        "K2"
+      ],
+      "module": "Forcing.CompletionCertificate",
+      "witnesses": [
+        "certificate",
+        "positive-reading",
+        "image-spec",
+        "recover"
+      ],
+      "scope": "Actual regular-open certificate over explicit weak set operations; positive source witness and explicit LEM for compatibility."
+    },
+    {
+      "id": "certificate-calculus",
+      "packages": [
+        "K2"
+      ],
+      "module": "Compatibility.CompletionCertificate",
+      "witnesses": [
+        "compare-id",
+        "compare-comp",
+        "compare-inv",
+        "transport-certificate"
+      ],
+      "scope": "Original general comparison, identity/composition and certified dense-map calculus; property certificates are separate."
+    },
+    {
+      "id": "nonseparative",
+      "packages": [
+        "K2",
+        "K6"
+      ],
+      "module": "Forcing.TrivialForcingExamples",
+      "witnesses": [
+        "distinct",
+        "identified",
+        "BooleanQuotient"
+      ],
+      "scope": "Actual single-point and distinct nonseparative conditions with generic/Boolean quotient consumers."
+    },
+    {
+      "id": "compiler",
+      "packages": [
+        "K4"
+      ],
+      "module": "Forcing.FormulaCompilerAlignment",
+      "witnesses": [
+        "interp",
+        "describes",
+        "codeOf",
+        "laws"
+      ],
+      "scope": "Finite internal code/value/reading interface and fourteen original laws; no global internal truth function."
+    },
+    {
+      "id": "poset-clauses",
+      "packages": [
+        "K5"
+      ],
+      "module": "Forcing.FormulaForcingClauses",
+      "witnesses": [
+        "AtParameters",
+        "WithConstants",
+        "existential-reading",
+        "universal-reading"
+      ],
+      "scope": "General direct poset clauses, finite formulas, arbitrary valid constants/environments."
+    },
+    {
+      "id": "boolean-values",
+      "packages": [
+        "K4",
+        "K5"
+      ],
+      "module": "Forcing.RegularOpenValues",
+      "witnesses": [
+        "AtOrder",
+        "WithConstants"
+      ],
+      "scope": "Principal forcing/Boolean value comparison on translated names."
+    },
+    {
+      "id": "generic-correspondence",
+      "packages": [
+        "K5"
+      ],
+      "module": "Forcing.RegularOpenGenericCorrespondence",
+      "witnesses": [
+        "source-roundtrip",
+        "target-roundtrip"
+      ],
+      "scope": "Both generic transports and roundtrips over all coded dense sets."
+    },
+    {
+      "id": "quotient-correspondence",
+      "packages": [
+        "K5"
+      ],
+      "module": "Forcing.RegularOpenQuotient",
+      "witnesses": [
+        "source-roundtrip",
+        "target-roundtrip",
+        "membership-agreement",
+        "Semantics"
+      ],
+      "scope": "Quotient isomorphism, equality/membership and all finite-formula semantic agreement."
+    },
+    {
+      "id": "extension-zfc",
+      "packages": [
+        "K6"
+      ],
+      "module": "Forcing.ExtensionTheory",
+      "witnesses": [
+        "modelsZFC",
+        "ordinaryZFC"
+      ],
+      "scope": "Actual extension ZFC from explicit operation suppliers; ordinary-ZFC ground facades discharge them. Choice remains a separate module."
+    },
+    {
+      "id": "ordinal-coverage",
+      "packages": [
+        "K6"
+      ],
+      "module": "Forcing.NoNewOrdinals",
+      "witnesses": [
+        "no-new-ordinals"
+      ],
+      "scope": "Every generic-extension internal ordinal equals an embedded ground ordinal; internal graph/formula induction, no external accessibility."
+    },
+    {
+      "id": "trivial-ground",
+      "packages": [
+        "K6"
+      ],
+      "module": "Forcing.InternalGenericRealization",
+      "witnesses": [
+        "onto",
+        "inverse",
+        "isomorphism",
+        "Transport"
+      ],
+      "scope": "Internally represented generic fixes the ground, with unique-fiber extraction and all finite-formula agreement."
+    },
+    {
+      "id": "check-membership",
+      "packages": [
+        "K3",
+        "K6"
+      ],
+      "module": "Forcing.GroundEmbedding",
+      "witnesses": [
+        "ground-membership",
+        "injective"
+      ],
+      "scope": "Checked ground embedding preserves membership and reflects equality."
+    },
+    {
+      "id": "generic-name",
+      "packages": [
+        "K3",
+        "K6"
+      ],
+      "module": "Forcing.GenericName",
+      "witnesses": [
+        "name",
+        "generic-name-reading"
+      ],
+      "scope": "Actual generic-filter name and exact valuation reading."
+    },
+    {
+      "id": "existential-example",
+      "packages": [
+        "K4",
+        "K6"
+      ],
+      "module": "Forcing.ExistentialExamples",
+      "witnesses": [
+        "compiled-exists",
+        "compiled-empty-refuted"
+      ],
+      "scope": "Genuine singleton-membership existential is compiled/true; empty-set counterpart is compiled/refuted."
+    },
+    {
+      "id": "ccc",
+      "packages": [
+        "K7",
+        "K8"
+      ],
+      "module": "Forcing.CCCEquivalence",
+      "witnesses": [
+        "ccc₁→ccc₂",
+        "ccc₂→ccc₁",
+        "ccc₂→ccc₃",
+        "ccc₃→ccc₁"
+      ],
+      "scope": "Three historical chain-condition variants agree under explicit ordinary ZFC and LEM."
+    },
+    {
+      "id": "cohen-finite-maps",
+      "packages": [
+        "K8"
+      ],
+      "module": "Forcing.FiniteMapPresentation",
+      "witnesses": [
+        "FromZFC",
+        "OnSets",
+        "carrier-agreement",
+        "entry-agreement"
+      ],
+      "scope": "Historical/native finite-map vocabulary and predicates agree; source-code fidelity is independently retained."
+    },
+    {
+      "id": "cohen-coordinate-density",
+      "packages": [
+        "K8"
+      ],
+      "module": "Forcing.Cohen",
+      "witnesses": [
+        "coordinate-dense"
+      ],
+      "scope": "Actual coded coordinate density from the shared finite partial-function operations."
+    },
+    {
+      "id": "cohen-dense-sets",
+      "packages": [
+        "K8"
+      ],
+      "module": "Forcing.CohenCoordinates",
+      "witnesses": [
+        "rows-split",
+        "split-dense"
+      ],
+      "scope": "Shared direct Cohen coordinate and row-splitting density proofs."
+    },
+    {
+      "id": "cohen-family",
+      "packages": [
+        "K9"
+      ],
+      "module": "Forcing.CohenFamily",
+      "witnesses": [
+        "injection",
+        "power-law"
+      ],
+      "scope": "Actual internal Cohen real-family graph, domain and extension powerset."
+    },
+    {
+      "id": "cardinal-preservation",
+      "packages": [
+        "K7",
+        "K10"
+      ],
+      "module": "Forcing.BooleanHartogsPreservation",
+      "witnesses": [
+        "first-hartogs",
+        "second-hartogs"
+      ],
+      "scope": "General Boolean Hartogs preservation using explicit internal CCC and cardinal bounds, consumed at canonical omega/first/second Hartogs."
+    },
+    {
+      "id": "supplied-non-ch",
+      "packages": [
+        "K10"
+      ],
+      "module": "Forcing.CohenGenericConsequences",
+      "witnesses": [
+        "not-continuum",
+        "models-not-generalized-continuum",
+        "embedded-second-hartogs-canonical"
+      ],
+      "scope": "Ordinary-ZFC ground, explicit LEM and supplied generic; Cohen cardinal equals the ground second Hartogs. Native and object-language negative CH/GCH consequences."
+    },
+    {
+      "id": "countable-constructor",
+      "packages": [
+        "K11"
+      ],
+      "module": "K11.CountableCohenPresentations",
+      "witnesses": [
+        "poset-not-continuum",
+        "boolean-not-continuum"
+      ],
+      "inputs": [
+        "enumeration",
+        "covers"
+      ],
+      "scope": "Concrete enumeration with truncated coverage supplies its own generic; distinct from an arbitrary ground or ambient proper-class L."
+    },
+    {
+      "id": "l-countable-client",
+      "packages": [
+        "K11"
+      ],
+      "module": "K11.LCohen",
+      "witnesses": [
+        "model-ordinary-zfc",
+        "model-not-continuum"
+      ],
+      "scope": "Actual L-derived countable transitive ground and generic, only original successor-universe LEM."
+    },
+    {
+      "id": "l-ground-boundary",
+      "packages": [
+        "K11"
+      ],
+      "module": "K11.LCohenGroundBoundary",
+      "witnesses": [
+        "no-new-ordinals",
+        "generic-name-reading"
+      ],
+      "scope": "The original Cohen family quotient/embedding consume ordinal coverage and actual generic-name valuation."
+    },
+    {
+      "id": "fullness",
+      "packages": [
+        "K12a"
+      ],
+      "module": "Forcing.FormulaFullness",
+      "witnesses": [
+        "WithConstants",
+        "fullness"
+      ],
+      "scope": "General formula-indexed truncated fullness supplied by actual internal Collection/well-order/mixing; no raw-name selector and no generic input."
+    },
+    {
+      "id": "ultrafilter-extension",
+      "packages": [
+        "K12b"
+      ],
+      "module": "Forcing.InternalBooleanUltrafilter",
+      "witnesses": [
+        "OnSeed",
+        "extend"
+      ],
+      "scope": "Internal ordinary-ultrafilter extension of any coded proper seed from ground ZFC and explicit LEM."
+    },
+    {
+      "id": "ultrafilter-decode",
+      "packages": [
+        "K12b"
+      ],
+      "module": "Forcing.InternalBooleanSupplier",
+      "witnesses": [
+        "exists",
+        "decoded",
+        "decides"
+      ],
+      "scope": "Actual internal proper seed, nontrivial-algebra existence, finite formula and ordinary decoding."
+    },
+    {
+      "id": "ordinary-truth",
+      "packages": [
+        "K13"
+      ],
+      "module": "Forcing.OrdinaryQuotient",
+      "witnesses": [
+        "boolean-model-truth",
+        "literal-truth",
+        "modelsZFC",
+        "ordinaryZFC"
+      ],
+      "scope": "Generic ordinary-ultrafilter quotient, all-formula and finite literal truth; fullness handles exists and no preservation of arbitrary joins is assumed."
+    },
+    {
+      "id": "l-algebra",
+      "packages": [
+        "K14"
+      ],
+      "module": "K14.LCohenGround",
+      "witnesses": [
+        "ground",
+        "not-continuum-top",
+        "second"
+      ],
+      "scope": "Actual L second-Hartogs Cohen completion and native not-CH top value."
+    },
+    {
+      "id": "l-certificate",
+      "packages": [
+        "K14"
+      ],
+      "module": "K14.LCohenCertificate",
+      "witnesses": [
+        "certificate",
+        "carrier-reading",
+        "identity"
+      ],
+      "scope": "Actual general completion certificate has exactly the existing L Cohen algebra carrier."
+    },
+    {
+      "id": "l-final-model",
+      "packages": [
+        "K14"
+      ],
+      "module": "K14.LCohenModel",
+      "witnesses": [
+        "structure",
+        "inhabitant",
+        "modelsZFC",
+        "ordinaryZFC",
+        "models-not-continuum"
+      ],
+      "scope": "Actual ordinary model from L, with its own internal ultrafilter and justified unique/canonical L witness extraction; only original LEM, no supplied ground/G/U/countability/host choice."
+    },
+    {
+      "id": "historical-sentences",
+      "packages": [
+        "K10",
+        "K14"
+      ],
+      "module": "K14.LCohenCompatibility",
+      "witnesses": [
+        "historical-ordinary-zfc",
+        "models-historical-not-ch",
+        "models-historical-not-gch-omega"
+      ],
+      "scope": "The same final model satisfies the original ordinary-theory and negative CH/GCH-omega sentences."
+    }
+  ],
+  "gate": {
+    "date": "2026-10-06",
+    "sources": 409,
+    "source_set_sha256": "5127af0d13debd54f3635b8053c931b618d4937856decc84781808c5f28e189e",
+    "compiler": "Agda version 2.8.0-6b3b944-dirty",
+    "libraries": {
+      "cubical": "0.9"
+    },
+    "flags": "--safe --cubical --guardedness --no-import-sorts",
+    "ghcrts": "-A64m -I0 -M8g",
+    "interfaces": "retained",
+    "elapsed_seconds": 1535.3,
+    "exit_code": 0
+  }
+}

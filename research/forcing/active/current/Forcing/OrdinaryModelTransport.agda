@@ -1,0 +1,62 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.OrdinaryModelTransport {ℓ} (𝒜 ℬ : ZFStructure ℓ)
+  (f : ZFStructure.S 𝒜 → ZFStructure.S ℬ)
+  (g : ZFStructure.S ℬ → ZFStructure.S 𝒜)
+  (source-roundtrip : (a : ZFStructure.S 𝒜) → g (f a) ≡ a)
+  (target-roundtrip : (b : ZFStructure.S ℬ) → f (g b) ≡ b)
+  (equality : (a b : ZFStructure.S 𝒜)
+    → ZFStructure._≈ˢ_ 𝒜 a b ≡ ZFStructure._≈ˢ_ ℬ (f a) (f b))
+  (membership : (a b : ZFStructure.S 𝒜)
+    → ZFStructure._∈ˢ_ 𝒜 a b ≡ ZFStructure._∈ˢ_ ℬ (f a) (f b)) where
+
+open import Forcing.AxiomSyntax using ( PureFormula; zfcSentence )
+import FOL.Semantics
+import Forcing.OrdinaryTheory
+import K11.SemanticTransport
+
+private
+  A = ZFStructure.S 𝒜
+  B = ZFStructure.S ℬ
+private module Source = Forcing.OrdinaryTheory 𝒜
+private module Target = Forcing.OrdinaryTheory ℬ
+private module SourcePure = FOL.Semantics.At 𝒜 ⊥₀ (⊥₀-rec {A = A})
+private module TargetPure = FOL.Semantics.At ℬ ⊥₀ (⊥₀-rec {A = B})
+
+onto : (b : B) → ∥ Σ[ a ∈ A ] (f a ≡ b) ∥₁
+onto b = ∣ g b , target-roundtrip b ∣₁
+
+module Semantics = K11.SemanticTransport 𝒜 ℬ f onto equality membership
+
+pure-agreement : ∀ {n} (φ : PureFormula n) (γ : Vec A n)
+  → SourcePure._⊨_ γ φ ≡ TargetPure._⊨_ (map f γ) φ
+pure-agreement φ γ = Semantics.At.agree ⊥₀ ⊥₀-rec φ γ
+  ∙ cong (λ ι → FOL.Semantics.At._⊨_ ℬ ⊥₀ ι (map f γ) φ) (funExt (λ ()))
+
+module FromZFC (model : Source.OrdinaryZFC) where
+
+  private module Ground = Source.OrdinaryZFC model
+
+  equality-reflects : (b c : B) → ⟨ ZFStructure._≈ˢ_ ℬ b c ⟩ → b ≡ c
+  equality-reflects b c equal = sym (target-roundtrip b)
+    ∙ cong f (Ground.equality-reflects (g b) (g c)
+      (subst ⟨_⟩ (sym (equality (g b) (g c)))
+        (subst2 (λ x y → ⟨ ZFStructure._≈ˢ_ ℬ x y ⟩)
+          (sym (target-roundtrip b)) (sym (target-roundtrip c)) equal)))
+    ∙ target-roundtrip c
+
+  equality-realizes : (b c : B) → b ≡ c → ⟨ ZFStructure._≈ˢ_ ℬ b c ⟩
+  equality-realizes b c path = subst2 (λ x y → ⟨ ZFStructure._≈ˢ_ ℬ x y ⟩)
+    (target-roundtrip b) (target-roundtrip c)
+    (subst ⟨_⟩ (equality (g b) (g c)) (Ground.equality-realizes (g b) (g c) (cong g path)))
+
+  ordinaryZFC : Target.OrdinaryZFC
+  ordinaryZFC = record
+    { point = f Ground.point
+    ; equality-reflects = equality-reflects
+    ; equality-realizes = equality-realizes
+    ; axioms = λ axiom → subst ⟨_⟩ (pure-agreement (zfcSentence axiom) []) (Ground.axioms axiom)
+    }

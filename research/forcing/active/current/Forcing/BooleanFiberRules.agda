@@ -1,0 +1,71 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.BooleanFiberRules {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_ )
+open import FOL.Semantics 𝒮 using ( _^_ )
+open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import Forcing.Coding 𝒮 using ( Entry )
+open import Forcing.AtomicSyntax 𝒮 using ( EqForce )
+open import Forcing.Generic 𝒮 using ( Positive )
+open import Forcing.Names 𝒮 using ( Name )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComplete )
+open import Forcing.RelationFibers 𝒮 using ( relationFiberAt; rowAgreementAt; separatedRowsAt; powerInjectionAt )
+import Forcing.BooleanModelTransfer
+import Forcing.RelationFibers
+
+open hPropStructure 𝒮
+
+module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
+
+  module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
+    (Kc : CodedComplete B L) (R : S)
+    (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
+
+    private module Models = Forcing.BooleanModelTransfer.FromZFC.AtAlgebra 𝒮 model lem B L Cm Kc R reading
+
+    module WithConstants {κ} (K : Type κ) (ν : K → Models.ValidName) where
+
+      private module Transfer = Models.WithConstants K ν
+      module Compiled = Transfer.Compiled
+      open Compiled using ( Forces )
+      open Transfer.Values.Formulas using ( Named )
+
+      private
+        equality-consequence : ∀ {n} (W G i j D E : Fin n)
+          → Transfer.Consequence
+            (relationFiberAt W G i D ∧̇ (relationFiberAt W G j E ∧̇ rowAgreementAt W G i j))
+            (var D ≐ var E)
+        equality-consequence W G i j D E 𝒯 target ι η (left , right , same) =
+          Forcing.RelationFibers.FromZFC.fiber-equality 𝒯 target (lookup W η) (lookup G η)
+            (lookup i η) (lookup j η) (lookup D η) (lookup E η) left right same
+
+        injection-consequence : ∀ {n} (A W G : Fin n)
+          → Transfer.Consequence (separatedRowsAt A W G) (powerInjectionAt A W)
+        injection-consequence A W G 𝒯 target ι η =
+          Forcing.RelationFibers.FromZFC.separated-injection 𝒯 target (lookup A η) (lookup W η) (lookup G η)
+
+      abstract
+        fiber-equality : ∀ {n} (W G i j D E : Fin n) (γ : S ^ n) → Named γ
+          → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
+          → ⟨ Forces (relationFiberAt W G i D) γ p ⟩
+          → ⟨ Forces (relationFiberAt W G j E) γ p ⟩
+          → ⟨ Forces (rowAgreementAt W G i j) γ p ⟩
+          → ⟨ EqForce B R (fst (Lattice.⊥ᴮ L)) p (lookup D γ) (lookup E γ) ⟩
+        fiber-equality W G i j D E γ named p positive left right same = subst ⟨_⟩
+          (Compiled.eq-reading (var D) (var E) γ p)
+          (Transfer.forcing-on-names
+            (relationFiberAt W G i D ∧̇ (relationFiberAt W G j E ∧̇ rowAgreementAt W G i j))
+            (var D ≐ var E) (equality-consequence W G i j D E) γ named p positive (left , right , same))
+
+        separated-injection : ∀ {n} (A W G : Fin n) (γ : S ^ n) → Named γ
+          → (p : S) → ⟨ Positive B (fst (Lattice.⊥ᴮ L)) p ⟩
+          → ⟨ Forces (separatedRowsAt A W G) γ p ⟩ → ⟨ Forces (powerInjectionAt A W) γ p ⟩
+        separated-injection A W G γ named p positive = Transfer.forcing-on-names
+          (separatedRowsAt A W G) (powerInjectionAt A W) (injection-consequence A W G) γ named p positive

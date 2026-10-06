@@ -1,0 +1,101 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.PartialMapAlignment {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
+open import Forcing.FunctionSyntax 𝒮 using ( Relation; Functional )
+open import Forcing.PartialFunctions 𝒮 using ( PartialFunction; FiniteFunction; Agree )
+open import Forcing.FiniteSets 𝒮 using ( Finite )
+open import Forcing.Coding 𝒮 using ( Entry; KPair )
+import Forcing.OrdinaryOperations
+import Forcing.Products
+import Forcing.SetFunctions
+import Forcing.PartialFunctions
+import Compatibility.CodedRelations
+import Compatibility.FiniteSyntax
+import Compatibility.MapSyntax
+import Forcing.FinitePredicateAlignment
+
+open hPropStructure 𝒮
+private module Coded = Compatibility.CodedRelations 𝒮
+private module Old = Compatibility.MapSyntax 𝒮
+private module Closure = Compatibility.FiniteSyntax 𝒮
+
+entry-agreement : (F x y : S) → Coded.refinesΔ F x y ≡ Entry x y F
+entry-agreement F x y = refl
+
+pair-agreement : (p x y : S) → Coded.isKPairΔ p x y ≡ KPair p x y
+pair-agreement p x y = refl
+
+module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
+
+  open OrdinaryZFC model using ( equality-reflects; equality-realizes )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Products = Forcing.Products.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model
+  private module Partial = Forcing.PartialFunctions.FromZFC 𝒮 model lem
+  private module Finite = Forcing.FinitePredicateAlignment.FromZFC 𝒮 model lem
+
+  open Products public using ( cartesian; cartesian-reading )
+
+  abstract
+    relation-agreement : (X Y F : S) → (F ⊆ˢ cartesian X Y) ≡ Relation X Y F
+    relation-agreement X Y F = ⇔toPath
+      (λ subset p hp → rec₁ ⟨ ∃[ x ∶ S ] ∃[ y ∶ S ] (x ∈ˢ X) ⊓ ((y ∈ˢ Y) ⊓ KPair p x y) ⟩isProp
+        (λ { (x , hx , values) → ∣ x , map₁ (λ { (y , hy , pair) → y , hx , hy , pair }) values ∣₁ })
+        (subst ⟨_⟩ (cartesian-reading X Y p) (subset p hp)))
+      (λ relation p hp → subst ⟨_⟩ (sym (cartesian-reading X Y p))
+        (rec₁ ⟨ Forcing.Products.Product 𝒮 X Y p ⟩isProp
+          (λ { (x , values) → rec₁ ⟨ Forcing.Products.Product 𝒮 X Y p ⟩isProp
+            (λ { (y , hx , hy , pair) → ∣ x , hx , ∣ y , hy , pair ∣₁ ∣₁ }) values }) (relation p hp)))
+
+    functional-agreement : (X Y F : S) → ⟨ Relation X Y F ⟩ → Old.functional X Y F ≡ Functional F
+    functional-agreement X Y F relation = ⇔toPath
+      (λ old x y z (first , second) → old x
+        (fst (Functions.entry-bounds X Y F x y relation first)) y
+        (snd (Functions.entry-bounds X Y F x y relation first)) z
+        (snd (Functions.entry-bounds X Y F x z relation second)) (first , second))
+      (λ function x hx y hy z hz entries → function x y z entries)
+
+    agreement-agreement : (X Y F G : S) → ⟨ Relation X Y F ⟩ → ⟨ Relation X Y G ⟩
+      → Old.agrees X Y F G ≡ Agree F G
+    agreement-agreement X Y F G relationF relationG = ⇔toPath
+      (λ old x y z first second → old x
+        (fst (Functions.entry-bounds X Y F x y relationF first)) y
+        (snd (Functions.entry-bounds X Y F x y relationF first)) z
+        (snd (Functions.entry-bounds X Y G x z relationG second)) (first , second))
+      (λ agreeing x hx y hy z hz entries → agreeing x y z (fst entries) (snd entries))
+
+    domain-agreement : (X Y F x : S) → ⟨ Relation X Y F ⟩
+      → Old.domainPred Y F x ≡ (∃[ y ∶ S ] Entry x y F)
+    domain-agreement X Y F x relation = ⇔toPath
+      (map₁ (λ { (y , hy , entry) → y , entry }))
+      (map₁ (λ { (y , entry) → y , snd (Functions.entry-bounds X Y F x y relation entry) , entry }))
+
+  module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩) where
+
+    abstract
+      finite-map-agreement : (X Y F : S)
+        → (Closure.finiteIn (cartesian X Y) F ⊓ Old.functional X Y F) ≡ FiniteFunction ω X Y F
+      finite-map-agreement X Y F = ⇔toPath
+        (λ { (closed , function) →
+          let read = Finite.OnNaturals.closure-to-native ω natural (cartesian X Y) F closed
+              relation = subst ⟨_⟩ (relation-agreement X Y F) (fst read)
+          in (relation , subst ⟨_⟩ (functional-agreement X Y F relation) function) , snd read })
+        (λ { ((relation , function) , finite) →
+          Finite.OnNaturals.native-to-closure ω natural (cartesian X Y) F
+            (subst ⟨_⟩ (sym (relation-agreement X Y F)) relation) finite ,
+          subst ⟨_⟩ (sym (functional-agreement X Y F relation)) function })
+
+      carrier-agreement : (X Y H : S)
+        → ((F : S) → (F ∈ˢ H) ≡ (Closure.finiteIn (cartesian X Y) F ⊓ Old.functional X Y F))
+        → H ≡ Partial.OnSets.carrier ω X Y natural
+      carrier-agreement X Y H reading = Sets.extensional (λ F → reading F
+        ∙ finite-map-agreement X Y F ∙ sym (Partial.OnSets.carrier-reading ω X Y natural F))

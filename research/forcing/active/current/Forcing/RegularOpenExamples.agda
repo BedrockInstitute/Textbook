@@ -1,0 +1,82 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.RegularOpenExamples {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax using ( ⊤̇ )
+open import Forcing.Coding 𝒮 using ( Entry )
+open import Forcing.Generic 𝒮 using ( Positive )
+open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+import Forcing.BinaryRelations
+import Forcing.OrdinaryOperations
+import Forcing.OrdinaryNaturals
+import Forcing.RegularOpenCompletion
+import Forcing.Cohen
+
+open hPropStructure 𝒮
+
+module FromZFC (model : OrdinaryZFC) where
+
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model
+  private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model
+
+  module IndiscreteOnSet (B : S) where
+
+    private module Built = Relations.FromFormula B B ⊤̇
+
+    R : S
+    R = Built.relation
+
+    entry-reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ (q ∈ˢ B))
+    entry-reading p q = Built.entry-reading p q ∙ ⇔toPath
+      (λ { (hp , hq , _) → hp , hq }) (λ { (hp , hq) → hp , hq , id })
+
+    positive : (p : S) → ⟨ p ∈ˢ B ⟩ → ⟨ Positive B B p ⟩
+    positive p hp = hp , λ equal → Naturals.no-self-member B
+      (subst (λ q → ⟨ q ∈ˢ B ⟩) (OrdinaryZFC.equality-reflects model p B equal) hp)
+
+    order : ConditionOrder B R B
+    order = record
+      { reflexive = λ p hp → subst ⟨_⟩ (sym (entry-reading p p)) (hp , hp)
+      ; transitive = λ p q r hp hq hr first second → subst ⟨_⟩ (sym (entry-reading p r)) (hp , hr)
+      ; zero-only = λ p hp incoming → ⊥*-rec (Naturals.no-self-member B
+          (snd (subst ⟨_⟩ (entry-reading p B) incoming)))
+      }
+
+    module Completion = Completions.AtOrder B R B order
+    module Algebra = Completion.Algebra
+
+    principal-top : (p : S) → ⟨ p ∈ˢ B ⟩ → Completion.principal p ≡ Algebra.top
+    principal-top p hp = Algebra.≤-antisym (Completion.principal p) Algebra.top
+      (Algebra.bounded (Completion.principal p))
+      (λ r hr → Completion.principal-member p r (positive p hp)
+        (fst (subst ⟨_⟩ (Algebra.positives-reading r) hr) ,
+          snd (subst ⟨_⟩ (Algebra.positives-reading r) hr) ,
+          subst ⟨_⟩ (sym (entry-reading r p))
+            (fst (subst ⟨_⟩ (Algebra.positives-reading r) hr) , hp)))
+
+  module TwoConditions (lem : LEM ℓ) where
+
+    private module Bits = Forcing.Cohen.FromZFC 𝒮 model lem
+    module Indiscrete = IndiscreteOnSet Bits.bits
+
+    p q : S
+    p = Bits.zero-bit
+    q = Bits.one-bit
+
+    distinct : ⟨ (p ≈ˢ q) ⇒ ⊥ {ℓ} ⟩
+    distinct = Bits.bit-distinct
+
+    both-directions : ⟨ Entry p q Indiscrete.R ⊓ Entry q p Indiscrete.R ⟩
+    both-directions = subst ⟨_⟩ (sym (Indiscrete.entry-reading p q)) (Bits.zero-member , Bits.one-member) ,
+      subst ⟨_⟩ (sym (Indiscrete.entry-reading q p)) (Bits.one-member , Bits.zero-member)
+
+    identified : Indiscrete.Completion.principal p ≡ Indiscrete.Completion.principal q
+    identified = Indiscrete.principal-top p Bits.zero-member ∙ sym (Indiscrete.principal-top q Bits.one-member)

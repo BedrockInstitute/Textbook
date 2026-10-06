@@ -1,0 +1,51 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.CohenCCC {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
+open import Forcing.Choice 𝒮 using ( HasChoice )
+open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE )
+open import Forcing.ChainCondition 𝒮 using ( CountableChainCondition )
+import Forcing.AxiomSyntax
+import Forcing.OrdinaryNaturals
+import Forcing.SetFunctions
+import Forcing.Cohen
+import Forcing.PartialFunctionCCC
+
+open hPropStructure 𝒮
+
+module FromTheory
+  (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
+  (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
+  (models : ModelsZF) (choice : HasChoice) (lem : LEM ℓ) where
+
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models
+  private module Cohen = Forcing.Cohen.FromTheory 𝒮 reflect realize models lem
+  private module Partial = Forcing.PartialFunctionCCC.FromTheory 𝒮 reflect realize models choice lem
+
+  bits-countable : ⟨ CardinalLE Cohen.bits Naturals.ω ⟩
+  bits-countable = Functions.inclusion Cohen.bits Naturals.ω (λ x hx → rec₁ ⟨ x ∈ˢ Naturals.ω ⟩isProp
+    (λ { (inl same) → subst (λ y → ⟨ y ∈ˢ Naturals.ω ⟩) (sym (reflect x Cohen.zero-bit same)) Naturals.omega-zero
+       ; (inr same) → subst (λ y → ⟨ y ∈ˢ Naturals.ω ⟩) (sym (reflect x Cohen.one-bit same))
+         (Naturals.omega-successor Naturals.zero-set Naturals.omega-zero) })
+    (subst ⟨_⟩ (Cohen.bits-reading x) hx))
+
+  module OnCardinal (κ : S) where
+
+    private module Conditions = Cohen.OnCardinal κ
+    private module Maps = Partial.OnSets Naturals.ω Conditions.coordinates Cohen.bits Naturals.omega-natural bits-countable
+
+    countable-chain-condition : ⟨ CountableChainCondition Naturals.ω Conditions.carrier Conditions.relation Conditions.carrier ⟩
+    countable-chain-condition = Maps.countable-chain-condition
+
+module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
+
+  open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
+  open FromTheory equality-reflects equality-realizes
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) (axioms Forcing.AxiomSyntax.choice) lem public

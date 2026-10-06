@@ -1,0 +1,44 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.CohenGenericCorrespondence {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+open import Forcing.Generic 𝒮 using ( Generic )
+import Forcing.Cohen
+import Forcing.CohenCompletion
+import Forcing.RegularOpenGenericCorrespondence
+
+open hPropStructure 𝒮
+
+module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
+
+  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model lem
+  private module Completions = Forcing.CohenCompletion.FromZFC 𝒮 model lem
+  private module Bridges = Forcing.RegularOpenGenericCorrespondence.FromZFC 𝒮 model lem
+
+  module OnCardinal (κ : S) where
+
+    module Cohen = Conditions.OnCardinal κ
+    module Completion = Completions.OnCardinal κ
+    module Bridge = Bridges.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order
+    open Bridge public using ( forward; backward; source-roundtrip; target-roundtrip )
+
+    carrier-agreement : Bridge.B ≡ Completion.B
+    carrier-agreement = refl
+
+    relation-agreement : Bridge.R ≡ Completion.R
+    relation-agreement = refl
+
+    to-generic : (U : S → hProp ℓ) → Generic Cohen.carrier Cohen.relation Cohen.carrier U
+      → Generic Completion.B Completion.R (fst Completion.Algebra.bottom) (forward U)
+    to-generic = Bridge.to-generic
+
+    from-generic : (U : S → hProp ℓ)
+      → Generic Completion.B Completion.R (fst Completion.Algebra.bottom) U
+      → Generic Cohen.carrier Cohen.relation Cohen.carrier (backward U)
+    from-generic = Bridge.from-generic

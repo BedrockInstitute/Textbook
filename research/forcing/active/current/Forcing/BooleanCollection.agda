@@ -1,0 +1,63 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+
+open import Base.Prelude
+open import Base.Classical using ( LEM )
+open import FOL.ZFStructure using ( ZFStructure )
+
+module Forcing.BooleanCollection {ℓ} (𝒮 : ZFStructure ℓ) where
+
+open import FOL.ZFStructure using ( module hPropStructure )
+open import FOL.Syntax using ( Formula )
+open import FOL.Semantics 𝒮 using ( module At )
+open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import Forcing.Coding 𝒮 using ( Entry )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComplete )
+open import Forcing.AxiomSyntax using ( collectionCore; close )
+open import Forcing.Collection 𝒮 using ( HasCollection )
+import Forcing.BooleanValidity
+import Forcing.CollectionSchema
+import Forcing.OrdinaryOperations
+
+open hPropStructure 𝒮
+open At S id using ( _⊨_ )
+
+module WithOperations
+  (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩ → x ≡ y)
+  (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩)
+  (extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b)
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ⊔ (x ≈ˢ v))))
+  (separate : (a : S) (φ : Formula S 1)
+    → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))))
+  (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
+  (collect : HasCollection) where
+
+  private module CollectionForces = Forcing.CollectionSchema.WithOperations 𝒮 reflect realize pairing separate unite power collect
+  private module Validity = Forcing.BooleanValidity.WithOperations 𝒮 reflect realize extensional pairing separate unite power
+
+  module AtAlgebra (lem : LEM ℓ) (B : S) (L : Lattice B) (Cm : Complement B L)
+    (Kc : CodedComplete B L) (R : S)
+    (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
+
+    private module Algebra = Validity.AtAlgebra lem B L Cm Kc R reading
+    private module Collection = CollectionForces.AtOrder.Pure B R (fst (Lattice.⊥ᴮ L)) Algebra.Order.order
+    private module Sentences = Algebra.WithConstants ⊥₀ (λ ()) (λ ())
+    module Values = Sentences.Values
+
+    abstract
+      collection-top : ∀ {n} (φ : Formula ⊥₀ (2 + n))
+        → Values.value (close (collectionCore φ)) [] ≡ Lattice.⊤ᴮ L
+      collection-top φ = Sentences.top-if-forced (close (collectionCore φ)) [] (λ ())
+        (λ p positive → Collection.collection-schema-forcing lem φ p)
+
+module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
+
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model
+  private module General = WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Sets.hasCollection
+
+  module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
+    (Kc : CodedComplete B L) (R : S)
+    (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ⊓ ((q ∈ˢ B) ⊓ (p ⊆ˢ q)))) where
+
+    open General.AtAlgebra lem B L Cm Kc R reading public using ( module Values; collection-top )

@@ -2,7 +2,10 @@
 
 This directory is the forcing research workspace on branch `research/forcing`. Read
 `STATUS.md`, `reports/VALIDATION.md`, and `notes/cohen-implementation-roadmap-2026-09.md`
-before making completion claims. K10 and the full K11 integration remain open.
+before making completion claims. K10-K14 are accepted at the 409-source
+research gate; K15, production integration and geology remain open.
+Run `python3 dev/forcing-acceptance/acceptance.py verify` from the repository
+root before a completion claim; that temporary record is removed after merge.
 
 * Edit research proofs in `active/`. Do not change `objects/`, `manifest.json`,
   `containers.json`, or `provenance.json`; they preserve original external bytes.
