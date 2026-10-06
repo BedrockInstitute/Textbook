@@ -21,6 +21,7 @@
         "Base.InternalClassical",
         "Base.Choice",
         "FOL.Syntax",
+        "FOL.Hyperdoctrine",
         "FOL.ZFStructure",
         "FOL.Semantics",
         "FOL.LevyHierarchy",
@@ -428,6 +429,25 @@
         "ja": "対象言語"
       },
       "human_reviewed": true
+    },
+    {
+      "id": "FOL.Hyperdoctrine",
+      "title": {
+        "en": "First-order hyperdoctrines",
+        "zh": "一阶语境谓词层",
+        "ja": "一階ハイパードクトリン"
+      },
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "description": {
+        "en": "Substitutions, truth-value objects, hyperdoctrines, the substitution lemma and preservation along morphisms",
+        "zh": "代入、真值对象、语境谓词层、代入引理与沿态射的保持",
+        "ja": "代入、真理値対象、ハイパードクトリン、代入補題と射に沿った保存"
+      },
+      "human_reviewed": false
     },
     {
       "id": "FOL.ZFStructure",

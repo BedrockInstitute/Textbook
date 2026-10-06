@@ -887,7 +887,7 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 
 We defined dense propositions (`isDense`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along dense hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence, and the connectives of `Ω♯`{.Agda} complete a logic of null propositions. Thus null propositions answer the first opening question, and the sheaf existential answers the second. The next chapter shows that, once propositions can be resized, every null proposition is stable and the logic of `Ω♯`{.Agda} satisfies excluded middle.
 <!--zh-->
-## 回顾
+## 小结
 
 我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以换级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
 <!--ja-->

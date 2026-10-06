@@ -569,7 +569,7 @@ Internal excluded middle does not yield the external decision `Dec ⟨ Q .fst �
 
 Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), and the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), so types and structures can be defined by cases as well. Under propositional resizing, null and stable propositions coincide (`null→stable`{.Agda}, `stable↔null`{.Agda}), a dense truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}), and a unique element of a sheaf can be extracted (`extract`{.Agda}). Under Ω-resizing, every truth value in `Ω♯ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). Thus a case distinction on an undecided proposition produces data whenever the target is a sheaf, and propositional resizing makes the logic of null propositions classical without any external decision.
 <!--zh-->
-## 回顾
+## 小结
 
 对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，而层宇宙是层 (`isSheaf𝔅`{.Agda})，所以类型与结构也可以按情形定义。在命题换级之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，稠密的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})，层中的唯一元素可以被取出 (`extract`{.Agda})。在命题宇宙换级之下，`Ω♯ ℓ`{.Agda} 中的每个真值都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；命题换级使零化命题的逻辑成为经典逻辑，而无需任何外部判定。
 <!--ja-->
