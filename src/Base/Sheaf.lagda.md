@@ -865,11 +865,11 @@ As in the Prelude, each form of quantification has two notations: `∀♯[ x ] P
 ```
 
 <!--en-->
-The syntax declarations attach the binder notations to the four functions, as the Prelude does for `∀[]-syntax`{.Agda} and `∃[]-syntax`{.Agda}.
+The syntax declarations attach notations such as `∀♯[ x ] P`{.Agda} to the four functions, as the Prelude does for `∀[]-syntax`{.Agda} and `∃[]-syntax`{.Agda}.
 <!--zh-->
-syntax 声明把约束变元记法附加到这四个函数上，与基础词汇对 `∀[]-syntax`{.Agda} 和 `∃[]-syntax`{.Agda} 的处理相同。
+syntax 声明把 `∀♯[ x ] P`{.Agda} 这样的记法附加到这四个函数上，与基础词汇对 `∀[]-syntax`{.Agda} 和 `∃[]-syntax`{.Agda} 的处理相同。
 <!--ja-->
-syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agda} に対して行うのと同じように、束縛変数の記法をこの四つの関数に付ける。
+syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agda} に対して行うのと同じように、`∀♯[ x ] P`{.Agda} のような記法をこの四つの関数に付ける。
 <!--/-->
 
 ```agda

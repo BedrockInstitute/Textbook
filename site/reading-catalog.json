@@ -18,6 +18,7 @@
         "Base.Impredicativity",
         "Base.Classical",
         "Base.Sheaf",
+        "Base.InternalClassical",
         "Base.Choice",
         "FOL.Syntax",
         "FOL.ZFStructure",
@@ -368,6 +369,25 @@
         "en": "Dense and null propositions, sheaves, and the sheaf existential",
         "zh": "稠密命题、零化命题、层与层化存在量化",
         "ja": "稠密命題、零化命題、層と層化存在量化"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.InternalClassical",
+      "title": {
+        "en": "Internal classical logic",
+        "zh": "内部经典逻辑",
+        "ja": "内部の古典論理"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Case distinction into sheaves, the universe of sheaves, and internal excluded middle under resizing",
+        "zh": "分情形落到层上、层宇宙，以及换级下的内部排中律",
+        "ja": "層への場合分け、層の宇宙、リサイズのもとでの内部排中律"
       },
       "human_reviewed": false
     },
