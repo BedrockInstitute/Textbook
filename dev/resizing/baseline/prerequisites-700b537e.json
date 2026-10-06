@@ -1,0 +1,5144 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "common-foundations",
+      "title": {
+        "en": "Common foundations",
+        "zh": "共同基础",
+        "ja": "共通の基礎"
+      },
+      "description": {
+        "en": "Shared propositions, first-order syntax, semantics, and model interfaces.",
+        "zh": "共用的命题、一阶语法、语义与模型接口。",
+        "ja": "命題，一階論理の構文と意味，集合論の構造を学びます。"
+      },
+      "chapters": [
+        "Base.Prelude",
+        "Base.Impredicativity",
+        "Base.Classical",
+        "Base.Choice",
+        "FOL.Syntax",
+        "FOL.ZFStructure",
+        "FOL.Semantics",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "FOL.Coding"
+      ]
+    },
+    {
+      "id": "fol-operations",
+      "title": {
+        "en": "Operations on formulas",
+        "zh": "公式操作",
+        "ja": "論理式の操作"
+      },
+      "description": {
+        "en": "Mapping, renaming, relabelling, bounds, occurrences, and parameters.",
+        "zh": "公式的映射、改名、重标、有界化、出现与参数抽象。",
+        "ja": "定数の写像，変数の改名，有界化，出現とパラメータの抽象を学びます。"
+      },
+      "chapters": [
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Renaming",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Manipulation.Relativization",
+        "FOL.Manipulation.ConstantBounding",
+        "FOL.Manipulation.ConstantOccurrences",
+        "FOL.Manipulation.ParameterAbstraction"
+      ]
+    },
+    {
+      "id": "ambient-model",
+      "title": {
+        "en": "The ambient model",
+        "zh": "环境模型",
+        "ja": "周囲のモデル"
+      },
+      "description": {
+        "en": "The cumulative hierarchy, small truth values, model, and concrete codes.",
+        "zh": "累积层级、小真值、模型与具体编码。",
+        "ja": "累積階層，真理値の大きさ，モデル，具体的な符号を学びます。"
+      },
+      "chapters": [
+        "V.Hierarchy",
+        "V.Smallness",
+        "V.Model",
+        "V.Coding"
+      ]
+    },
+    {
+      "id": "constructible-axioms",
+      "title": {
+        "en": "Constructible stages and axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "description": {
+        "en": "Definability, stages, ordinals, reflection, and the axioms before Choice.",
+        "zh": "可定义性、层、序数、反射与选择之前的公理。",
+        "ja": "定義可能性，段階，順序数，反映から，選択以外の公理を証明します。"
+      },
+      "chapters": [
+        "L.Definability",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Rank",
+        "L.Ordinal.Linear",
+        "L.Ordinal.Stages",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Separation",
+        "L.ExistentialReflection",
+        "L.FormulaReflection",
+        "L.Axioms.Full",
+        "L.Axioms.Power",
+        "L.Absoluteness",
+        "L.Axioms.Numerals",
+        "L.Axioms.Infinity"
+      ]
+    },
+    {
+      "id": "canonical-order",
+      "title": {
+        "en": "The external canonical order",
+        "zh": "外部典范序",
+        "ja": "外部の正準順序"
+      },
+      "description": {
+        "en": "Well-orders, finite stages, names, and the external order step.",
+        "zh": "良序、有限层、名字与外部序步骤。",
+        "ja": "整列順序，有限段階，名前，段階ごとの順序を学びます。"
+      },
+      "chapters": [
+        "L.Choice.FirstIntersectionStage",
+        "L.WellOrder.Base",
+        "L.Choice.FiniteStageOrders",
+        "L.Choice.CanonicalNames",
+        "L.Choice.StageOrders"
+      ]
+    },
+    {
+      "id": "internal-satisfaction",
+      "title": {
+        "en": "Internal coding and satisfaction",
+        "zh": "内部编码与满足关系",
+        "ja": "内部の符号化と充足関係"
+      },
+      "description": {
+        "en": "Readers, code domains, recursion tables, uniform satisfaction, and hierarchy.",
+        "zh": "读式、码域、递归表、统一满足关系与层级。",
+        "ja": "符号の読み取り，閉じた定義域，再帰表，一様な充足関係と階層を学びます。"
+      },
+      "chapters": [
+        "L.Coding.PairFormulas",
+        "L.Coding.Environment",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Closure",
+        "L.Coding.Descent",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.SubformulaClosure",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.SatisfactionTable",
+        "L.Coding.EnvironmentAgreement",
+        "L.Coding.SlotClosure",
+        "L.Coding.CodeShape",
+        "L.Coding.FormulaRecovery",
+        "L.Coding.NumeralBound",
+        "L.Coding.Quantification",
+        "L.Recursion",
+        "L.Recursion.Graph",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.CodeSet",
+        "L.Coding.CodeDomain",
+        "L.Coding.SatisfactionClauses",
+        "L.Coding.CodeAlphabet",
+        "L.Coding.SatisfactionClauseSemantics",
+        "L.Coding.PinnedRecursion",
+        "L.Coding.SatisfactionGraph",
+        "L.Coding.UniformSatisfaction",
+        "L.Coding.DefinablePowerSet",
+        "L.Coding.HierarchySequence",
+        "L.Hierarchy"
+      ]
+    },
+    {
+      "id": "choice-completion",
+      "title": {
+        "en": "Internal order and Choice",
+        "zh": "内部典范序与选择",
+        "ja": "内部の順序と選択公理"
+      },
+      "description": {
+        "en": "The external order and uniform coding meet to prove Choice and ZFC.",
+        "zh": "外部序与统一编码汇合，证明选择公理与 ZFC。",
+        "ja": "外部の順序と一様な符号化を合わせ，選択公理と ZFC を証明します。"
+      },
+      "chapters": [
+        "L.Choice.NameComparison",
+        "L.Choice.OrderTable",
+        "L.Choice.StageOrderAdequacy",
+        "L.Choice.NameComparisonAdequacy",
+        "L.Choice.LimitStageOrder",
+        "L.Choice.EarliestDisagreement",
+        "L.Choice.InternalWellOrder",
+        "L.Choice.Transversal",
+        "L.Model"
+      ]
+    },
+    {
+      "id": "cardinal-tools",
+      "title": {
+        "en": "Ordinal and cardinal tools",
+        "zh": "序数与基数工具",
+        "ja": "順序数と基数"
+      },
+      "description": {
+        "en": "Presentations, square laws, coded injections, cardinals, and GCH assembly.",
+        "zh": "呈现、平方律、编码单射、基数与 GCH 组装。",
+        "ja": "集合の提示，平方律，符号化された単射と基数を学び，GCH の証明を組み立てます。"
+      },
+      "chapters": [
+        "V.Presentation",
+        "L.Ordinal.SquareLaw",
+        "L.Coding.Injection",
+        "L.Cardinal",
+        "L.DefinableInjection",
+        "L.InjectionComposition",
+        "L.GCH",
+        "V.CantorBernstein",
+        "L.CantorBernstein",
+        "L.Mostowski",
+        "L.CardinalAbove",
+        "L.GCH.Assembly"
+      ]
+    },
+    {
+      "id": "gch-descriptions",
+      "title": {
+        "en": "Descriptions for GCH",
+        "zh": "GCH 的内部描述",
+        "ja": "GCH の内部記述"
+      },
+      "description": {
+        "en": "Descriptions of satisfaction, definability, adequate stages, and hierarchy.",
+        "zh": "满足关系、可定义性、充分层与层级的内部描述。",
+        "ja": "充足関係，定義可能性，十分な段階と階層を内部で記述します。"
+      },
+      "chapters": [
+        "L.Coding.SatisfactionGraphSet",
+        "L.Coding.CodeDomainAdequacy",
+        "L.GCH.SatisfactionDescription",
+        "L.GCH.DefinablePowerSetDescription",
+        "L.GCH.AdequateStages",
+        "L.GCH.OmegaRecursion",
+        "L.GCH.HierarchyDescription"
+      ]
+    },
+    {
+      "id": "hulls-and-counting",
+      "title": {
+        "en": "Hulls, collapse, and counting",
+        "zh": "壳、塌缩与计数",
+        "ja": "包，崩壊と数え上げ"
+      },
+      "description": {
+        "en": "The hull branch meets order and description branches to prove the bounds.",
+        "zh": "壳分支与序及描述分支汇合，证明基数界。",
+        "ja": "包の構成を順序と内部記述に結び付け，基数の上界を証明します。"
+      },
+      "chapters": [
+        "L.Choice.StageOrders",
+        "L.Coding.CodeConstructibility",
+        "V.Collapse",
+        "L.GCH.SkolemHull",
+        "L.GCH.HierarchyDescription",
+        "L.GCH.CondensationTransfer",
+        "L.GCH.BelowSuccessorCardinal",
+        "L.GCH.OrderType",
+        "L.GCH.CardinalRepresentative",
+        "L.GCH.CardinalSquareLaw",
+        "L.GCH.LeastWitnessMap",
+        "L.GCH.SuccessorIntoPowerSet",
+        "L.GCH.FiniteSequenceCoding",
+        "L.GCH.StageCountingTools",
+        "L.GCH.ConstructibleHull",
+        "L.GCH.HullCounting",
+        "L.GCH.StageInjection",
+        "L.GCH.BoundedSubset",
+        "L.GCH.Theorem"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Origin",
+      "title": {
+        "en": "Origin",
+        "zh": "原点",
+        "ja": "原点"
+      },
+      "description": {
+        "en": "The book's proved endpoint results, with routes leading to each theorem.",
+        "zh": "全书已经证明的最终成果，以及通往各项定理的阅读路线。",
+        "ja": "本書で証明された到達点と、各定理へ至る読書ルート。"
+      },
+      "order": 1,
+      "stage": {
+        "en": "Preview",
+        "zh": "开篇预览",
+        "ja": "最終定理の展望"
+      },
+      "human_reviewed": true,
+      "prerequisites": [],
+      "routes": [],
+      "preview": true,
+      "page": "index.html",
+      "anchor": "#milestones"
+    },
+    {
+      "id": "Base.Prelude",
+      "title": {
+        "en": "Prelude",
+        "zh": "基础词汇",
+        "ja": "基礎語彙"
+      },
+      "description": {
+        "en": "Prelude",
+        "zh": "基础词汇",
+        "ja": "基礎語彙"
+      },
+      "order": 2,
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "human_reviewed": true,
+      "prerequisites": [],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "Base.Prelude.html",
+      "anchor": ""
+    },
+    {
+      "id": "Base.Impredicativity",
+      "title": {
+        "en": "Impredicativity",
+        "zh": "非直谓性",
+        "ja": "非可述性"
+      },
+      "description": {
+        "en": "Impredicativity",
+        "zh": "非直谓性",
+        "ja": "非可述性"
+      },
+      "order": 3,
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "human_reviewed": true,
+      "prerequisites": [
+        "Base.Prelude"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "Base.Impredicativity.html",
+      "anchor": ""
+    },
+    {
+      "id": "Base.Classical",
+      "title": {
+        "en": "The classical boundary",
+        "zh": "经典逻辑的边界",
+        "ja": "古典論理との境界"
+      },
+      "description": {
+        "en": "The classical boundary",
+        "zh": "经典逻辑的边界",
+        "ja": "古典論理との境界"
+      },
+      "order": 4,
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "human_reviewed": true,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Impredicativity"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "Base.Classical.html",
+      "anchor": ""
+    },
+    {
+      "id": "Base.Choice",
+      "title": {
+        "en": "Choice",
+        "zh": "选择原理",
+        "ja": "選択原理"
+      },
+      "description": {
+        "en": "Choice",
+        "zh": "选择原理",
+        "ja": "選択原理"
+      },
+      "order": 5,
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "human_reviewed": true,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "Base.Choice.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Syntax",
+      "title": {
+        "en": "The object language",
+        "zh": "对象语言",
+        "ja": "対象言語"
+      },
+      "description": {
+        "en": "The object language",
+        "zh": "对象语言",
+        "ja": "対象言語"
+      },
+      "order": 6,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": true,
+      "prerequisites": [
+        "Base.Prelude"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.Syntax.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.ZFStructure",
+      "title": {
+        "en": "Structures",
+        "zh": "结构",
+        "ja": "構造"
+      },
+      "description": {
+        "en": "Structures",
+        "zh": "结构",
+        "ja": "構造"
+      },
+      "order": 7,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": true,
+      "prerequisites": [
+        "Base.Prelude"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.ZFStructure.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Semantics",
+      "title": {
+        "en": "Semantics",
+        "zh": "语义",
+        "ja": "意味論"
+      },
+      "description": {
+        "en": "Semantics",
+        "zh": "语义",
+        "ja": "意味論"
+      },
+      "order": 8,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "FOL.ZFStructure",
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.Syntax"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.Semantics.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.LevyHierarchy",
+      "title": {
+        "en": "The Lévy hierarchy",
+        "zh": "Lévy 层级",
+        "ja": "Lévy 階層"
+      },
+      "description": {
+        "en": "The Lévy hierarchy",
+        "zh": "Lévy 层级",
+        "ja": "Lévy 階層"
+      },
+      "order": 9,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.LevyHierarchy.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Absoluteness",
+      "title": {
+        "en": "Absoluteness",
+        "zh": "绝对性",
+        "ja": "絶対性"
+      },
+      "description": {
+        "en": "Absoluteness",
+        "zh": "绝对性",
+        "ja": "絶対性"
+      },
+      "order": 10,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.Absoluteness.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.ZFModel",
+      "title": {
+        "en": "Models of ZF and ZFC",
+        "zh": "ZF 与 ZFC 的模型",
+        "ja": "ZF と ZFC のモデル"
+      },
+      "description": {
+        "en": "Models of ZF and ZFC",
+        "zh": "ZF 与 ZFC 的模型",
+        "ja": "ZF と ZFC のモデル"
+      },
+      "order": 11,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "FOL.ZFStructure",
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.ZFModel.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.ConstantMapping",
+      "title": {
+        "en": "Mapping constants",
+        "zh": "映射常元",
+        "ja": "定数の写像"
+      },
+      "description": {
+        "en": "Mapping constants",
+        "zh": "映射常元",
+        "ja": "定数の写像"
+      },
+      "order": 12,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.ConstantMapping.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.Renaming",
+      "title": {
+        "en": "Variable renaming",
+        "zh": "变元改名",
+        "ja": "変数の改名"
+      },
+      "description": {
+        "en": "Variable renaming",
+        "zh": "变元改名",
+        "ja": "変数の改名"
+      },
+      "order": 13,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.Renaming.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.Relabelling",
+      "title": {
+        "en": "Constant relabelling",
+        "zh": "常元改名",
+        "ja": "定数の改名"
+      },
+      "description": {
+        "en": "Constant relabelling",
+        "zh": "常元改名",
+        "ja": "定数の改名"
+      },
+      "order": 14,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.Relabelling.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.Relativization",
+      "title": {
+        "en": "Relativization",
+        "zh": "相对化",
+        "ja": "相対化"
+      },
+      "description": {
+        "en": "Relativization",
+        "zh": "相对化",
+        "ja": "相対化"
+      },
+      "order": 15,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.Relativization.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.ConstantBounding",
+      "title": {
+        "en": "Constant bounding",
+        "zh": "常元有界性",
+        "ja": "定数の有界性"
+      },
+      "description": {
+        "en": "Constant bounding",
+        "zh": "常元有界性",
+        "ja": "定数の有界性"
+      },
+      "order": 16,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantMapping"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.ConstantBounding.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.ConstantOccurrences",
+      "title": {
+        "en": "Constants by occurrence",
+        "zh": "逐次出现地处理常元",
+        "ja": "出現ごとに扱う定数"
+      },
+      "description": {
+        "en": "Constants by occurrence",
+        "zh": "逐次出现地处理常元",
+        "ja": "出現ごとに扱う定数"
+      },
+      "order": 17,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.ConstantOccurrences.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Manipulation.ParameterAbstraction",
+      "title": {
+        "en": "Parameter abstraction",
+        "zh": "参数抽象",
+        "ja": "パラメータ抽象"
+      },
+      "description": {
+        "en": "Parameter abstraction",
+        "zh": "参数抽象",
+        "ja": "パラメータ抽象"
+      },
+      "order": 18,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.Manipulation.ConstantOccurrences"
+      ],
+      "routes": [
+        "fol-operations"
+      ],
+      "preview": false,
+      "page": "FOL.Manipulation.ParameterAbstraction.html",
+      "anchor": ""
+    },
+    {
+      "id": "FOL.Coding",
+      "title": {
+        "en": "Syntax as sets",
+        "zh": "作为集合的语法",
+        "ja": "集合としての構文"
+      },
+      "description": {
+        "en": "Syntax as sets",
+        "zh": "作为集合的语法",
+        "ja": "集合としての構文"
+      },
+      "order": 19,
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax"
+      ],
+      "routes": [
+        "common-foundations"
+      ],
+      "preview": false,
+      "page": "FOL.Coding.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Hierarchy",
+      "title": {
+        "en": "The cumulative hierarchy",
+        "zh": "累积层级",
+        "ja": "累積階層"
+      },
+      "description": {
+        "en": "The cumulative hierarchy",
+        "zh": "累积层级",
+        "ja": "累積階層"
+      },
+      "order": 20,
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure"
+      ],
+      "routes": [
+        "ambient-model"
+      ],
+      "preview": false,
+      "page": "V.Hierarchy.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Smallness",
+      "title": {
+        "en": "Small truth values in the cumulative hierarchy",
+        "zh": "累积层级中的小真值",
+        "ja": "累積階層における小さな真理値"
+      },
+      "description": {
+        "en": "Small truth values in the cumulative hierarchy",
+        "zh": "累积层级中的小真值",
+        "ja": "累積階層における小さな真理値"
+      },
+      "order": 21,
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Impredicativity",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics",
+        "V.Hierarchy"
+      ],
+      "routes": [
+        "ambient-model"
+      ],
+      "preview": false,
+      "page": "V.Smallness.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Model",
+      "title": {
+        "en": "The cumulative hierarchy models ZF and ZFC",
+        "zh": "累积层级是 ZF 与 ZFC 的模型",
+        "ja": "累積階層は ZF と ZFC のモデル"
+      },
+      "description": {
+        "en": "The cumulative hierarchy models ZF and ZFC",
+        "zh": "累积层级是 ZF 与 ZFC 的模型",
+        "ja": "累積階層は ZF と ZFC のモデル"
+      },
+      "order": 22,
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Impredicativity",
+        "Base.Classical",
+        "Base.Choice",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Smallness"
+      ],
+      "routes": [
+        "ambient-model"
+      ],
+      "preview": false,
+      "page": "V.Model.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Coding",
+      "title": {
+        "en": "Coding inside the cumulative hierarchy",
+        "zh": "累积层级内的符号化",
+        "ja": "累積階層の内部での符号化"
+      },
+      "description": {
+        "en": "Coding inside the cumulative hierarchy",
+        "zh": "累积层级内的符号化",
+        "ja": "累積階層の内部での符号化"
+      },
+      "order": 23,
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Coding",
+        "V.Hierarchy",
+        "V.Model"
+      ],
+      "routes": [
+        "ambient-model"
+      ],
+      "preview": false,
+      "page": "V.Coding.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Definability",
+      "title": {
+        "en": "Definable subsets of a set",
+        "zh": "集合的可定义子集",
+        "ja": "集合の定義可能な部分集合"
+      },
+      "description": {
+        "en": "Definable subsets of a set",
+        "zh": "集合的可定义子集",
+        "ja": "集合の定義可能な部分集合"
+      },
+      "order": 24,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Smallness"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Definability.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Constructible",
+      "title": {
+        "en": "The constructible hierarchy and universe",
+        "zh": "可构造层级与可构造宇宙",
+        "ja": "構成可能階層と構成可能宇宙"
+      },
+      "description": {
+        "en": "The constructible hierarchy and universe",
+        "zh": "可构造层级与可构造宇宙",
+        "ja": "構成可能階層と構成可能宇宙"
+      },
+      "order": 25,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Definability"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Constructible.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Ordinal",
+      "title": {
+        "en": "Ordinal closure and finite ordinals",
+        "zh": "序数的封闭性与有限序数",
+        "ja": "順序数の閉性と有限順序数"
+      },
+      "description": {
+        "en": "Ordinal closure and finite ordinals",
+        "zh": "序数的封闭性与有限序数",
+        "ja": "順序数の閉性と有限順序数"
+      },
+      "order": 26,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Model",
+        "V.Coding",
+        "L.Constructible"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Ordinal.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Rank",
+      "title": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann ランク"
+      },
+      "description": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann ランク"
+      },
+      "order": 27,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Rank.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Ordinal.Linear",
+      "title": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "description": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "order": 28,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Ordinal.Linear.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Ordinal.Stages",
+      "title": {
+        "en": "Locating ordinals in the constructible hierarchy",
+        "zh": "在可构造层级中定位序数",
+        "ja": "構成可能階層の中で順序数を位置付ける"
+      },
+      "description": {
+        "en": "Locating ordinals in the constructible hierarchy",
+        "zh": "在可构造层级中定位序数",
+        "ja": "構成可能階層の中で順序数を位置付ける"
+      },
+      "order": 29,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Definability",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Rank"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Ordinal.Stages.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Stage",
+      "title": {
+        "en": "The index of the least constructible stage",
+        "zh": "最小可构造层的索引",
+        "ja": "最小の構成可能段階の添字"
+      },
+      "description": {
+        "en": "The index of the least constructible stage",
+        "zh": "最小可构造层的索引",
+        "ja": "最小の構成可能段階の添字"
+      },
+      "order": 30,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal.Linear"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Stage.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Basic",
+      "title": {
+        "en": "The basic axioms",
+        "zh": "基本公理",
+        "ja": "基本公理"
+      },
+      "description": {
+        "en": "The basic axioms",
+        "zh": "基本公理",
+        "ja": "基本公理"
+      },
+      "order": 31,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.ZFStructure",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Model",
+        "V.Coding",
+        "L.Definability",
+        "L.Constructible",
+        "L.Ordinal"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Basic.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Separation",
+      "title": {
+        "en": "Separation and replacement, bounded",
+        "zh": "有界分离与替换",
+        "ja": "有界な分出公理と置換公理"
+      },
+      "description": {
+        "en": "Separation and replacement, bounded",
+        "zh": "有界分离与替换",
+        "ja": "有界な分出公理と置換公理"
+      },
+      "order": 32,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantBounding",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Semantics",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "L.Definability",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Separation.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.ExistentialReflection",
+      "title": {
+        "en": "Existential reflection into a constructible stage",
+        "zh": "存在公式到可构造层的反射",
+        "ja": "存在論理式の構成可能段階への反映"
+      },
+      "description": {
+        "en": "Existential reflection into a constructible stage",
+        "zh": "存在公式到可构造层的反射",
+        "ja": "存在論理式の構成可能段階への反映"
+      },
+      "order": 33,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.ExistentialReflection.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.FormulaReflection",
+      "title": {
+        "en": "Reflection for an arbitrary formula",
+        "zh": "任意公式的反射",
+        "ja": "任意の論理式に対する反映"
+      },
+      "description": {
+        "en": "Reflection for an arbitrary formula",
+        "zh": "任意公式的反射",
+        "ja": "任意の論理式に対する反映"
+      },
+      "order": 34,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantBounding",
+        "FOL.Manipulation.Relativization",
+        "FOL.Semantics",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Separation",
+        "L.ExistentialReflection"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.FormulaReflection.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Full",
+      "title": {
+        "en": "Separation and replacement, in full",
+        "zh": "完整的分离与替换",
+        "ja": "完全な分出公理と置換公理"
+      },
+      "description": {
+        "en": "Separation and replacement, in full",
+        "zh": "完整的分离与替换",
+        "ja": "完全な分出公理と置換公理"
+      },
+      "order": 35,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.Renaming",
+        "FOL.Manipulation.Relativization",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Stage",
+        "L.Axioms.Separation",
+        "L.Axioms.Basic",
+        "L.FormulaReflection"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Full.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Power",
+      "title": {
+        "en": "The power set in L",
+        "zh": "L 中的幂集",
+        "ja": "L における冪集合"
+      },
+      "description": {
+        "en": "The power set in L",
+        "zh": "L 中的幂集",
+        "ja": "L における冪集合"
+      },
+      "order": 36,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Full"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Power.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Absoluteness",
+      "title": {
+        "en": "From ambient formulas to formulas over L",
+        "zh": "外围公式到 L 上公式",
+        "ja": "周囲の論理式から L 上の論理式へ"
+      },
+      "description": {
+        "en": "From ambient formulas to formulas over L",
+        "zh": "环境公式到 L 上公式",
+        "ja": "周囲の論理式から L 上の論理式へ"
+      },
+      "order": 37,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantBounding",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "L.Constructible"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Absoluteness.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Numerals",
+      "title": {
+        "en": "The numeral chain",
+        "zh": "数码链",
+        "ja": "数項列"
+      },
+      "description": {
+        "en": "The numeral chain",
+        "zh": "数码链",
+        "ja": "数項列"
+      },
+      "order": 38,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.ZFModel",
+        "V.Model",
+        "L.Constructible",
+        "L.Axioms.Basic"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Numerals.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Axioms.Infinity",
+      "title": {
+        "en": "The axiom of infinity in L",
+        "zh": "L 中的无穷公理",
+        "ja": "L における無限公理"
+      },
+      "description": {
+        "en": "The axiom of infinity in L",
+        "zh": "L 中的无穷公理",
+        "ja": "L における無限公理"
+      },
+      "order": 39,
+      "stage": {
+        "en": "Constructible stages and the axioms",
+        "zh": "可构造层与公理",
+        "ja": "構成可能段階と公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.ZFModel",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals"
+      ],
+      "routes": [
+        "constructible-axioms"
+      ],
+      "preview": false,
+      "page": "L.Axioms.Infinity.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.PairFormulas",
+      "title": {
+        "en": "Formulas for singletons and pairs",
+        "zh": "单点集与有序对的公式",
+        "ja": "単集合と対を表す論理式"
+      },
+      "description": {
+        "en": "Formulas for singletons and pairs",
+        "zh": "单点集与有序对的公式",
+        "ja": "単集合と対を表す論理式"
+      },
+      "order": 40,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Coding"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.PairFormulas.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Environment",
+      "title": {
+        "en": "Finite environments as set-coded graphs",
+        "zh": "作为集合编码图的有穷环境",
+        "ja": "集合で符号化した有限環境"
+      },
+      "description": {
+        "en": "Finite environments as set-coded graphs",
+        "zh": "作为集合编码图的有穷环境",
+        "ja": "集合で符号化した有限環境"
+      },
+      "order": 41,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Model",
+        "V.Coding",
+        "L.Coding.PairFormulas"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Environment.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Model",
+      "title": {
+        "en": "Coding formulas over the constructible model",
+        "zh": "可构造模型上的公式符号化",
+        "ja": "構成可能モデル上の論理式の符号化"
+      },
+      "description": {
+        "en": "Coding formulas over the constructible model",
+        "zh": "可构造模型上的公式符号化",
+        "ja": "構成可能モデル上の論理式の符号化"
+      },
+      "order": 42,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "FOL.Coding",
+        "V.Hierarchy",
+        "V.Coding",
+        "V.Model",
+        "L.Constructible",
+        "L.Absoluteness",
+        "L.Coding.PairFormulas",
+        "L.Axioms.Numerals"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Model.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Expressions",
+      "title": {
+        "en": "Formula expressions for coded recursion",
+        "zh": "码化递归所用的公式表达式",
+        "ja": "符号化再帰のための論理式表現"
+      },
+      "description": {
+        "en": "Formula expressions for coded recursion",
+        "zh": "码化递归所用的公式表达式",
+        "ja": "符号化再帰のための論理式表現"
+      },
+      "order": 43,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "FOL.Manipulation.ConstantBounding",
+        "L.Absoluteness",
+        "L.Coding.Environment",
+        "L.Axioms.Numerals",
+        "L.Coding.Model"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Expressions.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Closure",
+      "title": {
+        "en": "Subcode-closed domains",
+        "zh": "对子码封闭的定义域",
+        "ja": "部分符号に閉じた定義域"
+      },
+      "description": {
+        "en": "Subcode-closed domains",
+        "zh": "对子码封闭的定义域",
+        "ja": "部分符号に閉じた定義域"
+      },
+      "order": 44,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Expressions"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Closure.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Descent",
+      "title": {
+        "en": "Rank descent through coded pairs",
+        "zh": "沿编码对作秩下降",
+        "ja": "符号化された対に沿う階数降下"
+      },
+      "description": {
+        "en": "Rank descent through coded pairs",
+        "zh": "沿编码对作秩下降",
+        "ja": "符号化された対に沿う階数降下"
+      },
+      "order": 45,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Rank"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Descent.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeConstructibility",
+      "title": {
+        "en": "Constructible codes and subformula trees",
+        "zh": "可构造编码与子公式树",
+        "ja": "構成可能なコードと部分式の木"
+      },
+      "description": {
+        "en": "Constructible codes and subformula trees",
+        "zh": "可构造编码与子公式树",
+        "ja": "構成可能なコードと部分式の木"
+      },
+      "order": 46,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Axioms.Numerals",
+        "L.Coding.Environment",
+        "L.Axioms.Basic",
+        "V.Model"
+      ],
+      "routes": [
+        "internal-satisfaction",
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeConstructibility.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SubformulaClosure",
+      "title": {
+        "en": "Closure under subformulas",
+        "zh": "对子公式封闭",
+        "ja": "部分式についての閉包"
+      },
+      "description": {
+        "en": "Closure under subformulas",
+        "zh": "对子公式封闭",
+        "ja": "部分式についての閉包"
+      },
+      "order": 47,
+      "stage": {
+        "en": "Internal coding: expressions and domains",
+        "zh": "内部编码：表达式与定义域",
+        "ja": "内部の符号化：式と定義域"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Closure",
+        "L.Coding.CodeConstructibility"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SubformulaClosure.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.EnvironmentSet",
+      "title": {
+        "en": "The set of fixed-length environments",
+        "zh": "定长环境之集",
+        "ja": "固定長環境の集合"
+      },
+      "description": {
+        "en": "The set of fixed-length environments",
+        "zh": "定长环境之集",
+        "ja": "固定長環境の集合"
+      },
+      "order": 48,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Axioms.Numerals",
+        "L.Coding.Environment",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.Model",
+        "L.Coding.Expressions"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.EnvironmentSet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Satisfaction",
+      "title": {
+        "en": "Satisfaction by recursion on formulas",
+        "zh": "沿公式递归构造满足关系",
+        "ja": "論理式上の再帰による充足関係"
+      },
+      "description": {
+        "en": "Satisfaction by recursion on formulas",
+        "zh": "沿公式递归构造满足关系",
+        "ja": "論理式上の再帰による充足関係"
+      },
+      "order": 49,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Full",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.EnvironmentSet"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Satisfaction.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionBridge",
+      "title": {
+        "en": "Satisfaction and the recursion value",
+        "zh": "满足关系与递归取值",
+        "ja": "充足関係と再帰の値"
+      },
+      "description": {
+        "en": "Satisfaction and the recursion value",
+        "zh": "满足关系与递归取值",
+        "ja": "充足関係と再帰の値"
+      },
+      "order": 50,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Definability",
+        "L.Coding.Environment",
+        "L.Coding.Expressions",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.Satisfaction"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionBridge.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionTable",
+      "title": {
+        "en": "Satisfaction tables over subformulas",
+        "zh": "子公式上的满足关系表",
+        "ja": "部分式上の充足関係表"
+      },
+      "description": {
+        "en": "Satisfaction tables over subformulas",
+        "zh": "子公式上的满足关系表",
+        "ja": "部分式上の充足関係表"
+      },
+      "order": 51,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.Satisfaction"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionTable.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.EnvironmentAgreement",
+      "title": {
+        "en": "Agreement of environment sets",
+        "zh": "环境集的一致性",
+        "ja": "環境の集合の一致"
+      },
+      "description": {
+        "en": "Agreement of environment sets",
+        "zh": "环境集的一致性",
+        "ja": "環境の集合の一致"
+      },
+      "order": 52,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.EnvironmentSet"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.EnvironmentAgreement.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SlotClosure",
+      "title": {
+        "en": "Closing a code slot under its seven constructors",
+        "zh": "使编码槽位对七种构造闭合",
+        "ja": "コードスロットを七つの構成子について閉じる"
+      },
+      "description": {
+        "en": "Closing a code slot under its seven constructors",
+        "zh": "使编码槽位对七种构造闭合",
+        "ja": "コードスロットを七つの構成子について閉じる"
+      },
+      "order": 53,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Closure",
+        "L.Axioms.Numerals",
+        "L.Coding.SatisfactionTable"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SlotClosure.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeShape",
+      "title": {
+        "en": "Recognizing well-formed constructor keys",
+        "zh": "良构构造子键的识别",
+        "ja": "整形式な構成子キーの認識"
+      },
+      "description": {
+        "en": "Recognizing well-formed constructor keys",
+        "zh": "良构构造子键的识别",
+        "ja": "整形式な構成子キーの認識"
+      },
+      "order": 54,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Expressions",
+        "L.Coding.Closure",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.SubformulaClosure",
+        "L.Axioms.Numerals",
+        "L.Ordinal"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeShape.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.FormulaRecovery",
+      "title": {
+        "en": "Recovering formulas from codes",
+        "zh": "从码恢复公式",
+        "ja": "コードから論理式を復元する"
+      },
+      "description": {
+        "en": "Recovering formulas from codes",
+        "zh": "从码恢复公式",
+        "ja": "コードから論理式を復元する"
+      },
+      "order": 55,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Rank",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Closure",
+        "L.Coding.Descent",
+        "L.Coding.CodeShape"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.FormulaRecovery.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.NumeralBound",
+      "title": {
+        "en": "Numerals in a successor-closed ordinal stage",
+        "zh": "对后继封闭的序数层中的数码",
+        "ja": "後者演算について閉じた順序数段階の数項"
+      },
+      "description": {
+        "en": "Numerals in a successor-closed ordinal stage",
+        "zh": "对后继封闭的序数层中的数码",
+        "ja": "後者演算について閉じた順序数段階の数項"
+      },
+      "order": 56,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Axioms.Numerals",
+        "L.Ordinal",
+        "L.Ordinal.Stages"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.NumeralBound.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Quantification",
+      "title": {
+        "en": "Quantifying over coded pairs and finite formula families",
+        "zh": "对码化有序对分量与有穷公式族量化",
+        "ja": "符号化された順序対の成分と有限論理式族を量化する"
+      },
+      "description": {
+        "en": "Quantifying over coded pairs and finite formula families",
+        "zh": "对码化有序对分量与有穷公式族量化",
+        "ja": "符号化された順序対の成分と有限論理式族を量化する"
+      },
+      "order": 57,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Absoluteness",
+        "L.Coding.PairFormulas",
+        "L.Coding.Environment",
+        "L.Coding.Model",
+        "L.Coding.Expressions"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.Quantification.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Recursion",
+      "title": {
+        "en": "Internalizing recursive definitions in L",
+        "zh": "L 中递归定义的内部化",
+        "ja": "L における再帰的定義の内部化"
+      },
+      "description": {
+        "en": "Internalizing recursive definitions in L",
+        "zh": "L 中递归定义的内部化",
+        "ja": "L における再帰的定義の内部化"
+      },
+      "order": 58,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Full"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Recursion.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Recursion.Graph",
+      "title": {
+        "en": "Graphs of recursive definitions",
+        "zh": "递归定义的图",
+        "ja": "再帰的定義のグラフ"
+      },
+      "description": {
+        "en": "Graphs of recursive definitions",
+        "zh": "递归定义的图",
+        "ja": "再帰的定義のグラフ"
+      },
+      "order": 59,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.Renaming",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Recursion",
+        "L.Coding.Model"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Recursion.Graph.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.EnvironmentTower",
+      "title": {
+        "en": "The environment tower",
+        "zh": "环境塔",
+        "ja": "環境の塔"
+      },
+      "description": {
+        "en": "The environment tower",
+        "zh": "环境塔",
+        "ja": "環境の塔"
+      },
+      "order": 60,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "V.Model",
+        "L.Constructible",
+        "L.Coding.Environment",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Quantification",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.EnvironmentAgreement",
+        "L.Recursion",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Axioms.Numerals",
+        "L.Axioms.Infinity"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.EnvironmentTower.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeSet",
+      "title": {
+        "en": "The set of all formula codes",
+        "zh": "全体公式码之集",
+        "ja": "すべての論理式の符号からなる集合"
+      },
+      "description": {
+        "en": "The set of all formula codes",
+        "zh": "全体公式码之集",
+        "ja": "すべての論理式の符号からなる集合"
+      },
+      "order": 61,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Recursion",
+        "L.Axioms.Full",
+        "L.Axioms.Numerals",
+        "L.Axioms.Infinity",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Closure",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.SubformulaClosure",
+        "L.Coding.CodeShape",
+        "L.Coding.FormulaRecovery"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeSet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeDomain",
+      "title": {
+        "en": "Describing the closed domain of formula codes",
+        "zh": "描述封闭的公式码定义域",
+        "ja": "閉じた論理式符号の定義域を記述する"
+      },
+      "description": {
+        "en": "Describing the closed domain of formula codes",
+        "zh": "描述封闭的公式码定义域",
+        "ja": "閉じた論理式符号の定義域を記述する"
+      },
+      "order": 62,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Quantification"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeDomain.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionClauses",
+      "title": {
+        "en": "Describing the satisfaction table",
+        "zh": "描述满足关系表",
+        "ja": "充足関係表を記述する"
+      },
+      "description": {
+        "en": "Describing the satisfaction table",
+        "zh": "描述满足关系表",
+        "ja": "充足関係表を記述する"
+      },
+      "order": 63,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Quantification"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionClauses.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeAlphabet",
+      "title": {
+        "en": "The alphabet of formula codes",
+        "zh": "公式码的字母表",
+        "ja": "論理式符号のアルファベット"
+      },
+      "description": {
+        "en": "The alphabet of formula codes",
+        "zh": "公式码的字母表",
+        "ja": "論理式符号のアルファベット"
+      },
+      "order": 64,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Coding",
+        "L.Constructible"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeAlphabet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionClauseSemantics",
+      "title": {
+        "en": "Reading and validating the satisfaction clauses",
+        "zh": "读取并验证满足关系子句",
+        "ja": "充足関係の節の読み取りと検証"
+      },
+      "description": {
+        "en": "Reading and validating the satisfaction clauses",
+        "zh": "读取并验证满足关系子句",
+        "ja": "充足関係の節の読み取りと検証"
+      },
+      "order": 65,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Environment",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Axioms.Basic",
+        "L.Coding.Quantification",
+        "L.Coding.CodeDomain",
+        "L.Coding.CodeAlphabet",
+        "L.Coding.SatisfactionClauses",
+        "FOL.Manipulation.ConstantMapping",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionClauseSemantics.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.PinnedRecursion",
+      "title": {
+        "en": "Pinning recursion on a subcode-closed domain",
+        "zh": "在对子码封闭的定义域上钉扎递归",
+        "ja": "部分符号で閉じた領域上で再帰を固定する"
+      },
+      "description": {
+        "en": "Recursion pinned to a subcode-closed index set",
+        "zh": "固定在对子码封闭的索引集上的递归",
+        "ja": "部分符号で閉じた添字集合に固定された再帰"
+      },
+      "order": 66,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Closure",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.CodeSet",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.SatisfactionTable",
+        "L.Coding.Quantification",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.CodeDomain",
+        "L.Coding.CodeAlphabet",
+        "L.Coding.SatisfactionClauses",
+        "L.Coding.SatisfactionClauseSemantics"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.PinnedRecursion.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionGraph",
+      "title": {
+        "en": "The satisfaction graph formula",
+        "zh": "满足关系图公式",
+        "ja": "充足関係のグラフを表す論理式"
+      },
+      "description": {
+        "en": "The satisfaction graph formula",
+        "zh": "满足关系图公式",
+        "ja": "充足関係のグラフを表す論理式"
+      },
+      "order": 67,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Closure",
+        "L.Coding.Quantification",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.CodeDomain",
+        "L.Coding.SatisfactionClauses"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionGraph.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.UniformSatisfaction",
+      "title": {
+        "en": "Uniform satisfaction over all codes",
+        "zh": "全部编码上的一致满足关系",
+        "ja": "全コード上の一様な充足関係"
+      },
+      "description": {
+        "en": "Uniform satisfaction over all codes",
+        "zh": "全部编码上的一致满足关系",
+        "ja": "全コード上の一様な充足関係"
+      },
+      "order": 68,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Definability",
+        "L.Coding.Model",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.SatisfactionTable",
+        "L.Coding.SlotClosure",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.Quantification",
+        "L.Coding.CodeDomain",
+        "L.Coding.PinnedRecursion",
+        "L.Coding.SatisfactionGraph",
+        "L.Coding.CodeSet",
+        "L.Recursion"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.UniformSatisfaction.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.DefinablePowerSet",
+      "title": {
+        "en": "A formula for the definable power set",
+        "zh": "可定义幂集的公式",
+        "ja": "定義可能な冪集合を表す論理式"
+      },
+      "description": {
+        "en": "A formula for the definable power set",
+        "zh": "可定义幂集的公式",
+        "ja": "定義可能な冪集合を表す論理式"
+      },
+      "order": 69,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Definability",
+        "L.Axioms.Basic",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Environment",
+        "L.Coding.FormulaRecovery",
+        "L.Coding.CodeSet",
+        "L.Coding.SatisfactionGraph",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.Quantification",
+        "L.Coding.PinnedRecursion",
+        "L.Coding.SatisfactionTable",
+        "L.Coding.SlotClosure",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.UniformSatisfaction"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.DefinablePowerSet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.HierarchySequence",
+      "title": {
+        "en": "A sequence for the constructible hierarchy",
+        "zh": "可构造层级的序列",
+        "ja": "構成可能階層を表す列"
+      },
+      "description": {
+        "en": "A sequence for the constructible hierarchy",
+        "zh": "可构造层级的序列",
+        "ja": "構成可能階層を表す列"
+      },
+      "order": 70,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.DefinablePowerSet"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Coding.HierarchySequence.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Hierarchy",
+      "title": {
+        "en": "The constructible hierarchy inside L",
+        "zh": "L 内部的可构造层级",
+        "ja": "L の内部における構成可能階層"
+      },
+      "description": {
+        "en": "The constructible hierarchy inside L",
+        "zh": "L 内部的可构造层级",
+        "ja": "L の内部における構成可能階層"
+      },
+      "order": 71,
+      "stage": {
+        "en": "Internal coding: tables and uniform satisfaction",
+        "zh": "内部编码：表与统一满足关系",
+        "ja": "内部の符号化：表と一様な充足関係"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Recursion",
+        "L.Coding.Model",
+        "L.Coding.HierarchySequence"
+      ],
+      "routes": [
+        "internal-satisfaction"
+      ],
+      "preview": false,
+      "page": "L.Hierarchy.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.FirstIntersectionStage",
+      "title": {
+        "en": "The first stage meeting a set",
+        "zh": "首次与集合相交的层",
+        "ja": "集合と交わる最初の段階"
+      },
+      "description": {
+        "en": "The first stage meeting a set",
+        "zh": "首次与集合相交的层",
+        "ja": "集合と交わる最初の段階"
+      },
+      "order": 72,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Stage",
+        "L.Axioms.Basic"
+      ],
+      "routes": [
+        "canonical-order"
+      ],
+      "preview": false,
+      "page": "L.Choice.FirstIntersectionStage.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.WellOrder.Base",
+      "title": {
+        "en": "Strict well-orders and least-element search",
+        "zh": "严格良序与最小元搜索",
+        "ja": "狭義整列順序と最小要素の探索"
+      },
+      "description": {
+        "en": "Strict well-orders and least-element search",
+        "zh": "严格良序与最小元搜索",
+        "ja": "狭義整列順序と最小要素の探索"
+      },
+      "order": 73,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Semantics"
+      ],
+      "routes": [
+        "canonical-order"
+      ],
+      "preview": false,
+      "page": "L.WellOrder.Base.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.FiniteStageOrders",
+      "title": {
+        "en": "Well-orders on finite stages",
+        "zh": "有限层上的良序",
+        "ja": "有限段階上の整列順序"
+      },
+      "description": {
+        "en": "Well-orders on finite stages",
+        "zh": "有限层上的良序",
+        "ja": "有限段階上の整列順序"
+      },
+      "order": 74,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Semantics",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "canonical-order"
+      ],
+      "preview": false,
+      "page": "L.Choice.FiniteStageOrders.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.CanonicalNames",
+      "title": {
+        "en": "Canonical names for successor-stage members",
+        "zh": "后继层元素的典范名字",
+        "ja": "後者段階の要素の正準な名前"
+      },
+      "description": {
+        "en": "Canonical names for successor-stage members",
+        "zh": "后继层元素的典范名字",
+        "ja": "後者段階の要素の正準な名前"
+      },
+      "order": 75,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Manipulation.ConstantOccurrences",
+        "FOL.Manipulation.ParameterAbstraction",
+        "V.Hierarchy",
+        "V.Coding",
+        "V.Model",
+        "L.Constructible",
+        "L.Definability",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Choice.FiniteStageOrders",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "canonical-order"
+      ],
+      "preview": false,
+      "page": "L.Choice.CanonicalNames.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.StageOrders",
+      "title": {
+        "en": "Well-orders on all stages",
+        "zh": "各层上的良序",
+        "ja": "各段階上の整列順序"
+      },
+      "description": {
+        "en": "Well-orders on all stages",
+        "zh": "各层上的良序",
+        "ja": "各段階上の整列順序"
+      },
+      "order": 76,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Choice.FirstIntersectionStage",
+        "L.Choice.FiniteStageOrders",
+        "L.Choice.CanonicalNames",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "canonical-order",
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.Choice.StageOrders.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.NameComparison",
+      "title": {
+        "en": "Formulas for name comparison",
+        "zh": "名字比较的公式",
+        "ja": "名前の比較を表す論理式"
+      },
+      "description": {
+        "en": "Formulas for name comparison",
+        "zh": "名字比较的公式",
+        "ja": "名前の比較を表す論理式"
+      },
+      "order": 77,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Infinity",
+        "L.Coding.Environment",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionTable",
+        "L.Coding.SlotClosure",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.CodeSet",
+        "L.Coding.UniformSatisfaction",
+        "L.Coding.SatisfactionGraph",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.Quantification",
+        "L.Coding.CodeDomain",
+        "L.Coding.PinnedRecursion",
+        "L.Choice.CanonicalNames",
+        "L.Choice.FiniteStageOrders",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.NameComparison.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.OrderTable",
+      "title": {
+        "en": "An internal table of stage orders",
+        "zh": "层序的内部表",
+        "ja": "段階順序の内部の表"
+      },
+      "description": {
+        "en": "An internal table of stage orders",
+        "zh": "层序的内部表",
+        "ja": "段階順序の内部の表"
+      },
+      "order": 78,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Recursion",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.HierarchySequence",
+        "L.Choice.StageOrders",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.OrderTable.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.StageOrderAdequacy",
+      "title": {
+        "en": "Adequacy of the stage-order description",
+        "zh": "层序描述的充分性",
+        "ja": "段階順序の記述の妥当性"
+      },
+      "description": {
+        "en": "Adequacy of the stage-order description",
+        "zh": "层序描述的充分性",
+        "ja": "段階順序の記述の妥当性"
+      },
+      "order": 79,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Stage",
+        "L.Choice.FirstIntersectionStage",
+        "L.Choice.StageOrders",
+        "L.WellOrder.Base",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.HierarchySequence",
+        "L.Coding.DefinablePowerSet",
+        "L.Coding.CodeSet",
+        "L.Hierarchy",
+        "L.Choice.OrderTable",
+        "V.Coding",
+        "FOL.Absoluteness"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.StageOrderAdequacy.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.NameComparisonAdequacy",
+      "title": {
+        "en": "Adequacy of name comparison",
+        "zh": "名字比较的充分性",
+        "ja": "名前の比較の妥当性"
+      },
+      "description": {
+        "en": "Adequacy of name comparison",
+        "zh": "名字比较的充分性",
+        "ja": "名前の比較の妥当性"
+      },
+      "order": 80,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Manipulation.ConstantMapping",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Coding.Environment",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.SatisfactionGraph",
+        "L.Coding.Satisfaction",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.CodeSet",
+        "L.Coding.UniformSatisfaction",
+        "L.Choice.CanonicalNames",
+        "L.Choice.FiniteStageOrders",
+        "L.Choice.NameComparison",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.NameComparisonAdequacy.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.LimitStageOrder",
+      "title": {
+        "en": "The limit-stage order inside L",
+        "zh": "L 内部的极限层序",
+        "ja": "L の内部にある極限段階の順序"
+      },
+      "description": {
+        "en": "The limit-stage order inside L",
+        "zh": "L 内部的极限层序",
+        "ja": "L の内部にある極限段階の順序"
+      },
+      "order": 81,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Infinity",
+        "L.Axioms.Full",
+        "L.Recursion",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.HierarchySequence",
+        "L.Hierarchy",
+        "L.Choice.FiniteStageOrders",
+        "L.Choice.NameComparison",
+        "L.WellOrder.Base",
+        "FOL.Absoluteness"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.LimitStageOrder.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.EarliestDisagreement",
+      "title": {
+        "en": "An internal family of earliest-disagreement relations",
+        "zh": "最早分歧关系的内部族",
+        "ja": "最初の相違の関係からなる内部の族"
+      },
+      "description": {
+        "en": "An internal family of earliest-disagreement relations",
+        "zh": "最早分歧关系的内部族",
+        "ja": "最初の相違の関係からなる内部の族"
+      },
+      "order": 82,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Recursion",
+        "L.Axioms.Infinity",
+        "L.Choice.FiniteStageOrders",
+        "L.Choice.LimitStageOrder",
+        "L.Coding.HierarchySequence",
+        "L.Hierarchy",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "FOL.Absoluteness",
+        "FOL.ZFModel"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.EarliestDisagreement.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.InternalWellOrder",
+      "title": {
+        "en": "The internal stage-order relation",
+        "zh": "内部层序关系",
+        "ja": "内部の段階順序関係"
+      },
+      "description": {
+        "en": "The internal canonical well-order",
+        "zh": "内部典范良序",
+        "ja": "内部の正準整列順序"
+      },
+      "order": 83,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Choice.FirstIntersectionStage",
+        "L.Choice.StageOrders",
+        "L.Choice.CanonicalNames",
+        "L.Choice.NameComparison",
+        "L.Choice.OrderTable",
+        "L.Choice.StageOrderAdequacy",
+        "L.Choice.NameComparisonAdequacy",
+        "L.Choice.EarliestDisagreement",
+        "L.Coding.HierarchySequence",
+        "L.Coding.DefinablePowerSet",
+        "L.Coding.Model",
+        "L.Coding.CodeSet",
+        "L.Hierarchy",
+        "L.WellOrder.Base",
+        "FOL.Absoluteness"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.InternalWellOrder.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Choice.Transversal",
+      "title": {
+        "en": "Choice by a transversal",
+        "zh": "以横截集实现选择",
+        "ja": "横断集合による選択"
+      },
+      "description": {
+        "en": "Choice by a transversal",
+        "zh": "以横截集实现选择",
+        "ja": "横断集合による選択"
+      },
+      "order": 84,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.ZFModel",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Basic",
+        "L.Choice.FirstIntersectionStage",
+        "L.Choice.StageOrders",
+        "L.Choice.InternalWellOrder",
+        "L.Coding.Model",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Choice.Transversal.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Model",
+      "title": {
+        "en": "The constructible universe models ZFC",
+        "zh": "可构造宇宙是 ZFC 的模型",
+        "ja": "構成可能宇宙は ZFC のモデル"
+      },
+      "description": {
+        "en": "The constructible universe models ZFC",
+        "zh": "可构造宇宙是 ZFC 的模型",
+        "ja": "構成可能宇宙は ZFC のモデル"
+      },
+      "order": 85,
+      "stage": {
+        "en": "The canonical well-order and Choice",
+        "zh": "典范良序与选择公理",
+        "ja": "正準整列順序と選択公理"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.ZFModel",
+        "L.Constructible",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals",
+        "L.Axioms.Infinity",
+        "L.Axioms.Full",
+        "L.Axioms.Power",
+        "L.Choice.Transversal"
+      ],
+      "routes": [
+        "choice-completion"
+      ],
+      "preview": false,
+      "page": "L.Model.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Presentation",
+      "title": {
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
+      },
+      "description": {
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
+      },
+      "order": 86,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "V.Presentation.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Ordinal.SquareLaw",
+      "title": {
+        "en": "Ordinal indices, the Gödel pair order, and finite indices",
+        "zh": "序数指标、Gödel 对序与有穷指标",
+        "ja": "順序数の添字、Gödel 対順序、有限添字"
+      },
+      "description": {
+        "en": "Ordinal indices, the Gödel pair order, and finite indices",
+        "zh": "序数指标、Gödel 对序与有穷指标",
+        "ja": "順序数の添字、Gödel 対順序、有限添字"
+      },
+      "order": 87,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Model",
+        "V.Presentation",
+        "L.Constructible",
+        "L.Ordinal",
+        "V.Coding",
+        "L.Ordinal.Linear",
+        "L.WellOrder.Base"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.Ordinal.SquareLaw.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.Injection",
+      "title": {
+        "en": "Coded injections",
+        "zh": "编码单射",
+        "ja": "符号化された単射"
+      },
+      "description": {
+        "en": "Coded injections",
+        "zh": "编码单射",
+        "ja": "符号化された単射"
+      },
+      "order": 88,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Model",
+        "V.Presentation"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.Coding.Injection.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Cardinal",
+      "title": {
+        "en": "Cardinals and coded injections inside L",
+        "zh": "L 内部的基数与编码单射",
+        "ja": "L の内部における基数と符号化された単射"
+      },
+      "description": {
+        "en": "Cardinals and coded injections inside L",
+        "zh": "L 内部的基数与编码单射",
+        "ja": "L の内部における基数と符号化された単射"
+      },
+      "order": 89,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Absoluteness",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Model",
+        "V.Presentation",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Ordinal.SquareLaw",
+        "L.WellOrder.Base",
+        "L.Coding.Model",
+        "L.Coding.Injection"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.Cardinal.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.DefinableInjection",
+      "title": {
+        "en": "Turning a definable injection into an internal code",
+        "zh": "把可定义单射化为内部编码",
+        "ja": "定義可能な単射を内部コードにする"
+      },
+      "description": {
+        "en": "Turning a definable injection into an internal code",
+        "zh": "把可定义单射化为内部编码",
+        "ja": "定義可能な単射を内部コードにする"
+      },
+      "order": 90,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Recursion",
+        "L.Recursion.Graph",
+        "L.Coding.Model",
+        "L.Coding.Injection",
+        "L.Cardinal"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.DefinableInjection.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.InjectionComposition",
+      "title": {
+        "en": "Composition and inclusion of coded injections",
+        "zh": "编码单射的复合与包含",
+        "ja": "符号化された単射の合成と包含"
+      },
+      "description": {
+        "en": "Composition and inclusion of coded injections",
+        "zh": "编码单射的复合与包含",
+        "ja": "符号化された単射の合成と包含"
+      },
+      "order": 91,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "V.Presentation",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.SquareLaw",
+        "L.Recursion",
+        "L.Axioms.Full",
+        "L.Coding.Model",
+        "L.Coding.Injection",
+        "L.Cardinal",
+        "L.DefinableInjection"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.InjectionComposition.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH",
+      "title": {
+        "en": "The generalized continuum hypothesis inside L",
+        "zh": "L 内部的广义连续统假设",
+        "ja": "L の内部における一般連続体仮説"
+      },
+      "description": {
+        "en": "The generalized continuum hypothesis inside L",
+        "zh": "L 内部的广义连续统假设",
+        "ja": "L の内部における一般連続体仮説"
+      },
+      "order": 92,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Cardinal"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.GCH.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.CantorBernstein",
+      "title": {
+        "en": "Cantor–Schröder–Bernstein for small presentations",
+        "zh": "小呈现上的 Cantor–Schröder–Bernstein 定理",
+        "ja": "小さな提示に対する Cantor–Schröder–Bernstein の定理"
+      },
+      "description": {
+        "en": "Cantor–Schröder–Bernstein for small presentations",
+        "zh": "小呈现上的 Cantor–Schröder–Bernstein 定理",
+        "ja": "小さな提示に対する Cantor–Schröder–Bernstein の定理"
+      },
+      "order": 93,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "V.CantorBernstein.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.CantorBernstein",
+      "title": {
+        "en": "Cantor–Schröder–Bernstein inside L",
+        "zh": "L 内部的 Cantor–Schröder–Bernstein 定理",
+        "ja": "L の内部における Cantor–Schröder–Bernstein の定理"
+      },
+      "description": {
+        "en": "Cantor–Schröder–Bernstein inside L",
+        "zh": "L 内部的 Cantor–Schröder–Bernstein 定理",
+        "ja": "L の内部における Cantor–Schröder–Bernstein の定理"
+      },
+      "order": 94,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.CantorBernstein",
+        "L.Constructible",
+        "L.Cardinal",
+        "L.Coding.Injection"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.CantorBernstein.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Mostowski",
+      "title": {
+        "en": "Collapsing a transitive well-founded relation",
+        "zh": "传递良基关系的塌缩",
+        "ja": "推移的な整礎関係の崩壊"
+      },
+      "description": {
+        "en": "Collapsing a transitive well-founded relation",
+        "zh": "传递良基关系的塌缩",
+        "ja": "推移的な整礎関係の崩壊"
+      },
+      "order": 95,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "L.Constructible"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.Mostowski.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.CardinalAbove",
+      "title": {
+        "en": "An ordinal L-cardinal above every L-cardinal",
+        "zh": "任意 L 基数之上的序数 L 基数",
+        "ja": "任意の L 基数より大きい順序数 L 基数"
+      },
+      "description": {
+        "en": "An ordinal L-cardinal above every L-cardinal",
+        "zh": "任意 L 基数之上的序数 L 基数",
+        "ja": "任意の L 基数より大きい順序数 L 基数"
+      },
+      "order": 96,
+      "stage": {
+        "en": "Ordinals, injections and cardinals",
+        "zh": "序数、单射与基数",
+        "ja": "順序数，単射，基数"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Ordinal.Linear",
+        "L.Cardinal",
+        "L.CantorBernstein",
+        "L.Mostowski"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.CardinalAbove.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.Assembly",
+      "title": {
+        "en": "Assembling GCH from four internal bounds",
+        "zh": "从四条内部界装配 GCH",
+        "ja": "四つの内部上界から GCH を組み立てる"
+      },
+      "description": {
+        "en": "Assembling GCH from four internal bounds",
+        "zh": "从四条内部界装配 GCH",
+        "ja": "四つの内部上界から GCH を組み立てる"
+      },
+      "order": 97,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "FOL.ZFModel",
+        "V.Hierarchy",
+        "V.Presentation",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Ordinal.SquareLaw",
+        "L.WellOrder.Base",
+        "L.Axioms.Basic",
+        "L.Cardinal",
+        "L.CardinalAbove",
+        "L.DefinableInjection",
+        "L.GCH",
+        "L.InjectionComposition"
+      ],
+      "routes": [
+        "cardinal-tools"
+      ],
+      "preview": false,
+      "page": "L.GCH.Assembly.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.SatisfactionGraphSet",
+      "title": {
+        "en": "An internal graph of uniform satisfaction",
+        "zh": "统一满足关系的内部图",
+        "ja": "一様な充足関係の内部グラフ"
+      },
+      "description": {
+        "en": "An internal graph of uniform satisfaction",
+        "zh": "统一满足关系的内部图",
+        "ja": "一様な充足関係の内部グラフ"
+      },
+      "order": 98,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.CodeSet",
+        "FOL.Syntax",
+        "L.Coding.UniformSatisfaction",
+        "L.Recursion",
+        "L.Recursion.Graph"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.Coding.SatisfactionGraphSet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.Coding.CodeDomainAdequacy",
+      "title": {
+        "en": "Soundness and completeness of the closed code domain",
+        "zh": "封闭码定义域的可靠性与完备性",
+        "ja": "閉じた符号の定義域の健全性と完全性"
+      },
+      "description": {
+        "en": "Soundness and completeness of the closed code domain",
+        "zh": "封闭码定义域的可靠性与完备性",
+        "ja": "閉じた符号の定義域の健全性と完全性"
+      },
+      "order": 99,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.Environment",
+        "L.Coding.EnvironmentSet",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Quantification",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.CodeDomain",
+        "L.Coding.CodeAlphabet",
+        "L.Coding.Closure",
+        "L.Coding.CodeShape",
+        "L.Coding.CodeSet",
+        "L.Ordinal"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.Coding.CodeDomainAdequacy.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.SatisfactionDescription",
+      "title": {
+        "en": "A Δ₀ description of the satisfaction table",
+        "zh": "满足关系表的 Δ₀ 描述",
+        "ja": "充足関係表の Δ₀ 記述"
+      },
+      "description": {
+        "en": "A Δ₀ description of the satisfaction table",
+        "zh": "满足表的 Δ₀ 描述",
+        "ja": "充足関係表の Δ₀ 記述"
+      },
+      "order": 100,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.CodeSet",
+        "L.Coding.UniformSatisfaction",
+        "L.Coding.PinnedRecursion",
+        "L.Coding.Quantification",
+        "L.Coding.CodeAlphabet",
+        "L.Coding.CodeDomain",
+        "L.Coding.CodeDomainAdequacy",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.SatisfactionClauses",
+        "L.Coding.SatisfactionClauseSemantics",
+        "L.Coding.SatisfactionGraphSet"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.GCH.SatisfactionDescription.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.DefinablePowerSetDescription",
+      "title": {
+        "en": "A Δ₀ description of the definable power set",
+        "zh": "可定义幂集的 Δ₀ 描述",
+        "ja": "定義可能冪集合の Δ₀ 記述"
+      },
+      "description": {
+        "en": "A Δ₀ description of the definable power set",
+        "zh": "可定义幂集的 Δ₀ 描述",
+        "ja": "定義可能冪集合の Δ₀ 記述"
+      },
+      "order": 101,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Definability",
+        "L.Coding.Model",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.DefinablePowerSet",
+        "L.Coding.CodeSet",
+        "L.Coding.UniformSatisfaction",
+        "L.Coding.Satisfaction",
+        "L.Coding.Quantification",
+        "L.Coding.CodeDomain",
+        "L.Coding.CodeAlphabet",
+        "L.GCH.SatisfactionDescription"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.GCH.DefinablePowerSetDescription.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.AdequateStages",
+      "title": {
+        "en": "Adequate stages for the GCH argument",
+        "zh": "GCH 论证所需的充分层",
+        "ja": "GCH の議論に必要な十分な段階"
+      },
+      "description": {
+        "en": "Adequate stages for the GCH argument",
+        "zh": "GCH 论证所需的充分层",
+        "ja": "GCH の議論に必要な十分な段階"
+      },
+      "order": 102,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "V.Hierarchy",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Stage",
+        "L.Hierarchy",
+        "L.Axioms.Basic",
+        "L.Coding.CodeSet",
+        "L.Definability",
+        "L.Coding.EnvironmentTower",
+        "L.Coding.SatisfactionGraphSet"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.GCH.AdequateStages.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.OmegaRecursion",
+      "title": {
+        "en": "ω-recursion inside the constructible universe",
+        "zh": "可构造宇宙中的 ω 递归",
+        "ja": "構成可能宇宙における ω 再帰"
+      },
+      "description": {
+        "en": "Iterating a definable step through ω",
+        "zh": "沿 ω 迭代可定义步骤",
+        "ja": "定義可能な操作を ω に沿って反復する"
+      },
+      "order": 103,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.Renaming",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Stage",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals",
+        "L.Axioms.Infinity",
+        "L.Recursion",
+        "L.Recursion.Graph",
+        "L.Coding.Model",
+        "L.Coding.Expressions"
+      ],
+      "routes": [
+        "gch-descriptions"
+      ],
+      "preview": false,
+      "page": "L.GCH.OmegaRecursion.html",
+      "anchor": ""
+    },
+    {
+      "id": "V.Collapse",
+      "title": {
+        "en": "The Mostowski collapse",
+        "zh": "Mostowski 塌缩",
+        "ja": "Mostowski 崩壊"
+      },
+      "description": {
+        "en": "The Mostowski collapse",
+        "zh": "Mostowski 塌缩",
+        "ja": "Mostowski 崩壊"
+      },
+      "order": 104,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "V.Presentation"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "V.Collapse.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.SkolemHull",
+      "title": {
+        "en": "Building and collapsing a Skolem hull",
+        "zh": "构造并塌缩 Skolem 壳",
+        "ja": "Skolem 包を構成して崩壊させる"
+      },
+      "description": {
+        "en": "Building and collapsing a Skolem hull",
+        "zh": "构造并塌缩 Skolem 壳",
+        "ja": "Skolem 包を構成して崩壊させる"
+      },
+      "order": 105,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Absoluteness",
+        "FOL.Manipulation.ConstantOccurrences",
+        "FOL.Semantics",
+        "FOL.Manipulation.ParameterAbstraction",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Manipulation.Renaming",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Collapse",
+        "V.Smallness",
+        "L.Axioms.Basic",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Ordinal.Linear",
+        "L.Rank",
+        "L.WellOrder.Base",
+        "L.Choice.StageOrders",
+        "L.Coding.CodeConstructibility"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.SkolemHull.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.HierarchyDescription",
+      "title": {
+        "en": "A Δ₀ description of the constructible hierarchy",
+        "zh": "可构造层级的 Δ₀ 描述",
+        "ja": "構成可能階層の Δ₀ 記述"
+      },
+      "description": {
+        "en": "A Δ₀ description of the constructible hierarchy",
+        "zh": "可构造层级的 Δ₀ 描述",
+        "ja": "構成可能階層の Δ₀ 記述"
+      },
+      "order": 106,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.LevyHierarchy",
+        "FOL.Manipulation.ConstantOccurrences",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals",
+        "L.Coding.Expressions",
+        "L.Coding.NumeralBound",
+        "L.Coding.CodeSet",
+        "L.Coding.Model",
+        "L.Coding.Quantification",
+        "L.Coding.CodeDomain",
+        "L.Coding.EnvironmentTower",
+        "L.Hierarchy",
+        "L.GCH.SkolemHull",
+        "L.Coding.SatisfactionGraphSet",
+        "L.GCH.SatisfactionDescription",
+        "L.GCH.DefinablePowerSetDescription",
+        "L.GCH.AdequateStages"
+      ],
+      "routes": [
+        "gch-descriptions",
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.HierarchyDescription.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.CondensationTransfer",
+      "title": {
+        "en": "Transferring structure through condensation",
+        "zh": "通过凝聚搬运结构",
+        "ja": "凝縮を通して構造を移す"
+      },
+      "description": {
+        "en": "Transferring structure through condensation",
+        "zh": "通过凝聚搬运结构",
+        "ja": "凝縮を通して構造を移す"
+      },
+      "order": 107,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.GCH.SkolemHull",
+        "L.GCH.HierarchyDescription",
+        "L.GCH.AdequateStages"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.CondensationTransfer.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.BelowSuccessorCardinal",
+      "title": {
+        "en": "Ordinals below a successor cardinal inject into its base",
+        "zh": "后继基数以下的序数单射到其基数",
+        "ja": "後続基数より小さい順序数をその基数へ単射する"
+      },
+      "description": {
+        "en": "Ordinals below a successor cardinal inject into its base",
+        "zh": "后继基数以下的序数单射到其基数",
+        "ja": "後続基数より小さい順序数をその基数へ単射する"
+      },
+      "order": 108,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Cardinal",
+        "L.DefinableInjection",
+        "L.InjectionComposition"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.BelowSuccessorCardinal.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.OrderType",
+      "title": {
+        "en": "Constructing order types inside L",
+        "zh": "在 L 内部构造序型",
+        "ja": "L の内部で順序型を構成する"
+      },
+      "description": {
+        "en": "Constructing order types inside L",
+        "zh": "在 L 内部构造序型",
+        "ja": "L の内部で順序型を構成する"
+      },
+      "order": 109,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Recursion",
+        "L.Recursion.Graph",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Injection",
+        "L.Cardinal",
+        "L.DefinableInjection",
+        "L.Mostowski"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.OrderType.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.CardinalRepresentative",
+      "title": {
+        "en": "Choosing a cardinal representative for an ordinal",
+        "zh": "为序数选取基数代表",
+        "ja": "順序数の基数代表を選ぶ"
+      },
+      "description": {
+        "en": "Choosing a cardinal representative for an ordinal",
+        "zh": "为序数选取基数代表",
+        "ja": "順序数の基数代表を選ぶ"
+      },
+      "order": 110,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Presentation",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Cardinal",
+        "L.WellOrder.Base",
+        "L.DefinableInjection",
+        "L.InjectionComposition"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.CardinalRepresentative.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.CardinalSquareLaw",
+      "title": {
+        "en": "The square law for infinite L-cardinals",
+        "zh": "L 中无穷基数的平方律",
+        "ja": "L の無限基数における平方律"
+      },
+      "description": {
+        "en": "The square law for infinite L-cardinals",
+        "zh": "L 中无穷基数的平方律",
+        "ja": "L の無限基数における平方律"
+      },
+      "order": 111,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "L.Choice.FirstIntersectionStage",
+        "V.Model",
+        "V.Presentation",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Ordinal.Linear",
+        "L.Ordinal.SquareLaw",
+        "L.WellOrder.Base",
+        "L.Axioms.Basic",
+        "L.Axioms.Infinity",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Injection",
+        "L.Cardinal",
+        "L.InjectionComposition",
+        "L.GCH.CardinalRepresentative",
+        "L.DefinableInjection",
+        "L.GCH.OrderType"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.CardinalSquareLaw.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.LeastWitnessMap",
+      "title": {
+        "en": "The least-witness map inside a constructible stage",
+        "zh": "可构造层内的最小见证映射",
+        "ja": "構成可能な段階における最小の証人の写像"
+      },
+      "description": {
+        "en": "Least witnesses form a definable map",
+        "zh": "最小见证构成可定义映射",
+        "ja": "最小の証人が定義可能な写像をなす"
+      },
+      "order": 112,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.Renaming",
+        "FOL.Semantics",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Axioms.Basic",
+        "L.Choice.StageOrders",
+        "L.Choice.InternalWellOrder",
+        "L.WellOrder.Base",
+        "L.DefinableInjection",
+        "L.GCH.CardinalSquareLaw",
+        "L.InjectionComposition"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.LeastWitnessMap.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.SuccessorIntoPowerSet",
+      "title": {
+        "en": "Injecting the successor cardinal into the power set",
+        "zh": "把后继基数单射到幂集",
+        "ja": "後続基数を冪集合へ単射する"
+      },
+      "description": {
+        "en": "Injecting the successor cardinal into the power set",
+        "zh": "把后继基数单射到幂集",
+        "ja": "後続基数を冪集合へ単射する"
+      },
+      "order": 113,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.ZFModel",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Axioms.Full",
+        "L.Cardinal",
+        "L.InjectionComposition",
+        "L.Coding.Model",
+        "L.Coding.Injection",
+        "L.GCH.BelowSuccessorCardinal",
+        "L.GCH.Assembly",
+        "L.DefinableInjection",
+        "L.GCH.OrderType"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.SuccessorIntoPowerSet.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.FiniteSequenceCoding",
+      "title": {
+        "en": "Coding finite sequences below an infinite ordinal",
+        "zh": "在无穷序数以下编码有限序列",
+        "ja": "無限順序数の下で有限列をコード化する"
+      },
+      "description": {
+        "en": "Coding finite sequences below an infinite ordinal",
+        "zh": "在无穷序数以下编码有限序列",
+        "ja": "無限順序数の下で有限列をコード化する"
+      },
+      "order": 114,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Infinity",
+        "L.Axioms.Full",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Injection",
+        "L.Coding.Environment",
+        "L.Coding.EnvironmentSet",
+        "L.Recursion",
+        "L.Cardinal",
+        "L.InjectionComposition",
+        "L.GCH.CardinalRepresentative",
+        "L.DefinableInjection",
+        "L.GCH.CardinalSquareLaw"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.FiniteSequenceCoding.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.StageCountingTools",
+      "title": {
+        "en": "The counting tools for infinite constructible stages",
+        "zh": "计数无穷可构造层的工具",
+        "ja": "無限な構成可能段階を数える道具"
+      },
+      "description": {
+        "en": "The counting tools for infinite constructible stages",
+        "zh": "计数无穷可构造层的工具",
+        "ja": "無限な構成可能段階を数える道具"
+      },
+      "order": 115,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Model",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Linear",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Axioms.Infinity",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Injection",
+        "L.Coding.Environment",
+        "L.Coding.EnvironmentSet",
+        "L.Choice.NameComparison",
+        "L.Choice.StageOrders",
+        "L.Choice.OrderTable",
+        "L.Choice.InternalWellOrder",
+        "L.WellOrder.Base",
+        "L.Recursion",
+        "L.Cardinal",
+        "L.InjectionComposition",
+        "L.DefinableInjection",
+        "L.GCH.CardinalSquareLaw",
+        "L.GCH.FiniteSequenceCoding",
+        "L.Ordinal.SquareLaw",
+        "L.Choice.FiniteStageOrders",
+        "L.GCH.OrderType"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.StageCountingTools.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.ConstructibleHull",
+      "title": {
+        "en": "Locating the hull and its collapse inside L",
+        "zh": "在 L 中定位 Skolem 壳及其塌缩",
+        "ja": "包とその崩壊を L の内部に置く"
+      },
+      "description": {
+        "en": "Locating the hull and its collapse inside L",
+        "zh": "在 L 中定位 Skolem 壳及其塌缩",
+        "ja": "包とその崩壊を L の内部に置く"
+      },
+      "order": 116,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.ConstantMapping",
+        "FOL.Manipulation.Relabelling",
+        "FOL.Manipulation.Renaming",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Presentation",
+        "V.Coding",
+        "V.Collapse",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Axioms.Infinity",
+        "L.Axioms.Numerals",
+        "L.Recursion",
+        "L.Recursion.Graph",
+        "L.Definability",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.Environment",
+        "L.Coding.EnvironmentSet",
+        "L.Coding.SatisfactionBridge",
+        "L.Coding.CodeSet",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.UniformSatisfaction",
+        "L.Choice.CanonicalNames",
+        "L.Choice.NameComparison",
+        "L.Choice.InternalWellOrder",
+        "L.Choice.StageOrders",
+        "L.WellOrder.Base",
+        "L.GCH.CardinalSquareLaw",
+        "L.GCH.OrderType",
+        "L.GCH.OmegaRecursion",
+        "L.GCH.SkolemHull",
+        "L.InjectionComposition",
+        "L.GCH.AdequateStages",
+        "L.Coding.SatisfactionGraphSet",
+        "L.GCH.CondensationTransfer",
+        "V.Model"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.ConstructibleHull.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.HullCounting",
+      "title": {
+        "en": "Counting a Skolem hull from a counted start",
+        "zh": "从已计数的起点计数 Skolem 壳",
+        "ja": "数えられた始集合から Skolem 包を数える"
+      },
+      "description": {
+        "en": "Counting a Skolem hull from a counted start",
+        "zh": "从已计数的起点计数 Skolem 壳",
+        "ja": "数えられた始集合から Skolem 包を数える"
+      },
+      "order": 117,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Absoluteness",
+        "FOL.Semantics",
+        "V.Hierarchy",
+        "V.Coding",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Axioms.Full",
+        "L.Axioms.Infinity",
+        "L.Axioms.Numerals",
+        "L.Coding.Model",
+        "L.Coding.Expressions",
+        "L.Coding.CodeConstructibility",
+        "L.Coding.Injection",
+        "L.Cardinal",
+        "L.InjectionComposition",
+        "L.DefinableInjection",
+        "L.GCH.LeastWitnessMap",
+        "L.GCH.CardinalSquareLaw",
+        "L.Stage",
+        "L.Coding.EnvironmentSet",
+        "L.GCH.AdequateStages",
+        "L.Coding.SatisfactionGraphSet",
+        "L.GCH.SkolemHull",
+        "L.GCH.ConstructibleHull",
+        "L.GCH.StageCountingTools",
+        "L.GCH.FiniteSequenceCoding"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.HullCounting.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.StageInjection",
+      "title": {
+        "en": "Injecting an infinite constructible stage into its index",
+        "zh": "把无穷可构造层单射到其指标",
+        "ja": "無限構成可能段階をその添字へ単射する"
+      },
+      "description": {
+        "en": "Injecting an infinite constructible stage into its index",
+        "zh": "把无穷可构造层单射到其指标",
+        "ja": "無限構成可能段階をその添字へ単射する"
+      },
+      "order": 118,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "FOL.Syntax",
+        "FOL.Manipulation.Renaming",
+        "FOL.Absoluteness",
+        "V.Hierarchy",
+        "V.Collapse",
+        "V.Model",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals",
+        "L.Stage",
+        "L.Cardinal",
+        "L.GCH.Assembly",
+        "L.InjectionComposition",
+        "L.GCH.CardinalRepresentative",
+        "L.DefinableInjection",
+        "L.GCH.SkolemHull",
+        "L.GCH.ConstructibleHull",
+        "L.GCH.CardinalSquareLaw",
+        "L.GCH.AdequateStages",
+        "L.GCH.StageCountingTools",
+        "L.GCH.HullCounting"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.StageInjection.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.BoundedSubset",
+      "title": {
+        "en": "Bounded subsets appear at controlled stages",
+        "zh": "有界子集落在受控层",
+        "ja": "有界部分集合が制御された段階に現れる"
+      },
+      "description": {
+        "en": "Bounded subsets appear at controlled stages",
+        "zh": "有界子集在受控层出现",
+        "ja": "有界部分集合が現れる段階を制御する"
+      },
+      "order": 119,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "FOL.ZFStructure",
+        "V.Hierarchy",
+        "L.Constructible",
+        "L.Ordinal",
+        "L.Ordinal.Stages",
+        "L.Axioms.Basic",
+        "L.Axioms.Numerals",
+        "L.Stage",
+        "L.Cardinal",
+        "L.GCH.Assembly",
+        "L.InjectionComposition",
+        "L.GCH.SkolemHull",
+        "L.GCH.CardinalSquareLaw",
+        "L.GCH.AdequateStages",
+        "L.GCH.StageCountingTools",
+        "L.GCH.StageInjection",
+        "L.GCH.OmegaRecursion",
+        "L.GCH.HullCounting"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.BoundedSubset.html",
+      "anchor": ""
+    },
+    {
+      "id": "L.GCH.Theorem",
+      "title": {
+        "en": "The constructible universe satisfies GCH",
+        "zh": "可构造宇宙满足 GCH",
+        "ja": "構成可能宇宙は GCH を満たす"
+      },
+      "description": {
+        "en": "The constructible universe satisfies GCH",
+        "zh": "可构造宇宙满足 GCH",
+        "ja": "構成可能宇宙は GCH を満たす"
+      },
+      "order": 120,
+      "stage": {
+        "en": "Proving GCH",
+        "zh": "证明 GCH",
+        "ja": "GCH の証明"
+      },
+      "human_reviewed": false,
+      "prerequisites": [
+        "Base.Prelude",
+        "Base.Classical",
+        "L.Model",
+        "L.GCH",
+        "L.GCH.Assembly",
+        "L.GCH.StageInjection",
+        "L.GCH.SuccessorIntoPowerSet",
+        "L.GCH.BoundedSubset"
+      ],
+      "routes": [
+        "hulls-and-counting"
+      ],
+      "preview": false,
+      "page": "L.GCH.Theorem.html",
+      "anchor": ""
+    }
+  ]
+}

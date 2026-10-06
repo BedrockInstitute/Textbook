@@ -1,0 +1,252 @@
+# Batch 1, review point A: code structure, names and chapter outlines
+
+Status 2026-10-06. Batch-1 code is in the overlay `dev/resizing/next/`, written
+as plain `.agda` without prose. Module paths match `src/`. Nothing in `src/` has
+been changed yet. In 1b each module becomes a trilingual `.lagda.md` in `src/`,
+written following `dev/resizing/craft-base-classical-choice.md`.
+
+## 1. Verification of 1a
+
+| Check | Command | Result |
+| --- | --- | --- |
+| New Base modules | `dev/resizing/next/check-new.sh Base/InternalClassical.agda` | exit 0 (Null → Sheaf → InternalClassical) |
+| New FOL modules | `check-new.sh FOL/Hyperdoctrine.agda` | exit 0, 1.75 s |
+| Whole book through the overlay | `dev/resizing/next/typecheck-next.sh Frontier.agda 420` | exit 0, **223.13 s**, peak RSS **1.57 GB** (1,567,506,432 B) |
+| Same route, unchanged book (control) | same | 208.68 s, 1.79 GB |
+
+- **What the whole-book run includes.** The overlay replaces `FOL.ZFStructure`,
+  `V.Model` (choice parts removed) and `Origin` (new Theorem 0, no Theorem 2).
+  It adds `Base.Null`, `Base.Sheaf`, `Base.InternalClassical`,
+  `FOL.Substitution` and `FOL.Hyperdoctrine`.
+- **Time.** The +14 s over the control covers the five new modules plus a
+  fresh recheck of everything downstream of `FOL.ZFStructure`.
+- **Memory.** Peak RSS is lower than the control's, within the ~17 % spread
+  the handbook records above 1 GB (H-14).
+- **Hygiene.** No postulates, holes or termination pragmas. No LEM or choice in
+  any new module. `ΩResizing` appears only as a module parameter
+  (`Base.InternalClassical`).
+
+## 2. Chapter map of batch 1
+
+Names follow the decisions of 2026-10-06:
+
+- `♯` marks the sheaf layer;
+- `ᶜ` stays the class marker;
+- `𝔅` is the universe of sheaves;
+- the `ᴴ` superscript marks hyperdoctrine fibre operations;
+- the `ˢ` superscript marks truth-value-object fields, alongside `∈ˢ` and `≈ˢ`.
+
+| Order | Module | Proposed title (en / zh / ja) | Status after batch 1 |
+| --- | --- | --- | --- |
+| 0 | `Origin` | unchanged | rewritten parts, `human_reviewed: false` |
+| 1 | `Base.Prelude` | unchanged | unchanged (see §4) |
+| 2 | `Base.Impredicativity` | unchanged | unchanged, stays reviewed |
+| (none) | `Base.Classical` (old, LEM) | unchanged | kept until the stage-2 cutover |
+| 3 | `Base.Null` (new) | Dense and null propositions / 稠密命题与零化命题 / 稠密な命題と零化命題 | new |
+| 3′ | `Base.Sheaf` (new) | Sheaves / 层 / 層 | new |
+| 3″ | `Base.InternalClassical` (new) | Internal classical logic / 内部经典逻辑 / 内部の古典論理 | new; takes chapter 3's place at cutover |
+| 4 | `Base.Choice` | (none) | deleted (§6) |
+| 5 | `FOL.Syntax` | unchanged | unchanged, stays reviewed |
+| 5′ | `FOL.Substitution` (new) | Substitution / 代换 / 代入 | new |
+| 5″ | `FOL.Hyperdoctrine` (new) | First-order hyperdoctrines / 一阶超学说 / 一階ハイパードクトリン (translations pending) | new; translations need glossary research |
+| 6 | `FOL.ZFStructure` | unchanged | extended, `human_reviewed: false` |
+
+## 3. Outlines
+
+Common frame for every chapter (craft §8 Frame and Do 1–3):
+- an opening distinction followed by a one-sentence plan;
+- the inherited questions, as bullets ending in "?";
+- `##` sections in the order notion → construction → theorem → Recap;
+- every declaration under a localized statement label;
+- helpers in a `private module` fold;
+- the assumption used in exactly one announced place.
+
+### Base.Null (no axioms)
+
+- **Opening.** Classical rules are sound for hProp-valued semantics only under
+  LEM. Some propositions nevertheless behave classically without any axiom:
+  those closed under gluing along dense propositions. Plan: define them, show
+  they are closed under the logical operations, and construct their existential.
+  - Adapted from old Classical L20–29: why the foundation stays constructive.
+- **## Dense propositions.** `isDense P = ⟨ ¬ ¬ P ⟩` (Definition). The
+  existing hProp negation is reused; no new symbol.
+- **## Null propositions.**
+  - `isNull`, `isPropIsNull`, `hProp♯`, `isSetHProp♯`, `hProp♯≡`.
+  - **Lemma** `stable→null`.
+  - **Construction** (closure, one label, bulleted): `nullΠ`, `null⊓`,
+    `null⇒`, `null⊥`, `null¬`.
+  - **Table** of what is null and why, after the craft's three-row data
+    table.
+- **## Null propositions form a sheaf of truth values.** **Construction**
+  `glue♯`, `glue♯-β`, `sep♯`.
+  - Figure candidate: `fig-classical-roundtrips` adapted to "glue then
+    restrict".
+- **## The sheaf existential.**
+  - The data type `∥_∥♯[_]` (constructors `∣_∣♯`, `squash♯`, `dense♯`), with
+    `∥_∥♯ₚ`, `isNull∥∥♯`.
+  - **Construction** `rec♯`, `bind♯`, `map♯`.
+  - **Lemma** `∥∥♯→¬¬`.
+  - Figure candidate: `fig-choice-truncation` triangle with a null target, to
+    show elimination into null propositions.
+- **## The connectives of the sheaf logic.**
+  - `Ω♯ ℓ = hProp♯ ℓ (ℓ-suc ℓ)`, together with the level remark.
+  - **Construction** `_∧♯_ _∨♯_ _⇒♯_ ⊥♯ ¬♯_ ∃♯ ∀♯`.
+- **## Recap.** Points to the next chapter only.
+
+### Base.Sheaf (univalence, no axioms)
+
+- **Opening.** Null propositions are the propositional case of a notion that
+  applies to every type. Plan: define sheaves, show that sheaves form a sheaf,
+  and sheafify.
+- **## Sheaves.**
+  - `isSheaf`, `isPropIsSheaf`.
+  - **Construction** `glueSheaf`, `glueSheaf-β`, `sepSheaf`.
+  - **Lemma** `isSheafΠ`.
+  - **Proposition** `null→isSheaf` / `isSheaf→null` (propositions).
+- **## The universe of sheaves.**
+  - `𝔅 ℓ₀ ℓ`, `glue𝔅`.
+  - **Theorem** `isSheaf𝔅`: gluing is a Π over the dense proposition, and the
+    β rule and uniqueness come from `ua`.
+  - Figure: a factorization triangle (craft Don't 6: a triangle, not a padded
+    square).
+- **## Sheafification.**
+  - The data type `♯[_]` (`η glue glue-β sep trunc`).
+  - **Lemma** `isSheaf♯`.
+  - **Theorem** `ext♯` (universal property).
+- **## Classical case distinction.**
+  - `decProp`, `denseDec` (⟨P⟩ ⊎ ¬P is dense, constructively).
+  - **Construction** `caseSheaf` with `caseSheaf-yes` / `caseSheaf-no`.
+  - Reflection after the proof: why this does not decide P (craft Do 8).
+- **## Recap.**
+
+### Base.InternalClassical (parameter: resizing)
+
+- **Opening.** External LEM is not assumed anywhere in the book. Inside the
+  sheaf layer, classical logic holds once propositions can be resized. Plan:
+  show that null equals stable, internalize excluded middle, and extract unique
+  elements.
+  - Diaconescu is mentioned in one paragraph as historical motivation for why
+    neither LEM nor choice is assumed globally (craft §8, "worth adapting").
+- **## Resizing and stability.** `module Classical (r : Resizing ℓ₁ ℓ₀)`.
+  - **Lemma** `null→stable`.
+  - **Proposition** `stable↔null`.
+  - **Lemma** `¬¬→∥∥♯`.
+  - The pattern "the assumption has only one remaining role" (craft P5 and
+    Classical L351–363): resizing enters only in the dense proposition `R`.
+- **## Excluded middle inside.** **Theorem** `excluded-middle`. **Corollary**
+  `byCases`.
+  - Table: external LEM / internal `∥ P ⊎ ¬P ∥♯` / ¬¬-stability, and what each
+    supplies (craft checklist 17).
+- **## Definite description in sheaves.** **Theorem** `extract`.
+  - Figure candidate: the gluing `y₀ = glueSheaf R dR pick`.
+- **## Theorem 0.** `module _ (Ωr : ΩResizing (ℓ-suc ℓ) ℓ)`:
+  `internal-excluded-middle`, `internal-double-negation`.
+- **## Recap.**
+
+### FOL.Substitution (new)
+
+- **Opening.** Reindexing formulas along term substitutions; what the semantics
+  needs from syntax.
+- **Contents.** **Construction** `Subst`, `_⟨_⟩ₜ`, `ids`, `_⨾_`, `wkₜ`, `wk`,
+  `⇑`, `pair`; **Lemma** `wk-lift`, `pair-⨾`; **Definition** `_⟪_⟫`.
+- **Overlap.** `FOL.Manipulation.Renaming` overlaps with this chapter. It is a
+  W6.5 restructuring candidate, not part of batch 1.
+
+### FOL.Hyperdoctrine (new)
+
+- **Opening.** One semantic interface for all the truth-value worlds used in
+  the book (hProp, null propositions, and later Boolean-valued ones). Plan:
+  define the interface, interpret formulas, and transport satisfaction along
+  morphisms.
+- **## Fibres and reindexing.** The record `Hyperdoctrine`. Its fields are
+  grouped into Constructions: order, connectives, reindexing laws, quantifiers
+  with Beck–Chevalley, atoms.
+- **## Interpretation.** `⟦_⟧ᴴ`, `atom`, `bound`. **Theorem** `sub-lemma`.
+- **## Definable predicates.** `Definable`, `Def.*`.
+- **## Fibre algebra.** `frobenius`, `distrib`, `¬¬-elim`, `∀≡¬∃¬`.
+- **## Morphisms and preservation.**
+  - `Morphism`, `Obligation`.
+  - **Theorem** `preservation`, together with the one-sided version.
+  - `∀-from-∃`.
+  - **Theorem** `Elementary.elementary` (Tarski–Vaught).
+- **## Example.** `TwoElement.two`.
+- **## Recap.** The semantic instances follow in the structure chapter.
+
+### FOL.ZFStructure (extended; existing sections unchanged)
+
+The existing sections stay: carrier, `ZFStructureₕ`, `hPropView`, `_↾_`. New
+sections follow:
+
+- **## Truth-value objects.** The record `TruthValues S Ω ℓT`, with fields
+  `⟨_⟩ᵗ`, `⊤ˢ ⊥ˢ _∧ˢ_ _∨ˢ_ _⇒ˢ_ ∃ˢ ∀ˢ` and their introduction and elimination
+  laws, and `isClassical`. **Example** `hPropTruth`.
+- **## Membership for any truth values.** `TruthView` (`_∈ᵗ_`, `Transitive`).
+- **## The semantic hyperdoctrine.** `Semantic.hyperdoctrine`,
+  `Semantic.boolean`.
+- **Placement.** These sections sit before the module-level
+  `open ZFStructure using ( S; isSetS )`. That `open` would otherwise make `S`
+  ambiguous.
+
+### Origin
+
+- **Preface.** Gains the charter's core paragraph (draft in the plan, §1.4).
+- **Milestones.**
+  - **Theorem 0**: `internal-excluded-middle` and `internal-double-negation`,
+    under `ΩResizing`.
+  - **Theorem 1**: `V⊨ZF` (unchanged in batch 1).
+  - **Theorems 2 and 3**: `L⊨ZFC` and `L⊨GCH` (renumbered, LEM until cutover).
+  - Theorem 2 (`V⊨ZFC`) and `SetChoice→LEM` / `LEM→ΩResizing` are removed.
+
+## 4. Base.Prelude under the agreed principle
+
+| Cubical name | Base modules using it | Decision |
+| --- | --- | --- |
+| `isPropΠ3`, `isSetΣ` | Null only | local import |
+| `isProp→PathP`, `fromPathP`, `substRefl`, `isProp→SquareP`, `isPropΠ2`, `isEquiv`, `isPropIsEquiv`, `invIsEq`, `secIsEq`, `retIsEq`, `invEquiv`, `isoToIsEquiv`, `ua` | Sheaf only | local import |
+
+Impredicativity and the old Classical import no Cubical names locally. The
+Choice imports (set quotients) disappear with the chapter. **Result: batch 1
+adds nothing to Prelude.** The usage-count pass for names used outside Base
+happens in stage 3, as planned.
+
+## 5. Questions for the owner
+
+1. Module names: `Base.Null`, `Base.Sheaf`, `Base.InternalClassical`,
+   `FOL.Substitution`, `FOL.Hyperdoctrine`.
+2. Titles in the table above, especially the Chinese and Japanese renderings
+   of hyperdoctrine, null proposition and sheaf existential. Glossary research
+   comes first in 1b.
+3. Notation:
+   - `isDense`, `hProp♯`, `Ω♯`, `∥_∥♯[_]` and `♯[_]`;
+   - the `ᴴ` fibre operators;
+   - `TruthValues` with `⟨_⟩ᵗ` and the `ˢ` operators;
+   - `act` for a morphism's action.
+4. Whether `FOL.ZFStructure` should receive the truth-value and semantic
+   sections. The alternative is a separate new chapter, which would leave
+   `FOL.ZFStructure` reviewed and untouched. The milestone gate then needs
+   that chapter consumed elsewhere; `FOL.Semantics` would import it in stage 2,
+   but in batch 1 it would be unconsumed.
+
+## 6. Housekeeping for deleting Base.Choice (applied in 1b)
+
+These references must change together (craft §8, "Housekeeping"):
+
+- **Book sources.** `src/Origin.lagda.md`; `src/V/Model.lagda.md` (the choice
+  section and its prose); `src/README.md:34`; the margin note in
+  `src/Base/Prelude.lagda.md:150–182` (link to Base.Classical stays until
+  cutover).
+- **Catalog, routes and glossary.**
+  - `site/reading-catalog.json` (chapters and route `common-foundations`);
+  - `site/glossary.toml` (`introduced_in = "Base.Choice"`: set-valued choice
+    and set quotient; still matched in `L.Choice/*` and
+    `L.GCH.CardinalSquareLaw`, so re-home or delete);
+  - `site/host-lem-inventory.json` (unaffected, since Base is not scanned).
+- **Style and figure specs.** `site/STYLE-i18n.md` (Diaconescu label example,
+  strict-chapter list, `fig-lower-set-choice` layout example);
+  `site/static/bedrock-diagrams.css` (the `choice-*` rules).
+- **Tests.** `scripts/tests/serve-boilerplate-regression.py:48`
+  (`zh/Base.Choice.html`); `scripts/tests/test_lint_prose.py:52`.
+- **Outcrop submodule.** `outcrop/docs/RENDERER-MARKDOWN.md:287` and
+  `outcrop/docs/RENDERER-RECIPES.md` (first-use links to Base.Choice). Changing
+  these requires an Outcrop commit before the Bedrock pointer update. I propose
+  re-pointing the examples to another chapter in 1b.

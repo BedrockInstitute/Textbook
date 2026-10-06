@@ -10,8 +10,10 @@ Bedrock is a trilingual mathematics textbook and a machine-checked development
 of set theory in Cubical Agda. The constructible universe satisfies ZFC and GCH:
 `L⊨ZFC` in `src/L/Model.lagda.md` and `L⊨GCH` in
 `src/L/GCH/Theorem.lagda.md` each require only `LEM (ℓ-suc ℓ)`, besides
-their universe parameter. Both are re-exported by `src/Origin.lagda.md`.
-Preserve their statements, assumptions, safety and opacity boundaries.
+their universe parameter. `src/Origin.lagda.md` re-exports Theorems 0–4 as they
+stand on `main`. Preserve their statements, assumptions, safety and opacity
+boundaries, except for the assumption changes made by the approved
+`research/resizing` refactor (see "Branches and worktrees").
 
 The interactive website uses Outcrop, pinned in the `outcrop/` Git submodule.
 Outcrop Core is the reusable document engine; Outcrop Site is the complete
@@ -39,6 +41,39 @@ Read the relevant specifications before changing an area:
 | Compiler instrumentation and environment | `outcrop/docs/AGDA.md`, `site/AGDA-ENVIRONMENT.md`, `site/agda-libraries.json` |
 | Checks, caches and deployment | `Makefile`, `.github/workflows/ci.yml`, `.github/workflows/README.md` |
 | Licensing | `REUSE.toml`, `NOTICE`, `LICENSES/` |
+
+## Branches and worktrees
+
+Several lines of work run in separate Git worktrees. Each has its own `_build/`
+(compiler install, interfaces and logs) and needs `git submodule update --init
+--recursive`. Hooks and the two-Agda-process cap are shared by the whole
+machine. `.worktrees/` is excluded locally, not ignored by the repository.
+
+- `main`: the published book.
+- `research/resizing` (`.worktrees/resizing`): the LEM-free categorical
+  refactor.
+  - **Target.** The metatheory assumes only `ΩResizing (ℓ-suc ℓ) ℓ`, with no
+    LEM and no choice. Classical logic holds inside the universe of
+    ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
+    interface.
+  - **Staging.** Human-reviewed foundation chapters come first. Old and new
+    chapters coexist until a single cutover, after which the old
+    `Base.Classical` is removed.
+  - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
+  - **New code.** It adds no LEM or choice.
+  - **Records.** The untracked prototype and research notes are under
+    `dev/resizing/`. Lasting decisions are promoted to `site/` when adopted.
+- `research/forcing` (`.worktrees/forcing-k10-k11-review-20261003`): the
+  forcing development. Its own instructions are `research/forcing/AGENTS.md`
+  on that branch. It builds on `LEM (ℓ-suc ℓ)`, and hundreds of its modules
+  import `Base.Classical`. This does not block `research/resizing`: once the
+  new foundation is in place and the forcing branch is stable, forcing is
+  migrated onto the new foundation in the same way `main` is migrated now.
+- `internal-logic-milestones`: a one-off research archive of earlier
+  double-negation and internal-classicality investigations
+  (`dev/INTERNAL-CLASSICALITY.md`, `dev/double-negation/`). Consult it as
+  reference only. It is intentionally left as is, with no merge or retirement
+  planned.
 
 Developer documentation is English. Reader-facing exposition and interface copy
 are English, Chinese and Japanese. Do not infer present progress from dated
@@ -92,10 +127,16 @@ make serve
 ```
 
 - `make check` runs pure typechecking, source/prose/terminology/figure/route/
-  chapter/i18n gates, reusable site lint and unit tests. It does not build or
-  browser-test the website.
-- `make milestone-lint` additionally verifies the Origin import closure. It runs
-  in pre-push/CI, not as part of the ordinary pre-commit gate.
+  chapter/i18n gates, the host-LEM inventory gate, reusable site lint and unit
+  tests. It does not build or browser-test the website.
+  - The host-LEM gate is `scripts/gate/check-host-lem.py` with
+    `site/host-lem-inventory.json`.
+  - A LEM-free port drives direct uses to zero.
+  - Never edit the inventory to hide a use.
+- `make milestone-lint` additionally verifies the Origin import closure. Every
+  definition must reach Origin, so a newly added chapter must be consumed by
+  Origin's closure in the same change. It runs in pre-push/CI, not as part of
+  the ordinary pre-commit gate.
 - `make site` produces compiler highlighting and semantic data, then the full
   trilingual site. `make site-render SITE_OUT=...` only rerenders from existing
   backend data; it is insufficient after a change that invalidates that data.
@@ -134,6 +175,11 @@ Core integration tools, not a third product layer or mandatory render dependency
 Bedrock supplies its library lock, entry, flags, resource/cache choices and proof
 gates; do not bring generic mechanism copies back into `tools/` or `scripts/`.
 
+Read `dev/cubical-agda-performance.md` (the Cubical Agda performance handbook,
+with rule IDs) before any Agda performance work or large refactor. Budget every
+check from the cold-check rate and treat an overrun as a defect, not a reason to
+wait longer.
+
 For comparable performance use `make typecheck-cold`: one process, pure Agda,
 Cubical interfaces retained. `typecheck-cold-parallel` is an operational measure,
 not that baseline. `html-cold` also produces highlighting and expression traces.
@@ -146,8 +192,9 @@ local pure-check baseline or clear another agent's active cache.
 Read the actual definition whenever an explanation depends on it, and inspect
 real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
-unsolved metas or holes into work reported as complete. Preserve classical
-assumptions as explicit parameters, never new ambient axioms.
+unsolved metas or holes into work reported as complete. Keep every metatheoretic
+assumption (`LEM` on `main`; only `ΩResizing` in `research/resizing` code) an
+explicit module parameter, never an ambient axiom.
 
 A prose-only edit preserves the concatenated Agda code lines, including
 indentation. Split fences only at valid boundaries. A specifically authorized
@@ -189,7 +236,9 @@ The established conventions include:
   this wording for unrelated prose to bypass lint. Other inline LaTeX requires
   explicit human approval recorded in `site/inline-latex-approvals.json` against
   its exact source-context fingerprint. Do not automatically approve old usage.
-  The first four chapters remain strict. Explicit `temporary` records for later
+  The strict chapters are those listed in `site/STYLE-i18n.md` (at present
+  the first four). Update that list together with the catalog when chapters
+  are retired or replaced. Explicit `temporary` records for later
   chapters apply only while the catalog's `human_reviewed` flag is false. Text
   edits and bulk replacements remain allowed; changing the flag to true ends
   the allowance. Resolve the inline LaTeX or obtain explicit approvals before
@@ -206,7 +255,12 @@ The established conventions include:
 
 Preserve the parallel reading routes. Do not rename or restructure mathematical
 modules merely to simplify website implementation. Human-review badges are
-changed only on explicit human editorial approval, not after automated checks.
+set to true only on explicit human editorial approval, not after automated
+checks.
+- When an approved plan substantively rewrites a reviewed chapter, the change
+  sets its `human_reviewed` to false, and only the user sets it back to true.
+- Retiring or replacing a chapter also updates its routes, tests, glossary
+  introductions and term anchors.
 
 The detailed literary audit is supplemental, not a declaration that the book is
 finished. Recompute it when resuming literary work:
