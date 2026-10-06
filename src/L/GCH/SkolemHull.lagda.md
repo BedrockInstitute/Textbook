@@ -766,8 +766,8 @@ The induction now runs through the ten clauses, and it starts where the hypothes
     agree : Agree g
     agree n (t ∈̇ u) δ = at∈ n t u δ
     agree n (t ≐ u) δ = at≐ n t u δ
-    agree n (φ ∧̇ ψ) δ = cong₂ _⊓_ (agree n φ δ) (agree n ψ δ)
-    agree n (φ ∨̇ ψ) δ = cong₂ _⊔_ (agree n φ δ) (agree n ψ δ)
+    agree n (φ ∧̇ ψ) δ = cong₂ _∧_ (agree n φ δ) (agree n ψ δ)
+    agree n (φ ∨̇ ψ) δ = cong₂ _∨_ (agree n φ δ) (agree n ψ δ)
 ```
 
 <!--en-->
@@ -2421,7 +2421,7 @@ Separation forms the set of exactly those members of `πX` that are ordinals. Th
 
 ```agda
     β-sep : Σ[ s ∶ S ]
-              (∀ y → (y ∈ˢ s) ≡ ((y ∈ˢ C.πX) ⊓ ((y ∷ []) ⊨ₚ isOrdAt)))
+              (∀ y → (y ∈ˢ s) ≡ ((y ∈ˢ C.πX) ∧ ((y ∷ []) ⊨ₚ isOrdAt)))
     β-sep = separateFromSmall C.πX (λ y → (y ∷ []) ⊨ₚ isOrdAt)
               (λ y → D0.Δ₀-small Δ₀-isOrdAt (y ∷ []))
 ```
@@ -2448,7 +2448,7 @@ Membership in `β` is equivalent to membership in `πX` together with satisfacti
 <!--/-->
 
 ```agda
-    β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ⊓ ((y ∷ []) ⊨ₚ isOrdAt))
+    β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ∧ ((y ∷ []) ⊨ₚ isOrdAt))
     β-spec = β-sep .snd
 ```
 
@@ -2787,7 +2787,7 @@ Consequently, membership in the starting set splits into two cases: a point belo
 
 ```agda
   X-mem : (z : S) → ⟨ z ∈ˢ X ⟩
-        → ⟨ (z ∈ˢ Lset α) ⊔ (z ∈ˢ ⁅ x ⁆s) ⟩
+        → ⟨ (z ∈ˢ Lset α) ∨ (z ∈ˢ ⁅ x ⁆s) ⟩
   X-mem = cup-out (Lset α) ⁅ x ⁆s
 ```
 

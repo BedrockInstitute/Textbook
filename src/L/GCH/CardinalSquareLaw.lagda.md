@@ -257,7 +257,7 @@ The describing condition of the product says that both coordinates are members o
 
 ```agda
           ((var (suc zero) ∈̇ con K) ∧̇ (var zero ∈̇ con K))
-          (λ x y → (x .fst ∈ˢ K .fst) ⊓ (y .fst ∈ˢ K .fst))
+          (λ x y → (x .fst ∈ˢ K .fst) ∧ (y .fst ∈ˢ K .fst))
           (λ x y e h → h) (λ x y e h → h)
 ```
 
@@ -686,7 +686,7 @@ The host reading adds membership in `P` on both sides, conjoined with the order 
 <!--/-->
 
 ```agda
-          (λ p q → (p .fst ∈ˢ P .fst) ⊓ ((q .fst ∈ˢ P .fst) ⊓ (Lt (p .fst) (q .fst) , squash₁)))
+          (λ p q → (p .fst ∈ˢ P .fst) ∧ ((q .fst ∈ˢ P .fst) ∧ (Lt (p .fst) (q .fst) , squash₁)))
           (λ p q e h → h .fst , h .snd .fst , lt-out (suc zero) zero (q ∷ p ∷ e ∷ []) (h .snd .snd))
           (λ p q e h → h .fst , h .snd .fst , lt-in (suc zero) zero (q ∷ p ∷ e ∷ []) (h .snd .snd))
 ```

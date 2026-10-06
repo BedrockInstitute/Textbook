@@ -1951,7 +1951,7 @@ The separation specification is the usable characterization of membership: a can
 
 ```agda
     codeOrder-mem : (z : S) → (z ∈ˢ codeOrder)
-                  ≡ ((z ∈ˢ pairsBound .fst) ⊓ ((z ∷ []) ⊨ Cond₀))
+                  ≡ ((z ∈ˢ pairsBound .fst) ∧ ((z ∷ []) ⊨ Cond₀))
     codeOrder-mem = hasSeparationL (pairsBound .fst) Cond₀ .fst .snd
 ```
 

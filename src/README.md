@@ -73,8 +73,8 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `⟨_⟩` | the underlying type of | ① | `Base.Prelude` (re-export) | `\<` `\>` |
 | `⊥*` | lifted empty type | ① | `Base.Prelude` (re-export) | `\bot` `*` |
 | `∈ᶜ` | class membership | ① | `Base.Prelude` (re-export) | `\in` `\^c` |
-| `⊓` | and (meet) | ① | `Base.Prelude` (re-export) | `\glb` |
-| `⊔` | or (join) | ① | `Base.Prelude` (re-export) | `\lub` |
+| `∧` | and (meet) | ① | `Base.Prelude` (re-export) | `\and` |
+| `∨` | or (join) | ① | `Base.Prelude` (re-export) | `\or` |
 | `⇒` | implies | ① | `Base.Prelude` (re-export) | `\=>` |
 | `¬` | not | ① | `Base.Prelude` (re-export) | `\neg` |
 | `⊤` | true | ① | `Base.Prelude` (re-export) | `\top` |

@@ -263,18 +263,18 @@ record isZFModel : Type (ℓ-suc ℓ) where
 ```
 
 <!--en-->
-Reading each class back into words recovers the textbook statements. Nothing realizes `⊥`, so the empty set is the unique set realizing the constantly-false class. The pair of `a` and `b` realizes the class of sets structurally equal to `a` or to `b`, joined by the direct `hProp` disjunction `⊔`{.Agda}. The union of `a` realizes the class of sets `x` that are members of some member `y` of `a`, conjoined by `⊓`{.Agda} and existentially gathered by `∃[ x ] P x`{.Agda}. Separation, the first formula-consuming field, keeps exactly those members `x` of `a` satisfying `φ`: the class is the conjunction of membership in `a` with the satisfaction of `φ` at the one-element environment `x ∷ []`, whose single entry fills the only free-variable slot of a `Formula S 1`.
+Reading each class back into words recovers the textbook statements. Nothing realizes `⊥`, so the empty set is the unique set realizing the constantly-false class. The pair of `a` and `b` realizes the class of sets structurally equal to `a` or to `b`, joined by the direct `hProp` disjunction `∨`{.Agda}. The union of `a` realizes the class of sets `x` that are members of some member `y` of `a`, conjoined by `∧`{.Agda} and existentially gathered by `∃[ x ] P x`{.Agda}. Separation, the first formula-consuming field, keeps exactly those members `x` of `a` satisfying `φ`: the class is the conjunction of membership in `a` with the satisfaction of `φ` at the one-element environment `x ∷ []`, whose single entry fills the only free-variable slot of a `Formula S 1`.
 <!--zh-->
-把每个类读回自然语言，教科书的陈述一一重现。没有谁实现 `⊥`，所以空集就是实现恒假类的唯一集合。`a` 与 `b` 的配对实现「与 `a` 结构相等或与 `b` 结构相等」的类，用 `hProp` 上直接的析取 `⊔`{.Agda} 连接。`a` 的并实现那些 `x`：存在 `a` 的元素 `y` 使 `x` 属于 `y`，用 `⊓`{.Agda} 合取、`∃[ x ] P x`{.Agda} 存在聚合。分离是第一个消费公式的字段，恰好留下 `a` 中满足 `φ` 的元素 `x`：该类是「属于 `a`」与「`φ` 在单元素环境 `x ∷ []` 下满足」的合取，这个环境的唯一一项填入 `Formula S 1` 唯一的自由变元槽。
+把每个类读回自然语言，教科书的陈述一一重现。没有谁实现 `⊥`，所以空集就是实现恒假类的唯一集合。`a` 与 `b` 的配对实现「与 `a` 结构相等或与 `b` 结构相等」的类，用 `hProp` 上直接的析取 `∨`{.Agda} 连接。`a` 的并实现那些 `x`：存在 `a` 的元素 `y` 使 `x` 属于 `y`，用 `∧`{.Agda} 合取、`∃[ x ] P x`{.Agda} 存在聚合。分离是第一个消费公式的字段，恰好留下 `a` 中满足 `φ` 的元素 `x`：该类是「属于 `a`」与「`φ` 在单元素环境 `x ∷ []` 下满足」的合取，这个环境的唯一一项填入 `Formula S 1` 唯一的自由变元槽。
 <!--ja-->
-それぞれのクラスを自然言語に読み戻すと、教科書の言明がそのまま現れる。`⊥` を実現するものはないので、空集合とは恒偽のクラスを実現する一意な集合である。`a` と `b` の対は、「`a` と構造的に等しいか `b` と構造的に等しい」というクラスを実現し、`hProp` 上の直接の選言 `⊔`{.Agda} で結ばれる。`a` の和集合は、「`a` のある要素 `y` に属する」という形の `x` のクラスを実現し、`⊓`{.Agda} で連言し、`∃[ x ] P x`{.Agda} で存在的に集める。分出は最初の論理式を受け取るフィールドで、`a` の要素のうち `φ` を満たすものをちょうど残す。クラスは「`a` への所属」と「論理式 `φ` が一要素の環境 `x ∷ []` で充足されること」の連言であり、この環境の唯一の項が `Formula S 1` の唯一の自由変数の枠を埋める。
+それぞれのクラスを自然言語に読み戻すと、教科書の言明がそのまま現れる。`⊥` を実現するものはないので、空集合とは恒偽のクラスを実現する一意な集合である。`a` と `b` の対は、「`a` と構造的に等しいか `b` と構造的に等しい」というクラスを実現し、`hProp` 上の直接の選言 `∨`{.Agda} で結ばれる。`a` の和集合は、「`a` のある要素 `y` に属する」という形の `x` のクラスを実現し、`∧`{.Agda} で連言し、`∃[ x ] P x`{.Agda} で存在的に集める。分出は最初の論理式を受け取るフィールドで、`a` の要素のうち `φ` を満たすものをちょうど残す。クラスは「`a` への所属」と「論理式 `φ` が一要素の環境 `x ∷ []` で充足されること」の連言であり、この環境の唯一の項が `Formula S 1` の唯一の自由変数の枠を埋める。
 <!--/-->
 
 ```agda
-    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)))
-    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)))
+    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)))
+    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)))
     hasSeparation  : (a : S) (φ : Formula S 1)
-                   → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))
+                   → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)))
     hasReplacement : (a : S) (φ : Formula S 2)
 ```
 
@@ -288,7 +288,7 @@ Replacement is the longest field and carries a hypothesis of its own. It takes a
 
 ```agda
                    → ((x : S) → ⟨ x ∈ˢ a ⟩ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩))
-                   → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ)))
+                   → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ)))
     hasPower       : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 ```
 
@@ -325,11 +325,11 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 <!--/-->
 
 <!--en-->
-Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ⊔ (x ≈ˢ b)` for every `x`.
+Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ∨ (x ≈ˢ b)` for every `x`.
 <!--zh-->
-在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ⊔ (x ≈ˢ b)`。
+在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ∨ (x ≈ˢ b)`。
 <!--ja-->
-record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ⊔ (x ≈ˢ b)` に等しいことである。
+record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ∨ (x ≈ˢ b)` に等しいことである。
 <!--/-->
 
 ```agda
@@ -339,7 +339,7 @@ record の中では、各フィールドに `℩` を適用することで演算
   pair : S → S → S
   pair a b = ℩ (hasPair a b)
 
-  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)) (pair a b)
+  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)) (pair a b)
 ```
 
 <!--en-->
@@ -361,18 +361,18 @@ The union operation `⋃ a` extracts the union certificate of `a`, and binary un
 ```
 
 <!--en-->
-Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
+Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
 <!--zh-->
-分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
+分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
 <!--ja-->
-分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
+分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
 <!--/-->
 
 ```agda
   separate : (a : S) → Formula S 1 → S
   separate a φ = ℩ (hasSeparation a φ)
 
-  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)) (separate a φ)
+  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)) (separate a φ)
   separate-spec a φ = ℩-spec (hasSeparation a φ)
 
   𝒫 : S → S
@@ -405,18 +405,18 @@ Binary intersection is deliberately **not** a field. The two-symbol formula `var
 <!--/-->
 
 <!--en-->
-The definition is one line of applied syntax: `a ∩ b` separates `a` along the formula whose only content is the atomic membership statement `var zero ∈̇ con b`. Because the constant `b` denotes itself under the interpretation `id`{.Agda}, satisfying that formula at the environment `x ∷ []` reduces, by the defining clauses of satisfaction, to the truth value `x ∈ˢ b`. The specification theorem is then the separation specification at this particular formula, unchanged: membership in the intersection is the conjunction `x ∈ˢ a ⊓ x ∈ˢ b`. No new axiom and no new existence proof are spent; a two-symbol formula already names a host predicate that separation can realize.
+The definition is one line of applied syntax: `a ∩ b` separates `a` along the formula whose only content is the atomic membership statement `var zero ∈̇ con b`. Because the constant `b` denotes itself under the interpretation `id`{.Agda}, satisfying that formula at the environment `x ∷ []` reduces, by the defining clauses of satisfaction, to the truth value `x ∈ˢ b`. The specification theorem is then the separation specification at this particular formula, unchanged: membership in the intersection is the conjunction `x ∈ˢ a ∧ x ∈ˢ b`. No new axiom and no new existence proof are spent; a two-symbol formula already names a host predicate that separation can realize.
 <!--zh-->
-定义是应用语法的一行：`a ∩ b` 沿着那条内容仅为原子元素断言 `var zero ∈̇ con b` 的公式分离 `a`。由于常元 `b` 在解释 `id`{.Agda} 下指自身，在环境 `x ∷ []` 下满足该公式，按满足关系的定义子句化归为真值 `x ∈ˢ b`。于是规格定理就是分离规格在该特定公式上的原样引用：交中的成员关系是合取 `x ∈ˢ a ⊓ x ∈ˢ b`。不需要新公理，也不需要新的存在性证明；一条双符号公式已经指名了分离能够实现的一个宿主谓词。
+定义是应用语法的一行：`a ∩ b` 沿着那条内容仅为原子元素断言 `var zero ∈̇ con b` 的公式分离 `a`。由于常元 `b` 在解释 `id`{.Agda} 下指自身，在环境 `x ∷ []` 下满足该公式，按满足关系的定义子句化归为真值 `x ∈ˢ b`。于是规格定理就是分离规格在该特定公式上的原样引用：交中的成员关系是合取 `x ∈ˢ a ∧ x ∈ˢ b`。不需要新公理，也不需要新的存在性证明；一条双符号公式已经指名了分离能够实现的一个宿主谓词。
 <!--ja-->
-定義は構文を適用した一行である。`a ∩ b` は、内容が原子式の所属主張 `var zero ∈̇ con b` だけである論理式に沿って `a` を分出する。定数 `b` は解釈 `id`{.Agda} の下で自分自身を指すので、環境 `x ∷ []` でこの論理式を充足することは、充足関係の定義節によって真理値 `x ∈ˢ b` へと計算される。したがって仕様定理は、この特定の論理式での分出の仕様をそのまま引用したものであり、共通部分への所属は連言 `x ∈ˢ a ⊓ x ∈ˢ b` である。新しい公理も存在の新しい証明も要らない。二つの記号からなる論理式が、分出が実現できるホストの述語をすでに名指しているのである。
+定義は構文を適用した一行である。`a ∩ b` は、内容が原子式の所属主張 `var zero ∈̇ con b` だけである論理式に沿って `a` を分出する。定数 `b` は解釈 `id`{.Agda} の下で自分自身を指すので、環境 `x ∷ []` でこの論理式を充足することは、充足関係の定義節によって真理値 `x ∈ˢ b` へと計算される。したがって仕様定理は、この特定の論理式での分出の仕様をそのまま引用したものであり、共通部分への所属は連言 `x ∈ˢ a ∧ x ∈ˢ b` である。新しい公理も存在の新しい証明も要らない。二つの記号からなる論理式が、分出が実現できるホストの述語をすでに名指しているのである。
 <!--/-->
 
 ```agda
   _∩_ : S → S → S
   a ∩ b = separate a (var zero ∈̇ con b)
 
-  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ⊓ (x ∈ˢ b))
+  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ∧ (x ∈ˢ b))
   ∩-spec a b x = separate-spec a (var zero ∈̇ con b) x
 ```
 
@@ -447,19 +447,19 @@ The chain is a function `numeral : ℕ → S`, so indexing by the host's natural
     numeral      : ℕ → S
     numeral-zero : (z : S) → ⟨ z ∈ˢ numeral zero ⟩ → ⊥₀
     numeral-suc  : (n : ℕ) (z : S)
-                 → (⟨ z ∈ˢ numeral (suc n) ⟩ → ⟨ (z ∈ˢ numeral n) ⊔ (z ≈ˢ numeral n) ⟩)
+                 → (⟨ z ∈ˢ numeral (suc n) ⟩ → ⟨ (z ∈ˢ numeral n) ∨ (z ≈ˢ numeral n) ⟩)
 ```
 
 <!--en-->
-The successor case is a pair of implications, both inside the truncated-free propositional reading. The first says a member `z` of `numeral (suc n)` is a member of `numeral n` or structurally equal to it, the disjunction being the hProp `⊔`{.Agda}; the second says every such member of the previous numeral, or thing equal to it, is a member of the successor. Together the two directions say the members of a successor numeral are exactly the previous numeral together with its members, which is exactly the von Neumann step, stated only with `∈ˢ` and `≈ˢ`.
+The successor case is a pair of implications, both inside the truncated-free propositional reading. The first says a member `z` of `numeral (suc n)` is a member of `numeral n` or structurally equal to it, the disjunction being the hProp `∨`{.Agda}; the second says every such member of the previous numeral, or thing equal to it, is a member of the successor. Together the two directions say the members of a successor numeral are exactly the previous numeral together with its members, which is exactly the von Neumann step, stated only with `∈ˢ` and `≈ˢ`.
 <!--zh-->
-后继情形是一对蕴涵，都处于无截断的命题读法之内。第一条说 `numeral (suc n)` 的元素 `z` 属于 `numeral n` 或与之结构相等，析取直接使用 `hProp` 上的 `⊔`{.Agda}；第二条说前一个数码的每个这样的元素、以及与之相等者，都属于后继。两个方向合起来说：后继数码的元素恰是前一个数码连同其元素，这正是冯·诺伊曼步骤，仅用 `∈ˢ` 与 `≈ˢ` 陈述。
+后继情形是一对蕴涵，都处于无截断的命题读法之内。第一条说 `numeral (suc n)` 的元素 `z` 属于 `numeral n` 或与之结构相等，析取直接使用 `hProp` 上的 `∨`{.Agda}；第二条说前一个数码的每个这样的元素、以及与之相等者，都属于后继。两个方向合起来说：后继数码的元素恰是前一个数码连同其元素，这正是冯·诺伊曼步骤，仅用 `∈ˢ` 与 `≈ˢ` 陈述。
 <!--ja-->
-後者の場合は二つの含意の組で、どちらも截断を含まない命題の読みの中にある。第一は、`numeral (suc n)` の要素 `z` が `numeral n` の要素であるか、それと構造的に等しいことを述べ、選言には `hProp` 上の `⊔`{.Agda} である。第二は、直前の数項のそのような要素、およびそれと等しいものが、後者の要素であることを述べる。両方向を合わせると、後者の数項の要素はちょうど直前の数項とその要素であり、これがまさにフォン・ノイマンの一歩で、`∈ˢ` と `≈ˢ` だけで述べられている。
+後者の場合は二つの含意の組で、どちらも截断を含まない命題の読みの中にある。第一は、`numeral (suc n)` の要素 `z` が `numeral n` の要素であるか、それと構造的に等しいことを述べ、選言には `hProp` 上の `∨`{.Agda} である。第二は、直前の数項のそのような要素、およびそれと等しいものが、後者の要素であることを述べる。両方向を合わせると、後者の数項の要素はちょうど直前の数項とその要素であり、これがまさにフォン・ノイマンの一歩で、`∈ˢ` と `≈ˢ` だけで述べられている。
 <!--/-->
 
 ```agda
-                 × (⟨ (z ∈ˢ numeral n) ⊔ (z ≈ˢ numeral n) ⟩ → ⟨ z ∈ˢ numeral (suc n) ⟩)
+                 × (⟨ (z ∈ˢ numeral n) ∨ (z ≈ˢ numeral n) ⟩ → ⟨ z ∈ˢ numeral (suc n) ⟩)
 ```
 
 <!--en-->

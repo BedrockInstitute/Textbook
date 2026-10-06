@@ -258,7 +258,7 @@ For an index `α`, `Related α z` says, under propositional truncation, that `z`
 ```agda
 Related : V ℓ → V ℓ → hProp (ℓ-suc ℓ)
 Related α z = ∃[ oα ∶ IsOrd α ] (∃[ a ∶ Mem (Lset α) ] (∃[ b ∶ Mem (Lset α) ]
-  ((z ≡ pr (a .fst) (b .fst)) , setIsSet z (pr (a .fst) (b .fst))) ⊓ Ordering α oα a b))
+  ((z ≡ pr (a .fst) (b .fst)) , setIsSet z (pr (a .fst) (b .fst))) ∧ Ordering α oα a b))
 ```
 
 <!--en-->
@@ -272,7 +272,7 @@ A model set `r` realizes this class when its membership agrees with `Related α`
 ```agda
 Realizes : V ℓ → S → hProp (ℓ-suc ℓ)
 Realizes α r = ∀[ z ∶ S ] ((z .fst ∈ r .fst) ⇒ Related α (z .fst))
-                        ⊓ (Related α (z .fst) ⇒ (z .fst ∈ r .fst))
+                        ∧ (Related α (z .fst) ⇒ (z .fst ∈ r .fst))
 ```
 
 <!--en-->
@@ -395,7 +395,7 @@ The outer ordinal certificate is explicit, while each endpoint exists only under
 
 ```agda
     atOrd : Σ[ o ∶ IsOrd α ] ⟨ ∃[ a' ∶ Mem (Lset α) ] (∃[ b' ∶ Mem (Lset α) ] ((pr (a .fst) (b .fst) ≡ pr (a' .fst) (b' .fst))
-                 , setIsSet _ (pr (a' .fst) (b' .fst))) ⊓ Ordering α o a' b') ⟩
+                 , setIsSet _ (pr (a' .fst) (b' .fst))) ∧ Ordering α o a' b') ⟩
           → ⟨ Ordering α oα a b ⟩
     atOrd (o , h₁) = rec₁ squash₁
       (λ { (a' , h₂) → rec₁ squash₁
@@ -1066,9 +1066,9 @@ The class `Recorded B` describes the intended members of a table below `B`. An o
 
 ```agda
   Recorded : V ℓ → V ℓ → hProp (ℓ-suc ℓ)
-  Recorded B z = ∃[ c ∶ S ] (c .fst ∈ B) ⊓ (∃[ r ∶ S ]
+  Recorded B z = ∃[ c ∶ S ] (c .fst ∈ B) ∧ (∃[ r ∶ S ]
     ((z ≡ pr (c .fst) (r .fst)) , setIsSet z (pr (c .fst) (r .fst)))
-    ⊓ Realizes (c .fst) r)
+    ∧ Realizes (c .fst) r)
 ```
 
 <!--en-->
@@ -1205,7 +1205,7 @@ The outer recorded witness first provides an index `d` in `B` and a further trun
 ```agda
         outer : Σ[ d ∶ S ] ( ⟨ d .fst ∈ B ⟩
                   × ⟨ ∃[ t ∶ S ] ((pr (c .fst) (r .fst) ≡ pr (d .fst) (t .fst))
-                        , setIsSet _ (pr (d .fst) (t .fst))) ⊓ Realizes (d .fst) t ⟩ )
+                        , setIsSet _ (pr (d .fst) (t .fst))) ∧ Realizes (d .fst) t ⟩ )
               → ⟨ c .fst ∈ B ⟩ × IsRel (c .fst) r
         outer (d , (d∈ , hs)) = rec₁ isPropBoth
 ```
@@ -1580,7 +1580,7 @@ Replacement may therefore collect the paired graph values over the internal doma
 <!--/-->
 
 ```agda
-        rep : isContr (SetOf (λ z → ∃[ c ∶ S ] (c ∈ˢ A) ⊓ ((z ∷ c ∷ []) ⊨ φ)))
+        rep : isContr (SetOf (λ z → ∃[ c ∶ S ] (c ∈ˢ A) ∧ ((z ∷ c ∷ []) ⊨ φ)))
         rep = hasReplacementL A φ fc
 ```
 
@@ -1696,7 +1696,7 @@ The table has now supplied the value correctness and completeness needed to read
 
 ```agda
         sep : isContr (SetOf (λ x → (x ∈ˢ bound α oα .fst)
-                                  ⊓ ((x ∷ []) ⊨ Cond₀ A H)))
+                                  ∧ ((x ∷ []) ⊨ Cond₀ A H)))
         sep = hasSeparationL (bound α oα .fst) (Cond₀ A H)
 ```
 

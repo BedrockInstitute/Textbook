@@ -1560,7 +1560,7 @@ For conjunction, the pointwise path compares two descriptions of the same candid
 
 ```agda
     (λ z → (z ∷ env) ⊨ (var i0 ∈̇ var (suc ya)) ∧̇ (var i0 ∈̇ var (suc yb)))
-    (λ z i → (z .fst ∈ sym qa i) ⊓ (z .fst ∈ sym qb i))
+    (λ z i → (z .fst ∈ sym qa i) ∧ (z .fst ∈ sym qb i))
 ```
 
 <!--en-->
@@ -1589,7 +1589,7 @@ The pointwise comparison for disjunction transports membership of the same `z` a
 
 ```agda
     (λ z → (z ∷ env) ⊨ (var i0 ∈̇ var (suc ya)) ∨̇ (var i0 ∈̇ var (suc yb)))
-    (λ z i → (z .fst ∈ sym qa i) ⊔ (z .fst ∈ sym qb i))
+    (λ z i → (z .fst ∈ sym qa i) ∨ (z .fst ∈ sym qb i))
 ```
 
 <!--en-->

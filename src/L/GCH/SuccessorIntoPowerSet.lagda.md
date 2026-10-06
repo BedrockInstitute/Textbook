@@ -439,7 +439,7 @@ Its membership specification is the separation's own reading: membership in the 
 <!--/-->
 
 ```agda
-    D₀-spec : (ξ : SL.S) → (ξ SL.∈ˢ D₀) ≡ ((ξ SL.∈ˢ κ) ⊓ ((ξ ∷ []) ⊨ φD))
+    D₀-spec : (ξ : SL.S) → (ξ SL.∈ˢ D₀) ≡ ((ξ SL.∈ˢ κ) ∧ ((ξ ∷ []) ⊨ φD))
     D₀-spec = ((hasSeparationL κ φD) .fst) .snd
 ```
 

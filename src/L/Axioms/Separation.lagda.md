@@ -273,7 +273,7 @@ functional.
 
 ```agda
 ReplImage : (a : S) (φ : Formula S 2) → S → hProp (ℓ-suc ℓ)
-ReplImage a φ z = ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((x ∷ z ∷ []) ⊨ φ)
+ReplImage a φ z = ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((x ∷ z ∷ []) ⊨ φ)
 ```
 
 <!--en-->
@@ -1091,7 +1091,7 @@ contractible realization that the model field's separation asks for.
 ```agda
   separateAt : (a : S) (fa∈σ : ⟨ a .fst ∈ Lset σ ⟩)
                (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
-             → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))
+             → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)))
   separateAt a fa∈σ φ h dφ =
     carveAt ((var zero ∈̇ con a) ∧̇ φ) ((tt* , fa∈σ) , h) (δ-∧ δ-∈ dφ)
 ```
@@ -1323,7 +1323,7 @@ proof is one application of the fixed-stage separation theorem, after the stage 
 
 ```agda
 separateΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
-           → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))
+           → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)))
 separateΔ₀ a φ dφ = AtStage.separateAt σ oσ a fa∈σ φ h dφ
   where
   rφ = mkBoundedFo φ
@@ -1436,7 +1436,7 @@ formula. The stage-membership conjunct provides a bound for Separation. The othe
 
 ```agda
   BoundedImage : S → hProp (ℓ-suc ℓ)
-  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ⊓ ((y ∷ []) ⊨ imageFo)
+  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->

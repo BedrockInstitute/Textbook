@@ -193,7 +193,7 @@ satExDecision : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
 satExDecision ψ ρ = FOL.Semantics.decideSatisfaction 𝒮ʟ id lem ρ (∃̇ ψ)
 
 Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V ℓ → hProp (ℓ-suc ℓ)
-Wit ψ ρ σ = ∃[ q ∶ S ] ((q .fst ∈ Lset σ) ⊓ Sat ψ ρ q)
+Wit ψ ρ σ = ∃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧ Sat ψ ρ q)
 
 witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
           → ∥ (Σ[ α ∶ V ℓ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩)) ∥₁

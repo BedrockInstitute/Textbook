@@ -578,7 +578,7 @@ For a successor stage, membership in `relAt (suc n)` has two parts: the candidat
   relAt-mem : (n : ℕ) (z : S)
             → (z ∈ˢ relAt (suc n))
             ≡ ( (z ∈ˢ pairsAt (suc n) .fst)
-              ⊓ ((z ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n))) )
+              ∧ ((z ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n))) )
   relAt-mem n =
 ```
 
@@ -3204,7 +3204,7 @@ Replacement over `ωʟ` now yields a contractible type of constructible sets who
 <!--/-->
 
 ```agda
-    r : isContr (SetOf (λ y → ∃[ c ∶ S ] (c ∈ˢ ωʟ) ⊓ ((y ∷ c ∷ []) ⊨ φ)))
+    r : isContr (SetOf (λ y → ∃[ c ∶ S ] (c ∈ˢ ωʟ) ∧ ((y ∷ c ∷ []) ⊨ φ)))
     r = hasReplacementL ωʟ φ fc
 ```
 

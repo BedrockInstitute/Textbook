@@ -1117,7 +1117,7 @@ module PairOf (a b : S) where
 
 ```agda
   Q : S → hProp (ℓ-suc ℓ)
-  Q x = (x ≈ˢ a) ⊔ (x ≈ˢ b)
+  Q x = (x ≈ˢ a) ∨ (x ≈ˢ b)
 
   mkPair : (σ : V ℓ) → IsOrd σ → ⟨ a .fst ∈ Lset σ ⟩ → ⟨ b .fst ∈ Lset σ ⟩
          → SetOf Q
@@ -1156,7 +1156,7 @@ The construction is not yet the field: it needs a stage, and only its mere exist
 </div>
 </details>
 ```agda
-hasPairL : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)))
+hasPairL : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)))
 ```
 
 <!--en-->
@@ -1209,7 +1209,7 @@ module UnionOf (a : S) where
 
 ```agda
   Q : S → hProp (ℓ-suc ℓ)
-  Q x = ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)
+  Q x = ∃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)
 
   mkUnion : (σ : V ℓ) → IsOrd σ → ⟨ a .fst ∈ Lset σ ⟩ → SetOf Q
   mkUnion σ oσ fa∈ = unionElt , spec
@@ -1393,7 +1393,7 @@ The specification is a path of truth values, and it is composed from two pieces.
     spec : (z : S) → (z ∈ˢ unionElt) ≡ Q z
     spec z = union-spec (a .fst) (z .fst) ∙ bridge
       where
-      bridge : (∃[ y ∶ (V ℓ) ] (y ∈ a .fst) ⊓ (z .fst ∈ y)) ≡ Q z
+      bridge : (∃[ y ∶ (V ℓ) ] (y ∈ a .fst) ∧ (z .fst ∈ y)) ≡ Q z
 ```
 
 <!--en-->
@@ -1427,7 +1427,7 @@ The assembly mirrors the pairing field. The argument's own certificate `a .snd` 
 </div>
 </details>
 ```agda
-hasUnionL : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y)))
+hasUnionL : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)))
 hasUnionL a = mere→uniqueL (UnionOf.Q a) (UnionOf.build a)
 ```
 

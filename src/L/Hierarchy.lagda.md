@@ -1303,7 +1303,7 @@ is a construction.
 ```agda
 Recorded : V ℓ → V ℓ → hProp (ℓ-suc ℓ)
 Recorded B z = ∃[ c ∶ S ] (c .fst ∈ B)
-  ⊓ ((z ≡ pr (c .fst) (Lset (c .fst))) , setIsSet z (pr (c .fst) (Lset (c .fst))))
+  ∧ ((z ≡ pr (c .fst) (Lset (c .fst))) , setIsSet z (pr (c .fst) (Lset (c .fst))))
 ```
 
 <!--en-->
@@ -1713,7 +1713,7 @@ pairs. This is the moment the internal hierarchy at `α` exists as a set of
 <!--/-->
 
 ```agda
-      r : isContr (SetOf (λ z → ∃[ c ∶ S ] (c ∈ˢ A) ⊓ ((z ∷ c ∷ []) ⊨ φ)))
+      r : isContr (SetOf (λ z → ∃[ c ∶ S ] (c ∈ˢ A) ∧ ((z ∷ c ∷ []) ⊨ φ)))
       r = hasReplacementL A φ fc
 
       spec : IsHier α (r .fst .fst)

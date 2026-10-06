@@ -299,7 +299,7 @@ module _ (A : S) where
     smallAny = smallDom (Σ[ n ∶ ℕ ] Formula ⟪ A .fst ⟫ n) (λ p → keyS (p .snd))
 
     sepAny : isContr
-      (SetOf (λ x → (x ∈ˢ smallAny .fst) ⊓ ((x ∷ []) ⊨ isCodeAny A)))
+      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧ ((x ∷ []) ⊨ isCodeAny A)))
     sepAny = hasSeparationL (smallAny .fst) (isCodeAny A)
 ```
 

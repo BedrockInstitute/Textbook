@@ -136,16 +136,16 @@ The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as
 ```
 
 <!--en-->
-The propositional connectives are handled by congruence as well, because the structure interprets them by the corresponding logical operations: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `⊓`, and similarly for disjunction and implication. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
+The propositional connectives are handled by congruence as well, because the structure interprets them by the corresponding logical operations: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `∧`, and similarly for disjunction and implication. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
 <!--zh-->
-命题联结词同样由同余处理，因为结构用相应的逻辑运算来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `⊓` 合成 `φ ∧̇ ψ` 的一条路径；析取与蕴涵同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
+命题联结词同样由同余处理，因为结构用相应的逻辑运算来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `∧` 合成 `φ ∧̇ ψ` 的一条路径；析取与蕴涵同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
 <!--ja-->
-命題結合子も同様に合同で処理される。構造はこれらを対応する論理演算で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`⊓` を通して `φ ∧̇ ψ` の経路に合成され、選言や含意も同様である。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
+命題結合子も同様に合同で処理される。構造はこれらを対応する論理演算で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`∧` を通して `φ ∧̇ ψ` の経路に合成され、選言や含意も同様である。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
 <!--/-->
 
 ```agda
-    ⊨-map (φ ∧̇ ψ)  γ = cong₂ _⊓_ (⊨-map φ γ) (⊨-map ψ γ)
-    ⊨-map (φ ∨̇ ψ)  γ = cong₂ _⊔_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∧̇ ψ)  γ = cong₂ _∧_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∨̇ ψ)  γ = cong₂ _∨_ (⊨-map φ γ) (⊨-map ψ γ)
     ⊨-map (φ ⇒̇ ψ)  γ = cong₂ _⇒_ (⊨-map φ γ) (⊨-map ψ γ)
     ⊨-map ⊥̇        γ = refl
 ```
@@ -175,7 +175,7 @@ A bounded quantifier has one further component: `⟦⟧-map` identifies the inte
     ⊨-map (∀̇∈ t φ) γ = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x →
       cong₂ _⇒_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
     ⊨-map (∃̇∈ t φ) γ = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
-      cong₂ _⊓_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
+      cong₂ _∧_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
 ```
 </div>
 </details>

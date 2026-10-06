@@ -591,7 +591,7 @@ separation.
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ⊓ ((x ∷ []) ⊨ subFo a))
+  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧ ((x ∷ []) ⊨ subFo a))
      ≡ (λ x → x ⊆ˢ a)
   Q≡ = funExt (λ x → ⇔toPath
     (λ { (_ , x⊆a) → x⊆a })

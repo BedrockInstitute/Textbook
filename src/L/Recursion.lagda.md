@@ -213,7 +213,7 @@ module Of (R : Recursion) where
 
   private
     Image : S → hProp (ℓ-suc ℓ)
-    Image y = ∃[ x ∶ S ] (x ∈ˢ dom) ⊓ ((y ∷ x ∷ []) ⊨ graph)
+    Image y = ∃[ x ∶ S ] (x ∈ˢ dom) ∧ ((y ∷ x ∷ []) ⊨ graph)
 ```
 
 <!--en-->

@@ -609,7 +609,7 @@ module _ (A : S) where
 
     defined-membership : (ψ : Formula ⟪ A .fst ⟫ 1) (y : V ℓ)
                        → (y ∈ DA.defSet ψ)
-                       ≡ ((y ∈ A .fst) ⊓ (envOne y ∈ (Sat A (toS ψ)) .fst))
+                       ≡ ((y ∈ A .fst) ∧ (envOne y ∈ (Sat A (toS ψ)) .fst))
     defined-membership ψ y = ⇔toPath out inn
       where
       at : ⟨ y ∈ A .fst ⟩ → (y ∈ DA.defSet ψ) ≡ (envOne y ∈ (Sat A (toS ψ)) .fst)
@@ -643,10 +643,10 @@ module _ (A : S) where
               × ⟨ envOne (y .fst) ∈ (Sat A (toS ψ)) .fst ⟩
 
     agrees : (y : S) → (y .fst ∈ z .fst)
-           ≡ ((y .fst ∈ (lookup w γ) .fst) ⊓ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst))
+           ≡ ((y .fst ∈ (lookup w γ) .fst) ∧ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst))
     agrees y = cong (λ X → y .fst ∈ X) (sym qz)
       ∙ defined-membership ψ (y .fst)
-      ∙ cong (λ X → (y .fst ∈ X) ⊓ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst)) (sym qw)
+      ∙ cong (λ X → (y .fst ∈ X) ∧ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst)) (sym qw)
 
     into : (y : S) → ⟨ y .fst ∈ z .fst ⟩ → Holds y
     into y = subst ⟨_⟩ (agrees y)

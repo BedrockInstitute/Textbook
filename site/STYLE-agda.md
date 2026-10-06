@@ -270,12 +270,12 @@ Three semantic layers, one marking each:
 
 | Layer | Marking | Examples |
 |---|---|---|
-| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `⊓ ⊔ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
+| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
-  `⊓ ⊔ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
+  `∧ ∨ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
   `∀[ x ] …` / `∃[ x ] …`, so each logic symbol has one meaning throughout the book.
 - `Base.Prelude` defines `Σ[]-syntax` and `Σ[∶]-syntax`: write
   `Σ[ x ] B x` when the type of `x` is inferable, otherwise
@@ -306,14 +306,16 @@ It need not be adjacent: explanatory prose and other declarations may intervene.
 The `fixity-order` lint checks the concatenated formal code across fences, with
 separate module/record and local scopes. The record exception does not relax
 the rule for ordinary functions outside that namespace.
-Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20.
-Corresponding operations across layers share a level (`∧̇` with `⊓`, `⇒̇` with `⇒`).
+Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20;
+① `∧ ∨` = 12, `⇒` = 10, `¬` = 13, fixed by the Prelude's renaming directives.
+Corresponding operations across layers share a level (`∧̇` with `∧`, `∨̇` with `∨`,
+`⇒̇` with `⇒`, `¬̇` with `¬`).
 Satisfaction `_⊨_` and its restricted counterpart `_⊨ᴬ_` have precedence 4,
 below both vector cons (5) and the object-language connectives.
 Write `γ ⊨ t ∈̇ u` and `γ ⊨ φ ∧̇ ψ` without redundant grouping around the
 formula operand; likewise write `x ∷ γ ⊨ φ` without grouping the environment.
 Retain grouping between separate satisfaction propositions,
-as in `(γ ⊨ φ) ⊓ (γ ⊨ ψ)`.
+as in `(γ ⊨ φ) ∧ (γ ⊨ ψ)`.
 
 ## 5. Symbol introduction discipline
 
@@ -360,7 +362,7 @@ code stream, including declarations separated by literary text.
   instances must coexist in one scope, open both with `renaming` under marked
   names (`_⊨ᵛ_`/`_⊨ᵐ_`, `_⊨∘_`), or hold one behind a module alias and pass it
   qualified as a value (`Acc Vmem._∈ᵗ_ u`). Passing an operator **as a value**
-  (`WellFounded _∈ᵗ_`, `cong₂ _⊓_ p q`), sections (`(x ∈ˢ_)`), and the
+  (`WellFounded _∈ᵗ_`, `cong₂ _∧_ p q`), sections (`(x ∈ˢ_)`), and the
   left-hand side of the operator's own defining clause (`_↾_ {ℓ} 𝒮 M = …`) are
   all fine: the ban is on application. The opt-in `infix-application` source lint
   checks application-head positions in formal fences and complete `{.Agda}`

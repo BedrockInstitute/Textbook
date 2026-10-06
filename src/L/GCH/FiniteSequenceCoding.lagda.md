@@ -319,7 +319,7 @@ An element belongs to `seqL A` precisely when it both lies in the common contain
 
 ```agda
   seqL-spec : (A x : S) → (x SL.∈ˢ seqL A)
-            ≡ ((x SL.∈ˢ amb A) ⊓ ((x ∷ []) ⊨ seqFo A))
+            ≡ ((x SL.∈ˢ amb A) ∧ ((x ∷ []) ⊨ seqFo A))
   seqL-spec A = hasSeparationL (amb A) (seqFo A) .fst .snd
 ```
 

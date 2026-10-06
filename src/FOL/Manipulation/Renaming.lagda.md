@@ -257,7 +257,7 @@ The formula theorem states a path between two propositions: `γ ⊨ renameFo ρ 
            → (γ ⊨ renameFo ρ φ) ≡ (δ ⊨ φ)
   ⊨-rename ρ (t ∈̇ u)  γ δ ag = cong₂ _∈ˢ_ (⟦⟧-rename ρ t γ δ ag) (⟦⟧-rename ρ u γ δ ag)
   ⊨-rename ρ (t ≐ u)  γ δ ag = cong₂ _≈ˢ_ (⟦⟧-rename ρ t γ δ ag) (⟦⟧-rename ρ u γ δ ag)
-  ⊨-rename ρ (φ ∧̇ ψ)  γ δ ag = cong₂ _⊓_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
+  ⊨-rename ρ (φ ∧̇ ψ)  γ δ ag = cong₂ _∧_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
 ```
 
 <!--en-->
@@ -269,7 +269,7 @@ Under the unbounded existential `∃̇ φ`, satisfaction quantifies over all can
 <!--/-->
 
 ```agda
-  ⊨-rename ρ (φ ∨̇ ψ)  γ δ ag = cong₂ _⊔_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
+  ⊨-rename ρ (φ ∨̇ ψ)  γ δ ag = cong₂ _∨_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
   ⊨-rename ρ (φ ⇒̇ ψ)  γ δ ag = cong₂ _⇒_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
   ⊨-rename ρ ⊥̇        γ δ ag = refl
   ⊨-rename ρ (∃̇ φ)    γ δ ag = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
@@ -293,16 +293,16 @@ The unbounded universal `∀̇ φ` is the dual, using `∀[ x ] P x` in place of
 ```
 
 <!--en-->
-The bounded existential `∃̇∈ t φ` closes the induction in the mirror image: `∃[ x ] P x` over `x`, the renamed bound `x ∈ˢ ⟦ t ⟧ γ` joined to the body satisfaction by `⊓`, and the same recursive call through `agrees∷`. Notice what was never used: injectivity of `ρ`. The theorem is stated for an arbitrary map `Fin n → Fin m`, so collapsing two variables onto one, as in contraction, is as admissible as spacing them out, as in weakening, or reordering them, as in exchange.
+The bounded existential `∃̇∈ t φ` closes the induction in the mirror image: `∃[ x ] P x` over `x`, the renamed bound `x ∈ˢ ⟦ t ⟧ γ` joined to the body satisfaction by `∧`, and the same recursive call through `agrees∷`. Notice what was never used: injectivity of `ρ`. The theorem is stated for an arbitrary map `Fin n → Fin m`, so collapsing two variables onto one, as in contraction, is as admissible as spacing them out, as in weakening, or reordering them, as in exchange.
 <!--zh-->
-有界存在量词 `∃̇∈ t φ` 以镜像结束归纳：对 `x` 的 `∃[ x ] P x`，改名后的界限 `x ∈ˢ ⟦ t ⟧ γ` 经 `⊓` 与公式体满足相接，以及经 `agrees∷` 的同一递归调用。注意什么从未被用到：`ρ` 的单射性。定理对任意映射 `Fin n → Fin m` 陈述，因此把两个变元收缩到一处，如收缩；把变元拉开间距，如弱化；或调换次序，如交换；都是同样可采纳的。
+有界存在量词 `∃̇∈ t φ` 以镜像结束归纳：对 `x` 的 `∃[ x ] P x`，改名后的界限 `x ∈ˢ ⟦ t ⟧ γ` 经 `∧` 与公式体满足相接，以及经 `agrees∷` 的同一递归调用。注意什么从未被用到：`ρ` 的单射性。定理对任意映射 `Fin n → Fin m` 陈述，因此把两个变元收缩到一处，如收缩；把变元拉开间距，如弱化；或调换次序，如交换；都是同样可采纳的。
 <!--ja-->
-有界存在量詞 `∃̇∈ t φ` が鏡像の形で帰納を閉じる。`x` に対する `∃[ x ] P x`、改名された限界 `x ∈ˢ ⟦ t ⟧ γ` を `⊓` で本体の充足に結び、`agrees∷` を経る同じ再帰呼び出しである。決して使われなかったものに注目してほしい。`ρ` の単射性である。定理は任意の写像 `Fin n → Fin m` に対して述べられているので、二つの変数を一つへ畳み込むこと (縮約) も、変数を間隔を空けて並べること (弱化) も、順序を入れ替えること (交換) も、同じく許される。
+有界存在量詞 `∃̇∈ t φ` が鏡像の形で帰納を閉じる。`x` に対する `∃[ x ] P x`、改名された限界 `x ∈ˢ ⟦ t ⟧ γ` を `∧` で本体の充足に結び、`agrees∷` を経る同じ再帰呼び出しである。決して使われなかったものに注目してほしい。`ρ` の単射性である。定理は任意の写像 `Fin n → Fin m` に対して述べられているので、二つの変数を一つへ畳み込むこと (縮約) も、変数を間隔を空けて並べること (弱化) も、順序を入れ替えること (交換) も、同じく許される。
 <!--/-->
 
 ```agda
   ⊨-rename ρ (∃̇∈ t φ) γ δ ag = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
-    cong₂ _⊓_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
+    cong₂ _∧_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
               (⊨-rename (liftρ ρ) φ (x ∷ γ) (x ∷ δ) (agrees∷ x ag))))
 ```
 </div>

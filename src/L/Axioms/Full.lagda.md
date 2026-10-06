@@ -341,7 +341,7 @@ reflection.
 
 ```agda
 hasSeparationL : (a : S) (φ : Formula S 1)
-               → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))
+               → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)))
 hasSeparationL a φ =
   subst (λ Q → isContr (SetOf Q)) (sym Q≡)
     (separateΔ₀ a (relativize c φ) (Δ₀-relativize c φ))
@@ -440,8 +440,8 @@ performed here.
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ))
-     ≡ (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ relativize c φ))
+  Q≡ : (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ))
+     ≡ (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ relativize c φ))
   Q≡ = funExt (λ x → ⇔toPath
     (λ { (x∈a , h) → x∈a , subst ⟨_⟩ (bridge x x∈a) h })
     (λ { (x∈a , h) → x∈a , subst ⟨_⟩ (sym (bridge x x∈a)) h }))
@@ -518,7 +518,7 @@ opaque
   hasReplacementL : (a : S) (φ : Formula S 2)
                 → ((x : S) → ⟨ x ∈ˢ a ⟩
                      → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩))
-                → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ)))
+                → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ)))
 ```
 
 <!--en-->
@@ -575,7 +575,7 @@ that the image itself has only one member.
 
 ```agda
     Image : S → hProp (ℓ-suc ℓ)
-    Image y = ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ)
+    Image y = ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ)
 ```
 
 <!--en-->
@@ -615,7 +615,7 @@ extension of the image predicate.
 
 ```agda
     BoundedImage : S → hProp (ℓ-suc ℓ)
-    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ⊓ ((y ∷ []) ⊨ imageFo)
+    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->

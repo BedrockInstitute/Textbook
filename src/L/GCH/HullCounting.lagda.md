@@ -1495,7 +1495,7 @@ Its membership specification says exactly what separation computed: belonging to
 
 ```agda
       D₂-spec : (z : S) → (z .fst ∈ D₂ .fst)
-              ≡ ((z .fst ∈ ΦZ .fst) ⊓ ((z ∷ []) ⊨ ¬̇ (var i0 ∈̇ con Z)))
+              ≡ ((z .fst ∈ ΦZ .fst) ∧ ((z ∷ []) ⊨ ¬̇ (var i0 ∈̇ con Z)))
       D₂-spec z = hasSeparationL ΦZ (¬̇ (var i0 ∈̇ con Z)) .fst .snd z
 ```
 
@@ -1565,7 +1565,7 @@ Its specification is the same two-fold pattern: membership in `D₂` together wi
 
 ```agda
       D∅-spec : (z : S) → (z .fst ∈ D∅ .fst)
-              ≡ ((z .fst ∈ D₂ .fst) ⊓ ((z ∷ []) ⊨ var i0 ≐ con ∅ʟ))
+              ≡ ((z .fst ∈ D₂ .fst) ∧ ((z ∷ []) ⊨ var i0 ≐ con ∅ʟ))
       D∅-spec z = hasSeparationL D₂ (var i0 ≐ con ∅ʟ) .fst .snd z
 ```
 
@@ -1620,7 +1620,7 @@ Its specification mirrors the previous one, with the negated equation in place o
 
 ```agda
       Dw-spec : (z : S) → (z .fst ∈ Dw .fst)
-              ≡ ((z .fst ∈ D₂ .fst) ⊓ ((z ∷ []) ⊨ ¬̇ (var i0 ≐ con ∅ʟ)))
+              ≡ ((z .fst ∈ D₂ .fst) ∧ ((z ∷ []) ⊨ ¬̇ (var i0 ≐ con ∅ʟ)))
       Dw-spec z = hasSeparationL D₂ (¬̇ (var i0 ≐ con ∅ʟ)) .fst .snd z
 ```
 
@@ -1912,7 +1912,7 @@ Bounded separation constructs a relation `G` inside `L` whose entries are ordere
 
 ```agda
     private module WitnessGraph = Relation PB Dw ((var i1 ∈̇ con PB) ∧̇ se₃)
-              (λ p z → (p .fst ∈ PB .fst) ⊓ (GW p z , squash₁))
+              (λ p z → (p .fst ∈ PB .fst) ∧ (GW p z , squash₁))
               (λ p z q h → h .fst , se₃-out z p q (h .snd))
               (λ p z q h → h .fst , rec₁ (((z ∷ p ∷ q ∷ []) ⊨ se₃) .snd)
 ```

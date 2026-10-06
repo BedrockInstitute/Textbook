@@ -481,10 +481,10 @@ it is the only place.
   reflectFo (t ∈̇ u)  an bd γ bγ = refl
   reflectFo (t ≐ u)  an bd γ bγ = refl
   reflectFo (χ ∧̇ ψ)  an bd γ bγ =
-    cong₂ _⊓_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
+    cong₂ _∧_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
               (reflectFo ψ (λ N → an N .snd) (bd .snd) γ bγ)
   reflectFo (χ ∨̇ ψ)  an bd γ bγ =
-    cong₂ _⊔_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
+    cong₂ _∨_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
               (reflectFo ψ (λ N → an N .snd) (bd .snd) γ bγ)
   reflectFo (χ ⇒̇ ψ)  an bd γ bγ =
     cong₂ _⇒_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)

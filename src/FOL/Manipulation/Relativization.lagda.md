@@ -213,35 +213,35 @@ The bound is named once and for all: `A = ι c`{.Agda}, the carrier element deno
 ```
 
 <!--en-->
-The first five clauses copy the standard semantics verbatim: atoms become the structure's proposition-valued membership and equality applied to the denotations `⟦ t ⟧ γ` and `⟦ u ⟧ γ`, connectives become the logical operations `⊓`, `⊔`, `⇒`, and falsity becomes `⊥`. This is deliberate: at these shapes there is nothing to relativize, and making the clauses definitionally identical to the standard ones is what will let the corresponding correctness cases be proved by `refl`. The recursion is again structural, so `⊨ᴬ` is total.
+The first five clauses copy the standard semantics verbatim: atoms become the structure's proposition-valued membership and equality applied to the denotations `⟦ t ⟧ γ` and `⟦ u ⟧ γ`, connectives become the logical operations `∧`, `∨`, `⇒`, and falsity becomes `⊥`. This is deliberate: at these shapes there is nothing to relativize, and making the clauses definitionally identical to the standard ones is what will let the corresponding correctness cases be proved by `refl`. The recursion is again structural, so `⊨ᴬ` is total.
 <!--zh-->
-前五条子句逐字复制标准语义：原子式成为结构的命题值成员关系与等词，作用于指称 `⟦ t ⟧ γ` 与 `⟦ u ⟧ γ`；联结词成为逻辑运算 `⊓`、`⊔`、`⇒`；伪式成为 `⊥`。这是有意的：在这些形状上没有可相对化之物，而让这些子句与标准子句定义性地相同，正是相应正确性情形能由 `refl` 证明的原因。递归同样是结构性的，故 `⊨ᴬ` 是全函数。
+前五条子句逐字复制标准语义：原子式成为结构的命题值成员关系与等词，作用于指称 `⟦ t ⟧ γ` 与 `⟦ u ⟧ γ`；联结词成为逻辑运算 `∧`、`∨`、`⇒`；伪式成为 `⊥`。这是有意的：在这些形状上没有可相对化之物，而让这些子句与标准子句定义性地相同，正是相应正确性情形能由 `refl` 证明的原因。递归同样是结构性的，故 `⊨ᴬ` 是全函数。
 <!--ja-->
-最初の五つの節は標準の意味論をそのまま写す。原子式は、指示 `⟦ t ⟧ γ` と `⟦ u ⟧ γ` に対する構造の命題値をとる所属と等号になり、結合子は論理演算 `⊓`、`⊔`、`⇒` になり、偽は `⊥` になる。これは意図的である。これらの形では相対化すべきものがなく、これらの節を標準のものと定義的に同一にしておくことが、対応する正当性のケースを `refl` で証明できる理由になる。再帰はここでも構造的であり、`⊨ᴬ` は全関数である。
+最初の五つの節は標準の意味論をそのまま写す。原子式は、指示 `⟦ t ⟧ γ` と `⟦ u ⟧ γ` に対する構造の命題値をとる所属と等号になり、結合子は論理演算 `∧`、`∨`、`⇒` になり、偽は `⊥` になる。これは意図的である。これらの形では相対化すべきものがなく、これらの節を標準のものと定義的に同一にしておくことが、対応する正当性のケースを `refl` で証明できる理由になる。再帰はここでも構造的であり、`⊨ᴬ` は全関数である。
 <!--/-->
 
 ```agda
   γ ⊨ᴬ (t ∈̇ u)  = ⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ
   γ ⊨ᴬ (t ≐ u)  = ⟦ t ⟧ γ ≈ˢ ⟦ u ⟧ γ
-  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) ⊓ (γ ⊨ᴬ ψ)
-  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) ⊔ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) ∧ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) ∨ (γ ⊨ᴬ ψ)
   γ ⊨ᴬ (φ ⇒̇ ψ)  = (γ ⊨ᴬ φ) ⇒ (γ ⊨ᴬ ψ)
 ```
 
 <!--en-->
-The quantifier clauses are where the two semantics differ. For the unbounded existential, `γ ⊨ᴬ (∃̇ φ)` is the indexed join `∃[ x ] (x ∈ˢ A) ⊓ ((x ∷ γ) ⊨ᴬ φ)`: it ranges over all carrier elements x and conjoins the proposition-valued guard `x ∈ˢ A`. Dually, the unbounded universal uses `∀[ x ] P x` with the implication guard `x ∈ˢ A ⇒ _`. The bounded clauses already restrict their quantifier to a term, evaluated in the original environment `γ`; their guards use `⟦ t ⟧ γ` rather than `A`, and otherwise match the standard reading exactly.
+The quantifier clauses are where the two semantics differ. For the unbounded existential, `γ ⊨ᴬ (∃̇ φ)` is the indexed join `∃[ x ] (x ∈ˢ A) ∧ ((x ∷ γ) ⊨ᴬ φ)`: it ranges over all carrier elements `x`{.Agda} and conjoins the proposition-valued guard `x ∈ˢ A`. Dually, the unbounded universal uses `∀[ x ] P x` with the implication guard `x ∈ˢ A ⇒ _`. The bounded clauses already restrict their quantifier to a term, evaluated in the original environment `γ`; their guards use `⟦ t ⟧ γ` rather than `A`, and otherwise match the standard reading exactly.
 <!--zh-->
-量词子句是两种语义分岔之处。无界存在量词的 `γ ⊨ᴬ (∃̇ φ)` 是带下标的并 `∃[ x ] (x ∈ˢ A) ⊓ ((x ∷ γ) ⊨ᴬ φ)`：它遍历所有载体元素 x，并合取命题卫式 `x ∈ˢ A`。对偶地，无界全称量词用 `∀[ x ] P x` 配蕴涵卫式 `x ∈ˢ A ⇒ _`。有界子句本就把量词限制到一个词项，该词项在原环境 `γ` 中求值；其卫式用的是 `⟦ t ⟧ γ` 而非 `A`，其余与标准读法完全一致。这里仅陈述定义所用的运算；抽象命题运算并未假设使卫式成为二值判定的定律。
+量词子句是两种语义分岔之处。无界存在量词的 `γ ⊨ᴬ (∃̇ φ)` 是带下标的并 `∃[ x ] (x ∈ˢ A) ∧ ((x ∷ γ) ⊨ᴬ φ)`：它遍历所有载体元素 `x`{.Agda}，并合取命题卫式 `x ∈ˢ A`。对偶地，无界全称量词用 `∀[ x ] P x` 配蕴涵卫式 `x ∈ˢ A ⇒ _`。有界子句本就把量词限制到一个词项，该词项在原环境 `γ` 中求值；其卫式用的是 `⟦ t ⟧ γ` 而非 `A`，其余与标准读法完全一致。这里仅陈述定义所用的运算；抽象命题运算并未假设使卫式成为二值判定的定律。
 <!--ja-->
-量化子の節が二つの意味論が分かれる場所である。非有界な存在量化子に対する `γ ⊨ᴬ (∃̇ φ)` は、添字付きの結合 `∃[ x ] (x ∈ˢ A) ⊓ ((x ∷ γ) ⊨ᴬ φ)` である。すべての台の要素 x をわたり、命題であるガード `x ∈ˢ A` を連言する。双対に、非有界な全称量化子は含意のガード `x ∈ˢ A ⇒ _` を伴う `∀[ x ] P x` を使う。有界な節はもともと量化子を項に制限しており、その項は元の環境 `γ` で評価される。ガードは `A` ではなく `⟦ t ⟧ γ` を用い、それ以外は標準の読みと正確に一致する。ここでは定義に現れる演算だけを述べている。抽象的な命題演算は、ガードを二値判定にする法則を仮定していない。
+量化子の節が二つの意味論が分かれる場所である。非有界な存在量化子に対する `γ ⊨ᴬ (∃̇ φ)` は、添字付きの結合 `∃[ x ] (x ∈ˢ A) ∧ ((x ∷ γ) ⊨ᴬ φ)` である。すべての台の要素 `x`{.Agda} をわたり、命題であるガード `x ∈ˢ A` を連言する。双対に、非有界な全称量化子は含意のガード `x ∈ˢ A ⇒ _` を伴う `∀[ x ] P x` を使う。有界な節はもともと量化子を項に制限しており、その項は元の環境 `γ` で評価される。ガードは `A` ではなく `⟦ t ⟧ γ` を用い、それ以外は標準の読みと正確に一致する。ここでは定義に現れる演算だけを述べている。抽象的な命題演算は、ガードを二値判定にする法則を仮定していない。
 <!--/-->
 
 ```agda
   γ ⊨ᴬ ⊥̇        = ⊥
-  γ ⊨ᴬ (∃̇ φ)    = ∃[ x ∶ S ] (x ∈ˢ A) ⊓ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ (∃̇ φ)    = ∃[ x ∶ S ] (x ∈ˢ A) ∧ ((x ∷ γ) ⊨ᴬ φ)
   γ ⊨ᴬ (∀̇ φ)    = ∀[ x ∶ S ] (x ∈ˢ A) ⇒ ((x ∷ γ) ⊨ᴬ φ)
   γ ⊨ᴬ (∀̇∈ t φ) = ∀[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∃̇∈ t φ) = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⊓ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ (∃̇∈ t φ) = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧ ((x ∷ γ) ⊨ᴬ φ)
 ```
 
 <!--en-->
@@ -265,23 +265,23 @@ The statement quantifies over both the formula φ and the environment γ, and as
                      → (γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)
   relativize-correct (t ∈̇ u)  γ = refl
   relativize-correct (t ≐ u)  γ = refl
-  relativize-correct (φ ∧̇ ψ)  γ = cong₂ _⊓_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∧̇ ψ)  γ = cong₂ _∧_ (relativize-correct φ γ) (relativize-correct ψ γ)
 ```
 
 <!--en-->
-The existential case is the crux. On the left, `relativize c (∃̇ φ)` is `∃̇∈ (con c) φ′`, and the standard semantics of a bounded existential is `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ⊓ ((x ∷ γ) ⊨ φ′)`. But `⟦ con c ⟧ γ` computes to `A = ι c`, so this expression is definitionally the ᴬ-clause for `∃̇ φ`, once the inner satisfaction `⊨ φ′` is replaced by `⊨ᴬ φ` using the induction hypothesis at the extended environment `x ∷ γ`. Formally, `funExt` converts the pointwise agreement over every x into agreement of the indexed families, `cong` transports it through the guard `x ∈ˢ A ⊓ _`, and the outer `cong (λ P → ∃[ x ] P x)` lifts the agreement of families to agreement of their joins. The universal case is the dual with `∀[ x ] P x` and `⇒`.
+The existential case is the crux. On the left, `relativize c (∃̇ φ)` is `∃̇∈ (con c) φ′`, and the standard semantics of a bounded existential is `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ∧ ((x ∷ γ) ⊨ φ′)`. But `⟦ con c ⟧ γ` computes to `A = ι c`, so this expression is definitionally the ᴬ-clause for `∃̇ φ`, once the inner satisfaction `⊨ φ′` is replaced by `⊨ᴬ φ` using the induction hypothesis at the extended environment `x ∷ γ`. Formally, `funExt` converts the pointwise agreement over every `x`{.Agda} into agreement of the indexed families, `cong` transports it through the guard `x ∈ˢ A ∧ _`, and the outer `cong (λ P → ∃[ x ] P x)` lifts the agreement of families to agreement of their joins. The universal case is the dual with `∀[ x ] P x` and `⇒`.
 <!--zh-->
-存在情形是关键。左边 `relativize c (∃̇ φ)` 是 `∃̇∈ (con c) φ′`，有界存在的标准语义是 `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ⊓ ((x ∷ γ) ⊨ φ′)`。但 `⟦ con c ⟧ γ` 计算到 `A = ι c`，于是一旦用扩展环境 `x ∷ γ` 处的归纳假设把内部的 `⊨ φ′` 换成 `⊨ᴬ φ`，该表达式就定义性地成为 `∃̇ φ` 的 ᴬ 子句。形式上，`funExt` 把对每个 x 的逐点一致转为两个下标族的一致，`cong` 把它穿过卫式 `x ∈ˢ A ⊓ _` 传输，外层 `cong (λ P → ∃[ x ] P x)` 再把族的一致提升为并的一致。全称情形是取 `∀[ x ] P x` 与 `⇒` 的对偶版本。
+存在情形是关键。左边 `relativize c (∃̇ φ)` 是 `∃̇∈ (con c) φ′`，有界存在的标准语义是 `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ∧ ((x ∷ γ) ⊨ φ′)`。但 `⟦ con c ⟧ γ` 计算到 `A = ι c`，于是一旦用扩展环境 `x ∷ γ` 处的归纳假设把内部的 `⊨ φ′` 换成 `⊨ᴬ φ`，该表达式就定义性地成为 `∃̇ φ` 的 ᴬ 子句。形式上，`funExt` 把对每个 `x`{.Agda} 的逐点一致转为两个下标族的一致，`cong` 把它穿过卫式 `x ∈ˢ A ∧ _` 传输，外层 `cong (λ P → ∃[ x ] P x)` 再把族的一致提升为并的一致。全称情形是取 `∀[ x ] P x` 与 `⇒` 的对偶版本。
 <!--ja-->
-存在量化のケースが核心である。左辺の `relativize c (∃̇ φ)` は `∃̇∈ (con c) φ′` であり、有界な存在量化の標準的意味論は `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ⊓ ((x ∷ γ) ⊨ φ′)` である。しかし `⟦ con c ⟧ γ` は `A = ι c` に計算されるため、拡張環境 `x ∷ γ` での帰納法の仮定により内部の `⊨ φ′` を `⊨ᴬ φ` に置き換えると、この式は定義的に `∃̇ φ` の ᴬ 節になる。形式的には、`funExt` がすべての x にわたる各点ごとの一致を添字族の一致に変え、`cong` がそれをガード `x ∈ˢ A ⊓ _` を通して輸送し、外側の `cong (λ P → ∃[ x ] P x)` が族の一致をその結合の一致へ持ち上げる。全称量化のケースは `∀[ x ] P x` と `⇒` を用いた双対である。
+存在量化のケースが核心である。左辺の `relativize c (∃̇ φ)` は `∃̇∈ (con c) φ′` であり、有界な存在量化の標準的意味論は `∃[ x ] (x ∈ˢ ⟦ con c ⟧ γ) ∧ ((x ∷ γ) ⊨ φ′)` である。しかし `⟦ con c ⟧ γ` は `A = ι c` に計算されるため、拡張環境 `x ∷ γ` での帰納法の仮定により内部の `⊨ φ′` を `⊨ᴬ φ` に置き換えると、この式は定義的に `∃̇ φ` の ᴬ 節になる。形式的には、`funExt` がすべての `x`{.Agda} にわたる各点ごとの一致を添字族の一致に変え、`cong` がそれをガード `x ∈ˢ A ∧ _` を通して輸送し、外側の `cong (λ P → ∃[ x ] P x)` が族の一致をその結合の一致へ持ち上げる。全称量化のケースは `∀[ x ] P x` と `⇒` を用いた双対である。
 <!--/-->
 
 ```agda
-  relativize-correct (φ ∨̇ ψ)  γ = cong₂ _⊔_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∨̇ ψ)  γ = cong₂ _∨_ (relativize-correct φ γ) (relativize-correct ψ γ)
   relativize-correct (φ ⇒̇ ψ)  γ = cong₂ _⇒_ (relativize-correct φ γ) (relativize-correct ψ γ)
   relativize-correct ⊥̇        γ = refl
   relativize-correct (∃̇ φ)    γ = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ A) ⊓ q) (relativize-correct φ (x ∷ γ))))
+    cong (λ q → (x ∈ˢ A) ∧ q) (relativize-correct φ (x ∷ γ))))
 ```
 
 <!--en-->
@@ -309,7 +309,7 @@ All ten cases are handled, and the recursion is on φ, so the proof is complete 
 <!--/-->
 
 ```agda
-    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ⊓ q) (relativize-correct φ (x ∷ γ))))
+    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ∧ q) (relativize-correct φ (x ∷ γ))))
 ```
 </div>
 </details>

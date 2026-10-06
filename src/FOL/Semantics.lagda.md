@@ -161,8 +161,8 @@ For conjunction, disjunction and implication, interpret the two subformulas in t
 <!--/-->
 
 ```agda
-  γ ⊨ φ ∧̇ ψ = (γ ⊨ φ) ⊓ (γ ⊨ ψ)
-  γ ⊨ φ ∨̇ ψ = (γ ⊨ φ) ⊔ (γ ⊨ ψ)
+  γ ⊨ φ ∧̇ ψ = (γ ⊨ φ) ∧ (γ ⊨ ψ)
+  γ ⊨ φ ∨̇ ψ = (γ ⊨ φ) ∨ (γ ⊨ ψ)
   γ ⊨ φ ⇒̇ ψ = (γ ⊨ φ) ⇒ (γ ⊨ ψ)
 ```
 
@@ -190,7 +190,7 @@ For bounded quantifiers, evaluate the bound `t`{.Agda} in the original environme
 
 ```agda
   γ ⊨ ∀̇∈ t φ = ∀[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒ (x ∷ γ ⊨ φ)
-  γ ⊨ ∃̇∈ t φ = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⊓ (x ∷ γ ⊨ φ)
+  γ ⊨ ∃̇∈ t φ = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧ (x ∷ γ ⊨ φ)
 ```
 </div>
 </details>

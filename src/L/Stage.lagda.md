@@ -226,7 +226,7 @@ The question to decide is `Smaller`: merely whether there exists a β with β �
     step α IH ordα pα = decide (lem Smaller)
       where
       Smaller : hProp (ℓ-suc ℓ)
-      Smaller = ∃[ β ∶ S ] ((β ∈ˢ α) ⊓ ((IsOrd β , isPropIsOrd β) ⊓ P β))
+      Smaller = ∃[ β ∶ S ] ((β ∈ˢ α) ∧ ((IsOrd β , isPropIsOrd β) ∧ P β))
       decide : Dec ⟨ Smaller ⟩ → LeastOrd
 ```
 

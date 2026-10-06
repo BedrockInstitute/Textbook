@@ -65,11 +65,11 @@ The whole chapter is constructive: no excluded middle, no resizing, and no choic
 <!--/-->
 
 <!--en-->
-The key notion is unique realization. For pairing, the specification is `λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)`, and `hasPairL a b` certifies that the type `SetOf` of constructible sets realizing it is contractible: there is a canonical realizer, the centre, together with a path from the centre to every other realizer. Union is specified and certified analogously by `hasUnionL`. A contractibility proof is explicit data, not a bare existence statement: it includes both the centre and the contraction, and it is the centre that the operations below select. This is the only form of choice the chapter uses, and it is supplied by the contractibility itself.
+The key notion is unique realization. For pairing, the specification is `λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)`, and `hasPairL a b` certifies that the type `SetOf` of constructible sets realizing it is contractible: there is a canonical realizer, the centre, together with a path from the centre to every other realizer. Union is specified and certified analogously by `hasUnionL`. A contractibility proof is explicit data, not a bare existence statement: it includes both the centre and the contraction, and it is the centre that the operations below select. This is the only form of choice the chapter uses, and it is supplied by the contractibility itself.
 <!--zh-->
-关键概念是唯一实现。配对的规格是 `λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)`，而 `hasPairL a b` 证明实现它的可构造集的类型 `SetOf` 是可缩的：有一个典范实现者，即中心，并有从中心到每个其他实现者的路径。并由 `hasUnionL` 类似地规格化与证明。可缩性证明是显式数据，不是单纯的存在陈述：它同时包含中心与收缩，而下面要选的正是这个中心。这是本章用到的唯一形式的选择，且它由可缩性本身供给。
+关键概念是唯一实现。配对的规格是 `λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)`，而 `hasPairL a b` 证明实现它的可构造集的类型 `SetOf` 是可缩的：有一个典范实现者，即中心，并有从中心到每个其他实现者的路径。并由 `hasUnionL` 类似地规格化与证明。可缩性证明是显式数据，不是单纯的存在陈述：它同时包含中心与收缩，而下面要选的正是这个中心。这是本章用到的唯一形式的选择，且它由可缩性本身供给。
 <!--ja-->
-鍵となる概念は一意な実現である。対の仕様は `λ x → (x ≈ˢ a) ⊔ (x ≈ˢ b)` であり、`hasPairL a b` は、それを実現する構成可能集合の型 `SetOf` が可縮であることを証明する。すなわち、標準的な実現者である中心と、中心から他のすべての実現者へのパスがあるのである。和集合も同様に `hasUnionL` によって仕様が与えられ証明される。可縮性の証明は明示的なデータであって、単なる存在主張ではない。中心と収縮の両方を含み、以下で選ばれるのはこの中心である。これが本章で用いる唯一の形の選択であり、それは可縮性そのものによって供給される。
+鍵となる概念は一意な実現である。対の仕様は `λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)` であり、`hasPairL a b` は、それを実現する構成可能集合の型 `SetOf` が可縮であることを証明する。すなわち、標準的な実現者である中心と、中心から他のすべての実現者へのパスがあるのである。和集合も同様に `hasUnionL` によって仕様が与えられ証明される。可縮性の証明は明示的なデータであって、単なる存在主張ではない。中心と収縮の両方を含み、以下で選ばれるのはこの中心である。これが本章で用いる唯一の形の選択であり、それは可縮性そのものによって供給される。
 <!--/-->
 
 <!--en-->
@@ -364,7 +364,7 @@ numeralL-zero z = NumPin.pinZero (λ k → (numeralL k) .fst) numeralL-fst (z .f
 
 numeralL-suc : (n : ℕ) (z : S)
              → (⟨ z ∈ˢ numeralL (suc n) ⟩
-                  → ⟨ (z ∈ˢ numeralL n) ⊔ (z ≈ˢ numeralL n) ⟩)
+                  → ⟨ (z ∈ˢ numeralL n) ∨ (z ≈ˢ numeralL n) ⟩)
 ```
 
 <!--en-->
@@ -376,7 +376,7 @@ The successor equation is a pair of implications, and its second component speak
 <!--/-->
 
 ```agda
-             × (⟨ (z ∈ˢ numeralL n) ⊔ (z ≈ˢ numeralL n) ⟩
+             × (⟨ (z ∈ˢ numeralL n) ∨ (z ≈ˢ numeralL n) ⟩
                   → ⟨ z ∈ˢ numeralL (suc n) ⟩)
 numeralL-suc n z = NumPin.pinSuc (λ k → (numeralL k) .fst) numeralL-fst n (z .fst)
 ```

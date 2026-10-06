@@ -735,40 +735,40 @@ For a conjunction, `Sat-cond`{.Agda} exposes the conjunction of the two
 recursive subconditions. The induction hypotheses give paths from each
 subcondition to the corresponding inner satisfaction proposition, at the same
 assignment and the same graph representative. Applying congruence for the
-truth-value conjunction `_⊓_` to both paths yields the required path for
+truth-value conjunction `_∧_` to both paths yields the required path for
 `a ∧̇ b`. No witness management is involved because the recursive clause and
 the inner semantics use the same propositional connective.
 <!--zh-->
-对合取，`Sat-cond`{.Agda} 展开出两个递归子条件的合取。两条归纳假设在同一个赋值和同一个图代表处，分别给出从子条件到相应内层满足命题的路径。把真值合取 `_⊓_` 的同余同时施于这两条路径，便得到 `a ∧̇ b` 所需的路径。这里不必处理任何见证，因为递归子句与内层语义使用同一个命题联结词。
+对合取，`Sat-cond`{.Agda} 展开出两个递归子条件的合取。两条归纳假设在同一个赋值和同一个图代表处，分别给出从子条件到相应内层满足命题的路径。把真值合取 `_∧_` 的同余同时施于这两条路径，便得到 `a ∧̇ b` 所需的路径。这里不必处理任何见证，因为递归子句与内层语义使用同一个命题联结词。
 <!--ja-->
-論理積の場合、`Sat-cond`{.Agda} は二つの再帰的な部分条件の論理積を露わにする。二つの帰納仮定は、同じ割当てと同じグラフの代表のもとで、各部分条件から対応する内側の充足命題へのパスを与える。真理値の論理積`_⊓_` の合同性を二つのパスに施せば、`a ∧̇ b` に必要なパスが得られる。再帰の節と内側の意味論が同じ命題結合子を使うため、証人を扱う必要はない。
+論理積の場合、`Sat-cond`{.Agda} は二つの再帰的な部分条件の論理積を露わにする。二つの帰納仮定は、同じ割当てと同じグラフの代表のもとで、各部分条件から対応する内側の充足命題へのパスを与える。真理値の論理積`_∧_` の合同性を二つのパスに施せば、`a ∧̇ b` に必要なパスが得られる。再帰の節と内側の意味論が同じ命題結合子を使うため、証人を扱う必要はない。
 <!--/-->
 
 ```agda
   step∧ : ∀ {n} (a b : Formula DB.SM n)
         → Adequate a → Adequate b → Adequate (a ∧̇ b)
   step∧ a b ia ib δ z q = Sat-cond (mapFo intoL (a ∧̇ b)) δ z q
-    ∙ cong₂ _⊓_ (ia δ z q) (ib δ z q)
+    ∙ cong₂ _∧_ (ia δ z q) (ib δ z q)
 ```
 
 <!--en-->
 Disjunction has the same structure. Its recursive condition combines the two
-subconditions with the truth-value disjunction `_⊔_`, and congruence carries
+subconditions with the truth-value disjunction `_∨_`, and congruence carries
 the two induction paths through that connective. These are operations on
 propositions: the proof compares the truth of the two subformulas and the
 truth of their disjunction. It does not form a union of the two satisfaction
 sets.
 <!--zh-->
-析取具有相同的结构。其递归条件用真值析取 `_⊔_` 连接两个子条件，同余把两条归纳路径带过这个联结词。这里的运算作用于命题：证明比较两条子公式的真值以及它们析取后的真值，并没有对两个满足关系集合取并。
+析取具有相同的结构。其递归条件用真值析取 `_∨_` 连接两个子条件，同余把两条归纳路径带过这个联结词。这里的运算作用于命题：证明比较两条子公式的真值以及它们析取后的真值，并没有对两个满足关系集合取并。
 <!--ja-->
-論理和も同じ構造をもつ。その再帰条件は真理値の論理和 `_⊔_` で二つの部分条件を結び、合同性が二つの帰納パスをこの結合子のもとへ運ぶ。ここでの演算は命題に作用する。証明が比較するのは二つの部分論理式の真理と、その論理和の真理であり、二つの充足関係集合の和集合を作るのではない。
+論理和も同じ構造をもつ。その再帰条件は真理値の論理和 `_∨_` で二つの部分条件を結び、合同性が二つの帰納パスをこの結合子のもとへ運ぶ。ここでの演算は命題に作用する。証明が比較するのは二つの部分論理式の真理と、その論理和の真理であり、二つの充足関係集合の和集合を作るのではない。
 <!--/-->
 
 ```agda
   step∨ : ∀ {n} (a b : Formula DB.SM n)
         → Adequate a → Adequate b → Adequate (a ∨̇ b)
   step∨ a b ia ib δ z q = Sat-cond (mapFo intoL (a ∨̇ b)) δ z q
-    ∙ cong₂ _⊔_ (ia δ z q) (ib δ z q)
+    ∙ cong₂ _∨_ (ia δ z q) (ib δ z q)
 ```
 
 <!--en-->

@@ -342,7 +342,7 @@ module Trans (zf : isZFModel) (a : S)
 
   private
     csp : (z : S) → (z ∈ˢ transversalSet)
-                  ≡ ((z ∈ˢ LsetS β oβ) ⊓ ((z ∷ []) ⊨ Pick a rel))
+                  ≡ ((z ∈ˢ LsetS β oβ) ∧ ((z ∷ []) ⊨ Pick a rel))
     csp = separate-spec (LsetS β oβ) (Pick a rel)
 
     inC : (z : S) → ⟨ z .fst ∈ Lset β ⟩ → ⟨ (z ∷ []) ⊨ Pick a rel ⟩

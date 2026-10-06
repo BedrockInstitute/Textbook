@@ -245,7 +245,7 @@ description as the chapter wrote it, which is worth more than saving them.
     envSet n = hasSeparationL (amb n) (envFo n) .fst .fst
 
     envSet-mem : (n : ℕ) (x : S)
-               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ⊓ ((x ∷ []) ⊨ envFo n))
+               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧ ((x ∷ []) ⊨ envFo n))
     envSet-mem n = hasSeparationL (amb n) (envFo n) .fst .snd
 ```
 

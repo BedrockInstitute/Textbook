@@ -508,7 +508,7 @@ The host-side reading of the relation is exactly the three memberships, conjoine
 <!--/-->
 
 ```agda
-            (λ y x → (y .fst ∈ˢ M) ⊓ ((x .fst ∈ˢ M) ⊓ (y .fst ∈ˢ x .fst)))
+            (λ y x → (y .fst ∈ˢ M) ∧ ((x .fst ∈ˢ M) ∧ (y .fst ∈ˢ x .fst)))
             (λ y x z h → h) (λ y x z h → h)
 ```
 
@@ -841,7 +841,7 @@ The membership specification identifies membership in the slice with membership 
 <!--/-->
 
 ```agda
-      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ⊓ ((y ∷ []) ⊨ cutFo))
+      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ∧ ((y ∷ []) ⊨ cutFo))
       cut-mem = hasSeparationL Mʟ cutFo .fst .snd
 ```
 
@@ -4247,7 +4247,7 @@ The membership specification reads: `w` belongs to `Φ Z` exactly when `w` belon
 <!--/-->
 
 ```agda
-      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ⊓ ((w ∷ []) ⊨ sepFo Z))
+      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ∧ ((w ∷ []) ⊨ sepFo Z))
       Φ-mem Z = hasSeparationL (Bnd Z) (sepFo Z) .fst .snd
 ```
 

@@ -273,7 +273,7 @@ The membership specification is exported: membership in the tower is membership 
 
 ```agda
     tower-mem : (x : S)
-              → (x .fst ∈ tower .fst) ≡ ((x .fst ∈ (dom .fst) .fst) ⊓ ((x ∷ []) ⊨ towerFo))
+              → (x .fst ∈ tower .fst) ≡ ((x .fst ∈ (dom .fst) .fst) ∧ ((x ∷ []) ⊨ towerFo))
     tower-mem = hasSeparationL (dom .fst) towerFo .fst .snd
 ```
 
