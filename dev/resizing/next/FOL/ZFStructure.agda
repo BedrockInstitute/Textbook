@@ -35,10 +35,10 @@ hPropTruth S = record
   ; ∨-inl = λ a → ∣ inl a ∣₁ ; ∨-inr = λ b → ∣ inr b ∣₁
   ; ∨-elim = λ {c = c} f g → rec₁ ⟨ c ⟩isProp (⊎-rec f g)
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
-  ; ⋁ = λ f → ∃[ x ∶ S ] f x ; ⋀ = λ f → ∀[ x ∶ S ] f x
-  ; ⋁-intro = λ x fx → ∣ x , fx ∣₁
-  ; ⋁-elim = λ {c = c} f → rec₁ ⟨ c ⟩isProp (λ p → f (p .fst) (p .snd))
-  ; ⋀-intro = λ f → f ; ⋀-elim = λ f → f
+  ; ∃[_] = λ f → ∃[ x ∶ S ] f x ; ∀[_] = λ f → ∀[ x ∶ S ] f x
+  ; ∃-intro = λ x fx → ∣ x , fx ∣₁
+  ; ∃-elim = λ {c = c} f → rec₁ ⟨ c ⟩isProp (λ p → f (p .fst) (p .snd))
+  ; ∀-intro = λ f → f ; ∀-elim = λ f → f
   }
 
 -- The membership and class vocabulary for any truth-value object.
@@ -131,14 +131,14 @@ module Semantic {ℓ ℓΩ ℓT ℓK} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ 
     ; []-∧      = λ a b σ → refl
     ; []-∨      = λ a b σ → refl
     ; []-⇒      = λ a b σ → refl
-    ; ⋁         = λ p ρ → T.⋁ λ x → p (cons x ρ)
-    ; ⋀         = λ p ρ → T.⋀ λ x → p (cons x ρ)
-    ; ⋁-unit    = λ a ρ x → T.⋁-intro (ρ zero) (subst (λ r → T.⟨ a r ⟩) (sym (env-wk ρ)) x)
-    ; ⋁-elim    = λ f ρ → T.⋁-elim λ x h → f (cons x ρ) h
-    ; ⋀-counit  = λ a ρ h → subst (λ r → T.⟨ a r ⟩) (env-wk ρ) (T.⋀-elim h (ρ zero))
-    ; ⋀-intro   = λ f ρ h → T.⋀-intro λ x → f (cons x ρ) h
-    ; BC-⋁      = λ a σ → funExt λ ρ → cong T.⋁ (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
-    ; BC-⋀      = λ a σ → funExt λ ρ → cong T.⋀ (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
+    ; ∃[_]      = λ p ρ → T.∃[ (λ x → p (cons x ρ)) ]
+    ; ∀[_]      = λ p ρ → T.∀[ (λ x → p (cons x ρ)) ]
+    ; ∃-unit    = λ a ρ x → T.∃-intro (ρ zero) (subst (λ r → T.⟨ a r ⟩) (sym (env-wk ρ)) x)
+    ; ∃-elim    = λ f ρ → T.∃-elim λ x h → f (cons x ρ) h
+    ; ∀-counit  = λ a ρ h → subst (λ r → T.⟨ a r ⟩) (env-wk ρ) (T.∀-elim h (ρ zero))
+    ; ∀-intro   = λ f ρ h → T.∀-intro λ x → f (cons x ρ) h
+    ; BC-∃      = λ a σ → funExt λ ρ → cong T.∃[_] (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
+    ; BC-∀      = λ a σ → funExt λ ρ → cong T.∀[_] (funExt λ x → cong a (sym (env-⇑ σ x ρ)))
     ; ∈         = λ ρ → ρ zero ∈ˢ ρ (suc zero)
     ; ≈         = λ ρ → ρ zero ≈ˢ ρ (suc zero)
     }

@@ -312,7 +312,7 @@ of their own.
 | host `hProp` (Prelude) | `∧ ∨ ⇒ ¬ ⊤ ⊥`, `∀[ x ∶ A ]`, `∃[ x ∶ A ]` | `⟨_⟩` |
 | object syntax | `∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∀̇ ∃̇` (unchanged) | |
 | sheaf propositions `Ω♯` | `∧♯ ∨♯ ⇒♯ ¬♯ ⊤♯ ⊥♯`, `∀♯[ x ∶ A ]`, `∃♯[ x ∶ A ]` | `⟨_⟩♯` |
-| interfaces (`TruthValues`, `Hyperdoctrine`) | unmarked fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ⋀ ⋁ ≤`, used qualified (`T.⟨ a ⟩`, `a H.∧ b`) | `⟨_⟩` (field) |
+| interfaces (`TruthValues`, `Hyperdoctrine`) | unmarked fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤` and `∀[ φ ] ∃[ φ ]`, used qualified (`T.⟨ a ⟩`, `a H.∧ b`, `H.∃[ φ ]`) | `⟨_⟩` (field) |
 
 - **Host rename.** The Prelude renames the library's `_⊓_ _⊔_` to `_∧_ _∨_`
   in its import directive, which also sets the fixities. The whole book follows.
@@ -322,12 +322,17 @@ of their own.
   STYLE-agda's rule that corresponding operators share a level. Reindexing
   `_[_]` is 20, like the other substitutions; the fibre order `_≤_` is 4, like
   `_⊨_`.
-- **Quantifier fields are `⋁ ⋀`.** `∀` is an Agda keyword and cannot name a
-  field. The indexed join and meet are the usual reading of the quantifiers in
-  algebraic semantics, where the value of `∃x φ` is the join over all `a` of
-  the value of `φ(a)`. The laws follow: `⋁-unit`, `⋁-elim`, `⋀-counit`,
-  `⋀-intro`, `BC-⋁`, `BC-⋀`, `⋀≡¬⋁¬`, `⋀-from-⋁`. The atoms are `∈` and `≈`.
-- **`TruthValues` moves to `FOL.Hyperdoctrine`.** A record field cannot share
+- **Quantifier fields are `∀[_]` and `∃[_]`.** The bare name `∀` is an Agda
+  keyword: the host's `∀[ x ∶ A ]` starts with the token `∀[`, the object
+  syntax's `∀̇` carries a combining dot, and the earlier `∀ᴴ` had its mark, so
+  none of them was the bare keyword. The owner rejected `⋀ ⋁`. The closed
+  form `∀[ φ ]` keeps the glyph and was checked to work unqualified and
+  qualified (`H.∀[ H.∃[ a ] ]`). A lambda inside it needs parentheses,
+  `T.∃[ (λ x → …) ]`. `FOL.Hyperdoctrine` also hides the host
+  `∀[]`/`∃[]` syntax. The laws keep their names: `∃-unit`, `∃-elim`,
+  `∀-counit`, `∀-intro`, `BC-∃`, `BC-∀`, `∀≡¬∃¬`, `∀-from-∃`. The atoms
+  are `∈` and `≈`.
+- **`TruthValues` moves to `FOL.Hyperdoctrine`** (confirmed by the owner). A record field cannot share
   its name with a name already in scope, and `FOL.ZFStructure` opens the host
   connectives. `FOL.Hyperdoctrine` hides them from the Prelude and holds both
   interfaces. `FOL.ZFStructure` keeps `hPropTruth`, `TruthView` and

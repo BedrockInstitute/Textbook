@@ -1,7 +1,9 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 module FOL.Hyperdoctrine where
 
-open import Base.Prelude hiding ( ⟨_⟩; ⟨_⟩isProp; ⊤; ⊥; _∧_; _∨_; _⇒_; ¬_ )
+open import Base.Prelude
+  hiding ( ⟨_⟩; ⟨_⟩isProp; ⊤; ⊥; _∧_; _∨_; _⇒_; ¬_
+         ; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
 
 open import FOL.Syntax
   using ( Term; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -16,7 +18,7 @@ private variable
 -- Truth-value objects over a carrier.  Quantifiers range over the carrier
 -- only, and disjunction and existence are eliminated only into truth
 -- values: exactly what hProp and the null propositions both provide.
--- The quantifiers are the joins and meets ⋁ ⋀ indexed by the carrier.
+-- The quantifiers ∃[_] ∀[_] take a family over the carrier.
 
 record TruthValues {ℓ ℓΩ} (S : Type ℓ) (Ω : Type ℓΩ) (ℓT : Level)
   : Type (ℓ-max (ℓ-max ℓ ℓΩ) (ℓ-suc ℓT)) where
@@ -40,11 +42,11 @@ record TruthValues {ℓ ℓΩ} (S : Type ℓ) (Ω : Type ℓΩ) (ℓT : Level)
     ∨-elim    : {a b c : Ω} → (⟨ a ⟩ → ⟨ c ⟩) → (⟨ b ⟩ → ⟨ c ⟩) → ⟨ a ∨ b ⟩ → ⟨ c ⟩
     ⇒-intro   : {a b : Ω} → (⟨ a ⟩ → ⟨ b ⟩) → ⟨ a ⇒ b ⟩
     ⇒-elim    : {a b : Ω} → ⟨ a ⇒ b ⟩ → ⟨ a ⟩ → ⟨ b ⟩
-    ⋁ ⋀       : (S → Ω) → Ω
-    ⋁-intro   : {f : S → Ω} (x : S) → ⟨ f x ⟩ → ⟨ ⋁ f ⟩
-    ⋁-elim    : {f : S → Ω} {c : Ω} → ((x : S) → ⟨ f x ⟩ → ⟨ c ⟩) → ⟨ ⋁ f ⟩ → ⟨ c ⟩
-    ⋀-intro   : {f : S → Ω} → ((x : S) → ⟨ f x ⟩) → ⟨ ⋀ f ⟩
-    ⋀-elim    : {f : S → Ω} → ⟨ ⋀ f ⟩ → (x : S) → ⟨ f x ⟩
+    ∃[_] ∀[_] : (S → Ω) → Ω
+    ∃-intro   : {f : S → Ω} (x : S) → ⟨ f x ⟩ → ⟨ ∃[ f ] ⟩
+    ∃-elim    : {f : S → Ω} {c : Ω} → ((x : S) → ⟨ f x ⟩ → ⟨ c ⟩) → ⟨ ∃[ f ] ⟩ → ⟨ c ⟩
+    ∀-intro   : {f : S → Ω} → ((x : S) → ⟨ f x ⟩) → ⟨ ∀[ f ] ⟩
+    ∀-elim    : {f : S → Ω} → ⟨ ∀[ f ] ⟩ → (x : S) → ⟨ f x ⟩
 
   ¬_ : Ω → Ω
   ¬ a = a ⇒ ⊥
@@ -95,13 +97,13 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
     []-∨      : (a b : Pred n) (σ : Subst n m) → (a ∨ b) [ σ ] ≡ a [ σ ] ∨ b [ σ ]
     []-⇒      : (a b : Pred n) (σ : Subst n m) → (a ⇒ b) [ σ ] ≡ a [ σ ] ⇒ b [ σ ]
 
-    ⋁ ⋀     : Pred (suc n) → Pred n
-    ⋁-unit    : (a : Pred (suc n)) → a ≤ ⋁ a [ wk ]
-    ⋁-elim    : {a : Pred (suc n)} {b : Pred n} → a ≤ b [ wk ] → ⋁ a ≤ b
-    ⋀-counit  : (a : Pred (suc n)) → ⋀ a [ wk ] ≤ a
-    ⋀-intro   : {a : Pred (suc n)} {b : Pred n} → b [ wk ] ≤ a → b ≤ ⋀ a
-    BC-⋁      : (a : Pred (suc n)) (σ : Subst n m) → ⋁ a [ σ ] ≡ ⋁ (a [ ⇑ σ ])
-    BC-⋀      : (a : Pred (suc n)) (σ : Subst n m) → ⋀ a [ σ ] ≡ ⋀ (a [ ⇑ σ ])
+    ∃[_] ∀[_] : Pred (suc n) → Pred n
+    ∃-unit    : (a : Pred (suc n)) → a ≤ ∃[ a ] [ wk ]
+    ∃-elim    : {a : Pred (suc n)} {b : Pred n} → a ≤ b [ wk ] → ∃[ a ] ≤ b
+    ∀-counit  : (a : Pred (suc n)) → ∀[ a ] [ wk ] ≤ a
+    ∀-intro   : {a : Pred (suc n)} {b : Pred n} → b [ wk ] ≤ a → b ≤ ∀[ a ]
+    BC-∃      : (a : Pred (suc n)) (σ : Subst n m) → ∃[ a ] [ σ ] ≡ ∃[ a [ ⇑ σ ] ]
+    BC-∀      : (a : Pred (suc n)) (σ : Subst n m) → ∀[ a ] [ σ ] ≡ ∀[ a [ ⇑ σ ] ]
 
     ∈ ≈     : Pred 2
 
@@ -130,10 +132,10 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
   ⟦ φ ∨̇ ψ ⟧    = ⟦ φ ⟧ ∨ ⟦ ψ ⟧
   ⟦ φ ⇒̇ ψ ⟧    = ⟦ φ ⟧ ⇒ ⟦ ψ ⟧
   ⟦ ⊥̇ ⟧        = ⊥
-  ⟦ ∃̇ φ ⟧      = ⋁ ⟦ φ ⟧
-  ⟦ ∀̇ φ ⟧      = ⋀ ⟦ φ ⟧
-  ⟦ ∀̇∈ t φ ⟧   = ⋀ (bound t ⇒ ⟦ φ ⟧)
-  ⟦ ∃̇∈ t φ ⟧   = ⋁ (bound t ∧ ⟦ φ ⟧)
+  ⟦ ∃̇ φ ⟧      = ∃[ ⟦ φ ⟧ ]
+  ⟦ ∀̇ φ ⟧      = ∀[ ⟦ φ ⟧ ]
+  ⟦ ∀̇∈ t φ ⟧   = ∀[ bound t ⇒ ⟦ φ ⟧ ]
+  ⟦ ∃̇∈ t φ ⟧   = ∃[ bound t ∧ ⟦ φ ⟧ ]
 
   atom-sub : (r : Pred 2) (t u : Term K n) (σ : Subst n m)
            → atom r t u [ σ ] ≡ atom r (t ⟨ σ ⟩ₜ) (u ⟨ σ ⟩ₜ)
@@ -150,14 +152,14 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
   sub-lemma (φ ∨̇ ψ) σ = cong₂ _∨_ (sub-lemma φ σ) (sub-lemma ψ σ) ∙ sym ([]-∨ _ _ σ)
   sub-lemma (φ ⇒̇ ψ) σ = cong₂ _⇒_ (sub-lemma φ σ) (sub-lemma ψ σ) ∙ sym ([]-⇒ _ _ σ)
   sub-lemma ⊥̇ σ = sym ([]-⊥ σ)
-  sub-lemma (∃̇ φ) σ = cong ⋁ (sub-lemma φ (⇑ σ)) ∙ sym (BC-⋁ _ σ)
-  sub-lemma (∀̇ φ) σ = cong ⋀ (sub-lemma φ (⇑ σ)) ∙ sym (BC-⋀ _ σ)
+  sub-lemma (∃̇ φ) σ = cong ∃[_] (sub-lemma φ (⇑ σ)) ∙ sym (BC-∃ _ σ)
+  sub-lemma (∀̇ φ) σ = cong ∀[_] (sub-lemma φ (⇑ σ)) ∙ sym (BC-∀ _ σ)
   sub-lemma (∀̇∈ t φ) σ =
-    cong ⋀ (cong₂ _⇒_ (sym (bound-lift t σ)) (sub-lemma φ (⇑ σ)) ∙ sym ([]-⇒ _ _ (⇑ σ)))
-    ∙ sym (BC-⋀ _ σ)
+    cong ∀[_] (cong₂ _⇒_ (sym (bound-lift t σ)) (sub-lemma φ (⇑ σ)) ∙ sym ([]-⇒ _ _ (⇑ σ)))
+    ∙ sym (BC-∀ _ σ)
   sub-lemma (∃̇∈ t φ) σ =
-    cong ⋁ (cong₂ _∧_ (sym (bound-lift t σ)) (sub-lemma φ (⇑ σ)) ∙ sym ([]-∧ _ _ (⇑ σ)))
-    ∙ sym (BC-⋁ _ σ)
+    cong ∃[_] (cong₂ _∧_ (sym (bound-lift t σ)) (sub-lemma φ (⇑ σ)) ∙ sym ([]-∧ _ _ (⇑ σ)))
+    ∙ sym (BC-∃ _ σ)
 
   ----------------------------------------------------------------------
   -- Definability tracking: a predicate together with a formula denoting it.
@@ -184,18 +186,18 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
     imp : {a b : Pred n} → Definable a → Definable b → Definable (a ⇒ b)
     imp (φ , e) (ψ , f) = (φ ⇒̇ ψ) , cong₂ _⇒_ e f
 
-    exists : {a : Pred (suc n)} → Definable a → Definable (⋁ a)
-    exists (φ , e) = (∃̇ φ) , cong ⋁ e
+    exists : {a : Pred (suc n)} → Definable a → Definable ∃[ a ]
+    exists (φ , e) = (∃̇ φ) , cong ∃[_] e
 
-    every : {a : Pred (suc n)} → Definable a → Definable (⋀ a)
-    every (φ , e) = (∀̇ φ) , cong ⋀ e
+    every : {a : Pred (suc n)} → Definable a → Definable ∀[ a ]
+    every (φ , e) = (∀̇ φ) , cong ∀[_] e
 
     reindex : {a : Pred n} → Definable a → (σ : Subst n m) → Definable (a [ σ ])
     reindex (φ , e) σ = φ ⟪ σ ⟫ , sub-lemma φ σ ∙ cong (_[ σ ]) e
 
   ----------------------------------------------------------------------
   -- Algebra in the fibres: Frobenius, distributivity, and in the Boolean
-  -- case ⋀ = ¬⋁¬.
+  -- case ∀ = ¬∃¬.
 
   ∧-comm : {a b : Pred n} → a ∧ b ≤ b ∧ a
   ∧-comm = ∧-intro ∧-snd ∧-fst
@@ -206,8 +208,8 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
   ∨-mono : {a b c d : Pred n} → a ≤ c → b ≤ d → a ∨ b ≤ c ∨ d
   ∨-mono h k = ∨-elim (≤-trans h ∨-inl) (≤-trans k ∨-inr)
 
-  ⋁-mono : {a b : Pred (suc n)} → a ≤ b → ⋁ a ≤ ⋁ b
-  ⋁-mono {b = b} h = ⋁-elim (≤-trans h (⋁-unit b))
+  ∃-mono : {a b : Pred (suc n)} → a ≤ b → ∃[ a ] ≤ ∃[ b ]
+  ∃-mono {b = b} h = ∃-elim (≤-trans h (∃-unit b))
 
   ≡→≤ : {a b : Pred n} → a ≡ b → a ≤ b
   ≡→≤ {a = a} p = subst (a ≤_) p ≤-refl
@@ -219,23 +221,23 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
   distrib = ≤-trans ∧-comm (uncurry≤ (∨-elim
     (⇒-intro (≤-trans ∧-comm ∨-inl)) (⇒-intro (≤-trans ∧-comm ∨-inr))))
 
-  frobenius : (b : Pred n) (c : Pred (suc n)) → b ∧ ⋁ c ≤ ⋁ (b [ wk ] ∧ c)
-  frobenius b c = ≤-trans ∧-comm (uncurry≤ (⋁-elim
+  frobenius : (b : Pred n) (c : Pred (suc n)) → b ∧ ∃[ c ] ≤ ∃[ b [ wk ] ∧ c ]
+  frobenius b c = ≤-trans ∧-comm (uncurry≤ (∃-elim
     (subst (c ≤_) (sym ([]-⇒ b _ wk))
-      (⇒-intro (≤-trans ∧-comm (⋁-unit (b [ wk ] ∧ c)))))))
+      (⇒-intro (≤-trans ∧-comm (∃-unit (b [ wk ] ∧ c)))))))
 
   ¬¬-elim : isBoolean → (a : Pred n) → ¬ ¬ a ≤ a
   ¬¬-elim em a =
     ≤-trans (∧-intro ≤-refl (≤-trans ⊤-max (em a)))
       (≤-trans distrib (∨-elim ∧-snd (≤-trans ⇒-elim ⊥-min)))
 
-  ⋀≡¬⋁¬ : isBoolean → (a : Pred (suc n)) → ⋀ a ≡ ¬ ⋁ (¬ a)
-  ⋀≡¬⋁¬ em a = ≤-antisym
-    (⇒-intro (≤-trans (frobenius (⋀ a) (¬ a))
-      (⋁-elim (subst ((⋀ a [ wk ] ∧ ¬ a) ≤_) (sym ([]-⊥ wk))
-        (≤-trans (∧-mono (⋀-counit a) ≤-refl) (≤-trans ∧-comm ⇒-elim))))))
-    (⋀-intro (≤-trans (≡→≤ ([]-⇒ (⋁ (¬ a)) ⊥ wk ∙ cong (⋁ (¬ a) [ wk ] ⇒_) ([]-⊥ wk)))
-      (≤-trans (⇒-intro (≤-trans (∧-mono ≤-refl (⋁-unit (¬ a))) ⇒-elim)) (¬¬-elim em a))))
+  ∀≡¬∃¬ : isBoolean → (a : Pred (suc n)) → ∀[ a ] ≡ ¬ ∃[ ¬ a ]
+  ∀≡¬∃¬ em a = ≤-antisym
+    (⇒-intro (≤-trans (frobenius ∀[ a ] (¬ a))
+      (∃-elim (subst ((∀[ a ] [ wk ] ∧ ¬ a) ≤_) (sym ([]-⊥ wk))
+        (≤-trans (∧-mono (∀-counit a) ≤-refl) (≤-trans ∧-comm ⇒-elim))))))
+    (∀-intro (≤-trans (≡→≤ ([]-⇒ ∃[ ¬ a ] ⊥ wk ∙ cong (∃[ ¬ a ] [ wk ] ⇒_) ([]-⊥ wk)))
+      (≤-trans (⇒-intro (≤-trans (∧-mono ≤-refl (∃-unit (¬ a))) ⇒-elim)) (¬¬-elim em a))))
 
 ------------------------------------------------------------------------
 -- Morphisms and the general preservation theorem.  A morphism preserves
@@ -275,12 +277,12 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
   Obligation (φ ∨̇ ψ)   = Obligation φ × Obligation ψ
   Obligation (φ ⇒̇ ψ)   = Obligation φ × Obligation ψ
   Obligation ⊥̇         = ⊤*
-  Obligation (∃̇ φ)     = Obligation φ × (act (H₁.⋁ H₁.⟦ φ ⟧) ≡ H₂.⋁ (act H₁.⟦ φ ⟧))
-  Obligation (∀̇ φ)     = Obligation φ × (act (H₁.⋀ H₁.⟦ φ ⟧) ≡ H₂.⋀ (act H₁.⟦ φ ⟧))
+  Obligation (∃̇ φ)     = Obligation φ × (act H₁.∃[ H₁.⟦ φ ⟧ ] ≡ H₂.∃[ act H₁.⟦ φ ⟧ ])
+  Obligation (∀̇ φ)     = Obligation φ × (act H₁.∀[ H₁.⟦ φ ⟧ ] ≡ H₂.∀[ act H₁.⟦ φ ⟧ ])
   Obligation (∀̇∈ t φ)  = Obligation φ ×
-    (act (H₁.⋀ (H₁.bound t H₁.⇒ H₁.⟦ φ ⟧)) ≡ H₂.⋀ (act (H₁.bound t H₁.⇒ H₁.⟦ φ ⟧)))
+    (act H₁.∀[ H₁.bound t H₁.⇒ H₁.⟦ φ ⟧ ] ≡ H₂.∀[ act (H₁.bound t H₁.⇒ H₁.⟦ φ ⟧) ])
   Obligation (∃̇∈ t φ)  = Obligation φ ×
-    (act (H₁.⋁ (H₁.bound t H₁.∧ H₁.⟦ φ ⟧)) ≡ H₂.⋁ (act (H₁.bound t H₁.∧ H₁.⟦ φ ⟧)))
+    (act H₁.∃[ H₁.bound t H₁.∧ H₁.⟦ φ ⟧ ] ≡ H₂.∃[ act (H₁.bound t H₁.∧ H₁.⟦ φ ⟧) ])
 
   preserve : (φ : Formula K n) → Obligation φ → act H₁.⟦ φ ⟧ ≡ H₂.⟦ φ ⟧
   preserve (t ∈̇ u) _ = act-atom H₁.∈ t u ∙ cong (λ r → H₂.atom r t u) act-∈
@@ -289,12 +291,12 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
   preserve (φ ∨̇ ψ) (o , p) = act-∨ _ _ ∙ cong₂ H₂._∨_ (preserve φ o) (preserve ψ p)
   preserve (φ ⇒̇ ψ) (o , p) = act-⇒ _ _ ∙ cong₂ H₂._⇒_ (preserve φ o) (preserve ψ p)
   preserve ⊥̇ _ = act-⊥
-  preserve (∃̇ φ) (o , q) = q ∙ cong H₂.⋁ (preserve φ o)
-  preserve (∀̇ φ) (o , q) = q ∙ cong H₂.⋀ (preserve φ o)
+  preserve (∃̇ φ) (o , q) = q ∙ cong H₂.∃[_] (preserve φ o)
+  preserve (∀̇ φ) (o , q) = q ∙ cong H₂.∀[_] (preserve φ o)
   preserve (∀̇∈ t φ) (o , q) =
-    q ∙ cong H₂.⋀ (act-⇒ _ _ ∙ cong₂ H₂._⇒_ (act-bound t) (preserve φ o))
+    q ∙ cong H₂.∀[_] (act-⇒ _ _ ∙ cong₂ H₂._⇒_ (act-bound t) (preserve φ o))
   preserve (∃̇∈ t φ) (o , q) =
-    q ∙ cong H₂.⋁ (act-∧ _ _ ∙ cong₂ H₂._∧_ (act-bound t) (preserve φ o))
+    q ∙ cong H₂.∃[_] (act-∧ _ _ ∙ cong₂ H₂._∧_ (act-bound t) (preserve φ o))
 
   preservation : (C : FormulaClass K ℓC)
                → ({n : ℕ} {φ : Formula K n} → C φ → Obligation φ)
@@ -317,11 +319,11 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
   UpObligation (φ ∨̇ ψ)  = UpObligation φ × UpObligation ψ
   UpObligation (φ ⇒̇ ψ)  = Lift {j = ℓ≤₂} (Obligation (φ ⇒̇ ψ))
   UpObligation ⊥̇        = ⊤*
-  UpObligation (∃̇ φ)    = UpObligation φ × (H₂.⋁ (act H₁.⟦ φ ⟧) H₂.≤ act (H₁.⋁ H₁.⟦ φ ⟧))
+  UpObligation (∃̇ φ)    = UpObligation φ × (H₂.∃[ act H₁.⟦ φ ⟧ ] H₂.≤ act H₁.∃[ H₁.⟦ φ ⟧ ])
   UpObligation (∀̇ φ)    = Lift {j = ℓ≤₂} (Obligation (∀̇ φ))
   UpObligation (∀̇∈ t φ) = Lift {j = ℓ≤₂} (Obligation (∀̇∈ t φ))
   UpObligation (∃̇∈ t φ) = UpObligation φ ×
-    (H₂.⋁ (act (H₁.bound t H₁.∧ H₁.⟦ φ ⟧)) H₂.≤ act (H₁.⋁ (H₁.bound t H₁.∧ H₁.⟦ φ ⟧)))
+    (H₂.∃[ act (H₁.bound t H₁.∧ H₁.⟦ φ ⟧) ] H₂.≤ act H₁.∃[ H₁.bound t H₁.∧ H₁.⟦ φ ⟧ ])
 
   preserve-up : (φ : Formula K n) → UpObligation φ → H₂.⟦ φ ⟧ H₂.≤ act H₁.⟦ φ ⟧
   preserve-up (t ∈̇ u) _ = H₂.≡→≤ (sym (preserve (t ∈̇ u) tt*))
@@ -332,11 +334,11 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
     H₂.≤-trans (H₂.∨-mono (preserve-up φ o) (preserve-up ψ p)) (H₂.≡→≤ (sym (act-∨ _ _)))
   preserve-up (φ ⇒̇ ψ) (lift o) = H₂.≡→≤ (sym (preserve (φ ⇒̇ ψ) o))
   preserve-up ⊥̇ _ = H₂.≡→≤ (sym act-⊥)
-  preserve-up (∃̇ φ) (o , q) = H₂.≤-trans (H₂.⋁-mono (preserve-up φ o)) q
+  preserve-up (∃̇ φ) (o , q) = H₂.≤-trans (H₂.∃-mono (preserve-up φ o)) q
   preserve-up (∀̇ φ) (lift o) = H₂.≡→≤ (sym (preserve (∀̇ φ) o))
   preserve-up (∀̇∈ t φ) (lift o) = H₂.≡→≤ (sym (preserve (∀̇∈ t φ) o))
   preserve-up (∃̇∈ t φ) (o , q) =
-    H₂.≤-trans (H₂.⋁-mono (H₂.≤-trans (H₂.∧-mono (H₂.≡→≤ (sym (act-bound t))) (preserve-up φ o))
+    H₂.≤-trans (H₂.∃-mono (H₂.≤-trans (H₂.∧-mono (H₂.≡→≤ (sym (act-bound t))) (preserve-up φ o))
                                        (H₂.≡→≤ (sym (act-∧ _ _))))) q
 
   exact→up : (φ : Formula K n) → Obligation φ → UpObligation φ
@@ -360,17 +362,17 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
   -- Boolean fibres: the ∀ obligation follows from the ∃ obligation at the
   -- negation, so a Tarski–Vaught condition gives full elementarity.
 
-  ⋀-from-⋁ : H₁.isBoolean → H₂.isBoolean → (a : H₁.Pred (suc n))
-           → act (H₁.⋁ (H₁.¬ a)) ≡ H₂.⋁ (act (H₁.¬ a))
-           → act (H₁.⋀ a) ≡ H₂.⋀ (act a)
-  ⋀-from-⋁ b₁ b₂ a q =
-    cong act (H₁.⋀≡¬⋁¬ b₁ a)
+  ∀-from-∃ : H₁.isBoolean → H₂.isBoolean → (a : H₁.Pred (suc n))
+           → act H₁.∃[ H₁.¬ a ] ≡ H₂.∃[ act (H₁.¬ a) ]
+           → act H₁.∀[ a ] ≡ H₂.∀[ act a ]
+  ∀-from-∃ b₁ b₂ a q =
+    cong act (H₁.∀≡¬∃¬ b₁ a)
     ∙ act-⇒ _ _ ∙ cong₂ H₂._⇒_ q act-⊥
-    ∙ cong (λ x → H₂.¬ H₂.⋁ x) (act-⇒ a H₁.⊥ ∙ cong (act a H₂.⇒_) act-⊥)
-    ∙ sym (H₂.⋀≡¬⋁¬ b₂ (act a))
+    ∙ cong (λ x → H₂.¬ H₂.∃[ x ]) (act-⇒ a H₁.⊥ ∙ cong (act a H₂.⇒_) act-⊥)
+    ∙ sym (H₂.∀≡¬∃¬ b₂ (act a))
 
   TarskiVaught : Type (ℓ-max ℓK ℓP₂)
-  TarskiVaught = {n : ℕ} (ψ : Formula K (suc n)) → act (H₁.⋁ H₁.⟦ ψ ⟧) ≡ H₂.⋁ (act H₁.⟦ ψ ⟧)
+  TarskiVaught = {n : ℕ} (ψ : Formula K (suc n)) → act H₁.∃[ H₁.⟦ ψ ⟧ ] ≡ H₂.∃[ act H₁.⟦ ψ ⟧ ]
 
   module Elementary (b₁ : H₁.isBoolean) (b₂ : H₂.isBoolean) (tv : TarskiVaught) where
 
@@ -386,8 +388,8 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
     obligation (φ ⇒̇ ψ) = obligation φ , obligation ψ
     obligation ⊥̇ = tt*
     obligation (∃̇ φ) = obligation φ , tv φ
-    obligation (∀̇ φ) = obligation φ , ⋀-from-⋁ b₁ b₂ _ (tv (φ ⇒̇ ⊥̇))
-    obligation (∀̇∈ t φ) = obligation φ , ⋀-from-⋁ b₁ b₂ _ (tv ((mem0 t ⇒̇ φ) ⇒̇ ⊥̇))
+    obligation (∀̇ φ) = obligation φ , ∀-from-∃ b₁ b₂ _ (tv (φ ⇒̇ ⊥̇))
+    obligation (∀̇∈ t φ) = obligation φ , ∀-from-∃ b₁ b₂ _ (tv ((mem0 t ⇒̇ φ) ⇒̇ ⊥̇))
     obligation (∃̇∈ t φ) = obligation φ , tv (mem0 t ∧̇ φ)
 
     elementary : (φ : Formula K n) → act H₁.⟦ φ ⟧ ≡ H₂.⟦ φ ⟧
@@ -395,7 +397,7 @@ record Morphism {K : Type ℓK} (H₁ : Hyperdoctrine K ℓP₁ ℓ≤₁) (H₂
 
 ------------------------------------------------------------------------
 -- The two-element Boolean algebra as a hyperdoctrine: reindexing is the
--- identity and ⋁ = ⋀ = id.  It tests the shape of the interface only.
+-- identity and ∃ = ∀ = id.  It tests the shape of the interface only.
 
 module TwoElement where
 
@@ -493,10 +495,10 @@ module TwoElement where
     ; []-mono = λ σ h → h ; []-id = λ a → refl ; []-comp = λ a σ τ → refl
     ; []-⊤ = λ σ → refl ; []-⊥ = λ σ → refl
     ; []-∧ = λ a b σ → refl ; []-∨ = λ a b σ → refl ; []-⇒ = λ a b σ → refl
-    ; ⋁ = λ a → a ; ⋀ = λ a → a
-    ; ⋁-unit = λ a → ≤ᵇ-refl a ; ⋁-elim = λ h → h
-    ; ⋀-counit = λ a → ≤ᵇ-refl a ; ⋀-intro = λ h → h
-    ; BC-⋁ = λ a σ → refl ; BC-⋀ = λ a σ → refl
+    ; ∃[_] = λ a → a ; ∀[_] = λ a → a
+    ; ∃-unit = λ a → ≤ᵇ-refl a ; ∃-elim = λ h → h
+    ; ∀-counit = λ a → ≤ᵇ-refl a ; ∀-intro = λ h → h
+    ; BC-∃ = λ a σ → refl ; BC-∀ = λ a σ → refl
     ; ∈ = false ; ≈ = true
     }
 
