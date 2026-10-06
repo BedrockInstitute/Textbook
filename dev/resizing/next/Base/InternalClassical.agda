@@ -142,10 +142,10 @@ module _ {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
   open Classical (ΩResizing→Resizing Ωr)
   open Connectives {ℓ}
 
-  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ (Q ⊔♯ ¬♯ Q) .fst ⟩
+  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ Q ∨♯ ¬♯ Q ⟩♯
   internal-excluded-middle Q =
     map♯ (⊎-rec inl (λ nq → inr λ q → ⊥₀-rec (nq q))) (excluded-middle (Q .fst))
 
-  internal-double-negation : (Q : Ω♯ ℓ) → ⟨ (¬♯ ¬♯ Q ⇒♯ Q) .fst ⟩
+  internal-double-negation : (Q : Ω♯ ℓ) → ⟨ ¬♯ ¬♯ Q ⇒♯ Q ⟩♯
   internal-double-negation Q nnq =
     null→stable (Q .fst) (Q .snd) λ nq → ⊥*-rec (nnq λ q → lift (nq q))

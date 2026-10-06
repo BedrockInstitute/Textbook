@@ -27,11 +27,15 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 hProp♯ : (ℓ₀ ℓ : Level) → Type (ℓ-max (ℓ-suc ℓ) (ℓ-suc ℓ₀))
 hProp♯ ℓ₀ ℓ = Σ[ Q ∶ hProp (ℓ-max ℓ₀ ℓ) ] isNull ℓ₀ Q
 
+-- perf: stated on the unfolded Σ so that both levels are inferable (I-2).
+⟨_⟩♯ : ∀ {ℓ₀ ℓ} → Σ[ Q ∶ hProp ℓ ] isNull ℓ₀ Q → Type ℓ
+⟨ A ⟩♯ = ⟨ A .fst ⟩
+
 isSetHProp♯ : (ℓ₀ ℓ : Level) → isSet (hProp♯ ℓ₀ ℓ)
 isSetHProp♯ ℓ₀ ℓ = isSetΣ isSetHProp λ Q → isProp→isSet (isPropIsNull ℓ₀ Q)
 
 hProp♯≡ : ∀ {ℓ₀ ℓ} {A B : hProp♯ ℓ₀ ℓ}
-        → (⟨ A .fst ⟩ → ⟨ B .fst ⟩) → (⟨ B .fst ⟩ → ⟨ A .fst ⟩) → A ≡ B
+        → (⟨ A ⟩♯ → ⟨ B ⟩♯) → (⟨ B ⟩♯ → ⟨ A ⟩♯) → A ≡ B
 hProp♯≡ {ℓ₀} f g = Σ≡Prop (isPropIsNull ℓ₀) (⇔toPath f g)
 
 stable→null : ∀ {ℓ} (ℓ₀ : Level) (Q : hProp ℓ) → (⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → isNull ℓ₀ Q
@@ -42,13 +46,16 @@ nullΠ : ∀ {ℓ ℓ'} (ℓ₀ : Level) {A : Type ℓ'} (Q : A → hProp ℓ)
       → isNull ℓ₀ (((a : A) → ⟨ Q a ⟩) , isPropΠ λ a → ⟨ Q a ⟩isProp)
 nullΠ ℓ₀ Q n P d f a = n a P d λ p → f p a
 
-null⊓ : ∀ {ℓ ℓ'} (ℓ₀ : Level) (Q : hProp ℓ) (R : hProp ℓ')
-      → isNull ℓ₀ Q → isNull ℓ₀ R → isNull ℓ₀ (Q ⊓ R)
-null⊓ ℓ₀ Q R nQ nR P d f = nQ P d (λ p → f p .fst) , nR P d (λ p → f p .snd)
+null∧ : ∀ {ℓ ℓ'} (ℓ₀ : Level) (Q : hProp ℓ) (R : hProp ℓ')
+      → isNull ℓ₀ Q → isNull ℓ₀ R → isNull ℓ₀ (Q ∧ R)
+null∧ ℓ₀ Q R nQ nR P d f = nQ P d (λ p → f p .fst) , nR P d (λ p → f p .snd)
 
 null⇒ : ∀ {ℓ ℓ'} (ℓ₀ : Level) (Q : hProp ℓ) (R : hProp ℓ')
       → isNull ℓ₀ R → isNull ℓ₀ (Q ⇒ R)
 null⇒ ℓ₀ Q R nR P d f q = nR P d λ p → f p q
+
+null⊤ : ∀ {ℓ} (ℓ₀ : Level) → isNull ℓ₀ (⊤ {ℓ})
+null⊤ ℓ₀ P d f = tt*
 
 null⊥ : ∀ {ℓ} (ℓ₀ : Level) → isNull ℓ₀ (⊥ {ℓ})
 null⊥ ℓ₀ P d f = ⊥₀-rec (d λ p → ⊥*-rec (f p))
@@ -62,18 +69,18 @@ module _ {ℓ₀ ℓ : Level} where
 
   glueHProp♯ : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → hProp♯ ℓ₀ ℓ) → hProp♯ ℓ₀ ℓ
   glueHProp♯ P d h =
-    (((p : ⟨ P ⟩) → ⟨ h p .fst ⟩) , isPropΠ λ p → ⟨ h p .fst ⟩isProp) ,
+    (((p : ⟨ P ⟩) → ⟨ h p ⟩♯) , isPropΠ λ p → ⟨ h p .fst ⟩isProp) ,
     nullΠ ℓ₀ (λ p → h p .fst) (λ p → h p .snd)
 
   glueHProp♯-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → hProp♯ ℓ₀ ℓ) (p : ⟨ P ⟩)
                → glueHProp♯ P d h ≡ h p
   glueHProp♯-β P d h p =
-    hProp♯≡ {ℓ₀} {ℓ} (λ k → k p) (λ x q → subst (λ r → ⟨ h r .fst ⟩) (⟨ P ⟩isProp p q) x)
+    hProp♯≡ {ℓ₀} {ℓ} (λ k → k p) (λ x q → subst (λ r → ⟨ h r ⟩♯) (⟨ P ⟩isProp p q) x)
 
   sepHProp♯ : (P : hProp ℓ₀) → isDense P → (A B : hProp♯ ℓ₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
   sepHProp♯ P d A B k = hProp♯≡ {ℓ₀} {ℓ}
-    (λ a → B .snd P d λ p → transport (cong (λ X → ⟨ X .fst ⟩) (k p)) a)
-    (λ b → A .snd P d λ p → transport (cong (λ X → ⟨ X .fst ⟩) (sym (k p))) b)
+    (λ a → B .snd P d λ p → transport (cong (λ X → ⟨ X ⟩♯) (k p)) a)
+    (λ b → A .snd P d λ p → transport (cong (λ X → ⟨ X ⟩♯) (sym (k p))) b)
 
 ------------------------------------------------------------------------
 -- Sheaves: every family indexed by a small dense proposition has exactly
@@ -214,29 +221,44 @@ map♯ f t = bind♯ t λ x → ∣ f x ∣♯
 
 module Connectives {ℓ : Level} where
 
-  infixr 6 _⊓♯_
-  infixr 5 _⊔♯_
-  infixr 4 _⇒♯_
-  infix  7 ¬♯_
+  infixr 12 _∧♯_ _∨♯_
+  infixr 10 _⇒♯_
+  infix  13 ¬♯_
+  infix  2 ∀♯[]-syntax ∀♯[∶]-syntax ∃♯[]-syntax ∃♯[∶]-syntax
 
-  _⊓♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-  A ⊓♯ B = (A .fst ⊓ B .fst) , null⊓ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
-
-  _⊔♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-  A ⊔♯ B = ∥ ⟨ A .fst ⟩ ⊎ ⟨ B .fst ⟩ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
-
-  _⇒♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-  A ⇒♯ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
+  ⊤♯ : Ω♯ ℓ
+  ⊤♯ = ⊤ , null⊤ ℓ
 
   ⊥♯ : Ω♯ ℓ
   ⊥♯ = ⊥ , null⊥ ℓ
 
+  _∧♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
+  A ∧♯ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
+
+  _∨♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
+  A ∨♯ B = ∥ ⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+
+  _⇒♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
+  A ⇒♯ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
+
   ¬♯_ : Ω♯ ℓ → Ω♯ ℓ
   ¬♯ A = A ⇒♯ ⊥♯
 
-  ∃♯ : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∃♯ {X} F = ∥ Σ[ x ∶ X ] ⟨ F x .fst ⟩ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  -- Quantifiers range over types at the level of the sets (ℓ-suc ℓ).
+  ∀♯[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∀♯[]-syntax {X} F = (((x : X) → ⟨ F x ⟩♯) , isPropΠ λ x → ⟨ F x .fst ⟩isProp) ,
+                      nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
 
-  ∀♯ : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∀♯ {X} F = (((x : X) → ⟨ F x .fst ⟩) , isPropΠ λ x → ⟨ F x .fst ⟩isProp) ,
-             nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
+  ∀♯[∶]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∀♯[∶]-syntax = ∀♯[]-syntax
+
+  ∃♯[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∃♯[]-syntax {X} F = ∥ Σ[ x ∶ X ] ⟨ F x ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+
+  ∃♯[∶]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∃♯[∶]-syntax = ∃♯[]-syntax
+
+  syntax ∀♯[]-syntax (λ x → P) = ∀♯[ x ] P
+  syntax ∀♯[∶]-syntax {X = X} (λ x → P) = ∀♯[ x ∶ X ] P
+  syntax ∃♯[]-syntax (λ x → P) = ∃♯[ x ] P
+  syntax ∃♯[∶]-syntax {X = X} (λ x → P) = ∃♯[ x ∶ X ] P

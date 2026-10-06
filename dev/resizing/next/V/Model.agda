@@ -32,12 +32,12 @@ empty-spec x = ⇔toPath
   (λ x∈ → ⊥₀-rec (∅-empty x (∈∈ₛ {a = x} {b = ∅} .fst x∈)))
   (λ ())
 
-pair-spec : (a b x : S) → (x ∈ˢ ⁅ a , b ⁆) ≡ ((x ≈ˢ a) ⊔ (x ≈ˢ b))
+pair-spec : (a b x : S) → (x ∈ˢ ⁅ a , b ⁆) ≡ ((x ≈ˢ a) ∨ (x ≈ˢ b))
 pair-spec a b x = ⇔toPath
   (λ x∈ → pairing-ax a b x .fst (∈∈ₛ {a = x} {b = ⁅ a , b ⁆} .fst x∈))
   (λ h → ∈∈ₛ {a = x} {b = ⁅ a , b ⁆} .snd (pairing-ax a b x .snd h))
 
-union-spec : (a x : S) → (x ∈ˢ (⋃ a)) ≡ (∃[ y ∶ S ] (y ∈ˢ a) ⊓ (x ∈ˢ y))
+union-spec : (a x : S) → (x ∈ˢ (⋃ a)) ≡ (∃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y))
 union-spec a x = ⇔toPath
   (λ x∈ → map₁
     (λ { (v , va , xv) → v , ∈∈ₛ {a = v} {b = a} .snd va
@@ -67,15 +67,15 @@ module _ (a : S) (φ : Formula S 2)
   replaceImage = sett ⟪ a ⟫ (λ m → fc (⟪ a ⟫↪ m) (memb a m) .fst .fst)
 
   replaceImage-spec : ∀ y → (y ∈ˢ replaceImage)
-                    ≡ (∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ))
+                    ≡ (∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ))
   replaceImage-spec y = ⇔toPath fwd bwd
     where
-    fwd : ⟨ y ∈ˢ replaceImage ⟩ → ⟨ ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ) ⟩
+    fwd : ⟨ y ∈ˢ replaceImage ⟩ → ⟨ ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ) ⟩
     fwd = map₁ λ { (m , q) →
         ⟪ a ⟫↪ m , memb a m
       , subst (λ v → ⟨ (v ∷ ⟪ a ⟫↪ m ∷ []) ⊨ φ ⟩) q
               (fc (⟪ a ⟫↪ m) (memb a m) .fst .snd) }
-    bwd : ⟨ ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ) ⟩ → ⟨ y ∈ˢ replaceImage ⟩
+    bwd : ⟨ ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ) ⟩ → ⟨ y ∈ˢ replaceImage ⟩
     bwd = map₁ λ { (x , x∈a , hφ) →
       let mf = ∈-asFiber {a = x} {b = a} x∈a
           hφ' = subst (λ v → ⟨ (y ∷ v ∷ []) ⊨ φ ⟩) (sym (mf .snd)) hφ
@@ -142,17 +142,17 @@ module NumPin (a : ℕ → S) (q : (n : ℕ) → a n ≡ # n) where
     (∈∈ₛ {a = z} {b = ∅} .fst (subst (λ w → ⟨ z ∈ˢ w ⟩) (q zero) z∈))
 
   pinSuc : (n : ℕ) (z : S)
-         → (⟨ z ∈ˢ a (suc n) ⟩ → ⟨ (z ∈ˢ a n) ⊔ (z ≈ˢ a n) ⟩)
-         × (⟨ (z ∈ˢ a n) ⊔ (z ≈ˢ a n) ⟩ → ⟨ z ∈ˢ a (suc n) ⟩)
+         → (⟨ z ∈ˢ a (suc n) ⟩ → ⟨ (z ∈ˢ a n) ∨ (z ≈ˢ a n) ⟩)
+         × (⟨ (z ∈ˢ a n) ∨ (z ≈ˢ a n) ⟩ → ⟨ z ∈ˢ a (suc n) ⟩)
   pinSuc n z = fwd , bwd
     where
-    fwd : ⟨ z ∈ˢ a (suc n) ⟩ → ⟨ (z ∈ˢ a n) ⊔ (z ≈ˢ a n) ⟩
+    fwd : ⟨ z ∈ˢ a (suc n) ⟩ → ⟨ (z ∈ˢ a n) ∨ (z ≈ˢ a n) ⟩
     fwd z∈ = ∈sucV-elim {A = # n} {x = z}
-      (((z ∈ˢ a n) ⊔ (z ≈ˢ a n)) .snd)
+      (((z ∈ˢ a n) ∨ (z ≈ˢ a n)) .snd)
       (subst (λ w → ⟨ z ∈ˢ w ⟩) (q (suc n)) z∈)
       (λ z∈#n → ∣ inl (subst (λ w → ⟨ z ∈ˢ w ⟩) (sym (q n)) z∈#n) ∣₁)
       (λ z≡#n → ∣ inr (z≡#n ∙ sym (q n)) ∣₁)
-    bwd : ⟨ (z ∈ˢ a n) ⊔ (z ≈ˢ a n) ⟩ → ⟨ z ∈ˢ a (suc n) ⟩
+    bwd : ⟨ (z ∈ˢ a n) ∨ (z ≈ˢ a n) ⟩ → ⟨ z ∈ˢ a (suc n) ⟩
     bwd = rec₁ ((z ∈ˢ a (suc n)) .snd)
       (λ { (inl z∈n) → subst (λ w → ⟨ z ∈ˢ w ⟩) (sym (q (suc n)))
              (∈sucV-inl {A = # n} (subst (λ w → ⟨ z ∈ˢ w ⟩) (q n) z∈n))
@@ -234,7 +234,7 @@ module VModel (ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
     resizing = ΩResizing→Resizing ωr
 
   separateFull : (a : S) (φ : Formula S 1)
-               → Σ[ s ∶ S ] (∀ y → (y ∈ˢ s) ≡ ((y ∈ˢ a) ⊓ ((y ∷ []) ⊨ φ)))
+               → Σ[ s ∶ S ] (∀ y → (y ∈ˢ s) ≡ ((y ∈ˢ a) ∧ ((y ∷ []) ⊨ φ)))
   separateFull a φ =
     separateFromSmall a (λ y → (y ∷ []) ⊨ φ) (λ y → resizing ((y ∷ []) ⊨ φ))
 

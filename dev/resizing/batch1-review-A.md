@@ -299,3 +299,45 @@ These references must change together (craft §8, "Housekeeping"):
 - **Connectives in the ♯ layer** now read `⊓♯ ⊔♯ ⇒♯ ¬♯ ⊥♯ ∃♯ ∀♯`, aligned
   with the Prelude's `⊓ ⊔ ⇒ ¬ ⊥`. Whether the `ᴴ` and `ˢ` layers follow, as
   `⊓ᴴ ⊔ᴴ` and `⊓ˢ ⊔ˢ`, is pending.
+
+## 9. Revision of 2026-10-06, third round: one operator table
+
+The owner unified the logical operators. Only the sheaf layer is
+mathematically new: the model's truth values are `Ω♯`, where disjunction and
+existence must be sheafified. The two abstract interfaces add no symbol family
+of their own.
+
+| Family | Connectives and quantifiers | Carrier |
+|---|---|---|
+| host `hProp` (Prelude) | `∧ ∨ ⇒ ¬ ⊤ ⊥`, `∀[ x ∶ A ]`, `∃[ x ∶ A ]` | `⟨_⟩` |
+| object syntax | `∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∀̇ ∃̇` (unchanged) | |
+| sheaf propositions `Ω♯` | `∧♯ ∨♯ ⇒♯ ¬♯ ⊤♯ ⊥♯`, `∀♯[ x ∶ A ]`, `∃♯[ x ∶ A ]` | `⟨_⟩♯` |
+| interfaces (`TruthValues`, `Hyperdoctrine`) | unmarked fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ⋀ ⋁ ≤`, used qualified (`T.⟨ a ⟩`, `a H.∧ b`) | `⟨_⟩` (field) |
+
+- **Host rename.** The Prelude renames the library's `_⊓_ _⊔_` to `_∧_ _∨_`
+  in its import directive, which also sets the fixities. The whole book follows.
+- **One fixity scheme.** In every family `¬` is 13, `∧ ∨` are 12 (right
+  associative) and `⇒` is 10 (right associative), the levels of the object
+  syntax. The host fixities were the library's (8, 6 and 10), against
+  STYLE-agda's rule that corresponding operators share a level. Reindexing
+  `_[_]` is 20, like the other substitutions; the fibre order `_≤_` is 4, like
+  `_⊨_`.
+- **Quantifier fields are `⋁ ⋀`.** `∀` is an Agda keyword and cannot name a
+  field. The indexed join and meet are the usual reading of the quantifiers in
+  algebraic semantics, where the value of `∃x φ` is the join over all `a` of
+  the value of `φ(a)`. The laws follow: `⋁-unit`, `⋁-elim`, `⋀-counit`,
+  `⋀-intro`, `BC-⋁`, `BC-⋀`, `⋀≡¬⋁¬`, `⋀-from-⋁`. The atoms are `∈` and `≈`.
+- **`TruthValues` moves to `FOL.Hyperdoctrine`.** A record field cannot share
+  its name with a name already in scope, and `FOL.ZFStructure` opens the host
+  connectives. `FOL.Hyperdoctrine` hides them from the Prelude and holds both
+  interfaces. `FOL.ZFStructure` keeps `hPropTruth`, `TruthView` and
+  `Semantic`. Its hyperdoctrine record now reads as the Tarski clauses, with
+  no helper operators (`_≤ᵖ_`, `∃ᵖ`, `∀ᵖ` and `_[_]ᵖ` are gone).
+- **Sheaf layer additions.** `⊤♯` (with `null⊤`), the binder forms
+  `∀♯[ x ]`, `∀♯[ x ∶ A ]`, `∃♯[ x ]`, `∃♯[ x ∶ A ]` mirroring the Prelude,
+  and `⟨_⟩♯` for the carrier of a sheaf proposition. `null⊓` is now `null∧`.
+- **Relations** keep their layer marks: `∈ˢ ≈ˢ` for structures, and `≈♯ ⊆♯`
+  for the sheaf layer when stage 2 needs them.
+- **Prototypes.** The research prototypes under `dev/resizing/*.agda` and
+  `dev/resizing/L1/` keep the earlier names. They record what was checked at
+  the time and are not ported.
