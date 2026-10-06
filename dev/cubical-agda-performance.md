@@ -1083,6 +1083,53 @@ syntactic.
 
 ---
 
+### C-31. Signatures and module arguments keep copy names; bodies inline them
+
+- **Rule:** Treat a reference to a module-application copy as having two representations: the
+  copy name, kept in type signatures and in module-application arguments, and the inlined original,
+  produced when the same reference is elaborated inside a definition body. Never let the two meet
+  in a conversion that has to unfold an evaluator, a quotient carrier or another heavy predicate.
+- **Why:** The two representations print identically (display forms restore the copy name) but
+  are not syntactically equal. The syntactic shortcut (A-2) fails, both sides are reduced, and the
+  mismatch persists into every subterm, so every leaf of the unfolded proposition reduces the heavy
+  object again. When the object is built through a deep stack of parameterized modules, its inlined
+  original is itself a very large term, so each leaf also walks that term.
+- **Detect:** A one-line `subst` or restatement costs seconds while the generic lemma it
+  instantiates costs milliseconds; the cost scales with the number of atoms of the unfolded
+  proposition (tens of milliseconds per atom). Two terms that print identically compare slowly.
+- **Do:**
+  - State every heavy proposition through a named type defined in a body
+    (`NotContinuum : Type ℓ; NotContinuum = ⟨ … ⟩`) and use the name in the signature, at the
+    producer and at the consumer.
+  - When a consumer only re-exports a producer's fact, give it the producer's named statement type
+    instead of restating it.
+  - Call a generic lemma as a fully applied function inside the body when its result must meet a
+    body-elaborated type; a module application of the same lemma keeps copy-form arguments.
+  - Do not introduce a private real-definition alias for an object that also reaches the consumer
+    through a producer: it is a third spelling. Write the same expression the producer uses.
+  - Transfer a fact between two structures on the same carrier by a generic invariance lemma stated
+    at variable structures (one lemma per predicate, proved once from the formula agreement), not by
+    a transport whose motive rebuilds a structure from its membership relation.
+  - Prove a reading between two formula forms at the code level (`refl` between compiled codes,
+    then one congruence) instead of `refl` between the evaluated propositions.
+  - Restrict every module application with `using` to the names its users reference, including
+    public applications whose consumers live in other files; whole-module aliases of applied
+    modules copy everything again at each level.
+- **Limits:** The comparison of two different constructions of the same quotient carrier stays
+  expensive even when every spelling agrees; split the transferred predicate into smaller pieces
+  (for example a function law and an injectivity law) rather than transporting the conjunction.
+  Moving a restatement from one module to another only moves its cost unless both sides use the
+  same named form; one such move exhausted an 8 GB heap.
+- **Evidence:** In one branch the full single-process cold check of 417 research modules went from
+  over 1,300 s with a heap exhaustion to 348 s at 7.1 GB with no warnings. Restricting 2,100 module
+  applications with `using` reduced the checked interfaces from about 170 MB to 97 MB; one 41-line
+  module of aliases went from 16 s and 3.7 GB to 1.7 s and 455 MB. Named statement types took a
+  presentation module from 142 s to 1.2 s and another from 140 s to 6.5 s. Inheriting the producer's
+  named statement removed 43 s and 34 s from two leaf modules. An invariance transfer replaced
+  membership-motive transports costing 24 s each with 0.15 s. Two `where` signatures rewritten as
+  named types went from 7.5 s to 0.2 s. A reading proved by code-level `refl` went from 2.2 s to
+  0.05 s.
+
 ## Part 3. Sealing with `opaque`
 
 A seal turns a heavy transparent definition into an atom for every consumer outside its `unfolding`
@@ -1538,6 +1585,8 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   the same shape at the plain carrier. One two-way split more than 300 s against 2.4 s. (archive:
   agents-2026-09-05/tasks/LJ-1-392; LJ-1-305; LJ-1-596; LJ-1-317; LJ-1-629; archive:
   agents-2026-09-05/tasks/archive/L3-32-T71; archive: src/2026-08-09-rud-route source comments.)
+  A `with lem (Compatible p q)` in a classical lemma cost 22 s; a local function matching on the
+  `Dec` value cost under 0.1 s.
 
 ### E-3. Never case on a transparent search result
 
