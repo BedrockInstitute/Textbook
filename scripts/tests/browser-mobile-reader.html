@@ -63,17 +63,17 @@ document.querySelector('#run').onclick=async()=>{
   check(!!readerTerm,'body text retains its reader-term affordance');
   readerTerm.dispatchEvent(new w.MouseEvent('mouseenter'));
   tap(w,readerTerm);
-  await until(()=>d.querySelector('#term-popup:not([aria-busy])'));
+  await until(()=>!d.querySelector('#term-popup').hidden);
   check(d.querySelector('#term-popup-name').textContent==='对象语言'&&
     !d.querySelector('.definition-modal'),
     'touch hover followed by click keeps the prose term explanation open');
   tap(w,d.body);
-  check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
-  await load('/zh/Base.Choice.html');
+  check(d.querySelector('#term-popup').hidden,'outside touch closes the term explanation');
+  await load('/zh/Base.InternalClassical.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
-  for(const expression of ['g [ true ] .snd','g [ false ] .snd','λ x → g x .fst']) {
-    const inline=[...d.querySelectorAll('li code.Agda')].find(code=>code.textContent===expression);
+  for(const expression of ['r A .fst','r A .snd','F p .fst']) {
+    const inline=[...d.querySelectorAll('code.Agda')].find(code=>code.textContent===expression);
     check(!!inline,'projection expression retains its inline code frame: '+expression);
     const field=[...inline.querySelectorAll('a[data-type]')].find(a=>a.textContent===expression.split('.').at(-1));
     check(!!field&&field.textContent!==expression,'only the field token links to its definition: '+expression);
@@ -178,8 +178,7 @@ document.querySelector('#run').onclick=async()=>{
   check(plane.contains(d.querySelector('.name-hover-popup')),'nested hover stays in the same rotated coordinate surface');
   // Inspect the actual local definition, so its final proof is also a real
   // AST-enabled block near the bottom of the mirrored chapter.
-  // The defining occurrence of the block's own definition (its anchor links to itself).
-  tap(w,[...block.querySelectorAll('a.Function[id][href]')].find(a=>a.getAttribute('href').endsWith('#'+a.id)));
+  tap(w,block.querySelector('a[id="6001"]'));
   await until(()=>plane.querySelector('.name-hover-popup:not([aria-busy]) .type-definition-link'));
   const action=plane.querySelector('.name-hover-popup .type-definition-link');
   const inspectedURL=new URL(action.href);inspectedURL.searchParams.set('reader-test','touch');action.href=inspectedURL;

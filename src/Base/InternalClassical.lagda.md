@@ -15,7 +15,7 @@ module Base.InternalClassical where
 open import Base.Prelude
 open import Base.Impredicativity
   using ( Resizing; ΩResizing; ΩResizing→Resizing )
-open import Base.Sheaf
+open import Base.DoubleNegationSheaf
   using ( isDense; isNull; stable→null; isSheaf; isPropIsSheaf; glueSheaf; glueSheaf-β
         ; isSheafΠ; ∥_∥♯[_]; ∣_∣♯; squash♯; dense♯; rec♯; map♯; ∥∥♯→¬¬
         ; Ω♯; ⟨_⟩♯; module Connectives )

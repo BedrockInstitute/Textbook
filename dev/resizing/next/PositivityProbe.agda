@@ -3,7 +3,7 @@
 module PositivityProbe where
 
 open import Base.Prelude
-open import Base.Sheaf using ( ∥_∥♯[_] )
+open import Base.DoubleNegationSheaf using ( ∥_∥♯[_] )
 open import Cubical.Foundations.Equiv using ( fiber )
 
 data W (ℓ : Level) : Type (ℓ-suc ℓ) where

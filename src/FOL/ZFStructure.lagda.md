@@ -239,7 +239,7 @@ The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carrie
 <!--zh-->
 ## 真值与解释
 
-结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
+结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
 
 **构造** (`hPropTruth`{.Agda}) 宿主的命题在任意载体上构成真值对象。底层类型是 `⟨_⟩`{.Agda}，底层类型等价的命题由 `⇔toPath`{.Agda} 相等；联结词就是基础词汇中的联结词。
 <!--ja-->
@@ -350,7 +350,7 @@ The structure's fields are re-exported, and the truth-value object is used under
 <!--en-->
 The semantic hyperdoctrine of a structure needs, besides the structure and a truth-value object, an interpretation `ι`{.Agda} of the constants. The module below fixes the three.
 <!--zh-->
-结构的语义语境谓词层，除了结构与真值对象之外，还需要常元的解释 `ι`{.Agda}。下面的模块固定这三者。
+结构的语义语境谓词预层，除了结构与真值对象之外，还需要常元的解释 `ι`{.Agda}。下面的模块固定这三者。
 <!--ja-->
 構造の意味論的なハイパードクトリンには、構造と真理値対象に加えて、定数の解釈 `ι`{.Agda} が必要である。次のモジュールはこの三つを固定する。
 <!--/-->
@@ -489,7 +489,7 @@ Third, the environment of a lifted substitution is the extended environment of t
 <!--en-->
 **Construction** (`hyperdoctrine`{.Agda}) The semantic hyperdoctrine of the structure. Its predicates form a set because `Ω`{.Agda} is one; entailment is pointwise implication of underlying propositions, and antisymmetry is extensionality of truth values.
 <!--zh-->
-**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是底层命题的逐点蕴涵，反对称性就是真值的外延性。
+**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词预层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是底层命题的逐点蕴涵，反对称性就是真值的外延性。
 <!--ja-->
 **構成** (`hyperdoctrine`{.Agda}) 構造の意味論的なハイパードクトリン。`Ω`{.Agda} が集合なので述語は集合をなす。含意関係は基礎命題の各点での含意であり、反対称律は真理値の外延性である。
 <!--/-->
@@ -645,7 +645,7 @@ The atoms read the structure's relations at the two variables.
 <!--en-->
 **Lemma** (`boolean`{.Agda}) If the truth-value object is classical, the semantic hyperdoctrine is Boolean: excluded middle holds in every environment.
 <!--zh-->
-**引理** (`boolean`{.Agda}) 若真值对象是经典的，语义语境谓词层就是布尔的：排中律在每个环境中都成立。
+**引理** (`boolean`{.Agda}) 若真值对象是经典的，语义语境谓词预层就是布尔的：排中律在每个环境中都成立。
 <!--ja-->
 **補題** (`boolean`{.Agda}) 真理値対象が古典的なら、意味論的なハイパードクトリンはブール的である。排中律が各環境で成り立つからである。
 <!--/-->

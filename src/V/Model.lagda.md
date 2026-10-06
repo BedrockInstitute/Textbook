@@ -3,11 +3,11 @@
 ```
 
 <!--en-->
-# The cumulative hierarchy models ZF and ZFC
+# The cumulative hierarchy models ZF
 <!--zh-->
-# 累积层级是 ZF 与 ZFC 的模型
+# 累积层级是 ZF 的模型
 <!--ja-->
-# 累積階層は ZF と ZFC のモデル
+# 累積階層は ZF のモデル
 <!--/-->
 
 ```agda
@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The universe accounting is exact and should be read once. The carrier of the model is the hierarchy `S` at level `ℓ`, itself an inhabitant of `Type (ℓ-suc ℓ)`. The truth values serving as the model's equality and membership live in `hProp (ℓ-suc ℓ)`. The assumption `ΩResizing (ℓ-suc ℓ) ℓ` supplies the two forms of size control used below: resizing at that truth level, and a small carrier into which every proposition in `hProp ℓ` can be encoded and recovered. The choice lemma consumes choice for set-valued families at level `ℓ`; the primary ZF theorem assumes `ΩResizing (ℓ-suc ℓ) ℓ`, its classical corollary assumes `LEM (ℓ-suc ℓ)`, and the ZFC theorem assumes `SetChoice (ℓ-suc ℓ)`. So no single uniform level governs every assumption; each principle is taken exactly where its statement makes sense.
+The universe accounting is exact and should be read once. The carrier of the model is the hierarchy `S` at level `ℓ`, itself an inhabitant of `Type (ℓ-suc ℓ)`. The truth values serving as the model's equality and membership live in `hProp (ℓ-suc ℓ)`. The assumption `ΩResizing (ℓ-suc ℓ) ℓ` supplies the two forms of size control used below: resizing at that truth level, and a small carrier into which every proposition in `hProp ℓ` can be encoded and recovered. The ZF theorem assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`, besides the universe level itself.
 <!--zh-->
-宇宙层级的账目是精确的，值得读一遍。模型的载体是层级 `ℓ` 上的 `S`，它本身居于 `Type (ℓ-suc ℓ)`。充当模型等词与成员关系的真值住在 `hProp (ℓ-suc ℓ)`。假设 `ΩResizing (ℓ-suc ℓ) ℓ` 供给下文两种尺寸控制：该真值层上的命题换级，以及一个可以编码并恢复 `hProp ℓ` 中每个命题的小载体。选择引理消耗层级 `ℓ` 上的集合值族的选择；ZF 主定理假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其经典推论假设 `LEM (ℓ-suc ℓ)`，ZFC 定理则假设 `SetChoice (ℓ-suc ℓ)`。因此没有哪一层统一层级支配所有假设；每条原理都恰在其陈述有意义之处取用。
+宇宙层级的账目是精确的，值得读一遍。模型的载体是层级 `ℓ` 上的 `S`，它本身居于 `Type (ℓ-suc ℓ)`。充当模型等词与成员关系的真值住在 `hProp (ℓ-suc ℓ)`。假设 `ΩResizing (ℓ-suc ℓ) ℓ` 供给下文两种尺寸控制：该真值层上的命题换级，以及一个可以编码并恢复 `hProp ℓ` 中每个命题的小载体。ZF 定理恰好假设 `ΩResizing (ℓ-suc ℓ) ℓ`，除宇宙层级本身外别无其他假设。
 <!--ja-->
-宇宙レベルの計算は正確で、一度読んでおくべきものである。モデルの台はレベル `ℓ` の階層 `S` であり、それ自身 `Type (ℓ-suc ℓ)` の要素である。モデルの等号と所属を担う真理値は `hProp (ℓ-suc ℓ)` に住む。仮定 `ΩResizing (ℓ-suc ℓ) ℓ` は、以下で使う二つの大きさの制御、すなわちこの真理値レベルでの命題リサイズと、`hProp ℓ` の各命題を符号化して復元できる小さな台を与える。選択の補題はレベル `ℓ` の集合値族に対する選択を消費する。ZF の主定理は `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、その古典的帰結は `LEM (ℓ-suc ℓ)` を、ZFC の定理は `SetChoice (ℓ-suc ℓ)` を仮定する。したがってすべての仮定を支配する単一の一律のレベルはなく、各原理はその主張が意味を持つちょうどその場所で取られる。
+宇宙レベルの計算は正確で、一度読んでおくべきものである。モデルの台はレベル `ℓ` の階層 `S` であり、それ自身 `Type (ℓ-suc ℓ)` の要素である。モデルの等号と所属を担う真理値は `hProp (ℓ-suc ℓ)` に住む。仮定 `ΩResizing (ℓ-suc ℓ) ℓ` は、以下で使う二つの大きさの制御、すなわちこの真理値レベルでの命題リサイズと、`hProp ℓ` の各命題を符号化して復元できる小さな台を与える。ZF の定理はちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、宇宙レベルそのもののほかに仮定は要らない。
 <!--/-->
 
 ```agda
@@ -29,8 +29,6 @@ module V.Model {ℓ : Level} where
 ```agda
 open import Base.Impredicativity
   using ( Resizing; ΩResizing; ΩResizing→Resizing )
-open import Base.Classical using ( LEM; LEM→ΩResizing )
-open import Base.Choice using ( SetChoice; SetChoice→LEM; lowerSetChoice )
 open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics
@@ -41,13 +39,13 @@ open import V.Smallness {ℓ} using ( separateFromSmall )
 
 <!--en-->
 
-This chapter realizes each axiom of ZF inside the cumulative hierarchy at one fixed universe level `ℓ`. For each axiom asserting the existence of a set, the task is to exhibit that set together with a proof that its membership relation is, as a path of truth values, exactly the required description. The assumptions involved are worth separating at the outset. The stock constructions, namely the empty set, pairing, and union, cost nothing beyond the hierarchy's own set former, and the same is true of replacement, which is read directly off the membership rule of that former. Full separation needs propositional resizing, so that each satisfaction proposition gets a representative one universe down. Power set needs Ω-resizing for propositions, `ΩResizing`{.Agda}. `ΩResizing`{.Agda} presents the higher proposition universe by a low-level type and implies resizing, and the assembled ZF theorem `V⊨ZF`{.Agda} assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}. The classical convenience theorem `V⊨ZF-fromLEM`{.Agda} derives that package from `LEM (ℓ-suc ℓ)`{.Agda}. For its ZFC part, the theorem `V⊨ZFC`{.Agda} separately assumes choice for set-valued families at `ℓ-suc ℓ`{.Agda}; by Diaconescu's theorem it implies the excluded middle used to obtain the ZF resizing input, and, lowered one universe, it supplies the choice-set axiom. The chapter builds up to these theorems by converting, one axiom at a time, the constructions the hierarchy already provides into the exact shape the axioms demand.
+This chapter realizes each axiom of ZF inside the cumulative hierarchy at one fixed universe level `ℓ`. For each axiom asserting the existence of a set, the task is to exhibit that set together with a proof that its membership relation is, as a path of truth values, exactly the required description. The assumptions involved are worth separating at the outset. The stock constructions, namely the empty set, pairing, and union, cost nothing beyond the hierarchy's own set former, and the same is true of replacement, which is read directly off the membership rule of that former. Full separation needs propositional resizing, so that each satisfaction proposition gets a representative one universe down. Power set needs Ω-resizing for propositions, `ΩResizing`{.Agda}. `ΩResizing`{.Agda} presents the higher proposition universe by a low-level type and implies resizing, and the assembled ZF theorem `V⊨ZF`{.Agda} assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}. The chapter builds up to this theorem by converting, one axiom at a time, the constructions the hierarchy already provides into the exact shape the axioms demand.
 <!--zh-->
 
-本章在固定的一个宇宙层级 `ℓ` 上，于累积层级内部逐条实现 ZF 的公理。对于要求集合存在的公理，任务是构造这样的集合，并证明其成员关系作为真值的路径恰是该公理所要求的描述。所涉假设值得先分开陈述。层级中已有的构造，即空集、配对与并，只花层级自身集合构造子的代价；替换同样如此，它直接从该构造子的元素规则读出。全分离需要命题换级，使每个满足命题获得低一层宇宙的代表。幂集需要一个命题的命题宇宙换级，即 `ΩResizing`{.Agda}。`ΩResizing`{.Agda} 用低层类型呈现高层命题宇宙，并蕴含命题换级；装配出的 ZF 定理 `V⊨ZF`{.Agda} 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}。经典便利推论 `V⊨ZF-fromLEM`{.Agda} 则从 `LEM (ℓ-suc ℓ)`{.Agda} 导出该换级包。ZFC 部分另以 `ℓ-suc ℓ`{.Agda} 层的集合值族的选择为假设；由 Diaconescu 定理，它蕴含用于得到 ZF 换级输入的排中律，而降低一层宇宙后又供给选择集公理。本章的工作就是把层级已有的构造逐一转换成公理所要求的精确形状，直至得出这些定理。
+本章在固定的一个宇宙层级 `ℓ` 上，于累积层级内部逐条实现 ZF 的公理。对于要求集合存在的公理，任务是构造这样的集合，并证明其成员关系作为真值的路径恰是该公理所要求的描述。所涉假设值得先分开陈述。层级中已有的构造，即空集、配对与并，只花层级自身集合构造子的代价；替换同样如此，它直接从该构造子的元素规则读出。全分离需要命题换级，使每个满足命题获得低一层宇宙的代表。幂集需要一个命题的命题宇宙换级，即 `ΩResizing`{.Agda}。`ΩResizing`{.Agda} 用低层类型呈现高层命题宇宙，并蕴含命题换级；装配出的 ZF 定理 `V⊨ZF`{.Agda} 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}。本章的工作就是把层级已有的构造逐一转换成公理所要求的精确形状，直至得出这条定理。
 <!--ja-->
 
-本章は、固定した一つの宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現する。集合の存在を要求する各公理については、その集合を構成し、所属関係が真理値のパスとして要求された記述にちょうど等しいことを証明する。関係する仮定は初めに区別しておく価値がある。基本的な構成、すなわち空集合、対、和集合は、階層自身の集合構成子の代償しか要らず、置換も同様で、その構成子の所属規則から直接読み取れる。完全な分出には命題リサイズが必要で、各充足命題に一段低い宇宙の代表を与える。冪集合には命題の命題宇宙リサイズ `ΩResizing`{.Agda} が必要である。`ΩResizing`{.Agda} は上位の命題宇宙を低いレベルの型で提示し、命題リサイズを含意する。組み立てられた ZF の定理 `V⊨ZF`{.Agda} はちょうど `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} を仮定する。古典的な便利のための帰結 `V⊨ZF-fromLEM`{.Agda} は `LEM (ℓ-suc ℓ)`{.Agda} からそのリサイズの束を導く。ZFC の部分では、定理 `V⊨ZFC`{.Agda} がレベル `ℓ-suc ℓ`{.Agda} の集合値族に対する選択を別に仮定する。ディアコネスクの定理により、これは ZF のリサイズ入力を得るための排中律を含意し、一段下げれば選択集合の公理を供給する。本章は、階層がすでに持つ構成を公理の要求する正確な形へ一公理ずつ変換し、これらの定理へ至る。
+本章は、固定した一つの宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現する。集合の存在を要求する各公理については、その集合を構成し、所属関係が真理値のパスとして要求された記述にちょうど等しいことを証明する。関係する仮定は初めに区別しておく価値がある。基本的な構成、すなわち空集合、対、和集合は、階層自身の集合構成子の代償しか要らず、置換も同様で、その構成子の所属規則から直接読み取れる。完全な分出には命題リサイズが必要で、各充足命題に一段低い宇宙の代表を与える。冪集合には命題の命題宇宙リサイズ `ΩResizing`{.Agda} が必要である。`ΩResizing`{.Agda} は上位の命題宇宙を低いレベルの型で提示し、命題リサイズを含意する。組み立てられた ZF の定理 `V⊨ZF`{.Agda} はちょうど `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} を仮定する。本章は、階層がすでに持つ構成を公理の要求する正確な形へ一公理ずつ変換し、この定理へ至る。
 <!--/-->
 
 
@@ -69,17 +67,12 @@ The hierarchy contributes the structure `𝒮ᵥ`{.Agda}: its equality is the pa
 <!--/-->
 
 <!--en-->
-Three general cubical facts shape the proofs to come. An embedding into a type whose equality types are propositions is injective, which matters whenever a recovered index must be shown to be the only possible one. A path between dependent pairs whose second components are propositions is fixed by the paths between first projections. And membership statements about image sets are typically truncated existentials: they are introduced by `∣_∣₁`{.Agda} and eliminated with `rec₁`{.Agda} into proposition-valued targets, while contradictions are handled by the empty type.
+One general cubical fact shapes the proofs to come. Membership statements about image sets are typically truncated existentials: they are introduced by `∣_∣₁`{.Agda} and eliminated with `rec₁`{.Agda} into proposition-valued targets, while contradictions are handled by the empty type.
 <!--zh-->
-三条 cubical 一般事实塑造了后面的证明。到相等类型为命题的类型的嵌入是单射，当需要说明回收到的索引是唯一可能时这一点就要用上。第二分量为命题的依值对之间的路径由第一投影之间的路径决定。此外，像集的成员关系陈述通常是截断的存在式：用 `∣_∣₁`{.Agda} 引入，用 `rec₁`{.Agda} 消入取命题值的目标；矛盾则交给空类型处理。
+一条 cubical 一般事实塑造了后面的证明：像集的成员关系陈述通常是截断的存在式，用 `∣_∣₁`{.Agda} 引入，用 `rec₁`{.Agda} 消入取命题值的目标；矛盾则交给空类型处理。
 <!--ja-->
-cubical の三つの一般的な事実が後の証明を形作る。等号の型が命題である型への埋め込みは単射であり、復元した添字が唯一の可能性であることを示す場面で効く。第二成分が命題である依存対の間のパスは、第一射影の間のパスで決まる。さらに、像の集合への所属の主張はたいてい切り詰められた存在の形をしており、`∣_∣₁`{.Agda} で導入し、`rec₁`{.Agda} で命題値の目標へ消去する。矛盾は空の型で扱う。
+cubical の一つの一般的な事実が後の証明を形作る。像の集合への所属の主張はたいてい切り詰められた存在の形をしており、`∣_∣₁`{.Agda} で導入し、`rec₁`{.Agda} で命題値の目標へ消去する。矛盾は空の型で扱う。
 <!--/-->
-
-```agda
-open import Cubical.Functions.Embedding
-  using ( Embedding-into-isSet→isSet; isEmbedding→Inj )
-```
 
 <!--en-->
 The central construction is the set former `sett`{.Agda}: from a small index type `X` and a family `X → S` it forms the image set, and `y ∈ sett X ix` holds exactly when some index presents `y`, merely. Replacement is read directly off this membership rule. That the hierarchy is an h-set, recorded by `setIsSet`{.Agda}, is what makes the path type `x ≡ y` a proposition and hence a legitimate truth value for the structure's equality.
@@ -104,7 +97,7 @@ Membership comes in two shapes, and the whole chapter moves between them. Every 
 <!--/-->
 
 ```agda
-  using ( _∈ₛ_; ∈∈ₛ; ⟪_⟫; ⟪_⟫↪; isEmb⟪_⟫↪; ∈ₛ⟪_⟫↪_; ∈-asFiber
+  using ( _∈ₛ_; ∈∈ₛ; ⟪_⟫; ⟪_⟫↪; ∈ₛ⟪_⟫↪_; ∈-asFiber
         ; identityPrinciple; _⊆_; extensionality )
 open import Cubical.HITs.CumulativeHierarchy.Constructions
   using ( ∅; ∅-empty; ⁅_,_⁆; pairing-ax; ⋃_; union-ax; ⁅_⁆s; _∪_
@@ -128,16 +121,16 @@ open ZFStructure 𝒮ᵥ
 ```
 
 <!--en-->
-The target of all these conversions is the record `isZFModel`{.Agda}, whose fields are the ZF axioms: extensionality, regularity, empty set, pairing, union, separation, replacement, power set, and strong infinity through a numeral chain with two pinning equations. Each existence field asks for an `isContr (SetOf Q)`{.Agda}: a set realizing the class `Q` together with uniqueness data, which extensionality supplies; `isZFCModel`{.Agda} adds the choice-set field. Satisfaction for the deep-embedded formulas is instantiated at this structure: `(y ∷ x ∷ []) ⊨ φ`{.Agda} reads a formula `φ` of arity two at the environment that assigns `y` to the first free-variable slot and `x` to the second. The axiom schemas are each supplied as functions of their parameters, so every instance, for every formula, holds at once.
+The target of all these conversions is the record `isZFModel`{.Agda}, whose fields are the ZF axioms: extensionality, regularity, empty set, pairing, union, separation, replacement, power set, and strong infinity through a numeral chain with two pinning equations. Each existence field asks for an `isContr (SetOf Q)`{.Agda}: a set realizing the class `Q` together with uniqueness data, which extensionality supplies. Satisfaction for the deep-embedded formulas is instantiated at this structure: `(y ∷ x ∷ []) ⊨ φ`{.Agda} reads a formula `φ` of arity two at the environment that assigns `y` to the first free-variable slot and `x` to the second. The axiom schemas are each supplied as functions of their parameters, so every instance, for every formula, holds at once.
 <!--zh-->
-所有这些转换的目标是 record `isZFModel`{.Agda}，其字段即 ZF 公理：外延性、正则公理、空集、配对、并、分离、替换、幂集，以及经数码链及其两条固定方程表述的强无穷。每个存在性字段要求 `isContr (SetOf Q)`{.Agda}：实现类 `Q` 的集合加上唯一性数据，唯一性由外延性提供；`isZFCModel`{.Agda} 再加选择集字段。深嵌入公式的满足关系在此结构上实例化：`(y ∷ x ∷ []) ⊨ φ`{.Agda} 表示在把 `y` 赋给第一个自由变元槽、`x` 赋给第二个的环境下读出元数为 2 的公式 `φ`。各公理模式都作为其参数的函数给出，因此对每个公式的每个实例都一次成立。
+所有这些转换的目标是 record `isZFModel`{.Agda}，其字段即 ZF 公理：外延性、正则公理、空集、配对、并、分离、替换、幂集，以及经数码链及其两条固定方程表述的强无穷。每个存在性字段要求 `isContr (SetOf Q)`{.Agda}：实现类 `Q` 的集合加上唯一性数据，唯一性由外延性提供。深嵌入公式的满足关系在此结构上实例化：`(y ∷ x ∷ []) ⊨ φ`{.Agda} 表示在把 `y` 赋给第一个自由变元槽、`x` 赋给第二个的环境下读出元数为 2 的公式 `φ`。各公理模式都作为其参数的函数给出，因此对每个公式的每个实例都一次成立。
 <!--ja-->
-これらの変換の目標は record `isZFModel`{.Agda} で、その欄は ZF の公理そのものである。外延性、正則性、空集合、対、和、分出、置換、冪集合、そして数項の列と二つの固定方程式で表される強い無限である。各存在の欄は `isContr (SetOf Q)`{.Agda}、すなわちクラス `Q` を実現する集合と一意性のデータを要求し、一意性は外延性が供給する。`isZFCModel`{.Agda} は選択集合の欄を加える。深く埋め込まれた論理式の充足はこの構造上で具体化される。`(y ∷ x ∷ []) ⊨ φ`{.Agda} は、アリティ 2 の論理式 `φ` を、最初の自由変数の枠に `y` を、次の枠に `x` を割り当てる環境のもとで読むことを意味する。各公理のスキーマはパラメータの関数として与えられるので、すべての論理式に対するすべての実例が一度に成る。
+これらの変換の目標は record `isZFModel`{.Agda} で、その欄は ZF の公理そのものである。外延性、正則性、空集合、対、和、分出、置換、冪集合、そして数項の列と二つの固定方程式で表される強い無限である。各存在の欄は `isContr (SetOf Q)`{.Agda}、すなわちクラス `Q` を実現する集合と一意性のデータを要求し、一意性は外延性が供給する。深く埋め込まれた論理式の充足はこの構造上で具体化される。`(y ∷ x ∷ []) ⊨ φ`{.Agda} は、アリティ 2 の論理式 `φ` を、最初の自由変数の枠に `y` を、次の枠に `x` を割り当てる環境のもとで読むことを意味する。各公理のスキーマはパラメータの関数として与えられるので、すべての論理式に対するすべての実例が一度に成る。
 <!--/-->
 
 ```agda
 module Model = FOL.ZFModel 𝒮ᵥ
-open Model using ( SetOf; _⊆ˢ_; setOf-unique; isZFModel; isZFCModel )
+open Model using ( SetOf; _⊆ˢ_; setOf-unique; isZFModel )
 
 module SemanticsV = FOL.Semantics 𝒮ᵥ
 open SemanticsV.At S id using ( _⊨_ )
@@ -222,11 +215,11 @@ Backward runs the same exchange in reverse. From a truncated witness of the inde
 ```
 
 <!--en-->
-The goal of this chapter is to realize each axiom of ZF inside the cumulative hierarchy, at one fixed universe level `ℓ`: the structure `𝒮ᵥ`{.Agda} has a carrier `S` with truth-valued equality and membership, and a model record demands, for each axiom, a set whose membership is path-equal to the prescribed description. The assumptions are uneven, and it pays to separate them. The stock constructions, namely the empty set, pair, union, and infinity, and the whole replacement argument need no extra assumption at all. Full separation needs propositional resizing, so that the satisfaction of each formula becomes a small proposition pointwise. Power set needs Ω-resizing derived from `ΩResizing`, whose carrier can encode and recover every proposition in `hProp ℓ`. The packaged theorems record the combined cost: `V⊨ZF` assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`, its corollary `V⊨ZF-fromLEM` assumes `LEM (ℓ-suc ℓ)`, and `V⊨ZFC` assumes exactly `SetChoice (ℓ-suc ℓ)`. This section stays on the assumption-free side. It develops the basic membership specifications for the union of a set and then for the union of an indexed family `f : X → S`. The set `⋃ (sett X f)` collects the values of the family through an intermediate set, and it is worth reading membership in that union directly as membership in some family member. Unfolding `union-spec` gives a truncated existential over members `v` of the union, and since each such `v` is itself presented by an index of the `sett`, a second truncated layer sits on top. The two lemmas below compose the layers into one, in each direction.
+The goal of this chapter is to realize each axiom of ZF inside the cumulative hierarchy, at one fixed universe level `ℓ`: the structure `𝒮ᵥ`{.Agda} has a carrier `S` with truth-valued equality and membership, and a model record demands, for each axiom, a set whose membership is path-equal to the prescribed description. The assumptions are uneven, and it pays to separate them. The stock constructions, namely the empty set, pair, union, and infinity, and the whole replacement argument need no extra assumption at all. Full separation needs propositional resizing, so that the satisfaction of each formula becomes a small proposition pointwise. Power set needs Ω-resizing derived from `ΩResizing`, whose carrier can encode and recover every proposition in `hProp ℓ`. The packaged theorem `V⊨ZF` records the combined cost: it assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`. This section stays on the assumption-free side. It develops the basic membership specifications for the union of a set and then for the union of an indexed family `f : X → S`. The set `⋃ (sett X f)` collects the values of the family through an intermediate set, and it is worth reading membership in that union directly as membership in some family member. Unfolding `union-spec` gives a truncated existential over members `v` of the union, and since each such `v` is itself presented by an index of the `sett`, a second truncated layer sits on top. The two lemmas below compose the layers into one, in each direction.
 <!--zh-->
-本章的目标是在累积层级内部实现 ZF 的每条公理，全程固定在同一个宇宙层级 `ℓ` 上：结构 `𝒮ᵥ`{.Agda} 带有取真值的等词与成员关系的载体 `S`，模型 record 对每条公理都要求一个集合，其成员关系按路径等于所规定的描述。各部分所需假设并不均匀，值得分开列出。层级中已有的构造，即空集、配对、并与无穷，以及整个替换论证，完全不需要额外假设。全分离需要命题换级，使每条公式的满足逐点获得索引层级中的等价代表。幂集需要由 `ΩResizing` 导出的命题宇宙换级，其小载体可以编码并恢复 `hProp ℓ` 中的每个命题。打包的定理记录合并后的代价：`V⊨ZF` 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其推论 `V⊨ZF-fromLEM` 假设 `LEM (ℓ-suc ℓ)`，`V⊨ZFC` 恰假设 `SetChoice (ℓ-suc ℓ)`。本节停留在无需假设的一侧，先为一个集合的并、再为索引族 `f : X → S` 的并展开基本成员关系规格。集合 `⋃ (sett X f)` 经由一个中间集合收拢族的取值，值得把属于这个并直接读作属于某个族元。展开 `union-spec` 得到对并的元素 `v` 的截断存在式，而每个这样的 `v` 又由 `sett` 的一个索引呈现，于是上面还叠着第二层截断。下面两条引理在两个方向上把各层合而为一。
+本章的目标是在累积层级内部实现 ZF 的每条公理，全程固定在同一个宇宙层级 `ℓ` 上：结构 `𝒮ᵥ`{.Agda} 带有取真值的等词与成员关系的载体 `S`，模型 record 对每条公理都要求一个集合，其成员关系按路径等于所规定的描述。各部分所需假设并不均匀，值得分开列出。层级中已有的构造，即空集、配对、并与无穷，以及整个替换论证，完全不需要额外假设。全分离需要命题换级，使每条公式的满足逐点获得索引层级中的等价代表。幂集需要由 `ΩResizing` 导出的命题宇宙换级，其小载体可以编码并恢复 `hProp ℓ` 中的每个命题。打包的定理 `V⊨ZF` 记录合并后的代价：它恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`。本节停留在无需假设的一侧，先为一个集合的并、再为索引族 `f : X → S` 的并展开基本成员关系规格。集合 `⋃ (sett X f)` 经由一个中间集合收拢族的取值，值得把属于这个并直接读作属于某个族元。展开 `union-spec` 得到对并的元素 `v` 的截断存在式，而每个这样的 `v` 又由 `sett` 的一个索引呈现，于是上面还叠着第二层截断。下面两条引理在两个方向上把各层合而为一。
 <!--ja-->
-本章の目標は、一つの固定した宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現することである。構造 `𝒮ᵥ`{.Agda} は真理値を返す等号と所属を備えた台 `S` を持ち、モデルの record は各公理について、その所属がパスとして定められた記述に等しい集合を要求する。仮定は部分によって異なるので、分けて述べる価値がある。基本的な構成、すなわち空集合、対、和、無限と、置換の議論全体には、追加の仮定はまったく要らない。完全な分出には命題リサイズが必要で、各論理式の充足が点ごとに小さな命題になる。冪集合には `ΩResizing` から導かれる命題宇宙リサイズが必要で、その小さな台は `hProp ℓ` の各命題を符号化して復元できる。まとめられた定理は合算のコストを記録する。`V⊨ZF` はちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、その帰結 `V⊨ZF-fromLEM` は `LEM (ℓ-suc ℓ)` を仮定し、`V⊨ZFC` はちょうど `SetChoice (ℓ-suc ℓ)` を仮定する。この節は仮定の不要な側にとどまり、まず一つの集合の和、次に添字付きの族 `f : X → S` の和について、基本的な所属の仕様を展開する。集合 `⋃ (sett X f)` は中間の集合を通して族の値を集めるが、この和への所属をある族の元への所属として直接読めることは有益である。`union-spec` を展開すると和の元 `v` にわたる切り詰められた存在式が得られ、そのような `v` はそれぞれ `sett` の添字で呈示されるため、その上に第二の切り詰めの層が乗る。以下の二つの補題は、各方向でこの層を一つへまとめる。
+本章の目標は、一つの固定した宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現することである。構造 `𝒮ᵥ`{.Agda} は真理値を返す等号と所属を備えた台 `S` を持ち、モデルの record は各公理について、その所属がパスとして定められた記述に等しい集合を要求する。仮定は部分によって異なるので、分けて述べる価値がある。基本的な構成、すなわち空集合、対、和、無限と、置換の議論全体には、追加の仮定はまったく要らない。完全な分出には命題リサイズが必要で、各論理式の充足が点ごとに小さな命題になる。冪集合には `ΩResizing` から導かれる命題宇宙リサイズが必要で、その小さな台は `hProp ℓ` の各命題を符号化して復元できる。まとめられた定理 `V⊨ZF` は合算のコストを記録する。それはちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定する。この節は仮定の不要な側にとどまり、まず一つの集合の和、次に添字付きの族 `f : X → S` の和について、基本的な所属の仕様を展開する。集合 `⋃ (sett X f)` は中間の集合を通して族の値を集めるが、この和への所属をある族の元への所属として直接読めることは有益である。`union-spec` を展開すると和の元 `v` にわたる切り詰められた存在式が得られ、そのような `v` はそれぞれ `sett` の添字で呈示されるため、その上に第二の切り詰めの層が乗る。以下の二つの補題は、各方向でこの層を一つへまとめる。
 <!--/-->
 
 <!--en-->
@@ -902,15 +895,15 @@ The specification `power-spec` composes two equalities of truth values. The firs
 <!--en-->
 ## Establishing V ⊨ ZF
 
-Every field of the model record now has its witness, and this section assembles them into a single mathematical theorem: the cumulative hierarchy `V ℓ` satisfies ZF. The axioms group by how they were obtained. Empty set, pairing, and union are the stock sets converted at the start of the chapter. Full separation and power set are the two smallness results, both obtained from the same Ω-resizing assumption: separation uses the derived `resizing` to make each satisfaction proposition small so that `separateFromSmall` applies, and power set uses Ω-resizing alone. Replacement is the image built from untruncated fibers, and infinity is the library's `ω` together with the numeral alignment. What remains is a packaging step with one genuine mathematical input. A field of `isZFModel` asks for `isContr (SetOf Q)`: a realizing set together with a contraction of all realizers to it, and extensionality supplies exactly that contraction, via `setOf-unique`. The primary theorem `V⊨ZF` assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`; the convenience corollary `V⊨ZF-fromLEM` assumes `LEM (ℓ-suc ℓ)` and derives the Ω-resizing assumption through `LEM→ΩResizing`.
+Every field of the model record now has its witness, and this section assembles them into a single mathematical theorem: the cumulative hierarchy `V ℓ` satisfies ZF. The axioms group by how they were obtained. Empty set, pairing, and union are the stock sets converted at the start of the chapter. Full separation and power set are the two smallness results, both obtained from the same Ω-resizing assumption: separation uses the derived `resizing` to make each satisfaction proposition small so that `separateFromSmall` applies, and power set uses Ω-resizing alone. Replacement is the image built from untruncated fibers, and infinity is the library's `ω` together with the numeral alignment. What remains is a packaging step with one genuine mathematical input. A field of `isZFModel` asks for `isContr (SetOf Q)`: a realizing set together with a contraction of all realizers to it, and extensionality supplies exactly that contraction, via `setOf-unique`. The theorem `V⊨ZF` assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`.
 <!--zh-->
 ## 证明 V ⊨ ZF
 
-模型 record 的每个字段如今都有了见证；本节把它们组装成单个数学定理：累积层级 `V ℓ` 满足 ZF。公理按其来源分组。空集、配对与并是章首转换过的所需的基本集合。全分离与幂集是两个大小控制结果，都来自同一个命题宇宙换级假设：分离用导出的 `resizing` 使每个满足命题变小，从而 `separateFromSmall` 得以应用；幂集只用命题宇宙换级。替换是由不加截断的纤维造出的像；无穷是库中的 `ω` 连同数码对齐。剩下的是一步打包，但其中有一个真正的数学输入：`isZFModel` 的每个字段要求 `isContr (SetOf Q)`，即实现集合连同把一切实现者收缩到它的紧缩，而外延性经 `setOf-unique` 恰好给出这个紧缩。主定理 `V⊨ZF` 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`；便利推论 `V⊨ZF-fromLEM` 假设 `LEM (ℓ-suc ℓ)`，并经 `LEM→ΩResizing` 导出该命题宇宙换级假设。
+模型 record 的每个字段如今都有了见证；本节把它们组装成单个数学定理：累积层级 `V ℓ` 满足 ZF。公理按其来源分组。空集、配对与并是章首转换过的所需的基本集合。全分离与幂集是两个大小控制结果，都来自同一个命题宇宙换级假设：分离用导出的 `resizing` 使每个满足命题变小，从而 `separateFromSmall` 得以应用；幂集只用命题宇宙换级。替换是由不加截断的纤维造出的像；无穷是库中的 `ω` 连同数码对齐。剩下的是一步打包，但其中有一个真正的数学输入：`isZFModel` 的每个字段要求 `isContr (SetOf Q)`，即实现集合连同把一切实现者收缩到它的紧缩，而外延性经 `setOf-unique` 恰好给出这个紧缩。定理 `V⊨ZF` 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`。
 <!--ja-->
 ## V ⊨ ZF の証明
 
-モデルの record の各フィールドにはすでに証拠が揃っており、この節はそれらを一つの数学的定理へ組み立てる。累積階層 `V ℓ` は ZF を満たす、という定理である。公理はその導出の仕方ごとに分類できる。空集合、対、和集合は章の冒頭で変換した基本的な集合である。完全な分出と冪集合は二つの小ささの結果で、どちらも同じ命題宇宙リサイズの仮定から得られる。分出は導かれた `resizing` で各充足命題を小さくして `separateFromSmall` を適用できようにし、冪集合は命題宇宙リサイズだけを使う。置換は切り詰められていないファイバーから作った像であり、無限はライブラリの `ω` と数項の整列である。残るのは梱包の一段階であるが、そこには本物の数学的入力が一つある。`isZFModel` の各フィールドは `isContr (SetOf Q)`、すなわち実現する集合と、すべての実現者をそこへ収縮させるデータを要求する。外延性がまさにその収縮を `setOf-unique` を通して与える。主定理 `V⊨ZF` はちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、便利のための帰結 `V⊨ZF-fromLEM` は `LEM (ℓ-suc ℓ)` を仮定して、`LEM→ΩResizing` により命題宇宙リサイズの仮定を導く。
+モデルの record の各フィールドにはすでに証拠が揃っており、この節はそれらを一つの数学的定理へ組み立てる。累積階層 `V ℓ` は ZF を満たす、という定理である。公理はその導出の仕方ごとに分類できる。空集合、対、和集合は章の冒頭で変換した基本的な集合である。完全な分出と冪集合は二つの小ささの結果で、どちらも同じ命題宇宙リサイズの仮定から得られる。分出は導かれた `resizing` で各充足命題を小さくして `separateFromSmall` を適用できようにし、冪集合は命題宇宙リサイズだけを使う。置換は切り詰められていないファイバーから作った像であり、無限はライブラリの `ω` と数項の整列である。残るのは梱包の一段階であるが、そこには本物の数学的入力が一つある。`isZFModel` の各フィールドは `isContr (SetOf Q)`、すなわち実現する集合と、すべての実現者をそこへ収縮させるデータを要求する。外延性がまさにその収縮を `setOf-unique` を通して与える。定理 `V⊨ZF` はちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定する。
 <!--/-->
 
 <!--en-->
@@ -1007,307 +1000,36 @@ The last field is strong infinity, realized by `ω` with its specification: ever
 </details>
 
 <!--en-->
-The theorem `V⊨ZF` states that the cumulative hierarchy `V ℓ` satisfies ZF under the single hypothesis `ΩResizing (ℓ-suc ℓ) ℓ`. Both schema fields are functions that accept every formula, so separation and replacement hold for all formulas at once, through the deep embedding of the object language in the first-order logic chapters. The separate convenience theorem `V⊨ZF-fromLEM` takes `LEM (ℓ-suc ℓ)` and derives the Ω-resizing assumption from it. What is proved is a model construction under the stated hypothesis, not an unconditional consistency claim.
+The theorem `V⊨ZF` states that the cumulative hierarchy `V ℓ` satisfies ZF under the single hypothesis `ΩResizing (ℓ-suc ℓ) ℓ`. Both schema fields are functions that accept every formula, so separation and replacement hold for all formulas at once, through the deep embedding of the object language in the first-order logic chapters. What is proved is a model construction under the stated hypothesis, not an unconditional consistency claim.
 <!--zh-->
-定理 `V⊨ZF` 陈述：在单一假设 `ΩResizing (ℓ-suc ℓ) ℓ` 下，累积层级 `V ℓ` 满足 ZF。两个模式字段都是接受一切公式的函数，因此分离与替换对所有公式一次成立，其中用到一阶逻辑诸章对对象语言的深嵌入。独立的便利推论 `V⊨ZF-fromLEM` 取 `LEM (ℓ-suc ℓ)`，并从中导出该命题宇宙换级假设。所证的是在所述假设下的模型构造，而非无条件的无矛盾性断言。
+定理 `V⊨ZF` 陈述：在单一假设 `ΩResizing (ℓ-suc ℓ) ℓ` 下，累积层级 `V ℓ` 满足 ZF。两个模式字段都是接受一切公式的函数，因此分离与替换对所有公式一次成立，其中用到一阶逻辑诸章对对象语言的深嵌入。所证的是在所述假设下的模型构造，而非无条件的无矛盾性断言。
 <!--ja-->
-定理 `V⊨ZF` は、単一の仮定 `ΩResizing (ℓ-suc ℓ) ℓ` の下で累積階層 `V ℓ` が ZF を満たすことを述べる。二つの図式のフィールドはどちらもすべての論理式を受け取る関数なので、分出と置換はすべての論理式に対して一度に成り立つ。そこでは一階論理の諸章による対象言語の深い埋め込みが働く。別の便利のための定理 `V⊨ZF-fromLEM` は `LEM (ℓ-suc ℓ)` を受け取り、そこから命題宇宙リサイズの仮定を導く。証明されるのは、明示された仮定の下でのモデルの構成であり、無条件の無矛盾性の主張ではない。
+定理 `V⊨ZF` は、単一の仮定 `ΩResizing (ℓ-suc ℓ) ℓ` の下で累積階層 `V ℓ` が ZF を満たすことを述べる。二つの図式のフィールドはどちらもすべての論理式を受け取る関数なので、分出と置換はすべての論理式に対して一度に成り立つ。そこでは一階論理の諸章による対象言語の深い埋め込みが働く。証明されるのは、明示された仮定の下でのモデルの構成であり、無条件の無矛盾性の主張ではない。
 <!--/-->
 
 <!--en-->
-The public `V⊨ZF` is the exact Ω-resizing assembly. The definition of `V⊨ZF-fromLEM` is one composition: `LEM→ΩResizing` uses excluded middle to present the higher proposition universe by the low-level type `Lift Bool`, and the resulting package is fed to `V⊨ZF`. The power-set construction uses this presentation directly, while `ΩResizing→Resizing` derives the pointwise representatives needed by separation. Thus the one successor-level classical assumption supplies both size controls, but it remains visibly a corollary rather than the primary boundary.
+The public `V⊨ZF`{.Agda} is the exact Ω-resizing assembly. The power-set construction uses the presentation of the higher proposition universe by a low-level type directly, while `ΩResizing→Resizing`{.Agda} derives the pointwise representatives needed by separation. Thus the single hypothesis `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} supplies both size controls.
 <!--zh-->
-公开的 `V⊨ZF` 就是位于精确命题宇宙换级边界上的组装。`V⊨ZF-fromLEM` 的定义是一次复合：`LEM→ΩResizing` 借助排中律，以低层类型 `Lift Bool` 呈现高层命题宇宙，再把所得包交给 `V⊨ZF`。幂集构造直接使用这一呈现，`ΩResizing→Resizing` 则从中导出分离所需的逐点代表。因此，后继层上的一条经典假设同时供给两种大小控制，但它清楚地保持为推论，而非主要边界。
+公开的 `V⊨ZF`{.Agda} 就是位于精确命题宇宙换级边界上的组装。幂集构造直接使用以低层类型呈现高层命题宇宙的这一呈现，`ΩResizing→Resizing`{.Agda} 则从中导出分离所需的逐点代表。因此，单一假设 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} 同时供给两种大小控制。
 <!--ja-->
-公開される `V⊨ZF` は、正確な命題宇宙リサイズの境界での組み立てそのものである。`V⊨ZF-fromLEM` の定義は一度の合成である。`LEM→ΩResizing` は排中律を用い、上位の命題宇宙を低いレベルの型 `Lift Bool` で提示し、得られた束を `V⊨ZF` に渡す。冪集合の構成はこの提示を直接使い、`ΩResizing→Resizing` は分出に必要な各命題の代表を導く。したがって後続レベルでの一つの古典的仮定が二つの大きさの制御をともに供給するが、それは主要な境界ではなく帰結として明示される。
+公開される `V⊨ZF`{.Agda} は、正確な命題宇宙リサイズの境界での組み立てそのものである。冪集合の構成は、上位の命題宇宙を低いレベルの型で提示するこの提示を直接使い、`ΩResizing→Resizing`{.Agda} は分出に必要な各命題の代表を導く。したがって単一の仮定 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} が二つの大きさの制御をともに供給する。
 <!--/-->
 
 ```agda
 V⊨ZF : ΩResizing (ℓ-suc ℓ) ℓ → isZFModel
 V⊨ZF = VModel.V⊨ZF
-
-V⊨ZF-fromLEM : LEM (ℓ-suc ℓ) → isZFModel
-V⊨ZF-fromLEM lem = V⊨ZF (LEM→ΩResizing lem)
-```
-
-<!--en-->
-## Choice as a separate assumption
-
-Excluded middle does not yield choice, so the last axiom of ZFC is taken as a separate assumption and the choice-set axiom is proved from it. The interface is `SetChoice`{.Agda}: for an h-set `X : Type ℓ` and a family `B : X → Type ℓ` whose values are h-sets and merely inhabited, there is a choice function on the whole of `X`, given as a truncated inhabitant. The lemma below assumes a level-`ℓ` instance of this interface together with an `isZFModel` for the fixed hierarchy structure `𝒮ᵥ`, from which it uses the intersection `∩` and its specification. The family whose choice is taken is a small presentation: the index type is `⟪ a ⟫`, an h-set, and the fiber over an index `m` is the set `⟪ ⟪ a ⟫↪ m ⟫` presented by `m`. So choice selects presentation indices, not elements of sets. From the chosen indices a set `c` is formed by one application of `sett`; the pairwise disjointness hypothesis `disj` then shows, through the model's intersection, that `c` meets each member of `a` in a contractible, hence unique, set of points. The truncation is asymmetric by design: the choice set itself is merely existential, while each intersection carries explicit `isContr` data. The final theorem consumes one instance of `SetChoice (ℓ-suc ℓ)` twice: `SetChoice→LEM` converts it into `LEM (ℓ-suc ℓ)` for the ZF part, and `lowerSetChoice` lowers it to `SetChoice ℓ` for the choice lemma. So `V⊨ZFC` is proved from choice alone; excluded middle is recovered from choice by Diaconescu's theorem, not the other way round.
-<!--zh-->
-## 另行假设选择公理
-
-排中律推不出选择，因此 ZFC 的最后一条公理被另立为假设，选择集公理由它证明。接口是 `SetChoice`{.Agda}：对 h-集合 `X : Type ℓ` 与取值于 h-集合的族 `B : X → Type ℓ`，若每个取值仅仅居有，则整个 `X` 上存在选择函数，以截断的形式给出。下面的引理假设该接口在层级 `ℓ` 的一个实例，连同固定层级结构 `𝒮ᵥ` 上的一个 `isZFModel`，并从中使用交 `∩` 及其规格。被施加选择的族是一个小呈现：索引类型是 `⟪ a ⟫`，它是一个 h-集合；索引 `m` 上的纤维是 `m` 所呈现的集合 `⟪ ⟪ a ⟫↪ m ⟫`。因此选择选出的是呈现索引，而非集合的元素。由被选索引经一次 `sett` 造出集合 `c`；再由两两不交前提 `disj`，经由模型的交证明 `c` 与 `a` 的每个元素的交是可缩从而唯一的点集。截断在设计上是不对称的：选择集本身仅仅是存在，而每个交都携带显式的 `isContr` 数据。最终定理把一个 `SetChoice (ℓ-suc ℓ)` 实例用两次：`SetChoice→LEM` 把它转为 `LEM (ℓ-suc ℓ)` 供 ZF 部分使用，`lowerSetChoice` 把它降到 `SetChoice ℓ` 供选择引理使用。所以 `V⊨ZFC` 单凭选择而证；排中律由选择经 Diaconescu 定理回收，而非相反。
-<!--ja-->
-## 選択公理を別に仮定する
-
-排中律から選択は導けないため、ZFC の最後の公理は独立な仮定として受け、選択集合の公理はそこから証明する。インターフェースは `SetChoice`{.Agda} である。h-集合 `X : Type ℓ` と h-集合値の族 `B : X → Type ℓ` に対し、各値が単に居住するなら、`X` 全体の上の選択関数が、切り詰められた形で存在する。以下の補題は、このインターフェースのレベル `ℓ` の実例と、固定された階層構造 `𝒮ᵥ` 上の `isZFModel` を仮定し、そこから交 `∩` とその仕様を使う。選択を施す族は小さな提示である。添字の型は h-集合 `⟪ a ⟫` であり、添字 `m` 上のファイバーは `m` が提示する集合 `⟪ ⟪ a ⟫↪ m ⟫` である。したがって選択が選ぶのは集合の要素ではなく提示の添字である。選ばれた添字から、`sett` を一度適用して集合 `c` を作る。そして互いに素であることの仮定 `disj` により、モデルの交を通して、`c` が `a` の各元と交わる点の集合が可縮、したがって一意であることが示される。切り詰めは設計上非対称である。選択集合そのものは単なる存在であるが、各交わりは明示的な `isContr` のデータを持つ。最終定理は一つの `SetChoice (ℓ-suc ℓ)` の実例を二度使う。`SetChoice→LEM` がそれを ZF の部分のための `LEM (ℓ-suc ℓ)` へ変換し、`lowerSetChoice` がそれを選択の補題のための `SetChoice ℓ` へ下げる。つまり `V⊨ZFC` は選択だけから証明される。排中律はディアコネスクの定理により選択から回収されるのであって、逆ではない。
-<!--/-->
-
-<!--en-->
-Two preliminary facts feed the choice-set construction. The first concerns the index type at which choice will be applied. Each presentation type `⟪ a ⟫` is an h-set: it embeds into the hierarchy through `⟪ a ⟫↪`, whose embedding property `isEmb⟪ a ⟫↪` was recorded when the presentation was introduced, and the hierarchy itself is an h-set by `setIsSet`. A general cubical result, `Embedding-into-isSet→isSet`, transfers the h-set condition back along an embedding, so `isSet⟪ a ⟫` holds for every set `a`. Equality types between indices are therefore propositions. The same result, applied to each member `⟪ a ⟫↪ m`, shows that every value `⟪ ⟪ a ⟫↪ m ⟫` of the family is an h-set, supplying the second condition of `SetChoice`.
-<!--zh-->
-选择集构造要用到两条预备事实。第一条关乎施加选择的索引类型。每个呈现类型 `⟪ a ⟫` 都是 h-集合：它经 `⟪ a ⟫↪` 嵌入层级，而嵌入性质 `isEmb⟪ a ⟫↪` 在引入该呈现时已记录；层级本身由 `setIsSet` 是 h-集合。cubical 的一般结果 `Embedding-into-isSet→isSet` 沿嵌入把 h-集合性传回，于是对每个集合 `a` 都有 `isSet⟪ a ⟫`。索引之间的相等类型因此都是命题。将同一结果应用于每个元素 `⟪ a ⟫↪ m`，还可得族的每个取值 `⟪ ⟪ a ⟫↪ m ⟫` 都是 h-集合，满足 `SetChoice` 的第二项条件。
-<!--ja-->
-選択集合の構成には二つの準備的事実が使われる。第一は、選択を適用する添字の型に関するものである。各提示の型 `⟪ a ⟫` は h-集合である。`⟪ a ⟫↪` を通して階層へ埋め込まれ、その埋め込みの性質 `isEmb⟪ a ⟫↪` は提示の導入時に記録済みであり、階層自身は `setIsSet` により h-集合だからである。cubical の一般結果 `Embedding-into-isSet→isSet` が埋め込みに沿って h-集合性を引き戻すので、任意の集合 `a` に対して `isSet⟪ a ⟫` が成る。したがって添字の間の等号の型はすべて命題である。同じ結果を各要素 `⟪ a ⟫↪ m` に適用すると、族の各値 `⟪ ⟪ a ⟫↪ m ⟫` も h-集合となり、`SetChoice` の第二の条件も満たされる。
-<!--/-->
-
-```agda
-private
-  isSet⟪_⟫ : (a : S) → isSet ⟪ a ⟫
-  isSet⟪ a ⟫ = Embedding-into-isSet→isSet (⟪ a ⟫↪ , isEmb⟪ a ⟫↪) setIsSet
-
-  isContrΣ-fromCenter : {P : S → hProp (ℓ-suc ℓ)} (z₀ : S) (p₀ : z₀ ∈ᶜ P)
-                      → ((z : S) → z ∈ᶜ P → z₀ ≡ z)
-```
-
-<!--en-->
-The second fact turns a uniqueness argument into contractibility data. For a class `P` on the carrier, suppose a centre `z₀` with a realization `p₀`, together with a contraction sending every realizing `z` to a path `z₀ ≡ z`. Then the type of pairs of a set and a realization of `P` is contractible, with centre `(z₀ , p₀)`. The contraction between pairs is built with `Σ≡Prop`: it suffices to give the path between first components, because each `P v` is a proposition and so fixes the second component. The choice-set conclusion has exactly this shape: one meeting point, unique in the `isContr` sense. The lemma then takes its hypotheses. It assumes an arbitrary `isZFModel` for the fixed structure `𝒮ᵥ`, from which it uses only the model's intersection `∩` and its specification `∩-spec`, together with an instance of `SetChoice ℓ`.
-<!--zh-->
-第二条事实把唯一性论证打包成紧缩性数据。对载体上的类 `P`，假设有中心 `z₀` 及其实现 `p₀`，并有紧缩把每个实现 `z` 送到路径 `z₀ ≡ z`。那么「集合加 `P` 的实现」的序对类型是紧缩的，中心为 `(z₀ , p₀)`。序对之间的紧缩用 `Σ≡Prop` 构造：只需给出第一分量间的路径，因为每个 `P v` 是命题，第二分量随之确定。选择集结论恰是这种形状：一个交点，在 `isContr` 意义下唯一。引理的前提随之取定：它假设固定结构 `𝒮ᵥ` 上任意一个 `isZFModel`，只从中使用模型的交 `∩` 及其规格 `∩-spec`，再加上 `SetChoice ℓ` 的一个实例。
-<!--ja-->
-第二の事実は、一意性の議論を緊縮性のデータへ包装する。台の上のクラス `P` に対し、中心 `z₀` とその実現 `p₀`、そして `P` を実現する各 `z` をパス `z₀ ≡ z` に送る緊縮があれば、「集合と `P` の実現」の組の型は緊縮的で、その中心は `(z₀ , p₀)` である。組の間の緊縮は `Σ≡Prop` で組み立てる。第一成分の間のパスを与えれば十分で、各 `P v` が命題であるため第二成分はそれで決まるからである。選択集合の結論はちょうどこの形、`isContr` の意味で一意な一点である。補題の仮定は続いて取られる。固定された構造 `𝒮ᵥ` 上の任意の `isZFModel` を仮定し、そこからはモデルの交 `∩` とその仕様 `∩-spec` だけを使い、これに `SetChoice ℓ` の一実例を添える。
-<!--/-->
-
-```agda
-                      → isContr (Σ[ z ∶ S ] (z ∈ᶜ P))
-  isContrΣ-fromCenter {P} z₀ p₀ u =
-    (z₀ , p₀) , λ w → Σ≡Prop (λ v → (P v) .snd) (u (w .fst) (w .snd))
-```
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module ChoiceLemma (zf : isZFModel) (ac : SetChoice ℓ) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-```agda
-  open Model.isZFModel zf using ( _∩_; ∩-spec )
-```
-
-<!--en-->
-The lemma `choice` states the classical choice-set situation. Its hypotheses: `inh` says each member `x` of `a` is merely inhabited, so the family consists of nonempty sets; `disj` says that two members of `a` sharing any element, even merely, are already equal, so the family is pairwise disjoint. The conclusion is a **merely existing** set `c` such that for each member `x` of `a` the type of points meeting `c ∩ x` is contractible. The truncation is asymmetric: the choice set itself is not given as data, only its truncation is inhabited, while the uniqueness of each meeting point is explicit `isContr` data.
-<!--zh-->
-引理 `choice` 陈述经典的选择集情形。前提是：`inh` 说 `a` 的每个元素 `x` 仅仅居有，故族由非空集组成；`disj` 说 `a` 的两个元素哪怕仅仅共享一个元素就已相等，故族两两不交。结论是一个**仅仅存在**的集合 `c`，使得对 `a` 的每个元素 `x`，与 `c ∩ x` 相交的点的类型是紧缩的。截断是不对称的：选择集本身不作为数据给出，只有其截断居有；而每个交点的唯一性却是显式的 `isContr` 数据。
-<!--ja-->
-補題 `choice` は古典的な選択集合の状況を述べる。仮定は次のとおりである。`inh` は `a` の各元 `x` が単に居住することを言い、族は空でない集合からなる。`disj` は、`a` の二つの元が単に共通の元を共有するだけですでに等しいことを言い、族は互いに素である。結論は、**単に存在する**集合 `c` で、`a` の各元 `x` に対して交 `c ∩ x` の点の型が緊縮的であるというものである。切り詰めは非対称である。選択集合そのものはデータとして与えられず、その切り詰めが居住するだけである。一方、各交点の一意性は明示的な `isContr` のデータである。
-<!--/-->
-
-```agda
-  choice : (a : S)
-         → ((x : S) → ⟨ x ∈ˢ a ⟩ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁)
-         → ((x y : S) → ⟨ x ∈ˢ a ⟩ → ⟨ y ∈ˢ a ⟩
-              → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩ × ⟨ z ∈ˢ y ⟩) ∥₁ → x ≡ y)
-         → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩
-```
-
-<!--en-->
-The proof applies the choice instance at the small presentation of the family, not at the family itself. The index type is `⟪ a ⟫`, an h-set by the first preliminary fact; the family is `λ m → ⟪ ⟪ a ⟫↪ m ⟫`, the set presented by each index. Each value is an h-set by `isSet⟪_⟫`{.Agda}; what remains is to show it merely inhabited, which is the role of `pick`: for each index `m`, a member of the presented set `⟪ a ⟫↪ m` merely exists by `inh` at the member that `memb a m` certifies, and `∈-asFiber` extracts from that membership an actual index into the presentation of `⟪ a ⟫↪ m`. The truncation on the input is preserved throughout, so `pick` never claims to choose a point inside a member of `a`; it only re-indexes the mere existence.
-<!--zh-->
-证明把选择实例施加在族的小呈现上，而非族本身。索引类型是 `⟪ a ⟫`，由第一条预备事实它是 h-集合；族是 `λ m → ⟪ ⟪ a ⟫↪ m ⟫`，即每个索引所呈现的集合。每个取值由 `isSet⟪_⟫`{.Agda} 确认为 h-集合；剩下的只需证明其仅仅居有，这正是 `pick` 的作用：对每个索引 `m`，由 `inh` 在 `memb a m` 所证明的元素处得到所呈现集合 `⟪ a ⟫↪ m` 的元素仅仅存在，`∈-asFiber` 再从该成员关系事实提取指向 `⟪ a ⟫↪ m` 之呈现的实际索引。输入上的截断全程保持，所以 `pick` 从不宣称在 `a` 的元素内部选了点；它只是给单纯的存在重新编号。
-<!--ja-->
-証明は、族そのものではなく族の小さな提示の上で選択の実例を適用する。添字の型は `⟪ a ⟫` で、第一の準備事実により h-集合である。族は `λ m → ⟪ ⟪ a ⟫↪ m ⟫`、つまり各添字が提示する集合である。各値は `isSet⟪_⟫`{.Agda} により h-集合である。残るのはそれぞれを単に居住させることで、それが `pick` の役目である。各添字 `m` に対し、`memb a m` が確かめる要素のところで `inh` が、提示された集合 `⟪ a ⟫↪ m` の要素の単なる存在を与え、`∈-asFiber` がその所属から `⟪ a ⟫↪ m` の提示への実際の添字を取り出す。入力の切り詰めは終始保存されるので、`pick` が `a` の要素の内部で点を選ぶと主張することはなく、単なる存在に添字を付け直すだけである。
-<!--/-->
-
-```agda
-              → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩)) ∥₁
-  choice a inh disj = map₁ mk (ac ⟪ a ⟫ isSet⟪ a ⟫
-                                 (λ m → ⟪ ⟪ a ⟫↪ m ⟫)
-                                 (λ m → isSet⟪ ⟪ a ⟫↪ m ⟫) pick)
-      where
-      pick : (m : ⟪ a ⟫) → ∥ ⟪ ⟪ a ⟫↪ m ⟫ ∥₁
-      pick m = map₁
-```
-
-<!--en-->
-The choice function then returns, for each index `m`, an actual element `g m` of the presented set: choice on the h-set of indices yields untruncated data, an element of the presentation of `⟪ a ⟫↪ m`. The remainder `mk` packages this into the conclusion: a set `c` together with, for each member `x` of `a`, contractibility data for the type of points meeting `c ∩ x`. Because the choice function already produced untruncated data at the index level, `mk` is an ordinary function; the truncation reappears only when the whole package is wrapped by `map₁`. This is exactly why the choice set itself is merely existential while each intersection carries explicit `isContr` data.
-<!--zh-->
-选择函数随后对每个索引 `m` 返回所呈现集合的一个实际元素 `g m`：对索引之 h-集合的选择给出不加截断的数据，即 `⟪ a ⟫↪ m` 之呈现的一个元素。其余部分 `mk` 把它打包成结论：集合 `c`，加上对 `a` 的每个元素 `x`，与 `c ∩ x` 相交的点类型的紧缩数据。由于选择函数在索引层产生的已是不加截断的数据，`mk` 是普通函数；截断只在整体被 `map₁` 包装时重新出现。这正是选择集本身只是纯粹存在、而每个交都携带显式 `isContr` 数据的原因。
-<!--ja-->
-選択関数はその後、各添字 `m` に対して提示された集合の実際の要素 `g m` を返す。添字の h-集合上の選択は切り詰められていないデータ、すなわち `⟪ a ⟫↪ m` の提示の要素を与える。残りの `mk` はこれを結論へ包装する。集合 `c` と、`a` の各元 `x` に対する、交 `c ∩ x` の点の型の緊縮データである。選択関数が添字の水準で既に切り詰められていないデータを生んでいるため、`mk` は普通の関数であり、切り詰めが再び現れるのは全体が `map₁` で包まれるときだけである。選択集合そのものが単なる存在でありながら、各交わりが明示的な `isContr` のデータを持つのはまさにこのためである。
-<!--/-->
-
-```agda
-        (λ { (y , y∈) → ∈-asFiber {a = y} {b = ⟪ a ⟫↪ m} y∈ .fst })
-        (inh (⟪ a ⟫↪ m) (memb a m))
-      mk : ((m : ⟪ a ⟫) → ⟪ ⟪ a ⟫↪ m ⟫)
-         → Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩
-              → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩))
-```
-
-<!--en-->
-Inside `mk`, the chosen data is interpreted. The function `g m` returns an index into the presentation of `⟪ a ⟫↪ m`, so composing with that presentation yields an actual set `chosen m`, a member of the member indexed by `m`. The choice set is then `c = sett ⟪ a ⟫ chosen`: the sets picked for each index, gathered by one application of the hierarchy's set former.
-<!--zh-->
-在 `mk` 内部，把选出的数据加以解释。`g m` 返回的是指向 `⟪ a ⟫↪ m` 之呈现的索引，与该呈现复合后得到实际的集合 `chosen m`，即索引 `m` 所指元素的一个元素。选择集就是 `c = sett ⟪ a ⟫ chosen`：为每个索引选出的集合，经层级集合构造器的一次应用收集起来。
-<!--ja-->
-`mk` の内部で、選ばれたデータを解釈する。`g m` が返すのは `⟪ a ⟫↪ m` の提示への添字なので、その提示と合成すると実際の集合 `chosen m`、すなわち添字 `m` の指す要素の要素の一つが得られる。選択集合は `c = sett ⟪ a ⟫ chosen`、つまり各添字のために選ばれた集合を階層の集合構成子の一度の適用で集めたものである。
-<!--/-->
-
-```agda
-      mk g = c , uniq
-        where
-        chosen : ⟪ a ⟫ → S
-        chosen m = ⟪ ⟪ a ⟫↪ m ⟫↪ (g m)
-        c : S
-```
-
-<!--en-->
-One fact about `c` is recorded before uniqueness: each chosen set really is a member of the member it came from. This follows from the presentation: an index `g m` into the presentation of a set is, by `∈ₛ⟪ ⟫↪`, a small membership, and `∈∈ₛ` lifts it to the structural membership `⟨ chosen m ∈ˢ ⟪ a ⟫↪ m ⟩`. With the uniqueness helper of the second preliminary fact available, `uniq` becomes a three-part argument: a centre, a proof that the centre lies in the intersection, and a contraction of every other meeting point to the centre.
-<!--zh-->
-在唯一性之前先记录关于 `c` 的一条事实：每个被选集合确实是它来源元素的元素。这由呈现得出：指向集合呈现的索引 `g m` 经 `∈ₛ⟪ ⟫↪` 是小成员关系事实，`∈∈ₛ` 把它提升为结构性成员关系事实 `⟨ chosen m ∈ˢ ⟪ a ⟫↪ m ⟩`。有了第二条预备事实的唯一性辅助，`uniq` 成为三段论证：中心、中心居于交中的证明、以及把其他交点紧缩到中心的紧缩。
-<!--ja-->
-一意性の前に、`c` についての一つの事実を記録する。選ばれた各集合は、その出身の要素の要素に確かになっている。これは提示から従う。集合の提示への添字 `g m` は `∈ₛ⟪ ⟫↪` により小さな所属であり、`∈∈ₛ` がそれを構造的な所属 `⟨ chosen m ∈ˢ ⟪ a ⟫↪ m ⟩` へ引き上げる。第二の準備事実の一意性の補助が揃うと、`uniq` は三段の議論になる。中心、中心が交に属することの証明、そして他の交点を中心へ緊縮する緊縮である。
-<!--/-->
-
-```agda
-        c = sett ⟪ a ⟫ chosen
-        chosen∈ : (m : ⟪ a ⟫) → ⟨ chosen m ∈ˢ ⟪ a ⟫↪ m ⟩
-        chosen∈ m = ∈∈ₛ {a = chosen m} {b = ⟪ a ⟫↪ m} .snd (∈ₛ⟪ ⟪ a ⟫↪ m ⟫↪ (g m))
-        uniq : (x : S) → ⟨ x ∈ˢ a ⟩ → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩)
-        uniq x x∈a = isContrΣ-fromCenter {P = λ z → z ∈ˢ (c ∩ x)} z₀ pf₀ uniqz
-```
-
-<!--en-->
-The centre is computed as follows. The member `x` of `a` has an untruncated presenting fiber: `∈-asFiber` gives an index `m₀` together with a path `mf .snd` presenting `x`. The meeting point is the set chosen at that index, `z₀ = chosen m₀`. This is where the untruncated fibers pay off again: recovering the index from membership is a function, not a choice, so the centre is well defined without any appeal to the choice instance.
-<!--zh-->
-中心这样计算。`a` 的元素 `x` 有不加截断的呈现纤维：`∈-asFiber` 给出索引 `m₀` 及呈现 `x` 的路径 `mf .snd`。交点取该索引处的被选集合 `z₀ = chosen m₀`。这正是不加截断的纤维再次发挥作用之处：从成员关系事实回收索引是函数而非选择，因此中心的定义无需调用选择实例。
-<!--ja-->
-中心は次のように計算される。`a` の要素 `x` は切り詰められていない提示のファイバーを持ち、`∈-asFiber` が添字 `m₀` と `x` を提示するパス `mf .snd` を与える。交点はその添字で選ばれた集合 `z₀ = chosen m₀` である。ここで再び切り詰められていないファイバーが利く。所属から添字を復元するのは関数であって選択ではないため、中心の定義に選択の実例を呼ぶ必要はない。
-<!--/-->
-
-```agda
-          where
-          mf = ∈-asFiber {a = x} {b = a} x∈a
-          m₀ = mf .fst
-          z₀ = chosen m₀
-          pf₀ : ⟨ z₀ ∈ˢ (c ∩ x) ⟩
-```
-
-<!--en-->
-The centre must lie in the intersection `c ∩ x`. By the model's `∩-spec`, membership in an intersection is a truth value equal to the conjunction of membership in `c` and in `x`, and the proof transports along the symmetrized specification. Membership in `c` merely witnesses that `z₀` was chosen at index `m₀`, with the reflexive path, and `m₀` presents `x`; membership in `x` follows by transporting `chosen∈ m₀` along that presenting path. The two halves are conjoined as a truncated pair. The remaining duty is the contraction `uniqz`, which must send every `z` meeting `c ∩ x` to a path `z₀ ≡ z`.
-<!--zh-->
-中心必须居于交 `c ∩ x` 中。由模型的 `∩-spec`，交中的成员关系事实作为真值等于「属于 `c`」与「属于 `x`」的合取，证明沿对称化后的规格进行搬运。属于 `c` 的部分以自反路径仅仅见证 `z₀` 在索引 `m₀` 处被选，而 `m₀` 呈现 `x`；属于 `x` 的部分由把 `chosen∈ m₀` 沿该呈现路径搬运得到。两部分作为截断的序对合取。剩下的任务是紧缩 `uniqz`：它须把交 `c ∩ x` 中的每个 `z` 送到路径 `z₀ ≡ z`。
-<!--ja-->
-中心は交 `c ∩ x` に属さねばならない。モデルの `∩-spec` により、交への所属は真理値として「`c` への所属」と「`x` への所属」の連言に等しく、証明は対称化した仕様に沿って輸送する。`c` への所属は、自反パスとともに、`z₀` が添字 `m₀` で選ばれたことの単なる証明であり、`m₀` は `x` を提示する。`x` への所属は、`chosen∈ m₀` をその提示のパスに沿って輸送することで従う。二つの半分は切り詰められた組として連言される。残る仕事は緊縮 `uniqz` である。交 `c ∩ x` に属する各 `z` をパス `z₀ ≡ z` に送らねばならない。
-<!--/-->
-
-```agda
-          pf₀ = subst ⟨_⟩ (sym (∩-spec c x z₀))
-                  ( ∣ m₀ , refl ∣₁
-                  , subst (λ w → ⟨ z₀ ∈ˢ w ⟩) (mf .snd) (chosen∈ m₀) )
-          uniqz : (z : S) → ⟨ z ∈ˢ (c ∩ x) ⟩ → z₀ ≡ z
-          uniqz z pf = rec₁ (setIsSet z₀ z)
-```
-
-<!--en-->
-The contraction is the delicate half. Take any `z` meeting `c ∩ x`; membership in the intersection transports through `∩-spec` into the truncated conjunction `zcx`. The first component says, merely, that `z` lies in some chosen set: an index `m` together with a path `q` from `z` to `chosen m` as members of `c`. Since `chosen m` is a member of `⟪ a ⟫↪ m` by `chosen∈`, transporting along `q` shows `z` is a member of that member too. So `z` is a shared element of the members `x` and `⟪ a ⟫↪ m` of `a`, and disjointness applies: `disj` yields the path `x ≡ ⟪ a ⟫↪ m`. The two members present the same set, so their presenting indices agree: the presentation is an embedding, hence injective on indices, and `isEmbedding→Inj` applied to the composed paths gives `m ≡ m₀`. Therefore `chosen m ≡ chosen m₀ = z₀`, and composing with `q` yields the contraction path `z₀ ≡ z`. The target is a path between elements of an h-set, hence a proposition, which licenses eliminating the truncation here.
-
-The accounting of the chapter's final theorem is exact. One instance of `SetChoice (ℓ-suc ℓ)` is used twice: `SetChoice→LEM` converts it into `LEM (ℓ-suc ℓ)`, `LEM→ΩResizing` turns that into the exact input of `V⊨ZF`, and `lowerSetChoice` lowers the same choice instance to `SetChoice ℓ`, which feeds `ChoiceLemma` for the choice-set part. The choice set exists merely, while each intersection is uniquely determined by explicit contractibility data.
-<!--zh-->
-紧缩是较精巧的一半。取交 `c ∩ x` 中的任意 `z`；交中的成员关系事实经 `∩-spec` 搬运为截断的合取 `zcx`。第一分量仅仅说 `z` 居于某个被选集合：即索引 `m` 加上从 `z` 到 `chosen m` 的作为 `c` 元素的路径 `q`。由 `chosen∈`，`chosen m` 是 `⟪ a ⟫↪ m` 的元素，沿 `q` 搬运便知 `z` 也是该元素的元素。于是 `z` 是 `a` 的元素 `x` 与 `⟪ a ⟫↪ m` 的公共元素，不交性随即适用：`disj` 给出路径 `x ≡ ⟪ a ⟫↪ m`。两个元素呈现同一集合，所以它们的呈现索引一致：呈现是嵌入，从而在索引上单射，把复合后的路径交给 `isEmbedding→Inj` 即得 `m ≡ m₀`。因此 `chosen m ≡ chosen m₀ = z₀`，与 `q` 复合即得紧缩路径 `z₀ ≡ z`。目标是 h-集合的元素之间的路径，因而是命题，这正允许在此消去截断。
-
-本章最终定理的记账是精确的。`SetChoice (ℓ-suc ℓ)` 的一个实例被使用两次：`SetChoice→LEM` 把它转为 `LEM (ℓ-suc ℓ)`，`LEM→ΩResizing` 再把它转为 `V⊨ZF` 的精确输入；`lowerSetChoice` 把同一选择实例降到 `SetChoice ℓ`，供给 `ChoiceLemma` 作选择集部分。选择集只是纯粹地存在，而每个交由显式的紧缩数据唯一确定。
-<!--ja-->
-緊縮が繊細な半分である。交 `c ∩ x` に属する任意の `z` を取ると、交への所属が `∩-spec` を通して切り詰められた連言 `zcx` へ輸送される。第一成分は、`z` がある選ばれた集合に属することの単なる証明である。すなわち添字 `m` と、`c` の要素としての `z` から `chosen m` へのパス `q` である。`chosen∈` により `chosen m` は `⟪ a ⟫↪ m` の要素なので、`q` に沿って輸送すれば `z` がその要素の要素でもあることが分かる。したがって `z` は `a` の要素 `x` と `⟪ a ⟫↪ m` の共通の要素であり、非交性が適用される。`disj` はパス `x ≡ ⟪ a ⟫↪ m` を与える。二つの要素は同じ集合を提示するので、提示する添字は一致する。提示は埋め込みで添字の上で単射だから、合成したパスに `isEmbedding→Inj` を適用すれば `m ≡ m₀` が従う。よって `chosen m ≡ chosen m₀ = z₀` であり、`q` と合成すれば緊縮のパス `z₀ ≡ z` が得られる。目標は h-集合の要素の間のパス、つまり命題であり、これがここで切り詰めを消去することを正当化する。
-
-本章の最終定理の計算は正確である。`SetChoice (ℓ-suc ℓ)` の一つの実例が二度使われる。`SetChoice→LEM` がそれを `LEM (ℓ-suc ℓ)` へ変換し、`LEM→ΩResizing` がさらに `V⊨ZF` の正確な入力へ変換する。また `lowerSetChoice` が同じ選択の実例を `SetChoice ℓ` に下げ、選択集合の部分のために `ChoiceLemma` に渡す。選択集合は単に存在するだけであるが、各交わりは明示的な緊縮のデータによって一意に定まる。
-<!--/-->
-
-```agda
-              (λ { (m , q) →
-                let z∈m : ⟨ z ∈ˢ ⟪ a ⟫↪ m ⟩
-                    z∈m = subst (λ w → ⟨ w ∈ˢ ⟪ a ⟫↪ m ⟩) q (chosen∈ m)
-                    x≡m : x ≡ ⟪ a ⟫↪ m
-                    x≡m = disj x (⟪ a ⟫↪ m) x∈a (memb a m)
-```
-
-<!--en-->
-Disjointness is applied to the two members `x` and `⟪ a ⟫↪ m` of `a`, with the shared element `z` as the witness of their overlap; the hypothesis `disj` returns the path `x ≡ ⟪ a ⟫↪ m`. The two indices therefore present the same member, and the presentation `⟪ a ⟫↪` is an embedding, hence injective on indices: `isEmbedding→Inj`, applied to the composition `sym x≡m ∙ sym (mf .snd)`, yields `m ≡ m₀`. Applying `chosen` to that path and composing with `q` produces `z₀ ≡ z`, the path the contraction requires. The target `z₀ ≡ z` is a path between elements of the h-set V, hence a proposition, which licenses eliminating the truncation of the case analysis here.
-<!--zh-->
-把不交性用于 `a` 的两个元素 `x` 与 `⟪ a ⟫↪ m`，以公共元素 `z` 为重叠的见证；前提 `disj` 返回路径 `x ≡ ⟪ a ⟫↪ m`。于是两个索引呈现同一元素，而呈现 `⟪ a ⟫↪` 是嵌入，从而在索引上单射：把复合 `sym x≡m ∙ sym (mf .snd)` 交给 `isEmbedding→Inj`，便得 `m ≡ m₀`。对该路径施加 `chosen` 并与 `q` 复合，即产生紧缩所需的路径 `z₀ ≡ z`。目标 `z₀ ≡ z` 是 h-集合 `V`{.Agda} 的元素之间的路径，因而是命题，这正允许在此消去分情形的截断。
-<!--ja-->
-非交性を `a` の二つの要素 `x` と `⟪ a ⟫↪ m` に適用し、重なりの証人として共通の要素 `z` を渡すと、仮定 `disj` はパス `x ≡ ⟪ a ⟫↪ m` を返す。したがって二つの添字は同じ要素を提示する。提示 `⟪ a ⟫↪` は埋め込みであり、添字の上で単射なので、合成 `sym x≡m ∙ sym (mf .snd)` に `isEmbedding→Inj` を適用すれば `m ≡ m₀` が得られる。このパスに `chosen` を施し `q` と合成すれば、緊縮の要求するパス `z₀ ≡ z` が生まれる。目標 `z₀ ≡ z` は h-集合 V の要素の間のパス、つまり命題であり、これがここで場合分けの切り詰めを消去することを正当化する。
-<!--/-->
-
-```agda
-                            ∣ z , zcx .snd , z∈m ∣₁
-                    m≡m₀ : m ≡ m₀
-                    m≡m₀ = isEmbedding→Inj isEmb⟪ a ⟫↪ m m₀
-                             (sym x≡m ∙ sym (mf .snd))
-                in sym (cong chosen m≡m₀) ∙ q })
-```
-
-<!--en-->
-The conjunction `zcx` is produced by transporting `pf` along the path `∩-spec c x z`, which rewrites membership in `c ∩ x` as a plain pair of the two membership propositions. Its components are then used separately: the first feeds the disjointness witness of the previous step, and the second enters the transport `z∈m` of the membership of `z`. With the centre and the contraction in place, `uniq` supplies the `isContr` data for each member `x` of `a`, and `mk` returns the set `c` together with those data. The choice set itself exists only merely, as an inhabitant of a propositional truncation; the uniqueness of each intersection, by contrast, is explicit, untruncated `isContr` data.
-<!--zh-->
-合取 `zcx` 由把 `pf` 沿路径 `∩-spec c x z` 搬运得到，它把 `c ∩ x` 中的成员关系事实改写成两个成员关系命题的普通序对。两个分量随后分开使用：第一个进入上一步的不交性见证，第二个进入 `z` 的成员关系事实搬运 `z∈m`。中心与紧缩就位后，`uniq` 为 `a` 的每个元素供给 `isContr` 数据，`mk` 返回集合 `c` 连同这些数据。选择集本身只是作为命题截断的一个元素纯粹存在；相比之下，每个交的唯一性是不加截断的显式 `isContr` 数据。
-<!--ja-->
-連言 `zcx` は、`pf` をパス `∩-spec c x z` に沿って輸送して得られ、`c ∩ x` への所属が二つの所属命題の普通の組として書き直される。二つの成分はその後別々に使われる。第一成分は前段の非交性の証人に入り、第二成分は `z` の所属の輸送 `z∈m` に入る。中心と緊縮が揃うと、`uniq` が `a` の各要素に対する `isContr` のデータを供給し、`mk` は集合 `c` とそれらのデータを返す。選択集合そのものは、命題の切り詰めの要素として単に存在するだけである。それに対して、各交の一意性は切り詰められていない明示的な `isContr` のデータである。
-<!--/-->
-
-```agda
-              (zcx .fst)
-            where
-            zcx : ⟨ z ∈ˢ c ⟩ × ⟨ z ∈ˢ x ⟩
-            zcx = subst ⟨_⟩ (∩-spec c x z) pf
-```
-</div>
-</details>
-
-<!--en-->
-## V ⊨ ZFC, on choice alone
-
-The lemma of the previous section and the ZF theorem meet here. The construction `ChoiceLemma.choice` is proved for the fixed hierarchy structure under two stated hypotheses: an arbitrary `isZFModel` for that structure, and an instance of `SetChoice ℓ`. Its index type is the small presentation `⟪ a ⟫`, an h-set, and each value is likewise a presentation h-set, so choice selects presentation indices of the family; disjointness then proves each intersection contractible. The choice set therefore exists merely, while each meeting point is unique as explicit `isContr` data. The theorem `V⊨ZFC` states the exact combined cost: `SetChoice (ℓ-suc ℓ)` yields `LEM (ℓ-suc ℓ)` via `SetChoice→LEM`, then `LEM→ΩResizing` supplies the exact ZF input, while the same choice instance, lowered by `lowerSetChoice` to `SetChoice ℓ`, drives the choice-set lemma. What is proved is a model construction under the stated hypothesis, not an unconditional proof.
-<!--zh-->
-## V ⊨ ZFC：单凭选择
-
-上一节的引理与 ZF 定理在此会合。构造 `ChoiceLemma.choice` 是对固定层级结构、在两条明示前提下证明的：该结构上任意一个 `isZFModel`，以及 `SetChoice ℓ` 的一个实例。其索引类型是小呈现 `⟪ a ⟫`，是一个 h-集合，每个取值也同样是呈现 h-集合，因此选择选出的是族的呈现索引；随后不交性证明每个交可缩。于是选择集仅仅存在，而每个交点作为显式 `isContr` 数据唯一。定理 `V⊨ZFC` 陈述的正是合并后的精确代价：`SetChoice (ℓ-suc ℓ)` 经 `SetChoice→LEM` 给出 `LEM (ℓ-suc ℓ)`，再由 `LEM→ΩResizing` 供给 ZF 的精确输入；同一选择实例经 `lowerSetChoice` 降为 `SetChoice ℓ`，驱动选择集引理。所证的是所述假设下的模型构造，而非无条件的证明。
-<!--ja-->
-## 選択だけから V ⊨ ZFC
-
-前節の補題と ZF の定理がここで合流する。構成 `ChoiceLemma.choice` は、固定された階層構造に対して、二つの明示された仮定の下で証明されている。その構造上の任意の `isZFModel` と、`SetChoice ℓ` の一実例である。その添字の型は小さな提示 `⟪ a ⟫` であり h-集合で、各値も同じく提示の h-集合である。したがって選択が選ぶのは族の提示の添字である。その後、非交性が各交の可縮性を示す。したがって選択集合は単に存在するだけであり、各交点は明示的な `isContr` のデータとして一意である。定理 `V⊨ZFC` が述べるのは結合後の正確なコストである。`SetChoice (ℓ-suc ℓ)` は `SetChoice→LEM` を通して `LEM (ℓ-suc ℓ)` を与え、さらに `LEM→ΩResizing` が ZF の正確な入力を供給する。同じ選択の実例を `lowerSetChoice` で `SetChoice ℓ` に下げたものが選択集合の補題を駆動する。証明されるのは明示された仮定の下でのモデルの構成であり、無条件の証明ではない。
-<!--/-->
-
-<!--en-->
-The theorem's hypothesis is a single instance, `SetChoice (ℓ-suc ℓ)`: choice for set-valued families at the successor of the model's truth level. The conclusion `isZFCModel` packages a ZF model together with an internal choice-set witness, so the proof supplies both components. The ZF part is named `base`, since the choice-set lemma takes a ZF model as an input.
-<!--zh-->
-定理的前提是单个实例：`SetChoice (ℓ-suc ℓ)`，即模型真值层的后继上的集合值族的选择。结论 `isZFCModel` 把一个 ZF 模型与内部的选择集见证打包在一起，因此证明同时给出两个分量。ZF 部分被命名为 `base`，因为选择集引理要以 ZF 模型为输入。
-<!--ja-->
-定理の仮定は一つの実例である。すなわち `SetChoice (ℓ-suc ℓ)`、モデルの真理値の水準の後続における集合値族に対する選択である。結論 `isZFCModel` は ZF モデルと内部の選択集合の証明をひとまとめにするので、証明は両方の成分を与える。ZF の部分には `base` と名前が付く。選択集合の補題が入力として ZF モデルを受け取るからである。
-<!--/-->
-
-```agda
-V⊨ZFC : SetChoice (ℓ-suc ℓ) → isZFCModel
-V⊨ZFC ac = record
-  { zf = base ; hasChoice = ChoiceLemma.choice base (lowerSetChoice ac) }
-  where
-  base : isZFModel
-```
-
-<!--en-->
-The single instance is used for two conclusions. `SetChoice→LEM` converts it into excluded middle at level `ℓ-suc ℓ`, and `LEM→ΩResizing` converts that into the Ω-resizing hypothesis `V⊨ZF` expects; this gives `base`. For the choice-set part, `lowerSetChoice` lowers the same instance to `SetChoice ℓ`, which is what `ChoiceLemma.choice` requires, and the lemma is applied to `base`. Thus one instance of choice at the successor level yields the ZF model through the explicit classical resizing bridge, and its one-level lowering yields the choice-set axiom.
-<!--zh-->
-单个实例被用于两个结论。`SetChoice→LEM` 把它转为层 `ℓ-suc ℓ` 的排中律，`LEM→ΩResizing` 再把它转为 `V⊨ZF` 所期望的命题宇宙换级假设，由此得到 `base`。选择集部分则由 `lowerSetChoice` 把同一实例降到 `SetChoice ℓ`，这正是 `ChoiceLemma.choice` 所需要的，引理随即应用于 `base`。于是，后继层上的一例选择经显式的经典换级桥梁给出 ZF 模型，其低一层的形式给出选择集公理。
-<!--ja-->
-一つの実例が二つの結論に使われる。`SetChoice→LEM` はそれをレベル `ℓ-suc ℓ` の排中律へ変換し、`LEM→ΩResizing` がさらに `V⊨ZF` の要求する命題宇宙リサイズの仮定へ変換するので、`base` が得られる。選択集合の部分では、`lowerSetChoice` が同じ実例を `SetChoice ℓ` に下げる。これが `ChoiceLemma.choice` の要求するものであり、補題は `base` に適用される。こうして、後続レベルでの一つの選択の実例が明示的な古典的リサイズの橋渡しを通して ZF モデルを与え、一段下げたそれが選択集合の公理を与える。
-<!--/-->
-
-```agda
-  base = V⊨ZF (LEM→ΩResizing (SetChoice→LEM ac))
 ```
 
 <!--en-->
 ## Recap
 
-The chapter's accounting is now complete. Empty set, pair, and union were converted from existing constructions by `∈∈ₛ` and `⇔toPath`{.Agda}; replacement follows directly through `sett` over untruncated fibers; strong infinity is `ω`'s definition plus one chain alignment (`numeralV≡#`{.Agda}). The two remaining fields, full separation and power set, need exactly the `Impredicativity`{.Agda} packing of `Base.Impredicativity`: the primary theorem `V⊨ZF`{.Agda} exposes that exact cost, while `V⊨ZF-fromLEM`{.Agda} is its classical convenience corollary. One further, independent instance of choice for set-valued families supplies the final theorem: `SetChoice (ℓ-suc ℓ)` yields `LEM (ℓ-suc ℓ)` and hence Ω-resizing for the ZF part and, lowered one level to `SetChoice ℓ`, drives the choice-set lemma, giving `V⊨ZFC`{.Agda}. The universe that the constructible-universe chapters will examine from within now exists.
+The chapter's accounting is now complete. Empty set, pair, and union were converted from existing constructions by `∈∈ₛ` and `⇔toPath`{.Agda}; replacement follows directly through `sett` over untruncated fibers; strong infinity is `ω`'s definition plus one chain alignment (`numeralV≡#`{.Agda}). The two remaining fields, full separation and power set, need exactly the `Impredicativity`{.Agda} packing of `Base.Impredicativity`: the theorem `V⊨ZF`{.Agda} exposes that exact cost, `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}, and assumes nothing more. The universe that the constructible-universe chapters will examine from within now exists.
 <!--zh-->
 ## 小结
 
-本章的记账至此完成。空集、配对与并经由 `∈∈ₛ` 和 `⇔toPath`{.Agda} 从既有构造转换而来；替换沿未加截断的纤维经 `sett` 直接得到；强无穷是 `ω` 的定义再加一次链对齐 (`numeralV≡#`{.Agda})。剩下两条，全分离与幂集，所需的恰是 `Base.Impredicativity` 打包的 `Impredicativity`{.Agda}：主定理 `V⊨ZF`{.Agda} 暴露了这一精确代价，`V⊨ZF-fromLEM`{.Agda} 则是其经典便利推论。最后一个条件是一个独立的、再另加的集合值族的选择实例：`SetChoice (ℓ-suc ℓ)` 为 ZF 部分给出 `LEM (ℓ-suc ℓ)` 从而给出命题宇宙换级，同一实例降到 `SetChoice ℓ` 后驱动选择集引理，于是得到 `V⊨ZFC`{.Agda}。可构造宇宙诸章将要向内考察的那个宇宙，至此已经构造完成。
+本章的记账至此完成。空集、配对与并经由 `∈∈ₛ` 和 `⇔toPath`{.Agda} 从既有构造转换而来；替换沿未加截断的纤维经 `sett` 直接得到；强无穷是 `ω` 的定义再加一次链对齐 (`numeralV≡#`{.Agda})。剩下两条，全分离与幂集，所需的恰是 `Base.Impredicativity` 打包的 `Impredicativity`{.Agda}：定理 `V⊨ZF`{.Agda} 暴露了这一精确代价 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}，不再假设更多。可构造宇宙诸章将要向内考察的那个宇宙，至此已经构造完成。
 <!--ja-->
 ## まとめ
 
-本章の勘定はこれで完結する。空集合、対、和集合は既存の構成を `∈∈ₛ` と `⇔toPath`{.Agda} で変換したものである。置換は切り詰められていないファイバーの上の `sett` を通して直接従い、強い無限は `ω` の定義に一つの列の整列 (`numeralV≡#`{.Agda}) を加えたものである。残る二つの欄、完全な分出と冪集合に必要なのは、`Base.Impredicativity` がまとめた `Impredicativity`{.Agda} の命題宇宙リサイズの仮定そのものである。主定理 `V⊨ZF`{.Agda} はその正確なコストを露わにし、`V⊨ZF-fromLEM`{.Agda} はその古典的な便利のための帰結である。最後の定理には、さらに独立な集合値族に対する選択の実例が一つ要る。`SetChoice (ℓ-suc ℓ)` は ZF の部分に `LEM (ℓ-suc ℓ)` を与え、そこから命題宇宙リサイズが得られる。同じ実例を一段下げた `SetChoice ℓ` が選択集合の補題を駆動し、`V⊨ZFC`{.Agda} が得られる。構成可能宇宙の諸章が内側から調べることになる宇宙が、ここに存在するようになった。
+本章の勘定はこれで完結する。空集合、対、和集合は既存の構成を `∈∈ₛ` と `⇔toPath`{.Agda} で変換したものである。置換は切り詰められていないファイバーの上の `sett` を通して直接従い、強い無限は `ω` の定義に一つの列の整列 (`numeralV≡#`{.Agda}) を加えたものである。残る二つの欄、完全な分出と冪集合に必要なのは、`Base.Impredicativity` がまとめた `Impredicativity`{.Agda} の命題宇宙リサイズの仮定そのものである。定理 `V⊨ZF`{.Agda} はその正確なコスト `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} を露わにし、それ以上は何も仮定しない。構成可能宇宙の諸章が内側から調べることになる宇宙が、ここに存在するようになった。
 <!--/-->

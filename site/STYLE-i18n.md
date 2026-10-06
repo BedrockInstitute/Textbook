@@ -121,8 +121,8 @@ parallel routes. Fact labels use the same form with `Fact`, `事实` or `事実`
 construction labels use `Construction`, `构造` or `構成`. Corollary labels use
 `Corollary`, `推论` or `系`.
 A theorem with an established common name may include it inside the bold label,
-before its separate Agda declaration name: `**Theorem (Diaconescu)** (`SetChoice→LEM`{.Agda})`;
-use `**定理 (Diaconescu)**` in both Chinese and Japanese. The common name is part
+before its separate Agda declaration name: `**Theorem (Common Name)** (`declaration-name`{.Agda})`;
+use `**定理 (Common Name)**` in both Chinese and Japanese, with the same Latin-spelled name. The common name is part
 of the theorem label, not an unbolded aside or a substitute for the Agda name.
 Proof labels use `**Proof** Text`, `**证明** 正文` or `**証明** 本文`.
 Every definition, construction, fact, lemma, theorem and corollary encloses at
@@ -165,7 +165,7 @@ without depending on a mark or special frame. All code blocks span their contain
 column without a left outdent or external QED gutter. Each folded submodule keeps
 its own indented width and compact declaration header; it is not aligned forcibly
 with code outside its fold. Horizontal scrolling preserves both frame gutters.
-`Origin` retains numbered Theorem 0–4 labels (定理0–4 in Chinese and Japanese)
+`Origin` retains numbered Theorem 0–3 labels (定理0–3 in Chinese and Japanese)
 as the sole result-registry exception to named labels. Each statement is followed
 by its visible public re-export code; these imports expose the
 already-proved results, rather than supplying new local proofs. The chapter
@@ -346,8 +346,8 @@ inventory with `outcrop lint --inline-math-inventory markdown` and the project's
 explicit configuration. Pending occurrences are errors except for the following
 explicitly authorized migration policy.
 
-The first four chapters (`Base.Prelude`, `Base.Impredicativity`, `Base.Classical`,
-`Base.Choice`) stay strict. Existing inline LaTeX in later chapters may be
+The first four chapters (`Origin`, `Base.Prelude`, `Base.Impredicativity`,
+`Base.Classical`) stay strict. Existing inline LaTeX in later chapters may be
 temporarily allowed only by an explicit `temporary` record in the same registry,
 with `until: "human_reviewed"`. The authoritative state is `human_reviewed` in
 `site/reading-catalog.json`. While false, source edits and bulk replacements do
@@ -413,12 +413,9 @@ the overall background or their containing type spaces. Use
 and resume whenever another activation is available, including after contraction.
 Keep ordinary paths blue and their endpoint dots white. Print output is static.
 Use responsive layout for narrow screens; display math inside figures keeps visible overflow.
-The `fig-lower-set-choice` flow in `Base.Choice` is an instance-specific layout:
-`site/static/bedrock-diagrams.css` places its four spaces and three steps as a
-rise–cross–descent on wide screens and a vertical sequence on narrow screens.
-Keep `map₁` on both sides of `sc`, with the premise and goal at the original
-level, and retain the trilingual caption. The stylesheet is explicitly listed
-in `site/project.json`; it is not part of Outcrop's generic figure vocabulary.
+Instance-specific figure layouts live in `site/static/bedrock-diagrams.css`,
+which is explicitly listed in `site/project.json`; it is not part of Outcrop's
+generic figure vocabulary.
 SVG geometry uses `viewBox`; its shared role classes are `diagram-path`,
 `diagram-point`, `diagram-map-line`, `diagram-map-tip`, `diagram-guide`,
 `diagram-centre-ring`, `diagram-higher-path`, `diagram-path-space`, and `diagram-space-shape`.

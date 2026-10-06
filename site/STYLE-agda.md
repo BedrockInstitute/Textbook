@@ -266,13 +266,15 @@ mirroring the mathematical object (`𝒮ᵥ`, `𝒮ʟ`).
 
 ## 4. The layer-marking system
 
-Three semantic layers, one marking each:
+Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 
 | Layer | Marking | Examples |
 |---|---|---|
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` | `∧♯ ∨♯ ⇒♯ ¬♯ ⊤♯ ⊥♯`, `∀♯[ x ∶ A ] …` / `∃♯[ x ∶ A ] …` on `Ω♯`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈♯ ⊆♯` when needed |
+| interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
   `∧ ∨ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
@@ -287,14 +289,21 @@ Three semantic layers, one marking each:
   `.snd` remains available for ordinary dependent pairs.
 - Object-language constructors always carry exactly one dot; the dot marks the
   token, not its components (`∀̇∈`, not `∀̇∈̇`).
-- Superscript = layer marker (`ˢ ᶜ ᵗ`); subscript = variant or index (`∈ₛ`, `Δ₀`,
+- Interface records declare unmarked fields and are used qualified (a private
+  module alias such as `module T = TruthValues 𝒯`). A record field cannot share
+  a name already in scope, so the defining module hides the Prelude's
+  connectives (`FOL.Hyperdoctrine`). The bare name `∀` is an Agda keyword;
+  interface quantifiers use the closed forms `∀[ φ ]` and `∃[ φ ]`.
+- Superscript = layer marker (`ˢ ᶜ ᵗ`, and `♯` for the sheaf layer); subscript = variant or index (`∈ₛ`, `Δ₀`,
   `𝒮ᵥ`). Prefer precomposed characters (`≐`, not `=` plus combining dot).
 - Orientation families, quoted in the syntax chapter's prose: membership
   `∈` (① V) / `∈ₛ` (① small) / `∈ˢ` (③) / `∈̇` (④) / `∈ᶜ` (class) / `∈ᵗ`
   (Type-valued); equality `≡` (①) / `≈ˢ` (③) / `≐` (④); implication `→` (①) /
   `⇒` (① hProp) / `⇒̇` (④).
 
-Reserved symbols (future milestones; do not occupy): `_[_]` substitution, `⊢` proof
+Reindexing along a substitution is `a [ σ ]` (`FOL.Hyperdoctrine`); substitution
+into terms and formulas is `t ⟨ σ ⟩ₜ` and `φ ⟪ σ ⟫`.
+Reserved symbols (future milestones; do not occupy): `⊢` proof
 systems, `⊩` forcing, `∈ᴮ ≈ᴮ` and the `ᴮ` family for Boolean-valued structures,
 postfix `↑` weakening. `⌜_⌝` belongs to the coding chapters.
 
@@ -307,7 +316,9 @@ The `fixity-order` lint checks the concatenated formal code across fences, with
 separate module/record and local scopes. The record exception does not relax
 the rule for ordinary functions outside that namespace.
 Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20;
-① `∧ ∨` = 12, `⇒` = 10, `¬` = 13, fixed by the Prelude's renaming directives.
+① `∧ ∨` = 12, `⇒` = 10, `¬` = 13, fixed by the Prelude's renaming directives;
+the ♯ layer and the interfaces use the same levels; reindexing `_[_]` = 20 and
+the fibre order `_≤_` = 4.
 Corresponding operations across layers share a level (`∧̇` with `∧`, `∨̇` with `∨`,
 `⇒̇` with `⇒`, `¬̇` with `¬`).
 Satisfaction `_⊨_` and its restricted counterpart `_⊨ᴬ_` have precedence 4,

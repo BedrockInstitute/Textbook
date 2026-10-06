@@ -17,9 +17,8 @@
         "Base.Prelude",
         "Base.Impredicativity",
         "Base.Classical",
-        "Base.Sheaf",
+        "Base.DoubleNegationSheaf",
         "Base.InternalClassical",
-        "Base.Choice",
         "FOL.Syntax",
         "FOL.Hyperdoctrine",
         "FOL.ZFStructure",
@@ -295,7 +294,7 @@
         "zh": "全书已经证明的最终成果，以及通往各项定理的阅读路线。",
         "ja": "本書で証明された到達点と、各定理へ至る読書ルート。"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
       "id": "Base.Prelude",
@@ -314,7 +313,7 @@
         "zh": "基础词汇",
         "ja": "基礎語彙"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
       "id": "Base.Impredicativity",
@@ -355,11 +354,11 @@
       "human_reviewed": true
     },
     {
-      "id": "Base.Sheaf",
+      "id": "Base.DoubleNegationSheaf",
       "title": {
-        "en": "Sheaves",
-        "zh": "层",
-        "ja": "層"
+        "en": "Double-negation sheaves",
+        "zh": "双重否定层",
+        "ja": "二重否定層"
       },
       "stage": {
         "en": "Foundations",
@@ -393,25 +392,6 @@
       "human_reviewed": false
     },
     {
-      "id": "Base.Choice",
-      "title": {
-        "en": "Choice",
-        "zh": "选择原理",
-        "ja": "選択原理"
-      },
-      "stage": {
-        "en": "Foundations",
-        "zh": "基础",
-        "ja": "基礎"
-      },
-      "description": {
-        "en": "Choice",
-        "zh": "选择原理",
-        "ja": "選択原理"
-      },
-      "human_reviewed": true
-    },
-    {
       "id": "FOL.Syntax",
       "title": {
         "en": "The object language",
@@ -434,7 +414,7 @@
       "id": "FOL.Hyperdoctrine",
       "title": {
         "en": "First-order hyperdoctrines",
-        "zh": "一阶语境谓词层",
+        "zh": "一阶语境谓词预层",
         "ja": "一階ハイパードクトリン"
       },
       "stage": {
@@ -444,7 +424,7 @@
       },
       "description": {
         "en": "Substitutions, truth-value objects, hyperdoctrines, the substitution lemma and preservation along morphisms",
-        "zh": "代入、真值对象、语境谓词层、代入引理与沿态射的保持",
+        "zh": "代入、真值对象、语境谓词预层、代入引理与沿态射的保持",
         "ja": "代入、真理値対象、ハイパードクトリン、代入補題と射に沿った保存"
       },
       "human_reviewed": false
@@ -737,9 +717,9 @@
     {
       "id": "V.Model",
       "title": {
-        "en": "The cumulative hierarchy models ZF and ZFC",
-        "zh": "累积层级是 ZF 与 ZFC 的模型",
-        "ja": "累積階層は ZF と ZFC のモデル"
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "stage": {
         "en": "The ambient hierarchy",
@@ -747,9 +727,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The cumulative hierarchy models ZF and ZFC",
-        "zh": "累积层级是 ZF 与 ZFC 的模型",
-        "ja": "累積階層は ZF と ZFC のモデル"
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "human_reviewed": false
     },

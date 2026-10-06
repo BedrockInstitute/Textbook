@@ -2074,6 +2074,14 @@ open import Cubical.Functions.Logic public using () renaming ( _⊔_ to infixr 1
 ```
 
 <!--en-->
+The cubical library calls conjunction and disjunction `_⊓_`{.Agda} and `_⊔_`{.Agda}; the Prelude renames them to the usual logical signs, and its import directives also fix the precedences of the four connectives. Negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ P ∧ Q ⇒ R`{.Agda} reads as `((¬ P) ∧ Q) ⇒ R`{.Agda}.
+<!--zh-->
+cubical 库把合取与析取称为 `_⊓_`{.Agda} 与 `_⊔_`{.Agda}；基础词汇把它们改名为通常的逻辑符号，并在同一批导入指令中规定四个联结词的优先级。否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ P ∧ Q ⇒ R`{.Agda} 读作 `((¬ P) ∧ Q) ⇒ R`{.Agda}。
+<!--ja-->
+cubical ライブラリは連言と選言を `_⊓_`{.Agda} と `_⊔_`{.Agda} と呼ぶ。基礎語彙はそれらを通常の論理記号に改名し、同じインポート指示で四つの結合子の優先順位も定める。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ P ∧ Q ⇒ R`{.Agda} は `((¬ P) ∧ Q) ⇒ R`{.Agda} と読む。
+<!--/-->
+
+<!--en-->
 ### [Classes]{.term-intro #class} and membership
 <!--zh-->
 ### [类]{.term-intro #class}与成员关系

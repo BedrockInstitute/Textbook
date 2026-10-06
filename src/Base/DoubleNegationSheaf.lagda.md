@@ -1,14 +1,14 @@
 ```agda
 {-# OPTIONS --cubical --safe --guardedness #-}
-module Base.Sheaf where
+module Base.DoubleNegationSheaf where
 ```
 
 <!--en-->
-# Sheaves
+# Double-negation sheaves
 <!--zh-->
-# 层
+# 双重否定层
 <!--ja-->
-# 層
+# 二重否定層
 <!--/-->
 
 ```agda

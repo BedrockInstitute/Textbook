@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Universe level regression</title>
-<base href="/zh/Base.Choice.html">
+<base href="/zh/Base.Classical.html">
 <link rel="stylesheet" href="/static/outcrop.css"><link rel="stylesheet" href="/static/appearance.css"><link rel="stylesheet" href="/static/deep-notation/styles.css">
 <script>
-window.outcrop={baseUrl:'',lang:'zh',module:'Base.Choice',preludeModule:'Base.Prelude',levelNameConvention:true,storageNamespace:'bedrock'};
+window.outcrop={baseUrl:'',lang:'zh',module:'Base.Classical',preludeModule:'Base.Prelude',levelNameConvention:true,storageNamespace:'bedrock'};
 const nativeMedia=window.matchMedia.bind(window);
 window.matchMedia=q=>q==='(hover: none), (pointer: coarse)'?{matches:true,addEventListener(){}}:nativeMedia(q);
 const savedAppearance=Object.fromEntries(['bedrock-theme','bedrock-code-palettes'].map(key=>[key,localStorage.getItem(key)]));
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   await until(()=>document.querySelector('.definition-modal-frame.is-ready'));
   check('source definition opens shared modal',!!document.querySelector('.definition-modal-frame.is-ready'));
   document.querySelector('.definition-modal-close').click();
-  for(const module of ['Base.Prelude','Base.Impredicativity','Base.Classical','Base.Choice']){
+  for(const module of ['Base.Prelude','Base.Impredicativity','Base.Classical']){
     const html=await fetch('/zh/'+module).then(r=>r.text()), page=new DOMParser().parseFromString(html,'text/html');
     const chapter=page.querySelector('article');chapter.style.position='absolute';chapter.style.left='-10000px';document.body.appendChild(chapter);
     const text=chapter.textContent, sourceIds=[...chapter.querySelectorAll('[id]')].map(n=>n.id), ranges=chapter.querySelectorAll('.expr-node').length;

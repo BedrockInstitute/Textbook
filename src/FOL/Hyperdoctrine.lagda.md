@@ -6,7 +6,7 @@ module FOL.Hyperdoctrine where
 <!--en-->
 # First-order hyperdoctrines
 <!--zh-->
-# 一阶语境谓词层
+# 一阶语境谓词预层
 <!--ja-->
 # 一階ハイパードクトリン
 <!--/-->
@@ -28,7 +28,7 @@ The preceding chapter fixed which formulas can be written; it did not say what m
 
 The Prelude's names for the logical operations are hidden in this chapter, because the two interfaces below declare operations with the same names; outside them those operations are used with a module name in front.
 <!--zh-->
-上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在层之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
+上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在层之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
 
 - 解释联结词与量化需要真值上的什么结构？
 - 把项代入公式会怎样影响它的解释？
@@ -58,7 +58,7 @@ Tarski's semantics evaluates a formula in an environment, and a quantifier simpl
 <!--zh-->
 ## [代入]{.term-intro #substitution}
 
-Tarski 语义在一个环境中对公式求值，量词只是扩展环境。语境谓词层的谓词不带环境，所以项要以另一种方式进入谓词：把一个项指派给每个变元，含 `n`{.Agda} 个自由变元的公式就被移到含 `m`{.Agda} 个变元的语境中。下面的模块固定常元的类型 `K`{.Agda}。
+Tarski 语义在一个环境中对公式求值，量词只是扩展环境。语境谓词预层的谓词不带环境，所以项要以另一种方式进入谓词：把一个项指派给每个变元，含 `n`{.Agda} 个自由变元的公式就被移到含 `m`{.Agda} 个变元的语境中。下面的模块固定常元的类型 `K`{.Agda}。
 <!--ja-->
 ## [代入]{.term-intro #substitution}
 
@@ -416,23 +416,23 @@ The host propositions form a truth-value object over any carrier, and so do the 
 
 ## Hyperdoctrines
 
-A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. The notion is due to Lawvere, under the name hyperdoctrine; the presentation below states every operation as a rule of the logic.
+A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a presheaf of Heyting algebras over contexts whose quantifiers are adjoint to reindexing; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
 宿主命题在任意载体上构成真值对象，层逻辑中的命题亦然；当命题可以换级时，后者构成一个经典的真值对象。
 
-## 语境谓词层
+## 语境谓词预层
 
-真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。这一概念由 Lawvere 提出，原名 hyperdoctrine；下面的表述把每个运算都写成逻辑规则。
+真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的预层，量化是重新索引的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
 
-**定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词层由以下资料构成。
+**定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
 ホストの命題は任意の台の上で真理値対象をなし、層の論理の命題も同様である。命題がリサイズできるとき、後者は古典的な真理値対象をなす。
 
 ## ハイパードクトリン
 
-真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
+真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の前層であり、その量化は再添字付けの随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
 
 **定義** (`Hyperdoctrine`{.Agda}) 定数 `K`{.Agda} に対する一階ハイパードクトリンは、次のデータからなる。
 <!--/-->
@@ -620,7 +620,7 @@ Finally, membership and equality are predicates on a context of two variables.
 <!--en-->
 **Definition** (`isBoolean`{.Agda}) A hyperdoctrine is Boolean when every predicate satisfies excluded middle, so that each `Pred n`{.Agda} is a [Boolean algebra]{.term-intro #boolean-algebra}.
 <!--zh-->
-**定义** (`isBoolean`{.Agda}) 若每个谓词都满足排中律，就称语境谓词层是布尔的，此时每个 `Pred n`{.Agda} 都是[布尔代数]{.term-intro #boolean-algebra}。
+**定义** (`isBoolean`{.Agda}) 若每个谓词都满足排中律，就称语境谓词预层是布尔的，此时每个 `Pred n`{.Agda} 都是[布尔代数]{.term-intro #boolean-algebra}。
 <!--ja-->
 **定義** (`isBoolean`{.Agda}) すべての述語が排中律を満たすとき、ハイパードクトリンはブール的であるという。このとき各 `Pred n`{.Agda} は[ブール代数]{.term-intro #boolean-algebra}である。
 <!--/-->
@@ -719,7 +719,7 @@ The connectives and falsity are interpreted by the operations of the fibre.
 <!--en-->
 The quantifiers are interpreted by the quantifiers of the hyperdoctrine; a bounded quantifier adds its guard by implication or conjunction.
 <!--zh-->
-量词由语境谓词层的量化解释；有界量词通过蕴涵或合取加上它的守卫。
+量词由语境谓词预层的量化解释；有界量词通过蕴涵或合取加上它的守卫。
 <!--ja-->
 量化子はハイパードクトリンの量化によって解釈される。有界量化子は、含意または連言によってガードを加える。
 <!--/-->
@@ -1113,7 +1113,7 @@ A few laws of the fibres follow from the fields and are used repeatedly.
 <!--en-->
 **Lemma** (`¬¬-elim`{.Agda}) In a Boolean hyperdoctrine, double negation entails the predicate. Conjoin excluded middle for `a`{.Agda}, distribute, and refute the branch `¬ a`{.Agda}.
 <!--zh-->
-**引理** (`¬¬-elim`{.Agda}) 在布尔语境谓词层中，双重否定蕴含原谓词。合取上 `a`{.Agda} 的排中律，再分配，并反驳分支 `¬ a`{.Agda}。
+**引理** (`¬¬-elim`{.Agda}) 在布尔语境谓词预层中，双重否定蕴含原谓词。合取上 `a`{.Agda} 的排中律，再分配，并反驳分支 `¬ a`{.Agda}。
 <!--ja-->
 **補題** (`¬¬-elim`{.Agda}) ブール的なハイパードクトリンでは、二重否定は元の述語を帰結する。`a`{.Agda} の排中律との連言をとり、分配して、分岐 `¬ a`{.Agda} を反駁する。
 <!--/-->
@@ -1128,7 +1128,7 @@ A few laws of the fibres follow from the fields and are used repeatedly.
 <!--en-->
 **Lemma** (`∀≡¬∃¬`{.Agda}) In a Boolean hyperdoctrine the universal quantifier is the dual of the existential.
 <!--zh-->
-**引理** (`∀≡¬∃¬`{.Agda}) 在布尔语境谓词层中，全称量化是存在量化的对偶。
+**引理** (`∀≡¬∃¬`{.Agda}) 在布尔语境谓词预层中，全称量化是存在量化的对偶。
 <!--ja-->
 **補題** (`∀≡¬∃¬`{.Agda}) ブール的なハイパードクトリンでは、全称量化は存在量化の双対である。
 <!--/-->
@@ -1193,7 +1193,7 @@ FormulaClass K ℓC = {n : ℕ} → Formula K n → Type ℓC
 <!--en-->
 **Definition** (`Morphism`{.Agda}) A morphism from `H₁`{.Agda} to `H₂`{.Agda} acts on predicates of each context. The two hyperdoctrines are opened under module names, so their operations are written `H₁._∧_`{.Agda} and `H₂._∧_`{.Agda}.
 <!--zh-->
-**定义** (`Morphism`{.Agda}) 从 `H₁`{.Agda} 到 `H₂`{.Agda} 的态射作用在每个语境的谓词上。两个语境谓词层以模块名打开，所以它们的运算写作 `H₁._∧_`{.Agda} 与 `H₂._∧_`{.Agda}。
+**定义** (`Morphism`{.Agda}) 从 `H₁`{.Agda} 到 `H₂`{.Agda} 的态射作用在每个语境的谓词上。两个语境谓词预层以模块名打开，所以它们的运算写作 `H₁._∧_`{.Agda} 与 `H₂._∧_`{.Agda}。
 <!--ja-->
 **定義** (`Morphism`{.Agda}) `H₁`{.Agda} から `H₂`{.Agda} への射は、各文脈の述語に作用する。二つのハイパードクトリンはモジュール名のもとで開くので、その演算は `H₁._∧_`{.Agda} と `H₂._∧_`{.Agda} のように書く。
 <!--/-->
@@ -1656,9 +1656,9 @@ When both hyperdoctrines are Boolean, the universal quantifier is the dual of th
 <!--zh-->
 ### 布尔纤维与初等性
 
-当两个语境谓词层都是布尔的，全称量化是存在量化的对偶，所以与存在量化交换就足够了。
+当两个语境谓词预层都是布尔的，全称量化是存在量化的对偶，所以与存在量化交换就足够了。
 
-**引理** (`∀-from-∃`{.Agda}) 在布尔语境谓词层之间，与 `∃[ ¬ a ]`{.Agda} 交换蕴涵与 `∀[ a ]`{.Agda} 交换。
+**引理** (`∀-from-∃`{.Agda}) 在布尔语境谓词预层之间，与 `∃[ ¬ a ]`{.Agda} 交换蕴涵与 `∀[ a ]`{.Agda} 交换。
 <!--ja-->
 ### ブール的なファイバーと初等性
 
@@ -1705,7 +1705,7 @@ When both hyperdoctrines are Boolean, the universal quantifier is the dual of th
 <!--en-->
 Between Boolean hyperdoctrines, the Tarski–Vaught test discharges every obligation. The module below fixes the two Boolean proofs and the test.
 <!--zh-->
-在布尔语境谓词层之间，塔斯基-沃特判别准则满足所有义务。下面的模块固定两个布尔性证明与该判别准则。
+在布尔语境谓词预层之间，塔斯基-沃特判别准则满足所有义务。下面的模块固定两个布尔性证明与该判别准则。
 <!--ja-->
 ブール的なハイパードクトリンの間では、タルスキ-ヴォート判定法がすべての義務を果たす。次のモジュールは、二つのブール性の証明と判定法を固定する。
 <!--/-->
@@ -1779,7 +1779,7 @@ An existential is the test itself; a universal uses the test at the negated body
 <!--en-->
 **Theorem** (`elementary`{.Agda}) Between Boolean hyperdoctrines, a morphism that passes the Tarski–Vaught test preserves the interpretation of every formula.
 <!--zh-->
-**定理** (`elementary`{.Agda}) 在布尔语境谓词层之间，通过塔斯基-沃特判别准则的态射保持每个公式的解释。
+**定理** (`elementary`{.Agda}) 在布尔语境谓词预层之间，通过塔斯基-沃特判别准则的态射保持每个公式的解释。
 <!--ja-->
 **定理** (`elementary`{.Agda}) ブール的なハイパードクトリンの間では、タルスキ-ヴォート判定法を満たす射はすべての論理式の解釈を保つ。
 <!--/-->
@@ -1799,7 +1799,7 @@ Substitutions (`Subst`{.Agda}, `_⟪_⟫`{.Agda}) move formulas between contexts
 <!--zh-->
 ## 小结
 
-代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) 在语境之间移动公式。真值对象 (`TruthValues`{.Agda}) 列出真值集合所提供的东西，语境谓词层 (`Hyperdoctrine`{.Agda}) 列出语境上的谓词所提供的东西：海廷代数、沿代入的重新索引，以及服从自然演绎与 Beck–Chevalley 条件的量化。公式由 `⟦_⟧`{.Agda} 解释，代入引理 (`sub-lemma`{.Agda}) 把代入变为重新索引。态射 (`Morphism`{.Agda}) 只要与公式中出现的量化交换，就保持该公式的解释 (`preserve`{.Agda}、`preservation`{.Agda})；在较弱的义务下单向地保持它 (`preserve-up`{.Agda})；在布尔语境谓词层之间，一旦通过塔斯基-沃特判别准则就保持每个公式 (`elementary`{.Agda})。因此，解释所需的结构就是语境谓词层的结构，代入就是重新索引，保持归结为与量化交换。下一章为集合论结构配上真值，并由每个结构得到一个语境谓词层。
+代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) 在语境之间移动公式。真值对象 (`TruthValues`{.Agda}) 列出真值集合所提供的东西，语境谓词预层 (`Hyperdoctrine`{.Agda}) 列出语境上的谓词所提供的东西：海廷代数、沿代入的重新索引，以及服从自然演绎与 Beck–Chevalley 条件的量化。公式由 `⟦_⟧`{.Agda} 解释，代入引理 (`sub-lemma`{.Agda}) 把代入变为重新索引。态射 (`Morphism`{.Agda}) 只要与公式中出现的量化交换，就保持该公式的解释 (`preserve`{.Agda}、`preservation`{.Agda})；在较弱的义务下单向地保持它 (`preserve-up`{.Agda})；在布尔语境谓词预层之间，一旦通过塔斯基-沃特判别准则就保持每个公式 (`elementary`{.Agda})。因此，解释所需的结构就是语境谓词预层的结构，代入就是重新索引，保持归结为与量化交换。下一章为集合论结构配上真值，并由每个结构得到一个语境谓词预层。
 <!--ja-->
 ## まとめ
 

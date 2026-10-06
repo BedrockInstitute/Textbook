@@ -660,16 +660,6 @@
       "reading_lemma": "not applicable",
       "migration_status": "allowlisted",
       "site": "src/V/CantorBernstein.lagda.md:(h-surj y (lem (C (g y)))):lem:1"
-    },
-    {
-      "module": "V.Model",
-      "definition": "V⊨ZF-fromLEM",
-      "decided_proposition": "V⊨ZF-fromLEM lem = V⊨ZF (LEM→ΩResizing lem)",
-      "classification": "resizing-bridge",
-      "supplier": "LEM→Resizing / LEM→ΩResizing",
-      "reading_lemma": "resizing equivalence",
-      "migration_status": "migrated",
-      "site": "src/V/Model.lagda.md:V⊨ZF-fromLEM lem = V⊨ZF (LEM→ΩResizing lem):lem:1"
     }
   ]
 }
