@@ -183,6 +183,7 @@
         "∀[∶]-syntax",
         "∃[]-syntax",
         "∃[∶]-syntax",
+        "∥_∥ₚ",
         "⊤"
       ],
       "Cubical.Data.Sum": [
@@ -234,6 +235,7 @@
       ],
       "Cubical.Foundations.HLevels": [
         "hProp",
+        "inhProp→isContr",
         "isOfHLevelLift",
         "isOfHLevelRespectEquiv",
         "isProp×",
@@ -241,7 +243,8 @@
         "isPropΣ",
         "isProp→",
         "isSetHProp",
-        "isSetΣSndProp"
+        "isSetΣSndProp",
+        "Π-contractDom"
       ],
       "Cubical.Foundations.Equiv": [
         "_≃_",

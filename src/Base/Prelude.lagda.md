@@ -1535,6 +1535,19 @@ open import Cubical.Data.Sigma public using ( Σ≡Prop )
 ```
 
 <!--en-->
+A proposition with a known proof has exactly one element up to paths, so it is contractible; `inhProp→isContr`{.Agda} builds the contractibility proof from the proof and the propositionhood certificate. A dependent function whose argument type is contractible carries no more information than its value at the centre: `Π-contractDom`{.Agda} sends a contractibility proof `c`{.Agda} to the equivalence between `(x : A) → B x`{.Agda} and `B (c .fst)`{.Agda} that evaluates at the centre. Together they show that a function out of a proposition with a known proof `p`{.Agda} is determined by its value at `p`{.Agda}.
+<!--zh-->
+已知证明的命题在路径意义下恰有一个元素，因而是可缩的；`inhProp→isContr`{.Agda} 由这个证明和命题性证书构造可缩性证明。参数类型可缩的依值函数所含的信息不多于它在中心处的值：`Π-contractDom`{.Agda} 把可缩性证明 `c`{.Agda} 送到 `(x : A) → B x`{.Agda} 与 `B (c .fst)`{.Agda} 之间、在中心处取值的等价。二者合起来表明，从已知证明 `p`{.Agda} 的命题出发的函数由它在 `p`{.Agda} 处的值决定。
+<!--ja-->
+証明がわかっている命題は、パスの意味でちょうど一つの要素をもつので可縮である。`inhProp→isContr`{.Agda} は、その証明と命題性の証明書から可縮性の証明を作る。引数の型が可縮な依存関数は、中心での値以上の情報をもたない。`Π-contractDom`{.Agda} は可縮性の証明 `c`{.Agda} を、`(x : A) → B x`{.Agda} と `B (c .fst)`{.Agda} の間の、中心で評価する同値へ送る。両者を合わせると、証明 `p`{.Agda} がわかっている命題からの関数は、`p`{.Agda} での値によって決まる。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.HLevels public
+  using ( inhProp→isContr; Π-contractDom )
+```
+
+<!--en-->
 ### The universe of propositions
 <!--zh-->
 ### 命题宇宙
@@ -1801,6 +1814,18 @@ import Cubical.HITs.PropositionalTruncation as PT
 open PT public
   using ( ∥_∥₁; ∣_∣₁; squash₁ )
   renaming ( rec to rec₁; map to map₁ )
+```
+
+<!--en-->
+A truncated type used as a proposition is packaged with its certificate: `∥ A ∥ₚ`{.Agda} is the element of `hProp`{.Agda} whose underlying type is `∥ A ∥₁`{.Agda}.
+<!--zh-->
+作为命题使用的截断类型要与它的证书打包在一起：`∥ A ∥ₚ`{.Agda} 是 `hProp`{.Agda} 中底层类型为 `∥ A ∥₁`{.Agda} 的元素。
+<!--ja-->
+命題として使う切り詰められた型は、その証明書とまとめておく。`∥ A ∥ₚ`{.Agda} は、基礎型が `∥ A ∥₁`{.Agda} である `hProp`{.Agda} の要素である。
+<!--/-->
+
+```agda
+open import Cubical.Functions.Logic public using ( ∥_∥ₚ )
 ```
 
 <!--en-->

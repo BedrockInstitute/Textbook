@@ -17,6 +17,7 @@
         "Base.Prelude",
         "Base.Impredicativity",
         "Base.Classical",
+        "Base.Sheaf",
         "Base.Choice",
         "FOL.Syntax",
         "FOL.ZFStructure",
@@ -350,6 +351,25 @@
         "ja": "古典論理との境界"
       },
       "human_reviewed": true
+    },
+    {
+      "id": "Base.Sheaf",
+      "title": {
+        "en": "Sheaves",
+        "zh": "层",
+        "ja": "層"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Dense and null propositions, sheaves, and the sheaf existential",
+        "zh": "稠密命题、零化命题、层与层化存在量化",
+        "ja": "稠密命題、零化命題、層と層化存在量化"
+      },
+      "human_reviewed": false
     },
     {
       "id": "Base.Choice",
