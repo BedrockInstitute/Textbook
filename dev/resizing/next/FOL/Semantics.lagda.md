@@ -12,8 +12,8 @@
 
 ```agda
 open import Base.Prelude using ( Type )
-open import FOL.ZFStructure using ( ZFStructure )
-open import FOL.Hyperdoctrine using ( TruthValues )
+open import FOL.ZFStructure using ( ZFStructure; module Semantic )
+open import FOL.Hyperdoctrine using ( TruthValues; Hyperdoctrine; wkₜ )
 ```
 
 <!--en-->
@@ -289,6 +289,42 @@ So far we have started with a formula and obtained a proposition. We can also st
 
 **定義** (`FormulaPredicate`{.Agda}) `A`{.Agda}、`K`{.Agda}、`ι`{.Agda}、`predicate`{.Agda} を与える。その論理式による表示は、アリティ、そのアリティの論理式、各添字に対応する環境、および各添字で論理式の意味が与えられた述語と等しいことの証明からなる。構成子を `presented`{.Agda} とする。
 <!--/-->
+
+```agda
+module Agree {ℓc} (K : Type ℓc) (ι : K → S) where
+  open At K ι
+  module H = Semantic 𝒮 𝒯 ι
+  private module HD = Hyperdoctrine H.hyperdoctrine
+
+  look : ∀ {n} → Vec S n → H.Env n
+  look γ i = lookup i γ
+
+  private
+    look-cons : ∀ {n} (x : S) (γ : Vec S n) → H.cons x (look γ) ≡ look (x ∷ γ)
+    look-cons x γ = funExt λ { zero → refl ; (suc i) → refl }
+
+    ev-look : ∀ {n} (t : Term K n) (γ : Vec S n) → H.⟦ t ⟧ₜ (look γ) ≡ ⟦ t ⟧ γ
+    ev-look (con c) γ = refl
+    ev-look (var i) γ = refl
+
+    ev-wk-look : ∀ {n} (t : Term K n) (x : S) (γ : Vec S n) → H.⟦ wkₜ t ⟧ₜ (H.cons x (look γ)) ≡ ⟦ t ⟧ γ
+    ev-wk-look (con c) x γ = refl
+    ev-wk-look (var i) x γ = refl
+
+  agree : ∀ {n} (φ : Formula K n) (γ : Vec S n) → HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)
+  agree (t ∈̇ u) γ = cong₂ _∈ˢ_ (ev-look t γ) (ev-look u γ)
+  agree (t ≐ u) γ = cong₂ _≈ˢ_ (ev-look t γ) (ev-look u γ)
+  agree (φ ∧̇ ψ) γ = cong₂ T._∧_ (agree φ γ) (agree ψ γ)
+  agree (φ ∨̇ ψ) γ = cong₂ T._∨_ (agree φ γ) (agree ψ γ)
+  agree (φ ⇒̇ ψ) γ = cong₂ T._⇒_ (agree φ γ) (agree ψ γ)
+  agree ⊥̇ γ = refl
+  agree (∃̇ φ) γ = cong T.∃[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
+  agree (∀̇ φ) γ = cong T.∀[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
+  agree (∀̇∈ t φ) γ = cong T.∀[_] (funExt λ x →
+    cong₂ T._⇒_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
+  agree (∃̇∈ t φ) γ = cong T.∃[_] (funExt λ x →
+    cong₂ T._∧_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
+```
 
 ```agda
 record FormulaPredicate {ℓa ℓc} (A : Type ℓa) (K : Type ℓc)
