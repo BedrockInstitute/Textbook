@@ -52,3 +52,24 @@ Both runs were made the same day, one after the other, with no other Agda proces
   - `L.Choice.InternalWellOrder`: 35.7 s, then 45.2 s; cured to 40.9 s by typing `read`'s six continuations. Its hot spots `Pack.hg` and `Pack.packAll` (about 15 s and 18 s) are inherited unchanged from main.
   - `L.Choice.StageOrders`: 1.1 s, then 3.9 s. The chapter was rewritten (sheaf-valued order data built by `∈-rec`). The remaining 2.7 s is the one-time `orderData-step` floor (S-14). This is a recorded exception.
 - **Modules at ≥ 2 % of the new tree:** InternalWellOrder 40.9 s, SatisfactionGraph 17.0, ConstructibleHull 10.9, DefinablePowerSet 10.0, CodeDomainAdequacy 9.9, NameComparison 8.9, HullCounting 7.6, CardinalSquareLaw 6.3, PinnedRecursion 5.9, Hierarchy 5.6, UniformSatisfaction 5.6, NameComparisonAdequacy 4.9 and SatisfactionClauseSemantics 4.8 s.
+
+### W6.5 restructuring outcome (2026-10-07)
+
+All pairs below were measured the same day, one run after the other, as cold `Origin` checks with `--profile=modules`.
+
+- **StageOrders.** `famStep` is sealed with the read lemma `famStep-rel` (cb5004b4). The module went from 3.9 s to about 1.7 s, so the per-module gate against main holds everywhere.
+- **P1** (24b69f96, cf46d672). Duplicated helpers now have single homes:
+  - `recΩ`, `absurd♯` and the sheaf lemmas in Base.DoubleNegationSheaf;
+  - `Path♯` and `nullPath` in V.Hierarchy;
+  - `L≡` and `nullPathL` in L.Constructible;
+  - `isL-ord` and `ordL` in L.Ordinal.Stages;
+  - `extract⟪⟫` in V.Presentation;
+  - `pair-law` in CardinalSquareLaw;
+  - `null≺` in OrderType.
+  - Net −294 overlay lines.
+- **P3** (d8442e92, 3f094c99).
+  - `abs₀` and `σ₁-up` are instances of `preservation` and `preservation-up` along the restriction morphism; SatTransfer is an instance of `Elementary`. Both live in FOL.Hyperdoctrine.
+  - **Cost.** For the whole tree, 201.2 s became 203.2 s, within noise. SkolemHull itself went from 4.4 s to 5.2 s on a warm stage; the increase is module-application overhead. That is about 1.24× main, within the gate.
+- **P4** (dcf5cc1b). `renameFo` and `renameTm` are substitutions, and `⊨-rename` comes from the substitution lemma. The pair measured 209.6 s and 207.0 s, which is neutral.
+- **P2** (one shared `AbsL` instance exported by L.Constructible) is **not adopted**. A gut test on the three heaviest consumers changed them by −0.1, +0.1 and −0.07 s, and untouched modules had a median ratio of 0.995. The approval required a measured benefit.
+- **Machine drift.** On this machine, cold totals for one tree drift by about 3 % within a session (201 s to 212 s). Compare only runs taken side by side.
