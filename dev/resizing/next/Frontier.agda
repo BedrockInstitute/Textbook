@@ -73,3 +73,7 @@ import L.Coding.SatisfactionClauseSemantics
 import L.Coding.CodeShape
 import L.Coding.FormulaRecovery
 import L.Coding.CodeSet
+import L.Choice.FiniteStageOrders
+import L.Choice.FirstIntersectionStage
+import L.Choice.CanonicalNames
+import L.Choice.StageOrders
