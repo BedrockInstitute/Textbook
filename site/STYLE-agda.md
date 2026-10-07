@@ -70,20 +70,16 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `L⊨ZFC` and `L⊨GCH` each take only `LEM (ℓ-suc ℓ)`. Refactoring
+  completed `L⊨ZFC` and `L⊨GCH` each take only `ΩResizing (ℓ-suc ℓ) ℓ`. Refactoring
   must not add an unresolved hypothesis to either theorem.
-- **Classical principles are module parameters, never axioms**. The canonical packaging:
-
-  ```agda
-  LEM : ∀ ℓ → Type (ℓ-suc ℓ)
-  LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥)
-  ```
-
-  defined once in `Base.Classical`; a module in the classical cone takes
-  `(lem : ∀ {ℓ} → LEM ℓ)` in its telescope, after the level parameters, and applies
-  it when importing other classical-cone modules
-  (`open import L.Stage {ℓ} lem using (...)`). The same pattern governs any future
-  assumption interface (set choice, resizing).
+- **Assumptions are module parameters, never axioms**. The development assumes
+  only Ω-resizing, defined once in `Base.Impredicativity`; a module that needs it
+  takes `(Ωr : ΩResizing (ℓ-suc ℓ) ℓ)` in its telescope, after the level
+  parameters, and applies it when importing other such modules
+  (`open import L.Stage {ℓ} Ωr using (...)`). The same pattern governs any future
+  assumption interface. Host excluded middle and choice principles are not
+  assumed; classical reasoning lives inside the double-negation sheaves, and
+  `make check` rejects any host `LEM` or set-choice principle.
 
 ## 2. Modules and files
 

@@ -13,8 +13,10 @@ module FOL.Absoluteness where
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ; module hPropView; _↾_ )
-open import FOL.Syntax using ( Term; con; var; Formula; ∀̇∈; ∃̇∈ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; hProp♯≡; map♯; module Connectives )
+open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Semantic )
+open import FOL.Syntax using ( Term; con; var; Formula )
 open import FOL.LevyHierarchy using
   ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈
   ; Σ₁; σ-Δ₀; σ-∃; Π₁; π-Δ₀; π-∀ )
@@ -87,15 +89,16 @@ The section works under three fixed parameters: a structure `𝒮`, a class `M` 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Single {ℓ} (𝒮 : ZFStructureₕ ℓ)
-              (M : ZFStructure.S 𝒮 → hProp ℓ)
-              (trans : hPropView.Transitive 𝒮 M) where
+module Single {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
+              (M : ZFStructure.S 𝒮 → hProp (ℓ-suc ℓ))
+              (trans : TruthView.Transitive 𝒮 (sheafTruth _) M) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
+  open Connectives {ℓ}
 ```
 
 <!--en-->
@@ -107,13 +110,13 @@ The carrier of the inner world is the Σ-type `SM`: a pair of an element of `S` 
 <!--/-->
 
 ```agda
-  SM : Type ℓ
+  SM : Type (ℓ-suc ℓ)
   SM = Σ[ x ∶ S ] (x ∈ᶜ M)
 
-  𝒮M : ZFStructureₕ ℓ
+  𝒮M : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
   𝒮M = 𝒮 ↾ M
 
-  module SemV = FOL.Semantics 𝒮
+  module SemV = FOL.Semantics 𝒮 (sheafTruth S)
 ```
 
 <!--en-->
@@ -125,7 +128,7 @@ The outer reading uses the constant interpretation `ι := (λ p → p .fst)`{.Ag
 <!--/-->
 
 ```agda
-  module SemM = FOL.Semantics 𝒮M
+  module SemM = FOL.Semantics 𝒮M (sheafTruth SM)
 
   open module V = SemV.At SM (λ p → p .fst) public
     renaming ( _⊨_ to _⊨ᵛ_ ; ⟦_⟧ to ⟦_⟧ᵛ )
@@ -161,196 +164,101 @@ The first lemma commutes lookup with projection, pointwise along the vector: rea
 <!--/-->
 
 ```agda
+  private module HV = Semantic 𝒮 (sheafTruth S) {K = SM} (λ p → p .fst)
+  private module HM = Semantic 𝒮M (sheafTruth SM) {K = SM} (λ m → m)
+  private module HVd = Hyperdoctrine HV.hyperdoctrine
+  private module HMd = Hyperdoctrine HM.hyperdoctrine
+  private module AV = SemV.Agree SM (λ p → p .fst)
+  private module AM = SemM.Agree SM (λ m → m)
+
   private
-    lookup-fst : ∀ {n} (i : Fin n) (δ : Vec SM n)
-               → lookup i (map (λ p → p .fst) δ) ≡ (lookup i δ) .fst
-    lookup-fst zero    (m ∷ δ) = refl
-    lookup-fst (suc i) (m ∷ δ) = lookup-fst i δ
-```
+    fsts : ∀ {n} → HM.Env n → HV.Env n
+    fsts δ i = δ i .fst
 
-<!--en-->
-The second lemma lifts this to terms: evaluating a term in the inner world and projecting gives its outer value under the projected environment. For a constant, both sides compute to `m .fst` by the respective interpretations `id` and `fst`, so `refl` suffices. For a variable, the outer value is a lookup into `map (λ p → p .fst) δ`, which the first lemma rewrites into the projection of the inner lookup; `sym` places the equation in the required direction. Any term is built from these two cases, so the dictionary is complete.
-<!--zh-->
-第二条引理把这一点提升到词项：在内层求值再投影，等于在投影后的环境中求值。常元情形，两侧按各自的解释 `id` 与 `fst` 都计算到 `m .fst`，`refl` 即可。变元情形，外层值是对 `map (λ p → p .fst) δ` 的查表，第一条引理把它改写为内层查表的投影；`sym` 把等式摆到所需方向。任何词项都由这两种情形生成，词典于是完备。
-<!--ja-->
-二つ目の補題はこれを項へ持ち上げる。内側で項を評価してから射影したものは、射影後の環境での外側の値に等しい。定数の場合は、それぞれの解釈 `id` と `fst` により両辺とも `m .fst` に計算され、`refl` で足りる。変数の場合は、外側の値が `map (λ p → p .fst) δ` への参照であり、最初の補題がそれを内側の参照の射影へ書き換える。`sym` は等式を必要な向きに置くためのものである。すべての項はこの二つの場合から作られるので、辞書はこれで完結である。
-<!--/-->
+    tm-fst : ∀ {n} (t : Term SM n) (δ : HM.Env n) → HV.⟦ t ⟧ₜ (fsts δ) ≡ HM.⟦ t ⟧ₜ δ .fst
+    tm-fst (con c) δ = refl
+    tm-fst (var i) δ = refl
 
-```agda
-    ⟦⟧-fst : ∀ {n} (t : Term SM n) (δ : Vec SM n)
-           → (⟦ t ⟧ᵐ δ) .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)
-    ⟦⟧-fst (con m) δ = refl
-    ⟦⟧-fst (var i) δ = sym (lookup-fst i δ)
-```
+    wk-ev : ∀ {n} (t : Term SM n) (x : S) (ρ : HV.Env n) → HV.⟦ wkₜ t ⟧ₜ (HV.cons x ρ) ≡ HV.⟦ t ⟧ₜ ρ
+    wk-ev (con c) x ρ = refl
+    wk-ev (var i) x ρ = refl
 
-<!--en-->
-## The theorem
+    cons-fst : ∀ {n} (xm : SM) (δ : HM.Env n) → fsts (HM.cons xm δ) ≡ HV.cons (xm .fst) (fsts δ)
+    cons-fst xm δ = funExt λ { zero → refl ; (suc i) → refl }
 
-Absoluteness for Δ₀ is proved by structural induction on the Δ₀ witness. The atomic and connective cases are bookkeeping: atoms go through the term lemmas of the previous section, and each connective computes the whole truth value from the parts, so equality of the parts transports to equality of the whole. The bounded universal is the case where the mathematics happens. Outward, an outer member `x` of the bound must be repackaged for the inner semantics as a member of `M`; since the bound's value lies in `M`, `x ∈ ⟦ t ⟧` together with `⟦ t ⟧ ∈ᶜ M` yields exactly `x ∈ᶜ M` by transitivity. The reverse direction needs only the projection. The bounded existential is the dual argument, carried out under propositional truncation. Transitivity is used when the proof must turn a bare outer element into an inner element: in the inner-to-outer direction for the bounded universal, and in the outer-to-inner direction for the bounded existential.
-<!--zh-->
-## 定理
+    inM : ∀ {n} (t : Term SM n) (δ : HM.Env n) (x : S)
+        → ⟨ x ∈ˢ HV.⟦ wkₜ t ⟧ₜ (HV.cons x (fsts δ)) ⟩♯ → x ∈ᶜ M
+    inM t δ x hx = trans (subst (λ s → ⟨ x ∈ˢ s ⟩♯) (wk-ev t x (fsts δ) ∙ tm-fst t δ) hx)
+                         (HM.⟦ t ⟧ₜ δ .snd)
 
-Δ₀ 的绝对性由对 Δ₀ 见证的结构归纳证明。原子与联结词情形只是记账：原子情形使用前节的词项引理，每个联结词由部分的真值算出整体的真值，因此部分相等会传递到整体相等。有界全称才是数学发生的地方。向外时，界的外层元素 `x` 必须重新包装成 `M` 的元素交给内层语义；由于界的取值属于 `M`，`x ∈ ⟦ t ⟧` 配上 `⟦ t ⟧ ∈ᶜ M` 经传递性正好给出 `x ∈ᶜ M`。反向只需投影。有界存在是对偶论证，在命题截断之下进行。当证明必须把裸的外层元素变成内层元素时才使用传递性：对有界全称是从内到外的方向，对有界存在则是从外到内的方向。
-<!--ja-->
-## Δ₀ 絶対性定理
+    lookup-map : ∀ {n} (δ : Vec SM n) → fsts (AM.look δ) ≡ AV.look (map (λ p → p .fst) δ)
+    lookup-map δ = funExt λ i → go i δ
+      where
+      go : ∀ {n} (i : Fin n) (δ : Vec SM n) → lookup i δ .fst ≡ lookup i (map (λ p → p .fst) δ)
+      go zero    (m ∷ δ) = refl
+      go (suc i) (m ∷ δ) = go i δ
 
-Δ₀ の絶対性は、Δ₀ の証拠についての構造的帰納法で証明する。原子と結合子の場合は帳簿づけにすぎない。原子の場合は前節の項の補題を使い、各結合子は部分の真理値から全体の真理値を計算するので、部分の等しさが全体の等しさに伝わる。数学が起きるのは有界全称の場合である。外向きには、界の外側の要素 `x` を `M` の要素として内側の意味論に引き渡すための束ね直しが必要である。界の値が `M` に属するので、`x ∈ ⟦ t ⟧` と `⟦ t ⟧ ∈ᶜ M` から推移性によってちょうど `x ∈ᶜ M` が得られる。逆向きは射影だけで済む。有界存在はその双対で、命題の切断のもとで行われる。推移性が使われるのは、外側の裸の要素を内側の要素に直す必要があるときである。有界全称では内側から外側への方向、有界存在では外側から内側への方向に当たる。
-<!--/-->
+  restrict : Morphism HV.hyperdoctrine HM.hyperdoctrine
+  restrict = record
+    { act    = λ p δ → p (fsts δ)
+    ; act-[] = λ a σ → funExt λ δ → cong a (funExt λ i → tm-fst (σ i) δ)
+    ; act-⊤  = refl
+    ; act-⊥  = refl
+    ; act-∧  = λ a b → refl
+    ; act-∨  = λ a b → refl
+    ; act-⇒  = λ a b → refl
+    ; act-∈  = refl
+    ; act-≈  = refl }
 
-<!--en-->
-The statement is a path of truth values, not a mere implication: for every Δ₀ witness `d` certifying `φ` and every environment `δ` into `SM`, inner satisfaction `δ ⊨ᵐ φ` is equal, as a type, to outer satisfaction under the projected environment. In the atomic cases the term lemma evaluates both sides: `∈` reads the structure field `_∈ˢ_`, `≐` reads `_≈ˢ_`, and `cong₂` moves the equality of the two term values through the relation. On the connectives `∧̇`, `∨̇` and `⇒̇` the semantics is by `∧`, `∨` and `⇒`, so `abs₀` on the two subwitnesses, fed to `cong₂`, is the whole case: these operations are functions, hence preserve equality.
-<!--zh-->
-定理陈述的是真值的路径，而不仅是蕴涵：对每条证明 `φ` 是 Δ₀ 的见证 `d` 及指向 `SM` 的每个环境 `δ`，内层满足 `δ ⊨ᵐ φ` 作为类型等于投影后环境下的外层满足。原子情形中，词项引理对两侧求值：`∈` 读结构字段 `_∈ˢ_`，`≐` 读 `_≈ˢ_`，`cong₂` 把两个词项值的相等沿关系搬运。联结词 `∧̇`、`∨̇`、`⇒̇` 的语义分别是 `∧`、`∨`、`⇒`，因此把 `abs₀` 作用于两个子见证、再交给 `cong₂`，即是整个情形：这些运算是函数，因而保持相等。
-<!--ja-->
-定理の主張は、単なる含意ではなく真理値のパスである。`φ` が Δ₀ であることを証明する証拠 `d` と `SM` への環境 `δ` のそれぞれに対して、内側の充足 `δ ⊨ᵐ φ` は、型として、射影後の環境での外側の充足と等しくなる。原子の場合、項の補題が両辺を評価する。`∈` は構造のフィールド `_∈ˢ_` を読み、`≐` は `_≈ˢ_` を読み、`cong₂` が二つの項の値の等しさを関係に沿って運ぶ。結合子 `∧̇`、`∨̇`、`⇒̇` の意味論は `∧`、`∨`、`⇒` なので、二つの部分証拠に `abs₀` を適用して `cong₂` に渡すことが場合全体になる。これらの演算は関数であり、等しさを保つからである。
-<!--/-->
+  private
+    open Morphism restrict using ( Obligation; preservation; UpObligation; exact→up; preservation-up )
 
-```agda
-  abs₀ : ∀ {n} {φ : Formula SM n} → Δ₀ φ → (δ : Vec SM n)
-       → (δ ⊨ᵐ φ) ≡ ((map (λ p → p .fst) δ) ⊨ᵛ φ)
-  abs₀ (δ-∈ {t = t} {u}) δ = cong₂ _∈ˢ_ (⟦⟧-fst t δ) (⟦⟧-fst u δ)
-  abs₀ (δ-≐ {t = t} {u}) δ = cong₂ _≈ˢ_ (⟦⟧-fst t δ) (⟦⟧-fst u δ)
-  abs₀ (δ-∧ d e) δ = cong₂ _∧_ (abs₀ d δ) (abs₀ e δ)
-```
+    Δ₀-obligation : ∀ {n} {φ : Formula SM n} → Δ₀ φ → Obligation φ
+    Δ₀-obligation δ-∈ = tt*
+    Δ₀-obligation δ-≐ = tt*
+    Δ₀-obligation (δ-∧ d e) = Δ₀-obligation d , Δ₀-obligation e
+    Δ₀-obligation (δ-∨ d e) = Δ₀-obligation d , Δ₀-obligation e
+    Δ₀-obligation (δ-⇒ d e) = Δ₀-obligation d , Δ₀-obligation e
+    Δ₀-obligation δ-⊥ = tt*
+    Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+      where
+      B : HVd.Pred _
+      B = HVd.bound t HVd.⇒ HVd.⟦ φ ⟧
+      fwd : (δ : HM.Env _) → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯ → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯
+      fwd δ h xm = subst (λ r → ⟨ B r ⟩♯) (sym (cons-fst xm δ)) (h (xm .fst))
+      bwd : (δ : HM.Env _) → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯
+      bwd δ h x hx = subst (λ r → ⟨ B r ⟩♯) (cons-fst (x , inM t δ x hx) δ) (h (x , inM t δ x hx)) hx
+    Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+      where
+      C : HVd.Pred _
+      C = HVd.bound t HVd.∧ HVd.⟦ φ ⟧
+      fwd : (δ : HM.Env _) → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯ → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯
+      fwd δ = map♯ λ w → (w .fst , inM t δ (w .fst) (w .snd .fst))
+        , subst (λ r → ⟨ C r ⟩♯) (sym (cons-fst (w .fst , inM t δ (w .fst) (w .snd .fst)) δ)) (w .snd)
+      bwd : (δ : HM.Env _) → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯
+      bwd δ = map♯ λ w → w .fst .fst , subst (λ r → ⟨ C r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
 
-<!--en-->
-Absurdity needs no work: `δ-⊥` gives `⊥` on both sides, so the required path is `refl`. What remains are the two bounded quantifiers, where the ranges `⟦ t ⟧` live in the outer world but the inner quantification runs over pairs of a value with its membership evidence in `M`. The next blocks unpack one direction at a time.
-<!--zh-->
-荒谬无需工作：`δ-⊥` 两侧都是 `⊥`，所需路径即 `refl`。剩下的是两个有界量词：其范围 `⟦ t ⟧` 生活在外层世界，而内层量化遍历的是「值配上其属于 `M` 的证据」的对。下面的分块逐个方向展开。
-<!--ja-->
-矛盾には仕事がない。`δ-⊥` では両辺とも `⊥` であり、必要なパスは `refl` である。残るのは二つの有界量化子である。その範囲 `⟦ t ⟧` は外側の世界に住み、一方、内側の量化は「値と、その `M` への所属の証拠」の対を走査する。次のブロックで一方向ずつ展開する。
-<!--/-->
+    Σ₁-obligation : ∀ {n} {φ : Formula SM n} → Σ₁ φ → UpObligation φ
+    Σ₁-obligation (σ-Δ₀ d) = exact→up _ (Δ₀-obligation d)
+    Σ₁-obligation (σ-∃ {φ = φ} s) = Σ₁-obligation s , λ δ →
+      map♯ λ w → w .fst .fst , subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
 
-```agda
-  abs₀ (δ-∨ d e) δ = cong₂ _∨_ (abs₀ d δ) (abs₀ e δ)
-  abs₀ (δ-⇒ d e) δ = cong₂ _⇒_ (abs₀ d δ) (abs₀ e δ)
-  abs₀ δ-⊥ δ = refl
-  abs₀ (δ-∀∈ {t = t} {φ = φ} d) δ = ⇔toPath fwd bwd
-    where
-```
+  opaque
+    abs₀ : ∀ {n} {φ : Formula SM n} → Δ₀ φ → (δ : Vec SM n)
+         → (δ ⊨ᵐ φ) ≡ ((map (λ p → p .fst) δ) ⊨ᵛ φ)
+    abs₀ {φ = φ} d δ =
+        sym (AM.agree φ δ)
+      ∙ sym (cong (λ h → h (AM.look δ)) (preservation Δ₀ Δ₀-obligation d))
+      ∙ cong HVd.⟦ φ ⟧ (lookup-map δ)
+      ∙ AV.agree φ (map (λ p → p .fst) δ)
 
-<!--en-->
-For `∀̇∈`, both directions are packaged by `⇔toPath` into one path. Two abbreviations are set up first: `tm` is the inner value of the bounding term, and `p` is the term lemma `tm .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` specialized to it, the bridge between the inner range (a pair) and the outer range (its first projection).
-<!--zh-->
-对 `∀̇∈`，两个方向由 `⇔toPath` 打包成一条路径。先做两个缩写：`tm` 是界定词项的内层取值，`p` 是词项引理 `tm .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` 在其上的特化，即内层范围 (一个对) 与外层范围 (其第一投影) 之间的桥。
-<!--ja-->
-`∀̇∈` では、両方向が `⇔toPath` によって一つのパスにまとめられる。まず二つの略記を用意する。`tm` は範囲を定める項の内側での値で、`p` は項の補題 `tm .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` をそれに特化したものであり、内側の範囲 (対) と外側の範囲 (その第一射影) を結ぶ橋である。
-<!--/-->
-
-```agda
-    tm : SM
-    tm = ⟦ t ⟧ᵐ δ
-    p : tm .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)
-    p = ⟦⟧-fst t δ
-    fwd : ⟨ δ ⊨ᵐ (∀̇∈ t φ) ⟩ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ (∀̇∈ t φ) ⟩
-```
-
-<!--en-->
-The forward direction takes an inner verifier `h` and must supply, for each outer `x` with `x ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)`, the body's outer truth. Here `x` is a bare element, not a member of `M`, so it must first be repackaged. The transport along `sym p` moves the membership evidence to the inner range `tm .fst`, and then transitivity applies: `x ∈ tm .fst` together with `tm .fst ∈ᶜ M` gives `x ∈ᶜ M`, so `xm := x , trans hx' (tm .snd)` is a legitimate inner element. Running `h` at `xm` gives the inner truth of the body, and the induction hypothesis `abs₀ d (xm ∷ δ)` transports it outward. This is the only step of the whole induction that consumes the hypothesis `trans`.
-<!--zh-->
-正向取内层的验证者 `h`，须对每个满足 `x ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` 的外层 `x` 给出母式的外层真值。这里的 `x` 只是裸元素而非 `M` 的元素，必须先重新包装。沿 `sym p` 的传输把成员关系证据搬到内层范围 `tm .fst`，随后传递性生效：`x ∈ tm .fst` 配上 `tm .fst ∈ᶜ M` 得到 `x ∈ᶜ M`，于是 `xm := x , trans hx' (tm .snd)` 是合法的内层元素。在 `xm` 处运行 `h` 得到母式的内层真值，归纳假设 `abs₀ d (xm ∷ δ)` 再把它运到外层。整条归纳中唯有这一步使用前提 `trans`。
-<!--ja-->
-順方向は内側の検証者 `h` を受け取り、`x ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` を満たす各外側の `x` に対して母式の外側の真理値を与えなければならない。ここで `x` は `M` の要素ではなく素の要素なので、まず束ね直しが必要である。`sym p` に沿った輸送が所属の証拠を内側の範囲 `tm .fst` へ移し、次いで推移性が働く。`x ∈ tm .fst` と `tm .fst ∈ᶜ M` から `x ∈ᶜ M` が得られ、したがって `xm := x , trans hx' (tm .snd)` は正当な内側の要素である。`xm` で `h` を実行すると母式の内側の真理値が得られ、帰納仮定 `abs₀ d (xm ∷ δ)` がそれを外側へ運ぶ。帰納全体を通して前提 `trans` を消費するのは、この一段階だけである。
-<!--/-->
-
-```agda
-    fwd h x hx =
-      let hx' = subst (λ s → ⟨ x ∈ˢ s ⟩) (sym p) hx
-          xm  = x , trans hx' (tm .snd)
-      in subst ⟨_⟩ (abs₀ d (xm ∷ δ)) (h xm hx')
-    bwd : ⟨ (map (λ p → p .fst) δ) ⊨ᵛ (∀̇∈ t φ) ⟩ → ⟨ δ ⊨ᵐ (∀̇∈ t φ) ⟩
-```
-
-<!--en-->
-The backward direction runs the other way: an outer verifier `g` quantifies over bare elements, while the inner clause expects a pair `xm` with its membership evidence attached. The projection `xm .fst` is the outer element, and the term lemma transports its membership from `tm .fst` to `⟦ t ⟧ᵛ (map (λ p → p .fst) δ)`, exactly the form `g` expects. Calling `g` yields outer truth, and `abs₀ d (xm ∷ δ)` transported along `sym` brings it back inside. This direction needs no transitivity: the pair `xm` arrives with its evidence attached.
-<!--zh-->
-反向沿另一方向进行：外层验证者 `g` 遍历裸元素，而内层子句期待一个自带成员关系证据的对 `xm`。投影 `xm .fst` 是外层元素，词项引理把其成员关系从 `tm .fst` 运到 `⟦ t ⟧ᵛ (map (λ p → p .fst) δ)`，恰是 `g` 期待的形式。调用 `g` 得到外层真值，`abs₀ d (xm ∷ δ)` 再沿 `sym` 运回内层。这一方向不需要传递性：对 `xm` 是带着证据到达的。
-<!--ja-->
-逆方向は逆向きに進む。外側の検証者 `g` は素の要素を走査し、内側の節は所属の証拠を伴う対 `xm` を期待する。射影 `xm .fst` が外側の要素であり、項の補題がその所属を `tm .fst` から `⟦ t ⟧ᵛ (map (λ p → p .fst) δ)` へ運ぶ。これはちょうど `g` が期待する形である。`g` を呼び出せば外側の真理値が得られ、`abs₀ d (xm ∷ δ)` を `sym` に沿って運ぶことで内側へ戻す。この方向に推移性は不要である。対 `xm` は証拠を伴って届くからである。
-<!--/-->
-
-```agda
-    bwd g xm hxm =
-      subst ⟨_⟩ (sym (abs₀ d (xm ∷ δ)))
-            (g (xm .fst) (subst (λ s → ⟨ xm .fst ∈ˢ s ⟩) p hxm))
-  abs₀ (δ-∃∈ {t = t} {φ = φ} d) δ = ⇔toPath fwd bwd
-    where
-```
-
-<!--en-->
-The existential case `∃̇∈` mirrors the universal one, with one structural difference: satisfaction of an existential is defined as a join over the carrier, the least truth value above all the per-element contributions, and a join of truncated statements lives under propositional truncation, so both directions operate via `map₁`. The same abbreviations `tm` and `p` are in scope; the mathematics of repacking witnesses through the range is identical.
-<!--zh-->
-存在情形 `∃̇∈` 镜像全称情形，仅有一处结构差异：存在量词的满足定义为载体上的上确界，即盖过所有逐元素贡献的最小真值，而被截断命题的上确界生活在命题截断之下，因此两个方向都经 `map₁` 运作。缩写 `tm` 与 `p` 同样在作用域内；把见证经范围重新包装的数学与全称情形完全相同。
-<!--ja-->
-存在の場合 `∃̇∈` は全称の場合を写し取るが、構造上の違いが一つある。存在量化子の充足は台の上の上限、すなわち要素ごとの寄与すべてを覆う最小の真理値として定義され、切断された命題の上限は命題的切り詰めの下に住むため、両方向とも `map₁` を通して動く。略記 `tm` と `p` は同じくスコープにあり、範囲を通して証拠を束ね直す数学は全称の場合と同一である。
-<!--/-->
-
-```agda
-    tm : SM
-    tm = ⟦ t ⟧ᵐ δ
-    p : tm .fst ≡ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ)
-    p = ⟦⟧-fst t δ
-    fwd : ⟨ δ ⊨ᵐ (∃̇∈ t φ) ⟩ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ (∃̇∈ t φ) ⟩
-```
-
-<!--en-->
-Forward, a truncated inner witness is a triple: an inner element `xm` in the range, its membership evidence, and the body's inner truth. The map sends it to `xm .fst`, transports the membership outward along `p` into the shape `⟨ xm .fst ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ) ⟩`, and transports the body's truth outward through the induction hypothesis `abs₀ d (xm ∷ δ)`. The witness itself is used only inside the truncation, never extracted.
-<!--zh-->
-正向，截断下的内层见证是一个三元组：范围内的内层元素 `xm`、其成员关系证据、母式的内层真值。map 把它送到 `xm .fst`，沿 `p` 把成员关系运到外层，成为 `⟨ xm .fst ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ) ⟩` 的形状，再经归纳假设 `abs₀ d (xm ∷ δ)` 把母式真值运到外层。见证本身只在截断之内使用，从不被提取。
-<!--ja-->
-順方向では、切断された内側の証拠は三つ組である。範囲内の内側の要素 `xm`、その所属の証拠、そして母式の内側の真理値である。map はこれを `xm .fst` に送り、`p` に沿って所属を外側へ運んで `⟨ xm .fst ∈ˢ ⟦ t ⟧ᵛ (map (λ p → p .fst) δ) ⟩` の形にし、さらに帰納仮定 `abs₀ d (xm ∷ δ)` を通して母式の真理値を外側へ運ぶ。証拠そのものが取り出されることはなく、切断の内側でだけ使われる。
-<!--/-->
-
-```agda
-    fwd = map₁ λ { (xm , hxm , hφ) →
-            xm .fst
-          , subst (λ s → ⟨ xm .fst ∈ˢ s ⟩) p hxm
-          , subst ⟨_⟩ (abs₀ d (xm ∷ δ)) hφ }
-    bwd : ⟨ (map (λ p → p .fst) δ) ⊨ᵛ (∃̇∈ t φ) ⟩ → ⟨ δ ⊨ᵐ (∃̇∈ t φ) ⟩
-```
-
-<!--en-->
-Backward, an outer witness is a triple of a bare element `x`, its membership in the outer range, and the body's outer truth. The transport along `sym p` pulls the membership to the inner range, transitivity then certifies `x ∈ᶜ M` so that `xm` is an inner element, and the body's truth is transported inward through `sym (abs₀ d (xm ∷ δ))`. The truncated output is again assembled by `map₁`, so no choice principle is invoked anywhere: the two bounded-quantifier cases hold with merely-inhabited witnesses on both sides.
-<!--zh-->
-反向，外层见证是三元组：裸元素 `x`、其在外层范围中的成员关系、母式的外层真值。沿 `sym p` 的传输把成员关系拉回内层范围，传递性随后证明 `x ∈ᶜ M`，使 `xm` 成为内层元素，母式真值再经 `sym (abs₀ d (xm ∷ δ))` 运入内层。截断的输出同样由 `map₁` 组装，因此全程未使用任何选择公理：两个有界量词情形在两侧都只以仅要求存在的见证成立。
-<!--ja-->
-逆方向では、外側の証拠は三つ組である。素の要素 `x`、外側の範囲での所属、そして母式の外側の真理値である。`sym p` に沿う輸送が所属を内側の範囲へ引き戻し、推移性が続いて `x ∈ᶜ M` を証明するので `xm` は内側の要素となり、母式の真理値は `sym (abs₀ d (xm ∷ δ))` を通して内側へ運ばれる。切断された出力はやはり `map₁` で組み立てられるため、どこでも選択公理は使われない。二つの有界量化子の場合は、両側とも単に inhabited な証拠で成立する。
-<!--/-->
-
-```agda
-    bwd = map₁ λ { (x , hx , hφ) →
-            let hx' = subst (λ s → ⟨ x ∈ˢ s ⟩) (sym p) hx
-                xm  = x , trans hx' (tm .snd)
-            in xm , hx' , subst ⟨_⟩ (sym (abs₀ d (xm ∷ δ))) hφ }
-```
-
-<!--en-->
-## Σ₁ upward, Π₁ downward
-
-Beyond Δ₀, absoluteness becomes one-directional, and the directions are dual: a Σ₁ formula true inside is true outside, while a Π₁ formula true outside is true inside. The asymmetry comes from quantifier variance. A Σ₁ witness may be built by any finite string of unbounded existentials over a Δ₀ core, and an inner existential witness travels outward through `fst`{.Agda}. A Π₁ witness may likewise be built by unbounded universals, and an outer verifier is specialized, at each step, to `fst`{.Agda} of an inner element. No additional appeal to transitivity occurs in these unbounded steps; the Δ₀ base of each induction still rests on the absoluteness theorem, and hence on the transitivity hypothesis.
-<!--zh-->
-## Σ₁ 向上，Π₁ 向下
-
-越出 Δ₀ 之外，绝对性变成单向的，且两个方向对偶：内层为真的 Σ₁ 公式在外层为真，外层为真的 Π₁ 公式在内层为真。不对称源于量词的变异性。Σ₁ 见证可以在 Δ₀ 核之上由任意有限串的无界存在量词构造，内层的存在见证经 `fst`{.Agda} 送到外层。Π₁ 见证同样可由无界全称构造，外层验证者在每一步被特化到内层元素的 `fst`{.Agda} 上。这些无界步骤不再使用传递性；但每条归纳的 Δ₀ 基础仍依赖绝对性定理，因而依赖传递性前提。
-<!--ja-->
-## Σ₁ は上向き、Π₁ は下向き
-
-Δ₀ の外に出ると、絶対性は一方向になるが、その二方向は双対である。内側で真な Σ₁ 論理式は外側でも真であり、外側で真な Π₁ 論理式は内側でも真である。この非対称は量化子の変異から来る。Σ₁ の証拠は Δ₀ の核の上に、任意の有限個の無制限存在量化子の連なりで作られ得て、内側の存在の証拠は `fst`{.Agda} を通して外側へ渡る。Π₁ の証拠も同様に無制限の全称量化子で作られ得て、外側の検証者は各段階で内側の要素の `fst`{.Agda} に特殊化される。これらの無制限の段階で推移性がさらに使われることはない。ただし、それぞれの帰納の Δ₀ の基底は絶対性定理に、ひいては推移性の仮定に依存する。
-<!--/-->
-
-<!--en-->
-In the Δ₀ base case, `abs₀ d δ` is a path between the inner and outer truth values, so `subst` carries a proof of the inner truth value along that path. No propositional truncation is introduced in this base case. The Σ₁ case `σ-∃` is an unbounded existential over the carrier, and its satisfaction is a truncated join, so `map₁` acts on a truncated pair: an inner witness `xm` with the body's inner truth `h` is sent to the outer element `xm .fst`, and the recursive call `σ₁-up s (xm ∷ δ) h` extends the environment with the full pair, keeping the witness inside until the base case discards the wrapper.
-<!--zh-->
-在 Δ₀ 基础情形中，`abs₀ d δ` 是内外真值之间的路径，`subst` 沿这条路径把内层真值的证明传输到外层。这个基础情形本身不引入命题截断。Σ₁ 情形 `σ-∃` 是载体上的无界存在，其满足是命题截断下的上确界，因此 `map₁` 作用于截断的对：内层见证 `xm` 配上母式的内层真值 `h`，被送到外层元素 `xm .fst`，而递归调用 `σ₁-up s (xm ∷ δ) h` 用完整的对扩展环境，让见证在内层保留到基础情形丢弃包装为止。
-<!--ja-->
-Δ₀ の基底の場合、`abs₀ d δ` は内側と外側の真理値を結ぶパスであり、`subst` は内側の真理値の証明をそのパスに沿って外側へ輸送する。この基底の場合そのものは命題的切り詰めを導入しない。Σ₁ の場合 `σ-∃` は台の上の無制限の存在量化であり、その充足は命題的切り詰めのもとでの上限なので、`map₁` が切断された対に作用する。内側の証拠 `xm` と母式の内側の真理値 `h` の対は、外側の要素 `xm .fst` に送られ、再帰呼び出し `σ₁-up s (xm ∷ δ) h` は対全体で環境を拡張して、基底の場合が包みを捨てるまで証拠を内側に保つ。
-<!--/-->
-
-```agda
   σ₁-up : ∀ {n} {φ : Formula SM n} → Σ₁ φ → (δ : Vec SM n)
-        → ⟨ δ ⊨ᵐ φ ⟩ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩
-  σ₁-up (σ-Δ₀ d) δ = subst ⟨_⟩ (abs₀ d δ)
-  σ₁-up (σ-∃ s)  δ = map₁ λ { (xm , h) → xm .fst , σ₁-up s (xm ∷ δ) h }
+        → ⟨ δ ⊨ᵐ φ ⟩♯ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯
+  σ₁-up {φ = φ} s δ h =
+    subst ⟨_⟩♯ (AV.agree φ (map (λ p → p .fst) δ))
+      (subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (lookup-map δ)
+        (preservation-up Σ₁ Σ₁-obligation s (AM.look δ)
+          (subst ⟨_⟩♯ (sym (AM.agree φ δ)) h)))
 
   π₁-down : ∀ {n} {φ : Formula SM n} → Π₁ φ → (δ : Vec SM n)
 ```
@@ -364,8 +272,8 @@ The downward law is its mirror. The Δ₀ case transports along `sym (abs₀ d �
 <!--/-->
 
 ```agda
-          → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩ → ⟨ δ ⊨ᵐ φ ⟩
-  π₁-down (π-Δ₀ d) δ = subst ⟨_⟩ (sym (abs₀ d δ))
+          → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯ → ⟨ δ ⊨ᵐ φ ⟩♯
+  π₁-down (π-Δ₀ d) δ = subst ⟨_⟩♯ (sym (abs₀ d δ))
   π₁-down (π-∀ s)  δ h xm = π₁-down s (xm ∷ δ) (h (xm .fst))
 ```
 </div>

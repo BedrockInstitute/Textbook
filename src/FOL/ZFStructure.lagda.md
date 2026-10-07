@@ -13,6 +13,8 @@ module FOL.ZFStructure where
 
 ```agda
 open import Base.Prelude
+open import Base.DoubleNegationSheaf
+  using ( Ω♯; ⟨_⟩♯; isSetHProp♯; hProp♯≡; ∣_∣♯; rec♯; module Connectives )
 open import FOL.Syntax using ( Term; con; var )
 open import FOL.Hyperdoctrine
   using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine )
@@ -287,6 +289,22 @@ The quantifiers are the Prelude's quantifications over the carrier.
   ; ∃-elim = λ {c = c} f → rec₁ ⟨ c ⟩isProp (λ p → f (p .fst) (p .snd))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f
   }
+```
+
+```agda
+sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯ ℓ) (ℓ-suc ℓ)
+sheafTruth {ℓ} S = record
+  { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
+  ; Ω-ext = hProp♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
+  ; ⊤-in = tt* ; ⊥-out = ⊥*-rec ; ∧-in = _,_ ; ∧-fst = λ p → p .fst ; ∧-snd = λ p → p .snd
+  ; ∨-inl = λ a → ∣ inl a ∣♯ ; ∨-inr = λ b → ∣ inr b ∣♯
+  ; ∨-elim = λ {c = c} f g → rec♯ (c .fst) (c .snd) (⊎-rec f g)
+  ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
+  ; ∃[_] = λ f → ∃̃[ x ∶ S ] f x ; ∀[_] = λ f → ∀̃[ x ∶ S ] f x
+  ; ∃-intro = λ x fx → ∣ x , fx ∣♯
+  ; ∃-elim = λ {c = c} f → rec♯ (c .fst) (c .snd) (λ p → f (p .fst) (p .snd))
+  ; ∀-intro = λ f → f ; ∀-elim = λ f → f }
+  where open Connectives {ℓ}
 ```
 
 <!--en-->

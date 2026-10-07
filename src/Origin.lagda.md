@@ -29,11 +29,13 @@ Bedrock develops machine-checked set theory in Cubical Agda, as groundwork for q
 
 The guiding choice is to express mathematics in the host language wherever possible, using a deeply embedded first-order language when formulas themselves are the objects of study. Cubical type theory also lets us construct the cumulative hierarchy as a higher inductive type. This is a choice of mathematical foundation, not a claim that the metatheory is weaker than the theories it studies.
 
-Classical logic enters only where it is needed. The metatheory assumes neither excluded middle nor a choice principle; beyond Cubical Agda, its one principle is the resizing of propositions. Theorem 0 shows that this suffices for excluded middle to hold inside the logic of null propositions, the propositions that are sheaves for double negation. The theorems about 𝐿 below still receive excluded middle as an explicit parameter.
+Classical logic is not assumed here; it is found. The metatheory takes neither excluded middle nor any choice principle. Beyond Cubical Agda its single principle is [Ω-resizing]{.term-ref #proposition-universe-resizing}: the propositions of a universe have a copy in the universe below. Among the [null propositions]{.term-ref #null-proposition}, the propositions that are sheaves for double negation, this one principle already makes logic classical. The cumulative hierarchy is built from such sheaves, so the set theory it carries is classical, while every proof about it stays constructive. Choice is found in the same way: it holds in the constructible universe, although nothing like it is assumed outside.
 
 Beyond this first goal lie questions about forcing, inner models and the structure of 𝑉. They motivate the project, but are not results claimed by this book. The purpose is to provide verified groundwork for those questions.
 
 ## Milestones
+
+All four results are proved from Ω-resizing alone.
 <!--zh-->
 ## 前言
 
@@ -41,11 +43,13 @@ Bedrock 在 Cubical Agda 中形式化构建集合论，并以机器检验其证�
 
 这项工作的基本选择，是尽可能用宿主语言表达数学，只在公式本身成为研究对象时使用深嵌入的一阶语言。立方类型论还允许我们把累积层级构造为高阶归纳类型。这是一种数学基础的选择，并不声称元理论比所研究的理论更弱。
 
-经典逻辑只在需要之处进入。元理论既不假设排中律，也不假设任何选择原理；在 Cubical Agda 之外，它唯一的原理是命题换级。定理 0 表明，这已足以使排中律在零化命题的逻辑内部成立，零化命题就是对双重否定为层的命题。下面关于 𝐿 的定理仍把排中律作为显式参数接受。
+在这里，经典逻辑不是被假设的，而是被找到的。元理论既不假设排中律，也不假设任何选择原理。在 Cubical Agda 之外，它唯一的原理是[命题宇宙换级]{.term-ref #proposition-universe-resizing}：一个宇宙中的命题在下一层宇宙中有其副本。在[零化命题]{.term-ref #null-proposition}，也就是对双重否定为层的命题之中，单凭这一条原理，逻辑就已经是经典的。累积层级由这样的层搭建，因此它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。选择也以同样的方式被找到：它在可构造宇宙中成立，尽管在外部没有假设任何类似的原理。
 
 越过首个目标，还有关于力迫、内模型和 𝑉 的结构的问题。它们是项目的动力，而不是本书已经宣告的成果。我们的目的，是为这些探问提供经过验证的根基。
 
 ## 里程碑
+
+以下四项成果都只从命题宇宙换级证得。
 <!--ja-->
 ## 前書き
 
@@ -53,58 +57,57 @@ Bedrock は Cubical Agda で機械検証された集合論を展開し、集合�
 
 基本方針は、できる限りホスト言語で数学を表現し、式自体が研究対象となる場合に深く埋め込まれた一階言語を使うことである。また、立方型理論では累積階層を高階帰納型として構成できる。これは数学的基礎の選択であり、メタ理論が研究対象の理論より弱いという主張ではない。
 
-古典論理は必要な箇所でだけ入る。メタ理論は排中律も選択原理も仮定せず、Cubical Agda に加える唯一の原理は命題のリサイズである。定理 0 は、これだけで零化命題、すなわち二重否定について層である命題の論理の内部で排中律が成り立つことを示す。以下の 𝐿 についての定理は、なお排中律を明示的な引数として受け取る。
+ここでは、古典論理は仮定されるのではなく、見いだされる。メタ理論は排中律も選択原理も仮定しない。Cubical Agda に加える唯一の原理は[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}であり、ある宇宙の命題は一つ下の宇宙に写しをもつ。[零化命題]{.term-ref #null-proposition}、すなわち二重否定について層である命題の中では、この一つの原理だけで論理はすでに古典的になる。累積階層はそのような層から組み立てられるので、それが担う集合論は古典的であり、しかもそれについての証明はすべて構成的なままである。選択も同じように見いだされる。外側では選択に類するものを何も仮定しないにもかかわらず、選択は構成可能宇宙の中で成り立つ。
 
 最初の目標の先には、強制、内部モデル、𝑉 の構造についての問いがある。それらはプロジェクトの動機であって、本書ですでに得られた成果ではない。目指すのは、これらの問いに検証された土台を与えることである。
 
 ## マイルストーン
+
+以下の四つの成果は、すべて命題宇宙リサイズだけから証明される。
 <!--/-->
 
 <!--en-->
-**Theorem 0** Assuming `ΩResizing`{.Agda}, every truth value of the logic of null propositions satisfies excluded middle and double-negation elimination.
+**Theorem 0** Excluded middle holds internally: in the logic of null propositions, every truth value is either true or false.
 <!--zh-->
-**定理0** 假设 `ΩResizing`{.Agda}，零化命题逻辑的每个真值都满足排中律与双重否定消去。
+**定理0** 排中律在内部成立：在零化命题的逻辑中，每个真值非真即假。
 <!--ja-->
-**定理0** `ΩResizing`{.Agda} を仮定すると、零化命題の論理のすべての真理値は排中律と二重否定除去を満たす。
+**定理0** 排中律は内部で成り立つ。零化命題の論理では、すべての真理値が真か偽かのいずれかである。
 <!--/-->
 
 ```agda
-open import Base.InternalClassical public using ( internal-excluded-middle; internal-double-negation )
+open import Base.InternalClassical public using ( internal-excluded-middle )
 ```
 
-
 <!--en-->
-**Theorem 1** Assuming `ΩResizing`{.Agda}, the [HIT]{.term-ref #higher-inductive-type} cumulative hierarchy [V](V.Hierarchy.html#𝒮ᵥ){.Agda} is a model of [ZF](FOL.ZFModel.html#isZFModel).
+**Theorem 1** The cumulative hierarchy [V♯](V.Hierarchy.html#V♯){.Agda}, built from double-negation sheaves, is a model of [ZF](FOL.ZFModel.html#isZFModel).
 <!--zh-->
-**定理1** 假设 `ΩResizing`{.Agda}，[HIT]{.term-ref #higher-inductive-type} 累积层级 [V](V.Hierarchy.html#𝒮ᵥ){.Agda} 是 [ZF](FOL.ZFModel.html#isZFModel) 的模型。
+**定理1** 由双重否定层搭建的累积层级 [V♯](V.Hierarchy.html#V♯){.Agda} 是 [ZF](FOL.ZFModel.html#isZFModel) 的模型。
 <!--ja-->
-**定理1** `ΩResizing`{.Agda} を仮定すると、[HIT]{.term-ref #higher-inductive-type} による累積階層 [V](V.Hierarchy.html#𝒮ᵥ){.Agda} は [ZF](FOL.ZFModel.html#isZFModel) のモデルである。
+**定理1** 二重否定層から組み立てられた累積階層 [V♯](V.Hierarchy.html#V♯){.Agda} は [ZF](FOL.ZFModel.html#isZFModel) のモデルである。
 <!--/-->
 
 ```agda
 open import V.Model public using ( V⊨ZF )
 ```
 
-
 <!--en-->
-**Theorem 2** Assuming `LEM`{.Agda}, the constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} is a model of [ZFC](FOL.ZFModel.html#isZFCModel).
+**Theorem 2** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} is a model of [ZFC](FOL.ZFModel.html#isZFCModel): the axiom of choice holds in it.
 <!--zh-->
-**定理2** 假设 `LEM`{.Agda}，可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 [ZFC](FOL.ZFModel.html#isZFCModel) 的模型。
+**定理2** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 [ZFC](FOL.ZFModel.html#isZFCModel) 的模型：选择公理在其中成立。
 <!--ja-->
-**定理2** `LEM`{.Agda} を仮定すると、構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は [ZFC](FOL.ZFModel.html#isZFCModel) のモデルである。
+**定理2** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は [ZFC](FOL.ZFModel.html#isZFCModel) のモデルであり、その中で選択公理が成り立つ。
 <!--/-->
 
 ```agda
 open import L.Model public using ( L⊨ZFC )
 ```
 
-
 <!--en-->
-**Theorem 3** Assuming `LEM`{.Agda}, the constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} satisfies the [generalized continuum hypothesis](L.GCH.html#GCHStatement) internally.
+**Theorem 3** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} satisfies the [generalized continuum hypothesis](L.GCH.html#GCHStatement) internally.
 <!--zh-->
-**定理3** 假设 `LEM`{.Agda}，可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 在内部满足[广义连续统假设](L.GCH.html#GCHStatement)。
+**定理3** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 在内部满足[广义连续统假设](L.GCH.html#GCHStatement)。
 <!--ja-->
-**定理3** `LEM`{.Agda} を仮定すると、構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は内部的に[一般連続体仮説](L.GCH.html#GCHStatement)を満たす。
+**定理3** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は内部的に[一般連続体仮説](L.GCH.html#GCHStatement)を満たす。
 <!--/-->
 
 ```agda

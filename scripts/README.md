@@ -59,7 +59,7 @@ The gate adapters are grouped by responsibility:
 For a focused audit or metrics report:
 
 ```sh
-.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/Classical.lagda.md
+.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/InternalClassical.lagda.md
 .venv/bin/python scripts/gate/count-agda.py
 ```
 

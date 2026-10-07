@@ -29,12 +29,16 @@ Two mathematical notions then do the work. Well-foundedness is phrased through t
 <!--/-->
 
 ```agda
-module L.WellOrder.Base {ℓₚ : Level} where
+module L.WellOrder.Base {ℓ : Level} where
 ```
 
 ```agda
-open import Base.Classical using ( LEM )
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.Impredicativity using ( Resizing; ΩResizing; ΩResizing→Resizing )
+open import Base.DoubleNegationSheaf
+  using ( isNull; isSheaf; sepSheaf; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; isNull∥∥♯ )
+open import Base.InternalClassical using ( module Classical )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 import FOL.Semantics as Semantics
 ```
 
@@ -72,7 +76,7 @@ The search must also live with incomplete information. The hypothesis says only 
 <!--/-->
 
 ```agda
-open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded )
+open import Cubical.Induction.WellFounded using ( Acc; acc )
 open import Cubical.Data.Nat.Order using ( _<_; <-trans; ¬m<m; <-wellfounded; _≟_ )
 import Cubical.Data.Nat.Order as NatOrder
 ```
@@ -138,10 +142,10 @@ The first two fields are the relation and its trichotomy. For any two elements `
 <!--/-->
 
 ```agda
-record SWO {ℓc : Level} (A : Type ℓc) : Type (ℓ-max ℓc (ℓ-suc ℓₚ)) where
+record SWO♯ {ℓc : Level} (A : Type ℓc) : Type (ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))) where
   field
-    _<∙_   : A → A → Type ℓₚ
-    tri∙   : (a b : A) → Tri (a <∙ b) (a ≡ b) (b <∙ a)
+    _<∙_   : A → A → Type (ℓ-suc ℓ)
+    tri∙   : (a b : A) → ∥ Tri (a <∙ b) (a ≡ b) (b <∙ a) ∥♯[ ℓ ]
     irr∙   : (a : A) → a <∙ a → ⊥₀
 ```
 
@@ -155,7 +159,7 @@ The remaining three fields are the order laws. `irr∙`{.Agda} says no element i
 
 ```agda
     trans∙ : (a b c : A) → a <∙ b → b <∙ c → a <∙ c
-    wf∙    : WellFounded _<∙_
+    wf∙    : Sheafified.WellFounded♯ _<∙_ ℓ
 ```
 
 <!--en-->
@@ -183,18 +187,18 @@ The definition takes `P` as a family of `hProp`{.Agda}: each fiber is packaged w
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓc : Level} {A : Type ℓc} (w : SWO {ℓc} A) where
+module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ {ℓc} A) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
-  open SWO w
+  open SWO♯ w
 
-  IsLeast : {ℓ'' : Level} → (A → hProp ℓ'') → A → Type (ℓ-max ℓc (ℓ-max ℓₚ ℓ''))
-  IsLeast P a = ⟨ P a ⟩ × ((b : A) → ⟨ P b ⟩ → b <∙ a → ⊥₀)
+  IsLeast : (A → Ω♯ ℓ) → A → Type (ℓ-max ℓc (ℓ-suc ℓ))
+  IsLeast P a = ⟨ P a ⟩♯ × ((b : A) → ⟨ P b ⟩♯ → b <∙ a → ⊥₀)
 
-  isPropIsLeast : {ℓ'' : Level} (P : A → hProp ℓ'') (a : A) → isProp (IsLeast P a)
+  isPropIsLeast : (P : A → Ω♯ ℓ) (a : A) → isProp (IsLeast P a)
 ```
 
 <!--en-->
@@ -206,12 +210,12 @@ Both components of `IsLeast P a`{.Agda} are propositions: the first by the certi
 <!--/-->
 
 ```agda
-  isPropIsLeast P a = isProp× ((P a) .snd) (isPropΠ λ b → isPropΠ λ _ → isProp→ isProp⊥)
+  isPropIsLeast P a = isProp× (P a .fst .snd) (isPropΠ λ b → isPropΠ λ _ → isProp→ isProp⊥)
 
-  isPropLeastOf : {ℓ'' : Level} (P : A → hProp ℓ'')
+  isPropLeastOf : isSet A → isSheaf ℓ A → (P : A → Ω♯ ℓ)
                 → isProp (Σ[ a ∶ A ] IsLeast P a)
-  isPropLeastOf P (m , pm , minm) (m' , pm' , minm') =
-    Σ≡Prop (isPropIsLeast P) (decide (tri∙ m m'))
+  isPropLeastOf setA sA P (m , pm , minm) (m' , pm' , minm') =
+    Σ≡Prop (isPropIsLeast P) (rec♯ ((m ≡ m') , setA m m') nullPath decide (tri∙ m m'))
 ```
 
 <!--en-->
@@ -224,6 +228,8 @@ To compare two least elements `m` and `m'`, `decide` inspects `tri∙ m m'`{.Agd
 
 ```agda
     where
+    nullPath : isNull ℓ ((m ≡ m') , setA m m')
+    nullPath Q d f = sepSheaf sA Q d m m' f
     decide : Tri (m <∙ m') (m ≡ m') (m' <∙ m) → m ≡ m'
     decide (lt m<m') = ⊥₀-rec (minm' m pm m<m')
     decide (eq e)    = e
@@ -247,11 +253,10 @@ The elimination of the truncation in the hypothesis is legitimate because the ta
 <!--/-->
 
 ```agda
-  hostLeastOf : {ℓ'' : Level} → LEM (ℓ-max ℓc (ℓ-max ℓₚ ℓ''))
-          → (P : A → hProp ℓ'')
-          → ∥ Σ[ a ∶ A ] ⟨ P a ⟩ ∥₁ → Σ[ a ∶ A ] IsLeast P a
-  hostLeastOf {ℓ''} lem P =
-    rec₁ (isPropLeastOf P) (λ { (a₀ , pa₀) → go a₀ (wf∙ a₀) pa₀ })
+  leastExists : Resizing (ℓ-max ℓc (ℓ-suc ℓ)) ℓ → (P : A → Ω♯ ℓ)
+              → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
+  leastExists r P = rec♯ Goal (isNull∥∥♯ _) start
+    where
 ```
 
 <!--en-->
@@ -263,11 +268,15 @@ The auxiliary `go` receives an element `a`, its accessibility data, and a certif
 <!--/-->
 
 ```agda
-    where
-    go : (a : A) → Acc _<∙_ a → ⟨ P a ⟩ → Σ[ m ∶ A ] IsLeast P m
-    go a (acc rs) pa = decide (lem (Smaller , squash₁))
-      where
-      Smaller : Type (ℓ-max ℓc (ℓ-max ℓₚ ℓ''))
+    open Classical r using ( byCases )
+    Goal : hProp (ℓ-max ℓc (ℓ-suc ℓ))
+    Goal = ∥ Σ[ m ∶ A ] IsLeast P m ∥♯ₚ[ ℓ ]
+    Smaller : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
+    Smaller a = ∥ Σ[ b ∶ A ] ((b <∙ a) × ⟨ P b ⟩♯) ∥ₚ
+    Z : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
+    Z a = P a .fst ⇒ Goal
+    nullZ : (a : A) → isNull ℓ (Z a)
+    nullZ a Q d f p = isNull∥∥♯ _ Q d λ q → f q p
 ```
 
 <!--en-->
@@ -279,11 +288,15 @@ Applying `lem` to `Smaller` yields either a proof or a refutation, and `decide` 
 <!--/-->
 
 ```agda
-      Smaller = ∥ Σ[ b ∶ A ] ((b <∙ a) × ⟨ P b ⟩) ∥₁
-      decide : Dec Smaller → Σ[ m ∶ A ] IsLeast P m
-      decide (yes q) = rec₁ (isPropLeastOf P)
-        (λ { (b , (b<a , pb)) → go b (rs b b<a) pb }) q
-      decide (no ¬q) = a , (pa , λ b pb b<a → ¬q ∣ b , (b<a , pb) ∣₁)
+    step : (a : A) → ((b : A) → b <∙ a → ⟨ Z b ⟩) → ⟨ Z a ⟩
+    step a ih pa = byCases (Smaller a) Goal (isNull∥∥♯ _) descend stop
+      where
+      descend : ⟨ Smaller a ⟩ → ⟨ Goal ⟩
+      descend = rec₁ (Goal .snd) λ s → ih (s .fst) (s .snd .fst) (s .snd .snd)
+      stop : ⟨ ¬ Smaller a ⟩ → ⟨ Goal ⟩
+      stop nsm = ∣ a , pa , (λ b pb b<a → nsm ∣ b , b<a , pb ∣₁) ∣♯
+    start : Σ[ a ∶ A ] ⟨ P a ⟩♯ → ⟨ Goal ⟩
+    start s = Sheafified.induction _<∙_ ℓ wf∙ Z nullZ step (s .fst) (s .snd)
 ```
 
 <!--en-->
@@ -295,12 +308,9 @@ The theorem `hostLeastOf` is the unrestricted host-level utility: its predicate 
 <!--/-->
 
 ```agda
-  leastOfFormula : ∀ {ℓs ℓk} {𝒮 : ZFStructureₕ ℓs}
-      {K : Type ℓk} {ι : K → ZFStructure.S 𝒮}
-      {P : A → hProp ℓs} → Semantics.FormulaPredicate 𝒮 A K ι P
-      → LEM (ℓ-max ℓc (ℓ-max ℓₚ ℓs))
-      → ∥ Σ[ a ∶ A ] ⟨ P a ⟩ ∥₁ → Σ[ a ∶ A ] IsLeast P a
-  leastOfFormula {P = P} defined lem = hostLeastOf lem P
+  nullIsLeast : (P : A → Ω♯ ℓ) (a : A) → isNull ℓ (IsLeast P a , isPropIsLeast P a)
+  nullIsLeast P a Q d f =
+    P a .snd Q d (λ q → f q .fst) , λ b pb b<a → d λ q → f q .snd b pb b<a
 ```
 </div>
 </details>
@@ -316,13 +326,27 @@ The unrestricted operation is exported only through the `HostLeast` namespace. T
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module HostLeast {ℓc : Level} {A : Type ℓc} (w : SWO {ℓc} A) where
+module Least (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) {A : Type (ℓ-suc ℓ)} (w : SWO♯ A)
+             (setA : isSet A) (sA : isSheaf ℓ A) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
-  leastOf = hostLeastOf w
+  leastOf : (P : A → Ω♯ ℓ) → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast w P a
+  leastOf P t = Classical.extract r sA (λ a → IsLeast w P a , isPropIsLeast w P a)
+    (nullIsLeast w P) unique (leastExists w r P t)
+    where
+    r : Resizing (ℓ-suc ℓ) ℓ
+    r = ΩResizing→Resizing Ωr
+    unique : (m m' : A) → IsLeast w P m → IsLeast w P m' → m ≡ m'
+    unique m m' lm lm' = cong (λ p → p .fst) (isPropLeastOf w setA sA P (m , lm) (m' , lm'))
+
+  leastOfFormula : ∀ {ℓk} {𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)}
+      {K : Type ℓk} {ι : K → ZFStructure.S 𝒮} {P : A → Ω♯ ℓ}
+    → Semantics.FormulaPredicate 𝒮 (sheafTruth _) A K ι P
+    → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast w P a
+  leastOfFormula {P = P} defined = leastOf P
 ```
 </div>
 </details>
@@ -356,10 +380,10 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 <!--/-->
 
 ```agda
-liftAcc : (n : ℕ) → Acc _<_ n → Acc (λ a b → Lift {ℓ-zero} {ℓₚ} (a < b)) n
+liftAcc : (n : ℕ) → Acc _<_ n → Acc (λ a b → Lift {ℓ-zero} {ℓ-suc ℓ} (a < b)) n
 liftAcc n (acc r) = acc (λ m h → liftAcc m (r m (lower h)))
 
-natOrder : SWO {ℓ-zero} ℕ
+natOrder : SWO♯ {ℓ-zero} ℕ
 natOrder = record
   { _<∙_   = λ a b → Lift (a < b)
 ```
@@ -373,10 +397,10 @@ With the lifted accessibility in hand, `natOrder` is filled in field by field. T
 <!--/-->
 
 ```agda
-  ; tri∙   = triOf
+  ; tri∙   = λ a b → ∣ triOf a b ∣♯
   ; irr∙   = λ a h → ¬m<m (lower h)
   ; trans∙ = λ a b c h k → lift (<-trans (lower h) (lower k))
-  ; wf∙    = λ n → liftAcc n (<-wellfounded n) }
+  ; wf∙    = λ n → Sheafified.fromAcc (λ a b → Lift (a < b)) ℓ (liftAcc n (<-wellfounded n)) }
   where
 ```
 

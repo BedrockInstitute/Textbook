@@ -45,7 +45,7 @@ contracts, but are not all rerun inside `lint`. Coverage is preserved as follows
 | Non-source Markdown prose | `lint-prose.py --docs-only`; no duplicate shared-CJK chapter scan |
 | Non-source glossary use, translated-document presence, inline route metadata | `check-glossary.py --extras-only`; metadata still checked inside chapters |
 | SPDX header policy across owned files | `lint-agda.py --spdx-only`, with the original repository boundary |
-| Host classical assumptions | Unchanged Bedrock host-LEM gate |
+| Host classical assumptions | Bedrock host-LEM gate: no host excluded middle anywhere in `src/` |
 | Origin closure and supplemental literary audit | Remain separate, not silently removed or promoted |
 
 | Existing gate | Shared implementation | Instance policy / invocation |
@@ -53,7 +53,7 @@ contracts, but are not all rerun inside `lint`. Coverage is preserved as follows
 | `typecheck` | Agda adapter/build workflow, not Markdown lint | Bedrock entry `src/Origin.lagda.md`, Cubical/version/safety and memory budget remain in Makefile |
 | `lint-prose-gate` | `prose_lint`, `statement_structure`, `submodule_structure` | Master-vs-development-document scope, exact legacy lines and allowed Origin theorem numbers injected by adapter |
 | `lint-agda-gate` | `agda_lint.AgdaPolicy`, `lint_text` | OPTIONS, prelude names, hub/empty-family/projection conventions from config |
-| `host-lem-gate` | Not a general Markdown rule | Bedrock's classified mathematical inventory remains `check-host-lem.py`, still called by `make check` |
+| `host-lem-gate` | Not a general Markdown rule | Bedrock's `check-host-lem.py`, called by `make check`, fails on any host excluded middle, `Base.Classical` import or set-choice principle in Agda code |
 | `glossary-gate` | `glossary_lint`, `term_registry` | Explicit glossary forms and exact prose discovery scope |
 | `term-gate` | `term_lint.check_terms` | Configured catalog, glossary and source map; forward explicit references preserve their exception |
 | `fences-gate` | `fence_lint` | Source discovery remains instance-specific; shared code never discovers `src` |

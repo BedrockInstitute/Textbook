@@ -13,7 +13,8 @@ module FOL.Manipulation.Relativization where
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.DoubleNegationSheaf using ( Ω♯; module Connectives )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import FOL.Syntax using
   ( con; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using
@@ -183,7 +184,7 @@ To compare the two readings, fix a proposition-valued ZF structure `𝒮` with d
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Correct {ℓ} (𝒮 : ZFStructureₕ ℓ)
+module Correct {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
                {ℓc} {K : Type ℓc} (ι : K → ZFStructure.S 𝒮) (c : K) where
 ```
 </summary>
@@ -191,7 +192,8 @@ module Correct {ℓ} (𝒮 : ZFStructureₕ ℓ)
 
 ```agda
   open ZFStructure 𝒮
-  open module Sem = FOL.Semantics 𝒮 using ( module At )
+  open Connectives {ℓ}
+  open module Sem = FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 ```
 
 <!--en-->
@@ -209,7 +211,7 @@ The bound is named once and for all: `A = ι c`{.Agda}, the carrier element deno
   A = ι c
 
   infix 4 _⊨ᴬ_
-  _⊨ᴬ_ : ∀ {n} → Vec S n → Formula K n → hProp ℓ
+  _⊨ᴬ_ : ∀ {n} → Vec S n → Formula K n → Ω♯ ℓ
 ```
 
 <!--en-->
@@ -223,9 +225,9 @@ The first five clauses copy the standard semantics verbatim: atoms become the st
 ```agda
   γ ⊨ᴬ (t ∈̇ u)  = ⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ
   γ ⊨ᴬ (t ≐ u)  = ⟦ t ⟧ γ ≈ˢ ⟦ u ⟧ γ
-  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) ∧ (γ ⊨ᴬ ψ)
-  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) ∨ (γ ⊨ᴬ ψ)
-  γ ⊨ᴬ (φ ⇒̇ ψ)  = (γ ⊨ᴬ φ) ⇒ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) ∧̃ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) ∨̃ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ⇒̇ ψ)  = (γ ⊨ᴬ φ) ⇒̃ (γ ⊨ᴬ ψ)
 ```
 
 <!--en-->
@@ -237,11 +239,11 @@ The quantifier clauses are where the two semantics differ. For the unbounded exi
 <!--/-->
 
 ```agda
-  γ ⊨ᴬ ⊥̇        = ⊥
-  γ ⊨ᴬ (∃̇ φ)    = ∃[ x ∶ S ] (x ∈ˢ A) ∧ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∀̇ φ)    = ∀[ x ∶ S ] (x ∈ˢ A) ⇒ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∀̇∈ t φ) = ∀[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∃̇∈ t φ) = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ ⊥̇        = ⊥̃
+  γ ⊨ᴬ (∃̇ φ)    = ∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ (∀̇ φ)    = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ (∀̇∈ t φ) = ∀̃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒̃ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ (∃̇∈ t φ) = ∃̃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧̃ ((x ∷ γ) ⊨ᴬ φ)
 ```
 
 <!--en-->
@@ -265,7 +267,7 @@ The statement quantifies over both the formula φ and the environment γ, and as
                      → (γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)
   relativize-correct (t ∈̇ u)  γ = refl
   relativize-correct (t ≐ u)  γ = refl
-  relativize-correct (φ ∧̇ ψ)  γ = cong₂ _∧_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∧̇ ψ)  γ = cong₂ _∧̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
 ```
 
 <!--en-->
@@ -277,11 +279,11 @@ The existential case is the crux. On the left, `relativize c (∃̇ φ)` is `∃
 <!--/-->
 
 ```agda
-  relativize-correct (φ ∨̇ ψ)  γ = cong₂ _∨_ (relativize-correct φ γ) (relativize-correct ψ γ)
-  relativize-correct (φ ⇒̇ ψ)  γ = cong₂ _⇒_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∨̇ ψ)  γ = cong₂ _∨̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ⇒̇ ψ)  γ = cong₂ _⇒̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
   relativize-correct ⊥̇        γ = refl
-  relativize-correct (∃̇ φ)    γ = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ A) ∧ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∃̇ φ)    γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
+    cong (λ q → (x ∈ˢ A) ∧̃ q) (relativize-correct φ (x ∷ γ))))
 ```
 
 <!--en-->
@@ -293,11 +295,11 @@ The two already bounded clauses mirror the previous pair. Here `relativize c` ke
 <!--/-->
 
 ```agda
-  relativize-correct (∀̇ φ)    γ = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ A) ⇒ q) (relativize-correct φ (x ∷ γ))))
-  relativize-correct (∀̇∈ t φ) γ = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ⇒ q) (relativize-correct φ (x ∷ γ))))
-  relativize-correct (∃̇∈ t φ) γ = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
+  relativize-correct (∀̇ φ)    γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
+    cong (λ q → (x ∈ˢ A) ⇒̃ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∀̇∈ t φ) γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
+    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ⇒̃ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∃̇∈ t φ) γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
 ```
 
 <!--en-->
@@ -309,7 +311,7 @@ All ten cases are handled, and the recursion is on φ, so the proof is complete 
 <!--/-->
 
 ```agda
-    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ∧ q) (relativize-correct φ (x ∷ γ))))
+    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ∧̃ q) (relativize-correct φ (x ∷ γ))))
 ```
 </div>
 </details>

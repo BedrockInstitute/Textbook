@@ -73,3 +73,15 @@ All pairs below were measured the same day, one run after the other, as cold `Or
 - **P4** (dcf5cc1b). `renameFo` and `renameTm` are substitutions, and `⊨-rename` comes from the substitution lemma. The pair measured 209.6 s and 207.0 s, which is neutral.
 - **P2** (one shared `AbsL` instance exported by L.Constructible) is **not adopted**. A gut test on the three heaviest consumers changed them by −0.1, +0.1 and −0.07 s, and untouched modules had a median ratio of 0.995. The approval required a measured benefit.
 - **Machine drift.** On this machine, cold totals for one tree drift by about 3 % within a session (201 s to 212 s). Compare only runs taken side by side.
+
+## W7 cutover (2026-10-07)
+
+- The overlay chapters are merged into `src/`. `Base.Classical`, `V.Smallness`
+  and `site/host-lem-inventory.json` are deleted, and the host-LEM gate is strict.
+- The overlay copies, `Frontier.agda` and the stage scripts are removed; the
+  stage route above is history. `PositivityProbe.agda` and
+  `_w0/WellFoundedSheaf.agda` remain in `dev/resizing/next/` as probe evidence.
+  They import only `src/` modules: from that directory, check them with the
+  pinned compiler and `-i . -i ../../../src` plus the cubical library.
+- `make typecheck` after the cutover: exit 0, 205.88 s real, 105 `Checking`
+  lines (an incremental run, not a cold baseline).

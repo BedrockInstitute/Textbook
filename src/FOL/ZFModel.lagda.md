@@ -11,7 +11,9 @@
 <!--/-->
 
 ```agda
-open import FOL.ZFStructure using ( ZFStructureₕ; module hPropView )
+open import Base.Prelude using ( ℓ-suc )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 ```
 
 <!--en-->
@@ -23,13 +25,15 @@ The module signature says what kind of thing will be studied: `𝒮` is a `ZFStr
 <!--/-->
 
 ```agda
-module FOL.ZFModel {ℓ} (𝒮 : ZFStructureₕ ℓ) where
+module FOL.ZFModel {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)) where
 ```
 
 ```agda
 open import Base.Prelude
 open import FOL.Syntax using ( Formula; var; con; _∈̇_ )
-open import FOL.Semantics 𝒮 using ( module At )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isSetHProp♯; ∥_∥♯[_]; module Connectives )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 ```
 
 <!--en-->
@@ -72,7 +76,6 @@ The working vocabulary for the axioms is assembled here. The syntax chapter supp
 <!--/-->
 
 ```agda
-open import Cubical.Induction.WellFounded using ( WellFounded )
 ```
 
 <!--en-->
@@ -84,7 +87,8 @@ Two openings put the structure and satisfaction names into scope; the direct `hP
 <!--/-->
 
 ```agda
-open hPropView 𝒮
+open TruthView 𝒮 (sheafTruth _)
+open Connectives {ℓ}
 
 open At S id using ( _⊨_ )
 ```
@@ -112,13 +116,13 @@ The definition of realization is deliberately pointwise. `IsSetOf Q b` holds whe
 <!--/-->
 
 ```agda
-IsSetOf : (S → hProp ℓ) → S → Type (ℓ-suc ℓ)
+IsSetOf : (S → Ω♯ ℓ) → S → Type (ℓ-suc (ℓ-suc ℓ))
 IsSetOf Q b = (x : S) → (x ∈ˢ b) ≡ Q x
 
-isPropIsSetOf : (Q : S → hProp ℓ) (b : S) → isProp (IsSetOf Q b)
-isPropIsSetOf Q b = isPropΠ (λ x → isSetHProp _ _)
+isPropIsSetOf : (Q : S → Ω♯ ℓ) (b : S) → isProp (IsSetOf Q b)
+isPropIsSetOf Q b = isPropΠ (λ x → isSetHProp♯ ℓ (ℓ-suc ℓ) _ _)
 
-SetOf : (S → hProp ℓ) → Type (ℓ-suc ℓ)
+SetOf : (S → Ω♯ ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
 ```
 
 <!--en-->
@@ -151,7 +155,7 @@ Given a realizer `(b , sp)`{.Agda} of the class `Q`, the contraction sends any o
 
 ```agda
 setOf-unique : ({a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b)
-             → (Q : S → hProp ℓ) → SetOf Q → isContr (SetOf Q)
+             → (Q : S → Ω♯ ℓ) → SetOf Q → isContr (SetOf Q)
 setOf-unique ext Q (b , sp) = (b , sp) , λ { (b' , sp') →
   Σ≡Prop (isPropIsSetOf Q) (ext (λ x → sp x ∙ sym (sp' x))) }
 ```
@@ -179,7 +183,7 @@ The operator `℩` takes a contraction proof of `SetOf Q` and returns its center
 <!--/-->
 
 ```agda
-℩ : {Q : S → hProp ℓ} → isContr (SetOf Q) → S
+℩ : {Q : S → Ω♯ ℓ} → isContr (SetOf Q) → S
 ℩ c = c .fst .fst
 ```
 
@@ -192,7 +196,7 @@ The extracted set would be useless without a way to read back what its members a
 <!--/-->
 
 ```agda
-℩-spec : {Q : S → hProp ℓ} (c : isContr (SetOf Q)) → IsSetOf Q (℩ c)
+℩-spec : {Q : S → Ω♯ ℓ} (c : isContr (SetOf Q)) → IsSetOf Q (℩ c)
 ℩-spec c = c .fst .snd
 ```
 
@@ -220,8 +224,8 @@ The definition uses the direct `hProp` quantifier `∀[ x ] P x`, to conjoin the
 
 ```agda
 infix 20 _⊆ˢ_
-_⊆ˢ_ : S → S → hProp ℓ
-a ⊆ˢ b = ∀[ x ∶ S ] (x ∈ˢ a) ⇒ (x ∈ˢ b)
+_⊆ˢ_ : S → S → Ω♯ ℓ
+a ⊆ˢ b = ∀̃[ x ∶ S ] (x ∈ˢ a) ⇒̃ (x ∈ˢ b)
 ```
 
 <!--en-->
@@ -255,11 +259,11 @@ The record is a proposition-valued structure plus the guarantees the axioms dema
 <!--/-->
 
 ```agda
-record isZFModel : Type (ℓ-suc ℓ) where
+record isZFModel : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     extensional    : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
-    regularity     : WellFounded _∈ᵗ_
-    hasEmpty       : isContr (SetOf (λ _ → ⊥))
+    foundation     : Sheafified.WellFounded♯ _∈ᵗ_ ℓ
+    hasEmpty       : isContr (SetOf (λ _ → ⊥̃))
 ```
 
 <!--en-->
@@ -271,10 +275,10 @@ Reading each class back into words recovers the textbook statements. Nothing rea
 <!--/-->
 
 ```agda
-    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)))
-    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)))
+    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
     hasSeparation  : (a : S) (φ : Formula S 1)
-                   → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)))
+                   → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
     hasReplacement : (a : S) (φ : Formula S 2)
 ```
 
@@ -287,8 +291,8 @@ Replacement is the longest field and carries a hypothesis of its own. It takes a
 <!--/-->
 
 ```agda
-                   → ((x : S) → ⟨ x ∈ˢ a ⟩ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩))
-                   → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ)))
+                   → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
+                   → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
     hasPower       : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 ```
 
@@ -325,11 +329,11 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 <!--/-->
 
 <!--en-->
-Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ∨ (x ≈ˢ b)` for every `x`.
+Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ∨̃ (x ≈ˢ b)` for every `x`.
 <!--zh-->
-在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ∨ (x ≈ˢ b)`。
+在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ∨̃ (x ≈ˢ b)`。
 <!--ja-->
-record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ∨ (x ≈ˢ b)` に等しいことである。
+record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ∨̃ (x ≈ˢ b)` に等しいことである。
 <!--/-->
 
 ```agda
@@ -339,7 +343,7 @@ record の中では、各フィールドに `℩` を適用することで演算
   pair : S → S → S
   pair a b = ℩ (hasPair a b)
 
-  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ∨ (x ≈ˢ b)) (pair a b)
+  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)) (pair a b)
 ```
 
 <!--en-->
@@ -361,18 +365,18 @@ The union operation `⋃ a` extracts the union certificate of `a`, and binary un
 ```
 
 <!--en-->
-Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
+Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
 <!--zh-->
-分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
+分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
 <!--ja-->
-分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
+分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
 <!--/-->
 
 ```agda
   separate : (a : S) → Formula S 1 → S
   separate a φ = ℩ (hasSeparation a φ)
 
-  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨ φ)) (separate a φ)
+  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)) (separate a φ)
   separate-spec a φ = ℩-spec (hasSeparation a φ)
 
   𝒫 : S → S
@@ -416,7 +420,7 @@ The definition is one line of applied syntax: `a ∩ b` separates `a` along the 
   _∩_ : S → S → S
   a ∩ b = separate a (var zero ∈̇ con b)
 
-  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ∧ (x ∈ˢ b))
+  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ∧̃ (x ∈ˢ b))
   ∩-spec a b x = separate-spec a (var zero ∈̇ con b) x
 ```
 
@@ -445,9 +449,9 @@ The chain is a function `numeral : ℕ → S`, so indexing by the host's natural
 ```agda
   field
     numeral      : ℕ → S
-    numeral-zero : (z : S) → ⟨ z ∈ˢ numeral zero ⟩ → ⊥₀
+    numeral-zero : (z : S) → ⟨ z ∈ˢ numeral zero ⟩♯ → ⊥₀
     numeral-suc  : (n : ℕ) (z : S)
-                 → (⟨ z ∈ˢ numeral (suc n) ⟩ → ⟨ (z ∈ˢ numeral n) ∨ (z ≈ˢ numeral n) ⟩)
+                 → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯)
 ```
 
 <!--en-->
@@ -459,7 +463,7 @@ The successor case is a pair of implications, both inside the truncated-free pro
 <!--/-->
 
 ```agda
-                 × (⟨ (z ∈ˢ numeral n) ∨ (z ≈ˢ numeral n) ⟩ → ⟨ z ∈ˢ numeral (suc n) ⟩)
+                 × (⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
 ```
 
 <!--en-->
@@ -479,8 +483,8 @@ The class `isNumeral` is an existential written directly in `hProp`: `∃[ x ] P
 <!--/-->
 
 ```agda
-  isNumeral : S → hProp ℓ
-  isNumeral x = ∃[ n ∶ Lift {ℓ-zero} {ℓ} ℕ ] x ≈ˢ numeral (lower n)
+  isNumeral : S → Ω♯ ℓ
+  isNumeral x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
 
   field
     hasInfinity : isContr (SetOf isNumeral)
@@ -535,7 +539,7 @@ ZFC の record は繰り返すのではなく拡張する。最初のフィー�
 <!--/-->
 
 ```agda
-record isZFCModel : Type (ℓ-suc ℓ) where
+record isZFCModel : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     zf : isZFModel
   open isZFModel zf public
@@ -543,19 +547,19 @@ record isZFCModel : Type (ℓ-suc ℓ) where
 ```
 
 <!--en-->
-The two hypotheses of `hasChoice` say that `a` is a family of nonempty, pairwise disjoint sets, each in the reading available here. Nonemptiness is truncated: for each member `x` of `a` there *merely* exists a `y` in it, `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁`, with no chosen witness. Pairwise disjointness is also truncated: if `x` and `y` are two members of `a` that *merely* share a point `z`, then `x ≡ y` holds outright. Note the shape of the disjointness premise: its conclusion is a path in the host, so the truncation of the shared-point evidence is what feeds an untruncated equality.
+The two hypotheses of `hasChoice` say that `a` is a family of nonempty, pairwise disjoint sets, each in the reading available here. Nonemptiness is truncated: for each member `x` of `a` there *merely* exists a `y` in it, `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]`, with no chosen witness. Pairwise disjointness is also truncated: if `x` and `y` are two members of `a` that *merely* share a point `z`, then `x ≡ y` holds outright. Note the shape of the disjointness premise: its conclusion is a path in the host, so the truncation of the shared-point evidence is what feeds an untruncated equality.
 <!--zh-->
-`hasChoice` 的两条前提说 `a` 是由非空、两两不交的集合组成的族，各自按此处可用的读法理解。非空性是截断的：对 `a` 的每个元素 `x`，**仅仅**存在其中的 `y`，即 `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁`，没有被选定的见证。两两不交同样截断：若 `a` 的两个元素 `x` 与 `y` **仅仅**共享一点 `z`，则 `x ≡ y` 无截断地成立。注意不交前提的形状：其结论是宿主中的路径，正是共享点证据的截断在为无截断的相等供料。
+`hasChoice` 的两条前提说 `a` 是由非空、两两不交的集合组成的族，各自按此处可用的读法理解。非空性是截断的：对 `a` 的每个元素 `x`，**仅仅**存在其中的 `y`，即 `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]`，没有被选定的见证。两两不交同样截断：若 `a` 的两个元素 `x` 与 `y` **仅仅**共享一点 `z`，则 `x ≡ y` 无截断地成立。注意不交前提的形状：其结论是宿主中的路径，正是共享点证据的截断在为无截断的相等供料。
 <!--ja-->
-`hasChoice` の二つの仮定は、`a` が空でなく互いに素な集合の族であることを、ここで使える読み方で述べる。空でないことは截断されている。`a` の各要素 `x` に対してその中に `y` が**単に**存在する、つまり `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁` であり、選ばれた証拠はない。互いに素なことも截断されている。`a` の二つの要素 `x` と `y` が点 `z` を**単に**共有するなら、`x ≡ y` は截断なしで成る。素であるという前提の形に注意してほしい。その結論はホストのパスであり、共有点の証拠の截断こそが、截断されない相等に材料を供しているのである。
+`hasChoice` の二つの仮定は、`a` が空でなく互いに素な集合の族であることを、ここで使える読み方で述べる。空でないことは截断されている。`a` の各要素 `x` に対してその中に `y` が**単に**存在する、つまり `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]` であり、選ばれた証拠はない。互いに素なことも截断されている。`a` の二つの要素 `x` と `y` が点 `z` を**単に**共有するなら、`x ≡ y` は截断なしで成る。素であるという前提の形に注意してほしい。その結論はホストのパスであり、共有点の証拠の截断こそが、截断されない相等に材料を供しているのである。
 <!--/-->
 
 ```agda
     hasChoice :
       (a : S)
-      → ((x : S) → ⟨ x ∈ˢ a ⟩ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩ ∥₁)
-      → ((x y : S) → ⟨ x ∈ˢ a ⟩ → ⟨ y ∈ˢ a ⟩
-           → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩ × ⟨ z ∈ˢ y ⟩) ∥₁ → x ≡ y)
+      → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ])
+      → ((x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯
+           → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y)
 ```
 
 <!--en-->
@@ -567,8 +571,8 @@ The conclusion is likewise a truncated existence: there *merely* exists a choice
 <!--/-->
 
 ```agda
-      → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩
-           → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩)) ∥₁
+      → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩♯
+           → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩♯)) ∥♯[ ℓ ]
 ```
 
 <!--en-->

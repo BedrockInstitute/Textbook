@@ -56,9 +56,10 @@ machine. `.worktrees/` is excluded locally, not ignored by the repository.
     LEM and no choice. Classical logic holds inside the universe of
     ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
     interface.
-  - **Staging.** Human-reviewed foundation chapters come first. Old and new
-    chapters coexist until a single cutover, after which the old
-    `Base.Classical` is removed.
+  - **Staging.** Human-reviewed foundation chapters came first. Old and new
+    chapters coexisted until the single W7 cutover, which removed
+    `Base.Classical` and `V.Smallness`. On this branch, `L⊨ZFC` and `L⊨GCH`
+    take only `ΩResizing (ℓ-suc ℓ) ℓ`.
   - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
   - **New code.** It adds no LEM or choice.
   - **Records.** The untracked prototype and research notes are under
@@ -127,12 +128,11 @@ make serve
 ```
 
 - `make check` runs pure typechecking, source/prose/terminology/figure/route/
-  chapter/i18n gates, the host-LEM inventory gate, reusable site lint and unit
+  chapter/i18n gates, the strict host-LEM gate, reusable site lint and unit
   tests. It does not build or browser-test the website.
-  - The host-LEM gate is `scripts/gate/check-host-lem.py` with
-    `site/host-lem-inventory.json`.
-  - A LEM-free port drives direct uses to zero.
-  - Never edit the inventory to hide a use.
+  - The host-LEM gate is `scripts/gate/check-host-lem.py`. On this branch it
+    rejects any host `LEM`, `Base.Classical` import or set-choice principle in
+    Agda code; there is no inventory of allowed uses.
 - `make milestone-lint` additionally verifies the Origin import closure. Every
   definition must reach Origin, so a newly added chapter must be consumed by
   Origin's closure in the same change. It runs in pre-push/CI, not as part of

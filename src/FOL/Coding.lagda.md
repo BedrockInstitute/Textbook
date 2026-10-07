@@ -12,7 +12,8 @@
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure )
 ```
 
 <!--en-->
@@ -24,7 +25,7 @@ To encode syntax as sets, two operations on the carrier would suffice on their o
 <!--/-->
 
 ```agda
-module FOL.Coding {ℓ} (𝒮 : ZFStructureₕ ℓ)
+module FOL.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
   (pr       : ZFStructure.S 𝒮 → ZFStructure.S 𝒮 → ZFStructure.S 𝒮)
   (pr-inj   : ∀ {a b c d} → pr a b ≡ pr c d → (a ≡ c) × (b ≡ d))
   (encℕ     : ℕ → ZFStructure.S 𝒮)
@@ -119,7 +120,7 @@ mkTag k x = pr (encℕ k) x
 mkTag-inj : ∀ {j k x y} → mkTag j x ≡ mkTag k y → (j ≡ k) × (x ≡ y)
 mkTag-inj p = encℕ-inj (pr-inj p .fst) , pr-inj p .snd
 
-clash : ∀ {j k x y} {A : Type ℓ} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
+clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
 ```
 
 <!--en-->
@@ -254,10 +255,10 @@ The module next records the first cases of a relational presentation of coding. 
 <!--/-->
 
 ```agda
-data CodesT {n : ℕ} : S → Term S n → Type ℓ where
+data CodesT {n : ℕ} : S → Term S n → Type (ℓ-suc ℓ) where
   c-con : (x : S)     → CodesT (mkTag 0 x) (con x)
 
-data Codes : {n : ℕ} → S → Formula S n → Type ℓ where
+data Codes : {n : ℕ} → S → Formula S n → Type (ℓ-suc ℓ) where
   c-∈  : ∀ {n s s'} {t u : Term S n}
        → CodesT s t → CodesT s' u → Codes (mkTag 0 (pr s s')) (t ∈̇ u)
 ```
@@ -387,7 +388,7 @@ shape (∀̇ a)    = refl
 shape (∀̇∈ t a) = refl
 shape (∃̇∈ t a) = refl
 
-Match : ∀ {n} → ℕ → Formula S n → Type ℓ
+Match : ∀ {n} → ℕ → Formula S n → Type (ℓ-suc ℓ)
 Match {n} 0  φ = Σ[ t ∶ Term S n ] (Σ[ u ∶ Term S n ] (φ ≡ (t ∈̇ u)))
 ```
 

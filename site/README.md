@@ -37,7 +37,7 @@ Framework references:
 | `glossary.toml`, `GLOSSARY.md` | Canonical terminology and its maintenance contract |
 | `STYLE-agda.md`, `STYLE-i18n.md` | Formal-code and trilingual authoring rules |
 | `agda-libraries.json`, `AGDA-ENVIRONMENT.md` | Dependency lock and compiler/build policy |
-| `host-lem-inventory.json`, `inline-agda-legacy.json` | Proof classification and narrowly scoped lint allowances |
+| `inline-agda-legacy.json` | Narrowly scoped lint allowances |
 | `inline-latex-approvals.json` | Explicit occurrence approvals and temporary allowances ending at human review; no automatic legacy exemptions |
 | `ARCHITECTURE.md` | Instance boundaries, gate mapping and verification requirements |
 | `ci-docs.json` | Conservative CI documentation-only allowlist; unknown changes retain full checks |

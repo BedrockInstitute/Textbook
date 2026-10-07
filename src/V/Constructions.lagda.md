@@ -15,7 +15,13 @@ open import Base.Prelude
 open import Base.Impredicativity using ( ΩResizing; Resizing; ΩResizing→Resizing )
 ```
 
-Stage-2 overlay: code only; the trilingual exposition is written in stage 3.
+<!--en-->
+This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+<!--zh-->
+本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+<!--ja-->
+本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+<!--/-->
 
 ```agda
 module V.Constructions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
@@ -27,6 +33,9 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+```
+
+```agda
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
@@ -34,8 +43,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open import Cubical.Foundations.Equiv using ( fiber )
 open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 ```
-
-## Reading membership in a family
 
 ```agda
 sett-in : {X : Type ℓ} {ix : X → V♯} {z : V♯} (x : X) → ix x ≡ z → z ∈ᵗ sett X ix
@@ -45,8 +52,6 @@ sett-out : ∀ {ℓq} {X : Type ℓ} {ix : X → V♯} {z : V♯} (Q : hProp ℓ
          → ((x : X) → ix x ≡ z → ⟨ Q ⟩) → z ∈ᵗ sett X ix → ⟨ Q ⟩
 sett-out Q n f = rec♯ Q n λ u → f (u .fst) (u .snd)
 ```
-
-## Empty set, singletons and pairs
 
 ```agda
 ∅ : V♯
@@ -86,8 +91,6 @@ pair← {a} {b} {z} = map♯ back
   back (inr p) = inr tt* , sym p
 ```
 
-## Unions
-
 ```agda
 ⋃ᶠ : (X : Type ℓ) → (X → V♯) → V♯
 ⋃ᶠ X f = sett (Σ[ x ∶ X ] ⟪ f x ⟫) (λ t → ⟪ f (t .fst) ⟫↪ (t .snd))
@@ -115,8 +118,6 @@ infix 30 ⋃_
   pick u = ∈-asFiber (u .snd .fst) .fst
          , subst (z ∈ᵗ_) (sym (∈-asFiber (u .snd .fst) .snd)) (u .snd .snd)
 ```
-
-## Successor, numerals and ω
 
 ```agda
 sucV : V♯ → V♯
@@ -162,14 +163,21 @@ infix 30 #_
 #-in-ω n = sett-in (lift n) refl
 ```
 
-## Separation
-
 ```agda
 private
   rsz : Resizing (ℓ-suc ℓ) ℓ
   rsz = ΩResizing→Resizing Ωr
+```
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
 module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
   private
     small-φ : ⟪ v ⟫ → hProp ℓ
     small-φ m = rsz (φ (⟪ v ⟫↪ m)) .fst
@@ -195,7 +203,8 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
     s = equivFun (rsz (φ (⟪ v ⟫↪ m)) .snd) q'
 ```
 
-## Power set
+</div>
+</details>
 
 ```agda
 private

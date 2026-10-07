@@ -11,7 +11,9 @@
 <!--/-->
 
 ```agda
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.Prelude using ( Type )
+open import FOL.ZFStructure using ( ZFStructure; module Semantic )
+open import FOL.Hyperdoctrine using ( TruthValues; Hyperdoctrine; wkₜ )
 ```
 
 <!--en-->
@@ -23,12 +25,12 @@ Fix a proposition-valued structure `𝒮 : ZFStructureₕ ℓ`{.Agda}. Its carri
 <!--/-->
 
 ```agda
-module FOL.Semantics {ℓ} (𝒮 : ZFStructureₕ ℓ) where
+module FOL.Semantics {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+                     (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT) where
 ```
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
 open import FOL.Syntax using
   ( Term; con; var
   ; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -50,6 +52,7 @@ Open the fixed structure to use its carrier `S`{.Agda} and relations `≈ˢ`{.Ag
 
 ```agda
 open ZFStructure 𝒮
+private module T = TruthValues 𝒯
 ```
 
 <!--en-->
@@ -136,7 +139,7 @@ The common index `n`{.Agda} requires the environment to have exactly the length 
 
 ```agda
   infix 4 _⊨_
-  _⊨_ : ∀ {n} → Vec S n → Formula K n → hProp ℓ
+  _⊨_ : ∀ {n} → Vec S n → Formula K n → Ω
 ```
 
 <!--en-->
@@ -161,9 +164,9 @@ For conjunction, disjunction and implication, interpret the two subformulas in t
 <!--/-->
 
 ```agda
-  γ ⊨ φ ∧̇ ψ = (γ ⊨ φ) ∧ (γ ⊨ ψ)
-  γ ⊨ φ ∨̇ ψ = (γ ⊨ φ) ∨ (γ ⊨ ψ)
-  γ ⊨ φ ⇒̇ ψ = (γ ⊨ φ) ⇒ (γ ⊨ ψ)
+  γ ⊨ φ ∧̇ ψ = (γ ⊨ φ) T.∧ (γ ⊨ ψ)
+  γ ⊨ φ ∨̇ ψ = (γ ⊨ φ) T.∨ (γ ⊨ ψ)
+  γ ⊨ φ ⇒̇ ψ = (γ ⊨ φ) T.⇒ (γ ⊨ ψ)
 ```
 
 <!--en-->
@@ -175,9 +178,9 @@ Falsity always yields `⊥`{.Agda}. An unbounded quantifier ranges over `x : S`{
 <!--/-->
 
 ```agda
-  γ ⊨ ⊥̇   = ⊥
-  γ ⊨ ∃̇ φ = ∃[ x ∶ S ] x ∷ γ ⊨ φ
-  γ ⊨ ∀̇ φ = ∀[ x ∶ S ] x ∷ γ ⊨ φ
+  γ ⊨ ⊥̇   = T.⊥
+  γ ⊨ ∃̇ φ = T.∃[ (λ x → x ∷ γ ⊨ φ) ]
+  γ ⊨ ∀̇ φ = T.∀[ (λ x → x ∷ γ ⊨ φ) ]
 ```
 
 <!--en-->
@@ -189,8 +192,8 @@ For bounded quantifiers, evaluate the bound `t`{.Agda} in the original environme
 <!--/-->
 
 ```agda
-  γ ⊨ ∀̇∈ t φ = ∀[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒ (x ∷ γ ⊨ φ)
-  γ ⊨ ∃̇∈ t φ = ∃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧ (x ∷ γ ⊨ φ)
+  γ ⊨ ∀̇∈ t φ = T.∀[ (λ x → (x ∈ˢ ⟦ t ⟧ γ) T.⇒ (x ∷ γ ⊨ φ)) ]
+  γ ⊨ ∃̇∈ t φ = T.∃[ (λ x → (x ∈ˢ ⟦ t ⟧ γ) T.∧ (x ∷ γ ⊨ φ)) ]
 ```
 </div>
 </details>
@@ -287,10 +290,56 @@ So far we have started with a formula and obtained a proposition. We can also st
 **定義** (`FormulaPredicate`{.Agda}) `A`{.Agda}、`K`{.Agda}、`ι`{.Agda}、`predicate`{.Agda} を与える。その論理式による表示は、アリティ、そのアリティの論理式、各添字に対応する環境、および各添字で論理式の意味が与えられた述語と等しいことの証明からなる。構成子を `presented`{.Agda} とする。
 <!--/-->
 
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Agree {ℓc} (K : Type ℓc) (ι : K → S) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
+  open At K ι
+  module H = Semantic 𝒮 𝒯 ι
+  private module HD = Hyperdoctrine H.hyperdoctrine
+
+  look : ∀ {n} → Vec S n → H.Env n
+  look γ i = lookup i γ
+
+  private
+    look-cons : ∀ {n} (x : S) (γ : Vec S n) → H.cons x (look γ) ≡ look (x ∷ γ)
+    look-cons x γ = funExt λ { zero → refl ; (suc i) → refl }
+
+    ev-look : ∀ {n} (t : Term K n) (γ : Vec S n) → H.⟦ t ⟧ₜ (look γ) ≡ ⟦ t ⟧ γ
+    ev-look (con c) γ = refl
+    ev-look (var i) γ = refl
+
+    ev-wk-look : ∀ {n} (t : Term K n) (x : S) (γ : Vec S n) → H.⟦ wkₜ t ⟧ₜ (H.cons x (look γ)) ≡ ⟦ t ⟧ γ
+    ev-wk-look (con c) x γ = refl
+    ev-wk-look (var i) x γ = refl
+
+  agree : ∀ {n} (φ : Formula K n) (γ : Vec S n) → HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)
+  agree (t ∈̇ u) γ = cong₂ _∈ˢ_ (ev-look t γ) (ev-look u γ)
+  agree (t ≐ u) γ = cong₂ _≈ˢ_ (ev-look t γ) (ev-look u γ)
+  agree (φ ∧̇ ψ) γ = cong₂ T._∧_ (agree φ γ) (agree ψ γ)
+  agree (φ ∨̇ ψ) γ = cong₂ T._∨_ (agree φ γ) (agree ψ γ)
+  agree (φ ⇒̇ ψ) γ = cong₂ T._⇒_ (agree φ γ) (agree ψ γ)
+  agree ⊥̇ γ = refl
+  agree (∃̇ φ) γ = cong T.∃[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
+  agree (∀̇ φ) γ = cong T.∀[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
+  agree (∀̇∈ t φ) γ = cong T.∀[_] (funExt λ x →
+    cong₂ T._⇒_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
+  agree (∃̇∈ t φ) γ = cong T.∃[_] (funExt λ x →
+    cong₂ T._∧_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
+```
+
+</div>
+</details>
+
 ```agda
 record FormulaPredicate {ℓa ℓc} (A : Type ℓa) (K : Type ℓc)
-                        (ι : K → S) (predicate : A → hProp ℓ)
-    : Type (ℓ-max ℓa (ℓ-max ℓc (ℓ-suc ℓ))) where
+                        (ι : K → S) (predicate : A → Ω)
+    : Type (ℓ-max ℓa (ℓ-max ℓc (ℓ-max ℓ ℓΩ))) where
   constructor presented
 ```
 
@@ -323,88 +372,6 @@ The predicate and constant interpretation are parameters, not additional fields.
 
 表示する述語と定数解釈はパラメータであり、追加のフィールドではない。`reading`{.Agda} は二つの `hProp ℓ`{.Agda} の値を結ぶパスを与える。それに沿って、与えられた述語の証明を充足の証明に移すことも、その逆もできる。論理式や環境の一意性は要求しない。
 <!--/-->
-
-<!--en-->
-## Decisions under excluded middle
-
-Interpreting a formula yields a proposition, not automatically a proof or a refutation. With `lem : LEM ℓ`{.Agda}, however, we can apply excluded middle to that proposition. The hypothesis is needed here, not in the preceding definitions.
-
-**Lemma** (`decideSatisfaction`{.Agda}) Given a constant interpretation, an environment and a formula, `LEM ℓ`{.Agda} yields a decision of the formula's satisfaction proposition.
-
-**Proof** Form the proposition with `At`{.Agda}, then apply `lem`{.Agda}. Keeping the formula and environment as arguments specifies exactly which proposition is being decided.
-<!--zh-->
-## 排中律下的判定
-
-解释一条公式，得到的是命题，并不会自动得到它的证明或反驳。不过，若给定 `lem : LEM ℓ`{.Agda}，就能对这个命题应用排中律。这项假设用在此处，而不是前面的语义定义中。
-
-**引理** (`decideSatisfaction`{.Agda}) 给定常元解释、环境与公式，`LEM ℓ`{.Agda} 给出相应满足命题的判定。
-
-**证明** 用 `At`{.Agda} 得到该命题，再应用 `lem`{.Agda}。把公式与环境保留为实参，就明确记录了判定的对象。
-<!--ja-->
-## 排中律による判定
-
-論理式を解釈して得られるのは命題であり、その証明や反証が自動的に得られるわけではない。ただし `lem : LEM ℓ`{.Agda} が与えられれば、その命題に排中律を適用できる。この仮定を使うのはここからであり、それまでの意味の定義には必要ない。
-
-**補題** (`decideSatisfaction`{.Agda}) 定数解釈・環境・論理式が与えられたとき、`LEM ℓ`{.Agda} から対応する充足命題の判定が得られる。
-
-**証明** `At`{.Agda} でその命題を定め、`lem`{.Agda} を適用する。論理式と環境を引数に残すことで、どの命題を判定しているかが明確になる。
-<!--/-->
-
-```agda
-decideSatisfaction : ∀ {ℓc n} {K : Type ℓc} (ι : K → S)
-                   → LEM ℓ → (γ : Vec S n) → (φ : Formula K n)
-                   → let module I = At K ι in Dec ⟨ γ I.⊨ φ ⟩
-decideSatisfaction ι lem γ φ = lem (γ I.⊨ φ)
-  where module I = At _ ι
-```
-
-<!--en-->
-The atomic cases make this correspondence concrete. Neither formula needs constant names, so take the empty constant domain `⊥* {ℓ}`{.Agda} and its eliminator as the interpretation. The environment `x ∷ y ∷ []`{.Agda} assigns the two objects to their respective positions.
-
-**Corollary** (`decideMembership`{.Agda}) `LEM ℓ`{.Agda} decides membership between any two carrier elements.
-
-**Proof** Apply the lemma to the atomic membership formula. Its two variables evaluate to `x`{.Agda} and `y`{.Agda}, so its meaning is precisely `x ∈ˢ y`{.Agda}.
-<!--zh-->
-两个原子情形让这种对应更具体。它们都不用常元名，因此取空常元域 `⊥* {ℓ}`{.Agda}，用空类型的消去函数作为解释。环境 `x ∷ y ∷ []`{.Agda} 将两个对象放在各自的位置。
-
-**推论** (`decideMembership`{.Agda}) `LEM ℓ`{.Agda} 可判定任意两个载体元素之间的成员关系。
-
-**证明** 将引理应用于成员关系原子公式。两个变元分别求值得到 `x`{.Agda} 和 `y`{.Agda}，所以公式的含义恰好是 `x ∈ˢ y`{.Agda}。
-<!--ja-->
-二つの原子的な場合で、この対応を具体的に確かめる。どちらの式にも定数名は要らないので、空の定数域 `⊥* {ℓ}`{.Agda} を取り、空型の除去関数を解釈に使う。環境 `x ∷ y ∷ []`{.Agda} が二つの対象をそれぞれの位置に割り当てる。
-
-**系** (`decideMembership`{.Agda}) `LEM ℓ`{.Agda} により、台の任意の二要素の所属関係を判定できる。
-
-**証明** 所属の原子論理式に補題を適用する。二つの変数の値はそれぞれ `x`{.Agda} と `y`{.Agda} なので、その意味はちょうど `x ∈ˢ y`{.Agda} である。
-<!--/-->
-
-```agda
-decideMembership : LEM ℓ → (x y : S) → Dec ⟨ x ∈ˢ y ⟩
-decideMembership lem x y =
-  decideSatisfaction {K = ⊥* {ℓ}} (⊥*-rec {A = S}) lem
-    (x ∷ y ∷ []) (var zero ∈̇ var (suc zero))
-```
-
-<!--en-->
-**Corollary** (`decideEquality`{.Agda}) `LEM ℓ`{.Agda} decides the structure's equality relation between any two carrier elements.
-
-**Proof** Use the equality atom with the same constant domain and environment. Its meaning is `x ≈ˢ y`{.Agda}, rather than a claim about Agda path equality.
-<!--zh-->
-**推论** (`decideEquality`{.Agda}) `LEM ℓ`{.Agda} 可判定任意两个载体元素之间由结构指定的相等关系。
-
-**证明** 沿用相同的常元域与环境，改用相等原子公式。其含义是 `x ≈ˢ y`{.Agda}，而不是关于 Agda 路径相等的断言。
-<!--ja-->
-**系** (`decideEquality`{.Agda}) `LEM ℓ`{.Agda} により、台の任意の二要素について、構造が指定する等号の関係を判定できる。
-
-**証明** 定数域と環境はそのままに、等号の原子論理式を使う。その意味は `x ≈ˢ y`{.Agda} であり、Agda のパスによる等しさについての主張ではない。
-<!--/-->
-
-```agda
-decideEquality : LEM ℓ → (x y : S) → Dec ⟨ x ≈ˢ y ⟩
-decideEquality lem x y =
-  decideSatisfaction {K = ⊥* {ℓ}} (⊥*-rec {A = S}) lem
-    (x ∷ y ∷ []) (var zero ≐ var (suc zero))
-```
 
 <!--en-->
 ## Recap

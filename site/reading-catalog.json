@@ -16,9 +16,9 @@
       "chapters": [
         "Base.Prelude",
         "Base.Impredicativity",
-        "Base.Classical",
         "Base.DoubleNegationSheaf",
         "Base.InternalClassical",
+        "Base.SheafAccessibility",
         "FOL.Syntax",
         "FOL.Hyperdoctrine",
         "FOL.ZFStructure",
@@ -59,13 +59,14 @@
         "ja": "周囲のモデル"
       },
       "description": {
-        "en": "The cumulative hierarchy, small truth values, model, and concrete codes.",
-        "zh": "累积层级、小真值、模型与具体编码。",
-        "ja": "累積階層，真理値の大きさ，モデル，具体的な符号を学びます。"
+        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, the model, and concrete codes.",
+        "zh": "层累积层级、小呈现、集合构造、模型与具体编码。",
+        "ja": "層累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
       },
       "chapters": [
         "V.Hierarchy",
-        "V.Smallness",
+        "V.Presentation",
+        "V.Constructions",
         "V.Model",
         "V.Coding"
       ]
@@ -205,7 +206,6 @@
         "ja": "集合の提示，平方律，符号化された単射と基数を学び，GCH の証明を組み立てます。"
       },
       "chapters": [
-        "V.Presentation",
         "L.Ordinal.SquareLaw",
         "L.Coding.Injection",
         "L.Cardinal",
@@ -335,25 +335,6 @@
       "human_reviewed": true
     },
     {
-      "id": "Base.Classical",
-      "title": {
-        "en": "The classical boundary",
-        "zh": "经典逻辑的边界",
-        "ja": "古典論理との境界"
-      },
-      "stage": {
-        "en": "Foundations",
-        "zh": "基础",
-        "ja": "基礎"
-      },
-      "description": {
-        "en": "The classical boundary",
-        "zh": "经典逻辑的边界",
-        "ja": "古典論理との境界"
-      },
-      "human_reviewed": true
-    },
-    {
       "id": "Base.DoubleNegationSheaf",
       "title": {
         "en": "Double-negation sheaves",
@@ -388,6 +369,25 @@
         "en": "Case distinction into sheaves, the universe of sheaves, and internal excluded middle under resizing",
         "zh": "分情形落到层上、层宇宙，以及换级下的内部排中律",
         "ja": "層への場合分け、層の宇宙、リサイズのもとでの内部排中律"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.SheafAccessibility",
+      "title": {
+        "en": "Sheafified accessibility",
+        "zh": "层化可及性",
+        "ja": "層化された到達可能性"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Accessibility that glues along dense propositions, recursion into sheaves, and induction into null propositions",
+        "zh": "沿稠密命题粘合的可及性、到层的递归与到零化命题的归纳",
+        "ja": "稠密命題に沿って貼り合わされる到達可能性、層への再帰、零化命題への帰納"
       },
       "human_reviewed": false
     },
@@ -696,11 +696,11 @@
       "human_reviewed": false
     },
     {
-      "id": "V.Smallness",
+      "id": "V.Presentation",
       "title": {
-        "en": "Small truth values in the cumulative hierarchy",
-        "zh": "累积层级中的小真值",
-        "ja": "累積階層における小さな真理値"
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
       },
       "stage": {
         "en": "The ambient hierarchy",
@@ -708,9 +708,28 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Small truth values in the cumulative hierarchy",
-        "zh": "累积层级中的小真值",
-        "ja": "累積階層における小さな真理値"
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Constructions",
+      "title": {
+        "en": "Set constructions in the sheaf hierarchy",
+        "zh": "层累积层级中的集合构造",
+        "ja": "層累積階層における集合の構成"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The empty set, pairs, unions, separation, power sets, successors and ω",
+        "zh": "空集、配对、并、分离、幂集、后继与 ω",
+        "ja": "空集合、対、和集合、分出、冪集合、後者と ω"
       },
       "human_reviewed": false
     },
@@ -1927,25 +1946,6 @@
         "en": "The constructible universe models ZFC",
         "zh": "可构造宇宙是 ZFC 的模型",
         "ja": "構成可能宇宙は ZFC のモデル"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "V.Presentation",
-      "title": {
-        "en": "Small presentations of sets",
-        "zh": "集合的小呈现",
-        "ja": "集合の小さな提示"
-      },
-      "stage": {
-        "en": "Ordinals, injections and cardinals",
-        "zh": "序数、单射与基数",
-        "ja": "順序数，単射，基数"
-      },
-      "description": {
-        "en": "Small presentations of sets",
-        "zh": "集合的小呈现",
-        "ja": "集合の小さな提示"
       },
       "human_reviewed": false
     },

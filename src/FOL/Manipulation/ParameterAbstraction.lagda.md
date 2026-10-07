@@ -13,7 +13,8 @@ module FOL.Manipulation.ParameterAbstraction where
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.DoubleNegationSheaf using ( Ω♯; module Connectives )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import FOL.Syntax using
   ( Term; con; var
   ; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -237,15 +238,16 @@ Adequacy is the statement that the abstraction does not change meaning. It compa
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ} (𝒮 : ZFStructureₕ ℓ) where
+module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
+  open Connectives {ℓ}
 
-  private module Sem = FOL.Semantics 𝒮
+  private module Sem = FOL.Semantics 𝒮 (sheafTruth _)
 ```
 
 <!--en-->
@@ -418,7 +420,7 @@ Conjunction is the first purely propositional clause. The semantics defines sati
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
-    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ _∧_
+    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ _∧̃_
 ```
 
 <!--en-->
@@ -434,7 +436,7 @@ Disjunction repeats the pattern with propositional disjunction `∨`, and implic
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ _∨_
+    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ _∨̃_
 ```
 
 <!--en-->
@@ -450,7 +452,7 @@ At this point the pattern is worth stating once: every remaining clause either a
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ _⇒_
+    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ _⇒̃_
 ```
 
 <!--en-->
@@ -478,11 +480,11 @@ The unbounded quantifier `∃̇ φ` is the binder case, and its content is that 
 <!--/-->
 
 ```agda
-    ⊨-place (∃̇ φ)   θ γ σ h = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∃̇ φ)   θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇ φ)   θ γ σ h = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∀̇ φ)   θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇∈ t φ) θ γ σ h = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x → cong₂ _⇒_
+    ⊨-place (∀̇∈ t φ) θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _⇒̃_
 ```
 
 <!--en-->
@@ -498,7 +500,7 @@ The universal quantifier `∀̇` is the same argument with the algebra's univers
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
-    ⊨-place (∃̇∈ t φ) θ γ σ h = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x → cong₂ _∧_
+    ⊨-place (∃̇∈ t φ) θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _∧̃_
 ```
 
 <!--en-->
