@@ -472,7 +472,11 @@ module Family (γ : S)
 famStep : (γ : S) → ((δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ)))
         → IsOrd γ → OrderData (Mem (Lset γ))
 famStep = Family.famOrder
+```
 
+`-- perf:` `Y` is passed explicitly to `∈-rec` and `∈-rec-eq`: inferred, it is spelled two ways, and comparing the two sides of `orderData-step` unfolds `famStep` (3.7 s; explicit, 2.7 s, a one-time floor).
+
+```agda
 private
   Y : S → Type (ℓ-suc (ℓ-suc ℓ))
   Y γ = IsOrd γ → OrderData (Mem (Lset γ))
@@ -485,12 +489,12 @@ private
 
 opaque
   orderData : (γ : S) → IsOrd γ → OrderData (Mem (Lset γ))
-  orderData = ∈-rec setY sheafY famStep
+  orderData = ∈-rec {Y = Y} setY sheafY famStep
 
 opaque
   unfolding orderData
   orderData-step : (γ : S) → orderData γ ≡ famStep γ (λ δ _ → orderData δ)
-  orderData-step = ∈-rec-eq setY sheafY famStep
+  orderData-step = ∈-rec-eq {Y = Y} setY sheafY famStep
 
 orderAt : (γ : S) → IsOrd γ → SWO♯ (Mem (Lset γ))
 orderAt γ oγ = order (orderData γ oγ)

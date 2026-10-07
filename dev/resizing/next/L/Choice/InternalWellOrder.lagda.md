@@ -22,7 +22,7 @@ module L.Choice.InternalWellOrder {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
@@ -288,20 +288,59 @@ module Reading {n : ℕ} (d f u v : Fin n) (γ : Vec S n) (od : IsOrd ((lookup d
 
 ## The two readings
 
+`-- perf:` `read` eliminates the six binders through named continuations `k₁`–`k₆` typed by `One`–`Six`; with inferred payloads it took 4.05 s, named it takes under 0.1 s.
+
 ```agda
   opaque
     unfolding Stp StepHolds
     read : ((r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r) → ⟨ γ ⊨ Stp d f u v ⟩♯ → Goal
-    read vals = rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) λ s₁ →
-      rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ s₂ →
-      rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ s₃ →
-      rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ s₄ →
-      rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ s₅ →
-      rec♯ ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ s₆ →
+    read vals h = rec♯ GoalP nGoal k₁ h
+      where
+      GoalP : hProp (ℓ-suc ℓ)
+      GoalP = ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ]
+
+      nGoal : isNull ℓ GoalP
+      nGoal = isNull∥∥♯ _
+
+      T₁ : Type (ℓ-suc ℓ)
+      T₁ = Σ[ tw ∶ S ] One tw
+
+      T₂ : T₁ → Type (ℓ-suc ℓ)
+      T₂ s₁ = Σ[ pw ∶ S ] Two (s₁ .fst) pw
+
+      T₃ : (s₁ : T₁) → T₂ s₁ → Type (ℓ-suc ℓ)
+      T₃ s₁ s₂ = Σ[ rl ∶ S ] Three (s₁ .fst) (s₂ .fst) rl
+
+      T₄ : (s₁ : T₁) (s₂ : T₂ s₁) → T₃ s₁ s₂ → Type (ℓ-suc ℓ)
+      T₄ s₁ s₂ s₃ = Σ[ cs ∶ S ] Four (s₁ .fst) (s₂ .fst) (s₃ .fst) cs
+
+      T₅ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) → T₄ s₁ s₂ s₃ → Type (ℓ-suc ℓ)
+      T₅ s₁ s₂ s₃ s₄ = Σ[ ro ∶ S ] Five (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) ro
+
+      T₆ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) → T₅ s₁ s₂ s₃ s₄ → Type (ℓ-suc ℓ)
+      T₆ s₁ s₂ s₃ s₄ s₅ = Σ[ c0 ∶ S ] Six (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) (s₅ .fst) c0
+
+      k₆ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) (s₅ : T₅ s₁ s₂ s₃ s₄)
+         → T₆ s₁ s₂ s₃ s₄ s₅ → Goal
+      k₆ s₁ s₂ s₃ s₄ s₅ s₆ =
         atAll (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) (s₅ .fst) (s₆ .fst)
           (s₁ .snd .fst) (s₂ .snd .fst) (s₂ .snd .snd .fst) (s₂ .snd .snd .snd .fst)
-          (s₃ .snd .fst) (s₄ .snd .fst) vals (s₅ .snd .fst) (s₆ .snd .fst) (s₆ .snd .snd))
-      (s₅ .snd .snd)) (s₄ .snd .snd)) (s₃ .snd .snd)) (s₂ .snd .snd .snd .snd)) (s₁ .snd .snd)
+          (s₃ .snd .fst) (s₄ .snd .fst) vals (s₅ .snd .fst) (s₆ .snd .fst) (s₆ .snd .snd)
+
+      k₅ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) → T₅ s₁ s₂ s₃ s₄ → Goal
+      k₅ s₁ s₂ s₃ s₄ s₅ = rec♯ GoalP nGoal (k₆ s₁ s₂ s₃ s₄ s₅) (s₅ .snd .snd)
+
+      k₄ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) → T₄ s₁ s₂ s₃ → Goal
+      k₄ s₁ s₂ s₃ s₄ = rec♯ GoalP nGoal (k₅ s₁ s₂ s₃ s₄) (s₄ .snd .snd)
+
+      k₃ : (s₁ : T₁) (s₂ : T₂ s₁) → T₃ s₁ s₂ → Goal
+      k₃ s₁ s₂ s₃ = rec♯ GoalP nGoal (k₄ s₁ s₂ s₃) (s₃ .snd .snd)
+
+      k₂ : (s₁ : T₁) → T₂ s₁ → Goal
+      k₂ s₁ s₂ = rec♯ GoalP nGoal (k₃ s₁ s₂) (s₂ .snd .snd .snd .snd)
+
+      k₁ : T₁ → Goal
+      k₁ s₁ = rec♯ GoalP nGoal (k₂ s₁) (s₁ .snd .snd)
 
     fill : (r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r
          → Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst)
