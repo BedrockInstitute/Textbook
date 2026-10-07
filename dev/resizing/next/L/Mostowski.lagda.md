@@ -24,31 +24,33 @@ module L.Mostowski {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ωr using ( IsOrd; isTransV; isTransVₚ; nullIsTransV )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮ᵥ; isSheafV♯ )
+open import L.Constructible {ℓ} Ωr
+  using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
 open ZFStructure 𝒮ᵥ using ( S; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 ```agda
-open import Cubical.Induction.WellFounded using ( WellFounded; module WFI )
-```
-
-```agda
 module Mostowski (A : Type ℓ) (_≺_ : A → A → Type ℓ)
-                 (wf : WellFounded _≺_)
+                 (wf : Sheafified.WellFounded♯ _≺_ ℓ)
                  (≺-trans : {x y z : A} → x ≺ y → y ≺ z → x ≺ z) where
-  module W = WFI wf using ( induction; induction-compute )
+  private module W = Sheafified _≺_ ℓ
 
   colStep : (p : A) → (∀ r → r ≺ p → S) → S
   colStep p rec = sett (Σ[ r ∶ A ] (r ≺ p)) (λ z → rec (z .fst) (z .snd))
 
+  private module R = W.Rec (λ _ → trunc) (λ _ → isSheafV♯) colStep
+
   opaque
     col : A → S
-    col = W.induction {P = λ _ → S} colStep
+    col p = R.rec (wf p)
 
     col-eq : (p : A) → col p ≡ sett (Σ[ r ∶ A ] (r ≺ p)) (λ z → col (z .fst))
-    col-eq = W.induction-compute colStep
+    col-eq p = W.RecLaw.rec-eq (λ _ → trunc) (λ _ → isSheafV♯) colStep (wf p)
+      ∙ cong (sett (Σ[ r ∶ A ] (r ≺ p))) (funExt λ z →
+          cong (R.rec {z .fst}) (W.isPropAcc♯ (W.access (wf p) (z .fst) (z .snd)) (wf (z .fst))))
 
   col-in : (p r : A) → r ≺ p → col r ∈ᵗ col p
   col-in p r rp = subst (col r ∈ᵗ_) (sym (col-eq p)) ∣ (r , rp) , refl ∣♯
@@ -60,7 +62,7 @@ module Mostowski (A : Type ℓ) (_≺_ : A → A → Type ℓ)
       (subst (b ∈ᵗ_) (col-eq p) b∈)
 
   col-ord : (p : A) → IsOrd (col p)
-  col-ord = W.induction {P = λ p → IsOrd (col p)} ih
+  col-ord = W.induction wf (λ p → IsOrdₚ (col p)) (λ p → nullIsOrd (col p)) ih
     where
     ih : (p : A) → (∀ r → r ≺ p → IsOrd (col r)) → IsOrd (col p)
     ih p rec = tr , mem

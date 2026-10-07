@@ -23,11 +23,13 @@ module L.Constructible {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; nullΠ; null∧; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; isNull∥∥♯ )
+  using ( isNull; nullΠ; null∧; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; isNull∥∥♯
+        ; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax using ( Formula )
 open import V.Hierarchy {ℓ}
   using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction )
+open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
 open import V.Constructions {ℓ} Ωr using ( ∅; ∅-empty; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
@@ -180,4 +182,17 @@ Lset→isL α oα x x∈Lα = ∣ α , (oα , x∈Lα) ∣♯
 
 𝒮ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
 𝒮ʟ = 𝒮ᵥ ↾ isL
+
+isSheafL : isSheaf ℓ (Σ[ x ∶ S ] ⟨ isL x ⟩)
+isSheafL P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)
+  where
+  g : (⟨ P ⟩ → Σ[ x ∶ S ] ⟨ isL x ⟩) → Σ[ x ∶ S ] ⟨ isL x ⟩
+  g k = glueSheaf isSheafV♯ P d (λ p → k p .fst)
+      , nullIsL _ P d λ p →
+          subst (λ w → ⟨ isL w ⟩) (sym (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)) (k p .snd)
+  sec : (k : ⟨ P ⟩ → Σ[ x ∶ S ] ⟨ isL x ⟩) → (λ _ → g k) ≡ k
+  sec k = funExt λ p → Σ≡Prop (λ v → isL v .snd) (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)
+  ret : (w : Σ[ x ∶ S ] ⟨ isL x ⟩) → g (λ _ → w) ≡ w
+  ret w = Σ≡Prop (λ v → isL v .snd)
+    (sepSheaf isSheafV♯ P d _ _ λ p → glueSheaf-β isSheafV♯ P d (λ _ → w .fst) p)
 ```

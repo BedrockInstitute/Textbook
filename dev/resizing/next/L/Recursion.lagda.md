@@ -23,15 +23,14 @@ module L.Recursion {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; isSheaf; glueSheaf; glueSheaf-β
-        ; sepSheaf; module Connectives )
+  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; isSheafV♯ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset-mono )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
 open import L.Ordinal {ℓ} Ωr using ( boundingOrd )
 open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
@@ -45,10 +44,6 @@ module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
 ```
 
 ## What a recursion has to supply
@@ -110,20 +105,6 @@ module Of (R : Recursion) where
 ## From unique existence to functionality
 
 ```agda
-private
-  isSheafS : isSheaf ℓ S
-  isSheafS P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)
-    where
-    g : (⟨ P ⟩ → S) → S
-    g k = glueSheaf isSheafV♯ P d (λ p → k p .fst)
-        , nullIsL _ P d λ p →
-            subst (λ w → ⟨ isL w ⟩) (sym (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)) (k p .snd)
-    sec : (k : ⟨ P ⟩ → S) → (λ _ → g k) ≡ k
-    sec k = funExt λ p → Σ≡Prop (λ v → isL v .snd) (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)
-    ret : (w : S) → g (λ _ → w) ≡ w
-    ret w = Σ≡Prop (λ v → isL v .snd)
-      (sepSheaf isSheafV♯ P d _ _ λ p → glueSheaf-β isSheafV♯ P d (λ _ → w .fst) p)
-
 mereFunct : (graph : Formula S 2) (x : S)
           → ∥ Σ[ y ∶ S ] (⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
                         × ((y' : S) → ⟨ (y' ∷ x ∷ []) ⊨ graph ⟩♯ → y' ≡ y)) ∥♯[ ℓ ]
@@ -139,11 +120,11 @@ mereFunct graph x t = (u .fst , u .snd .fst)
   φ y = Sat y ∧ Uniq y
   nφ : (y : S) → isNull ℓ (φ y)
   nφ y = null∧ ℓ (Sat y) (Uniq y) (((y ∷ x ∷ []) ⊨ graph) .snd)
-    λ P d f y' s → sepSheaf isSheafS P d y' y λ p → f p y' s
+    λ P d f y' s → sepSheaf isSheafL P d y' y λ p → f p y' s
   unique : (y y' : S) → ⟨ φ y ⟩ → ⟨ φ y' ⟩ → y ≡ y'
   unique y y' h h' = sym (h .snd y' (h' .fst))
   u : Σ[ y ∶ S ] ⟨ φ y ⟩
-  u = extract isSheafS φ nφ unique t
+  u = extract isSheafL φ nφ unique t
 ```
 
 ## Starting from a metatheoretic function
