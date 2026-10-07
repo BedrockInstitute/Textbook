@@ -75,6 +75,23 @@ module Sheafified {A : Type ℓa} (_<_ : A → A → Type ℓr) (ℓ₀ : Level)
              → ((p : ⟨ P ⟩) (b : Acc♯ x) → h p ≡ b) → (b : Acc♯ x) → glue P d h ≡ b
     glueCase P d h ih b = sep P d (glue P d h) b λ p → glue-β P d h p ∙ ih p b
 
+  -- The accessibility of a smaller element, read off any proof.
+  access : {x : A} → Acc♯ x → (y : A) → y < x → Acc♯ y
+  access (acc f) y r = f y r
+  access (glue P d h) y r = glue P d (λ p → access (h p) y r)
+  access (glue-β P d h p i) y r = glue-β P d (λ p → access (h p) y r) p i
+  access (sep P d a b k i) y r = sep P d (access a y r) (access b y r) (λ p j → access (k p j) y r) i
+  access (trunc a b p q i j) y r =
+    trunc (access a y r) (access b y r) (λ k → access (p k) y r) (λ k → access (q k) y r) i j
+
+  -- Every proof computes like acc.
+  module RecLaw {Y : A → Type ℓy} (setY : (x : A) → isSet (Y x)) (sY : (x : A) → isSheaf ℓ₀ (Y x))
+                (step : (x : A) → ((y : A) → y < x → Y y) → Y x) where
+    open Rec setY sY step using ( rec )
+
+    rec-eq : {x : A} (a : Acc♯ x) → rec a ≡ step x (λ y r → rec (access a y r))
+    rec-eq {x} a = cong rec (isPropAcc♯ a (acc (access a)))
+
   -- Induction into null propositions.
   induction : (wf : WellFounded♯) (Z : A → hProp ℓz) → ((x : A) → isNull ℓ₀ (Z x))
             → ((x : A) → ((y : A) → y < x → ⟨ Z y ⟩) → ⟨ Z x ⟩) → (x : A) → ⟨ Z x ⟩

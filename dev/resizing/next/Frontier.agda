@@ -14,3 +14,7 @@ import FOL.Manipulation.Relativization
 import FOL.Manipulation.Renaming
 import Base.SheafAccessibility
 import L.WellOrder.Base
+import V.Hierarchy
+import V.Presentation
+import V.Constructions
+import V.Model
