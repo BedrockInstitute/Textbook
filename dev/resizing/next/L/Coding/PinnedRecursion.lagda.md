@@ -23,15 +23,15 @@ module L.Coding.PinnedRecursion {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; bind♯; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_; sucV )
+open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
@@ -66,9 +66,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   PathΩ : V♯ → V♯ → Ω♯ ℓ
   PathΩ x y = Path♯ x y , nullPath x y
 
@@ -650,9 +647,6 @@ module _ (W : S) where
 
         Goal : Type (ℓ-suc ℓ)
         Goal = ⟨ GoalΩ ⟩♯
-```
-
-```agda
 ```
 
 ```agda

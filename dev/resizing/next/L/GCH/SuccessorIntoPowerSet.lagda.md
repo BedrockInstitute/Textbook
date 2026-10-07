@@ -23,8 +23,8 @@ module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
-        ; module Connectives )
+  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
+        ; module Connectives; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -33,9 +33,10 @@ open import FOL.Syntax
 import FOL.ZFModel
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
+open import V.Presentation {ℓ} Ωr using ( extract⟪⟫ )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL )
+  using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
@@ -47,7 +48,6 @@ open import L.GCH.BelowSuccessorCardinal {ℓ} Ωr using ( below-succ-injects )
 open import L.GCH.Assembly {ℓ} Ωr using ( SuccIntoPower )
 open import L.DefinableInjection {ℓ} Ωr using ( module Inj )
 open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( extract⟪⟫ )
 ```
 
 ```agda
@@ -64,17 +64,6 @@ module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFModel; module isZFModel; ℩-spec
 ```agda
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-private
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
-```
-
-```agda
-S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
-S≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 ## Internal subsets belong to the model's power set
@@ -355,7 +344,7 @@ module Build (zf : ModelL.isZFModel) (κ δ : S) (sc : SuccCardL δ κ)
     val : (x : S) → x .fst ∈ᵗ P .fst → Σ[ y ∶ S ] Holds G x y
     val x m = extract isSheafL (λ y → ((pr (x .fst) (y .fst)) ∈ G .fst) .fst)
       (λ y → ((pr (x .fst) (y .fst)) ∈ G .fst) .snd)
-      (λ y y' h h' → S≡ (svG x y y' h h')) (valG x m)
+      (λ y y' h h' → L≡ (svG x y y' h h')) (valG x m)
 
     v : OT.Dom → S
     v b = (val (OT.up b) (OT.up-mem b)) .fst

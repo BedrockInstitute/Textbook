@@ -28,9 +28,8 @@ open import FOL.Syntax
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Constructions {ℓ} Ωr
-  using ( Path♯; nullPath; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
 open import V.Coding {ℓ} Ωr using ( pr )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```

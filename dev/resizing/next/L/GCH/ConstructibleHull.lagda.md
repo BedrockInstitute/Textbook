@@ -23,8 +23,8 @@ module L.GCH.ConstructibleHull {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯
-        ; ∣_∣♯; rec♯; map♯; bind♯; module Connectives )
+  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+        ; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -34,14 +34,16 @@ open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV )
+open import V.Hierarchy {ℓ}
+  using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
 open import V.Coding {ℓ} Ωr using ( pr; module VCode )
 open import V.Constructions {ℓ} Ωr using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
 open import V.Collapse {ℓ} Ωr using ( module Collapse )
 open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆ )
+  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; #∈ω )
+open import L.Ordinal.Stages {ℓ} Ωr using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; ∅ʟ; extensionalL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ; ω-specL )
@@ -60,15 +62,13 @@ open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( val-sat )
 open import L.Choice.CanonicalNames {ℓ} Ωr using ( limitCode; numeral∈limit; pr∈limit )
 open import L.Choice.NameComparison {ℓ} Ωr using ( freeCode-in; freeCode-out )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-fill; relL-rep )
-open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf; isSheafΣnull )
+open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPropLeastOf )
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( module Relation; isL-ord )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( module Relation )
 open import L.GCH.OrderType {ℓ} Ωr
-  using ( Holds; Complete; Src; ValueIs; Correct; nullPathV
-        ; completeAt; complete-in; complete-out
-        ; valueAt; value-in; value-out
-        ; correctAt; correct-in; correct-out )
+  using ( Holds; Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
+        ; value-in; value-out; correctAt; correct-in; correct-out )
 open import L.GCH.OmegaRecursion {ℓ} Ωr using ( module Iterate )
 open import L.GCH.SkolemHull {ℓ} Ωr using ( module HullStage; module Frame )
 open import L.InjectionComposition {ℓ} Ωr using ( appC; appC-adequate )
@@ -115,12 +115,6 @@ private
   i5 = suc i4
   i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
   i6 = suc i5
-
-  S≡ : {x y : CS.S} → x .fst ≡ y .fst → x ≡ y
-  S≡ = Σ≡Prop (λ v → (isL v) .snd)
-
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
 
   nullΣ : {A : hProp (ℓ-suc ℓ)} {B : ⟨ A ⟩ → hProp (ℓ-suc ℓ)}
         → isNull ℓ A → ((a : ⟨ A ⟩) → isNull ℓ (B a))
@@ -275,7 +269,7 @@ module PiIn (Mʟ : CS.S) where
   piFo-val : (q : CS.S) → q .fst ∈ᵗ M → (v : CS.S) → ⟨ (v ∷ q ∷ []) ⊨ piFo ⟩♯
            → v .fst ≡ C.π (q .fst)
   piFo-val q mq v h = rec♯ ((v .fst ≡ C.π (q .fst)) , trunc (v .fst) (C.π (q .fst)))
-    (nullPathV (v .fst) (C.π (q .fst)))
+    (nullPath (v .fst) (C.π (q .fst)))
     (λ { (F , (hc , (hm , hv))) → value-val F hc q mq v hm hv })
     (piFo-out v q h)
 ```
@@ -333,7 +327,7 @@ module PiIn (Mʟ : CS.S) where
     πʟ-graph : (y : CS.S) (hy : y .fst ∈ᵗ Sl.cut .fst)
              → ⟨ (πʟ y hy ∷ y ∷ []) ⊨ piFo ⟩♯
     πʟ-graph y hy =
-      subst (λ y' → ⟨ (πʟ y hy ∷ y' ∷ []) ⊨ piFo ⟩♯) (S≡ refl)
+      subst (λ y' → ⟨ (πʟ y hy ∷ y' ∷ []) ⊨ piFo ⟩♯) (L≡ refl)
         (IH (y .fst) my (Sl.cut-out y hy .snd) .snd my)
       where
       my : y .fst ∈ᵗ M
@@ -345,7 +339,7 @@ module PiIn (Mʟ : CS.S) where
         { dom = Sl.cut ; graph = piFo
         ; funct = λ y hy → (πʟ y hy , πʟ-graph y hy)
           , λ { (v , h) → Σ≡Prop (λ w → ((w ∷ y ∷ []) ⊨ piFo) .fst .snd)
-              (sym (S≡ (piFo-val y (Sl.cut-out y hy .fst) v h))) } }
+              (sym (L≡ (piFo-val y (Sl.cut-out y hy .fst) v h))) } }
 
     private module T = RecursionGraph Rπ using ( F; F-in; pair-out )
 
@@ -430,7 +424,7 @@ module PiIn (Mʟ : CS.S) where
                                 × ((v' : CS.S) → ⟨ (v' ∷ y ∷ []) ⊨ piFo ⟩♯ → v' ≡ v)) ∥♯[ ℓ ]
           wit y hy = ∣ πʟ y hy'
             , ( πʟ-graph y hy'
-              , λ v' hv' → S≡ (piFo-val y my v' hv') ) ∣♯
+              , λ v' hv' → L≡ (piFo-val y my v' hv') ) ∣♯
             where
             my : y .fst ∈ᵗ M
             my = Mq.cut-out y hy .fst
@@ -474,7 +468,7 @@ module PiIn (Mʟ : CS.S) where
       πq-isL = subst (λ t → ⟨ isL t ⟩) val≡π (Vq.table .snd)
 
       good : (mq' : q ∈ᵗ M) → ⟨ ((C.π q , πq-isL) ∷ up q mq' ∷ []) ⊨ piFo ⟩♯
-      good mq' = subst (λ q' → ⟨ ((C.π q , πq-isL) ∷ q' ∷ []) ⊨ piFo ⟩♯) (S≡ refl)
+      good mq' = subst (λ q' → ⟨ ((C.π q , πq-isL) ∷ q' ∷ []) ⊨ piFo ⟩♯) (L≡ refl)
         (piFo-in (C.π q , πq-isL) qS Tab Tab-correct (complete-of qS cl)
           (valueIs-of qS mq cl (C.π q , πq-isL) refl))
 ```
@@ -763,7 +757,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
     valOf-same x m k χ e =
       J (λ x' e' → (m' : x' .fst ∈ᵗ (AllCodes A) .fst) → SM.valOf x m ≡ SM.valOf x' m')
         (λ m' → cong (SM.valOf x) ((x .fst ∈ (AllCodes A) .fst) .fst .snd m m'))
-        (S≡ {x = x} {y = keyOf k χ} e) (keyOf∈ k χ)
+        (L≡ {x = x} {y = keyOf k χ} e) (keyOf∈ k χ)
 
     sat-at : (k : ℕ) (χ : Formula (⊥* {ℓ}) k) (δ : Vec SL k) (z : CS.S)
            → z .fst ≡ graph A δ → (z CS.∈ˢ Tof k χ) ≡ (δ ⊨₀ χ)
@@ -1096,7 +1090,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
 
       result : z .fst ≡ z' .fst
       result = rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-        (nullPathV (z .fst) (z' .fst)) go (SWO♯.tri∙ wL zS z'S)
+        (nullPath (z .fst) (z' .fst)) go (SWO♯.tri∙ wL zS z'S)
         where
         go : Tri∙ (relOf wL zS z'S) (zS ≡ z'S) (relOf wL z'S zS) → z .fst ≡ z' .fst
         go (tri-lt h) = ⊥₀-rec (not-below z' z A₂.h7 A₁.h7 T₂ e'₂ k₂ hb₂ e' e'≡
@@ -1116,7 +1110,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
         Goal = (z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst)
 
         nGoal : isNull ℓ Goal
-        nGoal = nullPathV (z .fst) (z' .fst)
+        nGoal = nullPath (z .fst) (z' .fst)
 
         inner : (Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ k ∶ CS.S ]
                    ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯)
@@ -1365,7 +1359,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
         ; (inr h') → bind♯ h' (λ
           { (inl e) → ∣ inr (inl e) ∣♯
           ; (inr hw) → map♯ (λ { (Z'' , (eZ , hr)) → inr (inr
-              (subst (λ u → ⟨ (w ∷ u ∷ []) ⊨ witFo ⟩♯) (S≡ {x = Z''} {y = Z} eZ)
+              (subst (λ u → ⟨ (w ∷ u ∷ []) ⊨ witFo ⟩♯) (L≡ {x = Z''} {y = Z} eZ)
                 (transport (rs Z'' w) hr))) }) hw }) })
 
       sep-in : (Z w : CS.S) → Body Z w → ⟨ (w ∷ []) ⊨ sepFo Z ⟩♯

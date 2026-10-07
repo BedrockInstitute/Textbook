@@ -23,7 +23,7 @@ module L.Choice.Transversal {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
+  using ( Ω♯; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
@@ -33,7 +33,7 @@ open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
 open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( bound-below₂ )
-open import L.Choice.StageOrders {ℓ} Ωr using ( Mem; relOf; isSheafΣnull )
+open import L.Choice.StageOrders {ℓ} Ωr using ( Mem; relOf )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( module Bound )
 open import L.Coding.Model {ℓ} Ωr using ( appC; appC-adequate )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropLeastOf; module Least )

@@ -22,8 +22,7 @@ module L.GCH.HierarchyDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
+open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀; δ-∧; δ-∃∈ )
@@ -66,12 +65,6 @@ module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
 
 ```agda
 open import Cubical.Data.FinData using ( weakenFin )
-```
-
-```agda
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 ```
 
 

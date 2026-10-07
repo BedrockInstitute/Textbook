@@ -23,7 +23,7 @@ module L.Choice.FiniteStageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯ )
+  using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -349,10 +349,6 @@ module Search {A : Type (ℓ-suc ℓ)} (_≺_ : A → A → Type (ℓ-suc ℓ))
       atAll : (i : Fin (suc n)) → ⟨ P (f i) ⟩ → ⊥₀
       atAll zero    p = n₀ p
       atAll (suc i) p = none i p
-
-  private
-    absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-    absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
 
   module Over (n : ℕ) (f : Fin n → A)
               (cov : (a : A) → ∥ Σ[ i ∶ Fin n ] (f i ≡ a) ∥♯[ ℓ ]) where

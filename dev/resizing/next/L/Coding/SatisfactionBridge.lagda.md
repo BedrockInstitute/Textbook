@@ -23,7 +23,7 @@ module L.Coding.SatisfactionBridge {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
@@ -32,9 +32,9 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Absoluteness
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_ )
+open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
@@ -58,9 +58,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   PathΩ : V♯ → V♯ → Ω♯ ℓ
   PathΩ x y = Path♯ x y , nullPath x y
 ```

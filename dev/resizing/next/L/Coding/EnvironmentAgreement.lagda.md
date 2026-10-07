@@ -22,8 +22,7 @@ module L.Coding.EnvironmentAgreement {ℓ : Level} (Ωr : ΩResizing (ℓ-suc �
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; rec♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
@@ -45,9 +44,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 private
   nn : ℕ → S
   nn j = # j , numL j
-
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 ```
 
 ## Agreement with the environment set

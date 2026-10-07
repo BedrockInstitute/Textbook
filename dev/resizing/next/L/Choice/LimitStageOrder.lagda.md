@@ -23,7 +23,7 @@ module L.Choice.LimitStageOrder {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; null⊥; isNull∥∥♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( ⟨_⟩♯; isNull∥∥♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; module Connectives; recΩ; absurd♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; ¬̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
@@ -66,17 +66,11 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 open SWO♯ limitOrder using () renaming ( _<∙_ to _≺ˡ_ )
 
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
   recP u v f t = rec♯ ((u ≡ v) , trunc u v) (λ P d g → sep P d u v g) f t
 
   recL : ∀ {ℓx} {X : Type ℓx} (a b : Limit) → (X → a ≺ˡ b) → ∥ X ∥♯[ ℓ ] → a ≺ˡ b
   recL a b f t = rec♯ (limit≺ₚ a b) (isNull∥∥♯ _) f t
-
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
 
   sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
   sh2 i = suc (suc i)

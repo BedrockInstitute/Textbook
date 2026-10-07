@@ -24,15 +24,14 @@ module L.Choice.OrderTable {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) wh
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
-        ; module Connectives )
+        ; module Connectives; recΩ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; isSheafL; Lset; Lset→isL; IsOrd; isPropIsOrd )
@@ -63,9 +62,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 private
   sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
   sh2 i = suc (suc i)
-
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 
   PathΩ : V♯ → V♯ → Ω♯ ℓ
   PathΩ a p = Path♯ a p , nullPath a p

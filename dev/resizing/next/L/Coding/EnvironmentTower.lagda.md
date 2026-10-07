@@ -23,8 +23,8 @@ module L.Coding.EnvironmentTower {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; isNull∥∥♯
-        ; null⊥; module Connectives )
+  using ( ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; isNull∥∥♯; null⊥
+        ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )
@@ -62,9 +62,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   recEmpty : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
   recEmpty f t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (f x)) t .lower
 ```

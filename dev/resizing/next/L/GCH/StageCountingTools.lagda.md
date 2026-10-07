@@ -23,22 +23,21 @@ module L.GCH.StageCountingTools {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; isNull; null∧; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯
-        ; module Connectives )
+  using ( ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _≐_; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
+open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ωr using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; #mono )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset→isL )
 open import L.Ordinal {ℓ} Ωr using ( ∈#-elim; mem-ord; ω-ord )
 open import L.Ordinal.Linear {ℓ} Ωr using ( ord-tri )
-open import L.Ordinal.Stages {ℓ} Ωr using ( suc∈or≡ )
+open import L.Ordinal.Stages {ℓ} Ωr using ( suc∈or≡; isL-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
 open import L.Coding.Model {ℓ} Ωr
@@ -63,12 +62,11 @@ open import L.InjectionComposition {ℓ} Ωr
   using ( inclusion-coded; injl-trans; appC; appC-adequate; ω-limit
         ; numeral-into-ω; numeral-into-ω-inj )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( isL-ord; extract⟪⟫ )
 open import L.GCH.FiniteSequenceCoding {ℓ} Ωr using ( seqL; seqL-in; seqL-out )
 open import L.Ordinal.SquareLaw {ℓ} Ωr using ( module FiniteBase )
 open import L.Choice.FiniteStageOrders {ℓ} Ωr
   using ( Tally; StageOrder; stageOrder; finiteStage )  -- lint-agda: keep (StageOrder used as the projection qualifier)
-open import L.GCH.OrderType {ℓ} Ωr using ( Holds; nullPathV; module Code )
+open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
@@ -87,14 +85,8 @@ open FiniteBase using ( fromFin; fromFin-inj; no-inj-Fin; finChoice )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   recPath : ∀ {ℓx} {X : Type ℓx} {x y : V♯} → (X → x ≡ y) → ∥ X ∥♯[ ℓ ] → x ≡ y
-  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPathV x y) f t
-
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
+  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPath x y) f t
 ```
 
 ```agda
@@ -583,7 +575,7 @@ Rsub y x h = related-elim ω (pr (y .fst) (x .fst))
     (specω (prʟ y x) .fst
       (subst (λ w → w ∈ᵗ Rω .fst) (sym (prʟ-fst y x)) h))
 
-module OT = Code Lω Rω Rsub using ( module Conjuncts; Dom; _≺_; isProp≺; ≺-in; ≺-out )
+module OT = Code Lω Rω Rsub using ( module Conjuncts; Dom; _≺_; isProp≺; ≺-in; ≺-out; null≺ )
 
 Wω : SWO♯ ⟪ Lset ω ⟫
 Wω = carry (Lset ω) (orderAt ω ω-ord)
@@ -695,17 +687,13 @@ private
 ## The collapse of each point is finite
 
 ```agda
-  null≺ : (r p : OT.Dom) → isNull ℓ ((r OT.≺ p) , OT.isProp≺ r p)
-  null≺ r p P d f =
-    OT.≺-in r p ((pr (⟪ Lset ω ⟫↪ r) (⟪ Lset ω ⟫↪ p) ∈ Rω .fst) .snd P d λ q → OT.≺-out r p (f q))
-
   SegP : OT.Dom → V♯ → OT.Dom → hProp (ℓ-suc ℓ)
   SegP p b r = ((r OT.≺ p) × (C.col r ≡ b))
              , isProp× (OT.isProp≺ r p) (trunc (C.col r) b)
 
   nullSeg : (p : OT.Dom) (b : V♯) (r : OT.Dom) → isNull ℓ (SegP p b r)
   nullSeg p b r = null∧ ℓ ((r OT.≺ p) , OT.isProp≺ r p) ((C.col r ≡ b) , trunc (C.col r) b)
-    (null≺ r p) (nullPathV (C.col r) b)
+    (OT.null≺ r p) (nullPath (C.col r) b)
 
   uniqSeg : (p : OT.Dom) (b : V♯) (r r' : OT.Dom) → ⟨ SegP p b r ⟩ → ⟨ SegP p b r' ⟩ → r ≡ r'
   uniqSeg p b r r' (_ , e) (_ , e') = I.col-inj r r' (e ∙ sym e')

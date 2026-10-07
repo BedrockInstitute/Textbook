@@ -25,10 +25,9 @@ module L.Axioms.Numerals {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) wher
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; sep; 𝒮ᵥ; extensionality; Path♯ )
 open import V.Constructions {ℓ} Ωr
-  using ( ∅-empty; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←
-        ; sucV; ∈sucV→; ∈sucV←; ∈sucV-inl; self∈sucV; #_ )
+  using ( ∅-empty; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; ∈sucV←; ∈sucV-inl; self∈sucV; #_ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
 open import L.Axioms.Basic {ℓ} Ωr
   using ( hasPairL; hasUnionL; module PairOf; module UnionOf; isL-directed; ∅ʟ )
@@ -44,9 +43,6 @@ open ModelL using ( SetOf; ℩ )
 
 ```agda
 private
-  Path♯ : V♯ → V♯ → hProp (ℓ-suc ℓ)
-  Path♯ x y = (x ≡ y) , trunc x y
-
   unionPair≡suc : (x : V♯) → ⋃ ⁅ x , ⁅ x , x ⁆ ⁆ ≡ sucV x
   unionPair≡suc x = extensionality _ _ to from
     where

@@ -22,8 +22,7 @@ module L.Choice.NameComparisonAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; null⊥; ∥_∥♯[_]; rec♯; map♯; bind♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ; absurd♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
@@ -67,13 +66,6 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```agda
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
 ```
 
 ## One lemma about vectors

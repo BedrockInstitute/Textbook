@@ -22,18 +22,16 @@ module L.GCH.OmegaRecursion {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; Path♯; nullPath )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj )
-open import V.Constructions {ℓ} Ωr
-  using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→; Path♯; nullPath )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono )
+open import V.Constructions {ℓ} Ωr using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; ∈#-elim; boundingOrd )
 open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ωr using ( finSet; finSet-in; finSet-out; module FinOf )
@@ -60,17 +58,11 @@ module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
   recP u v f t = recΩ (Path♯ u v , nullPath u v) f t
 
 isSetS : isSet S
 isSetS = ZFStructure.isSetS 𝒮ʟ
-
-S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
-S≡ = Σ≡Prop (λ v → (isL v) .snd)
 
 Holds : S → S → S → Type (ℓ-suc ℓ)
 Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
@@ -234,7 +226,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
     read (u , hu) = cong (λ p → p .fst) (only (it k) v
       (subst (λ t → ⟨ (v ∷ t ∷ []) ⊨ stepFo ⟩♯)
 
-        (S≡ (corr-val F (z , (s , d)) k u hu))
+        (L≡ (corr-val F (z , (s , d)) k u hu))
         (s (nn k) u (nn (suc k)) v hu h refl)))
 
   itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨ itFo ⟩♯ → v .fst ≡ (it k) .fst
@@ -306,8 +298,8 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
         inner (k' , (_ , (ex' , ev'))) =
 
           subst2 (λ p q → ⟨ (p ∷ q ∷ []) ⊨ stepFo ⟩♯)
-            (S≡ (sym (ev' ∙ cong (λ j → (it j) .fst) k'≡)))
-            (S≡ (sym ev))
+            (L≡ (sym (ev' ∙ cong (λ j → (it j) .fst) k'≡)))
+            (L≡ (sym ev))
             (defines (it k))
           where
 
@@ -333,7 +325,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
   Num q = Σ[ k ∶ ℕ ] (nn k ≡ q)
 
   ω-num : (q : S) → q .fst ∈ᵗ ωʟ .fst → ∥ Num q ∥♯[ ℓ ]
-  ω-num q = map♯ (λ { (i , p) → lower i , S≡ p })
+  ω-num q = map♯ (λ { (i , p) → lower i , L≡ p })
 ```
 
 ```agda
@@ -351,7 +343,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
 
       wit q (k , eq) = it k
         , ( itFo-at (it k) eq (it-graph k)
-          , λ y h → S≡ (itFo-val k y (itFo-at y (sym eq) h)) )
+          , λ y h → L≡ (itFo-val k y (itFo-at y (sym eq) h)) )
 
     module VR = Of valR
 

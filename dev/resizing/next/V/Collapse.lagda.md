@@ -26,9 +26,10 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; hProp♯≡ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
+  using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction
+        ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; _∈ₛ_; ∈∈ₛ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; _⊆ᵗ_ )
+open import V.Constructions {ℓ} Ωr using ( _⊆ᵗ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 

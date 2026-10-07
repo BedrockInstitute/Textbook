@@ -30,10 +30,9 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; �
 open import V.Presentation {ℓ} Ωr
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫ )
 open import V.Constructions {ℓ} Ωr using ( sucV; self∈sucV; ω; separate; separate→; separate← )
-open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; IsOrd; Lset→isL; isTransV; isTransVₚ; nullIsTransV )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; boundingOrd )
-open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc )
+open import L.Ordinal.Stages {ℓ} Ωr using ( ordL )
 open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ωr using ( IsCardinalL; _↪_ )
 open import L.CantorBernstein {ℓ} Ωr using ( readL )
@@ -73,13 +72,6 @@ CardAboveLᵀ =
     (κ : SL.S) → IsOrd (κ .fst) → IsCardinalL κ
   → (κ .fst ∈ᵗ ω → ⊥₀)
   → ∥ Σ[ θ ∶ SL.S ] (IsOrd (θ .fst) × IsCardinalL θ × (κ .fst ∈ᵗ θ .fst)) ∥♯[ ℓ ]
-```
-
-## Ordinals as elements of L
-
-```agda
-ordL : (x : V♯) → IsOrd x → SL.S
-ordL x ox = x , Lset→isL (sucV x) (suc-ord ox) x (ord∈Lset-suc x ox)
 ```
 
 ## From ambient to internal cardinality

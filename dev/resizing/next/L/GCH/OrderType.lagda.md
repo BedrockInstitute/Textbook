@@ -23,19 +23,19 @@ module L.GCH.OrderType {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; sepSheaf )
+  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath )
 open import V.Presentation {ℓ} Ωr
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import V.Constructions {ℓ} Ωr using ( sucV )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset→isL; isSheafL )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL )
 open import L.Ordinal {ℓ} Ωr using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc )
 open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct )
@@ -59,12 +59,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```agda
 Holds : S → S → S → Type (ℓ-suc ℓ)
 Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
-
-nullPathV : (x y : V♯) → isNull ℓ ((x ≡ y) , trunc x y)
-nullPathV x y P d f = sep P d x y f
-
-nullPathS : (x y : S) → isNull ℓ ((x ≡ y) , isSetS x y)
-nullPathS x y P d f = sepSheaf isSheafL P d x y f
 ```
 
 ```agda
@@ -110,6 +104,9 @@ module Collapse (D R : S)
 
     ≺-out : (a b : Dom) → a ≺ b → Holds R (up a) (up b)
     ≺-out a b = ∈∈ₛ {a = pr (↪ a) (↪ b)} {b = R .fst} .snd
+
+    null≺ : (r p : Dom) → isNull ℓ ((r ≺ p) , isProp≺ r p)
+    null≺ r p P d f = ≺-in r p ((pr (↪ r) (↪ p) ∈ R .fst) .snd P d λ q → ≺-out r p (f q))
 
   module W = Sheafified _≺_ ℓ using ( WellFounded♯; induction )
 
@@ -336,7 +333,7 @@ module Internal (D R : S)
     colFo-val : (q : S) (mq : Mem q) (v : S) → ⟨ (v ∷ q ∷ []) ⊨ CF.colFo ⟩♯
               → v .fst ≡ col (toDom q mq)
     colFo-val q mq v h = rec♯ ((v .fst ≡ col (toDom q mq)) , trunc _ _)
-      (nullPathV (v .fst) (col (toDom q mq)))
+      (nullPath (v .fst) (col (toDom q mq)))
       (λ { (F , (hc , hv)) → correct-val F hc (toDom q mq) v
              (subst (λ t → pr t (v .fst) ∈ᵗ F .fst) (sym (toDom-val q mq)) hv) })
       (CF.colFo-out v q h)
@@ -402,8 +399,8 @@ module Internal (D R : S)
           inR : Holds R q (up a) → ⟨ Unique ⟩
           inR h = ∣ zb
             , ( ψ-in zb q (inl (h , ∣ colʟ b , (prʟ-fst q (colʟ b) , IHq q mq (b≺a-of q mq h)) ∣♯))
-              , λ z' hz' → rec♯ ((z' ≡ zb) , isSetS z' zb) (nullPathS z' zb)
-                  (λ { (inl (_ , hv)) → rec♯ ((z' ≡ zb) , isSetS z' zb) (nullPathS z' zb)
+              , λ z' hz' → rec♯ ((z' ≡ zb) , isSetS z' zb) (nullPathL z' zb)
+                  (λ { (inl (_ , hv)) → rec♯ ((z' ≡ zb) , isSetS z' zb) (nullPathL z' zb)
                          (λ { (v , (e , hcol)) → Σ≡Prop (λ w → (isL w) .snd)
                                 (e ∙ cong (pr (q .fst)) (colFo-val q mq v hcol) ∙ sym (prʟ-fst q (colʟ b))) })
                          hv
@@ -413,7 +410,7 @@ module Internal (D R : S)
           outR : (Holds R q (up a) → ⊥₀) → ⟨ Unique ⟩
           outR nh = ∣ ea
             , ( ψ-in ea q (inr (nh , refl))
-              , λ z' hz' → rec♯ ((z' ≡ ea) , isSetS z' ea) (nullPathS z' ea)
+              , λ z' hz' → rec♯ ((z' ≡ ea) , isSetS z' ea) (nullPathL z' ea)
                   (λ { (inl (h , _)) → ⊥₀-rec (nh h)
                      ; (inr (_ , e)) → Σ≡Prop (λ w → (isL w) .snd) e })
                   (ψ-out z' q hz') ) ∣♯
@@ -618,7 +615,7 @@ module Code (D R : S)
 
     module Inj (tri : (a b : Dom) → ∥ (a ≺ b) ⊎ ((a ≡ b) ⊎ (b ≺ a)) ∥♯[ ℓ ]) where
       col-inj : (a b : Dom) → col a ≡ col b → a ≡ b
-      col-inj a b e = Dom≡ (rec♯ ((↪ a ≡ ↪ b) , trunc _ _) (nullPathV (↪ a) (↪ b)) go (tri a b))
+      col-inj a b e = Dom≡ (rec♯ ((↪ a ≡ ↪ b) , trunc _ _) (nullPath (↪ a) (↪ b)) go (tri a b))
         where
         go : (a ≺ b) ⊎ ((a ≡ b) ⊎ (b ≺ a)) → ↪ a ≡ ↪ b
         go (inl k)       = ⊥₀-rec (∈-irrefl (col b)

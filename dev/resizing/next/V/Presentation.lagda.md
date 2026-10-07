@@ -22,7 +22,8 @@ module V.Presentation {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isDense; isSheaf; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( isDense; isSheaf; ∣_∣♯; rec♯; isNull; map♯; ∥_∥♯[_] )
+open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; extensionality )
@@ -205,4 +206,29 @@ isSheaf⟪⟫ a = isSheaf≃ ⟪ a ⟫≃ (isSheafMem a)
 
 isSet⟪⟫ : (a : V♯) → isSet ⟪ a ⟫
 isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc λ z → isProp→isSet (isProp∈ᵗ z a))
+```
+
+## Extracting a member
+
+`-- perf:` `extract⟪⟫` is a sealed extraction, so consumers never meet the glued element.
+
+```agda
+open Classical (ΩResizing→Resizing Ωr) using ( extract )
+
+opaque
+  extract⟪⟫ : (v : V♯) (φ : ⟪ v ⟫ → hProp (ℓ-suc ℓ)) → ((m : ⟪ v ⟫) → isNull ℓ (φ m))
+            → ((m n : ⟪ v ⟫) → ⟨ φ m ⟩ → ⟨ φ n ⟩ → m ≡ n)
+            → ∥ Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩ ∥♯[ ℓ ] → Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩
+  extract⟪⟫ v φ nφ u t = r .fst .lower , r .snd
+    where
+    Up : Type (ℓ-suc ℓ)
+    Up = Lift {ℓ} {ℓ-suc ℓ} ⟪ v ⟫
+
+    sUp : isSheaf ℓ Up
+    sUp = isSheaf≃ (isoToEquiv (iso lower lift (λ _ → refl) (λ _ → refl))) (isSheaf⟪⟫ v)
+
+    r : Σ[ m ∶ Up ] ⟨ φ (m .lower) ⟩
+    r = extract sUp (λ m → φ (m .lower)) (λ m → nφ (m .lower))
+          (λ m n p q → cong lift (u (m .lower) (n .lower) p q))
+          (map♯ (λ s → lift (s .fst) , s .snd) t)
 ```

@@ -23,13 +23,13 @@ module L.Coding.SatisfactionClauseSemantics {ℓ : Level} (Ωr : ΩResizing (ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_; sucV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
@@ -65,9 +65,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   rec∥ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy}
        → (X → ∥ Y ∥♯[ ℓ ]) → ∥ X ∥♯[ ℓ ] → ∥ Y ∥♯[ ℓ ]
   rec∥ f t = bind♯ t f

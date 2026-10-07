@@ -23,16 +23,16 @@ module L.Coding.EnvironmentSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; isSheaf; glueSheaf; glueSheaf-β
-        ; sepSheaf; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; isSheaf; glueSheaf; glueSheaf-β; sepSheaf
+        ; module Connectives; recΩ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_ )
+open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr; #-inj′; #mono; pr-inj )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
@@ -63,9 +63,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 private
   PathΩ : V♯ → V♯ → Ω♯ ℓ
   PathΩ x y = Path♯ x y , nullPath x y
-
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 
   isSheafS : isSheaf ℓ S
   isSheafS P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)

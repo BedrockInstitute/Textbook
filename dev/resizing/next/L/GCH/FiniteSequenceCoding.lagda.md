@@ -23,12 +23,11 @@ module L.GCH.FiniteSequenceCoding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
-        ; module Connectives )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ωr using ( ω; sucV; #_ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; #mono )
@@ -52,9 +51,7 @@ open import L.Cardinal {ℓ} Ωr using ( InjL; IsCardinalL )
 open import L.InjectionComposition {ℓ} Ωr using ( injl-trans )
 open import L.GCH.CardinalRepresentative {ℓ} Ωr using ( cardOf )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} Ωr using ( nullPathV )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr
-  using ( prodL; prodL-in; Goal; module Step; prod-inj; no-fin; ω⊆; isPropInjL )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
 open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
@@ -63,8 +60,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 ```agda
-open import Base.SheafAccessibility using ( module Sheafified )
-open import Base.DoubleNegationSheaf using ( isNull )
 open import Cubical.Data.Nat.Order
   using ( _<_; ≤-refl; ≤-suc; suc-≤-suc; pred-≤-pred; ¬-<-zero; <-split; zero-≤ )
 open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId' )
@@ -72,11 +67,8 @@ open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId'
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   recPath : ∀ {ℓx} {X : Type ℓx} {x y : V♯} → (X → x ≡ y) → ∥ X ∥♯[ ℓ ] → x ≡ y
-  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPathV x y) f t
+  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPath x y) f t
 ```
 
 ```agda
@@ -717,17 +709,6 @@ seq-count α oα α∉ω = bind♯ pairing
   (λ t → Code.injL α oα α∉ω (t .fst) (t .snd .fst) (t .snd .snd .fst)
            (t .snd .snd .snd .fst) (t .snd .snd .snd .snd))
   where
-  square : (a : V♯) → Goal a
-  square a = Sheafified.induction _∈ᵗ_ ℓ foundationV GoalP nullGoal
-    (λ a' ih la oa ca a∉ω' → Step.result a' ih la oa ca a∉ω') a
-    where
-    GoalP : V♯ → hProp (ℓ-suc ℓ)
-    GoalP a' = Goal a' , isPropΠ λ la → isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ →
-      isPropInjL (prodL (a' , la)) (a' , la)
-
-    nullGoal : (a' : V♯) → isNull ℓ (GoalP a')
-    nullGoal a' P d f la oa ca n = isNull∥∥♯ _ P d (λ p → f p la oa ca n)
-
   pairing : InjL (prodL α) α
   pairing = bind♯ (cardOf α oα) build
     where
@@ -739,7 +720,7 @@ seq-count α oα α∉ω = bind♯ pairing
     build (μ , oμ , cardμ , _ , α↪μ , μ↪α) =
       injl-trans (prodL α) (prodL μ) α (prod-inj α μ α↪μ)
         (injl-trans (prodL μ) μ α
-          (square (μ .fst) (μ .snd) oμ cardμ μ∉ω)
+          (pair-law μ oμ cardμ μ∉ω)
           μ↪α)
       where
       μ∉ω : μ .fst ∈ᵗ ω → ⊥₀

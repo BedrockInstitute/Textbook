@@ -23,14 +23,14 @@ module L.Choice.StageOrderAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
+  using ( null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; sucV; #_; ∈sucV→ )
+open import V.Constructions {ℓ} Ωr using ( sucV; #_; ∈sucV→ )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ )
@@ -66,10 +66,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
 ```agda
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
 sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
 sh2 i = suc (suc i)
 

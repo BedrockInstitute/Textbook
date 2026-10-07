@@ -22,7 +22,7 @@ module L.Coding.Closure {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; ∣_∣♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
@@ -40,10 +40,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open ZFStructure 𝒮ʟ using ( S )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 ```
 
 

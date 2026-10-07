@@ -195,4 +195,10 @@ isSheafL P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)
   ret : (w : Σ[ x ∶ S ] ⟨ isL x ⟩) → g (λ _ → w) ≡ w
   ret w = Σ≡Prop (λ v → isL v .snd)
     (sepSheaf isSheafV♯ P d _ _ λ p → glueSheaf-β isSheafV♯ P d (λ _ → w .fst) p)
+
+L≡ : {x y : Σ[ x ∶ S ] ⟨ isL x ⟩} → x .fst ≡ y .fst → x ≡ y
+L≡ = Σ≡Prop (λ v → (isL v) .snd)
+
+nullPathL : (x y : ZFStructure.S 𝒮ʟ) → isNull ℓ ((x ≡ y) , ZFStructure.isSetS 𝒮ʟ x y)
+nullPathL x y P d f = sepSheaf isSheafL P d x y f
 ```

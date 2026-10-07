@@ -23,9 +23,8 @@ module L.Choice.StageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; isSetHProp♯; glueHProp♯; glueHProp♯-β; sepHProp♯
-        ; isSheaf; isSheafΠ; glueSheaf; glueSheaf-β; sepSheaf
-        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯ )
+  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯
+        ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
@@ -46,7 +45,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ```agda
 open import Cubical.Foundations.HLevels using ( isSetΣ; isSetΠ; isSetΠ2 )
-open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
 ```
 
 ## The stage a set is carved at
@@ -90,30 +88,6 @@ birth-in γ ordγ x p h = rec♯ ((birth x p ∈ γ) .fst) ((birth x p ∈ γ) .
 ## Sheaf-valued orders
 
 ```agda
-private
-  isSheafFrom : ∀ {ℓy} {Y : Type ℓy}
-              → (g : (P : hProp ℓ) → (⟨ ¬ ¬ P ⟩) → (⟨ P ⟩ → Y) → Y)
-              → ((P : hProp ℓ) (d : ⟨ ¬ ¬ P ⟩) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩) → g P d h ≡ h p)
-              → ((P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b)
-              → isSheaf ℓ Y
-  isSheafFrom g β sp P d = isoToIsEquiv (iso (λ y _ → y) (g P d) (λ h → funExt (β P d h))
-    (λ y → sp P d (g P d (λ _ → y)) y (β P d (λ _ → y))))
-
-  isSheafΩ♯ : isSheaf ℓ (Ω♯ ℓ)
-  isSheafΩ♯ = isSheafFrom glueHProp♯ glueHProp♯-β sepHProp♯
-
-isSheafΣnull : ∀ {ℓx ℓp} {X : Type ℓx} → isSheaf ℓ X → (Q : X → hProp ℓp)
-             → ((x : X) → isNull ℓ (Q x)) → isSheaf ℓ (Σ[ x ∶ X ] ⟨ Q x ⟩)
-isSheafΣnull {X = X} sX Q nQ = isSheafFrom g β sp
-  where
-  g : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
-  g P d h = glueSheaf sX P d (λ p → h p .fst)
-          , nQ _ P d λ p → subst (λ w → ⟨ Q w ⟩) (sym (glueSheaf-β sX P d (λ p → h p .fst) p)) (h p .snd)
-  β : (P : hProp ℓ) (d : ⟨ ¬ ¬ P ⟩) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
-  β P d h p = Σ≡Prop (λ x → Q x .snd) (glueSheaf-β sX P d (λ p → h p .fst) p)
-  sp : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
-  sp P d a b k = Σ≡Prop (λ x → Q x .snd) (sepSheaf sX P d (a .fst) (b .fst) λ p → cong (λ u → u .fst) (k p))
-
 module _ {A : Type (ℓ-suc ℓ)} (R : A → A → Ω♯ ℓ) where
   private
     _<_ : A → A → Type (ℓ-suc ℓ)
@@ -159,7 +133,7 @@ isSetOrderData : {A : Type (ℓ-suc ℓ)} → isSet (OrderData A)
 isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetHProp♯ ℓ (ℓ-suc ℓ)) (λ R → isProp→isSet (isPropIsSWO R))
 
 isSheafOrderData : {A : Type (ℓ-suc ℓ)} → isSheaf ℓ (OrderData A)
-isSheafOrderData = isSheafΣnull (isSheafΠ λ _ → isSheafΠ λ _ → isSheafΩ♯)
+isSheafOrderData = isSheafΣnull (isSheafΠ λ _ → isSheafΠ λ _ → isSheafHProp♯ {ℓ} {ℓ-suc ℓ})
   (λ R → IsSWO R , isPropIsSWO R) nullIsSWO
 ```
 

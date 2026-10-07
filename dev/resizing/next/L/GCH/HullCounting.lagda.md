@@ -26,16 +26,15 @@ open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives )
 open import Base.InternalClassical using ( module Classical )
-open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
 open import V.Constructions {ℓ} Ωr using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; #∈ω; boundingOrd )
 open import L.Ordinal.Stages {ℓ} Ωr using ( Lset-cumul; ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; ∅ʟ )
@@ -54,9 +53,7 @@ open import L.InjectionComposition {ℓ} Ωr
   using ( inclusion-coded; injl-trans; appC; appC-adequate; module Relation )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
 open import L.GCH.LeastWitnessMap {ℓ} Ωr using ( module Least )
-open import L.GCH.OrderType {ℓ} Ωr using ( nullPathV; nullPathS )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr
-  using ( prodL; prodL-in; prod-inj; ω⊆; Goal; module Step; isPropInjL )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
 open import L.Stage {ℓ} Ωr using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in )
 open import L.GCH.AdequateStages {ℓ} Ωr using ( Superadequate )
@@ -86,11 +83,6 @@ Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 ```agda
 nn : ℕ → S
 nn k = # k , numL k
-```
-
-```agda
-S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
-S≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 ```agda
@@ -228,26 +220,26 @@ The two tagged values are read off the witnesses, so no case is ever decided: th
   private
     leftStep : (y y' z : S) → LeftW y z → LeftW y' z → y ≡ y'
     leftStep y y' z (v , hg , e) (v' , hg' , e') =
-      S≡ (e ∙ cong (pr (# 0)) (sv₁ z v v' hg hg') ∙ sym e')
+      L≡ (e ∙ cong (pr (# 0)) (sv₁ z v v' hg hg') ∙ sym e')
 
     rightStep : (y y' z : S) → RightW y z → RightW y' z → y ≡ y'
     rightStep y y' z (v , hg , e) (v' , hg' , e') =
-      S≡ (e ∙ cong (pr (# 1)) (sv₂ z v v' hg hg') ∙ sym e')
+      L≡ (e ∙ cong (pr (# 1)) (sv₂ z v v' hg hg') ∙ sym e')
 
     left≡ : (y y' z : S) → ∥ LeftW y z ∥♯[ ℓ ] → ∥ LeftW y' z ∥♯[ ℓ ] → y ≡ y'
-    left≡ y y' z a a' = rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y')
-      (λ s → rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y') (leftStep y y' z s) a') a
+    left≡ y y' z a a' = rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y')
+      (λ s → rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y') (leftStep y y' z s) a') a
 
     right≡ : (y y' z : S) → ∥ RightW y z ∥♯[ ℓ ] → ∥ RightW y' z ∥♯[ ℓ ] → y ≡ y'
-    right≡ y y' z a a' = rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y')
-      (λ s → rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y') (rightStep y y' z s) a') a
+    right≡ y y' z a a' = rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y')
+      (λ s → rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y') (rightStep y y' z s) a') a
 
     Sat : S → S → hProp (ℓ-suc ℓ)
     Sat z y = ((y ∷ z ∷ []) ⊨ fo) .fst
 
     uniq : (z y y' : S) → ⟨ Sat z y ⟩ → ⟨ Sat z y' ⟩ → y ≡ y'
-    uniq z y y' h h' = rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y')
-      (λ w → rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y') (go w) (fo-out y' z h'))
+    uniq z y y' h h' = rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y')
+      (λ w → rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y') (go w) (fo-out y' z h'))
       (fo-out y z h)
       where
       go : Wit y z → Wit y' z → y ≡ y'
@@ -347,22 +339,22 @@ The two tagged values are read off the witnesses, so no case is ever decided: th
 
     injW : (y y' z z' : S) → y .fst ≡ y' .fst → Wit y z → Wit y' z' → z .fst ≡ z' .fst
     injW y y' z z' q (inl (_ , a)) (inl (_ , a')) = rec♯ ((z .fst ≡ z' .fst) , trunc _ _)
-      (nullPathV _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
+      (nullPath _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
         (injLL y y' z z' q s) a') a
     injW y y' z z' q (inl (_ , a)) (inr (_ , b')) = rec♯ ((z .fst ≡ z' .fst) , trunc _ _)
-      (nullPathV _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
+      (nullPath _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
         (injLR y y' z z' q s) b') a
     injW y y' z z' q (inr (_ , b)) (inl (_ , a')) = rec♯ ((z .fst ≡ z' .fst) , trunc _ _)
-      (nullPathV _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
+      (nullPath _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
         (injRL y y' z z' q s) a') b
     injW y y' z z' q (inr (_ , b)) (inr (_ , b')) = rec♯ ((z .fst ≡ z' .fst) , trunc _ _)
-      (nullPathV _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
+      (nullPath _ _) (λ s → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
         (injRR y y' z z' q s) b') b
 
   inj : (z : S) (m : Mem z) (z' : S) (m' : Mem z')
       → (fn z m) .fst ≡ (fn z' m') .fst → z .fst ≡ z' .fst
-  inj z m z' m' q = rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
-    (λ w → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPathV _ _)
+  inj z m z' m' q = rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
+    (λ w → rec♯ ((z .fst ≡ z' .fst) , trunc _ _) (nullPath _ _)
       (injW (fn z m) (fn z' m') z z' q w) (fo-out (fn z' m') z' (defines z' m')))
     (fo-out (fn z m) z (defines z m))
 
@@ -465,7 +457,7 @@ module Point (κ : S) (0∈κ : # 0 ∈ᵗ κ .fst) (a : S) where
     ; into = λ _ _ → 0∈κ
     ; graph = fo
     ; defines = λ z m → refl
-    ; only = λ z m y h → S≡ h }
+    ; only = λ z m y h → L≡ h }
 
   inj : (z : S) (m : z .fst ∈ᵗ Y .fst) (z' : S) (m' : z' .fst ∈ᵗ Y .fst)
       → (nn 0) .fst ≡ (nn 0) .fst → z .fst ≡ z' .fst
@@ -473,25 +465,6 @@ module Point (κ : S) (0∈κ : # 0 ∈ᵗ κ .fst) (a : S) where
 
   injL : InjL Y κ
   injL = Inj.injL Dmap inj
-```
-
-## The square law at an ordinal
-
-```agda
-private
-  GoalP : V♯ → hProp (ℓ-suc ℓ)
-  GoalP a = Goal a , isPropΠ λ la → isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ →
-    isPropInjL (prodL (a , la)) (a , la)
-
-  nullGoal : (a : V♯) → isNull ℓ (GoalP a)
-  nullGoal a P d f la oa ca n = isNull∥∥♯ _ P d (λ p → f p la oa ca n)
-
-pair-law : (κ : S) → IsOrd (κ .fst) → IsCardinalL κ → (κ .fst ∈ᵗ ω → ⊥₀)
-         → InjL (prodL κ) κ
-pair-law κ oκ cκ κ∉ω =
-  Sheafified.induction _∈ᵗ_ ℓ foundationV GoalP nullGoal
-    (λ a ih la oa ca a∉ω → Step.result a ih la oa ca a∉ω)
-    (κ .fst) (κ .snd) oκ cκ κ∉ω
 ```
 
 ## The counting argument
@@ -734,9 +707,9 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
     funct : (p z z' : S) → Holds G p z → Holds G p z' → z .fst ≡ z' .fst
     funct p z z' h h' = rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-      (nullPathV (z .fst) (z' .fst))
+      (nullPath (z .fst) (z' .fst))
       (λ a → rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-        (nullPathV (z .fst) (z' .fst)) (read a) (G-out p z' h' .snd))
+        (nullPath (z .fst) (z' .fst)) (read a) (G-out p z' h' .snd))
       (G-out p z h .snd)
       where
       read : GWit p z → GWit p z' → z .fst ≡ z' .fst
@@ -747,7 +720,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
         ee = pr-inj (sym q₂ ∙ q)
         hw₂' : B.LeastWitness Z e s z'
         hw₂' = subst2 (λ e' s' → B.LeastWitness Z e' s' z')
-          (S≡ {x = e₂} {y = e} (ee .snd)) (S≡ {x = s₂} {y = s} (ee .fst)) hw₂
+          (L≡ {x = e₂} {y = e} (ee .snd)) (L≡ {x = s₂} {y = s} (ee .fst)) hw₂
 ```
 
 ```agda
@@ -1076,14 +1049,14 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
   funct-fin : (p z z' : S) → Holds Gf p z → Holds Gf p z' → z .fst ≡ z' .fst
   funct-fin p z z' h h' = rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-    (nullPathV (z .fst) (z' .fst))
+    (nullPath (z .fst) (z' .fst))
     (λ a → rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-      (nullPathV (z .fst) (z' .fst)) (read a) (Gf-out p z' h'))
+      (nullPath (z .fst) (z' .fst)) (read a) (Gf-out p z' h'))
     (Gf-out p z h)
     where
     read : FinW p z → FinW p z' → z .fst ≡ z' .fst
     read (n , v , F , (qp , hn , ht , hv)) (n' , v' , F' , (qp' , hn' , ht' , hv')) =
-      rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst)) (nullPathV (z .fst) (z' .fst))
+      rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst)) (nullPath (z .fst) (z' .fst))
         (λ { (Zn , _ , code) →
            injAt-out zero (eS n m ∷ Zn ∷ []) (((code .snd) .snd) .fst) v z z'
              (subst (λ w → pr (z .fst) (v .fst) ∈ᵗ w) (Te-out n F ht .snd) hv)
@@ -1100,7 +1073,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
         right : Σ[ c ∶ S ] (c .fst ∈ᵗ ωʟ .fst)
         right = n , m
         in left ≡ right
-      pth = Σ≡Prop (λ c → (c .fst ∈ ωʟ .fst) .fst .snd) (S≡ {x = n'} {y = n} (sym (ee .fst)))
+      pth = Σ≡Prop (λ c → (c .fst ∈ ωʟ .fst) .fst .snd) (L≡ {x = n'} {y = n} (sym (ee .fst)))
       qF : F' .fst ≡ (eS n m) .fst
       qF = Te-out n' F' ht' .snd ∙ (λ i → (eS ((pth i) .fst) ((pth i) .snd)) .fst)
 ```

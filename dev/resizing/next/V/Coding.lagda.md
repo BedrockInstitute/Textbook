@@ -25,10 +25,9 @@ module V.Coding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 open import Base.DoubleNegationSheaf using ( ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl; Path♯; nullPath )
 open import V.Constructions {ℓ} Ωr
-  using ( Path♯; nullPath; ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←
-        ; #_; self∈sucV; ∈sucV-inl )
+  using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; #_; self∈sucV; ∈sucV-inl )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 

@@ -23,8 +23,8 @@ module L.Coding.CodeDomainAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; isNull; isNull∥∥♯; squash♯; ∣_∣♯; rec♯; map♯; bind♯
-        ; null⊥; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; isNull; isNull∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
+        ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
@@ -71,10 +71,6 @@ open Connectives {ℓ} using ( _∧̃_ )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 ```
 
 ## Reading the description

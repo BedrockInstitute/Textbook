@@ -29,13 +29,13 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Constructions {ℓ} Ωr using ( ∅; ω; sucV; self∈sucV )
 open import V.Collapse {ℓ} Ωr using ( isExt )
 open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; suc-ord )
-open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset→∈ )
+open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset→∈; ordL )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
 open import L.Axioms.Numerals {ℓ} Ωr using ( sucʟ; sucʟ-fst )
 open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
@@ -47,11 +47,10 @@ open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
 open import L.GCH.SkolemHull {ℓ} Ωr
   using ( module Frame; module HullStage; module HullElemDown )
 open import L.GCH.ConstructibleHull {ℓ} Ωr using ( module PiIn; module Condense′ )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( ordL; ω⊆; no-fin; module Shift )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( ω⊆; no-fin; module Shift )
 open import L.GCH.AdequateStages {ℓ} Ωr using ( superadequate-above; Superadequate )
 open import L.GCH.StageCountingTools {ℓ} Ωr using ( move )
-open import L.GCH.OrderType {ℓ} Ωr using ( nullPathV )
-open import L.GCH.HullCounting {ℓ} Ωr using ( ord⊆Lset; module Count; S≡ )
+open import L.GCH.HullCounting {ℓ} Ωr using ( ord⊆Lset; module Count )
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Classical (ΩResizing→Resizing Ωr) using ( extract )
@@ -124,7 +123,7 @@ module Site (lam : V♯) (ordλ : IsOrd lam)
 
   nullPre : (v : S) (x : V♯) → isNull ℓ (PreP v x)
   nullPre v x = null∧ ℓ ((x ∈ HS.M) .fst) ((HSC.π x ≡ v .fst) , trunc (HSC.π x) (v .fst))
-    ((x ∈ HS.M) .snd) (nullPathV (HSC.π x) (v .fst))
+    ((x ∈ HS.M) .snd) (nullPath (HSC.π x) (v .fst))
 
   uniqPre : (v : S) (x x' : V♯) → ⟨ PreP v x ⟩ → ⟨ PreP v x' ⟩ → x ≡ x'
   uniqPre v x x' (mx , e) (mx' , e') = CI.π-inj x x' mx mx' (e ∙ sym e')
@@ -171,7 +170,7 @@ module Site (lam : V♯) (ordλ : IsOrd lam)
     read : Σ[ α ∶ V♯ ] (IsOrd α × (HS.M ∈ᵗ Lset α)) → ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
     read (α , oα , M∈Lα) =
       subst2 (λ a b → ⟨ (a ∷ b ∷ []) ⊨ P.piFo ⟩♯)
-        (S≡ {x = HSC.π (x .fst) , G .fst} {y = v} e) (S≡ {x = P.up (x .fst) mx} {y = x} refl)
+        (L≡ {x = HSC.π (x .fst) , G .fst} {y = v} e) (L≡ {x = P.up (x .fst) mx} {y = x} refl)
         (G .snd mx)
       where
       G : Σ[ qL ∶ ⟨ isL (HSC.π (x .fst)) ⟩ ]
@@ -186,7 +185,7 @@ module Site (lam : V♯) (ordλ : IsOrd lam)
     , transport (sym (rn (fn v m) v)) (π-graph (fn v m) (pre v m .snd .fst) v (pre v m .snd .snd))
 
   only : (v : S) (m : Mem v) (x' : S) → ⟨ (x' ∷ v ∷ []) ⊨ invFo ⟩♯ → x' ≡ fn v m
-  only v m x' (hx , hp) = S≡ (CI.π-inj (x' .fst) (pre v m .fst) mx' (pre v m .snd .fst)
+  only v m x' (hx , hp) = L≡ (CI.π-inj (x' .fst) (pre v m .fst) mx' (pre v m .snd .fst)
     (sym (P.piFo-val x' mx' v (transport (rn x' v) hp)) ∙ sym (pre v m .snd .snd)))
     where
     mx' : x' .fst ∈ᵗ HS.M

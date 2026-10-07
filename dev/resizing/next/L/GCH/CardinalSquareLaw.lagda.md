@@ -23,25 +23,23 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; null⊥; Ω♯; ⟨_⟩♯; isSheaf
-        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+        ; module Connectives; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl )
-open import V.Presentation {ℓ} Ωr
-  using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; isSheaf≃; isSheaf⟪⟫ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath )
+open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ωr
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( ord-suc-inj )
-open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL; isSheafL )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
-open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc )
+open import L.Ordinal.Stages {ℓ} Ωr using ( ordL )
 open import L.Ordinal.Linear {ℓ} Ωr using ( ord-tri )
 import L.Ordinal.SquareLaw {ℓ} Ωr as SQ
 open import L.WellOrder.Base {ℓ} using ( lt; eq; gt ) renaming ( Tri to TriW )
@@ -57,7 +55,7 @@ open import L.InjectionComposition {ℓ} Ωr
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
 open import L.GCH.CardinalRepresentative {ℓ} Ωr using ( cardOf )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} Ωr using ( Holds; nullPathV; nullPathS; module Code )
+open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
 open import L.InjectionComposition {ℓ} Ωr public using ( module Relation )
 open ZFStructure 𝒮ʟ using ( S; isSetS )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
@@ -68,29 +66,8 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 ```agda
-private
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
-
 isPropInjL : (x y : S) → isProp (InjL x y)
 isPropInjL x y = ∥ Σ[ F ∶ S ] InjCode F x y ∥♯ₚ[ ℓ ] .snd
-
-opaque
-  extract⟪⟫ : (v : V♯) (φ : ⟪ v ⟫ → hProp (ℓ-suc ℓ)) → ((m : ⟪ v ⟫) → isNull ℓ (φ m))
-            → ((m n : ⟪ v ⟫) → ⟨ φ m ⟩ → ⟨ φ n ⟩ → m ≡ n)
-            → ∥ Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩ ∥♯[ ℓ ] → Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩
-  extract⟪⟫ v φ nφ u t = r .fst .lower , r .snd
-    where
-    Up : Type (ℓ-suc ℓ)
-    Up = Lift {ℓ} {ℓ-suc ℓ} ⟪ v ⟫
-
-    sUp : isSheaf ℓ Up
-    sUp = isSheaf≃ (isoToEquiv (iso lower lift (λ _ → refl) (λ _ → refl))) (isSheaf⟪⟫ v)
-
-    r : Σ[ m ∶ Up ] ⟨ φ (m .lower) ⟩
-    r = extract sUp (λ m → φ (m .lower)) (λ m → nφ (m .lower))
-          (λ m n p q → cong lift (u (m .lower) (n .lower) p q))
-          (map♯ (λ s → lift (s .fst) , s .snd) t)
 ```
 
 ```agda
@@ -98,13 +75,6 @@ opaque
   pair≡ : {A : Type ℓ} {B : Type ℓ} {a a' : A} {b b' : B}
         → a ≡ a' → b ≡ b' → (a , b) ≡ (a' , b')
   pair≡ e1 e2 = λ i → e1 i , e2 i
-
-opaque
-  isL-ord : (x : V♯) → IsOrd x → ⟨ isL x ⟩
-  isL-ord x ox = Lset→isL (sucV x) (suc-ord ox) x (ord∈Lset-suc x ox)
-
-ordL : (x : V♯) → IsOrd x → S
-ordL x ox = x , isL-ord x ox
 
 private module Product (K : S) = Relation K K
           ((var (suc zero) ∈̇ con K) ∧̇ (var zero ∈̇ con K))
@@ -127,7 +97,7 @@ prodL-out : (K e : S) → e .fst ∈ᵗ (prodL K) .fst → InProd K (e .fst)
 prodL-out K e h = map♯ (λ { (a , b , q , ma , mb) → a , b , ma , mb , q }) (Product.out K e h)
 ```
 
-`-- perf:` `extract⟪⟫`, `decomp` and `prodL-fst` are sealed extractions, so consumers never meet the glued element.
+`-- perf:` `decomp` and `prodL-fst` are sealed extractions, so consumers never meet the glued element.
 
 ```agda
 opaque
@@ -146,8 +116,8 @@ opaque
       ((a .fst ∈ K .fst) .snd) (isNull∥∥♯ _)
 
     uA : (a a' : S) → ⟨ A a ⟩ → ⟨ A a' ⟩ → a ≡ a'
-    uA a a' h h' = rec♯ ((a ≡ a') , isSetS a a') (nullPathS a a')
-      (λ s → rec♯ ((a ≡ a') , isSetS a a') (nullPathS a a')
+    uA a a' h h' = rec♯ ((a ≡ a') , isSetS a a') (nullPathL a a')
+      (λ s → rec♯ ((a ≡ a') , isSetS a a') (nullPathL a a')
         (λ s' → Σ≡Prop (λ v → (isL v) .snd) (pr-inj (sym (s .snd .snd) ∙ s' .snd .snd) .fst))
         (h' .snd))
       (h .snd)
@@ -165,7 +135,7 @@ opaque
 
     nB : (b : S) → isNull ℓ (B b)
     nB b = null∧ ℓ ((b .fst ∈ K .fst) .fst) ((e ≡ pr (a₀ .fst) (b .fst)) , trunc _ _)
-      ((b .fst ∈ K .fst) .snd) (nullPathV _ _)
+      ((b .fst ∈ K .fst) .snd) (nullPath _ _)
 
     uB : (b b' : S) → ⟨ B b ⟩ → ⟨ B b' ⟩ → b ≡ b'
     uB b b' h h' = Σ≡Prop (λ v → (isL v) .snd) (pr-inj (sym (h .snd) ∙ h' .snd) .snd)
@@ -366,7 +336,7 @@ module Order (κ : S) (oκ : IsOrd (κ .fst)) where
 
   max-out : (a b m : S) (a' b' : ⟪ K ⟫) → a .fst ≡ ↑ a' → b .fst ≡ ↑ b'
           → MaxIs m a b → m .fst ≡ ↑ (maxOrd a' b')
-  max-out a b m a' b' ea eb = rec♯ ((m .fst ≡ ↑ (maxOrd a' b')) , trunc _ _) (nullPathV _ _) go
+  max-out a b m a' b' ea eb = rec♯ ((m .fst ≡ ↑ (maxOrd a' b')) , trunc _ _) (nullPath _ _) go
     where
     go : MaxIs₀ m a b → m .fst ≡ ↑ (maxOrd a' b')
     go (inl (a∈b , e)) = e ∙ eb ∙ cong ↑ (sym (O.max-lt a' b' (subst2 _∈ᵗ_ ea eb a∈b)))
@@ -473,7 +443,7 @@ module Coll (κ : S) (oκ : IsOrd (κ .fst)) where
   Rsub y x h = godel-out P y x h .fst , godel-out P y x h .snd .fst
 
   module OT = Code P R Rsub
-    using (Dom; Dom≡; isProp≺; toDom; up; up-mem; up-toDom; ↪; _≺_; ≺-in; ≺-out; module Conjuncts)
+    using (Dom; Dom≡; isProp≺; toDom; up; up-mem; up-toDom; ↪; _≺_; ≺-in; ≺-out; null≺; module Conjuncts)
 
   φ : OT.Dom → Pair
   φ m = prodL-fst κ (OT.up m) (OT.up-mem m) .fst
@@ -498,10 +468,6 @@ module Coll (κ : S) (oκ : IsOrd (κ .fst)) where
   bwd♯ m n t = OT.≺-in m n
     (rec♯ ((pr (OT.↪ m) (OT.↪ n) ∈ R .fst) .fst) ((pr (OT.↪ m) (OT.↪ n) ∈ R .fst) .snd)
       (λ k → OT.≺-out m n (≺-bwd m n k)) t)
-
-  null≺ : (r p : OT.Dom) → isNull ℓ ((r OT.≺ p) , OT.isProp≺ r p)
-  null≺ r p P' d f =
-    OT.≺-in r p ((pr (OT.↪ r) (OT.↪ p) ∈ R .fst) .snd P' d λ q → OT.≺-out r p (f q))
 
   private module WD = Sheafified OT._≺_ ℓ
 
@@ -688,7 +654,7 @@ module ProdMap (a b F : S)
           , transport (sym (at4 q p x y x' y')) h4 ))) ∣♯ ∣♯ ∣♯ ∣♯
 
   only : (p : S) (mp : Mem p) (q : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯ → q ≡ fn p mp
-  only p mp q h = rec♯ ((q ≡ fn p mp) , isSetS q (fn p mp)) (nullPathS q (fn p mp))
+  only p mp q h = rec♯ ((q ≡ fn p mp) , isSetS q (fn p mp)) (nullPathL q (fn p mp))
     step (mapFo-out q p h)
     where
     x = comp p mp .fst
@@ -765,9 +731,6 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
     D : S
     D = sucʟ mL
 
-    S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
-    S≡ = Σ≡Prop (λ v → (isL v) .snd)
-
     ω⊆m : (z : V♯) → z ∈ᵗ ω → z ∈ᵗ m
     ω⊆m = ω⊆ m om m∉ω
 
@@ -821,20 +784,20 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
     Sat x y = ((y ∷ x ∷ []) ⊨ graph) .fst
 
     uniq : (x y y' : S) → ⟨ Sat x y ⟩ → ⟨ Sat x y' ⟩ → y ≡ y'
-    uniq x y y' h h' = rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y')
-      (λ w → rec♯ ((y ≡ y') , isSetS y y') (nullPathS y y') (go w) (graph-out y' x h'))
+    uniq x y y' h h' = rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y')
+      (λ w → rec♯ ((y ≡ y') , isSetS y y') (nullPathL y y') (go w) (graph-out y' x h'))
       (graph-out y x h)
       where
       go : Wit₀ y x → Wit₀ y' x → y ≡ y'
-      go (inl (_ , e))           (inl (_ , e'))           = S≡ (e ∙ sym e')
+      go (inl (_ , e))           (inl (_ , e'))           = L≡ (e ∙ sym e')
       go (inl (k , _))           (inr (inl (n , _ , _)))  = ⊥₀-rec (n k)
       go (inl (k , _))           (inr (inr (q , _)))      = ⊥₀-rec (ω-fin x k q)
       go (inr (inl (n , _ , _))) (inl (k , _))            = ⊥₀-rec (n k)
-      go (inr (inl (_ , _ , e))) (inr (inl (_ , _ , e'))) = S≡ (e ∙ sym e')
+      go (inr (inl (_ , _ , e))) (inr (inl (_ , _ , e'))) = L≡ (e ∙ sym e')
       go (inr (inl (_ , k , _))) (inr (inr (q , _)))      = ⊥₀-rec (not-both x k q)
       go (inr (inr (q , _)))     (inl (k , _))            = ⊥₀-rec (ω-fin x k q)
       go (inr (inr (q , _)))     (inr (inl (_ , k , _)))  = ⊥₀-rec (not-both x k q)
-      go (inr (inr (_ , e)))     (inr (inr (_ , e')))     = S≡ (e ∙ sym e')
+      go (inr (inr (_ , e)))     (inr (inr (_ , e')))     = L≡ (e ∙ sym e')
 
     exists : (x : S) → Mem x → ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯[ ℓ ]
     exists x h = byCases ((x .fst ∈ ω) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
@@ -872,8 +835,8 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
 
     inj : (x : S) (h : Mem x) (x' : S) (h' : Mem x')
         → (fn x h) .fst ≡ (fn x' h') .fst → x .fst ≡ x' .fst
-    inj x h x' h' e = rec♯ ((x .fst ≡ x' .fst) , trunc _ _) (nullPathV _ _)
-      (λ w → rec♯ ((x .fst ≡ x' .fst) , trunc _ _) (nullPathV _ _) (go w)
+    inj x h x' h' e = rec♯ ((x .fst ≡ x' .fst) , trunc _ _) (nullPath _ _)
+      (λ w → rec♯ ((x .fst ≡ x' .fst) , trunc _ _) (nullPath _ _) (go w)
         (graph-out (fn x' h') x' (defines x' h')))
       (graph-out (fn x h) x (defines x h))
       where
@@ -1003,7 +966,7 @@ module Step (a : V♯) (ih : (a' : V♯) → a' ∈ᵗ a → Goal a')
     Φ r = Below r ∧ Hits r
 
     nΦ : (r : OT.Dom) → isNull ℓ (Φ r)
-    nΦ r = null∧ ℓ (Below r) (Hits r) (null≺ r p) (nullPathV (C.col r) b)
+    nΦ r = null∧ ℓ (Below r) (Hits r) (OT.null≺ r p) (nullPath (C.col r) b)
 
     uΦ : (r r' : OT.Dom) → ⟨ Φ r ⟩ → ⟨ Φ r' ⟩ → r ≡ r'
     uΦ r r' u u' = I.col-inj r r' (u .snd ∙ sym (u' .snd))
@@ -1158,18 +1121,23 @@ module Step (a : V♯) (ih : (a' : V♯) → a' ∈ᵗ a → Goal a')
 ```
 
 ```agda
-square-law-L :
-    (κ : S) → IsOrd (κ .fst) → IsCardinalL κ → ω ∈ᵗ κ .fst
-  → InjL (prodL κ) κ
-square-law-L κ oκ cκ ω∈κ =
-  Sheafified.induction _∈ᵗ_ ℓ foundationV GoalP nullGoal
-    (λ a ih la oa ca a∉ω → Step.result a ih la oa ca a∉ω)
-    (κ .fst) (κ .snd) oκ cκ (λ κ∈ω → ∈-irrefl ω (ω-ord .fst ω∈κ κ∈ω))
-  where
+private
   GoalP : V♯ → hProp (ℓ-suc ℓ)
   GoalP a = Goal a , isPropΠ λ la → isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ →
     isPropInjL (prodL (a , la)) (a , la)
 
   nullGoal : (a : V♯) → isNull ℓ (GoalP a)
   nullGoal a P d f la oa ca n = isNull∥∥♯ _ P d (λ p → f p la oa ca n)
+
+pair-law : (κ : S) → IsOrd (κ .fst) → IsCardinalL κ → (κ .fst ∈ᵗ ω → ⊥₀)
+         → InjL (prodL κ) κ
+pair-law κ oκ cκ κ∉ω =
+  Sheafified.induction _∈ᵗ_ ℓ foundationV GoalP nullGoal
+    (λ a ih la oa ca a∉ω → Step.result a ih la oa ca a∉ω)
+    (κ .fst) (κ .snd) oκ cκ κ∉ω
+
+square-law-L :
+    (κ : S) → IsOrd (κ .fst) → IsCardinalL κ → ω ∈ᵗ κ .fst
+  → InjL (prodL κ) κ
+square-law-L κ oκ cκ ω∈κ = pair-law κ oκ cκ (λ κ∈ω → ∈-irrefl ω (ω-ord .fst ω∈κ κ∈ω))
 ```

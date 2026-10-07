@@ -25,7 +25,7 @@ module V.Constructions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
@@ -38,12 +38,6 @@ open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 ## Reading membership in a family
 
 ```agda
-Path♯ : V♯ → V♯ → hProp (ℓ-suc ℓ)
-Path♯ x y = (x ≡ y) , trunc x y
-
-nullPath : (x y : V♯) → isNull ℓ (Path♯ x y)
-nullPath x y P d f = sep P d x y f
-
 sett-in : {X : Type ℓ} {ix : X → V♯} {z : V♯} (x : X) → ix x ≡ z → z ∈ᵗ sett X ix
 sett-in x p = ∣ x , p ∣♯
 

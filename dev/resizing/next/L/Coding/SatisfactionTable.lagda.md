@@ -22,13 +22,12 @@ module L.Coding.SatisfactionTable {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ∥_∥♯[_]; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
@@ -44,9 +43,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ```agda
 private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
   PathΩ : V♯ → V♯ → Ω♯ ℓ
   PathΩ x y = Path♯ x y , nullPath x y
 ```

@@ -30,7 +30,8 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; ∈-induction; extensionality )
+open import V.Hierarchy {ℓ}
+  using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; ∈-induction; extensionality; Path♯; nullPath )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd )
@@ -56,12 +57,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 private
   sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
   sh2 i = suc (suc i)
-
-  Path♯ : V♯ → V♯ → hProp (ℓ-suc ℓ)
-  Path♯ x y = (x ≡ y) , trunc x y
-
-  nullPath : (x y : V♯) → isNull ℓ (Path♯ x y)
-  nullPath x y P d f = sep P d x y f
 ```
 
 ## What a table records

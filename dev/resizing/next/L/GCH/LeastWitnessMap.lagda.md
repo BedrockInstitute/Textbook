@@ -22,23 +22,21 @@ module L.GCH.LeastWitnessMap {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Coding {ℓ} Ωr using ( pr )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL; L≡ )
+open import L.Ordinal.Stages {ℓ} Ωr using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
-open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf; isSheafΣnull ) renaming ( Mem to MemOf )
+open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf ) renaming ( Mem to MemOf )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-fill; relL-rep )
 import L.WellOrder.Base {ℓ} as WO
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; lt; eq; gt ) renaming ( Tri to Tri∙ )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Graph )
-open import L.GCH.OrderType {ℓ} Ωr using ( nullPathV )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( isL-ord )
 open import L.Coding.Model {ℓ} Ωr using ( appC; appC-adequate )
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
@@ -57,9 +55,6 @@ private
   i0 = zero
   i1 : ∀ {k} → Fin (suc (suc k))
   i1 = suc i0
-
-  S≡ : {x y : S} → x .fst ≡ y .fst → x ≡ y
-  S≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 ## Selecting the least witness below an ordinal
@@ -111,7 +106,7 @@ module Least (γ : V♯) (oγ : IsOrd γ) (X : S) (P : Formula S 2)
     Good x c = At (memS c) x
 
     toMem : (x w : S) (hw : w .fst ∈ᵗ Lset γ) → ⟨ At w x ⟩♯ → ⟨ Good x (w .fst , hw) ⟩♯
-    toMem x w hw = subst (λ v → ⟨ At v x ⟩♯) (S≡ refl)
+    toMem x w hw = subst (λ v → ⟨ At v x ⟩♯) (L≡ refl)
 ```
 
 ```agda
@@ -170,7 +165,7 @@ module Least (γ : V♯) (oγ : IsOrd γ) (X : S) (P : Formula S 2)
   fn-unique : (x : S) (m : Mem x) (w : S) → TWit w x → w .fst ≡ (fn x m) .fst
   fn-unique x m w (hp , hw , mn) =
     rec♯ ((w .fst ≡ (fn x m) .fst) , trunc (w .fst) ((fn x m) .fst))
-      (nullPathV (w .fst) ((fn x m) .fst)) go
+      (nullPath (w .fst) ((fn x m) .fst)) go
       (SWO♯.tri∙ (orderAt γ oγ) c' (Sel.c x m))
     where
     c' : Mγ
@@ -237,7 +232,7 @@ module Least (γ : V♯) (oγ : IsOrd γ) (X : S) (P : Formula S 2)
     ; into = λ x m → subst (λ v → (fn x m) .fst ∈ᵗ v) (sym Lγ-fst) (fn-in x m)
     ; graph = fo
     ; defines = λ x m → fo-in (fn x m) x (fn-holds x m , fn-in x m , fn-least x m)
-    ; only = λ x m w h → S≡ (fn-unique x m w (fo-out w x h)) }
+    ; only = λ x m w h → L≡ (fn-unique x m w (fo-out w x h)) }
 
   private module Gr = Graph Dmap using ( F; F-in; pair-out )
 

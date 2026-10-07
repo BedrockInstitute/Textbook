@@ -38,13 +38,13 @@ open import L.GCH.Assembly {ℓ} Ωr using ( InternalBoundedSubset )
 open import L.InjectionComposition {ℓ} Ωr using ( inclusion-coded; injl-trans )
 open import L.GCH.SkolemHull {ℓ} Ωr
   using ( module UnionKit; module HullStage; module HullElemDown )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; ω⊆ )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; ω⊆; pair-law )
 open import L.GCH.AdequateStages {ℓ} Ωr using ( superadequate-above; Superadequate )
 open import L.GCH.StageCountingTools {ℓ} Ωr using ( move )
 open import L.GCH.StageInjection {ℓ} Ωr using ( stage-counted; module Site )
 open import L.GCH.OmegaRecursion {ℓ} Ωr using ( pairʟ-in )
 open import L.GCH.HullCounting {ℓ} Ωr
-  using ( ord⊆Lset; module Union2; tag-union; module Point; module Count; pair-law )
+  using ( ord⊆Lset; module Union2; tag-union; module Point; module Count )
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```

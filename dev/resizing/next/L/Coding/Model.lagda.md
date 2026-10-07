@@ -23,7 +23,7 @@ module L.Coding.Model {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives )
+  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
@@ -31,9 +31,8 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Constructions {ℓ} Ωr
-  using ( Path♯; nullPath; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Absoluteness {ℓ} Ωr using ( liftFo; transferFo )
@@ -65,12 +64,8 @@ lookup-fst (suc i) (x ∷ γ) = lookup-fst i γ
 ## Application
 
 ```agda
-private
-  PairIs : V♯ → V♯ → Ω♯ ℓ
-  PairIs a p = Path♯ a p , nullPath a p
-
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
+PairIs : V♯ → V♯ → Ω♯ ℓ
+PairIs a p = Path♯ a p , nullPath a p
 
 prAtL : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 prAtL q u v = liftFo (prAt q u v) _

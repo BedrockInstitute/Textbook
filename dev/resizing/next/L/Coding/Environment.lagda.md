@@ -23,15 +23,14 @@ module L.Coding.Environment {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; isNull∥∥♯ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; isNull∥∥♯; recΩ )
 open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈; ⊥̇ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
 open import V.Constructions {ℓ} Ωr
-  using ( Path♯; nullPath; ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl
-        ; self∈sucV; #_ )
+  using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #_ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′ )
 open import L.Coding.PairFormulas {ℓ} Ωr
   using ( prAt; prAt-adequate; prChar-fwd; prChar-bwd
@@ -47,10 +46,6 @@ open import Cubical.Data.FinData using ( inj-toℕ )
 ```agda
 module Sem = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
 open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
-
-private
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
 ```
 
 ## The graph of an environment

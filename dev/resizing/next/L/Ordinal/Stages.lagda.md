@@ -33,8 +33,8 @@ open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; i
 open import V.Constructions {ℓ} Ωr using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Constructible {ℓ} Ωr
-  using ( IsOrd; isTransV; Lset; Lset-trans
-        ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out )
+  using ( IsOrd; isTransV; Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
+        ; isL; Lset→isL )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord )
 open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
 open import L.Rank {ℓ} Ωr using ( rank; rank-upper; rank-ord; rank-fix )
@@ -242,4 +242,15 @@ ord∈Lset-suc = ∈-induction Z nullZ step
     α∈𝒟ₒ : α ∈ᵗ 𝒟ₒ (Lset α)
     α∈𝒟ₒ = 𝒟ₒ-intro (Lset α) α
       ∣ φ-ord {K = ⟪ Lset α ⟫} , OrdAt.defSet-φ-ord α ordα α⊆A ∣♯
+```
+
+## Ordinals as elements of L
+
+```agda
+opaque
+  isL-ord : (x : V♯) → IsOrd x → ⟨ isL x ⟩
+  isL-ord x ox = Lset→isL (sucV x) (suc-ord ox) x (ord∈Lset-suc x ox)
+
+ordL : (x : V♯) → IsOrd x → Σ[ x ∶ V♯ ] ⟨ isL x ⟩
+ordL x ox = x , isL-ord x ox
 ```

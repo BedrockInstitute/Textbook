@@ -72,6 +72,14 @@ A ∈ trunc x y p q i j =
 ```
 
 ```agda
+Path♯ : V♯ → V♯ → hProp (ℓ-suc ℓ)
+Path♯ x y = (x ≡ y) , trunc x y
+
+nullPath : (x y : V♯) → isNull ℓ (Path♯ x y)
+nullPath x y P d f = sep P d x y f
+```
+
+```agda
 𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
 𝒮ᵥ = record
   { S      = V♯

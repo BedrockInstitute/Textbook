@@ -22,14 +22,13 @@ module L.Coding.Expressions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∣_∣♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( Path♯; nullPath; #_; sucV )
+open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
@@ -39,7 +38,7 @@ open import L.Coding.Environment {ℓ} Ωr
         ; env; cons; shiftPairAt; sgl0At; pair0At; tag0At )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ωr
-  using ( lookup-fst; prʟ; prʟ-fst; prAtL; prAtL-adequate; envOverAt
+  using ( PairIs; lookup-fst; prʟ; prʟ-fst; prAtL; prAtL-adequate; envOverAt
         ; Container; container )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
@@ -52,13 +51,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
 ```agda
-private
-  PairIs : V♯ → V♯ → Ω♯ ℓ
-  PairIs a p = Path♯ a p , nullPath a p
-
-  recΩ : ∀ {ℓx} {X : Type ℓx} (Q : Ω♯ ℓ) → (X → ⟨ Q ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ Q ⟩♯
-  recΩ (Q , nQ) f t = rec♯ Q nQ f t
-
 module PairExpression where
   data Expr (n : ℕ) : Type (ℓ-suc ℓ) where
     slot : Fin n → Expr n

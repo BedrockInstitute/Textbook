@@ -23,8 +23,8 @@ module L.GCH.SkolemHull {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf
-        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives )
+  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯
+        ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax using
@@ -50,7 +50,7 @@ open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset→∈; rank-Lset )
 open import L.Ordinal.Linear {ℓ} Ωr using ( ord-tri )
 open import L.Rank {ℓ} Ωr using ( rank-fix )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; module Least )
-open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; isSheafΣnull )
+open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt )
 open import L.Coding.CodeConstructibility {ℓ} Ωr using ( _∪_; cup-out; cup-inl; cup-inr; sgl-out )
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
@@ -66,10 +66,6 @@ open import Cubical.Data.Vec using ( _++_ )
 module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
 module CS = ZFStructure 𝒮ʟ using ( S )
 module Cnt = FOL.Manipulation.ConstantOccurrences.ZeroOccurrences CS.S using ( erase; erase-inv )
-
-private
-  absurd♯ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  absurd♯ k t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (k x)) t .lower
 ```
 
 ```agda
