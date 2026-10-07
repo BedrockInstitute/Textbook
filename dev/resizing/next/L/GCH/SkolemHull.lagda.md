@@ -27,6 +27,7 @@ open import Base.DoubleNegationSheaf
         ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -37,7 +38,6 @@ open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
-open import FOL.Manipulation.Renaming using ( renameTm )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ωr using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
@@ -55,7 +55,7 @@ open import L.Coding.CodeConstructibility {ℓ} Ωr using ( _∪_; cup-out; cup-
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (ΩResizing→Resizing Ωr) using ( null→stable; byCases; extract )
+open Classical (ΩResizing→Resizing Ωr) using ( null→stable; byCases; extract; excluded-middle )
 ```
 
 ```agda
@@ -176,9 +176,9 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
   SB : Type (ℓ-suc ℓ)
   SB = Σ[ x ∶ S ] ⟨ MB x ⟩
 
-  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At )
-  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At )
-  open SemA.At SA id renaming ( _⊨_ to _⊨ᴬ_ ; ⟦_⟧ to ⟦_⟧ᴬ )
+  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At; module Agree )
+  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At; module Agree )
+  open SemA.At SA id using () renaming ( _⊨_ to _⊨ᴬ_ )
   open SemB.At SB id renaming ( _⊨_ to _⊨ᴮ_ ; ⟦_⟧ to ⟦_⟧ᴮ )
 
   Agree : (SA → SB) → Type (ℓ-suc (ℓ-suc ℓ))
@@ -193,83 +193,129 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
     (at∈ : (n : ℕ) (t u : Term SA n) (δ : Vec SA n) → (δ ⊨ᴬ (t ∈̇ u)) ≡ (map g δ ⊨ᴮ mapFo g (t ∈̇ u)))
     (at≐ : (n : ℕ) (t u : Term SA n) (δ : Vec SA n) → (δ ⊨ᴬ (t ≐ u)) ≡ (map g δ ⊨ᴮ mapFo g (t ≐ u)))
     (wit : Witness g) where
+    private module AA = SemA.Agree SA id
+    private module AB = SemB.Agree SA g
+    private module HA = Hyperdoctrine AA.H.hyperdoctrine
+    private module HB = Hyperdoctrine AB.H.hyperdoctrine
+    private module TA = TruthValues (sheafTruth SA)
+    private module TB = TruthValues (sheafTruth SB)
+    private module Bg = SemB.At SA g
+
     private
-      renA : {n : ℕ} (t : Term SA n) (x : SA) (δ : Vec SA n) → ⟦ renameTm suc t ⟧ᴬ (x ∷ δ) ≡ ⟦ t ⟧ᴬ δ
-      renA (con c) x δ = refl
-      renA (var i) x δ = refl
+      tm : {n : ℕ} (t : Term SA n) (γ : Vec SB n) → Bg.⟦ t ⟧ γ ≡ ⟦ mapTm g t ⟧ᴮ γ
+      tm (con c) γ = refl
+      tm (var i) γ = refl
 
-      renB : {n : ℕ} (t : Term SB n) (x : SB) (δ : Vec SB n) → ⟦ renameTm suc t ⟧ᴮ (x ∷ δ) ≡ ⟦ t ⟧ᴮ δ
-      renB (con c) x δ = refl
-      renB (var i) x δ = refl
+      mapped : {n : ℕ} (φ : Formula SA n) (γ : Vec SB n) → (γ Bg.⊨ φ) ≡ (γ ⊨ᴮ mapFo g φ)
+      mapped (t ∈̇ u) γ = cong₂ (λ a b → a .fst ∈ˢ b .fst) (tm t γ) (tm u γ)
+      mapped (t ≐ u) γ = cong₂ (λ a b → a .fst ≈ˢ b .fst) (tm t γ) (tm u γ)
+      mapped (φ ∧̇ ψ) γ = cong₂ TB._∧_ (mapped φ γ) (mapped ψ γ)
+      mapped (φ ∨̇ ψ) γ = cong₂ TB._∨_ (mapped φ γ) (mapped ψ γ)
+      mapped (φ ⇒̇ ψ) γ = cong₂ TB._⇒_ (mapped φ γ) (mapped ψ γ)
+      mapped ⊥̇ γ = refl
+      mapped (∃̇ φ) γ = cong TB.∃[_] (funExt λ x → mapped φ (x ∷ γ))
+      mapped (∀̇ φ) γ = cong TB.∀[_] (funExt λ x → mapped φ (x ∷ γ))
+      mapped (∀̇∈ t φ) γ = cong TB.∀[_] (funExt λ x →
+        cong₂ TB._⇒_ (cong (λ s → x .fst ∈ s .fst) (tm t γ)) (mapped φ (x ∷ γ)))
+      mapped (∃̇∈ t φ) γ = cong TB.∃[_] (funExt λ x →
+        cong₂ TB._∧_ (cong (λ s → x .fst ∈ s .fst) (tm t γ)) (mapped φ (x ∷ γ)))
 
-      mapTm-ren : {n : ℕ} (t : Term SA n) → mapTm g (renameTm suc t) ≡ renameTm suc (mapTm g t)
-      mapTm-ren (con c) = refl
-      mapTm-ren (var i) = refl
+      vecOf : {n : ℕ} → AB.H.Env n → Vec SB n
+      vecOf {zero} ρ = []
+      vecOf {suc n} ρ = ρ zero ∷ vecOf (λ i → ρ (suc i))
 
-      renG : {n : ℕ} (t : Term SA n) (x : SB) (δ : Vec SA n)
-           → ⟦ mapTm g (renameTm suc t) ⟧ᴮ (x ∷ map g δ) ≡ ⟦ mapTm g t ⟧ᴮ (map g δ)
-      renG t x δ = cong (λ u → ⟦ u ⟧ᴮ (x ∷ map g δ)) (mapTm-ren t) ∙ renB (mapTm g t) x (map g δ)
+      look-vecOf : {n : ℕ} (ρ : AB.H.Env n) → AB.look (vecOf ρ) ≡ ρ
+      look-vecOf ρ = funExt (go ρ)
+        where
+        go : {n : ℕ} (ρ : AB.H.Env n) (i : Fin n) → lookup i (vecOf ρ) ≡ ρ i
+        go ρ zero = refl
+        go ρ (suc i) = go (λ j → ρ (suc j)) i
 
-      memRen : {n : ℕ} (t : Term SA n) (x : SB) (δ : Vec SA n)
-             → (x .fst ∈ (⟦ mapTm g (renameTm suc t) ⟧ᴮ (x ∷ map g δ)) .fst)
-             ≡ (x .fst ∈ (⟦ mapTm g t ⟧ᴮ (map g δ)) .fst)
-      memRen t x δ = cong (λ s → x .fst ∈ s .fst) (renG t x δ)
+      vecA : {n : ℕ} → AA.H.Env n → Vec SA n
+      vecA {zero} δ = []
+      vecA {suc n} δ = δ zero ∷ vecA (λ i → δ (suc i))
 
-      memPath : {n : ℕ} (t : Term SA n) (q : SA) (δ : Vec SA n)
-              → (q .fst ∈ (⟦ t ⟧ᴬ δ) .fst) ≡ ((g q) .fst ∈ (⟦ mapTm g t ⟧ᴮ (map g δ)) .fst)
-      memPath {n} t q δ =
-        cong (λ s → q .fst ∈ s .fst) (sym (renA t q δ))
-        ∙ at∈ (suc n) (var zero) (renameTm suc t) (q ∷ δ)
-        ∙ memRen t (g q) δ
+      vecOf-map : {n : ℕ} (δ : AA.H.Env n) → vecOf (λ i → g (δ i)) ≡ map g (vecA δ)
+      vecOf-map {zero} δ = refl
+      vecOf-map {suc n} δ = cong (g (δ zero) ∷_) (vecOf-map (λ i → δ (suc i)))
 
-    agree : Agree g
-    agree n (t ∈̇ u) δ = at∈ n t u δ
-    agree n (t ≐ u) δ = at≐ n t u δ
-    agree n (φ ∧̇ ψ) δ = cong₂ _∧̃_ (agree n φ δ) (agree n ψ δ)
-    agree n (φ ∨̇ ψ) δ = cong₂ _∨̃_ (agree n φ δ) (agree n ψ δ)
-    agree n (φ ⇒̇ ψ) δ = cong₂ _⇒̃_ (agree n φ δ) (agree n ψ δ)
-    agree n ⊥̇ δ = refl
-    agree n (∃̇ ψ) δ = hProp♯≡ fwd bwd
-      where
-      fwd : ⟨ δ ⊨ᴬ (∃̇ ψ) ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∃̇ ψ) ⟩♯
-      fwd = map♯ (λ u → g (u .fst) , subst ⟨_⟩♯ (agree (suc n) ψ (u .fst ∷ δ)) (u .snd))
-      bwd : ⟨ map g δ ⊨ᴮ mapFo g (∃̇ ψ) ⟩♯ → ⟨ δ ⊨ᴬ (∃̇ ψ) ⟩♯
-      bwd h = map♯ (λ u → u .fst , subst ⟨_⟩♯ (sym (agree (suc n) ψ (u .fst ∷ δ))) (u .snd)) (wit n ψ δ h)
-    agree n (∀̇ ψ) δ = hProp♯≡ fwd bwd
-      where
-      fwd : ((q : SA) → ⟨ (q ∷ δ) ⊨ᴬ ψ ⟩♯) → (x : SB) → ⟨ (x ∷ map g δ) ⊨ᴮ mapFo g ψ ⟩♯
-      fwd h x = null→stable (((x ∷ map g δ) ⊨ᴮ mapFo g ψ) .fst) (((x ∷ map g δ) ⊨ᴮ mapFo g ψ) .snd) λ nx →
-        absurd♯ (λ u → lower (u .snd (subst ⟨_⟩♯ (agree (suc n) ψ (u .fst ∷ δ)) (h (u .fst)))))
-          (wit n (¬̇ ψ) δ ∣ x , (λ yes → lift (nx yes)) ∣♯)
-      bwd : ((x : SB) → ⟨ (x ∷ map g δ) ⊨ᴮ mapFo g ψ ⟩♯) → (q : SA) → ⟨ (q ∷ δ) ⊨ᴬ ψ ⟩♯
-      bwd h q = subst ⟨_⟩♯ (sym (agree (suc n) ψ (q ∷ δ))) (h (g q))
-    agree n (∀̇∈ t ψ) δ = hProp♯≡ fwd bwd
-      where
-      mat : Formula SA (suc n)
-      mat = (var zero ∈̇ renameTm suc t) ∧̇ ¬̇ ψ
-      fwd : ((q : SA) → q .fst ∈ᵗ (⟦ t ⟧ᴬ δ) .fst → ⟨ (q ∷ δ) ⊨ᴬ ψ ⟩♯)
-          → (x : SB) → x .fst ∈ᵗ (⟦ mapTm g t ⟧ᴮ (map g δ)) .fst → ⟨ (x ∷ map g δ) ⊨ᴮ mapFo g ψ ⟩♯
-      fwd h x hx = null→stable (((x ∷ map g δ) ⊨ᴮ mapFo g ψ) .fst) (((x ∷ map g δ) ⊨ᴮ mapFo g ψ) .snd) λ nx →
-        absurd♯ (λ u → lower (u .snd .snd (subst ⟨_⟩♯ (agree (suc n) ψ (u .fst ∷ δ))
-            (h (u .fst) (subst ⟨_⟩♯ (sym (memPath t (u .fst) δ))
-                          (subst ⟨_⟩♯ (memRen t (g (u .fst)) δ) (u .snd .fst)))))))
-          (wit n mat δ ∣ x , (subst ⟨_⟩♯ (sym (memRen t x δ)) hx , (λ yes → lift (nx yes))) ∣♯)
-      bwd : ((x : SB) → x .fst ∈ᵗ (⟦ mapTm g t ⟧ᴮ (map g δ)) .fst → ⟨ (x ∷ map g δ) ⊨ᴮ mapFo g ψ ⟩♯)
-          → (q : SA) → q .fst ∈ᵗ (⟦ t ⟧ᴬ δ) .fst → ⟨ (q ∷ δ) ⊨ᴬ ψ ⟩♯
-      bwd h q hq = subst ⟨_⟩♯ (sym (agree (suc n) ψ (q ∷ δ))) (h (g q) (subst ⟨_⟩♯ (memPath t q δ) hq))
-    agree n (∃̇∈ t ψ) δ = hProp♯≡ fwd bwd
-      where
-      mat : Formula SA (suc n)
-      mat = (var zero ∈̇ renameTm suc t) ∧̇ ψ
-      fwd : ⟨ δ ⊨ᴬ (∃̇∈ t ψ) ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∃̇∈ t ψ) ⟩♯
-      fwd = map♯ (λ u → g (u .fst)
-        , (subst ⟨_⟩♯ (memPath t (u .fst) δ) (u .snd .fst) , subst ⟨_⟩♯ (agree (suc n) ψ (u .fst ∷ δ)) (u .snd .snd)))
-      bwd : ⟨ map g δ ⊨ᴮ mapFo g (∃̇∈ t ψ) ⟩♯ → ⟨ δ ⊨ᴬ (∃̇∈ t ψ) ⟩♯
-      bwd h = map♯ (λ u → u .fst
-        , ( subst ⟨_⟩♯ (sym (memPath t (u .fst) δ)) (subst ⟨_⟩♯ (memRen t (g (u .fst)) δ) (u .snd .fst))
-          , subst ⟨_⟩♯ (sym (agree (suc n) ψ (u .fst ∷ δ))) (u .snd .snd)))
-        (wit n mat δ (map♯ (λ v → v .fst , (subst ⟨_⟩♯ (sym (memRen t (v .fst) δ)) (v .snd .fst) , v .snd .snd)) h))
+      toB : {n : ℕ} (ψ : Formula SA n) (ρ : AB.H.Env n) → HB.⟦ ψ ⟧ ρ ≡ (vecOf ρ ⊨ᴮ mapFo g ψ)
+      toB ψ ρ = cong HB.⟦ ψ ⟧ (sym (look-vecOf ρ)) ∙ AB.agree ψ (vecOf ρ) ∙ mapped ψ (vecOf ρ)
+
+      look-map : {n : ℕ} (δ : Vec SA n) → (λ i → g (AA.look δ i)) ≡ AB.look (map g δ)
+      look-map δ = funExt λ i → go i δ
+        where
+        go : {n : ℕ} (i : Fin n) (δ : Vec SA n) → g (lookup i δ) ≡ lookup i (map g δ)
+        go zero (x ∷ δ) = refl
+        go (suc i) (x ∷ δ) = go i δ
+
+      tm-g : {n : ℕ} (t : Term SA n) (δ : AA.H.Env n) → AB.H.⟦ t ⟧ₜ (λ i → g (δ i)) ≡ g (AA.H.⟦ t ⟧ₜ δ)
+      tm-g (con c) δ = refl
+      tm-g (var i) δ = refl
+
+      classical : (X : Type (ℓ-suc ℓ)) → TruthValues.isClassical (sheafTruth X)
+      classical X a = rec♯ ((a TX.∨ TX.¬ a) .fst) ((a TX.∨ TX.¬ a) .snd)
+        (⊎-rec (TX.∨-inl {a} {TX.¬ a}) (λ na → TX.∨-inr {a} {TX.¬ a} (TX.⇒-intro {a} {TX.⊥} λ x → ⊥₀-rec (na x))))
+        (excluded-middle (a .fst))
+        where module TX = TruthValues (sheafTruth X)
+
+    pull : Morphism AB.H.hyperdoctrine AA.H.hyperdoctrine
+    pull = record
+      { act    = λ p δ → p (λ i → g (δ i))
+      ; act-[] = λ a σ → funExt λ δ → cong a (funExt λ i → tm-g (σ i) δ)
+      ; act-⊤  = refl
+      ; act-⊥  = refl
+      ; act-∧  = λ a b → refl
+      ; act-∨  = λ a b → refl
+      ; act-⇒  = λ a b → refl
+      ; act-∈  = funExt λ ρ → sym (at∈ 2 (var zero) (var (suc zero)) (ρ zero ∷ ρ (suc zero) ∷ []))
+      ; act-≈  = funExt λ ρ → sym (at≐ 2 (var zero) (var (suc zero)) (ρ zero ∷ ρ (suc zero) ∷ [])) }
+
+    private
+      open Morphism pull using ( TarskiVaught; module Elementary )
+
+      tarski-vaught : TarskiVaught
+      tarski-vaught {n} ψ = funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+        where
+        P : HB.Pred (suc n)
+        P = HB.⟦ ψ ⟧
+
+        gδ : {m : ℕ} → AA.H.Env m → AB.H.Env m
+        gδ δ i = g (δ i)
+
+        cons-g : (q : SA) (δ : AA.H.Env n) → (λ i → g (AA.H.cons q δ i)) ≡ AB.H.cons (g q) (gδ δ)
+        cons-g q δ = funExt λ { zero → refl ; (suc i) → refl }
+
+        fwd : (δ : AA.H.Env n) → ⟨ HB.∃[ P ] (gδ δ) ⟩♯ → ⟨ HA.∃[ (λ ρ → P (gδ ρ)) ] δ ⟩♯
+        fwd δ h = map♯ (λ u → u .fst , back u) (wit n ψ (vecA δ) (map♯ (λ v → v .fst , forth v) h))
+          where
+          forth : (v : Σ[ y ∶ SB ] ⟨ P (AB.H.cons y (gδ δ)) ⟩♯)
+                → ⟨ (v .fst ∷ map g (vecA δ)) ⊨ᴮ mapFo g ψ ⟩♯
+          forth (y , hy) = subst (λ w → ⟨ (y ∷ w) ⊨ᴮ mapFo g ψ ⟩♯) (vecOf-map δ)
+            (subst ⟨_⟩♯ (toB ψ (AB.H.cons y (gδ δ))) hy)
+
+          back : (u : Σ[ q ∶ SA ] ⟨ (g q ∷ map g (vecA δ)) ⊨ᴮ mapFo g ψ ⟩♯)
+               → ⟨ P (gδ (AA.H.cons (u .fst) δ)) ⟩♯
+          back (q , hq) = subst (λ w → ⟨ P w ⟩♯) (sym (cons-g q δ))
+            (subst ⟨_⟩♯ (sym (toB ψ (AB.H.cons (g q) (gδ δ))))
+              (subst (λ w → ⟨ (g q ∷ w) ⊨ᴮ mapFo g ψ ⟩♯) (sym (vecOf-map δ)) hq))
+
+        bwd : (δ : AA.H.Env n) → ⟨ HA.∃[ (λ ρ → P (gδ ρ)) ] δ ⟩♯ → ⟨ HB.∃[ P ] (gδ δ) ⟩♯
+        bwd δ = map♯ λ u → g (u .fst) , subst (λ w → ⟨ P w ⟩♯) (cons-g (u .fst) δ) (u .snd)
+
+      open Elementary (AB.H.boolean (classical SB)) (AA.H.boolean (classical SA)) tarski-vaught
+        using ( elementary )
+
+    opaque
+      agree : Agree g
+      agree n φ δ =
+          sym (AA.agree φ δ)
+        ∙ sym (cong (λ h → h (AA.look δ)) (elementary φ))
+        ∙ cong HB.⟦ φ ⟧ (look-map δ)
+        ∙ AB.agree φ (map g δ)
+        ∙ mapped φ (map g δ)
 ```
+
 
 ## The Tarski-Vaught criterion inside a stage
 
