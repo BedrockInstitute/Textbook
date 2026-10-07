@@ -151,6 +151,10 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
     (isPropLeastOf wo isSetS𝒮 sheafS (Pred k ψ (vals cs))
       (_ , choose k ψ (vals cs) .snd .fst w) (_ , search-least k ψ (vals cs) w))
 
+  val-unsat : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (cs : Vec Code k)
+            → (Sat k ψ (vals cs) → ⊥₀) → val (wit k ψ cs) ≡ junk
+  val-unsat k ψ cs n = choose k ψ (vals cs) .snd .snd n
+
   vals≡map : {m : ℕ} (cs : Vec Code m) → vals cs ≡ map val cs
   vals≡map [] = refl
   vals≡map (c ∷ cs') = cong₂ _∷_ refl (vals≡map cs')
