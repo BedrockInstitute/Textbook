@@ -197,7 +197,6 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
     private module AB = SemB.Agree SA g
     private module HA = Hyperdoctrine AA.H.hyperdoctrine
     private module HB = Hyperdoctrine AB.H.hyperdoctrine
-    private module TA = TruthValues (sheafTruth SA)
     private module TB = TruthValues (sheafTruth SB)
     private module Bg = SemB.At SA g
 
