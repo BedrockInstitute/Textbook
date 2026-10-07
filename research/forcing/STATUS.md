@@ -1283,7 +1283,7 @@ occur in this acceptance update.
 K15 production integration is deferred. The ground-model definability theorem is
 proved for supplied-generic extensions along the
 [detailed route](notes/ground-definability-roadmap-2026-10.md), in new modules under
-`active/current/Geology/`. None is committed.
+`active/current/Geology/`, committed in `3e2baf31`.
 
 `Geology/GroundDefinability.agda` states, inside an arbitrary ordinary ZFC ground
 with the explicit `LEM`, a condition order, a supplied generic filter and a base
@@ -1316,3 +1316,17 @@ is the ground pair `(δ, P(δ) ∪ P(δ × δ))` with `δ = κ₀⁺`, `κ₀ = 
   `Definability` (forward and reverse directions) and `GroundDefinability`.
 - `Forcing/WellOrderCollapse.agda` gains `collapse-unique`;
   `Forcing/OrdinalRanks.agda` exports the rank recursion's `unique`.
+
+### Cohen instance and a proper ground (2026-10-07)
+
+Package A of the [follow-up route](../../dev/geology-uniform-grounds-route-2026-10.md).
+`Geology/CohenGround.agda` specializes `ground-definable` to the Cohen order
+`Add(ω, κ)` over any ordinary ZFC ground with the explicit `LEM` and any generic
+filter. Its `generic-not-ground` shows, for an index `i ∈ κ`, that the generic
+filter, as an element of the extension, is not in the ground. The density
+argument inserts the two bits at a fresh coordinate and uses the existing
+`opposite-incompatible`. `Geology/LCohenGround.agda` instantiates both results at
+the countable-ground Cohen extension of K11 with `κ = ω₂` and `i = ω₁`, so the
+theorem's hypotheses are met by an actual model in which the ground is a proper
+definable class.
+

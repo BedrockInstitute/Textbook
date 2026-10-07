@@ -28,6 +28,13 @@ chapter text changes. Regenerating this report changes neither approvals nor
 review flags. Once review is complete, delete this temporary
 inventory and its README references, retaining the durable policy and decisions.
 
+## Active research plans
+
+[geology-uniform-grounds-route-2026-10.md](geology-uniform-grounds-route-2026-10.md)
+records the route after ground definability: uniform grounds, the mantle and the
+Ground Axiom with schema-level validity, avoiding Gödel operations and rud
+functions, and what is deferred.
+
 ## Research evidence
 
 `literature/` contains source digests, bibliography and investigations cited by
