@@ -102,17 +102,17 @@ private
   isSheafΩ♯ : isSheaf ℓ (Ω♯ ℓ)
   isSheafΩ♯ = isSheafFrom glueHProp♯ glueHProp♯-β sepHProp♯
 
-  isSheafΣnull : ∀ {ℓx ℓp} {X : Type ℓx} → isSheaf ℓ X → (Q : X → hProp ℓp)
-               → ((x : X) → isNull ℓ (Q x)) → isSheaf ℓ (Σ[ x ∶ X ] ⟨ Q x ⟩)
-  isSheafΣnull {X = X} sX Q nQ = isSheafFrom g β sp
-    where
-    g : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
-    g P d h = glueSheaf sX P d (λ p → h p .fst)
-            , nQ _ P d λ p → subst (λ w → ⟨ Q w ⟩) (sym (glueSheaf-β sX P d (λ p → h p .fst) p)) (h p .snd)
-    β : (P : hProp ℓ) (d : ⟨ ¬ ¬ P ⟩) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
-    β P d h p = Σ≡Prop (λ x → Q x .snd) (glueSheaf-β sX P d (λ p → h p .fst) p)
-    sp : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
-    sp P d a b k = Σ≡Prop (λ x → Q x .snd) (sepSheaf sX P d (a .fst) (b .fst) λ p → cong (λ u → u .fst) (k p))
+isSheafΣnull : ∀ {ℓx ℓp} {X : Type ℓx} → isSheaf ℓ X → (Q : X → hProp ℓp)
+             → ((x : X) → isNull ℓ (Q x)) → isSheaf ℓ (Σ[ x ∶ X ] ⟨ Q x ⟩)
+isSheafΣnull {X = X} sX Q nQ = isSheafFrom g β sp
+  where
+  g : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
+  g P d h = glueSheaf sX P d (λ p → h p .fst)
+          , nQ _ P d λ p → subst (λ w → ⟨ Q w ⟩) (sym (glueSheaf-β sX P d (λ p → h p .fst) p)) (h p .snd)
+  β : (P : hProp ℓ) (d : ⟨ ¬ ¬ P ⟩) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β P d h p = Σ≡Prop (λ x → Q x .snd) (glueSheaf-β sX P d (λ p → h p .fst) p)
+  sp : (P : hProp ℓ) → ⟨ ¬ ¬ P ⟩ → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp P d a b k = Σ≡Prop (λ x → Q x .snd) (sepSheaf sX P d (a .fst) (b .fst) λ p → cong (λ u → u .fst) (k p))
 
 module _ {A : Type (ℓ-suc ℓ)} (R : A → A → Ω♯ ℓ) where
   private

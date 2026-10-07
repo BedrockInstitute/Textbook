@@ -39,7 +39,6 @@ import L.Axioms.Numerals
 import L.Axioms.Infinity
 import L.Axioms.Power
 import L.Recursion
-import W3Check
 import L.Ordinal.SquareLaw
 import L.Coding.PairFormulas
 import L.Coding.Model
@@ -77,3 +76,12 @@ import L.Choice.FiniteStageOrders
 import L.Choice.FirstIntersectionStage
 import L.Choice.CanonicalNames
 import L.Choice.StageOrders
+import L.Choice.OrderTable
+import L.Choice.StageOrderAdequacy
+import L.Choice.NameComparison
+import L.Choice.NameComparisonAdequacy
+import L.Choice.LimitStageOrder
+import L.Choice.EarliestDisagreement
+import L.Choice.InternalWellOrder
+import L.Choice.Transversal
+import L.Model

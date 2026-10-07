@@ -1,22 +1,41 @@
+```agda
 {-# OPTIONS --cubical --safe --guardedness #-}
--- W3 checkpoint: L ⊨ ZF assembled from the ported overlay modules, assuming only
--- ΩResizing. Temporary; L.Model takes this over when it is ported in W5.
+```
+
+<!--en-->
+# The constructible universe models ZFC
+<!--zh-->
+# 可构造宇宙是 ZFC 的模型
+<!--ja-->
+# 構成可能宇宙は ZFC のモデル
+<!--/-->
+
+```agda
 open import Base.Prelude
 open import Base.Impredicativity using ( ΩResizing )
+```
 
-module W3Check {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+Stage-2 overlay: code only; the trilingual exposition is rewritten in stage 3.
 
+```agda
+module L.Model {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+```
+
+```agda
 import FOL.ZFModel
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
-open import L.Axioms.Basic {ℓ} Ωr
-  using ( extensionalL; foundationL; hasEmptyL; hasPairL; hasUnionL )
+open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL; foundationL; hasEmptyL; hasPairL; hasUnionL )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-zero; numeralL-suc )
 open import L.Axioms.Infinity {ℓ} Ωr using ( hasInfinityL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL; hasReplacementL )
 open import L.Axioms.Power {ℓ} Ωr using ( hasPowerL )
+open import L.Choice.Transversal {ℓ} Ωr using ( hasChoiceL )
 
-open FOL.ZFModel 𝒮ʟ using ( isZFModel )
+module ModelL = FOL.ZFModel 𝒮ʟ
+open ModelL using ( isZFModel; isZFCModel )
+```
 
+```agda
 L⊨ZF : isZFModel
 L⊨ZF = record
   { extensional    = extensionalL
@@ -31,3 +50,7 @@ L⊨ZF = record
   ; numeral-zero   = numeralL-zero
   ; numeral-suc    = numeralL-suc
   ; hasInfinity    = hasInfinityL }
+
+L⊨ZFC : isZFCModel
+L⊨ZFC = record { zf = L⊨ZF ; hasChoice = hasChoiceL L⊨ZF }
+```
