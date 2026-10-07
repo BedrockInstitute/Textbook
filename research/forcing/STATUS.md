@@ -1277,3 +1277,42 @@ process-aware diagnostic limits. GHCRTS stays -A64m -I0 -M8g, with at most
 two Agda processes machine-wide. Failed diagnostics and preceding complete
 checkpoints remain preserved. No branch or commit changes, push or deployment
 occur in this acceptance update.
+
+## Ground-model definability (2026-10-07)
+
+K15 production integration is deferred. The ground-model definability theorem is
+proved for supplied-generic extensions along the
+[detailed route](notes/ground-definability-roadmap-2026-10.md), in new modules under
+`active/current/Geology/`. None is committed.
+
+`Geology/GroundDefinability.agda` states, inside an arbitrary ordinary ZFC ground
+with the explicit `LEM`, a condition order, a supplied generic filter and a base
+condition:
+
+```text
+groundFormula : PureFormula 2            -- fixed; equal for every structure by refl
+ground-definable : Σ[ r ∶ S ] ((x : V.S) →
+  (⟨ ∃[ a ∶ S ] embed a ≈ x ⟩ → ⟨ (x ∷ embed r ∷ []) ⊨ⱽ groundFormula ⟩)
+  × (⟨ (x ∷ embed r ∷ []) ⊨ⱽ groundFormula ⟩ → ⟨ ∃[ a ∶ S ] embed a ≈ x ⟩))
+```
+
+No not-CH premise, Cohen-specific input or added choice is used. The parameter
+is the ground pair `(δ, P(δ) ∪ P(δ × δ))` with `δ = κ₀⁺`, `κ₀ = Hartogs(B) ∪ ω`.
+
+- G2 (Hamkins uniqueness, any ordinary ZFC structure): `SimultaneousCover`,
+  `SmallSets`, `Uniqueness`, `BoundedSets` (`Base`, `bounded-sets`, generic
+  `inclusion` for a ternary code relation).
+- G0: `Hessenberg` (`|α × α| ≤ |α|`), `Regularity` (successor cardinals satisfy
+  `Regular`), `GroundHierarchy` (`V_α` and rank bounds), `ClosurePoint` (a limit
+  coding closure point above any ordinal; every set lies in some `V_ρ`),
+  `Codes`, `CodeUniqueness`, `Lexicographic`, `GroundCoding` (codes are sets of
+  ordinals decoded by recursion along an ordinal through the canonical pairing).
+- G1: `SmallApproximation` (approximation with atomic forcing only),
+  `GroundTransfer` (`Δ₀` transfer along `embed`), `GroundReflect`, `Operations`,
+  `GroundClosure`, `SmallForcing` (preservation, regularity of `δ`, no new
+  ordinals through a structure path), `GroundCandidate` (`Base` for
+  `embed(V_θ)`), `GroundCodes` (`Coded` and `Decodes` for `embed(V_θ)`).
+- G3/G4: `Candidate`, `CandidateSyntax` (formula and reading by `refl`),
+  `Definability` (forward and reverse directions) and `GroundDefinability`.
+- `Forcing/WellOrderCollapse.agda` gains `collapse-unique`;
+  `Forcing/OrdinalRanks.agda` exports the rank recursion's `unique`.

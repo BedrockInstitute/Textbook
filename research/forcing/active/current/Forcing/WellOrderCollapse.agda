@@ -67,6 +67,11 @@ module FromTheory
         (λ z → (λ member → body-backward F x z (fst (snd (snd collapsed) x t root z) member)) ,
           (λ body → snd (snd (snd collapsed) x t root z) (body-forward F x z body)))
 
+    collapse-unique : (F G x s t : S) → ⟨ Types.Collapse D W F ⟩ → ⟨ Types.Collapse D W G ⟩
+      → ⟨ Entry x s F ⟩ → ⟨ Entry x t G ⟩ → s ≡ t
+    collapse-unique F G x s t collapseF collapseG hs ht = ActualRecursion.unique x s t
+      ∣ F , graph-from-collapse F collapseF , hs ∣₁ ∣ G , graph-from-collapse G collapseG , ht ∣₁
+
     module FromGraph (F : S) (good : ⟨ Syntax.Graph D Range.rangeStep F ⟩)
       (coverage : ⟨ Coverage F D ⟩) where
 

@@ -1115,6 +1115,9 @@ syntactic.
   - Restrict every module application with `using` to the names its users reference, including
     public applications whose consumers live in other files; whole-module aliases of applied
     modules copy everything again at each level.
+  - When one object (for example a generic extension's structure) is reachable through two module
+    application chains, choose one chain and take every fact from it. Two chains that end in the
+    same definition with the same arguments still leave different copy names at every leaf.
 - **Limits:** The comparison of two different constructions of the same quotient carrier stays
   expensive even when every spelling agrees; split the transferred predicate into smaller pieces
   (for example a function law and an injectivity law) rather than transporting the conjunction.
@@ -1128,7 +1131,9 @@ syntactic.
   named statement removed 43 s and 34 s from two leaf modules. An invariance transfer replaced
   membership-motive transports costing 24 s each with 0.15 s. Two `where` signatures rewritten as
   named types went from 7.5 s to 0.2 s. A reading proved by code-level `refl` went from 2.2 s to
-  0.05 s.
+  0.05 s. A three-line lemma that met a membership statement from the ground-embedding chain with
+  one from the truth-lemma chain of the same extension ran past 120 s; taking the truth lemma from
+  the ground-embedding chain checked the module in 3 s.
 
 ## Part 3. Sealing with `opaque`
 
@@ -1586,7 +1591,10 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   agents-2026-09-05/tasks/LJ-1-392; LJ-1-305; LJ-1-596; LJ-1-317; LJ-1-629; archive:
   agents-2026-09-05/tasks/archive/L3-32-T71; archive: src/2026-08-09-rud-route source comments.)
   A `with lem (Compatible p q)` in a classical lemma cost 22 s; a local function matching on the
-  `Dec` value cost under 0.1 s.
+  `Dec` value cost under 0.1 s. In a lemma inside a generic-extension module nest (thirteen module
+  parameters, extension types in the context), one `with lem` with a nested `where … with lem`
+  ran past 600 s; the same proof through a top-level `Dec` eliminator checked in 2 s, and the
+  whole 330-line module in 7.7 s.
 
 ### E-3. Never case on a transparent search result
 
@@ -1690,6 +1698,11 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
 - **Evidence:** More than 140 s (killed) against 2.1 s for the same two lines; more than 2 min
   against 2 s. (archive: pod-2026-09-04/dev/LESSONS.md Rule 8; archive: src/2026-08-09-rud-route
   source comments.)
+  In a generic-extension module nest, six nested `rec₁ squash₁` eliminations over an existential
+  with a large matrix took 114 s; the same proof with a named goal `⟨ Goal ⟩isProp` and one named
+  helper for the innermost case took 0.1 s (module total 120 s to 4.5 s). Inline pattern-lambda
+  branches under inferred `squash₁` motives cost 29 s, 26 s and 19 s in three other definitions of
+  the same nest; named goals and typed helpers brought each module under 8 s.
 
 ### E-9. Structure truncated eliminations: untruncated control first, one level, no double truncation
 

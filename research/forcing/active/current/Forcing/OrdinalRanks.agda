@@ -158,7 +158,7 @@ module FromZFC (model : OrdinaryZFC) (lem : LEM ℓ) where
 
   module AtHull (D : S) (trans : ⟨ Transitive D ⟩) where
 
-    module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 equality-reflects equality-realizes (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) lem D trans rankStep (rank-operator D) using ( complete; graph-domain )
+    module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 equality-reflects equality-realizes (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) lem D trans rankStep (rank-operator D) using ( complete; graph-domain; unique )
 
     CompleteGraph : S → hProp ℓ
     CompleteGraph F = Graph D rankStep F ⊓ Coverage F D
