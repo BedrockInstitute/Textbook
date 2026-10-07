@@ -52,7 +52,7 @@ open import L.Coding.EnvironmentSet {ℓ} Ωr
   using ( Ix; envS; envSet-in; envSet-out; envOver; module Recover )
 open import L.Choice.NameComparison {ℓ} Ωr using ( domAt-numeral; domAt-fill )
 open import L.Choice.StageOrders {ℓ} Ωr
-  using ( carry; orderData; orderData-step; orderAt; relOf; birth-mem; module Family )
+  using ( carry; orderData; orderData-step; famStep-rel; orderAt; relOf; birth-mem; module Family )
   renaming ( Mem to MemOf )
 open import L.Choice.OrderTable {ℓ} Ωr using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-spec )
@@ -641,6 +641,7 @@ private
   unfoldω : (a b : MemOf (Lset ω))
           → relOf (orderAt ω ω-ord) a b ≡ ⟨ F.famRel a b ⟩♯
   unfoldω a b = cong (λ z → ⟨ (z ω-ord) .fst a b ⟩♯) (orderData-step ω)
+    ∙ cong (λ R → ⟨ R a b ⟩♯) (famStep-rel ω (λ δ _ → orderData δ) ω-ord)
 
   bAt : MemOf (Lset ω) → V♯
   bAt a = F.bornAt a .fst

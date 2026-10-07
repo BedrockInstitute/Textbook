@@ -43,7 +43,7 @@ open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( ord-suc-inj )
 open import L.Choice.StageOrders {ℓ} Ωr
   using ( birth; birth-ord; birth-suc; birth-mem; birth-stage; birth-proof
         ; Mem; New; relOf; carry; Under; stepAt; OrderData
-        ; orderData; orderData-step; orderAt; module Family )
+        ; orderData; orderData-step; famStep-rel; orderAt; module Family )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both )
 open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt )
@@ -317,6 +317,7 @@ module _ (α : V♯) (oα : IsOrd α) where
                          (mem-ord {A = α} oα (bornOf a) (bornMem a)))
                          (a .fst) (b .fst) ) ) ∥♯[ ℓ ]
   order-unfold a b = cong (λ z → ⟨ z oα .fst a b ⟩♯) (orderData-step α)
+    ∙ cong (λ R → ⟨ R a b ⟩♯) (famStep-rel α (λ δ _ → orderData δ) oα)
 
 opaque
   memS : (α : V♯) (oα : IsOrd α) → Mem (Lset α) → S

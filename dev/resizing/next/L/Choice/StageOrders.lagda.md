@@ -469,12 +469,17 @@ module Family (γ : S)
   famOrder : OrderData (Mem (Lset γ))
   famOrder = famRel , (≺-tri , ≺-irr , ≺-trans , ≺-wf)
 
-famStep : (γ : S) → ((δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ)))
-        → IsOrd γ → OrderData (Mem (Lset γ))
-famStep = Family.famOrder
+opaque
+  famStep : (γ : S) → ((δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ)))
+          → IsOrd γ → OrderData (Mem (Lset γ))
+  famStep = Family.famOrder
+
+  famStep-rel : (γ : S) (rec : (δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ))) (oγ : IsOrd γ)
+              → famStep γ rec oγ .fst ≡ Family.famRel γ rec oγ
+  famStep-rel γ rec oγ = refl
 ```
 
-`-- perf:` `Y` is passed explicitly to `∈-rec` and `∈-rec-eq`: inferred, it is spelled two ways, and comparing the two sides of `orderData-step` unfolds `famStep` (3.7 s; explicit, 2.7 s, a one-time floor).
+`-- perf:` `famStep` is sealed with its read lemma `famStep-rel`, and `Y` is passed explicitly: otherwise comparing the two sides of `orderData-step` unfolds the whole family order (3.7 s).
 
 ```agda
 private
