@@ -273,7 +273,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` | `∧♯ ∨♯ ⇒♯ ¬♯ ⊤♯ ⊥♯`, `∀♯[ x ∶ A ] …` / `∃♯[ x ∶ A ] …` on `Ω♯`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈♯ ⊆♯` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
@@ -289,6 +289,9 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
   `.snd` remains available for ordinary dependent pairs.
 - Object-language constructors always carry exactly one dot; the dot marks the
   token, not its components (`∀̇∈`, not `∀̇∈̇`).
+- Sheaf-layer logical symbols carry exactly one combining tilde (U+0303) above
+  the symbol, never a trailing `♯` (`∧̃`, not `∧♯`): the superscript suits names
+  (`Ω♯`, `rec♯`, `Acc♯`) but crowds a symbol. `≈̃` is accepted as is.
 - Interface records declare unmarked fields and are used qualified (a private
   module alias such as `module T = TruthValues 𝒯`). A record field cannot share
   a name already in scope, so the defining module hides the Prelude's

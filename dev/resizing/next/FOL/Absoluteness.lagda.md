@@ -212,7 +212,7 @@ The statement is a path of truth values, not a mere implication: for every Δ₀
        → (δ ⊨ᵐ φ) ≡ ((map (λ p → p .fst) δ) ⊨ᵛ φ)
   abs₀ (δ-∈ {t = t} {u}) δ = cong₂ _∈ˢ_ (⟦⟧-fst t δ) (⟦⟧-fst u δ)
   abs₀ (δ-≐ {t = t} {u}) δ = cong₂ _≈ˢ_ (⟦⟧-fst t δ) (⟦⟧-fst u δ)
-  abs₀ (δ-∧ d e) δ = cong₂ _∧♯_ (abs₀ d δ) (abs₀ e δ)
+  abs₀ (δ-∧ d e) δ = cong₂ _∧̃_ (abs₀ d δ) (abs₀ e δ)
 ```
 
 <!--en-->
@@ -224,8 +224,8 @@ Absurdity needs no work: `δ-⊥` gives `⊥` on both sides, so the required pat
 <!--/-->
 
 ```agda
-  abs₀ (δ-∨ d e) δ = cong₂ _∨♯_ (abs₀ d δ) (abs₀ e δ)
-  abs₀ (δ-⇒ d e) δ = cong₂ _⇒♯_ (abs₀ d δ) (abs₀ e δ)
+  abs₀ (δ-∨ d e) δ = cong₂ _∨̃_ (abs₀ d δ) (abs₀ e δ)
+  abs₀ (δ-⇒ d e) δ = cong₂ _⇒̃_ (abs₀ d δ) (abs₀ e δ)
   abs₀ δ-⊥ δ = refl
   abs₀ (δ-∀∈ {t = t} {φ = φ} d) δ = hProp♯≡ fwd bwd
     where

@@ -92,17 +92,17 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 ```
 
 <!--en-->
-**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. The superscript `♯`{.Agda} marks the layer of null propositions and sheaves throughout the book.
+**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. The superscript `♯`{.Agda} after a name marks the layer of null propositions and sheaves throughout the book.
 
 - `hProp♯`{.Agda} The type `hProp♯ ℓ₀ ℓ`{.Agda} pairs a proposition at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is null for `ℓ₀`{.Agda}.
 - `⟨_⟩♯`{.Agda} The type `⟨ A ⟩♯`{.Agda} is the underlying type of the proposition in `A`{.Agda}. Its argument is written as the unfolded pair type, from which Agda can read off both levels; from `hProp♯ ℓ₀ ℓ`{.Agda} alone it could not recover `ℓ`{.Agda} inside `ℓ-max ℓ₀ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。上标 `♯`{.Agda} 在全书中标记零化命题与层这一层面。
+**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记零化命题与层这一层面。
 
 - `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把层级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
 - `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个层级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
 <!--ja-->
-**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。上付きの `♯`{.Agda} は、本書全体で零化命題と層の層面を表す。
+**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの `♯`{.Agda} は、本書全体で零化命題と層の層面を表す。
 
 - `hProp♯`{.Agda} 型 `hProp♯ ℓ₀ ℓ`{.Agda} は、レベル `ℓ-max ℓ₀ ℓ`{.Agda} の命題と、それが `ℓ₀`{.Agda} に関して零化命題であることの証明を対にする。
 - `⟨_⟩♯`{.Agda} 型 `⟨ A ⟩♯`{.Agda} は `A`{.Agda} に含まれる命題の基礎型である。引数は展開した対の型として書かれており、Agda はそこから二つのレベルを読み取れる。`hProp♯ ℓ₀ ℓ`{.Agda} だけからでは、`ℓ-max ℓ₀ ℓ`{.Agda} の中の `ℓ`{.Agda} を復元できない。
@@ -734,11 +734,11 @@ Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and
 ```
 
 <!--en-->
-The connectives of this logic are collected in a module that fixes the level. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation.
+The connectives of this logic are collected in a module that fixes the level. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the superscript `♯`{.Agda}: the superscript reads well after a name but crowds a symbol.
 <!--zh-->
-这一逻辑的联结词收在一个固定层级的模块中。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。
+这一逻辑的联结词收在一个固定层级的模块中。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 `♯`{.Agda}：上标跟在名字后面易读，跟在符号后面则显得臃肿。
 <!--ja-->
-この論理の結合子は、レベルを固定したモジュールにまとめる。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。
+この論理の結合子は、レベルを固定したモジュールにまとめる。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。これらの結合子の記号には、上付きの `♯`{.Agda} の代わりに真上にチルダを付ける。上付きは名前の後では読みやすいが、記号の後では煩雑になる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -758,125 +758,125 @@ The connectives take the same precedences as those of the Prelude.
 <!--/-->
 
 ```agda
-  infixr 12 _∧♯_ _∨♯_
-  infixr 10 _⇒♯_
-  infix  13 ¬♯_
-  infix  2 ∀♯[]-syntax ∀♯[∶]-syntax ∃♯[]-syntax ∃♯[∶]-syntax
+  infixr 12 _∧̃_ _∨̃_
+  infixr 10 _⇒̃_
+  infix  13 ¬̃_
+  infix  2 ∀̃[]-syntax ∀̃[∶]-syntax ∃̃[]-syntax ∃̃[∶]-syntax
 ```
 
 <!--en-->
-**Construction** (`⊤♯`{.Agda} `⊥♯`{.Agda})
+**Construction** (`⊤̃`{.Agda} `⊥̃`{.Agda})
 
-- `⊤♯`{.Agda} is truth, null by `null⊤`{.Agda}.
-- `⊥♯`{.Agda} is falsity, null by `null⊥`{.Agda}.
+- `⊤̃`{.Agda} is truth, null by `null⊤`{.Agda}.
+- `⊥̃`{.Agda} is falsity, null by `null⊥`{.Agda}.
 <!--zh-->
-**构造** (`⊤♯`{.Agda} `⊥♯`{.Agda})
+**构造** (`⊤̃`{.Agda} `⊥̃`{.Agda})
 
-- `⊤♯`{.Agda} 是真，由 `null⊤`{.Agda} 知其为零化命题。
-- `⊥♯`{.Agda} 是假，由 `null⊥`{.Agda} 知其为零化命题。
+- `⊤̃`{.Agda} 是真，由 `null⊤`{.Agda} 知其为零化命题。
+- `⊥̃`{.Agda} 是假，由 `null⊥`{.Agda} 知其为零化命题。
 <!--ja-->
-**構成** (`⊤♯`{.Agda} `⊥♯`{.Agda})
+**構成** (`⊤̃`{.Agda} `⊥̃`{.Agda})
 
-- `⊤♯`{.Agda} は真であり、`null⊤`{.Agda} によって零化命題である。
-- `⊥♯`{.Agda} は偽であり、`null⊥`{.Agda} によって零化命題である。
+- `⊤̃`{.Agda} は真であり、`null⊤`{.Agda} によって零化命題である。
+- `⊥̃`{.Agda} は偽であり、`null⊥`{.Agda} によって零化命題である。
 <!--/-->
 
 ```agda
-  ⊤♯ ⊥♯ : Ω♯ ℓ
-  ⊤♯ = ⊤ , null⊤ ℓ
-  ⊥♯ = ⊥ , null⊥ ℓ
+  ⊤̃ ⊥̃ : Ω♯ ℓ
+  ⊤̃ = ⊤ , null⊤ ℓ
+  ⊥̃ = ⊥ , null⊥ ℓ
 ```
 
 <!--en-->
-**Construction** (`_∧♯_`{.Agda} `_∨♯_`{.Agda} `_⇒♯_`{.Agda})
+**Construction** (`_∧̃_`{.Agda} `_∨̃_`{.Agda} `_⇒̃_`{.Agda})
 
-- `_∧♯_`{.Agda} is conjunction, null by `null∧`{.Agda}.
-- `_∨♯_`{.Agda} is the sheaf existential of the sum of the two underlying types.
-- `_⇒♯_`{.Agda} is implication, null by `null⇒`{.Agda}.
+- `_∧̃_`{.Agda} is conjunction, null by `null∧`{.Agda}.
+- `_∨̃_`{.Agda} is the sheaf existential of the sum of the two underlying types.
+- `_⇒̃_`{.Agda} is implication, null by `null⇒`{.Agda}.
 <!--zh-->
-**构造** (`_∧♯_`{.Agda} `_∨♯_`{.Agda} `_⇒♯_`{.Agda})
+**构造** (`_∧̃_`{.Agda} `_∨̃_`{.Agda} `_⇒̃_`{.Agda})
 
-- `_∧♯_`{.Agda} 是合取，由 `null∧`{.Agda} 知其为零化命题。
-- `_∨♯_`{.Agda} 是两个底层类型之和的层化存在量化。
-- `_⇒♯_`{.Agda} 是蕴涵，由 `null⇒`{.Agda} 知其为零化命题。
+- `_∧̃_`{.Agda} 是合取，由 `null∧`{.Agda} 知其为零化命题。
+- `_∨̃_`{.Agda} 是两个底层类型之和的层化存在量化。
+- `_⇒̃_`{.Agda} 是蕴涵，由 `null⇒`{.Agda} 知其为零化命题。
 <!--ja-->
-**構成** (`_∧♯_`{.Agda} `_∨♯_`{.Agda} `_⇒♯_`{.Agda})
+**構成** (`_∧̃_`{.Agda} `_∨̃_`{.Agda} `_⇒̃_`{.Agda})
 
-- `_∧♯_`{.Agda} は連言であり、`null∧`{.Agda} によって零化命題である。
-- `_∨♯_`{.Agda} は、二つの基礎型の直和の層化存在量化である。
-- `_⇒♯_`{.Agda} は含意であり、`null⇒`{.Agda} によって零化命題である。
+- `_∧̃_`{.Agda} は連言であり、`null∧`{.Agda} によって零化命題である。
+- `_∨̃_`{.Agda} は、二つの基礎型の直和の層化存在量化である。
+- `_⇒̃_`{.Agda} は含意であり、`null⇒`{.Agda} によって零化命題である。
 <!--/-->
 
 ```agda
-  _∧♯_ _∨♯_ _⇒♯_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-  A ∧♯ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
-  A ∨♯ B = ∥ ⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
-  A ⇒♯ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
+  _∧̃_ _∨̃_ _⇒̃_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
+  A ∧̃ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
+  A ∨̃ B = ∥ ⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  A ⇒̃ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
 ```
 
 <!--en-->
-**Construction** (`¬♯_`{.Agda}) Negation is implication into falsity.
+**Construction** (`¬̃_`{.Agda}) Negation is implication into falsity.
 <!--zh-->
-**构造** (`¬♯_`{.Agda}) 否定是到假的蕴涵。
+**构造** (`¬̃_`{.Agda}) 否定是到假的蕴涵。
 <!--ja-->
-**構成** (`¬♯_`{.Agda}) 否定は偽への含意である。
+**構成** (`¬̃_`{.Agda}) 否定は偽への含意である。
 <!--/-->
 
 ```agda
-  ¬♯_ : Ω♯ ℓ → Ω♯ ℓ
-  ¬♯ A = A ⇒♯ ⊥♯
+  ¬̃_ : Ω♯ ℓ → Ω♯ ℓ
+  ¬̃ A = A ⇒̃ ⊥̃
 ```
 
 <!--en-->
-**Construction** (`∀♯[]-syntax`{.Agda} `∃♯[]-syntax`{.Agda}) Quantification ranges over types at the level `ℓ-suc ℓ`{.Agda} of the sets.
+**Construction** (`∀̃[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) Quantification ranges over types at the level `ℓ-suc ℓ`{.Agda} of the sets.
 
-- `∀♯[]-syntax`{.Agda} is universal quantification, null by `nullΠ`{.Agda}.
-- `∃♯[]-syntax`{.Agda} is the sheaf existential of the dependent pair type.
+- `∀̃[]-syntax`{.Agda} is universal quantification, null by `nullΠ`{.Agda}.
+- `∃̃[]-syntax`{.Agda} is the sheaf existential of the dependent pair type.
 <!--zh-->
-**构造** (`∀♯[]-syntax`{.Agda} `∃♯[]-syntax`{.Agda}) 量化的范围是集合所在层级 `ℓ-suc ℓ`{.Agda} 上的类型。
+**构造** (`∀̃[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化的范围是集合所在层级 `ℓ-suc ℓ`{.Agda} 上的类型。
 
-- `∀♯[]-syntax`{.Agda} 是全称量化，由 `nullΠ`{.Agda} 知其为零化命题。
-- `∃♯[]-syntax`{.Agda} 是依值对类型的层化存在量化。
+- `∀̃[]-syntax`{.Agda} 是全称量化，由 `nullΠ`{.Agda} 知其为零化命题。
+- `∃̃[]-syntax`{.Agda} 是依值对类型的层化存在量化。
 <!--ja-->
-**構成** (`∀♯[]-syntax`{.Agda} `∃♯[]-syntax`{.Agda}) 量化は、集合のレベル `ℓ-suc ℓ`{.Agda} の型を範囲とする。
+**構成** (`∀̃[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化は、集合のレベル `ℓ-suc ℓ`{.Agda} の型を範囲とする。
 
-- `∀♯[]-syntax`{.Agda} は全称量化であり、`nullΠ`{.Agda} によって零化命題である。
-- `∃♯[]-syntax`{.Agda} は依存対型の層化存在量化である。
+- `∀̃[]-syntax`{.Agda} は全称量化であり、`nullΠ`{.Agda} によって零化命題である。
+- `∃̃[]-syntax`{.Agda} は依存対型の層化存在量化である。
 <!--/-->
 
 ```agda
-  ∀♯[]-syntax ∃♯[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∀♯[]-syntax {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
-  ∃♯[]-syntax {X} F = ∥ Σ[ x ∶ X ] ⟨ F x ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  ∀̃[]-syntax ∃̃[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∀̃[]-syntax {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
+  ∃̃[]-syntax {X} F = ∥ Σ[ x ∶ X ] ⟨ F x ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
 ```
 
 <!--en-->
-As in the Prelude, each form of quantification has two notations: `∀♯[ x ] P`{.Agda} leaves the type of `x`{.Agda} to inference, and `∀♯[ x ∶ X ] P`{.Agda} states it. The second form is the same function under another name.
+As in the Prelude, each form of quantification has two notations: `∀̃[ x ] P`{.Agda} leaves the type of `x`{.Agda} to inference, and `∀̃[ x ∶ X ] P`{.Agda} states it. The second form is the same function under another name.
 <!--zh-->
-与基础词汇一样，每种量化有两种记法：`∀♯[ x ] P`{.Agda} 让 Agda 推断 `x`{.Agda} 的类型，`∀♯[ x ∶ X ] P`{.Agda} 则写明这个类型。第二种形式是换了名字的同一个函数。
+与基础词汇一样，每种量化有两种记法：`∀̃[ x ] P`{.Agda} 让 Agda 推断 `x`{.Agda} 的类型，`∀̃[ x ∶ X ] P`{.Agda} 则写明这个类型。第二种形式是换了名字的同一个函数。
 <!--ja-->
-基礎語彙と同じく、各量化には二つの記法がある。`∀♯[ x ] P`{.Agda} は `x`{.Agda} の型を推論に任せ、`∀♯[ x ∶ X ] P`{.Agda} はそれを明示する。後者は同じ関数に別の名前を付けたものである。
+基礎語彙と同じく、各量化には二つの記法がある。`∀̃[ x ] P`{.Agda} は `x`{.Agda} の型を推論に任せ、`∀̃[ x ∶ X ] P`{.Agda} はそれを明示する。後者は同じ関数に別の名前を付けたものである。
 <!--/-->
 
 ```agda
-  ∀♯[∶]-syntax ∃♯[∶]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∀♯[∶]-syntax = ∀♯[]-syntax
-  ∃♯[∶]-syntax = ∃♯[]-syntax
+  ∀̃[∶]-syntax ∃̃[∶]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
+  ∀̃[∶]-syntax = ∀̃[]-syntax
+  ∃̃[∶]-syntax = ∃̃[]-syntax
 ```
 
 <!--en-->
-The syntax declarations attach notations such as `∀♯[ x ] P`{.Agda} to the four functions, as the Prelude does for `∀[]-syntax`{.Agda} and `∃[]-syntax`{.Agda}.
+The syntax declarations attach notations such as `∀̃[ x ] P`{.Agda} to the four functions, as the Prelude does for `∀[]-syntax`{.Agda} and `∃[]-syntax`{.Agda}.
 <!--zh-->
-syntax 声明把 `∀♯[ x ] P`{.Agda} 这样的记法附加到这四个函数上，与基础词汇对 `∀[]-syntax`{.Agda} 和 `∃[]-syntax`{.Agda} 的处理相同。
+syntax 声明把 `∀̃[ x ] P`{.Agda} 这样的记法附加到这四个函数上，与基础词汇对 `∀[]-syntax`{.Agda} 和 `∃[]-syntax`{.Agda} 的处理相同。
 <!--ja-->
-syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agda} に対して行うのと同じように、`∀♯[ x ] P`{.Agda} のような記法をこの四つの関数に付ける。
+syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agda} に対して行うのと同じように、`∀̃[ x ] P`{.Agda} のような記法をこの四つの関数に付ける。
 <!--/-->
 
 ```agda
-  syntax ∀♯[]-syntax (λ x → P) = ∀♯[ x ] P
-  syntax ∀♯[∶]-syntax {X = X} (λ x → P) = ∀♯[ x ∶ X ] P
-  syntax ∃♯[]-syntax (λ x → P) = ∃♯[ x ] P
-  syntax ∃♯[∶]-syntax {X = X} (λ x → P) = ∃♯[ x ∶ X ] P
+  syntax ∀̃[]-syntax (λ x → P) = ∀̃[ x ] P
+  syntax ∀̃[∶]-syntax {X = X} (λ x → P) = ∀̃[ x ∶ X ] P
+  syntax ∃̃[]-syntax (λ x → P) = ∃̃[ x ] P
+  syntax ∃̃[∶]-syntax {X = X} (λ x → P) = ∃̃[ x ∶ X ] P
 ```
 
 </div>

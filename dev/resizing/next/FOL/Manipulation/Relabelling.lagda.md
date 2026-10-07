@@ -146,9 +146,9 @@ The propositional connectives are handled by congruence as well, because the str
 <!--/-->
 
 ```agda
-    ⊨-map (φ ∧̇ ψ)  γ = cong₂ _∧♯_ (⊨-map φ γ) (⊨-map ψ γ)
-    ⊨-map (φ ∨̇ ψ)  γ = cong₂ _∨♯_ (⊨-map φ γ) (⊨-map ψ γ)
-    ⊨-map (φ ⇒̇ ψ)  γ = cong₂ _⇒♯_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∧̇ ψ)  γ = cong₂ _∧̃_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∨̇ ψ)  γ = cong₂ _∨̃_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ⇒̇ ψ)  γ = cong₂ _⇒̃_ (⊨-map φ γ) (⊨-map ψ γ)
     ⊨-map ⊥̇        γ = refl
 ```
 
@@ -161,8 +161,8 @@ Quantifiers add one element `x` at the front of the environment. For an unbounde
 <!--/-->
 
 ```agda
-    ⊨-map (∃̇ φ)    γ = cong (λ P → ∃♯[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
-    ⊨-map (∀̇ φ)    γ = cong (λ P → ∀♯[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
+    ⊨-map (∃̇ φ)    γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
+    ⊨-map (∀̇ φ)    γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
 ```
 
 <!--en-->
@@ -174,10 +174,10 @@ A bounded quantifier has one further component: `⟦⟧-map` identifies the inte
 <!--/-->
 
 ```agda
-    ⊨-map (∀̇∈ t φ) γ = cong (λ P → ∀♯[ x ∶ S ] P x) (funExt (λ x →
-      cong₂ _⇒♯_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
-    ⊨-map (∃̇∈ t φ) γ = cong (λ P → ∃♯[ x ∶ S ] P x) (funExt (λ x →
-      cong₂ _∧♯_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
+    ⊨-map (∀̇∈ t φ) γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
+      cong₂ _⇒̃_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
+    ⊨-map (∃̇∈ t φ) γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
+      cong₂ _∧̃_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
 ```
 </div>
 </details>

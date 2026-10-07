@@ -499,29 +499,29 @@ The resizing that `Classical`{.Agda} needs is obtained from `Ωr`{.Agda} by `ΩR
 ```
 
 <!--en-->
-**Theorem** (`internal-excluded-middle`{.Agda}) Every truth value `Q : Ω♯ ℓ`{.Agda} satisfies [internal excluded middle]{.term-intro #internal-excluded-middle}: `Q ∨♯ ¬♯ Q`{.Agda} holds. The decision given by `excluded-middle`{.Agda} has a refutation of the underlying proposition in its right branch; `map♯`{.Agda} rewrites that branch into the refutation required by `¬♯ Q`{.Agda}, whose target is the lifted falsity.
+**Theorem** (`internal-excluded-middle`{.Agda}) Every truth value `Q : Ω♯ ℓ`{.Agda} satisfies [internal excluded middle]{.term-intro #internal-excluded-middle}: `Q ∨̃ ¬̃ Q`{.Agda} holds. The decision given by `excluded-middle`{.Agda} has a refutation of the underlying proposition in its right branch; `map♯`{.Agda} rewrites that branch into the refutation required by `¬̃ Q`{.Agda}, whose target is the lifted falsity.
 <!--zh-->
-**定理** (`internal-excluded-middle`{.Agda}) 每个真值 `Q : Ω♯ ℓ`{.Agda} 都满足[内部排中律]{.term-intro #internal-excluded-middle}：`Q ∨♯ ¬♯ Q`{.Agda} 成立。`excluded-middle`{.Agda} 给出的判定在右分支中带着底层命题的反驳；`map♯`{.Agda} 把这个分支改写成 `¬♯ Q`{.Agda} 所要求的反驳，后者的目标是抬升后的假。
+**定理** (`internal-excluded-middle`{.Agda}) 每个真值 `Q : Ω♯ ℓ`{.Agda} 都满足[内部排中律]{.term-intro #internal-excluded-middle}：`Q ∨̃ ¬̃ Q`{.Agda} 成立。`excluded-middle`{.Agda} 给出的判定在右分支中带着底层命题的反驳；`map♯`{.Agda} 把这个分支改写成 `¬̃ Q`{.Agda} 所要求的反驳，后者的目标是抬升后的假。
 <!--ja-->
-**定理** (`internal-excluded-middle`{.Agda}) すべての真理値 `Q : Ω♯ ℓ`{.Agda} は[内部排中律]{.term-intro #internal-excluded-middle}を満たす。すなわち `Q ∨♯ ¬♯ Q`{.Agda} が成り立つ。`excluded-middle`{.Agda} の与える判定は、右の分岐に基礎となる命題の反駁をもつ。`map♯`{.Agda} はその分岐を、終域が持ち上げた偽である `¬♯ Q`{.Agda} の要求する反駁に書き換える。
+**定理** (`internal-excluded-middle`{.Agda}) すべての真理値 `Q : Ω♯ ℓ`{.Agda} は[内部排中律]{.term-intro #internal-excluded-middle}を満たす。すなわち `Q ∨̃ ¬̃ Q`{.Agda} が成り立つ。`excluded-middle`{.Agda} の与える判定は、右の分岐に基礎となる命題の反駁をもつ。`map♯`{.Agda} はその分岐を、終域が持ち上げた偽である `¬̃ Q`{.Agda} の要求する反駁に書き換える。
 <!--/-->
 
 ```agda
-  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ Q ∨♯ ¬♯ Q ⟩♯
+  internal-excluded-middle : (Q : Ω♯ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯
   internal-excluded-middle Q =
     map♯ (⊎-rec inl (λ nq → inr λ q → ⊥₀-rec (nq q))) (excluded-middle (Q .fst))
 ```
 
 <!--en-->
-**Theorem** (`internal-double-negation`{.Agda}) Every truth value `A : Ω♯ ℓ`{.Agda} satisfies double-negation elimination internally: `¬♯ ¬♯ A ⇒♯ A`{.Agda} holds. Translate the internal double negation, whose falsity is lifted, into the host double negation, and apply `null→stable`{.Agda}.
+**Theorem** (`internal-double-negation`{.Agda}) Every truth value `A : Ω♯ ℓ`{.Agda} satisfies double-negation elimination internally: `¬̃ ¬̃ A ⇒̃ A`{.Agda} holds. Translate the internal double negation, whose falsity is lifted, into the host double negation, and apply `null→stable`{.Agda}.
 <!--zh-->
-**定理** (`internal-double-negation`{.Agda}) 每个真值 `A : Ω♯ ℓ`{.Agda} 都在内部满足双重否定消去：`¬♯ ¬♯ A ⇒♯ A`{.Agda} 成立。把内部的双重否定 (其中的假经过抬升) 翻译成宿主的双重否定，再使用 `null→stable`{.Agda}。
+**定理** (`internal-double-negation`{.Agda}) 每个真值 `A : Ω♯ ℓ`{.Agda} 都在内部满足双重否定消去：`¬̃ ¬̃ A ⇒̃ A`{.Agda} 成立。把内部的双重否定 (其中的假经过抬升) 翻译成宿主的双重否定，再使用 `null→stable`{.Agda}。
 <!--ja-->
-**定理** (`internal-double-negation`{.Agda}) すべての真理値 `A : Ω♯ ℓ`{.Agda} は内部で二重否定除去を満たす。すなわち `¬♯ ¬♯ A ⇒♯ A`{.Agda} が成り立つ。内部の二重否定 (偽は持ち上げられている) をホストの二重否定に翻訳し、`null→stable`{.Agda} を適用すればよい。
+**定理** (`internal-double-negation`{.Agda}) すべての真理値 `A : Ω♯ ℓ`{.Agda} は内部で二重否定除去を満たす。すなわち `¬̃ ¬̃ A ⇒̃ A`{.Agda} が成り立つ。内部の二重否定 (偽は持ち上げられている) をホストの二重否定に翻訳し、`null→stable`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
-  internal-double-negation : (A : Ω♯ ℓ) → ⟨ ¬♯ ¬♯ A ⇒♯ A ⟩♯
+  internal-double-negation : (A : Ω♯ ℓ) → ⟨ ¬̃ ¬̃ A ⇒̃ A ⟩♯
   internal-double-negation A nna =
     null→stable (A .fst) (A .snd) λ na → ⊥*-rec (nna λ a → lift (na a))
 ```
@@ -535,8 +535,8 @@ The three principles that the chapter separates supply different things.
 | Principle | Statement | Supplies |
 | --- | --- | --- |
 | excluded middle, not assumed | `Dec ⟨ P ⟩`{.Agda} for every `P`{.Agda} | a decision that can be inspected |
-| internal excluded middle | `Q ∨♯ ¬♯ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by cases of any null goal |
-| stability | `¬♯ ¬♯ Q ⇒♯ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by contradiction inside `Ω♯ ℓ`{.Agda} |
+| internal excluded middle | `Q ∨̃ ¬̃ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by cases of any null goal |
+| stability | `¬̃ ¬̃ Q ⇒̃ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by contradiction inside `Ω♯ ℓ`{.Agda} |
 : Internal excluded middle proves null goals by cases but never hands out a decision
 
 Internal excluded middle does not yield the external decision `Dec ⟨ Q .fst ⟩`{.Agda}. That decision is a proposition, and it is dense, but it is not null in general; if it were, `byCases`{.Agda} would prove it and decide `Q`{.Agda} from outside.
@@ -546,8 +546,8 @@ Internal excluded middle does not yield the external decision `Dec ⟨ Q .fst �
 | 原理 | 陈述 | 提供 |
 | --- | --- | --- |
 | 排中律，不假设 | 对每个 `P`{.Agda}，`Dec ⟨ P ⟩`{.Agda} | 可以检视的判定 |
-| 内部排中律 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`Q ∨♯ ¬♯ Q`{.Agda} | 对任何零化目标分情形证明 |
-| 稳定性 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`¬♯ ¬♯ Q ⇒♯ Q`{.Agda} | 在 `Ω♯ ℓ`{.Agda} 内部的反证法 |
+| 内部排中律 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`Q ∨̃ ¬̃ Q`{.Agda} | 对任何零化目标分情形证明 |
+| 稳定性 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`¬̃ ¬̃ Q ⇒̃ Q`{.Agda} | 在 `Ω♯ ℓ`{.Agda} 内部的反证法 |
 : 内部排中律可以分情形证明零化目标，但从不交出判定
 
 内部排中律并不给出外部判定 `Dec ⟨ Q .fst ⟩`{.Agda}。这个判定是命题，也是稠密的，但一般不是零化命题；若它是零化命题，`byCases`{.Agda} 就会证明它，从而从外部判定 `Q`{.Agda}。
@@ -557,8 +557,8 @@ Internal excluded middle does not yield the external decision `Dec ⟨ Q .fst �
 | 原理 | 主張 | 与えるもの |
 | --- | --- | --- |
 | 排中律、仮定しない | 各 `P`{.Agda} について `Dec ⟨ P ⟩`{.Agda} | 検査できる判定 |
-| 内部排中律 | 各 `Q : Ω♯ ℓ`{.Agda} について `Q ∨♯ ¬♯ Q`{.Agda} | 零化命題であるゴールの場合分けによる証明 |
-| 安定性 | 各 `Q : Ω♯ ℓ`{.Agda} について `¬♯ ¬♯ Q ⇒♯ Q`{.Agda} | `Ω♯ ℓ`{.Agda} の内部での背理法 |
+| 内部排中律 | 各 `Q : Ω♯ ℓ`{.Agda} について `Q ∨̃ ¬̃ Q`{.Agda} | 零化命題であるゴールの場合分けによる証明 |
+| 安定性 | 各 `Q : Ω♯ ℓ`{.Agda} について `¬̃ ¬̃ Q ⇒̃ Q`{.Agda} | `Ω♯ ℓ`{.Agda} の内部での背理法 |
 : 内部排中律は零化命題のゴールを場合分けで証明するが、判定を手渡すことはない
 
 内部排中律は外部の判定 `Dec ⟨ Q .fst ⟩`{.Agda} を与えない。この判定は命題であり稠密でもあるが、一般には零化命題ではない。もし零化命題なら、`byCases`{.Agda} がそれを証明し、外部から `Q`{.Agda} を判定してしまう。

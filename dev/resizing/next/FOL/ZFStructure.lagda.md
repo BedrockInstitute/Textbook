@@ -295,12 +295,12 @@ The quantifiers are the Prelude's quantifications over the carrier.
 sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯ ℓ) (ℓ-suc ℓ)
 sheafTruth {ℓ} S = record
   { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
-  ; Ω-ext = hProp♯≡ ; ⊤ = ⊤♯ ; ⊥ = ⊥♯ ; _∧_ = _∧♯_ ; _∨_ = _∨♯_ ; _⇒_ = _⇒♯_
+  ; Ω-ext = hProp♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
   ; ⊤-in = tt* ; ⊥-out = ⊥*-rec ; ∧-in = _,_ ; ∧-fst = λ p → p .fst ; ∧-snd = λ p → p .snd
   ; ∨-inl = λ a → ∣ inl a ∣♯ ; ∨-inr = λ b → ∣ inr b ∣♯
   ; ∨-elim = λ {c = c} f g → rec♯ (c .fst) (c .snd) (⊎-rec f g)
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
-  ; ∃[_] = λ f → ∃♯[ x ∶ S ] f x ; ∀[_] = λ f → ∀♯[ x ∶ S ] f x
+  ; ∃[_] = λ f → ∃̃[ x ∶ S ] f x ; ∀[_] = λ f → ∀̃[ x ∶ S ] f x
   ; ∃-intro = λ x fx → ∣ x , fx ∣♯
   ; ∃-elim = λ {c = c} f → rec♯ (c .fst) (c .snd) (λ p → f (p .fst) (p .snd))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f }

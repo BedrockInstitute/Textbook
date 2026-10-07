@@ -455,3 +455,8 @@ concrete need appears.
     trilingual prose following `craft-base-classical-choice.md`, and
     integration into `src`. After that comes 1c, the full gates, then review
     point B.
+
+
+## Later decision (2026-10-07): tilde above sheaf-layer symbols
+
+The user chose a combining tilde (U+0303) above the sheaf-layer logical symbols in place of the trailing `♯`: `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃ ∀̃[ ] ∃̃[ ] ≈̃ ⊆̃`. `≈̃` needs no special treatment. Names keep the trailing `♯` (`V♯`, `Ω♯`, `Acc♯`, `rec♯`, `⟨_⟩♯`). The `♯` spellings of connectives above are historical.

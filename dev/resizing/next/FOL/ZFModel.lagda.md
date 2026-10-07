@@ -225,7 +225,7 @@ The definition uses the direct `hProp` quantifier `∀[ x ] P x`, to conjoin the
 ```agda
 infix 20 _⊆ˢ_
 _⊆ˢ_ : S → S → Ω♯ ℓ
-a ⊆ˢ b = ∀♯[ x ∶ S ] (x ∈ˢ a) ⇒♯ (x ∈ˢ b)
+a ⊆ˢ b = ∀̃[ x ∶ S ] (x ∈ˢ a) ⇒̃ (x ∈ˢ b)
 ```
 
 <!--en-->
@@ -263,7 +263,7 @@ record isZFModel : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     extensional    : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
     foundation     : Sheafified.WellFounded♯ _∈ᵗ_ ℓ
-    hasEmpty       : isContr (SetOf (λ _ → ⊥♯))
+    hasEmpty       : isContr (SetOf (λ _ → ⊥̃))
 ```
 
 <!--en-->
@@ -275,10 +275,10 @@ Reading each class back into words recovers the textbook statements. Nothing rea
 <!--/-->
 
 ```agda
-    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨♯ (x ≈ˢ b)))
-    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃♯[ y ∶ S ] (y ∈ˢ a) ∧♯ (x ∈ˢ y)))
+    hasPair        : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+    hasUnion       : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
     hasSeparation  : (a : S) (φ : Formula S 1)
-                   → isContr (SetOf (λ x → (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)))
+                   → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
     hasReplacement : (a : S) (φ : Formula S 2)
 ```
 
@@ -292,7 +292,7 @@ Replacement is the longest field and carries a hypothesis of its own. It takes a
 
 ```agda
                    → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
-                   → isContr (SetOf (λ y → ∃♯[ x ∶ S ] (x ∈ˢ a) ∧♯ ((y ∷ x ∷ []) ⊨ φ)))
+                   → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
     hasPower       : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 ```
 
@@ -329,11 +329,11 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 <!--/-->
 
 <!--en-->
-Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ∨♯ (x ≈ˢ b)` for every `x`.
+Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) ∨̃ (x ≈ˢ b)` for every `x`.
 <!--zh-->
-在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ∨♯ (x ≈ˢ b)`。
+在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) ∨̃ (x ≈ˢ b)`。
 <!--ja-->
-record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ∨♯ (x ≈ˢ b)` に等しいことである。
+record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) ∨̃ (x ≈ˢ b)` に等しいことである。
 <!--/-->
 
 ```agda
@@ -343,7 +343,7 @@ record の中では、各フィールドに `℩` を適用することで演算
   pair : S → S → S
   pair a b = ℩ (hasPair a b)
 
-  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ∨♯ (x ≈ˢ b)) (pair a b)
+  pair-spec : ∀ a b → IsSetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)) (pair a b)
 ```
 
 <!--en-->
@@ -365,18 +365,18 @@ The union operation `⋃ a` extracts the union certificate of `a`, and binary un
 ```
 
 <!--en-->
-Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
+Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`. The power set operation `𝒫 a` extracts the power set certificate, and its members will be read off, via the class it realizes, as exactly the subsets of `a`.
 <!--zh-->
-分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
+分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。幂集运算 `𝒫 a` 提取幂集证书；经由它实现的类读出，其元素恰是 `a` 的子集。
 <!--ja-->
-分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
+分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。冪集合の演算 `𝒫 a` は冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素は `a` の部分集合ちょうどである。
 <!--/-->
 
 ```agda
   separate : (a : S) → Formula S 1 → S
   separate a φ = ℩ (hasSeparation a φ)
 
-  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)) (separate a φ)
+  separate-spec : ∀ a φ → IsSetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)) (separate a φ)
   separate-spec a φ = ℩-spec (hasSeparation a φ)
 
   𝒫 : S → S
@@ -420,7 +420,7 @@ The definition is one line of applied syntax: `a ∩ b` separates `a` along the 
   _∩_ : S → S → S
   a ∩ b = separate a (var zero ∈̇ con b)
 
-  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ∧♯ (x ∈ˢ b))
+  ∩-spec : ∀ a b x → (x ∈ˢ (a ∩ b)) ≡ ((x ∈ˢ a) ∧̃ (x ∈ˢ b))
   ∩-spec a b x = separate-spec a (var zero ∈̇ con b) x
 ```
 
@@ -451,7 +451,7 @@ The chain is a function `numeral : ℕ → S`, so indexing by the host's natural
     numeral      : ℕ → S
     numeral-zero : (z : S) → ⟨ z ∈ˢ numeral zero ⟩♯ → ⊥₀
     numeral-suc  : (n : ℕ) (z : S)
-                 → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨♯ (z ≈ˢ numeral n) ⟩♯)
+                 → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯)
 ```
 
 <!--en-->
@@ -463,7 +463,7 @@ The successor case is a pair of implications, both inside the truncated-free pro
 <!--/-->
 
 ```agda
-                 × (⟨ (z ∈ˢ numeral n) ∨♯ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
+                 × (⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
 ```
 
 <!--en-->
@@ -484,7 +484,7 @@ The class `isNumeral` is an existential written directly in `hProp`: `∃[ x ] P
 
 ```agda
   isNumeral : S → Ω♯ ℓ
-  isNumeral x = ∃♯[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
+  isNumeral x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
 
   field
     hasInfinity : isContr (SetOf isNumeral)

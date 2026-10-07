@@ -57,13 +57,13 @@ module VModel (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-  emptyZ : isContr (SetOf (λ _ → ⊥♯))
+  emptyZ : isContr (SetOf (λ _ → ⊥̃))
   emptyZ = realize _ ∅ (λ x m → ⊥₀-rec (∅-empty x m)) λ x ()
 
-  pairZ : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨♯ (x ≈ˢ b)))
+  pairZ : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
   pairZ a b = realize _ ⁅ a , b ⁆ (λ x → pair→) (λ x → pair←)
 
-  unionZ : (a : S) → isContr (SetOf (λ x → ∃♯[ y ∶ S ] (y ∈ˢ a) ∧♯ (x ∈ˢ y)))
+  unionZ : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
   unionZ a = realize _ (⋃ a) (λ x → ⋃→) (λ x → ⋃←)
 
   powerZ : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
@@ -72,7 +72,7 @@ module VModel (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
   separationZ : (a : S) (φ : Formula S 1)
-              → isContr (SetOf (λ x → (x ∈ˢ a) ∧♯ ((x ∷ []) ⊨ φ)))
+              → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
   separationZ a φ = realize _ (separate a P nP)
     (λ x → separate→ a P nP) (λ x h → separate← a P nP (h .fst) (h .snd))
     where
@@ -109,12 +109,12 @@ module VModel (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
         hφ = subst (λ v → ⟨ (y ∷ v ∷ []) ⊨ φ ⟩♯) (sym (∈-asFiber (w .snd .fst) .snd))
                    (w .snd .snd)
 
-    replacementZ : isContr (SetOf (λ y → ∃♯[ x ∶ S ] (x ∈ˢ a) ∧♯ ((y ∷ x ∷ []) ⊨ φ)))
+    replacementZ : isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
     replacementZ = realize _ image (λ y → map♯ (out y)) (λ y → map♯ (inn y))
 ```
 
 ```agda
-  infinityZ : isContr (SetOf (λ x → ∃♯[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ # (lower n)))
+  infinityZ : isContr (SetOf (λ x → ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ # (lower n)))
   infinityZ = realize _ ω
     (λ x m → map♯ (λ u → lift (u .fst) , u .snd) (ω→ m))
     (λ x t → ω← (map♯ (λ u → lower (u .fst) , u .snd) t))

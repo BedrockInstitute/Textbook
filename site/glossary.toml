@@ -2072,9 +2072,9 @@ zh = "内部排中律"
 ja = "内部排中律"
 introduced_in = "Base.InternalClassical"
 matching = "auto"
-recap_en = "Excluded middle inside the logic of null propositions: every Q : Ω♯ ℓ satisfies Q ∨♯ ¬♯ Q, which gives proofs by cases of null goals but no external decision."
-recap_zh = "零化命题逻辑内部的排中律：每个 Q : Ω♯ ℓ 都满足 Q ∨♯ ¬♯ Q；它可用来对零化目标分情形证明，但不给出外部判定。"
-recap_ja = "零化命題の論理の内部での排中律。各 Q : Ω♯ ℓ は Q ∨♯ ¬♯ Q を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
+recap_en = "Excluded middle inside the logic of null propositions: every Q : Ω♯ ℓ satisfies Q ∨̃ ¬̃ Q, which gives proofs by cases of null goals but no external decision."
+recap_zh = "零化命题逻辑内部的排中律：每个 Q : Ω♯ ℓ 都满足 Q ∨̃ ¬̃ Q；它可用来对零化目标分情形证明，但不给出外部判定。"
+recap_ja = "零化命題の論理の内部での排中律。各 Q : Ω♯ ℓ は Q ∨̃ ¬̃ Q を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
 notes = "ja attested for topoi (Aratake, トポスにおける排中律: https://researchmap.jp/hisashi-aratake/presentations/41535386/attachment_file.pdf ); zh composed from 内部 + 排中律. Research 2026-10-06."
 
 [[term]]

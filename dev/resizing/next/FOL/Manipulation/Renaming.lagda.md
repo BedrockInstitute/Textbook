@@ -259,7 +259,7 @@ The formula theorem states a path between two propositions: `γ ⊨ renameFo ρ 
            → (γ ⊨ renameFo ρ φ) ≡ (δ ⊨ φ)
   ⊨-rename ρ (t ∈̇ u)  γ δ ag = cong₂ _∈ˢ_ (⟦⟧-rename ρ t γ δ ag) (⟦⟧-rename ρ u γ δ ag)
   ⊨-rename ρ (t ≐ u)  γ δ ag = cong₂ _≈ˢ_ (⟦⟧-rename ρ t γ δ ag) (⟦⟧-rename ρ u γ δ ag)
-  ⊨-rename ρ (φ ∧̇ ψ)  γ δ ag = cong₂ _∧♯_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
+  ⊨-rename ρ (φ ∧̇ ψ)  γ δ ag = cong₂ _∧̃_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
 ```
 
 <!--en-->
@@ -271,10 +271,10 @@ Under the unbounded existential `∃̇ φ`, satisfaction quantifies over all can
 <!--/-->
 
 ```agda
-  ⊨-rename ρ (φ ∨̇ ψ)  γ δ ag = cong₂ _∨♯_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
-  ⊨-rename ρ (φ ⇒̇ ψ)  γ δ ag = cong₂ _⇒♯_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
+  ⊨-rename ρ (φ ∨̇ ψ)  γ δ ag = cong₂ _∨̃_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
+  ⊨-rename ρ (φ ⇒̇ ψ)  γ δ ag = cong₂ _⇒̃_ (⊨-rename ρ φ γ δ ag) (⊨-rename ρ ψ γ δ ag)
   ⊨-rename ρ ⊥̇        γ δ ag = refl
-  ⊨-rename ρ (∃̇ φ)    γ δ ag = cong (λ P → ∃♯[ x ∶ S ] P x) (funExt (λ x →
+  ⊨-rename ρ (∃̇ φ)    γ δ ag = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
     ⊨-rename (liftρ ρ) φ (x ∷ γ) (x ∷ δ) (agrees∷ x ag)))
 ```
 
@@ -287,10 +287,10 @@ The unbounded universal `∀̇ φ` is the dual, using `∀[ x ] P x` in place of
 <!--/-->
 
 ```agda
-  ⊨-rename ρ (∀̇ φ)    γ δ ag = cong (λ P → ∀♯[ x ∶ S ] P x) (funExt (λ x →
+  ⊨-rename ρ (∀̇ φ)    γ δ ag = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
     ⊨-rename (liftρ ρ) φ (x ∷ γ) (x ∷ δ) (agrees∷ x ag)))
-  ⊨-rename ρ (∀̇∈ t φ) γ δ ag = cong (λ P → ∀♯[ x ∶ S ] P x) (funExt (λ x →
-    cong₂ _⇒♯_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
+  ⊨-rename ρ (∀̇∈ t φ) γ δ ag = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
+    cong₂ _⇒̃_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
               (⊨-rename (liftρ ρ) φ (x ∷ γ) (x ∷ δ) (agrees∷ x ag))))
 ```
 
@@ -303,8 +303,8 @@ The bounded existential `∃̇∈ t φ` closes the induction in the mirror image
 <!--/-->
 
 ```agda
-  ⊨-rename ρ (∃̇∈ t φ) γ δ ag = cong (λ P → ∃♯[ x ∶ S ] P x) (funExt (λ x →
-    cong₂ _∧♯_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
+  ⊨-rename ρ (∃̇∈ t φ) γ δ ag = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
+    cong₂ _∧̃_ (cong (x ∈ˢ_) (⟦⟧-rename ρ t γ δ ag))
               (⊨-rename (liftρ ρ) φ (x ∷ γ) (x ∷ δ) (agrees∷ x ag))))
 ```
 </div>
