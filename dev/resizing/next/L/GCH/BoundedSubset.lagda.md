@@ -1,0 +1,200 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
+<!--en-->
+# Bounded subsets appear at controlled stages
+<!--zh-->
+# 有界子集落在受控层
+<!--ja-->
+# 有界部分集合が制御された段階に現れる
+<!--/-->
+
+```agda
+open import Base.Prelude
+open import Base.Impredicativity using ( ΩResizing )
+```
+
+Stage-2 overlay: code only; the trilingual exposition is rewritten in stage 3.
+
+```agda
+module L.GCH.BoundedSubset {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+```
+
+```agda
+open import Base.DoubleNegationSheaf using ( hProp♯≡; ∣_∣♯; rec♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
+open import V.Constructions {ℓ} Ωr using ( ω; sucV; #_; ⁅_⁆s )
+open import L.Constructible {ℓ} Ωr
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans )
+open import L.Ordinal {ℓ} Ωr using ( #∈ω )
+open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import L.Axioms.Numerals {ℓ} Ωr using ( pairʟ )
+open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
+open import L.Cardinal {ℓ} Ωr using ( InjL; IsCardinalL )
+open import L.GCH.Assembly {ℓ} Ωr using ( InternalBoundedSubset )
+open import L.InjectionComposition {ℓ} Ωr using ( inclusion-coded; injl-trans )
+open import L.GCH.SkolemHull {ℓ} Ωr
+  using ( module UnionKit; module HullStage; module HullElemDown )
+open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; ω⊆ )
+open import L.GCH.AdequateStages {ℓ} Ωr using ( superadequate-above; Superadequate )
+open import L.GCH.StageCountingTools {ℓ} Ωr using ( move )
+open import L.GCH.StageInjection {ℓ} Ωr using ( stage-counted; module Site )
+open import L.GCH.OmegaRecursion {ℓ} Ωr using ( pairʟ-in )
+open import L.GCH.HullCounting {ℓ} Ωr
+  using ( ord⊆Lset; module Union2; tag-union; module Point; module Count; pair-law )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
+
+## The stage that bounds a subset of an infinite cardinal
+
+```agda
+module At (κ : S) (oκ : IsOrd (κ .fst)) (cκ : IsCardinalL κ)
+          (κ∉ω : κ .fst ∈ᵗ ω → ⊥₀)
+          (y : S) (y⊆κ : (z : V♯) → z ∈ᵗ y .fst → z ∈ᵗ κ .fst) where
+```
+
+```agda
+  num∈κ : (k : ℕ) → # k ∈ᵗ κ .fst
+  num∈κ k = ω⊆ (κ .fst) oκ κ∉ω (# k) (#∈ω k)
+
+  Lκ : S
+  Lκ = LsetS (κ .fst) oκ
+
+  private
+    P₀ : S
+    P₀ = pairʟ κ y
+
+    α₀ : V♯
+    α₀ = stage (P₀ .fst) (P₀ .snd)
+
+    oα₀ : IsOrd α₀
+    oα₀ = stage-ord (P₀ .fst) (P₀ .snd)
+
+    κ∈Lα₀ : κ .fst ∈ᵗ Lset α₀
+    κ∈Lα₀ = Lset-trans α₀ {x = P₀ .fst} {y = κ .fst}
+      (pairʟ-in κ y κ (inl refl)) (stage-mem (P₀ .fst) (P₀ .snd))
+
+    y∈Lα₀ : y .fst ∈ᵗ Lset α₀
+    y∈Lα₀ = Lset-trans α₀ {x = P₀ .fst} {y = y .fst}
+      (pairʟ-in κ y y (inr refl)) (stage-mem (P₀ .fst) (P₀ .snd))
+
+    sa = superadequate-above α₀ oα₀
+```
+
+```agda
+  opaque
+    lam : V♯
+    lam = sa .fst
+
+    ordλ : IsOrd lam
+    ordλ = sa .snd .fst
+
+    succλ : (d : V♯) → d ∈ᵗ lam → sucV d ∈ᵗ lam
+    succλ = sa .snd .snd .snd .fst .snd .fst
+
+    sup : Superadequate lam
+    sup = sa .snd .snd .snd .snd
+
+    κ∈λ : κ .fst ∈ᵗ lam
+    κ∈λ = ordλ .fst (ord∈Lset→∈ α₀ oα₀ (κ .fst) oκ κ∈Lα₀) (sa .snd .snd .fst)
+
+    y∈Lλ : y .fst ∈ᵗ Lset lam
+    y∈Lλ = Lset-mono {α = lam} {β = α₀} (sa .snd .snd .fst) y∈Lα₀
+```
+
+```agda
+  y⊆Lκ : (z : V♯) → z ∈ᵗ y .fst → z ∈ᵗ Lset (κ .fst)
+  y⊆Lκ z hz = ord⊆Lset (κ .fst) oκ z (y⊆κ z hz)
+
+  module UK = UnionKit (κ .fst) lam (y .fst) oκ ordλ κ∈λ y⊆Lκ y∈Lλ κ∉ω
+    using ( X; X⊆Lλ; ∅∈λ; Lα∈X; x∈X; X-mem; sgl≡; Xtr )
+
+  X : V♯
+  X = UK.X
+
+  module Pt = Point κ (num∈κ 0) y using ( Y; Y-out; Y-in; injL )
+  module U = Union2 Lκ Pt.Y using ( D; out; in₁; in₂ )
+
+  Xʟ : S
+  Xʟ = U.D
+```
+
+```agda
+  Xʟ-eq : Xʟ .fst ≡ X
+  Xʟ-eq = extensionalV {a = Xʟ .fst} {b = X} (λ z → hProp♯≡ (fwd z) (bwd z))
+    where
+    fwd : (z : V♯) → z ∈ᵗ Xʟ .fst → z ∈ᵗ X
+    fwd z h = rec♯ ((z ∈ X) .fst) ((z ∈ X) .snd) go (U.out zS h)
+      where
+      zS : S
+      zS = z , isL-trans {x = Xʟ .fst} {y = z} h (Xʟ .snd)
+      go : (z ∈ᵗ Lset (κ .fst)) ⊎ (z ∈ᵗ Pt.Y .fst) → z ∈ᵗ X
+      go (inl hz) = UK.Lα∈X z hz
+      go (inr hz) = subst (λ w → w ∈ᵗ X) (sym (Pt.Y-out zS hz)) UK.x∈X
+    bwd : (z : V♯) → z ∈ᵗ X → z ∈ᵗ Xʟ .fst
+    bwd z h = rec♯ ((z ∈ Xʟ .fst) .fst) ((z ∈ Xʟ .fst) .snd) go (UK.X-mem z h)
+      where
+      go : (z ∈ᵗ Lset (κ .fst)) ⊎ (z ∈ᵗ ⁅ y .fst ⁆s) → z ∈ᵗ Xʟ .fst
+      go (inl hz) = U.in₁ (z , isL-trans {x = Lset (κ .fst)} {y = z} hz (Lκ .snd)) hz
+      go (inr hz) = subst (λ w → w ∈ᵗ Xʟ .fst) (sym (UK.sgl≡ z hz)) (U.in₂ y Pt.Y-in)
+
+  X-isL : ⟨ isL X ⟩
+  X-isL = subst (λ w → ⟨ isL w ⟩) Xʟ-eq (Xʟ .snd)
+
+  XS : S
+  XS = X , X-isL
+```
+
+```agda
+  pairκ : InjL (prodL κ) κ
+  pairκ = pair-law κ oκ cκ κ∉ω
+
+  base : InjL XS κ
+  base = move Xʟ XS κ κ Xʟ-eq refl
+    (injl-trans Xʟ (prodL κ) κ
+      (tag-union κ (num∈κ 0) (num∈κ 1) Lκ Pt.Y (stage-counted κ Lκ oκ κ∉ω refl) Pt.injL)
+      pairκ)
+
+  elem = HullElemDown.elem lam ordλ X UK.X⊆Lλ UK.∅∈λ
+
+  hull↪κ = Count.hull↪κ lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ elem sup X-isL κ oκ cκ κ∉ω base
+```
+
+```agda
+  module St = Site lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ elem sup X-isL
+    using ( β; oβ; ext; Lβ; βL; hullL; Lβ↪M )
+  module HS = HullStage lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ using ( M )
+  module HSH = HullStage.H lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ using ( X⊆M )
+  module HSC = HullStage.C lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ
+    using ( πX; π; fixes; πX-intro )
+```
+
+```agda
+  y∈M : y .fst ∈ᵗ HS.M
+  y∈M = HSH.X⊆M (y .fst) UK.x∈X
+
+  πy : HSC.π (y .fst) ≡ y .fst
+  πy = HSC.fixes X HSH.X⊆M UK.Xtr (y .fst) UK.x∈X
+
+  y∈Lβ : y .fst ∈ᵗ Lset St.β
+  y∈Lβ = subst (λ w → w ∈ᵗ Lset St.β) πy
+    (subst (λ w → HSC.π (y .fst) ∈ᵗ w) St.ext (HSC.πX-intro (y .fst) y∈M))
+
+  β↪κ : InjL St.βL κ
+  β↪κ = injl-trans St.βL St.Lβ κ
+    (inclusion-coded St.βL St.Lβ (λ z hz → ord⊆Lset St.β St.oβ z hz))
+    (injl-trans St.Lβ St.hullL κ St.Lβ↪M hull↪κ)
+
+  result : Σ[ b ∶ S ] (IsOrd (b .fst) × y .fst ∈ᵗ Lset (b .fst) × InjL b κ)
+  result = St.βL , St.oβ , y∈Lβ , β↪κ
+```
+
+```agda
+internal-bounded-subset : InternalBoundedSubset
+internal-bounded-subset κ oκ cκ κ∉ω y y⊆κ =
+  ∣ At.result κ oκ cκ κ∉ω y y⊆κ ∣♯
+```
