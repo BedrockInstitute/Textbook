@@ -18,3 +18,6 @@ import V.Hierarchy
 import V.Presentation
 import V.Constructions
 import V.Model
+import V.Coding
+import V.Collapse
+import V.CantorBernstein

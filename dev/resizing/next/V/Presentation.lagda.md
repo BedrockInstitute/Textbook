@@ -22,7 +22,7 @@ module V.Presentation {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isDense; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( isDense; isSheaf; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; extensionality )
@@ -34,7 +34,8 @@ open import Cubical.Foundations.Prelude using ( funExt⁻ )
 open import Cubical.Foundations.Equiv
   using ( fiber; compEquiv; invEquiv; equivΠCod; equivPathP; secEq; retEq )
 open import Cubical.Foundations.Univalence using ( ua; ua→ )
-open import Cubical.Foundations.HLevels using ( isSetΠ )
+open import Cubical.Foundations.HLevels using ( isSetΠ; isSetΣ )
+open import Cubical.Foundations.Equiv.Properties using ( isEquiv[equivFunA≃B∘f]→isEquiv[f] )
 open import Cubical.Data.Sigma using ( ΣPathP; Σ-cong-equiv-snd )
 open import Cubical.Functions.Fibration using ( totalEquiv )
 ```
@@ -134,6 +135,17 @@ small = elimProp (λ v → isPropIsEssSmall (Mem v)) (λ X ix _ → settSmall X 
                  (λ P d h ih → glueSmall P d h ih)
 ```
 
+## Small membership
+
+```agda
+infix 20 _∈ₛ_
+_∈ₛ_ : V♯ → V♯ → hProp ℓ
+a ∈ₛ b = rsz ((a ∈ b) .fst) .fst
+
+∈∈ₛ : {a b : V♯} → (a ∈ᵗ b → ⟨ a ∈ₛ b ⟩) × (⟨ a ∈ₛ b ⟩ → a ∈ᵗ b)
+∈∈ₛ {a} {b} = equivFun (rsz ((a ∈ b) .fst) .snd) , invEq (rsz ((a ∈ b) .fst) .snd)
+```
+
 ## The canonical presentation
 
 ```agda
@@ -166,4 +178,31 @@ represents : (v : V♯) → v ≡ sett ⟪ v ⟫ (⟪ v ⟫↪)
 represents v = extensionality v (sett ⟪ v ⟫ (⟪ v ⟫↪))
   (λ z r → ∣ ∈-asFiber r ∣♯)
   (λ z → rec♯ ((z ∈ v) .fst) ((z ∈ v) .snd) λ u → subst (_∈ᵗ v) (u .snd) (member v (u .fst)))
+```
+
+## Presentations are sheaf sets
+
+```agda
+isSheaf≃ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → X ≃ Y → isSheaf ℓ Y → isSheaf ℓ X
+isSheaf≃ e sY P d =
+  isEquiv[equivFunA≃B∘f]→isEquiv[f] (λ x _ → x) (equivΠCod λ _ → e) (compEquiv e (_ , sY P d) .snd)
+
+isSheafMem : (a : V♯) → isSheaf ℓ (Mem a)
+isSheafMem a P d = isoToEquiv (iso (λ w _ → w) glueM sec ret) .snd
+  where
+  glueM : (⟨ P ⟩ → Mem a) → Mem a
+  glueM k = glue P d (λ p → k p .fst)
+          , (glue P d (λ p → k p .fst) ∈ a) .snd P d
+              λ p → subst (_∈ᵗ a) (sym (glue-β P d (λ p → k p .fst) p)) (k p .snd)
+  sec : (k : ⟨ P ⟩ → Mem a) → (λ _ → glueM k) ≡ k
+  sec k = funExt λ p → Σ≡Prop (λ z → isProp∈ᵗ z a) (glue-β P d (λ p → k p .fst) p)
+  ret : (w : Mem a) → glueM (λ _ → w) ≡ w
+  ret w = Σ≡Prop (λ z → isProp∈ᵗ z a)
+    (sep P d (glue P d (λ _ → w .fst)) (w .fst) (glue-β P d (λ _ → w .fst)))
+
+isSheaf⟪⟫ : (a : V♯) → isSheaf ℓ ⟪ a ⟫
+isSheaf⟪⟫ a = isSheaf≃ ⟪ a ⟫≃ (isSheafMem a)
+
+isSet⟪⟫ : (a : V♯) → isSet ⟪ a ⟫
+isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc λ z → isProp→isSet (isProp∈ᵗ z a))
 ```
