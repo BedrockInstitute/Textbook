@@ -36,3 +36,19 @@ any figure.
   1,794,965,504-byte (≈1.67 GiB) peak RSS, 121 `Checking` lines, exit 0.
 - That is within noise of the README baseline (203.17 s, 1.57 GiB): the
   handbook H-14 records about 17 % peak-RSS spread above 1 GB.
+
+## W6.5 re-measurement (2026-10-07)
+
+Both runs were made the same day, one after the other, with no other Agda process (handbook Q-13). Each used a fresh staging root, with all book modules cold and cubical warm. Each was one process checking `Origin` with `--profile=modules`. Scripts are in the session scratchpad: `prof.sh` and `graph.py`.
+
+| Tree | Modules | Direct imports | Reduced edges | Longest chain (nodes) | Cold check | Peak RSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `src` (main plus batch 1) | 122 | 1,514 | 228 | 32 | 232.2 s | 1.63 GiB |
+| `src` ⊕ overlay (after the W6.5 fixes) | 122 | 1,744 | 234 | 33 | 211.6 s | 1.57 GiB |
+
+- **Closure change.** `Base.Classical` and `V.Smallness` leave the Origin closure; `Base.SheafAccessibility` and `V.Constructions` join it.
+- **Direct imports (+230).** Almost every L module now imports `Base.Impredicativity` and `Base.DoubleNegationSheaf`.
+- **Per-module 1.25× gate**, against the main-tree profile of the same day:
+  - `L.Choice.InternalWellOrder`: 35.7 s, then 45.2 s; cured to 40.9 s by typing `read`'s six continuations. Its hot spots `Pack.hg` and `Pack.packAll` (about 15 s and 18 s) are inherited unchanged from main.
+  - `L.Choice.StageOrders`: 1.1 s, then 3.9 s. The chapter was rewritten (sheaf-valued order data built by `∈-rec`). The remaining 2.7 s is the one-time `orderData-step` floor (S-14). This is a recorded exception.
+- **Modules at ≥ 2 % of the new tree:** InternalWellOrder 40.9 s, SatisfactionGraph 17.0, ConstructibleHull 10.9, DefinablePowerSet 10.0, CodeDomainAdequacy 9.9, NameComparison 8.9, HullCounting 7.6, CardinalSquareLaw 6.3, PinnedRecursion 5.9, Hierarchy 5.6, UniformSatisfaction 5.6, NameComparisonAdequacy 4.9 and SatisfactionClauseSemantics 4.8 s.
