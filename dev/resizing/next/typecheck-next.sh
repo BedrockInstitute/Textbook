@@ -4,10 +4,11 @@
 # an overlay module replaces the staged module of the same path, whatever its
 # extension, so no module name ever appears twice on the include path.
 # Usage (from the worktree root): dev/resizing/next/typecheck-next.sh [Root.agda] [timeout-seconds]
+# NEXT_STAGE=<dir> selects a private staging root, so two checks never share one.
 set -eu
 ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 NEXT="$ROOT_DIR/dev/resizing/next"
-STAGE="$ROOT_DIR/_build/next/src"
+STAGE=${NEXT_STAGE:-"$ROOT_DIR/_build/next/src"}
 TARGET=${1:-Frontier.agda}
 LIMIT=${2:-420}
 mkdir -p "$STAGE"

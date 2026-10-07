@@ -1,0 +1,183 @@
+```agda
+{-# OPTIONS --cubical --safe --guardedness #-}
+```
+
+<!--en-->
+# The constructible universe
+<!--zh-->
+# 可构造宇宙
+<!--ja-->
+# 構成可能宇宙
+<!--/-->
+
+```agda
+open import Base.Prelude
+open import Base.Impredicativity using ( ΩResizing )
+```
+
+Stage-2 overlay: code only; the trilingual exposition is rewritten in stage 3.
+
+```agda
+module L.Constructible {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+```
+
+```agda
+open import Base.DoubleNegationSheaf
+  using ( isNull; nullΠ; null∧; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; isNull∥∥♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.Syntax using ( Formula )
+open import V.Hierarchy {ℓ}
+  using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction )
+open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+open import V.Constructions {ℓ} Ωr using ( ∅; ∅-empty; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import L.Definability {ℓ} Ωr using ( module DefOf )
+open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+```
+
+## Transitive sets
+
+```agda
+𝒟 : S → S
+𝒟 A = DefOf.Def A
+
+isTransV : S → Type (ℓ-suc ℓ)
+isTransV A = Transitive (λ x → (x ∈ˢ A) .fst)
+
+isPropIsTransV : (A : S) → isProp (isTransV A)
+isPropIsTransV A p q i {x} {y} y∈x x∈A = isProp∈ᵗ y A (p y∈x x∈A) (q y∈x x∈A) i
+
+isTransVₚ : S → hProp (ℓ-suc ℓ)
+isTransVₚ A = isTransV A , isPropIsTransV A
+
+nullIsTransV : (A : S) → isNull ℓ (isTransVₚ A)
+nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y∈x x∈A
+
+∅-trans : isTransV ∅
+∅-trans {x} y∈x x∈∅ = ⊥₀-rec (∅-empty x x∈∅)
+
+𝒟-trans : ∀ {A} → isTransV A → isTransV (𝒟 A)
+𝒟-trans {A} Atr {x} {y} y∈x x∈𝒟A =
+  DefOf.Refine.A⊆Def A Atr y (DefOf.Def∋⊆A A x x∈𝒟A y y∈x)
+
+setUnion-trans : (X : Type ℓ) (f : X → S) → ((x : X) → isTransV (f x))
+               → isTransV (⋃ᶠ X f)
+setUnion-trans X f hf {u} {v} v∈u u∈⋃ =
+  rec♯ ((v ∈ˢ ⋃ᶠ X f) .fst) ((v ∈ˢ ⋃ᶠ X f) .snd)
+    (λ t → ⋃ᶠ← ∣ t .fst , hf (t .fst) v∈u (t .snd) ∣♯)
+    (⋃ᶠ→ u∈⋃)
+```
+
+## Ordinals
+
+```agda
+IsOrd : S → Type (ℓ-suc ℓ)
+IsOrd A = isTransV A × ((x : S) → x ∈ᵗ A → isTransV x)
+
+isPropIsOrd : (A : S) → isProp (IsOrd A)
+isPropIsOrd A = isProp× (isPropIsTransV A)
+                  (isPropΠ λ x → isPropΠ λ _ → isPropIsTransV x)
+
+IsOrdₚ : S → hProp (ℓ-suc ℓ)
+IsOrdₚ A = IsOrd A , isPropIsOrd A
+
+nullIsOrd : (A : S) → isNull ℓ (IsOrdₚ A)
+nullIsOrd A = null∧ ℓ (isTransVₚ A) (∀[ x ∶ S ] ((x ∈ˢ A) .fst ⇒ isTransVₚ x))
+  (nullIsTransV A)
+  (nullΠ ℓ (λ x → (x ∈ˢ A) .fst ⇒ isTransVₚ x) λ x P d f r → nullIsTransV x P d λ p → f p r)
+```
+
+## The stages
+
+```agda
+opaque
+  𝒟ₒ : S → S
+  𝒟ₒ A = 𝒟 A
+
+LsetStep : (α : S) → (∀ β → β ∈ᵗ α → S) → S
+LsetStep α rec = ⋃ᶠ ⟪ α ⟫ (λ m → 𝒟ₒ (rec (⟪ α ⟫↪ m) (member α m)))
+
+opaque
+  Lset : S → S
+  Lset = ∈-rec (λ _ → trunc) (λ _ → isSheafV♯) LsetStep
+
+opaque
+  unfolding Lset
+  Lset-compute : (α : S) → Lset α ≡ LsetStep α (λ β _ → Lset β)
+  Lset-compute = ∈-rec-eq (λ _ → trunc) (λ _ → isSheafV♯) LsetStep
+```
+
+```agda
+opaque
+  unfolding 𝒟ₒ
+  𝒟ₒ-trans : ∀ {A} → isTransV A → isTransV (𝒟ₒ A)
+  𝒟ₒ-trans = 𝒟-trans
+
+Lset-trans : (α : S) → isTransV (Lset α)
+Lset-trans = ∈-induction (λ α → isTransVₚ (Lset α)) (λ α → nullIsTransV (Lset α)) step
+  where
+  step : (α : S) → (∀ β → β ∈ᵗ α → isTransV (Lset β)) → isTransV (Lset α)
+  step α IH = subst isTransV (sym (Lset-compute α))
+    (setUnion-trans ⟪ α ⟫ (λ m → 𝒟ₒ (Lset (⟪ α ⟫↪ m)))
+      (λ m → 𝒟ₒ-trans (IH (⟪ α ⟫↪ m) (member α m))))
+```
+
+```agda
+opaque
+  unfolding 𝒟ₒ
+  𝒟ₒ-intro : (A x : S)
+           → ∥ Σ[ φ ∶ Formula ⟪ A ⟫ 1 ] (DefOf.defSet A φ ≡ x) ∥♯[ ℓ ]
+           → x ∈ᵗ 𝒟ₒ A
+  𝒟ₒ-intro A x p = p
+
+  𝒟ₒ-inv : (A x : S) → x ∈ᵗ 𝒟ₒ A
+         → ∥ Σ[ φ ∶ Formula ⟪ A ⟫ 1 ] (DefOf.defSet A φ ≡ x) ∥♯[ ℓ ]
+  𝒟ₒ-inv A x p = p
+
+  Lset⊆𝒟ₒ : (β x : S) → x ∈ᵗ Lset β → x ∈ᵗ 𝒟ₒ (Lset β)
+  Lset⊆𝒟ₒ β x = DefOf.Refine.A⊆Def (Lset β) (Lset-trans β) x
+
+  𝒟ₒ∋⊆ : (A x : S) → x ∈ᵗ 𝒟ₒ A → (y : S) → y ∈ᵗ x → y ∈ᵗ A
+  𝒟ₒ∋⊆ A = DefOf.Def∋⊆A A
+```
+
+```agda
+Lset-in : (α δ x : S) → δ ∈ᵗ α → x ∈ᵗ 𝒟ₒ (Lset δ) → x ∈ᵗ Lset α
+Lset-in α δ x δ∈α x∈𝒟ₒδ =
+  subst (x ∈ᵗ_) (sym (Lset-compute α))
+    (⋃ᶠ← ∣ m , subst (λ w → x ∈ᵗ 𝒟ₒ (Lset w)) (sym p) x∈𝒟ₒδ ∣♯)
+  where
+  m : ⟪ α ⟫
+  m = ∈-asFiber δ∈α .fst
+  p : ⟪ α ⟫↪ m ≡ δ
+  p = ∈-asFiber δ∈α .snd
+
+Lset-out : (α x : S) → x ∈ᵗ Lset α
+         → ∥ Σ[ δ ∶ S ] ((δ ∈ᵗ α) × (x ∈ᵗ 𝒟ₒ (Lset δ))) ∥♯[ ℓ ]
+Lset-out α x x∈Lα = map♯
+  (λ t → ⟪ α ⟫↪ (t .fst) , (member α (t .fst) , t .snd))
+  (⋃ᶠ→ (subst (x ∈ᵗ_) (Lset-compute α) x∈Lα))
+
+Lset-mono : {α β : S} → β ∈ᵗ α → {x : S} → x ∈ᵗ Lset β → x ∈ᵗ Lset α
+Lset-mono {α} {β} β∈α {x} x∈Lβ = Lset-in α β x β∈α (Lset⊆𝒟ₒ β x x∈Lβ)
+```
+
+## The class L
+
+```agda
+isL : S → hProp (ℓ-suc ℓ)
+isL x = ∥ Σ[ α ∶ S ] (IsOrd α × (x ∈ᵗ Lset α)) ∥♯ₚ[ ℓ ]
+
+nullIsL : (x : S) → isNull ℓ (isL x)
+nullIsL x = isNull∥∥♯ _
+
+isL-trans : Transitive isL
+isL-trans {x} {y} y∈x = rec♯ (isL y) (nullIsL y)
+  (λ t → ∣ t .fst , (t .snd .fst , Lset-trans (t .fst) y∈x (t .snd .snd)) ∣♯)
+
+Lset→isL : (α : S) → IsOrd α → (x : S) → x ∈ᵗ Lset α → ⟨ isL x ⟩
+Lset→isL α oα x x∈Lα = ∣ α , (oα , x∈Lα) ∣♯
+
+𝒮ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
+𝒮ʟ = 𝒮ᵥ ↾ isL
+```
