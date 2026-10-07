@@ -140,20 +140,23 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
     ; wf∙    = wf₁ }
 ```
 
+`-- perf:` `maxOrd` is sealed with `max-lt` and `max-nlt`: its `caseSheaf` body unfolds into the equivalence behind `isSheaf⟪⟫`, and a consumer comparing `↑ (mx p)` with `↑ (maxOrd …)` ran past 40 s per definition; sealed, it checks in under 0.2 s.
+
 ```agda
   _≤₁_ : ⟪ α ⟫ → ⟪ α ⟫ → Type (ℓ-suc ℓ)
   m ≤₁ n = n ≺₁ m → ⊥₀
 
-  maxOrd : ⟪ α ⟫ → ⟪ α ⟫ → ⟪ α ⟫
-  maxOrd m n = caseSheaf (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+  opaque
+    maxOrd : ⟪ α ⟫ → ⟪ α ⟫ → ⟪ α ⟫
+    maxOrd m n = caseSheaf (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
 
-  max-lt : (m n : ⟪ α ⟫) → m ≺₁ n → maxOrd m n ≡ n
-  max-lt m n h = caseSheaf-yes (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
-    (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst h)
+    max-lt : (m n : ⟪ α ⟫) → m ≺₁ n → maxOrd m n ≡ n
+    max-lt m n h = caseSheaf-yes (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+      (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst h)
 
-  max-nlt : (m n : ⟪ α ⟫) → (m ≺₁ n → ⊥₀) → maxOrd m n ≡ m
-  max-nlt m n h = caseSheaf-no (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
-    (λ s → h (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .snd s))
+    max-nlt : (m n : ⟪ α ⟫) → (m ≺₁ n → ⊥₀) → maxOrd m n ≡ m
+    max-nlt m n h = caseSheaf-no (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+      (λ s → h (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .snd s))
 
   max-spec : (m n : ⟪ α ⟫) → (m ≤₁ maxOrd m n) × (n ≤₁ maxOrd m n)
   max-spec m n = left , right
