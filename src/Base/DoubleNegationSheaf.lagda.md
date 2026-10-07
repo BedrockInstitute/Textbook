@@ -465,6 +465,49 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 </details>
 
 <!--en-->
+**Lemma** (`isSheafFrom`{.Agda}) Conversely, a type is a sheaf as soon as it has a gluing operation `g`{.Agda} with the two laws above: the glued element agrees with the family at every proof, which is `β`{.Agda}, and elements equal under a dense hypothesis are equal, which is `sp`{.Agda}.
+<!--zh-->
+**引理** (`isSheafFrom`{.Agda}) 反过来，只要一个类型带有满足上面两条规律的粘合运算 `g`{.Agda}，它就是层：粘合所得的元素在每个证明处与族一致，即 `β`{.Agda}；在稠密假设下相等的元素相等，即 `sp`{.Agda}。
+<!--ja-->
+**補題** (`isSheafFrom`{.Agda}) 逆に、型が上の二つの法則を満たす貼り合わせの演算 `g`{.Agda} を持てば、それは層である。貼り合わせた元が各証明で族と一致するという法則が `β`{.Agda} であり、稠密な仮定のもとで等しい元が等しいという法則が `sp`{.Agda} である。
+<!--/-->
+
+```agda
+isSheafFrom : ∀ {ℓ ℓ₀} {Y : Type ℓ}
+            → (g : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Y) → Y)
+            → ((P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩) → g P d h ≡ h p)
+            → ((P : hProp ℓ₀) → isDense P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b)
+            → isSheaf ℓ₀ Y
+```
+
+<!--en-->
+**Proof** Let a dense `P`{.Agda} be given. Then `g P d`{.Agda} inverts the constant map. One composite is `β`{.Agda} read pointwise. The other is `sp`{.Agda}, because `g P d (λ _ → y)`{.Agda} agrees with `y`{.Agda} under every proof of `P`{.Agda}.
+<!--zh-->
+**证明** 给定稠密的 `P`{.Agda}。这时 `g P d`{.Agda} 是常值映射的逆。一个复合逐点由 `β`{.Agda} 给出；另一个由 `sp`{.Agda} 给出，因为 `g P d (λ _ → y)`{.Agda} 在 `P`{.Agda} 的每个证明下都与 `y`{.Agda} 一致。
+<!--ja-->
+**証明** 稠密な `P`{.Agda} が与えられたとする。このとき `g P d`{.Agda} は定値写像の逆になる。一方の合成は `β`{.Agda} を各点で読んだものである。もう一方は `sp`{.Agda} による。`g P d (λ _ → y)`{.Agda} は `P`{.Agda} のどの証明のもとでも `y`{.Agda} と一致するからである。
+<!--/-->
+
+```agda
+isSheafFrom g β sp P d = isoToIsEquiv (iso (λ y _ → y) (g P d) (λ h → funExt (β P d h))
+  (λ y → sp P d (g P d (λ _ → y)) y (β P d (λ _ → y))))
+  where open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
+```
+
+<!--en-->
+**Lemma** (`isSheafHProp♯`{.Agda}) The null propositions themselves form a sheaf: `glueHProp♯`{.Agda}, `glueHProp♯-β`{.Agda} and `sepHProp♯`{.Agda} are exactly the data that `isSheafFrom`{.Agda} asks for.
+<!--zh-->
+**引理** (`isSheafHProp♯`{.Agda}) 零化命题本身构成一个层：`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda} 和 `sepHProp♯`{.Agda} 恰好就是 `isSheafFrom`{.Agda} 所要求的资料。
+<!--ja-->
+**補題** (`isSheafHProp♯`{.Agda}) 零化命題そのものが層をなす。`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda}、`sepHProp♯`{.Agda} は、まさに `isSheafFrom`{.Agda} が要求するデータである。
+<!--/-->
+
+```agda
+isSheafHProp♯ : ∀ {ℓ₀ ℓ} → isSheaf ℓ₀ (hProp♯ ℓ₀ ℓ)
+isSheafHProp♯ {ℓ₀} {ℓ} = isSheafFrom (glueHProp♯ {ℓ₀} {ℓ}) (glueHProp♯-β {ℓ₀} {ℓ}) (sepHProp♯ {ℓ₀} {ℓ})
+```
+
+<!--en-->
 **Lemma** (`isSheafΠ`{.Agda}) A dependent function type whose values are sheaves is a sheaf.
 <!--zh-->
 **引理** (`isSheafΠ`{.Agda}) 值域都是层的依值函数类型是层。
@@ -524,6 +567,50 @@ null→isSheaf Q n P d = propBiimpl→Equiv ⟨ Q ⟩isProp ⟨ P ⇒ Q ⟩isPro
 ```agda
 isSheaf→null : ∀ {ℓ} {ℓ₀ : Level} (Q : hProp ℓ) → isSheaf ℓ₀ ⟨ Q ⟩ → isNull ℓ₀ Q
 isSheaf→null Q s = glueSheaf s
+```
+
+<!--en-->
+**Lemma** (`isSheafΣnull`{.Agda}) Restricting a sheaf to the elements that satisfy a family of null propositions gives a sheaf.
+<!--zh-->
+**引理** (`isSheafΣnull`{.Agda}) 把一个层限制到满足一族零化命题的元素上，得到的仍是层。
+<!--ja-->
+**補題** (`isSheafΣnull`{.Agda}) 層を、零化命題の族を満たす元に制限したものは層である。
+<!--/-->
+
+```agda
+isSheafΣnull : ∀ {ℓx ℓp ℓ₀} {X : Type ℓx} → isSheaf ℓ₀ X → (Q : X → hProp ℓp)
+             → ((x : X) → isNull ℓ₀ (Q x)) → isSheaf ℓ₀ (Σ[ x ∶ X ] ⟨ Q x ⟩)
+```
+
+<!--en-->
+**Proof** Apply `isSheafFrom`{.Agda}. The gluing `g`{.Agda} glues the first components in `X`{.Agda}. The glued element satisfies the predicate, because the predicate is null and, by `glueSheaf-β`{.Agda}, holds under every proof of the dense hypothesis.
+<!--zh-->
+**证明** 使用 `isSheafFrom`{.Agda}。粘合运算 `g`{.Agda} 在 `X`{.Agda} 中粘合第一分量。粘合所得的元素满足该谓词，因为谓词是零化命题，而由 `glueSheaf-β`{.Agda}，它在稠密假设的每个证明下都成立。
+<!--ja-->
+**証明** `isSheafFrom`{.Agda} を用いる。貼り合わせの演算 `g`{.Agda} は第一成分を `X`{.Agda} で貼り合わせる。貼り合わせた元が述語を満たすのは、述語が零化命題であり、`glueSheaf-β`{.Agda} によって稠密な仮定のどの証明のもとでも成り立つからである。
+<!--/-->
+
+```agda
+isSheafΣnull {ℓ₀ = ℓ₀} {X = X} sX Q nQ = isSheafFrom g β sp
+  where
+  g : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
+  g P d h = glueSheaf sX P d (λ p → h p .fst)
+          , nQ _ P d λ p → subst (λ w → ⟨ Q w ⟩) (sym (glueSheaf-β sX P d (λ p → h p .fst) p)) (h p .snd)
+```
+
+<!--en-->
+The second components lie in propositions, so `Σ≡Prop`{.Agda} reduces both laws to the laws of `X`{.Agda}.
+<!--zh-->
+第二分量位于命题之中，所以 `Σ≡Prop`{.Agda} 把两条规律都化归为 `X`{.Agda} 的规律。
+<!--ja-->
+第二成分は命題に属するので、`Σ≡Prop`{.Agda} によって二つの法則はどちらも `X`{.Agda} の法則に帰着する。
+<!--/-->
+
+```agda
+  β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β P d h p = Σ≡Prop (λ x → Q x .snd) (glueSheaf-β sX P d (λ p → h p .fst) p)
+  sp : (P : hProp ℓ₀) → isDense P → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp P d a b k = Σ≡Prop (λ x → Q x .snd) (sepSheaf sX P d (a .fst) (b .fst) λ p → cong (λ u → u .fst) (k p))
 ```
 
 <!--en-->
@@ -709,6 +796,19 @@ map♯ f t = bind♯ t λ x → ∣ f x ∣♯
 ```
 
 <!--en-->
+**Lemma** (`absurd♯`{.Agda}) A refutation of every witness refutes the sheaf existential. By `∥∥♯→¬¬`{.Agda} the truncated existential is dense, and the refutation, carried to the propositional truncation by `rec₁`{.Agda}, refutes it.
+<!--zh-->
+**引理** (`absurd♯`{.Agda}) 反驳每个见证，就反驳了层化存在量化。由 `∥∥♯→¬¬`{.Agda}，截断的存在是稠密的；而经 `rec₁`{.Agda} 搬到命题截断上的反驳恰好反驳了它。
+<!--ja-->
+**補題** (`absurd♯`{.Agda}) すべての証人を反駁すれば、層化存在量化が反駁される。`∥∥♯→¬¬`{.Agda} により切り詰めた存在は稠密であり、`rec₁`{.Agda} で命題的切り詰めへ移した反駁がそれを反駁する。
+<!--/-->
+
+```agda
+absurd♯ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → (X → ⊥₀) → ∥ X ∥♯[ ℓ₀ ] → ⊥₀
+absurd♯ k t = ∥∥♯→¬¬ t (rec₁ isProp⊥ k)
+```
+
+<!--en-->
 ## The logic of null propositions
 
 Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and its truth values in `hProp (ℓ-suc ℓ)`{.Agda}. The dense hypotheses are taken one level lower.
@@ -731,6 +831,19 @@ Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and
 ```agda
 Ω♯ : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
 Ω♯ ℓ = hProp♯ ℓ (ℓ-suc ℓ)
+```
+
+<!--en-->
+**Construction** (`recΩ`{.Agda}) For a truth value `T`{.Agda} of this logic, the eliminator `rec♯`{.Agda} takes its nullness from `T`{.Agda} itself.
+<!--zh-->
+**构造** (`recΩ`{.Agda}) 对这一逻辑的真值 `T`{.Agda}，消去子 `rec♯`{.Agda} 所需的零化性直接取自 `T`{.Agda} 本身。
+<!--ja-->
+**構成** (`recΩ`{.Agda}) この論理の真理値 `T`{.Agda} については、除去子 `rec♯`{.Agda} に必要な零化性を `T`{.Agda} 自身から取る。
+<!--/-->
+
+```agda
+recΩ : ∀ {ℓ ℓx} {X : Type ℓx} (T : Ω♯ ℓ) → (X → ⟨ T ⟩♯) → ∥ X ∥♯[ ℓ ] → ⟨ T ⟩♯
+recΩ T = rec♯ (T .fst) (T .snd)
 ```
 
 <!--en-->
