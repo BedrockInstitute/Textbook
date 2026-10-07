@@ -46,7 +46,6 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropLeastOf; modul
 ```
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isSetΣ )
 open ZFStructure 𝒮ʟ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 

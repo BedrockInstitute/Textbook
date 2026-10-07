@@ -184,7 +184,6 @@ Transitivity is a closure condition on a class, not a field of the structure. It
 推移性はクラスに課す閉性の条件であり、構造のフィールドではない。所属の証明の型を使うため、命題値の構造を固定した `hPropView`{.Agda} の中に置く。
 <!--/-->
 
-
 <!--en-->
 **Definition** (`Transitive`{.Agda}) For a proposition-valued structure `𝒮` and a class `M`, transitivity assigns, to any carrier elements `x` and `y`, a proof of `y ∈ᶜ M`{.Agda} from proofs of `y ∈ᵗ x`{.Agda} and `x ∈ᶜ M`{.Agda}. The quantification over `x` and `y` is implicit in the code.
 <!--zh-->
@@ -513,7 +512,7 @@ Third, the environment of a lifted substitution is the extended environment of t
 <!--/-->
 
 ```agda
-  open import Cubical.Foundations.HLevels using ( isSetΠ; isPropΠ2 )
+  open import Cubical.Foundations.HLevels using ( isSetΠ )
 
   hyperdoctrine : Hyperdoctrine K (ℓ-max ℓ ℓΩ) (ℓ-max ℓ ℓT)
   hyperdoctrine = record

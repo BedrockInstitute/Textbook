@@ -92,7 +92,6 @@ open Classical (ΩResizing→Resizing Ωr) using ( byCases )
 
 ```agda
 open import Cubical.Foundations.Prelude using ( J )
-open import Cubical.Foundations.HLevels using ( isPropΠ2; isSetΣ )
 open import Cubical.Data.Nat.Properties using ( max )
 open import Cubical.Data.Nat.Order using ( _≤_; left-≤-max; right-≤-max )
 ```

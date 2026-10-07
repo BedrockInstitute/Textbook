@@ -39,7 +39,6 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import Cubical.Foundations.Equiv using ( fiber )
 open import Cubical.Foundations.Prelude using ( isProp→PathP )
 open import Cubical.Foundations.Path using ( isProp→SquareP )
-open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 ```
 
 ```agda

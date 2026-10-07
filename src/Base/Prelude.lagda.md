@@ -495,7 +495,6 @@ Agda では、キーワード `record`{.Agda} がレコード型の宣言を開�
 これは入れ子の Σ 型の値 `(a , (b , c))`{.Agda} と同じデータを表すが、入れ子を表面に出さない。フィールド名は対応する成分を直接取り出す[射影]{.term-intro #projection}として働く。そのため、成分が何段目にあるかを覚えたり、`fst`{.Agda} と `snd`{.Agda} を何度も組み合わせたりする必要がない。レコード型は入れ子になった Σ 型の依存構造を保ちながら、名前付きフィールドと構成子によって大きなデータのまとまりを明瞭な平面インターフェースとして提示する。宣言、構成、射影の詳細は [Agda のレコード型の文書](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)を参照してほしい。
 <!--/-->
 
-
 <!--en-->
 ## Equality and [paths]{.term-intro #path}
 <!--zh-->
@@ -1491,35 +1490,38 @@ The next constructions isolate types that express statements rather than arbitra
 <!--en-->
 In cubical type theory, a proposition is a type satisfying `isProp`{.Agda}. This condition makes any two elements of the type equal, so the type retains only the logical information of whether a proof exists, without distinguishing different proofs. An element of the type proves the corresponding proposition; without such an element, the proposition has not yet been proved.
 
-Four closure principles recur later in the book:
+Five closure principles recur later in the book:
 
 - `isPropΠ`{.Agda} says that propositions are closed under Π types. If every `B x`{.Agda} is a proposition, then `(x : A) → B x`{.Agda} is also a proposition. Universally quantifying a family of propositions therefore produces another proposition.
 - `isProp→`{.Agda} is the non-dependent specialization of `isPropΠ`{.Agda}. If `B`{.Agda} is a proposition, then the function type `A → B`{.Agda} is a proposition, with no propositionhood requirement on its source type `A`{.Agda}.
+- `isPropΠ2`{.Agda} is `isPropΠ`{.Agda} for functions of two arguments. If every `C x y`{.Agda} is a proposition, then `(x : A) (y : B x) → C x y`{.Agda} is also a proposition.
 - `isPropΣ`{.Agda} handles dependent pairs. If `A`{.Agda} and every `B x`{.Agda} are propositions, then `Σ[ x ∶ A ] B x`{.Agda} is also a proposition.
 - `isProp×`{.Agda} is the non-dependent specialization of `isPropΣ`{.Agda}. If `A`{.Agda} and `B`{.Agda} are propositions, then a pair consisting of a proof of each is again a proposition: any two such pairs are equal componentwise.
 <!--zh-->
 在立方类型论中，命题是满足 `isProp`{.Agda} 的类型。这个条件保证该类型的任意两个元素都相等，因此其中只保留「是否存在证明」这一逻辑信息，不再区分不同的证明。类型具有元素时，相应命题成立；无法构造元素时，则尚未得到该命题的证明。
 
-后文会反复使用命题性的四项封闭性质：
+后文会反复使用命题性的五项封闭性质：
 
 - `isPropΠ`{.Agda} 表明命题对 Π 类型封闭。若每个 `B x`{.Agda} 都是命题，那么 `(x : A) → B x`{.Agda} 也是命题。因此，对一族命题作全称量化，所得结果仍然是命题。
 - `isProp→`{.Agda} 是 `isPropΠ`{.Agda} 不带依赖时的特例。只要值域 `B`{.Agda} 是命题，函数类型 `A → B`{.Agda} 就是命题，而无须要求定义域 `A`{.Agda} 也是命题。
+- `isPropΠ2`{.Agda} 是 `isPropΠ`{.Agda} 的双参数形式。若每个 `C x y`{.Agda} 都是命题，那么 `(x : A) (y : B x) → C x y`{.Agda} 也是命题。
 - `isPropΣ`{.Agda} 处理依值对。若 `A`{.Agda} 和每个 `B x`{.Agda} 都是命题，那么 `Σ[ x ∶ A ] B x`{.Agda} 仍是命题。
 - `isProp×`{.Agda} 是 `isPropΣ`{.Agda} 不带依赖时的特例。若 `A`{.Agda} 与 `B`{.Agda} 都是命题，那么同时包含二者证明的对仍是命题：任意两个这样的对都逐分量相等。
 <!--ja-->
 立方型理論では、命題とは `isProp`{.Agda} を満たす型である。この条件により、その型の任意の二つの元は等しくなる。したがって、証明どうしを区別せず、証明が存在するかどうかという論理的な情報だけが残る。型の元を構成すれば対応する命題が成り立つことが示され、元をまだ構成できなければ、その命題の証明はまだ得られていない。
 
-後の章では、命題性に関する四つの閉性を繰り返し使う。
+後の章では、命題性に関する五つの閉性を繰り返し使う。
 
 - `isPropΠ`{.Agda} は、命題が Π 型に対して閉じていることを示す。すべての `B x`{.Agda} が命題なら、`(x : A) → B x`{.Agda} も命題である。したがって、命題の族を全称量化して得られる結果も命題である。
 - `isProp→`{.Agda} は `isPropΠ`{.Agda} の依存しない特別な場合である。終域 `B`{.Agda} が命題なら、定義域 `A`{.Agda} が命題であることを仮定しなくても、関数型 `A → B`{.Agda} は命題になる。
+- `isPropΠ2`{.Agda} は `isPropΠ`{.Agda} の二引数版である。すべての `C x y`{.Agda} が命題なら、`(x : A) (y : B x) → C x y`{.Agda} も命題である。
 - `isPropΣ`{.Agda} は依存対を扱う。`A`{.Agda} と各 `B x`{.Agda} が命題なら、`Σ[ x ∶ A ] B x`{.Agda} も命題になる。
 - `isProp×`{.Agda} は `isPropΣ`{.Agda} の依存しない特別な場合である。`A`{.Agda} と `B`{.Agda} が命題なら、それぞれの証明を組にした型も命題である。そのような二つの組は成分ごとに等しくなる。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.HLevels public
-  using ( isPropΠ; isProp→; isPropΣ; isProp× )
+  using ( isPropΠ; isProp→; isPropΠ2; isPropΣ; isProp× )
 ```
 
 <!--en-->
@@ -1532,6 +1534,18 @@ Propositionhood also controls equality between proof-carrying dependent pairs. I
 
 ```agda
 open import Cubical.Data.Sigma public using ( Σ≡Prop )
+```
+
+<!--en-->
+The same closure holds one level up, for dependent pairs of h-sets. If `A`{.Agda} and every `B x`{.Agda} are h-sets, `isSetΣ`{.Agda} shows that `Σ[ x ∶ A ] B x`{.Agda} is an h-set. Later chapters use it whenever an h-set is packaged together with structure or certificates.
+<!--zh-->
+h-集合也以同样的方式对依值对封闭。若 `A`{.Agda} 和每个 `B x`{.Agda} 都是 h-集合，`isSetΣ`{.Agda} 表明 `Σ[ x ∶ A ] B x`{.Agda} 也是 h-集合。后续章节把 h-集合与结构或证书打包在一起时，都会用到这一性质。
+<!--ja-->
+h-集合も同じように依存対について閉じている。`A`{.Agda} と各 `B x`{.Agda} が h-集合なら、`isSetΣ`{.Agda} により `Σ[ x ∶ A ] B x`{.Agda} も h-集合である。後の章では、h-集合を構造や証明書と組にするたびにこの性質を使う。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.HLevels public using ( isSetΣ )
 ```
 
 <!--en-->
@@ -2172,68 +2186,16 @@ open import Cubical.Foundations.HLevels public
 <!--en-->
 ## More inductive types
 
-The remaining basic data types illustrate several forms of induction. A decision records evidence for one of two answers, Booleans provide two bare labels, natural numbers support recursion, and the indexed families `Fin`{.Agda} and `Vec`{.Agda} record numerical bounds in their types.
+The remaining basic data types illustrate several forms of induction. Booleans provide two bare labels, natural numbers support recursion, and the indexed families `Fin`{.Agda} and `Vec`{.Agda} record numerical bounds in their types.
 <!--zh-->
 ## 更多归纳类型
 
-余下的基础数据类型展示了几种归纳构造：判定为两个答案之一保存证据，布尔类型提供两个不携带数据的标签，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
+余下的基础数据类型展示了几种归纳构造：布尔类型提供两个不携带数据的标签，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
 <!--ja-->
 ## その他の帰納型
 
-残る基本的なデータ型は、帰納的構成のいくつかの形を示す。判定は二つの答えの一方について証拠を記録し、ブール型はデータを伴わない二つのラベルを与え、自然数は再帰を支え、添字付き族 `Fin`{.Agda} と `Vec`{.Agda} は数値的な境界を型に記録する。
+残る基本的なデータ型は、帰納的構成のいくつかの形を示す。ブール型はデータを伴わない二つのラベルを与え、自然数は再帰を支え、添字付き族 `Fin`{.Agda} と `Vec`{.Agda} は数値的な境界を型に記録する。
 <!--/-->
-
-<!--en-->
-### Decidability
-
-To decide a type `A`{.Agda} is to give evidence that determines whether `A`{.Agda} has an inhabitant. A positive answer carries an inhabitant `a : A`{.Agda}; a negative answer carries a refutation `n : A → ⊥₀`{.Agda}, showing that any proposed inhabitant would lead to impossibility. The inductive type `Dec A`{.Agda} packages exactly these two answers. Its constructors obey the rules
-
-$$\frac{a:A}{\mathsf{yes}\,a:\operatorname{Dec}(A)}\qquad\frac{n:A\to\bot_{0}}{\mathsf{no}\,n:\operatorname{Dec}(A)}$$
-
-Thus `yes a`{.Agda} records the positive answer together with its witness, while `no n`{.Agda} records the negative answer together with its refutation. Unlike propositional disjunction, `Dec A`{.Agda} is not truncated: a program may inspect which constructor was returned and use the evidence it carries. Constructing a decision for a particular finite comparison can be entirely constructive. The classical principle introduced in a later chapter is stronger because it supplies such a decision uniformly for every proposition at a chosen universe level.
-
-For an arbitrary type `A`{.Agda}, `Dec A`{.Agda} need not be a proposition: two positive decisions can carry distinguishable inhabitants of `A`{.Agda}. If `A`{.Agda} is a proposition, however, `isPropDec`{.Agda} proves that its decisions are propositions too. Positive witnesses are then equal, negative answers are equal because refutations are proposition-valued, and a positive answer cannot coexist with a negative one.
-
-<!--zh-->
-### 可判定性
-
-判定类型 `A`{.Agda}，就是给出足以确定 `A`{.Agda} 是否有元素的证据。肯定回答携带元素 `a : A`{.Agda}；否定回答携带反驳 `n : A → ⊥₀`{.Agda}，说明任何声称属于 `A`{.Agda} 的元素都会导出不可能性。归纳类型 `Dec A`{.Agda} 恰好把这两种回答作为两个构造子，其构造规则为
-
-$$\frac{a:A}{\mathsf{yes}\,a:\operatorname{Dec}(A)}\qquad\frac{n:A\to\bot_{0}}{\mathsf{no}\,n:\operatorname{Dec}(A)}$$
-
-因此，`yes a`{.Agda} 记录肯定回答及其见证，`no n`{.Agda} 则记录否定回答及其反驳。与命题析取不同，`Dec A`{.Agda} 不作命题截断：程序可以检查返回了哪个构造子，并使用它携带的证据。对某项有限比较作出判定，完全可以是构造主义的。将在后面的章节中引入的经典原理则更强：它为指定宇宙层级上的每个命题一致地给出这种判定。
-
-对任意类型 `A`{.Agda} 而言，`Dec A`{.Agda} 未必是命题：两项肯定判定可能携带 `A`{.Agda} 中可区分的元素。但若 `A`{.Agda} 是命题，`isPropDec`{.Agda} 便证明它的判定也是命题。此时，肯定答案所携带的见证彼此相等；否定答案因反驳具有命题性而彼此相等；一肯定一否定则不能并存。
-
-<!--ja-->
-### 判定可能性
-
-型 `A`{.Agda} を判定するとは、`A`{.Agda} に要素があるかどうかを確定する証拠を与えることである。肯定的な答えは要素 `a : A`{.Agda} を運び、否定的な答えは反証 `n : A → ⊥₀`{.Agda} を運ぶ。後者は、`A`{.Agda} の要素を仮定すれば不可能性が導かれることを示す。帰納型 `Dec A`{.Agda} は、ちょうどこの二つの答えを構成子としてまとめる。構成規則は次のとおりである。
-
-$$\frac{a:A}{\mathsf{yes}\,a:\operatorname{Dec}(A)}\qquad\frac{n:A\to\bot_{0}}{\mathsf{no}\,n:\operatorname{Dec}(A)}$$
-
-したがって `yes a`{.Agda} は肯定的な答えとその証人を記録し、`no n`{.Agda} は否定的な答えとその反証を記録する。命題的な選言と異なり、`Dec A`{.Agda} は切り詰められない。プログラムは返された構成子を調べ、それが運ぶ証拠を使える。有限な比較の判定は、完全に構成的に作れる。後の章で導入する古典原理がより強いのは、指定した宇宙レベルのすべての命題に、このような判定を一様に与えるからである。
-
-任意の型 `A`{.Agda} に対して、`Dec A`{.Agda} が命題とは限らない。二つの肯定的な判定が、`A`{.Agda} の区別できる元を運びうるからである。しかし `A`{.Agda} が命題なら、`isPropDec`{.Agda} はその判定も命題であることを示す。そのとき、肯定的な答えが運ぶ証人は等しく、否定的な答えは反証が命題値であるため等しく、肯定と否定は同時に成り立たない。
-
-<!--/-->
-
-```agda
-open import Cubical.Relation.Nullary public
-  using ( Dec; yes; no; isPropDec )
-```
-
-<!--en-->
-An existing decision can also be converted. To obtain `Dec B`{.Agda} from `Dec A`{.Agda}, we need a function `f : A → B`{.Agda} for the positive case and a function `g : (A → ⊥₀) → (B → ⊥₀)`{.Agda} for the negative case. Then `mapDec f g`{.Agda} performs the conversion: it sends `yes a`{.Agda} to `yes (f a)`{.Agda} and `no n`{.Agda} to `no (g n)`{.Agda}. The positive function alone is insufficient, since a refutation of `A`{.Agda} does not in general refute `B`{.Agda}. A function `r : B → A`{.Agda} supplies the missing negative conversion as `λ n b → n (r b)`{.Agda}.
-<!--zh-->
-已有的判定也可以转换。要从 `Dec A`{.Agda} 得到 `Dec B`{.Agda}，需要用函数 `f : A → B`{.Agda} 处理肯定情形，并用函数 `g : (A → ⊥₀) → (B → ⊥₀)`{.Agda} 处理否定情形。于是 `mapDec f g`{.Agda} 完成转换：把 `yes a`{.Agda} 送到 `yes (f a)`{.Agda}，把 `no n`{.Agda} 送到 `no (g n)`{.Agda}。只有肯定方向的函数还不够，因为对 `A`{.Agda} 的反驳一般不能反驳 `B`{.Agda}。若另有函数 `r : B → A`{.Agda}，便可用 `λ n b → n (r b)`{.Agda} 补足否定方向。
-<!--ja-->
-すでに得た判定を変換することもできる。`Dec A`{.Agda} から `Dec B`{.Agda} を得るには、肯定の場合を扱う関数 `f : A → B`{.Agda} と、否定の場合を扱う関数 `g : (A → ⊥₀) → (B → ⊥₀)`{.Agda} が必要になる。`mapDec f g`{.Agda} はこの変換を行い、`yes a`{.Agda} を `yes (f a)`{.Agda} に、`no n`{.Agda} を `no (g n)`{.Agda} に送る。`A`{.Agda} の反証から一般に `B`{.Agda} の反証が得られるわけではないので、肯定側の関数だけでは足りない。関数 `r : B → A`{.Agda} もあれば、`λ n b → n (r b)`{.Agda} を否定側の変換に使える。
-<!--/-->
-
-```agda
-open import Cubical.Relation.Nullary public using ( mapDec )
-```
 
 <!--en-->
 ### Booleans
@@ -2585,7 +2547,6 @@ This chapter introduced the host-level vocabulary used throughout the book:
 - propositional truncation `∥ A ∥₁`{.Agda} retains whether `A`{.Agda} is inhabited while forgetting its particular witness; `rec₁`{.Agda} eliminates it into propositions and `map₁`{.Agda} maps it to another truncation;
 - truth and falsity, conjunction and disjunction, implication and negation, and universal and existential quantification provide the logical operations on the proposition universe; propositional extensionality turns implications in both directions into equality of propositions;
 - a class is a predicate valued in the universe of propositions, and `_∈ᶜ_`{.Agda} expresses class membership;
-- `Dec A`{.Agda} retains either an inhabitant of `A`{.Agda} or a refutation, while uniform decisions for arbitrary propositions require an additional principle;
 - `Bool`{.Agda} is the two-element data type whose constructors `true`{.Agda} and `false`{.Agda} provide distinguishable computational labels;
 - `ℕ`{.Agda} supplies natural numbers and addition, `Fin n`{.Agda} supplies indices below `n`{.Agda}, and `Vec A n`{.Agda} supplies length-indexed sequences with bounded lookup and length-preserving map;
 
@@ -2606,7 +2567,6 @@ Together these notions form the basic formal language adopted in this book.
 - 命题截断 `∥ A ∥₁`{.Agda} 保留 `A`{.Agda} 是否有元素，却忘去具体见证；`rec₁`{.Agda} 把它消去到命题，`map₁`{.Agda} 则把它映射到另一个截断；
 - 真与假、合取与析取、蕴涵与否定、全称量化与存在量化，构成命题宇宙上的逻辑运算；命题外延性把两个方向的蕴涵变成命题相等；
 - 类是取值于命题宇宙的谓词，`_∈ᶜ_`{.Agda} 表示类的成员关系；
-- `Dec A`{.Agda} 保留 `A`{.Agda} 的一个元素或一份反驳；若要为任意命题一致地给出这种判定，则还需要额外原理；
 - `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标签；
 - `ℕ`{.Agda} 提供自然数及其加法，`Fin n`{.Agda} 提供小于 `n`{.Agda} 的索引，`Vec A n`{.Agda} 提供带长度索引、不会越界查找且映射后长度不变的序列；
 
@@ -2627,7 +2587,6 @@ Together these notions form the basic formal language adopted in this book.
 - 命題的切り詰め `∥ A ∥₁`{.Agda} は `A`{.Agda} に要素があるかを保ちつつ、具体的な証人を忘れる。`rec₁`{.Agda} はそれを命題へ除去し、`map₁`{.Agda} は別の切り詰めへ写す。
 - 真と偽、連言と選言、含意と否定、全称量化と存在量化が、命題の宇宙における論理演算を与える。命題外延性は二方向の含意を命題の等しさへ変える。
 - クラスは命題の宇宙に値をとる述語であり、`_∈ᶜ_`{.Agda} はクラスへの所属を表す。
-- `Dec A`{.Agda} は `A`{.Agda} の元または反証のいずれかを保持する。任意の命題にこの判定を一様に与えるには、さらなる原理が必要である。
 - `Bool`{.Agda} は二要素のデータ型であり、構成子 `true`{.Agda} と `false`{.Agda} が区別できる計算上のラベルを与える。
 - `ℕ`{.Agda} は自然数と加法を、`Fin n`{.Agda} は `n`{.Agda} 未満の添字を、`Vec A n`{.Agda} は範囲外参照を許さず写像で長さを保つ長さ付き列を与える。
 

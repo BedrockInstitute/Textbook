@@ -44,7 +44,7 @@ open import Cubical.Foundations.Prelude using ( funExt⁻ )
 open import Cubical.Foundations.Equiv
   using ( fiber; compEquiv; invEquiv; equivΠCod; equivPathP; secEq; retEq )
 open import Cubical.Foundations.Univalence using ( ua; ua→ )
-open import Cubical.Foundations.HLevels using ( isSetΠ; isSetΣ )
+open import Cubical.Foundations.HLevels using ( isSetΠ )
 open import Cubical.Foundations.Equiv.Properties using ( isEquiv[equivFunA≃B∘f]→isEquiv[f] )
 open import Cubical.Data.Sigma using ( ΣPathP; Σ-cong-equiv-snd )
 open import Cubical.Functions.Fibration using ( totalEquiv )

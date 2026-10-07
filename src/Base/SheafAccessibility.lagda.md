@@ -32,7 +32,6 @@ This chapter defines accessibility that also glues along dense propositions, the
 ```agda
 open import Cubical.Foundations.Prelude using ( isProp→PathP )
 open import Cubical.Foundations.Path using ( isProp→SquareP )
-open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 ```
 
 <details open class="submodule-fold">

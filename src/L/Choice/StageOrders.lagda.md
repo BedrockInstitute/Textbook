@@ -53,7 +53,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isSetΣ; isSetΠ; isSetΠ2 )
+open import Cubical.Foundations.HLevels using ( isSetΠ; isSetΠ2 )
 ```
 
 ```agda

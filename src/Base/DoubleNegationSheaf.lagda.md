@@ -125,8 +125,6 @@ hProp♯ ℓ₀ ℓ = Σ[ Q ∶ hProp (ℓ-max ℓ₀ ℓ) ] isNull ℓ₀ Q
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isSetΣ )
-
 isSetHProp♯ : (ℓ₀ ℓ : Level) → isSet (hProp♯ ℓ₀ ℓ)
 isSetHProp♯ ℓ₀ ℓ = isSetΣ isSetHProp λ Q → isProp→isSet (isPropIsNull ℓ₀ Q)
 ```
@@ -391,7 +389,6 @@ isSheaf ℓ₀ Y = (P : hProp ℓ₀) → isDense P → isEquiv (λ (y : Y) (_ :
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 open import Cubical.Foundations.Equiv using ( isPropIsEquiv )
 
 isPropIsSheaf : ∀ {ℓ} (ℓ₀ : Level) (Y : Type ℓ) → isProp (isSheaf ℓ₀ Y)

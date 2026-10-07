@@ -41,7 +41,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ```agda
 open import Cubical.Foundations.Equiv using ( fiber )
-open import Cubical.Foundations.HLevels using ( isPropΠ2 )
 ```
 
 ```agda

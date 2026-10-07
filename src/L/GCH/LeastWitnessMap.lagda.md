@@ -55,10 +55,6 @@ module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 ```
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isSetΣ )
-```
-
-```agda
 private
   i0 : ∀ {k} → Fin (suc k)
   i0 = zero
