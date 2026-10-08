@@ -42,23 +42,28 @@ None takes a quotient or a HIT whose identity type is the model's equality.
 | T₁ᵇ | NR | adds full Separation |
 | T₂ | `ΩResizing♯` | ZF |
 
-## 2. Does Union for `V♯` imply Ω¬¬-resizing?
+## 2. Is Union for `V♯` provable in T₀, and does it imply Ω¬¬-resizing?
 
-**Statement.** Without any resizing, `V♯` satisfies T₀ but its Union is not known to hold.
+**Status: not pursued.** The owner decided on 2026-10-08 that this precise analysis does not serve the textbook presentation. The probes stay as research evidence; nothing from them enters the book.
 
-- The book constructs Union through presentations, which are equivalent to `isEssSmall Ω₀`.
-- A mere presentation of each member does not assemble into an index type for the union, because `∥_∥♯` does not commute with `Π` over the index type.
+**Machine-checked** (`dev/resizing/union-probe/`, no assumption):
 
-**Question.** Does "every `v : V♯` has a union" imply `isEssSmall Ω₀`, or is there a resizing-free construction?
+- For `V♯`, Union is equivalent to `JP`, where every small family `f : X → V♯` has a sheaf-mere *joint* presentation, and to `BP`, where every small family is sheaf-merely bounded by one set.
+- `isEssSmall Ω₀ → JP`, through canonical presentations.
+- Sheaf choice over small index types gives `AC♯ → JP`; `AC♯` already implies the double-negation shift.
+- `isEssSmall Ω₀` is equivalent to "`{∅,{∅}}` (equivalently every set) has a *monic* presentation by a small *sheaf* set". A small sheaf set with two distinct points makes Ω₀ a retract of a small type.
+- Many unions exist in T₀: bounded families, sets of subsets of a fixed set, transitive sets, sets indexed by a proposition or by two points.
 
-**Literature.** The closest result is Gambino's Theorem 4.3: CZF cannot prove that the double-negation formal topology is set-presentable. It concerns the topology, not Union, and his names model has Union.
+So Union is a collection or choice principle on plain index types. Ω¬¬-resizing is the existence of sheaf index types.
 
-**Status.** Open. No strength argument applies, because bounded Zermelo without Power Set is weak.
+**Open.**
 
-**What would be new.** Either outcome:
+- Does `JP` imply `isEssSmall Ω₀`? The conjecture is no. A separating model would need univalent HITs together with type-theoretic choice, perhaps a setoid- or Aczel-style interpretation.
+- Is `JP` provable in T₀? The conjecture is no, with Swan's cubical-set models under Brouwer's principle as candidates.
 
-- a proof of the implication, which would make "Union fails" a theorem of the tier table;
-- a resizing-free Union, which would enlarge T₀.
+**Literature.** This matches Swan (HoTTEST 2019): "fullness follows from AC(E)" and "from propositional resizing". Gylterud's `V⁰` gets Union from set quotients, which give canonical monic small presentations. `V♯` would need their ¬¬-closure, which is a sheafification and is big unless Ω₀ is small.
+
+**What would be new.** Either a proof that Union is unprovable in T₀, or a model of T₀ + Union in which Ω¬¬ is not small.
 
 ## 3. Strong Collection in type-theoretic set models
 
