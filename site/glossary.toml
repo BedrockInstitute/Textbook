@@ -152,10 +152,11 @@ notes = "also \"infinity axiom\""
 
 [[term]]
 category = "Set theory"
-en = "regularity"
-zh = "正则公理"
-ja = "正則性公理"
-notes = "Always 正则公理 when regularity names the set-theoretic axiom; distinguish regularity of an ordinal or cardinal. Also called foundation in some books, a name this book does not use; ZF field name regularity ([L1.4])"
+en = "foundation"
+zh = "基础公理"
+ja = "基礎の公理"
+avoid = ["zh:正则公理", "ja:正則性公理"]
+notes = "The axiom of well-founded membership (owner decision, 2026-10-08). The ZF field is foundation : WellFounded♯, sheafified well-foundedness of membership. zh Wikipedia: 正则公理（也叫做基础公理）, https://zh.wikipedia.org/wiki/正则性公理 ; ja Wikipedia: 正則性公理…または基礎の公理, https://ja.wikipedia.org/wiki/正則性公理 . Bare 基础 / 基礎 have many other senses (数学基础, 基礎型), so only the full names are canonical; the ledger tables in V.Model abbreviate them. Distinguish regularity of a cardinal, which keeps its own name."
 
 [[term]]
 category = "Set theory"
@@ -2262,3 +2263,144 @@ recap_en = "A substructure is elementary as soon as existential formulas are pre
 recap_zh = "只要存在公式被保持，子结构就是初等子结构；这里的形式是：对所有解释都与 ∃ 交换的布尔 hyperdoctrine 态射保持每个公式。"
 recap_ja = "存在論理式が保たれれば部分構造は初等的である、という判定法。ここでは、すべての解釈で ∃ と可換なブール的ハイパードクトリンの射がすべての論理式を保つ、という形をとる。"
 notes = "zh composed from 塔斯基 (glossary Tarski universe) and Fudan's 判别准则 (http://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0804.pdf ; zh wiki 塔斯基-沃特测试); ja https://ja.wikipedia.org/wiki/初等同値性 (タルスキ-ヴォートテスト, 判定法)."
+
+# Terms settled by the coordinator on 2026-10-08 from literature evidence
+# (scratchpad report, summarized in each note). Advisory translation entries.
+
+[[term]]
+category = "Logic"
+en = "accessibility"
+zh = "可及性"
+ja = "到達可能性"
+avoid = ["zh:可访问", "ja:アクセス可能"]
+notes = "The accessibility predicate Acc and its sheafified form Acc♯ (Base.SheafAccessibility); accessible = 可及 / 到達可能. Attested for the accessibility relation: zh 可及关系 (zh Wikipedia 克里普克语义), ja 到達可能性関係 (ja Wikipedia). Its use for Acc is composed. TPIL translations use 可访问 / アクセス可能; avoided for consistency. Pitfall: ja 到達可能性 is also graph reachability."
+
+[[term]]
+category = "Set theory"
+en = "bisimulation"
+zh = "互模拟"
+ja = "双模倣"
+avoid = ["zh:双模拟", "ja:双模擬"]
+notes = "Extensional identification of sets in V♯ (V.Hierarchy). zh Wikipedia (Π演算, 进程演算): 互模拟（英语：Bisimulation）; ja Wikipedia title 双模倣性."
+
+[[term]]
+category = "Type theory"
+en = "gluing"
+zh = "粘合"
+ja = "貼り合わせ"
+avoid = ["zh:黏合"]
+notes = "The sheaf glue constructor and its gluing of local data. zh Wikipedia 层 (数学): 截面 s_i 的粘合（gluing）; ja Wikipedia 層 (数学): 局所的なデータの貼り合わせ."
+
+[[term]]
+category = "Type theory"
+en = "eliminator"
+zh = "消去子"
+ja = "除去子"
+avoid = ["ja:消去子", "ja:エリミネータ"]
+notes = "Composed from the elimination-rule stems (zh 消去规则, ja 除去規則, ja Wikipedia 自然演繹) and the book's 构造子 / 構成子 pattern. TPIL uses zh 消去器 and ja エリミネータ; not adopted. Match only the compound with 子; the verb eliminate stays 消去 / 除去."
+
+[[term]]
+category = "Set theory"
+en = "ordered pair"
+zh = "有序对"
+ja = "順序対"
+notes = "Kuratowski pairs are written with the Latin name in all three languages (Kuratowski 对 / Kuratowski の順序対 are not used). zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this."
+
+[[term]]
+category = "Set theory"
+en = "singleton"
+zh = "单元素集"
+ja = "一元集合"
+avoid = ["zh:单点集", "ja:単集合", "ja:単元集合"]
+notes = "zh Wikipedia 单元素集合; ja Wikipedia 単集合 lists 単元集合、単項集合、一元集合 as synonyms. The book's majority forms are kept (2026-10-08). zh 单点集 is topological usage. ja 単項 means unary; avoid it here."
+
+[[term]]
+category = "Set theory"
+en = "realizer"
+zh = "实现者"
+ja = "実現者"
+avoid = ["zh:实现子", "ja:実現子"]
+notes = "A set realizing a class (FOL.ZFModel). Composed and deliberately distinct from realizability's realizer, 实现子 / 実現子 (ja Wikipedia 実現可能性 (論理学))."
+
+[[term]]
+category = "Set theory"
+en = "trichotomy"
+zh = "三分律"
+ja = "三分律"
+avoid = ["zh:三歧性", "ja:三分性"]
+notes = "zh Wikipedia 三分律 (Trichotomy (mathematics)); ja Wikipedia 全順序: 三分律. Unified 2026-10-08."
+
+[[term]]
+category = "Set theory"
+en = "predecessor"
+zh = "前驱"
+ja = "前者"
+avoid = ["ja:先行元"]
+notes = "Both the relational sense (y < x, accessibility) and the ordinal sense (σ = δ⁺). zh Wikipedia 良序关系 (前驱元), TPIL-zh (它的所有前驱); ja Wikipedia 原始再帰関数 (前者関数), TPIL-ja (x の全ての前者). Pitfall: ja 前者 also means the former; write so the context is unambiguous. Opposite of successor 后继 / 後者."
+
+[[term]]
+category = "Logic"
+en = "witness"
+zh = "见证"
+ja = "証人"
+notes = "Existential witness. TPIL-zh 断言主体的见证; Keio notes 証人 (witness), http://web.sfc.keio.ac.jp/~mukai/modular/completeness.pdf . Distinct from evidence, 证据 / 証拠."
+
+[[term]]
+category = "Logic"
+en = "closed under"
+zh = "封闭"
+ja = "閉じている"
+notes = "The closure property (closedness): zh 对…封闭 / 封闭性, ja …について閉じている / 閉性 (ja Wikipedia 閉性). Not the closure set; see closure."
+
+[[term]]
+category = "Logic"
+en = "closure"
+zh = "闭包"
+ja = "閉包"
+avoid = ["ja:閉包性"]
+notes = "The smallest closed superset, e.g. subformula closure (zh Wikipedia 闭包 (数学); ja 閉包作用素, 推移閉包). The property is closed under, 封闭性 / 閉性."
+
+[[term]]
+category = "Set theory"
+en = "single-valued"
+zh = "单值"
+ja = "一価"
+avoid = ["ja:単値"]
+notes = "Relations and functional graphs: zh 单值函数 (zh Wikipedia 多值函数), ja 一価関数 (ja Wikipedia 関数 (数学)). zh 单值性 here means single-valuedness, not univalence (泛等性)."
+
+[[term]]
+category = "Type theory"
+en = "univalence"
+zh = "泛等性"
+ja = "一価性"
+notes = "zh 泛等 follows the HoTT literature (zh Wikipedia 同伦类型论: 泛等基础, 泛等公理); ja 一価性公理 (ja Wikipedia Lean (証明アシスタント)). Not zh 单值性, which is single-valuedness and also monodromy."
+
+[[term]]
+category = "Set theory"
+en = "lexicographic order"
+zh = "字典序"
+ja = "辞書式順序"
+notes = "Standard (zh Wikipedia 字典序, ja Wikipedia 辞書式順序). Used for name orders in L.Choice."
+
+[[term]]
+category = "Logic"
+en = "denotation"
+zh = "指称"
+ja = "表示"
+notes = "What a name or term denotes. ja follows 表示的意味論 (denotational semantics). ja 指示対象 is kept only for referent in the ordinary sense."
+
+[[term]]
+category = "Set theory"
+en = "earliest disagreement"
+zh = "最早分歧"
+ja = "最初の相違"
+avoid = ["zh:最早分歧点", "ja:最初の相違点"]
+notes = "Local name in L.Choice: the first stage at which two sets differ, used to compare names. Composed; unified 2026-10-08."
+
+[[term]]
+category = "Set theory"
+en = "container"
+zh = "容器"
+ja = "容器"
+avoid = ["ja:容れ物"]
+notes = "Local name in L.Coding and L.Choice: a set bounding a class so that separation yields its realizer (smallDom, bound). Composed."

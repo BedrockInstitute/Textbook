@@ -1095,7 +1095,7 @@ numL k = subst (λ w → ⟨ isL w ⟩) (numeralL-fst k) (numeralL k .snd)
 <!--zh-->
 **构造** (`bddSgl0`{.Agda} `bddPair0`{.Agda} `bddTag0`{.Agda} `bddShift`{.Agda} `bddCons`{.Agda})
 
-- `bddSgl0`{.Agda} 是 `sgl0At`{.Agda} 的证书，后者说一个集合是空集的单点集。
+- `bddSgl0`{.Agda} 是 `sgl0At`{.Agda} 的证书，后者说一个集合是空集的单元素集。
 - `bddPair0`{.Agda} 是 `pair0At`{.Agda} 的证书，后者说一个集合是空集与另一个集合的无序对。
 - `bddTag0`{.Agda} 是 `tag0At`{.Agda} 的证书，后者说一个集合是空集与另一个集合的 Kuratowski 有序对。
 - `bddShift`{.Agda} 是 `shiftPairAt`{.Agda} 的证书，后者说一个条目是另一个条目的移位。
@@ -1103,7 +1103,7 @@ numL k = subst (λ w → ⟨ isL w ⟩) (numeralL-fst k) (numeralL k .snd)
 <!--ja-->
 **構成** (`bddSgl0`{.Agda} `bddPair0`{.Agda} `bddTag0`{.Agda} `bddShift`{.Agda} `bddCons`{.Agda})
 
-- `bddSgl0`{.Agda} は `sgl0At`{.Agda} の証明書であり、`sgl0At`{.Agda} は集合が空集合の単集合であることを述べる。
+- `bddSgl0`{.Agda} は `sgl0At`{.Agda} の証明書であり、`sgl0At`{.Agda} は集合が空集合の一元集合であることを述べる。
 - `bddPair0`{.Agda} は `pair0At`{.Agda} の証明書であり、`pair0At`{.Agda} は集合が空集合と別の集合の非順序対であることを述べる。
 - `bddTag0`{.Agda} は `tag0At`{.Agda} の証明書であり、`tag0At`{.Agda} は集合が空集合と別の集合の Kuratowski 順序対であることを述べる。
 - `bddShift`{.Agda} は `shiftPairAt`{.Agda} の証明書であり、`shiftPairAt`{.Agda} はある項目が別の項目のずらしであることを述べる。
@@ -1132,9 +1132,9 @@ The certificate for `pair0At`{.Agda} has the same form, with one more bounded co
 <!--en-->
 The formula `tag0At`{.Agda} combines `sgl0At`{.Agda} and `pair0At`{.Agda} in the pattern of `prAt`{.Agda}: a member that is the singleton, a member that is the pair, and no other member. Its certificate pairs the certificates of its conjuncts.
 <!--zh-->
-公式 `tag0At`{.Agda} 按 `prAt`{.Agda} 的模式把 `sgl0At`{.Agda} 与 `pair0At`{.Agda} 合在一起：一个是单点集的成员，一个是无序对的成员，没有别的成员。它的证书把各合取项的证书配成对。
+公式 `tag0At`{.Agda} 按 `prAt`{.Agda} 的模式把 `sgl0At`{.Agda} 与 `pair0At`{.Agda} 合在一起：一个是单元素集的成员，一个是无序对的成员，没有别的成员。它的证书把各合取项的证书配成对。
 <!--ja-->
-論理式 `tag0At`{.Agda} は `prAt`{.Agda} の型に従って `sgl0At`{.Agda} と `pair0At`{.Agda} を組み合わせる。単集合である成員、非順序対である成員があり、ほかの成員はない。その証明書は各連言項の証明書を対にする。
+論理式 `tag0At`{.Agda} は `prAt`{.Agda} の型に従って `sgl0At`{.Agda} と `pair0At`{.Agda} を組み合わせる。一元集合である成員、非順序対である成員があり、ほかの成員はない。その証明書は各連言項の証明書を対にする。
 <!--/-->
 
 ```agda

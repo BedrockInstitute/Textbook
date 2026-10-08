@@ -706,9 +706,9 @@ Separation cuts a set out of a given set, so before the class can be realized we
 
 **引理** (`bound`{.Agda}) 对每个序数 `α`{.Agda}，都有一个可构造集合 `D`{.Agda}，它包含每个满足 `Related α (z .fst)`{.Agda} 的 `z`{.Agda}。
 <!--ja-->
-## 関係にある対の容れ物
+## 関係にある対の容器
 
-分出は与えられた集合から集合を切り出すので、クラスを実現する前に、関係にあるすべての対を含む構成可能集合が一つ必要になる。段階の要素の型は、小さな添字型を要求する `smallDom`{.Agda} には大きすぎる。段階の標準的な提示がそのような型を与えるので、容れ物は添字の対から得られる。
+分出は与えられた集合から集合を切り出すので、クラスを実現する前に、関係にあるすべての対を含む構成可能集合が一つ必要になる。段階の要素の型は、小さな添字型を要求する `smallDom`{.Agda} には大きすぎる。段階の標準的な提示がそのような型を与えるので、容器は添字の対から得られる。
 
 **補題** (`bound`{.Agda}) 各順序数 `α`{.Agda} に対して、`Related α (z .fst)`{.Agda} が成り立つすべての `z`{.Agda} を含む構成可能集合 `D`{.Agda} が存在する。
 <!--/-->
@@ -820,7 +820,7 @@ In that case `q`{.Agda} identifies `z`{.Agda} with the pair of two members of th
 <!--zh-->
 在这种情形下，`q`{.Agda} 把 `z`{.Agda} 等同于该层两个元素的对。重要的只是 `z`{.Agda} 的这一形状，因为容器包含元素的所有对，所以比较被忽略。沿 `q`{.Agda} 改写，由 `onPair`{.Agda} 即得属于 `d`{.Agda}。
 <!--ja-->
-この場合、`q`{.Agda} は `z`{.Agda} を段階の二つの要素の対と同一視する。重要なのは `z`{.Agda} のこの形だけである。容れ物は要素のすべての対を含むので、比較は無視される。`q`{.Agda} に沿って書き換えれば、`onPair`{.Agda} から `d`{.Agda} への所属が従う。
+この場合、`q`{.Agda} は `z`{.Agda} を段階の二つの要素の対と同一視する。重要なのは `z`{.Agda} のこの形だけである。容器は要素のすべての対を含むので、比較は無視される。`q`{.Agda} に沿って書き換えれば、`onPair`{.Agda} から `d`{.Agda} への所属が従う。
 <!--/-->
 
 ```agda
@@ -845,7 +845,7 @@ At an ordinal `A`{.Agda} whose earlier table `H`{.Agda} is correct and complete,
 <!--ja-->
 ## 分出による実現集合
 
-順序数 `A`{.Agda} で、それ以前の表 `H`{.Agda} が正しく完備であるとき、クラスを実現する集合を作れる。前節の容れ物を、定数の形 `Cond₀ A H`{.Agda} で切り出せばよい。構成可能宇宙での分出 (`hasSeparationL`{.Agda}) は、自由変数を一つもつ各論理式に対し、容れ物の要素のうちそれを満たすものをちょうど要素とする集合を、ただ一つ与える。
+順序数 `A`{.Agda} で、それ以前の表 `H`{.Agda} が正しく完備であるとき、クラスを実現する集合を作れる。前節の容器を、定数の形 `Cond₀ A H`{.Agda} で切り出せばよい。構成可能宇宙での分出 (`hasSeparationL`{.Agda}) は、自由変数を一つもつ各論理式に対し、容器の要素のうちそれを満たすものをちょうど要素とする集合を、ただ一つ与える。
 
 **補題** (`relAt`{.Agda}) `A`{.Agda} を順序数とし、`H`{.Agda} を `A`{.Agda} の下で正しく完備な表とする。このとき、ある集合が `A`{.Agda} でクラスを実現する。これは表の構成が求める存在の主張である。
 <!--/-->
@@ -873,7 +873,7 @@ The separation takes the container for `A`{.Agda} and the constant form `Cond₀
 <!--zh-->
 分离取 `A`{.Agda} 的容器和常元形式 `Cond₀ A H`{.Agda}。它的集合以容器中满足 `Cond₀ A H`{.Agda} 的元素为元素。
 <!--ja-->
-分出は `A`{.Agda} の容れ物と定数の形 `Cond₀ A H`{.Agda} をとる。その集合は、容れ物の要素のうち `Cond₀ A H`{.Agda} を満たすものを要素にもつ。
+分出は `A`{.Agda} の容器と定数の形 `Cond₀ A H`{.Agda} をとる。その集合は、容器の要素のうち `Cond₀ A H`{.Agda} を満たすものを要素にもつ。
 <!--/-->
 
 ```agda
@@ -913,7 +913,7 @@ If `z`{.Agda} is related, then `bound`{.Agda} places it in the container, and th
 <!--zh-->
 若 `z`{.Agda} 相关，则 `bound`{.Agda} 把它放进容器，第二条假设反方向读取，给出 `Cond₀ A H`{.Agda} 的满足。分离的等式于是给出属于分离出的集合。
 <!--ja-->
-`z`{.Agda} が関係にあるなら、`bound`{.Agda} がそれを容れ物に入れ、第二の仮定を逆向きに読むと `Cond₀ A H`{.Agda} の充足が得られる。分出の等式から、分出された集合への所属が従う。
+`z`{.Agda} が関係にあるなら、`bound`{.Agda} がそれを容器に入れ、第二の仮定を逆向きに読むと `Cond₀ A H`{.Agda} の充足が得られる。分出の等式から、分出された集合への所属が従う。
 <!--/-->
 
 ```agda
@@ -1028,5 +1028,5 @@ A constructible set realizes the order of the stage `Lset α`{.Agda} when its me
 <!--ja-->
 ## まとめ
 
-構成可能集合が段階 `Lset α`{.Agda} の順序を実現するとは、その要素がちょうど関係にある要素の Kuratowski 順序対であることをいう (`Realizes`{.Agda}、`IsRel`{.Agda})。そのような集合は一意であり (`rel-unique`{.Agda})、それへの所属は両方向に読める。要素について (`rel-fill`{.Agda}、`rel-rep`{.Agda})、また小さな提示の添字について (`ixRel-fill`{.Agda}、`ixRel-rep`{.Agda}) である。そのような集合の表は、正しさと完備さ (`Values`{.Agda}、`Entries`{.Agda}) で制御される。一ステップを記述する論理式 `Cond`{.Agda} と `Cond₀`{.Agda} が与えられれば、ステップの論理式 `StepAt`{.Agda} はクラスに対して妥当である (`step-rel`{.Agda}、`step-table`{.Agda})。関係にある対の容れ物 (`bound`{.Agda}) と `Cond₀`{.Agda} による分出は、その下に良い表がある任意の順序数でクラスを実現する (`relAt`{.Agda})。表の構成は、各構成可能順序数で集合 `relL`{.Agda} を、その仕様 (`relL-spec`{.Agda}) と二つの読み (`relL-fill`{.Agda}、`relL-rep`{.Agda}) とともに与える。次の章はそのような論理式を書き下してその妥当性を証明し、固定された誕生段階の内部での比較だけを引数として残す。
+構成可能集合が段階 `Lset α`{.Agda} の順序を実現するとは、その要素がちょうど関係にある要素の Kuratowski 順序対であることをいう (`Realizes`{.Agda}、`IsRel`{.Agda})。そのような集合は一意であり (`rel-unique`{.Agda})、それへの所属は両方向に読める。要素について (`rel-fill`{.Agda}、`rel-rep`{.Agda})、また小さな提示の添字について (`ixRel-fill`{.Agda}、`ixRel-rep`{.Agda}) である。そのような集合の表は、正しさと完備さ (`Values`{.Agda}、`Entries`{.Agda}) で制御される。一ステップを記述する論理式 `Cond`{.Agda} と `Cond₀`{.Agda} が与えられれば、ステップの論理式 `StepAt`{.Agda} はクラスに対して妥当である (`step-rel`{.Agda}、`step-table`{.Agda})。関係にある対の容器 (`bound`{.Agda}) と `Cond₀`{.Agda} による分出は、その下に良い表がある任意の順序数でクラスを実現する (`relAt`{.Agda})。表の構成は、各構成可能順序数で集合 `relL`{.Agda} を、その仕様 (`relL-spec`{.Agda}) と二つの読み (`relL-fill`{.Agda}、`relL-rep`{.Agda}) とともに与える。次の章はそのような論理式を書き下してその妥当性を証明し、固定された誕生段階の内部での比較だけを引数として残す。
 <!--/-->

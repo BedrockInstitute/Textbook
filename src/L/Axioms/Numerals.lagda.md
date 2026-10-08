@@ -72,13 +72,13 @@ The von Neumann successor of a set `x`{.Agda} is `x ∪ {x}`. The hierarchy has 
 <!--zh-->
 ## 层级中的后继
 
-集合 `x`{.Agda} 的冯·诺伊曼后继是 `x ∪ {x}`。层级中它是 `sucV x`{.Agda}。`L` 的模型只有配对与并集，所以它把后继形成为 `x`{.Agda} 与 `⁅ x , x ⁆`{.Agda} 这两个配对的并，而后者就是 `x`{.Agda} 的单点集。在模型出场之前，我们先在层级中验证这个并集就是后继。
+集合 `x`{.Agda} 的冯·诺伊曼后继是 `x ∪ {x}`。层级中它是 `sucV x`{.Agda}。`L` 的模型只有配对与并集，所以它把后继形成为 `x`{.Agda} 与 `⁅ x , x ⁆`{.Agda} 这两个配对的并，而后者就是 `x`{.Agda} 的单元素集。在模型出场之前，我们先在层级中验证这个并集就是后继。
 
 **引理** (`unionPair≡suc`{.Agda}) 对每个 `x : V♯`{.Agda}，`⁅ x , ⁅ x , x ⁆ ⁆`{.Agda} 的并等于 `sucV x`{.Agda}。由外延性，只需证明两个包含关系 `to`{.Agda} 与 `from`{.Agda}。
 <!--ja-->
 ## 階層における後者
 
-集合 `x`{.Agda} のフォン・ノイマンの後者は `x ∪ {x}` である。階層ではそれは `sucV x`{.Agda} である。`L` のモデルには対と和集合しかないので、後者は `x`{.Agda} と `⁅ x , x ⁆`{.Agda} の二つの対の和集合として作られ、後者は `x`{.Agda} の単元集合である。モデルを登場させる前に、この和集合が後者であることを階層の中で確かめる。
+集合 `x`{.Agda} のフォン・ノイマンの後者は `x ∪ {x}` である。階層ではそれは `sucV x`{.Agda} である。`L` のモデルには対と和集合しかないので、後者は `x`{.Agda} と `⁅ x , x ⁆`{.Agda} の二つの対の和集合として作られ、後者は `x`{.Agda} の一元集合である。モデルを登場させる前に、この和集合が後者であることを階層の中で確かめる。
 
 **補題** (`unionPair≡suc`{.Agda}) 任意の `x : V♯`{.Agda} に対して、`⁅ x , ⁅ x , x ⁆ ⁆`{.Agda} の和集合は `sucV x`{.Agda} に等しい。外延性により、二つの包含 `to`{.Agda} と `from`{.Agda} を示せばよい。
 <!--/-->
@@ -286,9 +286,9 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Proof** The equations above are composed from the outside in. First, `unionʟ-fst`{.Agda} replaces the outer union by the union in the hierarchy. Next, `pairʟ-fst`{.Agda} at the outer pair, transported by `⋃_`{.Agda}, rewrites the underlying set of that pair. Then `pairʟ-fst`{.Agda} at the inner pair rewrites the second component. What remains is the union of the pair of `a .fst`{.Agda} and its singleton, which `unionPair≡suc`{.Agda} identifies with the successor.
 <!--zh-->
-**证明** 上面的等式由外向内复合。首先，`unionʟ-fst`{.Agda} 把外层的并集换成层级中的并集。其次，在外层配对处使用 `pairʟ-fst`{.Agda}，并用 `⋃_`{.Agda} 搬运，改写该配对的底层集合。再次，在内层配对处使用 `pairʟ-fst`{.Agda}，改写第二个分量。剩下的是 `a .fst`{.Agda} 与其单点集的配对的并集，由 `unionPair≡suc`{.Agda} 把它等同于后继。
+**证明** 上面的等式由外向内复合。首先，`unionʟ-fst`{.Agda} 把外层的并集换成层级中的并集。其次，在外层配对处使用 `pairʟ-fst`{.Agda}，并用 `⋃_`{.Agda} 搬运，改写该配对的底层集合。再次，在内层配对处使用 `pairʟ-fst`{.Agda}，改写第二个分量。剩下的是 `a .fst`{.Agda} 与其单元素集的配对的并集，由 `unionPair≡suc`{.Agda} 把它等同于后继。
 <!--ja-->
-**証明** 上の等式を外側から内側へ合成する。まず `unionʟ-fst`{.Agda} が外側の和集合を階層の和集合に置き換える。次に、外側の対での `pairʟ-fst`{.Agda} を `⋃_`{.Agda} で運び、その対の基礎となる集合を書き換える。続いて、内側の対での `pairʟ-fst`{.Agda} が第二成分を書き換える。残るのは `a .fst`{.Agda} とその単元集合の対の和集合であり、`unionPair≡suc`{.Agda} がそれを後者と同一視する。
+**証明** 上の等式を外側から内側へ合成する。まず `unionʟ-fst`{.Agda} が外側の和集合を階層の和集合に置き換える。次に、外側の対での `pairʟ-fst`{.Agda} を `⋃_`{.Agda} で運び、その対の基礎となる集合を書き換える。続いて、内側の対での `pairʟ-fst`{.Agda} が第二成分を書き換える。残るのは `a .fst`{.Agda} とその一元集合の対の和集合であり、`unionPair≡suc`{.Agda} がそれを後者と同一視する。
 <!--/-->
 
 ```agda

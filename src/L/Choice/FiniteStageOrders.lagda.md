@@ -966,11 +966,11 @@ Let `A`{.Agda} be a type with a relation `≺`{.Agda} that is trichotomous in th
 <!--zh-->
 ## 有限搜索求最小元
 
-设 `A`{.Agda} 是一个类型，带有关系 `≺`{.Agda}，它在层化存在量化中是三歧的，并且是非自反、传递的，再设一个有限清单覆盖 `A`{.Agda}。那么 `≺`{.Agda} 是良基的。三歧性、非自反性与传递性是严格良序所要求的一切，只差良基性，而有限清单提供了余下的这条定律。证明分三步。函数 `scan`{.Agda} 在每个条目都附有判定的前提下，在清单的条目中找出某个性质的最小满足者。函数 `least`{.Agda} 借助覆盖性把它提升到整个 `A`{.Agda}。最后 `wellFounded`{.Agda} 取一个最小的不可及元素并导出矛盾。子模块 `Search`{.Agda} 固定这个关系及其三条定律，它的子模块 `Over`{.Agda} 再加上清单。
+设 `A`{.Agda} 是一个类型，带有关系 `≺`{.Agda}，它在层化存在量化中是三歧的，并且是非自反、传递的，再设一个有限清单覆盖 `A`{.Agda}。那么 `≺`{.Agda} 是良基的。三分律、非自反性与传递性是严格良序所要求的一切，只差良基性，而有限清单提供了余下的这条定律。证明分三步。函数 `scan`{.Agda} 在每个条目都附有判定的前提下，在清单的条目中找出某个性质的最小满足者。函数 `least`{.Agda} 借助覆盖性把它提升到整个 `A`{.Agda}。最后 `wellFounded`{.Agda} 取一个最小的不可及元素并导出矛盾。子模块 `Search`{.Agda} 固定这个关系及其三条定律，它的子模块 `Over`{.Agda} 再加上清单。
 <!--ja-->
 ## 有限探索による最小要素
 
-型 `A`{.Agda} に関係 `≺`{.Agda} があり、`≺`{.Agda} は層化存在量化の中で三分的、非反射的、推移的であるとし、有限の一覧が `A`{.Agda} を覆うとする。このとき `≺`{.Agda} は整礎である。三分性、非反射性、推移性は、整礎性を除いた狭義整列順序の要請のすべてであり、残りの法則は有限の一覧が供給する。証明は三段階である。関数 `scan`{.Agda} は、各項目に判定が付いているとき、一覧の項目の中から性質を満たす最小のものを見つける。関数 `least`{.Agda} は被覆を使ってこれを `A`{.Agda} 全体へ持ち上げる。最後に `wellFounded`{.Agda} が到達不能な最小要素を取り、矛盾を導く。部分モジュール `Search`{.Agda} は関係とその三つの法則を固定し、その部分モジュール `Over`{.Agda} が一覧を加える。
+型 `A`{.Agda} に関係 `≺`{.Agda} があり、`≺`{.Agda} は層化存在量化の中で三分的、非反射的、推移的であるとし、有限の一覧が `A`{.Agda} を覆うとする。このとき `≺`{.Agda} は整礎である。三分律、非反射性、推移性は、整礎性を除いた狭義整列順序の要請のすべてであり、残りの法則は有限の一覧が供給する。証明は三段階である。関数 `scan`{.Agda} は、各項目に判定が付いているとき、一覧の項目の中から性質を満たす最小のものを見つける。関数 `least`{.Agda} は被覆を使ってこれを `A`{.Agda} 全体へ持ち上げる。最後に `wellFounded`{.Agda} が到達不能な最小要素を取り、矛盾を導く。部分モジュール `Search`{.Agda} は関係とその三つの法則を固定し、その部分モジュール `Over`{.Agda} が一覧を加える。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1043,9 +1043,9 @@ For a list with a head, `scan`{.Agda} first scans the shifted tail and then hand
 <!--en-->
 The function `combine`{.Agda} has four cases, according to the outcome for the tail and the decision at the head. In the first case the tail has a least satisfier `f (suc i)`{.Agda} and the head satisfies `P`{.Agda} as well, so the two compete and trichotomy of `≺`{.Agda} decides which is smaller. The comparison is a sheaf existential, so `map♯`{.Agda} applies the local function `decide`{.Agda} to its outcome.
 <!--zh-->
-函数 `combine`{.Agda} 按尾部的结果和头部处的判定分四种情形。第一种情形中，尾部有最小满足者 `f (suc i)`{.Agda}，头部也满足 `P`{.Agda}，二者竞争，由 `≺`{.Agda} 的三歧性决定哪个更小。这个比较是层化存在量化，所以 `map♯`{.Agda} 把局部函数 `decide`{.Agda} 作用于它的结果。
+函数 `combine`{.Agda} 按尾部的结果和头部处的判定分四种情形。第一种情形中，尾部有最小满足者 `f (suc i)`{.Agda}，头部也满足 `P`{.Agda}，二者竞争，由 `≺`{.Agda} 的三分律决定哪个更小。这个比较是层化存在量化，所以 `map♯`{.Agda} 把局部函数 `decide`{.Agda} 作用于它的结果。
 <!--ja-->
-関数 `combine`{.Agda} は、尾の結果と先頭での判定に応じて四つの場合に分かれる。第一の場合は、尾に最小の充足者 `f (suc i)`{.Agda} があり、先頭も `P`{.Agda} を満たすので、二つが競い、どちらが小さいかを `≺`{.Agda} の三分性が決める。この比較は層化存在量化なので、`map♯`{.Agda} が局所関数 `decide`{.Agda} をその結果に適用する。
+関数 `combine`{.Agda} は、尾の結果と先頭での判定に応じて四つの場合に分かれる。第一の場合は、尾に最小の充足者 `f (suc i)`{.Agda} があり、先頭も `P`{.Agda} を満たすので、二つが競い、どちらが小さいかを `≺`{.Agda} の三分律が決める。この比較は層化存在量化なので、`map♯`{.Agda} が局所関数 `decide`{.Agda} をその結果に適用する。
 <!--/-->
 
 ```agda
@@ -1256,7 +1256,7 @@ Well-foundedness is stated with the sheafified accessibility predicate. For the 
 <!--zh-->
 良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿稠密命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，所以它是稳定的，这正是接下来要用的性质。
 <!--ja-->
-整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての先行元の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は稠密命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから安定であり、これが次に使う性質である。
+整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は稠密命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから安定であり、これが次に使う性質である。
 <!--/-->
 
 ```agda
@@ -1296,7 +1296,7 @@ Let `found`{.Agda} be a least non-accessible element `m`{.Agda}. Every predecess
 <!--zh-->
 设 `found`{.Agda} 是一个最小的不可及元素 `m`{.Agda}。`m`{.Agda} 的每个前驱 `b`{.Agda} 都是可及的。事实上，`W.Acc♯ b`{.Agda} 是零化的，因而是稳定的，所以只需反驳它的否定 `nb`{.Agda}，而 `m`{.Agda} 的最小性恰好做到了这一点。于是 `W.acc`{.Agda} 使 `m`{.Agda} 可及，这与 `m`{.Agda} 不可及相矛盾。这里并没有构造任何无穷下降序列，论证就是这个矛盾。
 <!--ja-->
-`found`{.Agda} を到達不能な最小要素 `m`{.Agda} とする。`m`{.Agda} の先行元 `b`{.Agda} はすべて到達可能である。実際、`W.Acc♯ b`{.Agda} は零化命題であり安定なので、その否定 `nb`{.Agda} を反駁すればよく、`m`{.Agda} の最小性がちょうどそれを行う。したがって `W.acc`{.Agda} が `m`{.Agda} を到達可能にし、`m`{.Agda} が到達不能であることに矛盾する。無限下降列は構成されておらず、議論はこの矛盾そのものである。
+`found`{.Agda} を到達不能な最小要素 `m`{.Agda} とする。`m`{.Agda} の前者 `b`{.Agda} はすべて到達可能である。実際、`W.Acc♯ b`{.Agda} は零化命題であり安定なので、その否定 `nb`{.Agda} を反駁すればよく、`m`{.Agda} の最小性がちょうどそれを行う。したがって `W.acc`{.Agda} が `m`{.Agda} を到達可能にし、`m`{.Agda} が到達不能であることに矛盾する。無限下降列は構成されておらず、議論はこの矛盾そのものである。
 <!--/-->
 
 ```agda
@@ -1320,7 +1320,7 @@ On subsets of the natural numbers with their usual order, this comparison has an
 
 **Definition** (`Agrees`{.Agda}) The sets `x`{.Agda} and `y`{.Agda} agree below `z`{.Agda} when every member `w`{.Agda} of `A`{.Agda} that `R`{.Agda} places before `z`{.Agda} belongs to `x`{.Agda} exactly when it belongs to `y`{.Agda}, in both directions.
 <!--zh-->
-## 最早分歧点
+## 最早分歧
 
 固定集合 `A`{.Agda} 和集合上的关系 `R`{.Agda}，把它读作 `A`{.Agda} 的成员上的序。两个集合通过它们在 `A`{.Agda} 之内何处不同来比较。设在 `R` 意义下最早出现分歧的点是 `z`{.Agda}，若 `z`{.Agda} 属于 `y`{.Agda}，就称 `x`{.Agda} 先于 `y`{.Agda}。因此 `y`{.Agda} 是较大的集合，因为它含有第一个相异点。
 
@@ -1328,9 +1328,9 @@ On subsets of the natural numbers with their usual order, this comparison has an
 
 **定义** (`Agrees`{.Agda}) 当 `A`{.Agda} 中每个被 `R`{.Agda} 置于 `z`{.Agda} 之前的成员 `w`{.Agda}，属于 `x`{.Agda} 当且仅当属于 `y`{.Agda} (双向) 时，称 `x`{.Agda} 与 `y`{.Agda} 在 `z`{.Agda} 之下一致。
 <!--ja-->
-## 最初の相違点
+## 最初の相違
 
-集合 `A`{.Agda} と集合上の関係 `R`{.Agda} を固定し、`R`{.Agda} を `A`{.Agda} の要素の順序と読む。二つの集合は、`A`{.Agda} の中のどこで異なるかによって比べる。`R` に関して最初に食い違う点 `z`{.Agda} が `y`{.Agda} に属するとき、`x`{.Agda} は `y`{.Agda} に先行するという。したがって `y`{.Agda} は最初の相違点を含むので大きいほうの集合である。
+集合 `A`{.Agda} と集合上の関係 `R`{.Agda} を固定し、`R`{.Agda} を `A`{.Agda} の要素の順序と読む。二つの集合は、`A`{.Agda} の中のどこで異なるかによって比べる。`R` に関して最初に食い違う点 `z`{.Agda} が `y`{.Agda} に属するとき、`x`{.Agda} は `y`{.Agda} に先行するという。したがって `y`{.Agda} は最初の相違を含むので大きいほうの集合である。
 
 自然数の部分集合を通常の順序で見ると、この比較には無限降下がある。すべての数の集合は一以上のすべての数の集合より上にあり、それは二以上のすべての数の集合より上にあり、以下同様である。各集合が、残っている最初の点を削るからである。比較だけではこれを排除できない。`A`{.Agda} が有限なら部分集合は有限個しかなく、前の節の有限探索が使える。この節はすべての `A`{.Agda} について成り立つ法則を証明し、整礎性は後で有限探索から得る。
 
@@ -1347,7 +1347,7 @@ Agrees R A x y z = (w : S) → w ∈ᵗ A → ⟨ R w z ⟩ → (w ∈ᵗ x → 
 <!--zh-->
 **定义** (`Witness`{.Agda}) `x`{.Agda} 在 `z`{.Agda} 处先于 `y`{.Agda} 的见证由四条事实组成：点 `z`{.Agda} 在 `A`{.Agda} 中，它属于 `y`{.Agda}，它不属于 `x`{.Agda}，并且 `x`{.Agda} 与 `y`{.Agda} 在 `z`{.Agda} 之下一致。于是 `z`{.Agda} 是最早的分歧点，含有它的集合较大。
 <!--ja-->
-**定義** (`Witness`{.Agda}) `x`{.Agda} が `z`{.Agda} で `y`{.Agda} に先行することの証人は四つの事実からなる。点 `z`{.Agda} は `A`{.Agda} にあり、`y`{.Agda} に属し、`x`{.Agda} に属さず、かつ `x`{.Agda} と `y`{.Agda} は `z`{.Agda} の下で一致する。したがって `z`{.Agda} は最初の相違点であり、それを含む集合のほうが大きい。
+**定義** (`Witness`{.Agda}) `x`{.Agda} が `z`{.Agda} で `y`{.Agda} に先行することの証人は四つの事実からなる。点 `z`{.Agda} は `A`{.Agda} にあり、`y`{.Agda} に属し、`x`{.Agda} に属さず、かつ `x`{.Agda} と `y`{.Agda} は `z`{.Agda} の下で一致する。したがって `z`{.Agda} は最初の相違であり、それを含む集合のほうが大きい。
 <!--/-->
 
 ```agda
@@ -1397,9 +1397,9 @@ precedes-irrefl R A x h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (
 <!--en-->
 **Definition** (`Tri♯`{.Agda}) For two sets, `Tri♯ R x y`{.Agda} is the proposition that, in the sheaf existential, one of `R x y`{.Agda}, `x ≡ y`{.Agda} or `R y x`{.Agda} holds. It is trichotomy in the logic of null propositions. A null goal can be proved by cases on it, though no alternative is singled out.
 <!--zh-->
-**定义** (`Tri♯`{.Agda}) 对两个集合，`Tri♯ R x y`{.Agda} 是这样的命题：在层化存在量化之中，`R x y`{.Agda}、`x ≡ y`{.Agda}、`R y x`{.Agda} 三者之一成立。这就是零化命题逻辑中的三歧性。零化的目标可以对它分情形证明，但并不指定是哪一种情形。
+**定义** (`Tri♯`{.Agda}) 对两个集合，`Tri♯ R x y`{.Agda} 是这样的命题：在层化存在量化之中，`R x y`{.Agda}、`x ≡ y`{.Agda}、`R y x`{.Agda} 三者之一成立。这就是零化命题逻辑中的三分律。零化的目标可以对它分情形证明，但并不指定是哪一种情形。
 <!--ja-->
-**定義** (`Tri♯`{.Agda}) 二つの集合に対し、`Tri♯ R x y`{.Agda} は、層化存在量化の中で `R x y`{.Agda}、`x ≡ y`{.Agda}、`R y x`{.Agda} のいずれかが成り立つという命題である。これは零化命題の論理における三分性である。零化命題であるゴールはこれについての場合分けで証明できるが、どれであるかは特定されない。
+**定義** (`Tri♯`{.Agda}) 二つの集合に対し、`Tri♯ R x y`{.Agda} は、層化存在量化の中で `R x y`{.Agda}、`x ≡ y`{.Agda}、`R y x`{.Agda} のいずれかが成り立つという命題である。これは零化命題の論理における三分律である。零化命題であるゴールはこれについての場合分けで証明できるが、どれであるかは特定されない。
 <!--/-->
 
 ```agda
@@ -1410,9 +1410,9 @@ Tri♯ R x y = ∥ Tri ⟨ R x y ⟩ (x ≡ y) ⟨ R y x ⟩ ∥♯ₚ[ ℓ ]
 <!--en-->
 Transitivity and trichotomy of `precedes R A`{.Agda} do need assumptions on the base order `R`{.Agda}, and they need different ones. The submodule `Difference`{.Agda} takes three. The hypotheses `baseTri`{.Agda} and `baseTrans`{.Agda} say that `R`{.Agda} is trichotomous and transitive on the members of `A`{.Agda}. The hypothesis `baseLeast`{.Agda} is the least-element principle: from a property of members of `A`{.Agda} that is inhabited in the sheaf existential, it returns, in the sheaf existential, a member satisfying it with no smaller member of `A`{.Agda} satisfying it. In the tower these hypotheses are supplied by the stage below.
 <!--zh-->
-`precedes R A`{.Agda} 的传递性与三歧性确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一层提供。
+`precedes R A`{.Agda} 的传递性与三分律确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一层提供。
 <!--ja-->
-`precedes R A`{.Agda} の推移性と三分性には、基底の順序 `R`{.Agda} についての仮定が実際に必要であり、必要な仮定は二つで異なる。部分モジュール `Difference`{.Agda} は三つの仮定を取る。仮定 `baseTri`{.Agda} と `baseTrans`{.Agda} は、`R`{.Agda} が `A`{.Agda} の要素上で三分的かつ推移的であることを述べる。仮定 `baseLeast`{.Agda} は最小要素の原理である。層化存在量化の中で居住されている `A`{.Agda} の要素の性質に対し、層化存在量化の中で、それを満たし、それを満たすより小さい `A`{.Agda} の要素が存在しない要素を返す。塔では、これらの仮定は一つ下の段階が供給する。
+`precedes R A`{.Agda} の推移性と三分律には、基底の順序 `R`{.Agda} についての仮定が実際に必要であり、必要な仮定は二つで異なる。部分モジュール `Difference`{.Agda} は三つの仮定を取る。仮定 `baseTri`{.Agda} と `baseTrans`{.Agda} は、`R`{.Agda} が `A`{.Agda} の要素上で三分的かつ推移的であることを述べる。仮定 `baseLeast`{.Agda} は最小要素の原理である。層化存在量化の中で居住されている `A`{.Agda} の要素の性質に対し、層化存在量化の中で、それを満たし、それを満たすより小さい `A`{.Agda} の要素が存在しない要素を返す。塔では、これらの仮定は一つ下の段階が供給する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1447,9 +1447,9 @@ module Difference (R : S → S → hProp (ℓ-suc ℓ)) (A : S)
 <!--en-->
 With both witnesses opened, the local function `both`{.Agda} receives all their data. The two points are compared by the base trichotomy `baseTri`{.Agda}, which is again a sheaf existential, and the function `decide`{.Agda} treats its three outcomes.
 <!--zh-->
-两个见证都展开后，局部函数 `both`{.Agda} 接收它们的全部数据。两个点由基序的三歧性 `baseTri`{.Agda} 比较，它同样是层化存在量化，函数 `decide`{.Agda} 处理其三种结果。
+两个见证都展开后，局部函数 `both`{.Agda} 接收它们的全部数据。两个点由基序的三分律 `baseTri`{.Agda} 比较，它同样是层化存在量化，函数 `decide`{.Agda} 处理其三种结果。
 <!--ja-->
-二つの証人を開くと、局所関数 `both`{.Agda} がそれらのデータをすべて受け取る。二つの点は基底の三分性 `baseTri`{.Agda} で比較され、これもまた層化存在量化であり、関数 `decide`{.Agda} がその三つの結果を扱う。
+二つの証人を開くと、局所関数 `both`{.Agda} がそれらのデータをすべて受け取る。二つの点は基底の三分律 `baseTri`{.Agda} で比較され、これもまた層化存在量化であり、関数 `decide`{.Agda} がその三つの結果を扱う。
 <!--/-->
 
 ```agda
@@ -1597,9 +1597,9 @@ Both are propositions at level `ℓ-suc ℓ`{.Agda}, which is what allows `byCas
 <!--en-->
 Suppose that `Some`{.Agda} fails. Then no member of `A`{.Agda} is apart, and `nApart`{.Agda} packages this as a pointwise refutation of `Apart`{.Agda}. The sets `x`{.Agda} and `y`{.Agda} then have the same members by `agree`{.Agda}, so extensionality identifies them, and this is the `eq` outcome of the trichotomy. The sheaf existential is introduced by `∣_∣♯`{.Agda}.
 <!--zh-->
-设 `Some`{.Agda} 不成立。那么 `A`{.Agda} 中没有成员是分离的，`nApart`{.Agda} 把这一点包装成对 `Apart`{.Agda} 的逐点反驳。于是由 `agree`{.Agda}，集合 `x`{.Agda} 与 `y`{.Agda} 有相同的成员，外延性把它们等同起来，这就是三歧性的 `eq` 结果。层化存在量化由 `∣_∣♯`{.Agda} 引入。
+设 `Some`{.Agda} 不成立。那么 `A`{.Agda} 中没有成员是分离的，`nApart`{.Agda} 把这一点包装成对 `Apart`{.Agda} 的逐点反驳。于是由 `agree`{.Agda}，集合 `x`{.Agda} 与 `y`{.Agda} 有相同的成员，外延性把它们等同起来，这就是三分律的 `eq` 结果。层化存在量化由 `∣_∣♯`{.Agda} 引入。
 <!--ja-->
-`Some`{.Agda} が成り立たないとする。すると `A`{.Agda} のどの要素も分離せず、`nApart`{.Agda} がこれを `Apart`{.Agda} の点ごとの反駁としてまとめる。このとき `agree`{.Agda} により `x`{.Agda} と `y`{.Agda} は同じ要素をもち、外延性がそれらを同一視する。これが三分性の `eq` の結果である。層化存在量化は `∣_∣♯`{.Agda} で導入する。
+`Some`{.Agda} が成り立たないとする。すると `A`{.Agda} のどの要素も分離せず、`nApart`{.Agda} がこれを `Apart`{.Agda} の点ごとの反駁としてまとめる。このとき `agree`{.Agda} により `x`{.Agda} と `y`{.Agda} は同じ要素をもち、外延性がそれらを同一視する。これが三分律の `eq` の結果である。層化存在量化は `∣_∣♯`{.Agda} で導入する。
 <!--/-->
 
 ```agda
@@ -1751,15 +1751,15 @@ The finite stages are the stages `Lset (# n)`{.Agda} indexed by numerals. We def
 <!--zh-->
 ## 有限层
 
-有限层是以数码为索引的层 `Lset (# n)`{.Agda}。我们对 `n`{.Agda} 递归地在集合上定义序 `before n`{.Agda}，并用同一个递归证明它给层 `n`{.Agda} 定序。零层是空的，其中没有什么先于什么。层 `suc n`{.Agda} 的序是在层 `n`{.Agda} 之上的最早分歧，以下一层的序 `before n`{.Agda} 作为基序。递归携带一份清单、三歧性和传递性，不携带别的。非自反性在每一层都成立，无需归纳，良基性则在每一层由有限搜索重新导出。
+有限层是以数码为索引的层 `Lset (# n)`{.Agda}。我们对 `n`{.Agda} 递归地在集合上定义序 `before n`{.Agda}，并用同一个递归证明它给层 `n`{.Agda} 定序。零层是空的，其中没有什么先于什么。层 `suc n`{.Agda} 的序是在层 `n`{.Agda} 之上的最早分歧，以下一层的序 `before n`{.Agda} 作为基序。递归携带一份清单、三分律和传递性，不携带别的。非自反性在每一层都成立，无需归纳，良基性则在每一层由有限搜索重新导出。
 
-**定义** (`Tri-map`{.Agda}) 辅助函数 `Tri-map`{.Agda} 在三向比较的每个可能性中各用一个函数。它将把关于两个集合证得的三歧性转换成关于一个层的两个点的三歧性，这两个点另外还带有成员关系证明。
+**定义** (`Tri-map`{.Agda}) 辅助函数 `Tri-map`{.Agda} 在三向比较的每个可能性中各用一个函数。它将把关于两个集合证得的三分律转换成关于一个层的两个点的三分律，这两个点另外还带有成员关系证明。
 <!--ja-->
 ## 有限段階
 
-有限段階とは、数項で添字づけられた段階 `Lset (# n)`{.Agda} のことである。集合上の順序 `before n`{.Agda} を `n`{.Agda} についての再帰で定義し、同じ再帰でそれが段階 `n`{.Agda} を順序づけることを証明する。段階零は空で、そこでは何も何かに先行しない。段階 `suc n`{.Agda} の順序は、段階 `n`{.Agda} の上の最初の相違であり、基底の順序には一つ下の段階の順序 `before n`{.Agda} を用いる。再帰が運ぶのは tally と三分性と推移性だけである。非反射性は帰納法なしにどの段階でも成り立ち、整礎性は各段階で有限探索から改めて導く。
+有限段階とは、数項で添字づけられた段階 `Lset (# n)`{.Agda} のことである。集合上の順序 `before n`{.Agda} を `n`{.Agda} についての再帰で定義し、同じ再帰でそれが段階 `n`{.Agda} を順序づけることを証明する。段階零は空で、そこでは何も何かに先行しない。段階 `suc n`{.Agda} の順序は、段階 `n`{.Agda} の上の最初の相違であり、基底の順序には一つ下の段階の順序 `before n`{.Agda} を用いる。再帰が運ぶのは tally と三分律と推移性だけである。非反射性は帰納法なしにどの段階でも成り立ち、整礎性は各段階で有限探索から改めて導く。
 
-**定義** (`Tri-map`{.Agda}) 補助関数 `Tri-map`{.Agda} は三方向の比較の各場合に一つずつ関数を適用する。二つの集合について証明した三分性を、段階の二つの点についての三分性に変換するために使う。点は所属の証明を余分に備えている。
+**定義** (`Tri-map`{.Agda}) 補助関数 `Tri-map`{.Agda} は三方向の比較の各場合に一つずつ関数を適用する。二つの集合について証明した三分律を、段階の二つの点についての三分律に変換するために使う。点は所属の証明を余分に備えている。
 <!--/-->
 
 ```agda
@@ -1886,9 +1886,9 @@ Below n a b = ⟨ before n (a .fst) (b .fst) ⟩
 <!--en-->
 **Definition** (`StageOrder`{.Agda}) The record `StageOrder n`{.Agda} holds exactly the facts that the recursion carries from the stage `n`{.Agda} to the next. The field `tally`{.Agda} is a tally of the stage. The field `tri`{.Agda} is trichotomy of `before n`{.Agda} for members of the stage. The field `trans`{.Agda} is transitivity of `before n`{.Agda}, for arbitrary sets. Irreflexivity is not carried, because it holds uniformly, and well-foundedness is recovered from the tally whenever the order is used.
 <!--zh-->
-**定义** (`StageOrder`{.Agda}) 记录 `StageOrder n`{.Agda} 恰好包含递归把层 `n`{.Agda} 传到下一层所携带的那些事实。字段 `tally`{.Agda} 是该层的清单。字段 `tri`{.Agda} 是 `before n`{.Agda} 对该层成员的三歧性。字段 `trans`{.Agda} 是 `before n`{.Agda} 对任意集合的传递性。非自反性不必携带，因为它一律成立；良基性则在使用这个序时由清单恢复。
+**定义** (`StageOrder`{.Agda}) 记录 `StageOrder n`{.Agda} 恰好包含递归把层 `n`{.Agda} 传到下一层所携带的那些事实。字段 `tally`{.Agda} 是该层的清单。字段 `tri`{.Agda} 是 `before n`{.Agda} 对该层成员的三分律。字段 `trans`{.Agda} 是 `before n`{.Agda} 对任意集合的传递性。非自反性不必携带，因为它一律成立；良基性则在使用这个序时由清单恢复。
 <!--ja-->
-**定義** (`StageOrder`{.Agda}) レコード `StageOrder n`{.Agda} は、再帰が段階 `n`{.Agda} から次の段階へ運ぶ事実だけを保持する。フィールド `tally`{.Agda} は段階の tally であり、`tri`{.Agda} は段階の要素についての `before n`{.Agda} の三分性、`trans`{.Agda} は任意の集合についての `before n`{.Agda} の推移性である。非反射性は一様に成り立つので運ばない。整礎性は、この順序を使うときに tally から回復する。
+**定義** (`StageOrder`{.Agda}) レコード `StageOrder n`{.Agda} は、再帰が段階 `n`{.Agda} から次の段階へ運ぶ事実だけを保持する。フィールド `tally`{.Agda} は段階の tally であり、`tri`{.Agda} は段階の要素についての `before n`{.Agda} の三分律、`trans`{.Agda} は任意の集合についての `before n`{.Agda} の推移性である。非反射性は一様に成り立つので運ばない。整礎性は、この順序を使うときに tally から回復する。
 <!--/-->
 
 ```agda
@@ -1902,9 +1902,9 @@ record StageOrder (n : ℕ) : Type (ℓ-suc ℓ) where
 <!--en-->
 The submodule `Ordered`{.Agda} consumes this data at one stage and derives its consequences: trichotomy and covering for points, then the least-element principle and well-foundedness from the finite search.
 <!--zh-->
-子模块 `Ordered`{.Agda} 在一个层上使用这份数据，并导出其推论：点的三歧性与覆盖性，然后由有限搜索得到最小元原理和良基性。
+子模块 `Ordered`{.Agda} 在一个层上使用这份数据，并导出其推论：点的三分律与覆盖性，然后由有限搜索得到最小元原理和良基性。
 <!--ja-->
-部分モジュール `Ordered`{.Agda} は一つの段階でこのデータを用い、その帰結を導く。点についての三分性と被覆、続いて有限探索からの最小要素の原理と整礎性である。
+部分モジュール `Ordered`{.Agda} は一つの段階でこのデータを用い、その帰結を導く。点についての三分律と被覆、続いて有限探索からの最小要素の原理と整礎性である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1931,9 +1931,9 @@ Opening the data `r`{.Agda} makes its fields available and re-exports them, and 
 <!--en-->
 **Lemma** (`triPoint`{.Agda}) The trichotomy of `before n`{.Agda} about sets gives trichotomy of `Below n`{.Agda} about points. The function `Tri-map`{.Agda} leaves the two relations alone, and in the middle alternative `Σ≡Prop`{.Agda} turns the equality of the underlying sets into an equality of points, because the second component is a membership proof. All of this takes place under `map♯`{.Agda}.
 <!--zh-->
-**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三歧性，给出关于点的 `Below n`{.Agda} 的三歧性。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把底层集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
+**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三分律，给出关于点的 `Below n`{.Agda} 的三分律。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把底层集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
 <!--ja-->
-**補題** (`triPoint`{.Agda}) 集合についての `before n`{.Agda} の三分性から、点についての `Below n`{.Agda} の三分性が得られる。関数 `Tri-map`{.Agda} は二つの関係には手を付けず、中央の場合では `Σ≡Prop`{.Agda} が基礎となる集合の等しさを点の等しさに変える。第二成分は所属の証明だからである。これらはすべて `map♯`{.Agda} の下で行う。
+**補題** (`triPoint`{.Agda}) 集合についての `before n`{.Agda} の三分律から、点についての `Below n`{.Agda} の三分律が得られる。関数 `Tri-map`{.Agda} は二つの関係には手を付けず、中央の場合では `Σ≡Prop`{.Agda} が基礎となる集合の等しさを点の等しさに変える。第二成分は所属の証明だからである。これらはすべて `map♯`{.Agda} の下で行う。
 <!--/-->
 
 ```agda
@@ -2058,9 +2058,9 @@ The fields `item`{.Agda} and `inside`{.Agda} are given by absurd patterns, becau
 <!--en-->
 The two order laws at stage zero are vacuous as well. Trichotomy receives a membership proof for `x`{.Agda} in the empty stage, which `zero-empty`{.Agda} refutes. Transitivity receives a hypothesis in `before zero`{.Agda}, which is falsity, and `⊥*-rec`{.Agda} eliminates it.
 <!--zh-->
-零层上的两条序定律同样是空洞的。三歧性接收到 `x`{.Agda} 属于空层的成员关系证明，被 `zero-empty`{.Agda} 反驳。传递性接收到 `before zero`{.Agda} 中的一个假设，而它是假，由 `⊥*-rec`{.Agda} 消去。
+零层上的两条序定律同样是空洞的。三分律接收到 `x`{.Agda} 属于空层的成员关系证明，被 `zero-empty`{.Agda} 反驳。传递性接收到 `before zero`{.Agda} 中的一个假设，而它是假，由 `⊥*-rec`{.Agda} 消去。
 <!--ja-->
-段階零での二つの順序の法則も空虚である。三分性が受け取るのは空の段階への `x`{.Agda} の所属の証明であり、`zero-empty`{.Agda} がそれを反駁する。推移性が受け取るのは `before zero`{.Agda} の仮定で、これは偽であり、`⊥*-rec`{.Agda} が除去する。
+段階零での二つの順序の法則も空虚である。三分律が受け取るのは空の段階への `x`{.Agda} の所属の証明であり、`zero-empty`{.Agda} がそれを反駁する。推移性が受け取るのは `before zero`{.Agda} の仮定で、これは偽であり、`⊥*-rec`{.Agda} が除去する。
 <!--/-->
 
 ```agda
@@ -2086,9 +2086,9 @@ stageOrder (suc n) = record { tally = raised ; tri = triSuc ; trans = transSuc }
 <!--en-->
 The module `Prev`{.Agda} applies `Ordered`{.Agda} to the data of the stage `n`{.Agda}. The module `Diff`{.Agda} is the earliest disagreement over the stage `n`{.Agda} with base order `before n`{.Agda}, and its three parameters are exactly what `Prev`{.Agda} provides: trichotomy, transitivity and the least-element principle. The module `Power`{.Agda} is the power step at the numeral `n`{.Agda}, applied to the tally of the stage `n`{.Agda}.
 <!--zh-->
-模块 `Prev`{.Agda} 把 `Ordered`{.Agda} 应用于层 `n`{.Agda} 的数据。模块 `Diff`{.Agda} 是层 `n`{.Agda} 之上以 `before n`{.Agda} 为基序的最早分歧，它的三个参数恰是 `Prev`{.Agda} 所提供的：三歧性、传递性与最小元原理。模块 `Power`{.Agda} 是数码 `n`{.Agda} 处的幂集一步，作用于层 `n`{.Agda} 的清单。
+模块 `Prev`{.Agda} 把 `Ordered`{.Agda} 应用于层 `n`{.Agda} 的数据。模块 `Diff`{.Agda} 是层 `n`{.Agda} 之上以 `before n`{.Agda} 为基序的最早分歧，它的三个参数恰是 `Prev`{.Agda} 所提供的：三分律、传递性与最小元原理。模块 `Power`{.Agda} 是数码 `n`{.Agda} 处的幂集一步，作用于层 `n`{.Agda} 的清单。
 <!--ja-->
-モジュール `Prev`{.Agda} は `Ordered`{.Agda} を段階 `n`{.Agda} のデータに適用する。モジュール `Diff`{.Agda} は段階 `n`{.Agda} の上の、基底の順序を `before n`{.Agda} とする最初の相違であり、その三つの引数は `Prev`{.Agda} が提供するもの、すなわち三分性、推移性、最小要素の原理にちょうど一致する。モジュール `Power`{.Agda} は数項 `n`{.Agda} での冪集合の一歩で、段階 `n`{.Agda} の tally に適用される。
+モジュール `Prev`{.Agda} は `Ordered`{.Agda} を段階 `n`{.Agda} のデータに適用する。モジュール `Diff`{.Agda} は段階 `n`{.Agda} の上の、基底の順序を `before n`{.Agda} とする最初の相違であり、その三つの引数は `Prev`{.Agda} が提供するもの、すなわち三分律、推移性、最小要素の原理にちょうど一致する。モジュール `Power`{.Agda} は数項 `n`{.Agda} での冪集合の一歩で、段階 `n`{.Agda} の tally に適用される。
 <!--/-->
 
 ```agda
@@ -2154,9 +2154,9 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 **Construction** (`triSuc`{.Agda}) Trichotomy at the stage `suc n`{.Agda} is `precedes-tri`{.Agda} of the module `Diff`{.Agda}, with the two inclusions supplied by `members`{.Agda}. The relation `before (suc n)`{.Agda} is by definition `precedes (before n) (finiteStage n)`{.Agda}, so the types agree.
 <!--zh-->
-**构造** (`triSuc`{.Agda}) 层 `suc n`{.Agda} 上的三歧性，就是模块 `Diff`{.Agda} 的 `precedes-tri`{.Agda}，两个包含关系由 `members`{.Agda} 提供。关系 `before (suc n)`{.Agda} 按定义是 `precedes (before n) (finiteStage n)`{.Agda}，所以类型吻合。
+**构造** (`triSuc`{.Agda}) 层 `suc n`{.Agda} 上的三分律，就是模块 `Diff`{.Agda} 的 `precedes-tri`{.Agda}，两个包含关系由 `members`{.Agda} 提供。关系 `before (suc n)`{.Agda} 按定义是 `precedes (before n) (finiteStage n)`{.Agda}，所以类型吻合。
 <!--ja-->
-**構成** (`triSuc`{.Agda}) 段階 `suc n`{.Agda} での三分性は、モジュール `Diff`{.Agda} の `precedes-tri`{.Agda} に、`members`{.Agda} が供給する二つの包含を与えたものである。関係 `before (suc n)`{.Agda} は定義により `precedes (before n) (finiteStage n)`{.Agda} なので、型は一致する。
+**構成** (`triSuc`{.Agda}) 段階 `suc n`{.Agda} での三分律は、モジュール `Diff`{.Agda} の `precedes-tri`{.Agda} に、`members`{.Agda} が供給する二つの包含を与えたものである。関係 `before (suc n)`{.Agda} は定義により `precedes (before n) (finiteStage n)`{.Agda} なので、型は一致する。
 <!--/-->
 
 ```agda
@@ -2620,9 +2620,9 @@ If the level of `a`{.Agda} is smaller than that of `b`{.Agda}, then `a ≺ b`{.A
 <!--en-->
 If the levels are equal, the two members lie in one finite stage and are compared by that stage's trichotomy `tri`{.Agda}. For this, the member `b`{.Agda} is transported along the equation of levels into the stage of `a`{.Agda}.
 <!--zh-->
-若层次相等，则两个成员位于同一个有限层，由该层的三歧性 `tri`{.Agda} 比较。为此，成员 `b`{.Agda} 沿层次的等式传输到 `a`{.Agda} 所在的层中。
+若层次相等，则两个成员位于同一个有限层，由该层的三分律 `tri`{.Agda} 比较。为此，成员 `b`{.Agda} 沿层次的等式传输到 `a`{.Agda} 所在的层中。
 <!--ja-->
-水準が等しいなら、二つの要素は一つの有限段階にあり、その段階の三分性 `tri`{.Agda} で比べる。このために、要素 `b`{.Agda} を水準の等式に沿って `a`{.Agda} の段階へ輸送する。
+水準が等しいなら、二つの要素は一つの有限段階にあり、その段階の三分律 `tri`{.Agda} で比べる。このために、要素 `b`{.Agda} を水準の等式に沿って `a`{.Agda} の段階へ輸送する。
 <!--/-->
 
 ```agda
@@ -2686,7 +2686,7 @@ The proof of well-foundedness has two nested inductions that are kept apart. The
 <!--ja-->
 ## 極限順序の整礎性
 
-整礎性の証明には、分けて扱う二重の入れ子の帰納法がある。外側は水準についての強い帰納法で、より低い水準のすべての要素の到達可能性を渡してくれる。内側は有限段階 `k`{.Agda} の内部での、考えている要素の集合の到達可能性であり、段階が有限だから使える。水準が低い先行元は外側の仮定が扱い、水準が同じ先行元は段階 `k`{.Agda} の先行元であって内側が扱う。二つの仮定は互いに比べられず、異なる段階の順序の間の整合性も使われない。
+整礎性の証明には、分けて扱う二重の入れ子の帰納法がある。外側は水準についての強い帰納法で、より低い水準のすべての要素の到達可能性を渡してくれる。内側は有限段階 `k`{.Agda} の内部での、考えている要素の集合の到達可能性であり、段階が有限だから使える。水準が低い前者は外側の仮定が扱い、水準が同じ前者は段階 `k`{.Agda} の前者であって内側が扱う。二つの仮定は互いに比べられず、異なる段階の順序の間の整合性も使われない。
 
 **定義** (`WL`{.Agda}) モジュール `WL`{.Agda} は順序 `_≺_`{.Agda} の層化された到達可能性である。
 <!--/-->
@@ -2782,7 +2782,7 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 <!--zh-->
 **证明** 设 `c`{.Agda} 的层次为 `k`{.Agda}，集合是 `u`{.Agda} 的集合。要经 `W.acc`{.Agda} 使 `c`{.Agda} 可及，取前驱 `d`{.Agda} 满足 `d ≺ c`{.Agda}，并证明 `d`{.Agda} 可及。目标 `W.Acc♯ d`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把层化存在量化 `d ≺ c`{.Agda} 拆成 `d`{.Agda} 的层次 `kd`{.Agda} 和一个比较。那里记录的 `c`{.Agda} 的层次由 `level-unique`{.Agda} 等于 `k`{.Agda}，`subst2`{.Agda} 把比较移到层次 `k`{.Agda} 处。
 <!--ja-->
-**証明** `c`{.Agda} の水準が `k`{.Agda} で、集合が `u`{.Agda} の集合であるとする。`W.acc`{.Agda} によって `c`{.Agda} を到達可能にするために、`d ≺ c`{.Agda} を満たす先行元 `d`{.Agda} をとり、`d`{.Agda} が到達可能であることを示す。ゴール `W.Acc♯ d`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化 `d ≺ c`{.Agda} を、`d`{.Agda} の水準 `kd`{.Agda} と比較に開く。そこに記録された `c`{.Agda} の水準は `level-unique`{.Agda} によって `k`{.Agda} に等しく、`subst2`{.Agda} が比較を水準 `k`{.Agda} へ動かす。
+**証明** `c`{.Agda} の水準が `k`{.Agda} で、集合が `u`{.Agda} の集合であるとする。`W.acc`{.Agda} によって `c`{.Agda} を到達可能にするために、`d ≺ c`{.Agda} を満たす前者 `d`{.Agda} をとり、`d`{.Agda} が到達可能であることを示す。ゴール `W.Acc♯ d`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化 `d ≺ c`{.Agda} を、`d`{.Agda} の水準 `kd`{.Agda} と比較に開く。そこに記録された `c`{.Agda} の水準は `level-unique`{.Agda} によって `k`{.Agda} に等しく、`subst2`{.Agda} が比較を水準 `k`{.Agda} へ動かす。
 <!--/-->
 
 ```agda
@@ -2852,9 +2852,9 @@ limit-wf a = rec♯ (WL.Acc♯ a , WL.isPropAcc♯) (WL.nullAcc♯ a)
 <!--en-->
 **Theorem** (`limitOrder`{.Agda}) The order `_≺_`{.Agda} is a strict well-order on the members of `Lset ω`{.Agda}, as a record `SWO♯`{.Agda}. The first fields are the relation and its trichotomy, which is `limit-tri`{.Agda}.
 <!--zh-->
-**定理** (`limitOrder`{.Agda}) 序 `_≺_`{.Agda} 是 `Lset ω`{.Agda} 的成员上的严格良序，作为记录 `SWO♯`{.Agda}。前两个字段是关系及其三歧性，即 `limit-tri`{.Agda}。
+**定理** (`limitOrder`{.Agda}) 序 `_≺_`{.Agda} 是 `Lset ω`{.Agda} 的成员上的严格良序，作为记录 `SWO♯`{.Agda}。前两个字段是关系及其三分律，即 `limit-tri`{.Agda}。
 <!--ja-->
-**定理** (`limitOrder`{.Agda}) 順序 `_≺_`{.Agda} は `Lset ω`{.Agda} の要素上の狭義整列順序であり、レコード `SWO♯`{.Agda} として与えられる。最初のフィールドは関係とその三分性、すなわち `limit-tri`{.Agda} である。
+**定理** (`limitOrder`{.Agda}) 順序 `_≺_`{.Agda} は `Lset ω`{.Agda} の要素上の狭義整列順序であり、レコード `SWO♯`{.Agda} として与えられる。最初のフィールドは関係とその三分律、すなわち `limit-tri`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2899,7 +2899,7 @@ Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.
 
 tally は可定義冪集合を通って上へ進み、各数項段階で最初の相違による整礎な順序を支え、`Lset ω`{.Agda} 上の `limitOrder`{.Agda} に至る。tally `Tally`{.Agda} は本章が持つ有限性のすべてであり、段階を覆う有限の一覧で、単射性も決定可能な等しさも要求しない。関数 `powerTally`{.Agda} は一覧の上のマスクを列挙して tally を段階からその可定義冪集合へ運び、`stageOrder`{.Agda} はこの歩みを数項に沿って走らせるので、どの有限段階も tally と順序をもつ。
 
-関係 `precedes`{.Agda} は二つの部分集合を最初の相違点で比べる。仮定なしに非反射的であり、二つの証人を比べることで推移的であり、層化存在量化の内部での古典的な場合分けと基底の順序の最小要素によって三分的である。整礎性は比較の定義だけからは従わず、自然数の部分集合の降下列がそれを示している。ここではモジュール `Search`{.Agda} を通じて tally から得られる。古典的推論が入ったのは零化命題であるゴールだけで、`decisions`{.Agda}、`precedes-tri`{.Agda}、`wellFounded`{.Agda}、`levelExists`{.Agda} に現れ、どの主張も排中律に言及しない。
+関係 `precedes`{.Agda} は二つの部分集合を最初の相違で比べる。仮定なしに非反射的であり、二つの証人を比べることで推移的であり、層化存在量化の内部での古典的な場合分けと基底の順序の最小要素によって三分的である。整礎性は比較の定義だけからは従わず、自然数の部分集合の降下列がそれを示している。ここではモジュール `Search`{.Agda} を通じて tally から得られる。古典的推論が入ったのは零化命題であるゴールだけで、`decisions`{.Agda}、`precedes-tri`{.Agda}、`wellFounded`{.Agda}、`levelExists`{.Agda} に現れ、どの主張も排中律に言及しない。
 
 最後に、`limitOrder`{.Agda} は `Lset ω`{.Agda} の要素上の狭義整列順序である。水準が第一の鍵であり、その水準での有限段階の順序が第二の鍵である。
 <!--/-->

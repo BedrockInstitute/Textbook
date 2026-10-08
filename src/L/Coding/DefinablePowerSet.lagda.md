@@ -847,7 +847,7 @@ For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carr
 <!--zh-->
 对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。这两点都来自查询的表项，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
 <!--ja-->
-証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵がキー集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。どちらも問い合わせの項目から従い、キー集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
+証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。どちらも問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
 <!--/-->
 
 ```agda

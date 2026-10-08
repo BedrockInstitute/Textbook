@@ -200,7 +200,7 @@ In the previous chapter the satisfaction graph binds fourteen sets in front of t
 <!--ja-->
 ## 論理式の標準的なフレーム
 
-前章で、充足関係のグラフは呼び出し側の環境の前に十四個の集合を束縛した。`S`{.Agda} 上の論理式 `φ`{.Agda} については、`φ`{.Agda} の充足関係表がこのフレームの標準的な充填を与える。タグは標準的な数項、塔は `B`{.Agda} 上の環境の塔、キー集合は `φ`{.Agda} のスロット、表は項目の表 `satTable B φ`{.Agda}、台は `B`{.Agda} 自身である。以下の三つの補題は、この充填が直接検証できるフレームの条件を満たすことを示す。
+前章で、充足関係のグラフは呼び出し側の環境の前に十四個の集合を束縛した。`S`{.Agda} 上の論理式 `φ`{.Agda} については、`φ`{.Agda} の充足関係表がこのフレームの標準的な充填を与える。タグは標準的な数項、塔は `B`{.Agda} 上の環境の塔、鍵集合は `φ`{.Agda} のスロット、表は項目の表 `satTable B φ`{.Agda}、台は `B`{.Agda} 自身である。以下の三つの補題は、この充填が直接検証できるフレームの条件を満たすことを示す。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -255,7 +255,7 @@ module _ (B : S) where
 <!--zh-->
 **引理** (`frDom`{.Agda}) 典范框架的键集恰是它的表的定义域：`domAt Ti Ci`{.Agda} 成立。由 `domAt-intro`{.Agda}，只需对每个 `z`{.Agda} 给出两个蕴含，联系在表中有取值与属于槽。
 <!--ja-->
-**補題** (`frDom`{.Agda}) 標準的なフレームのキー集合は、その表の定義域にちょうど一致する。すなわち `domAt Ti Ci`{.Agda} が成り立つ。`domAt-intro`{.Agda} により、各 `z`{.Agda} について、表に値をもつこととスロットに属することを結ぶ二つの含意を与えれば十分である。
+**補題** (`frDom`{.Agda}) 標準的なフレームの鍵集合は、その表の定義域にちょうど一致する。すなわち `domAt Ti Ci`{.Agda} が成り立つ。`domAt-intro`{.Agda} により、各 `z`{.Agda} について、表に値をもつこととスロットに属することを結ぶ二つの含意を与えれば十分である。
 <!--/-->
 
 ```agda
@@ -334,7 +334,7 @@ module _ (A B : S) where
 <!--zh-->
 **证明** 我们把 `graph-in`{.Agda} 用于 `toB ψ`{.Agda} 的典范框架，并以 `∣_∣♯`{.Agda} 引入。见证的十二个分量依记录的顺序排列。标签是 `numν`{.Agda}，塔是 `Tower.tower B`{.Agda}，键集是 `toB ψ`{.Agda} 的槽，表是它的满足关系表，载体是 `B`{.Agda}，对应的等式是 `refl`{.Agda}。随后是校准 `frTags`{.Agda}、塔 `frTow`{.Agda}、槽的封闭性 `slotClosed`{.Agda} 和定义域 `frDom`{.Agda}。查询的表项是 `entry-in`{.Agda}，即 `toB ψ`{.Agda} 的条目属于它自己的表，再沿 `x`{.Agda} 与键的等式传输。最后一个分量是 `tableAt`{.Agda}，由 `SlotHolds.holds`{.Agda} 给出。
 <!--ja-->
-**証明** `toB ψ`{.Agda} の標準的なフレームに `graph-in`{.Agda} を適用し、`∣_∣♯`{.Agda} で導入する。証人の十二個の成分は、記録の順に並ぶ。タグは `numν`{.Agda}、塔は `Tower.tower B`{.Agda}、キー集合は `toB ψ`{.Agda} のスロット、表はその充足関係表、台は `B`{.Agda} で、その等式は `refl`{.Agda} である。続いて、校正 `frTags`{.Agda}、塔 `frTow`{.Agda}、スロットの閉包 `slotClosed`{.Agda}、定義域 `frDom`{.Agda} が来る。問い合わせの項目は `entry-in`{.Agda}、すなわち `toB ψ`{.Agda} の項目がそれ自身の表に属することを、`x`{.Agda} と鍵の等式に沿って輸送したものである。最後の成分は `tableAt`{.Agda} で、`SlotHolds.holds`{.Agda} が与える。
+**証明** `toB ψ`{.Agda} の標準的なフレームに `graph-in`{.Agda} を適用し、`∣_∣♯`{.Agda} で導入する。証人の十二個の成分は、記録の順に並ぶ。タグは `numν`{.Agda}、塔は `Tower.tower B`{.Agda}、鍵集合は `toB ψ`{.Agda} のスロット、表はその充足関係表、台は `B`{.Agda} で、その等式は `refl`{.Agda} である。続いて、校正 `frTags`{.Agda}、塔 `frTow`{.Agda}、スロットの閉包 `slotClosed`{.Agda}、定義域 `frDom`{.Agda} が来る。問い合わせの項目は `entry-in`{.Agda}、すなわち `toB ψ`{.Agda} の項目がそれ自身の表に属することを、`x`{.Agda} と鍵の等式に沿って輸送したものである。最後の成分は `tableAt`{.Agda} で、`SlotHolds.holds`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -375,7 +375,7 @@ module _ (A B : S) where
 <!--zh-->
 **证明** 目标是层级集合之间的等式，这是零化命题，所以 `recPath`{.Agda} 消去由 `graph-out`{.Agda} 给出的层化存在量化。对一个见证，它携带的表满足规格，它的键集封闭，而且 `ψ`{.Agda} 的键属于该键集：`x`{.Agda} 的条目在表中，`domAt-out`{.Agda} 把 `x`{.Agda} 放入键集。于是 `SatSoundC.pinned`{.Agda} 说明该表在这个键处记录的是 `Sat B (toB ψ)`{.Agda}，所以 `y`{.Agda} 与 `Sat B (toB ψ)`{.Agda} 有相同的底层集合。余下一步用 `Σ≡Prop`{.Agda} 把它提升为 `S`{.Agda} 中的等式，因为可构造性是命题。`x`{.Agda} 与键的等式，则由桥 `keyBridge'`{.Agda} 在两种编码之间转换。
 <!--ja-->
-**証明** ゴールは階層の集合の間の等式で、これは零化命題なので、`recPath`{.Agda} が `graph-out`{.Agda} の与える層化存在量化を除去する。証人については、それが運ぶ表は仕様を満たし、そのキー集合は閉じており、`ψ`{.Agda} の鍵はそのキー集合に属する。`x`{.Agda} の項目は表にあり、`domAt-out`{.Agda} が `x`{.Agda} をキー集合に入れるからである。すると `SatSoundC.pinned`{.Agda} により、その表はこの鍵で `Sat B (toB ψ)`{.Agda} を記録するので、`y`{.Agda} と `Sat B (toB ψ)`{.Agda} は基礎となる集合が等しい。最後に、構成可能性が命題であるため、`Σ≡Prop`{.Agda} でこれを `S`{.Agda} の等式に持ち上げる。`x`{.Agda} と鍵の等式は、橋 `keyBridge'`{.Agda} で二つの符号化の間を変換する。
+**証明** ゴールは階層の集合の間の等式で、これは零化命題なので、`recPath`{.Agda} が `graph-out`{.Agda} の与える層化存在量化を除去する。証人については、それが運ぶ表は仕様を満たし、その鍵集合は閉じており、`ψ`{.Agda} の鍵はその鍵集合に属する。`x`{.Agda} の項目は表にあり、`domAt-out`{.Agda} が `x`{.Agda} を鍵集合に入れるからである。すると `SatSoundC.pinned`{.Agda} により、その表はこの鍵で `Sat B (toB ψ)`{.Agda} を記録するので、`y`{.Agda} と `Sat B (toB ψ)`{.Agda} は基礎となる集合が等しい。最後に、構成可能性が命題であるため、`Σ≡Prop`{.Agda} でこれを `S`{.Agda} の等式に持ち上げる。`x`{.Agda} と鍵の等式は、橋 `keyBridge'`{.Agda} で二つの符号化の間を変換する。
 <!--/-->
 
 ```agda

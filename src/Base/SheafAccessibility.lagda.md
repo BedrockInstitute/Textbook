@@ -57,7 +57,7 @@ Accessibility is a predicate on the elements of a type `A`{.Agda} with a relatio
 <!--zh-->
 ## 会粘合的可及性
 
-可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有层的结构，使一个元素的证据可以由只在某个稠密假设下才有的证据拼合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的稠密命题所在的层级 `ℓ₀`{.Agda}。
+可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有层的结构，使一个元素的证据可以由只在某个稠密假设下才有的证据粘合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的稠密命题所在的层级 `ℓ₀`{.Agda}。
 <!--ja-->
 ## 貼り合わされる到達可能性
 
@@ -167,7 +167,7 @@ Recursion defines a function on `Acc♯ x`{.Agda} by saying what it does at each
 <!--zh-->
 **证明** 对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在前驱证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，用 `glueSheaf`{.Agda} 在层 `Y x`{.Agda} 中粘合各个值 `rec (h p)`{.Agda}。
 <!--ja-->
-**証明** `acc f`{.Agda} では、先行元の証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、層 `Y x`{.Agda} の中で値 `rec (h p)`{.Agda} を `glueSheaf`{.Agda} によって貼り合わせる。
+**証明** `acc f`{.Agda} では、前者の証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、層 `Y x`{.Agda} の中で値 `rec (h p)`{.Agda} を `glueSheaf`{.Agda} によって貼り合わせる。
 <!--/-->
 
 ```agda
@@ -197,7 +197,7 @@ Induction is recursion into propositions, with the target depending on the evide
 <!--zh-->
 归纳是目标依赖于证据的、到命题的递归。下面的模块固定证据上的一族命题 `Z`{.Agda}，以及两条起作用的假设。步骤 `acc*`{.Agda} 由 `Z`{.Agda} 在所有前驱处成立证明 `Z (acc f)`{.Agda}，`glue*`{.Agda} 则由每个证明 `p`{.Agda} 处的 `Z (h p)`{.Agda} 证明 `Z (glue P d h)`{.Agda}。路径构造子不需要假设，因为命题族中的路径是唯一的。
 <!--ja-->
-帰納法は、行き先が証拠に依存する、命題への再帰である。次のモジュールは、証拠の上の命題の族 `Z`{.Agda} と、意味をもつ二つの仮定を固定する。段階 `acc*`{.Agda} はすべての先行元で `Z`{.Agda} が成り立つことから `Z (acc f)`{.Agda} を示し、`glue*`{.Agda} は各証明 `p`{.Agda} での `Z (h p)`{.Agda} から `Z (glue P d h)`{.Agda} を示す。パスの構成子には仮定が要らない。命題の族の中のパスは一意だからである。
+帰納法は、行き先が証拠に依存する、命題への再帰である。次のモジュールは、証拠の上の命題の族 `Z`{.Agda} と、意味をもつ二つの仮定を固定する。段階 `acc*`{.Agda} はすべての前者で `Z`{.Agda} が成り立つことから `Z (acc f)`{.Agda} を示し、`glue*`{.Agda} は各証明 `p`{.Agda} での `Z (h p)`{.Agda} から `Z (glue P d h)`{.Agda} を示す。パスの構成子には仮定が要らない。命題の族の中のパスは一意だからである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -282,7 +282,7 @@ Ordinary accessibility is a proposition, and so is the sheafified one. The const
 <!--ja-->
 ## 到達可能性は命題である
 
-通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は稠密な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は先行元の証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
+通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は稠密な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は前者の証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
 
 **補題** (`isPropAcc♯`{.Agda}) 各 `x`{.Agda} について、型 `Acc♯ x`{.Agda} は命題である。
 <!--/-->
@@ -310,7 +310,7 @@ In the first case the induction hypothesis `ihf`{.Agda} says that the evidence `
 <!--zh-->
 在第一种情形中，归纳假设 `ihf`{.Agda} 说每个前驱的证据 `f y r`{.Agda} 等于 `y`{.Agda} 的每个证据。我们要证明 `acc f`{.Agda} 等于每个 `b`{.Agda}。
 <!--ja-->
-第一の場合、帰納法の仮定 `ihf`{.Agda} は、各先行元の証拠 `f y r`{.Agda} が `y`{.Agda} のすべての証拠に等しいと述べる。示すべきことは、`acc f`{.Agda} がすべての `b`{.Agda} に等しいことである。
+第一の場合、帰納法の仮定 `ihf`{.Agda} は、各前者の証拠 `f y r`{.Agda} が `y`{.Agda} のすべての証拠に等しいと述べる。示すべきことは、`acc f`{.Agda} がすべての `b`{.Agda} に等しいことである。
 <!--/-->
 
 ```agda
@@ -337,7 +337,7 @@ If `b`{.Agda} is `acc g`{.Agda}, the two families of predecessor evidence are eq
 <!--zh-->
 若 `b`{.Agda} 是 `acc g`{.Agda}，则由 `ihf`{.Agda}，两族前驱证据逐点相等，再由 `cong acc`{.Agda} 得出结论。若 `b`{.Agda} 是 `glue P d k`{.Agda}，则用分离性：只需在每个证明 `p`{.Agda} 下证明 `acc f ≡ glue P d k`{.Agda}，这就是 `go (k p)`{.Agda} 后接粘合律的逆。
 <!--ja-->
-`b`{.Agda} が `acc g`{.Agda} なら、`ihf`{.Agda} により二つの先行元の証拠の族は各点で等しく、`cong acc`{.Agda} で結論が出る。`b`{.Agda} が `glue P d k`{.Agda} なら分離性を使う。各証明 `p`{.Agda} のもとで `acc f ≡ glue P d k`{.Agda} を示せばよく、それは `go (k p)`{.Agda} に貼り合わせ則の逆を続けたものである。
+`b`{.Agda} が `acc g`{.Agda} なら、`ihf`{.Agda} により二つの前者の証拠の族は各点で等しく、`cong acc`{.Agda} で結論が出る。`b`{.Agda} が `glue P d k`{.Agda} なら分離性を使う。各証明 `p`{.Agda} のもとで `acc f ≡ glue P d k`{.Agda} を示せばよく、それは `go (k p)`{.Agda} に貼り合わせ則の逆を続けたものである。
 <!--/-->
 
 ```agda
@@ -403,7 +403,7 @@ The recursion `rec`{.Agda} computes by `step`{.Agda} on evidence built with `acc
 <!--ja-->
 ## 再帰の等式
 
-再帰 `rec`{.Agda} は、`acc`{.Agda} で作られた証拠に対しては `step`{.Agda} によって計算するが、任意の証拠はそのような形に等しいだけである。すべての証拠についてこの等式を述べるために、まず任意の `a`{.Agda} から先行元の証拠を取り出す。
+再帰 `rec`{.Agda} は、`acc`{.Agda} で作られた証拠に対しては `step`{.Agda} によって計算するが、任意の証拠はそのような形に等しいだけである。すべての証拠についてこの等式を述べるために、まず任意の `a`{.Agda} から前者の証拠を取り出す。
 
 **構成** (`access`{.Agda}) `x`{.Agda} の証拠 `a`{.Agda} と `r : y < x`{.Agda} に対し、証拠 `access a y r`{.Agda} は `y`{.Agda} の証拠である。これは `a`{.Agda} についての再帰で定義される。`acc f`{.Agda} では `f y r`{.Agda} を返し、`glue`{.Agda} では結果を貼り合わせる。
 <!--/-->
@@ -537,7 +537,7 @@ Ordinary accessibility is included. Evidence for the usual predicate gives evide
 <!--zh-->
 **构造** (`fromAcc`{.Agda}) 普通可及性的证据 `Acc _<_ x`{.Agda} 变成证据 `Acc♯ x`{.Agda}：把 `acc`{.Agda} 作用于转换后的前驱证据。
 <!--ja-->
-**構成** (`fromAcc`{.Agda}) 通常の到達可能性の証拠 `Acc _<_ x`{.Agda} は、証拠 `Acc♯ x`{.Agda} になる。変換した先行元の証拠に `acc`{.Agda} を適用すればよい。
+**構成** (`fromAcc`{.Agda}) 通常の到達可能性の証拠 `Acc _<_ x`{.Agda} は、証拠 `Acc♯ x`{.Agda} になる。変換した前者の証拠に `acc`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
@@ -606,7 +606,7 @@ For the induction step, `ih`{.Agda} says that no index reaches any predecessor o
 <!--zh-->
 对于归纳步骤，`ih`{.Agda} 说没有指标到达 `x`{.Agda} 的任何前驱。若 `f n ≡ x`{.Agda}，则沿 `e`{.Agda} 传送的下降假设使 `f (suc n)`{.Agda} 位于 `x`{.Agda} 之下，而 `ih`{.Agda} 在指标 `suc n`{.Agda} 处给出矛盾。
 <!--ja-->
-帰納法の段階では、`ih`{.Agda} は、どの添字も `x`{.Agda} の先行元に達しないと述べる。`f n ≡ x`{.Agda} なら、`e`{.Agda} に沿って移した降下の仮定により `f (suc n)`{.Agda} は `x`{.Agda} より下にあり、添字 `suc n`{.Agda} での `ih`{.Agda} が矛盾を与える。
+帰納法の段階では、`ih`{.Agda} は、どの添字も `x`{.Agda} の前者に達しないと述べる。`f n ≡ x`{.Agda} なら、`e`{.Agda} に沿って移した降下の仮定により `f (suc n)`{.Agda} は `x`{.Agda} より下にあり、添字 `suc n`{.Agda} での `ih`{.Agda} が矛盾を与える。
 <!--/-->
 
 ```agda

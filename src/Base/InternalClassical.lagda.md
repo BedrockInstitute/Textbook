@@ -188,7 +188,7 @@ Case distinction can also produce types and structures, because the sheaves them
 <!--en-->
 The gluing in `𝔅`{.Agda} is the dependent function type over the dense proposition, and univalence turns the required equivalences of types into paths. The module below fixes the two levels.
 <!--zh-->
-`𝔅`{.Agda} 中的粘合就是稠密命题上的依值函数类型，单值性把所需的类型等价变成路径。下面的模块固定两个层级。
+`𝔅`{.Agda} 中的粘合就是稠密命题上的依值函数类型，泛等性把所需的类型等价变成路径。下面的模块固定两个层级。
 <!--ja-->
 `𝔅`{.Agda} での貼り合わせは稠密命題上の依存関数型であり、一価性が必要な型同値をパスに変える。次のモジュールは二つのレベルを固定する。
 <!--/-->
@@ -217,7 +217,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Lemma** (`glue𝔅-β`{.Agda}) Gluing and then restricting returns the family. At a proof `p`{.Agda}, the domain `⟨ P ⟩`{.Agda} is contractible, so `Π-contractDom`{.Agda} gives an equivalence from the glued type to `F p .fst`{.Agda}; univalence makes it a path, and `Σ≡Prop`{.Agda} ignores the sheaf proofs.
 <!--zh-->
-**引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；单值性把它变成路径，`Σ≡Prop`{.Agda} 则忽略层性的证明。
+**引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略层性的证明。
 <!--ja-->
 **補題** (`glue𝔅-β`{.Agda}) 貼り合わせてから制限すると、元の族に戻る。証明 `p`{.Agda} では定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。一価性がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
 <!--/-->
@@ -233,7 +233,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Lemma** (`glue𝔅-const`{.Agda}) Gluing a constant family returns its value. For a sheaf `Y`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence by assumption, and its inverse, made a path by univalence, identifies the glued type with `Y`{.Agda}.
 <!--zh-->
-**引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对层 `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经单值性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
+**引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对层 `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经泛等性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
 <!--ja-->
 **補題** (`glue𝔅-const`{.Agda}) 定値の族を貼り合わせると、その値に戻る。層 `Y`{.Agda} では、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像は仮定により同値であり、その逆を一価性でパスにすると、貼り合わせた型が `Y`{.Agda} と同一視される。
 <!--/-->
@@ -605,7 +605,7 @@ isEssSmall {ℓ} A = Σ[ X ∶ Type ℓ ] (X ≃ A)
 <!--en-->
 **Lemma** (`isPropIsEssSmall`{.Agda}) Being essentially small is a proposition. Two small copies are equivalent through `A`{.Agda}; univalence turns that equivalence into a path, and `ua→`{.Agda} shows that the two equivalences to `A`{.Agda} agree along it.
 <!--zh-->
-**引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题。两个小副本经由 `A`{.Agda} 等价；单值性把这个等价变成路径，`ua→`{.Agda} 则说明两个到 `A`{.Agda} 的等价沿这条路径一致。
+**引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题。两个小副本经由 `A`{.Agda} 等价；泛等性把这个等价变成路径，`ua→`{.Agda} 则说明两个到 `A`{.Agda} 的等价沿这条路径一致。
 <!--ja-->
 **補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。二つの小さな複製は `A`{.Agda} を通して同値である。一価性がその同値をパスに変え、`ua→`{.Agda} は `A`{.Agda} への二つの同値がそのパスに沿って一致することを示す。
 <!--/-->

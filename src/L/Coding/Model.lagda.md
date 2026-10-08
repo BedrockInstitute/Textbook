@@ -802,9 +802,9 @@ prʟ-fst : (a b : S) → (prʟ a b) .fst ≡ pr (a .fst) (b .fst)
 <!--en-->
 **Proof** The outer projection gives the pair of the two projections, by `pairʟ-fst`{.Agda}. The first component projects to the unordered pair of `a .fst`{.Agda} with itself, which `pair-singleton`{.Agda} collapses to the singleton of `a .fst`{.Agda}. The result is `pr (a .fst) (b .fst)`{.Agda}. Every code will be projected through this equation.
 <!--zh-->
-**证明** 外层的投影由 `pairʟ-fst`{.Agda} 给出两个投影的对。第一个分量投影为 `a .fst`{.Agda} 与自身的无序对，`pair-singleton`{.Agda} 把它塌缩成 `a .fst`{.Agda} 的单点集。结果是 `pr (a .fst) (b .fst)`{.Agda}。每个码都要经由这个等式来投影。
+**证明** 外层的投影由 `pairʟ-fst`{.Agda} 给出两个投影的对。第一个分量投影为 `a .fst`{.Agda} 与自身的无序对，`pair-singleton`{.Agda} 把它塌缩成 `a .fst`{.Agda} 的单元素集。结果是 `pr (a .fst) (b .fst)`{.Agda}。每个码都要经由这个等式来投影。
 <!--ja-->
-**証明** 外側の射影は `pairʟ-fst`{.Agda} により二つの射影の対を与える。第一成分は `a .fst`{.Agda} とそれ自身の非順序対に射影され、`pair-singleton`{.Agda} がそれを `a .fst`{.Agda} の単集合に畳む。結果は `pr (a .fst) (b .fst)`{.Agda} である。すべての符号はこの等式を通して射影される。
+**証明** 外側の射影は `pairʟ-fst`{.Agda} により二つの射影の対を与える。第一成分は `a .fst`{.Agda} とそれ自身の非順序対に射影され、`pair-singleton`{.Agda} がそれを `a .fst`{.Agda} の一元集合に畳む。結果は `pr (a .fst) (b .fst)`{.Agda} である。すべての符号はこの等式を通して射影される。
 <!--/-->
 
 ```agda

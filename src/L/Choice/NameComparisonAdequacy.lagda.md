@@ -92,7 +92,7 @@ We first fix the structure in which the formulas are interpreted and a few tools
 <!--zh-->
 我们先固定解释公式的结构和几件处理向量的工具；然后固定一个可构造集合 `A`{.Agda} 及其元素上的良序，说明参数向量如何在元语言与环境之间往返，定义填充指称子句的见证，并证明 `NameAt`{.Agda} 的充分性；最小名字与一步比较随之而来。`S`{.Agda} 的元素是层级 `V♯`{.Agda} 中的一个集合，连同它可构造的证明，环境就是这类元素的向量。对其中两个元素，`x ∈ˢ y`{.Agda} 是「在可构造结构中 `x`{.Agda} 属于 `y`{.Agda}」这一零化命题。关系 `_∈ᵗ_`{.Agda} 是层级自身的成员关系，作为底层集合之间的类型陈述；下文传输与比较成员关系时，用的就是这一形式。
 <!--ja-->
-まず、論理式を解釈する構造と、ベクトルを扱う道具をいくつか固定する。次に、構成可能集合 `A`{.Agda} とその要素の整列順序を固定し、パラメータのベクトルがメタ言語と環境のあいだをどう行き来するかを示し、指示対象の節を満たす証人を定義して、`NameAt`{.Agda} の妥当性を証明する。最小の名前と一回の比較の段階はそこから導かれる。`S`{.Agda} の要素は、階層 `V♯`{.Agda} の集合と、それが構成可能であることの証明の組であり、環境はこの種の要素のベクトルである。その二つの要素について、`x ∈ˢ y`{.Agda} は、構成可能な構造で `x`{.Agda} が `y`{.Agda} に属するという零化命題である。関係 `_∈ᵗ_`{.Agda} は階層そのものの所属を、基礎となる集合の間の型として述べたものである。以下で所属を輸送したり比較したりするときは、この形を用いる。
+まず、論理式を解釈する構造と、ベクトルを扱う道具をいくつか固定する。次に、構成可能集合 `A`{.Agda} とその要素の整列順序を固定し、パラメータのベクトルがメタ言語と環境のあいだをどう行き来するかを示し、表示の節を満たす証人を定義して、`NameAt`{.Agda} の妥当性を証明する。最小の名前と一回の比較の段階はそこから導かれる。`S`{.Agda} の要素は、階層 `V♯`{.Agda} の集合と、それが構成可能であることの証明の組であり、環境はこの種の要素のベクトルである。その二つの要素について、`x ∈ˢ y`{.Agda} は、構成可能な構造で `x`{.Agda} が `y`{.Agda} に属するという零化命題である。関係 `_∈ᵗ_`{.Agda} は階層そのものの所属を、基礎となる集合の間の型として述べたものである。以下で所属を輸送したり比較したりするときは、この形を用いる。
 <!--/-->
 
 ```agda
@@ -139,7 +139,7 @@ The step formula `StepAt`{.Agda} binds six witnesses before it compares anything
 <!--zh-->
 步进公式 `StepAt`{.Agda} 在作任何比较之前先绑定六个见证：第一个名字的码、元数数码和参数图，以及第二个名字的同样三项数据。每个见证都压在环境的最前端，所以在最后一个约束子之下，环境为 `p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ`{.Agda}，六项数据按绑定的先后依次位于位置 5、4、3、2、1、0。我们把这些位置一次性命名，使后文的每次使用都与约束子对齐。第一个名字的码、元数与图分别位于 `s6a`{.Agda}、`a6a`{.Agda} 与 `e6a`{.Agda}。
 <!--ja-->
-ステップの論理式 `StepAt`{.Agda} は、何かを比較する前に六つの証人を束縛する。第一の名前のコード、アリティの数項、パラメータのグラフと、第二の名前の同じ三つのデータである。各証人は環境の先頭に積まれるので、最後の束縛子の下では環境は `p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ`{.Agda} となり、六つのデータは束縛された順に位置 5、4、3、2、1、0 にある。これらの位置に一度だけ名前を付け、以後のすべての使用が束縛子と揃うようにする。第一の名前のコード、アリティ、グラフは `s6a`{.Agda}、`a6a`{.Agda}、`e6a`{.Agda} にある。
+ステップの論理式 `StepAt`{.Agda} は、何かを比較する前に六つの証人を束縛する。第一の名前の符号、アリティの数項、パラメータのグラフと、第二の名前の同じ三つのデータである。各証人は環境の先頭に積まれるので、最後の束縛子の下では環境は `p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ`{.Agda} となり、六つのデータは束縛された順に位置 5、4、3、2、1、0 にある。これらの位置に一度だけ名前を付け、以後のすべての使用が束縛子と揃うようにする。第一の名前の符号、アリティ、グラフは `s6a`{.Agda}、`a6a`{.Agda}、`e6a`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -156,7 +156,7 @@ The code, arity and graph of the second name lie at `s6b`{.Agda}, `a6b`{.Agda} a
 <!--zh-->
 第二个名字的码、元数与图位于 `s6b`{.Agda}、`a6b`{.Agda} 与 `e6b`{.Agda}，即位置 2、1 与 0。
 <!--ja-->
-第二の名前のコード、アリティ、グラフは `s6b`{.Agda}、`a6b`{.Agda}、`e6b`{.Agda}、すなわち位置 2、1、0 にある。
+第二の名前の符号、アリティ、グラフは `s6b`{.Agda}、`a6b`{.Agda}、`e6b`{.Agda}、すなわち位置 2、1、0 にある。
 <!--/-->
 
 ```agda
@@ -271,7 +271,7 @@ A name is a dependent triple `Name`{.Agda}: an arity `k`{.Agda}, a parameter-fre
 <!--zh-->
 名字是依值三元组 `Name`{.Agda}：元数 `k`{.Agda}、带有 `suc k`{.Agda} 个变元位置的无参公式，以及恰由 `A`{.Agda} 的 `k`{.Agda} 个元素组成的向量，分别由 `arity`{.Agda}、`formula`{.Agda} 与 `params`{.Agda} 读出。它的码 `codeOf`{.Agda} 取自公式。它的指称 `denote`{.Agda} 是该公式在这些参数下从 `A`{.Agda} 中界定出的子集，其中 `environment t m`{.Agda} 是把候选元素 `m`{.Agda} 放在 `t`{.Agda} 的参数之前所得的环境。序 `_≺ₙ_`{.Agda} 先用 `limitOrder`{.Agda} 比较码，再按自然数的序比较元数，最后用 `w`{.Agda} 按字典序比较参数向量。
 <!--ja-->
-名前は依存的な三つ組 `Name`{.Agda} である。アリティ `k`{.Agda}、`suc k`{.Agda} 個の変数位置をもつ無パラメータ論理式、`A`{.Agda} の要素をちょうど `k`{.Agda} 個並べたベクトルからなり、それぞれ `arity`{.Agda}、`formula`{.Agda}、`params`{.Agda} で読み出される。コード `codeOf`{.Agda} は論理式から得られる。指示対象 `denote`{.Agda} は、そのパラメータのもとで論理式が `A`{.Agda} から切り出す部分集合で、ここで `environment t m`{.Agda} は候補の要素 `m`{.Agda} を `t`{.Agda} のパラメータの前に置いた環境である。順序 `_≺ₙ_`{.Agda} は、まずコードを `limitOrder`{.Agda} で比較し、次にアリティを自然数の順序で比較し、最後にパラメータのベクトルを `w`{.Agda} によって辞書式に比較する。
+名前は依存的な三つ組 `Name`{.Agda} である。アリティ `k`{.Agda}、`suc k`{.Agda} 個の変数位置をもつ無パラメータ論理式、`A`{.Agda} の要素をちょうど `k`{.Agda} 個並べたベクトルからなり、それぞれ `arity`{.Agda}、`formula`{.Agda}、`params`{.Agda} で読み出される。符号 `codeOf`{.Agda} は論理式から得られる。表示 `denote`{.Agda} は、そのパラメータのもとで論理式が `A`{.Agda} から切り出す部分集合で、ここで `environment t m`{.Agda} は候補の要素 `m`{.Agda} を `t`{.Agda} のパラメータの前に置いた環境である。順序 `_≺ₙ_`{.Agda} は、まず符号を `limitOrder`{.Agda} で比較し、次にアリティを自然数の順序で比較し、最後にパラメータのベクトルを `w`{.Agda} によって辞書式に比較する。
 <!--/-->
 
 ```agda
@@ -451,7 +451,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--zh-->
 指称子句 `DenoteBody`{.Agda} 自带四个存在见证，它们不同于 `NameAt`{.Agda} 的四个合取项：一个扩张环境、它的长度数码、码集中的一个键，以及一致满足关系表在该键处的取值。对名字 `t`{.Agda} 和候选元素 `m`{.Agda}，我们把四者都构造出来。每个构造都用 `opaque`{.Agda} 封存，因此在它之外只能使用随后证明的等式，后文的论证不会依赖见证是如何构造的。
 <!--ja-->
-指示対象の節 `DenoteBody`{.Agda} は、`NameAt`{.Agda} の四つの連言肢とは別に、四つの存在証人をもつ。拡張された環境、その長さの数項、コード集合の鍵、その鍵における統一充足関係表の値である。名前 `t`{.Agda} と候補の要素 `m`{.Agda} に対し、この四つをすべて構成する。各構成は `opaque`{.Agda} で封じられ、その外では次に証明する等式だけが使える。そのため、後の議論は証人の作り方に依存しない。
+表示の節 `DenoteBody`{.Agda} は、`NameAt`{.Agda} の四つの連言肢とは別に、四つの存在証人をもつ。拡張された環境、その長さの数項、符号集合の鍵、その鍵における統一充足関係表の値である。名前 `t`{.Agda} と候補の要素 `m`{.Agda} に対し、この四つをすべて構成する。各構成は `opaque`{.Agda} で封じられ、その外では次に証明する等式だけが使える。そのため、後の議論は証人の作り方に依存しない。
 <!--/-->
 
 <!--en-->
@@ -495,7 +495,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--ja-->
 **構成** (`numAt`{.Agda} `numAt-fst`{.Agda})
 
-- `numAt`{.Agda} は第二の証人である。自然数 `j`{.Agda} に対し、`numAt j`{.Agda} は、フォン・ノイマンの数項 `# j`{.Agda} とその構成可能性の証明 `numL j`{.Agda} によってそれを表す。指示対象の議論はこれを `suc (arity t)`{.Agda} で使う。これは拡張された環境の長さであり、候補の要素に一つ、パラメータに `arity t`{.Agda} 個の位置がある。
+- `numAt`{.Agda} は第二の証人である。自然数 `j`{.Agda} に対し、`numAt j`{.Agda} は、フォン・ノイマンの数項 `# j`{.Agda} とその構成可能性の証明 `numL j`{.Agda} によってそれを表す。表示の議論はこれを `suc (arity t)`{.Agda} で使う。これは拡張された環境の長さであり、候補の要素に一つ、パラメータに `arity t`{.Agda} 個の位置がある。
 - `numAt-fst`{.Agda} は、`numAt j`{.Agda} の基礎集合が `# j`{.Agda} であることを `refl`{.Agda} で述べる。メタ言語での拡張ベクトルの長さと、`domAt`{.Agda} が見る数項を結び付ける。
 <!--/-->
 
@@ -525,7 +525,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--zh-->
 **引理** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} 的底层集合是码集接口的键 `keyS Aʟ (embed (formula t))`{.Agda}。因此后文的论证可以使用包装好的元素，同时对 `keyS`{.Agda} 给出的具体有序对作推理。证明是 `keyIn≡`{.Agda}。
 <!--ja-->
-**補題** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} の基礎集合は、コード集合のインターフェースの鍵 `keyS Aʟ (embed (formula t))`{.Agda} である。したがって後の議論は、まとめられた要素を使いながら、`keyS`{.Agda} が与える具体的な順序対について推論できる。証明は `keyIn≡`{.Agda} である。
+**補題** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} の基礎集合は、符号集合のインターフェースの鍵 `keyS Aʟ (embed (formula t))`{.Agda} である。したがって後の議論は、まとめられた要素を使いながら、`keyS`{.Agda} が与える具体的な順序対について推論できる。証明は `keyIn≡`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -539,7 +539,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--zh-->
 **引理** (`keyAt-∈`{.Agda}) 键 `keyAt t`{.Agda} 属于 `AllCodes Aʟ`{.Agda}。这是语义上的要求：满足关系图在真实公式的键处取预期的值，而在码集之外的行为并无规定。因此正是 `keyAt-∈`{.Agda} 使表在 `keyAt t`{.Agda} 处的取值可以读作 `t`{.Agda} 的公式的满足关系。
 <!--ja-->
-**補題** (`keyAt-∈`{.Agda}) 鍵 `keyAt t`{.Agda} は `AllCodes Aʟ`{.Agda} に属する。これは意味論上の要請である。充足関係のグラフは、真正な論理式の鍵では意図した値をとるが、コード集合の外での振る舞いは定まらない。したがって、表の `keyAt t`{.Agda} における値を `t`{.Agda} の論理式の充足として読めるのは、`keyAt-∈`{.Agda} のおかげである。
+**補題** (`keyAt-∈`{.Agda}) 鍵 `keyAt t`{.Agda} は `AllCodes Aʟ`{.Agda} に属する。これは意味論上の要請である。充足関係のグラフは、真正な論理式の鍵では意図した値をとるが、符号集合の外での振る舞いは定まらない。したがって、表の `keyAt t`{.Agda} における値を `t`{.Agda} の論理式の充足として読めるのは、`keyAt-∈`{.Agda} のおかげである。
 <!--/-->
 
 ```agda
@@ -594,7 +594,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--zh-->
 **引理** (`valOf-sat`{.Agda}) 在同样的假设下，底层集合是赋值 `δ`{.Agda} 的图的元素 `z`{.Agda}，属于 `valOf x x∈`{.Agda}，当且仅当 `δ`{.Agda} 在模型中满足 `ψ`{.Agda}。这是表的定律 `val-sat`{.Agda} 针对封存后的 `valOf`{.Agda} 的形式，指称论证会在两个方向上使用它。
 <!--ja-->
-**補題** (`valOf-sat`{.Agda}) 同じ仮定のもとで、基礎集合が割り当て `δ`{.Agda} のグラフである要素 `z`{.Agda} が `valOf x x∈`{.Agda} に属することは、`δ`{.Agda} がモデルで `ψ`{.Agda} を満たすことと同値である。これは表の法則 `val-sat`{.Agda} を封じられた `valOf`{.Agda} について述べたものであり、指示対象の議論はこれを両方の向きに読む。
+**補題** (`valOf-sat`{.Agda}) 同じ仮定のもとで、基礎集合が割り当て `δ`{.Agda} のグラフである要素 `z`{.Agda} が `valOf x x∈`{.Agda} に属することは、`δ`{.Agda} がモデルで `ψ`{.Agda} を満たすことと同値である。これは表の法則 `val-sat`{.Agda} を封じられた `valOf`{.Agda} について述べたものであり、表示の議論はこれを両方の向きに読む。
 <!--/-->
 
 ```agda
@@ -622,8 +622,8 @@ Together `envAt`{.Agda}, `numAt`{.Agda}, `keyAt`{.Agda} and `valAt`{.Agda} are t
 <!--ja-->
 **構成** (`valAt`{.Agda} `valAt-val`{.Agda})
 
-- `valAt`{.Agda} は第四の証人である。`valAt t`{.Agda} は鍵 `keyAt t`{.Agda} における表の値であり、コード集合への所属の証明 `keyAt-∈ t`{.Agda} を使う。
-- `valAt-val`{.Agda} は、`valAt t`{.Agda} がこの参照に等しいことを述べ、`refl`{.Agda} で成り立つ。この等式を明示しておくと、指示対象の議論は、封じられた第四の証人と `valOf`{.Agda} に関する一般の法則とのあいだを行き来できる。
+- `valAt`{.Agda} は第四の証人である。`valAt t`{.Agda} は鍵 `keyAt t`{.Agda} における表の値であり、符号集合への所属の証明 `keyAt-∈ t`{.Agda} を使う。
+- `valAt-val`{.Agda} は、`valAt t`{.Agda} がこの参照に等しいことを述べ、`refl`{.Agda} で成り立つ。この等式を明示しておくと、表示の議論は、封じられた第四の証人と `valOf`{.Agda} に関する一般の法則とのあいだを行き来できる。
 
 `envAt`{.Agda}、`numAt`{.Agda}、`keyAt`{.Agda}、`valAt`{.Agda} は合わせて、`DenoteOf`{.Agda} が束縛する証人である。
 <!--/-->
@@ -674,7 +674,7 @@ To compare the key of a name's formula with the key used by the table, first obs
 <!--zh-->
 **引理** (`keyCode`{.Agda}) 对有 `m`{.Agda} 个变元位置的公式 `χ`{.Agda}，`embed χ`{.Agda} 的表键，是数码 `# m`{.Agda} 与 `limitCode χ`{.Agda} 的底层集合所成的有序对。键把变元位置的个数与公式的码配成对；由 `sameEmbed`{.Agda}，这个码就是 `embed χ`{.Agda} 的码，证明是配对运算沿 `sameEmbed`{.Agda} 的同余。对名字而言，`m`{.Agda} 取 `suc (arity t)`{.Agda}，这个等式使表键与「长度数码和公式码所成的对」对齐。
 <!--ja-->
-**補題** (`keyCode`{.Agda}) `m`{.Agda} 個の変数位置をもつ論理式 `χ`{.Agda} について、`embed χ`{.Agda} の表の鍵は、数項 `# m`{.Agda} と `limitCode χ`{.Agda} の基礎集合の順序対である。鍵は変数位置の個数と論理式のコードを組にしたものである。`sameEmbed`{.Agda} により、このコードは `embed χ`{.Agda} のコードであり、証明は `sameEmbed`{.Agda} に沿った対の構成の合同性である。名前については `m`{.Agda} が `suc (arity t)`{.Agda} であり、この等式が、表の鍵を、長さの数項と論理式のコードの対に揃える。
+**補題** (`keyCode`{.Agda}) `m`{.Agda} 個の変数位置をもつ論理式 `χ`{.Agda} について、`embed χ`{.Agda} の表の鍵は、数項 `# m`{.Agda} と `limitCode χ`{.Agda} の基礎集合の順序対である。鍵は変数位置の個数と論理式の符号を組にしたものである。`sameEmbed`{.Agda} により、この符号は `embed χ`{.Agda} の符号であり、証明は `sameEmbed`{.Agda} に沿った対の構成の合同性である。名前については `m`{.Agda} が `suc (arity t)`{.Agda} であり、この等式が、表の鍵を、長さの数項と論理式の符号の対に揃える。
 <!--/-->
 
 ```agda
@@ -755,7 +755,7 @@ The denotation clause of `NameAt`{.Agda} is the formula `DenoteBody`{.Agda}. A s
 <!--zh-->
 `NameAt`{.Agda} 的指称子句是公式 `DenoteBody`{.Agda}。集合 `z`{.Agda} 满足它，当且仅当 `z`{.Agda} 属于载体，并且存在四个见证。第一个是用 `z`{.Agda} 扩张参数图所得的扩张环境 `c`{.Agda}。第二个是数码 `k`{.Agda}，它是 `c`{.Agda} 的长度。第三个是码集中的一个键，它是 `k`{.Agda} 与码 `s`{.Agda} 所成的有序对。第四个是满足关系图在该键处的取值 `v`{.Agda}，并且 `c`{.Agda} 属于 `v`{.Agda}。类型 `DenoteOf`{.Agda} 收集这四个见证以及联系它们的六个条件，`DenoteBody-in`{.Agda} 与 `DenoteBody-out`{.Agda} 在它与 `DenoteBody`{.Agda} 的满足关系之间互相转换，其中后一个方向返回层化存在量化。
 <!--ja-->
-`NameAt`{.Agda} の指示対象の節は論理式 `DenoteBody`{.Agda} である。集合 `z`{.Agda} がこれを満たすのは、`z`{.Agda} が台に属し、四つの証人があるときである。第一は、パラメータのグラフを `z`{.Agda} で拡張した環境 `c`{.Agda}。第二は、`c`{.Agda} の長さである数項 `k`{.Agda}。第三は、`k`{.Agda} とコード `s`{.Agda} の対であるコード集合の鍵。第四は、その鍵における充足関係グラフの値 `v`{.Agda} で、`c`{.Agda} は `v`{.Agda} に属さなければならない。型 `DenoteOf`{.Agda} はこの四つの証人とそれらを結ぶ六つの条件をまとめ、`DenoteBody-in`{.Agda} と `DenoteBody-out`{.Agda} がそれと `DenoteBody`{.Agda} の充足とのあいだを移す。後者の向きは層化存在量化を返す。
+`NameAt`{.Agda} の表示の節は論理式 `DenoteBody`{.Agda} である。集合 `z`{.Agda} がこれを満たすのは、`z`{.Agda} が台に属し、四つの証人があるときである。第一は、パラメータのグラフを `z`{.Agda} で拡張した環境 `c`{.Agda}。第二は、`c`{.Agda} の長さである数項 `k`{.Agda}。第三は、`k`{.Agda} と符号 `s`{.Agda} の対である符号集合の鍵。第四は、その鍵における充足関係グラフの値 `v`{.Agda} で、`c`{.Agda} は `v`{.Agda} に属さなければならない。型 `DenoteOf`{.Agda} はこの四つの証人とそれらを結ぶ六つの条件をまとめ、`DenoteBody-in`{.Agda} と `DenoteBody-out`{.Agda} がそれと `DenoteBody`{.Agda} の充足とのあいだを移す。後者の向きは層化存在量化を返す。
 <!--/-->
 
 <!--en-->
@@ -763,7 +763,7 @@ The module `Named`{.Agda} compares the positions of `NameAt`{.Agda} with one nam
 <!--zh-->
 模块 `Named`{.Agda} 把 `NameAt`{.Agda} 的各个位置与一个名字 `t`{.Agda} 作比较。这些位置是：载体 `B`{.Agda}，载体的码集 `C`{.Agda} 与空字母表的码集 `C₀`{.Agda}，码 `s`{.Agda}，元数 `a`{.Agda}，参数图 `e`{.Agda} 以及指称 `d`{.Agda}。等式 `qB`{.Agda} 把 `B`{.Agda} 处的整个元素 (包括证明) 等同于 `Aʟ`{.Agda}，而 `qC`{.Agda} 与 `q₀`{.Agda} 只等同底层集合。这个区别由用法决定：下文的公式以 `B`{.Agda} 处元素的成员为类型的基础，而码集的成员关系只观察底层集合。
 <!--ja-->
-モジュール `Named`{.Agda} は、`NameAt`{.Agda} の各位置を一つの名前 `t`{.Agda} と比べる。位置は、台 `B`{.Agda}、台のコード集合 `C`{.Agda} と空アルファベットのコード集合 `C₀`{.Agda}、コード `s`{.Agda}、アリティ `a`{.Agda}、パラメータのグラフ `e`{.Agda}、指示対象 `d`{.Agda} である。等式 `qB`{.Agda} は `B`{.Agda} の要素全体を証明も含めて `Aʟ`{.Agda} と同一視し、`qC`{.Agda} と `q₀`{.Agda} は基礎集合だけを同一視する。この違いは使い方から決まる。以下の論理式の型は `B`{.Agda} の要素のメンバーを基にしており、コード集合への所属は基礎集合だけを観察するからである。
+モジュール `Named`{.Agda} は、`NameAt`{.Agda} の各位置を一つの名前 `t`{.Agda} と比べる。位置は、台 `B`{.Agda}、台の符号集合 `C`{.Agda} と空アルファベットの符号集合 `C₀`{.Agda}、符号 `s`{.Agda}、アリティ `a`{.Agda}、パラメータのグラフ `e`{.Agda}、表示 `d`{.Agda} である。等式 `qB`{.Agda} は `B`{.Agda} の要素全体を証明も含めて `Aʟ`{.Agda} と同一視し、`qC`{.Agda} と `q₀`{.Agda} は基礎集合だけを同一視する。この違いは使い方から決まる。以下の論理式の型は `B`{.Agda} の要素のメンバーを基にしており、符号集合への所属は基礎集合だけを観察するからである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -864,7 +864,7 @@ The dependence on the carrier is isolated in `Fo`{.Agda}. For an element `X`{.Ag
 <!--zh-->
 **定义** (`Data`{.Agda}) 对名字 `t`{.Agda}，`Data t`{.Agda} 记录各位置表示它所依据的四个等式。位置 `s`{.Agda} 存放 `t`{.Agda} 的码，位置 `a`{.Agda} 存放数码 `# (arity t)`{.Agda}，位置 `e`{.Agda} 存放参数的图 `env (pfam t)`{.Agda}，位置 `d`{.Agda} 存放 `denote t`{.Agda}。这四个等式对应 `NameAt`{.Agda} 的四个合取项。
 <!--ja-->
-**定義** (`Data`{.Agda}) 名前 `t`{.Agda} について、`Data t`{.Agda} は、各位置がそれを表すための四つの等式を記録する。位置 `s`{.Agda} には `t`{.Agda} のコード、位置 `a`{.Agda} には数項 `# (arity t)`{.Agda}、位置 `e`{.Agda} にはパラメータのグラフ `env (pfam t)`{.Agda}、位置 `d`{.Agda} には `denote t`{.Agda} がある。これらの等式は `NameAt`{.Agda} の四つの連言肢に対応する。
+**定義** (`Data`{.Agda}) 名前 `t`{.Agda} について、`Data t`{.Agda} は、各位置がそれを表すための四つの等式を記録する。位置 `s`{.Agda} には `t`{.Agda} の符号、位置 `a`{.Agda} には数項 `# (arity t)`{.Agda}、位置 `e`{.Agda} にはパラメータのグラフ `env (pfam t)`{.Agda}、位置 `d`{.Agda} には `denote t`{.Agda} がある。これらの等式は `NameAt`{.Agda} の四つの連言肢に対応する。
 <!--/-->
 
 ```agda
@@ -880,7 +880,7 @@ To compare the denotation clause with `denote t`{.Agda}, the module `Body`{.Agda
 <!--zh-->
 为了把指称子句与 `denote t`{.Agda} 作比较，模块 `Body`{.Agda} 固定 `t`{.Agda} 和 `Data t`{.Agda} 的前三个等式：码的 `qs`{.Agda}、元数的 `qa`{.Agda} 与参数图的 `qe`{.Agda}。它的结论把属于 `denote t`{.Agda} 与 `DenoteOf`{.Agda} 的各个见证联系起来。关于 `d`{.Agda} 的第四个等式，要到把它们装配成 `NameAt`{.Agda} 时才用到。
 <!--ja-->
-指示対象の節を `denote t`{.Agda} と比べるために、モジュール `Body`{.Agda} は `t`{.Agda} と `Data t`{.Agda} の最初の三つの等式、すなわちコードの `qs`{.Agda}、アリティの `qa`{.Agda}、パラメータのグラフの `qe`{.Agda} を固定する。その結果は、`denote t`{.Agda} への所属を `DenoteOf`{.Agda} の証人に結び付ける。`d`{.Agda} についての第四の等式は、それらを `NameAt`{.Agda} に組み立てるときにだけ使う。
+表示の節を `denote t`{.Agda} と比べるために、モジュール `Body`{.Agda} は `t`{.Agda} と `Data t`{.Agda} の最初の三つの等式、すなわち符号の `qs`{.Agda}、アリティの `qa`{.Agda}、パラメータのグラフの `qe`{.Agda} を固定する。その結果は、`denote t`{.Agda} への所属を `DenoteOf`{.Agda} の証人に結び付ける。`d`{.Agda} についての第四の等式は、それらを `NameAt`{.Agda} に組み立てるときにだけ使う。
 <!--/-->
 
 ```agda
@@ -921,7 +921,7 @@ The parameters of a name lie in the small type `⟪ A ⟫`{.Agda}. Mapping `NM.D
 <!--zh-->
 **引理** (`qkey`{.Agda}) `t`{.Agda} 的公式的键，是长度数码与位置 `s`{.Agda} 处的码所成的有序对。
 <!--ja-->
-**補題** (`qkey`{.Agda}) `t`{.Agda} の論理式の鍵は、長さの数項と位置 `s`{.Agda} のコードの順序対である。
+**補題** (`qkey`{.Agda}) `t`{.Agda} の論理式の鍵は、長さの数項と位置 `s`{.Agda} の符号の順序対である。
 <!--/-->
 
 ```agda
@@ -934,7 +934,7 @@ The parameters of a name lie in the small type `⟪ A ⟫`{.Agda}. Mapping `NM.D
 <!--zh-->
 **证明** 从封存的键出发。`keyAt-fst`{.Agda} 显露码集的键，`keyCode`{.Agda} 把它算作 `# (suc (arity t))`{.Agda} 与公式码所成的有序对。等式 `qs`{.Agda} 把码换成位置 `s`{.Agda} 处的集合。最后一步同余反向使用 `numAt-fst`{.Agda}，把数码换成 `numAt (suc (arity t))`{.Agda} 的底层集合，这正是 `DenoteOf`{.Agda} 所要求的形式。
 <!--ja-->
-**証明** 封じられた鍵から始める。`keyAt-fst`{.Agda} がコード集合の鍵を露わにし、`keyCode`{.Agda} がそれを `# (suc (arity t))`{.Agda} と論理式のコードの対として計算する。等式 `qs`{.Agda} がコードを位置 `s`{.Agda} の集合に置き換える。最後の合同では `numAt-fst`{.Agda} を逆向きに使い、数項を `numAt (suc (arity t))`{.Agda} の基礎集合に置き換える。これが `DenoteOf`{.Agda} の求める形である。
+**証明** 封じられた鍵から始める。`keyAt-fst`{.Agda} が符号集合の鍵を露わにし、`keyCode`{.Agda} がそれを `# (suc (arity t))`{.Agda} と論理式の符号の対として計算する。等式 `qs`{.Agda} が符号を位置 `s`{.Agda} の集合に置き換える。最後の合同では `numAt-fst`{.Agda} を逆向きに使い、数項を `numAt (suc (arity t))`{.Agda} の基礎集合に置き換える。これが `DenoteOf`{.Agda} の求める形である。
 <!--/-->
 
 ```agda
@@ -1019,7 +1019,7 @@ The third condition places the chosen key in the code set. The lemma `keyAt-∈`
 <!--zh-->
 第三个条件把所选的键放进码集。引理 `keyAt-∈`{.Agda} 给出属于 `AllCodes Aʟ`{.Agda} 的证明，等式 `qC`{.Agda} 把它传输到 `C`{.Agda} 处存放的集合。第四个条件就是等式 `qkey`{.Agda}。
 <!--ja-->
-第三の条件は、選んだ鍵をコード集合に置く。補題 `keyAt-∈`{.Agda} が `AllCodes Aʟ`{.Agda} への所属を与え、等式 `qC`{.Agda} がそれを `C`{.Agda} に保存された集合へ輸送する。第四の条件は等式 `qkey`{.Agda} である。
+第三の条件は、選んだ鍵を符号集合に置く。補題 `keyAt-∈`{.Agda} が `AllCodes Aʟ`{.Agda} への所属を与え、等式 `qC`{.Agda} がそれを `C`{.Agda} に保存された集合へ輸送する。第四の条件は等式 `qkey`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1102,7 +1102,7 @@ The table law `valOf-sat`{.Agda}, read backwards because the proof starts from s
 <!--zh-->
 表的定律 `valOf-sat`{.Agda} 因证明从满足关系出发而反向使用，它把这个满足关系等同于 `envAt t m`{.Agda} 属于表在 `keyAt t`{.Agda} 处的取值。可见属于指称恰好提供了一致满足关系表所记录的语义事实。这就完成了 `denote-fill`{.Agda}：四个见证与六个条件，都来自 `t`{.Agda} 的数据以及所假设的属于其指称的关系。
 <!--ja-->
-表の法則 `valOf-sat`{.Agda} は、証明が充足から始まるので逆向きに読まれ、その充足を、`envAt t m`{.Agda} が `keyAt t`{.Agda} における表の値に属することと同一視する。こうして指示対象への所属は、統一表が記録している意味論的な事実をちょうど供給する。これで `denote-fill`{.Agda} が完成する。四つの証人と六つの条件は、すべて `t`{.Agda} のデータと、その指示対象への所属の仮定から得られた。
+表の法則 `valOf-sat`{.Agda} は、証明が充足から始まるので逆向きに読まれ、その充足を、`envAt t m`{.Agda} が `keyAt t`{.Agda} における表の値に属することと同一視する。こうして表示への所属は、統一表が記録している意味論的な事実をちょうど供給する。これで `denote-fill`{.Agda} が完成する。四つの証人と六つの条件は、すべて `t`{.Agda} のデータと、その表示への所属の仮定から得られた。
 <!--/-->
 
 ```agda
@@ -1173,7 +1173,7 @@ The condition `hp`{.Agda} says that the key is the pair of the numeral `k`{.Agda
 <!--zh-->
 条件 `hp`{.Agda} 说明键是数码 `k`{.Agda} 与位置 `s`{.Agda} 处的码所成的有序对。用 `qk`{.Agda} 改写第一分量、用 `qs`{.Agda} 改写第二分量，得到 `# (suc (arity t))`{.Agda} 与公式码所成的对。然后反向使用 `keyCode (formula t)`{.Agda}，把这个对认作 `embed (formula t)`{.Agda} 的键。结果 `qkey'`{.Agda} 把任意的键等同于真实的键。
 <!--ja-->
-条件 `hp`{.Agda} は、鍵が数項 `k`{.Agda} と位置 `s`{.Agda} のコードの対であることを述べる。第一成分を `qk`{.Agda} で、第二成分を `qs`{.Agda} で書き換えると、`# (suc (arity t))`{.Agda} と論理式のコードの対が得られる。そこで `keyCode (formula t)`{.Agda} を逆向きに使い、この対を `embed (formula t)`{.Agda} の鍵と認める。結果 `qkey'`{.Agda} は、任意の鍵を真正な鍵と同一視する。
+条件 `hp`{.Agda} は、鍵が数項 `k`{.Agda} と位置 `s`{.Agda} の符号の対であることを述べる。第一成分を `qk`{.Agda} で、第二成分を `qs`{.Agda} で書き換えると、`# (suc (arity t))`{.Agda} と論理式の符号の対が得られる。そこで `keyCode (formula t)`{.Agda} を逆向きに使い、この対を `embed (formula t)`{.Agda} の鍵と認める。結果 `qkey'`{.Agda} は、任意の鍵を真正な鍵と同一視する。
 <!--/-->
 
 ```agda
@@ -1371,7 +1371,7 @@ Here the fibre comes from the carrier hypothesis. The equation `qB`{.Agda} ident
 <!--zh-->
 **证明** 引入引理 `NameAt-in`{.Agda} 要求 `NameAt`{.Agda} 的四个合取项：不含常元、元数属于 `ω`{.Agda}、环境条件，以及对指称的外延刻画，后者由它的两个成员关系方向 `into`{.Agda} 与 `back`{.Agda} 给出。`where` 块把它们提供出来，其前先以 `Bt`{.Agda} 为名在 `t`{.Agda} 及其前三个等式处打开 `Body`{.Agda}。
 <!--ja-->
-**証明** 導入補題 `NameAt-in`{.Agda} は `NameAt`{.Agda} の四つの連言肢を求める。定数を含まないこと、アリティが `ω`{.Agda} に属すること、環境の条件、そして指示対象の外延的な特徴づけで、最後のものは所属の二つの向き `into`{.Agda} と `back`{.Agda} で与えられる。`where` ブロックがそれらを供給する。その前に `Body`{.Agda} を `t`{.Agda} とその最初の三つの等式で `Bt`{.Agda} として開く。
+**証明** 導入補題 `NameAt-in`{.Agda} は `NameAt`{.Agda} の四つの連言肢を求める。定数を含まないこと、アリティが `ω`{.Agda} に属すること、環境の条件、そして表示の外延的な特徴づけで、最後のものは所属の二つの向き `into`{.Agda} と `back`{.Agda} で与えられる。`where` ブロックがそれらを供給する。その前に `Body`{.Agda} を `t`{.Agda} とその最初の三つの等式で `Bt`{.Agda} として開く。
 <!--/-->
 
 ```agda
@@ -1386,7 +1386,7 @@ The first conjunct is obtained from the formula carried by `t`{.Agda}. The formu
 <!--zh-->
 第一个合取项取自 `t`{.Agda} 所带的公式。该公式有 `suc (arity t)`{.Agda} 个变元位置，`qs`{.Agda} 把它的码等同于位置 `s`{.Agda} 处的集合。配合元数的 `qa`{.Agda} 与空字母表码集的 `q₀`{.Agda}，`codeFree-in`{.Agda} 把这条公式及其码等式变成 `FreeAt`{.Agda} 的满足关系。
 <!--ja-->
-第一の連言肢は、`t`{.Agda} がもつ論理式から得られる。この論理式は `suc (arity t)`{.Agda} 個の変数位置をもち、`qs`{.Agda} がそのコードを位置 `s`{.Agda} と同一視する。アリティの `qa`{.Agda} と空アルファベットのコード集合の `q₀`{.Agda} を用いて、`codeFree-in`{.Agda} がこの論理式とそのコードの等式を `FreeAt`{.Agda} の充足に変える。
+第一の連言肢は、`t`{.Agda} がもつ論理式から得られる。この論理式は `suc (arity t)`{.Agda} 個の変数位置をもち、`qs`{.Agda} がその符号を位置 `s`{.Agda} と同一視する。アリティの `qa`{.Agda} と空アルファベットの符号集合の `q₀`{.Agda} を用いて、`codeFree-in`{.Agda} がこの論理式とその符号の等式を `FreeAt`{.Agda} の充足に変える。
 <!--/-->
 
 ```agda
@@ -1426,7 +1426,7 @@ The forward direction of the extensional conjunct starts from a member of the se
 <!--zh-->
 外延合取项的正向从 `d`{.Agda} 处集合的一个元素出发。沿 `qd`{.Agda} 传输，使它成为 `denote t`{.Agda} 的元素，`Bt.member-fill`{.Agda} 再给出指称主体的两部分：属于载体，以及包 `DenoteOf`{.Agda}。
 <!--ja-->
-外延の連言肢の順方向は、`d`{.Agda} の集合の要素から始まる。`qd`{.Agda} に沿った輸送がそれを `denote t`{.Agda} の要素とし、`Bt.member-fill`{.Agda} が指示対象の本体の二つの部分、すなわち台への所属とパッケージ `DenoteOf`{.Agda} を与える。
+外延の連言肢の順方向は、`d`{.Agda} の集合の要素から始まる。`qd`{.Agda} に沿った輸送がそれを `denote t`{.Agda} の要素とし、`Bt.member-fill`{.Agda} が表示の本体の二つの部分、すなわち台への所属とパッケージ `DenoteOf`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -1481,7 +1481,7 @@ Once `k`{.Agda} and the equation `qa`{.Agda} are fixed, the freeness conjunct gi
 <!--zh-->
 一旦固定 `k`{.Agda} 与等式 `qa`{.Agda}，无常元合取项就给出一条公式和一个等式。辅助函数 `atCode`{.Agda} 接收元数 `k`{.Agda}、等式 `qa`{.Agda}、带有 `suc k`{.Agda} 个变元位置的公式 `χ`{.Agda}，以及把位置 `s`{.Agda} 处的码等同于 `χ`{.Agda} 的码的等式 `qs`{.Agda}，并把名字连同它的四个等式装配起来。
 <!--ja-->
-`k`{.Agda} と等式 `qa`{.Agda} が定まれば、定数を含まないことの連言肢が論理式と等式を与える。補助関数 `atCode`{.Agda} は、アリティ `k`{.Agda}、等式 `qa`{.Agda}、`suc k`{.Agda} 個の変数位置をもつ論理式 `χ`{.Agda}、位置 `s`{.Agda} のコードを `χ`{.Agda} のコードと同一視する等式 `qs`{.Agda} を受け取り、名前とその四つの等式を組み立てる。
+`k`{.Agda} と等式 `qa`{.Agda} が定まれば、定数を含まないことの連言肢が論理式と等式を与える。補助関数 `atCode`{.Agda} は、アリティ `k`{.Agda}、等式 `qa`{.Agda}、`suc k`{.Agda} 個の変数位置をもつ論理式 `χ`{.Agda}、位置 `s`{.Agda} の符号を `χ`{.Agda} の符号と同一視する等式 `qs`{.Agda} を受け取り、名前とその四つの等式を組み立てる。
 <!--/-->
 
 ```agda
@@ -1589,7 +1589,7 @@ For the reverse inclusion, let `y`{.Agda} be a member of `denote t`{.Agda}. We r
 <!--zh-->
 再看反向包含。设 `y`{.Agda} 是 `denote t`{.Agda} 的元素。我们把 `y`{.Agda} 看作 `S`{.Agda} 的元素 `z`{.Agda}，用 `Bt.member-fill`{.Agda} 在 `z`{.Agda} 处构造指称主体，再用 `DenoteBody-in`{.Agda} 与 `extAt-in`{.Agda} 重建属于 `d`{.Agda} 处集合的关系。
 <!--ja-->
-逆方向の包含では、`y`{.Agda} を `denote t`{.Agda} の要素とする。`y`{.Agda} を `S`{.Agda} の要素 `z`{.Agda} とみなし、`Bt.member-fill`{.Agda} で `z`{.Agda} における指示対象の本体を作り、`DenoteBody-in`{.Agda} と `extAt-in`{.Agda} で `d`{.Agda} の集合への所属を組み立て直す。
+逆方向の包含では、`y`{.Agda} を `denote t`{.Agda} の要素とする。`y`{.Agda} を `S`{.Agda} の要素 `z`{.Agda} とみなし、`Bt.member-fill`{.Agda} で `z`{.Agda} における表示の本体を作り、`DenoteBody-in`{.Agda} と `extAt-in`{.Agda} で `d`{.Agda} の集合への所属を組み立て直す。
 <!--/-->
 
 ```agda
@@ -1643,7 +1643,7 @@ The continuation `atArity`{.Agda} combines the two sheaf existentials without se
 <!--zh-->
 后续的 `atArity`{.Agda} 把两个层化存在量化结合起来，而不选出见证。给定 `k`{.Agda} 与 `qk`{.Agda}，引理 `codeFree-out`{.Agda} 给出一个公式及其码等式的层化存在量化，`map♯`{.Agda} 在其内部应用 `atCode`{.Agda}。结果是一个满足 `Data`{.Agda} 全部四个等式的名字，形式正是 `NameAt-read`{.Agda} 所陈述的。
 <!--ja-->
-続く `atArity`{.Agda} は、証人を選ばずに二つの層化存在量化を結合する。`k`{.Agda} と `qk`{.Agda} が与えられると、補題 `codeFree-out`{.Agda} が論理式とそのコードの等式の層化存在量化を与え、`map♯`{.Agda} がその内側で `atCode`{.Agda} を適用する。結果は、`Data`{.Agda} の四つの等式をすべて満たす名前であり、その形は `NameAt-read`{.Agda} の述べるとおりである。
+続く `atArity`{.Agda} は、証人を選ばずに二つの層化存在量化を結合する。`k`{.Agda} と `qk`{.Agda} が与えられると、補題 `codeFree-out`{.Agda} が論理式とその符号の等式の層化存在量化を与え、`map♯`{.Agda} がその内側で `atCode`{.Agda} を適用する。結果は、`Data`{.Agda} の四つの等式をすべて満たす名前であり、その形は `NameAt-read`{.Agda} の述べるとおりである。
 <!--/-->
 
 ```agda
@@ -1669,7 +1669,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--zh-->
 一个名字是最小的，当且仅当没有更靠前的名字指称同一个集合。在 `LeastNameAt`{.Agda} 中，一个竞争者由三项被全称量化的数据描述：名字的码、元数数码和参数图。要在某个具体的竞争者 `t'`{.Agda} 处实例化这个子句，我们需要把这三项数据作为 `S`{.Agda} 的元素，第一项是 `codeEl`{.Agda}。`t`{.Agda} 的码属于极限层 `LsetS ω ω-ord`{.Agda}，而它是可构造的，所以 `isL-trans`{.Agda} 使这个码可构造。
 <!--ja-->
-名前が最小であるとは、それより前の名前が同じ集合を指示しないことである。`LeastNameAt`{.Agda} では、競合相手が三つの全称量化されたデータ、すなわち名前のコード、アリティの数項、パラメータのグラフで記述される。この節を具体的な競合相手 `t'`{.Agda} で具体化するには、この三つのデータを `S`{.Agda} の要素として用意する必要があり、その第一が `codeEl`{.Agda} である。`t`{.Agda} のコードは極限段階 `LsetS ω ω-ord`{.Agda} に属し、それは構成可能なので、`isL-trans`{.Agda} によってコードも構成可能になる。
+名前が最小であるとは、それより前の名前が同じ集合を指示しないことである。`LeastNameAt`{.Agda} では、競合相手が三つの全称量化されたデータ、すなわち名前の符号、アリティの数項、パラメータのグラフで記述される。この節を具体的な競合相手 `t'`{.Agda} で具体化するには、この三つのデータを `S`{.Agda} の要素として用意する必要があり、その第一が `codeEl`{.Agda} である。`t`{.Agda} の符号は極限段階 `LsetS ω ω-ord`{.Agda} に属し、それは構成可能なので、`isL-trans`{.Agda} によって符号も構成可能になる。
 <!--/-->
 
 <!--en-->
@@ -1677,7 +1677,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--zh-->
 **构造** (`codeEl`{.Agda}) `codeEl t`{.Agda} 是 `S`{.Agda} 的元素，其底层集合是 `t`{.Agda} 的码，并配有刚才所述的可构造性证明。它用 `opaque`{.Agda} 封存。
 <!--ja-->
-**構成** (`codeEl`{.Agda}) `codeEl t`{.Agda} は、基礎集合が `t`{.Agda} のコードである `S`{.Agda} の要素で、いま述べた構成可能性の証明をもつ。これは `opaque`{.Agda} で封じられる。
+**構成** (`codeEl`{.Agda}) `codeEl t`{.Agda} は、基礎集合が `t`{.Agda} の符号である `S`{.Agda} の要素で、いま述べた構成可能性の証明をもつ。これは `opaque`{.Agda} で封じられる。
 <!--/-->
 
 ```agda
@@ -1692,7 +1692,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--zh-->
 **引理** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} 的底层集合是 `t`{.Agda} 的码，由 `refl`{.Agda} 成立。第二分量中的可构造性证明并不改变这个码。满足关系的论证只需要关于 `codeEl`{.Agda} 的这一条事实。
 <!--ja-->
-**補題** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} の基礎集合は `t`{.Agda} のコードであり、`refl`{.Agda} で成り立つ。第二成分の構成可能性の証明はコードを変えない。充足の議論が `codeEl`{.Agda} について必要とするのはこの事実だけである。
+**補題** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} の基礎集合は `t`{.Agda} の符号であり、`refl`{.Agda} で成り立つ。第二成分の構成可能性の証明は符号を変えない。充足の議論が `codeEl`{.Agda} について必要とするのはこの事実だけである。
 <!--/-->
 
 ```agda
@@ -1731,7 +1731,7 @@ Two strict well-orders enter the comparison of names, and we name their relation
 <!--zh-->
 名字的比较用到两个严格良序，我们给它们的关系命名。关系 `_≺ˡ_`{.Agda} 是公式码上的序 `limitOrder`{.Agda}，`_≺ₚ_`{.Agda} 是载体中参数上给定的序 `w`{.Agda}。在 `_≺ₙ_`{.Agda} 中，先比较码，再比较元数，最后比较参数向量。对象语言里只有第一个和第三个键需要关系，因为元数的比较可以用数码的成员关系表达。
 <!--ja-->
-名前の比較には二つの狭義整列順序が現れるので、それらの関係に名前を付ける。関係 `_≺ˡ_`{.Agda} は論理式のコードの上の順序 `limitOrder`{.Agda} であり、`_≺ₚ_`{.Agda} は台から取ったパラメータの上に与えられた順序 `w`{.Agda} である。`_≺ₙ_`{.Agda} では、コード、アリティ、パラメータのベクトルの順に比較される。対象言語で関係が必要なのは第一と第三の鍵だけである。アリティの比較は数項の所属で表せるからである。
+名前の比較には二つの狭義整列順序が現れるので、それらの関係に名前を付ける。関係 `_≺ˡ_`{.Agda} は論理式の符号の上の順序 `limitOrder`{.Agda} であり、`_≺ₚ_`{.Agda} は台から取ったパラメータの上に与えられた順序 `w`{.Agda} である。`_≺ₙ_`{.Agda} では、符号、アリティ、パラメータのベクトルの順に比較される。対象言語で関係が必要なのは第一と第三の鍵だけである。アリティの比較は数項の所属で表せるからである。
 <!--/-->
 
 ```agda
@@ -1765,7 +1765,7 @@ The module `K`{.Agda} specialises the three-key comparison `Keys`{.Agda} to thes
 <!--zh-->
 模块 `K`{.Agda} 把按三个键比较的 `Keys`{.Agda} 特化到这些集合与定律上。它的 `K.order-in`{.Agda} 把元语言比较 `t₁ ≺ₙ t₂`{.Agda} 的证明变成 `≺At`{.Agda} 的满足关系，`K.order-out`{.Agda} 则从满足关系恢复这个比较，结果是层化存在量化。下面的论证为被比较的名字提供码、数码与图的等式。
 <!--ja-->
-モジュール `K`{.Agda} は、三つの鍵による比較 `Keys`{.Agda} をこれらの集合と法則に特殊化する。その `K.order-in`{.Agda} はメタ言語での比較 `t₁ ≺ₙ t₂`{.Agda} の証明を `≺At`{.Agda} の充足に変え、`K.order-out`{.Agda} は充足から比較を層化存在量化として復元する。以下の議論は、比較される名前のコード、数項、グラフの等式を供給する。
+モジュール `K`{.Agda} は、三つの鍵による比較 `Keys`{.Agda} をこれらの集合と法則に特殊化する。その `K.order-in`{.Agda} はメタ言語での比較 `t₁ ≺ₙ t₂`{.Agda} の証明を `≺At`{.Agda} の充足に変え、`K.order-out`{.Agda} は充足から比較を層化存在量化として復元する。以下の議論は、比較される名前の符号、数項、グラフの等式を供給する。
 <!--/-->
 
 ```agda
@@ -1777,7 +1777,7 @@ The module `Min`{.Agda} fixes the nine positions of a least-name formula: the tw
 <!--zh-->
 模块 `Min`{.Agda} 固定最小名字公式的九个位置：两个关系 `R`{.Agda} 与 `P`{.Agda}，载体 `B`{.Agda}，码集 `C`{.Agda} 与 `C₀`{.Agda}，以及码、元数、图和指称 `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda}。等式 `qR`{.Agda} 与 `qP`{.Agda} 把 `R`{.Agda} 与 `P`{.Agda} 处关系的底层集合等同于 `Rs`{.Agda} 与 `Ps`{.Agda}。
 <!--ja-->
-モジュール `Min`{.Agda} は、最小の名前の論理式の九つの位置を固定する。二つの関係 `R`{.Agda}、`P`{.Agda}、台 `B`{.Agda}、コード集合 `C`{.Agda}、`C₀`{.Agda}、そしてコード、アリティ、グラフ、指示対象の `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda} である。等式 `qR`{.Agda} と `qP`{.Agda} は、`R`{.Agda} と `P`{.Agda} にある関係の基礎集合を `Rs`{.Agda} と `Ps`{.Agda} と同一視する。
+モジュール `Min`{.Agda} は、最小の名前の論理式の九つの位置を固定する。二つの関係 `R`{.Agda}、`P`{.Agda}、台 `B`{.Agda}、符号集合 `C`{.Agda}、`C₀`{.Agda}、そして符号、アリティ、グラフ、表示の `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda} である。等式 `qR`{.Agda} と `qP`{.Agda} は、`R`{.Agda} と `P`{.Agda} にある関係の基礎集合を `Rs`{.Agda} と `Ps`{.Agda} と同一視する。
 <!--/-->
 
 ```agda
@@ -1791,7 +1791,7 @@ The remaining equations are those of `Named`{.Agda}. The equation `qB`{.Agda} id
 <!--zh-->
 其余的等式与 `Named`{.Agda} 中相同：`qB`{.Agda} 等同整个载体元素，`qC`{.Agda} 与 `q₀`{.Agda} 等同底层的码集。
 <!--ja-->
-残りの等式は `Named`{.Agda} のものと同じである。`qB`{.Agda} は台の要素全体を、`qC`{.Agda} と `q₀`{.Agda} はコード集合の基礎集合を同一視する。
+残りの等式は `Named`{.Agda} のものと同じである。`qB`{.Agda} は台の要素全体を、`qC`{.Agda} と `q₀`{.Agda} は符号集合の基礎集合を同一視する。
 <!--/-->
 
 ```agda
@@ -1857,7 +1857,7 @@ With the three equations fixed, the private module `N`{.Agda} supplies the fill 
 <!--zh-->
 **证明** 第一个合取项是 `t`{.Agda} 及其数据 `dt`{.Agda} 的 `N.NameAt-fill`{.Agda}。第二个是实现三重嵌套全称量化的函数：对任意的 `s'`{.Agda}、`a'`{.Agda} 与 `e'`{.Agda}，它假设这三者描述一个同指称的竞争者，且该竞争者先于当前名字，然后必须导出矛盾。
 <!--ja-->
-**証明** 第一の連言肢は、`t`{.Agda} とそのデータ `dt`{.Agda} についての `N.NameAt-fill`{.Agda} である。第二は、三重の全称量化を実現する関数である。任意の `s'`{.Agda}、`a'`{.Agda}、`e'`{.Agda} について、それらが同じ指示対象をもつ競合相手を記述し、その競合相手が現在の名前に先行すると仮定し、矛盾を導かなければならない。
+**証明** 第一の連言肢は、`t`{.Agda} とそのデータ `dt`{.Agda} についての `N.NameAt-fill`{.Agda} である。第二は、三重の全称量化を実現する関数である。任意の `s'`{.Agda}、`a'`{.Agda}、`e'`{.Agda} について、それらが同じ表示をもつ競合相手を記述し、その競合相手が現在の名前に先行すると仮定し、矛盾を導かなければならない。
 <!--/-->
 
 ```agda
@@ -1870,7 +1870,7 @@ After the three data of the competitor are added, the environment is `e' ∷ a' 
 <!--zh-->
 加入竞争者的三项数据之后，环境为 `e' ∷ a' ∷ s' ∷ γ`{.Agda}。它们的位置是 0、1、2，每个旧位置都按 `sh3`{.Agda} 位移。第一个前提是竞争者对 `NameAt`{.Agda} 的满足关系，其指称是共享的 `sh3 d`{.Agda}。
 <!--ja-->
-競合相手の三つのデータが加わった後の環境は `e' ∷ a' ∷ s' ∷ γ`{.Agda} である。それらの位置は 0、1、2 で、古い位置はすべて `sh3`{.Agda} でずらされる。第一の前提は、共有された指示対象 `sh3 d`{.Agda} をもつ競合相手についての `NameAt`{.Agda} の充足である。
+競合相手の三つのデータが加わった後の環境は `e' ∷ a' ∷ s' ∷ γ`{.Agda} である。それらの位置は 0、1、2 で、古い位置はすべて `sh3`{.Agda} でずらされる。第一の前提は、共有された表示 `sh3 d`{.Agda} をもつ競合相手についての `NameAt`{.Agda} の充足である。
 <!--/-->
 
 ```agda
@@ -1928,7 +1928,7 @@ The last equation `qd'`{.Agda} says that the shared denotation is `denote t'`{.A
 <!--zh-->
 最后一个等式 `qd'`{.Agda} 说明共享的指称是 `denote t'`{.Agda}，所以 `mt t' qd'`{.Agda} 驳倒 `t' ≺ₙ t`{.Agda} 的任何证明。这个比较只以层化存在量化的形式出现，目标又是空类型，所以再次使用 `absurd♯`{.Agda}。
 <!--ja-->
-最後の等式 `qd'`{.Agda} は、共有された指示対象が `denote t'`{.Agda} であることを述べるので、`mt t' qd'`{.Agda} は `t' ≺ₙ t`{.Agda} のあらゆる証明を反駁する。その比較は層化存在量化としてしか得られず、行き先はまた空型なので、もう一度 `absurd♯`{.Agda} を用いる。
+最後の等式 `qd'`{.Agda} は、共有された表示が `denote t'`{.Agda} であることを述べるので、`mt t' qd'`{.Agda} は `t' ≺ₙ t`{.Agda} のあらゆる証明を反駁する。その比較は層化存在量化としてしか得られず、行き先はまた空型なので、もう一度 `absurd♯`{.Agda} を用いる。
 <!--/-->
 
 ```agda
@@ -1941,7 +1941,7 @@ The call `K.order-out`{.Agda} supplies this comparison. It uses the relation equ
 <!--zh-->
 调用 `K.order-out`{.Agda} 提供这个比较。它用到关系等式 `qR`{.Agda} 与 `qP`{.Agda}、恢复出的竞争者的码、数码和图的等式、来自 `dt`{.Agda} 的当前名字的对应等式，以及所假设的满足关系 `hlt`{.Agda}。
 <!--ja-->
-呼び出し `K.order-out`{.Agda} がこの比較を供給する。それは、関係の等式 `qR`{.Agda} と `qP`{.Agda}、復元された競合相手のコード、数項、グラフの等式、`dt`{.Agda} から得られる現在の名前の対応する等式、そして仮定された充足 `hlt`{.Agda} を用いる。
+呼び出し `K.order-out`{.Agda} がこの比較を供給する。それは、関係の等式 `qR`{.Agda} と `qP`{.Agda}、復元された競合相手の符号、数項、グラフの等式、`dt`{.Agda} から得られる現在の名前の対応する等式、そして仮定された充足 `hlt`{.Agda} を用いる。
 <!--/-->
 
 ```agda
@@ -2009,7 +2009,7 @@ The first premise of `hu`{.Agda} is built by `Named.NameAt-fill`{.Agda}. The equ
 <!--zh-->
 `hu`{.Agda} 的第一个前提由 `Named.NameAt-fill`{.Agda} 构造。等式 `codeEl-fst`{.Agda}、`numAt-fst`{.Agda} 与 `envEl-fst`{.Agda} 识别竞争者的三个数据位置，`qd'`{.Agda} 识别共享的指称。
 <!--ja-->
-`hu`{.Agda} の第一の前提は `Named.NameAt-fill`{.Agda} で作られる。等式 `codeEl-fst`{.Agda}、`numAt-fst`{.Agda}、`envEl-fst`{.Agda} が競合相手の三つのデータの位置を同定し、`qd'`{.Agda} が共有された指示対象を同定する。
+`hu`{.Agda} の第一の前提は `Named.NameAt-fill`{.Agda} で作られる。等式 `codeEl-fst`{.Agda}、`numAt-fst`{.Agda}、`envEl-fst`{.Agda} が競合相手の三つのデータの位置を同定し、`qd'`{.Agda} が共有された表示を同定する。
 <!--/-->
 
 ```agda
@@ -2049,7 +2049,7 @@ A step compares the least names of two sets. The module `Step`{.Agda} keeps the 
 <!--zh-->
 一步比较比较的是两个集合的最小名字。模块 `Step`{.Agda} 沿用 `Min`{.Agda} 的关系、载体与码集，并为被比较的两个集合添加位置 `x`{.Agda} 与 `y`{.Agda}。等式 `qR`{.Agda} 与 `qP`{.Agda} 解释两个关系位置。
 <!--ja-->
-一回の比較の段階は、二つの集合の最小の名前を比べる。モジュール `Step`{.Agda} は `Min`{.Agda} の関係、台、コード集合を引き継ぎ、比較される集合のための位置 `x`{.Agda} と `y`{.Agda} を加える。等式 `qR`{.Agda} と `qP`{.Agda} は二つの関係の位置を解釈する。
+一回の比較の段階は、二つの集合の最小の名前を比べる。モジュール `Step`{.Agda} は `Min`{.Agda} の関係、台、符号集合を引き継ぎ、比較される集合のための位置 `x`{.Agda} と `y`{.Agda} を加える。等式 `qR`{.Agda} と `qP`{.Agda} は二つの関係の位置を解釈する。
 <!--/-->
 
 ```agda
@@ -2063,7 +2063,7 @@ The remaining three equations have the same roles as in `Min`{.Agda}: `qB`{.Agda
 <!--zh-->
 其余三个等式的作用与 `Min`{.Agda} 中相同：`qB`{.Agda} 把载体作为整个元素加以等同，`qC`{.Agda} 与 `q₀`{.Agda} 等同两个码集。
 <!--ja-->
-残りの三つの等式の役割は `Min`{.Agda} と同じである。`qB`{.Agda} は台を要素全体として同一視し、`qC`{.Agda} と `q₀`{.Agda} は二つのコード集合を同一視する。
+残りの三つの等式の役割は `Min`{.Agda} と同じである。`qB`{.Agda} は台を要素全体として同一視し、`qC`{.Agda} と `q₀`{.Agda} は二つの符号集合を同一視する。
 <!--/-->
 
 ```agda
@@ -2105,7 +2105,7 @@ The remaining three equations have the same roles as in `Min`{.Agda}: `qB`{.Agda
 <!--zh-->
 **证明** 引入函数 `StepAt-in`{.Agda} 按约束子的次序接收六个见证：`t₁`{.Agda} 的码、元数数码和参数图，然后是 `t₂`{.Agda} 的同样三项数据。主体需要两个最小名字的满足关系和一个比较的满足关系。没有任何输入是层化存在量化，所以这些见证可以直接给出。
 <!--ja-->
-**証明** 導入 `StepAt-in`{.Agda} は六つの証人を束縛子の順に受け取る。`t₁`{.Agda} のコード、アリティの数項、パラメータのグラフ、続いて `t₂`{.Agda} の同じ三つのデータである。本体は二つの最小の名前の充足と一つの比較の充足を必要とする。入力に層化存在量化はないので、証人は直接与えられる。
+**証明** 導入 `StepAt-in`{.Agda} は六つの証人を束縛子の順に受け取る。`t₁`{.Agda} の符号、アリティの数項、パラメータのグラフ、続いて `t₂`{.Agda} の同じ三つのデータである。本体は二つの最小の名前の充足と一つの比較の充足を必要とする。入力に層化存在量化はないので、証人は直接与えられる。
 <!--/-->
 
 ```agda
@@ -2121,7 +2121,7 @@ The six witnesses appear in the environment in reverse order of binding: `envEl 
 <!--zh-->
 六个见证在环境中按绑定的相反次序出现：先是 `envEl t₂`{.Agda}、它的数码和它的码，然后是 `envEl t₁`{.Agda}、它的数码和它的码，最后是 `γ`{.Agda}。在这个环境中，`s6a`{.Agda}、`a6a`{.Agda} 与 `e6a`{.Agda} 定位第一个名字的码、数码和图。证明 `ln₁`{.Agda} 在这些位置上应用 `Min.LeastAt-fill`{.Agda}，集合取位移后的 `sh6 x`{.Agda}。
 <!--ja-->
-六つの証人は、環境の中では束縛と逆の順に現れる。`envEl t₂`{.Agda}、その数項とコード、続いて `envEl t₁`{.Agda}、その数項とコード、最後に `γ`{.Agda} である。この環境では、`s6a`{.Agda}、`a6a`{.Agda}、`e6a`{.Agda} が第一の名前のコード、数項、グラフの位置を示す。証明 `ln₁`{.Agda} は、これらの位置で、ずらした集合 `sh6 x`{.Agda} について `Min.LeastAt-fill`{.Agda} を適用する。
+六つの証人は、環境の中では束縛と逆の順に現れる。`envEl t₂`{.Agda}、その数項と符号、続いて `envEl t₁`{.Agda}、その数項と符号、最後に `γ`{.Agda} である。この環境では、`s6a`{.Agda}、`a6a`{.Agda}、`e6a`{.Agda} が第一の名前の符号、数項、グラフの位置を示す。証明 `ln₁`{.Agda} は、これらの位置で、ずらした集合 `sh6 x`{.Agda} について `Min.LeastAt-fill`{.Agda} を適用する。
 <!--/-->
 
 ```agda
@@ -2167,7 +2167,7 @@ Its record is built as before from the sealed code, numeral and graph of `t₂`{
 <!--zh-->
 它的记录与前面一样，由 `t₂`{.Agda} 的封存的码、数码和图，把指称等同于 `y`{.Agda} 处集合的 `l₂ .fst`{.Agda}，以及排除每个同指称且 `t' ≺ₙ t₂`{.Agda} 的 `t'`{.Agda} 的 `l₂ .snd`{.Agda} 构成。
 <!--ja-->
-そのレコードは前と同様に、`t₂`{.Agda} の封じられたコード、数項、グラフ、指示対象を `y`{.Agda} の集合と同一視する `l₂ .fst`{.Agda}、同じ指示対象をもち `t' ≺ₙ t₂`{.Agda} であるすべての `t'`{.Agda} を排除する `l₂ .snd`{.Agda} から作られる。
+そのレコードは前と同様に、`t₂`{.Agda} の封じられた符号、数項、グラフ、表示を `y`{.Agda} の集合と同一視する `l₂ .fst`{.Agda}、同じ表示をもち `t' ≺ₙ t₂`{.Agda} であるすべての `t'`{.Agda} を排除する `l₂ .snd`{.Agda} から作られる。
 <!--/-->
 
 ```agda
@@ -2195,7 +2195,7 @@ The comparison condition uses only the three ordering keys of each name. Its equ
 <!--zh-->
 比较条件只用到每个名字的三个排序键。它的等式是关系的 `qR`{.Agda} 与 `qP`{.Agda}、两个码等式、两个数码等式和两个图等式。指称与最小性不出现，因为 `_≺ₙ_`{.Agda} 只按这三个键比较名字。最后一个参数 `lt`{.Agda} 就是比较 `t₁ ≺ₙ t₂`{.Agda} 本身，所以 `cmp`{.Agda} 是两个三元组之间对象语言比较的满足关系证明。
 <!--ja-->
-比較の条件が使うのは、各名前の三つの順序の鍵だけである。その等式は、関係についての `qR`{.Agda} と `qP`{.Agda}、二つのコードの等式、二つの数項の等式、二つのグラフの等式である。指示対象と最小性は現れない。`_≺ₙ_`{.Agda} はこの三つの鍵だけで名前を比べるからである。最後の引数 `lt`{.Agda} は比較 `t₁ ≺ₙ t₂`{.Agda} そのものであり、したがって `cmp`{.Agda} は二つの三つ組の対象言語での比較の充足の証明である。
+比較の条件が使うのは、各名前の三つの順序の鍵だけである。その等式は、関係についての `qR`{.Agda} と `qP`{.Agda}、二つの符号の等式、二つの数項の等式、二つのグラフの等式である。表示と最小性は現れない。`_≺ₙ_`{.Agda} はこの三つの鍵だけで名前を比べるからである。最後の引数 `lt`{.Agda} は比較 `t₁ ≺ₙ t₂`{.Agda} そのものであり、したがって `cmp`{.Agda} は二つの三つ組の対象言語での比較の充足の証明である。
 <!--/-->
 
 ```agda
@@ -2323,7 +2323,7 @@ Only a proof `lt : t₁ ≺ₙ t₂`{.Agda} is missing. The function mapped over
 <!--zh-->
 只缺一个证明 `lt : t₁ ≺ₙ t₂`{.Agda}。映射在它上面的函数，从每条数据记录中取出指称等式 (第一个名字是 `d₁ .snd .snd .snd`{.Agda})，并与最小性证明 `m₁`{.Agda} 配对；第二个名字同样处理。这就是 `LeastOf`{.Agda} 的两个分量。然后这对名字被放进 `Goal`{.Agda}，而不离开层化存在量化。
 <!--ja-->
-欠けているのは証明 `lt : t₁ ≺ₙ t₂`{.Agda} だけである。それにわたって写される関数は、各データのレコードから指示対象の等式 (第一の名前では `d₁ .snd .snd .snd`{.Agda}) を取り出し、最小性の証明 `m₁`{.Agda} と組にする。第二の名前も同様に扱う。これが `LeastOf`{.Agda} の二つの成分である。名前の対は、層化存在量化から出ることなく `Goal`{.Agda} に入れられる。
+欠けているのは証明 `lt : t₁ ≺ₙ t₂`{.Agda} だけである。それにわたって写される関数は、各データのレコードから表示の等式 (第一の名前では `d₁ .snd .snd .snd`{.Agda}) を取り出し、最小性の証明 `m₁`{.Agda} と組にする。第二の名前も同様に扱う。これが `LeastOf`{.Agda} の二つの成分である。名前の対は、層化存在量化から出ることなく `Goal`{.Agda} に入れられる。
 <!--/-->
 
 ```agda
@@ -2337,7 +2337,7 @@ The call `K.order-out`{.Agda} supplies that comparison. Besides `qR`{.Agda} and 
 <!--zh-->
 调用 `K.order-out`{.Agda} 提供这个比较。除 `qR`{.Agda} 与 `qP`{.Agda} 外，它从 `d₁`{.Agda} 与 `d₂`{.Agda} 接收两个恢复出的名字的码、数码和图的等式，以及假设 `hc`{.Agda}。这个三键比较不需要指称等式。结果只是 `∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]`{.Agda}，`map♯`{.Agda} 把其中的每个比较变成 `Goal`{.Agda} 所要求的完整见证。
 <!--ja-->
-呼び出し `K.order-out`{.Agda} がその比較を供給する。`qR`{.Agda} と `qP`{.Agda} のほかに、`d₁`{.Agda} と `d₂`{.Agda} から二つの復元された名前のコード、数項、グラフの等式を受け取り、さらに仮定 `hc`{.Agda} を受け取る。三つの鍵による比較なので、指示対象の等式は必要ない。結果は `∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]`{.Agda} にすぎず、`map♯`{.Agda} がその内側の各比較を `Goal`{.Agda} の要求する完全な証人に変える。
+呼び出し `K.order-out`{.Agda} がその比較を供給する。`qR`{.Agda} と `qP`{.Agda} のほかに、`d₁`{.Agda} と `d₂`{.Agda} から二つの復元された名前の符号、数項、グラフの等式を受け取り、さらに仮定 `hc`{.Agda} を受け取る。三つの鍵による比較なので、表示の等式は必要ない。結果は `∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]`{.Agda} にすぎず、`map♯`{.Agda} がその内側の各比較を `Goal`{.Agda} の要求する完全な証人に変える。
 <!--/-->
 
 ```agda
@@ -2395,7 +2395,7 @@ This chapter proves both directions of the correspondence between the formulas a
 <!--zh-->
 本章证明了公式与名字之间对应的两个方向。在填入方向上，具体的名字由 `NameAt-fill`{.Agda} 满足 `NameAt`{.Agda}，在其集合的名字中最小的名字由 `LeastAt-fill`{.Agda} 满足 `LeastNameAt`{.Agda}，满足 `t₁ ≺ₙ t₂`{.Agda} 的两个这样的最小名字由 `StepAt-fill`{.Agda} 满足 `StepAt`{.Agda}。在读取方向上，`NameAt-read`{.Agda}、`LeastAt-read`{.Agda} 与 `StepAt-read`{.Agda} 从满足关系恢复出同样的数据。因此，比较两个最小描述的公式与元语言中的比较一致：先比较码，码相同时比较元数，前两个键都相同时再比较参数向量。
 <!--ja-->
-本章は、論理式と名前の対応の二つの向きを証明した。代入の向きでは、具体的な名前は `NameAt-fill`{.Agda} によって `NameAt`{.Agda} を満たし、その集合の名前の中で最小の名前は `LeastAt-fill`{.Agda} によって `LeastNameAt`{.Agda} を満たし、`t₁ ≺ₙ t₂`{.Agda} を満たす二つの最小の名前は `StepAt-fill`{.Agda} によって `StepAt`{.Agda} を満たす。読み戻しの向きでは、`NameAt-read`{.Agda}、`LeastAt-read`{.Agda}、`StepAt-read`{.Agda} が充足から同じデータを復元する。したがって、二つの最小の記述を比べる論理式は、メタ言語での比較と一致する。まずコードが比較され、コードが等しいときはアリティが、先の二つの鍵が等しいときはパラメータのベクトルが比較される。
+本章は、論理式と名前の対応の二つの向きを証明した。代入の向きでは、具体的な名前は `NameAt-fill`{.Agda} によって `NameAt`{.Agda} を満たし、その集合の名前の中で最小の名前は `LeastAt-fill`{.Agda} によって `LeastNameAt`{.Agda} を満たし、`t₁ ≺ₙ t₂`{.Agda} を満たす二つの最小の名前は `StepAt-fill`{.Agda} によって `StepAt`{.Agda} を満たす。読み戻しの向きでは、`NameAt-read`{.Agda}、`LeastAt-read`{.Agda}、`StepAt-read`{.Agda} が充足から同じデータを復元する。したがって、二つの最小の記述を比べる論理式は、メタ言語での比較と一致する。まず符号が比較され、符号が等しいときはアリティが、先の二つの鍵が等しいときはパラメータのベクトルが比較される。
 <!--/-->
 
 <!--en-->

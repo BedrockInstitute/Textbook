@@ -466,7 +466,7 @@ A member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}. T
 <!--en-->
 **Lemma** (`#∈#-elim`{.Agda}) If the numeral `# a`{.Agda} belongs to `# b`{.Agda}, then `a < b`{.Agda}. We compare `a`{.Agda} and `b`{.Agda} by trichotomy.
 <!--zh-->
-**引理** (`#∈#-elim`{.Agda}) 若数码 `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。我们用三歧性比较 `a`{.Agda} 与 `b`{.Agda}。
+**引理** (`#∈#-elim`{.Agda}) 若数码 `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。我们用三分律比较 `a`{.Agda} 与 `b`{.Agda}。
 <!--ja-->
 **補題** (`#∈#-elim`{.Agda}) 数項 `# a`{.Agda} が `# b`{.Agda} に属するなら `a < b`{.Agda} である。`a`{.Agda} と `b`{.Agda} を三分律で比べる。
 <!--/-->

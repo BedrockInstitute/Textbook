@@ -16,11 +16,11 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), regularity (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、正则公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一层的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一层恰由本层的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一层的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一层恰由本层的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、正則性公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
@@ -674,19 +674,19 @@ The lemma `bound2`{.Agda} gives an ordinal `bnd`{.Agda} above both indices. Sinc
 ```
 
 <!--en-->
-## Extensionality and regularity
+## Extensionality and foundation
 
 Two axioms pass from the hierarchy to the constructible universe. Constructible sets with the same constructible elements are equal, and membership among constructible sets is well-founded.
 
 **Theorem** (`extensionalL`{.Agda}) Two elements of `S`{.Agda} that have the same elements of `S`{.Agda} are equal.
 <!--zh-->
-## 外延性与正则公理
+## 外延性与基础公理
 
 有两条公理从累积层级传到可构造宇宙。具有相同可构造元素的可构造集合相等，并且可构造集合之间的成员关系是良基的。
 
 **定理** (`extensionalL`{.Agda}) `S`{.Agda} 中具有相同 `S`{.Agda} 元素的两个元素相等。
 <!--ja-->
-## 外延性と正則性
+## 外延性と基礎の公理
 
 二つの公理が累積階層から構成可能宇宙へ受け継がれる。同じ構成可能な要素をもつ構成可能集合は等しく、構成可能集合の間の帰属関係は整礎である。
 
@@ -741,11 +741,11 @@ If `v`{.Agda} belongs to `a`{.Agda}, then `v`{.Agda} is itself constructible, be
 ```
 
 <!--en-->
-Regularity for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along dense propositions.
+Foundation for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along dense propositions.
 <!--zh-->
-可构造宇宙的正则公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿稠密命题粘合。
+可构造宇宙的基础公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿稠密命题粘合。
 <!--ja-->
-構成可能宇宙の正則性は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は稠密命題に沿って貼り合わせられる。
+構成可能宇宙の基礎の公理は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は稠密命題に沿って貼り合わせられる。
 <!--/-->
 
 ```agda
@@ -1699,13 +1699,13 @@ hasUnionL a = mere→uniqueL (UnionOf.Q a) (UnionOf.build a)
 <!--en-->
 ## Recap
 
-The constructible universe satisfies extensionality (`extensionalL`{.Agda}) and regularity (`foundationL`{.Agda}), both inherited from the hierarchy through the transitivity of the constructible sets. Its existence axioms (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}) have a common shape. The set sought is definable over a stage (`pair∈𝒟ₒ`{.Agda}, `∅∈𝒟ₒ`{.Agda}, `defSet≡`{.Agda}), the stage is found as a sheaf existential (`isL-directed`{.Agda}), and `mere→uniqueL`{.Agda} turns the sheaf existential of a realizer into unique existence. Thus the constructible universe proves these axioms in the logic of null propositions, with no excluded middle in the metatheory.
+The constructible universe satisfies extensionality (`extensionalL`{.Agda}) and foundation (`foundationL`{.Agda}), both inherited from the hierarchy through the transitivity of the constructible sets. Its existence axioms (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}) have a common shape. The set sought is definable over a stage (`pair∈𝒟ₒ`{.Agda}, `∅∈𝒟ₒ`{.Agda}, `defSet≡`{.Agda}), the stage is found as a sheaf existential (`isL-directed`{.Agda}), and `mere→uniqueL`{.Agda} turns the sheaf existential of a realizer into unique existence. Thus the constructible universe proves these axioms in the logic of null propositions, with no excluded middle in the metatheory.
 <!--zh-->
 ## 小结
 
-可构造宇宙满足外延性 (`extensionalL`{.Agda}) 与正则公理 (`foundationL`{.Agda})，二者都通过可构造集合的传递性继承自累积层级。它的存在性公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) 有共同的形状：所求的集合在某一层上可定义 (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})，这个层以层化存在量化的形式找到 (`isL-directed`{.Agda})，而 `mere→uniqueL`{.Agda} 把实现者的层化存在量化变成唯一存在。因此可构造宇宙在零化命题的逻辑中证明这些公理，元理论中没有排中律。
+可构造宇宙满足外延性 (`extensionalL`{.Agda}) 与基础公理 (`foundationL`{.Agda})，二者都通过可构造集合的传递性继承自累积层级。它的存在性公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) 有共同的形状：所求的集合在某一层上可定义 (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})，这个层以层化存在量化的形式找到 (`isL-directed`{.Agda})，而 `mere→uniqueL`{.Agda} 把实现者的层化存在量化变成唯一存在。因此可构造宇宙在零化命题的逻辑中证明这些公理，元理论中没有排中律。
 <!--ja-->
 ## まとめ
 
-構成可能宇宙は外延性 (`extensionalL`{.Agda}) と正則性公理 (`foundationL`{.Agda}) を満たし、どちらも構成可能集合の推移性を通して累積階層から受け継がれる。存在公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) は共通の形をもつ。求める集合はある段階の上で定義可能であり (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})、その段階は層化存在量化として見つかり (`isL-directed`{.Agda})、`mere→uniqueL`{.Agda} が実現者の層化存在量化を一意存在に変える。したがって構成可能宇宙は、メタ理論に排中律をもたずに、零化命題の論理の中でこれらの公理を証明する。
+構成可能宇宙は外延性 (`extensionalL`{.Agda}) と基礎の公理 (`foundationL`{.Agda}) を満たし、どちらも構成可能集合の推移性を通して累積階層から受け継がれる。存在公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) は共通の形をもつ。求める集合はある段階の上で定義可能であり (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})、その段階は層化存在量化として見つかり (`isL-directed`{.Agda})、`mere→uniqueL`{.Agda} が実現者の層化存在量化を一意存在に変える。したがって構成可能宇宙は、メタ理論に排中律をもたずに、零化命題の論理の中でこれらの公理を証明する。
 <!--/-->

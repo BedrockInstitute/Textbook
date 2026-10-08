@@ -108,7 +108,7 @@ If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`
 <!--zh-->
 **引理** (`#-inj`{.Agda}) 序号相异的数码是相异的集合。
 
-**证明** 用三歧性比较 `m`{.Agda} 与 `n`{.Agda}。若二者相等，无需证明。若 `m < n`{.Agda}，单调性给出 `# m ∈ᵗ # n`{.Agda}，沿 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}，这被 `∈-irrefl`{.Agda} 反驳。情形 `n < m`{.Agda} 对称。因此凡不是相等的情形都导出矛盾。
+**证明** 用三分律比较 `m`{.Agda} 与 `n`{.Agda}。若二者相等，无需证明。若 `m < n`{.Agda}，单调性给出 `# m ∈ᵗ # n`{.Agda}，沿 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}，这被 `∈-irrefl`{.Agda} 反驳。情形 `n < m`{.Agda} 对称。因此凡不是相等的情形都导出矛盾。
 <!--ja-->
 **補題** (`#-inj`{.Agda}) 添字の異なる数項は異なる集合である。
 

@@ -1960,7 +1960,7 @@ The eliminators `⊥₀-rec`{.Agda} and `⊥*-rec`{.Agda} do not compute an elem
 
 <div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
 
-消去子 `⊥₀-rec`{.Agda} と `⊥*-rec`{.Agda} は、実際のデータから `A`{.Agda} の要素を計算するものではない。処理すべき構成子の場合が一つもないことを述べている。`isProp⊥`{.Agda} は `⊥₀`{.Agda} の、`isProp⊥*`{.Agda} は `⊥*`{.Agda} の命題性を示す。理由は同じで、等しさを証明すべき二要素が存在しない。
+除去子 `⊥₀-rec`{.Agda} と `⊥*-rec`{.Agda} は、実際のデータから `A`{.Agda} の要素を計算するものではない。処理すべき構成子の場合が一つもないことを述べている。`isProp⊥`{.Agda} は `⊥₀`{.Agda} の、`isProp⊥*`{.Agda} は `⊥*`{.Agda} の命題性を示す。理由は同じで、等しさを証明すべき二要素が存在しない。
 <!--/-->
 
 ```agda

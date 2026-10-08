@@ -5,9 +5,9 @@
 <!--en-->
 # Formulas for singletons and pairs
 <!--zh-->
-# 单点集与有序对的公式
+# 单元素集与有序对的公式
 <!--ja-->
-# 単集合と対を表す論理式
+# 一元集合と対を表す論理式
 <!--/-->
 
 ```agda
@@ -18,9 +18,9 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单点集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで単集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
@@ -47,11 +47,11 @@ A first-order formula speaks only of membership and equality, so an object-langu
 <!--zh-->
 ## 层级上的语义
 
-一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单点集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在层级 `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
+一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在层级 `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 階層上の意味論
 
-一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の単集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
+一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
 <!--/-->
 
 ```agda
@@ -93,23 +93,23 @@ The library of the hierarchy describes membership in `⁅ u ⁆s`{.Agda} and in 
 - `∈sgl-elim`{.Agda} shows that if `y`{.Agda} belongs to the singleton of `u`{.Agda}, then `y`{.Agda} equals `u`{.Agda}.
 - `∈sgl-intro`{.Agda} shows that if `y`{.Agda} equals `u`{.Agda}, then `y`{.Agda} belongs to the singleton of `u`{.Agda}.
 <!--zh-->
-## 单点集与无序对的成员
+## 单元素集与无序对的成员
 
-层级的库描述了属于 `⁅ u ⁆s`{.Agda} 与属于 `⁅ u , v ⁆`{.Agda} 的含义。我们把它改写成下面使用的形式。单点集的成员等于那个元素，而任何等于该元素的集合都是成员。
+层级的库描述了属于 `⁅ u ⁆s`{.Agda} 与属于 `⁅ u , v ⁆`{.Agda} 的含义。我们把它改写成下面使用的形式。单元素集的成员等于那个元素，而任何等于该元素的集合都是成员。
 
 **构造** (`∈sgl-elim`{.Agda} `∈sgl-intro`{.Agda})
 
-- `∈sgl-elim`{.Agda} 表明：若 `y`{.Agda} 属于 `u`{.Agda} 的单点集，则 `y`{.Agda} 等于 `u`{.Agda}。
-- `∈sgl-intro`{.Agda} 表明：若 `y`{.Agda} 等于 `u`{.Agda}，则 `y`{.Agda} 属于 `u`{.Agda} 的单点集。
+- `∈sgl-elim`{.Agda} 表明：若 `y`{.Agda} 属于 `u`{.Agda} 的单元素集，则 `y`{.Agda} 等于 `u`{.Agda}。
+- `∈sgl-intro`{.Agda} 表明：若 `y`{.Agda} 等于 `u`{.Agda}，则 `y`{.Agda} 属于 `u`{.Agda} 的单元素集。
 <!--ja-->
-## 単集合と非順序対の成員
+## 一元集合と非順序対の成員
 
-階層のライブラリは、`⁅ u ⁆s`{.Agda} と `⁅ u , v ⁆`{.Agda} への所属を記述している。これを以下で使う形に言い換える。単集合の成員はその元に等しく、その元に等しい集合はすべて成員である。
+階層のライブラリは、`⁅ u ⁆s`{.Agda} と `⁅ u , v ⁆`{.Agda} への所属を記述している。これを以下で使う形に言い換える。一元集合の成員はその元に等しく、その元に等しい集合はすべて成員である。
 
 **構成** (`∈sgl-elim`{.Agda} `∈sgl-intro`{.Agda})
 
-- `∈sgl-elim`{.Agda} は、`y`{.Agda} が `u`{.Agda} の単集合に属するなら `y`{.Agda} が `u`{.Agda} に等しいことを示す。
-- `∈sgl-intro`{.Agda} は、`y`{.Agda} が `u`{.Agda} に等しいなら `y`{.Agda} が `u`{.Agda} の単集合に属することを示す。
+- `∈sgl-elim`{.Agda} は、`y`{.Agda} が `u`{.Agda} の一元集合に属するなら `y`{.Agda} が `u`{.Agda} に等しいことを示す。
+- `∈sgl-intro`{.Agda} は、`y`{.Agda} が `u`{.Agda} に等しいなら `y`{.Agda} が `u`{.Agda} の一元集合に属することを示す。
 <!--/-->
 
 ```agda
@@ -177,15 +177,15 @@ Extensionality turns a description of all members into an equation of sets. A se
 
 **Lemma** (`sgl-char`{.Agda}) If `u`{.Agda} belongs to `x`{.Agda} and every member of `x`{.Agda} equals `u`{.Agda}, then `x`{.Agda} equals `⁅ u ⁆s`{.Agda}.
 <!--zh-->
-## 单点集与无序对的刻画
+## 单元素集与无序对的刻画
 
-外延性把对所有成员的描述变成集合之间的等式。包含 `u`{.Agda} 且没有其他成员的集合 `x`{.Agda}，就是 `u`{.Agda} 的单点集。
+外延性把对所有成员的描述变成集合之间的等式。包含 `u`{.Agda} 且没有其他成员的集合 `x`{.Agda}，就是 `u`{.Agda} 的单元素集。
 
 **引理** (`sgl-char`{.Agda}) 若 `u`{.Agda} 属于 `x`{.Agda}，且 `x`{.Agda} 的每个成员都等于 `u`{.Agda}，则 `x`{.Agda} 等于 `⁅ u ⁆s`{.Agda}。
 <!--ja-->
-## 単集合と非順序対の特徴づけ
+## 一元集合と非順序対の特徴づけ
 
-外延性は、すべての成員の記述を集合の等式に変える。`u`{.Agda} を含み、ほかに成員をもたない集合 `x`{.Agda} は、`u`{.Agda} の単集合である。
+外延性は、すべての成員の記述を集合の等式に変える。`u`{.Agda} を含み、ほかに成員をもたない集合 `x`{.Agda} は、`u`{.Agda} の一元集合である。
 
 **補題** (`sgl-char`{.Agda}) `u`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} のすべての成員が `u`{.Agda} に等しいなら、`x`{.Agda} は `⁅ u ⁆s`{.Agda} に等しい。
 <!--/-->
@@ -199,9 +199,9 @@ sgl-char x u hu hall = extensionality x ⁅ u ⁆s sub₁ sub₂
 <!--en-->
 **Proof** Extensionality asks for the two inclusions. A member of `x`{.Agda} equals `u`{.Agda} by the hypothesis `hall`{.Agda}, so `∈sgl-intro`{.Agda} places it in the singleton. Conversely, a member of the singleton equals `u`{.Agda} by `∈sgl-elim`{.Agda}, and rewriting the hypothesis `hu`{.Agda} along this equation places it in `x`{.Agda}.
 <!--zh-->
-**证明** 外延性要求两个包含关系。`x`{.Agda} 的成员由假设 `hall`{.Agda} 等于 `u`{.Agda}，所以 `∈sgl-intro`{.Agda} 把它放进单点集。反过来，单点集的成员由 `∈sgl-elim`{.Agda} 等于 `u`{.Agda}，沿这个等式改写假设 `hu`{.Agda}，就把它放进 `x`{.Agda}。
+**证明** 外延性要求两个包含关系。`x`{.Agda} 的成员由假设 `hall`{.Agda} 等于 `u`{.Agda}，所以 `∈sgl-intro`{.Agda} 把它放进单元素集。反过来，单元素集的成员由 `∈sgl-elim`{.Agda} 等于 `u`{.Agda}，沿这个等式改写假设 `hu`{.Agda}，就把它放进 `x`{.Agda}。
 <!--ja-->
-**証明** 外延性は二つの包含を要求する。`x`{.Agda} の成員は仮定 `hall`{.Agda} により `u`{.Agda} に等しいので、`∈sgl-intro`{.Agda} がそれを単集合に入れる。逆に、単集合の成員は `∈sgl-elim`{.Agda} により `u`{.Agda} に等しく、この等式に沿って仮定 `hu`{.Agda} を書き換えると、それが `x`{.Agda} に入る。
+**証明** 外延性は二つの包含を要求する。`x`{.Agda} の成員は仮定 `hall`{.Agda} により `u`{.Agda} に等しいので、`∈sgl-intro`{.Agda} がそれを一元集合に入れる。逆に、一元集合の成員は `∈sgl-elim`{.Agda} により `u`{.Agda} に等しく、この等式に沿って仮定 `hu`{.Agda} を書き換えると、それが `x`{.Agda} に入る。
 <!--/-->
 
 ```agda
@@ -271,13 +271,13 @@ The Kuratowski pair `pr U W`{.Agda} has exactly two members: the singleton of `U
 <!--zh-->
 ## 识别 Kuratowski 有序对
 
-Kuratowski 有序对 `pr U W`{.Agda} 恰有两个成员：`U`{.Agda} 的单点集，以及 `U`{.Agda} 与 `W`{.Agda} 的无序对。集合 `Q`{.Agda} 是这个对，当且仅当它有这两种成员各一个，且没有别的成员。我们用对集合 `w`{.Agda} 的定义条件来命名这两种成员，所取的形式正是后面的读取公式要检验的。
+Kuratowski 有序对 `pr U W`{.Agda} 恰有两个成员：`U`{.Agda} 的单元素集，以及 `U`{.Agda} 与 `W`{.Agda} 的无序对。集合 `Q`{.Agda} 是这个对，当且仅当它有这两种成员各一个，且没有别的成员。我们用对集合 `w`{.Agda} 的定义条件来命名这两种成员，所取的形式正是后面的读取公式要检验的。
 
 **定义** (`SglOf`{.Agda}) 条件 `SglOf U w`{.Agda} 说：`U`{.Agda} 属于 `w`{.Agda}，且 `w`{.Agda} 的每个成员都等于 `U`{.Agda}。
 <!--ja-->
 ## Kuratowski 順序対の認識
 
-Kuratowski 順序対 `pr U W`{.Agda} の成員はちょうど二つ、`U`{.Agda} の単集合と `U`{.Agda}、`W`{.Agda} の非順序対である。集合 `Q`{.Agda} がこの対であるのは、この二種類の成員をそれぞれもち、ほかに成員をもたないときである。この二種類を、集合 `w`{.Agda} についての定義条件で名づける。形は、後の読解式が検査するものである。
+Kuratowski 順序対 `pr U W`{.Agda} の成員はちょうど二つ、`U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対である。集合 `Q`{.Agda} がこの対であるのは、この二種類の成員をそれぞれもち、ほかに成員をもたないときである。この二種類を、集合 `w`{.Agda} についての定義条件で名づける。形は、後の読解式が検査するものである。
 
 **定義** (`SglOf`{.Agda}) 条件 `SglOf U w`{.Agda} は、`U`{.Agda} が `w`{.Agda} に属し、`w`{.Agda} のすべての成員が `U`{.Agda} に等しいことを述べる。
 <!--/-->
@@ -314,14 +314,14 @@ The characterization lemmas show that the two conditions pin down the sets they 
 
 **构造** (`sglOf→≡`{.Agda} `pairOf→≡`{.Agda})
 
-- `sglOf→≡`{.Agda} 由 `sgl-char`{.Agda} 表明：若 `SglOf U w`{.Agda} 成立，则 `w`{.Agda} 等于 `U`{.Agda} 的单点集。
+- `sglOf→≡`{.Agda} 由 `sgl-char`{.Agda} 表明：若 `SglOf U w`{.Agda} 成立，则 `w`{.Agda} 等于 `U`{.Agda} 的单元素集。
 - `pairOf→≡`{.Agda} 由 `pair-char`{.Agda} 表明：若 `PairOf U W w`{.Agda} 成立，则 `w`{.Agda} 等于 `U`{.Agda} 与 `W`{.Agda} 的无序对。
 <!--ja-->
 特徴づけの補題は、この二つの条件が、記述する集合を定めることを示す。
 
 **構成** (`sglOf→≡`{.Agda} `pairOf→≡`{.Agda})
 
-- `sglOf→≡`{.Agda} は、`sgl-char`{.Agda} により、`SglOf U w`{.Agda} が成り立つなら `w`{.Agda} が `U`{.Agda} の単集合に等しいことを示す。
+- `sglOf→≡`{.Agda} は、`sgl-char`{.Agda} により、`SglOf U w`{.Agda} が成り立つなら `w`{.Agda} が `U`{.Agda} の一元集合に等しいことを示す。
 - `pairOf→≡`{.Agda} は、`pair-char`{.Agda} により、`PairOf U W w`{.Agda} が成り立つなら `w`{.Agda} が `U`{.Agda} と `W`{.Agda} の非順序対に等しいことを示す。
 <!--/-->
 
@@ -341,18 +341,18 @@ The singleton and the pair satisfy their own conditions, by the membership lemma
 - `sglOf⁅⁆`{.Agda} shows by `∈sgl-intro`{.Agda} and `∈sgl-elim`{.Agda} that the singleton of `U`{.Agda} satisfies `SglOf U`{.Agda}.
 - `pairOf⁅⁆`{.Agda} shows by `∈pair-introL`{.Agda}, `∈pair-introR`{.Agda} and `∈pair-elim`{.Agda} that the pair of `U`{.Agda} and `W`{.Agda} satisfies `PairOf U W`{.Agda}.
 <!--zh-->
-单点集和无序对满足它们各自的条件，这由上面的成员引理得出。
+单元素集和无序对满足它们各自的条件，这由上面的成员引理得出。
 
 **构造** (`sglOf⁅⁆`{.Agda} `pairOf⁅⁆`{.Agda})
 
-- `sglOf⁅⁆`{.Agda} 由 `∈sgl-intro`{.Agda} 与 `∈sgl-elim`{.Agda} 表明 `U`{.Agda} 的单点集满足 `SglOf U`{.Agda}。
+- `sglOf⁅⁆`{.Agda} 由 `∈sgl-intro`{.Agda} 与 `∈sgl-elim`{.Agda} 表明 `U`{.Agda} 的单元素集满足 `SglOf U`{.Agda}。
 - `pairOf⁅⁆`{.Agda} 由 `∈pair-introL`{.Agda}、`∈pair-introR`{.Agda} 与 `∈pair-elim`{.Agda} 表明 `U`{.Agda} 与 `W`{.Agda} 的无序对满足 `PairOf U W`{.Agda}。
 <!--ja-->
-単集合と非順序対は、それぞれの条件を満たす。これは上の所属の補題から従う。
+一元集合と非順序対は、それぞれの条件を満たす。これは上の所属の補題から従う。
 
 **構成** (`sglOf⁅⁆`{.Agda} `pairOf⁅⁆`{.Agda})
 
-- `sglOf⁅⁆`{.Agda} は、`∈sgl-intro`{.Agda} と `∈sgl-elim`{.Agda} により、`U`{.Agda} の単集合が `SglOf U`{.Agda} を満たすことを示す。
+- `sglOf⁅⁆`{.Agda} は、`∈sgl-intro`{.Agda} と `∈sgl-elim`{.Agda} により、`U`{.Agda} の一元集合が `SglOf U`{.Agda} を満たすことを示す。
 - `pairOf⁅⁆`{.Agda} は、`∈pair-introL`{.Agda}、`∈pair-introR`{.Agda}、`∈pair-elim`{.Agda} により、`U`{.Agda} と `W`{.Agda} の非順序対が `PairOf U W`{.Agda} を満たすことを示す。
 <!--/-->
 
@@ -372,18 +372,18 @@ The conditions are transported along equations of sets: a set equal to the singl
 - `sglOf-subst`{.Agda} shows that if `w`{.Agda} equals the singleton of `U`{.Agda}, then `SglOf U w`{.Agda} holds.
 - `pairOf-subst`{.Agda} shows that if `w`{.Agda} equals the pair of `U`{.Agda} and `W`{.Agda}, then `PairOf U W w`{.Agda} holds.
 <!--zh-->
-这两个条件可以沿集合之间的等式搬运：等于单点集或无序对的集合满足相应的条件。
+这两个条件可以沿集合之间的等式搬运：等于单元素集或无序对的集合满足相应的条件。
 
 **构造** (`sglOf-subst`{.Agda} `pairOf-subst`{.Agda})
 
-- `sglOf-subst`{.Agda} 表明：若 `w`{.Agda} 等于 `U`{.Agda} 的单点集，则 `SglOf U w`{.Agda} 成立。
+- `sglOf-subst`{.Agda} 表明：若 `w`{.Agda} 等于 `U`{.Agda} 的单元素集，则 `SglOf U w`{.Agda} 成立。
 - `pairOf-subst`{.Agda} 表明：若 `w`{.Agda} 等于 `U`{.Agda} 与 `W`{.Agda} 的无序对，则 `PairOf U W w`{.Agda} 成立。
 <!--ja-->
-この二つの条件は、集合の等式に沿って運べる。単集合または非順序対に等しい集合は、対応する条件を満たす。
+この二つの条件は、集合の等式に沿って運べる。一元集合または非順序対に等しい集合は、対応する条件を満たす。
 
 **構成** (`sglOf-subst`{.Agda} `pairOf-subst`{.Agda})
 
-- `sglOf-subst`{.Agda} は、`w`{.Agda} が `U`{.Agda} の単集合に等しいなら `SglOf U w`{.Agda} が成り立つことを示す。
+- `sglOf-subst`{.Agda} は、`w`{.Agda} が `U`{.Agda} の一元集合に等しいなら `SglOf U w`{.Agda} が成り立つことを示す。
 - `pairOf-subst`{.Agda} は、`w`{.Agda} が `U`{.Agda} と `W`{.Agda} の非順序対に等しいなら `PairOf U W w`{.Agda} が成り立つことを示す。
 <!--/-->
 
@@ -420,9 +420,9 @@ prChar-fwd : (Q U W : V♯)
 <!--en-->
 **Proof** The set `pr U W`{.Agda} is the pair of `⁅ U ⁆s`{.Agda} and `⁅ U , W ⁆`{.Agda}, so `pair-char`{.Agda} asks for three facts. The first hypothesis yields a member `w`{.Agda} of `Q`{.Agda} satisfying `SglOf U`{.Agda}; the equation `sglOf→≡`{.Agda} identifies it with the singleton, so the singleton belongs to `Q`{.Agda}. The second hypothesis does the same for the pair. Both eliminations are into membership in `Q`{.Agda}, a null proposition, so `rec♯`{.Agda} applies. For the third fact, `map♯`{.Agda} and `sumMap`{.Agda} convert the alternatives `SglOf`{.Agda} and `PairOf`{.Agda} of each member into the equations required by `pair-char`{.Agda}.
 <!--zh-->
-**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单点集，所以单点集属于 `Q`{.Agda}。第二个假设对无序对作同样的事。这两处消去的目标都是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
+**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单元素集，所以单元素集属于 `Q`{.Agda}。第二个假设对无序对作同样的事。这两处消去的目标都是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
 <!--ja-->
-**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを単集合と同一視するので、単集合は `Q`{.Agda} に属する。第二の仮定は非順序対について同じことを行う。どちらの消去も目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
+**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを一元集合と同一視するので、一元集合は `Q`{.Agda} に属する。第二の仮定は非順序対について同じことを行う。どちらの消去も目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
 <!--/-->
 
 ```agda
@@ -473,9 +473,9 @@ prChar-bwd Q U W e = h₁ , h₂ , h₃
 <!--en-->
 The singleton `⁅ U ⁆s`{.Agda} is the first member of `pr U W`{.Agda}, so it belongs to `Q`{.Agda}, and it satisfies `SglOf U`{.Agda} by `sglOf⁅⁆`{.Agda}.
 <!--zh-->
-单点集 `⁅ U ⁆s`{.Agda} 是 `pr U W`{.Agda} 的第一个成员，所以它属于 `Q`{.Agda}，并且由 `sglOf⁅⁆`{.Agda} 满足 `SglOf U`{.Agda}。
+单元素集 `⁅ U ⁆s`{.Agda} 是 `pr U W`{.Agda} 的第一个成员，所以它属于 `Q`{.Agda}，并且由 `sglOf⁅⁆`{.Agda} 满足 `SglOf U`{.Agda}。
 <!--ja-->
-単集合 `⁅ U ⁆s`{.Agda} は `pr U W`{.Agda} の第一の成員なので `Q`{.Agda} に属し、`sglOf⁅⁆`{.Agda} により `SglOf U`{.Agda} を満たす。
+一元集合 `⁅ U ⁆s`{.Agda} は `pr U W`{.Agda} の第一の成員なので `Q`{.Agda} に属し、`sglOf⁅⁆`{.Agda} により `SglOf U`{.Agda} を満たす。
 <!--/-->
 
 ```agda
@@ -499,9 +499,9 @@ Likewise, the pair `⁅ U , W ⁆`{.Agda} is the second member of `pr U W`{.Agda
 <!--en-->
 Finally, a member `y`{.Agda} of `Q`{.Agda} is a member of `pr U W`{.Agda}, so `∈pair-elim`{.Agda} says that it equals the singleton or the pair. The transport lemmas `sglOf-subst`{.Agda} and `pairOf-subst`{.Agda} turn each alternative into the required condition.
 <!--zh-->
-最后，`Q`{.Agda} 的成员 `y`{.Agda} 是 `pr U W`{.Agda} 的成员，所以 `∈pair-elim`{.Agda} 说它等于单点集或无序对。搬运引理 `sglOf-subst`{.Agda} 与 `pairOf-subst`{.Agda} 把每个选项变成所需的条件。
+最后，`Q`{.Agda} 的成员 `y`{.Agda} 是 `pr U W`{.Agda} 的成员，所以 `∈pair-elim`{.Agda} 说它等于单元素集或无序对。搬运引理 `sglOf-subst`{.Agda} 与 `pairOf-subst`{.Agda} 把每个选项变成所需的条件。
 <!--ja-->
-最後に、`Q`{.Agda} の成員 `y`{.Agda} は `pr U W`{.Agda} の成員なので、`∈pair-elim`{.Agda} により単集合か非順序対に等しい。運搬の補題 `sglOf-subst`{.Agda} と `pairOf-subst`{.Agda} が各選択肢を求める条件に変える。
+最後に、`Q`{.Agda} の成員 `y`{.Agda} は `pr U W`{.Agda} の成員なので、`∈pair-elim`{.Agda} により一元集合か非順序対に等しい。運搬の補題 `sglOf-subst`{.Agda} と `pairOf-subst`{.Agda} が各選択肢を求める条件に変える。
 <!--/-->
 
 ```agda
@@ -521,13 +521,13 @@ The three characterizations are now written as formulas. Positions are de Bruijn
 
 现在把这三个刻画写成公式。位置是环境中的 de Bruijn 索引。在有界量词之内，约束变元取索引零，所有外层位置都要加 `suc`{.Agda}。
 
-**构造** (`sglAt`{.Agda}) 公式 `sglAt k i`{.Agda} 说：位置 `i`{.Agda} 处的集合属于位置 `k`{.Agda} 处的集合，并且后者的每个成员都等于它。这就是条件 `SglOf`{.Agda}，其中单点集的生成元在位置 `i`{.Agda}。
+**构造** (`sglAt`{.Agda}) 公式 `sglAt k i`{.Agda} 说：位置 `i`{.Agda} 处的集合属于位置 `k`{.Agda} 处的集合，并且后者的每个成员都等于它。这就是条件 `SglOf`{.Agda}，其中单元素集的生成元在位置 `i`{.Agda}。
 <!--ja-->
 ## 読解式
 
 三つの特徴づけを論理式として書く。位置は環境への de Bruijn 添字である。有界量化子の内側では、束縛変数が添字零をとり、外側の位置はすべて `suc`{.Agda} だけずれる。
 
-**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、単集合の生成元が位置 `i`{.Agda} にある。
+**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、一元集合の生成元が位置 `i`{.Agda} にある。
 <!--/-->
 
 ```agda
