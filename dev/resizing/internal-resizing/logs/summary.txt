@@ -1,0 +1,11 @@
+SameLevel exit=0 seconds=0
+InternalResizing exit=0 seconds=1
+BoolSheaf exit=0 seconds=1
+SharpResizing exit=0 seconds=0
+SharpPresentation exit=0 seconds=1
+SharpConstructions exit=0 seconds=1
+SharpModel exit=0 seconds=0
+Fail-NullStable exit=42 seconds=1
+Fail-IEM exit=42 seconds=0
+Fail-GlueBig exit=42 seconds=1
+Fail-ForallSmall exit=42 seconds=1

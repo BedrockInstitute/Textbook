@@ -1,0 +1,193 @@
+{-# OPTIONS --cubical --safe --guardedness #-}
+-- Probe F2 (positive).  V.Constructions over the split assumption.
+-- Everything except `separate` needs only Ω¬¬-resizing at ℓ (isEssSmall Ω₀):
+-- pairs, union, successor, numerals, ω and the power set.  Separation by an
+-- arbitrary null predicate (the truth value of a formula with unbounded
+-- quantifiers) is the one construction that consumes null resizing (NR),
+-- because such a truth value lives at ℓ+1 and must index a set at ℓ.
+
+open import Base.Prelude
+open import LocallySmall using ( Ω₀ )
+open import BoolSheaf using ( isEssSmall )
+
+module SharpConstructions {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ {ℓ})) where
+
+open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯ )
+open import FOL.ZFStructure using ( sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import LocallySmall {ℓ} using ( ∈-small; ∈-smallNull )
+open import InternalResizing {ℓ} using ( NR )
+open import SharpPresentation {ℓ} Ω₀r
+  using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ; Ω'; code₀; decode₀; decode-code₀ )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open import Cubical.Foundations.Equiv using ( fiber )
+
+sett-in : {X : Type ℓ} {ix : X → V♯} {z : V♯} (x : X) → ix x ≡ z → z ∈ᵗ sett X ix
+sett-in x p = ∣ x , p ∣♯
+
+sett-out : ∀ {ℓq} {X : Type ℓ} {ix : X → V♯} {z : V♯} (Q : hProp ℓq) → isNull ℓ Q
+         → ((x : X) → ix x ≡ z → ⟨ Q ⟩) → z ∈ᵗ sett X ix → ⟨ Q ⟩
+sett-out Q n f = rec♯ Q n λ u → f (u .fst) (u .snd)
+
+∅ : V♯
+∅ = sett (⊥* {ℓ}) (λ ())
+
+∅-empty : (z : V♯) → z ∈ᵗ ∅ → ⊥₀
+∅-empty z = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) λ ()
+
+⁅_⁆s : V♯ → V♯
+⁅ a ⁆s = sett (⊤* {ℓ}) (λ _ → a)
+
+singl→ : {a z : V♯} → z ∈ᵗ ⁅ a ⁆s → z ≡ a
+singl→ {a} {z} = sett-out (Path♯ z a) (nullPath z a) λ _ p → sym p
+
+singl← : {a z : V♯} → z ≡ a → z ∈ᵗ ⁅ a ⁆s
+singl← p = sett-in tt* (sym p)
+
+⁅_,_⁆ : V♯ → V♯ → V♯
+⁅ a , b ⁆ = sett (⊤* {ℓ} ⊎ ⊤* {ℓ}) (⊎-rec (λ _ → a) (λ _ → b))
+
+pair→ : {a b z : V♯} → z ∈ᵗ ⁅ a , b ⁆ → ∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]
+pair→ {a} {b} {z} = map♯ which
+  where
+  which : fiber (⊎-rec (λ _ → a) (λ _ → b)) z → (z ≡ a) ⊎ (z ≡ b)
+  which (inl _ , p) = inl (sym p)
+  which (inr _ , p) = inr (sym p)
+
+pair← : {a b z : V♯} → ∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ] → z ∈ᵗ ⁅ a , b ⁆
+pair← {a} {b} {z} = map♯ back
+  where
+  back : (z ≡ a) ⊎ (z ≡ b) → fiber (⊎-rec (λ _ → a) (λ _ → b)) z
+  back (inl p) = inl tt* , sym p
+  back (inr p) = inr tt* , sym p
+
+⋃ᶠ : (X : Type ℓ) → (X → V♯) → V♯
+⋃ᶠ X f = sett (Σ[ x ∶ X ] ⟪ f x ⟫) (λ t → ⟪ f (t .fst) ⟫↪ (t .snd))
+
+⋃ᶠ→ : {X : Type ℓ} {f : X → V♯} {z : V♯} → z ∈ᵗ ⋃ᶠ X f → ∥ Σ[ x ∶ X ] z ∈ᵗ f x ∥♯[ ℓ ]
+⋃ᶠ→ {f = f} = map♯ λ u →
+  u .fst .fst , subst (_∈ᵗ f (u .fst .fst)) (u .snd) (member (f (u .fst .fst)) (u .fst .snd))
+
+⋃ᶠ← : {X : Type ℓ} {f : X → V♯} {z : V♯} → ∥ Σ[ x ∶ X ] z ∈ᵗ f x ∥♯[ ℓ ] → z ∈ᵗ ⋃ᶠ X f
+⋃ᶠ← = map♯ λ u → (u .fst , ∈-asFiber (u .snd) .fst) , ∈-asFiber (u .snd) .snd
+
+infix 30 ⋃_
+⋃_ : V♯ → V♯
+⋃ v = ⋃ᶠ ⟪ v ⟫ ⟪ v ⟫↪
+
+⋃→ : {v z : V♯} → z ∈ᵗ ⋃ v → ∥ Σ[ y ∶ V♯ ] (y ∈ᵗ v) × (z ∈ᵗ y) ∥♯[ ℓ ]
+⋃→ {v} r = map♯ (λ u → ⟪ v ⟫↪ (u .fst) , member v (u .fst) , u .snd) (⋃ᶠ→ r)
+
+⋃← : {v z : V♯} → ∥ Σ[ y ∶ V♯ ] (y ∈ᵗ v) × (z ∈ᵗ y) ∥♯[ ℓ ] → z ∈ᵗ ⋃ v
+⋃← {v} {z} t = ⋃ᶠ← (map♯ pick t)
+  where
+  pick : Σ[ y ∶ V♯ ] (y ∈ᵗ v) × (z ∈ᵗ y) → Σ[ m ∶ ⟪ v ⟫ ] z ∈ᵗ ⟪ v ⟫↪ m
+  pick u = ∈-asFiber (u .snd .fst) .fst
+         , subst (z ∈ᵗ_) (sym (∈-asFiber (u .snd .fst) .snd)) (u .snd .snd)
+
+sucV : V♯ → V♯
+sucV x = sett (⟪ x ⟫ ⊎ ⊤* {ℓ}) (⊎-rec ⟪ x ⟫↪ (λ _ → x))
+
+∈sucV→ : {x z : V♯} → z ∈ᵗ sucV x → ∥ (z ∈ᵗ x) ⊎ (z ≡ x) ∥♯[ ℓ ]
+∈sucV→ {x} {z} = map♯ which
+  where
+  which : fiber (⊎-rec ⟪ x ⟫↪ (λ _ → x)) z → (z ∈ᵗ x) ⊎ (z ≡ x)
+  which (inl m , p) = inl (subst (_∈ᵗ x) p (member x m))
+  which (inr _ , p) = inr (sym p)
+
+∈sucV← : {x z : V♯} → ∥ (z ∈ᵗ x) ⊎ (z ≡ x) ∥♯[ ℓ ] → z ∈ᵗ sucV x
+∈sucV← {x} {z} = map♯ back
+  where
+  back : (z ∈ᵗ x) ⊎ (z ≡ x) → fiber (⊎-rec ⟪ x ⟫↪ (λ _ → x)) z
+  back (inl r) = inl (∈-asFiber r .fst) , ∈-asFiber r .snd
+  back (inr p) = inr tt* , sym p
+
+infix 30 #_
+#_ : ℕ → V♯
+# zero = ∅
+# suc n = sucV (# n)
+
+ω : V♯
+ω = sett (Lift {ℓ-zero} {ℓ} ℕ) (λ n → # lower n)
+
+ω→ : {z : V♯} → z ∈ᵗ ω → ∥ Σ[ n ∶ ℕ ] z ≡ # n ∥♯[ ℓ ]
+ω→ = map♯ λ u → lower (u .fst) , sym (u .snd)
+
+ω← : {z : V♯} → ∥ Σ[ n ∶ ℕ ] z ≡ # n ∥♯[ ℓ ] → z ∈ᵗ ω
+ω← = map♯ λ u → lift (u .fst) , sym (u .snd)
+
+------------------------------------------------------------------------
+-- Separation by a null predicate: the one consumer of null resizing
+
+module _ (nr : NR) (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
+  private
+    small-φ : ⟪ v ⟫ → hProp ℓ
+    small-φ m = nr (φ (⟪ v ⟫↪ m)) (nφ _) .fst
+    e-φ : (m : ⟪ v ⟫) → ⟨ φ (⟪ v ⟫↪ m) ⟩ ≃ ⟨ small-φ m ⟩
+    e-φ m = nr (φ (⟪ v ⟫↪ m)) (nφ _) .snd
+
+  separate : V♯
+  separate = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ small-φ m ⟩) (λ t → ⟪ v ⟫↪ (t .fst))
+
+  separate→ : {z : V♯} → z ∈ᵗ separate → (z ∈ᵗ v) × ⟨ φ z ⟩
+  separate→ {z} = sett-out ((z ∈ v) .fst ∧ φ z) (null∧ ℓ ((z ∈ v) .fst) (φ z) ((z ∈ v) .snd) (nφ z)) λ t p →
+      subst (_∈ᵗ v) p (member v (t .fst))
+    , subst (λ w → ⟨ φ w ⟩) p (invEq (e-φ (t .fst)) (t .snd))
+
+  separate← : {z : V♯} → z ∈ᵗ v → ⟨ φ z ⟩ → z ∈ᵗ separate
+  separate← {z} r q = ∣ (m , s) , p ∣♯
+    where
+    m : ⟪ v ⟫
+    m = ∈-asFiber r .fst
+    p : ⟪ v ⟫↪ m ≡ z
+    p = ∈-asFiber r .snd
+    q' : ⟨ φ (⟪ v ⟫↪ m) ⟩
+    q' = subst (λ w → ⟨ φ w ⟩) (sym p) q
+    s : ⟨ small-φ m ⟩
+    s = equivFun (e-φ m) q'
+
+------------------------------------------------------------------------
+-- Power set: only Ω¬¬-resizing (codes in Ω' ≃ Ω₀, membership via LocallySmall)
+
+∈₀ : V♯ → V♯ → Ω₀
+∈₀ z x = ∈-small z x .fst , ∈-smallNull z x
+
+∈₀→ : (z x : V♯) → ⟨ ∈₀ z x ⟩♯ → z ∈ᵗ x
+∈₀→ z x = invEq (∈-small z x .snd)
+
+∈₀← : (z x : V♯) → z ∈ᵗ x → ⟨ ∈₀ z x ⟩♯
+∈₀← z x = equivFun (∈-small z x .snd)
+
+subsetOf : (v : V♯) → (⟪ v ⟫ → Ω') → V♯
+subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode₀ (c m) ⟩♯) (λ t → ⟪ v ⟫↪ (t .fst))
+
+𝒫V : V♯ → V♯
+𝒫V v = sett (⟪ v ⟫ → Ω') (subsetOf v)
+
+_⊆ᵗ_ : V♯ → V♯ → Type (ℓ-suc ℓ)
+x ⊆ᵗ y = (z : V♯) → z ∈ᵗ x → z ∈ᵗ y
+
+power→ : {v x : V♯} → x ∈ᵗ 𝒫V v → x ⊆ᵗ v
+power→ {v} {x} = sett-out Sub nullSub λ c p z r →
+  sett-out ((z ∈ v) .fst) ((z ∈ v) .snd) (λ t q → subst (_∈ᵗ v) q (member v (t .fst)))
+    (subst (z ∈ᵗ_) (sym p) r)
+  where
+  Sub : hProp (ℓ-suc ℓ)
+  Sub = (x ⊆ᵗ v) , isPropΠ2 λ z _ → isProp∈ᵗ z v
+  nullSub : isNull ℓ Sub
+  nullSub P d f z r = (z ∈ v) .snd P d λ p → f p z r
+
+power← : {v x : V♯} → x ⊆ᵗ v → x ∈ᵗ 𝒫V v
+power← {v} {x} sub = ∣ c₀ , extensionality (subsetOf v c₀) x to from ∣♯
+  where
+  c₀ : ⟪ v ⟫ → Ω'
+  c₀ m = code₀ (∈₀ (⟪ v ⟫↪ m) x)
+  to : (z : V♯) → z ∈ᵗ subsetOf v c₀ → z ∈ᵗ x
+  to z = sett-out ((z ∈ x) .fst) ((z ∈ x) .snd) λ t q →
+    subst (_∈ᵗ x) q (∈₀→ (⟪ v ⟫↪ (t .fst)) x
+      (subst ⟨_⟩♯ (decode-code₀ (∈₀ (⟪ v ⟫↪ (t .fst)) x)) (t .snd)))
+  hit : (z : V♯) → z ∈ᵗ x → Σ[ m ∶ ⟪ v ⟫ ] (⟪ v ⟫↪ m ≡ z) → z ∈ᵗ subsetOf v c₀
+  hit z r t = ∣ (t .fst , subst ⟨_⟩♯ (sym (decode-code₀ (∈₀ (⟪ v ⟫↪ (t .fst)) x)))
+                             (∈₀← (⟪ v ⟫↪ (t .fst)) x (subst (_∈ᵗ x) (sym (t .snd)) r))) , t .snd ∣♯
+  from : (z : V♯) → z ∈ᵗ x → z ∈ᵗ subsetOf v c₀
+  from z r = hit z r (∈-asFiber (sub z r))
