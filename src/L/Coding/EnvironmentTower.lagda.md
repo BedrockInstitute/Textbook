@@ -211,9 +211,6 @@ module EnvFacts (W : S) where
     ι : ⟪ W .fst ⟫ → V♯
     ι = ⟪ W .fst ⟫↪
 
-    ι∈ : (q : ⟪ W .fst ⟫) → ι q ∈ᵗ W .fst
-    ι∈ q = member (W .fst) q
-
     g0 : Ix W 0
     g0 ()
 

@@ -32,8 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; hProp♯≡ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction
-        ; Path♯; nullPath )
+  using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; _∈ₛ_; ∈∈ₛ )
 open import V.Constructions {ℓ} Ωr using ( _⊆ᵗ_ )
 ```
@@ -184,18 +183,6 @@ module Collapse (X : S) where
 
 </div>
 </details>
-
-```agda
-  unique : (f : S → S)
-         → ((x : S) → f x ≡ sett (Fiber x) (λ p → f (⟪ x ⟫↪ (p .fst))))
-         → (x : S) → π x ≡ f x
-  unique f h = ∈-induction (λ x → Path♯ (π x) (f x)) (λ x → nullPath (π x) (f x)) stepU
-    where
-    stepU : (x : S) → ((y : S) → y ∈ᵗ x → π y ≡ f y) → π x ≡ f x
-    stepU x IH = π-compute x
-      ∙ cong (sett (Fiber x)) (funExt λ p → IH (⟪ x ⟫↪ (p .fst)) (member x (p .fst)))
-      ∙ sym (h x)
-```
 
 ```agda
   fixes : (Y : S) → Y ⊆ᵗ X → isTrans Y → (y : S) → y ∈ᵗ Y → π y ≡ y

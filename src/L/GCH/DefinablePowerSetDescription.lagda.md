@@ -31,7 +31,6 @@ module L.GCH.DefinablePowerSetDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-s
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
-open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
@@ -89,9 +88,6 @@ opaque
 
 opaque
   unfolding defAt
-
-  Δ₀-defAt : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) → Δ₀ (defAt v w T C N)
-  Δ₀-defAt v w T C N = checkΔ₀ (defAt v w T C N) tt
 
   defAt-out : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
             → ⟨ γ ⊨ defAt v w T C N ⟩♯ → ⟨ γ ⊨ memAt v w T C N ⟩♯ × ⟨ γ ⊨ allAt v w T C N ⟩♯

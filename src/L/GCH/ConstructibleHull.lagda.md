@@ -1564,20 +1564,11 @@ module Condense′ (lam : S) (ordλ : IsOrd lam)
   hullStep : ℕ → CS.S
   hullStep = HI.hullStep
 
-  hullStep-suc : (n : ℕ) → hullStep (suc n) ≡ TB.Φ (hullStep n)
-  hullStep-suc = HI.hullStep-suc
-
-  hullStep-in : (c : T.Code) → (T.val c) .fst ∈ᵗ (hullStep (HI.depth c)) .fst
-  hullStep-in = HI.hullStep-in
-
   hullStep⊆Hull : (n : ℕ) (z : S) → z ∈ᵗ (hullStep n) .fst → z ∈ᵗ HS.M
   hullStep⊆Hull = HI.hullStep⊆Hull
 
   M-isL : ⟨ isL HS.M ⟩
   M-isL = HI.M-isL
-
-  pixL : (x : S) → x ∈ᵗ HSC.πX → ⟨ isL x ⟩
-  pixL = D.pixL
 
   condenses′ : Σ[ β ∶ S ] (IsOrd β × (HSC.πX ≡ Lset β))
   condenses′ = Condense.condenses lam ordλ succλ X X⊆L ∅∈λ elem sup D.pixL

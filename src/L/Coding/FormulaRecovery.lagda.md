@@ -173,21 +173,6 @@ module Decode {K : Type ℓ} (f : K → V♯)
         qN = sp .fst
         qx = sp .snd
 
-      unSame : (k : ℕ) (op : ∀ {i} → Formula K i → Formula K i)
-             → (∀ {i} (φ : Formula K i)
-                → VCode.⌜ mapFo f (op φ) ⌝ ≡ VCode.mkTag k VCode.⌜ mapFo f φ ⌝)
-             → UnSame k (keyOf j z) → Coded f j z
-      unSame k op qop (N , (a , (e , ha))) = map♯
-        (λ { (φ , qφ) → op φ
-           , ( qop φ ∙ cong (VCode.mkTag k) qφ ∙ sym qx ) })
-        (rec j a (subst (λ w → rank (a .fst) ∈ᵗ rank w) (sym qx)
-                   (payload≺ (# k) (a .fst)))
-                 (inD j N a qN ha))
-        where
-        sp = split N (pr (# k) (a .fst)) e
-        qN = sp .fst
-        qx = sp .snd
-
       konst : (k : ℕ) (op : ∀ {i} → Formula K i)
             → (∀ i → VCode.⌜ mapFo f (op {i}) ⌝ ≡ VCode.mkTag k (# 0))
             → UnWit k zeroPay γ (keyOf j z) → Coded f j z

@@ -28,11 +28,10 @@ module V.Presentation {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isDense; isSheaf; ∣_∣♯; rec♯; isNull; map♯; ∥_∥♯[_] )
+open import Base.DoubleNegationSheaf  using ( isDense; isSheaf; rec♯; isNull; map♯; ∥_∥♯[_] )
 open import Base.InternalClassical using ( module Classical; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ}
-  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp )
 ```
 
 ```agda
@@ -186,13 +185,6 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ↪-inj {v} {m} {n} p = sym (retEq ⟪ v ⟫≃ m)
   ∙ cong (invEq ⟪ v ⟫≃) (Σ≡Prop (λ z → isProp∈ᵗ z v) p)
   ∙ retEq ⟪ v ⟫≃ n
-```
-
-```agda
-represents : (v : V♯) → v ≡ sett ⟪ v ⟫ (⟪ v ⟫↪)
-represents v = extensionality v (sett ⟪ v ⟫ (⟪ v ⟫↪))
-  (λ z r → ∣ ∈-asFiber r ∣♯)
-  (λ z → rec♯ ((z ∈ v) .fst) ((z ∈ v) .snd) λ u → subst (_∈ᵗ v) (u .snd) (member v (u .fst)))
 ```
 
 ```agda

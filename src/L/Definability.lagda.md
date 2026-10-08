@@ -144,10 +144,6 @@ module DefOf (A : S) where
     atom : ⟪ A ⟫ → Formula ⟪ A ⟫ 1
     atom mₐ = var zero ∈̇ con mₐ
 
-    atom-mem : (mₐ m : ⟪ A ⟫)
-             → (⟪ A ⟫↪ m ∈ˢ defSet (atom mₐ)) ≡ (⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ)
-    atom-mem mₐ m = defSet-mem (atom mₐ) m
-
     defSet-atom≡ : (mₐ : ⟪ A ⟫) → defSet (atom mₐ) ≡ ⟪ A ⟫↪ mₐ
     defSet-atom≡ mₐ = extensionality (defSet (atom mₐ)) (⟪ A ⟫↪ mₐ) sub₁ sub₂
       where

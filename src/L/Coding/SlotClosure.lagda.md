@@ -39,8 +39,7 @@ open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ωr
-  using ( closedAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in
-        ; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt )
+  using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
 open import L.Coding.SatisfactionTable {ℓ} Ωr
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
@@ -141,28 +140,6 @@ module _ (B : S) where
     impC = binSame 4 _⇒̇_ (λ _ m → m) (λ _ _ → refl)
              (λ a' b' → Parts.left B keyʟ (a' ⇒̇ b') a' b')
              (λ a' b' → Parts.right B keyʟ (a' ⇒̇ b') a' b')
-    unSame : (k' : ℕ) (op : ∀ {m} → Formula S m → Formula S m)
-           → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-              → Σ[ a' ∶ Formula S m ] (ψ ≡ op a'))
-           → (∀ {m} (a' : Formula S m) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
-           → (∀ {m} (a' : Formula S m) (z : V♯)
-              → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a')) .fst)
-           → ⟨ δ ⊨ unShapeAt Ci k' (oneSameAt Ci) ⟩♯
-    unSame k' op get payOp inA = unSameClosed-in Ci k' δ
-      (λ c ar a c∈ sh → recΩ (pr (ar .fst) (a .fst) ∈ (Sl φ) .fst)
-        (λ { (m , ψ , (q , incl)) →
-          let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
-              g  = get ψ (r .fst)
-              a' = g .fst
-              eψ = g .snd
-              pay = cong (λ p → p .fst) (sym (payOp a'))
-                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → w ∈ᵗ (Sl φ) .fst)
-               (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
-               (incl ((keyʟ a') .fst)
-                 (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
-                   (inA a' _ (Parts.self B keyʟ a')))) })
-        (slot-inv B φ (c .fst) c∈))
     unSucc : (k' : ℕ) (op : ∀ {m} → Formula S (suc m) → Formula S m)
            → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
               → Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op a'))

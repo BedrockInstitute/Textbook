@@ -180,8 +180,6 @@ module Bound1 (α : V♯) (oα : IsOrd α) where
 
 ```agda
   private
-    W : ⟪ α ⟫ → (c : V♯) → IsOrd c → S → V♯
-    W m c oc s = stage (s .fst) (s .snd)
 ```
 
 ```agda
@@ -268,11 +266,6 @@ module Bound1 (α : V♯) (oα : IsOrd α) where
 ```agda
   α∈β : α ∈ᵗ β
   α∈β = tr β oβ (b6 .fst) α b6∈ (b6 .snd .snd .fst)
-```
-
-```agda
-  ω∈β : ω ∈ᵗ β
-  ω∈β = tr β oβ (b6 .fst) ω b6∈ (b6 .snd .snd .snd)
 ```
 
 ```agda

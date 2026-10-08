@@ -31,7 +31,6 @@ module L.GCH.SatisfactionDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-suc �
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import FOL.LevyHierarchy using ( Δ₀; δ-∧ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ωr using ( #_ )
@@ -44,12 +43,11 @@ open import L.Coding.PinnedRecursion {ℓ} Ωr using ( module Match ) public
 open import L.Coding.PinnedRecursion {ℓ} Ωr using ( module SatSoundC; module SatHoldsC )
 open import L.Coding.Quantification {ℓ} Ωr using ( f0; down )
 open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags; codesAt; Δ₀-codesAt )
+open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags; codesAt )
 open import L.Coding.CodeDomainAdequacy {ℓ} Ωr
   using ( module CodesSound; module CodesComplete; module CodesHolds )
-open import L.Coding.EnvironmentTower {ℓ} Ωr
-  using ( towerAt; Δ₀-towerAt; module Tower; module TowerRead; module TowerHolds )
-open import L.Coding.SatisfactionClauses {ℓ} Ωr using ( tableAt; Δ₀-tableAt )
+open import L.Coding.EnvironmentTower {ℓ} Ωr using ( towerAt; module Tower; module TowerRead; module TowerHolds )
+open import L.Coding.SatisfactionClauses {ℓ} Ωr using ( tableAt )
 open import L.Coding.SatisfactionClauseSemantics {ℓ} Ωr using ( module Frame; module Bridge )
 open import L.Coding.SatisfactionGraphSet {ℓ} Ωr using ( module SatGraph )
 ```
@@ -266,11 +264,6 @@ opaque
 ```agda
 opaque
   unfolding satAt
-```
-
-```agda
-  Δ₀-satAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (satAt T w C E N)
-  Δ₀-satAt T w C E N = δ-∧ (Δ₀-towerAt E w (N f0)) (δ-∧ (Δ₀-codesAt C w E N) (Δ₀-tableAt T w C E N))
 ```
 
 ```agda

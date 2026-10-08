@@ -40,7 +40,8 @@ open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; #mono; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Expressions {ℓ} Ωr using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
-open import L.Coding.Closure {ℓ} Ωr using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSameClosed-out; unSuccClosed-out; binSuccClosed-out )
+open import L.Coding.Closure {ℓ} Ωr
+  using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
 open import L.Coding.CodeConstructibility {ℓ} Ωr using ( key; codeL; codeTmL; closure-inv )
 open import L.Coding.SubformulaClosure {ℓ} Ωr using ( clo )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
@@ -344,11 +345,6 @@ module Peel {m : ℕ} (C A : Fin m) (γ : Vec S m)
        → BinSame k c
     bs k h (N , (a , (b , (e , _)))) =
       N , (a , (b , (e , binSameClosed-out C k γ h c N a b c∈ e)))
-
-    us : (k : ℕ) → ⟨ γ ⊨ unShapeAt C k (oneSameAt C) ⟩♯ → UnWit k noneU γ c
-       → UnSame k c
-    us k h (N , (a , (e , _))) =
-      N , (a , (e , unSameClosed-out C k γ h c N a c∈ e))
 
     uz : (k : ℕ) → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯ → UnWit k noneU γ c
        → UnSucc k c

@@ -626,16 +626,8 @@ module Internal (D R : S)
     colTable-in b = subst (λ t → pr (↪ b) t ∈ᵗ colTable .fst)
       (cong col (Dom≡ (toDom-val (up b) (up-mem b)))) (CT.F-in (up b) (up-mem b))
 
-    colTable-out : (y : S) → ⟨ y ∈ˢ colTable ⟩♯
-                 → ∥ Σ[ b ∶ Dom ] (y .fst ≡ pr (↪ b) (col b)) ∥♯[ ℓ ]
-    colTable-out y hy = map♯ (λ { (q , mq , e) → toDom q mq
-      , e ∙ cong (λ t → pr t (col (toDom q mq))) (sym (toDom-val q mq)) }) (CT.F-out (y .fst) hy)
-
     Fib : S → S → Type (ℓ-suc ℓ)
     Fib x v = Σ[ mx ∶ Mem x ] (v .fst ≡ col (toDom x mx))
-
-    isPropFib : (x v : S) → isProp (Fib x v)
-    isPropFib x v = isPropΣ (isPropMem x) (λ mx → trunc (v .fst) (col (toDom x mx)))
 
     colTable-pair : (x v : S) → Holds colTable x v → Fib x v
     colTable-pair = CT.pair-out

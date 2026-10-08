@@ -396,12 +396,6 @@ module _ {K : Type ℓ} (f : K → V♯) (h : (k : K) → ⟨ isL (f k) ⟩) whe
           inC φ' a below ma (cong₂ pr qa (pr-inj (qp ∙ qu) .fst))
         , inC φ' b below mb (cong₂ pr qa (pr-inj (qp ∙ qu) .snd))
 
-      oneOf : ∀ {n m'} (φ' : Formula K n) (a : Formula K m')
-            → Below φ' → key a ∈ᵗ closure φ'
-            → (ar p : V♯) → # m' ≡ ar → VCode.⌜ mapFo f a ⌝ ≡ p
-            → pr ar p ∈ᵗ C
-      oneOf φ' a below ma ar p qa qp = inC φ' a below ma (cong₂ pr qa qp)
-
       upOf : ∀ {n m'} (φ' : Formula K n) (a : Formula K (suc m'))
            → Below φ' → key a ∈ᵗ closure φ'
            → (ar p : V♯) → # m' ≡ ar → VCode.⌜ mapFo f a ⌝ ≡ p

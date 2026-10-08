@@ -205,7 +205,6 @@ module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
 
 ```agda
     hTot = hT .fst
-    hOn = hT .snd .fst
     hTen = hT .snd .snd
 ```
 

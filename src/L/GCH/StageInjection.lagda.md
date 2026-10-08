@@ -139,9 +139,6 @@ module Site (lam : V♯) (ordλ : IsOrd lam)
   uniqPre : (v : S) (x x' : V♯) → ⟨ PreP v x ⟩ → ⟨ PreP v x' ⟩ → x ≡ x'
   uniqPre v x x' (mx , e) (mx' , e') = CI.π-inj x x' mx mx' (e ∙ sym e')
 
-  isPropPre : (v : S) → isProp (Pre v)
-  isPropPre v (x , h) (x' , h') = Σ≡Prop (λ y → (PreP v y) .snd) (uniqPre v x x' h h')
-
   Mem : S → Type (ℓ-suc ℓ)
   Mem v = v .fst ∈ᵗ Lβ .fst
 

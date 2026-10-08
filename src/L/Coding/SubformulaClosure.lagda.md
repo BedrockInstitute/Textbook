@@ -36,7 +36,8 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Closure {ℓ} Ωr using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in )
+open import L.Coding.Closure {ℓ} Ωr
+  using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
 open import L.Coding.CodeConstructibility {ℓ} Ωr
   using ( closure; closureL; closure-inv; byTag; Concl; key )
 ```
@@ -105,14 +106,6 @@ module _ {K : Type ℓ} (f : K → V♯) (h : (k : K) → ⟨ isL (f k) ⟩) whe
           viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh
             ((pr (ar .fst) (a .fst) ∈ C) ∧̃ (pr (ar .fst) (b .fst) ∈ C))
             (use (ar .fst) (a .fst) (b .fst)))
-
-      one : ∀ {m} (γ : Vec S m) (k : ℕ)
-          → ((ar a : V♯) → Concl f h C k ar a → pr ar a ∈ᵗ C)
-          → ⟨ (D ∷ γ) ⊨ unShapeAt zero k (oneSameAt zero) ⟩♯
-      one γ k use = unSameClosed-in zero k (D ∷ γ)
-        (λ c ar a c∈ sh →
-          viaKey k c (ar .fst) (a .fst) c∈ sh
-            (pr (ar .fst) (a .fst) ∈ C) (use (ar .fst) (a .fst)))
 
       up : ∀ {m} (γ : Vec S m) (k : ℕ)
          → ((ar a : V♯) → Concl f h C k ar a → pr (sucV ar) a ∈ᵗ C)

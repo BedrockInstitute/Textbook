@@ -118,10 +118,6 @@ module Extract (F D : S)
     unique : (x y y' : S) → Holds x y → Holds x y' → y ≡ y'
     unique x y y' p q = Σ≡Prop (λ z → (isL z) .snd) (svAt-out zero γ sv x y y' p q)
 
-  isPropFib : (x : S) → isProp (Fib x)
-  isPropFib x (y , p) (y' , q) =
-    Σ≡Prop (λ w → (pr (x .fst) (w .fst) ∈ F .fst) .fst .snd) (unique x y y' p q)
-
   toVal : (x : S) → ∥ Fib x ∥♯[ ℓ ] → Fib x
   toVal x = extract isSheafL (λ y → (pr (x .fst) (y .fst) ∈ F .fst) .fst)
     (λ y → (pr (x .fst) (y .fst) ∈ F .fst) .snd) (unique x)

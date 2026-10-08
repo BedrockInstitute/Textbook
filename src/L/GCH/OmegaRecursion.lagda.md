@@ -65,9 +65,6 @@ module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 ```
 
 ```agda
-isSetS : isSet S
-isSetS = ZFStructure.isSetS 𝒮ʟ
-
 Holds : S → S → S → Type (ℓ-suc ℓ)
 Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 

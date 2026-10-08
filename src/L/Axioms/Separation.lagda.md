@@ -87,9 +87,6 @@ module FunctionalImage (a : S) (R : S → S → Ω♯ ℓ)
   img : Mem → S
   img p = fc (p .fst) (p .snd) .fst .fst
 
-  img-sat : (p : Mem) → ⟨ R (p .fst) (img p) ⟩♯
-  img-sat p = fc (p .fst) (p .snd) .fst .snd
-
   img-uniq : (p : Mem) (y : S) → ⟨ R (p .fst) y ⟩♯ → img p ≡ y
   img-uniq p y h = cong (λ p → p .fst) (fc (p .fst) (p .snd) .snd (y , h))
 

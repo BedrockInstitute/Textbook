@@ -79,9 +79,6 @@ module _ (P : S → Ω♯ ℓ) where
     decide (inl α∈α')       = ⊥₀-rec (leastα' α ordα pα α∈α')
     decide (inr (inl e))    = e
     decide (inr (inr α'∈α)) = ⊥₀-rec (leastα α' ordα' pα' α'∈α)
-
-  isPropLeastOrd : isProp LeastOrd
-  isPropLeastOrd u v = Σ≡Prop (λ β → Least β .snd) (least-unique (u .fst) (v .fst) (u .snd) (v .snd))
 ```
 
 ```agda

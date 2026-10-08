@@ -607,14 +607,6 @@ module Ordered (n : ℕ) (r : StageOrder n) where
               (λ a b c → trans (a .fst) (b .fst) (c .fst)) public
   open Over size points covers public
 
-  order : SWO♯ (Point n)
-  order = record
-    { _<∙_   = Below n
-    ; tri∙   = triPoint
-    ; irr∙   = λ a → before-irrefl n (a .fst)
-    ; trans∙ = λ a b c → trans (a .fst) (b .fst) (c .fst)
-    ; wf∙    = wellFounded }
-
   leastMem : (P : S → hProp (ℓ-suc ℓ)) → ∥ Σ[ a ∶ S ] ((a ∈ᵗ finiteStage n) × ⟨ P a ⟩) ∥♯[ ℓ ]
            → ∥ Σ[ m ∶ S ] ((m ∈ᵗ finiteStage n) × ⟨ P m ⟩
                × ((b : S) → b ∈ᵗ finiteStage n → ⟨ P b ⟩ → ⟨ before n b m ⟩ → ⊥₀)) ∥♯[ ℓ ]
@@ -692,10 +684,6 @@ isPropIsLevel a k = isProp× ((a .fst ∈ finiteStage k) .fst .snd)
 
 IsLevelₚ : Limit → ℕ → hProp (ℓ-suc ℓ)
 IsLevelₚ a k = IsLevel a k , isPropIsLevel a k
-
-nullIsLevel : (a : Limit) (k : ℕ) → isNull ℓ (IsLevelₚ a k)
-nullIsLevel a k P d f = (a .fst ∈ finiteStage k) .snd P d (λ p → f p .fst)
-                      , λ m m<k m∈ → d λ p → f p .snd m m<k m∈
 
 level-unique : (a : Limit) {k k' : ℕ} → IsLevel a k → IsLevel a k' → k ≡ k'
 level-unique a {k} {k'} l l' = byNat (k ≟ k')

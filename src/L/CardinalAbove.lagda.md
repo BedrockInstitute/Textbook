@@ -231,9 +231,6 @@ module Hartogs (a : V♯) where
 <div class="submodule-fold-content">
 
 ```agda
-    R : Rel
-    R = w .fst
-
     private
       good : ⟨ Good (w .fst) ⟩
       good = fromSmall (Good (w .fst)) (w .snd)

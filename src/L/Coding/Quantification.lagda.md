@@ -32,8 +32,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
-open import FOL.LevyHierarchy using
-  ( Δ₀; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
+open import FOL.LevyHierarchy  using ( Δ₀ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; ⁅_⁆s; sucV )
@@ -41,7 +40,6 @@ open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Absoluteness {ℓ} Ωr using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ωr using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
-open import L.Coding.Environment {ℓ} Ωr using ( Δ₀-sucAt )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate; container )
 open import L.Coding.Expressions {ℓ} Ωr using
   ( sucAtL; sucAtL-adequate; i0; i1; i11; sh )
@@ -152,8 +150,6 @@ module _ {m : ℕ} (γ : Vec S m) where
 Δ₀-prAtL : ∀ {m} (q u v : Fin m) → Δ₀ (prAtL q u v)
 Δ₀-prAtL q u v = Δ₀-liftFo _ (Δ₀-prAt q u v)
 
-Δ₀-sucAtL : ∀ {m} (i j : Fin m) → Δ₀ (sucAtL i j)
-Δ₀-sucAtL i j = Δ₀-liftFo _ (Δ₀-sucAt i j)
 suc-out : ∀ {m} (i j : Fin m) (γ : Vec S m) → ⟨ γ ⊨ sucAtL i j ⟩♯
         → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst)
 suc-out i j γ h = subst ⟨_⟩♯ (sucAtL-adequate i j γ) h
@@ -179,15 +175,6 @@ bothEx x body =
 bothAll : ∀ {m} → Fin m → Formula S (3 + m) → Formula S m
 bothAll x body =
   ∀̇∈ (var x) (∀̇∈ (var i0) (∀̇∈ (var i1) (prAtL (sh 3 x) i1 i0 ⇒̇ body)))
-
-Δ₀-sndEx : ∀ {m} (x u : Fin m) (body : Formula S (2 + m)) → Δ₀ body → Δ₀ (sndEx x u body)
-Δ₀-sndEx x u body d = δ-∃∈ (δ-∃∈ (δ-∧ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
-
-Δ₀-sndAll : ∀ {m} (x u : Fin m) (body : Formula S (2 + m)) → Δ₀ body → Δ₀ (sndAll x u body)
-Δ₀-sndAll x u body d = δ-∀∈ (δ-∀∈ (δ-⇒ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
-
-Δ₀-bothAll : ∀ {m} (x : Fin m) (body : Formula S (3 + m)) → Δ₀ body → Δ₀ (bothAll x body)
-Δ₀-bothAll x body d = δ-∀∈ (δ-∀∈ (δ-∀∈ (δ-⇒ (Δ₀-prAtL (sh 3 x) i1 i0) d)))
 ```
 
 <details open class="submodule-fold">

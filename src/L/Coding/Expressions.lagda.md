@@ -233,14 +233,6 @@ tagPairAtL : ∀ {n} → Fin n → ℕ → Fin n → Fin n → Formula S n
 tagPairAtL s k a b = PairExpression.read
   (PairExpression.pair (PairExpression.numeral k)
     (PairExpression.pair (PairExpression.slot a) (PairExpression.slot b))) id s
-
-tagPairAtL-adequate : ∀ {n} (s : Fin n) (k : ℕ) (a b : Fin n) (γ : Vec S n)
-  → (γ ⊨ tagPairAtL s k a b)
-  ≡ PairIs ((lookup s γ) .fst)
-      (pr (# k) (pr ((lookup a γ) .fst) ((lookup b γ) .fst)))
-tagPairAtL-adequate s k a b γ = PairExpression.adequate
-  (PairExpression.pair (PairExpression.numeral k)
-    (PairExpression.pair (PairExpression.slot a) (PairExpression.slot b))) id s γ
 ```
 
 ```agda

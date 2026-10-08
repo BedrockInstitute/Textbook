@@ -29,8 +29,7 @@ module L.Choice.EarliestDisagreement {ℓ : Level} (Ωr : ΩResizing (ℓ-suc �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; sepSheaf; module Connectives; recΩ
-        ; absurd♯ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
@@ -38,8 +37,7 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} Ωr using ( ∅-empty; #_; ω; ω→ )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ} Ωr
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; Lset; Lset→isL; IsOrd; Lset-mono )
+open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
 open import L.Ordinal {ℓ} Ωr using
   ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
 open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
@@ -62,7 +60,7 @@ import FOL.ZFModel
 ```
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; isSetS )
+open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
@@ -81,11 +79,6 @@ open ModelL using ( SetOf )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-
-  recS : ∀ {ℓx} {X : Type ℓx} (u v : S) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recS u v f t = rec♯ ((u ≡ v) , isSetS u v) (λ P d g → sepSheaf isSheafL P d u v g) f t
 
 opaque
   stageS : ℕ → S

@@ -349,14 +349,6 @@ module _ (B : S) where
                  → ∥ Σ[ δ ∶ Vec DB.SM n ] (z .fst ≡ graph δ) ∥♯[ ℓ ]
   envSet-vectors {n} z h = map♯
     (λ { (g , qg) → tab g , qg ∙ sym (tab-graph g) }) (envSet-out B n z h)
-
-  Sat-out : ∀ {n} (φ : Formula DB.SM n) (z : S)
-          → ⟨ z ∈ˢ Sat B (mapFo intoL φ) ⟩♯
-          → ∥ (Σ[ δ ∶ Vec DB.SM n ] ((z .fst ≡ graph δ) × ⟨ δ ⊨ᴮ φ ⟩♯)) ∥♯[ ℓ ]
-  Sat-out {n} φ z h = map♯
-    (λ { (g , qg) → tab g , (qg ∙ sym (tab-graph g)
-       , subst ⟨_⟩♯ (Sat-spec φ (tab g) z (qg ∙ sym (tab-graph g))) h) })
-    (envSet-out B n z (subst ⟨_⟩♯ (Sat-mem B (mapFo intoL φ) z) h .fst))
 ```
 
 ```agda

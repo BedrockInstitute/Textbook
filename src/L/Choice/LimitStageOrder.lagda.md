@@ -337,9 +337,6 @@ pairsBound = d .fst , onPair
     fu = ∈-asFiber {z = u .fst} {v = Lset ω} (u .snd)
     fv = ∈-asFiber {z = v .fst} {v = Lset ω} (v .snd)
 
-strictLimit : (a b : Limit) → ∥ a ≺ˡ b ∥♯[ ℓ ] → a ≺ˡ b
-strictLimit a b h = recL a b (λ k → k) h
-
 levelStage : (a : Limit) (k : ℕ) → IsLevel a k → a .fst ∈ᵗ finiteStage k
 levelStage a k lk = lk .fst
 ```

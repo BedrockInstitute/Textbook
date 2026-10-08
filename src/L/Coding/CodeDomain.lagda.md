@@ -93,9 +93,8 @@ module Shape {m : ℕ} (C w : Fin m) (N : Fin 10 → Fin m) where
 
 ```agda
   private
-    C9 w9 : Fin (9 + m)
+    C9 : Fin (9 + m)
     C9 = sh 9 C
-    w9 = sh 9 w
   atomPay binPay conPay quPay bqPay : Formula S (9 + m)
   atomPay = bothEx i0 (isTm i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) ∧̇ isTm i0 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)))
   binPay  = bothEx i0 (appAt (sh 12 C) i8 i1 ∧̇ appAt (sh 12 C) i8 i0)

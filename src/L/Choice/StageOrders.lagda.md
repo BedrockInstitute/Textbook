@@ -538,7 +538,4 @@ opaque
 
 orderAt : (γ : S) → IsOrd γ → SWO♯ (Mem (Lset γ))
 orderAt γ oγ = order (orderData γ oγ)
-
-stageOrder : (γ : S) → IsOrd γ → SWO♯ ⟪ Lset γ ⟫
-stageOrder γ oγ = carry (Lset γ) (orderAt γ oγ)
 ```

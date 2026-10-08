@@ -242,11 +242,6 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
     M-case (gt h) = ∣ gt (inl h) ∣♯
     M-case (eq e) = bind♯ (tri₁ a c) (X-case e)
 
-  irr≺ : (p : Pair) → (p ≺ p → ⊥₀)
-  irr≺ (a , b) (inl h)                 = irr₁ (maxOrd a b) h
-  irr≺ (a , b) (inr (e , inl h))       = irr₁ a h
-  irr≺ (a , b) (inr (e , inr (f , h))) = irr₁ b h
-
   trans≺ : (p q r : Pair) → p ≺ q → q ≺ r → p ≺ r
   trans≺ (a , b) (c , d) (e , f) = goM
     where
@@ -278,9 +273,6 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
 ```agda
   f : Pair → ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)
   f (a , b) = maxOrd a b , (a , b)
-
-  f-inj : {p q : Pair} → f p ≡ f q → p ≡ q
-  f-inj {a , b} {c , d} e = cong (λ p → p .snd) e
 
   private module Lex² = Lexicographic ordSWO (isSet⟪⟫ α) (isSheaf⟪⟫ α) _≺₁_ wf₁
 
