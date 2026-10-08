@@ -40,7 +40,7 @@ Take a formula over a constant domain `K` and rename its constants along a funct
 <!--zh-->
 取一个定义在常元域 `K` 上的公式，沿函数 `f : K → K'` 改名它的常元。这个公式说什么，取决于哪个解释来读它：是目标解释 `ι : K' → S` 作用于改名后的公式，还是复合解释 `ι ∘ f` 作用于原公式。本章的语义一半问这两种读法是否总是一致，语法一半问公式在 Lévy 层级中的分类是否在改名下幸存。两个答案都由结构归纳给出，与语法的构造子一一对应。
 <!--ja-->
-定数域 `K` 上の論理式を取り、その定数を関数 `f : K → K'` に沿って改名してむ。論理式が何を述べるかは、どの解釈がそれを読むかで決まる。目標の解釈 `ι : K' → S` を改名後の論理式に適用するか、合成 `ι ∘ f` を元の論理式に適用するかである。本章の意味論的な半分は、この二つの読み方が常に一致するかを問い、構文論的な半分は、Lévy 階層における論理式の分類が改名を生き延びるかを問う。いずれも構文の構成子に対応する構造帰納法で示される。
+定数域 `K` 上の論理式を取り、その定数を関数 `f : K → K'` に沿って改名してみる。論理式が何を述べるかは、どの解釈がそれを読むかで決まる。目標の解釈 `ι : K' → S` を改名後の論理式に適用するか、合成 `ι ∘ f` を元の論理式に適用するかである。本章の意味論的な半分は、この二つの読み方が常に一致するかを問い、構文論的な半分は、Lévy 階層における論理式の分類が改名を生き延びるかを問う。いずれも構文の構成子に対応する構造帰納法で示される。
 <!--/-->
 
 <!--en-->
@@ -94,6 +94,14 @@ module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)) where
   open Connectives {ℓ}
   open FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 ```
+
+<!--en-->
+The module `At`{.Agda} of the semantics turns a constant domain and an interpretation of it into a satisfaction relation. The inner module below fixes the relabelling `f` and the target interpretation `ι`, and opens `At`{.Agda} twice. With the domain `K'` and the interpretation `ι` it gives the reading of renamed formulas, written `_⊨_`{.Agda}. With the domain `K` and the composite interpretation `λ k → ι (f k)` it gives the reading of the original formulas, written `_⊨∘_`{.Agda}.
+<!--zh-->
+语义章的模块 `At`{.Agda} 把常元域及其解释变成满足关系。下面的内层模块固定改名 `f` 与目标解释 `ι`，并打开 `At`{.Agda} 两次：用常元域 `K'` 与解释 `ι` 得到改名后公式的读法，记作 `_⊨_`{.Agda}；用常元域 `K` 与复合解释 `λ k → ι (f k)` 得到原公式的读法，记作 `_⊨∘_`{.Agda}。
+<!--ja-->
+意味論の章のモジュール `At`{.Agda} は、定数域とその解釈から充足関係を作る。次の内側のモジュールは改名 `f` と対象の解釈 `ι` を固定し、`At`{.Agda} を二度開く。定数域 `K'` と解釈 `ι` からは改名後の論理式の読み方が得られ、`_⊨_`{.Agda} と書く。定数域 `K` と合成解釈 `λ k → ι (f k)` からは元の論理式の読み方が得られ、`_⊨∘_`{.Agda} と書く。
+<!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">

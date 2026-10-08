@@ -148,148 +148,388 @@ The inner reading uses `ι := id`{.Agda}: inside `𝒮 ↾ M`, a constant is the
 ```
 
 <!--en-->
-The two worlds differ only in how environments are read: an inner environment `δ : Vec SM n`{.Agda} names outer values through `fst`{.Agda}, so `map (λ p → p .fst) δ`{.Agda} is the corresponding outer environment. The proofs below, however, work in the semantic hyperdoctrines of the two structures, whose predicates are functions on environments `Fin n → S`. The hyperdoctrine `HV` is the outer one, with constants read through `fst`{.Agda}, and `HM` is the inner one, with constants read as themselves. A vector is converted into such an environment by `look`{.Agda}, and `agree`{.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The projection `fsts` sends an inner environment to the outer one.
+The two worlds differ only in how environments are read: an inner environment `δ : Vec SM n`{.Agda} names outer values through `fst`{.Agda}, so `map (λ p → p .fst) δ`{.Agda} is the corresponding outer environment. The proofs below, however, work in the semantic hyperdoctrines of the two structures, whose predicates are functions on environments `Fin n → S`. The hyperdoctrine `HV` is the outer one, with constants read through `fst`{.Agda}, and `HM` is the inner one, with constants read as themselves.
 
-Four small lemmas connect the term evaluation on the two sides. A constant evaluates to its own first projection on both sides, and a variable is a lookup in both worlds, so `tm-fst` is settled at the atoms. The lemma `wk-ev` says that a weakened term ignores the new variable, and `cons-fst` says that projecting an extended environment extends the projection. The fourth, `inM`, is where transitivity enters: if `x` is a member of the outer value of the bound `t`, then `x` lies in `M`, because that value is the first projection of an inner element, which lies in `M`.
+Performance note: `HV` and `HM` are the hyperdoctrines `Sem₂`{.Agda} and `Sem₁`{.Agda} of the application `P` of `Pullback`{.Agda}, so the declared type of `restrict`{.Agda} is literally the type of `P.Along.morphism`; two separately built hyperdoctrines would be compared field by field.
 <!--zh-->
-两个世界的差别只在环境的读法：内层环境 `δ : Vec SM n`{.Agda} 经 `fst`{.Agda} 给出外层的取值，`map (λ p → p .fst) δ`{.Agda} 就是相应的外层环境。不过下面的证明在两个结构的语义语境谓词预层中进行，其谓词是环境 `Fin n → S` 上的函数。语境谓词预层 `HV` 是外层的那个，常元经 `fst`{.Agda} 解释；`HM` 是内层的那个，常元即其自身。向量经 `look`{.Agda} 转为这样的环境，而 `agree`{.Agda} 把各语境谓词预层中的解释与满足等同起来。投影 `fsts` 把内层环境送到外层环境。
+两个世界的差别只在环境的读法：内层环境 `δ : Vec SM n`{.Agda} 经 `fst`{.Agda} 给出外层的取值，`map (λ p → p .fst) δ`{.Agda} 就是相应的外层环境。不过下面的证明在两个结构的语义语境谓词预层中进行，其谓词是环境 `Fin n → S` 上的函数。语境谓词预层 `HV` 是外层的那个，常元经 `fst`{.Agda} 解释；`HM` 是内层的那个，常元即其自身。
 
-四条小引理连接两侧的词项求值。常元在两侧都取自己的第一投影为值，变元在两个世界都只是一次查表，因此 `tm-fst` 在原子层面就已成立。引理 `wk-ev` 说弱化后的项不理会新变元，`cons-fst` 说扩展环境的投影就是投影的扩展。第四条 `inM` 是传递性进入之处：若 `x` 属于界 `t` 的外层取值，则 `x` 属于 `M`，因为这个取值是某个内层元素的第一投影，而该元素属于 `M`。
+性能说明：`HV` 与 `HM` 就是 `Pullback`{.Agda} 的应用 `P` 中的语境谓词预层 `Sem₂`{.Agda} 与 `Sem₁`{.Agda}，所以 `restrict`{.Agda} 的声明类型与 `P.Along.morphism` 的类型字面相同；分别构造的两个语境谓词预层会被逐个字段比较。
 <!--ja-->
-二つの世界の違いは環境の読み方にだけある。内側の環境 `δ : Vec SM n`{.Agda} は `fst`{.Agda} を通して外側の値を名指すので、`map (λ p → p .fst) δ`{.Agda} が対応する外側の環境である。ただし以下の証明は、二つの構造の意味論的なハイパードクトリンの中で行う。その述語は環境 `Fin n → S` 上の関数である。ハイパードクトリン `HV` は外側のもので定数を `fst`{.Agda} で解釈し、`HM` は内側のもので定数をそれ自身として解釈する。ベクトルは `look`{.Agda} によってそのような環境になり、`agree`{.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。射影 `fsts` は内側の環境を外側の環境へ送る。
+二つの世界の違いは環境の読み方にだけある。内側の環境 `δ : Vec SM n`{.Agda} は `fst`{.Agda} を通して外側の値を名指すので、`map (λ p → p .fst) δ`{.Agda} が対応する外側の環境である。ただし以下の証明は、二つの構造の意味論的なハイパードクトリンの中で行う。その述語は環境 `Fin n → S` 上の関数である。ハイパードクトリン `HV` は外側のもので定数を `fst`{.Agda} で解釈し、`HM` は内側のもので定数をそれ自身として解釈する。
 
-四つの小さな補題が両側の項の評価を結ぶ。定数はどちらの側でも自分の第一射影を値とし、変数はどちらの世界でも一回の参照にすぎないので、`tm-fst` は原子の段階で成り立つ。補題 `wk-ev` は弱めた項が新しい変数を無視することを、`cons-fst` は拡張した環境の射影が射影の拡張であることを述べる。四つ目の `inM` が推移性の入る箇所である。`x` が界 `t` の外側での値の要素であれば `x` は `M` に属する。この値はある内側の要素の第一射影であり、その要素が `M` に属するからである。
-<!--/-->
-
-<!--en-->
-The remaining lemma, `lookup-map`, commutes lookup with projection, pointwise along the vector: reading the `i`-th entry of the projected environment is the same as projecting the `i`-th entry. The proof is a case split on the index, `refl` at the head and recursion down the tail, since both `lookup` and `map` compute entry by entry.
-
-Restriction is the morphism `restrict`{.Agda} from `HV` to `HM` that `Pullback`{.Agda} builds along the first projection: it sends an outer predicate `p` to the inner predicate that applies `p` to the projected environment. Its three conditions hold by `refl`: a constant of `SM` is read outside through its first projection, and the inner relations are the outer relations read on first projections. Quantifiers need not commute, so the preservation theorem asks for an equation only at the quantifier nodes of the formulas in question. For a Δ₀ witness, `Δ₀-obligation` collects these equations by recursion, and each is proved by `hProp♯≡` from two implications. For `∀̇∈`, the step from the outer verifier to the inner one instantiates it at the first projection, while the step from the inner verifier to the outer one must turn an arbitrary outer member `x` of the bound into an inner element, and `inM` supplies the evidence. For `∃̇∈` the roles are reversed: an outer witness is admitted to the inner carrier by `inM`, while an inner witness is projected, in both cases under `map♯`.
-
-Then `abs₀`{.Agda} is an instance of `preservation`{.Agda} for the class Δ₀ along `restrict`, not a direct induction. Its statement is a path of truth values, not a mere implication: for every Δ₀ witness `d` certifying `φ` and every environment `δ` into `SM`, inner satisfaction `δ ⊨ᵐ φ` is equal to outer satisfaction under the projected environment. The preservation theorem gives equality of the two interpretations at the environment `look δ`, and the remaining steps pass between interpretation and satisfaction by `agree` and `lookup-map`. For Σ₁ the exact equation fails in general, since an outer witness need not lie in `M`, so only the one-sided obligation is used, an entailment at each unbounded existential. The obligation `Σ₁-obligation` is built by recursion on the witness, using `exact→up` at a Δ₀ core and, at an unbounded existential, the fact that an inner witness projects to an outer one under `map♯`. Then `σ₁-up` is an instance of `preservation-up`{.Agda}, the one-sided preservation theorem.
-<!--zh-->
-其余的引理 `lookup-map` 使查表与投影逐项交换：读取投影后环境的第 `i` 项，等于投影第 `i` 项。证明对下标分情形：表头处是 `refl`，尾部递归，因为 `lookup` 与 `map` 都是逐项计算的。
-
-限制是 `Pullback`{.Agda} 沿第一投影构造的从 `HV` 到 `HM` 的态射 `restrict`{.Agda}：它把外层谓词 `p` 送到在投影后的环境处应用 `p` 的内层谓词。它的三个条件都由 `refl` 成立：`SM` 的常元在外层经其第一投影读出，而内层的关系就是在第一投影上读出的外层关系。量词则不必交换，所以保持定理只在所论公式的量词结点处要求等式。对 Δ₀ 见证，`Δ₀-obligation` 递归地收集这些等式，每个等式都由 `hProp♯≡` 从两个蕴涵证明。对 `∀̇∈`，从外层验证者到内层验证者，只需在第一投影处实例化；从内层验证者到外层验证者，则必须把界的任意外层元素 `x` 变成内层元素，证据由 `inM` 给出。对 `∃̇∈` 则角色互换：外层见证由 `inM` 纳入内层载体，内层见证则被投影；两种情形都在 `map♯` 之下进行。
-
-于是 `abs₀`{.Agda} 是沿 `restrict` 对 Δ₀ 类应用 `preservation`{.Agda} 的一个实例，而不是直接归纳。它陈述的是真值的路径，而不仅是蕴涵：对每条证明 `φ` 是 Δ₀ 的见证 `d` 及指向 `SM` 的每个环境 `δ`，内层满足 `δ ⊨ᵐ φ` 等于投影后环境下的外层满足。保持定理给出两种解释在环境 `look δ` 处相等，其余步骤用 `agree` 与 `lookup-map` 在解释与满足之间转换。对 Σ₁，精确的等式一般不成立，因为外层的存在见证未必属于 `M`，所以只用单向义务，即在每个无界存在处要求一个蕴涵。义务 `Σ₁-obligation` 对见证递归构造，在 Δ₀ 内核处用 `exact→up`，在无界存在处用内层见证在 `map♯` 之下投影为外层见证这一事实。`σ₁-up` 于是是 `preservation-up`{.Agda} 的一个实例，即单向保持定理。
-<!--ja-->
-残りの補題 `lookup-map` は、参照と射影を項ごとに交換する。射影後の環境の第 `i` 項を読むことは、第 `i` 項を射影することと同じである。証明は添字で場合分けし、先頭では `refl`、尾では再帰する。`lookup` と `map` がどちらも項ごとに計算されるからである。
-
-制限は、`Pullback`{.Agda} が第一射影に沿って作る `HV` から `HM` への射 `restrict`{.Agda} である。外側の述語 `p` を、射影した環境で `p` を適用する内側の述語へ送る。その三つの条件はどれも `refl` で成り立つ。`SM` の定数は外側ではその第一射影として読まれ、内側の関係は第一射影の上で読んだ外側の関係だからである。量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。Δ₀ の証拠に対しては `Δ₀-obligation` が再帰によってこれらの等式を集め、各等式は二つの含意から `hProp♯≡` で証明される。`∀̇∈` では、外側の検証者から内側の検証者へは第一射影で実例化するだけでよい。内側の検証者から外側の検証者へは、界の任意の外側の要素 `x` を内側の要素に直す必要があり、その証拠を `inM` が与える。`∃̇∈` では役割が入れ替わる。外側の証人は `inM` によって内側の台へ入れられ、内側の証人は射影される。どちらの場合も `map♯` の下で行われる。
-
-こうして `abs₀`{.Agda} は、`restrict` に沿って Δ₀ のクラスに `preservation`{.Agda} を適用した例であり、直接の帰納法ではない。主張は単なる含意ではなく真理値のパスである。`φ` が Δ₀ であることを証明する証拠 `d` と `SM` への環境 `δ` のそれぞれに対して、内側の充足 `δ ⊨ᵐ φ` は射影後の環境での外側の充足と等しい。保存定理は環境 `look δ` で二つの解釈が等しいことを与え、残りの段階は `agree` と `lookup-map` で解釈と充足の間を行き来する。Σ₁ では正確な等式は一般には成り立たない。外側の存在証人が `M` に属するとは限らないからである。そこで片側の義務、すなわち各無制限の存在量化子での含意だけを使う。義務 `Σ₁-obligation` は証拠についての再帰で構成され、Δ₀ の核では `exact→up` を、無制限の存在量化子では内側の証人が `map♯` の下で外側の証人へ射影されることを使う。したがって `σ₁-up` は `preservation-up`{.Agda}、すなわち片側の保存定理の一例である。
-<!--/-->
-
-<!--en-->
-Performance note: `HV` and `HM` are the hyperdoctrines `Sem₂`{.Agda} and `Sem₁`{.Agda} of the application `P` of `Pullback`{.Agda}, so the declared type of `restrict`{.Agda} is literally the type of `P.Along.morphism`; two separately built hyperdoctrines would be compared field by field. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
-<!--zh-->
-性能说明：`HV` 与 `HM` 就是 `Pullback`{.Agda} 的应用 `P` 中的语境谓词预层 `Sem₂`{.Agda} 与 `Sem₁`{.Agda}，所以 `restrict`{.Agda} 的声明类型与 `P.Along.morphism` 的类型字面相同；分别构造的两个语境谓词预层会被逐个字段比较。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
-<!--ja-->
-性能についての注記：`HV` と `HM` は `Pullback`{.Agda} の適用 `P` のハイパードクトリン `Sem₂`{.Agda} と `Sem₁`{.Agda} なので、`restrict`{.Agda} の宣言された型は `P.Along.morphism` の型と字句どおり一致する。別々に作った二つのハイパードクトリンなら、フィールドごとに比較されることになる。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
+性能についての注記：`HV` と `HM` は `Pullback`{.Agda} の適用 `P` のハイパードクトリン `Sem₂`{.Agda} と `Sem₁`{.Agda} なので、`restrict`{.Agda} の宣言された型は `P.Along.morphism` の型と字句どおり一致する。別々に作った二つのハイパードクトリンなら、フィールドごとに比較されることになる。
 <!--/-->
 
 ```agda
   private module P = Pullback {K = SM} 𝒮M 𝒮 (λ m → m) (λ p → p .fst)
   open P using () renaming ( module Sem₂ to HV ; module Sem₁ to HM )
+```
+
+<!--en-->
+A vector is converted into such an environment by `look`{.Agda}, and `agree`{.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
+<!--zh-->
+向量经 `look`{.Agda} 转为这样的环境，而 `agree`{.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
+<!--ja-->
+ベクトルは `look`{.Agda} によってそのような環境になり、`agree`{.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
+<!--/-->
+
+```agda
   private module HVd = Hyperdoctrine HV.hyperdoctrine
   private module HMd = Hyperdoctrine HM.hyperdoctrine
   private module AV = SemV.Agree SM (λ p → p .fst)
   private module AM = FOL.Semantics.Agree 𝒮M (sheafTruth (ZFStructure.S 𝒮M)) SM (λ m → m)
+```
 
+<!--en-->
+The projection `fsts`{.Agda} sends an inner environment to the outer one by projecting each entry. The lemmas that follow are private helpers about it.
+<!--zh-->
+投影 `fsts`{.Agda} 逐项投影，把内层环境送到外层环境。后面的引理都是关于它的私有辅助引理。
+<!--ja-->
+射影 `fsts`{.Agda} は各成分を射影して、内側の環境を外側の環境へ送る。以下の補題は、これに関する私的な補助補題である。
+<!--/-->
+
+```agda
   private
     fsts : ∀ {n} → HM.Env n → HV.Env n
     fsts δ i = δ i .fst
+```
 
+<!--en-->
+Four small lemmas connect the term evaluation on the two sides.
+
+**Lemma** (`tm-fst`{.Agda}) A constant evaluates to its own first projection on both sides, and a variable is a lookup in both worlds, so the outer value of a term at the projected environment is the first projection of its inner value. Both cases hold by `refl`{.Agda}.
+<!--zh-->
+四条小引理连接两侧的词项求值。
+
+**引理** (`tm-fst`{.Agda}) 常元在两侧都取自己的第一投影为值，变元在两个世界都只是一次查表，所以词项在投影后环境处的外层取值，就是它内层取值的第一投影。两种情形都由 `refl`{.Agda} 成立。
+<!--ja-->
+四つの小さな補題が両側の項の評価を結ぶ。
+
+**補題** (`tm-fst`{.Agda}) 定数はどちらの側でも自分の第一射影を値とし、変数はどちらの世界でも一回の参照にすぎない。したがって、項の射影後の環境での外側の値は、その内側の値の第一射影である。どちらの場合も `refl`{.Agda} で成り立つ。
+<!--/-->
+
+```agda
     tm-fst : ∀ {n} (t : Term SM n) (δ : HM.Env n) → HV.⟦ t ⟧ₜ (fsts δ) ≡ HM.⟦ t ⟧ₜ δ .fst
     tm-fst (con c) δ = refl
     tm-fst (var i) δ = refl
+```
 
+<!--en-->
+**Lemma** (`wk-ev`{.Agda}) A weakened term ignores the new variable: its outer value in an extended environment is the value of the original term in the old environment. Both cases hold by `refl`{.Agda}.
+<!--zh-->
+**引理** (`wk-ev`{.Agda}) 弱化后的项不理会新变元：它在扩展环境中的外层取值，就是原来的项在旧环境中的取值。两种情形都由 `refl`{.Agda} 成立。
+<!--ja-->
+**補題** (`wk-ev`{.Agda}) 弱めた項は新しい変数を無視する。拡張した環境でのその外側の値は、元の項の古い環境での値である。どちらの場合も `refl`{.Agda} で成り立つ。
+<!--/-->
+
+```agda
     wk-ev : ∀ {n} (t : Term SM n) (x : S) (ρ : HV.Env n) → HV.⟦ wkₜ t ⟧ₜ (HV.cons x ρ) ≡ HV.⟦ t ⟧ₜ ρ
     wk-ev (con c) x ρ = refl
     wk-ev (var i) x ρ = refl
+```
 
+<!--en-->
+**Lemma** (`cons-fst`{.Agda}) Projecting an extended environment extends the projection: `fsts (HM.cons xm δ)`{.Agda} is `HV.cons (xm .fst) (fsts δ)`{.Agda}. The proof is a case split on the position, with `refl`{.Agda} in both cases.
+<!--zh-->
+**引理** (`cons-fst`{.Agda}) 扩展环境的投影就是投影的扩展：`fsts (HM.cons xm δ)`{.Agda} 等于 `HV.cons (xm .fst) (fsts δ)`{.Agda}。证明对位置分情形，两种情形都是 `refl`{.Agda}。
+<!--ja-->
+**補題** (`cons-fst`{.Agda}) 拡張した環境の射影は射影の拡張である。`fsts (HM.cons xm δ)`{.Agda} は `HV.cons (xm .fst) (fsts δ)`{.Agda} に等しい。証明は位置で場合分けし、どちらの場合も `refl`{.Agda} である。
+<!--/-->
+
+```agda
     cons-fst : ∀ {n} (xm : SM) (δ : HM.Env n) → fsts (HM.cons xm δ) ≡ HV.cons (xm .fst) (fsts δ)
     cons-fst xm δ = funExt λ { zero → refl ; (suc i) → refl }
+```
 
+<!--en-->
+**Lemma** (`inM`{.Agda}) The fourth lemma is where transitivity enters. If `x`{.Agda} is a member of the outer value of the weakened bound `t`{.Agda} in the extended environment, then `x`{.Agda} lies in `M`{.Agda}. By `wk-ev`{.Agda} and `tm-fst`{.Agda} that value is the first projection of an inner element, which lies in `M`{.Agda}, and `trans`{.Agda} carries membership from the bound to its member.
+<!--zh-->
+**引理** (`inM`{.Agda}) 第四条引理是传递性进入之处。若 `x`{.Agda} 属于弱化后的界 `t`{.Agda} 在扩展环境中的外层取值，则 `x`{.Agda} 属于 `M`{.Agda}。由 `wk-ev`{.Agda} 与 `tm-fst`{.Agda}，这个取值是某个内层元素的第一投影，而该元素属于 `M`{.Agda}；`trans`{.Agda} 再把属于关系从界传到它的元素。
+<!--ja-->
+**補題** (`inM`{.Agda}) 四つ目の補題が推移性の入る箇所である。`x`{.Agda} が弱めた界 `t`{.Agda} の拡張した環境での外側の値の要素であれば、`x`{.Agda} は `M`{.Agda} に属する。`wk-ev`{.Agda} と `tm-fst`{.Agda} により、この値はある内側の要素の第一射影であり、その要素が `M`{.Agda} に属する。そして `trans`{.Agda} が所属を界からその要素へ運ぶ。
+<!--/-->
+
+```agda
     inM : ∀ {n} (t : Term SM n) (δ : HM.Env n) (x : S)
         → ⟨ x ∈ˢ HV.⟦ wkₜ t ⟧ₜ (HV.cons x (fsts δ)) ⟩♯ → x ∈ᶜ M
     inM t δ x hx = trans (subst (λ s → ⟨ x ∈ˢ s ⟩♯) (wk-ev t x (fsts δ) ∙ tm-fst t δ) hx)
                          (HM.⟦ t ⟧ₜ δ .snd)
+```
 
+<!--en-->
+**Lemma** (`lookup-map`{.Agda}) The last lemma of the block commutes lookup with projection, pointwise along the vector: reading the `i`-th entry of the projected environment is the same as projecting the `i`-th entry. Here `AM.look δ`{.Agda} is the environment of an inner vector, and `AV.look`{.Agda} of the projected vector gives the outer environment.
+<!--zh-->
+**引理** (`lookup-map`{.Agda}) 该块的最后一条引理使查表与投影沿向量逐项交换：读取投影后环境的第 `i` 项，等于投影第 `i` 项。这里 `AM.look δ`{.Agda} 是内层向量的环境，对投影后的向量取 `AV.look`{.Agda} 则给出外层环境。
+<!--ja-->
+**補題** (`lookup-map`{.Agda}) この区画の最後の補題は、参照と射影をベクトルに沿って項ごとに交換する。射影後の環境の第 `i` 項を読むことは、第 `i` 項を射影することと同じである。ここで `AM.look δ`{.Agda} は内側のベクトルの環境であり、射影したベクトルの `AV.look`{.Agda} が外側の環境を与える。
+<!--/-->
+
+```agda
     lookup-map : ∀ {n} (δ : Vec SM n) → fsts (AM.look δ) ≡ AV.look (map (λ p → p .fst) δ)
+```
+
+<!--en-->
+**Proof** The proof is a case split on the index, `refl`{.Agda} at the head and recursion down the tail, since both `lookup`{.Agda} and `map`{.Agda} compute entry by entry.
+<!--zh-->
+**证明** 证明对下标分情形：表头处是 `refl`{.Agda}，尾部递归，因为 `lookup`{.Agda} 与 `map`{.Agda} 都是逐项计算的。
+<!--ja-->
+**証明** 証明は添字で場合分けし、先頭では `refl`{.Agda}、尾では再帰する。`lookup`{.Agda} と `map`{.Agda} がどちらも項ごとに計算されるからである。
+<!--/-->
+
+```agda
     lookup-map δ = funExt λ i → go i δ
       where
       go : ∀ {n} (i : Fin n) (δ : Vec SM n) → lookup i δ .fst ≡ lookup i (map (λ p → p .fst) δ)
       go zero    (m ∷ δ) = refl
       go (suc i) (m ∷ δ) = go i δ
+```
 
+<!--en-->
+**Construction** (`restrict`{.Agda}) Restriction is the morphism `restrict`{.Agda} from `HV` to `HM` that `Pullback`{.Agda} builds along the first projection: it sends an outer predicate `p` to the inner predicate that applies `p` to the projected environment. Its three conditions hold by `refl`{.Agda}: a constant of `SM` is read outside through its first projection, and the inner relations are the outer relations read on first projections.
+<!--zh-->
+**构造** (`restrict`{.Agda}) 限制是 `Pullback`{.Agda} 沿第一投影构造的从 `HV` 到 `HM` 的态射 `restrict`{.Agda}：它把外层谓词 `p` 送到在投影后的环境处应用 `p` 的内层谓词。它的三个条件都由 `refl`{.Agda} 成立：`SM` 的常元在外层经其第一投影读出，而内层的关系就是在第一投影上读出的外层关系。
+<!--ja-->
+**構成** (`restrict`{.Agda}) 制限は、`Pullback`{.Agda} が第一射影に沿って作る `HV` から `HM` への射 `restrict`{.Agda} である。外側の述語 `p` を、射影した環境で `p` を適用する内側の述語へ送る。その三つの条件はどれも `refl`{.Agda} で成り立つ。`SM` の定数は外側ではその第一射影として読まれ、内側の関係は第一射影の上で読んだ外側の関係だからである。
+<!--/-->
+
+```agda
   restrict : Morphism HV.hyperdoctrine HM.hyperdoctrine
   restrict = P.Along.morphism (λ p → p .fst) (λ c → refl) (λ x y → refl) (λ x y → refl)
+```
 
+<!--en-->
+Quantifiers need not commute, so the preservation theorem asks for an equation only at the quantifier nodes of the formulas in question. The module of `restrict`{.Agda} supplies the obligation `Obligation`{.Agda}, which collects these equations, its one-sided form `UpObligation`{.Agda}, the passage `exact→up`{.Agda} from the first to the second, and the two preservation theorems `preservation`{.Agda} and `preservation-up`{.Agda}.
+<!--zh-->
+量词则不必交换，所以保持定理只在所论公式的量词结点处要求等式。`restrict`{.Agda} 的模块提供义务 `Obligation`{.Agda}，它收集这些等式；也提供它的单向形式 `UpObligation`{.Agda}、从前者到后者的转换 `exact→up`{.Agda}，以及两条保持定理 `preservation`{.Agda} 与 `preservation-up`{.Agda}。
+<!--ja-->
+量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。`restrict`{.Agda} のモジュールは、これらの等式を集める義務 `Obligation`{.Agda}、その片側の形 `UpObligation`{.Agda}、前者から後者への移行 `exact→up`{.Agda}、そして二つの保存定理 `preservation`{.Agda} と `preservation-up`{.Agda} を与える。
+<!--/-->
+
+```agda
   private
     open Morphism restrict using ( Obligation; preservation; UpObligation; exact→up; preservation-up )
+```
 
+<!--en-->
+**Lemma** (`Δ₀-obligation`{.Agda}) For a Δ₀ witness, the obligation of the formula can be met. The function `Δ₀-obligation`{.Agda} collects the required equations by recursion on the witness.
+<!--zh-->
+**引理** (`Δ₀-obligation`{.Agda}) 对 Δ₀ 见证，公式的义务可以满足。函数 `Δ₀-obligation`{.Agda} 对见证递归地收集所需的等式。
+<!--ja-->
+**補題** (`Δ₀-obligation`{.Agda}) Δ₀ の証拠に対しては、論理式の義務を満たせる。関数 `Δ₀-obligation`{.Agda} は、証拠についての再帰によって必要な等式を集める。
+<!--/-->
+
+```agda
     Δ₀-obligation : ∀ {n} {φ : Formula SM n} → Δ₀ φ → Obligation φ
+```
+
+<!--en-->
+**Proof** Recurse on the witness. Atoms impose no obligation.
+<!--zh-->
+**证明** 对见证递归。原子不施加义务。
+<!--ja-->
+**証明** 証拠について再帰する。原子は義務を課さない。
+<!--/-->
+
+```agda
     Δ₀-obligation δ-∈ = tt*
     Δ₀-obligation δ-≐ = tt*
+```
+
+<!--en-->
+A connective imposes the obligations of its two parts, and falsity imposes none.
+<!--zh-->
+联结词施加其两部分的义务，假则不施加义务。
+<!--ja-->
+結合子はその二つの部分の義務を課し、偽は義務を課さない。
+<!--/-->
+
+```agda
     Δ₀-obligation (δ-∧ d e) = Δ₀-obligation d , Δ₀-obligation e
     Δ₀-obligation (δ-∨ d e) = Δ₀-obligation d , Δ₀-obligation e
     Δ₀-obligation (δ-⇒ d e) = Δ₀-obligation d , Δ₀-obligation e
     Δ₀-obligation δ-⊥ = tt*
+```
+
+<!--en-->
+A bounded universal adds one equation: the outer universal over the guarded body, read at the projected environment, is the inner universal. The guarded body `B`{.Agda} says that membership in the bound implies the body, and each equation is proved by `hProp♯≡`{.Agda} from two implications.
+<!--zh-->
+有界全称增加一个等式：外层的全称量化在投影后的环境处的取值，等于内层的全称量化。带界的公式体 `B`{.Agda} 说属于界蕴涵公式体，每个等式都由 `hProp♯≡`{.Agda} 从两个蕴涵证明。
+<!--ja-->
+有界全称は等式を一つ加える。射影した環境で読んだ外側の全称量化が、内側の全称量化に等しいというものである。界を伴う本体 `B`{.Agda} は、界への所属が本体を含意することを述べ、各等式は二つの含意から `hProp♯≡`{.Agda} で証明される。
+<!--/-->
+
+```agda
     Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
       where
       B : HVd.Pred _
       B = HVd.bound t HVd.⇒ HVd.⟦ φ ⟧
+```
+
+<!--en-->
+The step `fwd`{.Agda} from the outer verifier to the inner one instantiates it at the first projection of the inner element `xm`{.Agda}, and `cons-fst`{.Agda} identifies the resulting environments.
+<!--zh-->
+从外层验证者到内层验证者的一步 `fwd`{.Agda}，只需在内层元素 `xm`{.Agda} 的第一投影处实例化，再由 `cons-fst`{.Agda} 等同所得的环境。
+<!--ja-->
+外側の検証者から内側の検証者への段 `fwd`{.Agda} は、内側の要素 `xm`{.Agda} の第一射影で実例化するだけでよく、`cons-fst`{.Agda} が得られた環境を同一視する。
+<!--/-->
+
+```agda
       fwd : (δ : HM.Env _) → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯ → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯
       fwd δ h xm = subst (λ r → ⟨ B r ⟩♯) (sym (cons-fst xm δ)) (h (xm .fst))
+```
+
+<!--en-->
+The step `bwd`{.Agda} from the inner verifier to the outer one must turn an arbitrary outer member `x`{.Agda} of the bound into an inner element. The membership `hx`{.Agda} and `inM`{.Agda} supply the evidence that `x`{.Agda} lies in `M`{.Agda}, and `hx`{.Agda} is then handed to the instantiated verifier as its guard.
+<!--zh-->
+从内层验证者到外层验证者的一步 `bwd`{.Agda}，则必须把界的任意外层元素 `x`{.Agda} 变成内层元素。成员关系证明 `hx`{.Agda} 与 `inM`{.Agda} 给出 `x`{.Agda} 属于 `M`{.Agda} 的证据，`hx`{.Agda} 随后作为界的条件交给实例化后的验证者。
+<!--ja-->
+内側の検証者から外側の検証者への段 `bwd`{.Agda} は、界の任意の外側の要素 `x`{.Agda} を内側の要素に直す必要がある。所属の証明 `hx`{.Agda} と `inM`{.Agda} が `x`{.Agda} が `M`{.Agda} に属する証拠を与え、`hx`{.Agda} はその後、界の条件として実例化された検証者に渡される。
+<!--/-->
+
+```agda
       bwd : (δ : HM.Env _) → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯
       bwd δ h x hx = subst (λ r → ⟨ B r ⟩♯) (cons-fst (x , inM t δ x hx) δ) (h (x , inM t δ x hx)) hx
+```
+
+<!--en-->
+For a bounded existential the roles are reversed. The guarded body `C`{.Agda} is the conjunction of the guard with the body, and the equation is again proved by `hProp♯≡`{.Agda} from two implications, now between sheaf existentials.
+<!--zh-->
+对有界存在，角色互换。带界的公式体 `C`{.Agda} 是界的条件与公式体的合取，等式同样由 `hProp♯≡`{.Agda} 从两个蕴涵证明，只是这里的蕴涵发生在层化存在量化之间。
+<!--ja-->
+有界存在では役割が入れ替わる。界を伴う本体 `C`{.Agda} は界の条件と本体の連言であり、等式はここでも二つの含意から `hProp♯≡`{.Agda} で証明される。ただし含意は層化存在量化の間にある。
+<!--/-->
+
+```agda
     Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
       where
       C : HVd.Pred _
       C = HVd.bound t HVd.∧ HVd.⟦ φ ⟧
+```
+
+<!--en-->
+An outer witness is admitted to the inner carrier by `inM`{.Agda}, using the membership in the bound that the witness carries, and the rest of the witness is transported along `cons-fst`{.Agda}. The step runs under `map♯`{.Agda}, because the witness lives in a sheaf existential.
+<!--zh-->
+外层见证由 `inM`{.Agda} 纳入内层载体，所用的是见证自带的属于界的证明，见证的其余部分沿 `cons-fst`{.Agda} 传输。这一步在 `map♯`{.Agda} 之下进行，因为见证位于层化存在量化之中。
+<!--ja-->
+外側の証人は、証人自身がもつ界への所属を使って `inM`{.Agda} によって内側の台へ入れられ、証人の残りは `cons-fst`{.Agda} に沿って移される。この段は `map♯`{.Agda} の下で行われる。証人が層化存在量化の中にあるからである。
+<!--/-->
+
+```agda
       fwd : (δ : HM.Env _) → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯ → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯
       fwd δ = map♯ λ w → (w .fst , inM t δ (w .fst) (w .snd .fst))
         , subst (λ r → ⟨ C r ⟩♯) (sym (cons-fst (w .fst , inM t δ (w .fst) (w .snd .fst)) δ)) (w .snd)
+```
+
+<!--en-->
+An inner witness is projected to an outer one, again under `map♯`{.Agda}.
+<!--zh-->
+内层见证被投影为外层见证，同样在 `map♯`{.Agda} 之下进行。
+<!--ja-->
+内側の証人は外側の証人へ射影される。これも `map♯`{.Agda} の下で行われる。
+<!--/-->
+
+```agda
       bwd : (δ : HM.Env _) → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯
       bwd δ = map♯ λ w → w .fst .fst , subst (λ r → ⟨ C r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
+```
 
+<!--en-->
+**Lemma** (`Σ₁-obligation`{.Agda}) For Σ₁ the exact equation fails in general, since an outer witness need not lie in `M`, so only the one-sided obligation is used, an entailment at each unbounded existential. The obligation `Σ₁-obligation`{.Agda} is built by recursion on the witness, using `exact→up`{.Agda} at a Δ₀ core and, at an unbounded existential, the fact that an inner witness projects to an outer one under `map♯`{.Agda}.
+<!--zh-->
+**引理** (`Σ₁-obligation`{.Agda}) 对 Σ₁，精确的等式一般不成立，因为外层的存在见证未必属于 `M`，所以只用单向义务，即在每个无界存在处要求一个蕴涵。义务 `Σ₁-obligation`{.Agda} 对见证递归构造，在 Δ₀ 内核处用 `exact→up`{.Agda}，在无界存在处用内层见证在 `map♯`{.Agda} 之下投影为外层见证这一事实。
+<!--ja-->
+**補題** (`Σ₁-obligation`{.Agda}) Σ₁ では正確な等式は一般には成り立たない。外側の存在証人が `M` に属するとは限らないからである。そこで片側の義務、すなわち各無制限の存在量化子での含意だけを使う。義務 `Σ₁-obligation`{.Agda} は証拠についての再帰で構成され、Δ₀ の核では `exact→up`{.Agda} を、無制限の存在量化子では内側の証人が `map♯`{.Agda} の下で外側の証人へ射影されることを使う。
+<!--/-->
+
+```agda
     Σ₁-obligation : ∀ {n} {φ : Formula SM n} → Σ₁ φ → UpObligation φ
     Σ₁-obligation (σ-Δ₀ d) = exact→up _ (Δ₀-obligation d)
     Σ₁-obligation (σ-∃ {φ = φ} s) = Σ₁-obligation s , λ δ →
       map♯ λ w → w .fst .fst , subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
+```
 
+<!--en-->
+**Theorem** (`abs₀`{.Agda}) Δ₀ truth agrees between the inner and the outer structure. The theorem `abs₀`{.Agda} is an instance of `preservation`{.Agda} for the class Δ₀ along `restrict`{.Agda}, not a direct induction. Its statement is a path of truth values, not a mere implication: for every Δ₀ witness `d`{.Agda} certifying `φ`{.Agda} and every environment `δ`{.Agda} into `SM`{.Agda}, inner satisfaction `δ ⊨ᵐ φ`{.Agda} is equal to outer satisfaction under the projected environment. It is declared `opaque`{.Agda}, so its body is not unfolded where it is used.
+<!--zh-->
+**定理** (`abs₀`{.Agda}) Δ₀ 真值在内层与外层结构之间一致。定理 `abs₀`{.Agda} 是沿 `restrict`{.Agda} 对 Δ₀ 类应用 `preservation`{.Agda} 的一个实例，而不是直接归纳。它陈述的是真值的路径，而不仅是蕴涵：对每条证明 `φ`{.Agda} 是 Δ₀ 的见证 `d`{.Agda} 及指向 `SM`{.Agda} 的每个环境 `δ`{.Agda}，内层满足 `δ ⊨ᵐ φ`{.Agda} 等于投影后环境下的外层满足。它声明为 `opaque`{.Agda}，所以使用处不会展开它的定义体。
+<!--ja-->
+**定理** (`abs₀`{.Agda}) Δ₀ の真理値は、内側の構造と外側の構造で一致する。定理 `abs₀`{.Agda} は、`restrict`{.Agda} に沿って Δ₀ のクラスに `preservation`{.Agda} を適用した例であり、直接の帰納法ではない。主張は単なる含意ではなく真理値のパスである。`φ`{.Agda} が Δ₀ であることを証明する証拠 `d`{.Agda} と `SM`{.Agda} への環境 `δ`{.Agda} のそれぞれに対して、内側の充足 `δ ⊨ᵐ φ`{.Agda} は射影後の環境での外側の充足と等しい。これは `opaque`{.Agda} と宣言されているので、使用箇所で本体は展開されない。
+<!--/-->
+
+```agda
   opaque
     abs₀ : ∀ {n} {φ : Formula SM n} → Δ₀ φ → (δ : Vec SM n)
          → (δ ⊨ᵐ φ) ≡ ((map (λ p → p .fst) δ) ⊨ᵛ φ)
+```
+
+<!--en-->
+**Proof** The chain starts from inner satisfaction. First `AM.agree`{.Agda} turns it into the inner interpretation at `AM.look δ`{.Agda}. Second, `preservation`{.Agda} with the obligations `Δ₀-obligation`{.Agda} identifies the inner interpretation with the outer interpretation read at the projected environment `fsts (AM.look δ)`{.Agda}. Third, `lookup-map`{.Agda} rewrites that environment as the lookup environment of the projected vector, and fourth, `AV.agree`{.Agda} returns to outer satisfaction.
+<!--zh-->
+**证明** 这条链从内层满足出发。第一，`AM.agree`{.Agda} 把它变成 `AM.look δ`{.Agda} 处的内层解释。第二，用义务 `Δ₀-obligation`{.Agda} 的 `preservation`{.Agda} 把内层解释等同于在投影后环境 `fsts (AM.look δ)`{.Agda} 处读取的外层解释。第三，`lookup-map`{.Agda} 把该环境改写为投影后向量的查表环境，第四，`AV.agree`{.Agda} 回到外层满足。
+<!--ja-->
+**証明** 鎖は内側の充足から始まる。第一に、`AM.agree`{.Agda} がそれを `AM.look δ`{.Agda} での内側の解釈に変える。第二に、義務 `Δ₀-obligation`{.Agda} をもつ `preservation`{.Agda} が、内側の解釈を射影後の環境 `fsts (AM.look δ)`{.Agda} で読んだ外側の解釈と同一視する。第三に、`lookup-map`{.Agda} がその環境を射影したベクトルの参照の環境に書き換え、第四に、`AV.agree`{.Agda} が外側の充足へ戻る。
+<!--/-->
+
+```agda
     abs₀ {φ = φ} d δ =
         sym (AM.agree φ δ)
       ∙ sym (cong (λ h → h (AM.look δ)) (preservation Δ₀ Δ₀-obligation d))
       ∙ cong HVd.⟦ φ ⟧ (lookup-map δ)
       ∙ AV.agree φ (map (λ p → p .fst) δ)
+```
 
+<!--en-->
+**Theorem** (`σ₁-up`{.Agda}) Σ₁ truth passes upward from the inner structure to the outer one. The theorem `σ₁-up`{.Agda} is an instance of `preservation-up`{.Agda}, the one-sided preservation theorem.
+<!--zh-->
+**定理** (`σ₁-up`{.Agda}) Σ₁ 真值从内层结构向上传递到外层结构。定理 `σ₁-up`{.Agda} 是单向保持定理 `preservation-up`{.Agda} 的一个实例。
+<!--ja-->
+**定理** (`σ₁-up`{.Agda}) Σ₁ の真理は内側の構造から外側の構造へ上向きに保存される。定理 `σ₁-up`{.Agda} は、片側の保存定理 `preservation-up`{.Agda} の一例である。
+<!--/-->
+
+```agda
   σ₁-up : ∀ {n} {φ : Formula SM n} → Σ₁ φ → (δ : Vec SM n)
         → ⟨ δ ⊨ᵐ φ ⟩♯ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯
+```
+
+<!--en-->
+**Proof** The hypothesis is first read as the inner interpretation by `AM.agree`{.Agda}. Then `preservation-up`{.Agda} with the obligation `Σ₁-obligation`{.Agda} carries it to the outer interpretation at the environment `fsts (AM.look δ)`{.Agda}. Finally `lookup-map`{.Agda} rewrites the environment, and `AV.agree`{.Agda} returns to outer satisfaction.
+<!--zh-->
+**证明** 先由 `AM.agree`{.Agda} 把假设读作内层解释。然后带义务 `Σ₁-obligation`{.Agda} 的 `preservation-up`{.Agda} 把它传到环境 `fsts (AM.look δ)`{.Agda} 处的外层解释。最后 `lookup-map`{.Agda} 改写环境，`AV.agree`{.Agda} 回到外层满足。
+<!--ja-->
+**証明** まず仮定を `AM.agree`{.Agda} によって内側の解釈として読む。次に、義務 `Σ₁-obligation`{.Agda} をもつ `preservation-up`{.Agda} がそれを環境 `fsts (AM.look δ)`{.Agda} での外側の解釈へ運ぶ。最後に `lookup-map`{.Agda} が環境を書き換え、`AV.agree`{.Agda} が外側の充足へ戻る。
+<!--/-->
+
+```agda
   σ₁-up {φ = φ} s δ h =
     subst ⟨_⟩♯ (AV.agree φ (map (λ p → p .fst) δ))
       (subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (lookup-map δ)
         (preservation-up Σ₁ Σ₁-obligation s (AM.look δ)
           (subst ⟨_⟩♯ (sym (AM.agree φ δ)) h)))
-
-  π₁-down : ∀ {n} {φ : Formula SM n} → Π₁ φ → (δ : Vec SM n)
 ```
 
 <!--en-->
-The downward law is its mirror. The Δ₀ case transports along `sym (abs₀ d δ)`, and the Π₁ case `π-∀` is an unbounded universal: given an outer verifier `h`, it is instantiated at `xm .fst` for each inner element `xm`, and the recursive call proves the body at the extended environment. No truncation appears here, since satisfaction of a universal is a meet, the greatest truth value below all the per-element contributions, and it is verified explicitly by giving the verifier; and the unbounded steps use no transitivity, because unbounded quantifiers range over the whole carrier, where the pair construction and the projection are already available.
+**Theorem** (`π₁-down`{.Agda}) The downward law is its mirror: Π₁ truth passes downward from the outer structure to the inner one.
 <!--zh-->
-向下律是它的镜像。Δ₀ 情形沿 `sym (abs₀ d δ)` 传输；Π₁ 情形 `π-∀` 是无界全称：给定外层验证者 `h`，对每个内层元素 `xm` 在 `xm .fst` 处实例化，递归调用在扩展后的环境中证明母式。这里不出现截断，因为全称的满足是一个下确界，即低于所有逐元素贡献的最大真值，直接给出验证者即可显式验证；无界步骤不使用传递性，因为无界量词遍历整个载体，在那里对构造与投影本就可用。
+**定理** (`π₁-down`{.Agda}) 向下律是它的镜像：Π₁ 真值从外层结构向下传递到内层结构。
 <!--ja-->
-下向きの法則はその鏡像である。Δ₀ の場合は `sym (abs₀ d δ)` に沿って輸送し、Π₁ の場合 `π-∀` は無制限の全称量化である。外側の検証者 `h` が与えられると、各内側の要素 `xm` に対して `xm .fst` でインスタンス化し、再帰呼び出しが拡張された環境で母式を証明する。ここに切断は現れない。全称の充足は下限、すなわち要素ごとの寄与すべての下にある最大の真理値であり、検証者を直接与えることで明示的に検証できるからである。そして無制限の段階に推移性は使われない。無制限の量化子は台全体を走査し、そこでは対の構成と射影がはじめから使えるからである。
+**定理** (`π₁-down`{.Agda}) 下向きの法則はその鏡像である。Π₁ の真理は外側の構造から内側の構造へ下向きに保存される。
 <!--/-->
 
 ```agda
+  π₁-down : ∀ {n} {φ : Formula SM n} → Π₁ φ → (δ : Vec SM n)
           → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯ → ⟨ δ ⊨ᵐ φ ⟩♯
+```
+
+<!--en-->
+**Proof** The Δ₀ case transports along `sym (abs₀ d δ)`{.Agda}, and the Π₁ case `π-∀`{.Agda} is an unbounded universal: given an outer verifier `h`{.Agda}, it is instantiated at `xm .fst`{.Agda} for each inner element `xm`{.Agda}, and the recursive call proves the body at the extended environment. No truncation appears here, since satisfaction of a universal is a meet, the greatest truth value below all the per-element contributions, and it is verified explicitly by giving the verifier; and the unbounded steps use no transitivity, because unbounded quantifiers range over the whole carrier, where the pair construction and the projection are already available.
+<!--zh-->
+**证明** Δ₀ 情形沿 `sym (abs₀ d δ)`{.Agda} 传输；Π₁ 情形 `π-∀`{.Agda} 是无界全称：给定外层验证者 `h`{.Agda}，对每个内层元素 `xm`{.Agda} 在 `xm .fst`{.Agda} 处实例化，递归调用在扩展后的环境中证明母式。这里不出现截断，因为全称的满足是一个下确界，即低于所有逐元素贡献的最大真值，直接给出验证者即可显式验证；无界步骤不使用传递性，因为无界量词遍历整个载体，在那里对构造与投影本就可用。
+<!--ja-->
+**証明** Δ₀ の場合は `sym (abs₀ d δ)`{.Agda} に沿って輸送し、Π₁ の場合 `π-∀`{.Agda} は無制限の全称量化である。外側の検証者 `h`{.Agda} が与えられると、各内側の要素 `xm`{.Agda} に対して `xm .fst`{.Agda} でインスタンス化し、再帰呼び出しが拡張された環境で母式を証明する。ここに切断は現れない。全称の充足は下限、すなわち要素ごとの寄与すべての下にある最大の真理値であり、検証者を直接与えることで明示的に検証できるからである。そして無制限の段階に推移性は使われない。無制限の量化子は台全体を走査し、そこでは対の構成と射影がはじめから使えるからである。
+<!--/-->
+
+```agda
   π₁-down (π-Δ₀ d) δ = subst ⟨_⟩♯ (sym (abs₀ d δ))
   π₁-down (π-∀ s)  δ h xm = π₁-down s (xm ∷ δ) (h (xm .fst))
 ```

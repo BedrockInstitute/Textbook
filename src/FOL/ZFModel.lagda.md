@@ -603,22 +603,75 @@ record isZF₀Model : Type (ℓ-suc (ℓ-suc ℓ)) where
     extensional     : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
     foundation      : Sheafified.WellFounded♯ _∈ᵗ_ ℓ
     hasEmpty        : isContr (SetOf (λ _ → ⊥̃))
+```
+
+<!--en-->
+Pairing keeps its unique-existence form. Separation is restricted in two ways. The field `hasSeparation₀`{.Agda} takes a condition `Q`{.Agda} valued in the small truth values and reads it in `Ω♯ ℓ`{.Agda} through `↑₀`{.Agda}. The field `hasSeparationΔ₀`{.Agda} takes a formula in one variable together with a proof that it belongs to `Δ₀`{.Agda}, so every quantifier of the condition is bounded.
+<!--zh-->
+配对保持唯一存在的形式。分离以两种方式受限。字段 `hasSeparation₀`{.Agda} 取一个值为小真值的条件 `Q`{.Agda}，并经 `↑₀`{.Agda} 把它读作 `Ω♯ ℓ`{.Agda} 中的真值。字段 `hasSeparationΔ₀`{.Agda} 取一条单变元公式及其属于 `Δ₀`{.Agda} 的证明，所以条件中的每个量词都是有界的。
+<!--ja-->
+対は一意存在の形のままである。分出は二通りに制限される。フィールド `hasSeparation₀`{.Agda} は、小さな真理値に値をとる条件 `Q`{.Agda} をとり、`↑₀`{.Agda} を通して `Ω♯ ℓ`{.Agda} の真理値として読む。フィールド `hasSeparationΔ₀`{.Agda} は、一変数の論理式とそれが `Δ₀`{.Agda} に属する証明をとるので、条件の量化子はすべて有界である。
+<!--/-->
+
+```agda
     hasPair         : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
     hasSeparation₀  : (a : S) (Q : S → Ω₀ ℓ) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ↑₀ (Q x)))
     hasSeparationΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
                     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+```
+
+<!--en-->
+Replacement keeps its full form. The formula `φ`{.Agda} has two variables, read in the environment `y ∷ x ∷ []`{.Agda} with the output first and the input second. The hypothesis says that every member `x`{.Agda} of `a`{.Agda} has exactly one `y`{.Agda} with `φ`{.Agda}, and the conclusion says that the outputs form a set.
+<!--zh-->
+替换保持完整的形式。公式 `φ`{.Agda} 有两个变元，在环境 `y ∷ x ∷ []`{.Agda} 中读取，输出在前，输入在后。假设说 `a`{.Agda} 的每个元素 `x`{.Agda} 恰有一个 `y`{.Agda} 使 `φ`{.Agda} 成立，结论说这些输出构成一个集合。
+<!--ja-->
+置換は完全な形のままである。論理式 `φ`{.Agda} は二つの変数をもち、環境 `y ∷ x ∷ []`{.Agda} の中で、出力を先、入力を後として読まれる。仮定は、`a`{.Agda} の各要素 `x`{.Agda} に対して `φ`{.Agda} を満たす `y`{.Agda} がちょうど一つあることを述べ、結論はそれらの出力が集合をなすことを述べる。
+<!--/-->
+
+```agda
     hasReplacement  : (a : S) (φ : Formula S 2)
                     → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
                     → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
+```
+
+<!--en-->
+The remaining fields describe infinity. The chain of numerals is a function `numeral`{.Agda} from `ℕ` to the carrier, fixed by two conditions on membership alone. The field `numeral-zero`{.Agda} says that the zeroth numeral has no members. The field `numeral-suc`{.Agda} says, by a pair of implications, that the members of a successor numeral are exactly the previous numeral and its members.
+<!--zh-->
+其余字段描述无穷。数码链是从 `ℕ` 到载体的函数 `numeral`{.Agda}，仅由成员关系上的两个条件确定。字段 `numeral-zero`{.Agda} 说第零个数码没有元素。字段 `numeral-suc`{.Agda} 以一对蕴涵说，后继数码的元素恰是前一个数码及其元素。
+<!--ja-->
+残りのフィールドは無限を記述する。数項の列は `ℕ` から台への関数 `numeral`{.Agda} であり、所属だけに関する二つの条件で定まる。フィールド `numeral-zero`{.Agda} は、零番目の数項が要素をもたないことを述べる。フィールド `numeral-suc`{.Agda} は、一組の含意によって、後者の数項の要素がちょうど前の数項とその要素であることを述べる。
+<!--/-->
+
+```agda
     numeral         : ℕ → S
     numeral-zero    : (z : S) → ⟨ z ∈ˢ numeral zero ⟩♯ → ⊥₀
     numeral-suc     : (n : ℕ) (z : S)
                     → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯)
                     × (⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
+```
 
+<!--en-->
+The class of elements equal to some numeral is written with the sheaf existential. It ranges over `ℕ` lifted to the level `ℓ-suc ℓ` of the carrier, because the quantifier of null propositions needs a type at that level, and `lower`{.Agda} recovers the index of the numeral.
+<!--zh-->
+等于某个数码的元素所成的类用层化存在量化写出。量化范围是提升到载体层级 `ℓ-suc ℓ` 的 `ℕ`，因为零化命题的量词需要该层级的类型，而 `lower`{.Agda} 取回数码的下标。
+<!--ja-->
+ある数項に等しい要素のクラスは、層化存在量化で書かれる。量化は台のレベル `ℓ-suc ℓ` に持ち上げた `ℕ` の上を走る。零化命題の量化子がそのレベルの型を必要とするからであり、`lower`{.Agda} が数項の添字を取り戻す。
+<!--/-->
+
+```agda
   isNumeral : S → Ω♯ ℓ
   isNumeral x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
+```
 
+<!--en-->
+The field `hasInfinity`{.Agda} asserts that this class has a unique realizer, a set whose members are exactly the elements equal to a numeral.
+<!--zh-->
+字段 `hasInfinity`{.Agda} 断言这个类有唯一的实现者，即一个元素恰为等于某个数码的元素的集合。
+<!--ja-->
+フィールド `hasInfinity`{.Agda} は、このクラスに一意の実現者、すなわち要素がちょうど数項に等しい要素である集合が存在することを主張する。
+<!--/-->
+
+```agda
   field
     hasInfinity : isContr (SetOf isNumeral)
 ```
@@ -649,6 +702,17 @@ record ZFLift (zf₀ : isZF₀Model) : Type (ℓ-suc (ℓ-suc ℓ)) where
 
 ```agda
 assemble : (zf₀ : isZF₀Model) → ZFLift zf₀ → isZFModel
+```
+
+<!--en-->
+The clause builds the record field by field. The fields shared with the weak model, extensionality, foundation, the empty set, pairing, replacement, the numerals and infinity, are read from the weak model `Z`{.Agda}. Union, full separation and power set are read from the lift `L`{.Agda}. Both records are opened as local modules in the `where` block.
+<!--zh-->
+这个子句逐字段地构造 record。与弱模型共有的字段，即外延、基础、空集、配对、替换、数码与无穷，取自弱模型 `Z`{.Agda}；并、完整的分离与幂集则取自提升 `L`{.Agda}。两个 record 都在 `where` 块中作为局部模块打开。
+<!--ja-->
+この節は record をフィールドごとに組み立てる。弱いモデルと共通のフィールド、すなわち外延性、基礎、空集合、対、置換、数項、無限は弱いモデル `Z`{.Agda} から読み、和集合、完全な分出、冪集合は持ち上げ `L`{.Agda} から読む。二つの record は `where` ブロックで局所モジュールとして開かれる。
+<!--/-->
+
+```agda
 assemble zf₀ lf = record
   { extensional    = Z.extensional
   ; foundation     = Z.foundation
