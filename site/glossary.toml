@@ -300,19 +300,19 @@ introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["universe levels", "universe-level"]
 recap_en = "The size index ℓ of a type universe Type ℓ; it is distinct from a homotopy level and from a layer of the constructible hierarchy."
-recap_zh = "类型宇宙 Type ℓ 的大小指标 ℓ；它不同于同伦层级，也不同于可构造层级中的一层。"
+recap_zh = "类型宇宙 Type ℓ 的大小指标 ℓ；它不同于同伦等级，也不同于可构造层级中的一层。"
 recap_ja = "型宇宙 Type ℓ の大きさを表す添字 ℓ。ホモトピーレベルや構成可能階層の一つの層とは異なる。"
-notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy. Owner ruling 2026-10-08: zh 宇宙层级 is renamed 宇宙等级 so that 层 keeps one meaning (sheaf) and 层级 is reserved for hierarchies (累积层级, 可构造层级, Lévy 层级); 宇宙层级 is an avoid item, and a bare 层级 meaning a universe level (层级 ℓ, 位于层级, 同一层级) becomes 等级. Bare 层级 is not avoided because hierarchies keep it. 同伦层级 is unchanged and open for the owner. English and Japanese are unchanged."
+notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy. Owner ruling 2026-10-08: zh 宇宙层级 is renamed 宇宙等级 so that 层 keeps one meaning (sheaf) and 层级 is reserved for hierarchies (累积层级, 可构造层级, Lévy 层谱); 宇宙层级 is an avoid item, and a bare 层级 meaning a universe level (层级 ℓ, 位于层级, 同一层级) becomes 等级. Bare 层级 is not avoided because hierarchies keep it. 同伦等级 is unchanged and open for the owner. English and Japanese are unchanged."
 
 [[term]]
 category = "Type theory"
 id = "homotopy-level"
 audience = "reader"
 en = "homotopy level"
-zh = "同伦层级"
+zh = "同伦等级"
 ja = "ホモトピーレベル"
 presence = true
-avoid = ["zh:h-层级", "ja:h-レベル"]
+avoid = ["zh:h-层级", "zh:同伦层级", "ja:h-レベル"]
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["homotopy levels", "homotopy-level"]
@@ -891,10 +891,10 @@ notes = "the map sending each constant occurrence to the variable slot that will
 [[term]]
 category = "Logic and philosophy"
 en = "Lévy hierarchy"
-zh = "Lévy 层级"
+zh = "Lévy 层谱"
 ja = "Lévy 階層"
-avoid = ["en:Levy hierarchy", "zh:列维层级", "zh:分级证书", "zh:Levy 层级"]
-notes = "Δ₀/Σₙ/Πₙ, as inductive witnesses (见证; the word certificate/证书 is reserved for adequacy); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
+avoid = ["en:Levy hierarchy", "zh:列维层级", "zh:分级证书", "zh:Levy 层级", "zh:Lévy 层级"]
+notes = "Owner ruling 2026-10-08: zh 层谱 (not 层级, which clashes with 层 = sheaf); a level index inside the hierarchy is 级别 in zh prose. Δ₀/Σₙ/Πₙ, as inductive witnesses (见证; the word certificate/证书 is reserved for adequacy); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
 
 [[term]]
 category = "Logic and philosophy"

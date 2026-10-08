@@ -27,7 +27,7 @@ import FOL.Semantics
 Relativization replaces each unbounded quantifier by one bounded by a chosen constant. The transformed formula is Δ₀, and its ordinary satisfaction agrees with a semantics in which the original formula's unbounded quantifiers range only over members of the chosen set. The chapter builds three pieces in order: the rewriting operator itself, a witness that its output lies in the Δ₀ class of the Lévy hierarchy (see the chapter on that hierarchy for the definition of bounded formulas), and the correctness theorem identifying the meaning of the rewrite with bounded quantification over the chosen set. The setting is deliberately general: formulas may have constants from any type `K`, and the semantics may take values in the null propositions `Ω♯ ℓ`{.Agda} through a structure `𝒮`, so the theorem applies wherever a genuine ZF-like structure is later supplied.
 <!--zh-->
 
-相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的元素上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层级中 Δ₀ 类的见证 (有界公式的定义见该层级一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义也可以通过结构 `𝒮` 取值于零化命题 `Ω♯ ℓ`{.Agda}。
+相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的元素上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层谱中 Δ₀ 类的见证 (有界公式的定义见该层谱一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义也可以通过结构 `𝒮` 取值于零化命题 `Ω♯ ℓ`{.Agda}。
 <!--ja-->
 
 相対化は、各非有界量化子を選んだ定数で有界化する。変換後の論理式は Δ₀ であり、その通常の充足関係は、元の論理式の非有界量化子を選んだ集合の要素だけにわたらせる意味論と一致する。本章は三つの要素をこの順に構築する。すなわち、書き換え演算子そのもの、その出力が Lévy 階層の Δ₀ クラスに属することの証拠 (有界論理式の定義は階層の章を参照)、そして書き換えの意味を選んだ集合の上の有界量化と同一視する正当性定理である。議論は一般的に保たれている。論理式は任意の型 `K` の定数を持つことができ、意味論も構造 `𝒮` を通じて零化命題 `Ω♯ ℓ`{.Agda} に値をとれる。
@@ -44,7 +44,7 @@ The setting: formulas may mention constants from an arbitrary type `K`, and sati
 <!--en-->
 Rewriting one unbounded quantifier at one spot is easy; the task here is to do it uniformly at every depth of every formula, and to keep the bookkeeping afterward. The chapter's three pieces answer three questions. First, the operator `relativize c` performs the replacement itself, leaving already bounded quantifiers and their bounds untouched. Second, a witness `Δ₀-relativize` certifies that the output lies in the Δ₀ class of the Lévy hierarchy, that is, every quantifier occurring in it is bounded (the definition of bounded formulas is given in the chapter on that hierarchy). Third, the theorem `relativize-correct` connects the two readings: under any interpretation of the constants, the ordinary satisfaction of the rewritten formula agrees with a reading of the original one in which its unbounded quantifiers range only over the set named by `c`.
 <!--zh-->
-在单个位置把一个无界量词改写成有界量词并不难；这里的任务是在每条公式的任意深度上统一完成改写，并在事后保持记账。本章的三件东西分别回答三个问题。其一，算子 `relativize c` 执行替换本身，不触动已有的有界量词及其界限。其二，见证 `Δ₀-relativize` 证明输出落在 Lévy 层级的 Δ₀ 类中，即其中出现的每个量词都有界 (有界公式的定义见该层级一章)。其三，定理 `relativize-correct` 连接两种读法：在常元的任意解释下，改写后公式的通常满足关系，与原公式的一种读法一致，其中无界量词只在 `c` 所指称的集合上取值。
+在单个位置把一个无界量词改写成有界量词并不难；这里的任务是在每条公式的任意深度上统一完成改写，并在事后保持记账。本章的三件东西分别回答三个问题。其一，算子 `relativize c` 执行替换本身，不触动已有的有界量词及其界限。其二，见证 `Δ₀-relativize` 证明输出落在 Lévy 层谱的 Δ₀ 类中，即其中出现的每个量词都有界 (有界公式的定义见该层谱一章)。其三，定理 `relativize-correct` 连接两种读法：在常元的任意解释下，改写后公式的通常满足关系，与原公式的一种读法一致，其中无界量词只在 `c` 所指称的集合上取值。
 <!--ja-->
 一箇所で一つの非有界量化子を書き換えるのは容易である。ここでの課題は、すべての論理式の任意の深さでこれを統一的に行い、後の管理も保つことである。本章の三つの要素は三つの問いに答える。第一に、演算子 `relativize c` が置き換えそのものを行い、既に有界な量化子とその境界には触れない。第二に、証拠 `Δ₀-relativize` は出力が Lévy 階層の Δ₀ クラスに属すること、すなわちそこに現れる量化子がすべて有界であることを保証する (有界論理式の定義は階層の章にある)。第三に、定理 `relativize-correct` が二つの読みを結ぶ。定数の任意の解釈のもとで、書き換え後の論理式の通常の充足は、元の論理式の非有界量化子を `c` の指す集合だけにわたらせる読みと一致する。
 <!--/-->
@@ -110,7 +110,7 @@ relativize c (∃̇∈ t φ) = ∃̇∈ t (relativize c φ)
 <!--en-->
 Every unbounded quantifier became bounded and nothing else changed, so the result has no `∃̇` or `∀̇` constructors at all. In the terminology of the Lévy hierarchy chapter, that is exactly what it means to be Δ₀: the inductive family `Δ₀` has one constructor per permitted shape, and none for the unbounded quantifiers. The function `Δ₀-relativize` assembles such a witness by recursion on φ, one line per constructor.
 <!--zh-->
-每个无界量词都变为有界量词，其余部分保持不变，因此结果不含任何 `∃̇` 或 `∀̇` 构造子。用 Lévy 层级一章的术语说，这正是 Δ₀ 的含义：归纳族 `Δ₀` 对每个获准形状有一个构造子，而对无界量词没有。函数 `Δ₀-relativize` 对 φ 递归地装配这样的见证，每个构造子一行。
+每个无界量词都变为有界量词，其余部分保持不变，因此结果不含任何 `∃̇` 或 `∀̇` 构造子。用 Lévy 层谱一章的术语说，这正是 Δ₀ 的含义：归纳族 `Δ₀` 对每个获准形状有一个构造子，而对无界量词没有。函数 `Δ₀-relativize` 对 φ 递归地装配这样的见证，每个构造子一行。
 <!--ja-->
 非有界量化子はすべて有界化され、他は何も変わらないため、結果には `∃̇` や `∀̇` の構成子がまったく現れない。Lévy 階層の章の用語で言えば、それこそが Δ₀ であることの意味である。帰納的族 `Δ₀` は許容される形ごとに一つの構成子を持ち、非有界量化子には何も持たない。関数 `Δ₀-relativize` は φ に対する再帰でそのような証拠を組み立て、構成子ごとに一行を要する。
 <!--/-->

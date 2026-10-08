@@ -1009,7 +1009,7 @@ open import Cubical.Foundations.Prelude public
 <!--en-->
 ## [Homotopy levels]{.term-intro #homotopy-level}
 <!--zh-->
-## [同伦层级]{.term-intro #homotopy-level}
+## [同伦等级]{.term-intro #homotopy-level}
 <!--ja-->
 ## [ホモトピーレベル]{.term-intro #homotopy-level}
 <!--/-->
@@ -1021,7 +1021,7 @@ Paths are themselves elements of types, so new paths can in turn relate paths. H
 - **`isProp A`{.Agda}: `A`{.Agda} is a [proposition]{.term-intro #proposition}.** This requires any two elements of `A`{.Agda} to be equal. It neither chooses a centre nor requires `A`{.Agda} to be inhabited; it says only that if proofs of `A`{.Agda} exist, no distinction remains between them. A proposition may therefore have no proof or have a proof, but it cannot have two distinguishable proofs.
 - **`isSet A`{.Agda}: `A`{.Agda} is an [h-set]{.term-intro #h-set}.** Conventionally, the h stands for homotopy. In this book, it can also serve as a reminder of the host: an h-set is a type satisfying `isSet`{.Agda} in the host, not a set of the set theory introduced later. The condition does not require every two elements of `A`{.Agda} to be equal. Instead, it requires the path type between any two elements to be a proposition. Elements of `A`{.Agda} may differ, and paths may connect some of them; but once the same source and target are fixed, any two such paths are equal. Distinctions may remain among elements, while no further distinguishable structure remains among their equality proofs.
 <!--zh-->
-路径本身也是类型中的元素，所以路径之间还可以形成新的路径。同伦层级按照这些相等证明还能保留多少可区分的结构，对类型进行分类。这里衡量的不是类型的大小；类型的大小由宇宙等级处理，同伦层级关心的是元素及其相等证明如何彼此区分。
+路径本身也是类型中的元素，所以路径之间还可以形成新的路径。同伦等级按照这些相等证明还能保留多少可区分的结构，对类型进行分类。这里衡量的不是类型的大小；类型的大小由宇宙等级处理，同伦等级关心的是元素及其相等证明如何彼此区分。
 
 - **`isContr A`{.Agda}：`A`{.Agda} 是[可缩]{.term-intro #contractible}的。** 这要求在 `A`{.Agda} 中选定一个中心，并为每个 `x : A`{.Agda} 给出一条从中心到 `x`{.Agda} 的路径。因此，`A`{.Agda} 不仅必须有元素，而且所有元素都与选定的中心相等，彼此之间也就无法通过相等加以区分。本书把 `isContr`{.Agda} 携带的这组数据读作**[唯一存在]{.term-intro #unique-existence}**：中心给出存在性，所有元素都等于中心则给出唯一性。
 - **`isProp A`{.Agda}：`A`{.Agda} 是[命题]{.term-intro #proposition}。** 这要求 `A`{.Agda} 中任意两个元素都相等。它不要求预先选定中心，甚至不要求 `A`{.Agda} 一定有元素；它只说明，一旦 `A`{.Agda} 有证明，这些证明之间便没有可区分的差别。因此，一个命题可以没有证明，也可以有证明，但不能有两个彼此不同的证明。
@@ -1162,7 +1162,7 @@ A chosen centre, equality of elements, equality of paths: these conditions becom
 <!--en-->
 **`isProp→isSet`{.Agda}: every proposition is an h-set.** If `A`{.Agda} satisfies `isProp`{.Agda}, then it also satisfies `isSet`{.Agda}. This is an upward movement in homotopy level: it leaves `A`{.Agda} unchanged and derives the weaker condition that any two equality paths are equal from the stronger condition that any two elements are equal. It resembles the universe-level movement performed by `Lift`{.Agda}, since both let the same mathematical object meet a requirement at a higher level. They act on different axes, however.
 <!--zh-->
-**`isProp→isSet`{.Agda}：命题都是 h-集合。** 如果 `A`{.Agda} 满足 `isProp`{.Agda}，那么它也满足 `isSet`{.Agda}。这可以看成一次同伦层级的向上搬移：我们不改变 `A`{.Agda}，而是从较强的条件「任意两个元素相等」推出较弱的条件「任意两条相等路径彼此相等」。它与 `Lift`{.Agda} 所做的宇宙等级搬移有一点相似：二者都使同一个数学对象满足较高等级的要求。不过，两者作用于不同的等级轴。
+**`isProp→isSet`{.Agda}：命题都是 h-集合。** 如果 `A`{.Agda} 满足 `isProp`{.Agda}，那么它也满足 `isSet`{.Agda}。这可以看成一次同伦等级的向上搬移：我们不改变 `A`{.Agda}，而是从较强的条件「任意两个元素相等」推出较弱的条件「任意两条相等路径彼此相等」。它与 `Lift`{.Agda} 所做的宇宙等级搬移有一点相似：二者都使同一个数学对象满足较高等级的要求。不过，两者作用于不同的等级轴。
 <!--ja-->
 **`isProp→isSet`{.Agda}：すべての命題は h-集合である。** `A`{.Agda} が `isProp`{.Agda} を満たせば、`isSet`{.Agda} も満たす。これはホモトピーレベルを上向きに移す操作と見なせる。`A`{.Agda} を変えず、「任意の二要素が等しい」という強い条件から「任意の二つの等しさのパスが等しい」という弱い条件を導く。この点は `Lift`{.Agda} による宇宙レベルの移動と似ている。どちらも同じ数学的対象を、より高いレベルの要件のもとで扱えるようにするからである。ただし、作用する軸は異なる。
 <!--/-->
@@ -1198,7 +1198,7 @@ $$A : \operatorname{Type}_{\ell_1}$$
 <!--en-->
 <p class="type-comparison-title"><strong>Homotopy levels</strong></p>
 <!--zh-->
-<p class="type-comparison-title"><strong>同伦层级</strong></p>
+<p class="type-comparison-title"><strong>同伦等级</strong></p>
 <!--ja-->
 <p class="type-comparison-title"><strong>ホモトピーレベル</strong></p>
 <!--/-->
@@ -1245,7 +1245,7 @@ $$\operatorname{isSet}(A)$$
 <!--en-->
 The two axes in the figure are independent: lifting a type to another universe preserves its homotopy level. The function `isOfHLevelLift`{.Agda} transfers the corresponding certificate to `Lift A`{.Agda}. Its first argument specifies the homotopy level: `0`{.Agda} for contractibility, `1`{.Agda} for propositionhood and `2`{.Agda} for being an h-set. Thus, given `h : isProp A`{.Agda}, the term `isOfHLevelLift 1 h`{.Agda} proves `isProp (Lift A)`{.Agda}; given `h : isSet A`{.Agda}, the term `isOfHLevelLift 2 h`{.Agda} proves `isSet (Lift A)`{.Agda}. This number specifies an equality property, not the target universe of `Lift`{.Agda}.
 <!--zh-->
-图中的两条轴彼此独立：将类型抬升到另一个宇宙，会保留它的同伦层级。函数 `isOfHLevelLift`{.Agda} 把相应的证书转给 `Lift A`{.Agda}。它的第一个参数指定同伦层级：`0`{.Agda} 表示可缩，`1`{.Agda} 表示命题性，`2`{.Agda} 表示 h-集合性。因此，给定 `h : isProp A`{.Agda}，`isOfHLevelLift 1 h`{.Agda} 就证明 `isProp (Lift A)`{.Agda}；给定 `h : isSet A`{.Agda}，`isOfHLevelLift 2 h`{.Agda} 就证明 `isSet (Lift A)`{.Agda}。这个数字指定的是相等的性质，而非 `Lift`{.Agda} 的目标宇宙。
+图中的两条轴彼此独立：将类型抬升到另一个宇宙，会保留它的同伦等级。函数 `isOfHLevelLift`{.Agda} 把相应的证书转给 `Lift A`{.Agda}。它的第一个参数指定同伦等级：`0`{.Agda} 表示可缩，`1`{.Agda} 表示命题性，`2`{.Agda} 表示 h-集合性。因此，给定 `h : isProp A`{.Agda}，`isOfHLevelLift 1 h`{.Agda} 就证明 `isProp (Lift A)`{.Agda}；给定 `h : isSet A`{.Agda}，`isOfHLevelLift 2 h`{.Agda} 就证明 `isSet (Lift A)`{.Agda}。这个数字指定的是相等的性质，而非 `Lift`{.Agda} 的目标宇宙。
 <!--ja-->
 図の二つの軸は独立している。型を別の宇宙へ持ち上げても、そのホモトピーレベルは保たれる。関数 `isOfHLevelLift`{.Agda} は対応する証明を `Lift A`{.Agda} へ移す。最初の引数はホモトピーレベルを指定し、`0`{.Agda} は可縮性、`1`{.Agda} は命題性、`2`{.Agda} は h-集合性を表す。したがって `h : isProp A`{.Agda} があれば `isOfHLevelLift 1 h`{.Agda} は `isProp (Lift A)`{.Agda} を証明し、`h : isSet A`{.Agda} があれば `isOfHLevelLift 2 h`{.Agda} は `isSet (Lift A)`{.Agda} を証明する。この数が指定するのは等しさの性質であり、`Lift`{.Agda} の移動先の宇宙ではない。
 <!--/-->
@@ -1485,7 +1485,7 @@ open import Cubical.Foundations.Equiv.Properties public using ( congEquiv )
 <!--en-->
 Finally, equivalence preserves homotopy levels, just as `Lift`{.Agda} does. If `h : isProp A`{.Agda}, then `isOfHLevelRespectEquiv 1 e h`{.Agda} proves `isProp B`{.Agda}; if `h : isSet A`{.Agda}, then `isOfHLevelRespectEquiv 2 e h`{.Agda} proves `isSet B`{.Agda}. The index `0`{.Agda} likewise transfers contractibility. Here the certificate follows the equivalence from `A`{.Agda} to `B`{.Agda}, even when their universes differ.
 <!--zh-->
-最后，类型等价与 `Lift`{.Agda} 一样保留同伦层级。若 `h : isProp A`{.Agda}，则 `isOfHLevelRespectEquiv 1 e h`{.Agda} 证明 `isProp B`{.Agda}；若 `h : isSet A`{.Agda}，则 `isOfHLevelRespectEquiv 2 e h`{.Agda} 证明 `isSet B`{.Agda}。参数 `0`{.Agda} 同样用于传递可缩性。这里，证书沿等价从 `A`{.Agda} 传到 `B`{.Agda}，即使两者的宇宙不同也成立。
+最后，类型等价与 `Lift`{.Agda} 一样保留同伦等级。若 `h : isProp A`{.Agda}，则 `isOfHLevelRespectEquiv 1 e h`{.Agda} 证明 `isProp B`{.Agda}；若 `h : isSet A`{.Agda}，则 `isOfHLevelRespectEquiv 2 e h`{.Agda} 证明 `isSet B`{.Agda}。参数 `0`{.Agda} 同样用于传递可缩性。这里，证书沿等价从 `A`{.Agda} 传到 `B`{.Agda}，即使两者的宇宙不同也成立。
 <!--ja-->
 最後に、型同値は `Lift`{.Agda} と同様にホモトピーレベルを保つ。`h : isProp A`{.Agda} なら `isOfHLevelRespectEquiv 1 e h`{.Agda} は `isProp B`{.Agda} を証明し、`h : isSet A`{.Agda} なら `isOfHLevelRespectEquiv 2 e h`{.Agda} は `isSet B`{.Agda} を証明する。引数 `0`{.Agda} は同じく可縮性を移す。ここでは証明が同値に沿って `A`{.Agda} から `B`{.Agda} へ移り、両者の宇宙が異なってもよい。
 <!--/-->
@@ -1497,7 +1497,7 @@ open import Cubical.Foundations.HLevels public using ( isOfHLevelRespectEquiv )
 <!--en-->
 We can therefore construct a convenient presentation with `Iso`{.Agda}, convert it with `isoToEquiv`{.Agda}, and use the resulting equivalence to move elements, paths and homotopy-level certificates.
 <!--zh-->
-因此，我们可以用 `Iso`{.Agda} 构造便于操作的呈现，经 `isoToEquiv`{.Agda} 转换，再用所得等价搬移元素、路径和同伦层级证书。
+因此，我们可以用 `Iso`{.Agda} 构造便于操作的呈现，经 `isoToEquiv`{.Agda} 转换，再用所得等价搬移元素、路径和同伦等级证书。
 <!--ja-->
 したがって `Iso`{.Agda} で扱いやすい提示を構成し、`isoToEquiv`{.Agda} で変換すれば、得られた同値を使って要素、パス、ホモトピーレベルの証明を移せる。
 <!--/-->
@@ -2598,8 +2598,8 @@ Together these notions form the basic formal language adopted in this book.
 - 记录类型以具名字段和构造子展平多重嵌套的 Σ 类型；
 - `Lift`{.Agda} 在宇宙等级之间搬移类型；
 - 路径类型表示相等；`transport`{.Agda}、`subst`{.Agda} 及其双参数推广 `subst2`{.Agda} 沿路径搬移数据；
-- 同伦层级描述类型保留的相等结构；命题性对 Π 类型、Σ 类型和积封闭，`Σ≡Prop`{.Agda} 把携带证明的依值对相等归结为第一分量相等；
-- 类型等价 `A ≃ B`{.Agda} 表示一个映射的每束纤维可缩；`Iso`{.Agda} 通过显式映射与往返律构造它，所得等价在类型之间传递元素、路径与同伦层级；
+- 同伦等级描述类型保留的相等结构；命题性对 Π 类型、Σ 类型和积封闭，`Σ≡Prop`{.Agda} 把携带证明的依值对相等归结为第一分量相等；
+- 类型等价 `A ≃ B`{.Agda} 表示一个映射的每束纤维可缩；`Iso`{.Agda} 通过显式映射与往返律构造它，所得等价在类型之间传递元素、路径与同伦等级；
 - `hProp`{.Agda} 是命题宇宙，`isSetHProp`{.Agda} 描述其相等结构，`⟨_⟩`{.Agda} 取出命题的表述；
 - 命题截断 `∥ A ∥₁`{.Agda} 保留 `A`{.Agda} 是否有元素，却忘去具体见证；`rec₁`{.Agda} 把它消去到命题，`map₁`{.Agda} 则把它映射到另一个截断；
 - 真与假、合取与析取、蕴涵与否定、全称量化与存在量化，构成命题宇宙上的逻辑运算；命题外延性把两个方向的蕴涵变成命题相等；

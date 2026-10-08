@@ -471,7 +471,7 @@
       "id": "FOL.LevyHierarchy",
       "title": {
         "en": "The Lévy hierarchy",
-        "zh": "Lévy 层级",
+        "zh": "Lévy 层谱",
         "ja": "Lévy 階層"
       },
       "stage": {
@@ -481,7 +481,7 @@
       },
       "description": {
         "en": "The Lévy hierarchy",
-        "zh": "Lévy 层级",
+        "zh": "Lévy 层谱",
         "ja": "Lévy 階層"
       },
       "human_reviewed": false
