@@ -528,14 +528,57 @@ The shape is that of [Ω-resizing]{.term-ref #proposition-universe-resizing}, `�
 ```agda
 open import Cubical.Foundations.Equiv using ( compEquiv; invEquiv; propBiimpl→Equiv; secEq; retEq )
 open import Cubical.Data.Sigma using ( Σ-cong-equiv-fst; Σ-cong-equiv-snd )
+```
 
+<!--en-->
+The type of the result pairs a code `c`{.Agda} with the small copy of the statement that the proposition decoded from `c`{.Agda} is null. The equivalence replaces the second components first, and then the first components.
+<!--zh-->
+结果的类型把编码 `c`{.Agda} 与「由 `c`{.Agda} 解码得到的命题是零化命题」这一陈述的小副本配成一对。等价先替换第二分量，再替换第一分量。
+<!--ja-->
+結果の型は、符号 `c`{.Agda} と、`c`{.Agda} から復号される命題が零化命題であるという主張の小さな複製とを対にする。同値は、まず第二成分を、次に第一成分を置き換える。
+<!--/-->
+
+```agda
 Ωr→Ω♯r {ℓ} (Ω , e) = (Σ[ c ∶ Ω ] ⟨ N (invEq e c) ⟩)
                    , compEquiv (Σ-cong-equiv-snd eN) (invEquiv (Σ-cong-equiv-fst (invEquiv e)))
   where
+```
+
+<!--en-->
+The propositional resizing `r`{.Agda} is the one that `ΩResizing→Resizing`{.Agda} derives from the given pair.
+<!--zh-->
+命题换级 `r`{.Agda} 是 `ΩResizing→Resizing`{.Agda} 从给定的序对导出的那个。
+<!--ja-->
+命題リサイズ `r`{.Agda} は、`ΩResizing→Resizing`{.Agda} が与えられた対から導くものである。
+<!--/-->
+
+```agda
   r : Resizing (ℓ-suc ℓ) ℓ
   r = ΩResizing→Resizing (Ω , e)
+```
+
+<!--en-->
+The function `N`{.Agda} sends a proposition `Q`{.Agda} at level `ℓ-suc ℓ`{.Agda} to the small copy of the proposition that `Q`{.Agda} is null.
+<!--zh-->
+函数 `N`{.Agda} 把层级 `ℓ-suc ℓ`{.Agda} 上的命题 `Q`{.Agda} 送到「`Q`{.Agda} 是零化命题」这一命题的小副本。
+<!--ja-->
+関数 `N`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題 `Q`{.Agda} を、`Q`{.Agda} が零化命題であるという命題の小さな複製に送る。
+<!--/-->
+
+```agda
   N : hProp (ℓ-suc ℓ) → hProp ℓ
   N Q = r (isNull ℓ Q , isPropIsNull ℓ Q) .fst
+```
+
+<!--en-->
+The equivalence `eN`{.Agda} identifies the nullness of `Q`{.Agda} with that copy.
+<!--zh-->
+等价 `eN`{.Agda} 把 `Q`{.Agda} 的零化性与这个副本等同起来。
+<!--ja-->
+同値 `eN`{.Agda} は、`Q`{.Agda} の零化性をその複製と同一視する。
+<!--/-->
+
+```agda
   eN : (Q : hProp (ℓ-suc ℓ)) → isNull ℓ Q ≃ ⟨ N Q ⟩
   eN Q = r (isNull ℓ Q , isPropIsNull ℓ Q) .snd
 ```
@@ -573,6 +616,17 @@ open import Cubical.Foundations.Equiv using ( equivPathP )
 open import Cubical.Data.Sigma using ( ΣPathP )
 
 isPropIsEssSmall : ∀ {ℓ} (A : Type (ℓ-suc ℓ)) → isProp (isEssSmall A)
+```
+
+<!--en-->
+The first components are identified by `ua`{.Agda} applied to the composite of the two equivalences. For the second components, `equivPathP`{.Agda} reduces the claim to a pointwise statement, which `ua→`{.Agda} proves from the section law of `e'`{.Agda}.
+<!--zh-->
+第一分量由 `ua`{.Agda} 作用于两个等价的复合而被等同。对于第二分量，`equivPathP`{.Agda} 把论断化归为逐点的陈述，`ua→`{.Agda} 再由 `e'`{.Agda} 的截面律证明它。
+<!--ja-->
+第一成分は、二つの同値の合成に `ua`{.Agda} を適用して同一視される。第二成分については、`equivPathP`{.Agda} が主張を各点での主張に帰着させ、`ua→`{.Agda} が `e'`{.Agda} の切断則からそれを証明する。
+<!--/-->
+
+```agda
 isPropIsEssSmall A (X , e) (X' , e') =
   ΣPathP (ua (compEquiv e (invEquiv e')) , equivPathP (ua→ λ s → sym (secEq e' (equivFun e s))))
 ```
@@ -609,9 +663,31 @@ The second half is [Ω¬¬-resizing]{.term-intro #omega-not-not-resizing}, the s
   down : Ω♯ ℓ → Ω₀ ℓ
   down (A , nA) = nr A nA .fst
                 , λ P d f → equivFun (nr A nA .snd) (nA P d λ p → invEq (nr A nA .snd) (f p))
+```
+
+<!--en-->
+The first round trip starts from a small truth value `T`{.Agda}. The small copy of its lift is logically equivalent to `T`{.Agda}, using `lift`{.Agda}, `lower`{.Agda} and the equivalence supplied by `nr`{.Agda}, and `Ω₀≡`{.Agda} turns this into a path.
+<!--zh-->
+第一条往返从小真值 `T`{.Agda} 出发。它的抬升的小副本在逻辑上等价于 `T`{.Agda}，这用到 `lift`{.Agda}、`lower`{.Agda} 以及 `nr`{.Agda} 提供的等价，`Ω₀≡`{.Agda} 再把它变成路径。
+<!--ja-->
+第一の往復は小さな真理値 `T`{.Agda} から始まる。その持ち上げの小さな複製は `T`{.Agda} と論理的に同値であり、これには `lift`{.Agda}、`lower`{.Agda}、`nr`{.Agda} の与える同値を用い、`Ω₀≡`{.Agda} がそれをパスに変える。
+<!--/-->
+
+```agda
   sec : (T : Ω₀ ℓ) → down (↑₀ T) ≡ T
   sec T = Ω₀≡ (λ q → lower (invEq (nr (↑₀ T .fst) (↑₀ T .snd) .snd) q))
               (λ q → equivFun (nr (↑₀ T .fst) (↑₀ T .snd) .snd) (lift q))
+```
+
+<!--en-->
+The second round trip starts from a null proposition `A`{.Agda} with its proof `nA`{.Agda}. The lift of its small copy is logically equivalent to `A`{.Agda} in the same way, and `hProp♯≡`{.Agda} turns this into a path.
+<!--zh-->
+第二条往返从零化命题 `A`{.Agda} 及其证明 `nA`{.Agda} 出发。它的小副本的抬升同样在逻辑上等价于 `A`{.Agda}，`hProp♯≡`{.Agda} 再把它变成路径。
+<!--ja-->
+第二の往復は零化命題 `A`{.Agda} とその証明 `nA`{.Agda} から始まる。その小さな複製の持ち上げは、同じ仕方で `A`{.Agda} と論理的に同値であり、`hProp♯≡`{.Agda} がそれをパスに変える。
+<!--/-->
+
+```agda
   ret : (P : Ω♯ ℓ) → ↑₀ (down P) ≡ P
   ret (A , nA) = hProp♯≡ {ℓ} {ℓ-suc ℓ} (λ q → invEq (nr A nA .snd) (lower q))
                                       (λ a → lift (equivFun (nr A nA .snd) a))
@@ -645,15 +721,47 @@ opaque
   Ω♯r→NR : ∀ {ℓ} → ΩResizing♯ ℓ → NR ℓ
   Ω♯r→NR {ℓ} (Ω , e) A nA = Coded , propBiimpl→Equiv ⟨ A ⟩isProp (Coded .snd) to from
     where
+```
+
+<!--en-->
+The code of a null proposition is its image under the given equivalence. The small proposition `Coded`{.Agda} says that the code of truth equals the code of `A`{.Agda}. It is a proposition because the codes lie in a set.
+<!--zh-->
+零化命题的编码是它在给定等价下的像。小命题 `Coded`{.Agda} 说真的编码等于 `A`{.Agda} 的编码。它是命题，因为编码位于集合中。
+<!--ja-->
+零化命題の符号は、与えられた同値による像である。小さな命題 `Coded`{.Agda} は、真の符号が `A`{.Agda} の符号に等しいことを述べる。符号は集合にあるので、これは命題である。
+<!--/-->
+
+```agda
     code : Ω♯ ℓ → Ω
     code = equivFun e
     Coded : hProp ℓ
     Coded = (code (⊤ , null⊤ ℓ) ≡ code (A , nA)) , isOfHLevelRespectEquiv 2 e (isSetHProp♯ ℓ (ℓ-suc ℓ)) _ _
+```
+
+<!--en-->
+A proof `a`{.Agda} of `A`{.Agda} identifies `A`{.Agda} with truth by `hProp♯≡`{.Agda}, and `cong code`{.Agda} equates the codes. Conversely, `invEq (congEquiv e) q`{.Agda} returns a path of null propositions from a path of codes, and transporting `tt*`{.Agda} along it proves `A`{.Agda}.
+<!--zh-->
+`A`{.Agda} 的证明 `a`{.Agda} 由 `hProp♯≡`{.Agda} 把 `A`{.Agda} 等同于真，`cong code`{.Agda} 再使编码相等。反过来，`invEq (congEquiv e) q`{.Agda} 把编码之间的路径取回为零化命题之间的路径，沿它搬运 `tt*`{.Agda} 就证明了 `A`{.Agda}。
+<!--ja-->
+`A`{.Agda} の証明 `a`{.Agda} は `hProp♯≡`{.Agda} によって `A`{.Agda} を真と同一視し、`cong code`{.Agda} が符号を等しくする。逆に、`invEq (congEquiv e) q`{.Agda} は符号の間のパスを零化命題の間のパスとして取り戻し、それに沿って `tt*`{.Agda} を輸送すると `A`{.Agda} が証明される。
+<!--/-->
+
+```agda
     to : ⟨ A ⟩ → ⟨ Coded ⟩
     to a = cong code (hProp♯≡ {ℓ} {ℓ-suc ℓ} (λ _ → a) (λ _ → tt*))
     from : ⟨ Coded ⟩ → ⟨ A ⟩
     from q = subst ⟨_⟩♯ (invEq (congEquiv e) q) tt*
+```
 
+<!--en-->
+The second half composes the inverse of the given equivalence with `Ω♯≃Ω₀`{.Agda}, at the null resizing `Ω♯r→NR r`{.Agda} just obtained.
+<!--zh-->
+第二半把给定等价的逆与 `Ω♯≃Ω₀`{.Agda} 复合，后者取在刚得到的零化命题换级 `Ω♯r→NR r`{.Agda} 之下。
+<!--ja-->
+後半は、与えられた同値の逆と `Ω♯≃Ω₀`{.Agda} を合成する。後者は、いま得た零化命題リサイズ `Ω♯r→NR r`{.Agda} のもとでとる。
+<!--/-->
+
+```agda
   Ω♯r→Ω₀r : ∀ {ℓ} → ΩResizing♯ ℓ → isEssSmall (Ω₀ ℓ)
   Ω♯r→Ω₀r r = r .fst , compEquiv (invEquiv (r .snd)) (Ω♯≃Ω₀ (Ω♯r→NR r))
 ```
@@ -734,10 +842,31 @@ module _ {ℓ ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} (setY : isSet Y) (sY : 
   Sh♯-rec : Sh♯ ℓ X → Y
   Sh♯-rec (η x) = f x
   Sh♯-rec (glue P d h) = glueSheaf sY P d (λ p → Sh♯-rec (h p))
+```
+
+<!--en-->
+The path constructors go to the corresponding laws of the sheaf `Y`{.Agda}, and the truncation goes to the set structure `setY`{.Agda}.
+<!--zh-->
+路径构造子送到层 `Y`{.Agda} 的对应规律，截断送到集合结构 `setY`{.Agda}。
+<!--ja-->
+パスの構成子は層 `Y`{.Agda} の対応する法則へ、切り詰めは集合の構造 `setY`{.Agda} へ送られる。
+<!--/-->
+
+```agda
   Sh♯-rec (glue-β P d h p i) = glueSheaf-β sY P d (λ p → Sh♯-rec (h p)) p i
   Sh♯-rec (sep P d x y k i) = sepSheaf sY P d (Sh♯-rec x) (Sh♯-rec y) (λ p j → Sh♯-rec (k p j)) i
   Sh♯-rec (trunc x y p q i j) = setY (Sh♯-rec x) (Sh♯-rec y) (cong Sh♯-rec p) (cong Sh♯-rec q) i j
+```
 
+<!--en-->
+At a glued element the law is the gluing law of `Y`{.Agda}.
+<!--zh-->
+在粘合元素处，规律就是 `Y`{.Agda} 的粘合律。
+<!--ja-->
+貼り合わせた元での法則は、`Y`{.Agda} の貼り合わせ則である。
+<!--/-->
+
+```agda
   Sh♯-rec-glue : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ X) (p : ⟨ P ⟩)
                → Sh♯-rec (glue P d h) ≡ Sh♯-rec (h p)
   Sh♯-rec-glue P d h p = glueSheaf-β sY P d (λ p → Sh♯-rec (h p)) p
@@ -757,19 +886,62 @@ module _ {ℓ ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} (setY : isSet Y) (sY : 
 ```agda
 open import Cubical.Foundations.Prelude using ( isProp→PathP )
 open import Cubical.Foundations.Path using ( isProp→SquareP )
+```
 
+<!--en-->
+The statement takes a family `Z`{.Agda} of propositions over `Sh♯ ℓ X`{.Agda}, a case `e`{.Agda} for the points `η x`{.Agda}, and a case `g`{.Agda} for gluing.
+<!--zh-->
+陈述取 `Sh♯ ℓ X`{.Agda} 上的一族命题 `Z`{.Agda}，点 `η x`{.Agda} 的情形 `e`{.Agda}，以及粘合的情形 `g`{.Agda}。
+<!--ja-->
+主張は、`Sh♯ ℓ X`{.Agda} 上の命題の族 `Z`{.Agda}、点 `η x`{.Agda} の場合 `e`{.Agda}、貼り合わせの場合 `g`{.Agda} を取る。
+<!--/-->
+
+```agda
 Sh♯-elimProp : ∀ {ℓ ℓx ℓz} {X : Type ℓx} {Z : Sh♯ ℓ X → Type ℓz} → ((s : Sh♯ ℓ X) → isProp (Z s))
              → ((x : X) → Z (η x))
              → ((P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ X)
                 → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h))
              → (s : Sh♯ ℓ X) → Z s
+```
+
+<!--en-->
+The first two constructors use the cases directly: `η x`{.Agda} uses `e`{.Agda}, and `glue P d h`{.Agda} uses `g`{.Agda} on the recursive results.
+<!--zh-->
+前两个构造子直接使用这两个情形：`η x`{.Agda} 用 `e`{.Agda}，`glue P d h`{.Agda} 把 `g`{.Agda} 作用于递归得到的结果。
+<!--ja-->
+最初の二つの構成子は場合を直接用いる。`η x`{.Agda} は `e`{.Agda} を、`glue P d h`{.Agda} は再帰の結果に `g`{.Agda} を用いる。
+<!--/-->
+
+```agda
 Sh♯-elimProp pZ e g (η x) = e x
 Sh♯-elimProp pZ e g (glue P d h) = g P d h (λ p → Sh♯-elimProp pZ e g (h p))
+```
+
+<!--en-->
+For `glue-β`{.Agda} and `sep`{.Agda}, `isProp→PathP`{.Agda} supplies the dependent path from the two endpoints.
+<!--zh-->
+对 `glue-β`{.Agda} 与 `sep`{.Agda}，`isProp→PathP`{.Agda} 由两个端点给出依值路径。
+<!--ja-->
+`glue-β`{.Agda} と `sep`{.Agda} では、`isProp→PathP`{.Agda} が両端点から依存パスを与える。
+<!--/-->
+
+```agda
 Sh♯-elimProp pZ e g (glue-β P d h p i) =
   isProp→PathP (λ i → pZ (glue-β P d h p i))
     (g P d h (λ p → Sh♯-elimProp pZ e g (h p))) (Sh♯-elimProp pZ e g (h p)) i
 Sh♯-elimProp pZ e g (sep P d x y k i) =
   isProp→PathP (λ i → pZ (sep P d x y k i)) (Sh♯-elimProp pZ e g x) (Sh♯-elimProp pZ e g y) i
+```
+
+<!--en-->
+For `trunc`{.Agda}, `isProp→SquareP`{.Agda} fills the square from its four sides.
+<!--zh-->
+对 `trunc`{.Agda}，`isProp→SquareP`{.Agda} 由四条边填满方块。
+<!--ja-->
+`trunc`{.Agda} では、`isProp→SquareP`{.Agda} が四辺から正方形を埋める。
+<!--/-->
+
+```agda
 Sh♯-elimProp pZ e g (trunc x y p q i j) =
   isProp→SquareP (λ i j → pZ (trunc x y p q i j))
     (λ _ → Sh♯-elimProp pZ e g x) (λ _ → Sh♯-elimProp pZ e g y)
@@ -801,52 +973,206 @@ Bool♯≃Ω₀ {ℓ} = isoToEquiv (iso toΩ₀ fromΩ₀ to-from from-to)
   where
   sΩ₀ : isSheaf ℓ (Ω₀ ℓ)
   sΩ₀ = isSheafHProp♯ {ℓ} {ℓ}
+```
+
+<!--en-->
+The map `bit`{.Agda} sends `true`{.Agda} to truth and `false`{.Agda} to falsity. Extending it by `Sh♯-rec`{.Agda} into the sheaf `Ω₀ ℓ`{.Agda} gives the forward map `toΩ₀`{.Agda}.
+<!--zh-->
+映射 `bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。用 `Sh♯-rec`{.Agda} 把它延拓到层 `Ω₀ ℓ`{.Agda} 中，就得到正向映射 `toΩ₀`{.Agda}。
+<!--ja-->
+写像 `bit`{.Agda} は `true`{.Agda} を真に、`false`{.Agda} を偽に送る。これを `Sh♯-rec`{.Agda} で層 `Ω₀ ℓ`{.Agda} へ延長すると、順方向の写像 `toΩ₀`{.Agda} が得られる。
+<!--/-->
+
+```agda
   bit : Bool → Ω₀ ℓ
   bit true  = ⊤ , null⊤ ℓ
   bit false = ⊥ , null⊥ ℓ
   toΩ₀ : Sh♯ ℓ Bool → Ω₀ ℓ
   toΩ₀ = Sh♯-rec (isSetHProp♯ ℓ ℓ) sΩ₀ bit
+```
+
+<!--en-->
+To go back, the function `pick`{.Agda} chooses `η true`{.Agda} when `Q`{.Agda} holds and `η false`{.Agda} when it is refuted. The map `fromΩ₀`{.Agda} glues these choices along the dense decision `decProp (Q .fst)`{.Agda}.
+<!--zh-->
+为了返回，函数 `pick`{.Agda} 在 `Q`{.Agda} 成立时取 `η true`{.Agda}，被反驳时取 `η false`{.Agda}。映射 `fromΩ₀`{.Agda} 沿稠密的判定 `decProp (Q .fst)`{.Agda} 粘合这些选择。
+<!--ja-->
+戻るために、関数 `pick`{.Agda} は `Q`{.Agda} が成り立つとき `η true`{.Agda}、反駁されるとき `η false`{.Agda} を選ぶ。写像 `fromΩ₀`{.Agda} は、稠密な判定 `decProp (Q .fst)`{.Agda} に沿ってこれらの選択を貼り合わせる。
+<!--/-->
+
+```agda
   pick : (Q : Ω₀ ℓ) → ⟨ decProp (Q .fst) ⟩ → Sh♯ ℓ Bool
   pick Q = ⊎-rec (λ _ → η true) (λ _ → η false)
   fromΩ₀ : Ω₀ ℓ → Sh♯ ℓ Bool
   fromΩ₀ Q = glue (decProp (Q .fst)) (denseDec (Q .fst)) (pick Q)
+```
+
+<!--en-->
+For the round trip through `Ω₀ ℓ`{.Agda}, fix `T`{.Agda}. The two truth values are equal once they imply each other, which `Ω₀≡`{.Agda} turns into a path. The implications are `fwd`{.Agda} and `bwd`{.Agda}.
+<!--zh-->
+对经过 `Ω₀ ℓ`{.Agda} 的往返，固定 `T`{.Agda}。两个真值只要互相蕴涵就相等，`Ω₀≡`{.Agda} 把这变成路径。两个蕴涵是 `fwd`{.Agda} 与 `bwd`{.Agda}。
+<!--ja-->
+`Ω₀ ℓ`{.Agda} を通る往復について、`T`{.Agda} を固定する。二つの真理値は、互いに他を含意すれば等しく、`Ω₀≡`{.Agda} がそれをパスに変える。含意は `fwd`{.Agda} と `bwd`{.Agda} である。
+<!--/-->
+
+```agda
   to-from : (T : Ω₀ ℓ) → toΩ₀ (fromΩ₀ T) ≡ T
   to-from T = Ω₀≡ fwd bwd
     where
+```
+
+<!--en-->
+Write `P`{.Agda} for the decision of `T`{.Agda} and `d`{.Agda} for its density. The gluing law of `Sh♯-rec`{.Agda} gives `β`{.Agda}: under each member `s`{.Agda} of the decision, `toΩ₀ (fromΩ₀ T)`{.Agda} equals `toΩ₀ (pick T s)`{.Agda}.
+<!--zh-->
+记 `P`{.Agda} 为 `T`{.Agda} 的判定，`d`{.Agda} 为它的稠密性。`Sh♯-rec`{.Agda} 的粘合律给出 `β`{.Agda}：在判定的每个成员 `s`{.Agda} 之下，`toΩ₀ (fromΩ₀ T)`{.Agda} 等于 `toΩ₀ (pick T s)`{.Agda}。
+<!--ja-->
+`P`{.Agda} を `T`{.Agda} の判定、`d`{.Agda} をその稠密性とする。`Sh♯-rec`{.Agda} の貼り合わせ則が `β`{.Agda} を与える。判定の各成員 `s`{.Agda} のもとで、`toΩ₀ (fromΩ₀ T)`{.Agda} は `toΩ₀ (pick T s)`{.Agda} に等しい。
+<!--/-->
+
+```agda
     P = decProp (T .fst)
     d = denseDec (T .fst)
     β : (s : ⟨ P ⟩) → toΩ₀ (fromΩ₀ T) ≡ toΩ₀ (pick T s)
     β = Sh♯-rec-glue (isSetHProp♯ ℓ ℓ) sΩ₀ bit P d (pick T)
+```
+
+<!--en-->
+For the forward implication, `T`{.Agda} is null, so it suffices to prove `T`{.Agda} under the dense decision `P`{.Agda}, by the function `which`{.Agda}.
+<!--zh-->
+对于正向蕴涵，`T`{.Agda} 是零化命题，所以只需在稠密的判定 `P`{.Agda} 之下用函数 `which`{.Agda} 证明 `T`{.Agda}。
+<!--ja-->
+順方向の含意では、`T`{.Agda} は零化命題なので、稠密な判定 `P`{.Agda} のもとで関数 `which`{.Agda} により `T`{.Agda} を示せばよい。
+<!--/-->
+
+```agda
     fwd : ⟨ toΩ₀ (fromΩ₀ T) ⟩♯ → ⟨ T ⟩♯
     fwd t = T .snd P d which
       where
+```
+
+<!--en-->
+If `T`{.Agda} holds by `q`{.Agda}, we are done. If `T`{.Agda} is refuted by `nq`{.Agda}, the glued value computes to falsity by `β (inr nq)`{.Agda}, so the hypothesis `t`{.Agda} is absurd.
+<!--zh-->
+若 `T`{.Agda} 由 `q`{.Agda} 成立，则已完成。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则粘合的值由 `β (inr nq)`{.Agda} 计算为假，所以假设 `t`{.Agda} 是荒谬的。
+<!--ja-->
+`T`{.Agda} が `q`{.Agda} によって成り立つなら、示せている。`T`{.Agda} が `nq`{.Agda} によって反駁されるなら、貼り合わせた値は `β (inr nq)`{.Agda} によって偽に計算されるので、仮定 `t`{.Agda} は矛盾する。
+<!--/-->
+
+```agda
       which : ⟨ P ⟩ → ⟨ T ⟩♯
       which (inl q)  = q
       which (inr nq) = ⊥*-rec (subst ⟨_⟩♯ (β (inr nq)) t)
+```
+
+<!--en-->
+For the converse, the glued truth value is null, so again it suffices to work under the decision `P`{.Agda}, with another function `which`{.Agda}.
+<!--zh-->
+对于反方向，粘合的真值是零化命题，所以同样只需在判定 `P`{.Agda} 之下，用另一个函数 `which`{.Agda} 来处理。
+<!--ja-->
+逆向きでは、貼り合わせた真理値は零化命題なので、やはり判定 `P`{.Agda} のもとで、別の関数 `which`{.Agda} によって示せばよい。
+<!--/-->
+
+```agda
     bwd : ⟨ T ⟩♯ → ⟨ toΩ₀ (fromΩ₀ T) ⟩♯
     bwd q = toΩ₀ (fromΩ₀ T) .snd P d which
       where
+```
+
+<!--en-->
+If `T`{.Agda} holds by `q'`{.Agda}, the glued value computes to truth by `β (inl q')`{.Agda}, and `tt*`{.Agda} proves it. If `T`{.Agda} is refuted by `nq`{.Agda}, then `nq q`{.Agda} is absurd.
+<!--zh-->
+若 `T`{.Agda} 由 `q'`{.Agda} 成立，则粘合的值由 `β (inl q')`{.Agda} 计算为真，`tt*`{.Agda} 证明它。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则 `nq q`{.Agda} 是荒谬的。
+<!--ja-->
+`T`{.Agda} が `q'`{.Agda} によって成り立つなら、貼り合わせた値は `β (inl q')`{.Agda} によって真に計算され、`tt*`{.Agda} がそれを証明する。`T`{.Agda} が `nq`{.Agda} によって反駁されるなら、`nq q`{.Agda} は矛盾する。
+<!--/-->
+
+```agda
       which : ⟨ P ⟩ → ⟨ toΩ₀ (fromΩ₀ T) ⟩♯
       which (inl q') = subst ⟨_⟩♯ (sym (β (inl q'))) tt*
       which (inr nq) = ⊥₀-rec (nq q)
+```
+
+<!--en-->
+The round trip through `Sh♯ ℓ Bool`{.Agda} is a proposition, so `Sh♯-elimProp`{.Agda} proves it, with a case `ηCase`{.Agda} for points and a case `glueCase`{.Agda} for gluing.
+<!--zh-->
+经过 `Sh♯ ℓ Bool`{.Agda} 的往返是命题，所以 `Sh♯-elimProp`{.Agda} 证明它，其中点的情形是 `ηCase`{.Agda}，粘合的情形是 `glueCase`{.Agda}。
+<!--ja-->
+`Sh♯ ℓ Bool`{.Agda} を通る往復は命題なので、`Sh♯-elimProp`{.Agda} で証明する。点の場合が `ηCase`{.Agda}、貼り合わせの場合が `glueCase`{.Agda} である。
+<!--/-->
+
+```agda
   from-to : (b : Sh♯ ℓ Bool) → fromΩ₀ (toΩ₀ b) ≡ b
   from-to = Sh♯-elimProp (λ b → trunc _ b) ηCase glueCase
     where
+```
+
+<!--en-->
+At `η true`{.Agda}, separation along the decision of truth reduces the claim to the gluing law `glue-β`{.Agda}.
+<!--zh-->
+在 `η true`{.Agda} 处，沿真的判定作分离，把论断化归为粘合律 `glue-β`{.Agda}。
+<!--ja-->
+`η true`{.Agda} では、真の判定に沿った分離が主張を貼り合わせ則 `glue-β`{.Agda} に帰着させる。
+<!--/-->
+
+```agda
     ηCase : (x : Bool) → fromΩ₀ (bit x) ≡ η x
     ηCase true = sep P d _ _ k
       where
+```
+
+<!--en-->
+Under a proof `t`{.Agda} of truth the gluing law applies, and a refutation `n`{.Agda} of truth is absurd by `n tt*`{.Agda}.
+<!--zh-->
+在真的证明 `t`{.Agda} 之下，粘合律适用；真的反驳 `n`{.Agda} 则由 `n tt*`{.Agda} 是荒谬的。
+<!--ja-->
+真の証明 `t`{.Agda} のもとでは貼り合わせ則が適用され、真の反駁 `n`{.Agda} は `n tt*`{.Agda} によって矛盾する。
+<!--/-->
+
+```agda
       P = decProp (⊤ {ℓ})
       d = denseDec (⊤ {ℓ})
       k : ⟨ P ⟩ → fromΩ₀ (bit true) ≡ η true
       k (inl t) = glue-β P d (pick (bit true)) (inl t)
       k (inr n) = ⊥₀-rec (n tt*)
+```
+
+<!--en-->
+At `η false`{.Agda}, the same argument runs with the decision of falsity.
+<!--zh-->
+在 `η false`{.Agda} 处，同样的论证以假的判定进行。
+<!--ja-->
+`η false`{.Agda} では、同じ議論が偽の判定で進む。
+<!--/-->
+
+```agda
     ηCase false = sep P d _ _ k
       where
+```
+
+<!--en-->
+Now a proof `t`{.Agda} of falsity is absurd by `⊥*-rec t`{.Agda}, and a refutation `n`{.Agda} of falsity gives the gluing law.
+<!--zh-->
+现在假的证明 `t`{.Agda} 由 `⊥*-rec t`{.Agda} 是荒谬的，假的反驳 `n`{.Agda} 则给出粘合律。
+<!--ja-->
+今度は、偽の証明 `t`{.Agda} は `⊥*-rec t`{.Agda} によって矛盾し、偽の反駁 `n`{.Agda} が貼り合わせ則を与える。
+<!--/-->
+
+```agda
       P = decProp (⊥ {ℓ})
       d = denseDec (⊥ {ℓ})
       k : ⟨ P ⟩ → fromΩ₀ (bit false) ≡ η false
       k (inl t) = ⊥*-rec t
       k (inr n) = glue-β P d (pick (bit false)) (inr n)
+```
+
+<!--en-->
+At a glued element, the induction hypothesis `ih`{.Agda} handles each member. Separation along the dense `P`{.Agda} reduces the claim to one equation per proof `p`{.Agda}, assembled from the gluing law of `Sh♯-rec`{.Agda}, then `ih p`{.Agda}, then the inverse of `glue-β`{.Agda}.
+<!--zh-->
+在粘合元素处，归纳假设 `ih`{.Agda} 处理每个成员。沿稠密的 `P`{.Agda} 作分离，把论断化归为每个证明 `p`{.Agda} 下的一个等式，它依次由 `Sh♯-rec`{.Agda} 的粘合律、`ih p`{.Agda} 以及 `glue-β`{.Agda} 的逆拼成。
+<!--ja-->
+貼り合わせた元では、帰納法の仮定 `ih`{.Agda} が各成員を処理する。稠密な `P`{.Agda} に沿った分離が、主張を各証明 `p`{.Agda} のもとでの一つの等式に帰着させ、それは `Sh♯-rec`{.Agda} の貼り合わせ則、`ih p`{.Agda}、`glue-β`{.Agda} の逆を順に連ねたものである。
+<!--/-->
+
+```agda
     glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ Bool)
              → ((p : ⟨ P ⟩) → fromΩ₀ (toΩ₀ (h p)) ≡ h p)
              → fromΩ₀ (toΩ₀ (glue P d h)) ≡ glue P d h
@@ -885,16 +1211,60 @@ nullΩ₀r {ℓ} P d h = X , isoToEquiv (iso to from sec ret)
   where
   X : Type ℓ
   X = (p : ⟨ P ⟩) → h p .fst
+```
+
+<!--en-->
+The equivalences `e p`{.Agda} are the given small copies. The function `to`{.Agda} glues the images of a family of copies along the dense `P`{.Agda}.
+<!--zh-->
+等价 `e p`{.Agda} 就是给定的小副本。函数 `to`{.Agda} 沿稠密的 `P`{.Agda} 粘合一族副本的像。
+<!--ja-->
+同値 `e p`{.Agda} は、与えられた小さな複製である。関数 `to`{.Agda} は、複製の族の像を稠密な `P`{.Agda} に沿って貼り合わせる。
+<!--/-->
+
+```agda
   e : (p : ⟨ P ⟩) → h p .fst ≃ Ω₀ ℓ
   e p = h p .snd
   to : X → Ω₀ ℓ
   to f = glueHProp♯ {ℓ} {ℓ} P d (λ p → equivFun (e p) (f p))
+```
+
+<!--en-->
+Conversely, `from`{.Agda} sends a truth value `Q`{.Agda} to its preimage under each `e p`{.Agda}.
+<!--zh-->
+反过来，`from`{.Agda} 把真值 `Q`{.Agda} 送到它在每个 `e p`{.Agda} 下的原像。
+<!--ja-->
+逆に、`from`{.Agda} は真理値 `Q`{.Agda} を、各 `e p`{.Agda} による逆像に送る。
+<!--/-->
+
+```agda
   from : Ω₀ ℓ → X
   from Q p = invEq (e p) Q
+```
+
+<!--en-->
+One round trip applies `secEq (e p) Q`{.Agda} under each `p`{.Agda}. It then glues a constant family, which `sepHProp♯`{.Agda} identifies with `Q`{.Agda} through the gluing law.
+<!--zh-->
+一条往返在每个 `p`{.Agda} 之下使用 `secEq (e p) Q`{.Agda}，然后粘合一个常值族，`sepHProp♯`{.Agda} 借助粘合律把它等同于 `Q`{.Agda}。
+<!--ja-->
+一方の往復は各 `p`{.Agda} のもとで `secEq (e p) Q`{.Agda} を用い、次に定値の族を貼り合わせる。`sepHProp♯`{.Agda} が貼り合わせ則を通してそれを `Q`{.Agda} と同一視する。
+<!--/-->
+
+```agda
   sec : (Q : Ω₀ ℓ) → to (from Q) ≡ Q
   sec Q = cong (glueHProp♯ {ℓ} {ℓ} P d) (funExt λ p → secEq (e p) Q)
         ∙ sepHProp♯ {ℓ} {ℓ} P d (glueHProp♯ {ℓ} {ℓ} P d (λ _ → Q)) Q
             (glueHProp♯-β {ℓ} {ℓ} P d (λ _ → Q))
+```
+
+<!--en-->
+The other round trip is `glueHProp♯-β`{.Agda} at each `p`{.Agda}, followed by `retEq (e p) (f p)`{.Agda}.
+<!--zh-->
+另一条往返是在每个 `p`{.Agda} 处的 `glueHProp♯-β`{.Agda}，再接 `retEq (e p) (f p)`{.Agda}。
+<!--ja-->
+他方の往復は、各 `p`{.Agda} での `glueHProp♯-β`{.Agda} に `retEq (e p) (f p)`{.Agda} を続けたものである。
+<!--/-->
+
+```agda
   ret : (f : X) → from (to f) ≡ f
   ret f = funExt λ p →
     cong (invEq (e p)) (glueHProp♯-β {ℓ} {ℓ} P d (λ p' → equivFun (e p') (f p')) p) ∙ retEq (e p) (f p)
@@ -925,26 +1295,103 @@ WEM ℓ = (Q : hProp ℓ) → ⟨ ¬ Q ⟩ ⊎ ⟨ ¬ ¬ Q ⟩
 WEM→Ω₀r : ∀ {ℓ} → WEM ℓ → isEssSmall (Ω₀ ℓ)
 WEM→Ω₀r {ℓ} wem = Lift {ℓ-zero} {ℓ} Bool , isoToEquiv (iso (λ b → bit (lower b)) enc sec ret)
   where
+```
+
+<!--en-->
+The map `bit`{.Agda} sends the Booleans to truth and falsity.
+<!--zh-->
+映射 `bit`{.Agda} 把布尔值送到真与假。
+<!--ja-->
+写像 `bit`{.Agda} はブール値を真と偽に送る。
+<!--/-->
+
+```agda
   bit : Bool → Ω₀ ℓ
   bit true  = ⊤ , null⊤ ℓ
   bit false = ⊥ , null⊥ ℓ
+```
+
+<!--en-->
+The function `dec`{.Agda} reads a decision of weak excluded middle as a Boolean: refuted gives `false`{.Agda} and dense gives `true`{.Agda}. The encoding `enc`{.Agda} applies it to the decision `wem (Q .fst)`{.Agda}.
+<!--zh-->
+函数 `dec`{.Agda} 把弱排中律的一个判定读作布尔值：被反驳给出 `false`{.Agda}，稠密给出 `true`{.Agda}。编码 `enc`{.Agda} 把它作用于判定 `wem (Q .fst)`{.Agda}。
+<!--ja-->
+関数 `dec`{.Agda} は弱排中律の判定をブール値として読む。反駁されていれば `false`{.Agda}、稠密であれば `true`{.Agda} を与える。符号化 `enc`{.Agda} はそれを判定 `wem (Q .fst)`{.Agda} に適用する。
+<!--/-->
+
+```agda
   dec : (Q : hProp ℓ) → ⟨ ¬ Q ⟩ ⊎ ⟨ ¬ ¬ Q ⟩ → Bool
   dec Q (inl _) = false
   dec Q (inr _) = true
   enc : Ω₀ ℓ → Lift Bool
   enc Q = lift (dec (Q .fst) (wem (Q .fst)))
+```
+
+<!--en-->
+For the first round trip, `lemma`{.Agda} inspects the decision of `T`{.Agda}.
+<!--zh-->
+对第一条往返，`lemma`{.Agda} 检视 `T`{.Agda} 的判定。
+<!--ja-->
+第一の往復では、`lemma`{.Agda} が `T`{.Agda} の判定を調べる。
+<!--/-->
+
+```agda
   sec : (T : Ω₀ ℓ) → bit (dec (T .fst) (wem (T .fst))) ≡ T
   sec T = lemma (wem (T .fst))
     where
+```
+
+<!--en-->
+If `T`{.Agda} is refuted by `nq`{.Agda}, both `bit false`{.Agda} and `T`{.Agda} are false. If `¬ ¬ T`{.Agda} holds, the nullness of `T`{.Agda} applied to `T`{.Agda} itself gives `T`{.Agda}, so both it and `bit true`{.Agda} hold.
+<!--zh-->
+若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则 `bit false`{.Agda} 与 `T`{.Agda} 都是假的。若 `¬ ¬ T`{.Agda} 成立，则把 `T`{.Agda} 的零化性作用于 `T`{.Agda} 本身便得到 `T`{.Agda}，于是它与 `bit true`{.Agda} 都成立。
+<!--ja-->
+`T`{.Agda} が `nq`{.Agda} によって反駁されるなら、`bit false`{.Agda} と `T`{.Agda} はどちらも偽である。`¬ ¬ T`{.Agda} が成り立つなら、`T`{.Agda} の零化性を `T`{.Agda} 自身に適用して `T`{.Agda} が得られ、それと `bit true`{.Agda} はどちらも成り立つ。
+<!--/-->
+
+```agda
     lemma : (s : ⟨ ¬ T .fst ⟩ ⊎ ⟨ ¬ ¬ T .fst ⟩) → bit (dec (T .fst) s) ≡ T
     lemma (inl nq)  = Ω₀≡ ⊥*-rec (λ q → ⊥₀-rec (nq q))
     lemma (inr nnq) = Ω₀≡ (λ _ → T .snd (T .fst) nnq (λ q → q)) (λ _ → tt*)
+```
+
+<!--en-->
+For the second round trip, `ret`{.Agda} treats `lift true`{.Agda} and `lift false`{.Agda} separately. At `lift true`{.Agda}, a `lemma`{.Agda} inspects the decision of `⊤`{.Agda}.
+<!--zh-->
+对第二条往返，`ret`{.Agda} 分别处理 `lift true`{.Agda} 与 `lift false`{.Agda}。在 `lift true`{.Agda} 处，一条 `lemma`{.Agda} 检视 `⊤`{.Agda} 的判定。
+<!--ja-->
+第二の往復では、`ret`{.Agda} は `lift true`{.Agda} と `lift false`{.Agda} を別々に扱う。`lift true`{.Agda} では、`lemma`{.Agda} が `⊤`{.Agda} の判定を調べる。
+<!--/-->
+
+```agda
   ret : (b : Lift Bool) → enc (bit (lower b)) ≡ b
   ret (lift true) = cong lift (lemma (wem ⊤))
     where
+```
+
+<!--en-->
+A refutation of truth is absurd by `n tt*`{.Agda}, and the dense case returns `true`{.Agda} by `refl`{.Agda}.
+<!--zh-->
+真的反驳由 `n tt*`{.Agda} 是荒谬的，稠密的情形由 `refl`{.Agda} 返回 `true`{.Agda}。
+<!--ja-->
+真の反駁は `n tt*`{.Agda} によって矛盾し、稠密な場合は `refl`{.Agda} によって `true`{.Agda} を返す。
+<!--/-->
+
+```agda
     lemma : (s : ⟨ ¬ (⊤ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊤ {ℓ}) ⟩) → dec ⊤ s ≡ true
     lemma (inl n) = ⊥₀-rec (n tt*)
     lemma (inr _) = refl
+```
+
+<!--en-->
+At `lift false`{.Agda} the cases are exchanged. The refuted case returns `false`{.Agda} by `refl`{.Agda}, and a double negation of falsity is absurd, since `⊥*-rec`{.Agda} refutes falsity.
+<!--zh-->
+在 `lift false`{.Agda} 处两种情形互换。被反驳的情形由 `refl`{.Agda} 返回 `false`{.Agda}，假的双重否定则是荒谬的，因为 `⊥*-rec`{.Agda} 反驳了假。
+<!--ja-->
+`lift false`{.Agda} では二つの場合が入れ替わる。反駁された場合は `refl`{.Agda} によって `false`{.Agda} を返し、偽の二重否定は、`⊥*-rec`{.Agda} が偽を反駁するので矛盾する。
+<!--/-->
+
+```agda
   ret (lift false) = cong lift (lemma (wem ⊥))
     where
     lemma : (s : ⟨ ¬ (⊥ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊥ {ℓ}) ⟩) → dec ⊥ s ≡ false
@@ -1180,7 +1627,17 @@ module _ (ℓ : Level) where
 
   IRₚ : hProp (ℓ-suc (ℓ-suc ℓ))
   IRₚ = ∀[ P ∶ Ω♯ ℓ ] ∥ Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ]
+```
 
+<!--en-->
+The other four statements are types at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}: internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda}, stability of the null propositions at that level, the underlying type of `IRₚ`{.Agda}, and internal excluded middle for the truth values.
+<!--zh-->
+其余四个陈述是层级 `ℓ-suc (ℓ-suc ℓ)`{.Agda} 上的类型：层级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律、该层级上零化命题的稳定性、`IRₚ`{.Agda} 的底层类型，以及真值的内部排中律。
+<!--ja-->
+残る四つの主張はレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} の型である。レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律、そのレベルの零化命題の安定性、`IRₚ`{.Agda} の基礎となる型、真理値についての内部排中律である。
+<!--/-->
+
+```agda
   IEM NS IR IEM♯ : Type (ℓ-suc (ℓ-suc ℓ))
   IEM = (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ]
   NS = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
@@ -1232,25 +1689,88 @@ nullIR {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q 
 IEM→IR : ∀ {ℓ} → IEM ℓ → IR ℓ
 IEM→IR {ℓ} iem P = map♯ which (iem (P .fst))
   where
+```
+
+<!--en-->
+The helper `which`{.Agda} turns a decision into a small equivalent: truth if `P`{.Agda} holds, and falsity if it is refuted.
+<!--zh-->
+辅助函数 `which`{.Agda} 把判定变成小等价物：`P`{.Agda} 成立时是真，被反驳时是假。
+<!--ja-->
+補助関数 `which`{.Agda} は判定を小さな同値物に変える。`P`{.Agda} が成り立てば真、反駁されれば偽である。
+<!--/-->
+
+```agda
   which : ⟨ P ⟩♯ ⊎ ⟨ ¬ P .fst ⟩ → Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩
   which (inl p)  = (⊤ , null⊤ ℓ) , (λ _ → tt*) , (λ _ → p)
   which (inr np) = (⊥ , null⊥ ℓ) , (λ p → ⊥₀-rec (np p)) , ⊥*-rec
+```
 
+<!--en-->
+Internal resizing gives null resizing by extracting the small equivalent of a null proposition `A`{.Agda}.
+<!--zh-->
+内部换级给出零化命题换级，办法是取出零化命题 `A`{.Agda} 的小等价物。
+<!--ja-->
+内部リサイズは、零化命題 `A`{.Agda} の小さな同値物を取り出すことで、零化命題リサイズを与える。
+<!--/-->
+
+```agda
 IR→NR : ∀ {ℓ} → IR ℓ → NR ℓ
 IR→NR {ℓ} ir A nA = w .fst .fst , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ w .fst .fst ⟩isProp
                                 (w .snd .fst) (w .snd .snd)
   where
+```
+
+<!--en-->
+The property `Same Q`{.Agda} says that the small truth value `Q`{.Agda} and `A`{.Agda} imply each other.
+<!--zh-->
+性质 `Same Q`{.Agda} 说小真值 `Q`{.Agda} 与 `A`{.Agda} 互相蕴涵。
+<!--ja-->
+性質 `Same Q`{.Agda} は、小さな真理値 `Q`{.Agda} と `A`{.Agda} が互いに他を含意することを述べる。
+<!--/-->
+
+```agda
   Same : Ω₀ ℓ → hProp (ℓ-suc ℓ)
   Same Q = (A ⇒ Q .fst) ∧ (Q .fst ⇒ A)
+```
+
+<!--en-->
+The pair `w`{.Agda} of a small equivalent and its property comes from `extract`{.Agda}. The property is null, because implications between null propositions are null, and any two small equivalents are equal by `Ω₀≡`{.Agda}; the target `Ω₀ ℓ`{.Agda} is a sheaf.
+<!--zh-->
+小等价物及其性质所成的序对 `w`{.Agda} 来自 `extract`{.Agda}。该性质是零化命题，因为零化命题之间的蕴涵是零化命题；任意两个小等价物由 `Ω₀≡`{.Agda} 相等；目标 `Ω₀ ℓ`{.Agda} 是层。
+<!--ja-->
+小さな同値物とその性質の対 `w`{.Agda} は `extract`{.Agda} から得られる。零化命題の間の含意は零化命題なので、この性質は零化的であり、任意の二つの小さな同値物は `Ω₀≡`{.Agda} によって等しい。行き先 `Ω₀ ℓ`{.Agda} は層である。
+<!--/-->
+
+```agda
   w : Σ[ Q ∶ Ω₀ ℓ ] ⟨ Same Q ⟩
   w = extract (isSheafHProp♯ {ℓ} {ℓ}) Same
         (λ T → null∧ ℓ (A ⇒ T .fst) (T .fst ⇒ A) (null⇒ ℓ A (T .fst) (T .snd)) (null⇒ ℓ (T .fst) A nA))
         (λ Q Q' s s' → Ω₀≡ (λ q → s' .fst (s .snd q)) (λ q' → s .fst (s' .snd q')))
         (ir (A , nA))
+```
 
+<!--en-->
+Null resizing gives stability by `null→stable`{.Agda}, applied at the resizing.
+<!--zh-->
+零化命题换级给出稳定性，这就是在该换级处使用 `null→stable`{.Agda}。
+<!--ja-->
+零化命題リサイズは、そのリサイズで `null→stable`{.Agda} を適用することにより、安定性を与える。
+<!--/-->
+
+```agda
 NR→NS : ∀ {ℓ} → NR ℓ → NS ℓ
 NR→NS nr = Classical.null→stable nr
+```
 
+<!--en-->
+Stability gives internal excluded middle: the internal decision of `P`{.Agda} is null, and it is dense, so stability returns it.
+<!--zh-->
+稳定性给出内部排中律：`P`{.Agda} 的内部判定是零化命题，并且是稠密的，所以稳定性把它交回来。
+<!--ja-->
+安定性は内部排中律を与える。`P`{.Agda} の内部の判定は零化命題であり、稠密でもあるので、安定性がそれを返す。
+<!--/-->
+
+```agda
 NS→IEM : ∀ {ℓ} → NS ℓ → IEM ℓ
 NS→IEM {ℓ} ns P = ns ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ k → k ∣ inr (λ p → k ∣ inl p ∣♯) ∣♯
 ```
@@ -1371,7 +1891,17 @@ module Encoding {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 
   decode : Ω → Ω₀ ℓ
   decode = equivFun (Ω₀r .snd)
+```
 
+<!--en-->
+The map `code`{.Agda} is the inverse of that equivalence.
+<!--zh-->
+映射 `code`{.Agda} 是这个等价的逆。
+<!--ja-->
+写像 `code`{.Agda} は、その同値の逆である。
+<!--/-->
+
+```agda
   code : Ω₀ ℓ → Ω
   code = invEq (Ω₀r .snd)
 ```

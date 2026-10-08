@@ -313,30 +313,114 @@ module Agree {ℓc} (K : Type ℓc) (ι : K → S) where
 
   look : ∀ {n} → Vec S n → H.Env n
   look γ i = lookup i γ
+```
 
+<!--en-->
+Three helper facts are private. The first, `look-cons`{.Agda}, says that extending the environment `look γ`{.Agda} by `x`{.Agda} is looking up in `x ∷ γ`{.Agda}. It holds by cases on the index.
+<!--zh-->
+有三个辅助事实是私有的。第一个 `look-cons`{.Agda} 说，用 `x`{.Agda} 扩展环境 `look γ`{.Agda}，就是在 `x ∷ γ`{.Agda} 中查找。它对下标分情形即得。
+<!--ja-->
+三つの補助的な事実は非公開である。第一の `look-cons`{.Agda} は、環境 `look γ`{.Agda} を `x`{.Agda} で拡張することが `x ∷ γ`{.Agda} で参照することに等しいと述べる。添字についての場合分けで成り立つ。
+<!--/-->
+
+```agda
   private
     look-cons : ∀ {n} (x : S) (γ : Vec S n) → H.cons x (look γ) ≡ look (x ∷ γ)
     look-cons x γ = funExt λ { zero → refl ; (suc i) → refl }
+```
 
+<!--en-->
+The second, `ev-look`{.Agda}, says that the two evaluations of a term agree. A constant is interpreted by `ι`{.Agda} in both, and a variable is looked up in both.
+<!--zh-->
+第二个 `ev-look`{.Agda} 说词项的两种求值一致。常元在两者中都由 `ι`{.Agda} 解释，变元在两者中都是查找。
+<!--ja-->
+第二の `ev-look`{.Agda} は、項の二通りの評価が一致すると述べる。定数はどちらでも `ι`{.Agda} で解釈され、変数はどちらでも参照される。
+<!--/-->
+
+```agda
     ev-look : ∀ {n} (t : Term K n) (γ : Vec S n) → H.⟦ t ⟧ₜ (look γ) ≡ ⟦ t ⟧ γ
     ev-look (con c) γ = refl
     ev-look (var i) γ = refl
+```
 
+<!--en-->
+The third, `ev-wk-look`{.Agda}, says that a weakened term, evaluated in an environment extended by `x`{.Agda}, has the value that the original term has in `γ`{.Agda}.
+<!--zh-->
+第三个 `ev-wk-look`{.Agda} 说弱化后的词项在用 `x`{.Agda} 扩展的环境中的值，就是原词项在 `γ`{.Agda} 中的值。
+<!--ja-->
+第三の `ev-wk-look`{.Agda} は、弱化した項を `x`{.Agda} で拡張した環境で評価した値が、もとの項の `γ`{.Agda} での値であると述べる。
+<!--/-->
+
+```agda
     ev-wk-look : ∀ {n} (t : Term K n) (x : S) (γ : Vec S n) → H.⟦ wkₜ t ⟧ₜ (H.cons x (look γ)) ≡ ⟦ t ⟧ γ
     ev-wk-look (con c) x γ = refl
     ev-wk-look (var i) x γ = refl
+```
 
+<!--en-->
+The lemma itself is proved by induction on `φ`{.Agda}. The atomic cases rewrite both arguments of `_∈ˢ_`{.Agda} or `_≈ˢ_`{.Agda} by `ev-look`{.Agda}.
+<!--zh-->
+引理本身对 `φ`{.Agda} 归纳证明。原子情形用 `ev-look`{.Agda} 改写 `_∈ˢ_`{.Agda} 或 `_≈ˢ_`{.Agda} 的两个参数。
+<!--ja-->
+補題そのものは `φ`{.Agda} についての帰納法で証明する。原子の場合は、`_∈ˢ_`{.Agda} または `_≈ˢ_`{.Agda} の二つの引数を `ev-look`{.Agda} で書き換える。
+<!--/-->
+
+```agda
   agree : ∀ {n} (φ : Formula K n) (γ : Vec S n) → HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)
   agree (t ∈̇ u) γ = cong₂ _∈ˢ_ (ev-look t γ) (ev-look u γ)
   agree (t ≐ u) γ = cong₂ _≈ˢ_ (ev-look t γ) (ev-look u γ)
+```
+
+<!--en-->
+The connectives follow by congruence from the induction hypotheses, and falsity holds by `refl`{.Agda}.
+<!--zh-->
+联结词由归纳假设经同余得到，假由 `refl`{.Agda} 成立。
+<!--ja-->
+結合子は帰納法の仮定から合同性によって従い、偽は `refl`{.Agda} で成り立つ。
+<!--/-->
+
+```agda
   agree (φ ∧̇ ψ) γ = cong₂ T._∧_ (agree φ γ) (agree ψ γ)
   agree (φ ∨̇ ψ) γ = cong₂ T._∨_ (agree φ γ) (agree ψ γ)
   agree (φ ⇒̇ ψ) γ = cong₂ T._⇒_ (agree φ γ) (agree ψ γ)
   agree ⊥̇ γ = refl
+```
+
+<!--en-->
+For `∃̇`{.Agda} and `∀̇`{.Agda}, the quantifier of the truth-value object applies to a function of `x`{.Agda}. `look-cons`{.Agda} identifies the extended environment, and the induction hypothesis at `x ∷ γ`{.Agda} finishes.
+<!--zh-->
+对 `∃̇`{.Agda} 与 `∀̇`{.Agda}，真值对象的量词作用于 `x`{.Agda} 的函数。`look-cons`{.Agda} 等同扩展后的环境，再用 `x ∷ γ`{.Agda} 处的归纳假设完成。
+<!--ja-->
+`∃̇`{.Agda} と `∀̇`{.Agda} では、真理値対象の量化子が `x`{.Agda} の関数に適用される。`look-cons`{.Agda} が拡張した環境を同一視し、`x ∷ γ`{.Agda} での帰納法の仮定で完成する。
+<!--/-->
+
+```agda
   agree (∃̇ φ) γ = cong T.∃[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
   agree (∀̇ φ) γ = cong T.∀[_] (funExt λ x → cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ))
+```
+
+<!--en-->
+For a bounded universal quantifier, the guard `x ∈ˢ t`{.Agda} is rewritten by `ev-wk-look`{.Agda} and the body as before. The two are combined by congruence of implication.
+<!--zh-->
+对有界全称量词，守卫 `x ∈ˢ t`{.Agda} 由 `ev-wk-look`{.Agda} 改写，主体同前。两者再由蕴涵的同余合并。
+<!--ja-->
+有界全称量化子では、ガード `x ∈ˢ t`{.Agda} を `ev-wk-look`{.Agda} で書き換え、本体は前と同様に扱う。両者は含意の合同性で合わせる。
+<!--/-->
+
+```agda
   agree (∀̇∈ t φ) γ = cong T.∀[_] (funExt λ x →
     cong₂ T._⇒_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
+```
+
+<!--en-->
+A bounded existential quantifier is the same with conjunction in place of implication.
+<!--zh-->
+有界存在量词相同，只是以合取代替蕴涵。
+<!--ja-->
+有界存在量化子も同様で、含意の代わりに連言を用いる。
+<!--/-->
+
+```agda
   agree (∃̇∈ t φ) γ = cong T.∃[_] (funExt λ x →
     cong₂ T._∧_ (cong (x ∈ˢ_) (ev-wk-look t x γ)) (cong HD.⟦ φ ⟧ (look-cons x γ) ∙ agree φ (x ∷ γ)))
 ```

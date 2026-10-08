@@ -126,11 +126,55 @@ sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯ ℓ) (�
 sheafTruth {ℓ} S = record
   { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
   ; Ω-ext = hProp♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
+```
+
+<!--en-->
+Truth is proved by `tt*`{.Agda} and falsity eliminates by `⊥*-rec`{.Agda}. Conjunction is introduced by a pair and eliminated by its projections.
+<!--zh-->
+真由 `tt*`{.Agda} 证明，假由 `⊥*-rec`{.Agda} 消去。合取由序对引入，由两个投影消去。
+<!--ja-->
+真は `tt*`{.Agda} で証明され、偽は `⊥*-rec`{.Agda} で除去される。連言は対で導入され、二つの射影で除去される。
+<!--/-->
+
+```agda
   ; ⊤-in = tt* ; ⊥-out = ⊥*-rec ; ∧-in = _,_ ; ∧-fst = λ p → p .fst ; ∧-snd = λ p → p .snd
+```
+
+<!--en-->
+Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to `inl`{.Agda} and `inr`{.Agda}, and its elimination applies `rec♯`{.Agda} with the nullness proof of the target.
+<!--zh-->
+析取是层化存在量化。它的两个注入把 `∣_∣♯`{.Agda} 作用于 `inl`{.Agda} 与 `inr`{.Agda}，它的消去则用目标的零化性证明应用 `rec♯`{.Agda}。
+<!--ja-->
+選言は層化存在量化である。二つの導入は `∣_∣♯`{.Agda} を `inl`{.Agda} と `inr`{.Agda} に適用し、除去は行き先の零化性の証明とともに `rec♯`{.Agda} を適用する。
+<!--/-->
+
+```agda
   ; ∨-inl = λ a → ∣ inl a ∣♯ ; ∨-inr = λ b → ∣ inr b ∣♯
   ; ∨-elim = λ {c = c} f g → rec♯ (c .fst) (c .snd) (⊎-rec f g)
+```
+
+<!--en-->
+Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃`{.Agda} and the universal quantifier `∀̃`{.Agda} of `Connectives`{.Agda}.
+<!--zh-->
+蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃`{.Agda} 与全称量词 `∀̃`{.Agda}。
+<!--ja-->
+含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃`{.Agda} と全称量化 `∀̃`{.Agda} である。
+<!--/-->
+
+```agda
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
   ; ∃[_] = λ f → ∃̃[ x ∶ S ] f x ; ∀[_] = λ f → ∀̃[ x ∶ S ] f x
+```
+
+<!--en-->
+The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and its property, and eliminated by `rec♯`{.Agda}. The universal quantifier is a function. The last line opens `Connectives {ℓ}`{.Agda} for the notation used above.
+<!--zh-->
+存在量词由 `∣_∣♯`{.Agda} 作用于见证及其性质而引入，由 `rec♯`{.Agda} 消去。全称量词是函数。最后一行为上面用到的记号打开 `Connectives {ℓ}`{.Agda}。
+<!--ja-->
+存在量化は、証人とその性質に `∣_∣♯`{.Agda} を適用して導入され、`rec♯`{.Agda} で除去される。全称量化は関数である。最終行は、上で使った記法のために `Connectives {ℓ}`{.Agda} を開く。
+<!--/-->
+
+```agda
   ; ∃-intro = λ x fx → ∣ x , fx ∣♯
   ; ∃-elim = λ {c = c} f → rec♯ (c .fst) (c .snd) (λ p → f (p .fst) (p .snd))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f }
@@ -584,6 +628,17 @@ open ZFStructure using ( S; isSetS )
 infixl 21 _↾_
 _↾_ : ∀ {ℓ ℓΩ} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
     → (S 𝒮 → hProp ℓ) → ZFStructure ℓ Ω
+```
+
+<!--en-->
+The carrier of the restricted structure is the type of dependent pairs, and the proof that it is a set is `isSetClass`{.Agda}.
+<!--zh-->
+限制结构的载体是依值对类型，它是集合的证明就是 `isSetClass`{.Agda}。
+<!--ja-->
+制限された構造の台は依存対の型であり、それが集合であることの証明が `isSetClass`{.Agda} である。
+<!--/-->
+
+```agda
 _↾_ {ℓ} 𝒮 M = record
   { S      = Σ[ x ∶ S 𝒮 ] (x ∈ᶜ M)
   ; isSetS = isSetClass (isSetS 𝒮) (λ x → ⟨ M x ⟩isProp)

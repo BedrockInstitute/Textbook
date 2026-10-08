@@ -319,29 +319,66 @@ open import Cubical.Data.Sigma public
 ```
 
 <!--en-->
-The code block below defines two binding forms for Σ types. It shows only the [precedence]{.term-intro #syntax-precedence} declaration at first; readers who want the implementation can expand the rest. In `Σ[ x ∶ A ] B x`{.Agda}, the first component's type is explicit; in `Σ[ x ] B x`{.Agda}, Agda infers it. Both construct the same dependent-pair type.
+The code blocks below define two binding forms for Σ types. In `Σ[ x ∶ A ] B x`{.Agda}, the first component's type is explicit; in `Σ[ x ] B x`{.Agda}, Agda infers it. Both construct the same dependent-pair type. The first block is the [precedence]{.term-intro #syntax-precedence} declaration, which fixes how tightly the two forms bind.
 
 <!--zh-->
-下面的代码块定义了 Σ 类型的两种绑定写法：默认只露出[优先级]{.term-intro #syntax-precedence}声明，感兴趣时可以展开阅读具体实现。`Σ[ x ∶ A ] B x`{.Agda} 明确给出第一分量的类型，`Σ[ x ] B x`{.Agda} 则让 Agda 推断；两者构造同一个依值对类型。
+下面的代码块定义了 Σ 类型的两种绑定写法。`Σ[ x ∶ A ] B x`{.Agda} 明确给出第一分量的类型，`Σ[ x ] B x`{.Agda} 则让 Agda 推断；两者构造同一个依值对类型。第一个代码块是[优先级]{.term-intro #syntax-precedence}声明，它规定这两种写法的结合强度。
 
 <!--ja-->
-次のコードブロックで Σ 型の二つの束縛表記を定義する。最初は[優先順位]{.term-intro #syntax-precedence}の宣言だけを示し、実装の詳細は展開して読める。`Σ[ x ∶ A ] B x`{.Agda} は第一成分の型を明示し、`Σ[ x ] B x`{.Agda} はその推論を Agda に任せる。両者は同じ依存対型を作る。
+次のコードブロックで Σ 型の二つの束縛表記を定義する。`Σ[ x ∶ A ] B x`{.Agda} は第一成分の型を明示し、`Σ[ x ] B x`{.Agda} はその推論を Agda に任せる。両者は同じ依存対型を作る。最初のブロックは[優先順位]{.term-intro #syntax-precedence}の宣言であり、二つの表記の結合の強さを定める。
 
 <!--/-->
 
-<!-- outcrop:agda-preview-lines=1 -->
-
 ```agda
 infix 2 Σ[]-syntax Σ[∶]-syntax
+```
 
+<!--en-->
+Each form takes a type family `B`{.Agda} over `A`{.Agda}. The function `Σ[]-syntax`{.Agda} leaves `A`{.Agda} implicit and returns the Σ type `Σ A B`{.Agda}.
+
+<!--zh-->
+每种写法都取 `A`{.Agda} 上的一个类型族 `B`{.Agda}。函数 `Σ[]-syntax`{.Agda} 把 `A`{.Agda} 留作隐式参数，返回 Σ 类型 `Σ A B`{.Agda}。
+
+<!--ja-->
+どちらの表記も `A`{.Agda} 上の型の族 `B`{.Agda} を取る。関数 `Σ[]-syntax`{.Agda} は `A`{.Agda} を暗黙の引数とし、Σ 型 `Σ A B`{.Agda} を返す。
+
+<!--/-->
+
+```agda
 Σ[]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
   → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
 Σ[]-syntax {A = A} B = Σ A B
+```
 
+<!--en-->
+The function `Σ[∶]-syntax`{.Agda} has the same type and is defined as the first one. Its role is to carry the notation that names the type of the first component.
+
+<!--zh-->
+函数 `Σ[∶]-syntax`{.Agda} 有同样的类型，并定义为前者。它的作用是承载那个写出第一分量类型的记号。
+
+<!--ja-->
+関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、前者として定義される。その役割は、第一成分の型を明示する表記を担うことである。
+
+<!--/-->
+
+```agda
 Σ[∶]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
   → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
 Σ[∶]-syntax = Σ[]-syntax
+```
 
+<!--en-->
+The two `syntax` declarations then introduce the notations. The explicit form binds `x`{.Agda} at the type `A`{.Agda}, and the short form leaves that type to Agda.
+
+<!--zh-->
+随后两条 `syntax` 声明引入这两种记号。显式写法在类型 `A`{.Agda} 上绑定 `x`{.Agda}，简写则把这个类型留给 Agda。
+
+<!--ja-->
+続く二つの `syntax` 宣言が、この二つの表記を導入する。明示的な形は `x`{.Agda} を型 `A`{.Agda} で束縛し、短い形はその型を Agda に任せる。
+
+<!--/-->
+
+```agda
 syntax Σ[∶]-syntax {A = A} (λ x → B) = Σ[ x ∶ A ] B
 syntax Σ[]-syntax (λ x → B) = Σ[ x ] B
 ```
