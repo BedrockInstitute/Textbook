@@ -12,53 +12,53 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.FiniteSequenceCoding {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.FiniteSequenceCoding {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ω; sucV; #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( #∈ω; ∈#-elim )
-import L.Ordinal.SquareLaw {ℓ} Ωr as SQ
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( extensionalL )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Coding.Model {ℓ} Ωr
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ω; sucV; #_ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; #mono )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #∈ω; ∈#-elim )
+import L.Ordinal.SquareLaw {ℓ} Ω♯⁺r as SQ
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( extensionalL )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Coding.Model {ℓ} Ω♯⁺r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
         ; envOver-dom; envOverAt-transport; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7 )
-open import L.Coding.Injection {ℓ} Ωr using ( injAt; module Extract )
-open import L.Coding.Environment {ℓ} Ωr using ( lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} Ωr
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( numL; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7 )
+open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt; module Extract )
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( lookup-spec )
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r
   using ( Ix; envS; envOver; envSet; envSet-in; envSet-out; module Recover )
-open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct; smallDom )
-open import L.Cardinal {ℓ} Ωr using ( InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} Ωr using ( injl-trans )
-open import L.GCH.CardinalRepresentative {ℓ} Ωr using ( cardOf )
-open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
+open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; module Of; mereFunct; smallDom )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( InjL; IsCardinalL )
+open import L.InjectionComposition {ℓ} Ω♯⁺r using ( injl-trans )
+open import L.GCH.CardinalRepresentative {ℓ} Ω♯⁺r using ( cardOf )
+open import L.DefinableInjection {ℓ} Ω♯⁺r using ( DefinableMap; module Inj )
+open import L.GCH.CardinalSquareLaw {ℓ} Ω♯⁺r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
 ```
 
 ```agda
@@ -582,7 +582,7 @@ module Code (α : S) (oα : IsOrd (α .fst)) (α∉ω : α .fst ∈ᵗ ω → �
                                      × pr (pr (n .fst) (v .fst)) (y .fst) ∈ᵗ F .fst ) ∥♯[ ℓ ])
                   where
         n≡ : n .fst ≡ # N
-        n≡ = cong (λ p → p .fst) (extensionalL {a = n} {b = nn N} (λ x → hProp♯≡ (fwd x) (bwd x)))
+        n≡ = cong (λ p → p .fst) (extensionalL {a = n} {b = nn N} (λ x → Ω♯⁺≡ (fwd x) (bwd x)))
           where
           fwd : (x : S) → x .fst ∈ᵗ n .fst → x .fst ∈ᵗ # N
           fwd x x∈n = recΩ (x .fst ∈ # N)

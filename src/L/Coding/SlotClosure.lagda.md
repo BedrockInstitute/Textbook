@@ -12,37 +12,37 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves that the slot of a formula, the set of keys of the formula and of all its subformulas, satisfies `closedAt`{.Agda}, with one clause for each of the seven constructors that carry subformulas. This is the closure premise needed to define a recursion over those keys. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the slot of a formula, the set of keys of the formula and of all its subformulas, satisfies `closedAt`{.Agda}, with one clause for each of the seven constructors that carry subformulas. This is the closure premise needed to define a recursion over those keys. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉包の前提である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉包の前提である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SlotClosure {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.SlotClosure {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ; prʟ-fst )
-open import L.Coding.Closure {ℓ} Ωr
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( module LCode; prʟ; prʟ-fst )
+open import L.Coding.Closure {ℓ} Ω♯⁺r
   using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
-open import L.Coding.SatisfactionTable {ℓ} Ωr
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
+open import L.Coding.SatisfactionTable {ℓ} Ω♯⁺r
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
 ```
 

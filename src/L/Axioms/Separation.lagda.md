@@ -12,25 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves separation and replacement in the constructible universe for formulas whose quantifiers are bounded, each giving a unique set (`separateΔ₀`{.Agda}, `replaceΔ₀`{.Agda}). Separation finds one stage that contains the constants of the formula and the source set, and carves the subset out there as a definable subset; replacement bounds the image of a functional relation below an ordinal and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves separation and replacement in the constructible universe for formulas whose quantifiers are bounded, each giving a unique set (`separateΔ₀`{.Agda}, `replaceΔ₀`{.Agda}). Separation finds one stage that contains the constants of the formula and the source set, and carves the subset out there as a definable subset; replacement bounds the image of a functional relation below an ordinal and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中，对量词有界的公式证明分离与替换，各自给出唯一的集合 (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分离先找到一个同时包含公式中的常元和源集合的[层]{.term-ref #stage}，并在该[层]{.term-ref #stage}中把子集作为可定义子集截取出来；替换则先把函数式关系的像界定在某个序数之下，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中，对量词有界的公式证明分离与替换，各自给出唯一的集合 (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分离先找到一个同时包含公式中的常元和源集合的[层]{.term-ref #stage}，并在该[层]{.term-ref #stage}中把子集作为可定义子集截取出来；替换则先把函数式关系的像界定在某个序数之下，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙において、量化子が有界な論理式に対する分出と置換を証明し、それぞれ一意な集合を与える (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分出は論理式の定数と元の集合をともに含む一つの段階を見つけ、そこで部分集合を定義可能部分集合として切り出す。置換は関数的な関係の像をある順序数の下に抑え、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は構成可能宇宙において、量化子が有界な論理式に対する分出と置換を証明し、それぞれ一意な集合を与える (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分出は論理式の定数と元の集合をともに含む一つの段階を見つけ、そこで部分集合を定義可能部分集合として切り出す。置換は関数的な関係の像をある順序数の下に抑え、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Axioms.Separation {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Axioms.Separation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
@@ -44,14 +43,14 @@ import FOL.Semantics
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ω₀r using ( ∅ )
-open import L.Definability {ℓ} Ω₀r using ( module DefOf )
-open import L.Constructible {ℓ} Ω₀r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( ∅ )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL )
-open import L.Ordinal {ℓ} Ω₀r using ( ∅-ord; boundingOrd; bound2 )
-open import L.Stage {ℓ} Ω₀r using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} Ω₀r using ( LsetS; 𝒟ₒ→isL; uniqueL )
+open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2 )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; 𝒟ₒ→isL; uniqueL )
 ```
 
 <!--en-->
@@ -129,7 +128,7 @@ Replacement forms the set of the values that a formula assigns to the members of
 <!--/-->
 
 ```agda
-ReplImage : (a : S) (φ : Formula S 2) → S → Ω♯ ℓ
+ReplImage : (a : S) (φ : Formula S 2) → S → Ω♯⁺ ℓ
 ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨ φ)
 ```
 
@@ -144,7 +143,7 @@ To show that the image is a set we must find one stage that contains all of its 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module FunctionalImage (a : S) (R : S → S → Ω♯ ℓ)
+module FunctionalImage (a : S) (R : S → S → Ω♯⁺ ℓ)
                        (fc : (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ R x y ⟩♯)) where
 ```
 </summary>
@@ -598,16 +597,16 @@ The underlying set of `replElt`{.Agda} is the carved subset. It is a definable s
 ```
 
 <!--en-->
-The specification says that, for every element `z`{.Agda}, membership of `z`{.Agda} in `replElt`{.Agda} and satisfaction of `χ`{.Agda} at `z`{.Agda} are the same truth value. By `hProp♯≡`{.Agda} this is a pair of implications, `fwd`{.Agda} and `bwd`{.Agda}.
+The specification says that, for every element `z`{.Agda}, membership of `z`{.Agda} in `replElt`{.Agda} and satisfaction of `χ`{.Agda} at `z`{.Agda} are the same truth value. By `Ω♯⁺≡`{.Agda} this is a pair of implications, `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-规格说，对每个元素 `z`{.Agda}，`z`{.Agda} 属于 `replElt`{.Agda} 与 `χ`{.Agda} 在 `z`{.Agda} 处被满足是同一个真值。由 `hProp♯≡`{.Agda}，这是一对蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
+规格说，对每个元素 `z`{.Agda}，`z`{.Agda} 属于 `replElt`{.Agda} 与 `χ`{.Agda} 在 `z`{.Agda} 处被满足是同一个真值。由 `Ω♯⁺≡`{.Agda}，这是一对蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-仕様は、すべての要素 `z`{.Agda} について、`z`{.Agda} が `replElt`{.Agda} に属することと `χ`{.Agda} が `z`{.Agda} で充足されることが同じ真理値だと述べる。`hProp♯≡`{.Agda} により、これは含意の対 `fwd`{.Agda} と `bwd`{.Agda} である。
+仕様は、すべての要素 `z`{.Agda} について、`z`{.Agda} が `replElt`{.Agda} に属することと `χ`{.Agda} が `z`{.Agda} で充足されることが同じ真理値だと述べる。`Ω♯⁺≡`{.Agda} により、これは含意の対 `fwd`{.Agda} と `bwd`{.Agda} である。
 <!--/-->
 
 ```agda
     spec : (z : S) → (z ∈ˢ replElt) ≡ ((z ∷ []) ⊨ χ)
-    spec z = hProp♯≡ fwd bwd
+    spec z = Ω♯⁺≡ fwd bwd
       where
 ```
 
@@ -1138,21 +1137,21 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 <!--/-->
 
 ```agda
-  BoundedImage : S → Ω♯ ℓ
+  BoundedImage : S → Ω♯⁺ ℓ
   BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->
-The two classes are equal by function extensionality and `hProp♯≡`{.Agda}. The direction from the bounded image to the image is its second component, because the satisfaction of `imageFo`{.Agda} unfolds to the definition of `ReplImage`{.Agda}. The other direction is `into`{.Agda}.
+The two classes are equal by function extensionality and `Ω♯⁺≡`{.Agda}. The direction from the bounded image to the image is its second component, because the satisfaction of `imageFo`{.Agda} unfolds to the definition of `ReplImage`{.Agda}. The other direction is `into`{.Agda}.
 <!--zh-->
-由函数外延性与 `hProp♯≡`{.Agda}，两个类相等。从有界的像到像的方向就是它的第二分量，因为 `imageFo`{.Agda} 的满足展开后就是 `ReplImage`{.Agda} 的定义。另一个方向是 `into`{.Agda}。
+由函数外延性与 `Ω♯⁺≡`{.Agda}，两个类相等。从有界的像到像的方向就是它的第二分量，因为 `imageFo`{.Agda} 的满足展开后就是 `ReplImage`{.Agda} 的定义。另一个方向是 `into`{.Agda}。
 <!--ja-->
-二つのクラスは関数外延性と `hProp♯≡`{.Agda} により等しい。有界な像から像への向きは第二成分そのものである。`imageFo`{.Agda} の充足を展開すると `ReplImage`{.Agda} の定義になるからである。もう一方の向きが `into`{.Agda} である。
+二つのクラスは関数外延性と `Ω♯⁺≡`{.Agda} により等しい。有界な像から像への向きは第二成分そのものである。`imageFo`{.Agda} の充足を展開すると `ReplImage`{.Agda} の定義になるからである。もう一方の向きが `into`{.Agda} である。
 <!--/-->
 
 ```agda
   Q≡ : ReplImage a φ ≡ BoundedImage
-  Q≡ = funExt (λ y → hProp♯≡ (into y) (λ p → p .snd))
+  Q≡ = funExt (λ y → Ω♯⁺≡ (into y) (λ p → p .snd))
     where
 ```
 

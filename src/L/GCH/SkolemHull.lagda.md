@@ -12,26 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SkolemHull {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.SkolemHull {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
-open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR; extract )
+open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using
@@ -45,26 +45,26 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
-open import V.Collapse {ℓ} (Ω♯r→Ω₀r Ωr) using ( module Collapse; isExt; isTrans )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅∈𝒟ₒ; Lset-suc )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
+open import V.Collapse {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module Collapse; isExt; isTrans )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅∈𝒟ₒ; Lset-suc )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isTransV; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; ω-ord; #∈ω; ∅-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset→∈; rank-Lset )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord-tri )
-open import L.Rank {ℓ} (Ω♯r→Ω₀r Ωr) using ( rank-fix )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; ω-ord; #∈ω; ∅-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset→∈; rank-Lset )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
+open import L.Rank {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( rank-fix )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; module Least )
-open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt )
-open import L.Coding.CodeConstructibility {ℓ} Ωr using ( _∪_; cup-out; cup-inl; cup-inr; sgl-out )
+open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( orderAt )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( _∪_; cup-out; cup-inl; cup-inr; sgl-out )
 ```
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (Ω♯r→NR Ωr) using ( null→stable; byCases; excluded-middle )
+open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable; byCases; excluded-middle )
 ```
 
 ```agda
@@ -80,7 +80,7 @@ module Cnt = FOL.Manipulation.ConstantOccurrences.ZeroOccurrences CS.S using ( e
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
+module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
                    (toSet : ZFStructure.S 𝒮 → V♯)
                    (wo : SWO♯ (ZFStructure.S 𝒮))
                    (sheafS : isSheaf ℓ (ZFStructure.S 𝒮))
@@ -95,7 +95,7 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
   private module Sem = FOL.Semantics 𝒮 (sheafTruth S𝒮)
   module At0 = Sem.At (⊥* {ℓ}) ⊥*-rec using ( _⊨_ )
 
-  _⊨₀_ : {n : ℕ} → Vec S𝒮 n → Formula (⊥* {ℓ}) n → Ω♯ ℓ
+  _⊨₀_ : {n : ℕ} → Vec S𝒮 n → Formula (⊥* {ℓ}) n → Ω♯⁺ ℓ
   _⊨₀_ = At0._⊨_
 
   data Code : Type ℓ where
@@ -105,10 +105,10 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
   Sat : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → Type (ℓ-suc ℓ)
   Sat k ψ vs = ∥ Σ[ a ∶ S𝒮 ] ⟨ (a ∷ vs) ⊨₀ ψ ⟩♯ ∥♯[ ℓ ]
 
-  private module LW = Least Ωr wo isSetS𝒮 sheafS
+  private module LW = Least Ω♯⁺r wo isSetS𝒮 sheafS
 
   private
-    Pred : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → S𝒮 → Ω♯ ℓ
+    Pred : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → S𝒮 → Ω♯⁺ ℓ
     Pred k ψ vs a = (a ∷ vs) ⊨₀ ψ
 
     Wants : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) → S𝒮 → hProp (ℓ-suc ℓ)
@@ -304,7 +304,7 @@ Performance note: `AA` and `AB` write their truth-value objects as `sheafTruth (
       open Morphism pull using ( TarskiVaught; module Elementary )
 
       tarski-vaught : TarskiVaught
-      tarski-vaught {n} ψ = funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+      tarski-vaught {n} ψ = funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
         where
         P : HB.Pred (suc n)
         P = HB.⟦ ψ ⟧
@@ -516,7 +516,7 @@ module IsoInv (M : S) (PM : S)
     tm-agree (var i) δ = lookup-g i δ
 
     at∈ : (n : ℕ) (t u : Term SM n) (δ : Vec SM n) → (δ ⊨ᵐ (t ∈̇ u)) ≡ (map g δ ⊨ᵖᵐ mapFo g (t ∈̇ u))
-    at∈ n t u δ = hProp♯≡
+    at∈ n t u δ = Ω♯⁺≡
       (λ h → subst (λ z → (⟦ mapTm g t ⟧ᵖᵐ (map g δ)) .fst ∈ᵗ z) (tm-agree u δ)
         (subst (_∈ᵗ p ((⟦ u ⟧ᵐ δ) .fst)) (tm-agree t δ)
           (iso-fwd ((⟦ u ⟧ᵐ δ) .fst) ((⟦ t ⟧ᵐ δ) .fst) ((⟦ u ⟧ᵐ δ) .snd) ((⟦ t ⟧ᵐ δ) .snd) h)))
@@ -525,7 +525,7 @@ module IsoInv (M : S) (PM : S)
           (subst (_∈ᵗ (⟦ mapTm g u ⟧ᵖᵐ (map g δ)) .fst) (sym (tm-agree t δ)) h)))
 
     at≐ : (n : ℕ) (t u : Term SM n) (δ : Vec SM n) → (δ ⊨ᵐ (t ≐ u)) ≡ (map g δ ⊨ᵖᵐ mapFo g (t ≐ u))
-    at≐ n t u δ = hProp♯≡
+    at≐ n t u δ = Ω♯⁺≡
       (λ h → subst (λ z → z ≡ (⟦ mapTm g u ⟧ᵖᵐ (map g δ)) .fst) (tm-agree t δ)
         (subst (λ z → p ((⟦ t ⟧ᵐ δ) .fst) ≡ z) (tm-agree u δ) (cong p h)))
       (λ h → p-inj ((⟦ t ⟧ᵐ δ) .fst) ((⟦ u ⟧ᵐ δ) .fst) ((⟦ t ⟧ᵐ δ) .snd) ((⟦ u ⟧ᵐ δ) .snd)
@@ -671,7 +671,7 @@ module HullElemDown (α : S) (ordα : IsOrd α)
 ```agda
 module AtP = SemV.At (⊥* {ℓ-suc ℓ}) (λ b → ⊥*-rec b) using ( _⊨_ )
 
-_⊨ₚ_ : {n : ℕ} → Vec S n → Formula (⊥* {ℓ-suc ℓ}) n → Ω♯ ℓ
+_⊨ₚ_ : {n : ℕ} → Vec S n → Formula (⊥* {ℓ-suc ℓ}) n → Ω♯⁺ ℓ
 _⊨ₚ_ = AtP._⊨_
 
 embed-map : {ℓ₁ ℓ₂ : Level} {K : Type ℓ₁} {K' : Type ℓ₂} (f : K → K')
@@ -760,7 +760,7 @@ module HullStage (lam : S) (ordλ : IsOrd lam)
 <summary class="submodule-fold-heading">
 ```agda
   module Condense
-    (levelIn : (δ : S) → IsOrd δ → δ ∈ᵗ C.πX → Lset δ ∈ᵗ C.πX)
+    (stageIn : (δ : S) → IsOrd δ → δ ∈ᵗ C.πX → Lset δ ∈ᵗ C.πX)
     (cover : (y : S) → y ∈ᵗ M → ∥ Σ[ γ ∶ S ] (IsOrd γ × (γ ∈ᵗ C.πX) × (C.π y ∈ᵗ Lset γ)) ∥♯[ ℓ ])
     where
 ```
@@ -776,19 +776,19 @@ module HullStage (lam : S) (ordλ : IsOrd lam)
       nQ y = ((y ∷ []) ⊨ₚ isOrdAt) .snd
 
     β : S
-    β = separate (Ω♯r→NR Ωr) C.πX Q nQ
+    β = separate (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ
 
     β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ∧̃ ((y ∷ []) ⊨ₚ isOrdAt))
-    β-spec y = hProp♯≡ (separate→ (Ω♯r→NR Ωr) C.πX Q nQ) (λ h → separate← (Ω♯r→NR Ωr) C.πX Q nQ (h .fst) (h .snd))
+    β-spec y = Ω♯⁺≡ (separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ) (λ h → separate← (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ (h .fst) (h .snd))
 
     β∈πX : (δ : S) → δ ∈ᵗ β → δ ∈ᵗ C.πX
-    β∈πX δ δ∈β = separate→ (Ω♯r→NR Ωr) C.πX Q nQ δ∈β .fst
+    β∈πX δ δ∈β = separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈β .fst
 
     β-ord : (δ : S) → δ ∈ᵗ β → IsOrd δ
-    β-ord δ δ∈β = Amb.isOrdAt-out δ (separate→ (Ω♯r→NR Ωr) C.πX Q nQ δ∈β .snd)
+    β-ord δ δ∈β = Amb.isOrdAt-out δ (separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈β .snd)
 
     ord∈β : (δ : S) → δ ∈ᵗ C.πX → IsOrd δ → δ ∈ᵗ β
-    ord∈β δ δ∈πX oδ = separate← (Ω♯r→NR Ωr) C.πX Q nQ δ∈πX (Amb.isOrdAt-in δ oδ)
+    ord∈β δ δ∈πX oδ = separate← (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈πX (Amb.isOrdAt-in δ oδ)
 
     β-isOrd : IsOrd β
     β-isOrd = β-trans , β-mem
@@ -822,7 +822,7 @@ module HullStage (lam : S) (ordλ : IsOrd lam)
       go (δ , δ∈β , x∈𝒟ₒδ) = rec♯ ((x ∈ C.πX) .fst) ((x ∈ C.πX) .snd)
         (λ u → C.πX-trans {x = Lset (u .fst)} {y = x}
                  (Lset-in (u .fst) δ x (u .snd .snd .fst) x∈𝒟ₒδ)
-                 (levelIn (u .fst) (u .snd .fst) (β∈πX (u .fst) (u .snd .snd .snd))))
+                 (stageIn (u .fst) (u .snd .fst) (β∈πX (u .fst) (u .snd .snd .snd))))
         (β-succ δ δ∈β)
 
     ext : C.πX ≡ Lset β

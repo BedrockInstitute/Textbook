@@ -9,12 +9,12 @@ links here for the complete treatment, preserved below in three parts.
 ## Approach
 
 The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
-choice principle; its one principle beyond Cubical Agda is Ω♯-resizing, the
+choice principle; its one principle beyond Cubical Agda is Ω♯⁺-resizing, the
 smallness of the truth values of the logic of ¬¬-sheaves. Classical logic holds
 inside: under resizing, excluded middle is a
 theorem of the logic of ¬¬-sheaves, whose truth values are the null propositions,
 and case distinction produces data in every sheaf. No result needs more: ZF for
-the sheaf hierarchy, and ZFC and GCH for `L`, are proved from resizing alone, and
+the cumulative hierarchy, and ZFC and GCH for `L`, are proved from resizing alone, and
 each model theorem records which half of the assumption every axiom consumes. The
 constructive/classical boundary is enforced by types, since classical reasoning
 applies exactly to null propositions, rather than tracked by module parameters.
@@ -43,7 +43,7 @@ hobbling the development for "formal purity":
   proved once for every such notion;
 - the constructible hierarchy is not arithmetised into Δ₀ formulas (the hardest
   point, treated at Jech §13); instead the stages `L_α` are defined by
-  **structural ∈-recursion** into the sheaf hierarchy, and `L` is the class of
+  **structural ∈-recursion** into the cumulative hierarchy, and `L` is the class of
   members of its stages.
 
 This is why the deeply embedded `Formula` is *not* an expressive device: the host

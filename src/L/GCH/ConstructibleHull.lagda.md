@@ -12,26 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter shows that the Skolem hull of a constructible set and every value of its collapse belong to the constructible universe, by coding the collapse and presenting the hull as an iteration through the natural numbers (`hullL`{.Agda}). With this, condensation applies to hulls of constructible sets (`condenses′`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that the Skolem hull of a constructible set and every value of its collapse belong to the constructible universe, by coding the collapse and presenting the hull as an iteration through the natural numbers (`hullL`{.Agda}). With this, condensation applies to hulls of constructible sets (`condenses′`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能集合の Skolem 包と、その崩壊の各値が構成可能宇宙に属することを証明する。崩壊を符号化し、包を自然数にわたる反復として表す (`hullL`{.Agda})。これにより、構成可能集合の包に対して凝縮が適用できる (`condenses′`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能集合の Skolem 包と、その崩壊の各値が構成可能宇宙に属することを証明する。崩壊を符号化し、包を自然数にわたる反復として表す (`hullL`{.Agda})。これにより、構成可能集合の包に対して凝縮が適用できる (`condenses′`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.ConstructibleHull {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.ConstructibleHull {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
-open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR )
+open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ⊥̇ )
@@ -42,52 +42,52 @@ import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; module VCode )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
-open import V.Collapse {ℓ} (Ω♯r→Ω₀r Ωr) using ( module Collapse )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; module VCode )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
+open import V.Collapse {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module Collapse )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; #∈ω )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( isL-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; ∅ʟ; extensionalL )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ; ω-specL )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL-fst )
-open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} Ωr using () renaming ( module Graph to RecursionGraph )
-open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
-open import L.Coding.Environment {ℓ} Ωr using ( env; cons )
-open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envS; Ix; envOver; module Recover )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( graph; envFor; envFor-graph )
-open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes; keyS; key∈AllCodes )
-open import L.Coding.CodeConstructibility {ℓ} Ωr using ( cupʟ; cupʟ-inl; cupʟ-inr )
-open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( val-sat )
-open import L.Choice.CanonicalNames {ℓ} Ωr using ( limitCode; numeral∈limit; pr∈limit )
-open import L.Choice.NameComparison {ℓ} Ωr using ( freeCode-in; freeCode-out )
-open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-fill; relL-rep )
-open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; #∈ω )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( isL-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; ∅ʟ; extensionalL )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ; ω-specL )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL-fst )
+open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} Ω♯⁺r using () renaming ( module Graph to RecursionGraph )
+open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; cons )
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envS; Ix; envOver; module Recover )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( graph; envFor; envFor-graph )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes; keyS; key∈AllCodes )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( cupʟ; cupʟ-inl; cupʟ-inr )
+open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( val-sat )
+open import L.Choice.CanonicalNames {ℓ} Ω♯⁺r using ( limitCode; numeral∈limit; pr∈limit )
+open import L.Choice.NameComparison {ℓ} Ω♯⁺r using ( freeCode-in; freeCode-out )
+open import L.Choice.InternalWellOrder {ℓ} Ω♯⁺r using ( relL; relL-fill; relL-rep )
+open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( orderAt; relOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPropLeastOf )
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( module Relation )
-open import L.GCH.OrderType {ℓ} Ωr
+open import L.GCH.CardinalSquareLaw {ℓ} Ω♯⁺r using ( module Relation )
+open import L.GCH.OrderType {ℓ} Ω♯⁺r
   using ( Holds; Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
         ; value-in; value-out; correctAt; correct-in; correct-out )
-open import L.GCH.OmegaRecursion {ℓ} Ωr using ( module Iterate )
-open import L.GCH.SkolemHull {ℓ} Ωr using ( module HullStage; module Frame )
-open import L.InjectionComposition {ℓ} Ωr using ( appC; appC-adequate )
-open import L.GCH.AdequateStages {ℓ} Ωr using ( Superadequate )
-open import L.Coding.SatisfactionGraphSet {ℓ} Ωr using ( module SatGraph )
-open import L.GCH.CondensationTransfer {ℓ} Ωr using ( module Condense )
+open import L.GCH.OmegaRecursion {ℓ} Ω♯⁺r using ( module Iterate )
+open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using ( module HullStage; module Frame )
+open import L.InjectionComposition {ℓ} Ω♯⁺r using ( appC; appC-adequate )
+open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Superadequate )
+open import L.Coding.SatisfactionGraphSet {ℓ} Ω♯⁺r using ( module SatGraph )
+open import L.GCH.CondensationTransfer {ℓ} Ω♯⁺r using ( module Condense )
 ```
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (Ω♯r→NR Ωr) using ( byCases )
+open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
 ```
 
 ```agda
@@ -217,7 +217,7 @@ module PiIn (Mʟ : CS.S) where
     where
     go : (x : S) → ((y : S) → y ∈ᵗ x → ⟨ Pv F y ⟩) → ⟨ Pv F x ⟩
     go x IH xL x∈M v cmp val =
-      extensionalV {a = v .fst} {b = C.π x} (λ w → hProp♯≡ (fwd w) (bwd w))
+      extensionalV {a = v .fst} {b = C.π x} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
       where
       xS : CS.S
       xS = x , xL
@@ -448,7 +448,7 @@ module PiIn (Mʟ : CS.S) where
       private module Vq = Of valR using ( table; table-in; table-out )
 
       val≡π : Vq.table .fst ≡ C.π q
-      val≡π = extensionalV {a = Vq.table .fst} {b = C.π q} (λ w → hProp♯≡ (fwd w) (bwd w))
+      val≡π = extensionalV {a = Vq.table .fst} {b = C.π q} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
         where
         fwd : (w : S) → w ∈ᵗ Vq.table .fst → w ∈ᵗ C.π q
         fwd w hw = rec♯ ((w ∈ C.π q) .fst) ((w ∈ C.π q) .snd) read (Vq.table-out wS hw)
@@ -693,7 +693,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
     hullL = It.iterUnion
 
     hullL-spec : hullL .fst ≡ Hull
-    hullL-spec = extensionalV {a = hullL .fst} {b = Hull} (λ z → hProp♯≡ (fwd z) (bwd z))
+    hullL-spec = extensionalV {a = hullL .fst} {b = Hull} (λ z → Ω♯⁺≡ (fwd z) (bwd z))
       where
       fwd : (z : S) → z ∈ᵗ hullL .fst → z ∈ᵗ Hull
       fwd z h = rec♯ ((z ∈ Hull) .fst) ((z ∈ Hull) .snd)
@@ -1180,7 +1180,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
 ```agda
     module Least (Z : CS.S) (k : ℕ) (χ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec SL k)
                  (from : From Z vs) (w₀ : Sat k χ vs) where
-      P : SL → Ω♯ ℓ
+      P : SL → Ω♯⁺ ℓ
       P a = (a ∷ vs) ⊨₀ χ
 
       a : SL
@@ -1306,7 +1306,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
         e'≡ = Rd.b-cons g′ hE h ∙ sym (ext-graph wS)
 
         module AtCode (χ : Formula (⊥* {ℓ}) (suc n)) (qs : s .fst ≡ (keyOf (suc n) χ) .fst) where
-          P : SL → Ω♯ ℓ
+          P : SL → Ω♯⁺ ℓ
           P b = (b ∷ vs) ⊨₀ χ
 
           ext-sat : (b : SL) → (ext b CS.∈ˢ Tof (suc n) χ) ≡ P b
@@ -1455,7 +1455,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
                    (Φ-in Z w) (bodyF-out w (Φ Z) Z h))
 
       Φ-only : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨ ΦFo ⟩♯ → Z' ≡ Φ Z
-      Φ-only Z Z' h = extensionalL (λ v → hProp♯≡ (fwd v) (bwd v))
+      Φ-only Z Z' h = extensionalL (λ v → Ω♯⁺≡ (fwd v) (bwd v))
         where
         fwd : (v : CS.S) → v .fst ∈ᵗ Z' .fst → v .fst ∈ᵗ (Φ Z) .fst
         fwd v hv = rec♯ ((v .fst ∈ (Φ Z) .fst) .fst) ((v .fst ∈ (Φ Z) .fst) .snd)

@@ -12,59 +12,59 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-A definable subset of a constructible set `A`{.Agda} has many names, and the canonical choice takes the least of them in a well-order. A name consists of an arity `k`{.Agda}, a parameter-free formula with `suc k`{.Agda} variables and `k`{.Agda} parameters from `A`{.Agda}. Its denotation is the subset of `A`{.Agda} that the formula defines when the first variable ranges over `A`{.Agda} and the other variables are replaced by the parameters. For this choice to be available inside the constructible universe, the names and their order must be described by formulas that the universe itself evaluates. This chapter writes these formulas and proves their readings. We recognise the formula and the arity of a name in the model, read the values of the satisfaction graph, describe the denotation of a name (`NameAt`{.Agda}), compare two names lexicographically, express that a name is least among the names with the same denotation (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). Finally we prove that the comparison formula expresses exactly the order of names defined outside the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+A definable subset of a constructible set `A`{.Agda} has many names, and the canonical choice takes the least of them in a well-order. A name consists of an arity `k`{.Agda}, a parameter-free formula with `suc k`{.Agda} variables and `k`{.Agda} parameters from `A`{.Agda}. Its denotation is the subset of `A`{.Agda} that the formula defines when the first variable ranges over `A`{.Agda} and the other variables are replaced by the parameters. For this choice to be available inside the constructible universe, the names and their order must be described by formulas that the universe itself evaluates. This chapter writes these formulas and proves their readings. We recognise the formula and the arity of a name in the model, read the values of the satisfaction graph, describe the denotation of a name (`NameAt`{.Agda}), compare two names lexicographically, express that a name is least among the names with the same denotation (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). Finally we prove that the comparison formula expresses exactly the order of names defined outside the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造集合 `A`{.Agda} 的一个可定义子集有许多名字，典范的选择取其中在良序下最小的一个。名字由元数 `k`{.Agda}、含 `suc k`{.Agda} 个变元的无参公式，以及来自 `A`{.Agda} 的 `k`{.Agda} 个参数组成。它的指称是公式在 `A`{.Agda} 中定义的子集：第一个变元在 `A`{.Agda} 中取值，其余变元代入这些参数。为了在可构造宇宙内部使用这一选择，必须用宇宙自己能够求值的公式来描述名字及其次序。本章写出这些公式并证明它们的读法。我们先在模型中识别名字的公式与元数，读出满足关系图的取值，再描述名字的指称 (`NameAt`{.Agda})，按字典序比较两个名字，表达某个名字在指称相同的名字中最小 (`LeastNameAt`{.Agda})，并比较两个最小名字 (`StepAt`{.Agda})。最后证明比较公式恰好表达模型之外定义的名字次序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造集合 `A`{.Agda} 的一个可定义子集有许多名字，典范的选择取其中在良序下最小的一个。名字由元数 `k`{.Agda}、含 `suc k`{.Agda} 个变元的无参公式，以及来自 `A`{.Agda} 的 `k`{.Agda} 个参数组成。它的指称是公式在 `A`{.Agda} 中定义的子集：第一个变元在 `A`{.Agda} 中取值，其余变元代入这些参数。为了在可构造宇宙内部使用这一选择，必须用宇宙自己能够求值的公式来描述名字及其次序。本章写出这些公式并证明它们的读法。我们先在模型中识别名字的公式与元数，读出满足关系图的取值，再描述名字的指称 (`NameAt`{.Agda})，按字典序比较两个名字，表达某个名字在指称相同的名字中最小 (`LeastNameAt`{.Agda})，并比较两个最小名字 (`StepAt`{.Agda})。最后证明比较公式恰好表达模型之外定义的名字次序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-構成可能集合 `A`{.Agda} の定義可能部分集合には多くの名前があり、正準な選択はそのうち整列順序で最小のものをとる。名前は、アリティ `k`{.Agda}、変数を `suc k`{.Agda} 個もつ無パラメータ論理式、そして `A`{.Agda} の `k`{.Agda} 個のパラメータからなる。その表示は、論理式が `A`{.Agda} の中で定める部分集合であり、第一の変数は `A`{.Agda} の上を動き、残りの変数にはパラメータが代入される。この選択を構成可能宇宙の内部で使えるようにするには、名前とその順序を、宇宙自身が評価できる論理式で記述しなければならない。本章はそれらの論理式を書き下し、その読解を証明する。まずモデルの中で名前の論理式とアリティを認識し、充足関係グラフの値を読み出し、続いて名前の表示を記述し (`NameAt`{.Agda})、二つの名前を辞書式に比較し、ある名前が同じ表示をもつ名前の中で最小であることを表し (`LeastNameAt`{.Agda})、二つの最小の名前を比較する (`StepAt`{.Agda})。最後に、比較の論理式がモデルの外で定義された名前の順序をちょうど表すことを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能集合 `A`{.Agda} の定義可能部分集合には多くの名前があり、正準な選択はそのうち整列順序で最小のものをとる。名前は、アリティ `k`{.Agda}、変数を `suc k`{.Agda} 個もつ無パラメータ論理式、そして `A`{.Agda} の `k`{.Agda} 個のパラメータからなる。その表示は、論理式が `A`{.Agda} の中で定める部分集合であり、第一の変数は `A`{.Agda} の上を動き、残りの変数にはパラメータが代入される。この選択を構成可能宇宙の内部で使えるようにするには、名前とその順序を、宇宙自身が評価できる論理式で記述しなければならない。本章はそれらの論理式を書き下し、その読解を証明する。まずモデルの中で名前の論理式とアリティを認識し、充足関係グラフの値を読み出し、続いて名前の表示を記述し (`NameAt`{.Agda})、二つの名前を辞書式に比較し、ある名前が同じ表示をもつ名前の中で最小であることを表し (`LeastNameAt`{.Agda})、二つの最小の名前を比較する (`StepAt`{.Agda})。最後に、比較の論理式がモデルの外で定義された名前の順序をちょうど表すことを証明する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.NameComparison {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Choice.NameComparison {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ∅-empty; #_; ω; sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #mono; #-inj′; module VCode )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; Lset )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∈#-elim; #∈#-elim )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅ʟ; extensionalL )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
-open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
-open import L.Coding.Model {ℓ} Ωr using
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ∅-empty; #_; ω; sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #mono; #-inj′; module VCode )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∈#-elim; #∈#-elim )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅ʟ; extensionalL )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; lookup-spec )
+open import L.Coding.Model {ℓ} Ω♯⁺r using
   ( prAtL; prAtL-adequate; appAt; appAt-adequate; domAt; domAt-in; domAt-out
   ; domAt-intro; envOverAt )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in-both; numL; sucAtL; sucAtL-adequate; consAtL; sh2; sh3; sh4; sh5; sh6 )
-open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
-open import L.Coding.SatisfactionTable {ℓ} Ωr
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-in-both; numL; sucAtL; sucAtL-adequate; consAtL; sh2; sh3; sh4; sh5; sh6 )
+open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
+open import L.Coding.SatisfactionTable {ℓ} Ω♯⁺r
   using ( slot; satTable; total; inSlot; entry-in )
-open import L.Coding.SlotClosure {ℓ} Ωr using ( slotClosed )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( asConst )
-open import L.Coding.CodeSet {ℓ} Ωr
+open import L.Coding.SlotClosure {ℓ} Ω♯⁺r using ( slotClosed )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( asConst )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r
   using ( keyS; AllCodes; AllCodes-out; key∈AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( keyBridge )
-open import L.Coding.SatisfactionGraph {ℓ} Ωr using
+open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( keyBridge )
+open import L.Coding.SatisfactionGraph {ℓ} Ω♯⁺r using
   ( satGraphAt; GraphWitAt; graphAt-in; graphAt-out
   ; Bi; Ti; Ci; Ei; NN; ev; numν; numTags )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( towerAt; module Tower; module TowerHolds )
-open import L.Coding.Quantification {ℓ} Ωr using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
-open import L.Coding.PinnedRecursion {ℓ} Ωr using ( module SatSoundC; module SlotHolds )
-open import L.Choice.CanonicalNames {ℓ} Ωr using ( module Naming; limitCode )
-open import L.Choice.FiniteStageOrders {ℓ} Ωr using ( Limit; limitOrder )
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( towerAt; module Tower; module TowerHolds )
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
+open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags )
+open import L.Coding.PinnedRecursion {ℓ} Ω♯⁺r using ( module SatSoundC; module SlotHolds )
+open import L.Choice.CanonicalNames {ℓ} Ω♯⁺r using ( module Naming; limitCode )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯⁺r using ( Limit; limitOrder )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 ```
 
@@ -788,11 +788,11 @@ module _ {n : ℕ} (e d : Fin n) (γ : Vec S n)
 ```
 
 <!--en-->
-**Proof** By extensionality inside the constructible universe, `extensionalL`{.Agda}, it suffices to show for every constructible `x`{.Agda} that membership in the entry at `d`{.Agda} equals membership in `# k`{.Agda}, and we then project the equation to the underlying sets. Both sides are null propositions, so `hProp♯≡`{.Agda} reduces this to two implications, `fwd`{.Agda} and `bwd`{.Agda}, assembled in `pt`{.Agda}.
+**Proof** By extensionality inside the constructible universe, `extensionalL`{.Agda}, it suffices to show for every constructible `x`{.Agda} that membership in the entry at `d`{.Agda} equals membership in `# k`{.Agda}, and we then project the equation to the underlying sets. Both sides are null propositions, so `Ω♯⁺≡`{.Agda} reduces this to two implications, `fwd`{.Agda} and `bwd`{.Agda}, assembled in `pt`{.Agda}.
 <!--zh-->
-**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到[底层]{.gloss}集合。两边都是零化命题，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
+**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到[底层]{.gloss}集合。两边都是零化命题，所以 `Ω♯⁺≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
 <!--ja-->
-**証明** 構成可能宇宙の内部での外延性 `extensionalL`{.Agda} により、各構成可能な `x`{.Agda} について、`d`{.Agda} の項目への所属と `# k`{.Agda} への所属が等しいことを示せば十分であり、その後で等式を基礎となる集合へ射影する。両辺は零化命題なので、`hProp♯≡`{.Agda} がこれを二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させ、それらは `pt`{.Agda} で組み合わされる。
+**証明** 構成可能宇宙の内部での外延性 `extensionalL`{.Agda} により、各構成可能な `x`{.Agda} について、`d`{.Agda} の項目への所属と `# k`{.Agda} への所属が等しいことを示せば十分であり、その後で等式を基礎となる集合へ射影する。両辺は零化命題なので、`Ω♯⁺≡`{.Agda} がこれを二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させ、それらは `pt`{.Agda} で組み合わされる。
 <!--/-->
 
 ```agda
@@ -844,16 +844,16 @@ For one value `y`{.Agda}, we transport the graph membership back along `qe`{.Agd
 ```
 
 <!--en-->
-The two implications give, by `hProp♯≡`{.Agda}, the equality of the two membership propositions at every constructible `x`{.Agda}.
+The two implications give, by `Ω♯⁺≡`{.Agda}, the equality of the two membership propositions at every constructible `x`{.Agda}.
 <!--zh-->
-这两个蕴含由 `hProp♯≡`{.Agda} 给出，对每个可构造的 `x`{.Agda}，两个成员关系命题相等。
+这两个蕴含由 `Ω♯⁺≡`{.Agda} 给出，对每个可构造的 `x`{.Agda}，两个成员关系命题相等。
 <!--ja-->
-この二つの含意から、`hProp♯≡`{.Agda} により、各構成可能な `x`{.Agda} について二つの帰属命題が等しいことが得られる。
+この二つの含意から、`Ω♯⁺≡`{.Agda} により、各構成可能な `x`{.Agda} について二つの帰属命題が等しいことが得られる。
 <!--/-->
 
 ```agda
     pt : (x : S) → (x ∈ˢ lookup d γ) ≡ (x ∈ˢ (# k , numL k))
-    pt x = hProp♯≡ (fwd x) (bwd x)
+    pt x = Ω♯⁺≡ (fwd x) (bwd x)
 ```
 
 <!--en-->

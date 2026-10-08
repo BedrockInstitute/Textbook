@@ -136,3 +136,32 @@ For univalence with HITs, the nLab records that the cubical model can be carried
 
 - The full reference list with URLs and DOIs is in `dev/resizing/literature/REPORT.md` §4.
 - The probe commands and exit codes are in each probe directory's `REPORT.md` and `logs/`.
+
+## 7. Does pointwise resizing give the smallness of a universe?
+
+**Statement.** Two decompositions have the same shape:
+- `Ω⁺Resizing ↔ PropResizing × ΩResizing`;
+- `Ω♯⁺Resizing ↔ NullResizing × Ω♯Resizing`.
+
+The question is whether the pointwise half implies the universe half:
+- whether `PropResizing ℓ` implies `ΩResizing ℓ`, that is, whether every proposition one level up having a small copy makes `hProp ℓ` itself small;
+- whether `NullResizing ℓ` implies `Ω♯Resizing ℓ`.
+
+**Literature (known).** de Jong and Escardó, *On Small Types in Univalent Foundations*, LMCS 19:2 (2023), Prop. 2.5:
+- Ω-resizing implies propositional resizing;
+- propositional resizing in both directions gives only that Ω_𝒰 is 𝒱⁺-small, one universe up, not 𝒱-small.
+
+Their Prop. 2.7: excluded middle gives Ω-resizing, and weak excluded middle gives Ω¬¬-resizing. No independence result was found. https://arxiv.org/abs/2111.00482
+
+**Ours.**
+- Internal excluded middle is equivalent to `NullResizing` (`IEM↔NR`).
+- `Ω♯ ℓ ≃ Bool♯`, and `Bool♯` lives at `ℓ-suc ℓ`.
+- So internal excluded middle gives the pointwise half only. The universe half is the smallness of `Bool♯`, the sheaf-theoretic 1 + 1. Weak excluded middle collapses `Bool♯` to `Bool` (`WEM→Ω₀r`).
+
+**Open.**
+- Is there a model of `NullResizing` in which Ω¬¬ is not small?
+- Likewise, is there a model of propositional resizing without Ω-resizing?
+
+Either model would show that the two halves of the book's assumption are independent.
+
+**Owner decision (2026-10-09).** Record only; not pursued now.

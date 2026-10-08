@@ -12,56 +12,56 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.DefinablePowerSet {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.DefinablePowerSet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
-open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒟ₒ→isL; LsetS )
-open import L.Coding.Model {ℓ} Ωr using ( domAt-out )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
-open import L.Coding.Environment {ℓ} Ωr using ( env )
-open import L.Coding.FormulaRecovery {ℓ} Ωr using ( keyOf; keyOf-fst )
-open import L.Coding.CodeSet {ℓ} Ωr
+open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒟ₒ→isL; LsetS )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( domAt-out )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env )
+open import L.Coding.FormulaRecovery {ℓ} Ω♯⁺r using ( keyOf; keyOf-fst )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r
   using ( keyArityAtL; keyArityAtL-in; keyArityAtL-out; hasWitnessAt
         ; codeS; keyS; witnessAt-in; witnessAt-out )
-open import L.Coding.SatisfactionGraph {ℓ} Ωr
+open import L.Coding.SatisfactionGraph {ℓ} Ω♯⁺r
   using ( satGraphAt; GraphWitAt; graphAt-in; graphAt-out
         ; Bi; Ti; Ci; Ei; NN; ev; numν )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( module Tower )
-open import L.Coding.Quantification {ℓ} Ωr using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
-open import L.Coding.PinnedRecursion {ℓ} Ωr using ( module SatSoundC; module SlotHolds )
-open import L.Coding.SatisfactionTable {ℓ} Ωr
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( module Tower )
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
+open import L.Coding.PinnedRecursion {ℓ} Ω♯⁺r using ( module SatSoundC; module SlotHolds )
+open import L.Coding.SatisfactionTable {ℓ} Ω♯⁺r
   using ( keyʟ; slot; satTable; entry-in )
-open import L.Coding.SlotClosure {ℓ} Ωr using ( slotClosed )
-open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( asConst; defSet-Sat )
-open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( keyBridge; fr; frTags; frTow; frDom )
+open import L.Coding.SlotClosure {ℓ} Ω♯⁺r using ( slotClosed )
+open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( asConst; defSet-Sat )
+open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( keyBridge; fr; frTags; frTow; frDom )
 ```
 
 <!--en-->
@@ -974,15 +974,15 @@ module _ (A : S) where
 ```
 
 <!--en-->
-**Proof** Both sides are truth values, so `hProp♯≡`{.Agda} leaves an implication each way, `out`{.Agda} and `inn`{.Agda}.
+**Proof** Both sides are truth values, so `Ω♯⁺≡`{.Agda} leaves an implication each way, `out`{.Agda} and `inn`{.Agda}.
 <!--zh-->
-**证明** 两边都是真值，所以 `hProp♯≡`{.Agda} 留下两个方向上的蕴含 `out`{.Agda} 与 `inn`{.Agda}。
+**证明** 两边都是真值，所以 `Ω♯⁺≡`{.Agda} 留下两个方向上的蕴含 `out`{.Agda} 与 `inn`{.Agda}。
 <!--ja-->
-**証明** 両辺は真理値なので、`hProp♯≡`{.Agda} は各向きの含意 `out`{.Agda} と `inn`{.Agda} を残す。
+**証明** 両辺は真理値なので、`Ω♯⁺≡`{.Agda} は各向きの含意 `out`{.Agda} と `inn`{.Agda} を残す。
 <!--/-->
 
 ```agda
-    defined-membership ψ y = hProp♯≡ out inn
+    defined-membership ψ y = Ω♯⁺≡ out inn
       where
 ```
 
@@ -1601,15 +1601,15 @@ DefAt-stage : (β : V♯) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : Vec S
 ```
 
 <!--en-->
-**Proof** Both sides are truth values, so `hProp♯≡`{.Agda} asks for an implication each way. The direction from satisfaction to the equation is `DefAt-out`{.Agda}, with `𝒟ₒ→isL`{.Agda} as the condition `DefOK`{.Agda}, and the converse is `DefAt-in`{.Agda}.
+**Proof** Both sides are truth values, so `Ω♯⁺≡`{.Agda} asks for an implication each way. The direction from satisfaction to the equation is `DefAt-out`{.Agda}, with `𝒟ₒ→isL`{.Agda} as the condition `DefOK`{.Agda}, and the converse is `DefAt-in`{.Agda}.
 <!--zh-->
-**证明** 两边都是真值，所以 `hProp♯≡`{.Agda} 要求两个方向上的蕴含。从满足到等式的方向是 `DefAt-out`{.Agda}，其中 `𝒟ₒ→isL`{.Agda} 充当条件 `DefOK`{.Agda}；反方向是 `DefAt-in`{.Agda}。
+**证明** 两边都是真值，所以 `Ω♯⁺≡`{.Agda} 要求两个方向上的蕴含。从满足到等式的方向是 `DefAt-out`{.Agda}，其中 `𝒟ₒ→isL`{.Agda} 充当条件 `DefOK`{.Agda}；反方向是 `DefAt-in`{.Agda}。
 <!--ja-->
-**証明** 両辺は真理値なので、`hProp♯≡`{.Agda} は各向きの含意を要求する。充足から等式への向きは `DefAt-out`{.Agda} であり、条件 `DefOK`{.Agda} には `𝒟ₒ→isL`{.Agda} を用いる。逆向きは `DefAt-in`{.Agda} である。
+**証明** 両辺は真理値なので、`Ω♯⁺≡`{.Agda} は各向きの含意を要求する。充足から等式への向きは `DefAt-out`{.Agda} であり、条件 `DefOK`{.Agda} には `𝒟ₒ→isL`{.Agda} を用いる。逆向きは `DefAt-in`{.Agda} である。
 <!--/-->
 
 ```agda
-DefAt-stage β oβ u w γ qw = hProp♯≡
+DefAt-stage β oβ u w γ qw = Ω♯⁺≡
   (DefAt-out (LsetS β oβ) u w γ (𝒟ₒ→isL β oβ) qw)
   (DefAt-in (LsetS β oβ) u w γ qw)
 ```

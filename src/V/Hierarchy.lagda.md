@@ -29,8 +29,8 @@ module V.Hierarchy {ℓ : Level} where
 ```agda
 open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯
-        ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω₀; Ω₀≡
+  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetΩ♯[]
+        ; glueΩ♯[]; glueΩ♯[]-β; sepΩ♯[]; Ω♯; Ω♯≡
         ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
 open import Base.InternalClassical using ( isPropHasSize )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -123,15 +123,15 @@ Separation says that equality can be checked under an irrefutable hypothesis: tw
 <!--en-->
 ## Membership
 
-Membership is defined by recursion on the second argument. Its values are null propositions in `Ω♯ ℓ`{.Agda}, so each path constructor of `V♯`{.Agda} must be sent to an equality between null propositions. By `hProp♯≡`{.Agda}, two null propositions are equal as soon as each implies the other. For `seteq`{.Agda} these implications come from the mutual inclusion of the two presentations.
+Membership is defined by recursion on the second argument. Its values are null propositions in `Ω♯⁺ ℓ`{.Agda}, so each path constructor of `V♯`{.Agda} must be sent to an equality between null propositions. By `Ω♯⁺≡`{.Agda}, two null propositions are equal as soon as each implies the other. For `seteq`{.Agda} these implications come from the mutual inclusion of the two presentations.
 <!--zh-->
 ## 成员关系
 
-成员关系对第二个参数递归地定义。它的取值是 `Ω♯ ℓ`{.Agda} 中的零化命题，所以 `V♯`{.Agda} 的每个路径构造子都必须被送到零化命题之间的等式。由 `hProp♯≡`{.Agda}，两个零化命题只要互相蕴涵就相等。对 `seteq`{.Agda}，这些蕴涵来自两个呈现的相互包含。
+成员关系对第二个参数递归地定义。它的取值是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题，所以 `V♯`{.Agda} 的每个路径构造子都必须被送到零化命题之间的等式。由 `Ω♯⁺≡`{.Agda}，两个零化命题只要互相蕴涵就相等。对 `seteq`{.Agda}，这些蕴涵来自两个呈现的相互包含。
 <!--ja-->
 ## 帰属関係
 
-帰属関係は第二引数に関する再帰で定義される。その値は `Ω♯ ℓ`{.Agda} の零化命題なので、`V♯`{.Agda} の各経路の構成子は零化命題の間の等式へ送られなければならない。`hProp♯≡`{.Agda} により、二つの零化命題は互いに含意すれば等しい。`seteq`{.Agda} では、これらの含意は二つの提示の相互包含から得られる。
+帰属関係は第二引数に関する再帰で定義される。その値は `Ω♯⁺ ℓ`{.Agda} の零化命題なので、`V♯`{.Agda} の各経路の構成子は零化命題の間の等式へ送られなければならない。`Ω♯⁺≡`{.Agda} により、二つの零化命題は互いに含意すれば等しい。`seteq`{.Agda} では、これらの含意は二つの提示の相互包含から得られる。
 <!--/-->
 
 <!--en-->
@@ -159,7 +159,7 @@ private
 
 ```agda
 infix 5 _∈_
-_∈_ : V♯ → V♯ → Ω♯ ℓ
+_∈_ : V♯ → V♯ → Ω♯⁺ ℓ
 ```
 
 <!--en-->
@@ -184,34 +184,34 @@ On the path constructor `seteq`{.Agda}, the two memberships are equal because ea
 
 ```agda
 A ∈ seteq X Y ix iy f g i =
-  hProp♯≡ {A = A ∈ sett X ix} {B = A ∈ sett Y iy} (transfer f) (transfer g) i
+  Ω♯⁺≡ {A = A ∈ sett X ix} {B = A ∈ sett Y iy} (transfer f) (transfer g) i
 ```
 
 <!--en-->
-For a glued set, membership is the universal quantification, over the proofs of the irrefutable proposition, of membership in the parts. The gluing of null propositions `glueHProp♯`{.Agda} provides it, and `glueHProp♯-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
+For a glued set, membership is the universal quantification, over the proofs of the irrefutable proposition, of membership in the parts. The gluing of null propositions `glueΩ♯[]`{.Agda} provides it, and `glueΩ♯[]-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
 <!--zh-->
-对粘合集合，成员关系是对不可反驳命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueHProp♯`{.Agda} 提供它，而 `glueHProp♯-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
+对粘合集合，成员关系是对不可反驳命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueΩ♯[]`{.Agda} 提供它，而 `glueΩ♯[]-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
 <!--ja-->
-貼り合わせた集合では、帰属は、反論不能な命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueHProp♯`{.Agda} がそれを与え、`glueHProp♯-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
+貼り合わせた集合では、帰属は、反論不能な命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueΩ♯[]`{.Agda} がそれを与え、`glueΩ♯[]-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
 <!--/-->
 
 ```agda
-A ∈ glue P d h = glueHProp♯ P d (λ p → A ∈ h p)
-A ∈ glue-β P d h p i = glueHProp♯-β P d (λ p → A ∈ h p) p i
+A ∈ glue P d h = glueΩ♯[] P d (λ p → A ∈ h p)
+A ∈ glue-β P d h p i = glueΩ♯[]-β P d (λ p → A ∈ h p) p i
 ```
 
 <!--en-->
-The remaining constructors use the other structure of null propositions: `sepHProp♯`{.Agda} for `sep`{.Agda}, and, because `Ω♯ ℓ`{.Agda} is a set (`isSetHProp♯`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
+The remaining constructors use the other structure of null propositions: `sepΩ♯[]`{.Agda} for `sep`{.Agda}, and, because `Ω♯⁺ ℓ`{.Agda} is a set (`isSetΩ♯[]`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
 <!--zh-->
-其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepHProp♯`{.Agda}；因为 `Ω♯ ℓ`{.Agda} 是集合 (`isSetHProp♯`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
+其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepΩ♯[]`{.Agda}；因为 `Ω♯⁺ ℓ`{.Agda} 是集合 (`isSetΩ♯[]`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
 <!--ja-->
-残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepHProp♯`{.Agda} を使い、`Ω♯ ℓ`{.Agda} が集合である (`isSetHProp♯`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
+残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepΩ♯[]`{.Agda} を使い、`Ω♯⁺ ℓ`{.Agda} が集合である (`isSetΩ♯[]`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
 <!--/-->
 
 ```agda
-A ∈ sep P d x y k i = sepHProp♯ P d (A ∈ x) (A ∈ y) (λ p j → A ∈ k p j) i
+A ∈ sep P d x y k i = sepΩ♯[] P d (A ∈ x) (A ∈ y) (λ p j → A ∈ k p j) i
 A ∈ trunc x y p q i j =
-  isSetHProp♯ ℓ (ℓ-suc ℓ) (A ∈ x) (A ∈ y) (λ k → A ∈ p k) (λ k → A ∈ q k) i j
+  isSetΩ♯[] ℓ (ℓ-suc ℓ) (A ∈ x) (A ∈ y) (λ k → A ∈ p k) (λ k → A ∈ q k) i j
 ```
 
 <!--en-->
@@ -255,15 +255,15 @@ nullPath x y P d f = sep P d x y f
 ```
 
 <!--en-->
-**Construction** (`PathΩ`{.Agda}) Equality as a truth value of `Ω♯ ℓ`{.Agda}.
+**Construction** (`PathΩ`{.Agda}) Equality as a truth value of `Ω♯⁺ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`PathΩ`{.Agda}) 作为 `Ω♯ ℓ`{.Agda} 的真值的相等。
+**构造** (`PathΩ`{.Agda}) 作为 `Ω♯⁺ ℓ`{.Agda} 的真值的相等。
 <!--ja-->
-**構成** (`PathΩ`{.Agda}) `Ω♯ ℓ`{.Agda} の真理値としての等しさ。
+**構成** (`PathΩ`{.Agda}) `Ω♯⁺ ℓ`{.Agda} の真理値としての等しさ。
 <!--/-->
 
 ```agda
-PathΩ : V♯ → V♯ → Ω♯ ℓ
+PathΩ : V♯ → V♯ → Ω♯⁺ ℓ
 PathΩ x y = Path♯ x y , nullPath x y
 ```
 
@@ -289,7 +289,7 @@ recPath u v f t = recΩ (PathΩ u v) f t
 <!--/-->
 
 ```agda
-𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
+𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
 ```
 
 <!--en-->
@@ -751,29 +751,29 @@ Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
 <!--en-->
 ## Equality is small
 
-Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{.Agda}. We show, with no assumption, that it is small: it is equivalent to a proposition at level `ℓ`{.Agda}. The small proposition is a bisimulation `x ~ y`{.Agda}. For presented sets it says that every index of one set has a counterpart in the other, and conversely. A classical definition would quantify existentially over the counterparts. Here the quantifier is the double negation of an existence, which is again a null proposition and stays at level `ℓ`{.Agda}, and `~→≡`{.Agda} turns it back into the sheaf existential that equality requires. The natural home of `~`{.Agda} is therefore the small truth values `Ω₀ ℓ`{.Agda}, the null propositions at level `ℓ`{.Agda} that are tested against irrefutable propositions at the same level.
+Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{.Agda}. We show, with no assumption, that it is small: it is equivalent to a proposition at level `ℓ`{.Agda}. The small proposition is a bisimulation `x ~ y`{.Agda}. For presented sets it says that every index of one set has a counterpart in the other, and conversely. A classical definition would quantify existentially over the counterparts. Here the quantifier is the double negation of an existence, which is again a null proposition and stays at level `ℓ`{.Agda}, and `~→≡`{.Agda} turns it back into the sheaf existential that equality requires. The natural home of `~`{.Agda} is therefore the small truth values `Ω♯ ℓ`{.Agda}, the null propositions at level `ℓ`{.Agda} that are tested against irrefutable propositions at the same level.
 <!--zh-->
 ## 相等是小的
 
-集合之间的相等 `Path♯ x y`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于等级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在等级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω₀ ℓ`{.Agda}，即由同一等级的不可反驳命题来检验的、等级 `ℓ`{.Agda} 上的零化命题。
+集合之间的相等 `Path♯ x y`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于等级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在等级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω♯ ℓ`{.Agda}，即由同一等级的不可反驳命题来检验的、等级 `ℓ`{.Agda} 上的零化命题。
 <!--ja-->
 ## 等しさは小さい
 
-集合の間の等しさ `Path♯ x y`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。これが小さいこと、すなわちレベル `ℓ`{.Agda} の命題と同値であることを、仮定なしに示す。小さな命題は双模倣 `x ~ y`{.Agda} である。提示された集合では、一方の集合のすべての添字が他方に対応者をもち、逆も成り立つ、ということを述べる。古典的な定義なら、対応者について存在量化するだろう。ここでの量化子は存在の二重否定であり、それは再び零化命題でレベル `ℓ`{.Agda} にとどまり、`~→≡`{.Agda} がそれを等しさの要求する層化存在量化へ戻す。したがって `~`{.Agda} の自然な居場所は小さな真理値 `Ω₀ ℓ`{.Agda}、すなわち同じレベルの反論不能な命題で検査されるレベル `ℓ`{.Agda} の零化命題である。
+集合の間の等しさ `Path♯ x y`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。これが小さいこと、すなわちレベル `ℓ`{.Agda} の命題と同値であることを、仮定なしに示す。小さな命題は双模倣 `x ~ y`{.Agda} である。提示された集合では、一方の集合のすべての添字が他方に対応者をもち、逆も成り立つ、ということを述べる。古典的な定義なら、対応者について存在量化するだろう。ここでの量化子は存在の二重否定であり、それは再び零化命題でレベル `ℓ`{.Agda} にとどまり、`~→≡`{.Agda} がそれを等しさの要求する層化存在量化へ戻す。したがって `~`{.Agda} の自然な居場所は小さな真理値 `Ω♯ ℓ`{.Agda}、すなわち同じレベルの反論不能な命題で検査されるレベル `ℓ`{.Agda} の零化命題である。
 <!--/-->
 
 <!--en-->
 ### Small truth values
 
-The bisimulation needs a few operations on `Ω₀ ℓ`{.Agda}. They are the operations of the large truth values `Ω♯ ℓ`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter. We begin with falsity, which is null at every level.
+The bisimulation needs a few operations on `Ω♯ ℓ`{.Agda}. They are the operations of the large truth values `Ω♯⁺ ℓ`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter. We begin with falsity, which is null at every level.
 <!--zh-->
 ### 小真值
 
-互模拟需要 `Ω₀ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
+互模拟需要 `Ω♯ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯⁺ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
 <!--ja-->
 ### 小さな真理値
 
-双模倣は `Ω₀ ℓ`{.Agda} 上のいくつかの演算を必要とする。それらは大きな真理値 `Ω♯ ℓ`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。まず、どのレベルでも零化的な偽から始める。
+双模倣は `Ω♯ ℓ`{.Agda} 上のいくつかの演算を必要とする。それらは大きな真理値 `Ω♯⁺ ℓ`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。まず、どのレベルでも零化的な偽から始める。
 <!--/-->
 
 <!--en-->
@@ -817,38 +817,38 @@ private
 <!--en-->
 **Construction** (`glue₀`{.Agda} `glue₀-β`{.Agda}) Small truth values glue along irrefutable propositions as the large ones do. The irrefutable hypothesis and the values are both taken at level `ℓ`{.Agda}.
 
-- `glue₀`{.Agda} is `glueHProp♯`{.Agda} at these levels.
-- `glue₀-β`{.Agda} is `glueHProp♯-β`{.Agda}, the law that the glued value equals each part.
+- `glue₀`{.Agda} is `glueΩ♯[]`{.Agda} at these levels.
+- `glue₀-β`{.Agda} is `glueΩ♯[]-β`{.Agda}, the law that the glued value equals each part.
 <!--zh-->
 **构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿不可反驳命题粘合。不可反驳的假设与取值都取在等级 `ℓ`{.Agda}。
 
-- `glue₀`{.Agda} 是这些等级上的 `glueHProp♯`{.Agda}。
-- `glue₀-β`{.Agda} 是 `glueHProp♯-β`{.Agda}，即粘合所得的值等于每个部分的定律。
+- `glue₀`{.Agda} 是这些等级上的 `glueΩ♯[]`{.Agda}。
+- `glue₀-β`{.Agda} 是 `glueΩ♯[]-β`{.Agda}，即粘合所得的值等于每个部分的定律。
 <!--ja-->
 **構成** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小さな真理値は、大きな真理値と同じように、反論不能な命題に沿って貼り合わされる。反論不能な仮定も値もレベル `ℓ`{.Agda} で取る。
 
-- `glue₀`{.Agda} はこれらのレベルでの `glueHProp♯`{.Agda} である。
-- `glue₀-β`{.Agda} は `glueHProp♯-β`{.Agda}、すなわち貼り合わせた値が各部分に等しいという法則である。
+- `glue₀`{.Agda} はこれらのレベルでの `glueΩ♯[]`{.Agda} である。
+- `glue₀-β`{.Agda} は `glueΩ♯[]-β`{.Agda}、すなわち貼り合わせた値が各部分に等しいという法則である。
 <!--/-->
 
 ```agda
-  glue₀ : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Ω₀ ℓ) → Ω₀ ℓ
-  glue₀ = glueHProp♯ {ℓ} {ℓ}
-  glue₀-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Ω₀ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
-  glue₀-β = glueHProp♯-β {ℓ} {ℓ}
+  glue₀ : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Ω♯ ℓ) → Ω♯ ℓ
+  glue₀ = glueΩ♯[] {ℓ} {ℓ}
+  glue₀-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Ω♯ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
+  glue₀-β = glueΩ♯[]-β {ℓ} {ℓ}
 ```
 
 <!--en-->
-**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under an irrefutable hypothesis are equal. This is `sepHProp♯`{.Agda} at level `ℓ`{.Agda}.
+**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under an irrefutable hypothesis are equal. This is `sepΩ♯[]`{.Agda} at level `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`sep₀`{.Agda}) 在不可反驳的假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
+**构造** (`sep₀`{.Agda}) 在不可反驳的假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepΩ♯[]`{.Agda}。
 <!--ja-->
-**構成** (`sep₀`{.Agda}) 反論不能な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepHProp♯`{.Agda} である。
+**構成** (`sep₀`{.Agda}) 反論不能な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepΩ♯[]`{.Agda} である。
 <!--/-->
 
 ```agda
-  sep₀ : (P : hProp ℓ) → isIrrefutable P → (A B : Ω₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
-  sep₀ = sepHProp♯ {ℓ} {ℓ}
+  sep₀ : (P : hProp ℓ) → isIrrefutable P → (A B : Ω♯ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
+  sep₀ = sepΩ♯[] {ℓ} {ℓ}
 ```
 
 <!--en-->
@@ -860,7 +860,7 @@ private
 <!--/-->
 
 ```agda
-  nn : Type ℓ → Ω₀ ℓ
+  nn : Type ℓ → Ω♯ ℓ
   nn A = ¬ NA , null¬ ℓ NA
     where
     NA : hProp ℓ
@@ -885,9 +885,9 @@ private
 <!--/-->
 
 ```agda
-  _∧₀_ : Ω₀ ℓ → Ω₀ ℓ → Ω₀ ℓ
+  _∧₀_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
   A ∧₀ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
-  ∀₀ : {X : Type ℓ} → (X → Ω₀ ℓ) → Ω₀ ℓ
+  ∀₀ : {X : Type ℓ} → (X → Ω♯ ℓ) → Ω♯ ℓ
   ∀₀ {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
 ```
 
@@ -908,7 +908,7 @@ The relation `x ~ y`{.Agda} recurses on both arguments. The module `Inner`{.Agda
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-private module Inner (X : Type ℓ) (r : X → V♯ → Ω₀ ℓ) where
+private module Inner (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -922,7 +922,7 @@ private module Inner (X : Type ℓ) (r : X → V♯ → Ω₀ ℓ) where
 <!--/-->
 
 ```agda
-  Rel : (Y : Type ℓ) (iy : Y → V♯) → Ω₀ ℓ
+  Rel : (Y : Type ℓ) (iy : Y → V♯) → Ω♯ ℓ
   Rel Y iy = (∀₀ λ x → nn (Σ[ y ∶ Y ] ⟨ r x (iy y) ⟩♯))
            ∧₀ (∀₀ λ y → nn (Σ[ x ∶ X ] ⟨ r x (iy y) ⟩♯))
 ```
@@ -992,29 +992,29 @@ The second clause is symmetric. For an index `y'`{.Agda} of `Y'`{.Agda}, the cov
 <!--/-->
 
 ```agda
-  inner : V♯ → Ω₀ ℓ
+  inner : V♯ → Ω♯ ℓ
   inner (sett Y iy) = Rel Y iy
 ```
 
 <!--en-->
-On the path constructor `seteq`{.Agda}, the two values are equal as small truth values (`Ω₀≡`{.Agda}) because `transferRel`{.Agda} gives the implication in each direction.
+On the path constructor `seteq`{.Agda}, the two values are equal as small truth values (`Ω♯≡`{.Agda}) because `transferRel`{.Agda} gives the implication in each direction.
 <!--zh-->
-在路径构造子 `seteq`{.Agda} 上，两个值作为小真值相等 (`Ω₀≡`{.Agda})，因为 `transferRel`{.Agda} 给出每个方向的蕴涵。
+在路径构造子 `seteq`{.Agda} 上，两个值作为小真值相等 (`Ω♯≡`{.Agda})，因为 `transferRel`{.Agda} 给出每个方向的蕴涵。
 <!--ja-->
-経路の構成子 `seteq`{.Agda} の上では、`transferRel`{.Agda} が各向きの含意を与えるので、二つの値は小さな真理値として等しい (`Ω₀≡`{.Agda})。
+経路の構成子 `seteq`{.Agda} の上では、`transferRel`{.Agda} が各向きの含意を与えるので、二つの値は小さな真理値として等しい (`Ω♯≡`{.Agda})。
 <!--/-->
 
 ```agda
   inner (seteq Y Y' iy iy' f g i) =
-    Ω₀≡ {A = Rel Y iy} {B = Rel Y' iy'} (transferRel f g) (transferRel g f) i
+    Ω♯≡ {A = Rel Y iy} {B = Rel Y' iy'} (transferRel f g) (transferRel g f) i
 ```
 
 <!--en-->
-The remaining constructors are handled by the structure of small truth values: gluing `glue₀`{.Agda} and its law, separation `sep₀`{.Agda}, and, because `Ω₀ ℓ`{.Agda} is a set, `isSetHProp♯`{.Agda} for `trunc`{.Agda}.
+The remaining constructors are handled by the structure of small truth values: gluing `glue₀`{.Agda} and its law, separation `sep₀`{.Agda}, and, because `Ω♯ ℓ`{.Agda} is a set, `isSetΩ♯[]`{.Agda} for `trunc`{.Agda}.
 <!--zh-->
-其余构造子由小真值的结构处理：粘合 `glue₀`{.Agda} 及其定律，分离 `sep₀`{.Agda}，以及因为 `Ω₀ ℓ`{.Agda} 是集合，用 `isSetHProp♯`{.Agda} 处理 `trunc`{.Agda}。
+其余构造子由小真值的结构处理：粘合 `glue₀`{.Agda} 及其定律，分离 `sep₀`{.Agda}，以及因为 `Ω♯ ℓ`{.Agda} 是集合，用 `isSetΩ♯[]`{.Agda} 处理 `trunc`{.Agda}。
 <!--ja-->
-残りの構成子は小さな真理値の構造で扱われる。貼り合わせ `glue₀`{.Agda} とその法則、分離 `sep₀`{.Agda}、そして `Ω₀ ℓ`{.Agda} が集合であることから `trunc`{.Agda} には `isSetHProp♯`{.Agda} を使う。
+残りの構成子は小さな真理値の構造で扱われる。貼り合わせ `glue₀`{.Agda} とその法則、分離 `sep₀`{.Agda}、そして `Ω♯ ℓ`{.Agda} が集合であることから `trunc`{.Agda} には `isSetΩ♯[]`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -1022,7 +1022,7 @@ The remaining constructors are handled by the structure of small truth values: g
   inner (glue-β P d h p i) = glue₀-β P d (λ p → inner (h p)) p i
   inner (sep P d x y k i) = sep₀ P d (inner x) (inner y) (λ p j → inner (k p j)) i
   inner (trunc x y p q i j) =
-    isSetHProp♯ ℓ ℓ (inner x) (inner y) (λ k → inner (p k)) (λ k → inner (q k)) i j
+    isSetΩ♯[] ℓ ℓ (inner x) (inner y) (λ k → inner (p k)) (λ k → inner (q k)) i j
 ```
 
 </div>
@@ -1039,7 +1039,7 @@ The first set of the bisimulation may also change its presentation, and then the
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-private module InnerExt (X : Type ℓ) (r : X → V♯ → Ω₀ ℓ) (X' : Type ℓ) (r' : X' → V♯ → Ω₀ ℓ) (H : (x : X) → ∥ Σ[ x' ∶ X' ] (r' x' ≡ r x) ∥♯[ ℓ ]) (H' : (x' : X') → ∥ Σ[ x ∶ X ] (r x ≡ r' x') ∥♯[ ℓ ]) where
+private module InnerExt (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) (X' : Type ℓ) (r' : X' → V♯ → Ω♯ ℓ) (H : (x : X) → ∥ Σ[ x' ∶ X' ] (r' x' ≡ r x) ∥♯[ ℓ ]) (H' : (x' : X') → ∥ Σ[ x ∶ X ] (r x ≡ r' x') ∥♯[ ℓ ]) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1107,16 +1107,16 @@ In the second clause the roles are exchanged. A counterpart `u`{.Agda} of an ind
 </details>
 
 <!--en-->
-**Lemma** (`innerExt`{.Agda}) If two families of relations cover each other in the sense of the sheaf existential, the relations they define are equal. The two implications are `innerExt→`{.Agda} and the same lemma with the families and the hypotheses exchanged, and they give an equality of small truth values by `Ω₀≡`{.Agda}.
+**Lemma** (`innerExt`{.Agda}) If two families of relations cover each other in the sense of the sheaf existential, the relations they define are equal. The two implications are `innerExt→`{.Agda} and the same lemma with the families and the hypotheses exchanged, and they give an equality of small truth values by `Ω♯≡`{.Agda}.
 <!--zh-->
-**引理** (`innerExt`{.Agda}) 若两族关系在层化存在量化的意义下相互覆盖，则它们定义的关系相等。两个蕴涵是 `innerExt→`{.Agda} 以及把两族与两个假设互换后的同一引理，并由 `Ω₀≡`{.Agda} 给出小真值的相等。
+**引理** (`innerExt`{.Agda}) 若两族关系在层化存在量化的意义下相互覆盖，则它们定义的关系相等。两个蕴涵是 `innerExt→`{.Agda} 以及把两族与两个假设互换后的同一引理，并由 `Ω♯≡`{.Agda} 给出小真值的相等。
 <!--ja-->
-**補題** (`innerExt`{.Agda}) 関係の二つの族が層化存在量化の意味で互いに被覆しあうなら、それらが定める関係は等しい。二つの含意は `innerExt→`{.Agda} と、族と仮定を入れ替えた同じ補題であり、`Ω₀≡`{.Agda} が小さな真理値の等しさを与える。
+**補題** (`innerExt`{.Agda}) 関係の二つの族が層化存在量化の意味で互いに被覆しあうなら、それらが定める関係は等しい。二つの含意は `innerExt→`{.Agda} と、族と仮定を入れ替えた同じ補題であり、`Ω♯≡`{.Agda} が小さな真理値の等しさを与える。
 <!--/-->
 
 ```agda
 private
-  innerExt : (X : Type ℓ) (r : X → V♯ → Ω₀ ℓ) (X' : Type ℓ) (r' : X' → V♯ → Ω₀ ℓ)
+  innerExt : (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) (X' : Type ℓ) (r' : X' → V♯ → Ω♯ ℓ)
              (H  : (x : X) → ∥ Σ[ x' ∶ X' ] (r' x' ≡ r x) ∥♯[ ℓ ])
              (H' : (x' : X') → ∥ Σ[ x ∶ X ] (r x ≡ r' x') ∥♯[ ℓ ])
            → (y : V♯) → Inner.inner X r y ≡ Inner.inner X' r' y
@@ -1132,7 +1132,7 @@ private
 
 ```agda
   innerExt X r X' r' H H' y =
-    Ω₀≡ (InnerExt.innerExt→ X r X' r' H H' y) (InnerExt.innerExt→ X' r' X r H' H y)
+    Ω♯≡ (InnerExt.innerExt→ X r X' r' H H' y) (InnerExt.innerExt→ X' r' X r H' H y)
 ```
 
 <!--en-->
@@ -1159,7 +1159,7 @@ Now `x ~ y`{.Agda} is defined by recursion on `x`{.Agda}. For a presented set `s
 
 ```agda
 infix 20 _~_
-_~_ : V♯ → V♯ → Ω₀ ℓ
+_~_ : V♯ → V♯ → Ω♯ ℓ
 sett X ix ~ y = Inner.inner X (λ x → ix x ~_) y
 ```
 
@@ -1249,16 +1249,16 @@ glue-β P d h p i ~ y = glue₀-β P d (λ p → h p ~ y) p i
 ```
 
 <!--en-->
-The separation constructor `sep`{.Agda} uses `sep₀`{.Agda}, and `trunc`{.Agda} uses that `Ω₀ ℓ`{.Agda} is a set.
+The separation constructor `sep`{.Agda} uses `sep₀`{.Agda}, and `trunc`{.Agda} uses that `Ω♯ ℓ`{.Agda} is a set.
 <!--zh-->
-分离构造子 `sep`{.Agda} 用 `sep₀`{.Agda}，`trunc`{.Agda} 则用 `Ω₀ ℓ`{.Agda} 是集合这一事实。
+分离构造子 `sep`{.Agda} 用 `sep₀`{.Agda}，`trunc`{.Agda} 则用 `Ω♯ ℓ`{.Agda} 是集合这一事实。
 <!--ja-->
-分離の構成子 `sep`{.Agda} には `sep₀`{.Agda} を使い、`trunc`{.Agda} には `Ω₀ ℓ`{.Agda} が集合であることを使う。
+分離の構成子 `sep`{.Agda} には `sep₀`{.Agda} を使い、`trunc`{.Agda} には `Ω♯ ℓ`{.Agda} が集合であることを使う。
 <!--/-->
 
 ```agda
 sep P d x x' k i ~ y = sep₀ P d (x ~ y) (x' ~ y) (λ p j → k p j ~ y) i
-trunc x x' p q i j ~ y = isSetHProp♯ ℓ ℓ (x ~ y) (x' ~ y) (λ k → p k ~ y) (λ k → q k ~ y) i j
+trunc x x' p q i j ~ y = isSetΩ♯[] ℓ ℓ (x ~ y) (x' ~ y) (λ k → p k ~ y) (λ k → q k ~ y) i j
 ```
 
 <!--en-->
@@ -1290,19 +1290,19 @@ private
 ```
 
 <!--en-->
-**Proof** The statement is a proposition about `x`{.Agda}, so `elimProp`{.Agda} applies. For a presented `x`{.Agda} both sides agree by computation, since `inner`{.Agda} is defined by recursion on the second argument and `glue₀`{.Agda} is its clause for `glue`{.Agda}. For a glued `x`{.Agda}, both sides are glued over two irrefutable propositions, and the induction hypothesis identifies the inner parts. The remaining step exchanges the order of the two universal quantifications over proofs (`Ω₀≡`{.Agda}).
+**Proof** The statement is a proposition about `x`{.Agda}, so `elimProp`{.Agda} applies. For a presented `x`{.Agda} both sides agree by computation, since `inner`{.Agda} is defined by recursion on the second argument and `glue₀`{.Agda} is its clause for `glue`{.Agda}. For a glued `x`{.Agda}, both sides are glued over two irrefutable propositions, and the induction hypothesis identifies the inner parts. The remaining step exchanges the order of the two universal quantifications over proofs (`Ω♯≡`{.Agda}).
 <!--zh-->
-**证明** 该陈述是关于 `x`{.Agda} 的命题，所以 `elimProp`{.Agda} 适用。对呈现的 `x`{.Agda}，两边按计算一致，因为 `inner`{.Agda} 是对第二个参数递归定义的，而 `glue₀`{.Agda} 是它对 `glue`{.Agda} 的子句。对粘合的 `x`{.Agda}，两边都是在两个不可反驳命题上的粘合，归纳假设等同内部各部分。余下的一步交换两个对证明的全称量化的次序 (`Ω₀≡`{.Agda})。
+**证明** 该陈述是关于 `x`{.Agda} 的命题，所以 `elimProp`{.Agda} 适用。对呈现的 `x`{.Agda}，两边按计算一致，因为 `inner`{.Agda} 是对第二个参数递归定义的，而 `glue₀`{.Agda} 是它对 `glue`{.Agda} 的子句。对粘合的 `x`{.Agda}，两边都是在两个不可反驳命题上的粘合，归纳假设等同内部各部分。余下的一步交换两个对证明的全称量化的次序 (`Ω♯≡`{.Agda})。
 <!--ja-->
-**証明** 主張は `x`{.Agda} についての命題なので `elimProp`{.Agda} が使える。提示された `x`{.Agda} では、`inner`{.Agda} が第二引数に関する再帰で定義され、`glue₀`{.Agda} がその `glue`{.Agda} に対する節なので、両辺は計算によって一致する。貼り合わせた `x`{.Agda} では、両辺は二つの反論不能な命題にわたる貼り合わせであり、帰納法の仮定が内側の各部分を同一視する。残る段は、証明にわたる二つの全称量化の順序の交換である (`Ω₀≡`{.Agda})。
+**証明** 主張は `x`{.Agda} についての命題なので `elimProp`{.Agda} が使える。提示された `x`{.Agda} では、`inner`{.Agda} が第二引数に関する再帰で定義され、`glue₀`{.Agda} がその `glue`{.Agda} に対する節なので、両辺は計算によって一致する。貼り合わせた `x`{.Agda} では、両辺は二つの反論不能な命題にわたる貼り合わせであり、帰納法の仮定が内側の各部分を同一視する。残る段は、証明にわたる二つの全称量化の順序の交換である (`Ω♯≡`{.Agda})。
 <!--/-->
 
 ```agda
-  ~glue = elimProp (λ x → isPropΠ3 λ P d h → isSetHProp♯ ℓ ℓ _ _)
+  ~glue = elimProp (λ x → isPropΠ3 λ P d h → isSetΩ♯[] ℓ ℓ _ _)
     (λ X ix _ P d h → refl)
     (λ Q e h' ih P d h →
       cong (glue₀ Q e) (funExt λ q → ih q P d h)
-      ∙ Ω₀≡ (λ s p q → s q p) (λ s q p → s p q))
+      ∙ Ω♯≡ (λ s p q → s q p) (λ s q p → s p q))
 ```
 
 <!--en-->
@@ -1643,7 +1643,7 @@ Fix a condition `φ`{.Agda} on sets valued in the small truth values. Because `�
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (φ : V♯ → Ω₀ ℓ) where
+module _ (φ : V♯ → Ω♯ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">

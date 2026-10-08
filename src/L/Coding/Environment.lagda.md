@@ -12,34 +12,34 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter represents a finite environment as a set, the graph of pairs of a numeral index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter represents a finite environment as a set, the graph of pairs of a numeral index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有限環境を集合として、すなわち「数項の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有限環境を集合として、すなわち「数項の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Environment {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.Environment {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈; ⊥̇ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′ )
-open import L.Coding.PairFormulas {ℓ} Ωr
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′ )
+open import L.Coding.PairFormulas {ℓ} Ω♯⁺r
   using ( prAt; prAt-adequate; prChar-fwd; prChar-bwd
         ; ∈pair-introL; ∈pair-introR )
 ```
@@ -103,15 +103,15 @@ env {n} g = sett (Lift {ℓ-zero} {ℓ} (Fin n))
 ```
 
 <!--en-->
-Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.Agda} belongs to the graph exactly when `v`{.Agda} is the value `g i`{.Agda}. Since both sides are null propositions, the equation is proved by `hProp♯≡`{.Agda} from two implications.
+Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.Agda} belongs to the graph exactly when `v`{.Agda} is the value `g i`{.Agda}. Since both sides are null propositions, the equation is proved by `Ω♯⁺≡`{.Agda} from two implications.
 
 **Lemma** (`lookup-spec`{.Agda}) For `g`{.Agda}, `i`{.Agda} and `v`{.Agda}, membership of `pr (# (toℕ i)) v`{.Agda} in `env g`{.Agda} equals the proposition that `v`{.Agda} equals `g i`{.Agda}.
 <!--zh-->
-在图中查值是精确的。下标 `i`{.Agda} 与取值 `v`{.Agda} 的有序对属于图，当且仅当 `v`{.Agda} 就是取值 `g i`{.Agda}。两边都是零化命题，所以等式由 `hProp♯≡`{.Agda} 从两个蕴含得出。
+在图中查值是精确的。下标 `i`{.Agda} 与取值 `v`{.Agda} 的有序对属于图，当且仅当 `v`{.Agda} 就是取值 `g i`{.Agda}。两边都是零化命题，所以等式由 `Ω♯⁺≡`{.Agda} 从两个蕴含得出。
 
 **引理** (`lookup-spec`{.Agda}) 对 `g`{.Agda}、`i`{.Agda} 与 `v`{.Agda}，`pr (# (toℕ i)) v`{.Agda} 属于 `env g`{.Agda}，等于「`v`{.Agda} 等于 `g i`{.Agda}」这个命题。
 <!--ja-->
-グラフでの参照は正確である。添字 `i`{.Agda} と値 `v`{.Agda} の対がグラフに属するのは、`v`{.Agda} が値 `g i`{.Agda} であるときに限る。両辺は零化命題なので、等式は二つの含意から `hProp♯≡`{.Agda} で証明される。
+グラフでの参照は正確である。添字 `i`{.Agda} と値 `v`{.Agda} の対がグラフに属するのは、`v`{.Agda} が値 `g i`{.Agda} であるときに限る。両辺は零化命題なので、等式は二つの含意から `Ω♯⁺≡`{.Agda} で証明される。
 
 **補題** (`lookup-spec`{.Agda}) `g`{.Agda}、`i`{.Agda}、`v`{.Agda} に対して、`pr (# (toℕ i)) v`{.Agda} が `env g`{.Agda} に属することは、`v`{.Agda} が `g i`{.Agda} に等しいという命題に等しい。
 <!--/-->
@@ -119,7 +119,7 @@ Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.A
 ```agda
 lookup-spec : ∀ {n} (g : Fin n → V♯) (i : Fin n) (v : V♯)
   → (pr (# (toℕ i)) v ∈ env g) ≡ (Path♯ v (g i) , nullPath v (g i))
-lookup-spec {n} g i v = hProp♯≡ fwd bwd
+lookup-spec {n} g i v = Ω♯⁺≡ fwd bwd
   where
 ```
 
@@ -371,7 +371,7 @@ sucAt-adequate : ∀ {n} (i j : Fin n) (γ : Vec V♯ n)
 <!--/-->
 
 ```agda
-sucAt-adequate i j γ = hProp♯≡
+sucAt-adequate i j γ = Ω♯⁺≡
   (λ h → suc-char (⟦ var i ⟧ γ) (⟦ var j ⟧ γ) (h .fst) (h .snd .fst) (h .snd .snd))
   (suc-intro (⟦ var i ⟧ γ) (⟦ var j ⟧ γ))
 ```
@@ -444,15 +444,15 @@ shiftPairAt-adequate : ∀ {n} (p' p : Fin n) (γ : Vec V♯ n)
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so by `hProp♯≡`{.Agda} we give a forward and a backward implication.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-**证明** 两边都是零化命题，所以由 `hProp♯≡`{.Agda}，给出正向与反向的蕴含即可。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-shiftPairAt-adequate p' p γ = hProp♯≡ fwd bwd
+shiftPairAt-adequate p' p γ = Ω♯⁺≡ fwd bwd
   where
 ```
 
@@ -1001,7 +1001,7 @@ tag0At-adequate : ∀ {n} (s x : Fin n) (γ : Vec V♯ n)
 <!--/-->
 
 ```agda
-tag0At-adequate s x γ = hProp♯≡
+tag0At-adequate s x γ = Ω♯⁺≡
   (λ h → prChar∅-fwd _ _ (h .fst) (h .snd .fst) (h .snd .snd))
   (λ e → prChar∅-bwd _ _ e)
 ```
@@ -1122,15 +1122,15 @@ consAt-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec V♯ n)
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so by `hProp♯≡`{.Agda} we give a forward and a backward implication.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-**证明** 两边都是零化命题，所以由 `hProp♯≡`{.Agda}，给出正向与反向的蕴含即可。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-consAt-adequate e' m e γ {k} g hE = hProp♯≡ fwd bwd
+consAt-adequate e' m e γ {k} g hE = Ω♯⁺≡ fwd bwd
   where
 ```
 

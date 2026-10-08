@@ -110,6 +110,8 @@ Launch only when the owner says so, because of usage limits.
 
 ## 4. Book-wide rename (owner-approved; run after all prose batches)
 
+Status (2026-10-09): superseded by `RENAME.md` and executed from it in the working tree, pending the coordinator's commit.
+
 Do the steps in this order, so that the two renames of `Ω♯` do not collide:
 
 1. Rename the old `Ω♯` to `Ω♯⁺`.
@@ -319,3 +321,10 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 9. The font family names are kept.
 10. Lantern has zero plugins and keeps ∎; Prism enables all plugins; a same-process leak test covers both.
 11. Start after the two running tasks finish, with steps 1–2 (the skeleton).
+
+## 12. Owner decisions, 2026-10-09
+
+- Keep all of `dev/literature/`; none of it is temporary.
+- The en avoid item "dense proposition" is added when `dev/resizing/` is deleted after the merge.
+- The V.Constructions en title becomes "…in the cumulative hierarchy", and the zh charter follows the 层 conventions; the rename pass handles both.
+- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `open-problems.md` and not pursued now.

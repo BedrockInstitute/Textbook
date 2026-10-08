@@ -12,20 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the numerals and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between numerals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the numerals and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between numerals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明数码与 `ω`{.Agda} 都是序数，并从数码之间的成员关系读回自然数的序。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明数码与 `ω`{.Agda} 都是序数，并从数码之间的成员关系读回自然数的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。数項と `ω`{.Agda} が順序数であることも示し、数項の間の帰属関係から自然数の順序を読み戻す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。数項と `ω`{.Agda} が順序数であることも示し、数項の間の帰属関係から自然数の順序を読み戻す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Ordinal {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Ordinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -33,11 +32,11 @@ open import Base.DoubleNegationSheaf
   using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl )
-open import V.Constructions {ℓ} Ω₀r
+open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; ∈sucV-inl; self∈sucV
         ; #_; ω; ω→; #-in-ω )
-open import V.Coding {ℓ} Ω₀r using ( #mono )
-open import L.Constructible {ℓ} Ω₀r
+open import V.Coding {ℓ} Ω♯r using ( #mono )
+open import L.Constructible {ℓ} Ω♯r
   using ( isTransV; nullIsTransV; ∅-trans; setUnion-trans
         ; IsOrd; isPropIsOrd; nullIsOrd; isTransVₚ )
 ```

@@ -12,26 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves inside the constructible universe that, given a cardinal, its successor cardinal and a coded injection of the power set into the successor cardinal, there is a coded injection of the successor cardinal into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves inside the constructible universe that, given a cardinal, its successor cardinal and a coded injection of the power set into the successor cardinal, there is a coded injection of the successor cardinal into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部证明：给定一个基数、它的后继基数，以及幂集到后继基数的编码单射，就有后继基数到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部证明：给定一个基数、它的后继基数，以及幂集到后继基数的编码单射，就有后继基数到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の内部で次を証明する。基数、その後続基数、冪集合から後続基数への符号化された単射が与えられたとき、後続基数から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の内部で次を証明する。基数、その後続基数、冪集合から後続基数への符号化された単射が与えられたとき、後続基数から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives; absurd♯ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; extract )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -39,21 +39,21 @@ open import FOL.Syntax
 import FOL.ZFModel
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( extract⟪⟫ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( extract⟪⟫ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( Tri; ord-tri )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL; SuccCardL )
-open import L.InjectionComposition {ℓ} Ωr using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
-open import L.Coding.Model {ℓ} Ωr using ( svAt-out; domAt-in )
-open import L.Coding.Injection {ℓ} Ωr using ( injAt-out )
-open import L.GCH.BelowSuccessorCardinal {ℓ} Ωr using ( below-succ-injects )
-open import L.GCH.Assembly {ℓ} Ωr using ( SuccIntoPower )
-open import L.DefinableInjection {ℓ} Ωr using ( module Inj )
-open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Tri; ord-tri )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( InjCode; InjL; SuccCardL )
+open import L.InjectionComposition {ℓ} Ω♯⁺r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( svAt-out; domAt-in )
+open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt-out )
+open import L.GCH.BelowSuccessorCardinal {ℓ} Ω♯⁺r using ( below-succ-injects )
+open import L.GCH.Assembly {ℓ} Ω♯⁺r using ( SuccIntoPower )
+open import L.DefinableInjection {ℓ} Ω♯⁺r using ( module Inj )
+open import L.GCH.OrderType {ℓ} Ω♯⁺r using ( Holds; module Code )
 ```
 
 ```agda
@@ -261,7 +261,7 @@ module Build (zf : ModelL.isZFModel) (κ δ : S) (sc : SuccCardL δ κ)
 ```
 
 ```agda
-  Readₚ : S → S → Ω♯ ℓ
+  Readₚ : S → S → Ω♯⁺ ℓ
   Readₚ a b = ∥ Σ[ x ∶ S ] Σ[ y ∶ S ]
                 ( a .fst ∈ᵗ P .fst × b .fst ∈ᵗ P .fst
                 × Holds G a x × Holds G b y × x .fst ∈ᵗ y .fst ) ∥♯ₚ[ ℓ ]

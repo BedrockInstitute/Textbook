@@ -12,25 +12,25 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter carries the pair and graph readers over to the constructible universe, whose elements are sets paired with a proof of constructibility, and proves adequacy for `prAtL`{.Agda}, graph application, single-valuedness and domain. It assembles `envOverAt`{.Agda}, the predicate saying that a set is an environment over a given domain into a given range, and shows with `codeBridge`{.Agda} that coding a formula inside the model projects to coding it in the cumulative hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter carries the pair and graph readers over to the constructible universe, whose elements are sets paired with a proof of constructibility, and proves adequacy for `prAtL`{.Agda}, graph application, single-valuedness and domain. It assembles `envOverAt`{.Agda}, the predicate saying that a set is an environment over a given domain into a given range, and shows with `codeBridge`{.Agda} that coding a formula inside the model projects to coding it in the cumulative hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把配对与图的读式搬到可构造宇宙上，其元素是带有可构造性证明的集合，并对 `prAtL`{.Agda}、图的作用、单值性和定义域证明充分性定理。本章还组装出 `envOverAt`{.Agda}，即「某个集合是给定定义域到给定值域上的环境」这一谓词，并用 `codeBridge`{.Agda} 证明在模型内部对公式的编码，投影后就是在累积层级中对它的编码。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把配对与图的读式搬到可构造宇宙上，其元素是带有可构造性证明的集合，并对 `prAtL`{.Agda}、图的作用、单值性和定义域证明充分性定理。本章还组装出 `envOverAt`{.Agda}，即「某个集合是给定定义域到给定值域上的环境」这一谓词，并用 `codeBridge`{.Agda} 证明在模型内部对公式的编码，投影后就是在累积层级中对它的编码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は対とグラフの読解式を構成可能宇宙へ移す。構成可能宇宙の要素は、構成可能性の証明を伴う集合である。`prAtL`{.Agda}、グラフの適用、一価性、定義域について妥当性定理を示す。さらに、ある集合が与えられた定義域から与えられた値域への環境であることを述べる述語 `envOverAt`{.Agda} を組み立て、モデル内部での論理式の符号化が射影すると累積階層での符号化になることを `codeBridge`{.Agda} で示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は対とグラフの読解式を構成可能宇宙へ移す。構成可能宇宙の要素は、構成可能性の証明を伴う集合である。`prAtL`{.Agda}、グラフの適用、一価性、定義域について妥当性定理を示す。さらに、ある集合が与えられた定義域から与えられた値域への環境であることを述べる述語 `envOverAt`{.Agda} を組み立て、モデル内部での論理式の符号化が射影すると累積階層での符号化になることを `codeBridge`{.Agda} で示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Model {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.Model {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
@@ -39,13 +39,13 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 import FOL.Coding
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⁅_,_⁆; pair-singleton )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Absoluteness {ℓ} Ωr using ( liftFo; transferFo )
-open import L.Coding.PairFormulas {ℓ} Ωr
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⁅_,_⁆; pair-singleton )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; module VCode )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Absoluteness {ℓ} Ω♯⁺r using ( liftFo; transferFo )
+open import L.Coding.PairFormulas {ℓ} Ω♯⁺r
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr)
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( numeralL; numeralL-fst; pairʟ; pairʟ-fst )
 ```
 
@@ -54,19 +54,19 @@ open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr)
 
 An element of the constructible universe is not a bare set. It is a set of the hierarchy together with a certificate that it is constructible. A formula evaluated in the universe therefore has quantifiers that range over such pairs, while the facts we want, such as the membership of a Kuratowski pair in a graph, are facts about the underlying sets. An environment for the inner language is a vector of elements of the carrier `S`{.Agda}, and an ambient fact is stated about the first projections of its entries. Every adequacy theorem of this chapter identifies a satisfaction at an environment `γ`{.Agda} of elements of `S`{.Agda} with such a fact about the projected entries.
 
-The chapter builds this dictionary in two parts. The first part reads formulas of the model outward: pairs, graphs, single-valuedness, domains and environments. The second part builds things inside the model whose projections are the ambient sets: pairs and codes. Truth values are null propositions in `Ω♯ ℓ`{.Agda}. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, `x ∈ᵗ y`{.Agda} is the underlying type of the membership of the hierarchy, and the module `Connectives`{.Agda} provides the sheaf existential `∃̃[ y ∶ S ] P y`{.Agda} that some adequacy statements need.
+The chapter builds this dictionary in two parts. The first part reads formulas of the model outward: pairs, graphs, single-valuedness, domains and environments. The second part builds things inside the model whose projections are the ambient sets: pairs and codes. Truth values are null propositions in `Ω♯⁺ ℓ`{.Agda}. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, `x ∈ᵗ y`{.Agda} is the underlying type of the membership of the hierarchy, and the module `Connectives`{.Agda} provides the sheaf existential `∃̃[ y ∶ S ] P y`{.Agda} that some adequacy statements need.
 <!--zh-->
 ## 元素及其[底层]{.gloss}集合
 
 可构造宇宙的元素不是裸的集合，而是[层级]{.term-ref #hierarchy}中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于[底层]{.gloss}集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
 
-本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
+本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
 <!--ja-->
 ## 要素とその基礎となる集合
 
 構成可能宇宙の要素は裸の集合ではなく、階層の集合とそれが構成可能であることの証明書の対である。そのため、この宇宙で評価される論理式の量化子はこのような対を走る。ところが、実際に必要な事実、たとえば Kuratowski 順序対がグラフに属するという事実は、基礎となる集合についての事実である。内側の言語の環境は台 `S`{.Agda} の要素のベクトルであり、外側の事実はその項目の第一射影について述べられる。本章の妥当性定理はどれも、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足を、射影された項目についてのそのような事実と同一視する。
 
-本章はこの辞書を二つの部分で作る。前半はモデルの論理式を外側へ読む。対、グラフ、一価性、定義域、環境である。後半はモデルの内部に、射影が外側の集合になるものを作る。対と符号である。真理値は `Ω♯ ℓ`{.Agda} の零化命題である。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型であり、モジュール `Connectives`{.Agda} は一部の妥当性の主張が必要とする層化存在量化 `∃̃[ y ∶ S ] P y`{.Agda} を与える。
+本章はこの辞書を二つの部分で作る。前半はモデルの論理式を外側へ読む。対、グラフ、一価性、定義域、環境である。後半はモデルの内部に、射影が外側の集合になるものを作る。対と符号である。真理値は `Ω♯⁺ ℓ`{.Agda} の零化命題である。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型であり、モジュール `Connectives`{.Agda} は一部の妥当性の主張が必要とする層化存在量化 `∃̃[ y ∶ S ] P y`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -131,23 +131,23 @@ lookup-fst (suc i) (x ∷ γ) = lookup-fst i γ
 
 The first entry of the dictionary is the recognition of ordered pairs. Adequacy statements compare truth values, so the ambient fact has to be a truth value as well.
 
-**Definition** (`PairIs`{.Agda}) The proposition `PairIs a p`{.Agda} is the equation `a ≡ p`{.Agda} between sets of the hierarchy, as an element of `Ω♯ ℓ`{.Agda}. It is a null proposition because of `nullPath`{.Agda}.
+**Definition** (`PairIs`{.Agda}) The proposition `PairIs a p`{.Agda} is the equation `a ≡ p`{.Agda} between sets of the hierarchy, as an element of `Ω♯⁺ ℓ`{.Agda}. It is a null proposition because of `nullPath`{.Agda}.
 <!--zh-->
 ## Kuratowski 有序对
 
 词典的第一项是对有序对的识别。充分性陈述比较的是真值，所以外围的事实也必须是一个真值。
 
-**定义** (`PairIs`{.Agda}) 命题 `PairIs a p`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的等式 `a ≡ p`{.Agda}，作为 `Ω♯ ℓ`{.Agda} 的元素。由 `nullPath`{.Agda} 知它是零化命题。
+**定义** (`PairIs`{.Agda}) 命题 `PairIs a p`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的等式 `a ≡ p`{.Agda}，作为 `Ω♯⁺ ℓ`{.Agda} 的元素。由 `nullPath`{.Agda} 知它是零化命题。
 <!--ja-->
 ## Kuratowski 順序対
 
 辞書の最初の項目は、順序対の認識である。妥当性の主張は真理値を比べるので、外側の事実も真理値でなければならない。
 
-**定義** (`PairIs`{.Agda}) 命題 `PairIs a p`{.Agda} は、階層の集合の間の等式 `a ≡ p`{.Agda} を `Ω♯ ℓ`{.Agda} の要素としたものである。`nullPath`{.Agda} により零化命題である。
+**定義** (`PairIs`{.Agda}) 命題 `PairIs a p`{.Agda} は、階層の集合の間の等式 `a ≡ p`{.Agda} を `Ω♯⁺ ℓ`{.Agda} の要素としたものである。`nullPath`{.Agda} により零化命題である。
 <!--/-->
 
 ```agda
-PairIs : V♯ → V♯ → Ω♯ ℓ
+PairIs : V♯ → V♯ → Ω♯⁺ ℓ
 PairIs a p = Path♯ a p , nullPath a p
 ```
 
@@ -251,15 +251,15 @@ private
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so `hProp♯≡`{.Agda} reduces the equation to two implications, `fwd`{.Agda} and `bwd`{.Agda}. The local definitions fix their data.
+**Proof** Both sides are null propositions, so `Ω♯⁺≡`{.Agda} reduces the equation to two implications, `fwd`{.Agda} and `bwd`{.Agda}. The local definitions fix their data.
 <!--zh-->
-**证明** 两边都是零化命题，所以 `hProp♯≡`{.Agda} 把等式化为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}。局部定义固定了它们的数据。
+**证明** 两边都是零化命题，所以 `Ω♯⁺≡`{.Agda} 把等式化为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}。局部定义固定了它们的数据。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} が等式を二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させる。局所的な定義がそのデータを定める。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} が等式を二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させる。局所的な定義がそのデータを定める。
 <!--/-->
 
 ```agda
-  appTerm-adequate F x y γ = hProp♯≡ fwd bwd
+  appTerm-adequate F x y γ = Ω♯⁺≡ fwd bwd
     where
 ```
 
@@ -617,7 +617,7 @@ inDomAt-adequate : ∀ {n} (f x : Fin n) (γ : Vec S n)
 
 ```agda
 inDomAt-adequate f x γ =
-  cong (λ (P : S → Ω♯ ℓ) → ∃̃[ y ∶ S ] P y)
+  cong (λ (P : S → Ω♯⁺ ℓ) → ∃̃[ y ∶ S ] P y)
        (funExt (λ y → appAt-adequate (suc f) (suc x) zero (y ∷ γ)))
 ```
 

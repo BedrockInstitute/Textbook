@@ -12,20 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Ordinal.Linear {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Ordinal.Linear {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -35,9 +34,9 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
-open import L.Constructible {ℓ} Ω₀r using ( IsOrd )
-open import L.Ordinal {ℓ} Ω₀r using ( mem-ord )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 ```
 
 
@@ -409,13 +408,13 @@ The alternative `a ∈ᵗ B`{.Agda} contradicts `¬a∈B`{.Agda}. If `a ≡ B`{.
 <!--en-->
 ## Recap
 
-Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs no resizing of null propositions: Ω¬¬-resizing, which gives every set its small type of members, is enough.
+Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs no resizing of null propositions: Ω♯-resizing, which gives every set its small type of members, is enough.
 <!--zh-->
 ## 小结
 
-任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证不需要零化命题降级：为每个集合提供小成员类型的稳定命题宇宙降级就足够了。
+任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证不需要零化命题降级：为每个集合提供小成员类型的 Ω♯ 降级就足够了。
 <!--ja-->
 ## まとめ
 
-任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に零化命題リサイズは要らない。すべての集合に小さな成員の型を与える安定命題宇宙リサイズで足りる。
+任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に零化命題リサイズは要らない。すべての集合に小さな成員の型を与える Ω♯ リサイズで足りる。
 <!--/-->

@@ -12,20 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章确定序数在可构造层级各[层]{.term-ref #stage}中的位置：出现在某一[层]{.term-ref #stage}中的序数属于该[层]{.term-ref #stage}的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章确定序数在可构造层级各[层]{.term-ref #stage}中的位置：出现在某一[层]{.term-ref #stage}中的序数属于该[层]{.term-ref #stage}的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Ordinal.Stages {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Ordinal.Stages {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -36,15 +35,15 @@ open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-∀∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-irrefl )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; isProp∈ᵗ )
-open import V.Constructions {ℓ} Ω₀r using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
-open import L.Definability {ℓ} Ω₀r using ( module DefOf )
-open import L.Constructible {ℓ} Ω₀r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; isProp∈ᵗ )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.Constructible {ℓ} Ω♯r
   using ( IsOrd; isTransV; Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
         ; isL; Lset→isL )
-open import L.Ordinal {ℓ} Ω₀r using ( mem-ord; suc-ord )
-open import L.Ordinal.Linear {ℓ} Ω₀r using ( Tri; ord-tri )
-open import L.Rank {ℓ} Ω₀r using ( rank; rank-upper; rank-ord; rank-fix )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
 ```
 
 <!--en-->

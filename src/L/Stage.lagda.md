@@ -12,33 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为每个可构造集合指定包含它的最小[层]{.term-ref #stage}的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一[层]{.term-ref #stage}这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个可构造集合指定包含它的最小[层]{.term-ref #stage}的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一[层]{.term-ref #stage}这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Stage {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; null¬ )
+  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; null¬ )
 open import Base.Impredicativity using ( hasSize )
 open import Base.InternalClassical using ( byCasesˢ; ¬¬→∥∥♯₀; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; ∈-small )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import L.Constructible {ℓ} Ω₀r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; Lset; isL )
-open import L.Ordinal {ℓ} Ω₀r using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ω₀r using ( Tri; ord-tri )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; Lset; isL )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 ```
 
 <!--en-->
@@ -80,7 +79,7 @@ The module below fixes a property `P`{.Agda} of sets whose values are null propo
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : S → Ω♯ ℓ) where
+module _ (P : S → Ω♯⁺ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">

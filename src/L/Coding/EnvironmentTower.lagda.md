@@ -12,49 +12,49 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentTower {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.EnvironmentTower {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
+  using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
         ; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV; self∈sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Environment {ℓ} Ωr using ( env; cons )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL; prʟ; prʟ-fst; container )
-open import L.Coding.Expressions {ℓ} Ωr using
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV; self∈sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; cons )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prʟ; prʟ-fst; container )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using
   ( envSetAt; sucAtL; consAtL; consAtL-adequate; numL; i0; i1; i2; i3; sh; i4; i5 )
-open import L.Coding.Quantification {ℓ} Ωr using
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using
   ( pr-out; pr-in; down; suc-out; suc-in; sndEx; bothEx; bothAll; sndEx-out; bothEx-out; bothAll-in; fillSnd; fillBoth; useBoth )
-open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in; envSet-out; envS; Ix )
-open import L.Coding.EnvironmentAgreement {ℓ} Ωr using ( module Ambient; module AmbientHolds )
-open import L.Recursion {ℓ} Ωr using ( smallDom )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( extensionalL )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ; ω-specL )
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet; envSet-in; envSet-out; envS; Ix )
+open import L.Coding.EnvironmentAgreement {ℓ} Ω♯⁺r using ( module Ambient; module AmbientHolds )
+open import L.Recursion {ℓ} Ω♯⁺r using ( smallDom )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( extensionalL )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ; ω-specL )
 ```
 
 <!--en-->
@@ -418,17 +418,17 @@ To prove `Eq`{.Agda}, we open the agreement module `Ambient`{.Agda} at the four-
 ```
 
 <!--en-->
-Extensionality inside the constructible universe, `extensionalL`{.Agda}, turns two sets with the same members into an equation. The pair of implications `into`{.Agda} and `outof`{.Agda} becomes an equation of membership truth values by `hProp♯≡`{.Agda}, which is what `extensionalL`{.Agda} asks for.
+Extensionality inside the constructible universe, `extensionalL`{.Agda}, turns two sets with the same members into an equation. The pair of implications `into`{.Agda} and `outof`{.Agda} becomes an equation of membership truth values by `Ω♯⁺≡`{.Agda}, which is what `extensionalL`{.Agda} asks for.
 <!--zh-->
-可构造宇宙内部的外延性 `extensionalL`{.Agda} 把成员相同的两个集合变成等式。蕴涵对 `into`{.Agda} 与 `outof`{.Agda} 经 `hProp♯≡`{.Agda} 变成成员关系真值之间的等式，这正是 `extensionalL`{.Agda} 所要求的。
+可构造宇宙内部的外延性 `extensionalL`{.Agda} 把成员相同的两个集合变成等式。蕴涵对 `into`{.Agda} 与 `outof`{.Agda} 经 `Ω♯⁺≡`{.Agda} 变成成员关系真值之间的等式，这正是 `extensionalL`{.Agda} 所要求的。
 <!--ja-->
-構成可能宇宙内部の外延性 `extensionalL`{.Agda} は、同じ要素をもつ二つの集合を等式にする。含意の対 `into`{.Agda} と `outof`{.Agda} は `hProp♯≡`{.Agda} によって所属の真理値の間の等式になり、これが `extensionalL`{.Agda} の求めるものである。
+構成可能宇宙内部の外延性 `extensionalL`{.Agda} は、同じ要素をもつ二つの集合を等式にする。含意の対 `into`{.Agda} と `outof`{.Agda} は `Ω♯⁺≡`{.Agda} によって所属の真理値の間の等式になり、これが `extensionalL`{.Agda} の求めるものである。
 <!--/-->
 
 ```agda
             Eq : F .fst ≡ (envSet W (lower k)) .fst
             Eq = cong (λ p → p .fst) (extensionalL {a = F} {b = envSet W (lower k)}
-              (λ z → hProp♯≡ (Am.into z) (Am.outof z)))
+              (λ z → Ω♯⁺≡ (Am.into z) (Am.outof z)))
 ```
 
 </div>

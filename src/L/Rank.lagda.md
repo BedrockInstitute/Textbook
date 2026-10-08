@@ -12,31 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Rank {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Rank {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; ∣_∣♯; rec♯; hProp♯≡ )
+open import Base.DoubleNegationSheaf using ( isNull; ∣_∣♯; rec♯; Ω♯⁺≡ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ω₀r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; self∈sucV )
-open import L.Constructible {ℓ} Ω₀r using ( IsOrd; IsOrdₚ; nullIsOrd )
-open import L.Ordinal {ℓ} Ω₀r using ( suc-ord; setUnion-ord; mem-ord )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; self∈sucV )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; setUnion-ord; mem-ord )
 ```
 
 <!--en-->
@@ -59,11 +58,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-**Definition** (`rankStep`{.Agda}) A set `x`{.Agda} is presented by a type `⟪ x ⟫`{.Agda} of its elements at level `ℓ`{.Agda}, with an embedding `⟪ x ⟫↪`{.Agda} into the hierarchy. This presentation is where Ω♯-resizing enters. Given a function `rec`{.Agda} that assigns a value to every element of `x`{.Agda}, the step replaces each element by the successor of its value and takes the union `⋃ᶠ`{.Agda} of the resulting family over `⟪ x ⟫`{.Agda}.
+**Definition** (`rankStep`{.Agda}) A set `x`{.Agda} is presented by a type `⟪ x ⟫`{.Agda} of its elements at level `ℓ`{.Agda}, with an embedding `⟪ x ⟫↪`{.Agda} into the hierarchy. This presentation is where Ω♯⁺-resizing enters. Given a function `rec`{.Agda} that assigns a value to every element of `x`{.Agda}, the step replaces each element by the successor of its value and takes the union `⋃ᶠ`{.Agda} of the resulting family over `⟪ x ⟫`{.Agda}.
 <!--zh-->
-**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由等级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。层化命题宇宙降级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
+**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由等级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。Ω♯⁺ 降级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
 <!--ja-->
-**定義** (`rankStep`{.Agda}) 集合 `x`{.Agda} はレベル `ℓ`{.Agda} の要素の型 `⟪ x ⟫`{.Agda} で提示され、累積階層への埋め込み `⟪ x ⟫↪`{.Agda} をもつ。層化命題宇宙リサイズが働くのはこの提示においてである。`x`{.Agda} の各要素に値を割り当てる関数 `rec`{.Agda} が与えられたとき、このステップは各要素をその値の後者に置き換え、得られた族の `⟪ x ⟫`{.Agda} 上の和集合 `⋃ᶠ`{.Agda} をとる。
+**定義** (`rankStep`{.Agda}) 集合 `x`{.Agda} はレベル `ℓ`{.Agda} の要素の型 `⟪ x ⟫`{.Agda} で提示され、累積階層への埋め込み `⟪ x ⟫↪`{.Agda} をもつ。Ω♯⁺ リサイズが働くのはこの提示においてである。`x`{.Agda} の各要素に値を割り当てる関数 `rec`{.Agda} が与えられたとき、このステップは各要素をその値の後者に置き換え、得られた族の `⟪ x ⟫`{.Agda} 上の和集合 `⋃ᶠ`{.Agda} をとる。
 <!--/-->
 
 ```agda
@@ -337,15 +336,15 @@ In the inductive step, we may assume `rank y ≡ y`{.Agda} for every element `y`
 ```
 
 <!--en-->
-Let `A`{.Agda} be an ordinal. By `extensionalV`{.Agda} it suffices to show, for each `x`{.Agda}, that the truth values of `x ∈ˢ rank A`{.Agda} and `x ∈ˢ A`{.Agda} are equal. For null truth values, logical equivalence is enough, by `hProp♯≡`{.Agda}. The two implications are `toA`{.Agda} and `fromA`{.Agda}.
+Let `A`{.Agda} be an ordinal. By `extensionalV`{.Agda} it suffices to show, for each `x`{.Agda}, that the truth values of `x ∈ˢ rank A`{.Agda} and `x ∈ˢ A`{.Agda} are equal. For null truth values, logical equivalence is enough, by `Ω♯⁺≡`{.Agda}. The two implications are `toA`{.Agda} and `fromA`{.Agda}.
 <!--zh-->
-设 `A`{.Agda} 是序数。由 `extensionalV`{.Agda}，只需对每个 `x`{.Agda} 证明 `x ∈ˢ rank A`{.Agda} 与 `x ∈ˢ A`{.Agda} 的真值相等。对零化命题的真值，逻辑等价就够了，这是 `hProp♯≡`{.Agda}。两个方向分别是 `toA`{.Agda} 与 `fromA`{.Agda}。
+设 `A`{.Agda} 是序数。由 `extensionalV`{.Agda}，只需对每个 `x`{.Agda} 证明 `x ∈ˢ rank A`{.Agda} 与 `x ∈ˢ A`{.Agda} 的真值相等。对零化命题的真值，逻辑等价就够了，这是 `Ω♯⁺≡`{.Agda}。两个方向分别是 `toA`{.Agda} 与 `fromA`{.Agda}。
 <!--ja-->
-`A`{.Agda} を順序数とする。`extensionalV`{.Agda} により、各 `x`{.Agda} について `x ∈ˢ rank A`{.Agda} と `x ∈ˢ A`{.Agda} の真理値が等しいことを示せば十分である。零化命題の真理値については、`hProp♯≡`{.Agda} により論理的同値で足りる。二つの含意が `toA`{.Agda} と `fromA`{.Agda} である。
+`A`{.Agda} を順序数とする。`extensionalV`{.Agda} により、各 `x`{.Agda} について `x ∈ˢ rank A`{.Agda} と `x ∈ˢ A`{.Agda} の真理値が等しいことを示せば十分である。零化命題の真理値については、`Ω♯⁺≡`{.Agda} により論理的同値で足りる。二つの含意が `toA`{.Agda} と `fromA`{.Agda} である。
 <!--/-->
 
 ```agda
-  step A IH ordA = extensionalV (λ x → hProp♯≡ (toA x) (fromA x))
+  step A IH ordA = extensionalV (λ x → Ω♯⁺≡ (toA x) (fromA x))
     where
 ```
 

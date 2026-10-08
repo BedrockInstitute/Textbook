@@ -12,35 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯r→Ω₀r; ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a definition given by a function of the metatheory (`Definition`{.Agda}) and a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a definition given by a function of the metatheory (`Definition`{.Agda}) and a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理由元理论中的函数给出的定义 (`Definition`{.Agda}) 和以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理由元理论中的函数给出的定义 (`Definition`{.Agda}) 和以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。メタ理論の関数で与えられる定義 (`Definition`{.Agda}) と、小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。メタ理論の関数で与えられる定義 (`Definition`{.Agda}) と、小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Recursion {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Recursion {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives )
+  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives )
 open import Base.InternalClassical using ( extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( boundingOrd )
-open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
-open import L.Axioms.Full {ℓ} Ωr using ( hasReplacementL )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( boundingOrd )
+open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasReplacementL )
 ```
 
 <!--en-->
@@ -64,11 +64,11 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-A [class]{.term-ref #class} of `L` is a function `S → Ω♯ ℓ`{.Agda}. The module `ModelL`{.Agda} provides `SetOf`{.Agda}: for a class `Q`{.Agda}, an element of `SetOf Q`{.Agda} is a constructible set together with the equality of its membership truth values with `Q`{.Agda}, that is, a set whose members are exactly the elements of the class. Replacement will return its values in this form.
+A [class]{.term-ref #class} of `L` is a function `S → Ω♯⁺ ℓ`{.Agda}. The module `ModelL`{.Agda} provides `SetOf`{.Agda}: for a class `Q`{.Agda}, an element of `SetOf Q`{.Agda} is a constructible set together with the equality of its membership truth values with `Q`{.Agda}, that is, a set whose members are exactly the elements of the class. Replacement will return its values in this form.
 <!--zh-->
-`L` 的[类]{.term-ref #class}是函数 `S → Ω♯ ℓ`{.Agda}。模块 `ModelL`{.Agda} 提供 `SetOf`{.Agda}：对类 `Q`{.Agda}，`SetOf Q`{.Agda} 的元素是一个可构造集合，连同它的成员关系真值与 `Q`{.Agda} 相等的证明，也就是成员恰为该类元素的集合。替换将以这种形式返回取值。
+`L` 的[类]{.term-ref #class}是函数 `S → Ω♯⁺ ℓ`{.Agda}。模块 `ModelL`{.Agda} 提供 `SetOf`{.Agda}：对类 `Q`{.Agda}，`SetOf Q`{.Agda} 的元素是一个可构造集合，连同它的成员关系真值与 `Q`{.Agda} 相等的证明，也就是成员恰为该类元素的集合。替换将以这种形式返回取值。
 <!--ja-->
-`L` の[クラス]{.term-ref #class}は関数 `S → Ω♯ ℓ`{.Agda} である。モジュール `ModelL`{.Agda} は `SetOf`{.Agda} を与える。クラス `Q`{.Agda} に対して `SetOf Q`{.Agda} の要素は、構成可能集合と、その帰属の真理値が `Q`{.Agda} に等しいことの証明の組であり、要素がちょうどそのクラスの元である集合にほかならない。置換は値をこの形で返す。
+`L` の[クラス]{.term-ref #class}は関数 `S → Ω♯⁺ ℓ`{.Agda} である。モジュール `ModelL`{.Agda} は `SetOf`{.Agda} を与える。クラス `Q`{.Agda} に対して `SetOf Q`{.Agda} の要素は、構成可能集合と、その帰属の真理値が `Q`{.Agda} に等しいことの証明の組であり、要素がちょうどそのクラスの元である集合にほかならない。置換は値をこの形で返す。
 <!--/-->
 
 ```agda
@@ -241,7 +241,7 @@ The class `Image`{.Agda} is private, since users need only the set that realizes
 
 ```agda
   private
-    Image : S → Ω♯ ℓ
+    Image : S → Ω♯⁺ ℓ
     Image y = ∃̃[ x ∶ S ] (x ∈ˢ dom) ∧̃ ((y ∷ x ∷ []) ⊨ graph)
 ```
 

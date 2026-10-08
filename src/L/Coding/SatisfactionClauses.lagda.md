@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter writes `tableAt`{.Agda}, a bounded formula stating that a candidate table of keys and values obeys the ten constructor clauses of satisfaction together with conditions on its domain, and shows with `Δ₀-tableAt`{.Agda} that it is bounded. The formula says only what a table must satisfy; it asserts neither that such a table exists nor that it is unique. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes `tableAt`{.Agda}, a bounded formula stating that a candidate table of keys and values obeys the ten constructor clauses of satisfaction together with conditions on its domain, and shows with `Δ₀-tableAt`{.Agda} that it is bounded. The formula says only what a table must satisfy; it asserts neither that such a table exists nor that it is unique. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出 `tableAt`{.Agda}，这是一条有界公式，说由键与取值构成的候选表服从满足关系的十条构造子子句以及关于其定义域的条件，并用 `Δ₀-tableAt`{.Agda} 证明它是有界的。该公式只陈述表必须满足的条件，既不断言这样的表存在，也不断言它唯一。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `tableAt`{.Agda}，这是一条有界公式，说由键与取值构成的候选表服从满足关系的十条构造子子句以及关于其定义域的条件，并用 `Δ₀-tableAt`{.Agda} 证明它是有界的。该公式只陈述表必须满足的条件，既不断言这样的表存在，也不断言它唯一。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有界な論理式 `tableAt`{.Agda} を書き下す。これは、鍵と値からなる候補の表が、充足関係の十個の構成子の節と、その定義域についての条件に従うことを述べるものであり、`Δ₀-tableAt`{.Agda} によってそれが有界であることを示す。この式は表が満たすべき条件を述べるだけであり、そのような表が存在することも、一意であることも主張しない。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `tableAt`{.Agda} を書き下す。これは、鍵と値からなる候補の表が、充足関係の十個の構成子の節と、その定義域についての条件に従うことを述べるものであり、`Δ₀-tableAt`{.Agda} によってそれが有界であることを示す。この式は表が満たすべき条件を述べるだけであり、そのような表が存在することも、一意であることも主張しない。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionClauses {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.SatisfactionClauses {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
@@ -32,12 +32,12 @@ open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL )
-open import L.Coding.Expressions {ℓ} Ωr using
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
-open import L.Coding.Quantification {ℓ} Ωr using
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using
   ( f0; f1; i12; i14; i16; i17; i19; sndEx; sndAll; bothEx; bothAll; bigAnd )
 ```
 

@@ -12,25 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一[层]{.term-ref #stage}的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一[层]{.term-ref #stage}的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Axioms.Basic {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Axioms.Basic {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepHProp♯; glueSheaf; glueSheaf-β
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β
         ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∈̇_; _∨̇_; ⊤̇; ⊥̇; ∃̇∈ )
@@ -39,16 +38,16 @@ open import FOL.ZFStructure
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; extensionalV; ∈-induction )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
-open import V.Constructions {ℓ} Ω₀r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; self∈sucV; sett-out; pair-singleton )
-open import V.Coding {ℓ} Ω₀r using ( pr )
-open import L.Definability {ℓ} Ω₀r using ( module DefOf )
-open import L.Constructible {ℓ} Ω₀r
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-trans
         ; 𝒟ₒ; 𝒟ₒ-intro; Lset-in; Lset-out; Lset⊆𝒟ₒ
         ; Lset-mono; Lset→isL )
-open import L.Ordinal {ℓ} Ω₀r using ( ∅-ord; suc-ord; bound2 )
+open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; suc-ord; bound2 )
 ```
 
 <!--en-->
@@ -712,16 +711,16 @@ extensionalL {a} {b} h =
 ```
 
 <!--en-->
-For null truth values, logical equivalence is enough, by `hProp♯≡`{.Agda}, so `vwise`{.Agda} is given by the two implications `fwd`{.Agda} and `bwd`{.Agda}.
+For null truth values, logical equivalence is enough, by `Ω♯⁺≡`{.Agda}, so `vwise`{.Agda} is given by the two implications `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-对零化命题的真值，逻辑等价就够了，这是 `hProp♯≡`{.Agda}，所以 `vwise`{.Agda} 由两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda} 给出。
+对零化命题的真值，逻辑等价就够了，这是 `Ω♯⁺≡`{.Agda}，所以 `vwise`{.Agda} 由两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda} 给出。
 <!--ja-->
-零化命題の真理値については、`hProp♯≡`{.Agda} により論理的同値で足りるので、`vwise`{.Agda} は二つの含意 `fwd`{.Agda} と `bwd`{.Agda} で与えられる。
+零化命題の真理値については、`Ω♯⁺≡`{.Agda} により論理的同値で足りるので、`vwise`{.Agda} は二つの含意 `fwd`{.Agda} と `bwd`{.Agda} で与えられる。
 <!--/-->
 
 ```agda
   vwise : (v : V♯) → (v ∈ a .fst) ≡ (v ∈ b .fst)
-  vwise v = hProp♯≡ fwd bwd
+  vwise v = Ω♯⁺≡ fwd bwd
     where
 ```
 
@@ -826,7 +825,7 @@ The existence axioms are stated as unique existence, `isContr (SetOf Q)`{.Agda}.
 <!--/-->
 
 ```agda
-uniqueL : (Q : S → Ω♯ ℓ) → SetOf Q → isContr (SetOf Q)
+uniqueL : (Q : S → Ω♯⁺ ℓ) → SetOf Q → isContr (SetOf Q)
 uniqueL = setOf-unique extensionalL
 ```
 
@@ -840,7 +839,7 @@ uniqueL = setOf-unique extensionalL
 
 ```agda
 private
-  isPropSetOf : (Q : S → Ω♯ ℓ) → isProp (SetOf Q)
+  isPropSetOf : (Q : S → Ω♯⁺ ℓ) → isProp (SetOf Q)
   isPropSetOf Q u v = uniqueL Q u .snd v
 ```
 
@@ -853,7 +852,7 @@ private
 <!--/-->
 
 ```agda
-  nullSetOf : (Q : S → Ω♯ ℓ) → isNull ℓ (SetOf Q , isPropSetOf Q)
+  nullSetOf : (Q : S → Ω♯⁺ ℓ) → isNull ℓ (SetOf Q , isPropSetOf Q)
 ```
 
 <!--en-->
@@ -900,16 +899,16 @@ At each point `p`{.Agda}, the glued set equals `g p`{.Agda}, by `glueSheaf-β`{.
 ```
 
 <!--en-->
-To see that `v`{.Agda} realizes `Q`{.Agda}, we compare the truth values of `x ∈ v`{.Agda} and `Q x`{.Agda}. Both are null, so by `sepHProp♯`{.Agda} it suffices to compare them at each point of `P`{.Agda}, where `v`{.Agda} is `g p`{.Agda} and the realizer at `p`{.Agda} provides the equation.
+To see that `v`{.Agda} realizes `Q`{.Agda}, we compare the truth values of `x ∈ v`{.Agda} and `Q x`{.Agda}. Both are null, so by `sepΩ♯[]`{.Agda} it suffices to compare them at each point of `P`{.Agda}, where `v`{.Agda} is `g p`{.Agda} and the realizer at `p`{.Agda} provides the equation.
 <!--zh-->
-要看出 `v`{.Agda} 实现 `Q`{.Agda}，我们比较 `x ∈ v`{.Agda} 与 `Q x`{.Agda} 的真值。二者都是零化的，所以由 `sepHProp♯`{.Agda}，只需在 `P`{.Agda} 的每一点比较它们，在那里 `v`{.Agda} 就是 `g p`{.Agda}，而 `p`{.Agda} 处的实现者提供了这个等式。
+要看出 `v`{.Agda} 实现 `Q`{.Agda}，我们比较 `x ∈ v`{.Agda} 与 `Q x`{.Agda} 的真值。二者都是零化的，所以由 `sepΩ♯[]`{.Agda}，只需在 `P`{.Agda} 的每一点比较它们，在那里 `v`{.Agda} 就是 `g p`{.Agda}，而 `p`{.Agda} 处的实现者提供了这个等式。
 <!--ja-->
-`v`{.Agda} が `Q`{.Agda} を実現することを見るには、`x ∈ v`{.Agda} と `Q x`{.Agda} の真理値を比べる。どちらも零化的なので、`sepHProp♯`{.Agda} により `P`{.Agda} の各点で比べれば十分であり、そこでは `v`{.Agda} は `g p`{.Agda} で、`p`{.Agda} での実現者が等式を与える。
+`v`{.Agda} が `Q`{.Agda} を実現することを見るには、`x ∈ v`{.Agda} と `Q x`{.Agda} の真理値を比べる。どちらも零化的なので、`sepΩ♯[]`{.Agda} により `P`{.Agda} の各点で比べれば十分であり、そこでは `v`{.Agda} は `g p`{.Agda} で、`p`{.Agda} での実現者が等式を与える。
 <!--/-->
 
 ```agda
     spec : (x : S) → (x .fst ∈ v) ≡ Q x
-    spec x = sepHProp♯ P d (x .fst ∈ v) (Q x) λ p →
+    spec x = sepΩ♯[] P d (x .fst ∈ v) (Q x) λ p →
       cong (λ w → x .fst ∈ w) (vp p) ∙ f p .snd x
 ```
 
@@ -922,23 +921,23 @@ To see that `v`{.Agda} realizes `Q`{.Agda}, we compare the truth values of `x �
 <!--/-->
 
 ```agda
-mere→uniqueL : (Q : S → Ω♯ ℓ) → ∥ SetOf Q ∥♯[ ℓ ] → isContr (SetOf Q)
+mere→uniqueL : (Q : S → Ω♯⁺ ℓ) → ∥ SetOf Q ∥♯[ ℓ ] → isContr (SetOf Q)
 mere→uniqueL Q t = uniqueL Q (rec♯ (SetOf Q , isPropSetOf Q) (nullSetOf Q) (λ s → s) t)
 ```
 
 <!--en-->
-**Lemma** (`realizeL`{.Agda}) A set `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, given by the two implications, makes `SetOf Q`{.Agda} contractible. The two implications give the equality of truth values by `hProp♯≡`{.Agda}.
+**Lemma** (`realizeL`{.Agda}) A set `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, given by the two implications, makes `SetOf Q`{.Agda} contractible. The two implications give the equality of truth values by `Ω♯⁺≡`{.Agda}.
 <!--zh-->
-**引理** (`realizeL`{.Agda}) 若集合 `b`{.Agda} 的元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}，并由两个蕴涵给出，则 `SetOf Q`{.Agda} 可缩。两个蕴涵由 `hProp♯≡`{.Agda} 给出真值的相等。
+**引理** (`realizeL`{.Agda}) 若集合 `b`{.Agda} 的元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}，并由两个蕴涵给出，则 `SetOf Q`{.Agda} 可缩。两个蕴涵由 `Ω♯⁺≡`{.Agda} 给出真值的相等。
 <!--ja-->
-**補題** (`realizeL`{.Agda}) 要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} が二つの含意で与えられるなら、`SetOf Q`{.Agda} は可縮である。二つの含意は `hProp♯≡`{.Agda} により真理値の等式を与える。
+**補題** (`realizeL`{.Agda}) 要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} が二つの含意で与えられるなら、`SetOf Q`{.Agda} は可縮である。二つの含意は `Ω♯⁺≡`{.Agda} により真理値の等式を与える。
 <!--/-->
 
 ```agda
-realizeL : (Q : S → Ω♯ ℓ) (b : S)
+realizeL : (Q : S → Ω♯⁺ ℓ) (b : S)
          → ((x : S) → x LT.∈ᵗ b → ⟨ Q x ⟩♯) → ((x : S) → ⟨ Q x ⟩♯ → x LT.∈ᵗ b)
          → isContr (SetOf Q)
-realizeL Q b to from = uniqueL Q (b , λ x → hProp♯≡ (to x) (from x))
+realizeL Q b to from = uniqueL Q (b , λ x → Ω♯⁺≡ (to x) (from x))
 ```
 
 <!--en-->
@@ -1283,7 +1282,7 @@ module PairOf (a b : S) where
 <!--/-->
 
 ```agda
-  Q : S → Ω♯ ℓ
+  Q : S → Ω♯⁺ ℓ
   Q x = (x ≈ˢ a) ∨̃ (x ≈ˢ b)
 ```
 
@@ -1301,15 +1300,15 @@ module PairOf (a b : S) where
 ```
 
 <!--en-->
-**Proof** The realizer is the pair `pairElt`{.Agda} of the underlying sets. Its specification at each `z`{.Agda} is the equivalence of membership in a pair with the disjunction, given by `pair→`{.Agda} and `pair←`{.Agda}, which `hProp♯≡`{.Agda} turns into an equality of truth values.
+**Proof** The realizer is the pair `pairElt`{.Agda} of the underlying sets. Its specification at each `z`{.Agda} is the equivalence of membership in a pair with the disjunction, given by `pair→`{.Agda} and `pair←`{.Agda}, which `Ω♯⁺≡`{.Agda} turns into an equality of truth values.
 <!--zh-->
-**证明** 实现者是[底层]{.gloss}集合的配对 `pairElt`{.Agda}。它在每个 `z`{.Agda} 处的规格，是「属于配对」与析取的等价，由 `pair→`{.Agda} 与 `pair←`{.Agda} 给出，`hProp♯≡`{.Agda} 把它变成真值的相等。
+**证明** 实现者是[底层]{.gloss}集合的配对 `pairElt`{.Agda}。它在每个 `z`{.Agda} 处的规格，是「属于配对」与析取的等价，由 `pair→`{.Agda} 与 `pair←`{.Agda} 给出，`Ω♯⁺≡`{.Agda} 把它变成真值的相等。
 <!--ja-->
-**証明** 実現者は基礎にある集合の対 `pairElt`{.Agda} である。各 `z`{.Agda} での仕様は、対への所属と論理和の同値であり、`pair→`{.Agda} と `pair←`{.Agda} で与えられ、`hProp♯≡`{.Agda} がそれを真理値の等式に変える。
+**証明** 実現者は基礎にある集合の対 `pairElt`{.Agda} である。各 `z`{.Agda} での仕様は、対への所属と論理和の同値であり、`pair→`{.Agda} と `pair←`{.Agda} で与えられ、`Ω♯⁺≡`{.Agda} がそれを真理値の等式に変える。
 <!--/-->
 
 ```agda
-  mkPair σ oσ fa∈ fb∈ = pairElt , (λ z → hProp♯≡ pair→ pair←)
+  mkPair σ oσ fa∈ fb∈ = pairElt , (λ z → Ω♯⁺≡ pair→ pair←)
     where
 ```
 
@@ -1397,7 +1396,7 @@ module UnionOf (a : S) where
 <!--/-->
 
 ```agda
-  Q : S → Ω♯ ℓ
+  Q : S → Ω♯⁺ ℓ
   Q x = ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)
 ```
 
@@ -1626,16 +1625,16 @@ So the union is constructible by `𝒟ₒ→isL`{.Agda}, and is an element of `S
 ```
 
 <!--en-->
-It remains to check that this element realizes `Q`{.Agda}: for each `z`{.Agda}, the truth values of `z ∈ˢ unionElt`{.Agda} and `Q z`{.Agda} are equal. By `hProp♯≡`{.Agda}, it suffices to prove the two implications.
+It remains to check that this element realizes `Q`{.Agda}: for each `z`{.Agda}, the truth values of `z ∈ˢ unionElt`{.Agda} and `Q z`{.Agda} are equal. By `Ω♯⁺≡`{.Agda}, it suffices to prove the two implications.
 <!--zh-->
-剩下要检验这个元素实现 `Q`{.Agda}：对每个 `z`{.Agda}，`z ∈ˢ unionElt`{.Agda} 与 `Q z`{.Agda} 的真值相等。由 `hProp♯≡`{.Agda}，只需证明两个蕴涵。
+剩下要检验这个元素实现 `Q`{.Agda}：对每个 `z`{.Agda}，`z ∈ˢ unionElt`{.Agda} 与 `Q z`{.Agda} 的真值相等。由 `Ω♯⁺≡`{.Agda}，只需证明两个蕴涵。
 <!--ja-->
-残るのは、この要素が `Q`{.Agda} を実現することの確認、すなわち各 `z`{.Agda} について `z ∈ˢ unionElt`{.Agda} と `Q z`{.Agda} の真理値が等しいことである。`hProp♯≡`{.Agda} により、二つの含意を示せば十分である。
+残るのは、この要素が `Q`{.Agda} を実現することの確認、すなわち各 `z`{.Agda} について `z ∈ˢ unionElt`{.Agda} と `Q z`{.Agda} の真理値が等しいことである。`Ω♯⁺≡`{.Agda} により、二つの含意を示せば十分である。
 <!--/-->
 
 ```agda
     spec : (z : S) → (z ∈ˢ unionElt) ≡ Q z
-    spec z = hProp♯≡ fwd bwd
+    spec z = Ω♯⁺≡ fwd bwd
       where
 ```
 

@@ -366,9 +366,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Case distinction into sheaves, the universe of sheaves, internal excluded middle under null resizing, and Ω♯-resizing",
-        "zh": "分情形落到层上、层宇宙、零化命题降级下的内部排中律，以及层化命题宇宙降级",
-        "ja": "層への場合分け、層の宇宙、零化命題リサイズのもとでの内部排中律、層化命題宇宙リサイズ"
+        "en": "Case distinction into sheaves, the universe of sheaves, internal excluded middle under null resizing, and Ω♯⁺-resizing",
+        "zh": "分情形落到层上、层宇宙、零化命题降级下的内部排中律，以及 Ω♯⁺ 降级",
+        "ja": "層への場合分け、層の宇宙、零化命題リサイズのもとでの内部排中律、Ω♯⁺ リサイズ"
       },
       "human_reviewed": false
     },
@@ -717,7 +717,7 @@
     {
       "id": "V.Constructions",
       "title": {
-        "en": "Set constructions in the sheaf hierarchy",
+        "en": "Set constructions in the cumulative hierarchy",
         "zh": "累积层级中的集合构造",
         "ja": "累積階層における集合の構成"
       },

@@ -12,32 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Axioms.Infinity {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Axioms.Infinity {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( Ω♯; hProp♯≡; ∣_∣♯; map♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯⁺≡; ∣_∣♯; map♯; module Connectives )
 import FOL.ZFModel
 open import FOL.ZFStructure using ( ZFStructure )
-open import V.Constructions {ℓ} Ω₀r using ( sucV; ω; ω→; ω← )
-open import L.Constructible {ℓ} Ω₀r using ( 𝒮ʟ; isL )
-open import L.Ordinal {ℓ} Ω₀r using ( suc-ord; ω-ord )
-open import L.Ordinal.Stages {ℓ} Ω₀r using ( ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} Ω₀r using ( uniqueL )
-open import L.Axioms.Numerals {ℓ} Ω₀r using ( numeralL; numeralL-fst )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; ω; ω→; ω← )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( uniqueL )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 ```
 
 <!--en-->
@@ -120,16 +119,16 @@ The class to be realized contains the sets that equal some numeral of `L`. It is
 <!--/-->
 
 ```agda
-isNumeralL : S → Ω♯ ℓ
+isNumeralL : S → Ω♯⁺ ℓ
 isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL (lower n)
 ```
 
 <!--en-->
-**Lemma** (`ω-specL`{.Agda}) For every constructible set `x`{.Agda}, membership in `ωʟ`{.Agda} equals the proposition `isNumeralL x`{.Agda}. Since both sides are null propositions, an equation between them follows from a pair of implications, by `hProp♯≡`{.Agda}.
+**Lemma** (`ω-specL`{.Agda}) For every constructible set `x`{.Agda}, membership in `ωʟ`{.Agda} equals the proposition `isNumeralL x`{.Agda}. Since both sides are null propositions, an equation between them follows from a pair of implications, by `Ω♯⁺≡`{.Agda}.
 <!--zh-->
-**引理** (`ω-specL`{.Agda}) 对每个可构造集合 `x`{.Agda}，属于 `ωʟ`{.Agda} 与命题 `isNumeralL x`{.Agda} 相等。两边都是零化命题，所以由 `hProp♯≡`{.Agda}，一对蕴含就给出它们之间的等式。
+**引理** (`ω-specL`{.Agda}) 对每个可构造集合 `x`{.Agda}，属于 `ωʟ`{.Agda} 与命题 `isNumeralL x`{.Agda} 相等。两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，一对蕴含就给出它们之间的等式。
 <!--ja-->
-**補題** (`ω-specL`{.Agda}) すべての構成可能集合 `x`{.Agda} について、`ωʟ`{.Agda} への所属は命題 `isNumeralL x`{.Agda} に等しい。両辺は零化命題なので、`hProp♯≡`{.Agda} により、一対の含意から両者の間の等式が得られる。
+**補題** (`ω-specL`{.Agda}) すべての構成可能集合 `x`{.Agda} について、`ωʟ`{.Agda} への所属は命題 `isNumeralL x`{.Agda} に等しい。両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、一対の含意から両者の間の等式が得られる。
 <!--/-->
 
 ```agda
@@ -145,7 +144,7 @@ isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL
 <!--/-->
 
 ```agda
-ω-specL x = hProp♯≡
+ω-specL x = Ω♯⁺≡
   (λ h → map♯ (λ t → lift (t .fst) , (t .snd ∙ sym (numeralL-fst (t .fst)))) (ω→ h))
   (λ h → ω← (map♯ (λ t → lower (t .fst) , (t .snd ∙ numeralL-fst (lower (t .fst)))) h))
 ```

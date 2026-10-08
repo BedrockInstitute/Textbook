@@ -836,42 +836,56 @@ zh = "命题降级"
 ja = "命題リサイズ"
 introduced_in = "Base.Impredicativity"
 matching = "auto"
-recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative at a chosen universe level."
-recap_zh = "命题降级为每个命题在指定宇宙等级选取一个类型等价的代表。"
-recap_ja = "命題リサイズは、各命題を指定した宇宙レベルにある型同値な代表で置き換える。"
+recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative one universe level down."
+recap_zh = "命题降级为每个命题在低一个宇宙等级中选取一个类型等价的代表。"
+recap_ja = "命題リサイズは、各命題を一つ下の宇宙レベルにある型同値な代表で置き換える。"
 avoid = ["zh:换级", "zh:命题降层", "zh:命题降成"]
-notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged."
+notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级)."
 
 [[term]]
 category = "Type theory"
 id = "proposition-universe-resizing"
 audience = "reader"
-en = "Ω-resizing"
-zh = "命题宇宙降级"
-ja = "命題宇宙リサイズ"
+en = "Ω⁺-resizing"
+zh = "Ω⁺ 降级"
+ja = "Ω⁺ リサイズ"
 introduced_in = "Base.Impredicativity"
 matching = "auto"
-forms_en = ["proposition-universe resizing"]
-recap_en = "Ω-resizing presents an entire proposition universe by a type in a chosen universe level."
-recap_zh = "命题宇宙降级用指定宇宙等级中的一个类型呈现整个命题宇宙。"
-recap_ja = "命題宇宙リサイズは、命題宇宙全体を指定した宇宙レベルの型で提示する。"
-avoid = ["zh:命题宇宙换级"]
-notes = "Owner ruling 2026-09-16: this is the reader-facing name of ΩResizing."
+recap_en = "Ω⁺-resizing presents the proposition universe `hProp (ℓ-suc ℓ)`{.Agda} by a type at level `ℓ`{.Agda}. It is equivalent to propositional resizing together with Ω-resizing."
+recap_zh = "Ω⁺ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现命题宇宙 `hProp (ℓ-suc ℓ)`{.Agda}。它等价于命题降级与 Ω 降级之合取。"
+recap_ja = "Ω⁺ リサイズは、命題宇宙 `hProp (ℓ-suc ℓ)`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。命題リサイズと Ω リサイズを合わせたものと同値である。"
+avoid = ["zh:命题宇宙换级", "zh:命题宇宙降级", "ja:命題宇宙リサイズ"]
+notes = "Owner ruling 2026-09-16: this was the reader-facing name of the two-level ΩResizing. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the id is kept and its renderings are retargeted to Ω⁺-resizing, the code name Ω⁺Resizing ℓ (hProp (ℓ-suc ℓ) is small at ℓ); this is de Jong and Escardó's Ω-Resizing (https://arxiv.org/abs/2111.00482 , Definition 2.4). The same-level principle is the separate entry omega-resizing. The retired zh/ja renderings 命题宇宙降级 / 命題宇宙リサイズ and the en form proposition-universe resizing are historical; zh and ja now use the symbol, Ω⁺ 降级 / Ω⁺ リサイズ."
+
+[[term]]
+category = "Type theory"
+id = "omega-resizing"
+audience = "reader"
+en = "Ω-resizing"
+zh = "Ω 降级"
+ja = "Ω リサイズ"
+introduced_in = "Base.Impredicativity"
+matching = "auto"
+recap_en = "Ω-resizing says that the proposition universe `hProp ℓ`{.Agda} is equivalent to a type at its own level `ℓ`{.Agda}."
+recap_zh = "Ω 降级说命题宇宙 `hProp ℓ`{.Agda} 等价于其自身等级 `ℓ`{.Agda} 上的一个类型。"
+recap_ja = "Ω リサイズは、命題宇宙 `hProp ℓ`{.Agda} がそれ自身のレベル `ℓ`{.Agda} の型と同値であることを述べる。"
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles."
 
 [[term]]
 category = "Type theory"
 id = "sheaf-omega-resizing"
 show_original = ["zh"]
 audience = "reader"
-en = "Ω♯-resizing"
-zh = "层化命题宇宙降级"
-ja = "層化命題宇宙リサイズ"
+en = "Ω♯⁺-resizing"
+zh = "Ω♯⁺ 降级"
+ja = "Ω♯⁺ リサイズ"
 introduced_in = "Base.InternalClassical"
 matching = "auto"
-recap_en = "Ω♯-resizing presents the truth values `Ω♯ ℓ`{.Agda} of the logic of null propositions by a type at level `ℓ`{.Agda}. It is the book's single assumption, equivalent to null resizing together with Ω¬¬-resizing."
-recap_zh = "层化命题宇宙降级用等级 `ℓ`{.Agda} 中的一个类型呈现零化命题逻辑的真值 `Ω♯ ℓ`{.Agda}。它是本书唯一的假设，等价于零化命题降级与稳定命题宇宙降级之合取。"
-recap_ja = "層化命題宇宙リサイズは、零化命題の論理の真理値 `Ω♯ ℓ`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。本書の唯一の仮定であり、零化命題リサイズと安定命題宇宙リサイズを合わせたものと同値である。"
-notes = "Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙降级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题降级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general."
+recap_en = "Ω♯⁺-resizing presents the truth values `Ω♯⁺ ℓ`{.Agda} of the logic of null propositions by a type at level `ℓ`{.Agda}. It is the book's single assumption, equivalent to null resizing together with Ω♯-resizing."
+recap_zh = "Ω♯⁺ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现零化命题逻辑的真值 `Ω♯⁺ ℓ`{.Agda}。它是本书唯一的假设，等价于零化命题降级与 Ω♯ 降级之合取。"
+recap_ja = "Ω♯⁺ リサイズは、零化命題の論理の真理値 `Ω♯⁺ ℓ`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。本書の唯一の仮定であり、零化命題リサイズと Ω♯ リサイズを合わせたものと同値である。"
+avoid = ["zh:层化命题宇宙降级", "ja:層化命題宇宙リサイズ"]
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯⁺Resizing (formerly ΩResizing♯, en Ω♯-resizing); the id is kept, en becomes Ω♯⁺-resizing and zh/ja use the symbol, Ω♯⁺ 降级 / Ω♯⁺ リサイズ; the earlier 层化命题宇宙降级 / 層化命題宇宙リサイズ are avoid items. Earlier record: Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙降级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题降级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general."
 
 [[term]]
 category = "Type theory"
@@ -885,21 +899,22 @@ matching = "auto"
 recap_en = "Null resizing gives every null proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is equivalent to internal excluded middle one level above the irrefutable hypotheses."
 recap_zh = "零化命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题提供等级 `ℓ`{.Agda} 上的等价命题。它等价于比不可反驳的假设高一级的内部排中律。"
 recap_ja = "零化命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定より一つ上のレベルでの内部排中律と同値である。"
-notes = "Name of NR (resizing refactor, 2026-10-08). Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching."
+notes = "Name of NullResizing, formerly NR (renamed 2026-10-08, dev/resizing/stage3/RENAME.md). Resizing refactor, 2026-10-08. Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching."
 
 [[term]]
 category = "Type theory"
 id = "omega-not-not-resizing"
 audience = "reader"
-en = "Ω¬¬-resizing"
-zh = "稳定命题宇宙降级"
-ja = "安定命題宇宙リサイズ"
+en = "Ω♯-resizing"
+zh = "Ω♯ 降级"
+ja = "Ω♯ リサイズ"
 introduced_in = "Base.InternalClassical"
 matching = "auto"
-recap_en = "Ω¬¬-resizing says that the small truth values `Ω₀ ℓ`{.Agda} form an essentially small type. In the cumulative hierarchy it is exactly the statement that every set has a small type of members."
-recap_zh = "稳定命题宇宙降级说小真值 `Ω₀ ℓ`{.Agda} 构成本质上小的类型。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
-recap_ja = "安定命題宇宙リサイズは、小さな真理値 `Ω₀ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
-notes = "Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08."
+recap_en = "Ω♯-resizing says that the small truth values `Ω♯ ℓ`{.Agda} form an essentially small type. In the cumulative hierarchy it is exactly the statement that every set has a small type of members."
+recap_zh = "Ω♯ 降级说小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
+recap_ja = "Ω♯ リサイズは、小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
+avoid = ["zh:稳定命题宇宙降级", "ja:安定命題宇宙リサイズ"]
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08."
 
 # ---- Logic and philosophy ----------------------------------------------------
 
@@ -959,7 +974,7 @@ matching = "auto"
 recap_en = "With a structure, a truth-value object and a constant interpretation fixed, `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} under the variable assignment `γ`{.Agda}, whose underlying proposition says that `φ`{.Agda} holds; giving this meaning is not itself a decision of truth."
 recap_zh = "固定结构、真值对象与常元解释后，`γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在环境 `γ`{.Agda} 下的真值，其[底层]{.gloss}命题表示 `φ`{.Agda} 成立；赋予这一含义本身并不判定真假。"
 recap_ja = "構造、真理値対象と定数解釈を固定したとき、`γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} のもとでの `φ`{.Agda} の真理値であり、その基礎の命題は `φ`{.Agda} が成り立つことを表す。意味を与えること自体は真偽の判定ではない。"
-notes = "zh 满足 vs ja 充足 (deliberate). Attested in https://www.math.pku.edu.cn/teachers/linzq/teaching/ml/list.html and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html . Assignment-dependent satisfaction: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html . Satisfaction is valued in a truth-value object, following the actual FOL.Semantics definition (hProp and the null propositions Ω♯ are instances)."
+notes = "zh 满足 vs ja 充足 (deliberate). Attested in https://www.math.pku.edu.cn/teachers/linzq/teaching/ml/list.html and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html . Assignment-dependent satisfaction: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html . Satisfaction is valued in a truth-value object, following the actual FOL.Semantics definition (hProp and the null propositions Ω♯⁺ are instances)."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1678,7 +1693,7 @@ category = "Type theory"
 en = "impredicativity"
 zh = "非直谓性"
 ja = "非可述性"
-notes = "Ω-resizing is the main principle; propositional resizing follows from it"
+notes = "Ω⁺-resizing is the main principle; propositional resizing follows from it"
 
 [[term]]
 category = "Logic and philosophy"
@@ -2100,10 +2115,10 @@ introduced_in = "L.Choice.FiniteStageOrders"
 matching = "auto"
 auto_languages = ["zh"]
 show_original = ["zh"]
-recap_en = "For a member `a`{.Agda} of the limit stage `Lset ω`{.Agda}, the numeral `k`{.Agda} of the first finite stage that contains it: `IsLevel a k`{.Agda} says that `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The order `limitOrder`{.Agda} compares first-appearance stages first."
-recap_zh = "对极限层 `Lset ω`{.Agda} 的元素 `a`{.Agda}，包含它的第一个有限层的数码 `k`{.Agda}：`IsLevel a k`{.Agda} 说 `a`{.Agda} 属于 `finiteStage k`{.Agda}，而不属于任何更早的有限层。序 `limitOrder`{.Agda} 先比较首现层。"
-recap_ja = "極限段階 `Lset ω`{.Agda} の要素 `a`{.Agda} について、それを含む最初の有限段階の数項 `k`{.Agda}。`IsLevel a k`{.Agda} は、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことを述べる。順序 `limitOrder`{.Agda} はまず水準を比べる。"
-notes = "The IsLevel notion of L.Choice.FiniteStageOrders. Owner ruling 2026-10-08: zh 首现层 (replacing 层次), and en first-appearance stage instead of level, which clashes with universe level; the Agda names (IsLevel, level-unique, levelExists, accByLevel) are unchanged. Japanese 水準 is kept. The term denotes the index numeral, following the stage = 层 convention for composed stage terms."
+recap_en = "For a member `a`{.Agda} of the limit stage `Lset ω`{.Agda}, the numeral `k`{.Agda} of the first finite stage that contains it: `IsFirstStage a k`{.Agda} says that `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The order `limitOrder`{.Agda} compares first-appearance stages first."
+recap_zh = "对极限层 `Lset ω`{.Agda} 的元素 `a`{.Agda}，包含它的第一个有限层的数码 `k`{.Agda}：`IsFirstStage a k`{.Agda} 说 `a`{.Agda} 属于 `finiteStage k`{.Agda}，而不属于任何更早的有限层。序 `limitOrder`{.Agda} 先比较首现层。"
+recap_ja = "極限段階 `Lset ω`{.Agda} の要素 `a`{.Agda} について、それを含む最初の有限段階の数項 `k`{.Agda}。`IsFirstStage a k`{.Agda} は、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことを述べる。順序 `limitOrder`{.Agda} はまず水準を比べる。"
+notes = "The IsFirstStage notion (formerly IsLevel) of L.Choice.FiniteStageOrders. Owner ruling 2026-10-08: zh 首现层 (replacing 层次), and en first-appearance stage instead of level, which clashes with universe level; the Agda names were later renamed (2026-10-08, dev/resizing/stage3/RENAME.md) from IsLevel, level-unique, levelExists and accByLevel to IsFirstStage, firstStage-unique, firstStageExists and accByFirstStage. Japanese 水準 is kept. The term denotes the index numeral, following the stage = 层 convention for composed stage terms."
 
 [[term]]
 category = "Set theory"
@@ -2252,7 +2267,7 @@ show_original = ["zh"]
 recap_en = "Marked by the superscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
 recap_zh = "以上标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
 recap_ja = "上付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
-notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (Sh♯, Base.InternalClassical) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化, 层化命题宇宙降级 and 层化可及性 are separate terms and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
+notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (Sh♯, Base.InternalClassical) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename to Ω♯⁺ 降级) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
 
 [[term]]
 category = "Logic"
@@ -2308,9 +2323,9 @@ zh = "内部排中律"
 ja = "内部排中律"
 introduced_in = "Base.InternalClassical"
 matching = "auto"
-recap_en = "Excluded middle inside the logic of null propositions: every `Q : Ω♯ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, which gives proofs by cases of null goals but no external decision."
-recap_zh = "零化命题逻辑内部的排中律：每个 `Q : Ω♯ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}；它可用来对零化目标分情形证明，但不给出外部判定。"
-recap_ja = "零化命題の論理の内部での排中律。各 `Q : Ω♯ ℓ`{.Agda} は `Q ∨̃ ¬̃ Q`{.Agda} を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
+recap_en = "Excluded middle inside the logic of null propositions: every `Q : Ω♯⁺ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, which gives proofs by cases of null goals but no external decision."
+recap_zh = "零化命题逻辑内部的排中律：每个 `Q : Ω♯⁺ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}；它可用来对零化目标分情形证明，但不给出外部判定。"
+recap_ja = "零化命題の論理の内部での排中律。各 `Q : Ω♯⁺ ℓ`{.Agda} は `Q ∨̃ ¬̃ Q`{.Agda} を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
 notes = "ja attested for topoi (Aratake, トポスにおける排中律: https://researchmap.jp/hisashi-aratake/presentations/41535386/attachment_file.pdf ); zh composed from 内部 + 排中律. Research 2026-10-06."
 
 [[term]]
@@ -2366,9 +2381,9 @@ zh = "真值对象"
 ja = "真理値対象"
 introduced_in = "FOL.Hyperdoctrine"
 matching = "auto"
-recap_en = "A set `Ω`{.Agda} of truth values with an underlying proposition `⟨ a ⟩`{.Agda} for each `a`{.Agda}, the connectives `⊤ ⊥ ∧ ∨ ⇒`{.Agda} and the quantifiers `∃[_] ∀[_]`{.Agda} over a carrier, each with its introduction and elimination laws; the propositions `hProp`{.Agda} of the type theory and the null propositions `Ω♯`{.Agda} are examples."
-recap_zh = "真值集合 `Ω`{.Agda}：每个 `a`{.Agda} 有[底层]{.gloss}命题 `⟨ a ⟩`{.Agda}，并有联结词 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} 及载体上的量化 `∃[_] ∀[_]`{.Agda}，各带引入与消去规律；类型论自身的命题 `hProp`{.Agda} 与零化命题 `Ω♯`{.Agda} 都是例子。"
-recap_ja = "真理値の集合 `Ω`{.Agda}。各 `a`{.Agda} に基礎命題 `⟨ a ⟩`{.Agda} があり、結合子 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} と台の上の量化 `∃[_] ∀[_]`{.Agda} を、それぞれ導入則と除去則とともにもつ。型理論そのものの命題 `hProp`{.Agda} と零化命題 `Ω♯`{.Agda} が例である。"
+recap_en = "A set `Ω`{.Agda} of truth values with an underlying proposition `⟨ a ⟩`{.Agda} for each `a`{.Agda}, the connectives `⊤ ⊥ ∧ ∨ ⇒`{.Agda} and the quantifiers `∃[_] ∀[_]`{.Agda} over a carrier, each with its introduction and elimination laws; the propositions `hProp`{.Agda} of the type theory and the null propositions `Ω♯⁺`{.Agda} are examples."
+recap_zh = "真值集合 `Ω`{.Agda}：每个 `a`{.Agda} 有[底层]{.gloss}命题 `⟨ a ⟩`{.Agda}，并有联结词 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} 及载体上的量化 `∃[_] ∀[_]`{.Agda}，各带引入与消去规律；类型论自身的命题 `hProp`{.Agda} 与零化命题 `Ω♯⁺`{.Agda} 都是例子。"
+recap_ja = "真理値の集合 `Ω`{.Agda}。各 `a`{.Agda} に基礎命題 `⟨ a ⟩`{.Agda} があり、結合子 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} と台の上の量化 `∃[_] ∀[_]`{.Agda} を、それぞれ導入則と除去則とともにもつ。型理論そのものの命題 `hProp`{.Agda} と零化命題 `Ω♯⁺`{.Agda} が例である。"
 notes = "In topos theory the subobject classifier Ω is called the truth-value object: ja attested (Fukayama thesis, https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/60484/1/Yohei_Fukayama.pdf ); zh composed from the glossary's 真值. Here it is an interface record, not a categorical object."
 
 [[term]]

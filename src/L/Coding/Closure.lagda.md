@@ -12,35 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter defines `closedAt`{.Agda}, a formula stating that a set of keys contains, for each of its keys, the keys of the immediate subformulas that the constructor demands. It proves in both directions that satisfying `closedAt`{.Agda} is equivalent to the corresponding closure data about the set, which is the property that pins down the values of a satisfaction table where the clauses alone do not. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines `closedAt`{.Agda}, a formula stating that a set of keys contains, for each of its keys, the keys of the immediate subformulas that the constructor demands. It proves in both directions that satisfying `closedAt`{.Agda} is equivalent to the corresponding closure data about the set, which is the property that pins down the values of a satisfaction table where the clauses alone do not. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义 `closedAt`{.Agda}，这是一条公式，说一个键集中每个键所属构造子所要求的直接子公式的键也在其中。本章对两个方向证明：满足 `closedAt`{.Agda} 等价于集合上相应的封闭性数据；在仅靠各条子句无法确定满足关系表的取值时，正是这一性质把取值确定下来。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义 `closedAt`{.Agda}，这是一条公式，说一个键集中每个键所属构造子所要求的直接子公式的键也在其中。本章对两个方向证明：满足 `closedAt`{.Agda} 等价于集合上相应的封闭性数据；在仅靠各条子句无法确定满足关系表的取值时，正是这一性质把取值确定下来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は論理式 `closedAt`{.Agda} を定義する。これは、鍵の集合に含まれる各鍵について、その構成子が要求する直接の部分式の鍵もその集合に含まれることを述べる。`closedAt`{.Agda} を満たすことが、集合についての対応する閉包データと同値であることを両方向に証明する。節だけでは充足関係表の値が定まらないとき、値を定めるのはこの性質である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は論理式 `closedAt`{.Agda} を定義する。これは、鍵の集合に含まれる各鍵について、その構成子が要求する直接の部分式の鍵もその集合に含まれることを述べる。`closedAt`{.Agda} を満たすことが、集合についての対応する閉包データと同値であることを両方向に証明する。節だけでは充足関係表の値が定まらないとき、値を定めるのはこの性質である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Closure {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.Closure {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; ∣_∣♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∣_∣♯; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucʟ; sucʟ-fst )
-open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate )
-open import L.Coding.Expressions {ℓ} Ωr
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucʟ; sucʟ-fst )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( appAt; appAt-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r
   using ( arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; sucAtL; sucAtL-adequate; sh; sh3; sh4 )
 ```
 
@@ -545,17 +545,17 @@ The existential comes from the frame elimination at the same key.
 ```
 
 <!--en-->
-The extended environment `δ`{.Agda} is that of the unary frame. The goal `target`{.Agda} is a truth value in `Ω♯ ℓ`{.Agda}, as `recΩ`{.Agda} requires.
+The extended environment `δ`{.Agda} is that of the unary frame. The goal `target`{.Agda} is a truth value in `Ω♯⁺ ℓ`{.Agda}, as `recΩ`{.Agda} requires.
 <!--zh-->
-扩张后的环境 `δ`{.Agda} 是一元框架的环境。目标 `target`{.Agda} 是 `Ω♯ ℓ`{.Agda} 中的真值，这正是 `recΩ`{.Agda} 所要求的。
+扩张后的环境 `δ`{.Agda} 是一元框架的环境。目标 `target`{.Agda} 是 `Ω♯⁺ ℓ`{.Agda} 中的真值，这正是 `recΩ`{.Agda} 所要求的。
 <!--ja-->
-拡張された環境 `δ`{.Agda} は一項のフレームの環境である。ゴール `target`{.Agda} は `Ω♯ ℓ`{.Agda} の真理値であり、`recΩ`{.Agda} が要求するとおりである。
+拡張された環境 `δ`{.Agda} は一項のフレームの環境である。ゴール `target`{.Agda} は `Ω♯⁺ ℓ`{.Agda} の真理値であり、`recΩ`{.Agda} が要求するとおりである。
 <!--/-->
 
 ```agda
     δ : Vec S (3 + n)
     δ = a ∷ ar ∷ c ∷ γ
-    target : Ω♯ ℓ
+    target : Ω♯⁺ ℓ
     target = pr (sucV (ar .fst)) (a .fst) ∈ (lookup C γ) .fst
 ```
 
@@ -639,7 +639,7 @@ The extended environment `δ`{.Agda} is that of the binary frame, and `target`{.
 ```agda
     δ : Vec S (4 + n)
     δ = b ∷ a ∷ ar ∷ c ∷ γ
-    target : Ω♯ ℓ
+    target : Ω♯⁺ ℓ
     target = pr (sucV (ar .fst)) (b .fst) ∈ (lookup C γ) .fst
 ```
 

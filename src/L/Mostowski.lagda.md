@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter forms the Mostowski collapse of a small type with a well-founded transitive relation. The function `col`{.Agda}, defined by recursion on the relation, sends each point to the set of the collapse values of its predecessors; the chapter shows that membership between collapse values is exactly the relation (`col-in`{.Agda}, `col-out`{.Agda}) and that every collapse value is an ordinal (`col-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter forms the Mostowski collapse of a small type with a well-founded transitive relation. The function `col`{.Agda}, defined by recursion on the relation, sends each point to the set of the collapse values of its predecessors; the chapter shows that membership between collapse values is exactly the relation (`col-in`{.Agda}, `col-out`{.Agda}) and that every collapse value is an ordinal (`col-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对带有良基传递关系的小类型构造 Mostowski 塌缩。函数 `col`{.Agda} 沿该关系递归地定义，把每个点送到其各前驱的塌缩值所构成的集合；本章证明塌缩值之间的成员关系恰好就是该关系 (`col-in`{.Agda}、`col-out`{.Agda})，并证明每个塌缩值都是序数 (`col-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对带有良基传递关系的小类型构造 Mostowski 塌缩。函数 `col`{.Agda} 沿该关系递归地定义，把每个点送到其各前驱的塌缩值所构成的集合；本章证明塌缩值之间的成员关系恰好就是该关系 (`col-in`{.Agda}、`col-out`{.Agda})，并证明每个塌缩值都是序数 (`col-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、整礎で推移的な関係をもつ小さい型に対して Mostowski 崩壊を構成する。関数 `col`{.Agda} はその関係に沿った再帰で定義され、各点をその前者たちの崩壊値の集合に送る。崩壊値の間の帰属関係がちょうどその関係であること (`col-in`{.Agda}、`col-out`{.Agda}) と、すべての崩壊値が順序数であること (`col-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、整礎で推移的な関係をもつ小さい型に対して Mostowski 崩壊を構成する。関数 `col`{.Agda} はその関係に沿った再帰で定義され、各点をその前者たちの崩壊値の集合に送る。崩壊値の間の帰属関係がちょうどその関係であること (`col-in`{.Agda}、`col-out`{.Agda}) と、すべての崩壊値が順序数であること (`col-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Mostowski {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Mostowski {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
@@ -32,8 +32,8 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; rec♯; 
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮ᵥ; isSheafV♯ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
 ```
 

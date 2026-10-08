@@ -12,32 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.PairFormulas {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.PairFormulas {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.Syntax
   using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
 ```
 
 <!--en-->
@@ -586,19 +586,19 @@ Every clause is an atom, a connective or a bounded quantifier, so the syntactic 
 <!--en-->
 ## Adequacy
 
-The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of `Ω♯ ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
+The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of `Ω♯⁺ ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
 
 **Theorem** (`prAt-adequate`{.Agda}) For every environment `γ`{.Agda}, the satisfaction of `prAt q u v`{.Agda} equals the proposition that `⟦ var q ⟧ γ`{.Agda} is `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}.
 <!--zh-->
 ## 充分性
 
-这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为 `Ω♯ ℓ`{.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
+这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为 `Ω♯⁺ ℓ`{.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
 
 **定理** (`prAt-adequate`{.Agda}) 对每个环境 `γ`{.Agda}，`prAt q u v`{.Agda} 的满足关系等于命题「`⟦ var q ⟧ γ`{.Agda} 是 `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}」。
 <!--ja-->
 ## 妥当性
 
-この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式を `Ω♯ ℓ`{.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
+この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式を `Ω♯⁺ ℓ`{.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
 
 **定理** (`prAt-adequate`{.Agda}) 任意の環境 `γ`{.Agda} について、`prAt q u v`{.Agda} の充足関係は、`⟦ var q ⟧ γ`{.Agda} が `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda} であるという命題に等しい。
 <!--/-->
@@ -611,15 +611,15 @@ prAt-adequate : ∀ {n} (q u v : Fin n) (γ : Vec V♯ n)
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so by `hProp♯≡`{.Agda} it suffices to give an implication each way. Unfolding the semantics, satisfaction of `prAt q u v`{.Agda} is a triple of exactly the three facts of the characterization, with the entries at `q`{.Agda}, `u`{.Agda} and `v`{.Agda} read by `⟦ var q ⟧ γ`{.Agda} and so on. The triple is therefore the argument of `prChar-fwd`{.Agda}, which gives the equation. Conversely, an equation is sent by `prChar-bwd`{.Agda} to the triple.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} it suffices to give an implication each way. Unfolding the semantics, satisfaction of `prAt q u v`{.Agda} is a triple of exactly the three facts of the characterization, with the entries at `q`{.Agda}, `u`{.Agda} and `v`{.Agda} read by `⟦ var q ⟧ γ`{.Agda} and so on. The triple is therefore the argument of `prChar-fwd`{.Agda}, which gives the equation. Conversely, an equation is sent by `prChar-bwd`{.Agda} to the triple.
 <!--zh-->
-**证明** 两边都是零化命题，所以由 `hProp♯≡`{.Agda}，只需给出两个方向的蕴含。展开语义，`prAt q u v`{.Agda} 的满足关系恰是刻画中三件事实组成的三元组，位置 `q`{.Agda}、`u`{.Agda}、`v`{.Agda} 处的取值分别由 `⟦ var q ⟧ γ`{.Agda} 等读出。所以这个三元组就是 `prChar-fwd`{.Agda} 的参数，它给出等式。反过来，等式经 `prChar-bwd`{.Agda} 被送到这个三元组。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，只需给出两个方向的蕴含。展开语义，`prAt q u v`{.Agda} 的满足关系恰是刻画中三件事实组成的三元组，位置 `q`{.Agda}、`u`{.Agda}、`v`{.Agda} 处的取值分别由 `⟦ var q ⟧ γ`{.Agda} 等读出。所以这个三元组就是 `prChar-fwd`{.Agda} 的参数，它给出等式。反过来，等式经 `prChar-bwd`{.Agda} 被送到这个三元组。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} により、各方向の含意を与えれば足りる。意味論を展開すると、`prAt q u v`{.Agda} の充足関係は、特徴づけの三つの事実からなる三つ組であり、位置 `q`{.Agda}、`u`{.Agda}、`v`{.Agda} の値はそれぞれ `⟦ var q ⟧ γ`{.Agda} などで読まれる。したがってこの三つ組は `prChar-fwd`{.Agda} の引数であり、等式を与える。逆に、等式は `prChar-bwd`{.Agda} によってこの三つ組に送られる。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、各方向の含意を与えれば足りる。意味論を展開すると、`prAt q u v`{.Agda} の充足関係は、特徴づけの三つの事実からなる三つ組であり、位置 `q`{.Agda}、`u`{.Agda}、`v`{.Agda} の値はそれぞれ `⟦ var q ⟧ γ`{.Agda} などで読まれる。したがってこの三つ組は `prChar-fwd`{.Agda} の引数であり、等式を与える。逆に、等式は `prChar-bwd`{.Agda} によってこの三つ組に送られる。
 <!--/-->
 
 ```agda
-prAt-adequate q u v γ = hProp♯≡
+prAt-adequate q u v γ = Ω♯⁺≡
   (λ h → prChar-fwd (⟦ var q ⟧ γ) (⟦ var u ⟧ γ) (⟦ var v ⟧ γ) (h .fst) (h .snd .fst) (h .snd .snd))
   (λ e → prChar-bwd (⟦ var q ⟧ γ) (⟦ var u ⟧ γ) (⟦ var v ⟧ γ) e)
 ```

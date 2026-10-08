@@ -208,9 +208,9 @@ document.querySelector('#run').onclick=async()=>{
   check(!!d.querySelector('.definition-modal')&&!md.querySelector('.code-fullscreen'),'Escape exits only the code surface, not its containing modal');
   d.querySelector('.definition-modal-close').click();
   check(!d.querySelector('.definition-modal'),'normal modal close remains functional');
-  const theorem=d.querySelector('pre.Agda a[id][data-name="ΩResizing→Resizing"]');
-  check(!!theorem,'reported ΩResizing→Resizing definition is included');
-  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="ΩResizing→Resizing"]').closest('pre');
+  const theorem=d.querySelector('pre.Agda a[id][data-name="Ω⁺Resizing→PropResizing"]');
+  check(!!theorem,'reported Ω⁺Resizing→PropResizing definition is included');
+  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="Ω⁺Resizing→PropResizing"]').closest('pre');
   const visibleToken=pre=>[...pre.querySelectorAll('.expr-node a[data-type]')].find(a=>a.getClientRects().length&&!a.closest('.universe-source'));
   const ordinaryBlock=[...d.querySelectorAll('pre.Agda')].find(pre=>!pre.closest('summary')&&!pre.querySelector('.agda-definition-end')&&visibleToken(pre));
   check(ordinaryBlock&&theoremBlock.querySelector('.agda-definition-end'),'font comparison covers both ordinary and QED frames');

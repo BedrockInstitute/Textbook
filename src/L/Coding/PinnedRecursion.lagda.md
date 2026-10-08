@@ -12,56 +12,56 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-A satisfaction table is described, not constructed: the formula `tableAt`{.Agda} lists what a set of key-value pairs must satisfy. Two questions follow. Does the description determine the table, so that every set meeting it records the recursively defined set `Sat`{.Agda} at each of its keys? And does a table built by the recursion meet the description? This chapter proves, over an index set closed under subcodes, that a table satisfying the specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}), and checks that the table and the slot of a formula supply that data. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+A satisfaction table is described, not constructed: the formula `tableAt`{.Agda} lists what a set of key-value pairs must satisfy. Two questions follow. Does the description determine the table, so that every set meeting it records the recursively defined set `Sat`{.Agda} at each of its keys? And does a table built by the recursion meet the description? This chapter proves, over an index set closed under subcodes, that a table satisfying the specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}), and checks that the table and the slot of a formula supply that data. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-满足关系表由一条公式 `tableAt`{.Agda} 描述，而不是被构造出来：这条公式列出由键与取值构成的对所组成的集合必须满足的条件。由此产生两个问题。这一描述是否确定了这张表，即满足它的每个集合是否在每个键处记录的都是递归定义的集合 `Sat`{.Agda}？反过来，由递归构造出的表是否满足该描述？本章先在对子码封闭的索引集上证明：满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的典范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})，并验证一个公式的表与槽位提供了这些数据。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+满足关系表由一条公式 `tableAt`{.Agda} 描述，而不是被构造出来：这条公式列出由键与取值构成的对所组成的集合必须满足的条件。由此产生两个问题。这一描述是否确定了这张表，即满足它的每个集合是否在每个键处记录的都是递归定义的集合 `Sat`{.Agda}？反过来，由递归构造出的表是否满足该描述？本章先在对子码封闭的索引集上证明：满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的典范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})，并验证一个公式的表与槽位提供了这些数据。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-充足関係表は構成されるのではなく、論理式 `tableAt`{.Agda} によって記述される。この論理式は、鍵と値の対からなる集合が満たすべき条件を並べたものである。そこで二つの問いが生じる。この記述は表を定めるか、すなわちそれを満たす任意の集合は、各鍵に再帰的に定義された集合 `Sat`{.Agda} を記録するか。また、再帰によって作った表はこの記述を満たすか。本章はまず、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての正準なデータから、その仕様の各節を導き (`SatHoldsC`{.Agda})、論理式の表とスロットがそのデータを与えることを確かめる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+充足関係表は構成されるのではなく、論理式 `tableAt`{.Agda} によって記述される。この論理式は、鍵と値の対からなる集合が満たすべき条件を並べたものである。そこで二つの問いが生じる。この記述は表を定めるか、すなわちそれを満たす任意の集合は、各鍵に再帰的に定義された集合 `Sat`{.Agda} を記録するか。また、再帰によって作った表はこの記述を満たすか。本章はまず、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての正準なデータから、その仕様の各節を導き (`SatHoldsC`{.Agda})、論理式の表とスロットがそのデータを与えることを確かめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.PinnedRecursion {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.PinnedRecursion {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
-open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ-fst; codeBridge )
-open import L.Coding.Expressions {ℓ} Ωr using
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫ )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; module VCode )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( module LCode; prʟ-fst; codeBridge )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using
   ( consAtL; sh; i0; i1; i2; i3; i4; i7; i8 )
-open import L.Coding.Closure {ℓ} Ωr using
+open import L.Coding.Closure {ℓ} Ω♯⁺r using
   ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
   ; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
-open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
-open import L.Coding.CodeConstructibility {ℓ} Ωr using ( sglʟ; cupʟ; tree; tree-inv )
-open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes; AllCodes-out; keyS; codeS )
-open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( asConst )
-open import L.Coding.SatisfactionTable {ℓ} Ωr using
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( sglʟ; cupʟ; tree; tree-inv )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes; AllCodes-out; keyS; codeS )
+open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( asConst )
+open import L.Coding.SatisfactionTable {ℓ} Ω♯⁺r using
   ( keyʟ; slot; satTable; entry-out; inSlot; ent-slot ) renaming ( total to slotTotal )
-open import L.Coding.Quantification {ℓ} Ωr using
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; fstS; sndS; bigAnd-in; bigAnd-out )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( nn; towerAt; module TowerRead )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
-open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
-open import L.Coding.SatisfactionClauses {ℓ} Ωr using ( tmIs; tableAt; module Clause; module Rel )
-open import L.Coding.SatisfactionClauseSemantics {ℓ} Ωr using
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( nn; towerAt; module TowerRead )
+open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags )
+open import L.Coding.CodeAlphabet {ℓ} Ω♯⁺r using ( module Alphabet )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯⁺r using ( tmIs; tableAt; module Clause; module Rel )
+open import L.Coding.SatisfactionClauseSemantics {ℓ} Ω♯⁺r using
   ( extB-out; extB-in; ExtFact; ext-unique; module Frame; module RelRead; module Bridge )
 ```
 
@@ -1430,16 +1430,16 @@ The module `RR`{.Agda} reads and writes the relations of the ten tags in this fr
 ```
 
 <!--en-->
-The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is stated first as a truth value `GoalΩ`{.Agda} of the sheaf logic, an element of `Ω♯ ℓ`{.Agda}, and then as the type `Goal`{.Agda} of its proofs. Being a truth value of the sheaf logic is what lets a sheaf existential be eliminated into the goal.
+The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is stated first as a truth value `GoalΩ`{.Agda} of the sheaf logic, an element of `Ω♯⁺ ℓ`{.Agda}, and then as the type `Goal`{.Agda} of its proofs. Being a truth value of the sheaf logic is what lets a sheaf existential be eliminated into the goal.
 <!--zh-->
-目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为[层]{.term-ref #sheaf}逻辑的真值 `GoalΩ`{.Agda}，即 `Ω♯ ℓ`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是[层]{.term-ref #sheaf}逻辑的真值，层化存在量化才能被消去到这个目标上。
+目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为[层]{.term-ref #sheaf}逻辑的真值 `GoalΩ`{.Agda}，即 `Ω♯⁺ ℓ`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是[层]{.term-ref #sheaf}逻辑的真值，层化存在量化才能被消去到这个目标上。
 <!--ja-->
-目標は、タグ `k`{.Agda} の関係が `frame`{.Agda} で成り立つことである。これはまず層の論理の真理値 `GoalΩ`{.Agda}、すなわち `Ω♯ ℓ`{.Agda} の要素として述べられ、次にその証明の型 `Goal`{.Agda} として述べられる。層の論理の真理値であるからこそ、層化存在量化をこの目標へ消去できる。
+目標は、タグ `k`{.Agda} の関係が `frame`{.Agda} で成り立つことである。これはまず層の論理の真理値 `GoalΩ`{.Agda}、すなわち `Ω♯⁺ ℓ`{.Agda} の要素として述べられ、次にその証明の型 `Goal`{.Agda} として述べられる。層の論理の真理値であるからこそ、層化存在量化をこの目標へ消去できる。
 <!--/-->
 
 
 ```agda
-        GoalΩ : Ω♯ ℓ
+        GoalΩ : Ω♯⁺ ℓ
         GoalΩ = frame ⊨ R.relN (toℕ k)
 
         Goal : Type (ℓ-suc ℓ)

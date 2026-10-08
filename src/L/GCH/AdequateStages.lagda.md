@@ -12,41 +12,41 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter defines [adequate stages]{.term-intro #adequate-stage} (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a [superadequate stage]{.term-intro #superadequate-stage}, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines [adequate stages]{.term-intro #adequate-stage} (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a [superadequate stage]{.term-intro #superadequate-stage}, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义[充分层]{.term-intro #adequate-stage} (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其[层]{.term-ref #stage}中都含有内部描述所用的四个见证集合，即[层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个[超充分层]{.term-intro #superadequate-stage}，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义[充分层]{.term-intro #adequate-stage} (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其[层]{.term-ref #stage}中都含有内部描述所用的四个见证集合，即[层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个[超充分层]{.term-intro #superadequate-stage}，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、[十分な段階]{.term-intro #adequate-stage}を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる[強化された十分な段階]{.term-intro #superadequate-stage} (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、[十分な段階]{.term-intro #adequate-stage}を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる[強化された十分な段階]{.term-intro #superadequate-stage} (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.AdequateStages {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.AdequateStages {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( ⊤̇ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using
   ( 𝒮ʟ; isL; IsOrd; isPropIsOrd; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc )
-open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
-open import L.Hierarchy {ℓ} Ωr using ( hierL )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; Lset-suc )
-open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes )
-open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( module Tower )
-open import L.Coding.SatisfactionGraphSet {ℓ} Ωr using ( module SatGraph )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
+open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
+open import L.Hierarchy {ℓ} Ω♯⁺r using ( hierL )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; Lset-suc )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes )
+open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( module Tower )
+open import L.Coding.SatisfactionGraphSet {ℓ} Ω♯⁺r using ( module SatGraph )
 ```
 
 ```agda

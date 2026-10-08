@@ -12,46 +12,46 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeSet {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.CodeSet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; module VCode )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Recursion {ℓ} Ωr using ( smallDom )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ; ω-specL )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( tagAtL; tagAtL-adequate )
-open import L.Coding.Closure {ℓ} Ωr using ( closedAt )
-open import L.Coding.CodeConstructibility {ℓ} Ωr using ( key; keyL; codeL; key∈closure )
-open import L.Coding.SubformulaClosure {ℓ} Ωr using ( clo; closureClosed )
-open import L.Coding.CodeShape {ℓ} Ωr using ( shapedAt; closureShaped )
-open import L.Coding.FormulaRecovery {ℓ} Ωr using ( keyOf-fst; module Decode )
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; module VCode )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Recursion {ℓ} Ω♯⁺r using ( smallDom )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ; ω-specL )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( tagAtL; tagAtL-adequate )
+open import L.Coding.Closure {ℓ} Ω♯⁺r using ( closedAt )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( key; keyL; codeL; key∈closure )
+open import L.Coding.SubformulaClosure {ℓ} Ω♯⁺r using ( clo; closureClosed )
+open import L.Coding.CodeShape {ℓ} Ω♯⁺r using ( shapedAt; closureShaped )
+open import L.Coding.FormulaRecovery {ℓ} Ω♯⁺r using ( keyOf-fst; module Decode )
 ```
 
 <!--en-->
@@ -672,23 +672,23 @@ The type of `viaCarrier`{.Agda} states the case: a set `B`{.Agda} equal to the c
 
 The class we want is described by a null proposition. It says that a set is merely the key of some formula over the alphabet, at some arity.
 
-**Definition** (`IsKeyOverAny`{.Agda}) The proposition `IsKeyOverAny x`{.Agda} is the sheaf existential, over an arity `n`{.Agda} and a formula `ψ`{.Agda} at that arity, of the equation of `x`{.Agda} with the key of `ψ`{.Agda}. It is a null proposition by `null∥∥♯`{.Agda}, so it is an element of `Ω♯ ℓ`{.Agda}.
+**Definition** (`IsKeyOverAny`{.Agda}) The proposition `IsKeyOverAny x`{.Agda} is the sheaf existential, over an arity `n`{.Agda} and a formula `ψ`{.Agda} at that arity, of the equation of `x`{.Agda} with the key of `ψ`{.Agda}. It is a null proposition by `null∥∥♯`{.Agda}, so it is an element of `Ω♯⁺ ℓ`{.Agda}.
 <!--zh-->
 ## 每个元数下的集合
 
 我们想要的类由一个零化命题描述。它说，一个集合仅仅是某个元数下某条以该字母表为常元的公式的键。
 
-**定义** (`IsKeyOverAny`{.Agda}) 命题 `IsKeyOverAny x`{.Agda} 是关于元数 `n`{.Agda} 与该元数下的公式 `ψ`{.Agda} 的层化存在量化，内容是 `x`{.Agda} 与 `ψ`{.Agda} 的键相等。由 `null∥∥♯`{.Agda}，它是零化命题，因此是 `Ω♯ ℓ`{.Agda} 的元素。
+**定义** (`IsKeyOverAny`{.Agda}) 命题 `IsKeyOverAny x`{.Agda} 是关于元数 `n`{.Agda} 与该元数下的公式 `ψ`{.Agda} 的层化存在量化，内容是 `x`{.Agda} 与 `ψ`{.Agda} 的键相等。由 `null∥∥♯`{.Agda}，它是零化命题，因此是 `Ω♯⁺ ℓ`{.Agda} 的元素。
 <!--ja-->
 ## すべてのアリティでの集合
 
 求めるクラスは零化命題で記述される。それは、集合が、あるアリティでのアルファベット上のある論理式の鍵であることを、層化存在量化の意味で述べる。
 
-**定義** (`IsKeyOverAny`{.Agda}) 命題 `IsKeyOverAny x`{.Agda} は、アリティ `n`{.Agda} とそのアリティでの論理式 `ψ`{.Agda} についての層化存在量化で、`x`{.Agda} が `ψ`{.Agda} の鍵に等しいことを述べる。`null∥∥♯`{.Agda} により零化命題なので、`Ω♯ ℓ`{.Agda} の要素である。
+**定義** (`IsKeyOverAny`{.Agda}) 命題 `IsKeyOverAny x`{.Agda} は、アリティ `n`{.Agda} とそのアリティでの論理式 `ψ`{.Agda} についての層化存在量化で、`x`{.Agda} が `ψ`{.Agda} の鍵に等しいことを述べる。`null∥∥♯`{.Agda} により零化命題なので、`Ω♯⁺ ℓ`{.Agda} の要素である。
 <!--/-->
 
 ```agda
-  IsKeyOverAny : S → Ω♯ ℓ
+  IsKeyOverAny : S → Ω♯⁺ ℓ
   IsKeyOverAny x =
     ∥ (Σ[ n ∶ ℕ ] Σ[ ψ ∶ Formula ⟪ A .fst ⟫ n ] (x .fst ≡ (keyS ψ) .fst)) ∥♯ₚ[ ℓ ]
     , null∥∥♯ _

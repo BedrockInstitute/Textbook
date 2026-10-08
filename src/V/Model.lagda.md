@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under Ω♯-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω¬¬-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω¬¬-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under Ω♯⁺-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω♯-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在层化命题宇宙降级下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由稳定命题宇宙降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，稳定命题宇宙降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在 Ω♯⁺ 降级下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由 Ω♯ 降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が層化命題宇宙リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、安定命題宇宙リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、安定命題宇宙リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が Ω♯⁺ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、Ω♯ リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -29,10 +29,10 @@ module V.Model {ℓ : Level} where
 ```agda
 open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepHProp♯; glueSheaf; glueSheaf-β
-        ; ∥_∥♯[_]; ∣_∣♯; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω₀; Ω₀≡; ↑₀; module Connectives )
+  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β
+        ; ∥_∥♯[_]; ∣_∣♯; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; ↑⁺; module Connectives )
 open import Base.InternalClassical
-  using ( NR; isEssSmall; ΩResizing♯; Ω♯r→NR; Ω♯r→Ω₀r; isPropHasSize; null→stable₀
+  using ( NullResizing; isEssSmall; Ω♯Resizing; Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing; Ω♯⁺Resizing→Ω♯Resizing; isPropHasSize; null→stable₀
         ; ¬¬→∥∥♯₀; ∥∥♯≃¬¬; decProp; irrefutableDec )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∀̇∈; ∃̇∈ )
@@ -49,15 +49,15 @@ import V.Presentation
 <!--en-->
 ## The setting
 
-The structure `𝒮ᵥ`{.Agda} has the cumulative hierarchy as its carrier and takes its truth values in the null propositions `Ω♯ ℓ`{.Agda}. A model of ZF is a structure whose records supply witnesses for the axioms, and every witness is an assertion of this logic. Opening the structure brings the carrier `S`{.Agda} and the relations `_≈ˢ_`{.Agda} and `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} adds the Type-valued membership `_∈ᵗ_`{.Agda}.
+The structure `𝒮ᵥ`{.Agda} has the cumulative hierarchy as its carrier and takes its truth values in the null propositions `Ω♯⁺ ℓ`{.Agda}. A model of ZF is a structure whose records supply witnesses for the axioms, and every witness is an assertion of this logic. Opening the structure brings the carrier `S`{.Agda} and the relations `_≈ˢ_`{.Agda} and `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} adds the Type-valued membership `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 设定
 
-结构 `𝒮ᵥ`{.Agda} 以累积层级为载体，真值取在零化命题 `Ω♯ ℓ`{.Agda} 中。ZF 的模型是这样一种结构：它的 record 为各条公理提供见证，而每个见证都是这套逻辑中的一条断言。打开该结构，载体 `S`{.Agda} 与关系 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则补充 Type 值的成员关系 `_∈ᵗ_`{.Agda}。
+结构 `𝒮ᵥ`{.Agda} 以累积层级为载体，真值取在零化命题 `Ω♯⁺ ℓ`{.Agda} 中。ZF 的模型是这样一种结构：它的 record 为各条公理提供见证，而每个见证都是这套逻辑中的一条断言。打开该结构，载体 `S`{.Agda} 与关系 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则补充 Type 值的成员关系 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 設定
 
-構造 `𝒮ᵥ`{.Agda} は累積階層を台とし、真理値を零化命題 `Ω♯ ℓ`{.Agda} にとる。ZF のモデルとは、その record が各公理の証拠を与える構造であり、どの証拠もこの論理の主張である。構造を開くと台 `S`{.Agda} と関係 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} を加える。
+構造 `𝒮ᵥ`{.Agda} は累積階層を台とし、真理値を零化命題 `Ω♯⁺ ℓ`{.Agda} にとる。ZF のモデルとは、その record が各公理の証拠を与える構造であり、どの証拠もこの論理の主張である。構造を開くと台 `S`{.Agda} と関係 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} を加える。
 <!--/-->
 
 ```agda
@@ -117,18 +117,18 @@ open import Cubical.Foundations.Prelude using ( isPropIsContr )
 ```
 
 <!--en-->
-**Lemma** (`realize`{.Agda}) Every axiom of the chapter says that the set of elements satisfying a condition `Q`{.Agda} exists and is unique, and the proofs follow one pattern. Given a candidate `b`{.Agda}, a function `to`{.Agda} from membership in `b`{.Agda} to `Q`{.Agda} and a function `from`{.Agda} in the other direction, `hProp♯≡`{.Agda} identifies the truth values `x ∈ˢ b`{.Agda} and `Q x`{.Agda}. Then `setOf-unique`{.Agda}, with the extensionality of the hierarchy, shows that `SetOf Q`{.Agda} is contractible.
+**Lemma** (`realize`{.Agda}) Every axiom of the chapter says that the set of elements satisfying a condition `Q`{.Agda} exists and is unique, and the proofs follow one pattern. Given a candidate `b`{.Agda}, a function `to`{.Agda} from membership in `b`{.Agda} to `Q`{.Agda} and a function `from`{.Agda} in the other direction, `Ω♯⁺≡`{.Agda} identifies the truth values `x ∈ˢ b`{.Agda} and `Q x`{.Agda}. Then `setOf-unique`{.Agda}, with the extensionality of the hierarchy, shows that `SetOf Q`{.Agda} is contractible.
 <!--zh-->
-**引理** (`realize`{.Agda}) 本章每条公理都说：满足条件 `Q`{.Agda} 的元素所成的集合存在且唯一，证明遵循同一个模式。给定候选集合 `b`{.Agda}、从属于 `b`{.Agda} 到 `Q`{.Agda} 的函数 `to`{.Agda}，以及反方向的函数 `from`{.Agda}，`hProp♯≡`{.Agda} 把真值 `x ∈ˢ b`{.Agda} 与 `Q x`{.Agda} 等同起来。再由 `setOf-unique`{.Agda} 和累积层级的外延性，`SetOf Q`{.Agda} 是可缩的。
+**引理** (`realize`{.Agda}) 本章每条公理都说：满足条件 `Q`{.Agda} 的元素所成的集合存在且唯一，证明遵循同一个模式。给定候选集合 `b`{.Agda}、从属于 `b`{.Agda} 到 `Q`{.Agda} 的函数 `to`{.Agda}，以及反方向的函数 `from`{.Agda}，`Ω♯⁺≡`{.Agda} 把真值 `x ∈ˢ b`{.Agda} 与 `Q x`{.Agda} 等同起来。再由 `setOf-unique`{.Agda} 和累积层级的外延性，`SetOf Q`{.Agda} 是可缩的。
 <!--ja-->
-**補題** (`realize`{.Agda}) この章のどの公理も、条件 `Q`{.Agda} を満たす要素からなる集合が存在し一意であることを述べ、証明は一つの型に従う。候補の集合 `b`{.Agda}、`b`{.Agda} への帰属から `Q`{.Agda} への関数 `to`{.Agda}、逆向きの関数 `from`{.Agda} が与えられたとき、`hProp♯≡`{.Agda} が真理値 `x ∈ˢ b`{.Agda} と `Q x`{.Agda} を同一視する。すると `setOf-unique`{.Agda} と階層の外延性により、`SetOf Q`{.Agda} は可縮である。
+**補題** (`realize`{.Agda}) この章のどの公理も、条件 `Q`{.Agda} を満たす要素からなる集合が存在し一意であることを述べ、証明は一つの型に従う。候補の集合 `b`{.Agda}、`b`{.Agda} への帰属から `Q`{.Agda} への関数 `to`{.Agda}、逆向きの関数 `from`{.Agda} が与えられたとき、`Ω♯⁺≡`{.Agda} が真理値 `x ∈ˢ b`{.Agda} と `Q x`{.Agda} を同一視する。すると `setOf-unique`{.Agda} と階層の外延性により、`SetOf Q`{.Agda} は可縮である。
 <!--/-->
 
 ```agda
-realize : (Q : S → Ω♯ ℓ) (b : S)
+realize : (Q : S → Ω♯⁺ ℓ) (b : S)
         → ((x : S) → x ∈ᵗ b → ⟨ Q x ⟩♯) → ((x : S) → ⟨ Q x ⟩♯ → x ∈ᵗ b)
         → isContr (SetOf Q)
-realize Q b to from = setOf-unique extensionalV Q (b , λ x → hProp♯≡ (to x) (from x))
+realize Q b to from = setOf-unique extensionalV Q (b , λ x → Ω♯⁺≡ (to x) (from x))
 ```
 
 <!--en-->
@@ -360,15 +360,15 @@ infinityZ = realize _ ω
 ```
 
 <!--en-->
-Separation by a condition valued in the small truth values `Ω₀ ℓ`{.Agda} is `separate₀`{.Agda} of the hierarchy chapter.
+Separation by a condition valued in the small truth values `Ω♯ ℓ`{.Agda} is `separate₀`{.Agda} of the hierarchy chapter.
 <!--zh-->
-按取值于小真值 `Ω₀ ℓ`{.Agda} 的条件分离，就是[层级]{.term-ref #hierarchy}一章的 `separate₀`{.Agda}。
+按取值于小真值 `Ω♯ ℓ`{.Agda} 的条件分离，就是[层级]{.term-ref #hierarchy}一章的 `separate₀`{.Agda}。
 <!--ja-->
-小さな真理値 `Ω₀ ℓ`{.Agda} に値をとる条件による分出は、階層の章の `separate₀`{.Agda} である。
+小さな真理値 `Ω♯ ℓ`{.Agda} に値をとる条件による分出は、階層の章の `separate₀`{.Agda} である。
 <!--/-->
 
 ```agda
-separationZ₀ : (a : S) (Q : S → Ω₀ ℓ) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ↑₀ (Q x)))
+separationZ₀ : (a : S) (Q : S → Ω♯ ℓ) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ↑⁺ (Q x)))
 separationZ₀ a Q = realize _ (separate₀ Q a)
   (λ x m → separate₀→ Q x a m .fst , lift (separate₀→ Q x a m .snd))
   (λ x h → separate₀← Q x a (h .fst) (lower (h .snd)))
@@ -421,7 +421,7 @@ private
 <!--/-->
 
 ```agda
-  small : (A : Ω♯ ℓ) (Q : hProp ℓ) → (⟨ A ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ A ⟩♯) → hasSize ℓ (A .fst)
+  small : (A : Ω♯⁺ ℓ) (Q : hProp ℓ) → (⟨ A ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ A ⟩♯) → hasSize ℓ (A .fst)
   small A Q f g = Q , propBiimpl→Equiv ⟨ A .fst ⟩isProp ⟨ Q ⟩isProp f g
 ```
 
@@ -436,7 +436,7 @@ private モジュール `Bounded`{.Agda} は、パス `pv`{.Agda} によって `
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → Ω♯ ℓ) (Q : (x : S) → hasSize ℓ (B x .fst)) where
+private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → Ω♯⁺ ℓ) (Q : (x : S) → hasSize ℓ (B x .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -698,15 +698,15 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} is treated in the same
 ```
 
 <!--en-->
-A small copy of a truth value of `Ω♯ ℓ`{.Agda} is a small truth value, since nullness passes along the equivalence (`code♯`{.Agda}). Separation by a `Δ₀`{.Agda} formula is separation by the code of its truth value.
+A small copy of a truth value of `Ω♯⁺ ℓ`{.Agda} is a small truth value, since nullness passes along the equivalence (`code♯`{.Agda}). Separation by a `Δ₀`{.Agda} formula is separation by the code of its truth value.
 <!--zh-->
-`Ω♯ ℓ`{.Agda} 中真值的小副本是一个小真值，因为零化性沿等价传递 (`code♯`{.Agda})。按 `Δ₀`{.Agda} 公式的分离，就是按其真值编码的分离。
+`Ω♯⁺ ℓ`{.Agda} 中真值的小副本是一个小真值，因为零化性沿等价传递 (`code♯`{.Agda})。按 `Δ₀`{.Agda} 公式的分离，就是按其真值编码的分离。
 <!--ja-->
-`Ω♯ ℓ`{.Agda} の真理値の小さな複製は小さな真理値である。零化性は同値に沿って移るからである (`code♯`{.Agda})。`Δ₀`{.Agda} の論理式による分出は、その真理値の符号による分出である。
+`Ω♯⁺ ℓ`{.Agda} の真理値の小さな複製は小さな真理値である。零化性は同値に沿って移るからである (`code♯`{.Agda})。`Δ₀`{.Agda} の論理式による分出は、その真理値の符号による分出である。
 <!--/-->
 
 ```agda
-code♯ : (A : Ω♯ ℓ) → hasSize ℓ (A .fst) → Ω₀ ℓ
+code♯ : (A : Ω♯⁺ ℓ) → hasSize ℓ (A .fst) → Ω♯ ℓ
 code♯ A (Q , e) = Q , λ P d f → equivFun e (A .snd P d λ p → invEq e (f p))
 ```
 
@@ -736,7 +736,7 @@ The condition `Q x`{.Agda} is the small truth value of `(x ∷ []) ⊨ φ`{.Agda
 
 ```agda
   where
-  Q : S → Ω₀ ℓ
+  Q : S → Ω♯ ℓ
   Q x = code♯ ((x ∷ []) ⊨ φ) (sm x)
 ```
 
@@ -763,7 +763,7 @@ Replacement needs no presentation either. Its conclusion `isContr (SetOf Q)`{.Ag
 <!--/-->
 
 ```agda
-nullSetOf : (Q : S → Ω♯ ℓ) → isNull ℓ (SetOf Q , λ u v → setOf-unique extensionalV Q u .snd v)
+nullSetOf : (Q : S → Ω♯⁺ ℓ) → isNull ℓ (SetOf Q , λ u v → setOf-unique extensionalV Q u .snd v)
 nullSetOf Q P d f = v , spec
   where
 ```
@@ -804,7 +804,7 @@ The specification is checked by separating truth values along `P`{.Agda}. For ea
 
 ```agda
   spec : (x : S) → (x ∈ v) ≡ Q x
-  spec x = sepHProp♯ P d (x ∈ v) (Q x) λ p →
+  spec x = sepΩ♯[] P d (x ∈ v) (Q x) λ p →
     cong (x ∈_) (glueSheaf-β isSheafV♯ P d g p) ∙ f p .snd x
 ```
 
@@ -834,7 +834,7 @@ The condition on `y`{.Agda} is that some member `x`{.Agda} of `a`{.Agda} satisfi
 
 ```agda
   private
-    Img : S → S → Ω♯ ℓ
+    Img : S → S → Ω♯⁺ ℓ
     Img a y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
 ```
 
@@ -1044,27 +1044,27 @@ The remaining fields give the numerals with their membership laws, and infinity:
 <!--en-->
 ## The lift
 
-Union and power set need, for every set, a function out of its members, and that is what the presentations of the preceding chapters provide. They are taken from Ω¬¬-resizing alone.
+Union and power set need, for every set, a function out of its members, and that is what the presentations of the preceding chapters provide. They are taken from Ω♯-resizing alone.
 <!--zh-->
 ## 提升
 
-并与幂集需要对每个集合都有一个从其成员出发的函数，而这正是前几章的呈现所提供的。它们只取自稳定命题宇宙降级。
+并与幂集需要对每个集合都有一个从其成员出发的函数，而这正是前几章的呈现所提供的。它们只取自 Ω♯ 降级。
 <!--ja-->
 ## 持ち上げ
 
-和集合と冪集合は、すべての集合についてその成員からの関数を必要とし、それを与えるのが前の諸章の提示である。これらは安定命題宇宙リサイズだけから得られる。
+和集合と冪集合は、すべての集合についてその成員からの関数を必要とし、それを与えるのが前の諸章の提示である。これらは Ω♯ リサイズだけから得られる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Lift₀ (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module Lift₀ (Ω♯r : Ω♯Resizing ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
-  open import V.Constructions {ℓ} Ω₀r using ( ⋃_; ⋃→; ⋃←; 𝒫V; power→; power← )
+  open import V.Constructions {ℓ} Ω♯r using ( ⋃_; ⋃→; ⋃←; 𝒫V; power→; power← )
 
   unionZ : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
   unionZ a = realize _ (⋃ a) (λ x → ⋃→) (λ x → ⋃←)
@@ -1085,38 +1085,38 @@ Separation for an arbitrary formula needs a small copy of a truth value with unb
 <!--/-->
 
 ```agda
-separationNR : NR ℓ → (a : S) (φ : Formula S 1)
+separationNullResizing : NullResizing ℓ → (a : S) (φ : Formula S 1)
              → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
-separationNR nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ φ) .fst) (((x ∷ []) ⊨ φ) .snd)
+separationNullResizing nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ φ) .fst) (((x ∷ []) ⊨ φ) .snd)
 ```
 
 <!--en-->
-**Construction** (`liftV`{.Agda}) Ω♯-resizing lifts the weak model: union and power set from its Ω¬¬-resizing half, separation from its null-resizing half.
+**Construction** (`liftV`{.Agda}) Ω♯⁺-resizing lifts the weak model: union and power set from its Ω♯-resizing half, separation from its null-resizing half.
 <!--zh-->
-**构造** (`liftV`{.Agda}) 层化命题宇宙降级提升弱模型：并与幂集取自它的稳定命题宇宙降级一半，分离取自它的零化命题降级一半。
+**构造** (`liftV`{.Agda}) Ω♯⁺ 降级提升弱模型：并与幂集取自它的 Ω♯ 降级一半，分离取自它的零化命题降级一半。
 <!--ja-->
-**構成** (`liftV`{.Agda}) 層化命題宇宙リサイズは弱いモデルを持ち上げる。和集合と冪集合はその安定命題宇宙リサイズの半分から、分出はその零化命題リサイズの半分から得る。
+**構成** (`liftV`{.Agda}) Ω♯⁺ リサイズは弱いモデルを持ち上げる。和集合と冪集合はその Ω♯ リサイズの半分から、分出はその零化命題リサイズの半分から得る。
 <!--/-->
 
 ```agda
-liftV : ΩResizing♯ ℓ → ZFLift V⊨ZF₀
-liftV Ωr = record
-  { hasUnion      = Lift₀.unionZ (Ω♯r→Ω₀r Ωr)
-  ; hasSeparation = separationNR (Ω♯r→NR Ωr)
-  ; hasPower      = Lift₀.powerZ (Ω♯r→Ω₀r Ωr) }
+liftV : Ω♯⁺Resizing ℓ → ZFLift V⊨ZF₀
+liftV Ω♯⁺r = record
+  { hasUnion      = Lift₀.unionZ (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+  ; hasSeparation = separationNullResizing (Ω♯⁺Resizing→NullResizing Ω♯⁺r)
+  ; hasPower      = Lift₀.powerZ (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) }
 ```
 
 <!--en-->
-**Theorem** (`V⊨ZF`{.Agda}) Under Ω♯-resizing, the cumulative hierarchy is a model of ZF: the weak model assembled with its lift.
+**Theorem** (`V⊨ZF`{.Agda}) Under Ω♯⁺-resizing, the cumulative hierarchy is a model of ZF: the weak model assembled with its lift.
 <!--zh-->
-**定理** (`V⊨ZF`{.Agda}) 在层化命题宇宙降级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
+**定理** (`V⊨ZF`{.Agda}) 在 Ω♯⁺ 降级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
 <!--ja-->
-**定理** (`V⊨ZF`{.Agda}) 層化命題宇宙リサイズのもとで、累積階層は ZF のモデルである。それは弱いモデルとその持ち上げを組み上げたものである。
+**定理** (`V⊨ZF`{.Agda}) Ω♯⁺ リサイズのもとで、累積階層は ZF のモデルである。それは弱いモデルとその持ち上げを組み上げたものである。
 <!--/-->
 
 ```agda
-V⊨ZF : ΩResizing♯ ℓ → isZFModel
-V⊨ZF Ωr = assemble V⊨ZF₀ (liftV Ωr)
+V⊨ZF : Ω♯⁺Resizing ℓ → isZFModel
+V⊨ZF Ω♯⁺r = assemble V⊨ZF₀ (liftV Ω♯⁺r)
 ```
 
 <!--en-->
@@ -1131,10 +1131,10 @@ The ledger of the theorem, read off the two records:
 | separation by small conditions and `Δ₀`{.Agda} formulas | none | `separationZ₀`{.Agda}, `separationΔ₀`{.Agda} |
 | replacement | none | `replacementZ`{.Agda} |
 | infinity | none | `infinityZ`{.Agda} |
-| union | Ω¬¬-resizing | `Lift₀.unionZ`{.Agda} |
-| power set | Ω¬¬-resizing | `Lift₀.powerZ`{.Agda} |
-| separation for every formula | null resizing | `separationNR`{.Agda} |
-: Which part of Ω♯-resizing each axiom of ZF consumes in the cumulative hierarchy
+| union | Ω♯-resizing | `Lift₀.unionZ`{.Agda} |
+| power set | Ω♯-resizing | `Lift₀.powerZ`{.Agda} |
+| separation for every formula | null resizing | `separationNullResizing`{.Agda} |
+: Which part of Ω♯⁺-resizing each axiom of ZF consumes in the cumulative hierarchy
 <!--zh-->
 从两个 record 读出的该定理的账目：
 
@@ -1147,10 +1147,10 @@ The ledger of the theorem, read off the two records:
 | 按小条件与 `Δ₀`{.Agda} 公式分离 | 无 | `separationZ₀`{.Agda}、`separationΔ₀`{.Agda} |
 | 替换 | 无 | `replacementZ`{.Agda} |
 | 无穷 | 无 | `infinityZ`{.Agda} |
-| 并 | 稳定命题宇宙降级 | `Lift₀.unionZ`{.Agda} |
-| 幂集 | 稳定命题宇宙降级 | `Lift₀.powerZ`{.Agda} |
-| 对任意公式分离 | 零化命题降级 | `separationNR`{.Agda} |
-: 在累积层级中，ZF 的每条公理消耗层化命题宇宙降级的哪一部分
+| 并 | Ω♯ 降级 | `Lift₀.unionZ`{.Agda} |
+| 幂集 | Ω♯ 降级 | `Lift₀.powerZ`{.Agda} |
+| 对任意公式分离 | 零化命题降级 | `separationNullResizing`{.Agda} |
+: 在累积层级中，ZF 的每条公理消耗 Ω♯⁺ 降级的哪一部分
 <!--ja-->
 二つの record から読み取れる、この定理の帳簿は次のとおりである。
 
@@ -1163,24 +1163,24 @@ The ledger of the theorem, read off the two records:
 | 小さな条件と `Δ₀`{.Agda} の論理式による分出 | なし | `separationZ₀`{.Agda}、`separationΔ₀`{.Agda} |
 | 置換 | なし | `replacementZ`{.Agda} |
 | 無限 | なし | `infinityZ`{.Agda} |
-| 和集合 | 安定命題宇宙リサイズ | `Lift₀.unionZ`{.Agda} |
-| 冪集合 | 安定命題宇宙リサイズ | `Lift₀.powerZ`{.Agda} |
-| 任意の論理式による分出 | 零化命題リサイズ | `separationNR`{.Agda} |
-: 累積階層において、ZF の各公理が層化命題宇宙リサイズのどの部分を消費するか
+| 和集合 | Ω♯ リサイズ | `Lift₀.unionZ`{.Agda} |
+| 冪集合 | Ω♯ リサイズ | `Lift₀.powerZ`{.Agda} |
+| 任意の論理式による分出 | 零化命題リサイズ | `separationNullResizing`{.Agda} |
+: 累積階層において、ZF の各公理が Ω♯⁺ リサイズのどの部分を消費するか
 <!--/-->
 
 <!--en-->
 ## The presentation theorem
 
-Ω¬¬-resizing is not merely sufficient for presentations; it is what they say. The two-element set `{∅, {∅}}`{.Agda} already has a type of members equivalent to `Ω₀ ℓ`{.Agda}: a small truth value `Q`{.Agda} gives the member glued along the decision of `Q`{.Agda}, which is `{∅}`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where it is refuted, and a member `z`{.Agda} gives the small truth value of `∅ ∈ z`{.Agda}.
+Ω♯-resizing is not merely sufficient for presentations; it is what they say. The two-element set `{∅, {∅}}`{.Agda} already has a type of members equivalent to `Ω♯ ℓ`{.Agda}: a small truth value `Q`{.Agda} gives the member glued along the decision of `Q`{.Agda}, which is `{∅}`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where it is refuted, and a member `z`{.Agda} gives the small truth value of `∅ ∈ z`{.Agda}.
 <!--zh-->
 ## 呈现定理
 
-稳定命题宇宙降级对呈现而言不只是充分的；它正是呈现所说的内容。二元集合 `{∅, {∅}}`{.Agda} 的成员类型就已经等价于 `Ω₀ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
+Ω♯ 降级对呈现而言不只是充分的；它正是呈现所说的内容。二元集合 `{∅, {∅}}`{.Agda} 的成员类型就已经等价于 `Ω♯ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
 <!--ja-->
 ## 提示定理
 
-安定命題宇宙リサイズは、提示にとって十分であるだけではない。それは提示が述べることそのものである。二元集合 `{∅, {∅}}`{.Agda} の成員の型はすでに `Ω₀ ℓ`{.Agda} と同値である。小さな真理値 `Q`{.Agda} は、`Q`{.Agda} の判定に沿って貼り合わせた成員を与え、それは `Q`{.Agda} が成り立つところでは `{∅}`{.Agda}、反駁されるところでは `∅`{.Agda} である。成員 `z`{.Agda} は `∅ ∈ z`{.Agda} の小さな真理値を与える。
+Ω♯ リサイズは、提示にとって十分であるだけではない。それは提示が述べることそのものである。二元集合 `{∅, {∅}}`{.Agda} の成員の型はすでに `Ω♯ ℓ`{.Agda} と同値である。小さな真理値 `Q`{.Agda} は、`Q`{.Agda} の判定に沿って貼り合わせた成員を与え、それは `Q`{.Agda} が成り立つところでは `{∅}`{.Agda}、反駁されるところでは `∅`{.Agda} である。成員 `z`{.Agda} は `∅ ∈ z`{.Agda} の小さな真理値を与える。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1249,7 +1249,7 @@ private module TwoElement where
 <!--/-->
 
 ```agda
-  sub : Ω₀ ℓ → V♯
+  sub : Ω♯ ℓ → V♯
   sub Q = glue (decProp (Q .fst)) (irrefutableDec (Q .fst)) (⊎-rec (λ _ → one) (λ _ → ∅))
 ```
 
@@ -1262,7 +1262,7 @@ private module TwoElement where
 <!--/-->
 
 ```agda
-  sub∈two : (Q : Ω₀ ℓ) → sub Q ∈ᵗ two
+  sub∈two : (Q : Ω♯ ℓ) → sub Q ∈ᵗ two
   sub∈two Q = irrefutable♯ P d which
     where
 ```
@@ -1304,7 +1304,7 @@ For a proof of `Q`{.Agda} the set is `one`{.Agda}, with the index `inr tt*`{.Agd
 <!--/-->
 
 ```agda
-  has∅ : V♯ → Ω₀ ℓ
+  has∅ : V♯ → Ω♯ ℓ
   has∅ z = ∈-small ∅ z .fst , ∈-smallNull ∅ z
 ```
 
@@ -1373,7 +1373,7 @@ The index `inl _`{.Agda} gives the equality directly. The index `inr _`{.Agda} m
 <!--/-->
 
 ```agda
-  Φ : Ω₀ ℓ → Mem two
+  Φ : Ω♯ ℓ → Mem two
   Φ Q = sub Q , sub∈two Q
 ```
 
@@ -1386,21 +1386,21 @@ The index `inl _`{.Agda} gives the equality directly. The index `inr _`{.Agda} m
 <!--/-->
 
 ```agda
-  Ψ : Mem two → Ω₀ ℓ
+  Ψ : Mem two → Ω♯ ℓ
   Ψ (z , _) = has∅ z
 ```
 
 <!--en-->
-**Lemma** (`ΨΦ`{.Agda}) Reading off the truth value of `sub T`{.Agda} returns `T`{.Agda}. By `Ω₀≡`{.Agda} it suffices to give implications in both directions. Suppose that `∅`{.Agda} belongs to `sub T`{.Agda}. If `T`{.Agda} were refuted by `nq`{.Agda}, the membership at the decision `inr nq`{.Agda} would put `∅`{.Agda} in `∅`{.Agda}, which `∅∉∅`{.Agda} forbids. Since `T`{.Agda} is null, `null→stable₀`{.Agda} turns this double negation into a proof of `T`{.Agda}.
+**Lemma** (`ΨΦ`{.Agda}) Reading off the truth value of `sub T`{.Agda} returns `T`{.Agda}. By `Ω♯≡`{.Agda} it suffices to give implications in both directions. Suppose that `∅`{.Agda} belongs to `sub T`{.Agda}. If `T`{.Agda} were refuted by `nq`{.Agda}, the membership at the decision `inr nq`{.Agda} would put `∅`{.Agda} in `∅`{.Agda}, which `∅∉∅`{.Agda} forbids. Since `T`{.Agda} is null, `null→stable₀`{.Agda} turns this double negation into a proof of `T`{.Agda}.
 <!--zh-->
-**引理** (`ΨΦ`{.Agda}) 读出 `sub T`{.Agda} 的真值，得回 `T`{.Agda}。由 `Ω₀≡`{.Agda}，只需给出两个方向的蕴涵。设 `∅`{.Agda} 属于 `sub T`{.Agda}。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则在判定 `inr nq`{.Agda} 处的成员关系会把 `∅`{.Agda} 放进 `∅`{.Agda}，这被 `∅∉∅`{.Agda} 禁止。因为 `T`{.Agda} 是零化命题，`null→stable₀`{.Agda} 把这个双重否定变成 `T`{.Agda} 的证明。
+**引理** (`ΨΦ`{.Agda}) 读出 `sub T`{.Agda} 的真值，得回 `T`{.Agda}。由 `Ω♯≡`{.Agda}，只需给出两个方向的蕴涵。设 `∅`{.Agda} 属于 `sub T`{.Agda}。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则在判定 `inr nq`{.Agda} 处的成员关系会把 `∅`{.Agda} 放进 `∅`{.Agda}，这被 `∅∉∅`{.Agda} 禁止。因为 `T`{.Agda} 是零化命题，`null→stable₀`{.Agda} 把这个双重否定变成 `T`{.Agda} 的证明。
 <!--ja-->
-**補題** (`ΨΦ`{.Agda}) `sub T`{.Agda} の真理値を読み取ると `T`{.Agda} に戻る。`Ω₀≡`{.Agda} により、両方向の含意を与えれば十分である。`∅`{.Agda} が `sub T`{.Agda} に属するとする。`T`{.Agda} が `nq`{.Agda} で反駁されるとすれば、判定 `inr nq`{.Agda} での帰属関係が `∅`{.Agda} を `∅`{.Agda} に属させるが、`∅∉∅`{.Agda} がこれを禁じる。`T`{.Agda} は零化命題なので、`null→stable₀`{.Agda} がこの二重否定を `T`{.Agda} の証明に変える。
+**補題** (`ΨΦ`{.Agda}) `sub T`{.Agda} の真理値を読み取ると `T`{.Agda} に戻る。`Ω♯≡`{.Agda} により、両方向の含意を与えれば十分である。`∅`{.Agda} が `sub T`{.Agda} に属するとする。`T`{.Agda} が `nq`{.Agda} で反駁されるとすれば、判定 `inr nq`{.Agda} での帰属関係が `∅`{.Agda} を `∅`{.Agda} に属させるが、`∅∉∅`{.Agda} がこれを禁じる。`T`{.Agda} は零化命題なので、`null→stable₀`{.Agda} がこの二重否定を `T`{.Agda} の証明に変える。
 <!--/-->
 
 ```agda
-  ΨΦ : (T : Ω₀ ℓ) → Ψ (Φ T) ≡ T
-  ΨΦ T = Ω₀≡ (λ h → null→stable₀ (T .fst) (T .snd) λ nq → ∅∉∅ (invEq (∈-small ∅ (sub T) .snd) h (inr nq)))
+  ΨΦ : (T : Ω♯ ℓ) → Ψ (Φ T) ≡ T
+  ΨΦ T = Ω♯≡ (λ h → null→stable₀ (T .fst) (T .snd) λ nq → ∅∉∅ (invEq (∈-small ∅ (sub T) .snd) h (inr nq)))
              (λ q → equivFun (∈-small ∅ (sub T) .snd) (in∅ q))
     where
 ```
@@ -1463,32 +1463,32 @@ For a proof `q`{.Agda} of `Q`{.Agda}, the gluing law identifies `sub Q`{.Agda} w
 ```
 
 <!--en-->
-**Construction** (`Mem-two≃Ω₀`{.Agda}) The maps `Ψ`{.Agda} and `Φ`{.Agda}, with the two homotopies `ΨΦ`{.Agda} and `ΦΨ`{.Agda}, form an isomorphism between the members of `two`{.Agda} and the small truth values, hence an equivalence.
+**Construction** (`Mem-two≃Ω♯`{.Agda}) The maps `Ψ`{.Agda} and `Φ`{.Agda}, with the two homotopies `ΨΦ`{.Agda} and `ΦΨ`{.Agda}, form an isomorphism between the members of `two`{.Agda} and the small truth values, hence an equivalence.
 <!--zh-->
-**构造** (`Mem-two≃Ω₀`{.Agda}) 映射 `Ψ`{.Agda} 与 `Φ`{.Agda}，连同两个同伦 `ΨΦ`{.Agda} 与 `ΦΨ`{.Agda}，构成 `two`{.Agda} 的成员与小真值之间的同构，因而是一个等价。
+**构造** (`Mem-two≃Ω♯`{.Agda}) 映射 `Ψ`{.Agda} 与 `Φ`{.Agda}，连同两个同伦 `ΨΦ`{.Agda} 与 `ΦΨ`{.Agda}，构成 `two`{.Agda} 的成员与小真值之间的同构，因而是一个等价。
 <!--ja-->
-**構成** (`Mem-two≃Ω₀`{.Agda}) 写像 `Ψ`{.Agda} と `Φ`{.Agda} は、二つのホモトピー `ΨΦ`{.Agda}、`ΦΨ`{.Agda} とともに、`two`{.Agda} の成員と小さな真理値の間の同型をなし、したがって同値である。
+**構成** (`Mem-two≃Ω♯`{.Agda}) 写像 `Ψ`{.Agda} と `Φ`{.Agda} は、二つのホモトピー `ΨΦ`{.Agda}、`ΦΨ`{.Agda} とともに、`two`{.Agda} の成員と小さな真理値の間の同型をなし、したがって同値である。
 <!--/-->
 
 ```agda
-  Mem-two≃Ω₀ : Mem two ≃ Ω₀ ℓ
-  Mem-two≃Ω₀ = isoToEquiv (iso Ψ Φ ΨΦ ΦΨ)
+  Mem-two≃Ω♯ : Mem two ≃ Ω♯ ℓ
+  Mem-two≃Ω♯ = isoToEquiv (iso Ψ Φ ΨΦ ΦΨ)
 ```
 
 </div>
 </details>
 
 <!--en-->
-**Theorem** (`presentation`{.Agda}) Every set of the hierarchy has an essentially small type of members exactly when Ω¬¬-resizing holds. One direction is `small`{.Agda} of the presentation chapter; the other reads a small copy of `Ω₀ ℓ`{.Agda} off the members of `{∅, {∅}}`{.Agda}.
+**Theorem** (`presentation`{.Agda}) Every set of the hierarchy has an essentially small type of members exactly when Ω♯-resizing holds. One direction is `small`{.Agda} of the presentation chapter; the other reads a small copy of `Ω♯ ℓ`{.Agda} off the members of `{∅, {∅}}`{.Agda}.
 <!--zh-->
-**定理** (`presentation`{.Agda}) [层级]{.term-ref #hierarchy}中每个集合都有本质上小的成员类型，当且仅当稳定命题宇宙降级成立。一个方向是呈现一章的 `small`{.Agda}；另一个方向从 `{∅, {∅}}`{.Agda} 的成员读出 `Ω₀ ℓ`{.Agda} 的小副本。
+**定理** (`presentation`{.Agda}) [层级]{.term-ref #hierarchy}中每个集合都有本质上小的成员类型，当且仅当 Ω♯ 降级成立。一个方向是呈现一章的 `small`{.Agda}；另一个方向从 `{∅, {∅}}`{.Agda} 的成员读出 `Ω♯ ℓ`{.Agda} 的小副本。
 <!--ja-->
-**定理** (`presentation`{.Agda}) 階層のすべての集合が本質的に小さな成員の型をもつのは、安定命題宇宙リサイズが成り立つときであり、そのときに限る。一方の向きは提示の章の `small`{.Agda} であり、他方は `{∅, {∅}}`{.Agda} の成員から `Ω₀ ℓ`{.Agda} の小さな複製を読み取る。
+**定理** (`presentation`{.Agda}) 階層のすべての集合が本質的に小さな成員の型をもつのは、Ω♯ リサイズが成り立つときであり、そのときに限る。一方の向きは提示の章の `small`{.Agda} であり、他方は `{∅, {∅}}`{.Agda} の成員から `Ω♯ ℓ`{.Agda} の小さな複製を読み取る。
 <!--/-->
 
 ```agda
-presentation : (isEssSmall (Ω₀ ℓ) → (v : V♯) → isEssSmall (Mem v))
-             × (((v : V♯) → isEssSmall (Mem v)) → isEssSmall (Ω₀ ℓ))
-presentation = (λ Ω₀r → V.Presentation.small Ω₀r)
-             , λ sm → sm TwoElement.two .fst , compEquiv (sm TwoElement.two .snd) TwoElement.Mem-two≃Ω₀
+presentation : (Ω♯Resizing ℓ → (v : V♯) → isEssSmall (Mem v))
+             × (((v : V♯) → isEssSmall (Mem v)) → Ω♯Resizing ℓ)
+presentation = (λ Ω♯r → V.Presentation.small Ω♯r)
+             , λ sm → sm TwoElement.two .fst , compEquiv (sm TwoElement.two .snd) TwoElement.Mem-two≃Ω♯
 ```

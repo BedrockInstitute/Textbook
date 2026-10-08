@@ -12,24 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`levelFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`level-sound`{.Agda}) and, inside adequate stages, complete (`level-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`stageFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`stage-sound`{.Agda}) and, inside adequate stages, complete (`stage-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把「某集合是给定序数处的可构造[层]{.term-ref #stage}」这一关系写成有界公式 (`levelFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`level-sound`{.Agda})，且在充分层内完备 (`level-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把「某集合是给定序数处的可构造[层]{.term-ref #stage}」这一关系写成有界公式 (`stageFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`stage-sound`{.Agda})，且在充分层内完备 (`stage-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`levelFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`level-sound`{.Agda}) と、十分な段階の内部では完全であること (`level-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`stageFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`stage-sound`{.Agda}) と、十分な段階の内部では完全であること (`stage-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.HierarchyDescription {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.HierarchyDescription {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀; δ-∧; δ-∃∈ )
@@ -39,28 +39,28 @@ open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
 import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ∅-empty; #_; sucV; ω )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ∅-empty; #_; sucV; ω )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using
   ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord; #∈ω )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; Lset-suc )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL-fst )
-open import L.Coding.Expressions {ℓ} Ωr using
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord; #∈ω )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; Lset-suc )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL-fst )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using
   ( sucAtL; sh; i0; i1; i2; i3; i8 )
-open import L.Coding.NumeralBound {ℓ} Ωr using ( module Bound )
-open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes )
-open import L.Coding.Model {ℓ} Ωr using ( container )
-open import L.Coding.Quantification {ℓ} Ωr using
+open import L.Coding.NumeralBound {ℓ} Ω♯⁺r using ( module Bound )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( container )
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; down; suc-out; suc-in; sndEx; sndAll; bothAll; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags; shN )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( nn; module Tower )
-open import L.Hierarchy {ℓ} Ωr using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
-open import L.GCH.SkolemHull {ℓ} Ωr using ( module Cnt; erase-Δ₀; isOrd-at-p; Δ₀-isOrd-at-p; _⊨ₚ_ )
-open import L.Coding.SatisfactionGraphSet {ℓ} Ωr using ( module SatGraph )
-open import L.GCH.SatisfactionDescription {ℓ} Ωr using ( satAt; sat-complete )
-open import L.GCH.DefinablePowerSetDescription {ℓ} Ωr using ( defAt; def-sound; def-complete )
-open import L.GCH.AdequateStages {ℓ} Ωr using ( Adequate; module Adequate; module At; Lset∈suc )
+open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags; shN )
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( nn; module Tower )
+open import L.Hierarchy {ℓ} Ω♯⁺r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
+open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using ( module Cnt; erase-Δ₀; isOrd-at-p; Δ₀-isOrd-at-p; _⊨ₚ_ )
+open import L.Coding.SatisfactionGraphSet {ℓ} Ω♯⁺r using ( module SatGraph )
+open import L.GCH.SatisfactionDescription {ℓ} Ω♯⁺r using ( satAt; sat-complete )
+open import L.GCH.DefinablePowerSetDescription {ℓ} Ω♯⁺r using ( defAt; def-sound; def-complete )
+open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Adequate; module Adequate; module At; Lset∈suc )
 ```
 
 ```agda
@@ -659,13 +659,13 @@ module Inner where
 </details>
 
 ```agda
-levelFo : Formula (⊥* {ℓ-suc ℓ}) 3
-levelFo = isOrd-at-p ∧̇ Inner.erased
+stageFo : Formula (⊥* {ℓ-suc ℓ}) 3
+stageFo = isOrd-at-p ∧̇ Inner.erased
 ```
 
 ```agda
-Δ₀-levelFo : Δ₀ levelFo
-Δ₀-levelFo = δ-∧ Δ₀-isOrd-at-p Inner.Δ₀-erased
+Δ₀-stageFo : Δ₀ stageFo
+Δ₀-stageFo = δ-∧ Δ₀-isOrd-at-p Inner.Δ₀-erased
 ```
 
 ```agda
@@ -725,7 +725,7 @@ private module Sound where
 ```
 
 ```agda
-  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed levelFo ⟩♯ → a .fst ≡ Lset (p .fst)
+  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed stageFo ⟩♯ → a .fst ≡ Lset (p .fst)
   sound-L a p z (ho , hφ) =
     go (subst (λ ψ → ⟨ (a ∷ p ∷ z ∷ []) ⊨ ψ ⟩♯) (Cnt.erase-inv three count-three) hφ)
     where
@@ -772,11 +772,11 @@ private module Sound where
 </details>
 
 ```agda
-level-sound : (a p z : V♯) → ⟨ isL a ⟩ → ⟨ isL p ⟩ → ⟨ isL z ⟩
-            → ⟨ (a ∷ p ∷ z ∷ []) ⊨ₚ levelFo ⟩♯ → a ≡ Lset p
-level-sound a p z la lp lz h =
+stage-sound : (a p z : V♯) → ⟨ isL a ⟩ → ⟨ isL p ⟩ → ⟨ isL z ⟩
+            → ⟨ (a ∷ p ∷ z ∷ []) ⊨ₚ stageFo ⟩♯ → a ≡ Lset p
+stage-sound a p z la lp lz h =
   Sound.sound-L (a , la) (p , lp) (z , lz)
-    (subst ⟨_⟩♯ (sym (read Δ₀-levelFo ((a , la) ∷ (p , lp) ∷ (z , lz) ∷ []))) h)
+    (subst ⟨_⟩♯ (sym (read Δ₀-stageFo ((a , la) ∷ (p , lp) ∷ (z , lz) ∷ []))) h)
 ```
 
 <details open class="submodule-fold">
@@ -908,15 +908,15 @@ private module Complete (lam : V♯) (ad : Adequate lam) (p : V♯) (op : IsOrd 
 ```
 
 ```agda
-  complete : ⟨ (Lset p ∷ p ∷ Lset lam ∷ []) ⊨ₚ levelFo ⟩♯
-  complete = subst ⟨_⟩♯ (read Δ₀-levelFo (aS ∷ pS ∷ zS ∷ [])) (ord-in aS pS zS op , hφ)
+  complete : ⟨ (Lset p ∷ p ∷ Lset lam ∷ []) ⊨ₚ stageFo ⟩♯
+  complete = subst ⟨_⟩♯ (read Δ₀-stageFo (aS ∷ pS ∷ zS ∷ [])) (ord-in aS pS zS op , hφ)
 ```
 
 </div>
 </details>
 
 ```agda
-level-complete : (γ : V♯) → Adequate γ → (p : V♯) → IsOrd p → p ∈ᵗ γ
-               → ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ levelFo ⟩♯
-level-complete γ ad p op p∈ = Complete.complete γ ad p op p∈
+stage-complete : (γ : V♯) → Adequate γ → (p : V♯) → IsOrd p → p ∈ᵗ γ
+               → ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ stageFo ⟩♯
+stage-complete γ ad p op p∈ = Complete.complete γ ad p op p∈
 ```

@@ -12,55 +12,55 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter constructs order types inside the constructible universe: a well-founded relation coded there is collapsed onto ordinals, the exact range of the collapse (`otL`{.Agda}) and the graph of the collapse (`colTable`{.Agda}) are collected as sets, and the graph is a coded injection of the original domain into that range once trichotomy holds (`Code`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs order types inside the constructible universe: a well-founded relation coded there is collapsed onto ordinals, the exact range of the collapse (`otL`{.Agda}) and the graph of the collapse (`colTable`{.Agda}) are collected as sets, and the graph is a coded injection of the original domain into that range once trichotomy holds (`Code`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分法成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分法成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分法が成り立つとき、このグラフは元の領域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分法が成り立つとき、このグラフは元の領域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.OrderType {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.OrderType {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR )
+  using ( isNull; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( suc-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc )
-open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} Ωr
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
+open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} Ω♯⁺r
   using () renaming ( module Graph to RecursionGraph )
-open import L.Coding.Model {ℓ} Ωr
+open import L.Coding.Model {ℓ} Ω♯⁺r
   using ( appAt; appAt-adequate; appC; appC-adequate; prʟ; prʟ-fst; svAt; domAt )
-open import L.Coding.Expressions {ℓ} Ωr using ( module PairExpression )
-open import L.Coding.Injection {ℓ} Ωr using ( injAt; injAt-in )
-open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL )
-open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap ) renaming ( module Inj to DefinableInj )
-open import L.Mostowski {ℓ} Ωr using ( module Mostowski )
-open import L.Recursion.Graph {ℓ} Ωr public using ( module PairFo )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( module PairExpression )
+open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt; injAt-in )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( InjCode; InjL )
+open import L.DefinableInjection {ℓ} Ω♯⁺r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
+open import L.Mostowski {ℓ} Ω♯⁺r using ( module Mostowski )
+open import L.Recursion.Graph {ℓ} Ω♯⁺r public using ( module PairFo )
 ```
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; isSetS )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (Ω♯r→NR Ωr) using ( byCases )
+open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
@@ -340,7 +340,7 @@ module Internal (D R : S)
 
       go : (a : Dom) → ((b : Dom) → b ≺ a → (v : S) → Holds F (up b) v → v .fst ≡ col b)
          → (v : S) → Holds F (up a) v → v .fst ≡ col a
-      go a IH v hv = extensionalV {a = v .fst} {b = col a} (λ w → hProp♯≡ (fwd w) (bwd w))
+      go a IH v hv = extensionalV {a = v .fst} {b = col a} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
         where
         cmp : Complete F R (up a)
         cmp = hc (up a) v hv .fst

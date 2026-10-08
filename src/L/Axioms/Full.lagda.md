@@ -12,24 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves separation and replacement in the constructible universe for arbitrary first-order formulas (`hasSeparationL`{.Agda}, `hasReplacementL`{.Agda}). Separation relativizes the formula to a stage obtained by reflection, which makes its quantifiers bounded and reduces it to the bounded case; replacement places the image of a functional relation in a stage and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves separation and replacement in the constructible universe for arbitrary first-order formulas (`hasSeparationL`{.Agda}, `hasReplacementL`{.Agda}). Separation relativizes the formula to a stage obtained by reflection, which makes its quantifiers bounded and reduces it to the bounded case; replacement places the image of a functional relation in a stage and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一[层]{.term-ref #stage}，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一[层]{.term-ref #stage}，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一[层]{.term-ref #stage}，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一[层]{.term-ref #stage}，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙において、任意の一階論理式に対する分出と置換を証明する (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分出は論理式を、反映によって得られる段階へ相対化して量化子を有界にし、有界な場合に帰着させる。置換は関数的な関係の像をある段階に入れ、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙において、任意の一階論理式に対する分出と置換を証明する (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分出は論理式を、反映によって得られる段階へ相対化して量化子を有界にし、有界な場合に帰着させる。置換は関数的な関係の像をある段階に入れ、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Axioms.Full {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Axioms.Full {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( con; Formula; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
@@ -37,12 +37,12 @@ open import FOL.Manipulation.Relativization using ( relativize; Δ₀-relativize
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono )
-open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Separation {ℓ} (Ω♯r→Ω₀r Ωr) using ( module FunctionalImage; separateΔ₀ )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
-open import L.FormulaReflection {ℓ} Ωr using ( mkReflect )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono )
+open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Separation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module FunctionalImage; separateΔ₀ )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
+open import L.FormulaReflection {ℓ} Ω♯⁺r using ( mkReflect )
 ```
 
 <!--en-->
@@ -264,17 +264,17 @@ Let `x`{.Agda} be an element of `a`{.Agda}. By `transIn`{.Agda}, `x`{.Agda} belo
 ```
 
 <!--en-->
-The two classes both have the form "belongs to `a`{.Agda} and satisfies a formula". Function extensionality and `hProp♯≡`{.Agda} reduce their equality to two implications at each `x`{.Agda}. In both the first component, the membership in `a`{.Agda}, is kept, and the second is transported along `bridge x`{.Agda} forward or backward.
+The two classes both have the form "belongs to `a`{.Agda} and satisfies a formula". Function extensionality and `Ω♯⁺≡`{.Agda} reduce their equality to two implications at each `x`{.Agda}. In both the first component, the membership in `a`{.Agda}, is kept, and the second is transported along `bridge x`{.Agda} forward or backward.
 <!--zh-->
-两个类的形式相同：「属于 `a`{.Agda} 且满足某个公式」。函数外延性与 `hProp♯≡`{.Agda} 把它们的相等化为每个 `x`{.Agda} 处的两个蕴涵。在两个蕴涵中，第一分量，即属于 `a`{.Agda}，保持不变，第二分量沿 `bridge x`{.Agda} 正向或反向传输。
+两个类的形式相同：「属于 `a`{.Agda} 且满足某个公式」。函数外延性与 `Ω♯⁺≡`{.Agda} 把它们的相等化为每个 `x`{.Agda} 处的两个蕴涵。在两个蕴涵中，第一分量，即属于 `a`{.Agda}，保持不变，第二分量沿 `bridge x`{.Agda} 正向或反向传输。
 <!--ja-->
-二つのクラスはどちらも「`a`{.Agda} に属し、ある論理式を満たす」という形をしている。関数外延性と `hProp♯≡`{.Agda} により、それらの等式は各 `x`{.Agda} での二つの含意に帰着する。どちらでも第一成分、つまり `a`{.Agda} への所属は保たれ、第二成分は `bridge x`{.Agda} に沿って順方向または逆方向に輸送される。
+二つのクラスはどちらも「`a`{.Agda} に属し、ある論理式を満たす」という形をしている。関数外延性と `Ω♯⁺≡`{.Agda} により、それらの等式は各 `x`{.Agda} での二つの含意に帰着する。どちらでも第一成分、つまり `a`{.Agda} への所属は保たれ、第二成分は `bridge x`{.Agda} に沿って順方向または逆方向に輸送される。
 <!--/-->
 
 ```agda
   Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
      ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ relativize c φ))
-  Q≡ = funExt (λ x → hProp♯≡
+  Q≡ = funExt (λ x → Ω♯⁺≡
     (λ h → h .fst , subst ⟨_⟩♯ (bridge x (h .fst)) (h .snd))
     (λ h → h .fst , subst ⟨_⟩♯ (sym (bridge x (h .fst))) (h .snd)))
 ```
@@ -360,7 +360,7 @@ The class `Image`{.Agda} assigns to `y`{.Agda} the truth value that some `x`{.Ag
 <!--/-->
 
 ```agda
-    Image : S → Ω♯ ℓ
+    Image : S → Ω♯⁺ ℓ
     Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
 ```
 
@@ -386,21 +386,21 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 <!--/-->
 
 ```agda
-    BoundedImage : S → Ω♯ ℓ
+    BoundedImage : S → Ω♯⁺ ℓ
     BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->
-The two classes are equal because they are functions into the null propositions, so function extensionality and `hProp♯≡`{.Agda} reduce the equality to two implications at each `y`{.Agda}, named `into`{.Agda} and `out`{.Agda}.
+The two classes are equal because they are functions into the null propositions, so function extensionality and `Ω♯⁺≡`{.Agda} reduce the equality to two implications at each `y`{.Agda}, named `into`{.Agda} and `out`{.Agda}.
 <!--zh-->
-两个类相等，因为它们是到零化命题的函数，于是函数外延性与 `hProp♯≡`{.Agda} 把相等化为每个 `y`{.Agda} 处的两个蕴涵，分别命名为 `into`{.Agda} 与 `out`{.Agda}。
+两个类相等，因为它们是到零化命题的函数，于是函数外延性与 `Ω♯⁺≡`{.Agda} 把相等化为每个 `y`{.Agda} 处的两个蕴涵，分别命名为 `into`{.Agda} 与 `out`{.Agda}。
 <!--ja-->
-二つのクラスは零化命題への関数なので、関数外延性と `hProp♯≡`{.Agda} により等式は各 `y`{.Agda} での二つの含意に帰着する。それらを `into`{.Agda} と `out`{.Agda} と名付ける。
+二つのクラスは零化命題への関数なので、関数外延性と `Ω♯⁺≡`{.Agda} により等式は各 `y`{.Agda} での二つの含意に帰着する。それらを `into`{.Agda} と `out`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
     Q≡ : Image ≡ BoundedImage
-    Q≡ = funExt (λ y → hProp♯≡ (into y) (out y))
+    Q≡ = funExt (λ y → Ω♯⁺≡ (into y) (out y))
       where
 ```
 

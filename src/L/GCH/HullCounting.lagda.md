@@ -12,70 +12,70 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves inside the constructible universe that closing a set under definable least witnesses preserves a bound by an infinite cardinal: if the starting set injects into an infinite cardinal, so does its Skolem hull (`hull↪κ`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves inside the constructible universe that closing a set under definable least witnesses preserves a bound by an infinite cardinal: if the starting set injects into an infinite cardinal, so does its Skolem hull (`hull↪κ`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部证明：对可定义的最小见证封闭，保持以无穷基数为界这一性质，即若起始集合单射到某个无穷基数，则它的 Skolem 壳也单射到该基数 (`hull↪κ`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部证明：对可定义的最小见证封闭，保持以无穷基数为界这一性质，即若起始集合单射到某个无穷基数，则它的 Skolem 壳也单射到该基数 (`hull↪κ`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の内部で、定義可能な最小の証人について閉じても無限基数による上界が保たれることを証明する。すなわち、始集合が無限基数へ単射するなら、その Skolem 包も同じ基数へ単射する (`hull↪κ`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の内部で、定義可能な最小の証人について閉じても無限基数による上界が保たれることを証明する。すなわち、始集合が無限基数へ単射するなら、その Skolem 包も同じ基数へ単射する (`hull↪κ`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.HullCounting {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.HullCounting {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives )
-open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR; extract )
+open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ω; sucV; #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ω; sucV; #_ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; #∈ω; boundingOrd )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-cumul; ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; ∅ʟ )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
-open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( pairʟ; unionʟ )
-open import L.Coding.Model {ℓ} Ωr
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; #∈ω; boundingOrd )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset-cumul; ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; ∅ʟ )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
+open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pairʟ; unionʟ )
+open import L.Coding.Model {ℓ} Ω♯⁺r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out
         ; domAt; domAt-in )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
-open import L.Coding.CodeConstructibility {ℓ} Ωr
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( numL; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r
   using ( sglʟ; sglʟ-in; sglʟ-out; cupʟ; cupʟ-inl; cupʟ-inr; cupʟ-out )
-open import L.Coding.Injection {ℓ} Ωr using ( injAt; injAt-out; module Extract )
-open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} Ωr
+open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt; injAt-out; module Extract )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( InjCode; InjL; IsCardinalL )
+open import L.InjectionComposition {ℓ} Ω♯⁺r
   using ( inclusion-coded; injl-trans; appC; appC-adequate; module Relation )
-open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.LeastWitnessMap {ℓ} Ωr using ( module Least )
-open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
-open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
-open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in )
-open import L.GCH.AdequateStages {ℓ} Ωr using ( Superadequate )
-open import L.GCH.SkolemHull {ℓ} Ωr using ( module Frame; module HullStage )
-open import L.GCH.ConstructibleHull {ℓ} Ωr using ( module Condense′; module Telescope )
-open import L.GCH.StageCountingTools {ℓ} Ωr
+open import L.DefinableInjection {ℓ} Ω♯⁺r using ( DefinableMap; module Inj )
+open import L.GCH.LeastWitnessMap {ℓ} Ω♯⁺r using ( module Least )
+open import L.GCH.CardinalSquareLaw {ℓ} Ω♯⁺r using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
+open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet; envSet-in )
+open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Superadequate )
+open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using ( module Frame; module HullStage )
+open import L.GCH.ConstructibleHull {ℓ} Ω♯⁺r using ( module Condense′; module Telescope )
+open import L.GCH.StageCountingTools {ℓ} Ω♯⁺r
   using ( isPropInjCode; injcode-resp; injFo; module InjFo; pinAt; pin-in; pin-out; seq-map; Lω
         ; limit-stage-counted )
-open import L.GCH.FiniteSequenceCoding {ℓ} Ωr using ( seqL; seqL-in; seq-count )
+open import L.GCH.FiniteSequenceCoding {ℓ} Ω♯⁺r using ( seqL; seqL-in; seq-count )
 ```
 
 ```agda
 open ZFStructure 𝒮ʟ public using ( S; isSetS; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
-open Classical (Ω♯r→NR Ωr) using ( byCases )
+open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
@@ -668,7 +668,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
     GWit : (p z : S) → Type (ℓ-suc ℓ)
     GWit p z = Σ[ s ∶ S ] Σ[ e ∶ S ] ((p .fst ≡ pr (s .fst) (e .fst)) × B.LeastWitness Z e s z)
 
-    GW : (p z : S) → Ω♯ ℓ
+    GW : (p z : S) → Ω♯⁺ ℓ
     GW p z = ∥ GWit p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
     opaque
@@ -816,7 +816,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```
 
 ```agda
-  HoldsAt : ℕ → V♯ → Ω♯ ℓ
+  HoldsAt : ℕ → V♯ → Ω♯⁺ ℓ
   HoldsAt n σ = ∥ Σ[ F ∶ S ] ((F .fst ∈ᵗ Lset σ) × InjCode F (hullStep n) κ) ∥♯ₚ[ ℓ ]
               , null∥∥♯ _
 ```
@@ -826,7 +826,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
   opaque
     ls : (n : ℕ) → LeastOrd (HoldsAt n)
-    ls n = leastOrd (HoldsAt n) (λ σ → Ω♯r→NR Ωr (HoldsAt n σ .fst) (HoldsAt n σ .snd)) (map♯ from (counted n))
+    ls n = leastOrd (HoldsAt n) (λ σ → Ω♯⁺Resizing→NullResizing Ω♯⁺r (HoldsAt n σ .fst) (HoldsAt n σ .snd)) (map♯ from (counted n))
       where
       from : Σ[ F ∶ S ] InjCode F (hullStep n) κ
            → Σ[ α ∶ V♯ ] (IsOrd α × ⟨ HoldsAt n α ⟩♯)
@@ -882,7 +882,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
   TabWit : (F n : S) → Type (ℓ-suc ℓ)
   TabWit F n = (F .fst ∈ᵗ Lset γ) × ∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯[ ℓ ]
 
-  TabP : (F n : S) → Ω♯ ℓ
+  TabP : (F n : S) → Ω♯⁺ ℓ
   TabP F n = (F .fst ∈ Lset γ)
            ∧̃ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , null∥∥♯ _)
 
@@ -982,7 +982,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
   FinW p z = Σ[ n ∶ S ] Σ[ v ∶ S ] Σ[ F ∶ S ]
     ((p .fst ≡ pr (n .fst) (v .fst)) × n .fst ∈ᵗ ωʟ .fst × Holds Te n F × Holds F z v)
 
-  FinWit : (p z : S) → Ω♯ ℓ
+  FinWit : (p z : S) → Ω♯⁺ ℓ
   FinWit p z = ∥ FinW p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
   opaque

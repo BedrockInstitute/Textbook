@@ -12,68 +12,68 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter supplies two tools for counting infinite constructible stages: a coded injection of the limit stage `Lω`{.Agda} into the natural numbers of the constructible universe (`limit-stage-counted`{.Agda}), and a way to lift a coded injection to the sets of finite sequences over its domain and codomain (`seq-map`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter supplies two tools for counting infinite constructible stages: a coded injection of the limit stage `Lω`{.Agda} into the natural numbers of the constructible universe (`limit-stage-counted`{.Agda}), and a way to lift a coded injection to the sets of finite sequences over its domain and codomain (`seq-map`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为计数无穷可构造[层]{.term-ref #stage}提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章为计数无穷可构造[层]{.term-ref #stage}提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、無限な構成可能段階を数えるための二つの道具を与える。極限段階 `Lω`{.Agda} から構成可能宇宙の自然数への符号化された単射 (`limit-stage-counted`{.Agda}) と、符号化された単射をその定義域と値域の上の有限列の集合へ持ち上げる方法 (`seq-map`{.Agda}) である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、無限な構成可能段階を数えるための二つの道具を与える。極限段階 `Lω`{.Agda} から構成可能宇宙の自然数への符号化された単射 (`limit-stage-counted`{.Agda}) と、符号化された単射をその定義域と値域の上の有限列の集合へ持ち上げる方法 (`seq-map`{.Agda}) である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.StageCountingTools {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.StageCountingTools {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _≐_; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; #mono )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset→isL )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∈#-elim; mem-ord; ω-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord-tri )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( suc∈or≡; isL-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
-open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
-open import L.Coding.Model {ℓ} Ωr
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∈#-elim; mem-ord; ω-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc∈or≡; isL-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
+open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
+open import L.Coding.Model {ℓ} Ω♯⁺r
   using ( prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out
         ; domAt-intro; appAt; appAt-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; i0; i1; i2; i5; i6 )
-open import L.Coding.Injection {ℓ} Ωr
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( numL; i0; i1; i2; i5; i6 )
+open import L.Coding.Injection {ℓ} Ω♯⁺r
   using ( injAt; injAt-in; injAt-out; module Small )
-open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} Ωr
+open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; lookup-spec )
+open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r
   using ( Ix; envS; envSet-in; envSet-out; envOver; module Recover )
-open import L.Choice.NameComparison {ℓ} Ωr using ( domAt-numeral; domAt-fill )
-open import L.Choice.StageOrders {ℓ} Ωr
+open import L.Choice.NameComparison {ℓ} Ω♯⁺r using ( domAt-numeral; domAt-fill )
+open import L.Choice.StageOrders {ℓ} Ω♯⁺r
   using ( carry; orderData; orderData-step; famStep-rel; orderAt; relOf; birth-mem; module Family )
   renaming ( Mem to MemOf )
-open import L.Choice.OrderTable {ℓ} Ωr using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
-open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-spec )
+open import L.Choice.OrderTable {ℓ} Ω♯⁺r using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
+open import L.Choice.InternalWellOrder {ℓ} Ω♯⁺r using ( relL; relL-spec )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; lt; eq; gt ) renaming ( Tri to TriW )
-open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct )
-open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL )
-open import L.InjectionComposition {ℓ} Ωr
+open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; module Of; mereFunct )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( InjCode; InjL )
+open import L.InjectionComposition {ℓ} Ω♯⁺r
   using ( inclusion-coded; injl-trans; appC; appC-adequate; ω-limit
         ; numeral-into-ω; numeral-into-ω-inj )
-open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
-open import L.GCH.FiniteSequenceCoding {ℓ} Ωr using ( seqL; seqL-in; seqL-out )
-open import L.Ordinal.SquareLaw {ℓ} Ωr using ( module FiniteBase )
-open import L.Choice.FiniteStageOrders {ℓ} Ωr
+open import L.DefinableInjection {ℓ} Ω♯⁺r using ( DefinableMap; module Inj )
+open import L.GCH.FiniteSequenceCoding {ℓ} Ω♯⁺r using ( seqL; seqL-in; seqL-out )
+open import L.Ordinal.SquareLaw {ℓ} Ω♯⁺r using ( module FiniteBase )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯⁺r
   using ( Tally; StageOrder; stageOrder; finiteStage )  -- lint-agda: keep (StageOrder used as the projection qualifier)
-open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
+open import L.GCH.OrderType {ℓ} Ω♯⁺r using ( Holds; module Code )
 ```
 
 ```agda

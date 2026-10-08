@@ -12,40 +12,40 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CondensationTransfer {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.CondensationTransfer {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; sucV )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; sucV )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using
   ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc; ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-suc )
-open import L.GCH.SkolemHull {ℓ} Ωr using
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc; ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset-suc )
+open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using
   ( module HullStage; Δ₀-isOrdAt; module Amb
   ; module Frame; _⊨ₚ_; embed-map; isOrd-at-p )
-open import L.GCH.HierarchyDescription {ℓ} Ωr using ( levelFo; Δ₀-levelFo; level-sound; level-complete )
-open import L.GCH.AdequateStages {ℓ} Ωr using ( Superadequate; Adequate; Lset∈suc )
+open import L.GCH.HierarchyDescription {ℓ} Ω♯⁺r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
+open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Superadequate; Adequate; Lset∈suc )
 ```
 
 ```agda
@@ -131,7 +131,7 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 
 ```agda
   findA : A.SM → Formula A.SM 0
-  findA dM = ∃̇ (∃̇ (∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM))))
+  findA dM = ∃̇ (∃̇ (∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM))))
 ```
 
 ```agda
@@ -150,19 +150,19 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```
 
 ```agda
-    amb : ⟨ (Lset d ∷ d ∷ Lset γ ∷ []) ⊨ₚ levelFo ⟩♯
-    amb = level-complete γ adγ d od d∈γ
+    amb : ⟨ (Lset d ∷ d ∷ Lset γ ∷ []) ⊨ₚ stageFo ⟩♯
+    amb = stage-complete γ adγ d od d∈γ
 ```
 
 ```agda
-    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed levelFo) ⟩♯
-    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL levelFo))
-            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-levelFo δ)) amb)
+    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed stageFo) ⟩♯
+    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL stageFo))
+            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-stageFo δ)) amb)
 ```
 
 ```agda
   findP : A.SM → Formula A.SM 0
-  findP yM = ∃̇ (∃̇ (∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero))))
+  findP yM = ∃̇ (∃̇ (∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero))))
 ```
 
 ```agda
@@ -181,14 +181,14 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```
 
 ```agda
-    amb : ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ levelFo ⟩♯
-    amb = level-complete γ adγ p op p∈γ
+    amb : ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ stageFo ⟩♯
+    amb = stage-complete γ adγ p op p∈γ
 ```
 
 ```agda
-    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed levelFo) ⟩♯
-    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL levelFo))
-            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-levelFo δ)) amb)
+    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed stageFo) ⟩♯
+    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL stageFo))
+            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-stageFo δ)) amb)
 ```
 
 ```agda
@@ -199,7 +199,7 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```agda
   Witness : S → Type (ℓ-suc ℓ)
   Witness d = ∥ Σ[ z ∶ S ] ( z ∈ᵗ M × Lset d ∈ᵗ M
-                           × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ levelFo ⟩♯ ) ∥♯[ ℓ ]
+                           × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ stageFo ⟩♯ ) ∥♯[ ℓ ]
 ```
 
 ```agda
@@ -246,22 +246,22 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```agda
       finishA : (z d' : A.SM)
               → Σ[ a ∶ A.SM ]
-                  ( ⟨ (a ∷ d' ∷ z ∷ []) Mse.⊨ embed levelFo ⟩♯
+                  ( ⟨ (a ∷ d' ∷ z ∷ []) Mse.⊨ embed stageFo ⟩♯
                   × (d' .fst ≡ d) )
               → Σ[ w ∶ S ] ( w ∈ᵗ M × Lset d ∈ᵗ M
 ```
 
 ```agda
-                           × ⟨ (Lset d ∷ d ∷ w ∷ []) ⊨ₚ levelFo ⟩♯ )
+                           × ⟨ (Lset d ∷ d ∷ w ∷ []) ⊨ₚ stageFo ⟩♯ )
       finishA z d' (a , sat , ed) = z .fst , z .snd , Ld∈M , amb'
         where
-        amb : ⟨ (a .fst ∷ d' .fst ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩♯
-        amb = subst ⟨_⟩♯ (Cy.atM Δ₀-levelFo (a ∷ d' ∷ z ∷ [])) sat
+        amb : ⟨ (a .fst ∷ d' .fst ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
+        amb = subst ⟨_⟩♯ (Cy.atM Δ₀-stageFo (a ∷ d' ∷ z ∷ [])) sat
 ```
 
 ```agda
         ea : a .fst ≡ Lset d
-        ea = level-sound (a .fst) (d' .fst) (z .fst)
+        ea = stage-sound (a .fst) (d' .fst) (z .fst)
                (isLλ (a .fst) (Hull⊆L (a .fst) (a .snd)))
                (isLλ (d' .fst) (Hull⊆L (d' .fst) (d' .snd)))
                (isLλ (z .fst) (Hull⊆L (z .fst) (z .snd))) amb
@@ -277,22 +277,22 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```
 
 ```agda
-        amb' : ⟨ (Lset d ∷ d ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩♯
-        amb' = subst (λ v → ⟨ (v ∷ d ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩♯) ea
-          (subst (λ p → ⟨ (a .fst ∷ p ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩♯) ed amb)
+        amb' : ⟨ (Lset d ∷ d ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
+        amb' = subst (λ v → ⟨ (v ∷ d ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯) ea
+          (subst (λ p → ⟨ (a .fst ∷ p ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯) ed amb)
 ```
 
 ```agda
       takeD : (z : A.SM)
             → Σ[ d' ∶ A.SM ]
-                ⟨ (d' ∷ z ∷ []) Mse.⊨ ∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM)) ⟩♯
+                ⟨ (d' ∷ z ∷ []) Mse.⊨ ∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM)) ⟩♯
             → Witness d
       takeD z (d' , hd) = map♯ (finishA z d') hd
 ```
 
 ```agda
       takeZ : Σ[ z ∶ A.SM ]
-                ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM))) ⟩♯
+                ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM))) ⟩♯
             → Witness d
       takeZ (z , hz) = bind♯ hz (takeD z)
 ```
@@ -309,20 +309,20 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```agda
     where
     go : Σ[ z ∶ S ] ( z ∈ᵗ M × Lset d ∈ᵗ M
-                    × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ levelFo ⟩♯ )
+                    × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ stageFo ⟩♯ )
        → Lset d ∈ᵗ M × (π (Lset d) ≡ Lset (π d))
     go (z , z∈M , Ld∈M , amb) = Ld∈M , eq
 ```
 
 ```agda
       where
-      pushed : ⟨ (π (Lset d) ∷ π d ∷ π z ∷ []) ⊨ₚ levelFo ⟩♯
-      pushed = Cy.push Δ₀-levelFo ((Lset d , Ld∈M) ∷ (d , d∈M) ∷ (z , z∈M) ∷ []) amb
+      pushed : ⟨ (π (Lset d) ∷ π d ∷ π z ∷ []) ⊨ₚ stageFo ⟩♯
+      pushed = Cy.push Δ₀-stageFo ((Lset d , Ld∈M) ∷ (d , d∈M) ∷ (z , z∈M) ∷ []) amb
 ```
 
 ```agda
       eq : π (Lset d) ≡ Lset (π d)
-      eq = level-sound (π (Lset d)) (π d) (π z)
+      eq = stage-sound (π (Lset d)) (π d) (π z)
              (pixL (π (Lset d)) (HS.C.πX-intro (Lset d) Ld∈M))
              (pixL (π d) (HS.C.πX-intro d d∈M))
              (pixL (π z) (HS.C.πX-intro z z∈M))
@@ -333,8 +333,8 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```
 
 ```agda
-  levelIn : (δ : S) → IsOrd δ → δ ∈ᵗ HS.C.πX → Lset δ ∈ᵗ HS.C.πX
-  levelIn δ oδ δ∈πX =
+  stageIn : (δ : S) → IsOrd δ → δ ∈ᵗ HS.C.πX → Lset δ ∈ᵗ HS.C.πX
+  stageIn δ oδ δ∈πX =
     recΩ (Lset δ ∈ HS.C.πX) go (HS.C.πX-member δ δ∈πX)
     where
     go : Σ[ d ∶ S ] (d ∈ᵗ M × (π d ≡ δ)) → Lset δ ∈ᵗ HS.C.πX
@@ -410,7 +410,7 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```agda
         finishP : (z a : A.SM)
                 → Σ[ u ∶ A.SM ]
-                    ( ⟨ (u ∷ a ∷ z ∷ []) Mse.⊨ embed levelFo ⟩♯
+                    ( ⟨ (u ∷ a ∷ z ∷ []) Mse.⊨ embed stageFo ⟩♯
                     × y ∈ᵗ u .fst )
                 → Σ[ β ∶ S ] (IsOrd β × β ∈ᵗ HS.C.πX
 ```
@@ -420,11 +420,11 @@ module Condense (lam : S) (ordλ : IsOrd lam)
         finishP z a (u , sat , y∈u) =
           π p′ , ord-push p′ (a .snd) op′ , HS.C.πX-intro p′ (a .snd) , πy∈
           where
-          amb : ⟨ (u .fst ∷ a .fst ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩♯
+          amb : ⟨ (u .fst ∷ a .fst ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
 ```
 
 ```agda
-          amb = subst ⟨_⟩♯ (Cy.atM Δ₀-levelFo (u ∷ a ∷ z ∷ [])) sat
+          amb = subst ⟨_⟩♯ (Cy.atM Δ₀-stageFo (u ∷ a ∷ z ∷ [])) sat
 ```
 
 ```agda
@@ -439,7 +439,7 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 
 ```agda
           u≡ : u .fst ≡ Lset p′
-          u≡ = level-sound (u .fst) p′ (z .fst)
+          u≡ = stage-sound (u .fst) p′ (z .fst)
                  (isLλ (u .fst) (Hull⊆L (u .fst) (u .snd)))
                  (isLλ p′ (Hull⊆L p′ (a .snd)))
                  (isLλ (z .fst) (Hull⊆L (z .fst) (z .snd))) amb
@@ -464,20 +464,20 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 ```agda
         takeA : (z : A.SM)
               → Σ[ a ∶ A.SM ]
-                  ⟨ (a ∷ z ∷ []) Mse.⊨ ∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero)) ⟩♯
+                  ⟨ (a ∷ z ∷ []) Mse.⊨ ∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero)) ⟩♯
               → Goal
         takeA z (a , ha) = map♯ (finishP z a) ha
 ```
 
 ```agda
         takeZ : Σ[ z ∶ A.SM ]
-                  ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero))) ⟩♯
+                  ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero))) ⟩♯
               → Goal
         takeZ (z , hz) = bind♯ hz (takeA z)
 ```
 
 ```agda
-  module Cn = HS.Condense levelIn cover using (condenses)
+  module Cn = HS.Condense stageIn cover using (condenses)
 ```
 
 ```agda

@@ -12,30 +12,29 @@
 
 ```agda
 open import Base.Prelude hiding ( iso )
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between them. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between them. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到其属于给定集合的那些成员的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出两个结构之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到其属于给定集合的那些成员的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出两个结构之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、与えられた集合に属するその成員たちの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、二つの構造の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、与えられた集合に属するその成員たちの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、二つの構造の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module V.Collapse {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module V.Collapse {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; hProp♯≡ )
+  using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; Ω♯⁺≡ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; _∈ₛ_; ∈∈ₛ )
-open import V.Constructions {ℓ} Ω₀r using ( _⊆ᵗ_ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; _∈ₛ_; ∈∈ₛ )
+open import V.Constructions {ℓ} Ω♯r using ( _⊆ᵗ_ )
 ```
 
 ```agda
@@ -194,7 +193,7 @@ module Collapse (X : S) where
     nullF : (y : S) → isNull ℓ (F y)
     nullF y Q d f yY = sep Q d (π y) y λ q → f q yY
     stepF : (y : S) → ((m : S) → m ∈ᵗ y → m ∈ᵗ Y → π m ≡ m) → y ∈ᵗ Y → π y ≡ y
-    stepF y IH yY = extensionalV λ x → hProp♯≡ (to x) (from x)
+    stepF y IH yY = extensionalV λ x → Ω♯⁺≡ (to x) (from x)
       where
       to : (x : S) → x ∈ᵗ π y → x ∈ᵗ y
       to x xπ = rec♯ ((x ∈ y) .fst) ((x ∈ y) .snd) go (subst (x ∈ᵗ_) (π-compute y) xπ)

@@ -12,56 +12,56 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各[层]{.term-ref #stage}的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的[层]{.term-ref #stage}所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；[层级]{.term-ref #hierarchy}是每个索引处记录的集合恰为带该索引的[层]{.term-ref #stage}的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各[层]{.term-ref #stage}的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的[层]{.term-ref #stage}所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；[层级]{.term-ref #hierarchy}是每个索引处记录的集合恰为带该索引的[层]{.term-ref #stage}的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Hierarchy {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Hierarchy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; recΩ
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; recΩ
         ; module Connectives )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; isL-𝒟ₒ; extensionalL )
-open import L.Axioms.Full {ℓ} Ωr using ( hasReplacementL )
-open import L.Recursion {ℓ} Ωr using ( mereFunct )
-open import L.Coding.Model {ℓ} Ωr using ( prʟ; prʟ-fst; domAt-intro )
-open import L.Coding.HierarchySequence {ℓ} Ωr
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; isL-𝒟ₒ; extensionalL )
+open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasReplacementL )
+open import L.Recursion {ℓ} Ω♯⁺r using ( mereFunct )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prʟ; prʟ-fst; domAt-intro )
+open import L.Coding.HierarchySequence {ℓ} Ω♯⁺r
   using ( StepAt; StepOf; PowOK; StepAt-in; StepAt-out; StepAt-back; LsetGraphAt; module RecShape )
-open import L.Coding.Expressions {ℓ} Ωr using ( sh2 )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( sh2 )
 ```
 
 <!--en-->
 ## Sets of the constructible universe
 
-Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
+Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -113,7 +113,7 @@ The recursion that builds the hierarchy records its values in a table: a constru
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Table (Entry : V♯ → S → Ω♯ ℓ) where
+module Table (Entry : V♯ → S → Ω♯⁺ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -180,7 +180,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  Recorded : V♯ → V♯ → Ω♯ ℓ
+  Recorded : V♯ → V♯ → Ω♯⁺ ℓ
   Recorded B z = ∃̃[ c ∶ S ] ((c .fst ∈ B)
     ∧̃ (∃̃[ r ∶ S ] (PathΩ z (pr (c .fst) (r .fst)) ∧̃ Entry (c .fst) r)))
 ```
@@ -194,7 +194,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  TableSpec : V♯ → S → Ω♯ ℓ
+  TableSpec : V♯ → S → Ω♯⁺ ℓ
   TableSpec B h = ∀̃[ z ∶ S ] (((z .fst ∈ h .fst) ⇒̃ Recorded B (z .fst))
                             ∧̃ (Recorded B (z .fst) ⇒̃ (z .fst ∈ h .fst)))
 ```
@@ -221,7 +221,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  recorded-elim : (B z : V♯) (G : Ω♯ ℓ)
+  recorded-elim : (B z : V♯) (G : Ω♯⁺ ℓ)
                 → ((c r : S) → c .fst ∈ᵗ B → z ≡ pr (c .fst) (r .fst)
                    → ⟨ Entry (c .fst) r ⟩♯ → ⟨ G ⟩♯)
                 → ⟨ Recorded B z ⟩♯ → ⟨ G ⟩♯
@@ -254,16 +254,16 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 ```
 
 <!--en-->
-**Proof** By extensionality of `L`, `extensionalL`{.Agda}, it suffices to show that the two tables have the same members. For each constructible `z`{.Agda}, membership in either table is equivalent to `Recorded B z`{.Agda}, and `hProp♯≡`{.Agda} turns the two implications into an equality of truth values.
+**Proof** By extensionality of `L`, `extensionalL`{.Agda}, it suffices to show that the two tables have the same members. For each constructible `z`{.Agda}, membership in either table is equivalent to `Recorded B z`{.Agda}, and `Ω♯⁺≡`{.Agda} turns the two implications into an equality of truth values.
 <!--zh-->
-**证明** 由 `L` 的外延性 `extensionalL`{.Agda}，只需证明两个表有相同的元素。对每个可构造集合 `z`{.Agda}，属于任一表都等价于 `Recorded B z`{.Agda}，而 `hProp♯≡`{.Agda} 把这两个蕴涵变成真值的相等。
+**证明** 由 `L` 的外延性 `extensionalL`{.Agda}，只需证明两个表有相同的元素。对每个可构造集合 `z`{.Agda}，属于任一表都等价于 `Recorded B z`{.Agda}，而 `Ω♯⁺≡`{.Agda} 把这两个蕴涵变成真值的相等。
 <!--ja-->
-**証明** `L` の外延性 `extensionalL`{.Agda} により、二つの表が同じ要素をもつことを示せば十分である。各構成可能集合 `z`{.Agda} について、どちらの表に属することも `Recorded B z`{.Agda} と同値であり、`hProp♯≡`{.Agda} が二つの含意を真理値の等しさに変える。
+**証明** `L` の外延性 `extensionalL`{.Agda} により、二つの表が同じ要素をもつことを示せば十分である。各構成可能集合 `z`{.Agda} について、どちらの表に属することも `Recorded B z`{.Agda} と同値であり、`Ω♯⁺≡`{.Agda} が二つの含意を真理値の等しさに変える。
 <!--/-->
 
 ```agda
   table-unique B h h' p q = extensionalL λ z →
-    hProp♯≡ (λ m → q z .snd (p z .fst m)) (λ m → p z .snd (q z .fst m))
+    Ω♯⁺≡ (λ m → q z .snd (p z .fst m)) (λ m → p z .snd (q z .fst m))
 ```
 
 <!--en-->
@@ -1529,7 +1529,7 @@ The table construction applies to the hierarchy when `Entry c r`{.Agda} says tha
 <!--/-->
 
 ```agda
-IsLset : V♯ → S → Ω♯ ℓ
+IsLset : V♯ → S → Ω♯⁺ ℓ
 IsLset c z = PathΩ (z .fst) (Lset c)
 
 private module LT = Table IsLset

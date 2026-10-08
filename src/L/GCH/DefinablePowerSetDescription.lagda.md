@@ -12,46 +12,46 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用有界公式描述可构造[层]{.term-ref #stage}的可定义幂集，即该[层]{.term-ref #stage}中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用有界公式描述可构造[层]{.term-ref #stage}的可定义幂集，即该[层]{.term-ref #stage}中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.DefinablePowerSetDescription {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.GCH.DefinablePowerSetDescription {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
-open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL; container )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( asConst; defSet-Sat )
-open import L.Coding.DefinablePowerSet {ℓ} Ωr using ( envOne )
-open import L.Coding.CodeSet {ℓ} Ωr using ( keyS; key∈AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( module Table; val-at )
-open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
-open import L.Coding.Expressions {ℓ} Ωr using ( sh; i0; i1; i3; i6 )
-open import L.Coding.Quantification {ℓ} Ωr using
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
+open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; container )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( asConst; defSet-Sat )
+open import L.Coding.DefinablePowerSet {ℓ} Ω♯⁺r using ( envOne )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( keyS; key∈AllCodes )
+open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( module Table; val-at )
+open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( sh; i0; i1; i3; i6 )
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using
   ( f0; f1; down; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd; pr-out; pr-in; sndS )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
-open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
-open import L.GCH.SatisfactionDescription {ℓ} Ωr using ( satAt; module SatRead; module Match )
+open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags )
+open import L.Coding.CodeAlphabet {ℓ} Ω♯⁺r using ( module Alphabet )
+open import L.GCH.SatisfactionDescription {ℓ} Ω♯⁺r using ( satAt; module SatRead; module Match )
 ```
 
 ```agda

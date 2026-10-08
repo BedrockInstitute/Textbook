@@ -8,7 +8,7 @@ website task merely because a historical report names a restart point.
 
 Bedrock is a trilingual mathematics textbook and a machine-checked development
 of set theory in Cubical Agda. On this branch the milestones are stated under
-`ΩResizing♯`, with no excluded middle and no choice principle in the metatheory:
+`Ω♯⁺Resizing`, with no excluded middle and no choice principle in the metatheory:
 `V⊨ZF` in `src/V/Model.lagda.md`, `L⊨ZFC` in `src/L/Model.lagda.md` and
 `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`, re-exported with internal excluded
 middle by `src/Origin.lagda.md`. (`main` still states `L⊨ZFC` and `L⊨GCH` under
@@ -57,7 +57,7 @@ machine. `.worktrees/` is excluded locally, not ignored by the repository.
 - `main`: the published book.
 - `research/resizing` (`.worktrees/resizing`): the LEM-free categorical
   refactor.
-  - **Target.** The metatheory assumes at most `ΩResizing♯ ℓ`, with no LEM
+  - **Target.** The metatheory assumes at most `Ω♯⁺Resizing ℓ`, with no LEM
     and no choice, and each part of the development takes only the half of it
     that it consumes (see "Account for every use of an assumption"). Classical logic holds inside the universe of
     ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
@@ -65,7 +65,7 @@ machine. `.worktrees/` is excluded locally, not ignored by the repository.
   - **Staging.** Human-reviewed foundation chapters came first. Old and new
     chapters coexisted until the single W7 cutover, which removed
     `Base.Classical` and `V.Smallness`. On this branch, `V⊨ZF`, `L⊨ZFC` and
-    `L⊨GCH` take `ΩResizing♯ ℓ`, with the proved ledgers described below.
+    `L⊨GCH` take `Ω♯⁺Resizing ℓ`, with the proved ledgers described below.
   - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
   - **New code.** It adds no LEM or choice.
   - **Records.** The prototype, probes, research notes and the working task
@@ -201,16 +201,16 @@ Read the actual definition whenever an explanation depends on it, and inspect
 real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
 unsolved metas or holes into work reported as complete. Keep every metatheoretic
-assumption (`LEM` on `main`; only `ΩResizing` in `research/resizing` code) an
+assumption (`LEM` on `main`; only `Ω♯⁺Resizing` in `research/resizing` code) an
 explicit module parameter, never an ambient axiom.
 
 Account for every use of an assumption (owner decision, 2026-10-08):
 
 1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
-2. **One assumption.** It is stated as weakly as the construction allows: `ΩResizing♯`, "the sheaf truth-value object is small". The equivalent decompositions, such as `NR × isEssSmall Ω₀`, are theorems in the book.
+2. **One assumption.** It is stated as weakly as the construction allows: `Ω♯⁺Resizing`, "the sheaf truth-value object is small". The equivalent decompositions, such as `NullResizing × Ω♯Resizing`, are theorems in the book.
 3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
    - none;
-   - Ω¬¬-resizing;
+   - Ω♯-resizing;
    - null resizing.
 
    The ledger is proved in code:
@@ -220,16 +220,16 @@ Account for every use of an assumption (owner decision, 2026-10-08):
 
 4. **Minimal assumptions throughout** (owner decision, 2026-10-08). Every module, lemma and theorem takes exactly the part of the assumption it transitively consumes, and nothing more:
    - nothing;
-   - `Ω₀r : isEssSmall (Ω₀ ℓ)` (Ω¬¬-resizing);
-   - `nr : NR ℓ` (null resizing);
-   - `Ωr : ΩResizing♯ ℓ` only when both halves are consumed.
+   - `Ω♯r : Ω♯Resizing ℓ` (Ω♯-resizing);
+   - `nr : NullResizing ℓ` (null resizing);
+   - `Ω♯⁺r : Ω♯⁺Resizing ℓ` only when both halves are consumed.
 
    Never pass the full assumption where a half suffices, and never add a parameter "for uniformity". Prefer, in this order:
    1. reasoning at a single level, which is free;
    2. small copies (`hasSize ℓ`, `byCasesˢ`, `null→stableˢ`), which turn bounded statements about sets into same-level ones;
    3. null resizing, which is needed only where a proposition quantifies over the whole universe.
 
-   Importers pass the half they hold, spelled uniformly, for example `Ω♯r→Ω₀r Ωr`.
+   Importers pass the half they hold, spelled uniformly, for example `Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r`.
 
 - Milestones and Origin state the full results.
 - This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development, the geology goals and every future target.
@@ -238,10 +238,10 @@ The proved ledgers (2026-10-08) are the reference for later work. Their tables a
 
 - **V♯.**
   - `V⊨ZF₀` needs nothing: extensionality, foundation, empty set, pairing, separation by small conditions and by `Δ₀` formulas, replacement and infinity.
-  - Union and power set consume Ω¬¬-resizing.
+  - Union and power set consume Ω♯-resizing.
   - Separation for every formula consumes null resizing.
 - **L.**
-  - The construction of `L` consumes Ω¬¬-resizing (small types of members), and with it alone `L⊨Basic` holds: extensionality, foundation, empty set, pairing, union, `Δ₀`-separation and infinity.
+  - The construction of `L` consumes Ω♯-resizing (small types of members), and with it alone `L⊨Basic` holds: extensionality, foundation, empty set, pairing, union, `Δ₀`-separation and infinity.
   - Separation and replacement for every formula (through reflection), power set, choice and GCH consume null resizing, because their arguments quantify over the whole constructible universe.
 - **Records.** `FOL.ZFModel` provides two ledger splits:
   - `isZF₀Model`, `ZFLift` and `assemble` for an assumption-free core;

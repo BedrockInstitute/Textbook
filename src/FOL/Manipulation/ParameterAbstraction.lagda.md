@@ -13,7 +13,7 @@ module FOL.Manipulation.ParameterAbstraction where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import FOL.Syntax using
   ( Term; con; var
@@ -238,7 +238,7 @@ Adequacy is the statement that the abstraction does not change meaning. It compa
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)) where
+module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">

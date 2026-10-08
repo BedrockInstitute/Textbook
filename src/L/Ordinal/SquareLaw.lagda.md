@@ -12,35 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter supplies the orders and conversions used by the later counting arguments. It makes the index type of an ordinal a well-order by membership (`ordSWO`{.Agda}), orders pairs of indices by the Gödel order, which compares the maximum coordinate first and then lexicographically, and proves it well-founded (`wf≺`{.Agda}). It also relates the finite ordinals to initial segments of the natural numbers (`fromFin`{.Agda}) and proves that pairs inject into a block of size `n · n`{.Agda} (`factor-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter supplies the orders and conversions used by the later counting arguments. It makes the index type of an ordinal a well-order by membership (`ordSWO`{.Agda}), orders pairs of indices by the Gödel order, which compares the maximum coordinate first and then lexicographically, and proves it well-founded (`wf≺`{.Agda}). It also relates the finite ordinals to initial segments of the natural numbers (`fromFin`{.Agda}) and proves that pairs inject into a block of size `n · n`{.Agda} (`factor-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章提供后面计数论证所用的序与转换。它使序数的索引类型按成员关系成为良序 (`ordSWO`{.Agda})，按 Gödel 序对索引的有序对排序，即先比较较大的坐标，再按字典序比较，并证明该序良基 (`wf≺`{.Agda})。本章还把有限序数与自然数的初始段联系起来 (`fromFin`{.Agda})，并证明有序对可单射到大小为 `n · n`{.Agda} 的块中 (`factor-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章提供后面计数论证所用的序与转换。它使序数的索引类型按成员关系成为良序 (`ordSWO`{.Agda})，按 Gödel 序对索引的有序对排序，即先比较较大的坐标，再按字典序比较，并证明该序良基 (`wf≺`{.Agda})。本章还把有限序数与自然数的初始段联系起来 (`fromFin`{.Agda})，并证明有序对可单射到大小为 `n · n`{.Agda} 的块中 (`factor-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、後の数え上げの議論で用いる順序と変換を与える。順序数の添字の型を帰属関係による整列順序にし (`ordSWO`{.Agda})、添字の対を、最大の座標を先に比べ、次に辞書式で比べる Gödel の順序で並べて、それが整礎であることを示す (`wf≺`{.Agda})。また有限順序数を自然数の始切片と結びつけ (`fromFin`{.Agda})、対が大きさ `n · n`{.Agda} のブロックへ単射に入ることを示す (`factor-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、後の数え上げの議論で用いる順序と変換を与える。順序数の添字の型を帰属関係による整列順序にし (`ordSWO`{.Agda})、添字の対を、最大の座標を先に比べ、次に辞書式で比べる Gödel の順序で並べて、それが整礎であることを示す (`wf≺`{.Agda})。また有限順序数を自然数の始切片と結びつけ (`fromFin`{.Agda})、対が大きさ `n · n`{.Agda} のブロックへ単射に入ることを示す (`factor-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Ordinal.SquareLaw {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Ordinal.SquareLaw {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
-open import Base.InternalClassical using ( irrefutableDec; caseSheaf; caseSheaf-yes; caseSheaf-no; Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( irrefutableDec; caseSheaf; caseSheaf-yes; caseSheaf-no; Ω♯⁺Resizing→Ω♯Resizing )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; foundationV; ∈-irrefl )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSheaf⟪⟫; isSet⟪⟫ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; ω; ω→ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( #-inj′; #mono )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( IsOrd )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; ∈#-elim )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord-tri )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; ω; ω→ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #-inj′; #mono )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( IsOrd )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; ∈#-elim )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; Tri; lt; eq; gt; module SWO♯ )
 ```
 

@@ -3,7 +3,7 @@
 ```
 
 <!--en-->
-# Set constructions in the sheaf hierarchy
+# Set constructions in the cumulative hierarchy
 <!--zh-->
 # 累积层级中的集合构造
 <!--ja-->
@@ -12,43 +12,43 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction except separation needs at most Ω¬¬-resizing, through the presentations of sets and the small codes of truth values; separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes an instance `nr`{.Agda} of null resizing, which gives the condition a small copy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction except separation needs at most Ω♯-resizing, through the presentations of sets and the small codes of truth values; separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes an instance `nr`{.Agda} of null resizing, which gives the condition a small copy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要稳定命题宇宙降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题降级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要 Ω♯ 降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题降级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。分出以外の構成は、集合の提示と真理値の小さな符号を通して、せいぜい安定命題宇宙リサイズを必要とするだけである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、さらに零化命題リサイズの実例 `nr`{.Agda} を受け取り、それが条件に小さな複製を与える。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。分出以外の構成は、集合の提示と真理値の小さな符号を通して、せいぜい Ω♯ リサイズを必要とするだけである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、さらに零化命題リサイズの実例 `nr`{.Agda} を受け取り、それが条件に小さな複製を与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module V.Constructions {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module V.Constructions {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯ )
-open import Base.InternalClassical using ( NR; module Encoding )
+open import Base.InternalClassical using ( NullResizing; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; ∈-small; ∈-smallNull )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
 ```
 
 <!--en-->
 ## Sets given by families
 
-The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of level `ℓ`{.Agda} and a map `ix`{.Agda} from `X`{.Agda} into the hierarchy, and every set is merely of this form. The constructions of this chapter differ only in the index type they choose, so each of them needs two moves: entering the membership of a family through an index, and leaving it again. The relations of `𝒮ᵥ`{.Agda} take values in the null propositions `Ω♯ ℓ`{.Agda}. The module `TruthView`{.Agda} supplies the underlying type of such a truth value, and we write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
+The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of level `ℓ`{.Agda} and a map `ix`{.Agda} from `X`{.Agda} into the hierarchy, and every set is merely of this form. The constructions of this chapter differ only in the index type they choose, so each of them needs two moves: entering the membership of a family through an index, and leaving it again. The relations of `𝒮ᵥ`{.Agda} take values in the null propositions `Ω♯⁺ ℓ`{.Agda}. The module `TruthView`{.Agda} supplies the underlying type of such a truth value, and we write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
 <!--zh-->
 ## 由族给出的集合
 
-构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于零化命题 `Ω♯ ℓ`{.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
+构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
 ## 族で与えられる集合
 
-構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の添字型 `X`{.Agda} と、`X`{.Agda} から階層への写像 `ix`{.Agda} から集合を作り、どの集合も単にこの形をしている。本章の各構成は選ぶ添字型が異なるだけなので、どの構成にも二つの操作が要る。一つは添字を通して族への帰属関係に入ること、もう一つはそこから出ることである。`𝒮ᵥ`{.Agda} の関係は零化命題 `Ω♯ ℓ`{.Agda} に値をとる。モジュール `TruthView`{.Agda} がそのような真理値の基礎型を与え、`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
+構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の添字型 `X`{.Agda} と、`X`{.Agda} から階層への写像 `ix`{.Agda} から集合を作り、どの集合も単にこの形をしている。本章の各構成は選ぶ添字型が異なるだけなので、どの構成にも二つの操作が要る。一つは添字を通して族への帰属関係に入ること、もう一つはそこから出ることである。`𝒮ᵥ`{.Agda} の関係は零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとる。モジュール `TruthView`{.Agda} がそのような真理値の基礎型を与え、`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -272,19 +272,19 @@ For the other inclusion, a member of the singleton equals `a`{.Agda} by `singl�
 <!--en-->
 ## Unions
 
-The union of a family `f`{.Agda} gathers the members of its values. A member of `f x`{.Agda} is read through its canonical presentation: `⟪ f x ⟫`{.Agda} is the small type of members of `f x`{.Agda}, and `⟪ f x ⟫↪`{.Agda} embeds it into the hierarchy. The index type of the union is therefore the type of pairs of an index `x`{.Agda} and a member of `f x`{.Agda}. This is the first place where `Ω₀r`{.Agda} is used, since the presentations come from it.
+The union of a family `f`{.Agda} gathers the members of its values. A member of `f x`{.Agda} is read through its canonical presentation: `⟪ f x ⟫`{.Agda} is the small type of members of `f x`{.Agda}, and `⟪ f x ⟫↪`{.Agda} embeds it into the hierarchy. The index type of the union is therefore the type of pairs of an index `x`{.Agda} and a member of `f x`{.Agda}. This is the first place where `Ω♯r`{.Agda} is used, since the presentations come from it.
 
 **Construction** (`⋃ᶠ`{.Agda}) The union of the family `f`{.Agda} indexed by `X`{.Agda} has the index type `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda}, and sends the pair `x , m`{.Agda} to the member of `f x`{.Agda} that `m`{.Agda} presents.
 <!--zh-->
 ## 并集
 
-族 `f`{.Agda} 的并集收集它各个取值的成员。`f x`{.Agda} 的成员经由它的典范呈现来读取：`⟪ f x ⟫`{.Agda} 是 `f x`{.Agda} 的成员所构成的小类型，`⟪ f x ⟫↪`{.Agda} 把它嵌入累积层级。所以并集的索引类型就是由索引 `x`{.Agda} 与 `f x`{.Agda} 的一个成员构成的序对的类型。这是 `Ω₀r`{.Agda} 第一次被用到，因为呈现来自它。
+族 `f`{.Agda} 的并集收集它各个取值的成员。`f x`{.Agda} 的成员经由它的典范呈现来读取：`⟪ f x ⟫`{.Agda} 是 `f x`{.Agda} 的成员所构成的小类型，`⟪ f x ⟫↪`{.Agda} 把它嵌入累积层级。所以并集的索引类型就是由索引 `x`{.Agda} 与 `f x`{.Agda} 的一个成员构成的序对的类型。这是 `Ω♯r`{.Agda} 第一次被用到，因为呈现来自它。
 
 **构造** (`⋃ᶠ`{.Agda}) 以 `X`{.Agda} 为索引的族 `f`{.Agda} 的并集，其索引类型是 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda}，并把序对 `x , m`{.Agda} 送到 `m`{.Agda} 所呈现的 `f x`{.Agda} 的成员。
 <!--ja-->
 ## 和集合
 
-族 `f`{.Agda} の和集合は、その各値の成員を集める。`f x`{.Agda} の成員は標準的な提示を通して読む。`⟪ f x ⟫`{.Agda} は `f x`{.Agda} の成員からなる小さな型であり、`⟪ f x ⟫↪`{.Agda} がそれを階層へ埋め込む。したがって和集合の添字型は、添字 `x`{.Agda} と `f x`{.Agda} の成員との対の型である。提示は `Ω₀r`{.Agda} から来るので、ここが `Ω₀r`{.Agda} が最初に使われる場所である。
+族 `f`{.Agda} の和集合は、その各値の成員を集める。`f x`{.Agda} の成員は標準的な提示を通して読む。`⟪ f x ⟫`{.Agda} は `f x`{.Agda} の成員からなる小さな型であり、`⟪ f x ⟫↪`{.Agda} がそれを階層へ埋め込む。したがって和集合の添字型は、添字 `x`{.Agda} と `f x`{.Agda} の成員との対の型である。提示は `Ω♯r`{.Agda} から来るので、ここが `Ω♯r`{.Agda} が最初に使われる場所である。
 
 **構成** (`⋃ᶠ`{.Agda}) `X`{.Agda} で添字づけられた族 `f`{.Agda} の和集合は、添字型 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} をもち、対 `x , m`{.Agda} を `m`{.Agda} が提示する `f x`{.Agda} の成員へ送る。
 <!--/-->
@@ -567,7 +567,7 @@ A condition on the members of a set can select a subset only if the selected ind
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (nr : NR ℓ) (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
+module _ (nr : NullResizing ℓ) (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -664,21 +664,21 @@ Applying the forward map of the equivalence of `nr`{.Agda} to `q'`{.Agda} gives 
 <!--en-->
 ## The power set
 
-A subset of `v`{.Agda} is determined by which members of `v`{.Agda} it contains, and these members are indexed by the small type `⟪ v ⟫`{.Agda}. A subset is therefore coded by a function from `⟪ v ⟫`{.Agda} to a small type of truth values, and the power set is indexed by all such codes. Ω¬¬-resizing supplies the small type through the module `Encoding`{.Agda}: a type `Ω`{.Agda} of level `ℓ`{.Agda} equivalent to the small truth values `Ω₀ ℓ`{.Agda}, with the maps `code`{.Agda} and `decode`{.Agda}. By `∈-small`{.Agda}, the statement that one set belongs to another has a small copy, and its nullness is `∈-smallNull`{.Agda}, so `∈₀ z x`{.Agda} is a small truth value.
+A subset of `v`{.Agda} is determined by which members of `v`{.Agda} it contains, and these members are indexed by the small type `⟪ v ⟫`{.Agda}. A subset is therefore coded by a function from `⟪ v ⟫`{.Agda} to a small type of truth values, and the power set is indexed by all such codes. Ω♯-resizing supplies the small type through the module `Encoding`{.Agda}: a type `Ω`{.Agda} of level `ℓ`{.Agda} equivalent to the small truth values `Ω♯ ℓ`{.Agda}, with the maps `code`{.Agda} and `decode`{.Agda}. By `∈-small`{.Agda}, the statement that one set belongs to another has a small copy, and its nullness is `∈-smallNull`{.Agda}, so `∈₀ z x`{.Agda} is a small truth value.
 <!--zh-->
 ## 幂集
 
-`v`{.Agda} 的一个子集由它含有 `v`{.Agda} 的哪些成员所确定，而这些成员由小类型 `⟪ v ⟫`{.Agda} 索引。因此子集由一个从 `⟪ v ⟫`{.Agda} 到某个小真值类型的函数编码，幂集则以所有这样的编码为索引。稳定命题宇宙降级通过模块 `Encoding`{.Agda} 提供这个小类型：等级 `ℓ`{.Agda} 的类型 `Ω`{.Agda}，它等价于小真值 `Ω₀ ℓ`{.Agda}，并带有映射 `code`{.Agda} 与 `decode`{.Agda}。由 `∈-small`{.Agda}，一个集合属于另一个集合的陈述有小副本，其零化性是 `∈-smallNull`{.Agda}，所以 `∈₀ z x`{.Agda} 是一个小真值。
+`v`{.Agda} 的一个子集由它含有 `v`{.Agda} 的哪些成员所确定，而这些成员由小类型 `⟪ v ⟫`{.Agda} 索引。因此子集由一个从 `⟪ v ⟫`{.Agda} 到某个小真值类型的函数编码，幂集则以所有这样的编码为索引。Ω♯ 降级通过模块 `Encoding`{.Agda} 提供这个小类型：等级 `ℓ`{.Agda} 的类型 `Ω`{.Agda}，它等价于小真值 `Ω♯ ℓ`{.Agda}，并带有映射 `code`{.Agda} 与 `decode`{.Agda}。由 `∈-small`{.Agda}，一个集合属于另一个集合的陈述有小副本，其零化性是 `∈-smallNull`{.Agda}，所以 `∈₀ z x`{.Agda} 是一个小真值。
 <!--ja-->
 ## 冪集合
 
-`v`{.Agda} の部分集合は、`v`{.Agda} のどの成員を含むかで決まり、それらの成員は小さな型 `⟪ v ⟫`{.Agda} で添字づけられる。したがって部分集合は `⟪ v ⟫`{.Agda} から小さな真理値の型への関数で符号化され、冪集合はそのようなすべての符号で添字づけられる。安定命題宇宙リサイズは、モジュール `Encoding`{.Agda} を通してこの小さな型を与える。小さな真理値 `Ω₀ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、写像 `code`{.Agda}、`decode`{.Agda} である。`∈-small`{.Agda} により、ある集合が別の集合に属するという主張は小さな複製をもち、その零化性が `∈-smallNull`{.Agda} なので、`∈₀ z x`{.Agda} は小さな真理値である。
+`v`{.Agda} の部分集合は、`v`{.Agda} のどの成員を含むかで決まり、それらの成員は小さな型 `⟪ v ⟫`{.Agda} で添字づけられる。したがって部分集合は `⟪ v ⟫`{.Agda} から小さな真理値の型への関数で符号化され、冪集合はそのようなすべての符号で添字づけられる。Ω♯ リサイズは、モジュール `Encoding`{.Agda} を通してこの小さな型を与える。小さな真理値 `Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、写像 `code`{.Agda}、`decode`{.Agda} である。`∈-small`{.Agda} により、ある集合が別の集合に属するという主張は小さな複製をもち、その零化性が `∈-smallNull`{.Agda} なので、`∈₀ z x`{.Agda} は小さな真理値である。
 <!--/-->
 
 ```agda
-open Encoding Ω₀r
+open Encoding Ω♯r
 
-∈₀ : V♯ → V♯ → Ω₀ ℓ
+∈₀ : V♯ → V♯ → Ω♯ ℓ
 ∈₀ z x = ∈-small z x .fst , ∈-smallNull z x
 ```
 

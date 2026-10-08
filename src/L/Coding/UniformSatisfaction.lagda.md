@@ -12,50 +12,50 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-A consumer of internal satisfaction arrives holding a code, not the formula that produced it, and two codes need not be subcodes of any common formula. Satisfaction is therefore wanted as a single table whose domain is the whole set of codes. This chapter turns the satisfaction graph into a recursion `satRec`{.Agda} on the set `AllCodes`{.Agda}, which gives one value at every code, the uniform satisfaction. We prove with `val-at`{.Agda} that this value at the key of a formula is the set `Sat`{.Agda} of that formula, and with `val-sat`{.Agda} that membership in it agrees with semantic satisfaction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+A consumer of internal satisfaction arrives holding a code, not the formula that produced it, and two codes need not be subcodes of any common formula. Satisfaction is therefore wanted as a single table whose domain is the whole set of codes. This chapter turns the satisfaction graph into a recursion `satRec`{.Agda} on the set `AllCodes`{.Agda}, which gives one value at every code, the uniform satisfaction. We prove with `val-at`{.Agda} that this value at the key of a formula is the set `Sat`{.Agda} of that formula, and with `val-sat`{.Agda} that membership in it agrees with semantic satisfaction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-满足关系的使用者拿到的是码，而不是产生它的那条公式，并且两个码不一定是某条公共公式的子码。因此需要的是一张以全部码之集为定义域的表。本章把满足关系图变成 `AllCodes`{.Agda} 之集上的递归 `satRec`{.Agda}，它在每个码处给出一个取值，即一致满足关系。本章用 `val-at`{.Agda} 证明，该取值在一条公式的键处恰是这条公式的集合 `Sat`{.Agda}，并用 `val-sat`{.Agda} 证明属于该取值与语义上的满足关系一致。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+满足关系的使用者拿到的是码，而不是产生它的那条公式，并且两个码不一定是某条公共公式的子码。因此需要的是一张以全部码之集为定义域的表。本章把满足关系图变成 `AllCodes`{.Agda} 之集上的递归 `satRec`{.Agda}，它在每个码处给出一个取值，即一致满足关系。本章用 `val-at`{.Agda} 证明，该取值在一条公式的键处恰是这条公式的集合 `Sat`{.Agda}，并用 `val-sat`{.Agda} 证明属于该取值与语义上的满足关系一致。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-内部の充足関係を使う側が手にするのは、それを生んだ論理式ではなく符号であり、二つの符号が共通の論理式の部分符号であるとは限らない。したがって充足関係は、すべての符号の集合を定義域とする一つの表として求められる。本章は充足関係のグラフを、集合 `AllCodes`{.Agda} 上の再帰 `satRec`{.Agda} に変える。この再帰はすべての符号に一つずつ値を与え、これが一様な充足関係である。`val-at`{.Agda} により、論理式の鍵でのこの値がその論理式の集合 `Sat`{.Agda} であることを、`val-sat`{.Agda} により、この値への所属が意味論的な充足関係と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+内部の充足関係を使う側が手にするのは、それを生んだ論理式ではなく符号であり、二つの符号が共通の論理式の部分符号であるとは限らない。したがって充足関係は、すべての符号の集合を定義域とする一つの表として求められる。本章は充足関係のグラフを、集合 `AllCodes`{.Agda} 上の再帰 `satRec`{.Agda} に変える。この再帰はすべての符号に一つずつ値を与え、これが一様な充足関係である。`val-at`{.Agda} により、論理式の鍵でのこの値がその論理式の集合 `Sat`{.Agda} であることを、`val-sat`{.Agda} により、この値への所属が意味論的な充足関係と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.UniformSatisfaction {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Coding.UniformSatisfaction {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
-open import L.Coding.Model {ℓ} Ωr using ( domAt; domAt-intro; domAt-out )
-open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} Ωr
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( domAt; domAt-intro; domAt-out )
+open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r
   using ( intoL; asConst; Sat-spec ) renaming ( graph to envGraph )
-open import L.Coding.SatisfactionTable {ℓ} Ωr
+open import L.Coding.SatisfactionTable {ℓ} Ω♯⁺r
   using ( keyʟ; slot; satTable; total; inSlot; entry-in )
-open import L.Coding.SlotClosure {ℓ} Ωr using ( slotClosed )
-open import L.Coding.EnvironmentTower {ℓ} Ωr using ( towerAt; module Tower; module TowerHolds )
-open import L.Coding.Quantification {ℓ} Ωr using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
-open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
-open import L.Coding.PinnedRecursion {ℓ} Ωr using ( module SatSoundC; module SlotHolds ) renaming ( keyBridge to keyBridge' )
-open import L.Coding.SatisfactionGraph {ℓ} Ωr using
+open import L.Coding.SlotClosure {ℓ} Ω♯⁺r using ( slotClosed )
+open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( towerAt; module Tower; module TowerHolds )
+open import L.Coding.Quantification {ℓ} Ω♯⁺r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
+open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags )
+open import L.Coding.PinnedRecursion {ℓ} Ω♯⁺r using ( module SatSoundC; module SlotHolds ) renaming ( keyBridge to keyBridge' )
+open import L.Coding.SatisfactionGraph {ℓ} Ω♯⁺r using
   ( satGraph; graph-in; graph-out; Bi; Ti; Ci; Ei; NN; ev; numν; numTags )
-open import L.Coding.CodeSet {ℓ} Ωr
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r
   using ( keyS; AllCodes; AllCodes-out; key∈AllCodes )
-open import L.Recursion {ℓ} Ωr using ( Recursion; mereFunct; module Of )
+open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; mereFunct; module Of )
 ```
 
 <!--en-->

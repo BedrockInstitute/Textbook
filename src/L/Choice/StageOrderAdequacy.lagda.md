@@ -12,55 +12,55 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-The preceding chapter represents the stage orders by sets of the constructible universe, provided that a formula describes one step of the recursion correctly. This chapter turns the stage orders into formulas of the language of sets. Two members of a stage are compared first by their birth stages, the ordinals at which they are born, and, when these agree, by the order of the new sets of that stage. We describe the birth stage of a set by a formula (`BirthAt`{.Agda}) and the set of all codes over a carrier by another (`CodesAt`{.Agda}). We assemble the comparison rule of the stage order from the birth description and a description of the comparison inside one birth stage, and we prove that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+The preceding chapter represents the stage orders by sets of the constructible universe, provided that a formula describes one step of the recursion correctly. This chapter turns the stage orders into formulas of the language of sets. Two members of a stage are compared first by their birth stages, the ordinals at which they are born, and, when these agree, by the order of the new sets of that stage. We describe the birth stage of a set by a formula (`BirthAt`{.Agda}) and the set of all codes over a carrier by another (`CodesAt`{.Agda}). We assemble the comparison rule of the stage order from the birth description and a description of the comparison inside one birth stage, and we prove that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示[层]{.term-ref #stage}序。本章把[层]{.term-ref #stage}序翻译成集合论语言的公式。[层]{.term-ref #stage}的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该[层]{.term-ref #stage}新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出[层]{.term-ref #stage}序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示[层]{.term-ref #stage}序。本章把[层]{.term-ref #stage}序翻译成集合论语言的公式。[层]{.term-ref #stage}的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该[层]{.term-ref #stage}新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出[层]{.term-ref #stage}序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-前章は、再帰の一ステップを論理式が正しく記述するという前提のもとで、段階順序を構成可能宇宙の集合で表した。本章は段階順序を集合論の言語の論理式に翻訳する。段階の二つの要素は、まず誕生段階、すなわちそれらが誕生する順序数で比較され、これが一致するときは、その段階で新しく現れる集合の間の順序で比較される。集合の誕生段階を論理式で記述し (`BirthAt`{.Agda})、台の上のすべての符号の集合をもう一つの論理式で記述する (`CodesAt`{.Agda})。誕生段階の記述と、固定された誕生段階の内部での比較の記述から段階順序の比較の規則を組み立て、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+前章は、再帰の一ステップを論理式が正しく記述するという前提のもとで、段階順序を構成可能宇宙の集合で表した。本章は段階順序を集合論の言語の論理式に翻訳する。段階の二つの要素は、まず誕生段階、すなわちそれらが誕生する順序数で比較され、これが一致するときは、その段階で新しく現れる集合の間の順序で比較される。集合の誕生段階を論理式で記述し (`BirthAt`{.Agda})、台の上のすべての符号の集合をもう一つの論理式で記述する (`CodesAt`{.Agda})。誕生段階の記述と、固定された誕生段階の内部での比較の記述から段階順序の比較の規則を組み立て、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.StageOrderAdequacy {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Choice.StageOrderAdequacy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
-open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+  using ( null⊥; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; #_; ∈sucV→ )
-open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫ )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; #_; ∈sucV→ )
+open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( suc-ord; mem-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord-tri )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( suc∈or≡ )
-open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-suc; LsetS; 𝒟ₒS; extensionalL )
-open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem; stage-earliest )
-open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( ord-suc-inj )
-open import L.Choice.StageOrders {ℓ} Ωr
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc-ord; mem-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc∈or≡ )
+open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset-suc; LsetS; 𝒟ₒS; extensionalL )
+open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem; stage-earliest )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯⁺r using ( ord-suc-inj )
+open import L.Choice.StageOrders {ℓ} Ω♯⁺r
   using ( birth; birth-ord; birth-suc; birth-mem; birth-stage; birth-proof
         ; Mem; New; relOf; carry; Under; stepAt; OrderData
         ; orderData; orderData-step; famStep-rel; orderAt; module Family )
-open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2; sh3; sh4 )
-open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt )
-open import L.Coding.DefinablePowerSet {ℓ} Ωr using ( DefAt; DefAt-stage )
-open import L.Coding.CodeSet {ℓ} Ωr
+open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2; sh3; sh4 )
+open import L.Coding.HierarchySequence {ℓ} Ω♯⁺r using ( LsetGraphAt )
+open import L.Coding.DefinablePowerSet {ℓ} Ω♯⁺r using ( DefAt; DefAt-stage )
+open import L.Coding.CodeSet {ℓ} Ω♯⁺r
   using ( arityNumAtL; arityNumAtL-in; arityNumAtL-out; hasWitnessAt
         ; witnessAt-in; witnessAt-out; keyS; codeS
         ; AllCodes; AllCodes-in; AllCodes-out; IsKeyOverAny )
-open import L.Hierarchy {ℓ} Ωr using ( Lset-only; Lset-defines )
-open import L.Choice.OrderTable {ℓ} Ωr
+open import L.Hierarchy {ℓ} Ω♯⁺r using ( Lset-only; Lset-defines )
+open import L.Choice.OrderTable {ℓ} Ω♯⁺r
   using ( Ordering; strict; Related; IsRel; Values; Entries
         ; related-in; related-elim; module Described )
 ```
@@ -844,16 +844,16 @@ The helper `toCode`{.Agda} shows that a key satisfies the code formula. The null
 ```
 
 <!--en-->
-For one element `x`{.Agda}, the claim is an equation between two truth values, so `hProp♯≡`{.Agda} reduces it to two implications.
+For one element `x`{.Agda}, the claim is an equation between two truth values, so `Ω♯⁺≡`{.Agda} reduces it to two implications.
 <!--zh-->
-对一个元素 `x`{.Agda}，断言是两个真值之间的等式，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴涵。
+对一个元素 `x`{.Agda}，断言是两个真值之间的等式，所以 `Ω♯⁺≡`{.Agda} 把它化归为两个蕴涵。
 <!--ja-->
-一つの要素 `x`{.Agda} について、主張は二つの真理値の間の等式なので、`hProp♯≡`{.Agda} がそれを二つの含意に帰着させる。
+一つの要素 `x`{.Agda} について、主張は二つの真理値の間の等式なので、`Ω♯⁺≡`{.Agda} がそれを二つの含意に帰着させる。
 <!--/-->
 
 ```agda
     step : (x : S) → (x ∈ˢ lookup c γ) ≡ (x ∈ˢ AllCodes A)
-    step x = hProp♯≡
+    step x = Ω♯⁺≡
 ```
 
 <!--en-->
@@ -1526,7 +1526,7 @@ To use the table at an index `d`{.Agda} below `α`{.Agda}, the function `value`{
 <!--/-->
 
 ```agda
-      value : (d : S) → d .fst ∈ᵗ α → (G : Ω♯ ℓ)
+      value : (d : S) → d .fst ∈ᵗ α → (G : Ω♯⁺ ℓ)
             → ((r : S) → pr (d .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
                → IsRel (d .fst) r → ⟨ G ⟩♯)
             → ⟨ G ⟩♯
@@ -1598,7 +1598,7 @@ We name the goal.
 <!--/-->
 
 ```agda
-        Goal : Ω♯ ℓ
+        Goal : Ω♯⁺ ℓ
         Goal = Related α ((lookup z γ) .fst)
 ```
 
@@ -2103,7 +2103,7 @@ The comparison part of the body, at the extended environment, is abbreviated `Cm
 <!--/-->
 
 ```agda
-            Cmp : Ω♯ ℓ
+            Cmp : Ω♯⁺ ℓ
             Cmp = (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ ( (var (suc zero) ∈̇ var zero)
                      ∨̇ ( (var zero ≐ var (suc zero))
                        ∧̇ Stp (suc zero) (sh4 f) (sh3 zero) (sh2 zero) ) )
@@ -2179,16 +2179,16 @@ Eliminating `cmp`{.Agda} with `atCmp`{.Agda} is legitimate because `Cmp`{.Agda} 
 ```
 
 <!--en-->
-**Theorem** (`CondCore-spec`{.Agda}) Satisfaction of `CondCore z tb f`{.Agda} equals relatedness of the element at `z`{.Agda} at `α`{.Agda}. The two truth values imply each other, by `CondCore-out`{.Agda} and `CondCore-in`{.Agda}, which is what `hProp♯≡`{.Agda} asks for.
+**Theorem** (`CondCore-spec`{.Agda}) Satisfaction of `CondCore z tb f`{.Agda} equals relatedness of the element at `z`{.Agda} at `α`{.Agda}. The two truth values imply each other, by `CondCore-out`{.Agda} and `CondCore-in`{.Agda}, which is what `Ω♯⁺≡`{.Agda} asks for.
 <!--zh-->
-**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} 的满足等于 `z`{.Agda} 处元素在 `α`{.Agda} 处的相关性。由 `CondCore-out`{.Agda} 与 `CondCore-in`{.Agda}，两个真值互相蕴涵，这正是 `hProp♯≡`{.Agda} 所要求的。
+**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} 的满足等于 `z`{.Agda} 处元素在 `α`{.Agda} 处的相关性。由 `CondCore-out`{.Agda} 与 `CondCore-in`{.Agda}，两个真值互相蕴涵，这正是 `Ω♯⁺≡`{.Agda} 所要求的。
 <!--ja-->
-**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} の充足は、`z`{.Agda} の要素の `α`{.Agda} での関係に等しい。`CondCore-out`{.Agda} と `CondCore-in`{.Agda} により二つの真理値は互いを含意し、これが `hProp♯≡`{.Agda} の求めるものである。
+**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} の充足は、`z`{.Agda} の要素の `α`{.Agda} での関係に等しい。`CondCore-out`{.Agda} と `CondCore-in`{.Agda} により二つの真理値は互いを含意し、これが `Ω♯⁺≡`{.Agda} の求めるものである。
 <!--/-->
 
 ```agda
       CondCore-spec : (γ ⊨ CondCore z tb f) ≡ Related α ((lookup z γ) .fst)
-      CondCore-spec = hProp♯≡ CondCore-out CondCore-in
+      CondCore-spec = Ω♯⁺≡ CondCore-out CondCore-in
 ```
 
 </div>
@@ -2400,7 +2400,7 @@ The last argument is the satisfaction of the core formula that the witness carri
 
 ```agda
   cond₀-spec B F oB vals ents z =
-    hProp♯≡ (cond₀-out B F oB vals ents z) (cond₀-in B F oB vals ents z)
+    Ω♯⁺≡ (cond₀-out B F oB vals ents z) (cond₀-in B F oB vals ents z)
 ```
 
 <!--en-->

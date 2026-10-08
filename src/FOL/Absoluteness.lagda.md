@@ -13,7 +13,7 @@ module FOL.Absoluteness where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; hProp♯≡; map♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; map♯; module Connectives )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Syntax using ( Term; con; var; Formula )
@@ -41,11 +41,11 @@ The chapter derives from the preservation theorem of hyperdoctrines that every �
 <!--/-->
 
 <!--en-->
-Structures here take their truth values in the null propositions: a `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} has a carrier whose equality and membership take values in `Ω♯ ℓ`{.Agda}, so a satisfaction statement is a null proposition with an underlying type, and two satisfaction statements can be compared by path equality. Two further notions carry the mathematics. `Transitive`{.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
+Structures here take their truth values in the null propositions: a `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} has a carrier whose equality and membership take values in `Ω♯⁺ ℓ`{.Agda}, so a satisfaction statement is a null proposition with an underlying type, and two satisfaction statements can be compared by path equality. Two further notions carry the mathematics. `Transitive`{.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
 <!--zh-->
-这里的结构以零化命题为真值：`ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} 的载体带有取值于 `Ω♯ ℓ`{.Agda} 的等词与成员关系，因此一条满足陈述是带有底层类型的零化命题，两条满足陈述可以用路径相等来比较。另有两个概念承载数学内容。其一是 `Transitive`{.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
+这里的结构以零化命题为真值：`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的载体带有取值于 `Ω♯⁺ ℓ`{.Agda} 的等词与成员关系，因此一条满足陈述是带有底层类型的零化命题，两条满足陈述可以用路径相等来比较。另有两个概念承载数学内容。其一是 `Transitive`{.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
 <!--ja-->
-ここでの構造は零化命題を真理値とする。`ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} の台の等号と所属は `Ω♯ ℓ`{.Agda} に値を取るので、充足の主張は基礎型をもつ零化命題になり、二つの充足の主張はパスとしての等しさで比較できる。数学的内容を担う概念がさらに二つある。第一は `Transitive`{.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
+ここでの構造は零化命題を真理値とする。`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} の台の等号と所属は `Ω♯⁺ ℓ`{.Agda} に値を取るので、充足の主張は基礎型をもつ零化命題になり、二つの充足の主張はパスとしての等しさで比較できる。数学的内容を担う概念がさらに二つある。第一は `Transitive`{.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
 <!--/-->
 
 <!--en-->
@@ -57,11 +57,11 @@ On the syntactic side, formulas have constants `con` and variables `var` and the
 <!--/-->
 
 <!--en-->
-The semantics is generic, so the chapter will use it twice over the same syntax, once for each world. Three pieces of notation serve the proofs to come: `map`{.Agda} applies the first projection to a whole environment, `hProp♯≡`{.Agda} turns two implications between null propositions into a path of truth values, and `map♯`{.Agda} applies a function under the sheaf existential, because satisfaction of an existential is a sheaf existential, so transferring witnesses between the two worlds happens under it.
+The semantics is generic, so the chapter will use it twice over the same syntax, once for each world. Three pieces of notation serve the proofs to come: `map`{.Agda} applies the first projection to a whole environment, `Ω♯⁺≡`{.Agda} turns two implications between null propositions into a path of truth values, and `map♯`{.Agda} applies a function under the sheaf existential, because satisfaction of an existential is a sheaf existential, so transferring witnesses between the two worlds happens under it.
 <!--zh-->
-语义是泛型的，因此本章将在同一套语法上使用它两次，每个世界一次。三个记号服务于后续证明：`map`{.Agda} 把第一投影作用到整个环境，`hProp♯≡`{.Agda} 把两个零化命题之间的蕴涵合成真值的路径，而 `map♯`{.Agda} 在层化存在量化之下作用函数：存在量词的满足就是一个层化存在量化，因此见证在两个世界之间的转移发生在它之下。
+语义是泛型的，因此本章将在同一套语法上使用它两次，每个世界一次。三个记号服务于后续证明：`map`{.Agda} 把第一投影作用到整个环境，`Ω♯⁺≡`{.Agda} 把两个零化命题之间的蕴涵合成真值的路径，而 `map♯`{.Agda} 在层化存在量化之下作用函数：存在量词的满足就是一个层化存在量化，因此见证在两个世界之间的转移发生在它之下。
 <!--ja-->
-意味論は汎用的なので、本章では同じ構文の上で世界ごとに二回使うことになる。これからの証明のために三つの記法がある。`map`{.Agda} は環境全体に第一射影を適用し、`hProp♯≡`{.Agda} は零化命題の間の二つの含意を真理値のパスに合成し、`map♯`{.Agda} は層化存在量化の下で関数を適用する。存在量化子の充足は層化存在量化そのものなので、証拠の二世界間の移動はその下で行われる。
+意味論は汎用的なので、本章では同じ構文の上で世界ごとに二回使うことになる。これからの証明のために三つの記法がある。`map`{.Agda} は環境全体に第一射影を適用し、`Ω♯⁺≡`{.Agda} は零化命題の間の二つの含意を真理値のパスに合成し、`map♯`{.Agda} は層化存在量化の下で関数を適用する。存在量化子の充足は層化存在量化そのものなので、証拠の二世界間の移動はその下で行われる。
 <!--/-->
 
 <!--en-->
@@ -79,17 +79,17 @@ Fix an ambient structure `𝒮` and a transitive class `M`; the inner world is t
 <!--/-->
 
 <!--en-->
-The section works under three fixed parameters: a structure `𝒮` whose carrier lives at level `ℓ-suc ℓ` and whose truth values are `Ω♯ ℓ`{.Agda}, a class `M` valued in `hProp (ℓ-suc ℓ)`{.Agda} on its carrier, and a proof `trans` of transitivity for the truth-value object `sheafTruth`{.Agda}. The carrier `S` and the relations `_∈ˢ_`, `_≈ˢ_`, valued in null propositions, belong to `𝒮`; the connectives and quantifiers of that truth-value object interpret the logical symbols. Nothing about `M` is used yet except that it is a class; transitivity enters the proof of the theorem, not the definitions that state it.
+The section works under three fixed parameters: a structure `𝒮` whose carrier lives at level `ℓ-suc ℓ` and whose truth values are `Ω♯⁺ ℓ`{.Agda}, a class `M` valued in `hProp (ℓ-suc ℓ)`{.Agda} on its carrier, and a proof `trans` of transitivity for the truth-value object `sheafTruth`{.Agda}. The carrier `S` and the relations `_∈ˢ_`, `_≈ˢ_`, valued in null propositions, belong to `𝒮`; the connectives and quantifiers of that truth-value object interpret the logical symbols. Nothing about `M` is used yet except that it is a class; transitivity enters the proof of the theorem, not the definitions that state it.
 <!--zh-->
-本节在三个固定参数下工作：载体等级为 `ℓ-suc ℓ`、真值为 `Ω♯ ℓ`{.Agda} 的结构 `𝒮`、其载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`、以及关于真值对象 `sheafTruth`{.Agda} 的传递性证明 `trans`。载体 `S` 与取值于零化命题的关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；该真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
+本节在三个固定参数下工作：载体等级为 `ℓ-suc ℓ`、真值为 `Ω♯⁺ ℓ`{.Agda} 的结构 `𝒮`、其载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`、以及关于真值对象 `sheafTruth`{.Agda} 的传递性证明 `trans`。载体 `S` 与取值于零化命题的关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；该真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
 <!--ja-->
-この節は三つの固定パラメータのもとで進む。台のレベルが `ℓ-suc ℓ`、真理値が `Ω♯ ℓ`{.Agda} である構造 `𝒮`、その台上で `hProp (ℓ-suc ℓ)`{.Agda} に値を取るクラス `M`、そして真理値対象 `sheafTruth`{.Agda} に関する推移性の証明 `trans` である。台 `S` と零化命題に値を取る関係 `_∈ˢ_`、`_≈ˢ_` は `𝒮` に属し、その真理値対象の結合子と量化子が論理記号を解釈する。現時点で `M` について使うのはそれがクラスであることだけである。推移性が現れるのは定理の証明であり、それを述べる定義ではない。
+この節は三つの固定パラメータのもとで進む。台のレベルが `ℓ-suc ℓ`、真理値が `Ω♯⁺ ℓ`{.Agda} である構造 `𝒮`、その台上で `hProp (ℓ-suc ℓ)`{.Agda} に値を取るクラス `M`、そして真理値対象 `sheafTruth`{.Agda} に関する推移性の証明 `trans` である。台 `S` と零化命題に値を取る関係 `_∈ˢ_`、`_≈ˢ_` は `𝒮` に属し、その真理値対象の結合子と量化子が論理記号を解釈する。現時点で `M` について使うのはそれがクラスであることだけである。推移性が現れるのは定理の証明であり、それを述べる定義ではない。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Single {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
+module Single {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
               (M : ZFStructure.S 𝒮 → hProp (ℓ-suc ℓ))
               (trans : TruthView.Transitive 𝒮 (sheafTruth _) M) where
 ```
@@ -113,7 +113,7 @@ The carrier of the inner world is the Σ-type `SM`: a pair of an element of `S` 
   SM : Type (ℓ-suc ℓ)
   SM = Σ[ x ∶ S ] (x ∈ᶜ M)
 
-  𝒮M : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)
+  𝒮M : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
   𝒮M = 𝒮 ↾ M
 
   module SemV = FOL.Semantics 𝒮 (sheafTruth S)
@@ -352,15 +352,15 @@ A connective imposes the obligations of its two parts, and falsity imposes none.
 ```
 
 <!--en-->
-A bounded universal adds one equation: the outer universal over the guarded body, read at the projected environment, is the inner universal. The guarded body `B`{.Agda} says that membership in the bound implies the body, and each equation is proved by `hProp♯≡`{.Agda} from two implications.
+A bounded universal adds one equation: the outer universal over the guarded body, read at the projected environment, is the inner universal. The guarded body `B`{.Agda} says that membership in the bound implies the body, and each equation is proved by `Ω♯⁺≡`{.Agda} from two implications.
 <!--zh-->
-有界全称增加一个等式：外层的全称量化在投影后的环境处的取值，等于内层的全称量化。带界的公式体 `B`{.Agda} 说属于界蕴涵公式体，每个等式都由 `hProp♯≡`{.Agda} 从两个蕴涵证明。
+有界全称增加一个等式：外层的全称量化在投影后的环境处的取值，等于内层的全称量化。带界的公式体 `B`{.Agda} 说属于界蕴涵公式体，每个等式都由 `Ω♯⁺≡`{.Agda} 从两个蕴涵证明。
 <!--ja-->
-有界全称は等式を一つ加える。射影した環境で読んだ外側の全称量化が、内側の全称量化に等しいというものである。界を伴う本体 `B`{.Agda} は、界への所属が本体を含意することを述べ、各等式は二つの含意から `hProp♯≡`{.Agda} で証明される。
+有界全称は等式を一つ加える。射影した環境で読んだ外側の全称量化が、内側の全称量化に等しいというものである。界を伴う本体 `B`{.Agda} は、界への所属が本体を含意することを述べ、各等式は二つの含意から `Ω♯⁺≡`{.Agda} で証明される。
 <!--/-->
 
 ```agda
-    Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+    Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
       where
       B : HVd.Pred _
       B = HVd.bound t HVd.⇒ HVd.⟦ φ ⟧
@@ -393,15 +393,15 @@ The step `bwd`{.Agda} from the inner verifier to the outer one must turn an arbi
 ```
 
 <!--en-->
-For a bounded existential the roles are reversed. The guarded body `C`{.Agda} is the conjunction of the guard with the body, and the equation is again proved by `hProp♯≡`{.Agda} from two implications, now between sheaf existentials.
+For a bounded existential the roles are reversed. The guarded body `C`{.Agda} is the conjunction of the guard with the body, and the equation is again proved by `Ω♯⁺≡`{.Agda} from two implications, now between sheaf existentials.
 <!--zh-->
-对有界存在，角色互换。带界的公式体 `C`{.Agda} 是界的条件与公式体的合取，等式同样由 `hProp♯≡`{.Agda} 从两个蕴涵证明，只是这里的蕴涵发生在层化存在量化之间。
+对有界存在，角色互换。带界的公式体 `C`{.Agda} 是界的条件与公式体的合取，等式同样由 `Ω♯⁺≡`{.Agda} 从两个蕴涵证明，只是这里的蕴涵发生在层化存在量化之间。
 <!--ja-->
-有界存在では役割が入れ替わる。界を伴う本体 `C`{.Agda} は界の条件と本体の連言であり、等式はここでも二つの含意から `hProp♯≡`{.Agda} で証明される。ただし含意は層化存在量化の間にある。
+有界存在では役割が入れ替わる。界を伴う本体 `C`{.Agda} は界の条件と本体の連言であり、等式はここでも二つの含意から `Ω♯⁺≡`{.Agda} で証明される。ただし含意は層化存在量化の間にある。
 <!--/-->
 
 ```agda
-    Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → hProp♯≡ (fwd δ) (bwd δ)
+    Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
       where
       C : HVd.Pred _
       C = HVd.bound t HVd.∧ HVd.⟦ φ ⟧

@@ -70,19 +70,19 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `ΩResizing♯ ℓ`. Refactoring
+  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `Ω♯⁺Resizing ℓ`. Refactoring
   must not add an unresolved hypothesis to any of them.
 - **Assumptions are module parameters, never axioms**. The development assumes
-  only Ω♯-resizing `ΩResizing♯ ℓ`, defined once in `Base.InternalClassical`
-  (Ω-resizing `ΩResizing (ℓ-suc ℓ) ℓ` of `Base.Impredicativity` implies it,
-  `Ωr→Ω♯r`). A module that needs it takes `(Ωr : ΩResizing♯ ℓ)` in its
+  only Ω♯⁺-resizing `Ω♯⁺Resizing ℓ`, defined once in `Base.InternalClassical`
+  (Ω⁺-resizing `Ω⁺Resizing ℓ` of `Base.Impredicativity` implies it,
+  `Ω⁺Resizing→Ω♯⁺Resizing`). A module that needs it takes `(Ω♯⁺r : Ω♯⁺Resizing ℓ)` in its
   telescope, after the level parameters, and applies it when importing other
-  such modules (`open import L.Stage {ℓ} Ωr using (...)`).
-  - A module that needs only one half takes that half: `(Ω₀r : isEssSmall (Ω₀ ℓ))`
-    (Ω¬¬-resizing, for presentations) or `(nr : NR ℓ)` (null resizing). A module
+  such modules (`open import L.Stage {ℓ} Ω♯⁺r using (...)`).
+  - A module that needs only one half takes that half: `(Ω♯r : Ω♯Resizing ℓ)`
+    (Ω♯-resizing, for presentations) or `(nr : NullResizing ℓ)` (null resizing). A module
     that needs neither takes no assumption parameter.
-  - A consumer holding `Ωr` reaches a half only through the sealed projections
-    `Ω♯r→Ω₀r Ωr` and `Ω♯r→NR Ωr`, so that every application meets one spelling
+  - A consumer holding `Ω♯⁺r` reaches a half only through the sealed projections
+    `Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r` and `Ω♯⁺Resizing→NullResizing Ω♯⁺r`, so that every application meets one spelling
     and an atom (performance handbook A-5, C-1, S-1).
   - Model theorems carry an assumption ledger: a weak model record without
     assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
@@ -205,7 +205,7 @@ relations take values in an arbitrary truth-value type `Ω`. A
 `TruthView 𝒮 𝒯` fixes a structure and its truth-value object, re-exports the
 `ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_` and the
 class predicate `Transitive`. The book's instance is `sheafTruth`, over the
-null propositions `Ω♯ ℓ`; consumers open `TruthView 𝒮 (sheafTruth _)`.
+null propositions `Ω♯⁺ ℓ`; consumers open `TruthView 𝒮 (sheafTruth _)`.
 Do not duplicate the record or its projection namespace for a particular `Ω`.
 Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
 for arbitrary truth-value types. Their class-selection predicate remains
@@ -276,7 +276,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `Ω♯[_]_`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations

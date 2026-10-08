@@ -13,25 +13,24 @@
 ```agda
 open import Base.Prelude
 open import Base.Impredicativity using ( hasSize )
-open import Base.DoubleNegationSheaf using ( Ω₀ )
-open import Base.InternalClassical using ( isEssSmall )
+open import Base.InternalClassical using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Definability {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
 open import Base.InternalClassical using ( ¬¬→∥∥♯₀; ∥∥♯≃¬¬ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax
@@ -42,8 +41,8 @@ open import FOL.Manipulation.Relabelling using ( mapΔ₀; ⊨-map )
 import FOL.Semantics
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; extensionality; ∈-small; locallySmall )
-open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} Ω₀r using ( sett-out )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 ```
 
 <!--en-->
@@ -170,20 +169,20 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 
 ```agda
   opaque
-    copy : (P : Ω♯ ℓ) (Q : hProp ℓ) → (⟨ P ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ P ⟩♯) → hasSize ℓ (P .fst)
+    copy : (P : Ω♯⁺ ℓ) (Q : hProp ℓ) → (⟨ P ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ P ⟩♯) → hasSize ℓ (P .fst)
     copy P Q f g = Q , propBiimpl→Equiv ⟨ P .fst ⟩isProp ⟨ Q ⟩isProp f g
 
     from : (x : SM) → Σ[ m ∶ ⟪ A ⟫ ] (ι m ≡ x)
     from x = ∈-asFiber (x .snd) .fst , Σ≡Prop (λ y → M y .snd) (∈-asFiber (x .snd) .snd)
 
-    allS : (B : SM → Ω♯ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+    allS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
          → hasSize ℓ ((∀̃[ x ∶ SM ] B x) .fst)
     allS B sB = copy (∀̃[ x ∶ SM ] B x) (∀[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst)
       (λ H m → equivFun (sB (ι m) .snd) (H (ι m)))
       (λ K x → subst (λ y → ⟨ B y ⟩♯) (from x .snd)
                  (invEq (sB (ι (from x .fst)) .snd) (K (from x .fst))))
 
-    someS : (B : SM → Ω♯ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+    someS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
           → hasSize ℓ ((∃̃[ x ∶ SM ] B x) .fst)
     someS B sB = copy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
       (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
@@ -195,19 +194,19 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
       W : hProp ℓ
       W = ∃[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst
 
-    andS : (P Q : Ω♯ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
+    andS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
     andS P Q sP sQ = copy (P ∧̃ Q) (sP .fst ∧ sQ .fst)
       (λ h → equivFun (sP .snd) (h .fst) , equivFun (sQ .snd) (h .snd))
       (λ q → invEq (sP .snd) (q .fst) , invEq (sQ .snd) (q .snd))
 
-    orS : (P Q : Ω♯ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∨̃ Q) .fst)
+    orS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∨̃ Q) .fst)
     orS P Q sP sQ = copy (P ∨̃ Q) (¬ ¬ (sP .fst ∨ sQ .fst))
       (λ h → equivFun (∥∥♯≃¬¬ _)
                (map♯ (⊎-rec (λ a → inl (equivFun (sP .snd) a)) (λ b → inr (equivFun (sQ .snd) b))) h))
       (λ nn → map♯ (⊎-rec (λ a → inl (invEq (sP .snd) a)) (λ b → inr (invEq (sQ .snd) b)))
                    (invEq (∥∥♯≃¬¬ _) nn))
 
-    impS : (P Q : Ω♯ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
+    impS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
     impS P Q sP sQ = copy (P ⇒̃ Q) (sP .fst ⇒ sQ .fst)
       (λ h q → equivFun (sQ .snd) (h (invEq (sP .snd) q)))
       (λ k a → invEq (sQ .snd) (k (equivFun (sP .snd) a)))
@@ -310,17 +309,17 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 ```
 
 <!--en-->
-**Lemma** (`defSet-mem`{.Agda}) This is the membership theorem. A member `⟪ A ⟫↪ m`{.Agda} of `A`{.Agda} belongs to `defSet φ`{.Agda} exactly when `φ`{.Agda} is satisfied in the induced structure at `m`{.Agda}. By `hProp♯≡`{.Agda}, the equality of the two truth values follows from an implication in each direction.
+**Lemma** (`defSet-mem`{.Agda}) This is the membership theorem. A member `⟪ A ⟫↪ m`{.Agda} of `A`{.Agda} belongs to `defSet φ`{.Agda} exactly when `φ`{.Agda} is satisfied in the induced structure at `m`{.Agda}. By `Ω♯⁺≡`{.Agda}, the equality of the two truth values follows from an implication in each direction.
 <!--zh-->
-**引理** (`defSet-mem`{.Agda}) 这是成员关系定理。`A`{.Agda} 的成员 `⟪ A ⟫↪ m`{.Agda} 属于 `defSet φ`{.Agda}，当且仅当 `φ`{.Agda} 在诱导结构中于 `m`{.Agda} 处被满足。由 `hProp♯≡`{.Agda}，两个真值的相等由两个方向的蕴涵得到。
+**引理** (`defSet-mem`{.Agda}) 这是成员关系定理。`A`{.Agda} 的成员 `⟪ A ⟫↪ m`{.Agda} 属于 `defSet φ`{.Agda}，当且仅当 `φ`{.Agda} 在诱导结构中于 `m`{.Agda} 处被满足。由 `Ω♯⁺≡`{.Agda}，两个真值的相等由两个方向的蕴涵得到。
 <!--ja-->
-**補題** (`defSet-mem`{.Agda}) これが帰属関係の定理である。`A`{.Agda} の成員 `⟪ A ⟫↪ m`{.Agda} が `defSet φ`{.Agda} に属するのは、`φ`{.Agda} が誘導された構造の `m`{.Agda} で充足されるとき、かつそのときに限る。`hProp♯≡`{.Agda} により、二つの真理値の等式は各向きの含意から従う。
+**補題** (`defSet-mem`{.Agda}) これが帰属関係の定理である。`A`{.Agda} の成員 `⟪ A ⟫↪ m`{.Agda} が `defSet φ`{.Agda} に属するのは、`φ`{.Agda} が誘導された構造の `m`{.Agda} で充足されるとき、かつそのときに限る。`Ω♯⁺≡`{.Agda} により、二つの真理値の等式は各向きの含意から従う。
 <!--/-->
 
 ```agda
   defSet-mem : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫)
              → (⟪ A ⟫↪ m ∈ˢ defSet φ) ≡ ((ι m ∷ []) ⊨ᵐ φ)
-  defSet-mem φ m = hProp♯≡ fwd bwd
+  defSet-mem φ m = Ω♯⁺≡ fwd bwd
     where
 ```
 

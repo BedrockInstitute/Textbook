@@ -12,40 +12,40 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
-This chapter proves that above every infinite cardinal of the constructible universe that is an ordinal there is a larger one that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that above every infinite cardinal of the constructible universe that is an ordinal there is a larger one that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：在可构造宇宙中，任何作为序数的无穷基数之上，都有一个更大的、同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：在可构造宇宙中，任何作为序数的无穷基数之上，都有一个更大的、同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙において、順序数である任意の無限基数の上に、同じく順序数であるより大きい基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙において、順序数である任意の無限基数の上に、同じく順序数であるより大きい基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.CardinalAbove {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.CardinalAbove {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω₀; ⟨_⟩♯
+  using ( isNull; isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
         ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalClassical using ( module Encoding; Ω♯r→Ω₀r; Ω♯r→NR )
+open import Base.InternalClassical using ( module Encoding; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr)
+open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫; isSheaf⟪⟫ )
-open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; self∈sucV; ω; separate; separate→; separate← )
-open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
-open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord; boundingOrd )
-open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ordL )
-open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( Tri; ord-tri )
-open import L.Cardinal {ℓ} Ωr using ( IsCardinalL; _↪_ )
-open import L.CantorBernstein {ℓ} Ωr using ( readL )
-open import L.Mostowski {ℓ} Ωr using ( module Mostowski )
+open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; self∈sucV; ω; separate; separate→; separate← )
+open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
+open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord; boundingOrd )
+open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ordL )
+open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Tri; ord-tri )
+open import L.Cardinal {ℓ} Ω♯⁺r using ( IsCardinalL; _↪_ )
+open import L.CantorBernstein {ℓ} Ω♯⁺r using ( readL )
+open import L.Mostowski {ℓ} Ω♯⁺r using ( module Mostowski )
 ```
 
 ```agda
@@ -103,16 +103,16 @@ module Sep (a : V♯) (β : V♯) (oβ : IsOrd β) where
   ϕ x = ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯ₚ[ ℓ ]
 
   θ : V♯
-  θ = separate (Ω♯r→NR Ωr) β ϕ (λ _ → null∥∥♯ _)
+  θ = separate (Ω♯⁺Resizing→NullResizing Ω♯⁺r) β ϕ (λ _ → null∥∥♯ _)
 
   θ-in : (x : V♯) → x ∈ᵗ β → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ] → x ∈ᵗ θ
-  θ-in x x∈β h = separate← (Ω♯r→NR Ωr) β ϕ (λ _ → null∥∥♯ _) x∈β h
+  θ-in x x∈β h = separate← (Ω♯⁺Resizing→NullResizing Ω♯⁺r) β ϕ (λ _ → null∥∥♯ _) x∈β h
 
   θ⊆β : (x : V♯) → x ∈ᵗ θ → x ∈ᵗ β
-  θ⊆β x x∈θ = separate→ (Ω♯r→NR Ωr) β ϕ (λ _ → null∥∥♯ _) x∈θ .fst
+  θ⊆β x x∈θ = separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) β ϕ (λ _ → null∥∥♯ _) x∈θ .fst
 
   θ-inj : (x : V♯) → x ∈ᵗ θ → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ]
-  θ-inj x x∈θ = separate→ (Ω♯r→NR Ωr) β ϕ (λ _ → null∥∥♯ _) x∈θ .snd
+  θ-inj x x∈θ = separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) β ϕ (λ _ → null∥∥♯ _) x∈θ .snd
 
   θ-ord : IsOrd θ
   θ-ord = trans , (λ x x∈θ → oβ .snd x (θ⊆β x x∈θ))
@@ -183,10 +183,10 @@ noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω = map♯ build (ambientCardAbove 
 ```agda
 opaque
   small : (P : hProp (ℓ-suc ℓ)) → isNull ℓ P → hProp ℓ
-  small P nP = Ω♯r→NR Ωr P nP .fst
+  small P nP = Ω♯⁺Resizing→NullResizing Ω♯⁺r P nP .fst
 
   smallEquiv : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ ≃ ⟨ small X nX ⟩
-  smallEquiv X nX = Ω♯r→NR Ωr X nX .snd
+  smallEquiv X nX = Ω♯⁺Resizing→NullResizing Ω♯⁺r X nX .snd
 
   toSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ → ⟨ small X nX ⟩
   toSmall X nX = equivFun (smallEquiv X nX)
@@ -194,7 +194,7 @@ opaque
   fromSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ small X nX ⟩ → ⟨ X ⟩
   fromSmall X nX = invEq (smallEquiv X nX)
 
-open Encoding (Ω♯r→Ω₀r Ωr)
+open Encoding (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
 ```
 
 <details open class="submodule-fold">
@@ -324,7 +324,7 @@ module Hartogs (a : V♯) where
     isSheafFib x = isSheafΣnull (isSheaf⟪⟫ μ) (λ m → (F m ≡ x) , isSet⟪⟫ a _ _)
       λ m P d → sepSheaf (isSheaf⟪⟫ a) P d (F m) x
 
-    PreT₀ : ⟪ a ⟫ → ⟪ a ⟫ → Ω₀ ℓ
+    PreT₀ : ⟪ a ⟫ → ⟪ a ⟫ → Ω♯ ℓ
     PreT₀ x y = (PreT x y , isPropPreT x y)
               , isSheaf→null (PreT x y , isPropPreT x y)
                   (isSheafΣnull (isSheafFib x) Above λ p →
