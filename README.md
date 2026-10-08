@@ -23,12 +23,14 @@ forcing, inner models, and the structure of V.
 The first, self-contained target was a full mechanization of
 
 > **`L` ⊨ GCH**, where `L` is the constructible hierarchy built over the
-> cumulative hierarchy `V` realised as a higher inductive type. This is a semantic
-> theorem internal to the host.
+> cumulative hierarchy `V♯`, a higher inductive type of double-negation sheaves.
+> This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
-[src/Origin.lagda.md](src/Origin.lagda.md), each on `LEM (ℓ-suc ℓ)` and
-nothing else: internal cardinals, internal injections, the model's own power set.
+[src/Origin.lagda.md](src/Origin.lagda.md), each on `ΩResizing (ℓ-suc ℓ) ℓ` and
+nothing else: the metatheory assumes no excluded middle and no choice principle.
+GCH itself is stated internally: internal cardinals, internal injections, the
+model's own power set.
 The proof term is `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`.
 
 The content is Gödel's 1938 result, but the route is not the textbook one, and not
@@ -38,9 +40,9 @@ language, the cumulative hierarchy, `L`, and the dual-semantics machinery. And i
 commits from line one to the host-language-maximalist approach described below.
 Getting it right calibrated the infrastructure everything else will stand on.
 
-As of 2026-09-22: **25,931 nonblank Agda code lines · 203.17 s fresh project typecheck (Cubical cache retained) · 1.57 GiB peak RSS.**
+As of 2026-10-08: **26,828 nonblank Agda code lines · 191.59 s fresh project typecheck (Cubical cache retained) · 1.54 GiB peak RSS.**
 
-As of 2026-09-24, the source dependency graph has 120 chapters, 1,511 unique direct imports, 227 transitively reduced edges and a longest chain of 31 modules, before website hub/preview filtering.
+As of 2026-10-08, the source dependency graph has 122 chapters, 1,739 unique direct imports, 230 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
 
 These are dated measurements, not a benchmark or verification result for the
 current checkout. Use `make typecheck-cold` and the source metrics command in the

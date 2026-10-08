@@ -85,3 +85,12 @@ All pairs below were measured the same day, one run after the other, as cold `Or
   pinned compiler and `-i . -i ../../../src` plus the cubical library.
 - `make typecheck` after the cutover: exit 0, 205.88 s real, 105 `Checking`
   lines (an incremental run, not a cold baseline).
+
+## Stage-3 measurement (2026-10-08, `8969a58f` plus doc edits)
+
+- `make typecheck-cold`: exit 0, 191.59 s real (190.36 s user), peak RSS
+  1,651,261,440 B (≈1.54 GiB), 122 `Checking` lines. Same machine as W6.5,
+  where main measured 232.2 s / 1.63 GiB; not a paired run (handbook Q-14).
+- `count-agda.py`: 122 modules, 26,828 nonblank code lines.
+- Import graph: 122 chapters, 1,739 direct imports, 230 reduced edges,
+  longest chain 33 modules (README convention: Origin included, nodes counted).
