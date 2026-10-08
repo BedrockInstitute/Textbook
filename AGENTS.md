@@ -196,6 +196,18 @@ unsolved metas or holes into work reported as complete. Keep every metatheoretic
 assumption (`LEM` on `main`; only `ΩResizing` in `research/resizing` code) an
 explicit module parameter, never an ambient axiom.
 
+Prove every set-theoretic goal in tiers (owner decision, 2026-10-08):
+
+1. First, as a main theorem of its own, prove the strongest weak theory that
+   holds with no resizing assumption at all.
+2. Then prove a lifting theorem: adding the resizing assumption upgrades that
+   result to the full theory.
+
+- Milestones and Origin state the full results; the tiers are internal.
+- A module that does not need resizing does not take it as a parameter.
+- This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development,
+  the geology goals and every future target.
+
 A prose-only edit preserves the concatenated Agda code lines, including
 indentation. Split fences only at valid boundaries. A specifically authorized
 legacy-comment migration records exact removed comment suffixes and verifies
