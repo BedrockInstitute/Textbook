@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -30,7 +30,7 @@ module L.Coding.PinnedRecursion {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ)
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )

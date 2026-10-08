@@ -49,10 +49,11 @@ try {
   await delay(50);
   const source=await fetch('/zh/Base.InternalClassical.html').then(r=>r.text());
   const doc=new DOMParser().parseFromString(source,'text/html');
-  for(const module of ['Base.Impredicativity','Base.Classical']) {
+  const sheafDoc=new DOMParser().parseFromString(await fetch('/zh/Base.DoubleNegationSheaf.html').then(r=>r.text()),'text/html');
+  for(const module of ['Base.Resizing','Base.Classical']) {
     const page=new DOMParser().parseFromString(await fetch('/zh/'+module+'.html').then(r=>r.text()),'text/html');
     const declarations=[...page.querySelectorAll('.submodule-fold-heading pre.Agda')];
-    check(declarations.length>0 && declarations.every(pre=>/^private module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),module+' uses inline private module fold headers');
+    check(declarations.some(pre=>/^private module\b/.test(pre.textContent.trim())) && declarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),module+' uses inline private module fold headers');
   }
   const mainDeclarations=[...doc.querySelectorAll('.submodule-fold-heading pre.Agda')];
   check(mainDeclarations.length>0 && mainDeclarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),'Base.InternalClassical uses inline module fold headers');
@@ -219,12 +220,12 @@ try {
   const stageHeader=stageDoc.getElementById('boilerplate-header-L.Stage').content.textContent;
   check(stageHeader.includes('OPTIONS') && !stageHeader.includes('module'),'parameterized title contains only OPTIONS');
   check([...stageDoc.querySelectorAll('pre.Agda')].some(pre=>pre.textContent.includes('module L.Stage {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where')),'parameterized declaration remains visible body code');
-  const current=doc.querySelector('a[id][class="Function"][href$="#'+
-    ([...doc.querySelectorAll('a[id][class="Function"]')].find(a=>a.textContent==='𝔅')?.id)+'"]')
-    || [...doc.querySelectorAll('a[id]')].find(a=>a.textContent==='𝔅');
+  const current=sheafDoc.querySelector('a[id][class="Function"][href$="#'+
+    ([...sheafDoc.querySelectorAll('a[id][class="Function"]')].find(a=>a.textContent==='𝔅')?.id)+'"]')
+    || [...sheafDoc.querySelectorAll('a[id]')].find(a=>a.textContent==='𝔅');
   check(current,'definition anchor located');
   const open=document.createElement('a');open.className='type-definition-link';
-  open.href='/zh/Base.InternalClassical.html#'+current.id;open.dataset.name='𝔅';fixture.append(open);
+  open.href='/zh/Base.DoubleNegationSheaf.html#'+current.id;open.dataset.name='𝔅';fixture.append(open);
   window.outcropAppearance.setMode('light');open.click();checkLoading('light');
   const frame=await until(()=>document.querySelector('.definition-modal-frame'));
   await until(()=>frame.contentDocument?.getElementById(current.id));
@@ -288,7 +289,7 @@ try {
   await until(()=>document.querySelector('.definition-modal-loading.is-error'));
   check(!document.querySelector('.definition-modal-loading-indicator') && document.querySelector('.definition-modal-body').getAttribute('aria-busy')==='false','failed load stops animation and busy state');
   document.querySelector('.definition-modal-close').click();
-  open.href='/zh/Base.InternalClassical.html#'+current.id;open.click();
+  open.href='/zh/Base.DoubleNegationSheaf.html#'+current.id;open.click();
   document.querySelector('.definition-modal-close').click();
   await delay(800);
   check(!document.querySelector('.definition-modal'),'closing while loading cannot resurrect modal');

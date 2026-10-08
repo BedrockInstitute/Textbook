@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -30,7 +30,7 @@ module L.Choice.StageOrderAdequacy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing �
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )

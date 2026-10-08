@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -31,7 +31,7 @@ module L.Coding.EnvironmentTower {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
         ; module Connectives; recΩ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )

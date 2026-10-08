@@ -346,8 +346,8 @@ inventory with `outcrop lint --inline-math-inventory markdown` and the project's
 explicit configuration. Pending occurrences are errors except for the following
 explicitly authorized migration policy.
 
-The first four chapters (`Origin`, `Base.Prelude`, `Base.Impredicativity`,
-`Base.DoubleNegationSheaf`) stay strict. Existing inline LaTeX in later chapters may be
+The first four chapters (`Origin`, `Base.Prelude`, `Base.DoubleNegationSheaf`,
+`Base.Resizing`) stay strict. Existing inline LaTeX in later chapters may be
 temporarily allowed only by an explicit `temporary` record in the same registry,
 with `until: "human_reviewed"`. The authoritative state is `human_reviewed` in
 `site/reading-catalog.json`. While false, source edits and bulk replacements do

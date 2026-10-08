@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude hiding ( iso )
-open import Base.InternalClassical using ( Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->

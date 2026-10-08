@@ -15,8 +15,8 @@
       },
       "chapters": [
         "Base.Prelude",
-        "Base.Impredicativity",
         "Base.DoubleNegationSheaf",
+        "Base.Resizing",
         "Base.InternalClassical",
         "Base.SheafAccessibility",
         "FOL.Syntax",
@@ -316,25 +316,6 @@
       "human_reviewed": false
     },
     {
-      "id": "Base.Impredicativity",
-      "title": {
-        "en": "Impredicativity",
-        "zh": "非直谓性",
-        "ja": "非可述性"
-      },
-      "stage": {
-        "en": "Foundations",
-        "zh": "基础",
-        "ja": "基礎"
-      },
-      "description": {
-        "en": "Impredicativity",
-        "zh": "非直谓性",
-        "ja": "非可述性"
-      },
-      "human_reviewed": true
-    },
-    {
       "id": "Base.DoubleNegationSheaf",
       "title": {
         "en": "Double-negation sheaves",
@@ -347,9 +328,28 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Irrefutable and null propositions, sheaves, and the sheaf existential",
-        "zh": "不可反驳命题、零化命题、层与层化存在量化",
-        "ja": "反論不能な命題、零化命題、層と層化存在量化"
+        "en": "Irrefutable and null propositions, sheaves, the sheaf existential, case distinction into sheaves, the universe of sheaves and definite description",
+        "zh": "不可反驳命题、零化命题、层、层化存在量化、分情形落到层上、层宇宙与限定摹状词",
+        "ja": "反論不能な命題、零化命題、層、層化存在量化、層への場合分け、層の宇宙と確定記述"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.Resizing",
+      "title": {
+        "en": "Resizing",
+        "zh": "降级",
+        "ja": "リサイズ"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Size, pointwise and universe resizing for all propositions and for null propositions, and the two decompositions",
+        "zh": "尺寸、所有命题与零化命题的逐点降级和宇宙降级，以及两个分解",
+        "ja": "大きさ、すべての命題と零化命題についての各点のリサイズと宇宙のリサイズ、二つの分解"
       },
       "human_reviewed": false
     },
@@ -366,9 +366,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Case distinction into sheaves, the universe of sheaves, internal excluded middle under null resizing, and Ω♯⁺-resizing",
-        "zh": "分情形落到层上、层宇宙、零化命题降级下的内部排中律，以及 Ω♯⁺ 降级",
-        "ja": "層への場合分け、層の宇宙、零化命題リサイズのもとでの内部排中律、Ω♯⁺ リサイズ"
+        "en": "Stability under null resizing, classical reasoning at a single level, internal excluded middle, and why resizing cannot be found inside",
+        "zh": "零化命题降级下的稳定性、同一等级上的经典推理、内部排中律，以及降级为何无法在内部找到",
+        "ja": "零化命題リサイズのもとでの安定性、同じレベルでの古典的推論、内部排中律、リサイズが内部では見いだせない理由"
       },
       "human_reviewed": false
     },

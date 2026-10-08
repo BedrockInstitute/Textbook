@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -30,7 +30,8 @@ module L.FormulaReflection {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) wher
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
-open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
+open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇

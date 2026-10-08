@@ -12,8 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( hasSize )
-open import Base.InternalClassical using ( Ω♯Resizing )
+open import Base.Resizing using ( hasSize; Ω♯Resizing )
 ```
 
 <!--en-->

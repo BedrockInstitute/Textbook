@@ -29,7 +29,7 @@ class BedrockProsePolicyTests(unittest.TestCase):
     def test_opening_chapters_math_uses_figure_convention_or_explicit_approval(self):
         root = Path(__file__).resolve().parents[2]
         figure_count = approved_count = 0
-        for name in ('Prelude', 'Impredicativity', 'DoubleNegationSheaf'):
+        for name in ('Prelude', 'DoubleNegationSheaf', 'Resizing'):
             chapter = f'Base/{name}.lagda.md'
             path = root / 'src' / chapter
             text = path.read_text()
@@ -47,12 +47,14 @@ class BedrockProsePolicyTests(unittest.TestCase):
         # Base.Choice then removed its 15 figure-reference math paragraphs.
         # The cutover replaced Base.Classical by Base.DoubleNegationSheaf as
         # the fourth chapter, whose figure-reference paragraphs count here.
+        # Base.Resizing replaced Base.Impredicativity; neither has figure-reference
+        # math paragraphs, so the counts are unchanged.
         self.assertEqual((figure_count, approved_count), (12, 9))
 
     def test_inline_math_deferrals_end_on_human_review_not_content_edits(self):
         root = Path(__file__).resolve().parents[2]
         strict = {'Origin.lagda.md', 'Base/Prelude.lagda.md',
-                  'Base/Impredicativity.lagda.md', 'Base/DoubleNegationSheaf.lagda.md'}
+                  'Base/DoubleNegationSheaf.lagda.md', 'Base/Resizing.lagda.md'}
         self.assertFalse(strict.intersection(lint_prose._MATH_TEMPORARY))
         for chapter in lint_prose._MATH_TEMPORARY:
             with self.subTest(chapter=chapter):

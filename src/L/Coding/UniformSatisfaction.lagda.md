@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,7 +29,7 @@ module L.Coding.UniformSatisfaction {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing 
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )

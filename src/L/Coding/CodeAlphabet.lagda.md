@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -28,7 +28,7 @@ module L.Coding.CodeAlphabet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) wh
 ```
 
 ```agda
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; Term )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )

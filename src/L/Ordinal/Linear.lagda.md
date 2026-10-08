@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
@@ -28,9 +28,9 @@ module L.Ordinal.Linear {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.Resizing using ( hasSize )
 open import Base.InternalClassical using ( byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small )

@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,7 +29,7 @@ module L.CantorBernstein {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure )
 open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.CantorBernstein {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module MutualInj )

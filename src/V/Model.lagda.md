@@ -27,13 +27,14 @@ module V.Model {ℓ : Level} where
 ```
 
 ```agda
-open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β
-        ; ∥_∥♯[_]; ∣_∣♯; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; ↑⁺; module Connectives )
-open import Base.InternalClassical
-  using ( NullResizing; isEssSmall; Ω♯Resizing; Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing; Ω♯⁺Resizing→Ω♯Resizing; isPropHasSize; null→stable₀
-        ; ¬¬→∥∥♯₀; ∥∥♯≃¬¬; decProp; irrefutableDec )
+  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯
+        ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; ↑⁺; module Connectives; decProp
+        ; irrefutableDec )
+open import Base.Resizing
+  using ( hasSize; NullResizing; isEssSmall; Ω♯Resizing; Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing
+        ; Ω♯⁺Resizing→Ω♯Resizing; isPropHasSize )
+open import Base.InternalClassical using ( null→stable₀; ¬¬→∥∥♯₀; ∥∥♯≃¬¬ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )

@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,8 +29,9 @@ module L.Ordinal.SquareLaw {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) wher
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
-open import Base.InternalClassical using ( irrefutableDec; caseSheaf; caseSheaf-yes; caseSheaf-no; Ω♯⁺Resizing→Ω♯Resizing )
+  using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; irrefutableDec; caseSheaf
+        ; caseSheaf-yes; caseSheaf-no )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; foundationV; ∈-irrefl )

@@ -18,7 +18,7 @@ async function load(url){
  const loaded=new Promise(resolve=>frame.onload=resolve);frame.src=target.href;await loaded;
 }
 document.querySelector('#origin').onclick=()=>load('/zh/index.html#milestones');
-document.querySelector('#chapter').onclick=()=>load('/zh/Base.Impredicativity.html');
+document.querySelector('#chapter').onclick=()=>load('/zh/Base.Resizing.html');
 document.querySelector('#tap').onclick=()=>{
  const w=frame.contentWindow,a=w.document.querySelector('#milestones a[data-type^="V.Hierarchy#"][data-name="𝒮ᵥ"]');
  if(!a)return;
@@ -98,7 +98,7 @@ document.querySelector('#run').onclick=async()=>{
   check(syntaxHeading&&Math.abs(syntaxHeading.getBoundingClientRect().top-syntaxTop.bottom)<3,
     'mobile syntax inspection begins at its introductory subsection');
   d.querySelector('.definition-modal-close').click();
-  await load('/zh/Base.Impredicativity.html');
+  await load('/zh/Base.Resizing.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
   const leaf=d.querySelector('pre.Agda .expr-node a[data-type]'),block=leaf.closest('pre'),originalParent=block.parentElement;

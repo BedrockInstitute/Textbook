@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,7 +29,7 @@ module L.Coding.PairFormulas {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) wh
 
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.Syntax
   using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )

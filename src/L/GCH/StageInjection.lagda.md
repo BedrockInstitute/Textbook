@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -28,9 +28,8 @@ module L.GCH.StageInjection {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) whe
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; extract )
+open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯; extract )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )

@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -30,7 +30,8 @@ module L.GCH.Assembly {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing; module Classical )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
+open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )

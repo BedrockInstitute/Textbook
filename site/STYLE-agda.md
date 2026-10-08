@@ -73,8 +73,8 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `Ω♯⁺Resizing ℓ`. Refactoring
   must not add an unresolved hypothesis to any of them.
 - **Assumptions are module parameters, never axioms**. The development assumes
-  only Ω♯⁺-resizing `Ω♯⁺Resizing ℓ`, defined once in `Base.InternalClassical`
-  (Ω⁺-resizing `Ω⁺Resizing ℓ` of `Base.Impredicativity` implies it,
+  only Ω♯⁺-resizing `Ω♯⁺Resizing ℓ`, defined once in `Base.Resizing` together
+  with every other resizing principle (Ω⁺-resizing `Ω⁺Resizing ℓ` implies it,
   `Ω⁺Resizing→Ω♯⁺Resizing`). A module that needs it takes `(Ω♯⁺r : Ω♯⁺Resizing ℓ)` in its
   telescope, after the level parameters, and applies it when importing other
   such modules (`open import L.Stage {ℓ} Ω♯⁺r using (...)`).
@@ -187,7 +187,7 @@ Decision tree (in order):
 
 ```
 Type / record / module / chapter?
-  → full English word, PascalCase (Formula, ZFStructure, Impredicativity).
+  → full English word, PascalCase (Formula, ZFStructure, Resizing).
 Theorem / axiom / lemma / property name?
   → kebab phrase, topic symbols allowed (encode-inj, Δ₀-absolute, ∩-spec).
 Operation or relation (returns data / Ω / Type)?

@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -28,8 +28,8 @@ module L.Choice.FirstIntersectionStage {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizi
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; extract )
+open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; ∈sucV→; self∈sucV; ω )

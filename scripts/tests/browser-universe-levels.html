@@ -18,7 +18,7 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
 document.addEventListener('DOMContentLoaded',async()=>{
  try {
   outcropAppearance.setMode('light');outcropAppearance.setPalette('light','default');
-  const fixture=document.querySelector('#fixture'), source=await fetch('/zh/Base.Impredicativity').then(r=>r.text());
+  const fixture=document.querySelector('#fixture'), source=await fetch('/zh/Base.Resizing').then(r=>r.text());
   const convention=document.createElement('p');convention.innerHTML="ℓ ℓ' ℓ′ ℓ″ ℓ₁ ℓ₂′ ℓ12 ℓ² ℓ-max fooℓ <a href='#level'>ℓ₃</a>";
   fixture.appendChild(convention);const conventionText=convention.textContent;outcropDeepNotation.scan(convention);
   check('prose and prime / numeric level variants are marked',convention.querySelectorAll('.universe-parameter').length===9);
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   await until(()=>document.querySelector('.definition-modal-frame.is-ready'));
   check('source definition opens shared modal',!!document.querySelector('.definition-modal-frame.is-ready'));
   document.querySelector('.definition-modal-close').click();
-  for(const module of ['Base.Prelude','Base.Impredicativity','Base.Classical']){
+  for(const module of ['Base.Prelude','Base.Resizing','Base.Classical']){
     const html=await fetch('/zh/'+module).then(r=>r.text()), page=new DOMParser().parseFromString(html,'text/html');
     const chapter=page.querySelector('article');chapter.style.position='absolute';chapter.style.left='-10000px';document.body.appendChild(chapter);
     const text=chapter.textContent, sourceIds=[...chapter.querySelectorAll('[id]')].map(n=>n.id), ranges=chapter.querySelectorAll('.expr-node').length;

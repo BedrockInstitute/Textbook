@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,9 +29,10 @@ module L.GCH.SkolemHull {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
-        ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
-open import Base.InternalClassical using ( module Classical; Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing; extract )
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+        ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
+open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using

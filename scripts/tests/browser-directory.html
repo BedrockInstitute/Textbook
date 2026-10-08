@@ -34,13 +34,13 @@
   }));
   check('sidebar statuses use prerequisites and human-review catalog data',
     routeStatus('Base.Prelude')?.querySelector('.route-reading-status.is-available')&&
-    routeStatus('Base.Impredicativity')?.querySelector('.route-review-status.is-reviewed')&&
+    routeStatus('FOL.Syntax')?.querySelector('.route-review-status.is-reviewed')&&
     routeStatus('Base.Prelude')?.querySelector('.route-review-status.is-unreviewed')&&
     routeStatus('FOL.ZFStructure')?.querySelector('.route-reading-status.is-pending')&&
     routeStatus('FOL.ZFStructure')?.querySelector('.route-review-status.is-unreviewed'));
   if(win.matchMedia('(hover: hover) and (pointer: fine)').matches){
     check('sidebar status hover help is localized',
-      win.getComputedStyle(routeStatus('Base.Impredicativity').querySelector('.route-review-status'),'::after').content==='"已人工校阅"'&&
+      win.getComputedStyle(routeStatus('FOL.Syntax').querySelector('.route-review-status'),'::after').content==='"已人工校阅"'&&
       win.getComputedStyle(routeStatus('Base.Prelude').querySelector('.route-reading-status'),'::after').content==='"可以开始"');
   }
   const reviewButton=routeStatus('Base.Prelude').querySelector('.route-review-status');

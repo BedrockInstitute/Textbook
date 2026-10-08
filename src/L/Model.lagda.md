@@ -27,7 +27,7 @@ module L.Model {ℓ : Level} where
 ```
 
 ```agda
-open import Base.InternalClassical using ( Ω♯⁺Resizing; Ω♯Resizing; Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing; Ω♯Resizing; Ω♯⁺Resizing→Ω♯Resizing )
 import FOL.ZFModel
 import L.Constructible
 import L.Axioms.Basic

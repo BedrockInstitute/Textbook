@@ -27,12 +27,11 @@ module V.Hierarchy {ℓ : Level} where
 ```
 
 ```agda
-open import Base.Impredicativity using ( hasSize )
+open import Base.Resizing using ( hasSize; isPropHasSize )
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetΩ♯[]
         ; glueΩ♯[]; glueΩ♯[]-β; sepΩ♯[]; Ω♯; Ω♯≡
         ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
-open import Base.InternalClassical using ( isPropHasSize )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 ```

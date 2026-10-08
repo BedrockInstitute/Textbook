@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -50,7 +50,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetΩ♯[]; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
         ; ∣_∣♯; rec♯; map♯; bind♯; isSheafΩ♯[]; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
 open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ↪-inj )

@@ -34,8 +34,9 @@ module L.WellOrder.Base {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; sepSheaf; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing; module Classical; extract )
+  using ( isNull; isSheaf; sepSheaf; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯; extract )
+open import Base.Resizing using ( Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing )
+open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 import FOL.Semantics as Semantics

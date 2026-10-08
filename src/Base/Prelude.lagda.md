@@ -147,7 +147,7 @@ The first says that packaging an element and immediately retrieving it returns t
 
 More precisely, if `A`{.Agda} lives in `Type ℓ₁`{.Agda}, then `Lift ℓ₂ A`{.Agda} lives in `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}. If either universe level is already above the other, `ℓ-max`{.Agda} keeps it; otherwise it gives a common universe level large enough for both. Hence `Lift`{.Agda} does not raise a type by a fixed number of levels. It places the type in a universe large enough for the levels at hand.
 
-A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">Propositions (types satisfying `isProp`{.Agda}) are the exception: the <a href="Base.Impredicativity.html">Impredicativity</a> chapter takes exactly this downward direction for them as an assumption.</aside>.
+A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">Propositions (types satisfying `isProp`{.Agda}) are the exception: the <a href="Base.Resizing.html">Resizing</a> chapter takes exactly this downward direction for them as an assumption.</aside>.
 <!--zh-->
 我们使用的 Agda 类型宇宙不是累积的。`Type ℓ`{.Agda} 的元素并不自动成为 `Type (ℓ-suc ℓ)`{.Agda} 的元素；在等级之间搬移类型需要显式运算 `Lift`{.Agda}。
 
@@ -163,7 +163,7 @@ A type can always be copied upward in this way, but <span class="prose-annotatio
 
 具体来说，若 `A`{.Agda} 位于 `Type ℓ₁`{.Agda}，那么 `Lift ℓ₂ A`{.Agda} 位于 `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}。如果两个宇宙等级中已经有一个较高，`ℓ-max`{.Agda} 就保留那个等级；否则，它给出足以同时容纳二者的公共宇宙等级。因此，`Lift`{.Agda} 并不是把类型固定抬高若干级，而是把它放入当前所需的足够大的宇宙。
 
-类型总能以这种方式向上复制，但<span class="prose-annotation-target">一般不能向下搬移</span><aside class="prose-annotation-note">命题 (满足 `isProp`{.Agda} 的类型) 是一个例外；<a href="Base.Impredicativity.html">非直谓性</a>一章恰好把命题向下搬移的方向作为假设。</aside>。
+类型总能以这种方式向上复制，但<span class="prose-annotation-target">一般不能向下搬移</span><aside class="prose-annotation-note">命题 (满足 `isProp`{.Agda} 的类型) 是一个例外；<a href="Base.Resizing.html">降级</a>一章恰好把命题向下搬移的方向作为假设。</aside>。
 <!--ja-->
 ここで使う Agda の型宇宙は累積的ではない。`Type ℓ`{.Agda} の要素が自動的に `Type (ℓ-suc ℓ)`{.Agda} の要素になるわけではない。レベル間で型を移すには、明示的な演算 `Lift`{.Agda} が必要である。
 
@@ -179,7 +179,7 @@ A type can always be copied upward in this way, but <span class="prose-annotatio
 
 より正確には、`A`{.Agda} が `Type ℓ₁`{.Agda} に住むなら、`Lift ℓ₂ A`{.Agda} は `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda} に住む。一方の宇宙レベルがすでに他方より高ければ、`ℓ-max`{.Agda} はそのレベルを保つ。そうでなければ、両方を収めるのに十分な共通の宇宙レベルを与える。したがって `Lift`{.Agda} は型を決まった段数だけ持ち上げるのではなく、現在の二つのレベルにとって十分大きな宇宙へ型を置く。
 
-型は常にこの方法で上へコピーできるが、<span class="prose-annotation-target">一般には下へ動かせない</span><aside class="prose-annotation-note">命題 (`isProp`{.Agda} を満たす型) は例外である。<a href="Base.Impredicativity.html">非可述性</a>の章では、命題に対するこの下向きの方向をちょうど仮定として置く。</aside>。
+型は常にこの方法で上へコピーできるが、<span class="prose-annotation-target">一般には下へ動かせない</span><aside class="prose-annotation-note">命題 (`isProp`{.Agda} を満たす型) は例外である。<a href="Base.Resizing.html">リサイズ</a>の章では、命題に対するこの下向きの方向をちょうど仮定として置く。</aside>。
 <!--/-->
 
 ```agda

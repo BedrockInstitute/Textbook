@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
@@ -29,8 +29,9 @@ module V.CantorBernstein {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; ∥_∥♯[_]; ∣_∣♯; squash♯; rec♯; bind♯ )
-open import Base.InternalClassical using ( caseSheaf; caseSheaf-yes; caseSheaf-no; excluded-middle₀ )
+  using ( isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; ∥_∥♯[_]; ∣_∣♯; squash♯; rec♯; bind♯
+        ; caseSheaf; caseSheaf-yes; caseSheaf-no )
+open import Base.InternalClassical using ( excluded-middle₀ )
 open import V.Hierarchy {ℓ} using ( V♯ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 ```

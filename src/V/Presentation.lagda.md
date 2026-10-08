@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( isEssSmall; Ω♯Resizing )
+open import Base.Resizing using ( isEssSmall; Ω♯Resizing )
 ```
 
 <!--en-->
@@ -29,9 +29,9 @@ module V.Presentation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null; isSheafΩ♯[]
-        ; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯ )
-open import Base.InternalClassical using ( isPropIsEssSmall; extract; module Encoding )
+  using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
+        ; isSheafΩ♯[]; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯; extract )
+open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath

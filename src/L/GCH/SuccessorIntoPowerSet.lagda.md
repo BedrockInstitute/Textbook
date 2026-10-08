@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯⁺Resizing )
 ```
 
 <!--en-->
@@ -29,9 +29,9 @@ module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
-        ; module Connectives; absurd♯ )
-open import Base.InternalClassical using ( Ω♯⁺Resizing→Ω♯Resizing; extract )
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
+        ; absurd♯; extract )
+open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
