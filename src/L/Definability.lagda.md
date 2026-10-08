@@ -159,7 +159,7 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 
 **Lemma** (`⊨ᵐ-small`{.Agda}) The truth value of a formula in an environment has a small copy, by the helpers `copy`{.Agda}, `allS`{.Agda}, `someS`{.Agda}, `andS`{.Agda}, `orS`{.Agda} and `impS`{.Agda}.
 <!--zh-->
-公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为层级元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为层级是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词保持小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词：`from`{.Agda} 为每个成员找到它在 `⟪ A ⟫`{.Agda} 中的名字。存在量词取小的仅仅存在的双重否定，在同一等级上它就是层化存在量化 (`∥∥♯≃¬¬`{.Agda})。证明被封装，后面各章只看到副本。
+公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词保持小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词：`from`{.Agda} 为每个成员找到它在 `⟪ A ⟫`{.Agda} 中的名字。存在量词取小的仅仅存在的双重否定，在同一等级上它就是层化存在量化 (`∥∥♯≃¬¬`{.Agda})。证明被封装，后面各章只看到副本。
 
 **引理** (`⊨ᵐ-small`{.Agda}) 公式在环境中的真值有小副本，借助辅助引理 `copy`{.Agda}、`allS`{.Agda}、`someS`{.Agda}、`andS`{.Agda}、`orS`{.Agda} 与 `impS`{.Agda}。
 <!--ja-->
@@ -614,7 +614,7 @@ For a set `A`{.Agda}, the formulas with constants from the presentation `⟪ A �
 <!--zh-->
 ## 小结
 
-对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题降级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐层应用 `Def`{.Agda} 来构造[可构造层级]{.term-ref #constructible-hierarchy}。
+对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题降级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐[层]{.term-ref #stage}应用 `Def`{.Agda} 来构造[可构造层级]{.term-ref #constructible-hierarchy}。
 <!--ja-->
 ## まとめ
 

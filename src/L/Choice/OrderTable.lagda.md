@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter gives every ordinal `α`{.Agda} a strict well-order `orderAt α oα`{.Agda} of the members of the stage `Lset α`{.Agda}; the order itself belongs to the host, as a relation on the type `Mem (Lset α)`{.Agda}, and is not a set of the constructible universe, so a formula interpreted there cannot yet quantify over it. We represent the order by a set of the constructible universe (`relL`{.Agda}) whose members are the Kuratowski ordered pairs of related members. First we say which class of pairs the order determines and what it means for a set to realize that class. Then we collect the realizing sets of all earlier ordinals into a table. Finally we show that the recursion producing these sets goes through as soon as one step of it is described correctly by a formula. This formula is a parameter of the module `Described`{.Agda}. The table that collects the sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为每个序数 `α`{.Agda} 提供层 `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各层的构造相同。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个序数 `α`{.Agda} 提供[层]{.term-ref #stage} `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各[层]{.term-ref #stage}的构造相同。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、各順序数 `α`{.Agda} に対して、段階 `Lset α`{.Agda} の要素上の狭義整列順序 `orderAt α oα`{.Agda} を与える。この順序はホストに属し、型 `Mem (Lset α)`{.Agda} 上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はまだそれに対して量化できない。そこでこの順序を構成可能宇宙の集合 (`relL`{.Agda}) で表す。その要素は、関係にある要素の Kuratowski 順序対である。まず、この順序がどのような対のクラスを定めるか、また集合がそのクラスを実現するとはどういうことかを述べる。次に、すべての前の順序数での実現集合を表に集める。最後に、再帰の一ステップを論理式が正しく記述しさえすれば、これらの集合を生む再帰が成立することを示す。この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -56,7 +56,7 @@ Everything here happens inside the constructible universe. Its structure `𝒮ʟ
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而层的元素则只是层级中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
@@ -72,7 +72,7 @@ open Connectives {ℓ}
 <!--en-->
 A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
 <!--zh-->
-取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由层级的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
+取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
 <!--ja-->
 零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
 <!--/-->
@@ -94,7 +94,7 @@ To represent the order of the stage `Lset α`{.Agda} by a set, we first need it 
 <!--zh-->
 ## 作为由对组成的类的比较
 
-要用集合表示层 `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该层的序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
+要用集合表示[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该[层]{.term-ref #stage}的序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
 
 **定义** (`Ordering`{.Agda}) 设 `α`{.Agda} 是带证书 `oα`{.Agda} 的序数，`a`{.Agda}、`b`{.Agda} 是 `Lset α`{.Agda} 的元素。真值 `Ordering α oα a b`{.Agda} 是 `orderData α oα`{.Agda} 的关系在 `a`{.Agda} 与 `b`{.Agda} 处的值。
 <!--ja-->
@@ -127,7 +127,7 @@ strict α oα a b h = h
 <!--en-->
 **Definition** (`Related`{.Agda}) The class of pairs has a truth value `Related α z`{.Agda} for every set `z`{.Agda} of the hierarchy. It says that for some ordinal certificate `oα`{.Agda} and some members `a`{.Agda}, `b`{.Agda} of `Lset α`{.Agda}, the set `z`{.Agda} is the Kuratowski pair `pr (a .fst) (b .fst)`{.Agda} and `Ordering α oα a b`{.Agda} holds. The three quantifiers are sheaf existentials, and `PathΩ`{.Agda} is the equation as a truth value. The ordinal certificate is quantified inside the class: `Ordering`{.Agda} needs one, but the class should be defined for every `α`{.Agda} and should not depend on a chosen certificate.
 <!--zh-->
-**定义** (`Related`{.Agda}) 这个由对组成的类对层级的每个集合 `z`{.Agda} 有一个真值 `Related α z`{.Agda}。它说：对某个序数证书 `oα`{.Agda} 以及 `Lset α`{.Agda} 的某两个元素 `a`{.Agda}、`b`{.Agda}，集合 `z`{.Agda} 是 Kuratowski 有序对 `pr (a .fst) (b .fst)`{.Agda}，且 `Ordering α oα a b`{.Agda} 成立。三个量词都是层化存在量化，`PathΩ`{.Agda} 是作为真值的等式。序数证书在类的内部量化：`Ordering`{.Agda} 需要一个证书，但这个类应当对每个 `α`{.Agda} 都有定义，且不依赖于所选的证书。
+**定义** (`Related`{.Agda}) 这个由对组成的类对[层级]{.term-ref #hierarchy}的每个集合 `z`{.Agda} 有一个真值 `Related α z`{.Agda}。它说：对某个序数证书 `oα`{.Agda} 以及 `Lset α`{.Agda} 的某两个元素 `a`{.Agda}、`b`{.Agda}，集合 `z`{.Agda} 是 Kuratowski 有序对 `pr (a .fst) (b .fst)`{.Agda}，且 `Ordering α oα a b`{.Agda} 成立。三个量词都是层化存在量化，`PathΩ`{.Agda} 是作为真值的等式。序数证书在类的内部量化：`Ordering`{.Agda} 需要一个证书，但这个类应当对每个 `α`{.Agda} 都有定义，且不依赖于所选的证书。
 <!--ja-->
 **定義** (`Related`{.Agda}) 対からなるこのクラスは、階層の各集合 `z`{.Agda} に真理値 `Related α z`{.Agda} を与える。これは、ある順序数の証明書 `oα`{.Agda} と `Lset α`{.Agda} のある要素 `a`{.Agda}、`b`{.Agda} について、集合 `z`{.Agda} が Kuratowski 対 `pr (a .fst) (b .fst)`{.Agda} であり、かつ `Ordering α oα a b`{.Agda} が成り立つことを述べる。三つの量化子はいずれも層化存在量化であり、`PathΩ`{.Agda} は真理値としての等式である。順序数の証明書はクラスの内部で量化される。`Ordering`{.Agda} は証明書を必要とするが、このクラスはすべての `α`{.Agda} に対して定義され、選ばれた証明書に依存しないべきだからである。
 <!--/-->
@@ -247,7 +247,7 @@ module _ (α : V♯) (oα : IsOrd α) (a b : Mem (Lset α)) where
 <!--en-->
 **Lemma** (`related-in`{.Agda}) If `a`{.Agda} precedes `b`{.Agda} in the order of the stage, then their pair is related. The witnesses are the certificate `oα`{.Agda}, the endpoints `a`{.Agda} and `b`{.Agda} themselves, and the reflexive equation.
 <!--zh-->
-**引理** (`related-in`{.Agda}) 若 `a`{.Agda} 在该层的序中先于 `b`{.Agda}，则它们的对相关。见证是证书 `oα`{.Agda}、端点 `a`{.Agda} 与 `b`{.Agda} 本身，以及自反的等式。
+**引理** (`related-in`{.Agda}) 若 `a`{.Agda} 在该[层]{.term-ref #stage}的序中先于 `b`{.Agda}，则它们的对相关。见证是证书 `oα`{.Agda}、端点 `a`{.Agda} 与 `b`{.Agda} 本身，以及自反的等式。
 <!--ja-->
 **補題** (`related-in`{.Agda}) `a`{.Agda} がこの段階の順序で `b`{.Agda} に先行するなら、それらの対は関係にある。証人は、証明書 `oα`{.Agda}、端点 `a`{.Agda} と `b`{.Agda} 自身、そして反射的な等式である。
 <!--/-->
@@ -313,7 +313,7 @@ Being an ordinal is a proposition (`isPropIsOrd`{.Agda}), so `o`{.Agda} and `oα
 <!--en-->
 The endpoints are identified by injectivity of the pair. A member of a stage is a dependent pair of a set and a proof of membership in `Lset α`{.Agda}. Injectivity of `pr`{.Agda} (`pr-inj`{.Agda}) gives equal underlying sets, and since membership is a proposition, `Σ≡Prop`{.Agda} lifts this to equality of the members. Here is the first endpoint.
 <!--zh-->
-端点由对的单射性等同起来。层的元素是集合与它属于 `Lset α`{.Agda} 的证明所成的依值对。`pr`{.Agda} 的单射性 (`pr-inj`{.Agda}) 给出[底层]{.gloss}集合相等，又因为成员关系是命题，`Σ≡Prop`{.Agda} 把它提升为元素相等。下面是第一个端点。
+端点由对的单射性等同起来。[层]{.term-ref #stage}的元素是集合与它属于 `Lset α`{.Agda} 的证明所成的依值对。`pr`{.Agda} 的单射性 (`pr-inj`{.Agda}) 给出[底层]{.gloss}集合相等，又因为成员关系是命题，`Σ≡Prop`{.Agda} 把它提升为元素相等。下面是第一个端点。
 <!--ja-->
 端点は対の単射性で同一視される。段階の要素は、集合と、それが `Lset α`{.Agda} に属することの証明の依存対である。`pr`{.Agda} の単射性 (`pr-inj`{.Agda}) が基礎の集合の等しさを与え、所属は命題なので、`Σ≡Prop`{.Agda} がそれを要素の等しさへ持ち上げる。まず第一の端点である。
 <!--/-->
@@ -486,7 +486,7 @@ The function `relFromPlain`{.Agda} is its inverse.
 <!--en-->
 Later arguments do not index the members of a stage by dependent pairs but by its canonical small presentation `⟪ Lset α ⟫`{.Agda}, because the type of members of a set may be too large. An index `m`{.Agda} embeds into the hierarchy by `⟪ Lset α ⟫↪`{.Agda} and carries the proof of membership that `member`{.Agda} supplies, so it determines a member of `Lset α`{.Agda}.
 <!--zh-->
-后面的论证不用依值对来索引层的元素，而用它的典范小呈现 `⟪ Lset α ⟫`{.Agda}，因为一个集合的元素所成的类型可能太大。下标 `m`{.Agda} 经 `⟪ Lset α ⟫↪`{.Agda} 嵌入层级，并带着 `member`{.Agda} 所提供的成员关系证明，所以它确定了 `Lset α`{.Agda} 的一个元素。
+后面的论证不用依值对来索引[层]{.term-ref #stage}的元素，而用它的典范小呈现 `⟪ Lset α ⟫`{.Agda}，因为一个集合的元素所成的类型可能太大。下标 `m`{.Agda} 经 `⟪ Lset α ⟫↪`{.Agda} 嵌入[层级]{.term-ref #hierarchy}，并带着 `member`{.Agda} 所提供的成员关系证明，所以它确定了 `Lset α`{.Agda} 的一个元素。
 <!--ja-->
 後の議論は、段階の要素を依存対ではなく、その標準的な小さな提示 `⟪ Lset α ⟫`{.Agda} で添字づける。集合の要素の型は大きすぎることがあるからである。添字 `m`{.Agda} は `⟪ Lset α ⟫↪`{.Agda} によって階層に埋め込まれ、`member`{.Agda} が与える所属の証明を伴うので、`Lset α`{.Agda} の一つの要素を定める。
 <!--/-->
@@ -500,7 +500,7 @@ Later arguments do not index the members of a stage by dependent pairs but by it
 <!--en-->
 Carrying the order of the stage along this correspondence gives a strict order on the small index type, written `≺ᶜ`{.Agda}. It is the same comparison seen through the embedding, so the two statements below need no new order-theoretic argument.
 <!--zh-->
-沿这个对应传送该层的序，便得到小下标类型上的严格序，记作 `≺ᶜ`{.Agda}。它是经由嵌入看到的同一个比较，所以下面两条陈述不需要新的序论证明。
+沿这个对应传送该[层]{.term-ref #stage}的序，便得到小下标类型上的严格序，记作 `≺ᶜ`{.Agda}。它是经由嵌入看到的同一个比较，所以下面两条陈述不需要新的序论证明。
 <!--ja-->
 この対応に沿って段階の順序を運ぶと、小さな添字型上の狭義順序が得られ、これを `≺ᶜ`{.Agda} と書く。これは埋め込みを通して見た同じ比較なので、以下の二つの主張に新しい順序論の議論は要らない。
 <!--/-->
@@ -545,7 +545,7 @@ Carrying the order of the stage along this correspondence gives a strict order o
 
 A set realizing the class at `α`{.Agda} is produced by recursion along the ordinals, so the relations at all smaller indices must be available at once, as one set of pairs `pr c r`{.Agda} where `r`{.Agda} realizes the class at `c`{.Agda}. This is a table in the sense of the module `Table`{.Agda}, with `Realizes`{.Agda} as the relation that says what to record at an index. Two of its conditions on a table `h`{.Agda} over a bound `B`{.Agda} are used below. Correctness (`Values h B`{.Agda}) says that if the pair of an index `c`{.Agda} below `B`{.Agda} with some `r`{.Agda} is recorded in `h`{.Agda}, then `r`{.Agda} realizes the class at `c`{.Agda}. Completeness (`Entries h B`{.Agda}) says that at every `c`{.Agda} below `B`{.Agda} some entry is recorded, in the sense of the sheaf existential.
 <!--zh-->
-## 层序关系的表
+## [层]{.term-ref #stage}序关系的表
 
 在 `α`{.Agda} 处实现这个类的集合是沿序数递归产生的，所以所有更小的下标处的关系必须同时可用，作为一个由对 `pr c r`{.Agda} 组成的集合，其中 `r`{.Agda} 在 `c`{.Agda} 处实现这个类。这就是模块 `Table`{.Agda} 意义下的表，其中 `Realizes`{.Agda} 是说明在每个下标处应记录什么的关系。界集 `B`{.Agda} 上的表 `h`{.Agda} 的两个条件将在下文用到。正确性 (`Values h B`{.Agda}) 说：若 `B`{.Agda} 之下的下标 `c`{.Agda} 与某个 `r`{.Agda} 所成的对记录在 `h`{.Agda} 中，则 `r`{.Agda} 在 `c`{.Agda} 处实现这个类。完备性 (`Entries h B`{.Agda}) 说：在 `B`{.Agda} 之下的每个 `c`{.Agda} 处都记录了某个条目，这里取层化存在量化的意义。
 <!--ja-->
@@ -702,7 +702,7 @@ Separation cuts a set out of a given set, so before the class can be realized we
 <!--zh-->
 ## 相关的对的容器
 
-分离是从一个给定的集合中截出集合，所以在实现这个类之前，需要一个包含每个相关的对的可构造集合。层的元素所成的类型对 `smallDom`{.Agda} 来说太大，而 `smallDom`{.Agda} 需要小的下标类型。该层的典范呈现提供了这样的类型，所以容器可由下标的对得到。
+分离是从一个给定的集合中截出集合，所以在实现这个类之前，需要一个包含每个相关的对的可构造集合。[层]{.term-ref #stage}的元素所成的类型对 `smallDom`{.Agda} 来说太大，而 `smallDom`{.Agda} 需要小的下标类型。该[层]{.term-ref #stage}的典范呈现提供了这样的类型，所以容器可由下标的对得到。
 
 **引理** (`bound`{.Agda}) 对每个序数 `α`{.Agda}，都有一个可构造集合 `D`{.Agda}，它包含每个满足 `Related α (z .fst)`{.Agda} 的 `z`{.Agda}。
 <!--ja-->
@@ -761,7 +761,7 @@ The principle `smallDom`{.Agda} applies to the small type of pairs of indices an
 <!--en-->
 The set `d`{.Agda} also contains the plain pair of any two members of the stage. This is `onPair`{.Agda}.
 <!--zh-->
-集合 `d`{.Agda} 也包含该层任意两个元素的普通对。这就是 `onPair`{.Agda}。
+集合 `d`{.Agda} 也包含该[层]{.term-ref #stage}任意两个元素的普通对。这就是 `onPair`{.Agda}。
 <!--ja-->
 集合 `d`{.Agda} は、段階の任意の二つの要素のふつうの対も含む。これが `onPair`{.Agda} である。
 <!--/-->
@@ -789,7 +789,7 @@ To prove it, present each member by an index, as the fibre statements `fa`{.Agda
 <!--en-->
 The fibre statements say that a member of the stage is the image of an index of the presentation: `∈-asFiber`{.Agda} gives an index `m`{.Agda} with `⟪ Lset α ⟫↪ m ≡ a .fst`{.Agda}, and likewise for `b`{.Agda}.
 <!--zh-->
-纤维陈述说，层的元素是呈现的某个下标的像：`∈-asFiber`{.Agda} 给出下标 `m`{.Agda}，使 `⟪ Lset α ⟫↪ m ≡ a .fst`{.Agda}，对 `b`{.Agda} 也一样。
+纤维陈述说，[层]{.term-ref #stage}的元素是呈现的某个下标的像：`∈-asFiber`{.Agda} 给出下标 `m`{.Agda}，使 `⟪ Lset α ⟫↪ m ≡ a .fst`{.Agda}，对 `b`{.Agda} 也一样。
 <!--ja-->
 ファイバーの主張は、段階の要素が提示の添字の像であることを述べる。`∈-asFiber`{.Agda} は `⟪ Lset α ⟫↪ m ≡ a .fst`{.Agda} となる添字 `m`{.Agda} を与え、`b`{.Agda} についても同様である。
 <!--/-->
@@ -818,7 +818,7 @@ It remains to show that `d`{.Agda} contains every related set. Membership in `d`
 <!--en-->
 In that case `q`{.Agda} identifies `z`{.Agda} with the pair of two members of the stage. Only this shape of `z`{.Agda} matters, since the container contains all pairs of members, so the comparison is ignored. Membership in `d`{.Agda} follows from `onPair`{.Agda} by rewriting along `q`{.Agda}.
 <!--zh-->
-在这种情形下，`q`{.Agda} 把 `z`{.Agda} 等同于该层两个元素的对。重要的只是 `z`{.Agda} 的这一形状，因为容器包含元素的所有对，所以比较被忽略。沿 `q`{.Agda} 改写，由 `onPair`{.Agda} 即得属于 `d`{.Agda}。
+在这种情形下，`q`{.Agda} 把 `z`{.Agda} 等同于该[层]{.term-ref #stage}两个元素的对。重要的只是 `z`{.Agda} 的这一形状，因为容器包含元素的所有对，所以比较被忽略。沿 `q`{.Agda} 改写，由 `onPair`{.Agda} 即得属于 `d`{.Agda}。
 <!--ja-->
 この場合、`q`{.Agda} は `z`{.Agda} を段階の二つの要素の対と同一視する。重要なのは `z`{.Agda} のこの形だけである。容器は要素のすべての対を含むので、比較は無視される。`q`{.Agda} に沿って書き換えれば、`onPair`{.Agda} から `d`{.Agda} への所属が従う。
 <!--/-->
@@ -985,7 +985,7 @@ With the ordinal `α`{.Agda}, its constructibility `hα`{.Agda} and its certific
 <!--en-->
 **Lemma** (`relL-fill`{.Agda}) The set `relL α hα oα`{.Agda} contains the pair of any two members that the order of the stage compares. This is `rel-fill`{.Agda} for this realizing set.
 <!--zh-->
-**引理** (`relL-fill`{.Agda}) 集合 `relL α hα oα`{.Agda} 包含该层的序所比较的任意两个元素的对。这就是 `rel-fill`{.Agda} 对这个实现集合的情形。
+**引理** (`relL-fill`{.Agda}) 集合 `relL α hα oα`{.Agda} 包含该[层]{.term-ref #stage}的序所比较的任意两个元素的对。这就是 `rel-fill`{.Agda} 对这个实现集合的情形。
 <!--ja-->
 **補題** (`relL-fill`{.Agda}) 集合 `relL α hα oα`{.Agda} は、段階の順序が比較する任意の二つの要素の対を含む。これはこの実現集合についての `rel-fill`{.Agda} である。
 <!--/-->
@@ -999,7 +999,7 @@ With the ordinal `α`{.Agda}, its constructibility `hα`{.Agda} and its certific
 <!--en-->
 **Lemma** (`relL-rep`{.Agda}) Conversely, if the pair of two members belongs to `relL α hα oα`{.Agda}, then the order of the stage compares them. This is `rel-rep`{.Agda}.
 <!--zh-->
-**引理** (`relL-rep`{.Agda}) 反过来，若两个元素的对属于 `relL α hα oα`{.Agda}，则该层的序比较这两个元素。这就是 `rel-rep`{.Agda}。
+**引理** (`relL-rep`{.Agda}) 反过来，若两个元素的对属于 `relL α hα oα`{.Agda}，则该[层]{.term-ref #stage}的序比较这两个元素。这就是 `rel-rep`{.Agda}。
 <!--ja-->
 **補題** (`relL-rep`{.Agda}) 逆に、二つの要素の対が `relL α hα oα`{.Agda} に属するなら、段階の順序はそれらを比較する。これは `rel-rep`{.Agda} である。
 <!--/-->
@@ -1024,7 +1024,7 @@ A constructible set realizes the order of the stage `Lset α`{.Agda} when its me
 <!--zh-->
 ## 小结
 
-可构造集合实现层 `Lset α`{.Agda} 上的序，是指它的元素恰是相关元素的 Kuratowski 有序对 (`Realizes`{.Agda}、`IsRel`{.Agda})。这样的集合是唯一的 (`rel-unique`{.Agda})，对它的成员关系可以在两个方向上读取，既针对元素 (`rel-fill`{.Agda}、`rel-rep`{.Agda})，也针对小呈现的下标 (`ixRel-fill`{.Agda}、`ixRel-rep`{.Agda})。这类集合的表由正确性与完备性 (`Values`{.Agda}、`Entries`{.Agda}) 控制。给定描述一步的公式 `Cond`{.Agda} 与 `Cond₀`{.Agda}，步进公式 `StepAt`{.Agda} 对这个类是充分的 (`step-rel`{.Agda}、`step-table`{.Agda})。相关的对的容器 (`bound`{.Agda}) 与按 `Cond₀`{.Agda} 的分离，在任何其下有好表的序数处实现这个类 (`relAt`{.Agda})。表的构造于是在每个可构造序数处给出集合 `relL`{.Agda}，连同它的规格 (`relL-spec`{.Agda}) 与两种读法 (`relL-fill`{.Agda}、`relL-rep`{.Agda})。下一章写出这样的公式并证明它们充分，只把固定诞生层内部的比较留作参数。
+可构造集合实现[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，是指它的元素恰是相关元素的 Kuratowski 有序对 (`Realizes`{.Agda}、`IsRel`{.Agda})。这样的集合是唯一的 (`rel-unique`{.Agda})，对它的成员关系可以在两个方向上读取，既针对元素 (`rel-fill`{.Agda}、`rel-rep`{.Agda})，也针对小呈现的下标 (`ixRel-fill`{.Agda}、`ixRel-rep`{.Agda})。这类集合的表由正确性与完备性 (`Values`{.Agda}、`Entries`{.Agda}) 控制。给定描述一步的公式 `Cond`{.Agda} 与 `Cond₀`{.Agda}，步进公式 `StepAt`{.Agda} 对这个类是充分的 (`step-rel`{.Agda}、`step-table`{.Agda})。相关的对的容器 (`bound`{.Agda}) 与按 `Cond₀`{.Agda} 的分离，在任何其下有好表的序数处实现这个类 (`relAt`{.Agda})。表的构造于是在每个可构造序数处给出集合 `relL`{.Agda}，连同它的规格 (`relL-spec`{.Agda}) 与两种读法 (`relL-fill`{.Agda}、`relL-rep`{.Agda})。下一章写出这样的公式并证明它们充分，只把固定诞生层内部的比较留作参数。
 <!--ja-->
 ## まとめ
 

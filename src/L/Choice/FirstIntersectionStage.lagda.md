@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter shows that the least ordinal at which a property of ordinals holds is a successor with a unique predecessor, provided that an ordinal below it at whose successor the property holds is known to exist as a sheaf existential (`predOf`{.Agda}), and it gives every constructible set a bounding ordinal whose stage contains the set, its members and their members (`stageBound`{.Agda}). Together these make the stage at which a set is born a definite object and place a whole family of candidates in one common stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其层包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的[诞生层]{.term-ref #birth-stage}成为确定的对象，并使一整族候选者落在同一个层中。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其[层]{.term-ref #stage}包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的[诞生层]{.term-ref #birth-stage}成为确定的对象，并使一整族候选者落在同一个[层]{.term-ref #stage}中。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、序数の性質が成り立つ最小の順序数について、それより小さい順序数でその後者において性質が成り立つものが層化存在量化の意味で存在するならば、その順序数は後者順序数であり、その前者は一意であることを示す (`predOf`{.Agda})。また、各構成可能集合に対し、その段階がこの集合、その要素、要素の要素を含む上界順序数を与える (`stageBound`{.Agda})。この二つにより、集合が誕生する段階は確定した対象となり、候補の族全体が一つの共通の段階に収まる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -50,9 +50,9 @@ We work in the hierarchy `V♯`{.Agda} with its structure `𝒮ᵥ`{.Agda}. Its 
 <!--zh-->
 ## 序数的前驱
 
-为什么集合在各层中首次出现的序数是后继序数？`Lset σ`{.Agda} 的元素形成于某个更早的层的可定义幂集之中；而对序数 `δ`{.Agda}，层 `Lset (sucV δ)`{.Agda} 恰是 `Lset δ`{.Agda} 的可定义幂集。要把这一点说精确，需要前驱的概念，以及「前驱一旦存在便唯一」这一事实；唯一性使得只以[层化存在量化]{.term-ref #sheaf-existential}形式已知的前驱可以作为数据读出。本节证明关于前驱的若干基本事实，使这一点成为可能；下一节给出回答。
+为什么集合在各[层]{.term-ref #stage}中首次出现的序数是后继序数？`Lset σ`{.Agda} 的元素形成于某个更早的[层]{.term-ref #stage}的可定义幂集之中；而对序数 `δ`{.Agda}，[层]{.term-ref #stage} `Lset (sucV δ)`{.Agda} 恰是 `Lset δ`{.Agda} 的可定义幂集。要把这一点说精确，需要前驱的概念，以及「前驱一旦存在便唯一」这一事实；唯一性使得只以[层化存在量化]{.term-ref #sheaf-existential}形式已知的前驱可以作为数据读出。本节证明关于前驱的若干基本事实，使这一点成为可能；下一节给出回答。
 
-我们在层级 `V♯`{.Agda} 及其结构 `𝒮ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。
+我们在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 及其结构 `𝒮ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。
 <!--ja-->
 ## 順序数の前者
 
@@ -159,7 +159,7 @@ Both memberships used above come from `self∈sucV`{.Agda}, a set belonging to i
 <!--en-->
 **Definition** (`IsPredOfₚ`{.Agda}) Being a predecessor is a proposition: the ordinality of `δ`{.Agda} is one by `isPropIsOrd`{.Agda}, and the equation `sucV δ ≡ σ`{.Agda} is one by `trunc`{.Agda}. We package it as a proposition for use with the elimination principles of the sheaf logic.
 <!--zh-->
-**定义** (`IsPredOfₚ`{.Agda}) 前驱性是命题：`δ`{.Agda} 是序数这一条件由 `isPropIsOrd`{.Agda} 是命题，等式 `sucV δ ≡ σ`{.Agda} 由 `trunc`{.Agda} 是命题。我们把它打包成命题，以便使用层逻辑的消去原理。
+**定义** (`IsPredOfₚ`{.Agda}) 前驱性是命题：`δ`{.Agda} 是序数这一条件由 `isPropIsOrd`{.Agda} 是命题，等式 `sucV δ ≡ σ`{.Agda} 由 `trunc`{.Agda} 是命题。我们把它打包成命题，以便使用[层]{.term-ref #sheaf}逻辑的消去原理。
 <!--ja-->
 **定義** (`IsPredOfₚ`{.Agda}) 前者であることは命題である。`δ`{.Agda} が順序数であることは `isPropIsOrd`{.Agda} により、等式 `sucV δ ≡ σ`{.Agda} は `trunc`{.Agda} により命題である。層の論理の除去原理を使うために、これを命題として梱包する。
 <!--/-->
@@ -290,7 +290,7 @@ For two ordinals with `δ ∈ᵗ σ`{.Agda}, `suc∈or≡`{.Agda} says that `suc
 <!--en-->
 **Proof** The hypothesis is a sheaf existential, so a predecessor cannot be opened out of it directly. We first apply `atCarve`{.Agda} under `map♯`{.Agda}, which turns the sheaf existential of a member of `Carved σ`{.Agda} into a sheaf existential of a predecessor. The hierarchy is a sheaf by `isSheafV♯`{.Agda}, the family `IsPredOfₚ σ`{.Agda} has null values by `nullIsPredOf`{.Agda}, and any two predecessors are equal by `isPropPredOf`{.Agda}, through the first projection. These are the hypotheses of `extract`{.Agda}, which returns a predecessor together with its property.
 <!--zh-->
-**证明** 假设是一个层化存在量化，所以不能从中直接打开前驱。我们先在 `map♯`{.Agda} 之下应用 `atCarve`{.Agda}，把关于 `Carved σ`{.Agda} 的元素的层化存在量化变成关于前驱的层化存在量化。层级由 `isSheafV♯`{.Agda} 是层，族 `IsPredOfₚ σ`{.Agda} 的取值由 `nullIsPredOf`{.Agda} 是零化命题，任意两个前驱经第一投影由 `isPropPredOf`{.Agda} 相等。这些正是 `extract`{.Agda} 的假设，它返回前驱及其性质。
+**证明** 假设是一个层化存在量化，所以不能从中直接打开前驱。我们先在 `map♯`{.Agda} 之下应用 `atCarve`{.Agda}，把关于 `Carved σ`{.Agda} 的元素的层化存在量化变成关于前驱的层化存在量化。[层级]{.term-ref #hierarchy}由 `isSheafV♯`{.Agda} 是[层]{.term-ref #sheaf}，族 `IsPredOfₚ σ`{.Agda} 的取值由 `nullIsPredOf`{.Agda} 是零化命题，任意两个前驱经第一投影由 `isPropPredOf`{.Agda} 相等。这些正是 `extract`{.Agda} 的假设，它返回前驱及其性质。
 <!--ja-->
 **証明** 仮定は層化存在量化なので、そこから前者を直接開くことはできない。まず `map♯`{.Agda} のもとで `atCarve`{.Agda} を適用し、`Carved σ`{.Agda} の要素についての層化存在量化を、前者についての層化存在量化に変える。階層は `isSheafV♯`{.Agda} により層であり、族 `IsPredOfₚ σ`{.Agda} の値は `nullIsPredOf`{.Agda} により零化命題であり、任意の二つの前者は第一射影を通して `isPropPredOf`{.Agda} により等しい。これらは `extract`{.Agda} の仮定であり、`extract`{.Agda} が前者とその性質を返す。
 <!--/-->
@@ -337,9 +337,9 @@ For two ordinals with `δ ∈ᵗ σ`{.Agda}, `suc∈or≡`{.Agda} says that `suc
 
 The stage index of a constructible set `a`{.Agda} is an ordinal whose stage contains `a`{.Agda}. Constructions about `a`{.Agda} also involve its members and their members, and stages are transitive, so these lie in the same stage. A bounding ordinal above the stage index then places the set, its members and their members in one stage, however many candidates are drawn from them. Throughout, `p`{.Agda} is the proof that `a`{.Agda} is constructible, which `stage`{.Agda} needs as input.
 <!--zh-->
-## 集合及其元素的共同层
+## 集合及其元素的共同[层]{.term-ref #stage}
 
-可构造集合 `a`{.Agda} 的层索引是一个序数，其层含有 `a`{.Agda}。关于 `a`{.Agda} 的构造也涉及它的元素以及元素的元素，而各层是传递的，所以它们落在同一个层中。于是层索引之上的一个上界序数，把该集合、它的元素与元素的元素放进同一个层，不论从中取出多少候选者。下文中 `p`{.Agda} 是 `a`{.Agda} 可构造的证明，这是 `stage`{.Agda} 所需的输入。
+可构造集合 `a`{.Agda} 的层索引是一个序数，其[层]{.term-ref #stage}含有 `a`{.Agda}。关于 `a`{.Agda} 的构造也涉及它的元素以及元素的元素，而各[层]{.term-ref #stage}是传递的，所以它们落在同一个[层]{.term-ref #stage}中。于是层索引之上的一个上界序数，把该集合、它的元素与元素的元素放进同一个[层]{.term-ref #stage}，不论从中取出多少候选者。下文中 `p`{.Agda} 是 `a`{.Agda} 可构造的证明，这是 `stage`{.Agda} 所需的输入。
 <!--ja-->
 ## 集合とその要素の共通の段階
 
@@ -349,7 +349,7 @@ The stage index of a constructible set `a`{.Agda} is an ordinal whose stage cont
 <!--en-->
 **Lemma** (`stage-below`{.Agda}) Every member `x`{.Agda} of `a`{.Agda} belongs to the stage at the stage index of `a`{.Agda}. The set `a`{.Agda} itself belongs to that stage by `stage-mem`{.Agda}, and stages are transitive by `Lset-trans`{.Agda}.
 <!--zh-->
-**引理** (`stage-below`{.Agda}) `a`{.Agda} 的每个元素 `x`{.Agda} 都属于 `a`{.Agda} 的层索引处的层。集合 `a`{.Agda} 本身由 `stage-mem`{.Agda} 属于该层，而各层由 `Lset-trans`{.Agda} 是传递的。
+**引理** (`stage-below`{.Agda}) `a`{.Agda} 的每个元素 `x`{.Agda} 都属于 `a`{.Agda} 的层索引处的[层]{.term-ref #stage}。集合 `a`{.Agda} 本身由 `stage-mem`{.Agda} 属于该[层]{.term-ref #stage}，而各[层]{.term-ref #stage}由 `Lset-trans`{.Agda} 是传递的。
 <!--ja-->
 **補題** (`stage-below`{.Agda}) `a`{.Agda} の各要素 `x`{.Agda} は、`a`{.Agda} の段階の添字における段階に属する。集合 `a`{.Agda} 自身は `stage-mem`{.Agda} によりその段階に属し、段階は `Lset-trans`{.Agda} により推移的である。
 <!--/-->
@@ -362,7 +362,7 @@ stage-below a p x x∈a = Lset-trans (stage a p) x∈a (stage-mem a p)
 <!--en-->
 **Lemma** (`stage-below₂`{.Agda}) A member `y`{.Agda} of a member `x`{.Agda} of `a`{.Agda} also belongs to that stage. By `stage-below`{.Agda}, `x`{.Agda} belongs to it, and transitivity moves `y`{.Agda} into it.
 <!--zh-->
-**引理** (`stage-below₂`{.Agda}) `a`{.Agda} 的元素 `x`{.Agda} 的元素 `y`{.Agda} 也属于该层。由 `stage-below`{.Agda}，`x`{.Agda} 属于该层，再由传递性，`y`{.Agda} 也进入该层。
+**引理** (`stage-below₂`{.Agda}) `a`{.Agda} 的元素 `x`{.Agda} 的元素 `y`{.Agda} 也属于该[层]{.term-ref #stage}。由 `stage-below`{.Agda}，`x`{.Agda} 属于该[层]{.term-ref #stage}，再由传递性，`y`{.Agda} 也进入该[层]{.term-ref #stage}。
 <!--ja-->
 **補題** (`stage-below₂`{.Agda}) `a`{.Agda} の要素 `x`{.Agda} の要素 `y`{.Agda} も、その段階に属する。`stage-below`{.Agda} により `x`{.Agda} がその段階に属し、推移性が `y`{.Agda} をそこへ移す。
 <!--/-->
@@ -388,7 +388,7 @@ stageBound a p = bound2 ω (stage a p) ω-ord (stage-ord a p)
 <!--en-->
 **Lemma** (`bound-below₂`{.Agda}) A member `y`{.Agda} of a member `x`{.Agda} of `a`{.Agda} belongs to the stage at the bounding ordinal. It belongs to the stage at the stage index by `stage-below₂`{.Agda}, and stages grow along membership: since the stage index belongs to the bounding ordinal, `Lset-mono`{.Agda} carries the member into the larger stage.
 <!--zh-->
-**引理** (`bound-below₂`{.Agda}) `a`{.Agda} 的元素 `x`{.Agda} 的元素 `y`{.Agda} 属于上界序数处的层。由 `stage-below₂`{.Agda}，它属于层索引处的层；而各层沿成员关系递增：层索引属于上界序数，所以 `Lset-mono`{.Agda} 把该元素带入更大的层。
+**引理** (`bound-below₂`{.Agda}) `a`{.Agda} 的元素 `x`{.Agda} 的元素 `y`{.Agda} 属于上界序数处的[层]{.term-ref #stage}。由 `stage-below₂`{.Agda}，它属于层索引处的[层]{.term-ref #stage}；而各[层]{.term-ref #stage}沿成员关系递增：层索引属于上界序数，所以 `Lset-mono`{.Agda} 把该元素带入更大的[层]{.term-ref #stage}。
 <!--ja-->
 **補題** (`bound-below₂`{.Agda}) `a`{.Agda} の要素 `x`{.Agda} の要素 `y`{.Agda} は、上界順序数における段階に属する。`stage-below₂`{.Agda} により `y`{.Agda} は段階の添字における段階に属し、段階は所属に沿って増大する。段階の添字が上界順序数に属するので、`Lset-mono`{.Agda} がその要素をより大きな段階へ運ぶ。
 <!--/-->
@@ -407,7 +407,7 @@ An ordinal has at most one predecessor (`isPropPredOf`{.Agda}), because the succ
 <!--zh-->
 ## 小结
 
-一个序数至多有一个前驱 (`isPropPredOf`{.Agda})，因为后继在序数上是单射 (`ord-suc-inj`{.Agda})；而前驱性是零化命题 (`nullIsPredOf`{.Agda})。因此，对某性质下最小的序数，一个仅仅存在的 `Carved σ`{.Agda} 的元素已经把前驱作为数据确定下来 (`predOf`{.Agda})；而 `Lset σ`{.Agda} 中的集合，只要该性质在 `sucV δ`{.Agda} 处可由它属于 `Lset (sucV δ)`{.Agda} 推出，就提供这样的元素 (`carveAt`{.Agda})。可构造集合的层索引、其上且在 `ω`{.Agda} 之上的上界序数 (`stageBound`{.Agda})，以及集合与其元素、元素的元素的共同层 (`bound-below₂`{.Agda})，补全了整幅图景。于是集合的[诞生层]{.term-ref #birth-stage}是确定的对象，而取自该集合及其元素的一整族候选者落在同一个层中。
+一个序数至多有一个前驱 (`isPropPredOf`{.Agda})，因为后继在序数上是单射 (`ord-suc-inj`{.Agda})；而前驱性是零化命题 (`nullIsPredOf`{.Agda})。因此，对某性质下最小的序数，一个仅仅存在的 `Carved σ`{.Agda} 的元素已经把前驱作为数据确定下来 (`predOf`{.Agda})；而 `Lset σ`{.Agda} 中的集合，只要该性质在 `sucV δ`{.Agda} 处可由它属于 `Lset (sucV δ)`{.Agda} 推出，就提供这样的元素 (`carveAt`{.Agda})。可构造集合的层索引、其上且在 `ω`{.Agda} 之上的上界序数 (`stageBound`{.Agda})，以及集合与其元素、元素的元素的共同[层]{.term-ref #stage} (`bound-below₂`{.Agda})，补全了整幅图景。于是集合的[诞生层]{.term-ref #birth-stage}是确定的对象，而取自该集合及其元素的一整族候选者落在同一个[层]{.term-ref #stage}中。
 <!--ja-->
 ## まとめ
 

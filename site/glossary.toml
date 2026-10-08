@@ -182,7 +182,7 @@ introduced_in = "L.Constructible"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "The family of stages `Lset α`{.Agda}, indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. The sets lying in some stage with an ordinal index form the constructible universe."
-recap_zh = "各层 `Lset α`{.Agda} 所成的族：以集合为索引，沿成员关系递归地定义，每一层收集更早各层的可定义子集。落在某个以序数为索引的层中的集合构成可构造宇宙。"
+recap_zh = "各[层]{.term-ref #stage} `Lset α`{.Agda} 所成的族：以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集更早各[层]{.term-ref #stage}的可定义子集。落在某个以序数为索引的[层]{.term-ref #stage}中的集合构成可构造宇宙。"
 recap_ja = "段階 `Lset α`{.Agda} の族。集合を添字とし、帰属関係に沿った再帰で定義され、各段階はそれより前の段階の定義可能部分集合を集める。順序数を添字とするある段階に属する集合が構成可能宇宙をなす。"
 presence = true
 notes = "The whole ordinal-indexed family {L_α | α ∈ On}, not an individual L_α or its ordinal index. Japanese L-階層 is directly attested in a Kobe-hosted set-theory lecture, which defines L_0, L_{α+1}, and L_λ: https://www2.kobe-u.ac.jp/~tk/jp/workshop/slides/wakate2021_yasuda.pdf . Chinese 可构造层级 is a pattern-based compound from the established mathematical use of 层级 for a transfinite hierarchy; no claim of a direct L_α source is made here."
@@ -211,6 +211,24 @@ recap_zh = "集合的高阶归纳类型 `V♯`{.Agda}：每个集合由一个小
 recap_ja = "集合の高階帰納型 `V♯`{.Agda}。各集合は小さな集合の族で与えられ、型は反論不能な命題に沿った貼り合わせで閉じており、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。周囲のモデルの台である。"
 presence = true
 notes = "V; the zh rendering is already in use in site/reading-catalog.json"
+
+[[term]]
+category = "Set theory"
+id = "hierarchy"
+audience = "reader"
+en = "hierarchy"
+forms_en = ["hierarchies"]
+zh = "层级"
+ja = "階層"
+introduced_in = "V.Hierarchy"
+matching = "auto"
+auto_languages = ["ja"]
+auto_exclude_ja = ["Lévy 階層"]
+show_original = ["zh"]
+recap_en = "Short for a set-theoretic hierarchy named by the context: the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}, or the [constructible hierarchy]{.term-ref #constructible-hierarchy} of the constructible stages."
+recap_zh = "按上下文所指的集合论层级的简称：[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}，或由各个可构造[层]{.term-ref #stage}组成的[可构造层级]{.term-ref #constructible-hierarchy}。"
+recap_ja = "文脈が指す集合論の階層の略称。[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}、または構成可能な段階からなる[構成可能階層]{.term-ref #constructible-hierarchy}である。"
+notes = "Generic shorthand, 2026-10-08 (层/層 disambiguation, step 2): bare zh 层级 and ja 階層 in prose stand for one of the two named hierarchies. Japanese 階層 is unambiguous in this book, so it links automatically; the compounds 累積階層, 構成可能階層 and Lévy 階層 are longer forms and win the match. Chinese 层级 stays explicit, so that a reader sees that 层级 here is not a 层 (stage or sheaf)."
 
 [[term]]
 category = "Set theory"
@@ -1622,7 +1640,7 @@ introduced_in = "L.Choice.StageOrders"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "The ordinal `birth x p`{.Agda} over which a constructible set `x`{.Agda} is carved: the predecessor of the least stage index of `x`{.Agda}, so that `x`{.Agda} is a definable subset of the stage at its birth stage."
-recap_zh = "可构造集合 `x`{.Agda} 在其上被截出的序数 `birth x p`{.Agda}：`x`{.Agda} 的最早层索引的前驱，使 `x`{.Agda} 是其诞生层处那一层的可定义子集。"
+recap_zh = "可构造集合 `x`{.Agda} 在其上被截出的序数 `birth x p`{.Agda}：`x`{.Agda} 的最早层索引的前驱，使 `x`{.Agda} 是其诞生层处那一[层]{.term-ref #stage}的可定义子集。"
 recap_ja = "構成可能集合 `x`{.Agda} が切り出される順序数 `birth x p`{.Agda}。`x`{.Agda} の最小の段階の添字の直前の順序数であり、`x`{.Agda} は誕生段階での段階の定義可能部分集合である。"
 notes = "L.Choice.StageOrders: the ordinal over which a constructible set is carved, one below the least stage containing it. This is a stage index rather than the set L_α itself. Chinese 诞生层 follows the owner-approved stage = 层 convention (2026-09-10); it denotes an ordinal index here, not the set L_α. Japanese 段階 is descriptive; 階層 is reserved for the whole hierarchy."
 
@@ -1903,7 +1921,7 @@ introduced_in = "L.GCH.AdequateStages"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "An ordinal index `γ`{.Agda} satisfying `Adequate γ`{.Agda}: it is closed under successor, contains `ω`{.Agda}, and its stage contains, for each member, the four witness sets of the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments)."
-recap_zh = "满足 `Adequate γ`{.Agda} 的序数索引 `γ`{.Agda}：它对后继封闭、包含 `ω`{.Agda}，且对其每个元素，它的层都含有内部描述所用的四个见证集合 (层级图、码集、满足关系表与环境塔)。"
+recap_zh = "满足 `Adequate γ`{.Agda} 的序数索引 `γ`{.Agda}：它对后继封闭、包含 `ω`{.Agda}，且对其每个元素，它的[层]{.term-ref #stage}都含有内部描述所用的四个见证集合 ([层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔)。"
 recap_ja = "`Adequate γ`{.Agda} を満たす順序数の添字 `γ`{.Agda}。後者について閉じ、`ω`{.Agda} を含み、各要素について内部記述の四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ。"
 avoid = ["zh:适足阶段", "zh:適足階段", "zh:适足层"]
 notes = "Local predicate collecting the closure conditions in L.GCH.AdequateStages, not an admissible ordinal. Queries constructibility adequate Devlin and superadequate set theory did not establish this predicate as a standard named notion. Translations are descriptive compounds; distinguish semantic adequacy (充分性/妥当性). Concept context: https://onlinelibrary.wiley.com/doi/abs/10.1002/malq.201500072 ."
@@ -2018,7 +2036,7 @@ introduced_in = "L.Constructible"
 matching = "explicit"
 show_original = ["zh"]
 recap_en = "One step `Lset α`{.Agda} of the constructible hierarchy, indexed by a set `α`{.Agda}: the union of the definable power sets of the stages at the members of `α`{.Agda}. It is neither the whole hierarchy nor its index `α`{.Agda}."
-recap_zh = "可构造层级中的一步 `Lset α`{.Agda}，以集合 `α`{.Agda} 为索引：它是 `α`{.Agda} 的各元素处的层的可定义幂集之并。它既不是整个层级，也不是其索引 `α`{.Agda}。"
+recap_zh = "可构造层级中的一步 `Lset α`{.Agda}，以集合 `α`{.Agda} 为索引：它是 `α`{.Agda} 的各元素处的层的可定义幂集之并。它既不是整个[层级]{.term-ref #hierarchy}，也不是其索引 `α`{.Agda}。"
 recap_ja = "構成可能階層の一つの段階 `Lset α`{.Agda}。集合 `α`{.Agda} を添字とし、`α`{.Agda} の各要素での段階の定義可能冪集合の和である。階層全体でも、その添字 `α`{.Agda} でもない。"
 notes = "An individual step L_α in the construction, distinguished from the whole constructible hierarchy and from its ordinal index α. Chinese 层 approved by the owner on 2026-09-10: Yang Ruizhi calls L_α 每一层结构 in 多宇宙观幻觉, PDF p. 2, https://logic.fudan.edu.cn/doc/_yrz/multi.pdf . Use 第 α 层, 后继层, 极限层; keep universe level as 宇宙等级. 阶段 remains appropriate when describing a phase of the construction rather than naming L_α, so it is not globally banned. Japanese 段階 is unchanged; Japanese literature often writes L_α within the directly attested L-階層. See dev/literature/stage-level-hierarchy.md."
 
@@ -2034,7 +2052,7 @@ introduced_in = "L.Stage"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "The ordinal `α`{.Agda} that indexes a stage `Lset α`{.Agda}. For a constructible set `x`{.Agda}, `stage x hx`{.Agda} is the index of the least stage containing it."
-recap_zh = "为层 `Lset α`{.Agda} 编号的序数 `α`{.Agda}。对可构造集合 `x`{.Agda}，`stage x hx`{.Agda} 是包含它的最早的层的索引。"
+recap_zh = "为[层]{.term-ref #stage} `Lset α`{.Agda} 编号的序数 `α`{.Agda}。对可构造集合 `x`{.Agda}，`stage x hx`{.Agda} 是包含它的最早的[层]{.term-ref #stage}的索引。"
 recap_ja = "段階 `Lset α`{.Agda} の添字となる順序数 `α`{.Agda}。構成可能集合 `x`{.Agda} について、`stage x hx`{.Agda} はそれを含む最小の段階の添字である。"
 notes = "The ordinal α indexing the stage L_α, not the set L_α and not the entire hierarchy. In L.Stage, stage x hx returns this ordinal, while stage-mem places x in Lset (stage x hx). The compound translations are descriptive and pattern-based; Chinese 层索引 follows stage = 层 (owner approval, 2026-09-10). They are not claimed as fixed literature terms. See dev/literature/stage-level-hierarchy.md."
 
@@ -2050,7 +2068,7 @@ introduced_in = "L.Choice.FiniteStageOrders"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "A stage at a limit index. In the choice chapters it is `Lset ω`{.Agda}, the union of the finite stages, which carries the well-order `limitOrder`{.Agda}."
-recap_zh = "极限索引处的层。在选择公理各章中它是 `Lset ω`{.Agda}，即各有限层之并，其上有良序 `limitOrder`{.Agda}。"
+recap_zh = "极限索引处的[层]{.term-ref #stage}。在选择公理各章中它是 `Lset ω`{.Agda}，即各有限层之并，其上有良序 `limitOrder`{.Agda}。"
 recap_ja = "極限の添字での段階。選択公理の各章では `Lset ω`{.Agda}、すなわち有限段階の和であり、整列順序 `limitOrder`{.Agda} をもつ。"
 notes = "Composed, following stage = 层 / 段階 (owner approval 2026-09-10) with the standard limit = 极限 / 極限; the stage-entry note already lists 极限层. Not claimed as a fixed literature term."
 
@@ -2066,9 +2084,26 @@ introduced_in = "L.Choice.FiniteStageOrders"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "A stage indexed by a numeral. Each comes with a finite list containing all its members and carries the earliest-disagreement order `stageOrder`{.Agda}."
-recap_zh = "以数码为索引的层。每个有限层都附带一个包含其全部元素的有限列表，其上有最早分歧序 `stageOrder`{.Agda}。"
+recap_zh = "以数码为索引的[层]{.term-ref #stage}。每个有限层都附带一个包含其全部元素的有限列表，其上有最早分歧序 `stageOrder`{.Agda}。"
 recap_ja = "数項を添字とする段階。それぞれが全要素を含む有限な一覧をもち、最初の相違による順序 `stageOrder`{.Agda} をもつ。"
 notes = "Composed from stage = 层 / 段階 and finite = 有限; the finiteness is the listed-members sense of L.Choice.FiniteStageOrders."
+
+[[term]]
+category = "Set theory"
+id = "first-appearance-stage"
+audience = "reader"
+en = "first-appearance stage"
+forms_en = ["first-appearance stages"]
+zh = "首现层"
+ja = "水準"
+introduced_in = "L.Choice.FiniteStageOrders"
+matching = "auto"
+auto_languages = ["zh"]
+show_original = ["zh"]
+recap_en = "For a member `a`{.Agda} of the limit stage `Lset ω`{.Agda}, the numeral `k`{.Agda} of the first finite stage that contains it: `IsLevel a k`{.Agda} says that `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The order `limitOrder`{.Agda} compares first-appearance stages first."
+recap_zh = "对极限层 `Lset ω`{.Agda} 的元素 `a`{.Agda}，包含它的第一个有限层的数码 `k`{.Agda}：`IsLevel a k`{.Agda} 说 `a`{.Agda} 属于 `finiteStage k`{.Agda}，而不属于任何更早的有限层。序 `limitOrder`{.Agda} 先比较首现层。"
+recap_ja = "極限段階 `Lset ω`{.Agda} の要素 `a`{.Agda} について、それを含む最初の有限段階の数項 `k`{.Agda}。`IsLevel a k`{.Agda} は、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことを述べる。順序 `limitOrder`{.Agda} はまず水準を比べる。"
+notes = "The IsLevel notion of L.Choice.FiniteStageOrders. Owner ruling 2026-10-08: zh 首现层 (replacing 层次), and en first-appearance stage instead of level, which clashes with universe level; the Agda names (IsLevel, level-unique, levelExists, accByLevel) are unchanged. Japanese 水準 is kept. The term denotes the index numeral, following the stage = 层 convention for composed stage terms."
 
 [[term]]
 category = "Set theory"
@@ -2083,7 +2118,7 @@ introduced_in = "L.Ordinal.Stages"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "The stage `Lset (sucV α)`{.Agda} at the successor of an index `α`{.Agda}. It consists of the definable subsets of the stage `Lset α`{.Agda}, and every ordinal appears at its successor stage."
-recap_zh = "索引 `α`{.Agda} 的后继处的层 `Lset (sucV α)`{.Agda}。它由层 `Lset α`{.Agda} 的可定义子集组成，每个序数都出现在其后继层中。"
+recap_zh = "索引 `α`{.Agda} 的后继处的[层]{.term-ref #stage} `Lset (sucV α)`{.Agda}。它由[层]{.term-ref #stage} `Lset α`{.Agda} 的可定义子集组成，每个序数都出现在其后继层中。"
 recap_ja = "添字 `α`{.Agda} の後者での段階 `Lset (sucV α)`{.Agda}。段階 `Lset α`{.Agda} の定義可能部分集合からなり、すべての順序数はその後者段階に現れる。"
 notes = "Composed from stage = 层 / 段階 (the stage-entry note lists 后继层) and successor = 后继 / 後者 (ja 後者 as in 後者順序数). Japanese chapters write both 後者段階 and 後者の段階; the latter is an audited form."
 
@@ -2231,7 +2266,7 @@ introduced_in = "Base.SheafAccessibility"
 matching = "auto"
 show_original = ["zh"]
 recap_en = "The accessibility predicate `Acc♯`{.Agda} whose evidence also glues along irrefutable propositions. It is a proposition, supports recursion into sheaf families and induction into null propositions, and well-foundedness in its sense, `WellFounded♯`{.Agda}, still excludes infinite descending sequences."
-recap_zh = "证据还能沿不可反驳命题粘合的可及性谓词 `Acc♯`{.Agda}。它是命题，支持到层族的递归与到零化命题的归纳；按它定义的良基性 `WellFounded♯`{.Agda} 仍然排除无穷下降序列。"
+recap_zh = "证据还能沿不可反驳命题粘合的可及性谓词 `Acc♯`{.Agda}。它是命题，支持到[层]{.term-ref #sheaf}族的递归与到零化命题的归纳；按它定义的良基性 `WellFounded♯`{.Agda} 仍然排除无穷下降序列。"
 recap_ja = "証拠が反論不能な命題に沿っても貼り合わされる到達可能性の述語 `Acc♯`{.Agda}。命題であり、層の族への再帰と零化命題への帰納を支える。この意味での整礎性 `WellFounded♯`{.Agda} は、依然として無限降下列を排除する。"
 notes = "Composed from 层化 / 層化 (sheafified) and the glossary's accessibility = 可及性 / 到達可能性; the chapter title Base.SheafAccessibility uses these renderings. Japanese prose also writes 層化した到達可能性, an audited form."
 
@@ -2246,7 +2281,7 @@ ja = "層の宇宙"
 introduced_in = "Base.InternalClassical"
 matching = "explicit"
 recap_en = "The type `𝔅 ℓ₀ ℓ`{.Agda} of types that are sheaves for `ℓ₀`{.Agda}, each paired with its sheaf proof; it is itself a sheaf, so types can be defined by cases."
-recap_zh = "类型 `𝔅 ℓ₀ ℓ`{.Agda}：相对于 `ℓ₀`{.Agda} 是[层]{.term-ref #sheaf}的类型，各自配上其层性证明；它本身是[层]{.term-ref #sheaf}，所以类型也可以按情形定义。"
+recap_zh = "类型 `𝔅 ℓ₀ ℓ`{.Agda}：相对于 `ℓ₀`{.Agda} 是[层]{.term-ref #sheaf}的类型，各自配上其[层]{.term-ref #sheaf}性证明；它本身是[层]{.term-ref #sheaf}，所以类型也可以按情形定义。"
 recap_ja = "型 `𝔅 ℓ₀ ℓ`{.Agda}。`ℓ₀`{.Agda} に関して層である型を、その層であることの証明と対にしたもの。それ自身が層なので、型も場合分けで定義できる。"
 notes = "Composed from attested 层/層 and the glossary's 宇宙 (Aratake uses a topos as a universe of sets: https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). Research 2026-10-06."
 
@@ -2260,7 +2295,7 @@ ja = "確定記述"
 introduced_in = "Base.InternalClassical"
 matching = "explicit"
 recap_en = "Obtaining, as data, the unique element that satisfies a property; here from a sheaf existential of a unique element of a sheaf."
-recap_zh = "把满足某一性质的唯一元素作为数据取出；这里由层中唯一元素的层化存在量化得到。"
+recap_zh = "把满足某一性质的唯一元素作为数据取出；这里由[层]{.term-ref #sheaf}中唯一元素的层化存在量化得到。"
 recap_ja = "性質を満たす一意な元をデータとして取り出すこと。ここでは層の一意な元の層化存在量化から得る。"
 notes = "Attested: zh 限定摹状词 (https://zh.wikipedia.org/wiki/摹状词理论), ja 確定記述 (https://ja.wikipedia.org/wiki/確定記述). Research 2026-10-06."
 

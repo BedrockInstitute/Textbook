@@ -60,7 +60,7 @@ The formulas speak of membership in the hierarchy, whose underlying type is writ
 
 码化的满足关系递归必须在可构造宇宙内部询问：一个集合是否具有键或码的形状，也就是元数与带标签载荷所成之对的形状。`S`{.Agda} 上公式的量词取遍模型的元素，所以要用公式识别 Kuratowski 有序对 `q = pr u v`{.Agda}，就需要本身也是模型元素的见证：一个可构造集合 `s`{.Agda}，使 `s`{.Agda} 属于 `q`{.Agda}，且 `u`{.Agda}、`v`{.Agda} 属于 `s`{.Agda}。本章对由槽位、可构造字面量、数码和对组成的一个小型表达式语言，一次性构造这类复合值的读式，并证明它在两个方向上都是充分的。本章其余的公式是它的特化，或是与它相伴的小公式：标签、键、按成员刻画集合、后继，以及环境的扩张。
 
-这些公式谈论层级中的成员关系，其底层类型记作 `x ∈ᵗ y`{.Agda}。
+这些公式谈论[层级]{.term-ref #hierarchy}中的成员关系，其底层类型记作 `x ∈ᵗ y`{.Agda}。
 <!--ja-->
 ## モデルの内部で複合的な値を認識する
 
@@ -76,7 +76,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 Formulas are read over the carrier `S`{.Agda} of the constructible universe, whose elements are sets with a certificate of constructibility. The module `AbsL`{.Agda} instantiates the absoluteness machinery at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}. It provides the satisfaction relation `_⊨_`{.Agda} of the restricted structure and the interpretation `⟦ t ⟧ γ`{.Agda} of a term `t`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}.
 <!--zh-->
-公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。模块 `AbsL`{.Agda} 把绝对性的一般设施实例化在层级 `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。它提供限制结构的满足关系 `_⊨_`{.Agda}，以及项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧ γ`{.Agda}。
+公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。模块 `AbsL`{.Agda} 把绝对性的一般设施实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。它提供限制结构的满足关系 `_⊨_`{.Agda}，以及项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧ γ`{.Agda}。
 <!--ja-->
 論理式は、構成可能宇宙の台 `S`{.Agda} の上で読まれる。その要素は構成可能性の証明書を伴う集合である。モジュール `AbsL`{.Agda} は、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} で具体化する。これは制限された構造の充足関係 `_⊨_`{.Agda} と、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での項 `t`{.Agda} の解釈 `⟦ t ⟧ γ`{.Agda} を与える。
 <!--/-->
@@ -254,7 +254,7 @@ A formula that recognizes a compound value needs one bounded witness for each la
 <!--zh-->
 ## 对表达式的读式
 
-识别复合值的公式，对每一重配对都需要一个有界的见证。我们用一个小型表达式语言描述复合值，并赋予这门语言三种读法。在层级中，`value`{.Agda} 计算表达式所表示的集合。在模型内部，`element`{.Agda} 计算 `S`{.Agda} 的一个元素。而 `read`{.Agda} 把表达式变成一条公式，说给定的元素具有这个值。充分性定理把这条公式的满足关系等同于集合之间的一个等式。模块 `PairExpression`{.Agda} 收集了这门语言及其读式。
+识别复合值的公式，对每一重配对都需要一个有界的见证。我们用一个小型表达式语言描述复合值，并赋予这门语言三种读法。在[层级]{.term-ref #hierarchy}中，`value`{.Agda} 计算表达式所表示的集合。在模型内部，`element`{.Agda} 计算 `S`{.Agda} 的一个元素。而 `read`{.Agda} 把表达式变成一条公式，说给定的元素具有这个值。充分性定理把这条公式的满足关系等同于集合之间的一个等式。模块 `PairExpression`{.Agda} 收集了这门语言及其读式。
 <!--ja-->
 ## 対の式のための読解式
 
@@ -1015,7 +1015,7 @@ An arity is a set, and the clauses must say that one arity is the successor of a
 <!--zh-->
 ## 后继
 
-元数是集合，子句必须说一个元数是另一个的后继。在层级一侧，`sucAt i j`{.Agda} 说 `j`{.Agda} 处的集合是 `i`{.Agda} 处集合的后继。它是 Δ₀ 公式，不含常元。我们用 `liftFo`{.Agda} 把它搬到模型中；它的常元的可构造性证书是平凡的，写作 `_`{.Agda}。
+元数是集合，子句必须说一个元数是另一个的后继。在[层级]{.term-ref #hierarchy}一侧，`sucAt i j`{.Agda} 说 `j`{.Agda} 处的集合是 `i`{.Agda} 处集合的后继。它是 Δ₀ 公式，不含常元。我们用 `liftFo`{.Agda} 把它搬到模型中；它的常元的可构造性证书是平凡的，写作 `_`{.Agda}。
 
 **构造** (`sucAtL`{.Agda}) 公式 `sucAtL i j`{.Agda} 是 `sucAt i j`{.Agda} 提升到模型中的结果。
 <!--ja-->
@@ -1047,7 +1047,7 @@ sucAtL-adequate : ∀ {n} (i j : Fin n) (γ : Vec S n)
 <!--en-->
 **Proof** Three paths compose. The transfer theorem `transferFo`{.Agda} equates satisfaction in the model with satisfaction of `sucAt i j`{.Agda} at the projected environment, using `Δ₀-sucAt`{.Agda}. The adequacy theorem `sucAt-adequate`{.Agda} of the hierarchy rewrites that satisfaction as the equation between the interpreted values. Finally `lookup-fst`{.Agda} moves the two lookups of the projected environment to projections of lookups in `γ`{.Agda}, and `cong₂ PairIs`{.Agda} reassembles the equation.
 <!--zh-->
-**证明** 三条路径复合。转移定理 `transferFo`{.Agda} 借助 `Δ₀-sucAt`{.Agda}，把模型中的满足关系等同于 `sucAt i j`{.Agda} 在投影后环境中的满足关系。层级一侧的充分性定理 `sucAt-adequate`{.Agda} 把这个满足关系改写为所解释的值之间的等式。最后 `lookup-fst`{.Agda} 把投影后环境的两次查值移成 `γ`{.Agda} 中查值的投影，`cong₂ PairIs`{.Agda} 再重新装配这个等式。
+**证明** 三条路径复合。转移定理 `transferFo`{.Agda} 借助 `Δ₀-sucAt`{.Agda}，把模型中的满足关系等同于 `sucAt i j`{.Agda} 在投影后环境中的满足关系。[层级]{.term-ref #hierarchy}一侧的充分性定理 `sucAt-adequate`{.Agda} 把这个满足关系改写为所解释的值之间的等式。最后 `lookup-fst`{.Agda} 把投影后环境的两次查值移成 `γ`{.Agda} 中查值的投影，`cong₂ PairIs`{.Agda} 再重新装配这个等式。
 <!--ja-->
 **証明** 三つのパスを合成する。転送定理 `transferFo`{.Agda} は、`Δ₀-sucAt`{.Agda} を使って、モデルでの充足を、射影された環境での `sucAt i j`{.Agda} の充足と等しくする。階層側の妥当性定理 `sucAt-adequate`{.Agda} が、その充足を解釈された値の間の等式として書き換える。最後に `lookup-fst`{.Agda} が射影された環境の二つの参照を `γ`{.Agda} での参照の射影に移し、`cong₂ PairIs`{.Agda} が等式を組み立て直す。
 <!--/-->
@@ -1068,7 +1068,7 @@ A quantifier extends the environment by a new head value. On the side of the hie
 <!--zh-->
 ## 扩张环境
 
-量词用一个新的首位取值来扩张环境。在层级一侧，`consAt e' m e`{.Agda} 说：当 `e`{.Agda} 处的图是 `g`{.Agda} 的图时，`e'`{.Agda} 处的图是 `cons m g`{.Agda} 的图。它含有下标零处取值为 `m`{.Agda} 处元素的条目，旧图的每个条目都带着移位后的下标重新出现，而新图的每个条目都是这两类之一。用 `liftFo`{.Agda} 把这条公式提升到模型中，需要证书 `BoundedFo InL`{.Agda}，它逐次出现地记录每个常元都是可构造的。这条公式不含常元，所以证书在叶子处是平凡的，但它们必须沿着公式的形状。
+量词用一个新的首位取值来扩张环境。在[层级]{.term-ref #hierarchy}一侧，`consAt e' m e`{.Agda} 说：当 `e`{.Agda} 处的图是 `g`{.Agda} 的图时，`e'`{.Agda} 处的图是 `cons m g`{.Agda} 的图。它含有下标零处取值为 `m`{.Agda} 处元素的条目，旧图的每个条目都带着移位后的下标重新出现，而新图的每个条目都是这两类之一。用 `liftFo`{.Agda} 把这条公式提升到模型中，需要证书 `BoundedFo InL`{.Agda}，它逐次出现地记录每个常元都是可构造的。这条公式不含常元，所以证书在叶子处是平凡的，但它们必须沿着公式的形状。
 
 **引理** (`numL`{.Agda}) 外围数码 `# k`{.Agda} 是可构造的。证明把内部数码 `numeralL k`{.Agda} 的证书沿 `numeralL-fst`{.Agda} 传输。
 <!--ja-->
@@ -1240,7 +1240,7 @@ consAtL-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec S n)
 <!--en-->
 **Proof** The first two paths bring the statement to the hierarchy. The transfer theorem `transferFo`{.Agda} equates satisfaction in the model with satisfaction of `consAt e' m e`{.Agda} at the projected environment, using the certificate `bddCons`{.Agda} and the Δ₀ property. The adequacy theorem `consAt-adequate`{.Agda} of the hierarchy then identifies that satisfaction with the extension of the graph. It needs the hypothesis in projected form, which `lookup-fst e γ`{.Agda} and `hE`{.Agda} provide.
 <!--zh-->
-**证明** 前两条路径把陈述带到层级一侧。转移定理 `transferFo`{.Agda} 借助证书 `bddCons`{.Agda} 和 Δ₀ 性质，把模型中的满足关系等同于 `consAt e' m e`{.Agda} 在投影后环境中的满足关系。层级一侧的充分性定理 `consAt-adequate`{.Agda} 再把这个满足关系等同于图的扩张。它需要投影形式的假设，由 `lookup-fst e γ`{.Agda} 与 `hE`{.Agda} 提供。
+**证明** 前两条路径把陈述带到[层级]{.term-ref #hierarchy}一侧。转移定理 `transferFo`{.Agda} 借助证书 `bddCons`{.Agda} 和 Δ₀ 性质，把模型中的满足关系等同于 `consAt e' m e`{.Agda} 在投影后环境中的满足关系。[层级]{.term-ref #hierarchy}一侧的充分性定理 `consAt-adequate`{.Agda} 再把这个满足关系等同于图的扩张。它需要投影形式的假设，由 `lookup-fst e γ`{.Agda} 与 `hE`{.Agda} 提供。
 <!--ja-->
 **証明** 最初の二つのパスが主張を階層の側へ運ぶ。転送定理 `transferFo`{.Agda} は、証明書 `bddCons`{.Agda} と Δ₀ の性質を使って、モデルでの充足を、射影された環境での `consAt e' m e`{.Agda} の充足と等しくする。続いて階層側の妥当性定理 `consAt-adequate`{.Agda} が、その充足をグラフの拡張と同一視する。これは射影された形の仮定を必要とし、`lookup-fst e γ`{.Agda} と `hE`{.Agda} がそれを与える。
 <!--/-->
@@ -1272,7 +1272,7 @@ The reader `read`{.Agda} of the expression language recognizes a compound value 
 <!--zh-->
 ## 小结
 
-表达式语言的读式 `read`{.Agda} 通过一个可构造的中间集合在模型内部识别复合值，`adequate`{.Agda} 把它的满足关系等同于集合之间的等式，方向由 `out`{.Agda} 与 `into`{.Agda} 给出。它的应用 `member`{.Agda} 把表达式的值放进项的解释之中。标签与键的读式 `tagAtL`{.Agda}、`tagPairAtL`{.Agda}、`arityTagPairAtL`{.Agda} 与 `arityTagAtL`{.Agda} 是它的特化，`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda} 与 `arityTagAtL-adequate`{.Agda} 读出它们的含义。公式 `extAt`{.Agda} 按成员描述集合，配有读取引理 `extAt-out`{.Agda}、`extAt-in`{.Agda} 与引入引理 `extAt-in-both`{.Agda}，`envSetAt`{.Agda} 用它描述环境之集。最后，`sucAtL`{.Agda} 与 `consAtL`{.Agda} 把后继和环境扩张从层级提升到模型，它们的充分性定理由转移定理得到。因此，码化满足关系递归要识别的每个复合值，都可以用模型中的一条公式来描述，并配有一个说明这条公式含义的外围集合之间的等式。
+表达式语言的读式 `read`{.Agda} 通过一个可构造的中间集合在模型内部识别复合值，`adequate`{.Agda} 把它的满足关系等同于集合之间的等式，方向由 `out`{.Agda} 与 `into`{.Agda} 给出。它的应用 `member`{.Agda} 把表达式的值放进项的解释之中。标签与键的读式 `tagAtL`{.Agda}、`tagPairAtL`{.Agda}、`arityTagPairAtL`{.Agda} 与 `arityTagAtL`{.Agda} 是它的特化，`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda} 与 `arityTagAtL-adequate`{.Agda} 读出它们的含义。公式 `extAt`{.Agda} 按成员描述集合，配有读取引理 `extAt-out`{.Agda}、`extAt-in`{.Agda} 与引入引理 `extAt-in-both`{.Agda}，`envSetAt`{.Agda} 用它描述环境之集。最后，`sucAtL`{.Agda} 与 `consAtL`{.Agda} 把后继和环境扩张从[层级]{.term-ref #hierarchy}提升到模型，它们的充分性定理由转移定理得到。因此，码化满足关系递归要识别的每个复合值，都可以用模型中的一条公式来描述，并配有一个说明这条公式含义的外围集合之间的等式。
 <!--ja-->
 ## まとめ
 

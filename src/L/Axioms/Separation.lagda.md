@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter proves separation and replacement in the constructible universe for formulas whose quantifiers are bounded, each giving a unique set (`separateΔ₀`{.Agda}, `replaceΔ₀`{.Agda}). Separation finds one stage that contains the constants of the formula and the source set, and carves the subset out there as a definable subset; replacement bounds the image of a functional relation below an ordinal and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中，对量词有界的公式证明分离与替换，各自给出唯一的集合 (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分离先找到一个同时包含公式中的常元和源集合的层，并在该层中把子集作为可定义子集截取出来；替换则先把函数式关系的像界定在某个序数之下，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中，对量词有界的公式证明分离与替换，各自给出唯一的集合 (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分离先找到一个同时包含公式中的常元和源集合的[层]{.term-ref #stage}，并在该[层]{.term-ref #stage}中把子集作为可定义子集截取出来；替换则先把函数式关系的像界定在某个序数之下，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において、量化子が有界な論理式に対する分出と置換を証明し、それぞれ一意な集合を与える (`separateΔ₀`{.Agda}、`replaceΔ₀`{.Agda})。分出は論理式の定数と元の集合をともに含む一つの段階を見つけ、そこで部分集合を定義可能部分集合として切り出す。置換は関数的な関係の像をある順序数の下に抑え、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -61,7 +61,7 @@ Bounded separation takes place in the constructible structure `𝒮ʟ`{.Agda}, b
 <!--zh-->
 ## 设置
 
-有界分离发生在可构造结构 `𝒮ʟ`{.Agda} 中，但证明靠的是比较可构造宇宙与它的外围层级 `V♯`{.Agda}，所以两者都会出现，我们把它们的记号分开。打开 `𝒮ʟ`{.Agda} 引入可构造集合的载体 `S`{.Agda} 与可构造宇宙的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 的成员关系是结构 `𝒮ᵥ`{.Agda} 的相应关系，我们把它改名为 `_∈_`{.Agda}，而 `_∈ᵗ_`{.Agda} 表示它的证明的类型。一个类对元素闭合时称为传递的 (`Transitive`{.Agda})，零化命题的联结词解释各逻辑符号。
+有界分离发生在可构造结构 `𝒮ʟ`{.Agda} 中，但证明靠的是比较可构造宇宙与它的外围[层级]{.term-ref #hierarchy} `V♯`{.Agda}，所以两者都会出现，我们把它们的记号分开。打开 `𝒮ʟ`{.Agda} 引入可构造集合的载体 `S`{.Agda} 与可构造宇宙的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 的成员关系是结构 `𝒮ᵥ`{.Agda} 的相应关系，我们把它改名为 `_∈_`{.Agda}，而 `_∈ᵗ_`{.Agda} 表示它的证明的类型。一个类对元素闭合时称为传递的 (`Transitive`{.Agda})，零化命题的联结词解释各逻辑符号。
 <!--ja-->
 ## 設定
 
@@ -136,7 +136,7 @@ ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨ φ)
 <!--en-->
 To show that the image is a set we must find one stage that contains all of its values. The module `FunctionalImage`{.Agda} does this for an arbitrary relation `R`{.Agda} that is functional on `a`{.Agda}, that is, for which every member `x`{.Agda} of `a`{.Agda} has a contractible type of values `y`{.Agda} with `R x y`{.Agda}. Contractibility gives the unique value as data, so no choice is involved. The members of `a`{.Agda} are enumerated by the small type `⟪ a .fst ⟫`{.Agda}, and a family of ordinals indexed by a small type has a bounding ordinal; the type of all constructible members of `a`{.Agda} is too large for this.
 <!--zh-->
-要说明像是集合，必须找到一个包含其所有值的层。模块 `FunctionalImage`{.Agda} 对在 `a`{.Agda} 上函数性的任意关系 `R`{.Agda} 完成这件事，即对 `a`{.Agda} 的每个元素 `x`{.Agda}，满足 `R x y`{.Agda} 的值 `y`{.Agda} 构成的类型可缩。可缩性把唯一的值作为数据交出，所以不涉及选择。`a`{.Agda} 的元素由小类型 `⟪ a .fst ⟫`{.Agda} 枚举，由小类型编号的序数族有上界序数；而 `a`{.Agda} 的全部可构造元素所成的类型对此太大。
+要说明像是集合，必须找到一个包含其所有值的[层]{.term-ref #stage}。模块 `FunctionalImage`{.Agda} 对在 `a`{.Agda} 上函数性的任意关系 `R`{.Agda} 完成这件事，即对 `a`{.Agda} 的每个元素 `x`{.Agda}，满足 `R x y`{.Agda} 的值 `y`{.Agda} 构成的类型可缩。可缩性把唯一的值作为数据交出，所以不涉及选择。`a`{.Agda} 的元素由小类型 `⟪ a .fst ⟫`{.Agda} 枚举，由小类型编号的序数族有上界序数；而 `a`{.Agda} 的全部可构造元素所成的类型对此太大。
 <!--ja-->
 像が集合であることを示すには、そのすべての値を含む一つの段階を見つけなければならない。モジュール `FunctionalImage`{.Agda} は、`a`{.Agda} 上で関数的な任意の関係 `R`{.Agda}、すなわち `a`{.Agda} の各要素 `x`{.Agda} について `R x y`{.Agda} を満たす値 `y`{.Agda} の型が可縮であるような関係に対して、これを行う。可縮性は一意な値をデータとして与えるので、選択は関与しない。`a`{.Agda} の要素は小さな型 `⟪ a .fst ⟫`{.Agda} で列挙され、小さな型で添字付けられた順序数の族には上界順序数がある。`a`{.Agda} のすべての構成可能な要素の型は、これには大きすぎる。
 <!--/-->
@@ -206,7 +206,7 @@ A presented member `m`{.Agda} of the underlying set of `a`{.Agda} is a member of
 <!--en-->
 For each presented member `m`{.Agda}, the value `img (memS m)`{.Agda} is constructible and has a least stage. The family of these stage indices is indexed by the small type `⟪ a .fst ⟫`{.Agda}, and every index is an ordinal by `stage-ord`{.Agda}, so `boundingOrd`{.Agda} gives an ordinal above all of them.
 <!--zh-->
-对每个呈现中的元素 `m`{.Agda}，值 `img (memS m)`{.Agda} 是可构造的，因而有最小的层。这些层索引构成的族由小类型 `⟪ a .fst ⟫`{.Agda} 编号，且由 `stage-ord`{.Agda} 知每个索引都是序数，所以 `boundingOrd`{.Agda} 给出一个高于它们全体的序数。
+对每个呈现中的元素 `m`{.Agda}，值 `img (memS m)`{.Agda} 是可构造的，因而有最小的[层]{.term-ref #stage}。这些层索引构成的族由小类型 `⟪ a .fst ⟫`{.Agda} 编号，且由 `stage-ord`{.Agda} 知每个索引都是序数，所以 `boundingOrd`{.Agda} 给出一个高于它们全体的序数。
 <!--ja-->
 提示の各要素 `m`{.Agda} について、値 `img (memS m)`{.Agda} は構成可能であり、最小の段階をもつ。これらの段階の添字の族は小さな型 `⟪ a .fst ⟫`{.Agda} で添字付けられ、`stage-ord`{.Agda} によりどの添字も順序数なので、`boundingOrd`{.Agda} はそれらすべての上にある順序数を与える。
 <!--/-->
@@ -222,7 +222,7 @@ For each presented member `m`{.Agda}, the value `img (memS m)`{.Agda} is constru
 <!--en-->
 The first component of this result is the stage index `βimg`{.Agda}, and the second component certifies that it is an ordinal. The stage itself is `Lset βimg`{.Agda}.
 <!--zh-->
-这个结果的第一分量是层索引 `βimg`{.Agda}，第二分量证明它是序数。层本身是 `Lset βimg`{.Agda}。
+这个结果的第一分量是层索引 `βimg`{.Agda}，第二分量证明它是序数。[层]{.term-ref #stage}本身是 `Lset βimg`{.Agda}。
 <!--ja-->
 この結果の第一成分が段階の添字 `βimg`{.Agda} であり、第二成分はそれが順序数であることを保証する。段階そのものは `Lset βimg`{.Agda} である。
 <!--/-->
@@ -238,7 +238,7 @@ The first component of this result is the stage index `βimg`{.Agda}, and the se
 <!--en-->
 **Lemma** (`range∈βimg`{.Agda}) Every value related to a member of `a`{.Agda} lies in the stage `Lset βimg`{.Agda}.
 <!--zh-->
-**引理** (`range∈βimg`{.Agda}) 与 `a`{.Agda} 的某个元素相关的每个值都属于层 `Lset βimg`{.Agda}。
+**引理** (`range∈βimg`{.Agda}) 与 `a`{.Agda} 的某个元素相关的每个值都属于[层]{.term-ref #stage} `Lset βimg`{.Agda}。
 <!--ja-->
 **補題** (`range∈βimg`{.Agda}) `a`{.Agda} の要素と関係するすべての値は、段階 `Lset βimg`{.Agda} に属する。
 <!--/-->
@@ -250,7 +250,7 @@ The first component of this result is the stage index `βimg`{.Agda}, and the se
 <!--en-->
 **Proof** Let `x`{.Agda} be a member of `a`{.Agda} and `y`{.Agda} a value with `R x y`{.Agda}. The member `x`{.Agda} is presented by some index `m`{.Agda}, and functionality identifies `y`{.Agda} with the value `img (memS m)`{.Agda}. That value lies in its own stage by `stage-mem`{.Agda}, the stage index lies below `βimg`{.Agda}, and `Lset-mono`{.Agda} carries the membership up to `Lset βimg`{.Agda}. A transport along the identification of the value with `y`{.Agda} finishes the proof.
 <!--zh-->
-**证明** 设 `x`{.Agda} 是 `a`{.Agda} 的元素，`y`{.Agda} 是满足 `R x y`{.Agda} 的值。元素 `x`{.Agda} 由某个下标 `m`{.Agda} 呈现，函数性把 `y`{.Agda} 与值 `img (memS m)`{.Agda} 等同起来。该值由 `stage-mem`{.Agda} 属于它自己的层，这个层索引属于 `βimg`{.Agda}，`Lset-mono`{.Agda} 把这一成员关系上推到 `Lset βimg`{.Agda}。最后沿该值与 `y`{.Agda} 的等同作一次传输，证明即告完成。
+**证明** 设 `x`{.Agda} 是 `a`{.Agda} 的元素，`y`{.Agda} 是满足 `R x y`{.Agda} 的值。元素 `x`{.Agda} 由某个下标 `m`{.Agda} 呈现，函数性把 `y`{.Agda} 与值 `img (memS m)`{.Agda} 等同起来。该值由 `stage-mem`{.Agda} 属于它自己的[层]{.term-ref #stage}，这个层索引属于 `βimg`{.Agda}，`Lset-mono`{.Agda} 把这一成员关系上推到 `Lset βimg`{.Agda}。最后沿该值与 `y`{.Agda} 的等同作一次传输，证明即告完成。
 <!--ja-->
 **証明** `x`{.Agda} を `a`{.Agda} の要素、`y`{.Agda} を `R x y`{.Agda} を満たす値とする。要素 `x`{.Agda} はある添字 `m`{.Agda} で提示され、関数性により `y`{.Agda} は値 `img (memS m)`{.Agda} と同一視される。その値は `stage-mem`{.Agda} により自分自身の段階に属し、その段階の添字は `βimg`{.Agda} に属し、`Lset-mono`{.Agda} がこの帰属を `Lset βimg`{.Agda} へ引き上げる。最後に、その値と `y`{.Agda} の同一視に沿って輸送すれば証明が終わる。
 <!--/-->
@@ -309,9 +309,9 @@ Transporting the proof of `R x y`{.Agda} along the inverse of `q`{.Agda} gives `
 
 Fix an ordinal `σ`{.Agda}. A subset of the stage `Lset σ`{.Agda} that is defined by a formula is a constructible set, and we show that a bounded formula defines exactly the subset it should. The stage is a set, so the operator of definable subsets applies to it, and a definable subset of `Lset σ`{.Agda} lies in the next stage. Its defining formulas take their constants from a presentation of the stage, whereas the formula to be separated takes constants from the constructible universe. The bridge between the two is relabelling of constants, which a certificate that the constants lie below `σ`{.Agda} makes possible, followed by the absoluteness of bounded formulas. The module `AtStage`{.Agda} carries out the construction for a fixed ordinal.
 <!--zh-->
-## 在固定层上分离
+## 在固定[层]{.term-ref #stage}上分离
 
-固定一个序数 `σ`{.Agda}。由公式定义的层 `Lset σ`{.Agda} 的子集是可构造集合，我们要证明，有界公式所定义的恰是它应当定义的子集。层是集合，所以可定义子集算子可以作用于它，而 `Lset σ`{.Agda} 的可定义子集落在下一层中。定义这些子集的公式从层的一个呈现中取常元，而待分离的公式从可构造宇宙中取常元。联结两者的是常元改名，常元落在 `σ`{.Agda} 之下的证书使它成为可能，随后是有界公式的绝对性。模块 `AtStage`{.Agda} 对固定的序数完成这一构造。
+固定一个序数 `σ`{.Agda}。由公式定义的[层]{.term-ref #stage} `Lset σ`{.Agda} 的子集是可构造集合，我们要证明，有界公式所定义的恰是它应当定义的子集。[层]{.term-ref #stage}是集合，所以可定义子集算子可以作用于它，而 `Lset σ`{.Agda} 的可定义子集落在下一[层]{.term-ref #stage}中。定义这些子集的公式从[层]{.term-ref #stage}的一个呈现中取常元，而待分离的公式从可构造宇宙中取常元。联结两者的是常元改名，常元落在 `σ`{.Agda} 之下的证书使它成为可能，随后是有界公式的绝对性。模块 `AtStage`{.Agda} 对固定的序数完成这一构造。
 <!--ja-->
 ## 固定した段階での分出
 
@@ -329,7 +329,7 @@ module AtStage (σ : V♯) (oσ : IsOrd σ) where
 <!--en-->
 The module `DefC`{.Agda} instantiates the operator of definable subsets at the set `Lset σ`{.Agda}. It provides the class `DefC.M`{.Agda} of members of the stage, formulas whose constants index the presentation of the stage, and `DefC.defSet`{.Agda}, which assigns to each such formula the subset it defines.
 <!--zh-->
-模块 `DefC`{.Agda} 在集合 `Lset σ`{.Agda} 处实例化可定义子集算子。它提供层的元素类 `DefC.M`{.Agda}、以层的呈现的下标为常元的公式，以及 `DefC.defSet`{.Agda}，后者给每条这样的公式指派它所定义的子集。
+模块 `DefC`{.Agda} 在集合 `Lset σ`{.Agda} 处实例化可定义子集算子。它提供[层]{.term-ref #stage}的元素类 `DefC.M`{.Agda}、以[层]{.term-ref #stage}的呈现的下标为常元的公式，以及 `DefC.defSet`{.Agda}，后者给每条这样的公式指派它所定义的子集。
 <!--ja-->
 モジュール `DefC`{.Agda} は、可定義部分集合の演算子を集合 `Lset σ`{.Agda} で実例化する。これは段階の要素のクラス `DefC.M`{.Agda}、段階の提示の添字を定数とする論理式、そしてそのような論理式ごとにそれが定義する部分集合を与える `DefC.defSet`{.Agda} を提供する。
 <!--/-->
@@ -341,7 +341,7 @@ The module `DefC`{.Agda} instantiates the operator of definable subsets at the s
 <!--en-->
 The class of members of `Lset σ`{.Agda} is transitive, because stages are transitive by `Lset-trans`{.Agda}. This is the hypothesis that absoluteness requires.
 <!--zh-->
-`Lset σ`{.Agda} 的元素类是传递的，因为由 `Lset-trans`{.Agda} 知层是传递的。这正是绝对性所要求的前提。
+`Lset σ`{.Agda} 的元素类是传递的，因为由 `Lset-trans`{.Agda} 知[层]{.term-ref #stage}是传递的。这正是绝对性所要求的前提。
 <!--ja-->
 `Lset σ`{.Agda} の要素のクラスは、`Lset-trans`{.Agda} により段階が推移的なので、推移的である。これは絶対性が要求する仮定である。
 <!--/-->
@@ -354,7 +354,7 @@ The class of members of `Lset σ`{.Agda} is transitive, because stages are trans
 <!--en-->
 Given transitivity, the refinement `RefC`{.Agda} of `DefC`{.Agda} shows that membership in a subset defined by a bounded formula is the ambient satisfaction of that formula. We write `⊨σ`{.Agda} for this ambient satisfaction of formulas whose constants are members of the stage.
 <!--zh-->
-有了传递性，`DefC`{.Agda} 的精化 `RefC`{.Agda} 说明：属于由有界公式定义的子集，就是该公式的外围满足。我们把这种常元是层的元素的公式的外围满足写作 `⊨σ`{.Agda}。
+有了传递性，`DefC`{.Agda} 的精化 `RefC`{.Agda} 说明：属于由有界公式定义的子集，就是该公式的外围满足。我们把这种常元是[层]{.term-ref #stage}的元素的公式的外围满足写作 `⊨σ`{.Agda}。
 <!--ja-->
 推移性があれば、`DefC`{.Agda} の精密化 `RefC`{.Agda} は、有界な論理式が定義する部分集合への所属がその論理式の周囲の充足にほかならないことを示す。定数が段階の要素である論理式のこの周囲の充足を `⊨σ`{.Agda} と書く。
 <!--/-->
@@ -367,7 +367,7 @@ Given transitivity, the refinement `RefC`{.Agda} of `DefC`{.Agda} shows that mem
 <!--en-->
 A constant `c`{.Agda} of the constructible universe is below `σ`{.Agda} when its underlying set belongs to the stage. The certificate `BoundedFo Below φ`{.Agda} asserts this for every constant occurrence of `φ`{.Agda}, and nothing about its free variables or its quantified witnesses.
 <!--zh-->
-可构造宇宙的常元 `c`{.Agda} 在 `σ`{.Agda} 之下，是指它的[底层]{.gloss}集合属于该层。证书 `BoundedFo Below φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
+可构造宇宙的常元 `c`{.Agda} 在 `σ`{.Agda} 之下，是指它的[底层]{.gloss}集合属于该[层]{.term-ref #stage}。证书 `BoundedFo Below φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
 <!--ja-->
 構成可能宇宙の定数 `c`{.Agda} が `σ`{.Agda} の下にあるとは、その基礎集合が段階に属することである。証明書 `BoundedFo Below φ`{.Agda} は、`φ`{.Agda} のすべての定数の出現についてこれを主張し、自由変数や量化された証人については何も述べない。
 <!--/-->
@@ -380,7 +380,7 @@ A constant `c`{.Agda} of the constructible universe is below `σ`{.Agda} when it
 <!--en-->
 A formula to be separated names its constants by elements of the constructible universe, but `DefC`{.Agda} expects indices of the presentation of the stage. The module `RL`{.Agda} relabels the constants that lie below `σ`{.Agda}. The partial map sends such a constant, with its proof of membership, to the index that `∈-asFiber`{.Agda} extracts, and the path that `∈-asFiber`{.Agda} also returns says that this index presents the same set. These are the two maps into `V♯`{.Agda}, the first projection and the presentation map, and the path is the commuting triangle that relabelling requires.
 <!--zh-->
-待分离的公式用可构造宇宙的元素命名它的常元，而 `DefC`{.Agda} 期望的是层的呈现的下标。模块 `RL`{.Agda} 对落在 `σ`{.Agda} 之下的常元改名。部分映射把这样的常元连同其属于该层的证明，送到 `∈-asFiber`{.Agda} 取出的下标；`∈-asFiber`{.Agda} 同时返回的路径说明这个下标呈现的是同一个集合。两个映射是指向 `V♯`{.Agda} 的第一投影与呈现映射，而这条路径就是改名所要求的交换三角。
+待分离的公式用可构造宇宙的元素命名它的常元，而 `DefC`{.Agda} 期望的是[层]{.term-ref #stage}的呈现的下标。模块 `RL`{.Agda} 对落在 `σ`{.Agda} 之下的常元改名。部分映射把这样的常元连同其属于该[层]{.term-ref #stage}的证明，送到 `∈-asFiber`{.Agda} 取出的下标；`∈-asFiber`{.Agda} 同时返回的路径说明这个下标呈现的是同一个集合。两个映射是指向 `V♯`{.Agda} 的第一投影与呈现映射，而这条路径就是改名所要求的交换三角。
 <!--ja-->
 分出したい論理式は定数を構成可能宇宙の要素で名指すが、`DefC`{.Agda} が期待するのは段階の提示の添字である。モジュール `RL`{.Agda} は `σ`{.Agda} の下にある定数を改名する。部分写像は、そのような定数を、所属の証明とともに、`∈-asFiber`{.Agda} が取り出す添字に送る。`∈-asFiber`{.Agda} が同時に返すパスは、この添字が同じ集合を提示することを述べる。二つの写像は `V♯`{.Agda} への第一射影と提示の写像であり、このパスが改名の要求する可換な三角形である。
 <!--/-->
@@ -395,7 +395,7 @@ A formula to be separated names its constants by elements of the constructible u
 <!--en-->
 **Lemma** (`satBridge`{.Agda}) Let `φ`{.Agda} be a bounded formula whose constants lie below `σ`{.Agda}, and let `m`{.Agda} index a member of the stage whose constructibility is witnessed by `xL`{.Agda}. The ambient satisfaction of the relabelled formula at the presented member has the same truth value as the satisfaction of `φ`{.Agda} in the constructible universe at the member packaged with `xL`{.Agda}.
 <!--zh-->
-**引理** (`satBridge`{.Agda}) 设 `φ`{.Agda} 是常元都在 `σ`{.Agda} 之下的有界公式，`m`{.Agda} 是层的一个元素的下标，`xL`{.Agda} 证明该元素是可构造的。改名后的公式在该呈现元素处的外围满足，与 `φ`{.Agda} 在可构造宇宙中、在连同 `xL`{.Agda} 打包的元素处的满足，具有相同的真值。
+**引理** (`satBridge`{.Agda}) 设 `φ`{.Agda} 是常元都在 `σ`{.Agda} 之下的有界公式，`m`{.Agda} 是[层]{.term-ref #stage}的一个元素的下标，`xL`{.Agda} 证明该元素是可构造的。改名后的公式在该呈现元素处的外围满足，与 `φ`{.Agda} 在可构造宇宙中、在连同 `xL`{.Agda} 打包的元素处的满足，具有相同的真值。
 <!--ja-->
 **補題** (`satBridge`{.Agda}) `φ`{.Agda} を、定数がすべて `σ`{.Agda} の下にある有界な論理式とし、`m`{.Agda} を、構成可能であることが `xL`{.Agda} で保証される段階の要素の添字とする。改名した論理式の提示された要素での周囲の充足は、`xL`{.Agda} とともに包んだ要素での構成可能宇宙における `φ`{.Agda} の充足と同じ真理値をもつ。
 <!--/-->
@@ -427,7 +427,7 @@ A formula to be separated names its constants by elements of the constructible u
 <!--en-->
 **Lemma** (`carveSat`{.Agda}) With the same data, the presented member belongs to the subset of the stage defined by the relabelled formula exactly when `φ`{.Agda} is satisfied in the constructible universe at the packaged member.
 <!--zh-->
-**引理** (`carveSat`{.Agda}) 在同样的数据下，该呈现元素属于由改名后公式所定义的层的子集，当且仅当 `φ`{.Agda} 在可构造宇宙中于打包后的元素处被满足。
+**引理** (`carveSat`{.Agda}) 在同样的数据下，该呈现元素属于由改名后公式所定义的[层]{.term-ref #stage}的子集，当且仅当 `φ`{.Agda} 在可构造宇宙中于打包后的元素处被满足。
 <!--ja-->
 **補題** (`carveSat`{.Agda}) 同じデータのもとで、提示された要素が、改名した論理式の定義する段階の部分集合に属することは、`φ`{.Agda} が構成可能宇宙において包んだ要素で充足されることと同値である。
 <!--/-->
@@ -442,7 +442,7 @@ A formula to be separated names its constants by elements of the constructible u
 <!--en-->
 **Proof** The relabelled formula is bounded by `RL.Δ₀-liftFo`{.Agda}, so `RefC.abs-defSet`{.Agda} identifies membership in the defined subset with the ambient satisfaction of the formula with its constants mapped into the stage. By `satBridge`{.Agda} this equals the satisfaction of `φ`{.Agda} in the constructible universe.
 <!--zh-->
-**证明** 由 `RL.Δ₀-liftFo`{.Agda}，改名后的公式是有界的，于是 `RefC.abs-defSet`{.Agda} 把属于所定义的子集与「常元映入层之后的公式的外围满足」等同起来。再由 `satBridge`{.Agda}，它等于 `φ`{.Agda} 在可构造宇宙中的满足。
+**证明** 由 `RL.Δ₀-liftFo`{.Agda}，改名后的公式是有界的，于是 `RefC.abs-defSet`{.Agda} 把属于所定义的子集与「常元映入[层]{.term-ref #stage}之后的公式的外围满足」等同起来。再由 `satBridge`{.Agda}，它等于 `φ`{.Agda} 在可构造宇宙中的满足。
 <!--ja-->
 **証明** `RL.Δ₀-liftFo`{.Agda} により改名した論理式は有界なので、`RefC.abs-defSet`{.Agda} は、定義された部分集合への所属を、定数を段階へ写した論理式の周囲の充足と同一視する。`satBridge`{.Agda} により、これは構成可能宇宙における `φ`{.Agda} の充足に等しい。
 <!--/-->
@@ -455,7 +455,7 @@ A formula to be separated names its constants by elements of the constructible u
 <!--en-->
 The subset of the stage defined by a formula `ψ`{.Agda} over the presentation is named `carve ψ`{.Agda}.
 <!--zh-->
-由层的呈现上的公式 `ψ`{.Agda} 所定义的层的子集，命名为 `carve ψ`{.Agda}。
+由[层]{.term-ref #stage}的呈现上的公式 `ψ`{.Agda} 所定义的[层]{.term-ref #stage}的子集，命名为 `carve ψ`{.Agda}。
 <!--ja-->
 段階の提示の上の論理式 `ψ`{.Agda} が定義する段階の部分集合に、`carve ψ`{.Agda} という名を付ける。
 <!--/-->
@@ -469,7 +469,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--en-->
 **Lemma** (`carve∈𝒟ₒ`{.Agda}) The carved subset is a definable subset of the stage, because the formula `ψ`{.Agda} itself witnesses it. Constructibility of `carve ψ`{.Agda} will follow from this membership.
 <!--zh-->
-**引理** (`carve∈𝒟ₒ`{.Agda}) 被截取的子集是层的可定义子集，因为公式 `ψ`{.Agda} 本身就见证了这一点。`carve ψ`{.Agda} 的可构造性将由这个成员关系推出。
+**引理** (`carve∈𝒟ₒ`{.Agda}) 被截取的子集是[层]{.term-ref #stage}的可定义子集，因为公式 `ψ`{.Agda} 本身就见证了这一点。`carve ψ`{.Agda} 的可构造性将由这个成员关系推出。
 <!--ja-->
 **補題** (`carve∈𝒟ₒ`{.Agda}) 截り出した部分集合は段階の定義可能部分集合である。論理式 `ψ`{.Agda} 自身がそれを保証するからである。`carve ψ`{.Agda} の構成可能性はこの帰属から従う。
 <!--/-->
@@ -484,7 +484,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--en-->
 **Lemma** (`carve⊆`{.Agda}) Every member of a carved subset is a member of the stage.
 <!--zh-->
-**引理** (`carve⊆`{.Agda}) 被截取的子集的每个元素都属于该层。
+**引理** (`carve⊆`{.Agda}) 被截取的子集的每个元素都属于该[层]{.term-ref #stage}。
 <!--ja-->
 **補題** (`carve⊆`{.Agda}) 截り出した部分集合のすべての要素は段階に属する。
 <!--/-->
@@ -545,7 +545,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--en-->
 Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, by `Lset→isL`{.Agda}.
 <!--zh-->
-层的每个元素都是可构造的，因为 `σ`{.Agda} 是序数，这由 `Lset→isL`{.Agda} 给出。
+[层]{.term-ref #stage}的每个元素都是可构造的，因为 `σ`{.Agda} 是序数，这由 `Lset→isL`{.Agda} 给出。
 <!--ja-->
 `σ`{.Agda} は順序数なので、`Lset→isL`{.Agda} により、段階のすべての要素は構成可能である。
 <!--/-->
@@ -559,7 +559,7 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 <!--en-->
 **Lemma** (`carveAt`{.Agda}) Let `χ`{.Agda} be a bounded formula with one free variable whose constants lie below `σ`{.Agda}, and suppose that every element satisfying `χ`{.Agda} lies in the stage; we call this hypothesis the cover, written `cover`{.Agda} in the code. Then there is exactly one constructible set whose members are the elements satisfying `χ`{.Agda}.
 <!--zh-->
-**引理** (`carveAt`{.Agda}) 设 `χ`{.Agda} 是带一个自由变元、常元都在 `σ`{.Agda} 之下的有界公式，并设每个满足 `χ`{.Agda} 的元素都属于该层，这一假设在代码中记作 `cover`{.Agda}，称为覆盖。那么恰有一个可构造集合，其元素是满足 `χ`{.Agda} 的元素。
+**引理** (`carveAt`{.Agda}) 设 `χ`{.Agda} 是带一个自由变元、常元都在 `σ`{.Agda} 之下的有界公式，并设每个满足 `χ`{.Agda} 的元素都属于该[层]{.term-ref #stage}，这一假设在代码中记作 `cover`{.Agda}，称为覆盖。那么恰有一个可构造集合，其元素是满足 `χ`{.Agda} 的元素。
 <!--ja-->
 **補題** (`carveAt`{.Agda}) `χ`{.Agda} を、自由変数を一つもち定数がすべて `σ`{.Agda} の下にある有界な論理式とし、`χ`{.Agda} を満たすすべての要素が段階に属すると仮定する。この仮定を被覆と呼び、コードでは `cover`{.Agda} と書く。このとき、`χ`{.Agda} を満たす要素をちょうど要素とする構成可能集合がただ一つ存在する。
 <!--/-->
@@ -586,7 +586,7 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 <!--en-->
 The underlying set of `replElt`{.Agda} is the carved subset. It is a definable subset of the stage by `carve∈𝒟ₒ`{.Agda}, and therefore constructible by `𝒟ₒ→isL`{.Agda}.
 <!--zh-->
-`replElt`{.Agda} 的[底层]{.gloss}集合是被截取的子集。由 `carve∈𝒟ₒ`{.Agda} 它是层的可定义子集，因而由 `𝒟ₒ→isL`{.Agda} 是可构造的。
+`replElt`{.Agda} 的[底层]{.gloss}集合是被截取的子集。由 `carve∈𝒟ₒ`{.Agda} 它是[层]{.term-ref #stage}的可定义子集，因而由 `𝒟ₒ→isL`{.Agda} 是可构造的。
 <!--ja-->
 `replElt`{.Agda} の基礎集合は截り出した部分集合である。`carve∈𝒟ₒ`{.Agda} によりそれは段階の定義可能部分集合であり、したがって `𝒟ₒ→isL`{.Agda} により構成可能である。
 <!--/-->
@@ -614,7 +614,7 @@ The specification says that, for every element `z`{.Agda}, membership of `z`{.Ag
 <!--en-->
 For `fwd`{.Agda}, suppose `z`{.Agda} belongs to `replElt`{.Agda}. The carved subset lies in the stage, so `z`{.Agda} lies in `Lset σ`{.Agda}, and its presentation gives an index `m`{.Agda}. The membership moves to the presented member, `imageOut`{.Agda} gives the satisfaction there, and `⊨-transport`{.Agda} carries it back to `z`{.Agda} along the equality of underlying sets. The cover is not needed in this direction.
 <!--zh-->
-对 `fwd`{.Agda}，设 `z`{.Agda} 属于 `replElt`{.Agda}。被截取的子集含于该层，所以 `z`{.Agda} 属于 `Lset σ`{.Agda}，它的呈现给出下标 `m`{.Agda}。成员关系移到呈现元素上，`imageOut`{.Agda} 在那里给出满足，`⊨-transport`{.Agda} 再沿[底层]{.gloss}集合的等式把它带回 `z`{.Agda}。这个方向不需要覆盖。
+对 `fwd`{.Agda}，设 `z`{.Agda} 属于 `replElt`{.Agda}。被截取的子集含于该[层]{.term-ref #stage}，所以 `z`{.Agda} 属于 `Lset σ`{.Agda}，它的呈现给出下标 `m`{.Agda}。成员关系移到呈现元素上，`imageOut`{.Agda} 在那里给出满足，`⊨-transport`{.Agda} 再沿[底层]{.gloss}集合的等式把它带回 `z`{.Agda}。这个方向不需要覆盖。
 <!--ja-->
 `fwd`{.Agda} では、`z`{.Agda} が `replElt`{.Agda} に属するとする。截り出した部分集合は段階に含まれるので、`z`{.Agda} は `Lset σ`{.Agda} に属し、その提示が添字 `m`{.Agda} を与える。帰属は提示された要素に移り、`imageOut`{.Agda} がそこでの充足を与え、`⊨-transport`{.Agda} が基礎集合の等式に沿ってそれを `z`{.Agda} に戻す。この方向では被覆は要らない。
 <!--/-->
@@ -629,7 +629,7 @@ For `fwd`{.Agda}, suppose `z`{.Agda} belongs to `replElt`{.Agda}. The carved sub
 <!--en-->
 The carved subset is contained in the stage, by `carve⊆`{.Agda}.
 <!--zh-->
-被截取的子集含于该层，这是 `carve⊆`{.Agda}。
+被截取的子集含于该[层]{.term-ref #stage}，这是 `carve⊆`{.Agda}。
 <!--ja-->
 截り出した部分集合は、`carve⊆`{.Agda} により段階に含まれる。
 <!--/-->
@@ -670,7 +670,7 @@ Transporting the membership of `z`{.Agda} along the inverse of `q`{.Agda} puts t
 <!--en-->
 For `bwd`{.Agda}, suppose `z`{.Agda} satisfies `χ`{.Agda}. The cover places `z`{.Agda} in the stage, the presentation gives an index and a path, and the satisfaction moves to the presented member. Then `imageIn`{.Agda} puts that member in the carved subset, and a transport along the path returns the membership to `z`{.Agda}.
 <!--zh-->
-对 `bwd`{.Agda}，设 `z`{.Agda} 满足 `χ`{.Agda}。覆盖把 `z`{.Agda} 放入该层，呈现给出下标与路径，满足关系移到呈现元素上。然后 `imageIn`{.Agda} 把该元素放入被截取的子集，沿路径传输再把成员关系送回 `z`{.Agda}。
+对 `bwd`{.Agda}，设 `z`{.Agda} 满足 `χ`{.Agda}。覆盖把 `z`{.Agda} 放入该[层]{.term-ref #stage}，呈现给出下标与路径，满足关系移到呈现元素上。然后 `imageIn`{.Agda} 把该元素放入被截取的子集，沿路径传输再把成员关系送回 `z`{.Agda}。
 <!--ja-->
 `bwd`{.Agda} では、`z`{.Agda} が `χ`{.Agda} を満たすとする。被覆が `z`{.Agda} を段階に入れ、提示が添字とパスを与え、充足が提示された要素に移る。次に `imageIn`{.Agda} がその要素を截り出した部分集合に入れ、パスに沿った輸送が帰属を `z`{.Agda} に戻す。
 <!--/-->
@@ -684,7 +684,7 @@ For `bwd`{.Agda}, suppose `z`{.Agda} satisfies `χ`{.Agda}. The cover places `z`
 <!--en-->
 This is the one place where the cover is used: it puts `z .fst`{.Agda} in the stage.
 <!--zh-->
-这是唯一用到覆盖的地方：它把 `z .fst`{.Agda} 放入该层。
+这是唯一用到覆盖的地方：它把 `z .fst`{.Agda} 放入该[层]{.term-ref #stage}。
 <!--ja-->
 ここが被覆を使う唯一の箇所であり、被覆が `z .fst`{.Agda} を段階に入れる。
 <!--/-->
@@ -738,7 +738,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 <!--en-->
 **Lemma** (`separateAt`{.Agda}) Let `a`{.Agda} be a constructible set that lies in the stage, and `φ`{.Agda} a bounded formula with one free variable whose constants lie below `σ`{.Agda}. Then there is exactly one constructible set whose members are the elements of `a`{.Agda} satisfying `φ`{.Agda}.
 <!--zh-->
-**引理** (`separateAt`{.Agda}) 设 `a`{.Agda} 是属于该层的可构造集合，`φ`{.Agda} 是带一个自由变元、常元都在 `σ`{.Agda} 之下的有界公式。那么恰有一个可构造集合，其元素是 `a`{.Agda} 中满足 `φ`{.Agda} 的元素。
+**引理** (`separateAt`{.Agda}) 设 `a`{.Agda} 是属于该[层]{.term-ref #stage}的可构造集合，`φ`{.Agda} 是带一个自由变元、常元都在 `σ`{.Agda} 之下的有界公式。那么恰有一个可构造集合，其元素是 `a`{.Agda} 中满足 `φ`{.Agda} 的元素。
 <!--ja-->
 **補題** (`separateAt`{.Agda}) `a`{.Agda} を段階に属する構成可能集合とし、`φ`{.Agda} を、自由変数を一つもち定数がすべて `σ`{.Agda} の下にある有界な論理式とする。このとき、`a`{.Agda} の要素のうち `φ`{.Agda} を満たすものをちょうど要素とする構成可能集合がただ一つ存在する。
 <!--/-->
@@ -752,7 +752,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 <!--en-->
 **Proof** Apply `carveAt`{.Agda} to the conjunction of the membership `var zero ∈̇ con a`{.Agda} with `φ`{.Agda}. Its constants are those of `φ`{.Agda} and the constant `a`{.Agda}, which lies below `σ`{.Agda} by `fa∈σ`{.Agda}. The conjunction is bounded because a membership atom is bounded and conjunction preserves boundedness. The cover holds because a member of `a`{.Agda} lies in the stage, which is transitive.
 <!--zh-->
-**证明** 把 `carveAt`{.Agda} 作用于成员关系 `var zero ∈̇ con a`{.Agda} 与 `φ`{.Agda} 的合取。它的常元是 `φ`{.Agda} 的常元以及常元 `a`{.Agda}，后者由 `fa∈σ`{.Agda} 在 `σ`{.Agda} 之下。这个合取是有界的，因为成员关系原子是有界的，而合取保持有界性。覆盖成立，因为 `a`{.Agda} 的元素属于该层，而层是传递的。
+**证明** 把 `carveAt`{.Agda} 作用于成员关系 `var zero ∈̇ con a`{.Agda} 与 `φ`{.Agda} 的合取。它的常元是 `φ`{.Agda} 的常元以及常元 `a`{.Agda}，后者由 `fa∈σ`{.Agda} 在 `σ`{.Agda} 之下。这个合取是有界的，因为成员关系原子是有界的，而合取保持有界性。覆盖成立，因为 `a`{.Agda} 的元素属于该[层]{.term-ref #stage}，而[层]{.term-ref #stage}是传递的。
 <!--ja-->
 **証明** `carveAt`{.Agda} を、帰属 `var zero ∈̇ con a`{.Agda} と `φ`{.Agda} の連言に適用する。その定数は `φ`{.Agda} の定数と定数 `a`{.Agda} であり、`a`{.Agda} は `fa∈σ`{.Agda} により `σ`{.Agda} の下にある。帰属の原子は有界であり、連言は有界性を保つので、この連言は有界である。`a`{.Agda} の要素は段階に属し、段階は推移的なので、被覆が成り立つ。
 <!--/-->
@@ -771,9 +771,9 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 
 The lemma `separateAt`{.Agda} needs a stage `σ`{.Agda} that contains the source set and all constants of the formula. We find it by recursion on the formula. The constants of each part have stage indices, a bound of these indices is an ordinal, and certificates move to a larger index because stages increase. First the stage becomes a variable: `Below′ σ c`{.Agda} says that the underlying set of the constant `c`{.Agda} lies in `Lset σ`{.Agda}.
 <!--zh-->
-## 寻找层
+## 寻找[层]{.term-ref #stage}
 
-引理 `separateAt`{.Agda} 需要一个层 `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为层是递增的。首先让层成为变量：`Below′ σ c`{.Agda} 说常元 `c`{.Agda} 的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
+引理 `separateAt`{.Agda} 需要一个[层]{.term-ref #stage} `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为[层]{.term-ref #stage}是递增的。首先让[层]{.term-ref #stage}成为变量：`Below′ σ c`{.Agda} 说常元 `c`{.Agda} 的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
 <!--ja-->
 ## 段階を見つける
 
@@ -788,7 +788,7 @@ Below′ σ c = c .fst ∈ᵗ Lset σ
 <!--en-->
 **Lemma** (`liftTmTo`{.Agda}) If `σ ∈ᵗ β`{.Agda}, a certificate that the constants of a term lie below `σ`{.Agda} gives one for `β`{.Agda}. Stages increase along membership by `Lset-mono`{.Agda}, so every constant below `σ`{.Agda} is below `β`{.Agda}, and `BoundedTm-mono`{.Agda} transports the certificate along this implication of predicates.
 <!--zh-->
-**引理** (`liftTmTo`{.Agda}) 若 `σ ∈ᵗ β`{.Agda}，则词项的常元都在 `σ`{.Agda} 之下的证书给出一个关于 `β`{.Agda} 的证书。层沿成员关系递增，这是 `Lset-mono`{.Agda}，所以每个在 `σ`{.Agda} 之下的常元都在 `β`{.Agda} 之下，`BoundedTm-mono`{.Agda} 沿这个谓词间的蕴含传递证书。
+**引理** (`liftTmTo`{.Agda}) 若 `σ ∈ᵗ β`{.Agda}，则词项的常元都在 `σ`{.Agda} 之下的证书给出一个关于 `β`{.Agda} 的证书。[层]{.term-ref #stage}沿成员关系递增，这是 `Lset-mono`{.Agda}，所以每个在 `σ`{.Agda} 之下的常元都在 `β`{.Agda} 之下，`BoundedTm-mono`{.Agda} 沿这个谓词间的蕴含传递证书。
 <!--ja-->
 **補題** (`liftTmTo`{.Agda}) `σ ∈ᵗ β`{.Agda} なら、項の定数がすべて `σ`{.Agda} の下にあるという証明書から、`β`{.Agda} についての証明書が得られる。段階は帰属に沿って増大する (`Lset-mono`{.Agda}) ので、`σ`{.Agda} の下にある定数はすべて `β`{.Agda} の下にあり、`BoundedTm-mono`{.Agda} が述語の間のこの含意に沿って証明書を移す。
 <!--/-->
@@ -820,7 +820,7 @@ liftFoTo {σ} {β} σ∈β φ h =
 <!--en-->
 **Construction** (`mkBoundedTm`{.Agda}) Every term has a stage index `σ`{.Agda}, an ordinal, with a certificate that its constants lie below `σ`{.Agda}. A constant is bounded by its own least stage, which is an ordinal by `stage-ord`{.Agda} and contains the constant by `stage-mem`{.Agda}. A variable contains no constant, so the empty set, an ordinal by `∅-ord`{.Agda}, serves with the trivial certificate.
 <!--zh-->
-**构造** (`mkBoundedTm`{.Agda}) 每个词项都有层索引 `σ`{.Agda}，它是序数，并附有该词项的常元都在 `σ`{.Agda} 之下的证书。常元由它自己的最小层界定，这个层由 `stage-ord`{.Agda} 是序数，并由 `stage-mem`{.Agda} 含有该常元。变元不含常元，所以空集即可，它由 `∅-ord`{.Agda} 是序数，证书是平凡的。
+**构造** (`mkBoundedTm`{.Agda}) 每个词项都有层索引 `σ`{.Agda}，它是序数，并附有该词项的常元都在 `σ`{.Agda} 之下的证书。常元由它自己的最小[层]{.term-ref #stage}界定，这个[层]{.term-ref #stage}由 `stage-ord`{.Agda} 是序数，并由 `stage-mem`{.Agda} 含有该常元。变元不含常元，所以空集即可，它由 `∅-ord`{.Agda} 是序数，证书是平凡的。
 <!--ja-->
 **構成** (`mkBoundedTm`{.Agda}) すべての項は、順序数である段階の添字 `σ`{.Agda} と、その定数がすべて `σ`{.Agda} の下にあるという証明書をもつ。定数は自身の最小の段階で上界が与えられる。この段階は `stage-ord`{.Agda} により順序数であり、`stage-mem`{.Agda} によりその定数を含む。変数は定数を含まないので、`∅-ord`{.Agda} により順序数である空集合で足り、証明書は自明である。
 <!--/-->
@@ -953,7 +953,7 @@ We now combine the pieces. Given a source set and a bounded formula, we choose a
 <!--zh-->
 ## 有界分离
 
-现在把各部分合在一起。给定源集合和有界公式，我们选取同时包含源集合与公式常元的层，在该层上应用固定层上的分离。
+现在把各部分合在一起。给定源集合和有界公式，我们选取同时包含源集合与公式常元的[层]{.term-ref #stage}，在该[层]{.term-ref #stage}上应用固定[层]{.term-ref #stage}上的分离。
 
 **定理** (`separateΔ₀`{.Agda}) 对每个可构造集合 `a`{.Agda} 和带一个自由变元的每个有界公式 `φ`{.Agda}，恰有一个可构造集合，其元素是 `a`{.Agda} 中满足 `φ`{.Agda} 的元素。
 <!--ja-->
@@ -972,7 +972,7 @@ separateΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
 <!--en-->
 **Proof** We choose a stage `σ`{.Agda} above both the stage index for the constants of `φ`{.Agda} and the least stage of `a`{.Agda}, and apply `separateAt`{.Agda} at `σ`{.Agda}. The local definitions supply its hypotheses.
 <!--zh-->
-**证明** 我们选取层 `σ`{.Agda}，它高于 `φ`{.Agda} 的常元的层索引，也高于 `a`{.Agda} 的最小层，并在 `σ`{.Agda} 处应用 `separateAt`{.Agda}。下面的局部定义提供它的前提。
+**证明** 我们选取[层]{.term-ref #stage} `σ`{.Agda}，它高于 `φ`{.Agda} 的常元的层索引，也高于 `a`{.Agda} 的最小[层]{.term-ref #stage}，并在 `σ`{.Agda} 处应用 `separateAt`{.Agda}。下面的局部定义提供它的前提。
 <!--ja-->
 **証明** `φ`{.Agda} の定数の段階の添字と `a`{.Agda} の最小の段階の両方より上にある段階 `σ`{.Agda} を選び、`σ`{.Agda} で `separateAt`{.Agda} を適用する。以下の局所定義がその仮定を与える。
 <!--/-->
@@ -998,7 +998,7 @@ The constants of `φ`{.Agda} lie below the stage index that `mkBoundedFo`{.Agda}
 <!--en-->
 The constructible set `a`{.Agda} has a least stage, whose index is `sa`{.Agda}.
 <!--zh-->
-可构造集合 `a`{.Agda} 有最小层，其索引是 `sa`{.Agda}。
+可构造集合 `a`{.Agda} 有最小[层]{.term-ref #stage}，其索引是 `sa`{.Agda}。
 <!--ja-->
 構成可能集合 `a`{.Agda} には最小の段階があり、その添字が `sa`{.Agda} である。
 <!--/-->
@@ -1052,7 +1052,7 @@ The certificate for the constants of `φ`{.Agda} is lifted from the first stage 
 <!--en-->
 The set `a`{.Agda} lies in its least stage by `stage-mem`{.Agda}, and so in `Lset σ`{.Agda}, because `sa`{.Agda} lies below `σ`{.Agda}.
 <!--zh-->
-集合 `a`{.Agda} 由 `stage-mem`{.Agda} 属于它的最小层，又因为 `sa`{.Agda} 在 `σ`{.Agda} 之下，所以属于 `Lset σ`{.Agda}。
+集合 `a`{.Agda} 由 `stage-mem`{.Agda} 属于它的最小[层]{.term-ref #stage}，又因为 `sa`{.Agda} 在 `σ`{.Agda} 之下，所以属于 `Lset σ`{.Agda}。
 <!--ja-->
 集合 `a`{.Agda} は `stage-mem`{.Agda} により最小の段階に属し、`sa`{.Agda} が `σ`{.Agda} の下にあるので、`Lset σ`{.Agda} に属する。
 <!--/-->
@@ -1071,7 +1071,7 @@ Replacement for a bounded formula follows the same pattern. Here the environment
 <!--zh-->
 ## 有界替换
 
-有界公式的替换遵循同样的模式。这里 `φ`{.Agda} 的环境是 `x ∷ y ∷ []`{.Agda}，自变元在前，与 `ReplImage`{.Agda} 相同。由 `FunctionalImage`{.Agda}，像落在同一个层中。在该层内部，它由一条有界公式截出，所以有界分离适用。
+有界公式的替换遵循同样的模式。这里 `φ`{.Agda} 的环境是 `x ∷ y ∷ []`{.Agda}，自变元在前，与 `ReplImage`{.Agda} 相同。由 `FunctionalImage`{.Agda}，像落在同一个[层]{.term-ref #stage}中。在该[层]{.term-ref #stage}内部，它由一条有界公式截出，所以有界分离适用。
 
 **定理** (`replaceΔ₀`{.Agda}) 对每个可构造集合 `a`{.Agda} 和在 `a`{.Agda} 上函数性的带两个自由变元的每个有界公式 `φ`{.Agda}，恰有一个可构造集合，其元素是与 `a`{.Agda} 的某个元素相关的那些值。
 <!--ja-->
@@ -1106,7 +1106,7 @@ replaceΔ₀ a φ dφ fc =
 <!--en-->
 The module `FunctionalImage`{.Agda} is instantiated at the relation given by `φ`{.Agda}, and we open the stage index, its ordinal certificate, and the containment of every related value in the stage.
 <!--zh-->
-模块 `FunctionalImage`{.Agda} 在由 `φ`{.Agda} 给出的关系处实例化，我们打开层索引、它的序数证书，以及每个相关值都属于该层这一事实。
+模块 `FunctionalImage`{.Agda} 在由 `φ`{.Agda} 给出的关系处实例化，我们打开层索引、它的序数证书，以及每个相关值都属于该[层]{.term-ref #stage}这一事实。
 <!--ja-->
 モジュール `FunctionalImage`{.Agda} を `φ`{.Agda} が与える関係で実例化し、段階の添字、その順序数の証明書、関係するすべての値が段階に属するという事実を開く。
 <!--/-->
@@ -1132,7 +1132,7 @@ The formula `imageFo`{.Agda} has one free variable `y`{.Agda}: some member of `a
 <!--en-->
 The bounded image restricts the same description to the stage: `y`{.Agda} belongs to `Lset βimg`{.Agda} and satisfies `imageFo`{.Agda}.
 <!--zh-->
-有界的像把同一描述限制在这个层中：`y`{.Agda} 属于 `Lset βimg`{.Agda} 且满足 `imageFo`{.Agda}。
+有界的像把同一描述限制在这个[层]{.term-ref #stage}中：`y`{.Agda} 属于 `Lset βimg`{.Agda} 且满足 `imageFo`{.Agda}。
 <!--ja-->
 有界な像は同じ記述をこの段階に制限したものである。`y`{.Agda} は `Lset βimg`{.Agda} に属し、`imageFo`{.Agda} を満たす。
 <!--/-->
@@ -1177,7 +1177,7 @@ Bounded separation is `separateΔ₀`{.Agda}. A bounded formula and its source s
 <!--zh-->
 ## 小结
 
-有界分离就是 `separateΔ₀`{.Agda}。有界公式及其源集合落在同一个层之下，由改名后的公式从该层截出的子集是可构造的，绝对性说明它的元素恰是满足该公式的元素。有界替换是 `replaceΔ₀`{.Agda}。函数性关系通过 `FunctionalImage`{.Agda} 把 `a`{.Agda} 的元素送入同一个层中，再从该层中以公式「`a`{.Agda} 中有某个元素与我相关」作分离，便得到像。
+有界分离就是 `separateΔ₀`{.Agda}。有界公式及其源集合落在同一个[层]{.term-ref #stage}之下，由改名后的公式从该[层]{.term-ref #stage}截出的子集是可构造的，绝对性说明它的元素恰是满足该公式的元素。有界替换是 `replaceΔ₀`{.Agda}。函数性关系通过 `FunctionalImage`{.Agda} 把 `a`{.Agda} 的元素送入同一个[层]{.term-ref #stage}中，再从该[层]{.term-ref #stage}中以公式「`a`{.Agda} 中有某个元素与我相关」作分离，便得到像。
 <!--ja-->
 ## まとめ
 

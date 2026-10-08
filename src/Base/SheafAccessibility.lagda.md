@@ -57,7 +57,7 @@ Accessibility is a predicate on the elements of a type `A`{.Agda} with a relatio
 <!--zh-->
 ## 会粘合的可及性
 
-可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有层的结构，使一个元素的证据可以由只在某个不可反驳的假设下才有的证据粘合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的不可反驳命题所在的等级 `ℓ₀`{.Agda}。
+可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有[层]{.term-ref #sheaf}的结构，使一个元素的证据可以由只在某个不可反驳的假设下才有的证据粘合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的不可反驳命题所在的等级 `ℓ₀`{.Agda}。
 <!--ja-->
 ## 貼り合わされる到達可能性
 
@@ -91,7 +91,7 @@ The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a s
 - `sep`{.Agda} 说在不可反驳的假设下相等的两个证据相等。
 - `trunc`{.Agda} 使 `Acc♯ x`{.Agda} 成为集合，于是从它到集合的函数由它在其余构造子上的取值决定。
 
-中间三个构造子赋予 `Acc♯ x`{.Agda} 层的粘合运算及其两条规律。由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，这个类型位于 `ℓ₀`{.Agda} 之上一级。
+中间三个构造子赋予 `Acc♯ x`{.Agda} [层]{.term-ref #sheaf}的粘合运算及其两条规律。由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，这个类型位于 `ℓ₀`{.Agda} 之上一级。
 <!--ja-->
 **定義** (`Acc♯`{.Agda}) `x`{.Agda} についての到達可能性の証拠の型 `Acc♯ x`{.Agda} は、五つの構成子をもつ[高階帰納型]{.term-ref #higher-inductive-type}である。
 
@@ -134,7 +134,7 @@ Recursion defines a function on `Acc♯ x`{.Agda} by saying what it does at each
 <!--zh-->
 ## 递归与消去
 
-递归通过说明一个函数在每个构造子处做什么，来定义 `Acc♯ x`{.Agda} 上的函数。目标必须能接收粘合构造子，所以它是一族层；为了处理 `trunc`{.Agda}，它还必须是一族集合。下面的模块固定 `A`{.Agda} 上这样的一族 `Y`{.Agda}，以及递归步骤 `step`{.Agda}，后者由 `x`{.Agda} 之下所有 `y`{.Agda} 处的值算出 `x`{.Agda} 处的值。
+递归通过说明一个函数在每个构造子处做什么，来定义 `Acc♯ x`{.Agda} 上的函数。目标必须能接收粘合构造子，所以它是一族[层]{.term-ref #sheaf}；为了处理 `trunc`{.Agda}，它还必须是一族集合。下面的模块固定 `A`{.Agda} 上这样的一族 `Y`{.Agda}，以及递归步骤 `step`{.Agda}，后者由 `x`{.Agda} 之下所有 `y`{.Agda} 处的值算出 `x`{.Agda} 处的值。
 <!--ja-->
 ## 再帰と除去
 
@@ -165,7 +165,7 @@ Recursion defines a function on `Acc♯ x`{.Agda} by saying what it does at each
 <!--en-->
 **Proof** On `acc f`{.Agda}, apply `step`{.Agda} to the values of `rec`{.Agda} on the predecessors' evidence `f y r`{.Agda}. On `glue P d h`{.Agda}, glue the values `rec (h p)`{.Agda} in the sheaf `Y x`{.Agda} with `glueSheaf`{.Agda}.
 <!--zh-->
-**证明** 对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在前驱证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，用 `glueSheaf`{.Agda} 在层 `Y x`{.Agda} 中粘合各个值 `rec (h p)`{.Agda}。
+**证明** 对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在前驱证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，用 `glueSheaf`{.Agda} 在[层]{.term-ref #sheaf} `Y x`{.Agda} 中粘合各个值 `rec (h p)`{.Agda}。
 <!--ja-->
 **証明** `acc f`{.Agda} では、前者の証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、層 `Y x`{.Agda} の中で値 `rec (h p)`{.Agda} を `glueSheaf`{.Agda} によって貼り合わせる。
 <!--/-->
@@ -471,7 +471,7 @@ Recursion needs a sheaf that is a set as its target. Induction proves statements
 <!--zh-->
 ## 到零化命题的归纳
 
-递归需要一个作为集合的层来当目标。归纳证明陈述，而与粘合相容的陈述就是零化命题：只要它能从某个不可反驳的假设推出，它就成立。所以对 `Acc♯`{.Agda} 的归纳适用于每一族零化命题。
+递归需要一个作为集合的[层]{.term-ref #sheaf}来当目标。归纳证明陈述，而与粘合相容的陈述就是零化命题：只要它能从某个不可反驳的假设推出，它就成立。所以对 `Acc♯`{.Agda} 的归纳适用于每一族零化命题。
 
 **定理** (`induction`{.Agda}) 设 `wf`{.Agda} 是 `WellFounded♯`{.Agda} 的证明，且对每个 `x`{.Agda}，`Z x`{.Agda} 是零化命题。若 `Z x`{.Agda} 可由 `x`{.Agda} 之下所有 `y`{.Agda} 处的 `Z y`{.Agda} 推出，则 `Z x`{.Agda} 对每个 `x`{.Agda} 成立。
 <!--ja-->
@@ -624,7 +624,7 @@ Accessibility that glues is the higher inductive type `Acc♯`{.Agda}, and `Well
 <!--zh-->
 ## 小结
 
-会粘合的可及性是高阶归纳类型 `Acc♯`{.Agda}，`WellFounded♯`{.Agda} 要求每个元素都有它。它是命题 (`isPropAcc♯`{.Agda})，也是零化命题 (`nullAcc♯`{.Agda})，并且包含普通的可及性 (`fromAcc`{.Agda})。到作为集合的层族的递归 (`rec`{.Agda}) 满足递归方程 (`rec-eq`{.Agda})，到零化命题的归纳成立 (`induction`{.Agda})，且不存在无穷下降 (`no-descent`{.Agda})。因此，可及性可以沿不可反驳命题粘合而不失为命题，由它得到的良基性保留了普通概念的递归、归纳与下降论证。
+会粘合的可及性是高阶归纳类型 `Acc♯`{.Agda}，`WellFounded♯`{.Agda} 要求每个元素都有它。它是命题 (`isPropAcc♯`{.Agda})，也是零化命题 (`nullAcc♯`{.Agda})，并且包含普通的可及性 (`fromAcc`{.Agda})。到作为集合的[层]{.term-ref #sheaf}族的递归 (`rec`{.Agda}) 满足递归方程 (`rec-eq`{.Agda})，到零化命题的归纳成立 (`induction`{.Agda})，且不存在无穷下降 (`no-descent`{.Agda})。因此，可及性可以沿不可反驳命题粘合而不失为命题，由它得到的良基性保留了普通概念的递归、归纳与下降论证。
 <!--ja-->
 ## まとめ
 

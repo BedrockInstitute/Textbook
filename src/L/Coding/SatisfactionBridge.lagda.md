@@ -185,7 +185,7 @@ An inner assignment `δ : Vec DB.SM n`{.Agda} stores, at every position, a set t
 <!--zh-->
 ## 把内部赋值编码为环境
 
-内部赋值 `δ : Vec DB.SM n`{.Agda} 在每个位置存放一个集合及其成员关系证明，而被编码的环境是层级中的单个集合，即赋值的图，如环境一章所述。本节从前者过渡到后者，并记下后面的归纳所要用到的等式。
+内部赋值 `δ : Vec DB.SM n`{.Agda} 在每个位置存放一个集合及其成员关系证明，而被编码的环境是[层级]{.term-ref #hierarchy}中的单个集合，即赋值的图，如环境一章所述。本节从前者过渡到后者，并记下后面的归纳所要用到的等式。
 
 **构造** (`values`{.Agda} `graph`{.Agda})
 

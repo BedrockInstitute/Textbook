@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that, for an ordinal that contains the empty set and is closed under successors, every finite von Neumann numeral lies in the stage of the constructible hierarchy indexed by that ordinal. The argument is first carried out for any monotone family of stages (`BoundOver`{.Agda}) and then specialized to the constructible hierarchy, where `numeralL`{.Agda} gives the numerals of the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：对于包含空集且对后继封闭的序数，每个有穷冯·诺伊曼数码都属于可构造层级中以该序数为索引的层。论证先对任意单调的层族进行 (`BoundOver`{.Agda})，再特化到可构造层级，其中 `numeralL`{.Agda} 给出模型中的数码。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：对于包含空集且对后继封闭的序数，每个有穷冯·诺伊曼数码都属于可构造层级中以该序数为索引的[层]{.term-ref #stage}。论证先对任意单调的[层]{.term-ref #stage}族进行 (`BoundOver`{.Agda})，再特化到可构造层级，其中 `numeralL`{.Agda} 给出模型中的数码。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、空集合を含み後者演算について閉じた順序数に対して、すべての有限なフォン・ノイマン数項が、その順序数で添字づけられた構成可能階層の段階に属することを証明する。議論はまず任意の単調な段階の族について行い (`BoundOver`{.Agda})、その後に構成可能階層へ特殊化する。そこでは `numeralL`{.Agda} がモデルの数項を与える。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -43,9 +43,9 @@ open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc 
 
 The bounds proved here are memberships of numerals in stages, so we first fix how membership is written. The structure `𝒮ᵥ`{.Agda} gives the hierarchy `V♯`{.Agda} a membership relation whose truth values are null propositions. Opening the structure names its carrier `S`{.Agda}. Viewing its truth values through `sheafTruth V♯`{.Agda} gives the relation `_∈ᵗ_`{.Agda}, where `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x`{.Agda} belongs to `y`{.Agda}.
 <!--zh-->
-## 层级中的成员关系
+## [层级]{.term-ref #hierarchy}中的成员关系
 
-本章证明的界都是数码属于某一层，所以先固定成员关系的写法。结构 `𝒮ᵥ`{.Agda} 为层级 `V♯`{.Agda} 提供取值于零化命题的成员关系。打开该结构就得到它的载体 `S`{.Agda}。经 `sheafTruth V♯`{.Agda} 来看它的真值，就得到关系 `_∈ᵗ_`{.Agda}，其中 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值的底层类型。
+本章证明的界都是数码属于某一[层]{.term-ref #stage}，所以先固定成员关系的写法。结构 `𝒮ᵥ`{.Agda} 为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 提供取值于零化命题的成员关系。打开该结构就得到它的载体 `S`{.Agda}。经 `sheafTruth V♯`{.Agda} 来看它的真值，就得到关系 `_∈ᵗ_`{.Agda}，其中 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值的底层类型。
 <!--ja-->
 ## 階層における帰属関係
 
@@ -64,11 +64,11 @@ Let `lam`{.Agda} be an ordinal that contains `∅`{.Agda} and is closed under su
 
 The module below fixes the family `T`{.Agda} and the two properties. The first, `T-mono`{.Agda}, says that if `β ∈ᵗ α`{.Agda}, every member of `T β`{.Agda} is a member of `T α`{.Agda}. The second, `T-ord`{.Agda}, says that an ordinal `δ`{.Agda} belongs to `T (sucV δ)`{.Agda}. The remaining parameters describe the index: a set `lam`{.Agda}, a certificate `ordλ`{.Agda} that it is an ordinal, its closure `succλ`{.Agda} under `sucV`{.Agda}, and the membership `∅∈λ`{.Agda}. The two lemmas below do not consume `ordλ`{.Agda}; it is carried for the instances that need it.
 <!--zh-->
-## 单调层族的界
+## 单调[层]{.term-ref #stage}族的界
 
-设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的层族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从指标走到层：数码是序数，所以它属于以自身后继为指标的层；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
+设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的[层]{.term-ref #stage}族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从指标走到[层]{.term-ref #stage}：数码是序数，所以它属于以自身后继为指标的[层]{.term-ref #stage}；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
 
-下面的模块固定层族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它是序数的证书 `ordλ`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理并不消耗 `ordλ`{.Agda}；保留它是为了需要它的实例。
+下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它是序数的证书 `ordλ`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理并不消耗 `ordλ`{.Agda}；保留它是为了需要它的实例。
 <!--ja-->
 ## 単調な段階の族に対する上界
 
@@ -119,7 +119,7 @@ module BoundOver
 <!--en-->
 **Lemma** (`#∈Tλ`{.Agda}) Every numeral belongs to the stage `T lam`{.Agda}.
 <!--zh-->
-**引理** (`#∈Tλ`{.Agda}) 每个数码都属于层 `T lam`{.Agda}。
+**引理** (`#∈Tλ`{.Agda}) 每个数码都属于[层]{.term-ref #stage} `T lam`{.Agda}。
 <!--ja-->
 **補題** (`#∈Tλ`{.Agda}) どの数項も段階 `T lam`{.Agda} に属する。
 <!--/-->
@@ -151,7 +151,7 @@ The constructible stages `Lset`{.Agda} are monotone along membership of indices 
 <!--zh-->
 ## 可构造层级中的数码
 
-可构造层 `Lset`{.Agda} 沿指标的成员关系单调 (`Lset-mono`{.Agda})，并且每个序数都属于以其后继为指标的层 (`ord∈Lset-suc`{.Agda})。这恰是对 `T`{.Agda} 所要求的两条性质，所以一般的界适用于可构造层级。下面的模块对指标取与 `BoundOver`{.Agda} 相同的假设，并把层族实例化为 `Lset`{.Agda}。随后它对模型自身提供的数码 `numeralL k`{.Agda} 陈述结论。
+可构造[层]{.term-ref #stage} `Lset`{.Agda} 沿指标的成员关系单调 (`Lset-mono`{.Agda})，并且每个序数都属于以其后继为指标的[层]{.term-ref #stage} (`ord∈Lset-suc`{.Agda})。这恰是对 `T`{.Agda} 所要求的两条性质，所以一般的界适用于可构造层级。下面的模块对指标取与 `BoundOver`{.Agda} 相同的假设，并把[层]{.term-ref #stage}族实例化为 `Lset`{.Agda}。随后它对模型自身提供的数码 `numeralL k`{.Agda} 陈述结论。
 <!--ja-->
 ## 構成可能階層における数項
 
@@ -171,7 +171,7 @@ module Bound (lam : S) (ordλ : IsOrd lam)
 <!--en-->
 Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-suc`{.Agda}, with the index data passed through unchanged, makes `#∈λ`{.Agda} and `#∈Tλ`{.Agda} available for the stage `Lset lam`{.Agda}. The opening is public, so the bound is exported with the module.
 <!--zh-->
-在 `Lset`{.Agda}、`Lset-mono`{.Agda} 和 `ord∈Lset-suc`{.Agda} 处打开 `BoundOver`{.Agda}，并把指标数据原样传入，就得到 `#∈λ`{.Agda} 与 `#∈Tλ`{.Agda} 在层 `Lset lam`{.Agda} 上的版本。这个打开是公开的，所以界随模块一并导出。
+在 `Lset`{.Agda}、`Lset-mono`{.Agda} 和 `ord∈Lset-suc`{.Agda} 处打开 `BoundOver`{.Agda}，并把指标数据原样传入，就得到 `#∈λ`{.Agda} 与 `#∈Tλ`{.Agda} 在[层]{.term-ref #stage} `Lset lam`{.Agda} 上的版本。这个打开是公开的，所以界随模块一并导出。
 <!--ja-->
 `BoundOver`{.Agda} を `Lset`{.Agda}、`Lset-mono`{.Agda}、`ord∈Lset-suc`{.Agda} で開き、添字のデータをそのまま渡すと、`#∈λ`{.Agda} と `#∈Tλ`{.Agda} が段階 `Lset lam`{.Agda} について使えるようになる。この開き方は公開なので、上界はモジュールとともに公開される。
 <!--/-->
@@ -183,7 +183,7 @@ Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-
 <!--en-->
 **Lemma** (`num∈λ`{.Agda}) The underlying set of every model numeral `numeralL k`{.Agda} belongs to the stage `Lset lam`{.Agda}.
 <!--zh-->
-**引理** (`num∈λ`{.Agda}) 每个模型数码 `numeralL k`{.Agda} 的[底层]{.gloss}集合都属于层 `Lset lam`{.Agda}。
+**引理** (`num∈λ`{.Agda}) 每个模型数码 `numeralL k`{.Agda} 的[底层]{.gloss}集合都属于[层]{.term-ref #stage} `Lset lam`{.Agda}。
 <!--ja-->
 **補題** (`num∈λ`{.Agda}) モデルの数項 `numeralL k`{.Agda} の基礎となる集合はすべて段階 `Lset lam`{.Agda} に属する。
 <!--/-->

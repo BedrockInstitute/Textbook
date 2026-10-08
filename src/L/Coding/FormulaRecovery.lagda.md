@@ -61,7 +61,7 @@ Because the formula cannot be chosen from the key, the conclusion is stated unde
 
 对码的递归被交给一个键的集合。集合对子码封闭，所以任何成员的直接部分的键也是成员；集合又是良构的，所以每个成员都具有十种构造子形状之一。到这里还没有任何东西说明这样的成员是某个公式的键。原则上，成员可能是载荷为杂项的键，而形状谓词只看过一重的深度。本章表明，封闭性与良构性合在一起就排除了这种情形。每个成员都是所选常元字母表上某个公式的键，公式通过逐个构造子地下降到各部分而恢复。
 
-因为公式不能从键中选出，结论用层化存在量化陈述：公式仅仅存在。公式通过它们在模型 `L` 中的键来读取，层级中的成员关系写作 `_∈ᵗ_`{.Agda}。
+因为公式不能从键中选出，结论用层化存在量化陈述：公式仅仅存在。公式通过它们在模型 `L` 中的键来读取，[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 復元が求めるもの
 
@@ -117,7 +117,7 @@ keyOf n x = prʟ (numeralL n) x
 <!--en-->
 **Lemma** (`keyOf-fst`{.Agda}) The underlying set of the key is `pr (# n) (x .fst)`{.Agda}. The pair `prʟ`{.Agda} of the model projects to the pair `pr`{.Agda} of the hierarchy by `prʟ-fst`{.Agda}, and `numeralL-fst`{.Agda} identifies the first component with the ambient numeral.
 <!--zh-->
-**引理** (`keyOf-fst`{.Agda}) 键的[底层]{.gloss}集合是 `pr (# n) (x .fst)`{.Agda}。模型的有序对 `prʟ`{.Agda} 经 `prʟ-fst`{.Agda} 投影为层级的有序对 `pr`{.Agda}，而 `numeralL-fst`{.Agda} 把第一分量等同于周遭数码。
+**引理** (`keyOf-fst`{.Agda}) 键的[底层]{.gloss}集合是 `pr (# n) (x .fst)`{.Agda}。模型的有序对 `prʟ`{.Agda} 经 `prʟ-fst`{.Agda} 投影为[层级]{.term-ref #hierarchy}的有序对 `pr`{.Agda}，而 `numeralL-fst`{.Agda} 把第一分量等同于周遭数码。
 <!--ja-->
 **補題** (`keyOf-fst`{.Agda}) 鍵の基礎となる集合は `pr (# n) (x .fst)`{.Agda} である。モデルの順序対 `prʟ`{.Agda} は `prʟ-fst`{.Agda} により階層の順序対 `pr`{.Agda} に射影され、`numeralL-fst`{.Agda} が第一成分を周囲の数項と同一視する。
 <!--/-->
@@ -130,7 +130,7 @@ keyOf-fst n x = prʟ-fst (numeralL n) x ∙ cong₂ pr (numeralL-fst n) refl
 <!--en-->
 **Definition** (`Coded`{.Agda}) For an alphabet, that is, a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, a set `x`{.Agda} is coded at arity `n`{.Agda} when it merely is the code of a formula over `K`{.Agda} in `n`{.Agda} variables. The code of a formula `φ`{.Agda} is `⌜ mapFo f φ ⌝`{.Agda}, the constants being sent into the hierarchy by `f`{.Agda}. The existence is a sheaf existential, so no formula is selected.
 <!--zh-->
-**定义** (`Coded`{.Agda}) 对一个字母表，即带有到层级的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入层级。这里的存在是层化存在量化，所以并不选出某个公式。
+**定义** (`Coded`{.Agda}) 对一个字母表，即带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入[层级]{.term-ref #hierarchy}。这里的存在是层化存在量化，所以并不选出某个公式。
 <!--ja-->
 **定義** (`Coded`{.Agda}) アルファベット、すなわち階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} について、集合 `x`{.Agda} がアリティ `n`{.Agda} で符号化されているとは、それが `n`{.Agda} 個の変数をもつ `K`{.Agda} 上の論理式の符号に単になっていることをいう。論理式 `φ`{.Agda} の符号は `⌜ mapFo f φ ⌝`{.Agda} で、定数は `f`{.Agda} によって階層へ送られる。この存在は層化存在量化なので、論理式は選ばれない。
 <!--/-->

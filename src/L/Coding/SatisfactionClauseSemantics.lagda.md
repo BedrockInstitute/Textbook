@@ -67,7 +67,7 @@ Two facts about the natural numbers are needed to tell the tags 0 and 1 of term 
 <!--zh-->
 ## 读取被满足的公式
 
-描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干层以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
+描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
 
 要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。别名 `E`{.Agda} 指向有序对表达式的模块。
 <!--ja-->
@@ -87,7 +87,7 @@ module E = CodingExpressions.PairExpression
 <!--en-->
 The elements of `S`{.Agda} are sets of the hierarchy with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. A formula speaks of elements of `S`{.Agda}, whereas the facts it expresses are about their underlying sets `x .fst`{.Agda}, so every reader ends with a statement about projected sets.
 <!--zh-->
-`S`{.Agda} 的元素是层级中的集合连同可构造性的证明，`x ∈ᵗ y`{.Agda} 是层级中成员关系的底层类型。公式谈论 `S`{.Agda} 的元素，而它所表达的事实是关于元素的[底层]{.gloss}集合 `x .fst`{.Agda} 的，所以每个读取引理都以关于投影后集合的陈述结束。
+`S`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同可构造性的证明，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}中成员关系的底层类型。公式谈论 `S`{.Agda} 的元素，而它所表达的事实是关于元素的[底层]{.gloss}集合 `x .fst`{.Agda} 的，所以每个读取引理都以关于投影后集合的陈述结束。
 <!--ja-->
 `S`{.Agda} の要素は構成可能性の証明を伴う階層の集合であり、`x ∈ᵗ y`{.Agda} は階層での帰属関係の基礎型である。論理式は `S`{.Agda} の要素について語るが、それが表す事実は基礎となる集合 `x .fst`{.Agda} についてのものなので、どの読み取り補題も射影された集合についての主張で終わる。
 <!--/-->

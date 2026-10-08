@@ -73,7 +73,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--en-->
 **Definition** (`nn`{.Agda}) The length slot is filled by a numeral, and the numeral must itself be an element of the constructible universe. The helper `nn j`{.Agda} forms it: the numeral `# j`{.Agda} of the hierarchy paired with the proof `numL j`{.Agda} that it is constructible. The helper is private.
 <!--zh-->
-**定义** (`nn`{.Agda}) 长度槽位由数码填入，而数码本身必须是可构造宇宙的元素。辅助函数 `nn j`{.Agda} 构成它：层级的数码 `# j`{.Agda} 连同它可构造的证明 `numL j`{.Agda}。该辅助函数是私有的。
+**定义** (`nn`{.Agda}) 长度槽位由数码填入，而数码本身必须是可构造宇宙的元素。辅助函数 `nn j`{.Agda} 构成它：[层级]{.term-ref #hierarchy}的数码 `# j`{.Agda} 连同它可构造的证明 `numL j`{.Agda}。该辅助函数是私有的。
 <!--ja-->
 **定義** (`nn`{.Agda}) 長さのスロットは数項で満たされ、その数項自身が構成可能宇宙の要素でなければならない。補助関数 `nn j`{.Agda} がそれを作る。階層の数項 `# j`{.Agda} と、それが構成可能であるという証明 `numL j`{.Agda} の組である。補助関数は非公開である。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter supplies two tools for counting infinite constructible stages: a coded injection of the limit stage `Lω`{.Agda} into the natural numbers of the constructible universe (`limit-stage-counted`{.Agda}), and a way to lift a coded injection to the sets of finite sequences over its domain and codomain (`seq-map`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为计数无穷可构造层提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章为计数无穷可构造[层]{.term-ref #stage}提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、無限な構成可能段階を数えるための二つの道具を与える。極限段階 `Lω`{.Agda} から構成可能宇宙の自然数への符号化された単射 (`limit-stage-counted`{.Agda}) と、符号化された単射をその定義域と値域の上の有限列の集合へ持ち上げる方法 (`seq-map`{.Agda}) である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

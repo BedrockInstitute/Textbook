@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为每个可构造集合指定包含它的最小层的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一层这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个可构造集合指定包含它的最小[层]{.term-ref #stage}的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一[层]{.term-ref #stage}这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -48,7 +48,7 @@ A constructible set appears in the stages from some index on. To name its stage 
 <!--zh-->
 ## 最小序数
 
-可构造集合从某个索引起出现在各层中。要命名它的层，需要一个最小序数，而各层的存在只是一个层化存在量化，不能被打开以产生数据。两个事实消除了这一障碍。取值于零化命题、有小副本、且被某个序数满足的序数性质，必有一个满足它的最小序数；而最小序数是唯一的，所以可以通过限定摹状词把它作为数据取回。
+可构造集合从某个索引起出现在各[层]{.term-ref #stage}中。要命名它的[层]{.term-ref #stage}，需要一个最小序数，而各[层]{.term-ref #stage}的存在只是一个层化存在量化，不能被打开以产生数据。两个事实消除了这一障碍。取值于零化命题、有小副本、且被某个序数满足的序数性质，必有一个满足它的最小序数；而最小序数是唯一的，所以可以通过限定摹状词把它作为数据取回。
 <!--ja-->
 ## 最小の順序数
 
@@ -58,7 +58,7 @@ A constructible set appears in the stages from some index on. To name its stage 
 <!--en-->
 As in the previous chapters, we work in the hierarchy with its structure `𝒮ᵥ`{.Agda}, write `x ∈ᵗ y`{.Agda} for the membership type, and decide propositions with small copies by `byCasesˢ`{.Agda}. A small copy of the property is therefore a hypothesis of the existence theorems below; membership in a stage has one with no assumption (`∈-small`{.Agda}), and a chapter that needs a least ordinal for an unbounded property supplies the copy from null resizing.
 <!--zh-->
-与前面各章一样，我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；属于某一层这一性质无需任何假设就有小副本 (`∈-small`{.Agda})，而需要无界性质之最小序数的章节则由零化命题降级提供副本。
+与前面各章一样，我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；属于某一[层]{.term-ref #stage}这一性质无需任何假设就有小副本 (`∈-small`{.Agda})，而需要无界性质之最小序数的章节则由零化命题降级提供副本。
 <!--ja-->
 これまでの章と同様に、累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書き、小さな複製をもつ命題を `byCasesˢ`{.Agda} で判定する。したがって性質の小さな複製は、以下の存在定理の仮定である。段階への所属は仮定なしに複製をもち (`∈-small`{.Agda})、有界でない性質の最小の順序数を必要とする章は、零化命題リサイズから複製を与える。
 <!--/-->
@@ -317,7 +317,7 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 <!--en-->
 **Theorem** (`leastOrd`{.Agda}) If `P`{.Agda} has small copies and some ordinal satisfies `P`{.Agda}, in the sense of the sheaf existential, then there is a least ordinal for `P`{.Agda}, as data. The existence part is `leastOrdBelow`{.Agda}, eliminated into the null proposition `∥ LeastOrd ∥♯ₚ[ ℓ ]`{.Agda}. Since `Least`{.Agda} is null and `least-unique`{.Agda} holds, `extract`{.Agda} turns that sheaf existential into an element of `LeastOrd`{.Agda}, because the hierarchy is a sheaf.
 <!--zh-->
-**定理** (`leastOrd`{.Agda}) 若 `P`{.Agda} 有小副本，且在层化存在量化的意义下某个序数满足 `P`{.Agda}，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。存在性部分是 `leastOrdBelow`{.Agda}，被消去到零化命题 `∥ LeastOrd ∥♯ₚ[ ℓ ]`{.Agda} 中。由于 `Least`{.Agda} 是零化的且 `least-unique`{.Agda} 成立，又因累积层级是层，`extract`{.Agda} 把这个层化存在量化变成 `LeastOrd`{.Agda} 的一个元素。
+**定理** (`leastOrd`{.Agda}) 若 `P`{.Agda} 有小副本，且在层化存在量化的意义下某个序数满足 `P`{.Agda}，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。存在性部分是 `leastOrdBelow`{.Agda}，被消去到零化命题 `∥ LeastOrd ∥♯ₚ[ ℓ ]`{.Agda} 中。由于 `Least`{.Agda} 是零化的且 `least-unique`{.Agda} 成立，又因累积层级是[层]{.term-ref #sheaf}，`extract`{.Agda} 把这个层化存在量化变成 `LeastOrd`{.Agda} 的一个元素。
 <!--ja-->
 **定理** (`leastOrd`{.Agda}) `P`{.Agda} が小さな複製をもち、層化存在量化の意味である順序数が `P`{.Agda} を満たすなら、`P`{.Agda} について最小の順序数がデータとして存在する。存在の部分は `leastOrdBelow`{.Agda} であり、零化命題 `∥ LeastOrd ∥♯ₚ[ ℓ ]`{.Agda} へ除去される。`Least`{.Agda} は零化的で `least-unique`{.Agda} が成り立ち、累積階層は層なので、`extract`{.Agda} がこの層化存在量化を `LeastOrd`{.Agda} の元に変える。
 <!--/-->
@@ -337,9 +337,9 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 
 A set `x`{.Agda} is constructible when it lies in some stage with an ordinal index, as a sheaf existential. We apply the previous section to the property `x ∈ˢ Lset σ`{.Agda} of `σ`{.Agda}, whose values are null propositions.
 <!--zh-->
-## 可构造集合的层
+## 可构造集合的[层]{.term-ref #stage}
 
-集合 `x`{.Agda} 是可构造的，当且仅当它以层化存在量化的方式落在某个以序数为索引的层中。我们把上一节用于 `σ`{.Agda} 的性质 `x ∈ˢ Lset σ`{.Agda}，它取值于零化命题。
+集合 `x`{.Agda} 是可构造的，当且仅当它以层化存在量化的方式落在某个以序数为索引的[层]{.term-ref #stage}中。我们把上一节用于 `σ`{.Agda} 的性质 `x ∈ˢ Lset σ`{.Agda}，它取值于零化命题。
 <!--ja-->
 ## 構成可能集合の段階
 
@@ -391,7 +391,7 @@ opaque
 <!--en-->
 **Lemma** (`stage-mem`{.Agda}) The set `x`{.Agda} belongs to the stage at its stage index. This is the second component.
 <!--zh-->
-**引理** (`stage-mem`{.Agda}) 集合 `x`{.Agda} 属于其层索引处的层。这是第二个分量。
+**引理** (`stage-mem`{.Agda}) 集合 `x`{.Agda} 属于其层索引处的[层]{.term-ref #stage}。这是第二个分量。
 <!--ja-->
 **補題** (`stage-mem`{.Agda}) 集合 `x`{.Agda} は、その段階の添字における段階に属する。これは第二成分である。
 <!--/-->
@@ -404,7 +404,7 @@ opaque
 <!--en-->
 **Lemma** (`stage-earliest`{.Agda}) No ordinal below the stage index of `x`{.Agda} has `x`{.Agda} in its stage. This is the third component, the leastness.
 <!--zh-->
-**引理** (`stage-earliest`{.Agda}) `x`{.Agda} 的层索引之下没有任何序数的层含有 `x`{.Agda}。这是第三个分量，即最小性。
+**引理** (`stage-earliest`{.Agda}) `x`{.Agda} 的层索引之下没有任何序数的[层]{.term-ref #stage}含有 `x`{.Agda}。这是第三个分量，即最小性。
 <!--ja-->
 **補題** (`stage-earliest`{.Agda}) `x`{.Agda} の段階の添字より下のどの順序数の段階にも、`x`{.Agda} は属さない。これは第三成分、すなわち最小性である。
 <!--/-->
@@ -422,7 +422,7 @@ A property of ordinals with null values and small copies, satisfied by some ordi
 <!--zh-->
 ## 小结
 
-取值于零化命题、有小副本、且被某个序数满足的序数性质，有一个最小序数 (`leastOrd`{.Agda})。它是唯一的 (`least-unique`{.Agda})，于是限定摹状词能把它作为数据从层化存在量化中取回。应用于各层，这给每个可构造集合 `x`{.Agda} 一个层索引 `stage x p`{.Agda}：它是序数 (`stage-ord`{.Agda})，其层含有 `x`{.Agda} (`stage-mem`{.Agda})，并且是这样的序数中最早的 (`stage-earliest`{.Agda})。
+取值于零化命题、有小副本、且被某个序数满足的序数性质，有一个最小序数 (`leastOrd`{.Agda})。它是唯一的 (`least-unique`{.Agda})，于是限定摹状词能把它作为数据从层化存在量化中取回。应用于各[层]{.term-ref #stage}，这给每个可构造集合 `x`{.Agda} 一个层索引 `stage x p`{.Agda}：它是序数 (`stage-ord`{.Agda})，其[层]{.term-ref #stage}含有 `x`{.Agda} (`stage-mem`{.Agda})，并且是这样的序数中最早的 (`stage-earliest`{.Agda})。
 <!--ja-->
 ## まとめ
 

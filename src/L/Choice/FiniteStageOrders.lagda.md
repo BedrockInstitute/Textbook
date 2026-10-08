@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the [limit stage]{.term-intro #limit-stage} (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成[极限层]{.term-intro #limit-stage}上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的[层]{.term-ref #stage}都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的[层]{.term-ref #stage}上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把[层]{.term-ref #stage}的编号与这条局部的序合成[极限层]{.term-intro #limit-stage}上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、[極限段階]{.term-intro #limit-stage}上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -86,7 +86,7 @@ A stage is finite here when all its members can be listed in a finite sequence, 
 <!--zh-->
 ## 清单
 
-当一个层的全部元素都可以列入一个有限序列 (允许重复) 时，我们说这个层在此是有限的。这样的列表称为清单 (tally)。重复无妨，定义既不要求所列的集合互异，也不要求集合的相等可判定。这一较弱的概念就是本章所需要的全部，并且它在由一个层过渡到下一层时保持不变。
+当一个[层]{.term-ref #stage}的全部元素都可以列入一个有限序列 (允许重复) 时，我们说这个[层]{.term-ref #stage}在此是有限的。这样的列表称为清单 (tally)。重复无妨，定义既不要求所列的集合互异，也不要求集合的相等可判定。这一较弱的概念就是本章所需要的全部，并且它在由一个[层]{.term-ref #stage}过渡到下一[层]{.term-ref #stage}时保持不变。
 
 **定义** (`Tally`{.Agda}) 集合 `A`{.Agda} 的清单是一个记录类型。字段 `size`{.Agda} 是清单的长度，`item`{.Agda} 给每个位置 `i : Fin size`{.Agda} 指定一个集合 `item i`{.Agda}。
 <!--ja-->
@@ -631,7 +631,7 @@ decisions n Q = finChoice n (λ i → Dec′ ⟨ Q i ⟩) (λ i → excluded-mid
 <!--en-->
 The stage after `σ`{.Agda} is the set `𝒟ₒ (Lset σ)`{.Agda} of definable subsets of the stage `Lset σ`{.Agda}, by `Lset-suc`{.Agda}. If `Lset σ`{.Agda} has a tally, so does this set. A definable subset of a stage is a subset of it, and a subset of a listed set is determined by which listed items it contains, that is, by a mask. Conversely, the finite set spanned by the items that a mask keeps is a definable subset of the stage. The submodule `PowerStep`{.Agda} fixes an ordinal `σ`{.Agda} and a tally `t`{.Agda} of `Lset σ`{.Agda} and carries out this step.
 <!--zh-->
-由 `Lset-suc`{.Agda}，`σ`{.Agda} 的下一层就是层 `Lset σ`{.Agda} 的可定义子集的集合 `𝒟ₒ (Lset σ)`{.Agda}。若 `Lset σ`{.Agda} 有清单，则这个集合也有。层的可定义子集是该层的子集，而所列集合的子集由它含有哪些所列条目决定，也就是由一个掩码决定。反过来，一个掩码保留的条目所张成的有限集是该层的可定义子集。子模块 `PowerStep`{.Agda} 固定序数 `σ`{.Agda} 和 `Lset σ`{.Agda} 的清单 `t`{.Agda}，并完成这一步。
+由 `Lset-suc`{.Agda}，`σ`{.Agda} 的下一[层]{.term-ref #stage}就是[层]{.term-ref #stage} `Lset σ`{.Agda} 的可定义子集的集合 `𝒟ₒ (Lset σ)`{.Agda}。若 `Lset σ`{.Agda} 有清单，则这个集合也有。[层]{.term-ref #stage}的可定义子集是该[层]{.term-ref #stage}的子集，而所列集合的子集由它含有哪些所列条目决定，也就是由一个掩码决定。反过来，一个掩码保留的条目所张成的有限集是该[层]{.term-ref #stage}的可定义子集。子模块 `PowerStep`{.Agda} 固定序数 `σ`{.Agda} 和 `Lset σ`{.Agda} 的清单 `t`{.Agda}，并完成这一步。
 <!--ja-->
 `Lset-suc`{.Agda} により、`σ`{.Agda} の次の段階は段階 `Lset σ`{.Agda} の定義可能部分集合の集合 `𝒟ₒ (Lset σ)`{.Agda} である。`Lset σ`{.Agda} が tally をもつなら、この集合ももつ。段階の定義可能部分集合はその段階の部分集合であり、挙げた集合の部分集合は、挙げた項目のどれを含むか、すなわちマスクで決まる。逆に、マスクが残す項目の張る有限集合は、その段階の定義可能部分集合である。部分モジュール `PowerStep`{.Agda} は順序数 `σ`{.Agda} と `Lset σ`{.Agda} の tally `t`{.Agda} を固定し、この歩みを実行する。
 <!--/-->
@@ -647,7 +647,7 @@ module PowerStep (σ : S) (oσ : IsOrd σ) (t : Tally (Lset σ)) where
 <!--en-->
 Inside the module, the fields of the tally `t`{.Agda} are in scope. The lemma `finSet∈𝒟ₒ`{.Agda} says that the finite set spanned by a family of names of members of the stage is a definable subset of that stage. The set `finSet n h`{.Agda} is the set whose members are the `h i`{.Agda}, and a name is an index in the small presentation `⟪ Lset σ ⟫`{.Agda} of the stage, which `⟪ Lset σ ⟫↪`{.Agda} reads back as a set.
 <!--zh-->
-在模块内部，清单 `t`{.Agda} 的字段都在作用域中。引理 `finSet∈𝒟ₒ`{.Agda} 说，由该层成员的名字族所张成的有限集是该层的可定义子集。集合 `finSet n h`{.Agda} 的元素恰是各个 `h i`{.Agda}，而名字是该层的小呈现 `⟪ Lset σ ⟫`{.Agda} 中的索引，`⟪ Lset σ ⟫↪`{.Agda} 把它读回成一个集合。
+在模块内部，清单 `t`{.Agda} 的字段都在作用域中。引理 `finSet∈𝒟ₒ`{.Agda} 说，由该[层]{.term-ref #stage}成员的名字族所张成的有限集是该[层]{.term-ref #stage}的可定义子集。集合 `finSet n h`{.Agda} 的元素恰是各个 `h i`{.Agda}，而名字是该[层]{.term-ref #stage}的小呈现 `⟪ Lset σ ⟫`{.Agda} 中的索引，`⟪ Lset σ ⟫↪`{.Agda} 把它读回成一个集合。
 <!--ja-->
 モジュールの内部では、tally `t`{.Agda} のフィールドが使える。補題 `finSet∈𝒟ₒ`{.Agda} は、段階の元の名前の族が張る有限集合がその段階の定義可能部分集合であることを述べる。集合 `finSet n h`{.Agda} の要素はちょうど各 `h i`{.Agda} であり、名前とは段階の小さな提示 `⟪ Lset σ ⟫`{.Agda} の添字で、`⟪ Lset σ ⟫↪`{.Agda} がそれを集合として読み戻す。
 <!--/-->
@@ -665,7 +665,7 @@ Inside the module, the fields of the tally `t`{.Agda} are in scope. The lemma `f
 <!--zh-->
 **构造** (`index`{.Agda} `index-eq`{.Agda})
 
-- `index`{.Agda} 是所列条目 `item i`{.Agda} 在该层呈现中的名字。它由证书 `inside i`{.Agda} 经 `∈-asFiber`{.Agda} 得到，后者把一个成员关系证明变成一个名字连同一条路径。
+- `index`{.Agda} 是所列条目 `item i`{.Agda} 在该[层]{.term-ref #stage}呈现中的名字。它由证书 `inside i`{.Agda} 经 `∈-asFiber`{.Agda} 得到，后者把一个成员关系证明变成一个名字连同一条路径。
 - `index-eq`{.Agda} 就是这条路径，从名字读回的集合通向 `item i`{.Agda}。这个等同是路径而不是判断相等，所以后面的步骤要沿着它传输。
 <!--ja-->
 **構成** (`index`{.Agda} `index-eq`{.Agda})
@@ -710,7 +710,7 @@ Inside the module, the fields of the tally `t`{.Agda} are in scope. The lemma `f
 <!--en-->
 **Lemma** (`part-def`{.Agda}) Every set spanned by a mask is a definable subset of the stage. This is `finSet∈𝒟ₒ`{.Agda} applied to the kept names, and it supplies the field `inside`{.Agda} of the tally we are building.
 <!--zh-->
-**引理** (`part-def`{.Agda}) 每个由掩码张成的集合都是该层的可定义子集。这就是把 `finSet∈𝒟ₒ`{.Agda} 用于被保留的名字，它给出我们正在构造的清单的字段 `inside`{.Agda}。
+**引理** (`part-def`{.Agda}) 每个由掩码张成的集合都是该[层]{.term-ref #stage}的可定义子集。这就是把 `finSet∈𝒟ₒ`{.Agda} 用于被保留的名字，它给出我们正在构造的清单的字段 `inside`{.Agda}。
 <!--ja-->
 **補題** (`part-def`{.Agda}) マスクの張るすべての集合は、その段階の定義可能部分集合である。これは残された名前に `finSet∈𝒟ₒ`{.Agda} を適用したもので、作ろうとしている tally のフィールド `inside`{.Agda} を与える。
 <!--/-->
@@ -841,7 +841,7 @@ It remains to recover a given definable subset from its mask. Fix a set `x`{.Agd
 <!--en-->
 **Lemma** (`part-mask`{.Agda}) If `x`{.Agda} is a definable subset of the stage, the set spanned by the mask of the decisions is `x`{.Agda} itself. By extensionality it suffices to compare members, and the two inclusions are proved separately.
 <!--zh-->
-**引理** (`part-mask`{.Agda}) 若 `x`{.Agda} 是该层的可定义子集，则由各判定所成的掩码张成的集合就是 `x`{.Agda} 本身。由外延性，只需比较成员，两个包含关系分别证明。
+**引理** (`part-mask`{.Agda}) 若 `x`{.Agda} 是该[层]{.term-ref #stage}的可定义子集，则由各判定所成的掩码张成的集合就是 `x`{.Agda} 本身。由外延性，只需比较成员，两个包含关系分别证明。
 <!--ja-->
 **補題** (`part-mask`{.Agda}) `x`{.Agda} がその段階の定義可能部分集合なら、判定のマスクが張る集合は `x`{.Agda} 自身である。外延性により要素を比べればよく、二つの包含を別々に証明する。
 <!--/-->
@@ -883,7 +883,7 @@ For the converse, suppose that `y`{.Agda} belongs to `x`{.Agda}.
 <!--en-->
 Since `x`{.Agda} is a definable subset of the stage, `𝒟ₒ∋⊆`{.Agda} puts `y`{.Agda} in the stage, and the covering field `onto`{.Agda} gives, in the sheaf existential, a position `i`{.Agda} with `item i ≡ y`{.Agda}. The goal is again null, so `rec♯`{.Agda} applies. The item `item i`{.Agda} belongs to `x`{.Agda} by transport, hence `toBool-true`{.Agda} makes the bit at `i`{.Agda} equal to `true`{.Agda}, `part-mem`{.Agda} puts `item i`{.Agda} in the spanned set, and a last transport along `item i ≡ y`{.Agda} reaches `y`{.Agda}.
 <!--zh-->
-因为 `x`{.Agda} 是该层的可定义子集，`𝒟ₒ∋⊆`{.Agda} 使 `y`{.Agda} 属于该层，覆盖字段 `onto`{.Agda} 便在层化存在量化之中给出位置 `i`{.Agda}，满足 `item i ≡ y`{.Agda}。目标仍是零化的，所以 `rec♯`{.Agda} 适用。经传输可知 `item i`{.Agda} 属于 `x`{.Agda}，于是 `toBool-true`{.Agda} 使位置 `i`{.Agda} 的比特等于 `true`{.Agda}，`part-mem`{.Agda} 把 `item i`{.Agda} 放进张成的集合，最后沿 `item i ≡ y`{.Agda} 传输到 `y`{.Agda}。
+因为 `x`{.Agda} 是该[层]{.term-ref #stage}的可定义子集，`𝒟ₒ∋⊆`{.Agda} 使 `y`{.Agda} 属于该[层]{.term-ref #stage}，覆盖字段 `onto`{.Agda} 便在层化存在量化之中给出位置 `i`{.Agda}，满足 `item i ≡ y`{.Agda}。目标仍是零化的，所以 `rec♯`{.Agda} 适用。经传输可知 `item i`{.Agda} 属于 `x`{.Agda}，于是 `toBool-true`{.Agda} 使位置 `i`{.Agda} 的比特等于 `true`{.Agda}，`part-mem`{.Agda} 把 `item i`{.Agda} 放进张成的集合，最后沿 `item i ≡ y`{.Agda} 传输到 `y`{.Agda}。
 <!--ja-->
 `x`{.Agda} はその段階の定義可能部分集合なので、`𝒟ₒ∋⊆`{.Agda} が `y`{.Agda} をその段階に入れ、被覆のフィールド `onto`{.Agda} が層化存在量化の中に `item i ≡ y`{.Agda} となる位置 `i`{.Agda} を与える。ゴールはここでも零化命題なので `rec♯`{.Agda} が使える。輸送により `item i`{.Agda} は `x`{.Agda} に属し、よって `toBool-true`{.Agda} が位置 `i`{.Agda} のビットを `true`{.Agda} にし、`part-mem`{.Agda} が `item i`{.Agda} を張られた集合に入れ、最後に `item i ≡ y`{.Agda} に沿って輸送すると `y`{.Agda} に届く。
 <!--/-->
@@ -902,7 +902,7 @@ Since `x`{.Agda} is a definable subset of the stage, `𝒟ₒ∋⊆`{.Agda} puts
 <!--en-->
 **Construction** (`powerTally`{.Agda}) The tally of the definable subsets of the stage has one entry for each mask: its size is `maskCount size`{.Agda}, and its entry at the index `j`{.Agda} is the set `part (maskAt size j)`{.Agda} spanned by the mask that `j`{.Agda} reads.
 <!--zh-->
-**构造** (`powerTally`{.Agda}) 该层的可定义子集的清单，对每个掩码有一个条目：它的长度是 `maskCount size`{.Agda}，它在索引 `j`{.Agda} 处的条目是由 `j`{.Agda} 读出的掩码所张成的集合 `part (maskAt size j)`{.Agda}。
+**构造** (`powerTally`{.Agda}) 该[层]{.term-ref #stage}的可定义子集的清单，对每个掩码有一个条目：它的长度是 `maskCount size`{.Agda}，它在索引 `j`{.Agda} 处的条目是由 `j`{.Agda} 读出的掩码所张成的集合 `part (maskAt size j)`{.Agda}。
 <!--ja-->
 **構成** (`powerTally`{.Agda}) その段階の定義可能部分集合の tally は、マスクごとに一つの項目をもつ。長さは `maskCount size`{.Agda} であり、添字 `j`{.Agda} での項目は、`j`{.Agda} が読むマスクの張る集合 `part (maskAt size j)`{.Agda} である。
 <!--/-->
@@ -1410,7 +1410,7 @@ Tri♯ R x y = ∥ Tri ⟨ R x y ⟩ (x ≡ y) ⟨ R y x ⟩ ∥♯ₚ[ ℓ ]
 <!--en-->
 Transitivity and trichotomy of `precedes R A`{.Agda} do need assumptions on the base order `R`{.Agda}, and they need different ones. The submodule `Difference`{.Agda} takes three. The hypotheses `baseTri`{.Agda} and `baseTrans`{.Agda} say that `R`{.Agda} is trichotomous and transitive on the members of `A`{.Agda}. The hypothesis `baseLeast`{.Agda} is the least-element principle: from a property of members of `A`{.Agda} that is inhabited in the sheaf existential, it returns, in the sheaf existential, a member satisfying it with no smaller member of `A`{.Agda} satisfying it. In the tower these hypotheses are supplied by the stage below.
 <!--zh-->
-`precedes R A`{.Agda} 的传递性与三分律确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一层提供。
+`precedes R A`{.Agda} 的传递性与三分律确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一[层]{.term-ref #stage}提供。
 <!--ja-->
 `precedes R A`{.Agda} の推移性と三分律には、基底の順序 `R`{.Agda} についての仮定が実際に必要であり、必要な仮定は二つで異なる。部分モジュール `Difference`{.Agda} は三つの仮定を取る。仮定 `baseTri`{.Agda} と `baseTrans`{.Agda} は、`R`{.Agda} が `A`{.Agda} の要素上で三分的かつ推移的であることを述べる。仮定 `baseLeast`{.Agda} は最小要素の原理である。層化存在量化の中で居住されている `A`{.Agda} の要素の性質に対し、層化存在量化の中で、それを満たし、それを満たすより小さい `A`{.Agda} の要素が存在しない要素を返す。塔では、これらの仮定は一つ下の段階が供給する。
 <!--/-->
@@ -1751,9 +1751,9 @@ The finite stages are the stages `Lset (# n)`{.Agda} indexed by numerals. We def
 <!--zh-->
 ## [有限层]{.term-intro #finite-stage}
 
-有限层是以数码为索引的层 `Lset (# n)`{.Agda}。我们对 `n`{.Agda} 递归地在集合上定义序 `before n`{.Agda}，并用同一个递归证明它给层 `n`{.Agda} 定序。零层是空的，其中没有什么先于什么。层 `suc n`{.Agda} 的序是在层 `n`{.Agda} 之上的最早分歧，以下一层的序 `before n`{.Agda} 作为基序。递归携带一份清单、三分律和传递性，不携带别的。非自反性在每一层都成立，无需归纳，良基性则在每一层由有限搜索重新导出。
+有限层是以数码为索引的[层]{.term-ref #stage} `Lset (# n)`{.Agda}。我们对 `n`{.Agda} 递归地在集合上定义序 `before n`{.Agda}，并用同一个递归证明它给[层]{.term-ref #stage} `n`{.Agda} 定序。零[层]{.term-ref #stage}是空的，其中没有什么先于什么。[层]{.term-ref #stage} `suc n`{.Agda} 的序是在[层]{.term-ref #stage} `n`{.Agda} 之上的最早分歧，以下一[层]{.term-ref #stage}的序 `before n`{.Agda} 作为基序。递归携带一份清单、三分律和传递性，不携带别的。非自反性在每一[层]{.term-ref #stage}都成立，无需归纳，良基性则在每一[层]{.term-ref #stage}由有限搜索重新导出。
 
-**定义** (`Tri-map`{.Agda}) 辅助函数 `Tri-map`{.Agda} 在三向比较的每个可能性中各用一个函数。它将把关于两个集合证得的三分律转换成关于一个层的两个点的三分律，这两个点另外还带有成员关系证明。
+**定义** (`Tri-map`{.Agda}) 辅助函数 `Tri-map`{.Agda} 在三向比较的每个可能性中各用一个函数。它将把关于两个集合证得的三分律转换成关于一个[层]{.term-ref #stage}的两个点的三分律，这两个点另外还带有成员关系证明。
 <!--ja-->
 ## [有限段階]{.term-intro #finite-stage}
 
@@ -1786,7 +1786,7 @@ Tri-map f g h (gt c) = gt (h c)
 <!--en-->
 **Definition** (`finiteStage`{.Agda}) The finite stage with index `n`{.Agda} is the stage of the numeral `# n`{.Agda}.
 <!--zh-->
-**定义** (`finiteStage`{.Agda}) 指标为 `n`{.Agda} 的有限层，就是数码 `# n`{.Agda} 的层。
+**定义** (`finiteStage`{.Agda}) 指标为 `n`{.Agda} 的有限层，就是数码 `# n`{.Agda} 的[层]{.term-ref #stage}。
 <!--ja-->
 **定義** (`finiteStage`{.Agda}) 添字 `n`{.Agda} の有限段階とは、数項 `# n`{.Agda} の段階のことである。
 <!--/-->
@@ -1799,7 +1799,7 @@ finiteStage n = Lset (# n)
 <!--en-->
 **Definition** (`before`{.Agda}) The relation `before n`{.Agda} is defined by recursion on `n`{.Agda}. At zero it is falsity, so no pair of sets is related. At a successor it is `precedes`{.Agda} over the previous stage: the base set along which membership is compared is the stage `n`{.Agda} itself, and the base order along which the earliest disagreement is sought is `before n`{.Agda}, the relation constructed one step below.
 <!--zh-->
-**定义** (`before`{.Agda}) 关系 `before n`{.Agda} 对 `n`{.Agda} 递归定义。在零处它是假，所以没有任何一对集合相关。在后继处它是前一层之上的 `precedes`{.Agda}：比较成员关系所沿的基集是层 `n`{.Agda} 本身，寻找最早分歧所沿的基序是 `before n`{.Agda}，即低一步所构造的关系。
+**定义** (`before`{.Agda}) 关系 `before n`{.Agda} 对 `n`{.Agda} 递归定义。在零处它是假，所以没有任何一对集合相关。在后继处它是前一[层]{.term-ref #stage}之上的 `precedes`{.Agda}：比较成员关系所沿的基集是[层]{.term-ref #stage} `n`{.Agda} 本身，寻找最早分歧所沿的基序是 `before n`{.Agda}，即低一步所构造的关系。
 <!--ja-->
 **定義** (`before`{.Agda}) 関係 `before n`{.Agda} は `n`{.Agda} についての再帰で定義される。零では偽であり、どの集合の組も関係しない。後者では前の段階の上の `precedes`{.Agda} である。所属を比べる基底の集合は段階 `n`{.Agda} 自身であり、最初の相違を探す基底の順序は一つ下で構成した関係 `before n`{.Agda} である。
 <!--/-->
@@ -1813,7 +1813,7 @@ before (suc n) = precedes (before n) (finiteStage n)
 <!--en-->
 **Fact** (`nullBefore`{.Agda}) The relation `before n`{.Agda} is a null proposition at every stage. At zero it is falsity, which is null by `null⊥`{.Agda}, and at a successor it is `precedes`{.Agda}, null by `nullPrecedes`{.Agda}.
 <!--zh-->
-**事实** (`nullBefore`{.Agda}) 关系 `before n`{.Agda} 在每一层都是零化命题。在零处它是假，由 `null⊥`{.Agda} 知为零化的；在后继处它是 `precedes`{.Agda}，由 `nullPrecedes`{.Agda} 知为零化的。
+**事实** (`nullBefore`{.Agda}) 关系 `before n`{.Agda} 在每一[层]{.term-ref #stage}都是零化命题。在零处它是假，由 `null⊥`{.Agda} 知为零化的；在后继处它是 `precedes`{.Agda}，由 `nullPrecedes`{.Agda} 知为零化的。
 <!--ja-->
 **事実** (`nullBefore`{.Agda}) 関係 `before n`{.Agda} はどの段階でも零化命題である。零では偽であり `null⊥`{.Agda} によって零化命題、後者では `precedes`{.Agda} であり `nullPrecedes`{.Agda} によって零化命題である。
 <!--/-->
@@ -1827,7 +1827,7 @@ nullBefore (suc n) x y = nullPrecedes (before n) (finiteStage n) x y
 <!--en-->
 **Lemma** (`before-irrefl`{.Agda}) The relation `before n`{.Agda} is irreflexive at every stage, and the proof needs no induction. At zero the hypothesis is a proof of falsity, which `⊥*-rec`{.Agda} eliminates. At a successor it is exactly `precedes-irrefl`{.Agda}, which was proved without hypotheses on the base order.
 <!--zh-->
-**引理** (`before-irrefl`{.Agda}) 关系 `before n`{.Agda} 在每一层都是非自反的，证明不需要归纳。在零处，假设是假的一个证明，由 `⊥*-rec`{.Agda} 消去。在后继处，它恰是 `precedes-irrefl`{.Agda}，后者的证明没有对基序作任何假设。
+**引理** (`before-irrefl`{.Agda}) 关系 `before n`{.Agda} 在每一[层]{.term-ref #stage}都是非自反的，证明不需要归纳。在零处，假设是假的一个证明，由 `⊥*-rec`{.Agda} 消去。在后继处，它恰是 `precedes-irrefl`{.Agda}，后者的证明没有对基序作任何假设。
 <!--ja-->
 **補題** (`before-irrefl`{.Agda}) 関係 `before n`{.Agda} はどの段階でも非反射的であり、証明に帰納法は要らない。零では仮定が偽の証明であり、`⊥*-rec`{.Agda} が除去する。後者ではちょうど `precedes-irrefl`{.Agda} であり、これは基底の順序への仮定なしに証明されている。
 <!--/-->
@@ -1841,7 +1841,7 @@ before-irrefl (suc n) x h = precedes-irrefl (before n) (finiteStage n) x h
 <!--en-->
 **Lemma** (`zero-empty`{.Agda}) The stage zero has no members. By `Lset-out`{.Agda}, a membership in `Lset (# zero)`{.Agda} gives, in the sheaf existential, a member of the numeral zero, which is impossible by `∅-empty`{.Agda}. The goal is the empty type, which is null, so the sheaf existential can be eliminated.
 <!--zh-->
-**引理** (`zero-empty`{.Agda}) 零层没有成员。由 `Lset-out`{.Agda}，`Lset (# zero)`{.Agda} 中的一个成员关系在层化存在量化之中给出数码零的一个成员，这由 `∅-empty`{.Agda} 知不可能。目标是空类型，它是零化的，所以可以消去层化存在量化。
+**引理** (`zero-empty`{.Agda}) 零[层]{.term-ref #stage}没有成员。由 `Lset-out`{.Agda}，`Lset (# zero)`{.Agda} 中的一个成员关系在层化存在量化之中给出数码零的一个成员，这由 `∅-empty`{.Agda} 知不可能。目标是空类型，它是零化的，所以可以消去层化存在量化。
 <!--ja-->
 **補題** (`zero-empty`{.Agda}) 段階零には要素がない。`Lset-out`{.Agda} により、`Lset (# zero)`{.Agda} への所属は層化存在量化の中で数項零の要素を与えるが、これは `∅-empty`{.Agda} によって不可能である。ゴールは空型で零化命題なので、層化存在量化を除去できる。
 <!--/-->
@@ -1862,7 +1862,7 @@ Membership is a proposition, so two points with the same underlying set are equa
 <!--zh-->
 **构造** (`Point`{.Agda} `Below`{.Agda})
 
-- `Point`{.Agda} 是一个层的点所成的类型：一个集合连同它属于 `finiteStage n`{.Agda} 的证明。搜索机制在类型上工作，所以需要把点作成一个类型。
+- `Point`{.Agda} 是一个[层]{.term-ref #stage}的点所成的类型：一个集合连同它属于 `finiteStage n`{.Agda} 的证明。搜索机制在类型上工作，所以需要把点作成一个类型。
 - `Below`{.Agda} 是在两个点的[底层]{.gloss}集合处读取的关系 `before n`{.Agda}。
 
 成员关系是命题，所以[底层]{.gloss}集合相同的两个点相等。正是这一事实使我们能在关于集合的陈述与关于点的陈述之间往返。
@@ -1886,7 +1886,7 @@ Below n a b = ⟨ before n (a .fst) (b .fst) ⟩
 <!--en-->
 **Definition** (`StageOrder`{.Agda}) The record `StageOrder n`{.Agda} holds exactly the facts that the recursion carries from the stage `n`{.Agda} to the next. The field `tally`{.Agda} is a tally of the stage. The field `tri`{.Agda} is trichotomy of `before n`{.Agda} for members of the stage. The field `trans`{.Agda} is transitivity of `before n`{.Agda}, for arbitrary sets. Irreflexivity is not carried, because it holds uniformly, and well-foundedness is recovered from the tally whenever the order is used.
 <!--zh-->
-**定义** (`StageOrder`{.Agda}) 记录 `StageOrder n`{.Agda} 恰好包含递归把层 `n`{.Agda} 传到下一层所携带的那些事实。字段 `tally`{.Agda} 是该层的清单。字段 `tri`{.Agda} 是 `before n`{.Agda} 对该层成员的三分律。字段 `trans`{.Agda} 是 `before n`{.Agda} 对任意集合的传递性。非自反性不必携带，因为它一律成立；良基性则在使用这个序时由清单恢复。
+**定义** (`StageOrder`{.Agda}) 记录 `StageOrder n`{.Agda} 恰好包含递归把[层]{.term-ref #stage} `n`{.Agda} 传到下一[层]{.term-ref #stage}所携带的那些事实。字段 `tally`{.Agda} 是该[层]{.term-ref #stage}的清单。字段 `tri`{.Agda} 是 `before n`{.Agda} 对该[层]{.term-ref #stage}成员的三分律。字段 `trans`{.Agda} 是 `before n`{.Agda} 对任意集合的传递性。非自反性不必携带，因为它一律成立；良基性则在使用这个序时由清单恢复。
 <!--ja-->
 **定義** (`StageOrder`{.Agda}) レコード `StageOrder n`{.Agda} は、再帰が段階 `n`{.Agda} から次の段階へ運ぶ事実だけを保持する。フィールド `tally`{.Agda} は段階の tally であり、`tri`{.Agda} は段階の要素についての `before n`{.Agda} の三分律、`trans`{.Agda} は任意の集合についての `before n`{.Agda} の推移性である。非反射性は一様に成り立つので運ばない。整礎性は、この順序を使うときに tally から回復する。
 <!--/-->
@@ -1902,7 +1902,7 @@ record StageOrder (n : ℕ) : Type (ℓ-suc ℓ) where
 <!--en-->
 The submodule `Ordered`{.Agda} consumes this data at one stage and derives its consequences: trichotomy and covering for points, then the least-element principle and well-foundedness from the finite search.
 <!--zh-->
-子模块 `Ordered`{.Agda} 在一个层上使用这份数据，并导出其推论：点的三分律与覆盖性，然后由有限搜索得到最小元原理和良基性。
+子模块 `Ordered`{.Agda} 在一个[层]{.term-ref #stage}上使用这份数据，并导出其推论：点的三分律与覆盖性，然后由有限搜索得到最小元原理和良基性。
 <!--ja-->
 部分モジュール `Ordered`{.Agda} は一つの段階でこのデータを用い、その帰結を導く。点についての三分律と被覆、続いて有限探索からの最小要素の原理と整礎性である。
 <!--/-->
@@ -1971,7 +1971,7 @@ Opening the data `r`{.Agda} makes its fields available and re-exports them, and 
 <!--en-->
 For the points of the stage we now have a trichotomous relation, irreflexivity and transitivity, together with a covering list. These are exactly the parameters of the module `Search`{.Agda}, so we open it at the relation `Below n`{.Agda}, and then open `Over`{.Agda} at the list `points`{.Agda} and its covering `covers`{.Agda}. The results `least`{.Agda} and `wellFounded`{.Agda} for the type of points are thereby available and re-exported.
 <!--zh-->
-对该层的点，我们现在有一个三歧的关系、非自反性与传递性，还有一份覆盖的清单。这恰是模块 `Search`{.Agda} 的参数，所以我们在关系 `Below n`{.Agda} 处打开它，再在清单 `points`{.Agda} 及其覆盖性 `covers`{.Agda} 处打开 `Over`{.Agda}。关于点的类型的 `least`{.Agda} 与 `wellFounded`{.Agda} 因而可用，并被重新导出。
+对该[层]{.term-ref #stage}的点，我们现在有一个三歧的关系、非自反性与传递性，还有一份覆盖的清单。这恰是模块 `Search`{.Agda} 的参数，所以我们在关系 `Below n`{.Agda} 处打开它，再在清单 `points`{.Agda} 及其覆盖性 `covers`{.Agda} 处打开 `Over`{.Agda}。关于点的类型的 `least`{.Agda} 与 `wellFounded`{.Agda} 因而可用，并被重新导出。
 <!--ja-->
 段階の点について、三分的な関係、非反射性、推移性、そして被覆する一覧がそろった。これらはちょうどモジュール `Search`{.Agda} の引数なので、関係 `Below n`{.Agda} でそれを開き、次に一覧 `points`{.Agda} とその被覆 `covers`{.Agda} で `Over`{.Agda} を開く。これで点の型についての `least`{.Agda} と `wellFounded`{.Agda} が使え、再エクスポートされる。
 <!--/-->
@@ -1985,7 +1985,7 @@ For the points of the stage we now have a trichotomous relation, irreflexivity a
 <!--en-->
 **Lemma** (`leastMem`{.Agda}) The least-element principle in the form the next stage needs, stated about sets. If a property `P`{.Agda} of sets is inhabited by a member of the stage, in the sheaf existential, then in the sheaf existential there is a member `m`{.Agda} of the stage that satisfies it, with no member of the stage below `m`{.Agda} for `before n`{.Agda} satisfying it.
 <!--zh-->
-**引理** (`leastMem`{.Agda}) 下一层所需形式的最小元原理，对集合陈述。若集合的性质 `P`{.Agda} 在层化存在量化之中被该层的某个成员居住，则在层化存在量化之中存在该层的一个成员 `m`{.Agda}，它满足 `P`{.Agda}，且该层中按 `before n`{.Agda} 在 `m`{.Agda} 之下的成员都不满足 `P`{.Agda}。
+**引理** (`leastMem`{.Agda}) 下一[层]{.term-ref #stage}所需形式的最小元原理，对集合陈述。若集合的性质 `P`{.Agda} 在层化存在量化之中被该[层]{.term-ref #stage}的某个成员居住，则在层化存在量化之中存在该[层]{.term-ref #stage}的一个成员 `m`{.Agda}，它满足 `P`{.Agda}，且该[层]{.term-ref #stage}中按 `before n`{.Agda} 在 `m`{.Agda} 之下的成员都不满足 `P`{.Agda}。
 <!--ja-->
 **補題** (`leastMem`{.Agda}) 次の段階が必要とする形での最小要素の原理で、集合について述べる。集合の性質 `P`{.Agda} が、層化存在量化の中で段階の要素によって居住されているなら、層化存在量化の中に、`P`{.Agda} を満たす段階の要素 `m`{.Agda} で、`before n`{.Agda} に関して `m`{.Agda} より下にある段階の要素が `P`{.Agda} を満たさないものが存在する。
 <!--/-->
@@ -2030,7 +2030,7 @@ stageOrder 0 = record { tally = empty ; tri = triZero ; trans = transZero }
 <!--en-->
 The tally `empty`{.Agda} of the empty stage has size zero.
 <!--zh-->
-空层的清单 `empty`{.Agda} 的长度为零。
+空[层]{.term-ref #stage}的清单 `empty`{.Agda} 的长度为零。
 <!--ja-->
 空の段階の tally `empty`{.Agda} は長さ零である。
 <!--/-->
@@ -2042,7 +2042,7 @@ The tally `empty`{.Agda} of the empty stage has size zero.
 <!--en-->
 The fields `item`{.Agda} and `inside`{.Agda} are given by absurd patterns, because `Fin zero`{.Agda} has no positions. The covering field is vacuous: a member of the stage zero is impossible by `zero-empty`{.Agda}, and from it any conclusion follows.
 <!--zh-->
-字段 `item`{.Agda} 与 `inside`{.Agda} 由荒谬模式给出，因为 `Fin zero`{.Agda} 没有位置。覆盖字段是空洞成立的：零层的成员由 `zero-empty`{.Agda} 知不可能，由它可以推出任何结论。
+字段 `item`{.Agda} 与 `inside`{.Agda} 由荒谬模式给出，因为 `Fin zero`{.Agda} 没有位置。覆盖字段是空洞成立的：零[层]{.term-ref #stage}的成员由 `zero-empty`{.Agda} 知不可能，由它可以推出任何结论。
 <!--ja-->
 フィールド `item`{.Agda} と `inside`{.Agda} は不条理パターンで与えられる。`Fin zero`{.Agda} には位置がないからである。被覆のフィールドは空虚に成り立つ。段階零の要素は `zero-empty`{.Agda} によって不可能であり、そこからどんな結論も従う。
 <!--/-->
@@ -2058,7 +2058,7 @@ The fields `item`{.Agda} and `inside`{.Agda} are given by absurd patterns, becau
 <!--en-->
 The two order laws at stage zero are vacuous as well. Trichotomy receives a membership proof for `x`{.Agda} in the empty stage, which `zero-empty`{.Agda} refutes. Transitivity receives a hypothesis in `before zero`{.Agda}, which is falsity, and `⊥*-rec`{.Agda} eliminates it.
 <!--zh-->
-零层上的两条序定律同样是空洞的。三分律接收到 `x`{.Agda} 属于空层的成员关系证明，被 `zero-empty`{.Agda} 反驳。传递性接收到 `before zero`{.Agda} 中的一个假设，而它是假，由 `⊥*-rec`{.Agda} 消去。
+零[层]{.term-ref #stage}上的两条序定律同样是空洞的。三分律接收到 `x`{.Agda} 属于空[层]{.term-ref #stage}的成员关系证明，被 `zero-empty`{.Agda} 反驳。传递性接收到 `before zero`{.Agda} 中的一个假设，而它是假，由 `⊥*-rec`{.Agda} 消去。
 <!--ja-->
 段階零での二つの順序の法則も空虚である。三分律が受け取るのは空の段階への `x`{.Agda} の所属の証明であり、`zero-empty`{.Agda} がそれを反駁する。推移性が受け取るのは `before zero`{.Agda} の仮定で、これは偽であり、`⊥*-rec`{.Agda} が除去する。
 <!--/-->
@@ -2073,7 +2073,7 @@ The two order laws at stage zero are vacuous as well. Trichotomy receives a memb
 <!--en-->
 At a successor, the data are built from the stage below, using three modules in the `where` block.
 <!--zh-->
-在后继处，数据由下一层构造，用到 `where` 块中的三个模块。
+在后继处，数据由下一[层]{.term-ref #stage}构造，用到 `where` 块中的三个模块。
 <!--ja-->
 後者では、データは一つ下の段階から作られ、`where` ブロックの三つのモジュールを使う。
 <!--/-->
@@ -2086,7 +2086,7 @@ stageOrder (suc n) = record { tally = raised ; tri = triSuc ; trans = transSuc }
 <!--en-->
 The module `Prev`{.Agda} applies `Ordered`{.Agda} to the data of the stage `n`{.Agda}. The module `Diff`{.Agda} is the earliest disagreement over the stage `n`{.Agda} with base order `before n`{.Agda}, and its three parameters are exactly what `Prev`{.Agda} provides: trichotomy, transitivity and the least-element principle. The module `Power`{.Agda} is the power step at the numeral `n`{.Agda}, applied to the tally of the stage `n`{.Agda}.
 <!--zh-->
-模块 `Prev`{.Agda} 把 `Ordered`{.Agda} 应用于层 `n`{.Agda} 的数据。模块 `Diff`{.Agda} 是层 `n`{.Agda} 之上以 `before n`{.Agda} 为基序的最早分歧，它的三个参数恰是 `Prev`{.Agda} 所提供的：三分律、传递性与最小元原理。模块 `Power`{.Agda} 是数码 `n`{.Agda} 处的幂集一步，作用于层 `n`{.Agda} 的清单。
+模块 `Prev`{.Agda} 把 `Ordered`{.Agda} 应用于[层]{.term-ref #stage} `n`{.Agda} 的数据。模块 `Diff`{.Agda} 是[层]{.term-ref #stage} `n`{.Agda} 之上以 `before n`{.Agda} 为基序的最早分歧，它的三个参数恰是 `Prev`{.Agda} 所提供的：三分律、传递性与最小元原理。模块 `Power`{.Agda} 是数码 `n`{.Agda} 处的幂集一步，作用于[层]{.term-ref #stage} `n`{.Agda} 的清单。
 <!--ja-->
 モジュール `Prev`{.Agda} は `Ordered`{.Agda} を段階 `n`{.Agda} のデータに適用する。モジュール `Diff`{.Agda} は段階 `n`{.Agda} の上の、基底の順序を `before n`{.Agda} とする最初の相違であり、その三つの引数は `Prev`{.Agda} が提供するもの、すなわち三分律、推移性、最小要素の原理にちょうど一致する。モジュール `Power`{.Agda} は数項 `n`{.Agda} での冪集合の一歩で、段階 `n`{.Agda} の tally に適用される。
 <!--/-->
@@ -2100,7 +2100,7 @@ The module `Prev`{.Agda} applies `Ordered`{.Agda} to the data of the stage `n`{.
 <!--en-->
 The identification `step`{.Agda} is `Lset-suc`{.Agda}: the stage after `n`{.Agda} is the set of definable subsets of the stage `n`{.Agda}. It is used only to move membership certificates between the two descriptions of the same stage.
 <!--zh-->
-等同 `step`{.Agda} 就是 `Lset-suc`{.Agda}：`n`{.Agda} 的下一层是层 `n`{.Agda} 的可定义子集的集合。它只用来在同一个层的两种描述之间移动成员关系证书。
+等同 `step`{.Agda} 就是 `Lset-suc`{.Agda}：`n`{.Agda} 的下一[层]{.term-ref #stage}是[层]{.term-ref #stage} `n`{.Agda} 的可定义子集的集合。它只用来在同一个[层]{.term-ref #stage}的两种描述之间移动成员关系证书。
 <!--ja-->
 同一視 `step`{.Agda} は `Lset-suc`{.Agda} であり、`n`{.Agda} の次の段階は段階 `n`{.Agda} の定義可能部分集合の集合である。これは同じ段階の二つの記述の間で所属の証明書を移すためにだけ使う。
 <!--/-->
@@ -2113,7 +2113,7 @@ The identification `step`{.Agda} is `Lset-suc`{.Agda}: the stage after `n`{.Agda
 <!--en-->
 **Construction** (`raised`{.Agda}) The tally of the stage `suc n`{.Agda} keeps the size and the items of the power tally, so it lists the same definable subsets.
 <!--zh-->
-**构造** (`raised`{.Agda}) 层 `suc n`{.Agda} 的清单保持幂集清单的长度和条目，因此列出的是同一批可定义子集。
+**构造** (`raised`{.Agda}) [层]{.term-ref #stage} `suc n`{.Agda} 的清单保持幂集清单的长度和条目，因此列出的是同一批可定义子集。
 <!--ja-->
 **構成** (`raised`{.Agda}) 段階 `suc n`{.Agda} の tally は冪集合の tally の長さと項目を保つので、同じ定義可能部分集合を挙げる。
 <!--/-->
@@ -2125,7 +2125,7 @@ The identification `step`{.Agda} is `Lset-suc`{.Agda}: the stage after `n`{.Agda
 <!--en-->
 Only the places where membership is read change. The field `inside`{.Agda} transports each certificate along the reverse of `step`{.Agda}, and the field `onto`{.Agda} transports a membership in the stage forward along `step`{.Agda} before calling the covering of the power tally.
 <!--zh-->
-改变的只是读取成员关系的地方。字段 `inside`{.Agda} 沿 `step`{.Agda} 的逆传输每个证书，字段 `onto`{.Agda} 在调用幂集清单的覆盖性之前，先沿 `step`{.Agda} 把该层的成员关系向前传输。
+改变的只是读取成员关系的地方。字段 `inside`{.Agda} 沿 `step`{.Agda} 的逆传输每个证书，字段 `onto`{.Agda} 在调用幂集清单的覆盖性之前，先沿 `step`{.Agda} 把该[层]{.term-ref #stage}的成员关系向前传输。
 <!--ja-->
 変わるのは所属を読む場所だけである。フィールド `inside`{.Agda} は各証明書を `step`{.Agda} の逆に沿って輸送し、フィールド `onto`{.Agda} は、冪集合の tally の被覆を呼ぶ前に、段階への所属を `step`{.Agda} に沿って前向きに輸送する。
 <!--/-->
@@ -2141,7 +2141,7 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 **Fact** (`members`{.Agda}) A member of the stage `suc n`{.Agda} is a definable subset of the stage `n`{.Agda}, hence a subset of it. This is `𝒟ₒ∋⊆`{.Agda}, after transporting the membership along `step`{.Agda}, and it gives the inclusion hypotheses that `precedes-tri`{.Agda} asks for.
 <!--zh-->
-**事实** (`members`{.Agda}) 层 `suc n`{.Agda} 的成员是层 `n`{.Agda} 的可定义子集，因而是它的子集。这就是沿 `step`{.Agda} 传输成员关系之后的 `𝒟ₒ∋⊆`{.Agda}，它给出 `precedes-tri`{.Agda} 所要求的包含假设。
+**事实** (`members`{.Agda}) [层]{.term-ref #stage} `suc n`{.Agda} 的成员是[层]{.term-ref #stage} `n`{.Agda} 的可定义子集，因而是它的子集。这就是沿 `step`{.Agda} 传输成员关系之后的 `𝒟ₒ∋⊆`{.Agda}，它给出 `precedes-tri`{.Agda} 所要求的包含假设。
 <!--ja-->
 **事実** (`members`{.Agda}) 段階 `suc n`{.Agda} の要素は段階 `n`{.Agda} の定義可能部分集合であり、したがってその部分集合である。これは所属を `step`{.Agda} に沿って輸送した後の `𝒟ₒ∋⊆`{.Agda} であり、`precedes-tri`{.Agda} が求める包含の仮定を与える。
 <!--/-->
@@ -2154,7 +2154,7 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 **Construction** (`triSuc`{.Agda}) Trichotomy at the stage `suc n`{.Agda} is `precedes-tri`{.Agda} of the module `Diff`{.Agda}, with the two inclusions supplied by `members`{.Agda}. The relation `before (suc n)`{.Agda} is by definition `precedes (before n) (finiteStage n)`{.Agda}, so the types agree.
 <!--zh-->
-**构造** (`triSuc`{.Agda}) 层 `suc n`{.Agda} 上的三分律，就是模块 `Diff`{.Agda} 的 `precedes-tri`{.Agda}，两个包含关系由 `members`{.Agda} 提供。关系 `before (suc n)`{.Agda} 按定义是 `precedes (before n) (finiteStage n)`{.Agda}，所以类型吻合。
+**构造** (`triSuc`{.Agda}) [层]{.term-ref #stage} `suc n`{.Agda} 上的三分律，就是模块 `Diff`{.Agda} 的 `precedes-tri`{.Agda}，两个包含关系由 `members`{.Agda} 提供。关系 `before (suc n)`{.Agda} 按定义是 `precedes (before n) (finiteStage n)`{.Agda}，所以类型吻合。
 <!--ja-->
 **構成** (`triSuc`{.Agda}) 段階 `suc n`{.Agda} での三分律は、モジュール `Diff`{.Agda} の `precedes-tri`{.Agda} に、`members`{.Agda} が供給する二つの包含を与えたものである。関係 `before (suc n)`{.Agda} は定義により `precedes (before n) (finiteStage n)`{.Agda} なので、型は一致する。
 <!--/-->
@@ -2168,7 +2168,7 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 **Construction** (`transSuc`{.Agda}) Transitivity at the stage `suc n`{.Agda} is `precedes-trans`{.Agda} of the module `Diff`{.Agda}, whose hypotheses already have the right shape. The recursion closes: the order facts of each stage are those of the stage below, consumed by the theory of the earliest disagreement.
 <!--zh-->
-**构造** (`transSuc`{.Agda}) 层 `suc n`{.Agda} 上的传递性，就是模块 `Diff`{.Agda} 的 `precedes-trans`{.Agda}，它的假设已经具有恰当的形状。递归至此闭合：每一层的序事实都是下一层的序事实，由最早分歧的理论所使用。
+**构造** (`transSuc`{.Agda}) [层]{.term-ref #stage} `suc n`{.Agda} 上的传递性，就是模块 `Diff`{.Agda} 的 `precedes-trans`{.Agda}，它的假设已经具有恰当的形状。递归至此闭合：每一[层]{.term-ref #stage}的序事实都是下一[层]{.term-ref #stage}的序事实，由最早分歧的理论所使用。
 <!--ja-->
 **構成** (`transSuc`{.Agda}) 段階 `suc n`{.Agda} での推移性は、モジュール `Diff`{.Agda} の `precedes-trans`{.Agda} であり、その仮定はすでに適切な形をしている。再帰はこれで閉じる。各段階の順序の事実は一つ下の段階のものであり、最初の相違の理論がそれを用いる。
 <!--/-->
@@ -2181,13 +2181,13 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 ## The limit stage
 
-A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such [stage index]{.term-ref #stage-index} is its level. We compare two members by their levels first, and by the order of the finite stage at that level second. Two members of different levels are compared by the levels alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the level and one on accessibility inside a finite stage.
+A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such [stage index]{.term-ref #stage-index} is its first-appearance stage. We compare two members by their first-appearance stages first, and then by the order of that finite stage. Two members with different first-appearance stages are compared by those alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the first-appearance stage and one on accessibility inside a finite stage.
 
 **Definition** (`Limit`{.Agda}) The members of the limit stage form a type: a set together with a proof that it belongs to `Lset ω`{.Agda}.
 <!--zh-->
 ## 极限层
 
-极限层 `Lset ω`{.Agda} 的成员属于某个有限层，使其属于的最小[层索引]{.term-ref #stage-index}就是它的首现[层索引]{.term-ref #stage-index}，简称层次。我们先按层次比较两个成员，再按该层次上有限层的序比较。层次不同的两个成员只按层次比较，所以不同有限层的序之间既不需要也不断言任何相容性。良基性由两重嵌套的归纳证明，一重对层次，另一重对有限层内部的可及性。
+极限层 `Lset ω`{.Agda} 的成员属于某个有限层，使其属于的最小[层索引]{.term-ref #stage-index}就是它的[首现层]{.term-ref #first-appearance-stage}。我们先按[首现层]{.term-ref #first-appearance-stage}比较两个成员，再按该有限层的序比较。[首现层]{.term-ref #first-appearance-stage}不同的两个成员只按[首现层]{.term-ref #first-appearance-stage}比较，所以不同有限层的序之间既不需要也不断言任何相容性。良基性由两重嵌套的归纳证明，一重对[首现层]{.term-ref #first-appearance-stage}，另一重对有限层内部的可及性。
 
 **定义** (`Limit`{.Agda}) 极限层的成员构成一个类型：一个集合连同它属于 `Lset ω`{.Agda} 的证明。
 <!--ja-->
@@ -2234,7 +2234,7 @@ inSome x h = bind♯ (Lset-out ω x h) atStage
 <!--en-->
 Let `δ`{.Agda} equal the numeral `# k`{.Agda}. Then `x`{.Agda} is a definable subset of `Lset (# k)`{.Agda}, and `Lset-suc`{.Agda} identifies `Lset (# (suc k))`{.Agda} with the definable subsets of `Lset (# k)`{.Agda}. So `x`{.Agda} belongs to the finite stage with index `suc k`{.Agda}: the index of the stage of appearance is one more than the numeral found inside `ω`{.Agda}.
 <!--zh-->
-设 `δ`{.Agda} 等于数码 `# k`{.Agda}。那么 `x`{.Agda} 是 `Lset (# k)`{.Agda} 的可定义子集，而 `Lset-suc`{.Agda} 把 `Lset (# (suc k))`{.Agda} 等同于 `Lset (# k)`{.Agda} 的可定义子集的集合。于是 `x`{.Agda} 属于指标为 `suc k`{.Agda} 的有限层：出现所在层的指标，比在 `ω`{.Agda} 之内找到的数码大一。
+设 `δ`{.Agda} 等于数码 `# k`{.Agda}。那么 `x`{.Agda} 是 `Lset (# k)`{.Agda} 的可定义子集，而 `Lset-suc`{.Agda} 把 `Lset (# (suc k))`{.Agda} 等同于 `Lset (# k)`{.Agda} 的可定义子集的集合。于是 `x`{.Agda} 属于指标为 `suc k`{.Agda} 的有限层：出现所在[层]{.term-ref #stage}的指标，比在 `ω`{.Agda} 之内找到的数码大一。
 <!--ja-->
 `δ`{.Agda} が数項 `# k`{.Agda} に等しいとする。すると `x`{.Agda} は `Lset (# k)`{.Agda} の定義可能部分集合であり、`Lset-suc`{.Agda} が `Lset (# (suc k))`{.Agda} を `Lset (# k)`{.Agda} の定義可能部分集合の集合と同一視する。したがって `x`{.Agda} は添字 `suc k`{.Agda} の有限段階に属する。現れる[段階の添字]{.term-ref #stage-index}は、`ω`{.Agda} の中で見つかった数項より一つ大きい。
 <!--/-->
@@ -2246,11 +2246,11 @@ Let `δ`{.Agda} equal the numeral `# k`{.Agda}. Then `x`{.Agda} is a definable s
 ```
 
 <!--en-->
-**Definition** (`IsLevel`{.Agda}) A numeral `k`{.Agda} is the *level* of a member `a`{.Agda} when `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The level is the index of the first finite stage in which `a`{.Agda} appears.
+**Definition** (`IsLevel`{.Agda}) A numeral `k`{.Agda} is the [first-appearance stage]{.term-intro #first-appearance-stage} of a member `a`{.Agda} when `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The first-appearance stage is the index of the first finite stage in which `a`{.Agda} appears.
 <!--zh-->
-**定义** (`IsLevel`{.Agda}) 当成员 `a`{.Agda} 属于 `finiteStage k`{.Agda} 而不属于任何更早的有限层时，称数码 `k`{.Agda} 是 `a`{.Agda} 的首现[层索引]{.term-ref #stage-index}，简称层次。层次是 `a`{.Agda} 首次出现的有限层的指标。
+**定义** (`IsLevel`{.Agda}) 当成员 `a`{.Agda} 属于 `finiteStage k`{.Agda} 而不属于任何更早的有限层时，称数码 `k`{.Agda} 是 `a`{.Agda} 的[首现层]{.term-intro #first-appearance-stage}。首现层是 `a`{.Agda} 首次出现的有限层的[层索引]{.term-ref #stage-index}。
 <!--ja-->
-**定義** (`IsLevel`{.Agda}) 数項 `k`{.Agda} が要素 `a`{.Agda} の*水準*であるとは、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことをいう。水準は `a`{.Agda} が最初に現れる有限[段階の添字]{.term-ref #stage-index}である。
+**定義** (`IsLevel`{.Agda}) 数項 `k`{.Agda} が要素 `a`{.Agda} の[水準]{.term-intro #first-appearance-stage}であるとは、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことをいう。水準は `a`{.Agda} が最初に現れる有限[段階の添字]{.term-ref #stage-index}である。
 <!--/-->
 
 ```agda
@@ -2259,9 +2259,9 @@ IsLevel a k = (a .fst ∈ᵗ finiteStage k) × ((m : ℕ) → m < k → a .fst �
 ```
 
 <!--en-->
-**Fact** (`isPropIsLevel`{.Agda}) Being the level is a proposition: the first component is a membership, which is a proposition, and the second is a function into the empty type. The packaged form `IsLevelₚ`{.Agda} below records this as a proposition of the right level.
+**Fact** (`isPropIsLevel`{.Agda}) Being the first-appearance stage is a proposition: the first component is a membership, which is a proposition, and the second is a function into the empty type. The packaged form `IsLevelₚ`{.Agda} below records this as a proposition of the right level.
 <!--zh-->
-**事实** (`isPropIsLevel`{.Agda}) 成为层次是一个命题：第一分量是成员关系，它是命题，第二分量是到空类型的函数。下面的打包形式 `IsLevelₚ`{.Agda} 把它记录为恰当等级上的命题。
+**事实** (`isPropIsLevel`{.Agda}) 成为首现层是一个命题：第一分量是成员关系，它是命题，第二分量是到空类型的函数。下面的打包形式 `IsLevelₚ`{.Agda} 把它记录为恰当等级上的命题。
 <!--ja-->
 **事実** (`isPropIsLevel`{.Agda}) 水準であることは命題である。第一成分は所属で命題であり、第二成分は空型への関数だからである。次の包んだ形 `IsLevelₚ`{.Agda} は、これを適切なレベルの命題として記録する。
 <!--/-->
@@ -2286,9 +2286,9 @@ IsLevelₚ a k = IsLevel a k , isPropIsLevel a k
 ```
 
 <!--en-->
-**Lemma** (`level-unique`{.Agda}) A member has at most one level. Compare the two candidates `k`{.Agda} and `k'`{.Agda} by the decidable comparison `_≟_`{.Agda}. If `k`{.Agda} is below `k'`{.Agda}, then the member belongs to the stage `k`{.Agda}, which the minimality of `k'`{.Agda} forbids.
+**Lemma** (`level-unique`{.Agda}) A member has at most one first-appearance stage. Compare the two candidates `k`{.Agda} and `k'`{.Agda} by the decidable comparison `_≟_`{.Agda}. If `k`{.Agda} is below `k'`{.Agda}, then the member belongs to the stage `k`{.Agda}, which the minimality of `k'`{.Agda} forbids.
 <!--zh-->
-**引理** (`level-unique`{.Agda}) 一个成员至多有一个层次。用可判定的比较 `_≟_`{.Agda} 比较两个候选 `k`{.Agda} 与 `k'`{.Agda}。若 `k`{.Agda} 小于 `k'`{.Agda}，则该成员属于层 `k`{.Agda}，这被 `k'`{.Agda} 的最小性所禁止。
+**引理** (`level-unique`{.Agda}) 一个成员至多有一个首现层。用可判定的比较 `_≟_`{.Agda} 比较两个候选 `k`{.Agda} 与 `k'`{.Agda}。若 `k`{.Agda} 小于 `k'`{.Agda}，则该成员属于[层]{.term-ref #stage} `k`{.Agda}，这被 `k'`{.Agda} 的最小性所禁止。
 <!--ja-->
 **補題** (`level-unique`{.Agda}) 要素の水準は高々一つである。二つの候補 `k`{.Agda} と `k'`{.Agda} を決定可能な比較 `_≟_`{.Agda} で比べる。`k`{.Agda} が `k'`{.Agda} より小さければ、要素は段階 `k`{.Agda} に属するが、これは `k'`{.Agda} の最小性が禁じている。
 <!--/-->
@@ -2315,9 +2315,9 @@ The case `k'`{.Agda} below `k`{.Agda} is symmetric, and the case of equality is 
 ```
 
 <!--en-->
-**Lemma** (`levelExists`{.Agda}) Every member has a level, in the sheaf existential. By `inSome`{.Agda}, the member belongs to some finite stage `n`{.Agda}, and a strong induction on `n`{.Agda} descends to the first such stage. The induction is `WFI.induction`{.Agda} with `<-wellfounded`{.Agda}, and its motive `P`{.Agda} says that membership in the stage `n`{.Agda} yields the goal.
+**Lemma** (`levelExists`{.Agda}) Every member has a first-appearance stage, in the sheaf existential. By `inSome`{.Agda}, the member belongs to some finite stage `n`{.Agda}, and a strong induction on `n`{.Agda} descends to the first such stage. The induction is `WFI.induction`{.Agda} with `<-wellfounded`{.Agda}, and its motive `P`{.Agda} says that membership in the stage `n`{.Agda} yields the goal.
 <!--zh-->
-**引理** (`levelExists`{.Agda}) 每个成员在层化存在量化之中都有层次。由 `inSome`{.Agda}，该成员属于某个有限层 `n`{.Agda}，对 `n`{.Agda} 作强归纳便下降到第一个这样的层。归纳是配合 `<-wellfounded`{.Agda} 的 `WFI.induction`{.Agda}，其动机 `P`{.Agda} 说属于层 `n`{.Agda} 就得到目标。
+**引理** (`levelExists`{.Agda}) 每个成员在层化存在量化之中都有首现层。由 `inSome`{.Agda}，该成员属于某个有限层 `n`{.Agda}，对 `n`{.Agda} 作强归纳便下降到第一个这样的[层]{.term-ref #stage}。归纳是配合 `<-wellfounded`{.Agda} 的 `WFI.induction`{.Agda}，其动机 `P`{.Agda} 说属于[层]{.term-ref #stage} `n`{.Agda} 就得到目标。
 <!--ja-->
 **補題** (`levelExists`{.Agda}) どの要素も、層化存在量化の中で水準をもつ。`inSome`{.Agda} により、要素はある有限段階 `n`{.Agda} に属し、`n`{.Agda} についての強い帰納法が最初のそのような段階まで降りる。帰納法は `<-wellfounded`{.Agda} を伴う `WFI.induction`{.Agda} であり、その動機 `P`{.Agda} は、段階 `n`{.Agda} への所属からゴールが従うことを述べる。
 <!--/-->
@@ -2331,13 +2331,13 @@ levelExists a = bind♯ (inSome (a .fst) (a .snd)) λ t → descend (t .fst) (t 
 <!--en-->
 **Construction** (`Goal`{.Agda} `P`{.Agda})
 
-- `Goal`{.Agda} is the sheaf existential of a level of `a`{.Agda}, packaged as a proposition.
+- `Goal`{.Agda} is the sheaf existential of a first-appearance stage of `a`{.Agda}, packaged as a proposition.
 - `P`{.Agda} is the motive of the induction: membership in the stage `n`{.Agda} yields the goal.
 <!--zh-->
 **构造** (`Goal`{.Agda} `P`{.Agda})
 
-- `Goal`{.Agda} 是 `a`{.Agda} 的某个层次的层化存在量化，包装成一个命题。
-- `P`{.Agda} 是归纳的动机：属于层 `n`{.Agda} 就得到目标。
+- `Goal`{.Agda} 是 `a`{.Agda} 的某个首现层的层化存在量化，包装成一个命题。
+- `P`{.Agda} 是归纳的动机：属于[层]{.term-ref #stage} `n`{.Agda} 就得到目标。
 <!--ja-->
 **構成** (`Goal`{.Agda} `P`{.Agda})
 
@@ -2367,9 +2367,9 @@ levelExists a = bind♯ (inSome (a .fst) (a .snd)) λ t → descend (t .fst) (t 
 ```
 
 <!--en-->
-At the stage `n`{.Agda}, ask whether the member already belongs to some earlier stage. The question `Earlier`{.Agda} is a proposition, decided by `byCases`{.Agda} for the null goal. If it holds, the induction hypothesis applies at that earlier stage. If not, then `n`{.Agda} is the level, because belonging to an earlier stage would make `Earlier`{.Agda} true.
+At the stage `n`{.Agda}, ask whether the member already belongs to some earlier stage. The question `Earlier`{.Agda} is a proposition, decided by `byCases`{.Agda} for the null goal. If it holds, the induction hypothesis applies at that earlier stage. If not, then `n`{.Agda} is the first-appearance stage, because belonging to an earlier stage would make `Earlier`{.Agda} true.
 <!--zh-->
-在层 `n`{.Agda} 处，询问该成员是否已属于某个更早的层。问题 `Earlier`{.Agda} 是一个命题，对零化的目标由 `byCases`{.Agda} 判定。若成立，则归纳假设适用于那个更早的层。若不成立，则 `n`{.Agda} 就是层次，因为属于更早的层会使 `Earlier`{.Agda} 为真。
+在[层]{.term-ref #stage} `n`{.Agda} 处，询问该成员是否已属于某个更早的[层]{.term-ref #stage}。问题 `Earlier`{.Agda} 是一个命题，对零化的目标由 `byCases`{.Agda} 判定。若成立，则归纳假设适用于那个更早的[层]{.term-ref #stage}。若不成立，则 `n`{.Agda} 就是首现层，因为属于更早的[层]{.term-ref #stage}会使 `Earlier`{.Agda} 为真。
 <!--ja-->
 段階 `n`{.Agda} で、要素がすでにそれより前の段階に属するかを問う。問い `Earlier`{.Agda} は命題で、零化命題であるゴールに対して `byCases`{.Agda} が判定する。成り立つなら、その前の段階で帰納法の仮定が使える。成り立たないなら `n`{.Agda} が水準である。前の段階に属すれば `Earlier`{.Agda} が真になってしまうからである。
 <!--/-->
@@ -2385,7 +2385,7 @@ At the stage `n`{.Agda}, ask whether the member already belongs to some earlier 
 <!--en-->
 The proposition `Earlier`{.Agda} is the sheaf existential of an earlier stage in which the member appears.
 <!--zh-->
-命题 `Earlier`{.Agda} 是该成员在其中出现的某个更早的层的层化存在量化。
+命题 `Earlier`{.Agda} 是该成员在其中出现的某个更早的[层]{.term-ref #stage}的层化存在量化。
 <!--ja-->
 命題 `Earlier`{.Agda} は、要素が現れるより前の段階の層化存在量化である。
 <!--/-->
@@ -2398,15 +2398,15 @@ The proposition `Earlier`{.Agda} is the sheaf existential of an earlier stage in
 <!--en-->
 ## The order on the limit stage
 
-The order compares levels first. A member `a`{.Agda} of level `ka`{.Agda} comes before a member `b`{.Agda} of level `kb`{.Agda} when `ka`{.Agda} is smaller than `kb`{.Agda}, or when the levels are equal and `a`{.Agda} comes before `b`{.Agda} in the order of that finite stage. The relation holds in the sheaf existential, with the two levels as witnesses, and the uniqueness of levels shows that this does not depend on any choice.
+The order compares first-appearance stages first. A member `a`{.Agda} with first-appearance stage `ka`{.Agda} comes before a member `b`{.Agda} with first-appearance stage `kb`{.Agda} when `ka`{.Agda} is smaller than `kb`{.Agda}, or when the first-appearance stages are equal and `a`{.Agda} comes before `b`{.Agda} in the order of that finite stage. The relation holds in the sheaf existential, with the two first-appearance stages as witnesses, and the uniqueness of first-appearance stages shows that this does not depend on any choice.
 
-**Definition** (`LimitLt`{.Agda}) The relation `LimitLt a b ka kb`{.Agda} is the comparison at the given levels. The first alternative is the strict inequality `ka < kb`{.Agda}, lifted to the universe in which the second alternative lives. The second alternative says that the levels are equal, in the direction `kb ≡ ka`{.Agda} that lets `b`{.Agda} be read at the stage of `a`{.Agda}, and that `before ka`{.Agda} relates the two sets.
+**Definition** (`LimitLt`{.Agda}) The relation `LimitLt a b ka kb`{.Agda} is the comparison at the given first-appearance stages. The first alternative is the strict inequality `ka < kb`{.Agda}, lifted to the universe in which the second alternative lives. The second alternative says that the first-appearance stages are equal, in the direction `kb ≡ ka`{.Agda} that lets `b`{.Agda} be read at the stage of `a`{.Agda}, and that `before ka`{.Agda} relates the two sets.
 <!--zh-->
 ## 极限层上的序
 
-这个序首先比较层次。层次为 `ka`{.Agda} 的成员 `a`{.Agda} 先于层次为 `kb`{.Agda} 的成员 `b`{.Agda}，当且仅当 `ka`{.Agda} 小于 `kb`{.Agda}，或者层次相等而且在该有限层的序中 `a`{.Agda} 先于 `b`{.Agda}。这个关系在层化存在量化之中成立，以两个层次为见证，而层次的唯一性表明它并不依赖于任何选择。
+这个序首先比较首现层。首现层为 `ka`{.Agda} 的成员 `a`{.Agda} 先于首现层为 `kb`{.Agda} 的成员 `b`{.Agda}，当且仅当 `ka`{.Agda} 小于 `kb`{.Agda}，或者首现层相等而且在该有限层的序中 `a`{.Agda} 先于 `b`{.Agda}。这个关系在层化存在量化之中成立，以两个首现层为见证，而首现层的唯一性表明它并不依赖于任何选择。
 
-**定义** (`LimitLt`{.Agda}) 关系 `LimitLt a b ka kb`{.Agda} 是在给定层次处的比较。第一种可能是严格不等式 `ka < kb`{.Agda}，提升到第二种可能所在的宇宙。第二种可能说层次相等 (取方向 `kb ≡ ka`{.Agda}，使 `b`{.Agda} 可以在 `a`{.Agda} 所在的层读取)，并且 `before ka`{.Agda} 使这两个集合相关。
+**定义** (`LimitLt`{.Agda}) 关系 `LimitLt a b ka kb`{.Agda} 是在给定首现层处的比较。第一种可能是严格不等式 `ka < kb`{.Agda}，提升到第二种可能所在的宇宙。第二种可能说首现层相等 (取方向 `kb ≡ ka`{.Agda}，使 `b`{.Agda} 可以在 `a`{.Agda} 所在的[层]{.term-ref #stage}读取)，并且 `before ka`{.Agda} 使这两个集合相关。
 <!--ja-->
 ## 極限段階の順序
 
@@ -2423,12 +2423,12 @@ LimitLt a b ka kb = Lift {ℓ-zero} {ℓ-suc ℓ} (ka < kb) ⊎ ((kb ≡ ka) × 
 <!--en-->
 **Construction** (`_≺_`{.Agda} `≺ₚ`{.Agda})
 
-- `_≺_`{.Agda} is the order on the limit stage: the sheaf existential of two levels `ka`{.Agda} and `kb`{.Agda} of `a`{.Agda} and `b`{.Agda}, together with `LimitLt a b ka kb`{.Agda}.
+- `_≺_`{.Agda} is the order on the limit stage: the sheaf existential of two first-appearance stages `ka`{.Agda} and `kb`{.Agda} of `a`{.Agda} and `b`{.Agda}, together with `LimitLt a b ka kb`{.Agda}.
 - `≺ₚ`{.Agda} is the same statement packaged as a proposition, so that it can be the target of `rec♯`{.Agda}.
 <!--zh-->
 **构造** (`_≺_`{.Agda} `≺ₚ`{.Agda})
 
-- `_≺_`{.Agda} 是极限层上的序：`a`{.Agda} 与 `b`{.Agda} 的两个层次 `ka`{.Agda} 与 `kb`{.Agda} 连同 `LimitLt a b ka kb`{.Agda} 的层化存在量化。
+- `_≺_`{.Agda} 是极限层上的序：`a`{.Agda} 与 `b`{.Agda} 的两个首现层 `ka`{.Agda} 与 `kb`{.Agda} 连同 `LimitLt a b ka kb`{.Agda} 的层化存在量化。
 - `≺ₚ`{.Agda} 是包装成命题的同一个陈述，使它可以作为 `rec♯`{.Agda} 的目标。
 <!--ja-->
 **構成** (`_≺_`{.Agda} `≺ₚ`{.Agda})
@@ -2446,9 +2446,9 @@ a ≺ b = ∥ Σ[ ka ∶ ℕ ] Σ[ kb ∶ ℕ ] (IsLevel a ka × IsLevel b kb ×
 ```
 
 <!--en-->
-**Lemma** (`≺-at`{.Agda}) Once the levels `ka`{.Agda} and `kb`{.Agda} of the two members are known, `a ≺ b`{.Agda} yields the comparison `LimitLt a b ka kb`{.Agda} at exactly those levels, in the sheaf existential. The levels recorded in the proof of `a ≺ b`{.Agda} agree with the known ones by `level-unique`{.Agda}, and `subst2`{.Agda} moves the comparison along these two equations.
+**Lemma** (`≺-at`{.Agda}) Once the first-appearance stages `ka`{.Agda} and `kb`{.Agda} of the two members are known, `a ≺ b`{.Agda} yields the comparison `LimitLt a b ka kb`{.Agda} at exactly those first-appearance stages, in the sheaf existential. The first-appearance stages recorded in the proof of `a ≺ b`{.Agda} agree with the known ones by `level-unique`{.Agda}, and `subst2`{.Agda} moves the comparison along these two equations.
 <!--zh-->
-**引理** (`≺-at`{.Agda}) 一旦知道两个成员的层次 `ka`{.Agda} 与 `kb`{.Agda}，`a ≺ b`{.Agda} 就在层化存在量化之中给出恰在这两个层次处的比较 `LimitLt a b ka kb`{.Agda}。`a ≺ b`{.Agda} 的证明中记录的层次由 `level-unique`{.Agda} 与已知层次一致，`subst2`{.Agda} 沿这两个等式移动比较。
+**引理** (`≺-at`{.Agda}) 一旦知道两个成员的首现层 `ka`{.Agda} 与 `kb`{.Agda}，`a ≺ b`{.Agda} 就在层化存在量化之中给出恰在这两个首现层处的比较 `LimitLt a b ka kb`{.Agda}。`a ≺ b`{.Agda} 的证明中记录的首现层由 `level-unique`{.Agda} 与已知首现层一致，`subst2`{.Agda} 沿这两个等式移动比较。
 <!--ja-->
 **補題** (`≺-at`{.Agda}) 二つの要素の水準 `ka`{.Agda} と `kb`{.Agda} がわかっているとき、`a ≺ b`{.Agda} は層化存在量化の中でちょうどその水準での比較 `LimitLt a b ka kb`{.Agda} を与える。`a ≺ b`{.Agda} の証明に記録された水準は `level-unique`{.Agda} によって既知の水準と一致し、`subst2`{.Agda} が比較をこの二つの等式に沿って動かす。
 <!--/-->
@@ -2462,9 +2462,9 @@ a ≺ b = ∥ Σ[ ka ∶ ℕ ] Σ[ kb ∶ ℕ ] (IsLevel a ka × IsLevel b kb ×
 ```
 
 <!--en-->
-**Lemma** (`limit-irrefl`{.Agda}) No member comes before itself. The goal is the empty type, which is null, so `rec♯`{.Agda} unpacks the sheaf existential into two levels and a comparison, and the local function `go`{.Agda} refutes the comparison.
+**Lemma** (`limit-irrefl`{.Agda}) No member comes before itself. The goal is the empty type, which is null, so `rec♯`{.Agda} unpacks the sheaf existential into two first-appearance stages and a comparison, and the local function `go`{.Agda} refutes the comparison.
 <!--zh-->
-**引理** (`limit-irrefl`{.Agda}) 没有成员先于自身。目标是空类型，它是零化的，所以 `rec♯`{.Agda} 把层化存在量化拆成两个层次和一个比较，局部函数 `go`{.Agda} 反驳这个比较。
+**引理** (`limit-irrefl`{.Agda}) 没有成员先于自身。目标是空类型，它是零化的，所以 `rec♯`{.Agda} 把层化存在量化拆成两个首现层和一个比较，局部函数 `go`{.Agda} 反驳这个比较。
 <!--ja-->
 **補題** (`limit-irrefl`{.Agda}) どの要素も自分自身に先行しない。ゴールは空型で零化命題なので、`rec♯`{.Agda} が層化存在量化を二つの水準と一つの比較に開き、局所関数 `go`{.Agda} がその比較を反駁する。
 <!--/-->
@@ -2476,9 +2476,9 @@ limit-irrefl a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) 
 ```
 
 <!--en-->
-**Proof** In the first alternative the strict inequality is `ka < kb`{.Agda}, but the two levels of `a`{.Agda} are equal by `level-unique`{.Agda}, so `¬m<m`{.Agda} refutes it. In the second alternative the comparison is `before ka`{.Agda} of the member with itself, which `before-irrefl`{.Agda} refutes.
+**Proof** In the first alternative the strict inequality is `ka < kb`{.Agda}, but the two first-appearance stages of `a`{.Agda} are equal by `level-unique`{.Agda}, so `¬m<m`{.Agda} refutes it. In the second alternative the comparison is `before ka`{.Agda} of the member with itself, which `before-irrefl`{.Agda} refutes.
 <!--zh-->
-**证明** 第一种可能中，严格不等式是 `ka < kb`{.Agda}，但 `a`{.Agda} 的两个层次由 `level-unique`{.Agda} 相等，所以 `¬m<m`{.Agda} 反驳它。第二种可能中，比较是该成员对自身的 `before ka`{.Agda}，被 `before-irrefl`{.Agda} 反驳。
+**证明** 第一种可能中，严格不等式是 `ka < kb`{.Agda}，但 `a`{.Agda} 的两个首现层由 `level-unique`{.Agda} 相等，所以 `¬m<m`{.Agda} 反驳它。第二种可能中，比较是该成员对自身的 `before ka`{.Agda}，被 `before-irrefl`{.Agda} 反驳。
 <!--ja-->
 **証明** 第一の場合の狭義の不等式は `ka < kb`{.Agda} であるが、`a`{.Agda} の二つの水準は `level-unique`{.Agda} によって等しいので、`¬m<m`{.Agda} がそれを反駁する。第二の場合の比較は、要素自身についての `before ka`{.Agda} であり、`before-irrefl`{.Agda} が反駁する。
 <!--/-->
@@ -2491,9 +2491,9 @@ limit-irrefl a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) 
 ```
 
 <!--en-->
-**Lemma** (`limit-trans`{.Agda}) The order is transitive. The goal is the null proposition `≺ₚ a c`{.Agda}, so `rec♯`{.Agda} unpacks the two hypotheses in turn, and the function `join`{.Agda} combines the two records of levels into one.
+**Lemma** (`limit-trans`{.Agda}) The order is transitive. The goal is the null proposition `≺ₚ a c`{.Agda}, so `rec♯`{.Agda} unpacks the two hypotheses in turn, and the function `join`{.Agda} combines the two records of first-appearance stages into one.
 <!--zh-->
-**引理** (`limit-trans`{.Agda}) 这个序是传递的。目标是零化命题 `≺ₚ a c`{.Agda}，所以 `rec♯`{.Agda} 依次拆开两个假设，函数 `join`{.Agda} 把两条层次记录合成一条。
+**引理** (`limit-trans`{.Agda}) 这个序是传递的。目标是零化命题 `≺ₚ a c`{.Agda}，所以 `rec♯`{.Agda} 依次拆开两个假设，函数 `join`{.Agda} 把两条首现层记录合成一条。
 <!--ja-->
 **補題** (`limit-trans`{.Agda}) この順序は推移的である。ゴールは零化命題 `≺ₚ a c`{.Agda} なので、`rec♯`{.Agda} が二つの仮定を順に開き、関数 `join`{.Agda} が二つの水準の記録を一つにまとめる。
 <!--/-->
@@ -2506,9 +2506,9 @@ limit-trans a b c h k = rec♯ (≺ₚ a c) (null∥∥♯ _)
 ```
 
 <!--en-->
-The type `Rec`{.Agda} is the data of the sheaf existential in `u ≺ v`{.Agda}: two levels, the proofs that they are levels, and the comparison.
+The type `Rec`{.Agda} is the data of the sheaf existential in `u ≺ v`{.Agda}: two numerals, the proofs that they are the first-appearance stages, and the comparison.
 <!--zh-->
-类型 `Rec`{.Agda} 是 `u ≺ v`{.Agda} 中层化存在量化的数据：两个层次、它们是层次的证明，以及比较。
+类型 `Rec`{.Agda} 是 `u ≺ v`{.Agda} 中层化存在量化的数据：两个首现层、它们是首现层的证明，以及比较。
 <!--ja-->
 型 `Rec`{.Agda} は `u ≺ v`{.Agda} の層化存在量化のデータであり、二つの水準、それらが水準であることの証明、そして比較からなる。
 <!--/-->
@@ -2519,9 +2519,9 @@ The type `Rec`{.Agda} is the data of the sheaf existential in `u ≺ v`{.Agda}: 
 ```
 
 <!--en-->
-**Proof** The middle member `b`{.Agda} appears with a level in each record, and the two levels agree by `level-unique`{.Agda}. The second comparison is moved along this equation, and the local function `combine`{.Agda} joins the two comparisons at the levels `ka`{.Agda}, `kb`{.Agda} and `kc`{.Agda}.
+**Proof** The middle member `b`{.Agda} appears with a first-appearance stage in each record, and the two first-appearance stages agree by `level-unique`{.Agda}. The second comparison is moved along this equation, and the local function `combine`{.Agda} joins the two comparisons at the first-appearance stages `ka`{.Agda}, `kb`{.Agda} and `kc`{.Agda}.
 <!--zh-->
-**证明** 中间的成员 `b`{.Agda} 在两条记录中各带一个层次，这两个层次由 `level-unique`{.Agda} 相等。第二个比较沿这个等式移动，局部函数 `combine`{.Agda} 在层次 `ka`{.Agda}、`kb`{.Agda}、`kc`{.Agda} 处把两个比较接起来。
+**证明** 中间的成员 `b`{.Agda} 在两条记录中各带一个首现层，这两个首现层由 `level-unique`{.Agda} 相等。第二个比较沿这个等式移动，局部函数 `combine`{.Agda} 在首现层 `ka`{.Agda}、`kb`{.Agda}、`kc`{.Agda} 处把两个比较接起来。
 <!--ja-->
 **証明** 中間の要素 `b`{.Agda} は両方の記録でそれぞれ水準をもち、二つの水準は `level-unique`{.Agda} によって等しい。二つ目の比較をこの等式に沿って動かし、局所関数 `combine`{.Agda} が水準 `ka`{.Agda}、`kb`{.Agda}、`kc`{.Agda} での二つの比較をつなぐ。
 <!--/-->
@@ -2534,9 +2534,9 @@ The type `Rec`{.Agda} is the data of the sheaf existential in `u ≺ v`{.Agda}: 
 ```
 
 <!--en-->
-There are four cases. Two strict inequalities compose by `<-trans`{.Agda}. If exactly one step has equal levels, the equation moves the strict inequality of the other step to the correct endpoint, and the result is again the first alternative.
+There are four cases. Two strict inequalities compose by `<-trans`{.Agda}. If exactly one step has equal first-appearance stages, the equation moves the strict inequality of the other step to the correct endpoint, and the result is again the first alternative.
 <!--zh-->
-共有四种情形。两个严格不等式由 `<-trans`{.Agda} 复合。若恰有一步的层次相等，则等式把另一步的严格不等式移到正确的端点，结果仍是第一种可能。
+共有四种情形。两个严格不等式由 `<-trans`{.Agda} 复合。若恰有一步的首现层相等，则等式把另一步的严格不等式移到正确的端点，结果仍是第一种可能。
 <!--ja-->
 場合は四つある。二つの狭義の不等式は `<-trans`{.Agda} で合成される。ちょうど一方の歩みで水準が等しいなら、等式がもう一方の狭義の不等式を正しい端点へ動かし、結果はやはり第一の場合になる。
 <!--/-->
@@ -2549,9 +2549,9 @@ There are four cases. Two strict inequalities compose by `<-trans`{.Agda}. If ex
 ```
 
 <!--en-->
-If both steps have equal levels, write `q`{.Agda} for the equation from `a ≺ b`{.Agda} and `p`{.Agda} for the equation from `b ≺ c`{.Agda}. Their composite `p ∙ q`{.Agda} is the equation required for `a ≺ c`{.Agda}, and what remains is the comparison `before ka`{.Agda} of `a`{.Agda} and `c`{.Agda}.
+If both steps have equal first-appearance stages, write `q`{.Agda} for the equation from `a ≺ b`{.Agda} and `p`{.Agda} for the equation from `b ≺ c`{.Agda}. Their composite `p ∙ q`{.Agda} is the equation required for `a ≺ c`{.Agda}, and what remains is the comparison `before ka`{.Agda} of `a`{.Agda} and `c`{.Agda}.
 <!--zh-->
-若两步的层次都相等，把 `a ≺ b`{.Agda} 给出的等式记作 `q`{.Agda}，`b ≺ c`{.Agda} 给出的等式记作 `p`{.Agda}。它们的复合 `p ∙ q`{.Agda} 就是 `a ≺ c`{.Agda} 所需的等式，剩下的是 `a`{.Agda} 与 `c`{.Agda} 的比较 `before ka`{.Agda}。
+若两步的首现层都相等，把 `a ≺ b`{.Agda} 给出的等式记作 `q`{.Agda}，`b ≺ c`{.Agda} 给出的等式记作 `p`{.Agda}。它们的复合 `p ∙ q`{.Agda} 就是 `a ≺ c`{.Agda} 所需的等式，剩下的是 `a`{.Agda} 与 `c`{.Agda} 的比较 `before ka`{.Agda}。
 <!--ja-->
 両方の歩みで水準が等しいなら、`a ≺ b`{.Agda} からの等式を `q`{.Agda}、`b ≺ c`{.Agda} からの等式を `p`{.Agda} と書く。その合成 `p ∙ q`{.Agda} が `a ≺ c`{.Agda} に必要な等式であり、残るのは `a`{.Agda} と `c`{.Agda} の比較 `before ka`{.Agda} である。
 <!--/-->
@@ -2564,7 +2564,7 @@ If both steps have equal levels, write `q`{.Agda} for the equation from `a ≺ b
 <!--en-->
 The comparison `hbc`{.Agda} of `b`{.Agda} and `c`{.Agda} is stated at the stage `kb`{.Agda}, and the transport along `q`{.Agda} moves it to the stage `ka`{.Agda}. Only the stage at which the `before` statement is made has changed.
 <!--zh-->
-`b`{.Agda} 与 `c`{.Agda} 的比较 `hbc`{.Agda} 是在层 `kb`{.Agda} 上陈述的，沿 `q`{.Agda} 的传输把它移到层 `ka`{.Agda}。变化的只是作出 `before` 陈述所在的层。
+`b`{.Agda} 与 `c`{.Agda} 的比较 `hbc`{.Agda} 是在[层]{.term-ref #stage} `kb`{.Agda} 上陈述的，沿 `q`{.Agda} 的传输把它移到[层]{.term-ref #stage} `ka`{.Agda}。变化的只是作出 `before` 陈述所在的[层]{.term-ref #stage}。
 <!--ja-->
 `b`{.Agda} と `c`{.Agda} の比較 `hbc`{.Agda} は段階 `kb`{.Agda} で述べられており、`q`{.Agda} に沿った輸送がそれを段階 `ka`{.Agda} へ動かす。変わるのは、`before` の主張がなされる段階だけである。
 <!--/-->
@@ -2577,7 +2577,7 @@ The comparison `hbc`{.Agda} of `b`{.Agda} and `c`{.Agda} is stated at the stage 
 <!--en-->
 At the stage `ka`{.Agda} both comparisons now live in one stage: `hab`{.Agda} says that the set of `a`{.Agda} precedes that of `b`{.Agda}, and `moved`{.Agda} says that the set of `b`{.Agda} precedes that of `c`{.Agda}. The transitivity field of `stageOrder ka`{.Agda} joins them.
 <!--zh-->
-在层 `ka`{.Agda} 上，两个比较现在处于同一个层中：`hab`{.Agda} 说 `a`{.Agda} 的集合先于 `b`{.Agda} 的集合，`moved`{.Agda} 说 `b`{.Agda} 的集合先于 `c`{.Agda} 的集合。`stageOrder ka`{.Agda} 的传递性字段把它们接起来。
+在[层]{.term-ref #stage} `ka`{.Agda} 上，两个比较现在处于同一个[层]{.term-ref #stage}中：`hab`{.Agda} 说 `a`{.Agda} 的集合先于 `b`{.Agda} 的集合，`moved`{.Agda} 说 `b`{.Agda} 的集合先于 `c`{.Agda} 的集合。`stageOrder ka`{.Agda} 的传递性字段把它们接起来。
 <!--ja-->
 段階 `ka`{.Agda} では二つの比較が一つの段階にある。`hab`{.Agda} は `a`{.Agda} の集合が `b`{.Agda} の集合に先行すること、`moved`{.Agda} は `b`{.Agda} の集合が `c`{.Agda} の集合に先行することを述べる。`stageOrder ka`{.Agda} の推移性のフィールドがそれらをつなぐ。
 <!--/-->
@@ -2588,9 +2588,9 @@ At the stage `ka`{.Agda} both comparisons now live in one stage: `hab`{.Agda} sa
 ```
 
 <!--en-->
-**Lemma** (`limit-tri`{.Agda}) Any two members are comparable, in the sheaf existential. Both members have levels, by `levelExists`{.Agda}, and the levels are compared by `_≟_`{.Agda}. The goal is a sheaf existential, so the two existentials are continued with `bind♯`{.Agda}, and the local function `byLevel`{.Agda} treats the three outcomes of the comparison of levels.
+**Lemma** (`limit-tri`{.Agda}) Any two members are comparable, in the sheaf existential. Both members have first-appearance stages, by `levelExists`{.Agda}, and the first-appearance stages are compared by `_≟_`{.Agda}. The goal is a sheaf existential, so the two existentials are continued with `bind♯`{.Agda}, and the local function `byLevel`{.Agda} treats the three outcomes of the comparison of first-appearance stages.
 <!--zh-->
-**引理** (`limit-tri`{.Agda}) 任意两个成员在层化存在量化之中是可比较的。由 `levelExists`{.Agda}，两个成员都有层次，层次由 `_≟_`{.Agda} 比较。目标是层化存在量化，所以两个存在量化用 `bind♯`{.Agda} 接续，局部函数 `byLevel`{.Agda} 处理层次比较的三种结果。
+**引理** (`limit-tri`{.Agda}) 任意两个成员在层化存在量化之中是可比较的。由 `levelExists`{.Agda}，两个成员都有首现层，首现层由 `_≟_`{.Agda} 比较。目标是层化存在量化，所以两个存在量化用 `bind♯`{.Agda} 接续，局部函数 `byLevel`{.Agda} 处理首现层比较的三种结果。
 <!--ja-->
 **補題** (`limit-tri`{.Agda}) 任意の二つの要素は、層化存在量化の中で比較可能である。`levelExists`{.Agda} により二つの要素は水準をもち、水準は `_≟_`{.Agda} で比べる。ゴールは層化存在量化なので、二つの存在量化を `bind♯`{.Agda} で続け、局所関数 `byLevel`{.Agda} が水準の比較の三つの結果を扱う。
 <!--/-->
@@ -2603,9 +2603,9 @@ limit-tri a b = bind♯ (levelExists a) λ s → bind♯ (levelExists b) λ t �
 ```
 
 <!--en-->
-If the level of `a`{.Agda} is smaller than that of `b`{.Agda}, then `a ≺ b`{.Agda}, with the strict inequality lifted into the first alternative. If it is larger, then `b ≺ a`{.Agda} in the same way. In both cases the two levels and their proofs are the witness.
+If the first-appearance stage of `a`{.Agda} is smaller than that of `b`{.Agda}, then `a ≺ b`{.Agda}, with the strict inequality lifted into the first alternative. If it is larger, then `b ≺ a`{.Agda} in the same way. In both cases the two first-appearance stages and their proofs are the witness.
 <!--zh-->
-若 `a`{.Agda} 的层次小于 `b`{.Agda} 的层次，则 `a ≺ b`{.Agda}，严格不等式被提升到第一种可能之中。若它更大，则同理 `b ≺ a`{.Agda}。两种情形里，两个层次及其证明就是见证。
+若 `a`{.Agda} 的首现层小于 `b`{.Agda} 的首现层，则 `a ≺ b`{.Agda}，严格不等式被提升到第一种可能之中。若它更大，则同理 `b ≺ a`{.Agda}。两种情形里，两个首现层及其证明就是见证。
 <!--ja-->
 `a`{.Agda} の水準が `b`{.Agda} の水準より小さければ、`a ≺ b`{.Agda} であり、狭義の不等式は第一の場合へ持ち上げられる。大きければ同様に `b ≺ a`{.Agda} である。どちらの場合も、二つの水準とその証明が証人である。
 <!--/-->
@@ -2618,9 +2618,9 @@ If the level of `a`{.Agda} is smaller than that of `b`{.Agda}, then `a ≺ b`{.A
 ```
 
 <!--en-->
-If the levels are equal, the two members lie in one finite stage and are compared by that stage's trichotomy `tri`{.Agda}. For this, the member `b`{.Agda} is transported along the equation of levels into the stage of `a`{.Agda}.
+If the first-appearance stages are equal, the two members lie in one finite stage and are compared by that stage's trichotomy `tri`{.Agda}. For this, the member `b`{.Agda} is transported along the equation of first-appearance stages into the stage of `a`{.Agda}.
 <!--zh-->
-若层次相等，则两个成员位于同一个有限层，由该层的三分律 `tri`{.Agda} 比较。为此，成员 `b`{.Agda} 沿层次的等式传输到 `a`{.Agda} 所在的层中。
+若首现层相等，则两个成员位于同一个有限层，由该[层]{.term-ref #stage}的三分律 `tri`{.Agda} 比较。为此，成员 `b`{.Agda} 沿首现层的等式传输到 `a`{.Agda} 所在的[层]{.term-ref #stage}中。
 <!--ja-->
 水準が等しいなら、二つの要素は一つの有限段階にあり、その段階の三分律 `tri`{.Agda} で比べる。このために、要素 `b`{.Agda} を水準の等式に沿って `a`{.Agda} の段階へ輸送する。
 <!--/-->
@@ -2632,9 +2632,9 @@ If the levels are equal, the two members lie in one finite stage and are compare
 ```
 
 <!--en-->
-The transport of `b`{.Agda} gives its membership in the stage of the level of `a`{.Agda}.
+The transport of `b`{.Agda} gives its membership in the finite stage at which `a`{.Agda} first appears.
 <!--zh-->
-对 `b`{.Agda} 的传输给出它属于 `a`{.Agda} 的层次所在的层。
+对 `b`{.Agda} 的传输给出它属于 `a`{.Agda} 首次出现的那个有限层。
 <!--ja-->
 `b`{.Agda} の輸送によって、`a`{.Agda} の水準の段階への所属が得られる。
 <!--/-->
@@ -2647,7 +2647,7 @@ The transport of `b`{.Agda} gives its membership in the stage of the level of `a
 <!--en-->
 The local result of the stage is repackaged into the limit relation. The function `same`{.Agda} takes the three outcomes of the stage's comparison to the three outcomes of the comparison on the limit.
 <!--zh-->
-该层的局部结果被重新打包为极限层上的关系。函数 `same`{.Agda} 把该层比较的三种结果对应到极限层上比较的三种结果。
+该[层]{.term-ref #stage}的局部结果被重新打包为极限层上的关系。函数 `same`{.Agda} 把该[层]{.term-ref #stage}比较的三种结果对应到极限层上比较的三种结果。
 <!--ja-->
 段階での局所的な結果は、極限段階の関係へ詰め替えられる。関数 `same`{.Agda} は、段階での比較の三つの結果を極限段階での比較の三つの結果に対応させる。
 <!--/-->
@@ -2660,7 +2660,7 @@ The local result of the stage is repackaged into the limit relation. The functio
 <!--en-->
 If the set of `a`{.Agda} precedes that of `b`{.Agda} in the stage, the result is the second alternative of `a ≺ b`{.Agda}, with the equation `sym p`{.Agda} in the direction that the definition asks for. If the two sets are equal, `Σ≡Prop`{.Agda} promotes the equality to an equality in `Limit`{.Agda}, because the second component of a point of the limit is a membership proof. If the set of `b`{.Agda} precedes that of `a`{.Agda}, the comparison is first transported along `p`{.Agda} from the stage `ka`{.Agda} to the stage `kb`{.Agda}, and the result is the second alternative of `b ≺ a`{.Agda}.
 <!--zh-->
-若在该层中 `a`{.Agda} 的集合先于 `b`{.Agda} 的集合，结果就是 `a ≺ b`{.Agda} 的第二种可能，等式 `sym p`{.Agda} 取定义所要求的方向。若两个集合相等，`Σ≡Prop`{.Agda} 把这个相等提升为 `Limit`{.Agda} 中的相等，因为极限层的点的第二分量是成员关系证明。若 `b`{.Agda} 的集合先于 `a`{.Agda} 的集合，则先沿 `p`{.Agda} 把比较从层 `ka`{.Agda} 传输到层 `kb`{.Agda}，结果是 `b ≺ a`{.Agda} 的第二种可能。
+若在该[层]{.term-ref #stage}中 `a`{.Agda} 的集合先于 `b`{.Agda} 的集合，结果就是 `a ≺ b`{.Agda} 的第二种可能，等式 `sym p`{.Agda} 取定义所要求的方向。若两个集合相等，`Σ≡Prop`{.Agda} 把这个相等提升为 `Limit`{.Agda} 中的相等，因为极限层的点的第二分量是成员关系证明。若 `b`{.Agda} 的集合先于 `a`{.Agda} 的集合，则先沿 `p`{.Agda} 把比较从[层]{.term-ref #stage} `ka`{.Agda} 传输到[层]{.term-ref #stage} `kb`{.Agda}，结果是 `b ≺ a`{.Agda} 的第二种可能。
 <!--ja-->
 段階で `a`{.Agda} の集合が `b`{.Agda} の集合に先行するなら、結果は `a ≺ b`{.Agda} の第二の場合であり、等式 `sym p`{.Agda} は定義の求める向きで与えられる。二つの集合が等しければ、`Σ≡Prop`{.Agda} がその等しさを `Limit`{.Agda} の等しさに持ち上げる。極限の点の第二成分は所属の証明だからである。`b`{.Agda} の集合が `a`{.Agda} の集合に先行するなら、比較をまず `p`{.Agda} に沿って段階 `ka`{.Agda} から段階 `kb`{.Agda} へ輸送し、結果は `b ≺ a`{.Agda} の第二の場合になる。
 <!--/-->
@@ -2674,13 +2674,13 @@ If the set of `a`{.Agda} precedes that of `b`{.Agda} in the stage, the result is
 <!--en-->
 ## Well-foundedness of the limit order
 
-The proof of well-foundedness has two nested inductions that are kept apart. The outer one is a strong induction on the level, and it hands down the accessibility of every member of a lower level. The inner one is the accessibility, inside the finite stage `k`{.Agda}, of the set of the member under consideration, which is available because the stage is finite. A predecessor of lower level is handled by the outer hypothesis, and a predecessor of the same level is a predecessor in the stage `k`{.Agda} and is handled by the inner one. The two hypotheses are never compared, and no compatibility between the orders of different stages is used.
+The proof of well-foundedness has two nested inductions that are kept apart. The outer one is a strong induction on the first-appearance stage, and it hands down the accessibility of every member with an earlier first-appearance stage. The inner one is the accessibility, inside the finite stage `k`{.Agda}, of the set of the member under consideration, which is available because the stage is finite. A predecessor with an earlier first-appearance stage is handled by the outer hypothesis, and a predecessor with the same first-appearance stage is a predecessor in the stage `k`{.Agda} and is handled by the inner one. The two hypotheses are never compared, and no compatibility between the orders of different stages is used.
 
 **Definition** (`WL`{.Agda}) The module `WL`{.Agda} is the sheafified accessibility for the order `_≺_`{.Agda}.
 <!--zh-->
 ## 极限序的良基性
 
-良基性的证明有两重嵌套的归纳，它们被分开处理。外层是对层次的强归纳，它把每个更低层次的成员的可及性传下来。内层是在有限层 `k`{.Agda} 之内，所考察成员的集合的可及性，它之所以可用，是因为该层是有限的。层次更低的前驱由外层假设处理，层次相同的前驱是层 `k`{.Agda} 中的前驱，由内层处理。两个假设从不互相比较，也不用到不同层的序之间的任何相容性。
+良基性的证明有两重嵌套的归纳，它们被分开处理。外层是对首现层的强归纳，它把首现层更早的每个成员的可及性传下来。内层是在有限层 `k`{.Agda} 之内，所考察成员的集合的可及性，它之所以可用，是因为该[层]{.term-ref #stage}是有限的。首现层更早的前驱由外层假设处理，首现层相同的前驱是[层]{.term-ref #stage} `k`{.Agda} 中的前驱，由内层处理。两个假设从不互相比较，也不用到不同[层]{.term-ref #stage}的序之间的任何相容性。
 
 **定义** (`WL`{.Agda}) 模块 `WL`{.Agda} 是序 `_≺_`{.Agda} 的层化可及性。
 <!--ja-->
@@ -2696,9 +2696,9 @@ private module WL = Sheafified _≺_ ℓ
 ```
 
 <!--en-->
-**Lemma** (`accByLevel`{.Agda}) Every member of level `k`{.Agda} is accessible for `_≺_`{.Agda}. The proof is a strong induction on `k`{.Agda}, by `WFI.induction`{.Agda} with `<-wellfounded`{.Agda}, in which the step is the local function `outer`{.Agda}.
+**Lemma** (`accByLevel`{.Agda}) Every member with first-appearance stage `k`{.Agda} is accessible for `_≺_`{.Agda}. The proof is a strong induction on `k`{.Agda}, by `WFI.induction`{.Agda} with `<-wellfounded`{.Agda}, in which the step is the local function `outer`{.Agda}.
 <!--zh-->
-**引理** (`accByLevel`{.Agda}) 层次为 `k`{.Agda} 的每个成员对 `_≺_`{.Agda} 都是可及的。证明是对 `k`{.Agda} 的强归纳，使用配合 `<-wellfounded`{.Agda} 的 `WFI.induction`{.Agda}，其归纳步是局部函数 `outer`{.Agda}。
+**引理** (`accByLevel`{.Agda}) 首现层为 `k`{.Agda} 的每个成员对 `_≺_`{.Agda} 都是可及的。证明是对 `k`{.Agda} 的强归纳，使用配合 `<-wellfounded`{.Agda} 的 `WFI.induction`{.Agda}，其归纳步是局部函数 `outer`{.Agda}。
 <!--ja-->
 **補題** (`accByLevel`{.Agda}) 水準 `k`{.Agda} のどの要素も `_≺_`{.Agda} について到達可能である。証明は `k`{.Agda} についての強い帰納法であり、`<-wellfounded`{.Agda} を伴う `WFI.induction`{.Agda} を用いる。帰納段階は局所関数 `outer`{.Agda} である。
 <!--/-->
@@ -2710,9 +2710,9 @@ accByLevel = WFI.induction <-wellfounded outer
 ```
 
 <!--en-->
-**Proof** The motive `Motive k`{.Agda} says that every member of level `k`{.Agda} is accessible. The step receives the hypothesis `ih`{.Agda} for all lower levels, and for a member `b`{.Agda} of level `k`{.Agda} it applies the inner induction `inside`{.Agda} to the point of the stage `k`{.Agda} given by the set of `b`{.Agda}.
+**Proof** The motive `Motive k`{.Agda} says that every member with first-appearance stage `k`{.Agda} is accessible. The step receives the hypothesis `ih`{.Agda} for all earlier first-appearance stages, and for a member `b`{.Agda} with first-appearance stage `k`{.Agda} it applies the inner induction `inside`{.Agda} to the point of the stage `k`{.Agda} given by the set of `b`{.Agda}.
 <!--zh-->
-**证明** 动机 `Motive k`{.Agda} 说层次为 `k`{.Agda} 的每个成员都是可及的。归纳步接收所有更低层次的假设 `ih`{.Agda}，对层次为 `k`{.Agda} 的成员 `b`{.Agda}，它把内层归纳 `inside`{.Agda} 用于由 `b`{.Agda} 的集合给出的层 `k`{.Agda} 的点。
+**证明** 动机 `Motive k`{.Agda} 说首现层为 `k`{.Agda} 的每个成员都是可及的。归纳步接收所有更早首现层的假设 `ih`{.Agda}，对首现层为 `k`{.Agda} 的成员 `b`{.Agda}，它把内层归纳 `inside`{.Agda} 用于由 `b`{.Agda} 的集合给出的[层]{.term-ref #stage} `k`{.Agda} 的点。
 <!--ja-->
 **証明** 動機 `Motive k`{.Agda} は、水準 `k`{.Agda} のすべての要素が到達可能であることを述べる。帰納段階はより低いすべての水準についての仮定 `ih`{.Agda} を受け取り、水準 `k`{.Agda} の要素 `b`{.Agda} に対しては、`b`{.Agda} の集合が与える段階 `k`{.Agda} の点に内側の帰納法 `inside`{.Agda} を適用する。
 <!--/-->
@@ -2728,7 +2728,7 @@ accByLevel = WFI.induction <-wellfounded outer
 <!--en-->
 The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in particular the well-foundedness `Ok.wellFounded`{.Agda} of `Below k`{.Agda}, which comes from the finite search. The module `WP`{.Agda} names the sheafified accessibility for `Below k`{.Agda}.
 <!--zh-->
-模块 `Ok`{.Agda} 汇集层 `k`{.Agda} 的序数据，特别是 `Below k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。模块 `WP`{.Agda} 命名 `Below k`{.Agda} 的层化可及性。
+模块 `Ok`{.Agda} 汇集[层]{.term-ref #stage} `k`{.Agda} 的序数据，特别是 `Below k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。模块 `WP`{.Agda} 命名 `Below k`{.Agda} 的层化可及性。
 <!--ja-->
 モジュール `Ok`{.Agda} は段階 `k`{.Agda} の順序のデータ、とくに有限探索から得られる `Below k`{.Agda} の整礎性 `Ok.wellFounded`{.Agda} をまとめる。モジュール `WP`{.Agda} は `Below k`{.Agda} の層化された到達可能性に名前を与える。
 <!--/-->
@@ -2739,9 +2739,9 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 ```
 
 <!--en-->
-**Definition** (`Z`{.Agda}) The inner induction proves, for each point `u`{.Agda} of the stage `k`{.Agda}, the property `Z u`{.Agda}: every member `c`{.Agda} of level `k`{.Agda} whose set is the set of `u`{.Agda} is accessible. It is a proposition, because accessibility is.
+**Definition** (`Z`{.Agda}) The inner induction proves, for each point `u`{.Agda} of the stage `k`{.Agda}, the property `Z u`{.Agda}: every member `c`{.Agda} with first-appearance stage `k`{.Agda} whose set is the set of `u`{.Agda} is accessible. It is a proposition, because accessibility is.
 <!--zh-->
-**定义** (`Z`{.Agda}) 内层归纳对层 `k`{.Agda} 的每个点 `u`{.Agda} 证明性质 `Z u`{.Agda}：层次为 `k`{.Agda} 且集合就是 `u`{.Agda} 的集合的每个成员 `c`{.Agda} 都是可及的。它是命题，因为可及性是命题。
+**定义** (`Z`{.Agda}) 内层归纳对[层]{.term-ref #stage} `k`{.Agda} 的每个点 `u`{.Agda} 证明性质 `Z u`{.Agda}：首现层为 `k`{.Agda} 且集合就是 `u`{.Agda} 的集合的每个成员 `c`{.Agda} 都是可及的。它是命题，因为可及性是命题。
 <!--ja-->
 **定義** (`Z`{.Agda}) 内側の帰納法は、段階 `k`{.Agda} の各点 `u`{.Agda} について性質 `Z u`{.Agda} を証明する。すなわち、水準が `k`{.Agda} で集合が `u`{.Agda} の集合であるすべての要素 `c`{.Agda} が到達可能である。到達可能性が命題なので、これは命題である。
 <!--/-->
@@ -2778,9 +2778,9 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 ```
 
 <!--en-->
-**Proof** Let `c`{.Agda} have level `k`{.Agda} and the set of `u`{.Agda}. To make `c`{.Agda} accessible by `W.acc`{.Agda}, take a predecessor `d`{.Agda} with `d ≺ c`{.Agda} and show that `d`{.Agda} is accessible. The goal `W.Acc♯ d`{.Agda} is null, so `rec♯`{.Agda} unpacks the sheaf existential `d ≺ c`{.Agda} into the level `kd`{.Agda} of `d`{.Agda} and a comparison. The level of `c`{.Agda} recorded there equals `k`{.Agda} by `level-unique`{.Agda}, and `subst2`{.Agda} moves the comparison to the level `k`{.Agda}.
+**Proof** Let `c`{.Agda} have first-appearance stage `k`{.Agda} and the set of `u`{.Agda}. To make `c`{.Agda} accessible by `W.acc`{.Agda}, take a predecessor `d`{.Agda} with `d ≺ c`{.Agda} and show that `d`{.Agda} is accessible. The goal `W.Acc♯ d`{.Agda} is null, so `rec♯`{.Agda} unpacks the sheaf existential `d ≺ c`{.Agda} into the first-appearance stage `kd`{.Agda} of `d`{.Agda} and a comparison. The first-appearance stage of `c`{.Agda} recorded there equals `k`{.Agda} by `level-unique`{.Agda}, and `subst2`{.Agda} moves the comparison to the first-appearance stage `k`{.Agda}.
 <!--zh-->
-**证明** 设 `c`{.Agda} 的层次为 `k`{.Agda}，集合是 `u`{.Agda} 的集合。要经 `W.acc`{.Agda} 使 `c`{.Agda} 可及，取前驱 `d`{.Agda} 满足 `d ≺ c`{.Agda}，并证明 `d`{.Agda} 可及。目标 `W.Acc♯ d`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把层化存在量化 `d ≺ c`{.Agda} 拆成 `d`{.Agda} 的层次 `kd`{.Agda} 和一个比较。那里记录的 `c`{.Agda} 的层次由 `level-unique`{.Agda} 等于 `k`{.Agda}，`subst2`{.Agda} 把比较移到层次 `k`{.Agda} 处。
+**证明** 设 `c`{.Agda} 的首现层为 `k`{.Agda}，集合是 `u`{.Agda} 的集合。要经 `W.acc`{.Agda} 使 `c`{.Agda} 可及，取前驱 `d`{.Agda} 满足 `d ≺ c`{.Agda}，并证明 `d`{.Agda} 可及。目标 `W.Acc♯ d`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把层化存在量化 `d ≺ c`{.Agda} 拆成 `d`{.Agda} 的首现层 `kd`{.Agda} 和一个比较。那里记录的 `c`{.Agda} 的首现层由 `level-unique`{.Agda} 等于 `k`{.Agda}，`subst2`{.Agda} 把比较移到首现层 `k`{.Agda} 处。
 <!--ja-->
 **証明** `c`{.Agda} の水準が `k`{.Agda} で、集合が `u`{.Agda} の集合であるとする。`W.acc`{.Agda} によって `c`{.Agda} を到達可能にするために、`d ≺ c`{.Agda} を満たす前者 `d`{.Agda} をとり、`d`{.Agda} が到達可能であることを示す。ゴール `W.Acc♯ d`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化 `d ≺ c`{.Agda} を、`d`{.Agda} の水準 `kd`{.Agda} と比較に開く。そこに記録された `c`{.Agda} の水準は `level-unique`{.Agda} によって `k`{.Agda} に等しく、`subst2`{.Agda} が比較を水準 `k`{.Agda} へ動かす。
 <!--/-->
@@ -2794,9 +2794,9 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 ```
 
 <!--en-->
-The local function `descend`{.Agda} treats the two alternatives of the comparison. If the level `kd`{.Agda} of `d`{.Agda} is below `k`{.Agda}, the outer hypothesis `ih`{.Agda} gives the accessibility of `d`{.Agda} directly.
+The local function `descend`{.Agda} treats the two alternatives of the comparison. If the first-appearance stage `kd`{.Agda} of `d`{.Agda} is below `k`{.Agda}, the outer hypothesis `ih`{.Agda} gives the accessibility of `d`{.Agda} directly.
 <!--zh-->
-局部函数 `descend`{.Agda} 处理比较的两种可能。若 `d`{.Agda} 的层次 `kd`{.Agda} 低于 `k`{.Agda}，则外层假设 `ih`{.Agda} 直接给出 `d`{.Agda} 的可及性。
+局部函数 `descend`{.Agda} 处理比较的两种可能。若 `d`{.Agda} 的首现层 `kd`{.Agda} 低于 `k`{.Agda}，则外层假设 `ih`{.Agda} 直接给出 `d`{.Agda} 的可及性。
 <!--ja-->
 局所関数 `descend`{.Agda} は比較の二つの場合を扱う。`d`{.Agda} の水準 `kd`{.Agda} が `k`{.Agda} より低ければ、外側の仮定 `ih`{.Agda} が `d`{.Agda} の到達可能性を直接与える。
 <!--/-->
@@ -2807,9 +2807,9 @@ The local function `descend`{.Agda} treats the two alternatives of the compariso
 ```
 
 <!--en-->
-If the levels are equal, then `d`{.Agda} lies in the stage `k`{.Agda}, and its set is below the set of `c`{.Agda} for `before k`{.Agda}. Since the set of `c`{.Agda} is the set of `u`{.Agda}, the point of `d`{.Agda} is below `u`{.Agda}, and the inner hypothesis `ihu`{.Agda} gives the accessibility of `d`{.Agda}. The equations only align the endpoints with the fixed stage `k`{.Agda}.
+If the first-appearance stages are equal, then `d`{.Agda} lies in the stage `k`{.Agda}, and its set is below the set of `c`{.Agda} for `before k`{.Agda}. Since the set of `c`{.Agda} is the set of `u`{.Agda}, the point of `d`{.Agda} is below `u`{.Agda}, and the inner hypothesis `ihu`{.Agda} gives the accessibility of `d`{.Agda}. The equations only align the endpoints with the fixed stage `k`{.Agda}.
 <!--zh-->
-若层次相等，则 `d`{.Agda} 位于层 `k`{.Agda}，它的集合按 `before k`{.Agda} 在 `c`{.Agda} 的集合之下。因为 `c`{.Agda} 的集合就是 `u`{.Agda} 的集合，`d`{.Agda} 的点在 `u`{.Agda} 之下，内层假设 `ihu`{.Agda} 便给出 `d`{.Agda} 的可及性。这些等式只是把两个端点对齐到固定的层 `k`{.Agda}。
+若首现层相等，则 `d`{.Agda} 位于[层]{.term-ref #stage} `k`{.Agda}，它的集合按 `before k`{.Agda} 在 `c`{.Agda} 的集合之下。因为 `c`{.Agda} 的集合就是 `u`{.Agda} 的集合，`d`{.Agda} 的点在 `u`{.Agda} 之下，内层假设 `ihu`{.Agda} 便给出 `d`{.Agda} 的可及性。这些等式只是把两个端点对齐到固定的[层]{.term-ref #stage} `k`{.Agda}。
 <!--ja-->
 水準が等しければ、`d`{.Agda} は段階 `k`{.Agda} にあり、その集合は `before k`{.Agda} に関して `c`{.Agda} の集合より下にある。`c`{.Agda} の集合は `u`{.Agda} の集合なので、`d`{.Agda} の点は `u`{.Agda} より下にあり、内側の仮定 `ihu`{.Agda} が `d`{.Agda} の到達可能性を与える。等式は、両端を固定した段階 `k`{.Agda} にそろえるだけである。
 <!--/-->
@@ -2825,7 +2825,7 @@ If the levels are equal, then `d`{.Agda} lies in the stage `k`{.Agda}, and its s
 <!--en-->
 The inner induction is the sheafified induction principle of the order `Below k`{.Agda}. Its inputs are the well-foundedness `Ok.wellFounded`{.Agda} of the stage, the property `Z`{.Agda} with its nullness `nZ`{.Agda}, and the step. It proves `Z u`{.Agda} for every point `u`{.Agda}, and in particular for the point of `b`{.Agda}.
 <!--zh-->
-内层归纳是序 `Below k`{.Agda} 的层化归纳原理。它的输入是该层的良基性 `Ok.wellFounded`{.Agda}、性质 `Z`{.Agda} 及其零化性 `nZ`{.Agda}，以及归纳步。它对每个点 `u`{.Agda} 证明 `Z u`{.Agda}，特别地，对 `b`{.Agda} 的点也成立。
+内层归纳是序 `Below k`{.Agda} 的层化归纳原理。它的输入是该[层]{.term-ref #stage}的良基性 `Ok.wellFounded`{.Agda}、性质 `Z`{.Agda} 及其零化性 `nZ`{.Agda}，以及归纳步。它对每个点 `u`{.Agda} 证明 `Z u`{.Agda}，特别地，对 `b`{.Agda} 的点也成立。
 <!--ja-->
 内側の帰納法は、順序 `Below k`{.Agda} の層化された帰納法の原理である。入力は段階の整礎性 `Ok.wellFounded`{.Agda}、性質 `Z`{.Agda} とその零化性 `nZ`{.Agda}、そして帰納段階である。これはすべての点 `u`{.Agda} について、とくに `b`{.Agda} の点について `Z u`{.Agda} を証明する。
 <!--/-->
@@ -2836,9 +2836,9 @@ The inner induction is the sheafified induction principle of the order `Below k`
 ```
 
 <!--en-->
-**Theorem** (`limit-wf`{.Agda}) The order `_≺_`{.Agda} is well-founded in the sheafified sense. Every member has a level, in the sheaf existential, by `levelExists`{.Agda}, and the goal `WL.Acc♯ a`{.Agda} is null, so `rec♯`{.Agda} eliminates the existential and `accByLevel`{.Agda} gives the accessibility.
+**Theorem** (`limit-wf`{.Agda}) The order `_≺_`{.Agda} is well-founded in the sheafified sense. Every member has a first-appearance stage, in the sheaf existential, by `levelExists`{.Agda}, and the goal `WL.Acc♯ a`{.Agda} is null, so `rec♯`{.Agda} eliminates the existential and `accByLevel`{.Agda} gives the accessibility.
 <!--zh-->
-**定理** (`limit-wf`{.Agda}) 序 `_≺_`{.Agda} 在层化的意义下是良基的。由 `levelExists`{.Agda}，每个成员在层化存在量化之中都有层次，目标 `WL.Acc♯ a`{.Agda} 是零化的，所以 `rec♯`{.Agda} 消去这个存在量化，`accByLevel`{.Agda} 给出可及性。
+**定理** (`limit-wf`{.Agda}) 序 `_≺_`{.Agda} 在层化的意义下是良基的。由 `levelExists`{.Agda}，每个成员在层化存在量化之中都有首现层，目标 `WL.Acc♯ a`{.Agda} 是零化的，所以 `rec♯`{.Agda} 消去这个存在量化，`accByLevel`{.Agda} 给出可及性。
 <!--ja-->
 **定理** (`limit-wf`{.Agda}) 順序 `_≺_`{.Agda} は層化された意味で整礎である。`levelExists`{.Agda} により、どの要素も層化存在量化の中で水準をもち、ゴール `WL.Acc♯ a`{.Agda} は零化命題なので、`rec♯`{.Agda} がその存在量化を除去し、`accByLevel`{.Agda} が到達可能性を与える。
 <!--/-->
@@ -2865,9 +2865,9 @@ limitOrder = record
 ```
 
 <!--en-->
-The remaining three fields are the order laws: irreflexivity is `limit-irrefl`{.Agda}, transitivity is `limit-trans`{.Agda}, and well-foundedness is `limit-wf`{.Agda}. Levels are the primary key, and elements of the same level are compared by the order of that finite stage. Since the record is a `SWO♯`{.Agda}, least elements of inhabited properties on the limit stage can be selected from it.
+The remaining three fields are the order laws: irreflexivity is `limit-irrefl`{.Agda}, transitivity is `limit-trans`{.Agda}, and well-foundedness is `limit-wf`{.Agda}. First-appearance stages are the primary key, and elements with the same first-appearance stage are compared by the order of that finite stage. Since the record is a `SWO♯`{.Agda}, least elements of inhabited properties on the limit stage can be selected from it.
 <!--zh-->
-其余三个字段是序定律：非自反性是 `limit-irrefl`{.Agda}，传递性是 `limit-trans`{.Agda}，良基性是 `limit-wf`{.Agda}。层次是主键，层次相同的元素按该有限层的序比较。因为这个记录是 `SWO♯`{.Agda}，极限层上有居的性质的最小元可以由它选出。
+其余三个字段是序定律：非自反性是 `limit-irrefl`{.Agda}，传递性是 `limit-trans`{.Agda}，良基性是 `limit-wf`{.Agda}。首现层是主键，首现层相同的元素按该有限层的序比较。因为这个记录是 `SWO♯`{.Agda}，极限层上有居的性质的最小元可以由它选出。
 <!--ja-->
 残りの三つのフィールドは順序の法則であり、非反射性は `limit-irrefl`{.Agda}、推移性は `limit-trans`{.Agda}、整礎性は `limit-wf`{.Agda} である。水準が第一の鍵であり、水準が同じ要素は、その有限段階の順序で比べる。このレコードは `SWO♯`{.Agda} なので、極限段階上の居住された性質の最小要素をここから選べる。
 <!--/-->
@@ -2885,15 +2885,15 @@ Tallies climb through the definable power sets, support the well-founded order o
 
 The relation `precedes`{.Agda} compares two subsets at the earliest point of disagreement. It is irreflexive without hypotheses, transitive by comparing two witnesses, and trichotomous by classical case distinctions inside the sheaf existential, together with the least elements of the base order. Well-foundedness does not follow from the definition of the comparison alone, as the descending chain of subsets of the natural numbers shows. Here it comes from the tally, through the module `Search`{.Agda}. Classical reasoning entered only at null goals, in `decisions`{.Agda}, in `precedes-tri`{.Agda}, in `wellFounded`{.Agda} and in `levelExists`{.Agda}, and none of the statements mentions excluded middle.
 
-Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.Agda}. The level is the primary key, and the order of the finite stage at that level is the secondary one.
+Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.Agda}. The first-appearance stage is the primary key, and the order of that finite stage is the secondary one.
 <!--zh-->
 ## 小结
 
-清单沿着可定义幂集向上攀升，在每个数码层上支撑最早分歧所定的良基序，最终在 `Lset ω`{.Agda} 上得到 `limitOrder`{.Agda}。清单 `Tally`{.Agda} 是本章拥有的全部有限性：一份覆盖某层的有限列表，不要求单射，也不要求相等可判定。函数 `powerTally`{.Agda} 通过枚举清单上的掩码，把清单从一个层带到它的可定义幂集，`stageOrder`{.Agda} 沿数码运行这一步，于是每个有限层都有清单和序。
+清单沿着可定义幂集向上攀升，在每个数码[层]{.term-ref #stage}上支撑最早分歧所定的良基序，最终在 `Lset ω`{.Agda} 上得到 `limitOrder`{.Agda}。清单 `Tally`{.Agda} 是本章拥有的全部有限性：一份覆盖某[层]{.term-ref #stage}的有限列表，不要求单射，也不要求相等可判定。函数 `powerTally`{.Agda} 通过枚举清单上的掩码，把清单从一个[层]{.term-ref #stage}带到它的可定义幂集，`stageOrder`{.Agda} 沿数码运行这一步，于是每个有限层都有清单和序。
 
 关系 `precedes`{.Agda} 在最早的分歧点比较两个子集。它无需假设就是非自反的，通过比较两个见证而传递，通过层化存在量化之内的经典分情形，连同基序的最小元而三歧。良基性不能仅由比较的定义得出，自然数子集的下降链说明了这一点。在这里，它通过模块 `Search`{.Agda} 来自清单。经典推理只在零化的目标处进入，出现在 `decisions`{.Agda}、`precedes-tri`{.Agda}、`wellFounded`{.Agda} 和 `levelExists`{.Agda} 中，所有陈述都没有提到排中律。
 
-最后，`limitOrder`{.Agda} 是 `Lset ω`{.Agda} 的成员上的严格良序。层次是主键，该层次上有限层的序是次键。
+最后，`limitOrder`{.Agda} 是 `Lset ω`{.Agda} 的成员上的严格良序。首现层是主键，该有限层的序是次键。
 <!--ja-->
 ## まとめ
 

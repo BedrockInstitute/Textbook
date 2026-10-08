@@ -83,7 +83,7 @@ import Cubical.Data.Nat.Order as NatOrder
 <!--en-->
 This logical situation fixes the order of the proof. Before the descent consumes the merely inhabited hypothesis, we first show that leastness at a point is a proposition and that the total type of least witnesses is also a proposition, for a carrier that is a set and a sheaf. Trichotomy supplies the path between any two candidates, as a case analysis into the null proposition stating that they are equal, while impossible strict comparisons are discharged by their minimality. Only after that uniqueness argument can the sheaf existential of least witnesses be turned into an actual element.
 <!--zh-->
-这个逻辑情形决定了证明的次序。在下降过程消耗仅仅非空的假设之前，先证明固定一点上的极小性是命题，并对本身是集合与层的载体证明极小见证的总类型也是命题。三分律给出任意两个候选之间的路径，做法是落到「二者相等」这一零化命题上分情形；而与极小性冲突的严格比较则被排除。只有完成这段唯一性论证之后，极小见证的层化存在量化才能变成真正的元素。
+这个逻辑情形决定了证明的次序。在下降过程消耗仅仅非空的假设之前，先证明固定一点上的极小性是命题，并对本身是集合与[层]{.term-ref #sheaf}的载体证明极小见证的总类型也是命题。三分律给出任意两个候选之间的路径，做法是落到「二者相等」这一零化命题上分情形；而与极小性冲突的严格比较则被排除。只有完成这段唯一性论证之后，极小见证的层化存在量化才能变成真正的元素。
 <!--ja-->
 この論理的状況が証明の順序を定める。降下が単に非空であるという仮定を消費する前に、まず固定した点での最小性が命題であり、台が集合かつ層であるとき最小証人の全体型も命題であることを示す。三分律は、二つが等しいという零化命題へ向けた場合分けによって、任意の二候補の間のパスを与え、最小性と両立しない狭義比較は排除される。この一意性の議論を終えて初めて、最小証人の層化存在量化から実際の要素を取り出せる。
 <!--/-->
@@ -125,7 +125,7 @@ A strict well-order is not just a relation: it is a relation together with the l
 <!--zh-->
 ## 束
 
-严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与层这一侧：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A`{.Agda} 住在等级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
+严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与[层]{.term-ref #sheaf}这一侧：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A`{.Agda} 住在等级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
 <!--ja-->
 ## 狭義整列順序の構造
 
@@ -151,7 +151,7 @@ record SWO♯ {ℓc : Level} (A : Type ℓc) : Type (ℓ-max ℓc (ℓ-suc (ℓ-
 <!--en-->
 The remaining three fields are the order laws. `irr∙`{.Agda} says no element is below itself, `trans∙`{.Agda} is transitivity, and `wf∙`{.Agda} asserts that every element of `A`{.Agda} is accessible for the relation in the sheafified sense. Accessibility is the inductive principle behind well-founded recursion: given `acc rs`{.Agda} at `a`{.Agda}, the function `rs`{.Agda} produces accessibility data for every smaller element. The sheafified version has further constructors that glue accessibility data along irrefutable propositions, so recursion into families of sheaves and induction into null propositions are available. It is precisely this supply, handed down step by step, that makes the descent in the search terminate.
 <!--zh-->
-其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿不可反驳命题粘合可及性数据的构造子，因此可以向层族递归、向零化命题归纳。正是这份逐步下传的供给使搜索中的下降得以终止。
+其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿不可反驳命题粘合可及性数据的构造子，因此可以向[层]{.term-ref #sheaf}族递归、向零化命题归纳。正是这份逐步下传的供给使搜索中的下降得以终止。
 <!--ja-->
 残りの三つのフィールドは順序の法則である。`irr∙`{.Agda} はどの要素も自分自身より小さくないことを言い、`trans∙`{.Agda} は推移性、そして `wf∙`{.Agda} は `A`{.Agda} のすべての要素がこの関係について層化された意味で到達可能であると主張する。到達可能性は整礎再帰の背後にある帰納原理である。`a`{.Agda} における `acc rs`{.Agda} が与えられると、関数 `rs`{.Agda} はより小さい各要素に対して到達可能性のデータを生み出す。層化された版には、反論不能な命題に沿って到達可能性のデータを貼り合わせる構成子がさらにあり、層の族への再帰と零化命題への帰納が使える。段階ごとに受け渡されるこの供給こそが、探索の降下を停止させるものである。
 <!--/-->
@@ -168,7 +168,7 @@ Fix a strict well-order `w`{.Agda} on `A`{.Agda}. For a predicate `P`{.Agda} val
 <!--zh-->
 ## 极小元
 
-固定 `A`{.Agda} 上的一个严格良序 `w`{.Agda}。对取值于零化命题的谓词 `P`{.Agda}，元素 `a`{.Agda} 是 `P`{.Agda} 的极小元，当它满足 `P`{.Agda} 且没有满足 `P`{.Agda} 的元素严格位于其下。「是极小元」是命题；当载体是集合并且是层时，「极小元」这个类型整体也是命题：给定两个，三歧排除两个严格情形并强制相等。这两条命题性事实是本章的关键。连同搜索之后证明的「极小性是零化命题」，正是它们让下文的搜索把仅仅非空的子集变成真正的极小元。
+固定 `A`{.Agda} 上的一个严格良序 `w`{.Agda}。对取值于零化命题的谓词 `P`{.Agda}，元素 `a`{.Agda} 是 `P`{.Agda} 的极小元，当它满足 `P`{.Agda} 且没有满足 `P`{.Agda} 的元素严格位于其下。「是极小元」是命题；当载体是集合并且是[层]{.term-ref #sheaf}时，「极小元」这个类型整体也是命题：给定两个，三歧排除两个严格情形并强制相等。这两条命题性事实是本章的关键。连同搜索之后证明的「极小性是零化命题」，正是它们让下文的搜索把仅仅非空的子集变成真正的极小元。
 <!--ja-->
 ## 最小要素
 
@@ -215,7 +215,7 @@ Both components of `IsLeast P a`{.Agda} are propositions: the first by the certi
 <!--en-->
 For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as soon as their first components agree, provided the second is propositional; the remaining task, equating the first components, is carried out by `rec♯`{.Agda} and the auxiliary `decide`{.Agda}. This needs the carrier to be a set and a sheaf, so that the equation between two candidates is a null proposition.
 <!--zh-->
-对极小元的整体类型，`Σ≡Prop`{.Agda} 在第二分量是命题时，只要两个二元组的第一分量相等就识别它们；剩下的任务，即证明第一分量相等，由 `rec♯`{.Agda} 与辅助函数 `decide`{.Agda} 完成。这要求载体是集合并且是层，使得两个候选之间的等式是零化命题。
+对极小元的整体类型，`Σ≡Prop`{.Agda} 在第二分量是命题时，只要两个二元组的第一分量相等就识别它们；剩下的任务，即证明第一分量相等，由 `rec♯`{.Agda} 与辅助函数 `decide`{.Agda} 完成。这要求载体是集合并且是[层]{.term-ref #sheaf}，使得两个候选之间的等式是零化命题。
 <!--ja-->
 最小要素全体の型については、`Σ≡Prop`{.Agda} は第二成分が命題であるとき、第一成分が一致すれば二つの対を同一視する。残る課題である第一成分の一致の証明は、`rec♯`{.Agda} と補助関数 `decide`{.Agda} が行う。これには台が集合かつ層であることが要り、二候補の間の等式が零化命題になる。
 <!--/-->
@@ -230,7 +230,7 @@ For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as
 <!--en-->
 To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m m'`{.Agda}, a sheaf existential of `Tri`{.Agda}. The goal `m ≡ m'`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf: `sepSheaf`{.Agda} says that two elements equal under an irrefutable hypothesis are equal. So `rec♯`{.Agda} applies.
 <!--zh-->
-为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是层：`sepSheaf`{.Agda} 说在不可反驳的假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用。
+为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是[层]{.term-ref #sheaf}：`sepSheaf`{.Agda} 说在不可反驳的假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用。
 <!--ja-->
 二つの最小要素 `m`{.Agda} と `m'`{.Agda} を比較するために、`Tri`{.Agda} の層化存在量化である `tri∙ m m'`{.Agda} を除去する。目標 `m ≡ m'`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので零化命題である。`sepSheaf`{.Agda} は、反論不能な仮定のもとで等しい二つの要素が等しいことを述べる。したがって `rec♯`{.Agda} が使える。
 <!--/-->
@@ -244,7 +244,7 @@ To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m
 <!--en-->
 The function `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, then `m'`{.Agda} is least and `m`{.Agda} satisfies the predicate, so `m`{.Agda} should not be strictly below `m'`{.Agda}: contradiction, via `⊥₀-rec`{.Agda}, which discharges any goal from an impossible case. The symmetric case is analogous. In the remaining case the comparison itself hands over the path `e : m ≡ m'`{.Agda}, which is returned directly. Together with `Σ≡Prop`{.Agda}, this proves `isPropLeastOf`{.Agda}: for a carrier that is a set and a sheaf, the type of least witnesses for `P`{.Agda} is a proposition, so leastness, once it exists, is unique.
 <!--zh-->
-函数 `decide`{.Agda} 检查三种情形。若 `m <∙ m'`{.Agda}，则 `m'`{.Agda} 是极小元而 `m`{.Agda} 满足谓词，于是 `m`{.Agda} 不应严格小于 `m'`{.Agda}：矛盾，经由 `⊥₀-rec`{.Agda}，它从不可能情形导出任何目标。对称情形类似。剩下的情形中比较本身交出路径 `e : m ≡ m'`{.Agda}，直接返回即可。结合 `Σ≡Prop`{.Agda}，这证明了 `isPropLeastOf`{.Agda}：对既是集合又是层的载体，`P`{.Agda} 的极小见证类型是命题，故极小性一旦存在便唯一。
+函数 `decide`{.Agda} 检查三种情形。若 `m <∙ m'`{.Agda}，则 `m'`{.Agda} 是极小元而 `m`{.Agda} 满足谓词，于是 `m`{.Agda} 不应严格小于 `m'`{.Agda}：矛盾，经由 `⊥₀-rec`{.Agda}，它从不可能情形导出任何目标。对称情形类似。剩下的情形中比较本身交出路径 `e : m ≡ m'`{.Agda}，直接返回即可。结合 `Σ≡Prop`{.Agda}，这证明了 `isPropLeastOf`{.Agda}：对既是集合又是[层]{.term-ref #sheaf}的载体，`P`{.Agda} 的极小见证类型是命题，故极小性一旦存在便唯一。
 <!--ja-->
 関数 `decide`{.Agda} が三つの場合を検査する。`m <∙ m'`{.Agda} なら、`m'`{.Agda} は最小であり `m`{.Agda} は述語を満たすので、`m`{.Agda} が真に `m'`{.Agda} より小さいはずがない。矛盾である。これは不可能な場合から任意の目標を導く `⊥₀-rec`{.Agda} による。対称な場合も同様である。残る場合では、比較そのものがパス `e : m ≡ m'`{.Agda} を渡してくるので、それを直接返す。`Σ≡Prop`{.Agda} と合わせて、これが `isPropLeastOf`{.Agda} を証明する。台が集合かつ層であれば `P`{.Agda} の最小証人の型は命題であり、したがって最小性は存在すれば一意である。
 <!--/-->
@@ -406,7 +406,7 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
 <!--en-->
 The search so far yields only a sheaf existential of a least witness. The module `Least`{.Agda} turns it into data. It assumes Ω♯-resizing `Ωr : ΩResizing♯ ℓ`{.Agda} and a carrier `A : Type (ℓ-suc ℓ)`{.Agda} that is a set and a sheaf, together with a strict well-order `w`{.Agda} on it.
 <!--zh-->
-到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙降级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是层的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
+到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙降级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是[层]{.term-ref #sheaf}的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
 <!--ja-->
 ここまでの探索は最小証人の層化存在量化を与えるだけである。モジュール `Least`{.Agda} はそれをデータに変える。層化命題宇宙リサイズ `Ωr : ΩResizing♯ ℓ`{.Agda} と、集合かつ層である台 `A : Type (ℓ-suc ℓ)`{.Agda}、およびその上の狭義整列順序 `w`{.Agda} を仮定する。
 <!--/-->
@@ -555,7 +555,7 @@ Strict well-orders can now be passed around as a single structure, compared by t
 <!--zh-->
 ## 小结
 
-现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExists`{.Agda} 在层化存在量化之内找到最小见证，而当载体既是集合又是层时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证；`leastOfFormula`{.Agda} 则要求公式、环境与读取定理齐备，面向模型的代码才能使用同一套搜索。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的内部排中律的形式进入，所假设的只有降级，从不假设外部的排中律；束的定义、其定律与自然数序本身两者都不涉及。
+现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExists`{.Agda} 在层化存在量化之内找到最小见证，而当载体既是集合又是[层]{.term-ref #sheaf}时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证；`leastOfFormula`{.Agda} 则要求公式、环境与读取定理齐备，面向模型的代码才能使用同一套搜索。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的内部排中律的形式进入，所假设的只有降级，从不假设外部的排中律；束的定义、其定律与自然数序本身两者都不涉及。
 <!--ja-->
 ## まとめ
 

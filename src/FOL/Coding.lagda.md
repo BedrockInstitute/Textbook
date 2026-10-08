@@ -74,7 +74,7 @@ The two pieces of data are an injective pairing and an injective numeral map. `p
 <!--en-->
 The objects being coded come from the syntax layer: the inductive types `Term`{.Agda} and `Formula`{.Agda}, built from two term constructors (`con` for a set constant, `var` for a variable) and ten formula constructors, from the atoms `_∈̇_` and `_≐_` through the connectives and the bounded and unbounded quantifiers. From the structure itself, only the carrier `S` is used, since coding attaches no set-theoretic operation to syntax. The empty type appears only as the codomain of impossible equations, in proofs that certain codes cannot coincide.
 <!--zh-->
-被编码的对象来自句法层：归纳类型 `Term`{.Agda} 与 `Formula`{.Agda}，由两个词项构造子 (集合常元 `con` 与变元 `var`) 和十个公式构造子组成，从原子式 `_∈̇_` 与 `_≐_` 一直到联结词以及有界与无界量词。结构本身只用到载体 `S`，因为编码不给语法附加任何集合论运算。空类型只作为不可能等式的值域出现，用于证明某些码不可能重合。
+被编码的对象来自句法一侧：归纳类型 `Term`{.Agda} 与 `Formula`{.Agda}，由两个词项构造子 (集合常元 `con` 与变元 `var`) 和十个公式构造子组成，从原子式 `_∈̇_` 与 `_≐_` 一直到联结词以及有界与无界量词。结构本身只用到载体 `S`，因为编码不给语法附加任何集合论运算。空类型只作为不可能等式的值域出现，用于证明某些码不可能重合。
 <!--ja-->
 符号化される対象は構文の側から来る。すなわち帰納型 `Term`{.Agda} と `Formula`{.Agda} で、項の構成子は 2 つ (集合定数 `con` と変数 `var`)、論理式の構成子は 10 個あり、原子式 `_∈̇_` と `_≐_` から結合子、有界・無界量化子に至る。構造そのものから使うのは台 `S` だけで、符号化が構文に集合論の演算を付加することはないからである。空型は、特定の符号が一致しえないことを証明するときの、ありえない等式の値域としてだけ現れる。
 <!--/-->
@@ -541,7 +541,7 @@ The unbounded quantifiers simplify the recipe: the payload is a single sub-code,
 <!--en-->
 The bounded existential mirrors the bounded universal, completing the ten cases. The top level then assembles the theorem. Given `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`, `go` needs a match of `ψ` against the tag of `φ`, but `matches ψ` lives at the tag of `ψ`. These may differ as numbers, so the match is transported: `tp .fst` is a path `tagOf φ ≡ tagOf ψ`, and `subst` along its symmetry re-indexes `matches ψ` to the type `Match (tagOf φ) ψ`, which is exactly what `go` expects.
 <!--zh-->
-有界存在量词与有界全称平行，十个情形到此齐备。顶层随后组装定理。给定 `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`，`go` 需要一个以 `φ` 之标签索引的 `ψ` 的匹配，而 `matches ψ` 位于 `ψ` 的标签处。作为数二者可能不同，因此匹配要被转移：`tp .fst` 是一条路径 `tagOf φ ≡ tagOf ψ`，沿其对称作 `subst` 便把 `matches ψ` 重定索引到类型 `Match (tagOf φ) ψ`，这正是 `go` 所期望的。
+有界存在量词与有界全称平行，十个情形到此齐备。随后组装整个定理。给定 `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`，`go` 需要一个以 `φ` 之标签索引的 `ψ` 的匹配，而 `matches ψ` 位于 `ψ` 的标签处。作为数二者可能不同，因此匹配要被转移：`tp .fst` 是一条路径 `tagOf φ ≡ tagOf ψ`，沿其对称作 `subst` 便把 `matches ψ` 重定索引到类型 `Match (tagOf φ) ψ`，这正是 `go` 所期望的。
 <!--ja-->
 有界存在量化子は有界全称量化子と対応しており、これで 10 の場合がそろう。そのうえで大域的な定理が組み立てられる。`e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝` が与えられると、`go` には `φ` のタグで添字づけられた `ψ` の適合が必要であるが、`matches ψ` は `ψ` のタグのところに住んでいる。数として両者は異なり得るので、適合を輸送する。`tp .fst` は道 `tagOf φ ≡ tagOf ψ` であり、その対称に沿って `subst` すると `matches ψ` は型 `Match (tagOf φ) ψ` に添字づけ直され、これは `go` が期待するものとちょうど一致する。
 <!--/-->

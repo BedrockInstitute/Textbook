@@ -45,9 +45,9 @@ open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 
 A first-order formula speaks only of membership and equality, so an object-language formula can recognize a set only by saying which members it has. The target of recognition is the Kuratowski pair `pr U W`{.Agda}, which is the unordered pair of the singleton of `U`{.Agda} and the unordered pair of `U`{.Agda} and `W`{.Agda}. The formulas are read in the hierarchy `𝒮ᵥ`{.Agda}, where the underlying type of membership is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
-## 层级上的语义
+## [层级]{.term-ref #hierarchy}上的语义
 
-一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在层级 `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
+一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 階層上の意味論
 
@@ -95,7 +95,7 @@ The library of the hierarchy describes membership in `⁅ u ⁆s`{.Agda} and in 
 <!--zh-->
 ## 单元素集与无序对的成员
 
-层级的库描述了属于 `⁅ u ⁆s`{.Agda} 与属于 `⁅ u , v ⁆`{.Agda} 的含义。我们把它改写成下面使用的形式。单元素集的成员等于那个元素，而任何等于该元素的集合都是成员。
+[层级]{.term-ref #hierarchy}的库描述了属于 `⁅ u ⁆s`{.Agda} 与属于 `⁅ u , v ⁆`{.Agda} 的含义。我们把它改写成下面使用的形式。单元素集的成员等于那个元素，而任何等于该元素的集合都是成员。
 
 **构造** (`∈sgl-elim`{.Agda} `∈sgl-intro`{.Agda})
 

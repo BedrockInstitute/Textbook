@@ -63,7 +63,7 @@ The set of environments that satisfy a formula must be an element of the constru
 <!--en-->
 Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨_`{.Agda}, supplied by the module `AbsL`{.Agda}.
 <!--zh-->
-描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。层级的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨_`{.Agda}，由模块 `AbsL`{.Agda} 提供。
+描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨_`{.Agda}，由模块 `AbsL`{.Agda} 提供。
 <!--ja-->
 記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨_`{.Agda} と書き、モジュール `AbsL`{.Agda} が与える。
 <!--/-->

@@ -72,7 +72,7 @@ The axioms assert facts directly in `Ω♯ ℓ`{.Agda}. Their constant interpret
 <!--en-->
 The working vocabulary for the axioms is assembled here. The syntax chapter supplies `Formula`{.Agda}, the membership symbol `∈̇`{.Agda}, and the constructors `var`{.Agda} and `con`{.Agda}; separation and replacement will take formulas as genuine inputs. The semantics chapter contributes the module `At`, which fixes a constant interpretation and exposes satisfaction for formulas at it. From the host library come `Σ≡Prop`{.Agda}, used to reduce a path of dependent pairs whose second components are propositions, and the empty type `⊥₀`. The chapter on double-negation sheaves supplies the underlying type `⟨_⟩♯`{.Agda} of a null proposition, the fact `isSetHProp♯`{.Agda} that null propositions form a set, the sheaf existential `∥_∥♯[_]`{.Agda} for the axiom of choice, and the module `Connectives` of connectives and quantifiers on null propositions. The chapter on sheafified accessibility supplies the module `Sheafified`{.Agda}, whose well-foundedness `WellFounded♯` is what foundation will record.
 <!--zh-->
-这里汇集公理所需的工作词汇。语法章提供 `Formula`{.Agda}、元素符号 `∈̇`{.Agda} 与构造子 `var`{.Agda}、`con`{.Agda}；分离与替换将把公式作为真正的输入。语义章贡献模块 `At`，它固定一个常元解释，并给出该解释下公式的满足关系。宿主库则提供 `Σ≡Prop`{.Agda} (用于化归第二分量为命题的依值对的路径) 与空类型 `⊥₀`。双重否定层一章提供零化命题的底层类型 `⟨_⟩♯`{.Agda}、零化命题构成集合的事实 `isSetHProp♯`{.Agda}、选择公理所用的层化存在量化 `∥_∥♯[_]`{.Agda}，以及零化命题上的联结词与量词模块 `Connectives`。层化可及性一章提供模块 `Sheafified`{.Agda}，基础公理将要记录的就是其中的良基性 `WellFounded♯`。
+这里汇集公理所需的工作词汇。语法章提供 `Formula`{.Agda}、元素符号 `∈̇`{.Agda} 与构造子 `var`{.Agda}、`con`{.Agda}；分离与替换将把公式作为真正的输入。语义章贡献模块 `At`，它固定一个常元解释，并给出该解释下公式的满足关系。宿主库则提供 `Σ≡Prop`{.Agda} (用于化归第二分量为命题的依值对的路径) 与空类型 `⊥₀`。双重否定[层]{.term-ref #sheaf}一章提供零化命题的底层类型 `⟨_⟩♯`{.Agda}、零化命题构成集合的事实 `isSetHProp♯`{.Agda}、选择公理所用的层化存在量化 `∥_∥♯[_]`{.Agda}，以及零化命题上的联结词与量词模块 `Connectives`。层化可及性一章提供模块 `Sheafified`{.Agda}，基础公理将要记录的就是其中的良基性 `WellFounded♯`。
 <!--ja-->
 ここで公理に必要な作業用の語彙をそろえる。構文の章は `Formula`{.Agda}、所属記号 `∈̇`{.Agda}、構成子 `var`{.Agda} と `con`{.Agda} を供給し、分出と置換は論理式を本物の入力として受け取ることになる。意味論の章はモジュール `At` を提供する。これは定数解釈を一つに固定し、その解釈での論理式の充足を公開する。ホストのライブラリからは、第二成分が命題である依存対のパスを帰着させる `Σ≡Prop`{.Agda} と、空の型 `⊥₀` が来る。二重否定層の章は、零化命題の基礎型 `⟨_⟩♯`{.Agda}、零化命題が集合をなすという事実 `isSetHProp♯`{.Agda}、選択公理で使う層化存在量化 `∥_∥♯[_]`{.Agda}、零化命題の結合子と量化子のモジュール `Connectives` を供給する。層化された到達可能性の章はモジュール `Sheafified`{.Agda} を供給し、基礎の公理が記録するのはその整礎性 `WellFounded♯` である。
 <!--/-->
@@ -255,7 +255,7 @@ Here is the heart of the chapter. The fields group into three kinds. First, exte
 <!--en-->
 The record is a structure with null-proposition truth values plus the guarantees the axioms demand, and it itself lives in `Type (ℓ-suc (ℓ-suc ℓ))` because its fields quantify over all of `S`. The first two fields are not of the unique-existence form. Extensionality is the implication from pointwise agreement of membership truth values to a path `a ≡ b`, exactly the hypothesis that made `setOf-unique` work. Foundation takes `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`, well-foundedness of the Type-valued membership in the sheafified sense: every element is accessible, where accessibility is also closed under gluing along irrefutable propositions at level `ℓ`. This supports induction along membership into null propositions and recursion into sheaves, and it excludes infinite descending chains. The remaining fields each assert `isContr (SetOf Q)` for a class `Q`.
 <!--zh-->
-这个 record 是零化命题值结构加上公理所要求的保证；由于字段量化了整个 `S`，它自身住在 `Type (ℓ-suc (ℓ-suc ℓ))`。头两个字段不是唯一存在形态。外延性是从元素真值逐点相等得到路径 `a ≡ b` 的蕴涵，正是让 `setOf-unique` 得以成立的那个假设。基础公理取 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`，即层化意义下 Type 值成员关系的良基性：每个元素都是可及的，而可及性还对沿等级 `ℓ` 上不可反驳命题的粘合封闭。这支持沿成员关系向零化命题的归纳与向层的递归，并排除无穷下降链。其余字段各自对某个类 `Q` 断言 `isContr (SetOf Q)`。
+这个 record 是零化命题值结构加上公理所要求的保证；由于字段量化了整个 `S`，它自身住在 `Type (ℓ-suc (ℓ-suc ℓ))`。头两个字段不是唯一存在形态。外延性是从元素真值逐点相等得到路径 `a ≡ b` 的蕴涵，正是让 `setOf-unique` 得以成立的那个假设。基础公理取 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`，即层化意义下 Type 值成员关系的良基性：每个元素都是可及的，而可及性还对沿等级 `ℓ` 上不可反驳命题的粘合封闭。这支持沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归，并排除无穷下降链。其余字段各自对某个类 `Q` 断言 `isContr (SetOf Q)`。
 <!--ja-->
 この record は、零化命題値の構造に公理が要求する保証を加えたものである。フィールドが `S` 全体を量化するため、record 自身は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。最初の二つのフィールドは一意存在の形ではない。外延性は、所属の真理値が各点で一致することからパス `a ≡ b` を得る含意であり、`setOf-unique` を成立させた仮定そのものである。基礎の公理は `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`、つまり層化された意味での Type 値の所属関係の整礎性である。どの要素も到達可能であり、その到達可能性はレベル `ℓ` の反論不能な命題に沿った貼り合わせにも閉じている。これは所属に沿った零化命題への帰納と層への再帰を可能にし、無限降下列を排除する。残りのフィールドはそれぞれ、あるクラス `Q` に対して `isContr (SetOf Q)` を主張する。
 <!--/-->
@@ -313,7 +313,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 
 ## 基础公理为何置于元层面
 
-其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都有模型。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上不可反驳命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向层族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和层为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
+其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都有模型。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上不可反驳命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向[层]{.term-ref #sheaf}族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和[层]{.term-ref #sheaf}为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
 
 ## 派生运算
 
@@ -748,13 +748,13 @@ A model built inside the hierarchy, such as the constructible universe, has a di
 <!--zh-->
 ## 基本公理及其提升
 
-在层级内部构造的模型，例如可构造宇宙，有另一种账目。它的构造本身可能就消耗了假设的一部分，所以没有哪个字段是免费的；它的分离又只限于对象语言的公式，所以无法按任意的小条件分离。仍然可以记录的是：哪些公理在构造之外不再需要任何东西。基本公理是外延、基础、空集、配对、并、按 `Δ₀`{.Agda} 公式的分离与无穷；对任意公式的分离、替换与幂集构成提升。
+在[层级]{.term-ref #hierarchy}内部构造的模型，例如可构造宇宙，有另一种账目。它的构造本身可能就消耗了假设的一部分，所以没有哪个字段是免费的；它的分离又只限于对象语言的公式，所以无法按任意的小条件分离。仍然可以记录的是：哪些公理在构造之外不再需要任何东西。基本公理是外延、基础、空集、配对、并、按 `Δ₀`{.Agda} 公式的分离与无穷；对任意公式的分离、替换与幂集构成提升。
 
 **定义** (`isBasicModel`{.Agda}) 基本模型提供各条基本公理，每个字段的陈述都与 `isZFModel`{.Agda} 中完全相同。
 <!--ja-->
 ## 基本公理とその持ち上げ
 
-構成可能宇宙のように階層の内部で構成したモデルは、別の帳簿をもつ。その構成自体が仮定の一部を消費することがあるので、無償のフィールドはない。また分出は対象言語の論理式に限られるので、任意の小さな条件による分出は使えない。それでも記録できるのは、どの公理が構成以上のものを何も必要としないかである。基本公理は、外延性、基礎、空集合、対、和集合、`Δ₀`{.Agda} の論理式による分出、無限である。任意の論理式による分出、置換、冪集合が持ち上げをなす。
+構成可能宇宙のように[階層]{.term-ref #hierarchy}の内部で構成したモデルは、別の帳簿をもつ。その構成自体が仮定の一部を消費することがあるので、無償のフィールドはない。また分出は対象言語の論理式に限られるので、任意の小さな条件による分出は使えない。それでも記録できるのは、どの公理が構成以上のものを何も必要としないかである。基本公理は、外延性、基礎、空集合、対、和集合、`Δ₀`{.Agda} の論理式による分出、無限である。任意の論理式による分出、置換、冪集合が持ち上げをなす。
 
 **定義** (`isBasicModel`{.Agda}) 基本モデルは基本公理を与える。各フィールドは `isZFModel`{.Agda} とまったく同じ形で述べる。
 <!--/-->
@@ -864,7 +864,7 @@ A model of ZF is a record with three kinds of fields: extensionality, which make
 <!--zh-->
 ## 小结
 
-ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式；以及基础公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向层的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的函数 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性与公共点证据用层化存在量化，结论也用层化存在量化，而每个所选交集的 `isContr` 不在其内。最后，`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余三个，`assemble`{.Agda} 把它们合成 `isZFModel`{.Agda}。
+ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式；以及基础公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的函数 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性与公共点证据用层化存在量化，结论也用层化存在量化，而每个所选交集的 `isContr` 不在其内。最后，`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余三个，`assemble`{.Agda} 把它们合成 `isZFModel`{.Agda}。
 <!--ja-->
 ## まとめ
 

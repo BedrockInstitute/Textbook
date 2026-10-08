@@ -24,11 +24,11 @@ A definable subset usually has many definitions, so choosing one canonically req
 - Do the three keys together form a strict well-order of the names?
 - Can a least name be selected among the names of a given set?
 <!--zh-->
-后继层的元素由一条公式及前一层中的有限多个参数确定。本章把这些数据封装为名字，证明一个层的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+后继层的元素由一条公式及前一[层]{.term-ref #stage}中的有限多个参数确定。本章把这些数据封装为名字，证明一个[层]{.term-ref #stage}的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 
-一个可定义子集通常有许多定义，所以要典范地选出其中一个，就需要给定义排序。定义是一条常元取自该层的公式。把常元换成新的变元，并把它们列成一个向量，就得到一条无参公式和一个参数向量，这一对就是名字。名字依次按三个键比较：公式的编码，它是一个遗传有限集，极限层上已有的序可以比较它；参数的个数；以及参数向量，后者按该层上给定的良序做字典序比较。本章回答三个问题：
+一个可定义子集通常有许多定义，所以要典范地选出其中一个，就需要给定义排序。定义是一条常元取自该[层]{.term-ref #stage}的公式。把常元换成新的变元，并把它们列成一个向量，就得到一条无参公式和一个参数向量，这一对就是名字。名字依次按三个键比较：公式的编码，它是一个遗传有限集，极限层上已有的序可以比较它；参数的个数；以及参数向量，后者按该[层]{.term-ref #stage}上给定的良序做字典序比较。本章回答三个问题：
 
-- 名字指称什么？一个层的每个可定义子集都有名字吗？
+- 名字指称什么？一个[层]{.term-ref #stage}的每个可定义子集都有名字吗？
 - 三个键合起来是否构成名字上的严格良序？
 - 能否在给定集合的名字中选出一个最小的名字？
 <!--ja-->
@@ -80,15 +80,15 @@ We read formulas in the structure `𝒮ᵥ`{.Agda} on the hierarchy `V♯`{.Agda
 <!--zh-->
 ## 公式编码属于极限层
 
-名字的第一个键是其公式的编码。无参公式只由变元与联结词构成，所以它的编码仅靠加标签与取序对从数码搭成，每一个这样的集合都已属于极限层 `Lset ω`{.Agda}，而 `limitOrder`{.Agda} 正是在这一层上做比较。本节对公式归纳来证明这一归属。归纳需要极限层的三个事实：它含有数码，含有其任意两个元素的序对，因而也含有其任意元素的标签。
+名字的第一个键是其公式的编码。无参公式只由变元与联结词构成，所以它的编码仅靠加标签与取序对从数码搭成，每一个这样的集合都已属于极限层 `Lset ω`{.Agda}，而 `limitOrder`{.Agda} 正是在这一[层]{.term-ref #stage}上做比较。本节对公式归纳来证明这一归属。归纳需要极限层的三个事实：它含有数码，含有其任意两个元素的序对，因而也含有其任意元素的标签。
 
-我们在层累积层级 `V♯`{.Agda} 上的结构 `𝒮ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `Ω♯ ℓ`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
+我们在累积层级 `V♯`{.Agda} 上的结构 `𝒮ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `Ω♯ ℓ`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
 <!--ja-->
 ## 論理式の符号は極限段階に属する
 
 名前の第一の鍵は、その論理式の符号である。無パラメータの論理式は変数と結合子だけからなるので、その符号は数項にタグを付け、対をとることだけで組み立てられる。そのような集合はすべて極限段階 `Lset ω`{.Agda} にすでに属し、`limitOrder`{.Agda} が比較を行うのはこの段階である。本節は、この所属を論理式についての帰納法で証明する。帰納法に必要なのは、極限段階についての三つの事実である。数項を含み、任意の二つの要素の対を含み、したがって任意の要素のタグも含む。
 
-論理式は、層累積階層 `V♯`{.Agda} の上の構造 `𝒮ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `Ω♯ ℓ`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
+論理式は、累積階層 `V♯`{.Agda} の上の構造 `𝒮ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `Ω♯ ℓ`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
 <!--/-->
 
 ```agda
@@ -99,7 +99,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 Stage numbers are natural numbers, and the proofs below add them; addition commutes (`+-comm`{.Agda}) when two stage numbers must be put in the same order. Later, an equality of names will be a path in a dependent pair, built from a path of arities and a path over it (`ΣPathP`{.Agda}, `toPathP`{.Agda}).
 <!--zh-->
-层的编号是自然数，下面的证明要把它们相加；当两个层编号需要调成同一顺序时，用到加法交换律 (`+-comm`{.Agda})。后面，名字的相等将是依值对中的路径，由元数之间的路径和其上方的路径构成 (`ΣPathP`{.Agda}、`toPathP`{.Agda})。
+[层]{.term-ref #stage}的编号是自然数，下面的证明要把它们相加；当两个[层]{.term-ref #stage}编号需要调成同一顺序时，用到加法交换律 (`+-comm`{.Agda})。后面，名字的相等将是依值对中的路径，由元数之间的路径和其上方的路径构成 (`ΣPathP`{.Agda}、`toPathP`{.Agda})。
 <!--ja-->
 段階の番号は自然数であり、以下の証明はそれらを足す。二つの段階番号を同じ順序にそろえるときには、加法の可換性 (`+-comm`{.Agda}) を用いる。後に、名前の等しさは依存対の中のパスになる。これはアリティの間のパスと、その上のパスから作られる (`ΣPathP`{.Agda}、`toPathP`{.Agda})。
 <!--/-->
@@ -128,7 +128,7 @@ open import Cubical.Induction.WellFounded using ( module WFI )
 <!--en-->
 **Definition** (`AtStage`{.Agda}) A membership `x ∈ᵗ Lset ω`{.Agda} says, through `inSome`{.Agda}, only that `x`{.Agda} lies in some finite stage, and this is a sheaf existential, so the stage number cannot be read off as data. When the goal is a null proposition, as it will be, the sheaf existential can be eliminated and the number kept as an explicit pair: `AtStage x`{.Agda} is the type of numbers `k`{.Agda} together with a proof of `x ∈ᵗ Lset (# k)`{.Agda}.
 <!--zh-->
-**定义** (`AtStage`{.Agda}) 成员关系 `x ∈ᵗ Lset ω`{.Agda} 通过 `inSome`{.Agda} 只说明 `x`{.Agda} 属于某个有限层，而这是一个层化存在量化，层的编号不能作为数据读出。当目标是零化命题时 (下面正是如此)，可以消去层化存在量化，并把编号保留为显式的序对：`AtStage x`{.Agda} 是编号 `k`{.Agda} 连同 `x ∈ᵗ Lset (# k)`{.Agda} 的证明所构成的类型。
+**定义** (`AtStage`{.Agda}) 成员关系 `x ∈ᵗ Lset ω`{.Agda} 通过 `inSome`{.Agda} 只说明 `x`{.Agda} 属于某个有限层，而这是一个层化存在量化，[层]{.term-ref #stage}的编号不能作为数据读出。当目标是零化命题时 (下面正是如此)，可以消去层化存在量化，并把编号保留为显式的序对：`AtStage x`{.Agda} 是编号 `k`{.Agda} 连同 `x ∈ᵗ Lset (# k)`{.Agda} 的证明所构成的类型。
 <!--ja-->
 **定義** (`AtStage`{.Agda}) 帰属 `x ∈ᵗ Lset ω`{.Agda} は、`inSome`{.Agda} を通して、`x`{.Agda} がある有限段階に属することしか述べない。これは層化存在量化なので、段階の番号をデータとして取り出すことはできない。目標が零化命題であるとき (以下ではそうである)、層化存在量化を除去して、番号を明示的な対として保つことができる。`AtStage x`{.Agda} は、番号 `k`{.Agda} と `x ∈ᵗ Lset (# k)`{.Agda} の証明の対からなる型である。
 <!--/-->
@@ -142,7 +142,7 @@ private
 <!--en-->
 **Construction** (`raiseTo`{.Agda}) A member of an early stage stays a member of every later numbered stage. Recursion on the distance `d`{.Agda} moves a certificate from `Lset (# k)`{.Agda} to `Lset (# (d + k))`{.Agda}. Each step uses that the numeral `# (d + k)`{.Agda} belongs to its own successor (`self∈sucV`{.Agda}) and that stages grow along membership (`Lset-mono`{.Agda}).
 <!--zh-->
-**构造** (`raiseTo`{.Agda}) 较早层的元素仍是每个更晚的有编号层的元素。对距离 `d`{.Agda} 递归，把证明从 `Lset (# k)`{.Agda} 搬到 `Lset (# (d + k))`{.Agda}。每一步用到：数码 `# (d + k)`{.Agda} 属于它自己的后继 (`self∈sucV`{.Agda})，且各层沿成员关系递增 (`Lset-mono`{.Agda})。
+**构造** (`raiseTo`{.Agda}) 较早[层]{.term-ref #stage}的元素仍是每个更晚的有编号[层]{.term-ref #stage}的元素。对距离 `d`{.Agda} 递归，把证明从 `Lset (# k)`{.Agda} 搬到 `Lset (# (d + k))`{.Agda}。每一步用到：数码 `# (d + k)`{.Agda} 属于它自己的后继 (`self∈sucV`{.Agda})，且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-mono`{.Agda})。
 <!--ja-->
 **構成** (`raiseTo`{.Agda}) 早い段階の要素は、それより後のすべての番号付き段階の要素でもある。距離 `d`{.Agda} についての再帰で、証明を `Lset (# k)`{.Agda} から `Lset (# (d + k))`{.Agda} へ移す。各ステップでは、数項 `# (d + k)`{.Agda} がそれ自身の後者に属すること (`self∈sucV`{.Agda}) と、段階が帰属に沿って増大すること (`Lset-mono`{.Agda}) を用いる。
 <!--/-->
@@ -156,7 +156,7 @@ private
 <!--en-->
 **Lemma** (`numeral∈limit`{.Agda}) Every numeral lies in the limit stage. By `numeral-ord`{.Agda} the numeral `# k`{.Agda} is an ordinal, so `ord∈Lset-suc`{.Agda} places it in `Lset (sucV (# k))`{.Agda}, the stage numbered `suc k`{.Agda}. Since `# (suc k)`{.Agda} belongs to `ω`{.Agda} (`#∈ω`{.Agda}), `Lset-mono`{.Agda} lifts the membership to `Lset ω`{.Agda}.
 <!--zh-->
-**引理** (`numeral∈limit`{.Agda}) 每个数码都属于极限层。由 `numeral-ord`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `ord∈Lset-suc`{.Agda} 把它放进 `Lset (sucV (# k))`{.Agda}，即编号为 `suc k`{.Agda} 的层。又因为 `# (suc k)`{.Agda} 属于 `ω`{.Agda} (`#∈ω`{.Agda})，`Lset-mono`{.Agda} 把成员关系提升到 `Lset ω`{.Agda}。
+**引理** (`numeral∈limit`{.Agda}) 每个数码都属于极限层。由 `numeral-ord`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `ord∈Lset-suc`{.Agda} 把它放进 `Lset (sucV (# k))`{.Agda}，即编号为 `suc k`{.Agda} 的[层]{.term-ref #stage}。又因为 `# (suc k)`{.Agda} 属于 `ω`{.Agda} (`#∈ω`{.Agda})，`Lset-mono`{.Agda} 把成员关系提升到 `Lset ω`{.Agda}。
 <!--ja-->
 **補題** (`numeral∈limit`{.Agda}) すべての数項は極限段階に属する。`numeral-ord`{.Agda} により数項 `# k`{.Agda} は順序数なので、`ord∈Lset-suc`{.Agda} がそれを `Lset (sucV (# k))`{.Agda}、すなわち番号 `suc k`{.Agda} の段階に置く。`# (suc k)`{.Agda} は `ω`{.Agda} に属する (`#∈ω`{.Agda}) ので、`Lset-mono`{.Agda} が帰属を `Lset ω`{.Agda} へ持ち上げる。
 <!--/-->
@@ -169,7 +169,7 @@ numeral∈limit k = Lset-mono (#∈ω (suc k)) (ord∈Lset-suc (# k) (numeral-or
 <!--en-->
 **Lemma** (`pr∈limit`{.Agda}) If `x`{.Agda} and `y`{.Agda} lie in the limit stage, so does the pair `pr x y`{.Agda}. The goal is a null proposition, so `rec♯`{.Agda} eliminates the sheaf existentials `inSome x hx`{.Agda} and `inSome y hy`{.Agda} in turn, and the helper `both`{.Agda} receives the two stage numbers.
 <!--zh-->
-**引理** (`pr∈limit`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 属于极限层，则序对 `pr x y`{.Agda} 也属于极限层。目标是零化命题，所以 `rec♯`{.Agda} 依次消去层化存在量化 `inSome x hx`{.Agda} 与 `inSome y hy`{.Agda}，辅助函数 `both`{.Agda} 接收这两个层编号。
+**引理** (`pr∈limit`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 属于极限层，则序对 `pr x y`{.Agda} 也属于极限层。目标是零化命题，所以 `rec♯`{.Agda} 依次消去层化存在量化 `inSome x hx`{.Agda} 与 `inSome y hy`{.Agda}，辅助函数 `both`{.Agda} 接收这两个[层]{.term-ref #stage}编号。
 <!--ja-->
 **補題** (`pr∈limit`{.Agda}) `x`{.Agda} と `y`{.Agda} が極限段階に属するなら、対 `pr x y`{.Agda} も属する。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化 `inSome x hx`{.Agda} と `inSome y hy`{.Agda} を順に除去し、補助関数 `both`{.Agda} が二つの段階番号を受け取る。
 <!--/-->
@@ -185,7 +185,7 @@ pr∈limit x y hx hy = rec♯ ((pr x y ∈ Lset ω) .fst) ((pr x y ∈ Lset ω) 
 <!--en-->
 **Proof** Let `x`{.Agda} lie in the stage numbered `j`{.Agda} and `y`{.Agda} in the stage numbered `k`{.Agda}. Raising `x`{.Agda} by `k`{.Agda} steps and `y`{.Agda} by `j`{.Agda} steps puts both in the stages numbered `k + j`{.Agda} and `j + k`{.Agda}, which agree by `+-comm`{.Agda}. In this common stage `pr∈Lset-suc`{.Agda} puts the pair two stages later, in the stage numbered `suc (suc (k + j))`{.Agda}, and `#∈ω`{.Agda} with `Lset-mono`{.Agda} lifts it into `Lset ω`{.Agda}.
 <!--zh-->
-**证明** 设 `x`{.Agda} 属于编号为 `j`{.Agda} 的层，`y`{.Agda} 属于编号为 `k`{.Agda} 的层。把 `x`{.Agda} 提升 `k`{.Agda} 步、把 `y`{.Agda} 提升 `j`{.Agda} 步，二者便分别落在编号为 `k + j`{.Agda} 与 `j + k`{.Agda} 的层中，这两个编号由 `+-comm`{.Agda} 相等。在这个共同的层里，`pr∈Lset-suc`{.Agda} 把序对放到两层之后，即编号为 `suc (suc (k + j))`{.Agda} 的层，再由 `#∈ω`{.Agda} 与 `Lset-mono`{.Agda} 提升进 `Lset ω`{.Agda}。
+**证明** 设 `x`{.Agda} 属于编号为 `j`{.Agda} 的[层]{.term-ref #stage}，`y`{.Agda} 属于编号为 `k`{.Agda} 的[层]{.term-ref #stage}。把 `x`{.Agda} 提升 `k`{.Agda} 步、把 `y`{.Agda} 提升 `j`{.Agda} 步，二者便分别落在编号为 `k + j`{.Agda} 与 `j + k`{.Agda} 的[层]{.term-ref #stage}中，这两个编号由 `+-comm`{.Agda} 相等。在这个共同的[层]{.term-ref #stage}里，`pr∈Lset-suc`{.Agda} 把序对放到两[层]{.term-ref #stage}之后，即编号为 `suc (suc (k + j))`{.Agda} 的[层]{.term-ref #stage}，再由 `#∈ω`{.Agda} 与 `Lset-mono`{.Agda} 提升进 `Lset ω`{.Agda}。
 <!--ja-->
 **証明** `x`{.Agda} が番号 `j`{.Agda} の段階に、`y`{.Agda} が番号 `k`{.Agda} の段階に属するとする。`x`{.Agda} を `k`{.Agda} ステップ、`y`{.Agda} を `j`{.Agda} ステップ持ち上げると、両者はそれぞれ番号 `k + j`{.Agda} と `j + k`{.Agda} の段階に入る。この二つの番号は `+-comm`{.Agda} により等しい。この共通の段階で、`pr∈Lset-suc`{.Agda} が対を二つ後の段階、すなわち番号 `suc (suc (k + j))`{.Agda} の段階に置き、`#∈ω`{.Agda} と `Lset-mono`{.Agda} がそれを `Lset ω`{.Agda} に持ち上げる。
 <!--/-->
@@ -470,7 +470,7 @@ Everything from here on is relative to a stage `A`{.Agda} and a strict well-orde
 <!--zh-->
 ## 名字及其指称
 
-从这里起，一切都相对于一个层 `A`{.Agda} 和它的典范呈现 `⟪ A ⟫`{.Agda} (其元素的小索引类型) 上的一个严格良序 `w`{.Agda}。名字的第三个键比较参数，所以名字上的序需要参数上的序 `w`{.Agda}，二者都是模块 `Naming`{.Agda} 的参数。名字由三部分构成：一个数 `k`{.Agda}，一条含 `suc k`{.Agda} 个变元位置的无参公式，以及 `⟪ A ⟫`{.Agda} 中 `k`{.Agda} 个参数的向量。下标为零的变元是用来切出子集的那一个，其余变元接收参数。
+从这里起，一切都相对于一个[层]{.term-ref #stage} `A`{.Agda} 和它的典范呈现 `⟪ A ⟫`{.Agda} (其元素的小索引类型) 上的一个严格良序 `w`{.Agda}。名字的第三个键比较参数，所以名字上的序需要参数上的序 `w`{.Agda}，二者都是模块 `Naming`{.Agda} 的参数。名字由三部分构成：一个数 `k`{.Agda}，一条含 `suc k`{.Agda} 个变元位置的无参公式，以及 `⟪ A ⟫`{.Agda} 中 `k`{.Agda} 个参数的向量。下标为零的变元是用来切出子集的那一个，其余变元接收参数。
 <!--ja-->
 ## 名前とその指すもの
 
@@ -488,7 +488,7 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
 <!--en-->
 The semantics of a stage is the inner one. `DefOf A`{.Agda} restricts the structure `𝒮ᵥ`{.Agda} to the members of `A`{.Agda}: its satisfaction relation `_⊨ᵐ_`{.Agda} interprets constants in `⟪ A ⟫`{.Agda} and quantifies only over members of `A`{.Agda}. This is the notion of satisfaction by which the definable power set `𝒟ₒ`{.Agda} is defined, so names will denote exactly the subsets that formulas define.
 <!--zh-->
-层的语义是内部语义。`DefOf A`{.Agda} 把结构 `𝒮ᵥ`{.Agda} 限制到 `A`{.Agda} 的元素上：它的满足关系 `_⊨ᵐ_`{.Agda} 在 `⟪ A ⟫`{.Agda} 中解释常元，并且只在 `A`{.Agda} 的元素上量化。可定义幂集 `𝒟ₒ`{.Agda} 正是用这一满足关系定义的，所以名字所指称的，恰是公式所定义的那些子集。
+[层]{.term-ref #stage}的语义是内部语义。`DefOf A`{.Agda} 把结构 `𝒮ᵥ`{.Agda} 限制到 `A`{.Agda} 的元素上：它的满足关系 `_⊨ᵐ_`{.Agda} 在 `⟪ A ⟫`{.Agda} 中解释常元，并且只在 `A`{.Agda} 的元素上量化。可定义幂集 `𝒟ₒ`{.Agda} 正是用这一满足关系定义的，所以名字所指称的，恰是公式所定义的那些子集。
 <!--ja-->
 段階の意味論は内部のものである。`DefOf A`{.Agda} は構造 `𝒮ᵥ`{.Agda} を `A`{.Agda} の要素に制限する。その充足関係 `_⊨ᵐ_`{.Agda} は定数を `⟪ A ⟫`{.Agda} で解釈し、`A`{.Agda} の要素の上だけで量化する。定義可能冪集合 `𝒟ₒ`{.Agda} はこの充足関係で定義されているので、名前が指すのは、論理式が定義する部分集合にちょうど一致する。
 <!--/-->
@@ -1538,7 +1538,7 @@ The strict comparison was made between the parameters of `b`{.Agda} and of `a`{.
 <!--en-->
 **Lemma** (`accAtArity`{.Agda}) The middle layer fixes the code and descends through the arities: if the names below `c`{.Agda} in code are accessible (`ihC`{.Agda}), every name with code `c`{.Agda} and arity `k`{.Agda} is accessible. Induction is on the natural number `k`{.Agda} with `WFI.induction`{.Agda}.
 <!--zh-->
-**引理** (`accAtArity`{.Agda}) 中间层固定编码，沿元数下降：若编码低于 `c`{.Agda} 的名字都可及 (`ihC`{.Agda})，则编码为 `c`{.Agda}、元数为 `k`{.Agda} 的每个名字都可及。归纳对自然数 `k`{.Agda} 用 `WFI.induction`{.Agda} 进行。
+**引理** (`accAtArity`{.Agda}) 中间一重固定编码，沿元数下降：若编码低于 `c`{.Agda} 的名字都可及 (`ihC`{.Agda})，则编码为 `c`{.Agda}、元数为 `k`{.Agda} 的每个名字都可及。归纳对自然数 `k`{.Agda} 用 `WFI.induction`{.Agda} 进行。
 <!--ja-->
 **補題** (`accAtArity`{.Agda}) 中間の段は符号を固定し、アリティを通って下る。符号が `c`{.Agda} より下の名前が到達可能 (`ihC`{.Agda}) なら、符号が `c`{.Agda} でアリティが `k`{.Agda} のすべての名前は到達可能である。帰納法は自然数 `k`{.Agda} についての `WFI.induction`{.Agda} による。
 <!--/-->
@@ -1608,7 +1608,7 @@ The motive is null, again pointwise by `WN.nullAcc♯`{.Agda}.
 <!--en-->
 At the induction step, the middle layer `accAtArity`{.Agda} is applied at the arity of `a`{.Agda}. Its hypothesis `ihC`{.Agda} about smaller codes is the induction hypothesis of this layer, applied at the code of the name in question. Thus every name is accessible for the three-key comparison, which is the well-foundedness law of a strict well-order.
 <!--zh-->
-在归纳步骤中，中间层 `accAtArity`{.Agda} 在 `a`{.Agda} 的元数处应用。它关于更小编码的假设 `ihC`{.Agda}，就是本层的归纳假设在相应名字的编码处的应用。于是每个名字对三键比较都可及，这正是严格良序的良基性定律。
+在归纳步骤中，中间一重 `accAtArity`{.Agda} 在 `a`{.Agda} 的元数处应用。它关于更小编码的假设 `ihC`{.Agda}，就是这一重的归纳假设在相应名字的编码处的应用。于是每个名字对三键比较都可及，这正是严格良序的良基性定律。
 <!--ja-->
 帰納段階では、中間の段 `accAtArity`{.Agda} を `a`{.Agda} のアリティで適用する。より小さな符号についての仮定 `ihC`{.Agda} は、この段の帰納法の仮定を、当の名前の符号で適用したものである。こうしてすべての名前が三つの鍵による比較について到達可能になり、これが狭義整列順序の整礎性の法則である。
 <!--/-->
@@ -1700,9 +1700,9 @@ The first key is placed in the limit stage by `code∈limit`{.Agda}, and `code-i
 <!--zh-->
 ## 小结
 
-现在，一个层的每个可定义子集都有名字，名字上有严格良序，所以可以选出指称给定集合的最小名字。`Name`{.Agda} 是一个数、一条多一个变元位置的无参公式、以及同样长度的参数向量；`denote`{.Agda} 是它切出的子集，`denote-mem`{.Agda} 说它的元素恰是在内部语义下满足该公式的元素，`𝒟ₒ`{.Agda} 正是用这种语义定义的。`names-complete`{.Agda} 说 `𝒟ₒ A`{.Agda} 的每个元素都被某个名字指称，这里的存在是层化存在量化，因为 `𝒟ₒ-inv`{.Agda} 只是仅仅提供公式。
+现在，一个[层]{.term-ref #stage}的每个可定义子集都有名字，名字上有严格良序，所以可以选出指称给定集合的最小名字。`Name`{.Agda} 是一个数、一条多一个变元位置的无参公式、以及同样长度的参数向量；`denote`{.Agda} 是它切出的子集，`denote-mem`{.Agda} 说它的元素恰是在内部语义下满足该公式的元素，`𝒟ₒ`{.Agda} 正是用这种语义定义的。`names-complete`{.Agda} 说 `𝒟ₒ A`{.Agda} 的每个元素都被某个名字指称，这里的存在是层化存在量化，因为 `𝒟ₒ-inv`{.Agda} 只是仅仅提供公式。
 
-第一个键由 `code∈limit`{.Agda} 放入极限层，`code-inj`{.Agda} 在元数对齐之后由编码还原公式。参数按 `_≺ᵥ_`{.Agda} 跨长度比较，名字按三键比较 `_≺ₙ_`{.Agda}，`nameOrder`{.Agda} 收集四条定律。于是 `leastName`{.Agda} 回答了第三个问题：一个层的子集族变成名字族，不必选取公式就能选出典范的代表。下一章用这些序一次性给所有层良序化。
+第一个键由 `code∈limit`{.Agda} 放入极限层，`code-inj`{.Agda} 在元数对齐之后由编码还原公式。参数按 `_≺ᵥ_`{.Agda} 跨长度比较，名字按三键比较 `_≺ₙ_`{.Agda}，`nameOrder`{.Agda} 收集四条定律。于是 `leastName`{.Agda} 回答了第三个问题：一个[层]{.term-ref #stage}的子集族变成名字族，不必选取公式就能选出典范的代表。下一章用这些序一次性给所有[层]{.term-ref #stage}良序化。
 <!--ja-->
 ## まとめ
 

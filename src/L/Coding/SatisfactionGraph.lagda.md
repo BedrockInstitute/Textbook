@@ -591,7 +591,7 @@ opaque
 <!--en-->
 **Lemma** (`graphAt-out`{.Agda}) Conversely, a satisfaction of `satGraphAt B x y`{.Agda} gives a witness under the sheaf existential. A consumer may eliminate the resulting sheaf existential when it proves a sheaf, but it cannot retain a chosen tower, key set or table.
 <!--zh-->
-**引理** (`graphAt-out`{.Agda}) 反过来，`satGraphAt B x y`{.Agda} 的满足在层化存在量化之下给出一个见证。使用者在证明一个层时可以消去这个层化存在量化，但不能保留某个选定的塔、键集或表。
+**引理** (`graphAt-out`{.Agda}) 反过来，`satGraphAt B x y`{.Agda} 的满足在层化存在量化之下给出一个见证。使用者在证明一个[层]{.term-ref #sheaf}时可以消去这个层化存在量化，但不能保留某个选定的塔、键集或表。
 <!--ja-->
 **補題** (`graphAt-out`{.Agda}) 逆に、`satGraphAt B x y`{.Agda} の充足は、層化存在量化の下で証人を与える。使う側は、層を証明するときにこの層化存在量化を除去できるが、選ばれた塔、鍵集合、表を保持することはできない。
 <!--/-->

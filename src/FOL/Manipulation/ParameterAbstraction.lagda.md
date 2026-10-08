@@ -394,7 +394,7 @@ The formula-level statement `⊨-place` has the same shape as the term lemma, wi
 <!--en-->
 The per-operand hypothesis is precisely what the splitting invariant supplies: the joint hypothesis `h` for `constantsTm t ++ constantsTm u`, restricted on the left by `padRight` and on the right by `padLeft`. The equality atom `t ≐ u` is handled identically, with the structure's equality `≈ˢ` in place of membership, and the two propositional connectives that follow need only the formula-level induction in place of the term lemma.
 <!--zh-->
-每个运算项的假设恰由拆分不变量供给：针对 `constantsTm t ++ constantsTm u` 的合并假设 `h`，左侧经 `padRight` 限制，右侧经 `padLeft` 限制。相等原子 `t ≐ u` 的处理完全相同，只是以结构的相等 `≈ˢ` 代替属于；随后的命题联结词只需把词项引理换成公式层归纳。
+每个运算项的假设恰由拆分不变量供给：针对 `constantsTm t ++ constantsTm u` 的合并假设 `h`，左侧经 `padRight` 限制，右侧经 `padLeft` 限制。相等原子 `t ≐ u` 的处理完全相同，只是以结构的相等 `≈ˢ` 代替属于；随后的命题联结词只需把词项引理换成对公式的归纳。
 <!--ja-->
 各被演算子の仮定は、分割の不変条件が供給するものそのものである。`constantsTm t ++ constantsTm u` に対する結合仮定 `h` を、左では `padRight` で、右では `padLeft` で制限したものである。等号の原子 `t ≐ u` もまったく同様に扱われ、所属の代わりに構造の等号 `≈ˢ` が現れる。続く命題的な接続詞では、項の補題を論理式レベルの帰納に置き換えるだけである。
 <!--/-->

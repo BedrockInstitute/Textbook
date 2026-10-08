@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在层的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -58,7 +58,7 @@ Comparing two ordinals needs one classical step: if `A`{.Agda} is not included i
 <!--en-->
 We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, but they have small copies: membership by the local smallness of the hierarchy (`∈-small`{.Agda}), and inclusion because a set has a small type of members `⟪ A ⟫`{.Agda}. Classical reasoning about them therefore needs no resizing of null propositions: `byCasesˢ`{.Agda} and `null→stableˢ`{.Agda} decide them through their copies. `propBiimpl→Equiv`{.Agda} builds the equivalence of a copy from two implications.
 <!--zh-->
-我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是等级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自层级的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理不需要零化命题降级：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
+我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是等级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自[层级]{.term-ref #hierarchy}的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理不需要零化命题降级：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
 <!--ja-->
 累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であるが、小さな複製をもつ。帰属は階層の局所的な小ささにより (`∈-small`{.Agda})、包含は集合が小さな成員の型 `⟪ A ⟫`{.Agda} をもつことによる。したがってそれらについての古典的な推論には零化命題リサイズは要らない。`byCasesˢ`{.Agda} と `null→stableˢ`{.Agda} が複製を通してそれらを判定する。`propBiimpl→Equiv`{.Agda} は二つの含意から複製の同値を作る。
 <!--/-->

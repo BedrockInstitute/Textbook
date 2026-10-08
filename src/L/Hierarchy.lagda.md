@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各层的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的层所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；层级是每个索引处记录的集合恰为带该索引的层的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各[层]{.term-ref #stage}的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的[层]{.term-ref #stage}所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；[层级]{.term-ref #hierarchy}是每个索引处记录的集合恰为带该索引的[层]{.term-ref #stage}的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -57,7 +57,7 @@ Everything in this chapter takes place inside the constructible universe. Its st
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
@@ -86,7 +86,7 @@ open ModelL using ( SetOf )
 <!--en-->
 Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
 <!--zh-->
-对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由层级的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各层的公式都按这种方式判定。
+对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
 <!--ja-->
 対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
 <!--/-->
@@ -103,7 +103,7 @@ The recursion that builds the hierarchy records its values in a table: a constru
 <!--zh-->
 ## 表记录什么
 
-构造层级的递归把它的取值记录在表中：表是由有序对 `pr c r`{.Agda} 组成的可构造集合，其中 `c`{.Agda} 是界集 `B`{.Agda} 之下的索引，`r`{.Agda} 是在 `c`{.Agda} 处记录的集合。记录什么由关系 `Entry`{.Agda} 决定，其值 `Entry c r`{.Agda} 是零化命题，说 `r`{.Agda} 是应在 `c`{.Agda} 处记录的集合。模块 `Table`{.Agda} 固定这样一个关系，并针对它展开关于表的一切。这里的对是层级的有序对 `pr`{.Agda}，而表 `h`{.Agda} 是载体元素，所以 `h .fst`{.Agda} 是它呈现的集合。
+构造[层级]{.term-ref #hierarchy}的递归把它的取值记录在表中：表是由有序对 `pr c r`{.Agda} 组成的可构造集合，其中 `c`{.Agda} 是界集 `B`{.Agda} 之下的索引，`r`{.Agda} 是在 `c`{.Agda} 处记录的集合。记录什么由关系 `Entry`{.Agda} 决定，其值 `Entry c r`{.Agda} 是零化命题，说 `r`{.Agda} 是应在 `c`{.Agda} 处记录的集合。模块 `Table`{.Agda} 固定这样一个关系，并针对它展开关于表的一切。这里的对是[层级]{.term-ref #hierarchy}的有序对 `pr`{.Agda}，而表 `h`{.Agda} 是载体元素，所以 `h .fst`{.Agda} 是它呈现的集合。
 <!--ja-->
 ## 表が記録するもの
 
@@ -273,7 +273,7 @@ Let `h`{.Agda} be a table over `B`{.Agda}, with its specification `sp`{.Agda}. T
 <!--zh-->
 ## 读取表
 
-设 `h`{.Agda} 是 `B`{.Agda} 上的表，其规格为 `sp`{.Agda}。规格谈论的是可构造集合 `z`{.Agda}，而两个可构造集合 `c`{.Agda} 与 `r`{.Agda} 的对，在层级中表现为[底层]{.gloss}集合 `pr (c .fst) (r .fst)`{.Agda}。可构造宇宙的对 `prʟ c r`{.Agda} 呈现的正是同一个集合 (`prʟ-fst`{.Agda})，所以被记录的对可以在两种描述之间移动。由此得到全章其余部分使用的关于表的事实：如何读取一个条目 (`table-read`{.Agda})，它满足哪些条件 (`table-out`{.Agda})，以及如何记录一个条目 (`table-in`{.Agda})。
+设 `h`{.Agda} 是 `B`{.Agda} 上的表，其规格为 `sp`{.Agda}。规格谈论的是可构造集合 `z`{.Agda}，而两个可构造集合 `c`{.Agda} 与 `r`{.Agda} 的对，在[层级]{.term-ref #hierarchy}中表现为[底层]{.gloss}集合 `pr (c .fst) (r .fst)`{.Agda}。可构造宇宙的对 `prʟ c r`{.Agda} 呈现的正是同一个集合 (`prʟ-fst`{.Agda})，所以被记录的对可以在两种描述之间移动。由此得到全章其余部分使用的关于表的事实：如何读取一个条目 (`table-read`{.Agda})，它满足哪些条件 (`table-out`{.Agda})，以及如何记录一个条目 (`table-in`{.Agda})。
 <!--ja-->
 ## 表を読む
 
@@ -875,7 +875,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--zh-->
 ## 束
 
-递归在每个索引处必须携带两样东西：其下各取值的表，以及该处的取值。`α`{.Agda} 处的束由 `α`{.Agda} 上的表、与 `α`{.Agda} 有 `Entry`{.Agda} 关系的集合，以及这两件事的证明组成。束由沿成员关系的归纳产生，而这种归纳需要零化的动机，所以它们只以层化存在量化的形式出现。尽管如此，束仍可作为数据取回，因为表与取值各自唯一，且载体是层。
+递归在每个索引处必须携带两样东西：其下各取值的表，以及该处的取值。`α`{.Agda} 处的束由 `α`{.Agda} 上的表、与 `α`{.Agda} 有 `Entry`{.Agda} 关系的集合，以及这两件事的证明组成。束由沿成员关系的归纳产生，而这种归纳需要零化的动机，所以它们只以层化存在量化的形式出现。尽管如此，束仍可作为数据取回，因为表与取值各自唯一，且载体是[层]{.term-ref #sheaf}。
 <!--ja-->
 ## 束
 
@@ -913,7 +913,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--en-->
 The table is extracted by `extract`{.Agda}. The carrier is a sheaf by `isSheafL`{.Agda}, the specification `TableSpec B h`{.Agda} has null values, and tables are unique by `table-unique`{.Agda}.
 <!--zh-->
-表由 `extract`{.Agda} 取出。载体由 `isSheafL`{.Agda} 是层，规格 `TableSpec B h`{.Agda} 的取值是零化命题，而表由 `table-unique`{.Agda} 唯一。
+表由 `extract`{.Agda} 取出。载体由 `isSheafL`{.Agda} 是[层]{.term-ref #sheaf}，规格 `TableSpec B h`{.Agda} 的取值是零化命题，而表由 `table-unique`{.Agda} 唯一。
 <!--ja-->
 表は `extract`{.Agda} で取り出される。台は `isSheafL`{.Agda} により層であり、仕様 `TableSpec B h`{.Agda} の値は零化命題であり、表は `table-unique`{.Agda} により一意である。
 <!--/-->
@@ -1148,7 +1148,7 @@ Conversely, the pair is the only one satisfying `φ`{.Agda} at `c`{.Agda}: any `
 <!--en-->
 The reading `PairGraph-out`{.Agda} gives, merely, a set `z`{.Agda} with `k`{.Agda} equal to the pair of `c`{.Agda} and `z`{.Agda}, and the graph at `c`{.Agda} holding for `z`{.Agda}. The goal is an equation in the carrier, which is null because the carrier is a sheaf, by `sepSheaf`{.Agda}, and a proposition because it is a set. So `rec♯`{.Agda} eliminates the sheaf existential.
 <!--zh-->
-读式 `PairGraph-out`{.Agda} 仅仅给出一个集合 `z`{.Agda}，使 `k`{.Agda} 等于 `c`{.Agda} 与 `z`{.Agda} 所成的对，并且图在 `c`{.Agda} 处对 `z`{.Agda} 成立。目标是载体中的一个等式：它是零化命题，因为载体是层，由 `sepSheaf`{.Agda} 得到；它又是命题，因为载体是集合。所以 `rec♯`{.Agda} 消去层化存在量化。
+读式 `PairGraph-out`{.Agda} 仅仅给出一个集合 `z`{.Agda}，使 `k`{.Agda} 等于 `c`{.Agda} 与 `z`{.Agda} 所成的对，并且图在 `c`{.Agda} 处对 `z`{.Agda} 成立。目标是载体中的一个等式：它是零化命题，因为载体是[层]{.term-ref #sheaf}，由 `sepSheaf`{.Agda} 得到；它又是命题，因为载体是集合。所以 `rec♯`{.Agda} 消去层化存在量化。
 <!--ja-->
 読み `PairGraph-out`{.Agda} は、単に、`k`{.Agda} が `c`{.Agda} と `z`{.Agda} の対に等しく、グラフが `c`{.Agda} で `z`{.Agda} に対して成り立つような集合 `z`{.Agda} を与える。目標は台の中の等式であり、台が層なので `sepSheaf`{.Agda} により零化命題であり、台が集合なので命題である。したがって `rec♯`{.Agda} が層化存在量化を除去する。
 <!--/-->
@@ -1511,9 +1511,9 @@ The bundle at `c`{.Agda} comes from `tableAt`{.Agda}, and `c`{.Agda} is an ordin
 
 The table construction applies to the hierarchy when `Entry c r`{.Agda} says that `r`{.Agda} is the stage `Lset c`{.Agda}. A table over a bound `B`{.Agda} for this relation is then a constructible set whose members are exactly the pairs of an index `c`{.Agda} below `B`{.Agda} with the stage at `c`{.Agda}. The general results about tables supply the reading and writing of such pairs. What remains is to show that the step `StepAt`{.Agda} describes the stages, so that the hypotheses of `Build`{.Agda} hold.
 <!--zh-->
-## 作为表的层级
+## 作为表的[层级]{.term-ref #hierarchy}
 
-当 `Entry c r`{.Agda} 表示 `r`{.Agda} 是层 `Lset c`{.Agda} 时，表的构造就适用于层级。对这个关系，界集 `B`{.Agda} 上的表就是一个可构造集合，其元素恰是 `B`{.Agda} 之下的索引 `c`{.Agda} 同 `c`{.Agda} 处的层所成的对。关于表的一般结果提供这种对的读取与写入。剩下的是证明步进 `StepAt`{.Agda} 描述了各层，从而 `Build`{.Agda} 的各项假设成立。
+当 `Entry c r`{.Agda} 表示 `r`{.Agda} 是[层]{.term-ref #stage} `Lset c`{.Agda} 时，表的构造就适用于[层级]{.term-ref #hierarchy}。对这个关系，界集 `B`{.Agda} 上的表就是一个可构造集合，其元素恰是 `B`{.Agda} 之下的索引 `c`{.Agda} 同 `c`{.Agda} 处的[层]{.term-ref #stage}所成的对。关于表的一般结果提供这种对的读取与写入。剩下的是证明步进 `StepAt`{.Agda} 描述了各[层]{.term-ref #stage}，从而 `Build`{.Agda} 的各项假设成立。
 <!--ja-->
 ## 表としての階層
 
@@ -1523,7 +1523,7 @@ The table construction applies to the hierarchy when `Entry c r`{.Agda} says tha
 <!--en-->
 **Definition** (`IsLset`{.Agda}) The relation `IsLset c z`{.Agda} is the equality of `z`{.Agda} with the stage `Lset c`{.Agda}, as a truth value. We instantiate the module `Table`{.Agda} at it, call the instance `LT`{.Agda}, and keep its correctness condition `Values`{.Agda}. The type of tables over `B`{.Agda} is renamed `IsHier B h`{.Agda}.
 <!--zh-->
-**定义** (`IsLset`{.Agda}) 关系 `IsLset c z`{.Agda} 是 `z`{.Agda} 与层 `Lset c`{.Agda} 的相等，取为真值。我们在它处实例化模块 `Table`{.Agda}，把实例记作 `LT`{.Agda}，并保留其正确性条件 `Values`{.Agda}。`B`{.Agda} 上的表的类型改名为 `IsHier B h`{.Agda}。
+**定义** (`IsLset`{.Agda}) 关系 `IsLset c z`{.Agda} 是 `z`{.Agda} 与[层]{.term-ref #stage} `Lset c`{.Agda} 的相等，取为真值。我们在它处实例化模块 `Table`{.Agda}，把实例记作 `LT`{.Agda}，并保留其正确性条件 `Values`{.Agda}。`B`{.Agda} 上的表的类型改名为 `IsHier B h`{.Agda}。
 <!--ja-->
 **定義** (`IsLset`{.Agda}) 関係 `IsLset c z`{.Agda} は、`z`{.Agda} と段階 `Lset c`{.Agda} の等しさを真理値として表したものである。これでモジュール `Table`{.Agda} を具体化し、その具体化を `LT`{.Agda} と呼び、正しさの条件 `Values`{.Agda} を残す。`B`{.Agda} 上の表の型は `IsHier B h`{.Agda} と名前を改める。
 <!--/-->
@@ -1539,7 +1539,7 @@ open LT public using ( Values ) renaming ( IsTable to IsHier )
 <!--en-->
 **Definition** (`Entries`{.Agda}) For the hierarchy, completeness can be stated more sharply than in `Table`{.Agda}. The entry that must be recorded at an index `c`{.Agda} below `B`{.Agda} is known, namely the pair of `c`{.Agda} with `Lset c`{.Agda}, so `Entries h B`{.Agda} asks that this pair belong to `h`{.Agda}, not merely that some entry be recorded.
 <!--zh-->
-**定义** (`Entries`{.Agda}) 对于层级，完备性可以比在 `Table`{.Agda} 中陈述得更尖锐。`B`{.Agda} 之下的索引 `c`{.Agda} 处必须被记录的条目是已知的，即 `c`{.Agda} 与 `Lset c`{.Agda} 所成的对，所以 `Entries h B`{.Agda} 要求这个对属于 `h`{.Agda}，而不只是要求某个条目被记录。
+**定义** (`Entries`{.Agda}) 对于[层级]{.term-ref #hierarchy}，完备性可以比在 `Table`{.Agda} 中陈述得更尖锐。`B`{.Agda} 之下的索引 `c`{.Agda} 处必须被记录的条目是已知的，即 `c`{.Agda} 与 `Lset c`{.Agda} 所成的对，所以 `Entries h B`{.Agda} 要求这个对属于 `h`{.Agda}，而不只是要求某个条目被记录。
 <!--ja-->
 **定義** (`Entries`{.Agda}) 階層については、完備さを `Table`{.Agda} でより鋭く述べられる。`B`{.Agda} の下の添字 `c`{.Agda} で記録されるべき項目は既知であり、それは `c`{.Agda} と `Lset c`{.Agda} の対である。そこで `Entries h B`{.Agda} は、何らかの項目が記録されるだけではなく、この対が `h`{.Agda} に属することを要求する。
 <!--/-->
@@ -1556,7 +1556,7 @@ The step formula `StepAt v b f`{.Agda} says that the set at `v`{.Agda} has as me
 <!--zh-->
 ## 步进与塔的对照
 
-步进公式 `StepAt v b f`{.Agda} 说：`v`{.Agda} 处的集合以这样的集合为元素：`f`{.Agda} 处的表在 `b`{.Agda} 处集合的元素上所记录的取值，其可定义幂集的所有元素。塔 `Lset b`{.Agda} 收集的元素相同，只是把被记录的取值换成层 `Lset δ`{.Agda}。因此，对于正确的表，两种描述一致。下面的模块在环境 `γ`{.Agda} 中固定位置 `v`{.Agda}、`b`{.Agda} 与 `f`{.Agda}，并在两个方向上证明这一一致性：`step-Lset`{.Agda} 与 `step-table`{.Agda}。它们就是 `Build`{.Agda} 所要求的事实 `step-out`{.Agda} 与 `step-in`{.Agda}。
+步进公式 `StepAt v b f`{.Agda} 说：`v`{.Agda} 处的集合以这样的集合为元素：`f`{.Agda} 处的表在 `b`{.Agda} 处集合的元素上所记录的取值，其可定义幂集的所有元素。塔 `Lset b`{.Agda} 收集的元素相同，只是把被记录的取值换成[层]{.term-ref #stage} `Lset δ`{.Agda}。因此，对于正确的表，两种描述一致。下面的模块在环境 `γ`{.Agda} 中固定位置 `v`{.Agda}、`b`{.Agda} 与 `f`{.Agda}，并在两个方向上证明这一一致性：`step-Lset`{.Agda} 与 `step-table`{.Agda}。它们就是 `Build`{.Agda} 所要求的事实 `step-out`{.Agda} 与 `step-in`{.Agda}。
 <!--ja-->
 ## ステップと塔の対照
 
@@ -1574,7 +1574,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`filled`{.Agda}) A correct table with merely recorded entries has the canonical entries recorded. If `r`{.Agda} is recorded at `c`{.Agda}, correctness says that `r`{.Agda} is the stage at `c`{.Agda}, so the recorded pair is the canonical one. This turns the completeness of `Table`{.Agda}, `LT.Entries`{.Agda}, into the `Entries`{.Agda} above. The lemma is private to the module.
 <!--zh-->
-**引理** (`filled`{.Agda}) 正确的表，若条目仅仅被记录，则典范条目被记录。若 `r`{.Agda} 记录在 `c`{.Agda} 处，则由正确性，`r`{.Agda} 就是 `c`{.Agda} 处的层，所以被记录的对就是典范的对。这把 `Table`{.Agda} 的完备性 `LT.Entries`{.Agda} 变成上面的 `Entries`{.Agda}。该引理是模块私有的。
+**引理** (`filled`{.Agda}) 正确的表，若条目仅仅被记录，则典范条目被记录。若 `r`{.Agda} 记录在 `c`{.Agda} 处，则由正确性，`r`{.Agda} 就是 `c`{.Agda} 处的[层]{.term-ref #stage}，所以被记录的对就是典范的对。这把 `Table`{.Agda} 的完备性 `LT.Entries`{.Agda} 变成上面的 `Entries`{.Agda}。该引理是模块私有的。
 <!--ja-->
 **補題** (`filled`{.Agda}) 正しい表で項目が単に記録されているなら、正準な項目が記録されている。`r`{.Agda} が `c`{.Agda} で記録されているなら、正しさにより `r`{.Agda} は `c`{.Agda} での段階であり、したがって記録された対は正準なものである。これは `Table`{.Agda} の完備さ `LT.Entries`{.Agda} を上の `Entries`{.Agda} に変える。この補題はモジュールに private である。
 <!--/-->
@@ -1588,7 +1588,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Proof** The goal is a membership, hence null, so the merely recorded `r`{.Agda} can be opened. Correctness identifies it with the stage at `c`{.Agda}, and the recorded pair is transported along this identification.
 <!--zh-->
-**证明** 目标是成员关系，因此是零化命题，所以可以打开仅仅被记录的 `r`{.Agda}。正确性把它同认于 `c`{.Agda} 处的层，被记录的对沿这一同认传输。
+**证明** 目标是成员关系，因此是零化命题，所以可以打开仅仅被记录的 `r`{.Agda}。正确性把它同认于 `c`{.Agda} 处的[层]{.term-ref #stage}，被记录的对沿这一同认传输。
 <!--ja-->
 **証明** 目標は所属であり、したがって零化命題なので、単に記録された `r`{.Agda} は開ける。正しさがそれを `c`{.Agda} での段階と同一視し、記録された対がこの同一視に沿って輸送される。
 <!--/-->
@@ -1602,7 +1602,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`ok`{.Agda}) The side condition `PowOK`{.Agda} of the step holds: the definable power set of every recorded value is constructible. A recorded value at an index `c`{.Agda} below `b`{.Agda} is the stage at `c`{.Agda} by correctness, the index is an ordinal because `b`{.Agda} is, and the definable power set of a stage with an ordinal index is constructible, by `isL-𝒟ₒ`{.Agda}.
 <!--zh-->
-**引理** (`ok`{.Agda}) 步进的旁条件 `PowOK`{.Agda} 成立：每个被记录取值的可定义幂集都是可构造的。`b`{.Agda} 之下的索引 `c`{.Agda} 处被记录的取值，由正确性就是 `c`{.Agda} 处的层；该索引因 `b`{.Agda} 是序数而是序数；而以序数为索引的层，其可定义幂集由 `isL-𝒟ₒ`{.Agda} 是可构造的。
+**引理** (`ok`{.Agda}) 步进的旁条件 `PowOK`{.Agda} 成立：每个被记录取值的可定义幂集都是可构造的。`b`{.Agda} 之下的索引 `c`{.Agda} 处被记录的取值，由正确性就是 `c`{.Agda} 处的[层]{.term-ref #stage}；该索引因 `b`{.Agda} 是序数而是序数；而以序数为索引的[层]{.term-ref #stage}，其可定义幂集由 `isL-𝒟ₒ`{.Agda} 是可构造的。
 <!--ja-->
 **補題** (`ok`{.Agda}) ステップの横条件 `PowOK`{.Agda} が成り立つ。記録されたどの値の定義可能冪集合も構成可能である。`b`{.Agda} の下の添字 `c`{.Agda} で記録された値は、正しさにより `c`{.Agda} での段階であり、`b`{.Agda} が順序数なのでその添字は順序数であり、順序数を添字とする段階の定義可能冪集合は `isL-𝒟ₒ`{.Agda} により構成可能である。
 <!--/-->
@@ -1617,7 +1617,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`below`{.Agda}) A decomposition of the tower yields a witness of the step. A member `z`{.Agda} of the tower at `b`{.Agda} lies in the definable power set of a stage `Lset δ`{.Agda} for some `δ`{.Agda} below `b`{.Agda}, and the step witness must name an index below `b`{.Agda}, a value recorded there, and the membership of `z`{.Agda} in the definable power set of that value.
 <!--zh-->
-**引理** (`below`{.Agda}) 塔的一次分解给出步进的见证。`b`{.Agda} 处的塔的元素 `z`{.Agda}，属于某个 `b`{.Agda} 之下的 `δ`{.Agda} 所对应的层 `Lset δ`{.Agda} 的可定义幂集；步进的见证必须指出 `b`{.Agda} 之下的一个索引、在那里被记录的取值，以及 `z`{.Agda} 属于该取值的可定义幂集这一事实。
+**引理** (`below`{.Agda}) 塔的一次分解给出步进的见证。`b`{.Agda} 处的塔的元素 `z`{.Agda}，属于某个 `b`{.Agda} 之下的 `δ`{.Agda} 所对应的[层]{.term-ref #stage} `Lset δ`{.Agda} 的可定义幂集；步进的见证必须指出 `b`{.Agda} 之下的一个索引、在那里被记录的取值，以及 `z`{.Agda} 属于该取值的可定义幂集这一事实。
 <!--ja-->
 **補題** (`below`{.Agda}) 塔の分解はステップの証人を与える。`b`{.Agda} での塔の要素 `z`{.Agda} は、`b`{.Agda} の下のある `δ`{.Agda} について、段階 `Lset δ`{.Agda} の定義可能冪集合に属する。ステップの証人は、`b`{.Agda} の下の添字、そこで記録された値、そして `z`{.Agda} がその値の定義可能冪集合に属することを名指さなければならない。
 <!--/-->
@@ -1631,7 +1631,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Proof** The witness is given at the index `δ`{.Agda}, as a carrier element `d`{.Agda}. By completeness the canonical entry is recorded there, and the recorded value is the stage at `δ`{.Agda}, presented as an element of the constructible universe by `LsetS`{.Agda}. The membership of `z`{.Agda} comes from the decomposition.
 <!--zh-->
-**证明** 见证在索引 `δ`{.Agda} 处给出，把它作为载体元素 `d`{.Agda}。由完备性，那里记录了典范条目，被记录的取值是 `δ`{.Agda} 处的层，由 `LsetS`{.Agda} 呈现为可构造宇宙的元素。`z`{.Agda} 的成员关系来自分解。
+**证明** 见证在索引 `δ`{.Agda} 处给出，把它作为载体元素 `d`{.Agda}。由完备性，那里记录了典范条目，被记录的取值是 `δ`{.Agda} 处的[层]{.term-ref #stage}，由 `LsetS`{.Agda} 呈现为可构造宇宙的元素。`z`{.Agda} 的成员关系来自分解。
 <!--ja-->
 **証明** 証人は添字 `δ`{.Agda} で、台の要素 `d`{.Agda} として与えられる。完備さにより、そこでは正準な項目が記録され、記録された値は `δ`{.Agda} での段階であり、`LsetS`{.Agda} によって構成可能宇宙の要素として提示される。`z`{.Agda} の所属は分解から来る。
 <!--/-->
@@ -1670,7 +1670,7 @@ The carrier element `d`{.Agda} packages `δ`{.Agda} with its constructibility, w
 <!--en-->
 **Lemma** (`above`{.Agda}) Conversely, a witness of the step places its member in the tower. By correctness the recorded value `w`{.Agda} at `c`{.Agda} is the stage at `c`{.Agda}, so `z`{.Agda} lies in the definable power set of that stage, and `Lset-in`{.Agda} carries it into the tower at `b`{.Agda}.
 <!--zh-->
-**引理** (`above`{.Agda}) 反过来，步进的见证把它的元素放进塔里。由正确性，`c`{.Agda} 处被记录的取值 `w`{.Agda} 就是 `c`{.Agda} 处的层，所以 `z`{.Agda} 属于该层的可定义幂集，而 `Lset-in`{.Agda} 把它带进 `b`{.Agda} 处的塔。
+**引理** (`above`{.Agda}) 反过来，步进的见证把它的元素放进塔里。由正确性，`c`{.Agda} 处被记录的取值 `w`{.Agda} 就是 `c`{.Agda} 处的[层]{.term-ref #stage}，所以 `z`{.Agda} 属于该[层]{.term-ref #stage}的可定义幂集，而 `Lset-in`{.Agda} 把它带进 `b`{.Agda} 处的塔。
 <!--ja-->
 **補題** (`above`{.Agda}) 逆に、ステップの証人はその要素を塔の中に置く。正しさにより、`c`{.Agda} で記録された値 `w`{.Agda} は `c`{.Agda} での段階なので、`z`{.Agda} はその段階の定義可能冪集合に属し、`Lset-in`{.Agda} がそれを `b`{.Agda} での塔の中へ運ぶ。
 <!--/-->
@@ -1701,7 +1701,7 @@ The carrier element `d`{.Agda} packages `δ`{.Agda} with its constructibility, w
 <!--en-->
 **Proof** Two sets of the hierarchy with the same members are equal, by `extensionality`{.Agda}. It suffices to prove the two inclusions, `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-**证明** 层级中元素相同的两个集合相等，这是 `extensionality`{.Agda}。只需证明两个包含关系 `fwd`{.Agda} 与 `bwd`{.Agda}。
+**证明** [层级]{.term-ref #hierarchy}中元素相同的两个集合相等，这是 `extensionality`{.Agda}。只需证明两个包含关系 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
 **証明** 階層の、同じ要素をもつ二つの集合は、`extensionality`{.Agda} により等しい。二つの包含 `fwd`{.Agda} と `bwd`{.Agda} を示せば十分である。
 <!--/-->
@@ -1742,7 +1742,7 @@ To apply `above`{.Agda}, the member `x`{.Agda} is needed as a carrier element. I
 <!--en-->
 In the other direction, the tower decomposes a member `x`{.Agda}, merely, into a stage `Lset δ`{.Agda} below the index whose definable power set contains it, by `Lset-out`{.Agda}. The goal is again null, so this decomposition can be opened, and `put`{.Agda} below turns it into membership in the value.
 <!--zh-->
-另一个方向上，塔把元素 `x`{.Agda} 仅仅分解为索引之下某个层 `Lset δ`{.Agda}，其可定义幂集含有 `x`{.Agda}，这是 `Lset-out`{.Agda}。目标同样是零化命题，所以可以打开这个分解，下面的 `put`{.Agda} 把它变成对取值的成员关系。
+另一个方向上，塔把元素 `x`{.Agda} 仅仅分解为索引之下某个[层]{.term-ref #stage} `Lset δ`{.Agda}，其可定义幂集含有 `x`{.Agda}，这是 `Lset-out`{.Agda}。目标同样是零化命题，所以可以打开这个分解，下面的 `put`{.Agda} 把它变成对取值的成员关系。
 <!--ja-->
 逆向きでは、塔は要素 `x`{.Agda} を、`Lset-out`{.Agda} により、単に、添字の下の段階 `Lset δ`{.Agda} でその定義可能冪集合が `x`{.Agda} を含むものに分解する。目標はここでも零化命題なので、この分解を開くことができ、下の `put`{.Agda} がそれを値への所属に変える。
 <!--/-->
@@ -1756,7 +1756,7 @@ In the other direction, the tower decomposes a member `x`{.Agda}, merely, into a
 <!--en-->
 Again `x`{.Agda} is a carrier element, because it belongs to the stage at the index, which is constructible by `LsetS`{.Agda}.
 <!--zh-->
-这里 `x`{.Agda} 同样是载体元素，因为它属于索引处的层，而该层由 `LsetS`{.Agda} 是可构造的。
+这里 `x`{.Agda} 同样是载体元素，因为它属于索引处的[层]{.term-ref #stage}，而该[层]{.term-ref #stage}由 `LsetS`{.Agda} 是可构造的。
 <!--ja-->
 ここでも `x`{.Agda} は台の要素である。それは添字での段階に属し、その段階は `LsetS`{.Agda} により構成可能だからである。
 <!--/-->
@@ -1843,9 +1843,9 @@ Conversely, a witness places `z`{.Agda} in the tower by `above`{.Agda}, and the 
 
 The two remaining hypotheses of `Build`{.Agda} are immediate for the hierarchy. The relation `IsLset`{.Agda} relates an index to at most one set, because every such set equals the stage at the index. And at an ordinal index the stage itself is related to it, so the step can always be carried out, with no use of the table.
 <!--zh-->
-## 层级的表
+## [层级]{.term-ref #hierarchy}的表
 
-`Build`{.Agda} 剩下的两条假设对层级是显然的。关系 `IsLset`{.Agda} 把一个索引至多同一个集合联系起来，因为这样的集合都等于该索引处的层。而在序数索引处，层本身就与之有此关系，所以步进总能执行，完全不必使用表。
+`Build`{.Agda} 剩下的两条假设对[层级]{.term-ref #hierarchy}是显然的。关系 `IsLset`{.Agda} 把一个索引至多同一个集合联系起来，因为这样的集合都等于该索引处的[层]{.term-ref #stage}。而在序数索引处，[层]{.term-ref #stage}本身就与之有此关系，所以步进总能执行，完全不必使用表。
 <!--ja-->
 ## 階層の表
 
@@ -1855,7 +1855,7 @@ The two remaining hypotheses of `Build`{.Agda} are immediate for the hierarchy. 
 <!--en-->
 **Lemma** (`lset-unique`{.Agda}) Two sets related to the same index by `IsLset`{.Agda} are equal: both equal the stage there, and the equation of underlying sets is an equation in the carrier, by `Σ≡Prop`{.Agda}.
 <!--zh-->
-**引理** (`lset-unique`{.Agda}) 与同一索引有 `IsLset`{.Agda} 关系的两个集合相等：二者都等于那里的层，而[底层]{.gloss}集合的等式由 `Σ≡Prop`{.Agda} 成为载体中的等式。
+**引理** (`lset-unique`{.Agda}) 与同一索引有 `IsLset`{.Agda} 关系的两个集合相等：二者都等于那里的[层]{.term-ref #stage}，而[底层]{.gloss}集合的等式由 `Σ≡Prop`{.Agda} 成为载体中的等式。
 <!--ja-->
 **補題** (`lset-unique`{.Agda}) 同じ添字と `IsLset`{.Agda} で結ばれる二つの集合は等しい。どちらもそこでの段階に等しく、基礎の集合の等式は `Σ≡Prop`{.Agda} により台の中の等式になる。
 <!--/-->
@@ -1869,7 +1869,7 @@ private
 <!--en-->
 **Lemma** (`lsetAt`{.Agda}) At an ordinal `A`{.Agda}, the stage `LsetS (A .fst) oA`{.Agda} is related to `A`{.Agda} by `IsLset`{.Agda}, with the trivial proof `refl`{.Agda}. The table and its properties are not used.
 <!--zh-->
-**引理** (`lsetAt`{.Agda}) 在序数 `A`{.Agda} 处，层 `LsetS (A .fst) oA`{.Agda} 与 `A`{.Agda} 有 `IsLset`{.Agda} 关系，证明是平凡的 `refl`{.Agda}。这里不使用表及其性质。
+**引理** (`lsetAt`{.Agda}) 在序数 `A`{.Agda} 处，[层]{.term-ref #stage} `LsetS (A .fst) oA`{.Agda} 与 `A`{.Agda} 有 `IsLset`{.Agda} 关系，证明是平凡的 `refl`{.Agda}。这里不使用表及其性质。
 <!--ja-->
 **補題** (`lsetAt`{.Agda}) 順序数 `A`{.Agda} において、段階 `LsetS (A .fst) oA`{.Agda} は `A`{.Agda} と `IsLset`{.Agda} で結ばれ、証明は自明な `refl`{.Agda} である。表とその性質は使われない。
 <!--/-->
@@ -1883,7 +1883,7 @@ private
 <!--en-->
 We instantiate `Build`{.Agda} at the step `StepAt`{.Agda} and the four facts `step-Lset`{.Agda}, `step-table`{.Agda}, `lset-unique`{.Agda} and `lsetAt`{.Agda}. Its results now speak about the hierarchy.
 <!--zh-->
-我们在步进 `StepAt`{.Agda} 与四条事实 `step-Lset`{.Agda}、`step-table`{.Agda}、`lset-unique`{.Agda}、`lsetAt`{.Agda} 处实例化 `Build`{.Agda}。它的结果现在谈论的是层级。
+我们在步进 `StepAt`{.Agda} 与四条事实 `step-Lset`{.Agda}、`step-table`{.Agda}、`lset-unique`{.Agda}、`lsetAt`{.Agda} 处实例化 `Build`{.Agda}。它的结果现在谈论的是[层级]{.term-ref #hierarchy}。
 <!--ja-->
 `Build`{.Agda} を、ステップ `StepAt`{.Agda} と四つの事実 `step-Lset`{.Agda}、`step-table`{.Agda}、`lset-unique`{.Agda}、`lsetAt`{.Agda} で具体化する。その結果はこれで階層について語る。
 <!--/-->
@@ -1897,9 +1897,9 @@ private module LB = LT.Build StepAt step-Lset step-table lset-unique lsetAt
 
 For a constructible ordinal `α`{.Agda}, the bundle at `α`{.Agda} contains a table of the hierarchy up to `α`{.Agda}. We call it `hierL`{.Agda}. Its members are exactly the pairs of an index `c`{.Agda} below `α`{.Agda} with the stage `Lset c`{.Agda}.
 <!--zh-->
-## 各层的表
+## 各[层]{.term-ref #stage}的表
 
-对可构造序数 `α`{.Agda}，`α`{.Agda} 处的束含有一个直至 `α`{.Agda} 的层级之表。我们把它记作 `hierL`{.Agda}。它的元素恰是 `α`{.Agda} 之下的索引 `c`{.Agda} 同层 `Lset c`{.Agda} 所成的对。
+对可构造序数 `α`{.Agda}，`α`{.Agda} 处的束含有一个直至 `α`{.Agda} 的[层级]{.term-ref #hierarchy}之表。我们把它记作 `hierL`{.Agda}。它的元素恰是 `α`{.Agda} 之下的索引 `c`{.Agda} 同[层]{.term-ref #stage} `Lset c`{.Agda} 所成的对。
 <!--ja-->
 ## 諸段階の表
 
@@ -1922,7 +1922,7 @@ hierL α hα oα = LB.tableAt α hα oα .fst
 <!--en-->
 **Lemma** (`hierL-spec`{.Agda}) The table `hierL`{.Agda} is a table of the hierarchy over `α`{.Agda}, as the bundle records.
 <!--zh-->
-**引理** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} 是 `α`{.Agda} 上的层级之表，正如束所记录的那样。
+**引理** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} 是 `α`{.Agda} 上的[层级]{.term-ref #hierarchy}之表，正如束所记录的那样。
 <!--ja-->
 **補題** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} は、束が記録する通り、`α`{.Agda} 上の階層の表である。
 <!--/-->
@@ -1937,9 +1937,9 @@ hierL-spec α hα oα = LB.tableAt α hα oα .snd .snd .fst
 
 Let `h`{.Agda} be a table of the hierarchy over an ordinal `B`{.Agda}. Its entries can be read and written directly. A pair recorded in `h`{.Agda} has its index below `B`{.Agda} and its second component equal to the stage at the index. Conversely, the pair of any index below `B`{.Agda} with its stage is recorded in `h`{.Agda}.
 <!--zh-->
-## 读取各层的表
+## 读取各[层]{.term-ref #stage}的表
 
-设 `h`{.Agda} 是序数 `B`{.Agda} 上的层级之表。它的条目可以直接读取与写入。记录在 `h`{.Agda} 中的对，其索引在 `B`{.Agda} 之下，第二分量等于该索引处的层。反过来，`B`{.Agda} 之下任一索引同它的层所成的对都记录在 `h`{.Agda} 中。
+设 `h`{.Agda} 是序数 `B`{.Agda} 上的[层级]{.term-ref #hierarchy}之表。它的条目可以直接读取与写入。记录在 `h`{.Agda} 中的对，其索引在 `B`{.Agda} 之下，第二分量等于该索引处的[层]{.term-ref #stage}。反过来，`B`{.Agda} 之下任一索引同它的[层]{.term-ref #stage}所成的对都记录在 `h`{.Agda} 中。
 <!--ja-->
 ## 諸段階の表を読む
 
@@ -1957,7 +1957,7 @@ module _ (B : V♯) (oB : IsOrd B) (h : S) (sp : IsHier B h) where
 <!--en-->
 **Lemma** (`hier-out`{.Agda}) If the pair of `c`{.Agda} and `z`{.Agda} is recorded in `h`{.Agda}, then `c`{.Agda} is below `B`{.Agda} and `z`{.Agda} is the stage at `c`{.Agda}. This is `table-read`{.Agda} at the relation `IsLset`{.Agda}.
 <!--zh-->
-**引理** (`hier-out`{.Agda}) 若 `c`{.Agda} 与 `z`{.Agda} 所成的对记录在 `h`{.Agda} 中，则 `c`{.Agda} 低于 `B`{.Agda}，且 `z`{.Agda} 是 `c`{.Agda} 处的层。这就是在关系 `IsLset`{.Agda} 处的 `table-read`{.Agda}。
+**引理** (`hier-out`{.Agda}) 若 `c`{.Agda} 与 `z`{.Agda} 所成的对记录在 `h`{.Agda} 中，则 `c`{.Agda} 低于 `B`{.Agda}，且 `z`{.Agda} 是 `c`{.Agda} 处的[层]{.term-ref #stage}。这就是在关系 `IsLset`{.Agda} 处的 `table-read`{.Agda}。
 <!--ja-->
 **補題** (`hier-out`{.Agda}) `c`{.Agda} と `z`{.Agda} の対が `h`{.Agda} に記録されているなら、`c`{.Agda} は `B`{.Agda} の下にあり、`z`{.Agda} は `c`{.Agda} での段階である。これは関係 `IsLset`{.Agda} での `table-read`{.Agda} である。
 <!--/-->
@@ -1970,7 +1970,7 @@ module _ (B : V♯) (oB : IsOrd B) (h : S) (sp : IsHier B h) where
 <!--en-->
 **Lemma** (`hier-in`{.Agda}) If `c`{.Agda} is below `B`{.Agda}, the pair of `c`{.Agda} with the stage at `c`{.Agda} is recorded in `h`{.Agda}. This is `table-in`{.Agda}, where the relation holds by `refl`{.Agda} at the stage `LsetS`{.Agda}, and `c`{.Agda} is an ordinal because `B`{.Agda} is.
 <!--zh-->
-**引理** (`hier-in`{.Agda}) 若 `c`{.Agda} 低于 `B`{.Agda}，则 `c`{.Agda} 同 `c`{.Agda} 处的层所成的对记录在 `h`{.Agda} 中。这就是 `table-in`{.Agda}，其中关系在层 `LsetS`{.Agda} 处由 `refl`{.Agda} 成立，而 `c`{.Agda} 因 `B`{.Agda} 是序数而是序数。
+**引理** (`hier-in`{.Agda}) 若 `c`{.Agda} 低于 `B`{.Agda}，则 `c`{.Agda} 同 `c`{.Agda} 处的[层]{.term-ref #stage}所成的对记录在 `h`{.Agda} 中。这就是 `table-in`{.Agda}，其中关系在[层]{.term-ref #stage} `LsetS`{.Agda} 处由 `refl`{.Agda} 成立，而 `c`{.Agda} 因 `B`{.Agda} 是序数而是序数。
 <!--ja-->
 **補題** (`hier-in`{.Agda}) `c`{.Agda} が `B`{.Agda} の下にあるなら、`c`{.Agda} とその段階の対は `h`{.Agda} に記録されている。これは `table-in`{.Agda} であり、関係は段階 `LsetS`{.Agda} で `refl`{.Agda} により成り立ち、`B`{.Agda} が順序数なので `c`{.Agda} も順序数である。
 <!--/-->
@@ -1990,7 +1990,7 @@ The graph `LsetGraphAt w b`{.Agda} is the graph of the recursion for the step `S
 <!--zh-->
 ## 塔的图
 
-图 `LsetGraphAt w b`{.Agda} 就是步进 `StepAt`{.Agda} 的递归之图。关于 `Build`{.Agda} 的结果说，它描述了塔：它在某个序数处成立，当且仅当取值就是那里的层。下面的模块在环境 `γ`{.Agda} 中固定位置 `w`{.Agda} 与 `b`{.Agda}，分别对应取值与索引。
+图 `LsetGraphAt w b`{.Agda} 就是步进 `StepAt`{.Agda} 的递归之图。关于 `Build`{.Agda} 的结果说，它描述了塔：它在某个序数处成立，当且仅当取值就是那里的[层]{.term-ref #stage}。下面的模块在环境 `γ`{.Agda} 中固定位置 `w`{.Agda} 与 `b`{.Agda}，分别对应取值与索引。
 <!--ja-->
 ## 塔のグラフ
 
@@ -2008,7 +2008,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`Lset-only`{.Agda}) If the value at `w`{.Agda} satisfies the tower graph at an ordinal index, then it is the stage at that index. This is `graph-only`{.Agda}, with the relation `IsLset`{.Agda} unfolded to an equation.
 <!--zh-->
-**引理** (`Lset-only`{.Agda}) 若 `w`{.Agda} 处的取值在序数索引处满足塔的图，则它就是该索引处的层。这是 `graph-only`{.Agda}，其中关系 `IsLset`{.Agda} 展开为一个等式。
+**引理** (`Lset-only`{.Agda}) 若 `w`{.Agda} 处的取值在序数索引处满足塔的图，则它就是该索引处的[层]{.term-ref #stage}。这是 `graph-only`{.Agda}，其中关系 `IsLset`{.Agda} 展开为一个等式。
 <!--ja-->
 **補題** (`Lset-only`{.Agda}) `w`{.Agda} の値が順序数の添字で塔のグラフを満たすなら、それはその添字での段階である。これは `graph-only`{.Agda} で、関係 `IsLset`{.Agda} を等式に展開したものである。
 <!--/-->
@@ -2022,7 +2022,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`Lset-defines`{.Agda}) Conversely, if the value at `w`{.Agda} is the stage at an ordinal index, then it satisfies the tower graph. This is `graph-defines`{.Agda}. Together the two lemmas say that the first-order formula `LsetGraphAt`{.Agda} defines the tower inside the constructible universe.
 <!--zh-->
-**引理** (`Lset-defines`{.Agda}) 反过来，若 `w`{.Agda} 处的取值是序数索引处的层，则它满足塔的图。这是 `graph-defines`{.Agda}。两条引理合起来说：一阶公式 `LsetGraphAt`{.Agda} 在可构造宇宙内部定义了塔。
+**引理** (`Lset-defines`{.Agda}) 反过来，若 `w`{.Agda} 处的取值是序数索引处的[层]{.term-ref #stage}，则它满足塔的图。这是 `graph-defines`{.Agda}。两条引理合起来说：一阶公式 `LsetGraphAt`{.Agda} 在可构造宇宙内部定义了塔。
 <!--ja-->
 **補題** (`Lset-defines`{.Agda}) 逆に、`w`{.Agda} の値が順序数の添字での段階なら、それは塔のグラフを満たす。これは `graph-defines`{.Agda} である。二つの補題をあわせると、一階の論理式 `LsetGraphAt`{.Agda} が構成可能宇宙の内部で塔を定義する。
 <!--/-->
@@ -2044,7 +2044,7 @@ A table records the set that a relation `Entry`{.Agda} prescribes at each index 
 <!--zh-->
 ## 小结
 
-表记录关系 `Entry`{.Agda} 在界集之下每个索引处所规定的集合 (`IsTable`{.Agda})。它是唯一的 (`table-unique`{.Agda})，其条目由 `table-read`{.Agda} 与 `table-in`{.Agda} 读取与写入。对于由步进给出的递归，表是逼近 (`graph-table`{.Agda})，而每个逼近只记录正确的取值 (`approx-val`{.Agda})，所以递归的图决定它的取值 (`graph-only`{.Agda})。替换由序数的元素处的表构造该序数处的表 (`tableBuild`{.Agda})，由此得到每个可构造序数处的表 (`tableAt`{.Agda}) 以及逆命题 (`graph-defines`{.Agda})。对于层级，步进在两个方向上与塔一致 (`step-Lset`{.Agda}、`step-table`{.Agda})，由此得到可构造集合 `hierL`{.Agda}，其中的对由 `hier-out`{.Agda} 与 `hier-in`{.Agda} 读取与写入，并得到塔的一阶图定义 (`Lset-only`{.Agda}、`Lset-defines`{.Agda})。于是可构造层级从可构造宇宙内部看是可见的。
+表记录关系 `Entry`{.Agda} 在界集之下每个索引处所规定的集合 (`IsTable`{.Agda})。它是唯一的 (`table-unique`{.Agda})，其条目由 `table-read`{.Agda} 与 `table-in`{.Agda} 读取与写入。对于由步进给出的递归，表是逼近 (`graph-table`{.Agda})，而每个逼近只记录正确的取值 (`approx-val`{.Agda})，所以递归的图决定它的取值 (`graph-only`{.Agda})。替换由序数的元素处的表构造该序数处的表 (`tableBuild`{.Agda})，由此得到每个可构造序数处的表 (`tableAt`{.Agda}) 以及逆命题 (`graph-defines`{.Agda})。对于[层级]{.term-ref #hierarchy}，步进在两个方向上与塔一致 (`step-Lset`{.Agda}、`step-table`{.Agda})，由此得到可构造集合 `hierL`{.Agda}，其中的对由 `hier-out`{.Agda} 与 `hier-in`{.Agda} 读取与写入，并得到塔的一阶图定义 (`Lset-only`{.Agda}、`Lset-defines`{.Agda})。于是可构造层级从可构造宇宙内部看是可见的。
 <!--ja-->
 ## まとめ
 

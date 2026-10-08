@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves reflection for an arbitrary formula: for any formula and any ordinal, `mkReflect`{.Agda} produces a larger ordinal such that, for parameters lying in the corresponding stage, the formula holds in the constructible universe exactly when its relativization to that stage holds. The stage is built by combining the existential reflection step for every quantifier of the formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明任意公式的反射：对任意公式和任意序数，`mkReflect`{.Agda} 给出一个更大的序数，使得对落在相应层中的参数，该公式在可构造宇宙中成立，当且仅当它相对化到该层后成立。这一层由公式中每个量词的存在反射步骤合并而成。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明任意公式的反射：对任意公式和任意序数，`mkReflect`{.Agda} 给出一个更大的序数，使得对落在相应[层]{.term-ref #stage}中的参数，该公式在可构造宇宙中成立，当且仅当它相对化到该[层]{.term-ref #stage}后成立。这一[层]{.term-ref #stage}由公式中每个量词的存在反射步骤合并而成。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は任意の論理式に対する反映を証明する。任意の論理式と任意の順序数に対して、`mkReflect`{.Agda} はより大きい順序数を与え、対応する段階にあるパラメータについて、その論理式が構成可能宇宙で成り立つことは、その段階への相対化が成り立つことと同値になる。この段階は、論理式の各量化子に対する存在反映の手順を組み合わせて作られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -55,7 +55,7 @@ Reflection for an arbitrary formula `φ`{.Agda} finds a stage such that the quan
 <!--zh-->
 ## 设置
 
-任意公式 `φ`{.Agda} 的反射要找到一个层，使 `φ`{.Agda} 对整个可构造宇宙的量词可以换成对该层的量词。公式带有常元，它们是可构造集合，并带有 `n`{.Agda} 个自由变元，由可构造集合的环境 `γ : Vec S n`{.Agda} 指派。我们仍使用载体 `S`{.Agda}、`V♯`{.Agda} 的成员关系证明 `_∈ᵗ_`{.Agda}，以及零化命题的联结词。
+任意公式 `φ`{.Agda} 的反射要找到一个[层]{.term-ref #stage}，使 `φ`{.Agda} 对整个可构造宇宙的量词可以换成对该[层]{.term-ref #stage}的量词。公式带有常元，它们是可构造集合，并带有 `n`{.Agda} 个自由变元，由可构造集合的环境 `γ : Vec S n`{.Agda} 指派。我们仍使用载体 `S`{.Agda}、`V♯`{.Agda} 的成员关系证明 `_∈ᵗ_`{.Agda}，以及零化命题的联结词。
 <!--ja-->
 ## 設定
 
@@ -110,9 +110,9 @@ module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮ʟ id (LsetS β oβ)
 
 An existential quantifier `∃̇ φ`{.Agda} is reflected by existential reflection for its body `φ`{.Agda}, which needs a stage above the step ordinal `Single.Fstep φ σ oσ`{.Agda} built from the stage `σ`{.Agda} of the parameters. A universal quantifier `∀̇ φ`{.Agda} is not an existential one, but it is the negation of `∃̇ (¬̇ φ)`{.Agda}, so it needs the step ordinal for `¬̇ φ`{.Agda}. The type `Answers φ σ oσ τ`{.Agda} collects these requirements. It says that `τ`{.Agda} contains the step ordinal of every unbounded quantifier of `φ`{.Agda} at `σ`{.Agda}. The definition is by recursion on `φ`{.Agda}. Atoms and falsity ask for nothing.
 <!--zh-->
-## 公式对层的要求
+## 公式对[层]{.term-ref #stage}的要求
 
-存在量词 `∃̇ φ`{.Agda} 通过对其主体 `φ`{.Agda} 的存在反射得到反射，这需要一个层高于由参数所在的层 `σ`{.Agda} 构造的步骤序数 `Single.Fstep φ σ oσ`{.Agda}。全称量词 `∀̇ φ`{.Agda} 不是存在量词，但它是 `∃̇ (¬̇ φ)`{.Agda} 的否定，所以它需要 `¬̇ φ`{.Agda} 的步骤序数。类型 `Answers φ σ oσ τ`{.Agda} 收集这些要求。它说：`τ`{.Agda} 含有 `φ`{.Agda} 的每个无界量词在 `σ`{.Agda} 处的步骤序数。定义对 `φ`{.Agda} 递归。原子公式与伪式不提任何要求。
+存在量词 `∃̇ φ`{.Agda} 通过对其主体 `φ`{.Agda} 的存在反射得到反射，这需要一个[层]{.term-ref #stage}高于由参数所在的[层]{.term-ref #stage} `σ`{.Agda} 构造的步骤序数 `Single.Fstep φ σ oσ`{.Agda}。全称量词 `∀̇ φ`{.Agda} 不是存在量词，但它是 `∃̇ (¬̇ φ)`{.Agda} 的否定，所以它需要 `¬̇ φ`{.Agda} 的步骤序数。类型 `Answers φ σ oσ τ`{.Agda} 收集这些要求。它说：`τ`{.Agda} 含有 `φ`{.Agda} 的每个无界量词在 `σ`{.Agda} 处的步骤序数。定义对 `φ`{.Agda} 递归。原子公式与伪式不提任何要求。
 <!--ja-->
 ## 論理式が段階に求めるもの
 
@@ -167,7 +167,7 @@ Answers (∀̇ φ)    σ oσ τ = (Single.Fstep (¬̇ φ) σ oσ ∈ᵗ τ) × A
 <!--en-->
 A bounded quantifier asks only what its body asks. Its range is the value of a term, and members of an element of a stage are again in the stage, so no witness has to be found.
 <!--zh-->
-有界量词只要求其主体所要求的。它的范围是某个词项的取值，而层的元素的元素仍在该层中，所以无须寻找见证。
+有界量词只要求其主体所要求的。它的范围是某个词项的取值，而[层]{.term-ref #stage}的元素的元素仍在该[层]{.term-ref #stage}中，所以无须寻找见证。
 <!--ja-->
 有界量化子は、本体が求めるものだけを求める。その範囲は項の値であり、段階の要素の要素は再び段階にあるので、証拠を見つける必要はない。
 <!--/-->
@@ -668,7 +668,7 @@ At every rung, the next rung meets all the requirements of `φ₀`{.Agda}.
 <!--en-->
 **Proof** The lemma `Lad.closure`{.Agda} for ladders needs the answering stage of every environment drawn from a rung to belong to the next rung. That stage belongs to the step ordinal by `Single.pickLand`{.Agda}, and the step ordinal belongs to the next rung by hypothesis, so transitivity of the next rung gives the claim.
 <!--zh-->
-**证明** 梯子的引理 `Lad.closure`{.Agda} 需要：取自某一级的每个环境的应答层都属于下一级。由 `Single.pickLand`{.Agda}，这个层属于步骤序数，而由假设步骤序数属于下一级，所以由下一级的传递性得到结论。
+**证明** 梯子的引理 `Lad.closure`{.Agda} 需要：取自某一级的每个环境的应答[层]{.term-ref #stage}都属于下一级。由 `Single.pickLand`{.Agda}，这个[层]{.term-ref #stage}属于步骤序数，而由假设步骤序数属于下一级，所以由下一级的传递性得到结论。
 <!--ja-->
 **証明** 梯子についての補題 `Lad.closure`{.Agda} は、ある段から取った各環境の応答段階が次の段に属することを要求する。その段階は `Single.pickLand`{.Agda} により一段に属し、仮定により一段は次の段に属するので、次の段の推移性が主張を与える。
 <!--/-->
@@ -696,7 +696,7 @@ We open the relativization to `Lset β`{.Agda} for this `β`{.Agda}.
 <!--en-->
 A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the transitivity of stages.
 <!--zh-->
-`Lset β`{.Agda} 的元素的元素属于 `Lset β`{.Agda}，这由层的传递性给出。
+`Lset β`{.Agda} 的元素的元素属于 `Lset β`{.Agda}，这由[层]{.term-ref #stage}的传递性给出。
 <!--ja-->
 `Lset β`{.Agda} の要素の要素は `Lset β`{.Agda} に属する。これは段階の推移性による。
 <!--/-->
@@ -1204,7 +1204,7 @@ Reflection for an arbitrary formula is `mkReflect`{.Agda}. The requirements of a
 <!--zh-->
 ## 小结
 
-任意公式的反射是 `mkReflect`{.Agda}。公式的要求 `Answers`{.Agda} 收集每个无界量词的步骤序数，`gstep`{.Agda} 通过合并高于给定序数的序数来满足它们。由 `gstep`{.Agda} 构造的梯子有极限 `β`{.Agda}，它对存在量词的主体以及全称量词的否定主体的见证封闭。对公式归纳，`reflectFo`{.Agda} 说明它的满足等于受限到 `Lset β`{.Agda} 的读法。存在情形直接用封闭性，全称情形经过零化命题的稳定性，有界情形则用 `Lset β`{.Agda} 的元素的元素仍在 `Lset β`{.Agda} 中。因此，对该层中的参数，每个公式在可构造宇宙中成立，当且仅当它相对化到层 `Lset β`{.Agda} 后成立。
+任意公式的反射是 `mkReflect`{.Agda}。公式的要求 `Answers`{.Agda} 收集每个无界量词的步骤序数，`gstep`{.Agda} 通过合并高于给定序数的序数来满足它们。由 `gstep`{.Agda} 构造的梯子有极限 `β`{.Agda}，它对存在量词的主体以及全称量词的否定主体的见证封闭。对公式归纳，`reflectFo`{.Agda} 说明它的满足等于受限到 `Lset β`{.Agda} 的读法。存在情形直接用封闭性，全称情形经过零化命题的稳定性，有界情形则用 `Lset β`{.Agda} 的元素的元素仍在 `Lset β`{.Agda} 中。因此，对该[层]{.term-ref #stage}中的参数，每个公式在可构造宇宙中成立，当且仅当它相对化到[层]{.term-ref #stage} `Lset β`{.Agda} 后成立。
 <!--ja-->
 ## まとめ
 

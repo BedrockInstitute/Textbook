@@ -113,7 +113,7 @@ module _ (A : S) where
 <!--en-->
 **Lemma** (`keyIn≡`{.Agda}) The underlying set of the sealed key is the underlying set of `keyS A ψ`{.Agda}. The equation holds by `refl`{.Agda} inside the opaque block, where the definition is visible, and it is the only way for a consumer to look through the seal.
 <!--zh-->
-**引理** (`keyIn≡`{.Agda}) 封存键的[底层]{.gloss}集合就是 `keyS A ψ`{.Agda} 的[底层]{.gloss}集合。这个等式在不透明块之内，即定义可见之处，由 `refl`{.Agda} 得到；使用者要看穿这层封存，也只有通过它。
+**引理** (`keyIn≡`{.Agda}) 封存键的[底层]{.gloss}集合就是 `keyS A ψ`{.Agda} 的[底层]{.gloss}集合。这个等式在不透明块之内，即定义可见之处，由 `refl`{.Agda} 得到；使用者要看穿这一封存，也只有通过它。
 <!--ja-->
 **補題** (`keyIn≡`{.Agda}) 封じた鍵の基礎となる集合は、`keyS A ψ`{.Agda} の基礎となる集合である。この等式は、定義が見える opaque ブロックの内側で `refl`{.Agda} により成り立ち、使う側が封印の向こうを見るための唯一の手段である。
 <!--/-->
@@ -146,7 +146,7 @@ The domain `AllCodes A`{.Agda} consists of keys in the coding of the hierarchy, 
 <!--zh-->
 ## 键的两种呈现
 
-定义域 `AllCodes A`{.Agda} 由层级编码下的键 `keyS A ψ`{.Agda} 组成，其中 `ψ`{.Agda} 是字母表 `⟪ A .fst ⟫`{.Agda} 上的公式。然而满足关系表是以模型编码下的键 `keyʟ`{.Agda} 为索引的，对应的公式以 `S`{.Agda} 的元素为常元。字母表上的公式经 `mapFo (asConst A)`{.Agda} 变成第二种公式，它把每个下标换成它所指的成员。这座桥说明两种键有相同的[底层]{.gloss}集合。
+定义域 `AllCodes A`{.Agda} 由[层级]{.term-ref #hierarchy}编码下的键 `keyS A ψ`{.Agda} 组成，其中 `ψ`{.Agda} 是字母表 `⟪ A .fst ⟫`{.Agda} 上的公式。然而满足关系表是以模型编码下的键 `keyʟ`{.Agda} 为索引的，对应的公式以 `S`{.Agda} 的元素为常元。字母表上的公式经 `mapFo (asConst A)`{.Agda} 变成第二种公式，它把每个下标换成它所指的成员。这座桥说明两种键有相同的[底层]{.gloss}集合。
 <!--ja-->
 ## 鍵の二つの提示
 
@@ -373,7 +373,7 @@ module _ (A B : S) where
 <!--en-->
 **Proof** The goal is an equality of hierarchy sets, which is a null proposition, so `recPath`{.Agda} eliminates the sheaf existential given by `graph-out`{.Agda}. For a witness, the table that it carries satisfies the specification, its key set is closed, and the key of `ψ`{.Agda} lies in that key set: the entry of `x`{.Agda} is in the table, and `domAt-out`{.Agda} puts `x`{.Agda} in the key set. The theorem `SatSoundC.pinned`{.Agda} then says that the table records `Sat B (toB ψ)`{.Agda} at this key, so `y`{.Agda} and `Sat B (toB ψ)`{.Agda} have the same underlying set. The remaining step lifts this to an equality in `S`{.Agda}, by `Σ≡Prop`{.Agda}, since constructibility is a proposition. The equation of `x`{.Agda} with the key is converted between the two codings by the bridge `keyBridge'`{.Agda}.
 <!--zh-->
-**证明** 目标是层级集合之间的等式，这是零化命题，所以 `recPath`{.Agda} 消去由 `graph-out`{.Agda} 给出的层化存在量化。对一个见证，它携带的表满足规格，它的键集封闭，而且 `ψ`{.Agda} 的键属于该键集：`x`{.Agda} 的条目在表中，`domAt-out`{.Agda} 把 `x`{.Agda} 放入键集。于是 `SatSoundC.pinned`{.Agda} 说明该表在这个键处记录的是 `Sat B (toB ψ)`{.Agda}，所以 `y`{.Agda} 与 `Sat B (toB ψ)`{.Agda} 有相同的[底层]{.gloss}集合。余下一步用 `Σ≡Prop`{.Agda} 把它提升为 `S`{.Agda} 中的等式，因为可构造性是命题。`x`{.Agda} 与键的等式，则由桥 `keyBridge'`{.Agda} 在两种编码之间转换。
+**证明** 目标是[层级]{.term-ref #hierarchy}集合之间的等式，这是零化命题，所以 `recPath`{.Agda} 消去由 `graph-out`{.Agda} 给出的层化存在量化。对一个见证，它携带的表满足规格，它的键集封闭，而且 `ψ`{.Agda} 的键属于该键集：`x`{.Agda} 的条目在表中，`domAt-out`{.Agda} 把 `x`{.Agda} 放入键集。于是 `SatSoundC.pinned`{.Agda} 说明该表在这个键处记录的是 `Sat B (toB ψ)`{.Agda}，所以 `y`{.Agda} 与 `Sat B (toB ψ)`{.Agda} 有相同的[底层]{.gloss}集合。余下一步用 `Σ≡Prop`{.Agda} 把它提升为 `S`{.Agda} 中的等式，因为可构造性是命题。`x`{.Agda} 与键的等式，则由桥 `keyBridge'`{.Agda} 在两种编码之间转换。
 <!--ja-->
 **証明** ゴールは階層の集合の間の等式で、これは零化命題なので、`recPath`{.Agda} が `graph-out`{.Agda} の与える層化存在量化を除去する。証人については、それが運ぶ表は仕様を満たし、その鍵集合は閉じており、`ψ`{.Agda} の鍵はその鍵集合に属する。`x`{.Agda} の項目は表にあり、`domAt-out`{.Agda} が `x`{.Agda} を鍵集合に入れるからである。すると `SatSoundC.pinned`{.Agda} により、その表はこの鍵で `Sat B (toB ψ)`{.Agda} を記録するので、`y`{.Agda} と `Sat B (toB ψ)`{.Agda} は基礎となる集合が等しい。最後に、構成可能性が命題であるため、`Σ≡Prop`{.Agda} でこれを `S`{.Agda} の等式に持ち上げる。`x`{.Agda} と鍵の等式は、橋 `keyBridge'`{.Agda} で二つの符号化の間を変換する。
 <!--/-->

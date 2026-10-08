@@ -50,7 +50,7 @@ A recursion lives inside `L`, so its formulas, its domain and its values are all
 <!--zh-->
 ## 可构造结构
 
-递归在 `L` 之内，所以它的公式、论域与取值都在结构 `𝒮ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围层级 `V♯`{.Agda} 中的成员关系用来比较层，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda} 和层化存在量化 `∃̃[_]`{.Agda}。
+递归在 `L` 之内，所以它的公式、论域与取值都在结构 `𝒮ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的成员关系用来比较[层]{.term-ref #stage}，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda} 和层化存在量化 `∃̃[_]`{.Agda}。
 <!--ja-->
 ## 構成可能構造
 
@@ -144,7 +144,7 @@ smallDom : (X : Type ℓ) (f : X → S) → Σ[ d ∶ S ] ((x : X) → ⟨ f x �
 <!--en-->
 **Proof** Each constructible set appears at some stage, and the stages of the members of a small family lie below one ordinal. The stage at that ordinal, packaged as a constructible set by `LsetS`{.Agda}, is the container `d`{.Agda}. We name the ordinal `β`{.Agda}, its certificate `oβ`{.Agda} and the memberships `mem`{.Agda} below.
 <!--zh-->
-**证明** 每个可构造集合都出现在某一层，而小族各成员所在的层都低于同一个序数。该序数处的层经 `LsetS`{.Agda} 包装成可构造集合，就是容器 `d`{.Agda}。下面依次命名这个序数 `β`{.Agda}、它的证书 `oβ`{.Agda} 和各成员关系 `mem`{.Agda}。
+**证明** 每个可构造集合都出现在某一[层]{.term-ref #stage}，而小族各成员所在的[层]{.term-ref #stage}都低于同一个序数。该序数处的[层]{.term-ref #stage}经 `LsetS`{.Agda} 包装成可构造集合，就是容器 `d`{.Agda}。下面依次命名这个序数 `β`{.Agda}、它的证书 `oβ`{.Agda} 和各成员关系 `mem`{.Agda}。
 <!--ja-->
 **証明** 各構成可能集合はある段階に現れ、小さな族の成員の段階は一つの順序数の下にある。その順序数における段階を `LsetS`{.Agda} で構成可能集合として包んだものが、容器 `d`{.Agda} である。以下で、その順序数 `β`{.Agda}、その証明書 `oβ`{.Agda}、各所属 `mem`{.Agda} を順に名付ける。
 <!--/-->
@@ -157,7 +157,7 @@ smallDom X f = LsetS β oβ , mem
 <!--en-->
 For each `x`{.Agda}, the function `stage`{.Agda} gives the index of the least stage containing `f x`{.Agda}, an ordinal by `stage-ord`{.Agda}. The bounding principle `boundingOrd`{.Agda} then bounds this small family of ordinals by a single `β`{.Agda}, and returns with it a certificate that `β`{.Agda} is an ordinal.
 <!--zh-->
-对每个 `x`{.Agda}，函数 `stage`{.Agda} 给出包含 `f x`{.Agda} 的最小层的索引，由 `stage-ord`{.Agda} 它是序数。上界原理 `boundingOrd`{.Agda} 再用单个 `β`{.Agda} 界住这族小的序数，同时给出 `β`{.Agda} 是序数的证书。
+对每个 `x`{.Agda}，函数 `stage`{.Agda} 给出包含 `f x`{.Agda} 的最小[层]{.term-ref #stage}的索引，由 `stage-ord`{.Agda} 它是序数。上界原理 `boundingOrd`{.Agda} 再用单个 `β`{.Agda} 界住这族小的序数，同时给出 `β`{.Agda} 是序数的证书。
 <!--ja-->
 各 `x`{.Agda} について、関数 `stage`{.Agda} は `f x`{.Agda} を含む最小の段階の添字を与え、`stage-ord`{.Agda} によりそれは順序数である。上界の原理 `boundingOrd`{.Agda} は、この小さな順序数の族を一つの `β`{.Agda} で抑え、`β`{.Agda} が順序数であることの証明書も一緒に返す。
 <!--/-->
@@ -186,7 +186,7 @@ The two components of `b`{.Agda} that we use are its bound and its certificate.
 <!--en-->
 Membership follows in two steps. The set `f x`{.Agda} belongs to the stage at its own stage index by `stage-mem`{.Agda}. That index is below `β`{.Agda}, and stages grow along membership of indices, so `Lset-mono`{.Agda} carries the membership up to the stage at `β`{.Agda}.
 <!--zh-->
-成员关系分两步得到。由 `stage-mem`{.Agda}，集合 `f x`{.Agda} 属于其自身层索引处的层。该索引低于 `β`{.Agda}，而层沿索引的成员关系递增，所以 `Lset-mono`{.Agda} 把这一成员关系提升到 `β`{.Agda} 处的层。
+成员关系分两步得到。由 `stage-mem`{.Agda}，集合 `f x`{.Agda} 属于其自身层索引处的[层]{.term-ref #stage}。该索引低于 `β`{.Agda}，而[层]{.term-ref #stage}沿索引的成员关系递增，所以 `Lset-mono`{.Agda} 把这一成员关系提升到 `β`{.Agda} 处的[层]{.term-ref #stage}。
 <!--ja-->
 所属は二段階で従う。`stage-mem`{.Agda} により、集合 `f x`{.Agda} は自身の段階の添字における段階に属する。その添字は `β`{.Agda} の下にあり、段階は添字の所属に沿って増大するので、`Lset-mono`{.Agda} がその所属を `β`{.Agda} における段階まで引き上げる。
 <!--/-->
@@ -349,7 +349,7 @@ Many constructions establish only that a unique value of the graph exists in the
 <!--zh-->
 ## 从唯一存在到函数性
 
-许多构造只证明了图的唯一取值在层化存在量化的意义下存在：某个 `y`{.Agda} 满足图，每个满足图的值都等于 `y`{.Agda}，而这是在 `∥_∥♯[_]`{.Agda} 之下知道的。递归要求更多，即以某个值为中心的可缩类型。这一过渡之所以可能，是因为 `L` 是层，而在层中，层化存在量化里的唯一元素可以由 `extract`{.Agda} 取出。
+许多构造只证明了图的唯一取值在层化存在量化的意义下存在：某个 `y`{.Agda} 满足图，每个满足图的值都等于 `y`{.Agda}，而这是在 `∥_∥♯[_]`{.Agda} 之下知道的。递归要求更多，即以某个值为中心的可缩类型。这一过渡之所以可能，是因为 `L` 是[层]{.term-ref #sheaf}，而在[层]{.term-ref #sheaf}中，层化存在量化里的唯一元素可以由 `extract`{.Agda} 取出。
 
 **引理** (`mereFunct`{.Agda}) 对带两个自由变元的公式 `graph`{.Agda} 和集合 `x`{.Agda}，若图在 `x`{.Agda} 处的唯一取值在层化存在量化之下存在，则在 `x`{.Agda} 处满足图的值所成的类型是可缩的。
 <!--ja-->
@@ -423,7 +423,7 @@ The family to which `extract`{.Agda} applies is the conjunction `φ y`{.Agda} of
 <!--en-->
 Extraction needs every `φ y`{.Agda} to be a null proposition. The first conjunct is null, being a truth value of `L`, so `null∧`{.Agda} reduces the claim to the second. Let `P`{.Agda} be irrefutable and let `f`{.Agda} supply the uniqueness clause under the assumption `P`{.Agda}. For values `y'`{.Agda} and `s`{.Agda}, the equation `y' ≡ y`{.Agda} holds under `P`{.Agda}, and `sepSheaf`{.Agda} for the sheaf `L` concludes that it holds outright.
 <!--zh-->
-取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null∧`{.Agda} 把目标化为第二项。设 `P`{.Agda} 不可反驳，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对层 `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
+取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null∧`{.Agda} 把目标化为第二项。设 `P`{.Agda} 不可反驳，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对[层]{.term-ref #sheaf} `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
 <!--ja-->
 取り出しには、各 `φ y`{.Agda} が零化命題であることが必要である。第一の連言項は `L` の真理値なので零化命題であり、`null∧`{.Agda} が主張を第二項に帰着させる。`P`{.Agda} を反論不能とし、`f`{.Agda} が仮定 `P`{.Agda} の下で一意性の条項を与えるとする。`y'`{.Agda} と `s`{.Agda} について、等式 `y' ≡ y`{.Agda} は `P`{.Agda} の下で成り立ち、層 `L` についての `sepSheaf`{.Agda} がそれが無条件に成り立つと結論する。
 <!--/-->
@@ -450,7 +450,7 @@ Two values satisfying `φ`{.Agda} are equal: the first is unique by its own clau
 <!--en-->
 Finally `extract`{.Agda}, applied to the sheaf `L`, the family `φ`{.Agda}, its nullity `nφ`{.Agda}, the uniqueness `unique`{.Agda} and the hypothesis `t`{.Agda}, yields the value `u`{.Agda} with `φ`{.Agda} holding at it.
 <!--zh-->
-最后，把 `extract`{.Agda} 作用于层 `L`、族 `φ`{.Agda}、零化性 `nφ`{.Agda}、唯一性 `unique`{.Agda} 和假设 `t`{.Agda}，得到值 `u`{.Agda}，并且 `φ`{.Agda} 在它处成立。
+最后，把 `extract`{.Agda} 作用于[层]{.term-ref #sheaf} `L`、族 `φ`{.Agda}、零化性 `nφ`{.Agda}、唯一性 `unique`{.Agda} 和假设 `t`{.Agda}，得到值 `u`{.Agda}，并且 `φ`{.Agda} 在它处成立。
 <!--ja-->
 最後に、層 `L`、族 `φ`{.Agda}、その零化性 `nφ`{.Agda}、一意性 `unique`{.Agda}、仮定 `t`{.Agda} に `extract`{.Agda} を適用すると、`φ`{.Agda} が成り立つ値 `u`{.Agda} が得られる。
 <!--/-->

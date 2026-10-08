@@ -21,7 +21,7 @@ The foundation of this book does not assume excluded middle, so a proposition ca
 - Which propositions admit double-negation elimination without any axiom?
 - The disjunction and existential quantification of the Prelude are propositional truncations. Can they be replaced by operations that stay among those propositions?
 <!--zh-->
-本书的基础不假设排中律，因此一般不能通过反驳一个命题的否定来证明它。然而有些命题出于结构上的原因，无需任何公理就服从这条经典规则：只要它们能从一个无法被反驳的假设推出，它们就成立。本章把这类命题以及行为与之相似的类型分离出来。我们定义[不可反驳命题]{.term-ref #irrefutable-proposition}以及相对于它们的[零化命题]{.term-ref #null-proposition}，证明它们对逻辑运算封闭，再把这一概念推广到任意类型，即层，最后构造一种取值仍具有这一性质的存在量化。贯穿本章的有两个问题：
+本书的基础不假设排中律，因此一般不能通过反驳一个命题的否定来证明它。然而有些命题出于结构上的原因，无需任何公理就服从这条经典规则：只要它们能从一个无法被反驳的假设推出，它们就成立。本章把这类命题以及行为与之相似的类型分离出来。我们定义[不可反驳命题]{.term-ref #irrefutable-proposition}以及相对于它们的[零化命题]{.term-ref #null-proposition}，证明它们对逻辑运算封闭，再把这一概念推广到任意类型，即[层]{.term-ref #sheaf}，最后构造一种取值仍具有这一性质的存在量化。贯穿本章的有两个问题：
 
 - 哪些命题无需任何公理就能消去双重否定？
 - 基础词汇中的析取与存在量化都是命题截断。能否用始终停留在这类命题之中的运算来代替它们？
@@ -97,7 +97,7 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 - `hProp♯`{.Agda} The type `hProp♯ ℓ₀ ℓ`{.Agda} pairs a proposition at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is null for `ℓ₀`{.Agda}.
 - `⟨_⟩♯`{.Agda} The type `⟨ A ⟩♯`{.Agda} is the underlying type of the proposition in `A`{.Agda}. Its argument is written as the unfolded pair type, from which Agda can read off both levels; from `hProp♯ ℓ₀ ℓ`{.Agda} alone it could not recover `ℓ`{.Agda} inside `ℓ-max ℓ₀ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记[层化]{.term-intro #sheafified}的概念，即属于零化命题与层这一侧的概念。
+**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记[层化]{.term-intro #sheafified}的概念，即属于零化命题与[层]{.term-ref #sheaf}这一侧的概念。
 
 - `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
 - `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个等级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
@@ -360,11 +360,11 @@ Gluing and separation make sense for every type, not only for propositions. A ty
 
 **Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence. In topos theory these are the sheaves for the double-negation topology.
 <!--zh-->
-## 层
+## [层]{.term-ref #sheaf}
 
 粘合与分离对每个类型都有意义，而不只是对命题。当以不可反驳命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
 
-**定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的层。
+**定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的[层]{.term-ref #sheaf}。
 <!--ja-->
 ## [層]{.term-intro #sheaf}
 
@@ -383,7 +383,7 @@ isSheaf ℓ₀ Y = (P : hProp ℓ₀) → isIrrefutable P → isEquiv (λ (y : Y
 <!--en-->
 **Fact** (`isPropIsSheaf`{.Agda}) Being a sheaf is a proposition, since being an equivalence is.
 <!--zh-->
-**事实** (`isPropIsSheaf`{.Agda}) 一个类型是否为层，本身是命题，因为「是等价」是命题。
+**事实** (`isPropIsSheaf`{.Agda}) 一个类型是否为[层]{.term-ref #sheaf}，本身是命题，因为「是等价」是命题。
 <!--ja-->
 **事実** (`isPropIsSheaf`{.Agda}) 層であることは命題である。同値であることが命題だからである。
 <!--/-->
@@ -398,7 +398,7 @@ isPropIsSheaf ℓ₀ Y = isPropΠ2 λ _ _ → isPropIsEquiv _
 <!--en-->
 A sheaf supplies the gluing operation and its two laws. The module below fixes a sheaf `Y`{.Agda} with its proof `s`{.Agda}.
 <!--zh-->
-层提供粘合运算及其两条规律。下面的模块固定一个层 `Y`{.Agda} 及其证明 `s`{.Agda}。
+[层]{.term-ref #sheaf}提供粘合运算及其两条规律。下面的模块固定一个[层]{.term-ref #sheaf} `Y`{.Agda} 及其证明 `s`{.Agda}。
 <!--ja-->
 層は貼り合わせの演算とその二つの法則を与える。次のモジュールは層 `Y`{.Agda} とその証明 `s`{.Agda} を固定する。
 <!--/-->
@@ -464,7 +464,7 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 <!--en-->
 **Lemma** (`isSheafFrom`{.Agda}) Conversely, a type is a sheaf as soon as it has a gluing operation `g`{.Agda} with the two laws above: the glued element agrees with the family at every proof, which is `β`{.Agda}, and elements equal under an irrefutable hypothesis are equal, which is `sp`{.Agda}.
 <!--zh-->
-**引理** (`isSheafFrom`{.Agda}) 反过来，只要一个类型带有满足上面两条规律的粘合运算 `g`{.Agda}，它就是层：粘合所得的元素在每个证明处与族一致，即 `β`{.Agda}；在不可反驳的假设下相等的元素相等，即 `sp`{.Agda}。
+**引理** (`isSheafFrom`{.Agda}) 反过来，只要一个类型带有满足上面两条规律的粘合运算 `g`{.Agda}，它就是[层]{.term-ref #sheaf}：粘合所得的元素在每个证明处与族一致，即 `β`{.Agda}；在不可反驳的假设下相等的元素相等，即 `sp`{.Agda}。
 <!--ja-->
 **補題** (`isSheafFrom`{.Agda}) 逆に、型が上の二つの法則を満たす貼り合わせの演算 `g`{.Agda} を持てば、それは層である。貼り合わせた元が各証明で族と一致するという法則が `β`{.Agda} であり、反論不能な仮定のもとで等しい元が等しいという法則が `sp`{.Agda} である。
 <!--/-->
@@ -494,7 +494,7 @@ isSheafFrom g β sp P d = isoToIsEquiv (iso (λ y _ → y) (g P d) (λ h → fun
 <!--en-->
 **Lemma** (`isSheafHProp♯`{.Agda}) The null propositions themselves form a sheaf: `glueHProp♯`{.Agda}, `glueHProp♯-β`{.Agda} and `sepHProp♯`{.Agda} are exactly the data that `isSheafFrom`{.Agda} asks for.
 <!--zh-->
-**引理** (`isSheafHProp♯`{.Agda}) 零化命题本身构成一个层：`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda} 和 `sepHProp♯`{.Agda} 恰好就是 `isSheafFrom`{.Agda} 所要求的资料。
+**引理** (`isSheafHProp♯`{.Agda}) 零化命题本身构成一个[层]{.term-ref #sheaf}：`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda} 和 `sepHProp♯`{.Agda} 恰好就是 `isSheafFrom`{.Agda} 所要求的资料。
 <!--ja-->
 **補題** (`isSheafHProp♯`{.Agda}) 零化命題そのものが層をなす。`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda}、`sepHProp♯`{.Agda} は、まさに `isSheafFrom`{.Agda} が要求するデータである。
 <!--/-->
@@ -507,7 +507,7 @@ isSheafHProp♯ {ℓ₀} {ℓ} = isSheafFrom (glueHProp♯ {ℓ₀} {ℓ}) (glue
 <!--en-->
 **Lemma** (`isSheafΠ`{.Agda}) A dependent function type whose values are sheaves is a sheaf.
 <!--zh-->
-**引理** (`isSheafΠ`{.Agda}) 值域都是层的依值函数类型是层。
+**引理** (`isSheafΠ`{.Agda}) 值域都是[层]{.term-ref #sheaf}的依值函数类型是[层]{.term-ref #sheaf}。
 <!--ja-->
 **補題** (`isSheafΠ`{.Agda}) 値がすべて層である依存関数型は層である。
 <!--/-->
@@ -540,7 +540,7 @@ For a proposition the two notions coincide.
 <!--zh-->
 对命题而言，这两个概念一致。
 
-**引理** (`null→isSheaf`{.Agda}) 零化命题是层。从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⇒ Q ⟩`{.Agda} 的常值映射是在两个命题之间的映射，所以只要有反方向的映射，`propBiimpl→Equiv`{.Agda} 就使它成为等价；零化性提供的正是这个映射。
+**引理** (`null→isSheaf`{.Agda}) 零化命题是[层]{.term-ref #sheaf}。从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⇒ Q ⟩`{.Agda} 的常值映射是在两个命题之间的映射，所以只要有反方向的映射，`propBiimpl→Equiv`{.Agda} 就使它成为等价；零化性提供的正是这个映射。
 <!--ja-->
 命題については、二つの概念は一致する。
 
@@ -556,7 +556,7 @@ null→isSheaf Q n P d = propBiimpl→Equiv ⟨ Q ⟩isProp ⟨ P ⇒ Q ⟩isPro
 <!--en-->
 **Lemma** (`isSheaf→null`{.Agda}) Conversely, a proposition that is a sheaf is null: gluing in the sheaf `⟨ Q ⟩`{.Agda} is exactly the nullness condition.
 <!--zh-->
-**引理** (`isSheaf→null`{.Agda}) 反过来，是层的命题是零化命题：在层 `⟨ Q ⟩`{.Agda} 中的粘合恰好就是零化条件。
+**引理** (`isSheaf→null`{.Agda}) 反过来，是[层]{.term-ref #sheaf}的命题是零化命题：在[层]{.term-ref #sheaf} `⟨ Q ⟩`{.Agda} 中的粘合恰好就是零化条件。
 <!--ja-->
 **補題** (`isSheaf→null`{.Agda}) 逆に、層である命題は零化命題である。層 `⟨ Q ⟩`{.Agda} での貼り合わせは零化条件にほかならない。
 <!--/-->
@@ -569,7 +569,7 @@ isSheaf→null Q s = glueSheaf s
 <!--en-->
 **Lemma** (`isSheafΣnull`{.Agda}) Restricting a sheaf to the elements that satisfy a family of null propositions gives a sheaf.
 <!--zh-->
-**引理** (`isSheafΣnull`{.Agda}) 把一个层限制到满足一族零化命题的元素上，得到的仍是层。
+**引理** (`isSheafΣnull`{.Agda}) 把一个[层]{.term-ref #sheaf}限制到满足一族零化命题的元素上，得到的仍是[层]{.term-ref #sheaf}。
 <!--ja-->
 **補題** (`isSheafΣnull`{.Agda}) 層を、零化命題の族を満たす元に制限したものは層である。
 <!--/-->
@@ -1045,7 +1045,7 @@ We defined irrefutable propositions (`isIrrefutable`{.Agda}) and the proposition
 <!--zh-->
 ## 小结
 
-我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身等级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以降级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
+我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。[层]{.term-ref #sheaf} (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身等级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以降级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
 <!--ja-->
 ## まとめ
 

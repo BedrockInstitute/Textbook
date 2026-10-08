@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is built from bounded quantifiers around the pair atom `prAtL`{.Agda}, and comes with introduction and elimination lemmas; further lemmas hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章提供码化公式共用的有穷槽位机制：深层嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章提供码化公式共用的有穷槽位机制：深度嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子は順序対の原子 `prAtL`{.Agda} を囲む有界量化子から作られ、導入補題と除去補題を伴う。さらに別の補題が容器の証人を隠す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -54,7 +54,7 @@ A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-envi
 <!--zh-->
 ## 模型的元素与满足关系
 
-码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为层级 `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是层级中集合之间的成员关系。别名 `E`{.Agda} 是有序对表达式模块的缩写。
+码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。别名 `E`{.Agda} 是有序对表达式模块的缩写。
 <!--ja-->
 ## モデルの要素と充足関係
 
@@ -80,7 +80,7 @@ The atom `prAtL q u v`{.Agda} says that the set at position `q`{.Agda} is the or
 <!--zh-->
 ## 读取有序对原子
 
-原子 `prAtL q u v`{.Agda} 说：位置 `q`{.Agda} 处的集合是位置 `u`{.Agda} 与 `v`{.Agda} 处集合的有序对。这里 `pr a b`{.Agda} 是层级中的 Kuratowski 有序对。它的充分性定理 `prAtL-adequate`{.Agda} 把该原子的满足关系等同于[底层]{.gloss}集合之间的等式。下面两条引理把这一等同化为证明实际使用的两个方向，其中环境为 `γ`{.Agda}。
+原子 `prAtL q u v`{.Agda} 说：位置 `q`{.Agda} 处的集合是位置 `u`{.Agda} 与 `v`{.Agda} 处集合的有序对。这里 `pr a b`{.Agda} 是[层级]{.term-ref #hierarchy}中的 Kuratowski 有序对。它的充分性定理 `prAtL-adequate`{.Agda} 把该原子的满足关系等同于[底层]{.gloss}集合之间的等式。下面两条引理把这一等同化为证明实际使用的两个方向，其中环境为 `γ`{.Agda}。
 
 **引理** (`pr-out`{.Agda}) 若 `prAtL q u v`{.Agda} 在 `γ`{.Agda} 处被满足，则 `q`{.Agda} 处的[底层]{.gloss}集合等于 `u`{.Agda} 与 `v`{.Agda} 处[底层]{.gloss}集合的有序对。
 <!--ja-->
@@ -132,7 +132,7 @@ If a constructible set equals the pair of two sets of the hierarchy, are those t
 <!--zh-->
 ## 可构造有序对的分量
 
-若一个可构造集合等于层级中两个集合的有序对，这两个集合还是可构造的吗？是的，因为可构造集合对成员关系封闭。对 `L` 的集合 `x`{.Agda} 及其[底层]{.gloss}集合的成员 `y`{.Agda}，`isL-trans`{.Agda} 证明 `y`{.Agda} 是可构造的，于是 `y`{.Agda} 成为 `S`{.Agda} 的元素。
+若一个可构造集合等于[层级]{.term-ref #hierarchy}中两个集合的有序对，这两个集合还是可构造的吗？是的，因为可构造集合对成员关系封闭。对 `L` 的集合 `x`{.Agda} 及其[底层]{.gloss}集合的成员 `y`{.Agda}，`isL-trans`{.Agda} 证明 `y`{.Agda} 是可构造的，于是 `y`{.Agda} 成为 `S`{.Agda} 的元素。
 
 **构造** (`down`{.Agda}) 函数 `down x y h`{.Agda} 把「`y`{.Agda} 属于 `x`{.Agda} 的[底层]{.gloss}集合」的证明 `h`{.Agda} 送到 `S`{.Agda} 的元素 `y`{.Agda}。
 <!--ja-->
@@ -468,7 +468,7 @@ The quantifiers defined next are meant to be bounded. The pair atom is bounded: 
 <!--zh-->
 ## 有界性与后继原子
 
-接下来定义的量词应当是有界的。有序对原子是有界的：`prAtL`{.Agda} 是层级中一个有界原子的提升，`Δ₀-liftFo`{.Agda} 把那个证书带到模型中。
+接下来定义的量词应当是有界的。有序对原子是有界的：`prAtL`{.Agda} 是[层级]{.term-ref #hierarchy}中一个有界原子的提升，`Δ₀-liftFo`{.Agda} 把那个证书带到模型中。
 
 **引理** (`Δ₀-prAtL`{.Agda}) 原子 `prAtL q u v`{.Agda} 是 `Δ₀`{.Agda} 公式。
 <!--ja-->
@@ -911,7 +911,7 @@ The named positions `i12`{.Agda} to `i19`{.Agda} and the patterns `f0`{.Agda} to
 <!--zh-->
 ## 回顾
 
-具名位置 `i12`{.Agda} 至 `i19`{.Agda} 与模式 `f0`{.Agda} 至 `f9`{.Agda} 扩充了处理深层嵌套变元和有穷族的共用词汇。折叠 `bigOr`{.Agda} 与 `bigAnd`{.Agda} 把有穷公式族变成一个公式，并配有读取引理 `bigOr-in`{.Agda}、`bigOr-out`{.Agda}、`bigAnd-in`{.Agda} 与 `bigAnd-out`{.Agda}。有序对原子由 `pr-out`{.Agda} 与 `pr-in`{.Agda} 读取，其分量由 `fstS`{.Agda} 与 `sndS`{.Agda} 恢复，后继原子由 `suc-out`{.Agda} 与 `suc-in`{.Agda} 读取。有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 与 `bothAll`{.Agda} 经内部容器约束码化有序对的分量，它们的引入与消去引理用分量陈述其含义。因此，填充引理 `fillSnd`{.Agda}、`fillBoth`{.Agda}、`useSnd`{.Agda} 与 `useBoth`{.Agda} 使后续章节无需给出容器，就能对分量作推理。
+具名位置 `i12`{.Agda} 至 `i19`{.Agda} 与模式 `f0`{.Agda} 至 `f9`{.Agda} 扩充了处理深度嵌套变元和有穷族的共用词汇。折叠 `bigOr`{.Agda} 与 `bigAnd`{.Agda} 把有穷公式族变成一个公式，并配有读取引理 `bigOr-in`{.Agda}、`bigOr-out`{.Agda}、`bigAnd-in`{.Agda} 与 `bigAnd-out`{.Agda}。有序对原子由 `pr-out`{.Agda} 与 `pr-in`{.Agda} 读取，其分量由 `fstS`{.Agda} 与 `sndS`{.Agda} 恢复，后继原子由 `suc-out`{.Agda} 与 `suc-in`{.Agda} 读取。有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 与 `bothAll`{.Agda} 经内部容器约束码化有序对的分量，它们的引入与消去引理用分量陈述其含义。因此，填充引理 `fillSnd`{.Agda}、`fillBoth`{.Agda}、`useSnd`{.Agda} 与 `useBoth`{.Agda} 使后续章节无需给出容器，就能对分量作推理。
 <!--ja-->
 ## まとめ
 

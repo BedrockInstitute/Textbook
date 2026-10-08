@@ -51,7 +51,7 @@ A formula with `n`{.Agda} free variables is evaluated in an environment, an assi
 <!--zh-->
 ## 作为图的环境
 
-带 `n`{.Agda} 个自由变元的公式在环境中求值，环境把 `n`{.Agda} 个集合分配给各个位置。要在对象语言内部谈论环境，环境本身必须是层级中的一个集合。我们用图来编码函数 `g : Fin n → V♯`{.Agda}：图是「数码下标与该下标处的取值」所成的 Kuratowski 有序对的集合。上一章的公式 `prAt`{.Agda} 仅凭成员关系就能识别这样的对，本章则构造识别图上各种运算的公式。层级的成员关系记作 `_∈ᵗ_`{.Agda}。
+带 `n`{.Agda} 个自由变元的公式在环境中求值，环境把 `n`{.Agda} 个集合分配给各个位置。要在对象语言内部谈论环境，环境本身必须是[层级]{.term-ref #hierarchy}中的一个集合。我们用图来编码函数 `g : Fin n → V♯`{.Agda}：图是「数码下标与该下标处的取值」所成的 Kuratowski 有序对的集合。上一章的公式 `prAt`{.Agda} 仅凭成员关系就能识别这样的对，本章则构造识别图上各种运算的公式。[层级]{.term-ref #hierarchy}的成员关系记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## グラフとしての環境
 
@@ -91,7 +91,7 @@ open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 <!--en-->
 **Definition** (`env`{.Agda}) The graph of `g : Fin n → V♯`{.Agda} is the set whose members are the pairs `pr (# (toℕ i)) (g i)`{.Agda}, one for each `i : Fin n`{.Agda}. It is built by `sett`{.Agda} from the index type `Fin n`{.Agda}, lifted to the universe level of the hierarchy.
 <!--zh-->
-**定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到层级所在的宇宙等级。
+**定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到[层级]{.term-ref #hierarchy}所在的宇宙等级。
 <!--ja-->
 **定義** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} のグラフは、各 `i : Fin n`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} を成員とする集合である。これは添字の型 `Fin n`{.Agda} から `sett`{.Agda} で作られ、添字の型は階層の宇宙レベルに持ち上げられている。
 <!--/-->
@@ -218,7 +218,7 @@ The adequacy theorem rests on two characterizations of the successor in the hier
 
 **Lemma** (`suc-char`{.Agda}) If `I`{.Agda} belongs to `J`{.Agda}, every member of `I`{.Agda} belongs to `J`{.Agda}, and every member of `J`{.Agda} belongs to `I`{.Agda} or equals it, then `J`{.Agda} equals `sucV I`{.Agda}.
 <!--zh-->
-充分性定理依赖层级中后继的两个刻画。第一个把 `sucAt`{.Agda} 的三个条件当作假设，结论是 `J`{.Agda} 为 `I`{.Agda} 的后继。最后一个条件陈述在层化存在量化之下，因为层级并不判定析取的哪一边成立。
+充分性定理依赖[层级]{.term-ref #hierarchy}中后继的两个刻画。第一个把 `sucAt`{.Agda} 的三个条件当作假设，结论是 `J`{.Agda} 为 `I`{.Agda} 的后继。最后一个条件陈述在层化存在量化之下，因为[层级]{.term-ref #hierarchy}并不判定析取的哪一边成立。
 
 **引理** (`suc-char`{.Agda}) 若 `I`{.Agda} 属于 `J`{.Agda}，`I`{.Agda} 的每个成员属于 `J`{.Agda}，且 `J`{.Agda} 的每个成员属于 `I`{.Agda} 或等于 `I`{.Agda}，则 `J`{.Agda} 等于 `sucV I`{.Agda}。
 <!--ja-->

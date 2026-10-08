@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 A stage of the constructible hierarchy is the union of the definable power sets of the earlier stages. A formula cannot name the function that sends each earlier index to its stage, since the formula is itself part of the description of that function. So we describe the stages relative to an approximation, a function that records a value at each member of a set. This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造层级的一层是更早各层的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的层的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各层，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各层：相对于在某个集合之下逼近该层级的函数，一个集合是该集合处的层，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造层级的一[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的[层]{.term-ref #stage}的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各[层]{.term-ref #stage}，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各[层]{.term-ref #stage}：相对于在某个集合之下逼近该[层级]{.term-ref #hierarchy}的函数，一个集合是该集合处的[层]{.term-ref #stage}，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 構成可能階層の段階は、それより前の段階の定義可能な冪集合の和集合である。論理式は、各前の添字をその段階へ送る関数を名指すことができない。論理式自身がその関数の記述の一部だからである。そこで、集合の各要素に値を記録する関数である近似に対して、段階を記述する。本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -64,7 +64,7 @@ The set at `v`{.Agda} is the stage at `b`{.Agda} relative to `f`{.Agda} when its
 <!--zh-->
 ## 由逼近得到的一步
 
-`v`{.Agda} 处的集合是 `b`{.Agda} 处相对于 `f`{.Agda} 的层，当且仅当它的成员恰是 `f`{.Agda} 在 `b`{.Agda} 的某个成员处所记录之值的可定义幂集中的集合。三个存在量词承担这一点：下标 `c`{.Agda}、`f`{.Agda} 在 `c`{.Agda} 处记录的值 `w`{.Agda}，以及 `w`{.Agda} 的可定义幂集 `d`{.Agda}。幂集必须由量词约束，因为 `DefAt`{.Agda} 用一条公式描述它，而没有给出指称它的项。
+`v`{.Agda} 处的集合是 `b`{.Agda} 处相对于 `f`{.Agda} 的[层]{.term-ref #stage}，当且仅当它的成员恰是 `f`{.Agda} 在 `b`{.Agda} 的某个成员处所记录之值的可定义幂集中的集合。三个存在量词承担这一点：下标 `c`{.Agda}、`f`{.Agda} 在 `c`{.Agda} 处记录的值 `w`{.Agda}，以及 `w`{.Agda} 的可定义幂集 `d`{.Agda}。幂集必须由量词约束，因为 `DefAt`{.Agda} 用一条公式描述它，而没有给出指称它的项。
 <!--ja-->
 ## 近似から得られる一歩
 
@@ -117,7 +117,7 @@ Records b f γ c w = c .fst ∈ᵗ (lookup b γ) .fst
 <!--en-->
 **Definition** (`StepOf`{.Agda}) The host-level form of membership in the stage: `z`{.Agda} lies in the definable power set of a value `w`{.Agda} that `f`{.Agda} records at some `c`{.Agda}.
 <!--zh-->
-**定义** (`StepOf`{.Agda}) 属于该层的宿主一侧形式：`z`{.Agda} 属于 `f`{.Agda} 在某个 `c`{.Agda} 处记录的值 `w`{.Agda} 的可定义幂集。
+**定义** (`StepOf`{.Agda}) 属于该[层]{.term-ref #stage}的宿主一侧形式：`z`{.Agda} 属于 `f`{.Agda} 在某个 `c`{.Agda} 处记录的值 `w`{.Agda} 的可定义幂集。
 <!--ja-->
 **定義** (`StepOf`{.Agda}) 段階への所属のホスト側の形。`z`{.Agda} は、`f`{.Agda} がある `c`{.Agda} で記録する値 `w`{.Agda} の定義可能な冪集合に属する。
 <!--/-->
@@ -773,9 +773,9 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 
 Instantiating the shape at the step `StepAt`{.Agda} gives the formulas and readings for the constructible hierarchy. The graph and its two readings are exported with names that refer to the hierarchy, and the other definitions of the shape keep their names.
 <!--zh-->
-## 层级的图
+## [层级]{.term-ref #hierarchy}的图
 
-在步 `StepAt`{.Agda} 处实例化这一形状，就得到可构造层级的公式与读法。图及其两个读法以指向层级的名字导出，形状中的其他定义保留原名。
+在步 `StepAt`{.Agda} 处实例化这一形状，就得到可构造层级的公式与读法。图及其两个读法以指向[层级]{.term-ref #hierarchy}的名字导出，形状中的其他定义保留原名。
 <!--ja-->
 ## 階層のグラフ
 
@@ -815,7 +815,7 @@ The formula `StepAt v b f`{.Agda} says that a set is the union of the definable 
 <!--zh-->
 ## 小结
 
-公式 `StepAt v b f`{.Agda} 说一个集合是一个逼近在 `b`{.Agda} 的成员处所记录之值的可定义幂集之并，幂集带有边界条件 `PowOK`{.Agda}；`StepAt-out`{.Agda}、`StepAt-back`{.Agda} 与 `StepAt-in`{.Agda} 读取它。递归的形状又加上逼近 (`ApproxAt`{.Agda}) 和图 (`GraphAt`{.Agda})，每个都有无需展开公式的读法，图以 `LsetGraphAt`{.Agda} 之名导出。下一章取层级的各层，构造直到某个序数为止的各层之表，并证明它满足这张图。
+公式 `StepAt v b f`{.Agda} 说一个集合是一个逼近在 `b`{.Agda} 的成员处所记录之值的可定义幂集之并，幂集带有边界条件 `PowOK`{.Agda}；`StepAt-out`{.Agda}、`StepAt-back`{.Agda} 与 `StepAt-in`{.Agda} 读取它。递归的形状又加上逼近 (`ApproxAt`{.Agda}) 和图 (`GraphAt`{.Agda})，每个都有无需展开公式的读法，图以 `LsetGraphAt`{.Agda} 之名导出。下一章取[层级]{.term-ref #hierarchy}的各[层]{.term-ref #stage}，构造直到某个序数为止的各[层]{.term-ref #stage}之表，并证明它满足这张图。
 <!--ja-->
 ## まとめ
 

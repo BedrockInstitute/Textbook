@@ -43,7 +43,7 @@ Bedrock 在 Cubical Agda 中形式化构建集合论，并以机器检验其证�
 
 这项工作的基本选择，是尽可能用宿主语言表达数学，只在公式本身成为研究对象时使用深嵌入的一阶语言。立方类型论还允许我们把累积层级构造为高阶归纳类型。这是一种数学基础的选择，并不声称元理论比所研究的理论更弱。
 
-在这里，经典逻辑不是被假设的，而是被找到的：它在[零化命题]{.term-ref #null-proposition}之中成立，每个零化命题在内部都非真即假 (定理0)。元理论的唯一假设是[层化命题宇宙降级]{.term-ref #sheaf-omega-resizing}，它可由通常的[命题宇宙降级]{.term-ref #proposition-universe-resizing}推出；后者把一个宇宙中的每个命题复制到低一级的宇宙。它恰好拆成两半：[零化命题降级]{.term-ref #null-resizing}，即高一级的每个零化命题在本级都有等价的命题；以及[稳定命题宇宙降级]{.term-ref #omega-not-not-resizing}，即本级的稳定命题合起来构成一个小类型，等价地说，每个集合都有小的成员类型。累积层级由双重否定层搭建，因此它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。这条假设用得很节省，全书逐项记账：ZF 的许多公理完全不需要假设，其余每一条都记在这两半之一的名下。
+在这里，经典逻辑不是被假设的，而是被找到的：它在[零化命题]{.term-ref #null-proposition}之中成立，每个零化命题在内部都非真即假 (定理0)。元理论的唯一假设是[层化命题宇宙降级]{.term-ref #sheaf-omega-resizing}，它可由通常的[命题宇宙降级]{.term-ref #proposition-universe-resizing}推出；后者把一个宇宙中的每个命题复制到低一级的宇宙。它恰好拆成两半：[零化命题降级]{.term-ref #null-resizing}，即高一级的每个零化命题在本级都有等价的命题；以及[稳定命题宇宙降级]{.term-ref #omega-not-not-resizing}，即本级的稳定命题合起来构成一个小类型，等价地说，每个集合都有小的成员类型。累积层级由双重否定[层]{.term-ref #sheaf}搭建，因此它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。这条假设用得很节省，全书逐项记账：ZF 的许多公理完全不需要假设，其余每一条都记在这两半之一的名下。
 
 越过首个目标，还有关于力迫、内模型和 𝑉 的结构的问题。它们是项目的动力，而不是本书已经宣告的成果。我们的目的，是为这些探问提供经过验证的根基。
 
@@ -81,7 +81,7 @@ open import Base.InternalClassical public using ( internal-excluded-middle )
 <!--en-->
 **Theorem 1** Under Ω♯-resizing, that is, under both halves, the cumulative hierarchy [V♯](V.Hierarchy.html#V♯){.Agda}, built from double-negation sheaves, is a model of [ZF](FOL.ZFModel.html#isZFModel).
 <!--zh-->
-**定理1** 在层化命题宇宙降级之下，即两半同时成立时，由双重否定层搭建的累积层级 [V♯](V.Hierarchy.html#V♯){.Agda} 是 [ZF](FOL.ZFModel.html#isZFModel) 的模型。
+**定理1** 在层化命题宇宙降级之下，即两半同时成立时，由双重否定[层]{.term-ref #sheaf}搭建的累积层级 [V♯](V.Hierarchy.html#V♯){.Agda} 是 [ZF](FOL.ZFModel.html#isZFModel) 的模型。
 <!--ja-->
 **定理1** 層化命題宇宙リサイズ、すなわち二つの半分のもとで、二重否定層から組み立てられた累積階層 [V♯](V.Hierarchy.html#V♯){.Agda} は [ZF](FOL.ZFModel.html#isZFModel) のモデルである。
 <!--/-->

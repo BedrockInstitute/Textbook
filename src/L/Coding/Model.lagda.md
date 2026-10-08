@@ -58,9 +58,9 @@ The chapter builds this dictionary in two parts. The first part reads formulas o
 <!--zh-->
 ## 元素及其[底层]{.gloss}集合
 
-可构造宇宙的元素不是裸的集合，而是层级中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于[底层]{.gloss}集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
+可构造宇宙的元素不是裸的集合，而是[层级]{.term-ref #hierarchy}中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于[底层]{.gloss}集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
 
-本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是层级成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
+本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
 <!--ja-->
 ## 要素とその基礎となる集合
 
@@ -78,7 +78,7 @@ open Connectives {ℓ}
 <!--en-->
 Satisfaction in the constructible universe comes from the absoluteness machinery, instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}. We write `γ ⊨ φ`{.Agda} for the truth value of the formula `φ`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}, and `⟦ t ⟧ γ`{.Agda} for the element of `S`{.Agda} that the term `t`{.Agda} denotes. Transitivity is also what makes a member of a constructible set constructible, which will supply witnesses inside the model.
 <!--zh-->
-可构造宇宙中的满足关系来自绝对性的一般设施，实例化在层级 `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
+可构造宇宙中的满足关系来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
 <!--ja-->
 構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られ、階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} で具体化される。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証拠を与える。
 <!--/-->
@@ -137,7 +137,7 @@ The first entry of the dictionary is the recognition of ordered pairs. Adequacy 
 
 词典的第一项是对有序对的识别。充分性陈述比较的是真值，所以外围的事实也必须是一个真值。
 
-**定义** (`PairIs`{.Agda}) 命题 `PairIs a p`{.Agda} 是层级中集合之间的等式 `a ≡ p`{.Agda}，作为 `Ω♯ ℓ`{.Agda} 的元素。由 `nullPath`{.Agda} 知它是零化命题。
+**定义** (`PairIs`{.Agda}) 命题 `PairIs a p`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的等式 `a ≡ p`{.Agda}，作为 `Ω♯ ℓ`{.Agda} 的元素。由 `nullPath`{.Agda} 知它是零化命题。
 <!--ja-->
 ## Kuratowski 順序対
 
@@ -154,7 +154,7 @@ PairIs a p = Path♯ a p , nullPath a p
 <!--en-->
 **Construction** (`prAtL`{.Agda}) The reader `prAt q u v`{.Agda} of the hierarchy says that the set at `q`{.Agda} is the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. Its relabelling `prAtL q u v`{.Agda} to the model is `liftFo`{.Agda} of it. The formula names no constant, so the certificate that `liftFo`{.Agda} requires is trivial.
 <!--zh-->
-**构造** (`prAtL`{.Agda}) 层级一侧的读式 `prAt q u v`{.Agda} 说 `q`{.Agda} 处的集合是 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。它在模型中的改名 `prAtL q u v`{.Agda} 就是对它施行 `liftFo`{.Agda}。这条公式不含常元，所以 `liftFo`{.Agda} 所要求的证书是平凡的。
+**构造** (`prAtL`{.Agda}) [层级]{.term-ref #hierarchy}一侧的读式 `prAt q u v`{.Agda} 说 `q`{.Agda} 处的集合是 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。它在模型中的改名 `prAtL q u v`{.Agda} 就是对它施行 `liftFo`{.Agda}。这条公式不含常元，所以 `liftFo`{.Agda} 所要求的证书是平凡的。
 <!--ja-->
 **構成** (`prAtL`{.Agda}) 階層側の読解式 `prAt q u v`{.Agda} は、`q`{.Agda} の集合が `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対であることを述べる。そのモデルへの改名 `prAtL q u v`{.Agda} は、それに `liftFo`{.Agda} を施したものである。この論理式は定数を含まないので、`liftFo`{.Agda} が要求する証明書は自明である。
 <!--/-->
@@ -194,7 +194,7 @@ prAtL-adequate q u v γ =
 <!--en-->
 The adequacy theorem `prAt-adequate`{.Agda} of the hierarchy then rewrites that satisfaction as an equation between the interpreted values.
 <!--zh-->
-层级一侧的充分性定理 `prAt-adequate`{.Agda} 随后把这个满足关系改写为所解释的值之间的等式。
+[层级]{.term-ref #hierarchy}一侧的充分性定理 `prAt-adequate`{.Agda} 随后把这个满足关系改写为所解释的值之间的等式。
 <!--ja-->
 続いて階層側の妥当性定理 `prAt-adequate`{.Agda} が、その充足を解釈された値の間の等式として書き換える。
 <!--/-->
@@ -577,7 +577,7 @@ The application reader tells whether a given pair belongs to the graph. A graph 
 <!--zh-->
 ## 定义域
 
-作用读式告诉我们给定的对是否属于图。图可能在某些自变元处有条目而在另一些处没有，所以下一条性质问的是哪些自变元有条目。有取值是一个无界存在量化：`inDomAt f x`{.Agda} 说存在某个 `y`{.Agda}，使 `x`{.Agda} 与 `y`{.Agda} 的对属于 `f`{.Agda} 处的图。这个量词取遍模型的载体 `S`{.Agda}，而不是层级的某一层。
+作用读式告诉我们给定的对是否属于图。图可能在某些自变元处有条目而在另一些处没有，所以下一条性质问的是哪些自变元有条目。有取值是一个无界存在量化：`inDomAt f x`{.Agda} 说存在某个 `y`{.Agda}，使 `x`{.Agda} 与 `y`{.Agda} 的对属于 `f`{.Agda} 处的图。这个量词取遍模型的载体 `S`{.Agda}，而不是[层级]{.term-ref #hierarchy}的某一[层]{.term-ref #stage}。
 
 **构造** (`inDomAt`{.Agda}) 公式 `inDomAt f x`{.Agda} 就是作用读式之上的这个存在量词。
 <!--ja-->
@@ -1560,7 +1560,7 @@ The chapter closes the gap between the two sides of the semantics. Formulas are 
 <!--zh-->
 ## 小结
 
-本章弥合了语义两侧之间的缝隙。公式在可构造宇宙中于可构造元素所成的环境处被满足，而它们表达的事实却是关于[底层]{.gloss}集合的，充分性定理用真值之间的路径把二者联系起来。对的识别 `prAtL-adequate`{.Agda} 是绝对的，作用 `appAt-adequate`{.Agda} 在模型中的见证来自 `isL`{.Agda} 的传递性，单值性 `svAt`{.Agda} 与定义域 `domAt`{.Agda} 各有两个方向。它们连同取值条件与成员皆为对的条件，构成 `envOverAt`{.Agda}，而如 `envOverAt-transport`{.Agda} 所示，它只通过三个投影后的集合依赖于环境。在模型内部，`prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化出编码 `LCode`{.Agda}，`codeBridge`{.Agda} 说明内部的码投影为投影后公式的外围码。最后，对形如对的集合，`container`{.Agda} 给出一个容纳两个分量的可构造集合。于是，层级一侧的读式所表达的事实，可以应用到模型所构造的集合和码上。
+本章弥合了语义两侧之间的缝隙。公式在可构造宇宙中于可构造元素所成的环境处被满足，而它们表达的事实却是关于[底层]{.gloss}集合的，充分性定理用真值之间的路径把二者联系起来。对的识别 `prAtL-adequate`{.Agda} 是绝对的，作用 `appAt-adequate`{.Agda} 在模型中的见证来自 `isL`{.Agda} 的传递性，单值性 `svAt`{.Agda} 与定义域 `domAt`{.Agda} 各有两个方向。它们连同取值条件与成员皆为对的条件，构成 `envOverAt`{.Agda}，而如 `envOverAt-transport`{.Agda} 所示，它只通过三个投影后的集合依赖于环境。在模型内部，`prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化出编码 `LCode`{.Agda}，`codeBridge`{.Agda} 说明内部的码投影为投影后公式的外围码。最后，对形如对的集合，`container`{.Agda} 给出一个容纳两个分量的可构造集合。于是，[层级]{.term-ref #hierarchy}一侧的读式所表达的事实，可以应用到模型所构造的集合和码上。
 <!--ja-->
 ## まとめ
 

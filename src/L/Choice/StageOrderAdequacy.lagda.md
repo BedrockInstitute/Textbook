@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 The preceding chapter represents the stage orders by sets of the constructible universe, provided that a formula describes one step of the recursion correctly. This chapter turns the stage orders into formulas of the language of sets. Two members of a stage are compared first by their birth stages, the ordinals at which they are born, and, when these agree, by the order of the new sets of that stage. We describe the birth stage of a set by a formula (`BirthAt`{.Agda}) and the set of all codes over a carrier by another (`CodesAt`{.Agda}). We assemble the comparison rule of the stage order from the birth description and a description of the comparison inside one birth stage, and we prove that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示层序。本章把层序翻译成集合论语言的公式。层的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该层新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出层序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示[层]{.term-ref #stage}序。本章把[层]{.term-ref #stage}序翻译成集合论语言的公式。[层]{.term-ref #stage}的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该[层]{.term-ref #stage}新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出[层]{.term-ref #stage}序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 前章は、再帰の一ステップを論理式が正しく記述するという前提のもとで、段階順序を構成可能宇宙の集合で表した。本章は段階順序を集合論の言語の論理式に翻訳する。段階の二つの要素は、まず誕生段階、すなわちそれらが誕生する順序数で比較され、これが一致するときは、その段階で新しく現れる集合の間の順序で比較される。集合の誕生段階を論理式で記述し (`BirthAt`{.Agda})、台の上のすべての符号の集合をもう一つの論理式で記述する (`CodesAt`{.Agda})。誕生段階の記述と、固定された誕生段階の内部での比較の記述から段階順序の比較の規則を組み立て、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -72,7 +72,7 @@ Formulas of the language of sets are judged at environments of constructible set
 <!--zh-->
 ## 可构造宇宙中的满足关系
 
-集合论语言的公式在可构造集合的环境处判定。可构造结构 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是层级中的集合连同「其可构造」的证明；`x ∈ˢ y`{.Agda} 是两个这样的元素之间的成员关系真值，而 `x ∈ᵗ y`{.Agda} 是普通集合之间成员关系证明的类型。
+集合论语言的公式在可构造集合的环境处判定。可构造结构 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明；`x ∈ˢ y`{.Agda} 是两个这样的元素之间的成员关系真值，而 `x ∈ᵗ y`{.Agda} 是普通集合之间成员关系证明的类型。
 <!--ja-->
 ## 構成可能宇宙での充足関係
 
@@ -87,7 +87,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 Satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda} is obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}. Terms are evaluated by `⟦ t ⟧`{.Agda}. An adequacy theorem for a formula equates such a satisfaction with a statement of the host language.
 <!--zh-->
-公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由层级的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由 `⟦ t ⟧`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
+公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由 `⟦ t ⟧`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
 <!--ja-->
 論理式 `φ`{.Agda} の `S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足関係 `γ ⊨ φ`{.Agda} は、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。項は `⟦ t ⟧`{.Agda} で評価される。論理式の妥当性定理とは、そのような充足を、ホスト言語の主張に等しいと示すことである。
 <!--/-->
@@ -102,7 +102,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 
 The formulas below bind several variables around a given environment, so a term that was written for the outer environment has to be moved under those binders. The function `tm4`{.Agda} does this for four binders: a constant stays, and a variable is shifted by `sh4`{.Agda}.
 <!--zh-->
-## 约束子之下的项，以及作为元素的层
+## 约束子之下的项，以及作为元素的[层]{.term-ref #stage}
 
 下面的公式在给定的环境外面约束了若干变元，所以原本针对外层环境写出的项，必须移到这些约束子之下。函数 `tm4`{.Agda} 对四个约束子做这件事：常元保持不变，变元由 `sh4`{.Agda} 位移。
 <!--ja-->
@@ -142,11 +142,11 @@ A formula can only mention elements of `S`{.Agda}, so two sets are needed in tha
 - `towerS`{.Agda} The stage `Lset β`{.Agda} of an ordinal `β`{.Agda}, as an element of `S`{.Agda}.
 - `towerS-fst`{.Agda} Its underlying set is `Lset β`{.Agda}.
 <!--zh-->
-公式只能提到 `S`{.Agda} 的元素，所以有两个集合需要以这种形式给出：序数 `β`{.Agda} 的层 `Lset β`{.Agda}，以及它的可定义幂集 `𝒟ₒ (Lset β)`{.Agda}，后者就是下一层。它们由 `LsetS`{.Agda} 与 `𝒟ₒS`{.Agda} 连同可构造性证明一起打包。这两个打包是不透明的，所以后面的转换无法展开它们；它们的[底层]{.gloss}集合由在块内成立于 `refl`{.Agda} 的引理读回。
+公式只能提到 `S`{.Agda} 的元素，所以有两个集合需要以这种形式给出：序数 `β`{.Agda} 的[层]{.term-ref #stage} `Lset β`{.Agda}，以及它的可定义幂集 `𝒟ₒ (Lset β)`{.Agda}，后者就是下一[层]{.term-ref #stage}。它们由 `LsetS`{.Agda} 与 `𝒟ₒS`{.Agda} 连同可构造性证明一起打包。这两个打包是不透明的，所以后面的转换无法展开它们；它们的[底层]{.gloss}集合由在块内成立于 `refl`{.Agda} 的引理读回。
 
 **构造** (`towerS`{.Agda} `towerS-fst`{.Agda})
 
-- `towerS`{.Agda} 序数 `β`{.Agda} 的层 `Lset β`{.Agda}，作为 `S`{.Agda} 的元素。
+- `towerS`{.Agda} 序数 `β`{.Agda} 的[层]{.term-ref #stage} `Lset β`{.Agda}，作为 `S`{.Agda} 的元素。
 - `towerS-fst`{.Agda} 它的[底层]{.gloss}集合是 `Lset β`{.Agda}。
 <!--ja-->
 論理式が言及できるのは `S`{.Agda} の要素だけなので、二つの集合をその形で用意する必要がある。順序数 `β`{.Agda} の段階 `Lset β`{.Agda} と、その定義可能な冪集合 `𝒟ₒ (Lset β)`{.Agda} であり、後者が次の段階である。これらは `LsetS`{.Agda} と `𝒟ₒS`{.Agda} によって、構成可能であることの証明とともにまとめられる。この二つのまとめは opaque であり、後の変換がそれらを展開することはない。基礎の集合はブロックの内部で `refl`{.Agda} により成り立つ補題で読み戻される。
@@ -200,7 +200,7 @@ A set `x`{.Agda} of the constructible universe is born at an ordinal `β`{.Agda}
 <!--zh-->
 ## 作为公式的诞生层
 
-可构造宇宙的集合 `x`{.Agda} 在序数 `β`{.Agda} 处诞生，是指它属于层 `Lset (sucV β)`{.Agda} 而不属于 `Lset β`{.Agda}。这个序数就是诞生层 `birth x p`{.Agda}，层序先按它来比较集合。要在集合论语言中谈论它，需要一条公式，对一个序数和一个集合说：这个序数是该集合的诞生层。公式描述把这个集合夹在中间的两层：存在集合 `c`{.Agda}，它是该序数处的层；这个集合不属于 `c`{.Agda}；并且存在集合 `d`{.Agda}，它是 `c`{.Agda} 的可定义幂集，这个集合属于 `d`{.Agda}。层 `Lset (sucV β)`{.Agda} 是 `Lset β`{.Agda} 的可定义幂集 (`Lset-suc`{.Agda})，所以 `d`{.Agda} 就是下一层。
+可构造宇宙的集合 `x`{.Agda} 在序数 `β`{.Agda} 处诞生，是指它属于[层]{.term-ref #stage} `Lset (sucV β)`{.Agda} 而不属于 `Lset β`{.Agda}。这个序数就是诞生层 `birth x p`{.Agda}，[层]{.term-ref #stage}序先按它来比较集合。要在集合论语言中谈论它，需要一条公式，对一个序数和一个集合说：这个序数是该集合的诞生层。公式描述把这个集合夹在中间的两[层]{.term-ref #stage}：存在集合 `c`{.Agda}，它是该序数处的[层]{.term-ref #stage}；这个集合不属于 `c`{.Agda}；并且存在集合 `d`{.Agda}，它是 `c`{.Agda} 的可定义幂集，这个集合属于 `d`{.Agda}。[层]{.term-ref #stage} `Lset (sucV β)`{.Agda} 是 `Lset β`{.Agda} 的可定义幂集 (`Lset-suc`{.Agda})，所以 `d`{.Agda} 就是下一[层]{.term-ref #stage}。
 
 **定义** (`BirthAt`{.Agda}) 公式 `BirthAt b x`{.Agda} 说：位置 `b`{.Agda} 处的序数是位置 `x`{.Agda} 处集合的诞生层。
 <!--ja-->
@@ -218,7 +218,7 @@ BirthAt : ∀ {n} → Fin n → Fin n → Formula S n
 <!--en-->
 The outer existential quantifier binds the stage `c`{.Agda}, which `LsetGraphAt`{.Agda} describes at the ordinal. The inner one binds its definable power set, which `DefAt`{.Agda} describes. Under the binders the positions `b`{.Agda} and `x`{.Agda} are shifted past the new variables: by `suc`{.Agda} under one binder and by `sh2`{.Agda} under two.
 <!--zh-->
-外层的存在量词约束层 `c`{.Agda}，`LsetGraphAt`{.Agda} 描述它是该序数处的层；内层的存在量词约束它的可定义幂集，由 `DefAt`{.Agda} 描述。在约束子之下，位置 `b`{.Agda} 与 `x`{.Agda} 要移过新的变元：一个约束子之下用 `suc`{.Agda}，两个约束子之下用 `sh2`{.Agda}。
+外层的存在量词约束[层]{.term-ref #stage} `c`{.Agda}，`LsetGraphAt`{.Agda} 描述它是该序数处的[层]{.term-ref #stage}；内层的存在量词约束它的可定义幂集，由 `DefAt`{.Agda} 描述。在约束子之下，位置 `b`{.Agda} 与 `x`{.Agda} 要移过新的变元：一个约束子之下用 `suc`{.Agda}，两个约束子之下用 `sh2`{.Agda}。
 <!--ja-->
 外側の存在量化子は段階 `c`{.Agda} を束縛し、`LsetGraphAt`{.Agda} がそれをその順序数での段階として記述する。内側のものはその定義可能な冪集合を束縛し、`DefAt`{.Agda} がそれを記述する。束縛子の下では位置 `b`{.Agda} と `x`{.Agda} は新しい変数の分だけずらされる。束縛子一つの下では `suc`{.Agda}、二つの下では `sh2`{.Agda} である。
 <!--/-->
@@ -233,7 +233,7 @@ BirthAt b x =
 <!--en-->
 Both halves of the adequacy of `BirthAt`{.Agda} are stated for an environment `γ`{.Agda} and positions `b`{.Agda}, `x`{.Agda}. Write `β`{.Agda} for the set at `b`{.Agda} and `z`{.Agda} for the element at `x`{.Agda}. If `β`{.Agda} is an ordinal, then `γ`{.Agda} satisfies `BirthAt b x`{.Agda} exactly when `β`{.Agda} equals the birth stage of `z`{.Agda}. The proof rests on a fact about the stages alone, `decideBirth`{.Agda}, which is shown first.
 <!--zh-->
-`BirthAt`{.Agda} 的充分性的两半，都是对环境 `γ`{.Agda} 与位置 `b`{.Agda}、`x`{.Agda} 陈述的。记 `b`{.Agda} 处的集合为 `β`{.Agda}，`x`{.Agda} 处的元素为 `z`{.Agda}。若 `β`{.Agda} 是序数，则 `γ`{.Agda} 满足 `BirthAt b x`{.Agda}，当且仅当 `β`{.Agda} 等于 `z`{.Agda} 的诞生层。证明依赖一个只关于各层的事实 `decideBirth`{.Agda}，它先行给出。
+`BirthAt`{.Agda} 的充分性的两半，都是对环境 `γ`{.Agda} 与位置 `b`{.Agda}、`x`{.Agda} 陈述的。记 `b`{.Agda} 处的集合为 `β`{.Agda}，`x`{.Agda} 处的元素为 `z`{.Agda}。若 `β`{.Agda} 是序数，则 `γ`{.Agda} 满足 `BirthAt b x`{.Agda}，当且仅当 `β`{.Agda} 等于 `z`{.Agda} 的诞生层。证明依赖一个只关于各[层]{.term-ref #stage}的事实 `decideBirth`{.Agda}，它先行给出。
 <!--ja-->
 `BirthAt`{.Agda} の妥当性の二つの半分は、環境 `γ`{.Agda} と位置 `b`{.Agda}、`x`{.Agda} について述べられる。`b`{.Agda} の集合を `β`{.Agda}、`x`{.Agda} の要素を `z`{.Agda} と書く。`β`{.Agda} が順序数なら、`γ`{.Agda} が `BirthAt b x`{.Agda} を満たすのは、`β`{.Agda} が `z`{.Agda} の誕生段階に等しいときに限る。証明は段階だけについての事実 `decideBirth`{.Agda} に基づき、これを先に示す。
 <!--/-->
@@ -266,7 +266,7 @@ Fix the notation: `β`{.Agda} is the ordinal and `z`{.Agda} is the element whose
 <!--en-->
 Two types spell out what a witness for `BirthAt`{.Agda} consists of, for use in the proofs. For a candidate `c`{.Agda} of the stage, `Inner c`{.Agda} is the data of the inner quantifier: an element `d`{.Agda} that satisfies `DefAt`{.Agda} and contains `z`{.Agda}.
 <!--zh-->
-两个类型写明 `BirthAt`{.Agda} 的见证由什么组成，供证明使用。对层的候选 `c`{.Agda}，`Inner c`{.Agda} 是内层量词的数据：一个满足 `DefAt`{.Agda} 且包含 `z`{.Agda} 的元素 `d`{.Agda}。
+两个类型写明 `BirthAt`{.Agda} 的见证由什么组成，供证明使用。对[层]{.term-ref #stage}的候选 `c`{.Agda}，`Inner c`{.Agda} 是内层量词的数据：一个满足 `DefAt`{.Agda} 且包含 `z`{.Agda} 的元素 `d`{.Agda}。
 <!--ja-->
 二つの型は、`BirthAt`{.Agda} の証人が何からなるかを、証明で使うために書き下す。段階の候補 `c`{.Agda} に対し、`Inner c`{.Agda} は内側の量化子のデータであり、`DefAt`{.Agda} を満たし `z`{.Agda} を含む要素 `d`{.Agda} である。
 <!--/-->
@@ -294,7 +294,7 @@ Two types spell out what a witness for `BirthAt`{.Agda} consists of, for use in 
 <!--en-->
 **Lemma** (`decideBirth`{.Agda}) Suppose that `β`{.Agda} is an ordinal, that `z`{.Agda} belongs to the definable power set of the stage `Lset β`{.Agda}, and that `z`{.Agda} does not belong to `Lset β`{.Agda}. Then `β`{.Agda} is the birth stage of `z`{.Agda}.
 <!--zh-->
-**引理** (`decideBirth`{.Agda}) 设 `β`{.Agda} 是序数，`z`{.Agda} 属于层 `Lset β`{.Agda} 的可定义幂集，且 `z`{.Agda} 不属于 `Lset β`{.Agda}。则 `β`{.Agda} 是 `z`{.Agda} 的诞生层。
+**引理** (`decideBirth`{.Agda}) 设 `β`{.Agda} 是序数，`z`{.Agda} 属于[层]{.term-ref #stage} `Lset β`{.Agda} 的可定义幂集，且 `z`{.Agda} 不属于 `Lset β`{.Agda}。则 `β`{.Agda} 是 `z`{.Agda} 的诞生层。
 <!--ja-->
 **補題** (`decideBirth`{.Agda}) `β`{.Agda} を順序数とし、`z`{.Agda} が段階 `Lset β`{.Agda} の定義可能な冪集合に属し、`Lset β`{.Agda} には属さないとする。このとき `β`{.Agda} は `z`{.Agda} の誕生段階である。
 <!--/-->
@@ -321,7 +321,7 @@ Two types spell out what a witness for `BirthAt`{.Agda} consists of, for use in 
 <!--en-->
 The sheaf existential that we eliminate is the trichotomy of ordinals (`ord-tri`{.Agda}), applied to the successor `sucV β`{.Agda} and to the least stage `stage (z .fst) (z .snd)`{.Agda} that contains `z`{.Agda}. The latter is an ordinal by `stage-ord`{.Agda}.
 <!--zh-->
-被消去的层化存在量化，是序数的三分律 (`ord-tri`{.Agda})，它作用于后继 `sucV β`{.Agda} 与包含 `z`{.Agda} 的最早层 `stage (z .fst) (z .snd)`{.Agda}。后者由 `stage-ord`{.Agda} 是序数。
+被消去的层化存在量化，是序数的三分律 (`ord-tri`{.Agda})，它作用于后继 `sucV β`{.Agda} 与包含 `z`{.Agda} 的最早[层]{.term-ref #stage} `stage (z .fst) (z .snd)`{.Agda}。后者由 `stage-ord`{.Agda} 是序数。
 <!--ja-->
 除去する層化存在量化は、順序数の三分律 (`ord-tri`{.Agda}) である。これは後者 `sucV β`{.Agda} と、`z`{.Agda} を含む最初の段階 `stage (z .fst) (z .snd)`{.Agda} に適用される。後者は `stage-ord`{.Agda} により順序数である。
 <!--/-->
@@ -336,7 +336,7 @@ The sheaf existential that we eliminate is the trichotomy of ordinals (`ord-tri`
 <!--en-->
 The element `z`{.Agda} belongs to the definable power set of `Lset β`{.Agda}, which is the stage `Lset (sucV β)`{.Agda}; so `mem`{.Agda} records that `z`{.Agda} already belongs to `Lset (sucV β)`{.Agda}.
 <!--zh-->
-元素 `z`{.Agda} 属于 `Lset β`{.Agda} 的可定义幂集，这就是层 `Lset (sucV β)`{.Agda}；所以 `mem`{.Agda} 记录了 `z`{.Agda} 已经属于 `Lset (sucV β)`{.Agda}。
+元素 `z`{.Agda} 属于 `Lset β`{.Agda} 的可定义幂集，这就是[层]{.term-ref #stage} `Lset (sucV β)`{.Agda}；所以 `mem`{.Agda} 记录了 `z`{.Agda} 已经属于 `Lset (sucV β)`{.Agda}。
 <!--ja-->
 要素 `z`{.Agda} は `Lset β`{.Agda} の定義可能な冪集合、すなわち段階 `Lset (sucV β)`{.Agda} に属する。そこで `mem`{.Agda} は、`z`{.Agda} がすでに `Lset (sucV β)`{.Agda} に属することを記録する。
 <!--/-->
@@ -349,7 +349,7 @@ The element `z`{.Agda} belongs to the definable power set of `Lset β`{.Agda}, w
 <!--en-->
 The last case of the trichotomy needs the lemma `early`{.Agda}: the least stage of `z`{.Agda} cannot lie below `sucV β`{.Agda}. A member of `sucV β`{.Agda} is a member of `β`{.Agda} or equal to `β`{.Agda}, which `∈sucV→`{.Agda} gives as a sheaf existential of a sum. Since the target is the empty type, a null proposition, we eliminate this existential and then the sum, with the two cases `below`{.Agda} and `same`{.Agda}.
 <!--zh-->
-三分律的最后一种情形需要引理 `early`{.Agda}：`z`{.Agda} 的最早层不可能低于 `sucV β`{.Agda}。`sucV β`{.Agda} 的元素或者是 `β`{.Agda} 的元素，或者等于 `β`{.Agda}，`∈sucV→`{.Agda} 把它作为一个和的层化存在量化给出。目标是空类型，即零化命题，所以我们先消去这个存在量化，再消去和，得到 `below`{.Agda} 与 `same`{.Agda} 两种情形。
+三分律的最后一种情形需要引理 `early`{.Agda}：`z`{.Agda} 的最早[层]{.term-ref #stage}不可能低于 `sucV β`{.Agda}。`sucV β`{.Agda} 的元素或者是 `β`{.Agda} 的元素，或者等于 `β`{.Agda}，`∈sucV→`{.Agda} 把它作为一个和的层化存在量化给出。目标是空类型，即零化命题，所以我们先消去这个存在量化，再消去和，得到 `below`{.Agda} 与 `same`{.Agda} 两种情形。
 <!--ja-->
 三分律の最後の場合には補題 `early`{.Agda} が要る。`z`{.Agda} の最初の段階が `sucV β`{.Agda} より下にあることはない。`sucV β`{.Agda} の要素は `β`{.Agda} の要素か `β`{.Agda} に等しく、`∈sucV→`{.Agda} がこれを和の層化存在量化として与える。目標は空型、すなわち零化命題なので、この存在量化を除去し、続いて和を除去して、`below`{.Agda} と `same`{.Agda} の二つの場合を得る。
 <!--/-->
@@ -363,7 +363,7 @@ The last case of the trichotomy needs the lemma `early`{.Agda}: the least stage 
 <!--en-->
 If the least stage of `z`{.Agda} is a member of `β`{.Agda}, then `z`{.Agda} belongs to that stage (`stage-mem`{.Agda}) and, by monotonicity of the stages (`Lset-mono`{.Agda}), to `Lset β`{.Agda}. This contradicts the hypothesis `hout`{.Agda}.
 <!--zh-->
-若 `z`{.Agda} 的最早层是 `β`{.Agda} 的元素，则 `z`{.Agda} 属于那一层 (`stage-mem`{.Agda})，再由层的单调性 (`Lset-mono`{.Agda}) 属于 `Lset β`{.Agda}，这与假设 `hout`{.Agda} 矛盾。
+若 `z`{.Agda} 的最早[层]{.term-ref #stage}是 `β`{.Agda} 的元素，则 `z`{.Agda} 属于那一[层]{.term-ref #stage} (`stage-mem`{.Agda})，再由[层]{.term-ref #stage}的单调性 (`Lset-mono`{.Agda}) 属于 `Lset β`{.Agda}，这与假设 `hout`{.Agda} 矛盾。
 <!--ja-->
 `z`{.Agda} の最初の段階が `β`{.Agda} の要素なら、`z`{.Agda} はその段階に属し (`stage-mem`{.Agda})、段階の単調性 (`Lset-mono`{.Agda}) により `Lset β`{.Agda} に属する。これは仮定 `hout`{.Agda} に反する。
 <!--/-->
@@ -378,7 +378,7 @@ If the least stage of `z`{.Agda} is a member of `β`{.Agda}, then `z`{.Agda} bel
 <!--en-->
 If the least stage of `z`{.Agda} equals `β`{.Agda}, then `z`{.Agda} belongs to `Lset β`{.Agda} directly, which again contradicts `hout`{.Agda}.
 <!--zh-->
-若 `z`{.Agda} 的最早层等于 `β`{.Agda}，则 `z`{.Agda} 直接属于 `Lset β`{.Agda}，这同样与 `hout`{.Agda} 矛盾。
+若 `z`{.Agda} 的最早[层]{.term-ref #stage}等于 `β`{.Agda}，则 `z`{.Agda} 直接属于 `Lset β`{.Agda}，这同样与 `hout`{.Agda} 矛盾。
 <!--ja-->
 `z`{.Agda} の最初の段階が `β`{.Agda} に等しいなら、`z`{.Agda} は直接 `Lset β`{.Agda} に属し、これもまた `hout`{.Agda} に反する。
 <!--/-->
@@ -392,7 +392,7 @@ If the least stage of `z`{.Agda} equals `β`{.Agda}, then `z`{.Agda} belongs to 
 <!--en-->
 The function `go`{.Agda} receives the three alternatives of the trichotomy: `sucV β`{.Agda} is a member of the least stage of `z`{.Agda}, equal to it, or a member of it the other way round, namely the least stage is a member of `sucV β`{.Agda}.
 <!--zh-->
-函数 `go`{.Agda} 接收三分律的三种可能：`sucV β`{.Agda} 是 `z`{.Agda} 的最早层的元素，或者等于它，或者反过来，最早层是 `sucV β`{.Agda} 的元素。
+函数 `go`{.Agda} 接收三分律的三种可能：`sucV β`{.Agda} 是 `z`{.Agda} 的最早[层]{.term-ref #stage}的元素，或者等于它，或者反过来，最早[层]{.term-ref #stage}是 `sucV β`{.Agda} 的元素。
 <!--ja-->
 関数 `go`{.Agda} は三分律の三つの場合を受け取る。`sucV β`{.Agda} が `z`{.Agda} の最初の段階の要素である場合、それに等しい場合、逆にその最初の段階が `sucV β`{.Agda} の要素である場合である。
 <!--/-->
@@ -406,7 +406,7 @@ The function `go`{.Agda} receives the three alternatives of the trichotomy: `suc
 <!--en-->
 In the first case `z`{.Agda} already belongs to the earlier stage `Lset (sucV β)`{.Agda}, by `mem`{.Agda}. This contradicts that the least stage of `z`{.Agda} is earliest (`stage-earliest`{.Agda}), so the case is impossible.
 <!--zh-->
-在第一种情形，由 `mem`{.Agda}，`z`{.Agda} 已经属于更早的层 `Lset (sucV β)`{.Agda}。这与 `z`{.Agda} 的最早层最早 (`stage-earliest`{.Agda}) 矛盾，所以这种情形不可能。
+在第一种情形，由 `mem`{.Agda}，`z`{.Agda} 已经属于更早的[层]{.term-ref #stage} `Lset (sucV β)`{.Agda}。这与 `z`{.Agda} 的最早[层]{.term-ref #stage}最早 (`stage-earliest`{.Agda}) 矛盾，所以这种情形不可能。
 <!--ja-->
 最初の場合、`mem`{.Agda} により `z`{.Agda} はすでにより前の段階 `Lset (sucV β)`{.Agda} に属する。これは `z`{.Agda} の最初の段階が最初であること (`stage-earliest`{.Agda}) に反するので、この場合は起こらない。
 <!--/-->
@@ -419,7 +419,7 @@ In the first case `z`{.Agda} already belongs to the earlier stage `Lset (sucV β
 <!--en-->
 In the second case `sucV β`{.Agda} equals the least stage, which is also the successor of the birth stage of `z`{.Agda} (`birth-suc`{.Agda}). The successor is injective on ordinals (`ord-suc-inj`{.Agda}), so `β`{.Agda} is the birth stage, as claimed.
 <!--zh-->
-在第二种情形，`sucV β`{.Agda} 等于最早层，而最早层也是 `z`{.Agda} 的诞生层的后继 (`birth-suc`{.Agda})。后继在序数上是单射 (`ord-suc-inj`{.Agda})，所以 `β`{.Agda} 就是诞生层，正如所要证明的。
+在第二种情形，`sucV β`{.Agda} 等于最早[层]{.term-ref #stage}，而最早[层]{.term-ref #stage}也是 `z`{.Agda} 的诞生层的后继 (`birth-suc`{.Agda})。后继在序数上是单射 (`ord-suc-inj`{.Agda})，所以 `β`{.Agda} 就是诞生层，正如所要证明的。
 <!--ja-->
 二番目の場合、`sucV β`{.Agda} は最初の段階に等しく、それは `z`{.Agda} の誕生段階の後者でもある (`birth-suc`{.Agda})。後者は順序数上で単射なので (`ord-suc-inj`{.Agda})、`β`{.Agda} が誕生段階であり、主張が示された。
 <!--/-->
@@ -456,7 +456,7 @@ The third case is excluded by `early`{.Agda}.
 <!--en-->
 **Proof** The conclusion is a path between ordinals, hence null, so the sheaf existentials in the hypothesis can be eliminated one after the other: first the stage `c`{.Agda}, which `atCarrier`{.Agda} treats, and inside it the power set `d`{.Agda}, which `atInner`{.Agda} treats.
 <!--zh-->
-**证明** 结论是序数之间的路径，因而是零化命题，所以假设中的层化存在量化可以逐个消去：先是层 `c`{.Agda}，由 `atCarrier`{.Agda} 处理；在它之内是幂集 `d`{.Agda}，由 `atInner`{.Agda} 处理。
+**证明** 结论是序数之间的路径，因而是零化命题，所以假设中的层化存在量化可以逐个消去：先是[层]{.term-ref #stage} `c`{.Agda}，由 `atCarrier`{.Agda} 处理；在它之内是幂集 `d`{.Agda}，由 `atInner`{.Agda} 处理。
 <!--ja-->
 **証明** 結論は順序数の間の経路であり、したがって零化命題なので、仮定の中の層化存在量化は一つずつ除去できる。まず段階 `c`{.Agda} を `atCarrier`{.Agda} が扱い、その内側の冪集合 `d`{.Agda} を `atInner`{.Agda} が扱う。
 <!--/-->
@@ -471,7 +471,7 @@ The third case is excluded by `early`{.Agda}.
 <!--en-->
 The case `atInner`{.Agda} receives a candidate `c`{.Agda} for the stage that satisfies the graph formula, the fact that `z`{.Agda} does not belong to `c`{.Agda}, and the inner witness.
 <!--zh-->
-情形 `atInner`{.Agda} 接收层的候选 `c`{.Agda} (满足图公式)、`z`{.Agda} 不属于 `c`{.Agda} 这一事实，以及内层见证。
+情形 `atInner`{.Agda} 接收[层]{.term-ref #stage}的候选 `c`{.Agda} (满足图公式)、`z`{.Agda} 不属于 `c`{.Agda} 这一事实，以及内层见证。
 <!--ja-->
 場合 `atInner`{.Agda} は、グラフの論理式を満たす段階の候補 `c`{.Agda}、`z`{.Agda} が `c`{.Agda} に属さないという事実、そして内側の証人を受け取る。
 <!--/-->
@@ -500,7 +500,7 @@ It reduces the claim to `decideBirth`{.Agda}. Membership of `z`{.Agda} in `d`{.A
 <!--en-->
 The equation `qc`{.Agda} says that `c`{.Agda} is the stage `Lset β`{.Agda}. It is the reading `Lset-only`{.Agda} of the graph formula, which needs that `β`{.Agda} is an ordinal.
 <!--zh-->
-等式 `qc`{.Agda} 说 `c`{.Agda} 就是层 `Lset β`{.Agda}。它是图公式的读法 `Lset-only`{.Agda}，这需要 `β`{.Agda} 是序数。
+等式 `qc`{.Agda} 说 `c`{.Agda} 就是[层]{.term-ref #stage} `Lset β`{.Agda}。它是图公式的读法 `Lset-only`{.Agda}，这需要 `β`{.Agda} 是序数。
 <!--ja-->
 等式 `qc`{.Agda} は、`c`{.Agda} が段階 `Lset β`{.Agda} であることを述べる。これはグラフの論理式の読み `Lset-only`{.Agda} であり、`β`{.Agda} が順序数であることを必要とする。
 <!--/-->
@@ -513,7 +513,7 @@ The equation `qc`{.Agda} says that `c`{.Agda} is the stage `Lset β`{.Agda}. It 
 <!--en-->
 The equation `qd`{.Agda} says that `d`{.Agda} is the definable power set of that stage. The adequacy of `DefAt`{.Agda} at a stage (`DefAt-stage`{.Agda}), applied with `qc`{.Agda}, turns the satisfaction of `DefAt`{.Agda} into this equation.
 <!--zh-->
-等式 `qd`{.Agda} 说 `d`{.Agda} 是那一层的可定义幂集。`DefAt`{.Agda} 在层处的充分性 (`DefAt-stage`{.Agda})，配合 `qc`{.Agda}，把 `DefAt`{.Agda} 的满足变成这个等式。
+等式 `qd`{.Agda} 说 `d`{.Agda} 是那一[层]{.term-ref #stage}的可定义幂集。`DefAt`{.Agda} 在[层]{.term-ref #stage}处的充分性 (`DefAt-stage`{.Agda})，配合 `qc`{.Agda}，把 `DefAt`{.Agda} 的满足变成这个等式。
 <!--ja-->
 等式 `qd`{.Agda} は、`d`{.Agda} がその段階の定義可能な冪集合であることを述べる。`DefAt`{.Agda} の段階での妥当性 (`DefAt-stage`{.Agda}) を `qc`{.Agda} とともに適用すると、`DefAt`{.Agda} の充足がこの等式になる。
 <!--/-->
@@ -526,7 +526,7 @@ The equation `qd`{.Agda} says that `d`{.Agda} is the definable power set of that
 <!--en-->
 The case `atCarrier`{.Agda} receives the outer witness: a stage candidate `c`{.Agda} with the data `Outer c`{.Agda}.
 <!--zh-->
-情形 `atCarrier`{.Agda} 接收外层见证：层的候选 `c`{.Agda} 以及数据 `Outer c`{.Agda}。
+情形 `atCarrier`{.Agda} 接收外层见证：[层]{.term-ref #stage}的候选 `c`{.Agda} 以及数据 `Outer c`{.Agda}。
 <!--ja-->
 場合 `atCarrier`{.Agda} は外側の証人、すなわち段階の候補 `c`{.Agda} とデータ `Outer c`{.Agda} を受け取る。
 <!--/-->
@@ -565,7 +565,7 @@ After the inner sheaf existential is eliminated, `atInner`{.Agda} applies. The n
 <!--en-->
 **Proof** We supply the witnesses: the stage `towerS β ob`{.Agda} for the outer quantifier and its definable power set `powS β ob`{.Agda} for the inner one, together with four facts `hg`{.Agda}, `hn`{.Agda}, `hd`{.Agda}, `hm`{.Agda} that the formula asks for.
 <!--zh-->
-**证明** 我们给出见证：外层量词取层 `towerS β ob`{.Agda}，内层量词取它的可定义幂集 `powS β ob`{.Agda}，并给出公式所要求的四个事实 `hg`{.Agda}、`hn`{.Agda}、`hd`{.Agda}、`hm`{.Agda}。
+**证明** 我们给出见证：外层量词取[层]{.term-ref #stage} `towerS β ob`{.Agda}，内层量词取它的可定义幂集 `powS β ob`{.Agda}，并给出公式所要求的四个事实 `hg`{.Agda}、`hn`{.Agda}、`hd`{.Agda}、`hm`{.Agda}。
 <!--ja-->
 **証明** 証人を与える。外側の量化子には段階 `towerS β ob`{.Agda}、内側にはその定義可能な冪集合 `powS β ob`{.Agda} をとり、論理式が求める四つの事実 `hg`{.Agda}、`hn`{.Agda}、`hd`{.Agda}、`hm`{.Agda} を添える。
 <!--/-->
@@ -579,7 +579,7 @@ After the inner sheaf existential is eliminated, `atInner`{.Agda} applies. The n
 <!--en-->
 The first fact is that the stage satisfies the graph formula at the ordinal. This is `Lset-defines`{.Agda}, the converse of `Lset-only`{.Agda}.
 <!--zh-->
-第一个事实是：该层在这个序数处满足图公式。这就是 `Lset-defines`{.Agda}，即 `Lset-only`{.Agda} 的逆。
+第一个事实是：该[层]{.term-ref #stage}在这个序数处满足图公式。这就是 `Lset-defines`{.Agda}，即 `Lset-only`{.Agda} 的逆。
 <!--ja-->
 第一の事実は、この段階がその順序数でグラフの論理式を満たすことである。これは `Lset-only`{.Agda} の逆である `Lset-defines`{.Agda} である。
 <!--/-->
@@ -592,7 +592,7 @@ The first fact is that the stage satisfies the graph formula at the ordinal. Thi
 <!--en-->
 The second fact is that `z`{.Agda} does not belong to the stage. If it did, this would contradict the minimality of the least stage of `z`{.Agda} (`stage-earliest`{.Agda}), because `β`{.Agda}, being the birth stage, is a member of that least stage (`birth-stage`{.Agda}, rewritten along `e`{.Agda}).
 <!--zh-->
-第二个事实是：`z`{.Agda} 不属于该层。若属于，就与 `z`{.Agda} 的最早层的最小性 (`stage-earliest`{.Agda}) 矛盾，因为 `β`{.Agda} 作为诞生层，是那个最早层的元素 (`birth-stage`{.Agda}，沿 `e`{.Agda} 改写)。
+第二个事实是：`z`{.Agda} 不属于该[层]{.term-ref #stage}。若属于，就与 `z`{.Agda} 的最早[层]{.term-ref #stage}的最小性 (`stage-earliest`{.Agda}) 矛盾，因为 `β`{.Agda} 作为诞生层，是那个最早[层]{.term-ref #stage}的元素 (`birth-stage`{.Agda}，沿 `e`{.Agda} 改写)。
 <!--ja-->
 第二の事実は、`z`{.Agda} がこの段階に属さないことである。属するなら、`z`{.Agda} の最初の段階の最小性 (`stage-earliest`{.Agda}) に反する。`β`{.Agda} は誕生段階として、その最初の段階の要素だからである (`birth-stage`{.Agda}、`e`{.Agda} に沿って書き換える)。
 <!--/-->
@@ -608,7 +608,7 @@ The second fact is that `z`{.Agda} does not belong to the stage. If it did, this
 <!--en-->
 The third fact is that the power set satisfies `DefAt`{.Agda}. The adequacy `DefAt-stage`{.Agda} turns satisfaction into an equation with the definable power set of the stage, which is `powS-fst`{.Agda}.
 <!--zh-->
-第三个事实是：幂集满足 `DefAt`{.Agda}。充分性 `DefAt-stage`{.Agda} 把满足变成与该层可定义幂集的等式，这就是 `powS-fst`{.Agda}。
+第三个事实是：幂集满足 `DefAt`{.Agda}。充分性 `DefAt-stage`{.Agda} 把满足变成与该[层]{.term-ref #stage}可定义幂集的等式，这就是 `powS-fst`{.Agda}。
 <!--ja-->
 第三の事実は、冪集合が `DefAt`{.Agda} を満たすことである。妥当性 `DefAt-stage`{.Agda} が充足をその段階の定義可能な冪集合との等式に変え、それが `powS-fst`{.Agda} である。
 <!--/-->
@@ -949,9 +949,9 @@ The order of the stage `Lset α`{.Agda} is defined by recursion on `α`{.Agda}, 
 
 **Definition** (`stepOrder`{.Agda}) For an ordinal `δ`{.Agda}, the step order is the order of the sets born at `δ`{.Agda}, that is, of the new members of `Lset (sucV δ)`{.Agda}. It is the step `stepAt`{.Agda} applied to the order of `Lset δ`{.Agda} carried to its small presentation: the new sets are compared by their least names over `Lset δ`{.Agda}.
 <!--zh-->
-## 展开层序
+## 展开[层]{.term-ref #stage}序
 
-层 `Lset α`{.Agda} 的序是对 `α`{.Agda} 递归定义的，所以公式不能直接指称它。公式能表达的是它的展开描述：层的两个元素先按诞生层比较，诞生层相同时，再按在该层诞生的集合之间的序比较。下面的定义把这一点精确化。
+[层]{.term-ref #stage} `Lset α`{.Agda} 的序是对 `α`{.Agda} 递归定义的，所以公式不能直接指称它。公式能表达的是它的展开描述：[层]{.term-ref #stage}的两个元素先按诞生层比较，诞生层相同时，再按在该[层]{.term-ref #stage}诞生的集合之间的序比较。下面的定义把这一点精确化。
 
 **定义** (`stepOrder`{.Agda}) 对序数 `δ`{.Agda}，步进序是在 `δ`{.Agda} 处诞生的集合之间的序，也就是 `Lset (sucV δ)`{.Agda} 的新元素之间的序。它是步进 `stepAt`{.Agda} 作用于传送到小呈现的 `Lset δ`{.Agda} 的序：新集合按它们在 `Lset δ`{.Agda} 之上的最小名字比较。
 <!--ja-->
@@ -997,7 +997,7 @@ stepMoved δ δ' e o o' x y =
 <!--en-->
 **Lemma** (`bornIn`{.Agda}) A set whose birth stage is a member of an ordinal `α`{.Agda} belongs to the stage `Lset α`{.Agda}.
 <!--zh-->
-**引理** (`bornIn`{.Agda}) 若集合的诞生层是序数 `α`{.Agda} 的元素，则它属于层 `Lset α`{.Agda}。
+**引理** (`bornIn`{.Agda}) 若集合的诞生层是序数 `α`{.Agda} 的元素，则它属于[层]{.term-ref #stage} `Lset α`{.Agda}。
 <!--ja-->
 **補題** (`bornIn`{.Agda}) 誕生段階が順序数 `α`{.Agda} の要素である集合は、段階 `Lset α`{.Agda} に属する。
 <!--/-->
@@ -1024,7 +1024,7 @@ bornIn α oα x p h = recΩ (x ∈ Lset α) reach
 <!--en-->
 Both alternatives start from `birth-mem`{.Agda}, which places `x`{.Agda} in the stage at the successor of its birth stage.
 <!--zh-->
-两种可能都从 `birth-mem`{.Agda} 出发，它把 `x`{.Agda} 放进其诞生层的后继处的层。
+两种可能都从 `birth-mem`{.Agda} 出发，它把 `x`{.Agda} 放进其诞生层的后继处的[层]{.term-ref #stage}。
 <!--ja-->
 どちらの場合も `birth-mem`{.Agda} から出発する。これは `x`{.Agda} を、その誕生段階の後者での段階に置く。
 <!--/-->
@@ -1036,7 +1036,7 @@ Both alternatives start from `birth-mem`{.Agda}, which places `x`{.Agda} in the 
 <!--en-->
 If the successor is a member of `α`{.Agda}, monotonicity of the stages (`Lset-mono`{.Agda}) carries the membership up to `Lset α`{.Agda}.
 <!--zh-->
-若后继是 `α`{.Agda} 的元素，层的单调性 (`Lset-mono`{.Agda}) 把成员关系带到 `Lset α`{.Agda}。
+若后继是 `α`{.Agda} 的元素，[层]{.term-ref #stage}的单调性 (`Lset-mono`{.Agda}) 把成员关系带到 `Lset α`{.Agda}。
 <!--ja-->
 後者が `α`{.Agda} の要素なら、段階の単調性 (`Lset-mono`{.Agda}) が所属を `Lset α`{.Agda} まで運ぶ。
 <!--/-->
@@ -1061,7 +1061,7 @@ If the successor equals `α`{.Agda}, we rewrite along the equation.
 <!--en-->
 The unfolding itself is stated for a fixed ordinal `α`{.Agda} with its certificate `oα`{.Agda}. The recursion that defines the orders of all stages at once is organized by the module `Family`{.Agda} of the chapter on stage orders. Here we instantiate it with the orders already constructed at smaller ordinals, which is `orderData`{.Agda} itself.
 <!--zh-->
-展开本身是对固定的序数 `α`{.Agda} 及其证书 `oα`{.Agda} 陈述的。同时定义所有层的序的递归，由层序一章的模块 `Family`{.Agda} 组织。这里我们用更小序数处已经构造出的序来实例化它，也就是 `orderData`{.Agda} 本身。
+展开本身是对固定的序数 `α`{.Agda} 及其证书 `oα`{.Agda} 陈述的。同时定义所有[层]{.term-ref #stage}的序的递归，由[层]{.term-ref #stage}序一章的模块 `Family`{.Agda} 组织。这里我们用更小序数处已经构造出的序来实例化它，也就是 `orderData`{.Agda} 本身。
 <!--ja-->
 展開そのものは、固定された順序数 `α`{.Agda} とその証明書 `oα`{.Agda} について述べられる。すべての段階の順序を一度に定義する再帰は、段階順序の章のモジュール `Family`{.Agda} によって組織される。ここでは、それをより小さな順序数ですでに構成された順序、すなわち `orderData`{.Agda} 自身で具体化する。
 <!--/-->
@@ -1089,7 +1089,7 @@ The instance of the family at `α`{.Agda} is `Fam`{.Agda}.
 <!--en-->
 A member of the stage is constructible, because `α`{.Agda} is an ordinal.
 <!--zh-->
-层的元素是可构造的，因为 `α`{.Agda} 是序数。
+[层]{.term-ref #stage}的元素是可构造的，因为 `α`{.Agda} 是序数。
 <!--ja-->
 `α`{.Agda} が順序数なので、段階の要素は構成可能である。
 <!--/-->
@@ -1128,7 +1128,7 @@ It is a member of `α`{.Agda}, as the family records in `bornAt`{.Agda}.
 <!--en-->
 **Lemma** (`order-unfold`{.Agda}) For members `a`{.Agda} and `b`{.Agda} of the stage, the truth value `Ordering α oα a b`{.Agda} equals the sheaf existential of a sum with two alternatives. In the first, the birth stage of `a`{.Agda} is a member of the birth stage of `b`{.Agda}. In the second, the two birth stages are equal and `a`{.Agda} precedes `b`{.Agda} in the step order at that birth stage.
 <!--zh-->
-**引理** (`order-unfold`{.Agda}) 对层的元素 `a`{.Agda} 与 `b`{.Agda}，真值 `Ordering α oα a b`{.Agda} 等于一个两种可能的和的层化存在量化。第一种，`a`{.Agda} 的诞生层是 `b`{.Agda} 的诞生层的元素；第二种，两个诞生层相等，且 `a`{.Agda} 在该诞生层处的步进序中先于 `b`{.Agda}。
+**引理** (`order-unfold`{.Agda}) 对[层]{.term-ref #stage}的元素 `a`{.Agda} 与 `b`{.Agda}，真值 `Ordering α oα a b`{.Agda} 等于一个两种可能的和的层化存在量化。第一种，`a`{.Agda} 的诞生层是 `b`{.Agda} 的诞生层的元素；第二种，两个诞生层相等，且 `a`{.Agda} 在该诞生层处的步进序中先于 `b`{.Agda}。
 <!--ja-->
 **補題** (`order-unfold`{.Agda}) 段階の要素 `a`{.Agda} と `b`{.Agda} に対して、真理値 `Ordering α oα a b`{.Agda} は、二つの場合をもつ和の層化存在量化に等しい。一つ目は、`a`{.Agda} の誕生段階が `b`{.Agda} の誕生段階の要素である場合である。二つ目は、二つの誕生段階が等しく、`a`{.Agda} がその誕生段階でのステップ順序で `b`{.Agda} に先行する場合である。
 <!--/-->
@@ -1189,7 +1189,7 @@ The formula will speak about elements of `S`{.Agda}, while the members of a stag
 - `memS`{.Agda} The member `a`{.Agda} of `Lset α`{.Agda}, as an element of `S`{.Agda}.
 - `memS-fst`{.Agda} Its underlying set is `a .fst`{.Agda}.
 <!--zh-->
-公式将谈论 `S`{.Agda} 的元素，而层的元素却是普通集合。有两个打包把它们搬过来。函数 `memS`{.Agda} 把 `Lset α`{.Agda} 的元素送到 `S`{.Agda} 的元素，这用到序数的层的元素是可构造的。这个打包是不透明的，`memS-fst`{.Agda} 读回[底层]{.gloss}集合。
+公式将谈论 `S`{.Agda} 的元素，而[层]{.term-ref #stage}的元素却是普通集合。有两个打包把它们搬过来。函数 `memS`{.Agda} 把 `Lset α`{.Agda} 的元素送到 `S`{.Agda} 的元素，这用到序数的[层]{.term-ref #stage}的元素是可构造的。这个打包是不透明的，`memS-fst`{.Agda} 读回[底层]{.gloss}集合。
 
 **构造** (`memS`{.Agda} `memS-fst`{.Agda})
 
@@ -1288,7 +1288,7 @@ Two members with the same birth stage `δ`{.Agda} are compared in the step order
 <!--zh-->
 ## 固定诞生层内部的比较，作为参数
 
-诞生层同为 `δ`{.Agda} 的两个元素，按 `δ`{.Agda} 处的步进序比较，这是新集合按其最小名字所成的序。描述这一比较的公式必须能使用更早的层 `Lset δ`{.Agda} 的序，步进序正是由它构造的。公式从上一章的表得到这条序：表中每个记录的 `δ`{.Agda} 与集合 `r`{.Agda} 的对，都有 `r`{.Agda} 实现这条序。本章并不构造这样的公式，而是把它当作参数。
+诞生层同为 `δ`{.Agda} 的两个元素，按 `δ`{.Agda} 处的步进序比较，这是新集合按其最小名字所成的序。描述这一比较的公式必须能使用更早的[层]{.term-ref #stage} `Lset δ`{.Agda} 的序，步进序正是由它构造的。公式从上一章的表得到这条序：表中每个记录的 `δ`{.Agda} 与集合 `r`{.Agda} 的对，都有 `r`{.Agda} 实现这条序。本章并不构造这样的公式，而是把它当作参数。
 
 **定义** (`StpFo`{.Agda}) 比较的候选是一族公式 `Stp d f u v`{.Agda}，处在任意大小的环境中，带有四个位置：诞生层 `d`{.Agda}、表 `f`{.Agda}，以及要比较的两个集合 `u`{.Agda} 与 `v`{.Agda}。
 <!--ja-->
@@ -1386,9 +1386,9 @@ a comparison of `u`{.Agda} and `v`{.Agda} in the step order at the ordinal in `d
 
 Now the formula that the preceding chapter assumed can be written. By `order-unfold`{.Agda}, a member `a`{.Agda} of a stage precedes a member `b`{.Agda} when the birth stage of `a`{.Agda} is a member of that of `b`{.Agda}, or when the two birth stages are equal and `a`{.Agda} precedes `b`{.Agda} in the step order. The class to be described consists of the Kuratowski pairs of such `a`{.Agda} and `b`{.Agda}. So a formula for it says of an element `z`{.Agda} that there are sets `u`{.Agda} and `v`{.Agda} with `z`{.Agda} their pair, and birth stages `du`{.Agda} and `dv`{.Agda} of them, both below the given bound, such that `du`{.Agda} is a member of `dv`{.Agda}, or `du`{.Agda} equals `dv`{.Agda} and the parameter `Stp`{.Agda} holds. The module `Ordered`{.Agda} builds this formula from the parameter `Stp`{.Agda} and its two conditions, and proves it adequate in the sense that the module `Described`{.Agda} requires. It ends by instantiating `Described`{.Agda}, so that the set `relL`{.Agda} of the preceding chapter is available for every adequate `Stp`{.Agda}.
 <!--zh-->
-## 层序一步的公式
+## [层]{.term-ref #stage}序一步的公式
 
-现在可以写出上一章所假设的公式了。由 `order-unfold`{.Agda}，层的元素 `a`{.Agda} 先于元素 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层是 `b`{.Agda} 的诞生层的元素，或者两个诞生层相等且 `a`{.Agda} 在步进序中先于 `b`{.Agda}。要描述的类由这样的 `a`{.Agda} 与 `b`{.Agda} 的 Kuratowski 有序对组成。所以描述它的公式对元素 `z`{.Agda} 说：存在集合 `u`{.Agda} 与 `v`{.Agda}，使 `z`{.Agda} 是它们的对；存在它们的诞生层 `du`{.Agda} 与 `dv`{.Agda}，二者都低于给定的界集；并且 `du`{.Agda} 是 `dv`{.Agda} 的元素，或者 `du`{.Agda} 等于 `dv`{.Agda} 且参数 `Stp`{.Agda} 成立。模块 `Ordered`{.Agda} 由参数 `Stp`{.Agda} 及其两个条件构造这条公式，并在模块 `Described`{.Agda} 所要求的意义上证明它充分。它最后实例化 `Described`{.Agda}，使上一章的集合 `relL`{.Agda} 对每个充分的 `Stp`{.Agda} 都可用。
+现在可以写出上一章所假设的公式了。由 `order-unfold`{.Agda}，[层]{.term-ref #stage}的元素 `a`{.Agda} 先于元素 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层是 `b`{.Agda} 的诞生层的元素，或者两个诞生层相等且 `a`{.Agda} 在步进序中先于 `b`{.Agda}。要描述的类由这样的 `a`{.Agda} 与 `b`{.Agda} 的 Kuratowski 有序对组成。所以描述它的公式对元素 `z`{.Agda} 说：存在集合 `u`{.Agda} 与 `v`{.Agda}，使 `z`{.Agda} 是它们的对；存在它们的诞生层 `du`{.Agda} 与 `dv`{.Agda}，二者都低于给定的界集；并且 `du`{.Agda} 是 `dv`{.Agda} 的元素，或者 `du`{.Agda} 等于 `dv`{.Agda} 且参数 `Stp`{.Agda} 成立。模块 `Ordered`{.Agda} 由参数 `Stp`{.Agda} 及其两个条件构造这条公式，并在模块 `Described`{.Agda} 所要求的意义上证明它充分。它最后实例化 `Described`{.Agda}，使上一章的集合 `relL`{.Agda} 对每个充分的 `Stp`{.Agda} 都可用。
 <!--ja-->
 ## 段階順序の一ステップの論理式
 
@@ -1695,7 +1695,7 @@ Since they are ordinals, `BirthAt-out`{.Agda} turns the birth statements into eq
 <!--en-->
 The set `u`{.Agda} is a member of the stage `Lset α`{.Agda}: its birth stage `du`{.Agda} is a member of `α`{.Agda}, and `bornIn`{.Agda} gives the membership. The pair `a`{.Agda} packages `u`{.Agda} with this proof.
 <!--zh-->
-集合 `u`{.Agda} 是层 `Lset α`{.Agda} 的元素：它的诞生层 `du`{.Agda} 是 `α`{.Agda} 的元素，`bornIn`{.Agda} 给出成员关系。对 `a`{.Agda} 把 `u`{.Agda} 与这个证明打包在一起。
+集合 `u`{.Agda} 是[层]{.term-ref #stage} `Lset α`{.Agda} 的元素：它的诞生层 `du`{.Agda} 是 `α`{.Agda} 的元素，`bornIn`{.Agda} 给出成员关系。对 `a`{.Agda} 把 `u`{.Agda} 与这个证明打包在一起。
 <!--ja-->
 集合 `u`{.Agda} は段階 `Lset α`{.Agda} の要素である。その誕生段階 `du`{.Agda} が `α`{.Agda} の要素であり、`bornIn`{.Agda} が所属を与える。組 `a`{.Agda} は `u`{.Agda} をこの証明とまとめる。
 <!--/-->
@@ -1739,7 +1739,7 @@ The birth stage of the packaged member, computed with its own constructibility p
 <!--en-->
 By `related-in`{.Agda}, a comparison of `a`{.Agda} and `c`{.Agda} in the order of the stage gives relatedness of their pair.
 <!--zh-->
-由 `related-in`{.Agda}，`a`{.Agda} 与 `c`{.Agda} 在该层的序中的比较，给出它们的对的相关性。
+由 `related-in`{.Agda}，`a`{.Agda} 与 `c`{.Agda} 在该[层]{.term-ref #stage}的序中的比较，给出它们的对的相关性。
 <!--ja-->
 `related-in`{.Agda} により、段階の順序での `a`{.Agda} と `c`{.Agda} の比較は、それらの対の関係を与える。
 <!--/-->
@@ -1836,7 +1836,7 @@ The second alternative of `order-unfold`{.Agda} asks for the equality of the bir
 <!--en-->
 **Proof** Relatedness is taken apart by `related-elim`{.Agda}, into the null goal of satisfying `CondCore z tb f`{.Agda}. The case `atRel`{.Agda} receives the certificate `o`{.Agda}, the members `a`{.Agda} and `c`{.Agda} of the stage, the equation `q`{.Agda} of the element at `z`{.Agda} with their pair, and the comparison `hord`{.Agda}. We must exhibit the four witnesses of the formula.
 <!--zh-->
-**证明** 相关性由 `related-elim`{.Agda} 拆开，目标是满足 `CondCore z tb f`{.Agda}，这是零化命题。情形 `atRel`{.Agda} 接收证书 `o`{.Agda}、层的元素 `a`{.Agda} 与 `c`{.Agda}、`z`{.Agda} 处元素与它们的对的等式 `q`{.Agda}，以及比较 `hord`{.Agda}。我们必须给出公式的四个见证。
+**证明** 相关性由 `related-elim`{.Agda} 拆开，目标是满足 `CondCore z tb f`{.Agda}，这是零化命题。情形 `atRel`{.Agda} 接收证书 `o`{.Agda}、[层]{.term-ref #stage}的元素 `a`{.Agda} 与 `c`{.Agda}、`z`{.Agda} 处元素与它们的对的等式 `q`{.Agda}，以及比较 `hord`{.Agda}。我们必须给出公式的四个见证。
 <!--ja-->
 **証明** 関係は `related-elim`{.Agda} で分解され、目標 `CondCore z tb f`{.Agda} の充足は零化命題である。場合 `atRel`{.Agda} は、証明書 `o`{.Agda}、段階の要素 `a`{.Agda} と `c`{.Agda}、`z`{.Agda} の要素とそれらの対の等式 `q`{.Agda}、そして比較 `hord`{.Agda} を受け取る。論理式の四つの証人を示さなければならない。
 <!--/-->
@@ -1863,7 +1863,7 @@ The case receives these data.
 <!--en-->
 We read the table at the birth stage of `a`{.Agda} with `value`{.Agda}. It provides a set `r`{.Agda} recorded at that stage that realizes the order there, which is what `Stp`{.Agda} will need. The function `atValue`{.Agda} then assembles the witnesses.
 <!--zh-->
-我们用 `value`{.Agda} 在 `a`{.Agda} 的诞生层处读取表。它提供一个在该层处被记录、并在那里实现这条序的集合 `r`{.Agda}，这正是 `Stp`{.Agda} 所需要的。函数 `atValue`{.Agda} 随后组装见证。
+我们用 `value`{.Agda} 在 `a`{.Agda} 的诞生层处读取表。它提供一个在该[层]{.term-ref #stage}处被记录、并在那里实现这条序的集合 `r`{.Agda}，这正是 `Stp`{.Agda} 所需要的。函数 `atValue`{.Agda} 随后组装见证。
 <!--ja-->
 `value`{.Agda} で表を `a`{.Agda} の誕生段階で読む。それは、その段階で記録され、そこで順序を実現する集合 `r`{.Agda} を与え、これが `Stp`{.Agda} の必要とするものである。続いて関数 `atValue`{.Agda} が証人を組み立てる。
 <!--/-->
@@ -2425,7 +2425,7 @@ The birth stage of a set is described by a formula (`BirthAt`{.Agda}) and so is 
 <!--zh-->
 ## 小结
 
-集合的诞生层由一条公式描述 (`BirthAt`{.Agda})，随载体变化的全体码之集也是 (`CodesAt`{.Agda})，两个描述都是充分的 (`BirthAt-out`{.Agda}、`BirthAt-in`{.Agda}、`CodesAt-out`{.Agda}、`CodesAt-in`{.Agda})。层的序展开为诞生层与步进序 (`order-unfold`{.Agda})。固定诞生层内部的比较是参数 (`StpFo`{.Agda})，带有读取条件与填入条件 (`StpOut`{.Agda}、`StpIn`{.Agda})。由这些，模块 `Ordered`{.Agda} 写出公式 `CondCore`{.Agda}，证明它充分 (`CondCore-out`{.Agda}、`CondCore-in`{.Agda}、`CondCore-spec`{.Agda})，并导出它的变元形式与常元形式及其规格 (`Cond`{.Agda}、`Cond₀`{.Agda}、`cond-spec`{.Agda}、`cond₀-spec`{.Agda})。于是它实例化了 `Described`{.Agda}。固定诞生层内部的比较按最小名字比较集合，所以下一章证明比较名字的公式是充分的。
+集合的诞生层由一条公式描述 (`BirthAt`{.Agda})，随载体变化的全体码之集也是 (`CodesAt`{.Agda})，两个描述都是充分的 (`BirthAt-out`{.Agda}、`BirthAt-in`{.Agda}、`CodesAt-out`{.Agda}、`CodesAt-in`{.Agda})。[层]{.term-ref #stage}的序展开为诞生层与步进序 (`order-unfold`{.Agda})。固定诞生层内部的比较是参数 (`StpFo`{.Agda})，带有读取条件与填入条件 (`StpOut`{.Agda}、`StpIn`{.Agda})。由这些，模块 `Ordered`{.Agda} 写出公式 `CondCore`{.Agda}，证明它充分 (`CondCore-out`{.Agda}、`CondCore-in`{.Agda}、`CondCore-spec`{.Agda})，并导出它的变元形式与常元形式及其规格 (`Cond`{.Agda}、`Cond₀`{.Agda}、`cond-spec`{.Agda}、`cond₀-spec`{.Agda})。于是它实例化了 `Described`{.Agda}。固定诞生层内部的比较按最小名字比较集合，所以下一章证明比较名字的公式是充分的。
 <!--ja-->
 ## まとめ
 

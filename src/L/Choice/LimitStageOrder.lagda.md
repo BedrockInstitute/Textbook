@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 The preceding chapters gave the limit stage `Lset ω`{.Agda} the well-order `limitOrder`{.Agda}. It compares two elements first by the finite stage at which each first appears, and compares elements that appear at the same stage by their earliest disagreement there. That order is a relation on a type, outside the constructible universe. This chapter says it inside. It describes the order by a formula of the language of sets (`LimitOrdAt`{.Agda}), proves that the formula holds of two elements exactly when the first precedes the second, and realizes the order as a set of the constructible universe (`codeOrder`{.Agda}) whose elements are the ordered pairs of related elements. The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一层出现的元素，再按它们在该层上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一[层]{.term-ref #stage}出现的元素，再按它们在该[层]{.term-ref #stage}上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 これまでの章は、極限段階 `Lset ω`{.Agda} に整列順序 `limitOrder`{.Agda} を与えた。この順序は、二つの要素をまずそれぞれが最初に現れる有限段階で比べ、同じ段階に現れる要素は、その段階での最初の相違で比べる。この順序は型の上の関係であり、構成可能宇宙の外にある。本章はそれを内部で述べる。集合論の言語の論理式でこの順序を記述し (`LimitOrdAt`{.Agda})、その論理式が二つの要素について成り立つことと、前者が後者に先行することが同値であると示し、この順序を構成可能宇宙の集合 (`codeOrder`{.Agda}) として実現する。その要素は、関係にある要素の順序対である。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -61,15 +61,15 @@ import FOL.Absoluteness
 <!--en-->
 ## The order to be described
 
-Two elements `u` and `v` of `Limit`{.Agda}, the type of the elements of `Lset ω`{.Agda}, are related by `u ≺ˡ v`{.Agda}, the strict relation of `limitOrder`{.Agda}, when their levels `ku` and `kv`, the indices of the first finite stages in which they appear, satisfy `ku < kv`{.Agda}, or are equal and `before ku`{.Agda} puts `u` ahead of `v`. To use this order inside the constructible universe we need a set `R` of that universe such that the ordered pair of `u` and `v` belongs to `R` exactly when `u ≺ˡ v`{.Agda}. Two ingredients produce it. A formula of the language of sets, read in the constructible universe, expresses the relation. Separation then cuts out of a set containing all pairs of limit-stage elements those pairs that satisfy the formula. The part of the formula that compares two elements of one finite stage is a parameter. This section fixes the setting in which formulas are read.
+Two elements `u` and `v` of `Limit`{.Agda}, the type of the elements of `Lset ω`{.Agda}, are related by `u ≺ˡ v`{.Agda}, the strict relation of `limitOrder`{.Agda}, when their first-appearance stages `ku` and `kv`, the indices of the first finite stages in which they appear, satisfy `ku < kv`{.Agda}, or are equal and `before ku`{.Agda} puts `u` ahead of `v`. To use this order inside the constructible universe we need a set `R` of that universe such that the ordered pair of `u` and `v` belongs to `R` exactly when `u ≺ˡ v`{.Agda}. Two ingredients produce it. A formula of the language of sets, read in the constructible universe, expresses the relation. Separation then cuts out of a set containing all pairs of limit-stage elements those pairs that satisfy the formula. The part of the formula that compares two elements of one finite stage is a parameter. This section fixes the setting in which formulas are read.
 
 Formulas are interpreted over the carrier `S`{.Agda} of the constructible universe, whose elements are sets of the hierarchy paired with a proof that they are constructible. For two elements, `x ∈ˢ y`{.Agda} is the truth value that `x` belongs to `y`. For sets of the hierarchy, `x ∈ᵗ y`{.Agda} is the type underlying their membership. The opened module `Connectives`{.Agda} supplies the connectives of null propositions, of which the separation property below uses conjunction.
 <!--zh-->
 ## 待描述的序
 
-`Limit`{.Agda} 是 `Lset ω`{.Agda} 的全部元素的类型。它的两个元素 `u` 与 `v` 由 `limitOrder`{.Agda} 的严格关系 `u ≺ˡ v`{.Agda} 联系起来，当它们的层次 `ku` 与 `kv` (即各自首次出现的有限层的指标) 满足 `ku < kv`{.Agda}，或者两个层次相等且 `before ku`{.Agda} 把 `u` 排在 `v` 之前时。要在可构造宇宙内部使用这条序，需要该宇宙中的一个集合 `R`，使得 `u` 与 `v` 的有序对属于 `R`，当且仅当 `u ≺ˡ v`{.Agda}。有两个要素可以产生它。第一，集合论语言的一条公式，在可构造宇宙中解释，表达这个关系。第二，分离从一个包含极限层元素所有有序对的集合中，截出满足该公式的那些有序对。公式中比较同一有限层两个元素的部分是参数。本节固定读公式时所处的环境。
+`Limit`{.Agda} 是 `Lset ω`{.Agda} 的全部元素的类型。它的两个元素 `u` 与 `v` 由 `limitOrder`{.Agda} 的严格关系 `u ≺ˡ v`{.Agda} 联系起来，当它们的首现层 `ku` 与 `kv` (即各自首次出现的有限层的指标) 满足 `ku < kv`{.Agda}，或者两个首现层相等且 `before ku`{.Agda} 把 `u` 排在 `v` 之前时。要在可构造宇宙内部使用这条序，需要该宇宙中的一个集合 `R`，使得 `u` 与 `v` 的有序对属于 `R`，当且仅当 `u ≺ˡ v`{.Agda}。有两个要素可以产生它。第一，集合论语言的一条公式，在可构造宇宙中解释，表达这个关系。第二，分离从一个包含极限层元素所有有序对的集合中，截出满足该公式的那些有序对。公式中比较同一有限层两个元素的部分是参数。本节固定读公式时所处的环境。
 
-公式在可构造宇宙的载体 `S`{.Agda} 上解释，它的元素是层级中的集合，并附带它们可构造的证明。对两个元素，`x ∈ˢ y`{.Agda} 是「`x` 属于 `y`」这一真值。对层级中的集合，`x ∈ᵗ y`{.Agda} 是它们的成员关系所对应的底层类型。打开的模块 `Connectives`{.Agda} 提供零化命题的联结词，下面的分离性质用到其中的合取。
+公式在可构造宇宙的载体 `S`{.Agda} 上解释，它的元素是[层级]{.term-ref #hierarchy}中的集合，并附带它们可构造的证明。对两个元素，`x ∈ˢ y`{.Agda} 是「`x` 属于 `y`」这一真值。对[层级]{.term-ref #hierarchy}中的集合，`x ∈ᵗ y`{.Agda} 是它们的成员关系所对应的底层类型。打开的模块 `Connectives`{.Agda} 提供零化命题的联结词，下面的分离性质用到其中的合取。
 <!--ja-->
 ## 記述すべき順序
 
@@ -85,9 +85,9 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-Levels are natural numbers, and two levels are compared with the strict order `_<_`{.Agda}. Its trichotomy `_≟_`{.Agda} decides, for any two numbers, which of the three cases holds. The qualified import names the three cases `NatOrder.lt`, `NatOrder.eq` and `NatOrder.gt`.
+First-appearance stages are natural numbers, and two first-appearance stages are compared with the strict order `_<_`{.Agda}. Its trichotomy `_≟_`{.Agda} decides, for any two numbers, which of the three cases holds. The qualified import names the three cases `NatOrder.lt`, `NatOrder.eq` and `NatOrder.gt`.
 <!--zh-->
-层次是自然数，两个层次用严格序 `_<_`{.Agda} 比较。它的三分律 `_≟_`{.Agda} 对任意两个数判定三种情形中的哪一种成立。带限定名的导入把这三种情形命名为 `NatOrder.lt`、`NatOrder.eq` 与 `NatOrder.gt`。
+首现层是自然数，两个首现层用严格序 `_<_`{.Agda} 比较。它的三分律 `_≟_`{.Agda} 对任意两个数判定三种情形中的哪一种成立。带限定名的导入把这三种情形命名为 `NatOrder.lt`、`NatOrder.eq` 与 `NatOrder.gt`。
 <!--ja-->
 水準は自然数であり、二つの水準は狭義の順序 `_<_`{.Agda} で比べる。その三分律 `_≟_`{.Agda} は、任意の二つの数について三つの場合のどれが成り立つかを判定する。修飾名つきのインポートは、この三つの場合を `NatOrder.lt`、`NatOrder.eq`、`NatOrder.gt` と名づける。
 <!--/-->
@@ -100,7 +100,7 @@ import Cubical.Data.Nat.Order as NatOrder
 <!--en-->
 The satisfaction relation of the constructible universe comes from the module `AbsL`{.Agda}. It restricts the structure `𝒮ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership (`isL-trans`{.Agda}), and we write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
 <!--zh-->
-可构造宇宙的满足关系来自模块 `AbsL`{.Agda}。它把层级的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在层级中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
+可构造宇宙的满足关系来自模块 `AbsL`{.Agda}。它把[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在[层级]{.term-ref #hierarchy}中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
 <!--ja-->
 構成可能宇宙の充足関係はモジュール `AbsL`{.Agda} から来る。それは階層の構造 `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている (`isL-trans`{.Agda})。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
 <!--/-->
@@ -111,9 +111,9 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
-From now on `u ≺ˡ v`{.Agda} abbreviates the strict relation of `limitOrder`{.Agda}. Being a sheaf existential over the levels of `u` and `v` and the two cases for them, it is a null proposition.
+From now on `u ≺ˡ v`{.Agda} abbreviates the strict relation of `limitOrder`{.Agda}. Being a sheaf existential over the first-appearance stages of `u` and `v` and the two cases for them, it is a null proposition.
 <!--zh-->
-此后 `u ≺ˡ v`{.Agda} 缩写 `limitOrder`{.Agda} 的严格关系。它是对 `u` 与 `v` 的层次及其两种情形的层化存在量化，因而是零化命题。
+此后 `u ≺ˡ v`{.Agda} 缩写 `limitOrder`{.Agda} 的严格关系。它是对 `u` 与 `v` 的首现层及其两种情形的层化存在量化，因而是零化命题。
 <!--ja-->
 以後、`u ≺ˡ v`{.Agda} は `limitOrder`{.Agda} の狭義の関係を表す。それは `u` と `v` の水準と二つの場合についての層化存在量化であり、したがって零化命題である。
 <!--/-->
@@ -183,7 +183,7 @@ opaque
 <!--zh-->
 **构造** (`memS`{.Agda} `memS-fst`{.Agda})
 
-- `memS`{.Agda} 取 `S`{.Agda} 的元素 `A`、层级中的集合 `z`，以及 `z` 属于 `A` 的[底层]{.gloss}集合的证明 `h`，把 `z` 作为 `S`{.Agda} 的元素返回。它的可构造性由 `isL-trans`{.Agda} 从 `A` 继承。
+- `memS`{.Agda} 取 `S`{.Agda} 的元素 `A`、[层级]{.term-ref #hierarchy}中的集合 `z`，以及 `z` 属于 `A` 的[底层]{.gloss}集合的证明 `h`，把 `z` 作为 `S`{.Agda} 的元素返回。它的可构造性由 `isL-trans`{.Agda} 从 `A` 继承。
 - `memS-fst`{.Agda} 说 `memS A z h`{.Agda} 的[底层]{.gloss}集合是 `z`。
 <!--ja-->
 **構成** (`memS`{.Agda} `memS-fst`{.Agda})
@@ -209,7 +209,7 @@ opaque
 **构造** (`prS`{.Agda} `prS-fst`{.Agda})
 
 - `prS`{.Agda} 是 `S`{.Agda} 的两个元素的有序对，由 `prʟ`{.Agda} 在可构造宇宙内部构造。
-- `prS-fst`{.Agda} 说 `prS a b`{.Agda} 的[底层]{.gloss}集合是层级中的有序对 `pr (a .fst) (b .fst)`{.Agda}。
+- `prS-fst`{.Agda} 说 `prS a b`{.Agda} 的[底层]{.gloss}集合是[层级]{.term-ref #hierarchy}中的有序对 `pr (a .fst) (b .fst)`{.Agda}。
 <!--ja-->
 **構成** (`prS`{.Agda} `prS-fst`{.Agda})
 
@@ -255,9 +255,9 @@ The formula `LsetGraphAt`{.Agda} describes the stages of the hierarchy: in an en
 
 **Lemma** (`towerGraph`{.Agda}) Let `δ` be an environment and `i` a position whose entry has underlying set `# j`{.Agda}. Then, in the environment that puts `towerS j`{.Agda} in front of `δ`, the formula `LsetGraphAt zero (suc i)`{.Agda} holds: the new entry, at position `zero`{.Agda}, is the stage indexed by the old entry at `i`, which has moved to position `suc i`{.Agda}.
 <!--zh-->
-公式 `LsetGraphAt`{.Agda} 描述层级的各层：在环境中，`LsetGraphAt w b`{.Agda} 说位置 `w` 处的项是以位置 `b` 处的项为索引的层。下面的引理说明 `towerS j`{.Agda} 正是这样的项。
+公式 `LsetGraphAt`{.Agda} 描述[层级]{.term-ref #hierarchy}的各[层]{.term-ref #stage}：在环境中，`LsetGraphAt w b`{.Agda} 说位置 `w` 处的项是以位置 `b` 处的项为索引的[层]{.term-ref #stage}。下面的引理说明 `towerS j`{.Agda} 正是这样的项。
 
-**引理** (`towerGraph`{.Agda}) 设 `δ` 是环境，`i` 是一个位置，其处的项的[底层]{.gloss}集合是 `# j`{.Agda}。则在把 `towerS j`{.Agda} 放在 `δ` 前面所得的环境中，公式 `LsetGraphAt zero (suc i)`{.Agda} 成立：位置 `zero`{.Agda} 处的新项，是以原来 `i` 处的项为索引的层，而那一项已移到位置 `suc i`{.Agda}。
+**引理** (`towerGraph`{.Agda}) 设 `δ` 是环境，`i` 是一个位置，其处的项的[底层]{.gloss}集合是 `# j`{.Agda}。则在把 `towerS j`{.Agda} 放在 `δ` 前面所得的环境中，公式 `LsetGraphAt zero (suc i)`{.Agda} 成立：位置 `zero`{.Agda} 处的新项，是以原来 `i` 处的项为索引的[层]{.term-ref #stage}，而那一项已移到位置 `suc i`{.Agda}。
 <!--ja-->
 論理式 `LsetGraphAt`{.Agda} は階層の各段階を記述する。環境の中で、`LsetGraphAt w b`{.Agda} は、位置 `w` の項目が位置 `b` の項目を添字とする段階であることを述べる。次の補題は、`towerS j`{.Agda} がそのような項目であることを示す。
 
@@ -272,7 +272,7 @@ towerGraph : ∀ {n} (j : ℕ) (δ : Vec S n) (i : Fin n) → (lookup i δ) .fst
 <!--en-->
 **Proof** The lemma `Lset-defines`{.Agda} says that a value which is the stage at an ordinal index satisfies the tower graph, so it remains to supply its two premises. The index must be an ordinal, which is `numeral-ord j`{.Agda} transported along the equation `q` that identifies the entry at `i` with `# j`{.Agda}. The value must equal the stage at that index, which is `towerS-fst j`{.Agda} followed by `Lset`{.Agda} applied to the reversed `q`.
 <!--zh-->
-**证明** 引理 `Lset-defines`{.Agda} 说，作为序数索引处的层的取值满足塔的图，所以只需提供它的两个前提。索引必须是序数，这就是沿等式 `q` 搬运的 `numeral-ord j`{.Agda}，`q` 把 `i` 处的项与 `# j`{.Agda} 等同起来。取值必须等于该索引处的层，这就是 `towerS-fst j`{.Agda}，再接上对反向的 `q` 作用 `Lset`{.Agda}。
+**证明** 引理 `Lset-defines`{.Agda} 说，作为序数索引处的[层]{.term-ref #stage}的取值满足塔的图，所以只需提供它的两个前提。索引必须是序数，这就是沿等式 `q` 搬运的 `numeral-ord j`{.Agda}，`q` 把 `i` 处的项与 `# j`{.Agda} 等同起来。取值必须等于该索引处的[层]{.term-ref #stage}，这就是 `towerS-fst j`{.Agda}，再接上对反向的 `q` 作用 `Lset`{.Agda}。
 <!--ja-->
 **証明** 補題 `Lset-defines`{.Agda} は、順序数の添字での段階である値が塔のグラフを満たすことを述べるので、その二つの前提を与えればよい。添字は順序数でなければならず、これは `i` の項目を `# j`{.Agda} と同一視する等式 `q` に沿って運んだ `numeral-ord j`{.Agda} である。値はその添字での段階に等しくなければならず、これは `towerS-fst j`{.Agda} に、逆向きの `q` に `Lset`{.Agda} を作用させたものを続けたものである。
 <!--/-->
@@ -284,17 +284,17 @@ towerGraph j δ i q = Lset-defines zero (suc i) (towerS j ∷ δ)
 ```
 
 <!--en-->
-## The level of an element, said inside
+## The first-appearance stage of an element, said inside
 
-The order of the limit stage compares two elements first by their levels, so the level of an element, the first finite stage in which it appears, is the first thing to be said inside. The relation `IsLevel a k`{.Agda} states this outside the universe, and a formula has to state it about entries of an environment. The formula `LevelAt b x`{.Agda} says that the entry at position `b` is the level of the entry at position `x`. Its correctness is proved for an element `a` of `Limit`{.Agda} whose level is `k`: the formula holds when `b` is `# k`{.Agda} and `x` is `a`, and whenever the formula holds with `x` equal to `a`, the entry at `b` is `# k`{.Agda}.
+The order of the limit stage compares two elements first by their first-appearance stages, so the first-appearance stage of an element, the index of the first finite stage in which it appears, is the first thing to be said inside. The relation `IsLevel a k`{.Agda} states this outside the universe, and a formula has to state it about entries of an environment. The formula `LevelAt b x`{.Agda} says that the entry at position `b` is the first-appearance stage of the entry at position `x`. Its correctness is proved for an element `a` of `Limit`{.Agda} whose first-appearance stage is `k`: the formula holds when `b` is `# k`{.Agda} and `x` is `a`, and whenever the formula holds with `x` equal to `a`, the entry at `b` is `# k`{.Agda}.
 
 **Definition** (`LevelAt`{.Agda}) The formula `LevelAt b x`{.Agda} is a conjunction of three clauses. The first says that the entry at `b` belongs to `ω`, so that it is a numeral. The second says that some stage is indexed by that entry and has the entry at `x` as an element. The existential quantifier adds a new entry at position `zero`{.Agda}, which moves the old positions to `suc b` and `suc x`, and the new entry is required to satisfy `LsetGraphAt zero (suc b)`{.Agda}, that is, to be the stage indexed by `b`.
 <!--zh-->
-## 在内部说出元素的层次
+## 在内部说出元素的首现层
 
-极限层的序先按层次比较两个元素，所以首先要在内部说出元素的层次，即它首次出现的有限层。关系 `IsLevel a k`{.Agda} 在宇宙之外陈述这一点，而公式必须就环境的项来陈述它。公式 `LevelAt b x`{.Agda} 说位置 `b` 处的项是位置 `x` 处的项的层次。它的正确性是对 `Limit`{.Agda} 的元素 `a` 证明的，设其层次为 `k`：当 `b` 是 `# k`{.Agda} 且 `x` 是 `a` 时公式成立；而只要公式在 `x` 等于 `a` 时成立，`b` 处的项就是 `# k`{.Agda}。
+极限层的序先按首现层比较两个元素，所以首先要在内部说出元素的首现层，即它首次出现的有限层的层索引。关系 `IsLevel a k`{.Agda} 在宇宙之外陈述这一点，而公式必须就环境的项来陈述它。公式 `LevelAt b x`{.Agda} 说位置 `b` 处的项是位置 `x` 处的项的首现层。它的正确性是对 `Limit`{.Agda} 的元素 `a` 证明的，设其首现层为 `k`：当 `b` 是 `# k`{.Agda} 且 `x` 是 `a` 时公式成立；而只要公式在 `x` 等于 `a` 时成立，`b` 处的项就是 `# k`{.Agda}。
 
-**定义** (`LevelAt`{.Agda}) 公式 `LevelAt b x`{.Agda} 是三个子句的合取。第一个子句说 `b` 处的项属于 `ω`，所以它是数码。第二个子句说有某个层以该项为索引，并以 `x` 处的项为元素。存在量词在位置 `zero`{.Agda} 加入一个新项，把旧位置移到 `suc b` 与 `suc x`，而新项被要求满足 `LsetGraphAt zero (suc b)`{.Agda}，也就是说它是以 `b` 为索引的层。
+**定义** (`LevelAt`{.Agda}) 公式 `LevelAt b x`{.Agda} 是三个子句的合取。第一个子句说 `b` 处的项属于 `ω`，所以它是数码。第二个子句说有某个[层]{.term-ref #stage}以该项为索引，并以 `x` 处的项为元素。存在量词在位置 `zero`{.Agda} 加入一个新项，把旧位置移到 `suc b` 与 `suc x`，而新项被要求满足 `LsetGraphAt zero (suc b)`{.Agda}，也就是说它是以 `b` 为索引的[层]{.term-ref #stage}。
 <!--ja-->
 ## 要素の水準を内部で述べる
 
@@ -313,7 +313,7 @@ LevelAt b x =
 <!--en-->
 The third clause says that no smaller index suffices. The bounded quantifier runs over the elements `u` of the entry at `b`, which for the numeral `# k`{.Agda} are the smaller numerals. Under it a universal quantifier ranges over a candidate stage `c`. If `c` is the stage indexed by `u`, written `LsetGraphAt zero (suc zero)`{.Agda} because `u` sits one position behind `c`, then the entry at `x` is not an element of `c`. Two new entries have been added, so the position of `x` is `sh2 x`{.Agda}.
 <!--zh-->
-第三个子句说更小的索引都不够。有界量词遍历 `b` 处的项的元素 `u`；对数码 `# k`{.Agda}，这些元素就是更小的数码。在它之下，一个全称量词遍历候选的层 `c`。如果 `c` 是以 `u` 为索引的层，写作 `LsetGraphAt zero (suc zero)`{.Agda}，这是因为 `u` 在 `c` 之后一个位置，那么 `x` 处的项就不是 `c` 的元素。此时已经加入了两个新项，所以 `x` 的位置是 `sh2 x`{.Agda}。
+第三个子句说更小的索引都不够。有界量词遍历 `b` 处的项的元素 `u`；对数码 `# k`{.Agda}，这些元素就是更小的数码。在它之下，一个全称量词遍历候选的[层]{.term-ref #stage} `c`。如果 `c` 是以 `u` 为索引的[层]{.term-ref #stage}，写作 `LsetGraphAt zero (suc zero)`{.Agda}，这是因为 `u` 在 `c` 之后一个位置，那么 `x` 处的项就不是 `c` 的元素。此时已经加入了两个新项，所以 `x` 的位置是 `sh2 x`{.Agda}。
 <!--ja-->
 第三の節は、より小さい添字では足りないことを述べる。有界量化子は `b` の項目の要素 `u` を走り、数項 `# k`{.Agda} についてそれらはより小さい数項である。その下で、全称量化子が候補となる段階 `c` を走る。`c` が `u` を添字とする段階であるとき、これは `u` が `c` の一つ後ろの位置にあるので `LsetGraphAt zero (suc zero)`{.Agda} と書かれるが、`x` の項目は `c` の要素ではない。新しい項目が二つ加わっているので、`x` の位置は `sh2 x`{.Agda} である。
 <!--/-->
@@ -324,9 +324,9 @@ The third clause says that no smaller index suffices. The bounded quantifier run
 ```
 
 <!--en-->
-The module `Level`{.Agda} fixes an element `a` of `Limit`{.Agda}, a numeral `k`, and a proof `lk` that `k` is the level of `a`. The proof has two components: `a` belongs to the stage `Lset (# k)`{.Agda}, and `a` belongs to no stage `Lset (# m)`{.Agda} with `m < k`.
+The module `Level`{.Agda} fixes an element `a` of `Limit`{.Agda}, a numeral `k`, and a proof `lk` that `k` is the first-appearance stage of `a`. The proof has two components: `a` belongs to the stage `Lset (# k)`{.Agda}, and `a` belongs to no stage `Lset (# m)`{.Agda} with `m < k`.
 <!--zh-->
-模块 `Level`{.Agda} 固定 `Limit`{.Agda} 的元素 `a`、数码 `k`，以及 `k` 是 `a` 的层次的证明 `lk`。这个证明有两个分量：`a` 属于层 `Lset (# k)`{.Agda}，并且对 `m < k`，`a` 不属于任何层 `Lset (# m)`{.Agda}。
+模块 `Level`{.Agda} 固定 `Limit`{.Agda} 的元素 `a`、数码 `k`，以及 `k` 是 `a` 的首现层的证明 `lk`。这个证明有两个分量：`a` 属于[层]{.term-ref #stage} `Lset (# k)`{.Agda}，并且对 `m < k`，`a` 不属于任何[层]{.term-ref #stage} `Lset (# m)`{.Agda}。
 <!--ja-->
 モジュール `Level`{.Agda} は、`Limit`{.Agda} の要素 `a`、数項 `k`、および `k` が `a` の水準であるという証明 `lk` を固定する。証明は二つの成分をもつ。`a` は段階 `Lset (# k)`{.Agda} に属し、`m < k` であるどの段階 `Lset (# m)`{.Agda} にも `a` は属さない。
 <!--/-->
@@ -342,7 +342,7 @@ module Level (a : Limit) (k : ℕ) (lk : IsLevel a k) where
 <!--en-->
 The two components of `lk` are used under their own names. The name `aIn`{.Agda} is the membership of `a` in `Lset (# k)`{.Agda}, and `aMin`{.Agda} turns a membership of `a` in a stage `Lset (# m)`{.Agda} with `m < k` into a contradiction.
 <!--zh-->
-`lk` 的两个分量以各自的名字使用。名字 `aIn`{.Agda} 是 `a` 属于 `Lset (# k)`{.Agda}，而 `aMin`{.Agda} 把 `a` 属于某个层 `Lset (# m)`{.Agda} (其中 `m < k`) 化为矛盾。
+`lk` 的两个分量以各自的名字使用。名字 `aIn`{.Agda} 是 `a` 属于 `Lset (# k)`{.Agda}，而 `aMin`{.Agda} 把 `a` 属于某个[层]{.term-ref #stage} `Lset (# m)`{.Agda} (其中 `m < k`) 化为矛盾。
 <!--ja-->
 `lk` の二つの成分は、それぞれの名前で使われる。名前 `aIn`{.Agda} は `a` が `Lset (# k)`{.Agda} に属することであり、`aMin`{.Agda} は、`a` が `m < k` である段階 `Lset (# m)`{.Agda} に属することを矛盾にする。
 <!--/-->
@@ -373,9 +373,9 @@ Both correctness statements are proved at arbitrary positions `b` and `x` of an 
 <div class="submodule-fold-content">
 
 <!--en-->
-In the proof that the formula yields the level, the existential clause supplies a witness: a stage `c` for which the graph formula holds at `b`, together with the membership of the entry at `x` in `c`. The private type `Body`{.Agda} names this pair of data before it is hidden under the sheaf existential.
+In the proof that the formula yields the first-appearance stage, the existential clause supplies a witness: a stage `c` for which the graph formula holds at `b`, together with the membership of the entry at `x` in `c`. The private type `Body`{.Agda} names this pair of data before it is hidden under the sheaf existential.
 <!--zh-->
-在由公式推出层次的证明中，存在子句提供一个见证：一个层 `c`，图公式在 `b` 处对它成立，并且 `x` 处的项属于 `c`。私有类型 `Body`{.Agda} 在这对数据被藏进层化存在量化之前给它命名。
+在由公式推出首现层的证明中，存在子句提供一个见证：一个[层]{.term-ref #stage} `c`，图公式在 `b` 处对它成立，并且 `x` 处的项属于 `c`。私有类型 `Body`{.Agda} 在这对数据被藏进层化存在量化之前给它命名。
 <!--ja-->
 論理式から水準を導く証明では、存在の節が証人を与える。それは、グラフの論理式が `b` で成り立つ段階 `c` と、`x` の項目の `c` への所属の組である。私的な型 `Body`{.Agda} は、この二つのデータが層化存在量化の下に隠される前に、それに名前を与える。
 <!--/-->
@@ -429,7 +429,7 @@ The first clause holds because every numeral belongs to `ω`, by `#∈ω`{.Agda}
 <!--en-->
 For the second clause the witness is the finite stage `towerS k`{.Agda}. The lemma `towerGraph`{.Agda} and the equation `qb` show that it is the stage indexed by the entry at `b`, so only its membership claim `hm` remains.
 <!--zh-->
-对第二个子句，见证取有限层 `towerS k`{.Agda}。引理 `towerGraph`{.Agda} 与等式 `qb` 说明它是以 `b` 处的项为索引的层，所以只剩下它的成员关系断言 `hm`。
+对第二个子句，见证取有限层 `towerS k`{.Agda}。引理 `towerGraph`{.Agda} 与等式 `qb` 说明它是以 `b` 处的项为索引的[层]{.term-ref #stage}，所以只剩下它的成员关系断言 `hm`。
 <!--ja-->
 第二の節の証人は有限段階 `towerS k`{.Agda} である。補題 `towerGraph`{.Agda} と等式 `qb` により、それが `b` の項目を添字とする段階であることが分かり、残るのは所属の主張 `hm` だけである。
 <!--/-->
@@ -443,7 +443,7 @@ For the second clause the witness is the finite stage `towerS k`{.Agda}. The lem
 <!--en-->
 The entry at `x` is `a` by `qx`, and `aIn`{.Agda} puts `a` in `Lset (# k)`{.Agda}. The equation `towerS-fst k`{.Agda} identifies this stage with the underlying set of `towerS k`{.Agda}, which gives the required membership.
 <!--zh-->
-`x` 处的项由 `qx` 是 `a`，而 `aIn`{.Agda} 把 `a` 放入 `Lset (# k)`{.Agda}。等式 `towerS-fst k`{.Agda} 把这个层与 `towerS k`{.Agda} 的[底层]{.gloss}集合等同起来，由此得到所需的成员关系。
+`x` 处的项由 `qx` 是 `a`，而 `aIn`{.Agda} 把 `a` 放入 `Lset (# k)`{.Agda}。等式 `towerS-fst k`{.Agda} 把这个[层]{.term-ref #stage}与 `towerS k`{.Agda} 的[底层]{.gloss}集合等同起来，由此得到所需的成员关系。
 <!--ja-->
 `x` の項目は `qx` により `a` であり、`aIn`{.Agda} が `a` を `Lset (# k)`{.Agda} に入れる。等式 `towerS-fst k`{.Agda} がこの段階を `towerS k`{.Agda} の基礎集合と同一視し、求める所属が得られる。
 <!--/-->
@@ -457,7 +457,7 @@ The entry at `x` is `a` by `qx`, and `aIn`{.Agda} puts `a` in `Lset (# k)`{.Agda
 <!--en-->
 The third clause is a universal statement followed by a negation, so we are given an element `u` of the entry at `b` with the membership `u∈`, a candidate stage `c` with the proof `hg` that it is the stage indexed by `u`, and the membership `hmem` of the entry at `x` in `c`. We must reach a falsity, which the formula carries as a lifted empty type. Since the entry at `b` is `# k`{.Agda}, the element `u` belongs to `# k`{.Agda}, and `∈#-elim`{.Agda} turns this into a sheaf existential: `u` is `# m` for some `m < k`. The goal is the empty type, so `absurd♯`{.Agda} reduces the problem to refuting each such witness by the function `step`.
 <!--zh-->
-第三个子句是全称命题后接否定，所以我们得到 `b` 处的项的一个元素 `u` 及其成员关系 `u∈`，一个候选的层 `c` 及其为以 `u` 为索引的层的证明 `hg`，以及 `x` 处的项属于 `c` 的 `hmem`。我们必须推出假，公式把假表示为提升的空类型。由于 `b` 处的项是 `# k`{.Agda}，元素 `u` 属于 `# k`{.Agda}，`∈#-elim`{.Agda} 把它化为层化存在量化：对某个 `m < k`，`u` 是 `# m`。目标是空类型，所以 `absurd♯`{.Agda} 把问题化为用函数 `step` 反驳每个这样的见证。
+第三个子句是全称命题后接否定，所以我们得到 `b` 处的项的一个元素 `u` 及其成员关系 `u∈`，一个候选的[层]{.term-ref #stage} `c` 及其为以 `u` 为索引的[层]{.term-ref #stage}的证明 `hg`，以及 `x` 处的项属于 `c` 的 `hmem`。我们必须推出假，公式把假表示为提升的空类型。由于 `b` 处的项是 `# k`{.Agda}，元素 `u` 属于 `# k`{.Agda}，`∈#-elim`{.Agda} 把它化为层化存在量化：对某个 `m < k`，`u` 是 `# m`。目标是空类型，所以 `absurd♯`{.Agda} 把问题化为用函数 `step` 反驳每个这样的见证。
 <!--ja-->
 第三の節は全称の主張に否定が続くので、`b` の項目の要素 `u` とその所属 `u∈`、`u` を添字とする段階であることの証明 `hg` をもつ候補の段階 `c`、および `x` の項目が `c` に属するという `hmem` が与えられる。論理式は偽を持ち上げた空型として表すので、偽を導かなければならない。`b` の項目は `# k`{.Agda} なので、要素 `u` は `# k`{.Agda} に属し、`∈#-elim`{.Agda} はこれを層化存在量化にする。ある `m < k` について `u` は `# m` である。目標は空型なので、`absurd♯`{.Agda} は問題を、そのような各証人を関数 `step` で反駁することに帰着させる。
 <!--/-->
@@ -473,7 +473,7 @@ The third clause is a universal statement followed by a negation, so we are give
 <!--en-->
 Fix such an `m` with `m < k` and `qu : u .fst ≡ # m`{.Agda}. It is enough to put `a` in the stage `Lset (# m)`{.Agda}, because `aMin`{.Agda} forbids that.
 <!--zh-->
-取这样的 `m`，使 `m < k` 且 `qu : u .fst ≡ # m`{.Agda}。只要把 `a` 放入层 `Lset (# m)`{.Agda} 即可，因为 `aMin`{.Agda} 禁止这一点。
+取这样的 `m`，使 `m < k` 且 `qu : u .fst ≡ # m`{.Agda}。只要把 `a` 放入[层]{.term-ref #stage} `Lset (# m)`{.Agda} 即可，因为 `aMin`{.Agda} 禁止这一点。
 <!--ja-->
 `m < k` かつ `qu : u .fst ≡ # m`{.Agda} であるような `m` を取る。`a` を段階 `Lset (# m)`{.Agda} に入れれば十分である。`aMin`{.Agda} がそれを禁じるからである。
 <!--/-->
@@ -487,7 +487,7 @@ Fix such an `m` with `m < k` and `qu : u .fst ≡ # m`{.Agda}. It is enough to p
 <!--en-->
 The proof `hg` determines the candidate: by `Lset-only`{.Agda}, applied to the proof that `# m`{.Agda} is an ordinal transported along `qu`, the set `c` equals the stage `Lset (u .fst)`{.Agda}.
 <!--zh-->
-证明 `hg` 决定了候选者：对沿 `qu` 搬运的 `# m`{.Agda} 为序数的证明应用 `Lset-only`{.Agda}，集合 `c` 等于层 `Lset (u .fst)`{.Agda}。
+证明 `hg` 决定了候选者：对沿 `qu` 搬运的 `# m`{.Agda} 为序数的证明应用 `Lset-only`{.Agda}，集合 `c` 等于[层]{.term-ref #stage} `Lset (u .fst)`{.Agda}。
 <!--ja-->
 証明 `hg` が候補を定める。`qu` に沿って運んだ `# m`{.Agda} が順序数である証明に `Lset-only`{.Agda} を適用すると、集合 `c` は段階 `Lset (u .fst)`{.Agda} に等しい。
 <!--/-->
@@ -529,7 +529,7 @@ Now the membership `hmem` is transported along three equations. First `qc` place
 <!--en-->
 **Proof** Split the hypothesis into its three clauses `hω`, `hex` and `hmin`. The first clause gives a numeral index only as a sheaf existential: `ω→ hω`{.Agda} says that the entry at `b` is `# j` for some `j`. The goal is an equality in the hierarchy, which is a null proposition, so `recPath`{.Agda} lets us use such a `j`. The function `named` shows `j ≡ k`; for this we exclude the cases `k < j` and `j < k` and conclude by trichotomy.
 <!--zh-->
-**证明** 把假设拆成三个子句 `hω`、`hex`、`hmin`。第一个子句只以层化存在量化的形式给出数码索引：`ω→ hω`{.Agda} 说 `b` 处的项对某个 `j` 是 `# j`。目标是层级中的等式，它是零化命题，所以 `recPath`{.Agda} 允许我们使用这样的 `j`。函数 `named` 证明 `j ≡ k`；为此排除 `k < j` 与 `j < k` 两种情形，再由三分律得出结论。
+**证明** 把假设拆成三个子句 `hω`、`hex`、`hmin`。第一个子句只以层化存在量化的形式给出数码索引：`ω→ hω`{.Agda} 说 `b` 处的项对某个 `j` 是 `# j`。目标是[层级]{.term-ref #hierarchy}中的等式，它是零化命题，所以 `recPath`{.Agda} 允许我们使用这样的 `j`。函数 `named` 证明 `j ≡ k`；为此排除 `k < j` 与 `j < k` 两种情形，再由三分律得出结论。
 <!--ja-->
 **証明** 仮定を三つの節 `hω`、`hex`、`hmin` に分ける。第一の節は数項の添字を層化存在量化としてのみ与える。`ω→ hω`{.Agda} は、`b` の項目がある `j` について `# j` であることを述べる。目標は階層の中の等式であり、これは零化命題なので、`recPath`{.Agda} によりそのような `j` を使える。関数 `named` は `j ≡ k` を示す。そのために `k < j` と `j < k` の場合を除き、三分律で結論する。
 <!--/-->
@@ -558,7 +558,7 @@ First the index cannot lie above `k`. Suppose the entry at `b` is `# m`{.Agda} w
 <!--en-->
 The candidate stage is `towerS k`{.Agda}. The lemma `towerGraph`{.Agda}, applied in the environment extended by `numS k`{.Agda} and using `numS-fst k`{.Agda}, shows that it is the stage indexed by `numS k`{.Agda}.
 <!--zh-->
-候选的层是 `towerS k`{.Agda}。在以 `numS k`{.Agda} 扩张的环境中应用引理 `towerGraph`{.Agda}，并使用 `numS-fst k`{.Agda}，可知它是以 `numS k`{.Agda} 为索引的层。
+候选的[层]{.term-ref #stage}是 `towerS k`{.Agda}。在以 `numS k`{.Agda} 扩张的环境中应用引理 `towerGraph`{.Agda}，并使用 `numS-fst k`{.Agda}，可知它是以 `numS k`{.Agda} 为索引的[层]{.term-ref #stage}。
 <!--ja-->
 候補の段階は `towerS k`{.Agda} である。`numS k`{.Agda} で拡張した環境で補題 `towerGraph`{.Agda} を適用し、`numS-fst k`{.Agda} を使うと、それが `numS k`{.Agda} を添字とする段階であることが分かる。
 <!--/-->
@@ -597,7 +597,7 @@ Next the index cannot lie below `k`. Suppose the entry at `b` is `# m`{.Agda} wi
 <!--en-->
 A witness consists of a stage `c`, a proof `hg` that `c` is the stage indexed by the entry at `b`, and the membership `hmem` of the entry at `x` in `c`. It suffices to put `a` in the stage `Lset (# m)`{.Agda}, which `aMin`{.Agda} forbids.
 <!--zh-->
-一个见证由层 `c`、`c` 是以 `b` 处的项为索引的层的证明 `hg`，以及 `x` 处的项属于 `c` 的 `hmem` 组成。只要把 `a` 放入层 `Lset (# m)`{.Agda} 即可，而 `aMin`{.Agda} 禁止这一点。
+一个见证由[层]{.term-ref #stage} `c`、`c` 是以 `b` 处的项为索引的[层]{.term-ref #stage}的证明 `hg`，以及 `x` 处的项属于 `c` 的 `hmem` 组成。只要把 `a` 放入[层]{.term-ref #stage} `Lset (# m)`{.Agda} 即可，而 `aMin`{.Agda} 禁止这一点。
 <!--ja-->
 証人は、段階 `c`、`c` が `b` の項目を添字とする段階であるという証明 `hg`、および `x` の項目が `c` に属するという `hmem` からなる。`a` を段階 `Lset (# m)`{.Agda} に入れれば十分であり、`aMin`{.Agda} がそれを禁じる。
 <!--/-->
@@ -611,7 +611,7 @@ A witness consists of a stage `c`, a proof `hg` that `c` is the stage indexed by
 <!--en-->
 By `Lset-only`{.Agda}, applied to the proof that `# m`{.Agda} is an ordinal transported along `qb`, the set `c` is the stage indexed by the entry at `b`, and `cong Lset qb`{.Agda} rewrites that stage to `Lset (# m)`{.Agda}.
 <!--zh-->
-对沿 `qb` 搬运的 `# m`{.Agda} 为序数的证明应用 `Lset-only`{.Agda}，集合 `c` 是以 `b` 处的项为索引的层，再由 `cong Lset qb`{.Agda} 把这个层改写成 `Lset (# m)`{.Agda}。
+对沿 `qb` 搬运的 `# m`{.Agda} 为序数的证明应用 `Lset-only`{.Agda}，集合 `c` 是以 `b` 处的项为索引的[层]{.term-ref #stage}，再由 `cong Lset qb`{.Agda} 把这个[层]{.term-ref #stage}改写成 `Lset (# m)`{.Agda}。
 <!--ja-->
 `qb` に沿って運んだ `# m`{.Agda} が順序数である証明に `Lset-only`{.Agda} を適用すると、集合 `c` は `b` の項目を添字とする段階であり、`cong Lset qb`{.Agda} がその段階を `Lset (# m)`{.Agda} に書き換える。
 <!--/-->
@@ -653,9 +653,9 @@ Both strict cases are now excluded, so the decoded index equals `k`. Given `qb :
 ```
 
 <!--en-->
-The three outcomes of the trichotomy are handled as follows. If `j < k`, then `notBelow`{.Agda} yields a contradiction. If `k < j`, then `notAbove`{.Agda} does. If `j ≡ k`, the equation itself is the result. Hence the formula and the true level agree in both directions: the true level satisfies `LevelAt`{.Agda}, and any numeral that the formula reports for `a` is that level.
+The three outcomes of the trichotomy are handled as follows. If `j < k`, then `notBelow`{.Agda} yields a contradiction. If `k < j`, then `notAbove`{.Agda} does. If `j ≡ k`, the equation itself is the result. Hence the formula and the true first-appearance stage agree in both directions: the true first-appearance stage satisfies `LevelAt`{.Agda}, and any numeral that the formula reports for `a` is that first-appearance stage.
 <!--zh-->
-三分律的三种结果这样处理。若 `j < k`，则 `notBelow`{.Agda} 给出矛盾。若 `k < j`，则 `notAbove`{.Agda} 给出矛盾。若 `j ≡ k`，这条等式本身就是结果。于是公式与真正的层次在两个方向上一致：真正的层次满足 `LevelAt`{.Agda}，而公式为 `a` 报告的任何数码都是这个层次。
+三分律的三种结果这样处理。若 `j < k`，则 `notBelow`{.Agda} 给出矛盾。若 `k < j`，则 `notAbove`{.Agda} 给出矛盾。若 `j ≡ k`，这条等式本身就是结果。于是公式与真正的首现层在两个方向上一致：真正的首现层满足 `LevelAt`{.Agda}，而公式为 `a` 报告的任何数码都是这个首现层。
 <!--ja-->
 三分律の三つの結果は次のように扱われる。`j < k` なら `notBelow`{.Agda} が矛盾を与える。`k < j` なら `notAbove`{.Agda} が矛盾を与える。`j ≡ k` ならその等式自体が結果である。したがって、論理式と真の水準は両方向で一致する。真の水準は `LevelAt`{.Agda} を満たし、論理式が `a` について報告する数項はどれもこの水準である。
 <!--/-->
@@ -741,7 +741,7 @@ Under that hypothesis, `x` and `y` must agree at `w`: `w` belongs to `x` if and 
 <!--en-->
 The formula is correct whenever the entry at `r` represents a relation `R`. The module `Precedes`{.Agda} fixes the four positions, an environment `γ`, a relation `R` on sets of the hierarchy with values in propositions, and two laws saying that the entry at `r` represents `R`. The law `Rrep`{.Agda} reads the membership of an ordered pair in the entry at `r` as a fact about `R`, and `Rfill`{.Agda} writes such a fact back as membership. Both are stated for elements of `S`{.Agda}, the objects over which the formula quantifies. No order law for `R` is assumed, because the formula expresses a single step of comparison and does not depend on any further property of the relation.
 <!--zh-->
-只要 `r` 处的项代表某个关系 `R`，这个公式就是正确的。模块 `Precedes`{.Agda} 固定四个位置、一个环境 `γ`、层级的集合上取值于命题的关系 `R`，以及两条说明 `r` 处的项代表 `R` 的定律。定律 `Rrep`{.Agda} 把有序对属于 `r` 处的项读作关于 `R` 的事实，`Rfill`{.Agda} 则把这样的事实写回成成员关系。两者都就 `S`{.Agda} 的元素陈述，因为公式量化的对象正是它们。这里不假设 `R` 满足任何序定律，因为公式只表达一步比较，不依赖关系的其他性质。
+只要 `r` 处的项代表某个关系 `R`，这个公式就是正确的。模块 `Precedes`{.Agda} 固定四个位置、一个环境 `γ`、[层级]{.term-ref #hierarchy}的集合上取值于命题的关系 `R`，以及两条说明 `r` 处的项代表 `R` 的定律。定律 `Rrep`{.Agda} 把有序对属于 `r` 处的项读作关于 `R` 的事实，`Rfill`{.Agda} 则把这样的事实写回成成员关系。两者都就 `S`{.Agda} 的元素陈述，因为公式量化的对象正是它们。这里不假设 `R` 满足任何序定律，因为公式只表达一步比较，不依赖关系的其他性质。
 <!--ja-->
 `r` の項目が関係 `R` を表すならば、この論理式は正しい。モジュール `Precedes`{.Agda} は、四つの位置、環境 `γ`、階層の集合の上の命題に値をとる関係 `R`、および `r` の項目が `R` を表すことを述べる二つの法則を固定する。法則 `Rrep`{.Agda} は、順序対が `r` の項目に属することを `R` についての事実として読み、`Rfill`{.Agda} はそのような事実を所属として書き戻す。どちらも `S`{.Agda} の要素について述べられる。論理式が量化する対象がそれだからである。`R` に順序の法則は仮定しない。論理式は比較の一段階だけを表し、関係の他の性質に依らないからである。
 <!--/-->
@@ -851,7 +851,7 @@ The type `Body z`{.Agda} collects the four properties of a witness `z`: it belon
 <!--en-->
 **Proof** Both the hypothesis and the conclusion are sheaf existentials, over elements of `S`{.Agda} and over sets of the hierarchy respectively, so `map♯`{.Agda} reduces the claim to a map `atZ` between the witnesses. Given a witness `z` of the formula, its underlying set `z .fst`{.Agda} is the witness of `precedes`{.Agda}. The membership in `Aʟ`{.Agda} and in `yv`{.Agda} carry over unchanged, the non-membership in `xv`{.Agda} loses its lift by `lower`{.Agda}, and it remains to prove the agreement `ag`.
 <!--zh-->
-**证明** 假设和结论都是层化存在量化，分别遍历 `S`{.Agda} 的元素与层级的集合，所以 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`。给定公式的见证 `z`，它的[底层]{.gloss}集合 `z .fst`{.Agda} 就是 `precedes`{.Agda} 的见证。属于 `Aʟ`{.Agda} 与 `yv`{.Agda} 的部分原样带过去，不属于 `xv`{.Agda} 的部分经 `lower`{.Agda} 去掉提升，剩下要证明一致性 `ag`。
+**证明** 假设和结论都是层化存在量化，分别遍历 `S`{.Agda} 的元素与[层级]{.term-ref #hierarchy}的集合，所以 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`。给定公式的见证 `z`，它的[底层]{.gloss}集合 `z .fst`{.Agda} 就是 `precedes`{.Agda} 的见证。属于 `Aʟ`{.Agda} 与 `yv`{.Agda} 的部分原样带过去，不属于 `xv`{.Agda} 的部分经 `lower`{.Agda} 去掉提升，剩下要证明一致性 `ag`。
 <!--ja-->
 **証明** 仮定も結論も層化存在量化であり、それぞれ `S`{.Agda} の要素と階層の集合を走るので、`map♯`{.Agda} は主張を証人の間の写像 `atZ` に帰着させる。論理式の証人 `z` が与えられたとき、その基礎集合 `z .fst`{.Agda} が `precedes`{.Agda} の証人である。`Aʟ`{.Agda} と `yv`{.Agda} への所属はそのまま移り、`xv`{.Agda} への非所属は `lower`{.Agda} で持ち上げを外され、残るのは一致 `ag` の証明である。
 <!--/-->
@@ -866,7 +866,7 @@ The type `Body z`{.Agda} collects the four properties of a witness `z`: it belon
 <!--en-->
 To prove the agreement, let `w` be a set of the hierarchy in `Aʟ`{.Agda} such that `R w z` holds. The hypothesis `hag` is about elements of `S`{.Agda}, so we apply it to the packaged element `wS`, and transport its answer along `memS-fst`{.Agda}, which says that `wS` has underlying set `w`.
 <!--zh-->
-为证一致性，设 `w` 是层级中属于 `Aʟ`{.Agda} 的集合，且 `R w z` 成立。假设 `hag` 针对 `S`{.Agda} 的元素，所以把它应用于打包的元素 `wS`，再沿 `memS-fst`{.Agda} 搬运它的回答，这条等式说 `wS` 的[底层]{.gloss}集合是 `w`。
+为证一致性，设 `w` 是[层级]{.term-ref #hierarchy}中属于 `Aʟ`{.Agda} 的集合，且 `R w z` 成立。假设 `hag` 针对 `S`{.Agda} 的元素，所以把它应用于打包的元素 `wS`，再沿 `memS-fst`{.Agda} 搬运它的回答，这条等式说 `wS` 的[底层]{.gloss}集合是 `w`。
 <!--ja-->
 一致を示すために、`w` を階層の集合で `Aʟ`{.Agda} に属し `R w z` が成り立つものとする。仮定 `hag` は `S`{.Agda} の要素についてのものなので、包んだ要素 `wS` に適用し、その答えを `memS-fst`{.Agda} に沿って運ぶ。この等式は `wS` の基礎集合が `w` であることを述べる。
 <!--/-->
@@ -938,7 +938,7 @@ This membership is the satisfaction of `appAt (sh2 r) zero (suc zero)`{.Agda} in
 <!--en-->
 **Proof** Again `map♯`{.Agda} reduces the claim to a map `atZ` between witnesses, now from a set `z` of the hierarchy to an element of `S`{.Agda} with `Body`{.Agda}. The given witness consists of the memberships `z∈A` and `z∈y`, the non-membership `z∉x`, and the agreement `ag`. We repackage `z` as an element `zS`{.Agda} of `S`{.Agda} and rebuild these four components for it.
 <!--zh-->
-**证明** 同样由 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`，这次是从层级的集合 `z` 到带 `Body`{.Agda} 的 `S`{.Agda} 的元素。给定的见证由成员关系 `z∈A` 与 `z∈y`、非成员关系 `z∉x` 以及一致性 `ag` 组成。我们把 `z` 重新打包成 `S`{.Agda} 的元素 `zS`{.Agda}，并为它重建这四个分量。
+**证明** 同样由 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`，这次是从[层级]{.term-ref #hierarchy}的集合 `z` 到带 `Body`{.Agda} 的 `S`{.Agda} 的元素。给定的见证由成员关系 `z∈A` 与 `z∈y`、非成员关系 `z∉x` 以及一致性 `ag` 组成。我们把 `z` 重新打包成 `S`{.Agda} 的元素 `zS`{.Agda}，并为它重建这四个分量。
 <!--ja-->
 **証明** ここでも `map♯`{.Agda} が主張を証人の間の写像 `atZ` に帰着させる。今度は階層の集合 `z` から `Body`{.Agda} をもつ `S`{.Agda} の要素への写像である。与えられた証人は、所属 `z∈A` と `z∈y`、非所属 `z∉x`、一致 `ag` からなる。`z` を `S`{.Agda} の要素 `zS`{.Agda} として包み直し、それについてこの四つの成分を作り直す。
 <!--/-->
@@ -1038,7 +1038,7 @@ The set `codeOrder`{.Agda} will be cut out of a constructible set that contains 
 <!--zh-->
 ## 极限层元素的有序对
 
-集合 `codeOrder`{.Agda} 将从一个包含任意两个极限层元素的有序对的可构造集合中截出。本节构造这样的集合。首先把 `Limit`{.Agda} 的元素 (它是层级中的集合并附带一个成员关系证明) 打包成 `S`{.Agda} 的元素，使它能进入环境。
+集合 `codeOrder`{.Agda} 将从一个包含任意两个极限层元素的有序对的可构造集合中截出。本节构造这样的集合。首先把 `Limit`{.Agda} 的元素 (它是[层级]{.term-ref #hierarchy}中的集合并附带一个成员关系证明) 打包成 `S`{.Agda} 的元素，使它能进入环境。
 
 **构造** (`limitEl`{.Agda} `limitEl-fst`{.Agda})
 
@@ -1135,9 +1135,9 @@ The two indices are obtained from the memberships once, as `fu` and `fv`.
 ```
 
 <!--en-->
-**Fact** (`levelStage`{.Agda}) If `k` is the level of `a`, then `a` belongs to the stage `finiteStage k`{.Agda}. This is the first component of the proof of `IsLevel`{.Agda}, and the next section uses it to supply the stage that the finite-stage formula requires.
+**Fact** (`levelStage`{.Agda}) If `k` is the first-appearance stage of `a`, then `a` belongs to the stage `finiteStage k`{.Agda}. This is the first component of the proof of `IsLevel`{.Agda}, and the next section uses it to supply the stage that the finite-stage formula requires.
 <!--zh-->
-**事实** (`levelStage`{.Agda}) 如果 `k` 是 `a` 的层次，则 `a` 属于层 `finiteStage k`{.Agda}。这是 `IsLevel`{.Agda} 的证明的第一个分量，下一节用它提供有限层公式所要求的层。
+**事实** (`levelStage`{.Agda}) 如果 `k` 是 `a` 的首现层，则 `a` 属于[层]{.term-ref #stage} `finiteStage k`{.Agda}。这是 `IsLevel`{.Agda} 的证明的第一个分量，下一节用它提供有限层公式所要求的[层]{.term-ref #stage}。
 <!--ja-->
 **事実** (`levelStage`{.Agda}) `k` が `a` の水準ならば、`a` は段階 `finiteStage k`{.Agda} に属する。これは `IsLevel`{.Agda} の証明の第一成分であり、次の節はこれを使って、有限段階の論理式が要求する段階を供給する。
 <!--/-->
@@ -1198,9 +1198,9 @@ module Described
 ```
 
 <!--en-->
-The first alternative says that the level of the entry at `x` is smaller than the level of the entry at `y`. Two existential quantifiers bind the level `c` of `x` at position `suc zero`{.Agda} and the level `d` of `y` at position `zero`{.Agda}, so `x` and `y` are at `sh2 x` and `sh2 y`. The formula requires that `c` is the level of `x`, that `d` is the level of `y`, and that `c` belongs to `d`. For numerals, membership is the strict order of natural numbers.
+The first alternative says that the first-appearance stage of the entry at `x` is smaller than the first-appearance stage of the entry at `y`. Two existential quantifiers bind the first-appearance stage `c` of `x` at position `suc zero`{.Agda} and the first-appearance stage `d` of `y` at position `zero`{.Agda}, so `x` and `y` are at `sh2 x` and `sh2 y`. The formula requires that `c` is the first-appearance stage of `x`, that `d` is the first-appearance stage of `y`, and that `c` belongs to `d`. For numerals, membership is the strict order of natural numbers.
 <!--zh-->
-第一个分支说 `x` 处的项的层次小于 `y` 处的项的层次。两个存在量词在位置 `suc zero`{.Agda} 绑定 `x` 的层次 `c`，在位置 `zero`{.Agda} 绑定 `y` 的层次 `d`，所以 `x` 与 `y` 位于 `sh2 x` 与 `sh2 y`。公式要求 `c` 是 `x` 的层次，`d` 是 `y` 的层次，并且 `c` 属于 `d`。对数码而言，成员关系就是自然数的严格序。
+第一个分支说 `x` 处的项的首现层小于 `y` 处的项的首现层。两个存在量词在位置 `suc zero`{.Agda} 绑定 `x` 的首现层 `c`，在位置 `zero`{.Agda} 绑定 `y` 的首现层 `d`，所以 `x` 与 `y` 位于 `sh2 x` 与 `sh2 y`。公式要求 `c` 是 `x` 的首现层，`d` 是 `y` 的首现层，并且 `c` 属于 `d`。对数码而言，成员关系就是自然数的严格序。
 <!--ja-->
 第一の選択肢は、`x` の項目の水準が `y` の項目の水準より小さいことを述べる。二つの存在量化子が `x` の水準 `c` を位置 `suc zero`{.Agda} に、`y` の水準 `d` を位置 `zero`{.Agda} に束縛するので、`x` と `y` は `sh2 x` と `sh2 y` にある。論理式は、`c` が `x` の水準、`d` が `y` の水準であり、`c` が `d` に属することを要求する。数項については、所属は自然数の狭義の順序である。
 <!--/-->
@@ -1211,9 +1211,9 @@ The first alternative says that the level of the entry at `x` is smaller than th
 ```
 
 <!--en-->
-The second alternative says that the two levels agree and that the entries compare at the common level. One existential quantifier binds the common level `c` at position `zero`{.Agda}, and `x` and `y` are at `suc x` and `suc y`. The formula requires that `c` is the level of both entries and that `BeforeAt c x y`{.Agda} holds, which is where the parameter enters.
+The second alternative says that the two first-appearance stages agree and that the entries compare at the common first-appearance stage. One existential quantifier binds the common first-appearance stage `c` at position `zero`{.Agda}, and `x` and `y` are at `suc x` and `suc y`. The formula requires that `c` is the first-appearance stage of both entries and that `BeforeAt c x y`{.Agda} holds, which is where the parameter enters.
 <!--zh-->
-第二个分支说两个层次相等，并且两项在共同的层次上比较。一个存在量词在位置 `zero`{.Agda} 绑定共同的层次 `c`，`x` 与 `y` 位于 `suc x` 与 `suc y`。公式要求 `c` 是两项的层次，并且 `BeforeAt c x y`{.Agda} 成立，参数就在这里进入。
+第二个分支说两个首现层相等，并且两项在共同的首现层上比较。一个存在量词在位置 `zero`{.Agda} 绑定共同的首现层 `c`，`x` 与 `y` 位于 `suc x` 与 `suc y`。公式要求 `c` 是两项的首现层，并且 `BeforeAt c x y`{.Agda} 成立，参数就在这里进入。
 <!--ja-->
 第二の選択肢は、二つの水準が等しく、二つの項目が共通の水準で比較されることを述べる。一つの存在量化子が共通の水準 `c` を位置 `zero`{.Agda} に束縛し、`x` と `y` は `suc x` と `suc y` にある。論理式は、`c` が両方の項目の水準であり、`BeforeAt c x y`{.Agda} が成り立つことを要求する。引数が入るのはここである。
 <!--/-->
@@ -1224,9 +1224,9 @@ The second alternative says that the two levels agree and that the entries compa
 ```
 
 <!--en-->
-The correctness of `LimitOrdAt`{.Agda} is proved for two limit-stage elements `u` and `v`, with levels `ku` and `kv`, whose underlying sets are the entries at `x` and `y`. The module `Order`{.Agda} fixes these data. The equations `qx` and `qy` identify the entries with `u .fst` and `v .fst`.
+The correctness of `LimitOrdAt`{.Agda} is proved for two limit-stage elements `u` and `v`, with first-appearance stages `ku` and `kv`, whose underlying sets are the entries at `x` and `y`. The module `Order`{.Agda} fixes these data. The equations `qx` and `qy` identify the entries with `u .fst` and `v .fst`.
 <!--zh-->
-`LimitOrdAt`{.Agda} 的正确性是对两个极限层元素 `u` 与 `v` 证明的，它们的层次是 `ku` 与 `kv`，[底层]{.gloss}集合是 `x` 与 `y` 处的项。模块 `Order`{.Agda} 固定这些数据，等式 `qx` 与 `qy` 把这两项与 `u .fst` 及 `v .fst` 等同起来。
+`LimitOrdAt`{.Agda} 的正确性是对两个极限层元素 `u` 与 `v` 证明的，它们的首现层是 `ku` 与 `kv`，[底层]{.gloss}集合是 `x` 与 `y` 处的项。模块 `Order`{.Agda} 固定这些数据，等式 `qx` 与 `qy` 把这两项与 `u .fst` 及 `v .fst` 等同起来。
 <!--ja-->
 `LimitOrdAt`{.Agda} の正しさは、水準が `ku` と `kv` で、基礎集合が `x` と `y` の項目である二つの極限段階の要素 `u` と `v` について証明される。モジュール `Order`{.Agda} がこれらのデータを固定する。等式 `qx` と `qy` が、二つの項目を `u .fst` と `v .fst` に同一視する。
 <!--/-->
@@ -1245,9 +1245,9 @@ The correctness of `LimitOrdAt`{.Agda} is proved for two limit-stage elements `u
 <div class="submodule-fold-content">
 
 <!--en-->
-The correctness of the level formula for `u` and for `v` is available as the modules `Lu` and `Lv`.
+The correctness of the first-appearance-stage formula for `u` and for `v` is available as the modules `Lu` and `Lv`.
 <!--zh-->
-层次公式对 `u` 与 `v` 的正确性，以模块 `Lu` 与 `Lv` 的形式可用。
+首现层公式对 `u` 与 `v` 的正确性，以模块 `Lu` 与 `Lv` 的形式可用。
 <!--ja-->
 水準の論理式の `u` と `v` についての正しさは、モジュール `Lu` と `Lv` として使える。
 <!--/-->
@@ -1258,9 +1258,9 @@ The correctness of the level formula for `u` and for `v` is available as the mod
 ```
 
 <!--en-->
-Each alternative of the formula has a type of witnesses. For the first, `Split c d`{.Agda} consists of the proof that `c` is the level of the entry at `x`, the proof that `d` is the level of the entry at `y`, and the membership of `c` in `d`. The environment is `d ∷ c ∷ γ`, which is why the positions are `suc zero`{.Agda} for `c` and `sh2 x` for `x`.
+Each alternative of the formula has a type of witnesses. For the first, `Split c d`{.Agda} consists of the proof that `c` is the first-appearance stage of the entry at `x`, the proof that `d` is the first-appearance stage of the entry at `y`, and the membership of `c` in `d`. The environment is `d ∷ c ∷ γ`, which is why the positions are `suc zero`{.Agda} for `c` and `sh2 x` for `x`.
 <!--zh-->
-公式的每个分支都有一个见证的类型。对第一个分支，`Split c d`{.Agda} 由三部分组成：`c` 是 `x` 处的项的层次的证明，`d` 是 `y` 处的项的层次的证明，以及 `c` 属于 `d`。环境是 `d ∷ c ∷ γ`，所以 `c` 的位置是 `suc zero`{.Agda}，`x` 的位置是 `sh2 x`。
+公式的每个分支都有一个见证的类型。对第一个分支，`Split c d`{.Agda} 由三部分组成：`c` 是 `x` 处的项的首现层的证明，`d` 是 `y` 处的项的首现层的证明，以及 `c` 属于 `d`。环境是 `d ∷ c ∷ γ`，所以 `c` 的位置是 `suc zero`{.Agda}，`x` 的位置是 `sh2 x`。
 <!--ja-->
 公式の各選択肢には証人の型がある。第一のものについて、`Split c d`{.Agda} は、`c` が `x` の項目の水準であるという証明、`d` が `y` の項目の水準であるという証明、および `c` が `d` に属することからなる。環境は `d ∷ c ∷ γ` なので、`c` の位置は `suc zero`{.Agda}、`x` の位置は `sh2 x` である。
 <!--/-->
@@ -1274,9 +1274,9 @@ Each alternative of the formula has a type of witnesses. For the first, `Split c
 ```
 
 <!--en-->
-For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is the level of both entries and the proof that `BeforeAt`{.Agda} holds for them.
+For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is the first-appearance stage of both entries and the proof that `BeforeAt`{.Agda} holds for them.
 <!--zh-->
-对第二个分支，`Same c`{.Agda} 由 `c` 是两项的层次的证明，以及这两项满足 `BeforeAt`{.Agda} 的证明组成。
+对第二个分支，`Same c`{.Agda} 由 `c` 是两项的首现层的证明，以及这两项满足 `BeforeAt`{.Agda} 的证明组成。
 <!--ja-->
 第二の選択肢について、`Same c`{.Agda} は、`c` が両方の項目の水準であるという証明と、それらについて `BeforeAt`{.Agda} が成り立つという証明からなる。
 <!--/-->
@@ -1289,9 +1289,9 @@ For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is t
 ```
 
 <!--en-->
-**Lemma** (`split-in`{.Agda}) If `ku < kv`{.Agda}, then the numerals `numS ku`{.Agda} and `numS kv`{.Agda} are witnesses of `Split`{.Agda}. The first component says that `numS ku`{.Agda} is the level of `x`. It is the lemma `LevelAt-in`{.Agda} of the module `Lu`, applied in the environment `numS kv ∷ numS ku ∷ γ`, where the entry at `suc zero`{.Agda} has underlying set `# ku`{.Agda} by `numS-fst`{.Agda}.
+**Lemma** (`split-in`{.Agda}) If `ku < kv`{.Agda}, then the numerals `numS ku`{.Agda} and `numS kv`{.Agda} are witnesses of `Split`{.Agda}. The first component says that `numS ku`{.Agda} is the first-appearance stage of `x`. It is the lemma `LevelAt-in`{.Agda} of the module `Lu`, applied in the environment `numS kv ∷ numS ku ∷ γ`, where the entry at `suc zero`{.Agda} has underlying set `# ku`{.Agda} by `numS-fst`{.Agda}.
 <!--zh-->
-**引理** (`split-in`{.Agda}) 若 `ku < kv`{.Agda}，则数码 `numS ku`{.Agda} 与 `numS kv`{.Agda} 是 `Split`{.Agda} 的见证。第一个分量说 `numS ku`{.Agda} 是 `x` 的层次。这是模块 `Lu` 的引理 `LevelAt-in`{.Agda}，应用于环境 `numS kv ∷ numS ku ∷ γ`，其中 `suc zero`{.Agda} 处的项的[底层]{.gloss}集合由 `numS-fst`{.Agda} 是 `# ku`{.Agda}。
+**引理** (`split-in`{.Agda}) 若 `ku < kv`{.Agda}，则数码 `numS ku`{.Agda} 与 `numS kv`{.Agda} 是 `Split`{.Agda} 的见证。第一个分量说 `numS ku`{.Agda} 是 `x` 的首现层。这是模块 `Lu` 的引理 `LevelAt-in`{.Agda}，应用于环境 `numS kv ∷ numS ku ∷ γ`，其中 `suc zero`{.Agda} 处的项的[底层]{.gloss}集合由 `numS-fst`{.Agda} 是 `# ku`{.Agda}。
 <!--ja-->
 **補題** (`split-in`{.Agda}) `ku < kv`{.Agda} ならば、数項 `numS ku`{.Agda} と `numS kv`{.Agda} は `Split`{.Agda} の証人である。第一の成分は `numS ku`{.Agda} が `x` の水準であることを述べる。これはモジュール `Lu` の補題 `LevelAt-in`{.Agda} を環境 `numS kv ∷ numS ku ∷ γ` で適用したものであり、`suc zero`{.Agda} の項目の基礎集合は `numS-fst`{.Agda} により `# ku`{.Agda} である。
 <!--/-->
@@ -1304,9 +1304,9 @@ For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is t
 ```
 
 <!--en-->
-The second component says that `numS kv`{.Agda} is the level of `y`, by the same lemma for `v` in the module `Lv`.
+The second component says that `numS kv`{.Agda} is the first-appearance stage of `y`, by the same lemma for `v` in the module `Lv`.
 <!--zh-->
-第二个分量说 `numS kv`{.Agda} 是 `y` 的层次，由模块 `Lv` 中对 `v` 的同一引理得到。
+第二个分量说 `numS kv`{.Agda} 是 `y` 的首现层，由模块 `Lv` 中对 `v` 的同一引理得到。
 <!--ja-->
 第二の成分は `numS kv`{.Agda} が `y` の水準であることを述べ、モジュール `Lv` の `v` についての同じ補題から得られる。
 <!--/-->
@@ -1330,9 +1330,9 @@ The third component is the membership of `numS ku`{.Agda} in `numS kv`{.Agda}. I
 ```
 
 <!--en-->
-**Lemma** (`same-in`{.Agda}) If the levels agree, `e : kv ≡ ku`, and `before ku`{.Agda} holds for `u` and `v`, then `numS ku`{.Agda} is a witness of `Same`{.Agda}. Its first component says that it is the level of `x`, as before.
+**Lemma** (`same-in`{.Agda}) If the first-appearance stages agree, `e : kv ≡ ku`, and `before ku`{.Agda} holds for `u` and `v`, then `numS ku`{.Agda} is a witness of `Same`{.Agda}. Its first component says that it is the first-appearance stage of `x`, as before.
 <!--zh-->
-**引理** (`same-in`{.Agda}) 若两个层次相等，`e : kv ≡ ku`，并且 `before ku`{.Agda} 对 `u` 与 `v` 成立，则 `numS ku`{.Agda} 是 `Same`{.Agda} 的见证。它的第一个分量说它是 `x` 的层次，与前面相同。
+**引理** (`same-in`{.Agda}) 若两个首现层相等，`e : kv ≡ ku`，并且 `before ku`{.Agda} 对 `u` 与 `v` 成立，则 `numS ku`{.Agda} 是 `Same`{.Agda} 的见证。它的第一个分量说它是 `x` 的首现层，与前面相同。
 <!--ja-->
 **補題** (`same-in`{.Agda}) 水準が等しく `e : kv ≡ ku` で、`u` と `v` について `before ku`{.Agda} が成り立つならば、`numS ku`{.Agda} は `Same`{.Agda} の証人である。その第一の成分は、先ほどと同様、それが `x` の水準であることを述べる。
 <!--/-->
@@ -1345,9 +1345,9 @@ The third component is the membership of `numS ku`{.Agda} in `numS kv`{.Agda}. I
 ```
 
 <!--en-->
-The second component says that `numS ku`{.Agda} is also the level of `y`. The level proof of `v` is for `kv`, so it is transported along `e` to the proof `lv'`, which is defined at the end of the proof.
+The second component says that `numS ku`{.Agda} is also the first-appearance stage of `y`. The first-appearance-stage proof of `v` is for `kv`, so it is transported along `e` to the proof `lv'`, which is defined at the end of the proof.
 <!--zh-->
-第二个分量说 `numS ku`{.Agda} 也是 `y` 的层次。`v` 的层次证明针对 `kv`，所以沿 `e` 搬运成证明 `lv'`，它在这个证明的末尾定义。
+第二个分量说 `numS ku`{.Agda} 也是 `y` 的首现层。`v` 的首现层证明针对 `kv`，所以沿 `e` 搬运成证明 `lv'`，它在这个证明的末尾定义。
 <!--ja-->
 第二の成分は、`numS ku`{.Agda} が `y` の水準でもあることを述べる。`v` の水準の証明は `kv` についてのものなので、`e` に沿って証明 `lv'` に運ぶ。これはこの証明の末尾で定義される。
 <!--/-->
@@ -1372,9 +1372,9 @@ The third component is the parameter law `BeforeAt-in`{.Agda} at the numeral `ku
 ```
 
 <!--en-->
-The second membership comes from `levelStage`{.Agda} for `v` at the level `ku`, using `lv'`, transported along `qy`. The last premise is `before ku`{.Agda} on the entries, which is the hypothesis `h` rewritten along `qx` and `qy`.
+The second membership comes from `levelStage`{.Agda} for `v` at the first-appearance stage `ku`, using `lv'`, transported along `qy`. The last premise is `before ku`{.Agda} on the entries, which is the hypothesis `h` rewritten along `qx` and `qy`.
 <!--zh-->
-第二个成员关系来自 `v` 在层次 `ku` 处的 `levelStage`{.Agda}，使用 `lv'`，沿 `qy` 搬运。最后一个前提是这两项上的 `before ku`{.Agda}，它就是假设 `h` 沿 `qx` 与 `qy` 改写的结果。
+第二个成员关系来自 `v` 在首现层 `ku` 处的 `levelStage`{.Agda}，使用 `lv'`，沿 `qy` 搬运。最后一个前提是这两项上的 `before ku`{.Agda}，它就是假设 `h` 沿 `qx` 与 `qy` 改写的结果。
 <!--ja-->
 第二の所属は、`lv'` を使った水準 `ku` での `v` についての `levelStage`{.Agda} を `qy` に沿って運んで得られる。最後の前提は二つの項目についての `before ku`{.Agda} であり、これは仮定 `h` を `qx` と `qy` に沿って書き換えたものである。
 <!--/-->
@@ -1386,9 +1386,9 @@ The second membership comes from `levelStage`{.Agda} for `v` at the level `ku`, 
 ```
 
 <!--en-->
-The level proof of `v` at `ku` is the proof `lv`, rewritten along the equation `e`.
+The first-appearance-stage proof of `v` at `ku` is the proof `lv`, rewritten along the equation `e`.
 <!--zh-->
-`v` 在 `ku` 处的层次证明，是沿等式 `e` 改写的证明 `lv`。
+`v` 在 `ku` 处的首现层证明，是沿等式 `e` 改写的证明 `lv`。
 <!--ja-->
 `ku` での `v` の水準の証明は、等式 `e` に沿って書き換えた証明 `lv` である。
 <!--/-->
@@ -1400,9 +1400,9 @@ The level proof of `v` at `ku` is the proof `lv`, rewritten along the equation `
 ```
 
 <!--en-->
-**Lemma** (`split-out`{.Agda}) A witness of `Split c d`{.Agda} gives `ku < kv`{.Agda}. The witness identifies `c` as the level of `x` and `d` as the level of `y`. Since `u` and `v` have the levels `ku` and `kv`, the outward lemma `LevelAt-out`{.Agda} of the modules `Lu` and `Lv` says that `c` is `# ku`{.Agda} and `d` is `# kv`{.Agda}. The membership of `c` in `d` is then the membership of `# ku`{.Agda} in `# kv`{.Agda}, and `#∈#-elim`{.Agda} converts it to `ku < kv`{.Agda}.
+**Lemma** (`split-out`{.Agda}) A witness of `Split c d`{.Agda} gives `ku < kv`{.Agda}. The witness identifies `c` as the first-appearance stage of `x` and `d` as the first-appearance stage of `y`. Since `u` and `v` have the first-appearance stages `ku` and `kv`, the outward lemma `LevelAt-out`{.Agda} of the modules `Lu` and `Lv` says that `c` is `# ku`{.Agda} and `d` is `# kv`{.Agda}. The membership of `c` in `d` is then the membership of `# ku`{.Agda} in `# kv`{.Agda}, and `#∈#-elim`{.Agda} converts it to `ku < kv`{.Agda}.
 <!--zh-->
-**引理** (`split-out`{.Agda}) `Split c d`{.Agda} 的见证给出 `ku < kv`{.Agda}。该见证把 `c` 确定为 `x` 的层次，把 `d` 确定为 `y` 的层次。因为 `u` 与 `v` 的层次是 `ku` 与 `kv`，模块 `Lu` 与 `Lv` 的反向引理 `LevelAt-out`{.Agda} 说 `c` 是 `# ku`{.Agda}，`d` 是 `# kv`{.Agda}。于是 `c` 属于 `d` 就是 `# ku`{.Agda} 属于 `# kv`{.Agda}，而 `#∈#-elim`{.Agda} 把它化为 `ku < kv`{.Agda}。
+**引理** (`split-out`{.Agda}) `Split c d`{.Agda} 的见证给出 `ku < kv`{.Agda}。该见证把 `c` 确定为 `x` 的首现层，把 `d` 确定为 `y` 的首现层。因为 `u` 与 `v` 的首现层是 `ku` 与 `kv`，模块 `Lu` 与 `Lv` 的反向引理 `LevelAt-out`{.Agda} 说 `c` 是 `# ku`{.Agda}，`d` 是 `# kv`{.Agda}。于是 `c` 属于 `d` 就是 `# ku`{.Agda} 属于 `# kv`{.Agda}，而 `#∈#-elim`{.Agda} 把它化为 `ku < kv`{.Agda}。
 <!--ja-->
 **補題** (`split-out`{.Agda}) `Split c d`{.Agda} の証人は `ku < kv`{.Agda} を与える。この証人は、`c` を `x` の水準、`d` を `y` の水準と定める。`u` と `v` の水準は `ku` と `kv` なので、モジュール `Lu` と `Lv` の逆向きの補題 `LevelAt-out`{.Agda} により、`c` は `# ku`{.Agda}、`d` は `# kv`{.Agda} である。すると `c` の `d` への所属は `# ku`{.Agda} の `# kv`{.Agda} への所属であり、`#∈#-elim`{.Agda} がそれを `ku < kv`{.Agda} に変える。
 <!--/-->
@@ -1430,9 +1430,9 @@ The two equations `qc` and `qd` are the outward lemma at the positions of `c` an
 ```
 
 <!--en-->
-**Lemma** (`same-out`{.Agda}) A witness of `Same c`{.Agda} gives a pair: the equation of levels `e : kv ≡ ku` and the comparison `before ku`{.Agda} of `u` and `v`. The witness says that `c` is the level of both entries and that `BeforeAt`{.Agda} holds for them.
+**Lemma** (`same-out`{.Agda}) A witness of `Same c`{.Agda} gives a pair: the equation of first-appearance stages `e : kv ≡ ku` and the comparison `before ku`{.Agda} of `u` and `v`. The witness says that `c` is the first-appearance stage of both entries and that `BeforeAt`{.Agda} holds for them.
 <!--zh-->
-**引理** (`same-out`{.Agda}) `Same c`{.Agda} 的见证给出一个序对：层次的等式 `e : kv ≡ ku` 与 `u`、`v` 上的比较 `before ku`{.Agda}。该见证说 `c` 是两项的层次，并且这两项满足 `BeforeAt`{.Agda}。
+**引理** (`same-out`{.Agda}) `Same c`{.Agda} 的见证给出一个序对：首现层的等式 `e : kv ≡ ku` 与 `u`、`v` 上的比较 `before ku`{.Agda}。该见证说 `c` 是两项的首现层，并且这两项满足 `BeforeAt`{.Agda}。
 <!--ja-->
 **補題** (`same-out`{.Agda}) `Same c`{.Agda} の証人は対を与える。水準の等式 `e : kv ≡ ku` と、`u` と `v` についての比較 `before ku`{.Agda} である。この証人は、`c` が両方の項目の水準であり、それらについて `BeforeAt`{.Agda} が成り立つことを述べる。
 <!--/-->
@@ -1460,9 +1460,9 @@ As before, the outward lemma `LevelAt-out`{.Agda} gives `c ≡ # ku`{.Agda} for 
 ```
 
 <!--en-->
-The two numerals are therefore equal, and `#-inj′`{.Agda} gives the equation of levels `e`. The law `BeforeAt-out`{.Agda} at the numeral `ku` also needs the entries at `x` and `y` to belong to `finiteStage ku`{.Agda}. For `x` this is `levelStage`{.Agda} for `u`, moved to the entry along `qx`.
+The two numerals are therefore equal, and `#-inj′`{.Agda} gives the equation of first-appearance stages `e`. The law `BeforeAt-out`{.Agda} at the numeral `ku` also needs the entries at `x` and `y` to belong to `finiteStage ku`{.Agda}. For `x` this is `levelStage`{.Agda} for `u`, moved to the entry along `qx`.
 <!--zh-->
-于是这两个数码相等，`#-inj′`{.Agda} 给出层次的等式 `e`。数码 `ku` 处的定律 `BeforeAt-out`{.Agda} 还需要 `x` 与 `y` 处的项属于 `finiteStage ku`{.Agda}。对 `x`，这就是 `u` 的 `levelStage`{.Agda}，沿 `qx` 移到该项上。
+于是这两个数码相等，`#-inj′`{.Agda} 给出首现层的等式 `e`。数码 `ku` 处的定律 `BeforeAt-out`{.Agda} 还需要 `x` 与 `y` 处的项属于 `finiteStage ku`{.Agda}。对 `x`，这就是 `u` 的 `levelStage`{.Agda}，沿 `qx` 移到该项上。
 <!--ja-->
 したがって二つの数項は等しく、`#-inj′`{.Agda} が水準の等式 `e` を与える。数項 `ku` での法則 `BeforeAt-out`{.Agda} には、`x` と `y` の項目が `finiteStage ku`{.Agda} に属することも必要である。`x` については、これは `u` の `levelStage`{.Agda} を `qx` に沿って項目へ移したものである。
 <!--/-->
@@ -1475,9 +1475,9 @@ The two numerals are therefore equal, and `#-inj′`{.Agda} gives the equation o
 ```
 
 <!--en-->
-For `y` the membership is `levelStage`{.Agda} for `v`, whose level proof is transported along `e`, and then moved along `qy`.
+For `y` the membership is `levelStage`{.Agda} for `v`, whose first-appearance-stage proof is transported along `e`, and then moved along `qy`.
 <!--zh-->
-对 `y`，成员关系是 `v` 的 `levelStage`{.Agda}，其层次证明沿 `e` 搬运，再沿 `qy` 移动。
+对 `y`，成员关系是 `v` 的 `levelStage`{.Agda}，其首现层证明沿 `e` 搬运，再沿 `qy` 移动。
 <!--ja-->
 `y` についての所属は `v` の `levelStage`{.Agda} であり、その水準の証明を `e` に沿って運び、さらに `qy` に沿って移す。
 <!--/-->
@@ -1518,9 +1518,9 @@ The law `BeforeAt-out`{.Agda} at the numeral `ku` turns `hb` into `before ku`{.A
 ```
 
 <!--en-->
-**Proof** The hypothesis `h` is a sheaf existential over levels, and `≺-at`{.Agda} specializes it to the given levels `ku` and `kv`: it yields a sheaf existential of the two cases of the order. The goal `γ ⊨ LimitOrdAt x y`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential into it, and it remains to treat the two cases by the function `decide-in`.
+**Proof** The hypothesis `h` is a sheaf existential over first-appearance stages, and `≺-at`{.Agda} specializes it to the given first-appearance stages `ku` and `kv`: it yields a sheaf existential of the two cases of the order. The goal `γ ⊨ LimitOrdAt x y`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential into it, and it remains to treat the two cases by the function `decide-in`.
 <!--zh-->
-**证明** 假设 `h` 是对层次的层化存在量化，`≺-at`{.Agda} 把它特化到给定的层次 `ku` 与 `kv`：得到序的两种情形的层化存在量化。目标 `γ ⊨ LimitOrdAt x y`{.Agda} 是真值，所以 `recΩ`{.Agda} 把层化存在量化消去到其中，剩下用函数 `decide-in` 处理两种情形。
+**证明** 假设 `h` 是对首现层的层化存在量化，`≺-at`{.Agda} 把它特化到给定的首现层 `ku` 与 `kv`：得到序的两种情形的层化存在量化。目标 `γ ⊨ LimitOrdAt x y`{.Agda} 是真值，所以 `recΩ`{.Agda} 把层化存在量化消去到其中，剩下用函数 `decide-in` 处理两种情形。
 <!--ja-->
 **証明** 仮定 `h` は水準についての層化存在量化であり、`≺-at`{.Agda} はそれを与えられた水準 `ku` と `kv` に特化して、順序の二つの場合についての層化存在量化を与える。目標 `γ ⊨ LimitOrdAt x y`{.Agda} は真理値なので、`recΩ`{.Agda} が層化存在量化をその中へ除去し、残りは二つの場合を関数 `decide-in` で扱うことである。
 <!--/-->
@@ -1544,9 +1544,9 @@ In the first case `ku < kv`{.Agda} holds. We choose the first alternative of the
 ```
 
 <!--en-->
-In the second case the levels agree and `before`{.Agda} holds. We choose the second alternative by `inr`, with the single witness `numS ku`{.Agda}, whose proof is `same-in`{.Agda}.
+In the second case the first-appearance stages agree and `before`{.Agda} holds. We choose the second alternative by `inr`, with the single witness `numS ku`{.Agda}, whose proof is `same-in`{.Agda}.
 <!--zh-->
-在第二种情形，层次相等且 `before`{.Agda} 成立。我们用 `inr` 选取第二个分支，唯一的见证是 `numS ku`{.Agda}，其证明是 `same-in`{.Agda}。
+在第二种情形，首现层相等且 `before`{.Agda} 成立。我们用 `inr` 选取第二个分支，唯一的见证是 `numS ku`{.Agda}，其证明是 `same-in`{.Agda}。
 <!--ja-->
 第二の場合には水準が等しく `before`{.Agda} が成り立つ。`inr` で第二の選択肢を選び、唯一の証人は `numS ku`{.Agda} で、その証明は `same-in`{.Agda} である。
 <!--/-->
@@ -1600,9 +1600,9 @@ The function `decide-in` receives the two cases of the order as a sum. The first
 ```
 
 <!--en-->
-In each alternative the witnesses rebuild a proof of the order for the given levels, which is a sheaf existential `∣ ku , kv , lu , lv , … ∣♯`{.Agda}. In the first alternative the witnesses are `c` and `d`, and `split-out`{.Agda} yields `ku < kv`{.Agda}, wrapped by `inl` and `lift`{.Agda}. In the second, the witness is `c`, and `same-out`{.Agda} yields the equation of levels and `before`{.Agda}, wrapped by `inr`.
+In each alternative the witnesses rebuild a proof of the order for the given first-appearance stages, which is a sheaf existential `∣ ku , kv , lu , lv , … ∣♯`{.Agda}. In the first alternative the witnesses are `c` and `d`, and `split-out`{.Agda} yields `ku < kv`{.Agda}, wrapped by `inl` and `lift`{.Agda}. In the second, the witness is `c`, and `same-out`{.Agda} yields the equation of first-appearance stages and `before`{.Agda}, wrapped by `inr`.
 <!--zh-->
-在每个分支中，见证为给定的层次重建序的证明，它是一个层化存在量化 `∣ ku , kv , lu , lv , … ∣♯`{.Agda}。在第一个分支中见证是 `c` 与 `d`，`split-out`{.Agda} 给出 `ku < kv`{.Agda}，用 `inl` 与 `lift`{.Agda} 包起来。在第二个分支中见证是 `c`，`same-out`{.Agda} 给出层次的等式与 `before`{.Agda}，用 `inr` 包起来。
+在每个分支中，见证为给定的首现层重建序的证明，它是一个层化存在量化 `∣ ku , kv , lu , lv , … ∣♯`{.Agda}。在第一个分支中见证是 `c` 与 `d`，`split-out`{.Agda} 给出 `ku < kv`{.Agda}，用 `inl` 与 `lift`{.Agda} 包起来。在第二个分支中见证是 `c`，`same-out`{.Agda} 给出首现层的等式与 `before`{.Agda}，用 `inr` 包起来。
 <!--ja-->
 各選択肢で、証人は与えられた水準についての順序の証明を作り直す。それは層化存在量化 `∣ ku , kv , lu , lv , … ∣♯`{.Agda} である。第一の選択肢では証人は `c` と `d` であり、`split-out`{.Agda} が `ku < kv`{.Agda} を与え、`inl` と `lift`{.Agda} で包む。第二では証人は `c` であり、`same-out`{.Agda} が水準の等式と `before`{.Agda} を与え、`inr` で包む。
 <!--/-->
@@ -1616,9 +1616,9 @@ In each alternative the witnesses rebuild a proof of the order for the given lev
 ```
 
 <!--en-->
-The function `decide` has to treat a sum of two sheaf existentials. The first has two nested quantifiers, for the two levels `c` and `d`.
+The function `decide` has to treat a sum of two sheaf existentials. The first has two nested quantifiers, for the two first-appearance stages `c` and `d`.
 <!--zh-->
-函数 `decide` 要处理两个层化存在量化的和。第一个有嵌套的双重量词，对应两个层次 `c` 与 `d`。
+函数 `decide` 要处理两个层化存在量化的和。第一个有嵌套的双重量词，对应两个首现层 `c` 与 `d`。
 <!--ja-->
 関数 `decide` は二つの層化存在量化の和を扱わなければならない。第一のものには入れ子の二つの量化子があり、二つの水準 `c` と `d` に対応する。
 <!--/-->
@@ -1630,9 +1630,9 @@ The function `decide` has to treat a sum of two sheaf existentials. The first ha
 ```
 
 <!--en-->
-The second has a single quantifier for the common level `c`. The result of `decide` is the order `u ≺ˡ v`{.Agda} itself.
+The second has a single quantifier for the common first-appearance stage `c`. The result of `decide` is the order `u ≺ˡ v`{.Agda} itself.
 <!--zh-->
-第二个只有一个量词，对应共同的层次 `c`。`decide` 的结果是序 `u ≺ˡ v`{.Agda} 本身。
+第二个只有一个量词，对应共同的首现层 `c`。`decide` 的结果是序 `u ≺ˡ v`{.Agda} 本身。
 <!--ja-->
 第二のものには量化子が一つあり、共通の水準 `c` に対応する。`decide` の結果は順序 `u ≺ˡ v`{.Agda} そのものである。
 <!--/-->
@@ -1776,9 +1776,9 @@ Two functions convert between the data and the satisfaction. The function `cond-
 ```
 
 <!--en-->
-**Proof** The order formula needs the levels of `u` and `v`, which `levelExists`{.Agda} provides only as sheaf existentials. The goal is a membership, a truth value, so `recΩ`{.Agda} may open them: the function `atU` takes the level of `u`, and inside it `atV` takes the level of `v`.
+**Proof** The order formula needs the first-appearance stages of `u` and `v`, which `levelExists`{.Agda} provides only as sheaf existentials. The goal is a membership, a truth value, so `recΩ`{.Agda} may open them: the function `atU` takes the first-appearance stage of `u`, and inside it `atV` takes the first-appearance stage of `v`.
 <!--zh-->
-**证明** 序公式需要 `u` 与 `v` 的层次，而 `levelExists`{.Agda} 只以层化存在量化的形式提供它们。目标是成员关系，即真值，所以 `recΩ`{.Agda} 可以打开它们：函数 `atU` 取 `u` 的层次，在它内部 `atV` 取 `v` 的层次。
+**证明** 序公式需要 `u` 与 `v` 的首现层，而 `levelExists`{.Agda} 只以层化存在量化的形式提供它们。目标是成员关系，即真值，所以 `recΩ`{.Agda} 可以打开它们：函数 `atU` 取 `u` 的首现层，在它内部 `atV` 取 `v` 的首现层。
 <!--ja-->
 **証明** 順序の論理式には `u` と `v` の水準が要るが、`levelExists`{.Agda} はそれらを層化存在量化としてしか与えない。目標は所属、すなわち真理値なので、`recΩ`{.Agda} でそれらを開ける。関数 `atU` が `u` の水準を取り、その内側で `atV` が `v` の水準を取る。
 <!--/-->
@@ -1834,9 +1834,9 @@ The pair clause of `Cond₀`{.Agda} holds in the environment `limitEl v ∷ limi
 ```
 
 <!--en-->
-For the order clause, take levels `ku` and `kv` of `u` and `v`.
+For the order clause, take first-appearance stages `ku` and `kv` of `u` and `v`.
 <!--zh-->
-对序子句，取 `u` 与 `v` 的层次 `ku` 与 `kv`。
+对序子句，取 `u` 与 `v` 的首现层 `ku` 与 `kv`。
 <!--ja-->
 順序の節のために、`u` と `v` の水準 `ku` と `kv` を取る。
 <!--/-->
@@ -1862,9 +1862,9 @@ The clause is the lemma `LimitOrdAt-in`{.Agda} of the module `Order`{.Agda}, ins
 ```
 
 <!--en-->
-With both levels at hand, the membership in `codeOrder`{.Agda} is proved by the function `atV`. Its goal is the membership of the pair of `u .fst`{.Agda} and `v .fst`{.Agda} in `codeOrder`{.Agda}, and it is stated for the given pair of levels `ku` and `kv`.
+With both first-appearance stages at hand, the membership in `codeOrder`{.Agda} is proved by the function `atV`. Its goal is the membership of the pair of `u .fst`{.Agda} and `v .fst`{.Agda} in `codeOrder`{.Agda}, and it is stated for the given pair of first-appearance stages `ku` and `kv`.
 <!--zh-->
-两个层次都在手之后，属于 `codeOrder`{.Agda} 由函数 `atV` 证明。它的目标是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对属于 `codeOrder`{.Agda}，并且针对给定的一对层次 `ku` 与 `kv` 陈述。
+两个首现层都在手之后，属于 `codeOrder`{.Agda} 由函数 `atV` 证明。它的目标是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对属于 `codeOrder`{.Agda}，并且针对给定的一对首现层 `ku` 与 `kv` 陈述。
 <!--ja-->
 両方の水準が手に入れば、`codeOrder`{.Agda} への所属は関数 `atV` で証明される。その目標は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対が `codeOrder`{.Agda} に属することであり、与えられた水準の対 `ku` と `kv` について述べられる。
 <!--/-->
@@ -1891,9 +1891,9 @@ By `codeOrder-mem`{.Agda}, the membership of `p` in `codeOrder`{.Agda} is the co
 ```
 
 <!--en-->
-The function `atU` obtains the level of `u` and then, by `recΩ`{.Agda}, the level of `v`, and passes both to `atV`.
+The function `atU` obtains the first-appearance stage of `u` and then, by `recΩ`{.Agda}, the first-appearance stage of `v`, and passes both to `atV`.
 <!--zh-->
-函数 `atU` 取得 `u` 的层次，再用 `recΩ`{.Agda} 取得 `v` 的层次，并把两者传给 `atV`。
+函数 `atU` 取得 `u` 的首现层，再用 `recΩ`{.Agda} 取得 `v` 的首现层，并把两者传给 `atV`。
 <!--ja-->
 関数 `atU` は `u` の水準を取り、続いて `recΩ`{.Agda} で `v` の水準を取り、両方を `atV` に渡す。
 <!--/-->
@@ -1960,9 +1960,9 @@ The hypothesis `h` is about the pair of `u .fst`{.Agda} and `v .fst`{.Agda}. Tra
 ```
 
 <!--en-->
-The function `atD` receives the witnesses `c` and `d` with the data `Inner`{.Agda}: the pair clause `hpr`, which says that `p` is the pair of `c` and `d`, and the order clause `hord` in the environment `d ∷ c ∷ p ∷ []`. The levels of `u` and `v` are again available only as sheaf existentials, so `recL`{.Agda} opens `levelExists u`{.Agda} and `levelExists v`{.Agda} in turn, and gives the levels `lu` and `lv`.
+The function `atD` receives the witnesses `c` and `d` with the data `Inner`{.Agda}: the pair clause `hpr`, which says that `p` is the pair of `c` and `d`, and the order clause `hord` in the environment `d ∷ c ∷ p ∷ []`. The first-appearance stages of `u` and `v` are again available only as sheaf existentials, so `recL`{.Agda} opens `levelExists u`{.Agda} and `levelExists v`{.Agda} in turn, and gives the first-appearance stages `lu` and `lv`.
 <!--zh-->
-函数 `atD` 接收见证 `c` 与 `d` 以及数据 `Inner`{.Agda}：对子句 `hpr`，它说 `p` 是 `c` 与 `d` 的有序对；以及环境 `d ∷ c ∷ p ∷ []` 中的序子句 `hord`。`u` 与 `v` 的层次仍然只以层化存在量化的形式可用，所以 `recL`{.Agda} 依次打开 `levelExists u`{.Agda} 与 `levelExists v`{.Agda}，给出层次 `lu` 与 `lv`。
+函数 `atD` 接收见证 `c` 与 `d` 以及数据 `Inner`{.Agda}：对子句 `hpr`，它说 `p` 是 `c` 与 `d` 的有序对；以及环境 `d ∷ c ∷ p ∷ []` 中的序子句 `hord`。`u` 与 `v` 的首现层仍然只以层化存在量化的形式可用，所以 `recL`{.Agda} 依次打开 `levelExists u`{.Agda} 与 `levelExists v`{.Agda}，给出首现层 `lu` 与 `lv`。
 <!--ja-->
 関数 `atD` は証人 `c` と `d` およびデータ `Inner`{.Agda} を受け取る。すなわち、`p` が `c` と `d` の順序対であると述べる対の節 `hpr` と、環境 `d ∷ c ∷ p ∷ []` での順序の節 `hord` である。`u` と `v` の水準はここでも層化存在量化としてしか使えないので、`recL`{.Agda} が `levelExists u`{.Agda} と `levelExists v`{.Agda} を順に開き、水準 `lu` と `lv` を与える。
 <!--/-->
@@ -1974,9 +1974,9 @@ The function `atD` receives the witnesses `c` and `d` with the data `Inner`{.Agd
 ```
 
 <!--en-->
-With the levels, the lemma `LimitOrdAt-out`{.Agda} of the module `Order`{.Agda} applies to `hord`, at the positions `suc zero`{.Agda} and `zero`{.Agda} of this environment. It requires that the entries at these positions, `c` and `d`, have underlying sets `u .fst`{.Agda} and `v .fst`{.Agda}. These equations are the reverses of the two components of `split`.
+With the first-appearance stages, the lemma `LimitOrdAt-out`{.Agda} of the module `Order`{.Agda} applies to `hord`, at the positions `suc zero`{.Agda} and `zero`{.Agda} of this environment. It requires that the entries at these positions, `c` and `d`, have underlying sets `u .fst`{.Agda} and `v .fst`{.Agda}. These equations are the reverses of the two components of `split`.
 <!--zh-->
-有了层次，模块 `Order`{.Agda} 的引理 `LimitOrdAt-out`{.Agda} 就可以在这个环境的位置 `suc zero`{.Agda} 与 `zero`{.Agda} 处应用于 `hord`。它要求这两个位置上的项 `c` 与 `d` 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda}。这些等式是 `split` 的两个分量的反向。
+有了首现层，模块 `Order`{.Agda} 的引理 `LimitOrdAt-out`{.Agda} 就可以在这个环境的位置 `suc zero`{.Agda} 与 `zero`{.Agda} 处应用于 `hord`。它要求这两个位置上的项 `c` 与 `d` 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda}。这些等式是 `split` 的两个分量的反向。
 <!--ja-->
 水準が得られると、モジュール `Order`{.Agda} の補題 `LimitOrdAt-out`{.Agda} を、この環境の位置 `suc zero`{.Agda} と `zero`{.Agda} で `hord` に適用できる。それには、この二つの位置の項目 `c` と `d` の基礎集合が `u .fst`{.Agda} と `v .fst`{.Agda} であることが必要である。これらの等式は `split` の二つの成分の逆である。
 <!--/-->
@@ -1988,9 +1988,9 @@ With the levels, the lemma `LimitOrdAt-out`{.Agda} of the module `Order`{.Agda} 
 ```
 
 <!--en-->
-The last line closes the two uses of `recL`{.Agda} with the levels of `v` and of `u`.
+The last line closes the two uses of `recL`{.Agda} with the first-appearance stages of `v` and of `u`.
 <!--zh-->
-最后一行用 `v` 与 `u` 的层次结束对 `recL`{.Agda} 的两次使用。
+最后一行用 `v` 与 `u` 的首现层结束对 `recL`{.Agda} 的两次使用。
 <!--ja-->
 最後の行は、`recL`{.Agda} の二回の使用を `v` と `u` の水準で閉じる。
 <!--/-->
@@ -2060,7 +2060,7 @@ The module `Keys`{.Agda} of `Adequacy`{.Agda} is parameterized by two sets of th
 <!--en-->
 The module `Adequacy`{.Agda}, opened at `A`, `pA` and `w`, provides the indexing `Ad.ix`{.Agda} of the elements of `⟪ A ⟫`{.Agda} by sets of the hierarchy and the module `Keys`{.Agda}.
 <!--zh-->
-模块 `Adequacy`{.Agda} 在 `A`、`pA` 与 `w` 处打开，提供 `⟪ A ⟫`{.Agda} 的元素到层级的集合的索引 `Ad.ix`{.Agda}，以及模块 `Keys`{.Agda}。
+模块 `Adequacy`{.Agda} 在 `A`、`pA` 与 `w` 处打开，提供 `⟪ A ⟫`{.Agda} 的元素到[层级]{.term-ref #hierarchy}的集合的索引 `Ad.ix`{.Agda}，以及模块 `Keys`{.Agda}。
 <!--ja-->
 `A`、`pA`、`w` で開いたモジュール `Adequacy`{.Agda} は、`⟪ A ⟫`{.Agda} の要素を階層の集合へ移す添字づけ `Ad.ix`{.Agda} と、モジュール `Keys`{.Agda} を与える。
 <!--/-->
@@ -2106,11 +2106,11 @@ It remains to represent the order `w` itself. The module `AtParams`{.Agda} takes
 <!--en-->
 ## Recap
 
-The order `limitOrder`{.Agda} of the limit stage is said inside the constructible universe. The level of an element, its first finite stage, is expressed by the formula `LevelAt`{.Agda}, correct in both directions (`LevelAt-in`{.Agda}, `LevelAt-out`{.Agda}). One step of earliest disagreement is expressed by `PrecedesAt`{.Agda}, again in both directions (`PrecedesAt-in`{.Agda}, `PrecedesAt-out`{.Agda}). Given a formula `BeforeAt`{.Agda} for the finite-stage order with its two laws, the formula `LimitOrdAt`{.Agda} combines the levels and `BeforeAt`{.Agda} and is correct in both directions (`LimitOrdAt-in`{.Agda}, `LimitOrdAt-out`{.Agda}). Separation from the container `pairsBound`{.Agda} then yields the constructible set `codeOrder`{.Agda}, whose elements are exactly the ordered pairs of related elements (`codeOrder-fill`{.Agda}, `codeOrder-rep`{.Agda}). Thus the well-order of the limit stage is available to formulas of the constructible universe, once the order of the finite stages is. The next chapter supplies the formula `BeforeAt`{.Agda} and thereby instantiates `Described`{.Agda}.
+The order `limitOrder`{.Agda} of the limit stage is said inside the constructible universe. The first-appearance stage of an element, the index of its first finite stage, is expressed by the formula `LevelAt`{.Agda}, correct in both directions (`LevelAt-in`{.Agda}, `LevelAt-out`{.Agda}). One step of earliest disagreement is expressed by `PrecedesAt`{.Agda}, again in both directions (`PrecedesAt-in`{.Agda}, `PrecedesAt-out`{.Agda}). Given a formula `BeforeAt`{.Agda} for the finite-stage order with its two laws, the formula `LimitOrdAt`{.Agda} combines the first-appearance stages and `BeforeAt`{.Agda} and is correct in both directions (`LimitOrdAt-in`{.Agda}, `LimitOrdAt-out`{.Agda}). Separation from the container `pairsBound`{.Agda} then yields the constructible set `codeOrder`{.Agda}, whose elements are exactly the ordered pairs of related elements (`codeOrder-fill`{.Agda}, `codeOrder-rep`{.Agda}). Thus the well-order of the limit stage is available to formulas of the constructible universe, once the order of the finite stages is. The next chapter supplies the formula `BeforeAt`{.Agda} and thereby instantiates `Described`{.Agda}.
 <!--zh-->
 ## 小结
 
-极限层的序 `limitOrder`{.Agda} 已在可构造宇宙内部说出。元素的层次，即它首次出现的有限层，由公式 `LevelAt`{.Agda} 表达，两个方向都正确 (`LevelAt-in`{.Agda}、`LevelAt-out`{.Agda})。最早分歧的一步由 `PrecedesAt`{.Agda} 表达，同样两个方向都正确 (`PrecedesAt-in`{.Agda}、`PrecedesAt-out`{.Agda})。给定描述有限层之序的公式 `BeforeAt`{.Agda} 及其两条定律，公式 `LimitOrdAt`{.Agda} 把层次与 `BeforeAt`{.Agda} 结合起来，两个方向都正确 (`LimitOrdAt-in`{.Agda}、`LimitOrdAt-out`{.Agda})。再从容器 `pairsBound`{.Agda} 分离，得到可构造集合 `codeOrder`{.Agda}，其元素恰是相关元素的有序对 (`codeOrder-fill`{.Agda}、`codeOrder-rep`{.Agda})。于是，只要有限层之序已有，极限层的良序就可供可构造宇宙的公式使用。下一章提供公式 `BeforeAt`{.Agda}，从而实例化 `Described`{.Agda}。
+极限层的序 `limitOrder`{.Agda} 已在可构造宇宙内部说出。元素的首现层，即它首次出现的有限层的层索引，由公式 `LevelAt`{.Agda} 表达，两个方向都正确 (`LevelAt-in`{.Agda}、`LevelAt-out`{.Agda})。最早分歧的一步由 `PrecedesAt`{.Agda} 表达，同样两个方向都正确 (`PrecedesAt-in`{.Agda}、`PrecedesAt-out`{.Agda})。给定描述有限层之序的公式 `BeforeAt`{.Agda} 及其两条定律，公式 `LimitOrdAt`{.Agda} 把首现层与 `BeforeAt`{.Agda} 结合起来，两个方向都正确 (`LimitOrdAt-in`{.Agda}、`LimitOrdAt-out`{.Agda})。再从容器 `pairsBound`{.Agda} 分离，得到可构造集合 `codeOrder`{.Agda}，其元素恰是相关元素的有序对 (`codeOrder-fill`{.Agda}、`codeOrder-rep`{.Agda})。于是，只要有限层之序已有，极限层的良序就可供可构造宇宙的公式使用。下一章提供公式 `BeforeAt`{.Agda}，从而实例化 `Described`{.Agda}。
 <!--ja-->
 ## まとめ
 

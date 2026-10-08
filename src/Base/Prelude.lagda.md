@@ -161,7 +161,7 @@ A type can always be copied upward in this way, but <span class="prose-annotatio
 
 第一条等式说，一个元素被装入 `Lift`{.Agda} 后立即取出，仍是原来的元素。第二条等式说，从 `Lift`{.Agda} 中取出元素再重新装入，仍得到原来的记录。因此，`Lift`{.Agda} 改变的是类型所在的宇宙以及元素的表示方式，不会增添或丢失数学信息。
 
-具体来说，若 `A`{.Agda} 位于 `Type ℓ₁`{.Agda}，那么 `Lift ℓ₂ A`{.Agda} 位于 `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}。如果两个宇宙等级中已经有一个较高，`ℓ-max`{.Agda} 就保留那个等级；否则，它给出足以同时容纳二者的公共宇宙等级。因此，`Lift`{.Agda} 并不是把类型固定抬高若干层，而是把它放入当前所需的足够大的宇宙。
+具体来说，若 `A`{.Agda} 位于 `Type ℓ₁`{.Agda}，那么 `Lift ℓ₂ A`{.Agda} 位于 `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}。如果两个宇宙等级中已经有一个较高，`ℓ-max`{.Agda} 就保留那个等级；否则，它给出足以同时容纳二者的公共宇宙等级。因此，`Lift`{.Agda} 并不是把类型固定抬高若干级，而是把它放入当前所需的足够大的宇宙。
 
 类型总能以这种方式向上复制，但<span class="prose-annotation-target">一般不能向下搬移</span><aside class="prose-annotation-note">命题 (满足 `isProp`{.Agda} 的类型) 是一个例外；<a href="Base.Impredicativity.html">非直谓性</a>一章恰好把命题向下搬移的方向作为假设。</aside>。
 <!--ja-->
@@ -992,11 +992,11 @@ Paths are themselves elements of a type, so two paths can in turn be equal. Equa
 
 For further details on path types in Cubical Agda, see the [Cubical chapter of the Agda 2.8.0 manual](https://agda.readthedocs.io/en/v2.8.0/language/cubical.html). This section uses only the basic properties needed for the constructions that follow.
 <!--zh-->
-路径本身也是类型中的元素，所以两条路径之间还可以形成新的相等。相等结构由此可以继续向更高层延伸：不仅可以问两个元素是否相等，还可以问它们的相等证明彼此是否相等。下一节将引入一套层次分类，用来衡量一个类型保留了多少层这样的相等结构。
+路径本身也是类型中的元素，所以两条路径之间还可以形成新的相等。相等结构由此可以继续向更高维度延伸：不仅可以问两个元素是否相等，还可以问它们的相等证明彼此是否相等。下一节将引入一套分级，用来衡量一个类型保留了多少重这样的相等结构。
 
 关于 Cubical Agda 中的路径类型，可以参阅 [Agda 2.8.0 手册中的 Cubical 章节](https://agda.readthedocs.io/en/v2.8.0/language/cubical.html)。本节只使用理解后续构造所需的基本性质。
 <!--ja-->
-パス自身も型の要素なので、二つのパスがさらに等しいかを考えられる。等しさの構造はこのように高い次元へ続く。二つの要素が等しいかだけでなく、その等しさの証明どうしが等しいかも問えるのである。次節では、このような等しさの構造を型が何重まで保つかを測る階層的な分類を導入する。
+パス自身も型の要素なので、二つのパスがさらに等しいかを考えられる。等しさの構造はこのように高い次元へ続く。二つの要素が等しいかだけでなく、その等しさの証明どうしが等しいかも問えるのである。次節では、このような等しさの構造を型が何重まで保つかを測る段階的な分類を導入する。
 
 Cubical Agda のパス型について詳しくは、[Agda 2.8.0 マニュアルの Cubical の章](https://agda.readthedocs.io/en/v2.8.0/language/cubical.html)を参照してほしい。本節では、後の構成を理解するために必要な基本的性質だけを使う。
 <!--/-->
@@ -1920,7 +1920,7 @@ open import Cubical.Data.Unit public
 <!--en-->
 The true proposition `⊤`{.Agda} and the unit type express the same trivial truth at two different levels of structure. The unit type is the underlying type of `⊤`{.Agda}; pairing `⊤*`{.Agda} with its propositionhood certificate `isProp⊤*`{.Agda} packages it as a proposition at any required universe level. Thus truth lies in the proposition universe because its underlying unit type is inhabited and all its elements are equal.
 <!--zh-->
-真命题 `⊤`{.Agda} 与单元类型表达的是同一种平凡成立性，只是所处的结构层次不同。单元类型是 `⊤`{.Agda} 的底层类型；把 `⊤*`{.Agda} 与它的命题性证书 `isProp⊤*`{.Agda} 配成一对，便得到所需宇宙等级上的真命题。因此，真属于命题宇宙，因为它的[底层]{.gloss}单元类型具有元素，且所有元素都相等。
+真命题 `⊤`{.Agda} 与单元类型表达的是同一种平凡成立性，只是所处的结构层面不同。单元类型是 `⊤`{.Agda} 的底层类型；把 `⊤*`{.Agda} 与它的命题性证书 `isProp⊤*`{.Agda} 配成一对，便得到所需宇宙等级上的真命题。因此，真属于命题宇宙，因为它的[底层]{.gloss}单元类型具有元素，且所有元素都相等。
 <!--ja-->
 真の命題 `⊤`{.Agda} と単元型は、同じ自明な真理を異なる構造のレベルで表す。単元型は `⊤`{.Agda} の基礎型である。`⊤*`{.Agda} とその命題性の証明 `isProp⊤*`{.Agda} を対にすれば、必要な宇宙レベルの真の命題としてまとめられる。したがって真は命題の宇宙に属する。基礎となる単元型には要素があり、そのすべての要素が等しいからである。
 <!--/-->
@@ -1974,7 +1974,7 @@ open import Cubical.Data.Empty.Properties public using ( isProp⊥ )
 <!--en-->
 The false proposition `⊥`{.Agda} and the empty type express the same impossibility at two different levels of structure. The empty type is the underlying type of `⊥`{.Agda}; pairing `⊥*`{.Agda} with its propositionhood certificate `isProp⊥*`{.Agda} packages it as a proposition at any required universe level. Thus falsity lies in the proposition universe because its underlying empty type has no elements, so all its elements are vacuously equal.
 <!--zh-->
-假命题 `⊥`{.Agda} 与空类型表达的是同一种不可能性，只是所处的结构层次不同。空类型是 `⊥`{.Agda} 的底层类型；把 `⊥*`{.Agda} 与它的命题性证书 `isProp⊥*`{.Agda} 配成一对，便得到所需宇宙等级上的假命题。因此，假属于命题宇宙，因为它的[底层]{.gloss}空类型没有元素，所以其中所有元素空虚地相等。
+假命题 `⊥`{.Agda} 与空类型表达的是同一种不可能性，只是所处的结构层面不同。空类型是 `⊥`{.Agda} 的底层类型；把 `⊥*`{.Agda} 与它的命题性证书 `isProp⊥*`{.Agda} 配成一对，便得到所需宇宙等级上的假命题。因此，假属于命题宇宙，因为它的[底层]{.gloss}空类型没有元素，所以其中所有元素空虚地相等。
 <!--ja-->
 偽の命題 `⊥`{.Agda} と空型は、同じ不可能性を異なる構造のレベルで表す。空型は `⊥`{.Agda} の基礎型である。`⊥*`{.Agda} とその命題性の証明 `isProp⊥*`{.Agda} を対にすれば、必要な宇宙レベルの偽の命題としてまとめられる。したがって偽は命題の宇宙に属する。基礎となる空型には要素がないため、そのすべての要素が空虚に等しいからである。
 <!--/-->
@@ -2179,7 +2179,7 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 <div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
 
-因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层谓词与后文在集合论模型中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
+因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层面的谓词与后文在集合论模型中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
 <!--ja-->
 対象に依存する命題を使うと、与えられた対象のうち、その命題が成り立つものだけを選び出せる。集合論では、このように性質によって定められる対象の範囲をクラスと呼ぶ。
 
@@ -2591,7 +2591,7 @@ Together these notions form the basic formal language adopted in this book.
 <!--zh-->
 ## 小结
 
-本章介绍了书中反复使用的宿主层基础词汇：
+本章介绍了书中反复使用的宿主层面的基础词汇：
 
 - `Type`{.Agda} 与 `Level`{.Agda} 描述类型宇宙及其等级；
 - Π 类型表示依值函数，Σ 类型表示依值对，和类型区分由两个输入类型中哪一侧构造出的元素；

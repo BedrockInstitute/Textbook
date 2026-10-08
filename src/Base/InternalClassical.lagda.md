@@ -30,7 +30,7 @@ Excluded middle would decide every proposition from outside, and the choice prin
 - Can a case distinction on an undecided proposition produce data?
 - What must be added to the logic of null propositions to make it classical?
 <!--zh-->
-排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑，并确切地指出它的代价。我们证明分情形落到层上无需公理，层构成一个层，层中的唯一元素可以被取出。一旦每个零化命题都在低一个宇宙等级中有副本，每个零化命题就都是稳定命题，从而排中律在内部成立。随后我们陈述本书唯一的假设，证明它分解为两半，一半供逻辑使用，另一半关乎小真值的大小，并说明逻辑所用的那一半无法在逻辑内部找到。前面几章留下两个问题：
+排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑，并确切地指出它的代价。我们证明分情形落到[层]{.term-ref #sheaf}上无需公理，[层]{.term-ref #sheaf}构成一个[层]{.term-ref #sheaf}，[层]{.term-ref #sheaf}中的唯一元素可以被取出。一旦每个零化命题都在低一个宇宙等级中有副本，每个零化命题就都是稳定命题，从而排中律在内部成立。随后我们陈述本书唯一的假设，证明它分解为两半，一半供逻辑使用，另一半关乎小真值的大小，并说明逻辑所用的那一半无法在逻辑内部找到。前面几章留下两个问题：
 
 - 对一个未被判定的命题分情形，能否产生数据？
 - 要使零化命题的逻辑成为经典逻辑，必须添加什么？
@@ -46,9 +46,9 @@ Excluded middle would decide every proposition from outside, and the choice prin
 
 A proposition `P`{.Agda} and its negation are mutually exclusive, so their sum is again a proposition. Excluded middle would say that this sum holds. Without it, the sum is still irrefutable, and that is enough to glue the two branches of a case distinction in any sheaf. The module below fixes `P`{.Agda}.
 <!--zh-->
-## 分情形落到层上
+## 分情形落到[层]{.term-ref #sheaf}上
 
-命题 `P`{.Agda} 与它的否定互相排斥，所以二者之和仍是命题。排中律会断言这个和成立。没有排中律时，这个和仍然是不可反驳的，而这已足以在任意层中粘合分情形的两个分支。下面的模块固定 `P`{.Agda}。
+命题 `P`{.Agda} 与它的否定互相排斥，所以二者之和仍是命题。排中律会断言这个和成立。没有排中律时，这个和仍然是不可反驳的，而这已足以在任意[层]{.term-ref #sheaf}中粘合分情形的两个分支。下面的模块固定 `P`{.Agda}。
 <!--ja-->
 ## 層への場合分け
 
@@ -94,7 +94,7 @@ module _ {ℓ₀ : Level} (P : hProp ℓ₀) where
 <!--en-->
 The two branches are given as maps from `⟨ P ⟩`{.Agda} and from `⟨ ¬ P ⟩`{.Agda} into a sheaf `Y`{.Agda}.
 <!--zh-->
-两个分支分别由从 `⟨ P ⟩`{.Agda} 与从 `⟨ ¬ P ⟩`{.Agda} 到层 `Y`{.Agda} 的映射给出。
+两个分支分别由从 `⟨ P ⟩`{.Agda} 与从 `⟨ ¬ P ⟩`{.Agda} 到[层]{.term-ref #sheaf} `Y`{.Agda} 的映射给出。
 <!--ja-->
 二つの分岐は、`⟨ P ⟩`{.Agda} と `⟨ ¬ P ⟩`{.Agda} から層 `Y`{.Agda} への写像として与えられる。
 <!--/-->
@@ -155,7 +155,7 @@ The two branches are given as maps from `⟨ P ⟩`{.Agda} and from `⟨ ¬ P �
 <!--en-->
 The case distinction does not decide `P`{.Agda}. It produces one element of `Y`{.Agda}, and the two lemmas say what that element is once either branch becomes available; no branch is ever selected. This answers the first question for sheaf targets: a case distinction on an undecided proposition produces data, provided the data lives in a sheaf.
 <!--zh-->
-分情形并没有判定 `P`{.Agda}。它产生 `Y`{.Agda} 的一个元素，两条引理说明一旦某个分支可用，这个元素是什么；分支从未被选中。对于以层为目标的情形，这回答了第一个问题：只要数据位于层中，对未被判定的命题分情形就能产生数据。
+分情形并没有判定 `P`{.Agda}。它产生 `Y`{.Agda} 的一个元素，两条引理说明一旦某个分支可用，这个元素是什么；分支从未被选中。对于以[层]{.term-ref #sheaf}为目标的情形，这回答了第一个问题：只要数据位于[层]{.term-ref #sheaf}中，对未被判定的命题分情形就能产生数据。
 <!--ja-->
 場合分けは `P`{.Agda} を判定しない。それは `Y`{.Agda} の一つの元を作り、二つの補題は、どちらかの分岐が使えるようになったときにその元が何であるかを述べる。分岐が選ばれることはない。層を行き先とする場合について、これで第一の問いに答えたことになる。データが層の中にある限り、判定されていない命題についての場合分けはデータを作れる。
 <!--/-->
@@ -169,9 +169,9 @@ Case distinction can also produce types and structures, because the sheaves them
 <!--zh-->
 ## [层宇宙]{.term-intro #universe-of-sheaves}
 
-分情形还能产生类型与结构，因为层本身构成一个层。
+分情形还能产生类型与结构，因为[层]{.term-ref #sheaf}本身构成一个[层]{.term-ref #sheaf}。
 
-**定义** (`𝔅`{.Agda}) 层宇宙 `𝔅 ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的类型与「它相对于 `ℓ₀`{.Agda} 是层」的证明配成一对。
+**定义** (`𝔅`{.Agda}) 层宇宙 `𝔅 ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的类型与「它相对于 `ℓ₀`{.Agda} 是[层]{.term-ref #sheaf}」的证明配成一对。
 <!--ja-->
 ## [層の宇宙]{.term-intro #universe-of-sheaves}
 
@@ -204,7 +204,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Construction** (`glue𝔅`{.Agda}) A family of sheaves over an irrefutable `⟨ P ⟩`{.Agda} is glued to the type of its dependent functions, which is a sheaf by `isSheafΠ`{.Agda}.
 <!--zh-->
-**构造** (`glue𝔅`{.Agda}) 不可反驳的 `⟨ P ⟩`{.Agda} 上的层族被粘合为它的依值函数类型，由 `isSheafΠ`{.Agda} 知后者是层。
+**构造** (`glue𝔅`{.Agda}) 不可反驳的 `⟨ P ⟩`{.Agda} 上的[层]{.term-ref #sheaf}族被粘合为它的依值函数类型，由 `isSheafΠ`{.Agda} 知后者是[层]{.term-ref #sheaf}。
 <!--ja-->
 **構成** (`glue𝔅`{.Agda}) 反論不能な `⟨ P ⟩`{.Agda} 上の層の族は、その依存関数の型へと貼り合わされる。`isSheafΠ`{.Agda} によってこれは層である。
 <!--/-->
@@ -217,7 +217,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Lemma** (`glue𝔅-β`{.Agda}) Gluing and then restricting returns the family. At a proof `p`{.Agda}, the domain `⟨ P ⟩`{.Agda} is contractible, so `Π-contractDom`{.Agda} gives an equivalence from the glued type to `F p .fst`{.Agda}; univalence makes it a path, and `Σ≡Prop`{.Agda} ignores the sheaf proofs.
 <!--zh-->
-**引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略层性的证明。
+**引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略[层]{.term-ref #sheaf}性的证明。
 <!--ja-->
 **補題** (`glue𝔅-β`{.Agda}) 貼り合わせてから制限すると、元の族に戻る。証明 `p`{.Agda} では定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。一価性がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
 <!--/-->
@@ -233,7 +233,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Lemma** (`glue𝔅-const`{.Agda}) Gluing a constant family returns its value. For a sheaf `Y`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence by assumption, and its inverse, made a path by univalence, identifies the glued type with `Y`{.Agda}.
 <!--zh-->
-**引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对层 `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经泛等性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
+**引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对[层]{.term-ref #sheaf} `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经泛等性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
 <!--ja-->
 **補題** (`glue𝔅-const`{.Agda}) 定値の族を貼り合わせると、その値に戻る。層 `Y`{.Agda} では、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像は仮定により同値であり、その逆を一価性でパスにすると、貼り合わせた型が `Y`{.Agda} と同一視される。
 <!--/-->
@@ -248,7 +248,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--en-->
 **Theorem** (`isSheaf𝔅`{.Agda}) The universe of sheaves is a sheaf. The two lemmas are the two round-trip laws of an isomorphism between `𝔅 ℓ₀ ℓ`{.Agda} and its functions out of an irrefutable `⟨ P ⟩`{.Agda}, whose forward map is the constant map.
 <!--zh-->
-**定理** (`isSheaf𝔅`{.Agda}) 层宇宙是层。两条引理正是 `𝔅 ℓ₀ ℓ`{.Agda} 与从不可反驳的 `⟨ P ⟩`{.Agda} 出发到它的函数之间一个同构的两条往返律，这个同构的正向映射就是常值映射。
+**定理** (`isSheaf𝔅`{.Agda}) 层宇宙是[层]{.term-ref #sheaf}。两条引理正是 `𝔅 ℓ₀ ℓ`{.Agda} 与从不可反驳的 `⟨ P ⟩`{.Agda} 出发到它的函数之间一个同构的两条往返律，这个同构的正向映射就是常值映射。
 <!--ja-->
 **定理** (`isSheaf𝔅`{.Agda}) 層の宇宙は層である。二つの補題は、`𝔅 ℓ₀ ℓ`{.Agda} と、反論不能な `⟨ P ⟩`{.Agda} からそれへの関数との間の同型の二つの往復則であり、この同型の順方向の写像が定値写像である。
 <!--/-->
@@ -268,7 +268,7 @@ A sheaf existential does not in general supply a witness. When the witness is un
 <!--zh-->
 ## 限定摹状词
 
-层化存在量化一般不提供见证。然而当见证唯一且位于层中时，它可以作为数据取得。这就是满足某一性质的元素的[限定摹状词]{.term-intro #definite-description}。下面的模块固定一个层 `Y`{.Agda}、一个取值为零化命题的性质 `φ`{.Agda}，以及它的唯一性。
+层化存在量化一般不提供见证。然而当见证唯一且位于[层]{.term-ref #sheaf}中时，它可以作为数据取得。这就是满足某一性质的元素的[限定摹状词]{.term-intro #definite-description}。下面的模块固定一个[层]{.term-ref #sheaf} `Y`{.Agda}、一个取值为零化命题的性质 `φ`{.Agda}，以及它的唯一性。
 <!--ja-->
 ## 確定記述
 
@@ -301,7 +301,7 @@ module _ {ℓ₀ ℓy ℓp : Level} {Y : Type ℓy} (sY : isSheaf ℓ₀ Y) (φ 
 <!--en-->
 **Theorem** (`extract`{.Agda}) A sheaf existential of a unique element of a sheaf yields that element together with its property.
 <!--zh-->
-**定理** (`extract`{.Agda}) 层中唯一元素的层化存在量化给出这个元素及其性质。
+**定理** (`extract`{.Agda}) [层]{.term-ref #sheaf}中唯一元素的层化存在量化给出这个元素及其性质。
 <!--ja-->
 **定理** (`extract`{.Agda}) 層の一意な元の層化存在量化は、その元とその性質を与える。
 <!--/-->
@@ -313,7 +313,7 @@ module _ {ℓ₀ ℓy ℓp : Level} {Y : Type ℓy} (sY : isSheaf ℓ₀ Y) (φ 
 <!--en-->
 **Proof** The pairs satisfying `φ`{.Agda} form a sheaf by `isSheafΣnull`{.Agda}, since `Y`{.Agda} is a sheaf and every value of `φ`{.Agda} is null. The proposition `Described`{.Agda} is therefore null by `isSheaf→null`{.Agda}, and `rec♯`{.Agda} eliminates the sheaf existential into it, keeping each witness as it is.
 <!--zh-->
-**证明** 由 `isSheafΣnull`{.Agda}，满足 `φ`{.Agda} 的序对构成层，因为 `Y`{.Agda} 是层，且 `φ`{.Agda} 的每个值都是零化命题。于是由 `isSheaf→null`{.Agda}，命题 `Described`{.Agda} 是零化命题，`rec♯`{.Agda} 把层化存在量化消去到它之中，每个见证保持原样。
+**证明** 由 `isSheafΣnull`{.Agda}，满足 `φ`{.Agda} 的序对构成[层]{.term-ref #sheaf}，因为 `Y`{.Agda} 是[层]{.term-ref #sheaf}，且 `φ`{.Agda} 的每个值都是零化命题。于是由 `isSheaf→null`{.Agda}，命题 `Described`{.Agda} 是零化命题，`rec♯`{.Agda} 把层化存在量化消去到它之中，每个见证保持原样。
 <!--ja-->
 **証明** `Y`{.Agda} は層であり、`φ`{.Agda} の値はすべて零化命題なので、`isSheafΣnull`{.Agda} によって `φ`{.Agda} を満たす対は層をなす。したがって `isSheaf→null`{.Agda} により命題 `Described`{.Agda} は零化命題であり、`rec♯`{.Agda} が層化存在量化をそこへ除去する。各証人はそのまま保たれる。
 <!--/-->
@@ -823,7 +823,7 @@ The constructor `glue`{.Agda} quantifies over `hProp ℓ`{.Agda}, which lives at
 <!--zh-->
 构造子 `glue`{.Agda} 量化 `hProp ℓ`{.Agda}，而后者位于等级 `ℓ-suc ℓ`{.Agda}。所以即使 `X`{.Agda} 小如布尔类型，`Sh♯ ℓ X`{.Agda} 也位于等级 `ℓ-suc ℓ`{.Agda}。
 
-**构造** (`Sh♯-rec`{.Agda}) 从 `X`{.Agda} 到一个本身是层的集合 `Y`{.Agda} 的映射可以延拓到 `Sh♯ ℓ X`{.Agda}：粘合与分离分别送到 `Y`{.Agda} 的 `glueSheaf`{.Agda} 与 `sepSheaf`{.Agda}，截断送到 `Y`{.Agda} 的集合结构。它在粘合元素处的规律 `Sh♯-rec-glue`{.Agda} 就是 `glueSheaf-β`{.Agda}。
+**构造** (`Sh♯-rec`{.Agda}) 从 `X`{.Agda} 到一个本身是[层]{.term-ref #sheaf}的集合 `Y`{.Agda} 的映射可以延拓到 `Sh♯ ℓ X`{.Agda}：粘合与分离分别送到 `Y`{.Agda} 的 `glueSheaf`{.Agda} 与 `sepSheaf`{.Agda}，截断送到 `Y`{.Agda} 的集合结构。它在粘合元素处的规律 `Sh♯-rec-glue`{.Agda} 就是 `glueSheaf-β`{.Agda}。
 <!--ja-->
 構成子 `glue`{.Agda} は `hProp ℓ`{.Agda} を量化し、これはレベル `ℓ-suc ℓ`{.Agda} にある。したがって `X`{.Agda} がブール型ほど小さくても、`Sh♯ ℓ X`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にある。
 
@@ -847,7 +847,7 @@ module _ {ℓ ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} (setY : isSet Y) (sY : 
 <!--en-->
 The path constructors go to the corresponding laws of the sheaf `Y`{.Agda}, and the truncation goes to the set structure `setY`{.Agda}.
 <!--zh-->
-路径构造子送到层 `Y`{.Agda} 的对应规律，截断送到集合结构 `setY`{.Agda}。
+路径构造子送到[层]{.term-ref #sheaf} `Y`{.Agda} 的对应规律，截断送到集合结构 `setY`{.Agda}。
 <!--ja-->
 パスの構成子は層 `Y`{.Agda} の対応する法則へ、切り詰めは集合の構造 `setY`{.Agda} へ送られる。
 <!--/-->
@@ -963,7 +963,7 @@ Bool♯≃Ω₀ : ∀ {ℓ} → Sh♯ ℓ Bool ≃ Ω₀ ℓ
 <!--en-->
 **Proof** The forward map `toΩ₀`{.Agda} extends `bit`{.Agda}, which sends `true`{.Agda} to truth and `false`{.Agda} to falsity, by `Sh♯-rec`{.Agda} into the sheaf `Ω₀ ℓ`{.Agda}. The inverse `fromΩ₀`{.Agda} glues a truth value `Q`{.Agda} along its irrefutable decision `decProp`{.Agda}: `η true`{.Agda} where `Q`{.Agda} holds and `η false`{.Agda} where it is refuted. Going to `Ω₀ ℓ`{.Agda} and back returns `Q`{.Agda}: under a proof of `Q`{.Agda} the glued value computes to truth, and under a refutation to falsity, so the two implications hold under the irrefutable decision and the nullness of each side removes it. Going to `Sh♯ ℓ Bool`{.Agda} and back is proved by `Sh♯-elimProp`{.Agda}. At `η true`{.Agda} and `η false`{.Agda}, separation along the decision of truth or of falsity reduces the claim to `glue-β`{.Agda}; at a glued element it follows from the case of each member, again by separation.
 <!--zh-->
-**证明** 正向映射 `toΩ₀`{.Agda} 用 `Sh♯-rec`{.Agda} 把 `bit`{.Agda} 延拓到层 `Ω₀ ℓ`{.Agda} 中，`bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。逆映射 `fromΩ₀`{.Agda} 沿真值 `Q`{.Agda} 的不可反驳的判定 `decProp`{.Agda} 粘合：`Q`{.Agda} 成立处取 `η true`{.Agda}，被反驳处取 `η false`{.Agda}。先到 `Ω₀ ℓ`{.Agda} 再回来得回 `Q`{.Agda}：在 `Q`{.Agda} 的证明之下，粘合的值计算为真，在反驳之下计算为假，所以两个蕴涵在不可反驳的判定之下成立，而两边的零化性去掉这个假设。先到 `Sh♯ ℓ Bool`{.Agda} 再回来由 `Sh♯-elimProp`{.Agda} 证明。在 `η true`{.Agda} 与 `η false`{.Agda} 处，沿真或假的判定作分离，把论断化归为 `glue-β`{.Agda}；在粘合元素处，它由每个成员的情形得出，同样借助分离。
+**证明** 正向映射 `toΩ₀`{.Agda} 用 `Sh♯-rec`{.Agda} 把 `bit`{.Agda} 延拓到[层]{.term-ref #sheaf} `Ω₀ ℓ`{.Agda} 中，`bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。逆映射 `fromΩ₀`{.Agda} 沿真值 `Q`{.Agda} 的不可反驳的判定 `decProp`{.Agda} 粘合：`Q`{.Agda} 成立处取 `η true`{.Agda}，被反驳处取 `η false`{.Agda}。先到 `Ω₀ ℓ`{.Agda} 再回来得回 `Q`{.Agda}：在 `Q`{.Agda} 的证明之下，粘合的值计算为真，在反驳之下计算为假，所以两个蕴涵在不可反驳的判定之下成立，而两边的零化性去掉这个假设。先到 `Sh♯ ℓ Bool`{.Agda} 再回来由 `Sh♯-elimProp`{.Agda} 证明。在 `η true`{.Agda} 与 `η false`{.Agda} 处，沿真或假的判定作分离，把论断化归为 `glue-β`{.Agda}；在粘合元素处，它由每个成员的情形得出，同样借助分离。
 <!--ja-->
 **証明** 順方向の写像 `toΩ₀`{.Agda} は、`true`{.Agda} を真に、`false`{.Agda} を偽に送る `bit`{.Agda} を、`Sh♯-rec`{.Agda} で層 `Ω₀ ℓ`{.Agda} へ延長したものである。逆写像 `fromΩ₀`{.Agda} は真理値 `Q`{.Agda} をその反論不能な判定 `decProp`{.Agda} に沿って貼り合わせる。`Q`{.Agda} が成り立つところでは `η true`{.Agda}、反駁されるところでは `η false`{.Agda} をとる。`Ω₀ ℓ`{.Agda} へ行って戻ると `Q`{.Agda} に戻る。`Q`{.Agda} の証明のもとでは貼り合わせた値は真に、反駁のもとでは偽に計算されるので、二つの含意は反論不能な判定のもとで成り立ち、両辺の零化性がその仮定を取り除く。`Sh♯ ℓ Bool`{.Agda} へ行って戻る向きは `Sh♯-elimProp`{.Agda} で証明する。`η true`{.Agda} と `η false`{.Agda} では、真または偽の判定に沿った分離が主張を `glue-β`{.Agda} に帰着させる。貼り合わせた元では、各成員の場合から、やはり分離によって従う。
 <!--/-->
@@ -978,7 +978,7 @@ Bool♯≃Ω₀ {ℓ} = isoToEquiv (iso toΩ₀ fromΩ₀ to-from from-to)
 <!--en-->
 The map `bit`{.Agda} sends `true`{.Agda} to truth and `false`{.Agda} to falsity. Extending it by `Sh♯-rec`{.Agda} into the sheaf `Ω₀ ℓ`{.Agda} gives the forward map `toΩ₀`{.Agda}.
 <!--zh-->
-映射 `bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。用 `Sh♯-rec`{.Agda} 把它延拓到层 `Ω₀ ℓ`{.Agda} 中，就得到正向映射 `toΩ₀`{.Agda}。
+映射 `bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。用 `Sh♯-rec`{.Agda} 把它延拓到[层]{.term-ref #sheaf} `Ω₀ ℓ`{.Agda} 中，就得到正向映射 `toΩ₀`{.Agda}。
 <!--ja-->
 写像 `bit`{.Agda} は `true`{.Agda} を真に、`false`{.Agda} を偽に送る。これを `Sh♯-rec`{.Agda} で層 `Ω₀ ℓ`{.Agda} へ延長すると、順方向の写像 `toΩ₀`{.Agda} が得られる。
 <!--/-->
@@ -1402,7 +1402,7 @@ At `lift false`{.Agda} the cases are exchanged. The refuted case returns `false`
 <!--en-->
 In the language of topos theory, the null propositions are the propositions that are sheaves for the double-negation topology, and their logic is that of the subtopos of double-negation sheaves. That subtopos is Boolean, and in a Boolean topos the subobject classifier is the coproduct 1 + 1. Here that classifier appears twice: as the sheafification `Sh♯ ℓ Bool`{.Agda} of the two-element type, which is `Ω₀ ℓ`{.Agda} by `Bool♯≃Ω₀`{.Agda}, and as `Ω♯ ℓ`{.Agda}, which agrees with it under null resizing. Ω♯-resizing says that this Boolean classifier is small. At a single level the logic is Boolean with no assumption, as the section after Theorem 0 shows; what is assumed is the size of the classifier, and that size already contains the passage across levels.
 <!--zh-->
-用拓扑斯理论的语言说，零化命题是对双重否定拓扑为层的命题，它们的逻辑就是双重否定层这个子拓扑斯的逻辑。这个子拓扑斯是布尔的，而在布尔拓扑斯中，子对象分类子是余积 1 + 1。这里这个分类子出现了两次：一次是二元类型的层化 `Sh♯ ℓ Bool`{.Agda}，由 `Bool♯≃Ω₀`{.Agda} 知它就是 `Ω₀ ℓ`{.Agda}；另一次是 `Ω♯ ℓ`{.Agda}，在零化命题降级之下它与前者一致。层化命题宇宙降级说的是：这个布尔分类子是小的。在同一个等级上，逻辑无需任何假设就是布尔的，定理 0 之后的一节将说明这一点；被假设的是分类子的大小，而这个大小已经包含了跨越等级的那一步。
+用拓扑斯理论的语言说，零化命题是对双重否定拓扑为[层]{.term-ref #sheaf}的命题，它们的逻辑就是双重否定[层]{.term-ref #sheaf}这个子拓扑斯的逻辑。这个子拓扑斯是布尔的，而在布尔拓扑斯中，子对象分类子是余积 1 + 1。这里这个分类子出现了两次：一次是二元类型的层化 `Sh♯ ℓ Bool`{.Agda}，由 `Bool♯≃Ω₀`{.Agda} 知它就是 `Ω₀ ℓ`{.Agda}；另一次是 `Ω♯ ℓ`{.Agda}，在零化命题降级之下它与前者一致。层化命题宇宙降级说的是：这个布尔分类子是小的。在同一个等级上，逻辑无需任何假设就是布尔的，定理 0 之后的一节将说明这一点；被假设的是分类子的大小，而这个大小已经包含了跨越等级的那一步。
 <!--ja-->
 トポス理論の言葉でいえば、零化命題とは二重否定位相に関して層である命題であり、その論理は二重否定層の部分トポスの論理である。この部分トポスはブール的であり、ブール・トポスでは部分対象分類子は余積 1 + 1 である。ここではこの分類子が二度現れる。一度目は二元型の層化 `Sh♯ ℓ Bool`{.Agda} であり、`Bool♯≃Ω₀`{.Agda} によってこれは `Ω₀ ℓ`{.Agda} である。二度目は `Ω♯ ℓ`{.Agda} であり、零化命題リサイズのもとでこれは前者と一致する。層化命題宇宙リサイズは、このブール的な分類子が小さいことを述べる。同じレベルでは、論理は仮定なしにブール的であり、それは定理 0 の後の節で示す。仮定されるのは分類子の大きさであり、その大きさはすでにレベルを越える一歩を含んでいる。
 <!--/-->
@@ -1706,7 +1706,7 @@ nullIR {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q 
 **构造** (`IEM→IR`{.Agda} `IR→NR`{.Agda} `NR→NS`{.Agda} `NS→IEM`{.Agda}) 在每个等级 `ℓ`{.Agda} 上，内部排中律、内部降级、零化命题降级与零化命题的稳定性沿一个循环互相蕴涵。
 
 - `IEM→IR`{.Agda} 在内部判定 `P`{.Agda}，取真或假作为它的小等价物。
-- `IR→NR`{.Agda} 利用零化命题 `A`{.Agda} 的小等价物是唯一的，位于层 `Ω₀ ℓ`{.Agda} 中，并满足一个零化条件，所以 `extract`{.Agda} 从层化存在量化中取出它。
+- `IR→NR`{.Agda} 利用零化命题 `A`{.Agda} 的小等价物是唯一的，位于[层]{.term-ref #sheaf} `Ω₀ ℓ`{.Agda} 中，并满足一个零化条件，所以 `extract`{.Agda} 从层化存在量化中取出它。
 - `NR→NS`{.Agda} 就是 `null→stable`{.Agda}。
 - `NS→IEM`{.Agda} 指出 `P`{.Agda} 的内部判定是零化命题，并按 `irrefutableDec`{.Agda} 的论证是不可反驳的，因而为真。
 <!--ja-->
@@ -1769,7 +1769,7 @@ The property `Same Q`{.Agda} says that the small truth value `Q`{.Agda} and `A`{
 <!--en-->
 The pair `w`{.Agda} of a small equivalent and its property comes from `extract`{.Agda}. The property is null, because implications between null propositions are null, and any two small equivalents are equal by `Ω₀≡`{.Agda}; the target `Ω₀ ℓ`{.Agda} is a sheaf.
 <!--zh-->
-小等价物及其性质所成的序对 `w`{.Agda} 来自 `extract`{.Agda}。该性质是零化命题，因为零化命题之间的蕴涵是零化命题；任意两个小等价物由 `Ω₀≡`{.Agda} 相等；目标 `Ω₀ ℓ`{.Agda} 是层。
+小等价物及其性质所成的序对 `w`{.Agda} 来自 `extract`{.Agda}。该性质是零化命题，因为零化命题之间的蕴涵是零化命题；任意两个小等价物由 `Ω₀≡`{.Agda} 相等；目标 `Ω₀ ℓ`{.Agda} 是[层]{.term-ref #sheaf}。
 <!--ja-->
 小さな同値物とその性質の対 `w`{.Agda} は `extract`{.Agda} から得られる。零化命題の間の含意は零化命題なので、この性質は零化的であり、任意の二つの小さな同値物は `Ω₀≡`{.Agda} によって等しい。行き先 `Ω₀ ℓ`{.Agda} は層である。
 <!--/-->
@@ -1857,7 +1857,7 @@ The cycle answers the question that Theorem 0 leaves open. The internal excluded
 | sheaf existential as double negation | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}, under null resizing |
 : What holds for free at one level costs exactly null resizing one level up
 <!--zh-->
-这个循环回答了定理 0 留下的问题。那里证明的内部排中律等价于零化命题降级，所以在内部找到它，就等于在内部找到了这个假设。内部降级也给不出更多：它的见证位于层中且唯一，因此内部陈述可以提取为外部陈述。免费的是同一等级上的一切；被假设的恰好是从等级 `ℓ-suc ℓ`{.Agda} 到等级 `ℓ`{.Agda} 的跨越。
+这个循环回答了定理 0 留下的问题。那里证明的内部排中律等价于零化命题降级，所以在内部找到它，就等于在内部找到了这个假设。内部降级也给不出更多：它的见证位于[层]{.term-ref #sheaf}中且唯一，因此内部陈述可以提取为外部陈述。免费的是同一等级上的一切；被假设的恰好是从等级 `ℓ-suc ℓ`{.Agda} 到等级 `ℓ`{.Agda} 的跨越。
 
 | 陈述 | 在等级 `ℓ`{.Agda} | 高一个等级 |
 | --- | --- | --- |
@@ -1974,7 +1974,7 @@ Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}
 <!--zh-->
 ## 小结
 
-对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，层宇宙是层 (`isSheaf𝔅`{.Agda})，层中的唯一元素无需假设即可取出 (`extract`{.Agda})。在零化命题降级 (`NR`{.Agda}) 之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，不可反驳的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})。本书唯一的假设层化命题宇宙降级 (`ΩResizing♯`{.Agda}) 由命题宇宙降级推出 (`Ωr→Ω♯r`{.Agda})，并分解为零化命题降级与稳定命题宇宙降级 (`Ω♯r↔NR×Ω₀r`{.Agda})；后一半说的是层化的布尔类型是小的 (`Bool♯≃Ω₀`{.Agda})，它本身是零化命题 (`nullΩ₀r`{.Agda})，并由弱排中律推出 (`WEM→Ω₀r`{.Agda})。仅在零化命题降级之下，`Ω♯ ℓ`{.Agda} 中的每个真值就都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。在同一个等级上，这一切都是免费的 (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})；高一个等级时，内部排中律、稳定性与内部降级各自等价于零化命题降级 (`IEM↔NR`{.Agda}，经由 `IEM→IR`{.Agda}、`IR→NR`{.Agda}、`NR→NS`{.Agda}、`NS→IEM`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；而使零化命题的逻辑成为经典逻辑的，恰好是零化命题跨越一个等级的降级，这是任何内部论证都提供不了的。模块 `Encoding`{.Agda} 为小真值提供小编码 (`code`{.Agda}、`decode`{.Agda})，供以它们索引集合的章节使用。
+对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素无需假设即可取出 (`extract`{.Agda})。在零化命题降级 (`NR`{.Agda}) 之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，不可反驳的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})。本书唯一的假设层化命题宇宙降级 (`ΩResizing♯`{.Agda}) 由命题宇宙降级推出 (`Ωr→Ω♯r`{.Agda})，并分解为零化命题降级与稳定命题宇宙降级 (`Ω♯r↔NR×Ω₀r`{.Agda})；后一半说的是层化的布尔类型是小的 (`Bool♯≃Ω₀`{.Agda})，它本身是零化命题 (`nullΩ₀r`{.Agda})，并由弱排中律推出 (`WEM→Ω₀r`{.Agda})。仅在零化命题降级之下，`Ω♯ ℓ`{.Agda} 中的每个真值就都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。在同一个等级上，这一切都是免费的 (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})；高一个等级时，内部排中律、稳定性与内部降级各自等价于零化命题降级 (`IEM↔NR`{.Agda}，经由 `IEM→IR`{.Agda}、`IR→NR`{.Agda}、`NR→NS`{.Agda}、`NS→IEM`{.Agda})。因此，只要目标是[层]{.term-ref #sheaf}，对未被判定的命题分情形就能产生数据；而使零化命题的逻辑成为经典逻辑的，恰好是零化命题跨越一个等级的降级，这是任何内部论证都提供不了的。模块 `Encoding`{.Agda} 为小真值提供小编码 (`code`{.Agda}、`decode`{.Agda})，供以它们索引集合的章节使用。
 <!--ja-->
 ## まとめ
 

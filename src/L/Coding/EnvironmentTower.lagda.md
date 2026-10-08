@@ -68,7 +68,7 @@ The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} hold
 
 长度为 `n`{.Agda}、取值于可构造集合 `W`{.Agda} 的环境构成前面各章的集合 `envSet W n`{.Agda}。为了一次处理所有长度，我们把每个数码与它的环境集配成对，并把这些对收集为一个可构造集合，即环境塔。塔有两种描述。第一种是模型内的构造：先取一个含有所有这些对的界，再用量词无界的分离公式把它缩小到这些对。第二种是公式 `towerAt`{.Agda}，其中每个量词都有界，它说一个集合 `E`{.Agda} 必须含有什么，才能使它的成员中的有序对恰是标准条目。本章构造第一种描述，写出第二种，并证明两者一致。
 
-词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是层级中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`AbsL`{.Agda} 给出 `S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda}。
+词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`AbsL`{.Agda} 给出 `S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda}。
 <!--ja-->
 ## 塔の二つの記述
 
@@ -599,7 +599,7 @@ module EnvFacts (W : S) where
 <!--en-->
 **Construction** (`ι`{.Agda}) The embedding `ι`{.Agda} presents a member of `W`{.Agda} as a set of the hierarchy. An environment of length `k`{.Agda} is then an element of `Ix W k`{.Agda}, a function from `Fin k`{.Agda} to the presented members, and its graph uses the images under `ι`{.Agda}.
 <!--zh-->
-**构造** (`ι`{.Agda}) 嵌入 `ι`{.Agda} 把 `W`{.Agda} 的成员呈现为层级中的集合。于是，长度为 `k`{.Agda} 的环境是 `Ix W k`{.Agda} 的元素，即从 `Fin k`{.Agda} 到被呈现成员的函数，它的图使用 `ι`{.Agda} 下的像。
+**构造** (`ι`{.Agda}) 嵌入 `ι`{.Agda} 把 `W`{.Agda} 的成员呈现为[层级]{.term-ref #hierarchy}中的集合。于是，长度为 `k`{.Agda} 的环境是 `Ix W k`{.Agda} 的元素，即从 `Fin k`{.Agda} 到被呈现成员的函数，它的图使用 `ι`{.Agda} 下的像。
 <!--ja-->
 **構成** (`ι`{.Agda}) 埋め込み `ι`{.Agda} は `W`{.Agda} の要素を階層の集合として表す。すると長さ `k`{.Agda} の環境は `Ix W k`{.Agda} の要素、すなわち `Fin k`{.Agda} から表された要素への関数であり、そのグラフは `ι`{.Agda} による像を使う。
 <!--/-->
@@ -835,7 +835,7 @@ The module opens the facts of the preceding section, which are about the same se
 <!--en-->
 The embedding `ι`{.Agda} is named again, so that each value of `W`{.Agda} can be presented as a set of the hierarchy where the coding needs it.
 <!--zh-->
-嵌入 `ι`{.Agda} 再次命名，使 `W`{.Agda} 的每个取值在编码需要时都可以呈现为层级中的集合。
+嵌入 `ι`{.Agda} 再次命名，使 `W`{.Agda} 的每个取值在编码需要时都可以呈现为[层级]{.term-ref #hierarchy}中的集合。
 <!--ja-->
 埋め込み `ι`{.Agda} を改めて名づけ、符号化が必要とするところで `W`{.Agda} の各値を階層の集合として表せるようにする。
 <!--/-->
@@ -1086,7 +1086,7 @@ The base entry pairs the numeral zero with the singleton of the empty set. The f
 
 基条目把数码零与空集的单元素集配成对。公式 `sglEmpty`{.Agda} 识别第二坐标，本节证明它恰好识别 `envSet W 0`{.Agda}。在此之前，我们需要把数码取为载体的元素，使它们可以填入环境的槽位。
 
-**定义** (`nn`{.Agda}) 层级的数码 `# k`{.Agda}，连同它是可构造的证书 `numL k`{.Agda}，是 `S`{.Agda} 的元素。
+**定义** (`nn`{.Agda}) [层级]{.term-ref #hierarchy}的数码 `# k`{.Agda}，连同它是可构造的证书 `numL k`{.Agda}，是 `S`{.Agda} 的元素。
 <!--ja-->
 ## 基底の項目
 
@@ -1335,7 +1335,7 @@ The same statement, packaged as a null proposition and named `EntryP`{.Agda}.
 <!--en-->
 The induction runs over the first coordinate. For a set `nv`{.Agda} of the hierarchy, the statement `Z nv`{.Agda} says that every pair of constructible sets `n`{.Agda} and `F`{.Agda} with `n`{.Agda} equal to `nv`{.Agda} and with the ordered pair in `E`{.Agda} is a standard entry. It is a proposition because `EntryP`{.Agda} is.
 <!--zh-->
-归纳沿第一坐标进行。对层级中的集合 `nv`{.Agda}，陈述 `Z nv`{.Agda} 说：对每一对可构造集合 `n`{.Agda} 与 `F`{.Agda}，只要 `n`{.Agda} 等于 `nv`{.Agda} 且有序对在 `E`{.Agda} 中，它就是标准条目。它是命题，因为 `EntryP`{.Agda} 是命题。
+归纳沿第一坐标进行。对[层级]{.term-ref #hierarchy}中的集合 `nv`{.Agda}，陈述 `Z nv`{.Agda} 说：对每一对可构造集合 `n`{.Agda} 与 `F`{.Agda}，只要 `n`{.Agda} 等于 `nv`{.Agda} 且有序对在 `E`{.Agda} 中，它就是标准条目。它是命题，因为 `EntryP`{.Agda} 是命题。
 <!--ja-->
 帰納法は第一座標の上で進む。階層の集合 `nv`{.Agda} について、主張 `Z nv`{.Agda} は、`n`{.Agda} が `nv`{.Agda} に等しく順序対が `E`{.Agda} にある構成可能集合の対 `n`{.Agda}、`F`{.Agda} がすべて標準項目であることを述べる。`EntryP`{.Agda} が命題なので、これも命題である。
 <!--/-->
@@ -1350,7 +1350,7 @@ The induction runs over the first coordinate. For a set `nv`{.Agda} of the hiera
 <!--en-->
 **Lemma** (`nullZ`{.Agda}) The predicate `Z`{.Agda} is null. Membership induction in the hierarchy needs a null predicate, and `Z nv`{.Agda} is a universal quantification whose conclusion is a null proposition, by `null∥∥♯`{.Agda}.
 <!--zh-->
-**引理** (`nullZ`{.Agda}) 谓词 `Z`{.Agda} 是零化的。层级中的成员关系归纳需要零化谓词，而 `Z nv`{.Agda} 是结论为零化命题的全称量化，由 `null∥∥♯`{.Agda} 得到。
+**引理** (`nullZ`{.Agda}) 谓词 `Z`{.Agda} 是零化的。[层级]{.term-ref #hierarchy}中的成员关系归纳需要零化谓词，而 `Z nv`{.Agda} 是结论为零化命题的全称量化，由 `null∥∥♯`{.Agda} 得到。
 <!--ja-->
 **補題** (`nullZ`{.Agda}) 述語 `Z`{.Agda} は零化的である。階層での所属帰納法には零化的な述語が要り、`Z nv`{.Agda} は結論が零化命題である全称量化なので、`null∥∥♯`{.Agda} によりそうである。
 <!--/-->

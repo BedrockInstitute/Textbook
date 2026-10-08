@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个层中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个[层]{.term-ref #stage}中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -59,7 +59,7 @@ To quantify over environments inside the constructible universe, as separation d
 <!--zh-->
 ## 作为小族的环境
 
-要像分离公理那样在可构造宇宙内部对环境量化，给定可构造集合 `B`{.Agda} 之上某个长度的全体环境之集，本身必须是这个宇宙的一个元素。所用的路线只需已有的公理。长度为 `n`{.Agda} 的、取值于 `B`{.Agda} 的环境，由 `n`{.Agda} 个位置上各取 `B`{.Agda} 的一个呈现指标所决定，所以这些环境由一个小类型索引。每个环境的图都是可构造集合，因此所有的图都落在同一层之下；用环境图的描述去分离这一层，留下的恰是这些环境。
+要像分离公理那样在可构造宇宙内部对环境量化，给定可构造集合 `B`{.Agda} 之上某个长度的全体环境之集，本身必须是这个宇宙的一个元素。所用的路线只需已有的公理。长度为 `n`{.Agda} 的、取值于 `B`{.Agda} 的环境，由 `n`{.Agda} 个位置上各取 `B`{.Agda} 的一个呈现指标所决定，所以这些环境由一个小类型索引。每个环境的图都是可构造集合，因此所有的图都落在同一[层]{.term-ref #stage}之下；用环境图的描述去分离这一[层]{.term-ref #stage}，留下的恰是这些环境。
 <!--ja-->
 ## 小さい族としての環境
 
@@ -84,7 +84,7 @@ open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId'
 <!--en-->
 The carrier `S`{.Agda} and the membership `_∈ˢ_`{.Agda} of the constructible structure are opened, together with the membership `_∈ᵗ_`{.Agda} of the hierarchy and the connectives of null propositions.
 <!--zh-->
-这里打开可构造结构的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，以及层级的成员关系 `_∈ᵗ_`{.Agda} 和零化命题上的联结词。
+这里打开可构造结构的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，以及[层级]{.term-ref #hierarchy}的成员关系 `_∈ᵗ_`{.Agda} 和零化命题上的联结词。
 <!--ja-->
 構成可能構造の台 `S`{.Agda} と所属 `_∈ˢ_`{.Agda}、階層の所属 `_∈ᵗ_`{.Agda}、零化命題上の結合子を開く。
 <!--/-->
@@ -117,11 +117,11 @@ Recovering an environment from its graph will require extracting a unique elemen
 
 **Lemma** (`isSheafS`{.Agda}) The type `S`{.Agda} of constructible sets is a sheaf.
 <!--zh-->
-## 载体是层
+## 载体是[层]{.term-ref #sheaf}
 
 从图恢复环境，需要从层化存在量化中抽出 `S`{.Agda} 的唯一元素。当 `S`{.Agda} 是[层]{.term-ref #sheaf}时这可以做到：以不可反驳命题为索引的 `S`{.Agda} 的元素族，恰好粘合成一个元素。
 
-**引理** (`isSheafS`{.Agda}) 可构造集合的类型 `S`{.Agda} 是层。
+**引理** (`isSheafS`{.Agda}) 可构造集合的类型 `S`{.Agda} 是[层]{.term-ref #sheaf}。
 <!--ja-->
 ## 台は層である
 
@@ -141,7 +141,7 @@ private
 <!--en-->
 **Proof** The sheaf condition asks that sending an element to the constant family be an equivalence, and we exhibit an isomorphism. Its inverse `g`{.Agda} glues a family `k`{.Agda} of constructible sets by gluing the underlying sets in the sheaf `V♯`{.Agda} of the hierarchy. The glued set is constructible, because constructibility is a null proposition and holds at every `p`{.Agda}.
 <!--zh-->
-**证明** 层条件要求「把元素送到常值族」是等价，我们给出一个同构。它的逆 `g`{.Agda} 把一族可构造集合 `k`{.Agda} 通过在层级的层 `V♯`{.Agda} 中粘合[底层]{.gloss}集合来粘合。粘合所得的集合是可构造的，因为可构造性是零化命题，并且在每个 `p`{.Agda} 处成立。
+**证明** [层]{.term-ref #sheaf}条件要求「把元素送到常值族」是等价，我们给出一个同构。它的逆 `g`{.Agda} 把一族可构造集合 `k`{.Agda} 通过在作为[层]{.term-ref #sheaf}的累积层级 `V♯`{.Agda} 中粘合[底层]{.gloss}集合来粘合。粘合所得的集合是可构造的，因为可构造性是零化命题，并且在每个 `p`{.Agda} 处成立。
 <!--ja-->
 **証明** 層の条件は、要素から定数の族への対応が同値であることを求める。ここでは同型を与える。その逆 `g`{.Agda} は、構成可能集合の族 `k`{.Agda} を、階層の層 `V♯`{.Agda} で基礎の集合を貼り合わせることで貼り合わせる。貼り合わせた集合は構成可能である。構成可能性は零化命題で、すべての `p`{.Agda} で成り立つからである。
 <!--/-->
@@ -169,7 +169,7 @@ The two round trips are equations between constructible sets. Constructibility i
 <!--en-->
 For `ret`{.Agda}, gluing a constant family returns the constant. Two sets that agree on an irrefutable proposition are equal in the sheaf `V♯`{.Agda} by `sepSheaf`{.Agda}, and `glueSheaf-β`{.Agda} gives the agreement.
 <!--zh-->
-对 `ret`{.Agda}，粘合一个常值族得回这个常值。在不可反驳命题上相合的两个集合，在层 `V♯`{.Agda} 中由 `sepSheaf`{.Agda} 相等，相合性由 `glueSheaf-β`{.Agda} 给出。
+对 `ret`{.Agda}，粘合一个常值族得回这个常值。在不可反驳命题上相合的两个集合，在[层]{.term-ref #sheaf} `V♯`{.Agda} 中由 `sepSheaf`{.Agda} 相等，相合性由 `glueSheaf-β`{.Agda} 给出。
 <!--ja-->
 `ret`{.Agda} では、定数の族を貼り合わせるとその定数に戻る。反論不能な命題の上で一致する二つの集合は、層 `V♯`{.Agda} で `sepSheaf`{.Agda} により等しく、一致は `glueSheaf-β`{.Agda} が与える。
 <!--/-->
@@ -187,11 +187,11 @@ A single stage must contain every environment graph of a given length. Each cons
 
 **Lemma** (`stageFor`{.Agda}) For every family `f`{.Agda} of constructible sets indexed by a type `X`{.Agda} of the universe `Type ℓ`{.Agda}, there is an ordinal `β`{.Agda} such that every `f x`{.Agda} belongs to the stage `Lset β`{.Agda}.
 <!--zh-->
-## 小族之下的一层
+## 小族之下的一[层]{.term-ref #stage}
 
-一个层必须包含给定长度的所有环境图。每个可构造集合都落在某一层中，由小类型索引的族，其层索引有上界序数。
+一个[层]{.term-ref #stage}必须包含给定长度的所有环境图。每个可构造集合都落在某一[层]{.term-ref #stage}中，由小类型索引的族，其层索引有上界序数。
 
-**引理** (`stageFor`{.Agda}) 对于由宇宙 `Type ℓ`{.Agda} 中的类型 `X`{.Agda} 索引的每个可构造集合族 `f`{.Agda}，存在序数 `β`{.Agda}，使每个 `f x`{.Agda} 都属于层 `Lset β`{.Agda}。
+**引理** (`stageFor`{.Agda}) 对于由宇宙 `Type ℓ`{.Agda} 中的类型 `X`{.Agda} 索引的每个可构造集合族 `f`{.Agda}，存在序数 `β`{.Agda}，使每个 `f x`{.Agda} 都属于[层]{.term-ref #stage} `Lset β`{.Agda}。
 <!--ja-->
 ## 小さい族を覆う段階
 
@@ -208,7 +208,7 @@ stageFor : (X : Type ℓ) (f : X → S)
 <!--en-->
 **Proof** The stage index `stage`{.Agda} of `f x`{.Agda} is an ordinal, and `f x`{.Agda} belongs to the stage at that ordinal. We take for `β`{.Agda} the bounding ordinal of the family of these stage indices, with its two properties named in the `where` block.
 <!--zh-->
-**证明** `f x`{.Agda} 的层索引 `stage`{.Agda} 是序数，并且 `f x`{.Agda} 属于该序数处的层。我们取这族层索引的上界序数作 `β`{.Agda}，它的两条性质在 `where` 块中命名。
+**证明** `f x`{.Agda} 的层索引 `stage`{.Agda} 是序数，并且 `f x`{.Agda} 属于该序数处的[层]{.term-ref #stage}。我们取这族层索引的上界序数作 `β`{.Agda}，它的两条性质在 `where` 块中命名。
 <!--ja-->
 **証明** `f x`{.Agda} の段階の添字 `stage`{.Agda} は順序数であり、`f x`{.Agda} はその順序数での段階に属する。`β`{.Agda} として、これらの段階の添字の族の上界順序数を取る。その二つの性質は `where` ブロックで名づける。
 <!--/-->
@@ -248,7 +248,7 @@ Its first component is `β`{.Agda}, and its second component states that `β`{.A
 <!--en-->
 Each `f x`{.Agda} lies in `Lset β`{.Agda}. Its stage index is an element of `β`{.Agda}, so the monotonicity `Lset-mono`{.Agda} of the stages carries the membership of `f x`{.Agda} in its own stage up to `Lset β`{.Agda}.
 <!--zh-->
-每个 `f x`{.Agda} 都在 `Lset β`{.Agda} 中。它的层索引是 `β`{.Agda} 的元素，所以层的单调性 `Lset-mono`{.Agda} 把 `f x`{.Agda} 属于自己那一层，提升为属于 `Lset β`{.Agda}。
+每个 `f x`{.Agda} 都在 `Lset β`{.Agda} 中。它的层索引是 `β`{.Agda} 的元素，所以[层]{.term-ref #stage}的单调性 `Lset-mono`{.Agda} 把 `f x`{.Agda} 属于自己那一[层]{.term-ref #stage}，提升为属于 `Lset β`{.Agda}。
 <!--ja-->
 各 `f x`{.Agda} は `Lset β`{.Agda} に属する。その段階の添字は `β`{.Agda} の要素なので、段階の単調性 `Lset-mono`{.Agda} が、`f x`{.Agda} が自分の段階に属することを `Lset β`{.Agda} への所属へ持ち上げる。
 <!--/-->
@@ -316,7 +316,7 @@ module _ (B : S) where
 <!--zh-->
 **引理** (`envSL`{.Agda}) 环境 `g`{.Agda} 的图 (其分量是集合 `(ix (g i)) .fst`{.Agda}) 是可构造的。这个引理是不透明的，所以在使用处不会展开它的证明体。
 
-**证明** 只要图的所有有序对落在同一层中，由 `envL`{.Agda} 图就是可构造的。我们在 `where` 块中找到这一层。
+**证明** 只要图的所有有序对落在同一[层]{.term-ref #stage}中，由 `envL`{.Agda} 图就是可构造的。我们在 `where` 块中找到这一[层]{.term-ref #stage}。
 <!--ja-->
 **補題** (`envSL`{.Agda}) 環境 `g`{.Agda} のグラフ (その成分は集合 `(ix (g i)) .fst`{.Agda}) は構成可能である。この補題は不透明なので、使用箇所で本体は展開されない。
 
@@ -331,7 +331,7 @@ module _ (B : S) where
 <!--en-->
 The clause applies `envL`{.Agda} to a stage `β`{.Agda}, to the proof `oβ`{.Agda} that `β`{.Agda} is an ordinal, and to the membership `mem`{.Agda} of every pair in that stage.
 <!--zh-->
-这个子句把 `envL`{.Agda} 作用于一层 `β`{.Agda}、`β`{.Agda} 是序数的证明 `oβ`{.Agda}，以及每个有序对都属于这一层的 `mem`{.Agda}。
+这个子句把 `envL`{.Agda} 作用于一[层]{.term-ref #stage} `β`{.Agda}、`β`{.Agda} 是序数的证明 `oβ`{.Agda}，以及每个有序对都属于这一[层]{.term-ref #stage}的 `mem`{.Agda}。
 <!--ja-->
 この節は、段階 `β`{.Agda}、`β`{.Agda} が順序数であることの証明 `oβ`{.Agda}、すべての対がその段階に属することの `mem`{.Agda} に `envL`{.Agda} を適用する。
 <!--/-->
@@ -357,7 +357,7 @@ The pair at position `i`{.Agda} is built inside the model by `prʟ`{.Agda} from 
 <!--en-->
 The family of these pairs is indexed by the lifted positions, a small type, so `stageFor`{.Agda} gives a stage that contains all of them.
 <!--zh-->
-这些有序对的族由提升后的位置索引，这是小类型，所以 `stageFor`{.Agda} 给出包含它们全体的一层。
+这些有序对的族由提升后的位置索引，这是小类型，所以 `stageFor`{.Agda} 给出包含它们全体的一[层]{.term-ref #stage}。
 <!--ja-->
 これらの対の族は持ち上げた位置で添字付けられ、これは小さい型なので、`stageFor`{.Agda} がそれらすべてを含む段階を与える。
 <!--/-->
@@ -371,7 +371,7 @@ The family of these pairs is indexed by the lifted positions, a small type, so `
 <!--en-->
 We name the ordinal of this stage `β`{.Agda}, and its property of being an ordinal `oβ`{.Agda}.
 <!--zh-->
-我们把这一层的序数记作 `β`{.Agda}，把它是序数这一性质记作 `oβ`{.Agda}。
+我们把这一[层]{.term-ref #stage}的序数记作 `β`{.Agda}，把它是序数这一性质记作 `oβ`{.Agda}。
 <!--ja-->
 この段階の順序数を `β`{.Agda} と書き、それが順序数であることを `oβ`{.Agda} と書く。
 <!--/-->
@@ -456,8 +456,8 @@ We now write the description that selects the environment graphs. The numeral `k
 <!--zh-->
 **构造** (`sf`{.Agda} `amb`{.Agda}) 这两个私有辅助对象固定被分离的集合。
 
-- `sf`{.Agda} 一个包含长度为 `n`{.Agda} 的所有环境的图的层，由 `stageFor`{.Agda} 作用于小族 `envS`{.Agda} 得到。
-- `amb`{.Agda} 分离的外围集合，即该层处的可构造集合 `Lset β`{.Agda}。
+- `sf`{.Agda} 一个包含长度为 `n`{.Agda} 的所有环境的图的[层]{.term-ref #stage}，由 `stageFor`{.Agda} 作用于小族 `envS`{.Agda} 得到。
+- `amb`{.Agda} 分离的外围集合，即该[层]{.term-ref #stage}处的可构造集合 `Lset β`{.Agda}。
 <!--ja-->
 **構成** (`sf`{.Agda} `amb`{.Agda}) これらの非公開の補助対象が、分出される集合を固定する。
 
@@ -509,7 +509,7 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--zh-->
 ## 每个环境都属于这个集合
 
-设 `g`{.Agda} 是取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境。由 `envSet-mem`{.Agda}，当它的图落在外围的层中并且满足 `envFo n`{.Agda} 时，它属于 `envSet n`{.Agda}。前者由层的选取保证。后者才是真正的工作：以 `nn n`{.Agda} 和 `B`{.Agda} 为两个见证，它要求图满足 `envOverAt`{.Agda} 的四个合取项。
+设 `g`{.Agda} 是取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境。由 `envSet-mem`{.Agda}，当它的图落在外围的[层]{.term-ref #stage}中并且满足 `envFo n`{.Agda} 时，它属于 `envSet n`{.Agda}。前者由[层]{.term-ref #stage}的选取保证。后者才是真正的工作：以 `nn n`{.Agda} 和 `B`{.Agda} 为两个见证，它要求图满足 `envOverAt`{.Agda} 的四个合取项。
 <!--ja-->
 ## すべての環境はこの集合に属する
 
@@ -844,7 +844,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 <!--en-->
 **Proof** The numeral of `i`{.Agda} belongs to the domain `# n`{.Agda}, and the domain conjunct `domAt-in`{.Agda} turns this into a sheaf existential of an entry. By `entryUnique`{.Agda} the entry is unique, and `S`{.Agda} is a sheaf, so the extraction theorem `extract`{.Agda} returns the entry itself, with no choice involved.
 <!--zh-->
-**证明** `i`{.Agda} 的数码属于定义域 `# n`{.Agda}，定义域合取项 `domAt-in`{.Agda} 把这一点变成条目的层化存在量化。由 `entryUnique`{.Agda} 条目是唯一的，而 `S`{.Agda} 是层，所以抽取定理 `extract`{.Agda} 返回条目本身，其间不涉及任何选取。
+**证明** `i`{.Agda} 的数码属于定义域 `# n`{.Agda}，定义域合取项 `domAt-in`{.Agda} 把这一点变成条目的层化存在量化。由 `entryUnique`{.Agda} 条目是唯一的，而 `S`{.Agda} 是[层]{.term-ref #sheaf}，所以抽取定理 `extract`{.Agda} 返回条目本身，其间不涉及任何选取。
 <!--ja-->
 **証明** `i`{.Agda} の数項は定義域 `# n`{.Agda} に属し、定義域の連言肢 `domAt-in`{.Agda} がこれを項目の層化存在量化に変える。`entryUnique`{.Agda} により項目は一意であり、`S`{.Agda} は層なので、取り出し定理 `extract`{.Agda} が項目そのものを返す。選択は一切用いない。
 <!--/-->
@@ -991,7 +991,7 @@ The two directions now describe `envSet n`{.Agda}. First, the graph of every env
 
 两个方向合起来描述 `envSet n`{.Agda}。首先，每个环境的图都属于它。
 
-**引理** (`envSet-in`{.Agda}) 对取值于 `B`{.Agda}、长度为 `n`{.Agda} 的每个环境 `g`{.Agda}，集合 `envS g`{.Agda} 属于 `envSet n`{.Agda}。由 `envSet-mem`{.Agda}，我们给出它属于外围的层 (来自 `stageFor`{.Agda}) 以及满足 `envFo n`{.Agda} (即 `envSetIn`{.Agda})。
+**引理** (`envSet-in`{.Agda}) 对取值于 `B`{.Agda}、长度为 `n`{.Agda} 的每个环境 `g`{.Agda}，集合 `envS g`{.Agda} 属于 `envSet n`{.Agda}。由 `envSet-mem`{.Agda}，我们给出它属于外围的[层]{.term-ref #stage} (来自 `stageFor`{.Agda}) 以及满足 `envFo n`{.Agda} (即 `envSetIn`{.Agda})。
 <!--ja-->
 ## 環境の集合への所属
 
@@ -1073,7 +1073,7 @@ The set `envSet n`{.Agda} is cut out by separation from a stage that contains th
 <!--zh-->
 ## 小结
 
-集合 `envSet n`{.Agda} 是用描述 `envFo n`{.Agda}，从包含取值于 `B`{.Agda}、长度为 `n`{.Agda} 的所有环境的图的一层中分离出来的。引理 `envSet-in`{.Agda} 把每个环境的图放进它，`envSet-out`{.Agda} 则从任一元素恢复出以它为图的环境。恢复用到 `envOverAt`{.Agda} 的全部四个合取项：定义域在每个位置给出条目，单值性使它唯一，从而 `extract`{.Agda} 能把它交还；有序对合取项则说明不会出现别的元素。因此，`envSet n`{.Agda} 的元素恰是取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境的图。下一章用分离公理，从这个集合中截出各公式的满足集。
+集合 `envSet n`{.Agda} 是用描述 `envFo n`{.Agda}，从包含取值于 `B`{.Agda}、长度为 `n`{.Agda} 的所有环境的图的一[层]{.term-ref #stage}中分离出来的。引理 `envSet-in`{.Agda} 把每个环境的图放进它，`envSet-out`{.Agda} 则从任一元素恢复出以它为图的环境。恢复用到 `envOverAt`{.Agda} 的全部四个合取项：定义域在每个位置给出条目，单值性使它唯一，从而 `extract`{.Agda} 能把它交还；有序对合取项则说明不会出现别的元素。因此，`envSet n`{.Agda} 的元素恰是取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境的图。下一章用分离公理，从这个集合中截出各公式的满足集。
 <!--ja-->
 ## まとめ
 

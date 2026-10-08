@@ -227,11 +227,11 @@ Once formulas can be unboundedly quantified, the natural next question is how ma
 <!--zh-->
 ## Σ₁ 与 Π₁
 
-公式既然可以无界量化，下一个自然的问题是：公式可以含多少个无界量词、是哪种。Σ₁ 与 Π₁ 恰好对一段量词作出回答：Σ₁ 见证要么是 Δ₀ 见证，要么是对某个 Σ₁ 见证 (其体公式) 再多施加一个无界存在量词。因此 Σ₁ 见证构成一个套在自己之上的类型，记录 Δ₀ 核心之上任意有限段存在量词；Π₁ 则是同一构造、极性翻转。两类都不允许两种量词交替，且每个约束词消耗元数 `suc n` 的体、产出元数 `n` 的公式。这里的两族是独立定义的；下一节把同一想法重组成按级别下标的统一层谱。
+公式既然可以无界量化，下一个自然的问题是：公式可以含多少个无界量词、是哪种。Σ₁ 与 Π₁ 恰好对一段量词作出回答：Σ₁ 见证要么是 Δ₀ 见证，要么是对某个 Σ₁ 见证 (其体公式) 再多施加一个无界存在量词。因此 Σ₁ 见证构成一个套在自己之上的类型，记录 Δ₀ 核心之上任意有限段存在量词；Π₁ 则是同一构造、极性翻转。两类都不允许两种量词交替，且每个约束词消耗元数 `suc n` 的体、产出元数 `n` 的公式。这里的两族是独立定义的；下一节把同一想法重组成按级别下标的统一的 Lévy 层谱。
 <!--ja-->
 ## Σ₁ と Π₁
 
-論理式が非有界に量化できるなら、次の自然な問いは、いくつの、どの種の非有界量化子を含んでよいかである。Σ₁ と Π₁ はちょうど一つの列について答える。Σ₁ の証拠は、Δ₀ の証拠であるか、本体に対する Σ₁ の証拠に非有界な存在量化子をもう一つ施したものである。つまり Σ₁ の証拠は自分自身の上に重なる型をなし、Δ₀ の核の上の任意に有限な存在量化子の列を記録する。Π₁ は同じ構成で極性を逆にしたものである。どちらのクラスも二種の量化子の交替を許さず、各束縛子はアリティ `suc n` の本体を消費してアリティ `n` の論理式を生む。ここでの二つの族は独立に定義されており、次の節が同じ考えをレベルで添字付けられた一様な階層へ組み替える。
+論理式が非有界に量化できるなら、次の自然な問いは、いくつの、どの種の非有界量化子を含んでよいかである。Σ₁ と Π₁ はちょうど一つの列について答える。Σ₁ の証拠は、Δ₀ の証拠であるか、本体に対する Σ₁ の証拠に非有界な存在量化子をもう一つ施したものである。つまり Σ₁ の証拠は自分自身の上に重なる型をなし、Δ₀ の核の上の任意に有限な存在量化子の列を記録する。Π₁ は同じ構成で極性を逆にしたものである。どちらのクラスも二種の量化子の交替を許さず、各束縛子はアリティ `suc n` の本体を消費してアリティ `n` の論理式を生む。ここでの二つの族は独立に定義されており、次の節が同じ考えをレベルで添字付けられた一様な Lévy 階層へ組み替える。
 <!--/-->
 
 <!--en-->
@@ -267,7 +267,7 @@ data Π₁ {ℓc} {K : Type ℓc} : ∀ {n} → Formula K n → Type ℓc where
 
 One fixed block of unbounded quantifiers is only the first rung. The general Lévy hierarchy grades formulas by how often the polarity of their unbounded quantifiers alternates, and this chapter encodes the grading with two mutually defined inductive families, `Σₙ` and `Πₙ`, each carrying a natural number level `k`. The index `k` is a bound supplied by the witness itself: a witness at level `k` may use up to `k` alternations, but need not use exactly `k`, because Δ₀ formulas embed at every level. The implicit `n` remains the formula's arity, a separate bookkeeping that must not be confused with `k`. Each family closes under its own unbounded quantifier at a fixed level, while `σ-Π` and `π-Σ` are the two alternation steps that raise the index by crossing between the families.
 <!--zh-->
-## 一般层谱
+## 一般的 Lévy 层谱
 
 一段固定的无界量词只是第一级。一般 Lévy 层谱按无界量词极性交替的次数为公式分级，本章用两个互定义的归纳族 `Σₙ` 与 `Πₙ` 来编码这种分级，各带自然数级别 `k`。下标 `k` 是由见证自身提供的一个界：级别 `k` 的见证至多可用 `k` 次交替，但不必恰好用 `k` 次，因为 Δ₀ 公式在每个级别都有嵌入。隐含的 `n` 仍是公式的元数，是另一回事，不可与 `k` 混淆。每个族在固定级别上对自己那种无界量词封闭，而 `σ-Π` 与 `π-Σ` 则是跨越两族、抬升下标的两个交替步骤。
 <!--ja-->

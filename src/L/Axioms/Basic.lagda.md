@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一层的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一层恰由本层的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一[层]{.term-ref #stage}的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -58,7 +58,7 @@ A set is constructible when it lies in some stage whose index is an ordinal, and
 <!--zh-->
 ## 可构造集合与可定义子集
 
-集合是可构造的，当且仅当它落在某个以序数为索引的层中；每一层收集前面各层的可定义子集。这里有两个结构。第一个是累积层级及其结构 `𝒮ᵥ`{.Agda}，其成员关系类型记作 `x ∈ᵗ y`{.Agda}。第二个是可构造宇宙及其结构 `𝒮ʟ`{.Agda}，它的元素是累积层级中的集合连同可构造性的证明。
+集合是可构造的，当且仅当它落在某个以序数为索引的[层]{.term-ref #stage}中；每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。这里有两个结构。第一个是累积层级及其结构 `𝒮ᵥ`{.Agda}，其成员关系类型记作 `x ∈ᵗ y`{.Agda}。第二个是可构造宇宙及其结构 `𝒮ʟ`{.Agda}，它的元素是累积层级中的集合连同可构造性的证明。
 <!--ja-->
 ## 構成可能集合と定義可能部分集合
 
@@ -97,7 +97,7 @@ open ModelL using ( SetOf; setOf-unique )
 <!--en-->
 **Lemma** (`𝒟ₒ→isL`{.Agda}) A definable subset of a stage with an ordinal index is constructible. If `x`{.Agda} belongs to `𝒟ₒ (Lset σ)`{.Agda}, then `Lset-in`{.Agda} puts `x`{.Agda} in the next stage `Lset (sucV σ)`{.Agda}, through the index `σ ∈ᵗ sucV σ`{.Agda}, and `sucV σ`{.Agda} is an ordinal by `suc-ord`{.Agda}.
 <!--zh-->
-**引理** (`𝒟ₒ→isL`{.Agda}) 以序数为索引的层的可定义子集是可构造的。若 `x`{.Agda} 属于 `𝒟ₒ (Lset σ)`{.Agda}，则 `Lset-in`{.Agda} 经下标 `σ ∈ᵗ sucV σ`{.Agda} 把 `x`{.Agda} 放进下一层 `Lset (sucV σ)`{.Agda}，而由 `suc-ord`{.Agda}，`sucV σ`{.Agda} 是序数。
+**引理** (`𝒟ₒ→isL`{.Agda}) 以序数为索引的[层]{.term-ref #stage}的可定义子集是可构造的。若 `x`{.Agda} 属于 `𝒟ₒ (Lset σ)`{.Agda}，则 `Lset-in`{.Agda} 经下标 `σ ∈ᵗ sucV σ`{.Agda} 把 `x`{.Agda} 放进下一[层]{.term-ref #stage} `Lset (sucV σ)`{.Agda}，而由 `suc-ord`{.Agda}，`sucV σ`{.Agda} 是序数。
 <!--ja-->
 **補題** (`𝒟ₒ→isL`{.Agda}) 順序数を添字とする段階の定義可能部分集合は構成可能である。`x`{.Agda} が `𝒟ₒ (Lset σ)`{.Agda} に属するなら、`Lset-in`{.Agda} が添字 `σ ∈ᵗ sucV σ`{.Agda} を通して `x`{.Agda} を次の段階 `Lset (sucV σ)`{.Agda} に入れ、`suc-ord`{.Agda} により `sucV σ`{.Agda} は順序数である。
 <!--/-->
@@ -111,7 +111,7 @@ open ModelL using ( SetOf; setOf-unique )
 <!--en-->
 **Lemma** (`defSet→isL`{.Agda}) In practice, membership in `𝒟ₒ (Lset σ)`{.Agda} is given by a formula. If a formula with one free variable and constants from the stage defines `x`{.Agda}, in the sense that `DefOf.defSet (Lset σ) φ ≡ x`{.Agda} holds as a sheaf existential, then `x`{.Agda} is constructible. This is `𝒟ₒ→isL`{.Agda} after `𝒟ₒ-intro`{.Agda}.
 <!--zh-->
-**引理** (`defSet→isL`{.Agda}) 实际上，属于 `𝒟ₒ (Lset σ)`{.Agda} 是由公式给出的。若有一个带一个自由变元、以该层的元素为常元的公式定义了 `x`{.Agda}，即 `DefOf.defSet (Lset σ) φ ≡ x`{.Agda} 以层化存在量化的方式成立，则 `x`{.Agda} 是可构造的。这是 `𝒟ₒ-intro`{.Agda} 之后的 `𝒟ₒ→isL`{.Agda}。
+**引理** (`defSet→isL`{.Agda}) 实际上，属于 `𝒟ₒ (Lset σ)`{.Agda} 是由公式给出的。若有一个带一个自由变元、以该[层]{.term-ref #stage}的元素为常元的公式定义了 `x`{.Agda}，即 `DefOf.defSet (Lset σ) φ ≡ x`{.Agda} 以层化存在量化的方式成立，则 `x`{.Agda} 是可构造的。这是 `𝒟ₒ-intro`{.Agda} 之后的 `𝒟ₒ→isL`{.Agda}。
 <!--ja-->
 **補題** (`defSet→isL`{.Agda}) 実際には、`𝒟ₒ (Lset σ)`{.Agda} への所属は論理式によって与えられる。自由変数を一つもち、段階の要素を定数とする論理式が `x`{.Agda} を定義する、すなわち `DefOf.defSet (Lset σ) φ ≡ x`{.Agda} が層化存在量化の意味で成り立つなら、`x`{.Agda} は構成可能である。これは `𝒟ₒ-intro`{.Agda} を経た `𝒟ₒ→isL`{.Agda} である。
 <!--/-->
@@ -126,7 +126,7 @@ defSet→isL σ oσ x p = 𝒟ₒ→isL σ oσ x (𝒟ₒ-intro (Lset σ) x p)
 <!--en-->
 **Lemma** (`isL-Lset`{.Agda}) A stage with an ordinal index is itself constructible. It is a definable subset of itself, defined by the true formula `⊤̇`{.Agda}, by `DefOf.defSet⊤≡A`{.Agda}.
 <!--zh-->
-**引理** (`isL-Lset`{.Agda}) 以序数为索引的层本身是可构造的。它是自己的可定义子集，由恒真公式 `⊤̇`{.Agda} 定义，这是 `DefOf.defSet⊤≡A`{.Agda}。
+**引理** (`isL-Lset`{.Agda}) 以序数为索引的[层]{.term-ref #stage}本身是可构造的。它是自己的可定义子集，由恒真公式 `⊤̇`{.Agda} 定义，这是 `DefOf.defSet⊤≡A`{.Agda}。
 <!--ja-->
 **補題** (`isL-Lset`{.Agda}) 順序数を添字とする段階はそれ自身が構成可能である。それは自分自身の定義可能部分集合であり、恒真の論理式 `⊤̇`{.Agda} で定義される (`DefOf.defSet⊤≡A`{.Agda})。
 <!--/-->
@@ -141,7 +141,7 @@ opaque
 <!--en-->
 **Definition** (`LsetS`{.Agda}) The stage with its proof of constructibility is an element of `S`{.Agda}.
 <!--zh-->
-**定义** (`LsetS`{.Agda}) 层连同它可构造的证明是 `S`{.Agda} 的一个元素。
+**定义** (`LsetS`{.Agda}) [层]{.term-ref #stage}连同它可构造的证明是 `S`{.Agda} 的一个元素。
 <!--ja-->
 **定義** (`LsetS`{.Agda}) 段階とその構成可能性の証明の組は `S`{.Agda} の要素である。
 <!--/-->
@@ -156,7 +156,7 @@ The next stage is exactly the definable subsets of the present one. The stage `L
 
 **Lemma** (`Lset-suc`{.Agda}) For every `σ`{.Agda}, `Lset (sucV σ) ≡ 𝒟ₒ (Lset σ)`{.Agda}.
 <!--zh-->
-下一层恰由本层的可定义子集组成。层 `Lset (sucV σ)`{.Agda} 是集合 `𝒟ₒ (Lset δ)`{.Agda} 在 `sucV σ`{.Agda} 的下标 `δ`{.Agda} 上之并，而较早的那些已经包含于 `Lset σ`{.Agda}，因而包含于 `𝒟ₒ (Lset σ)`{.Agda}。
+下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成。[层]{.term-ref #stage} `Lset (sucV σ)`{.Agda} 是集合 `𝒟ₒ (Lset δ)`{.Agda} 在 `sucV σ`{.Agda} 的下标 `δ`{.Agda} 上之并，而较早的那些已经包含于 `Lset σ`{.Agda}，因而包含于 `𝒟ₒ (Lset σ)`{.Agda}。
 
 **引理** (`Lset-suc`{.Agda}) 对每个 `σ`{.Agda}，`Lset (sucV σ) ≡ 𝒟ₒ (Lset σ)`{.Agda}。
 <!--ja-->
@@ -185,7 +185,7 @@ Lset-suc σ = extensionality (Lset (sucV σ)) (𝒟ₒ (Lset σ)) sub₁ sub₂
 <!--en-->
 An element of the stage `Lset (sucV σ)`{.Agda} lies in `𝒟ₒ (Lset δ)`{.Agda} for some `δ`{.Agda} below `sucV σ`{.Agda}. The function `fromEarlier`{.Agda} shows that such an element lies in `𝒟ₒ (Lset σ)`{.Agda}.
 <!--zh-->
-层 `Lset (sucV σ)`{.Agda} 的元素落在某个位于 `sucV σ`{.Agda} 之下的 `δ`{.Agda} 的 `𝒟ₒ (Lset δ)`{.Agda} 中。函数 `fromEarlier`{.Agda} 表明这样的元素属于 `𝒟ₒ (Lset σ)`{.Agda}。
+[层]{.term-ref #stage} `Lset (sucV σ)`{.Agda} 的元素落在某个位于 `sucV σ`{.Agda} 之下的 `δ`{.Agda} 的 `𝒟ₒ (Lset δ)`{.Agda} 中。函数 `fromEarlier`{.Agda} 表明这样的元素属于 `𝒟ₒ (Lset σ)`{.Agda}。
 <!--ja-->
 段階 `Lset (sucV σ)`{.Agda} の要素は、`sucV σ`{.Agda} より下のある `δ`{.Agda} について `𝒟ₒ (Lset δ)`{.Agda} に属する。関数 `fromEarlier`{.Agda} は、そのような要素が `𝒟ₒ (Lset σ)`{.Agda} に属することを示す。
 <!--/-->
@@ -242,7 +242,7 @@ For `sub₂`{.Agda}, an element of `𝒟ₒ (Lset σ)`{.Agda} lies in `Lset (suc
 <!--en-->
 **Lemma** (`isL-𝒟ₒ`{.Agda}) The set of definable subsets of a stage with an ordinal index is constructible, because it equals the next stage, which is constructible by `isL-Lset`{.Agda}.
 <!--zh-->
-**引理** (`isL-𝒟ₒ`{.Agda}) 以序数为索引的层的可定义子集所成的集合是可构造的，因为它等于下一层，而下一层由 `isL-Lset`{.Agda} 是可构造的。
+**引理** (`isL-𝒟ₒ`{.Agda}) 以序数为索引的[层]{.term-ref #stage}的可定义子集所成的集合是可构造的，因为它等于下一[层]{.term-ref #stage}，而下一[层]{.term-ref #stage}由 `isL-Lset`{.Agda} 是可构造的。
 <!--ja-->
 **補題** (`isL-𝒟ₒ`{.Agda}) 順序数を添字とする段階の定義可能部分集合の集合は構成可能である。それは次の段階に等しく、次の段階は `isL-Lset`{.Agda} により構成可能だからである。
 <!--/-->
@@ -272,9 +272,9 @@ opaque
 
 Finitely many elements of a stage form a set that is again definable over the stage, by a disjunction of equations with constants. We prove this for every finite number of elements, because the formula that defines a pair below is the two-element case of the same disjunction.
 <!--zh-->
-## 层的有限集
+## [层]{.term-ref #stage}的有限集
 
-一个层的有限多个元素组成的集合，仍可在该层上定义，所用的是带常元的等式的析取。我们对任意有限个元素证明这一点，因为下面定义配对的公式正是同一个析取的二元情形。
+一个[层]{.term-ref #stage}的有限多个元素组成的集合，仍可在该[层]{.term-ref #stage}上定义，所用的是带常元的等式的析取。我们对任意有限个元素证明这一点，因为下面定义配对的公式正是同一个析取的二元情形。
 <!--ja-->
 ## 段階の有限集合
 
@@ -325,7 +325,7 @@ finSet-out n h y = map♯ (λ t → lower (t .fst) , t .snd)
 <!--en-->
 The module below fixes an ordinal `σ`{.Agda}. Over the stage `Lset σ`{.Agda} we show that `finSet n h`{.Agda} is constructible whenever every `h i`{.Agda} lies in the stage.
 <!--zh-->
-下面的模块固定一个序数 `σ`{.Agda}。我们在层 `Lset σ`{.Agda} 上证明：只要每个 `h i`{.Agda} 都在该层中，`finSet n h`{.Agda} 就是可构造的。
+下面的模块固定一个序数 `σ`{.Agda}。我们在[层]{.term-ref #stage} `Lset σ`{.Agda} 上证明：只要每个 `h i`{.Agda} 都在该[层]{.term-ref #stage}中，`finSet n h`{.Agda} 就是可构造的。
 <!--ja-->
 次のモジュールは順序数 `σ`{.Agda} を固定する。段階 `Lset σ`{.Agda} の上で、すべての `h i`{.Agda} がその段階に属するなら `finSet n h`{.Agda} が構成可能であることを示す。
 <!--/-->
@@ -341,7 +341,7 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 <!--en-->
 **Definition** (`finDisj`{.Agda}) The module `DefC`{.Agda} provides the definability of the stage. For a family `g`{.Agda} of elements of the stage, the formula `finDisj n g`{.Agda} has one free variable and says that it equals one of the constants `g 0`{.Agda}, `g 1`{.Agda}, and so on. The empty disjunction is `⊥̇`{.Agda}.
 <!--zh-->
-**定义** (`finDisj`{.Agda}) 模块 `DefC`{.Agda} 提供该层的可定义性。对该层元素的族 `g`{.Agda}，公式 `finDisj n g`{.Agda} 有一个自由变元，说它等于常元 `g 0`{.Agda}、`g 1`{.Agda} 等之一。空析取是 `⊥̇`{.Agda}。
+**定义** (`finDisj`{.Agda}) 模块 `DefC`{.Agda} 提供该[层]{.term-ref #stage}的可定义性。对该[层]{.term-ref #stage}元素的族 `g`{.Agda}，公式 `finDisj n g`{.Agda} 有一个自由变元，说它等于常元 `g 0`{.Agda}、`g 1`{.Agda} 等之一。空析取是 `⊥̇`{.Agda}。
 <!--ja-->
 **定義** (`finDisj`{.Agda}) モジュール `DefC`{.Agda} は段階の定義可能性を与える。段階の要素の族 `g`{.Agda} に対し、論理式 `finDisj n g`{.Agda} は自由変数を一つもち、それが定数 `g 0`{.Agda}、`g 1`{.Agda} などのどれかに等しいことを述べる。空の論理和は `⊥̇`{.Agda} である。
 <!--/-->
@@ -384,7 +384,7 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 <!--en-->
 **Lemma** (`sat→hits`{.Agda}) If an element of the stage satisfies `finDisj n g`{.Agda}, then it is hit by `g`{.Agda}.
 <!--zh-->
-**引理** (`sat→hits`{.Agda}) 若该层的某个元素满足 `finDisj n g`{.Agda}，则它被 `g`{.Agda} 命中。
+**引理** (`sat→hits`{.Agda}) 若该[层]{.term-ref #stage}的某个元素满足 `finDisj n g`{.Agda}，则它被 `g`{.Agda} 命中。
 <!--ja-->
 **補題** (`sat→hits`{.Agda}) 段階の要素が `finDisj n g`{.Agda} を満たすなら、それは `g`{.Agda} に当たる。
 <!--/-->
@@ -414,7 +414,7 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 <!--en-->
 **Lemma** (`hits→sat`{.Agda}) Conversely, if an element of the stage is hit by `g`{.Agda}, then it satisfies `finDisj n g`{.Agda}.
 <!--zh-->
-**引理** (`hits→sat`{.Agda}) 反过来，若该层的某个元素被 `g`{.Agda} 命中，则它满足 `finDisj n g`{.Agda}。
+**引理** (`hits→sat`{.Agda}) 反过来，若该[层]{.term-ref #stage}的某个元素被 `g`{.Agda} 命中，则它满足 `finDisj n g`{.Agda}。
 <!--ja-->
 **補題** (`hits→sat`{.Agda}) 逆に、段階の要素が `g`{.Agda} に当たるなら、それは `finDisj n g`{.Agda} を満たす。
 <!--/-->
@@ -459,7 +459,7 @@ For `suc n`{.Agda}, the hit is a sheaf existential of an index, eliminated into 
 <!--en-->
 **Lemma** (`defSet≡`{.Agda}) The subset of the stage defined by `finDisj n g`{.Agda} is the finite set of the elements named by `g`{.Agda}.
 <!--zh-->
-**引理** (`defSet≡`{.Agda}) 该层中由 `finDisj n g`{.Agda} 定义的子集，就是 `g`{.Agda} 所指名的元素组成的有限集。
+**引理** (`defSet≡`{.Agda}) 该[层]{.term-ref #stage}中由 `finDisj n g`{.Agda} 定义的子集，就是 `g`{.Agda} 所指名的元素组成的有限集。
 <!--ja-->
 **補題** (`defSet≡`{.Agda}) 段階の中で `finDisj n g`{.Agda} により定義される部分集合は、`g`{.Agda} が名指す要素のなす有限集合である。
 <!--/-->
@@ -485,7 +485,7 @@ For `suc n`{.Agda}, the hit is a sheaf existential of an index, eliminated into 
 <!--en-->
 The set `F`{.Agda} is the finite set named by `g`{.Agda}, and `D`{.Agda} is the subset of the stage defined by `finDisj n g`{.Agda}.
 <!--zh-->
-集合 `F`{.Agda} 是 `g`{.Agda} 所指名的有限集，集合 `D`{.Agda} 是该层中由 `finDisj n g`{.Agda} 定义的子集。
+集合 `F`{.Agda} 是 `g`{.Agda} 所指名的有限集，集合 `D`{.Agda} 是该[层]{.term-ref #stage}中由 `finDisj n g`{.Agda} 定义的子集。
 <!--ja-->
 集合 `F`{.Agda} は `g`{.Agda} が名指す有限集合であり、集合 `D`{.Agda} は段階の中で `finDisj n g`{.Agda} により定義される部分集合である。
 <!--/-->
@@ -500,7 +500,7 @@ The set `F`{.Agda} is the finite set named by `g`{.Agda}, and `D`{.Agda} is the 
 <!--en-->
 An element of `D`{.Agda} is an element of the stage that satisfies the formula, by `sett-out`{.Agda}, and `DefC.sat→`{.Agda} turns the small satisfaction into satisfaction in the structure. Then `sat→hits`{.Agda} shows that it is hit by `g`{.Agda}, and `finSet-in`{.Agda} puts it in `F`{.Agda}.
 <!--zh-->
-`D`{.Agda} 的元素由 `sett-out`{.Agda} 是该层中满足公式的元素，`DefC.sat→`{.Agda} 把小的满足关系变成结构内的满足关系。然后 `sat→hits`{.Agda} 表明它被 `g`{.Agda} 命中，`finSet-in`{.Agda} 把它放进 `F`{.Agda}。
+`D`{.Agda} 的元素由 `sett-out`{.Agda} 是该[层]{.term-ref #stage}中满足公式的元素，`DefC.sat→`{.Agda} 把小的满足关系变成结构内的满足关系。然后 `sat→hits`{.Agda} 表明它被 `g`{.Agda} 命中，`finSet-in`{.Agda} 把它放进 `F`{.Agda}。
 <!--ja-->
 `D`{.Agda} の要素は、`sett-out`{.Agda} により、論理式を満たす段階の要素であり、`DefC.sat→`{.Agda} が小さな充足を構造内の充足に変える。すると `sat→hits`{.Agda} がそれが `g`{.Agda} に当たることを示し、`finSet-in`{.Agda} がそれを `F`{.Agda} に入れる。
 <!--/-->
@@ -547,7 +547,7 @@ An element of `F`{.Agda} is, by `finSet-out`{.Agda}, equal to some element named
 <!--en-->
 **Lemma** (`finSet∈𝒟ₒ`{.Agda}) The finite set of elements named by `g`{.Agda} belongs to the definable subsets of the stage, through the formula `finDisj n g`{.Agda}.
 <!--zh-->
-**引理** (`finSet∈𝒟ₒ`{.Agda}) `g`{.Agda} 所指名的元素组成的有限集，经由公式 `finDisj n g`{.Agda} 属于该层的可定义子集。
+**引理** (`finSet∈𝒟ₒ`{.Agda}) `g`{.Agda} 所指名的元素组成的有限集，经由公式 `finDisj n g`{.Agda} 属于该[层]{.term-ref #stage}的可定义子集。
 <!--ja-->
 **補題** (`finSet∈𝒟ₒ`{.Agda}) `g`{.Agda} が名指す要素のなす有限集合は、論理式 `finDisj n g`{.Agda} を通して、段階の定義可能部分集合に属する。
 <!--/-->
@@ -588,7 +588,7 @@ An element of `F`{.Agda} is, by `finSet-out`{.Agda}, equal to some element named
 <!--en-->
 The constants are chosen from the presentation of the stage: each `h i`{.Agda} lies in `Lset σ`{.Agda}, so `∈-asFiber`{.Agda} gives an index `g i`{.Agda} and a path `qg i`{.Agda} from the named element to `h i`{.Agda}.
 <!--zh-->
-常元取自该层的呈现：每个 `h i`{.Agda} 都在 `Lset σ`{.Agda} 中，所以 `∈-asFiber`{.Agda} 给出下标 `g i`{.Agda} 以及从被指名元素到 `h i`{.Agda} 的路径 `qg i`{.Agda}。
+常元取自该[层]{.term-ref #stage}的呈现：每个 `h i`{.Agda} 都在 `Lset σ`{.Agda} 中，所以 `∈-asFiber`{.Agda} 给出下标 `g i`{.Agda} 以及从被指名元素到 `h i`{.Agda} 的路径 `qg i`{.Agda}。
 <!--ja-->
 定数は段階の提示から選ぶ。各 `h i`{.Agda} は `Lset σ`{.Agda} に属するので、`∈-asFiber`{.Agda} が添字 `g i`{.Agda} と、名指された要素から `h i`{.Agda} へのパス `qg i`{.Agda} を与える。
 <!--/-->
@@ -610,9 +610,9 @@ The arguments for pairs and unions start by placing the given sets in one stage.
 
 **Lemma** (`isL-directed`{.Agda}) For constructible sets `x`{.Agda} and `y`{.Agda}, there is, as a sheaf existential, an ordinal `σ`{.Agda} such that both lie in `Lset σ`{.Agda}.
 <!--zh-->
-## 两个可构造集合的公共层
+## 两个可构造集合的公共[层]{.term-ref #stage}
 
-配对与并集的论证都从把给定的集合放进同一层开始。每个可构造集合都落在某一层中，但这只在层化存在量化的意义下成立，所以公共层也在同样的意义下得到。
+配对与并集的论证都从把给定的集合放进同一[层]{.term-ref #stage}开始。每个可构造集合都落在某一[层]{.term-ref #stage}中，但这只在层化存在量化的意义下成立，所以公共[层]{.term-ref #stage}也在同样的意义下得到。
 
 **引理** (`isL-directed`{.Agda}) 对可构造集合 `x`{.Agda} 与 `y`{.Agda}，以层化存在量化的方式存在序数 `σ`{.Agda}，使二者都在 `Lset σ`{.Agda} 中。
 <!--ja-->
@@ -631,7 +631,7 @@ isL-directed : (x y : V♯) → ⟨ isL x ⟩ → ⟨ isL y ⟩
 <!--en-->
 **Proof** The goal is a sheaf existential, hence null. So `rec♯`{.Agda} eliminates the two constructibility proofs one after the other, and we may use a stage for `x`{.Agda} and a stage for `y`{.Agda}, in the function `go`{.Agda}.
 <!--zh-->
-**证明** 目标是层化存在量化，因而是零化命题。所以 `rec♯`{.Agda} 依次消去两个可构造性的证明，我们便可以使用 `x`{.Agda} 的一个层和 `y`{.Agda} 的一个层，这就是函数 `go`{.Agda}。
+**证明** 目标是层化存在量化，因而是零化命题。所以 `rec♯`{.Agda} 依次消去两个可构造性的证明，我们便可以使用 `x`{.Agda} 的一个[层]{.term-ref #stage}和 `y`{.Agda} 的一个[层]{.term-ref #stage}，这就是函数 `go`{.Agda}。
 <!--ja-->
 **証明** ゴールは層化存在量化なので零化命題である。したがって `rec♯`{.Agda} が二つの構成可能性の証明を順に除去し、`x`{.Agda} の段階と `y`{.Agda} の段階を使える。これが関数 `go`{.Agda} である。
 <!--/-->
@@ -646,7 +646,7 @@ isL-directed x y px py =
 <!--en-->
 The type `Bound`{.Agda} collects the common stages. The function `go`{.Agda} receives a stage with an ordinal index containing `x`{.Agda}, and another containing `y`{.Agda}.
 <!--zh-->
-类型 `Bound`{.Agda} 收集公共的层。函数 `go`{.Agda} 接收含有 `x`{.Agda} 的一个以序数为索引的层，以及含有 `y`{.Agda} 的另一个。
+类型 `Bound`{.Agda} 收集公共的[层]{.term-ref #stage}。函数 `go`{.Agda} 接收含有 `x`{.Agda} 的一个以序数为索引的[层]{.term-ref #stage}，以及含有 `y`{.Agda} 的另一个。
 <!--ja-->
 型 `Bound`{.Agda} は共通の段階を集める。関数 `go`{.Agda} は、`x`{.Agda} を含む順序数添字の段階と、`y`{.Agda} を含むもう一つの段階を受け取る。
 <!--/-->
@@ -661,7 +661,7 @@ The type `Bound`{.Agda} collects the common stages. The function `go`{.Agda} rec
 <!--en-->
 The lemma `bound2`{.Agda} gives an ordinal `bnd`{.Agda} above both indices. Since the stages increase along membership, `Lset-mono`{.Agda} moves `x`{.Agda} and `y`{.Agda} into the stage at `bnd`{.Agda}.
 <!--zh-->
-引理 `bound2`{.Agda} 给出高于两个索引的序数 `bnd`{.Agda}。由于各层沿成员关系递增，`Lset-mono`{.Agda} 把 `x`{.Agda} 与 `y`{.Agda} 移进 `bnd`{.Agda} 处的层。
+引理 `bound2`{.Agda} 给出高于两个索引的序数 `bnd`{.Agda}。由于各[层]{.term-ref #stage}沿成员关系递增，`Lset-mono`{.Agda} 把 `x`{.Agda} 与 `y`{.Agda} 移进 `bnd`{.Agda} 处的[层]{.term-ref #stage}。
 <!--ja-->
 補題 `bound2`{.Agda} が二つの添字より上にある順序数 `bnd`{.Agda} を与える。段階は帰属関係に沿って増大するので、`Lset-mono`{.Agda} が `x`{.Agda} と `y`{.Agda} を `bnd`{.Agda} における段階へ移す。
 <!--/-->
@@ -814,7 +814,7 @@ The existence axioms are stated as unique existence, `isContr (SetOf Q)`{.Agda}.
 <!--zh-->
 ## 从存在的集合到唯一的集合
 
-存在性公理以唯一存在的形式陈述，即 `isContr (SetOf Q)`{.Agda}。在可构造宇宙中，实现某个类的集合只能以层化存在量化的形式找到：含有给定集合的层只以层化存在量化的形式已知。下面的引理把这样的存在变成唯一存在。外延性给出唯一性，而类型 `SetOf Q`{.Agda} 是零化的，所以实现者的层化存在量化就给出一个实现者。
+存在性公理以唯一存在的形式陈述，即 `isContr (SetOf Q)`{.Agda}。在可构造宇宙中，实现某个类的集合只能以层化存在量化的形式找到：含有给定集合的[层]{.term-ref #stage}只以层化存在量化的形式已知。下面的引理把这样的存在变成唯一存在。外延性给出唯一性，而类型 `SetOf Q`{.Agda} 是零化的，所以实现者的层化存在量化就给出一个实现者。
 
 **引理** (`uniqueL`{.Agda}) 若类 `Q`{.Agda} 有一个实现者，则该实现者唯一。这是 `setOf-unique`{.Agda} 作用于 `extensionalL`{.Agda}。
 <!--ja-->
@@ -872,7 +872,7 @@ private
 <!--en-->
 The function `g`{.Agda} picks the underlying set of the realizer at each point of `P`{.Agda}. The hierarchy is a sheaf, so `glueSheaf`{.Agda} glues `g`{.Agda} into a set `v`{.Agda}.
 <!--zh-->
-函数 `g`{.Agda} 在 `P`{.Agda} 的每一点取出该点处实现者的[底层]{.gloss}集合。累积层级是层，所以 `glueSheaf`{.Agda} 把 `g`{.Agda} 粘合为集合 `v`{.Agda}。
+函数 `g`{.Agda} 在 `P`{.Agda} 的每一点取出该点处实现者的[底层]{.gloss}集合。累积层级是[层]{.term-ref #sheaf}，所以 `glueSheaf`{.Agda} 把 `g`{.Agda} 粘合为集合 `v`{.Agda}。
 <!--ja-->
 関数 `g`{.Agda} は `P`{.Agda} の各点で実現者の基礎にある集合を取り出す。累積階層は層なので、`glueSheaf`{.Agda} が `g`{.Agda} を集合 `v`{.Agda} に貼り合わせる。
 <!--/-->
@@ -950,7 +950,7 @@ The empty set is definable over every stage by the false formula, and is therefo
 <!--zh-->
 ## 空集
 
-空集在每一层上都可以用恒假公式定义，因此是可构造的。
+空集在每一[层]{.term-ref #stage}上都可以用恒假公式定义，因此是可构造的。
 
 **引理** (`∅∈𝒟ₒ`{.Agda}) 对每个 `σ`{.Agda}，空集属于 `Lset σ`{.Agda} 的可定义子集。
 <!--ja-->
@@ -981,7 +981,7 @@ The empty set is definable over every stage by the false formula, and is therefo
 <!--en-->
 The module `DefC`{.Agda} provides the definability of the stage. The equation `defSet⊥≡∅`{.Agda} compares the two sets.
 <!--zh-->
-模块 `DefC`{.Agda} 提供该层的可定义性。等式 `defSet⊥≡∅`{.Agda} 比较这两个集合。
+模块 `DefC`{.Agda} 提供该[层]{.term-ref #stage}的可定义性。等式 `defSet⊥≡∅`{.Agda} 比较这两个集合。
 <!--ja-->
 モジュール `DefC`{.Agda} は段階の定義可能性を与える。等式 `defSet⊥≡∅`{.Agda} は二つの集合を比べる。
 <!--/-->
@@ -1068,7 +1068,7 @@ The pair of two elements of a stage is definable over the stage by the formula t
 <!--zh-->
 ## 配对
 
-一个层的两个元素的配对，可以在该层上用「变元等于其一或等于其二」的公式定义，所以它属于下一层。单元素集与有序对同样如此，只是层要相应地向上数。
+一个[层]{.term-ref #stage}的两个元素的配对，可以在该[层]{.term-ref #stage}上用「变元等于其一或等于其二」的公式定义，所以它属于下一[层]{.term-ref #stage}。单元素集与有序对同样如此，只是[层]{.term-ref #stage}要相应地向上数。
 
 **引理** (`pair∈𝒟ₒ`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 在 `Lset σ`{.Agda} 中，则配对 `⁅ x , y ⁆`{.Agda} 属于 `Lset σ`{.Agda} 的可定义子集。
 <!--ja-->
@@ -1100,7 +1100,7 @@ pair∈𝒟ₒ σ x y x∈ y∈ = 𝒟ₒ-intro (Lset σ) ⁅ x , y ⁆ ∣ φ ,
 <!--en-->
 The formula needs constants for `x`{.Agda}, which lies in the stage. The presentation of the stage gives an index `mₓ`{.Agda} and a path `qₓ`{.Agda} from the indexed element to `x`{.Agda}, by `∈-asFiber`{.Agda}, and `DefC`{.Agda} provides the definability of the stage.
 <!--zh-->
-公式需要为位于该层中的 `x`{.Agda} 提供常元。该层的呈现经 `∈-asFiber`{.Agda} 给出下标 `mₓ`{.Agda} 以及从被索引元素到 `x`{.Agda} 的路径 `qₓ`{.Agda}，而 `DefC`{.Agda} 提供该层的可定义性。
+公式需要为位于该[层]{.term-ref #stage}中的 `x`{.Agda} 提供常元。该[层]{.term-ref #stage}的呈现经 `∈-asFiber`{.Agda} 给出下标 `mₓ`{.Agda} 以及从被索引元素到 `x`{.Agda} 的路径 `qₓ`{.Agda}，而 `DefC`{.Agda} 提供该[层]{.term-ref #stage}的可定义性。
 <!--ja-->
 論理式には、段階に属する `x`{.Agda} の定数が要る。段階の提示は `∈-asFiber`{.Agda} により、添字 `mₓ`{.Agda} と、添字づけられた要素から `x`{.Agda} へのパス `qₓ`{.Agda} を与え、`DefC`{.Agda} が段階の定義可能性を与える。
 <!--/-->
@@ -1173,7 +1173,7 @@ By `extensionality`{.Agda}, the subsets `D`{.Agda} and `P`{.Agda} are equal once
 <!--en-->
 An element of `D`{.Agda} is an element of the stage that satisfies `φ`{.Agda}. By `DefC.sat→`{.Agda}, the satisfaction holds in the structure, and the characterization `pair←`{.Agda} of membership in a pair puts the element in `P`{.Agda}.
 <!--zh-->
-`D`{.Agda} 的元素是该层中满足 `φ`{.Agda} 的元素。由 `DefC.sat→`{.Agda}，满足关系在结构内成立，而配对的成员关系刻画 `pair←`{.Agda} 把该元素放进 `P`{.Agda}。
+`D`{.Agda} 的元素是该[层]{.term-ref #stage}中满足 `φ`{.Agda} 的元素。由 `DefC.sat→`{.Agda}，满足关系在结构内成立，而配对的成员关系刻画 `pair←`{.Agda} 把该元素放进 `P`{.Agda}。
 <!--ja-->
 `D`{.Agda} の要素は `φ`{.Agda} を満たす段階の要素である。`DefC.sat→`{.Agda} により充足は構造内で成り立ち、対への所属の特徴づけ `pair←`{.Agda} がその要素を `P`{.Agda} に入れる。
 <!--/-->
@@ -1217,7 +1217,7 @@ An element of `P`{.Agda} is, by `pair→`{.Agda}, a sheaf existential of two cas
 <!--en-->
 **Lemma** (`pair∈Lset-suc`{.Agda}) The pair of two elements of `Lset σ`{.Agda} lies in the next stage, `Lset (sucV σ)`{.Agda}: we rewrite the definable subsets as the next stage by `Lset-suc`{.Agda}.
 <!--zh-->
-**引理** (`pair∈Lset-suc`{.Agda}) `Lset σ`{.Agda} 的两个元素的配对落在下一层 `Lset (sucV σ)`{.Agda}：我们用 `Lset-suc`{.Agda} 把可定义子集改写成下一层。
+**引理** (`pair∈Lset-suc`{.Agda}) `Lset σ`{.Agda} 的两个元素的配对落在下一[层]{.term-ref #stage} `Lset (sucV σ)`{.Agda}：我们用 `Lset-suc`{.Agda} 把可定义子集改写成下一[层]{.term-ref #stage}。
 <!--ja-->
 **補題** (`pair∈Lset-suc`{.Agda}) `Lset σ`{.Agda} の二つの要素の対は、次の段階 `Lset (sucV σ)`{.Agda} に属する。`Lset-suc`{.Agda} により、定義可能部分集合を次の段階に書き換える。
 <!--/-->
@@ -1246,7 +1246,7 @@ sgl∈Lset-suc σ x x∈ = subst (λ w → w ∈ᵗ Lset (sucV σ)) (pair-single
 <!--en-->
 **Lemma** (`pr∈Lset-suc`{.Agda}) The ordered pair `pr x y`{.Agda} of two elements of `Lset σ`{.Agda} lies two stages up, in `Lset (sucV (sucV σ))`{.Agda}. It is the pair of the singleton `⁅ x ⁆s`{.Agda} and the pair `⁅ x , y ⁆`{.Agda}, both of which lie in `Lset (sucV σ)`{.Agda}.
 <!--zh-->
-**引理** (`pr∈Lset-suc`{.Agda}) `Lset σ`{.Agda} 的两个元素的有序对 `pr x y`{.Agda} 落在高两层的 `Lset (sucV (sucV σ))`{.Agda} 中。它是单元素集 `⁅ x ⁆s`{.Agda} 与配对 `⁅ x , y ⁆`{.Agda} 的配对，二者都在 `Lset (sucV σ)`{.Agda} 中。
+**引理** (`pr∈Lset-suc`{.Agda}) `Lset σ`{.Agda} 的两个元素的有序对 `pr x y`{.Agda} 落在高两[层]{.term-ref #stage}的 `Lset (sucV (sucV σ))`{.Agda} 中。它是单元素集 `⁅ x ⁆s`{.Agda} 与配对 `⁅ x , y ⁆`{.Agda} 的配对，二者都在 `Lset (sucV σ)`{.Agda} 中。
 <!--ja-->
 **補題** (`pr∈Lset-suc`{.Agda}) `Lset σ`{.Agda} の二つの要素の順序対 `pr x y`{.Agda} は、二段上の `Lset (sucV (sucV σ))`{.Agda} に属する。それは一元集合 `⁅ x ⁆s`{.Agda} と対 `⁅ x , y ⁆`{.Agda} の対であり、どちらも `Lset (sucV σ)`{.Agda} に属する。
 <!--/-->
@@ -1261,7 +1261,7 @@ pr∈Lset-suc σ x y x∈ y∈ = pair∈Lset-suc (sucV σ) ⁅ x ⁆s ⁅ x , y 
 <!--en-->
 For two constructible sets `a`{.Agda} and `b`{.Agda}, the pair is realized once a stage contains both. The module below fixes `a`{.Agda} and `b`{.Agda}, and the class `Q`{.Agda} of the sets equal to `a`{.Agda} or to `b`{.Agda}.
 <!--zh-->
-对两个可构造集合 `a`{.Agda} 与 `b`{.Agda}，只要有一个层同时含有二者，配对就被实现。下面的模块固定 `a`{.Agda} 与 `b`{.Agda}，以及等于 `a`{.Agda} 或等于 `b`{.Agda} 的集合所组成的类 `Q`{.Agda}。
+对两个可构造集合 `a`{.Agda} 与 `b`{.Agda}，只要有一个[层]{.term-ref #stage}同时含有二者，配对就被实现。下面的模块固定 `a`{.Agda} 与 `b`{.Agda}，以及等于 `a`{.Agda} 或等于 `b`{.Agda} 的集合所组成的类 `Q`{.Agda}。
 <!--ja-->
 二つの構成可能集合 `a`{.Agda} と `b`{.Agda} について、両方を含む段階があれば対が実現される。次のモジュールは `a`{.Agda} と `b`{.Agda}、および `a`{.Agda} または `b`{.Agda} に等しい集合のクラス `Q`{.Agda} を固定する。
 <!--/-->
@@ -1290,7 +1290,7 @@ module PairOf (a b : S) where
 <!--en-->
 **Lemma** (`mkPair`{.Agda}) If a stage with an ordinal index contains `a`{.Agda} and `b`{.Agda}, then `Q`{.Agda} has a realizer.
 <!--zh-->
-**引理** (`mkPair`{.Agda}) 若某个以序数为索引的层同时含有 `a`{.Agda} 与 `b`{.Agda}，则 `Q`{.Agda} 有实现者。
+**引理** (`mkPair`{.Agda}) 若某个以序数为索引的[层]{.term-ref #stage}同时含有 `a`{.Agda} 与 `b`{.Agda}，则 `Q`{.Agda} 有实现者。
 <!--ja-->
 **補題** (`mkPair`{.Agda}) 順序数を添字とするある段階が `a`{.Agda} と `b`{.Agda} を含むなら、`Q`{.Agda} には実現者がある。
 <!--/-->
@@ -1316,7 +1316,7 @@ module PairOf (a b : S) where
 <!--en-->
 The pair is an element of `S`{.Agda} because it is constructible. By `pair∈𝒟ₒ`{.Agda} it belongs to the definable subsets of the stage, and `𝒟ₒ→isL`{.Agda} concludes.
 <!--zh-->
-这个配对是 `S`{.Agda} 的元素，因为它是可构造的。由 `pair∈𝒟ₒ`{.Agda} 它属于该层的可定义子集，`𝒟ₒ→isL`{.Agda} 得出结论。
+这个配对是 `S`{.Agda} 的元素，因为它是可构造的。由 `pair∈𝒟ₒ`{.Agda} 它属于该[层]{.term-ref #stage}的可定义子集，`𝒟ₒ→isL`{.Agda} 得出结论。
 <!--ja-->
 この対が `S`{.Agda} の要素であるのは、構成可能だからである。`pair∈𝒟ₒ`{.Agda} によりそれは段階の定義可能部分集合に属し、`𝒟ₒ→isL`{.Agda} で結論が出る。
 <!--/-->
@@ -1330,7 +1330,7 @@ The pair is an element of `S`{.Agda} because it is constructible. By `pair∈�
 <!--en-->
 **Lemma** (`build`{.Agda}) A realizer of `Q`{.Agda} exists, as a sheaf existential. By `isL-directed`{.Agda}, a stage containing `a`{.Agda} and `b`{.Agda} exists in the same sense. The goal is null, so `rec♯`{.Agda} lets us use such a stage, and `mkPair`{.Agda} gives a realizer.
 <!--zh-->
-**引理** (`build`{.Agda}) `Q`{.Agda} 的实现者以层化存在量化的形式存在。由 `isL-directed`{.Agda}，同时含有 `a`{.Agda} 与 `b`{.Agda} 的层也在同样的意义下存在。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用这样的层，而 `mkPair`{.Agda} 给出实现者。
+**引理** (`build`{.Agda}) `Q`{.Agda} 的实现者以层化存在量化的形式存在。由 `isL-directed`{.Agda}，同时含有 `a`{.Agda} 与 `b`{.Agda} 的[层]{.term-ref #stage}也在同样的意义下存在。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用这样的[层]{.term-ref #stage}，而 `mkPair`{.Agda} 给出实现者。
 <!--ja-->
 **補題** (`build`{.Agda}) `Q`{.Agda} の実現者は層化存在量化として存在する。`isL-directed`{.Agda} により、`a`{.Agda} と `b`{.Agda} を含む段階が同じ意味で存在する。ゴールは零化命題なので、`rec♯`{.Agda} によりそのような段階を使え、`mkPair`{.Agda} が実現者を与える。
 <!--/-->
@@ -1365,7 +1365,7 @@ The union of a constructible set `a`{.Agda} contained in a stage `Lset σ`{.Agda
 <!--zh-->
 ## 并集
 
-设可构造集合 `a`{.Agda} 含于某层 `Lset σ`{.Agda}，则 `a`{.Agda} 的并集是它的元素的元素组成的集合。该层是传递的，所以这个集合是该层的子集，并且它在该层上可由一个有界公式定义，公式里带有 `a`{.Agda} 的常元：变元属于 `a`{.Agda} 的某个元素。
+设可构造集合 `a`{.Agda} 含于某[层]{.term-ref #stage} `Lset σ`{.Agda}，则 `a`{.Agda} 的并集是它的元素的元素组成的集合。该[层]{.term-ref #stage}是传递的，所以这个集合是该[层]{.term-ref #stage}的子集，并且它在该[层]{.term-ref #stage}上可由一个有界公式定义，公式里带有 `a`{.Agda} 的常元：变元属于 `a`{.Agda} 的某个元素。
 <!--ja-->
 ## 和集合
 
@@ -1404,7 +1404,7 @@ module UnionOf (a : S) where
 <!--en-->
 **Lemma** (`mkUnion`{.Agda}) If a stage with an ordinal index contains `a`{.Agda}, then `Q`{.Agda} has a realizer.
 <!--zh-->
-**引理** (`mkUnion`{.Agda}) 若某个以序数为索引的层含有 `a`{.Agda}，则 `Q`{.Agda} 有实现者。
+**引理** (`mkUnion`{.Agda}) 若某个以序数为索引的[层]{.term-ref #stage}含有 `a`{.Agda}，则 `Q`{.Agda} 有实现者。
 <!--ja-->
 **補題** (`mkUnion`{.Agda}) 順序数を添字とするある段階が `a`{.Agda} を含むなら、`Q`{.Agda} には実現者がある。
 <!--/-->
@@ -1416,7 +1416,7 @@ module UnionOf (a : S) where
 <!--en-->
 **Proof** The realizer is the union `⋃ (a .fst)`{.Agda} of the hierarchy, made constructible by `𝒟ₒ→isL`{.Agda} once it is defined over the stage.
 <!--zh-->
-**证明** 实现者是累积层级中的并集 `⋃ (a .fst)`{.Agda}；一旦在该层上被定义，`𝒟ₒ→isL`{.Agda} 就使它可构造。
+**证明** 实现者是累积层级中的并集 `⋃ (a .fst)`{.Agda}；一旦在该[层]{.term-ref #stage}上被定义，`𝒟ₒ→isL`{.Agda} 就使它可构造。
 <!--ja-->
 **証明** 実現者は累積階層の和集合 `⋃ (a .fst)`{.Agda} であり、段階の上で定義されれば `𝒟ₒ→isL`{.Agda} によって構成可能になる。
 <!--/-->
@@ -1429,7 +1429,7 @@ module UnionOf (a : S) where
 <!--en-->
 The stage contains `a`{.Agda}, so its presentation gives an index `mₐ`{.Agda} and a path `qₐ`{.Agda} to `a .fst`{.Agda}, by `∈-asFiber`{.Agda}. The module `DefA`{.Agda} provides the definability of the stage.
 <!--zh-->
-该层含有 `a`{.Agda}，所以它的呈现经 `∈-asFiber`{.Agda} 给出下标 `mₐ`{.Agda} 与通向 `a .fst`{.Agda} 的路径 `qₐ`{.Agda}。模块 `DefA`{.Agda} 提供该层的可定义性。
+该[层]{.term-ref #stage}含有 `a`{.Agda}，所以它的呈现经 `∈-asFiber`{.Agda} 给出下标 `mₐ`{.Agda} 与通向 `a .fst`{.Agda} 的路径 `qₐ`{.Agda}。模块 `DefA`{.Agda} 提供该[层]{.term-ref #stage}的可定义性。
 <!--ja-->
 段階は `a`{.Agda} を含むので、その提示が `∈-asFiber`{.Agda} により、添字 `mₐ`{.Agda} と `a .fst`{.Agda} へのパス `qₐ`{.Agda} を与える。モジュール `DefA`{.Agda} は段階の定義可能性を与える。
 <!--/-->
@@ -1458,7 +1458,7 @@ The formula `φ`{.Agda} has one free variable. It says that some element of the 
 <!--en-->
 We write `D`{.Agda} for the subset of the stage defined by `φ`{.Agda}.
 <!--zh-->
-我们把该层中由 `φ`{.Agda} 定义的子集记作 `D`{.Agda}。
+我们把该[层]{.term-ref #stage}中由 `φ`{.Agda} 定义的子集记作 `D`{.Agda}。
 <!--ja-->
 段階の中で `φ`{.Agda} により定義される部分集合を `D`{.Agda} と書く。
 <!--/-->
@@ -1485,7 +1485,7 @@ We write `D`{.Agda} for the subset of the stage defined by `φ`{.Agda}.
 <!--en-->
 For the inclusion of `D`{.Agda} in the union, we use that an element of `D`{.Agda} is an element of the stage satisfying `φ`{.Agda}.
 <!--zh-->
-对 `D`{.Agda} 包含于并集这一方向，我们利用：`D`{.Agda} 的元素是该层中满足 `φ`{.Agda} 的元素。
+对 `D`{.Agda} 包含于并集这一方向，我们利用：`D`{.Agda} 的元素是该[层]{.term-ref #stage}中满足 `φ`{.Agda} 的元素。
 <!--ja-->
 `D`{.Agda} が和集合に含まれることを示すには、`D`{.Agda} の要素が `φ`{.Agda} を満たす段階の要素であることを使う。
 <!--/-->
@@ -1497,7 +1497,7 @@ For the inclusion of `D`{.Agda} in the union, we use that an element of `D`{.Agd
 <!--en-->
 Let `t`{.Agda} be that element. By `DefA.sat→`{.Agda}, the satisfaction holds in the structure, so it is a sheaf existential of an element `u`{.Agda} of the stage with `u ∈ᵗ a .fst`{.Agda}, after transport along `qₐ`{.Agda}, and `t`{.Agda} an element of `u`{.Agda}. The goal is null, so `rec♯`{.Agda} lets us use `u`{.Agda}, and `⋃←`{.Agda} concludes that the element belongs to the union.
 <!--zh-->
-设 `t`{.Agda} 是这个元素。由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该层的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用 `u`{.Agda}，`⋃←`{.Agda} 得出该元素属于并集。
+设 `t`{.Agda} 是这个元素。由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该[层]{.term-ref #stage}的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用 `u`{.Agda}，`⋃←`{.Agda} 得出该元素属于并集。
 <!--ja-->
 その要素を `t`{.Agda} とする。`DefA.sat→`{.Agda} により充足は構造内で成り立ち、それは段階の要素 `u`{.Agda} の層化存在量化であって、`qₐ`{.Agda} に沿った輸送の後 `u ∈ᵗ a .fst`{.Agda} であり、`t`{.Agda} は `u`{.Agda} の要素である。ゴールは零化命題なので、`rec♯`{.Agda} により `u`{.Agda} を使え、`⋃←`{.Agda} がその要素が和集合に属することを結論する。
 <!--/-->
@@ -1530,7 +1530,7 @@ For the other inclusion, let `v`{.Agda} be an element of `a`{.Agda} and `y`{.Agd
 <!--en-->
 The stage is transitive, by `Lset-trans`{.Agda}. Since `a`{.Agda} lies in the stage, so does its element `v`{.Agda} (`v∈A`{.Agda}), and then so does the element `y`{.Agda} of `v`{.Agda} (`y∈A`{.Agda}).
 <!--zh-->
-该层是传递的，这是 `Lset-trans`{.Agda}。因为 `a`{.Agda} 在该层中，所以它的元素 `v`{.Agda} 也在其中 (`v∈A`{.Agda})，进而 `v`{.Agda} 的元素 `y`{.Agda} 也在其中 (`y∈A`{.Agda})。
+该[层]{.term-ref #stage}是传递的，这是 `Lset-trans`{.Agda}。因为 `a`{.Agda} 在该[层]{.term-ref #stage}中，所以它的元素 `v`{.Agda} 也在其中 (`v∈A`{.Agda})，进而 `v`{.Agda} 的元素 `y`{.Agda} 也在其中 (`y∈A`{.Agda})。
 <!--ja-->
 段階は `Lset-trans`{.Agda} により推移的である。`a`{.Agda} が段階に属するので、その要素 `v`{.Agda} も属し (`v∈A`{.Agda})、さらに `v`{.Agda} の要素 `y`{.Agda} も属する (`y∈A`{.Agda})。
 <!--/-->
@@ -1545,7 +1545,7 @@ The stage is transitive, by `Lset-trans`{.Agda}. Since `a`{.Agda} lies in the st
 <!--en-->
 Since `y`{.Agda} lies in the stage, its presentation gives an index `m'`{.Agda} and a path `q'`{.Agda} to `y`{.Agda}.
 <!--zh-->
-由于 `y`{.Agda} 在该层中，它的呈现给出下标 `m'`{.Agda} 与通向 `y`{.Agda} 的路径 `q'`{.Agda}。
+由于 `y`{.Agda} 在该[层]{.term-ref #stage}中，它的呈现给出下标 `m'`{.Agda} 与通向 `y`{.Agda} 的路径 `q'`{.Agda}。
 <!--ja-->
 `y`{.Agda} は段階に属するので、その提示が添字 `m'`{.Agda} と `y`{.Agda} へのパス `q'`{.Agda} を与える。
 <!--/-->
@@ -1602,7 +1602,7 @@ An element of the union is, by `⋃→`{.Agda}, a sheaf existential of an elemen
 <!--en-->
 With the equation `defSet≡`{.Agda}, the union belongs to the definable subsets of the stage, through the formula `φ`{.Agda}.
 <!--zh-->
-有了等式 `defSet≡`{.Agda}，并集经由公式 `φ`{.Agda} 属于该层的可定义子集。
+有了等式 `defSet≡`{.Agda}，并集经由公式 `φ`{.Agda} 属于该[层]{.term-ref #stage}的可定义子集。
 <!--ja-->
 等式 `defSet≡`{.Agda} により、和集合は論理式 `φ`{.Agda} を通して段階の定義可能部分集合に属する。
 <!--/-->
@@ -1669,7 +1669,7 @@ Conversely, `Q z`{.Agda} gives a sheaf existential of an element of `a`{.Agda} c
 <!--en-->
 **Lemma** (`build`{.Agda}) A realizer of `Q`{.Agda} exists, as a sheaf existential. The constructibility of `a`{.Agda} is a sheaf existential of a stage containing it, the goal is null, and `mkUnion`{.Agda} gives a realizer from such a stage.
 <!--zh-->
-**引理** (`build`{.Agda}) `Q`{.Agda} 的实现者以层化存在量化的形式存在。`a`{.Agda} 的可构造性是含有它的层的层化存在量化，目标是零化命题，而 `mkUnion`{.Agda} 由这样的层给出实现者。
+**引理** (`build`{.Agda}) `Q`{.Agda} 的实现者以层化存在量化的形式存在。`a`{.Agda} 的可构造性是含有它的[层]{.term-ref #stage}的层化存在量化，目标是零化命题，而 `mkUnion`{.Agda} 由这样的[层]{.term-ref #stage}给出实现者。
 <!--ja-->
 **補題** (`build`{.Agda}) `Q`{.Agda} の実現者は層化存在量化として存在する。`a`{.Agda} の構成可能性は、それを含む段階の層化存在量化であり、ゴールは零化命題で、`mkUnion`{.Agda} がそのような段階から実現者を与える。
 <!--/-->
@@ -1703,7 +1703,7 @@ The constructible universe satisfies extensionality (`extensionalL`{.Agda}) and 
 <!--zh-->
 ## 小结
 
-可构造宇宙满足外延性 (`extensionalL`{.Agda}) 与基础公理 (`foundationL`{.Agda})，二者都通过可构造集合的传递性继承自累积层级。它的存在性公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) 有共同的形状：所求的集合在某一层上可定义 (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})，这个层以层化存在量化的形式找到 (`isL-directed`{.Agda})，而 `mere→uniqueL`{.Agda} 把实现者的层化存在量化变成唯一存在。因此可构造宇宙在零化命题的逻辑中证明这些公理，元理论中没有排中律。
+可构造宇宙满足外延性 (`extensionalL`{.Agda}) 与基础公理 (`foundationL`{.Agda})，二者都通过可构造集合的传递性继承自累积层级。它的存在性公理 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) 有共同的形状：所求的集合在某一[层]{.term-ref #stage}上可定义 (`pair∈𝒟ₒ`{.Agda}、`∅∈𝒟ₒ`{.Agda}、`defSet≡`{.Agda})，这个[层]{.term-ref #stage}以层化存在量化的形式找到 (`isL-directed`{.Agda})，而 `mere→uniqueL`{.Agda} 把实现者的层化存在量化变成唯一存在。因此可构造宇宙在零化命题的逻辑中证明这些公理，元理论中没有排中律。
 <!--ja-->
 ## まとめ
 

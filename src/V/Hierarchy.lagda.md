@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter defines the [cumulative hierarchy]{.term-intro #cumulative-hierarchy} as the higher inductive type `V♯`{.Agda}, which is closed under gluing along irrefutable propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter defines the [cumulative hierarchy]{.term-intro #cumulative-hierarchy} as the higher inductive type `V♯`{.Agda}, which is closed under gluing along irrefutable propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the [hierarchy]{.term-intro #hierarchy} with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章把[累积层级]{.term-intro #cumulative-hierarchy}定义为高阶归纳类型 `V♯`{.Agda}。它在沿不可反驳命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章把[累积层级]{.term-intro #cumulative-hierarchy}定义为高阶归纳类型 `V♯`{.Agda}。它在沿不可反驳命题的粘合下封闭，因而是一个[层]{.term-ref #sheaf}，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为[层级]{.term-intro #hierarchy}配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，[层级]{.term-ref #hierarchy}是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は[累積階層]{.term-intro #cumulative-hierarchy}を高階帰納型 `V♯`{.Agda} として定義する。この型は反論不能な命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は[累積階層]{.term-intro #cumulative-hierarchy}を高階帰納型 `V♯`{.Agda} として定義する。この型は反論不能な命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。[階層]{.term-intro #hierarchy}に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -44,7 +44,7 @@ The iterative conception builds a set from sets: given a family of sets indexed 
 <!--zh-->
 ## 作为高阶归纳类型的集合
 
-迭代的集合观由集合构造集合：给定一族由某个类型索引的集合，就把它的取值收集起来。在类型论中，这是一个[高阶归纳类型]{.term-ref #higher-inductive-type}。一个构造子形成一族集合的取值所成的集合，而路径构造子必须说明两个呈现何时给出同一个集合，也就是何时它们有相同的元素。下面的类型与教科书中的类型有两处不同。第一，本书没有排中律，而普通的截断存在量化一般不是零化的，所以「某个指标取这个值」由层化存在量化表达，它仍然留在零化命题之中。第二，另有构造子使该类型沿不可反驳命题的粘合封闭，这使它成为一个层。
+迭代的集合观由集合构造集合：给定一族由某个类型索引的集合，就把它的取值收集起来。在类型论中，这是一个[高阶归纳类型]{.term-ref #higher-inductive-type}。一个构造子形成一族集合的取值所成的集合，而路径构造子必须说明两个呈现何时给出同一个集合，也就是何时它们有相同的元素。下面的类型与教科书中的类型有两处不同。第一，本书没有排中律，而普通的截断存在量化一般不是零化的，所以「某个指标取这个值」由层化存在量化表达，它仍然留在零化命题之中。第二，另有构造子使该类型沿不可反驳命题的粘合封闭，这使它成为一个[层]{.term-ref #sheaf}。
 <!--ja-->
 ## 高階帰納型としての集合
 
@@ -110,7 +110,7 @@ Two constructors close the type under gluing. A family `h`{.Agda} of sets over a
 <!--en-->
 Separation says that equality can be checked under an irrefutable hypothesis: two sets that are equal under every proof of an irrefutable proposition are equal. Finally `trunc`{.Agda} makes the type a set, so that equality of sets is a proposition. Gluing and separation together will make `V♯`{.Agda} a sheaf.
 <!--zh-->
-分离说明相等可以在不可反驳的假设之下检验：在不可反驳命题的每个证明之下相等的两个集合是相等的。最后 `trunc`{.Agda} 使该类型成为集合，于是集合之间的相等是命题。粘合与分离合起来使 `V♯`{.Agda} 成为层。
+分离说明相等可以在不可反驳的假设之下检验：在不可反驳命题的每个证明之下相等的两个集合是相等的。最后 `trunc`{.Agda} 使该类型成为集合，于是集合之间的相等是命题。粘合与分离合起来使 `V♯`{.Agda} 成为[层]{.term-ref #sheaf}。
 <!--ja-->
 分離は、等しさが反論不能な仮定のもとで検査できることを述べる。反論不能な命題の各証明のもとで等しい二つの集合は等しい。最後に `trunc`{.Agda} が型を集合にするので、集合の間の等しさは命題になる。貼り合わせと分離を合わせると、`V♯`{.Agda} は層になる。
 <!--/-->
@@ -325,7 +325,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 To prove a statement about all sets, or to define a function out of `V♯`{.Agda}, one needs an eliminator with a case for every constructor. The arguments below only ever eliminate into propositions and null propositions, where the path constructors need no attention and gluing is often free.
 <!--zh-->
-## 从层级出发的消去
+## 从[层级]{.term-ref #hierarchy}出发的消去
 
 要对所有集合证明一个陈述，或定义一个以 `V♯`{.Agda} 为定义域的函数，需要一个对每个构造子都有一种情形的消去子。下面的论证只消去到命题与零化命题之中，在那里路径构造子无需处理，粘合往往是免费的。
 <!--ja-->
@@ -464,7 +464,7 @@ Given the claims `r p`{.Agda} for the parts `h p`{.Agda}, transport each along `
 <!--en-->
 **Lemma** (`isSheafV♯`{.Agda}) The hierarchy is a sheaf. For an irrefutable `P`{.Agda}, the constant map from `V♯`{.Agda} to the functions out of `⟨ P ⟩`{.Agda} has the inverse `glue P d`{.Agda}. The section law is `glue-β`{.Agda}, and the retraction law is `sep`{.Agda}.
 <!--zh-->
-**引理** (`isSheafV♯`{.Agda}) 层级是层。对不可反驳的 `P`{.Agda}，从 `V♯`{.Agda} 到 `⟨ P ⟩`{.Agda} 上函数的常值映射有逆 `glue P d`{.Agda}。一条往返律是 `glue-β`{.Agda}，另一条是 `sep`{.Agda}。
+**引理** (`isSheafV♯`{.Agda}) [层级]{.term-ref #hierarchy}是[层]{.term-ref #sheaf}。对不可反驳的 `P`{.Agda}，从 `V♯`{.Agda} 到 `⟨ P ⟩`{.Agda} 上函数的常值映射有逆 `glue P d`{.Agda}。一条往返律是 `glue-β`{.Agda}，另一条是 `sep`{.Agda}。
 <!--ja-->
 **補題** (`isSheafV♯`{.Agda}) 階層は層である。反論不能な `P`{.Agda} に対し、`V♯`{.Agda} から `⟨ P ⟩`{.Agda} 上の関数への定値写像は、逆 `glue P d`{.Agda} をもつ。一方の往復則は `glue-β`{.Agda}、他方は `sep`{.Agda} である。
 <!--/-->
@@ -647,7 +647,7 @@ For a glued set, a member `y`{.Agda} of `glue P d h`{.Agda} is a member of each 
 <!--en-->
 Accessibility gives recursion along membership. The module below fixes a family `Y`{.Agda} of sheaves that are sets over `V♯`{.Agda} and a step `step`{.Agda} that computes a value at `x`{.Agda} from the values at its members.
 <!--zh-->
-可及性给出沿成员关系的递归。下面的模块固定 `V♯`{.Agda} 上一族取值为集合的层 `Y`{.Agda}，以及一个由元素处的值算出 `x`{.Agda} 处的值的步 `step`{.Agda}。
+可及性给出沿成员关系的递归。下面的模块固定 `V♯`{.Agda} 上一族取值为集合的[层]{.term-ref #sheaf} `Y`{.Agda}，以及一个由元素处的值算出 `x`{.Agda} 处的值的步 `step`{.Agda}。
 <!--ja-->
 到達可能性は帰属に沿った再帰を与える。次のモジュールは、`V♯`{.Agda} 上の、集合である層の族 `Y`{.Agda} と、要素での値から `x`{.Agda} での値を計算する段 `step`{.Agda} を固定する。
 <!--/-->
@@ -1475,7 +1475,7 @@ The third case is a presented first set and a glued `y`{.Agda}. The bisimulation
 <!--en-->
 **Corollary** (`locallySmall`{.Agda}) Equality of sets has a small copy: the bisimulation `x ~ y`{.Agda} is a proposition at level `ℓ`{.Agda} equivalent to the path type. The hierarchy is therefore locally small, with no assumption.
 <!--zh-->
-**推论** (`locallySmall`{.Agda}) 集合之间的相等有一个小副本：互模拟 `x ~ y`{.Agda} 是等级 `ℓ`{.Agda} 上与路径类型等价的命题。因此层级是局部小的，无需任何假设。
+**推论** (`locallySmall`{.Agda}) 集合之间的相等有一个小副本：互模拟 `x ~ y`{.Agda} 是等级 `ℓ`{.Agda} 上与路径类型等价的命题。因此[层级]{.term-ref #hierarchy}是局部小的，无需任何假设。
 <!--ja-->
 **系** (`locallySmall`{.Agda}) 集合の間の等しさには小さな複製がある。双模倣 `x ~ y`{.Agda} は、経路の型と同値なレベル `ℓ`{.Agda} の命題である。したがって階層は、仮定なしに局所的に小さい。
 <!--/-->
@@ -1839,7 +1839,7 @@ The hierarchy `V♯`{.Agda} is the higher inductive type of presented sets, with
 <!--zh-->
 ## 小结
 
-层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿不可反驳命题的粘合与分离，以及集合截断。它是层 (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此层级是一个层，其中集合的相等与成员关系都是小的，这一切除宇宙等级外不用任何假设。
+[层级]{.term-ref #hierarchy} `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿不可反驳命题的粘合与分离，以及集合截断。它是[层]{.term-ref #sheaf} (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此[层级]{.term-ref #hierarchy}是一个[层]{.term-ref #sheaf}，其中集合的相等与成员关系都是小的，这一切除宇宙等级外不用任何假设。
 <!--ja-->
 ## まとめ
 

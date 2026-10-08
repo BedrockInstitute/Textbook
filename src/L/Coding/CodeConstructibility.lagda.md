@@ -54,7 +54,7 @@ A code is a tagged pair of numerals built with the Kuratowski pair `pr`{.Agda}, 
 <!--zh-->
 ## 配对、标签与并
 
-码是用 Kuratowski 对 `pr`{.Agda} 构造的、由数码组成的带标签对，子公式闭包则是若干单元素集的并。两者都来自可构造宇宙中的配对运算和并运算。本节证明配对与加标签保持可构造性，并定义层级中两个集合的二元并。
+码是用 Kuratowski 对 `pr`{.Agda} 构造的、由数码组成的带标签对，子公式闭包则是若干单元素集的并。两者都来自可构造宇宙中的配对运算和并运算。本节证明配对与加标签保持可构造性，并定义[层级]{.term-ref #hierarchy}中两个集合的二元并。
 <!--ja-->
 ## 対、タグ、和集合
 
@@ -64,7 +64,7 @@ A code is a tagged pair of numerals built with the Kuratowski pair `pr`{.Agda}, 
 <!--en-->
 The type `S`{.Agda} is the carrier of the constructible universe: a set of the hierarchy together with a proof that it is constructible. The type `x ∈ᵗ y`{.Agda} is the type of proofs that `x`{.Agda} belongs to `y`{.Agda} in the hierarchy.
 <!--zh-->
-类型 `S`{.Agda} 是可构造宇宙的载体：层级中的一个集合，连同它可构造的证明。类型 `x ∈ᵗ y`{.Agda} 是层级中 `x`{.Agda} 属于 `y`{.Agda} 的证明的类型。
+类型 `S`{.Agda} 是可构造宇宙的载体：[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证明。类型 `x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}中 `x`{.Agda} 属于 `y`{.Agda} 的证明的类型。
 <!--ja-->
 型 `S`{.Agda} は構成可能宇宙の台であり、階層の集合とその構成可能性の証明の組である。型 `x ∈ᵗ y`{.Agda} は、階層で `x`{.Agda} が `y`{.Agda} に属することの証明の型である。
 <!--/-->
@@ -77,7 +77,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 **Definition** (`_∪_`{.Agda}) The union of two sets `A`{.Agda} and `B`{.Agda} of the hierarchy is the union `⋃ ⁅ A , B ⁆`{.Agda} of their unordered pair.
 <!--zh-->
-**定义** (`_∪_`{.Agda}) 层级中两个集合 `A`{.Agda} 与 `B`{.Agda} 的并，是它们的无序对的并 `⋃ ⁅ A , B ⁆`{.Agda}。
+**定义** (`_∪_`{.Agda}) [层级]{.term-ref #hierarchy}中两个集合 `A`{.Agda} 与 `B`{.Agda} 的并，是它们的无序对的并 `⋃ ⁅ A , B ⁆`{.Agda}。
 <!--ja-->
 **定義** (`_∪_`{.Agda}) 階層の二つの集合 `A`{.Agda} と `B`{.Agda} の和集合は、それらの非順序対の和集合 `⋃ ⁅ A , B ⁆`{.Agda} である。
 <!--/-->
@@ -237,9 +237,9 @@ An environment `g : Fin n → V♯`{.Agda} is coded by its graph `env g`{.Agda},
 <!--zh-->
 ## 环境的图
 
-环境 `g : Fin n → V♯`{.Agda} 由它的图 `env g`{.Agda} 编码，这个图是有序对 `pr (# (toℕ i)) (g i)`{.Agda} 的集合，每个位置 `i`{.Agda} 对应一个。图是由有序对组成的有穷集，只要它的所有有序对都落在可构造层级的同一层中，它就是可构造的。
+环境 `g : Fin n → V♯`{.Agda} 由它的图 `env g`{.Agda} 编码，这个图是有序对 `pr (# (toℕ i)) (g i)`{.Agda} 的集合，每个位置 `i`{.Agda} 对应一个。图是由有序对组成的有穷集，只要它的所有有序对都落在可构造层级的同一[层]{.term-ref #stage}中，它就是可构造的。
 
-**事实** (`envIsFinSet`{.Agda}) `g`{.Agda} 的图就是由它的有序对组成的有穷集 `finSet n`{.Agda}。两边都是由下标类型 `Fin n`{.Agda} 提升到层级所在宇宙之后所呈现的集合，所以该等式由 `refl`{.Agda} 成立。
+**事实** (`envIsFinSet`{.Agda}) `g`{.Agda} 的图就是由它的有序对组成的有穷集 `finSet n`{.Agda}。两边都是由下标类型 `Fin n`{.Agda} 提升到[层级]{.term-ref #hierarchy}所在宇宙之后所呈现的集合，所以该等式由 `refl`{.Agda} 成立。
 <!--ja-->
 ## 環境のグラフ
 
@@ -257,7 +257,7 @@ envIsFinSet g = refl
 <!--en-->
 **Lemma** (`envL`{.Agda}) Let `σ`{.Agda} be an ordinal and suppose every pair `pr (# (toℕ i)) (g i)`{.Agda} belongs to the stage `Lset σ`{.Agda}. Then the graph `env g`{.Agda} is constructible.
 <!--zh-->
-**引理** (`envL`{.Agda}) 设 `σ`{.Agda} 为序数，并设每个有序对 `pr (# (toℕ i)) (g i)`{.Agda} 都属于层 `Lset σ`{.Agda}。那么图 `env g`{.Agda} 是可构造的。
+**引理** (`envL`{.Agda}) 设 `σ`{.Agda} 为序数，并设每个有序对 `pr (# (toℕ i)) (g i)`{.Agda} 都属于[层]{.term-ref #stage} `Lset σ`{.Agda}。那么图 `env g`{.Agda} 是可构造的。
 <!--ja-->
 **補題** (`envL`{.Agda}) `σ`{.Agda} を順序数とし、すべての対 `pr (# (toℕ i)) (g i)`{.Agda} が段階 `Lset σ`{.Agda} に属するとする。このときグラフ `env g`{.Agda} は構成可能である。
 <!--/-->
@@ -289,7 +289,7 @@ The tree of subformulas below is assembled from singletons and binary unions. Ea
 <!--zh-->
 ## 模型中的单元素集与并
 
-下面的子公式树由单元素集和二元并装配而成。每种运算先在层级的集合上，用把元素读回来的引理加以描述；再在 `S`{.Agda} 的元素上描述，那里的运算是模型自己的配对与并，其[底层]{.gloss}集合与层级中的相等。由模型构造出的元素按构造就是可构造的，所以不需要另行归纳。
+下面的子公式树由单元素集和二元并装配而成。每种运算先在[层级]{.term-ref #hierarchy}的集合上，用把元素读回来的引理加以描述；再在 `S`{.Agda} 的元素上描述，那里的运算是模型自己的配对与并，其[底层]{.gloss}集合与[层级]{.term-ref #hierarchy}中的相等。由模型构造出的元素按构造就是可构造的，所以不需要另行归纳。
 <!--ja-->
 ## モデルにおける一元集合と和集合
 
@@ -424,7 +424,7 @@ cupʟ-fst a b = unionʟ-fst (pairʟ a b) ∙ cong (⋃_) (pairʟ-fst a b)
 - `sglʟ-in`{.Agda} Anything equal to `a .fst`{.Agda} is a member of `sglʟ a`{.Agda}.
 - `sglʟ-out`{.Agda} Every member of `sglʟ a`{.Agda} equals `a .fst`{.Agda}.
 <!--zh-->
-**构造** (`sglʟ-in`{.Agda} `sglʟ-out`{.Agda}) 模型中单元素集的成员关系，由 `sglʟ-fst`{.Agda} 归约到层级中。
+**构造** (`sglʟ-in`{.Agda} `sglʟ-out`{.Agda}) 模型中单元素集的成员关系，由 `sglʟ-fst`{.Agda} 归约到[层级]{.term-ref #hierarchy}中。
 
 - `sglʟ-in`{.Agda} 任何等于 `a .fst`{.Agda} 的对象都是 `sglʟ a`{.Agda} 的元素。
 - `sglʟ-out`{.Agda} `sglʟ a`{.Agda} 的每个元素都等于 `a .fst`{.Agda}。
@@ -1467,7 +1467,7 @@ The lemmas `codeTmL`{.Agda} and `codeL`{.Agda} put the code of every term and fo
 <!--zh-->
 ## 小结
 
-引理 `codeTmL`{.Agda} 与 `codeL`{.Agda} 把每个项和公式的码放进可构造宇宙，`envL`{.Agda} 对有序对都落在同一层中的环境的图做同样的事。递归 `tree`{.Agda} 把一条公式的所有子公式上的数据汇集成一个可构造集合，`tree-inv`{.Agda} 把它的元素刻画为那些树落在其中的公式的数据，`Parts`{.Agda} 给出正向的成员关系。对于键，这就是闭包 `closure`{.Agda}，它由 `closureL`{.Agda} 可构造；`byTag`{.Agda} 说明包含某条公式的闭包的集合满足该公式的键的标签提出的要求。因此，闭包的每个元素都是某个子公式的键，且该子公式的闭包落在其中，而直接子公式的键都落在键的标签所要求的地方。
+引理 `codeTmL`{.Agda} 与 `codeL`{.Agda} 把每个项和公式的码放进可构造宇宙，`envL`{.Agda} 对有序对都落在同一[层]{.term-ref #stage}中的环境的图做同样的事。递归 `tree`{.Agda} 把一条公式的所有子公式上的数据汇集成一个可构造集合，`tree-inv`{.Agda} 把它的元素刻画为那些树落在其中的公式的数据，`Parts`{.Agda} 给出正向的成员关系。对于键，这就是闭包 `closure`{.Agda}，它由 `closureL`{.Agda} 可构造；`byTag`{.Agda} 说明包含某条公式的闭包的集合满足该公式的键的标签提出的要求。因此，闭包的每个元素都是某个子公式的键，且该子公式的闭包落在其中，而直接子公式的键都落在键的标签所要求的地方。
 <!--ja-->
 ## まとめ
 

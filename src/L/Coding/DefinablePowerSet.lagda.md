@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造层级中，一层之后的那一层是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一层上，该公式所表达的恰是这一层的可定义幂集。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -830,7 +830,7 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
 <!--en-->
 **Proof** The goal is an equality of hierarchy sets, so `recPath`{.Agda} opens the sheaf existential that `graphAt-out`{.Agda} provides.
 <!--zh-->
-**证明** 目标是层级集合之间的等式，所以 `recPath`{.Agda} 打开 `graphAt-out`{.Agda} 提供的层化存在量化。
+**证明** 目标是[层级]{.term-ref #hierarchy}集合之间的等式，所以 `recPath`{.Agda} 打开 `graphAt-out`{.Agda} 提供的层化存在量化。
 <!--ja-->
 **証明** ゴールは階層の集合の間の等式なので、`recPath`{.Agda} が `graphAt-out`{.Agda} の与える層化存在量化を開く。
 <!--/-->
@@ -1575,9 +1575,9 @@ Here the constructibility of `y`{.Agda} is the hypothesis `DefOK A`{.Agda}.
 
 At a stage of the constructible hierarchy both directions are available, so the formula `DefAt`{.Agda} expresses exactly the definable power set. For an ordinal `β`{.Agda}, the stage `Lset β`{.Agda} is an element of `S`{.Agda} by `LsetS`{.Agda}, and all members of its definable power set are constructible by `𝒟ₒ→isL`{.Agda}, which is the condition `DefOK`{.Agda}.
 <!--zh-->
-## 层上的 DefAt
+## [层]{.term-ref #stage}上的 DefAt
 
-在可构造层级的一层上，两个方向都可用，所以公式 `DefAt`{.Agda} 表达的恰是可定义幂集。对序数 `β`{.Agda}，层 `Lset β`{.Agda} 经 `LsetS`{.Agda} 是 `S`{.Agda} 的元素，而它的可定义幂集的所有成员由 `𝒟ₒ→isL`{.Agda} 是可构造的，这就是条件 `DefOK`{.Agda}。
+在可构造层级的一[层]{.term-ref #stage}上，两个方向都可用，所以公式 `DefAt`{.Agda} 表达的恰是可定义幂集。对序数 `β`{.Agda}，[层]{.term-ref #stage} `Lset β`{.Agda} 经 `LsetS`{.Agda} 是 `S`{.Agda} 的元素，而它的可定义幂集的所有成员由 `𝒟ₒ→isL`{.Agda} 是可构造的，这就是条件 `DefOK`{.Agda}。
 <!--ja-->
 ## 段階での DefAt
 
@@ -1621,7 +1621,7 @@ The formula `DefAt u w`{.Agda} is built from three pieces: the codes of one-vari
 <!--zh-->
 ## 小结
 
-公式 `DefAt u w`{.Agda} 由三部分构成：`w`{.Agda} 上一元公式的码 (`isCodeAt`{.Agda})、码处的一致满足关系 (`satGraphAt`{.Agda})，以及取值所定义的 `w`{.Agda} 的子集 (`DefinesAt`{.Agda})。定理 `DefAt-in`{.Agda} 与 `DefAt-out`{.Agda} 把它的满足等同于 `u`{.Agda} 与 `w`{.Agda} 的可定义幂集相等，`DefAt-stage`{.Agda} 再把它们特化到层级的各层。下一章用这条公式，通过较低的各层来描述一层。
+公式 `DefAt u w`{.Agda} 由三部分构成：`w`{.Agda} 上一元公式的码 (`isCodeAt`{.Agda})、码处的一致满足关系 (`satGraphAt`{.Agda})，以及取值所定义的 `w`{.Agda} 的子集 (`DefinesAt`{.Agda})。定理 `DefAt-in`{.Agda} 与 `DefAt-out`{.Agda} 把它的满足等同于 `u`{.Agda} 与 `w`{.Agda} 的可定义幂集相等，`DefAt-stage`{.Agda} 再把它们特化到[层级]{.term-ref #hierarchy}的各[层]{.term-ref #stage}。下一章用这条公式，通过较低的各[层]{.term-ref #stage}来描述一[层]{.term-ref #stage}。
 <!--ja-->
 ## まとめ
 

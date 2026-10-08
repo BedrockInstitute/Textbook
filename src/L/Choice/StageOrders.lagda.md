@@ -24,13 +24,13 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - How does a well-order of one stage induce an order on the sets born over it?
 - How do the orders of all smaller stages assemble into the order of a stage?
 <!--zh-->
-对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+对每个序数，本章在相应可构造[层]{.term-ref #stage}的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前[层]{.term-ref #stage}之上的最小名字排序。成员关系归纳同时给出各[层]{.term-ref #stage}的序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 
-可构造集合是某个更早的层的可定义子集，它首次可定义所在的层就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一层 `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个层上的序要用到它之下各层上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的层中取值，这就决定了序必须采取的形式。本章回答三个问题：
+可构造集合是某个更早的[层]{.term-ref #stage}的可定义子集，它首次可定义所在的[层]{.term-ref #stage}就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一[层]{.term-ref #stage} `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个[层]{.term-ref #stage}上的序要用到它之下各[层]{.term-ref #stage}上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的[层]{.term-ref #sheaf}中取值，这就决定了序必须采取的形式。本章回答三个问题：
 
 - 可构造集合的诞生层如何定义，它位于何处？
-- 一个层上的良序如何诱导在它之上诞生的集合的序？
-- 所有更小层上的序如何装配成一个层的序？
+- 一个[层]{.term-ref #stage}上的良序如何诱导在它之上诞生的集合的序？
+- 所有更小[层]{.term-ref #stage}上的序如何装配成一个[层]{.term-ref #stage}的序？
 <!--ja-->
 本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。[誕生段階]{.term-intro #birth-stage}が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 
@@ -75,15 +75,15 @@ We read membership in the structure `𝒮ᵥ`{.Agda} of the hierarchy `V♯`{.Ag
 <!--zh-->
 ## 可构造集合的诞生层
 
-可构造集合 `x`{.Agda} 属于某个层 `Lset σ`{.Agda}，`stage x p`{.Agda} 是这样的 `σ`{.Agda} 中最早的一个，其中 `p : ⟨ isL x ⟩`{.Agda} 是 `x`{.Agda} 可构造的证明。一个层是更早各层的可定义幂集之并，所以 `x`{.Agda} 在 `stage x p`{.Agda} 之下的某个层上已经可定义，而极小性迫使 `stage x p`{.Agda} 是后继 `sucV δ`{.Agda}。序数 `δ`{.Agda} 就是 `x`{.Agda} 的诞生层：`x`{.Agda} 首次作为可定义子集出现时所在的层。
+可构造集合 `x`{.Agda} 属于某个[层]{.term-ref #stage} `Lset σ`{.Agda}，`stage x p`{.Agda} 是这样的 `σ`{.Agda} 中最早的一个，其中 `p : ⟨ isL x ⟩`{.Agda} 是 `x`{.Agda} 可构造的证明。一个[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并，所以 `x`{.Agda} 在 `stage x p`{.Agda} 之下的某个[层]{.term-ref #stage}上已经可定义，而极小性迫使 `stage x p`{.Agda} 是后继 `sucV δ`{.Agda}。序数 `δ`{.Agda} 就是 `x`{.Agda} 的诞生层：`x`{.Agda} 首次作为可定义子集出现时所在的[层]{.term-ref #stage}。
 
-如同上一章，我们在层累积层级 `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中读成员关系：`x ∈ˢ y`{.Agda} 是[零化命题]{.term-ref #null-proposition}，`x ∈ᵗ y`{.Agda} 是它的底层类型。
+如同上一章，我们在累积层级 `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中读成员关系：`x ∈ˢ y`{.Agda} 是[零化命题]{.term-ref #null-proposition}，`x ∈ᵗ y`{.Agda} 是它的底层类型。
 <!--ja-->
 ## 構成可能集合の誕生段階
 
 構成可能集合 `x`{.Agda} はある段階 `Lset σ`{.Agda} に属し、`stage x p`{.Agda} はそのような `σ`{.Agda} のうち最も早いものである。ここで `p : ⟨ isL x ⟩`{.Agda} は `x`{.Agda} が構成可能であることの証明である。段階は、より早い段階の定義可能冪集合の和集合なので、`x`{.Agda} は `stage x p`{.Agda} より下のある段階の上ですでに定義可能であり、極小性により `stage x p`{.Agda} は後者 `sucV δ`{.Agda} でなければならない。順序数 `δ`{.Agda} が `x`{.Agda} の誕生段階であり、`x`{.Agda} が定義可能部分集合として最初に現れる段階である。
 
-前の章と同じく、帰属は層累積階層 `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} で読む。`x ∈ˢ y`{.Agda} は[零化命題]{.term-ref #null-proposition}であり、`x ∈ᵗ y`{.Agda} はその基礎型である。
+前の章と同じく、帰属は累積階層 `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} で読む。`x ∈ˢ y`{.Agda} は[零化命題]{.term-ref #null-proposition}であり、`x ∈ᵗ y`{.Agda} はその基礎型である。
 <!--/-->
 
 ```agda
@@ -106,7 +106,7 @@ open import Cubical.Foundations.HLevels using ( isSetΠ; isSetΠ2 )
 <!--en-->
 **Construction** (`theCarve`{.Agda}) The earliest stage `stage x p`{.Agda} is an ordinal that carries the property of containing `x`{.Agda}, and no smaller ordinal does (`stage-ord`{.Agda}, `stage-earliest`{.Agda}). The general result `predOf`{.Agda} then gives its predecessor, provided that merely some `δ`{.Agda} below the stage has the property at `sucV δ`{.Agda}. That is `carveAt`{.Agda}: a member of `Lset σ`{.Agda} lies in the definable power set of an earlier stage, so the property holds at its successor, which is the identity `λ δ hz → hz`{.Agda}. The result is an ordinal `δ`{.Agda} with `IsPredOf (stage x p) δ`{.Agda}, that is, with `sucV δ ≡ stage x p`{.Agda}.
 <!--zh-->
-**构造** (`theCarve`{.Agda}) 最早的层 `stage x p`{.Agda} 是序数，具有「包含 `x`{.Agda}」这一性质，而更小的序数都不具有 (`stage-ord`{.Agda}、`stage-earliest`{.Agda})。一般结果 `predOf`{.Agda} 因此给出它的前驱，只要仅仅存在这层之下的某个 `δ`{.Agda} 使性质在 `sucV δ`{.Agda} 处成立。这正是 `carveAt`{.Agda}：`Lset σ`{.Agda} 的元素属于某个更早的层的可定义幂集，所以性质在它的后继处成立，这就是恒等函数 `λ δ hz → hz`{.Agda}。结果是一个序数 `δ`{.Agda} 连同 `IsPredOf (stage x p) δ`{.Agda}，即 `sucV δ ≡ stage x p`{.Agda}。
+**构造** (`theCarve`{.Agda}) 最早的[层]{.term-ref #stage} `stage x p`{.Agda} 是序数，具有「包含 `x`{.Agda}」这一性质，而更小的序数都不具有 (`stage-ord`{.Agda}、`stage-earliest`{.Agda})。一般结果 `predOf`{.Agda} 因此给出它的前驱，只要仅仅存在这[层]{.term-ref #stage}之下的某个 `δ`{.Agda} 使性质在 `sucV δ`{.Agda} 处成立。这正是 `carveAt`{.Agda}：`Lset σ`{.Agda} 的元素属于某个更早的[层]{.term-ref #stage}的可定义幂集，所以性质在它的后继处成立，这就是恒等函数 `λ δ hz → hz`{.Agda}。结果是一个序数 `δ`{.Agda} 连同 `IsPredOf (stage x p) δ`{.Agda}，即 `sucV δ ≡ stage x p`{.Agda}。
 <!--ja-->
 **構成** (`theCarve`{.Agda}) 最も早い段階 `stage x p`{.Agda} は、`x`{.Agda} を含むという性質をもつ順序数であり、それより小さい順序数はこの性質をもたない (`stage-ord`{.Agda}、`stage-earliest`{.Agda})。したがって一般的な結果 `predOf`{.Agda} がその直前の順序数を与える。ただし、この段階より下のある `δ`{.Agda} について、性質が `sucV δ`{.Agda} で成り立つことが単に存在する必要がある。これが `carveAt`{.Agda} である。`Lset σ`{.Agda} の要素は早い段階の定義可能冪集合に属するので、性質はその後者で成り立ち、これは恒等関数 `λ δ hz → hz`{.Agda} である。結果は順序数 `δ`{.Agda} と `IsPredOf (stage x p) δ`{.Agda}、すなわち `sucV δ ≡ stage x p`{.Agda} である。
 <!--/-->
@@ -149,7 +149,7 @@ opaque
 <!--en-->
 **Lemma** (`birth-suc`{.Agda}) The second component gives the defining equation `sucV (birth x p) ≡ stage x p`{.Agda}. It connects two viewpoints: `stage`{.Agda} says where `x`{.Agda} first belongs, and `birth`{.Agda} says over which stage `x`{.Agda} was formed.
 <!--zh-->
-**引理** (`birth-suc`{.Agda}) 第二分量给出定义等式 `sucV (birth x p) ≡ stage x p`{.Agda}。它联系起两种观点：`stage`{.Agda} 说明 `x`{.Agda} 首次属于哪一层，`birth`{.Agda} 说明 `x`{.Agda} 是在哪一层之上形成的。
+**引理** (`birth-suc`{.Agda}) 第二分量给出定义等式 `sucV (birth x p) ≡ stage x p`{.Agda}。它联系起两种观点：`stage`{.Agda} 说明 `x`{.Agda} 首次属于哪一[层]{.term-ref #stage}，`birth`{.Agda} 说明 `x`{.Agda} 是在哪一[层]{.term-ref #stage}之上形成的。
 <!--ja-->
 **補題** (`birth-suc`{.Agda}) 第二成分が定義の等式 `sucV (birth x p) ≡ stage x p`{.Agda} を与える。これは二つの見方を結ぶ。`stage`{.Agda} は `x`{.Agda} が最初にどこに属するかを、`birth`{.Agda} は `x`{.Agda} がどの段階の上で作られたかを述べる。
 <!--/-->
@@ -162,7 +162,7 @@ opaque
 <!--en-->
 **Lemma** (`birth-mem`{.Agda}) The set `x`{.Agda} belongs to the successor of its birth stage, because it belongs to its earliest stage and that stage is `sucV (birth x p)`{.Agda}. This is the membership that lets us treat `x`{.Agda} as a definable subset of `Lset (birth x p)`{.Agda} and name it there.
 <!--zh-->
-**引理** (`birth-mem`{.Agda}) 集合 `x`{.Agda} 属于它的诞生层的后继，因为它属于自己最早的层，而这一层就是 `sucV (birth x p)`{.Agda}。这个成员关系使我们能把 `x`{.Agda} 看作 `Lset (birth x p)`{.Agda} 的可定义子集，并在那里给它命名。
+**引理** (`birth-mem`{.Agda}) 集合 `x`{.Agda} 属于它的诞生层的后继，因为它属于自己最早的[层]{.term-ref #stage}，而这一[层]{.term-ref #stage}就是 `sucV (birth x p)`{.Agda}。这个成员关系使我们能把 `x`{.Agda} 看作 `Lset (birth x p)`{.Agda} 的可定义子集，并在那里给它命名。
 <!--ja-->
 **補題** (`birth-mem`{.Agda}) 集合 `x`{.Agda} は誕生段階の後者に属する。`x`{.Agda} は最も早い段階に属し、その段階が `sucV (birth x p)`{.Agda} だからである。この帰属により、`x`{.Agda} を `Lset (birth x p)`{.Agda} の定義可能部分集合として扱い、そこで名前を付けることができる。
 <!--/-->
@@ -175,7 +175,7 @@ birth-mem x p = subst (λ w → x ∈ᵗ Lset w) (sym (birth-suc x p)) (stage-me
 <!--en-->
 **Lemma** (`birth-stage`{.Agda}) The birth stage belongs to the earliest stage containing `x`{.Agda}: it lies in its own successor (`self∈sucV`{.Agda}), and the successor is `stage x p`{.Agda} by `birth-suc`{.Agda}.
 <!--zh-->
-**引理** (`birth-stage`{.Agda}) 诞生层属于包含 `x`{.Agda} 的最早的层：它属于自己的后继 (`self∈sucV`{.Agda})，而由 `birth-suc`{.Agda} 这个后继就是 `stage x p`{.Agda}。
+**引理** (`birth-stage`{.Agda}) 诞生层属于包含 `x`{.Agda} 的最早的[层]{.term-ref #stage}：它属于自己的后继 (`self∈sucV`{.Agda})，而由 `birth-suc`{.Agda} 这个后继就是 `stage x p`{.Agda}。
 <!--ja-->
 **補題** (`birth-stage`{.Agda}) 誕生段階は、`x`{.Agda} を含む最も早い段階に属する。それは自分自身の後者に属し (`self∈sucV`{.Agda})、`birth-suc`{.Agda} によりその後者は `stage x p`{.Agda} だからである。
 <!--/-->
@@ -201,7 +201,7 @@ birth-proof x p q = cong (birth x) ((isL x) .snd p q)
 <!--en-->
 **Lemma** (`birth-in`{.Agda}) If `x`{.Agda} lies in `Lset γ`{.Agda} for an ordinal `γ`{.Agda}, the birth stage of `x`{.Agda} belongs to `γ`{.Agda}. This is what places every member of a stage among the smaller ordinals, for which the induction hypothesis will already supply an order. The comparison of the ordinals `γ`{.Agda} and `stage x p`{.Agda} (`ord-tri`{.Agda}) is a sheaf existential, and the goal is a null proposition, so `rec♯`{.Agda} eliminates it into the helper `decideIn`{.Agda}.
 <!--zh-->
-**引理** (`birth-in`{.Agda}) 若 `x`{.Agda} 属于某个序数 `γ`{.Agda} 的 `Lset γ`{.Agda}，则 `x`{.Agda} 的诞生层属于 `γ`{.Agda}。正是这一点把一个层的每个元素的诞生层放在更小的序数之中，归纳假设已经为这些序数提供了序。序数 `γ`{.Agda} 与 `stage x p`{.Agda} 的比较 (`ord-tri`{.Agda}) 是层化存在量化，而目标是零化命题，所以 `rec♯`{.Agda} 把它消去到辅助函数 `decideIn`{.Agda} 中。
+**引理** (`birth-in`{.Agda}) 若 `x`{.Agda} 属于某个序数 `γ`{.Agda} 的 `Lset γ`{.Agda}，则 `x`{.Agda} 的诞生层属于 `γ`{.Agda}。正是这一点把一个[层]{.term-ref #stage}的每个元素的诞生层放在更小的序数之中，归纳假设已经为这些序数提供了序。序数 `γ`{.Agda} 与 `stage x p`{.Agda} 的比较 (`ord-tri`{.Agda}) 是层化存在量化，而目标是零化命题，所以 `rec♯`{.Agda} 把它消去到辅助函数 `decideIn`{.Agda} 中。
 <!--ja-->
 **補題** (`birth-in`{.Agda}) `x`{.Agda} が順序数 `γ`{.Agda} について `Lset γ`{.Agda} に属するなら、`x`{.Agda} の誕生段階は `γ`{.Agda} に属する。これによって、段階のすべての要素の誕生段階が、帰納法の仮定がすでに順序を与えているより小さな順序数の中に置かれる。順序数 `γ`{.Agda} と `stage x p`{.Agda} の比較 (`ord-tri`{.Agda}) は層化存在量化であり、目標は零化命題なので、`rec♯`{.Agda} がそれを補助関数 `decideIn`{.Agda} へ除去する。
 <!--/-->
@@ -216,7 +216,7 @@ birth-in γ ordγ x p h = rec♯ ((birth x p ∈ γ) .fst) ((birth x p ∈ γ) .
 <!--en-->
 **Proof** There are three cases. The case `γ ∈ stage x p`{.Agda} is impossible: it would be an earlier stage containing `x`{.Agda}, against `stage-earliest`{.Agda}. If `γ`{.Agda} equals the earliest stage, `birth-stage`{.Agda} gives the membership after transport. If the earliest stage belongs to `γ`{.Agda}, the transitivity of the ordinal `γ`{.Agda} combines `birth x p ∈ stage x p`{.Agda} with `stage x p ∈ γ`{.Agda}.
 <!--zh-->
-**证明** 有三种情形。`γ ∈ stage x p`{.Agda} 的情形不可能：那会是包含 `x`{.Agda} 的更早的层，与 `stage-earliest`{.Agda} 矛盾。若 `γ`{.Agda} 等于最早的层，则 `birth-stage`{.Agda} 经传输给出成员关系。若最早的层属于 `γ`{.Agda}，则序数 `γ`{.Agda} 的传递性把 `birth x p ∈ stage x p`{.Agda} 与 `stage x p ∈ γ`{.Agda} 合起来。
+**证明** 有三种情形。`γ ∈ stage x p`{.Agda} 的情形不可能：那会是包含 `x`{.Agda} 的更早的[层]{.term-ref #stage}，与 `stage-earliest`{.Agda} 矛盾。若 `γ`{.Agda} 等于最早的[层]{.term-ref #stage}，则 `birth-stage`{.Agda} 经传输给出成员关系。若最早的[层]{.term-ref #stage}属于 `γ`{.Agda}，则序数 `γ`{.Agda} 的传递性把 `birth x p ∈ stage x p`{.Agda} 与 `stage x p ∈ γ`{.Agda} 合起来。
 <!--ja-->
 **証明** 三つの場合がある。`γ ∈ stage x p`{.Agda} の場合は起こらない。それは `x`{.Agda} を含むより早い段階であり、`stage-earliest`{.Agda} に反する。`γ`{.Agda} が最も早い段階に等しければ、`birth-stage`{.Agda} が輸送の後に帰属を与える。最も早い段階が `γ`{.Agda} に属するなら、順序数 `γ`{.Agda} の推移性が `birth x p ∈ stage x p`{.Agda} と `stage x p ∈ γ`{.Agda} を結びつける。
 <!--/-->
@@ -235,9 +235,9 @@ The order of a stage will be defined by recursion along membership, and the recu
 
 The module below fixes a type `A`{.Agda} and a relation `R`{.Agda} valued in `Ω♯ ℓ`{.Agda}; inside it, `a < b`{.Agda} abbreviates the type underlying `R a b`{.Agda}.
 <!--zh-->
-## 取值于层的序数据
+## 取值于[层]{.term-ref #sheaf}的序数据
 
-层的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即序数据，构成 h-集合与层，而 `toSWO`{.Agda} 把序数据变回记录 `SWO♯`{.Agda}。
+[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把序数据变回记录 `SWO♯`{.Agda}。
 
 下面的模块固定一个类型 `A`{.Agda} 和一个取值于 `Ω♯ ℓ`{.Agda} 的关系 `R`{.Agda}；在其中，`a < b`{.Agda} 是 `R a b`{.Agda} 的底层类型的缩写。
 <!--ja-->
@@ -429,7 +429,7 @@ isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetHProp♯ ℓ (ℓ-suc ℓ)) (
 <!--en-->
 **Lemma** (`isSheafOrderData`{.Agda}) Order data is a sheaf. The relations form a sheaf, as functions into the sheaf of null propositions (`isSheafΠ`{.Agda}, `isSheafHProp♯`{.Agda}), and a null family of propositions over a sheaf has a sheaf of pairs (`isSheafΣnull`{.Agda}); the family `IsSWO`{.Agda} is null by `nullIsSWO`{.Agda}.
 <!--zh-->
-**引理** (`isSheafOrderData`{.Agda}) 序数据是层。关系构成层，因为它们是到零化命题层的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而层上的零化命题族所成的对类型是层 (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
+**引理** (`isSheafOrderData`{.Agda}) 序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
 <!--ja-->
 **補題** (`isSheafOrderData`{.Agda}) 順序のデータは層である。関係は零化命題の層への関数として層をなし (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})、層の上の零化的な命題の族の対の型は層である (`isSheafΣnull`{.Agda})。族 `IsSWO`{.Agda} は `nullIsSWO`{.Agda} により零化的である。
 <!--/-->
@@ -447,7 +447,7 @@ Orders have to be carried between three carriers: the canonical presentation `�
 <!--zh-->
 ## 沿单射搬运序
 
-序要在三个载体之间搬运：集合的典范呈现 `⟪ A ⟫`{.Agda}，名字用它来放参数；`A`{.Agda} 的带有成员关系证明的元素所成的类型，各层的序定义在它上面；以及后继层的新元素。在每种情形里，载体被单射地映入一个已有序的类型，序再沿这个映射拉回。
+序要在三个载体之间搬运：集合的典范呈现 `⟪ A ⟫`{.Agda}，名字用它来放参数；`A`{.Agda} 的带有成员关系证明的元素所成的类型，各[层]{.term-ref #stage}的序定义在它上面；以及后继层的新元素。在每种情形里，载体被单射地映入一个已有序的类型，序再沿这个映射拉回。
 <!--ja-->
 ## 単射に沿った順序の移送
 
@@ -674,7 +674,7 @@ The map is injective. Equal certified members have equal underlying sets, and th
 <!--en-->
 **Definition** (`New`{.Agda}) For a stage index `δ`{.Agda}, `New δ`{.Agda} is the type of members of `Lset (sucV δ)`{.Agda}, each with its certificate. The name is a convenience: members of `Lset (sucV δ)`{.Agda} need not be born exactly at `δ`{.Agda}, since older members persist into later stages.
 <!--zh-->
-**定义** (`New`{.Agda}) 对层索引 `δ`{.Agda}，`New δ`{.Agda} 是 `Lset (sucV δ)`{.Agda} 的元素所成的类型，每个元素带着它的证明。这个名字只是方便：`Lset (sucV δ)`{.Agda} 的元素未必恰好诞生于 `δ`{.Agda}，较老的元素会延续到后面的层。
+**定义** (`New`{.Agda}) 对层索引 `δ`{.Agda}，`New δ`{.Agda} 是 `Lset (sucV δ)`{.Agda} 的元素所成的类型，每个元素带着它的证明。这个名字只是方便：`Lset (sucV δ)`{.Agda} 的元素未必恰好诞生于 `δ`{.Agda}，较老的元素会延续到后面的[层]{.term-ref #stage}。
 <!--ja-->
 **定義** (`New`{.Agda}) 段階の添字 `δ`{.Agda} について、`New δ`{.Agda} は `Lset (sucV δ)`{.Agda} の要素の型であり、各要素は証明をともなう。この名前は便宜的なものである。`Lset (sucV δ)`{.Agda} の要素が `δ`{.Agda} でちょうど誕生したとは限らず、古い要素は後の段階にも残るからである。
 <!--/-->
@@ -689,7 +689,7 @@ New δ = Mem (Lset (sucV δ))
 
 Fix an ordinal `δ`{.Agda} and a strict well-order `w`{.Agda} of the presentation `⟪ Lset δ ⟫`{.Agda}. The members of `Lset (sucV δ)`{.Agda} are the subsets of `Lset δ`{.Agda} definable with parameters, and the preceding chapter gives them names, relative to `w`{.Agda}, together with a strict well-order of the names. A subset may have many names, but among the names that denote it there is a least one. We compare two members by comparing their least names. Since the order must take values in null propositions, the relation says that merely there are least names of the two members, and the first is below the second. The result is the order data `stepAt`{.Agda}.
 <!--zh-->
-## 一个层上新元素的序
+## 一个[层]{.term-ref #stage}上新元素的序
 
 固定序数 `δ`{.Agda} 和呈现 `⟪ Lset δ ⟫`{.Agda} 上的严格良序 `w`{.Agda}。`Lset (sucV δ)`{.Agda} 的元素是 `Lset δ`{.Agda} 的带参数可定义子集，上一章相对于 `w`{.Agda} 给它们命名，并给出名字上的严格良序。一个子集可以有许多名字，但指称它的名字之中有一个最小的。我们通过比较最小名字来比较两个元素。由于序必须取值于零化命题，这个关系说的是：仅仅存在这两个元素的最小名字，且前者在后者之下。结果是序数据 `stepAt`{.Agda}。
 <!--ja-->
@@ -709,7 +709,7 @@ module _ (δ : S) (w : SWO♯ ⟪ Lset δ ⟫) where
 <!--en-->
 The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, applied to the stage and to `w`{.Agda}.
 <!--zh-->
-`Lset δ`{.Agda} 之上的名字及其序来自 `Naming`{.Agda}，作用于这个层和 `w`{.Agda}。
+`Lset δ`{.Agda} 之上的名字及其序来自 `Naming`{.Agda}，作用于这个[层]{.term-ref #stage}和 `w`{.Agda}。
 <!--ja-->
 `Lset δ`{.Agda} の上の名前とその順序は、この段階と `w`{.Agda} に `Naming`{.Agda} を適用して得られる。
 <!--/-->
@@ -1126,7 +1126,7 @@ Fix an ordinal `γ`{.Agda}, and suppose that every ordinal `δ`{.Agda} in `γ`{.
 <!--zh-->
 ## 一个序数处的序
 
-固定序数 `γ`{.Agda}，并假设 `γ`{.Agda} 中的每个序数 `δ`{.Agda} 已经在 `Lset δ`{.Agda} 的带证明元素上带有序数据；把这个假设记作 `IH`{.Agda}。模块 `Family`{.Agda} 把这些更小的序变成 `Lset γ`{.Agda} 的带证明元素上的序数据。元素 `a`{.Agda} 小于 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在这个共同的层之上新元素的局部序中位于 `b`{.Agda} 之下。局部序是 `stepAt`{.Agda}，作用于 `IH`{.Agda} 在诞生层处提供的序。
+固定序数 `γ`{.Agda}，并假设 `γ`{.Agda} 中的每个序数 `δ`{.Agda} 已经在 `Lset δ`{.Agda} 的带证明元素上带有序数据；把这个假设记作 `IH`{.Agda}。模块 `Family`{.Agda} 把这些更小的序变成 `Lset γ`{.Agda} 的带证明元素上的序数据。元素 `a`{.Agda} 小于 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在这个共同的[层]{.term-ref #stage}之上新元素的局部序中位于 `b`{.Agda} 之下。局部序是 `stepAt`{.Agda}，作用于 `IH`{.Agda} 在诞生层处提供的序。
 <!--ja-->
 ## 順序数での順序
 
@@ -1853,7 +1853,7 @@ The recursion produces, at each ordinal `γ`{.Agda}, a function from the proof t
 
 `-- perf:` `famStep`{.Agda} is sealed with its read lemma `famStep-rel`{.Agda}, and `Y`{.Agda} is passed explicitly: otherwise comparing the two sides of `orderData-step`{.Agda} unfolds the whole family order (3.7 s).
 <!--zh-->
-递归在每个序数 `γ`{.Agda} 处产生一个函数：从「`γ`{.Agda} 是序数」的证明到 `Lset γ`{.Agda} 的带证明元素上的序数据；这些类型构成的族是 `Y`{.Agda}。序数据是 h-集合，也是层，所以 `Y γ`{.Agda} 也是，这是 `∈-rec`{.Agda} 所要求的，由 `isSetΠ`{.Agda} 与 `isSheafΠ`{.Agda} 得出。
+递归在每个序数 `γ`{.Agda} 处产生一个函数：从「`γ`{.Agda} 是序数」的证明到 `Lset γ`{.Agda} 的带证明元素上的序数据；这些类型构成的族是 `Y`{.Agda}。序数据是 h-集合，也是[层]{.term-ref #sheaf}，所以 `Y γ`{.Agda} 也是，这是 `∈-rec`{.Agda} 所要求的，由 `isSetΠ`{.Agda} 与 `isSheafΠ`{.Agda} 得出。
 
 `-- perf:` `famStep`{.Agda} 连同它的读取引理 `famStep-rel`{.Agda} 一起封装，`Y`{.Agda} 显式传入：否则比较 `orderData-step`{.Agda} 的两边会展开整个族的序 (3.7 秒)。
 <!--ja-->
@@ -1884,7 +1884,7 @@ Order data is an h-set, so the type of functions into it is.
 <!--en-->
 Order data is a sheaf, so the type of functions into it is.
 <!--zh-->
-序数据是层，所以指向它的函数类型也是。
+序数据是[层]{.term-ref #sheaf}，所以指向它的函数类型也是。
 <!--ja-->
 順序のデータは層なので、それへの関数の型も層である。
 <!--/-->
@@ -1926,7 +1926,7 @@ opaque
 <!--en-->
 **Theorem** (`orderAt`{.Agda}) For every ordinal `γ`{.Agda}, the certified members of `Lset γ`{.Agda} carry a strict well-order. It is the strict well-order of the order data `orderData γ oγ`{.Agda}. It compares birth stages first and, only for equal births, the least names over the common earlier stage. It is a relation on the members of the single stage `Lset γ`{.Agda} in the metatheory, neither a formula of the object language nor one relation on all of `L`{.Agda}.
 <!--zh-->
-**定理** (`orderAt`{.Agda}) 对每个序数 `γ`{.Agda}，`Lset γ`{.Agda} 的带证明元素带有严格良序。它是序数据 `orderData γ oγ`{.Agda} 的严格良序。它先比较诞生层，只在诞生层相等时才比较共同前层之上的最小名字。它是元理论中单个层 `Lset γ`{.Agda} 的元素上的关系，既不是对象语言的公式，也不是 `L`{.Agda} 整体上的一个关系。
+**定理** (`orderAt`{.Agda}) 对每个序数 `γ`{.Agda}，`Lset γ`{.Agda} 的带证明元素带有严格良序。它是序数据 `orderData γ oγ`{.Agda} 的严格良序。它先比较诞生层，只在诞生层相等时才比较共同前[层]{.term-ref #stage}之上的最小名字。它是元理论中单个[层]{.term-ref #stage} `Lset γ`{.Agda} 的元素上的关系，既不是对象语言的公式，也不是 `L`{.Agda} 整体上的一个关系。
 <!--ja-->
 **定理** (`orderAt`{.Agda}) すべての順序数 `γ`{.Agda} について、`Lset γ`{.Agda} の証明つきの要素は狭義整列順序をもつ。それは順序のデータ `orderData γ oγ`{.Agda} の狭義整列順序である。まず誕生段階を比較し、誕生段階が等しいときにだけ、共通の前の段階の上での最小の名前を比較する。これはメタ理論における一つの段階 `Lset γ`{.Agda} の要素の上の関係であり、対象言語の論理式でも、`L`{.Agda} 全体の上の一つの関係でもない。
 <!--/-->
@@ -1943,7 +1943,7 @@ For every ordinal `γ`{.Agda}, `orderAt γ`{.Agda} is a strict well-order of the
 <!--zh-->
 ## 小结
 
-对每个序数 `γ`{.Agda}，`orderAt γ`{.Agda} 是 `Lset γ`{.Agda} 的带证明元素上的严格良序。可构造集合的诞生层是包含它的最早的层的前驱 (`birth`{.Agda})，并且低于每个包含该集合的序数层 (`birth-in`{.Agda})。序数据，即取值于零化命题的关系连同零化命题 `IsSWO`{.Agda}，是 h-集合，也是层，所以可以由成员关系递归定义。单射把序拉回 (`pullOrder`{.Agda})，`stepAt`{.Agda} 按最小名字给一个层的新元素排序。`Family`{.Agda} 的族序先比较诞生层，诞生层相等时按 `stepAt`{.Agda} 比较，它的良基性把诞生层的下降与局部序的下降结合起来。于是第一个问题由 `birth`{.Agda} 回答，第二个由 `pullOrder`{.Agda} 与 `stepAt`{.Agda} 回答，第三个由 `famStep`{.Agda} 与递归 `orderData`{.Agda} 回答。
+对每个序数 `γ`{.Agda}，`orderAt γ`{.Agda} 是 `Lset γ`{.Agda} 的带证明元素上的严格良序。可构造集合的诞生层是包含它的最早的[层]{.term-ref #stage}的前驱 (`birth`{.Agda})，并且低于每个包含该集合的序数[层]{.term-ref #stage} (`birth-in`{.Agda})。序数据，即取值于零化命题的关系连同零化命题 `IsSWO`{.Agda}，是 h-集合，也是[层]{.term-ref #sheaf}，所以可以由成员关系递归定义。单射把序拉回 (`pullOrder`{.Agda})，`stepAt`{.Agda} 按最小名字给一个[层]{.term-ref #stage}的新元素排序。`Family`{.Agda} 的族序先比较诞生层，诞生层相等时按 `stepAt`{.Agda} 比较，它的良基性把诞生层的下降与局部序的下降结合起来。于是第一个问题由 `birth`{.Agda} 回答，第二个由 `pullOrder`{.Agda} 与 `stepAt`{.Agda} 回答，第三个由 `famStep`{.Agda} 与递归 `orderData`{.Agda} 回答。
 <!--ja-->
 ## まとめ
 

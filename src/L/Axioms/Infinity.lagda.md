@@ -47,7 +47,7 @@ The preceding chapter produced the numerals of `L` one at a time, each as a cons
 <!--zh-->
 ## 收集数码
 
-上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。层级中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及给定类的实现集合所属的类型 `SetOf`{.Agda}。
+上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。[层级]{.term-ref #hierarchy}中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及给定类的实现集合所属的类型 `SetOf`{.Agda}。
 <!--ja-->
 ## 数項を集める
 
@@ -70,9 +70,9 @@ A set is constructible when it lies in some stage with an ordinal index. The set
 <!--zh-->
 ## 集合 ω 是可构造的
 
-一个集合若落在某个以序数为索引的层中，它就是可构造的。集合 `ω`{.Agda} 是序数，所以它的后继也是序数，而每个序数都出现在以其后继为索引的层中。这给出了可构造性的见证。
+一个集合若落在某个以序数为索引的[层]{.term-ref #stage}中，它就是可构造的。集合 `ω`{.Agda} 是序数，所以它的后继也是序数，而每个序数都出现在以其后继为索引的[层]{.term-ref #stage}中。这给出了可构造性的见证。
 
-**引理** (`ω∈L`{.Agda}) 集合 `ω`{.Agda} 是可构造的。序数索引取 `sucV ω`{.Agda}，对 `ω-ord`{.Agda} 应用 `suc-ord`{.Agda} 知它是序数，而 `ord∈Lset-suc`{.Agda} 把 `ω`{.Agda} 放进该索引的层中。
+**引理** (`ω∈L`{.Agda}) 集合 `ω`{.Agda} 是可构造的。序数索引取 `sucV ω`{.Agda}，对 `ω-ord`{.Agda} 应用 `suc-ord`{.Agda} 知它是序数，而 `ord∈Lset-suc`{.Agda} 把 `ω`{.Agda} 放进该索引的[层]{.term-ref #stage}中。
 <!--ja-->
 ## 集合 ω は構成可能である
 
@@ -139,7 +139,7 @@ isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL
 <!--en-->
 **Proof** Forward, a member `h`{.Agda} of `ω`{.Agda} is unfolded by `ω→`{.Agda} into a number `n`{.Agda} with `x`{.Agda} equal to `# n`{.Agda} in the hierarchy. Composing this equation with the reverse of `numeralL-fst`{.Agda} identifies `x`{.Agda} with `numeralL n`{.Agda}, and `map♯`{.Agda} applies this under the sheaf existential, after lifting `n`{.Agda}. Backward, a number `n`{.Agda} with `x`{.Agda} equal to `numeralL n`{.Agda} gives, by `numeralL-fst`{.Agda}, an equation of `x`{.Agda} with `# n`{.Agda}, and `ω←`{.Agda} turns it into membership in `ω`{.Agda}.
 <!--zh-->
-**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在层级中等于 `# n`{.Agda}。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `# n`{.Agda} 的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
+**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在[层级]{.term-ref #hierarchy}中等于 `# n`{.Agda}。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `# n`{.Agda} 的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
 <!--ja-->
 **証明** 順方向では、`ω`{.Agda} の成員 `h`{.Agda} を `ω→`{.Agda} で展開すると、階層で `x`{.Agda} が `# n`{.Agda} に等しい数 `n`{.Agda} が得られる。この等式に `numeralL-fst`{.Agda} の逆を合成すると `x`{.Agda} が `numeralL n`{.Agda} と同一視され、`map♯`{.Agda} が、`n`{.Agda} を持ち上げたうえで、この操作を層化存在量化の下に適用する。逆方向では、`x`{.Agda} が `numeralL n`{.Agda} に等しい数 `n`{.Agda} から、`numeralL-fst`{.Agda} により `x`{.Agda} と `# n`{.Agda} の等式が得られ、`ω←`{.Agda} がそれを `ω`{.Agda} への所属に変える。
 <!--/-->

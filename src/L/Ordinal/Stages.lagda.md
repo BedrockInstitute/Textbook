@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章确定序数在可构造层级各层中的位置：出现在某一层中的序数属于该层的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章确定序数在可构造层级各[层]{.term-ref #stage}中的位置：出现在某一[层]{.term-ref #stage}中的序数属于该[层]{.term-ref #stage}的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -56,7 +56,7 @@ We work in the structure `𝒮ᵥ`{.Agda} of the hierarchy, and write `x ∈ᵗ 
 <!--zh-->
 ## 后继与序数的次序
 
-比较结果 `ord-tri`{.Agda} 有三个推论，本章其余部分都要用到。序数之间的包含给出属于后继。后继是其前驱之后的下一个序数。而在其后继索引处的层中的序数，也在比它更大的每个序数处的层中。
+比较结果 `ord-tri`{.Agda} 有三个推论，本章其余部分都要用到。序数之间的包含给出属于后继。后继是其前驱之后的下一个序数。而在其后继索引处的[层]{.term-ref #stage}中的序数，也在比它更大的每个序数处的[层]{.term-ref #stage}中。
 
 我们在累积层级的结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。
 <!--ja-->
@@ -213,7 +213,7 @@ If `sucV β ∈ᵗ α`{.Agda} or `sucV β ≡ α`{.Agda}, that alternative is th
 <!--en-->
 **Lemma** (`Lset-cumul`{.Agda}) Let `β ∈ᵗ α`{.Agda} be ordinals. If `β`{.Agda} lies in the stage `Lset (sucV β)`{.Agda}, then it lies in the stage `Lset α`{.Agda}.
 <!--zh-->
-**引理** (`Lset-cumul`{.Agda}) 设 `β ∈ᵗ α`{.Agda} 是序数。若 `β`{.Agda} 在层 `Lset (sucV β)`{.Agda} 中，则它在层 `Lset α`{.Agda} 中。
+**引理** (`Lset-cumul`{.Agda}) 设 `β ∈ᵗ α`{.Agda} 是序数。若 `β`{.Agda} 在[层]{.term-ref #stage} `Lset (sucV β)`{.Agda} 中，则它在[层]{.term-ref #stage} `Lset α`{.Agda} 中。
 <!--ja-->
 **補題** (`Lset-cumul`{.Agda}) `β ∈ᵗ α`{.Agda} を順序数とする。`β`{.Agda} が段階 `Lset (sucV β)`{.Agda} に属するなら、段階 `Lset α`{.Agda} にも属する。
 <!--/-->
@@ -226,7 +226,7 @@ Lset-cumul : (β α : S) → IsOrd β → IsOrd α → β ∈ᵗ α
 <!--en-->
 **Proof** By `suc∈or≡`{.Agda}, the successor of `β`{.Agda} is below `α`{.Agda} or equal to it, and the goal is null, so `rec♯`{.Agda} treats the two cases. If `sucV β ∈ᵗ α`{.Agda}, the stage `Lset (sucV β)`{.Agda} is included in `Lset α`{.Agda} by `Lset-mono`{.Agda}. If `sucV β ≡ α`{.Agda}, we rewrite the stage along the equation.
 <!--zh-->
-**证明** 由 `suc∈or≡`{.Agda}，`β`{.Agda} 的后继在 `α`{.Agda} 之下或等于 `α`{.Agda}，目标是零化命题，所以 `rec♯`{.Agda} 处理这两种情形。若 `sucV β ∈ᵗ α`{.Agda}，由 `Lset-mono`{.Agda}，层 `Lset (sucV β)`{.Agda} 包含于 `Lset α`{.Agda}。若 `sucV β ≡ α`{.Agda}，则沿这个等式改写层。
+**证明** 由 `suc∈or≡`{.Agda}，`β`{.Agda} 的后继在 `α`{.Agda} 之下或等于 `α`{.Agda}，目标是零化命题，所以 `rec♯`{.Agda} 处理这两种情形。若 `sucV β ∈ᵗ α`{.Agda}，由 `Lset-mono`{.Agda}，[层]{.term-ref #stage} `Lset (sucV β)`{.Agda} 包含于 `Lset α`{.Agda}。若 `sucV β ≡ α`{.Agda}，则沿这个等式改写[层]{.term-ref #stage}。
 <!--ja-->
 **証明** `suc∈or≡`{.Agda} により、`β`{.Agda} の後者は `α`{.Agda} より下にあるか `α`{.Agda} に等しい。ゴールは零化命題なので、`rec♯`{.Agda} が二つの場合を扱う。`sucV β ∈ᵗ α`{.Agda} なら、`Lset-mono`{.Agda} により段階 `Lset (sucV β)`{.Agda} は `Lset α`{.Agda} に含まれる。`sucV β ≡ α`{.Agda} なら、等式に沿って段階を書き換える。
 <!--/-->
@@ -246,11 +246,11 @@ An ordinal that belongs to the stage `Lset α`{.Agda} is an element of `α`{.Agd
 
 **Lemma** (`rank-Lset`{.Agda}) Let `α`{.Agda} be an ordinal. Every element `x`{.Agda} of the stage `Lset α`{.Agda} has `rank x ∈ᵗ α`{.Agda}.
 <!--zh-->
-## 层中的序数位于其索引之下
+## [层]{.term-ref #stage}中的序数位于其索引之下
 
-属于层 `Lset α`{.Agda} 的序数是 `α`{.Agda} 的元素。原因在于秩：层的每个元素的秩都在 `α`{.Agda} 中，而序数的秩就是它自身。
+属于[层]{.term-ref #stage} `Lset α`{.Agda} 的序数是 `α`{.Agda} 的元素。原因在于秩：[层]{.term-ref #stage}的每个元素的秩都在 `α`{.Agda} 中，而序数的秩就是它自身。
 
-**引理** (`rank-Lset`{.Agda}) 设 `α`{.Agda} 是序数。层 `Lset α`{.Agda} 的每个元素 `x`{.Agda} 都满足 `rank x ∈ᵗ α`{.Agda}。
+**引理** (`rank-Lset`{.Agda}) 设 `α`{.Agda} 是序数。[层]{.term-ref #stage} `Lset α`{.Agda} 的每个元素 `x`{.Agda} 都满足 `rank x ∈ᵗ α`{.Agda}。
 <!--ja-->
 ## 段階の中の順序数はその添字より下にある
 
@@ -266,7 +266,7 @@ rank-Lset : (α : S) → IsOrd α → (x : S) → x ∈ᵗ Lset α → rank x �
 <!--en-->
 **Proof** We induct along membership on `α`{.Agda}, proving the claim for all elements of the stage at once.
 <!--zh-->
-**证明** 对 `α`{.Agda} 沿成员关系归纳，一次性对层的所有元素证明这个命题。
+**证明** 对 `α`{.Agda} 沿成员关系归纳，一次性对[层]{.term-ref #stage}的所有元素证明这个命题。
 <!--ja-->
 **証明** `α`{.Agda} について帰属関係に沿って帰納し、段階のすべての要素についての主張を一度に示す。
 <!--/-->
@@ -306,7 +306,7 @@ It is null, because its values are memberships, which are null propositions: the
 <!--en-->
 In the inductive step, let `α`{.Agda} be an ordinal and `x`{.Agda} an element of its stage. Assume the claim for every ordinal `β`{.Agda} with `β ∈ᵗ α`{.Agda}.
 <!--zh-->
-在归纳步中，设 `α`{.Agda} 是序数，`x`{.Agda} 是其层的元素。假设命题对每个满足 `β ∈ᵗ α`{.Agda} 的序数 `β`{.Agda} 成立。
+在归纳步中，设 `α`{.Agda} 是序数，`x`{.Agda} 是其[层]{.term-ref #stage}的元素。假设命题对每个满足 `β ∈ᵗ α`{.Agda} 的序数 `β`{.Agda} 成立。
 <!--ja-->
 帰納ステップでは、`α`{.Agda} を順序数、`x`{.Agda} をその段階の要素とする。`β ∈ᵗ α`{.Agda} を満たす各順序数 `β`{.Agda} について主張が成り立つと仮定する。
 <!--/-->
@@ -320,7 +320,7 @@ In the inductive step, let `α`{.Agda} be an ordinal and `x`{.Agda} an element o
 <!--en-->
 By `Lset-out`{.Agda}, the element `x`{.Agda} lies in the definable subsets of an earlier stage `Lset β`{.Agda} with `β ∈ᵗ α`{.Agda}, as a sheaf existential. The goal is null, so `rec♯`{.Agda} lets us use such a `β`{.Agda}. This is the function `fromStage`{.Agda}.
 <!--zh-->
-由 `Lset-out`{.Agda}，元素 `x`{.Agda} 以层化存在量化的方式落在某个更早的层 `Lset β`{.Agda} 的可定义子集中，其中 `β ∈ᵗ α`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 允许我们使用这样的 `β`{.Agda}。这就是函数 `fromStage`{.Agda}。
+由 `Lset-out`{.Agda}，元素 `x`{.Agda} 以层化存在量化的方式落在某个更早的[层]{.term-ref #stage} `Lset β`{.Agda} 的可定义子集中，其中 `β ∈ᵗ α`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 允许我们使用这样的 `β`{.Agda}。这就是函数 `fromStage`{.Agda}。
 <!--ja-->
 `Lset-out`{.Agda} により、要素 `x`{.Agda} は、層化存在量化の意味で、`β ∈ᵗ α`{.Agda} を満たすある早い段階 `Lset β`{.Agda} の定義可能部分集合に属する。ゴールは零化命題なので、`rec♯`{.Agda} によりそのような `β`{.Agda} を使える。これが関数 `fromStage`{.Agda} である。
 <!--/-->
@@ -394,7 +394,7 @@ The rank of `x`{.Agda} is an ordinal, by `rank-ord`{.Agda}, so `⊆→∈suc`{.A
 <!--en-->
 **Theorem** (`ord∈Lset→∈`{.Agda}) If an ordinal `x`{.Agda} belongs to the stage `Lset α`{.Agda} of an ordinal `α`{.Agda}, then `x ∈ᵗ α`{.Agda}. By `rank-Lset`{.Agda}, the rank of `x`{.Agda} belongs to `α`{.Agda}, and by `rank-fix`{.Agda} the rank of the ordinal `x`{.Agda} is `x`{.Agda}.
 <!--zh-->
-**定理** (`ord∈Lset→∈`{.Agda}) 若序数 `x`{.Agda} 属于序数 `α`{.Agda} 的层 `Lset α`{.Agda}，则 `x ∈ᵗ α`{.Agda}。由 `rank-Lset`{.Agda}，`x`{.Agda} 的秩属于 `α`{.Agda}；由 `rank-fix`{.Agda}，序数 `x`{.Agda} 的秩就是 `x`{.Agda}。
+**定理** (`ord∈Lset→∈`{.Agda}) 若序数 `x`{.Agda} 属于序数 `α`{.Agda} 的[层]{.term-ref #stage} `Lset α`{.Agda}，则 `x ∈ᵗ α`{.Agda}。由 `rank-Lset`{.Agda}，`x`{.Agda} 的秩属于 `α`{.Agda}；由 `rank-fix`{.Agda}，序数 `x`{.Agda} 的秩就是 `x`{.Agda}。
 <!--ja-->
 **定理** (`ord∈Lset→∈`{.Agda}) 順序数 `x`{.Agda} が順序数 `α`{.Agda} の段階 `Lset α`{.Agda} に属するなら、`x ∈ᵗ α`{.Agda} である。`rank-Lset`{.Agda} により `x`{.Agda} のランクは `α`{.Agda} に属し、`rank-fix`{.Agda} により順序数 `x`{.Agda} のランクは `x`{.Agda} である。
 <!--/-->
@@ -414,7 +414,7 @@ Being an ordinal can be said by a formula whose quantifiers range over elements 
 <!--zh-->
 ## 识别序数的有界公式
 
-「是序数」可以用一个公式来说，它的量词只在元素的元素之间取值：集合是传递的，且它的每个元素都是传递的。这样的公式只用有界量词，所以它在传递的层中的真假与它在整个累积层级中的真假一致。
+「是序数」可以用一个公式来说，它的量词只在元素的元素之间取值：集合是传递的，且它的每个元素都是传递的。这样的公式只用有界量词，所以它在传递的[层]{.term-ref #stage}中的真假与它在整个累积层级中的真假一致。
 
 **定义** (`φ-ord`{.Agda}) 对每个常元类型 `K`{.Agda}，公式 `φ-ord`{.Agda} 有一个自由变元，即待检验的集合。
 <!--ja-->
@@ -465,11 +465,11 @@ If every element of an ordinal `α`{.Agda} lies in the stage `Lset α`{.Agda}, t
 
 The module below fixes an ordinal `α`{.Agda}. We write `A`{.Agda} for the stage `Lset α`{.Agda}. The module `DefOf`{.Agda} supplies its definable subsets, and the stage is transitive, which makes the absoluteness of Δ₀ formulas available.
 <!--zh-->
-## 层的序数在层内可定义
+## [层]{.term-ref #stage}的序数在[层]{.term-ref #stage}内可定义
 
-若序数 `α`{.Agda} 的每个元素都在层 `Lset α`{.Agda} 中，则 `α`{.Agda} 是该层的可定义子集：它是该层中的序数所组成的集合，由 `φ-ord`{.Agda} 定义。这正是把 `α`{.Agda} 放进下一层的依据。
+若序数 `α`{.Agda} 的每个元素都在[层]{.term-ref #stage} `Lset α`{.Agda} 中，则 `α`{.Agda} 是该[层]{.term-ref #stage}的可定义子集：它是该[层]{.term-ref #stage}中的序数所组成的集合，由 `φ-ord`{.Agda} 定义。这正是把 `α`{.Agda} 放进下一[层]{.term-ref #stage}的依据。
 
-下面的模块固定一个序数 `α`{.Agda}。我们把层 `Lset α`{.Agda} 记作 `A`{.Agda}。模块 `DefOf`{.Agda} 提供它的可定义子集，而这个层是传递的，于是 Δ₀ 公式的绝对性可以使用。
+下面的模块固定一个序数 `α`{.Agda}。我们把[层]{.term-ref #stage} `Lset α`{.Agda} 记作 `A`{.Agda}。模块 `DefOf`{.Agda} 提供它的可定义子集，而这个[层]{.term-ref #stage}是传递的，于是 Δ₀ 公式的绝对性可以使用。
 <!--ja-->
 ## 段階の順序数はその段階の中で定義可能である
 
@@ -495,7 +495,7 @@ module OrdAt (α : S) (ordα : IsOrd α) where
 <!--en-->
 The module `DefA`{.Agda} is the definability of the stage `A`{.Agda}. Its refinement `RefA`{.Agda}, by the transitivity `Lset-trans α`{.Agda} of the stage, adds absoluteness, and we open its satisfaction relation `_⊨ᵛ_`{.Agda} in the whole hierarchy.
 <!--zh-->
-模块 `DefA`{.Agda} 是层 `A`{.Agda} 的可定义性。它的精化 `RefA`{.Agda} 利用层的传递性 `Lset-trans α`{.Agda} 加入绝对性，我们打开它在整个累积层级中的满足关系 `_⊨ᵛ_`{.Agda}。
+模块 `DefA`{.Agda} 是[层]{.term-ref #stage} `A`{.Agda} 的可定义性。它的精化 `RefA`{.Agda} 利用[层]{.term-ref #stage}的传递性 `Lset-trans α`{.Agda} 加入绝对性，我们打开它在整个累积层级中的满足关系 `_⊨ᵛ_`{.Agda}。
 <!--ja-->
 モジュール `DefA`{.Agda} は段階 `A`{.Agda} の定義可能性である。その精密化 `RefA`{.Agda} は、段階の推移性 `Lset-trans α`{.Agda} によって絶対性を加え、累積階層全体での充足関係 `_⊨ᵛ_`{.Agda} を開く。
 <!--/-->
@@ -509,7 +509,7 @@ The module `DefA`{.Agda} is the definability of the stage `A`{.Agda}. Its refine
 <!--en-->
 The formula `φ`{.Agda} is `φ-ord`{.Agda}, with the elements of the stage as constants.
 <!--zh-->
-公式 `φ`{.Agda} 就是 `φ-ord`{.Agda}，以层的元素为常元。
+公式 `φ`{.Agda} 就是 `φ-ord`{.Agda}，以[层]{.term-ref #stage}的元素为常元。
 <!--ja-->
 論理式 `φ`{.Agda} は `φ-ord`{.Agda} であり、段階の要素を定数とする。
 <!--/-->
@@ -522,7 +522,7 @@ The formula `φ`{.Agda} is `φ-ord`{.Agda}, with the elements of the stage as co
 <!--en-->
 **Lemma** (`⊨ᵛ→ord`{.Agda}) If the element of the stage indexed by `m`{.Agda} satisfies `φ`{.Agda} in the hierarchy, then it is an ordinal.
 <!--zh-->
-**引理** (`⊨ᵛ→ord`{.Agda}) 若层中下标为 `m`{.Agda} 的元素在累积层级中满足 `φ`{.Agda}，则它是序数。
+**引理** (`⊨ᵛ→ord`{.Agda}) 若[层]{.term-ref #stage}中下标为 `m`{.Agda} 的元素在累积层级中满足 `φ`{.Agda}，则它是序数。
 <!--ja-->
 **補題** (`⊨ᵛ→ord`{.Agda}) [段階の添字]{.term-ref #stage-index} `m`{.Agda} の要素が累積階層で `φ`{.Agda} を満たすなら、それは順序数である。
 <!--/-->
@@ -630,7 +630,7 @@ The component `c1`{.Agda} is the transitivity of the element, and `c2`{.Agda} is
 <!--en-->
 Let `y`{.Agda} belong to the defined subset. We show that `y`{.Agda} is an ordinal in the stage, and then `ord∈Lset→∈`{.Agda} puts `y`{.Agda} in `α`{.Agda}.
 <!--zh-->
-设 `y`{.Agda} 属于被定义的子集。我们证明 `y`{.Agda} 是层中的序数，然后 `ord∈Lset→∈`{.Agda} 把 `y`{.Agda} 放进 `α`{.Agda}。
+设 `y`{.Agda} 属于被定义的子集。我们证明 `y`{.Agda} 是[层]{.term-ref #stage}中的序数，然后 `ord∈Lset→∈`{.Agda} 把 `y`{.Agda} 放进 `α`{.Agda}。
 <!--ja-->
 `y`{.Agda} が定義された部分集合に属するとする。`y`{.Agda} が段階の中の順序数であることを示せば、`ord∈Lset→∈`{.Agda} が `y`{.Agda} を `α`{.Agda} に入れる。
 <!--/-->
@@ -644,7 +644,7 @@ Let `y`{.Agda} belong to the defined subset. We show that `y`{.Agda} is an ordin
 <!--en-->
 A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `defSet⊆A`{.Agda}, so `y ∈ᵗ A`{.Agda}. Its membership in the stage supplies an index `m`{.Agda}, by `∈-asFiber`{.Agda}.
 <!--zh-->
-`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在层中的成员关系给出下标 `m`{.Agda}。
+`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda}。
 <!--ja-->
 `A`{.Agda} の定義可能部分集合は `A`{.Agda} に含まれ (`defSet⊆A`{.Agda})、したがって `y ∈ᵗ A`{.Agda} である。段階への所属は、`∈-asFiber`{.Agda} により、添字 `m`{.Agda} を与える。
 <!--/-->
@@ -718,7 +718,7 @@ The element `y`{.Agda} is an ordinal, by `mem-ord`{.Agda} (`ordy`{.Agda}), and i
 <!--en-->
 As before, the membership in the stage supplies an index `m`{.Agda} and a path `q`{.Agda}.
 <!--zh-->
-和前面一样，在层中的成员关系给出下标 `m`{.Agda} 与路径 `q`{.Agda}。
+和前面一样，在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda} 与路径 `q`{.Agda}。
 <!--ja-->
 先ほどと同様に、段階への所属が添字 `m`{.Agda} とパス `q`{.Agda} を与える。
 <!--/-->
@@ -755,9 +755,9 @@ The stage `Lset (sucV α)`{.Agda} consists of the definable subsets of `Lset α`
 <!--zh-->
 ## 每个序数都出现在其后继层中
 
-层 `Lset (sucV α)`{.Agda} 由 `Lset α`{.Agda} 的可定义子集组成。序数 `α`{.Agda} 只要在 `Lset α`{.Agda} 上可定义，就属于它；而只要 `α`{.Agda} 包含于 `Lset α`{.Agda}，`defSet-φ-ord`{.Agda} 就表明 `α`{.Agda} 确实可定义。这个包含来自归纳：每个 `β ∈ᵗ α`{.Agda} 由假设在 `Lset (sucV β)`{.Agda} 中，因而由 `Lset-cumul`{.Agda} 在 `Lset α`{.Agda} 中。
+[层]{.term-ref #stage} `Lset (sucV α)`{.Agda} 由 `Lset α`{.Agda} 的可定义子集组成。序数 `α`{.Agda} 只要在 `Lset α`{.Agda} 上可定义，就属于它；而只要 `α`{.Agda} 包含于 `Lset α`{.Agda}，`defSet-φ-ord`{.Agda} 就表明 `α`{.Agda} 确实可定义。这个包含来自归纳：每个 `β ∈ᵗ α`{.Agda} 由假设在 `Lset (sucV β)`{.Agda} 中，因而由 `Lset-cumul`{.Agda} 在 `Lset α`{.Agda} 中。
 
-**引理** (`𝒟ₒ→Lset-suc`{.Agda}) `Lset α`{.Agda} 的可定义子集中的元素落在下一层 `Lset (sucV α)`{.Agda} 中。这是以 `α ∈ᵗ sucV α`{.Agda} 为下标的 `Lset-in`{.Agda}。
+**引理** (`𝒟ₒ→Lset-suc`{.Agda}) `Lset α`{.Agda} 的可定义子集中的元素落在下一[层]{.term-ref #stage} `Lset (sucV α)`{.Agda} 中。这是以 `α ∈ᵗ sucV α`{.Agda} 为下标的 `Lset-in`{.Agda}。
 <!--ja-->
 ## すべての順序数はその後者の段階に現れる
 
@@ -775,7 +775,7 @@ private
 <!--en-->
 **Theorem** (`ord∈Lset-suc`{.Agda}) Every ordinal `α`{.Agda} belongs to the stage `Lset (sucV α)`{.Agda}.
 <!--zh-->
-**定理** (`ord∈Lset-suc`{.Agda}) 每个序数 `α`{.Agda} 都属于层 `Lset (sucV α)`{.Agda}。
+**定理** (`ord∈Lset-suc`{.Agda}) 每个序数 `α`{.Agda} 都属于[层]{.term-ref #stage} `Lset (sucV α)`{.Agda}。
 <!--ja-->
 **定理** (`ord∈Lset-suc`{.Agda}) すべての順序数 `α`{.Agda} は段階 `Lset (sucV α)`{.Agda} に属する。
 <!--/-->
@@ -787,7 +787,7 @@ ord∈Lset-suc : (α : S) → IsOrd α → α ∈ᵗ Lset (sucV α)
 <!--en-->
 **Proof** We induct along membership on `α`{.Agda}, on the claim that an ordinal belongs to the stage at its successor.
 <!--zh-->
-**证明** 对 `α`{.Agda} 沿成员关系归纳，所证的命题是：序数属于其后继处的层。
+**证明** 对 `α`{.Agda} 沿成员关系归纳，所证的命题是：序数属于其后继处的[层]{.term-ref #stage}。
 <!--ja-->
 **証明** `α`{.Agda} について帰属関係に沿って帰納する。示す主張は、順序数がその後者の段階に属することである。
 <!--/-->
@@ -868,7 +868,7 @@ First, `α`{.Agda} is included in `Lset α`{.Agda}. An element `β`{.Agda} of `�
 <!--en-->
 Second, `α`{.Agda} is a definable subset of `Lset α`{.Agda}. The formula is `φ-ord`{.Agda}, with the elements of the stage as constants, and `defSet-φ-ord`{.Agda} shows that it defines `α`{.Agda}. The membership in the definable subsets is introduced by `𝒟ₒ-intro`{.Agda} from this formula, packaged as a sheaf existential.
 <!--zh-->
-其次，`α`{.Agda} 是 `Lset α`{.Agda} 的可定义子集。所用公式是 `φ-ord`{.Agda}，以层的元素为常元，`defSet-φ-ord`{.Agda} 表明它定义了 `α`{.Agda}。属于可定义子集由 `𝒟ₒ-intro`{.Agda} 从这个公式引入，公式被包装为层化存在量化。
+其次，`α`{.Agda} 是 `Lset α`{.Agda} 的可定义子集。所用公式是 `φ-ord`{.Agda}，以[层]{.term-ref #stage}的元素为常元，`defSet-φ-ord`{.Agda} 表明它定义了 `α`{.Agda}。属于可定义子集由 `𝒟ₒ-intro`{.Agda} 从这个公式引入，公式被包装为层化存在量化。
 <!--ja-->
 次に、`α`{.Agda} は `Lset α`{.Agda} の定義可能部分集合である。論理式は `φ-ord`{.Agda} で、段階の要素を定数とし、`defSet-φ-ord`{.Agda} がそれが `α`{.Agda} を定義することを示す。定義可能部分集合への所属は、この論理式を層化存在量化として包み、`𝒟ₒ-intro`{.Agda} で導入される。
 <!--/-->
@@ -888,9 +888,9 @@ An ordinal belongs to the stage of its successor, whose index is again an ordina
 <!--zh-->
 ## 序数是可构造的
 
-序数属于其后继的层，而这个层的索引仍是序数。这正是可构造性所要求的。
+序数属于其后继的[层]{.term-ref #stage}，而这个[层]{.term-ref #stage}的索引仍是序数。这正是可构造性所要求的。
 
-**定理** (`isL-ord`{.Agda}) 每个序数 `x`{.Agda} 都是可构造的。含有 `x`{.Agda} 的层的索引是 `sucV x`{.Agda}，由 `suc-ord`{.Agda} 它是序数，而 `ord∈Lset-suc`{.Agda} 给出 `x ∈ᵗ Lset (sucV x)`{.Agda}。
+**定理** (`isL-ord`{.Agda}) 每个序数 `x`{.Agda} 都是可构造的。含有 `x`{.Agda} 的[层]{.term-ref #stage}的索引是 `sucV x`{.Agda}，由 `suc-ord`{.Agda} 它是序数，而 `ord∈Lset-suc`{.Agda} 给出 `x ∈ᵗ Lset (sucV x)`{.Agda}。
 <!--ja-->
 ## 順序数は構成可能である
 
@@ -925,7 +925,7 @@ An ordinal in a stage lies below the stage's index (`ord∈Lset→∈`{.Agda}), 
 <!--zh-->
 ## 小结
 
-层中的序数位于该[层索引]{.term-ref #stage-index}之下 (`ord∈Lset→∈`{.Agda})，这由秩得出；每个序数都出现在其后继层中 (`ord∈Lset-suc`{.Agda})，因为有界公式 `φ-ord`{.Agda} 在前一层之上定义了它。因此每个序数都属于可构造宇宙 (`isL-ord`{.Agda})，并且层 `Lset α`{.Agda} 中的每个序数都是 `α`{.Agda} 的元素。
+[层]{.term-ref #stage}中的序数位于该[层索引]{.term-ref #stage-index}之下 (`ord∈Lset→∈`{.Agda})，这由秩得出；每个序数都出现在其后继层中 (`ord∈Lset-suc`{.Agda})，因为有界公式 `φ-ord`{.Agda} 在前一[层]{.term-ref #stage}之上定义了它。因此每个序数都属于可构造宇宙 (`isL-ord`{.Agda})，并且[层]{.term-ref #stage} `Lset α`{.Agda} 中的每个序数都是 `α`{.Agda} 的元素。
 <!--ja-->
 ## まとめ
 

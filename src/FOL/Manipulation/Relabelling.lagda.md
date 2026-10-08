@@ -64,7 +64,7 @@ On the semantic side, a structure `𝒮` with carrier `S`, together with a truth
 
 Renaming constants is a purely syntactic operation, so one must check that it does not disturb meaning. The precise statement is a commutation: for any map of constant domains `f : K → K'` and any interpretation `ι : K' → S` of the target domain, evaluating a relabelled formula under `ι` gives the same proposition as evaluating the original formula under the composite interpretation `ι ∘ f`. The proof runs by structural induction, with the base case supplied by term evaluation and the congruence of the logical operations doing the rest.
 <!--zh-->
-## 含义层
+## 含义层面
 
 常元改名是纯语法操作，因此必须检查它不扰动含义。精确的陈述是一条交换律：对任意常元域映射 `f : K → K'` 与目标域的任意解释 `ι : K' → S`，改名后的公式在 `ι` 下的求值，与原公式在复合解释 `ι ∘ f` 下的求值给出相同的命题。证明按结构归纳进行：基底情形由词项求值提供，其余由逻辑运算的同余性完成。
 <!--ja-->
@@ -244,7 +244,7 @@ The corollary `embed-⊨` is then a direct instance of `⊨-map`, with `f` taken
 
 Meaning is only half of the story. The Lévy hierarchy classifies formulas by quantifier structure, and this classification is represented by inductive witnesses: `Δ₀ φ` is explicit data certifying that every quantifier in `φ` is bounded, and `Σₙ k φ` / `Πₙ k φ` record the alternating unbounded blocks. Since relabelling replaces constant symbols but leaves every connective and quantifier, bounded or not, exactly where it was, the witnesses should survive, and `mapΔ₀` shows this at the Δ₀ level before the mutual induction extends it upward.
 <!--zh-->
-## Lévy 见证层
+## Lévy 见证层面
 
 含义只是故事的一半。Lévy 层谱按量词结构给公式分类，这一分类用归纳见证表示：`Δ₀ φ` 是显式数据，证明 `φ` 中每个量词都有界；`Σₙ k φ` 与 `Πₙ k φ` 记录交替的无界块。由于常元改名只替换常元符号，而让每个联结词与量词 (无论有界与否) 原位不动，见证理应幸存。`mapΔ₀` 先在 Δ₀ 级别展示这一点，随后互归纳把它向上扩展。
 <!--ja-->
@@ -288,9 +288,9 @@ mapΔ₀ f (δ-∃∈ c) = δ-∃∈ (mapΔ₀ f c)
 <!--en-->
 The Δ₀ level is the base of an inductively defined hierarchy: a Σₙ witness is either a Δ₀ witness, or a Π witness one level down, or a witness for an unbounded existential block, and dually for Πₙ. Because Σₙ and Πₙ are defined in terms of each other, the relabelling lemma for both must be proved at once, in a `mutual` block.
 <!--zh-->
-Δ₀ 级别是一个归纳定义的层谱的基底：Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。由于 Σₙ 与 Πₙ 相互定义，二者的改名引理必须在同一个 `mutual` 块中同时证明。
+Δ₀ 级别是一个归纳定义的 Lévy 层谱的基底：Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。由于 Σₙ 与 Πₙ 相互定义，二者的改名引理必须在同一个 `mutual` 块中同时证明。
 <!--ja-->
-Δ₀ の水準は、帰納的に定義された階層の基底である。Σₙ の証人は、Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。Σₙ と Πₙ は互いに定義し合うため、両者に対する改名の補題は `mutual` ブロックで一度に証明しなければならない。
+Δ₀ の水準は、帰納的に定義された Lévy 階層の基底である。Σₙ の証人は、Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。Σₙ と Πₙ は互いに定義し合うため、両者に対する改名の補題は `mutual` ブロックで一度に証明しなければならない。
 <!--/-->
 
 <!--en-->

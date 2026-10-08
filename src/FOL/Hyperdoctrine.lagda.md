@@ -28,7 +28,7 @@ The preceding chapter fixed which formulas can be written; it did not say what m
 
 The Prelude's names for the logical operations are hidden in this chapter, because the two interfaces below declare operations with the same names; outside them those operations are used with a module name in front.
 <!--zh-->
-上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在层之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
+上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
 
 - 解释联结词与量化需要真值上的什么结构？
 - 把项代入公式会怎样影响它的解释？
@@ -278,7 +278,7 @@ The simplest notion of truth gives each formula, in each environment, a truth va
 <!--zh-->
 ## [真值对象]{.term-intro #truth-value-object}
 
-最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有[底层]{.gloss}命题，联结词有各自的引入与消去规则，并且有结构载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与层逻辑中的命题都允许的。
+最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有[底层]{.gloss}命题，联结词有各自的引入与消去规则，并且有结构载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与[层]{.term-ref #sheaf}逻辑中的命题都允许的。
 
 **定义** (`TruthValues`{.Agda}) 载体 `S`{.Agda} 上的真值对象是一个带有以下资料的集合 `Ω`{.Agda}。
 <!--ja-->
@@ -420,7 +420,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
-宿主命题在任意载体上构成真值对象，层逻辑中的命题亦然；当命题可以降级时，后者构成一个经典的真值对象。
+宿主命题在任意载体上构成真值对象，[层]{.term-ref #sheaf}逻辑中的命题亦然；当命题可以降级时，后者构成一个经典的真值对象。
 
 ## 语境谓词预层
 

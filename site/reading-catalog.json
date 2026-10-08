@@ -60,8 +60,8 @@
       },
       "description": {
         "en": "The sheaf cumulative hierarchy, small presentations, set constructions, the model, and concrete codes.",
-        "zh": "层累积层级、小呈现、集合构造、模型与具体编码。",
-        "ja": "層累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
+        "zh": "累积层级、小呈现、集合构造、模型与具体编码。",
+        "ja": "累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
       },
       "chapters": [
         "V.Hierarchy",
@@ -718,8 +718,8 @@
       "id": "V.Constructions",
       "title": {
         "en": "Set constructions in the sheaf hierarchy",
-        "zh": "层累积层级中的集合构造",
-        "ja": "層累積階層における集合の構成"
+        "zh": "累积层级中的集合构造",
+        "ja": "累積階層における集合の構成"
       },
       "stage": {
         "en": "The ambient hierarchy",

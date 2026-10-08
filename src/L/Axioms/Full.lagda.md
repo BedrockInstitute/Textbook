@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves separation and replacement in the constructible universe for arbitrary first-order formulas (`hasSeparationL`{.Agda}, `hasReplacementL`{.Agda}). Separation relativizes the formula to a stage obtained by reflection, which makes its quantifiers bounded and reduces it to the bounded case; replacement places the image of a functional relation in a stage and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一层，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一层，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一[层]{.term-ref #stage}，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一[层]{.term-ref #stage}，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において、任意の一階論理式に対する分出と置換を証明する (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分出は論理式を、反映によって得られる段階へ相対化して量化子を有界にし、有界な場合に帰着させる。置換は関数的な関係の像をある段階に入れ、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -88,7 +88,7 @@ A member of a member of a stage lies in the stage, because stages are transitive
 <!--zh-->
 ## 两个辅助事实
 
-层的元素的元素仍属于该层，因为层是传递的。这就是 `Lset-trans`{.Agda}，下面以名字 `transIn`{.Agda} 使用它。
+[层]{.term-ref #stage}的元素的元素仍属于该[层]{.term-ref #stage}，因为[层]{.term-ref #stage}是传递的。这就是 `Lset-trans`{.Agda}，下面以名字 `transIn`{.Agda} 使用它。
 <!--ja-->
 ## 二つの補助的な事実
 
@@ -165,7 +165,7 @@ Bounded separation, `separateΔ₀`{.Agda}, handles formulas whose quantifiers a
 <!--zh-->
 ## 分离
 
-有界分离 `separateΔ₀`{.Agda} 处理量词全部有界的公式。任意公式 `φ`{.Agda} 可以对整个可构造宇宙作量化，所以不属于这一类。反射给出一个层 `Lset β`{.Agda}，对该层中的参数，`φ`{.Agda} 在宇宙中成立，当且仅当它相对化到 `Lset β`{.Agda} 后成立。相对化后的公式是有界的；又因为源集合 `a`{.Agda} 属于这个层，而层是传递的，所以所有可能成为元素的对象也都在该层中。因此用相对化后的公式作分离，就是用 `φ`{.Agda} 作分离。
+有界分离 `separateΔ₀`{.Agda} 处理量词全部有界的公式。任意公式 `φ`{.Agda} 可以对整个可构造宇宙作量化，所以不属于这一类。反射给出一个[层]{.term-ref #stage} `Lset β`{.Agda}，对该[层]{.term-ref #stage}中的参数，`φ`{.Agda} 在宇宙中成立，当且仅当它相对化到 `Lset β`{.Agda} 后成立。相对化后的公式是有界的；又因为源集合 `a`{.Agda} 属于这个[层]{.term-ref #stage}，而[层]{.term-ref #stage}是传递的，所以所有可能成为元素的对象也都在该[层]{.term-ref #stage}中。因此用相对化后的公式作分离，就是用 `φ`{.Agda} 作分离。
 
 **定理** (`hasSeparationL`{.Agda}) 对每个可构造集合 `a`{.Agda} 和带一个自由变元的每个公式 `φ`{.Agda}，恰有一个可构造集合，其元素是 `a`{.Agda} 中满足 `φ`{.Agda} 的元素。
 <!--ja-->
@@ -184,7 +184,7 @@ hasSeparationL : (a : S) (φ : Formula S 1)
 <!--en-->
 **Proof** Write `c`{.Agda} for the constructible set `Lset β`{.Agda}, where `β`{.Agda} is the stage obtained by reflection below. The relativization `relativize c φ`{.Agda} is bounded by `Δ₀-relativize`{.Agda}, so `separateΔ₀`{.Agda} separates from `a`{.Agda} by it. It remains to show that the class defined by `relativize c φ`{.Agda} equals the class defined by `φ`{.Agda}, which is the equality `Q≡`{.Agda}, and to transport along its inverse.
 <!--zh-->
-**证明** 记 `c`{.Agda} 为可构造集合 `Lset β`{.Agda}，其中 `β`{.Agda} 是下面由反射得到的层。`Δ₀-relativize`{.Agda} 说明 `relativize c φ`{.Agda} 是有界的，所以 `separateΔ₀`{.Agda} 可用它从 `a`{.Agda} 中分离。剩下要证明由 `relativize c φ`{.Agda} 定义的类等于由 `φ`{.Agda} 定义的类，这就是等式 `Q≡`{.Agda}，然后沿它的逆传输。
+**证明** 记 `c`{.Agda} 为可构造集合 `Lset β`{.Agda}，其中 `β`{.Agda} 是下面由反射得到的[层]{.term-ref #stage}。`Δ₀-relativize`{.Agda} 说明 `relativize c φ`{.Agda} 是有界的，所以 `separateΔ₀`{.Agda} 可用它从 `a`{.Agda} 中分离。剩下要证明由 `relativize c φ`{.Agda} 定义的类等于由 `φ`{.Agda} 定义的类，这就是等式 `Q≡`{.Agda}，然后沿它的逆传输。
 <!--ja-->
 **証明** 以下で反映によって得られる段階を `β`{.Agda} とし、構成可能集合 `Lset β`{.Agda} を `c`{.Agda} と書く。`Δ₀-relativize`{.Agda} により `relativize c φ`{.Agda} は有界なので、`separateΔ₀`{.Agda} がこれによって `a`{.Agda} から分出する。あとは `relativize c φ`{.Agda} が定めるクラスと `φ`{.Agda} が定めるクラスが等しいこと、すなわち等式 `Q≡`{.Agda} を示し、その逆に沿って輸送すればよい。
 <!--/-->
@@ -199,7 +199,7 @@ hasSeparationL a φ =
 <!--en-->
 The set `a`{.Agda} is constructible, so it has a least stage, whose index we call `sa`{.Agda}.
 <!--zh-->
-集合 `a`{.Agda} 是可构造的，所以它有最小的层，其索引记作 `sa`{.Agda}。
+集合 `a`{.Agda} 是可构造的，所以它有最小的[层]{.term-ref #stage}，其索引记作 `sa`{.Agda}。
 <!--ja-->
 集合 `a`{.Agda} は構成可能なので最小の段階をもち、その添字を `sa`{.Agda} と呼ぶ。
 <!--/-->
@@ -225,7 +225,7 @@ Reflection applied to `φ`{.Agda} and the ordinal `sa`{.Agda} gives the data `R`
 <!--en-->
 We name the ordinal `β`{.Agda} and the constructible set `c`{.Agda}, which is the stage `Lset β`{.Agda} packaged with the ordinal certificate by `LsetS`{.Agda}.
 <!--zh-->
-我们给序数命名为 `β`{.Agda}，并把层 `Lset β`{.Agda} 连同序数证书经 `LsetS`{.Agda} 打包为可构造集合 `c`{.Agda}。
+我们给序数命名为 `β`{.Agda}，并把[层]{.term-ref #stage} `Lset β`{.Agda} 连同序数证书经 `LsetS`{.Agda} 打包为可构造集合 `c`{.Agda}。
 <!--ja-->
 順序数に `β`{.Agda} と名付け、段階 `Lset β`{.Agda} を順序数の証明書とともに `LsetS`{.Agda} で包んだ構成可能集合を `c`{.Agda} とする。
 <!--/-->
@@ -240,7 +240,7 @@ We name the ordinal `β`{.Agda} and the constructible set `c`{.Agda}, which is t
 <!--en-->
 The stage index `sa`{.Agda} lies below `β`{.Agda}, and `a`{.Agda} lies in `Lset sa`{.Agda} by `stage-mem`{.Agda}. Stages increase along membership by `Lset-mono`{.Agda}, so `a`{.Agda} is a member of `Lset β`{.Agda}.
 <!--zh-->
-层索引 `sa`{.Agda} 属于 `β`{.Agda}，而 `stage-mem`{.Agda} 说明 `a`{.Agda} 属于 `Lset sa`{.Agda}。层沿成员关系递增，这是 `Lset-mono`{.Agda}，所以 `a`{.Agda} 是 `Lset β`{.Agda} 的元素。
+层索引 `sa`{.Agda} 属于 `β`{.Agda}，而 `stage-mem`{.Agda} 说明 `a`{.Agda} 属于 `Lset sa`{.Agda}。[层]{.term-ref #stage}沿成员关系递增，这是 `Lset-mono`{.Agda}，所以 `a`{.Agda} 是 `Lset β`{.Agda} 的元素。
 <!--ja-->
 段階の添字 `sa`{.Agda} は `β`{.Agda} に属し、`stage-mem`{.Agda} により `a`{.Agda} は `Lset sa`{.Agda} に属する。段階は帰属に沿って増大するので、`Lset-mono`{.Agda} により `a`{.Agda} は `Lset β`{.Agda} の要素である。
 <!--/-->
@@ -253,7 +253,7 @@ The stage index `sa`{.Agda} lies below `β`{.Agda}, and `a`{.Agda} lies in `Lset
 <!--en-->
 Let `x`{.Agda} be an element of `a`{.Agda}. By `transIn`{.Agda}, `x`{.Agda} belongs to `Lset β`{.Agda}, so the environment `x ∷ []`{.Agda} has all its entries in the stage, and the reflection property applies to it. The one-entry environment is completed by `tt*`{.Agda}, the trivial condition on the empty tail. This gives the equality of the satisfaction of `φ`{.Agda} and of `relativize c φ`{.Agda} at `x`{.Agda}, for every element `x`{.Agda} of `a`{.Agda}.
 <!--zh-->
-设 `x`{.Agda} 是 `a`{.Agda} 的元素。由 `transIn`{.Agda}，`x`{.Agda} 属于 `Lset β`{.Agda}，所以环境 `x ∷ []`{.Agda} 的所有分量都在该层中，反射性质适用于它；这个只有一个分量的环境以 `tt*`{.Agda} 补全，它是空尾部上的平凡条件。这样，对 `a`{.Agda} 的每个元素 `x`{.Agda}，便得到 `φ`{.Agda} 与 `relativize c φ`{.Agda} 在 `x`{.Agda} 处的满足相等。
+设 `x`{.Agda} 是 `a`{.Agda} 的元素。由 `transIn`{.Agda}，`x`{.Agda} 属于 `Lset β`{.Agda}，所以环境 `x ∷ []`{.Agda} 的所有分量都在该[层]{.term-ref #stage}中，反射性质适用于它；这个只有一个分量的环境以 `tt*`{.Agda} 补全，它是空尾部上的平凡条件。这样，对 `a`{.Agda} 的每个元素 `x`{.Agda}，便得到 `φ`{.Agda} 与 `relativize c φ`{.Agda} 在 `x`{.Agda} 处的满足相等。
 <!--ja-->
 `x`{.Agda} を `a`{.Agda} の要素とする。`transIn`{.Agda} により `x`{.Agda} は `Lset β`{.Agda} に属するので、環境 `x ∷ []`{.Agda} の成分はすべてこの段階にあり、反映の性質が適用できる。成分が一つの環境は、空の尾部に対する自明な条件 `tt*`{.Agda} で完成する。こうして `a`{.Agda} のすべての要素 `x`{.Agda} について、`φ`{.Agda} と `relativize c φ`{.Agda} の `x`{.Agda} での充足が等しいことが得られる。
 <!--/-->
@@ -286,7 +286,7 @@ Replacement asks for the image of a set `a`{.Agda} under a functional formula `�
 <!--zh-->
 ## 替换
 
-替换要求：对集合 `a`{.Agda} 与函数性公式 `φ`{.Agda}，给出 `a`{.Agda} 的像；其中公式 `φ`{.Agda} 的第一个变元是值 `y`{.Agda}，第二个变元是自变元 `x`{.Agda}。像之所以是集合，是因为它的所有元素落在同一个层中。有界分离一章的模块 `FunctionalImage`{.Agda} 对在 `a`{.Agda} 上函数性的任意关系 `R`{.Agda} 找到这个层，所谓函数性，是指 `a`{.Agda} 的每个 `x`{.Agda} 都有一个可缩的相关值类型。模块 `Images`{.Agda} 取 `R x y`{.Agda} 为 `φ`{.Agda} 在 `y ∷ x ∷ []`{.Agda} 处的满足，并重新导出其结果，于是层索引 `βimg`{.Agda}、它的序数证书 `βimg-ord`{.Agda}，以及每个相关值都属于 `Lset βimg`{.Agda} 这一事实 `range∈βimg`{.Agda} 都可使用。
+替换要求：对集合 `a`{.Agda} 与函数性公式 `φ`{.Agda}，给出 `a`{.Agda} 的像；其中公式 `φ`{.Agda} 的第一个变元是值 `y`{.Agda}，第二个变元是自变元 `x`{.Agda}。像之所以是集合，是因为它的所有元素落在同一个[层]{.term-ref #stage}中。有界分离一章的模块 `FunctionalImage`{.Agda} 对在 `a`{.Agda} 上函数性的任意关系 `R`{.Agda} 找到这个[层]{.term-ref #stage}，所谓函数性，是指 `a`{.Agda} 的每个 `x`{.Agda} 都有一个可缩的相关值类型。模块 `Images`{.Agda} 取 `R x y`{.Agda} 为 `φ`{.Agda} 在 `y ∷ x ∷ []`{.Agda} 处的满足，并重新导出其结果，于是层索引 `βimg`{.Agda}、它的序数证书 `βimg-ord`{.Agda}，以及每个相关值都属于 `Lset βimg`{.Agda} 这一事实 `range∈βimg`{.Agda} 都可使用。
 <!--ja-->
 ## 置換
 
@@ -327,7 +327,7 @@ opaque
 <!--en-->
 **Proof** The image lies in the stage `Lset βimg`{.Agda}, so it equals the class of the elements of this stage that satisfy the formula "some element of `a`{.Agda} is related to me". Full separation, proved above, separates this class from the constructible set `LsetS βimg βimg-ord`{.Agda}. The equality of the two classes is `Q≡`{.Agda} below, and we transport along its inverse.
 <!--zh-->
-**证明** 像落在层 `Lset βimg`{.Agda} 中，所以它等于该层中满足公式「`a`{.Agda} 中有某个元素与我相关」的元素所成的类。上面证明的完整分离从可构造集合 `LsetS βimg βimg-ord`{.Agda} 中分离出这个类。两个类的相等是下面的 `Q≡`{.Agda}，我们沿它的逆传输。
+**证明** 像落在[层]{.term-ref #stage} `Lset βimg`{.Agda} 中，所以它等于该[层]{.term-ref #stage}中满足公式「`a`{.Agda} 中有某个元素与我相关」的元素所成的类。上面证明的完整分离从可构造集合 `LsetS βimg βimg-ord`{.Agda} 中分离出这个类。两个类的相等是下面的 `Q≡`{.Agda}，我们沿它的逆传输。
 <!--ja-->
 **証明** 像は段階 `Lset βimg`{.Agda} に属するので、この段階の要素のうち、論理式「`a`{.Agda} のある要素が自分と関係する」を満たすものからなるクラスに等しい。上で証明した完全な分出が、構成可能集合 `LsetS βimg βimg-ord`{.Agda} からこのクラスを分出する。二つのクラスの等式が以下の `Q≡`{.Agda} であり、その逆に沿って輸送する。
 <!--/-->
@@ -380,7 +380,7 @@ The formula `imageFo`{.Agda} has the one free variable `y`{.Agda}. It is the bou
 <!--en-->
 The bounded image restricts the same description to the stage: `y`{.Agda} belongs to `Lset βimg`{.Agda} and satisfies `imageFo`{.Agda}.
 <!--zh-->
-有界的像把同一描述限制在这个层中：`y`{.Agda} 属于 `Lset βimg`{.Agda} 且满足 `imageFo`{.Agda}。
+有界的像把同一描述限制在这个[层]{.term-ref #stage}中：`y`{.Agda} 属于 `Lset βimg`{.Agda} 且满足 `imageFo`{.Agda}。
 <!--ja-->
 有界な像は同じ記述をこの段階に制限したものである。`y`{.Agda} は `Lset βimg`{.Agda} に属し、`imageFo`{.Agda} を満たす。
 <!--/-->
@@ -440,7 +440,7 @@ Separation for an arbitrary formula `φ`{.Agda} is `hasSeparationL`{.Agda}. Refl
 <!--zh-->
 ## 小结
 
-对任意公式 `φ`{.Agda} 的分离是 `hasSeparationL`{.Agda}。反射给出一个层，在其中 `φ`{.Agda} 与它的相对化对源集合的参数取相同的值，有界分离适用于相对化后的公式，两个类重合。替换是 `hasReplacementL`{.Agda}。函数性公式的像由 `FunctionalImage`{.Agda} 落在同一个层中，再对该层用像公式作完整分离，并交换两个变元，便得到这个像。
+对任意公式 `φ`{.Agda} 的分离是 `hasSeparationL`{.Agda}。反射给出一个[层]{.term-ref #stage}，在其中 `φ`{.Agda} 与它的相对化对源集合的参数取相同的值，有界分离适用于相对化后的公式，两个类重合。替换是 `hasReplacementL`{.Agda}。函数性公式的像由 `FunctionalImage`{.Agda} 落在同一个[层]{.term-ref #stage}中，再对该[层]{.term-ref #stage}用像公式作完整分离，并交换两个变元，便得到这个像。
 <!--ja-->
 ## まとめ
 

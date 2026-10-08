@@ -5,9 +5,9 @@
 <!--en-->
 # Set constructions in the sheaf hierarchy
 <!--zh-->
-# 层累积层级中的集合构造
+# 累积层级中的集合构造
 <!--ja-->
-# 層累積階層における集合の構成
+# 累積階層における集合の構成
 <!--/-->
 
 ```agda
@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction except separation needs at most Ω¬¬-resizing, through the presentations of sets and the small codes of truth values; separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes an instance `nr`{.Agda} of null resizing, which gives the condition a small copy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要稳定命题宇宙降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题降级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要稳定命题宇宙降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题降级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。分出以外の構成は、集合の提示と真理値の小さな符号を通して、せいぜい安定命題宇宙リサイズを必要とするだけである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、さらに零化命題リサイズの実例 `nr`{.Agda} を受け取り、それが条件に小さな複製を与える。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -174,7 +174,7 @@ singl← p = sett-in tt* (sym p)
 <!--en-->
 **Construction** (`⁅_,_⁆`{.Agda}) The pair `⁅ a , b ⁆`{.Agda} is indexed by two points, the type `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}, which `⊎-rec`{.Agda} sends to `a`{.Agda} and to `b`{.Agda}. Its members are not decided: a member equals `a`{.Agda} or equals `b`{.Agda} only in the sense of the sheaf existential `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda}, which is the disjunction of the sheaf logic.
 <!--zh-->
-**构造** (`⁅_,_⁆`{.Agda}) 配对 `⁅ a , b ⁆`{.Agda} 以两个点为索引，即类型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}，`⊎-rec`{.Agda} 把它们分别送到 `a`{.Agda} 与 `b`{.Agda}。它的成员并未被判定：成员等于 `a`{.Agda} 或等于 `b`{.Agda}，仅在层化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} 的意义下成立，这就是层上逻辑的析取。
+**构造** (`⁅_,_⁆`{.Agda}) 配对 `⁅ a , b ⁆`{.Agda} 以两个点为索引，即类型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}，`⊎-rec`{.Agda} 把它们分别送到 `a`{.Agda} 与 `b`{.Agda}。它的成员并未被判定：成员等于 `a`{.Agda} 或等于 `b`{.Agda}，仅在层化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} 的意义下成立，这就是[层]{.term-ref #sheaf}上逻辑的析取。
 <!--ja-->
 **構成** (`⁅_,_⁆`{.Agda}) 対 `⁅ a , b ⁆`{.Agda} は二点、すなわち型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} で添字づけられ、`⊎-rec`{.Agda} がそれらを `a`{.Agda} と `b`{.Agda} に送る。その成員はどちらであるか判定されていない。成員が `a`{.Agda} に等しいか `b`{.Agda} に等しいかは、層化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} の意味でのみ成り立ち、これが層の論理の選言である。
 <!--/-->

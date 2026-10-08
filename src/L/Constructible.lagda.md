@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一层收集前面各层的可定义子集。本章证明各层是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的层中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -48,7 +48,7 @@ A stage of the constructible hierarchy collects the subsets that the preceding s
 <!--zh-->
 ## 可定义子集与传递集
 
-可构造层级的一层收集前面各层所定义的子集。各层是否传递，取决于可定义性一章的算子 `DefOf.Def`{.Agda}，以及传递性对并的封闭。我们先准备这些事实；最后一节还要用 `isoToIsEquiv`{.Agda} 来证明可构造集合构成一个层。
+可构造层级的一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}所定义的子集。各[层]{.term-ref #stage}是否传递，取决于可定义性一章的算子 `DefOf.Def`{.Agda}，以及传递性对并的封闭。我们先准备这些事实；最后一节还要用 `isoToIsEquiv`{.Agda} 来证明可构造集合构成一个[层]{.term-ref #sheaf}。
 <!--ja-->
 ## 定義可能部分集合と推移的集合
 
@@ -266,9 +266,9 @@ The stage `Lset α`{.Agda} is indexed by a set `α`{.Agda} and defined by recurs
 
 **Construction** (`𝒟ₒ`{.Agda}) The opaque copy of `𝒟`{.Agda} is the operator that the tower applies.
 <!--zh-->
-## 层的塔
+## [层]{.term-ref #stage}的塔
 
-层 `Lset α`{.Agda} 以集合 `α`{.Agda} 为索引，沿成员关系递归地定义：它是 `α`{.Agda} 的所有成员 `β`{.Agda} 所对应的集合 `𝒟 (Lset β)`{.Agda} 之并。这一个等式同时涵盖零、后继与极限。它接受任何集合作为索引，索引须为序数的要求只在定义可构造集合的类时才施加。`𝒟ₒ`{.Agda} 与 `Lset`{.Agda} 的定义是不透明的，因此 `𝒟`{.Agda} 与递归的展开不会进入后面的转换，只在点名展开它们的块中暴露。
+[层]{.term-ref #stage} `Lset α`{.Agda} 以集合 `α`{.Agda} 为索引，沿成员关系递归地定义：它是 `α`{.Agda} 的所有成员 `β`{.Agda} 所对应的集合 `𝒟 (Lset β)`{.Agda} 之并。这一个等式同时涵盖零、后继与极限。它接受任何集合作为索引，索引须为序数的要求只在定义可构造集合的类时才施加。`𝒟ₒ`{.Agda} 与 `Lset`{.Agda} 的定义是不透明的，因此 `𝒟`{.Agda} 与递归的展开不会进入后面的转换，只在点名展开它们的块中暴露。
 
 **构造** (`𝒟ₒ`{.Agda}) `𝒟`{.Agda} 的不透明副本是塔所作用的算子。
 <!--ja-->
@@ -301,7 +301,7 @@ LsetStep α rec = ⋃ᶠ ⟪ α ⟫ (λ m → 𝒟ₒ (rec (⟪ α ⟫↪ m) (me
 <!--en-->
 **Construction** (`Lset`{.Agda}) The tower is the recursion on membership, `∈-rec`{.Agda}, of this step. The recursion needs the values to lie in sets (`trunc`{.Agda}) and in a sheaf (`isSheafV♯`{.Agda}), both of which hold for the hierarchy.
 <!--zh-->
-**构造** (`Lset`{.Agda}) 塔就是这个步函数沿成员关系的递归 `∈-rec`{.Agda}。递归要求取值位于集合 (`trunc`{.Agda}) 与层 (`isSheafV♯`{.Agda}) 中，累积层级两者皆满足。
+**构造** (`Lset`{.Agda}) 塔就是这个步函数沿成员关系的递归 `∈-rec`{.Agda}。递归要求取值位于集合 (`trunc`{.Agda}) 与[层]{.term-ref #sheaf} (`isSheafV♯`{.Agda}) 中，累积层级两者皆满足。
 <!--ja-->
 **構成** (`Lset`{.Agda}) 塔は、このステップの帰属関係に沿った再帰 `∈-rec`{.Agda} である。再帰は値が集合 (`trunc`{.Agda}) かつ層 (`isSheafV♯`{.Agda}) に入ることを要求し、階層はそのどちらも満たす。
 <!--/-->
@@ -315,7 +315,7 @@ opaque
 <!--en-->
 **Lemma** (`Lset-compute`{.Agda}) A stage equals the step applied to the earlier stages. This is a path, not a definitional equality, and it is the one controlled rewrite that later proofs use. The block unfolds `Lset`{.Agda} so that the recursion principle `∈-rec-eq`{.Agda} applies.
 <!--zh-->
-**引理** (`Lset-compute`{.Agda}) 一层等于步函数作用于前面各层。这是一条路径而非判断相等，它是后面的证明所用的唯一受控的改写。该块展开 `Lset`{.Agda}，使递归原理 `∈-rec-eq`{.Agda} 可用。
+**引理** (`Lset-compute`{.Agda}) 一[层]{.term-ref #stage}等于步函数作用于前面各[层]{.term-ref #stage}。这是一条路径而非判断相等，它是后面的证明所用的唯一受控的改写。该块展开 `Lset`{.Agda}，使递归原理 `∈-rec-eq`{.Agda} 可用。
 <!--ja-->
 **補題** (`Lset-compute`{.Agda}) 段階は、先行する段階にステップを適用したものに等しい。これは判断的等しさではなくパスであり、後の証明が使う唯一の制御された書き換えである。このブロックは `Lset`{.Agda} を展開し、再帰原理 `∈-rec-eq`{.Agda} が使えるようにする。
 <!--/-->
@@ -332,7 +332,7 @@ opaque
 
 **Lemma** (`𝒟ₒ-trans`{.Agda}) The opaque operator preserves transitivity. The block unfolds `𝒟ₒ`{.Agda}, and the statement is `𝒟-trans`{.Agda}.
 <!--zh-->
-## 各层是传递的
+## 各[层]{.term-ref #stage}是传递的
 
 **引理** (`𝒟ₒ-trans`{.Agda}) 不透明的算子保持传递性。该块展开 `𝒟ₒ`{.Agda}，命题就是 `𝒟-trans`{.Agda}。
 <!--ja-->
@@ -351,7 +351,7 @@ opaque
 <!--en-->
 **Lemma** (`Lset-trans`{.Agda}) Every stage is transitive. We use induction on membership, `∈-induction`{.Agda}, whose target must be a null proposition: transitivity of `Lset α`{.Agda} is null by `nullIsTransV`{.Agda}.
 <!--zh-->
-**引理** (`Lset-trans`{.Agda}) 每一层都是传递的。我们沿成员关系归纳 (`∈-induction`{.Agda})，其目标必须是零化命题：`Lset α`{.Agda} 的传递性由 `nullIsTransV`{.Agda} 是零化命题。
+**引理** (`Lset-trans`{.Agda}) 每一[层]{.term-ref #stage}都是传递的。我们沿成员关系归纳 (`∈-induction`{.Agda})，其目标必须是零化命题：`Lset α`{.Agda} 的传递性由 `nullIsTransV`{.Agda} 是零化命题。
 <!--ja-->
 **補題** (`Lset-trans`{.Agda}) 各段階は推移的である。帰属関係に沿った帰納法 `∈-induction`{.Agda} を使う。その目標は零化命題でなければならず、`Lset α`{.Agda} の推移性は `nullIsTransV`{.Agda} により零化命題である。
 <!--/-->
@@ -365,7 +365,7 @@ Lset-trans = ∈-induction (λ α → isTransVₚ (Lset α)) (λ α → nullIsTr
 <!--en-->
 Assume that every stage `Lset β`{.Agda} with `β`{.Agda} in `α`{.Agda} is transitive. Rewriting `Lset α`{.Agda} by `Lset-compute`{.Agda} turns the goal into the transitivity of a union, and `setUnion-trans`{.Agda} applies. Each set of the family is `𝒟ₒ (Lset (⟪ α ⟫↪ m))`{.Agda}, transitive by `𝒟ₒ-trans`{.Agda} and the induction hypothesis at the member named by `m`{.Agda}.
 <!--zh-->
-假设每个满足 `β`{.Agda} 属于 `α`{.Agda} 的层 `Lset β`{.Agda} 都传递。用 `Lset-compute`{.Agda} 改写 `Lset α`{.Agda}，目标就化为一个并集的传递性，`setUnion-trans`{.Agda} 即可使用。族中的每个集合是 `𝒟ₒ (Lset (⟪ α ⟫↪ m))`{.Agda}，它由 `𝒟ₒ-trans`{.Agda} 和 `m`{.Agda} 所指成员处的归纳假设是传递的。
+假设每个满足 `β`{.Agda} 属于 `α`{.Agda} 的[层]{.term-ref #stage} `Lset β`{.Agda} 都传递。用 `Lset-compute`{.Agda} 改写 `Lset α`{.Agda}，目标就化为一个并集的传递性，`setUnion-trans`{.Agda} 即可使用。族中的每个集合是 `𝒟ₒ (Lset (⟪ α ⟫↪ m))`{.Agda}，它由 `𝒟ₒ-trans`{.Agda} 和 `m`{.Agda} 所指成员处的归纳假设是传递的。
 <!--ja-->
 `β`{.Agda} が `α`{.Agda} に属するどの段階 `Lset β`{.Agda} も推移的だと仮定する。`Lset-compute`{.Agda} で `Lset α`{.Agda} を書き換えると、目標は和集合の推移性になり、`setUnion-trans`{.Agda} が使える。族の各集合は `𝒟ₒ (Lset (⟪ α ⟫↪ m))`{.Agda} で、`𝒟ₒ-trans`{.Agda} と、`m`{.Agda} が指す成員での帰納法の仮定により推移的である。
 <!--/-->
@@ -384,9 +384,9 @@ To say which sets belong to a stage, we first read membership in the opaque oper
 
 **Lemma** (`𝒟ₒ-intro`{.Agda}) If `x`{.Agda} is merely the set that some formula defines, then `x`{.Agda} belongs to `𝒟ₒ A`{.Agda}.
 <!--zh-->
-## 层中的成员关系
+## [层]{.term-ref #stage}中的成员关系
 
-要说明哪些集合属于某一层，我们先读不透明算子中的成员关系。`𝒟ₒ A`{.Agda} 的成员是某个公式所定义的集合，按定义这一陈述是对公式的层化存在量化。在展开 `𝒟ₒ`{.Agda} 的块中，两个方向都是恒等，因为 `𝒟 A`{.Agda} 是以公式为索引的集合 `sett (Formula ⟪ A ⟫ 1) DefOf.defSet`{.Agda}，而这种形式的集合中的成员关系就是索引映射的纤维上的层化存在量化。
+要说明哪些集合属于某一[层]{.term-ref #stage}，我们先读不透明算子中的成员关系。`𝒟ₒ A`{.Agda} 的成员是某个公式所定义的集合，按定义这一陈述是对公式的层化存在量化。在展开 `𝒟ₒ`{.Agda} 的块中，两个方向都是恒等，因为 `𝒟 A`{.Agda} 是以公式为索引的集合 `sett (Formula ⟪ A ⟫ 1) DefOf.defSet`{.Agda}，而这种形式的集合中的成员关系就是索引映射的纤维上的层化存在量化。
 
 **引理** (`𝒟ₒ-intro`{.Agda}) 若 `x`{.Agda} 仅仅是某个公式所定义的集合，则 `x`{.Agda} 属于 `𝒟ₒ A`{.Agda}。
 <!--ja-->
@@ -434,7 +434,7 @@ opaque
 <!--en-->
 **Lemma** (`Lset⊆𝒟ₒ`{.Agda}) A stage is included in its own definable power set. Stages are transitive by `Lset-trans`{.Agda}, so `DefOf.Refine.A⊆Def`{.Agda} applies.
 <!--zh-->
-**引理** (`Lset⊆𝒟ₒ`{.Agda}) 一层包含于它自己的可定义幂集。各层由 `Lset-trans`{.Agda} 是传递的，所以 `DefOf.Refine.A⊆Def`{.Agda} 可用。
+**引理** (`Lset⊆𝒟ₒ`{.Agda}) 一[层]{.term-ref #stage}包含于它自己的可定义幂集。各[层]{.term-ref #stage}由 `Lset-trans`{.Agda} 是传递的，所以 `DefOf.Refine.A⊆Def`{.Agda} 可用。
 <!--ja-->
 **補題** (`Lset⊆𝒟ₒ`{.Agda}) 段階は自身の定義可能冪集合に含まれる。段階は `Lset-trans`{.Agda} により推移的なので、`DefOf.Refine.A⊆Def`{.Agda} が使える。
 <!--/-->
@@ -513,7 +513,7 @@ The path `p`{.Agda} from the image of `m`{.Agda} to `δ`{.Agda} is what the tran
 <!--en-->
 **Lemma** (`Lset-out`{.Agda}) Conversely, a member `x`{.Agda} of `Lset α`{.Agda} merely comes from an earlier stage: there is a member `δ`{.Agda} of `α`{.Agda} with `x`{.Agda} in `𝒟ₒ (Lset δ)`{.Agda}. We rewrite by the computation rule, `⋃ᶠ→`{.Agda} gives an index `m`{.Agda}, and `map♯`{.Agda} turns it into `δ`{.Agda} equal to `⟪ α ⟫↪ m`{.Agda}. The witness is a sheaf existential because the union names no canonical predecessor.
 <!--zh-->
-**引理** (`Lset-out`{.Agda}) 反过来，`Lset α`{.Agda} 的成员 `x`{.Agda} 仅仅来自某个更早的层：存在 `α`{.Agda} 的成员 `δ`{.Agda}，使 `x`{.Agda} 属于 `𝒟ₒ (Lset δ)`{.Agda}。我们用计算规则改写，`⋃ᶠ→`{.Agda} 给出索引 `m`{.Agda}，`map♯`{.Agda} 再把它变成等于 `⟪ α ⟫↪ m`{.Agda} 的 `δ`{.Agda}。见证是层化存在量化，因为并集没有指定典范的前驱。
+**引理** (`Lset-out`{.Agda}) 反过来，`Lset α`{.Agda} 的成员 `x`{.Agda} 仅仅来自某个更早的[层]{.term-ref #stage}：存在 `α`{.Agda} 的成员 `δ`{.Agda}，使 `x`{.Agda} 属于 `𝒟ₒ (Lset δ)`{.Agda}。我们用计算规则改写，`⋃ᶠ→`{.Agda} 给出索引 `m`{.Agda}，`map♯`{.Agda} 再把它变成等于 `⟪ α ⟫↪ m`{.Agda} 的 `δ`{.Agda}。见证是层化存在量化，因为并集没有指定典范的前驱。
 <!--ja-->
 **補題** (`Lset-out`{.Agda}) 逆に、`Lset α`{.Agda} の成員 `x`{.Agda} は単にある先行する段階から来る。すなわち、`x`{.Agda} が `𝒟ₒ (Lset δ)`{.Agda} に属するような `α`{.Agda} の成員 `δ`{.Agda} が存在する。計算規則で書き換え、`⋃ᶠ→`{.Agda} が添字 `m`{.Agda} を与え、`map♯`{.Agda} がそれを `⟪ α ⟫↪ m`{.Agda} に等しい `δ`{.Agda} に変える。和集合が標準的な先行者を指定しないので、証人は層化存在量化である。
 <!--/-->
@@ -529,7 +529,7 @@ Lset-out α x x∈Lα = map♯
 <!--en-->
 **Lemma** (`Lset-mono`{.Agda}) Stages grow along membership: if `β`{.Agda} belongs to `α`{.Agda}, then every member of `Lset β`{.Agda} belongs to `Lset α`{.Agda}. By `Lset⊆𝒟ₒ`{.Agda} the member lies in `𝒟ₒ (Lset β)`{.Agda}, and `Lset-in`{.Agda} carries it into `Lset α`{.Agda}.
 <!--zh-->
-**引理** (`Lset-mono`{.Agda}) 各层沿成员关系递增：若 `β`{.Agda} 属于 `α`{.Agda}，则 `Lset β`{.Agda} 的每个成员都属于 `Lset α`{.Agda}。由 `Lset⊆𝒟ₒ`{.Agda}，该成员在 `𝒟ₒ (Lset β)`{.Agda} 中，`Lset-in`{.Agda} 再把它带进 `Lset α`{.Agda}。
+**引理** (`Lset-mono`{.Agda}) 各[层]{.term-ref #stage}沿成员关系递增：若 `β`{.Agda} 属于 `α`{.Agda}，则 `Lset β`{.Agda} 的每个成员都属于 `Lset α`{.Agda}。由 `Lset⊆𝒟ₒ`{.Agda}，该成员在 `𝒟ₒ (Lset β)`{.Agda} 中，`Lset-in`{.Agda} 再把它带进 `Lset α`{.Agda}。
 <!--ja-->
 **補題** (`Lset-mono`{.Agda}) 段階は帰属関係に沿って増大する。`β`{.Agda} が `α`{.Agda} に属するなら、`Lset β`{.Agda} の各成員は `Lset α`{.Agda} に属する。`Lset⊆𝒟ₒ`{.Agda} によりその成員は `𝒟ₒ (Lset β)`{.Agda} にあり、`Lset-in`{.Agda} がそれを `Lset α`{.Agda} へ運ぶ。
 <!--/-->
@@ -548,9 +548,9 @@ A set is constructible when it belongs to some stage whose index is an ordinal. 
 <!--zh-->
 ## 可构造集合
 
-集合是可构造的，当且仅当它属于某个以序数为索引的层。要求索引是序数，正是对接受任何集合为索引的塔所作的限制。这个类是取值于命题的谓词，因此可以用它来限制结构 `𝒮ᵥ`{.Agda}。
+集合是可构造的，当且仅当它属于某个以序数为索引的[层]{.term-ref #stage}。要求索引是序数，正是对接受任何集合为索引的塔所作的限制。这个类是取值于命题的谓词，因此可以用它来限制结构 `𝒮ᵥ`{.Agda}。
 
-**定义** (`isL`{.Agda}) 集合 `x`{.Agda} 是可构造的，当且仅当仅仅存在序数 `α`{.Agda} 以及 `x`{.Agda} 属于 `Lset α`{.Agda} 的证明。这一陈述是层化存在量化，所以没有典范的层附属于 `x`{.Agda}。
+**定义** (`isL`{.Agda}) 集合 `x`{.Agda} 是可构造的，当且仅当仅仅存在序数 `α`{.Agda} 以及 `x`{.Agda} 属于 `Lset α`{.Agda} 的证明。这一陈述是层化存在量化，所以没有典范的[层]{.term-ref #stage}附属于 `x`{.Agda}。
 <!--ja-->
 ## 構成可能な集合
 
@@ -594,7 +594,7 @@ isL-trans {x} {y} y∈x = rec♯ (isL y) (nullIsL y)
 <!--en-->
 **Lemma** (`Lset→isL`{.Agda}) A member of a stage with an ordinal index is constructible: the ordinal, its ordinality and the membership form the witness.
 <!--zh-->
-**引理** (`Lset→isL`{.Agda}) 以序数为索引的层的成员是可构造的：序数、它是序数这一事实，以及成员关系，构成见证。
+**引理** (`Lset→isL`{.Agda}) 以序数为索引的[层]{.term-ref #stage}的成员是可构造的：序数、它是序数这一事实，以及成员关系，构成见证。
 <!--ja-->
 **補題** (`Lset→isL`{.Agda}) 添字が順序数であるような段階の成員は構成可能である。順序数、それが順序数であること、帰属関係が証人をなす。
 <!--/-->
@@ -620,7 +620,7 @@ Lset→isL α oα x x∈Lα = ∣ α , (oα , x∈Lα) ∣♯
 <!--en-->
 **Lemma** (`isSheafL`{.Agda}) The carrier of `𝒮ʟ`{.Agda} is a sheaf. We give an isomorphism between constructible sets and families of constructible sets indexed by an irrefutable proposition `P`{.Agda}, and `isoToIsEquiv`{.Agda} turns it into the sheaf condition.
 <!--zh-->
-**引理** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} 的载体是层。我们给出可构造集合与由不可反驳命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成层的条件。
+**引理** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} 的载体是[层]{.term-ref #sheaf}。我们给出可构造集合与由不可反驳命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成[层]{.term-ref #sheaf}的条件。
 <!--ja-->
 **補題** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} の台は層である。構成可能な集合と、反論不能な命題 `P`{.Agda} で添字づけられた構成可能な集合の族との間の同型を与え、`isoToIsEquiv`{.Agda} がそれを層の条件に変える。
 <!--/-->
@@ -634,7 +634,7 @@ isSheafL P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)
 <!--en-->
 A family of constructible sets is glued in the sheaf `V♯`{.Agda} by `glueSheaf`{.Agda}. The glued set is constructible, because `isL`{.Agda} is null, and over each point of `P`{.Agda} it is the member of the family, by `glueSheaf-β`{.Agda}.
 <!--zh-->
-可构造集合族在层 `V♯`{.Agda} 中由 `glueSheaf`{.Agda} 粘合。粘合所得的集合是可构造的，因为 `isL`{.Agda} 是零化命题；在 `P`{.Agda} 的每个点处，它由 `glueSheaf-β`{.Agda} 就是族的成员。
+可构造集合族在[层]{.term-ref #sheaf} `V♯`{.Agda} 中由 `glueSheaf`{.Agda} 粘合。粘合所得的集合是可构造的，因为 `isL`{.Agda} 是零化命题；在 `P`{.Agda} 的每个点处，它由 `glueSheaf-β`{.Agda} 就是族的成员。
 <!--ja-->
 構成可能な集合の族は、層 `V♯`{.Agda} の中で `glueSheaf`{.Agda} によって貼り合わされる。貼り合わせた集合は、`isL`{.Agda} が零化命題なので構成可能であり、`P`{.Agda} の各点では `glueSheaf-β`{.Agda} により族の成員である。
 <!--/-->
@@ -689,7 +689,7 @@ L≡ = Σ≡Prop (λ v → (isL v) .snd)
 <!--en-->
 **Lemma** (`nullPathL`{.Agda}) Equality in `𝒮ʟ`{.Agda} is a null proposition. Paths glue along irrefutable propositions because the carrier is a sheaf: this is `sepSheaf`{.Agda} at `isSheafL`{.Agda}.
 <!--zh-->
-**引理** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} 中的等词是零化命题。路径沿不可反驳命题粘合，因为载体是层：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
+**引理** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} 中的等词是零化命题。路径沿不可反驳命题粘合，因为载体是[层]{.term-ref #sheaf}：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
 <!--ja-->
 **補題** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} における等号は零化命題である。台が層なので、パスは反論不能な命題に沿って貼り合わされる。これは `isSheafL`{.Agda} での `sepSheaf`{.Agda} である。
 <!--/-->
@@ -706,7 +706,7 @@ The definable power set `𝒟`{.Agda} preserves transitivity (`𝒟-trans`{.Agda
 <!--zh-->
 ## 小结
 
-可定义幂集 `𝒟`{.Agda} 保持传递性 (`𝒟-trans`{.Agda})，空集 (`∅-trans`{.Agda}) 与小族之并 (`setUnion-trans`{.Agda}) 也是如此。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一层都是传递的 (`Lset-trans`{.Agda})，并且各层沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的层。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是层 (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。
+可定义幂集 `𝒟`{.Agda} 保持传递性 (`𝒟-trans`{.Agda})，空集 (`∅-trans`{.Agda}) 与小族之并 (`setUnion-trans`{.Agda}) 也是如此。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。
 <!--ja-->
 ## まとめ
 

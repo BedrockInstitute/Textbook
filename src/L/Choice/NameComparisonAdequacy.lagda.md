@@ -90,7 +90,7 @@ Filling goes from the meta-language into the formula. Given a name, we insert it
 <!--en-->
 We first fix the structure in which the formulas are interpreted and a few tools for vectors. Then we fix a constructible set `A`{.Agda} with a well-order of its members, show how a parameter vector passes between the meta-language and an environment, define the witnesses that fill the denotation clause, and prove the adequacy of `NameAt`{.Agda}. Least names and one comparison step follow from it. An element of `S`{.Agda} is a set of the hierarchy `V♯`{.Agda} together with a proof that it is constructible, and environments are vectors of such elements. For two of them, `x ∈ˢ y`{.Agda} is the null proposition that `x`{.Agda} belongs to `y`{.Agda} in the constructible structure. The relation `_∈ᵗ_`{.Agda} is the membership of the hierarchy itself, stated as a type for the underlying sets. It is the form in which membership is transported and compared below.
 <!--zh-->
-我们先固定解释公式的结构和几件处理向量的工具；然后固定一个可构造集合 `A`{.Agda} 及其元素上的良序，说明参数向量如何在元语言与环境之间往返，定义填充指称子句的见证，并证明 `NameAt`{.Agda} 的充分性；最小名字与一步比较随之而来。`S`{.Agda} 的元素是层级 `V♯`{.Agda} 中的一个集合，连同它可构造的证明，环境就是这类元素的向量。对其中两个元素，`x ∈ˢ y`{.Agda} 是「在可构造结构中 `x`{.Agda} 属于 `y`{.Agda}」这一零化命题。关系 `_∈ᵗ_`{.Agda} 是层级自身的成员关系，作为[底层]{.gloss}集合之间的类型陈述；下文传输与比较成员关系时，用的就是这一形式。
+我们先固定解释公式的结构和几件处理向量的工具；然后固定一个可构造集合 `A`{.Agda} 及其元素上的良序，说明参数向量如何在元语言与环境之间往返，定义填充指称子句的见证，并证明 `NameAt`{.Agda} 的充分性；最小名字与一步比较随之而来。`S`{.Agda} 的元素是[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的一个集合，连同它可构造的证明，环境就是这类元素的向量。对其中两个元素，`x ∈ˢ y`{.Agda} 是「在可构造结构中 `x`{.Agda} 属于 `y`{.Agda}」这一零化命题。关系 `_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}自身的成员关系，作为[底层]{.gloss}集合之间的类型陈述；下文传输与比较成员关系时，用的就是这一形式。
 <!--ja-->
 まず、論理式を解釈する構造と、ベクトルを扱う道具をいくつか固定する。次に、構成可能集合 `A`{.Agda} とその要素の整列順序を固定し、パラメータのベクトルがメタ言語と環境のあいだをどう行き来するかを示し、表示の節を満たす証人を定義して、`NameAt`{.Agda} の妥当性を証明する。最小の名前と一回の比較の段階はそこから導かれる。`S`{.Agda} の要素は、階層 `V♯`{.Agda} の集合と、それが構成可能であることの証明の組であり、環境はこの種の要素のベクトルである。その二つの要素について、`x ∈ˢ y`{.Agda} は、構成可能な構造で `x`{.Agda} が `y`{.Agda} に属するという零化命題である。関係 `_∈ᵗ_`{.Agda} は階層そのものの所属を、基礎となる集合の間の型として述べたものである。以下で所属を輸送したり比較したりするときは、この形を用いる。
 <!--/-->
@@ -225,7 +225,7 @@ lookup-tab g i j = FinVec→Vec→FinVec g j i
 <!--en-->
 From now on we fix a constructible set. The module `At`{.Agda} takes a set `A`{.Agda} of the hierarchy, a proof `pA`{.Agda} that it is constructible, and a strict well-order `w`{.Agda} of the small type `⟪ A ⟫`{.Agda} that indexes its members. Everything below lives inside this module, so the set and its order are available throughout without being passed as arguments.
 <!--zh-->
-从现在起我们固定一个可构造集合。模块 `At`{.Agda} 以层级中的集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda}，以及索引其元素的小类型 `⟪ A ⟫`{.Agda} 上的严格良序 `w`{.Agda} 为参数。下文都在这个模块之内，所以集合与它的序无需作为参数传递，处处可用。
+从现在起我们固定一个可构造集合。模块 `At`{.Agda} 以[层级]{.term-ref #hierarchy}中的集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda}，以及索引其元素的小类型 `⟪ A ⟫`{.Agda} 上的严格良序 `w`{.Agda} 为参数。下文都在这个模块之内，所以集合与它的序无需作为参数传递，处处可用。
 <!--ja-->
 ここから先は構成可能集合を一つ固定する。モジュール `At`{.Agda} は、階層の集合 `A`{.Agda}、それが構成可能であることの証明 `pA`{.Agda}、その要素を添字づける小さい型 `⟪ A ⟫`{.Agda} 上の狭義整列順序 `w`{.Agda} を引数にとる。以下はすべてこのモジュールの内部にあり、集合とその順序は引数として渡さなくてもいつでも使える。
 <!--/-->
@@ -257,7 +257,7 @@ We write `Aʟ`{.Agda} for the pair of `A`{.Agda} and its proof, an element of `S
 <!--en-->
 The module `Adequacy`{.Agda} of the chapter on name comparison provides what the formulas need from the carrier: the embedding `ix`{.Agda} of the members of `⟪ A ⟫`{.Agda} into the hierarchy, the family `pfam`{.Agda} of ambient sets underlying the parameters of a name, and the module `Keys`{.Agda} that compares two names by their three keys.
 <!--zh-->
-名字比较一章中的模块 `Adequacy`{.Agda} 提供公式从载体取用的东西：把 `⟪ A ⟫`{.Agda} 的元素嵌入层级的映射 `ix`{.Agda}，名字的参数所对应的外围集合族 `pfam`{.Agda}，以及按三个键比较两个名字的模块 `Keys`{.Agda}。
+名字比较一章中的模块 `Adequacy`{.Agda} 提供公式从载体取用的东西：把 `⟪ A ⟫`{.Agda} 的元素嵌入[层级]{.term-ref #hierarchy}的映射 `ix`{.Agda}，名字的参数所对应的外围集合族 `pfam`{.Agda}，以及按三个键比较两个名字的模块 `Keys`{.Agda}。
 <!--ja-->
 名前の比較の章のモジュール `Adequacy`{.Agda} は、論理式が台から必要とするものを与える。`⟪ A ⟫`{.Agda} の要素を階層へ埋め込む `ix`{.Agda}、名前のパラメータの基礎となる外側の集合の族 `pfam`{.Agda}、二つの名前を三つの鍵で比較するモジュール `Keys`{.Agda} である。
 <!--/-->
@@ -363,7 +363,7 @@ For the reverse direction, let `h`{.Agda} prove that the set at the position `e`
 <!--en-->
 The module `Recover`{.Agda} constructs from these data a family `R.g`{.Agda} indexed by `Fin k`{.Agda}, together with a proof that the set at `e`{.Agda} is its graph. The family is data and not merely a sheaf existential. Each position has an entry, by the domain condition, and the entry is unique, by single-valuedness. Since `S`{.Agda} is a sheaf, the extraction theorem returns the entry itself, with no choice involved.
 <!--zh-->
-模块 `Recover`{.Agda} 由这些数据构造出一个以 `Fin k`{.Agda} 为指标的族 `R.g`{.Agda}，并证明 `e`{.Agda} 处的集合就是它的图。这个族是数据，而不只是层化存在量化：由定义域条件，每个位置都有条目；由单值性，条目唯一。由于 `S`{.Agda} 是层，抽取定理返回的就是条目本身，其间不涉及任何选取。
+模块 `Recover`{.Agda} 由这些数据构造出一个以 `Fin k`{.Agda} 为指标的族 `R.g`{.Agda}，并证明 `e`{.Agda} 处的集合就是它的图。这个族是数据，而不只是层化存在量化：由定义域条件，每个位置都有条目；由单值性，条目唯一。由于 `S`{.Agda} 是[层]{.term-ref #sheaf}，抽取定理返回的就是条目本身，其间不涉及任何选取。
 <!--ja-->
 モジュール `Recover`{.Agda} は、これらのデータから `Fin k`{.Agda} で添字づけられた族 `R.g`{.Agda} と、`e`{.Agda} の集合がそのグラフであることの証明を構成する。この族は層化存在量化にとどまらず、データである。定義域の条件により各位置に項目があり、一価性によりその項目は一意である。`S`{.Agda} は層なので、取り出し定理が項目そのものを返し、選択は一切用いない。
 <!--/-->
@@ -648,7 +648,7 @@ Together `envAt`{.Agda}, `numAt`{.Agda}, `keyAt`{.Agda} and `valAt`{.Agda} are t
 <!--en-->
 To compare the key of a name's formula with the key used by the table, first observe what relabelling does to a parameter-free formula. The formula `χ`{.Agda} has constants in the empty type `⊥*`{.Agda}. Embedding it into the carrier of `A`{.Agda} and then mapping the carrier into the hierarchy by `⟪ A ⟫↪`{.Agda}, or embedding it directly into the hierarchy, uses two functions out of the empty type, and these are equal by function extensionality. With the composition law `mapFo-comp`{.Agda} this gives the lemma below.
 <!--zh-->
-要把名字公式的键与表所用的键作比较，先看常元改名对无参公式做了什么。公式 `χ`{.Agda} 的常元取自空类型 `⊥*`{.Agda}。先把它嵌入 `A`{.Agda} 的载体、再经 `⟪ A ⟫↪`{.Agda} 把载体映入层级，或者直接把它嵌入层级，用到的是两个以空类型为定义域的函数，由函数外延性二者相等。再配合复合律 `mapFo-comp`{.Agda}，便得到下面的引理。
+要把名字公式的键与表所用的键作比较，先看常元改名对无参公式做了什么。公式 `χ`{.Agda} 的常元取自空类型 `⊥*`{.Agda}。先把它嵌入 `A`{.Agda} 的载体、再经 `⟪ A ⟫↪`{.Agda} 把载体映入[层级]{.term-ref #hierarchy}，或者直接把它嵌入[层级]{.term-ref #hierarchy}，用到的是两个以空类型为定义域的函数，由函数外延性二者相等。再配合复合律 `mapFo-comp`{.Agda}，便得到下面的引理。
 <!--ja-->
 名前の論理式の鍵を、表が使う鍵と比べるために、まず定数の改名が無パラメータ論理式に何をするかを見る。論理式 `χ`{.Agda} の定数は空型 `⊥*`{.Agda} に属する。これを `A`{.Agda} の台へ埋め込んでから `⟪ A ⟫↪`{.Agda} で台を階層へ写す場合と、階層へ直接埋め込む場合とでは、空型を定義域とする二つの関数が使われ、関数外延性によりそれらは等しい。合成則 `mapFo-comp`{.Agda} と合わせて、次の補題が得られる。
 <!--/-->
@@ -656,7 +656,7 @@ To compare the key of a name's formula with the key used by the table, first obs
 <!--en-->
 **Lemma** (`sameEmbed`{.Agda}) Relabelling the embedding of a parameter-free formula `χ`{.Agda} into the hierarchy by `⟪ A ⟫↪`{.Agda} gives `embed χ`{.Agda} again. The proof composes `mapFo-comp`{.Agda} with the equality of the two functions out of the empty type.
 <!--zh-->
-**引理** (`sameEmbed`{.Agda}) 对无参公式 `χ`{.Agda} 嵌入层级的结果，再按 `⟪ A ⟫↪`{.Agda} 常元改名，得到的仍是 `embed χ`{.Agda}。证明把 `mapFo-comp`{.Agda} 与两个以空类型为定义域的函数的相等复合起来。
+**引理** (`sameEmbed`{.Agda}) 对无参公式 `χ`{.Agda} 嵌入[层级]{.term-ref #hierarchy}的结果，再按 `⟪ A ⟫↪`{.Agda} 常元改名，得到的仍是 `embed χ`{.Agda}。证明把 `mapFo-comp`{.Agda} 与两个以空类型为定义域的函数的相等复合起来。
 <!--ja-->
 **補題** (`sameEmbed`{.Agda}) 無パラメータ論理式 `χ`{.Agda} を階層へ埋め込んだものを `⟪ A ⟫↪`{.Agda} で改名すると、再び `embed χ`{.Agda} になる。証明は、`mapFo-comp`{.Agda} と、空型を定義域とする二つの関数の等しさを合成するものである。
 <!--/-->
@@ -1628,7 +1628,7 @@ With this `z`{.Agda}, `Bt.member-fill`{.Agda} gives carrier membership and an un
 <!--en-->
 The functions `fwd`{.Agda} and `bwd`{.Agda} are the two implications between membership in the set at `d`{.Agda} and membership in `denote t`{.Agda}, for every set `y`{.Agda}. Extensionality of the hierarchy turns them into the fourth equation `qd`{.Agda}.
 <!--zh-->
-函数 `fwd`{.Agda} 与 `bwd`{.Agda} 是对每个集合 `y`{.Agda}，属于 `d`{.Agda} 处集合与属于 `denote t`{.Agda} 之间的两个蕴涵。层级的外延性把它们变成第四个等式 `qd`{.Agda}。
+函数 `fwd`{.Agda} 与 `bwd`{.Agda} 是对每个集合 `y`{.Agda}，属于 `d`{.Agda} 处集合与属于 `denote t`{.Agda} 之间的两个蕴涵。[层级]{.term-ref #hierarchy}的外延性把它们变成第四个等式 `qd`{.Agda}。
 <!--ja-->
 関数 `fwd`{.Agda} と `bwd`{.Agda} は、すべての集合 `y`{.Agda} について、`d`{.Agda} の集合への所属と `denote t`{.Agda} への所属のあいだの二つの含意である。階層の外延性がそれらを第四の等式 `qd`{.Agda} に変える。
 <!--/-->
@@ -1967,7 +1967,7 @@ The call `K.order-out`{.Agda} supplies this comparison. It uses the relation equ
 <!--en-->
 **Proof** Satisfaction splits into the naming evidence `hn`{.Agda} and the universal clause `hu`{.Agda}. Reading `hn`{.Agda} with `N.NameAt-read`{.Agda} gives a sheaf existential of a name `t`{.Agda} with its data. The map keeps this outer sheaf existential and, for each recovered `t`{.Agda}, adds a proof of `IsMin t`{.Agda}. Consequently `LeastAt-read`{.Agda} proves only the existence of a least name, as a sheaf existential.
 <!--zh-->
-**证明** 满足关系拆成命名的证据 `hn`{.Agda} 与全称子句 `hu`{.Agda}。用 `N.NameAt-read`{.Agda} 读取 `hn`{.Agda}，得到名字 `t`{.Agda} 连同其数据的层化存在量化。映射保留这层外部的层化存在量化，并对每个恢复出的 `t`{.Agda} 补上 `IsMin t`{.Agda} 的证明。因此 `LeastAt-read`{.Agda} 证明的只是最小名字的存在，而且是层化存在量化意义下的存在。
+**证明** 满足关系拆成命名的证据 `hn`{.Agda} 与全称子句 `hu`{.Agda}。用 `N.NameAt-read`{.Agda} 读取 `hn`{.Agda}，得到名字 `t`{.Agda} 连同其数据的层化存在量化。映射保留外面这一重层化存在量化，并对每个恢复出的 `t`{.Agda} 补上 `IsMin t`{.Agda} 的证明。因此 `LeastAt-read`{.Agda} 证明的只是最小名字的存在，而且是层化存在量化意义下的存在。
 <!--ja-->
 **証明** 充足は、命名の証拠 `hn`{.Agda} と全称の節 `hu`{.Agda} に分かれる。`hn`{.Agda} を `N.NameAt-read`{.Agda} で読むと、名前 `t`{.Agda} とそのデータの層化存在量化が得られる。写像はこの外側の層化存在量化を保ち、復元された各 `t`{.Agda} に `IsMin t`{.Agda} の証明を加える。したがって `LeastAt-read`{.Agda} が証明するのは、最小の名前の存在だけであり、それも層化存在量化としてである。
 <!--/-->
@@ -2401,7 +2401,7 @@ This chapter proves both directions of the correspondence between the formulas a
 <!--en-->
 The reading theorems conclude only a sheaf existential. The parameter graph determines its vector without truncation, because its entries are unique and `S`{.Agda} is a sheaf, but a whole name, a least name or a pair of compared least names is available only as a sheaf existential. Every elimination goes into a null proposition, a membership, the empty type or another sheaf existential, and no particular name or pair of names is exported. The next chapter describes the well-order of the limit stage by formulas and realizes it as a set of the constructible universe.
 <!--zh-->
-读取方向的定理只得出层化存在量化。参数图决定它的向量而无需截断，因为它的条目唯一而 `S`{.Agda} 是层；但整个名字、最小名字或一对被比较的最小名字，都只以层化存在量化的形式出现。每次消去都进入零化命题：成员关系、空类型或另一个层化存在量化，没有导出任何具体的名字或名字对。下一章用公式描述极限层的良序，并把它实现为可构造宇宙中的一个集合。
+读取方向的定理只得出层化存在量化。参数图决定它的向量而无需截断，因为它的条目唯一而 `S`{.Agda} 是[层]{.term-ref #sheaf}；但整个名字、最小名字或一对被比较的最小名字，都只以层化存在量化的形式出现。每次消去都进入零化命题：成员关系、空类型或另一个层化存在量化，没有导出任何具体的名字或名字对。下一章用公式描述极限层的良序，并把它实现为可构造宇宙中的一个集合。
 <!--ja-->
 読み戻しの定理が結論するのは層化存在量化だけである。パラメータのグラフは、その成分が一意で `S`{.Agda} が層なので、切り詰めなしにベクトルを定めるが、名前全体、最小の名前、比較された最小の名前の対は、層化存在量化としてしか得られない。除去はいつも零化命題、すなわち所属、空型、別の層化存在量化へ向かい、特定の名前や名前の対は取り出されない。次の章は、極限段階の整列順序を論理式で記述し、構成可能宇宙の集合として実現する。
 <!--/-->

@@ -251,7 +251,7 @@ The module `Of`{.Agda} exposes the data of a recursion together with its value f
 <!--en-->
 **Definition** (`Mem`{.Agda}) The type `Mem x`{.Agda} says that `x`{.Agda} lies in the domain. It is the underlying type of the membership `x ∈ dom`{.Agda} in the hierarchy, and it lives one universe level above `ℓ`{.Agda}.
 <!--zh-->
-**定义** (`Mem`{.Agda}) 类型 `Mem x`{.Agda} 说 `x`{.Agda} 属于论域。它是层级中成员关系 `x ∈ dom`{.Agda} 的底层类型，位于 `ℓ`{.Agda} 之上一个宇宙等级。
+**定义** (`Mem`{.Agda}) 类型 `Mem x`{.Agda} 说 `x`{.Agda} 属于论域。它是[层级]{.term-ref #hierarchy}中成员关系 `x ∈ dom`{.Agda} 的底层类型，位于 `ℓ`{.Agda} 之上一个宇宙等级。
 <!--ja-->
 **定義** (`Mem`{.Agda}) 型 `Mem x`{.Agda} は `x`{.Agda} が論域に属することを述べる。これは階層での所属 `x ∈ dom`{.Agda} の基礎型であり、`ℓ`{.Agda} より一つ上の宇宙レベルにある。
 <!--/-->
@@ -354,7 +354,7 @@ The pair of an input with its value is a constructible set, built by the pairing
 <!--en-->
 **Proof** The hypothesis gives, by `Fo.out`{.Agda}, only a sheaf existential: a witness `z`{.Agda} with `p`{.Agda} equal to the pair of `x`{.Agda} and `z`{.Agda}, and `z`{.Agda} satisfying `graph`{.Agda} at `x`{.Agda}. To use it we eliminate with `rec♯`{.Agda}, which needs the target to be a null proposition. The target is an equality in `S`{.Agda}, a proposition because `S`{.Agda} is a set, and it is null because `S`{.Agda} is a sheaf: `sepSheaf`{.Agda} at `isSheafL`{.Agda} says that elements which agree under an irrefutable hypothesis are equal. Given the witness, `only`{.Agda} identifies `z`{.Agda} with `fn x m`{.Agda}, and `prʟ-fst`{.Agda} identifies the resulting pair with `pairOf x m`{.Agda}. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces the equality in `S`{.Agda} to the equality of underlying sets.
 <!--zh-->
-**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是层，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为[底层]{.gloss}集合的等式。
+**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是[层]{.term-ref #sheaf}，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为[底层]{.gloss}集合的等式。
 <!--ja-->
 **証明** `Fo.out`{.Agda} から得られる仮定は層化存在量化にすぎない。`p`{.Agda} が `x`{.Agda} と `z`{.Agda} の順序対に等しく、`z`{.Agda} が `x`{.Agda} で `graph`{.Agda} を満たすような証人 `z`{.Agda} である。これを使うために `rec♯`{.Agda} で除去する。これには目標が零化命題であることが要る。目標は `S`{.Agda} の等式で、`S`{.Agda} は集合なので命題であり、`S`{.Agda} が層なので零化的でもある。`isSheafL`{.Agda} における `sepSheaf`{.Agda} は、反論不能な仮定のもとで一致する元が等しいことを述べる。証人が与えられたら、`only`{.Agda} が `z`{.Agda} を `fn x m`{.Agda} と同一視し、`prʟ-fst`{.Agda} が得られた順序対を `pairOf x m`{.Agda} と同一視する。構成可能性は命題なので、`Σ≡Prop`{.Agda} が `S`{.Agda} の等式を基礎集合の等式に帰着させる。
 <!--/-->

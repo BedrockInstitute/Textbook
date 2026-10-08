@@ -74,7 +74,7 @@ rankStep x rec = ⋃ᶠ ⟪ x ⟫ (λ m → sucV (rec (⟪ x ⟫↪ m) (member x
 <!--en-->
 **Definition** (`rank`{.Agda}) Membership is well-founded only in the sheaf sense, so recursion along it produces values in a type that is an h-set and a sheaf. The hierarchy is both, by `trunc`{.Agda} and `isSheafV♯`{.Agda}, and `∈-rec`{.Agda} turns `rankStep`{.Agda} into the function `rank`{.Agda}. We keep it opaque and work with its defining equation alone.
 <!--zh-->
-**定义** (`rank`{.Agda}) 成员关系只在层的意义下良基，所以沿它递归得到的值必须落在既是 h-集合又是层的类型中。累积层级由 `trunc`{.Agda} 与 `isSheafV♯`{.Agda} 恰好满足这两点，于是 `∈-rec`{.Agda} 把 `rankStep`{.Agda} 变成函数 `rank`{.Agda}。我们让它保持不透明，只使用它的定义方程。
+**定义** (`rank`{.Agda}) 成员关系只在[层]{.term-ref #sheaf}的意义下良基，所以沿它递归得到的值必须落在既是 h-集合又是[层]{.term-ref #sheaf}的类型中。累积层级由 `trunc`{.Agda} 与 `isSheafV♯`{.Agda} 恰好满足这两点，于是 `∈-rec`{.Agda} 把 `rankStep`{.Agda} 变成函数 `rank`{.Agda}。我们让它保持不透明，只使用它的定义方程。
 <!--ja-->
 **定義** (`rank`{.Agda}) 帰属関係が整礎なのは層の意味においてだけなので、それに沿った再帰の値は h-集合かつ層である型に入らなければならない。累積階層は `trunc`{.Agda} と `isSheafV♯`{.Agda} によってこの二つを満たし、`∈-rec`{.Agda} が `rankStep`{.Agda} を関数 `rank`{.Agda} に変える。これは不透明のままにし、定義の方程式だけを使う。
 <!--/-->

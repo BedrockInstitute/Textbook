@@ -59,7 +59,7 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 码是标签 `# k`{.Agda} 与载荷配成的对，键则把元数 `ar`{.Agda} 与码配对，所以键的形状是 `pr ar (pr (# k) p)`{.Agda}。原子公式 (标签 0 和 1) 与假 (标签 5) 没有子公式，不提出任何要求。二元联结词 (标签 2、3、4) 有两个同元数的子公式，所以要求键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。无界量词 (标签 6 和 7) 约束一个变元，所以它的子公式 `a`{.Agda} 位于后继元数，要求键 `pr (sucV ar) a`{.Agda}。有界量词 (标签 8 和 9) 的载荷第一分量是词项，只有第二分量 `b`{.Agda} 是子公式，同样位于后继元数，因此要求键 `pr (sucV ar) b`{.Agda}。于是共有七个构造子带有要求，`closedAt`{.Agda} 用一条公式一次说出这七项。
 
-这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是层级 `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在类 `isL`{.Agda} 上所得结构的满足关系，该类的传递性由 `isL-trans`{.Agda} 给出。环境是 `S`{.Agda} 的元素组成的向量。
+这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在类 `isL`{.Agda} 上所得结构的满足关系，该类的传递性由 `isL-trans`{.Agda} 给出。环境是 `S`{.Agda} 的元素组成的向量。
 <!--ja-->
 ## 鍵と閉包の要求
 

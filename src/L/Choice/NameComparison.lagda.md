@@ -75,7 +75,7 @@ The formulas of this chapter have the constructible sets as their constants and 
 <!--zh-->
 ## 在可构造宇宙中读公式
 
-本章的公式以可构造集合为常元，也以可构造集合为量词的取值范围。可构造宇宙的载体 `S`{.Agda} 由集合及其可构造性的证明组成，`_∈ˢ_`{.Agda} 是它的成员关系。关于这些集合的事实是外围层级中的事实，所以我们也使用 `x ∈ᵗ y`{.Agda}，即成员关系命题的底层类型。
+本章的公式以可构造集合为常元，也以可构造集合为量词的取值范围。可构造宇宙的载体 `S`{.Agda} 由集合及其可构造性的证明组成，`_∈ˢ_`{.Agda} 是它的成员关系。关于这些集合的事实是外围[层级]{.term-ref #hierarchy}中的事实，所以我们也使用 `x ∈ᵗ y`{.Agda}，即成员关系命题的底层类型。
 <!--ja-->
 ## 構成可能宇宙で論理式を読む
 
@@ -170,7 +170,7 @@ Since the alphabet is empty, every function out of it exists. The map `ε`{.Agda
 <!--en-->
 **Lemma** (`sameCode`{.Agda}) For `ψ : Fo∅ n`{.Agda}, reading `ψ`{.Agda} directly into the hierarchy through `⟪ ∅ ⟫↪`{.Agda} gives the same formula as first relabelling it by `ε`{.Agda} and then embedding it. The two relabellings differ only by functions out of an empty set, which are equal by function extensionality, and the composition law `mapFo-comp`{.Agda} merges the two steps.
 <!--zh-->
-**引理** (`sameCode`{.Agda}) 对 `ψ : Fo∅ n`{.Agda}，经 `⟪ ∅ ⟫↪`{.Agda} 把 `ψ`{.Agda} 直接读入层级，得到的公式与先用 `ε`{.Agda} 常元改名、再嵌入所得的公式相同。两种常元改名只相差以空集为定义域的函数，由函数外延性它们相等，复合律 `mapFo-comp`{.Agda} 再把两步合成一步。
+**引理** (`sameCode`{.Agda}) 对 `ψ : Fo∅ n`{.Agda}，经 `⟪ ∅ ⟫↪`{.Agda} 把 `ψ`{.Agda} 直接读入[层级]{.term-ref #hierarchy}，得到的公式与先用 `ε`{.Agda} 常元改名、再嵌入所得的公式相同。两种常元改名只相差以空集为定义域的函数，由函数外延性它们相等，复合律 `mapFo-comp`{.Agda} 再把两步合成一步。
 <!--ja-->
 **補題** (`sameCode`{.Agda}) `ψ : Fo∅ n`{.Agda} について、`⟪ ∅ ⟫↪`{.Agda} を通して `ψ`{.Agda} を直接階層へ読み込んだ論理式は、先に `ε`{.Agda} で定数の改名をしてから埋め込んだ論理式と一致する。二つの定数の改名の違いは空集合を定義域とする関数の違いだけであり、関数外延性によりそれらは等しい。合成則 `mapFo-comp`{.Agda} が二つの段階を一つにまとめる。
 <!--/-->
@@ -184,7 +184,7 @@ Since the alphabet is empty, every function out of it exists. The map `ε`{.Agda
 <!--en-->
 **Lemma** (`sameCode'`{.Agda}) The converse comparison starts from a meta-level formula `χ : Formula (⊥* {ℓ}) n`{.Agda}. Embedding it into the empty alphabet and then relabelling by `⟪ ∅ ⟫↪`{.Agda} gives the same formula as embedding it directly into the hierarchy. By `mapFo-comp`{.Agda} the first route is a single relabelling out of `⊥*`{.Agda}, and any two relabellings out of `⊥*`{.Agda} agree.
 <!--zh-->
-**引理** (`sameCode'`{.Agda}) 反方向的比较从元层公式 `χ : Formula (⊥* {ℓ}) n`{.Agda} 出发。先把它嵌入空字母表、再用 `⟪ ∅ ⟫↪`{.Agda} 常元改名，所得的公式与直接把它嵌入层级所得的相同。由 `mapFo-comp`{.Agda}，第一条路径是一次以 `⊥*`{.Agda} 为定义域的常元改名，而以 `⊥*`{.Agda} 为定义域的任意两个常元改名都相等。
+**引理** (`sameCode'`{.Agda}) 反方向的比较从元层公式 `χ : Formula (⊥* {ℓ}) n`{.Agda} 出发。先把它嵌入空字母表、再用 `⟪ ∅ ⟫↪`{.Agda} 常元改名，所得的公式与直接把它嵌入[层级]{.term-ref #hierarchy}所得的相同。由 `mapFo-comp`{.Agda}，第一条路径是一次以 `⊥*`{.Agda} 为定义域的常元改名，而以 `⊥*`{.Agda} 为定义域的任意两个常元改名都相等。
 <!--ja-->
 **補題** (`sameCode'`{.Agda}) 逆向きの比較は、メタレベルの論理式 `χ : Formula (⊥* {ℓ}) n`{.Agda} から始まる。それを空のアルファベットへ埋め込んでから `⟪ ∅ ⟫↪`{.Agda} で定数の改名をした論理式は、直接階層へ埋め込んだ論理式と一致する。`mapFo-comp`{.Agda} により、第一の経路は `⊥*`{.Agda} を定義域とする一回の定数の改名であり、`⊥*`{.Agda} を定義域とする二つの定数の改名はつねに等しい。
 <!--/-->
@@ -1135,7 +1135,7 @@ Here `φ`{.Agda} is the formula `ψ`{.Agda} regarded in the constructible univer
 <!--en-->
 **Proof** The reading `graphAt-out`{.Agda} exposes a witness only under a sheaf existential. The goal is an equation in the hierarchy, whose paths form a proposition, so `recPath`{.Agda} eliminates the existential, and the function `read`{.Agda} handles one witness.
 <!--zh-->
-**证明** 读法 `graphAt-out`{.Agda} 只在层化存在量化之下给出见证。目标是层级中的等式，层级是集合，所以其路径构成命题，`recPath`{.Agda} 因此可以消去该存在量化，函数 `read`{.Agda} 处理其中的一个见证。
+**证明** 读法 `graphAt-out`{.Agda} 只在层化存在量化之下给出见证。目标是[层级]{.term-ref #hierarchy}中的等式，[层级]{.term-ref #hierarchy}是集合，所以其路径构成命题，`recPath`{.Agda} 因此可以消去该存在量化，函数 `read`{.Agda} 处理其中的一个见证。
 <!--ja-->
 **証明** 読解 `graphAt-out`{.Agda} は、層化存在量化の下でしか証人を与えない。目標は階層の中の等式であり、階層は集合なのでそのパスは命題をなす。そこで `recPath`{.Agda} が存在量化を除去でき、関数 `read`{.Agda} が一つの証人を扱う。
 <!--/-->
@@ -2572,7 +2572,7 @@ The order of codes is the order `limitOrder`{.Agda} of the limit stage, which we
 <!--en-->
 Parameters are elements of the small presentation `⟪ A ⟫`{.Agda} of `A`{.Agda}. The embedding `ix`{.Agda} sends such an element to its set in the hierarchy. The environments in the model are built from these sets.
 <!--zh-->
-参数是 `A`{.Agda} 的小呈现 `⟪ A ⟫`{.Agda} 的元素。嵌入 `ix`{.Agda} 把这样的元素送到它在层级中的集合。模型中的环境由这些集合构成。
+参数是 `A`{.Agda} 的小呈现 `⟪ A ⟫`{.Agda} 的元素。嵌入 `ix`{.Agda} 把这样的元素送到它在[层级]{.term-ref #hierarchy}中的集合。模型中的环境由这些集合构成。
 <!--ja-->
 パラメータは `A`{.Agda} の小さな提示 `⟪ A ⟫`{.Agda} の要素である。埋め込み `ix`{.Agda} は、そのような要素を階層の中のその集合へ送る。モデルの中の環境はこれらの集合から作られる。
 <!--/-->
@@ -3039,7 +3039,7 @@ At an earlier index `j`{.Agda} the parameters must be equal. Since `ix-inj`{.Agd
 <!--en-->
 The agreement hypothesis `ag`{.Agda} at the numeral of `j`{.Agda}, which lies below `ι`{.Agda} by `#mono`{.Agda}, gives a common value in both graphs, under a sheaf existential. The equation of the two sets is a path in the hierarchy, a set, so `recPath`{.Agda} eliminates the existential.
 <!--zh-->
-相符假设 `ag`{.Agda} 在 `j`{.Agda} 的数码处 (由 `#mono`{.Agda} 它位于 `ι`{.Agda} 之下)，在层化存在量化之下给出两个图中的共同取值。两个集合的等式是层级 (它是集合) 中的路径，所以 `recPath`{.Agda} 可以消去该存在量化。
+相符假设 `ag`{.Agda} 在 `j`{.Agda} 的数码处 (由 `#mono`{.Agda} 它位于 `ι`{.Agda} 之下)，在层化存在量化之下给出两个图中的共同取值。两个集合的等式是[层级]{.term-ref #hierarchy} (它是集合) 中的路径，所以 `recPath`{.Agda} 可以消去该存在量化。
 <!--ja-->
 一致の仮定 `ag`{.Agda} を `j`{.Agda} の数項 (`#mono`{.Agda} により `ι`{.Agda} の下にある) で用いると、層化存在量化の下で二つのグラフにおける共通の値が得られる。二つの集合の等式は、集合である階層の中のパスなので、`recPath`{.Agda} が存在量化を除去できる。
 <!--/-->

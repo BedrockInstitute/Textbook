@@ -66,7 +66,7 @@ The closure of a formula was built to meet this demand. We first isolate what th
 <!--en-->
 Membership in the hierarchy is written `_∈ᵗ_`{.Agda}, and the connectives on null propositions come from `Connectives`{.Agda}. The type `S`{.Agda} is the carrier of the constructible universe: a set of the hierarchy together with a proof that it is constructible. Satisfaction in `L` is written `_⊨_`{.Agda}, the reading of formulas inside the constructible universe supplied by the module `AbsL`{.Agda}.
 <!--zh-->
-层级中的成员关系记作 `_∈ᵗ_`{.Agda}，零化命题上的联结词来自 `Connectives`{.Agda}。类型 `S`{.Agda} 是可构造宇宙的载体：层级中的一个集合，连同它可构造的证明。`L` 中的满足关系记作 `_⊨_`{.Agda}，它是模块 `AbsL`{.Agda} 提供的、在可构造宇宙内部读取公式的方式。
+[层级]{.term-ref #hierarchy}中的成员关系记作 `_∈ᵗ_`{.Agda}，零化命题上的联结词来自 `Connectives`{.Agda}。类型 `S`{.Agda} 是可构造宇宙的载体：[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证明。`L` 中的满足关系记作 `_⊨_`{.Agda}，它是模块 `AbsL`{.Agda} 提供的、在可构造宇宙内部读取公式的方式。
 <!--ja-->
 階層の所属関係は `_∈ᵗ_`{.Agda} と書き、零化命題上の結合子は `Connectives`{.Agda} から来る。型 `S`{.Agda} は構成可能宇宙の台であり、階層の集合とその構成可能性の証明の組である。`L` での充足関係は `_⊨_`{.Agda} と書く。これはモジュール `AbsL`{.Agda} が与える、構成可能宇宙の内部で論理式を読む方法である。
 <!--/-->
@@ -88,7 +88,7 @@ Fix a type `K`{.Agda} of constants and an interpretation `f`{.Agda} of the const
 <!--zh-->
 ## 作为模型元素的闭包
 
-固定一个常元的类型 `K`{.Agda}，以及把常元解释为层级中集合的 `f`{.Agda}；`h`{.Agda} 保证每个解释都是可构造的。公式于是携带取自 `K`{.Agda} 的常元，键 `key`{.Agda} 与闭包 `closure`{.Agda} 都由 `f`{.Agda} 和 `h`{.Agda} 算出。
+固定一个常元的类型 `K`{.Agda}，以及把常元解释为[层级]{.term-ref #hierarchy}中集合的 `f`{.Agda}；`h`{.Agda} 保证每个解释都是可构造的。公式于是携带取自 `K`{.Agda} 的常元，键 `key`{.Agda} 与闭包 `closure`{.Agda} 都由 `f`{.Agda} 和 `h`{.Agda} 算出。
 <!--ja-->
 ## モデルの要素としての閉包
 
@@ -120,7 +120,7 @@ The private abbreviation `Cl`{.Agda} is the closure at the fixed `f`{.Agda} and 
 <!--en-->
 **Definition** (`clo`{.Agda}) The closure `closure f h φ`{.Agda} of a formula `φ`{.Agda} is a set of the hierarchy, and `closureL f h φ`{.Agda} shows that it is constructible. Paired together they form an element of `S`{.Agda}, which is what `closedAt`{.Agda} can be evaluated against inside `L`.
 <!--zh-->
-**定义** (`clo`{.Agda}) 公式 `φ`{.Agda} 的闭包 `closure f h φ`{.Agda} 是层级中的一个集合，`closureL f h φ`{.Agda} 说明它可构造。二者配成对，就是 `S`{.Agda} 的一个元素，`closedAt`{.Agda} 正是在 `L` 内部对这样的元素求值。
+**定义** (`clo`{.Agda}) 公式 `φ`{.Agda} 的闭包 `closure f h φ`{.Agda} 是[层级]{.term-ref #hierarchy}中的一个集合，`closureL f h φ`{.Agda} 说明它可构造。二者配成对，就是 `S`{.Agda} 的一个元素，`closedAt`{.Agda} 正是在 `L` 内部对这样的元素求值。
 <!--ja-->
 **定義** (`clo`{.Agda}) 論理式 `φ`{.Agda} の閉包 `closure f h φ`{.Agda} は階層の集合であり、`closureL f h φ`{.Agda} がその構成可能性を示す。二つを組にすると `S`{.Agda} の要素になり、`closedAt`{.Agda} は `L` の内部でこの要素について評価される。
 <!--/-->
@@ -139,7 +139,7 @@ A member of the closure is the key of some subformula, and the closure of that s
 <!--zh-->
 ## 把集合剥离为键
 
-闭包的每个元素都是某个子公式的键，而该子公式的闭包包含在我们出发的那个闭包之中。闭包携带这一信息，是因为它由子公式汇集而成；七个合取项用到的也只有这一点。我们把它命名为任意层级集合的一条性质。
+闭包的每个元素都是某个子公式的键，而该子公式的闭包包含在我们出发的那个闭包之中。闭包携带这一信息，是因为它由子公式汇集而成；七个合取项用到的也只有这一点。我们把它命名为任意[层级]{.term-ref #hierarchy}集合的一条性质。
 
 **定义** (`Peel`{.Agda}) 集合 `C`{.Agda} 称为可剥离的，若 `C`{.Agda} 的每个元素 `x`{.Agda} 都是某个公式 `ψ`{.Agda} (某个元数 `m`{.Agda} 的) 的键 `key f h ψ`{.Agda}，并且 `ψ`{.Agda} 自己的闭包 `Cl ψ`{.Agda} 落在 `C`{.Agda} 之内。这个公式由[层化存在量化]{.term-ref #sheaf-existential}给出，所以 `Peel`{.Agda} 只断言它存在，而不选定它。
 <!--ja-->

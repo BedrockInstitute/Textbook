@@ -72,7 +72,7 @@ The specification of a satisfaction table is a formula of the first-order langua
 <!--zh-->
 ## 设定
 
-满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ y`{.Agda} 是层逻辑的一个真值，读作其证明的类型，而 `Connectives`{.Agda} 供给该逻辑的联结词。
+满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ y`{.Agda} 是[层]{.term-ref #sheaf}逻辑的一个真值，读作其证明的类型，而 `Connectives`{.Agda} 供给该逻辑的联结词。
 <!--ja-->
 ## 設定
 
@@ -586,7 +586,7 @@ The induction is a recursion on the formula with ten cases, which fall into four
 <!--en-->
 The payload of a code is needed as an element of `S`{.Agda}, not only as a set of the hierarchy. The code of `ψ`{.Agda} is a constructible pair, and `sndS`{.Agda} returns its second component together with a certificate of constructibility.
 <!--zh-->
-码的载荷需要作为 `S`{.Agda} 的元素，而不仅是层级的集合。`ψ`{.Agda} 的码是可构造的有序对，`sndS`{.Agda} 返回它的第二分量及其可构造性证书。
+码的载荷需要作为 `S`{.Agda} 的元素，而不仅是[层级]{.term-ref #hierarchy}的集合。`ψ`{.Agda} 的码是可构造的有序对，`sndS`{.Agda} 返回它的第二分量及其可构造性证书。
 <!--ja-->
 符号のペイロードは、累積階層の集合としてだけでなく、`S`{.Agda} の要素として必要になる。`ψ`{.Agda} の符号は構成可能な順序対であり、`sndS`{.Agda} はその第二成分を構成可能性の証明書とともに返す。
 <!--/-->
@@ -1432,7 +1432,7 @@ The module `RR`{.Agda} reads and writes the relations of the ten tags in this fr
 <!--en-->
 The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is stated first as a truth value `GoalΩ`{.Agda} of the sheaf logic, an element of `Ω♯ ℓ`{.Agda}, and then as the type `Goal`{.Agda} of its proofs. Being a truth value of the sheaf logic is what lets a sheaf existential be eliminated into the goal.
 <!--zh-->
-目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为层逻辑的真值 `GoalΩ`{.Agda}，即 `Ω♯ ℓ`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是层逻辑的真值，层化存在量化才能被消去到这个目标上。
+目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为[层]{.term-ref #sheaf}逻辑的真值 `GoalΩ`{.Agda}，即 `Ω♯ ℓ`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是[层]{.term-ref #sheaf}逻辑的真值，层化存在量化才能被消去到这个目标上。
 <!--ja-->
 目標は、タグ `k`{.Agda} の関係が `frame`{.Agda} で成り立つことである。これはまず層の論理の真理値 `GoalΩ`{.Agda}、すなわち `Ω♯ ℓ`{.Agda} の要素として述べられ、次にその証明の型 `Goal`{.Agda} として述べられる。層の論理の真理値であるからこそ、層化存在量化をこの目標へ消去できる。
 <!--/-->
@@ -1932,7 +1932,7 @@ The bridge for the bounded existential quantifier is `exInBridge`{.Agda}, and th
 <!--en-->
 The goal `Fill.GoalΩ k A`{.Agda} is a truth value of the sheaf logic, so `recΩ`{.Agda} eliminates the sheaf existential `Fill.data' k A`{.Agda}: it is enough to prove the goal from the data, which `fill k A`{.Agda} does.
 <!--zh-->
-目标 `Fill.GoalΩ k A`{.Agda} 是层逻辑的真值，所以 `recΩ`{.Agda} 可以消去层化存在量化 `Fill.data' k A`{.Agda}：只需由数据证明目标，这正是 `fill k A`{.Agda} 所做的。
+目标 `Fill.GoalΩ k A`{.Agda} 是[层]{.term-ref #sheaf}逻辑的真值，所以 `recΩ`{.Agda} 可以消去层化存在量化 `Fill.data' k A`{.Agda}：只需由数据证明目标，这正是 `fill k A`{.Agda} 所做的。
 <!--ja-->
 目標 `Fill.GoalΩ k A`{.Agda} は層の論理の真理値なので、`recΩ`{.Agda} が層化存在量化 `Fill.data' k A`{.Agda} を消去する。データから目標を証明すれば足り、それを `fill k A`{.Agda} が行う。
 <!--/-->

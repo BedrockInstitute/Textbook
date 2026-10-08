@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is a null proposition, so null resizing, one half of Ω♯-resizing, makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；可构造性是零化命题，所以层化命题宇宙降级的一半，即零化命题降级，使它成为小的，于是它们所在的层被界定在同一个序数之下，再从该序数所对应的层中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；可构造性是零化命题，所以层化命题宇宙降级的一半，即零化命题降级，使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。構成可能性は零化命題なので、層化命題宇宙リサイズの半分である零化命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -116,7 +116,7 @@ To obtain the power set by separation we need one stage of the constructible hie
 <!--zh-->
 ## 界定可构造子集
 
-要通过分离得到幂集，需要可构造层级中的一个层，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围层级 `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的层中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。它是零化命题，而零化命题降级，即层化命题宇宙降级中供逻辑使用的那一半，给它一个小的副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
+要通过分离得到幂集，需要可构造层级中的一个[层]{.term-ref #stage}，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的[层]{.term-ref #stage}中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。它是零化命题，而零化命题降级，即层化命题宇宙降级中供逻辑使用的那一半，给它一个小的副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
 <!--ja-->
 ## 構成可能部分集合の上界
 
@@ -181,7 +181,7 @@ Given `i : Ix`{.Agda}, the equivalence in `rsz`{.Agda} read backwards turns the 
 <!--en-->
 A constructible set has a least stage that contains it, and `stage`{.Agda} returns its index. The function `stg`{.Agda} assigns this stage index to each indexed subset.
 <!--zh-->
-可构造集合有包含它的最小层，`stage`{.Agda} 返回它的索引。函数 `stg`{.Agda} 为每个被编号的子集指派这个层索引。
+可构造集合有包含它的最小[层]{.term-ref #stage}，`stage`{.Agda} 返回它的索引。函数 `stg`{.Agda} 为每个被编号的子集指派这个层索引。
 <!--ja-->
 構成可能集合には、それを含む最小の段階があり、`stage`{.Agda} はその添字を返す。関数 `stg`{.Agda} は、番号付けられた各部分集合にこの段階の添字を割り当てる。
 <!--/-->
@@ -223,7 +223,7 @@ The first component of `b`{.Agda} is the bounding ordinal `β`{.Agda}, and the s
 <!--en-->
 **Lemma** (`below`{.Agda}) Every constructible subset of `a`{.Agda} is a member of the stage `Lset β`{.Agda}.
 <!--zh-->
-**引理** (`below`{.Agda}) `a`{.Agda} 的每个可构造子集都是层 `Lset β`{.Agda} 的元素。
+**引理** (`below`{.Agda}) `a`{.Agda} 的每个可构造子集都是[层]{.term-ref #stage} `Lset β`{.Agda} 的元素。
 <!--ja-->
 **補題** (`below`{.Agda}) `a`{.Agda} のすべての構成可能部分集合は、段階 `Lset β`{.Agda} の要素である。
 <!--/-->
@@ -235,7 +235,7 @@ The first component of `b`{.Agda} is the bounding ordinal `β`{.Agda}, and the s
 <!--en-->
 **Proof** Let `x : S`{.Agda} and `x⊆a : ⟨ x ⊆ˢ a ⟩♯`{.Agda} be given. We find an index `i : Ix`{.Agda} whose subset is `x .fst`{.Agda}. Then `stage-mem`{.Agda} places `x .fst`{.Agda} in the stage `Lset (stg i)`{.Agda}, the membership `stg i ∈ᵗ β`{.Agda} carries it into `Lset β`{.Agda} by `Lset-mono`{.Agda}, and a transport along the identification of `⟪ P ⟫↪ m`{.Agda} with `x .fst`{.Agda} finishes the proof. The local definitions below construct the index.
 <!--zh-->
-**证明** 给定 `x : S`{.Agda} 与 `x⊆a : ⟨ x ⊆ˢ a ⟩♯`{.Agda}。我们找到一个下标 `i : Ix`{.Agda}，使它对应的子集就是 `x .fst`{.Agda}。于是 `stage-mem`{.Agda} 把 `x .fst`{.Agda} 放入层 `Lset (stg i)`{.Agda}，`stg i ∈ᵗ β`{.Agda} 经 `Lset-mono`{.Agda} 把它带入 `Lset β`{.Agda}，最后沿 `⟪ P ⟫↪ m`{.Agda} 与 `x .fst`{.Agda} 的等同作一次传输，证明即告完成。下面的局部定义构造这个下标。
+**证明** 给定 `x : S`{.Agda} 与 `x⊆a : ⟨ x ⊆ˢ a ⟩♯`{.Agda}。我们找到一个下标 `i : Ix`{.Agda}，使它对应的子集就是 `x .fst`{.Agda}。于是 `stage-mem`{.Agda} 把 `x .fst`{.Agda} 放入[层]{.term-ref #stage} `Lset (stg i)`{.Agda}，`stg i ∈ᵗ β`{.Agda} 经 `Lset-mono`{.Agda} 把它带入 `Lset β`{.Agda}，最后沿 `⟪ P ⟫↪ m`{.Agda} 与 `x .fst`{.Agda} 的等同作一次传输，证明即告完成。下面的局部定义构造这个下标。
 <!--ja-->
 **証明** `x : S`{.Agda} と `x⊆a : ⟨ x ⊆ˢ a ⟩♯`{.Agda} が与えられたとする。対応する部分集合が `x .fst`{.Agda} になる添字 `i : Ix`{.Agda} を見つける。すると `stage-mem`{.Agda} が `x .fst`{.Agda} を段階 `Lset (stg i)`{.Agda} に入れ、`stg i ∈ᵗ β`{.Agda} が `Lset-mono`{.Agda} によってそれを `Lset β`{.Agda} に移し、最後に `⟪ P ⟫↪ m`{.Agda} と `x .fst`{.Agda} の同一視に沿って輸送すれば証明が終わる。以下の局所定義がこの添字を構成する。
 <!--/-->
@@ -299,7 +299,7 @@ The stage `Lset β`{.Agda} is the constructible set `LsetS β oβ`{.Agda}, becau
 <!--zh-->
 ## 幂集
 
-`β`{.Agda} 是序数，所以层 `Lset β`{.Agda} 是可构造集合 `LsetS β oβ`{.Agda}。从它中分离出满足 `subFo a`{.Agda} 的元素，便得到幂集。
+`β`{.Agda} 是序数，所以[层]{.term-ref #stage} `Lset β`{.Agda} 是可构造集合 `LsetS β oβ`{.Agda}。从它中分离出满足 `subFo a`{.Agda} 的元素，便得到幂集。
 
 **定理** (`hasPowerL`{.Agda}) 对每个可构造集合 `a`{.Agda}，恰有一个可构造集合，其元素是 `a`{.Agda} 的全部可构造子集。
 <!--ja-->
@@ -350,7 +350,7 @@ The power set axiom in the constructible universe is `hasPowerL`{.Agda}. The con
 <!--zh-->
 ## 小结
 
-可构造宇宙中的幂集公理就是 `hasPowerL`{.Agda}。`a`{.Agda} 的可构造子集恰是 `𝒫V A`{.Agda} 的可构造元素。零化命题降级使这些元素成为一个小的族，于是 `boundingOrd`{.Agda} 把它们的层界定在同一个序数 `β`{.Agda} 之下，`Bound.below`{.Agda} 说明它们都落在 `Lset β`{.Agda} 中。再从 `Lset β`{.Agda} 中对 `subFo a`{.Agda} 作完整分离，便得到幂集。
+可构造宇宙中的幂集公理就是 `hasPowerL`{.Agda}。`a`{.Agda} 的可构造子集恰是 `𝒫V A`{.Agda} 的可构造元素。零化命题降级使这些元素成为一个小的族，于是 `boundingOrd`{.Agda} 把它们的[层]{.term-ref #stage}界定在同一个序数 `β`{.Agda} 之下，`Bound.below`{.Agda} 说明它们都落在 `Lset β`{.Agda} 中。再从 `Lset β`{.Agda} 中对 `subFo a`{.Agda} 作完整分离，便得到幂集。
 <!--ja-->
 ## まとめ
 
