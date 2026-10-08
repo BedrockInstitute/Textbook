@@ -34,10 +34,10 @@ open import FOL.Syntax using
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; consAtL )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( f0; f1; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; i12; i14; i16; i17; i19; sh
-  ; sndEx; sndAll; bothEx; bothAll; bigAnd )
+  ( f0; f1; i12; i14; i16; i17; i19; sndEx; sndAll; bothEx; bothAll; bigAnd )
 ```
 
 ```agda

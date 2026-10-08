@@ -29,7 +29,7 @@ module L.ExistentialReflection {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; module Connectives )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -99,7 +99,7 @@ Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
 
 witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩♯
           → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩♯) ∥♯[ ℓ ]
-witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
   λ u → map♯ (λ t → t .fst , (t .snd .fst , ∣ u .fst , (t .snd .snd , u .snd) ∣♯)) (u .fst .snd)
 ```
 
@@ -109,7 +109,7 @@ Answers ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
 
 answered : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
          → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Answers ψ ρ α ⟩♯) ∥♯[ ℓ ]
-answered ψ ρ = byCases (SatEx ψ ρ .fst) Goal (isNull∥∥♯ _)
+answered ψ ρ = byCases (SatEx ψ ρ .fst) Goal (null∥∥♯ _)
   (λ s → map♯ (λ t → t .fst , (t .snd .fst , λ _ → t .snd .snd)) (witnessed ψ ρ s))
   (λ ¬s → ∣ ∅ , (∅-ord , λ s → ⊥₀-rec (¬s s)) ∣♯)
   where
@@ -168,14 +168,14 @@ module Ladder (G : ℕ → V♯) (G-ord : (n : ℕ) → IsOrd (G n))
   δ∈top→fin δ δ∈ = map♯ (λ t → lower (t .fst) , t .snd) (⋃ᶠ→ δ∈)
 
   localize₁ : (e : V♯) → e ∈ᵗ Lset top → ∥ Σ[ N ∶ ℕ ] (e ∈ᵗ Lset (G N)) ∥♯[ ℓ ]
-  localize₁ e e∈ = rec♯ ∥ Σ[ N ∶ ℕ ] (e ∈ᵗ Lset (G N)) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  localize₁ e e∈ = rec♯ ∥ Σ[ N ∶ ℕ ] (e ∈ᵗ Lset (G N)) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ t → map♯ (λ u → u .fst , Lset-in (G (u .fst)) (t .fst) e (u .snd) (t .snd .snd))
                 (δ∈top→fin (t .fst) (t .snd .fst)))
     (Lset-out top e e∈)
 
   localize : {j : ℕ} (ρ : Vec S j) → Below top ρ → ∥ Σ[ N ∶ ℕ ] Below (G N) ρ ∥♯[ ℓ ]
   localize []      _        = ∣ zero , tt* ∣♯
-  localize (p ∷ ρ) (h , hs) = rec♯ ∥ Σ[ N ∶ ℕ ] Below (G N) (p ∷ ρ) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  localize (p ∷ ρ) (h , hs) = rec♯ ∥ Σ[ N ∶ ℕ ] Below (G N) (p ∷ ρ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ u → map♯ (merge (u .fst) (u .snd)) (localize ρ hs))
     (localize₁ (p .fst) h)
     where

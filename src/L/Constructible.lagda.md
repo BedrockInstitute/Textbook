@@ -29,7 +29,7 @@ module L.Constructible {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; nullΠ; null∧; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; isNull∥∥♯
+  using ( isNull; nullΠ; null∧; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯
         ; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax using ( Formula )
@@ -172,7 +172,7 @@ isL : S → hProp (ℓ-suc ℓ)
 isL x = ∥ Σ[ α ∶ S ] (IsOrd α × (x ∈ᵗ Lset α)) ∥♯ₚ[ ℓ ]
 
 nullIsL : (x : S) → isNull ℓ (isL x)
-nullIsL x = isNull∥∥♯ _
+nullIsL x = null∥∥♯ _
 
 isL-trans : Transitive isL
 isL-trans {x} {y} y∈x = rec♯ (isL y) (nullIsL y)

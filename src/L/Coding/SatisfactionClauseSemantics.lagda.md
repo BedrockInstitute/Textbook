@@ -34,22 +34,19 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; container )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; consAtL )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
 import L.Coding.Expressions {ℓ} Ωr as CodingExpressions
 open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; i12; i14; i16; i17; i19; sh
-  ; pr-out; pr-in; down; sndS; suc-out; suc-in
-  ; sndEx; sndAll; bothEx
-  ; sndEx-out; sndAll-in; bothEx-out; bothAll-in
-  ; fillSnd; fillBoth; useSnd; useBoth )
+  ( i12; i14; i16; i17; i19; pr-out; pr-in; down; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth )
 open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
 open import L.Coding.SatisfactionClauses {ℓ} Ωr
@@ -77,9 +74,6 @@ private
   rec∥ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy}
        → (X → ∥ Y ∥♯[ ℓ ]) → ∥ X ∥♯[ ℓ ] → ∥ Y ∥♯[ ℓ ]
   rec∥ f t = bind♯ t f
-
-  PathΩ : V♯ → V♯ → Ω♯ ℓ
-  PathΩ x y = Path♯ x y , nullPath x y
 ```
 
 ```agda

@@ -29,7 +29,7 @@ module L.Coding.FormulaRecovery {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; ∥_∥♯[_]; squash♯; isNull; isNull∥∥♯; ∣_∣♯; map♯; bind♯ )
+  using ( ⟨_⟩♯; ∥_∥♯[_]; squash♯; isNull; null∥∥♯; ∣_∣♯; map♯; bind♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -95,7 +95,7 @@ module Decode {K : Type ℓ} (f : K → V♯)
     Z r = P r , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → squash♯
 
     nullZ : (r : V♯) → isNull ℓ (Z r)
-    nullZ r Q d g j z q w = isNull∥∥♯ _ Q d (λ p → g p j z q w)
+    nullZ r Q d g j z q w = null∥∥♯ _ Q d (λ p → g p j z q w)
 
   recover : (n : ℕ) (x : S) → Wf n x → Coded f n x
   recover n x = ∈-induction Z nullZ go (rank (x .fst)) n x refl

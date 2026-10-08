@@ -34,7 +34,7 @@ open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj )
 open import V.Constructions {ℓ} Ωr using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; L≡ )
@@ -65,10 +65,6 @@ module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 ```
 
 ```agda
-private
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = recΩ (Path♯ u v , nullPath u v) f t
-
 isSetS : isSet S
 isSetS = ZFStructure.isSetS 𝒮ʟ
 
@@ -230,7 +226,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
            → Holds F (nn k) v → v .fst ≡ (it k) .fst
   corr-val F (z , (s , d)) 0    v h = z v h
   corr-val F (z , (s , d)) (suc k) v h =
-    recP (v .fst) ((it (suc k)) .fst) read
+    recPath (v .fst) ((it (suc k)) .fst) read
 
       (d (nn (suc k)) v (nn k) h (self∈sucV (# k)))
     where
@@ -242,7 +238,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
         (s (nn k) u (nn (suc k)) v hu h refl)))
 
   itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨ itFo ⟩♯ → v .fst ≡ (it k) .fst
-  itFo-val k v h = recP (v .fst) ((it k) .fst)
+  itFo-val k v h = recPath (v .fst) ((it k) .fst)
     (λ { (F , (hc , hv)) → corr-val F hc k v hv }) (itFo-out v (nn k) h)
 
   private
@@ -292,7 +288,7 @@ module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
   Fn-correct n = zeroC , (stepC , downC)
     where
     zeroC : Zero (Fn n)
-    zeroC v h = recP (v .fst) (a .fst)
+    zeroC v h = recPath (v .fst) (a .fst)
 
       (λ { (k , (_ , (ex , ev))) → ev ∙ cong (λ j → (it j) .fst) (sym (#-inj 0 k ex)) })
       (Fn-pair n (nn 0) v h)

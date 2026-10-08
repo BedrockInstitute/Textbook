@@ -30,7 +30,7 @@ module L.Axioms.Basic {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepHProp♯; glueSheaf; glueSheaf-β
-        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; isNull∥∥♯; module Connectives )
+        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∈̇_; _∨̇_; ⊤̇; ⊥̇; ∃̇∈ )
 open import FOL.ZFStructure
@@ -40,8 +40,7 @@ open import V.Hierarchy {ℓ}
   using ( V♯; sett; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; extensionalV; ∈-induction )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ωr
-  using ( ∅; ∅-empty; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl←; ⋃_; ⋃→; ⋃←
-        ; sucV; ∈sucV→; self∈sucV; sett-out )
+  using ( ∅; ∅-empty; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; self∈sucV; sett-out; pair-singleton )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Constructible {ℓ} Ωr
@@ -149,7 +148,7 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
              → ⟨ (DefC.ι m ∷ []) DefC.⊨ᵐ finDisj n g ⟩♯
              → Hits n g (⟪ Lset σ ⟫↪ m)
     sat→hits 0    g m bot = ⊥*-rec bot
-    sat→hits (suc n) g m = rec♯ (Hitsₚ (suc n) g (⟪ Lset σ ⟫↪ m)) (isNull∥∥♯ _)
+    sat→hits (suc n) g m = rec♯ (Hitsₚ (suc n) g (⟪ Lset σ ⟫↪ m)) (null∥∥♯ _)
       (⊎-rec (λ e → ∣ zero , sym e ∣♯)
              (λ sat → map♯ (λ t → suc (t .fst) , t .snd)
                          (sat→hits n (λ i → g (suc i)) m sat)))
@@ -215,8 +214,8 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 isL-directed : (x y : V♯) → ⟨ isL x ⟩ → ⟨ isL y ⟩
              → ∥ Σ[ σ ∶ V♯ ] (IsOrd σ × ((x ∈ᵗ Lset σ) × (y ∈ᵗ Lset σ))) ∥♯[ ℓ ]
 isL-directed x y px py =
-  rec♯ ∥ Bound ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
-    (λ p → rec♯ ∥ Bound ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (go p) py) px
+  rec♯ ∥ Bound ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    (λ p → rec♯ ∥ Bound ∥♯ₚ[ ℓ ] (null∥∥♯ _) (go p) py) px
   where
   Bound : Type (ℓ-suc ℓ)
   Bound = Σ[ σ ∶ V♯ ] (IsOrd σ × ((x ∈ᵗ Lset σ) × (y ∈ᵗ Lset σ)))
@@ -249,7 +248,7 @@ foundationL (v , p) = ∈-induction Z nullZ step v p
   Z : V♯ → hProp (ℓ-suc ℓ)
   Z u = ((q : ⟨ isL u ⟩) → WL.Acc♯ (u , q)) , isPropΠ λ _ → WL.isPropAcc♯
   nullZ : (u : V♯) → isNull ℓ (Z u)
-  nullZ u P d f q = WL.isNullAcc♯ (u , q) P d λ p → f p q
+  nullZ u P d f q = WL.nullAcc♯ (u , q) P d λ p → f p q
   step : (u : V♯) → ((y : V♯) → y ∈ᵗ u → ⟨ Z y ⟩) → ⟨ Z u ⟩
   step u IH q = WL.acc (λ yr y∈ → IH (yr .fst) y∈ (yr .snd))
 ```
@@ -311,16 +310,6 @@ hasEmptyL = realizeL _ ∅ʟ (λ x m → ⊥₀-rec (∅-empty (x .fst) m)) λ x
 ```
 
 ```agda
-private
-  pair-singleton : (a : V♯) → ⁅ a , a ⁆ ≡ ⁅ a ⁆s
-  pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
-    where
-    sub₁ : (z : V♯) → z ∈ᵗ ⁅ a , a ⁆ → z ∈ᵗ ⁅ a ⁆s
-    sub₁ z h = rec♯ ((z ∈ ⁅ a ⁆s) .fst) ((z ∈ ⁅ a ⁆s) .snd)
-      (⊎-rec singl← singl←) (pair→ h)
-    sub₂ : (z : V♯) → z ∈ᵗ ⁅ a ⁆s → z ∈ᵗ ⁅ a , a ⁆
-    sub₂ z h = pair← ∣ inl (singl→ h) ∣♯
-
 pair∈𝒟ₒ : (σ x y : V♯) → x ∈ᵗ Lset σ → y ∈ᵗ Lset σ
         → ⁅ x , y ⁆ ∈ᵗ 𝒟ₒ (Lset σ)
 pair∈𝒟ₒ σ x y x∈ y∈ = 𝒟ₒ-intro (Lset σ) ⁅ x , y ⁆ ∣ φ , defSet≡ ∣♯
@@ -396,7 +385,7 @@ module PairOf (a b : S) where
             , 𝒟ₒ→isL σ oσ ⁅ a .fst , b .fst ⁆ (pair∈𝒟ₒ σ (a .fst) (b .fst) fa∈ fb∈)
 
   build : ∥ SetOf Q ∥♯[ ℓ ]
-  build = rec♯ ∥ SetOf Q ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  build = rec♯ ∥ SetOf Q ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ t → ∣ mkPair (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd) ∣♯)
     (isL-directed (a .fst) (b .fst) (a .snd) (b .snd))
 ```
@@ -487,7 +476,7 @@ module UnionOf (a : S) where
       bwd t = ⋃← (map♯ (λ u → u .fst .fst , u .snd) t)
 
   build : ∥ SetOf Q ∥♯[ ℓ ]
-  build = rec♯ ∥ SetOf Q ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  build = rec♯ ∥ SetOf Q ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ t → ∣ mkUnion (t .fst) (t .snd .fst) (t .snd .snd) ∣♯) (a .snd)
 ```
 

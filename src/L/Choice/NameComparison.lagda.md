@@ -28,13 +28,13 @@ module L.Choice.NameComparison {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
 open import V.Constructions {ℓ} Ωr using ( ∅; ∅-empty; #_; ω; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #mono; #-inj′; module VCode )
@@ -46,8 +46,7 @@ open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
 open import L.Coding.Model {ℓ} Ωr using
   ( prAtL; prAtL-adequate; appAt; appAt-adequate; domAt; domAt-in; domAt-out
   ; domAt-intro; envOverAt )
-open import L.Coding.Expressions {ℓ} Ωr using
-  ( extAt; extAt-in-both; numL; sucAtL; sucAtL-adequate; consAtL )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in-both; numL; sucAtL; sucAtL-adequate; consAtL; sh2; sh3; sh4; sh5; sh6 )
 open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
 open import L.Coding.SatisfactionTable {ℓ} Ωr
   using ( slot; satTable; total; inSlot; entry-in )
@@ -83,19 +82,6 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```agda
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = rec♯ ((u ≡ v) , trunc u v) (λ P d g → sep P d u v g) f t
-
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
-
-  sh4 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
-  sh4 i = suc (suc (suc (suc i)))
-
-  sh5 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc n)))))
-  sh5 i = suc (suc (suc (suc (suc i))))
 ```
 
 ```agda
@@ -379,7 +365,7 @@ module _ {n : ℕ} (B x y : Fin n) (γ : Vec S n) where
                → ⟨ γ ⊨ satGraphAt B x y ⟩♯
                → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
   graphAt-only {m} ψ qx h =
-    recP ((lookup y γ) .fst) ((Sat Bs (mapFo (asConst Bs) ψ)) .fst) read (graphAt-out B x y γ h)
+    recPath ((lookup y γ) .fst) ((Sat Bs (mapFo (asConst Bs) ψ)) .fst) read (graphAt-out B x y γ h)
     where
     read : GraphWitAt B x y γ → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
     read (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12))))))))))) =
@@ -481,13 +467,6 @@ module _ {n : ℕ} (B C C₀ s a e d : Fin n) (γ : Vec S n) where
 </details>
 
 ```agda
-private
-  sh3 : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
-  sh3 i = suc (suc (suc i))
-
-  sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
-  sh6 i = suc (suc (suc (suc (suc (suc i)))))
-
 LexAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 LexAt P a e₁ e₂ =
   ∃̇∈ (var a) (
@@ -904,7 +883,7 @@ module Adequacy (A : V♯) (pA : ⟨ isL A ⟩) (w : SWO♯ ⟪ A ⟫) where
               (subst (λ z → pr (u .fst) (v .fst) ∈ᵗ z) qP hp))
           agrees : (j : Fin (arity t₁)) → toℕ j < toℕ ι → pr₁ j ≡ pr₂ j
           agrees j hj = ix-inj (pr₁ j) (pr₂ j)
-            (recP (ix (pr₁ j)) (ix (pr₂ j)) same
+            (recPath (ix (pr₁ j)) (ix (pr₂ j)) same
               (ag (numAt (toℕ j))
                 (subst (λ z → # (toℕ j) ∈ᵗ z) (sym qι) (#mono (toℕ j) (toℕ ι) hj))))
             where

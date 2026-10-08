@@ -44,6 +44,7 @@ import L.WellOrder.Base {ℓ} as WO
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; lt; eq; gt ) renaming ( Tri to Tri∙ )
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Graph )
 open import L.Coding.Model {ℓ} Ωr using ( appC; appC-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( i0; i1 )
 ```
 
 ```agda
@@ -52,14 +53,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
-```
-
-```agda
-private
-  i0 : ∀ {k} → Fin (suc k)
-  i0 = zero
-  i1 : ∀ {k} → Fin (suc (suc k))
-  i1 = suc i0
 ```
 
 <details open class="submodule-fold">

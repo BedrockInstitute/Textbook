@@ -29,7 +29,7 @@ module L.Coding.CodeDomainAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; isNull; isNull∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
+  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; isNull; null∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
         ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -44,16 +44,11 @@ open import L.Coding.Environment {ℓ} Ωr using ( env )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL-fst; sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate; container )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; tagAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; tagAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh )
 import L.Coding.Expressions {ℓ} Ωr as CodingExpressions
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( i0; i1; i2; i3; i4; i5; i6; i7; i8; sh
-  ; pr-out; pr-in; down; fstS; sndS; suc-out; suc-in
-  ; sndEx; sndAll; bothEx
-  ; sndEx-out; sndAll-in; bothEx-out; bothAll-in
-  ; fillSnd; fillBoth; useSnd; useBoth
-  ; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9
-  ; bigOr-in; bigOr-out )
+  ( pr-out; pr-in; down; fstS; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; bigOr-in; bigOr-out )
 open import L.Coding.EnvironmentTower {ℓ} Ωr using ( module Tower; nn )
 open import L.Coding.CodeDomain {ℓ} Ωr using
   ( isTm; keyUp; keyExpr; atomKeyExpr; bndKeyExpr
@@ -889,19 +884,19 @@ module _ (Wv Cv : V♯) where
 
 ```agda
   nullPayN : (n : ℕ) (ar r : V♯) → isNull ℓ (PayN n ar r , isPropPayN n ar r)
-  nullPayN 0 ar r = isNull∥∥♯ _
-  nullPayN 1 ar r = isNull∥∥♯ _
-  nullPayN 2 ar r = isNull∥∥♯ _
-  nullPayN 3 ar r = isNull∥∥♯ _
-  nullPayN 4 ar r = isNull∥∥♯ _
+  nullPayN 0 ar r = null∥∥♯ _
+  nullPayN 1 ar r = null∥∥♯ _
+  nullPayN 2 ar r = null∥∥♯ _
+  nullPayN 3 ar r = null∥∥♯ _
+  nullPayN 4 ar r = null∥∥♯ _
 ```
 
 ```agda
   nullPayN 5 ar r = λ P d f → sep P d r (# 0) f
   nullPayN 6 ar r = (pr (sucV ar) r ∈ Cv) .snd
   nullPayN 7 ar r = (pr (sucV ar) r ∈ Cv) .snd
-  nullPayN 8 ar r = isNull∥∥♯ _
-  nullPayN 9 ar r = isNull∥∥♯ _
+  nullPayN 8 ar r = null∥∥♯ _
+  nullPayN 9 ar r = null∥∥♯ _
   nullPayN (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc _)))))))))) ar r = null⊥ ℓ
 ```
 

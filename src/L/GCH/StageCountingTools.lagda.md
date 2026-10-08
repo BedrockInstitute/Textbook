@@ -49,7 +49,7 @@ open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
 open import L.Coding.Model {ℓ} Ωr
   using ( prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out
         ; domAt-intro; appAt; appAt-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL )
+open import L.Coding.Expressions {ℓ} Ωr using ( numL; i0; i1; i2; i5; i6 )
 open import L.Coding.Injection {ℓ} Ωr
   using ( injAt; injAt-in; injAt-out; module Small )
 open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
@@ -101,24 +101,6 @@ private
 ```agda
 nn : ℕ → S
 nn k = # k , numL k
-```
-
-```agda
-private
-  i0 : ∀ {k} → Fin (suc k)
-  i0 = zero
-  i1 : ∀ {k} → Fin (suc (suc k))
-  i1 = suc i0
-  i2 : ∀ {k} → Fin (suc (suc (suc k)))
-  i2 = suc i1
-  i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
-  i3 = suc i2
-  i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
-  i4 = suc i3
-  i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
-  i5 = suc i4
-  i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
-  i6 = suc i5
 ```
 
 ```agda
@@ -636,7 +618,7 @@ opaque
     Z n = WD.Acc♯ n , WD.isPropAcc♯
 
     nZ : (n : OT.Dom) → isNull ℓ (Z n)
-    nZ n = WD.isNullAcc♯ n
+    nZ n = WD.nullAcc♯ n
 
     step : (n : OT.Dom) → ((m : OT.Dom) → m <ω n → ⟨ Z m ⟩) → ⟨ Z n ⟩
     step n ih = WD.acc (λ n' k → ih n' (≺→< n' n k))

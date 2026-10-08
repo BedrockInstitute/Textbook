@@ -30,7 +30,7 @@ module V.Hierarchy {ℓ : Level} where
 open import Base.DoubleNegationSheaf
   using ( isDense; isNull; isSheaf; nullΠ; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯
-        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; isNull∥∥♯; rec♯; bind♯ )
+        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; null∥∥♯; rec♯; recΩ; bind♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 ```
@@ -62,7 +62,7 @@ private
 
 infix 5 _∈_
 _∈_ : V♯ → V♯ → Ω♯ ℓ
-A ∈ sett X ix = ∥ fiber ix A ∥♯ₚ[ ℓ ] , isNull∥∥♯ (fiber ix A)
+A ∈ sett X ix = ∥ fiber ix A ∥♯ₚ[ ℓ ] , null∥∥♯ (fiber ix A)
 A ∈ seteq X Y ix iy f g i =
   hProp♯≡ {A = A ∈ sett X ix} {B = A ∈ sett Y iy} (transfer f) (transfer g) i
 A ∈ glue P d h = glueHProp♯ P d (λ p → A ∈ h p)
@@ -78,6 +78,12 @@ Path♯ x y = (x ≡ y) , trunc x y
 
 nullPath : (x y : V♯) → isNull ℓ (Path♯ x y)
 nullPath x y P d f = sep P d x y f
+
+PathΩ : V♯ → V♯ → Ω♯ ℓ
+PathΩ x y = Path♯ x y , nullPath x y
+
+recPath : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
+recPath u v f t = recΩ (PathΩ u v) f t
 ```
 
 ```agda
@@ -163,7 +169,7 @@ foundationV = elimProp (λ x → W.isPropAcc♯) settCase glueCase
   where
   settCase : (X : Type ℓ) (ix : X → V♯) → ((a : X) → W.Acc♯ (ix a)) → W.Acc♯ (sett X ix)
   settCase X ix ih = W.acc λ y m →
-    rec♯ (W.Acc♯ y , W.isPropAcc♯) (W.isNullAcc♯ y) (λ u → subst W.Acc♯ (u .snd) (ih (u .fst))) m
+    rec♯ (W.Acc♯ y , W.isPropAcc♯) (W.nullAcc♯ y) (λ u → subst W.Acc♯ (u .snd) (ih (u .fst))) m
   glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
            → ((p : ⟨ P ⟩) → W.Acc♯ (h p)) → W.Acc♯ (glue P d h)
   glueCase P d h ih = W.acc λ y m → W.glue P d (λ p → W.access (ih p) y (m p))

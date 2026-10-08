@@ -30,7 +30,7 @@ module L.Hierarchy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯; ⟨_⟩♯; isSetHProp♯; hProp♯≡; sepHProp♯
-        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; glueSheaf; glueSheaf-β; sepSheaf
+        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; glueSheaf; glueSheaf-β; sepSheaf
         ; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
@@ -51,6 +51,7 @@ open import L.Coding.HierarchySequence {ℓ} Ωr
         ; ApproxAt; ApproxAt-dom; ApproxAt-value; ApproxAt-step; ApproxAt-in
         ; LsetGraphAt; LsetGraph-in; LsetGraph-out; GraphOf
         ; PairGraphAt; PairOf; PairGraph-in; PairGraph-out )
+open import L.Coding.Expressions {ℓ} Ωr using ( sh2 )
 ```
 
 ```agda
@@ -62,10 +63,6 @@ module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-
-private
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
 ```
 
 ```agda
@@ -269,7 +266,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 
 ```agda
 Recorded : V♯ → V♯ → Ω♯ ℓ
-Recorded B z = ∥ Σ[ c ∶ S ] ((c .fst ∈ᵗ B) × (z ≡ pr (c .fst) (Lset (c .fst)))) ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+Recorded B z = ∥ Σ[ c ∶ S ] ((c .fst ∈ᵗ B) × (z ≡ pr (c .fst) (Lset (c .fst)))) ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
 IsHier : V♯ → S → Type (ℓ-suc (ℓ-suc ℓ))
 IsHier B h = (z : S) → (z .fst ∈ h .fst) ≡ Recorded B (z .fst)

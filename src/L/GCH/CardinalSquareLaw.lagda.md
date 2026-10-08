@@ -29,7 +29,7 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; module Connectives; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -54,7 +54,7 @@ open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ωr using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ωr
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; sucAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5 )
 open import L.Coding.Injection {ℓ} Ωr using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL; IsCardinalL; _↪_ )
 open import L.InjectionComposition {ℓ} Ωr
@@ -122,7 +122,7 @@ opaque
     nA : (a : S) → isNull ℓ (A a)
     nA a = null∧ ℓ ((a .fst ∈ K .fst) .fst)
       ∥ Σ[ b ∶ S ] ((b .fst ∈ᵗ K .fst) × (e ≡ pr (a .fst) (b .fst))) ∥♯ₚ[ ℓ ]
-      ((a .fst ∈ K .fst) .snd) (isNull∥∥♯ _)
+      ((a .fst ∈ K .fst) .snd) (null∥∥♯ _)
 
     uA : (a a' : S) → ⟨ A a ⟩ → ⟨ A a' ⟩ → a ≡ a'
     uA a a' h h' = rec♯ ((a ≡ a') , isSetS a a') (nullPathL a a')
@@ -207,7 +207,7 @@ LtWit p q = Σ[ a ∶ S ] Σ[ b ∶ S ] Σ[ c ∶ S ] Σ[ d ∶ S ] Σ[ m ∶ S 
               × MaxIs m a b × MaxIs n c d × OrdIs m n a b c d )
 
 LtP : V♯ → V♯ → Ω♯ ℓ
-LtP p q = ∥ LtWit p q ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+LtP p q = ∥ LtWit p q ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
 Lt : V♯ → V♯ → Type (ℓ-suc ℓ)
 Lt p q = ⟨ LtP p q ⟩♯
@@ -215,18 +215,6 @@ Lt p q = ⟨ LtP p q ⟩♯
 private
   ↑6 : ∀ {k} → Fin k → Fin (suc (suc (suc (suc (suc (suc k))))))
   ↑6 i = suc (suc (suc (suc (suc (suc i)))))
-  i0 : ∀ {k} → Fin (suc k)
-  i0 = zero
-  i1 : ∀ {k} → Fin (suc (suc k))
-  i1 = suc zero
-  i2 : ∀ {k} → Fin (suc (suc (suc k)))
-  i2 = suc (suc zero)
-  i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
-  i3 = suc (suc (suc zero))
-  i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
-  i4 = suc (suc (suc (suc zero)))
-  i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
-  i5 = suc (suc (suc (suc (suc zero))))
 ```
 
 ```agda
@@ -269,9 +257,9 @@ opaque
 
   lt-out : ∀ {k} (p q : Fin k) (γ : Vec S k) → ⟨ γ ⊨ ltAt p q ⟩♯
          → Lt ((lookup p γ) .fst) ((lookup q γ) .fst)
-  lt-out p q γ = rec♯ G (isNull∥∥♯ _) (λ { (a , ha) → rec♯ G (isNull∥∥♯ _) (λ { (b , hb) →
-    rec♯ G (isNull∥∥♯ _) (λ { (c , hc) → rec♯ G (isNull∥∥♯ _) (λ { (d , hd) →
-    rec♯ G (isNull∥∥♯ _) (λ { (m , hm) → rec♯ G (isNull∥∥♯ _) (λ { (n , (hp , (hq , (hM , (hN , hO))))) →
+  lt-out p q γ = rec♯ G (null∥∥♯ _) (λ { (a , ha) → rec♯ G (null∥∥♯ _) (λ { (b , hb) →
+    rec♯ G (null∥∥♯ _) (λ { (c , hc) → rec♯ G (null∥∥♯ _) (λ { (d , hd) →
+    rec♯ G (null∥∥♯ _) (λ { (m , hm) → rec♯ G (null∥∥♯ _) (λ { (n , (hp , (hq , (hM , (hN , hO))))) →
       ∣ a , b , c , d , m , n
       , ( transport (atP p γ a b c d m n) hp
         , transport (atQ q γ a b c d m n) hq
@@ -357,7 +345,7 @@ module Order (κ : S) (oκ : IsOrd (κ .fst)) where
 
   max-in : (a' b' : ⟪ K ⟫) → MaxIs (upK (maxOrd a' b')) (upK a') (upK b')
   max-in a' b' = byCases ((↑ a' ∈ ↑ b') .fst)
-    ∥ MaxIs₀ (upK (maxOrd a' b')) (upK a') (upK b') ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    ∥ MaxIs₀ (upK (maxOrd a' b')) (upK a') (upK b') ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ h → ∣ inl (h , cong ↑ (O.max-lt a' b' h)) ∣♯)
     (λ nh → ∣ inr (nh , cong ↑ (O.max-nlt a' b' nh)) ∣♯)
 
@@ -365,11 +353,11 @@ module Order (κ : S) (oκ : IsOrd (κ .fst)) where
   code p = pr (↑ (p .fst)) (↑ (p .snd))
 
   lt→≺ : (p q : Pair) → Lt (code p) (code q) → ∥ p ≺ₚ q ∥♯[ ℓ ]
-  lt→≺ (a' , b') (c' , d') = rec♯ ∥ (a' , b') ≺ₚ (c' , d') ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) read
+  lt→≺ (a' , b') (c' , d') = rec♯ ∥ (a' , b') ≺ₚ (c' , d') ∥♯ₚ[ ℓ ] (null∥∥♯ _) read
     where
     read : LtWit (code (a' , b')) (code (c' , d')) → ∥ (a' , b') ≺ₚ (c' , d') ∥♯[ ℓ ]
     read (a , b , c , d , m , n , (ep , eq' , hM , hN , hO)) =
-      rec♯ ∥ (a' , b') ≺ₚ (c' , d') ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) outer hO
+      rec♯ ∥ (a' , b') ≺ₚ (c' , d') ∥♯ₚ[ ℓ ] (null∥∥♯ _) outer hO
       where
       ea : a .fst ≡ ↑ a'
       ea = sym (pr-inj ep .fst)
@@ -501,16 +489,16 @@ module Coll (κ : S) (oκ : IsOrd (κ .fst)) where
       Z t = ((n : OT.Dom) → φ n ≡ t → WD.Acc♯ n) , isPropΠ λ _ → isPropΠ λ _ → WD.isPropAcc♯
 
       nZ : (t : Pair) → isNull ℓ (Z t)
-      nZ t P' d g n e = WD.isNullAcc♯ n P' d λ p → g p n e
+      nZ t P' d g n e = WD.nullAcc♯ n P' d λ p → g p n e
 
       step : (t : Pair) → ((s : Pair) → s ≺ₚ t → ⟨ Z s ⟩) → ⟨ Z t ⟩
-      step t ih n e = WD.acc λ n' k → rec♯ (WD.Acc♯ n' , WD.isPropAcc♯) (WD.isNullAcc♯ n')
+      step t ih n e = WD.acc λ n' k → rec♯ (WD.Acc♯ n' , WD.isPropAcc♯) (WD.nullAcc♯ n')
         (λ k' → ih (φ n') (subst (φ n' ≺ₚ_) e k') n' refl) (≺-fwd n' n k)
 
   opaque
     ≺-trans : {a b c : OT.Dom} → a OT.≺ b → b OT.≺ c → a OT.≺ c
     ≺-trans {a} {b} {c} k k' = bwd♯ a c
-      (rec♯ ∥ φ a ≺ₚ φ c ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+      (rec♯ ∥ φ a ≺ₚ φ c ∥♯ₚ[ ℓ ] (null∥∥♯ _)
         (λ x → map♯ (λ y → SQ.trans≺ K oκ (φ a) (φ b) (φ c) x y) (≺-fwd b c k'))
         (≺-fwd a b k))
 
@@ -663,8 +651,8 @@ module ProdMap (a b F : S)
 
     mapFo-out : (q p : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯
               → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] Σ[ x' ∶ S ] Σ[ y' ∶ S ] Chain q p x y x' y' ∥♯[ ℓ ]
-    mapFo-out q p = rec♯ G (isNull∥∥♯ _) (λ { (x , hx) → rec♯ G (isNull∥∥♯ _) (λ { (y , hy) →
-      rec♯ G (isNull∥∥♯ _) (λ { (x' , hx') → map♯ (λ { (y' , (h1 , (h2 , (h3 , h4)))) →
+    mapFo-out q p = rec♯ G (null∥∥♯ _) (λ { (x , hx) → rec♯ G (null∥∥♯ _) (λ { (y , hy) →
+      rec♯ G (null∥∥♯ _) (λ { (x' , hx') → map♯ (λ { (y' , (h1 , (h2 , (h3 , h4)))) →
         x , y , x' , y'
         , ( transport (at1 q p x y x' y') h1 , transport (at2 q p x y x' y') h2
           , transport (at3 q p x y x' y') h3 , transport (at4 q p x y x' y') h4 ) })
@@ -751,7 +739,7 @@ module ProdMap (a b F : S)
 
 ```agda
 prod-inj : (a b : S) → InjL a b → InjL (prodL a) (prodL b)
-prod-inj a b = rec♯ ∥ Σ[ F ∶ S ] InjCode F (prodL a) (prodL b) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+prod-inj a b = rec♯ ∥ Σ[ F ∶ S ] InjCode F (prodL a) (prodL b) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
   (λ { (F , sv , dm , ij , ran) → ProdMap.injL a b F sv dm ij ran })
 ```
 
@@ -803,7 +791,7 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
       sa y x = cong ⟨_⟩♯ (sucAtL-adequate (suc zero) zero (y ∷ x ∷ []))
 
     graph-out : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → ∥ Wit₀ y x ∥♯[ ℓ ]
-    graph-out y x = rec♯ ∥ Wit₀ y x ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    graph-out y x = rec♯ ∥ Wit₀ y x ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ { (inl (k , e)) → ∣ inl (k , transport (sa y x) e) ∣♯
          ; (inr h) → map♯ (λ { (inl (n , (k , e))) →
                                   inr (inl ((λ hx → lower (n hx)) , k , e))
@@ -840,7 +828,7 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
       go (inr (inr (_ , e)))     (inr (inr (_ , e')))     = L≡ (e ∙ sym e')
 
     exists : (x : S) → Mem x → ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯[ ℓ ]
-    exists x h = byCases ((x .fst ∈ ω) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    exists x h = byCases ((x .fst ∈ ω) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ k → ∣ sucʟ x , in-fin (sucʟ x) x k (sucʟ-fst x) ∣♯)
       (λ n → map♯ (⊎-rec (λ k → x , in-mid x x n k refl) (λ q → ∅ʟ , in-top ∅ʟ x q refl))
          (∈sucV→ (subst (x .fst ∈ᵗ_) (sucʟ-fst mL) h)))
@@ -975,7 +963,7 @@ module Step (a : V♯) (ih : (a' : V♯) → a' ∈ᵗ a → Goal a')
 
   prod-into : (γ : S) → IsOrd (γ .fst) → γ .fst ∈ᵗ a
             → (γ .fst ∈ᵗ ω → ⊥₀) → InjL (prodL γ) γ
-  prod-into γ oγ γ∈a γ∉ω = rec♯ ∥ Σ[ F ∶ S ] InjCode F (prodL γ) γ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  prod-into γ oγ γ∈a γ∉ω = rec♯ ∥ Σ[ F ∶ S ] InjCode F (prodL γ) γ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     build (cardOf γ oγ)
     where
     build : Σ[ μ ∶ S ]
@@ -1192,7 +1180,7 @@ private
     isPropInjL (prodL (a , la)) (a , la)
 
   nullGoal : (a : V♯) → isNull ℓ (GoalP a)
-  nullGoal a P d f la oa ca n = isNull∥∥♯ _ P d (λ p → f p la oa ca n)
+  nullGoal a P d f la oa ca n = null∥∥♯ _ P d (λ p → f p la oa ca n)
 
 pair-law : (κ : S) → IsOrd (κ .fst) → IsCardinalL κ → (κ .fst ∈ᵗ ω → ⊥₀)
          → InjL (prodL κ) κ

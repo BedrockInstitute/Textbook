@@ -29,7 +29,7 @@ module V.Presentation {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf using ( isDense; isSheaf; ∣_∣♯; rec♯; isNull; map♯; ∥_∥♯[_] )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( module Classical; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; extensionality )
@@ -100,18 +100,9 @@ module _ (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯) where
 </details>
 
 ```agda
+open Encoding Ωr
+
 private
-  Ω : Type ℓ
-  Ω = Ωr .fst
-
-  code : hProp (ℓ-suc ℓ) → Ω
-  code = equivFun (Ωr .snd)
-
-  isSetΩ : isSet Ω
-  isSetΩ = isOfHLevelRespectEquiv 2 (Ωr .snd) isSetHProp
-
-  code-inj : (Q R : hProp (ℓ-suc ℓ)) → code Q ≡ code R → ⟨ Q ⟩ → ⟨ R ⟩
-  code-inj Q R q = subst ⟨_⟩ (invEq (congEquiv (Ωr .snd)) q)
 
   rsz : Resizing (ℓ-suc ℓ) ℓ
   rsz = ΩResizing→Resizing Ωr

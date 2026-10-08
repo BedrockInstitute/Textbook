@@ -28,7 +28,7 @@ module L.CantorBernstein {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) wher
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.CantorBernstein {ℓ} Ωr using ( module MutualInj )
@@ -61,8 +61,8 @@ Bijection a b = Σ[ h ∶ (⟪ a .fst ⟫ → ⟪ b .fst ⟫) ]
 
 mutual-inj→bijection : (a b : S) → InjL a b → InjL b a → ∥ Bijection a b ∥♯[ ℓ ]
 mutual-inj→bijection a b fwd bwd =
-  rec♯ ∥ Bijection a b ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
-    (λ u → rec♯ ∥ Bijection a b ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  rec♯ ∥ Bijection a b ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    (λ u → rec♯ ∥ Bijection a b ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ v → ∣ MutualInjL.mutual→bijection a b u v ∣♯) bwd)
     fwd
 ```

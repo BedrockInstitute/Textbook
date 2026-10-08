@@ -29,7 +29,8 @@ module L.CardinalAbove {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( module Encoding )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality )
@@ -100,16 +101,16 @@ module Sep (a : V♯) (β : V♯) (oβ : IsOrd β) where
   ϕ x = ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯ₚ[ ℓ ]
 
   θ : V♯
-  θ = separate β ϕ (λ _ → isNull∥∥♯ _)
+  θ = separate β ϕ (λ _ → null∥∥♯ _)
 
   θ-in : (x : V♯) → x ∈ᵗ β → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ] → x ∈ᵗ θ
-  θ-in x x∈β h = separate← β ϕ (λ _ → isNull∥∥♯ _) x∈β h
+  θ-in x x∈β h = separate← β ϕ (λ _ → null∥∥♯ _) x∈β h
 
   θ⊆β : (x : V♯) → x ∈ᵗ θ → x ∈ᵗ β
-  θ⊆β x x∈θ = separate→ β ϕ (λ _ → isNull∥∥♯ _) x∈θ .fst
+  θ⊆β x x∈θ = separate→ β ϕ (λ _ → null∥∥♯ _) x∈θ .fst
 
   θ-inj : (x : V♯) → x ∈ᵗ θ → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ]
-  θ-inj x x∈θ = separate→ β ϕ (λ _ → isNull∥∥♯ _) x∈θ .snd
+  θ-inj x x∈θ = separate→ β ϕ (λ _ → null∥∥♯ _) x∈θ .snd
 
   θ-ord : IsOrd θ
   θ-ord = trans , (λ x x∈θ → oβ .snd x (θ⊆β x x∈θ))
@@ -191,25 +192,7 @@ opaque
   fromSmall : (X : hProp (ℓ-suc ℓ)) → ⟨ small X ⟩ → ⟨ X ⟩
   fromSmall X = invEq (smallEquiv X)
 
-private
-
-  Ω : Type ℓ
-  Ω = Ωr .fst
-
-  code : hProp (ℓ-suc ℓ) → Ω
-  code = equivFun (Ωr .snd)
-
-  isSetΩ : isSet Ω
-  isSetΩ = isOfHLevelRespectEquiv 2 (Ωr .snd) isSetHProp
-
-  decode : Ω → hProp ℓ
-  decode c = (code ⊤ ≡ c) , isSetΩ _ _
-
-  decode-code→ : (Q : hProp (ℓ-suc ℓ)) → ⟨ decode (code Q) ⟩ → ⟨ Q ⟩
-  decode-code→ Q q = subst ⟨_⟩ (invEq (congEquiv (Ωr .snd)) q) tt*
-
-  decode-code← : (Q : hProp (ℓ-suc ℓ)) → ⟨ Q ⟩ → ⟨ decode (code Q) ⟩
-  decode-code← Q x = cong code (⇔toPath (λ _ → x) (λ _ → tt*))
+open Encoding Ωr
 ```
 
 <details open class="submodule-fold">
@@ -388,7 +371,7 @@ module Hartogs (a : V♯) where
         Z v = ((m : ⟪ μ ⟫) → ⟪ μ ⟫↪ m ≡ v → WR.Acc♯ (F m))
             , isPropΠ λ _ → isPropΠ λ _ → WR.isPropAcc♯
         nZ : (v : V♯) → _
-        nZ v P d g m e = WR.isNullAcc♯ (F m) P d λ p → g p m e
+        nZ v P d g m e = WR.nullAcc♯ (F m) P d λ p → g p m e
         step : (v : V♯) → ((u : V♯) → u ∈ᵗ v → ⟨ Z u ⟩) → ⟨ Z v ⟩
         step v ih m e = WR.acc λ r rr →
           subst WR.Acc♯ (p r rr .snd)

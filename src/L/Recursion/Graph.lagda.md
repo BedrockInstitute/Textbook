@@ -29,7 +29,7 @@ module L.Recursion.Graph {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) wher
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; sepSheaf )
+  using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; sepSheaf )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
@@ -159,7 +159,7 @@ module Graph (R₀ : Recursion) where
   F-out : (p : V♯) → p ∈ᵗ F .fst
         → ∥ Σ[ x ∶ S ] Σ[ m ∶ Mem x ] (p ≡ pr (x .fst) ((fn x m) .fst)) ∥♯[ ℓ ]
   F-out p h = rec♯ ∥ Σ[ x ∶ S ] Σ[ m ∶ Mem x ] (p ≡ pr (x .fst) ((fn x m) .fst)) ∥♯ₚ[ ℓ ]
-    (isNull∥∥♯ _) step (T.table-out pS h)
+    (null∥∥♯ _) step (T.table-out pS h)
     where
     pS : S
     pS = p , isL-trans {x = F .fst} {y = p} h (F .snd)

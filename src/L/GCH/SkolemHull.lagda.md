@@ -29,7 +29,7 @@ module L.GCH.SkolemHull {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯
+  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
@@ -132,7 +132,7 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
     existsWants : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k)
                 → ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯[ ℓ ]
     existsWants k ψ vs =
-      byCases ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+      byCases ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
         (λ w → ∣ LW.leastOf (Pred k ψ vs) w .fst
                , ((λ _ → LW.leastOf (Pred k ψ vs) w .snd) , (λ n → ⊥₀-rec (n w))) ∣♯)
         (λ n → ∣ junk , ((λ w → ⊥₀-rec (n w)) , (λ _ → refl)) ∣♯)
@@ -922,7 +922,7 @@ module HullExt (α : S) (ordα : IsOrd α)
   Different x y z = ((z ∈ᵗ x) × (z ∈ᵗ y → ⊥₀)) ⊎ ((z ∈ᵗ y) × (z ∈ᵗ x → ⊥₀))
 
   different : (x y : S) → (x ≡ y → ⊥₀) → ∥ Σ[ z ∶ S ] Different x y z ∥♯[ ℓ ]
-  different x y nxy = null→stable ∥ Σ[ z ∶ S ] Different x y z ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) λ np →
+  different x y nxy = null→stable ∥ Σ[ z ∶ S ] Different x y z ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ np →
     nxy (extensionality x y (fwd np) (bwd np))
     where
     fwd : (∥ Σ[ z ∶ S ] Different x y z ∥♯[ ℓ ] → ⊥₀) → (z : S) → z ∈ᵗ x → z ∈ᵗ y

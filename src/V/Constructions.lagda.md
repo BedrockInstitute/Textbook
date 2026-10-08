@@ -28,8 +28,8 @@ module V.Constructions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
+open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
+open import Base.InternalClassical using ( module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
@@ -88,6 +88,14 @@ pair← {a} {b} {z} = map♯ back
   back : (z ≡ a) ⊎ (z ≡ b) → fiber (⊎-rec (λ _ → a) (λ _ → b)) z
   back (inl p) = inl tt* , sym p
   back (inr p) = inr tt* , sym p
+
+pair-singleton : (a : V♯) → ⁅ a , a ⁆ ≡ ⁅ a ⁆s
+pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
+  where
+  sub₁ : (z : V♯) → z ∈ᵗ ⁅ a , a ⁆ → z ∈ᵗ ⁅ a ⁆s
+  sub₁ z h = recΩ (z ∈ ⁅ a ⁆s) (⊎-rec singl← singl←) (pair→ h)
+  sub₂ : (z : V♯) → z ∈ᵗ ⁅ a ⁆s → z ∈ᵗ ⁅ a , a ⁆
+  sub₂ z h = pair← ∣ inl (singl→ h) ∣♯
 ```
 
 ```agda
@@ -206,24 +214,7 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
 </details>
 
 ```agda
-private
-  Ω : Type ℓ
-  Ω = Ωr .fst
-
-  code : hProp (ℓ-suc ℓ) → Ω
-  code = equivFun (Ωr .snd)
-
-  isSetΩ : isSet Ω
-  isSetΩ = isOfHLevelRespectEquiv 2 (Ωr .snd) isSetHProp
-
-  decode : Ω → hProp ℓ
-  decode c = (code ⊤ ≡ c) , isSetΩ _ _
-
-  decode-code→ : (Q : hProp (ℓ-suc ℓ)) → ⟨ decode (code Q) ⟩ → ⟨ Q ⟩
-  decode-code→ Q q = subst ⟨_⟩ (invEq (congEquiv (Ωr .snd)) q) tt*
-
-  decode-code← : (Q : hProp (ℓ-suc ℓ)) → ⟨ Q ⟩ → ⟨ decode (code Q) ⟩
-  decode-code← Q x = cong code (⇔toPath (λ _ → x) (λ _ → tt*))
+open Encoding Ωr
 ```
 
 ```agda

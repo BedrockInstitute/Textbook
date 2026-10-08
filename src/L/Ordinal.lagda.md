@@ -29,7 +29,7 @@ module L.Ordinal {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl )
 open import V.Constructions {ℓ} Ωr
@@ -143,7 +143,7 @@ numeral-mem (suc k) y y∈ = rec♯ ((y ∈ˢ ω) .fst) ((y ∈ˢ ω) .snd)
 ∈#-elim : (n : ℕ) (z : S) → z ∈ᵗ (# n)
         → ∥ Σ[ m ∶ ℕ ] ((m < n) × (z ≡ # m)) ∥♯[ ℓ ]
 ∈#-elim 0       z h = ⊥₀-rec (∅-empty z h)
-∈#-elim (suc n) z h = rec♯ ∥ Σ[ m ∶ ℕ ] ((m < suc n) × (z ≡ # m)) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+∈#-elim (suc n) z h = rec♯ ∥ Σ[ m ∶ ℕ ] ((m < suc n) × (z ≡ # m)) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
   (⊎-rec (λ z∈#n → map♯ (λ t → t .fst , ≤-suc (t .snd .fst) , t .snd .snd) (∈#-elim n z z∈#n))
          (λ e → ∣ n , (0 , refl) , e ∣♯))
   (∈sucV→ h)

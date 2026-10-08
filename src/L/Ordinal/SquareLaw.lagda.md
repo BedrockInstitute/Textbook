@@ -106,7 +106,7 @@ module Lexicographic {ℓx ℓy : Level} {X : Type ℓx} {Y : Type ℓy} (u : SW
 
     stepA : (a : X) → ((b : X) → b U.<∙ a → ⟨ Z b ⟩) → ⟨ Z a ⟩
     stepA a ihA = Sheafified.induction _<ᵥ_ ℓ wfv
-      (λ x → W.Acc♯ (a , x) , W.isPropAcc♯) (λ x → W.isNullAcc♯ (a , x)) stepX
+      (λ x → W.Acc♯ (a , x) , W.isPropAcc♯) (λ x → W.nullAcc♯ (a , x)) stepX
       where
       below : (x : Y) → ((y : Y) → y <ᵥ x → W.Acc♯ (a , y))
             → (q : X × Y) → q ≺× (a , x) → W.Acc♯ q
@@ -118,7 +118,7 @@ module Lexicographic {ℓx ℓy : Level} {X : Type ℓx} {Y : Type ℓy} (u : SW
 
   prodWF : W.WellFounded♯
   prodWF (a , x) = Sheafified.induction U._<∙_ ℓ U.wf∙ Z
-    (λ a P d f x → W.isNullAcc♯ (a , x) P d λ p → f p x) stepA a x
+    (λ a P d f x → W.nullAcc♯ (a , x) P d λ p → f p x) stepA a x
 ```
 
 </div>
@@ -161,7 +161,7 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
     Z : V♯ → hProp _
     Z v = ((n : ⟪ α ⟫) → ⟪ α ⟫↪ n ≡ v → W₁.Acc♯ n) , isPropΠ λ _ → isPropΠ λ _ → W₁.isPropAcc♯
     nZ : (v : V♯) → _
-    nZ v P d f n e = W₁.isNullAcc♯ n P d λ p → f p n e
+    nZ v P d f n e = W₁.nullAcc♯ n P d λ p → f p n e
     step : (v : V♯) → ((w : V♯) → w ∈ᵗ v → ⟨ Z w ⟩) → ⟨ Z v ⟩
     step v ih n e = W₁.acc λ k k≺n → ih (⟪ α ⟫↪ k) (subst (⟪ α ⟫↪ k ∈ᵗ_) e k≺n) k refl
 
@@ -317,7 +317,7 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
     Z : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫) → hProp _
     Z t = ((q : Pair) → f q ≡ t → W≺.Acc♯ q) , isPropΠ λ _ → isPropΠ λ _ → W≺.isPropAcc♯
     nZ : (t : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → _
-    nZ t P d g q e = W≺.isNullAcc♯ q P d λ p → g p q e
+    nZ t P d g q e = W≺.nullAcc♯ q P d λ p → g p q e
     step : (t : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → ((s : _) → s ≺³ t → ⟨ Z s ⟩) → ⟨ Z t ⟩
     step t ih q e = W≺.acc λ q' r → ih (f q') (subst (f q' ≺³_) e (subrel {q'} {q} r)) q' refl
 ```

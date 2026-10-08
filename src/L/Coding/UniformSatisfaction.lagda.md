@@ -28,13 +28,13 @@ module L.Coding.UniformSatisfaction {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; recΩ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
@@ -63,12 +63,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-private
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = recΩ (Path♯ u v , nullPath u v) f t
 ```
 
 <details open class="submodule-fold">
@@ -175,7 +169,7 @@ module _ (A B : S) where
     unique : ∀ {n} (ψ : Formula ⟪ B .fst ⟫ n) (x : S) → x .fst ≡ (keyʟ (toB ψ)) .fst
            → (y : S) → ⟨ (y ∷ x ∷ []) ⊨ satGraph B ⟩♯ → y ≡ Sat B (toB ψ)
     unique {n} ψ x k y hy = Σ≡Prop (λ v → (isL v) .snd)
-      (recP (y .fst) ((Sat B (toB ψ)) .fst)
+      (recPath (y .fst) ((Sat B (toB ψ)) .fst)
         (λ { (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12))))))))))) →
           SatSoundC.pinned Ti Bi Ci Ei NN (ev ν E C T b (y ∷ x ∷ [])) B eb tg hE hc h12
             ψ (subst (λ u → u ∈ᵗ C .fst) (k ∙ sym (keyBridge' B ψ))

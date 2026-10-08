@@ -59,6 +59,49 @@ module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
+```agda
+i0 : ∀ {k} → Fin (suc k)
+i0 = zero
+i1 : ∀ {k} → Fin (suc (suc k))
+i1 = suc i0
+i2 : ∀ {k} → Fin (suc (suc (suc k)))
+i2 = suc i1
+i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
+i3 = suc i2
+i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
+i4 = suc i3
+i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
+i5 = suc i4
+i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
+i6 = suc i5
+i7 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc k))))))))
+i7 = suc i6
+
+sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
+sh2 i = suc (suc i)
+sh3 : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
+sh3 i = suc (suc (suc i))
+sh4 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
+sh4 i = suc (suc (suc (suc i)))
+sh5 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc n)))))
+sh5 i = suc (suc (suc (suc (suc i))))
+sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
+sh6 i = suc (suc (suc (suc (suc (suc i)))))
+
+sh : ∀ {m} (k : ℕ) → Fin m → Fin (k + m)
+sh 0 i = i
+sh (suc k) i = suc (sh k i)
+
+i8 : ∀ {j} → Fin (9 + j)
+i8 = suc i7
+i9 : ∀ {j} → Fin (10 + j)
+i9 = suc i8
+i10 : ∀ {j} → Fin (11 + j)
+i10 = suc i9
+i11 : ∀ {j} → Fin (12 + j)
+i11 = suc i10
+```
+
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
@@ -283,6 +326,18 @@ sucAtL-adequate i j γ =
 ```agda
 numL : (k : ℕ) → InL (# k)
 numL k = subst (λ w → ⟨ isL w ⟩) (numeralL-fst k) (numeralL k .snd)
+
+numS : ℕ → S
+numS k = # k , numL k
+
+numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
+numS-fst k = refl
+
+memS : (A : S) (z : V♯) → z ∈ᵗ A .fst → S
+memS A z h = z , isL-trans h (A .snd)
+
+memS-fst : (A : S) (z : V♯) (h : z ∈ᵗ A .fst) → (memS A z h) .fst ≡ z
+memS-fst A z h = refl
 
 private
   bddSgl0 : ∀ {n} (k : Fin n) → BoundedFo InL (sgl0At k)

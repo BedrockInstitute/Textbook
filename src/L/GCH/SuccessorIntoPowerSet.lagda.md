@@ -29,7 +29,7 @@ module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
+  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -266,7 +266,7 @@ module Build (zf : ModelL.isZFModel) (κ δ : S) (sc : SuccCardL δ κ)
   Readₚ a b = ∥ Σ[ x ∶ S ] Σ[ y ∶ S ]
                 ( a .fst ∈ᵗ P .fst × b .fst ∈ᵗ P .fst
                 × Holds G a x × Holds G b y × x .fst ∈ᵗ y .fst ) ∥♯ₚ[ ℓ ]
-            , isNull∥∥♯ _
+            , null∥∥♯ _
 
   Read : S → S → Type (ℓ-suc ℓ)
   Read a b = ⟨ Readₚ a b ⟩♯
@@ -415,7 +415,7 @@ module Build (zf : ModelL.isZFModel) (κ δ : S) (sc : SuccCardL δ κ)
           , isPropΠ λ _ → isPropΠ λ _ → WD.isPropAcc♯
 
       nZ : (u : V♯) → isNull ℓ (Z u)
-      nZ u Q d g b' e = WD.isNullAcc♯ b' Q d λ p → g p b' e
+      nZ u Q d g b' e = WD.nullAcc♯ b' Q d λ p → g p b' e
 
       step : (u : V♯) → ((w : V♯) → w ∈ᵗ u → ⟨ Z w ⟩) → ⟨ Z u ⟩
       step u ih b' e = WD.acc λ a k →

@@ -29,7 +29,7 @@ module L.Choice.StageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯
+  using ( isNull; null⊥; Ω♯; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
         ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -122,10 +122,10 @@ module _ {A : Type (ℓ-suc ℓ)} (R : A → A → Ω♯ ℓ) where
 
   nullIsSWO : isNull ℓ (IsSWO , isPropIsSWO)
   nullIsSWO P d f =
-      (λ a b → isNull∥∥♯ _ P d λ p → f p .fst a b)
+      (λ a b → null∥∥♯ _ P d λ p → f p .fst a b)
     , (λ a h → d λ p → f p .snd .fst a h)
     , (λ a b c h k → R a c .snd P d λ p → f p .snd .snd .fst a b c h k)
-    , (λ a → Sheafified.isNullAcc♯ _<_ ℓ a P d λ p → f p .snd .snd .snd a)
+    , (λ a → Sheafified.nullAcc♯ _<_ ℓ a P d λ p → f p .snd .snd .snd a)
 
   toSWO : IsSWO → SWO♯ A
   toSWO o = record
@@ -201,7 +201,7 @@ module _ {ℓb ℓc : Level} (B : Type ℓb) (C : Type ℓc) (w : SWO♯ C)
       Z : C → hProp _
       Z c = ((v : B) → f v ≡ c → WB.Acc♯ v) , isPropΠ λ _ → isPropΠ λ _ → WB.isPropAcc♯
       nZ : (c : C) → isNull ℓ (Z c)
-      nZ c P d g v e = WB.isNullAcc♯ v P d λ p → g p v e
+      nZ c P d g v e = WB.nullAcc♯ v P d λ p → g p v e
       step : (c : C) → ((c' : C) → c' <ᶜ c → ⟨ Z c' ⟩) → ⟨ Z c ⟩
       step c ih v e = WB.acc λ v' h → ih (f v') (subst (f v' <ᶜ_) e h) v' refl
 
@@ -266,7 +266,7 @@ module _ (δ : S) (w : SWO♯ ⟪ Lset δ ⟫) where
                    (IsLeastName t₁ (a .fst) × IsLeastName t₂ (b .fst) × (t₁ NM.≺ₙ t₂))
 
     R : New δ → New δ → Ω♯ ℓ
-    R a b = ∥ ByName a b ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+    R a b = ∥ ByName a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
     sameNew : (a b : New δ) (t₁ t₂ : NM.Name) → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
             → t₁ ≡ t₂ → a ≡ b
@@ -301,17 +301,17 @@ module _ (δ : S) (w : SWO♯ ⟪ Lset δ ⟫) where
     module WR = Sheafified (λ a b → ⟨ R a b ⟩♯) ℓ
 
     wf : WR.WellFounded♯
-    wf a = rec♯ (WR.Acc♯ a , WR.isPropAcc♯) (WR.isNullAcc♯ a)
+    wf a = rec♯ (WR.Acc♯ a , WR.isPropAcc♯) (WR.nullAcc♯ a)
       (λ s → Sheafified.induction NM._≺ₙ_ ℓ NM.≺ₙ-wf Z nZ step (s .fst) a (s .snd)) (leastNameOf a)
       where
       Z : NM.Name → hProp (ℓ-suc ℓ)
       Z t = ((c : New δ) → IsLeastName t (c .fst) → WR.Acc♯ c)
           , isPropΠ λ _ → isPropΠ λ _ → WR.isPropAcc♯
       nZ : (t : NM.Name) → isNull ℓ (Z t)
-      nZ t P d f c h = WR.isNullAcc♯ c P d λ p → f p c h
+      nZ t P d f c h = WR.nullAcc♯ c P d λ p → f p c h
       step : (t : NM.Name) → ((t' : NM.Name) → t' NM.≺ₙ t → ⟨ Z t' ⟩) → ⟨ Z t ⟩
-      step t ih c hc = WR.acc λ b r → rec♯ (WR.Acc♯ b , WR.isPropAcc♯) (WR.isNullAcc♯ b)
-        (λ u → uniq (WR.Acc♯ b , WR.isPropAcc♯) (WR.isNullAcc♯ b) (c .fst) (u .snd .fst) t (u .snd .snd .snd .fst) hc
+      step t ih c hc = WR.acc λ b r → rec♯ (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b)
+        (λ u → uniq (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b) (c .fst) (u .snd .fst) t (u .snd .snd .snd .fst) hc
                  λ e → ih (u .fst) (subst (u .fst NM.≺ₙ_) e (u .snd .snd .snd .snd)) b (u .snd .snd .fst))
         r
 
@@ -329,9 +329,9 @@ module _ (δ : S) (w : SWO♯ ⟪ Lset δ ⟫) where
     stepAt-read : (a b : New δ) (t₁ t₂ : NM.Name)
                 → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
                 → ⟨ stepAt .fst a b ⟩♯ → ∥ t₁ NM.≺ₙ t₂ ∥♯[ ℓ ]
-    stepAt-read a b t₁ t₂ h₁ h₂ = rec♯ ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) λ u →
-      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (a .fst) (u .fst) t₁ (u .snd .snd .fst) h₁ λ e₁ →
-      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (b .fst) (u .snd .fst) t₂ (u .snd .snd .snd .fst) h₂ λ e₂ →
+    stepAt-read a b t₁ t₂ h₁ h₂ = rec♯ ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ u →
+      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (a .fst) (u .fst) t₁ (u .snd .snd .fst) h₁ λ e₁ →
+      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (b .fst) (u .snd .fst) t₂ (u .snd .snd .snd .fst) h₂ λ e₂ →
       ∣ subst2 NM._≺ₙ_ e₁ e₂ (u .snd .snd .snd .snd) ∣♯
 ```
 
@@ -386,7 +386,7 @@ module Family (γ : S)
   Before a b = (bornAt a .fst ∈ᵗ bornAt b .fst) ⊎ ((bornAt b .fst ≡ bornAt a .fst) × UnderAt (bornAt a) a b)
 
   famRel : Member → Member → Ω♯ ℓ
-  famRel a b = ∥ Before a b ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  famRel a b = ∥ Before a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
   private
     _≺_ : Member → Member → Type (ℓ-suc ℓ)
@@ -458,7 +458,7 @@ module Family (γ : S)
       Motive δ = ((i : δ ∈ᵗ γ) (b : Member) → bornAt b ≡ (δ , i) → WF.Acc♯ b)
                , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WF.isPropAcc♯
       nMotive : (δ : S) → isNull ℓ (Motive δ)
-      nMotive δ P d f i b q = WF.isNullAcc♯ b P d λ p → f p i b q
+      nMotive δ P d f i b q = WF.nullAcc♯ b P d λ p → f p i b q
       outer : (δ : S) → ((z : S) → z ∈ᵗ δ → ⟨ Motive z ⟩) → ⟨ Motive δ ⟩
       outer δ ih i b q = inside (b .fst , hb) b q refl
         where
@@ -471,9 +471,9 @@ module Family (γ : S)
         Z u = ((c : Member) → bornAt c ≡ d → c .fst ≡ u .fst → WF.Acc♯ c)
             , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WF.isPropAcc♯
         nZ : (u : New δ) → isNull ℓ (Z u)
-        nZ u P dn f c qc e = WF.isNullAcc♯ c P dn λ p → f p c qc e
+        nZ u P dn f c qc e = WF.nullAcc♯ c P dn λ p → f p c qc e
         step : (u : New δ) → ((v : New δ) → ⟨ stepIn d .fst v u ⟩♯ → ⟨ Z v ⟩) → ⟨ Z u ⟩
-        step u ihu c qc eu = WF.acc λ c' r → rec♯ (WF.Acc♯ c' , WF.isPropAcc♯) (WF.isNullAcc♯ c') (go c') r
+        step u ihu c qc eu = WF.acc λ c' r → rec♯ (WF.Acc♯ c' , WF.isPropAcc♯) (WF.nullAcc♯ c') (go c') r
           where
           go : (c' : Member) → Before c' c → WF.Acc♯ c'
           go c' (inl h) = ih (bornAt c' .fst) (subst (λ v → bornAt c' .fst ∈ᵗ v) (cong (λ p → p .fst) qc) h)

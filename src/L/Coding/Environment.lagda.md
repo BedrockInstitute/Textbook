@@ -29,7 +29,7 @@ module L.Coding.Environment {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) w
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; isNull∥∥♯; recΩ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
 open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈; ⊥̇ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -146,7 +146,7 @@ shiftPairAt-adequate : ∀ {n} (p' p : Fin n) (γ : Vec V♯ n)
   → (γ ⊨ shiftPairAt p' p)
   ≡ (∥ Σ[ i ∶ V♯ ] Σ[ v ∶ V♯ ]
        ((⟦ var p ⟧ γ ≡ pr i v) × (⟦ var p' ⟧ γ ≡ pr (sucV i) v)) ∥♯ₚ[ ℓ ]
-    , isNull∥∥♯ _)
+    , null∥∥♯ _)
 shiftPairAt-adequate p' p γ = hProp♯≡ fwd bwd
   where
   P : V♯

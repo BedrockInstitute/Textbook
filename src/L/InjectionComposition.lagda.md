@@ -29,7 +29,7 @@ module L.InjectionComposition {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( null⊥; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
@@ -192,7 +192,7 @@ module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯ ℓ)
     out : (e : S) → e .fst ∈ᵗ rel .fst
         → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (x .fst) (y .fst)) × ⟨ P x y ⟩♯) ∥♯[ ℓ ]
     out e h = rec♯ ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (x .fst) (y .fst)) × ⟨ P x y ⟩♯) ∥♯ₚ[ ℓ ]
-      (isNull∥∥♯ _)
+      (null∥∥♯ _)
       (λ tx → map♯ (λ ty → tx .fst , ty .fst
          , subst ⟨_⟩♯ (prAtL-adequate (suc (suc zero)) (suc zero) zero (ty .fst ∷ tx .fst ∷ e ∷ []))
                  (ty .snd .fst)
@@ -249,7 +249,7 @@ module Comp (D E C F H : S)
     Link x z y = (pr (x .fst) (y .fst) ∈ᵗ F .fst) × (pr (y .fst) (z .fst) ∈ᵗ H .fst)
 
     Chain : S → S → Ω♯ ℓ
-    Chain x z = ∥ Σ[ y ∶ S ] Link x z y ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+    Chain x z = ∥ Σ[ y ∶ S ] Link x z y ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
     opaque
       body : Formula S 3
@@ -315,7 +315,7 @@ module Comp (D E C F H : S)
         (λ w → domAt-out zero (suc zero) γF dmF x (w .fst) (w .snd .fst))
         (K-out x (t .fst) (t .snd)))
     bwd : (x : S) → x .fst ∈ᵗ D .fst → ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯[ ℓ ]
-    bwd x mx = rec♯ ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    bwd x mx = rec♯ ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ w → map♯
         (λ z → z .fst , K-in x (w .fst) (z .fst) mx (ranH (w .fst) (z .fst) (z .snd)) (w .snd) (z .snd))
         (domAt-in zero (suc zero) γH dmH (w .fst) (ranF x (w .fst) (w .snd))))
@@ -377,8 +377,8 @@ inclusion-coded a b sub = ∣ I.G , I.code ∣♯
   where module I = InclGraph a b sub
 
 injl-trans : (a b c : S) → InjL a b → InjL b c → InjL a c
-injl-trans a b c u v = rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
-  (λ s → rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (step s) v) u
+injl-trans a b c u v = rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  (λ s → rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (null∥∥♯ _) (step s) v) u
   where
   step : Σ[ F ∶ S ] InjCode F a b → Σ[ H ∶ S ] InjCode H b c → InjL a c
   step (F , svF , dmF , ijF , ranF) (H , svH , dmH , ijH , ranH) =

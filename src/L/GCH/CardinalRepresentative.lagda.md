@@ -29,7 +29,7 @@ module L.GCH.CardinalRepresentative {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; isNull∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯ )
+  using ( Ω♯; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
@@ -72,7 +72,7 @@ module Search (α : S) (oα : IsOrd (α .fst)) where
   upL b = ⟪ T ⟫↪ b , isL-trans (member T b) hT
 
   Good : ⟪ T ⟫ → Ω♯ ℓ
-  Good b = (InjL α (upL b) , squash♯) , isNull∥∥♯ _
+  Good b = (InjL α (upL b) , squash♯) , null∥∥♯ _
 
   selfGood : ⟨ Good LC.self ⟩♯
   selfGood = subst (InjL α) (sym selfS) (inclusion-coded α α (λ z z∈α → z∈α))

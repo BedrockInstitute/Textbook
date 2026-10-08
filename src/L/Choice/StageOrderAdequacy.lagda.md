@@ -51,7 +51,7 @@ open import L.Choice.StageOrders {ℓ} Ωr
         ; Mem; New; relOf; carry; Under; stepAt; OrderData
         ; orderData; orderData-step; famStep-rel; orderAt; module Family )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2; sh3; sh4 )
 open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt )
 open import L.Coding.DefinablePowerSet {ℓ} Ωr using ( DefAt; DefAt-stage )
 open import L.Coding.CodeSet {ℓ} Ωr
@@ -75,15 +75,7 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
 ```agda
-sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-sh2 i = suc (suc i)
-
-sh3 : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
-sh3 i = suc (suc (suc i))
-
 private
-  sh4 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
-  sh4 i = suc (suc (suc (suc i)))
 
   tm4 : ∀ {n} → Term S n → Term S (suc (suc (suc (suc n))))
   tm4 (con k) = con k

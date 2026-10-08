@@ -29,7 +29,7 @@ module L.GCH.BelowSuccessorCardinal {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isNull∥∥♯; ∥_∥♯ₚ[_]; squash♯; ∣_∣♯; rec♯ )
+  using ( isNull; null∥∥♯; ∥_∥♯ₚ[_]; squash♯; ∣_∣♯; rec♯ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
@@ -64,13 +64,13 @@ below-succ-injects κ δ (ordδ , _ , κ∈δ , least) α =
   Z a = P a , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → squash♯
 
   nullZ : (a : V♯) → isNull ℓ (Z a)
-  nullZ a Q d f la orda a∈δ = isNull∥∥♯ _ Q d λ p → f p la orda a∈δ
+  nullZ a Q d f la orda a∈δ = null∥∥♯ _ Q d λ p → f p la orda a∈δ
 
   ordκ : IsOrd (κ .fst)
   ordκ = mem-ord {A = δ .fst} ordδ (κ .fst) κ∈δ
 
   step : (a : V♯) → (∀ a' → a' ∈ᵗ a → ⟨ Z a' ⟩) → ⟨ Z a ⟩
-  step a ih la orda a∈δ = rec♯ Goal (isNull∥∥♯ _) go (ord-tri a orda (κ .fst) ordκ)
+  step a ih la orda a∈δ = rec♯ Goal (null∥∥♯ _) go (ord-tri a orda (κ .fst) ordκ)
     where
 ```
 
@@ -100,8 +100,8 @@ below-succ-injects κ δ (ordδ , _ , κ∈δ , least) α =
     Goal = InjL α' κ , squash♯
 
     some-γ : κ .fst ∈ᵗ a → InjL α' κ
-    some-γ κ∈a = byCases Ex Goal (isNull∥∥♯ _)
-      (rec♯ Goal (isNull∥∥♯ _) from-γ)
+    some-γ κ∈a = byCases Ex Goal (null∥∥♯ _)
+      (rec♯ Goal (null∥∥♯ _) from-γ)
       (λ ¬e → ⊥₀-rec (not-card κ∈a (λ γ γ∈a inj → ¬e ∣ γ , γ∈a , inj ∣♯)))
 ```
 

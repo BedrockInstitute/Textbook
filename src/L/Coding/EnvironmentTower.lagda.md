@@ -29,7 +29,7 @@ module L.Coding.EnvironmentTower {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; isNull∥∥♯; null⊥
+  using ( ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
         ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -44,13 +44,9 @@ open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ωr using ( env; cons )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prʟ; prʟ-fst; container )
 open import L.Coding.Expressions {ℓ} Ωr using
-  ( envSetAt; sucAtL; consAtL; consAtL-adequate; numL )
+  ( envSetAt; sucAtL; consAtL; consAtL-adequate; numL; i0; i1; i2; i3; sh; i4; i5 )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( i0; i1; i2; i3; sh; pr-out; pr-in; down; suc-out; suc-in
-  ; i4; i5
-  ; sndEx; bothEx; bothAll
-  ; sndEx-out; bothEx-out; bothAll-in
-  ; fillSnd; fillBoth; useBoth )
+  ( pr-out; pr-in; down; suc-out; suc-in; sndEx; bothEx; bothAll; sndEx-out; bothEx-out; bothAll-in; fillSnd; fillBoth; useBoth )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in; envSet-out; envS; Ix )
 open import L.Coding.EnvironmentAgreement {ℓ} Ωr using ( module Ambient; module AmbientHolds )
 open import L.Recursion {ℓ} Ωr using ( smallDom )
@@ -437,7 +433,7 @@ module TowerRead {m : ℕ} (E w N0 : Fin m) (γ : Vec S m) (W : S)
              EntryP (n .fst) (F .fst) .snd))))
 
     nullZ : (nv : V♯) → isNull ℓ (Z nv)
-    nullZ nv P d f n F qn p∈ = isNull∥∥♯ _ P d (λ p → f p n F qn p∈)
+    nullZ nv P d f n F qn p∈ = null∥∥♯ _ P d (λ p → f p n F qn p∈)
 
   entry-out : (n F : S) → pr (n .fst) (F .fst) ∈ᵗ Ev → Entry (n .fst) (F .fst)
   entry-out n F = ∈-induction Z nullZ step (n .fst) n F refl

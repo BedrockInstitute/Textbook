@@ -29,7 +29,7 @@ module L.GCH.OrderType {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -437,7 +437,7 @@ module Internal (D R : S)
 
         fc : (q : S) → ⟨ q ∈ˢ D ⟩♯ → isContr (Σ[ z ∶ S ] ⟨ (z ∷ q ∷ []) ⊨ ψ ⟩♯)
         fc q mq = mereFunct ψ q
-          (byCases ((pr (q .fst) (↪ a) ∈ R .fst) .fst) Unique (isNull∥∥♯ _) inR outR)
+          (byCases ((pr (q .fst) (↪ a) ∈ R .fst) .fst) Unique (null∥∥♯ _) inR outR)
           where
           b : Dom
           b = toDom q mq
@@ -489,12 +489,12 @@ module Internal (D R : S)
       Fa-out : (y : S) → ⟨ y ∈ˢ Fa ⟩♯
              → ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
       Fa-out y hy = rec♯ ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
-        (isNull∥∥♯ _) step (T.table-out y hy)
+        (null∥∥♯ _) step (T.table-out y hy)
         where
         step : Σ[ q ∶ S ] ((q .fst ∈ᵗ D .fst) × ⟨ (y ∷ q ∷ []) ⊨ ψ ⟩♯)
              → ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
         step (q , (mq , hψ)) = rec♯ ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
-          (isNull∥∥♯ _)
+          (null∥∥♯ _)
           (λ { (inl (h , hv)) → map♯
                  (λ { (v , (e , hcol)) → toDom q mq
                     , (inl (b≺a-of q mq h)
@@ -571,11 +571,11 @@ module Internal (D R : S)
               cb = ≺-in c b (subst2 (λ s t → pr s t ∈ᵗ R .fst) (sym ey) (sym ex) hy)
 
         cmp : Complete Fa R x
-        cmp y hy = rec♯ ∥ Σ[ u ∶ S ] Holds Fa y u ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+        cmp y hy = rec♯ ∥ Σ[ u ∶ S ] Holds Fa y u ∥♯ₚ[ ℓ ] (null∥∥♯ _)
           (λ t → build t .fst y hy) found
 
         fwd : (w : S) → w .fst ∈ᵗ v .fst → Src Fa R x w
-        fwd w w∈ = rec♯ ∥ Σ[ y ∶ S ] (Holds R y x × Holds Fa y w) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+        fwd w w∈ = rec♯ ∥ Σ[ y ∶ S ] (Holds R y x × Holds Fa y w) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
           (λ t → build t .snd w .fst w∈) found
 
         bwd : (w : S) → Src Fa R x w → w .fst ∈ᵗ v .fst

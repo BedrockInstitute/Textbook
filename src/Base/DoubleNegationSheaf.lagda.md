@@ -650,28 +650,28 @@ data ∥_∥♯[_] {ℓ} (X : Type ℓ) (ℓ₀ : Level) : Type (ℓ-max ℓ (�
 ```
 
 <!--en-->
-**Construction** (`∥_∥♯ₚ[_]`{.Agda} `isNull∥∥♯`{.Agda})
+**Construction** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} packages the sheaf existential as a proposition.
-- `isNull∥∥♯`{.Agda} says that it is null; the constructor `dense♯`{.Agda} has exactly the type of the nullness condition.
+- `null∥∥♯`{.Agda} says that it is null; the constructor `dense♯`{.Agda} has exactly the type of the nullness condition.
 <!--zh-->
-**构造** (`∥_∥♯ₚ[_]`{.Agda} `isNull∥∥♯`{.Agda})
+**构造** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} 把层化存在量化包装成命题。
-- `isNull∥∥♯`{.Agda} 说它是零化命题；构造子 `dense♯`{.Agda} 的类型恰好就是零化条件。
+- `null∥∥♯`{.Agda} 说它是零化命题；构造子 `dense♯`{.Agda} 的类型恰好就是零化条件。
 <!--ja-->
-**構成** (`∥_∥♯ₚ[_]`{.Agda} `isNull∥∥♯`{.Agda})
+**構成** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} は層化存在量化を命題としてまとめる。
-- `isNull∥∥♯`{.Agda} はそれが零化命題であることを述べる。構成子 `dense♯`{.Agda} の型がちょうど零化条件である。
+- `null∥∥♯`{.Agda} はそれが零化命題であることを述べる。構成子 `dense♯`{.Agda} の型がちょうど零化条件である。
 <!--/-->
 
 ```agda
 ∥_∥♯ₚ[_] : ∀ {ℓ} (X : Type ℓ) (ℓ₀ : Level) → hProp (ℓ-max ℓ (ℓ-suc ℓ₀))
 ∥ X ∥♯ₚ[ ℓ₀ ] = ∥ X ∥♯[ ℓ₀ ] , squash♯
 
-isNull∥∥♯ : ∀ {ℓ} {ℓ₀ : Level} (X : Type ℓ) → isNull ℓ₀ ∥ X ∥♯ₚ[ ℓ₀ ]
-isNull∥∥♯ X = dense♯
+null∥∥♯ : ∀ {ℓ} {ℓ₀ : Level} (X : Type ℓ) → isNull ℓ₀ ∥ X ∥♯ₚ[ ℓ₀ ]
+null∥∥♯ X = dense♯
 ```
 
 <!--en-->
@@ -748,21 +748,21 @@ $$\operatorname{rec}^{\sharp}\,Q\,n_Q\,f\,(|x|^{\sharp}) = f(x) \qquad (x : X)$$
 <!--en-->
 The usual operations of existential quantification follow from the eliminator, because the sheaf existential is itself null.
 
-**Construction** (`bind♯`{.Agda}) A sheaf existential is continued by a function that produces another one: the target `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} is null by `isNull∥∥♯`{.Agda}, so `rec♯`{.Agda} applies.
+**Construction** (`bind♯`{.Agda}) A sheaf existential is continued by a function that produces another one: the target `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} is null by `null∥∥♯`{.Agda}, so `rec♯`{.Agda} applies.
 <!--zh-->
 由于层化存在量化本身是零化命题，存在量化的常用运算都可以由消去子得到。
 
-**构造** (`bind♯`{.Agda}) 用一个产生另一层化存在量化的函数来接续一个层化存在量化：目标 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} 由 `isNull∥∥♯`{.Agda} 知是零化命题，所以可以使用 `rec♯`{.Agda}。
+**构造** (`bind♯`{.Agda}) 用一个产生另一层化存在量化的函数来接续一个层化存在量化：目标 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} 由 `null∥∥♯`{.Agda} 知是零化命题，所以可以使用 `rec♯`{.Agda}。
 <!--ja-->
 層化存在量化そのものが零化命題なので、存在量化の通常の演算は除去子から得られる。
 
-**構成** (`bind♯`{.Agda}) 層化存在量化は、別の層化存在量化を作る関数で継続できる。終域 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} は `isNull∥∥♯`{.Agda} によって零化命題なので、`rec♯`{.Agda} が使える。
+**構成** (`bind♯`{.Agda}) 層化存在量化は、別の層化存在量化を作る関数で継続できる。終域 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} は `null∥∥♯`{.Agda} によって零化命題なので、`rec♯`{.Agda} が使える。
 <!--/-->
 
 ```agda
 bind♯ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {X : Type ℓ} {Y : Type ℓ'}
       → ∥ X ∥♯[ ℓ₀ ] → (X → ∥ Y ∥♯[ ℓ₀ ]) → ∥ Y ∥♯[ ℓ₀ ]
-bind♯ {Y = Y} t f = rec♯ ∥ Y ∥♯ₚ[ _ ] (isNull∥∥♯ Y) f t
+bind♯ {Y = Y} t f = rec♯ ∥ Y ∥♯ₚ[ _ ] (null∥∥♯ Y) f t
 ```
 
 <!--en-->
@@ -920,7 +920,7 @@ The connectives take the same precedences as those of the Prelude.
 ```agda
   _∧̃_ _∨̃_ _⇒̃_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
   A ∧̃ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
-  A ∨̃ B = ∥ ⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  A ∨̃ B = ∥ ⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ ∥♯ₚ[ ℓ ] , null∥∥♯ _
   A ⇒̃ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
 ```
 
@@ -957,7 +957,7 @@ The connectives take the same precedences as those of the Prelude.
 ```agda
   ∀̃[]-syntax ∃̃[]-syntax : {X : Type (ℓ-suc ℓ)} → (X → Ω♯ ℓ) → Ω♯ ℓ
   ∀̃[]-syntax {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
-  ∃̃[]-syntax {X} F = ∥ Σ[ x ∶ X ] ⟨ F x ⟩♯ ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  ∃̃[]-syntax {X} F = ∥ Σ[ x ∶ X ] ⟨ F x ⟩♯ ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 
 <!--en-->

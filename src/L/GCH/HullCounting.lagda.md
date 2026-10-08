@@ -29,7 +29,7 @@ module L.GCH.HullCounting {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) whe
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
+  using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -50,7 +50,7 @@ open import L.Axioms.Numerals {ℓ} Ωr using ( pairʟ; unionʟ )
 open import L.Coding.Model {ℓ} Ωr
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out
         ; domAt; domAt-in )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; tagAtL; tagAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( numL; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
 open import L.Coding.CodeConstructibility {ℓ} Ωr
   using ( sglʟ; sglʟ-in; sglʟ-out; cupʟ; cupʟ-inl; cupʟ-inr; cupʟ-out )
 open import L.Coding.Injection {ℓ} Ωr using ( injAt; injAt-out; module Extract )
@@ -92,26 +92,6 @@ Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 ```agda
 nn : ℕ → S
 nn k = # k , numL k
-```
-
-```agda
-private
-  i0 : ∀ {k} → Fin (suc k)
-  i0 = zero
-  i1 : ∀ {k} → Fin (suc (suc k))
-  i1 = suc i0
-  i2 : ∀ {k} → Fin (suc (suc (suc k)))
-  i2 = suc i1
-  i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
-  i3 = suc i2
-  i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
-  i4 = suc i3
-  i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
-  i5 = suc i4
-  i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
-  i6 = suc i5
-  i7 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc k))))))))
-  i7 = suc i6
 ```
 
 ```agda
@@ -287,7 +267,7 @@ The two tagged values are read off the witnesses, so no case is ever decided: th
       , (X₂.toFun-graph (z , off z m nmem) , prʟ-fst (nn 1) (X₂.toFun (z , off z m nmem))) ∣♯)
 
     exists : (z : S) → Mem z → ∥ Σ[ y ∶ S ] ⟨ Sat z y ⟩ ∥♯[ ℓ ]
-    exists z m = byCases ((z .fst ∈ D₁ .fst) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat z y ⟩ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    exists z m = byCases ((z .fst ∈ D₁ .fst) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat z y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ h → ∣ val₁ z h , fo-in (val₁ z h) z (wit₁ z h) ∣♯)
       (λ nmem → ∣ val₂ z m nmem , fo-in (val₂ z m nmem) z (wit₂ z m nmem) ∣♯)
 ```
@@ -394,9 +374,9 @@ tag-union : (κ : S) → # 0 ∈ᵗ κ .fst → # 1 ∈ᵗ κ .fst
           → (D₁ D₂ : S) → InjL D₁ κ → InjL D₂ κ
           → InjL (unionʟ (pairʟ D₁ D₂)) (prodL κ)
 tag-union κ h0 h1 D₁ D₂ u v =
-  rec♯ ∥ Σ[ F ∶ S ] InjCode F (unionʟ (pairʟ D₁ D₂)) (prodL κ) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  rec♯ ∥ Σ[ F ∶ S ] InjCode F (unionʟ (pairʟ D₁ D₂)) (prodL κ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ { (E₁ , c₁) →
-      rec♯ ∥ Σ[ F ∶ S ] InjCode F (unionʟ (pairʟ D₁ D₂)) (prodL κ) ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+      rec♯ ∥ Σ[ F ∶ S ] InjCode F (unionʟ (pairʟ D₁ D₂)) (prodL κ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
         (λ { (E₂ , c₂) → TagUnion.injL κ h0 h1 D₁ D₂ E₁ E₂ c₁ c₂ }) v })
     u
 ```
@@ -689,7 +669,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
     GWit p z = Σ[ s ∶ S ] Σ[ e ∶ S ] ((p .fst ≡ pr (s .fst) (e .fst)) × B.LeastWitness Z e s z)
 
     GW : (p z : S) → Ω♯ ℓ
-    GW p z = ∥ GWit p z ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+    GW p z = ∥ GWit p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
     opaque
       se₃ : Formula S 3
@@ -822,7 +802,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
   step-count : (Z : S) → ((z : V♯) → z ∈ᵗ Z .fst → z ∈ᵗ Lset lam)
              → InjL Z κ → InjL (B.Φ Z) κ
-  step-count Z Z⊆ = rec♯ ∥ Σ[ F ∶ S ] InjCode F (B.Φ Z) κ ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+  step-count Z Z⊆ = rec♯ ∥ Σ[ F ∶ S ] InjCode F (B.Φ Z) κ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ { (E , cE) → OneStep.result Z Z⊆ E cE })
 ```
 
@@ -838,7 +818,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
   HoldsAt : ℕ → V♯ → Ω♯ ℓ
   HoldsAt n σ = ∥ Σ[ F ∶ S ] ((F .fst ∈ᵗ Lset σ) × InjCode F (hullStep n) κ) ∥♯ₚ[ ℓ ]
-              , isNull∥∥♯ _
+              , null∥∥♯ _
 ```
 
 `-- perf:` `ls` is a sealed least-ordinal construction, so the stage bound `γ` never unfolds the search.
@@ -904,7 +884,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 
   TabP : (F n : S) → Ω♯ ℓ
   TabP F n = (F .fst ∈ Lset γ)
-           ∧̃ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , isNull∥∥♯ _)
+           ∧̃ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , null∥∥♯ _)
 
   opaque
     tabBody : Formula S 3
@@ -1003,7 +983,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
     ((p .fst ≡ pr (n .fst) (v .fst)) × n .fst ∈ᵗ ωʟ .fst × Holds Te n F × Holds F z v)
 
   FinWit : (p z : S) → Ω♯ ℓ
-  FinWit p z = ∥ FinW p z ∥♯ₚ[ ℓ ] , isNull∥∥♯ _
+  FinWit p z = ∥ FinW p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 
   opaque
     inner₆ : Formula S 6

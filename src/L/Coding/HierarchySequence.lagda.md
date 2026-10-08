@@ -36,7 +36,7 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Coding {ℓ} Ωr using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
 open import L.Coding.DefinablePowerSet {ℓ} Ωr using ( DefAt; DefAt-in; DefAt-out )
 ```
 
@@ -49,10 +49,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 ```agda
-private
-  sh4 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
-  sh4 i = suc (suc (suc (suc i)))
-
 StepBody : ∀ {n} → Fin n → Fin n → Formula S (suc (suc (suc (suc n))))
 StepBody b f = (var (suc (suc zero)) ∈̇ var (sh4 b))
              ∧̇ ( appAt (sh4 f) (suc (suc zero)) (suc zero)
@@ -156,12 +152,6 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 ```
 </div>
 </details>
-
-```agda
-private
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
-```
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">

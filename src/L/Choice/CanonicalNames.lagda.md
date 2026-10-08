@@ -305,10 +305,10 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
       ZY : ⟪ A ⟫ → hProp (ℓ-suc ℓ)
       ZY y = ((q : Vec ⟪ A ⟫ k) → WV.Acc♯ (suc k) (y ∷ q)) , isPropΠ λ _ → WV.isPropAcc♯ (suc k)
       nZY : (y : ⟪ A ⟫) → isNull ℓ (ZY y)
-      nZY y P d f q = WV.isNullAcc♯ (suc k) (y ∷ q) P d λ p → f p q
+      nZY y P d f q = WV.nullAcc♯ (suc k) (y ∷ q) P d λ p → f p q
       stepY : (y : ⟪ A ⟫) → ((z : ⟪ A ⟫) → z ≺ₚ y → ⟨ ZY z ⟩) → ⟨ ZY y ⟩
       stepY y ihY = Sheafified.induction (_≺ᵥ_ {k} {k}) ℓ prev
-        (λ q → WV.Acc♯ (suc k) (y ∷ q) , WV.isPropAcc♯ (suc k)) (λ q → WV.isNullAcc♯ (suc k) (y ∷ q)) stepQ
+        (λ q → WV.Acc♯ (suc k) (y ∷ q) , WV.isPropAcc♯ (suc k)) (λ q → WV.nullAcc♯ (suc k) (y ∷ q)) stepQ
         where
         below : (q : Vec ⟪ A ⟫ k) → ((r : Vec ⟪ A ⟫ k) → r ≺ᵥ q → WV.Acc♯ (suc k) (y ∷ r))
               → (s : Vec ⟪ A ⟫ (suc k)) → s ≺ᵥ (y ∷ q) → WV.Acc♯ (suc k) s
@@ -402,7 +402,7 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
       Z p = ((a : Name) → codeOf a ≡ c → (ek : arity a ≡ k) → subst (Vec ⟪ A ⟫) ek (params a) ≡ p → WN.Acc♯ a)
           , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WN.isPropAcc♯
       nZ : (p : Vec ⟪ A ⟫ k) → isNull ℓ (Z p)
-      nZ p P d f a qc ek qp = WN.isNullAcc♯ a P d λ x → f x a qc ek qp
+      nZ p P d f a qc ek qp = WN.nullAcc♯ a P d λ x → f x a qc ek qp
       step : (p : Vec ⟪ A ⟫ k) → ((r : Vec ⟪ A ⟫ k) → r ≺ᵥ p → ⟨ Z r ⟩) → ⟨ Z p ⟩
       step p ihp a qc ek qp = WN.acc down
         where
@@ -435,7 +435,7 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
     ZC : Limit → hProp (ℓ-suc ℓ)
     ZC c = ((a : Name) → codeOf a ≡ c → WN.Acc♯ a) , isPropΠ λ _ → isPropΠ λ _ → WN.isPropAcc♯
     nZC : (c : Limit) → isNull ℓ (ZC c)
-    nZC c P d f a q = WN.isNullAcc♯ a P d λ p → f p a q
+    nZC c P d f a q = WN.nullAcc♯ a P d λ p → f p a q
     stepC : (c : Limit) → ((c' : Limit) → c' ≺ c → ⟨ ZC c' ⟩) → ⟨ ZC c ⟩
     stepC c ihC a qc = accAtArity c (λ b h → ihC (codeOf b) h b refl) (arity a) a qc refl
 ```

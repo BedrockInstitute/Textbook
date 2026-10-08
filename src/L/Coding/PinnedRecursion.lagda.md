@@ -35,14 +35,15 @@ open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ωr using ( #_; sucV )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ-fst; codeBridge )
-open import L.Coding.Expressions {ℓ} Ωr using ( consAtL )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( consAtL; sh; i0; i1; i2; i3; i4; i7; i8 )
 open import L.Coding.Closure {ℓ} Ωr using
   ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
   ; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
@@ -54,8 +55,7 @@ open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( asConst )
 open import L.Coding.SatisfactionTable {ℓ} Ωr using
   ( keyʟ; slot; satTable; entry-out; inSlot; ent-slot ) renaming ( total to slotTotal )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; sh; i0; i1; i2; i3; i4; i7; i8
-  ; fstS; sndS; bigAnd-in; bigAnd-out )
+  ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; fstS; sndS; bigAnd-in; bigAnd-out )
 open import L.Coding.EnvironmentTower {ℓ} Ωr using ( nn; towerAt; module TowerRead )
 open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
@@ -71,15 +71,6 @@ open Connectives {ℓ}
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-private
-  PathΩ : V♯ → V♯ → Ω♯ ℓ
-  PathΩ x y = Path♯ x y , nullPath x y
-
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = recΩ (PathΩ u v) f t
 ```
 
 <details open class="submodule-fold">
@@ -293,8 +284,8 @@ module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
 ```agda
             → Pinned a → Pinned b → Pinned (opA a b)
     binCase {n} op opA k a b code relIs bridge cl2 ia ib c∈ y mem =
-      recP _ _ (λ { (ya , ma) → recP _ _ (λ { (yb , mb) →
-        recP _ _
+      recPath _ _ (λ { (ya , ma) → recPath _ _ (λ { (yb , mb) →
+        recPath _ _
           (λ { (s , s₁ , e₁ , s₂ , e₂ , ext) →
 ```
 
@@ -336,8 +327,8 @@ module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
 
 ```agda
     quCase {n} q qA k a code relIs bridge cl1 ia c∈ y mem =
-      recP _ _ (λ { (ya , ma) →
-        recP _ _
+      recPath _ _ (λ { (ya , ma) →
+        recPath _ _
           (λ { (s , s' , e' , ext) →
             let env = nn (suc n) ∷ s' ∷ ya ∷ keyS W a ∷ s ∷ e' ∷ K.δ12
 ```
@@ -382,8 +373,8 @@ module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
 ```agda
            → Pinned a → Pinned (qA t a)
     bqCase {n} q c qA k t a code relIs body bodyIs bridge cl1 ia c∈ y mem =
-      recP _ _ (λ { (ya , ma) →
-        recP _ _
+      recPath _ _ (λ { (ya , ma) →
+        recPath _ _
           (λ { (s , s₁ , s' , e' , ext) →
 ```
 
@@ -428,7 +419,7 @@ module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
 ```
 
 ```agda
-      recP _ _
+      recPath _ _
         (λ { (s , ext) →
           let env = uS ∷ tS ∷ s ∷ K.δ12
               P : S → Type (ℓ-suc ℓ)

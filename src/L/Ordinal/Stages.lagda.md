@@ -29,7 +29,7 @@ module L.Ordinal.Stages {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯ )
+  using ( isNull; null⊥; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-∀∈ )
@@ -83,7 +83,7 @@ private
 suc∈or≡ : (β α : S) → IsOrd β → IsOrd α → β ∈ᵗ α
         → ∥ (sucV β ∈ᵗ α) ⊎ (sucV β ≡ α) ∥♯[ ℓ ]
 suc∈or≡ β α ordβ ordα β∈α =
-  rec♯ ∥ Out β α ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) go (ord-tri (sucV β) (suc-ord ordβ) α ordα)
+  rec♯ ∥ Out β α ∥♯ₚ[ ℓ ] (null∥∥♯ _) go (ord-tri (sucV β) (suc-ord ordβ) α ordα)
   where
   go : Tri (sucV β) α → ∥ Out β α ∥♯[ ℓ ]
   go (inl s∈α)        = ∣ inl s∈α ∣♯

@@ -38,12 +38,11 @@ open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
 open import V.Constructions {ℓ} Ωr using ( #_ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; appAt )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh )
 import L.Coding.Expressions {ℓ} Ωr as CodingExpressions
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( i0; i1; i2; i3; i4; i5; i6; i7; i8; sh
-  ; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9
-  ; sndEx; sndAll; bothEx; bothAll; bigOr )
+  ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; sndEx; sndAll; bothEx; bothAll; bigOr )
 ```
 
 ```agda

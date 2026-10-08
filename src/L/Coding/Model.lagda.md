@@ -37,8 +37,8 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
-open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; pair-singleton )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Absoluteness {ℓ} Ωr using ( liftFo; transferFo )
@@ -232,17 +232,6 @@ module _ {n : ℕ} (f d : Fin n) (γ : Vec S n) where
 
 </div>
 </details>
-
-```agda
-private
-  pair-singleton : (a : V♯) → ⁅ a , a ⁆ ≡ ⁅ a ⁆s
-  pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
-    where
-    sub₁ : (z : V♯) → z ∈ᵗ ⁅ a , a ⁆ → z ∈ᵗ ⁅ a ⁆s
-    sub₁ z h = recΩ (z ∈ ⁅ a ⁆s) (⊎-rec singl← singl←) (pair→ h)
-    sub₂ : (z : V♯) → z ∈ᵗ ⁅ a ⁆s → z ∈ᵗ ⁅ a , a ⁆
-    sub₂ z h = pair← ∣ inl (singl→ h) ∣♯
-```
 
 ```agda
 prʟ : S → S → S

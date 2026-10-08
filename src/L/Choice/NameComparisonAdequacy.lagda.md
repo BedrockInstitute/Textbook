@@ -42,7 +42,7 @@ open import L.Ordinal {ℓ} Ωr using ( #∈ω; ω-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( ∅ʟ; LsetS )
 open import L.Coding.Environment {ℓ} Ωr using ( env )
 open import L.Coding.Model {ℓ} Ωr using ( envOverAt; envOverAt-transport; domAt )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt-in; extAt-out; numL; consAtL )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt-in; extAt-out; numL; consAtL; sh2; sh3; sh5; sh6 )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( module Recover; envS; envOver )
 open import L.Coding.SatisfactionGraph {ℓ} Ωr using ( satGraphAt )
 open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
@@ -79,17 +79,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
-
-  sh3 : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
-  sh3 i = suc (suc (suc i))
-
-  sh5 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc n)))))
-  sh5 i = suc (suc (suc (suc (suc i))))
-
-  sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
-  sh6 i = suc (suc (suc (suc (suc (suc i)))))
 
   s6a a6a e6a s6b a6b e6b : ∀ {n} → Fin (suc (suc (suc (suc (suc (suc n))))))
   s6a = suc (suc (suc (suc (suc zero))))

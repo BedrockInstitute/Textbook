@@ -40,8 +40,7 @@ open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ωr using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ωr
-  using ( arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate
-        ; sucAtL; sucAtL-adequate )
+  using ( arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; sucAtL; sucAtL-adequate; sh; sh3; sh4 )
 ```
 
 ```agda
@@ -61,15 +60,11 @@ module _ {n : ℕ} where
 
 ```agda
   private
-    sh4 : Fin n → Fin (4 + n)
-    sh4 i = suc (suc (suc (suc i)))
     c4 n4 a4 b4 : Fin (4 + n)
     c4 = suc (suc (suc zero))
     n4 = suc (suc zero)
     a4 = suc zero
     b4 = zero
-    sh3 : Fin n → Fin (3 + n)
-    sh3 i = suc (suc (suc i))
     c3 n3 a3 : Fin (3 + n)
     c3 = suc (suc zero)
     n3 = suc zero

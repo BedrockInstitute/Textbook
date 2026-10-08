@@ -29,7 +29,7 @@ module L.Coding.SatisfactionBridge {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
@@ -38,7 +38,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Absoluteness
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr )
@@ -63,12 +63,6 @@ open Connectives {ℓ}
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-private
-  PathΩ : V♯ → V♯ → Ω♯ ℓ
-  PathΩ x y = Path♯ x y , nullPath x y
 ```
 
 <details open class="submodule-fold">

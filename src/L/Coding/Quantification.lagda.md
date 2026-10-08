@@ -43,7 +43,8 @@ open import L.Absoluteness {ℓ} Ωr using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ωr using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
 open import L.Coding.Environment {ℓ} Ωr using ( Δ₀-sucAt )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate; container )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL; sucAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; sucAtL-adequate; i0; i1; i11; sh )
 import L.Coding.Expressions {ℓ} Ωr as CodingExpressions
 ```
 
@@ -58,15 +59,6 @@ open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 ```agda
-i0 : ∀ {j} → Fin (suc j)
-i0 = zero
-i1 : ∀ {j} → Fin (2 + j)
-i1 = suc i0
-i2 : ∀ {j} → Fin (3 + j)
-i2 = suc i1
-i3 : ∀ {j} → Fin (4 + j)
-i3 = suc i2
-
 pr-out : ∀ {m} (q u v : Fin m) (γ : Vec S m) → ⟨ γ ⊨ prAtL q u v ⟩♯
        → (lookup q γ) .fst ≡ pr ((lookup u γ) .fst) ((lookup v γ) .fst)
 pr-out q u v γ h = subst ⟨_⟩♯ (prAtL-adequate q u v γ) h
@@ -81,26 +73,7 @@ down x y h = y , isL-trans {x = x .fst} {y = y} h (x .snd)
 fstS sndS : (x : S) (u v : V♯) → x .fst ≡ pr u v → S
 fstS x u v e = down (down x ⁅ u , v ⁆ (subst (⁅ u , v ⁆ ∈ᵗ_) (sym e) (∈pair-introR {u = ⁅ u ⁆s} {v = ⁅ u , v ⁆} refl))) u (∈pair-introL {u = u} {v = v} refl)
 sndS x u v e = down (down x ⁅ u , v ⁆ (subst (⁅ u , v ⁆ ∈ᵗ_) (sym e) (∈pair-introR {u = ⁅ u ⁆s} {v = ⁅ u , v ⁆} refl))) v (∈pair-introR {u = u} {v = v} refl)
-sh : ∀ {m} (k : ℕ) → Fin m → Fin (k + m)
-sh 0 i = i
-sh (suc k) i = suc (sh k i)
 
-i4 : ∀ {j} → Fin (5 + j)
-i4 = suc i3
-i5 : ∀ {j} → Fin (6 + j)
-i5 = suc i4
-i6 : ∀ {j} → Fin (7 + j)
-i6 = suc i5
-i7 : ∀ {j} → Fin (8 + j)
-i7 = suc i6
-i8 : ∀ {j} → Fin (9 + j)
-i8 = suc i7
-i9 : ∀ {j} → Fin (10 + j)
-i9 = suc i8
-i10 : ∀ {j} → Fin (11 + j)
-i10 = suc i9
-i11 : ∀ {j} → Fin (12 + j)
-i11 = suc i10
 i12 : ∀ {j} → Fin (13 + j)
 i12 = suc i11
 i13 : ∀ {j} → Fin (14 + j)

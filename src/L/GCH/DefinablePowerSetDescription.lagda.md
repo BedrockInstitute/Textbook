@@ -34,7 +34,7 @@ open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
 open import V.Presentation {ℓ} Ωr using ( ∈-asFiber )
 open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr )
@@ -46,10 +46,9 @@ open import L.Coding.DefinablePowerSet {ℓ} Ωr using ( envOne )
 open import L.Coding.CodeSet {ℓ} Ωr using ( keyS; key∈AllCodes )
 open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( module Table; val-at )
 open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
+open import L.Coding.Expressions {ℓ} Ωr using ( sh; i0; i1; i3; i6 )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( sh; i0; i1; i3; i6; f0; f1; down
-  ; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd
-  ; pr-out; pr-in; sndS )
+  ( f0; f1; down; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd; pr-out; pr-in; sndS )
 open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ωr using ( module Alphabet )
 open import L.GCH.SatisfactionDescription {ℓ} Ωr using ( satAt; module SatRead; module Match )
@@ -61,12 +60,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-```agda
-private
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = recΩ (Path♯ u v , nullPath u v) f t
 ```
 
 ```agda
@@ -142,7 +135,7 @@ module _ {j : ℕ} (e N0 z : Fin j) (δ : Vec S j) (q0 : (lookup N0 δ) .fst ≡
   singleOf-in : E ≡ envOne Z → ⟨ δ ⊨ singleOf e N0 z ⟩♯
   singleOf-in q =
       (λ y hy → pr-in i0 (sh 1 N0) (sh 1 z) (y ∷ δ)
-         (recP (y .fst) (pr ((lookup N0 δ) .fst) Z)
+         (recPath (y .fst) (pr ((lookup N0 δ) .fst) Z)
            (λ { (lift zero , qy) → sym qy ∙ cong (λ a → pr a Z) (sym q0) ; (lift (suc ()) , _) })
            (subst (λ u → y .fst ∈ᵗ u) q hy)))
     , ∣ yS , ( subst (λ u → pr (# 0) Z ∈ᵗ u) (sym q) ∣ lift zero , refl ∣♯

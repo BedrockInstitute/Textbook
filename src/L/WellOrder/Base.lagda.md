@@ -35,7 +35,7 @@ module L.WellOrder.Base {ℓ : Level} where
 ```agda
 open import Base.Impredicativity using ( Resizing; ΩResizing; ΩResizing→Resizing )
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; sepSheaf; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; isNull∥∥♯ )
+  using ( isNull; isSheaf; sepSheaf; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
@@ -255,7 +255,7 @@ The elimination of the hypothesis is legitimate because the target is itself a s
 ```agda
   leastExists : Resizing (ℓ-max ℓc (ℓ-suc ℓ)) ℓ → (P : A → Ω♯ ℓ)
               → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
-  leastExists r P = rec♯ Goal (isNull∥∥♯ _) start
+  leastExists r P = rec♯ Goal (null∥∥♯ _) start
     where
 ```
 
@@ -276,7 +276,7 @@ The auxiliary definitions fix what the descent proves. The proposition `Goal`{.A
     Z : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
     Z a = P a .fst ⇒ Goal
     nullZ : (a : A) → isNull ℓ (Z a)
-    nullZ a Q d f p = isNull∥∥♯ _ Q d λ q → f q p
+    nullZ a Q d f p = null∥∥♯ _ Q d λ q → f q p
 ```
 
 <!--en-->
@@ -289,7 +289,7 @@ The step function assumes the induction hypothesis `ih`{.Agda}, which gives `Z b
 
 ```agda
     step : (a : A) → ((b : A) → b <∙ a → ⟨ Z b ⟩) → ⟨ Z a ⟩
-    step a ih pa = byCases (Smaller a) Goal (isNull∥∥♯ _) descend stop
+    step a ih pa = byCases (Smaller a) Goal (null∥∥♯ _) descend stop
       where
       descend : ⟨ Smaller a ⟩ → ⟨ Goal ⟩
       descend = rec₁ (Goal .snd) λ s → ih (s .fst) (s .snd .fst) (s .snd .snd)

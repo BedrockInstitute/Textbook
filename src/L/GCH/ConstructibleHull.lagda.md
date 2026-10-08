@@ -29,7 +29,7 @@ module L.GCH.ConstructibleHull {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -58,7 +58,7 @@ open import L.Recursion {ℓ} Ωr using ( Recursion; module Of; mereFunct )
 open import L.Recursion.Graph {ℓ} Ωr using () renaming ( module Graph to RecursionGraph )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
 open import L.Coding.Environment {ℓ} Ωr using ( env; cons )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envS; Ix; envOver; module Recover )
 open import L.Coding.SatisfactionBridge {ℓ} Ωr using ( graph; envFor; envFor-graph )
@@ -107,20 +107,6 @@ module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
 
 ```agda
 private
-  i0 : ∀ {k} → Fin (suc k)
-  i0 = zero
-  i1 : ∀ {k} → Fin (suc (suc k))
-  i1 = suc i0
-  i2 : ∀ {k} → Fin (suc (suc (suc k)))
-  i2 = suc i1
-  i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
-  i3 = suc i2
-  i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
-  i4 = suc i3
-  i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
-  i5 = suc i4
-  i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
-  i6 = suc i5
 
   nullΣ : {A : hProp (ℓ-suc ℓ)} {B : ⟨ A ⟩ → hProp (ℓ-suc ℓ)}
         → isNull ℓ A → ((a : ⟨ A ⟩) → isNull ℓ (B a))
@@ -856,7 +842,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
         keyIn-out : ⟨ γ ⊨ keyIn s a ⟩♯
                   → ((lookup s γ) .fst ∈ᵗ C₀ .fst)
                   × ∥ Σ[ c ∶ V♯ ] ((lookup s γ) .fst ≡ pr (# (suc k)) c) ∥♯[ ℓ ]
-        keyIn-out (h , hk) = h , rec♯ Target (isNull∥∥♯ _) atNum hk
+        keyIn-out (h , hk) = h , rec♯ Target (null∥∥♯ _) atNum hk
           where
           atNum : Σ[ z ∶ CS.S ] ( ⟨ (z ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
                                 × ⟨ (z ∷ γ) ⊨ ∃̇ (prAtL (suc (suc s)) (suc zero) zero) ⟩♯ )
@@ -1056,7 +1042,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
       leastWitness-data : (Z e s z : CS.S) → LeastWitness Z e s z
                         → ∥ LeastWitnessData Z e s ∥♯[ ℓ ]
       leastWitness-data Z e s z =
-        rec♯ (∥ LeastWitnessData Z e s ∥♯ₚ[ ℓ ]) (isNull∥∥♯ _) body
+        rec♯ (∥ LeastWitnessData Z e s ∥♯ₚ[ ℓ ]) (null∥∥♯ _) body
         where
         body : Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ k ∶ CS.S ]
                  ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯

@@ -34,7 +34,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr )
@@ -43,7 +43,7 @@ open import L.Constructible {ℓ} Ωr
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Axioms.Basic {ℓ} Ωr using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ωr using ( domAt-out )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
 open import L.Coding.Environment {ℓ} Ωr using ( env )
 open import L.Coding.FormulaRecovery {ℓ} Ωr using ( keyOf; keyOf-fst )
 open import L.Coding.CodeSet {ℓ} Ωr
@@ -73,12 +73,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 ```agda
-private
-  recP : ∀ {ℓx} {X : Type ℓx} (u v : V♯) → (X → u ≡ v) → ∥ X ∥♯[ ℓ ] → u ≡ v
-  recP u v f t = recΩ (Path♯ u v , nullPath u v) f t
-```
-
-```agda
 envOne : V♯ → V♯
 envOne y = env {1} (λ _ → y)
 
@@ -103,7 +97,7 @@ module _ {n : ℕ} (e y : Fin n) (γ : Vec S n) where
     v = (lookup y γ) .fst
 
     readEntry : (z : S) → z .fst ∈ᵗ envOne v → z .fst ≡ pr (# 0) v
-    readEntry z = recP (z .fst) (pr (# 0) v)
+    readEntry z = recPath (z .fst) (pr (# 0) v)
       (λ { (lift zero , q) → sym q ; (lift (suc ()) , _) })
 
     entry∈ : (z : S) → z .fst ≡ pr (# 0) v → z .fst ∈ᵗ envOne v
@@ -299,7 +293,7 @@ module _ (B : S) where
                  → ⟨ γ ⊨ satGraphAt w c v ⟩♯
                  → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
   graphAt-unique {m} {n} ψ w c v γ qw qc h =
-    recP ((lookup v γ) .fst) ((Sat B (toB ψ)) .fst) step
+    recPath ((lookup v γ) .fst) ((Sat B (toB ψ)) .fst) step
       (graphAt-out w c v γ h)
     where
     step : GraphWitAt w c v γ → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
@@ -315,10 +309,6 @@ module _ (B : S) where
 </details>
 
 ```agda
-private
-  sh3 : ∀ {n} → Fin n → Fin (suc (suc (suc n)))
-  sh3 i = suc (suc (suc i))
-
 DefBody : ∀ {n} → Fin n → Formula S (suc (suc (suc n)))
 DefBody w = isCodeAt (suc zero) (sh3 w)
             ∧̇ ( satGraphAt (sh3 w) (suc zero) zero

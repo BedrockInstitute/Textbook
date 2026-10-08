@@ -29,7 +29,7 @@ module L.Ordinal.Linear {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯ )
+  using ( isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction )
@@ -56,7 +56,7 @@ ext-⊆ᵇ {A} {B} = extensionality A B
 
 ¬⊆ᵇ→witness : (A B : S) → (A ⊆ᵇ B → ⊥₀)
             → ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀)) ∥♯[ ℓ ]
-¬⊆ᵇ→witness A B ¬sub = null→stable Witness (isNull∥∥♯ _) λ ¬wit → ¬sub λ x x∈A →
+¬⊆ᵇ→witness A B ¬sub = null→stable Witness (null∥∥♯ _) λ ¬wit → ¬sub λ x x∈A →
   null→stable ((x ∈ˢ B) .fst) ((x ∈ˢ B) .snd) λ ¬x∈B → ¬wit ∣ x , (x∈A , ¬x∈B) ∣♯
   where
   Witness : hProp (ℓ-suc ℓ)
@@ -77,7 +77,7 @@ ord-tri = ∈-induction ZA nullZA stepA
   ZA A = (IsOrd A → (B : S) → IsOrd B → ∥ Tri A B ∥♯[ ℓ ])
        , isPropΠ λ _ → isPropΠ λ B → isPropΠ λ _ → Tri♯ A B .snd
   nullZA : (A : S) → isNull ℓ (ZA A)
-  nullZA A P d f o B o' = isNull∥∥♯ _ P d λ p → f p o B o'
+  nullZA A P d f o B o' = null∥∥♯ _ P d λ p → f p o B o'
 
   stepA : (A : S) → (∀ A' → A' ∈ᵗ A → ⟨ ZA A' ⟩) → ⟨ ZA A ⟩
   stepA A IHA ordA = ∈-induction ZB nullZB stepB
@@ -85,13 +85,13 @@ ord-tri = ∈-induction ZA nullZA stepA
     ZB : S → hProp (ℓ-suc ℓ)
     ZB B = (IsOrd B → ∥ Tri A B ∥♯[ ℓ ]) , isPropΠ λ _ → Tri♯ A B .snd
     nullZB : (B : S) → isNull ℓ (ZB B)
-    nullZB B P d f o = isNull∥∥♯ _ P d λ p → f p o
+    nullZB B P d f o = null∥∥♯ _ P d λ p → f p o
 
     stepB : (B : S) → (∀ B' → B' ∈ᵗ B → IsOrd B' → ∥ Tri A B' ∥♯[ ℓ ])
           → IsOrd B → ∥ Tri A B ∥♯[ ℓ ]
     stepB B IHB ordB =
-      byCases (⊆ᵇ-prop A B) (Tri♯ A B) (isNull∥∥♯ _)
-        (λ A⊆B → byCases (⊆ᵇ-prop B A) (Tri♯ A B) (isNull∥∥♯ _)
+      byCases (⊆ᵇ-prop A B) (Tri♯ A B) (null∥∥♯ _)
+        (λ A⊆B → byCases (⊆ᵇ-prop B A) (Tri♯ A B) (null∥∥♯ _)
           (λ B⊆A → ∣ inr (inl (ext-⊆ᵇ A⊆B B⊆A)) ∣♯)
           (λ ¬B⊆A → ∣ inl (rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) fromB
                                 (¬⊆ᵇ→witness B A ¬B⊆A)) ∣♯))

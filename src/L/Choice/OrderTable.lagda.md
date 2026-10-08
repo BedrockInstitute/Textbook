@@ -29,14 +29,14 @@ module L.Choice.OrderTable {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) wh
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; module Connectives; recΩ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; PathΩ )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr
@@ -46,7 +46,7 @@ open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasReplacementL; hasSeparationL )
 open import L.Recursion {ℓ} Ωr using ( mereFunct; smallDom )
 open import L.Coding.Model {ℓ} Ωr using ( domAt-intro; prʟ; prʟ-fst )
-open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both )
+open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2 )
 open import L.Coding.HierarchySequence {ℓ} Ωr using ( module RecShape )
 open import L.Choice.StageOrders {ℓ} Ωr using ( Mem; relOf; orderData; orderAt; carry )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
@@ -69,11 +69,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
-
-  PathΩ : V♯ → V♯ → Ω♯ ℓ
-  PathΩ a p = Path♯ a p , nullPath a p
 
   nullEqS : (a b : S) → isNull ℓ ((a ≡ b) , isSetS a b)
   nullEqS a b P d f = sepSheaf isSheafL P d a b f
@@ -618,7 +613,7 @@ module Described
           , isPropΠ λ _ → isPropΠ λ _ → (∥ Bundle α ∥♯ₚ[ ℓ ]) .snd
 
     nMot : (α : V♯) → isNull ℓ (Mot α)
-    nMot α P d g hα oα = isNull∥∥♯ _ P d λ p → g p hα oα
+    nMot α P d g hα oα = null∥∥♯ _ P d λ p → g p hα oα
 
   opaque
     tableAt♯ : (α : V♯) → ⟨ isL α ⟩ → IsOrd α → ∥ Bundle α ∥♯[ ℓ ]

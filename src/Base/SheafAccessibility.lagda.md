@@ -164,8 +164,8 @@ module Sheafified {A : Type ℓa} (_<_ : A → A → Type ℓr) (ℓ₀ : Level)
     go = ElimProp.elim {Z = λ {x} _ → ⟨ Z x ⟩} (λ {x} _ → ⟨ Z x ⟩isProp)
       (λ {x} f ih → step x ih) (λ {x} P d h ih → nZ x P d ih)
 
-  isNullAcc♯ : (x : A) → isNull ℓ₀ (Acc♯ x , isPropAcc♯)
-  isNullAcc♯ x P d f = glue P d f
+  nullAcc♯ : (x : A) → isNull ℓ₀ (Acc♯ x , isPropAcc♯)
+  nullAcc♯ x P d f = glue P d f
 ```
 
 <details open class="submodule-fold">

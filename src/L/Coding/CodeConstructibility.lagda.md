@@ -28,15 +28,15 @@ module L.Coding.CodeConstructibility {ℓ : Level} (Ωr : ΩResizing (ℓ-suc �
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.DoubleNegationSheaf  using ( ∥_∥♯[_]; ∣_∣♯; map♯; bind♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ωr
-  using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; #_; sucV )
+  using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; #_; sucV; pair-singleton )
 open import V.Coding {ℓ} Ωr using ( pr; pr-inj; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; IsOrd; Lset )
 open import L.Coding.Model {ℓ} Ωr using ( prʟ; prʟ-fst )
@@ -52,15 +52,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 ```agda
-private
-  pair-singleton : (a : V♯) → ⁅ a , a ⁆ ≡ ⁅ a ⁆s
-  pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
-    where
-    sub₁ : (z : V♯) → z ∈ᵗ ⁅ a , a ⁆ → z ∈ᵗ ⁅ a ⁆s
-    sub₁ z h = recΩ (z ∈ ⁅ a ⁆s) (⊎-rec singl← singl←) (pair→ h)
-    sub₂ : (z : V♯) → z ∈ᵗ ⁅ a ⁆s → z ∈ᵗ ⁅ a , a ⁆
-    sub₂ z h = pair← ∣ inl (singl→ h) ∣♯
-
 infixr 6 _∪_
 _∪_ : V♯ → V♯ → V♯
 A ∪ B = ⋃ ⁅ A , B ⁆

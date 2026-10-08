@@ -47,7 +47,7 @@ open import L.Coding.Model {ℓ} Ωr
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
         ; envOver-dom; envOverAt-transport; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ωr using ( numL; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7 )
 open import L.Coding.Injection {ℓ} Ωr using ( injAt; module Extract )
 open import L.Coding.Environment {ℓ} Ωr using ( lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} Ωr
@@ -314,22 +314,6 @@ module Code (α : S) (oα : IsOrd (α .fst)) (α∉ω : α .fst ∈ᵗ ω → �
 
 ```agda
   private
-    i0 : ∀ {k} → Fin (suc k)
-    i0 = zero
-    i1 : ∀ {k} → Fin (suc (suc k))
-    i1 = suc i0
-    i2 : ∀ {k} → Fin (suc (suc (suc k)))
-    i2 = suc i1
-    i3 : ∀ {k} → Fin (suc (suc (suc (suc k))))
-    i3 = suc i2
-    i4 : ∀ {k} → Fin (suc (suc (suc (suc (suc k)))))
-    i4 = suc i3
-    i5 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc k))))))
-    i5 = suc i4
-    i6 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc k)))))))
-    i6 = suc i5
-    i7 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc k))))))))
-    i7 = suc i6
     i8 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc (suc k)))))))))
     i8 = suc i7
     i12 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc k)))))))))))))

@@ -534,46 +534,122 @@ The three principles that the chapter separates supply different things.
 
 | Principle | Statement | Supplies |
 | --- | --- | --- |
-| excluded middle, not assumed | `Dec ⟨ P ⟩`{.Agda} for every `P`{.Agda} | a decision that can be inspected |
+| excluded middle, not assumed | `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} for every `P`{.Agda} | a decision that can be inspected |
 | internal excluded middle | `Q ∨̃ ¬̃ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by cases of any null goal |
 | stability | `¬̃ ¬̃ Q ⇒̃ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by contradiction inside `Ω♯ ℓ`{.Agda} |
 : Internal excluded middle proves null goals by cases but never hands out a decision
 
-Internal excluded middle does not yield the external decision `Dec ⟨ Q .fst ⟩`{.Agda}. That decision is a proposition, and it is dense, but it is not null in general; if it were, `byCases`{.Agda} would prove it and decide `Q`{.Agda} from outside.
+Internal excluded middle does not yield the external decision `⟨ Q .fst ⟩ ⊎ ⟨ ¬ Q .fst ⟩`{.Agda}. That decision is a proposition, and it is dense, but it is not null in general; if it were, `byCases`{.Agda} would prove it and decide `Q`{.Agda} from outside.
 <!--zh-->
 本章区分的三条原理提供的东西各不相同。
 
 | 原理 | 陈述 | 提供 |
 | --- | --- | --- |
-| 排中律，不假设 | 对每个 `P`{.Agda}，`Dec ⟨ P ⟩`{.Agda} | 可以检视的判定 |
+| 排中律，不假设 | 对每个 `P`{.Agda}，`⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} | 可以检视的判定 |
 | 内部排中律 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`Q ∨̃ ¬̃ Q`{.Agda} | 对任何零化目标分情形证明 |
 | 稳定性 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`¬̃ ¬̃ Q ⇒̃ Q`{.Agda} | 在 `Ω♯ ℓ`{.Agda} 内部的反证法 |
 : 内部排中律可以分情形证明零化目标，但从不交出判定
 
-内部排中律并不给出外部判定 `Dec ⟨ Q .fst ⟩`{.Agda}。这个判定是命题，也是稠密的，但一般不是零化命题；若它是零化命题，`byCases`{.Agda} 就会证明它，从而从外部判定 `Q`{.Agda}。
+内部排中律并不给出外部判定 `⟨ Q .fst ⟩ ⊎ ⟨ ¬ Q .fst ⟩`{.Agda}。这个判定是命题，也是稠密的，但一般不是零化命题；若它是零化命题，`byCases`{.Agda} 就会证明它，从而从外部判定 `Q`{.Agda}。
 <!--ja-->
 本章が区別する三つの原理は、それぞれ異なるものを与える。
 
 | 原理 | 主張 | 与えるもの |
 | --- | --- | --- |
-| 排中律、仮定しない | 各 `P`{.Agda} について `Dec ⟨ P ⟩`{.Agda} | 検査できる判定 |
+| 排中律、仮定しない | 各 `P`{.Agda} について `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} | 検査できる判定 |
 | 内部排中律 | 各 `Q : Ω♯ ℓ`{.Agda} について `Q ∨̃ ¬̃ Q`{.Agda} | 零化命題であるゴールの場合分けによる証明 |
 | 安定性 | 各 `Q : Ω♯ ℓ`{.Agda} について `¬̃ ¬̃ Q ⇒̃ Q`{.Agda} | `Ω♯ ℓ`{.Agda} の内部での背理法 |
 : 内部排中律は零化命題のゴールを場合分けで証明するが、判定を手渡すことはない
 
-内部排中律は外部の判定 `Dec ⟨ Q .fst ⟩`{.Agda} を与えない。この判定は命題であり稠密でもあるが、一般には零化命題ではない。もし零化命題なら、`byCases`{.Agda} がそれを証明し、外部から `Q`{.Agda} を判定してしまう。
+内部排中律は外部の判定 `⟨ Q .fst ⟩ ⊎ ⟨ ¬ Q .fst ⟩`{.Agda} を与えない。この判定は命題であり稠密でもあるが、一般には零化命題ではない。もし零化命題なら、`byCases`{.Agda} がそれを証明し、外部から `Q`{.Agda} を判定してしまう。
 <!--/-->
+
+<!--en-->
+## Small codes for propositions
+
+[Ω-resizing]{.term-ref #proposition-universe-resizing} gives the propositions at level `ℓ-suc ℓ`{.Agda} an equivalent copy `Ω`{.Agda} at level `ℓ`{.Agda}. Several chapters of the cumulative hierarchy work with this small copy directly: a set built at level `ℓ`{.Agda} can only be indexed by small types, so a proposition must be coded before it can select members. The encoding and its basic laws are stated here once.
+<!--zh-->
+## 命题的小编码
+
+[命题宇宙换级]{.term-ref #proposition-universe-resizing}为层级 `ℓ-suc ℓ`{.Agda} 上的命题提供层级 `ℓ`{.Agda} 上的一个等价副本 `Ω`{.Agda}。累积层级的若干章节直接使用这个小副本：在层级 `ℓ`{.Agda} 上构造的集合只能由小类型索引，所以命题必须先编码，才能用来挑选元素。这里把编码及其基本规律一次性陈述清楚。
+<!--ja-->
+## 命題の小さな符号
+
+[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}は、レベル `ℓ-suc ℓ`{.Agda} の命題に、レベル `ℓ`{.Agda} にある同値な複製 `Ω`{.Agda} を与える。累積階層のいくつかの章は、この小さな複製を直接使う。レベル `ℓ`{.Agda} で構成する集合は小さな型でしか添字づけられないので、命題は元を選ぶ前に符号化されなければならない。ここで符号化とその基本法則を一度だけ述べる。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Encoding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Construction** (`code`{.Agda}) The small type `Ω`{.Agda} is the first component of `Ωr`{.Agda}, and `code`{.Agda} is the forward map of its equivalence with `hProp (ℓ-suc ℓ)`{.Agda}. Because `hProp (ℓ-suc ℓ)`{.Agda} is a set, so is the equivalent type `Ω`{.Agda} (`isSetΩ`{.Agda}).
+<!--zh-->
+**构造** (`code`{.Agda}) 小类型 `Ω`{.Agda} 是 `Ωr`{.Agda} 的第一分量，`code`{.Agda} 是它与 `hProp (ℓ-suc ℓ)`{.Agda} 之间等价的正向映射。由于 `hProp (ℓ-suc ℓ)`{.Agda} 是集合，与之等价的类型 `Ω`{.Agda} 也是集合 (`isSetΩ`{.Agda})。
+<!--ja-->
+**構成** (`code`{.Agda}) 小さな型 `Ω`{.Agda} は `Ωr`{.Agda} の第一成分であり、`code`{.Agda} は `hProp (ℓ-suc ℓ)`{.Agda} との同値の順方向の写像である。`hProp (ℓ-suc ℓ)`{.Agda} は集合なので、それと同値な型 `Ω`{.Agda} も集合である (`isSetΩ`{.Agda})。
+<!--/-->
+
+```agda
+  Ω : Type ℓ
+  Ω = Ωr .fst
+
+  code : hProp (ℓ-suc ℓ) → Ω
+  code = equivFun (Ωr .snd)
+
+  isSetΩ : isSet Ω
+  isSetΩ = isOfHLevelRespectEquiv 2 (Ωr .snd) isSetHProp
+```
+
+<!--en-->
+**Lemma** (`code-inj`{.Agda}) Equal codes have interchangeable proofs. An equivalence is an embedding, so a path between codes comes back as a path between the propositions, along which a proof is transported.
+<!--zh-->
+**引理** (`code-inj`{.Agda}) 编码相等的命题，其证明可以互换。等价是嵌入，所以编码之间的路径可以取回为命题之间的路径，再沿它搬运证明。
+<!--ja-->
+**補題** (`code-inj`{.Agda}) 符号が等しい命題の証明は互いに移し合える。同値は埋め込みなので、符号の間の道は命題の間の道として取り戻され、それに沿って証明を輸送できる。
+<!--/-->
+
+```agda
+  code-inj : (Q R : hProp (ℓ-suc ℓ)) → code Q ≡ code R → ⟨ Q ⟩ → ⟨ R ⟩
+  code-inj Q R q = subst ⟨_⟩ (invEq (congEquiv (Ωr .snd)) q)
+```
+
+<!--en-->
+**Construction** (`decode`{.Agda}) A code is read back as a proposition at level `ℓ`{.Agda} by asking whether it equals the code of truth; this is a proposition because `Ω`{.Agda} is a set. Reading back a code recovers the original proposition up to logical equivalence: `decode-code→`{.Agda} is `code-inj`{.Agda} from truth, and `decode-code←`{.Agda} identifies an inhabited proposition with truth by propositional extensionality.
+<!--zh-->
+**构造** (`decode`{.Agda}) 把一个编码读回为层级 `ℓ`{.Agda} 上的命题，办法是问它是否等于真的编码；由于 `Ω`{.Agda} 是集合，这是一个命题。读回编码得到的命题与原命题逻辑等价：`decode-code→`{.Agda} 是从真出发的 `code-inj`{.Agda}，`decode-code←`{.Agda} 则用命题外延性把有证明的命题等同于真。
+<!--ja-->
+**構成** (`decode`{.Agda}) 符号がレベル `ℓ`{.Agda} の命題として読み戻されるのは、それが真の符号に等しいかを問うことによる。`Ω`{.Agda} は集合なので、これは命題である。符号を読み戻すと、もとの命題が論理的同値を除いて回復する。`decode-code→`{.Agda} は真から出発する `code-inj`{.Agda} であり、`decode-code←`{.Agda} は命題外延性によって証明をもつ命題を真と同一視する。
+<!--/-->
+
+```agda
+  decode : Ω → hProp ℓ
+  decode c = (code ⊤ ≡ c) , isSetΩ _ _
+
+  decode-code→ : (Q : hProp (ℓ-suc ℓ)) → ⟨ decode (code Q) ⟩ → ⟨ Q ⟩
+  decode-code→ Q q = code-inj ⊤ Q q tt*
+
+  decode-code← : (Q : hProp (ℓ-suc ℓ)) → ⟨ Q ⟩ → ⟨ decode (code Q) ⟩
+  decode-code← Q x = cong code (⇔toPath (λ _ → x) (λ _ → tt*))
+```
+
+</div>
+</details>
 
 <!--en-->
 ## Recap
 
-Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), and the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), so types and structures can be defined by cases as well. Under propositional resizing, null and stable propositions coincide (`null→stable`{.Agda}, `stable↔null`{.Agda}), a dense truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}), and a unique element of a sheaf can be extracted (`extract`{.Agda}). Under Ω-resizing, every truth value in `Ω♯ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). Thus a case distinction on an undecided proposition produces data whenever the target is a sheaf, and propositional resizing makes the logic of null propositions classical without any external decision.
+Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), and the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), so types and structures can be defined by cases as well. Under propositional resizing, null and stable propositions coincide (`null→stable`{.Agda}, `stable↔null`{.Agda}), a dense truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}), and a unique element of a sheaf can be extracted (`extract`{.Agda}). Under Ω-resizing, every truth value in `Ω♯ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). Thus a case distinction on an undecided proposition produces data whenever the target is a sheaf, and propositional resizing makes the logic of null propositions classical without any external decision. The module `Encoding`{.Agda} gives propositions small codes (`code`{.Agda}, `decode`{.Agda}) for the chapters that index sets by them.
 <!--zh-->
 ## 小结
 
-对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，而层宇宙是层 (`isSheaf𝔅`{.Agda})，所以类型与结构也可以按情形定义。在命题换级之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，稠密的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})，层中的唯一元素可以被取出 (`extract`{.Agda})。在命题宇宙换级之下，`Ω♯ ℓ`{.Agda} 中的每个真值都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；命题换级使零化命题的逻辑成为经典逻辑，而无需任何外部判定。
+对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，而层宇宙是层 (`isSheaf𝔅`{.Agda})，所以类型与结构也可以按情形定义。在命题换级之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，稠密的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})，层中的唯一元素可以被取出 (`extract`{.Agda})。在命题宇宙换级之下，`Ω♯ ℓ`{.Agda} 中的每个真值都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；命题换级使零化命题的逻辑成为经典逻辑，而无需任何外部判定。模块 `Encoding`{.Agda} 为命题提供小编码 (`code`{.Agda}、`decode`{.Agda})，供以命题索引集合的章节使用。
 <!--ja-->
 ## まとめ
 
-任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層である (`isSheaf𝔅`{.Agda}) ので、型や構造も場合分けで定義できる。命題リサイズのもとでは、零化命題と安定な命題は一致し (`null→stable`{.Agda}、`stable↔null`{.Agda})、稠密な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立ち (`excluded-middle`{.Agda}、`byCases`{.Agda})、層の一意な元を取り出せる (`extract`{.Agda})。命題宇宙リサイズのもとでは、`Ω♯ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。したがって、行き先が層であれば、判定されていない命題についての場合分けはデータを作り、命題リサイズは外部の判定なしに零化命題の論理を古典的にする。
+任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層である (`isSheaf𝔅`{.Agda}) ので、型や構造も場合分けで定義できる。命題リサイズのもとでは、零化命題と安定な命題は一致し (`null→stable`{.Agda}、`stable↔null`{.Agda})、稠密な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立ち (`excluded-middle`{.Agda}、`byCases`{.Agda})、層の一意な元を取り出せる (`extract`{.Agda})。命題宇宙リサイズのもとでは、`Ω♯ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。したがって、行き先が層であれば、判定されていない命題についての場合分けはデータを作り、命題リサイズは外部の判定なしに零化命題の論理を古典的にする。モジュール `Encoding`{.Agda} は、命題で集合を添字づける章のために、命題に小さな符号 (`code`{.Agda}、`decode`{.Agda}) を与える。
 <!--/-->

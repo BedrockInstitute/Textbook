@@ -29,7 +29,7 @@ module L.Choice.FiniteStageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
+  using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
 open import Base.InternalClassical using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -411,13 +411,13 @@ module Search {A : Type (ℓ-suc ℓ)} (_≺_ : A → A → Type (ℓ-suc ℓ))
     private module W = Sheafified _≺_ ℓ
 
     wellFounded : W.WellFounded♯
-    wellFounded a = null→stable (W.Acc♯ a , W.isPropAcc♯) (W.isNullAcc♯ a) λ nh →
+    wellFounded a = null→stable (W.Acc♯ a , W.isPropAcc♯) (W.nullAcc♯ a) λ nh →
       absurd♯ (λ found → found .snd .fst (W.acc (below found))) (least NotAcc ∣ a , nh ∣♯)
       where
       NotAcc : A → hProp (ℓ-suc ℓ)
       NotAcc b = (W.Acc♯ b → ⊥₀) , isProp→ isProp⊥
       below : (found : Σ[ m ∶ A ] Least NotAcc m) (b : A) → b ≺ found .fst → W.Acc♯ b
-      below found b hb = null→stable (W.Acc♯ b , W.isPropAcc♯) (W.isNullAcc♯ b)
+      below found b hb = null→stable (W.Acc♯ b , W.isPropAcc♯) (W.nullAcc♯ b)
         (λ nb → found .snd .snd b nb hb)
 ```
 
@@ -438,7 +438,7 @@ precedes : (R : S → S → hProp (ℓ-suc ℓ)) (A : S) → S → S → hProp (
 precedes R A x y = ∥ Σ[ z ∶ S ] Witness R A x y z ∥♯ₚ[ ℓ ]
 
 nullPrecedes : (R : S → S → hProp (ℓ-suc ℓ)) (A x y : S) → isNull ℓ (precedes R A x y)
-nullPrecedes R A x y = isNull∥∥♯ _
+nullPrecedes R A x y = null∥∥♯ _
 
 precedes-irrefl : (R : S → S → hProp (ℓ-suc ℓ)) (A x : S) → ⟨ precedes R A x x ⟩ → ⊥₀
 precedes-irrefl R A x h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (t .snd .snd .snd .fst (t .snd .snd .fst))) h .lower
@@ -489,7 +489,7 @@ module Difference (R : S → S → hProp (ℓ-suc ℓ)) (A : S)
 
   precedes-tri : (x y : S) → ((w : S) → w ∈ᵗ x → w ∈ᵗ A) → ((w : S) → w ∈ᵗ y → w ∈ᵗ A)
                → ⟨ Tri♯ (precedes R A) x y ⟩
-  precedes-tri x y x⊆ y⊆ = byCases Some (Tri♯ (precedes R A) x y) (isNull∥∥♯ _) present absent
+  precedes-tri x y x⊆ y⊆ = byCases Some (Tri♯ (precedes R A) x y) (null∥∥♯ _) present absent
     where
     Apart : S → hProp (ℓ-suc ℓ)
     Apart w = ∥ ((w ∈ᵗ x) × (w ∈ᵗ y → ⊥₀)) ⊎ ((w ∈ᵗ x → ⊥₀) × (w ∈ᵗ y)) ∥♯ₚ[ ℓ ]
@@ -516,7 +516,7 @@ module Difference (R : S → S → hProp (ℓ-suc ℓ)) (A : S)
 
     present : ⟨ Some ⟩ → ⟨ Tri♯ (precedes R A) x y ⟩
     present hs = bind♯ (baseLeast Apart hs) λ found →
-      byCases ((found .fst ∈ x) .fst) (Tri♯ (precedes R A) x y) (isNull∥∥♯ _)
+      byCases ((found .fst ∈ x) .fst) (Tri♯ (precedes R A) x y) (null∥∥♯ _)
         (λ mx → ∣ gt ∣ found .fst , (found .snd .fst , (mx , (m∉y found mx , agYX found))) ∣♯ ∣♯)
         (λ nmx → ∣ lt ∣ found .fst , (found .snd .fst , (my found nmx , (nmx , agXY found))) ∣♯ ∣♯)
       where
@@ -716,8 +716,8 @@ levelExists a = bind♯ (inSome (a .fst) (a .snd)) λ t → descend (t .fst) (t 
   descend = WFI.induction <-wellfounded step
     where
     step : (n : ℕ) → ((m : ℕ) → m < n → P m) → P n
-    step n ih a∈ = byCases Earlier Goal (isNull∥∥♯ _)
-      (rec♯ Goal (isNull∥∥♯ _) (λ u → ih (u .fst) (u .snd .fst) (u .snd .snd)))
+    step n ih a∈ = byCases Earlier Goal (null∥∥♯ _)
+      (rec♯ Goal (null∥∥♯ _) (λ u → ih (u .fst) (u .snd .fst) (u .snd .snd)))
       (λ ne → ∣ n , (a∈ , λ m m<n m∈ → ne ∣ m , (m<n , m∈) ∣♯) ∣♯)
       where
       Earlier : hProp (ℓ-suc ℓ)
@@ -749,8 +749,8 @@ limit-irrefl a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) 
   go (ka , kb , la , lb , inr (_ , h)) = before-irrefl ka (a .fst) h
 
 limit-trans : (a b c : Limit) → a ≺ b → b ≺ c → a ≺ c
-limit-trans a b c h k = rec♯ (≺ₚ a c) (isNull∥∥♯ _)
-  (λ s → rec♯ (≺ₚ a c) (isNull∥∥♯ _) (λ t → ∣ join s t ∣♯) k) h
+limit-trans a b c h k = rec♯ (≺ₚ a c) (null∥∥♯ _)
+  (λ s → rec♯ (≺ₚ a c) (null∥∥♯ _) (λ t → ∣ join s t ∣♯) k) h
   where
   Rec : Limit → Limit → Type (ℓ-suc ℓ)
   Rec u v = Σ[ ku ∶ ℕ ] Σ[ kv ∶ ℕ ] (IsLevel u ku × IsLevel v kv × LimitLt u v ku kv)
@@ -806,9 +806,9 @@ accByLevel = WFI.induction <-wellfounded outer
     Z u = ((c : Limit) → IsLevel c k → c .fst ≡ u .fst → WL.Acc♯ c)
         , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WL.isPropAcc♯
     nZ : (u : Point k) → isNull ℓ (Z u)
-    nZ u P d f c lc e = WL.isNullAcc♯ c P d λ p → f p c lc e
+    nZ u P d f c lc e = WL.nullAcc♯ c P d λ p → f p c lc e
     step : (u : Point k) → ((v : Point k) → Below k v u → ⟨ Z v ⟩) → ⟨ Z u ⟩
-    step u ihu c lc e = WL.acc λ d d≺c → rec♯ (WL.Acc♯ d , WL.isPropAcc♯) (WL.isNullAcc♯ d)
+    step u ihu c lc e = WL.acc λ d d≺c → rec♯ (WL.Acc♯ d , WL.isPropAcc♯) (WL.nullAcc♯ d)
       (λ t → descend d (t .fst) (t .snd .snd .fst)
                (subst2 (LimitLt d c) refl (level-unique c (t .snd .snd .snd .fst) lc) (t .snd .snd .snd .snd)))
       d≺c
@@ -824,7 +824,7 @@ accByLevel = WFI.induction <-wellfounded outer
     inside = Sheafified.induction (Below k) ℓ Ok.wellFounded Z nZ step
 
 limit-wf : WL.WellFounded♯
-limit-wf a = rec♯ (WL.Acc♯ a , WL.isPropAcc♯) (WL.isNullAcc♯ a)
+limit-wf a = rec♯ (WL.Acc♯ a , WL.isPropAcc♯) (WL.nullAcc♯ a)
   (λ t → accByLevel (t .fst) a (t .snd)) (levelExists a)
 
 limitOrder : SWO♯ Limit

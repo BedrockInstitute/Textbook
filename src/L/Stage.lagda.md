@@ -29,7 +29,7 @@ module L.Stage {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯ )
+  using ( isNull; null∧; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction )
@@ -92,12 +92,12 @@ module _ (P : S → Ω♯ ℓ) where
     Z α = (IsOrd α → ⟨ P α ⟩♯ → ∥ LeastOrd ∥♯[ ℓ ])
         , isPropΠ λ _ → isPropΠ λ _ → ∥ LeastOrd ∥♯ₚ[ ℓ ] .snd
     nullZ : (α : S) → isNull ℓ (Z α)
-    nullZ α Q d f o p = isNull∥∥♯ _ Q d λ q → f q o p
+    nullZ α Q d f o p = null∥∥♯ _ Q d λ q → f q o p
 
     step : (α : S) → (∀ β → β ∈ᵗ α → IsOrd β → ⟨ P β ⟩♯ → ∥ LeastOrd ∥♯[ ℓ ])
          → IsOrd α → ⟨ P α ⟩♯ → ∥ LeastOrd ∥♯[ ℓ ]
-    step α IH ordα pα = byCases Smaller ∥ LeastOrd ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
-      (rec♯ ∥ LeastOrd ∥♯ₚ[ ℓ ] (isNull∥∥♯ _)
+    step α IH ordα pα = byCases Smaller ∥ LeastOrd ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+      (rec♯ ∥ LeastOrd ∥♯ₚ[ ℓ ] (null∥∥♯ _)
         λ t → IH (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd))
       (λ ¬S → ∣ α , (ordα , pα , λ γ ordγ pγ γ∈α → ¬S ∣ γ , (γ∈α , (ordγ , pγ)) ∣♯) ∣♯)
       where
@@ -107,7 +107,7 @@ module _ (P : S → Ω♯ ℓ) where
   opaque
     leastOrd : ∥ Σ[ α ∶ S ] (IsOrd α × ⟨ P α ⟩♯) ∥♯[ ℓ ] → LeastOrd
     leastOrd t = extract isSheafV♯ Least nullLeast least-unique
-      (rec♯ ∥ LeastOrd ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ u → leastOrdBelow (u .fst) (u .snd .fst) (u .snd .snd)) t)
+      (rec♯ ∥ LeastOrd ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ u → leastOrdBelow (u .fst) (u .snd .fst) (u .snd .snd)) t)
 ```
 
 </div>

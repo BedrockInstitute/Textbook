@@ -45,14 +45,13 @@ open import L.Constructible {ℓ} Ωr using
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; #∈ω )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; Lset-suc )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL-fst )
-open import L.Coding.Expressions {ℓ} Ωr using ( sucAtL )
+open import L.Coding.Expressions {ℓ} Ωr using
+  ( sucAtL; sh; i0; i1; i2; i3; i8 )
 open import L.Coding.NumeralBound {ℓ} Ωr using ( module Bound )
 open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes )
 open import L.Coding.Model {ℓ} Ωr using ( container )
 open import L.Coding.Quantification {ℓ} Ωr using
-  ( sh; i0; i1; i2; i3; i8; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9
-  ; down; suc-out; suc-in; sndEx; sndAll; bothAll
-  ; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
+  ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; down; suc-out; suc-in; sndEx; sndAll; bothAll; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
 open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags; shN )
 open import L.Coding.EnvironmentTower {ℓ} Ωr using ( nn; module Tower )
 open import L.Hierarchy {ℓ} Ωr using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )

@@ -29,14 +29,13 @@ module L.Coding.EnvironmentSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; isSheaf; glueSheaf; glueSheaf-β; sepSheaf
-        ; module Connectives; recΩ )
+  using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; module Connectives; recΩ )
 open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ωr using ( #_ )
 open import V.Coding {ℓ} Ωr using ( pr; #-inj′; #mono; pr-inj )
@@ -70,8 +69,6 @@ module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 
 private
-  PathΩ : V♯ → V♯ → Ω♯ ℓ
-  PathΩ x y = Path♯ x y , nullPath x y
 
   isSheafS : isSheaf ℓ S
   isSheafS P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)

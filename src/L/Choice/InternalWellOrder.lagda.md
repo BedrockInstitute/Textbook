@@ -28,7 +28,7 @@ module L.Choice.InternalWellOrder {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) 
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; isNull∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
@@ -57,6 +57,7 @@ open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate )
 open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes )
 open import L.Hierarchy {ℓ} Ωr using ( Lset-only; Lset-defines )
 open import L.WellOrder.Base {ℓ} using ( SWO♯ )
+open import L.Coding.Expressions {ℓ} Ωr using ( sh2; sh3; sh6 )
 ```
 
 ```agda
@@ -68,8 +69,6 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 
 ```agda
 private
-  sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
-  sh6 i = suc (suc (suc (suc (suc (suc i)))))
 
   iTow iRel iCod iOrd iNil : ∀ {n} → Fin (suc (suc (suc (suc (suc (suc n))))))
   iTow = suc (suc (suc (suc (suc zero))))
@@ -281,8 +280,8 @@ module Reading {n : ℕ} (d f u v : Fin n) (γ : Vec S n) (od : IsOrd ((lookup d
 
       hstep : ⟨ stepOrder δ od .fst a b ⟩♯ → ∥ Holds ∥♯[ ℓ ]
       hstep cmp =
-        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ n₁ →
-        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (isNull∥∥♯ _) (λ n₂ →
+        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ n₁ →
+        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ n₂ →
           map♯ (λ lt → K.holds-in (n₁ .fst) (n₂ .fst) (K.leastFst-in (n₁ .fst) (n₁ .snd))
                                     (K.leastSnd-in (n₂ .fst) (n₂ .snd)) lt)
                (stepAt-read δ ordW a b (n₁ .fst) (n₂ .fst) (n₁ .snd) (n₂ .snd) cmp))
@@ -322,7 +321,7 @@ module Reading {n : ℕ} (d f u v : Fin n) (γ : Vec S n) (od : IsOrd ((lookup d
       GoalP = ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ]
 
       nGoal : isNull ℓ GoalP
-      nGoal = isNull∥∥♯ _
+      nGoal = null∥∥♯ _
 
       T₁ : Type (ℓ-suc ℓ)
       T₁ = Σ[ tw ∶ S ] One tw
