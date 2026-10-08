@@ -12,33 +12,34 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves that, over an index set closed under subcodes, a table that satisfies the table specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that, over an index set closed under subcodes, a table that satisfies the table specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：在对子码封闭的索引集上，满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的规范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：在对子码封闭的索引集上，满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的规范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての標準的なデータから、その仕様の各節を導く (`SatHoldsC`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての標準的なデータから、その仕様の各節を導く (`SatHoldsC`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.PinnedRecursion {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.PinnedRecursion {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
-open import V.Constructions {ℓ} Ωr using ( #_; sucV )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; module VCode )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ-fst; codeBridge )

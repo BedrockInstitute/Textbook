@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter represents inside the constructible universe the finite iterates of a definable step from a starting set. Finite correct tables give each iterate and prove it unique, replacement gathers the iterates and their indexed graph (`iter`{.Agda}), and union collects every member reached after finitely many steps (`iterUnion`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter represents inside the constructible universe the finite iterates of a definable step from a starting set. Finite correct tables give each iterate and prove it unique, replacement gathers the iterates and their indexed graph (`iter`{.Agda}), and union collects every member reached after finitely many steps (`iterUnion`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部表示可定义步骤从一个起始集合出发的各次有限迭代。有限的正确表给出每次迭代并证明其唯一，替换收集这些迭代及其带索引的图 (`iter`{.Agda})，并集则收集经有限步到达的全部元素 (`iterUnion`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部表示可定义步骤从一个起始集合出发的各次有限迭代。有限的正确表给出每次迭代并证明其唯一，替换收集这些迭代及其带索引的图 (`iter`{.Agda})，并集则收集经有限步到达的全部元素 (`iterUnion`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、定義可能な操作を始集合から有限回反復した結果を、構成可能宇宙の内部で表す。有限な正しい表が各反復を与えてその一意性を示し、置換が反復と添字つきグラフを集め (`iter`{.Agda})、和集合が有限回の後に到達するすべての要素を集める (`iterUnion`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、定義可能な操作を始集合から有限回反復した結果を、構成可能宇宙の内部で表す。有限な正しい表が各反復を与えてその一意性を示し、置換が反復と添字つきグラフを集め (`iter`{.Agda})、和集合が有限回の後に到達するすべての要素を集める (`iterUnion`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.OmegaRecursion {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.OmegaRecursion {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj )
-open import V.Constructions {ℓ} Ωr using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; ∈#-elim; boundingOrd )
 open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )

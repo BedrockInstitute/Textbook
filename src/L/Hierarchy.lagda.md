@@ -12,32 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各层的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的层所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；层级是每个索引处记录的集合恰为带该索引的层的情形 (`IsLset`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各层的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的层所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；层级是每个索引处记录的集合恰为带该索引的层的情形 (`IsLset`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Hierarchy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Hierarchy {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; recΩ
         ; module Connectives )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord )
@@ -54,7 +54,6 @@ open import L.Coding.Expressions {ℓ} Ωr using ( sh2 )
 open ZFStructure 𝒮ʟ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (ΩResizing→Resizing Ωr) using ( extract )
 
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )

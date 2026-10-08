@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter writes `tableAt`{.Agda}, a bounded formula stating that a candidate table of keys and values obeys the ten constructor clauses of satisfaction together with conditions on its domain, and shows with `Δ₀-tableAt`{.Agda} that it is bounded. The formula says only what a table must satisfy; that a table exists and is unique is proved later. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes `tableAt`{.Agda}, a bounded formula stating that a candidate table of keys and values obeys the ten constructor clauses of satisfaction together with conditions on its domain, and shows with `Δ₀-tableAt`{.Agda} that it is bounded. The formula says only what a table must satisfy; that a table exists and is unique is proved later. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出 `tableAt`{.Agda}，这是一条有界公式，说由键与取值构成的候选表服从满足关系的十条构造子子句以及关于其定义域的条件，并用 `Δ₀-tableAt`{.Agda} 证明它是有界的。该公式只陈述表必须满足的条件；表的存在与唯一性留待后文证明。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `tableAt`{.Agda}，这是一条有界公式，说由键与取值构成的候选表服从满足关系的十条构造子子句以及关于其定义域的条件，并用 `Δ₀-tableAt`{.Agda} 证明它是有界的。该公式只陈述表必须满足的条件；表的存在与唯一性留待后文证明。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有界な論理式 `tableAt`{.Agda} を書き下す。これは、鍵と値からなる候補の表が、充足関係の十個の構成子の節と、その定義域についての条件に従うことを述べるものであり、`Δ₀-tableAt`{.Agda} によってそれが有界であることを示す。この式は表が満たすべき条件を述べるだけであり、表の存在と一意性は後で証明される。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `tableAt`{.Agda} を書き下す。これは、鍵と値からなる候補の表が、充足関係の十個の構成子の節と、その定義域についての条件に従うことを述べるものであり、`Δ₀-tableAt`{.Agda} によってそれが有界であることを示す。この式は表が満たすべき条件を述べるだけであり、表の存在と一意性は後で証明される。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionClauses {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.SatisfactionClauses {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda

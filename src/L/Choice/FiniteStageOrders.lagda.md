@@ -12,30 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the limit stage (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the limit stage (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成极限层上的良序 (`limitOrder`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成极限层上的良序 (`limitOrder`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、極限段階上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、極限段階上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.FiniteStageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.FiniteStageOrders {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( ∅-empty; #_; ω; ω→ )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅-empty; #_; ω; ω→ )
 open import L.Constructible {ℓ} Ωr using ( IsOrd; Lset; Lset-out; 𝒟ₒ; 𝒟ₒ∋⊆ )
 open import L.Ordinal {ℓ} Ωr using ( numeral-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( finSet; finSet-in; finSet-out; Lset-suc; module FinOf )
@@ -45,7 +45,7 @@ open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯ )
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (ΩResizing→Resizing Ωr) using ( null→stable; byCases; excluded-middle )
+open Classical (Ω♯r→NR Ωr) using ( null→stable; byCases; excluded-middle )
 ```
 
 ```agda

@@ -844,6 +844,52 @@ recΩ T = rec♯ (T .fst) (T .snd)
 ```
 
 <!--en-->
+The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses that test them. Taking both at the same level gives a second, smaller collection.
+
+**Definition** (`Ω₀`{.Agda}) The *small truth values* at level `ℓ`{.Agda} are the propositions at level `ℓ`{.Agda} that are null for dense propositions at the same level `ℓ`{.Agda}.
+<!--zh-->
+`Ω♯ ℓ`{.Agda} 的真值比检验它们的稠密假设高一个层级。把两者取在同一层级上，就得到第二个、更小的集合。
+
+**定义** (`Ω₀`{.Agda}) 层级 `ℓ`{.Agda} 上的*小真值*，是层级 `ℓ`{.Agda} 上、相对于同一层级 `ℓ`{.Agda} 的稠密命题为零化的命题。
+<!--ja-->
+`Ω♯ ℓ`{.Agda} の真理値は、それを検査する稠密な仮定より一つ上のレベルにある。両者を同じレベルにとると、二つ目の、より小さな集まりが得られる。
+
+**定義** (`Ω₀`{.Agda}) レベル `ℓ`{.Agda} の*小さな真理値*とは、レベル `ℓ`{.Agda} の命題のうち、同じレベル `ℓ`{.Agda} の稠密命題に関して零化命題であるものである。
+<!--/-->
+
+```agda
+Ω₀ : (ℓ : Level) → Type (ℓ-suc ℓ)
+Ω₀ ℓ = hProp♯ ℓ ℓ
+```
+
+<!--en-->
+**Lemma** (`Ω₀≡`{.Agda}) Two small truth values are equal when each implies the other. This is `hProp♯≡`{.Agda} with both levels given: the level `ℓ-max ℓ ℓ`{.Agda} of the underlying proposition reduces to `ℓ`{.Agda}, so Agda cannot recover the two levels from it.
+<!--zh-->
+**引理** (`Ω₀≡`{.Agda}) 两个小真值若互相蕴涵则相等。这就是写明两个层级的 `hProp♯≡`{.Agda}：底层命题的层级 `ℓ-max ℓ ℓ`{.Agda} 化简为 `ℓ`{.Agda}，所以 Agda 无法从中还原这两个层级。
+<!--ja-->
+**補題** (`Ω₀≡`{.Agda}) 二つの小さな真理値は、互いに他を含意すれば等しい。これは二つのレベルを明示した `hProp♯≡`{.Agda} である。基礎となる命題のレベル `ℓ-max ℓ ℓ`{.Agda} は `ℓ`{.Agda} に簡約されるので、Agda はそこから二つのレベルを復元できない。
+<!--/-->
+
+```agda
+Ω₀≡ : ∀ {ℓ} {A B : Ω₀ ℓ} → (⟨ A ⟩♯ → ⟨ B ⟩♯) → (⟨ B ⟩♯ → ⟨ A ⟩♯) → A ≡ B
+Ω₀≡ {ℓ} = hProp♯≡ {ℓ} {ℓ}
+```
+
+<!--en-->
+**Construction** (`↑₀`{.Agda}) A small truth value is lifted to `Ω♯ ℓ`{.Agda} by `Lift`{.Agda}. Nullness survives the lift, since a dense hypothesis is tested through `lower`{.Agda}.
+<!--zh-->
+**构造** (`↑₀`{.Agda}) 小真值经 `Lift`{.Agda} 抬升到 `Ω♯ ℓ`{.Agda}。零化性在抬升后保留，因为稠密假设经由 `lower`{.Agda} 来检验。
+<!--ja-->
+**構成** (`↑₀`{.Agda}) 小さな真理値は `Lift`{.Agda} によって `Ω♯ ℓ`{.Agda} へ持ち上げられる。稠密な仮定は `lower`{.Agda} を通して検査されるので、零化性は持ち上げの後も保たれる。
+<!--/-->
+
+```agda
+↑₀ : ∀ {ℓ} → Ω₀ ℓ → Ω♯ ℓ
+↑₀ {ℓ} (Q , n) = (Lift {ℓ} {ℓ-suc ℓ} ⟨ Q ⟩ , isOfHLevelLift 1 ⟨ Q ⟩isProp)
+               , λ P d f → lift (n P d λ p → lower (f p))
+```
+
+<!--en-->
 The connectives of this logic are collected in a module that fixes the level. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the superscript `♯`{.Agda}: the superscript reads well after a name but crowds a symbol.
 <!--zh-->
 这一逻辑的联结词收在一个固定层级的模块中。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 `♯`{.Agda}：上标跟在名字后面易读，跟在符号后面则显得臃肿。
@@ -995,13 +1041,13 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 <!--en-->
 ## Recap
 
-We defined dense propositions (`isDense`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along dense hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence, and the connectives of `Ω♯`{.Agda} complete a logic of null propositions. Thus null propositions answer the first opening question, and the sheaf existential answers the second. The next chapter shows that, once propositions can be resized, every null proposition is stable and the logic of `Ω♯`{.Agda} satisfies excluded middle.
+We defined dense propositions (`isDense`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along dense hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence, and the connectives of `Ω♯`{.Agda} complete a logic of null propositions; one level down, the small truth values `Ω₀`{.Agda} are tested at their own level and read in `Ω♯`{.Agda} through `↑₀`{.Agda}. Thus null propositions answer the first opening question, and the sheaf existential answers the second. The next chapter shows that, once propositions can be resized, every null proposition is stable and the logic of `Ω♯`{.Agda} satisfies excluded middle.
 <!--zh-->
 ## 小结
 
-我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以换级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
+我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身层级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以换级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
 <!--ja-->
 ## まとめ
 
-稠密命題 (`isDense`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、稠密な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、`Ω♯`{.Agda} の結合子が零化命題の論理を完成させる。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに答える。次章では、命題をリサイズできれば、すべての零化命題は安定であり、`Ω♯`{.Agda} の論理が排中律を満たすことを示す。
+稠密命題 (`isDense`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、稠密な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、`Ω♯`{.Agda} の結合子が零化命題の論理を完成させる。一つ下の小さな真理値 `Ω₀`{.Agda} は自分のレベルで検査され、`↑₀`{.Agda} を通して `Ω♯`{.Agda} の真理値として読まれる。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに答える。次章では、命題をリサイズできれば、すべての零化命題は安定であり、`Ω♯`{.Agda} の論理が排中律を満たすことを示す。
 <!--/-->

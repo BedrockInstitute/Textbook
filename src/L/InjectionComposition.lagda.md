@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.InjectionComposition {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.InjectionComposition {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} Ωr using ( sucV; #_; ω )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; #_; ω )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd )
 open import L.Ordinal {ℓ} Ωr using ( ω-ord; #∈ω )
 import L.Ordinal.SquareLaw {ℓ} Ωr as SQ

@@ -12,32 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves by induction on syntax that the codes of terms and formulas (`codeTmL`{.Agda}, `codeL`{.Agda}) and the graphs of finite environments (`envL`{.Agda}) belong to the constructible universe. It then gathers data over all subformulas of a formula into a constructible tree, the subformula closure, and characterizes its members as the keys of subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves by induction on syntax that the codes of terms and formulas (`codeTmL`{.Agda}, `codeL`{.Agda}) and the graphs of finite environments (`envL`{.Agda}) belong to the constructible universe. It then gathers data over all subformulas of a formula into a constructible tree, the subformula closure, and characterizes its members as the keys of subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对语法作归纳，证明项与公式的码 (`codeTmL`{.Agda}、`codeL`{.Agda}) 以及有穷环境的图 (`envL`{.Agda}) 都属于可构造宇宙。随后把一条公式的所有子公式上的数据汇集成一棵可构造的树，即子公式闭包，并把它的成员刻画为各子公式的键。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对语法作归纳，证明项与公式的码 (`codeTmL`{.Agda}、`codeL`{.Agda}) 以及有穷环境的图 (`envL`{.Agda}) 都属于可构造宇宙。随后把一条公式的所有子公式上的数据汇集成一棵可构造的树，即子公式闭包，并把它的成员刻画为各子公式的键。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構文に関する帰納法で、項と論理式の符号 (`codeTmL`{.Agda}、`codeL`{.Agda}) および有限環境のグラフ (`envL`{.Agda}) が構成可能宇宙に属することを証明する。続いて、論理式のすべての部分式にわたるデータを構成可能な木、すなわち部分式の閉包にまとめ、その要素を各部分式の鍵として特徴づける。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構文に関する帰納法で、項と論理式の符号 (`codeTmL`{.Agda}、`codeL`{.Agda}) および有限環境のグラフ (`envL`{.Agda}) が構成可能宇宙に属することを証明する。続いて、論理式のすべての部分式にわたるデータを構成可能な木、すなわち部分式の閉包にまとめ、その要素を各部分式の鍵として特徴づける。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeConstructibility {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.CodeConstructibility {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf  using ( ∥_∥♯[_]; ∣_∣♯; map♯; bind♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; #_; sucV; pair-singleton )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; module VCode )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; IsOrd; Lset )
 open import L.Coding.Model {ℓ} Ωr using ( prʟ; prʟ-fst )
 open import L.Coding.Expressions {ℓ} Ωr using ( numL )

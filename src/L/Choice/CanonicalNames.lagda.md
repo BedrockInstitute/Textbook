@@ -12,25 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a name, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a name, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-后继层的元素由一条公式及前一层中的有限多个参数确定。本章把这些数据封装为名字，证明一个层的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+后继层的元素由一条公式及前一层中的有限多个参数确定。本章把这些数据封装为名字，证明一个层的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを名前としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを名前としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.CanonicalNames {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.CanonicalNames {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; Ω♯r→NR; module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -40,9 +41,9 @@ open import FOL.Manipulation.Relabelling using ( embed-⊨ )
 open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs₁ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
-open import V.Constructions {ℓ} Ωr using ( self∈sucV; #_; ω )
-open import V.Coding {ℓ} Ωr using ( pr; module VCode )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( self∈sucV; #_; ω )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; module VCode )
 open import L.Constructible {ℓ} Ωr using ( Lset; Lset-mono; 𝒟ₒ; 𝒟ₒ-inv )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Ordinal {ℓ} Ωr using ( numeral-ord; #∈ω )
@@ -454,7 +455,7 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
 
   leastName : (x : S) → ∥ Σ[ a ∶ Name ] ⟨ Denotes x a ⟩♯ ∥♯[ ℓ ]
             → ∥ Σ[ a ∶ Name ] IsLeast nameOrder (Denotes x) a ∥♯[ ℓ ]
-  leastName x = leastExists nameOrder (ΩResizing→Resizing Ωr) (Denotes x)
+  leastName x = leastExists nameOrder (Classical.excluded-middle (Ω♯r→NR Ωr)) (Denotes x)
 ```
 
 </div>

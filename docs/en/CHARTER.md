@@ -9,11 +9,13 @@ links here for the complete treatment, preserved below in three parts.
 ## Approach
 
 The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
-choice principle; its one principle beyond Cubical Agda is the resizing of
-propositions. Classical logic holds inside: under resizing, excluded middle is a
+choice principle; its one principle beyond Cubical Agda is Ω♯-resizing, the
+smallness of the truth values of the logic of ¬¬-sheaves. Classical logic holds
+inside: under resizing, excluded middle is a
 theorem of the logic of ¬¬-sheaves, whose truth values are the null propositions,
 and case distinction produces data in every sheaf. No result needs more: ZF for
-the sheaf hierarchy, and ZFC and GCH for `L`, are proved from resizing alone. The
+the sheaf hierarchy, and ZFC and GCH for `L`, are proved from resizing alone, and
+each model theorem records which half of the assumption every axiom consumes. The
 constructive/classical boundary is enforced by types, since classical reasoning
 applies exactly to null propositions, rather than tracked by module parameters.
 

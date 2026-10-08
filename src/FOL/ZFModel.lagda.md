@@ -31,7 +31,9 @@ module FOL.ZFModel {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)) where
 ```agda
 open import Base.Prelude
 open import FOL.Syntax using ( Formula; var; con; _∈̇_ )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isSetHProp♯; ∥_∥♯[_]; module Connectives )
+open import FOL.LevyHierarchy using ( Δ₀ )
+open import Base.DoubleNegationSheaf
+  using ( ⟨_⟩♯; isSetHProp♯; ∥_∥♯[_]; Ω₀; ↑₀; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 ```
@@ -576,15 +578,113 @@ The conclusion likewise uses the sheaf existential: there *merely* exists a choi
 ```
 
 <!--en-->
+## The assumption-free core and its lift
+
+Not every axiom costs the same. A structure built without any assumption may already satisfy extensionality, foundation, the empty set, pairing, infinity and replacement, together with separation for the conditions whose truth values are small, while union, power set and separation for arbitrary formulas need more. To record which axiom consumes what, the axioms are split into two records. Separation appears in the first record in two restricted forms: by a condition valued in the small truth values `Ω₀ ℓ`{.Agda}, read in `Ω♯ ℓ`{.Agda} through `↑₀`{.Agda}, and by a formula of the class `Δ₀`{.Agda}, whose quantifiers are bounded.
+
+**Definition** (`isZF₀Model`{.Agda}) A weak model of ZF provides extensionality, foundation, the empty set, pairing, separation by small conditions and by `Δ₀`{.Agda} formulas, replacement, and infinity, each field stated exactly as in `isZFModel`{.Agda}.
+<!--zh-->
+## 无假设的核心及其提升
+
+并非每条公理的代价都相同。一个不借助任何假设构造的结构，可能已经满足外延、基础、空集、配对、无穷与替换，以及对真值为小的条件的分离；而并、幂集与对任意公式的分离则需要更多。为了记录每条公理消耗了什么，公理被分成两个 record。分离在第一个 record 中以两种受限形式出现：按取值于小真值 `Ω₀ ℓ`{.Agda} 的条件分离 (经 `↑₀`{.Agda} 读作 `Ω♯ ℓ`{.Agda} 中的真值)，以及按 `Δ₀`{.Agda} 类公式分离，后者的量词都是有界的。
+
+**定义** (`isZF₀Model`{.Agda}) ZF 的弱模型提供外延、基础、空集、配对、按小条件与按 `Δ₀`{.Agda} 公式的分离、替换，以及无穷；每个字段的陈述都与 `isZFModel`{.Agda} 中完全相同。
+<!--ja-->
+## 仮定のない核とその持ち上げ
+
+すべての公理が同じ代価をもつわけではない。仮定なしに構成した構造が、外延性、基礎、空集合、対、無限、置換、さらに真理値が小さい条件による分出をすでに満たし、和集合、冪集合、任意の論理式による分出だけがそれ以上を必要とすることがある。どの公理が何を消費するかを記録するため、公理を二つの record に分ける。分出は一つ目の record に二つの制限された形で現れる。小さな真理値 `Ω₀ ℓ`{.Agda} に値をとる条件 (`↑₀`{.Agda} を通して `Ω♯ ℓ`{.Agda} の真理値として読む) による分出と、量化子が有界である `Δ₀`{.Agda} の論理式による分出である。
+
+**定義** (`isZF₀Model`{.Agda}) ZF の弱いモデルは、外延性、基礎、空集合、対、小さな条件と `Δ₀`{.Agda} の論理式による分出、置換、無限を与える。各フィールドは `isZFModel`{.Agda} とまったく同じ形で述べる。
+<!--/-->
+
+```agda
+record isZF₀Model : Type (ℓ-suc (ℓ-suc ℓ)) where
+  field
+    extensional     : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
+    foundation      : Sheafified.WellFounded♯ _∈ᵗ_ ℓ
+    hasEmpty        : isContr (SetOf (λ _ → ⊥̃))
+    hasPair         : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+    hasSeparation₀  : (a : S) (Q : S → Ω₀ ℓ) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ↑₀ (Q x)))
+    hasSeparationΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
+                    → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+    hasReplacement  : (a : S) (φ : Formula S 2)
+                    → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
+                    → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
+    numeral         : ℕ → S
+    numeral-zero    : (z : S) → ⟨ z ∈ˢ numeral zero ⟩♯ → ⊥₀
+    numeral-suc     : (n : ℕ) (z : S)
+                    → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯)
+                    × (⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
+
+  isNumeral : S → Ω♯ ℓ
+  isNumeral x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
+
+  field
+    hasInfinity : isContr (SetOf isNumeral)
+```
+
+<!--en-->
+**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the three remaining fields: union, separation for every formula, and power set.
+<!--zh-->
+**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余三个字段：并、对任意公式的分离，以及幂集。
+<!--ja-->
+**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る三つのフィールド、すなわち和集合、任意の論理式による分出、冪集合を与える。
+<!--/-->
+
+```agda
+record ZFLift (zf₀ : isZF₀Model) : Type (ℓ-suc (ℓ-suc ℓ)) where
+  field
+    hasUnion      : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
+    hasSeparation : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+    hasPower      : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
+```
+
+<!--en-->
+**Construction** (`assemble`{.Agda}) A weak model and a lift of it form a model of ZF. Each field of `isZFModel`{.Agda} is copied from one of the two records; the restricted forms of separation are not needed, since the lift provides separation in full.
+<!--zh-->
+**构造** (`assemble`{.Agda}) 弱模型与它的提升合成 ZF 的模型。`isZFModel`{.Agda} 的每个字段都从两个 record 之一照抄；受限形式的分离用不上，因为提升提供了完整的分离。
+<!--ja-->
+**構成** (`assemble`{.Agda}) 弱いモデルとその持ち上げから ZF のモデルが組み上がる。`isZFModel`{.Agda} の各フィールドは二つの record のどちらかからそのまま写す。持ち上げが分出を完全な形で与えるので、制限された形の分出は使わない。
+<!--/-->
+
+```agda
+assemble : (zf₀ : isZF₀Model) → ZFLift zf₀ → isZFModel
+assemble zf₀ lf = record
+  { extensional    = Z.extensional
+  ; foundation     = Z.foundation
+  ; hasEmpty       = Z.hasEmpty
+  ; hasPair        = Z.hasPair
+  ; hasUnion       = L.hasUnion
+  ; hasSeparation  = L.hasSeparation
+  ; hasReplacement = Z.hasReplacement
+  ; hasPower       = L.hasPower
+  ; numeral        = Z.numeral
+  ; numeral-zero   = Z.numeral-zero
+  ; numeral-suc    = Z.numeral-suc
+  ; hasInfinity    = Z.hasInfinity }
+  where
+  module Z = isZF₀Model zf₀
+  module L = ZFLift lf
+```
+
+<!--en-->
+The record `isZFModel`{.Agda} itself is unchanged. A model theorem proved as `assemble`{.Agda} of a weak model and a lift carries its own account of the assumptions it uses: whatever the weak model needs is needed by every field it supplies, and whatever the lift needs is spent only on union, full separation and power set.
+<!--zh-->
+record `isZFModel`{.Agda} 本身没有改变。以 `assemble`{.Agda} 合成弱模型与提升而证明的模型定理，自带它所用假设的账目：弱模型所需要的，就是它提供的每个字段所需要的；提升所需要的，只花在并、完整的分离与幂集上。
+<!--ja-->
+record `isZFModel`{.Agda} そのものは変わらない。弱いモデルと持ち上げの `assemble`{.Agda} として証明したモデルの定理は、自分が使う仮定の帳簿を携えている。弱いモデルが必要とするものは、それが与える各フィールドが必要とするものであり、持ち上げが必要とするものは、和集合、完全な分出、冪集合だけに使われる。
+<!--/-->
+
+<!--en-->
 ## Recap
 
-A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas; and regularity, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a function `ℕ → S` fixed by raw membership equations, and the strong form makes `ω` a set all of whose members are numerals. `isZFCModel`{.Agda} adds choice on top, with nonemptiness and shared-point evidence under the sheaf existential, a conclusion under the sheaf existential, and a plain `isContr` for each chosen intersection.
+A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas; and regularity, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a function `ℕ → S` fixed by raw membership equations, and the strong form makes `ω` a set all of whose members are numerals. `isZFCModel`{.Agda} adds choice on top, with nonemptiness and shared-point evidence under the sheaf existential, a conclusion under the sheaf existential, and a plain `isContr` for each chosen intersection. Finally, `isZF₀Model`{.Agda} collects the fields that a structure may satisfy without assumptions, `ZFLift`{.Agda} the three that remain, and `assemble`{.Agda} joins them into `isZFModel`{.Agda}.
 <!--zh-->
 ## 小结
 
-ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式；以及正则公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向层的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的函数 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性与公共点证据用层化存在量化，结论也用层化存在量化，而每个所选交集的 `isContr` 不在其内。
+ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式；以及正则公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向层的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的函数 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性与公共点证据用层化存在量化，结论也用层化存在量化，而每个所选交集的 `isContr` 不在其内。最后，`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余三个，`assemble`{.Agda} 把它们合成 `isZFModel`{.Agda}。
 <!--ja-->
 ## まとめ
 
-ZF モデルは三種のフィールドをもつ record である。実現者を一意にする外延性。空集合、対、和集合、分出、置換、冪集合の一意存在のフィールドで、分出と置換は本書自身の論理式に限る。そして正則性は、所属の層化された整礎性 `WellFounded♯` としてメタレベルで述べられ、所属に沿った零化命題への帰納と層への再帰が使え、無限降下列は存在しない。`℩` はフィールドを演算に変え、その仕様は射影である。二項の和集合と後者は合成であり、共通部分は分出と、充足が直接計算される二つの記号の論理式から得られた。無限は数項の列、すなわち生の所属の等式で固定される関数 `ℕ → S` として入り、強い形は `ω` を要素がすべて数項である集合にする。`isZFCModel`{.Agda} はその上に選択公理を加える。空でないことと共有点の証拠は層化存在量化で述べられ、結論もそうであるが、各共通部分についての `isContr` はその内側にはない。
+ZF モデルは三種のフィールドをもつ record である。実現者を一意にする外延性。空集合、対、和集合、分出、置換、冪集合の一意存在のフィールドで、分出と置換は本書自身の論理式に限る。そして正則性は、所属の層化された整礎性 `WellFounded♯` としてメタレベルで述べられ、所属に沿った零化命題への帰納と層への再帰が使え、無限降下列は存在しない。`℩` はフィールドを演算に変え、その仕様は射影である。二項の和集合と後者は合成であり、共通部分は分出と、充足が直接計算される二つの記号の論理式から得られた。無限は数項の列、すなわち生の所属の等式で固定される関数 `ℕ → S` として入り、強い形は `ω` を要素がすべて数項である集合にする。`isZFCModel`{.Agda} はその上に選択公理を加える。空でないことと共有点の証拠は層化存在量化で述べられ、結論もそうであるが、各共通部分についての `isContr` はその内側にはない。最後に、`isZF₀Model`{.Agda} は構造が仮定なしに満たしうるフィールドを集め、`ZFLift`{.Agda} は残る三つを集め、`assemble`{.Agda} がそれらを `isZFModel`{.Agda} に組み上げる。
 <!--/-->

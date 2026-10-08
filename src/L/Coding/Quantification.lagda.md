@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is shown to stay bounded and comes with introduction and elimination lemmas that hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is shown to stay bounded and comes with introduction and elimination lemmas that hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章提供码化公式共用的有穷槽位机制：深层嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都证明保持有界，并附有隐藏容器见证的引入与消去引理。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章提供码化公式共用的有穷槽位机制：深层嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都证明保持有界，并附有隐藏容器见证的引入与消去引理。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子が有界のままであることを示し、容器の証人を隠す導入補題と除去補題を添える。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子が有界のままであることを示し、容器の証人を隠す導入補題と除去補題を添える。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Quantification {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.Quantification {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy  using ( Δ₀ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( ⁅_,_⁆; ⁅_⁆s; sucV )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⁅_,_⁆; ⁅_⁆s; sucV )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Absoluteness {ℓ} Ωr using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ωr using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )

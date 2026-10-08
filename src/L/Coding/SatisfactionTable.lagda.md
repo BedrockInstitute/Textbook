@@ -12,29 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionTable {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.SatisfactionTable {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; map♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′ )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL )
 open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ; prʟ-fst )

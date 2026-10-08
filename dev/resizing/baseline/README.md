@@ -118,3 +118,28 @@ All pairs below were measured the same day, one run after the other, as cold `Or
   `Table` for L.Hierarchy and OrderTable.
 - Rule of thumb: do not consolidate sealed helpers that consumers use in heavy
   `⊨` goals into a parameterized module without a per-module profile.
+
+## Ω♯-resizing adoption (2026-10-08, on `3e38e49a`)
+
+Cold `Origin` checks, one process, `--profile=modules`, private code-only
+staging in the session scratchpad, no other Agda process running.
+
+| Run | Tree | Real | Profile total | Peak RSS |
+| --- | --- | --- | --- | --- |
+| before | `3e38e49a` | 184.74 s | 184,444 ms | 1,689,190,400 B |
+| after1 | migrated, `∈-small` transparent | 199.12 s | 198,970 ms | 1,678,753,792 B |
+| after2 | `∈-small` sealed | 192.35 s | 192,248 ms | 1,782,530,048 B |
+| after3 | final code | 190.72 s | 190,577 ms | 1,730,101,248 B |
+| before2 | `3e38e49a`, run right after after3 | 191.71 s | 191,605 ms | 1,596,866,560 B |
+
+- after1: `L.CardinalAbove` went from 0.39 s to 9.73 s, almost all in
+  `Hartogs.NoInj.R-trans` (`goal` 4.6 s, `h1'` 3.1 s): `_∈ₛ_` had become the
+  transparent, `elimProp`-defined `∈-small`, unfolded at every comparison
+  between projected members (handbook S-1, C-27). Sealing `∈-small` in
+  `V.Hierarchy` brought it to 0.43 s.
+- after3 against the paired before2: the whole book is within noise
+  (190.72 s against 191.71 s). Above 1.1x only the modules with new content:
+  `Base.InternalClassical` 0.10 → 0.39 s, `V.Hierarchy` 0.15 → 0.48 s,
+  `V.Model` 0.19 → 0.63 s, `FOL.ZFModel` 0.12 → 0.20 s, and
+  `L.WellOrder.Base` 0.12 → 0.13 s.
+- `make typecheck-cold` afterwards: exit 0, 189.00 s real, 122 `Checking` lines.

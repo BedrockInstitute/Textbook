@@ -12,26 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造层内对起始集合作 Skolem 壳，证明壳在该层中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造层内对起始集合作 Skolem 壳，证明壳在该层中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SkolemHull {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.SkolemHull {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using
@@ -45,9 +45,9 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
-open import V.Collapse {ℓ} Ωr using ( module Collapse; isExt; isTrans )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
+open import V.Collapse {ℓ} (Ω♯r→Ω₀r Ωr) using ( module Collapse; isExt; isTrans )
 open import L.Axioms.Basic {ℓ} Ωr using ( ∅∈𝒟ₒ; Lset-suc )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isTransV; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
@@ -64,7 +64,7 @@ open import L.Coding.CodeConstructibility {ℓ} Ωr using ( _∪_; cup-out; cup-
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (ΩResizing→Resizing Ωr) using ( null→stable; byCases; extract; excluded-middle )
+open Classical (Ω♯r→NR Ωr) using ( null→stable; byCases; excluded-middle )
 ```
 
 ```agda
@@ -776,19 +776,19 @@ module HullStage (lam : S) (ordλ : IsOrd lam)
       nQ y = ((y ∷ []) ⊨ₚ isOrdAt) .snd
 
     β : S
-    β = separate C.πX Q nQ
+    β = separate (Ω♯r→NR Ωr) C.πX Q nQ
 
     β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ∧̃ ((y ∷ []) ⊨ₚ isOrdAt))
-    β-spec y = hProp♯≡ (separate→ C.πX Q nQ) (λ h → separate← C.πX Q nQ (h .fst) (h .snd))
+    β-spec y = hProp♯≡ (separate→ (Ω♯r→NR Ωr) C.πX Q nQ) (λ h → separate← (Ω♯r→NR Ωr) C.πX Q nQ (h .fst) (h .snd))
 
     β∈πX : (δ : S) → δ ∈ᵗ β → δ ∈ᵗ C.πX
-    β∈πX δ δ∈β = separate→ C.πX Q nQ δ∈β .fst
+    β∈πX δ δ∈β = separate→ (Ω♯r→NR Ωr) C.πX Q nQ δ∈β .fst
 
     β-ord : (δ : S) → δ ∈ᵗ β → IsOrd δ
-    β-ord δ δ∈β = Amb.isOrdAt-out δ (separate→ C.πX Q nQ δ∈β .snd)
+    β-ord δ δ∈β = Amb.isOrdAt-out δ (separate→ (Ω♯r→NR Ωr) C.πX Q nQ δ∈β .snd)
 
     ord∈β : (δ : S) → δ ∈ᵗ C.πX → IsOrd δ → δ ∈ᵗ β
-    ord∈β δ δ∈πX oδ = separate← C.πX Q nQ δ∈πX (Amb.isOrdAt-in δ oδ)
+    ord∈β δ δ∈πX oδ = separate← (Ω♯r→NR Ωr) C.πX Q nQ δ∈πX (Amb.isOrdAt-in δ oδ)
 
     β-isOrd : IsOrd β
     β-isOrd = β-trans , β-mem

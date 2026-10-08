@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter describes the well-order of the limit stage by formulas and realizes it as a set inside the constructible universe (`codeOrder`{.Agda}). The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes the well-order of the limit stage by formulas and realizes it as a set inside the constructible universe (`codeOrder`{.Agda}). The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用公式描述极限层的良序，并把它实现为可构造宇宙内部的集合 (`codeOrder`{.Agda})。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用公式描述极限层的良序，并把它实现为可构造宇宙内部的集合 (`codeOrder`{.Agda})。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、極限段階の整列順序を論理式で記述し、それを構成可能宇宙の内部の集合として実現する (`codeOrder`{.Agda})。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、極限段階の整列順序を論理式で記述し、それを構成可能宇宙の内部の集合として実現する (`codeOrder`{.Agda})。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.LimitStageOrder {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.LimitStageOrder {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; module Connectives; recΩ; absurd♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; ¬̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
-open import V.Constructions {ℓ} Ωr using ( #_; ω; ω→ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #mono; #-inj′ )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; ω; ω→ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #mono; #-inj′ )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd )
 open import L.Ordinal {ℓ} Ωr using ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; ω-ord )

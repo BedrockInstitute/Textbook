@@ -366,9 +366,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Case distinction into sheaves, the universe of sheaves, and internal excluded middle under resizing",
-        "zh": "分情形落到层上、层宇宙，以及换级下的内部排中律",
-        "ja": "層への場合分け、層の宇宙、リサイズのもとでの内部排中律"
+        "en": "Case distinction into sheaves, the universe of sheaves, internal excluded middle under null resizing, and Ω♯-resizing",
+        "zh": "分情形落到层上、层宇宙、零化命题换级下的内部排中律，以及层化命题宇宙换级",
+        "ja": "層への場合分け、層の宇宙、零化命題リサイズのもとでの内部排中律、層化命題宇宙リサイズ"
       },
       "human_reviewed": false
     },

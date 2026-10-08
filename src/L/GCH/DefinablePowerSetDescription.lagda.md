@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用有界公式描述可构造层的可定义幂集，即该层中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用有界公式描述可构造层的可定义幂集，即该层中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.DefinablePowerSetDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.DefinablePowerSetDescription {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
-open import V.Presentation {ℓ} Ωr using ( ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; container )

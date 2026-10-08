@@ -12,26 +12,27 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Axioms.Infinity {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Axioms.Infinity {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯; hProp♯≡; ∣_∣♯; map♯; module Connectives )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 import FOL.ZFModel
 open import FOL.ZFStructure using ( ZFStructure )
-open import V.Constructions {ℓ} Ωr using ( sucV; ω; ω→; ω← )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; ω; ω→; ω← )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL )
 open import L.Ordinal {ℓ} Ωr using ( suc-ord; ω-ord )
 open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc )

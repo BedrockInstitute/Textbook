@@ -12,23 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter defines `shapedAt`{.Agda}, a bounded formula saying that every member of a set is a well-formed key, an arity paired with one of the ten constructor tags and the data that the tag calls for. It proves in both directions that satisfying `shapedAt`{.Agda} is equivalent to an explicit description of each member, recovers and constructs term codes, and shows that the subformula closure of a formula is well shaped. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines `shapedAt`{.Agda}, a bounded formula saying that every member of a set is a well-formed key, an arity paired with one of the ten constructor tags and the data that the tag calls for. It proves in both directions that satisfying `shapedAt`{.Agda} is equivalent to an explicit description of each member, recovers and constructs term codes, and shows that the subformula closure of a formula is well shaped. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义 `shapedAt`{.Agda}，这是一条有界公式，说一个集合的每个成员都是良构的键，即元数与十种构造子标签之一以及该标签所需数据配成的对。本章对两个方向证明：满足 `shapedAt`{.Agda} 等价于对每个成员的显式刻画；本章还恢复并构造项的码，并证明一条公式的子公式闭包是良构的。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义 `shapedAt`{.Agda}，这是一条有界公式，说一个集合的每个成员都是良构的键，即元数与十种构造子标签之一以及该标签所需数据配成的对。本章对两个方向证明：满足 `shapedAt`{.Agda} 等价于对每个成员的显式刻画；本章还恢复并构造项的码，并证明一条公式的子公式闭包是良构的。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は有界な論理式 `shapedAt`{.Agda} を定義する。これは、集合のすべての要素が整形式の鍵、すなわちアリティと十個の構成子のタグの一つ、およびそのタグが求めるデータとの対であることを述べる。`shapedAt`{.Agda} を満たすことが各要素の明示的な記述と同値であることを両方向に証明し、項の符号を復元し構成し、論理式の部分式の閉包が整形式であることを示す。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `shapedAt`{.Agda} を定義する。これは、集合のすべての要素が整形式の鍵、すなわちアリティと十個の構成子のタグの一つ、およびそのタグが求めるデータとの対であることを述べる。`shapedAt`{.Agda} を満たすことが各要素の明示的な記述と同値であることを両方向に証明し、項の符号を復元し構成し、論理式の部分式の閉包が整形式であることを示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeShape {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.CodeShape {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇
@@ -36,8 +37,8 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( #_; sucV )
-open import V.Coding {ℓ} Ωr using ( pr; #mono; module VCode )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; #mono; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Expressions {ℓ} Ωr using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
 open import L.Coding.Closure {ℓ} Ωr

@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different ordinals are ordered by their birth ordinals, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different ordinals are ordered by their birth ordinals, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：诞生序数不同的集合按诞生序数排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：诞生序数不同的集合按诞生序数排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。誕生順序数が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。誕生順序数が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.StageOrders {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.StageOrders {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
@@ -32,10 +32,11 @@ open import Base.DoubleNegationSheaf
   using ( isNull; null⊥; Ω♯; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
         ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ↪-inj )
-open import V.Constructions {ℓ} Ωr using ( sucV; self∈sucV )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ↪-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; self∈sucV )
 open import L.Constructible {ℓ} Ωr using ( IsOrd; isL; Lset; Lset→isL )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ωr using ( ord-tri ) renaming ( Tri to Tri₃ )

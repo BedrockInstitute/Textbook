@@ -12,30 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界层内，取每个元素按典范良序的最小元素。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界层内，取每个元素按典范良序的最小元素。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.Transversal {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.Transversal {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; isSheafΣnull )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
 open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( bound-below₂ )

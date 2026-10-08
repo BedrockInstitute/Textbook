@@ -12,26 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves inside the constructible universe that, given a cardinal, its successor cardinal and a coded injection of the power set into the successor cardinal, there is a coded injection of the successor cardinal into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves inside the constructible universe that, given a cardinal, its successor cardinal and a coded injection of the power set into the successor cardinal, there is a coded injection of the successor cardinal into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部证明：给定一个基数、它的后继基数，以及幂集到后继基数的编码单射，就有后继基数到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部证明：给定一个基数、它的后继基数，以及幂集到后继基数的编码单射，就有后继基数到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の内部で次を証明する。基数、その後続基数、冪集合から後続基数への符号化された単射が与えられたとき、後続基数から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の内部で次を証明する。基数、その後続基数、冪集合から後続基数への符号化された単射が与えられたとき、後続基数から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives; absurd♯ )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -39,8 +39,8 @@ open import FOL.Syntax
 import FOL.ZFModel
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
-open import V.Presentation {ℓ} Ωr using ( extract⟪⟫ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( extract⟪⟫ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord )
@@ -60,7 +60,6 @@ open import L.GCH.OrderType {ℓ} Ωr using ( Holds; module Code )
 open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
-open Classical (ΩResizing→Resizing Ωr) using ( extract )
 ```
 
 ```agda

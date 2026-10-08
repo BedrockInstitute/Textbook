@@ -12,23 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`levelFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`level-sound`{.Agda}) and, inside adequate stages, complete (`level-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`levelFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`level-sound`{.Agda}) and, inside adequate stages, complete (`level-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把「某集合是给定序数处的可构造层」这一关系写成有界公式 (`levelFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`level-sound`{.Agda})，且在充分层内完备 (`level-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把「某集合是给定序数处的可构造层」这一关系写成有界公式 (`levelFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`level-sound`{.Agda})，且在充分层内完备 (`level-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`levelFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`level-sound`{.Agda}) と、十分な段階の内部では完全であること (`level-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`levelFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`level-sound`{.Agda}) と、十分な段階の内部では完全であること (`level-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.HierarchyDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.HierarchyDescription {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀; δ-∧; δ-∃∈ )
@@ -38,8 +39,8 @@ open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
 import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
-open import V.Constructions {ℓ} Ωr using ( ∅; ∅-empty; #_; sucV; ω )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ∅-empty; #_; sucV; ω )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using
   ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; #∈ω )

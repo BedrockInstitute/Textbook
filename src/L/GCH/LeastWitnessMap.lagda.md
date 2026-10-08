@@ -12,29 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter turns pointwise existence of witnesses into a definable map. When, for each element of a set, some member of a stage satisfying a formula exists as a sheaf existential, the least such member under the canonical well-ordering of the stage is selected, the selection is expressed by a formula, and its graph is collected as a set of the constructible universe (`Dmap`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter turns pointwise existence of witnesses into a definable map. When, for each element of a set, some member of a stage satisfying a formula exists as a sheaf existential, the least such member under the canonical well-ordering of the stage is selected, the selection is expressed by a formula, and its graph is collected as a set of the constructible universe (`Dmap`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把逐点的见证存在性转化为可定义映射。若对集合的每个元素，在层化存在量化的意义下存在该层中满足某条公式的元素，则按该层的典范良序选取其中最小者，用公式表达这一选取，并把它的图收集为可构造宇宙的集合 (`Dmap`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把逐点的见证存在性转化为可定义映射。若对集合的每个元素，在层化存在量化的意义下存在该层中满足某条公式的元素，则按该层的典范良序选取其中最小者，用公式表达这一选取，并把它的图收集为可构造宇宙的集合 (`Dmap`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、各点での証人の存在を定義可能な写像に変える。集合の各要素に対し、ある論理式を満たす段階の要素が層化存在量化の意味で存在するとき、その段階の正準整列順序に関して最小のものを選び、この選択を論理式で表し、そのグラフを構成可能宇宙の集合として集める (`Dmap`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各点での証人の存在を定義可能な写像に変える。集合の各要素に対し、ある論理式を満たす段階の要素が層化存在量化の意味で存在するとき、その段階の正準整列順序に関して最小のものを選び、この選択を論理式で表し、そのグラフを構成可能宇宙の集合として集める (`Dmap`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.LeastWitnessMap {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.LeastWitnessMap {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL; L≡ )
 open import L.Ordinal.Stages {ℓ} Ωr using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )

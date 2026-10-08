@@ -12,32 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明 GCH 所用的层估计：对无穷的可构造序数，相应的层有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明 GCH 所用的层估计：对无穷的可构造序数，相应的层有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.StageInjection {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.StageInjection {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯ )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
-open import V.Constructions {ℓ} Ωr using ( ∅; ω; sucV; self∈sucV )
-open import V.Collapse {ℓ} Ωr using ( isExt )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ω; sucV; self∈sucV )
+open import V.Collapse {ℓ} (Ω♯r→Ω₀r Ωr) using ( isExt )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; suc-ord )
@@ -62,7 +62,6 @@ open import L.GCH.HullCounting {ℓ} Ωr using ( ord⊆Lset; module Count )
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (ΩResizing→Resizing Ωr) using ( extract )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )

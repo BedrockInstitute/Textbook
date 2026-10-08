@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter assembles the axioms proved in the preceding chapters into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, with its structure `𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice (`hasChoiceL`{.Agda}), of ZFC. Extensionality, foundation, the elementary constructions, infinity, separation, replacement and the power set each come from their own chapter. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter assembles the axioms proved in the preceding chapters into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, with its structure `𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice (`hasChoiceL`{.Agda}), of ZFC. Extensionality, foundation, the elementary constructions, infinity, separation, replacement and the power set each come from their own chapter. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把前面各章证明的公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：可构造宇宙连同其结构 `𝒮ʟ`{.Agda} 是 ZF 的模型，加上选择公理 (`hasChoiceL`{.Agda}) 后是 ZFC 的模型。外延性、基础、基本构造、无穷、分离、替换与幂集各自来自对应的章节。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把前面各章证明的公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：可构造宇宙连同其结构 `𝒮ʟ`{.Agda} 是 ZF 的模型，加上选择公理 (`hasChoiceL`{.Agda}) 后是 ZFC 的模型。外延性、基础、基本构造、无穷、分离、替换与幂集各自来自对应的章节。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。構成可能宇宙はその構造 `𝒮ʟ`{.Agda} とともに ZF のモデルであり、選択公理 (`hasChoiceL`{.Agda}) を加えて ZFC のモデルである。外延性、基礎、基本的な構成、無限、分出、置換、冪集合は、それぞれ対応する章に由来する。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。構成可能宇宙はその構造 `𝒮ʟ`{.Agda} とともに ZF のモデルであり、選択公理 (`hasChoiceL`{.Agda}) を加えて ZFC のモデルである。外延性、基礎、基本的な構成、無限、分出、置換、冪集合は、それぞれ対応する章に由来する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Model {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Model {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda

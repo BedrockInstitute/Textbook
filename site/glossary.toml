@@ -822,6 +822,48 @@ recap_ja = "命題宇宙リサイズは、命題宇宙全体を指定した宇�
 avoid = ["zh:命题宇宙降级"]
 notes = "Owner ruling 2026-09-16: this is the reader-facing name of ΩResizing."
 
+[[term]]
+category = "Type theory"
+id = "sheaf-omega-resizing"
+audience = "reader"
+en = "Ω♯-resizing"
+zh = "层化命题宇宙换级"
+ja = "層化命題宇宙リサイズ"
+introduced_in = "Base.InternalClassical"
+matching = "auto"
+recap_en = "Ω♯-resizing presents the truth values Ω♯ ℓ of the logic of null propositions by a type at level ℓ. It is the book's single assumption, equivalent to null resizing together with Ω¬¬-resizing."
+recap_zh = "层化命题宇宙换级用层级 ℓ 中的一个类型呈现零化命题逻辑的真值 Ω♯ ℓ。它是本书唯一的假设，等价于零化命题换级与稳定命题宇宙换级之合取。"
+recap_ja = "層化命題宇宙リサイズは、零化命題の論理の真理値 Ω♯ ℓ をレベル ℓ の型で提示する。本書の唯一の仮定であり、零化命題リサイズと安定命題宇宙リサイズを合わせたものと同値である。"
+notes = "Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙换级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题换级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general."
+
+[[term]]
+category = "Type theory"
+id = "null-resizing"
+audience = "reader"
+en = "null resizing"
+zh = "零化命题换级"
+ja = "零化命題リサイズ"
+introduced_in = "Base.InternalClassical"
+matching = "auto"
+recap_en = "Null resizing gives every null proposition at level ℓ-suc ℓ an equivalent proposition at level ℓ. It is equivalent to internal excluded middle one level above the dense hypotheses."
+recap_zh = "零化命题换级为层级 ℓ-suc ℓ 上的每个零化命题提供层级 ℓ 上的等价命题。它等价于比稠密假设高一级的内部排中律。"
+recap_ja = "零化命題リサイズは、レベル ℓ-suc ℓ のすべての零化命題にレベル ℓ の同値な命題を与える。稠密な仮定より一つ上のレベルでの内部排中律と同値である。"
+notes = "Name of NR (resizing refactor, 2026-10-08). Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题换级 / 命題リサイズ in automatic matching."
+
+[[term]]
+category = "Type theory"
+id = "omega-not-not-resizing"
+audience = "reader"
+en = "Ω¬¬-resizing"
+zh = "稳定命题宇宙换级"
+ja = "安定命題宇宙リサイズ"
+introduced_in = "Base.InternalClassical"
+matching = "auto"
+recap_en = "Ω¬¬-resizing says that the small truth values Ω₀ ℓ form an essentially small type. In the cumulative hierarchy it is exactly the statement that every set has a small type of members."
+recap_zh = "稳定命题宇宙换级说小真值 Ω₀ ℓ 构成本质上小的类型。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
+recap_ja = "安定命題宇宙リサイズは、小さな真理値 Ω₀ ℓ が本質的に小さな型をなすことを述べる。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
+notes = "Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙换级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08."
+
 # ---- Logic and philosophy ----------------------------------------------------
 
 [[term]]

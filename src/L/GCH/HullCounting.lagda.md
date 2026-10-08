@@ -12,33 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; ΩResizing→Resizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves inside the constructible universe that closing a set under definable least witnesses preserves a bound by an infinite cardinal: if the starting set injects into an infinite cardinal, so does its Skolem hull (`hull↪κ`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves inside the constructible universe that closing a set under definable least witnesses preserves a bound by an infinite cardinal: if the starting set injects into an infinite cardinal, so does its Skolem hull (`hull↪κ`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部证明：对可定义的最小见证封闭，保持以无穷基数为界这一性质，即若起始集合单射到某个无穷基数，则它的 Skolem 壳也单射到该基数 (`hull↪κ`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部证明：对可定义的最小见证封闭，保持以无穷基数为界这一性质，即若起始集合单射到某个无穷基数，则它的 Skolem 壳也单射到该基数 (`hull↪κ`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能宇宙の内部で、定義可能な最小の証人について閉じても無限基数による上界が保たれることを証明する。すなわち、始集合が無限基数へ単射するなら、その Skolem 包も同じ基数へ単射する (`hull↪κ`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の内部で、定義可能な最小の証人について閉じても無限基数による上界が保たれることを証明する。すなわち、始集合が無限基数へ単射するなら、その Skolem 包も同じ基数へ単射する (`hull↪κ`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.HullCounting {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.HullCounting {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯
         ; module Connectives )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
-open import V.Constructions {ℓ} Ωr using ( ∅; ω; sucV; #_ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ω; sucV; #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡ )
 open import L.Ordinal {ℓ} Ωr using ( mem-ord; #∈ω; boundingOrd )
@@ -75,7 +75,7 @@ open import L.GCH.FiniteSequenceCoding {ℓ} Ωr using ( seqL; seqL-in; seq-coun
 open ZFStructure 𝒮ʟ public using ( S; isSetS; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
-open Classical (ΩResizing→Resizing Ωr) using ( byCases; extract )
+open Classical (Ω♯r→NR Ωr) using ( byCases )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```

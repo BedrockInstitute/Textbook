@@ -12,28 +12,29 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}, which a later recursion uses to recognize initial segments of the hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}, which a later recursion uses to recognize initial segments of the hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用一条关于逼近的一阶条件来描述可构造层级的各层：相对于在某个集合之下逼近该层级的函数，一个集合是该集合处的层，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出，后文的递归用它来识别层级的初始段。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用一条关于逼近的一阶条件来描述可构造层级的各层：相对于在某个集合之下逼近该层级的函数，一个集合是该集合处的层，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出，后文的递归用它来识别层级的初始段。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。後の再帰はこれを用いて階層の始切片を認識する。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。後の再帰はこれを用いて階層の始切片を認識する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.HierarchySequence {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.HierarchySequence {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )

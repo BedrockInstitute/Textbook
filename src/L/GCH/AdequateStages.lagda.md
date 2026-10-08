@@ -12,29 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter defines adequate stages (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a superadequate stage, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines adequate stages (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a superadequate stage, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义充分层 (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其层中都含有内部描述所用的四个见证集合，即层级图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个超充分层，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义充分层 (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其层中都含有内部描述所用的四个见证集合，即层级图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个超充分层，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、十分な段階を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる強化された十分な段階 (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、十分な段階を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる強化された十分な段階 (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.AdequateStages {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.AdequateStages {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( ⊤̇ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
 open import L.Constructible {ℓ} Ωr using
   ( 𝒮ʟ; isL; IsOrd; isPropIsOrd; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
 open import L.Ordinal {ℓ} Ωr using ( boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )

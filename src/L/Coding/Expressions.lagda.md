@@ -12,30 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter builds inside the constructible universe the bounded formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. Each comes with an adequacy theorem identifying its satisfaction in the model with the corresponding fact about ambient pairs. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds inside the constructible universe the bounded formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. Each comes with an adequacy theorem identifying its satisfaction in the model with the corresponding fact about ambient pairs. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部构造码化满足关系递归所需的有界公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与两层元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。每条公式都附有充分性定理，把它在模型中的满足关系等同于关于外围有序对的相应事实。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部构造码化满足关系递归所需的有界公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与两层元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。每条公式都附有充分性定理，把它在模型中的满足关系等同于关于外围有序对的相应事实。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする有界な論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二層のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。いずれも、モデルでのその充足関係を周囲の対についての対応する事実と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする有界な論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二層のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。いずれも、モデルでのその充足関係を周囲の対についての対応する事実と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Expressions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.Expressions {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∣_∣♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( #_; sucV )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
 open import L.Absoluteness {ℓ} Ωr using ( InL; liftFo; transferFo )

@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves that the formulas for name comparison are adequate: a concrete name can be inserted into the formulas (`NameAt-fill`{.Agda}), whereas a satisfying assignment is read back only as the sheaf existential statement that suitable names exist (`NameAt-read`{.Agda}). The same holds for leastness among the names of one set and for the comparison of least names. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the formulas for name comparison are adequate: a concrete name can be inserted into the formulas (`NameAt-fill`{.Agda}), whereas a satisfying assignment is read back only as the sheaf existential statement that suitable names exist (`NameAt-read`{.Agda}). The same holds for leastness among the names of one set and for the comparison of least names. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、名前の比較を表す論理式が妥当であることを証明する。具体的な名前は論理式に代入できる (`NameAt-fill`{.Agda}) が、充足する割り当てから読み戻せるのは、適切な名前が存在するという層化存在量化の主張だけである (`NameAt-read`{.Agda})。同じ集合を指示する名前の中での最小性と、二つの最小の名前の比較についても同様である。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、名前の比較を表す論理式が妥当であることを証明する。具体的な名前は論理式に代入できる (`NameAt-fill`{.Agda}) が、充足する割り当てから読み戻せるのは、適切な名前が存在するという層化存在量化の主張だけである (`NameAt-read`{.Agda})。同じ集合を指示する名前の中での最小性と、二つの最小の名前の比較についても同様である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.NameComparisonAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.NameComparisonAdequacy {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ; absurd♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( #_; ω; ω→ )
-open import V.Coding {ℓ} Ωr using ( pr; module VCode )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; ω; ω→ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; ω-ord )
 open import L.Axioms.Basic {ℓ} Ωr using ( ∅ʟ; LsetS )

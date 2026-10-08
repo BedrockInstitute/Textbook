@@ -12,29 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用有界公式描述可构造层的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用有界公式描述可构造层的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SatisfactionDescription {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.SatisfactionDescription {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
 open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )

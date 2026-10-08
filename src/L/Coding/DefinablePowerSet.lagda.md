@@ -12,32 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一层上，该公式所表达的恰是这一层的可定义幂集。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一层上，该公式所表达的恰是这一层的可定义幂集。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.DefinablePowerSet {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.DefinablePowerSet {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
 open import L.Definability {ℓ} Ωr using ( module DefOf )

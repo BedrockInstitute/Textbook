@@ -12,26 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; Resizing; ΩResizing→Resizing )
+open import Base.DoubleNegationSheaf using ( Ω₀ )
+open import Base.InternalClassical using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明 `V♯`{.Agda} 的每个集合都是小的：其成员类型等价于宇宙层级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。这些呈现是层；若某个取值于零化命题的条件恰有唯一的成员满足，则可由层化存在量化提取出该成员。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明 `V♯`{.Agda} 的每个集合都是小的：其成员类型等价于宇宙层级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是层；若某个取值于零化命题的条件恰有唯一的成员满足，则可由层化存在量化提取出该成员。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理层化命题宇宙换级的一半。
 <!--ja-->
-本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち成員の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。提示は層であり、零化命題に値をとる条件を満たす成員が一意に定まるとき、層化存在量化からその成員を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち成員の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす成員が一意に定まるとき、層化存在量化からその成員を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
-module V.Presentation {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module V.Presentation {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf  using ( isDense; isSheaf; rec♯; isNull; map♯; ∥_∥♯[_] )
-open import Base.InternalClassical using ( module Classical; module Encoding )
+open import Base.DoubleNegationSheaf
+  using ( isDense; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null; isSheafHProp♯
+        ; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯ )
+open import Base.InternalClassical using ( isPropIsEssSmall; extract; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp )
+open import V.Hierarchy {ℓ}
+  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath
+        ; Mem; _~_; ≡→~; ~→≡; ∈-small )
 ```
 
 ```agda
@@ -41,30 +46,33 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```agda
 open import Cubical.Foundations.Prelude using ( funExt⁻ )
 open import Cubical.Foundations.Equiv
-  using ( fiber; compEquiv; invEquiv; equivΠCod; equivPathP; secEq; retEq )
-open import Cubical.Foundations.Univalence using ( ua; ua→ )
+  using ( fiber; compEquiv; invEquiv; equivΠCod; propBiimpl→Equiv; secEq; retEq )
 open import Cubical.Foundations.HLevels using ( isSetΠ )
 open import Cubical.Foundations.Equiv.Properties using ( isEquiv[equivFunA≃B∘f]→isEquiv[f] )
-open import Cubical.Data.Sigma using ( ΣPathP; Σ-cong-equiv-snd )
+open import Cubical.Data.Sigma using ( Σ-cong-equiv-snd )
 open import Cubical.Functions.Fibration using ( totalEquiv )
 ```
 
 ```agda
-Mem : V♯ → Type (ℓ-suc ℓ)
-Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
-
 isProp∈ᵗ : (z v : V♯) → isProp (z ∈ᵗ v)
 isProp∈ᵗ z v = (z ∈ v) .fst .snd
 
-isEssSmall : Type (ℓ-suc ℓ) → Type (ℓ-suc ℓ)
-isEssSmall A = Σ[ X ∶ Type ℓ ] (X ≃ A)
+isSheaf≃ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → X ≃ Y → isSheaf ℓ Y → isSheaf ℓ X
+isSheaf≃ e sY P d =
+  isEquiv[equivFunA≃B∘f]→isEquiv[f] (λ x _ → x) (equivΠCod λ _ → e) (compEquiv e (_ , sY P d) .snd)
 
-isPropIsEssSmall : (A : Type (ℓ-suc ℓ)) → isProp (isEssSmall A)
-isPropIsEssSmall A (X , e) (X' , e') =
-  ΣPathP (ua f , equivPathP (ua→ λ s → sym (secEq e' (equivFun e s))))
+isSheafMem : (a : V♯) → isSheaf ℓ (Mem a)
+isSheafMem a P d = isoToEquiv (iso (λ w _ → w) glueM sec ret) .snd
   where
-  f : X ≃ X'
-  f = compEquiv e (invEquiv e')
+  glueM : (⟨ P ⟩ → Mem a) → Mem a
+  glueM k = glue P d (λ p → k p .fst)
+          , (glue P d (λ p → k p .fst) ∈ a) .snd P d
+              λ p → subst (_∈ᵗ a) (sym (glue-β P d (λ p → k p .fst) p)) (k p .snd)
+  sec : (k : ⟨ P ⟩ → Mem a) → (λ _ → glueM k) ≡ k
+  sec k = funExt λ p → Σ≡Prop (λ z → isProp∈ᵗ z a) (glue-β P d (λ p → k p .fst) p)
+  ret : (w : Mem a) → glueM (λ _ → w) ≡ w
+  ret w = Σ≡Prop (λ z → isProp∈ᵗ z a)
+    (sep P d (glue P d (λ _ → w .fst)) (w .fst) (glue-β P d (λ _ → w .fst)))
 ```
 
 <details open class="submodule-fold">
@@ -98,13 +106,13 @@ module _ (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯) where
 </div>
 </details>
 
+
 ```agda
-open Encoding Ωr
+open Encoding Ω₀r
 
 private
-
-  rsz : Resizing (ℓ-suc ℓ) ℓ
-  rsz = ΩResizing→Resizing Ωr
+  isSheafΩ : isSheaf ℓ Ω
+  isSheafΩ = isSheaf≃ (Ω₀r .snd) (isSheafHProp♯ {ℓ} {ℓ})
 ```
 
 <details open class="submodule-fold">
@@ -120,28 +128,45 @@ module _ (X : Type ℓ) (ix : X → V♯) where
     v : V♯
     v = sett X ix
 
-    Eq : X → V♯ → hProp (ℓ-suc ℓ)
-    Eq a z = (ix a ≡ z) , trunc _ _
-
     χ : Mem v → X → Ω
-    χ w a = code (Eq a (w .fst))
+    χ w a = code (ix a ~ w .fst)
 
     χ-inj : (w w' : Mem v) → χ w ≡ χ w' → w ≡ w'
     χ-inj w w' q = Σ≡Prop (λ u → isProp∈ᵗ u v)
-      (rec♯ ((w .fst ≡ w' .fst) , trunc _ _) (λ P d f → sep P d _ _ f) same (w .snd))
+      (rec♯ (Path♯ (w .fst) (w' .fst)) (nullPath _ _) same (w .snd))
       where
       same : fiber ix (w .fst) → w .fst ≡ w' .fst
-      same u = sym (u .snd) ∙ code-inj (Eq (u .fst) (w .fst)) (Eq (u .fst) (w' .fst))
-                                (funExt⁻ q (u .fst)) (u .snd)
+      same (a , p) = sym p ∙ ~→≡ (ix a) (w' .fst) (subst ⟨_⟩♯ eq (≡→~ p))
+        where
+        eq : (ix a ~ w .fst) ≡ (ix a ~ w' .fst)
+        eq = sym (decode-code _) ∙ cong decode (funExt⁻ q a) ∙ decode-code _
 
-    Fib : (X → Ω) → hProp (ℓ-suc ℓ)
-    Fib c = fiber χ c , λ u u' →
+    Fibₚ : (X → Ω) → hProp (ℓ-suc ℓ)
+    Fibₚ c = fiber χ c , λ u u' →
       Σ≡Prop (λ _ → isSetΠ (λ _ → isSetΩ) _ _) (χ-inj (u .fst) (u' .fst) (u .snd ∙ sym (u' .snd)))
 
+    nullFib : (c : X → Ω) → isNull ℓ (Fibₚ c)
+    nullFib c = isSheaf→null (Fibₚ c)
+      (isSheafΣnull (isSheafMem v) (λ w → (χ w ≡ c) , isSetΠ (λ _ → isSetΩ) _ _)
+        λ w P d → sepSheaf (isSheafΠ λ _ → isSheafΩ) P d (χ w) c)
+
+    Hit : (X → Ω) → hProp ℓ
+    Hit c = ∥ Σ[ a ∶ X ] (χ (ix a , ∣ a , refl ∣♯) ≡ c) ∥ₚ
+
+    Fib→ : (c : X → Ω) → ⟨ Fibₚ c ⟩ → isDense (Hit c)
+    Fib→ c (w , q) k = absurd♯
+      (λ u → k ∣ u .fst , cong (λ z a → code (ix a ~ z)) (u .snd) ∙ q ∣₁) (w .snd)
+
+    Fib← : (c : X → Ω) → isDense (Hit c) → ⟨ Fibₚ c ⟩
+    Fib← c nn = nullFib c (Hit c) nn
+      (rec₁ (Fibₚ c .snd) λ u → (ix (u .fst) , ∣ u .fst , refl ∣♯) , u .snd)
+
+    Fib≃ : (c : X → Ω) → ⟨ Fibₚ c ⟩ ≃ isDense (Hit c)
+    Fib≃ c = propBiimpl→Equiv (Fibₚ c .snd) (isPropΠ λ _ → isProp⊥) (Fib→ c) (Fib← c)
+
   settSmall : isEssSmall (Mem v)
-  settSmall = (Σ[ c ∶ (X → Ω) ] ⟨ rsz (Fib c) .fst ⟩)
-            , compEquiv (Σ-cong-equiv-snd λ c → invEquiv (rsz (Fib c) .snd))
-                        (invEquiv (totalEquiv χ))
+  settSmall = (Σ[ c ∶ (X → Ω) ] isDense (Hit c))
+            , compEquiv (Σ-cong-equiv-snd λ c → invEquiv (Fib≃ c)) (invEquiv (totalEquiv χ))
 ```
 
 </div>
@@ -156,10 +181,10 @@ small = elimProp (λ v → isPropIsEssSmall (Mem v)) (λ X ix _ → settSmall X 
 ```agda
 infix 20 _∈ₛ_
 _∈ₛ_ : V♯ → V♯ → hProp ℓ
-a ∈ₛ b = rsz ((a ∈ b) .fst) .fst
+a ∈ₛ b = ∈-small a b .fst
 
 ∈∈ₛ : {a b : V♯} → (a ∈ᵗ b → ⟨ a ∈ₛ b ⟩) × (⟨ a ∈ₛ b ⟩ → a ∈ᵗ b)
-∈∈ₛ {a} {b} = equivFun (rsz ((a ∈ b) .fst) .snd) , invEq (rsz ((a ∈ b) .fst) .snd)
+∈∈ₛ {a} {b} = equivFun (∈-small a b .snd) , invEq (∈-small a b .snd)
 ```
 
 ```agda
@@ -188,23 +213,6 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 ```agda
-isSheaf≃ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → X ≃ Y → isSheaf ℓ Y → isSheaf ℓ X
-isSheaf≃ e sY P d =
-  isEquiv[equivFunA≃B∘f]→isEquiv[f] (λ x _ → x) (equivΠCod λ _ → e) (compEquiv e (_ , sY P d) .snd)
-
-isSheafMem : (a : V♯) → isSheaf ℓ (Mem a)
-isSheafMem a P d = isoToEquiv (iso (λ w _ → w) glueM sec ret) .snd
-  where
-  glueM : (⟨ P ⟩ → Mem a) → Mem a
-  glueM k = glue P d (λ p → k p .fst)
-          , (glue P d (λ p → k p .fst) ∈ a) .snd P d
-              λ p → subst (_∈ᵗ a) (sym (glue-β P d (λ p → k p .fst) p)) (k p .snd)
-  sec : (k : ⟨ P ⟩ → Mem a) → (λ _ → glueM k) ≡ k
-  sec k = funExt λ p → Σ≡Prop (λ z → isProp∈ᵗ z a) (glue-β P d (λ p → k p .fst) p)
-  ret : (w : Mem a) → glueM (λ _ → w) ≡ w
-  ret w = Σ≡Prop (λ z → isProp∈ᵗ z a)
-    (sep P d (glue P d (λ _ → w .fst)) (w .fst) (glue-β P d (λ _ → w .fst)))
-
 isSheaf⟪⟫ : (a : V♯) → isSheaf ℓ ⟪ a ⟫
 isSheaf⟪⟫ a = isSheaf≃ ⟪ a ⟫≃ (isSheafMem a)
 
@@ -212,25 +220,12 @@ isSet⟪⟫ : (a : V♯) → isSet ⟪ a ⟫
 isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc λ z → isProp→isSet (isProp∈ᵗ z a))
 ```
 
-`-- perf:` `extract⟪⟫` is a sealed extraction, so consumers never meet the glued element.
+`-- perf:` `extract⟪⟫` is a sealed extraction, so consumers never meet the eliminated sheaf existential.
 
 ```agda
-open Classical (ΩResizing→Resizing Ωr) using ( extract )
-
 opaque
   extract⟪⟫ : (v : V♯) (φ : ⟪ v ⟫ → hProp (ℓ-suc ℓ)) → ((m : ⟪ v ⟫) → isNull ℓ (φ m))
             → ((m n : ⟪ v ⟫) → ⟨ φ m ⟩ → ⟨ φ n ⟩ → m ≡ n)
             → ∥ Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩ ∥♯[ ℓ ] → Σ[ m ∶ ⟪ v ⟫ ] ⟨ φ m ⟩
-  extract⟪⟫ v φ nφ u t = r .fst .lower , r .snd
-    where
-    Up : Type (ℓ-suc ℓ)
-    Up = Lift {ℓ} {ℓ-suc ℓ} ⟪ v ⟫
-
-    sUp : isSheaf ℓ Up
-    sUp = isSheaf≃ (isoToEquiv (iso lower lift (λ _ → refl) (λ _ → refl))) (isSheaf⟪⟫ v)
-
-    r : Σ[ m ∶ Up ] ⟨ φ (m .lower) ⟩
-    r = extract sUp (λ m → φ (m .lower)) (λ m → nφ (m .lower))
-          (λ m n p q → cong lift (u (m .lower) (n .lower) p q))
-          (map♯ (λ s → lift (s .fst) , s .snd) t)
+  extract⟪⟫ v φ nφ u t = extract (isSheaf⟪⟫ v) φ nφ u t
 ```

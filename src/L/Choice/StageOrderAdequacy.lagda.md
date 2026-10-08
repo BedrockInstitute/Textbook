@@ -12,32 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter turns the stage orders into formulas of the language of sets: it describes the birth ordinal of a set (`BirthAt`{.Agda}), the set of codes attached to a carrier (`CodesAt`{.Agda}) and the comparison rule of the stage order, and proves that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter turns the stage orders into formulas of the language of sets: it describes the birth ordinal of a set (`BirthAt`{.Agda}), the set of codes attached to a carrier (`CodesAt`{.Agda}) and the comparison rule of the stage order, and proves that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把各层的序翻译成集合论语言的公式：描述集合的诞生序数 (`BirthAt`{.Agda})、随载体变化的码集 (`CodesAt`{.Agda}) 以及层序的比较规则，并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把各层的序翻译成集合论语言的公式：描述集合的诞生序数 (`BirthAt`{.Agda})、随载体变化的码集 (`CodesAt`{.Agda}) 以及层序的比较规则，并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、段階順序を集合論の言語の論理式に翻訳する。集合の誕生順序数 (`BirthAt`{.Agda})、台とともに動くコードの集合 (`CodesAt`{.Agda})、段階順序の比較の規則を記述し、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、段階順序を集合論の言語の論理式に翻訳する。集合の誕生順序数 (`BirthAt`{.Agda})、台とともに動くコードの集合 (`CodesAt`{.Agda})、段階順序の比較の規則を記述し、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.StageOrderAdequacy {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.StageOrderAdequacy {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫ )
-open import V.Constructions {ℓ} Ωr using ( sucV; #_; ∈sucV→ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; #_; ∈sucV→ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr
   using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ )
 open import L.Ordinal {ℓ} Ωr using ( suc-ord; mem-ord )

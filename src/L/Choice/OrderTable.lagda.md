@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter represents the well-order of each constructible stage by a set of the constructible universe (`relL`{.Agda}), so that formulas interpreted there can quantify over the comparison. The result is conditional on a formula that correctly describes one recursive step of the stage orders, which is a parameter of the module `Described`{.Agda}. The table that collects these sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter represents the well-order of each constructible stage by a set of the constructible universe (`relL`{.Agda}), so that formulas interpreted there can quantify over the comparison. The result is conditional on a formula that correctly describes one recursive step of the stage orders, which is a parameter of the module `Described`{.Agda}. The table that collects these sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用可构造宇宙中的集合表示每个可构造层的良序 (`relL`{.Agda})，使在其中解释的公式能够量化这条比较关系。结论以一条正确描述层序单步递归的公式为条件，该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各层的构造相同。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用可构造宇宙中的集合表示每个可构造层的良序 (`relL`{.Agda})，使在其中解释的公式能够量化这条比较关系。结论以一条正确描述层序单步递归的公式为条件，该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各层的构造相同。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、各構成可能段階の整列順序を構成可能宇宙の集合で表し (`relL`{.Agda})、そこで解釈される論理式がこの比較に対して量化できるようにする。結果は、段階順序の再帰の一段階を正しく記述する論理式を前提とし、この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各構成可能段階の整列順序を構成可能宇宙の集合で表し (`relL`{.Agda})、そこで解釈される論理式がこの比較に対して量化できるようにする。結果は、段階順序の再帰の一段階を正しく記述する論理式を前提とし、この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.OrderTable {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.OrderTable {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; isPropIsOrd )
 open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )

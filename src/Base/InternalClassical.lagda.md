@@ -14,28 +14,31 @@ module Base.InternalClassical where
 ```agda
 open import Base.Prelude
 open import Base.Impredicativity
-  using ( Resizing; ΩResizing; ΩResizing→Resizing )
+  using ( hasSize; Resizing; ΩResizing; ΩResizing→Resizing )
 open import Base.DoubleNegationSheaf
-  using ( isDense; isNull; stable→null; isSheaf; isPropIsSheaf; glueSheaf; glueSheaf-β
-        ; isSheafΠ; ∥_∥♯[_]; ∣_∣♯; squash♯; dense♯; rec♯; map♯; ∥∥♯→¬¬
-        ; Ω♯; ⟨_⟩♯; module Connectives )
+  using ( isDense; isNull; isPropIsNull; stable→null; isSheaf; isPropIsSheaf; glueSheaf
+        ; glueSheaf-β; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
+        ; hProp♯≡; isSetHProp♯; isSheafHProp♯; glueHProp♯; glueHProp♯-β; sepHProp♯
+        ; null∥∥♯; null∧; null⇒; null⊤; null⊥; nullΠ
+        ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; squash♯; dense♯; rec♯; map♯; ∥∥♯→¬¬
+        ; Ω♯; ⟨_⟩♯; Ω₀; Ω₀≡; ↑₀; module Connectives )
 ```
 
 <!--en-->
-Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter establishes that internal classical logic. We show that case distinction into a sheaf needs no axiom, that the sheaves form a sheaf, and that under propositional resizing every null proposition is stable, so that excluded middle holds internally. Two questions remain from the preceding chapters:
+Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter establishes that internal classical logic and identifies exactly what it costs. We show that case distinction into a sheaf needs no axiom, that the sheaves form a sheaf, and that a unique element of a sheaf can be extracted. Once every null proposition has a copy one universe level down, every null proposition is stable, so that excluded middle holds internally. We then state the book's single assumption, prove that it splits into two halves, one for the logic and one for the size of the small truth values, and show that the half used by the logic cannot be found inside it. Two questions remain from the preceding chapters:
 
 - Can a case distinction on an undecided proposition produce data?
-- What does propositional resizing add to the logic of null propositions?
+- What must be added to the logic of null propositions to make it classical?
 <!--zh-->
-排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑。我们证明分情形落到层上无需公理，层构成一个层，并且在命题换级之下每个零化命题都是稳定命题，从而排中律在内部成立。前面几章留下两个问题：
+排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑，并确切地指出它的代价。我们证明分情形落到层上无需公理，层构成一个层，层中的唯一元素可以被取出。一旦每个零化命题都在低一个宇宙层级中有副本，每个零化命题就都是稳定命题，从而排中律在内部成立。随后我们陈述本书唯一的假设，证明它分解为两半，一半供逻辑使用，另一半关乎小真值的大小，并说明逻辑所用的那一半无法在逻辑内部找到。前面几章留下两个问题：
 
 - 对一个未被判定的命题分情形，能否产生数据？
-- 命题换级给零化命题的逻辑增加了什么？
+- 要使零化命题的逻辑成为经典逻辑，必须添加什么？
 <!--ja-->
-排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章はこの内部の古典論理を確立する。層への場合分けには公理が要らないこと、層全体が層をなすこと、そして命題リサイズのもとではすべての零化命題が安定であり、内部で排中律が成り立つことを示す。これまでの章から二つの問いが残っている。
+排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章はこの内部の古典論理を確立し、その代価を正確に特定する。層への場合分けには公理が要らないこと、層全体が層をなすこと、層の一意な元を取り出せることを示す。すべての零化命題が一つ下の宇宙レベルに複製をもてば、すべての零化命題は安定であり、内部で排中律が成り立つ。続いて本書の唯一の仮定を述べ、それが論理のための半分と小さな真理値の大きさのための半分に分かれることを証明し、論理が使う半分は論理の内部では見いだせないことを示す。これまでの章から二つの問いが残っている。
 
 - 判定されていない命題についての場合分けは、データを作れるか。
-- 命題リサイズは、零化命題の論理に何を加えるか。
+- 零化命題の論理を古典的にするには、何を加えなければならないか。
 <!--/-->
 
 <!--en-->
@@ -259,121 +262,24 @@ module _ (ℓ₀ ℓ : Level) where
 </details>
 
 <!--en-->
-## Resizing and stability
+## Definite description
 
-The preceding chapter showed that stable propositions are null. The converse needs one more ingredient. Nullness only tests dense hypotheses at the level `ℓ₀`{.Agda}, while `¬ ¬ Q`{.Agda} concerns a proposition `Q`{.Agda} at a higher level `ℓ₁`{.Agda}. [Propositional resizing]{.term-ref #propositional-resizing} from `ℓ₁`{.Agda} to `ℓ₀`{.Agda} closes this gap: it provides, for each such `Q`{.Agda}, an equivalent proposition at level `ℓ₀`{.Agda}. The module below assumes it as the parameter `r`{.Agda}. Its only role in what follows is to make a dense hypothesis small enough to be tested.
-<!--zh-->
-## 换级与稳定性
-
-上一章证明了稳定命题都是零化命题。反方向还需要一样东西。零化性只检验层级 `ℓ₀`{.Agda} 上的稠密假设，而 `¬ ¬ Q`{.Agda} 涉及的是较高层级 `ℓ₁`{.Agda} 上的命题 `Q`{.Agda}。从 `ℓ₁`{.Agda} 到 `ℓ₀`{.Agda} 的[命题换级]{.term-ref #propositional-resizing}填补这个缺口：它为每个这样的 `Q`{.Agda} 提供层级 `ℓ₀`{.Agda} 上的一个等价命题。下面的模块把它作为参数 `r`{.Agda} 假设下来。在后文中，它唯一的作用是把稠密假设变得足够小，从而可以被检验。
-<!--ja-->
-## リサイズと安定性
-
-前章では、安定な命題が零化命題であることを示した。逆向きにはもう一つの材料が要る。零化性はレベル `ℓ₀`{.Agda} の稠密な仮定だけを検査するが、`¬ ¬ Q`{.Agda} はより高いレベル `ℓ₁`{.Agda} の命題 `Q`{.Agda} にかかわる。`ℓ₁`{.Agda} から `ℓ₀`{.Agda} への[命題リサイズ]{.term-ref #propositional-resizing}がこの隔たりを埋める。それはそのような各 `Q`{.Agda} に対して、レベル `ℓ₀`{.Agda} の同値な命題を与える。次のモジュールはそれを引数 `r`{.Agda} として仮定する。以下でのその唯一の役割は、稠密な仮定を検査できるほど小さくすることである。
-<!--/-->
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module Classical {ℓ₁ ℓ₀ : Level} (r : Resizing ℓ₁ ℓ₀) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-<!--en-->
-**Lemma** (`null→stable`{.Agda}) Every null proposition at level `ℓ₁`{.Agda} is stable.
-<!--zh-->
-**引理** (`null→stable`{.Agda}) 层级 `ℓ₁`{.Agda} 上的每个零化命题都是稳定命题。
-<!--ja-->
-**補題** (`null→stable`{.Agda}) レベル `ℓ₁`{.Agda} のすべての零化命題は安定である。
-<!--/-->
-
-```agda
-  null→stable : (A : hProp ℓ₁) → isNull ℓ₀ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
-```
-
-<!--en-->
-**Proof** Let `A`{.Agda} be null with proof `nA`{.Agda}, and let `nna : ⟨ ¬ ¬ A ⟩`{.Agda} be given. Resizing gives a proposition `r A .fst`{.Agda} at level `ℓ₀`{.Agda} with an equivalence `r A .snd`{.Agda} from `⟨ A ⟩`{.Agda}. The small proposition is dense: a refutation of it, composed with the equivalence, refutes `A`{.Agda}, which `nna`{.Agda} excludes. Nullness, applied to this dense hypothesis and to the inverse of the equivalence, proves `A`{.Agda}.
-<!--zh-->
-**证明** 设 `A`{.Agda} 是零化命题，证明为 `nA`{.Agda}，并给定 `nna : ⟨ ¬ ¬ A ⟩`{.Agda}。换级给出层级 `ℓ₀`{.Agda} 上的命题 `r A .fst`{.Agda}，以及从 `⟨ A ⟩`{.Agda} 到它的等价 `r A .snd`{.Agda}。这个小命题是稠密的：它的反驳与该等价复合后反驳了 `A`{.Agda}，而这被 `nna`{.Agda} 排除。把零化性作用于这个稠密假设与等价的逆，便证明了 `A`{.Agda}。
-<!--ja-->
-**証明** `A`{.Agda} を零化命題とし、その証明を `nA`{.Agda} とする。さらに `nna : ⟨ ¬ ¬ A ⟩`{.Agda} が与えられたとする。リサイズにより、レベル `ℓ₀`{.Agda} の命題 `r A .fst`{.Agda} と、`⟨ A ⟩`{.Agda} からの同値 `r A .snd`{.Agda} が得られる。この小さな命題は稠密である。その反駁を同値と合成すると `A`{.Agda} の反駁になるが、これは `nna`{.Agda} によって排除される。この稠密な仮定と同値の逆に零化性を適用すれば、`A`{.Agda} が証明される。
-<!--/-->
-
-```agda
-  null→stable A nA nna =
-    nA (r A .fst) (λ nr → nna λ a → nr (equivFun (r A .snd) a)) (invEq (r A .snd))
-```
-
-<!--en-->
-**Corollary** (`stable↔null`{.Agda}) Under resizing, a proposition at level `ℓ₁`{.Agda} is null exactly when it is stable: one direction is `stable→null`{.Agda}, the other is the lemma above.
-<!--zh-->
-**推论** (`stable↔null`{.Agda}) 在换级之下，层级 `ℓ₁`{.Agda} 上的命题是零化命题当且仅当它是稳定命题：一个方向是 `stable→null`{.Agda}，另一个方向是上面的引理。
-<!--ja-->
-**系** (`stable↔null`{.Agda}) リサイズのもとでは、レベル `ℓ₁`{.Agda} の命題が零化命題であることと安定であることは同値である。一方の向きは `stable→null`{.Agda}、他方は上の補題である。
-<!--/-->
-
-```agda
-  stable↔null : (Q : hProp ℓ₁)
-              → ((⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → isNull ℓ₀ Q) × (isNull ℓ₀ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩)
-  stable↔null Q = stable→null ℓ₀ Q , null→stable Q
-```
-
-<!--en-->
-**Lemma** (`¬¬→∥∥♯`{.Agda}) Under resizing, a dense truncated existential yields the sheaf existential. The small copy of `∥ X ∥ₚ`{.Agda} is dense by the same composition as before, so the constructor `dense♯`{.Agda} applies to it; each of its proofs is turned back into a truncated witness, which `rec₁`{.Agda} sends into the sheaf existential.
-<!--zh-->
-**引理** (`¬¬→∥∥♯`{.Agda}) 在换级之下，稠密的截断存在给出层化存在量化。`∥ X ∥ₚ`{.Agda} 的小副本按同样的复合是稠密的，所以可以对它使用构造子 `dense♯`{.Agda}；它的每个证明被变回截断的见证，再由 `rec₁`{.Agda} 送入层化存在量化。
-<!--ja-->
-**補題** (`¬¬→∥∥♯`{.Agda}) リサイズのもとでは、稠密な切り詰めた存在から層化存在量化が得られる。`∥ X ∥ₚ`{.Agda} の小さな複製は先と同じ合成によって稠密なので、構成子 `dense♯`{.Agda} が適用できる。その各証明は切り詰めた証人に戻され、`rec₁`{.Agda} によって層化存在量化へ送られる。
-<!--/-->
-
-```agda
-  ¬¬→∥∥♯ : {X : Type ℓ₁} → isDense ∥ X ∥ₚ → ∥ X ∥♯[ ℓ₀ ]
-  ¬¬→∥∥♯ {X} nnx = dense♯ (r ∥ X ∥ₚ .fst)
-    (λ nr → nnx λ x → nr (equivFun (r ∥ X ∥ₚ .snd) x))
-    (λ q → rec₁ squash♯ ∣_∣♯ (invEq (r ∥ X ∥ₚ .snd) q))
-```
-
-<!--en-->
-**Theorem** (`excluded-middle`{.Agda}) Under resizing, every proposition at level `ℓ₁`{.Agda} is decided in the sheaf existential. The truncated decision is dense by the argument of `denseDec`{.Agda}, and the previous lemma turns it into the sheaf existential.
-<!--zh-->
-**定理** (`excluded-middle`{.Agda}) 在换级之下，层级 `ℓ₁`{.Agda} 上的每个命题都在层化存在量化中被判定。截断的判定按 `denseDec`{.Agda} 的论证是稠密的，前一条引理把它变成层化存在量化。
-<!--ja-->
-**定理** (`excluded-middle`{.Agda}) リサイズのもとでは、レベル `ℓ₁`{.Agda} のすべての命題は層化存在量化の中で判定される。切り詰めた判定は `denseDec`{.Agda} の論証によって稠密であり、前の補題がそれを層化存在量化に変える。
-<!--/-->
-
-```agda
-  excluded-middle : (Q : hProp ℓ₁) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ₀ ]
-  excluded-middle Q = ¬¬→∥∥♯ λ k → k ∣ inr (λ q → k ∣ inl q ∣₁) ∣₁
-```
-
-<!--en-->
-**Corollary** (`byCases`{.Agda}) A null goal can be proved by cases on any proposition at level `ℓ₁`{.Agda}: eliminate the internal decision into the goal with `rec♯`{.Agda}.
-<!--zh-->
-**推论** (`byCases`{.Agda}) 零化的目标可以对层级 `ℓ₁`{.Agda} 上的任意命题分情形来证明：用 `rec♯`{.Agda} 把内部判定消去到目标中。
-<!--ja-->
-**系** (`byCases`{.Agda}) 零化命題であるゴールは、レベル `ℓ₁`{.Agda} の任意の命題についての場合分けで証明できる。`rec♯`{.Agda} で内部の判定をゴールへ除去すればよい。
-<!--/-->
-
-```agda
-  byCases : ∀ {ℓ'} (Q : hProp ℓ₁) (Z : hProp ℓ') → isNull ℓ₀ Z
-          → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
-  byCases Q Z nZ f g = rec♯ Z nZ (⊎-rec f g) (excluded-middle Q)
-```
-
-<!--en-->
 A sheaf existential does not in general supply a witness. When the witness is unique and lies in a sheaf, however, it can be obtained as data. This is the [definite description]{.term-intro #definite-description} of the element satisfying a property. The module below fixes a sheaf `Y`{.Agda}, a property `φ`{.Agda} with null values, and its uniqueness.
 <!--zh-->
+## 限定摹状词
+
 层化存在量化一般不提供见证。然而当见证唯一且位于层中时，它可以作为数据取得。这就是满足某一性质的元素的[限定摹状词]{.term-intro #definite-description}。下面的模块固定一个层 `Y`{.Agda}、一个取值为零化命题的性质 `φ`{.Agda}，以及它的唯一性。
 <!--ja-->
+## 確定記述
+
 層化存在量化は一般には証人を与えない。しかし証人が一意で層の中にあるときは、それをデータとして取り出せる。これが、性質を満たす元の[確定記述]{.term-intro #definite-description}である。次のモジュールは、層 `Y`{.Agda}、値が零化命題である性質 `φ`{.Agda}、およびその一意性を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module _ {Y : Type ℓ₁} (sY : isSheaf ℓ₀ Y) (φ : Y → hProp ℓ₁) (nφ : (y : Y) → isNull ℓ₀ (φ y))
-           (unique : (y y' : Y) → ⟨ φ y ⟩ → ⟨ φ y' ⟩ → y ≡ y') where
+module _ {ℓ₀ ℓy ℓp : Level} {Y : Type ℓy} (sY : isSheaf ℓ₀ Y) (φ : Y → hProp ℓp)
+         (nφ : (y : Y) → isNull ℓ₀ (φ y)) (unique : (y y' : Y) → ⟨ φ y ⟩ → ⟨ φ y' ⟩ → y ≡ y') where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -387,47 +293,9 @@ A sheaf existential does not in general supply a witness. When the witness is un
 <!--/-->
 
 ```agda
-    Described : hProp ℓ₁
-    Described = (Σ[ y ∶ Y ] ⟨ φ y ⟩) , λ u v →
-      Σ≡Prop (λ z → ⟨ φ z ⟩isProp) (unique (u .fst) (v .fst) (u .snd) (v .snd))
-```
-
-<!--en-->
-**Construction** (`small`{.Agda} `pick`{.Agda}) Resizing gives the proposition `small`{.Agda} at level `ℓ₀`{.Agda}, equivalent to `Described`{.Agda}, and `pick`{.Agda} reads the element off a proof of it.
-
-- `small`{.Agda} is the resized copy of `Described`{.Agda}.
-- `pick`{.Agda} sends a proof of `small`{.Agda} back through the equivalence and projects the element.
-<!--zh-->
-**构造** (`small`{.Agda} `pick`{.Agda}) 换级给出层级 `ℓ₀`{.Agda} 上与 `Described`{.Agda} 等价的命题 `small`{.Agda}，`pick`{.Agda} 则从它的证明中读出元素。
-
-- `small`{.Agda} 是 `Described`{.Agda} 换级后的副本。
-- `pick`{.Agda} 把 `small`{.Agda} 的证明沿等价送回，再投影出元素。
-<!--ja-->
-**構成** (`small`{.Agda} `pick`{.Agda}) リサイズによって、`Described`{.Agda} と同値なレベル `ℓ₀`{.Agda} の命題 `small`{.Agda} が得られ、`pick`{.Agda} はその証明から元を読み取る。
-
-- `small`{.Agda} は `Described`{.Agda} をリサイズした複製である。
-- `pick`{.Agda} は `small`{.Agda} の証明を同値に沿って戻し、元を射影する。
-<!--/-->
-
-```agda
-    small : hProp ℓ₀
-    small = r Described .fst
-
-    pick : ⟨ small ⟩ → Y
-    pick q = invEq (r Described .snd) q .fst
-```
-
-<!--en-->
-**Lemma** (`denseSmall`{.Agda}) A sheaf existential of a satisfying element makes `small`{.Agda} dense: a refutation of `small`{.Agda} refutes every truncated witness, which `∥∥♯→¬¬`{.Agda} excludes.
-<!--zh-->
-**引理** (`denseSmall`{.Agda}) 满足性质的元素的层化存在量化使 `small`{.Agda} 稠密：`small`{.Agda} 的反驳会反驳每个截断的见证，而这被 `∥∥♯→¬¬`{.Agda} 排除。
-<!--ja-->
-**補題** (`denseSmall`{.Agda}) 性質を満たす元の層化存在量化があれば、`small`{.Agda} は稠密である。`small`{.Agda} の反駁はすべての切り詰めた証人を反駁するが、これは `∥∥♯→¬¬`{.Agda} によって排除される。
-<!--/-->
-
-```agda
-    denseSmall : ∥ Σ[ y ∶ Y ] ⟨ φ y ⟩ ∥♯[ ℓ₀ ] → isDense small
-    denseSmall t nr = ∥∥♯→¬¬ t (rec₁ isProp⊥ λ w → nr (equivFun (r Described .snd) w))
+  Described : hProp (ℓ-max ℓy ℓp)
+  Described = (Σ[ y ∶ Y ] ⟨ φ y ⟩) , λ u v →
+    Σ≡Prop (λ z → ⟨ φ z ⟩isProp) (unique (u .fst) (v .fst) (u .snd) (v .snd))
 ```
 
 <!--en-->
@@ -439,62 +307,683 @@ A sheaf existential does not in general supply a witness. When the witness is un
 <!--/-->
 
 ```agda
-    extract : ∥ Σ[ y ∶ Y ] ⟨ φ y ⟩ ∥♯[ ℓ₀ ] → Σ[ y ∶ Y ] ⟨ φ y ⟩
+  extract : ∥ Σ[ y ∶ Y ] ⟨ φ y ⟩ ∥♯[ ℓ₀ ] → Σ[ y ∶ Y ] ⟨ φ y ⟩
 ```
 
 <!--en-->
-**Proof** Let `t`{.Agda} be given, and write `d`{.Agda} for the density of `small`{.Agda}. The element is the gluing of `pick`{.Agda} along `small`{.Agda} in the sheaf `Y`{.Agda}. Its property is null, so it suffices to prove it under a proof `q`{.Agda} of `small`{.Agda}. There the glued element equals `pick q`{.Agda} by `glueSheaf-β`{.Agda}, and `pick q`{.Agda} satisfies `φ`{.Agda} by construction; `subst`{.Agda} transports this along the equation.
+**Proof** The pairs satisfying `φ`{.Agda} form a sheaf by `isSheafΣnull`{.Agda}, since `Y`{.Agda} is a sheaf and every value of `φ`{.Agda} is null. The proposition `Described`{.Agda} is therefore null by `isSheaf→null`{.Agda}, and `rec♯`{.Agda} eliminates the sheaf existential into it, keeping each witness as it is.
 <!--zh-->
-**证明** 给定 `t`{.Agda}，记 `small`{.Agda} 的稠密性为 `d`{.Agda}。所求元素是 `pick`{.Agda} 在层 `Y`{.Agda} 中沿 `small`{.Agda} 的粘合。它的性质是零化命题，所以只需在 `small`{.Agda} 的证明 `q`{.Agda} 之下证明它。此时由 `glueSheaf-β`{.Agda}，粘合所得的元素等于 `pick q`{.Agda}，而 `pick q`{.Agda} 按构造满足 `φ`{.Agda}；`subst`{.Agda} 把这一点沿等式搬运过去。
+**证明** 由 `isSheafΣnull`{.Agda}，满足 `φ`{.Agda} 的序对构成层，因为 `Y`{.Agda} 是层，且 `φ`{.Agda} 的每个值都是零化命题。于是由 `isSheaf→null`{.Agda}，命题 `Described`{.Agda} 是零化命题，`rec♯`{.Agda} 把层化存在量化消去到它之中，每个见证保持原样。
 <!--ja-->
-**証明** `t`{.Agda} が与えられたとし、`small`{.Agda} の稠密性を `d`{.Agda} と書く。求める元は、層 `Y`{.Agda} の中で `pick`{.Agda} を `small`{.Agda} に沿って貼り合わせたものである。その性質は零化命題なので、`small`{.Agda} の証明 `q`{.Agda} のもとで示せばよい。そこでは `glueSheaf-β`{.Agda} により貼り合わせた元が `pick q`{.Agda} に等しく、`pick q`{.Agda} は構成上 `φ`{.Agda} を満たす。`subst`{.Agda} がこれを等式に沿って運ぶ。
+**証明** `Y`{.Agda} は層であり、`φ`{.Agda} の値はすべて零化命題なので、`isSheafΣnull`{.Agda} によって `φ`{.Agda} を満たす対は層をなす。したがって `isSheaf→null`{.Agda} により命題 `Described`{.Agda} は零化命題であり、`rec♯`{.Agda} が層化存在量化をそこへ除去する。各証人はそのまま保たれる。
 <!--/-->
 
 ```agda
-    extract t = glueSheaf sY small d pick , nφ _ small d λ q →
-      subst (λ z → ⟨ φ z ⟩) (sym (glueSheaf-β sY small d pick q)) (invEq (r Described .snd) q .snd)
-      where d : isDense small
-            d = denseSmall t
+  extract = rec♯ Described (isSheaf→null Described (isSheafΣnull sY φ nφ)) (λ s → s)
 ```
 
 </div>
 </details>
 
-</div>
-</details>
+<!--en-->
+No resizing enters. The sheaf existential at level `ℓ₀`{.Agda} can be eliminated into any null proposition, whatever its level, and uniqueness makes the type of witnesses such a proposition.
+<!--zh-->
+这里没有用到任何换级。层级 `ℓ₀`{.Agda} 上的层化存在量化可以消去到任何零化命题之中，不论其层级如何，而唯一性使见证的类型成为这样的命题。
+<!--ja-->
+ここにリサイズは現れない。レベル `ℓ₀`{.Agda} の層化存在量化は、レベルにかかわらず任意の零化命題へ除去でき、一意性が証人の型をそのような命題にする。
+<!--/-->
 
 <!--en-->
-## Theorem 0
+## [Null resizing]{.term-intro #null-resizing} and stability
 
-At the levels used for set theory, the truth values are `Ω♯ ℓ`{.Agda}: propositions at level `ℓ-suc ℓ`{.Agda} that are null for dense propositions at level `ℓ`{.Agda}. Resizing from `ℓ-suc ℓ`{.Agda} to `ℓ`{.Agda} follows from [Ω-resizing]{.term-ref #proposition-universe-resizing}, which is the one assumption of the book's metatheory. The module below takes it as the parameter `Ωr`{.Agda} and opens the connectives of `Ω♯ ℓ`{.Agda}.
+The preceding chapter showed that stable propositions are null. The converse needs one more ingredient. Nullness only tests dense hypotheses at the level `ℓ`{.Agda}, while for a truth value `A`{.Agda} at level `ℓ-suc ℓ`{.Agda} the hypothesis `¬ ¬ A`{.Agda} concerns `A`{.Agda} itself. To use `¬ ¬ A`{.Agda} as a dense hypothesis, `A`{.Agda} needs an equivalent copy at level `ℓ`{.Agda}. Only null propositions will ever need one.
+
+**Definition** (`NR`{.Agda}) Null resizing at level `ℓ`{.Agda} gives every null proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}.
 <!--zh-->
-## 定理 0
+## [零化命题换级]{.term-intro #null-resizing}与稳定性
 
-在集合论所用的层级上，真值是 `Ω♯ ℓ`{.Agda}：层级 `ℓ-suc ℓ`{.Agda} 上、相对于层级 `ℓ`{.Agda} 的稠密命题为零化的命题。从 `ℓ-suc ℓ`{.Agda} 到 `ℓ`{.Agda} 的换级由[命题宇宙换级]{.term-ref #proposition-universe-resizing}推出，而后者是本书元理论唯一的假设。下面的模块把它作为参数 `Ωr`{.Agda}，并打开 `Ω♯ ℓ`{.Agda} 的联结词。
+上一章证明了稳定命题都是零化命题。反方向还需要一样东西。零化性只检验层级 `ℓ`{.Agda} 上的稠密假设，而对层级 `ℓ-suc ℓ`{.Agda} 上的真值 `A`{.Agda}，假设 `¬ ¬ A`{.Agda} 涉及的是 `A`{.Agda} 本身。要把 `¬ ¬ A`{.Agda} 当作稠密假设使用，`A`{.Agda} 需要在层级 `ℓ`{.Agda} 上有一个等价副本。需要这种副本的只会是零化命题。
+
+**定义** (`NR`{.Agda}) 层级 `ℓ`{.Agda} 上的零化命题换级为层级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题提供层级 `ℓ`{.Agda} 上的一个等价命题。
 <!--ja-->
-## 定理 0
+## [零化命題リサイズ]{.term-intro #null-resizing}と安定性
 
-集合論で使うレベルでは、真理値は `Ω♯ ℓ`{.Agda} である。すなわち、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の稠密命題に関して零化命題であるものである。`ℓ-suc ℓ`{.Agda} から `ℓ`{.Agda} へのリサイズは[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}から従い、これが本書のメタ理論の唯一の仮定である。次のモジュールはそれを引数 `Ωr`{.Agda} として受け取り、`Ω♯ ℓ`{.Agda} の結合子を開く。
+前章では、安定な命題が零化命題であることを示した。逆向きにはもう一つの材料が要る。零化性はレベル `ℓ`{.Agda} の稠密な仮定だけを検査するが、レベル `ℓ-suc ℓ`{.Agda} の真理値 `A`{.Agda} にとって、仮定 `¬ ¬ A`{.Agda} は `A`{.Agda} 自身にかかわる。`¬ ¬ A`{.Agda} を稠密な仮定として使うには、`A`{.Agda} がレベル `ℓ`{.Agda} に同値な複製をもつ必要がある。そのような複製を必要とするのは零化命題だけである。
+
+**定義** (`NR`{.Agda}) レベル `ℓ`{.Agda} の零化命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題に、レベル `ℓ`{.Agda} の同値な命題を与える。
+<!--/-->
+
+```agda
+NR : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
+NR ℓ = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → hasSize ℓ A
+```
+
+<!--en-->
+**Lemma** (`isPropHasSize`{.Agda}) A proposition has at most one copy at a given level. Two copies imply each other through the original, so `⇔toPath`{.Agda} identifies them; the equivalences need no comparison, since equivalences between propositions form a proposition (`isOfHLevel≃`{.Agda}). In particular, null resizing is itself a proposition.
+<!--zh-->
+**引理** (`isPropHasSize`{.Agda}) 一个命题在给定层级上至多有一个副本。两个副本经由原命题互相蕴涵，所以 `⇔toPath`{.Agda} 把它们等同起来；等价无需比较，因为命题之间的等价构成命题 (`isOfHLevel≃`{.Agda})。特别地，零化命题换级本身是一个命题。
+<!--ja-->
+**補題** (`isPropHasSize`{.Agda}) 命題は、与えられたレベルに高々一つの複製しかもたない。二つの複製は元の命題を通して互いに他を含意するので、`⇔toPath`{.Agda} がそれらを同一視する。命題の間の同値は命題をなす (`isOfHLevel≃`{.Agda}) ので、同値を比べる必要はない。特に、零化命題リサイズそれ自体が命題である。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.HLevels using ( isOfHLevel≃ )
+
+isPropHasSize : ∀ {ℓ₁} (ℓ₂ : Level) (A : hProp ℓ₁) → isProp (hasSize ℓ₂ A)
+isPropHasSize ℓ₂ A (Q , e) (Q' , e') =
+  Σ≡Prop (λ R → isOfHLevel≃ 1 ⟨ A ⟩isProp ⟨ R ⟩isProp)
+         (⇔toPath (λ q → equivFun e' (invEq e q)) (λ q' → equivFun e (invEq e' q')))
+```
+
+<!--en-->
+The module below assumes null resizing as the parameter `nr`{.Agda}. Its only role is to make a dense hypothesis small enough to be tested.
+<!--zh-->
+下面的模块把零化命题换级作为参数 `nr`{.Agda} 假设下来。它唯一的作用是把稠密假设变得足够小，从而可以被检验。
+<!--ja-->
+次のモジュールは零化命題リサイズを引数 `nr`{.Agda} として仮定する。その唯一の役割は、稠密な仮定を検査できるほど小さくすることである。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module Classical {ℓ : Level} (nr : NR ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The resizing that `Classical`{.Agda} needs is obtained from `Ωr`{.Agda} by `ΩResizing→Resizing`{.Agda}.
+**Lemma** (`null→stable`{.Agda}) Every null proposition at level `ℓ-suc ℓ`{.Agda} is stable.
 <!--zh-->
-`Classical`{.Agda} 所需的换级由 `ΩResizing→Resizing`{.Agda} 从 `Ωr`{.Agda} 得到。
+**引理** (`null→stable`{.Agda}) 层级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题都是稳定命题。
 <!--ja-->
-`Classical`{.Agda} が必要とするリサイズは、`ΩResizing→Resizing`{.Agda} によって `Ωr`{.Agda} から得られる。
+**補題** (`null→stable`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題は安定である。
 <!--/-->
 
 ```agda
-  open Classical (ΩResizing→Resizing Ωr)
+  null→stable : (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+```
+
+<!--en-->
+**Proof** Let `A`{.Agda} be null with proof `nA`{.Agda}, and let `nna : ⟨ ¬ ¬ A ⟩`{.Agda} be given. Null resizing gives a proposition `nr A nA .fst`{.Agda} at level `ℓ`{.Agda} with an equivalence `nr A nA .snd`{.Agda} from `⟨ A ⟩`{.Agda}. The small proposition is dense: a refutation of it, composed with the equivalence, refutes `A`{.Agda}, which `nna`{.Agda} excludes. Nullness, applied to this dense hypothesis and to the inverse of the equivalence, proves `A`{.Agda}.
+<!--zh-->
+**证明** 设 `A`{.Agda} 是零化命题，证明为 `nA`{.Agda}，并给定 `nna : ⟨ ¬ ¬ A ⟩`{.Agda}。零化命题换级给出层级 `ℓ`{.Agda} 上的命题 `nr A nA .fst`{.Agda}，以及从 `⟨ A ⟩`{.Agda} 到它的等价 `nr A nA .snd`{.Agda}。这个小命题是稠密的：它的反驳与该等价复合后反驳了 `A`{.Agda}，而这被 `nna`{.Agda} 排除。把零化性作用于这个稠密假设与等价的逆，便证明了 `A`{.Agda}。
+<!--ja-->
+**証明** `A`{.Agda} を零化命題とし、その証明を `nA`{.Agda} とする。さらに `nna : ⟨ ¬ ¬ A ⟩`{.Agda} が与えられたとする。零化命題リサイズにより、レベル `ℓ`{.Agda} の命題 `nr A nA .fst`{.Agda} と、`⟨ A ⟩`{.Agda} からの同値 `nr A nA .snd`{.Agda} が得られる。この小さな命題は稠密である。その反駁を同値と合成すると `A`{.Agda} の反駁になるが、これは `nna`{.Agda} によって排除される。この稠密な仮定と同値の逆に零化性を適用すれば、`A`{.Agda} が証明される。
+<!--/-->
+
+```agda
+  null→stable A nA nna =
+    nA (nr A nA .fst) (λ nq → nna λ a → nq (equivFun (nr A nA .snd) a)) (invEq (nr A nA .snd))
+```
+
+<!--en-->
+**Corollary** (`stable↔null`{.Agda}) Under null resizing, a proposition at level `ℓ-suc ℓ`{.Agda} is null exactly when it is stable: one direction is `stable→null`{.Agda}, the other is the lemma above.
+<!--zh-->
+**推论** (`stable↔null`{.Agda}) 在零化命题换级之下，层级 `ℓ-suc ℓ`{.Agda} 上的命题是零化命题当且仅当它是稳定命题：一个方向是 `stable→null`{.Agda}，另一个方向是上面的引理。
+<!--ja-->
+**系** (`stable↔null`{.Agda}) 零化命題リサイズのもとでは、レベル `ℓ-suc ℓ`{.Agda} の命題が零化命題であることと安定であることは同値である。一方の向きは `stable→null`{.Agda}、他方は上の補題である。
+<!--/-->
+
+```agda
+  stable↔null : (Q : hProp (ℓ-suc ℓ))
+              → ((⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → isNull ℓ Q) × (isNull ℓ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩)
+  stable↔null Q = stable→null ℓ Q , null→stable Q
+```
+
+<!--en-->
+**Lemma** (`¬¬→∥∥♯`{.Agda}) Under null resizing, a dense truncated existential yields the sheaf existential. The sheaf existential is a null proposition, and it is dense, because a refutation of it refutes every truncated witness. So `null→stable`{.Agda} proves it.
+<!--zh-->
+**引理** (`¬¬→∥∥♯`{.Agda}) 在零化命题换级之下，稠密的截断存在给出层化存在量化。层化存在量化是零化命题，而且是稠密的，因为它的反驳会反驳每个截断的见证。所以 `null→stable`{.Agda} 证明了它。
+<!--ja-->
+**補題** (`¬¬→∥∥♯`{.Agda}) 零化命題リサイズのもとでは、稠密な切り詰めた存在から層化存在量化が得られる。層化存在量化は零化命題であり、しかも稠密である。その反駁はすべての切り詰めた証人を反駁するからである。したがって `null→stable`{.Agda} がそれを証明する。
+<!--/-->
+
+```agda
+  ¬¬→∥∥♯ : {X : Type (ℓ-suc ℓ)} → isDense ∥ X ∥ₚ → ∥ X ∥♯[ ℓ ]
+  ¬¬→∥∥♯ {X} nnx =
+    null→stable ∥ X ∥♯ₚ[ ℓ ] (null∥∥♯ X) λ k → nnx (rec₁ isProp⊥ λ x → k ∣ x ∣♯)
+```
+
+<!--en-->
+**Theorem** (`excluded-middle`{.Agda}) Under null resizing, every proposition at level `ℓ-suc ℓ`{.Agda} is decided in the sheaf existential. The truncated decision is dense by the argument of `denseDec`{.Agda}, and the previous lemma turns it into the sheaf existential.
+<!--zh-->
+**定理** (`excluded-middle`{.Agda}) 在零化命题换级之下，层级 `ℓ-suc ℓ`{.Agda} 上的每个命题都在层化存在量化中被判定。截断的判定按 `denseDec`{.Agda} 的论证是稠密的，前一条引理把它变成层化存在量化。
+<!--ja-->
+**定理** (`excluded-middle`{.Agda}) 零化命題リサイズのもとでは、レベル `ℓ-suc ℓ`{.Agda} のすべての命題は層化存在量化の中で判定される。切り詰めた判定は `denseDec`{.Agda} の論証によって稠密であり、前の補題がそれを層化存在量化に変える。
+<!--/-->
+
+```agda
+  excluded-middle : (Q : hProp (ℓ-suc ℓ)) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]
+  excluded-middle Q = ¬¬→∥∥♯ λ k → k ∣ inr (λ q → k ∣ inl q ∣₁) ∣₁
+```
+
+<!--en-->
+**Corollary** (`byCases`{.Agda}) A null goal can be proved by cases on any proposition at level `ℓ-suc ℓ`{.Agda}: eliminate the internal decision into the goal with `rec♯`{.Agda}.
+<!--zh-->
+**推论** (`byCases`{.Agda}) 零化的目标可以对层级 `ℓ-suc ℓ`{.Agda} 上的任意命题分情形来证明：用 `rec♯`{.Agda} 把内部判定消去到目标中。
+<!--ja-->
+**系** (`byCases`{.Agda}) 零化命題であるゴールは、レベル `ℓ-suc ℓ`{.Agda} の任意の命題についての場合分けで証明できる。`rec♯`{.Agda} で内部の判定をゴールへ除去すればよい。
+<!--/-->
+
+```agda
+  byCases : ∀ {ℓ'} (Q : hProp (ℓ-suc ℓ)) (Z : hProp ℓ') → isNull ℓ Z
+          → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+  byCases Q Z nZ f g = rec♯ Z nZ (⊎-rec f g) (excluded-middle Q)
+```
+
+</div>
+</details>
+
+<!--en-->
+## What the assumption says
+
+Null resizing is what the logic consumes, but the book does not assume it alone. Set theory also builds sets indexed by their members, and for that it needs truth values that fit into a small type. A single assumption covers both needs. It asks that the truth values of the logic of null propositions, taken as a whole, have a copy one level down.
+
+**Definition** (`ΩResizing♯`{.Agda}) [Ω♯-resizing]{.term-intro #sheaf-omega-resizing} at level `ℓ`{.Agda} is a type at level `ℓ`{.Agda} equivalent to `Ω♯ ℓ`{.Agda}.
+<!--zh-->
+## 假设说了什么
+
+逻辑所消耗的是零化命题换级，但本书并不单独假设它。集合论还要构造以其成员为索引的集合，为此需要能放进一个小类型的真值。一个假设同时满足这两项需要。它要求零化命题逻辑的真值作为整体在低一级有一个副本。
+
+**定义** (`ΩResizing♯`{.Agda}) 层级 `ℓ`{.Agda} 上的[层化命题宇宙换级]{.term-intro #sheaf-omega-resizing}是层级 `ℓ`{.Agda} 上一个与 `Ω♯ ℓ`{.Agda} 等价的类型。
+<!--ja-->
+## 仮定が述べること
+
+論理が消費するのは零化命題リサイズであるが、本書はそれだけを仮定するのではない。集合論は成員で添字づけられた集合も構成し、そのためには小さな型に収まる真理値が必要である。一つの仮定がこの二つの必要をともに満たす。それは、零化命題の論理の真理値が全体として一つ下のレベルに複製をもつことを求める。
+
+**定義** (`ΩResizing♯`{.Agda}) レベル `ℓ`{.Agda} の[層化命題宇宙リサイズ]{.term-intro #sheaf-omega-resizing}とは、`Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型である。
+<!--/-->
+
+```agda
+ΩResizing♯ : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
+ΩResizing♯ ℓ = Σ[ Ω ∶ Type ℓ ] (Ω♯ ℓ ≃ Ω)
+```
+
+<!--en-->
+The shape is that of [Ω-resizing]{.term-ref #proposition-universe-resizing}, `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}, which asks the same of every proposition at level `ℓ-suc ℓ`{.Agda}. Here only the null ones are asked for, so the new assumption is the weaker one.
+
+**Theorem** (`Ωr→Ω♯r`{.Agda}) Ω-resizing implies Ω♯-resizing.
+<!--zh-->
+它的形状与[命题宇宙换级]{.term-ref #proposition-universe-resizing} `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} 相同，后者对层级 `ℓ-suc ℓ`{.Agda} 上的每个命题提出同样的要求。这里只要求零化命题，所以新的假设较弱。
+
+**定理** (`Ωr→Ω♯r`{.Agda}) 命题宇宙换级蕴涵层化命题宇宙换级。
+<!--ja-->
+形は[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing} `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} と同じであり、後者はレベル `ℓ-suc ℓ`{.Agda} のすべての命題に同じことを求める。ここでは零化命題だけが求められるので、新しい仮定のほうが弱い。
+
+**定理** (`Ωr→Ω♯r`{.Agda}) 命題宇宙リサイズは層化命題宇宙リサイズを含意する。
+<!--/-->
+
+```agda
+Ωr→Ω♯r : ∀ {ℓ} → ΩResizing (ℓ-suc ℓ) ℓ → ΩResizing♯ ℓ
+```
+
+<!--en-->
+**Proof** Let `Ω`{.Agda} and the equivalence `e`{.Agda} be given. An element of `Ω♯ ℓ`{.Agda} is a proposition together with a proof that it is null. The proposition has the code `equivFun e`{.Agda} in `Ω`{.Agda}, and the proof of nullness, itself a proposition at level `ℓ-suc ℓ`{.Agda}, has a small copy `N`{.Agda} by the propositional resizing that `ΩResizing→Resizing`{.Agda} derives from `e`{.Agda}. The small type pairs a code with a proof of the small copy for the decoded proposition. `Σ-cong-equiv-snd`{.Agda} replaces each proof of nullness by its copy, and `Σ-cong-equiv-fst`{.Agda} replaces each proposition by its code.
+<!--zh-->
+**证明** 给定 `Ω`{.Agda} 与等价 `e`{.Agda}。`Ω♯ ℓ`{.Agda} 的元素是一个命题连同它是零化命题的证明。命题在 `Ω`{.Agda} 中有编码 `equivFun e`{.Agda}；零化性的证明本身是层级 `ℓ-suc ℓ`{.Agda} 上的命题，由 `ΩResizing→Resizing`{.Agda} 从 `e`{.Agda} 导出的命题换级，它有小副本 `N`{.Agda}。小类型把一个编码与解码所得命题的小副本的证明配成一对。`Σ-cong-equiv-snd`{.Agda} 把零化性的每个证明换成它的副本，`Σ-cong-equiv-fst`{.Agda} 把每个命题换成它的编码。
+<!--ja-->
+**証明** `Ω`{.Agda} と同値 `e`{.Agda} が与えられたとする。`Ω♯ ℓ`{.Agda} の元は、命題とそれが零化命題であることの証明の対である。命題は `Ω`{.Agda} の中に符号 `equivFun e`{.Agda} をもつ。零化性の証明はそれ自体がレベル `ℓ-suc ℓ`{.Agda} の命題であり、`ΩResizing→Resizing`{.Agda} が `e`{.Agda} から導く命題リサイズによって、小さな複製 `N`{.Agda} をもつ。小さな型は、符号と、復号した命題についての小さな複製の証明とを対にする。`Σ-cong-equiv-snd`{.Agda} が零化性の各証明をその複製に置き換え、`Σ-cong-equiv-fst`{.Agda} が各命題をその符号に置き換える。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Equiv using ( compEquiv; invEquiv; propBiimpl→Equiv; secEq; retEq )
+open import Cubical.Data.Sigma using ( Σ-cong-equiv-fst; Σ-cong-equiv-snd )
+
+Ωr→Ω♯r {ℓ} (Ω , e) = (Σ[ c ∶ Ω ] ⟨ N (invEq e c) ⟩)
+                   , compEquiv (Σ-cong-equiv-snd eN) (invEquiv (Σ-cong-equiv-fst (invEquiv e)))
+  where
+  r : Resizing (ℓ-suc ℓ) ℓ
+  r = ΩResizing→Resizing (Ω , e)
+  N : hProp (ℓ-suc ℓ) → hProp ℓ
+  N Q = r (isNull ℓ Q , isPropIsNull ℓ Q) .fst
+  eN : (Q : hProp (ℓ-suc ℓ)) → isNull ℓ Q ≃ ⟨ N Q ⟩
+  eN Q = r (isNull ℓ Q , isPropIsNull ℓ Q) .snd
+```
+
+<!--en-->
+Ω♯-resizing has two halves. The first is null resizing. The second concerns the small truth values `Ω₀ ℓ`{.Agda} of the preceding chapter, which are tested at their own level.
+
+**Definition** (`isEssSmall`{.Agda}) A type at level `ℓ-suc ℓ`{.Agda} is essentially small when it is equivalent to a type at level `ℓ`{.Agda}.
+<!--zh-->
+层化命题宇宙换级有两半。第一半是零化命题换级。第二半涉及上一章的小真值 `Ω₀ ℓ`{.Agda}，它们在自己的层级上接受检验。
+
+**定义** (`isEssSmall`{.Agda}) 层级 `ℓ-suc ℓ`{.Agda} 上的类型若等价于层级 `ℓ`{.Agda} 上的类型，就称它本质上是小的。
+<!--ja-->
+層化命題宇宙リサイズには二つの半分がある。第一は零化命題リサイズである。第二は前章の小さな真理値 `Ω₀ ℓ`{.Agda} にかかわり、これらは自分のレベルで検査される。
+
+**定義** (`isEssSmall`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の型は、レベル `ℓ`{.Agda} の型と同値であるとき、本質的に小さいという。
+<!--/-->
+
+```agda
+isEssSmall : ∀ {ℓ} → Type (ℓ-suc ℓ) → Type (ℓ-suc ℓ)
+isEssSmall {ℓ} A = Σ[ X ∶ Type ℓ ] (X ≃ A)
+```
+
+<!--en-->
+**Lemma** (`isPropIsEssSmall`{.Agda}) Being essentially small is a proposition. Two small copies are equivalent through `A`{.Agda}; univalence turns that equivalence into a path, and `ua→`{.Agda} shows that the two equivalences to `A`{.Agda} agree along it.
+<!--zh-->
+**引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题。两个小副本经由 `A`{.Agda} 等价；单值性把这个等价变成路径，`ua→`{.Agda} 则说明两个到 `A`{.Agda} 的等价沿这条路径一致。
+<!--ja-->
+**補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。二つの小さな複製は `A`{.Agda} を通して同値である。一価性がその同値をパスに変え、`ua→`{.Agda} は `A`{.Agda} への二つの同値がそのパスに沿って一致することを示す。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Univalence using ( ua; ua→ )
+open import Cubical.Foundations.Equiv using ( equivPathP )
+open import Cubical.Data.Sigma using ( ΣPathP )
+
+isPropIsEssSmall : ∀ {ℓ} (A : Type (ℓ-suc ℓ)) → isProp (isEssSmall A)
+isPropIsEssSmall A (X , e) (X' , e') =
+  ΣPathP (ua (compEquiv e (invEquiv e')) , equivPathP (ua→ λ s → sym (secEq e' (equivFun e s))))
+```
+
+<!--en-->
+The second half is [Ω¬¬-resizing]{.term-intro #omega-not-not-resizing}, the statement `isEssSmall (Ω₀ ℓ)`{.Agda} that the small truth values form an essentially small type. The two halves recombine because, once null resizing is available, the two collections of truth values coincide.
+
+**Lemma** (`Ω♯≃Ω₀`{.Agda}) Under null resizing, `Ω♯ ℓ`{.Agda} is equivalent to `Ω₀ ℓ`{.Agda}.
+<!--zh-->
+第二半是[稳定命题宇宙换级]{.term-intro #omega-not-not-resizing}，即小真值构成本质上小的类型这一陈述 `isEssSmall (Ω₀ ℓ)`{.Agda}。两半之所以能重新合成，是因为一旦有了零化命题换级，这两组真值就重合了。
+
+**引理** (`Ω♯≃Ω₀`{.Agda}) 在零化命题换级之下，`Ω♯ ℓ`{.Agda} 等价于 `Ω₀ ℓ`{.Agda}。
+<!--ja-->
+第二の半分は[安定命題宇宙リサイズ]{.term-intro #omega-not-not-resizing}であり、小さな真理値が本質的に小さな型をなすという主張 `isEssSmall (Ω₀ ℓ)`{.Agda} である。二つの半分が組み直せるのは、零化命題リサイズがあれば二つの真理値の集まりが一致するからである。
+
+**補題** (`Ω♯≃Ω₀`{.Agda}) 零化命題リサイズのもとでは、`Ω♯ ℓ`{.Agda} は `Ω₀ ℓ`{.Agda} と同値である。
+<!--/-->
+
+```agda
+Ω♯≃Ω₀ : ∀ {ℓ} → NR ℓ → Ω♯ ℓ ≃ Ω₀ ℓ
+```
+
+<!--en-->
+**Proof** Let `nr`{.Agda} be given. The map `down`{.Agda} sends a null proposition `A`{.Agda} to its small copy `nr A nA .fst`{.Agda}, which is null at level `ℓ`{.Agda} because nullness passes along the equivalence. In the other direction `↑₀`{.Agda} lifts a small truth value. Both round trips are identities up to logical equivalence, read off the equivalence `nr A nA .snd`{.Agda} and the maps `lift`{.Agda} and `lower`{.Agda}; `Ω₀≡`{.Agda} and `hProp♯≡`{.Agda} turn the logical equivalences into paths.
+<!--zh-->
+**证明** 给定 `nr`{.Agda}。映射 `down`{.Agda} 把零化命题 `A`{.Agda} 送到它的小副本 `nr A nA .fst`{.Agda}；后者在层级 `ℓ`{.Agda} 上是零化的，因为零化性沿等价传递。反方向由 `↑₀`{.Agda} 抬升小真值。两条往返在逻辑等价的意义下都是恒等，这由等价 `nr A nA .snd`{.Agda} 以及映射 `lift`{.Agda} 与 `lower`{.Agda} 读出；`Ω₀≡`{.Agda} 与 `hProp♯≡`{.Agda} 把逻辑等价变成路径。
+<!--ja-->
+**証明** `nr`{.Agda} が与えられたとする。写像 `down`{.Agda} は零化命題 `A`{.Agda} をその小さな複製 `nr A nA .fst`{.Agda} に送る。零化性は同値に沿って移るので、これはレベル `ℓ`{.Agda} で零化命題である。逆向きは `↑₀`{.Agda} が小さな真理値を持ち上げる。二つの往復はどちらも論理的同値を除いて恒等であり、それは同値 `nr A nA .snd`{.Agda} と写像 `lift`{.Agda}、`lower`{.Agda} から読み取れる。`Ω₀≡`{.Agda} と `hProp♯≡`{.Agda} が論理的同値をパスに変える。
+<!--/-->
+
+```agda
+Ω♯≃Ω₀ {ℓ} nr = isoToEquiv (iso down ↑₀ sec ret)
+  where
+  down : Ω♯ ℓ → Ω₀ ℓ
+  down (A , nA) = nr A nA .fst
+                , λ P d f → equivFun (nr A nA .snd) (nA P d λ p → invEq (nr A nA .snd) (f p))
+  sec : (T : Ω₀ ℓ) → down (↑₀ T) ≡ T
+  sec T = Ω₀≡ (λ q → lower (invEq (nr (↑₀ T .fst) (↑₀ T .snd) .snd) q))
+              (λ q → equivFun (nr (↑₀ T .fst) (↑₀ T .snd) .snd) (lift q))
+  ret : (P : Ω♯ ℓ) → ↑₀ (down P) ≡ P
+  ret (A , nA) = hProp♯≡ {ℓ} {ℓ-suc ℓ} (λ q → invEq (nr A nA .snd) (lower q))
+                                      (λ a → lift (equivFun (nr A nA .snd) a))
+```
+
+<!--en-->
+**Construction** (`Ω♯r→NR`{.Agda} `Ω♯r→Ω₀r`{.Agda}) Ω♯-resizing implies both halves.
+
+- `Ω♯r→NR`{.Agda} gives a null proposition `A`{.Agda} the small proposition that its code equals the code of truth. The code lies in the set `Ω`{.Agda}, so this is a proposition at level `ℓ`{.Agda}; a proof of `A`{.Agda} identifies `A`{.Agda} with truth, and conversely a path between codes returns, through `congEquiv`{.Agda}, as a path from truth to `A`{.Agda}.
+- `Ω♯r→Ω₀r`{.Agda} composes the inverse of the given equivalence with `Ω♯≃Ω₀`{.Agda}, at the null resizing just obtained.
+
+`-- perf:` the two halves are sealed where they are born, so that a module applied at `Ω♯r→Ω₀r Ωr`{.Agda} meets an atom rather than an unfolded equivalence.
+<!--zh-->
+**构造** (`Ω♯r→NR`{.Agda} `Ω♯r→Ω₀r`{.Agda}) 层化命题宇宙换级蕴涵两半。
+
+- `Ω♯r→NR`{.Agda} 为零化命题 `A`{.Agda} 提供小命题「它的编码等于真的编码」。编码位于集合 `Ω`{.Agda} 中，所以这是层级 `ℓ`{.Agda} 上的命题；`A`{.Agda} 的证明把 `A`{.Agda} 等同于真，反过来，编码之间的路径经 `congEquiv`{.Agda} 取回为从真到 `A`{.Agda} 的路径。
+- `Ω♯r→Ω₀r`{.Agda} 把给定等价的逆与刚得到的零化命题换级下的 `Ω♯≃Ω₀`{.Agda} 复合。
+
+`-- perf:` 两半在诞生处封装，使得在 `Ω♯r→Ω₀r Ωr`{.Agda} 处应用的模块遇到的是一个原子，而不是展开的等价。
+<!--ja-->
+**構成** (`Ω♯r→NR`{.Agda} `Ω♯r→Ω₀r`{.Agda}) 層化命題宇宙リサイズは二つの半分をともに含意する。
+
+- `Ω♯r→NR`{.Agda} は零化命題 `A`{.Agda} に、その符号が真の符号に等しいという小さな命題を与える。符号は集合 `Ω`{.Agda} にあるので、これはレベル `ℓ`{.Agda} の命題である。`A`{.Agda} の証明は `A`{.Agda} を真と同一視し、逆に符号の間のパスは `congEquiv`{.Agda} を通して真から `A`{.Agda} へのパスとして戻る。
+- `Ω♯r→Ω₀r`{.Agda} は、与えられた同値の逆と、いま得た零化命題リサイズでの `Ω♯≃Ω₀`{.Agda} を合成する。
+
+`-- perf:` 二つの半分は生まれた場所で封じる。こうすると `Ω♯r→Ω₀r Ωr`{.Agda} で適用されたモジュールが出会うのは展開された同値ではなく原子である。
+<!--/-->
+
+```agda
+opaque
+  Ω♯r→NR : ∀ {ℓ} → ΩResizing♯ ℓ → NR ℓ
+  Ω♯r→NR {ℓ} (Ω , e) A nA = Coded , propBiimpl→Equiv ⟨ A ⟩isProp (Coded .snd) to from
+    where
+    code : Ω♯ ℓ → Ω
+    code = equivFun e
+    Coded : hProp ℓ
+    Coded = (code (⊤ , null⊤ ℓ) ≡ code (A , nA)) , isOfHLevelRespectEquiv 2 e (isSetHProp♯ ℓ (ℓ-suc ℓ)) _ _
+    to : ⟨ A ⟩ → ⟨ Coded ⟩
+    to a = cong code (hProp♯≡ {ℓ} {ℓ-suc ℓ} (λ _ → a) (λ _ → tt*))
+    from : ⟨ Coded ⟩ → ⟨ A ⟩
+    from q = subst ⟨_⟩♯ (invEq (congEquiv e) q) tt*
+
+  Ω♯r→Ω₀r : ∀ {ℓ} → ΩResizing♯ ℓ → isEssSmall (Ω₀ ℓ)
+  Ω♯r→Ω₀r r = r .fst , compEquiv (invEquiv (r .snd)) (Ω♯≃Ω₀ (Ω♯r→NR r))
+```
+
+<!--en-->
+**Theorem** (`NR×Ω₀r→Ω♯r`{.Agda}) Conversely, the two halves give Ω♯-resizing back: the small copy of `Ω₀ ℓ`{.Agda} is also a small copy of `Ω♯ ℓ`{.Agda}, through `Ω♯≃Ω₀`{.Agda}.
+<!--zh-->
+**定理** (`NR×Ω₀r→Ω♯r`{.Agda}) 反过来，两半合起来给回层化命题宇宙换级：经由 `Ω♯≃Ω₀`{.Agda}，`Ω₀ ℓ`{.Agda} 的小副本也是 `Ω♯ ℓ`{.Agda} 的小副本。
+<!--ja-->
+**定理** (`NR×Ω₀r→Ω♯r`{.Agda}) 逆に、二つの半分から層化命題宇宙リサイズが戻る。`Ω♯≃Ω₀`{.Agda} を通して、`Ω₀ ℓ`{.Agda} の小さな複製は `Ω♯ ℓ`{.Agda} の小さな複製でもある。
+<!--/-->
+
+```agda
+NR×Ω₀r→Ω♯r : ∀ {ℓ} → NR ℓ → isEssSmall (Ω₀ ℓ) → ΩResizing♯ ℓ
+NR×Ω₀r→Ω♯r nr (X , eX) = X , compEquiv (Ω♯≃Ω₀ nr) (invEquiv eX)
+```
+
+<!--en-->
+**Corollary** (`Ω♯r↔NR×Ω₀r`{.Agda}) Ω♯-resizing holds exactly when null resizing and Ω¬¬-resizing both hold.
+<!--zh-->
+**推论** (`Ω♯r↔NR×Ω₀r`{.Agda}) 层化命题宇宙换级成立，当且仅当零化命题换级与稳定命题宇宙换级都成立。
+<!--ja-->
+**系** (`Ω♯r↔NR×Ω₀r`{.Agda}) 層化命題宇宙リサイズが成り立つのは、零化命題リサイズと安定命題宇宙リサイズがともに成り立つときであり、そのときに限る。
+<!--/-->
+
+```agda
+Ω♯r↔NR×Ω₀r : ∀ {ℓ} → (ΩResizing♯ ℓ → NR ℓ × isEssSmall (Ω₀ ℓ))
+                   × (NR ℓ × isEssSmall (Ω₀ ℓ) → ΩResizing♯ ℓ)
+Ω♯r↔NR×Ω₀r = (λ r → Ω♯r→NR r , Ω♯r→Ω₀r r) , λ h → NR×Ω₀r→Ω♯r (h .fst) (h .snd)
+```
+
+<!--en-->
+The second half has a concrete meaning. Sheafifying the two-element type adds exactly the truth values that are glued along dense propositions, and the result is `Ω₀ ℓ`{.Agda}. The sheafification is presented as a higher inductive type with the gluing constructors of the cumulative hierarchy.
+
+**Definition** (`Sh♯`{.Agda}) The sheafification `Sh♯ ℓ X`{.Agda} of a type `X`{.Agda} for the dense propositions at level `ℓ`{.Agda} is generated by the elements `η x`{.Agda}, by gluing a family over a dense `⟨ P ⟩`{.Agda}, with its law `glue-β`{.Agda}, and by separation along a dense `⟨ P ⟩`{.Agda}; it is truncated to a set.
+<!--zh-->
+第二半有具体的含义。把二元类型层化，恰好添加了沿稠密命题粘合而得的那些真值，结果就是 `Ω₀ ℓ`{.Agda}。层化被呈现为一个高阶归纳类型，其粘合构造子与累积层级的相同。
+
+**定义** (`Sh♯`{.Agda}) 类型 `X`{.Agda} 相对于层级 `ℓ`{.Agda} 上稠密命题的层化 `Sh♯ ℓ X`{.Agda}，由元素 `η x`{.Agda}、对稠密的 `⟨ P ⟩`{.Agda} 上的族的粘合 (连同其规律 `glue-β`{.Agda})，以及沿稠密的 `⟨ P ⟩`{.Agda} 的分离生成，并截断为集合。
+<!--ja-->
+第二の半分には具体的な意味がある。二元型を層化すると、稠密命題に沿って貼り合わされる真理値がちょうど付け加わり、その結果が `Ω₀ ℓ`{.Agda} である。層化は、累積階層と同じ貼り合わせの構成子をもつ高階帰納型として提示する。
+
+**定義** (`Sh♯`{.Agda}) 型 `X`{.Agda} の、レベル `ℓ`{.Agda} の稠密命題に関する層化 `Sh♯ ℓ X`{.Agda} は、元 `η x`{.Agda}、稠密な `⟨ P ⟩`{.Agda} 上の族の貼り合わせ (その法則 `glue-β`{.Agda} とともに)、稠密な `⟨ P ⟩`{.Agda} に沿った分離によって生成され、集合へ切り詰められる。
+<!--/-->
+
+```agda
+data Sh♯ {ℓx} (ℓ : Level) (X : Type ℓx) : Type (ℓ-max ℓx (ℓ-suc ℓ)) where
+  η      : X → Sh♯ ℓ X
+  glue   : (P : hProp ℓ) → isDense P → (⟨ P ⟩ → Sh♯ ℓ X) → Sh♯ ℓ X
+  glue-β : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ X) (p : ⟨ P ⟩) → glue P d h ≡ h p
+  sep    : (P : hProp ℓ) → isDense P → (x y : Sh♯ ℓ X) → (⟨ P ⟩ → x ≡ y) → x ≡ y
+  trunc  : isSet (Sh♯ ℓ X)
+```
+
+<!--en-->
+The constructor `glue`{.Agda} quantifies over `hProp ℓ`{.Agda}, which lives at level `ℓ-suc ℓ`{.Agda}. So `Sh♯ ℓ X`{.Agda} lies at level `ℓ-suc ℓ`{.Agda} even when `X`{.Agda} is as small as the Booleans.
+
+**Construction** (`Sh♯-rec`{.Agda}) A map from `X`{.Agda} into a set `Y`{.Agda} that is a sheaf extends to `Sh♯ ℓ X`{.Agda}: gluing and separation go to `glueSheaf`{.Agda} and `sepSheaf`{.Agda} of `Y`{.Agda}, and the truncation to the set structure of `Y`{.Agda}. Its law `Sh♯-rec-glue`{.Agda} at a glued element is `glueSheaf-β`{.Agda}.
+<!--zh-->
+构造子 `glue`{.Agda} 量化 `hProp ℓ`{.Agda}，而后者位于层级 `ℓ-suc ℓ`{.Agda}。所以即使 `X`{.Agda} 小如布尔类型，`Sh♯ ℓ X`{.Agda} 也位于层级 `ℓ-suc ℓ`{.Agda}。
+
+**构造** (`Sh♯-rec`{.Agda}) 从 `X`{.Agda} 到一个本身是层的集合 `Y`{.Agda} 的映射可以延拓到 `Sh♯ ℓ X`{.Agda}：粘合与分离分别送到 `Y`{.Agda} 的 `glueSheaf`{.Agda} 与 `sepSheaf`{.Agda}，截断送到 `Y`{.Agda} 的集合结构。它在粘合元素处的规律 `Sh♯-rec-glue`{.Agda} 就是 `glueSheaf-β`{.Agda}。
+<!--ja-->
+構成子 `glue`{.Agda} は `hProp ℓ`{.Agda} を量化し、これはレベル `ℓ-suc ℓ`{.Agda} にある。したがって `X`{.Agda} がブール型ほど小さくても、`Sh♯ ℓ X`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にある。
+
+**構成** (`Sh♯-rec`{.Agda}) `X`{.Agda} から、層である集合 `Y`{.Agda} への写像は `Sh♯ ℓ X`{.Agda} へ延長される。貼り合わせと分離は `Y`{.Agda} の `glueSheaf`{.Agda} と `sepSheaf`{.Agda} へ、切り詰めは `Y`{.Agda} の集合の構造へ送られる。貼り合わせた元での法則 `Sh♯-rec-glue`{.Agda} は `glueSheaf-β`{.Agda} である。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ {ℓ ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} (setY : isSet Y) (sY : isSheaf ℓ Y) (f : X → Y) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
+  Sh♯-rec : Sh♯ ℓ X → Y
+  Sh♯-rec (η x) = f x
+  Sh♯-rec (glue P d h) = glueSheaf sY P d (λ p → Sh♯-rec (h p))
+  Sh♯-rec (glue-β P d h p i) = glueSheaf-β sY P d (λ p → Sh♯-rec (h p)) p i
+  Sh♯-rec (sep P d x y k i) = sepSheaf sY P d (Sh♯-rec x) (Sh♯-rec y) (λ p j → Sh♯-rec (k p j)) i
+  Sh♯-rec (trunc x y p q i j) = setY (Sh♯-rec x) (Sh♯-rec y) (cong Sh♯-rec p) (cong Sh♯-rec q) i j
+
+  Sh♯-rec-glue : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ X) (p : ⟨ P ⟩)
+               → Sh♯-rec (glue P d h) ≡ Sh♯-rec (h p)
+  Sh♯-rec-glue P d h p = glueSheaf-β sY P d (λ p → Sh♯-rec (h p)) p
+```
+
+</div>
+</details>
+
+<!--en-->
+**Lemma** (`Sh♯-elimProp`{.Agda}) A family of propositions over `Sh♯ ℓ X`{.Agda} holds everywhere once it holds at each `η x`{.Agda} and passes from a family over a dense `⟨ P ⟩`{.Agda} to its gluing. The path constructors need no cases: a family of propositions takes them to dependent paths by `isProp→PathP`{.Agda} and `isProp→SquareP`{.Agda}.
+<!--zh-->
+**引理** (`Sh♯-elimProp`{.Agda}) `Sh♯ ℓ X`{.Agda} 上的命题族，只要在每个 `η x`{.Agda} 处成立，并且能从稠密的 `⟨ P ⟩`{.Agda} 上的族传到它的粘合，就处处成立。路径构造子无需分情形：命题族由 `isProp→PathP`{.Agda} 与 `isProp→SquareP`{.Agda} 把它们送到依值路径。
+<!--ja-->
+**補題** (`Sh♯-elimProp`{.Agda}) `Sh♯ ℓ X`{.Agda} 上の命題の族は、各 `η x`{.Agda} で成り立ち、稠密な `⟨ P ⟩`{.Agda} 上の族からその貼り合わせへ移るならば、至るところで成り立つ。パス構成子に場合分けは要らない。命題の族は `isProp→PathP`{.Agda} と `isProp→SquareP`{.Agda} によってそれらを依存パスに送る。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Prelude using ( isProp→PathP )
+open import Cubical.Foundations.Path using ( isProp→SquareP )
+
+Sh♯-elimProp : ∀ {ℓ ℓx ℓz} {X : Type ℓx} {Z : Sh♯ ℓ X → Type ℓz} → ((s : Sh♯ ℓ X) → isProp (Z s))
+             → ((x : X) → Z (η x))
+             → ((P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ X)
+                → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h))
+             → (s : Sh♯ ℓ X) → Z s
+Sh♯-elimProp pZ e g (η x) = e x
+Sh♯-elimProp pZ e g (glue P d h) = g P d h (λ p → Sh♯-elimProp pZ e g (h p))
+Sh♯-elimProp pZ e g (glue-β P d h p i) =
+  isProp→PathP (λ i → pZ (glue-β P d h p i))
+    (g P d h (λ p → Sh♯-elimProp pZ e g (h p))) (Sh♯-elimProp pZ e g (h p)) i
+Sh♯-elimProp pZ e g (sep P d x y k i) =
+  isProp→PathP (λ i → pZ (sep P d x y k i)) (Sh♯-elimProp pZ e g x) (Sh♯-elimProp pZ e g y) i
+Sh♯-elimProp pZ e g (trunc x y p q i j) =
+  isProp→SquareP (λ i j → pZ (trunc x y p q i j))
+    (λ _ → Sh♯-elimProp pZ e g x) (λ _ → Sh♯-elimProp pZ e g y)
+    (cong (Sh♯-elimProp pZ e g) p) (cong (Sh♯-elimProp pZ e g) q) i j
+```
+
+<!--en-->
+**Theorem** (`Bool♯≃Ω₀`{.Agda}) The sheafified Booleans `Sh♯ ℓ Bool`{.Agda} are equivalent to the small truth values `Ω₀ ℓ`{.Agda}.
+<!--zh-->
+**定理** (`Bool♯≃Ω₀`{.Agda}) 层化的布尔类型 `Sh♯ ℓ Bool`{.Agda} 等价于小真值 `Ω₀ ℓ`{.Agda}。
+<!--ja-->
+**定理** (`Bool♯≃Ω₀`{.Agda}) 層化したブール型 `Sh♯ ℓ Bool`{.Agda} は小さな真理値 `Ω₀ ℓ`{.Agda} と同値である。
+<!--/-->
+
+```agda
+Bool♯≃Ω₀ : ∀ {ℓ} → Sh♯ ℓ Bool ≃ Ω₀ ℓ
+```
+
+<!--en-->
+**Proof** The forward map `toΩ₀`{.Agda} extends `bit`{.Agda}, which sends `true`{.Agda} to truth and `false`{.Agda} to falsity, by `Sh♯-rec`{.Agda} into the sheaf `Ω₀ ℓ`{.Agda}. The inverse `fromΩ₀`{.Agda} glues a truth value `Q`{.Agda} along its dense decision `decProp`{.Agda}: `η true`{.Agda} where `Q`{.Agda} holds and `η false`{.Agda} where it is refuted. Going to `Ω₀ ℓ`{.Agda} and back returns `Q`{.Agda}: under a proof of `Q`{.Agda} the glued value computes to truth, and under a refutation to falsity, so the two implications hold under the dense decision and the nullness of each side removes it. Going to `Sh♯ ℓ Bool`{.Agda} and back is proved by `Sh♯-elimProp`{.Agda}. At `η true`{.Agda} and `η false`{.Agda}, separation along the decision of truth or of falsity reduces the claim to `glue-β`{.Agda}; at a glued element it follows from the case of each member, again by separation.
+<!--zh-->
+**证明** 正向映射 `toΩ₀`{.Agda} 用 `Sh♯-rec`{.Agda} 把 `bit`{.Agda} 延拓到层 `Ω₀ ℓ`{.Agda} 中，`bit`{.Agda} 把 `true`{.Agda} 送到真，把 `false`{.Agda} 送到假。逆映射 `fromΩ₀`{.Agda} 沿真值 `Q`{.Agda} 的稠密判定 `decProp`{.Agda} 粘合：`Q`{.Agda} 成立处取 `η true`{.Agda}，被反驳处取 `η false`{.Agda}。先到 `Ω₀ ℓ`{.Agda} 再回来得回 `Q`{.Agda}：在 `Q`{.Agda} 的证明之下，粘合的值计算为真，在反驳之下计算为假，所以两个蕴涵在稠密判定之下成立，而两边的零化性去掉这个假设。先到 `Sh♯ ℓ Bool`{.Agda} 再回来由 `Sh♯-elimProp`{.Agda} 证明。在 `η true`{.Agda} 与 `η false`{.Agda} 处，沿真或假的判定作分离，把论断化归为 `glue-β`{.Agda}；在粘合元素处，它由每个成员的情形得出，同样借助分离。
+<!--ja-->
+**証明** 順方向の写像 `toΩ₀`{.Agda} は、`true`{.Agda} を真に、`false`{.Agda} を偽に送る `bit`{.Agda} を、`Sh♯-rec`{.Agda} で層 `Ω₀ ℓ`{.Agda} へ延長したものである。逆写像 `fromΩ₀`{.Agda} は真理値 `Q`{.Agda} をその稠密な判定 `decProp`{.Agda} に沿って貼り合わせる。`Q`{.Agda} が成り立つところでは `η true`{.Agda}、反駁されるところでは `η false`{.Agda} をとる。`Ω₀ ℓ`{.Agda} へ行って戻ると `Q`{.Agda} に戻る。`Q`{.Agda} の証明のもとでは貼り合わせた値は真に、反駁のもとでは偽に計算されるので、二つの含意は稠密な判定のもとで成り立ち、両辺の零化性がその仮定を取り除く。`Sh♯ ℓ Bool`{.Agda} へ行って戻る向きは `Sh♯-elimProp`{.Agda} で証明する。`η true`{.Agda} と `η false`{.Agda} では、真または偽の判定に沿った分離が主張を `glue-β`{.Agda} に帰着させる。貼り合わせた元では、各成員の場合から、やはり分離によって従う。
+<!--/-->
+
+```agda
+Bool♯≃Ω₀ {ℓ} = isoToEquiv (iso toΩ₀ fromΩ₀ to-from from-to)
+  where
+  sΩ₀ : isSheaf ℓ (Ω₀ ℓ)
+  sΩ₀ = isSheafHProp♯ {ℓ} {ℓ}
+  bit : Bool → Ω₀ ℓ
+  bit true  = ⊤ , null⊤ ℓ
+  bit false = ⊥ , null⊥ ℓ
+  toΩ₀ : Sh♯ ℓ Bool → Ω₀ ℓ
+  toΩ₀ = Sh♯-rec (isSetHProp♯ ℓ ℓ) sΩ₀ bit
+  pick : (Q : Ω₀ ℓ) → ⟨ decProp (Q .fst) ⟩ → Sh♯ ℓ Bool
+  pick Q = ⊎-rec (λ _ → η true) (λ _ → η false)
+  fromΩ₀ : Ω₀ ℓ → Sh♯ ℓ Bool
+  fromΩ₀ Q = glue (decProp (Q .fst)) (denseDec (Q .fst)) (pick Q)
+  to-from : (T : Ω₀ ℓ) → toΩ₀ (fromΩ₀ T) ≡ T
+  to-from T = Ω₀≡ fwd bwd
+    where
+    P = decProp (T .fst)
+    d = denseDec (T .fst)
+    β : (s : ⟨ P ⟩) → toΩ₀ (fromΩ₀ T) ≡ toΩ₀ (pick T s)
+    β = Sh♯-rec-glue (isSetHProp♯ ℓ ℓ) sΩ₀ bit P d (pick T)
+    fwd : ⟨ toΩ₀ (fromΩ₀ T) ⟩♯ → ⟨ T ⟩♯
+    fwd t = T .snd P d which
+      where
+      which : ⟨ P ⟩ → ⟨ T ⟩♯
+      which (inl q)  = q
+      which (inr nq) = ⊥*-rec (subst ⟨_⟩♯ (β (inr nq)) t)
+    bwd : ⟨ T ⟩♯ → ⟨ toΩ₀ (fromΩ₀ T) ⟩♯
+    bwd q = toΩ₀ (fromΩ₀ T) .snd P d which
+      where
+      which : ⟨ P ⟩ → ⟨ toΩ₀ (fromΩ₀ T) ⟩♯
+      which (inl q') = subst ⟨_⟩♯ (sym (β (inl q'))) tt*
+      which (inr nq) = ⊥₀-rec (nq q)
+  from-to : (b : Sh♯ ℓ Bool) → fromΩ₀ (toΩ₀ b) ≡ b
+  from-to = Sh♯-elimProp (λ b → trunc _ b) ηCase glueCase
+    where
+    ηCase : (x : Bool) → fromΩ₀ (bit x) ≡ η x
+    ηCase true = sep P d _ _ k
+      where
+      P = decProp (⊤ {ℓ})
+      d = denseDec (⊤ {ℓ})
+      k : ⟨ P ⟩ → fromΩ₀ (bit true) ≡ η true
+      k (inl t) = glue-β P d (pick (bit true)) (inl t)
+      k (inr n) = ⊥₀-rec (n tt*)
+    ηCase false = sep P d _ _ k
+      where
+      P = decProp (⊥ {ℓ})
+      d = denseDec (⊥ {ℓ})
+      k : ⟨ P ⟩ → fromΩ₀ (bit false) ≡ η false
+      k (inl t) = ⊥*-rec t
+      k (inr n) = glue-β P d (pick (bit false)) (inr n)
+    glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Sh♯ ℓ Bool)
+             → ((p : ⟨ P ⟩) → fromΩ₀ (toΩ₀ (h p)) ≡ h p)
+             → fromΩ₀ (toΩ₀ (glue P d h)) ≡ glue P d h
+    glueCase P d h ih = sep P d _ _ λ p →
+      cong fromΩ₀ (Sh♯-rec-glue (isSetHProp♯ ℓ ℓ) sΩ₀ bit P d h p) ∙ ih p ∙ sym (glue-β P d h p)
+```
+
+<!--en-->
+So Ω¬¬-resizing says that the sheafified Booleans are small. Two further facts locate it among the principles of the logic.
+
+**Lemma** (`nullΩ₀r`{.Agda}) Ω¬¬-resizing is a null proposition: its internal form says nothing less than the external one.
+<!--zh-->
+所以稳定命题宇宙换级说的是：层化的布尔类型是小的。另外两个事实确定了它在这个逻辑的诸原理中的位置。
+
+**引理** (`nullΩ₀r`{.Agda}) 稳定命题宇宙换级是零化命题：它的内部形式说的并不比外部形式少。
+<!--ja-->
+したがって安定命題宇宙リサイズは、層化したブール型が小さいことを述べている。さらに二つの事実が、論理の諸原理の中でのその位置を定める。
+
+**補題** (`nullΩ₀r`{.Agda}) 安定命題宇宙リサイズは零化命題である。その内部の形は外部の形より少ないことを述べてはいない。
+<!--/-->
+
+```agda
+nullΩ₀r : ∀ {ℓ} → isNull ℓ (isEssSmall (Ω₀ ℓ) , isPropIsEssSmall (Ω₀ ℓ))
+```
+
+<!--en-->
+**Proof** Let a dense `P`{.Agda} and a small copy `h p`{.Agda} for each `p : ⟨ P ⟩`{.Agda} be given. The small type is the type of dependent functions over `⟨ P ⟩`{.Agda} into the copies. A function is sent to the gluing of its values in `Ω₀ ℓ`{.Agda}, and a truth value `Q`{.Agda} to the function of its preimages. One round trip is `glueHProp♯-β`{.Agda} under each `p`{.Agda}; the other glues a constant family, which `sepHProp♯`{.Agda} identifies with its value.
+<!--zh-->
+**证明** 给定稠密的 `P`{.Agda}，以及对每个 `p : ⟨ P ⟩`{.Agda} 的小副本 `h p`{.Agda}。小类型取为 `⟨ P ⟩`{.Agda} 上取值于这些副本的依值函数类型。函数被送到它的值在 `Ω₀ ℓ`{.Agda} 中的粘合，真值 `Q`{.Agda} 被送到由它的原像构成的函数。一条往返是在每个 `p`{.Agda} 之下的 `glueHProp♯-β`{.Agda}；另一条粘合一个常值族，`sepHProp♯`{.Agda} 把它等同于它的值。
+<!--ja-->
+**証明** 稠密な `P`{.Agda} と、各 `p : ⟨ P ⟩`{.Agda} についての小さな複製 `h p`{.Agda} が与えられたとする。小さな型は、`⟨ P ⟩`{.Agda} 上でそれらの複製に値をとる依存関数の型である。関数はその値の `Ω₀ ℓ`{.Agda} での貼り合わせに、真理値 `Q`{.Agda} はその逆像からなる関数に送られる。一方の往復は各 `p`{.Agda} のもとでの `glueHProp♯-β`{.Agda} であり、他方は定値の族を貼り合わせたもので、`sepHProp♯`{.Agda} がそれをその値と同一視する。
+<!--/-->
+
+```agda
+nullΩ₀r {ℓ} P d h = X , isoToEquiv (iso to from sec ret)
+  where
+  X : Type ℓ
+  X = (p : ⟨ P ⟩) → h p .fst
+  e : (p : ⟨ P ⟩) → h p .fst ≃ Ω₀ ℓ
+  e p = h p .snd
+  to : X → Ω₀ ℓ
+  to f = glueHProp♯ {ℓ} {ℓ} P d (λ p → equivFun (e p) (f p))
+  from : Ω₀ ℓ → X
+  from Q p = invEq (e p) Q
+  sec : (Q : Ω₀ ℓ) → to (from Q) ≡ Q
+  sec Q = cong (glueHProp♯ {ℓ} {ℓ} P d) (funExt λ p → secEq (e p) Q)
+        ∙ sepHProp♯ {ℓ} {ℓ} P d (glueHProp♯ {ℓ} {ℓ} P d (λ _ → Q)) Q
+            (glueHProp♯-β {ℓ} {ℓ} P d (λ _ → Q))
+  ret : (f : X) → from (to f) ≡ f
+  ret f = funExt λ p →
+    cong (invEq (e p)) (glueHProp♯-β {ℓ} {ℓ} P d (λ p' → equivFun (e p') (f p')) p) ∙ retEq (e p) (f p)
+```
+
+<!--en-->
+**Definition** (`WEM`{.Agda}) Weak excluded middle at level `ℓ`{.Agda} decides, for every proposition at level `ℓ`{.Agda}, whether it is refuted or dense.
+<!--zh-->
+**定义** (`WEM`{.Agda}) 层级 `ℓ`{.Agda} 上的弱排中律对层级 `ℓ`{.Agda} 上的每个命题判定：它被反驳，或者它是稠密的。
+<!--ja-->
+**定義** (`WEM`{.Agda}) レベル `ℓ`{.Agda} の弱排中律は、レベル `ℓ`{.Agda} のすべての命題について、それが反駁されるか稠密であるかを判定する。
+<!--/-->
+
+```agda
+WEM : (ℓ : Level) → Type (ℓ-suc ℓ)
+WEM ℓ = (Q : hProp ℓ) → ⟨ ¬ Q ⟩ ⊎ ⟨ ¬ ¬ Q ⟩
+```
+
+<!--en-->
+**Theorem** (`WEM→Ω₀r`{.Agda}) Weak excluded middle implies Ω¬¬-resizing. It decides every small truth value, and a decided small truth value is truth or falsity, so `Ω₀ ℓ`{.Agda} is equivalent to `Lift Bool`{.Agda}.
+<!--zh-->
+**定理** (`WEM→Ω₀r`{.Agda}) 弱排中律蕴涵稳定命题宇宙换级。它判定每个小真值，而被判定的小真值不是真就是假，所以 `Ω₀ ℓ`{.Agda} 等价于 `Lift Bool`{.Agda}。
+<!--ja-->
+**定理** (`WEM→Ω₀r`{.Agda}) 弱排中律は安定命題宇宙リサイズを含意する。それはすべての小さな真理値を判定し、判定された小さな真理値は真か偽なので、`Ω₀ ℓ`{.Agda} は `Lift Bool`{.Agda} と同値である。
+<!--/-->
+
+```agda
+WEM→Ω₀r : ∀ {ℓ} → WEM ℓ → isEssSmall (Ω₀ ℓ)
+WEM→Ω₀r {ℓ} wem = Lift {ℓ-zero} {ℓ} Bool , isoToEquiv (iso (λ b → bit (lower b)) enc sec ret)
+  where
+  bit : Bool → Ω₀ ℓ
+  bit true  = ⊤ , null⊤ ℓ
+  bit false = ⊥ , null⊥ ℓ
+  dec : (Q : hProp ℓ) → ⟨ ¬ Q ⟩ ⊎ ⟨ ¬ ¬ Q ⟩ → Bool
+  dec Q (inl _) = false
+  dec Q (inr _) = true
+  enc : Ω₀ ℓ → Lift Bool
+  enc Q = lift (dec (Q .fst) (wem (Q .fst)))
+  sec : (T : Ω₀ ℓ) → bit (dec (T .fst) (wem (T .fst))) ≡ T
+  sec T = lemma (wem (T .fst))
+    where
+    lemma : (s : ⟨ ¬ T .fst ⟩ ⊎ ⟨ ¬ ¬ T .fst ⟩) → bit (dec (T .fst) s) ≡ T
+    lemma (inl nq)  = Ω₀≡ ⊥*-rec (λ q → ⊥₀-rec (nq q))
+    lemma (inr nnq) = Ω₀≡ (λ _ → T .snd (T .fst) nnq (λ q → q)) (λ _ → tt*)
+  ret : (b : Lift Bool) → enc (bit (lower b)) ≡ b
+  ret (lift true) = cong lift (lemma (wem ⊤))
+    where
+    lemma : (s : ⟨ ¬ (⊤ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊤ {ℓ}) ⟩) → dec ⊤ s ≡ true
+    lemma (inl n) = ⊥₀-rec (n tt*)
+    lemma (inr _) = refl
+  ret (lift false) = cong lift (lemma (wem ⊥))
+    where
+    lemma : (s : ⟨ ¬ (⊥ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊥ {ℓ}) ⟩) → dec ⊥ s ≡ false
+    lemma (inl _)  = refl
+    lemma (inr nn) = ⊥₀-rec (nn ⊥*-rec)
+```
+
+<!--en-->
+In the language of topos theory, the null propositions are the propositions that are sheaves for the double-negation topology, and their logic is that of the subtopos of double-negation sheaves. That subtopos is Boolean, and in a Boolean topos the subobject classifier is the coproduct 1 + 1. Here that classifier appears twice: as the sheafification `Sh♯ ℓ Bool`{.Agda} of the two-element type, which is `Ω₀ ℓ`{.Agda} by `Bool♯≃Ω₀`{.Agda}, and as `Ω♯ ℓ`{.Agda}, which agrees with it under null resizing. Ω♯-resizing says that this Boolean classifier is small. At a single level the logic is Boolean with no assumption, as the section after Theorem 0 shows; what is assumed is the size of the classifier, and that size already contains the passage across levels.
+<!--zh-->
+用拓扑斯理论的语言说，零化命题是对双重否定拓扑为层的命题，它们的逻辑就是双重否定层这个子拓扑斯的逻辑。这个子拓扑斯是布尔的，而在布尔拓扑斯中，子对象分类子是余积 1 + 1。这里这个分类子出现了两次：一次是二元类型的层化 `Sh♯ ℓ Bool`{.Agda}，由 `Bool♯≃Ω₀`{.Agda} 知它就是 `Ω₀ ℓ`{.Agda}；另一次是 `Ω♯ ℓ`{.Agda}，在零化命题换级之下它与前者一致。层化命题宇宙换级说的是：这个布尔分类子是小的。在同一个层级上，逻辑无需任何假设就是布尔的，定理 0 之后的一节将说明这一点；被假设的是分类子的大小，而这个大小已经包含了跨越层级的那一步。
+<!--ja-->
+トポス理論の言葉でいえば、零化命題とは二重否定位相に関して層である命題であり、その論理は二重否定層の部分トポスの論理である。この部分トポスはブール的であり、ブール・トポスでは部分対象分類子は余積 1 + 1 である。ここではこの分類子が二度現れる。一度目は二元型の層化 `Sh♯ ℓ Bool`{.Agda} であり、`Bool♯≃Ω₀`{.Agda} によってこれは `Ω₀ ℓ`{.Agda} である。二度目は `Ω♯ ℓ`{.Agda} であり、零化命題リサイズのもとでこれは前者と一致する。層化命題宇宙リサイズは、このブール的な分類子が小さいことを述べる。同じレベルでは、論理は仮定なしにブール的であり、それは定理 0 の後の節で示す。仮定されるのは分類子の大きさであり、その大きさはすでにレベルを越える一歩を含んでいる。
+<!--/-->
+
+<!--en-->
+## Theorem 0
+
+At the levels used for set theory, the truth values are `Ω♯ ℓ`{.Agda}: propositions at level `ℓ-suc ℓ`{.Agda} that are null for dense propositions at level `ℓ`{.Agda}. The module below takes [Ω♯-resizing]{.term-ref #sheaf-omega-resizing}, the one assumption of the book's metatheory, as the parameter `Ωr`{.Agda}, and opens the connectives of `Ω♯ ℓ`{.Agda}. Only its first half is used: `Classical`{.Agda} is opened at the null resizing `Ω♯r→NR Ωr`{.Agda}.
+<!--zh-->
+## 定理 0
+
+在集合论所用的层级上，真值是 `Ω♯ ℓ`{.Agda}：层级 `ℓ-suc ℓ`{.Agda} 上、相对于层级 `ℓ`{.Agda} 的稠密命题为零化的命题。下面的模块把本书元理论唯一的假设[层化命题宇宙换级]{.term-ref #sheaf-omega-resizing}作为参数 `Ωr`{.Agda}，并打开 `Ω♯ ℓ`{.Agda} 的联结词。只用到它的前一半：`Classical`{.Agda} 在零化命题换级 `Ω♯r→NR Ωr`{.Agda} 处打开。
+<!--ja-->
+## 定理 0
+
+集合論で使うレベルでは、真理値は `Ω♯ ℓ`{.Agda} である。すなわち、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の稠密命題に関して零化命題であるものである。次のモジュールは、本書のメタ理論の唯一の仮定である[層化命題宇宙リサイズ]{.term-ref #sheaf-omega-resizing}を引数 `Ωr`{.Agda} として受け取り、`Ω♯ ℓ`{.Agda} の結合子を開く。使うのはその前半だけである。`Classical`{.Agda} は零化命題リサイズ `Ω♯r→NR Ωr`{.Agda} で開く。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
+  open Classical (Ω♯r→NR Ωr)
   open Connectives {ℓ}
 ```
 
@@ -565,76 +1054,351 @@ Internal excluded middle does not yield the external decision `⟨ Q .fst ⟩ �
 <!--/-->
 
 <!--en-->
-## Small codes for propositions
+## Resizing cannot be found inside
 
-[Ω-resizing]{.term-ref #proposition-universe-resizing} gives the propositions at level `ℓ-suc ℓ`{.Agda} an equivalent copy `Ω`{.Agda} at level `ℓ`{.Agda}. Several chapters of the cumulative hierarchy work with this small copy directly: a set built at level `ℓ`{.Agda} can only be indexed by small types, so a proposition must be coded before it can select members. The encoding and its basic laws are stated here once.
+Theorem 0 found excluded middle inside the logic of null propositions, but only after assuming Ω♯-resizing. Excluded middle was not assumed; perhaps resizing need not be assumed either, and an internal form of it holds outright. This section shows that it does not. At a single level all of the preceding chapter's logic is free. One level up, internal excluded middle, the stability of null propositions, internal resizing and null resizing are one and the same statement.
+
+At a single level, a dense proposition and the proposition it tests live together, and nothing has to be resized.
+
+**Lemma** (`null→stable₀`{.Agda}) A proposition at level `ℓ`{.Agda} that is null for the dense propositions at its own level is stable: under `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself a dense hypothesis from which `A`{.Agda} follows.
 <!--zh-->
-## 命题的小编码
+## 换级无法在内部找到
 
-[命题宇宙换级]{.term-ref #proposition-universe-resizing}为层级 `ℓ-suc ℓ`{.Agda} 上的命题提供层级 `ℓ`{.Agda} 上的一个等价副本 `Ω`{.Agda}。累积层级的若干章节直接使用这个小副本：在层级 `ℓ`{.Agda} 上构造的集合只能由小类型索引，所以命题必须先编码，才能用来挑选元素。这里把编码及其基本规律一次性陈述清楚。
+定理 0 在零化命题的逻辑内部找到了排中律，但这是在假设层化命题宇宙换级之后。排中律并非被假设的；也许换级同样不必假设，它的某个内部形式会直接成立。本节说明并非如此。在同一个层级上，上一章的全部逻辑都是免费的。高一个层级时，内部排中律、零化命题的稳定性、内部换级与零化命题换级是同一个陈述。
+
+在同一个层级上，稠密命题与它所检验的命题位于一处，没有什么需要换级。
+
+**引理** (`null→stable₀`{.Agda}) 层级 `ℓ`{.Agda} 上相对于自身层级的稠密命题为零化的命题是稳定的：在 `¬ ¬ A`{.Agda} 之下，命题 `A`{.Agda} 本身就是一个稠密假设，`A`{.Agda} 由它得出。
 <!--ja-->
-## 命題の小さな符号
+## リサイズは内部では見いだせない
 
-[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}は、レベル `ℓ-suc ℓ`{.Agda} の命題に、レベル `ℓ`{.Agda} にある同値な複製 `Ω`{.Agda} を与える。累積階層のいくつかの章は、この小さな複製を直接使う。レベル `ℓ`{.Agda} で構成する集合は小さな型でしか添字づけられないので、命題は元を選ぶ前に符号化されなければならない。ここで符号化とその基本法則を一度だけ述べる。
+定理 0 は零化命題の論理の内部に排中律を見いだしたが、それは層化命題宇宙リサイズを仮定した後のことであった。排中律は仮定されたのではない。それならリサイズも仮定しなくてよく、その内部の形がそのまま成り立つのかもしれない。本節はそうではないことを示す。同じレベルでは、前章の論理はすべて無償である。一つ上のレベルでは、内部排中律、零化命題の安定性、内部リサイズ、零化命題リサイズはまったく同じ主張になる。
+
+同じレベルでは、稠密命題とそれが検査する命題は同じ場所にあり、リサイズすべきものは何もない。
+
+**補題** (`null→stable₀`{.Agda}) レベル `ℓ`{.Agda} の命題で、自分のレベルの稠密命題に関して零化命題であるものは安定である。`¬ ¬ A`{.Agda} のもとでは、命題 `A`{.Agda} そのものが稠密な仮定であり、そこから `A`{.Agda} が従う。
+<!--/-->
+
+```agda
+null→stable₀ : ∀ {ℓ} (A : hProp ℓ) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+null→stable₀ A nA nna = nA A nna (λ a → a)
+```
+
+<!--en-->
+**Construction** (`¬¬→∥∥♯₀`{.Agda} `∥∥♯≃¬¬`{.Agda}) For a type `X`{.Agda} at level `ℓ`{.Agda}, the sheaf existential at level `ℓ`{.Agda} is the double negation of `∥ X ∥ₚ`{.Agda}.
+
+- `¬¬→∥∥♯₀`{.Agda} glues along the dense `∥ X ∥ₚ`{.Agda} itself.
+- `∥∥♯≃¬¬`{.Agda} pairs it with `∥∥♯→¬¬`{.Agda}; both sides are propositions.
+<!--zh-->
+**构造** (`¬¬→∥∥♯₀`{.Agda} `∥∥♯≃¬¬`{.Agda}) 对层级 `ℓ`{.Agda} 上的类型 `X`{.Agda}，层级 `ℓ`{.Agda} 上的层化存在量化就是 `∥ X ∥ₚ`{.Agda} 的双重否定。
+
+- `¬¬→∥∥♯₀`{.Agda} 沿稠密的 `∥ X ∥ₚ`{.Agda} 本身粘合。
+- `∥∥♯≃¬¬`{.Agda} 把它与 `∥∥♯→¬¬`{.Agda} 配成一对；两边都是命题。
+<!--ja-->
+**構成** (`¬¬→∥∥♯₀`{.Agda} `∥∥♯≃¬¬`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} については、レベル `ℓ`{.Agda} の層化存在量化は `∥ X ∥ₚ`{.Agda} の二重否定である。
+
+- `¬¬→∥∥♯₀`{.Agda} は稠密な `∥ X ∥ₚ`{.Agda} そのものに沿って貼り合わせる。
+- `∥∥♯≃¬¬`{.Agda} はそれを `∥∥♯→¬¬`{.Agda} と対にする。両辺はともに命題である。
+<!--/-->
+
+```agda
+¬¬→∥∥♯₀ : ∀ {ℓ} {X : Type ℓ} → isDense ∥ X ∥ₚ → ∥ X ∥♯[ ℓ ]
+¬¬→∥∥♯₀ {X = X} nnx = dense♯ ∥ X ∥ₚ nnx (rec₁ squash♯ ∣_∣♯)
+
+∥∥♯≃¬¬ : ∀ {ℓ} (X : Type ℓ) → ∥ X ∥♯[ ℓ ] ≃ isDense ∥ X ∥ₚ
+∥∥♯≃¬¬ X = propBiimpl→Equiv squash♯ (isPropΠ λ _ → isProp⊥) ∥∥♯→¬¬ ¬¬→∥∥♯₀
+```
+
+<!--en-->
+**Construction** (`excluded-middle₀`{.Agda} `byCases₀`{.Agda}) Every proposition at level `ℓ`{.Agda} is decided in the sheaf existential at level `ℓ`{.Agda}, with no assumption, and a null goal can be proved by cases on it.
+
+- `excluded-middle₀`{.Agda} glues along the dense decision `decProp`{.Agda}.
+- `byCases₀`{.Agda} applies the nullness of the goal to the same dense decision.
+<!--zh-->
+**构造** (`excluded-middle₀`{.Agda} `byCases₀`{.Agda}) 层级 `ℓ`{.Agda} 上的每个命题都在层级 `ℓ`{.Agda} 的层化存在量化中被判定，无需任何假设，零化的目标可以对它分情形来证明。
+
+- `excluded-middle₀`{.Agda} 沿稠密的判定 `decProp`{.Agda} 粘合。
+- `byCases₀`{.Agda} 把目标的零化性作用于同一个稠密的判定。
+<!--ja-->
+**構成** (`excluded-middle₀`{.Agda} `byCases₀`{.Agda}) レベル `ℓ`{.Agda} のすべての命題は、仮定なしに、レベル `ℓ`{.Agda} の層化存在量化の中で判定され、零化命題であるゴールはそれについての場合分けで証明できる。
+
+- `excluded-middle₀`{.Agda} は稠密な判定 `decProp`{.Agda} に沿って貼り合わせる。
+- `byCases₀`{.Agda} はゴールの零化性を同じ稠密な判定に適用する。
+<!--/-->
+
+```agda
+excluded-middle₀ : ∀ {ℓ} (Q : hProp ℓ) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]
+excluded-middle₀ Q = dense♯ (decProp Q) (denseDec Q) ∣_∣♯
+
+byCases₀ : ∀ {ℓ ℓ'} (Q : hProp ℓ) (Z : hProp ℓ') → isNull ℓ Z
+         → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+byCases₀ Q Z nZ f g = nZ (decProp Q) (denseDec Q) (⊎-rec f g)
+```
+
+<!--en-->
+Set theory cannot stay at a single level. Its sets live at level `ℓ-suc ℓ`{.Agda}, so quantifying over all sets produces a proposition at level `ℓ-suc ℓ`{.Agda}, not an element of `Ω₀ ℓ`{.Agda}. The dense hypotheses cannot follow the truth values up. The gluing constructor of a sheafification at level `ℓ-suc ℓ`{.Agda}, as in `Sh♯`{.Agda}, quantifies over `hProp ℓ`{.Agda}; a constructor quantifying over `hProp (ℓ-suc ℓ)`{.Agda} would itself live at level `ℓ-suc (ℓ-suc ℓ)`{.Agda} and could not build an element of a type at level `ℓ-suc ℓ`{.Agda}. Raising everything by one level reproduces the same gap one level higher. The truth values therefore sit one level above the dense hypotheses, and the following statements measure what crossing that gap requires.
+
+**Construction** (`IRₚ`{.Agda} `IEM`{.Agda} `NS`{.Agda} `IR`{.Agda} `IEM♯`{.Agda}) Five statements at level `ℓ`{.Agda}:
+
+- `IRₚ`{.Agda} is internal resizing, the null proposition that every truth value of `Ω♯ ℓ`{.Agda} is, in the sheaf existential, logically equivalent to some small truth value;
+- `IEM`{.Agda} is internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda};
+- `NS`{.Agda} is the stability of the null propositions at level `ℓ-suc ℓ`{.Agda};
+- `IR`{.Agda} is the underlying type of `IRₚ`{.Agda};
+- `IEM♯`{.Agda} is the form of internal excluded middle proved in Theorem 0.
+<!--zh-->
+集合论无法停留在单一层级上。它的集合位于层级 `ℓ-suc ℓ`{.Agda}，所以对所有集合的量化产生层级 `ℓ-suc ℓ`{.Agda} 上的命题，而不是 `Ω₀ ℓ`{.Agda} 的元素。稠密假设无法随真值一起升级。层级 `ℓ-suc ℓ`{.Agda} 上的层化，例如 `Sh♯`{.Agda}，其粘合构造子量化 `hProp ℓ`{.Agda}；一个量化 `hProp (ℓ-suc ℓ)`{.Agda} 的构造子本身会位于层级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}，无法构造层级 `ℓ-suc ℓ`{.Agda} 上类型的元素。把一切都升高一级，只会在高一级处重现同样的缺口。因此真值比稠密假设高一个层级，而下面的陈述度量跨越这个缺口需要什么。
+
+**构造** (`IRₚ`{.Agda} `IEM`{.Agda} `NS`{.Agda} `IR`{.Agda} `IEM♯`{.Agda}) 层级 `ℓ`{.Agda} 上的五个陈述：
+
+- `IRₚ`{.Agda} 是内部换级，即零化命题「`Ω♯ ℓ`{.Agda} 的每个真值在层化存在量化中逻辑等价于某个小真值」；
+- `IEM`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律；
+- `NS`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上零化命题的稳定性；
+- `IR`{.Agda} 是 `IRₚ`{.Agda} 的底层类型；
+- `IEM♯`{.Agda} 是定理 0 所证明的内部排中律形式。
+<!--ja-->
+集合論は一つのレベルにとどまれない。その集合はレベル `ℓ-suc ℓ`{.Agda} にあるので、すべての集合にわたる量化はレベル `ℓ-suc ℓ`{.Agda} の命題を生み、`Ω₀ ℓ`{.Agda} の元にはならない。稠密な仮定は真理値と一緒に上がることができない。`Sh♯`{.Agda} のようなレベル `ℓ-suc ℓ`{.Agda} の層化の貼り合わせ構成子は `hProp ℓ`{.Agda} を量化する。`hProp (ℓ-suc ℓ)`{.Agda} を量化する構成子はそれ自体がレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にあり、レベル `ℓ-suc ℓ`{.Agda} の型の元を作れない。すべてを一つ上げても、同じ隔たりが一つ上で再現されるだけである。したがって真理値は稠密な仮定より一つ上のレベルにあり、次の主張は、その隔たりを越えるのに何が要るかを測る。
+
+**構成** (`IRₚ`{.Agda} `IEM`{.Agda} `NS`{.Agda} `IR`{.Agda} `IEM♯`{.Agda}) レベル `ℓ`{.Agda} の五つの主張。
+
+- `IRₚ`{.Agda} は内部リサイズ、すなわち `Ω♯ ℓ`{.Agda} のすべての真理値が、層化存在量化の中で、ある小さな真理値と論理的に同値であるという零化命題である。
+- `IEM`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律である。
+- `NS`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の零化命題の安定性である。
+- `IR`{.Agda} は `IRₚ`{.Agda} の基礎となる型である。
+- `IEM♯`{.Agda} は、定理 0 で証明した形の内部排中律である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Encoding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module _ (ℓ : Level) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
+  open Connectives {ℓ} using ( _∨̃_; ¬̃_ )
+
+  IRₚ : hProp (ℓ-suc (ℓ-suc ℓ))
+  IRₚ = ∀[ P ∶ Ω♯ ℓ ] ∥ Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ]
+
+  IEM NS IR IEM♯ : Type (ℓ-suc (ℓ-suc ℓ))
+  IEM = (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ]
+  NS = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+  IR = ⟨ IRₚ ⟩
+  IEM♯ = (Q : Ω♯ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯
+```
+
+</div>
+</details>
+
+<!--en-->
+**Lemma** (`nullIR`{.Agda}) Internal resizing is a null proposition, as a universal quantification of sheaf existentials. Its internal statement is therefore its own sheaf existential.
+<!--zh-->
+**引理** (`nullIR`{.Agda}) 内部换级作为层化存在量化的全称量化，是零化命题。因此它的内部陈述就是它自己的层化存在量化。
+<!--ja-->
+**補題** (`nullIR`{.Agda}) 内部リサイズは、層化存在量化の全称量化として零化命題である。したがってその内部の主張は、それ自身の層化存在量化である。
+<!--/-->
+
+```agda
+nullIR : ∀ {ℓ} → isNull ℓ (IRₚ ℓ)
+nullIR {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ])
+  λ P → null∥∥♯ _
+```
+
+<!--en-->
+**Construction** (`IEM→IR`{.Agda} `IR→NR`{.Agda} `NR→NS`{.Agda} `NS→IEM`{.Agda}) At every level `ℓ`{.Agda}, internal excluded middle, internal resizing, null resizing and the stability of null propositions imply one another in a cycle.
+
+- `IEM→IR`{.Agda} decides `P`{.Agda} internally and takes truth or falsity as its small equivalent.
+- `IR→NR`{.Agda} uses that the small equivalent of a null `A`{.Agda} is unique, lies in the sheaf `Ω₀ ℓ`{.Agda}, and satisfies a null condition, so `extract`{.Agda} obtains it from the sheaf existential.
+- `NR→NS`{.Agda} is `null→stable`{.Agda}.
+- `NS→IEM`{.Agda} observes that the internal decision of `P`{.Agda} is null and dense, by the argument of `denseDec`{.Agda}, hence true.
+<!--zh-->
+**构造** (`IEM→IR`{.Agda} `IR→NR`{.Agda} `NR→NS`{.Agda} `NS→IEM`{.Agda}) 在每个层级 `ℓ`{.Agda} 上，内部排中律、内部换级、零化命题换级与零化命题的稳定性沿一个循环互相蕴涵。
+
+- `IEM→IR`{.Agda} 在内部判定 `P`{.Agda}，取真或假作为它的小等价物。
+- `IR→NR`{.Agda} 利用零化命题 `A`{.Agda} 的小等价物是唯一的，位于层 `Ω₀ ℓ`{.Agda} 中，并满足一个零化条件，所以 `extract`{.Agda} 从层化存在量化中取出它。
+- `NR→NS`{.Agda} 就是 `null→stable`{.Agda}。
+- `NS→IEM`{.Agda} 指出 `P`{.Agda} 的内部判定是零化命题，并按 `denseDec`{.Agda} 的论证是稠密的，因而为真。
+<!--ja-->
+**構成** (`IEM→IR`{.Agda} `IR→NR`{.Agda} `NR→NS`{.Agda} `NS→IEM`{.Agda}) 各レベル `ℓ`{.Agda} で、内部排中律、内部リサイズ、零化命題リサイズ、零化命題の安定性は、循環をなして互いに含意しあう。
+
+- `IEM→IR`{.Agda} は、`P`{.Agda} を内部で判定し、真または偽をその小さな同値物とする。
+- `IR→NR`{.Agda} では、零化命題 `A`{.Agda} の小さな同値物は一意であり、層 `Ω₀ ℓ`{.Agda} にあり、零化的な条件を満たすので、`extract`{.Agda} が層化存在量化からそれを取り出す。
+- `NR→NS`{.Agda} は `null→stable`{.Agda} そのものである。
+- `NS→IEM`{.Agda} では、`P`{.Agda} の内部の判定は零化命題であり、`denseDec`{.Agda} の論証によって稠密であるから、真である。
+<!--/-->
+
+```agda
+IEM→IR : ∀ {ℓ} → IEM ℓ → IR ℓ
+IEM→IR {ℓ} iem P = map♯ which (iem (P .fst))
+  where
+  which : ⟨ P ⟩♯ ⊎ ⟨ ¬ P .fst ⟩ → Σ[ Q ∶ Ω₀ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩
+  which (inl p)  = (⊤ , null⊤ ℓ) , (λ _ → tt*) , (λ _ → p)
+  which (inr np) = (⊥ , null⊥ ℓ) , (λ p → ⊥₀-rec (np p)) , ⊥*-rec
+
+IR→NR : ∀ {ℓ} → IR ℓ → NR ℓ
+IR→NR {ℓ} ir A nA = w .fst .fst , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ w .fst .fst ⟩isProp
+                                (w .snd .fst) (w .snd .snd)
+  where
+  Same : Ω₀ ℓ → hProp (ℓ-suc ℓ)
+  Same Q = (A ⇒ Q .fst) ∧ (Q .fst ⇒ A)
+  w : Σ[ Q ∶ Ω₀ ℓ ] ⟨ Same Q ⟩
+  w = extract (isSheafHProp♯ {ℓ} {ℓ}) Same
+        (λ T → null∧ ℓ (A ⇒ T .fst) (T .fst ⇒ A) (null⇒ ℓ A (T .fst) (T .snd)) (null⇒ ℓ (T .fst) A nA))
+        (λ Q Q' s s' → Ω₀≡ (λ q → s' .fst (s .snd q)) (λ q' → s .fst (s' .snd q')))
+        (ir (A , nA))
+
+NR→NS : ∀ {ℓ} → NR ℓ → NS ℓ
+NR→NS nr = Classical.null→stable nr
+
+NS→IEM : ∀ {ℓ} → NS ℓ → IEM ℓ
+NS→IEM {ℓ} ns P = ns ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ k → k ∣ inr (λ p → k ∣ inl p ∣♯) ∣♯
+```
+
+<!--en-->
+**Theorem (resizing cannot be found inside)** (`IEM↔NR`{.Agda}) Internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda} is equivalent to null resizing. Each direction runs around the cycle.
+<!--zh-->
+**定理 (换级无法在内部找到)** (`IEM↔NR`{.Agda}) 层级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律等价于零化命题换级。每个方向都沿循环走一圈。
+<!--ja-->
+**定理 (リサイズは内部では見いだせない)** (`IEM↔NR`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律は、零化命題リサイズと同値である。どちらの向きも循環に沿って進む。
+<!--/-->
+
+```agda
+IEM↔NR : ∀ {ℓ} → (IEM ℓ → NR ℓ) × (NR ℓ → IEM ℓ)
+IEM↔NR = (λ iem → IR→NR (IEM→IR iem)) , λ nr → NS→IEM (NR→NS nr)
+```
+
+<!--en-->
+**Construction** (`IEM→IEM♯`{.Agda} `IEM♯→NS`{.Agda}) The form `IEM♯`{.Agda} of Theorem 0 belongs to the same cycle.
+
+- `IEM→IEM♯`{.Agda} rewrites the right branch as in `internal-excluded-middle`{.Agda}.
+- `IEM♯→NS`{.Agda} eliminates the internal decision of a null `A`{.Agda} into `A`{.Agda}; the right branch contradicts `¬ ¬ A`{.Agda}.
+<!--zh-->
+**构造** (`IEM→IEM♯`{.Agda} `IEM♯→NS`{.Agda}) 定理 0 的形式 `IEM♯`{.Agda} 属于同一个循环。
+
+- `IEM→IEM♯`{.Agda} 像 `internal-excluded-middle`{.Agda} 中那样改写右分支。
+- `IEM♯→NS`{.Agda} 把零化命题 `A`{.Agda} 的内部判定消去到 `A`{.Agda} 中；右分支与 `¬ ¬ A`{.Agda} 矛盾。
+<!--ja-->
+**構成** (`IEM→IEM♯`{.Agda} `IEM♯→NS`{.Agda}) 定理 0 の形 `IEM♯`{.Agda} も同じ循環に属する。
+
+- `IEM→IEM♯`{.Agda} は、`internal-excluded-middle`{.Agda} と同じように右の分岐を書き換える。
+- `IEM♯→NS`{.Agda} は零化命題 `A`{.Agda} の内部の判定を `A`{.Agda} へ除去する。右の分岐は `¬ ¬ A`{.Agda} と矛盾する。
+<!--/-->
+
+```agda
+IEM→IEM♯ : ∀ {ℓ} → IEM ℓ → IEM♯ ℓ
+IEM→IEM♯ iem Q = map♯ (⊎-rec inl (λ nq → inr λ q → ⊥₀-rec (nq q))) (iem (Q .fst))
+
+IEM♯→NS : ∀ {ℓ} → IEM♯ ℓ → NS ℓ
+IEM♯→NS iem A nA nna =
+  rec♯ A nA (⊎-rec (λ a → a) (λ na → ⊥₀-rec (nna λ a → ⊥*-rec (na a)))) (iem (A , nA))
+```
+
+<!--en-->
+The cycle answers the question that Theorem 0 leaves open. The internal excluded middle proved there is equivalent to null resizing, so finding it inside would have been finding the assumption inside. Internal resizing gives nothing more: its witness lies in a sheaf and is unique, so the internal statement extracts to the external one. What is free is everything at one level; what is assumed is exactly the passage from level `ℓ-suc ℓ`{.Agda} to level `ℓ`{.Agda}.
+
+| Statement | At level `ℓ`{.Agda} | One level up |
+| --- | --- | --- |
+| stability of null propositions | `null→stable₀`{.Agda} | `NS`{.Agda}, equivalent to null resizing |
+| internal excluded middle | `excluded-middle₀`{.Agda} | `IEM`{.Agda}, equivalent to null resizing |
+| sheaf existential as double negation | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}, under null resizing |
+: What holds for free at one level costs exactly null resizing one level up
+<!--zh-->
+这个循环回答了定理 0 留下的问题。那里证明的内部排中律等价于零化命题换级，所以在内部找到它，就等于在内部找到了这个假设。内部换级也给不出更多：它的见证位于层中且唯一，因此内部陈述可以提取为外部陈述。免费的是同一层级上的一切；被假设的恰好是从层级 `ℓ-suc ℓ`{.Agda} 到层级 `ℓ`{.Agda} 的跨越。
+
+| 陈述 | 在层级 `ℓ`{.Agda} | 高一个层级 |
+| --- | --- | --- |
+| 零化命题的稳定性 | `null→stable₀`{.Agda} | `NS`{.Agda}，等价于零化命题换级 |
+| 内部排中律 | `excluded-middle₀`{.Agda} | `IEM`{.Agda}，等价于零化命题换级 |
+| 层化存在量化即双重否定 | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}，在零化命题换级之下 |
+: 同一层级上免费成立的东西，在高一个层级上恰好需要零化命题换级
+<!--ja-->
+この循環は、定理 0 が残した問いに答える。そこで証明した内部排中律は零化命題リサイズと同値であり、それを内部で見いだすことは、仮定を内部で見いだすことにほかならなかった。内部リサイズもそれ以上のものを与えない。その証人は層の中にあって一意なので、内部の主張は外部の主張として取り出される。無償なのは同じレベルでのすべてであり、仮定されるのは、ちょうどレベル `ℓ-suc ℓ`{.Agda} からレベル `ℓ`{.Agda} への移行である。
+
+| 主張 | レベル `ℓ`{.Agda} で | 一つ上のレベルで |
+| --- | --- | --- |
+| 零化命題の安定性 | `null→stable₀`{.Agda} | `NS`{.Agda}、零化命題リサイズと同値 |
+| 内部排中律 | `excluded-middle₀`{.Agda} | `IEM`{.Agda}、零化命題リサイズと同値 |
+| 二重否定としての層化存在量化 | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}、零化命題リサイズのもとで |
+: 同じレベルで無償に成り立つものは、一つ上のレベルではちょうど零化命題リサイズを要する
+<!--/-->
+
+<!--en-->
+## Small codes for small truth values
+
+A set built at level `ℓ`{.Agda} can only be indexed by small types, so a truth value must be coded before it can select members. [Ω¬¬-resizing]{.term-ref #omega-not-not-resizing} gives the small truth values `Ω₀ ℓ`{.Agda} a copy `Ω`{.Agda} at level `ℓ`{.Agda}. Several chapters of the cumulative hierarchy work with this copy directly, so the encoding and its basic laws are stated here once.
+<!--zh-->
+## 小真值的小编码
+
+在层级 `ℓ`{.Agda} 上构造的集合只能由小类型索引，所以真值必须先编码，才能用来挑选元素。[稳定命题宇宙换级]{.term-ref #omega-not-not-resizing}为小真值 `Ω₀ ℓ`{.Agda} 提供层级 `ℓ`{.Agda} 上的副本 `Ω`{.Agda}。累积层级的若干章节直接使用这个副本，所以这里把编码及其基本规律一次性陈述清楚。
+<!--ja-->
+## 小さな真理値の小さな符号
+
+レベル `ℓ`{.Agda} で構成する集合は小さな型でしか添字づけられないので、真理値は元を選ぶ前に符号化されなければならない。[安定命題宇宙リサイズ]{.term-ref #omega-not-not-resizing}は、小さな真理値 `Ω₀ ℓ`{.Agda} にレベル `ℓ`{.Agda} の複製 `Ω`{.Agda} を与える。累積階層のいくつかの章はこの複製を直接使うので、ここで符号化とその基本法則を一度だけ述べる。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Encoding {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`code`{.Agda}) The small type `Ω`{.Agda} is the first component of `Ωr`{.Agda}, and `code`{.Agda} is the forward map of its equivalence with `hProp (ℓ-suc ℓ)`{.Agda}. Because `hProp (ℓ-suc ℓ)`{.Agda} is a set, so is the equivalent type `Ω`{.Agda} (`isSetΩ`{.Agda}).
+**Construction** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+
+- `Ω`{.Agda} is the small type given by `Ω₀r`{.Agda}.
+- `decode`{.Agda} is the forward map of its equivalence with `Ω₀ ℓ`{.Agda}.
+- `code`{.Agda} is the inverse map.
 <!--zh-->
-**构造** (`code`{.Agda}) 小类型 `Ω`{.Agda} 是 `Ωr`{.Agda} 的第一分量，`code`{.Agda} 是它与 `hProp (ℓ-suc ℓ)`{.Agda} 之间等价的正向映射。由于 `hProp (ℓ-suc ℓ)`{.Agda} 是集合，与之等价的类型 `Ω`{.Agda} 也是集合 (`isSetΩ`{.Agda})。
+**构造** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+
+- `Ω`{.Agda} 是 `Ω₀r`{.Agda} 给出的小类型。
+- `decode`{.Agda} 是它与 `Ω₀ ℓ`{.Agda} 之间等价的正向映射。
+- `code`{.Agda} 是逆映射。
 <!--ja-->
-**構成** (`code`{.Agda}) 小さな型 `Ω`{.Agda} は `Ωr`{.Agda} の第一成分であり、`code`{.Agda} は `hProp (ℓ-suc ℓ)`{.Agda} との同値の順方向の写像である。`hProp (ℓ-suc ℓ)`{.Agda} は集合なので、それと同値な型 `Ω`{.Agda} も集合である (`isSetΩ`{.Agda})。
+**構成** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+
+- `Ω`{.Agda} は `Ω₀r`{.Agda} の与える小さな型である。
+- `decode`{.Agda} は `Ω₀ ℓ`{.Agda} との同値の順方向の写像である。
+- `code`{.Agda} は逆写像である。
 <!--/-->
 
 ```agda
   Ω : Type ℓ
-  Ω = Ωr .fst
+  Ω = Ω₀r .fst
 
-  code : hProp (ℓ-suc ℓ) → Ω
-  code = equivFun (Ωr .snd)
+  decode : Ω → Ω₀ ℓ
+  decode = equivFun (Ω₀r .snd)
+
+  code : Ω₀ ℓ → Ω
+  code = invEq (Ω₀r .snd)
+```
+
+<!--en-->
+**Construction** (`decode-code`{.Agda} `isSetΩ`{.Agda})
+
+- `decode-code`{.Agda} says that decoding a code returns the truth value, by `secEq`{.Agda}.
+- `isSetΩ`{.Agda} says that `Ω`{.Agda} is a set, because it is equivalent to the set `Ω₀ ℓ`{.Agda}.
+<!--zh-->
+**构造** (`decode-code`{.Agda} `isSetΩ`{.Agda})
+
+- `decode-code`{.Agda} 说明，由 `secEq`{.Agda}，对编码解码得回原来的真值。
+- `isSetΩ`{.Agda} 说明 `Ω`{.Agda} 是集合，因为它等价于集合 `Ω₀ ℓ`{.Agda}。
+<!--ja-->
+**構成** (`decode-code`{.Agda} `isSetΩ`{.Agda})
+
+- `decode-code`{.Agda} は、`secEq`{.Agda} により、符号を復号するともとの真理値に戻ることである。
+- `isSetΩ`{.Agda} は、`Ω`{.Agda} が集合 `Ω₀ ℓ`{.Agda} と同値なので集合であることである。
+<!--/-->
+
+```agda
+  decode-code : (Q : Ω₀ ℓ) → decode (code Q) ≡ Q
+  decode-code = secEq (Ω₀r .snd)
 
   isSetΩ : isSet Ω
-  isSetΩ = isOfHLevelRespectEquiv 2 (Ωr .snd) isSetHProp
-```
-
-<!--en-->
-**Lemma** (`code-inj`{.Agda}) Equal codes have interchangeable proofs. An equivalence is an embedding, so a path between codes comes back as a path between the propositions, along which a proof is transported.
-<!--zh-->
-**引理** (`code-inj`{.Agda}) 编码相等的命题，其证明可以互换。等价是嵌入，所以编码之间的路径可以取回为命题之间的路径，再沿它搬运证明。
-<!--ja-->
-**補題** (`code-inj`{.Agda}) 符号が等しい命題の証明は互いに移し合える。同値は埋め込みなので、符号の間の道は命題の間の道として取り戻され、それに沿って証明を輸送できる。
-<!--/-->
-
-```agda
-  code-inj : (Q R : hProp (ℓ-suc ℓ)) → code Q ≡ code R → ⟨ Q ⟩ → ⟨ R ⟩
-  code-inj Q R q = subst ⟨_⟩ (invEq (congEquiv (Ωr .snd)) q)
-```
-
-<!--en-->
-**Construction** (`decode`{.Agda}) A code is read back as a proposition at level `ℓ`{.Agda} by asking whether it equals the code of truth; this is a proposition because `Ω`{.Agda} is a set. Reading back a code recovers the original proposition up to logical equivalence: `decode-code→`{.Agda} is `code-inj`{.Agda} from truth, and `decode-code←`{.Agda} identifies an inhabited proposition with truth by propositional extensionality.
-<!--zh-->
-**构造** (`decode`{.Agda}) 把一个编码读回为层级 `ℓ`{.Agda} 上的命题，办法是问它是否等于真的编码；由于 `Ω`{.Agda} 是集合，这是一个命题。读回编码得到的命题与原命题逻辑等价：`decode-code→`{.Agda} 是从真出发的 `code-inj`{.Agda}，`decode-code←`{.Agda} 则用命题外延性把有证明的命题等同于真。
-<!--ja-->
-**構成** (`decode`{.Agda}) 符号がレベル `ℓ`{.Agda} の命題として読み戻されるのは、それが真の符号に等しいかを問うことによる。`Ω`{.Agda} は集合なので、これは命題である。符号を読み戻すと、もとの命題が論理的同値を除いて回復する。`decode-code→`{.Agda} は真から出発する `code-inj`{.Agda} であり、`decode-code←`{.Agda} は命題外延性によって証明をもつ命題を真と同一視する。
-<!--/-->
-
-```agda
-  decode : Ω → hProp ℓ
-  decode c = (code ⊤ ≡ c) , isSetΩ _ _
-
-  decode-code→ : (Q : hProp (ℓ-suc ℓ)) → ⟨ decode (code Q) ⟩ → ⟨ Q ⟩
-  decode-code→ Q q = code-inj ⊤ Q q tt*
-
-  decode-code← : (Q : hProp (ℓ-suc ℓ)) → ⟨ Q ⟩ → ⟨ decode (code Q) ⟩
-  decode-code← Q x = cong code (⇔toPath (λ _ → x) (λ _ → tt*))
+  isSetΩ = isOfHLevelRespectEquiv 2 (invEquiv (Ω₀r .snd)) (isSetHProp♯ ℓ ℓ)
 ```
 
 </div>
@@ -643,13 +1407,13 @@ module Encoding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 <!--en-->
 ## Recap
 
-Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), and the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), so types and structures can be defined by cases as well. Under propositional resizing, null and stable propositions coincide (`null→stable`{.Agda}, `stable↔null`{.Agda}), a dense truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}), and a unique element of a sheaf can be extracted (`extract`{.Agda}). Under Ω-resizing, every truth value in `Ω♯ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). Thus a case distinction on an undecided proposition produces data whenever the target is a sheaf, and propositional resizing makes the logic of null propositions classical without any external decision. The module `Encoding`{.Agda} gives propositions small codes (`code`{.Agda}, `decode`{.Agda}) for the chapters that index sets by them.
+Case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf can be extracted with no assumption (`extract`{.Agda}). Under null resizing (`NR`{.Agda}), null and stable propositions coincide (`null→stable`{.Agda}, `stable↔null`{.Agda}), a dense truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), and excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}). The book's single assumption, Ω♯-resizing (`ΩResizing♯`{.Agda}), follows from Ω-resizing (`Ωr→Ω♯r`{.Agda}) and splits into null resizing and Ω¬¬-resizing (`Ω♯r↔NR×Ω₀r`{.Agda}); the second half says that the sheafified Booleans are small (`Bool♯≃Ω₀`{.Agda}), is itself null (`nullΩ₀r`{.Agda}), and follows from weak excluded middle (`WEM→Ω₀r`{.Agda}). Under it, every truth value in `Ω♯ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). At a single level all of this is free (`null→stable₀`{.Agda}, `∥∥♯≃¬¬`{.Agda}, `excluded-middle₀`{.Agda}, `byCases₀`{.Agda}); one level up, internal excluded middle, stability and internal resizing are each equivalent to null resizing (`IEM↔NR`{.Agda}, through `IEM→IR`{.Agda}, `IR→NR`{.Agda}, `NR→NS`{.Agda}, `NS→IEM`{.Agda}). Thus a case distinction on an undecided proposition produces data whenever the target is a sheaf, and what makes the logic of null propositions classical is exactly the resizing of null propositions across one level, which no internal argument supplies. The module `Encoding`{.Agda} gives small truth values small codes (`code`{.Agda}, `decode`{.Agda}) for the chapters that index sets by them.
 <!--zh-->
 ## 小结
 
-对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，而层宇宙是层 (`isSheaf𝔅`{.Agda})，所以类型与结构也可以按情形定义。在命题换级之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，稠密的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})，层中的唯一元素可以被取出 (`extract`{.Agda})。在命题宇宙换级之下，`Ω♯ ℓ`{.Agda} 中的每个真值都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；命题换级使零化命题的逻辑成为经典逻辑，而无需任何外部判定。模块 `Encoding`{.Agda} 为命题提供小编码 (`code`{.Agda}、`decode`{.Agda})，供以命题索引集合的章节使用。
+对任意命题分情形都能在层中产生数据 (`caseSheaf`{.Agda})，层宇宙是层 (`isSheaf𝔅`{.Agda})，层中的唯一元素无需假设即可取出 (`extract`{.Agda})。在零化命题换级 (`NR`{.Agda}) 之下，零化命题与稳定命题一致 (`null→stable`{.Agda}、`stable↔null`{.Agda})，稠密的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})。本书唯一的假设层化命题宇宙换级 (`ΩResizing♯`{.Agda}) 由命题宇宙换级推出 (`Ωr→Ω♯r`{.Agda})，并分解为零化命题换级与稳定命题宇宙换级 (`Ω♯r↔NR×Ω₀r`{.Agda})；后一半说的是层化的布尔类型是小的 (`Bool♯≃Ω₀`{.Agda})，它本身是零化命题 (`nullΩ₀r`{.Agda})，并由弱排中律推出 (`WEM→Ω₀r`{.Agda})。在这个假设之下，`Ω♯ ℓ`{.Agda} 中的每个真值都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。在同一个层级上，这一切都是免费的 (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})；高一个层级时，内部排中律、稳定性与内部换级各自等价于零化命题换级 (`IEM↔NR`{.Agda}，经由 `IEM→IR`{.Agda}、`IR→NR`{.Agda}、`NR→NS`{.Agda}、`NS→IEM`{.Agda})。因此，只要目标是层，对未被判定的命题分情形就能产生数据；而使零化命题的逻辑成为经典逻辑的，恰好是零化命题跨越一个层级的换级，这是任何内部论证都提供不了的。模块 `Encoding`{.Agda} 为小真值提供小编码 (`code`{.Agda}、`decode`{.Agda})，供以它们索引集合的章节使用。
 <!--ja-->
 ## まとめ
 
-任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層である (`isSheaf𝔅`{.Agda}) ので、型や構造も場合分けで定義できる。命題リサイズのもとでは、零化命題と安定な命題は一致し (`null→stable`{.Agda}、`stable↔null`{.Agda})、稠密な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立ち (`excluded-middle`{.Agda}、`byCases`{.Agda})、層の一意な元を取り出せる (`extract`{.Agda})。命題宇宙リサイズのもとでは、`Ω♯ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。したがって、行き先が層であれば、判定されていない命題についての場合分けはデータを作り、命題リサイズは外部の判定なしに零化命題の論理を古典的にする。モジュール `Encoding`{.Agda} は、命題で集合を添字づける章のために、命題に小さな符号 (`code`{.Agda}、`decode`{.Agda}) を与える。
+任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元は仮定なしに取り出せる (`extract`{.Agda})。零化命題リサイズ (`NR`{.Agda}) のもとでは、零化命題と安定な命題は一致し (`null→stable`{.Agda}、`stable↔null`{.Agda})、稠密な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立つ (`excluded-middle`{.Agda}、`byCases`{.Agda})。本書の唯一の仮定である層化命題宇宙リサイズ (`ΩResizing♯`{.Agda}) は命題宇宙リサイズから従い (`Ωr→Ω♯r`{.Agda})、零化命題リサイズと安定命題宇宙リサイズに分かれる (`Ω♯r↔NR×Ω₀r`{.Agda})。後半は層化したブール型が小さいことを述べ (`Bool♯≃Ω₀`{.Agda})、それ自体が零化命題であり (`nullΩ₀r`{.Agda})、弱排中律から従う (`WEM→Ω₀r`{.Agda})。この仮定のもとで、`Ω♯ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。同じレベルではこれらはすべて無償であり (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})、一つ上のレベルでは、内部排中律、安定性、内部リサイズはそれぞれ零化命題リサイズと同値である (`IEM↔NR`{.Agda}。`IEM→IR`{.Agda}、`IR→NR`{.Agda}、`NR→NS`{.Agda}、`NS→IEM`{.Agda} による)。したがって、行き先が層であれば、判定されていない命題についての場合分けはデータを作る。そして零化命題の論理を古典的にするものは、ちょうど一つのレベルを越える零化命題のリサイズであり、それはどんな内部の論証も与えない。モジュール `Encoding`{.Agda} は、小さな真理値で集合を添字づける章のために、それらに小さな符号 (`code`{.Agda}、`decode`{.Agda}) を与える。
 <!--/-->

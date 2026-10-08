@@ -12,24 +12,25 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves by induction on the formula, in ten cases, that an environment belongs to `Sat`{.Agda} exactly when the corresponding assignment satisfies the formula in the structure whose elements are the members of the base set (`Sat-spec`{.Agda}). As a consequence the sets `Sat`{.Agda} cut out exactly the definable subsets of the base set (`defSet-Sat`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves by induction on the formula, in ten cases, that an environment belongs to `Sat`{.Agda} exactly when the corresponding assignment satisfies the formula in the structure whose elements are the members of the base set (`Sat-spec`{.Agda}). As a consequence the sets `Sat`{.Agda} cut out exactly the definable subsets of the base set (`defSet-Sat`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对公式作归纳，分十种情形证明：一个环境属于 `Sat`{.Agda}，当且仅当相应的赋值在以基集的成员为元素的结构中满足该公式 (`Sat-spec`{.Agda})。由此，集合 `Sat`{.Agda} 恰好截出基集的可定义子集 (`defSet-Sat`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对公式作归纳，分十种情形证明：一个环境属于 `Sat`{.Agda}，当且仅当相应的赋值在以基集的成员为元素的结构中满足该公式 (`Sat-spec`{.Agda})。由此，集合 `Sat`{.Agda} 恰好截出基集的可定义子集 (`defSet-Sat`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は論理式に関する帰納法により、十の場合に分けて、環境が `Sat`{.Agda} に属することは、対応する割当てが、基底集合の要素を要素とする構造で論理式を充足することとちょうど同値であると証明する (`Sat-spec`{.Agda})。その帰結として、集合 `Sat`{.Agda} は基底集合の定義可能部分集合をちょうど切り出す (`defSet-Sat`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は論理式に関する帰納法により、十の場合に分けて、環境が `Sat`{.Agda} に属することは、対応する割当てが、基底集合の要素を要素とする構造で論理式を充足することとちょうど同値であると証明する (`Sat-spec`{.Agda})。その帰結として、集合 `Sat`{.Agda} は基底集合の定義可能部分集合をちょうど切り出す (`defSet-Sat`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionBridge {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.SatisfactionBridge {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
@@ -39,9 +40,9 @@ open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Definability {ℓ} Ωr using ( module DefOf )
 open import L.Coding.Environment {ℓ} Ωr using ( env; cons; lookup-spec )

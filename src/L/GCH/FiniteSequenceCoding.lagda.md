@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.GCH.FiniteSequenceCoding {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.GCH.FiniteSequenceCoding {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} Ωr using ( ω; sucV; #_ )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #-inj′; #mono )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ω; sucV; #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; #mono )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd )
 open import L.Ordinal {ℓ} Ωr using ( #∈ω; ∈#-elim )
 import L.Ordinal.SquareLaw {ℓ} Ωr as SQ

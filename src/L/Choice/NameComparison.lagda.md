@@ -12,32 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter writes the comparison of names as formulas of the first-order language of sets interpreted in the constructible universe: formulas that describe a name together with the set it denotes (`NameAt`{.Agda}), express that a name is least among the names of the same set (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). The formulas only describe the comparison; their adequacy is proved in a later chapter. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes the comparison of names as formulas of the first-order language of sets interpreted in the constructible universe: formulas that describe a name together with the set it denotes (`NameAt`{.Agda}), express that a name is least among the names of the same set (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). The formulas only describe the comparison; their adequacy is proved in a later chapter. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把名字的比较写成在可构造宇宙中解释的集合论一阶公式：描述名字及其所指称集合的公式 (`NameAt`{.Agda})，表达名字在同一集合的所有名字中最小的公式 (`LeastNameAt`{.Agda})，以及比较两个最小名字的公式 (`StepAt`{.Agda})。这些公式只描述比较，它们的充分性在后面的章节中证明。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把名字的比较写成在可构造宇宙中解释的集合论一阶公式：描述名字及其所指称集合的公式 (`NameAt`{.Agda})，表达名字在同一集合的所有名字中最小的公式 (`LeastNameAt`{.Agda})，以及比较两个最小名字的公式 (`StepAt`{.Agda})。这些公式只描述比较，它们的充分性在后面的章节中证明。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、名前の比較を、構成可能宇宙で解釈される集合論の一階の論理式として書き下す。名前とそれが指示する集合を記述する論理式 (`NameAt`{.Agda})、名前が同じ集合を指示するすべての名前の中で最小であることを表す論理式 (`LeastNameAt`{.Agda})、二つの最小の名前を比較する論理式 (`StepAt`{.Agda}) である。これらの論理式は比較を記述するだけであり、その妥当性は後の章で証明される。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、名前の比較を、構成可能宇宙で解釈される集合論の一階の論理式として書き下す。名前とそれが指示する集合を記述する論理式 (`NameAt`{.Agda})、名前が同じ集合を指示するすべての名前の中で最小であることを表す論理式 (`LeastNameAt`{.Agda})、二つの最小の名前を比較する論理式 (`StepAt`{.Agda}) である。これらの論理式は比較を記述するだけであり、その妥当性は後の章で証明される。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Choice.NameComparison {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Choice.NameComparison {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
-open import V.Constructions {ℓ} Ωr using ( ∅; ∅-empty; #_; ω; sucV )
-open import V.Coding {ℓ} Ωr using ( pr; pr-inj; #mono; #-inj′; module VCode )
+open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ∅-empty; #_; ω; sucV )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #mono; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset )
 open import L.Ordinal {ℓ} Ωr using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ωr using ( ∅ʟ; extensionalL )

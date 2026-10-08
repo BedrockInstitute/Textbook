@@ -70,14 +70,23 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `L⊨ZFC` and `L⊨GCH` each take only `ΩResizing (ℓ-suc ℓ) ℓ`. Refactoring
-  must not add an unresolved hypothesis to either theorem.
+  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `ΩResizing♯ ℓ`. Refactoring
+  must not add an unresolved hypothesis to any of them.
 - **Assumptions are module parameters, never axioms**. The development assumes
-  only Ω-resizing, defined once in `Base.Impredicativity`; a module that needs it
-  takes `(Ωr : ΩResizing (ℓ-suc ℓ) ℓ)` in its telescope, after the level
-  parameters, and applies it when importing other such modules
-  (`open import L.Stage {ℓ} Ωr using (...)`). The same pattern governs any future
-  assumption interface. Host excluded middle and choice principles are not
+  only Ω♯-resizing `ΩResizing♯ ℓ`, defined once in `Base.InternalClassical`
+  (Ω-resizing `ΩResizing (ℓ-suc ℓ) ℓ` of `Base.Impredicativity` implies it,
+  `Ωr→Ω♯r`). A module that needs it takes `(Ωr : ΩResizing♯ ℓ)` in its
+  telescope, after the level parameters, and applies it when importing other
+  such modules (`open import L.Stage {ℓ} Ωr using (...)`).
+  - A module that needs only one half takes that half: `(Ω₀r : isEssSmall (Ω₀ ℓ))`
+    (Ω¬¬-resizing, for presentations) or `(nr : NR ℓ)` (null resizing). A module
+    that needs neither takes no assumption parameter.
+  - A consumer holding `Ωr` reaches a half only through the sealed projections
+    `Ω♯r→Ω₀r Ωr` and `Ω♯r→NR Ωr`, so that every application meets one spelling
+    and an atom (performance handbook A-5, C-1, S-1).
+  - Model theorems carry an assumption ledger: a weak model record without
+    assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
+  The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
   assumed; classical reasoning lives inside the double-negation sheaves, and
   `make check` rejects any host `LEM` or set-choice principle.
 

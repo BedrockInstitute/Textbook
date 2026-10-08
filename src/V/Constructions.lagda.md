@@ -12,27 +12,29 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing; Resizing; ΩResizing→Resizing )
+open import Base.DoubleNegationSheaf using ( Ω₀ )
+open import Base.InternalClassical using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction except separation needs only presentations; separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes an instance `nr`{.Agda} of null resizing, which gives the condition a small copy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造只需要呈现；对层级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题换级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理层化命题宇宙换级的一半。
 <!--ja-->
-本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。分出以外の構成は提示だけを必要とする。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、さらに零化命題リサイズの実例 `nr`{.Agda} を受け取り、それが条件に小さな複製を与える。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
-module V.Constructions {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module V.Constructions {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
-open import Base.InternalClassical using ( module Encoding )
+open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯ )
+open import Base.InternalClassical using ( NR; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
-open import V.Presentation {ℓ} Ωr using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+open import V.Hierarchy {ℓ}
+  using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; ∈-small; ∈-smallNull )
+open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
 ```
 
 ```agda
@@ -170,16 +172,10 @@ infix 30 #_
 #-in-ω n = sett-in (lift n) refl
 ```
 
-```agda
-private
-  rsz : Resizing (ℓ-suc ℓ) ℓ
-  rsz = ΩResizing→Resizing Ωr
-```
-
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
+module _ (nr : NR ℓ) (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → isNull ℓ (φ z)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -187,7 +183,7 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
 ```agda
   private
     small-φ : ⟪ v ⟫ → hProp ℓ
-    small-φ m = rsz (φ (⟪ v ⟫↪ m)) .fst
+    small-φ m = nr (φ (⟪ v ⟫↪ m)) (nφ _) .fst
 
   separate : V♯
   separate = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ small-φ m ⟩) (λ t → ⟪ v ⟫↪ (t .fst))
@@ -195,7 +191,7 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
   separate→ : {z : V♯} → z ∈ᵗ separate → (z ∈ᵗ v) × ⟨ φ z ⟩
   separate→ {z} = sett-out ((z ∈ v) .fst ∧ φ z) (null∧ ℓ ((z ∈ v) .fst) (φ z) ((z ∈ v) .snd) (nφ z)) λ t p →
       subst (_∈ᵗ v) p (member v (t .fst))
-    , subst (λ w → ⟨ φ w ⟩) p (invEq (rsz (φ (⟪ v ⟫↪ (t .fst))) .snd) (t .snd))
+    , subst (λ w → ⟨ φ w ⟩) p (invEq (nr (φ (⟪ v ⟫↪ (t .fst))) (nφ _) .snd) (t .snd))
 
   separate← : {z : V♯} → z ∈ᵗ v → ⟨ φ z ⟩ → z ∈ᵗ separate
   separate← {z} r q = ∣ (m , s) , p ∣♯
@@ -207,19 +203,22 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
     q' : ⟨ φ (⟪ v ⟫↪ m) ⟩
     q' = subst (λ w → ⟨ φ w ⟩) (sym p) q
     s : ⟨ small-φ m ⟩
-    s = equivFun (rsz (φ (⟪ v ⟫↪ m)) .snd) q'
+    s = equivFun (nr (φ (⟪ v ⟫↪ m)) (nφ _) .snd) q'
 ```
 
 </div>
 </details>
 
 ```agda
-open Encoding Ωr
+open Encoding Ω₀r
+
+∈₀ : V♯ → V♯ → Ω₀ ℓ
+∈₀ z x = ∈-small z x .fst , ∈-smallNull z x
 ```
 
 ```agda
 subsetOf : (v : V♯) → (⟪ v ⟫ → Ω) → V♯
-subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩) (λ t → ⟪ v ⟫↪ (t .fst))
+subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩♯) (λ t → ⟪ v ⟫↪ (t .fst))
 
 𝒫V : V♯ → V♯
 𝒫V v = sett (⟪ v ⟫ → Ω) (subsetOf v)
@@ -243,13 +242,15 @@ power← : {v x : V♯} → x ⊆ᵗ v → x ∈ᵗ 𝒫V v
 power← {v} {x} sub = ∣ c₀ , extensionality (subsetOf v c₀) x to from ∣♯
   where
   c₀ : ⟪ v ⟫ → Ω
-  c₀ m = code ((⟪ v ⟫↪ m ∈ x) .fst)
+  c₀ m = code (∈₀ (⟪ v ⟫↪ m) x)
   to : (z : V♯) → z ∈ᵗ subsetOf v c₀ → z ∈ᵗ x
   to z = sett-out ((z ∈ x) .fst) ((z ∈ x) .snd) λ t q →
-    subst (_∈ᵗ x) q (decode-code→ ((⟪ v ⟫↪ (t .fst) ∈ x) .fst) (t .snd))
+    subst (_∈ᵗ x) q (invEq (∈-small (⟪ v ⟫↪ (t .fst)) x .snd)
+      (subst ⟨_⟩♯ (decode-code (∈₀ (⟪ v ⟫↪ (t .fst)) x)) (t .snd)))
   hit : (z : V♯) → z ∈ᵗ x → Σ[ m ∶ ⟪ v ⟫ ] (⟪ v ⟫↪ m ≡ z) → z ∈ᵗ subsetOf v c₀
-  hit z r t = ∣ (t .fst , decode-code← ((⟪ v ⟫↪ (t .fst) ∈ x) .fst)
-                             (subst (_∈ᵗ x) (sym (t .snd)) r)) , t .snd ∣♯
+  hit z r t = ∣ (t .fst , subst ⟨_⟩♯ (sym (decode-code (∈₀ (⟪ v ⟫↪ (t .fst)) x)))
+                             (equivFun (∈-small (⟪ v ⟫↪ (t .fst)) x .snd)
+                               (subst (_∈ᵗ x) (sym (t .snd)) r))) , t .snd ∣♯
   from : (z : V♯) → z ∈ᵗ x → z ∈ᵗ subsetOf v c₀
   from z r = hit z r (∈-asFiber (sub z r))
 ```

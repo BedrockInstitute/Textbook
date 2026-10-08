@@ -12,32 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter defines, by recursion on a formula, the set `Sat`{.Agda} of environments over a constructible set that satisfy the formula, cutting it by separation from the set of all environments of the right length. It states the membership condition of `Sat`{.Agda} for each of the ten formula constructors, with the atoms and falsity handled directly and each compound formula determined by the sets of its immediate subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines, by recursion on a formula, the set `Sat`{.Agda} of environments over a constructible set that satisfy the formula, cutting it by separation from the set of all environments of the right length. It states the membership condition of `Sat`{.Agda} for each of the ten formula constructors, with the atoms and falsity handled directly and each compound formula determined by the sets of its immediate subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章沿公式递归地定义 `Sat`{.Agda}，即某个可构造集合上满足该公式的环境之集，它由分离公理从相应长度的全体环境之集中截出。本章对公式的十种构造子分别陈述 `Sat`{.Agda} 的成员条件：原子公式与假直接处理，复合公式则由其直接子公式的集合决定。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章沿公式递归地定义 `Sat`{.Agda}，即某个可构造集合上满足该公式的环境之集，它由分离公理从相应长度的全体环境之集中截出。本章对公式的十种构造子分别陈述 `Sat`{.Agda} 的成员条件：原子公式与假直接处理，复合公式则由其直接子公式的集合决定。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は論理式に関する再帰で、構成可能集合上でその論理式を充足する環境の集合 `Sat`{.Agda} を定義する。この集合は、適切な長さの全環境の集合から分出公理によって切り出される。論理式の十種の構成子のそれぞれについて `Sat`{.Agda} の所属条件を述べる。原子論理式と矛盾は直接扱い、複合論理式はその直接の部分式の集合によって定まる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は論理式に関する再帰で、構成可能集合上でその論理式を充足する環境の集合 `Sat`{.Agda} を定義する。この集合は、適切な長さの全環境の集合から分出公理によって切り出される。論理式の十種の構成子のそれぞれについて `Sat`{.Agda} の所属条件を述べる。原子論理式と矛盾は直接扱い、複合論理式はその直接の部分式の集合によって定まる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Satisfaction {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.Satisfaction {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
         ; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( #_ )
-open import V.Coding {ℓ} Ωr using ( pr )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
+open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate )

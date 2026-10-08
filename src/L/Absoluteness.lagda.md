@@ -12,19 +12,19 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter turns a formula about the cumulative hierarchy whose constants are all constructible into a formula over the constructible universe. For bounded formulas, `transferFo`{.Agda} shows that the two readings have the same truth value, using the relabelling of constants and the absoluteness of bounded formulas for a transitive class. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter turns a formula about the cumulative hierarchy whose constants are all constructible into a formula over the constructible universe. For bounded formulas, `transferFo`{.Agda} shows that the two readings have the same truth value, using the relabelling of constants and the absoluteness of bounded formulas for a transitive class. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把一个关于累积层级、且常元全为可构造集合的公式，转化为可构造宇宙上的公式。对有界公式，`transferFo`{.Agda} 表明两种读法取相同的真值；证明用到常元改名，以及有界公式对传递类的绝对性。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把一个关于累积层级、且常元全为可构造集合的公式，转化为可构造宇宙上的公式。对有界公式，`transferFo`{.Agda} 表明两种读法取相同的真值；证明用到常元改名，以及有界公式对传递类的绝对性。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、累積階層についての論理式で、定数がすべて構成可能なものを、構成可能宇宙上の論理式に移す。有界な論理式について、`transferFo`{.Agda} は二通りの読み方が同じ真理値をとることを示す。証明には定数の改名と、推移的クラスに対する有界な論理式の絶対性を用いる。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、累積階層についての論理式で、定数がすべて構成可能なものを、構成可能宇宙上の論理式に移す。有界な論理式について、`transferFo`{.Agda} は二通りの読み方が同じ真理値をとることを示す。証明には定数の改名と、推移的クラスに対する有界な論理式の絶対性を用いる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Absoluteness {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Absoluteness {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda

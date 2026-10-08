@@ -12,22 +12,23 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Impredicativity using ( ΩResizing )
+open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter writes `codesAt`{.Agda}, a bounded formula describing the closed domain of formula codes. Its shape half `shapeAt`{.Agda} says that every key in a candidate set has one of the ten constructor forms, its closure half `closeAt`{.Agda} says that the set contains the keys of the subformulas each constructor demands, and `Δ₀-codesAt`{.Agda} shows the whole formula is bounded. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes `codesAt`{.Agda}, a bounded formula describing the closed domain of formula codes. Its shape half `shapeAt`{.Agda} says that every key in a candidate set has one of the ten constructor forms, its closure half `closeAt`{.Agda} says that the set contains the keys of the subformulas each constructor demands, and `Δ₀-codesAt`{.Agda} shows the whole formula is bounded. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出 `codesAt`{.Agda}，这是一条描述封闭的公式码定义域的有界公式。其形状部分 `shapeAt`{.Agda} 说候选集中每个键都具有十种构造子形式之一，其封闭部分 `closeAt`{.Agda} 说该集合包含各构造子所要求的子公式的键，而 `Δ₀-codesAt`{.Agda} 证明整条公式是有界的。本章以宇宙层级 `ℓ`{.Agda} 和命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `codesAt`{.Agda}，这是一条描述封闭的公式码定义域的有界公式。其形状部分 `shapeAt`{.Agda} 说候选集中每个键都具有十种构造子形式之一，其封闭部分 `closeAt`{.Agda} 说该集合包含各构造子所要求的子公式的键，而 `Δ₀-codesAt`{.Agda} 证明整条公式是有界的。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、閉じた論理式符号の定義域を記述する有界な論理式 `codesAt`{.Agda} を書き下す。その形の部分 `shapeAt`{.Agda} は、候補集合のすべての鍵が十個の構成子の形のいずれかを持つことを述べ、閉包の部分 `closeAt`{.Agda} は、各構成子が要求する部分式の鍵を集合が含むことを述べる。`Δ₀-codesAt`{.Agda} は式全体が有界であることを示す。本章は宇宙レベル `ℓ`{.Agda} と命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、閉じた論理式符号の定義域を記述する有界な論理式 `codesAt`{.Agda} を書き下す。その形の部分 `shapeAt`{.Agda} は、候補集合のすべての鍵が十個の構成子の形のいずれかを持つことを述べ、閉包の部分 `closeAt`{.Agda} は、各構成子が要求する部分式の鍵を集合が含むことを述べる。`Δ₀-codesAt`{.Agda} は式全体が有界であることを示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeDomain {ℓ : Level} (Ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
+module L.Coding.CodeDomain {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈ )
@@ -35,7 +36,7 @@ open import FOL.LevyHierarchy using
   ( checkΔ₀; Δ₀ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Constructions {ℓ} Ωr using ( #_ )
+open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
 open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; appAt )
 open import L.Coding.Expressions {ℓ} Ωr using
