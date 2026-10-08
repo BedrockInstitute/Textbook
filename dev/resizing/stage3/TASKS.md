@@ -1,0 +1,229 @@
+# Remaining tasks of the categorical refactor (as of 2026-10-08)
+
+This is the working task list for `research/resizing`, kept so that work can
+resume in a new session. The current user request always takes precedence.
+The approved plan is in the owner's plan file. The decisions behind it are in
+`dev/resizing/open-problems.md`, `dev/resizing/concept-interfaces-2026-10-08.md`
+and the AGENTS.md rule "Account for every use of an assumption".
+
+## Standing constraints
+
+- **Git.**
+  - Make local commits only on `research/resizing`. Never push or deploy.
+  - Subagents never change Git state.
+  - Commit Outcrop before recording its pointer here.
+- **Agda.**
+  - Run at most 2 Agda processes on the machine (`pgrep -x agda`).
+  - Use `GHCRTS="-A64m -I0 -M8g"`. Do not raise the jobs or heap settings.
+  - Read Agda's own exit code.
+  - Consult `dev/cubical-agda-performance.md` and cite its rule IDs.
+- **Review.** `human_reviewed` changes only on the owner's explicit approval.
+- **Gates.** Never weaken gates or bypass hooks.
+- **Delegation.** Mechanical work goes to Sonnet subagents with full briefs. The coordinator verifies the results.
+- **Communication.** Talk with the owner in Chinese. Show the owner a mapping before any book-wide rename.
+- **Deletion guard.** In `rm`, guard both path components: `"${IF:?}/${b:?}"`.
+
+## 1. Origin refinement (current focus, started 2026-10-08)
+
+The owner is to choose the direction. Points raised by the coordinator:
+
+1. **Rename.** Change English "Ω♯-resizing" to "sheafified Ω-resizing" (4 places in Origin). This comes with item 4.
+2. **The two halves.** Name both halves of the assumption with term-refs: `null-resizing` and `omega-not-not-resizing`. Origin currently says "the two halves" without naming them.
+3. **Paragraph split.** Split the dense third preface paragraph in two:
+   - classical logic is found: null propositions, sheaves, V♯, and choice in L;
+   - the single assumption, why it is stated weakly, its two halves, and the ledger.
+4. **Ledger in the milestones.** Mention in Theorem 1's sentence that `V⊨ZF₀` needs no assumption. The theorem statements and code do not change.
+5. **Milestone lead sentence.** Theorem 0 uses only the null-resizing half. Reword "proved from Ω♯-resizing alone" to say "within", or annotate Theorem 0.
+
+These fixes outside Origin are also pending; apply them once the owner confirms:
+
+- `src/V/Model.lagda.md` zh opening has a typo：「添加并与幂集」should read「添加并集与幂集」.
+- The worktree `AGENTS.md` project paragraph is stale. It still says that L⊨ZFC needs `LEM (ℓ-suc ℓ)` and that Origin re-exports Theorems 0–4.
+
+## 2. Prose batches B22–B38 (paused by the owner, 2026-10-08)
+
+Launch only when the owner says so, because of usage limits.
+
+**Files.**
+- `batch-files.txt` lists the batches.
+- `batch-status.txt` records their status: B01–B21 are done; B22–B38 are pending.
+
+**Brief.** `brief-prose.md` is the standing brief. It already contains:
+- the relaxed fence-split rule (meaningful steps, as `site/STYLE-i18n.md` allows);
+- the owner-decided terminology.
+
+**Launch.** Run about 6 batches at a time as background agents with `model: sonnet`. Each launch prompt includes:
+- the brief path and the batch's file list;
+- "keep existing substantial prose";
+- no state-changing Git commands, with `git checkout` named explicitly;
+- no Agda;
+- scratch files go to the session scratchpad;
+- a grep for corrupted inline spans after any scripted generation;
+- one term across languages.
+
+**Per batch.**
+1. Read the report.
+2. Spot-check the prose.
+3. Write `reports/Bnn.md`, a summary covering exceptions, terms and code observations.
+4. Run `dev/resizing/stage3/batch-commit.sh Bnn "description"`. It checks code identity and lint-prose, then commits.
+
+**After all batches.** Repeat the cross-batch term-drift scan with `langscan.py` and `apply.py`, as done on 2026-10-08.
+
+## 3. Prose cleanup after the batches
+
+1. **Recompute the literary audit.** Run `scripts/gate/check-literary-exposition.py --json`.
+   - Many recorded "indivisible" fence-size exceptions came from batches written before the split rule was relaxed. Split them at meaningful steps: path-chain `∙` steps, record fields, clause groups, tuple conjuncts.
+   - Known cases:
+     - L.Hierarchy `tableBuild`;
+     - SatisfactionClauseSemantics (13);
+     - SatisfactionGraph (NN, numTags, nums-out, ν′);
+     - UniformSatisfaction;
+     - DefinablePowerSet;
+     - CanonicalNames (`accAtParam`, `nameOrder`);
+     - StageOrders (`toSWO`, `pullOrder`);
+     - CodeShape (6) and FormulaRecovery (5);
+     - B09 SlotClosure, SatisfactionBridge;
+     - B11 EnvironmentTower (13);
+     - B06 Environment (12).
+2. **Check inline Agda scope.** Run the Outcrop `inline-agda-scope` lint with fresh compiler evidence (after `make site`), then decide whether to make it an error.
+3. **Prelude optimization round.** The plan's Prelude round is done (2026-10-07). Re-run `dev/resizing/prelude_usage.py` only if usage changed.
+
+## 4. Book-wide rename (owner-approved; run after all prose batches)
+
+Do the steps in this order, so that the two renames of `Ω♯` do not collide:
+
+1. Rename the old `Ω♯` to `Ω♯⁺`.
+2. Rename `Ω₀` to `Ω♯`.
+
+Apply the rename to code, to inline code in prose, to the glossary, and to the `dev/` docs that are still current.
+
+**Types.**
+
+| Old | New |
+| --- | --- |
+| `hProp♯ ℓ₀ ℓ` | `Ω♯[ ℓ₀ ] ℓ` |
+| old `Ω♯ ℓ` (= `hProp♯ ℓ (ℓ-suc ℓ)`) | `Ω♯⁺ ℓ` |
+| `Ω₀ ℓ` (= `hProp♯ ℓ ℓ`) | `Ω♯ ℓ` |
+
+**Lemmas of the general family** (root `Ω♯[]`):
+
+| Old | New |
+| --- | --- |
+| `isSetHProp♯` | `isSetΩ♯[]` |
+| `isSheafHProp♯` | `isSheafΩ♯[]` |
+| `glueHProp♯` | `glueΩ♯[]` |
+| `glueHProp♯-β` | `glueΩ♯[]-β` |
+| `sepHProp♯` | `sepΩ♯[]` |
+
+The owner did not object to the `Ω♯[]` root (2026-10-08).
+
+**Equality lemmas** (owner, 2026-10-08: name a lemma by the type it is about):
+
+| Old | New |
+| --- | --- |
+| `Ω₀≡` | `Ω♯≡` (same level) |
+| `hProp♯≡` at ℓ+1 | `Ω♯⁺≡` |
+| `hProp♯≡` at a generic level | `Ω♯[]≡` |
+
+Sort the `hProp♯≡` sites in two passes:
+1. Rename every site to `Ω♯⁺≡`.
+2. Let the typechecker flag the same-level sites, then change those to `Ω♯≡`.
+
+**Other renames.**
+
+| Old | New |
+| --- | --- |
+| `↑₀` | `↑⁺` |
+| `Ω♯≃Ω₀` | `Ω♯⁺≃Ω♯` |
+| `sΩ₀` | `sΩ♯` |
+| `toΩ₀` | `toΩ♯` |
+| `fromΩ₀` | `fromΩ♯` |
+| `Bool♯≃Ω₀` | `Bool♯≃Ω♯` |
+| `Mem-two≃Ω₀` | `Mem-two≃Ω♯` |
+
+**Assumption names.**
+
+| Old | New |
+| --- | --- |
+| parameter `Ω₀r` | `Ω¬¬r` |
+| `Ω♯r→Ω₀r` | `Ω♯r→Ω¬¬r` |
+| `NR×Ω₀r→Ω♯r` | `NR×Ω¬¬r→Ω♯r` |
+| `Ω♯r↔NR×Ω₀r` | `Ω♯r↔NR×Ω¬¬r` |
+| `nullΩ₀r` | `nullΩ¬¬r` |
+| `WEM→Ω₀r` | `WEM→Ω¬¬r` |
+
+`ΩResizing♯`, `Ωr`, `Ω♯r`, `Ωr→Ω♯r`, `Ω♯r→NR` and `NR` keep their names. `ΩResizing♯ ℓ` becomes `Σ[ Ω ∶ Type ℓ ] (Ω♯⁺ ℓ ≃ Ω)`.
+
+**Glossary.** In the `sheaf-omega-resizing` entry, en becomes "sheafified Ω-resizing" (about 128 prose uses). zh and ja stay unchanged.
+
+**Collision check.** On 2026-10-08, none of the new names occurred in `src`. Repeat the check before executing.
+
+**Verification.** Run a full `make typecheck AGDA_JOBS=1`, all gates, `milestone-lint` and the tests. Then profile with `--profile=modules` to confirm that no module slowed down.
+
+## 5. Terminology follow-ups
+
+The glossary entries were settled on 2026-10-08; the evidence is in `reports/term-evidence-2026-10-08.md`. Remaining items:
+
+- **ja 前者.** It now renders predecessor and also means "the former". Re-read Base.SheafAccessibility and L.Mostowski sentences for ambiguity.
+- **ja closure vs closedness.** Some ja titles use 閉包 for closedness: L.Coding.Closure (body 閉包データ) and SubformulaClosure (部分式についての閉包). Consider 閉性 or 閉じている. Update `site/reading-catalog.json` together with the files.
+- **V.Model ledger tables.** They use bare 基础 / 基礎. Decide whether to write the full names.
+- **Undecided local names.**
+  - entry: zh 表项 in PinnedRecursion vs 条目 elsewhere;
+  - bundle: ja 束，which also means lattice, in L.Hierarchy;
+  - "numeral" in FOL.Coding (zh 数字，ja 数)：a different object;
+  - presentation: ja 表示 in FOL.Semantics;
+  - witness: ja 証拠 vs 証人 in FOL.LevyHierarchy and FOL.Absoluteness.
+- **Reader-term upgrades.** Decide which advisory entries become reader terms, with `id`, recaps, `introduced_in` and a `term-intro`. Candidates: accessibility, bisimulation, gluing, eliminator, singleton, ordered pair, realizer, trichotomy, predecessor, witness, closure, univalence; also `id` for presentation, numeral and arity.
+- **More candidate terms from the batch reports.**
+  - hereditarily finite set：遗传有限集 / 遺伝的有限集合；
+  - name：名字 / 名前；
+  - level of a limit member：层次 / 水準，which clashes with universe level;
+  - tally 清单，mask 掩码 / マスク，binder 约束子 / 束縛子，order data, step order.
+
+## 6. Code observations from the batch reports
+
+These are for the concept-interface round, not urgent. None is a correctness problem; all are unused or duplicated items.
+
+- `NumeralBound.BoundOver` has an unused `ordλ`.
+- `Quantification` has an unused alias `E`.
+- `CodeShape.Peel` defines `UnSame`, which nothing uses.
+- `payN` has an unreachable fallback.
+- PinnedRecursion: the helper `at` takes an unused `refl` argument, and `Connectives` is opened but unused.
+- SatisfactionClauseSemantics has an unused alias `E`.
+- `tableBuild` takes an equation that its only caller fills with `refl`.
+- `IsLevelₚ` is unused, and so is the module `WP` in `accByLevel`.
+- `StepAt` is defined both in `OrderTable.Described` and in `NameComparison`.
+- `codeOrder-fill` and `codeOrder-rep` each recompute `qz`.
+- `isProp∈` duplicates `isProp∈ᵗ`.
+- `record ZFLift` takes `zf₀` and never uses it.
+- `Answers`, `Below` and `Below′` each have different meanings in different chapters.
+- The catalog title of PinnedRecursion differs from its H1.
+
+## 7. The assumption ledger for L (not required in this round)
+
+- L modules take `Ωr : ΩResizing♯ ℓ` uniformly.
+- A ledger for `L ⊨ ZFC` and `L ⊨ GCH` would need these, following V.Model:
+  - a weak record;
+  - a lift record;
+  - an `assemble` step.
+- It would also require auditing which L modules really consume `Ωr`. For example, the Recursion and NumeralBound modules only inherit `Ωr` through imports.
+
+## 8. Website part of the stage-3 full gates
+
+Do these after the prose and the renames:
+
+1. `make check` and `make milestone-lint`.
+2. `make site`, then `.venv/bin/python -m outcrop check-links <output>`.
+3. Validate the search targets.
+4. Run the browser fixtures from `scripts/tests/serve-boilerplate-regression.py` sequentially against the fresh runtime.
+5. Do real browser checks of Origin and the batch-1 chapters: desktop and narrow widths, both themes, language switch, term hovers, definition modal.
+6. State the coverage limits honestly: narrow Chrome is not iPhone Safari.
+
+## 9. Wrap-up
+
+- Update the README numbers: code lines, cold build time, peak RSS and dependency statistics. Also update the Groundwork summary and the charter's final text in all three languages.
+- Update the memory notes, and write the final report to the owner in Chinese. It should include:
+  - the incidents (the B09 agent ran `git checkout` on its own file);
+  - the indivisible exceptions;
+  - the term decisions.
+- Stage 4, merging into `main`, needs separate authorization. Rehearse it in a temporary checkout first.
