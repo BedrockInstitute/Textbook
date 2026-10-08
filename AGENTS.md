@@ -196,17 +196,23 @@ unsolved metas or holes into work reported as complete. Keep every metatheoretic
 assumption (`LEM` on `main`; only `ΩResizing` in `research/resizing` code) an
 explicit module parameter, never an ambient axiom.
 
-Prove every set-theoretic goal in tiers (owner decision, 2026-10-08):
+Account for every use of an assumption (owner decision, 2026-10-08):
 
-1. First, as a main theorem of its own, prove the strongest weak theory that
-   holds with no resizing assumption at all.
-2. Then prove a lifting theorem: adding the resizing assumption upgrades that
-   result to the full theory.
+1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
+2. **One assumption.** It is stated as weakly as the construction allows: `ΩResizing♯`, "the sheaf truth-value object is small". The equivalent decompositions, such as `NR × isEssSmall Ω₀`, are theorems in the book.
+3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
+   - none;
+   - Ω¬¬-resizing;
+   - null resizing.
 
-- Milestones and Origin state the full results; the tiers are internal.
-- A module that does not need resizing does not take it as a parameter.
-- This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development,
-  the geology goals and every future target.
+   The ledger is proved in code:
+   - a weak model record holds the assumption-free axioms;
+   - a lift record holds the rest;
+   - an `assemble` step joins them, so the full theorem is the record join.
+
+- Milestones and Origin state the full results.
+- A module that needs no assumption takes no assumption parameter.
+- This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development, the geology goals and every future target.
 
 A prose-only edit preserves the concatenated Agda code lines, including
 indentation. Split fences only at valid boundaries. A specifically authorized
