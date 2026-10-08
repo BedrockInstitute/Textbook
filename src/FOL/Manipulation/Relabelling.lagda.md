@@ -52,17 +52,17 @@ The action under study is written `mapTm f` on terms and `mapFo f` on formulas: 
 <!--/-->
 
 <!--en-->
-On the semantic side, a structure `𝒮` with carrier `S` reads a formula over `K` through an interpretation `ι : K → S`, yielding a satisfaction relation `_⊨_` and term evaluation `⟦_⟧`. The two readings to be compared therefore share the same syntax but differ in interpretation, and the proofs below keep them apart by carrying both side by side.
+On the semantic side, a structure `𝒮` with carrier `S`, together with a truth-value object for its truth values, reads a formula over `K` through an interpretation `ι : K → S`, yielding a satisfaction relation `_⊨_` and term evaluation `⟦_⟧`. The two readings to be compared therefore share the same syntax but differ in interpretation, and the proofs below keep them apart by carrying both side by side.
 <!--zh-->
-在语义一侧，带载体 `S` 的结构 `𝒮` 经解释 `ι : K → S` 来读 `K` 上的公式，得到满足关系 `_⊨_` 与词项求值 `⟦_⟧`。因此待比较的两种读法共享同一语法，差别只在解释；下面的证明让二者并排出现，以保持区分。
+在语义一侧，带载体 `S` 的结构 `𝒮` 连同其真值所用的真值对象，经解释 `ι : K → S` 来读 `K` 上的公式，得到满足关系 `_⊨_` 与词项求值 `⟦_⟧`。因此待比较的两种读法共享同一语法，差别只在解释；下面的证明让二者并排出现，以保持区分。
 <!--ja-->
-意味論の側では、台 `S` を持つ構造 `𝒮` が解釈 `ι : K → S` を通して `K` 上の論理式を読み、充足関係 `_⊨_` と項の評価 `⟦_⟧` を与える。したがって比較すべき二つの読み方は同じ構文を共有し、解釈だけが異なる。以下の証明では、両者を並行して扱いながら区別を保つ。
+意味論の側では、台 `S` を持つ構造 `𝒮` が、その真理値のための真理値対象とともに、解釈 `ι : K → S` を通して `K` 上の論理式を読み、充足関係 `_⊨_` と項の評価 `⟦_⟧` を与える。したがって比較すべき二つの読み方は同じ構文を共有し、解釈だけが異なる。以下の証明では、両者を並行して扱いながら区別を保つ。
 <!--/-->
 
 <!--en-->
 ## Meaning level
 
-Renaming constants is a purely syntactic operation, so one must check that it does not disturb meaning. The precise statement is a commutation: for any map of constant domains `f : K → K'` and any interpretation `ι : K' → S` of the target domain, evaluating a relabelled formula under `ι` gives the same proposition as evaluating the original formula under the composite interpretation `ι ∘ f`. The proof runs by structural induction, with the base case supplied by term evaluation and the congruence lemmas of the proposition universe doing the rest.
+Renaming constants is a purely syntactic operation, so one must check that it does not disturb meaning. The precise statement is a commutation: for any map of constant domains `f : K → K'` and any interpretation `ι : K' → S` of the target domain, evaluating a relabelled formula under `ι` gives the same proposition as evaluating the original formula under the composite interpretation `ι ∘ f`. The proof runs by structural induction, with the base case supplied by term evaluation and the congruence of the logical operations doing the rest.
 <!--zh-->
 ## 含义层
 
@@ -74,11 +74,11 @@ Renaming constants is a purely syntactic operation, so one must check that it do
 <!--/-->
 
 <!--en-->
-Fix a proposition-valued ZF structure `𝒮` with domain `S`, a relabelling `f : K → K'`, and an interpretation `ι : K' → S` of the target domain. The composite `ι ∘ f` is an equally good interpretation of the source domain, so we have two readings of the same formulas: the renamed formula under `ι`, and the original under `ι ∘ f`. The commutation problem is whether these readings give equal propositions.
+Fix a ZF structure `𝒮` with domain `S` whose truth values are the null propositions `Ω♯ ℓ`{.Agda}, read through the truth-value object `sheafTruth _`{.Agda}, a relabelling `f : K → K'`, and an interpretation `ι : K' → S` of the target domain. The composite `ι ∘ f` is an equally good interpretation of the source domain, so we have two readings of the same formulas: the renamed formula under `ι`, and the original under `ι ∘ f`. The commutation problem is whether these readings give equal propositions.
 <!--zh-->
-固定一个论域为 `S` 的命题值 ZF 结构 `𝒮`、一个改名 `f : K → K'`，以及目标域的解释 `ι : K' → S`。复合 `ι ∘ f` 同样是源域的一个合格解释，于是同一批公式有了两种读法：改名后的公式在 `ι` 下，原公式在 `ι ∘ f` 下。交换问题就是问这两种读法是否给出相等的命题。
+固定一个论域为 `S`、真值取自零化命题 `Ω♯ ℓ`{.Agda} 并经真值对象 `sheafTruth _`{.Agda} 来读的 ZF 结构 `𝒮`、一个改名 `f : K → K'`，以及目标域的解释 `ι : K' → S`。复合 `ι ∘ f` 同样是源域的一个合格解释，于是同一批公式有了两种读法：改名后的公式在 `ι` 下，原公式在 `ι ∘ f` 下。交换问题就是问这两种读法是否给出相等的命题。
 <!--ja-->
-台 `S` をもつ命題値の ZF 構造 `𝒮`、改名 `f : K → K'`、そして対象域の解釈 `ι : K' → S` を固定する。合成 `ι ∘ f` は源の域の正当な解釈でもあるので、同じ論理式に二つの読み方が得られる。改名後の論理式を `ι` の下で読むか、元の論理式を `ι ∘ f` の下で読むかである。可換の問題とは、この二つの読み方が等しい命題を与えるかを問うことである。
+台 `S` をもち、真理値が零化命題 `Ω♯ ℓ`{.Agda} であって真理値対象 `sheafTruth _`{.Agda} を通して読まれる ZF 構造 `𝒮`、改名 `f : K → K'`、そして対象域の解釈 `ι : K' → S` を固定する。合成 `ι ∘ f` は源の域の正当な解釈でもあるので、同じ論理式に二つの読み方が得られる。改名後の論理式を `ι` の下で読むか、元の論理式を `ι ∘ f` の下で読むかである。可換の問題とは、この二つの読み方が等しい命題を与えるかを問うことである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -121,11 +121,11 @@ The atomic case already shows why the two readings must agree. Consider the form
 ```
 
 <!--en-->
-The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as paths in the proposition universe: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`. For the atomic case `t ∈̇ u`, the two term paths from `⟦⟧-map` are fed into the membership relation by `cong₂ _∈ˢ_`, producing the path between the two readings of the statement. Equality atoms work identically through `≈ˢ`.
+The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as paths in `Ω♯ ℓ`{.Agda}: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`. For the atomic case `t ∈̇ u`, the two term paths from `⟦⟧-map` are fed into the membership relation by `cong₂ _∈ˢ_`, producing the path between the two readings of the statement. Equality atoms work identically through `≈ˢ`.
 <!--zh-->
-满足引理 `⊨-map` 把这一一致从词项提升到公式，得到命题之间的路径：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`。对原子情形 `t ∈̇ u`，来自 `⟦⟧-map` 的两条词项路径经 `cong₂ _∈ˢ_` 送入成员关系，产生该命题两种读法之间的路径。等号原子经 `≈ˢ` 完全同样地处理。
+满足引理 `⊨-map` 把这一一致从词项提升到公式，得到 `Ω♯ ℓ`{.Agda} 中的路径：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`。对原子情形 `t ∈̇ u`，来自 `⟦⟧-map` 的两条词项路径经 `cong₂ _∈ˢ_` 送入成员关系，产生该命题两种读法之间的路径。等号原子经 `≈ˢ` 完全同样地处理。
 <!--ja-->
-充足の補題 `⊨-map` はこの一致を項から論理式へ持ち上げ、命題の間の経路 `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)` を与える。原子論理式 `t ∈̇ u` の場合は、`⟦⟧-map` からの二つの項の経路を `cong₂ _∈ˢ_` によって所属関係に入れ、この主張の二つの読み方の間の経路を作る。等号の原子も `≈ˢ` を通じてまったく同様に扱われる。
+充足の補題 `⊨-map` はこの一致を項から論理式へ持ち上げ、`Ω♯ ℓ`{.Agda} の中の経路 `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)` を与える。原子論理式 `t ∈̇ u` の場合は、`⟦⟧-map` からの二つの項の経路を `cong₂ _∈ˢ_` によって所属関係に入れ、この主張の二つの読み方の間の経路を作る。等号の原子も `≈ˢ` を通じてまったく同様に扱われる。
 <!--/-->
 
 ```agda
@@ -138,11 +138,11 @@ The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as
 ```
 
 <!--en-->
-The propositional connectives are handled by congruence as well, because the structure interprets them by the corresponding logical operations: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `∧`, and similarly for disjunction and implication. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
+The propositional connectives are handled by congruence as well, because the truth-value object interprets them by the corresponding connectives of `Ω♯ ℓ`{.Agda}: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `_∧̃_`{.Agda}, and similarly for disjunction through `_∨̃_`{.Agda} and implication through `_⇒̃_`{.Agda}. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
 <!--zh-->
-命题联结词同样由同余处理，因为结构用相应的逻辑运算来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `∧` 合成 `φ ∧̇ ψ` 的一条路径；析取与蕴涵同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
+命题联结词同样由同余处理，因为真值对象用 `Ω♯ ℓ`{.Agda} 中相应的联结词来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `_∧̃_`{.Agda} 合成 `φ ∧̇ ψ` 的一条路径；析取经 `_∨̃_`{.Agda}、蕴涵经 `_⇒̃_`{.Agda} 同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
 <!--ja-->
-命題結合子も同様に合同で処理される。構造はこれらを対応する論理演算で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`∧` を通して `φ ∧̇ ψ` の経路に合成され、選言や含意も同様である。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
+命題結合子も同様に合同で処理される。真理値対象がこれらを `Ω♯ ℓ`{.Agda} の対応する結合子で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`_∧̃_`{.Agda} を通して `φ ∧̇ ψ` の経路に合成され、選言は `_∨̃_`{.Agda}、含意は `_⇒̃_`{.Agda} を通して同様に扱われる。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
 <!--/-->
 
 ```agda
@@ -153,11 +153,11 @@ The propositional connectives are handled by congruence as well, because the str
 ```
 
 <!--en-->
-Quantifiers add one element `x` at the front of the environment. For an unbounded quantifier, the induction hypothesis gives a path for every `x : S`; function extensionality combines these pointwise paths, and `cong` transports the corresponding existential or universal quantification.
+Quantifiers add one element `x` at the front of the environment. For an unbounded quantifier, the induction hypothesis gives a path for every `x : S`; function extensionality combines these pointwise paths, and `cong` transports the corresponding sheaf existential or universal quantification, `∃̃[ x ∶ S ] P x`{.Agda} or `∀̃[ x ∶ S ] P x`{.Agda}.
 <!--zh-->
-量词会把一个元素 `x` 加到环境的最前端。对无界量词，归纳假设对每个 `x : S` 给出一条路径；函数外延性把这些逐点路径合成一条函数路径，`cong` 再将存在量化或全称量化沿它搬运。
+量词会把一个元素 `x` 加到环境的最前端。对无界量词，归纳假设对每个 `x : S` 给出一条路径；函数外延性把这些逐点路径合成一条函数路径，`cong` 再将层化存在量化 `∃̃[ x ∶ S ] P x`{.Agda} 或全称量化 `∀̃[ x ∶ S ] P x`{.Agda} 沿它搬运。
 <!--ja-->
-量化子は、環境の先頭に一つの要素 `x` を加える。非有界量化子では、帰納法の仮定がすべての `x : S` に対して経路を与える。関数外延性がそれらの各点での経路を関数の経路にまとめ、`cong` がそれに沿って存在量化または全称量化を移す。
+量化子は、環境の先頭に一つの要素 `x` を加える。非有界量化子では、帰納法の仮定がすべての `x : S` に対して経路を与える。関数外延性がそれらの各点での経路を関数の経路にまとめ、`cong` がそれに沿って層化存在量化 `∃̃[ x ∶ S ] P x`{.Agda} または全称量化 `∀̃[ x ∶ S ] P x`{.Agda} を移す。
 <!--/-->
 
 ```agda

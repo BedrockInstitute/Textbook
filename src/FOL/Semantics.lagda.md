@@ -17,11 +17,11 @@ open import FOL.Hyperdoctrine using ( TruthValues; Hyperdoctrine; wkₜ )
 ```
 
 <!--en-->
-Fix a proposition-valued structure `𝒮 : ZFStructureₕ ℓ`{.Agda}. Its carrier supplies the objects under discussion, and its two relations interpret equality and membership.
+Fix a structure `𝒮 : ZFStructure ℓ Ω`{.Agda}, whose relations take values in a type `Ω`{.Agda}, and a [truth-value object]{.term-ref #truth-value-object} `𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT`{.Agda} over its carrier. The carrier supplies the objects under discussion, its two relations interpret equality and membership, and `𝒯`{.Agda} supplies the connectives and quantifiers that combine truth values.
 <!--zh-->
-固定命题值结构 `𝒮 : ZFStructureₕ ℓ`{.Agda}。以它的载体元素为讨论对象，以它的两个关系解释相等和成员关系。
+固定结构 `𝒮 : ZFStructure ℓ Ω`{.Agda}，它的关系取值于类型 `Ω`{.Agda}；再在其载体上固定[真值对象]{.term-ref #truth-value-object} `𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT`{.Agda}。以载体元素为讨论对象，以结构的两个关系解释相等和成员关系，以 `𝒯`{.Agda} 提供组合真值的联结词与量词。
 <!--ja-->
-命題値構造 `𝒮 : ZFStructureₕ ℓ`{.Agda} を固定する。その台の要素を議論の対象とし、二つの関係で等号と所属を解釈する。
+構造 `𝒮 : ZFStructure ℓ Ω`{.Agda} を固定する。その関係は型 `Ω`{.Agda} に値をとる。さらに、その台の上の[真理値対象]{.term-ref #truth-value-object} `𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT`{.Agda} を固定する。台の要素を議論の対象とし、二つの関係で等号と所属を解釈し、`𝒯`{.Agda} が真理値を組み合わせる結合子と量化子を与える。
 <!--/-->
 
 ```agda
@@ -37,17 +37,17 @@ open import FOL.Syntax using
 ```
 
 <!--en-->
-We now have both a language for writing claims and a structure in which to read them. This chapter connects the two: first we specify which objects the names and numbered positions refer to, then interpret each formula as a proposition about those objects. Giving a claim this meaning is different from deciding whether it holds; the final section explains what excluded middle adds.
+We now have both a language for writing claims and a structure in which to read them. This chapter connects the two: first we specify which objects the names and numbered positions refer to, then interpret each formula as a truth value about those objects. Giving a claim this meaning is different from deciding whether it holds, and the interpretation uses no excluded middle. We then check that it agrees with the interpretation in the semantic hyperdoctrine of the previous chapter.
 
-Open the fixed structure to use its carrier `S`{.Agda} and relations `≈ˢ`{.Agda} and `∈ˢ`{.Agda} directly. No set-theoretic axioms are assumed.
+Open the fixed structure to use its carrier `S`{.Agda} and relations `≈ˢ`{.Agda} and `∈ˢ`{.Agda} directly. The truth-value object is used under the name `T`{.Agda}, because its operations share their names with the Prelude's. No set-theoretic axioms are assumed.
 <!--zh-->
-我们已经有了写出陈述的语言，也有了解释这些陈述所需的结构。本章把二者接起来：先指定名字和带编号的位置各自指向什么对象，再把每条公式解释成关于这些对象的命题。赋予陈述含义，与判定它是否成立，是不同的两步；最后一节再说明排中律在判定中起什么作用。
+我们已经有了写出陈述的语言，也有了解释这些陈述所需的结构。本章把二者接起来：先指定名字和带编号的位置各自指向什么对象，再把每条公式解释成关于这些对象的真值。赋予陈述含义，与判定它是否成立，是不同的两步，这里的解释也不用排中律。随后我们验证，这一解释与上一章的语义语境谓词预层所给的解释一致。
 
-打开已固定的结构，便可直接使用载体 `S`{.Agda}，以及关系 `≈ˢ`{.Agda} 和 `∈ˢ`{.Agda}。这里不假设任何集合论公理。
+打开已固定的结构，便可直接使用载体 `S`{.Agda}，以及关系 `≈ˢ`{.Agda} 和 `∈ˢ`{.Agda}。真值对象以名字 `T`{.Agda} 使用，因为它的运算与基础词汇中的运算同名。这里不假设任何集合论公理。
 <!--ja-->
-主張を書くための言語と、それを解釈するための構造がそろった。本章では両者を結び付ける。まず名前や番号付きの位置がどの対象を指すかを定め、次に各論理式を、それらの対象についての命題として解釈する。主張に意味を与えることと、その主張が成り立つかを判定することは別である。最後の節で、判定に排中律がどう使われるかを説明する。
+主張を書くための言語と、それを解釈するための構造がそろった。本章では両者を結び付ける。まず名前や番号付きの位置がどの対象を指すかを定め、次に各論理式を、それらの対象についての真理値として解釈する。主張に意味を与えることと、その主張が成り立つかを判定することは別であり、この解釈に排中律は使わない。その後、この解釈が前章の意味論的なハイパードクトリンによる解釈と一致することを確かめる。
 
-固定した構造を開き、台 `S`{.Agda} と関係 `≈ˢ`{.Agda}、`∈ˢ`{.Agda} を直接使えるようにする。集合論の公理は仮定しない。
+固定した構造を開き、台 `S`{.Agda} と関係 `≈ˢ`{.Agda}、`∈ˢ`{.Agda} を直接使えるようにする。真理値対象は名前 `T`{.Agda} のもとで使う。その演算は基礎語彙の演算と同じ名前だからである。集合論の公理は仮定しない。
 <!--/-->
 
 ```agda
@@ -122,19 +122,19 @@ The common index `n`{.Agda} requires the environment to have exactly the length 
 
 ### [Satisfaction]{.term-intro #formula-satisfaction}
 
-**Definition** (`_⊨_`{.Agda}) The satisfaction relation assigns to `γ : Vec S n`{.Agda} and `φ : Formula K n`{.Agda} a proposition `γ ⊨ φ : hProp ℓ`{.Agda}. We read it as `γ`{.Agda} satisfies `φ`{.Agda}; an element of `⟨ γ ⊨ φ ⟩`{.Agda} is a proof that the formula holds under that assignment. Define this proposition recursively on the formula as follows.
+**Definition** (`_⊨_`{.Agda}) The satisfaction relation assigns to `γ : Vec S n`{.Agda} and `φ : Formula K n`{.Agda} a truth value `γ ⊨ φ : Ω`{.Agda}. We read it as `γ`{.Agda} satisfies `φ`{.Agda}; an element of `T.⟨ γ ⊨ φ ⟩`{.Agda} is a proof that the formula holds under that assignment. Define this truth value recursively on the formula as follows.
 <!--zh-->
 共同的下标 `n`{.Agda} 要求环境长度恰好与词项所需的语境长度一致。若常元域就是载体本身，可以取 `ι = id`{.Agda}，让每个元素以自身为名字；若常元域为空，就不可能出现常元情形，但变元仍从环境取值。这两种选择都与语境长度无关。
 
 ### [满足关系]{.term-intro #formula-satisfaction}
 
-**定义** (`_⊨_`{.Agda}) 满足关系将环境 `γ : Vec S n`{.Agda} 与公式 `φ : Formula K n`{.Agda} 映到命题 `γ ⊨ φ : hProp ℓ`{.Agda}，读作「`γ`{.Agda} 满足 `φ`{.Agda}」。`⟨ γ ⊨ φ ⟩`{.Agda} 的元素就是该公式在此取值下成立的证明。按公式的构造方式递归定义这个命题如下。
+**定义** (`_⊨_`{.Agda}) 满足关系将环境 `γ : Vec S n`{.Agda} 与公式 `φ : Formula K n`{.Agda} 映到真值 `γ ⊨ φ : Ω`{.Agda}，读作「`γ`{.Agda} 满足 `φ`{.Agda}」。`T.⟨ γ ⊨ φ ⟩`{.Agda} 的元素就是该公式在此取值下成立的证明。按公式的构造方式递归定义这个真值如下。
 <!--ja-->
 共通の添字 `n`{.Agda} により、環境の長さは項が必要とする文脈の長さと一致する。定数域を台そのものに取れば、`ι = id`{.Agda} として各要素を自分自身の名前にできる。定数域が空なら定数の場合は生じないが、変数の値は引き続き環境から得る。どちらの選択も文脈の長さとは独立である。
 
 ### [充足関係]{.term-intro #formula-satisfaction}
 
-**定義** (`_⊨_`{.Agda}) 充足関係は、環境 `γ : Vec S n`{.Agda} と論理式 `φ : Formula K n`{.Agda} に命題 `γ ⊨ φ : hProp ℓ`{.Agda} を対応させる。「`γ`{.Agda} は `φ`{.Agda} を満たす」と読み、`⟨ γ ⊨ φ ⟩`{.Agda} の要素は、その割当のもとで式が成り立つことの証明である。この命題を、論理式の構成に沿って次のように再帰的に定める。
+**定義** (`_⊨_`{.Agda}) 充足関係は、環境 `γ : Vec S n`{.Agda} と論理式 `φ : Formula K n`{.Agda} に真理値 `γ ⊨ φ : Ω`{.Agda} を対応させる。「`γ`{.Agda} は `φ`{.Agda} を満たす」と読み、`T.⟨ γ ⊨ φ ⟩`{.Agda} の要素は、その割当のもとで式が成り立つことの証明である。この真理値を、論理式の構成に沿って次のように再帰的に定める。
 <!--/-->
 
 ```agda
@@ -156,11 +156,11 @@ For an atomic formula, evaluate the two terms and apply the corresponding relati
 ```
 
 <!--en-->
-For conjunction, disjunction and implication, interpret the two subformulas in the same environment, then combine the resulting propositions with the corresponding operation from the Prelude.
+For conjunction, disjunction and implication, interpret the two subformulas in the same environment, then combine the resulting truth values with the corresponding operation of `T`{.Agda}.
 <!--zh-->
-对于合取、析取和蕴涵，在同一环境下解释两个子公式，再用《基础词汇》中相应的命题运算组合所得结果。
+对于合取、析取和蕴涵，在同一环境下解释两个子公式，再用 `T`{.Agda} 中相应的运算组合所得真值。
 <!--ja-->
-連言・選言・含意では、二つの部分式を同じ環境で解釈し、得られた命題を「基礎語彙」の対応する演算で組み合わせる。
+連言・選言・含意では、二つの部分式を同じ環境で解釈し、得られた真理値を `T`{.Agda} の対応する演算で組み合わせる。
 <!--/-->
 
 ```agda
@@ -170,11 +170,11 @@ For conjunction, disjunction and implication, interpret the two subformulas in t
 ```
 
 <!--en-->
-Falsity always yields `⊥`{.Agda}. An unbounded quantifier ranges over `x : S`{.Agda} and interprets its body in `x ∷ γ`{.Agda}, with the new value at the front. The existential asks that such a value merely exist; the universal requires the body to hold for every value.
+Falsity always yields `T.⊥`{.Agda}. An unbounded quantifier ranges over `x : S`{.Agda} and interprets its body in `x ∷ γ`{.Agda}, with the new value at the front; the quantifiers of `T`{.Agda} then act on the resulting family of truth values over `S`{.Agda}. The existential holds when some value makes the body hold, without singling out which; the universal requires the body to hold for every value.
 <!--zh-->
-假始终解释为 `⊥`{.Agda}。无界量词遍历 `x : S`{.Agda}，把当前的值加到环境最前面，在 `x ∷ γ`{.Agda} 下解释公式体。存在量词断言这样的取值仅仅存在；全称量词要求每个取值都使公式体成立。
+假始终解释为 `T.⊥`{.Agda}。无界量词遍历 `x : S`{.Agda}，把当前的值加到环境最前面，在 `x ∷ γ`{.Agda} 下解释公式体，再由 `T`{.Agda} 的量词作用于所得的 `S`{.Agda} 上的真值族。存在量词断言某个取值使公式体成立，但不指明是哪一个；全称量词要求每个取值都使公式体成立。
 <!--ja-->
-偽は常に `⊥`{.Agda} と解釈する。非有界量化子では `x : S`{.Agda} を動かし、その値を先頭に加えた `x ∷ γ`{.Agda} のもとで本体を解釈する。存在量化子はそのような値が単に存在することを述べ、全称量化子はどの値でも本体が成り立つことを求める。
+偽は常に `T.⊥`{.Agda} と解釈する。非有界量化子では `x : S`{.Agda} を動かし、その値を先頭に加えた `x ∷ γ`{.Agda} のもとで本体を解釈し、得られた `S`{.Agda} 上の真理値の族に `T`{.Agda} の量化子を適用する。存在量化子は、どの値かを特定せずに、ある値で本体が成り立つことを述べ、全称量化子はどの値でも本体が成り立つことを求める。
 <!--/-->
 
 ```agda
@@ -199,19 +199,19 @@ For bounded quantifiers, evaluate the bound `t`{.Agda} in the original environme
 </details>
 
 <!--en-->
-These clauses give every formula a meaning without deciding its truth. The equality clause uses the supplied relation `≈ˢ`{.Agda}, not necessarily Agda path equality. Disjunction and existential quantification use propositional truncation, so their proofs do not in general provide a branch or a witness that can be extracted as data. None of these clauses requires excluded middle.
+These clauses give every formula a meaning without deciding its truth. The equality clause uses the supplied relation `≈ˢ`{.Agda}, not necessarily Agda path equality. Disjunction and existential quantification are those of `T`{.Agda}, which eliminate only into truth values (`T.∨-elim`{.Agda}, `T.∃-elim`{.Agda}); for the host propositions they are propositional truncations. Their proofs therefore do not in general provide a branch or a witness that can be extracted as data. None of these clauses requires excluded middle.
 
 ### Reading a quantified formula
 
 The extra position in a quantifier's body now receives a value. Take the outer environment `γ = a ∷ []`{.Agda}. Prepending `x`{.Agda} produces `x ∷ a ∷ []`{.Agda}: the old value is preserved, while its index shifts. The figure shows the same position convention as in the object-language chapter, now with actual values supplied by an environment.
 <!--zh-->
-这些子句为每条公式赋予含义，并没有判定它的真假。相等子句采用给定的关系 `≈ˢ`{.Agda}，不一定是 Agda 的路径相等。析取与存在量化使用命题截断，因此一般不能从它们的证明中取出具体的分支或见证作为数据。以上定义都不需要排中律。
+这些子句为每条公式赋予含义，并没有判定它的真假。相等子句采用给定的关系 `≈ˢ`{.Agda}，不一定是 Agda 的路径相等。析取与存在量化取 `T`{.Agda} 中的运算，它们只消去到真值中 (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})；对宿主的命题而言，它们就是命题截断。因此一般不能从它们的证明中取出具体的分支或见证作为数据。以上定义都不需要排中律。
 
 ### 读懂量化公式
 
 量词在公式体中增加的位置，现在有了取值。以外层环境 `γ = a ∷ []`{.Agda} 为例，在最前面加入 `x`{.Agda} 后，得到 `x ∷ a ∷ []`{.Agda}：原来的值保留不变，只是编号向后挪了一位。下图沿用《对象语言》的位置约定，但这次由环境实际提供各处的值。
 <!--ja-->
-これらの節は各論理式に意味を与えるが、その真偽を判定するわけではない。等号の節が使うのは与えられた関係 `≈ˢ`{.Agda} であり、Agda のパスによる等しさとは限らない。選言と存在量化は命題的切り詰めを使うため、その証明から分岐や証人をデータとして取り出せるとは一般にはいえない。ここまでの定義に排中律は要らない。
+これらの節は各論理式に意味を与えるが、その真偽を判定するわけではない。等号の節が使うのは与えられた関係 `≈ˢ`{.Agda} であり、Agda のパスによる等しさとは限らない。選言と存在量化は `T`{.Agda} の演算であり、真理値へのみ除去される (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})。ホストの命題では命題的切り詰めである。そのため、その証明から分岐や証人をデータとして取り出せるとは一般にはいえない。ここまでの定義に排中律は要らない。
 
 ### 量化された論理式を読む
 
@@ -271,23 +271,17 @@ For a bounded quantifier, the bound still refers to the old environment. In `∀
 <!--/-->
 
 <!--en-->
-## Predicates presented by formulas
+## Agreement with the hyperdoctrine
 
-So far we have started with a formula and obtained a proposition. We can also start with a given predicate `predicate : A → hProp ℓ`{.Agda} and supply a formula presentation for it. Here `A`{.Agda} indexes the cases under consideration; it need not be the carrier. One formula is kept fixed, while an environment is supplied for each `a : A`{.Agda}.
-
-**Definition** (`FormulaPredicate`{.Agda}) Given `A`{.Agda}, `K`{.Agda}, `ι`{.Agda} and `predicate`{.Agda}, a formula presentation consists of an arity, a formula of that arity, an environment for each index, and a proof that its meaning equals the given predicate at every index. The constructor is `presented`{.Agda}.
+The structure and the truth-value object also determine the semantic hyperdoctrine of the previous chapter. There a formula with `n`{.Agda} variables is interpreted by `⟦_⟧`{.Agda} as a function from environments, which are functions `Fin n → S`{.Agda}, to `Ω`{.Agda}. Satisfaction above reads the same formula in a vector instead. The two readings must give the same truth value, and the submodule `Agree`{.Agda} proves this for a constant interpretation `ι`{.Agda}.
 <!--zh-->
-## 由公式呈现的谓词
+## 与语境谓词预层的一致性
 
-到这里，我们都是从公式出发，得到它所表达的命题。反过来，也可以先给定谓词 `predicate : A → hProp ℓ`{.Agda}，再提供它的一份公式呈现。这里的 `A`{.Agda} 为要讨论的各个情形提供指标，不必就是载体。我们固定同一条公式，为每个 `a : A`{.Agda} 提供相应的环境。
-
-**定义** (`FormulaPredicate`{.Agda}) 给定 `A`{.Agda}、`K`{.Agda}、`ι`{.Agda} 与 `predicate`{.Agda}。它的一份公式呈现由以下数据组成：元数、该元数上的公式、每个指标对应的环境，以及公式的含义逐点等于给定谓词的证明。构造子记作 `presented`{.Agda}。
+结构与真值对象同样确定上一章的语义语境谓词预层。在那里，含 `n`{.Agda} 个变元的公式由 `⟦_⟧`{.Agda} 解释为从环境 (即函数 `Fin n → S`{.Agda}) 到 `Ω`{.Agda} 的函数。上文的满足关系则在向量中读取同一条公式。两种读法应当给出同一个真值，子模块 `Agree`{.Agda} 就对常元解释 `ι`{.Agda} 证明了这一点。
 <!--ja-->
-## 論理式によって表示される述語
+## ハイパードクトリンとの一致
 
-ここまでは論理式から出発し、それが表す命題を求めてきた。逆に、述語 `predicate : A → hProp ℓ`{.Agda} を先に与え、その論理式による表示を用意することもできる。`A`{.Agda} は考察する場合の添字の型であり、台と同じでなくてもよい。一つの論理式を固定し、各 `a : A`{.Agda} に環境を与える。
-
-**定義** (`FormulaPredicate`{.Agda}) `A`{.Agda}、`K`{.Agda}、`ι`{.Agda}、`predicate`{.Agda} を与える。その論理式による表示は、アリティ、そのアリティの論理式、各添字に対応する環境、および各添字で論理式の意味が与えられた述語と等しいことの証明からなる。構成子を `presented`{.Agda} とする。
+構造と真理値対象は、前章の意味論的なハイパードクトリンも定める。そこでは `n`{.Agda} 個の変数をもつ論理式が、`⟦_⟧`{.Agda} によって、環境 (関数 `Fin n → S`{.Agda}) から `Ω`{.Agda} への関数として解釈される。上の充足関係は、同じ論理式をベクトルで読む。二つの読み方は同じ真理値を与えるはずであり、部分モジュール `Agree`{.Agda} が定数解釈 `ι`{.Agda} についてそれを証明する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -297,6 +291,20 @@ module Agree {ℓc} (K : Type ℓc) (ι : K → S) where
 ```
 </summary>
 <div class="submodule-fold-content">
+
+<!--en-->
+**Lemma** (`agree`{.Agda}) For every formula `φ : Formula K n`{.Agda} and vector `γ : Vec S n`{.Agda}, the value of the hyperdoctrine's interpretation of `φ`{.Agda} at the environment `look γ`{.Agda} equals `γ ⊨ φ`{.Agda}, that is, `HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)`{.Agda}. Here `look`{.Agda} turns a vector into an environment by lookup, and `HD`{.Agda} is the semantic hyperdoctrine `H.hyperdoctrine`{.Agda}.
+
+**Proof** By induction on `φ`{.Agda}. The two evaluations of a term agree because both apply `ι`{.Agda} to a constant and look up a variable (`ev-look`{.Agda}); this gives the atomic cases, and the connectives follow by congruence. A quantifier extends the environment, and `look-cons`{.Agda} says that extending `look γ`{.Agda} by `x`{.Agda} is looking up in `x ∷ γ`{.Agda}, so the induction hypothesis applies to the extended vector. For a bounded quantifier, the hyperdoctrine's guard uses the weakened bound `wkₜ t`{.Agda}; `ev-wk-look`{.Agda} shows that in the extended environment it has the value of `t`{.Agda} in `γ`{.Agda}. All the equalities are paths in `Ω`{.Agda}.
+<!--zh-->
+**引理** (`agree`{.Agda}) 对每条公式 `φ : Formula K n`{.Agda} 和向量 `γ : Vec S n`{.Agda}，语境谓词预层对 `φ`{.Agda} 的解释在环境 `look γ`{.Agda} 处的值等于 `γ ⊨ φ`{.Agda}，即 `HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)`{.Agda}。这里 `look`{.Agda} 通过查找把向量变成环境，`HD`{.Agda} 是语义语境谓词预层 `H.hyperdoctrine`{.Agda}。
+
+**证明** 对 `φ`{.Agda} 归纳。词项的两种求值一致，因为它们对常元都应用 `ι`{.Agda}，对变元都做查找 (`ev-look`{.Agda})；这给出原子情形，联结词由同余得到。量词扩展环境，而 `look-cons`{.Agda} 说明用 `x`{.Agda} 扩展 `look γ`{.Agda}，就是在 `x ∷ γ`{.Agda} 中查找，因此归纳假设可用于扩展后的向量。对有界量词，语境谓词预层的守卫用的是弱化后的界限 `wkₜ t`{.Agda}；`ev-wk-look`{.Agda} 表明它在扩展后的环境中的值，就是 `t`{.Agda} 在 `γ`{.Agda} 中的值。所有等式都是 `Ω`{.Agda} 中的路径。
+<!--ja-->
+**補題** (`agree`{.Agda}) 任意の論理式 `φ : Formula K n`{.Agda} とベクトル `γ : Vec S n`{.Agda} について、ハイパードクトリンによる `φ`{.Agda} の解釈の環境 `look γ`{.Agda} での値は `γ ⊨ φ`{.Agda} に等しい。すなわち `HD.⟦ φ ⟧ (look γ) ≡ (γ ⊨ φ)`{.Agda} である。ここで `look`{.Agda} は参照によってベクトルを環境にし、`HD`{.Agda} は意味論的なハイパードクトリン `H.hyperdoctrine`{.Agda} である。
+
+**証明** `φ`{.Agda} についての帰納法による。項の二通りの評価が一致するのは、どちらも定数には `ι`{.Agda} を適用し、変数は参照するからである (`ev-look`{.Agda})。これで原子の場合が得られ、結合子は合同性から従う。量化子は環境を拡張するが、`look-cons`{.Agda} により、`look γ`{.Agda} を `x`{.Agda} で拡張することは `x ∷ γ`{.Agda} で参照することに等しいので、拡張したベクトルに帰納法の仮定が使える。有界量化子では、ハイパードクトリンのガードが弱化した限界 `wkₜ t`{.Agda} を使う。`ev-wk-look`{.Agda} は、拡張した環境でのその値が `γ`{.Agda} での `t`{.Agda} の値であることを示す。すべての等式は `Ω`{.Agda} のパスである。
+<!--/-->
 
 ```agda
   open At K ι
@@ -336,6 +344,26 @@ module Agree {ℓc} (K : Type ℓc) (ι : K → S) where
 </div>
 </details>
 
+<!--en-->
+## Predicates presented by formulas
+
+So far we have started with a formula and obtained a truth value. We can also start with a given predicate `predicate : A → Ω`{.Agda} and supply a formula presentation for it. Here `A`{.Agda} indexes the cases under consideration; it need not be the carrier. One formula is kept fixed, while an environment is supplied for each `a : A`{.Agda}.
+
+**Definition** (`FormulaPredicate`{.Agda}) Given `A`{.Agda}, `K`{.Agda}, `ι`{.Agda} and `predicate`{.Agda}, a formula presentation consists of an arity, a formula of that arity, an environment for each index, and a proof that its meaning equals the given predicate at every index. The constructor is `presented`{.Agda}.
+<!--zh-->
+## 由公式呈现的谓词
+
+到这里，我们都是从公式出发，得到它所表达的真值。反过来，也可以先给定谓词 `predicate : A → Ω`{.Agda}，再提供它的一份公式呈现。这里的 `A`{.Agda} 为要讨论的各个情形提供指标，不必就是载体。我们固定同一条公式，为每个 `a : A`{.Agda} 提供相应的环境。
+
+**定义** (`FormulaPredicate`{.Agda}) 给定 `A`{.Agda}、`K`{.Agda}、`ι`{.Agda} 与 `predicate`{.Agda}。它的一份公式呈现由以下数据组成：元数、该元数上的公式、每个指标对应的环境，以及公式的含义逐点等于给定谓词的证明。构造子记作 `presented`{.Agda}。
+<!--ja-->
+## 論理式によって表示される述語
+
+ここまでは論理式から出発し、それが表す真理値を求めてきた。逆に、述語 `predicate : A → Ω`{.Agda} を先に与え、その論理式による表示を用意することもできる。`A`{.Agda} は考察する場合の添字の型であり、台と同じでなくてもよい。一つの論理式を固定し、各 `a : A`{.Agda} に環境を与える。
+
+**定義** (`FormulaPredicate`{.Agda}) `A`{.Agda}、`K`{.Agda}、`ι`{.Agda}、`predicate`{.Agda} を与える。その論理式による表示は、アリティ、そのアリティの論理式、各添字に対応する環境、および各添字で論理式の意味が与えられた述語と等しいことの証明からなる。構成子を `presented`{.Agda} とする。
+<!--/-->
+
 ```agda
 record FormulaPredicate {ℓa ℓc} (A : Type ℓa) (K : Type ℓc)
                         (ι : K → S) (predicate : A → Ω)
@@ -362,27 +390,27 @@ The fields record these four components in order. The arity `arity`{.Agda} count
 <!--en-->
 For example, fix `a : S`{.Agda} and consider the predicate `λ x → x ∈ˢ a`{.Agda}. It has a presentation using the formula `var zero ∈̇ var (suc zero)`{.Agda} and the environment `x ∷ a ∷ []`{.Agda} at each `x`{.Agda}. The arity is two, even though the predicate has one argument: the environment supplies both that argument and the fixed object. Evaluating the formula gives the predicate directly, so `reading`{.Agda} can use `refl`{.Agda}.
 
-The predicate and constant interpretation are parameters, not additional fields. The field `reading`{.Agda} supplies a path between two `hProp ℓ`{.Agda} values; along it, proofs of the given predicate can be transported to proofs of satisfaction, and conversely. Neither the formula nor its environments need be unique.
+The predicate and constant interpretation are parameters, not additional fields. The field `reading`{.Agda} supplies a path between two truth values in `Ω`{.Agda}; its image under `T.⟨_⟩`{.Agda} is a path between the underlying propositions, along which proofs of the given predicate can be transported to proofs of satisfaction, and conversely. Neither the formula nor its environments need be unique.
 <!--zh-->
 例如，固定 `a : S`{.Agda}，考虑谓词 `λ x → x ∈ˢ a`{.Agda}。可以用公式 `var zero ∈̇ var (suc zero)`{.Agda} 呈现它，并为每个 `x`{.Agda} 配上环境 `x ∷ a ∷ []`{.Agda}。谓词只有一个实参，公式的元数却是二：环境同时提供变化的实参与固定的对象。公式求值后直接得到原谓词，因此 `reading`{.Agda} 可用 `refl`{.Agda} 证明。
 
-待呈现的谓词与常元解释是参数，不是额外的字段。字段 `reading`{.Agda} 给出两个 `hProp ℓ`{.Agda} 值之间的路径；沿这条路径，可以把给定谓词的证明转换为满足关系的证明，也可以反向转换。公式与环境都不要求唯一。
+待呈现的谓词与常元解释是参数，不是额外的字段。字段 `reading`{.Agda} 给出 `Ω`{.Agda} 中两个真值之间的路径；它在 `T.⟨_⟩`{.Agda} 下的像是底层命题之间的路径，沿这条路径，可以把给定谓词的证明转换为满足关系的证明，也可以反向转换。公式与环境都不要求唯一。
 <!--ja-->
 たとえば `a : S`{.Agda} を固定し、述語 `λ x → x ∈ˢ a`{.Agda} を考える。論理式 `var zero ∈̇ var (suc zero)`{.Agda} を使い、各 `x`{.Agda} に環境 `x ∷ a ∷ []`{.Agda} を与えれば、この述語を表示できる。述語の引数は一つだが、論理式のアリティは二である。環境が、変化する引数と固定した対象の両方を与えるからである。論理式を解釈するとそのまま元の述語が得られるので、`reading`{.Agda} は `refl`{.Agda} で証明できる。
 
-表示する述語と定数解釈はパラメータであり、追加のフィールドではない。`reading`{.Agda} は二つの `hProp ℓ`{.Agda} の値を結ぶパスを与える。それに沿って、与えられた述語の証明を充足の証明に移すことも、その逆もできる。論理式や環境の一意性は要求しない。
+表示する述語と定数解釈はパラメータであり、追加のフィールドではない。`reading`{.Agda} は `Ω`{.Agda} の二つの真理値を結ぶパスを与える。その `T.⟨_⟩`{.Agda} による像は基礎命題を結ぶパスであり、それに沿って、与えられた述語の証明を充足の証明に移すことも、その逆もできる。論理式や環境の一意性は要求しない。
 <!--/-->
 
 <!--en-->
 ## Recap
 
-Constant interpretations and environments give terms their values; the structure's relations and the logical operations then give formulas their meanings. Quantifiers vary the new first entry while preserving the outer assignment. `FormulaPredicate`{.Agda} records a formula presentation of a given predicate, and excluded middle separately supplies decisions of satisfaction. Defining meaning itself requires neither excluded middle nor set-theoretic axioms. The next chapter returns to the written formulas and classifies them by the arrangement of their quantifiers.
+Constant interpretations and environments give terms their values; the structure's relations and the operations of the truth-value object then give formulas their meanings. Quantifiers vary the new first entry while preserving the outer assignment, and `agree`{.Agda} shows that the result is the interpretation of the semantic hyperdoctrine read at a vector. `FormulaPredicate`{.Agda} records a formula presentation of a given predicate. Defining meaning itself requires neither excluded middle nor set-theoretic axioms. The next chapter returns to the written formulas and classifies them by the arrangement of their quantifiers.
 <!--zh-->
 ## 小结
 
-常元解释与环境确定词项的取值，结构中的关系与命题运算再确定公式的含义。量词改变新加入的首位取值，同时保留外层已有的取值。`FormulaPredicate`{.Agda} 记录给定谓词的一份公式呈现；排中律则进一步提供满足命题的判定。定义含义本身，既不需要排中律，也不需要集合论公理。下一章回到公式的写法，按量词的组成方式给公式分类。
+常元解释与环境确定词项的取值，结构中的关系与真值对象的运算再确定公式的含义。量词改变新加入的首位取值，同时保留外层已有的取值；`agree`{.Agda} 表明，所得结果就是语义语境谓词预层的解释在向量处的读法。`FormulaPredicate`{.Agda} 记录给定谓词的一份公式呈现。定义含义本身，既不需要排中律，也不需要集合论公理。下一章回到公式的写法，按量词的组成方式给公式分类。
 <!--ja-->
 ## まとめ
 
-定数解釈と環境が項の値を定め、構造の関係と命題の演算が論理式の意味を定める。量化子は新しく加えた先頭の値を動かし、外側の割当は保つ。`FormulaPredicate`{.Agda} は与えられた述語の論理式による表示を記録し、排中律はそれとは別に充足命題の判定を与える。意味を定義すること自体には、排中律も集合論の公理も要らない。次章では論理式の書き方に戻り、量化子の組み立て方に応じて分類する。
+定数解釈と環境が項の値を定め、構造の関係と真理値対象の演算が論理式の意味を定める。量化子は新しく加えた先頭の値を動かし、外側の割当は保つ。`agree`{.Agda} は、その結果が意味論的なハイパードクトリンの解釈をベクトルで読んだものであることを示す。`FormulaPredicate`{.Agda} は与えられた述語の論理式による表示を記録する。意味を定義すること自体には、排中律も集合論の公理も要らない。次章では論理式の書き方に戻り、量化子の組み立て方に応じて分類する。
 <!--/-->
