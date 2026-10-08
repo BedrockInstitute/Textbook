@@ -23,6 +23,26 @@ and the AGENTS.md rule "Account for every use of an assumption".
 - **Communication.** Talk with the owner in Chinese. Show the owner a mapping before any book-wide rename.
 - **Deletion guard.** In `rm`, guard both path components: `"${IF:?}/${b:?}"`.
 
+## 0. Minimal-assumption audit (owner rule, 2026-10-08; precedes further work)
+
+AGENTS.md now requires every module, lemma and theorem to take exactly the part of the assumption it consumes: nothing, `Ω₀r`, `nr`, or `Ωr` only when it consumes both halves.
+
+**Current state.**
+- 81 modules take the full `Ωr`.
+- Each reaches a direct null-resizing user through its imports.
+- The hubs are:
+  - `L.Axioms.Full` (`hasSeparationL`, `hasReplacementL`), imported by about 15 Coding, Choice and GCH modules, by `L.Hierarchy` and by `L.Recursion`;
+  - `L.WellOrder.Base` (`leastExists` with internal excluded middle);
+  - the two reflection chapters.
+
+**Plan.**
+1. For each import of `hasSeparationL`, check whether the formula is `Δ₀`. If it is, use `separateΔ₀`, which needs `Ω₀r` only.
+2. For each use of `leastExists` or `byCases`, check whether the property has a small copy. If it does, use `byCasesˢ` and `leastOrd` with `sP`.
+3. Re-run the closure analysis (the script is in the session notes; it recomputes which `Ωr` modules reach a null-resizing user). Shrink each module whose closure no longer needs NR to `Ω₀r`.
+4. For each remaining use of NR, record why it quantifies over the whole universe.
+
+Do this before Origin's theorem prose is finalized, since it can change the ledger rows for choice and GCH.
+
 ## 1. Origin refinement (current focus, started 2026-10-08)
 
 The owner is to choose the direction. Points raised by the coordinator:
@@ -244,3 +264,20 @@ Do these after the prose and the renames:
   - the indivisible exceptions;
   - the term decisions.
 - Stage 4, merging into `main`, needs separate authorization. Rehearse it in a temporary checkout first.
+
+## 10. Deletions after the merge into `main` (stage 4)
+
+These items are working material for this refactor. Delete them once their lasting content has been promoted to `AGENTS.md`, `site/` or the book.
+
+- **`dev/resizing/`, the whole directory.** It holds the prototypes, probes and research reports, `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements and the open-problems note.
+  - Before deleting, decide whether `open-problems.md` and `literature/REPORT.md` (the gap analysis and references) should go into a durable research note or the book's bibliography.
+  - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
+- **`dev/INLINE-LATEX-REVIEW.md`.** It is a generated inventory and already stale: it still lists the deleted `Base.Choice`. Regenerate it when inline-LaTeX review resumes, and delete it when that review is complete. Remove its two references in `site/README.md` together with it.
+- **Session scratchpad.** It is not in Git and needs no action.
+
+These items are not temporary and stay:
+
+- `dev/README.md`, the workspace guide, which is referenced by `README.md` and `docs/*/README.md`;
+- `dev/cubical-agda-performance.md`, a durable handbook referenced by `AGENTS.md`. Consider moving it to `site/`.
+
+For each file in `dev/literature/`, the owner decides; see the coordinator's list from 2026-10-08.
