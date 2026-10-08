@@ -1,0 +1,34 @@
+Checking TreeL (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda).
+error: [UnsolvedConstraints]
+Failed to solve the following constraints:
+  fst ((el (w .fst) ∈ _786 (section = (el (w .fst)))) .fst)
+    =< fst ((el (w .fst) ∈ ⟦ mapTm el u ⟧ᵛ (map el γ)) .fst)
+    (blocked on _786)
+  fst ((z ∈ ⟦ mapTm el u ⟧ᵛ (map el γ)) .fst)
+    =< fst ((z ∈ _786 (section = z)) .fst)
+    (blocked on _786)
+
+/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:162.32-186.90: error: [UnsolvedMetaVariables]
+Unsolved metas at the following locations:
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:162.32-33
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:162.34-35
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:165.32-33
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:165.34-35
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:168.26-27
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:168.28-29
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:171.26-27
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:171.28-29
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:177.26-27
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:177.28-29
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:180.18-19
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:180.20-21
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:181.36-37
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:181.38-39
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:186.60-90
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:186.71-72
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:186.89-90
+
+/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:190.33-34: error: [UnsolvedInteractionMetas]
+Unsolved interaction metas at the following locations:
+  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:190.33-34
+timeout 300 ./check.sh TreeL.agda  0.85s user 0.12s system 95% cpu 1.021 total
