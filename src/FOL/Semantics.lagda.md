@@ -199,19 +199,19 @@ For bounded quantifiers, evaluate the bound `t`{.Agda} in the original environme
 </details>
 
 <!--en-->
-These clauses give every formula a meaning without deciding its truth. The equality clause uses the supplied relation `≈ˢ`{.Agda}, not necessarily Agda path equality. Disjunction and existential quantification are those of `T`{.Agda}, which eliminate only into truth values (`T.∨-elim`{.Agda}, `T.∃-elim`{.Agda}); for the host propositions they are propositional truncations. Their proofs therefore do not in general provide a branch or a witness that can be extracted as data. None of these clauses requires excluded middle.
+These clauses give every formula a meaning without deciding its truth. The equality clause uses the supplied relation `≈ˢ`{.Agda}, not necessarily Agda path equality. Disjunction and existential quantification are those of `T`{.Agda}, which eliminate only into truth values (`T.∨-elim`{.Agda}, `T.∃-elim`{.Agda}); for host propositions they would be propositional truncations, and for the book's null propositions they are sheaf existentials. Their proofs therefore do not in general provide a branch or a witness that can be extracted as data. None of these clauses requires excluded middle.
 
 ### Reading a quantified formula
 
 The extra position in a quantifier's body now receives a value. Take the outer environment `γ = a ∷ []`{.Agda}. Prepending `x`{.Agda} produces `x ∷ a ∷ []`{.Agda}: the old value is preserved, while its index shifts. The figure shows the same position convention as in the object-language chapter, now with actual values supplied by an environment.
 <!--zh-->
-这些子句为每条公式赋予含义，并没有判定它的真假。相等子句采用给定的关系 `≈ˢ`{.Agda}，不一定是 Agda 的路径相等。析取与存在量化取 `T`{.Agda} 中的运算，它们只消去到真值中 (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})；对宿主的命题而言，它们就是命题截断。因此一般不能从它们的证明中取出具体的分支或见证作为数据。以上定义都不需要排中律。
+这些子句为每条公式赋予含义，并没有判定它的真假。相等子句采用给定的关系 `≈ˢ`{.Agda}，不一定是 Agda 的路径相等。析取与存在量化取 `T`{.Agda} 中的运算，它们只消去到真值中 (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})；若以宿主的命题为真值，它们就是命题截断，对本书所用的零化命题而言，它们则是层化存在量化。因此一般不能从它们的证明中取出具体的分支或见证作为数据。以上定义都不需要排中律。
 
 ### 读懂量化公式
 
 量词在公式体中增加的位置，现在有了取值。以外层环境 `γ = a ∷ []`{.Agda} 为例，在最前面加入 `x`{.Agda} 后，得到 `x ∷ a ∷ []`{.Agda}：原来的值保留不变，只是编号向后挪了一位。下图沿用《对象语言》的位置约定，但这次由环境实际提供各处的值。
 <!--ja-->
-これらの節は各論理式に意味を与えるが、その真偽を判定するわけではない。等号の節が使うのは与えられた関係 `≈ˢ`{.Agda} であり、Agda のパスによる等しさとは限らない。選言と存在量化は `T`{.Agda} の演算であり、真理値へのみ除去される (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})。ホストの命題では命題的切り詰めである。そのため、その証明から分岐や証人をデータとして取り出せるとは一般にはいえない。ここまでの定義に排中律は要らない。
+これらの節は各論理式に意味を与えるが、その真偽を判定するわけではない。等号の節が使うのは与えられた関係 `≈ˢ`{.Agda} であり、Agda のパスによる等しさとは限らない。選言と存在量化は `T`{.Agda} の演算であり、真理値へのみ除去される (`T.∨-elim`{.Agda}、`T.∃-elim`{.Agda})。ホストの命題を真理値とすれば命題的切り詰めであり、本書で用いる零化命題では層化存在量化である。そのため、その証明から分岐や証人をデータとして取り出せるとは一般にはいえない。ここまでの定義に排中律は要らない。
 
 ### 量化された論理式を読む
 

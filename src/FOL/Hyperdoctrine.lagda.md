@@ -631,20 +631,6 @@ Finally, membership and equality are predicates on a context of two variables.
 ```
 
 <!--en-->
-**Fact** (`isPropIsBoolean`{.Agda}) Being Boolean is a proposition, since entailment is.
-<!--zh-->
-**事实** (`isPropIsBoolean`{.Agda}) 布尔性是命题，因为蕴含关系是命题。
-<!--ja-->
-**事実** (`isPropIsBoolean`{.Agda}) ブール的であることは命題である。含意関係が命題だからである。
-<!--/-->
-
-```agda
-  isPropIsBoolean : isProp isBoolean
-  isPropIsBoolean = isPropImplicitΠ λ _ → isPropΠ λ _ → isProp≤
-    where open import Cubical.Foundations.HLevels using ( isPropImplicitΠ )
-```
-
-<!--en-->
 ### Interpretation of formulas
 
 **Construction** (`atom`{.Agda}) An atomic formula `t ∈̇ u`{.Agda} or `t ≐ u`{.Agda} is interpreted by reindexing the binary predicate along the pair of its terms.
@@ -882,49 +868,27 @@ Each constructor of formulas gives a combinator on definability witnesses. They 
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`mem-at`{.Agda} `eq-at`{.Agda})
-
-- `mem-at`{.Agda} An atom of membership is defined by `t ∈̇ u`{.Agda}, by definition of the interpretation.
-- `eq-at`{.Agda} An atom of equality is defined by `t ≐ u`{.Agda}.
+**Construction** (`formula`{.Agda}) Every formula is a definability witness for its own interpretation, by `refl`{.Agda}. Atoms of membership and equality and falsity are the instances `formula (t ∈̇ u)`{.Agda}, `formula (t ≐ u)`{.Agda} and `formula ⊥̇`{.Agda}.
 <!--zh-->
-**构造** (`mem-at`{.Agda} `eq-at`{.Agda})
-
-- `mem-at`{.Agda} 成员关系原子由 `t ∈̇ u`{.Agda} 定义，这由解释的定义直接得到。
-- `eq-at`{.Agda} 相等原子由 `t ≐ u`{.Agda} 定义。
+**构造** (`formula`{.Agda}) 每个公式都是它自身解释的可定义性见证，由 `refl`{.Agda} 给出。成员关系原子、相等原子与假分别是实例 `formula (t ∈̇ u)`{.Agda}、`formula (t ≐ u)`{.Agda} 与 `formula ⊥̇`{.Agda}。
 <!--ja-->
-**構成** (`mem-at`{.Agda} `eq-at`{.Agda})
-
-- `mem-at`{.Agda} 所属の原子は、解釈の定義によって `t ∈̇ u`{.Agda} で定義される。
-- `eq-at`{.Agda} 等号の原子は `t ≐ u`{.Agda} で定義される。
+**構成** (`formula`{.Agda}) どの論理式も、自身の解釈の定義可能性の証拠であり、`refl`{.Agda} で与えられる。所属の原子、等号の原子、偽は、それぞれ `formula (t ∈̇ u)`{.Agda}、`formula (t ≐ u)`{.Agda}、`formula ⊥̇`{.Agda} という実例である。
 <!--/-->
 
 ```agda
-    mem-at : (t u : Term K n) → Definable (atom ∈ t u)
-    mem-at t u = (t ∈̇ u) , refl
-    eq-at : (t u : Term K n) → Definable (atom ≈ t u)
-    eq-at t u = (t ≐ u) , refl
+    formula : (φ : Formula K n) → Definable ⟦ φ ⟧
+    formula φ = φ , refl
 ```
 
 <!--en-->
-**Construction** (`bottom`{.Agda} `and`{.Agda})
-
-- `bottom`{.Agda} Falsity is defined by `⊥̇`{.Agda}.
-- `and`{.Agda} A conjunction of definable predicates is defined by the conjunction of their formulas.
+**Construction** (`and`{.Agda}) A conjunction of definable predicates is defined by the conjunction of their formulas.
 <!--zh-->
-**构造** (`bottom`{.Agda} `and`{.Agda})
-
-- `bottom`{.Agda} 假由 `⊥̇`{.Agda} 定义。
-- `and`{.Agda} 可定义谓词的合取由它们公式的合取定义。
+**构造** (`and`{.Agda}) 可定义谓词的合取由它们公式的合取定义。
 <!--ja-->
-**構成** (`bottom`{.Agda} `and`{.Agda})
-
-- `bottom`{.Agda} 偽は `⊥̇`{.Agda} で定義される。
-- `and`{.Agda} 定義可能な述語の連言は、それらの論理式の連言で定義される。
+**構成** (`and`{.Agda}) 定義可能な述語の連言は、それらの論理式の連言で定義される。
 <!--/-->
 
 ```agda
-    bottom : Definable {n} ⊥
-    bottom = ⊥̇ , refl
     and : {a b : Pred n} → Definable a → Definable b → Definable (a ∧ b)
     and (φ , e) (ψ , f) = (φ ∧̇ ψ) , cong₂ _∧_ e f
 ```
@@ -1412,20 +1376,6 @@ For a bounded quantifier, the obligation moves the morphism inside, which then p
                → ({n : ℕ} {φ : Formula K n} → C φ → Obligation φ)
                → {φ : Formula K n} → C φ → act H₁.⟦ φ ⟧ ≡ H₂.⟦ φ ⟧
   preservation C obl {φ = φ} c = preserve φ (obl c)
-```
-
-<!--en-->
-**Corollary** (`transfer`{.Agda}) Definability transfers along a morphism for formulas of such a class: the image of a predicate defined by `φ`{.Agda} is defined by the same `φ`{.Agda}.
-<!--zh-->
-**推论** (`transfer`{.Agda}) 对这样一类公式，可定义性沿态射转移：由 `φ`{.Agda} 定义的谓词，其像由同一个 `φ`{.Agda} 定义。
-<!--ja-->
-**系** (`transfer`{.Agda}) このようなクラスの論理式については、定義可能性は射に沿って移る。`φ`{.Agda} で定義される述語の像は、同じ `φ`{.Agda} で定義される。
-<!--/-->
-
-```agda
-  transfer : (C : FormulaClass K ℓC) → ({n : ℕ} {φ : Formula K n} → C φ → Obligation φ)
-           → {a : H₁.Pred n} → ((φ , _) : H₁.Definable a) → C φ → H₂.Definable (act a)
-  transfer C obl (φ , e) c = φ , sym (preservation C obl c) ∙ cong act e
 ```
 
 <!--en-->

@@ -190,16 +190,14 @@ High-frequency concept too long for signatures?
   → only entries in the registered abbreviation list.
 ```
 
-`ZFStructureₕ` is the named hProp specialization of the sole `ZFStructure`
-record: its subscript means `Ω = hProp ℓ`. Keep both names in
-`FOL.ZFStructure`; use `ZFStructure` for record fields and `ZFStructureₕ`
-for proposition-valued type signatures. Do not duplicate the record or its
-projection namespace for this specialization.
-
-`hPropView 𝒮` fixes an existing `ZFStructureₕ` value, re-exports its
-`ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_`
-and the proposition-valued class predicate `Transitive`.
-Keep the type alias outside this instance-dependent view.
+`ZFStructure ℓ Ω` is the sole structure record in `FOL.ZFStructure`; its
+relations take values in an arbitrary truth-value type `Ω`. A
+`TruthValues S Ω ℓT` record supplies the truth-value object over the carrier.
+`TruthView 𝒮 𝒯` fixes a structure and its truth-value object, re-exports the
+`ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_` and the
+class predicate `Transitive`. The book's instance is `sheafTruth`, over the
+null propositions `Ω♯ ℓ`; consumers open `TruthView 𝒮 (sheafTruth _)`.
+Do not duplicate the record or its projection namespace for a particular `Ω`.
 Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
 for arbitrary truth-value types. Their class-selection predicate remains
 proposition-valued at the carrier level; it is distinct from the truth-value

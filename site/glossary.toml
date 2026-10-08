@@ -2130,9 +2130,9 @@ zh = "真值对象"
 ja = "真理値対象"
 introduced_in = "FOL.Hyperdoctrine"
 matching = "auto"
-recap_en = "A set Ω of truth values with an underlying proposition ⟨ a ⟩ for each a, the connectives ⊤ ⊥ ∧ ∨ ⇒ and the quantifiers ∃[_] ∀[_] over a carrier, each with its introduction and elimination laws; hProp and Ω♯ are examples."
-recap_zh = "真值集合 Ω：每个 a 有底层命题 ⟨ a ⟩，并有联结词 ⊤ ⊥ ∧ ∨ ⇒ 及载体上的量化 ∃[_] ∀[_]，各带引入与消去规律；hProp 与 Ω♯ 都是例子。"
-recap_ja = "真理値の集合 Ω。各 a に基礎命題 ⟨ a ⟩ があり、結合子 ⊤ ⊥ ∧ ∨ ⇒ と台の上の量化 ∃[_] ∀[_] を、それぞれ導入則と除去則とともにもつ。hProp と Ω♯ が例である。"
+recap_en = "A set Ω of truth values with an underlying proposition ⟨ a ⟩ for each a, the connectives ⊤ ⊥ ∧ ∨ ⇒ and the quantifiers ∃[_] ∀[_] over a carrier, each with its introduction and elimination laws; the host propositions hProp and the null propositions Ω♯ are examples."
+recap_zh = "真值集合 Ω：每个 a 有底层命题 ⟨ a ⟩，并有联结词 ⊤ ⊥ ∧ ∨ ⇒ 及载体上的量化 ∃[_] ∀[_]，各带引入与消去规律；宿主的命题 hProp 与零化命题 Ω♯ 都是例子。"
+recap_ja = "真理値の集合 Ω。各 a に基礎命題 ⟨ a ⟩ があり、結合子 ⊤ ⊥ ∧ ∨ ⇒ と台の上の量化 ∃[_] ∀[_] を、それぞれ導入則と除去則とともにもつ。ホストの命題 hProp と零化命題 Ω♯ が例である。"
 notes = "In topos theory the subobject classifier Ω is called the truth-value object: ja attested (Fukayama thesis, https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/60484/1/Yohei_Fukayama.pdf ); zh composed from the glossary's 真值. Here it is an interface record, not a categorical object."
 
 [[term]]
