@@ -17,24 +17,24 @@ open import Base.DoubleNegationSheaf
   using ( Ω♯; ⟨_⟩♯; isSetHProp♯; hProp♯≡; ∣_∣♯; rec♯; module Connectives )
 open import FOL.Syntax using ( Term; con; var )
 open import FOL.Hyperdoctrine
-  using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine )
+  using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine; Morphism )
 ```
 
 <!--en-->
 
 The preceding chapter told us which claims about sets can be written, but not what would make one true. Before asking whether a written claim holds, we must decide what objects its expressions can refer to and how to test the two basic claims: that two objects are equal or that one belongs to the other. A **structure** supplies those choices.
 
-This chapter specifies the data of a structure, then constructs its restriction to the objects satisfying a chosen property. No set-theoretic axiom is assumed here.
+This chapter specifies the data of a structure, then constructs its restriction to the objects satisfying a chosen property, and finally compares two structures along a map between their carriers. No set-theoretic axiom is assumed here.
 <!--zh-->
 
 上一章规定了关于集合的陈述可以怎样写，却还没有说明它们何时成立。要讨论一条陈述是否成立，首先要选定它所谈论的对象，再为「两个对象相等」和「一个对象属于另一个」给出解释。这些数据合在一起，就构成一个**结构**。
 
-本章先定义结构，再把对象的范围限制为满足某种性质的那些对象，构造相应的限制结构。整个过程不假设任何集合论公理。
+本章先定义结构，再把对象的范围限制为满足某种性质的那些对象，构造相应的限制结构，最后沿载体之间的映射比较两个结构。整个过程不假设任何集合论公理。
 <!--ja-->
 
 前章では集合についてどのような主張を書けるかを定めたが、その主張がいつ成り立つかはまだ決めていない。書かれた主張の意味を定めるには、そこで指す対象の範囲と、二つの基本的な関係、すなわち対象どうしの等しさと所属をどう判定するかを選ぶ必要がある。その選択を与えるのが**構造**である。
 
-本章ではまず構造に必要なデータを定め、続いて、ある性質を満たす対象だけに制限した構造を作る。ここでは集合論の公理を仮定しない。
+本章ではまず構造に必要なデータを定め、続いて、ある性質を満たす対象だけに制限した構造を作り、最後に台の間の写像に沿って二つの構造を比べる。ここでは集合論の公理を仮定しない。
 <!--/-->
 
 <!--en-->
@@ -643,15 +643,178 @@ The converse needs no special lemma: applying `fst`{.Agda} to a path `a ≡ b`{.
 <!--/-->
 
 <!--en-->
+## Pulling back along a map
+
+The restricted structure reads the relations of `𝒮`{.Agda} at first projections. The same reading works along any map between carriers. Let `𝒮₁`{.Agda} and `𝒮₂`{.Agda} be structures that interpret the same constants, and let `g`{.Agda} send the carrier of `𝒮₁`{.Agda} to the carrier of `𝒮₂`{.Agda}. Composing an environment of `𝒮₁`{.Agda} with `g`{.Agda} gives an environment of `𝒮₂`{.Agda}, so every predicate of `𝒮₂`{.Agda} can be read in `𝒮₁`{.Agda}. When does this reading respect the logic? Both structures compute the connectives pointwise, so only the atoms and the constants need checking: `g`{.Agda} must preserve the truth values of membership and equality, and send each constant of `𝒮₁`{.Agda} to the corresponding constant of `𝒮₂`{.Agda}. The quantifiers are a different matter, because a variable of `𝒮₂`{.Agda} may take a value outside the image of `g`{.Agda}.
+
+The module below fixes the two structures and their interpretations `ι₁`{.Agda} and `ι₂`{.Agda} of a common constant domain `K`{.Agda}. Both structures take their truth values in the null propositions, through `sheafTruth`{.Agda}, so their connectives coincide by definition.
+<!--zh-->
+## 沿映射拉回
+
+限制结构在第一投影上读取 `𝒮`{.Agda} 的关系。同样的读法适用于载体之间的任何映射。设结构 `𝒮₁`{.Agda} 与 `𝒮₂`{.Agda} 解释同一组常元，映射 `g`{.Agda} 把 `𝒮₁`{.Agda} 的载体送到 `𝒮₂`{.Agda} 的载体。把 `𝒮₁`{.Agda} 的环境与 `g`{.Agda} 复合，就得到 `𝒮₂`{.Agda} 的环境，因此 `𝒮₂`{.Agda} 的每个谓词都可以在 `𝒮₁`{.Agda} 中读出。这种读法何时尊重逻辑？两个结构都逐点计算联结词，所以只需检查原子与常元：`g`{.Agda} 必须保持成员关系与相等的真值，并把 `𝒮₁`{.Agda} 的每个常元送到 `𝒮₂`{.Agda} 中相应的常元。量词则不同，因为 `𝒮₂`{.Agda} 的变元可以取 `g`{.Agda} 的像之外的值。
+
+下面的模块固定这两个结构，以及它们对共同常元域 `K`{.Agda} 的解释 `ι₁`{.Agda} 与 `ι₂`{.Agda}。两个结构都经 `sheafTruth`{.Agda} 以零化命题为真值，所以它们的联结词按定义一致。
+<!--ja-->
+## 写像に沿った引き戻し
+
+制限された構造は、第一射影の上で `𝒮`{.Agda} の関係を読む。同じ読み方は、台の間の任意の写像に沿って行える。構造 `𝒮₁`{.Agda} と `𝒮₂`{.Agda} が同じ定数を解釈し、写像 `g`{.Agda} が `𝒮₁`{.Agda} の台を `𝒮₂`{.Agda} の台へ送るとする。`𝒮₁`{.Agda} の環境に `g`{.Agda} を合成すれば `𝒮₂`{.Agda} の環境が得られるので、`𝒮₂`{.Agda} のどの述語も `𝒮₁`{.Agda} の中で読める。この読み方はいつ論理を尊重するか。どちらの構造も結合子を各点で計算するので、確かめるべきは原子と定数だけである。`g`{.Agda} は所属と等号の真理値を保ち、`𝒮₁`{.Agda} の各定数を `𝒮₂`{.Agda} の対応する定数へ送らなければならない。量化子は事情が異なる。`𝒮₂`{.Agda} の変数は `g`{.Agda} の像の外の値もとりうるからである。
+
+次のモジュールは、二つの構造と、共通の定数域 `K`{.Agda} についてのそれらの解釈 `ι₁`{.Agda}、`ι₂`{.Agda} を固定する。どちらの構造も `sheafTruth`{.Agda} を通じて零化命題を真理値とするので、結合子は定義によって一致する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Pullback {ℓ ℓK} {K : Type ℓK} (𝒮₁ 𝒮₂ : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ))
+                (ι₁ : K → S 𝒮₁) (ι₂ : K → S 𝒮₂) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The relations of the two structures are opened with the indices `₁` and `₂`.
+<!--zh-->
+两个结构的关系以下标 `₁` 与 `₂` 打开。
+<!--ja-->
+二つの構造の関係は、添字 `₁` と `₂` を付けて開く。
+<!--/-->
+
+```agda
+  open ZFStructure 𝒮₁ using () renaming ( _∈ˢ_ to _∈₁_ ; _≈ˢ_ to _≈₁_ )
+  open ZFStructure 𝒮₂ using () renaming ( _∈ˢ_ to _∈₂_ ; _≈ˢ_ to _≈₂_ )
+```
+
+<!--en-->
+The semantic hyperdoctrines of the two structures are `Sem₁`{.Agda} and `Sem₂`{.Agda}, with the truth-value objects `sheafTruth (S 𝒮₁)`{.Agda} and `sheafTruth (S 𝒮₂)`{.Agda}. They are public, so that a module applying `Pullback`{.Agda} can work in exactly these hyperdoctrines.
+
+Performance note: two semantic hyperdoctrines that were built separately are compared field by field. In a consumer, one such comparison cost 68 to 84 ms with identically written arguments, and it did not finish within 180 s when a truth-value object was written as a name that only unfolds to the same type. A consumer that takes the hyperdoctrines from its application of `Pullback`{.Agda} avoids the comparison.
+<!--zh-->
+两个结构的语义语境谓词预层是 `Sem₁`{.Agda} 与 `Sem₂`{.Agda}，真值对象分别为 `sheafTruth (S 𝒮₁)`{.Agda} 与 `sheafTruth (S 𝒮₂)`{.Agda}。它们是公开的，这样应用 `Pullback`{.Agda} 的模块就可以恰好在这两个语境谓词预层中工作。
+
+性能说明：分别构造的两个语义语境谓词预层要逐个字段比较。在使用它们的模块中，参数写法完全相同时，一次比较耗时 68 至 84 毫秒；若真值对象写成只在展开后才是同一类型的名字，比较在 180 秒内没有完成。从自己对 `Pullback`{.Agda} 的应用中取得语境谓词预层的模块可以避免这一比较。
+<!--ja-->
+二つの構造の意味論的なハイパードクトリンは `Sem₁`{.Agda} と `Sem₂`{.Agda} であり、真理値対象はそれぞれ `sheafTruth (S 𝒮₁)`{.Agda} と `sheafTruth (S 𝒮₂)`{.Agda} である。これらは公開されているので、`Pullback`{.Agda} を適用するモジュールはまさにこれらのハイパードクトリンの中で作業できる。
+
+性能についての注記：別々に作った二つの意味論的なハイパードクトリンは、フィールドごとに比較される。これらを使うモジュールでは、引数を同じに書いても一回の比較に 68 から 84 ミリ秒かかり、真理値対象を展開して初めて同じ型になる名前で書いたときには 180 秒以内に終わらなかった。自分の `Pullback`{.Agda} の適用からハイパードクトリンを取り出すモジュールは、この比較を避けられる。
+<!--/-->
+
+```agda
+  module Sem₁ = Semantic 𝒮₁ (sheafTruth (S 𝒮₁)) ι₁
+  module Sem₂ = Semantic 𝒮₂ (sheafTruth (S 𝒮₂)) ι₂
+```
+
+<!--en-->
+Now fix the map `g`{.Agda} and the three conditions on it: `g-con`{.Agda} says that `g`{.Agda} sends the constants of `𝒮₁`{.Agda} to those of `𝒮₂`{.Agda}, while `g-∈`{.Agda} and `g-≈`{.Agda} say that it preserves the truth values of membership and equality.
+<!--zh-->
+现在固定映射 `g`{.Agda} 及其三个条件：`g-con`{.Agda} 说 `g`{.Agda} 把 `𝒮₁`{.Agda} 的常元送到 `𝒮₂`{.Agda} 的常元，`g-∈`{.Agda} 与 `g-≈`{.Agda} 说它保持成员关系与相等的真值。
+<!--ja-->
+ここで写像 `g`{.Agda} とそれについての三つの条件を固定する。`g-con`{.Agda} は `g`{.Agda} が `𝒮₁`{.Agda} の定数を `𝒮₂`{.Agda} の定数へ送ることを、`g-∈`{.Agda} と `g-≈`{.Agda} は所属と等号の真理値を保つことを述べる。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+  module Along (g : S 𝒮₁ → S 𝒮₂) (g-con : (c : K) → g (ι₁ c) ≡ ι₂ c)
+               (g-∈ : (x y : S 𝒮₁) → g x ∈₂ g y ≡ x ∈₁ y)
+               (g-≈ : (x y : S 𝒮₁) → g x ≈₂ g y ≡ x ≈₁ y) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+Evaluating a term commutes with `g`{.Agda}. A variable is looked up on both sides, and for a constant the equation is `g-con`{.Agda} read backwards.
+<!--zh-->
+项的求值与 `g`{.Agda} 交换。变元在两侧都是查找；对常元，等式就是反过来读的 `g-con`{.Agda}。
+<!--ja-->
+項を評価する操作は `g`{.Agda} と可換である。変数はどちらの側でも参照であり、定数については等式は逆向きに読んだ `g-con`{.Agda} である。
+<!--/-->
+
+```agda
+    private
+      tm-g : {n : ℕ} (t : Term K n) (ρ : Sem₁.Env n) → Sem₂.⟦ t ⟧ₜ (λ i → g (ρ i)) ≡ g (Sem₁.⟦ t ⟧ₜ ρ)
+      tm-g (con c) ρ = sym (g-con c)
+      tm-g (var i) ρ = refl
+```
+
+<!--en-->
+**Construction** (`morphism`{.Agda}) The pullback along `g`{.Agda} is a morphism from the semantic hyperdoctrine of `𝒮₂`{.Agda} to that of `𝒮₁`{.Agda}. It reads a predicate of `𝒮₂`{.Agda} at the image of the environment under `g`{.Agda}.
+<!--zh-->
+**构造** (`morphism`{.Agda}) 沿 `g`{.Agda} 的拉回是从 `𝒮₂`{.Agda} 的语义语境谓词预层到 `𝒮₁`{.Agda} 的语义语境谓词预层的态射。它在环境经 `g`{.Agda} 所得的像处读取 `𝒮₂`{.Agda} 的谓词。
+<!--ja-->
+**構成** (`morphism`{.Agda}) `g`{.Agda} に沿った引き戻しは、`𝒮₂`{.Agda} の意味論的なハイパードクトリンから `𝒮₁`{.Agda} のそれへの射である。`𝒮₂`{.Agda} の述語を、環境の `g`{.Agda} による像で読む。
+<!--/-->
+
+```agda
+    morphism : Morphism Sem₂.hyperdoctrine Sem₁.hyperdoctrine
+    morphism = record
+      { act    = λ p ρ → p (λ i → g (ρ i))
+```
+
+<!--en-->
+Reindexing evaluates the terms of a substitution, so commutation with reindexing is `tm-g`{.Agda} at each variable. Truth and falsity are constant predicates with the same value on both sides.
+<!--zh-->
+重新索引对代入中的项求值，所以与重新索引的交换就是在每个变元处应用 `tm-g`{.Agda}。真与假是常值谓词，两侧取同一个值。
+<!--ja-->
+再添字付けは代入の項を評価するので、再添字付けとの可換性は各変数での `tm-g`{.Agda} である。真と偽は定数の述語であり、両側で同じ値をとる。
+<!--/-->
+
+```agda
+      ; act-[] = λ a σ → funExt λ ρ → cong a (funExt λ i → tm-g (σ i) ρ)
+      ; act-⊤  = refl
+      ; act-⊥  = refl
+```
+
+<!--en-->
+The binary connectives are computed pointwise by the same operations of the null propositions, so they commute by computation.
+<!--zh-->
+二元联结词由零化命题的同一组运算逐点计算，所以按计算交换。
+<!--ja-->
+二項結合子は零化命題の同じ演算で各点ごとに計算されるので、計算によって可換である。
+<!--/-->
+
+```agda
+      ; act-∧  = λ a b → refl
+      ; act-∨  = λ a b → refl
+      ; act-⇒  = λ a b → refl
+```
+
+<!--en-->
+The atoms read the two relations at the first two variables, so here the conditions `g-∈`{.Agda} and `g-≈`{.Agda} are used.
+<!--zh-->
+原子在前两个变元处读取两种关系，所以这里要用到条件 `g-∈`{.Agda} 与 `g-≈`{.Agda}。
+<!--ja-->
+原子は最初の二つの変数で二つの関係を読むので、ここで条件 `g-∈`{.Agda} と `g-≈`{.Agda} を使う。
+<!--/-->
+
+```agda
+      ; act-∈  = funExt λ ρ → g-∈ (ρ zero) (ρ (suc zero))
+      ; act-≈  = funExt λ ρ → g-≈ (ρ zero) (ρ (suc zero)) }
+```
+
+</div>
+</details>
+
+</div>
+</details>
+
+<!--en-->
+Restriction is the instance of this construction along `fst`{.Agda}: the relations of `𝒮 ↾ M`{.Agda} are by definition those of `𝒮`{.Agda} at first projections, so both conditions on the relations hold by `refl`{.Agda}. The construction says nothing about the quantifiers: a variable of `𝒮`{.Agda} may take a value outside `M`{.Agda}, so the quantifiers of a restricted structure need separate attention.
+<!--zh-->
+限制是这一构造沿 `fst`{.Agda} 的实例：`𝒮 ↾ M`{.Agda} 的关系按定义就是 `𝒮`{.Agda} 在第一投影上的关系，所以两个关系条件都由 `refl`{.Agda} 成立。这一构造不涉及量词：`𝒮`{.Agda} 的变元可以取 `M`{.Agda} 之外的值，所以限制结构的量词需要另行处理。
+<!--ja-->
+制限は、この構成の `fst`{.Agda} に沿った例である。`𝒮 ↾ M`{.Agda} の関係は定義により第一射影の上での `𝒮`{.Agda} の関係なので、関係についての二つの条件はどちらも `refl`{.Agda} で成り立つ。この構成は量化子については何も述べない。`𝒮`{.Agda} の変数は `M`{.Agda} の外の値もとりうるので、制限された構造の量化子には別の扱いが要る。
+<!--/-->
+
+<!--en-->
 ## Recap
 
-A structure supplies a carrier and interpretations of equality and membership. For any truth-value type, we can restrict the carrier by a proposition-valued predicate while inheriting both relations; membership proofs do not distinguish dependent pairs whose first components are equal. Given a truth-value object, transitivity is a separate condition: members of selected objects must also be selected. The next chapter uses a chosen structure to interpret [terms]{.term-ref #object-term} and [formulas]{.term-ref #object-formula}.
+A structure supplies a carrier and interpretations of equality and membership. For any truth-value type, we can restrict the carrier by a proposition-valued predicate while inheriting both relations; membership proofs do not distinguish dependent pairs whose first components are equal. Given a truth-value object, transitivity is a separate condition: members of selected objects must also be selected. A map between carriers that preserves the constants and both relations pulls predicates back and gives a morphism between the semantic hyperdoctrines (`morphism`{.Agda}). The next chapter uses a chosen structure to interpret [terms]{.term-ref #object-term} and [formulas]{.term-ref #object-formula}.
 <!--zh-->
 ## 小结
 
-结构给出了所讨论的对象，以及相等和成员关系的解释。无论结构选用什么真值，都可以用命题值谓词限制载体，并继承原来的两种关系；附带的成员关系证明不会区分第一分量相等的依值对。给定真值对象后，传递性是另一项独立条件，要求被选中对象的元素也留在选定范围内。下一章将在选定的结构中解释[词项]{.term-ref #object-term}与[公式]{.term-ref #object-formula}。
+结构给出了所讨论的对象，以及相等和成员关系的解释。无论结构选用什么真值，都可以用命题值谓词限制载体，并继承原来的两种关系；附带的成员关系证明不会区分第一分量相等的依值对。给定真值对象后，传递性是另一项独立条件，要求被选中对象的元素也留在选定范围内。保持常元与两种关系的载体映射可以拉回谓词，给出语义语境谓词预层之间的态射 (`morphism`{.Agda})。下一章将在选定的结构中解释[词项]{.term-ref #object-term}与[公式]{.term-ref #object-formula}。
 <!--ja-->
 ## まとめ
 
-構造は、考察する対象の台と、等号・所属の解釈を与える。真理値の型によらず、二つの関係を受け継ぎながら、命題値の述語で台を制限できる。添えられた所属の証拠は、第一成分が等しい依存対を区別しない。真理値対象を固定すれば、推移性はこれとは独立の条件であり、選ばれた対象に属する要素も選ばれた範囲に残ることを要求する。次章では、選んだ構造の中で[項]{.term-ref #object-term}と[論理式]{.term-ref #object-formula}に意味を与える。
+構造は、考察する対象の台と、等号・所属の解釈を与える。真理値の型によらず、二つの関係を受け継ぎながら、命題値の述語で台を制限できる。添えられた所属の証拠は、第一成分が等しい依存対を区別しない。真理値対象を固定すれば、推移性はこれとは独立の条件であり、選ばれた対象に属する要素も選ばれた範囲に残ることを要求する。定数と二つの関係を保つ台の間の写像は述語を引き戻し、意味論的なハイパードクトリンの間の射を与える (`morphism`{.Agda})。次章では、選んだ構造の中で[項]{.term-ref #object-term}と[論理式]{.term-ref #object-formula}に意味を与える。
 <!--/-->

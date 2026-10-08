@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; map♯; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( module Classical )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -200,8 +200,8 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
   SB : Type (ℓ-suc ℓ)
   SB = Σ[ x ∶ S ] ⟨ MB x ⟩
 
-  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At; module Agree )
-  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At; module Agree )
+  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At )
+  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At )
   open SemA.At SA id using () renaming ( _⊨_ to _⊨ᴬ_ )
   open SemB.At SB id renaming ( _⊨_ to _⊨ᴮ_ ; ⟦_⟧ to ⟦_⟧ᴮ )
 
@@ -225,9 +225,17 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Performance note: `AA` and `AB` write their truth-value objects as `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} and `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda}, the spelling that `Pullback`{.Agda} uses for the hyperdoctrines of `pull`{.Agda}. With `sheafTruth SA`{.Agda} and `sheafTruth SB`{.Agda}, which only unfold to the same objects, the check of this module did not finish within 180 s.
+<!--zh-->
+性能说明：`AA` 与 `AB` 把真值对象写作 `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} 与 `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda}，与 `Pullback`{.Agda} 为 `pull`{.Agda} 的语境谓词预层所用的写法相同。若写作只在展开后才相同的 `sheafTruth SA`{.Agda} 与 `sheafTruth SB`{.Agda}，本模块的检查在 180 秒内没有完成。
+<!--ja-->
+性能についての注記：`AA` と `AB` は真理値対象を `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} と `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda} と書く。これは `Pullback`{.Agda} が `pull`{.Agda} のハイパードクトリンに使う書き方である。展開して初めて同じになる `sheafTruth SA`{.Agda} と `sheafTruth SB`{.Agda} と書くと、このモジュールの検査が 180 秒以内に終わらなかった。
+<!--/-->
+
 ```agda
-    private module AA = SemA.Agree SA id
-    private module AB = SemB.Agree SA g
+    private module AA = FOL.Semantics.Agree (𝒮ᵥ ↾ MA) (sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))) SA id
+    private module AB = FOL.Semantics.Agree (𝒮ᵥ ↾ MB) (sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))) SA g
     private module HA = Hyperdoctrine AA.H.hyperdoctrine
     private module HB = Hyperdoctrine AB.H.hyperdoctrine
     private module TB = TruthValues (sheafTruth SB)
@@ -281,10 +289,6 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
         go zero (x ∷ δ) = refl
         go (suc i) (x ∷ δ) = go i δ
 
-      tm-g : {n : ℕ} (t : Term SA n) (δ : AA.H.Env n) → AB.H.⟦ t ⟧ₜ (λ i → g (δ i)) ≡ g (AA.H.⟦ t ⟧ₜ δ)
-      tm-g (con c) δ = refl
-      tm-g (var i) δ = refl
-
       classical : (X : Type (ℓ-suc ℓ)) → TruthValues.isClassical (sheafTruth X)
       classical X a = rec♯ ((a TX.∨ TX.¬ a) .fst) ((a TX.∨ TX.¬ a) .snd)
         (⊎-rec (TX.∨-inl {a} {TX.¬ a}) (λ na → TX.∨-inr {a} {TX.¬ a} (TX.⇒-intro {a} {TX.⊥} λ x → ⊥₀-rec (na x))))
@@ -292,16 +296,9 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
         where module TX = TruthValues (sheafTruth X)
 
     pull : Morphism AB.H.hyperdoctrine AA.H.hyperdoctrine
-    pull = record
-      { act    = λ p δ → p (λ i → g (δ i))
-      ; act-[] = λ a σ → funExt λ δ → cong a (funExt λ i → tm-g (σ i) δ)
-      ; act-⊤  = refl
-      ; act-⊥  = refl
-      ; act-∧  = λ a b → refl
-      ; act-∨  = λ a b → refl
-      ; act-⇒  = λ a b → refl
-      ; act-∈  = funExt λ ρ → sym (at∈ 2 (var zero) (var (suc zero)) (ρ zero ∷ ρ (suc zero) ∷ []))
-      ; act-≈  = funExt λ ρ → sym (at≐ 2 (var zero) (var (suc zero)) (ρ zero ∷ ρ (suc zero) ∷ [])) }
+    pull = Pullback.Along.morphism {K = SA} (𝒮ᵥ ↾ MA) (𝒮ᵥ ↾ MB) id g g (λ c → refl)
+      (λ x y → sym (at∈ 2 (var zero) (var (suc zero)) (x ∷ y ∷ [])))
+      (λ x y → sym (at≐ 2 (var zero) (var (suc zero)) (x ∷ y ∷ [])))
 
     private
       open Morphism pull using ( TarskiVaught; module Elementary )

@@ -682,7 +682,6 @@ module CloseRead {m : ℕ} (C w : Fin m) (N : Fin 10 → Fin m) (δ : Vec S (4 +
 ```
 
 ```agda
-    CS = lookup (sh 4 C) δ
     module Cl = Close C w N
 ```
 
@@ -960,7 +959,6 @@ module CodesSound {m : ℕ} (C w E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m
     Cv = (lookup C γ) .fst
     CS = lookup C γ
     Wv = (lookup w γ) .fst
-    Ev = (lookup E γ) .fst
     module SR = ShapeRead C w E N γ tg
 ```
 

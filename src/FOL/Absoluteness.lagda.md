@@ -15,7 +15,7 @@ module FOL.Absoluteness where
 open import Base.Prelude
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; hProp♯≡; map♯; module Connectives )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Semantic )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Syntax using ( Term; con; var; Formula )
 open import FOL.LevyHierarchy using
   ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈
@@ -164,30 +164,38 @@ Four small lemmas connect the term evaluation on the two sides. A constant evalu
 <!--en-->
 The remaining lemma, `lookup-map`, commutes lookup with projection, pointwise along the vector: reading the `i`-th entry of the projected environment is the same as projecting the `i`-th entry. The proof is a case split on the index, `refl` at the head and recursion down the tail, since both `lookup` and `map` compute entry by entry.
 
-Restriction is a morphism `restrict`{.Agda} from `HV` to `HM`: it sends an outer predicate `p` to the inner predicate that applies `p` to `fsts δ`. It commutes with reindexing by `tm-fst`, and with truth, falsity, the connectives and the atoms by `refl`, because the inner relations are the outer relations read on first projections. Quantifiers need not commute, so the preservation theorem asks for an equation only at the quantifier nodes of the formulas in question. For a Δ₀ witness, `Δ₀-obligation` collects these equations by recursion, and each is proved by `hProp♯≡` from two implications. For `∀̇∈`, the step from the outer verifier to the inner one instantiates it at the first projection, while the step from the inner verifier to the outer one must turn an arbitrary outer member `x` of the bound into an inner element, and `inM` supplies the evidence. For `∃̇∈` the roles are reversed: an outer witness is admitted to the inner carrier by `inM`, while an inner witness is projected, in both cases under `map♯`.
+Restriction is the morphism `restrict`{.Agda} from `HV` to `HM` that `Pullback`{.Agda} builds along the first projection: it sends an outer predicate `p` to the inner predicate that applies `p` to the projected environment. Its three conditions hold by `refl`: a constant of `SM` is read outside through its first projection, and the inner relations are the outer relations read on first projections. Quantifiers need not commute, so the preservation theorem asks for an equation only at the quantifier nodes of the formulas in question. For a Δ₀ witness, `Δ₀-obligation` collects these equations by recursion, and each is proved by `hProp♯≡` from two implications. For `∀̇∈`, the step from the outer verifier to the inner one instantiates it at the first projection, while the step from the inner verifier to the outer one must turn an arbitrary outer member `x` of the bound into an inner element, and `inM` supplies the evidence. For `∃̇∈` the roles are reversed: an outer witness is admitted to the inner carrier by `inM`, while an inner witness is projected, in both cases under `map♯`.
 
 Then `abs₀`{.Agda} is an instance of `preservation`{.Agda} for the class Δ₀ along `restrict`, not a direct induction. Its statement is a path of truth values, not a mere implication: for every Δ₀ witness `d` certifying `φ` and every environment `δ` into `SM`, inner satisfaction `δ ⊨ᵐ φ` is equal to outer satisfaction under the projected environment. The preservation theorem gives equality of the two interpretations at the environment `look δ`, and the remaining steps pass between interpretation and satisfaction by `agree` and `lookup-map`. For Σ₁ the exact equation fails in general, since an outer witness need not lie in `M`, so only the one-sided obligation is used, an entailment at each unbounded existential. The obligation `Σ₁-obligation` is built by recursion on the witness, using `exact→up` at a Δ₀ core and, at an unbounded existential, the fact that an inner witness projects to an outer one under `map♯`. Then `σ₁-up` is an instance of `preservation-up`{.Agda}, the one-sided preservation theorem.
 <!--zh-->
 其余的引理 `lookup-map` 使查表与投影逐项交换：读取投影后环境的第 `i` 项，等于投影第 `i` 项。证明对下标分情形：表头处是 `refl`，尾部递归，因为 `lookup` 与 `map` 都是逐项计算的。
 
-限制是从 `HV` 到 `HM` 的态射 `restrict`{.Agda}：它把外层谓词 `p` 送到在 `fsts δ` 处应用 `p` 的内层谓词。它与重新索引交换，由 `tm-fst` 得到；与真、假、联结词及原子交换，都只需 `refl`，因为内层的关系就是在第一投影上读出的外层关系。量词则不必交换，所以保持定理只在所论公式的量词结点处要求等式。对 Δ₀ 见证，`Δ₀-obligation` 递归地收集这些等式，每个等式都由 `hProp♯≡` 从两个蕴涵证明。对 `∀̇∈`，从外层验证者到内层验证者，只需在第一投影处实例化；从内层验证者到外层验证者，则必须把界的任意外层元素 `x` 变成内层元素，证据由 `inM` 给出。对 `∃̇∈` 则角色互换：外层见证由 `inM` 纳入内层载体，内层见证则被投影；两种情形都在 `map♯` 之下进行。
+限制是 `Pullback`{.Agda} 沿第一投影构造的从 `HV` 到 `HM` 的态射 `restrict`{.Agda}：它把外层谓词 `p` 送到在投影后的环境处应用 `p` 的内层谓词。它的三个条件都由 `refl` 成立：`SM` 的常元在外层经其第一投影读出，而内层的关系就是在第一投影上读出的外层关系。量词则不必交换，所以保持定理只在所论公式的量词结点处要求等式。对 Δ₀ 见证，`Δ₀-obligation` 递归地收集这些等式，每个等式都由 `hProp♯≡` 从两个蕴涵证明。对 `∀̇∈`，从外层验证者到内层验证者，只需在第一投影处实例化；从内层验证者到外层验证者，则必须把界的任意外层元素 `x` 变成内层元素，证据由 `inM` 给出。对 `∃̇∈` 则角色互换：外层见证由 `inM` 纳入内层载体，内层见证则被投影；两种情形都在 `map♯` 之下进行。
 
 于是 `abs₀`{.Agda} 是沿 `restrict` 对 Δ₀ 类应用 `preservation`{.Agda} 的一个实例，而不是直接归纳。它陈述的是真值的路径，而不仅是蕴涵：对每条证明 `φ` 是 Δ₀ 的见证 `d` 及指向 `SM` 的每个环境 `δ`，内层满足 `δ ⊨ᵐ φ` 等于投影后环境下的外层满足。保持定理给出两种解释在环境 `look δ` 处相等，其余步骤用 `agree` 与 `lookup-map` 在解释与满足之间转换。对 Σ₁，精确的等式一般不成立，因为外层的存在见证未必属于 `M`，所以只用单向义务，即在每个无界存在处要求一个蕴涵。义务 `Σ₁-obligation` 对见证递归构造，在 Δ₀ 内核处用 `exact→up`，在无界存在处用内层见证在 `map♯` 之下投影为外层见证这一事实。`σ₁-up` 于是是 `preservation-up`{.Agda} 的一个实例，即单向保持定理。
 <!--ja-->
 残りの補題 `lookup-map` は、参照と射影を項ごとに交換する。射影後の環境の第 `i` 項を読むことは、第 `i` 項を射影することと同じである。証明は添字で場合分けし、先頭では `refl`、尾では再帰する。`lookup` と `map` がどちらも項ごとに計算されるからである。
 
-制限は `HV` から `HM` への射 `restrict`{.Agda} になる。外側の述語 `p` を、`fsts δ` で `p` を適用する内側の述語へ送る。再添字付けとの可換性は `tm-fst` から、真、偽、結合子、原子との可換性はどれも `refl` で得られる。内側の関係は第一射影の上で読んだ外側の関係だからである。量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。Δ₀ の証拠に対しては `Δ₀-obligation` が再帰によってこれらの等式を集め、各等式は二つの含意から `hProp♯≡` で証明される。`∀̇∈` では、外側の検証者から内側の検証者へは第一射影で実例化するだけでよい。内側の検証者から外側の検証者へは、界の任意の外側の要素 `x` を内側の要素に直す必要があり、その証拠を `inM` が与える。`∃̇∈` では役割が入れ替わる。外側の証人は `inM` によって内側の台へ入れられ、内側の証人は射影される。どちらの場合も `map♯` の下で行われる。
+制限は、`Pullback`{.Agda} が第一射影に沿って作る `HV` から `HM` への射 `restrict`{.Agda} である。外側の述語 `p` を、射影した環境で `p` を適用する内側の述語へ送る。その三つの条件はどれも `refl` で成り立つ。`SM` の定数は外側ではその第一射影として読まれ、内側の関係は第一射影の上で読んだ外側の関係だからである。量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。Δ₀ の証拠に対しては `Δ₀-obligation` が再帰によってこれらの等式を集め、各等式は二つの含意から `hProp♯≡` で証明される。`∀̇∈` では、外側の検証者から内側の検証者へは第一射影で実例化するだけでよい。内側の検証者から外側の検証者へは、界の任意の外側の要素 `x` を内側の要素に直す必要があり、その証拠を `inM` が与える。`∃̇∈` では役割が入れ替わる。外側の証人は `inM` によって内側の台へ入れられ、内側の証人は射影される。どちらの場合も `map♯` の下で行われる。
 
 こうして `abs₀`{.Agda} は、`restrict` に沿って Δ₀ のクラスに `preservation`{.Agda} を適用した例であり、直接の帰納法ではない。主張は単なる含意ではなく真理値のパスである。`φ` が Δ₀ であることを証明する証拠 `d` と `SM` への環境 `δ` のそれぞれに対して、内側の充足 `δ ⊨ᵐ φ` は射影後の環境での外側の充足と等しい。保存定理は環境 `look δ` で二つの解釈が等しいことを与え、残りの段階は `agree` と `lookup-map` で解釈と充足の間を行き来する。Σ₁ では正確な等式は一般には成り立たない。外側の存在証人が `M` に属するとは限らないからである。そこで片側の義務、すなわち各無制限の存在量化子での含意だけを使う。義務 `Σ₁-obligation` は証拠についての再帰で構成され、Δ₀ の核では `exact→up` を、無制限の存在量化子では内側の証人が `map♯` の下で外側の証人へ射影されることを使う。したがって `σ₁-up` は `preservation-up`{.Agda}、すなわち片側の保存定理の一例である。
 <!--/-->
 
+<!--en-->
+Performance note: `HV` and `HM` are the hyperdoctrines `Sem₂`{.Agda} and `Sem₁`{.Agda} of the application `P` of `Pullback`{.Agda}, so the declared type of `restrict`{.Agda} is literally the type of `P.Along.morphism`; two separately built hyperdoctrines would be compared field by field. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
+<!--zh-->
+性能说明：`HV` 与 `HM` 就是 `Pullback`{.Agda} 的应用 `P` 中的语境谓词预层 `Sem₂`{.Agda} 与 `Sem₁`{.Agda}，所以 `restrict`{.Agda} 的声明类型与 `P.Along.morphism` 的类型字面相同；分别构造的两个语境谓词预层会被逐个字段比较。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
+<!--ja-->
+性能についての注記：`HV` と `HM` は `Pullback`{.Agda} の適用 `P` のハイパードクトリン `Sem₂`{.Agda} と `Sem₁`{.Agda} なので、`restrict`{.Agda} の宣言された型は `P.Along.morphism` の型と字句どおり一致する。別々に作った二つのハイパードクトリンなら、フィールドごとに比較されることになる。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
+<!--/-->
+
 ```agda
-  private module HV = Semantic 𝒮 (sheafTruth S) {K = SM} (λ p → p .fst)
-  private module HM = Semantic 𝒮M (sheafTruth SM) {K = SM} (λ m → m)
+  private module P = Pullback {K = SM} 𝒮M 𝒮 (λ m → m) (λ p → p .fst)
+  open P using () renaming ( module Sem₂ to HV ; module Sem₁ to HM )
   private module HVd = Hyperdoctrine HV.hyperdoctrine
   private module HMd = Hyperdoctrine HM.hyperdoctrine
   private module AV = SemV.Agree SM (λ p → p .fst)
-  private module AM = SemM.Agree SM (λ m → m)
+  private module AM = FOL.Semantics.Agree 𝒮M (sheafTruth (ZFStructure.S 𝒮M)) SM (λ m → m)
 
   private
     fsts : ∀ {n} → HM.Env n → HV.Env n
@@ -217,16 +225,7 @@ Then `abs₀`{.Agda} is an instance of `preservation`{.Agda} for the class Δ₀
       go (suc i) (m ∷ δ) = go i δ
 
   restrict : Morphism HV.hyperdoctrine HM.hyperdoctrine
-  restrict = record
-    { act    = λ p δ → p (fsts δ)
-    ; act-[] = λ a σ → funExt λ δ → cong a (funExt λ i → tm-fst (σ i) δ)
-    ; act-⊤  = refl
-    ; act-⊥  = refl
-    ; act-∧  = λ a b → refl
-    ; act-∨  = λ a b → refl
-    ; act-⇒  = λ a b → refl
-    ; act-∈  = refl
-    ; act-≈  = refl }
+  restrict = P.Along.morphism (λ p → p .fst) (λ c → refl) (λ x y → refl) (λ x y → refl)
 
   private
     open Morphism restrict using ( Obligation; preservation; UpObligation; exact→up; preservation-up )

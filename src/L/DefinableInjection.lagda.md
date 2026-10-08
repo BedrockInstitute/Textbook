@@ -41,7 +41,7 @@ open import L.Coding.Model {ℓ} Ωr
   using ( svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out; domAt-intro
         ; valuesInAt; valuesInAt-in; valuesInAt-out )
 open import L.Coding.Injection {ℓ} Ωr using ( injAt; injAt-in; injAt-out )
-open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL; IsCardinalL )
+open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL )
 ```
 
 ```agda
@@ -128,29 +128,6 @@ module InjLAt {n : ℕ} (A B : Fin n) (γ : Vec S n) where
 cardinalAt : ∀ {n} → Fin n → Formula S n
 cardinalAt K = ∀̇ ((var zero ∈̇ var (suc K)) ⇒̇ ¬̇ injLAt (suc K) zero)
 ```
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module CardinalAt {n : ℕ} (K : Fin n) (γ : Vec S n) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-```agda
-  private
-    κ : S
-    κ = lookup K γ
-
-  read : ⟨ γ ⊨ cardinalAt K ⟩♯ → IsCardinalL κ
-  read h δ δ∈κ inj = lower (h δ δ∈κ (InjLAt.fill (suc K) zero (δ ∷ γ) inj))
-
-  fill : IsCardinalL κ → ⟨ γ ⊨ cardinalAt K ⟩♯
-  fill c δ δ∈κ sat = lift (c δ δ∈κ (InjLAt.read (suc K) zero (δ ∷ γ) sat))
-```
-
-</div>
-</details>
 
 ```agda
 record DefinableMap : Type (ℓ-suc (ℓ-suc ℓ)) where

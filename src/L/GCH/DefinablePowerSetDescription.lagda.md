@@ -302,7 +302,6 @@ module DefRead {m : ℕ} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S 
     Wv = (lookup w γ) .fst
 
     Tv = (lookup T γ) .fst
-    Cv = (lookup C γ) .fst
 
     toS : Formula Ab 1 → Formula S 1
     toS = mapFo (asConst W)
