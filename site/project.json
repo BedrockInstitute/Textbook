@@ -118,6 +118,7 @@
   },
   "notation": {"code": {"vectors": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"]}},
   "inline_math_approvals": "site/inline-latex-approvals.json",
+  "inline_agda_scope": {"mode": "report", "placeholders": "ignore"},
   "visible_import_chapters": [
     "Origin"
   ],
