@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the constructible hierarchy: the stages `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造可构造层级：各层 `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一层收集前面各层的可定义子集。本章证明各层是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的层中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造可构造层级：各层 `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一层收集前面各层的可定义子集。本章证明各层是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的层中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能階層を構成する。各段階 `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -88,7 +88,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 <!--en-->
 **Definition** (`isTransV`{.Agda}) A set `A`{.Agda} is transitive when every member of a member of `A`{.Agda} is a member of `A`{.Agda}. This is `Transitive`{.Agda} at the class of members of `A`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the carrier.
 <!--zh-->
-**定义** (`isTransV`{.Agda}) 集合 `A`{.Agda} 是传递的，当且仅当 `A`{.Agda} 的成员的每个成员都是 `A`{.Agda} 的成员。这就是 `Transitive`{.Agda} 在 `A`{.Agda} 的成员所成之类上的实例。它位于层级 `ℓ-suc ℓ`{.Agda}，因为它对载体量化。
+**定义** (`isTransV`{.Agda}) 集合 `A`{.Agda} 是传递的，当且仅当 `A`{.Agda} 的成员的每个成员都是 `A`{.Agda} 的成员。这就是 `Transitive`{.Agda} 在 `A`{.Agda} 的成员所成之类上的实例。它位于等级 `ℓ-suc ℓ`{.Agda}，因为它对载体量化。
 <!--ja-->
 **定義** (`isTransV`{.Agda}) 集合 `A`{.Agda} が推移的であるとは、`A`{.Agda} の成員の成員がすべて `A`{.Agda} の成員であることをいう。これは `A`{.Agda} の成員のクラスでの `Transitive`{.Agda} である。台について量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
@@ -114,7 +114,7 @@ isPropIsTransV A p q i {x} {y} y∈x x∈A = isProp∈ᵗ y A (p y∈x x∈A) (q
 <!--en-->
 **Construction** (`isTransVₚ`{.Agda}) We package transitivity as a proposition of level `ℓ-suc ℓ`{.Agda}, so that nullness can be stated for it.
 <!--zh-->
-**构造** (`isTransVₚ`{.Agda}) 我们把传递性打包成层级 `ℓ-suc ℓ`{.Agda} 的命题，以便陈述它的零化性。
+**构造** (`isTransVₚ`{.Agda}) 我们把传递性打包成等级 `ℓ-suc ℓ`{.Agda} 的命题，以便陈述它的零化性。
 <!--ja-->
 **構成** (`isTransVₚ`{.Agda}) 推移性をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめ、その零化性を述べられるようにする。
 <!--/-->
@@ -234,7 +234,7 @@ isPropIsOrd A = isProp× (isPropIsTransV A)
 <!--en-->
 **Construction** (`IsOrdₚ`{.Agda}) We package the ordinal predicate as a proposition of level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-**构造** (`IsOrdₚ`{.Agda}) 我们把序数谓词打包成层级 `ℓ-suc ℓ`{.Agda} 的命题。
+**构造** (`IsOrdₚ`{.Agda}) 我们把序数谓词打包成等级 `ℓ-suc ℓ`{.Agda} 的命题。
 <!--ja-->
 **構成** (`IsOrdₚ`{.Agda}) 順序数の述語をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
 <!--/-->

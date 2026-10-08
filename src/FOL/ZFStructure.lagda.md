@@ -60,7 +60,7 @@ Why supply an equality relation instead of using Agda's path equality `x ≡ y`{
 <!--en-->
 **Definition** (`ZFStructure`{.Agda}) At carrier level `ℓ`, the `record`{.Agda} takes a truth-value type `Ω` as a parameter. Its fields are a carrier `S : Type ℓ`{.Agda}, a proof that `S` is an h-set, and two relations `S → S → Ω`{.Agda} for equality and membership. The level of `Ω` need not equal `ℓ`. Keeping this underlying definition general lets us choose the truth values separately. No laws for either relation are assumed.
 <!--zh-->
-**定义** (`ZFStructure`{.Agda}) 给定载体的层级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义结构。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的层级不必与 `ℓ` 相同。这样，底层定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
+**定义** (`ZFStructure`{.Agda}) 给定载体的等级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义结构。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的等级不必与 `ℓ` 相同。这样，底层定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
 <!--ja-->
 **定義** (`ZFStructure`{.Agda}) 台がレベル `ℓ` にあるとき、このレコードは真理値の型 `Ω` を引数に取る。フィールドは台 `S : Type ℓ`{.Agda}、`S` が h-集合である証明、および等号と所属を解釈する二つの `S → S → Ω`{.Agda} 型の関係である。`Ω` のレベルは `ℓ` と一致しなくてもよい。基礎となる定義をこのように一般的に保ち、具体的な真理値は別に選ぶ。この時点で二つの関係には法則を課さない。
 <!--/-->

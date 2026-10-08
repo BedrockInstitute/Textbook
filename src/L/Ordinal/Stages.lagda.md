@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its successor stage (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章确定序数在可构造层级各层中的位置：出现在某一层中的序数属于该层的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的后继层中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章确定序数在可构造层级各层中的位置：出现在某一层中的序数属于该层的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的后继层中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその段階の添字に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->

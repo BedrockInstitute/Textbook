@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves by induction on syntax that the codes of terms and formulas (`codeTmL`{.Agda}, `codeL`{.Agda}) and the graphs of finite environments (`envL`{.Agda}) belong to the constructible universe. It then gathers data over all subformulas of a formula into a constructible tree, the subformula closure, and characterizes its members as the keys of subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对语法作归纳，证明项与公式的码 (`codeTmL`{.Agda}、`codeL`{.Agda}) 以及有穷环境的图 (`envL`{.Agda}) 都属于可构造宇宙。随后把一条公式的所有子公式上的数据汇集成一棵可构造的树，即子公式闭包，并把它的成员刻画为各子公式的键。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对语法作归纳，证明项与公式的码 (`codeTmL`{.Agda}、`codeL`{.Agda}) 以及有穷环境的图 (`envL`{.Agda}) 都属于可构造宇宙。随后把一条公式的所有子公式上的数据汇集成一棵可构造的树，即子公式闭包，并把它的成员刻画为各子公式的键。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構文に関する帰納法で、項と論理式の符号 (`codeTmL`{.Agda}、`codeL`{.Agda}) および有限環境のグラフ (`envL`{.Agda}) が構成可能宇宙に属することを証明する。続いて、論理式のすべての部分式にわたるデータを構成可能な木、すなわち部分式の閉包にまとめ、その要素を各部分式の鍵として特徴づける。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -493,7 +493,7 @@ The subformula closure collects one datum for each subformula of a formula. The 
 <!--zh-->
 ## 子公式的树
 
-子公式闭包为一条公式的每个子公式收集一份数据。收集的递归并不依赖数据是什么，所以我们对任意的指派 `f`{.Agda} 一次陈述它：`f`{.Agda} 给每条公式，不论元数多少，指派 `S`{.Agda} 的一个元素。指派必须接受每个元数的公式，因为量词体比量词本身多一个变元。常元的类型在这里是任意的，可位于任何宇宙层级。
+子公式闭包为一条公式的每个子公式收集一份数据。收集的递归并不依赖数据是什么，所以我们对任意的指派 `f`{.Agda} 一次陈述它：`f`{.Agda} 给每条公式，不论元数多少，指派 `S`{.Agda} 的一个元素。指派必须接受每个元数的公式，因为量词体比量词本身多一个变元。常元的类型在这里是任意的，可位于任何宇宙等级。
 <!--ja-->
 ## 部分式の木
 

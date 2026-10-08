@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter represents a finite environment as a set, the graph of pairs of a numeral index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は有限環境を集合として、すなわち「数項の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -91,7 +91,7 @@ open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 <!--en-->
 **Definition** (`env`{.Agda}) The graph of `g : Fin n → V♯`{.Agda} is the set whose members are the pairs `pr (# (toℕ i)) (g i)`{.Agda}, one for each `i : Fin n`{.Agda}. It is built by `sett`{.Agda} from the index type `Fin n`{.Agda}, lifted to the universe level of the hierarchy.
 <!--zh-->
-**定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到层级所在的宇宙层级。
+**定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到层级所在的宇宙等级。
 <!--ja-->
 **定義** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} のグラフは、各 `i : Fin n`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} を成員とする集合である。これは添字の型 `Fin n`{.Agda} から `sett`{.Agda} で作られ、添字の型は階層の宇宙レベルに持ち上げられている。
 <!--/-->
@@ -682,7 +682,7 @@ The adequacy theorem for `tag0At`{.Agda} should follow from `prChar-fwd`{.Agda} 
 
 **Definition** (`Empty'`{.Agda}) The type `Empty' z`{.Agda} says that every `y`{.Agda} in `z`{.Agda} yields the empty type.
 <!--zh-->
-`tag0At`{.Agda} 的充分性定理应当由 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 推出。但这两条引理谈论的是以 `∅`{.Agda} 为元素的条件 `SglOf ∅`{.Agda}，而 `sgl0At`{.Agda} 的语义谈论的是空性。所以我们给语义一侧命名，再作比较。集合是空的，当且仅当它没有成员，这里取语义所在的宇宙层级。
+`tag0At`{.Agda} 的充分性定理应当由 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 推出。但这两条引理谈论的是以 `∅`{.Agda} 为元素的条件 `SglOf ∅`{.Agda}，而 `sgl0At`{.Agda} 的语义谈论的是空性。所以我们给语义一侧命名，再作比较。集合是空的，当且仅当它没有成员，这里取语义所在的宇宙等级。
 
 **定义** (`Empty'`{.Agda}) 类型 `Empty' z`{.Agda} 说：`z`{.Agda} 中的每个 `y`{.Agda} 都导出空类型。
 <!--ja-->

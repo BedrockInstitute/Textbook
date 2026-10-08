@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter takes the indices of the members of a constructible set as an alphabet of constants, with an embedding that sends each index to the member it denotes. Relabeling along the embedding gives the code `ct`{.Agda} of a term and the code `cd`{.Agda} of a formula over that alphabet, and `cd-subst`{.Agda} records that the code is unchanged when a formula is transported across an equality of arities. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把可构造集合的成员的下标取作常元的字母表，并给出把每个下标送到它所指成员的嵌入。沿该嵌入重新标注常元，就得到该字母表上项的码 `ct`{.Agda} 与公式的码 `cd`{.Agda}；`cd-subst`{.Agda} 记录了把公式沿元数的相等传送时，其码保持不变。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把可构造集合的成员的下标取作常元的字母表，并给出把每个下标送到它所指成员的嵌入。沿该嵌入重新标注常元，就得到该字母表上项的码 `ct`{.Agda} 与公式的码 `cd`{.Agda}；`cd-subst`{.Agda} 记录了把公式沿元数的相等传送时，其码保持不变。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、構成可能集合の要素の添字を定数のアルファベットとして取り、各添字をそれが指す要素に送る埋め込みを与える。この埋め込みに沿って定数を付け替えると、そのアルファベット上の項の符号 `ct`{.Agda} と論理式の符号 `cd`{.Agda} が得られる。`cd-subst`{.Agda} は、論理式をアリティの等式に沿って移しても符号が変わらないことを記録する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -77,7 +77,7 @@ module Alphabet (W : S) where
 <!--en-->
 **Definition** (`Ab`{.Agda}) The alphabet is the canonical presentation `⟪ W .fst ⟫`{.Agda} of the underlying set of `W`{.Agda}. This is a type at the universe level `ℓ`{.Agda}, equivalent to the type of members of `W .fst`{.Agda}, so every member has exactly one name, and an element of `Ab`{.Agda} is a name, not yet a set.
 <!--zh-->
-**定义** (`Ab`{.Agda}) 字母表是 `W`{.Agda} 的底层集合的典范呈现 `⟪ W .fst ⟫`{.Agda}。它是宇宙层级 `ℓ`{.Agda} 上的类型，等价于 `W .fst`{.Agda} 的元素类型，所以每个元素恰有一个名字，而 `Ab`{.Agda} 的元素是名字，还不是集合。
+**定义** (`Ab`{.Agda}) 字母表是 `W`{.Agda} 的底层集合的典范呈现 `⟪ W .fst ⟫`{.Agda}。它是宇宙等级 `ℓ`{.Agda} 上的类型，等价于 `W .fst`{.Agda} 的元素类型，所以每个元素恰有一个名字，而 `Ab`{.Agda} 的元素是名字，还不是集合。
 <!--ja-->
 **定義** (`Ab`{.Agda}) アルファベットは `W`{.Agda} の基礎となる集合の正準な提示 `⟪ W .fst ⟫`{.Agda} である。これは宇宙レベル `ℓ`{.Agda} の型で、`W .fst`{.Agda} の要素の型と同値なので、各要素はちょうど一つの名前を持ち、`Ab`{.Agda} の元は名前であってまだ集合ではない。
 <!--/-->

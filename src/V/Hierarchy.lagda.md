@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 This chapter defines the cumulative hierarchy as the higher inductive type `V♯`{.Agda}, which is closed under gluing along dense propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章把累积层级定义为高阶归纳类型 `V♯`{.Agda}。它在沿稠密命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 为参数。
+本章把累积层级定义为高阶归纳类型 `V♯`{.Agda}。它在沿稠密命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
 本章は累積階層を高階帰納型 `V♯`{.Agda} として定義する。この型は稠密命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
@@ -69,7 +69,7 @@ open import Cubical.Foundations.HLevels using ( isPropΠ3 )
 <!--en-->
 **Definition** (`V♯`{.Agda}) The type `V♯`{.Agda} lives in `Type (ℓ-suc ℓ)`{.Agda}, one level above its index types. The constructor `sett`{.Agda} forms the set of the values of a family `ix`{.Agda}, indexed by a type `X`{.Agda} at level `ℓ`{.Agda}.
 <!--zh-->
-**定义** (`V♯`{.Agda}) 类型 `V♯`{.Agda} 位于 `Type (ℓ-suc ℓ)`{.Agda}，比它的指标类型高一层。构造子 `sett`{.Agda} 形成由层级 `ℓ`{.Agda} 的类型 `X`{.Agda} 索引的族 `ix`{.Agda} 的取值所成的集合。
+**定义** (`V♯`{.Agda}) 类型 `V♯`{.Agda} 位于 `Type (ℓ-suc ℓ)`{.Agda}，比它的指标类型高一级。构造子 `sett`{.Agda} 形成由等级 `ℓ`{.Agda} 的类型 `X`{.Agda} 索引的族 `ix`{.Agda} 的取值所成的集合。
 <!--ja-->
 **定義** (`V♯`{.Agda}) 型 `V♯`{.Agda} は `Type (ℓ-suc ℓ)`{.Agda} にあり、添字の型より一つ上のレベルである。構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の型 `X`{.Agda} で添字づけられた族 `ix`{.Agda} の値からなる集合を作る。
 <!--/-->
@@ -231,7 +231,7 @@ Equality of sets is a proposition, because `V♯`{.Agda} is a set. It is moreove
 <!--en-->
 **Construction** (`Path♯`{.Agda}) The path type `x ≡ y`{.Agda}, regarded as a proposition at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-**构造** (`Path♯`{.Agda}) 路径类型 `x ≡ y`{.Agda}，视作层级 `ℓ-suc ℓ`{.Agda} 上的命题。
+**构造** (`Path♯`{.Agda}) 路径类型 `x ≡ y`{.Agda}，视作等级 `ℓ-suc ℓ`{.Agda} 上的命题。
 <!--ja-->
 **構成** (`Path♯`{.Agda}) 経路の型 `x ≡ y`{.Agda} を、レベル `ℓ-suc ℓ`{.Agda} の命題と見なしたもの。
 <!--/-->
@@ -580,7 +580,7 @@ Membership is well-founded in the sheafified sense of accessibility, where acces
 <!--zh-->
 ## 成员关系的良基性
 
-成员关系在可及性的层化意义下是良基的，其中可及性的证据也沿稠密命题粘合。模块 `Sheafified`{.Agda} 被应用到结构 `𝒮ᵥ`{.Agda} 的成员关系与层级 `ℓ`{.Agda} 上；我们把这个实例命名为 `W`{.Agda}。
+成员关系在可及性的层化意义下是良基的，其中可及性的证据也沿稠密命题粘合。模块 `Sheafified`{.Agda} 被应用到结构 `𝒮ᵥ`{.Agda} 的成员关系与等级 `ℓ`{.Agda} 上；我们把这个实例命名为 `W`{.Agda}。
 <!--ja-->
 ## 帰属関係の整礎性
 
@@ -755,7 +755,7 @@ Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{
 <!--zh-->
 ## 相等是小的
 
-集合之间的相等 `Path♯ x y`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于层级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在层级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω₀ ℓ`{.Agda}，即由同一层级的稠密命题来检验的、层级 `ℓ`{.Agda} 上的零化命题。
+集合之间的相等 `Path♯ x y`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于等级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在等级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω₀ ℓ`{.Agda}，即由同一等级的稠密命题来检验的、等级 `ℓ`{.Agda} 上的零化命题。
 <!--ja-->
 ## 等しさは小さい
 
@@ -769,7 +769,7 @@ The bisimulation needs a few operations on `Ω₀ ℓ`{.Agda}. They are the oper
 <!--zh-->
 ### 小真值
 
-互模拟需要 `Ω₀ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯ ℓ`{.Agda} 的运算限制到层级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个层级上都是零化的。
+互模拟需要 `Ω₀ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
 <!--ja-->
 ### 小さな真理値
 
@@ -820,9 +820,9 @@ private
 - `glue₀`{.Agda} is `glueHProp♯`{.Agda} at these levels.
 - `glue₀-β`{.Agda} is `glueHProp♯-β`{.Agda}, the law that the glued value equals each part.
 <!--zh-->
-**构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿稠密命题粘合。稠密假设与取值都取在层级 `ℓ`{.Agda}。
+**构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿稠密命题粘合。稠密假设与取值都取在等级 `ℓ`{.Agda}。
 
-- `glue₀`{.Agda} 是这些层级上的 `glueHProp♯`{.Agda}。
+- `glue₀`{.Agda} 是这些等级上的 `glueHProp♯`{.Agda}。
 - `glue₀-β`{.Agda} 是 `glueHProp♯-β`{.Agda}，即粘合所得的值等于每个部分的定律。
 <!--ja-->
 **構成** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小さな真理値は、大きな真理値と同じように、稠密命題に沿って貼り合わされる。稠密な仮定も値もレベル `ℓ`{.Agda} で取る。
@@ -841,7 +841,7 @@ private
 <!--en-->
 **Construction** (`sep₀`{.Agda}) Two small truth values that are equal under a dense hypothesis are equal. This is `sepHProp♯`{.Agda} at level `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`sep₀`{.Agda}) 在稠密假设之下相等的两个小真值是相等的。这是层级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
+**构造** (`sep₀`{.Agda}) 在稠密假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
 <!--ja-->
 **構成** (`sep₀`{.Agda}) 稠密な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepHProp♯`{.Agda} である。
 <!--/-->
@@ -854,7 +854,7 @@ private
 <!--en-->
 **Construction** (`nn`{.Agda}) The double negation of a type at level `ℓ`{.Agda} is a small truth value, because every negation is null (`null¬`{.Agda}). It is the existence that the bisimulation uses.
 <!--zh-->
-**构造** (`nn`{.Agda}) 层级 `ℓ`{.Agda} 上类型的双重否定是小真值，因为每个否定都是零化的 (`null¬`{.Agda})。互模拟用的存在就是它。
+**构造** (`nn`{.Agda}) 等级 `ℓ`{.Agda} 上类型的双重否定是小真值，因为每个否定都是零化的 (`null¬`{.Agda})。互模拟用的存在就是它。
 <!--ja-->
 **構成** (`nn`{.Agda}) レベル `ℓ`{.Agda} の型の二重否定は小さな真理値である。どの否定も零化的だからである (`null¬`{.Agda})。双模倣が用いる存在はこれである。
 <!--/-->
@@ -873,7 +873,7 @@ private
 - `_∧₀_`{.Agda} is conjunction, null by `null∧`{.Agda}.
 - `∀₀`{.Agda} is universal quantification, null by `nullΠ`{.Agda}.
 <!--zh-->
-**构造** (`_∧₀_`{.Agda} `∀₀`{.Agda}) 合取以及对层级 `ℓ`{.Agda} 上类型的全称量化保持小真值。
+**构造** (`_∧₀_`{.Agda} `∀₀`{.Agda}) 合取以及对等级 `ℓ`{.Agda} 上类型的全称量化保持小真值。
 
 - `_∧₀_`{.Agda} 是合取，由 `null∧`{.Agda} 是零化的。
 - `∀₀`{.Agda} 是全称量化，由 `nullΠ`{.Agda} 是零化的。
@@ -1475,7 +1475,7 @@ The third case is a presented first set and a glued `y`{.Agda}. The bisimulation
 <!--en-->
 **Corollary** (`locallySmall`{.Agda}) Equality of sets has a small copy: the bisimulation `x ~ y`{.Agda} is a proposition at level `ℓ`{.Agda} equivalent to the path type. The hierarchy is therefore locally small, with no assumption.
 <!--zh-->
-**推论** (`locallySmall`{.Agda}) 集合之间的相等有一个小副本：互模拟 `x ~ y`{.Agda} 是层级 `ℓ`{.Agda} 上与路径类型等价的命题。因此层级是局部小的，无需任何假设。
+**推论** (`locallySmall`{.Agda}) 集合之间的相等有一个小副本：互模拟 `x ~ y`{.Agda} 是等级 `ℓ`{.Agda} 上与路径类型等价的命题。因此层级是局部小的，无需任何假设。
 <!--ja-->
 **系** (`locallySmall`{.Agda}) 集合の間の等しさには小さな複製がある。双模倣 `x ~ y`{.Agda} は、経路の型と同値なレベル `ℓ`{.Agda} の命題である。したがって階層は、仮定なしに局所的に小さい。
 <!--/-->
@@ -1547,7 +1547,7 @@ In the other direction the double negation is turned into the sheaf existential.
 
 Performance note: `∈-small`{.Agda} is sealed with `opaque`{.Agda} where it is defined. When it was transparent, its `elimProp`{.Agda} body was unfolded at every comparison of small memberships between projected members, and one consumer went from 0.4 s to 9.7 s.
 <!--zh-->
-**定理** (`∈-small`{.Agda}) 成员关系有一个小副本：对集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ v`{.Agda} 的底层命题等价于层级 `ℓ`{.Agda} 上的一个命题。具有小副本是命题 (`isPropHasSize`{.Agda})，所以 `elimProp`{.Agda} 可作用于 `v`{.Agda}。对呈现的集合，副本是 `∈sett≃`{.Agda} 中的双重否定；对粘合集合，它是对证明所取的、各部分小副本的全称量化，它们由 `equivΠCod`{.Agda} 等价。
+**定理** (`∈-small`{.Agda}) 成员关系有一个小副本：对集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ v`{.Agda} 的底层命题等价于等级 `ℓ`{.Agda} 上的一个命题。具有小副本是命题 (`isPropHasSize`{.Agda})，所以 `elimProp`{.Agda} 可作用于 `v`{.Agda}。对呈现的集合，副本是 `∈sett≃`{.Agda} 中的双重否定；对粘合集合，它是对证明所取的、各部分小副本的全称量化，它们由 `equivΠCod`{.Agda} 等价。
 
 性能说明：`∈-small`{.Agda} 在定义处用 `opaque`{.Agda} 封住。它透明时，它的 `elimProp`{.Agda} 定义体在每次比较投影元素之间的小成员关系时都被展开，一个使用者因此从 0.4 秒变为 9.7 秒。
 <!--ja-->
@@ -1635,7 +1635,7 @@ presented = elimProp (λ v → isPresented v .snd)
 <!--en-->
 Fix a condition `φ`{.Agda} on sets valued in the small truth values. Because `φ`{.Agda} is small, the indices `x`{.Agda} of a presentation `ix`{.Agda} for which `φ (ix x)`{.Agda} holds form a type at level `ℓ`{.Agda}, and so they index a set. The module below defines this separation `separate₀`{.Agda} by recursion, and proves that its members are exactly the members of the original set that satisfy `φ`{.Agda}.
 <!--zh-->
-固定一个取值于小真值的集合上的条件 `φ`{.Agda}。因为 `φ`{.Agda} 是小的，使 `φ (ix x)`{.Agda} 成立的呈现 `ix`{.Agda} 的指标 `x`{.Agda} 构成层级 `ℓ`{.Agda} 上的类型，所以它们可以索引一个集合。下面的模块对递归地定义这一分离 `separate₀`{.Agda}，并证明它的元素恰是原集合中满足 `φ`{.Agda} 的元素。
+固定一个取值于小真值的集合上的条件 `φ`{.Agda}。因为 `φ`{.Agda} 是小的，使 `φ (ix x)`{.Agda} 成立的呈现 `ix`{.Agda} 的指标 `x`{.Agda} 构成等级 `ℓ`{.Agda} 上的类型，所以它们可以索引一个集合。下面的模块对递归地定义这一分离 `separate₀`{.Agda}，并证明它的元素恰是原集合中满足 `φ`{.Agda} 的元素。
 <!--ja-->
 小さな真理値に値をとる集合上の条件 `φ`{.Agda} を固定する。`φ`{.Agda} は小さいので、提示 `ix`{.Agda} の添字 `x`{.Agda} のうち `φ (ix x)`{.Agda} が成り立つものはレベル `ℓ`{.Agda} の型をなし、したがって集合を添字づける。次のモジュールは、この分離 `separate₀`{.Agda} を再帰で定義し、その要素がちょうど元の集合の要素のうち `φ`{.Agda} を満たすものであることを証明する。
 <!--/-->
@@ -1651,7 +1651,7 @@ module _ (φ : V♯ → Ω₀ ℓ) where
 <!--en-->
 **Construction** (`Sub`{.Agda}) The subtype of the indices of a presentation whose value satisfies `φ`{.Agda}. It is a type at level `ℓ`{.Agda} because the truth value `φ (ix x)`{.Agda} is small.
 <!--zh-->
-**构造** (`Sub`{.Agda}) 呈现中其取值满足 `φ`{.Agda} 的指标所成的子类型。它位于层级 `ℓ`{.Agda}，因为真值 `φ (ix x)`{.Agda} 是小的。
+**构造** (`Sub`{.Agda}) 呈现中其取值满足 `φ`{.Agda} 的指标所成的子类型。它位于等级 `ℓ`{.Agda}，因为真值 `φ (ix x)`{.Agda} 是小的。
 <!--ja-->
 **構成** (`Sub`{.Agda}) 提示の添字のうち、値が `φ`{.Agda} を満たすものの部分型。真理値 `φ (ix x)`{.Agda} が小さいので、これはレベル `ℓ`{.Agda} の型である。
 <!--/-->
@@ -1839,7 +1839,7 @@ The hierarchy `V♯`{.Agda} is the higher inductive type of presented sets, with
 <!--zh-->
 ## 小结
 
-层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿稠密命题的粘合与分离，以及集合截断。它是层 (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此层级是一个层，其中集合的相等与成员关系都是小的，这一切除宇宙层级外不用任何假设。
+层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿稠密命题的粘合与分离，以及集合截断。它是层 (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此层级是一个层，其中集合的相等与成员关系都是小的，这一切除宇宙等级外不用任何假设。
 <!--ja-->
 ## まとめ
 

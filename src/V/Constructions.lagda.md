@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separate`{.Agda} by conditions valued in null propositions, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction except separation needs at most Ω¬¬-resizing, through the presentations of sets and the small codes of truth values; separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes an instance `nr`{.Agda} of null resizing, which gives the condition a small copy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要稳定命题宇宙换级，它经由集合的呈现与真值的小编码起作用；对层级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题换级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造层级 `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题的条件作分离的 `separate`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。除分离之外，每个构造至多需要稳定命题宇宙降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离还要取零化命题降级的实例 `nr`{.Agda}，它为条件提供小副本。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、零化命題に値をとる条件による分出 `separate`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。分出以外の構成は、集合の提示と真理値の小さな符号を通して、せいぜい安定命題宇宙リサイズを必要とするだけである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、さらに零化命題リサイズの実例 `nr`{.Agda} を受け取り、それが条件に小さな複製を与える。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -44,7 +44,7 @@ The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of leve
 <!--zh-->
 ## 由族给出的集合
 
-构造子 `sett`{.Agda} 由层级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于零化命题 `Ω♯ ℓ`{.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
+构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于零化命题 `Ω♯ ℓ`{.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
 ## 族で与えられる集合
 
@@ -105,7 +105,7 @@ The first sets have the smallest index types. For each of them we characterize m
 
 最先的几个集合所用的索引类型最小。对其中每一个，我们刻画它的成员关系，并由 `extensionality`{.Agda} 知这一刻画确定该集合。
 
-**构造** (`∅`{.Agda}) 空集以空类型提升到层级 `ℓ`{.Agda} 所得的 `⊥* {ℓ}`{.Agda} 为索引，索引映射是空函数。
+**构造** (`∅`{.Agda}) 空集以空类型提升到等级 `ℓ`{.Agda} 所得的 `⊥* {ℓ}`{.Agda} 为索引，索引映射是空函数。
 <!--ja-->
 ## 空集合、一元集合、対
 
@@ -501,7 +501,7 @@ infix 30 #_
 <!--en-->
 **Construction** (`ω`{.Agda}) The set of natural numbers is indexed by the lift of `ℕ`{.Agda} to level `ℓ`{.Agda}, and sends `n`{.Agda} to the numeral `# n`{.Agda}; `lower`{.Agda} returns from the lift.
 <!--zh-->
-**构造** (`ω`{.Agda}) 自然数集以 `ℕ`{.Agda} 提升到层级 `ℓ`{.Agda} 所得的类型为索引，并把 `n`{.Agda} 送到数码 `# n`{.Agda}；`lower`{.Agda} 从提升中取回。
+**构造** (`ω`{.Agda}) 自然数集以 `ℕ`{.Agda} 提升到等级 `ℓ`{.Agda} 所得的类型为索引，并把 `n`{.Agda} 送到数码 `# n`{.Agda}；`lower`{.Agda} 从提升中取回。
 <!--ja-->
 **構成** (`ω`{.Agda}) 自然数の集合は `ℕ`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`n`{.Agda} を数項 `# n`{.Agda} へ送る。`lower`{.Agda} は持ち上げから戻す。
 <!--/-->
@@ -557,7 +557,7 @@ A condition on the members of a set can select a subset only if the selected ind
 <!--zh-->
 ## 分离
 
-对集合成员的条件，只有当被选中的索引构成小类型时，才能选出一个子集。下面的条件 `φ`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上的零化命题族，凡是对累积层级量化的陈述都是如此，所以它不能直接充当层级 `ℓ`{.Agda} 的族的索引。零化命题换级把每个这样的命题换成层级 `ℓ`{.Agda} 上与之等价的命题。该模块固定零化命题换级的实例 `nr`{.Agda}、集合 `v`{.Agda}、条件 `φ`{.Agda} 以及它的零化性 `nφ`{.Agda}。
+对集合成员的条件，只有当被选中的索引构成小类型时，才能选出一个子集。下面的条件 `φ`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题族，凡是对累积层级量化的陈述都是如此，所以它不能直接充当等级 `ℓ`{.Agda} 的族的索引。零化命题降级把每个这样的命题降到等级 `ℓ`{.Agda}，得到与之等价的命题。该模块固定零化命题降级的实例 `nr`{.Agda}、集合 `v`{.Agda}、条件 `φ`{.Agda} 以及它的零化性 `nφ`{.Agda}。
 <!--ja-->
 ## 分出
 
@@ -668,7 +668,7 @@ A subset of `v`{.Agda} is determined by which members of `v`{.Agda} it contains,
 <!--zh-->
 ## 幂集
 
-`v`{.Agda} 的一个子集由它含有 `v`{.Agda} 的哪些成员所确定，而这些成员由小类型 `⟪ v ⟫`{.Agda} 索引。因此子集由一个从 `⟪ v ⟫`{.Agda} 到某个小真值类型的函数编码，幂集则以所有这样的编码为索引。稳定命题宇宙换级通过模块 `Encoding`{.Agda} 提供这个小类型：层级 `ℓ`{.Agda} 的类型 `Ω`{.Agda}，它等价于小真值 `Ω₀ ℓ`{.Agda}，并带有映射 `code`{.Agda} 与 `decode`{.Agda}。由 `∈-small`{.Agda}，一个集合属于另一个集合的陈述有小副本，其零化性是 `∈-smallNull`{.Agda}，所以 `∈₀ z x`{.Agda} 是一个小真值。
+`v`{.Agda} 的一个子集由它含有 `v`{.Agda} 的哪些成员所确定，而这些成员由小类型 `⟪ v ⟫`{.Agda} 索引。因此子集由一个从 `⟪ v ⟫`{.Agda} 到某个小真值类型的函数编码，幂集则以所有这样的编码为索引。稳定命题宇宙降级通过模块 `Encoding`{.Agda} 提供这个小类型：等级 `ℓ`{.Agda} 的类型 `Ω`{.Agda}，它等价于小真值 `Ω₀ ℓ`{.Agda}，并带有映射 `code`{.Agda} 与 `decode`{.Agda}。由 `∈-small`{.Agda}，一个集合属于另一个集合的陈述有小副本，其零化性是 `∈-smallNull`{.Agda}，所以 `∈₀ z x`{.Agda} 是一个小真值。
 <!--ja-->
 ## 冪集合
 
@@ -698,7 +698,7 @@ subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩♯) (λ t → �
 <!--en-->
 **Construction** (`𝒫V`{.Agda}) The power set is indexed by all codes of subsets and sends the code `c`{.Agda} to `subsetOf v c`{.Agda}. Its index type `⟪ v ⟫ → Ω`{.Agda} lives at level `ℓ`{.Agda}, so the power set is again a set of the hierarchy.
 <!--zh-->
-**构造** (`𝒫V`{.Agda}) 幂集以所有子集的编码为索引，并把编码 `c`{.Agda} 送到 `subsetOf v c`{.Agda}。它的索引类型 `⟪ v ⟫ → Ω`{.Agda} 位于层级 `ℓ`{.Agda}，所以幂集仍是累积层级的集合。
+**构造** (`𝒫V`{.Agda}) 幂集以所有子集的编码为索引，并把编码 `c`{.Agda} 送到 `subsetOf v c`{.Agda}。它的索引类型 `⟪ v ⟫ → Ω`{.Agda} 位于等级 `ℓ`{.Agda}，所以幂集仍是累积层级的集合。
 <!--ja-->
 **構成** (`𝒫V`{.Agda}) 冪集合はすべての部分集合の符号で添字づけられ、符号 `c`{.Agda} を `subsetOf v c`{.Agda} に送る。添字型 `⟪ v ⟫ → Ω`{.Agda} はレベル `ℓ`{.Agda} にあるので、冪集合も階層の集合である。
 <!--/-->
@@ -711,7 +711,7 @@ subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩♯) (λ t → �
 <!--en-->
 **Definition** (`_⊆ᵗ_`{.Agda}) The inclusion `x ⊆ᵗ y`{.Agda} says that every member of `x`{.Agda} belongs to `y`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the hierarchy.
 <!--zh-->
-**定义** (`_⊆ᵗ_`{.Agda}) 包含 `x ⊆ᵗ y`{.Agda} 说的是 `x`{.Agda} 的每个成员都属于 `y`{.Agda}。它位于层级 `ℓ-suc ℓ`{.Agda}，因为它对累积层级量化。
+**定义** (`_⊆ᵗ_`{.Agda}) 包含 `x ⊆ᵗ y`{.Agda} 说的是 `x`{.Agda} 的每个成员都属于 `y`{.Agda}。它位于等级 `ℓ-suc ℓ`{.Agda}，因为它对累积层级量化。
 <!--ja-->
 **定義** (`_⊆ᵗ_`{.Agda}) 包含 `x ⊆ᵗ y`{.Agda} は、`x`{.Agda} のすべての成員が `y`{.Agda} に属することを述べる。階層全体にわたって量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
@@ -851,7 +851,7 @@ The standard sets of the hierarchy are families `sett X ix`{.Agda} with a chosen
 <!--zh-->
 ## 小结
 
-累积层级的标准集合都是选定了索引类型的族 `sett X ix`{.Agda}，它们的成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画：空集 (`∅-empty`{.Agda})、单元素集与配对 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、并集 (`⋃→`{.Agda}、`⋃←`{.Agda})、后继 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、数码与 `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分离 (`separate→`{.Agda}、`separate←`{.Agda}) 以及幂集 (`power→`{.Agda}、`power←`{.Agda})。凡出现析取或存在之处，它都是层化存在量化，只能消去到零化命题中。换级在三处进入：并集、后继、分离与幂集通过集合的呈现，幂集通过真值的小编码，而对层级 `ℓ-suc ℓ`{.Agda} 上条件的分离通过零化命题换级。因此 ZF 的公理所要求的集合都存在于 `V♯`{.Agda} 中，每个都恰好具有预期的成员。
+累积层级的标准集合都是选定了索引类型的族 `sett X ix`{.Agda}，它们的成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画：空集 (`∅-empty`{.Agda})、单元素集与配对 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、并集 (`⋃→`{.Agda}、`⋃←`{.Agda})、后继 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、数码与 `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分离 (`separate→`{.Agda}、`separate←`{.Agda}) 以及幂集 (`power→`{.Agda}、`power←`{.Agda})。凡出现析取或存在之处，它都是层化存在量化，只能消去到零化命题中。降级在三处进入：并集、后继、分离与幂集通过集合的呈现，幂集通过真值的小编码，而对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离通过零化命题降级。因此 ZF 的公理所要求的集合都存在于 `V♯`{.Agda} 中，每个都恰好具有预期的成员。
 <!--ja-->
 ## まとめ
 

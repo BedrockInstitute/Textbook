@@ -63,12 +63,12 @@ document.querySelector('#run').onclick=async()=>{
   check(!!readerTerm,'body text retains its reader-term affordance');
   readerTerm.dispatchEvent(new w.MouseEvent('mouseenter'));
   tap(w,readerTerm);
-  await until(()=>!d.querySelector('#term-popup').hidden);
+  await until(()=>d.querySelector('#term-popup:not([aria-busy])'));
   check(d.querySelector('#term-popup-name').textContent==='对象语言'&&
     !d.querySelector('.definition-modal'),
     'touch hover followed by click keeps the prose term explanation open');
   tap(w,d.body);
-  check(d.querySelector('#term-popup').hidden,'outside touch closes the term explanation');
+  check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
   await load('/zh/Base.InternalClassical.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;

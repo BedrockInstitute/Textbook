@@ -81,7 +81,7 @@ Fix an ambient structure `𝒮` and a transitive class `M`; the inner world is t
 <!--en-->
 The section works under three fixed parameters: a structure `𝒮` whose carrier lives at level `ℓ-suc ℓ` and whose truth values are `Ω♯ ℓ`{.Agda}, a class `M` valued in `hProp (ℓ-suc ℓ)`{.Agda} on its carrier, and a proof `trans` of transitivity for the truth-value object `sheafTruth`{.Agda}. The carrier `S` and the relations `_∈ˢ_`, `_≈ˢ_`, valued in null propositions, belong to `𝒮`; the connectives and quantifiers of that truth-value object interpret the logical symbols. Nothing about `M` is used yet except that it is a class; transitivity enters the proof of the theorem, not the definitions that state it.
 <!--zh-->
-本节在三个固定参数下工作：载体层级为 `ℓ-suc ℓ`、真值为 `Ω♯ ℓ`{.Agda} 的结构 `𝒮`、其载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`、以及关于真值对象 `sheafTruth`{.Agda} 的传递性证明 `trans`。载体 `S` 与取值于零化命题的关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；该真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
+本节在三个固定参数下工作：载体等级为 `ℓ-suc ℓ`、真值为 `Ω♯ ℓ`{.Agda} 的结构 `𝒮`、其载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`、以及关于真值对象 `sheafTruth`{.Agda} 的传递性证明 `trans`。载体 `S` 与取值于零化命题的关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；该真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
 <!--ja-->
 この節は三つの固定パラメータのもとで進む。台のレベルが `ℓ-suc ℓ`、真理値が `Ω♯ ℓ`{.Agda} である構造 `𝒮`、その台上で `hProp (ℓ-suc ℓ)`{.Agda} に値を取るクラス `M`、そして真理値対象 `sheafTruth`{.Agda} に関する推移性の証明 `trans` である。台 `S` と零化命題に値を取る関係 `_∈ˢ_`、`_≈ˢ_` は `𝒮` に属し、その真理値対象の結合子と量化子が論理記号を解釈する。現時点で `M` について使うのはそれがクラスであることだけである。推移性が現れるのは定理の証明であり、それを述べる定義ではない。
 <!--/-->

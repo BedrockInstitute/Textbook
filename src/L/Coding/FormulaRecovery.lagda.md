@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

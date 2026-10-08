@@ -420,7 +420,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
-宿主命题在任意载体上构成真值对象，层逻辑中的命题亦然；当命题可以换级时，后者构成一个经典的真值对象。
+宿主命题在任意载体上构成真值对象，层逻辑中的命题亦然；当命题可以降级时，后者构成一个经典的真值对象。
 
 ## 语境谓词预层
 
@@ -1420,7 +1420,7 @@ Atoms and falsity impose nothing; conjunction and disjunction impose the one-sid
 <!--en-->
 An implication falls back to the exact obligation, lifted to the level of entailment.
 <!--zh-->
-蕴涵退回到精确义务，并抬升到蕴含关系的层级。
+蕴涵退回到精确义务，并抬升到蕴含关系的等级。
 <!--ja-->
 含意は正確な義務に戻り、含意関係のレベルへ持ち上げられる。
 <!--/-->

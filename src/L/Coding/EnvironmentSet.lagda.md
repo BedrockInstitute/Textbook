@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个层中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个层中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

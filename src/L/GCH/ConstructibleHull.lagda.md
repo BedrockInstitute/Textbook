@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter shows that the Skolem hull of a constructible set and every value of its collapse belong to the constructible universe, by coding the collapse and presenting the hull as an iteration through the natural numbers (`hullL`{.Agda}). With this, condensation applies to hulls of constructible sets (`condenses′`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、構成可能集合の Skolem 包と、その崩壊の各値が構成可能宇宙に属することを証明する。崩壊を符号化し、包を自然数にわたる反復として表す (`hullL`{.Agda})。これにより、構成可能集合の包に対して凝縮が適用できる (`condenses′`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

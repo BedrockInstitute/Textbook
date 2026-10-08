@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 For each ordinal of the constructible universe, this chapter shows that a cardinal representative exists, as a sheaf existential: an internal cardinal contained in the ordinal, with internal coded injections in both directions between the two (`cardOf`{.Agda}). It is found as the least ordinal into which the given ordinal injects. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

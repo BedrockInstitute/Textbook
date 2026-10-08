@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -453,7 +453,7 @@ Transitivity of `L`{.Agda} (`isL-trans`{.Agda}) turns a member of the constructi
 <!--en-->
 **Construction** (`smallAny`{.Agda}) The index of all formulas of all arities, `Σ[ n ∶ ℕ ] Formula ⟪ A .fst ⟫ n`{.Agda}, is a type at the level `ℓ`{.Agda}. The principle `smallDom`{.Agda} therefore applies to the family that sends a pair of an arity and a formula to its key. It returns a constructible set that contains every key. It contains many other sets too, and separation will remove them.
 <!--zh-->
-**构造** (`smallAny`{.Agda}) 所有元数下所有公式的下标 `Σ[ n ∶ ℕ ] Formula ⟪ A .fst ⟫ n`{.Agda} 是层级 `ℓ`{.Agda} 的类型。因此原理 `smallDom`{.Agda} 适用于把元数与公式的对送到它的键的族。它返回一个含有每个键的可构造集合。它也含有许多别的集合，随后由分离去掉。
+**构造** (`smallAny`{.Agda}) 所有元数下所有公式的下标 `Σ[ n ∶ ℕ ] Formula ⟪ A .fst ⟫ n`{.Agda} 是等级 `ℓ`{.Agda} 的类型。因此原理 `smallDom`{.Agda} 适用于把元数与公式的对送到它的键的族。它返回一个含有每个键的可构造集合。它也含有许多别的集合，随后由分离去掉。
 <!--ja-->
 **構成** (`smallAny`{.Agda}) すべてのアリティのすべての論理式の添字 `Σ[ n ∶ ℕ ] Formula ⟪ A .fst ⟫ n`{.Agda} は、レベル `ℓ`{.Agda} の型である。したがって原理 `smallDom`{.Agda} が、アリティと論理式の対をその鍵へ送る族に適用できる。それはすべての鍵を含む構成可能集合を返す。他の多くの集合も含むが、それらは分出が取り除く。
 <!--/-->

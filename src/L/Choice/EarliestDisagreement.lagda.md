@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter represents the earliest-disagreement order of each finite stage by a set of the constructible universe (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes used later in name comparison. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章用可构造宇宙中的集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即后文名字比较所用的码的比较关系。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用可构造宇宙中的集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即后文名字比较所用的码的比较关系。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、各有限段階上の最初の相違による順序を構成可能宇宙の集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは後の名前の比較で使われるコードの比較関係である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

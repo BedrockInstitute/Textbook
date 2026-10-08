@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves separation and replacement in the constructible universe for arbitrary first-order formulas (`hasSeparationL`{.Agda}, `hasReplacementL`{.Agda}). Separation relativizes the formula to a stage obtained by reflection, which makes its quantifiers bounded and reduces it to the bounded case; replacement places the image of a functional relation in a stage and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一层，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一层，再对它作分离。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一层，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一层，再对它作分离。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において、任意の一階論理式に対する分出と置換を証明する (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分出は論理式を、反映によって得られる段階へ相対化して量化子を有界にし、有界な場合に帰着させる。置換は関数的な関係の像をある段階に入れ、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

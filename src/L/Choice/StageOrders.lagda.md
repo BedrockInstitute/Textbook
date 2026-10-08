@@ -24,7 +24,7 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - How does a well-order of one stage induce an order on the sets born over it?
 - How do the orders of all smaller stages assemble into the order of a stage?
 <!--zh-->
-对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：诞生层不同的集合按诞生层排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：诞生层不同的集合按诞生层排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 
 可构造集合是某个更早的层的可定义子集，它首次可定义所在的层就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一层 `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个层上的序要用到它之下各层上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的层中取值，这就决定了序必须采取的形式。本章回答三个问题：
 

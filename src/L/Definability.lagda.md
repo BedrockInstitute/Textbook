@@ -20,7 +20,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -74,7 +74,7 @@ Everything below is relative to one set `A`{.Agda}, so it lives in the module `D
 <!--zh-->
 ## 集合的可定义子集
 
-以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于层级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一层。零化命题换级为每个真值提供小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
+以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。零化命题降级为每个真值提供小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
 <!--ja-->
 ## 集合の定義可能部分集合
 
@@ -159,7 +159,7 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 
 **Lemma** (`⊨ᵐ-small`{.Agda}) The truth value of a formula in an environment has a small copy, by the helpers `copy`{.Agda}, `allS`{.Agda}, `someS`{.Agda}, `andS`{.Agda}, `orS`{.Agda} and `impS`{.Agda}.
 <!--zh-->
-公式的真值位于层级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为层级元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题换级。原子公式有小副本，因为层级是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词保持小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词：`from`{.Agda} 为每个成员找到它在 `⟪ A ⟫`{.Agda} 中的名字。存在量词取小的仅仅存在的双重否定，在同一层级上它就是层化存在量化 (`∥∥♯≃¬¬`{.Agda})。证明被封装，后面各章只看到副本。
+公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为层级元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为层级是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词保持小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词：`from`{.Agda} 为每个成员找到它在 `⟪ A ⟫`{.Agda} 中的名字。存在量词取小的仅仅存在的双重否定，在同一等级上它就是层化存在量化 (`∥∥♯≃¬¬`{.Agda})。证明被封装，后面各章只看到副本。
 
 **引理** (`⊨ᵐ-small`{.Agda}) 公式在环境中的真值有小副本，借助辅助引理 `copy`{.Agda}、`allS`{.Agda}、`someS`{.Agda}、`andS`{.Agda}、`orS`{.Agda} 与 `impS`{.Agda}。
 <!--ja-->
@@ -286,7 +286,7 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 <!--en-->
 **Construction** (`Def`{.Agda}) The set `Def`{.Agda} collects the subsets defined by all formulas, and is indexed by the formulas themselves. A formula is an element of an inductive type at level `ℓ`{.Agda}, so it is a legitimate small index: the syntax serves as the index set.
 <!--zh-->
-**构造** (`Def`{.Agda}) 集合 `Def`{.Agda} 收集所有公式所定义的子集，以公式本身为索引。公式是层级 `ℓ`{.Agda} 的归纳类型的元素，所以是合法的小索引：语法充当索引集。
+**构造** (`Def`{.Agda}) 集合 `Def`{.Agda} 收集所有公式所定义的子集，以公式本身为索引。公式是等级 `ℓ`{.Agda} 的归纳类型的元素，所以是合法的小索引：语法充当索引集。
 <!--ja-->
 **構成** (`Def`{.Agda}) 集合 `Def`{.Agda} はすべての論理式が定義する部分集合を集め、論理式そのものを添字とする。論理式はレベル `ℓ`{.Agda} の帰納型の要素なので、正当な小さな添字である。構文が添字集合として働く。
 <!--/-->
@@ -614,7 +614,7 @@ For a set `A`{.Agda}, the formulas with constants from the presentation `⟪ A �
 <!--zh-->
 ## 小结
 
-对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题换级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐层应用 `Def`{.Agda} 来构造可构造层级。
+对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题降级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐层应用 `Def`{.Agda} 来构造可构造层级。
 <!--ja-->
 ## まとめ
 

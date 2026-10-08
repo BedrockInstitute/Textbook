@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that the formula `envSetAt`{.Agda}, which describes a set of environments by its members, agrees with the constructed set `envSet`{.Agda}. A set that satisfies the description has exactly the members of `envSet`{.Agda}, and `envSet`{.Agda} itself satisfies the description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、環境の集合をその要素で記述する論理式 `envSetAt`{.Agda} が、構成された集合 `envSet`{.Agda} と一致することを証明する。この記述を満たす集合の要素は `envSet`{.Agda} の要素にちょうど一致し、`envSet`{.Agda} 自身もこの記述を満たす。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

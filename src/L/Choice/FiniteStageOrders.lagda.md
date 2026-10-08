@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the limit stage (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成极限层上的良序 (`limitOrder`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成极限层上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、極限段階上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -49,7 +49,7 @@ The sets of this chapter are elements of the carrier `S`{.Agda} of the structure
 <!--zh-->
 ## 集合、成员关系与经典推理
 
-本章的集合都是累积层级的结构 `𝒮ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律。经典推理只通过模块 `Classical`{.Agda} 获得，该模块在换级假设 `Ωr`{.Agda} 处实例化：`excluded-middle`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定层级 `ℓ-suc ℓ`{.Agda} 上的任意命题，`byCases`{.Agda} 用这样的判定证明零化的目标，`null→stable`{.Agda} 则从零化命题中消去双重否定。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
+本章的集合都是累积层级的结构 `𝒮ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律。经典推理只通过模块 `Classical`{.Agda} 获得，该模块在降级假设 `Ωr`{.Agda} 处实例化：`excluded-middle`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定等级 `ℓ-suc ℓ`{.Agda} 上的任意命题，`byCases`{.Agda} 用这样的判定证明零化的目标，`null→stable`{.Agda} 则从零化命题中消去双重否定。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
 <!--ja-->
 ## 集合、所属と古典的推論
 
@@ -618,7 +618,7 @@ The helper `cons`{.Agda} extends a function on the tail positions by the value `
 <!--en-->
 **Lemma** (`decisions`{.Agda}) For a family `Q`{.Agda} of propositions at level `ℓ-suc ℓ`{.Agda} indexed by `Fin n`{.Agda}, there is, in the sheaf existential, an explicit decision `Dec′ ⟨ Q i ⟩`{.Agda} at every position. This is `finChoice`{.Agda} applied to the internal excluded middle at each position. It is the point where classical reasoning enters the construction of masks, and every consumer must have a null goal.
 <!--zh-->
-**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为指标、层级为 `ℓ-suc ℓ`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上的内部排中律。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
+**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为指标、等级为 `ℓ-suc ℓ`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上的内部排中律。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
 <!--ja-->
 **補題** (`decisions`{.Agda}) `Fin n`{.Agda} で添字づけられた、レベル `ℓ-suc ℓ`{.Agda} の命題の族 `Q`{.Agda} に対し、層化存在量化の中で、すべての位置に明示的な判定 `Dec′ ⟨ Q i ⟩`{.Agda} が存在する。これは各位置の内部排中律に `finChoice`{.Agda} を適用したものである。古典的推論がマスクの構成に入るのはここであり、利用する側のゴールは必ず零化命題でなければならない。
 <!--/-->
@@ -987,7 +987,7 @@ module Search {A : Type (ℓ-suc ℓ)} (_≺_ : A → A → Type (ℓ-suc ℓ))
 <!--en-->
 **Definition** (`Least`{.Agda}) For a property `P`{.Agda}, an element `m`{.Agda} is least when it satisfies `P`{.Agda} and no element below `m`{.Agda} satisfies `P`{.Agda}. The property takes values in propositions at level `ℓ-suc ℓ`{.Agda}, the level at which the classical decisions are available.
 <!--zh-->
-**定义** (`Least`{.Agda}) 对性质 `P`{.Agda}，元素 `m`{.Agda} 称为最小的，若它满足 `P`{.Agda}，而且 `m`{.Agda} 之下的元素都不满足 `P`{.Agda}。性质取值于层级 `ℓ-suc ℓ`{.Agda} 的命题，这正是经典判定可用的层级。
+**定义** (`Least`{.Agda}) 对性质 `P`{.Agda}，元素 `m`{.Agda} 称为最小的，若它满足 `P`{.Agda}，而且 `m`{.Agda} 之下的元素都不满足 `P`{.Agda}。性质取值于等级 `ℓ-suc ℓ`{.Agda} 的命题，这正是经典判定可用的等级。
 <!--ja-->
 **定義** (`Least`{.Agda}) 性質 `P`{.Agda} に対し、要素 `m`{.Agda} が最小であるとは、`m`{.Agda} が `P`{.Agda} を満たし、`m`{.Agda} より下のどの要素も `P`{.Agda} を満たさないことをいう。性質はレベル `ℓ-suc ℓ`{.Agda} の命題に値をとり、これは古典的な判定が使えるレベルである。
 <!--/-->
@@ -1547,7 +1547,7 @@ Both are propositions at level `ℓ-suc ℓ`{.Agda}, which is what allows `byCas
 - `Apart`{.Agda} 说点 `w`{.Agda} 恰好属于 `x`{.Agda} 与 `y`{.Agda} 之一，它是这两种可能的层化存在量化。
 - `Some`{.Agda} 说 `A`{.Agda} 中有某个成员是分离的，同样是层化存在量化。
 
-二者都是层级 `ℓ-suc ℓ`{.Agda} 上的命题，这使 `byCases`{.Agda} 可以判定 `Some`{.Agda}。
+二者都是等级 `ℓ-suc ℓ`{.Agda} 上的命题，这使 `byCases`{.Agda} 可以判定 `Some`{.Agda}。
 <!--ja-->
 **構成** (`Apart`{.Agda} `Some`{.Agda})
 
@@ -2261,7 +2261,7 @@ IsLevel a k = (a .fst ∈ᵗ finiteStage k) × ((m : ℕ) → m < k → a .fst �
 <!--en-->
 **Fact** (`isPropIsLevel`{.Agda}) Being the level is a proposition: the first component is a membership, which is a proposition, and the second is a function into the empty type. The packaged form `IsLevelₚ`{.Agda} below records this as a proposition of the right level.
 <!--zh-->
-**事实** (`isPropIsLevel`{.Agda}) 成为层次是一个命题：第一分量是成员关系，它是命题，第二分量是到空类型的函数。下面的打包形式 `IsLevelₚ`{.Agda} 把它记录为恰当层级上的命题。
+**事实** (`isPropIsLevel`{.Agda}) 成为层次是一个命题：第一分量是成员关系，它是命题，第二分量是到空类型的函数。下面的打包形式 `IsLevelₚ`{.Agda} 把它记录为恰当等级上的命题。
 <!--ja-->
 **事実** (`isPropIsLevel`{.Agda}) 水準であることは命題である。第一成分は所属で命題であり、第二成分は空型への関数だからである。次の包んだ形 `IsLevelₚ`{.Agda} は、これを適切なレベルの命題として記録する。
 <!--/-->

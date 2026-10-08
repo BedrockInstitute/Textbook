@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the numerals `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski ordered pair `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在累积层级的载体上提供通用语法编码所需的两个单射运算：数码 `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski 有序对 `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在累积层级的载体上提供通用语法编码所需的两个单射运算：数码 `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski 有序对 `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される数項 `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の順序対 `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->

@@ -19,7 +19,7 @@ The carrier of the order and the order relation itself need not sit at the same 
 
 Two mathematical notions then do the work, each in its sheafified form. Well-foundedness is phrased through the accessibility predicate `Sheafified.Acc♯`{.Agda}: an element is accessible when every strictly smaller element is accessible in turn, and accessibility may also be glued along dense propositions. A relation is well founded when every element is accessible. These accessibility certificates are what license the recursive descent of the search. Trichotomy, in turn, is the comparison data that makes least witnesses unique; it is now stated as a sheaf existential, which records that one of the three outcomes holds without choosing which. The natural-number order supplies both notions already in plain form, so its instance requires assembly rather than a fresh proof: ordinary accessibility is converted into `Sheafified.Acc♯`{.Agda}, and a decided comparison is wrapped as a sheaf existential.
 <!--zh-->
-序的载体与序关系本身不必处在同一宇宙层级：关系可以取值于固定层级 `ℓ-suc ℓ`{.Agda}，即本模块的层级参数 `ℓ`{.Agda} 的下一级，而载体住在任意层级。这种区分只关乎一般性，与搜索的数学无关；下文的最小元论证只用这两个层级来说明它在哪个层级提出问题。
+序的载体与序关系本身不必处在同一宇宙等级：关系可以取值于固定等级 `ℓ-suc ℓ`{.Agda}，即本模块的等级参数 `ℓ`{.Agda} 的下一级，而载体住在任意等级。这种区分只关乎一般性，与搜索的数学无关；下文的最小元论证只用这两个等级来说明它在哪个等级提出问题。
 
 随后真正工作的是两个数学概念，它们都取层化的形式。良基性通过可及性谓词 `Sheafified.Acc♯`{.Agda} 表述：一个元素可及，意思是每个严格更小的元素也依次可及，并且可及性还可以沿稠密命题粘合；每个元素都可及时，关系是良基的。正是这些可及性证书为搜索的递归下降提供许可。三分律则是使极小见证唯一的比较数据；它现在表述为层化存在量化，只记录三种结果之一成立，而不选定是哪一种。自然数上的序已经以朴素形式具备这两个概念，因此它的实例只需组装而无需另证：普通的可及性被转换为 `Sheafified.Acc♯`{.Agda}，已判定的比较则被包装成层化存在量化。
 <!--ja-->
@@ -52,7 +52,7 @@ The chapter first defines comparison data, then states the order laws together, 
 
 设自然数的一个性质至少对一个数成立。那么它对一个最小的数成立：见证之中必有最小者。对于一般的严格良序，本章采用从已知见证出发的下降论证：若仍有严格更小的元素满足该性质，就移到那里重复；若没有，当前元素即为最小。序的良基性保证这样的下降不可能永远继续，因此过程会停在某个最小见证处。
 
-本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐层下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由零化命题逻辑的内部排中律判定，而它之所以可用，是因为目标是零化命题。外部不假设任何排中律或选择原理；搜索只用到其问题所在层级上命题的内部排中律，最后的提取则从层化命题宇宙换级这个模块参数的零化命题换级一半得到它。搜索先给出极小见证的层化存在量化，再由唯一性提取出真正的元素。
+本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐层下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由零化命题逻辑的内部排中律判定，而它之所以可用，是因为目标是零化命题。外部不假设任何排中律或选择原理；搜索只用到其问题所在等级上命题的内部排中律，最后的提取则从层化命题宇宙降级这个模块参数的零化命题降级一半得到它。搜索先给出极小见证的层化存在量化，再由唯一性提取出真正的元素。
 
 本章先定义比较数据，再把序定律一并陈述，然后证明「是极小元」是命题且极小见证存在，再由此提取出真正的极小元，最后把自然数上的严格序组装成实例，使搜索在那里具体可用。
 <!--ja-->
@@ -95,7 +95,7 @@ Comparing two elements of a strict well-order has three possible outcomes, and l
 <!--zh-->
 ## 作为数据的三歧
 
-比较严格良序的两个元素有三种可能结果，后续证明需要按出现的结果分情形推理。因此我们把比较表示为带三个构造子的归纳类型，各构造子携带自己的证据：一个方向严格关系的证明、一个相等，或另一方向的证明。由于三个选项是构造子标签而非嵌套的和类型，证明可以直接检查比较并指出自己所在的情形。三个类型各自可处于自己的宇宙层级，比较类型落在三者的最大层级。
+比较严格良序的两个元素有三种可能结果，后续证明需要按出现的结果分情形推理。因此我们把比较表示为带三个构造子的归纳类型，各构造子携带自己的证据：一个方向严格关系的证明、一个相等，或另一方向的证明。由于三个选项是构造子标签而非嵌套的和类型，证明可以直接检查比较并指出自己所在的情形。三个类型各自可处于自己的宇宙等级，比较类型落在三者的最大等级。
 <!--ja-->
 ## データとしての三分律
 
@@ -125,7 +125,7 @@ A strict well-order is not just a relation: it is a relation together with the l
 <!--zh-->
 ## 束
 
-严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与层这一层面：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙层级：`A`{.Agda} 住在层级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一层宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
+严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与层这一层面：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A`{.Agda} 住在等级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
 <!--ja-->
 ## 狭義整列順序の構造
 
@@ -259,7 +259,7 @@ The function `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, th
 <!--en-->
 Here is the search itself. It takes internal excluded middle `em`{.Agda} for the propositions at the level `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} where the questions are asked, a predicate `P`{.Agda}, and a sheaf-existential inhabitant of the subset of witnesses, and returns a sheaf existential of a least witness together with its leastness data. The argument descends along the well-order: from any starting witness, ask whether some strictly smaller element still satisfies `P`{.Agda}. If yes, recurse there, which terminates because each recursion moves strictly down and accessibility is handed along. If no, the current element is least by definition. Each step needs a classical decision of a proposition built from the arbitrary predicate, and that is the only place classical reasoning enters. It is the internal excluded middle of the logic of null propositions, usable here because the goal is null; the statement and the order laws themselves mention no excluded middle.
 <!--zh-->
-现在给出搜索本身。它取提出问题的层级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的内部排中律 `em`{.Agda}，再取谓词 `P`{.Agda}，以及见证子集的层化存在量化意义下的居民，返回极小见证的层化存在量化，连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`{.Agda}。若有，就在那里递归；由于每次递归严格向下移动且可及性逐层下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是经典推理进入的唯一位置。它是零化命题逻辑的内部排中律，在这里可用是因为目标是零化命题；陈述本身与序定律都不涉及排中律。
+现在给出搜索本身。它取提出问题的等级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的内部排中律 `em`{.Agda}，再取谓词 `P`{.Agda}，以及见证子集的层化存在量化意义下的居民，返回极小见证的层化存在量化，连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`{.Agda}。若有，就在那里递归；由于每次递归严格向下移动且可及性逐层下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是经典推理进入的唯一位置。它是零化命题逻辑的内部排中律，在这里可用是因为目标是零化命题；陈述本身与序定律都不涉及排中律。
 <!--ja-->
 これが探索そのものである。問いが発せられるレベル `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} の命題についての内部排中律 `em`{.Agda}、述語 `P`{.Agda}、そして証人の部分集合の層化存在量化としての住人を受け取り、最小性のデータを伴った最小証人の層化存在量化を返す。議論は整列順序に沿って降下する。任意の出発点の証人から、「より真に小さく `P`{.Agda} を満たす要素があるか」を問い、あればそこで再帰する。再帰のたびに真に下へ移動し、到達可能性が受け渡されるため、これは停止する。なければ、現在の要素が定義により最小である。各段階では任意の述語から構成される命題の古典的判定が必要であり、これが古典的推論が入る唯一の場所である。それは零化命題の論理の内部排中律であり、ゴールが零化命題なのでここで使える。主張自体と順序の法則は排中律に触れない。
 <!--/-->
@@ -282,7 +282,7 @@ The elimination of the hypothesis is legitimate because the target is itself a s
 <!--en-->
 The auxiliary definitions fix what the descent proves. The first is the case analysis on the internal decision: `byCases`{.Agda} uses `rec♯`{.Agda} to eliminate the decision `em Q`{.Agda} into any null goal, and the level bookkeeping ensures the decision is taken at exactly the level of the data involved.
 <!--zh-->
-这些辅助定义确定下降要证明什么。第一个是对内部判定的分情形：`byCases`{.Agda} 用 `rec♯`{.Agda} 把判定 `em Q`{.Agda} 消去到任意零化目标中；层级簿记保证判定恰好在所涉数据所在的层级作出。
+这些辅助定义确定下降要证明什么。第一个是对内部判定的分情形：`byCases`{.Agda} 用 `rec♯`{.Agda} 把判定 `em Q`{.Agda} 消去到任意零化目标中；等级簿记保证判定恰好在所涉数据所在的等级作出。
 <!--ja-->
 これらの補助定義は、降下が何を証明するのかを定める。最初は内部の判定についての場合分けである。`byCases`{.Agda} は `rec♯`{.Agda} によって判定 `em Q`{.Agda} を任意の零化命題のゴールへ除去し、レベルの帳簿づけにより、判定はまさに関係するデータのレベルで行われる。
 <!--/-->
@@ -406,7 +406,7 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
 <!--en-->
 The search so far yields only a sheaf existential of a least witness. The module `Least`{.Agda} turns it into data. It assumes Ω♯-resizing `Ωr : ΩResizing♯ ℓ`{.Agda} and a carrier `A : Type (ℓ-suc ℓ)`{.Agda} that is a set and a sheaf, together with a strict well-order `w`{.Agda} on it.
 <!--zh-->
-到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙换级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是层的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
+到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙降级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是层的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
 <!--ja-->
 ここまでの探索は最小証人の層化存在量化を与えるだけである。モジュール `Least`{.Agda} はそれをデータに変える。層化命題宇宙リサイズ `Ωr : ΩResizing♯ ℓ`{.Agda} と、集合かつ層である台 `A : Type (ℓ-suc ℓ)`{.Agda}、およびその上の狭義整列順序 `w`{.Agda} を仮定する。
 <!--/-->
@@ -423,7 +423,7 @@ module Least (Ωr : ΩResizing♯ ℓ) {A : Type (ℓ-suc ℓ)} (w : SWO♯ A)
 <!--en-->
 The operation `leastOf`{.Agda} applies `leastExists`{.Agda} with the internal excluded middle that `Classical`{.Agda} derives from the null resizing `Ω♯r→NR Ωr`{.Agda}, and then extracts: leastness is null and least witnesses are unique, so the definite description `extract`{.Agda} returns an actual least element together with its leastness data.
 <!--zh-->
-运算 `leastOf`{.Agda} 先用 `Classical`{.Agda} 由零化命题换级 `Ω♯r→NR Ωr`{.Agda} 导出的内部排中律应用 `leastExists`{.Agda}，再作提取：最小性是零化命题，极小见证又唯一，所以限定摹状词 `extract`{.Agda} 返回真正的极小元及其最小性数据。
+运算 `leastOf`{.Agda} 先用 `Classical`{.Agda} 由零化命题降级 `Ω♯r→NR Ωr`{.Agda} 导出的内部排中律应用 `leastExists`{.Agda}，再作提取：最小性是零化命题，极小见证又唯一，所以限定摹状词 `extract`{.Agda} 返回真正的极小元及其最小性数据。
 <!--ja-->
 演算 `leastOf`{.Agda} は、`Classical`{.Agda} が零化命題リサイズ `Ω♯r→NR Ωr`{.Agda} から導く内部排中律で `leastExists`{.Agda} を適用してから取り出す。最小性は零化命題であり最小証人は一意なので、確定記述 `extract`{.Agda} が実際の最小要素とその最小性のデータを返す。
 <!--/-->
@@ -477,7 +477,7 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 
 自然数上的通常严格序满足束的全部四条定律，其良基性对上侧自然数作归纳即得。本节组装 `natOrder : SWO♯ {ℓ-zero} ℕ`{.Agda}。关于通常的序，库中已有全部所需材料，因此这个束只需组装而无需另行证明：关系、非自反性与传递性取自库，良基性是库的朴素可及性转换成层化的可及性，三分律则是库的三路判定程序、其答案按本章构造子重新命名，再包装成层化存在量化。已判定的比较正是这个较弱陈述最简单的实例。
 
-剩下的一步是真正的调整。自然数上的序处在最底宇宙层级，而束的关系取值于固定层级 `ℓ-suc ℓ`{.Agda}；因此每次比较都要用 `Lift`{.Agda} 包一层，它只改变类型所在的层级，不改变其居民。
+剩下的一步是真正的调整。自然数上的序处在最底宇宙等级，而束的关系取值于固定等级 `ℓ-suc ℓ`{.Agda}；因此每次比较都要用 `Lift`{.Agda} 包一层，它只改变类型所在的等级，不改变其居民。
 <!--ja-->
 ## 自然数の整列順序
 
@@ -489,7 +489,7 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 <!--en-->
 `liftAcc`{.Agda} transports accessibility data from the plain order to its lifted copy. Given `acc r`{.Agda} at `n`{.Agda}, it returns `acc`{.Agda} of a function that, from `m`{.Agda} below `n`{.Agda} in the lifted order, first unwraps the lifted proof with `lower`{.Agda} and recurses at `m`{.Agda}. This is structural recursion on the accessibility argument, the same pattern that lies behind the accessibility induction of the search, and it still concerns the library's plain `Acc`{.Agda}; the sheafified version is produced only in the `wf∙`{.Agda} field below. Note the two universe arguments of `Lift`{.Agda}: the source stays at zero and only the target is `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-`liftAcc`{.Agda} 把可及性数据从原本的序搬运到其抬升副本。给定 `n`{.Agda} 处的 `acc r`{.Agda}，它返回某个函数的 `acc`{.Agda}：该函数从抬升序中位于 `n`{.Agda} 之下的 `m`{.Agda} 出发，先用 `lower`{.Agda} 拆开抬升的证明，再在 `m`{.Agda} 处递归。这是对可及性参数的结构递归，也正是搜索所用可及性归纳背后的模式；它仍然针对库的朴素可及性 `Acc`{.Agda}，层化的版本只在下面的 `wf∙`{.Agda} 字段中产生。注意 `Lift`{.Agda} 的两个宇宙参数：源层级保持为零，只有目标层级是 `ℓ-suc ℓ`{.Agda}。
+`liftAcc`{.Agda} 把可及性数据从原本的序搬运到其抬升副本。给定 `n`{.Agda} 处的 `acc r`{.Agda}，它返回某个函数的 `acc`{.Agda}：该函数从抬升序中位于 `n`{.Agda} 之下的 `m`{.Agda} 出发，先用 `lower`{.Agda} 拆开抬升的证明，再在 `m`{.Agda} 处递归。这是对可及性参数的结构递归，也正是搜索所用可及性归纳背后的模式；它仍然针对库的朴素可及性 `Acc`{.Agda}，层化的版本只在下面的 `wf∙`{.Agda} 字段中产生。注意 `Lift`{.Agda} 的两个宇宙参数：源等级保持为零，只有目标等级是 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
 `liftAcc`{.Agda} は到達可能性のデータを元の順序からその持ち上げられたコピーへ運ぶ。`n`{.Agda} における `acc r`{.Agda} が与えられると、持ち上げられた順序で `n`{.Agda} より下の `m`{.Agda} に対し、まず `lower`{.Agda} で持ち上げられた証明をほどいてから `m`{.Agda} で再帰する関数の `acc`{.Agda} を返す。これは到達可能性の引数に対する構造的再帰であり、探索が用いる到達可能性の帰納の背後にあるのと同じパターンである。ここで扱うのはなおライブラリの素朴な `Acc`{.Agda} であり、層化された版は下の `wf∙`{.Agda} フィールドではじめて作られる。`Lift`{.Agda} が二つの宇宙引数をもつことに注意してほしい。ソースはゼロのままで、ターゲットだけが `ℓ-suc ℓ`{.Agda} である。
 <!--/-->
@@ -506,7 +506,7 @@ natOrder = record
 <!--en-->
 With the lifted accessibility in hand, `natOrder`{.Agda} is filled in field by field. The relation sends `a`{.Agda} and `b`{.Agda} to `Lift (a < b)`{.Agda}; trichotomy wraps the decided comparison `triOf a b`{.Agda}, defined below, with the sheaf existential constructor `∣_∣♯`{.Agda}; irreflexivity unwraps its hypothesis and applies the library's `¬m<m`{.Agda}; transitivity unwraps both proofs, composes them with the library's `<-trans`{.Agda}, and re-lifts the result; well-foundedness takes `liftAcc n (<-wellfounded n)`{.Agda} at each `n`{.Agda} and converts it with `Sheafified.fromAcc`{.Agda} into sheafified accessibility. No new mathematics about the natural-number order is proved here, only the level adjustment, the passage to the sheafified forms, and the renaming into the bundle's field names.
 <!--zh-->
-有了抬升后的可及性，`natOrder`{.Agda} 逐字段填入。关系把 `a`{.Agda} 与 `b`{.Agda} 送到 `Lift (a < b)`{.Agda}；三分律用层化存在量化的构造子 `∣_∣♯`{.Agda} 包装下文定义的已判定比较 `triOf a b`{.Agda}；非自反性拆开假设并应用库的 `¬m<m`{.Agda}；传递性拆开两个证明，用库的 `<-trans`{.Agda} 复合，再把结果重新抬升；良基性对每个 `n`{.Agda} 取 `liftAcc n (<-wellfounded n)`{.Agda}，再由 `Sheafified.fromAcc`{.Agda} 转换成层化的可及性。这里没有为自然数序证明任何新数学，只做了层级调整、向层化形式的过渡和向束字段名的改写。
+有了抬升后的可及性，`natOrder`{.Agda} 逐字段填入。关系把 `a`{.Agda} 与 `b`{.Agda} 送到 `Lift (a < b)`{.Agda}；三分律用层化存在量化的构造子 `∣_∣♯`{.Agda} 包装下文定义的已判定比较 `triOf a b`{.Agda}；非自反性拆开假设并应用库的 `¬m<m`{.Agda}；传递性拆开两个证明，用库的 `<-trans`{.Agda} 复合，再把结果重新抬升；良基性对每个 `n`{.Agda} 取 `liftAcc n (<-wellfounded n)`{.Agda}，再由 `Sheafified.fromAcc`{.Agda} 转换成层化的可及性。这里没有为自然数序证明任何新数学，只做了等级调整、向层化形式的过渡和向束字段名的改写。
 <!--ja-->
 持ち上げられた到達可能性が手に入れば、`natOrder`{.Agda} はフィールドごとに埋められる。関係は `a`{.Agda} と `b`{.Agda} を `Lift (a < b)`{.Agda} に送り、三分律は下で定義する判定済みの比較 `triOf a b`{.Agda} を層化存在量化の構成子 `∣_∣♯`{.Agda} で包み、非反射性は仮定をほどいてライブラリの `¬m<m`{.Agda} を適用し、推移性は二つの証明をほどいてライブラリの `<-trans`{.Agda} で合成してから結果を再度持ち上げ、整礎性は各 `n`{.Agda} に対し `liftAcc n (<-wellfounded n)`{.Agda} を取って `Sheafified.fromAcc`{.Agda} で層化された到達可能性に変換する。ここで自然数の順序について新しい数学が証明されるわけではなく、行われるのはレベルの調整、層化された形への移行、そして束のフィールド名への名前の付け替えだけである。
 <!--/-->
@@ -522,7 +522,7 @@ With the lifted accessibility in hand, `natOrder`{.Agda} is filled in field by f
 <!--en-->
 The trichotomy field wraps `triOf`, defined in the `where` block, with `∣_∣♯`{.Agda}. The library's decision procedure `a ≟ b`{.Agda} returns a value of the library's own three-way type `NatOrder.Trichotomy a b`{.Agda}, whose constructors `lt`, `eq` and `gt` carry the same three kinds of evidence as the chapter's `Tri`. So `fromNat` maps constructor to constructor: a strictness proof in either direction is lifted, and an equality is passed through unchanged, since equality of natural numbers needs no level adjustment.
 <!--zh-->
-三歧字段用 `∣_∣♯`{.Agda} 包装 `where` 块中的 `triOf`。库的判定程序 `a ≟ b`{.Agda} 返回库自己的三路类型 `NatOrder.Trichotomy a b`{.Agda} 的值，其构造子 `lt`、`eq`、`gt` 携带与本章 `Tri` 相同的三种证据。于是 `fromNat` 逐构造子映射：任一方向的严格性证明被抬升，而相等性原样通过，因为自然数的相等无需层级调整。
+三歧字段用 `∣_∣♯`{.Agda} 包装 `where` 块中的 `triOf`。库的判定程序 `a ≟ b`{.Agda} 返回库自己的三路类型 `NatOrder.Trichotomy a b`{.Agda} 的值，其构造子 `lt`、`eq`、`gt` 携带与本章 `Tri` 相同的三种证据。于是 `fromNat` 逐构造子映射：任一方向的严格性证明被抬升，而相等性原样通过，因为自然数的相等无需等级调整。
 <!--ja-->
 三分律のフィールドは、`where` ブロックの `triOf` を `∣_∣♯`{.Agda} で包んだものである。ライブラリの判定手続き `a ≟ b`{.Agda} は、ライブラリ自身の三路型 `NatOrder.Trichotomy a b`{.Agda} の値を返す。その構成子 `lt`、`eq`、`gt` は本章の `Tri` と同じ三種類の証拠を運ぶ。そこで `fromNat` は構成子ごとに写す。どちらの方向の真に小さいことの証明も持ち上げられ、等式はそのまま通る。自然数の等しさにはレベルの調整が要らないからである。
 <!--/-->
@@ -538,7 +538,7 @@ The trichotomy field wraps `triOf`, defined in the `where` block, with `∣_∣�
 <!--en-->
 The three clauses of `fromNat` complete the translation. Reading them together shows why renaming suffices: the library's comparison data and the chapter's are the same shape, differing only in where the two strictness types live. With this field filled, `natOrder` is a fully assembled bundle, and everything from the previous sections applies to it: given internal excluded middle, the search `leastExists`{.Agda} gives every predicate of null propositions on `ℕ` whose witnesses form an inhabited sheaf existential a least witness, again in the sheaf existential.
 <!--zh-->
-`fromNat` 的三个子句完成翻译。合起来读可见为何改名就足够：库的比较数据与本章的形状相同，差别只在两个严格性类型所在的层级。填上这个字段后，`natOrder` 便是完整组装的束，前面各节的结论对它适用：给定内部排中律，搜索 `leastExists`{.Agda} 为 `ℕ` 上每个见证构成非空层化存在量化的零化命题值谓词，给出一个同样位于层化存在量化中的最小见证。
+`fromNat` 的三个子句完成翻译。合起来读可见为何改名就足够：库的比较数据与本章的形状相同，差别只在两个严格性类型所在的等级。填上这个字段后，`natOrder` 便是完整组装的束，前面各节的结论对它适用：给定内部排中律，搜索 `leastExists`{.Agda} 为 `ℕ` 上每个见证构成非空层化存在量化的零化命题值谓词，给出一个同样位于层化存在量化中的最小见证。
 <!--ja-->
 `fromNat` の三つの節が翻訳を完成させる。合わせて読めば、名前の付け替えだけで足りる理由が分かる。ライブラリの比較データと本章のものは同じ形をしており、違いは二つの真に小さいことを表す型の住むレベルだけである。このフィールドが埋まれば、`natOrder` は完全に組み立てられた束となり、前節までの結果が適用される。内部排中律が与えられれば、探索 `leastExists`{.Agda} は、証人が層化存在量化として非空である `ℕ` 上の零化命題値の述語に対し、同じく層化存在量化の中にある最小の証人を与える。
 <!--/-->
@@ -555,7 +555,7 @@ Strict well-orders can now be passed around as a single structure, compared by t
 <!--zh-->
 ## 小结
 
-现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExists`{.Agda} 在层化存在量化之内找到最小见证，而当载体既是集合又是层时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证；`leastOfFormula`{.Agda} 则要求公式、环境与读取定理齐备，面向模型的代码才能使用同一套搜索。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的内部排中律的形式进入，所假设的只有换级，从不假设外部的排中律；束的定义、其定律与自然数序本身两者都不涉及。
+现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExists`{.Agda} 在层化存在量化之内找到最小见证，而当载体既是集合又是层时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证；`leastOfFormula`{.Agda} 则要求公式、环境与读取定理齐备，面向模型的代码才能使用同一套搜索。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的内部排中律的形式进入，所假设的只有降级，从不假设外部的排中律；束的定义、其定律与自然数序本身两者都不涉及。
 <!--ja-->
 ## まとめ
 

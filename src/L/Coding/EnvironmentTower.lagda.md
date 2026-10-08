@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -138,7 +138,7 @@ module Tower (W : S) where
 <!--en-->
 **Construction** (`dom`{.Agda}) The entries are indexed by the natural numbers lifted to the level `ℓ`{.Agda}, a type of the right size for `smallDom`{.Agda}. It returns a constructible set `dom`{.Agda} that contains every entry. This set is only a bound, and separation will remove everything in it that is not an entry.
 <!--zh-->
-**构造** (`dom`{.Agda}) 条目以提升到层级 `ℓ`{.Agda} 的自然数为下标，这个类型的大小恰好适合 `smallDom`{.Agda}。它返回一个含有每个条目的可构造集合 `dom`{.Agda}。这个集合只是一个界，分离将去掉其中不是条目的一切。
+**构造** (`dom`{.Agda}) 条目以提升到等级 `ℓ`{.Agda} 的自然数为下标，这个类型的大小恰好适合 `smallDom`{.Agda}。它返回一个含有每个条目的可构造集合 `dom`{.Agda}。这个集合只是一个界，分离将去掉其中不是条目的一切。
 <!--ja-->
 **構成** (`dom`{.Agda}) 項目はレベル `ℓ`{.Agda} に持ち上げた自然数で添字づけられ、この型の大きさは `smallDom`{.Agda} にちょうど適する。それはすべての項目を含む構成可能集合 `dom`{.Agda} を返す。この集合は上界にすぎず、分出が、項目でないものをすべて取り除く。
 <!--/-->

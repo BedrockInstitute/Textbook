@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -46,7 +46,7 @@ The rank of a set measures how deeply its membership tree reaches. The cumulativ
 <!--zh-->
 ## 沿成员关系递归定义秩
 
-集合的秩衡量它的成员关系树有多深。累积层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}；打开它，其载体 `S`{.Agda} (即 `V♯`{.Agda} 本身) 便可使用。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系真值的底层类型，它是层级 `ℓ-suc ℓ`{.Agda} 上的零化命题。
+集合的秩衡量它的成员关系树有多深。累积层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}；打开它，其载体 `S`{.Agda} (即 `V♯`{.Agda} 本身) 便可使用。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系真值的底层类型，它是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。
 <!--ja-->
 ## 帰属関係に沿った再帰によるランク
 
@@ -61,7 +61,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 **Definition** (`rankStep`{.Agda}) A set `x`{.Agda} is presented by a type `⟪ x ⟫`{.Agda} of its elements at level `ℓ`{.Agda}, with an embedding `⟪ x ⟫↪`{.Agda} into the hierarchy. This presentation is where Ω♯-resizing enters. Given a function `rec`{.Agda} that assigns a value to every element of `x`{.Agda}, the step replaces each element by the successor of its value and takes the union `⋃ᶠ`{.Agda} of the resulting family over `⟪ x ⟫`{.Agda}.
 <!--zh-->
-**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由层级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。层化命题宇宙换级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
+**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由等级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。层化命题宇宙降级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
 <!--ja-->
 **定義** (`rankStep`{.Agda}) 集合 `x`{.Agda} はレベル `ℓ`{.Agda} の要素の型 `⟪ x ⟫`{.Agda} で提示され、累積階層への埋め込み `⟪ x ⟫↪`{.Agda} をもつ。層化命題宇宙リサイズが働くのはこの提示においてである。`x`{.Agda} の各要素に値を割り当てる関数 `rec`{.Agda} が与えられたとき、このステップは各要素をその値の後者に置き換え、得られた族の `⟪ x ⟫`{.Agda} 上の和集合 `⋃ᶠ`{.Agda} をとる。
 <!--/-->

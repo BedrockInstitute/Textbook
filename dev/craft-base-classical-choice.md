@@ -367,7 +367,7 @@ discard… Because…, encoding/decoding uses no excluded middle").
 
 - Register: plain academic 书面语.
 - Recurring forms:
-  - 我们把「`ℓ` 层的排中律」记作 `LEM ℓ`，并将其定义为以下依值函数
+  - 我们把「等级 `ℓ` 的排中律」记作 `LEM ℓ`，并将其定义为以下依值函数
   - 给定…，并固定…
   - 对 `d` 分情形。若…，所以目标化为…
   - 因此在两种情形下…
@@ -377,7 +377,7 @@ discard… Because…, encoding/decoding uses no excluded middle").
 - Punctuation: full-width `，；：`, `「」` quotes, and half-width parentheses with
   outer spaces (`**定理 (Diaconescu)**`). Chapter titles go in `《》`
   (`《基础词汇》`).
-- Glossary renderings: `命题换级`, `命题宇宙换级`, `仅仅存在`, `集合商`, `往返律`,
+- Glossary renderings: `命题降级`, `命题宇宙降级`, `仅仅存在`, `集合商`, `往返律`,
   `依值函数`, `类型等价`, `底层类型`, `证书`.
 
 **Japanese.**

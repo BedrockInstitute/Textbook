@@ -60,9 +60,9 @@ Double-negation elimination asks that `¬ ¬ Q`{.Agda} imply `Q`{.Agda}. A close
 <!--zh-->
 ## [零化命题]{.term-intro #null-proposition}
 
-双重否定消去要求由 `¬ ¬ Q`{.Agda} 推出 `Q`{.Agda}。一个与之密切相关的要求只涉及稠密假设：只要 `Q`{.Agda} 能从某个稠密假设推出，它就成立。稠密假设取在一个固定层级 `ℓ₀`{.Agda} 上，因为所有层级的命题合在一起并不构成一个类型。
+双重否定消去要求由 `¬ ¬ Q`{.Agda} 推出 `Q`{.Agda}。一个与之密切相关的要求只涉及稠密假设：只要 `Q`{.Agda} 能从某个稠密假设推出，它就成立。稠密假设取在一个固定等级 `ℓ₀`{.Agda} 上，因为所有等级的命题合在一起并不构成一个类型。
 
-**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个层级。若对每个稠密的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于稠密命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。
+**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个稠密的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于稠密命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。
 <!--ja-->
 ## [零化命題]{.term-intro #null-proposition}
 
@@ -99,8 +99,8 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 <!--zh-->
 **构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记零化命题与层这一层面。
 
-- `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把层级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
-- `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个层级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
+- `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
+- `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个等级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
 <!--ja-->
 **構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの `♯`{.Agda} は、本書全体で零化命題と層の層面を表す。
 
@@ -146,7 +146,7 @@ hProp♯≡ {ℓ₀} f g = Σ≡Prop (isPropIsNull ℓ₀) (⇔toPath f g)
 <!--en-->
 **Lemma** (`stable→null`{.Agda}) Call `Q`{.Agda} a [stable proposition]{.term-intro #stable-proposition} when `¬ ¬ Q`{.Agda} implies `Q`{.Agda}. Every stable proposition is null, at every level `ℓ₀`{.Agda}.
 <!--zh-->
-**引理** (`stable→null`{.Agda}) 若 `¬ ¬ Q`{.Agda} 蕴涵 `Q`{.Agda}，就称 `Q`{.Agda} 为[稳定命题]{.term-intro #stable-proposition}。每个稳定命题在任意层级 `ℓ₀`{.Agda} 上都是零化命题。
+**引理** (`stable→null`{.Agda}) 若 `¬ ¬ Q`{.Agda} 蕴涵 `Q`{.Agda}，就称 `Q`{.Agda} 为[稳定命题]{.term-intro #stable-proposition}。每个稳定命题在任意等级 `ℓ₀`{.Agda} 上都是零化命题。
 <!--ja-->
 **補題** (`stable→null`{.Agda}) `¬ ¬ Q`{.Agda} が `Q`{.Agda} を含意するとき、`Q`{.Agda} を[安定な命題]{.term-intro #stable-proposition}と呼ぶ。安定な命題は、どのレベル `ℓ₀`{.Agda} についても零化命題である。
 <!--/-->
@@ -294,7 +294,7 @@ A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q
 <!--en-->
 Null propositions can themselves be glued along a dense proposition. A family of null propositions indexed by a dense `⟨ P ⟩`{.Agda} has a single null proposition that agrees with each member, and two null propositions that agree under such a hypothesis are equal. The following module fixes the two levels.
 <!--zh-->
-零化命题本身也可以沿稠密命题粘合。以稠密的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个层级。
+零化命题本身也可以沿稠密命题粘合。以稠密的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个等级。
 <!--ja-->
 零化命題そのものも、稠密命題に沿って貼り合わせられる。稠密な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。次のモジュールは二つのレベルを固定する。
 <!--/-->
@@ -814,9 +814,9 @@ Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and
 <!--zh-->
 ## 零化命题的逻辑
 
-层级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。稠密假设取在低一级的层级上。
+等级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。稠密假设取在低一级的等级上。
 
-**定义** (`Ω♯`{.Agda}) 层级 `ℓ`{.Agda} 上零化命题逻辑的真值，是层级 `ℓ-suc ℓ`{.Agda} 上、相对于层级 `ℓ`{.Agda} 的稠密命题为零化的命题。
+**定义** (`Ω♯`{.Agda}) 等级 `ℓ`{.Agda} 上零化命题逻辑的真值，是等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的稠密命题为零化的命题。
 <!--ja-->
 ## 零化命題の論理
 
@@ -848,9 +848,9 @@ The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses 
 
 **Definition** (`Ω₀`{.Agda}) The *small truth values* at level `ℓ`{.Agda} are the propositions at level `ℓ`{.Agda} that are null for dense propositions at the same level `ℓ`{.Agda}.
 <!--zh-->
-`Ω♯ ℓ`{.Agda} 的真值比检验它们的稠密假设高一个层级。把两者取在同一层级上，就得到第二个、更小的集合。
+`Ω♯ ℓ`{.Agda} 的真值比检验它们的稠密假设高一个等级。把两者取在同一等级上，就得到第二个、更小的集合。
 
-**定义** (`Ω₀`{.Agda}) 层级 `ℓ`{.Agda} 上的*小真值*，是层级 `ℓ`{.Agda} 上、相对于同一层级 `ℓ`{.Agda} 的稠密命题为零化的命题。
+**定义** (`Ω₀`{.Agda}) 等级 `ℓ`{.Agda} 上的*小真值*，是等级 `ℓ`{.Agda} 上、相对于同一等级 `ℓ`{.Agda} 的稠密命题为零化的命题。
 <!--ja-->
 `Ω♯ ℓ`{.Agda} の真理値は、それを検査する稠密な仮定より一つ上のレベルにある。両者を同じレベルにとると、二つ目の、より小さな集まりが得られる。
 
@@ -865,7 +865,7 @@ The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses 
 <!--en-->
 **Lemma** (`Ω₀≡`{.Agda}) Two small truth values are equal when each implies the other. This is `hProp♯≡`{.Agda} with both levels given: the level `ℓ-max ℓ ℓ`{.Agda} of the underlying proposition reduces to `ℓ`{.Agda}, so Agda cannot recover the two levels from it.
 <!--zh-->
-**引理** (`Ω₀≡`{.Agda}) 两个小真值若互相蕴涵则相等。这就是写明两个层级的 `hProp♯≡`{.Agda}：底层命题的层级 `ℓ-max ℓ ℓ`{.Agda} 化简为 `ℓ`{.Agda}，所以 Agda 无法从中还原这两个层级。
+**引理** (`Ω₀≡`{.Agda}) 两个小真值若互相蕴涵则相等。这就是写明两个等级的 `hProp♯≡`{.Agda}：底层命题的等级 `ℓ-max ℓ ℓ`{.Agda} 化简为 `ℓ`{.Agda}，所以 Agda 无法从中还原这两个等级。
 <!--ja-->
 **補題** (`Ω₀≡`{.Agda}) 二つの小さな真理値は、互いに他を含意すれば等しい。これは二つのレベルを明示した `hProp♯≡`{.Agda} である。基礎となる命題のレベル `ℓ-max ℓ ℓ`{.Agda} は `ℓ`{.Agda} に簡約されるので、Agda はそこから二つのレベルを復元できない。
 <!--/-->
@@ -892,7 +892,7 @@ The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses 
 <!--en-->
 The connectives of this logic are collected in a module that fixes the level. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the superscript `♯`{.Agda}: the superscript reads well after a name but crowds a symbol.
 <!--zh-->
-这一逻辑的联结词收在一个固定层级的模块中。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 `♯`{.Agda}：上标跟在名字后面易读，跟在符号后面则显得臃肿。
+这一逻辑的联结词收在一个固定等级的模块中。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 `♯`{.Agda}：上标跟在名字后面易读，跟在符号后面则显得臃肿。
 <!--ja-->
 この論理の結合子は、レベルを固定したモジュールにまとめる。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。これらの結合子の記号には、上付きの `♯`{.Agda} の代わりに真上にチルダを付ける。上付きは名前の後では読みやすいが、記号の後では煩雑になる。
 <!--/-->
@@ -989,7 +989,7 @@ The connectives take the same precedences as those of the Prelude.
 - `∀̃[]-syntax`{.Agda} is universal quantification, null by `nullΠ`{.Agda}.
 - `∃̃[]-syntax`{.Agda} is the sheaf existential of the dependent pair type.
 <!--zh-->
-**构造** (`∀̃[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化的范围是集合所在层级 `ℓ-suc ℓ`{.Agda} 上的类型。
+**构造** (`∀̃[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化的范围是集合所在等级 `ℓ-suc ℓ`{.Agda} 上的类型。
 
 - `∀̃[]-syntax`{.Agda} 是全称量化，由 `nullΠ`{.Agda} 知其为零化命题。
 - `∃̃[]-syntax`{.Agda} 是依值对类型的层化存在量化。
@@ -1045,7 +1045,7 @@ We defined dense propositions (`isDense`{.Agda}) and the propositions that are n
 <!--zh-->
 ## 小结
 
-我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身层级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以换级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
+我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身等级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以降级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
 <!--ja-->
 ## まとめ
 

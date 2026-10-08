@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that the formulas for name comparison are adequate: a concrete name can be inserted into the formulas (`NameAt-fill`{.Agda}), whereas a satisfying assignment is read back only as the sheaf existential statement that suitable names exist (`NameAt-read`{.Agda}). The same holds for leastness among the names of one set and for the comparison of least names. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、名前の比較を表す論理式が妥当であることを証明する。具体的な名前は論理式に代入できる (`NameAt-fill`{.Agda}) が、充足する割り当てから読み戻せるのは、適切な名前が存在するという層化存在量化の主張だけである (`NameAt-read`{.Agda})。同じ集合を指示する名前の中での最小性と、二つの最小の名前の比較についても同様である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -1882,7 +1882,7 @@ After the three data of the competitor are added, the environment is `e' ∷ a' 
 <!--en-->
 The second premise is satisfaction of `≺At`{.Agda} from the competitor to the shifted current triple. The result is the lifted empty type. The negation of the logic of null propositions is a function into `Lift`{.Agda} `⊥₀`{.Agda} at the level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-第二个前提是 `≺At`{.Agda} 从竞争者到位移后的当前三元组的满足关系。结果是被抬升的空类型：零化命题的逻辑中的否定，是取值于层级 `ℓ-suc ℓ`{.Agda} 上 `Lift`{.Agda} `⊥₀`{.Agda} 的函数。
+第二个前提是 `≺At`{.Agda} 从竞争者到位移后的当前三元组的满足关系。结果是被抬升的空类型：零化命题的逻辑中的否定，是取值于等级 `ℓ-suc ℓ`{.Agda} 上 `Lift`{.Agda} `⊥₀`{.Agda} 的函数。
 <!--ja-->
 第二の前提は、競合相手からずらされた現在の三つ組への `≺At`{.Agda} の充足である。結果は持ち上げられた空型である。零化命題の論理の否定は、レベル `ℓ-suc ℓ`{.Agda} での `Lift`{.Agda} `⊥₀`{.Agda} への関数だからである。
 <!--/-->

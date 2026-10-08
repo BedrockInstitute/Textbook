@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the chain of natural numbers `numeralL`{.Agda} inside the constructible universe from the model's own empty set, pairs and unions. It proves that the underlying set of each constructible numeral is the numeral of the hierarchy (`numeralL-fst`{.Agda}), and that the members of the successor numeral are exactly the members of the previous one together with that numeral itself (`numeralL-suc`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的底层集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的底层集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙の内部で、このモデル自身の空集合、対、和集合から自然数の鎖 `numeralL`{.Agda} を構成する。各構成可能な数項の基礎となる集合が累積階層の対応する数項であること (`numeralL-fst`{.Agda}) と、後者の数項の成員がちょうど前の数項の成員とその数項自身であること (`numeralL-suc`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->

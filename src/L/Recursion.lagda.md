@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( Ω♯r→Ω₀r; ΩResizing♯ )
 <!--en-->
 This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a definition given by a function of the metatheory (`Definition`{.Agda}) and a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理由元理论中的函数给出的定义 (`Definition`{.Agda}) 和以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理由元理论中的函数给出的定义 (`Definition`{.Agda}) 和以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。メタ理論の関数で与えられる定義 (`Definition`{.Agda}) と、小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

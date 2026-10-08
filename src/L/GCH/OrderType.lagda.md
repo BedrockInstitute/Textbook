@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter constructs order types inside the constructible universe: a well-founded relation coded there is collapsed onto ordinals, the exact range of the collapse (`otL`{.Agda}) and the graph of the collapse (`colTable`{.Agda}) are collected as sets, and the graph is a coded injection of the original domain into that range once trichotomy holds (`Code`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分法成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分法成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分法が成り立つとき、このグラフは元の領域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

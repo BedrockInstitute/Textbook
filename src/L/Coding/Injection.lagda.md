@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

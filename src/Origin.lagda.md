@@ -29,7 +29,7 @@ Bedrock develops machine-checked set theory in Cubical Agda, as groundwork for q
 
 The guiding choice is to express mathematics in the host language wherever possible, using a deeply embedded first-order language when formulas themselves are the objects of study. Cubical type theory also lets us construct the cumulative hierarchy as a higher inductive type. This is a choice of mathematical foundation, not a claim that the metatheory is weaker than the theories it studies.
 
-Classical logic is not assumed here; it is found. The metatheory takes neither excluded middle nor any choice principle. Beyond Cubical Agda its single principle is [Ω♯-resizing]{.term-ref #sheaf-omega-resizing}: the truth values of the [null propositions]{.term-ref #null-proposition}, the propositions that are sheaves for double negation, form a small type. It follows from the familiar [Ω-resizing]{.term-ref #proposition-universe-resizing}, which copies every proposition of a universe into the universe below. Among null propositions logic is classical. The cumulative hierarchy is built from such sheaves, so the set theory it carries is classical, while every proof about it stays constructive. The assumption is spent sparingly and the book keeps the account: many axioms of ZF need no assumption at all, and each remaining one is charged to one of the two halves of Ω♯-resizing. Choice is found in the same way: it holds in the constructible universe, although nothing like it is assumed outside.
+Classical logic is not assumed here; it is found. It holds among the [null propositions]{.term-ref #null-proposition}: each of them is internally either true or false (Theorem 0). The metatheory's single assumption is [Ω♯-resizing]{.term-ref #sheaf-omega-resizing}, which follows from the familiar [Ω-resizing]{.term-ref #proposition-universe-resizing}, the copying of every proposition of a universe into the universe below. The cumulative hierarchy is built from double-negation sheaves, so the set theory it carries is classical, while every proof about it stays constructive. The assumption is spent sparingly and the book keeps the account: many axioms of ZF need no assumption at all, and each remaining one is charged to one of the two halves of Ω♯-resizing.
 
 Beyond this first goal lie questions about forcing, inner models and the structure of 𝑉. They motivate the project, but are not results claimed by this book. The purpose is to provide verified groundwork for those questions.
 
@@ -43,13 +43,13 @@ Bedrock 在 Cubical Agda 中形式化构建集合论，并以机器检验其证�
 
 这项工作的基本选择，是尽可能用宿主语言表达数学，只在公式本身成为研究对象时使用深嵌入的一阶语言。立方类型论还允许我们把累积层级构造为高阶归纳类型。这是一种数学基础的选择，并不声称元理论比所研究的理论更弱。
 
-在这里，经典逻辑不是被假设的，而是被找到的。元理论既不假设排中律，也不假设任何选择原理。在 Cubical Agda 之外，它唯一的原理是[层化命题宇宙换级]{.term-ref #sheaf-omega-resizing}：[零化命题]{.term-ref #null-proposition}，也就是对双重否定为层的命题，其真值构成一个小类型。它可由通常的[命题宇宙换级]{.term-ref #proposition-universe-resizing}推出；后者把一个宇宙中的每个命题复制到下一层宇宙。在零化命题之中，逻辑是经典的。累积层级由这样的层搭建，因此它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。这条假设用得很节省，全书逐项记账：ZF 的许多公理完全不需要假设，其余每一条都记在层化命题宇宙换级的两个组成部分之一名下。选择也以同样的方式被找到：它在可构造宇宙中成立，尽管在外部没有假设任何类似的原理。
+在这里，经典逻辑不是被假设的，而是被找到的：它在[零化命题]{.term-ref #null-proposition}之中成立，每个零化命题在内部都非真即假 (定理0)。元理论的唯一假设是[层化命题宇宙降级]{.term-ref #sheaf-omega-resizing}，它可由通常的[命题宇宙降级]{.term-ref #proposition-universe-resizing}推出；后者把一个宇宙中的每个命题复制到低一级的宇宙。累积层级由双重否定层搭建，因此它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。这条假设用得很节省，全书逐项记账：ZF 的许多公理完全不需要假设，其余每一条都记在层化命题宇宙降级的两个组成部分之一名下。
 
 越过首个目标，还有关于力迫、内模型和 𝑉 的结构的问题。它们是项目的动力，而不是本书已经宣告的成果。我们的目的，是为这些探问提供经过验证的根基。
 
 ## 里程碑
 
-以下四项成果都只从层化命题宇宙换级证得。
+以下四项成果都只从层化命题宇宙降级证得。
 <!--ja-->
 ## 前書き
 
@@ -57,7 +57,7 @@ Bedrock は Cubical Agda で機械検証された集合論を展開し、集合�
 
 基本方針は、できる限りホスト言語で数学を表現し、式自体が研究対象となる場合に深く埋め込まれた一階言語を使うことである。また、立方型理論では累積階層を高階帰納型として構成できる。これは数学的基礎の選択であり、メタ理論が研究対象の理論より弱いという主張ではない。
 
-ここでは、古典論理は仮定されるのではなく、見いだされる。メタ理論は排中律も選択原理も仮定しない。Cubical Agda に加える唯一の原理は[層化命題宇宙リサイズ]{.term-ref #sheaf-omega-resizing}であり、[零化命題]{.term-ref #null-proposition}、すなわち二重否定について層である命題の真理値が、小さな型をなすというものである。これは、ある宇宙のすべての命題を一つ下の宇宙に写す、通常の[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}から従う。零化命題の中では、論理は古典的である。累積階層はそのような層から組み立てられるので、それが担う集合論は古典的であり、しかもそれについての証明はすべて構成的なままである。この仮定は節約して使われ、本書はその収支を記録する。ZF の多くの公理はまったく仮定を必要とせず、残りの各公理は層化命題宇宙リサイズの二つの成分のいずれかに割り当てられる。選択も同じように見いだされる。外側では選択に類するものを何も仮定しないにもかかわらず、選択は構成可能宇宙の中で成り立つ。
+ここでは、古典論理は仮定されるのではなく、見いだされる。古典論理は[零化命題]{.term-ref #null-proposition}の中で成り立ち、各零化命題は内部で真か偽かのいずれかである (定理0)。メタ理論の唯一の仮定は[層化命題宇宙リサイズ]{.term-ref #sheaf-omega-resizing}であり、これは、ある宇宙のすべての命題を一つ下の宇宙に写す、通常の[命題宇宙リサイズ]{.term-ref #proposition-universe-resizing}から従う。累積階層は二重否定層から組み立てられるので、それが担う集合論は古典的であり、しかもそれについての証明はすべて構成的なままである。この仮定は節約して使われ、本書はその収支を記録する。ZF の多くの公理はまったく仮定を必要とせず、残りの各公理は層化命題宇宙リサイズの二つの成分のいずれかに割り当てられる。
 
 最初の目標の先には、強制、内部モデル、𝑉 の構造についての問いがある。それらはプロジェクトの動機であって、本書ですでに得られた成果ではない。目指すのは、これらの問いに検証された土台を与えることである。
 

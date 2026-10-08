@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter shows that the least ordinal at which a property of ordinals holds is a successor with a unique predecessor, provided that an ordinal below it at whose successor the property holds is known to exist as a sheaf existential (`predOf`{.Agda}), and it gives every constructible set a bounding ordinal whose stage contains the set, its members and their members (`stageBound`{.Agda}). Together these make the stage at which a set is born a definite object and place a whole family of candidates in one common stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其层包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的诞生层成为确定的对象，并使一整族候选者落在同一个层中。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其层包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的诞生层成为确定的对象，并使一整族候选者落在同一个层中。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、序数の性質が成り立つ最小の順序数について、それより小さい順序数でその後者において性質が成り立つものが層化存在量化の意味で存在するならば、その順序数は後者順序数であり、その前者は一意であることを示す (`predOf`{.Agda})。また、各構成可能集合に対し、その段階がこの集合、その要素、要素の要素を含む上界順序数を与える (`stageBound`{.Agda})。この二つにより、集合が誕生する段階は確定した対象となり、候補の族全体が一つの共通の段階に収まる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

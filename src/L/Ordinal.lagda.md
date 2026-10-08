@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the numerals and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between numerals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明数码与 `ω`{.Agda} 都是序数，并从数码之间的成员关系读回自然数的序。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明数码与 `ω`{.Agda} 都是序数，并从数码之间的成员关系读回自然数的序。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。数項と `ω`{.Agda} が順序数であることも示し、数項の間の帰属関係から自然数の順序を読み戻す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -141,7 +141,7 @@ The union of a family of ordinals is again an ordinal, and adding the successor 
 <!--zh-->
 ## 并与上界
 
-序数族的并仍是序数，而给族中每个序数添上后继，便得到一个位于它们全体之上的序数。这里的族以层级 `ℓ`{.Agda} 的类型为索引，使它的并是累积层级的集合。
+序数族的并仍是序数，而给族中每个序数添上后继，便得到一个位于它们全体之上的序数。这里的族以等级 `ℓ`{.Agda} 的类型为索引，使它的并是累积层级的集合。
 
 **引理** (`setUnion-ord`{.Agda}) 序数族的并 `⋃ᶠ X f`{.Agda} 是序数。它的传递性是 `setUnion-trans`{.Agda}，作用于各序数的第一分量。
 <!--ja-->
@@ -243,7 +243,7 @@ Each `f x`{.Agda} belongs to its own successor by `self∈sucV`{.Agda}, and henc
 <!--en-->
 **Lemma** (`bound2`{.Agda}) Two ordinals have a common ordinal bound. We apply `boundingOrd`{.Agda} to the family indexed by the lift of `Bool`{.Agda} to level `ℓ`{.Agda}, with value `σ₁`{.Agda} at `true`{.Agda} and `σ₂`{.Agda} at `false`{.Agda}.
 <!--zh-->
-**引理** (`bound2`{.Agda}) 两个序数有共同的序数上界。我们把 `boundingOrd`{.Agda} 作用于以 `Bool`{.Agda} 提升到层级 `ℓ`{.Agda} 所得类型为索引的族，它在 `true`{.Agda} 处取值 `σ₁`{.Agda}，在 `false`{.Agda} 处取值 `σ₂`{.Agda}。
+**引理** (`bound2`{.Agda}) 两个序数有共同的序数上界。我们把 `boundingOrd`{.Agda} 作用于以 `Bool`{.Agda} 提升到等级 `ℓ`{.Agda} 所得类型为索引的族，它在 `true`{.Agda} 处取值 `σ₁`{.Agda}，在 `false`{.Agda} 处取值 `σ₂`{.Agda}。
 <!--ja-->
 **補題** (`bound2`{.Agda}) 二つの順序数は共通の順序数の上界をもつ。`Bool`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`true`{.Agda} で `σ₁`{.Agda}、`false`{.Agda} で `σ₂`{.Agda} をとる族に `boundingOrd`{.Agda} を適用する。
 <!--/-->

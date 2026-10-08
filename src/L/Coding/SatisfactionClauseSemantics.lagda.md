@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter reads each constructor clause of the satisfaction table as an exact extensional condition on a candidate value set, and proves a bridge for each constructor showing that the recursively defined set `Sat`{.Agda} meets that condition. These bridges turn the clauses into steps of the semantic recursion; they do not by themselves show that a whole table is a function. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把满足关系表的每条构造子子句读作对候选取值集的精确外延条件，并对每种构造子证明一条桥接引理，说明递归定义的集合 `Sat`{.Agda} 满足该条件。这些桥接引理把各条子句变成语义递归中的一步；它们本身并不说明整张表是一个函数。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把满足关系表的每条构造子子句读作对候选取值集的精确外延条件，并对每种构造子证明一条桥接引理，说明递归定义的集合 `Sat`{.Agda} 满足该条件。这些桥接引理把各条子句变成语义递归中的一步；它们本身并不说明整张表是一个函数。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、充足関係表の各構成子の節を、候補の値の集合に対する正確な外延的条件として読み、各構成子について、再帰的に定義された集合 `Sat`{.Agda} がその条件を満たすことを示す橋渡しを証明する。これらの橋渡しは節を意味論的再帰の一段階にするが、それだけでは表全体が関数であることは示されない。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

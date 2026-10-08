@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -108,7 +108,7 @@ The class to be realized contains the sets that equal some numeral of `L`. It is
 <!--zh-->
 ## ωʟ 的成员
 
-待实现的类包含所有等于 `L` 的某个数码的集合。它是自然数上的存在陈述，用层化存在量化写出，因而它仍是零化命题。自然数被提升到载体所在的宇宙层级，因为层化存在量化需要在该层级的类型上量化，而 `lower`{.Agda} 把它们带回 `numeralL`{.Agda} 的普通索引。
+待实现的类包含所有等于 `L` 的某个数码的集合。它是自然数上的存在陈述，用层化存在量化写出，因而它仍是零化命题。自然数被提升到载体所在的宇宙等级，因为层化存在量化需要在该等级的类型上量化，而 `lower`{.Agda} 把它们带回 `numeralL`{.Agda} 的普通索引。
 
 **定义** (`isNumeralL`{.Agda}) 集合 `x`{.Agda} 满足 `isNumeralL x`{.Agda}，当且仅当存在自然数 `n`{.Agda} 使得 `x`{.Agda} 等于 `numeralL n`{.Agda}。
 <!--ja-->

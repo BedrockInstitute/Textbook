@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一层的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一层恰由本层的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一层的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一层恰由本层的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -284,7 +284,7 @@ Finitely many elements of a stage form a set that is again definable over the st
 <!--en-->
 **Definition** (`finSet`{.Agda}) For a family `h : Fin n → V♯`{.Agda}, the set `finSet n h`{.Agda} is indexed by the finite type `Fin n`{.Agda}, lifted to level `ℓ`{.Agda}, and sends an index `i`{.Agda} to `h i`{.Agda}.
 <!--zh-->
-**定义** (`finSet`{.Agda}) 对族 `h : Fin n → V♯`{.Agda}，集合 `finSet n h`{.Agda} 以提升到层级 `ℓ`{.Agda} 的有限类型 `Fin n`{.Agda} 为索引，把下标 `i`{.Agda} 送到 `h i`{.Agda}。
+**定义** (`finSet`{.Agda}) 对族 `h : Fin n → V♯`{.Agda}，集合 `finSet n h`{.Agda} 以提升到等级 `ℓ`{.Agda} 的有限类型 `Fin n`{.Agda} 为索引，把下标 `i`{.Agda} 送到 `h i`{.Agda}。
 <!--ja-->
 **定義** (`finSet`{.Agda}) 族 `h : Fin n → V♯`{.Agda} に対し、集合 `finSet n h`{.Agda} はレベル `ℓ`{.Agda} へ持ち上げた有限型 `Fin n`{.Agda} で添字づけられ、添字 `i`{.Agda} を `h i`{.Agda} に送る。
 <!--/-->

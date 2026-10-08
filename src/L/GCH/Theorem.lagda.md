@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that the constructible universe satisfies the generalized continuum hypothesis (`L⊨GCH`{.Agda}), the statement `GCHStatement`{.Agda} for the model `L⊨ZF`{.Agda}. It feeds the stage counting (`stage-counted`{.Agda}), the bounded subset theorem (`internal-bounded-subset`{.Agda}) and the injection of successor cardinals into the power set (`succ-into-power`{.Agda}) to the assembly `gch-from-internal-bill`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明可构造宇宙满足广义连续统假设 (`L⊨GCH`{.Agda})，即模型 `L⊨ZF`{.Agda} 上的陈述 `GCHStatement`{.Agda}。证明把层的计数 (`stage-counted`{.Agda})、有界子集定理 (`internal-bounded-subset`{.Agda}) 与后继基数到幂集的单射 (`succ-into-power`{.Agda}) 交给装配引理 `gch-from-internal-bill`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明可构造宇宙满足广义连续统假设 (`L⊨GCH`{.Agda})，即模型 `L⊨ZF`{.Agda} 上的陈述 `GCHStatement`{.Agda}。证明把层的计数 (`stage-counted`{.Agda})、有界子集定理 (`internal-bounded-subset`{.Agda}) 与后继基数到幂集的单射 (`succ-into-power`{.Agda}) 交给装配引理 `gch-from-internal-bill`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、構成可能宇宙が一般連続体仮説を満たすことを証明する (`L⊨GCH`{.Agda})。これはモデル `L⊨ZF`{.Agda} に対する主張 `GCHStatement`{.Agda} である。段階の計数 (`stage-counted`{.Agda})、有界部分集合定理 (`internal-bounded-subset`{.Agda})、後続基数の冪集合への単射 (`succ-into-power`{.Agda}) を組み立て `gch-from-internal-bill`{.Agda} に渡す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

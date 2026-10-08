@@ -19,7 +19,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 <!--en-->
 The module signature says what kind of thing will be studied: `𝒮` is a `ZFStructure` whose truth values are null propositions, that is, a structure with carrier in `Type (ℓ-suc ℓ)` and truth values in `Ω♯ ℓ`. Two consequences follow immediately. First, the structure's equality `≈ˢ` and membership `∈ˢ` return null propositions with underlying types, so membership claims in this chapter are things one can inhabit with proofs. Second, the parameter `{ℓ}` is a universe level, and it stays fixed throughout: the truth values are null for the dense propositions at level `ℓ`, the carrier `S` lives in `Type (ℓ-suc ℓ)`, and statements quantifying over all subsets of `S`, such as the axioms themselves, will land in `Type (ℓ-suc (ℓ-suc ℓ))`.
 <!--zh-->
-模块签名说明了要研究的对象类型：`𝒮` 是一个 `ZFStructure`，其真值为零化命题，即载体在 `Type (ℓ-suc ℓ)`、真值在 `Ω♯ ℓ` 中的结构。由此立刻得到两点。其一，结构的等词 `≈ˢ` 与元素 `∈ˢ` 返回带有底层类型的零化命题，因此本章的元素断言都是可以用证明占据的东西。其二，参数 `{ℓ}` 是宇宙层级，全程固定：真值相对于层级 `ℓ` 上的稠密命题是零化的，载体 `S` 住在 `Type (ℓ-suc ℓ)`，而量化 `S` 全部子集的陈述，即公理本身，则落在 `Type (ℓ-suc (ℓ-suc ℓ))`。
+模块签名说明了要研究的对象类型：`𝒮` 是一个 `ZFStructure`，其真值为零化命题，即载体在 `Type (ℓ-suc ℓ)`、真值在 `Ω♯ ℓ` 中的结构。由此立刻得到两点。其一，结构的等词 `≈ˢ` 与元素 `∈ˢ` 返回带有底层类型的零化命题，因此本章的元素断言都是可以用证明占据的东西。其二，参数 `{ℓ}` 是宇宙等级，全程固定：真值相对于等级 `ℓ` 上的稠密命题是零化的，载体 `S` 住在 `Type (ℓ-suc ℓ)`，而量化 `S` 全部子集的陈述，即公理本身，则落在 `Type (ℓ-suc (ℓ-suc ℓ))`。
 <!--ja-->
 モジュールのシグネチャは、調べる対象の種類を示す。`𝒮` は真理値が零化命題である `ZFStructure`、すなわち台が `Type (ℓ-suc ℓ)` にあり、真理値が `Ω♯ ℓ` に属する構造である。ここから二つのことがすぐに従う。第一に、構造の等号 `≈ˢ` と所属 `∈ˢ` は基礎型をもつ零化命題を返すので、本章の所属の主張は証拠で満たせるものになる。第二に、パラメータ `{ℓ}` は宇宙レベルであり、全体を通して固定される。真理値はレベル `ℓ` の稠密命題に関して零化的であり、台 `S` は `Type (ℓ-suc ℓ)` に住み、`S` のすべての部分集合を量化する命題、つまり公理そのものは `Type (ℓ-suc (ℓ-suc ℓ))` に置かれる。
 <!--/-->
@@ -51,7 +51,7 @@ The setting is fixed once here: equality and membership in `𝒮` take values in
 
 裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF 模型**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
 
-设定在此一次确定：`𝒮` 的等词与成员关系取值于 `Ω♯ ℓ`，所以每条这样的断言都是零化命题；整个模块在同一个宇宙层级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc (ℓ-suc ℓ))` 中。
+设定在此一次确定：`𝒮` 的等词与成员关系取值于 `Ω♯ ℓ`，所以每条这样的断言都是零化命题；整个模块在同一个宇宙等级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc (ℓ-suc ℓ))` 中。
 <!--ja-->
 
 公理を持たない構造は、ZF の各公理の証拠を与えることで集合論のモデルになる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から実現者の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、公理を record にまとめる。最後に選択公理を加えて、ZF モデルを ZFC モデルへ拡張する。
@@ -255,7 +255,7 @@ Here is the heart of the chapter. The fields group into three kinds. First, exte
 <!--en-->
 The record is a structure with null-proposition truth values plus the guarantees the axioms demand, and it itself lives in `Type (ℓ-suc (ℓ-suc ℓ))` because its fields quantify over all of `S`. The first two fields are not of the unique-existence form. Extensionality is the implication from pointwise agreement of membership truth values to a path `a ≡ b`, exactly the hypothesis that made `setOf-unique` work. Foundation takes `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`, well-foundedness of the Type-valued membership in the sheafified sense: every element is accessible, where accessibility is also closed under gluing along dense propositions at level `ℓ`. This supports induction along membership into null propositions and recursion into sheaves, and it excludes infinite descending chains. The remaining fields each assert `isContr (SetOf Q)` for a class `Q`.
 <!--zh-->
-这个 record 是零化命题值结构加上公理所要求的保证；由于字段量化了整个 `S`，它自身住在 `Type (ℓ-suc (ℓ-suc ℓ))`。头两个字段不是唯一存在形态。外延性是从元素真值逐点相等得到路径 `a ≡ b` 的蕴涵，正是让 `setOf-unique` 得以成立的那个假设。基础公理取 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`，即层化意义下 Type 值成员关系的良基性：每个元素都是可及的，而可及性还对沿层级 `ℓ` 上稠密命题的粘合封闭。这支持沿成员关系向零化命题的归纳与向层的递归，并排除无穷下降链。其余字段各自对某个类 `Q` 断言 `isContr (SetOf Q)`。
+这个 record 是零化命题值结构加上公理所要求的保证；由于字段量化了整个 `S`，它自身住在 `Type (ℓ-suc (ℓ-suc ℓ))`。头两个字段不是唯一存在形态。外延性是从元素真值逐点相等得到路径 `a ≡ b` 的蕴涵，正是让 `setOf-unique` 得以成立的那个假设。基础公理取 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`，即层化意义下 Type 值成员关系的良基性：每个元素都是可及的，而可及性还对沿等级 `ℓ` 上稠密命题的粘合封闭。这支持沿成员关系向零化命题的归纳与向层的递归，并排除无穷下降链。其余字段各自对某个类 `Q` 断言 `isContr (SetOf Q)`。
 <!--ja-->
 この record は、零化命題値の構造に公理が要求する保証を加えたものである。フィールドが `S` 全体を量化するため、record 自身は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。最初の二つのフィールドは一意存在の形ではない。外延性は、所属の真理値が各点で一致することからパス `a ≡ b` を得る含意であり、`setOf-unique` を成立させた仮定そのものである。基礎の公理は `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`、つまり層化された意味での Type 値の所属関係の整礎性である。どの要素も到達可能であり、その到達可能性はレベル `ℓ` の稠密命題に沿った貼り合わせにも閉じている。これは所属に沿った零化命題への帰納と層への再帰を可能にし、無限降下列を排除する。残りのフィールドはそれぞれ、あるクラス `Q` に対して `isContr (SetOf Q)` を主張する。
 <!--/-->
@@ -313,7 +313,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 
 ## 基础公理为何置于元层面
 
-其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都有模型。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿层级 `ℓ` 上稠密命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向层族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和层为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
+其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都有模型。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上稠密命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向层族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和层为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
 
 ## 派生运算
 
@@ -471,7 +471,7 @@ The successor case is a pair of implications between underlying types of null pr
 <!--en-->
 `isNumeral`{.Agda} determines the class of objects *equal to some numeral*. The quantification runs over `ℕ` lifted to the level `ℓ-suc ℓ` of the carrier, since the indexing data lives at the bottom universe. The chosen form of the **axiom of infinity** says that this exact class is a set. Consequently `ω` is characterized in both directions: every numeral belongs to it, and every member is equal to a numeral.
 <!--zh-->
-`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到载体层级 `ℓ-suc ℓ` 的 `ℕ`，因为索引数据位于最底层宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
+`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到载体等级 `ℓ-suc ℓ` 的 `ℕ`，因为索引数据位于最底层宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
 <!--ja-->
 `isNumeral`{.Agda} が定めるクラスは、**ある数項と等しい**対象からなる。添字のデータが最下層の宇宙にあるため、量化は台のレベル `ℓ-suc ℓ` へ lift された `ℕ` 上を走る。ここで採用する**無限公理**は、この正確なクラスが集合であると述べる。したがって `ω` は双方向に特徴づけられる。すべての数項がそこに属し、そのすべての要素はある数項と等しくなる。
 <!--/-->
@@ -479,7 +479,7 @@ The successor case is a pair of implications between underlying types of null pr
 <!--en-->
 The class `isNumeral` is an existential written directly with the connectives of null propositions: `∃̃[ x ] P` quantifies over a type and takes the sheaf existential of the family of propositions `x ≈ˢ numeral (lower n)`. The type must lie in `Type (ℓ-suc ℓ)` for `∃̃[ x ] P` to apply, but `ℕ` lives at `Type ℓ-zero`; `Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` raises it to that level, and `lower` recovers the plain index to feed to `numeral`. This is a level adjustment, not a mathematical change: the lifted type carries exactly the same elements. The field `hasInfinity` then asserts, in the now-familiar form, unique existence of a set realizing this class.
 <!--zh-->
-类 `isNumeral` 是直接用零化命题的联结词写出的存在式：`∃̃[ x ] P` 在一个类型上量化，取命题族 `x ≈ˢ numeral (lower n)` 的层化存在量化。该类型必须落在 `Type (ℓ-suc ℓ)` 才能应用 `∃̃[ x ] P`，而 `ℕ` 住在 `Type ℓ-zero`；`Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` 把它提升到这一层级，`lower` 取回普通索引交给 `numeral`。这是层级的调整，不是数学内容的改变：被提升的类型恰有同样的元素。字段 `hasInfinity` 随即以熟悉的形式断言：实现该类的集合唯一存在。
+类 `isNumeral` 是直接用零化命题的联结词写出的存在式：`∃̃[ x ] P` 在一个类型上量化，取命题族 `x ≈ˢ numeral (lower n)` 的层化存在量化。该类型必须落在 `Type (ℓ-suc ℓ)` 才能应用 `∃̃[ x ] P`，而 `ℕ` 住在 `Type ℓ-zero`；`Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` 把它提升到这一等级，`lower` 取回普通索引交给 `numeral`。这是等级的调整，不是数学内容的改变：被提升的类型恰有同样的元素。字段 `hasInfinity` 随即以熟悉的形式断言：实现该类的集合唯一存在。
 <!--ja-->
 クラス `isNumeral` は零化命題の結合子で直接書かれた存在式である。`∃̃[ x ] P` は型の上で量化し、命題の族 `x ≈ˢ numeral (lower n)` の層化存在量化を取る。`∃̃[ x ] P` を適用するには型が `Type (ℓ-suc ℓ)` に属する必要があるが、`ℕ` は `Type ℓ-zero` に住む。そこで `Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` がそのレベルへ持ち上げ、`lower` が普通の添字を取り戻して `numeral` に渡す。これは宇宙レベルの調整であって数学的な変更ではない。lift された型はまったく同じ要素を持つ。フィールド `hasInfinity` は、おなじみの形で、このクラスを実現する集合の一意存在を主張する。
 <!--/-->
@@ -653,7 +653,7 @@ The remaining fields describe infinity. The chain of numerals is a function `num
 <!--en-->
 The class of elements equal to some numeral is written with the sheaf existential. It ranges over `ℕ` lifted to the level `ℓ-suc ℓ` of the carrier, because the quantifier of null propositions needs a type at that level, and `lower`{.Agda} recovers the index of the numeral.
 <!--zh-->
-等于某个数码的元素所成的类用层化存在量化写出。量化范围是提升到载体层级 `ℓ-suc ℓ` 的 `ℕ`，因为零化命题的量词需要该层级的类型，而 `lower`{.Agda} 取回数码的下标。
+等于某个数码的元素所成的类用层化存在量化写出。量化范围是提升到载体等级 `ℓ-suc ℓ` 的 `ℕ`，因为零化命题的量词需要该等级的类型，而 `lower`{.Agda} 取回数码的下标。
 <!--ja-->
 ある数項に等しい要素のクラスは、層化存在量化で書かれる。量化は台のレベル `ℓ-suc ℓ` に持ち上げた `ℕ` の上を走る。零化命題の量化子がそのレベルの型を必要とするからであり、`lower`{.Agda} が数項の添字を取り戻す。
 <!--/-->

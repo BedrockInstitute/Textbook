@@ -61,7 +61,7 @@ Given `P : hProp ℓ₁`{.Agda}, Agda does not let us change the level at which 
 
 **Definition** (`hasSize`{.Agda}) We read `hasSize ℓ₂ P`{.Agda} as saying that `P`{.Agda} has size `ℓ₂`{.Agda}, and define it as the dependent pair below. Its first component chooses `Q`{.Agda}, and its second component gives the type equivalence showing that `Q`{.Agda} has exactly the truth content of `P`{.Agda}.
 <!--zh-->
-## [命题换级]{.term-intro #propositional-resizing}
+## [命题降级]{.term-intro #propositional-resizing}
 
 给定 `P : hProp ℓ₁`{.Agda}，Agda 不允许我们直接改变 `P`{.Agda} 所在的等级；能够提出的要求，是在目标等级找到另一个命题 `Q : hProp ℓ₂`{.Agda}，使二者的底层类型[类型等价]{.term-ref #type-equivalence}。
 
@@ -81,17 +81,17 @@ hasSize ℓ₂ P = Σ[ Q ∶ hProp ℓ₂ ] (⟨ P ⟩ ≃ ⟨ Q ⟩)
 
 
 <!--en-->
-Neither level has to be larger than the other. In the applications below `ℓ₁`{.Agda} is usually the model's truth-value level and `ℓ₂`{.Agda} its indexing level, but the definition itself allows any two levels. The name "propositional resizing" refers to replacing a proposition by a type-equivalent representative at the chosen target level, rather than changing the universe annotation of the original proposition.
+Neither level has to be larger than the other. In the applications below `ℓ₁`{.Agda} is usually the model's truth-value level and `ℓ₂`{.Agda} its indexing level, but the definition itself allows any two levels. When `ℓ₂`{.Agda} is at least `ℓ₁`{.Agda} it holds trivially, by lifting the proposition, so its content lies in the downward direction; this book uses it only from `ℓ-suc ℓ`{.Agda} down to `ℓ`{.Agda}. The name "propositional resizing" refers to replacing a proposition by a type-equivalent representative at the chosen target level, rather than changing the universe annotation of the original proposition.
 <!--zh-->
-这里不要求两个等级有大小顺序。在后面的应用中，`ℓ₁`{.Agda} 通常是模型真值所在的等级，`ℓ₂`{.Agda} 是索引所在的等级；但定义本身允许任意两个等级。「命题换级」是指用目标等级中的[类型等价]{.term-ref #type-equivalence}代表替换原命题，而不是修改原命题的宇宙标注。
+这里不要求两个等级有大小顺序。在后面的应用中，`ℓ₁`{.Agda} 通常是模型真值所在的等级，`ℓ₂`{.Agda} 是索引所在的等级；但定义本身允许任意两个等级。当 `ℓ₂`{.Agda} 不低于 `ℓ₁`{.Agda} 时，把命题提升过去即可，这一原理平凡成立，所以它的实质内容在于向下的方向；本书只把它从 `ℓ-suc ℓ`{.Agda} 用到 `ℓ`{.Agda}，故称「降级」。「命题降级」是指用目标等级中的[类型等价]{.term-ref #type-equivalence}代表替换原命题，而不是修改原命题的宇宙标注。
 <!--ja-->
-二つのレベルの大小関係は仮定しない。後の応用では通常、`ℓ₁`{.Agda} はモデルの真理値のレベル、`ℓ₂`{.Agda} は添字のレベルであるが、定義そのものは任意の二つのレベルに適用できる。「命題リサイズ」とは、元の命題の宇宙注釈を変更することではなく、目標レベルにある[型同値]{.term-ref #type-equivalence}な代表で置き換えることを指す。
+二つのレベルの大小関係は仮定しない。後の応用では通常、`ℓ₁`{.Agda} はモデルの真理値のレベル、`ℓ₂`{.Agda} は添字のレベルであるが、定義そのものは任意の二つのレベルに適用できる。`ℓ₂`{.Agda} が `ℓ₁`{.Agda} 以上であれば、命題を持ち上げるだけで自明に成り立つので、その実質は下向きの方向にある。本書はこれを `ℓ-suc ℓ`{.Agda} から `ℓ`{.Agda} への方向にだけ使う。「命題リサイズ」とは、元の命題の宇宙注釈を変更することではなく、目標レベルにある[型同値]{.term-ref #type-equivalence}な代表で置き換えることを指す。
 <!--/-->
 
 <!--en-->
 **Definition** (`Resizing`{.Agda}) We read `Resizing ℓ₁ ℓ₂`{.Agda} as saying that propositions at level `ℓ₁`{.Agda} can be resized to level `ℓ₂`{.Agda}, and define it as the dependent function below. For each `P : hProp ℓ₁`{.Agda}, it returns a witness that `P`{.Agda} has size `ℓ₂`{.Agda}.
 <!--zh-->
-**定义** (`Resizing`{.Agda}) 我们把「等级 `ℓ₁`{.Agda} 的命题可换级到等级 `ℓ₂`{.Agda}」记作 `Resizing ℓ₁ ℓ₂`{.Agda}，并将其定义为以下[依值函数]{.term-ref #dependent-function}：对每个 `P : hProp ℓ₁`{.Agda}，它返回「`P`{.Agda} 具有尺寸 `ℓ₂`{.Agda}」的见证。
+**定义** (`Resizing`{.Agda}) 我们把「等级 `ℓ₁`{.Agda} 的命题可降级到等级 `ℓ₂`{.Agda}」记作 `Resizing ℓ₁ ℓ₂`{.Agda}，并将其定义为以下[依值函数]{.term-ref #dependent-function}：对每个 `P : hProp ℓ₁`{.Agda}，它返回「`P`{.Agda} 具有尺寸 `ℓ₂`{.Agda}」的见证。
 <!--ja-->
 **定義** (`Resizing`{.Agda}) ここでは「レベル `ℓ₁`{.Agda} の命題をレベル `ℓ₂`{.Agda} へリサイズできる」を `Resizing ℓ₁ ℓ₂`{.Agda} と表し、次の依存関数として定義する。各 `P : hProp ℓ₁`{.Agda} に対して、「`P`{.Agda} はサイズ `ℓ₂`{.Agda} をもつ」ことの証拠を返す。
 <!--/-->
@@ -107,7 +107,7 @@ Resizing ℓ₁ ℓ₂ = (P : hProp ℓ₁) → hasSize ℓ₂ P
 
 **Definition** (`ΩResizing`{.Agda}) We read `ΩResizing ℓ₁ ℓ₂`{.Agda} as saying that the proposition universe `hProp ℓ₁`{.Agda} has size `ℓ₂`{.Agda}, and define it as the dependent pair below. Its first component chooses a type `Ω : Type ℓ₂`{.Agda}; its second gives a [type equivalence]{.term-ref #type-equivalence} `hProp ℓ₁ ≃ Ω`{.Agda}. Thus every proposition at `ℓ₁`{.Agda} has a code in `Ω`{.Agda}, and every element of `Ω`{.Agda} decodes to such a proposition.
 <!--zh-->
-## [命题宇宙换级]{.term-intro #proposition-universe-resizing}
+## [命题宇宙降级]{.term-intro #proposition-universe-resizing}
 
 **定义** (`ΩResizing`{.Agda}) 我们把「命题宇宙 `hProp ℓ₁`{.Agda} 具有尺寸 `ℓ₂`{.Agda}」记作 `ΩResizing ℓ₁ ℓ₂`{.Agda}，并将其定义为以下依值对：第一分量给出类型 `Ω : Type ℓ₂`{.Agda}，第二分量给出[类型等价]{.term-ref #type-equivalence} `hProp ℓ₁ ≃ Ω`{.Agda}。因此，等级 `ℓ₁`{.Agda} 的每个命题都在 `Ω`{.Agda} 中有编码，而 `Ω`{.Agda} 的每个元素也都解码为该等级的命题。
 <!--ja-->
@@ -127,14 +127,14 @@ Resizing ℓ₁ ℓ₂ = (P : hProp ℓ₁) → hasSize ℓ₂ P
 <!--en-->
 <p class="type-comparison-title"><strong>propositional resizing</strong></p>
 <!--zh-->
-<p class="type-comparison-title"><strong>命题换级</strong></p>
+<p class="type-comparison-title"><strong>命题降级</strong></p>
 <!--ja-->
 <p class="type-comparison-title"><strong>命題リサイズ</strong></p>
 <!--/-->
 <!--en-->
 <p class="resizing-note">Propositional resizing replaces each proposition by a type-equivalent representative at a chosen universe level.</p>
 <!--zh-->
-<p class="resizing-note">命题换级为每个命题在指定宇宙等级选取一个类型等价的代表。</p>
+<p class="resizing-note">命题降级为每个命题在指定宇宙等级选取一个类型等价的代表。</p>
 <!--ja-->
 <p class="resizing-note">命題リサイズは、各命題を指定した宇宙レベルにある型同値な代表で置き換える。</p>
 <!--/-->
@@ -203,14 +203,14 @@ $$r(P_i) = (Q_i,e_i)$$
 <!--en-->
 <p class="type-comparison-title"><strong>Ω-resizing</strong></p>
 <!--zh-->
-<p class="type-comparison-title"><strong>命题宇宙换级</strong></p>
+<p class="type-comparison-title"><strong>命题宇宙降级</strong></p>
 <!--ja-->
 <p class="type-comparison-title"><strong>命題宇宙リサイズ</strong></p>
 <!--/-->
 <!--en-->
 <p class="resizing-note">Ω-resizing presents an entire proposition universe by a type in a chosen universe level.</p>
 <!--zh-->
-<p class="resizing-note">命题宇宙换级用指定宇宙等级中的一个类型呈现整个命题宇宙。</p>
+<p class="resizing-note">命题宇宙降级用指定宇宙等级中的一个类型呈现整个命题宇宙。</p>
 <!--ja-->
 <p class="resizing-note">命題宇宙リサイズは、命題宇宙全体を指定した宇宙レベルの型で提示する。</p>
 <!--/-->
@@ -276,7 +276,7 @@ $$c_i = \operatorname{equivFun}\,e\,P_i : \Omega$$
 <!--en-->
 Resizing each proposition and resizing the whole proposition universe ask for different data
 <!--zh-->
-逐个命题换级与整个命题宇宙换级，要求的是不同的数据
+逐个命题降级与整个命题宇宙降级，要求的是不同的数据
 <!--ja-->
 個々の命題のリサイズと命題宇宙全体のリサイズは、異なるデータを要求する
 <!--/-->
@@ -288,7 +288,7 @@ Next we prove that Ω-resizing implies propositional resizing. Suppose we are gi
 
 In an ordinary mathematical proof, we might fix `Ω`{.Agda} and `e`{.Agda} for the argument and carry out several constructions under these shared assumptions. Agda expresses the same arrangement with the parameterized submodule `CodedTruth`{.Agda}: its declaration lists the common data, which its definitions can use without repeating the parameters. When the main theorem receives a particular `(Ω , e)`{.Agda}, it uses those constructions. `private`{.Agda} only makes the module an internal proof aid; it adds no mathematical assumption.
 <!--zh-->
-接下来证明：命题宇宙换级蕴含命题换级。假设给定 `Ω : Type ℓ₂`{.Agda} 和等价 `e : hProp ℓ₁ ≃ Ω`{.Agda}。等价使每个命题都有 `Ω`{.Agda} 中的编码；我们还需要从这个编码构造等级 `ℓ₂`{.Agda} 的命题，并证明它与原命题等价。
+接下来证明：命题宇宙降级蕴含命题降级。假设给定 `Ω : Type ℓ₂`{.Agda} 和等价 `e : hProp ℓ₁ ≃ Ω`{.Agda}。等价使每个命题都有 `Ω`{.Agda} 中的编码；我们还需要从这个编码构造等级 `ℓ₂`{.Agda} 的命题，并证明它与原命题等价。
 
 通常的数学证明会先说「以下固定 `Ω`{.Agda} 和 `e`{.Agda}」，再在这两个共同前提下完成一系列构造。Agda 用带参数的子模块 `CodedTruth`{.Agda} 表达同样的安排：模块声明列出共同前提，里面的定义都可以直接使用它们，不必反复写出参数。证明最后收到具体的 `(Ω , e)`{.Agda} 时，再取用这一组构造。`private`{.Agda} 只表示这个模块是本章内部的辅助工具，并未增加数学假设。
 <!--ja-->
@@ -500,7 +500,7 @@ It remains to construct the two maps.
 
 **Proof** Given `(Ω , e)`{.Agda}, the preceding module supplies `codedTruth P`{.Agda} at level `ℓ₂`{.Agda} for each `P`{.Agda}. Convert `codedTruthIso P`{.Agda} to an equivalence with `isoToEquiv`{.Agda}; the pair is precisely `hasSize ℓ₂ P`{.Agda}.
 <!--zh-->
-**定理** (`ΩResizing→Resizing`{.Agda}) 命题宇宙换级蕴含命题换级。
+**定理** (`ΩResizing→Resizing`{.Agda}) 命题宇宙降级蕴含命题降级。
 
 **证明** 给定 `(Ω , e)`{.Agda}，前面的模块为每个 `P`{.Agda} 提供位于等级 `ℓ₂`{.Agda} 的 `codedTruth P`{.Agda}。再用 `isoToEquiv`{.Agda} 将 `codedTruthIso P`{.Agda} 转成等价，所得依值对正是 `hasSize ℓ₂ P`{.Agda}。
 <!--ja-->
@@ -519,13 +519,13 @@ It remains to construct the two maps.
 <!--en-->
 ## Recap
 
-These definitions isolate the size information that predicative universe levels do not provide automatically. Equivalence gives a higher proposition a lower representative with the same truth content; propositional resizing supplies such representatives pointwise, while Ω-resizing presents a proposition universe all at once. No inhabitant has been constructed here. The classical chapter derives both principles from excluded middle.
+These definitions isolate the size information that predicative universe levels do not provide automatically. Equivalence gives a higher proposition a lower representative with the same truth content; propositional resizing supplies such representatives pointwise, while Ω-resizing presents a proposition universe all at once. No inhabitant has been constructed here.
 <!--zh-->
 ## 小结
 
-这些定义分离出了直谓式宇宙等级不会自动提供的尺寸信息。借助[类型等价]{.term-ref #type-equivalence}，高等级命题获得具有相同真值内容的低等级代表；命题换级逐点给出这类代表，命题宇宙换级则一次呈现整个命题宇宙。本章尚未构造这些原理的见证。「经典逻辑的边界」将从排中律导出二者。
+这些定义分离出了直谓式宇宙等级不会自动提供的尺寸信息。借助[类型等价]{.term-ref #type-equivalence}，高等级命题获得具有相同真值内容的低等级代表；命题降级逐点给出这类代表，命题宇宙降级则一次呈现整个命题宇宙。本章尚未构造这些原理的见证。
 <!--ja-->
 ## まとめ
 
-これらの定義は、直謂的な宇宙レベルからは自動的に得られない大きさの情報を切り分ける。同値によって上位の命題は同じ真理内容をもつ低いレベルの代表を得る。命題リサイズはその代表を各命題に与え、命題宇宙リサイズは命題の宇宙全体を一度に提示する。本章では、これらの原理の証拠をまだ構成していない。「古典論理との境界」の章で排中律から両者を導く。
+これらの定義は、直謂的な宇宙レベルからは自動的に得られない大きさの情報を切り分ける。同値によって上位の命題は同じ真理内容をもつ低いレベルの代表を得る。命題リサイズはその代表を各命題に与え、命題宇宙リサイズは命題の宇宙全体を一度に提示する。本章では、これらの原理の証拠をまだ構成していない。
 <!--/-->

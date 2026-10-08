@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under Ω♯-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω¬¬-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω¬¬-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在层化命题宇宙换级下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自层级本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由稳定命题宇宙换级添加并与幂集，由零化命题换级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，稳定命题宇宙换级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙层级 `ℓ`{.Agda} 为参数。
+本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在层化命题宇宙降级下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自层级本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由稳定命题宇宙降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，稳定命题宇宙降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
 本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が層化命題宇宙リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、安定命題宇宙リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、安定命題宇宙リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
@@ -196,7 +196,7 @@ private
 <!--en-->
 **Construction** (`#_`{.Agda}) The numeral `# n`{.Agda} lists its members by `fin n`{.Agda}, over the lift of `Fin n`{.Agda} to level `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`#_`{.Agda}) 数码 `# n`{.Agda} 以 `Fin n`{.Agda} 提升到层级 `ℓ`{.Agda} 所得的类型为索引，用 `fin n`{.Agda} 列出它的成员。
+**构造** (`#_`{.Agda}) 数码 `# n`{.Agda} 以 `Fin n`{.Agda} 提升到等级 `ℓ`{.Agda} 所得的类型为索引，用 `fin n`{.Agda} 列出它的成员。
 <!--ja-->
 **構成** (`#_`{.Agda}) 数項 `# n`{.Agda} は、`Fin n`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型の上で、`fin n`{.Agda} によって成員を列挙する。
 <!--/-->
@@ -347,7 +347,7 @@ A member of `# n`{.Agda} has its index shifted by one, which `map♯`{.Agda} app
 <!--en-->
 **Lemma** (`infinityZ`{.Agda}) The set `ω`{.Agda} realizes the condition that `x`{.Agda} equals some numeral, stated as a sheaf existential over the lift of `ℕ`{.Agda} to level `ℓ-suc ℓ`{.Agda}. Both directions only change the level of the lifted index, with the path reversed.
 <!--zh-->
-**引理** (`infinityZ`{.Agda}) 集合 `ω`{.Agda} 实现条件「`x`{.Agda} 等于某个数码」，这个条件表述为对 `ℕ` 提升到层级 `ℓ-suc ℓ` 所得类型的层化存在量化。两个方向都只是改变提升索引的层级，路径反转。
+**引理** (`infinityZ`{.Agda}) 集合 `ω`{.Agda} 实现条件「`x`{.Agda} 等于某个数码」，这个条件表述为对 `ℕ` 提升到等级 `ℓ-suc ℓ` 所得类型的层化存在量化。两个方向都只是改变提升索引的等级，路径反转。
 <!--ja-->
 **補題** (`infinityZ`{.Agda}) 集合 `ω`{.Agda} は「`x`{.Agda} がある数項に等しい」という条件を実現する。この条件は、`ℕ` をレベル `ℓ-suc ℓ` へ持ち上げた型の上の層化存在量化で述べられる。どちらの向きも持ち上げた添字のレベルを変えるだけで、パスは反転する。
 <!--/-->
@@ -385,7 +385,7 @@ A formula of the class `Δ₀`{.Agda} has a truth value with a small copy. Atomi
 <!--en-->
 We write `Small A`{.Agda} for the proposition that a null proposition `A`{.Agda} at level `ℓ-suc ℓ`{.Agda} has a small copy. It is a proposition by `isPropHasSize`{.Agda}.
 <!--zh-->
-我们把「层级 `ℓ-suc ℓ`{.Agda} 的零化命题 `A`{.Agda} 有小副本」这一命题记作 `Small A`{.Agda}。由 `isPropHasSize`{.Agda}，它是命题。
+我们把「等级 `ℓ-suc ℓ`{.Agda} 的零化命题 `A`{.Agda} 有小副本」这一命题记作 `Small A`{.Agda}。由 `isPropHasSize`{.Agda}，它是命题。
 <!--ja-->
 層 `ℓ-suc ℓ`{.Agda} の零化命題 `A`{.Agda} が小さな複製をもつという命題を `Small A`{.Agda} と書く。`isPropHasSize`{.Agda} により、これは命題である。
 <!--/-->
@@ -415,7 +415,7 @@ private
 <!--en-->
 **Construction** (`small`{.Agda}) A proposition `Q`{.Agda} at level `ℓ`{.Agda} with maps in both directions to a truth value `A`{.Agda} is a small copy of its underlying proposition, by `propBiimpl→Equiv`{.Agda}.
 <!--zh-->
-**构造** (`small`{.Agda}) 层级 `ℓ`{.Agda} 的命题 `Q`{.Agda} 若与真值 `A`{.Agda} 之间有双向的映射，则它是 `A`{.Agda} 的底层命题的小副本，这由 `propBiimpl→Equiv`{.Agda} 得到。
+**构造** (`small`{.Agda}) 等级 `ℓ`{.Agda} 的命题 `Q`{.Agda} 若与真值 `A`{.Agda} 之间有双向的映射，则它是 `A`{.Agda} 的底层命题的小副本，这由 `propBiimpl→Equiv`{.Agda} 得到。
 <!--ja-->
 **構成** (`small`{.Agda}) レベル `ℓ`{.Agda} の命題 `Q`{.Agda} が真理値 `A`{.Agda} との間に双方向の写像をもてば、`propBiimpl→Equiv`{.Agda} により `Q`{.Agda} は `A`{.Agda} の基礎となる命題の小さな複製である。
 <!--/-->
@@ -528,7 +528,7 @@ private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X 
 <!--en-->
 The proposition `W`{.Agda} is the mere existence of an index satisfying the small copy of the condition. It lives at level `ℓ`{.Agda}.
 <!--zh-->
-命题 `W`{.Agda} 是「存在满足条件的小副本的索引」这一仅仅存在，它位于层级 `ℓ`{.Agda}。
+命题 `W`{.Agda} 是「存在满足条件的小副本的索引」这一仅仅存在，它位于等级 `ℓ`{.Agda}。
 <!--ja-->
 命題 `W`{.Agda} は、条件の小さな複製を満たす添字が存在するという単なる存在であり、レベル `ℓ`{.Agda} にある。
 <!--/-->
@@ -1048,7 +1048,7 @@ Union and power set need, for every set, a function out of its members, and that
 <!--zh-->
 ## 提升
 
-并与幂集需要对每个集合都有一个从其成员出发的函数，而这正是前几章的呈现所提供的。它们只取自稳定命题宇宙换级。
+并与幂集需要对每个集合都有一个从其成员出发的函数，而这正是前几章的呈现所提供的。它们只取自稳定命题宇宙降级。
 <!--ja-->
 ## 持ち上げ
 
@@ -1079,7 +1079,7 @@ module Lift₀ (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 <!--en-->
 Separation for an arbitrary formula needs a small copy of a truth value with unbounded quantifiers, which lives at level `ℓ-suc ℓ`{.Agda}. Null resizing supplies it, and no presentation is used.
 <!--zh-->
-对任意公式的分离需要带无界量词的真值的小副本，而这样的真值位于层级 `ℓ-suc ℓ`{.Agda}。零化命题换级提供这个副本，过程中不用任何呈现。
+对任意公式的分离需要带无界量词的真值的小副本，而这样的真值位于等级 `ℓ-suc ℓ`{.Agda}。零化命题降级提供这个副本，过程中不用任何呈现。
 <!--ja-->
 任意の論理式による分出には、有界でない量化子を含む真理値の小さな複製が必要であり、そのような真理値はレベル `ℓ-suc ℓ`{.Agda} にある。零化命題リサイズがその複製を与え、提示はまったく使わない。
 <!--/-->
@@ -1093,7 +1093,7 @@ separationNR nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ φ) .fst) 
 <!--en-->
 **Construction** (`liftV`{.Agda}) Ω♯-resizing lifts the weak model: union and power set from its Ω¬¬-resizing half, separation from its null-resizing half.
 <!--zh-->
-**构造** (`liftV`{.Agda}) 层化命题宇宙换级提升弱模型：并与幂集取自它的稳定命题宇宙换级一半，分离取自它的零化命题换级一半。
+**构造** (`liftV`{.Agda}) 层化命题宇宙降级提升弱模型：并与幂集取自它的稳定命题宇宙降级一半，分离取自它的零化命题降级一半。
 <!--ja-->
 **構成** (`liftV`{.Agda}) 層化命題宇宙リサイズは弱いモデルを持ち上げる。和集合と冪集合はその安定命題宇宙リサイズの半分から、分出はその零化命題リサイズの半分から得る。
 <!--/-->
@@ -1109,7 +1109,7 @@ liftV Ωr = record
 <!--en-->
 **Theorem** (`V⊨ZF`{.Agda}) Under Ω♯-resizing, the cumulative hierarchy is a model of ZF: the weak model assembled with its lift.
 <!--zh-->
-**定理** (`V⊨ZF`{.Agda}) 在层化命题宇宙换级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
+**定理** (`V⊨ZF`{.Agda}) 在层化命题宇宙降级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
 <!--ja-->
 **定理** (`V⊨ZF`{.Agda}) 層化命題宇宙リサイズのもとで、累積階層は ZF のモデルである。それは弱いモデルとその持ち上げを組み上げたものである。
 <!--/-->
@@ -1147,10 +1147,10 @@ The ledger of the theorem, read off the two records:
 | 按小条件与 `Δ₀`{.Agda} 公式分离 | 无 | `separationZ₀`{.Agda}、`separationΔ₀`{.Agda} |
 | 替换 | 无 | `replacementZ`{.Agda} |
 | 无穷 | 无 | `infinityZ`{.Agda} |
-| 并 | 稳定命题宇宙换级 | `Lift₀.unionZ`{.Agda} |
-| 幂集 | 稳定命题宇宙换级 | `Lift₀.powerZ`{.Agda} |
-| 对任意公式分离 | 零化命题换级 | `separationNR`{.Agda} |
-: 在累积层级中，ZF 的每条公理消耗层化命题宇宙换级的哪一部分
+| 并 | 稳定命题宇宙降级 | `Lift₀.unionZ`{.Agda} |
+| 幂集 | 稳定命题宇宙降级 | `Lift₀.powerZ`{.Agda} |
+| 对任意公式分离 | 零化命题降级 | `separationNR`{.Agda} |
+: 在累积层级中，ZF 的每条公理消耗层化命题宇宙降级的哪一部分
 <!--ja-->
 二つの record から読み取れる、この定理の帳簿は次のとおりである。
 
@@ -1176,7 +1176,7 @@ The ledger of the theorem, read off the two records:
 <!--zh-->
 ## 呈现定理
 
-稳定命题宇宙换级对呈现而言不只是充分的；它正是呈现所说的内容。二元集合 `{∅, {∅}}`{.Agda} 的成员类型就已经等价于 `Ω₀ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
+稳定命题宇宙降级对呈现而言不只是充分的；它正是呈现所说的内容。二元集合 `{∅, {∅}}`{.Agda} 的成员类型就已经等价于 `Ω₀ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
 <!--ja-->
 ## 提示定理
 
@@ -1481,7 +1481,7 @@ For a proof `q`{.Agda} of `Q`{.Agda}, the gluing law identifies `sub Q`{.Agda} w
 <!--en-->
 **Theorem** (`presentation`{.Agda}) Every set of the hierarchy has an essentially small type of members exactly when Ω¬¬-resizing holds. One direction is `small`{.Agda} of the presentation chapter; the other reads a small copy of `Ω₀ ℓ`{.Agda} off the members of `{∅, {∅}}`{.Agda}.
 <!--zh-->
-**定理** (`presentation`{.Agda}) 层级中每个集合都有本质上小的成员类型，当且仅当稳定命题宇宙换级成立。一个方向是呈现一章的 `small`{.Agda}；另一个方向从 `{∅, {∅}}`{.Agda} 的成员读出 `Ω₀ ℓ`{.Agda} 的小副本。
+**定理** (`presentation`{.Agda}) 层级中每个集合都有本质上小的成员类型，当且仅当稳定命题宇宙降级成立。一个方向是呈现一章的 `small`{.Agda}；另一个方向从 `{∅, {∅}}`{.Agda} 的成员读出 `Ω₀ ℓ`{.Agda} 的小副本。
 <!--ja-->
 **定理** (`presentation`{.Agda}) 階層のすべての集合が本質的に小さな成員の型をもつのは、安定命題宇宙リサイズが成り立つときであり、そのときに限る。一方の向きは提示の章の `small`{.Agda} であり、他方は `{∅, {∅}}`{.Agda} の成員から `Ω₀ ℓ`{.Agda} の小さな複製を読み取る。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter proves that the subformula closure of a formula satisfies `closedAt`{.Agda}. It first proves the seven closure conditions for any set with the property `Peel`{.Agda}, that every member is the key of a formula whose own closure lies in the set, and then obtains the result for the closure itself as `closureClosed`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明一条公式的子公式闭包满足 `closedAt`{.Agda}。先对任意具有 `Peel`{.Agda} 性质的集合证明七条封闭条件，该性质说每个成员都是某条公式的键，而这条公式自己的闭包落在该集合之内；再把结果落到闭包本身，得到 `closureClosed`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明一条公式的子公式闭包满足 `closedAt`{.Agda}。先对任意具有 `Peel`{.Agda} 性质的集合证明七条封闭条件，该性质说每个成员都是某条公式的键，而这条公式自己的闭包落在该集合之内；再把结果落到闭包本身，得到 `closureClosed`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、論理式の部分式の閉包が `closedAt`{.Agda} を満たすことを証明する。まず、`Peel`{.Agda} という性質、すなわちすべての要素がある論理式の鍵であり、その論理式自身の閉包が集合に含まれるという性質を持つ任意の集合について、七つの閉包条件を証明する。そのうえで閉包そのものについての結果を `closureClosed`{.Agda} として得る。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

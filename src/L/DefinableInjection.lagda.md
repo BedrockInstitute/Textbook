@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter turns an injection that is definable in the metatheory into an injection coded inside the constructible universe. The notions of coded injection and cardinal are first written as formulas (`injCodeAt`{.Agda}, `injLAt`{.Agda}, `cardinalAt`{.Agda}); then, for a `DefinableMap`{.Agda}, replacement collects the graph as a constructible set and yields the coded injection `injL`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章把元理论中可定义的单射转化为在可构造宇宙内部编码的单射。编码单射与基数这两个概念先被写成公式 (`injCodeAt`{.Agda}、`injLAt`{.Agda}、`cardinalAt`{.Agda})；随后对 `DefinableMap`{.Agda}，由替换把图收集为可构造集合，得到编码单射 `injL`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把元理论中可定义的单射转化为在可构造宇宙内部编码的单射。编码单射与基数这两个概念先被写成公式 (`injCodeAt`{.Agda}、`injLAt`{.Agda}、`cardinalAt`{.Agda})；随后对 `DefinableMap`{.Agda}，由替换把图收集为可构造集合，得到编码单射 `injL`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章はメタ理論で定義可能な単射を、構成可能宇宙の内部で符号化された単射に変える。符号化された単射と基数という概念をまず論理式として書き (`injCodeAt`{.Agda}、`injLAt`{.Agda}、`cardinalAt`{.Agda})、次に `DefinableMap`{.Agda} に対して、置換によってグラフを構成可能集合として集め、符号化された単射 `injL`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

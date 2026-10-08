@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 The preceding chapters gave the limit stage `Lset ω`{.Agda} the well-order `limitOrder`{.Agda}. It compares two elements first by the finite stage at which each first appears, and compares elements that appear at the same stage by their earliest disagreement there. That order is a relation on a type, outside the constructible universe. This chapter says it inside. It describes the order by a formula of the language of sets (`LimitOrdAt`{.Agda}), proves that the formula holds of two elements exactly when the first precedes the second, and realizes the order as a set of the constructible universe (`codeOrder`{.Agda}) whose elements are the ordered pairs of related elements. The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一层出现的元素，再按它们在该层上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一层出现的元素，再按它们在该层上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 これまでの章は、極限段階 `Lset ω`{.Agda} に整列順序 `limitOrder`{.Agda} を与えた。この順序は、二つの要素をまずそれぞれが最初に現れる有限段階で比べ、同じ段階に現れる要素は、その段階での最初の相違で比べる。この順序は型の上の関係であり、構成可能宇宙の外にある。本章はそれを内部で述べる。集合論の言語の論理式でこの順序を記述し (`LimitOrdAt`{.Agda})、その論理式が二つの要素について成り立つことと、前者が後者に先行することが同値であると示し、この順序を構成可能宇宙の集合 (`codeOrder`{.Agda}) として実現する。その要素は、関係にある要素の順序対である。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
@@ -821,7 +821,7 @@ For a candidate point `z`, the type `Agreeing z`{.Agda} is the fourth property o
 <!--en-->
 The type `Body z`{.Agda} collects the four properties of a witness `z`: it belongs to `Aʟ`{.Agda} and to `yv`{.Agda}, it does not belong to `xv`{.Agda}, with falsity lifted to the level of the formula, and it satisfies `Agreeing z`{.Agda}. A satisfied formula is a sheaf existential of elements `z` with `Body z`{.Agda}.
 <!--zh-->
-类型 `Body z`{.Agda} 汇集见证 `z` 的四条性质：它属于 `Aʟ`{.Agda} 与 `yv`{.Agda}，不属于 `xv`{.Agda} (假被提升到公式所在的层级)，并且满足 `Agreeing z`{.Agda}。被满足的公式是对带 `Body z`{.Agda} 的元素 `z` 的层化存在量化。
+类型 `Body z`{.Agda} 汇集见证 `z` 的四条性质：它属于 `Aʟ`{.Agda} 与 `yv`{.Agda}，不属于 `xv`{.Agda} (假被提升到公式所在的等级)，并且满足 `Agreeing z`{.Agda}。被满足的公式是对带 `Body z`{.Agda} 的元素 `z` 的层化存在量化。
 <!--ja-->
 型 `Body z`{.Agda} は証人 `z` の四つの性質を集めたものである。`z` は `Aʟ`{.Agda} と `yv`{.Agda} に属し、`xv`{.Agda} には属さず (偽は論理式のレベルに持ち上げられる)、`Agreeing z`{.Agda} を満たす。満たされた論理式は、`Body z`{.Agda} をもつ要素 `z` についての層化存在量化である。
 <!--/-->

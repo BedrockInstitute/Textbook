@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙层级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是层；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是层；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -46,7 +46,7 @@ A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the d
 <!--zh-->
 ## 元素类型
 
-集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以层级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在层级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
+集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
 <!--ja-->
 ## 要素の型
 
@@ -284,7 +284,7 @@ Starting from a member, restricting and then gluing returns the member: the firs
 <!--en-->
 **Lemma** (`glueSmall`{.Agda}) If every set of the family has an essentially small type of members, so has the glued set. The small candidate is the product over `⟨ P ⟩`{.Agda}, a type at level `ℓ`{.Agda}, of the small types of the parts. The equivalence composes the equivalences of the factors with the inverse of the isomorphism `glueMemIso`{.Agda}.
 <!--zh-->
-**引理** (`glueSmall`{.Agda}) 若这一族中每个集合的元素类型都本质上是小的，则粘合集合的元素类型也是如此。小的候选类型是各部分的小类型沿 `⟨ P ⟩`{.Agda} 取的积，它位于层级 `ℓ`{.Agda}。所需的等价由各因子的等价与同构 `glueMemIso`{.Agda} 的逆复合而成。
+**引理** (`glueSmall`{.Agda}) 若这一族中每个集合的元素类型都本质上是小的，则粘合集合的元素类型也是如此。小的候选类型是各部分的小类型沿 `⟨ P ⟩`{.Agda} 取的积，它位于等级 `ℓ`{.Agda}。所需的等价由各因子的等价与同构 `glueMemIso`{.Agda} 的逆复合而成。
 <!--ja-->
 **補題** (`glueSmall`{.Agda}) 族のどの集合も要素の型が本質的に小さいなら、貼り合わせた集合もそうである。小さな候補は、各部分の小さな型の `⟨ P ⟩`{.Agda} 上の積であり、これはレベル `ℓ`{.Agda} の型である。同値は、各因子の同値と同型 `glueMemIso`{.Agda} の逆を合成して得られる。
 <!--/-->
@@ -305,7 +305,7 @@ A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`
 <!--zh-->
 ## 呈现集合的元素
 
-集合 `sett X ix`{.Agda} 由层级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是 `Ω₀ ℓ`{.Agda} 中的小真值。类型 `Ω₀ ℓ`{.Agda} 本身位于 `ℓ`{.Agda} 之上一层，所以这一编码需要那条假设。[稳定命题宇宙换级]{.term-ref #omega-not-not-resizing}提供层级 `ℓ`{.Agda} 上与 `Ω₀ ℓ`{.Agda} 等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω₀r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
+集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是 `Ω₀ ℓ`{.Agda} 中的小真值。类型 `Ω₀ ℓ`{.Agda} 本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[稳定命题宇宙降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与 `Ω₀ ℓ`{.Agda} 等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω₀r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
 <!--ja-->
 ## 提示された集合の要素
 
@@ -458,7 +458,7 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 <!--en-->
 **Construction** (`Hit`{.Agda}) The fibre lives one level too high. We compare it with a proposition at level `ℓ`{.Agda}: that `c`{.Agda} is the code of one of the elements named by an index, which is an ordinary truncated existence over `X`{.Agda}.
 <!--zh-->
-**构造** (`Hit`{.Agda}) 纤维位于高一层的层级。我们把它与层级 `ℓ`{.Agda} 上的一个命题比较：`c`{.Agda} 是某个由指标命名的元素的编码，这是 `X`{.Agda} 上的普通截断存在量化。
+**构造** (`Hit`{.Agda}) 纤维位于高一个等级。我们把它与等级 `ℓ`{.Agda} 上的一个命题比较：`c`{.Agda} 是某个由指标命名的元素的编码，这是 `X`{.Agda} 上的普通截断存在量化。
 <!--ja-->
 **構成** (`Hit`{.Agda}) ファイバーは一つ高いレベルにある。これをレベル `ℓ`{.Agda} の命題と比べる。それは、`c`{.Agda} が添字によって名指される要素のどれかの符号であるという、`X`{.Agda} 上の通常の切り詰められた存在である。
 <!--/-->
@@ -512,7 +512,7 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 <!--en-->
 **Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} with `Hit c`{.Agda} dense. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the density of a proposition at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
 <!--zh-->
-**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 稠密的那些 `c`{.Agda}。这个序对的类型位于层级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及层级 `ℓ`{.Agda} 上命题的稠密性都在该层级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
+**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 稠密的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的稠密性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
 <!--ja-->
 **定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が稠密であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の稠密性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、後者は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
 <!--/-->
@@ -725,7 +725,7 @@ Every set has a type of members equivalent to a type at level `ℓ`{.Agda}. A pr
 <!--zh-->
 ## 小结
 
-每个集合的元素类型都等价于层级 `ℓ`{.Agda} 上的一个类型。呈现集合由其元素到小真值的特征函数编码，`Ω₀r`{.Agda} 就用在这里 (`settSmall`{.Agda})。粘合集合取各部分小类型的积 (`glueSmall`{.Agda})，消去子 `elimProp`{.Agda} 则对每个集合给出这一陈述 (`small`{.Agda})。典范呈现 `⟪_⟫`{.Agda} 经 `⟪_⟫↪`{.Agda} 嵌入累积层级，每个元素都被某个指标命名 (`∈-asFiber`{.Agda})，且嵌入是单射 (`↪-inj`{.Agda})。成员关系无需假设就有小形式 `_∈ₛ_`{.Agda}，而呈现是一个层，可以从中提取唯一的见证 (`extract⟪⟫`{.Agda})。因此每个集合的元素都能在层级 `ℓ`{.Agda} 上编号，只用到稳定命题宇宙换级。
+每个集合的元素类型都等价于等级 `ℓ`{.Agda} 上的一个类型。呈现集合由其元素到小真值的特征函数编码，`Ω₀r`{.Agda} 就用在这里 (`settSmall`{.Agda})。粘合集合取各部分小类型的积 (`glueSmall`{.Agda})，消去子 `elimProp`{.Agda} 则对每个集合给出这一陈述 (`small`{.Agda})。典范呈现 `⟪_⟫`{.Agda} 经 `⟪_⟫↪`{.Agda} 嵌入累积层级，每个元素都被某个指标命名 (`∈-asFiber`{.Agda})，且嵌入是单射 (`↪-inj`{.Agda})。成员关系无需假设就有小形式 `_∈ₛ_`{.Agda}，而呈现是一个层，可以从中提取唯一的见证 (`extract⟪⟫`{.Agda})。因此每个集合的元素都能在等级 `ℓ`{.Agda} 上编号，只用到稳定命题宇宙降级。
 <!--ja-->
 ## まとめ
 

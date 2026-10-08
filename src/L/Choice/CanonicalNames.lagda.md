@@ -24,7 +24,7 @@ A definable subset usually has many definitions, so choosing one canonically req
 - Do the three keys together form a strict well-order of the names?
 - Can a least name be selected among the names of a given set?
 <!--zh-->
-后继层的元素由一条公式及前一层中的有限多个参数确定。本章把这些数据封装为名字，证明一个层的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+后继层的元素由一条公式及前一层中的有限多个参数确定。本章把这些数据封装为名字，证明一个层的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 
 一个可定义子集通常有许多定义，所以要典范地选出其中一个，就需要给定义排序。定义是一条常元取自该层的公式。把常元换成新的变元，并把它们列成一个向量，就得到一条无参公式和一个参数向量，这一对就是名字。名字依次按三个键比较：公式的编码，它是一个遗传有限集，极限层上已有的序可以比较它；参数的个数；以及参数向量，后者按该层上给定的良序做字典序比较。本章回答三个问题：
 
@@ -586,7 +586,7 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 <!--en-->
 **Construction** (`subsetOf`{.Agda}) A predicate on `⟪ A ⟫`{.Agda} with values in `hProp ℓ`{.Agda} determines a subset of `A`{.Agda}: the set presented by the pairs of an index `m`{.Agda} and a proof of the predicate at `m`{.Agda}, each pair sent to the member `⟪ A ⟫↪ m`{.Agda}. The index type lies in `Type ℓ`{.Agda}, as `sett`{.Agda} requires; this is why the predicate must be valued in small propositions, not in the null propositions `Ω♯ ℓ`{.Agda}, whose underlying types are one level higher.
 <!--zh-->
-**构造** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上取值于 `hProp ℓ`{.Agda} 的谓词确定 `A`{.Agda} 的一个子集：它是由「索引 `m`{.Agda} 与谓词在 `m`{.Agda} 处的证明」所成的对呈现的集合，每个对送到元素 `⟪ A ⟫↪ m`{.Agda}。索引类型位于 `Type ℓ`{.Agda}，这是 `sett`{.Agda} 所要求的；所以谓词必须取值于小命题，而不能取值于零化命题 `Ω♯ ℓ`{.Agda}，后者的底层类型高一层级。
+**构造** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上取值于 `hProp ℓ`{.Agda} 的谓词确定 `A`{.Agda} 的一个子集：它是由「索引 `m`{.Agda} 与谓词在 `m`{.Agda} 处的证明」所成的对呈现的集合，每个对送到元素 `⟪ A ⟫↪ m`{.Agda}。索引类型位于 `Type ℓ`{.Agda}，这是 `sett`{.Agda} 所要求的；所以谓词必须取值于小命题，而不能取值于零化命题 `Ω♯ ℓ`{.Agda}，后者的底层类型高一等级。
 <!--ja-->
 **構成** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上の `hProp ℓ`{.Agda} に値をとる述語は、`A`{.Agda} の部分集合を定める。それは、添字 `m`{.Agda} と `m`{.Agda} での述語の証明の対によって提示される集合であり、各対は要素 `⟪ A ⟫↪ m`{.Agda} に送られる。添字の型は `sett`{.Agda} が要求するとおり `Type ℓ`{.Agda} にある。述語が小さな命題に値をとらなければならず、零化命題 `Ω♯ ℓ`{.Agda} に値をとれないのはこのためである。後者の基礎型は一つ上のレベルにある。
 <!--/-->
@@ -613,7 +613,7 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 <!--en-->
 **Construction** (`satAt`{.Agda}) The satisfaction of the formula of `a`{.Agda} at the environment of `m`{.Agda} is a null proposition of `Ω♯ ℓ`{.Agda}, one level too large for `subsetOf`{.Agda}. Ω♯-resizing makes it small: `DA.⊨ᵐ-small`{.Agda} returns a proposition of level `ℓ`{.Agda} that is equivalent to it, and `satAt a m`{.Agda} is that proposition.
 <!--zh-->
-**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `Ω♯ ℓ`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一层级。Ω♯ 换级使它变小：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的层级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
+**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `Ω♯ ℓ`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一等级。Ω♯ 降级使它变小：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的等级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
 <!--ja-->
 **構成** (`satAt`{.Agda}) `a`{.Agda} の論理式の `m`{.Agda} の環境での充足は `Ω♯ ℓ`{.Agda} の零化命題であり、`subsetOf`{.Agda} には一つレベルが高すぎる。Ω♯ リサイズがそれを小さくする。`DA.⊨ᵐ-small`{.Agda} はそれと同値なレベル `ℓ`{.Agda} の命題を返し、`satAt a m`{.Agda} はその命題である。
 <!--/-->
@@ -1058,7 +1058,7 @@ Well-foundedness is stated with the sheafified accessibility predicate `Acc♯`{
 <!--en-->
 The motive, as a proposition at level `ℓ-suc ℓ`{.Agda}, with its propositionhood proof.
 <!--zh-->
-动机是层级 `ℓ-suc ℓ`{.Agda} 上的命题，并附有它是命题的证明。
+动机是等级 `ℓ-suc ℓ`{.Agda} 上的命题，并附有它是命题的证明。
 <!--ja-->
 動機はレベル `ℓ-suc ℓ`{.Agda} の命題であり、命題であることの証明が付く。
 <!--/-->
@@ -1677,7 +1677,7 @@ The field `_<∙_`{.Agda} is the comparison `_≺ₙ_`{.Agda}, and the other fie
 <!--en-->
 **Theorem** (`leastName`{.Agda}) If a set `x`{.Agda} is merely denoted by some name, then it is merely denoted by a least name. The search `leastExists`{.Agda} descends along the well-foundedness of `nameOrder`{.Agda} and at each name asks whether a smaller name still denotes `x`{.Agda}. This question is answered by internal excluded middle, which `Classical.excluded-middle (Ω♯r→NR Ωr)`{.Agda} obtains from null resizing, and hence from the parameter `Ωr`{.Agda}. No other step of this chapter uses it.
 <!--zh-->
-**定理** (`leastName`{.Agda}) 若集合 `x`{.Agda} 仅仅被某个名字指称，则它仅仅被一个最小名字指称。搜索 `leastExists`{.Agda} 沿 `nameOrder`{.Agda} 的良基性下降，在每个名字处问：是否还有更小的名字指称 `x`{.Agda}。这个问题由内部排中律回答，`Classical.excluded-middle (Ω♯r→NR Ωr)`{.Agda} 从零化命题换级，从而从参数 `Ωr`{.Agda} 得到它。本章的其他步骤都不使用它。
+**定理** (`leastName`{.Agda}) 若集合 `x`{.Agda} 仅仅被某个名字指称，则它仅仅被一个最小名字指称。搜索 `leastExists`{.Agda} 沿 `nameOrder`{.Agda} 的良基性下降，在每个名字处问：是否还有更小的名字指称 `x`{.Agda}。这个问题由内部排中律回答，`Classical.excluded-middle (Ω♯r→NR Ωr)`{.Agda} 从零化命题降级，从而从参数 `Ωr`{.Agda} 得到它。本章的其他步骤都不使用它。
 <!--ja-->
 **定理** (`leastName`{.Agda}) 集合 `x`{.Agda} が単にある名前に指されるなら、単にある最小の名前に指される。探索 `leastExists`{.Agda} は `nameOrder`{.Agda} の整礎性に沿って下り、各名前で、`x`{.Agda} を指すより小さな名前がまだあるかを問う。この問いには内部排中律が答える。`Classical.excluded-middle (Ω♯r→NR Ωr)`{.Agda} は、それを零化命題リサイズから、したがって引数 `Ωr`{.Agda} から得る。本章の他のステップはこれを使わない。
 <!--/-->

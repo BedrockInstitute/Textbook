@@ -18,7 +18,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->

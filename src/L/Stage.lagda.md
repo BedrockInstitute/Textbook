@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章为每个可构造集合指定包含它的最小层的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一层这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个可构造集合指定包含它的最小层的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一层这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は各構成可能集合に、それを含む最小の段階の添字を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -58,7 +58,7 @@ A constructible set appears in the stages from some index on. To name its stage 
 <!--en-->
 As in the previous chapters, we work in the hierarchy with its structure `𝒮ᵥ`{.Agda}, write `x ∈ᵗ y`{.Agda} for the membership type, and decide propositions with small copies by `byCasesˢ`{.Agda}. A small copy of the property is therefore a hypothesis of the existence theorems below; membership in a stage has one with no assumption (`∈-small`{.Agda}), and a chapter that needs a least ordinal for an unbounded property supplies the copy from null resizing.
 <!--zh-->
-与前面各章一样，我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；属于某一层这一性质无需任何假设就有小副本 (`∈-small`{.Agda})，而需要无界性质之最小序数的章节则由零化命题换级提供副本。
+与前面各章一样，我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；属于某一层这一性质无需任何假设就有小副本 (`∈-small`{.Agda})，而需要无界性质之最小序数的章节则由零化命题降级提供副本。
 <!--ja-->
 これまでの章と同様に、累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書き、小さな複製をもつ命題を `byCasesˢ`{.Agda} で判定する。したがって性質の小さな複製は、以下の存在定理の仮定である。段階への所属は仮定なしに複製をもち (`∈-small`{.Agda})、有界でない性質の最小の順序数を必要とする章は、零化命題リサイズから複製を与える。
 <!--/-->
@@ -280,7 +280,7 @@ The proposition `Smaller`{.Agda} says that some element of `α`{.Agda} satisfies
 <!--en-->
 The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{.Agda} satisfying `P`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-命题 `Smaller`{.Agda} 是「`α`{.Agda} 有满足 `P`{.Agda} 的元素」的层化存在量化。它位于层级 `ℓ-suc ℓ`{.Agda}。
+命题 `Smaller`{.Agda} 是「`α`{.Agda} 有满足 `P`{.Agda} 的元素」的层化存在量化。它位于等级 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
 命題 `Smaller`{.Agda} は、「`α`{.Agda} に `P`{.Agda} を満たす要素がある」ことの層化存在量化である。これはレベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
@@ -293,7 +293,7 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 <!--en-->
 `Smaller`{.Agda} has a small copy: the double negation of the mere existence of a name in `⟪ α ⟫`{.Agda} whose member satisfies the small copy of `P`{.Agda}. At level `ℓ`{.Agda} that double negation is the sheaf existential (`¬¬→∥∥♯₀`{.Agda}), and `∈-asFiber`{.Agda} gives every element of `α`{.Agda} a name.
 <!--zh-->
-`Smaller`{.Agda} 有小副本：它是「`⟪ α ⟫`{.Agda} 中存在一个名字，其成员满足 `P`{.Agda} 的小副本」这一仅仅存在的双重否定。在层级 `ℓ`{.Agda} 上，这个双重否定就是层化存在量化 (`¬¬→∥∥♯₀`{.Agda})，而 `∈-asFiber`{.Agda} 为 `α`{.Agda} 的每个元素给出名字。
+`Smaller`{.Agda} 有小副本：它是「`⟪ α ⟫`{.Agda} 中存在一个名字，其成员满足 `P`{.Agda} 的小副本」这一仅仅存在的双重否定。在等级 `ℓ`{.Agda} 上，这个双重否定就是层化存在量化 (`¬¬→∥∥♯₀`{.Agda})，而 `∈-asFiber`{.Agda} 为 `α`{.Agda} 的每个元素给出名字。
 <!--ja-->
 `Smaller`{.Agda} は小さな複製をもつ。それは、`⟪ α ⟫`{.Agda} の中に、成員が `P`{.Agda} の小さな複製を満たす名前が単に存在することの二重否定である。レベル `ℓ`{.Agda} ではその二重否定が層化存在量化であり (`¬¬→∥∥♯₀`{.Agda})、`∈-asFiber`{.Agda} は `α`{.Agda} のすべての要素に名前を与える。
 <!--/-->
