@@ -311,11 +311,11 @@ rank-fix = ∈-induction Z nullZ step
 ```
 
 <!--en-->
-The predicate is null. Let `P`{.Agda} be dense and suppose `Z A`{.Agda} holds on every point of `P`{.Agda}. For an ordinal `A`{.Agda}, the equation `rank A ≡ A`{.Agda} then holds on every point of `P`{.Agda}, and it holds outright because the hierarchy is separated for dense propositions, by `sep`{.Agda}.
+The predicate is null. Let `P`{.Agda} be irrefutable and suppose `Z A`{.Agda} holds on every point of `P`{.Agda}. For an ordinal `A`{.Agda}, the equation `rank A ≡ A`{.Agda} then holds on every point of `P`{.Agda}, and it holds outright because the hierarchy is separated for irrefutable propositions, by `sep`{.Agda}.
 <!--zh-->
-这个谓词是零化的。设 `P`{.Agda} 稠密，并设 `Z A`{.Agda} 在 `P`{.Agda} 的每一点成立。对序数 `A`{.Agda}，等式 `rank A ≡ A`{.Agda} 便在 `P`{.Agda} 的每一点成立；而累积层级对稠密命题是分离的，即 `sep`{.Agda}，所以这个等式直接成立。
+这个谓词是零化的。设 `P`{.Agda} 不可反驳，并设 `Z A`{.Agda} 在 `P`{.Agda} 的每一点成立。对序数 `A`{.Agda}，等式 `rank A ≡ A`{.Agda} 便在 `P`{.Agda} 的每一点成立；而累积层级对不可反驳命题是分离的，即 `sep`{.Agda}，所以这个等式直接成立。
 <!--ja-->
-この述語は零化的である。`P`{.Agda} を稠密とし、`Z A`{.Agda} が `P`{.Agda} の各点で成り立つとする。順序数 `A`{.Agda} について等式 `rank A ≡ A`{.Agda} は `P`{.Agda} の各点で成り立ち、累積階層は稠密命題に関して分離的、すなわち `sep`{.Agda} なので、この等式はそのまま成り立つ。
+この述語は零化的である。`P`{.Agda} を反論不能とし、`Z A`{.Agda} が `P`{.Agda} の各点で成り立つとする。順序数 `A`{.Agda} について等式 `rank A ≡ A`{.Agda} は `P`{.Agda} の各点で成り立ち、累積階層は反論不能な命題に関して分離的、すなわち `sep`{.Agda} なので、この等式はそのまま成り立つ。
 <!--/-->
 
 ```agda

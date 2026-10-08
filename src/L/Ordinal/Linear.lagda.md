@@ -31,7 +31,7 @@ module L.Ordinal.Linear {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 ```agda
 open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isNull; isDense; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isNull; isIrrefutable; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalClassical using ( byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small )
@@ -138,15 +138,15 @@ ext-⊆ᵇ {A} {B} = extensionality A B
 ```
 
 <!--en-->
-**Proof** Search for the witness among the names of the members of `A`{.Agda}. The type `X`{.Agda} of names whose member lies outside `B`{.Agda} is small, so at its own level the sheaf existential is its double negation (`¬¬→∥∥♯₀`{.Agda}), and `out`{.Agda} turns a name into a witness. It remains to show that `X`{.Agda} is dense. Suppose `¬x`{.Agda}, that no name is in `X`{.Agda}; we contradict `¬sub`{.Agda} by showing `A ⊆ᵇ B`{.Agda}. Let `x ∈ᵗ A`{.Agda}. The statement `x ∈ᵗ B`{.Agda} is null and has a small copy, hence is stable by `null→stableˢ`{.Agda}, so it suffices to refute `¬x∈B`{.Agda}; but then the name of `x`{.Agda} would lie in `X`{.Agda}.
+**Proof** Search for the witness among the names of the members of `A`{.Agda}. The type `X`{.Agda} of names whose member lies outside `B`{.Agda} is small, so at its own level the sheaf existential is its double negation (`¬¬→∥∥♯₀`{.Agda}), and `out`{.Agda} turns a name into a witness. It remains to show that `X`{.Agda} is irrefutable. Suppose `¬x`{.Agda}, that no name is in `X`{.Agda}; we contradict `¬sub`{.Agda} by showing `A ⊆ᵇ B`{.Agda}. Let `x ∈ᵗ A`{.Agda}. The statement `x ∈ᵗ B`{.Agda} is null and has a small copy, hence is stable by `null→stableˢ`{.Agda}, so it suffices to refute `¬x∈B`{.Agda}; but then the name of `x`{.Agda} would lie in `X`{.Agda}.
 <!--zh-->
-**证明** 在 `A`{.Agda} 的成员的名字中寻找见证。其成员在 `B`{.Agda} 之外的名字构成的类型 `X`{.Agda} 是小的，所以在它自己的等级上，层化存在量化就是它的双重否定 (`¬¬→∥∥♯₀`{.Agda})，而 `out`{.Agda} 把名字变成见证。剩下要证明 `X`{.Agda} 是稠密的。设 `¬x`{.Agda}，即没有名字属于 `X`{.Agda}；我们通过证明 `A ⊆ᵇ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾。设 `x ∈ᵗ A`{.Agda}。命题 `x ∈ᵗ B`{.Agda} 是零化命题且有小副本，所以由 `null→stableˢ`{.Agda} 是稳定命题，只需反驳 `¬x∈B`{.Agda}；但这时 `x`{.Agda} 的名字就属于 `X`{.Agda}。
+**证明** 在 `A`{.Agda} 的成员的名字中寻找见证。其成员在 `B`{.Agda} 之外的名字构成的类型 `X`{.Agda} 是小的，所以在它自己的等级上，层化存在量化就是它的双重否定 (`¬¬→∥∥♯₀`{.Agda})，而 `out`{.Agda} 把名字变成见证。剩下要证明 `X`{.Agda} 是不可反驳的。设 `¬x`{.Agda}，即没有名字属于 `X`{.Agda}；我们通过证明 `A ⊆ᵇ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾。设 `x ∈ᵗ A`{.Agda}。命题 `x ∈ᵗ B`{.Agda} 是零化命题且有小副本，所以由 `null→stableˢ`{.Agda} 是稳定命题，只需反驳 `¬x∈B`{.Agda}；但这时 `x`{.Agda} 的名字就属于 `X`{.Agda}。
 <!--ja-->
-**証明** `A`{.Agda} の成員の名前の中から証人を探す。成員が `B`{.Agda} の外にある名前の型 `X`{.Agda} は小さいので、それ自身のレベルでは層化存在量化はその二重否定であり (`¬¬→∥∥♯₀`{.Agda})、`out`{.Agda} が名前を証人に変える。あとは `X`{.Agda} が稠密であることを示せばよい。`¬x`{.Agda}、すなわちどの名前も `X`{.Agda} に属さないと仮定し、`A ⊆ᵇ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。`x ∈ᵗ A`{.Agda} とする。`x ∈ᵗ B`{.Agda} は零化命題で小さな複製をもつので、`null→stableˢ`{.Agda} により安定であり、`¬x∈B`{.Agda} を反駁すれば十分である。しかしそのとき `x`{.Agda} の名前は `X`{.Agda} に属する。
+**証明** `A`{.Agda} の成員の名前の中から証人を探す。成員が `B`{.Agda} の外にある名前の型 `X`{.Agda} は小さいので、それ自身のレベルでは層化存在量化はその二重否定であり (`¬¬→∥∥♯₀`{.Agda})、`out`{.Agda} が名前を証人に変える。あとは `X`{.Agda} が反論不能であることを示せばよい。`¬x`{.Agda}、すなわちどの名前も `X`{.Agda} に属さないと仮定し、`A ⊆ᵇ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。`x ∈ᵗ A`{.Agda} とする。`x ∈ᵗ B`{.Agda} は零化命題で小さな複製をもつので、`null→stableˢ`{.Agda} により安定であり、`¬x∈B`{.Agda} を反駁すれば十分である。しかしそのとき `x`{.Agda} の名前は `X`{.Agda} に属する。
 <!--/-->
 
 ```agda
-¬⊆ᵇ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ dense)
+¬⊆ᵇ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ irrefutable)
   where
 ```
 
@@ -177,16 +177,16 @@ A name in `X`{.Agda} gives a witness: its member lies in `A`{.Agda} by `member`{
 ```
 
 <!--en-->
-Density is the argument of the proof: from `¬x`{.Agda} every element of `A`{.Agda} lies in `B`{.Agda}, against `¬sub`{.Agda}.
+Irrefutability is the argument of the proof: from `¬x`{.Agda} every element of `A`{.Agda} lies in `B`{.Agda}, against `¬sub`{.Agda}.
 <!--zh-->
-稠密性就是证明中的论证：由 `¬x`{.Agda}，`A`{.Agda} 的每个元素都属于 `B`{.Agda}，与 `¬sub`{.Agda} 矛盾。
+不可反驳性就是证明中的论证：由 `¬x`{.Agda}，`A`{.Agda} 的每个元素都属于 `B`{.Agda}，与 `¬sub`{.Agda} 矛盾。
 <!--ja-->
-稠密性が証明の論証である。`¬x`{.Agda} から `A`{.Agda} のすべての要素が `B`{.Agda} に属し、`¬sub`{.Agda} に反する。
+反論不能性が証明の論証である。`¬x`{.Agda} から `A`{.Agda} のすべての要素が `B`{.Agda} に属し、`¬sub`{.Agda} に反する。
 <!--/-->
 
 ```agda
-  dense : isDense ∥ X ∥ₚ
-  dense ¬x = ¬sub λ x x∈A →
+  irrefutable : isIrrefutable ∥ X ∥ₚ
+  irrefutable ¬x = ¬sub λ x x∈A →
     null→stableˢ ((x ∈ˢ B) .fst) (∈-small x B) ((x ∈ˢ B) .snd) λ ¬x∈B →
       ¬x ∣ ∈-asFiber x∈A .fst
          , (λ s → ¬x∈B (subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
@@ -272,11 +272,11 @@ The outer predicate `ZA`{.Agda} asks, for an ordinal `A`{.Agda}, that every ordi
 ```
 
 <!--en-->
-It is null: once `o`{.Agda}, `B`{.Agda} and `o'`{.Agda} are fixed, its values lie in the null proposition `Tri♯ A B`{.Agda}, so `null∥∥♯`{.Agda} transports a family over a dense proposition to a value.
+It is null: once `o`{.Agda}, `B`{.Agda} and `o'`{.Agda} are fixed, its values lie in the null proposition `Tri♯ A B`{.Agda}, so `null∥∥♯`{.Agda} transports a family over an irrefutable proposition to a value.
 <!--zh-->
-它是零化的：固定 `o`{.Agda}、`B`{.Agda} 与 `o'`{.Agda} 之后，它的取值落在零化命题 `Tri♯ A B`{.Agda} 中，所以 `null∥∥♯`{.Agda} 把稠密命题上的族化为一个值。
+它是零化的：固定 `o`{.Agda}、`B`{.Agda} 与 `o'`{.Agda} 之后，它的取值落在零化命题 `Tri♯ A B`{.Agda} 中，所以 `null∥∥♯`{.Agda} 把不可反驳命题上的族化为一个值。
 <!--ja-->
-これは零化的である。`o`{.Agda}、`B`{.Agda}、`o'`{.Agda} を固定すれば値は零化命題 `Tri♯ A B`{.Agda} に入るので、`null∥∥♯`{.Agda} が稠密命題上の族を一つの値にまとめる。
+これは零化的である。`o`{.Agda}、`B`{.Agda}、`o'`{.Agda} を固定すれば値は零化命題 `Tri♯ A B`{.Agda} に入るので、`null∥∥♯`{.Agda} が反論不能な命題上の族を一つの値にまとめる。
 <!--/-->
 
 ```agda

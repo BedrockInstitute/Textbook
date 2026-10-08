@@ -127,11 +127,11 @@ module _ (P : S → Ω♯ ℓ) where
 ```
 
 <!--en-->
-**Lemma** (`nullLeast`{.Agda}) The proposition `Least α`{.Agda} is null. The first two components are null by `nullIsOrd`{.Agda} and by the nullness of the values of `P`{.Agda}. The third is a negation, and a negation is null: given a family `f`{.Agda} over a dense proposition `Q`{.Agda}, the function `λ q → f q γ o p m`{.Agda} refutes `Q`{.Agda}, which density excludes.
+**Lemma** (`nullLeast`{.Agda}) The proposition `Least α`{.Agda} is null. The first two components are null by `nullIsOrd`{.Agda} and by the nullness of the values of `P`{.Agda}. The third is a negation, and a negation is null: given a family `f`{.Agda} over an irrefutable proposition `Q`{.Agda}, the function `λ q → f q γ o p m`{.Agda} refutes `Q`{.Agda}, which irrefutability excludes.
 <!--zh-->
-**引理** (`nullLeast`{.Agda}) 命题 `Least α`{.Agda} 是零化命题。前两个分量分别由 `nullIsOrd`{.Agda} 以及 `P`{.Agda} 取值的零化性知是零化命题。第三个分量是否定，而否定是零化命题：给定稠密命题 `Q`{.Agda} 上的族 `f`{.Agda}，函数 `λ q → f q γ o p m`{.Agda} 反驳 `Q`{.Agda}，而稠密性排除了这一点。
+**引理** (`nullLeast`{.Agda}) 命题 `Least α`{.Agda} 是零化命题。前两个分量分别由 `nullIsOrd`{.Agda} 以及 `P`{.Agda} 取值的零化性知是零化命题。第三个分量是否定，而否定是零化命题：给定不可反驳命题 `Q`{.Agda} 上的族 `f`{.Agda}，函数 `λ q → f q γ o p m`{.Agda} 反驳 `Q`{.Agda}，而不可反驳性排除了这一点。
 <!--ja-->
-**補題** (`nullLeast`{.Agda}) 命題 `Least α`{.Agda} は零化命題である。最初の二つの成分は、`nullIsOrd`{.Agda} と `P`{.Agda} の値の零化性により零化命題である。第三の成分は否定であり、否定は零化命題である。稠密命題 `Q`{.Agda} 上の族 `f`{.Agda} に対し、関数 `λ q → f q γ o p m`{.Agda} は `Q`{.Agda} を反駁するが、稠密性がそれを排除する。
+**補題** (`nullLeast`{.Agda}) 命題 `Least α`{.Agda} は零化命題である。最初の二つの成分は、`nullIsOrd`{.Agda} と `P`{.Agda} の値の零化性により零化命題である。第三の成分は否定であり、否定は零化命題である。反論不能な命題 `Q`{.Agda} 上の族 `f`{.Agda} に対し、関数 `λ q → f q γ o p m`{.Agda} は `Q`{.Agda} を反駁するが、反論不能性がそれを排除する。
 <!--/-->
 
 ```agda
@@ -167,11 +167,11 @@ module _ (P : S → Ω♯ ℓ) where
 ```
 
 <!--en-->
-**Proof** The sheaf existential from `ord-tri`{.Agda} compares the two ordinals. The goal `α ≡ α'`{.Agda} is null, because the hierarchy is separated for dense propositions, by `sep`{.Agda}, so `rec♯`{.Agda} lets us consider the three alternatives one at a time, in the function `decide`{.Agda}.
+**Proof** The sheaf existential from `ord-tri`{.Agda} compares the two ordinals. The goal `α ≡ α'`{.Agda} is null, because the hierarchy is separated for irrefutable propositions, by `sep`{.Agda}, so `rec♯`{.Agda} lets us consider the three alternatives one at a time, in the function `decide`{.Agda}.
 <!--zh-->
-**证明** `ord-tri`{.Agda} 给出的层化存在量化比较这两个序数。目标 `α ≡ α'`{.Agda} 是零化命题，因为累积层级对稠密命题是分离的，即 `sep`{.Agda}，所以 `rec♯`{.Agda} 允许我们逐个考虑这三种情形，即函数 `decide`{.Agda}。
+**证明** `ord-tri`{.Agda} 给出的层化存在量化比较这两个序数。目标 `α ≡ α'`{.Agda} 是零化命题，因为累积层级对不可反驳命题是分离的，即 `sep`{.Agda}，所以 `rec♯`{.Agda} 允许我们逐个考虑这三种情形，即函数 `decide`{.Agda}。
 <!--ja-->
-**証明** `ord-tri`{.Agda} が与える層化存在量化が二つの順序数を比較する。ゴール `α ≡ α'`{.Agda} は、累積階層が稠密命題に関して分離的、すなわち `sep`{.Agda} なので零化命題であり、`rec♯`{.Agda} により三つの場合を一つずつ考えられる。これが関数 `decide`{.Agda} である。
+**証明** `ord-tri`{.Agda} が与える層化存在量化が二つの順序数を比較する。ゴール `α ≡ α'`{.Agda} は、累積階層が反論不能な命題に関して分離的、すなわち `sep`{.Agda} なので零化命題であり、`rec♯`{.Agda} により三つの場合を一つずつ考えられる。これが関数 `decide`{.Agda} である。
 <!--/-->
 
 ```agda

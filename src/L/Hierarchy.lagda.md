@@ -542,11 +542,11 @@ The induction needs a motive. For a set `u`{.Agda}, the motive `Value u`{.Agda} 
 ```
 
 <!--en-->
-**Lemma** (`nValue`{.Agda}) The motive is null, as the induction along membership into null propositions requires. Its conclusion `Entry u r`{.Agda} is null, so a family of proofs of the motive indexed by a dense proposition yields the motive.
+**Lemma** (`nValue`{.Agda}) The motive is null, as the induction along membership into null propositions requires. Its conclusion `Entry u r`{.Agda} is null, so a family of proofs of the motive indexed by an irrefutable proposition yields the motive.
 <!--zh-->
-**引理** (`nValue`{.Agda}) 动机是零化命题，这正是沿成员关系向零化命题归纳所要求的。它的结论 `Entry u r`{.Agda} 是零化命题，所以由稠密命题索引的动机证明族可以给出动机。
+**引理** (`nValue`{.Agda}) 动机是零化命题，这正是沿成员关系向零化命题归纳所要求的。它的结论 `Entry u r`{.Agda} 是零化命题，所以由不可反驳命题索引的动机证明族可以给出动机。
 <!--ja-->
-**補題** (`nValue`{.Agda}) 動機は零化命題であり、これは零化命題への所属に沿った帰納が要求するものである。その結論 `Entry u r`{.Agda} が零化命題なので、稠密命題で添字づけられた動機の証明の族から動機が得られる。
+**補題** (`nValue`{.Agda}) 動機は零化命題であり、これは零化命題への所属に沿った帰納が要求するものである。その結論 `Entry u r`{.Agda} が零化命題なので、反論不能な命題で添字づけられた動機の証明の族から動機が得られる。
 <!--/-->
 
 ```agda

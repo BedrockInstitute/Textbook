@@ -1252,11 +1252,11 @@ If the scan found no satisfier among the entries, `nowhere`{.Agda} refutes this 
 ```
 
 <!--en-->
-Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along dense propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is stable, which is the property used next.
+Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along irrefutable propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is stable, which is the property used next.
 <!--zh-->
-良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿稠密命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，所以它是稳定的，这正是接下来要用的性质。
+良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿不可反驳命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，所以它是稳定的，这正是接下来要用的性质。
 <!--ja-->
-整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は稠密命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから安定であり、これが次に使う性質である。
+整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は反論不能な命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから安定であり、これが次に使う性質である。
 <!--/-->
 
 ```agda
@@ -2753,11 +2753,11 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 ```
 
 <!--en-->
-**Fact** (`nZ`{.Agda}) The property `Z u`{.Agda} is null, which the sheafified induction requires. Given a dense proposition and a proof of `Z u`{.Agda} under it, one applies the nullness `W.nullAcc♯`{.Agda} of accessibility at each member `c`{.Agda}.
+**Fact** (`nZ`{.Agda}) The property `Z u`{.Agda} is null, which the sheafified induction requires. Given an irrefutable proposition and a proof of `Z u`{.Agda} under it, one applies the nullness `W.nullAcc♯`{.Agda} of accessibility at each member `c`{.Agda}.
 <!--zh-->
-**事实** (`nZ`{.Agda}) 性质 `Z u`{.Agda} 是零化的，这是层化归纳所要求的。给定一个稠密命题和它之下的 `Z u`{.Agda} 的证明，只需在每个成员 `c`{.Agda} 处应用可及性的零化性 `W.nullAcc♯`{.Agda}。
+**事实** (`nZ`{.Agda}) 性质 `Z u`{.Agda} 是零化的，这是层化归纳所要求的。给定一个不可反驳命题和它之下的 `Z u`{.Agda} 的证明，只需在每个成员 `c`{.Agda} 处应用可及性的零化性 `W.nullAcc♯`{.Agda}。
 <!--ja-->
-**事実** (`nZ`{.Agda}) 性質 `Z u`{.Agda} は零化命題であり、層化された帰納法がこれを要求する。稠密命題とその下での `Z u`{.Agda} の証明が与えられたとき、各要素 `c`{.Agda} で到達可能性の零化性 `W.nullAcc♯`{.Agda} を適用すればよい。
+**事実** (`nZ`{.Agda}) 性質 `Z u`{.Agda} は零化命題であり、層化された帰納法がこれを要求する。反論不能な命題とその下での `Z u`{.Agda} の証明が与えられたとき、各要素 `c`{.Agda} で到達可能性の零化性 `W.nullAcc♯`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda

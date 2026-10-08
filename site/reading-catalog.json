@@ -347,9 +347,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Dense and null propositions, sheaves, and the sheaf existential",
-        "zh": "稠密命题、零化命题、层与层化存在量化",
-        "ja": "稠密命題、零化命題、層と層化存在量化"
+        "en": "Irrefutable and null propositions, sheaves, and the sheaf existential",
+        "zh": "不可反驳命题、零化命题、层与层化存在量化",
+        "ja": "反論不能な命題、零化命題、層と層化存在量化"
       },
       "human_reviewed": false
     },
@@ -385,9 +385,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Accessibility that glues along dense propositions, recursion into sheaves, and induction into null propositions",
-        "zh": "沿稠密命题粘合的可及性、到层的递归与到零化命题的归纳",
-        "ja": "稠密命題に沿って貼り合わされる到達可能性、層への再帰、零化命題への帰納"
+        "en": "Accessibility that glues along irrefutable propositions, recursion into sheaves, and induction into null propositions",
+        "zh": "沿不可反驳命题粘合的可及性、到层的递归与到零化命题的归纳",
+        "ja": "反論不能な命題に沿って貼り合わされる到達可能性、層への再帰、零化命題への帰納"
       },
       "human_reviewed": false
     },

@@ -100,11 +100,11 @@ private
 ```
 
 <!--en-->
-**Lemma** (`mem-branch`{.Agda}) Let `δ`{.Agda} be an ordinal, let `δ'`{.Agda} belong to `sucV δ`{.Agda}, and suppose that `δ ∈ᵗ δ'`{.Agda}. Then `δ ≡ δ'`{.Agda}. By `∈sucV→`{.Agda}, the set `δ'`{.Agda} merely belongs to `δ`{.Agda} or equals it. The first alternative, together with `δ ∈ᵗ δ'`{.Agda}, is the two-cycle that `cycle₂`{.Agda} excludes, and the second gives the equation by symmetry. The goal `δ ≡ δ'`{.Agda} is a proposition by `trunc`{.Agda} and null by `sep`{.Agda}, which says that two sets equal under a dense hypothesis are equal. This is what allows `rec♯`{.Agda} to eliminate the sheaf existential.
+**Lemma** (`mem-branch`{.Agda}) Let `δ`{.Agda} be an ordinal, let `δ'`{.Agda} belong to `sucV δ`{.Agda}, and suppose that `δ ∈ᵗ δ'`{.Agda}. Then `δ ≡ δ'`{.Agda}. By `∈sucV→`{.Agda}, the set `δ'`{.Agda} merely belongs to `δ`{.Agda} or equals it. The first alternative, together with `δ ∈ᵗ δ'`{.Agda}, is the two-cycle that `cycle₂`{.Agda} excludes, and the second gives the equation by symmetry. The goal `δ ≡ δ'`{.Agda} is a proposition by `trunc`{.Agda} and null by `sep`{.Agda}, which says that two sets equal under an irrefutable hypothesis are equal. This is what allows `rec♯`{.Agda} to eliminate the sheaf existential.
 <!--zh-->
-**引理** (`mem-branch`{.Agda}) 设 `δ`{.Agda} 是序数，`δ'`{.Agda} 属于 `sucV δ`{.Agda}，且 `δ ∈ᵗ δ'`{.Agda}。则 `δ ≡ δ'`{.Agda}。由 `∈sucV→`{.Agda}，集合 `δ'`{.Agda} 仅仅属于 `δ`{.Agda} 或等于它。第一种情形连同 `δ ∈ᵗ δ'`{.Agda} 构成 `cycle₂`{.Agda} 所排除的二元环，第二种情形由对称性给出等式。目标 `δ ≡ δ'`{.Agda} 由 `trunc`{.Agda} 是命题，由 `sep`{.Agda} 是零化命题；`sep`{.Agda} 说在稠密假设下相等的两个集合相等。这使 `rec♯`{.Agda} 能够消去层化存在量化。
+**引理** (`mem-branch`{.Agda}) 设 `δ`{.Agda} 是序数，`δ'`{.Agda} 属于 `sucV δ`{.Agda}，且 `δ ∈ᵗ δ'`{.Agda}。则 `δ ≡ δ'`{.Agda}。由 `∈sucV→`{.Agda}，集合 `δ'`{.Agda} 仅仅属于 `δ`{.Agda} 或等于它。第一种情形连同 `δ ∈ᵗ δ'`{.Agda} 构成 `cycle₂`{.Agda} 所排除的二元环，第二种情形由对称性给出等式。目标 `δ ≡ δ'`{.Agda} 由 `trunc`{.Agda} 是命题，由 `sep`{.Agda} 是零化命题；`sep`{.Agda} 说在不可反驳的假设下相等的两个集合相等。这使 `rec♯`{.Agda} 能够消去层化存在量化。
 <!--ja-->
-**補題** (`mem-branch`{.Agda}) `δ`{.Agda} を順序数とし、`δ'`{.Agda} が `sucV δ`{.Agda} に属し、`δ ∈ᵗ δ'`{.Agda} であるとする。このとき `δ ≡ δ'`{.Agda} である。`∈sucV→`{.Agda} により、集合 `δ'`{.Agda} は単に `δ`{.Agda} に属するか、`δ`{.Agda} に等しい。前者の場合は `δ ∈ᵗ δ'`{.Agda} とあわせて `cycle₂`{.Agda} が排除する二つ組の循環となり、後者の場合は対称性により等式が得られる。目標 `δ ≡ δ'`{.Agda} は `trunc`{.Agda} により命題であり、`sep`{.Agda} により零化命題である。`sep`{.Agda} は、稠密な仮定のもとで等しい二つの集合が等しいことを述べる。これにより `rec♯`{.Agda} が層化存在量化を除去できる。
+**補題** (`mem-branch`{.Agda}) `δ`{.Agda} を順序数とし、`δ'`{.Agda} が `sucV δ`{.Agda} に属し、`δ ∈ᵗ δ'`{.Agda} であるとする。このとき `δ ≡ δ'`{.Agda} である。`∈sucV→`{.Agda} により、集合 `δ'`{.Agda} は単に `δ`{.Agda} に属するか、`δ`{.Agda} に等しい。前者の場合は `δ ∈ᵗ δ'`{.Agda} とあわせて `cycle₂`{.Agda} が排除する二つ組の循環となり、後者の場合は対称性により等式が得られる。目標 `δ ≡ δ'`{.Agda} は `trunc`{.Agda} により命題であり、`sep`{.Agda} により零化命題である。`sep`{.Agda} は、反論不能な仮定のもとで等しい二つの集合が等しいことを述べる。これにより `rec♯`{.Agda} が層化存在量化を除去できる。
 <!--/-->
 
 ```agda

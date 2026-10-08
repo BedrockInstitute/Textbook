@@ -30,7 +30,7 @@ module L.Ordinal.SquareLaw {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
-open import Base.InternalClassical using ( denseDec; caseSheaf; caseSheaf-yes; caseSheaf-no; Ω♯r→Ω₀r )
+open import Base.InternalClassical using ( irrefutableDec; caseSheaf; caseSheaf-yes; caseSheaf-no; Ω♯r→Ω₀r )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; foundationV; ∈-irrefl )
@@ -200,11 +200,11 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
     toLt : ⟨ Q ⟩ → m ≺₁ n
     toLt = ∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .snd
     left : maxOrd m n ≺₁ m → ⊥₀
-    left h = denseDec Q (⊎-rec
+    left h = irrefutableDec Q (⊎-rec
       (λ q → irr₁ m (trans₁ m n m (toLt q) (subst (_≺₁ m) (max-lt m n (toLt q)) h)))
       (λ nq → irr₁ m (subst (_≺₁ m) (max-nlt m n (λ l → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst l))) h)))
     right : maxOrd m n ≺₁ n → ⊥₀
-    right h = denseDec Q (⊎-rec
+    right h = irrefutableDec Q (⊎-rec
       (λ q → irr₁ n (subst (_≺₁ n) (max-lt m n (toLt q)) h))
       (λ nq → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst
          (subst (_≺₁ n) (max-nlt m n (λ l → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst l))) h))))

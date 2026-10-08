@@ -29,11 +29,11 @@ module V.Model {ℓ : Level} where
 ```agda
 open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isDense; isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepHProp♯; glueSheaf; glueSheaf-β
-        ; ∥_∥♯[_]; ∣_∣♯; dense♯; rec♯; map♯; null¬; absurd♯; Ω₀; Ω₀≡; ↑₀; module Connectives )
+  using ( isIrrefutable; isNull; Ω♯; ⟨_⟩♯; hProp♯≡; sepHProp♯; glueSheaf; glueSheaf-β
+        ; ∥_∥♯[_]; ∣_∣♯; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω₀; Ω₀≡; ↑₀; module Connectives )
 open import Base.InternalClassical
   using ( NR; isEssSmall; ΩResizing♯; Ω♯r→NR; Ω♯r→Ω₀r; isPropHasSize; null→stable₀
-        ; ¬¬→∥∥♯₀; ∥∥♯≃¬¬; decProp; denseDec )
+        ; ¬¬→∥∥♯₀; ∥∥♯≃¬¬; decProp; irrefutableDec )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -397,11 +397,11 @@ private
 ```
 
 <!--en-->
-**Lemma** (`nullSmall`{.Agda}) Having a small copy is a null proposition. Let a dense proposition `P`{.Agda} be given, with a small copy `f p`{.Agda} of `A`{.Agda} for each `p`{.Agda} in `P`{.Agda}. The small copy of `A`{.Agda} is the universal quantification over `P`{.Agda} of these copies. A proof of `A`{.Agda} gives a proof of each copy, and conversely the copies give proofs of `A`{.Agda} indexed by `P`{.Agda}, which the nullness `nA`{.Agda} of `A`{.Agda} glues.
+**Lemma** (`nullSmall`{.Agda}) Having a small copy is a null proposition. Let an irrefutable proposition `P`{.Agda} be given, with a small copy `f p`{.Agda} of `A`{.Agda} for each `p`{.Agda} in `P`{.Agda}. The small copy of `A`{.Agda} is the universal quantification over `P`{.Agda} of these copies. A proof of `A`{.Agda} gives a proof of each copy, and conversely the copies give proofs of `A`{.Agda} indexed by `P`{.Agda}, which the nullness `nA`{.Agda} of `A`{.Agda} glues.
 <!--zh-->
-**引理** (`nullSmall`{.Agda}) 拥有小副本是零化命题。给定稠密命题 `P`{.Agda}，并对 `P`{.Agda} 中的每个 `p`{.Agda} 给定 `A`{.Agda} 的小副本 `f p`{.Agda}。`A`{.Agda} 的小副本就是这些副本在 `P`{.Agda} 上的全称量化。`A`{.Agda} 的证明给出每个副本的证明；反过来，这些副本给出由 `P`{.Agda} 索引的 `A`{.Agda} 的证明，再由 `A`{.Agda} 的零化性 `nA`{.Agda} 把它们粘合起来。
+**引理** (`nullSmall`{.Agda}) 拥有小副本是零化命题。给定不可反驳命题 `P`{.Agda}，并对 `P`{.Agda} 中的每个 `p`{.Agda} 给定 `A`{.Agda} 的小副本 `f p`{.Agda}。`A`{.Agda} 的小副本就是这些副本在 `P`{.Agda} 上的全称量化。`A`{.Agda} 的证明给出每个副本的证明；反过来，这些副本给出由 `P`{.Agda} 索引的 `A`{.Agda} 的证明，再由 `A`{.Agda} 的零化性 `nA`{.Agda} 把它们粘合起来。
 <!--ja-->
-**補題** (`nullSmall`{.Agda}) 小さな複製をもつことは零化命題である。稠密命題 `P`{.Agda} と、`P`{.Agda} の各 `p`{.Agda} に対する `A`{.Agda} の小さな複製 `f p`{.Agda} が与えられたとする。`A`{.Agda} の小さな複製は、これらの複製の `P`{.Agda} についての全称量化である。`A`{.Agda} の証明は各複製の証明を与え、逆に複製たちは `P`{.Agda} で添字づけられた `A`{.Agda} の証明を与えて、`A`{.Agda} の零化性 `nA`{.Agda} がそれを貼り合わせる。
+**補題** (`nullSmall`{.Agda}) 小さな複製をもつことは零化命題である。反論不能な命題 `P`{.Agda} と、`P`{.Agda} の各 `p`{.Agda} に対する `A`{.Agda} の小さな複製 `f p`{.Agda} が与えられたとする。`A`{.Agda} の小さな複製は、これらの複製の `P`{.Agda} についての全称量化である。`A`{.Agda} の証明は各複製の証明を与え、逆に複製たちは `P`{.Agda} で添字づけられた `A`{.Agda} の証明を与えて、`A`{.Agda} の零化性 `nA`{.Agda} がそれを貼り合わせる。
 <!--/-->
 
 ```agda
@@ -782,11 +782,11 @@ For a family `f`{.Agda} of realizations indexed by `P`{.Agda}, the set `g p`{.Ag
 ```
 
 <!--en-->
-These sets are glued along the dense proposition `P`{.Agda}, since the hierarchy is a sheaf (`isSheafV♯`{.Agda}).
+These sets are glued along the irrefutable proposition `P`{.Agda}, since the hierarchy is a sheaf (`isSheafV♯`{.Agda}).
 <!--zh-->
-累积层级是层 (`isSheafV♯`{.Agda})，所以这些集合沿稠密命题 `P`{.Agda} 粘合。
+累积层级是层 (`isSheafV♯`{.Agda})，所以这些集合沿不可反驳命题 `P`{.Agda} 粘合。
 <!--ja-->
-階層は層であるから (`isSheafV♯`{.Agda})、これらの集合は稠密命題 `P`{.Agda} に沿って貼り合わされる。
+階層は層であるから (`isSheafV♯`{.Agda})、これらの集合は反論不能な命題 `P`{.Agda} に沿って貼り合わされる。
 <!--/-->
 
 ```agda
@@ -952,15 +952,15 @@ The image is the set `sett X F`{.Agda}, indexed by the same type as `a`{.Agda}.
 ```
 
 <!--en-->
-**Construction** (`glueCase`{.Agda}) Consider next `a`{.Agda} of the form `glue P d h`{.Agda}, where `P`{.Agda} is dense and each `h p`{.Agda} satisfies the claim.
+**Construction** (`glueCase`{.Agda}) Consider next `a`{.Agda} of the form `glue P d h`{.Agda}, where `P`{.Agda} is irrefutable and each `h p`{.Agda} satisfies the claim.
 <!--zh-->
-**构造** (`glueCase`{.Agda}) 再考虑 `a`{.Agda} 形如 `glue P d h`{.Agda}，其中 `P`{.Agda} 稠密，且每个 `h p`{.Agda} 都满足该命题的情形。
+**构造** (`glueCase`{.Agda}) 再考虑 `a`{.Agda} 形如 `glue P d h`{.Agda}，其中 `P`{.Agda} 不可反驳，且每个 `h p`{.Agda} 都满足该命题的情形。
 <!--ja-->
-**構成** (`glueCase`{.Agda}) 次に `a`{.Agda} が `glue P d h`{.Agda} の形で、`P`{.Agda} が稠密であり各 `h p`{.Agda} が主張を満たす場合を考える。
+**構成** (`glueCase`{.Agda}) 次に `a`{.Agda} が `glue P d h`{.Agda} の形で、`P`{.Agda} が反論不能であり各 `h p`{.Agda} が主張を満たす場合を考える。
 <!--/-->
 
 ```agda
-    glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → ⟨ Goal (h p) ⟩) → ⟨ Goal (glue P d h) ⟩
 ```
 
@@ -1241,43 +1241,43 @@ private module TwoElement where
 ```
 
 <!--en-->
-**Construction** (`sub`{.Agda}) A small truth value `Q`{.Agda} selects a member of `two`{.Agda}. The decision of `Q`{.Agda}, the proposition `decProp (Q .fst)`{.Agda}, need not hold, but it is dense by `denseDec`{.Agda}, so we may glue along it. The set `sub Q`{.Agda} is `one`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where `Q`{.Agda} is refuted.
+**Construction** (`sub`{.Agda}) A small truth value `Q`{.Agda} selects a member of `two`{.Agda}. The decision of `Q`{.Agda}, the proposition `decProp (Q .fst)`{.Agda}, need not hold, but it is irrefutable by `irrefutableDec`{.Agda}, so we may glue along it. The set `sub Q`{.Agda} is `one`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where `Q`{.Agda} is refuted.
 <!--zh-->
-**构造** (`sub`{.Agda}) 小真值 `Q`{.Agda} 选出 `two`{.Agda} 的一个成员。`Q`{.Agda} 的判定，即命题 `decProp (Q .fst)`{.Agda}，未必成立，但由 `denseDec`{.Agda} 它是稠密的，所以可以沿它粘合。集合 `sub Q`{.Agda} 在 `Q`{.Agda} 成立处是 `one`{.Agda}，在 `Q`{.Agda} 被反驳处是 `∅`{.Agda}。
+**构造** (`sub`{.Agda}) 小真值 `Q`{.Agda} 选出 `two`{.Agda} 的一个成员。`Q`{.Agda} 的判定，即命题 `decProp (Q .fst)`{.Agda}，未必成立，但由 `irrefutableDec`{.Agda} 它是不可反驳的，所以可以沿它粘合。集合 `sub Q`{.Agda} 在 `Q`{.Agda} 成立处是 `one`{.Agda}，在 `Q`{.Agda} 被反驳处是 `∅`{.Agda}。
 <!--ja-->
-**構成** (`sub`{.Agda}) 小さな真理値 `Q`{.Agda} は `two`{.Agda} の成員を一つ選ぶ。`Q`{.Agda} の判定、すなわち命題 `decProp (Q .fst)`{.Agda} は成り立つとは限らないが、`denseDec`{.Agda} により稠密なので、それに沿って貼り合わせられる。集合 `sub Q`{.Agda} は `Q`{.Agda} が成り立つところでは `one`{.Agda}、`Q`{.Agda} が反駁されるところでは `∅`{.Agda} である。
+**構成** (`sub`{.Agda}) 小さな真理値 `Q`{.Agda} は `two`{.Agda} の成員を一つ選ぶ。`Q`{.Agda} の判定、すなわち命題 `decProp (Q .fst)`{.Agda} は成り立つとは限らないが、`irrefutableDec`{.Agda} により反論不能なので、それに沿って貼り合わせられる。集合 `sub Q`{.Agda} は `Q`{.Agda} が成り立つところでは `one`{.Agda}、`Q`{.Agda} が反駁されるところでは `∅`{.Agda} である。
 <!--/-->
 
 ```agda
   sub : Ω₀ ℓ → V♯
-  sub Q = glue (decProp (Q .fst)) (denseDec (Q .fst)) (⊎-rec (λ _ → one) (λ _ → ∅))
+  sub Q = glue (decProp (Q .fst)) (irrefutableDec (Q .fst)) (⊎-rec (λ _ → one) (λ _ → ∅))
 ```
 
 <!--en-->
-**Lemma** (`sub∈two`{.Agda}) The glued set belongs to `two`{.Agda}. The goal is a membership, which is null, so `dense♯`{.Agda} reduces it to a membership for each decision of `Q`{.Agda}.
+**Lemma** (`sub∈two`{.Agda}) The glued set belongs to `two`{.Agda}. The goal is a membership, which is null, so `irrefutable♯`{.Agda} reduces it to a membership for each decision of `Q`{.Agda}.
 <!--zh-->
-**引理** (`sub∈two`{.Agda}) 粘合所得的集合属于 `two`{.Agda}。目标是成员关系，它是零化命题，所以 `dense♯`{.Agda} 把它化归为对 `Q`{.Agda} 的每个判定的成员关系。
+**引理** (`sub∈two`{.Agda}) 粘合所得的集合属于 `two`{.Agda}。目标是成员关系，它是零化命题，所以 `irrefutable♯`{.Agda} 把它化归为对 `Q`{.Agda} 的每个判定的成员关系。
 <!--ja-->
-**補題** (`sub∈two`{.Agda}) 貼り合わせた集合は `two`{.Agda} に属する。目標は帰属関係で零化命題なので、`dense♯`{.Agda} がそれを `Q`{.Agda} の各判定に対する帰属関係に帰着させる。
+**補題** (`sub∈two`{.Agda}) 貼り合わせた集合は `two`{.Agda} に属する。目標は帰属関係で零化命題なので、`irrefutable♯`{.Agda} がそれを `Q`{.Agda} の各判定に対する帰属関係に帰着させる。
 <!--/-->
 
 ```agda
   sub∈two : (Q : Ω₀ ℓ) → sub Q ∈ᵗ two
-  sub∈two Q = dense♯ P d which
+  sub∈two Q = irrefutable♯ P d which
     where
 ```
 
 <!--en-->
-The letters `P`{.Agda}, `d`{.Agda} and `h`{.Agda} abbreviate the decision of `Q`{.Agda}, its density, and the family being glued.
+The letters `P`{.Agda}, `d`{.Agda} and `h`{.Agda} abbreviate the decision of `Q`{.Agda}, its irrefutability, and the family being glued.
 <!--zh-->
-字母 `P`{.Agda}、`d`{.Agda}、`h`{.Agda} 分别是 `Q`{.Agda} 的判定、它的稠密性，以及被粘合的族的缩写。
+字母 `P`{.Agda}、`d`{.Agda}、`h`{.Agda} 分别是 `Q`{.Agda} 的判定、它的不可反驳性，以及被粘合的族的缩写。
 <!--ja-->
-文字 `P`{.Agda}、`d`{.Agda}、`h`{.Agda} は、`Q`{.Agda} の判定、その稠密性、貼り合わせる族の略記である。
+文字 `P`{.Agda}、`d`{.Agda}、`h`{.Agda} は、`Q`{.Agda} の判定、その反論不能性、貼り合わせる族の略記である。
 <!--/-->
 
 ```agda
     P = decProp (Q .fst)
-    d = denseDec (Q .fst)
+    d = irrefutableDec (Q .fst)
     h = ⊎-rec (λ _ → one) (λ _ → ∅)
 ```
 
@@ -1420,11 +1420,11 @@ For the other direction, a proof of `T`{.Agda} gives a membership of `∅`{.Agda
 ```
 
 <!--en-->
-**Lemma** (`ΦΨ`{.Agda}) Building a member from the truth value of its containment of `∅`{.Agda} returns the member. Members with equal sets are equal, so we must prove `sub Q ≡ z`{.Agda}, a path. It is separated along the dense decision of `Q`{.Agda} by `sep`{.Agda}.
+**Lemma** (`ΦΨ`{.Agda}) Building a member from the truth value of its containment of `∅`{.Agda} returns the member. Members with equal sets are equal, so we must prove `sub Q ≡ z`{.Agda}, a path. It is separated along the irrefutable decision of `Q`{.Agda} by `sep`{.Agda}.
 <!--zh-->
-**引理** (`ΦΨ`{.Agda}) 由成员是否含有 `∅`{.Agda} 的真值造出成员，得回原来的成员。集合相等的成员相等，所以要证的是路径 `sub Q ≡ z`{.Agda}。它由 `sep`{.Agda} 沿 `Q`{.Agda} 的稠密判定分离。
+**引理** (`ΦΨ`{.Agda}) 由成员是否含有 `∅`{.Agda} 的真值造出成员，得回原来的成员。集合相等的成员相等，所以要证的是路径 `sub Q ≡ z`{.Agda}。它由 `sep`{.Agda} 沿 `Q`{.Agda} 的不可反驳的判定分离。
 <!--ja-->
-**補題** (`ΦΨ`{.Agda}) 成員が `∅`{.Agda} を含むかの真理値から成員を作ると、もとの成員に戻る。集合が等しい成員は等しいので、示すべきはパス `sub Q ≡ z`{.Agda} である。これを `sep`{.Agda} によって `Q`{.Agda} の稠密な判定に沿って分離する。
+**補題** (`ΦΨ`{.Agda}) 成員が `∅`{.Agda} を含むかの真理値から成員を作ると、もとの成員に戻る。集合が等しい成員は等しいので、示すべきはパス `sub Q ≡ z`{.Agda} である。これを `sep`{.Agda} によって `Q`{.Agda} の反論不能な判定に沿って分離する。
 <!--/-->
 
 ```agda
@@ -1444,7 +1444,7 @@ Here `Q`{.Agda} is the truth value of the membership of `∅`{.Agda} in `z`{.Agd
 ```agda
     Q = has∅ z
     P = decProp (Q .fst)
-    d = denseDec (Q .fst)
+    d = irrefutableDec (Q .fst)
     h = ⊎-rec (λ _ → one) (λ _ → ∅)
 ```
 

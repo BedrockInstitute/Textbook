@@ -30,7 +30,7 @@ module V.Presentation {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isDense; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null; isSheafHProp♯
+  using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null; isSheafHProp♯
         ; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯ )
 open import Base.InternalClassical using ( isPropIsEssSmall; extract; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -100,11 +100,11 @@ isProp∈ᵗ z v = (z ∈ v) .fst .snd
 ```
 
 <!--en-->
-**Lemma** (`isSheaf≃`{.Agda}) A type equivalent to a sheaf is a sheaf. For a dense `P`{.Agda}, the constant map on `X`{.Agda}, followed by the equivalence applied pointwise, is the equivalence followed by the constant map on `Y`{.Agda}. The latter is an equivalence because `Y`{.Agda} is a sheaf, and a map that becomes an equivalence after composition with an equivalence is itself an equivalence.
+**Lemma** (`isSheaf≃`{.Agda}) A type equivalent to a sheaf is a sheaf. For an irrefutable `P`{.Agda}, the constant map on `X`{.Agda}, followed by the equivalence applied pointwise, is the equivalence followed by the constant map on `Y`{.Agda}. The latter is an equivalence because `Y`{.Agda} is a sheaf, and a map that becomes an equivalence after composition with an equivalence is itself an equivalence.
 <!--zh-->
-**引理** (`isSheaf≃`{.Agda}) 等价于层的类型是层。对稠密的 `P`{.Agda}，`X`{.Agda} 上的常值映射再逐点作用等价，等于先作用等价再取 `Y`{.Agda} 上的常值映射。后者是等价，因为 `Y`{.Agda} 是层；而与等价复合后成为等价的映射本身就是等价。
+**引理** (`isSheaf≃`{.Agda}) 等价于层的类型是层。对不可反驳的 `P`{.Agda}，`X`{.Agda} 上的常值映射再逐点作用等价，等于先作用等价再取 `Y`{.Agda} 上的常值映射。后者是等价，因为 `Y`{.Agda} 是层；而与等价复合后成为等价的映射本身就是等价。
 <!--ja-->
-**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。稠密な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。後者は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
+**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。後者は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
 <!--/-->
 
 ```agda
@@ -114,11 +114,11 @@ isSheaf≃ e sY P d =
 ```
 
 <!--en-->
-**Lemma** (`isSheafMem`{.Agda}) The type of members of a set is a sheaf. Given a dense `P`{.Agda} and a family of members over `⟨ P ⟩`{.Agda}, we must produce one member that agrees with each of them. The gluing constructor `glue`{.Agda} of `V♯`{.Agda} glues the underlying elements, and the result is again a member of `a`{.Agda}, because membership in `a`{.Agda} is a null proposition and holds as soon as it holds under every proof of the dense hypothesis.
+**Lemma** (`isSheafMem`{.Agda}) The type of members of a set is a sheaf. Given an irrefutable `P`{.Agda} and a family of members over `⟨ P ⟩`{.Agda}, we must produce one member that agrees with each of them. The gluing constructor `glue`{.Agda} of `V♯`{.Agda} glues the underlying elements, and the result is again a member of `a`{.Agda}, because membership in `a`{.Agda} is a null proposition and holds as soon as it holds under every proof of the irrefutable hypothesis.
 <!--zh-->
-**引理** (`isSheafMem`{.Agda}) 集合的元素类型是层。给定稠密的 `P`{.Agda} 与 `⟨ P ⟩`{.Agda} 上的一族元素，我们必须产生一个与每个元素相合的元素。`V♯`{.Agda} 的粘合构造子 `glue`{.Agda} 粘合底层的元素，而结果仍是 `a`{.Agda} 的元素，因为 `a`{.Agda} 的成员关系命题是零化命题，只要在稠密假设的每个证明之下成立就成立。
+**引理** (`isSheafMem`{.Agda}) 集合的元素类型是层。给定不可反驳的 `P`{.Agda} 与 `⟨ P ⟩`{.Agda} 上的一族元素，我们必须产生一个与每个元素相合的元素。`V♯`{.Agda} 的粘合构造子 `glue`{.Agda} 粘合底层的元素，而结果仍是 `a`{.Agda} 的元素，因为 `a`{.Agda} 的成员关系命题是零化命题，只要在不可反驳的假设的每个证明之下成立就成立。
 <!--ja-->
-**補題** (`isSheafMem`{.Agda}) 集合の要素の型は層である。稠密な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の要素の族が与えられたとき、それぞれに一致する一つの要素を作らなければならない。`V♯`{.Agda} の貼り合わせの構成子 `glue`{.Agda} が基礎となる元を貼り合わせ、結果は再び `a`{.Agda} の要素である。`a`{.Agda} への帰属は零化命題であり、稠密な仮定の各証明のもとで成り立てば成り立つからである。
+**補題** (`isSheafMem`{.Agda}) 集合の要素の型は層である。反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の要素の族が与えられたとき、それぞれに一致する一つの要素を作らなければならない。`V♯`{.Agda} の貼り合わせの構成子 `glue`{.Agda} が基礎となる元を貼り合わせ、結果は再び `a`{.Agda} の要素である。`a`{.Agda} への帰属は零化命題であり、反論不能な仮定の各証明のもとで成り立てば成り立つからである。
 <!--/-->
 
 ```agda
@@ -167,11 +167,11 @@ Gluing a family and then restricting to a proof `p`{.Agda} returns the member `k
 ```
 
 <!--en-->
-Conversely, gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}. The first components agree under the dense hypothesis, by `glue-β`{.Agda}, and elements of `V♯`{.Agda} that agree under a dense hypothesis are equal by the separation constructor `sep`{.Agda}.
+Conversely, gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}. The first components agree under the irrefutable hypothesis, by `glue-β`{.Agda}, and elements of `V♯`{.Agda} that agree under an irrefutable hypothesis are equal by the separation constructor `sep`{.Agda}.
 <!--zh-->
-反过来，在元素 `w`{.Agda} 处粘合常值族，得回 `w`{.Agda}。两个第一分量在稠密假设之下由 `glue-β`{.Agda} 相合，而在稠密假设之下相合的 `V♯`{.Agda} 的元素由分离构造子 `sep`{.Agda} 相等。
+反过来，在元素 `w`{.Agda} 处粘合常值族，得回 `w`{.Agda}。两个第一分量在不可反驳的假设之下由 `glue-β`{.Agda} 相合，而在不可反驳的假设之下相合的 `V♯`{.Agda} 的元素由分离构造子 `sep`{.Agda} 相等。
 <!--ja-->
-逆に、要素 `w`{.Agda} での定値の族を貼り合わせると `w`{.Agda} に戻る。第一成分は稠密な仮定のもとで `glue-β`{.Agda} によって一致し、稠密な仮定のもとで一致する `V♯`{.Agda} の元は分離の構成子 `sep`{.Agda} によって等しい。
+逆に、要素 `w`{.Agda} での定値の族を貼り合わせると `w`{.Agda} に戻る。第一成分は反論不能な仮定のもとで `glue-β`{.Agda} によって一致し、反論不能な仮定のもとで一致する `V♯`{.Agda} の元は分離の構成子 `sep`{.Agda} によって等しい。
 <!--/-->
 
 ```agda
@@ -183,21 +183,21 @@ Conversely, gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}
 <!--en-->
 ## Members of a glued set
 
-A set `glue P d h`{.Agda} is glued from a family `h`{.Agda} of sets over a dense proposition `P`{.Agda}. By the clause of `_∈_`{.Agda} for `glue`{.Agda}, an element belongs to the glued set exactly when it belongs to `h p`{.Agda} under every proof `p`{.Agda}. A member of the glued set is therefore a family of members, one of each `h p`{.Agda}, glued together. The module below fixes the data `P`{.Agda}, `d`{.Agda} and `h`{.Agda}.
+A set `glue P d h`{.Agda} is glued from a family `h`{.Agda} of sets over an irrefutable proposition `P`{.Agda}. By the clause of `_∈_`{.Agda} for `glue`{.Agda}, an element belongs to the glued set exactly when it belongs to `h p`{.Agda} under every proof `p`{.Agda}. A member of the glued set is therefore a family of members, one of each `h p`{.Agda}, glued together. The module below fixes the data `P`{.Agda}, `d`{.Agda} and `h`{.Agda}.
 <!--zh-->
 ## 粘合集合的元素
 
-集合 `glue P d h`{.Agda} 由稠密命题 `P`{.Agda} 上的一族集合 `h`{.Agda} 粘合而成。按 `_∈_`{.Agda} 对 `glue`{.Agda} 的子句，一个元素属于粘合集合，恰当它在每个证明 `p`{.Agda} 之下都属于 `h p`{.Agda}。因此粘合集合的元素就是一族元素，各取自一个 `h p`{.Agda}，并被粘合在一起。下面的模块固定数据 `P`{.Agda}、`d`{.Agda} 与 `h`{.Agda}。
+集合 `glue P d h`{.Agda} 由不可反驳命题 `P`{.Agda} 上的一族集合 `h`{.Agda} 粘合而成。按 `_∈_`{.Agda} 对 `glue`{.Agda} 的子句，一个元素属于粘合集合，恰当它在每个证明 `p`{.Agda} 之下都属于 `h p`{.Agda}。因此粘合集合的元素就是一族元素，各取自一个 `h p`{.Agda}，并被粘合在一起。下面的模块固定数据 `P`{.Agda}、`d`{.Agda} 与 `h`{.Agda}。
 <!--ja-->
 ## 貼り合わせた集合の要素
 
-集合 `glue P d h`{.Agda} は、稠密命題 `P`{.Agda} 上の集合の族 `h`{.Agda} を貼り合わせたものである。`_∈_`{.Agda} の `glue`{.Agda} についての節により、要素が貼り合わせた集合に属することは、各証明 `p`{.Agda} のもとでそれが `h p`{.Agda} に属することにほかならない。したがって貼り合わせた集合の要素は、各 `h p`{.Agda} から一つずつ取った要素の族を貼り合わせたものである。次のモジュールはデータ `P`{.Agda}、`d`{.Agda}、`h`{.Agda} を固定する。
+集合 `glue P d h`{.Agda} は、反論不能な命題 `P`{.Agda} 上の集合の族 `h`{.Agda} を貼り合わせたものである。`_∈_`{.Agda} の `glue`{.Agda} についての節により、要素が貼り合わせた集合に属することは、各証明 `p`{.Agda} のもとでそれが `h p`{.Agda} に属することにほかならない。したがって貼り合わせた集合の要素は、各 `h p`{.Agda} から一つずつ取った要素の族を貼り合わせたものである。次のモジュールはデータ `P`{.Agda}、`d`{.Agda}、`h`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯) where
+module _ (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -268,11 +268,11 @@ Starting from a family, gluing and then restricting returns the family: at each 
 ```
 
 <!--en-->
-Starting from a member, restricting and then gluing returns the member: the first components agree under the dense hypothesis by `glue-β`{.Agda}, and are equal by `sep`{.Agda}.
+Starting from a member, restricting and then gluing returns the member: the first components agree under the irrefutable hypothesis by `glue-β`{.Agda}, and are equal by `sep`{.Agda}.
 <!--zh-->
-从一个元素出发，先限制再粘合，得回这个元素：第一分量在稠密假设之下由 `glue-β`{.Agda} 相合，因而由 `sep`{.Agda} 相等。
+从一个元素出发，先限制再粘合，得回这个元素：第一分量在不可反驳的假设之下由 `glue-β`{.Agda} 相合，因而由 `sep`{.Agda} 相等。
 <!--ja-->
-要素から出発して、制限してから貼り合わせると、その要素に戻る。第一成分は稠密な仮定のもとで `glue-β`{.Agda} によって一致し、したがって `sep`{.Agda} によって等しい。
+要素から出発して、制限してから貼り合わせると、その要素に戻る。第一成分は反論不能な仮定のもとで `glue-β`{.Agda} によって一致し、したがって `sep`{.Agda} によって等しい。
 <!--/-->
 
 ```agda
@@ -441,11 +441,11 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`nullFib`{.Agda}) This proposition is null. The type `Mem v`{.Agda} is a sheaf by `isSheafMem`{.Agda}. The condition `χ w ≡ c`{.Agda} is a null proposition, because `X → Ω`{.Agda} is a sheaf (`isSheafΠ`{.Agda} and `isSheafΩ`{.Agda}) and elements of a sheaf that are equal under a dense hypothesis are equal (`sepSheaf`{.Agda}). So the fibre is a sheaf (`isSheafΣnull`{.Agda}), and a proposition that is a sheaf is null (`isSheaf→null`{.Agda}).
+**Lemma** (`nullFib`{.Agda}) This proposition is null. The type `Mem v`{.Agda} is a sheaf by `isSheafMem`{.Agda}. The condition `χ w ≡ c`{.Agda} is a null proposition, because `X → Ω`{.Agda} is a sheaf (`isSheafΠ`{.Agda} and `isSheafΩ`{.Agda}) and elements of a sheaf that are equal under an irrefutable hypothesis are equal (`sepSheaf`{.Agda}). So the fibre is a sheaf (`isSheafΣnull`{.Agda}), and a proposition that is a sheaf is null (`isSheaf→null`{.Agda}).
 <!--zh-->
-**引理** (`nullFib`{.Agda}) 这个命题是零化的。类型 `Mem v`{.Agda} 由 `isSheafMem`{.Agda} 是层。条件 `χ w ≡ c`{.Agda} 是零化命题，因为 `X → Ω`{.Agda} 是层 (`isSheafΠ`{.Agda} 与 `isSheafΩ`{.Agda})，而层的元素若在稠密假设之下相等，则相等 (`sepSheaf`{.Agda})。于是纤维是层 (`isSheafΣnull`{.Agda})，而作为层的命题是零化的 (`isSheaf→null`{.Agda})。
+**引理** (`nullFib`{.Agda}) 这个命题是零化的。类型 `Mem v`{.Agda} 由 `isSheafMem`{.Agda} 是层。条件 `χ w ≡ c`{.Agda} 是零化命题，因为 `X → Ω`{.Agda} 是层 (`isSheafΠ`{.Agda} 与 `isSheafΩ`{.Agda})，而层的元素若在不可反驳的假设之下相等，则相等 (`sepSheaf`{.Agda})。于是纤维是层 (`isSheafΣnull`{.Agda})，而作为层的命题是零化的 (`isSheaf→null`{.Agda})。
 <!--ja-->
-**補題** (`nullFib`{.Agda}) この命題は零化的である。型 `Mem v`{.Agda} は `isSheafMem`{.Agda} により層である。条件 `χ w ≡ c`{.Agda} は零化命題である。`X → Ω`{.Agda} が層 (`isSheafΠ`{.Agda} と `isSheafΩ`{.Agda}) であり、層の元は稠密な仮定のもとで等しければ等しい (`sepSheaf`{.Agda}) からである。したがってファイバーは層 (`isSheafΣnull`{.Agda}) であり、層である命題は零化的である (`isSheaf→null`{.Agda})。
+**補題** (`nullFib`{.Agda}) この命題は零化的である。型 `Mem v`{.Agda} は `isSheafMem`{.Agda} により層である。条件 `χ w ≡ c`{.Agda} は零化命題である。`X → Ω`{.Agda} が層 (`isSheafΠ`{.Agda} と `isSheafΩ`{.Agda}) であり、層の元は反論不能な仮定のもとで等しければ等しい (`sepSheaf`{.Agda}) からである。したがってファイバーは層 (`isSheafΣnull`{.Agda}) であり、層である命題は零化的である (`isSheaf→null`{.Agda})。
 <!--/-->
 
 ```agda
@@ -469,57 +469,57 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the code of a member `w`{.Agda}, then `Hit c`{.Agda} is dense. Let `k`{.Agda} refute `Hit c`{.Agda}. The membership of `w`{.Agda} is a sheaf existential of an index, and `absurd♯`{.Agda} refutes it by showing that every index `u`{.Agda} yields a hit: its element equals `w .fst`{.Agda}, so its code is `c`{.Agda}.
+**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the code of a member `w`{.Agda}, then `Hit c`{.Agda} is irrefutable. Let `k`{.Agda} refute `Hit c`{.Agda}. The membership of `w`{.Agda} is a sheaf existential of an index, and `absurd♯`{.Agda} refutes it by showing that every index `u`{.Agda} yields a hit: its element equals `w .fst`{.Agda}, so its code is `c`{.Agda}.
 <!--zh-->
-**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的编码，则 `Hit c`{.Agda} 是稠密的。设 `k`{.Agda} 驳斥 `Hit c`{.Agda}。`w`{.Agda} 的成员关系是一个指标的层化存在量化，而 `absurd♯`{.Agda} 通过说明每个指标 `u`{.Agda} 都给出一次命中来驳斥它：该指标的元素等于 `w .fst`{.Agda}，所以其编码是 `c`{.Agda}。
+**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的编码，则 `Hit c`{.Agda} 是不可反驳的。设 `k`{.Agda} 驳斥 `Hit c`{.Agda}。`w`{.Agda} 的成员关系是一个指标的层化存在量化，而 `absurd♯`{.Agda} 通过说明每个指标 `u`{.Agda} 都给出一次命中来驳斥它：该指标的元素等于 `w .fst`{.Agda}，所以其编码是 `c`{.Agda}。
 <!--ja-->
-**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の符号なら、`Hit c`{.Agda} は稠密である。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。`w`{.Agda} の帰属は添字の層化存在量化であり、`absurd♯`{.Agda} は、どの添字 `u`{.Agda} も命中を与えることを示してそれを反証する。その添字の要素は `w .fst`{.Agda} に等しく、したがってその符号は `c`{.Agda} である。
+**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の符号なら、`Hit c`{.Agda} は反論不能である。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。`w`{.Agda} の帰属は添字の層化存在量化であり、`absurd♯`{.Agda} は、どの添字 `u`{.Agda} も命中を与えることを示してそれを反証する。その添字の要素は `w .fst`{.Agda} に等しく、したがってその符号は `c`{.Agda} である。
 <!--/-->
 
 ```agda
-    Fib→ : (c : X → Ω) → ⟨ Fibₚ c ⟩ → isDense (Hit c)
+    Fib→ : (c : X → Ω) → ⟨ Fibₚ c ⟩ → isIrrefutable (Hit c)
     Fib→ c (w , q) k = absurd♯
       (λ u → k ∣ u .fst , cong (λ z a → code (ix a ~ z)) (u .snd) ∙ q ∣₁) (w .snd)
 ```
 
 <!--en-->
-**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} is dense then the fibre is inhabited. The fibre is null by `nullFib`{.Agda}, so density lets us assume `Hit c`{.Agda}. An index with the right code then gives the member it names, and `rec₁`{.Agda} eliminates the truncation into the proposition.
+**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} is irrefutable then the fibre is inhabited. The fibre is null by `nullFib`{.Agda}, so irrefutability lets us assume `Hit c`{.Agda}. An index with the right code then gives the member it names, and `rec₁`{.Agda} eliminates the truncation into the proposition.
 <!--zh-->
-**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 是稠密的，则纤维有居留元。由 `nullFib`{.Agda} 纤维是零化的，所以稠密性允许我们假设 `Hit c`{.Agda}。编码恰为 `c`{.Agda} 的指标于是给出它所命名的元素，而 `rec₁`{.Agda} 把截断消去到这个命题中。
+**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 是不可反驳的，则纤维有居留元。由 `nullFib`{.Agda} 纤维是零化的，所以不可反驳性允许我们假设 `Hit c`{.Agda}。编码恰为 `c`{.Agda} 的指标于是给出它所命名的元素，而 `rec₁`{.Agda} 把截断消去到这个命题中。
 <!--ja-->
-**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が稠密ならファイバーは住人をもつ。ファイバーは `nullFib`{.Agda} により零化的なので、稠密性によって `Hit c`{.Agda} を仮定してよい。このとき適切な符号をもつ添字が、それが名指す要素を与え、`rec₁`{.Agda} が切り詰めをその命題へ除去する。
+**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が反論不能ならファイバーは住人をもつ。ファイバーは `nullFib`{.Agda} により零化的なので、反論不能性によって `Hit c`{.Agda} を仮定してよい。このとき適切な符号をもつ添字が、それが名指す要素を与え、`rec₁`{.Agda} が切り詰めをその命題へ除去する。
 <!--/-->
 
 ```agda
-    Fib← : (c : X → Ω) → isDense (Hit c) → ⟨ Fibₚ c ⟩
+    Fib← : (c : X → Ω) → isIrrefutable (Hit c) → ⟨ Fibₚ c ⟩
     Fib← c nn = nullFib c (Hit c) nn
       (rec₁ (Fibₚ c .snd) λ u → (ix (u .fst) , ∣ u .fst , refl ∣♯) , u .snd)
 ```
 
 <!--en-->
-**Lemma** (`Fib≃`{.Agda}) The fibre and the density of `Hit c`{.Agda} are both propositions and imply each other, so they are equivalent.
+**Lemma** (`Fib≃`{.Agda}) The fibre and the irrefutability of `Hit c`{.Agda} are both propositions and imply each other, so they are equivalent.
 <!--zh-->
-**引理** (`Fib≃`{.Agda}) 纤维与 `Hit c`{.Agda} 的稠密性都是命题，且互相蕴涵，所以它们等价。
+**引理** (`Fib≃`{.Agda}) 纤维与 `Hit c`{.Agda} 的不可反驳性都是命题，且互相蕴涵，所以它们等价。
 <!--ja-->
-**補題** (`Fib≃`{.Agda}) ファイバーと `Hit c`{.Agda} の稠密性はどちらも命題であり、互いに含意するので同値である。
+**補題** (`Fib≃`{.Agda}) ファイバーと `Hit c`{.Agda} の反論不能性はどちらも命題であり、互いに含意するので同値である。
 <!--/-->
 
 ```agda
-    Fib≃ : (c : X → Ω) → ⟨ Fibₚ c ⟩ ≃ isDense (Hit c)
+    Fib≃ : (c : X → Ω) → ⟨ Fibₚ c ⟩ ≃ isIrrefutable (Hit c)
     Fib≃ c = propBiimpl→Equiv (Fibₚ c .snd) (isPropΠ λ _ → isProp⊥) (Fib→ c) (Fib← c)
 ```
 
 <!--en-->
-**Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} with `Hit c`{.Agda} dense. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the density of a proposition at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
+**Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} with `Hit c`{.Agda} irrefutable. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the irrefutability of a proposition at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
 <!--zh-->
-**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 稠密的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的稠密性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
+**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 不可反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的不可反驳性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
 <!--ja-->
-**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が稠密であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の稠密性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、後者は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
+**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、後者は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
 <!--/-->
 
 ```agda
   settSmall : isEssSmall (Mem v)
-  settSmall = (Σ[ c ∶ (X → Ω) ] isDense (Hit c))
+  settSmall = (Σ[ c ∶ (X → Ω) ] isIrrefutable (Hit c))
             , compEquiv (Σ-cong-equiv-snd λ c → invEquiv (Fib≃ c)) (invEquiv (totalEquiv χ))
 ```
 

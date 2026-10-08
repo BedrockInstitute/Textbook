@@ -340,11 +340,11 @@ The abbreviation `squash♯′`{.Agda}, for any type `X`{.Agda}.
 ```
 
 <!--en-->
-**Proof** Let `P`{.Agda} be dense and let `f p`{.Agda} prove the laws for each `p`{.Agda} in `P`{.Agda}. Each law is proved by the nullness of its conclusion. Trichotomy is a sheaf existential, which is null (`null∥∥♯`{.Agda}). Irreflexivity concludes `⊥₀`{.Agda}: if every `p`{.Agda} in `P`{.Agda} led to a contradiction, `P`{.Agda} would be refuted, which its density `d`{.Agda} excludes. Transitivity concludes `R a c`{.Agda}, which is null as a truth value. Well-foundedness concludes accessibility, which is null by `Sheafified.nullAcc♯`{.Agda}.
+**Proof** Let `P`{.Agda} be irrefutable and let `f p`{.Agda} prove the laws for each `p`{.Agda} in `P`{.Agda}. Each law is proved by the nullness of its conclusion. Trichotomy is a sheaf existential, which is null (`null∥∥♯`{.Agda}). Irreflexivity concludes `⊥₀`{.Agda}: if every `p`{.Agda} in `P`{.Agda} led to a contradiction, `P`{.Agda} would be refuted, which its irrefutability `d`{.Agda} excludes. Transitivity concludes `R a c`{.Agda}, which is null as a truth value. Well-foundedness concludes accessibility, which is null by `Sheafified.nullAcc♯`{.Agda}.
 <!--zh-->
-**证明** 设 `P`{.Agda} 稠密，且对 `P`{.Agda} 中的每个 `p`{.Agda}，`f p`{.Agda} 证明这些定律。每条定律都由其结论的零化性证明。三分律是层化存在量化，它是零化的 (`null∥∥♯`{.Agda})。非自反性的结论是 `⊥₀`{.Agda}：若 `P`{.Agda} 中的每个 `p`{.Agda} 都导出矛盾，则 `P`{.Agda} 被反驳，而它的稠密性 `d`{.Agda} 排除了这一点。传递性的结论是 `R a c`{.Agda}，作为真值它是零化的。良基性的结论是可及性，由 `Sheafified.nullAcc♯`{.Agda} 它是零化的。
+**证明** 设 `P`{.Agda} 不可反驳，且对 `P`{.Agda} 中的每个 `p`{.Agda}，`f p`{.Agda} 证明这些定律。每条定律都由其结论的零化性证明。三分律是层化存在量化，它是零化的 (`null∥∥♯`{.Agda})。非自反性的结论是 `⊥₀`{.Agda}：若 `P`{.Agda} 中的每个 `p`{.Agda} 都导出矛盾，则 `P`{.Agda} 被反驳，而它的不可反驳性 `d`{.Agda} 排除了这一点。传递性的结论是 `R a c`{.Agda}，作为真值它是零化的。良基性的结论是可及性，由 `Sheafified.nullAcc♯`{.Agda} 它是零化的。
 <!--ja-->
-**証明** `P`{.Agda} を稠密とし、`P`{.Agda} の各 `p`{.Agda} について `f p`{.Agda} が法則を証明するとする。各法則は、その結論の零化性によって証明される。三分律は層化存在量化であり、零化的である (`null∥∥♯`{.Agda})。非反射性の結論は `⊥₀`{.Agda} である。`P`{.Agda} の各 `p`{.Agda} が矛盾を導くなら `P`{.Agda} は反駁されるが、その稠密性 `d`{.Agda} がこれを排除する。推移性の結論は `R a c`{.Agda} であり、真理値として零化的である。整礎性の結論は到達可能性であり、`Sheafified.nullAcc♯`{.Agda} により零化的である。
+**証明** `P`{.Agda} を反論不能とし、`P`{.Agda} の各 `p`{.Agda} について `f p`{.Agda} が法則を証明するとする。各法則は、その結論の零化性によって証明される。三分律は層化存在量化であり、零化的である (`null∥∥♯`{.Agda})。非反射性の結論は `⊥₀`{.Agda} である。`P`{.Agda} の各 `p`{.Agda} が矛盾を導くなら `P`{.Agda} は反駁されるが、その反論不能性 `d`{.Agda} がこれを排除する。推移性の結論は `R a c`{.Agda} であり、真理値として零化的である。整礎性の結論は到達可能性であり、`Sheafified.nullAcc♯`{.Agda} により零化的である。
 <!--/-->
 
 ```agda

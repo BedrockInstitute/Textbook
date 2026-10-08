@@ -113,19 +113,19 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--en-->
 ## The carrier is a sheaf
 
-Recovering an environment from its graph will require extracting a unique element of `S`{.Agda} from a sheaf existential. This is possible when `S`{.Agda} is a [sheaf]{.term-ref #sheaf}: a family of elements of `S`{.Agda} indexed by a dense proposition glues to exactly one element.
+Recovering an environment from its graph will require extracting a unique element of `S`{.Agda} from a sheaf existential. This is possible when `S`{.Agda} is a [sheaf]{.term-ref #sheaf}: a family of elements of `S`{.Agda} indexed by an irrefutable proposition glues to exactly one element.
 
 **Lemma** (`isSheafS`{.Agda}) The type `S`{.Agda} of constructible sets is a sheaf.
 <!--zh-->
 ## 载体是层
 
-从图恢复环境，需要从层化存在量化中抽出 `S`{.Agda} 的唯一元素。当 `S`{.Agda} 是[层]{.term-ref #sheaf}时这可以做到：以稠密命题为索引的 `S`{.Agda} 的元素族，恰好粘合成一个元素。
+从图恢复环境，需要从层化存在量化中抽出 `S`{.Agda} 的唯一元素。当 `S`{.Agda} 是[层]{.term-ref #sheaf}时这可以做到：以不可反驳命题为索引的 `S`{.Agda} 的元素族，恰好粘合成一个元素。
 
 **引理** (`isSheafS`{.Agda}) 可构造集合的类型 `S`{.Agda} 是层。
 <!--ja-->
 ## 台は層である
 
-環境をそのグラフから復元するには、層化存在量化から `S`{.Agda} の一意な要素を取り出す必要がある。`S`{.Agda} が[層]{.term-ref #sheaf}であれば、これは可能である。稠密命題で添字付けられた `S`{.Agda} の要素の族は、ちょうど一つの要素に貼り合わさる。
+環境をそのグラフから復元するには、層化存在量化から `S`{.Agda} の一意な要素を取り出す必要がある。`S`{.Agda} が[層]{.term-ref #sheaf}であれば、これは可能である。反論不能な命題で添字付けられた `S`{.Agda} の要素の族は、ちょうど一つの要素に貼り合わさる。
 
 **補題** (`isSheafS`{.Agda}) 構成可能集合の型 `S`{.Agda} は層である。
 <!--/-->
@@ -167,11 +167,11 @@ The two round trips are equations between constructible sets. Constructibility i
 ```
 
 <!--en-->
-For `ret`{.Agda}, gluing a constant family returns the constant. Two sets that agree on a dense proposition are equal in the sheaf `V♯`{.Agda} by `sepSheaf`{.Agda}, and `glueSheaf-β`{.Agda} gives the agreement.
+For `ret`{.Agda}, gluing a constant family returns the constant. Two sets that agree on an irrefutable proposition are equal in the sheaf `V♯`{.Agda} by `sepSheaf`{.Agda}, and `glueSheaf-β`{.Agda} gives the agreement.
 <!--zh-->
-对 `ret`{.Agda}，粘合一个常值族得回这个常值。在稠密命题上相合的两个集合，在层 `V♯`{.Agda} 中由 `sepSheaf`{.Agda} 相等，相合性由 `glueSheaf-β`{.Agda} 给出。
+对 `ret`{.Agda}，粘合一个常值族得回这个常值。在不可反驳命题上相合的两个集合，在层 `V♯`{.Agda} 中由 `sepSheaf`{.Agda} 相等，相合性由 `glueSheaf-β`{.Agda} 给出。
 <!--ja-->
-`ret`{.Agda} では、定数の族を貼り合わせるとその定数に戻る。稠密命題の上で一致する二つの集合は、層 `V♯`{.Agda} で `sepSheaf`{.Agda} により等しく、一致は `glueSheaf-β`{.Agda} が与える。
+`ret`{.Agda} では、定数の族を貼り合わせるとその定数に戻る。反論不能な命題の上で一致する二つの集合は、層 `V♯`{.Agda} で `sepSheaf`{.Agda} により等しく、一致は `glueSheaf-β`{.Agda} が与える。
 <!--/-->
 
 ```agda

@@ -120,11 +120,11 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. By `sett-out`{.Agda} it suffices to refute an index, and the absurd pattern `λ ()`{.Agda} does so because the index type is empty. The target `⊥₀`{.Agda} is null: given a dense proposition `P`{.Agda} and a function `f`{.Agda} from `P`{.Agda} to `⊥₀`{.Agda}, applying the density `d`{.Agda} to `f`{.Agda} gives a contradiction.
+**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. By `sett-out`{.Agda} it suffices to refute an index, and the absurd pattern `λ ()`{.Agda} does so because the index type is empty. The target `⊥₀`{.Agda} is null: given an irrefutable proposition `P`{.Agda} and a function `f`{.Agda} from `P`{.Agda} to `⊥₀`{.Agda}, applying the irrefutability `d`{.Agda} to `f`{.Agda} gives a contradiction.
 <!--zh-->
-**引理** (`∅-empty`{.Agda}) 没有任何东西属于 `∅`{.Agda}。由 `sett-out`{.Agda}，只需反驳一个索引，而索引类型为空，所以荒谬模式 `λ ()`{.Agda} 就完成了反驳。目标 `⊥₀`{.Agda} 是零化命题：给定稠密命题 `P`{.Agda} 和从 `P`{.Agda} 到 `⊥₀`{.Agda} 的函数 `f`{.Agda}，把稠密性 `d`{.Agda} 作用于 `f`{.Agda} 就得到矛盾。
+**引理** (`∅-empty`{.Agda}) 没有任何东西属于 `∅`{.Agda}。由 `sett-out`{.Agda}，只需反驳一个索引，而索引类型为空，所以荒谬模式 `λ ()`{.Agda} 就完成了反驳。目标 `⊥₀`{.Agda} 是零化命题：给定不可反驳命题 `P`{.Agda} 和从 `P`{.Agda} 到 `⊥₀`{.Agda} 的函数 `f`{.Agda}，把不可反驳性 `d`{.Agda} 作用于 `f`{.Agda} 就得到矛盾。
 <!--ja-->
-**補題** (`∅-empty`{.Agda}) `∅`{.Agda} には何も属さない。`sett-out`{.Agda} により添字を反駁すれば十分であり、添字型が空なので不条理パターン `λ ()`{.Agda} がそれを行う。目標 `⊥₀`{.Agda} は零化命題である。稠密命題 `P`{.Agda} と `P`{.Agda} から `⊥₀`{.Agda} への関数 `f`{.Agda} が与えられたとき、稠密性 `d`{.Agda} を `f`{.Agda} に適用すれば矛盾が得られる。
+**補題** (`∅-empty`{.Agda}) `∅`{.Agda} には何も属さない。`sett-out`{.Agda} により添字を反駁すれば十分であり、添字型が空なので不条理パターン `λ ()`{.Agda} がそれを行う。目標 `⊥₀`{.Agda} は零化命題である。反論不能な命題 `P`{.Agda} と `P`{.Agda} から `⊥₀`{.Agda} への関数 `f`{.Agda} が与えられたとき、反論不能性 `d`{.Agda} を `f`{.Agda} に適用すれば矛盾が得られる。
 <!--/-->
 
 ```agda
@@ -146,11 +146,11 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Lemma** (`singl→`{.Agda}) A member of the singleton equals `a`{.Agda}. The target is the path type `Path♯ z a`{.Agda}, which is null by `nullPath`{.Agda}, because the hierarchy glues paths along dense propositions. The only index is sent to `a`{.Agda}, and reversing the given path yields `z ≡ a`{.Agda}.
+**Lemma** (`singl→`{.Agda}) A member of the singleton equals `a`{.Agda}. The target is the path type `Path♯ z a`{.Agda}, which is null by `nullPath`{.Agda}, because the hierarchy glues paths along irrefutable propositions. The only index is sent to `a`{.Agda}, and reversing the given path yields `z ≡ a`{.Agda}.
 <!--zh-->
-**引理** (`singl→`{.Agda}) 单元素集的成员等于 `a`{.Agda}。目标是路径类型 `Path♯ z a`{.Agda}，它由 `nullPath`{.Agda} 是零化命题，因为累积层级沿稠密命题粘合路径。唯一的索引被送到 `a`{.Agda}，把给定的路径反转便得到 `z ≡ a`{.Agda}。
+**引理** (`singl→`{.Agda}) 单元素集的成员等于 `a`{.Agda}。目标是路径类型 `Path♯ z a`{.Agda}，它由 `nullPath`{.Agda} 是零化命题，因为累积层级沿不可反驳命题粘合路径。唯一的索引被送到 `a`{.Agda}，把给定的路径反转便得到 `z ≡ a`{.Agda}。
 <!--ja-->
-**補題** (`singl→`{.Agda}) 一元集合の成員は `a`{.Agda} に等しい。目標はパス型 `Path♯ z a`{.Agda} であり、階層は稠密命題に沿ってパスを貼り合わせるので、`nullPath`{.Agda} によりこれは零化命題である。唯一の添字は `a`{.Agda} に送られ、与えられたパスを反転すれば `z ≡ a`{.Agda} が得られる。
+**補題** (`singl→`{.Agda}) 一元集合の成員は `a`{.Agda} に等しい。目標はパス型 `Path♯ z a`{.Agda} であり、階層は反論不能な命題に沿ってパスを貼り合わせるので、`nullPath`{.Agda} によりこれは零化命題である。唯一の添字は `a`{.Agda} に送られ、与えられたパスを反転すれば `z ≡ a`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -762,11 +762,11 @@ The statement `Sub`{.Agda} is a proposition because each membership in `v`{.Agda
 ```
 
 <!--en-->
-It is null: for a dense proposition `P`{.Agda} and inclusions `f p`{.Agda} indexed by `P`{.Agda}, the membership of a fixed `z`{.Agda} in `v`{.Agda} is itself null, and applies to the family `f p z r`{.Agda}.
+It is null: for an irrefutable proposition `P`{.Agda} and inclusions `f p`{.Agda} indexed by `P`{.Agda}, the membership of a fixed `z`{.Agda} in `v`{.Agda} is itself null, and applies to the family `f p z r`{.Agda}.
 <!--zh-->
-它是零化的：对稠密命题 `P`{.Agda} 以及由 `P`{.Agda} 索引的包含 `f p`{.Agda}，固定的 `z`{.Agda} 属于 `v`{.Agda} 的成员关系本身是零化命题，可作用于族 `f p z r`{.Agda}。
+它是零化的：对不可反驳命题 `P`{.Agda} 以及由 `P`{.Agda} 索引的包含 `f p`{.Agda}，固定的 `z`{.Agda} 属于 `v`{.Agda} 的成员关系本身是零化命题，可作用于族 `f p z r`{.Agda}。
 <!--ja-->
-それは零化的である。稠密命題 `P`{.Agda} と `P`{.Agda} で添字づけられた包含 `f p`{.Agda} について、固定した `z`{.Agda} の `v`{.Agda} への帰属関係はそれ自体が零化命題であり、族 `f p z r`{.Agda} に適用できる。
+それは零化的である。反論不能な命題 `P`{.Agda} と `P`{.Agda} で添字づけられた包含 `f p`{.Agda} について、固定した `z`{.Agda} の `v`{.Agda} への帰属関係はそれ自体が零化命題であり、族 `f p z r`{.Agda} に適用できる。
 <!--/-->
 
 ```agda

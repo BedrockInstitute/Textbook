@@ -1029,11 +1029,11 @@ If a head is strictly smaller, the vector is smaller by the left summand, withou
 ```
 
 <!--en-->
-Well-foundedness is stated with the sheafified accessibility predicate `Acc♯`{.Agda} of the book: an element is accessible when every element below it is, and accessibility can also be glued along dense propositions. Induction on it eliminates only into null propositions, so every induction below carries a motive together with a proof that it is null. These proofs are routine: a statement about all arguments of a null proposition is null, and `nullAcc♯`{.Agda} is the base case. The module `WV k`{.Agda} instantiates the predicate for vectors of length `k`{.Agda}.
+Well-foundedness is stated with the sheafified accessibility predicate `Acc♯`{.Agda} of the book: an element is accessible when every element below it is, and accessibility can also be glued along irrefutable propositions. Induction on it eliminates only into null propositions, so every induction below carries a motive together with a proof that it is null. These proofs are routine: a statement about all arguments of a null proposition is null, and `nullAcc♯`{.Agda} is the base case. The module `WV k`{.Agda} instantiates the predicate for vectors of length `k`{.Agda}.
 <!--zh-->
-良基性用本书的层化可及性谓词 `Acc♯`{.Agda} 陈述：一个元素可及，当且仅当它之下的每个元素都可及；可及性还可以沿稠密命题粘合。对它的归纳只能消去到零化命题中，所以下面的每次归纳都带有一个动机，并附上它是零化的证明。这些证明是例行的：关于一个零化命题的所有参数的陈述仍是零化的，`nullAcc♯`{.Agda} 是基本情形。模块 `WV k`{.Agda} 为长度为 `k`{.Agda} 的向量实例化这个谓词。
+良基性用本书的层化可及性谓词 `Acc♯`{.Agda} 陈述：一个元素可及，当且仅当它之下的每个元素都可及；可及性还可以沿不可反驳命题粘合。对它的归纳只能消去到零化命题中，所以下面的每次归纳都带有一个动机，并附上它是零化的证明。这些证明是例行的：关于一个零化命题的所有参数的陈述仍是零化的，`nullAcc♯`{.Agda} 是基本情形。模块 `WV k`{.Agda} 为长度为 `k`{.Agda} 的向量实例化这个谓词。
 <!--ja-->
-整礎性は、本書の層化された到達可能性述語 `Acc♯`{.Agda} で述べる。要素が到達可能であるとは、その下のすべての要素が到達可能であることであり、到達可能性は稠密命題に沿って貼り合わせることもできる。これに関する帰納法は零化命題へしか除去できないので、以下のどの帰納法も、動機と、それが零化的であることの証明をともなう。これらの証明は定型的である。零化命題のすべての引数についての主張は零化的であり、`nullAcc♯`{.Agda} が基本の場合である。モジュール `WV k`{.Agda} は、この述語を長さ `k`{.Agda} のベクトルに対して具体化する。
+整礎性は、本書の層化された到達可能性述語 `Acc♯`{.Agda} で述べる。要素が到達可能であるとは、その下のすべての要素が到達可能であることであり、到達可能性は反論不能な命題に沿って貼り合わせることもできる。これに関する帰納法は零化命題へしか除去できないので、以下のどの帰納法も、動機と、それが零化的であることの証明をともなう。これらの証明は定型的である。零化命題のすべての引数についての主張は零化的であり、`nullAcc♯`{.Agda} が基本の場合である。モジュール `WV k`{.Agda} は、この述語を長さ `k`{.Agda} のベクトルに対して具体化する。
 <!--/-->
 
 ```agda
@@ -1069,11 +1069,11 @@ The motive, as a proposition at level `ℓ-suc ℓ`{.Agda}, with its proposition
 ```
 
 <!--en-->
-The motive is null: given a dense proposition `P`{.Agda} and a family of proofs over `P`{.Agda}, `WV.nullAcc♯`{.Agda} glues the accessibility of `y ∷ q`{.Agda} pointwise.
+The motive is null: given an irrefutable proposition `P`{.Agda} and a family of proofs over `P`{.Agda}, `WV.nullAcc♯`{.Agda} glues the accessibility of `y ∷ q`{.Agda} pointwise.
 <!--zh-->
-动机是零化的：给定稠密命题 `P`{.Agda} 和 `P`{.Agda} 上的一族证明，`WV.nullAcc♯`{.Agda} 逐点粘合 `y ∷ q`{.Agda} 的可及性。
+动机是零化的：给定不可反驳命题 `P`{.Agda} 和 `P`{.Agda} 上的一族证明，`WV.nullAcc♯`{.Agda} 逐点粘合 `y ∷ q`{.Agda} 的可及性。
 <!--ja-->
-動機は零化的である。稠密命題 `P`{.Agda} とその上の証明の族が与えられたとき、`WV.nullAcc♯`{.Agda} が `y ∷ q`{.Agda} の到達可能性を各点で貼り合わせる。
+動機は零化的である。反論不能な命題 `P`{.Agda} とその上の証明の族が与えられたとき、`WV.nullAcc♯`{.Agda} が `y ∷ q`{.Agda} の到達可能性を各点で貼り合わせる。
 <!--/-->
 
 ```agda
@@ -1621,15 +1621,15 @@ At the induction step, the middle layer `accAtArity`{.Agda} is applied at the ar
 <!--en-->
 ## The least name
 
-The four laws are now proved, and a record packages them as a strict well-order of the names. A name denotes a set `x`{.Agda} when its denotation equals `x`{.Agda}; this is a proposition because equality in `V♯`{.Agda} is, and it is null because equality in `V♯`{.Agda} is separated along dense propositions (`sep`{.Agda}). The least-element search of the strict well-order then applies to the names that denote `x`{.Agda}.
+The four laws are now proved, and a record packages them as a strict well-order of the names. A name denotes a set `x`{.Agda} when its denotation equals `x`{.Agda}; this is a proposition because equality in `V♯`{.Agda} is, and it is null because equality in `V♯`{.Agda} is separated along irrefutable propositions (`sep`{.Agda}). The least-element search of the strict well-order then applies to the names that denote `x`{.Agda}.
 <!--zh-->
 ## 最小名字
 
-四条定律现已证明，用一个记录把它们封装为名字上的严格良序。当名字的指称等于集合 `x`{.Agda} 时，称它指称 `x`{.Agda}；这是命题，因为 `V♯`{.Agda} 中的相等是命题；它还是零化的，因为 `V♯`{.Agda} 中的相等沿稠密命题可分离 (`sep`{.Agda})。严格良序的最小元搜索于是适用于指称 `x`{.Agda} 的那些名字。
+四条定律现已证明，用一个记录把它们封装为名字上的严格良序。当名字的指称等于集合 `x`{.Agda} 时，称它指称 `x`{.Agda}；这是命题，因为 `V♯`{.Agda} 中的相等是命题；它还是零化的，因为 `V♯`{.Agda} 中的相等沿不可反驳命题可分离 (`sep`{.Agda})。严格良序的最小元搜索于是适用于指称 `x`{.Agda} 的那些名字。
 <!--ja-->
 ## 最小の名前
 
-四つの法則が証明されたので、レコードがそれらを名前の上の狭義整列順序としてまとめる。名前が集合 `x`{.Agda} を指すとは、その指すものが `x`{.Agda} に等しいことである。これが命題であるのは `V♯`{.Agda} の等しさが命題だからであり、零化的であるのは `V♯`{.Agda} の等しさが稠密命題に沿って分離されるからである (`sep`{.Agda})。狭義整列順序の最小要素の探索は、`x`{.Agda} を指す名前に適用される。
+四つの法則が証明されたので、レコードがそれらを名前の上の狭義整列順序としてまとめる。名前が集合 `x`{.Agda} を指すとは、その指すものが `x`{.Agda} に等しいことである。これが命題であるのは `V♯`{.Agda} の等しさが命題だからであり、零化的であるのは `V♯`{.Agda} の等しさが反論不能な命題に沿って分離されるからである (`sep`{.Agda})。狭義整列順序の最小要素の探索は、`x`{.Agda} を指す名前に適用される。
 <!--/-->
 
 <!--en-->
@@ -1662,11 +1662,11 @@ The field `_<∙_`{.Agda} is the comparison `_≺ₙ_`{.Agda}, and the other fie
 ```
 
 <!--en-->
-**Construction** (`Denotes`{.Agda}) For a set `x`{.Agda} and a name `a`{.Agda}, the null proposition that `a`{.Agda} denotes `x`{.Agda}. Equality in `V♯`{.Agda} is a proposition by `trunc`{.Agda}, and it is null because `sep`{.Agda} separates equalities along dense propositions.
+**Construction** (`Denotes`{.Agda}) For a set `x`{.Agda} and a name `a`{.Agda}, the null proposition that `a`{.Agda} denotes `x`{.Agda}. Equality in `V♯`{.Agda} is a proposition by `trunc`{.Agda}, and it is null because `sep`{.Agda} separates equalities along irrefutable propositions.
 <!--zh-->
-**构造** (`Denotes`{.Agda}) 对集合 `x`{.Agda} 和名字 `a`{.Agda}，「`a`{.Agda} 指称 `x`{.Agda}」是一个零化命题。`V♯`{.Agda} 中的相等由 `trunc`{.Agda} 是命题，而它是零化的，因为 `sep`{.Agda} 沿稠密命题分离相等。
+**构造** (`Denotes`{.Agda}) 对集合 `x`{.Agda} 和名字 `a`{.Agda}，「`a`{.Agda} 指称 `x`{.Agda}」是一个零化命题。`V♯`{.Agda} 中的相等由 `trunc`{.Agda} 是命题，而它是零化的，因为 `sep`{.Agda} 沿不可反驳命题分离相等。
 <!--ja-->
-**構成** (`Denotes`{.Agda}) 集合 `x`{.Agda} と名前 `a`{.Agda} について、`a`{.Agda} が `x`{.Agda} を指すという零化命題である。`V♯`{.Agda} の等しさは `trunc`{.Agda} により命題であり、`sep`{.Agda} が稠密命題に沿って等式を分離するので零化的である。
+**構成** (`Denotes`{.Agda}) 集合 `x`{.Agda} と名前 `a`{.Agda} について、`a`{.Agda} が `x`{.Agda} を指すという零化命題である。`V♯`{.Agda} の等しさは `trunc`{.Agda} により命題であり、`sep`{.Agda} が反論不能な命題に沿って等式を分離するので零化的である。
 <!--/-->
 
 ```agda

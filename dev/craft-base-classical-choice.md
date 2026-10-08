@@ -674,9 +674,10 @@ ZFStructure, FOL.Syntax `48997b85`), the author adds:
 11. No "Note that", no defensive or meta sentences, no metaphor, no
     forward-chapter talk, no import narration, and no re-teaching of submodule
     syntax.
-12. Introduce terms via `term-intro` with glossary entries for ¬¬-dense, null
-    proposition, sheaf, sheafification, double-negation modality and internal
-    excluded middle. Research the zh and ja renderings before drafting.
+12. Introduce terms via `term-intro` with glossary entries for irrefutable
+    (¬¬-dense) proposition, null proposition, sheaf, sheafification,
+    double-negation modality and internal excluded middle. Research the zh and
+    ja renderings before drafting.
 13. Write all inline Agda as complete `{.Agda}` spans. Use inline LaTeX only in
     `in the figure`, `图中的` or `図中の` paragraphs. No em dashes. Japanese uses
     `である体`; Chinese uses full-width punctuation and `「」`.

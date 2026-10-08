@@ -17,15 +17,15 @@ open import Base.Prelude
 <!--en-->
 The carrier of the order and the order relation itself need not sit at the same universe level: a relation may be valued at the fixed level `ℓ-suc ℓ`{.Agda}, one above the module's level parameter `ℓ`{.Agda}, while its carrier lives at any level. This separation is a matter of generality, not of the mathematics of the search; the least-element argument below uses the two levels only to state at which level it asks its questions.
 
-Two mathematical notions then do the work, each in its sheafified form. Well-foundedness is phrased through the accessibility predicate `Sheafified.Acc♯`{.Agda}: an element is accessible when every strictly smaller element is accessible in turn, and accessibility may also be glued along dense propositions. A relation is well founded when every element is accessible. These accessibility certificates are what license the recursive descent of the search. Trichotomy, in turn, is the comparison data that makes least witnesses unique; it is now stated as a sheaf existential, which records that one of the three outcomes holds without choosing which. The natural-number order supplies both notions already in plain form, so its instance requires assembly rather than a fresh proof: ordinary accessibility is converted into `Sheafified.Acc♯`{.Agda}, and a decided comparison is wrapped as a sheaf existential.
+Two mathematical notions then do the work, each in its sheafified form. Well-foundedness is phrased through the accessibility predicate `Sheafified.Acc♯`{.Agda}: an element is accessible when every strictly smaller element is accessible in turn, and accessibility may also be glued along irrefutable propositions. A relation is well founded when every element is accessible. These accessibility certificates are what license the recursive descent of the search. Trichotomy, in turn, is the comparison data that makes least witnesses unique; it is now stated as a sheaf existential, which records that one of the three outcomes holds without choosing which. The natural-number order supplies both notions already in plain form, so its instance requires assembly rather than a fresh proof: ordinary accessibility is converted into `Sheafified.Acc♯`{.Agda}, and a decided comparison is wrapped as a sheaf existential.
 <!--zh-->
 序的载体与序关系本身不必处在同一宇宙等级：关系可以取值于固定等级 `ℓ-suc ℓ`{.Agda}，即本模块的等级参数 `ℓ`{.Agda} 的下一级，而载体住在任意等级。这种区分只关乎一般性，与搜索的数学无关；下文的最小元论证只用这两个等级来说明它在哪个等级提出问题。
 
-随后真正工作的是两个数学概念，它们都取层化的形式。良基性通过可及性谓词 `Sheafified.Acc♯`{.Agda} 表述：一个元素可及，意思是每个严格更小的元素也依次可及，并且可及性还可以沿稠密命题粘合；每个元素都可及时，关系是良基的。正是这些可及性证书为搜索的递归下降提供许可。三分律则是使极小见证唯一的比较数据；它现在表述为层化存在量化，只记录三种结果之一成立，而不选定是哪一种。自然数上的序已经以朴素形式具备这两个概念，因此它的实例只需组装而无需另证：普通的可及性被转换为 `Sheafified.Acc♯`{.Agda}，已判定的比较则被包装成层化存在量化。
+随后真正工作的是两个数学概念，它们都取层化的形式。良基性通过可及性谓词 `Sheafified.Acc♯`{.Agda} 表述：一个元素可及，意思是每个严格更小的元素也依次可及，并且可及性还可以沿不可反驳命题粘合；每个元素都可及时，关系是良基的。正是这些可及性证书为搜索的递归下降提供许可。三分律则是使极小见证唯一的比较数据；它现在表述为层化存在量化，只记录三种结果之一成立，而不选定是哪一种。自然数上的序已经以朴素形式具备这两个概念，因此它的实例只需组装而无需另证：普通的可及性被转换为 `Sheafified.Acc♯`{.Agda}，已判定的比较则被包装成层化存在量化。
 <!--ja-->
 順序の台と順序関係そのものは、同じ宇宙レベルに住む必要はない。関係は固定レベル `ℓ-suc ℓ`{.Agda}、すなわちこのモジュールのレベル引数 `ℓ`{.Agda} の一つ上で値をとり、台は任意のレベルに住んでいてよい。この区別は一般性の問題であって探索の数学とは無関係であり、以下の最小要素の議論は、問いをどのレベルで発するかを述べるためだけに二つのレベルを用いる。
 
-そのうえで、実際に働くのは二つの数学的概念であり、どちらも層化された形をとる。整礎性は到達可能性の述語 `Sheafified.Acc♯`{.Agda} で表す。ある要素が到達可能とは、真に小さい各要素がさらに到達可能であることであり、到達可能性は稠密命題に沿って貼り合わせることもできる。すべての要素が到達可能なとき関係は整礎である。この到達可能性の証明書こそが、探索の再帰的降下を許すものである。三分律はその一方で、最小証人の一意性を支える比較データであり、いまは層化存在量化として述べられる。これは三つの結果のうちどれかが成り立つことだけを記録し、どれであるかは選ばない。自然数上の順序はこの二つを素朴な形ですでに備えているため、その実例は組み立てだけで新たな証明を要しない。通常の到達可能性を `Sheafified.Acc♯`{.Agda} に変換し、判定済みの比較を層化存在量化として包めばよい。
+そのうえで、実際に働くのは二つの数学的概念であり、どちらも層化された形をとる。整礎性は到達可能性の述語 `Sheafified.Acc♯`{.Agda} で表す。ある要素が到達可能とは、真に小さい各要素がさらに到達可能であることであり、到達可能性は反論不能な命題に沿って貼り合わせることもできる。すべての要素が到達可能なとき関係は整礎である。この到達可能性の証明書こそが、探索の再帰的降下を許すものである。三分律はその一方で、最小証人の一意性を支える比較データであり、いまは層化存在量化として述べられる。これは三つの結果のうちどれかが成り立つことだけを記録し、どれであるかは選ばない。自然数上の順序はこの二つを素朴な形ですでに備えているため、その実例は組み立てだけで新たな証明を要しない。通常の到達可能性を `Sheafified.Acc♯`{.Agda} に変換し、判定済みの比較を層化存在量化として包めばよい。
 <!--/-->
 
 ```agda
@@ -149,11 +149,11 @@ record SWO♯ {ℓc : Level} (A : Type ℓc) : Type (ℓ-max ℓc (ℓ-suc (ℓ-
 ```
 
 <!--en-->
-The remaining three fields are the order laws. `irr∙`{.Agda} says no element is below itself, `trans∙`{.Agda} is transitivity, and `wf∙`{.Agda} asserts that every element of `A`{.Agda} is accessible for the relation in the sheafified sense. Accessibility is the inductive principle behind well-founded recursion: given `acc rs`{.Agda} at `a`{.Agda}, the function `rs`{.Agda} produces accessibility data for every smaller element. The sheafified version has further constructors that glue accessibility data along dense propositions, so recursion into families of sheaves and induction into null propositions are available. It is precisely this supply, handed down step by step, that makes the descent in the search terminate.
+The remaining three fields are the order laws. `irr∙`{.Agda} says no element is below itself, `trans∙`{.Agda} is transitivity, and `wf∙`{.Agda} asserts that every element of `A`{.Agda} is accessible for the relation in the sheafified sense. Accessibility is the inductive principle behind well-founded recursion: given `acc rs`{.Agda} at `a`{.Agda}, the function `rs`{.Agda} produces accessibility data for every smaller element. The sheafified version has further constructors that glue accessibility data along irrefutable propositions, so recursion into families of sheaves and induction into null propositions are available. It is precisely this supply, handed down step by step, that makes the descent in the search terminate.
 <!--zh-->
-其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿稠密命题粘合可及性数据的构造子，因此可以向层族递归、向零化命题归纳。正是这份逐层下传的供给使搜索中的下降得以终止。
+其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿不可反驳命题粘合可及性数据的构造子，因此可以向层族递归、向零化命题归纳。正是这份逐层下传的供给使搜索中的下降得以终止。
 <!--ja-->
-残りの三つのフィールドは順序の法則である。`irr∙`{.Agda} はどの要素も自分自身より小さくないことを言い、`trans∙`{.Agda} は推移性、そして `wf∙`{.Agda} は `A`{.Agda} のすべての要素がこの関係について層化された意味で到達可能であると主張する。到達可能性は整礎再帰の背後にある帰納原理である。`a`{.Agda} における `acc rs`{.Agda} が与えられると、関数 `rs`{.Agda} はより小さい各要素に対して到達可能性のデータを生み出す。層化された版には、稠密命題に沿って到達可能性のデータを貼り合わせる構成子がさらにあり、層の族への再帰と零化命題への帰納が使える。段階ごとに受け渡されるこの供給こそが、探索の降下を停止させるものである。
+残りの三つのフィールドは順序の法則である。`irr∙`{.Agda} はどの要素も自分自身より小さくないことを言い、`trans∙`{.Agda} は推移性、そして `wf∙`{.Agda} は `A`{.Agda} のすべての要素がこの関係について層化された意味で到達可能であると主張する。到達可能性は整礎再帰の背後にある帰納原理である。`a`{.Agda} における `acc rs`{.Agda} が与えられると、関数 `rs`{.Agda} はより小さい各要素に対して到達可能性のデータを生み出す。層化された版には、反論不能な命題に沿って到達可能性のデータを貼り合わせる構成子がさらにあり、層の族への再帰と零化命題への帰納が使える。段階ごとに受け渡されるこの供給こそが、探索の降下を停止させるものである。
 <!--/-->
 
 ```agda
@@ -228,11 +228,11 @@ For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as
 ```
 
 <!--en-->
-To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m m'`{.Agda}, a sheaf existential of `Tri`{.Agda}. The goal `m ≡ m'`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf: `sepSheaf`{.Agda} says that two elements equal under a dense hypothesis are equal. So `rec♯`{.Agda} applies.
+To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m m'`{.Agda}, a sheaf existential of `Tri`{.Agda}. The goal `m ≡ m'`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf: `sepSheaf`{.Agda} says that two elements equal under an irrefutable hypothesis are equal. So `rec♯`{.Agda} applies.
 <!--zh-->
-为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是层：`sepSheaf`{.Agda} 说在稠密假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用。
+为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是层：`sepSheaf`{.Agda} 说在不可反驳的假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用。
 <!--ja-->
-二つの最小要素 `m`{.Agda} と `m'`{.Agda} を比較するために、`Tri`{.Agda} の層化存在量化である `tri∙ m m'`{.Agda} を除去する。目標 `m ≡ m'`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので零化命題である。`sepSheaf`{.Agda} は、稠密な仮定のもとで等しい二つの要素が等しいことを述べる。したがって `rec♯`{.Agda} が使える。
+二つの最小要素 `m`{.Agda} と `m'`{.Agda} を比較するために、`Tri`{.Agda} の層化存在量化である `tri∙ m m'`{.Agda} を除去する。目標 `m ≡ m'`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので零化命題である。`sepSheaf`{.Agda} は、反論不能な仮定のもとで等しい二つの要素が等しいことを述べる。したがって `rec♯`{.Agda} が使える。
 <!--/-->
 
 ```agda
@@ -388,11 +388,11 @@ Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}
 ```
 
 <!--en-->
-Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is a null proposition. Its first component is null because `P a`{.Agda} is, and its second is a refutation. A dense hypothesis can be used to refute: if every proof of the hypothesis yields a contradiction, then the double negation that characterizes density yields one as well. The final extraction needs exactly this nullness, together with the uniqueness of least witnesses already proved.
+Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is a null proposition. Its first component is null because `P a`{.Agda} is, and its second is a refutation. An irrefutable hypothesis can be used to refute: if every proof of the hypothesis yields a contradiction, then the double negation that characterizes irrefutability yields one as well. The final extraction needs exactly this nullness, together with the uniqueness of least witnesses already proved.
 <!--zh-->
-最小性也是零化命题：`nullIsLeast`{.Agda} 证明 `IsLeast P a`{.Agda} 是零化命题。它的第一分量因 `P a`{.Agda} 是零化命题而是零化命题，第二分量是一个反驳；稠密假设可用来作反驳：若该假设的每个证明都导出矛盾，刻画稠密性的双重否定也导出矛盾。最后的提取恰好需要这一零化性，以及前面已证明的极小见证的唯一性。
+最小性也是零化命题：`nullIsLeast`{.Agda} 证明 `IsLeast P a`{.Agda} 是零化命题。它的第一分量因 `P a`{.Agda} 是零化命题而是零化命题，第二分量是一个反驳；不可反驳的假设可用来作反驳：若该假设的每个证明都导出矛盾，刻画不可反驳性的双重否定也导出矛盾。最后的提取恰好需要这一零化性，以及前面已证明的极小见证的唯一性。
 <!--ja-->
-最小性もまた零化命題である。`nullIsLeast`{.Agda} は `IsLeast P a`{.Agda} が零化命題であることを示す。第一成分は `P a`{.Agda} が零化命題であることから零化命題となり、第二成分は反駁である。稠密な仮定は反駁を作るのに使える。その仮定の各証明が矛盾を導くなら、稠密性を特徴づける二重否定も矛盾を導く。最後の取り出しはまさにこの零化性と、すでに示した最小証人の一意性を必要とする。
+最小性もまた零化命題である。`nullIsLeast`{.Agda} は `IsLeast P a`{.Agda} が零化命題であることを示す。第一成分は `P a`{.Agda} が零化命題であることから零化命題となり、第二成分は反駁である。反論不能な仮定は反駁を作るのに使える。その仮定の各証明が矛盾を導くなら、反論不能性を特徴づける二重否定も矛盾を導く。最後の取り出しはまさにこの零化性と、すでに示した最小証人の一意性を必要とする。
 <!--/-->
 
 ```agda

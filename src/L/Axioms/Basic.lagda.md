@@ -741,11 +741,11 @@ If `v`{.Agda} belongs to `a`{.Agda}, then `v`{.Agda} is itself constructible, be
 ```
 
 <!--en-->
-Foundation for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along dense propositions.
+Foundation for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along irrefutable propositions.
 <!--zh-->
-可构造宇宙的基础公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿稠密命题粘合。
+可构造宇宙的基础公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿不可反驳命题粘合。
 <!--ja-->
-構成可能宇宙の基礎の公理は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は稠密命題に沿って貼り合わせられる。
+構成可能宇宙の基礎の公理は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は反論不能な命題に沿って貼り合わせられる。
 <!--/-->
 
 ```agda
@@ -857,11 +857,11 @@ private
 ```
 
 <!--en-->
-**Proof** Let `f`{.Agda} be a family of realizers over a dense proposition `P`{.Agda}. We glue the underlying sets of the realizers in the hierarchy, and then check that the glued set is constructible and realizes `Q`{.Agda}.
+**Proof** Let `f`{.Agda} be a family of realizers over an irrefutable proposition `P`{.Agda}. We glue the underlying sets of the realizers in the hierarchy, and then check that the glued set is constructible and realizes `Q`{.Agda}.
 <!--zh-->
-**证明** 设 `f`{.Agda} 是稠密命题 `P`{.Agda} 上的实现者族。我们在累积层级中粘合这些实现者的底层集合，然后验证粘合所得的集合是可构造的，并且实现 `Q`{.Agda}。
+**证明** 设 `f`{.Agda} 是不可反驳命题 `P`{.Agda} 上的实现者族。我们在累积层级中粘合这些实现者的底层集合，然后验证粘合所得的集合是可构造的，并且实现 `Q`{.Agda}。
 <!--ja-->
-**証明** `f`{.Agda} を稠密命題 `P`{.Agda} 上の実現者の族とする。累積階層の中で実現者の基礎にある集合を貼り合わせ、貼り合わせた集合が構成可能で `Q`{.Agda} を実現することを確かめる。
+**証明** `f`{.Agda} を反論不能な命題 `P`{.Agda} 上の実現者の族とする。累積階層の中で実現者の基礎にある集合を貼り合わせ、貼り合わせた集合が構成可能で `Q`{.Agda} を実現することを確かめる。
 <!--/-->
 
 ```agda

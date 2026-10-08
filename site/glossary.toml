@@ -846,9 +846,9 @@ zh = "零化命题降级"
 ja = "零化命題リサイズ"
 introduced_in = "Base.InternalClassical"
 matching = "auto"
-recap_en = "Null resizing gives every null proposition at level ℓ-suc ℓ an equivalent proposition at level ℓ. It is equivalent to internal excluded middle one level above the dense hypotheses."
-recap_zh = "零化命题降级为等级 ℓ-suc ℓ 上的每个零化命题提供等级 ℓ 上的等价命题。它等价于比稠密假设高一级的内部排中律。"
-recap_ja = "零化命題リサイズは、レベル ℓ-suc ℓ のすべての零化命題にレベル ℓ の同値な命題を与える。稠密な仮定より一つ上のレベルでの内部排中律と同値である。"
+recap_en = "Null resizing gives every null proposition at level ℓ-suc ℓ an equivalent proposition at level ℓ. It is equivalent to internal excluded middle one level above the irrefutable hypotheses."
+recap_zh = "零化命题降级为等级 ℓ-suc ℓ 上的每个零化命题提供等级 ℓ 上的等价命题。它等价于比不可反驳的假设高一级的内部排中律。"
+recap_ja = "零化命題リサイズは、レベル ℓ-suc ℓ のすべての零化命題にレベル ℓ の同値な命題を与える。反論不能な仮定より一つ上のレベルでの内部排中律と同値である。"
 notes = "Name of NR (resizing refactor, 2026-10-08). Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching."
 
 [[term]]
@@ -2008,18 +2008,19 @@ notes = "Release audit 2026-09-22 distinguishes relational Mostowski isomorphism
 
 [[term]]
 category = "Logic"
-id = "dense-proposition"
+id = "irrefutable-proposition"
 audience = "reader"
-en = "dense proposition"
-forms_en = ["dense propositions", "Dense propositions"]
-zh = "稠密命题"
-ja = "稠密命題"
+en = "irrefutable proposition"
+forms_en = ["irrefutable propositions", "Irrefutable propositions"]
+zh = "不可反驳命题"
+ja = "反論不能な命題"
+avoid = ["zh:稠密命题", "ja:稠密命題"]
 introduced_in = "Base.DoubleNegationSheaf"
 matching = "auto"
 recap_en = "A proposition P whose double negation ¬ ¬ P holds: it need not be provable, but it cannot be refuted."
 recap_zh = "双重否定 ¬ ¬ P 成立的命题 P：它不一定可证，但无法被反驳。"
 recap_ja = "二重否定 ¬ ¬ P が成り立つ命題 P。証明可能とは限らないが、反駁できない。"
-notes = "Composed from attested parts. RSS (Rijke–Shulman–Spitters, Modalities in HoTT, Thm 3.37, Ex. 3.41: https://arxiv.org/pdf/1706.07526) calls the j-connected propositions j-dense; P is dense iff P → 1 is a dense subobject (https://ncatlab.org/nlab/show/dense+monomorphism). 稠密/稠密 is attested for dense sets in zh/ja (Wikipedia; Aratake, LWS 2023 slides on forcing, https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). No CJK source names a dense proposition; research 2026-10-06."
+notes = "Owner decision 2026-10-08: adopt the agda-unimath vocabulary (irrefutable, null, stable, sheaf); the former rendering dense proposition / 稠密命题 / 稠密命題 is now in avoid, and the Agda names follow (isIrrefutable, irrefutableDec, irrefutable♯). Attested: agda-unimath Irrefutable-Prop, 'irrefutable propositions, or double negation dense propositions' (https://unimath.github.io/agda-unimath/foundation.irrefutable-propositions.html ); double negation sheaves are the types null at irrefutable propositions (https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.double-negation-sheaves.html ). zh 不可反驳命题 and ja 反論不能な命題 are composed renderings of irrefutable (owner's choice for ja: 反論不能, not 反駁不可能). Earlier research 2026-10-06, kept for the topos-theoretic name: RSS (Rijke–Shulman–Spitters, Modalities in HoTT, Thm 3.37, Ex. 3.41: https://arxiv.org/pdf/1706.07526) calls the j-connected propositions j-dense; P is ¬¬-dense iff P → 1 is a dense subobject (https://ncatlab.org/nlab/show/dense+monomorphism). 稠密/稠密 is attested for dense sets in zh/ja (Wikipedia; Aratake, LWS 2023 slides on forcing, https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ); no CJK source names a dense proposition. Prose keeps dense / 稠密 only in topos-theoretic remarks, written ¬¬-dense / ¬¬-稠密."
 
 [[term]]
 category = "Logic"
@@ -2031,9 +2032,9 @@ zh = "零化命题"
 ja = "零化命題"
 introduced_in = "Base.DoubleNegationSheaf"
 matching = "auto"
-recap_en = "A proposition Q, for a level ℓ₀, such that for every dense P : hProp ℓ₀ any function ⟨ P ⟩ → ⟨ Q ⟩ yields a proof of Q; equivalently Q is null for the dense propositions."
-recap_zh = "相对于等级 ℓ₀ 的命题 Q：对每个稠密的 P : hProp ℓ₀，任何函数 ⟨ P ⟩ → ⟨ Q ⟩ 都给出 Q 的证明；等价地说，Q 相对于稠密命题是零化的。"
-recap_ja = "レベル ℓ₀ に関する命題 Q で、各稠密な P : hProp ℓ₀ について任意の関数 ⟨ P ⟩ → ⟨ Q ⟩ が Q の証明を与えるもの。すなわち Q は稠密命題に関して零化的である。"
+recap_en = "A proposition Q, for a level ℓ₀, such that for every irrefutable P : hProp ℓ₀ any function ⟨ P ⟩ → ⟨ Q ⟩ yields a proof of Q; equivalently Q is null for the irrefutable propositions. The name says that irrefutable hypotheses are nullified for Q: if Q follows from an irrefutable proposition, it holds outright, so such a hypothesis can be erased."
+recap_zh = "相对于等级 ℓ₀ 的命题 Q：对每个不可反驳的 P : hProp ℓ₀，任何函数 ⟨ P ⟩ → ⟨ Q ⟩ 都给出 Q 的证明；等价地说，Q 相对于不可反驳命题是零化的。顾名思义，不可反驳的假设对 Q 被「零化」了：只要 Q 能由不可反驳的命题推出，它就直接成立，那个假设可以抹去。"
+recap_ja = "レベル ℓ₀ に関する命題 Q で、各反論不能な P : hProp ℓ₀ について任意の関数 ⟨ P ⟩ → ⟨ Q ⟩ が Q の証明を与えるもの。すなわち Q は反論不能な命題に関して零化的である。名前のとおり、反論不能な仮定は Q に対して「零化」される。Q が反論不能な命題から従うなら、Q はそのまま成り立つので、その仮定は消してよい。"
 notes = "English after nullification in HoTT (RSS Def. 2.2, B-null types: https://arxiv.org/pdf/1706.07526 ; https://ncatlab.org/nlab/show/null+type ). The cubical library calls the property isNull. No zh/ja rendering of null type was found; 零化 is a composed rendering of nullification, chosen 2026-10-06. Pitfalls: not 零空间/零空間 (kernel) and not 零化子 (annihilator)."
 
 [[term]]
@@ -2059,9 +2060,9 @@ zh = "层"
 ja = "層"
 introduced_in = "Base.DoubleNegationSheaf"
 matching = "explicit"
-recap_en = "A type Y, for a level ℓ₀, such that for every dense P : hProp ℓ₀ the constant map Y → (⟨ P ⟩ → Y) is an equivalence: every family over a dense proposition glues to exactly one element. These are the sheaves for the double-negation topology."
-recap_zh = "相对于等级 ℓ₀ 的类型 Y：对每个稠密的 P : hProp ℓ₀，常值映射 Y → (⟨ P ⟩ → Y) 是等价，即稠密命题上的每个族都恰好粘合为一个元素。它们就是双重否定拓扑的层。"
-recap_ja = "レベル ℓ₀ に関する型 Y で、各稠密な P : hProp ℓ₀ について定値写像 Y → (⟨ P ⟩ → Y) が同値であるもの。稠密命題上のどの族もちょうど一つの元に貼り合わされる。二重否定位相に関する層である。"
+recap_en = "A type Y, for a level ℓ₀, such that for every irrefutable P : hProp ℓ₀ the constant map Y → (⟨ P ⟩ → Y) is an equivalence: every family over an irrefutable proposition glues to exactly one element. These are the sheaves for the double-negation topology."
+recap_zh = "相对于等级 ℓ₀ 的类型 Y：对每个不可反驳的 P : hProp ℓ₀，常值映射 Y → (⟨ P ⟩ → Y) 是等价，即不可反驳命题上的每个族都恰好粘合为一个元素。它们就是双重否定拓扑的层。"
+recap_ja = "レベル ℓ₀ に関する型 Y で、各反論不能な P : hProp ℓ₀ について定値写像 Y → (⟨ P ⟩ → Y) が同値であるもの。反論不能な命題上のどの族もちょうど一つの元に貼り合わされる。二重否定位相に関する層である。"
 notes = "Attested: zh 层 (https://zh.wikipedia.org/wiki/层_(数学)), ja 層 (https://ja.wikipedia.org/wiki/層_(数学); Aratake, Sh(P,¬¬), https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). Owner ruling 2026-10-06: keep 层/層 with explicit matching, because zh 层 also renders stage and layer and ja 層 renders layer. Write ¬¬-层 / ¬¬-層 where the topology must be named."
 
 [[term]]
@@ -2073,9 +2074,9 @@ zh = "层化存在量化"
 ja = "層化存在量化"
 introduced_in = "Base.DoubleNegationSheaf"
 matching = "auto"
-recap_en = "The higher inductive type ∥ X ∥♯[ ℓ₀ ]: the propositional truncation of X enlarged by a constructor that glues along dense propositions, so that it is a null proposition."
-recap_zh = "高阶归纳类型 ∥ X ∥♯[ ℓ₀ ]：在 X 的命题截断上增加一个沿稠密命题粘合的构造子，使其成为零化命题。"
-recap_ja = "高次帰納型 ∥ X ∥♯[ ℓ₀ ]。X の命題的切り詰めに、稠密命題に沿って貼り合わせる構成子を加え、零化命題にしたもの。"
+recap_en = "The higher inductive type ∥ X ∥♯[ ℓ₀ ]: the propositional truncation of X enlarged by a constructor that glues along irrefutable propositions, so that it is a null proposition."
+recap_zh = "高阶归纳类型 ∥ X ∥♯[ ℓ₀ ]：在 X 的命题截断上增加一个沿不可反驳命题粘合的构造子，使其成为零化命题。"
+recap_ja = "高次帰納型 ∥ X ∥♯[ ℓ₀ ]。X の命題的切り詰めに、反論不能な命題に沿って貼り合わせる構成子を加え、零化命題にしたもの。"
 notes = "Composed. It is the existential quantifier of the logic of ¬¬-sheaves, the ¬¬-sheafification of propositional truncation (RSS, https://arxiv.org/pdf/1706.07526 ). The renderings follow the Prelude's 存在量化 / 存在量化 (existential quantification) with 层化 / 層化 (sheafification, attested: https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). 层存在量词 was rejected because it collides with counting phrases such as 三层存在量词 in L chapters, and 量词 / 量化子 is the object-language quantifier introduced in FOL.Syntax. Research 2026-10-06 found no CJK name for the combined notion."
 
 [[term]]

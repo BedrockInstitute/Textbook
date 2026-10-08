@@ -125,11 +125,11 @@ isTransVₚ A = isTransV A , isPropIsTransV A
 ```
 
 <!--en-->
-**Lemma** (`nullIsTransV`{.Agda}) Transitivity is a null proposition. Let a dense proposition `P`{.Agda} and a proof of transitivity for each point of `P`{.Agda} be given. For fixed memberships, the conclusion `y ∈ˢ A`{.Agda} is null, because membership is, and it follows by gluing along `P`{.Agda}.
+**Lemma** (`nullIsTransV`{.Agda}) Transitivity is a null proposition. Let an irrefutable proposition `P`{.Agda} and a proof of transitivity for each point of `P`{.Agda} be given. For fixed memberships, the conclusion `y ∈ˢ A`{.Agda} is null, because membership is, and it follows by gluing along `P`{.Agda}.
 <!--zh-->
-**引理** (`nullIsTransV`{.Agda}) 传递性是零化命题。给定稠密命题 `P`{.Agda}，以及 `P`{.Agda} 的每个点处的传递性证明。对固定的成员关系，结论 `y ∈ˢ A`{.Agda} 是零化命题，因为成员关系是，所以它沿 `P`{.Agda} 粘合而得。
+**引理** (`nullIsTransV`{.Agda}) 传递性是零化命题。给定不可反驳命题 `P`{.Agda}，以及 `P`{.Agda} 的每个点处的传递性证明。对固定的成员关系，结论 `y ∈ˢ A`{.Agda} 是零化命题，因为成员关系是，所以它沿 `P`{.Agda} 粘合而得。
 <!--ja-->
-**補題** (`nullIsTransV`{.Agda}) 推移性は零化命題である。稠密命題 `P`{.Agda} と、`P`{.Agda} の各点での推移性の証明が与えられたとする。帰属関係を固定すると結論 `y ∈ˢ A`{.Agda} は零化命題である。帰属関係がそうだからであり、`P`{.Agda} に沿った貼り合わせから従う。
+**補題** (`nullIsTransV`{.Agda}) 推移性は零化命題である。反論不能な命題 `P`{.Agda} と、`P`{.Agda} の各点での推移性の証明が与えられたとする。帰属関係を固定すると結論 `y ∈ˢ A`{.Agda} は零化命題である。帰属関係がそうだからであり、`P`{.Agda} に沿った貼り合わせから従う。
 <!--/-->
 
 ```agda
@@ -618,11 +618,11 @@ Lset→isL α oα x x∈Lα = ∣ α , (oα , x∈Lα) ∣♯
 ```
 
 <!--en-->
-**Lemma** (`isSheafL`{.Agda}) The carrier of `𝒮ʟ`{.Agda} is a sheaf. We give an isomorphism between constructible sets and families of constructible sets indexed by a dense proposition `P`{.Agda}, and `isoToIsEquiv`{.Agda} turns it into the sheaf condition.
+**Lemma** (`isSheafL`{.Agda}) The carrier of `𝒮ʟ`{.Agda} is a sheaf. We give an isomorphism between constructible sets and families of constructible sets indexed by an irrefutable proposition `P`{.Agda}, and `isoToIsEquiv`{.Agda} turns it into the sheaf condition.
 <!--zh-->
-**引理** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} 的载体是层。我们给出可构造集合与由稠密命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成层的条件。
+**引理** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} 的载体是层。我们给出可构造集合与由不可反驳命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成层的条件。
 <!--ja-->
-**補題** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} の台は層である。構成可能な集合と、稠密命題 `P`{.Agda} で添字づけられた構成可能な集合の族との間の同型を与え、`isoToIsEquiv`{.Agda} がそれを層の条件に変える。
+**補題** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} の台は層である。構成可能な集合と、反論不能な命題 `P`{.Agda} で添字づけられた構成可能な集合の族との間の同型を与え、`isoToIsEquiv`{.Agda} がそれを層の条件に変える。
 <!--/-->
 
 ```agda
@@ -687,11 +687,11 @@ L≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 <!--en-->
-**Lemma** (`nullPathL`{.Agda}) Equality in `𝒮ʟ`{.Agda} is a null proposition. Paths glue along dense propositions because the carrier is a sheaf: this is `sepSheaf`{.Agda} at `isSheafL`{.Agda}.
+**Lemma** (`nullPathL`{.Agda}) Equality in `𝒮ʟ`{.Agda} is a null proposition. Paths glue along irrefutable propositions because the carrier is a sheaf: this is `sepSheaf`{.Agda} at `isSheafL`{.Agda}.
 <!--zh-->
-**引理** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} 中的等词是零化命题。路径沿稠密命题粘合，因为载体是层：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
+**引理** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} 中的等词是零化命题。路径沿不可反驳命题粘合，因为载体是层：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
 <!--ja-->
-**補題** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} における等号は零化命題である。台が層なので、パスは稠密命題に沿って貼り合わされる。これは `isSheafL`{.Agda} での `sepSheaf`{.Agda} である。
+**補題** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} における等号は零化命題である。台が層なので、パスは反論不能な命題に沿って貼り合わされる。これは `isSheafL`{.Agda} での `sepSheaf`{.Agda} である。
 <!--/-->
 
 ```agda

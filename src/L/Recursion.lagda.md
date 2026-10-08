@@ -421,11 +421,11 @@ The family to which `extract`{.Agda} applies is the conjunction `φ y`{.Agda} of
 ```
 
 <!--en-->
-Extraction needs every `φ y`{.Agda} to be a null proposition. The first conjunct is null, being a truth value of `L`, so `null∧`{.Agda} reduces the claim to the second. Let `P`{.Agda} be dense and let `f`{.Agda} supply the uniqueness clause under the assumption `P`{.Agda}. For values `y'`{.Agda} and `s`{.Agda}, the equation `y' ≡ y`{.Agda} holds under `P`{.Agda}, and `sepSheaf`{.Agda} for the sheaf `L` concludes that it holds outright.
+Extraction needs every `φ y`{.Agda} to be a null proposition. The first conjunct is null, being a truth value of `L`, so `null∧`{.Agda} reduces the claim to the second. Let `P`{.Agda} be irrefutable and let `f`{.Agda} supply the uniqueness clause under the assumption `P`{.Agda}. For values `y'`{.Agda} and `s`{.Agda}, the equation `y' ≡ y`{.Agda} holds under `P`{.Agda}, and `sepSheaf`{.Agda} for the sheaf `L` concludes that it holds outright.
 <!--zh-->
-取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null∧`{.Agda} 把目标化为第二项。设 `P`{.Agda} 稠密，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对层 `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
+取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null∧`{.Agda} 把目标化为第二项。设 `P`{.Agda} 不可反驳，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对层 `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
 <!--ja-->
-取り出しには、各 `φ y`{.Agda} が零化命題であることが必要である。第一の連言項は `L` の真理値なので零化命題であり、`null∧`{.Agda} が主張を第二項に帰着させる。`P`{.Agda} を稠密とし、`f`{.Agda} が仮定 `P`{.Agda} の下で一意性の条項を与えるとする。`y'`{.Agda} と `s`{.Agda} について、等式 `y' ≡ y`{.Agda} は `P`{.Agda} の下で成り立ち、層 `L` についての `sepSheaf`{.Agda} がそれが無条件に成り立つと結論する。
+取り出しには、各 `φ y`{.Agda} が零化命題であることが必要である。第一の連言項は `L` の真理値なので零化命題であり、`null∧`{.Agda} が主張を第二項に帰着させる。`P`{.Agda} を反論不能とし、`f`{.Agda} が仮定 `P`{.Agda} の下で一意性の条項を与えるとする。`y'`{.Agda} と `s`{.Agda} について、等式 `y' ≡ y`{.Agda} は `P`{.Agda} の下で成り立ち、層 `L` についての `sepSheaf`{.Agda} がそれが無条件に成り立つと結論する。
 <!--/-->
 
 ```agda

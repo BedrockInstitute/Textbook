@@ -14,33 +14,33 @@ module Base.SheafAccessibility where
 ```agda
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
-  using ( isDense; isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
+  using ( isIrrefutable; isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 ```
 
 <!--en-->
-Accessibility is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along a [dense proposition]{.term-ref #dense-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
+Accessibility is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along an [irrefutable proposition]{.term-ref #irrefutable-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
 
-- Can accessibility evidence glue along dense propositions and still be a proposition?
+- Can accessibility evidence glue along irrefutable propositions and still be a proposition?
 - Which recursion and induction principles does it support?
 - Does this well-foundedness still exclude infinite descending sequences?
 
-The dense propositions range over a fixed level `ℓ₀`{.Agda}, and no resizing assumption is needed.
+The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and no resizing assumption is needed.
 <!--zh-->
-可及性是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[稠密命题]{.term-ref #dense-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
+可及性是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[不可反驳命题]{.term-ref #irrefutable-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
 
-- 可及性的证据能否沿稠密命题粘合而仍是命题？
+- 可及性的证据能否沿不可反驳命题粘合而仍是命题？
 - 它支持哪些递归与归纳原理？
 - 这种良基性是否仍然排除无穷下降序列？
 
-稠密命题取在一个固定等级 `ℓ₀`{.Agda} 上，不需要任何降级假设。
+不可反驳命题取在一个固定等级 `ℓ₀`{.Agda} 上，不需要任何降级假设。
 <!--ja-->
-到達可能性は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[稠密命題]{.term-ref #dense-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
+到達可能性は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[反論不能な命題]{.term-ref #irrefutable-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
 
-- 到達可能性の証拠は、稠密命題に沿って貼り合わせられ、しかも命題のままでいられるか。
+- 到達可能性の証拠は、反論不能な命題に沿って貼り合わせられ、しかも命題のままでいられるか。
 - どのような再帰と帰納の原理を支えるか。
 - この整礎性は、無限に降下する列を依然として排除するか。
 
-稠密命題は固定したレベル `ℓ₀`{.Agda} でとり、リサイズの仮定は要らない。
+反論不能な命題は固定したレベル `ℓ₀`{.Agda} でとり、リサイズの仮定は要らない。
 <!--/-->
 
 ```agda
@@ -53,15 +53,15 @@ open import Cubical.Foundations.Path using ( isProp→SquareP )
 <!--en-->
 ## Accessibility that glues
 
-Accessibility is a predicate on the elements of a type `A`{.Agda} with a relation `_<_`{.Agda}. Here it also carries the structure of a sheaf, so that the evidence for one element can be assembled from evidence that is available only under a dense hypothesis. The module below fixes `A`{.Agda}, the relation, and the level `ℓ₀`{.Agda} of the dense propositions along which evidence is glued.
+Accessibility is a predicate on the elements of a type `A`{.Agda} with a relation `_<_`{.Agda}. Here it also carries the structure of a sheaf, so that the evidence for one element can be assembled from evidence that is available only under an irrefutable hypothesis. The module below fixes `A`{.Agda}, the relation, and the level `ℓ₀`{.Agda} of the irrefutable propositions along which evidence is glued.
 <!--zh-->
 ## 会粘合的可及性
 
-可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有层的结构，使一个元素的证据可以由只在某个稠密假设下才有的证据粘合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的稠密命题所在的等级 `ℓ₀`{.Agda}。
+可及性是类型 `A`{.Agda} 的元素在关系 `_<_`{.Agda} 下的谓词。这里它还带有层的结构，使一个元素的证据可以由只在某个不可反驳的假设下才有的证据粘合而成。下面的模块固定 `A`{.Agda}、关系，以及证据沿之粘合的不可反驳命题所在的等级 `ℓ₀`{.Agda}。
 <!--ja-->
 ## 貼り合わされる到達可能性
 
-到達可能性は、関係 `_<_`{.Agda} をもつ型 `A`{.Agda} の元についての述語である。ここではそれが層の構造も備え、一つの元の証拠を、稠密な仮定のもとでしか得られない証拠から組み立てられるようにする。次のモジュールは、`A`{.Agda}、関係、および証拠を貼り合わせる稠密命題のレベル `ℓ₀`{.Agda} を固定する。
+到達可能性は、関係 `_<_`{.Agda} をもつ型 `A`{.Agda} の元についての述語である。ここではそれが層の構造も備え、一つの元の証拠を、反論不能な仮定のもとでしか得られない証拠から組み立てられるようにする。次のモジュールは、`A`{.Agda}、関係、および証拠を貼り合わせる反論不能な命題のレベル `ℓ₀`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -76,9 +76,9 @@ module Sheafified {A : Type ℓa} (_<_ : A → A → Type ℓr) (ℓ₀ : Level)
 **Definition** (`Acc♯`{.Agda}) The type `Acc♯ x`{.Agda} of accessibility evidence for `x`{.Agda} is a [higher inductive type]{.term-ref #higher-inductive-type} with five constructors.
 
 - `acc`{.Agda} is the usual constructor: evidence for every `y`{.Agda} below `x`{.Agda} gives evidence for `x`{.Agda}.
-- `glue`{.Agda} takes a dense `P : hProp ℓ₀`{.Agda} and a family of evidence for `x`{.Agda} indexed by the proofs of `P`{.Agda}, and returns one piece of evidence.
+- `glue`{.Agda} takes an irrefutable `P : hProp ℓ₀`{.Agda} and a family of evidence for `x`{.Agda} indexed by the proofs of `P`{.Agda}, and returns one piece of evidence.
 - `glue-β`{.Agda} says that the glued evidence agrees with the family at every proof `p`{.Agda}.
-- `sep`{.Agda} says that two pieces of evidence that are equal under a dense hypothesis are equal.
+- `sep`{.Agda} says that two pieces of evidence that are equal under an irrefutable hypothesis are equal.
 - `trunc`{.Agda} makes `Acc♯ x`{.Agda} a set, so that a function out of it into a set is determined by its values on the other constructors.
 
 The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a sheaf together with its two laws. Because `glue`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, the type lives one level above `ℓ₀`{.Agda}.
@@ -86,9 +86,9 @@ The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a s
 **定义** (`Acc♯`{.Agda}) 关于 `x`{.Agda} 的可及性证据的类型 `Acc♯ x`{.Agda} 是一个有五个构造子的[高阶归纳类型]{.term-ref #higher-inductive-type}。
 
 - `acc`{.Agda} 是通常的构造子：`x`{.Agda} 之下每个 `y`{.Agda} 的证据给出 `x`{.Agda} 的证据。
-- `glue`{.Agda} 取一个稠密的 `P : hProp ℓ₀`{.Agda}，以及一族以 `P`{.Agda} 的证明为指标的 `x`{.Agda} 的证据，返回一个证据。
+- `glue`{.Agda} 取一个不可反驳的 `P : hProp ℓ₀`{.Agda}，以及一族以 `P`{.Agda} 的证明为指标的 `x`{.Agda} 的证据，返回一个证据。
 - `glue-β`{.Agda} 说粘合所得的证据在每个证明 `p`{.Agda} 处与该族一致。
-- `sep`{.Agda} 说在稠密假设下相等的两个证据相等。
+- `sep`{.Agda} 说在不可反驳的假设下相等的两个证据相等。
 - `trunc`{.Agda} 使 `Acc♯ x`{.Agda} 成为集合，于是从它到集合的函数由它在其余构造子上的取值决定。
 
 中间三个构造子赋予 `Acc♯ x`{.Agda} 层的粘合运算及其两条规律。由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，这个类型位于 `ℓ₀`{.Agda} 之上一级。
@@ -96,9 +96,9 @@ The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a s
 **定義** (`Acc♯`{.Agda}) `x`{.Agda} についての到達可能性の証拠の型 `Acc♯ x`{.Agda} は、五つの構成子をもつ[高階帰納型]{.term-ref #higher-inductive-type}である。
 
 - `acc`{.Agda} は通常の構成子である。`x`{.Agda} より下のすべての `y`{.Agda} の証拠から `x`{.Agda} の証拠が得られる。
-- `glue`{.Agda} は、稠密な `P : hProp ℓ₀`{.Agda} と、`P`{.Agda} の証明で添字づけられた `x`{.Agda} の証拠の族を取り、一つの証拠を返す。
+- `glue`{.Agda} は、反論不能な `P : hProp ℓ₀`{.Agda} と、`P`{.Agda} の証明で添字づけられた `x`{.Agda} の証拠の族を取り、一つの証拠を返す。
 - `glue-β`{.Agda} は、貼り合わせた証拠が各証明 `p`{.Agda} で族と一致することを述べる。
-- `sep`{.Agda} は、稠密な仮定のもとで等しい二つの証拠は等しいことを述べる。
+- `sep`{.Agda} は、反論不能な仮定のもとで等しい二つの証拠は等しいことを述べる。
 - `trunc`{.Agda} は `Acc♯ x`{.Agda} を集合にする。これにより、そこから集合への関数は、残りの構成子での値で定まる。
 
 中央の三つの構成子は、`Acc♯ x`{.Agda} に層の貼り合わせの演算とその二つの法則を与える。`glue`{.Agda} が `hProp ℓ₀`{.Agda} 上で量化するので、この型は `ℓ₀`{.Agda} より一つ上のレベルにある。
@@ -107,10 +107,10 @@ The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a s
 ```agda
   data Acc♯ : A → Type (ℓ-max (ℓ-max ℓa ℓr) (ℓ-suc ℓ₀)) where
     acc    : {x : A} → ((y : A) → y < x → Acc♯ y) → Acc♯ x
-    glue   : {x : A} (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Acc♯ x) → Acc♯ x
-    glue-β : {x : A} (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Acc♯ x) (p : ⟨ P ⟩)
+    glue   : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Acc♯ x) → Acc♯ x
+    glue-β : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x) (p : ⟨ P ⟩)
            → glue P d h ≡ h p
-    sep    : {x : A} (P : hProp ℓ₀) → isDense P → (a b : Acc♯ x) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+    sep    : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (a b : Acc♯ x) → (⟨ P ⟩ → a ≡ b) → a ≡ b
     trunc  : {x : A} → isSet (Acc♯ x)
 ```
 
@@ -205,7 +205,7 @@ Induction is recursion into propositions, with the target depending on the evide
 ```agda
   module ElimProp {Z : {x : A} → Acc♯ x → Type ℓz} (pZ : {x : A} (a : Acc♯ x) → isProp (Z a))
     (acc* : {x : A} (f : (y : A) → y < x → Acc♯ y) → ((y : A) (r : y < x) → Z (f y r)) → Z (acc f))
-    (glue* : {x : A} (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Acc♯ x)
+    (glue* : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x)
            → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)) where
 ```
 </summary>
@@ -270,19 +270,19 @@ The two-dimensional constructor `trunc`{.Agda} gives a square, and `isProp→Squ
 <!--en-->
 ## Accessibility is a proposition
 
-Ordinary accessibility is a proposition, and so is the sheafified one. The constructor `sep`{.Agda} does the work: evidence given by gluing is determined by its pieces under a dense hypothesis, and evidence given by `acc`{.Agda} is determined by the evidence for the predecessors. The proof eliminates into the statement that every other piece of evidence equals the given one.
+Ordinary accessibility is a proposition, and so is the sheafified one. The constructor `sep`{.Agda} does the work: evidence given by gluing is determined by its pieces under an irrefutable hypothesis, and evidence given by `acc`{.Agda} is determined by the evidence for the predecessors. The proof eliminates into the statement that every other piece of evidence equals the given one.
 
 **Lemma** (`isPropAcc♯`{.Agda}) For every `x`{.Agda}, the type `Acc♯ x`{.Agda} is a proposition.
 <!--zh-->
 ## 可及性是命题
 
-普通的可及性是命题，层化的可及性也是命题。构造子 `sep`{.Agda} 起关键作用：由粘合给出的证据由它在稠密假设下的各部分决定，由 `acc`{.Agda} 给出的证据由前驱的证据决定。证明消去到这样的陈述：其他每个证据都等于给定的证据。
+普通的可及性是命题，层化的可及性也是命题。构造子 `sep`{.Agda} 起关键作用：由粘合给出的证据由它在不可反驳的假设下的各部分决定，由 `acc`{.Agda} 给出的证据由前驱的证据决定。证明消去到这样的陈述：其他每个证据都等于给定的证据。
 
 **引理** (`isPropAcc♯`{.Agda}) 对每个 `x`{.Agda}，类型 `Acc♯ x`{.Agda} 是命题。
 <!--ja-->
 ## 到達可能性は命題である
 
-通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は稠密な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は前者の証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
+通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は反論不能な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は前者の証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
 
 **補題** (`isPropAcc♯`{.Agda}) 各 `x`{.Agda} について、型 `Acc♯ x`{.Agda} は命題である。
 <!--/-->
@@ -383,7 +383,7 @@ In the second case the first piece of evidence is `glue P d h`{.Agda}, and `ih`{
 <!--/-->
 
 ```agda
-    glueCase : {x : A} (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Acc♯ x)
+    glueCase : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x)
              → ((p : ⟨ P ⟩) (b : Acc♯ x) → h p ≡ b) → (b : Acc♯ x) → glue P d h ≡ b
     glueCase P d h ih b = sep P d (glue P d h) b λ p → glue-β P d h p ∙ ih p b
 ```
@@ -465,19 +465,19 @@ The module below repeats the hypotheses of `rec`{.Agda}.
 <!--en-->
 ## Induction into null propositions
 
-Recursion needs a sheaf that is a set as its target. Induction proves statements, and a statement that is compatible with gluing is a null proposition: it holds as soon as it follows from a dense hypothesis. So induction over `Acc♯`{.Agda} works for every family of null propositions.
+Recursion needs a sheaf that is a set as its target. Induction proves statements, and a statement that is compatible with gluing is a null proposition: it holds as soon as it follows from an irrefutable hypothesis. So induction over `Acc♯`{.Agda} works for every family of null propositions.
 
 **Theorem** (`induction`{.Agda}) Let `wf`{.Agda} be a proof of `WellFounded♯`{.Agda}, and let `Z x`{.Agda} be a null proposition for every `x`{.Agda}. If `Z x`{.Agda} follows from `Z y`{.Agda} for all `y`{.Agda} below `x`{.Agda}, then `Z x`{.Agda} holds for every `x`{.Agda}.
 <!--zh-->
 ## 到零化命题的归纳
 
-递归需要一个作为集合的层来当目标。归纳证明陈述，而与粘合相容的陈述就是零化命题：只要它能从某个稠密假设推出，它就成立。所以对 `Acc♯`{.Agda} 的归纳适用于每一族零化命题。
+递归需要一个作为集合的层来当目标。归纳证明陈述，而与粘合相容的陈述就是零化命题：只要它能从某个不可反驳的假设推出，它就成立。所以对 `Acc♯`{.Agda} 的归纳适用于每一族零化命题。
 
 **定理** (`induction`{.Agda}) 设 `wf`{.Agda} 是 `WellFounded♯`{.Agda} 的证明，且对每个 `x`{.Agda}，`Z x`{.Agda} 是零化命题。若 `Z x`{.Agda} 可由 `x`{.Agda} 之下所有 `y`{.Agda} 处的 `Z y`{.Agda} 推出，则 `Z x`{.Agda} 对每个 `x`{.Agda} 成立。
 <!--ja-->
 ## 零化命題への帰納
 
-再帰は行き先として、集合である層を必要とする。帰納法は主張を証明するものであり、貼り合わせと両立する主張とは零化命題、すなわち稠密な仮定から導かれさえすれば成り立つ命題である。したがって `Acc♯`{.Agda} に関する帰納法は、零化命題のどの族にも使える。
+再帰は行き先として、集合である層を必要とする。帰納法は主張を証明するものであり、貼り合わせと両立する主張とは零化命題、すなわち反論不能な仮定から導かれさえすれば成り立つ命題である。したがって `Acc♯`{.Agda} に関する帰納法は、零化命題のどの族にも使える。
 
 **定理** (`induction`{.Agda}) `wf`{.Agda} を `WellFounded♯`{.Agda} の証明とし、各 `x`{.Agda} について `Z x`{.Agda} を零化命題とする。`x`{.Agda} より下のすべての `y`{.Agda} での `Z y`{.Agda} から `Z x`{.Agda} が導かれるなら、すべての `x`{.Agda} について `Z x`{.Agda} が成り立つ。
 <!--/-->
@@ -488,11 +488,11 @@ Recursion needs a sheaf that is a set as its target. Induction proves statements
 ```
 
 <!--en-->
-**Proof** Eliminate the evidence `wf x`{.Agda} with `ElimProp.elim`{.Agda}. In the `acc`{.Agda} case, the induction step `step`{.Agda} applies to the hypotheses `ih`{.Agda}. In the `glue`{.Agda} case, the nullness `nZ`{.Agda} of `Z x`{.Agda} applies at the dense proposition `P`{.Agda} to the family of induction hypotheses `ih`{.Agda}.
+**Proof** Eliminate the evidence `wf x`{.Agda} with `ElimProp.elim`{.Agda}. In the `acc`{.Agda} case, the induction step `step`{.Agda} applies to the hypotheses `ih`{.Agda}. In the `glue`{.Agda} case, the nullness `nZ`{.Agda} of `Z x`{.Agda} applies at the irrefutable proposition `P`{.Agda} to the family of induction hypotheses `ih`{.Agda}.
 <!--zh-->
-**证明** 用 `ElimProp.elim`{.Agda} 消去证据 `wf x`{.Agda}。在 `acc`{.Agda} 情形，归纳步骤 `step`{.Agda} 作用于假设 `ih`{.Agda}。在 `glue`{.Agda} 情形，`Z x`{.Agda} 的零化性 `nZ`{.Agda} 在稠密命题 `P`{.Agda} 处作用于归纳假设族 `ih`{.Agda}。
+**证明** 用 `ElimProp.elim`{.Agda} 消去证据 `wf x`{.Agda}。在 `acc`{.Agda} 情形，归纳步骤 `step`{.Agda} 作用于假设 `ih`{.Agda}。在 `glue`{.Agda} 情形，`Z x`{.Agda} 的零化性 `nZ`{.Agda} 在不可反驳命题 `P`{.Agda} 处作用于归纳假设族 `ih`{.Agda}。
 <!--ja-->
-**証明** 証拠 `wf x`{.Agda} を `ElimProp.elim`{.Agda} で除去する。`acc`{.Agda} の場合は、帰納法の段階 `step`{.Agda} を仮定 `ih`{.Agda} に適用する。`glue`{.Agda} の場合は、`Z x`{.Agda} の零化性 `nZ`{.Agda} を稠密命題 `P`{.Agda} で帰納法の仮定の族 `ih`{.Agda} に適用する。
+**証明** 証拠 `wf x`{.Agda} を `ElimProp.elim`{.Agda} で除去する。`acc`{.Agda} の場合は、帰納法の段階 `step`{.Agda} を仮定 `ih`{.Agda} に適用する。`glue`{.Agda} の場合は、`Z x`{.Agda} の零化性 `nZ`{.Agda} を反論不能な命題 `P`{.Agda} で帰納法の仮定の族 `ih`{.Agda} に適用する。
 <!--/-->
 
 ```agda
@@ -552,19 +552,19 @@ Ordinary accessibility is included. Evidence for the usual predicate gives evide
 <!--en-->
 ## No infinite descent
 
-The usual argument that a well-founded relation has no infinite descent proves by induction that no element occurs in the descending sequence. That statement is a negation, and a negation is a null proposition: given a dense `P`{.Agda}, a family of refutations indexed by the proofs of `P`{.Agda} refutes `P`{.Agda}, which the density of `P`{.Agda} excludes. So the induction principle above applies.
+The usual argument that a well-founded relation has no infinite descent proves by induction that no element occurs in the descending sequence. That statement is a negation, and a negation is a null proposition: given an irrefutable `P`{.Agda}, a family of refutations indexed by the proofs of `P`{.Agda} refutes `P`{.Agda}, which the irrefutability of `P`{.Agda} excludes. So the induction principle above applies.
 
 **Theorem** (`no-descent`{.Agda}) If `_<_`{.Agda} is well-founded in the sheafified sense, there is no sequence `f : ℕ → A`{.Agda} with `f (suc n) < f n`{.Agda} for every `n`{.Agda}.
 <!--zh-->
 ## 无穷下降不存在
 
-良基关系没有无穷下降的通常论证，是通过归纳证明下降序列中不出现任何元素。这个陈述是一个否定，而否定是零化命题：给定稠密的 `P`{.Agda}，以 `P`{.Agda} 的证明为指标的一族反驳反驳了 `P`{.Agda}，而 `P`{.Agda} 的稠密性排除了这一点。所以上面的归纳原理适用。
+良基关系没有无穷下降的通常论证，是通过归纳证明下降序列中不出现任何元素。这个陈述是一个否定，而否定是零化命题：给定不可反驳的 `P`{.Agda}，以 `P`{.Agda} 的证明为指标的一族反驳反驳了 `P`{.Agda}，而 `P`{.Agda} 的不可反驳性排除了这一点。所以上面的归纳原理适用。
 
 **定理** (`no-descent`{.Agda}) 若 `_<_`{.Agda} 在层化意义下良基，则不存在序列 `f : ℕ → A`{.Agda} 使得对每个 `n`{.Agda} 都有 `f (suc n) < f n`{.Agda}。
 <!--ja-->
 ## 無限降下の不在
 
-整礎な関係が無限降下をもたないというふつうの議論は、降下列にはどの元も現れないことを帰納法で示す。この主張は否定であり、否定は零化命題である。稠密な `P`{.Agda} について、`P`{.Agda} の証明で添字づけられた反駁の族は `P`{.Agda} を反駁するが、`P`{.Agda} の稠密性がそれを排除するからである。したがって上の帰納法の原理が使える。
+整礎な関係が無限降下をもたないというふつうの議論は、降下列にはどの元も現れないことを帰納法で示す。この主張は否定であり、否定は零化命題である。反論不能な `P`{.Agda} について、`P`{.Agda} の証明で添字づけられた反駁の族は `P`{.Agda} を反駁するが、`P`{.Agda} の反論不能性がそれを排除するからである。したがって上の帰納法の原理が使える。
 
 **定理** (`no-descent`{.Agda}) `_<_`{.Agda} が層化した意味で整礎なら、すべての `n`{.Agda} について `f (suc n) < f n`{.Agda} を満たす列 `f : ℕ → A`{.Agda} は存在しない。
 <!--/-->
@@ -589,11 +589,11 @@ The usual argument that a well-founded relation has no infinite descent proves b
 ```
 
 <!--en-->
-The statement `Avoid x`{.Agda} is null. Given a dense `P`{.Agda}, a family `g`{.Agda} of proofs of `Avoid x`{.Agda}, an index `n`{.Agda} and `e : f n ≡ x`{.Agda}, the function sending `p`{.Agda} to `g p n e`{.Agda} refutes `P`{.Agda}, and the density `d`{.Agda} turns that into a contradiction.
+The statement `Avoid x`{.Agda} is null. Given an irrefutable `P`{.Agda}, a family `g`{.Agda} of proofs of `Avoid x`{.Agda}, an index `n`{.Agda} and `e : f n ≡ x`{.Agda}, the function sending `p`{.Agda} to `g p n e`{.Agda} refutes `P`{.Agda}, and the irrefutability `d`{.Agda} turns that into a contradiction.
 <!--zh-->
-陈述 `Avoid x`{.Agda} 是零化命题。给定稠密的 `P`{.Agda}、`Avoid x`{.Agda} 的一族证明 `g`{.Agda}、指标 `n`{.Agda} 以及 `e : f n ≡ x`{.Agda}，把 `p`{.Agda} 送到 `g p n e`{.Agda} 的函数反驳了 `P`{.Agda}，而稠密性 `d`{.Agda} 把这变成矛盾。
+陈述 `Avoid x`{.Agda} 是零化命题。给定不可反驳的 `P`{.Agda}、`Avoid x`{.Agda} 的一族证明 `g`{.Agda}、指标 `n`{.Agda} 以及 `e : f n ≡ x`{.Agda}，把 `p`{.Agda} 送到 `g p n e`{.Agda} 的函数反驳了 `P`{.Agda}，而不可反驳性 `d`{.Agda} 把这变成矛盾。
 <!--ja-->
-主張 `Avoid x`{.Agda} は零化命題である。稠密な `P`{.Agda}、`Avoid x`{.Agda} の証明の族 `g`{.Agda}、添字 `n`{.Agda}、`e : f n ≡ x`{.Agda} が与えられたとき、`p`{.Agda} を `g p n e`{.Agda} へ送る関数は `P`{.Agda} を反駁し、稠密性 `d`{.Agda} がそれを矛盾に変える。
+主張 `Avoid x`{.Agda} は零化命題である。反論不能な `P`{.Agda}、`Avoid x`{.Agda} の証明の族 `g`{.Agda}、添字 `n`{.Agda}、`e : f n ≡ x`{.Agda} が与えられたとき、`p`{.Agda} を `g p n e`{.Agda} へ送る関数は `P`{.Agda} を反駁し、反論不能性 `d`{.Agda} がそれを矛盾に変える。
 <!--/-->
 
 ```agda
@@ -620,13 +620,13 @@ For the induction step, `ih`{.Agda} says that no index reaches any predecessor o
 <!--en-->
 ## Recap
 
-Accessibility that glues is the higher inductive type `Acc♯`{.Agda}, and `WellFounded♯`{.Agda} asks for it at every element. It is a proposition (`isPropAcc♯`{.Agda}) and a null proposition (`nullAcc♯`{.Agda}), and ordinary accessibility is included (`fromAcc`{.Agda}). Recursion into families of sheaves that are sets (`rec`{.Agda}) satisfies the recursion equation (`rec-eq`{.Agda}), induction holds into null propositions (`induction`{.Agda}), and there is no infinite descent (`no-descent`{.Agda}). Thus accessibility can glue along dense propositions without ceasing to be a proposition, and the well-foundedness built from it keeps the recursion, induction and descent arguments of the ordinary notion.
+Accessibility that glues is the higher inductive type `Acc♯`{.Agda}, and `WellFounded♯`{.Agda} asks for it at every element. It is a proposition (`isPropAcc♯`{.Agda}) and a null proposition (`nullAcc♯`{.Agda}), and ordinary accessibility is included (`fromAcc`{.Agda}). Recursion into families of sheaves that are sets (`rec`{.Agda}) satisfies the recursion equation (`rec-eq`{.Agda}), induction holds into null propositions (`induction`{.Agda}), and there is no infinite descent (`no-descent`{.Agda}). Thus accessibility can glue along irrefutable propositions without ceasing to be a proposition, and the well-foundedness built from it keeps the recursion, induction and descent arguments of the ordinary notion.
 <!--zh-->
 ## 小结
 
-会粘合的可及性是高阶归纳类型 `Acc♯`{.Agda}，`WellFounded♯`{.Agda} 要求每个元素都有它。它是命题 (`isPropAcc♯`{.Agda})，也是零化命题 (`nullAcc♯`{.Agda})，并且包含普通的可及性 (`fromAcc`{.Agda})。到作为集合的层族的递归 (`rec`{.Agda}) 满足递归方程 (`rec-eq`{.Agda})，到零化命题的归纳成立 (`induction`{.Agda})，且不存在无穷下降 (`no-descent`{.Agda})。因此，可及性可以沿稠密命题粘合而不失为命题，由它得到的良基性保留了普通概念的递归、归纳与下降论证。
+会粘合的可及性是高阶归纳类型 `Acc♯`{.Agda}，`WellFounded♯`{.Agda} 要求每个元素都有它。它是命题 (`isPropAcc♯`{.Agda})，也是零化命题 (`nullAcc♯`{.Agda})，并且包含普通的可及性 (`fromAcc`{.Agda})。到作为集合的层族的递归 (`rec`{.Agda}) 满足递归方程 (`rec-eq`{.Agda})，到零化命题的归纳成立 (`induction`{.Agda})，且不存在无穷下降 (`no-descent`{.Agda})。因此，可及性可以沿不可反驳命题粘合而不失为命题，由它得到的良基性保留了普通概念的递归、归纳与下降论证。
 <!--ja-->
 ## まとめ
 
-貼り合わされる到達可能性は高階帰納型 `Acc♯`{.Agda} であり、`WellFounded♯`{.Agda} はそれをすべての元で要求する。それは命題 (`isPropAcc♯`{.Agda}) であり零化命題 (`nullAcc♯`{.Agda}) でもあり、通常の到達可能性を含む (`fromAcc`{.Agda})。集合である層の族への再帰 (`rec`{.Agda}) は再帰の等式 (`rec-eq`{.Agda}) を満たし、零化命題への帰納が成り立ち (`induction`{.Agda})、無限降下は存在しない (`no-descent`{.Agda})。したがって、到達可能性は命題のまま稠密命題に沿って貼り合わせられ、それから得られる整礎性は、通常の概念がもつ再帰、帰納、降下の議論を保つ。
+貼り合わされる到達可能性は高階帰納型 `Acc♯`{.Agda} であり、`WellFounded♯`{.Agda} はそれをすべての元で要求する。それは命題 (`isPropAcc♯`{.Agda}) であり零化命題 (`nullAcc♯`{.Agda}) でもあり、通常の到達可能性を含む (`fromAcc`{.Agda})。集合である層の族への再帰 (`rec`{.Agda}) は再帰の等式 (`rec-eq`{.Agda}) を満たし、零化命題への帰納が成り立ち (`induction`{.Agda})、無限降下は存在しない (`no-descent`{.Agda})。したがって、到達可能性は命題のまま反論不能な命題に沿って貼り合わせられ、それから得られる整礎性は、通常の概念がもつ再帰、帰納、降下の議論を保つ。
 <!--/-->

@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter defines the cumulative hierarchy as the higher inductive type `V♯`{.Agda}, which is closed under gluing along dense propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter defines the cumulative hierarchy as the higher inductive type `V♯`{.Agda}, which is closed under gluing along irrefutable propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章把累积层级定义为高阶归纳类型 `V♯`{.Agda}。它在沿稠密命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章把累积层级定义为高阶归纳类型 `V♯`{.Agda}。它在沿不可反驳命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は累積階層を高階帰納型 `V♯`{.Agda} として定義する。この型は稠密命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は累積階層を高階帰納型 `V♯`{.Agda} として定義する。この型は反論不能な命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -29,9 +29,9 @@ module V.Hierarchy {ℓ : Level} where
 ```agda
 open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isDense; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯
+  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω₀; Ω₀≡
-        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; dense♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
+        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
 open import Base.InternalClassical using ( isPropHasSize )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -40,15 +40,15 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 <!--en-->
 ## Sets as a higher inductive type
 
-The iterative conception builds a set from sets: given a family of sets indexed by a type, collect its values. In type theory this is a [higher inductive type]{.term-ref #higher-inductive-type}. One constructor forms the set of the values of a family, and path constructors must say when two presentations give the same set, namely when they have the same members. Two choices distinguish the type below from the textbook one. First, the book has no excluded middle, and an ordinary truncated existence is not null in general, so "some index has this value" is expressed by the sheaf existential, which stays among the null propositions. Second, further constructors close the type under gluing along dense propositions, which makes it a sheaf.
+The iterative conception builds a set from sets: given a family of sets indexed by a type, collect its values. In type theory this is a [higher inductive type]{.term-ref #higher-inductive-type}. One constructor forms the set of the values of a family, and path constructors must say when two presentations give the same set, namely when they have the same members. Two choices distinguish the type below from the textbook one. First, the book has no excluded middle, and an ordinary truncated existence is not null in general, so "some index has this value" is expressed by the sheaf existential, which stays among the null propositions. Second, further constructors close the type under gluing along irrefutable propositions, which makes it a sheaf.
 <!--zh-->
 ## 作为高阶归纳类型的集合
 
-迭代的集合观由集合构造集合：给定一族由某个类型索引的集合，就把它的取值收集起来。在类型论中，这是一个[高阶归纳类型]{.term-ref #higher-inductive-type}。一个构造子形成一族集合的取值所成的集合，而路径构造子必须说明两个呈现何时给出同一个集合，也就是何时它们有相同的元素。下面的类型与教科书中的类型有两处不同。第一，本书没有排中律，而普通的截断存在量化一般不是零化的，所以「某个指标取这个值」由层化存在量化表达，它仍然留在零化命题之中。第二，另有构造子使该类型沿稠密命题的粘合封闭，这使它成为一个层。
+迭代的集合观由集合构造集合：给定一族由某个类型索引的集合，就把它的取值收集起来。在类型论中，这是一个[高阶归纳类型]{.term-ref #higher-inductive-type}。一个构造子形成一族集合的取值所成的集合，而路径构造子必须说明两个呈现何时给出同一个集合，也就是何时它们有相同的元素。下面的类型与教科书中的类型有两处不同。第一，本书没有排中律，而普通的截断存在量化一般不是零化的，所以「某个指标取这个值」由层化存在量化表达，它仍然留在零化命题之中。第二，另有构造子使该类型沿不可反驳命题的粘合封闭，这使它成为一个层。
 <!--ja-->
 ## 高階帰納型としての集合
 
-反復的な集合観は、集合から集合を作る。型で添字づけられた集合の族が与えられたとき、その値を集めるのである。型理論では、これは[高階帰納型]{.term-ref #higher-inductive-type}である。一つの構成子が族の値からなる集合を作り、経路の構成子は、二つの提示がいつ同じ集合を与えるか、すなわち同じ要素をもつときを述べなければならない。下の型は教科書の型と二点で異なる。第一に、本書には排中律がなく、通常の切り詰められた存在は一般に零化的でないので、「ある添字がこの値をもつ」は層化存在量化で表され、零化命題の内にとどまる。第二に、さらなる構成子が型を稠密命題に沿った貼り合わせについて閉じさせ、これが型を層にする。
+反復的な集合観は、集合から集合を作る。型で添字づけられた集合の族が与えられたとき、その値を集めるのである。型理論では、これは[高階帰納型]{.term-ref #higher-inductive-type}である。一つの構成子が族の値からなる集合を作り、経路の構成子は、二つの提示がいつ同じ集合を与えるか、すなわち同じ要素をもつときを述べなければならない。下の型は教科書の型と二点で異なる。第一に、本書には排中律がなく、通常の切り詰められた存在は一般に零化的でないので、「ある添字がこの値をもつ」は層化存在量化で表され、零化命題の内にとどまる。第二に、さらなる構成子が型を反論不能な命題に沿った貼り合わせについて閉じさせ、これが型を層にする。
 <!--/-->
 
 <!--en-->
@@ -95,28 +95,28 @@ The path constructor `seteq`{.Agda} identifies two presentations `sett X ix`{.Ag
 ```
 
 <!--en-->
-Two constructors close the type under gluing. A family `h`{.Agda} of sets over a dense proposition `P`{.Agda} has a glued set `glue P d h`{.Agda}, where `d`{.Agda} proves that `P`{.Agda} is dense. The path constructor `glue-β`{.Agda} says that the glued set equals `h p`{.Agda} under each proof `p`{.Agda} of `P`{.Agda}.
+Two constructors close the type under gluing. A family `h`{.Agda} of sets over an irrefutable proposition `P`{.Agda} has a glued set `glue P d h`{.Agda}, where `d`{.Agda} proves that `P`{.Agda} is irrefutable. The path constructor `glue-β`{.Agda} says that the glued set equals `h p`{.Agda} under each proof `p`{.Agda} of `P`{.Agda}.
 <!--zh-->
-两个构造子使类型在粘合下封闭。稠密命题 `P`{.Agda} 之上的一族集合 `h`{.Agda} 有粘合集合 `glue P d h`{.Agda}，其中 `d`{.Agda} 证明 `P`{.Agda} 稠密。路径构造子 `glue-β`{.Agda} 说，在 `P`{.Agda} 的每个证明 `p`{.Agda} 之下，粘合集合等于 `h p`{.Agda}。
+两个构造子使类型在粘合下封闭。不可反驳命题 `P`{.Agda} 之上的一族集合 `h`{.Agda} 有粘合集合 `glue P d h`{.Agda}，其中 `d`{.Agda} 证明 `P`{.Agda} 不可反驳。路径构造子 `glue-β`{.Agda} 说，在 `P`{.Agda} 的每个证明 `p`{.Agda} 之下，粘合集合等于 `h p`{.Agda}。
 <!--ja-->
-二つの構成子が型を貼り合わせについて閉じさせる。稠密命題 `P`{.Agda} 上の集合の族 `h`{.Agda} には、貼り合わせた集合 `glue P d h`{.Agda} がある。ここで `d`{.Agda} は `P`{.Agda} が稠密であることの証明である。経路の構成子 `glue-β`{.Agda} は、`P`{.Agda} の各証明 `p`{.Agda} のもとで貼り合わせた集合が `h p`{.Agda} に等しいことを述べる。
+二つの構成子が型を貼り合わせについて閉じさせる。反論不能な命題 `P`{.Agda} 上の集合の族 `h`{.Agda} には、貼り合わせた集合 `glue P d h`{.Agda} がある。ここで `d`{.Agda} は `P`{.Agda} が反論不能であることの証明である。経路の構成子 `glue-β`{.Agda} は、`P`{.Agda} の各証明 `p`{.Agda} のもとで貼り合わせた集合が `h p`{.Agda} に等しいことを述べる。
 <!--/-->
 
 ```agda
-  glue   : (P : hProp ℓ) → isDense P → (⟨ P ⟩ → V♯) → V♯
-  glue-β : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯) (p : ⟨ P ⟩) → glue P d h ≡ h p
+  glue   : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → V♯) → V♯
+  glue-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) (p : ⟨ P ⟩) → glue P d h ≡ h p
 ```
 
 <!--en-->
-Separation says that equality can be checked under a dense hypothesis: two sets that are equal under every proof of a dense proposition are equal. Finally `trunc`{.Agda} makes the type a set, so that equality of sets is a proposition. Gluing and separation together will make `V♯`{.Agda} a sheaf.
+Separation says that equality can be checked under an irrefutable hypothesis: two sets that are equal under every proof of an irrefutable proposition are equal. Finally `trunc`{.Agda} makes the type a set, so that equality of sets is a proposition. Gluing and separation together will make `V♯`{.Agda} a sheaf.
 <!--zh-->
-分离说明相等可以在稠密假设之下检验：在稠密命题的每个证明之下相等的两个集合是相等的。最后 `trunc`{.Agda} 使该类型成为集合，于是集合之间的相等是命题。粘合与分离合起来使 `V♯`{.Agda} 成为层。
+分离说明相等可以在不可反驳的假设之下检验：在不可反驳命题的每个证明之下相等的两个集合是相等的。最后 `trunc`{.Agda} 使该类型成为集合，于是集合之间的相等是命题。粘合与分离合起来使 `V♯`{.Agda} 成为层。
 <!--ja-->
-分離は、等しさが稠密な仮定のもとで検査できることを述べる。稠密命題の各証明のもとで等しい二つの集合は等しい。最後に `trunc`{.Agda} が型を集合にするので、集合の間の等しさは命題になる。貼り合わせと分離を合わせると、`V♯`{.Agda} は層になる。
+分離は、等しさが反論不能な仮定のもとで検査できることを述べる。反論不能な命題の各証明のもとで等しい二つの集合は等しい。最後に `trunc`{.Agda} が型を集合にするので、集合の間の等しさは命題になる。貼り合わせと分離を合わせると、`V♯`{.Agda} は層になる。
 <!--/-->
 
 ```agda
-  sep    : (P : hProp ℓ) → isDense P → (x y : V♯) → (⟨ P ⟩ → x ≡ y) → x ≡ y
+  sep    : (P : hProp ℓ) → isIrrefutable P → (x y : V♯) → (⟨ P ⟩ → x ≡ y) → x ≡ y
   trunc  : isSet V♯
 ```
 
@@ -188,11 +188,11 @@ A ∈ seteq X Y ix iy f g i =
 ```
 
 <!--en-->
-For a glued set, membership is the universal quantification, over the proofs of the dense proposition, of membership in the parts. The gluing of null propositions `glueHProp♯`{.Agda} provides it, and `glueHProp♯-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
+For a glued set, membership is the universal quantification, over the proofs of the irrefutable proposition, of membership in the parts. The gluing of null propositions `glueHProp♯`{.Agda} provides it, and `glueHProp♯-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
 <!--zh-->
-对粘合集合，成员关系是对稠密命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueHProp♯`{.Agda} 提供它，而 `glueHProp♯-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
+对粘合集合，成员关系是对不可反驳命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueHProp♯`{.Agda} 提供它，而 `glueHProp♯-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
 <!--ja-->
-貼り合わせた集合では、帰属は、稠密命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueHProp♯`{.Agda} がそれを与え、`glueHProp♯-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
+貼り合わせた集合では、帰属は、反論不能な命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueHProp♯`{.Agda} がそれを与え、`glueHProp♯-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
 <!--/-->
 
 ```agda
@@ -217,15 +217,15 @@ A ∈ trunc x y p q i j =
 <!--en-->
 ## Equality and the structure of sets
 
-Equality of sets is a proposition, because `V♯`{.Agda} is a set. It is moreover null: a path between sets can be proved under a dense hypothesis. This is what allows the proofs below, which build paths in `V♯`{.Agda}, to use sheaf existentials.
+Equality of sets is a proposition, because `V♯`{.Agda} is a set. It is moreover null: a path between sets can be proved under an irrefutable hypothesis. This is what allows the proofs below, which build paths in `V♯`{.Agda}, to use sheaf existentials.
 <!--zh-->
 ## 相等与集合的结构
 
-集合之间的相等是命题，因为 `V♯`{.Agda} 是集合。它还是零化的：集合之间的路径可以在稠密假设之下证明。这使得下面构造 `V♯`{.Agda} 中路径的证明可以使用层化存在量化。
+集合之间的相等是命题，因为 `V♯`{.Agda} 是集合。它还是零化的：集合之间的路径可以在不可反驳的假设之下证明。这使得下面构造 `V♯`{.Agda} 中路径的证明可以使用层化存在量化。
 <!--ja-->
 ## 等しさと集合の構造
 
-集合の間の等しさは、`V♯`{.Agda} が集合であるから命題である。さらにそれは零化的であり、集合の間の経路は稠密な仮定のもとで証明できる。これにより、以下の `V♯`{.Agda} の中で経路を作る証明が、層化存在量化を使える。
+集合の間の等しさは、`V♯`{.Agda} が集合であるから命題である。さらにそれは零化的であり、集合の間の経路は反論不能な仮定のもとで証明できる。これにより、以下の `V♯`{.Agda} の中で経路を作る証明が、層化存在量化を使える。
 <!--/-->
 
 <!--en-->
@@ -242,11 +242,11 @@ Path♯ x y = (x ≡ y) , trunc x y
 ```
 
 <!--en-->
-**Lemma** (`nullPath`{.Agda}) This proposition is null. Given a dense `P`{.Agda} and a path from `x`{.Agda} to `y`{.Agda} under each proof of `P`{.Agda}, the separation constructor `sep`{.Agda} provides the path.
+**Lemma** (`nullPath`{.Agda}) This proposition is null. Given an irrefutable `P`{.Agda} and a path from `x`{.Agda} to `y`{.Agda} under each proof of `P`{.Agda}, the separation constructor `sep`{.Agda} provides the path.
 <!--zh-->
-**引理** (`nullPath`{.Agda}) 这个命题是零化的。给定稠密的 `P`{.Agda}，以及在 `P`{.Agda} 的每个证明之下从 `x`{.Agda} 到 `y`{.Agda} 的路径，分离构造子 `sep`{.Agda} 提供所需的路径。
+**引理** (`nullPath`{.Agda}) 这个命题是零化的。给定不可反驳的 `P`{.Agda}，以及在 `P`{.Agda} 的每个证明之下从 `x`{.Agda} 到 `y`{.Agda} 的路径，分离构造子 `sep`{.Agda} 提供所需的路径。
 <!--ja-->
-**補題** (`nullPath`{.Agda}) この命題は零化的である。稠密な `P`{.Agda} と、`P`{.Agda} の各証明のもとでの `x`{.Agda} から `y`{.Agda} への経路が与えられると、分離の構成子 `sep`{.Agda} が経路を与える。
+**補題** (`nullPath`{.Agda}) この命題は零化的である。反論不能な `P`{.Agda} と、`P`{.Agda} の各証明のもとでの `x`{.Agda} から `y`{.Agda} への経路が与えられると、分離の構成子 `sep`{.Agda} が経路を与える。
 <!--/-->
 
 ```agda
@@ -345,7 +345,7 @@ To prove a statement about all sets, or to define a function out of `V♯`{.Agda
 ```agda
 elimProp : ∀ {ℓz} {Z : V♯ → Type ℓz} → ((s : V♯) → isProp (Z s))
          → ((X : Type ℓ) (ix : X → V♯) → ((x : X) → Z (ix x)) → Z (sett X ix))
-         → ((P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+         → ((P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
             → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h))
          → (s : V♯) → Z s
 ```
@@ -421,11 +421,11 @@ elimProp pZ st gl (trunc x y p q i j) =
 ```
 
 <!--en-->
-**Theorem** (`elimNull`{.Agda}) For null propositions only the case of presented sets is needed. The case of glued sets is free, because nullness says exactly that a claim which holds under every proof of a dense proposition holds outright.
+**Theorem** (`elimNull`{.Agda}) For null propositions only the case of presented sets is needed. The case of glued sets is free, because nullness says exactly that a claim which holds under every proof of an irrefutable proposition holds outright.
 <!--zh-->
-**定理** (`elimNull`{.Agda}) 对零化命题，只需要呈现集合的情形。粘合集合的情形是免费的，因为零化性恰好说的是：在稠密命题的每个证明之下成立的断言就是无条件成立的。
+**定理** (`elimNull`{.Agda}) 对零化命题，只需要呈现集合的情形。粘合集合的情形是免费的，因为零化性恰好说的是：在不可反驳命题的每个证明之下成立的断言就是无条件成立的。
 <!--ja-->
-**定理** (`elimNull`{.Agda}) 零化命題については、提示された集合の場合だけが必要である。貼り合わせた集合の場合は無償で得られる。零化性とはまさに、稠密命題の各証明のもとで成り立つ主張は無条件に成り立つ、ということだからである。
+**定理** (`elimNull`{.Agda}) 零化命題については、提示された集合の場合だけが必要である。貼り合わせた集合の場合は無償で得られる。零化性とはまさに、反論不能な命題の各証明のもとで成り立つ主張は無条件に成り立つ、ということだからである。
 <!--/-->
 
 ```agda
@@ -448,25 +448,25 @@ elimNull Z n st = elimProp (λ s → ⟨ Z s ⟩isProp) st glueCase
 ```
 
 <!--en-->
-Given the claims `r p`{.Agda} for the parts `h p`{.Agda}, transport each along `glue-β`{.Agda} to a claim for the glued set. Nullness `n`{.Agda}, applied at the dense proposition `P`{.Agda}, then yields the claim for the glued set outright.
+Given the claims `r p`{.Agda} for the parts `h p`{.Agda}, transport each along `glue-β`{.Agda} to a claim for the glued set. Nullness `n`{.Agda}, applied at the irrefutable proposition `P`{.Agda}, then yields the claim for the glued set outright.
 <!--zh-->
-给定对各部分 `h p`{.Agda} 的断言 `r p`{.Agda}，把每个断言沿 `glue-β`{.Agda} 传输为对粘合集合的断言。再把零化性 `n`{.Agda} 应用于稠密命题 `P`{.Agda}，就直接得到对粘合集合的断言。
+给定对各部分 `h p`{.Agda} 的断言 `r p`{.Agda}，把每个断言沿 `glue-β`{.Agda} 传输为对粘合集合的断言。再把零化性 `n`{.Agda} 应用于不可反驳命题 `P`{.Agda}，就直接得到对粘合集合的断言。
 <!--ja-->
-各部分 `h p`{.Agda} についての主張 `r p`{.Agda} が与えられたとき、それぞれを `glue-β`{.Agda} に沿って貼り合わせた集合についての主張へ輸送する。零化性 `n`{.Agda} を稠密命題 `P`{.Agda} に適用すれば、貼り合わせた集合についての主張が無条件に得られる。
+各部分 `h p`{.Agda} についての主張 `r p`{.Agda} が与えられたとき、それぞれを `glue-β`{.Agda} に沿って貼り合わせた集合についての主張へ輸送する。零化性 `n`{.Agda} を反論不能な命題 `P`{.Agda} に適用すれば、貼り合わせた集合についての主張が無条件に得られる。
 <!--/-->
 
 ```agda
-  glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+  glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
            → ((p : ⟨ P ⟩) → ⟨ Z (h p) ⟩) → ⟨ Z (glue P d h) ⟩
   glueCase P d h r = n (glue P d h) P d λ p → subst (λ s → ⟨ Z s ⟩) (sym (glue-β P d h p)) (r p)
 ```
 
 <!--en-->
-**Lemma** (`isSheafV♯`{.Agda}) The hierarchy is a sheaf. For a dense `P`{.Agda}, the constant map from `V♯`{.Agda} to the functions out of `⟨ P ⟩`{.Agda} has the inverse `glue P d`{.Agda}. The section law is `glue-β`{.Agda}, and the retraction law is `sep`{.Agda}.
+**Lemma** (`isSheafV♯`{.Agda}) The hierarchy is a sheaf. For an irrefutable `P`{.Agda}, the constant map from `V♯`{.Agda} to the functions out of `⟨ P ⟩`{.Agda} has the inverse `glue P d`{.Agda}. The section law is `glue-β`{.Agda}, and the retraction law is `sep`{.Agda}.
 <!--zh-->
-**引理** (`isSheafV♯`{.Agda}) 层级是层。对稠密的 `P`{.Agda}，从 `V♯`{.Agda} 到 `⟨ P ⟩`{.Agda} 上函数的常值映射有逆 `glue P d`{.Agda}。一条往返律是 `glue-β`{.Agda}，另一条是 `sep`{.Agda}。
+**引理** (`isSheafV♯`{.Agda}) 层级是层。对不可反驳的 `P`{.Agda}，从 `V♯`{.Agda} 到 `⟨ P ⟩`{.Agda} 上函数的常值映射有逆 `glue P d`{.Agda}。一条往返律是 `glue-β`{.Agda}，另一条是 `sep`{.Agda}。
 <!--ja-->
-**補題** (`isSheafV♯`{.Agda}) 階層は層である。稠密な `P`{.Agda} に対し、`V♯`{.Agda} から `⟨ P ⟩`{.Agda} 上の関数への定値写像は、逆 `glue P d`{.Agda} をもつ。一方の往復則は `glue-β`{.Agda}、他方は `sep`{.Agda} である。
+**補題** (`isSheafV♯`{.Agda}) 階層は層である。反論不能な `P`{.Agda} に対し、`V♯`{.Agda} から `⟨ P ⟩`{.Agda} 上の関数への定値写像は、逆 `glue P d`{.Agda} をもつ。一方の往復則は `glue-β`{.Agda}、他方は `sep`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -506,11 +506,11 @@ private
 ```
 
 <!--en-->
-**Lemma** (`nullExt`{.Agda}) The proposition `Ext x y`{.Agda} is null. Given its hypotheses `s`{.Agda} and `t`{.Agda} under each proof of a dense proposition, the separation constructor `sep`{.Agda} provides the path.
+**Lemma** (`nullExt`{.Agda}) The proposition `Ext x y`{.Agda} is null. Given its hypotheses `s`{.Agda} and `t`{.Agda} under each proof of an irrefutable proposition, the separation constructor `sep`{.Agda} provides the path.
 <!--zh-->
-**引理** (`nullExt`{.Agda}) 命题 `Ext x y`{.Agda} 是零化的。给定它的假设 `s`{.Agda} 与 `t`{.Agda}，以及稠密命题每个证明之下的路径，分离构造子 `sep`{.Agda} 提供所需的路径。
+**引理** (`nullExt`{.Agda}) 命题 `Ext x y`{.Agda} 是零化的。给定它的假设 `s`{.Agda} 与 `t`{.Agda}，以及不可反驳命题每个证明之下的路径，分离构造子 `sep`{.Agda} 提供所需的路径。
 <!--ja-->
-**補題** (`nullExt`{.Agda}) 命題 `Ext x y`{.Agda} は零化的である。その仮定 `s`{.Agda} と `t`{.Agda} のもとで、稠密命題の各証明のもとでの経路が与えられると、分離の構成子 `sep`{.Agda} が経路を与える。
+**補題** (`nullExt`{.Agda}) 命題 `Ext x y`{.Agda} は零化的である。その仮定 `s`{.Agda} と `t`{.Agda} のもとで、反論不能な命題の各証明のもとでの経路が与えられると、分離の構成子 `sep`{.Agda} が経路を与える。
 <!--/-->
 
 ```agda
@@ -576,15 +576,15 @@ extensionalV {a} {b} h =
 <!--en-->
 ## Well-foundedness of membership
 
-Membership is well-founded in the sheafified sense of accessibility, where accessibility evidence also glues along dense propositions. The module `Sheafified`{.Agda} is applied to the membership of the structure `𝒮ᵥ`{.Agda} at level `ℓ`{.Agda}; we name the instance `W`{.Agda}.
+Membership is well-founded in the sheafified sense of accessibility, where accessibility evidence also glues along irrefutable propositions. The module `Sheafified`{.Agda} is applied to the membership of the structure `𝒮ᵥ`{.Agda} at level `ℓ`{.Agda}; we name the instance `W`{.Agda}.
 <!--zh-->
 ## 成员关系的良基性
 
-成员关系在可及性的层化意义下是良基的，其中可及性的证据也沿稠密命题粘合。模块 `Sheafified`{.Agda} 被应用到结构 `𝒮ᵥ`{.Agda} 的成员关系与等级 `ℓ`{.Agda} 上；我们把这个实例命名为 `W`{.Agda}。
+成员关系在可及性的层化意义下是良基的，其中可及性的证据也沿不可反驳命题粘合。模块 `Sheafified`{.Agda} 被应用到结构 `𝒮ᵥ`{.Agda} 的成员关系与等级 `ℓ`{.Agda} 上；我们把这个实例命名为 `W`{.Agda}。
 <!--ja-->
 ## 帰属関係の整礎性
 
-帰属関係は、到達可能性の層化された意味で整礎であり、到達可能性の証拠も稠密命題に沿って貼り合わせられる。モジュール `Sheafified`{.Agda} を構造 `𝒮ᵥ`{.Agda} の帰属関係とレベル `ℓ`{.Agda} に適用し、その実例を `W`{.Agda} と名づける。
+帰属関係は、到達可能性の層化された意味で整礎であり、到達可能性の証拠も反論不能な命題に沿って貼り合わせられる。モジュール `Sheafified`{.Agda} を構造 `𝒮ᵥ`{.Agda} の帰属関係とレベル `ℓ`{.Agda} に適用し、その実例を `W`{.Agda} と名づける。
 <!--/-->
 
 ```agda
@@ -639,7 +639,7 @@ For a glued set, a member `y`{.Agda} of `glue P d h`{.Agda} is a member of each 
 <!--/-->
 
 ```agda
-  glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+  glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
            → ((p : ⟨ P ⟩) → W.Acc♯ (h p)) → W.Acc♯ (glue P d h)
   glueCase P d h ih = W.acc λ y m → W.glue P d (λ p → W.access (ih p) y (m p))
 ```
@@ -751,15 +751,15 @@ Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
 <!--en-->
 ## Equality is small
 
-Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{.Agda}. We show, with no assumption, that it is small: it is equivalent to a proposition at level `ℓ`{.Agda}. The small proposition is a bisimulation `x ~ y`{.Agda}. For presented sets it says that every index of one set has a counterpart in the other, and conversely. A classical definition would quantify existentially over the counterparts. Here the quantifier is the double negation of an existence, which is again a null proposition and stays at level `ℓ`{.Agda}, and `~→≡`{.Agda} turns it back into the sheaf existential that equality requires. The natural home of `~`{.Agda} is therefore the small truth values `Ω₀ ℓ`{.Agda}, the null propositions at level `ℓ`{.Agda} that are tested against dense propositions at the same level.
+Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{.Agda}. We show, with no assumption, that it is small: it is equivalent to a proposition at level `ℓ`{.Agda}. The small proposition is a bisimulation `x ~ y`{.Agda}. For presented sets it says that every index of one set has a counterpart in the other, and conversely. A classical definition would quantify existentially over the counterparts. Here the quantifier is the double negation of an existence, which is again a null proposition and stays at level `ℓ`{.Agda}, and `~→≡`{.Agda} turns it back into the sheaf existential that equality requires. The natural home of `~`{.Agda} is therefore the small truth values `Ω₀ ℓ`{.Agda}, the null propositions at level `ℓ`{.Agda} that are tested against irrefutable propositions at the same level.
 <!--zh-->
 ## 相等是小的
 
-集合之间的相等 `Path♯ x y`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于等级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在等级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω₀ ℓ`{.Agda}，即由同一等级的稠密命题来检验的、等级 `ℓ`{.Agda} 上的零化命题。
+集合之间的相等 `Path♯ x y`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。我们在不作任何假设的情况下证明它是小的：它等价于等级 `ℓ`{.Agda} 上的一个命题。这个小命题是一个互模拟 `x ~ y`{.Agda}。对呈现的集合，它说一个集合的每个指标在另一个集合中都有对应者，反之亦然。经典的定义会对对应者作存在量化。这里的量词是存在的双重否定，它仍是零化命题，并且留在等级 `ℓ`{.Agda}，而 `~→≡`{.Agda} 把它重新变回相等所要求的层化存在量化。因此 `~`{.Agda} 的天然归宿是小真值 `Ω₀ ℓ`{.Agda}，即由同一等级的不可反驳命题来检验的、等级 `ℓ`{.Agda} 上的零化命题。
 <!--ja-->
 ## 等しさは小さい
 
-集合の間の等しさ `Path♯ x y`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。これが小さいこと、すなわちレベル `ℓ`{.Agda} の命題と同値であることを、仮定なしに示す。小さな命題は双模倣 `x ~ y`{.Agda} である。提示された集合では、一方の集合のすべての添字が他方に対応者をもち、逆も成り立つ、ということを述べる。古典的な定義なら、対応者について存在量化するだろう。ここでの量化子は存在の二重否定であり、それは再び零化命題でレベル `ℓ`{.Agda} にとどまり、`~→≡`{.Agda} がそれを等しさの要求する層化存在量化へ戻す。したがって `~`{.Agda} の自然な居場所は小さな真理値 `Ω₀ ℓ`{.Agda}、すなわち同じレベルの稠密命題で検査されるレベル `ℓ`{.Agda} の零化命題である。
+集合の間の等しさ `Path♯ x y`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。これが小さいこと、すなわちレベル `ℓ`{.Agda} の命題と同値であることを、仮定なしに示す。小さな命題は双模倣 `x ~ y`{.Agda} である。提示された集合では、一方の集合のすべての添字が他方に対応者をもち、逆も成り立つ、ということを述べる。古典的な定義なら、対応者について存在量化するだろう。ここでの量化子は存在の二重否定であり、それは再び零化命題でレベル `ℓ`{.Agda} にとどまり、`~→≡`{.Agda} がそれを等しさの要求する層化存在量化へ戻す。したがって `~`{.Agda} の自然な居場所は小さな真理値 `Ω₀ ℓ`{.Agda}、すなわち同じレベルの反論不能な命題で検査されるレベル `ℓ`{.Agda} の零化命題である。
 <!--/-->
 
 <!--en-->
@@ -780,17 +780,17 @@ The bisimulation needs a few operations on `Ω₀ ℓ`{.Agda}. They are the oper
 **Construction** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) The empty type as a proposition, and its nullness.
 
 - `⊥ₚ`{.Agda} is the empty type with its proof of being a proposition.
-- `null⊥₀`{.Agda} says that it is null: a function from a dense proposition into the empty type refutes the density.
+- `null⊥₀`{.Agda} says that it is null: a function from an irrefutable proposition into the empty type refutes the irrefutability.
 <!--zh-->
 **构造** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) 作为命题的空类型，以及它的零化性。
 
 - `⊥ₚ`{.Agda} 是空类型连同它是命题的证明。
-- `null⊥₀`{.Agda} 说它是零化的：从稠密命题到空类型的函数反驳了稠密性。
+- `null⊥₀`{.Agda} 说它是零化的：从不可反驳命题到空类型的函数反驳了不可反驳性。
 <!--ja-->
 **構成** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) 命題としての空型と、その零化性。
 
 - `⊥ₚ`{.Agda} は空型であり、それが命題であることの証明をもつ。
-- `null⊥₀`{.Agda} はそれが零化的であることを述べる。稠密命題から空型への関数は、その稠密性を反証する。
+- `null⊥₀`{.Agda} はそれが零化的であることを述べる。反論不能な命題から空型への関数は、その反論不能性を反証する。
 <!--/-->
 
 ```agda
@@ -815,39 +815,39 @@ private
 ```
 
 <!--en-->
-**Construction** (`glue₀`{.Agda} `glue₀-β`{.Agda}) Small truth values glue along dense propositions as the large ones do. The dense hypothesis and the values are both taken at level `ℓ`{.Agda}.
+**Construction** (`glue₀`{.Agda} `glue₀-β`{.Agda}) Small truth values glue along irrefutable propositions as the large ones do. The irrefutable hypothesis and the values are both taken at level `ℓ`{.Agda}.
 
 - `glue₀`{.Agda} is `glueHProp♯`{.Agda} at these levels.
 - `glue₀-β`{.Agda} is `glueHProp♯-β`{.Agda}, the law that the glued value equals each part.
 <!--zh-->
-**构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿稠密命题粘合。稠密假设与取值都取在等级 `ℓ`{.Agda}。
+**构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿不可反驳命题粘合。不可反驳的假设与取值都取在等级 `ℓ`{.Agda}。
 
 - `glue₀`{.Agda} 是这些等级上的 `glueHProp♯`{.Agda}。
 - `glue₀-β`{.Agda} 是 `glueHProp♯-β`{.Agda}，即粘合所得的值等于每个部分的定律。
 <!--ja-->
-**構成** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小さな真理値は、大きな真理値と同じように、稠密命題に沿って貼り合わされる。稠密な仮定も値もレベル `ℓ`{.Agda} で取る。
+**構成** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小さな真理値は、大きな真理値と同じように、反論不能な命題に沿って貼り合わされる。反論不能な仮定も値もレベル `ℓ`{.Agda} で取る。
 
 - `glue₀`{.Agda} はこれらのレベルでの `glueHProp♯`{.Agda} である。
 - `glue₀-β`{.Agda} は `glueHProp♯-β`{.Agda}、すなわち貼り合わせた値が各部分に等しいという法則である。
 <!--/-->
 
 ```agda
-  glue₀ : (P : hProp ℓ) → isDense P → (⟨ P ⟩ → Ω₀ ℓ) → Ω₀ ℓ
+  glue₀ : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Ω₀ ℓ) → Ω₀ ℓ
   glue₀ = glueHProp♯ {ℓ} {ℓ}
-  glue₀-β : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → Ω₀ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
+  glue₀-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Ω₀ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
   glue₀-β = glueHProp♯-β {ℓ} {ℓ}
 ```
 
 <!--en-->
-**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under a dense hypothesis are equal. This is `sepHProp♯`{.Agda} at level `ℓ`{.Agda}.
+**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under an irrefutable hypothesis are equal. This is `sepHProp♯`{.Agda} at level `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`sep₀`{.Agda}) 在稠密假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
+**构造** (`sep₀`{.Agda}) 在不可反驳的假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
 <!--ja-->
-**構成** (`sep₀`{.Agda}) 稠密な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepHProp♯`{.Agda} である。
+**構成** (`sep₀`{.Agda}) 反論不能な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepHProp♯`{.Agda} である。
 <!--/-->
 
 ```agda
-  sep₀ : (P : hProp ℓ) → isDense P → (A B : Ω₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
+  sep₀ : (P : hProp ℓ) → isIrrefutable P → (A B : Ω₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
   sep₀ = sepHProp♯ {ℓ} {ℓ}
 ```
 
@@ -1192,18 +1192,18 @@ The hypothesis `H`{.Agda} turns the covering `f x`{.Agda} of an element of `ix`{
 ```
 
 <!--en-->
-The conversion `localRec`{.Agda} is a recursion on the three constructors of the sheaf existential. The witness is mapped along the path, and the cases `squash♯`{.Agda} and `dense♯`{.Agda} are carried through.
+The conversion `localRec`{.Agda} is a recursion on the three constructors of the sheaf existential. The witness is mapped along the path, and the cases `squash♯`{.Agda} and `irrefutable♯`{.Agda} are carried through.
 <!--zh-->
-转换 `localRec`{.Agda} 是对层化存在量化的三个构造子的递归。见证沿路径映射，`squash♯`{.Agda} 与 `dense♯`{.Agda} 两种情形则逐一带过。
+转换 `localRec`{.Agda} 是对层化存在量化的三个构造子的递归。见证沿路径映射，`squash♯`{.Agda} 与 `irrefutable♯`{.Agda} 两种情形则逐一带过。
 <!--ja-->
-変換 `localRec`{.Agda} は、層化存在量化の三つの構成子に関する再帰である。証人は経路に沿って写され、`squash♯`{.Agda} と `dense♯`{.Agda} の場合はそのまま持ち越される。
+変換 `localRec`{.Agda} は、層化存在量化の三つの構成子に関する再帰である。証人は経路に沿って写され、`squash♯`{.Agda} と `irrefutable♯`{.Agda} の場合はそのまま持ち越される。
 <!--/-->
 
 ```agda
     localRec : ∥ fiber ix' (ix x) ∥♯[ ℓ ] → ∥ Σ[ x' ∶ X' ] ((ix' x' ~_) ≡ (ix x ~_)) ∥♯[ ℓ ]
     localRec ∣ x' , p ∣♯ = ∣ x' , (λ j z → p j ~ z) ∣♯
     localRec (squash♯ s t j) = squash♯ (localRec s) (localRec t) j
-    localRec (dense♯ P d h) = dense♯ P d (λ p → localRec (h p))
+    localRec (irrefutable♯ P d h) = irrefutable♯ P d (λ p → localRec (h p))
 ```
 
 <!--en-->
@@ -1232,7 +1232,7 @@ Its conversion `localRec`{.Agda} is the same recursion for the covering in the o
     localRec : ∥ fiber ix (ix' x') ∥♯[ ℓ ] → ∥ Σ[ x ∶ X ] ((ix x ~_) ≡ (ix' x' ~_)) ∥♯[ ℓ ]
     localRec ∣ x , p ∣♯ = ∣ x , (λ j z → p j ~ z) ∣♯
     localRec (squash♯ s t j) = squash♯ (localRec s) (localRec t) j
-    localRec (dense♯ P d h) = dense♯ P d (λ p → localRec (h p))
+    localRec (irrefutable♯ P d h) = irrefutable♯ P d (λ p → localRec (h p))
 ```
 
 <!--en-->
@@ -1285,16 +1285,16 @@ It remains to show that the bisimulation is equality. We need reflexivity and th
 
 ```agda
 private
-  ~glue : (x : V♯) (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+  ~glue : (x : V♯) (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
         → (x ~ glue P d h) ≡ glue₀ P d (λ p → x ~ h p)
 ```
 
 <!--en-->
-**Proof** The statement is a proposition about `x`{.Agda}, so `elimProp`{.Agda} applies. For a presented `x`{.Agda} both sides agree by computation, since `inner`{.Agda} is defined by recursion on the second argument and `glue₀`{.Agda} is its clause for `glue`{.Agda}. For a glued `x`{.Agda}, both sides are glued over two dense propositions, and the induction hypothesis identifies the inner parts. The remaining step exchanges the order of the two universal quantifications over proofs (`Ω₀≡`{.Agda}).
+**Proof** The statement is a proposition about `x`{.Agda}, so `elimProp`{.Agda} applies. For a presented `x`{.Agda} both sides agree by computation, since `inner`{.Agda} is defined by recursion on the second argument and `glue₀`{.Agda} is its clause for `glue`{.Agda}. For a glued `x`{.Agda}, both sides are glued over two irrefutable propositions, and the induction hypothesis identifies the inner parts. The remaining step exchanges the order of the two universal quantifications over proofs (`Ω₀≡`{.Agda}).
 <!--zh-->
-**证明** 该陈述是关于 `x`{.Agda} 的命题，所以 `elimProp`{.Agda} 适用。对呈现的 `x`{.Agda}，两边按计算一致，因为 `inner`{.Agda} 是对第二个参数递归定义的，而 `glue₀`{.Agda} 是它对 `glue`{.Agda} 的子句。对粘合的 `x`{.Agda}，两边都是在两个稠密命题上的粘合，归纳假设等同内部各部分。余下的一步交换两个对证明的全称量化的次序 (`Ω₀≡`{.Agda})。
+**证明** 该陈述是关于 `x`{.Agda} 的命题，所以 `elimProp`{.Agda} 适用。对呈现的 `x`{.Agda}，两边按计算一致，因为 `inner`{.Agda} 是对第二个参数递归定义的，而 `glue₀`{.Agda} 是它对 `glue`{.Agda} 的子句。对粘合的 `x`{.Agda}，两边都是在两个不可反驳命题上的粘合，归纳假设等同内部各部分。余下的一步交换两个对证明的全称量化的次序 (`Ω₀≡`{.Agda})。
 <!--ja-->
-**証明** 主張は `x`{.Agda} についての命題なので `elimProp`{.Agda} が使える。提示された `x`{.Agda} では、`inner`{.Agda} が第二引数に関する再帰で定義され、`glue₀`{.Agda} がその `glue`{.Agda} に対する節なので、両辺は計算によって一致する。貼り合わせた `x`{.Agda} では、両辺は二つの稠密命題にわたる貼り合わせであり、帰納法の仮定が内側の各部分を同一視する。残る段は、証明にわたる二つの全称量化の順序の交換である (`Ω₀≡`{.Agda})。
+**証明** 主張は `x`{.Agda} についての命題なので `elimProp`{.Agda} が使える。提示された `x`{.Agda} では、`inner`{.Agda} が第二引数に関する再帰で定義され、`glue₀`{.Agda} がその `glue`{.Agda} に対する節なので、両辺は計算によって一致する。貼り合わせた `x`{.Agda} では、両辺は二つの反論不能な命題にわたる貼り合わせであり、帰納法の仮定が内側の各部分を同一視する。残る段は、証明にわたる二つの全称量化の順序の交換である (`Ω₀≡`{.Agda})。
 <!--/-->
 
 ```agda
@@ -1379,7 +1379,7 @@ The bisimulation of a glued set to `y`{.Agda} is the universal quantification, o
 <!--/-->
 
 ```agda
-  glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+  glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
            → ((p : ⟨ P ⟩) (y : V♯) → ⟨ h p ~ y ⟩♯ → h p ≡ y)
            → (y : V♯) → ⟨ glue P d h ~ y ⟩♯ → glue P d h ≡ y
   glueCase P d h ih y s = sep P d (glue P d h) y λ p → glue-β P d h p ∙ ih p y (s p)
@@ -1417,16 +1417,16 @@ When `y`{.Agda} is also presented, `sett Y iy`{.Agda}, the bisimulation is a pai
 ```
 
 <!--en-->
-The covering `fw`{.Agda} of an element `ix x`{.Agda} is a sheaf existential. The first clause gives, for `x`{.Agda}, the double negation of an existence of a bisimilar index, and the constructor `dense♯`{.Agda} of the sheaf existential turns this density into the existential itself. Each actual index `u`{.Agda} yields the path `ix x ≡ iy (u .fst)`{.Agda} by the induction hypothesis.
+The covering `fw`{.Agda} of an element `ix x`{.Agda} is a sheaf existential. The first clause gives, for `x`{.Agda}, the double negation of an existence of a bisimilar index, and the constructor `irrefutable♯`{.Agda} of the sheaf existential turns this irrefutability into the existential itself. Each actual index `u`{.Agda} yields the path `ix x ≡ iy (u .fst)`{.Agda} by the induction hypothesis.
 <!--zh-->
-元素 `ix x`{.Agda} 的覆盖 `fw`{.Agda} 是层化存在量化。第一个子句对 `x`{.Agda} 给出「存在互模拟的指标」的双重否定，层化存在量化的构造子 `dense♯`{.Agda} 把这一稠密性变成存在量化本身。每个实际的指标 `u`{.Agda} 由归纳假设给出路径 `ix x ≡ iy (u .fst)`{.Agda}。
+元素 `ix x`{.Agda} 的覆盖 `fw`{.Agda} 是层化存在量化。第一个子句对 `x`{.Agda} 给出「存在互模拟的指标」的双重否定，层化存在量化的构造子 `irrefutable♯`{.Agda} 把这一不可反驳性变成存在量化本身。每个实际的指标 `u`{.Agda} 由归纳假设给出路径 `ix x ≡ iy (u .fst)`{.Agda}。
 <!--ja-->
-要素 `ix x`{.Agda} の被覆 `fw`{.Agda} は層化存在量化である。第一の節は `x`{.Agda} に対し、双模倣な添字の存在の二重否定を与え、層化存在量化の構成子 `dense♯`{.Agda} がこの稠密性を存在そのものに変える。実際の添字 `u`{.Agda} はそれぞれ、帰納法の仮定により経路 `ix x ≡ iy (u .fst)`{.Agda} を与える。
+要素 `ix x`{.Agda} の被覆 `fw`{.Agda} は層化存在量化である。第一の節は `x`{.Agda} に対し、双模倣な添字の存在の二重否定を与え、層化存在量化の構成子 `irrefutable♯`{.Agda} がこの反論不能性を存在そのものに変える。実際の添字 `u`{.Agda} はそれぞれ、帰納法の仮定により経路 `ix x ≡ iy (u .fst)`{.Agda} を与える。
 <!--/-->
 
 ```agda
       fw : (x : X) → ∥ fiber iy (ix x) ∥♯[ ℓ ]
-      fw x = dense♯ ∥ Σ[ y ∶ Y ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → a x λ u → k ∣ u ∣₁)
+      fw x = irrefutable♯ ∥ Σ[ y ∶ Y ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → a x λ u → k ∣ u ∣₁)
         (rec₁ squash♯ λ u → ∣ u .fst , sym (ih x (iy (u .fst)) (u .snd)) ∣♯)
 ```
 
@@ -1440,7 +1440,7 @@ The covering `bw`{.Agda} in the other direction is symmetric, using the second c
 
 ```agda
       bw : (y : Y) → ∥ fiber ix (iy y) ∥♯[ ℓ ]
-      bw y = dense♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → b y λ u → k ∣ u ∣₁)
+      bw y = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → b y λ u → k ∣ u ∣₁)
         (rec₁ squash♯ λ u → ∣ u .fst , ih (u .fst) (iy y) (u .snd) ∣♯)
 ```
 
@@ -1453,7 +1453,7 @@ The third case is a presented first set and a glued `y`{.Agda}. The bisimulation
 <!--/-->
 
 ```agda
-    settglue : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+    settglue : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → ⟨ sett X ix ~ h p ⟩♯ → sett X ix ≡ h p)
              → ⟨ sett X ix ~ glue P d h ⟩♯ → sett X ix ≡ glue P d h
     settglue P d h ihy s = sep P d (sett X ix) (glue P d h) λ p → ihy p (s p) ∙ sym (glue-β P d h p)
@@ -1529,16 +1529,16 @@ Let a membership `m`{.Agda} and a refutation `k`{.Agda} of the existence be give
 ```
 
 <!--en-->
-In the other direction the double negation is turned into the sheaf existential. The truncated existence of a bisimilar index is dense, which is the hypothesis, so `dense♯`{.Agda} applies. An actual bisimilar index `u`{.Agda} gives a path to `z`{.Agda} by `~→≡`{.Agda}.
+In the other direction the double negation is turned into the sheaf existential. The truncated existence of a bisimilar index is irrefutable, which is the hypothesis, so `irrefutable♯`{.Agda} applies. An actual bisimilar index `u`{.Agda} gives a path to `z`{.Agda} by `~→≡`{.Agda}.
 <!--zh-->
-反方向则把双重否定变成层化存在量化。互模拟指标的截断存在量化是稠密的，这正是假设，所以 `dense♯`{.Agda} 适用。一个实际的互模拟指标 `u`{.Agda} 由 `~→≡`{.Agda} 给出通往 `z`{.Agda} 的路径。
+反方向则把双重否定变成层化存在量化。互模拟指标的截断存在量化是不可反驳的，这正是假设，所以 `irrefutable♯`{.Agda} 适用。一个实际的互模拟指标 `u`{.Agda} 由 `~→≡`{.Agda} 给出通往 `z`{.Agda} 的路径。
 <!--ja-->
-逆向きには、二重否定を層化存在量化に変える。双模倣な添字の切り詰められた存在は稠密であり、これが仮定なので `dense♯`{.Agda} が使える。実際の双模倣な添字 `u`{.Agda} は、`~→≡`{.Agda} により `z`{.Agda} への経路を与える。
+逆向きには、二重否定を層化存在量化に変える。双模倣な添字の切り詰められた存在は反論不能であり、これが仮定なので `irrefutable♯`{.Agda} が使える。実際の双模倣な添字 `u`{.Agda} は、`~→≡`{.Agda} により `z`{.Agda} への経路を与える。
 <!--/-->
 
 ```agda
     from : (((Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) → ⊥₀) → ⊥₀) → z ∈ᵗ sett X ix
-    from nnu = dense♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯ ∥ₚ (λ k → nnu λ u → k ∣ u ∣₁)
+    from nnu = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯ ∥ₚ (λ k → nnu λ u → k ∣ u ∣₁)
       (rec₁ squash♯ λ u → ∣ u .fst , ~→≡ _ _ (u .snd) ∣♯)
 ```
 
@@ -1576,11 +1576,11 @@ The clauses of the definition are the two cases of `elimProp`{.Agda}.
 ```
 
 <!--en-->
-**Lemma** (`∈-smallNull`{.Agda}) The small copy is itself null. Given proofs of it under every proof of a dense proposition, we transport along the equivalence to membership, use that membership is null, and transport back.
+**Lemma** (`∈-smallNull`{.Agda}) The small copy is itself null. Given proofs of it under every proof of an irrefutable proposition, we transport along the equivalence to membership, use that membership is null, and transport back.
 <!--zh-->
-**引理** (`∈-smallNull`{.Agda}) 这个小副本本身是零化的。给定在稠密命题每个证明之下的副本的证明，我们沿等价传输到成员关系，用成员关系是零化的，再传输回来。
+**引理** (`∈-smallNull`{.Agda}) 这个小副本本身是零化的。给定在不可反驳命题每个证明之下的副本的证明，我们沿等价传输到成员关系，用成员关系是零化的，再传输回来。
 <!--ja-->
-**補題** (`∈-smallNull`{.Agda}) 小さな複製それ自身も零化的である。稠密命題の各証明のもとでの複製の証明が与えられたとき、同値に沿って帰属へ輸送し、帰属が零化的であることを使い、再び輸送して戻す。
+**補題** (`∈-smallNull`{.Agda}) 小さな複製それ自身も零化的である。反論不能な命題の各証明のもとでの複製の証明が与えられたとき、同値に沿って帰属へ輸送し、帰属が零化的であることを使い、再び輸送して戻す。
 <!--/-->
 
 ```agda
@@ -1781,7 +1781,7 @@ For a glued set, membership in the separated set is a universal quantification o
 <!--/-->
 
 ```agda
-    glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → z ∈ᵗ separate₀ (h p) → (z ∈ᵗ h p) × ⟨ φ z ⟩♯)
              → z ∈ᵗ separate₀ (glue P d h) → (z ∈ᵗ glue P d h) × ⟨ φ z ⟩♯
     glueCase P d h ih m = (λ p → ih p (m p) .fst) , φ z .snd P d (λ p → ih p (m p) .snd)
@@ -1823,7 +1823,7 @@ For a glued set, the claim is pointwise: under each proof `p`{.Agda} it is the i
 <!--/-->
 
 ```agda
-    glueCase : (P : hProp ℓ) (d : isDense P) (h : ⟨ P ⟩ → V♯)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → z ∈ᵗ h p → ⟨ φ z ⟩♯ → z ∈ᵗ separate₀ (h p))
              → z ∈ᵗ glue P d h → ⟨ φ z ⟩♯ → z ∈ᵗ separate₀ (glue P d h)
     glueCase P d h ih m q p = ih p (m p) q
@@ -1835,13 +1835,13 @@ For a glued set, the claim is pointwise: under each proof `p`{.Agda} it is the i
 <!--en-->
 ## Recap
 
-The hierarchy `V♯`{.Agda} is the higher inductive type of presented sets, with equality of presentations stated by the sheaf existential, gluing and separation along dense propositions, and set truncation. It is a sheaf (`isSheafV♯`{.Agda}), its membership `_∈_`{.Agda} is a null proposition, and its equality is null (`nullPath`{.Agda}), so that it carries the structure `𝒮ᵥ`{.Agda}. Eliminating into propositions (`elimProp`{.Agda}) and null propositions (`elimNull`{.Agda}) gives extensionality (`extensionality`{.Agda}), the well-foundedness of membership (`foundationV`{.Agda}), recursion (`∈-rec`{.Agda}) and induction (`∈-induction`{.Agda}) along membership, and irreflexivity (`∈-irrefl`{.Agda}). The bisimulation `_~_`{.Agda}, valued in the small truth values, is equivalent to equality (`≡≃~`{.Agda}), so equality is small (`locallySmall`{.Agda}), and membership is small (`∈-small`{.Agda}). Every set is merely presented (`presented`{.Agda}), and separation by a small condition (`separate₀`{.Agda}) has exactly the expected members (`separate₀→`{.Agda}, `separate₀←`{.Agda}). Thus the hierarchy is a sheaf of sets with small equality and small membership, and none of this uses an assumption beyond the universe level.
+The hierarchy `V♯`{.Agda} is the higher inductive type of presented sets, with equality of presentations stated by the sheaf existential, gluing and separation along irrefutable propositions, and set truncation. It is a sheaf (`isSheafV♯`{.Agda}), its membership `_∈_`{.Agda} is a null proposition, and its equality is null (`nullPath`{.Agda}), so that it carries the structure `𝒮ᵥ`{.Agda}. Eliminating into propositions (`elimProp`{.Agda}) and null propositions (`elimNull`{.Agda}) gives extensionality (`extensionality`{.Agda}), the well-foundedness of membership (`foundationV`{.Agda}), recursion (`∈-rec`{.Agda}) and induction (`∈-induction`{.Agda}) along membership, and irreflexivity (`∈-irrefl`{.Agda}). The bisimulation `_~_`{.Agda}, valued in the small truth values, is equivalent to equality (`≡≃~`{.Agda}), so equality is small (`locallySmall`{.Agda}), and membership is small (`∈-small`{.Agda}). Every set is merely presented (`presented`{.Agda}), and separation by a small condition (`separate₀`{.Agda}) has exactly the expected members (`separate₀→`{.Agda}, `separate₀←`{.Agda}). Thus the hierarchy is a sheaf of sets with small equality and small membership, and none of this uses an assumption beyond the universe level.
 <!--zh-->
 ## 小结
 
-层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿稠密命题的粘合与分离，以及集合截断。它是层 (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此层级是一个层，其中集合的相等与成员关系都是小的，这一切除宇宙等级外不用任何假设。
+层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：呈现的相等由层化存在量化陈述，另有沿不可反驳命题的粘合与分离，以及集合截断。它是层 (`isSheafV♯`{.Agda})，其成员关系 `_∈_`{.Agda} 是零化命题，其相等是零化的 (`nullPath`{.Agda})，所以它带有结构 `𝒮ᵥ`{.Agda}。向命题 (`elimProp`{.Agda}) 与零化命题 (`elimNull`{.Agda}) 的消去给出外延性 (`extensionality`{.Agda})、成员关系的良基性 (`foundationV`{.Agda})、沿成员关系的递归 (`∈-rec`{.Agda}) 与归纳 (`∈-induction`{.Agda})，以及非自反性 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以相等是小的 (`locallySmall`{.Agda})，成员关系也是小的 (`∈-small`{.Agda})。每个集合都单纯地呈现 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。因此层级是一个层，其中集合的相等与成员关系都是小的，这一切除宇宙等级外不用任何假设。
 <!--ja-->
 ## まとめ
 
-階層 `V♯`{.Agda} は提示された集合の高階帰納型であり、提示の等しさは層化存在量化で述べられ、稠密命題に沿った貼り合わせと分離、そして集合への切り詰めをもつ。それは層 (`isSheafV♯`{.Agda}) であり、帰属 `_∈_`{.Agda} は零化命題で、等しさは零化的 (`nullPath`{.Agda}) なので、構造 `𝒮ᵥ`{.Agda} をもつ。命題への除去 (`elimProp`{.Agda}) と零化命題への除去 (`elimNull`{.Agda}) が、外延性 (`extensionality`{.Agda})、帰属の整礎性 (`foundationV`{.Agda})、帰属に沿った再帰 (`∈-rec`{.Agda}) と帰納 (`∈-induction`{.Agda})、そして非反射性 (`∈-irrefl`{.Agda}) を与える。小さな真理値に値をとる双模倣 `_~_`{.Agda} は等しさと同値 (`≡≃~`{.Agda}) なので、等しさは小さく (`locallySmall`{.Agda})、帰属も小さい (`∈-small`{.Agda})。すべての集合は単に提示され (`presented`{.Agda})、小さな条件による分離 (`separate₀`{.Agda}) はまさに期待される要素をもつ (`separate₀→`{.Agda}、`separate₀←`{.Agda})。こうして階層は、等しさも帰属も小さい集合の層であり、そのどれもが宇宙レベル以外の仮定を用いない。
+階層 `V♯`{.Agda} は提示された集合の高階帰納型であり、提示の等しさは層化存在量化で述べられ、反論不能な命題に沿った貼り合わせと分離、そして集合への切り詰めをもつ。それは層 (`isSheafV♯`{.Agda}) であり、帰属 `_∈_`{.Agda} は零化命題で、等しさは零化的 (`nullPath`{.Agda}) なので、構造 `𝒮ᵥ`{.Agda} をもつ。命題への除去 (`elimProp`{.Agda}) と零化命題への除去 (`elimNull`{.Agda}) が、外延性 (`extensionality`{.Agda})、帰属の整礎性 (`foundationV`{.Agda})、帰属に沿った再帰 (`∈-rec`{.Agda}) と帰納 (`∈-induction`{.Agda})、そして非反射性 (`∈-irrefl`{.Agda}) を与える。小さな真理値に値をとる双模倣 `_~_`{.Agda} は等しさと同値 (`≡≃~`{.Agda}) なので、等しさは小さく (`locallySmall`{.Agda})、帰属も小さい (`∈-small`{.Agda})。すべての集合は単に提示され (`presented`{.Agda})、小さな条件による分離 (`separate₀`{.Agda}) はまさに期待される要素をもつ (`separate₀→`{.Agda}、`separate₀←`{.Agda})。こうして階層は、等しさも帰属も小さい集合の層であり、そのどれもが宇宙レベル以外の仮定を用いない。
 <!--/-->

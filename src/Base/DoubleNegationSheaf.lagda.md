@@ -16,64 +16,64 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The foundation of this book does not assume excluded middle, so a proposition cannot in general be proved by refuting its negation. Some propositions nevertheless obey this classical rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. This chapter isolates these propositions and the types that behave like them. We define [dense propositions]{.term-ref #dense-proposition} and the [null propositions]{.term-ref #null-proposition} for them, show that they are closed under the logical operations, extend the notion to arbitrary types as sheaves, and construct an existential quantification whose values are again null. Two questions guide the chapter:
+The foundation of this book does not assume excluded middle, so a proposition cannot in general be proved by refuting its negation. Some propositions nevertheless obey this classical rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. This chapter isolates these propositions and the types that behave like them. We define [irrefutable propositions]{.term-ref #irrefutable-proposition} and the [null propositions]{.term-ref #null-proposition} for them, show that they are closed under the logical operations, extend the notion to arbitrary types as sheaves, and construct an existential quantification whose values are again null. Two questions guide the chapter:
 
 - Which propositions admit double-negation elimination without any axiom?
 - The disjunction and existential quantification of the Prelude are propositional truncations. Can they be replaced by operations that stay among those propositions?
 <!--zh-->
-本书的基础不假设排中律，因此一般不能通过反驳一个命题的否定来证明它。然而有些命题出于结构上的原因，无需任何公理就服从这条经典规则：只要它们能从一个无法被反驳的假设推出，它们就成立。本章把这类命题以及行为与之相似的类型分离出来。我们定义[稠密命题]{.term-ref #dense-proposition}以及相对于它们的[零化命题]{.term-ref #null-proposition}，证明它们对逻辑运算封闭，再把这一概念推广到任意类型，即层，最后构造一种取值仍具有这一性质的存在量化。贯穿本章的有两个问题：
+本书的基础不假设排中律，因此一般不能通过反驳一个命题的否定来证明它。然而有些命题出于结构上的原因，无需任何公理就服从这条经典规则：只要它们能从一个无法被反驳的假设推出，它们就成立。本章把这类命题以及行为与之相似的类型分离出来。我们定义[不可反驳命题]{.term-ref #irrefutable-proposition}以及相对于它们的[零化命题]{.term-ref #null-proposition}，证明它们对逻辑运算封闭，再把这一概念推广到任意类型，即层，最后构造一种取值仍具有这一性质的存在量化。贯穿本章的有两个问题：
 
 - 哪些命题无需任何公理就能消去双重否定？
 - 基础词汇中的析取与存在量化都是命题截断。能否用始终停留在这类命题之中的运算来代替它们？
 <!--ja-->
-本書の基礎は排中律を仮定しないので、一般には命題をその否定の反駁によって証明することはできない。それでもある種の命題は、構造上の理由から公理なしでこの古典的規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。本章はこのような命題と、それに似た振る舞いをする型を切り出す。[稠密命題]{.term-ref #dense-proposition}と、それに関する[零化命題]{.term-ref #null-proposition}を定義し、それらが論理演算について閉じていることを示し、この概念を任意の型へ層として拡張し、値がふたたびこの性質をもつ存在量化を構成する。本章を導く問いは二つである。
+本書の基礎は排中律を仮定しないので、一般には命題をその否定の反駁によって証明することはできない。それでもある種の命題は、構造上の理由から公理なしでこの古典的規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。本章はこのような命題と、それに似た振る舞いをする型を切り出す。[反論不能な命題]{.term-ref #irrefutable-proposition}と、それに関する[零化命題]{.term-ref #null-proposition}を定義し、それらが論理演算について閉じていることを示し、この概念を任意の型へ層として拡張し、値がふたたびこの性質をもつ存在量化を構成する。本章を導く問いは二つである。
 
 - どの命題が、公理なしで二重否定を除去できるか。
 - 基礎語彙の選言と存在量化は命題的切り詰めである。これらを、そのような命題の中にとどまる演算で置き換えられるか。
 <!--/-->
 
 <!--en-->
-## [Dense propositions]{.term-intro #dense-proposition}
+## [Irrefutable propositions]{.term-intro #irrefutable-proposition}
 
-**Definition** (`isDense`{.Agda}) We call `P : hProp ℓ`{.Agda} dense when its double negation `¬ ¬ P`{.Agda} holds. A dense proposition need not be provable; it only excludes every refutation. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type `NonEmpty`{.Agda}. The name dense follows the topological reading, in which a dense subset meets every nonempty open set.</aside>.
+**Definition** (`isIrrefutable`{.Agda}) We call `P : hProp ℓ`{.Agda} irrefutable when its double negation `¬ ¬ P`{.Agda} holds. An irrefutable proposition need not be provable; it only excludes every refutation. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type `NonEmpty`{.Agda}. The name irrefutable says that the proposition admits no refutation. Topos theory calls such a proposition ¬¬-dense, after the topological reading in which a dense subset meets every nonempty open set.</aside>.
 <!--zh-->
-## [稠密命题]{.term-intro #dense-proposition}
+## [不可反驳命题]{.term-intro #irrefutable-proposition}
 
-**定义** (`isDense`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是稠密的。稠密命题不一定可证，它只排除了一切反驳。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 `NonEmpty`{.Agda}。「稠密」一名来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
+**定义** (`isIrrefutable`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是不可反驳的。不可反驳命题不一定可证，它只排除了一切反驳。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 `NonEmpty`{.Agda}。「不可反驳」一名说的是这个命题不容许任何反驳。拓扑斯理论称这样的命题为 ¬¬-稠密的，这一名称来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
 <!--ja-->
-## [稠密命題]{.term-intro #dense-proposition}
+## [反論不能な命題]{.term-intro #irrefutable-proposition}
 
-**定義** (`isDense`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は稠密であるという。稠密命題は証明可能とは限らず、あらゆる反駁を排除するだけである。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を `NonEmpty`{.Agda} と呼ぶ。「稠密」という名前は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
+**定義** (`isIrrefutable`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は反論不能であるという。反論不能な命題は証明可能とは限らず、あらゆる反駁を排除するだけである。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を `NonEmpty`{.Agda} と呼ぶ。「反論不能」という名前は、その命題がいかなる反駁も許さないことをいう。トポス理論では、このような命題を ¬¬-稠密という。「稠密」という呼び方は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
 <!--/-->
 
 ```agda
-isDense : ∀ {ℓ} → hProp ℓ → Type ℓ
-isDense P = ⟨ ¬ ¬ P ⟩
+isIrrefutable : ∀ {ℓ} → hProp ℓ → Type ℓ
+isIrrefutable P = ⟨ ¬ ¬ P ⟩
 ```
 
 <!--en-->
 ## [Null propositions]{.term-intro #null-proposition}
 
-Double-negation elimination asks that `¬ ¬ Q`{.Agda} imply `Q`{.Agda}. A closely related requirement mentions only dense hypotheses: `Q`{.Agda} holds whenever it follows from one. The dense hypotheses are taken at a fixed level `ℓ₀`{.Agda}, because the propositions of all levels together do not form a type.
+Double-negation elimination asks that `¬ ¬ Q`{.Agda} imply `Q`{.Agda}. A closely related requirement mentions only irrefutable hypotheses: `Q`{.Agda} holds whenever it follows from one. The irrefutable hypotheses are taken at a fixed level `ℓ₀`{.Agda}, because the propositions of all levels together do not form a type.
 
-**Definition** (`isNull`{.Agda}) Let `ℓ₀`{.Agda} be a level. A proposition `Q`{.Agda} is null for `ℓ₀`{.Agda} when, for every dense `P : hProp ℓ₀`{.Agda}, every function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}. In homotopy type theory this is nullness with respect to the dense propositions: since `Q`{.Agda} is a proposition, the condition says that the constant map from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} is an equivalence.
+**Definition** (`isNull`{.Agda}) Let `ℓ₀`{.Agda} be a level. A proposition `Q`{.Agda} is null for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, every function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}. In homotopy type theory this is nullness with respect to the irrefutable propositions: since `Q`{.Agda} is a proposition, the condition says that the constant map from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} is an equivalence. The name says that irrefutable hypotheses are nullified for `Q`{.Agda}: if `Q`{.Agda} follows from an irrefutable proposition, it holds outright, so such a hypothesis can be erased.
 <!--zh-->
 ## [零化命题]{.term-intro #null-proposition}
 
-双重否定消去要求由 `¬ ¬ Q`{.Agda} 推出 `Q`{.Agda}。一个与之密切相关的要求只涉及稠密假设：只要 `Q`{.Agda} 能从某个稠密假设推出，它就成立。稠密假设取在一个固定等级 `ℓ₀`{.Agda} 上，因为所有等级的命题合在一起并不构成一个类型。
+双重否定消去要求由 `¬ ¬ Q`{.Agda} 推出 `Q`{.Agda}。一个与之密切相关的要求只涉及不可反驳的假设：只要 `Q`{.Agda} 能从某个不可反驳的假设推出，它就成立。不可反驳的假设取在一个固定等级 `ℓ₀`{.Agda} 上，因为所有等级的命题合在一起并不构成一个类型。
 
-**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个稠密的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于稠密命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。
+**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于不可反驳命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。顾名思义，不可反驳的假设对 `Q`{.Agda} 被「零化」了：只要 `Q`{.Agda} 能由不可反驳的命题推出，它就直接成立，那个假设可以抹去。
 <!--ja-->
 ## [零化命題]{.term-intro #null-proposition}
 
-二重否定除去は、`¬ ¬ Q`{.Agda} から `Q`{.Agda} が導かれることを求める。これと密接に関係する要請は、稠密な仮定だけに言及する。すなわち、`Q`{.Agda} は稠密な仮定から導かれさえすれば成り立つ。稠密な仮定は固定したレベル `ℓ₀`{.Agda} でとる。すべてのレベルの命題を合わせたものは型をなさないからである。
+二重否定除去は、`¬ ¬ Q`{.Agda} から `Q`{.Agda} が導かれることを求める。これと密接に関係する要請は、反論不能な仮定だけに言及する。すなわち、`Q`{.Agda} は反論不能な仮定から導かれさえすれば成り立つ。反論不能な仮定は固定したレベル `ℓ₀`{.Agda} でとる。すべてのレベルの命題を合わせたものは型をなさないからである。
 
-**定義** (`isNull`{.Agda}) `ℓ₀`{.Agda} をレベルとする。各稠密な `P : hProp ℓ₀`{.Agda} について、各関数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が `Q`{.Agda} の証明を与えるとき、命題 `Q`{.Agda} は `ℓ₀`{.Agda} に関して零化的であるという。ホモトピー型理論では、これは稠密命題に関する零化性である。`Q`{.Agda} は命題なので、この条件は `⟨ Q ⟩`{.Agda} から `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} への定値写像が同値であることにほかならない。
+**定義** (`isNull`{.Agda}) `ℓ₀`{.Agda} をレベルとする。各反論不能な `P : hProp ℓ₀`{.Agda} について、各関数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が `Q`{.Agda} の証明を与えるとき、命題 `Q`{.Agda} は `ℓ₀`{.Agda} に関して零化的であるという。ホモトピー型理論では、これは反論不能な命題に関する零化性である。`Q`{.Agda} は命題なので、この条件は `⟨ Q ⟩`{.Agda} から `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} への定値写像が同値であることにほかならない。名前のとおり、反論不能な仮定は `Q`{.Agda} に対して「零化」される。`Q`{.Agda} が反論不能な命題から従うなら、`Q`{.Agda} はそのまま成り立つので、その仮定は消してよい。
 <!--/-->
 
 ```agda
 isNull : ∀ {ℓ} (ℓ₀ : Level) → hProp ℓ → Type (ℓ-max ℓ (ℓ-suc ℓ₀))
-isNull ℓ₀ Q = (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩
+isNull ℓ₀ Q = (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩
 ```
 
 <!--en-->
@@ -156,11 +156,11 @@ stable→null : ∀ {ℓ} (ℓ₀ : Level) (Q : hProp ℓ) → (⟨ ¬ ¬ Q ⟩ 
 ```
 
 <!--en-->
-**Proof** Let a stability proof `st`{.Agda}, a dense `P`{.Agda} with density proof `d`{.Agda}, and `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda} be given. By stability it suffices to refute every refutation `nq`{.Agda} of `Q`{.Agda}. Composing `f`{.Agda} with `nq`{.Agda} refutes `P`{.Agda}, which `d`{.Agda} excludes. Thus `Q`{.Agda} holds.
+**Proof** Let a stability proof `st`{.Agda}, an irrefutable `P`{.Agda} with irrefutability proof `d`{.Agda}, and `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda} be given. By stability it suffices to refute every refutation `nq`{.Agda} of `Q`{.Agda}. Composing `f`{.Agda} with `nq`{.Agda} refutes `P`{.Agda}, which `d`{.Agda} excludes. Thus `Q`{.Agda} holds.
 <!--zh-->
-**证明** 给定稳定性证明 `st`{.Agda}、带稠密性证明 `d`{.Agda} 的稠密命题 `P`{.Agda}，以及 `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda}。由稳定性，只需反驳 `Q`{.Agda} 的每个反驳 `nq`{.Agda}。把 `f`{.Agda} 与 `nq`{.Agda} 复合便反驳了 `P`{.Agda}，而这被 `d`{.Agda} 排除。因此 `Q`{.Agda} 成立。
+**证明** 给定稳定性证明 `st`{.Agda}、带不可反驳性证明 `d`{.Agda} 的不可反驳命题 `P`{.Agda}，以及 `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda}。由稳定性，只需反驳 `Q`{.Agda} 的每个反驳 `nq`{.Agda}。把 `f`{.Agda} 与 `nq`{.Agda} 复合便反驳了 `P`{.Agda}，而这被 `d`{.Agda} 排除。因此 `Q`{.Agda} 成立。
 <!--ja-->
-**証明** 安定性の証明 `st`{.Agda}、稠密性の証明 `d`{.Agda} をもつ稠密な `P`{.Agda}、そして `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が与えられたとする。安定性より、`Q`{.Agda} の各反駁 `nq`{.Agda} を反駁すればよい。`f`{.Agda} と `nq`{.Agda} を合成すると `P`{.Agda} の反駁が得られるが、これは `d`{.Agda} によって排除される。したがって `Q`{.Agda} が成り立つ。
+**証明** 安定性の証明 `st`{.Agda}、反論不能性の証明 `d`{.Agda} をもつ反論不能な `P`{.Agda}、そして `f : ⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が与えられたとする。安定性より、`Q`{.Agda} の各反駁 `nq`{.Agda} を反駁すればよい。`f`{.Agda} と `nq`{.Agda} を合成すると `P`{.Agda} の反駁が得られるが、これは `d`{.Agda} によって排除される。したがって `Q`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
@@ -168,15 +168,15 @@ stable→null ℓ₀ Q st P d f = st λ nq → d λ p → nq (f p)
 ```
 
 <!--en-->
-Null propositions are closed under the logical operations whose evidence is a function or a pair. In each case a function from a dense `⟨ P ⟩`{.Agda} into the compound proposition is taken apart into functions into its components, and the nullness of the components is applied to those.
+Null propositions are closed under the logical operations whose evidence is a function or a pair. In each case a function from an irrefutable `⟨ P ⟩`{.Agda} into the compound proposition is taken apart into functions into its components, and the nullness of the components is applied to those.
 
 **Lemma** (`nullΠ`{.Agda}) A universal quantification of null propositions is null. For each `a`{.Agda}, the function `λ p → f p a`{.Agda} supplies the hypothesis that the nullness of `Q a`{.Agda} needs.
 <!--zh-->
-零化命题对那些以函数或序对为证据的逻辑运算封闭。每种情形中，从稠密的 `⟨ P ⟩`{.Agda} 到复合命题的函数被拆成到各组成部分的函数，再对这些函数使用各部分的零化性。
+零化命题对那些以函数或序对为证据的逻辑运算封闭。每种情形中，从不可反驳的 `⟨ P ⟩`{.Agda} 到复合命题的函数被拆成到各组成部分的函数，再对这些函数使用各部分的零化性。
 
 **引理** (`nullΠ`{.Agda}) 零化命题的全称量化是零化命题。对每个 `a`{.Agda}，函数 `λ p → f p a`{.Agda} 提供 `Q a`{.Agda} 的零化性所需的假设。
 <!--ja-->
-零化命題は、証拠が関数または対であるような論理演算について閉じている。どの場合も、稠密な `⟨ P ⟩`{.Agda} から複合命題への関数を各成分への関数に分解し、成分の零化性をそれらに適用する。
+零化命題は、証拠が関数または対であるような論理演算について閉じている。どの場合も、反論不能な `⟨ P ⟩`{.Agda} から複合命題への関数を各成分への関数に分解し、成分の零化性をそれらに適用する。
 
 **補題** (`nullΠ`{.Agda}) 零化命題の全称量化は零化命題である。各 `a`{.Agda} について、関数 `λ p → f p a`{.Agda} が `Q a`{.Agda} の零化性に必要な仮定を与える。
 <!--/-->
@@ -202,11 +202,11 @@ null∧ ℓ₀ Q R nQ nR P d f = nQ P d (λ p → f p .fst) , nR P d (λ p → f
 ```
 
 <!--en-->
-**Lemma** (`null⇒`{.Agda}) An implication is null as soon as its conclusion is; the premise may be arbitrary. Given a proof `q`{.Agda} of the premise, the function `λ p → f p q`{.Agda} leads from the dense hypothesis to the conclusion.
+**Lemma** (`null⇒`{.Agda}) An implication is null as soon as its conclusion is; the premise may be arbitrary. Given a proof `q`{.Agda} of the premise, the function `λ p → f p q`{.Agda} leads from the irrefutable hypothesis to the conclusion.
 <!--zh-->
-**引理** (`null⇒`{.Agda}) 只要结论是零化命题，蕴涵就是零化命题；前提可以任意。给定前提的证明 `q`{.Agda}，函数 `λ p → f p q`{.Agda} 便从稠密假设通向结论。
+**引理** (`null⇒`{.Agda}) 只要结论是零化命题，蕴涵就是零化命题；前提可以任意。给定前提的证明 `q`{.Agda}，函数 `λ p → f p q`{.Agda} 便从不可反驳的假设通向结论。
 <!--ja-->
-**補題** (`null⇒`{.Agda}) 含意は、結論が零化命題であれば零化命題である。前提は任意でよい。前提の証明 `q`{.Agda} が与えられれば、関数 `λ p → f p q`{.Agda} が稠密な仮定から結論へ導く。
+**補題** (`null⇒`{.Agda}) 含意は、結論が零化命題であれば零化命題である。前提は任意でよい。前提の証明 `q`{.Agda} が与えられれば、関数 `λ p → f p q`{.Agda} が反論不能な仮定から結論へ導く。
 <!--/-->
 
 ```agda
@@ -219,17 +219,17 @@ null⇒ ℓ₀ Q R nR P d f q = nR P d λ p → f p q
 **Construction** (`null⊤`{.Agda} `null⊥`{.Agda})
 
 - `null⊤`{.Agda} Truth is null, trivially.
-- `null⊥`{.Agda} Falsity is null: a function from `⟨ P ⟩`{.Agda} into the empty type refutes `P`{.Agda}, which density excludes.
+- `null⊥`{.Agda} Falsity is null: a function from `⟨ P ⟩`{.Agda} into the empty type refutes `P`{.Agda}, which irrefutability excludes.
 <!--zh-->
 **构造** (`null⊤`{.Agda} `null⊥`{.Agda})
 
 - `null⊤`{.Agda} 真平凡地是零化命题。
-- `null⊥`{.Agda} 假是零化命题：从 `⟨ P ⟩`{.Agda} 到空类型的函数反驳了 `P`{.Agda}，而稠密性排除了这一点。
+- `null⊥`{.Agda} 假是零化命题：从 `⟨ P ⟩`{.Agda} 到空类型的函数反驳了 `P`{.Agda}，而不可反驳性排除了这一点。
 <!--ja-->
 **構成** (`null⊤`{.Agda} `null⊥`{.Agda})
 
 - `null⊤`{.Agda} 真は自明に零化命題である。
-- `null⊥`{.Agda} 偽は零化命題である。`⟨ P ⟩`{.Agda} から空型への関数は `P`{.Agda} を反駁するが、稠密性がそれを排除する。
+- `null⊥`{.Agda} 偽は零化命題である。`⟨ P ⟩`{.Agda} から空型への関数は `P`{.Agda} を反駁するが、反論不能性がそれを排除する。
 <!--/-->
 
 ```agda
@@ -241,11 +241,11 @@ null⊥ ℓ₀ P d f = ⊥₀-rec (d λ p → ⊥*-rec (f p))
 ```
 
 <!--en-->
-**Lemma** (`null¬`{.Agda}) Every negation is null, whether or not the negated proposition is. Given a proof `q`{.Agda}, the function `λ p → f p q`{.Agda} refutes `P`{.Agda}, which density excludes.
+**Lemma** (`null¬`{.Agda}) Every negation is null, whether or not the negated proposition is. Given a proof `q`{.Agda}, the function `λ p → f p q`{.Agda} refutes `P`{.Agda}, which irrefutability excludes.
 <!--zh-->
-**引理** (`null¬`{.Agda}) 每个否定都是零化命题，无论被否定的命题是否如此。给定证明 `q`{.Agda}，函数 `λ p → f p q`{.Agda} 反驳了 `P`{.Agda}，而稠密性排除了这一点。
+**引理** (`null¬`{.Agda}) 每个否定都是零化命题，无论被否定的命题是否如此。给定证明 `q`{.Agda}，函数 `λ p → f p q`{.Agda} 反驳了 `P`{.Agda}，而不可反驳性排除了这一点。
 <!--ja-->
-**補題** (`null¬`{.Agda}) 否定された命題がどうであれ、すべての否定は零化命題である。証明 `q`{.Agda} が与えられれば、関数 `λ p → f p q`{.Agda} は `P`{.Agda} を反駁するが、稠密性がそれを排除する。
+**補題** (`null¬`{.Agda}) 否定された命題がどうであれ、すべての否定は零化命題である。証明 `q`{.Agda} が与えられれば、関数 `λ p → f p q`{.Agda} は `P`{.Agda} を反駁するが、反論不能性がそれを排除する。
 <!--/-->
 
 ```agda
@@ -264,7 +264,7 @@ The table collects the closure results. The last row is the subject of the secon
 | `∥ ⟨ Q ⟩ ⊎ ⟨ R ⟩ ∥ₚ`{.Agda}, `∃[ x ∶ A ] Q x`{.Agda} | not in general |
 : Evidence given by a function or a pair keeps nullness; truncated disjunction and existence do not
 
-A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} is dense, so if it were null it would follow from itself and decide `Q`{.Agda}.
+A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} is irrefutable, so if it were null it would follow from itself and decide `Q`{.Agda}.
 <!--zh-->
 下表汇总这些封闭性结果。最后一行正是开篇第二个问题所关心的。
 
@@ -276,7 +276,7 @@ A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q
 | `∥ ⟨ Q ⟩ ⊎ ⟨ R ⟩ ∥ₚ`{.Agda}、`∃[ x ∶ A ] Q x`{.Agda} | 一般不是 |
 : 以函数或序对为证据的运算保持零化性；截断的析取与存在则不然
 
-即使各部分都是零化命题，截断的析取也可能不是零化命题：`∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} 是稠密的，若它是零化命题，它就能从自身推出，从而判定 `Q`{.Agda}。
+即使各部分都是零化命题，截断的析取也可能不是零化命题：`∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} 是不可反驳的，若它是零化命题，它就能从自身推出，从而判定 `Q`{.Agda}。
 <!--ja-->
 次の表は閉性の結果をまとめたものである。最後の行が冒頭の第二の問いの対象である。
 
@@ -288,15 +288,15 @@ A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q
 | `∥ ⟨ Q ⟩ ⊎ ⟨ R ⟩ ∥ₚ`{.Agda}、`∃[ x ∶ A ] Q x`{.Agda} | 一般には零化命題でない |
 : 関数または対を証拠とする演算は零化性を保つが、切り詰めた選言と存在は保たない
 
-成分が零化命題でも、切り詰めた選言は零化命題とは限らない。`∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} は稠密なので、これが零化命題なら自分自身から導かれ、`Q`{.Agda} を判定してしまう。
+成分が零化命題でも、切り詰めた選言は零化命題とは限らない。`∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥ₚ`{.Agda} は反論不能なので、これが零化命題なら自分自身から導かれ、`Q`{.Agda} を判定してしまう。
 <!--/-->
 
 <!--en-->
-Null propositions can themselves be glued along a dense proposition. A family of null propositions indexed by a dense `⟨ P ⟩`{.Agda} has a single null proposition that agrees with each member, and two null propositions that agree under such a hypothesis are equal. The following module fixes the two levels.
+Null propositions can themselves be glued along an irrefutable proposition. A family of null propositions indexed by an irrefutable `⟨ P ⟩`{.Agda} has a single null proposition that agrees with each member, and two null propositions that agree under such a hypothesis are equal. The following module fixes the two levels.
 <!--zh-->
-零化命题本身也可以沿稠密命题粘合。以稠密的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个等级。
+零化命题本身也可以沿不可反驳命题粘合。以不可反驳的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个等级。
 <!--ja-->
-零化命題そのものも、稠密命題に沿って貼り合わせられる。稠密な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。次のモジュールは二つのレベルを固定する。
+零化命題そのものも、反論不能な命題に沿って貼り合わせられる。反論不能な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。次のモジュールは二つのレベルを固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -308,15 +308,15 @@ module _ {ℓ₀ ℓ : Level} where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`glueHProp♯`{.Agda}) Given a dense `P`{.Agda} and a family `h`{.Agda} of null propositions over `⟨ P ⟩`{.Agda}, the glued proposition is the universal quantification over `⟨ P ⟩`{.Agda}, which is null by `nullΠ`{.Agda}.
+**Construction** (`glueHProp♯`{.Agda}) Given an irrefutable `P`{.Agda} and a family `h`{.Agda} of null propositions over `⟨ P ⟩`{.Agda}, the glued proposition is the universal quantification over `⟨ P ⟩`{.Agda}, which is null by `nullΠ`{.Agda}.
 <!--zh-->
-**构造** (`glueHProp♯`{.Agda}) 给定稠密的 `P`{.Agda} 和 `⟨ P ⟩`{.Agda} 上的零化命题族 `h`{.Agda}，粘合所得的命题是对 `⟨ P ⟩`{.Agda} 的全称量化，由 `nullΠ`{.Agda} 知它是零化命题。
+**构造** (`glueHProp♯`{.Agda}) 给定不可反驳的 `P`{.Agda} 和 `⟨ P ⟩`{.Agda} 上的零化命题族 `h`{.Agda}，粘合所得的命题是对 `⟨ P ⟩`{.Agda} 的全称量化，由 `nullΠ`{.Agda} 知它是零化命题。
 <!--ja-->
-**構成** (`glueHProp♯`{.Agda}) 稠密な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の零化命題の族 `h`{.Agda} が与えられたとき、貼り合わせた命題は `⟨ P ⟩`{.Agda} についての全称量化であり、`nullΠ`{.Agda} によって零化命題である。
+**構成** (`glueHProp♯`{.Agda}) 反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の零化命題の族 `h`{.Agda} が与えられたとき、貼り合わせた命題は `⟨ P ⟩`{.Agda} についての全称量化であり、`nullΠ`{.Agda} によって零化命題である。
 <!--/-->
 
 ```agda
-  glueHProp♯ : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → hProp♯ ℓ₀ ℓ) → hProp♯ ℓ₀ ℓ
+  glueHProp♯ : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → hProp♯ ℓ₀ ℓ) → hProp♯ ℓ₀ ℓ
   glueHProp♯ P d h = (∀[ p ∶ ⟨ P ⟩ ] h p .fst) , nullΠ ℓ₀ (λ p → h p .fst) (λ p → h p .snd)
 ```
 
@@ -329,22 +329,22 @@ module _ {ℓ₀ ℓ : Level} where
 <!--/-->
 
 ```agda
-  glueHProp♯-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → hProp♯ ℓ₀ ℓ) (p : ⟨ P ⟩)
+  glueHProp♯-β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → hProp♯ ℓ₀ ℓ) (p : ⟨ P ⟩)
                → glueHProp♯ P d h ≡ h p
   glueHProp♯-β P d h p = hProp♯≡ {ℓ₀} {ℓ} (equivFun e) (invEq e)
     where e = Π-contractDom (inhProp→isContr p ⟨ P ⟩isProp)
 ```
 
 <!--en-->
-**Lemma** (`sepHProp♯`{.Agda}) Two null propositions that are equal under a dense hypothesis are equal. Each implication is proved under the hypothesis by transporting along the given path, and the nullness of its target removes the hypothesis.
+**Lemma** (`sepHProp♯`{.Agda}) Two null propositions that are equal under an irrefutable hypothesis are equal. Each implication is proved under the hypothesis by transporting along the given path, and the nullness of its target removes the hypothesis.
 <!--zh-->
-**引理** (`sepHProp♯`{.Agda}) 在一个稠密假设下相等的两个零化命题相等。每个方向的蕴涵都先在该假设下沿给定路径搬运得到，再由目标的零化性去掉这个假设。
+**引理** (`sepHProp♯`{.Agda}) 在一个不可反驳的假设下相等的两个零化命题相等。每个方向的蕴涵都先在该假设下沿给定路径搬运得到，再由目标的零化性去掉这个假设。
 <!--ja-->
-**補題** (`sepHProp♯`{.Agda}) 稠密な仮定のもとで等しい二つの零化命題は等しい。それぞれの向きの含意は、まず仮定のもとで与えられたパスに沿って輸送して得られ、終域の零化性がその仮定を取り除く。
+**補題** (`sepHProp♯`{.Agda}) 反論不能な仮定のもとで等しい二つの零化命題は等しい。それぞれの向きの含意は、まず仮定のもとで与えられたパスに沿って輸送して得られ、終域の零化性がその仮定を取り除く。
 <!--/-->
 
 ```agda
-  sepHProp♯ : (P : hProp ℓ₀) → isDense P → (A B : hProp♯ ℓ₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
+  sepHProp♯ : (P : hProp ℓ₀) → isIrrefutable P → (A B : hProp♯ ℓ₀ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
   sepHProp♯ P d A B k = hProp♯≡ {ℓ₀} {ℓ}
     (λ a → B .snd P d λ p → subst ⟨_⟩♯ (k p) a)
     (λ b → A .snd P d λ p → subst ⟨_⟩♯ (sym (k p)) b)
@@ -356,28 +356,28 @@ module _ {ℓ₀ ℓ : Level} where
 <!--en-->
 ## Sheaves
 
-Gluing and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by a dense proposition is constant at exactly one element.
+Gluing and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by an irrefutable proposition is constant at exactly one element.
 
-**Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when, for every dense `P : hProp ℓ₀`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence. In topos theory these are the sheaves for the double-negation topology.
+**Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence. In topos theory these are the sheaves for the double-negation topology.
 <!--zh-->
 ## 层
 
-粘合与分离对每个类型都有意义，而不只是对命题。当以稠密命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
+粘合与分离对每个类型都有意义，而不只是对命题。当以不可反驳命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
 
-**定义** (`isSheaf`{.Agda}) 若对每个稠密的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的层。
+**定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的层。
 <!--ja-->
 ## 層
 
-貼り合わせと分離は、命題に限らずすべての型について意味をもつ。稠密命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
+貼り合わせと分離は、命題に限らずすべての型について意味をもつ。反論不能な命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
 
-**定義** (`isSheaf`{.Agda}) 各稠密な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する[層]{.term-intro #sheaf}と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
+**定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する[層]{.term-intro #sheaf}と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Equiv using ( isEquiv )
 
 isSheaf : ∀ {ℓ} (ℓ₀ : Level) → Type ℓ → Type (ℓ-max ℓ (ℓ-suc ℓ₀))
-isSheaf ℓ₀ Y = (P : hProp ℓ₀) → isDense P → isEquiv (λ (y : Y) (_ : ⟨ P ⟩) → y)
+isSheaf ℓ₀ Y = (P : hProp ℓ₀) → isIrrefutable P → isEquiv (λ (y : Y) (_ : ⟨ P ⟩) → y)
 ```
 
 <!--en-->
@@ -412,17 +412,17 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`glueSheaf`{.Agda}) A family over a dense `⟨ P ⟩`{.Agda} is glued by the inverse of the constant map.
+**Construction** (`glueSheaf`{.Agda}) A family over an irrefutable `⟨ P ⟩`{.Agda} is glued by the inverse of the constant map.
 <!--zh-->
-**构造** (`glueSheaf`{.Agda}) 稠密的 `⟨ P ⟩`{.Agda} 上的族用常值映射的逆粘合起来。
+**构造** (`glueSheaf`{.Agda}) 不可反驳的 `⟨ P ⟩`{.Agda} 上的族用常值映射的逆粘合起来。
 <!--ja-->
-**構成** (`glueSheaf`{.Agda}) 稠密な `⟨ P ⟩`{.Agda} 上の族は、定値写像の逆によって貼り合わされる。
+**構成** (`glueSheaf`{.Agda}) 反論不能な `⟨ P ⟩`{.Agda} 上の族は、定値写像の逆によって貼り合わされる。
 <!--/-->
 
 ```agda
   open import Cubical.Foundations.Equiv using ( invIsEq )
 
-  glueSheaf : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Y) → Y
+  glueSheaf : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Y) → Y
   glueSheaf P d = invIsEq (s P d)
 ```
 
@@ -438,23 +438,23 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
   open import Cubical.Foundations.Prelude using ( funExt⁻ )
   open import Cubical.Foundations.Equiv using ( secIsEq )
 
-  glueSheaf-β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩)
+  glueSheaf-β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩)
               → glueSheaf P d h ≡ h p
   glueSheaf-β P d h p = funExt⁻ (secIsEq (s P d) h) p
 ```
 
 <!--en-->
-**Lemma** (`sepSheaf`{.Agda}) Two elements that are equal under a dense hypothesis are equal. The hypothesis says that the two constant families agree, and an equivalence is an embedding, so the constant map is injective.
+**Lemma** (`sepSheaf`{.Agda}) Two elements that are equal under an irrefutable hypothesis are equal. The hypothesis says that the two constant families agree, and an equivalence is an embedding, so the constant map is injective.
 <!--zh-->
-**引理** (`sepSheaf`{.Agda}) 在稠密假设下相等的两个元素相等。该假设说的是两个常值族一致，而等价是嵌入，所以常值映射是单射。
+**引理** (`sepSheaf`{.Agda}) 在不可反驳的假设下相等的两个元素相等。该假设说的是两个常值族一致，而等价是嵌入，所以常值映射是单射。
 <!--ja-->
-**補題** (`sepSheaf`{.Agda}) 稠密な仮定のもとで等しい二つの元は等しい。仮定は二つの定値族が一致することを述べており、同値は埋め込みなので、定値写像は単射である。
+**補題** (`sepSheaf`{.Agda}) 反論不能な仮定のもとで等しい二つの元は等しい。仮定は二つの定値族が一致することを述べており、同値は埋め込みなので、定値写像は単射である。
 <!--/-->
 
 ```agda
   open import Cubical.Functions.Embedding using ( isEquiv→isEmbedding; isEmbedding→Inj )
 
-  sepSheaf : (P : hProp ℓ₀) → isDense P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sepSheaf : (P : hProp ℓ₀) → isIrrefutable P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b
   sepSheaf P d a b k = isEmbedding→Inj (isEquiv→isEmbedding (s P d)) a b (funExt k)
 ```
 
@@ -462,27 +462,27 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 </details>
 
 <!--en-->
-**Lemma** (`isSheafFrom`{.Agda}) Conversely, a type is a sheaf as soon as it has a gluing operation `g`{.Agda} with the two laws above: the glued element agrees with the family at every proof, which is `β`{.Agda}, and elements equal under a dense hypothesis are equal, which is `sp`{.Agda}.
+**Lemma** (`isSheafFrom`{.Agda}) Conversely, a type is a sheaf as soon as it has a gluing operation `g`{.Agda} with the two laws above: the glued element agrees with the family at every proof, which is `β`{.Agda}, and elements equal under an irrefutable hypothesis are equal, which is `sp`{.Agda}.
 <!--zh-->
-**引理** (`isSheafFrom`{.Agda}) 反过来，只要一个类型带有满足上面两条规律的粘合运算 `g`{.Agda}，它就是层：粘合所得的元素在每个证明处与族一致，即 `β`{.Agda}；在稠密假设下相等的元素相等，即 `sp`{.Agda}。
+**引理** (`isSheafFrom`{.Agda}) 反过来，只要一个类型带有满足上面两条规律的粘合运算 `g`{.Agda}，它就是层：粘合所得的元素在每个证明处与族一致，即 `β`{.Agda}；在不可反驳的假设下相等的元素相等，即 `sp`{.Agda}。
 <!--ja-->
-**補題** (`isSheafFrom`{.Agda}) 逆に、型が上の二つの法則を満たす貼り合わせの演算 `g`{.Agda} を持てば、それは層である。貼り合わせた元が各証明で族と一致するという法則が `β`{.Agda} であり、稠密な仮定のもとで等しい元が等しいという法則が `sp`{.Agda} である。
+**補題** (`isSheafFrom`{.Agda}) 逆に、型が上の二つの法則を満たす貼り合わせの演算 `g`{.Agda} を持てば、それは層である。貼り合わせた元が各証明で族と一致するという法則が `β`{.Agda} であり、反論不能な仮定のもとで等しい元が等しいという法則が `sp`{.Agda} である。
 <!--/-->
 
 ```agda
 isSheafFrom : ∀ {ℓ ℓ₀} {Y : Type ℓ}
-            → (g : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Y) → Y)
-            → ((P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩) → g P d h ≡ h p)
-            → ((P : hProp ℓ₀) → isDense P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b)
+            → (g : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Y) → Y)
+            → ((P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Y) (p : ⟨ P ⟩) → g P d h ≡ h p)
+            → ((P : hProp ℓ₀) → isIrrefutable P → (a b : Y) → (⟨ P ⟩ → a ≡ b) → a ≡ b)
             → isSheaf ℓ₀ Y
 ```
 
 <!--en-->
-**Proof** Let a dense `P`{.Agda} be given. Then `g P d`{.Agda} inverts the constant map. One composite is `β`{.Agda} read pointwise. The other is `sp`{.Agda}, because `g P d (λ _ → y)`{.Agda} agrees with `y`{.Agda} under every proof of `P`{.Agda}.
+**Proof** Let an irrefutable `P`{.Agda} be given. Then `g P d`{.Agda} inverts the constant map. One composite is `β`{.Agda} read pointwise. The other is `sp`{.Agda}, because `g P d (λ _ → y)`{.Agda} agrees with `y`{.Agda} under every proof of `P`{.Agda}.
 <!--zh-->
-**证明** 给定稠密的 `P`{.Agda}。这时 `g P d`{.Agda} 是常值映射的逆。一个复合逐点由 `β`{.Agda} 给出；另一个由 `sp`{.Agda} 给出，因为 `g P d (λ _ → y)`{.Agda} 在 `P`{.Agda} 的每个证明下都与 `y`{.Agda} 一致。
+**证明** 给定不可反驳的 `P`{.Agda}。这时 `g P d`{.Agda} 是常值映射的逆。一个复合逐点由 `β`{.Agda} 给出；另一个由 `sp`{.Agda} 给出，因为 `g P d (λ _ → y)`{.Agda} 在 `P`{.Agda} 的每个证明下都与 `y`{.Agda} 一致。
 <!--ja-->
-**証明** 稠密な `P`{.Agda} が与えられたとする。このとき `g P d`{.Agda} は定値写像の逆になる。一方の合成は `β`{.Agda} を各点で読んだものである。もう一方は `sp`{.Agda} による。`g P d (λ _ → y)`{.Agda} は `P`{.Agda} のどの証明のもとでも `y`{.Agda} と一致するからである。
+**証明** 反論不能な `P`{.Agda} が与えられたとする。このとき `g P d`{.Agda} は定値写像の逆になる。一方の合成は `β`{.Agda} を各点で読んだものである。もう一方は `sp`{.Agda} による。`g P d (λ _ → y)`{.Agda} は `P`{.Agda} のどの証明のもとでも `y`{.Agda} と一致するからである。
 <!--/-->
 
 ```agda
@@ -518,11 +518,11 @@ isSheafΠ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {A : Type ℓ'} {B : A → Type ℓ}
 ```
 
 <!--en-->
-**Proof** Let a dense `P`{.Agda} be given. The constant map on `(a : A) → B a`{.Agda} is the composite of two equivalences. First, applying the constant map of each fibre pointwise is an equivalence by `equivΠCod`{.Agda}; it produces a function of type `(a : A) → ⟨ P ⟩ → B a`{.Agda}. Second, swapping the two arguments is an isomorphism, whose two composites are the identity by definition.
+**Proof** Let an irrefutable `P`{.Agda} be given. The constant map on `(a : A) → B a`{.Agda} is the composite of two equivalences. First, applying the constant map of each fibre pointwise is an equivalence by `equivΠCod`{.Agda}; it produces a function of type `(a : A) → ⟨ P ⟩ → B a`{.Agda}. Second, swapping the two arguments is an isomorphism, whose two composites are the identity by definition.
 <!--zh-->
-**证明** 给定稠密的 `P`{.Agda}。`(a : A) → B a`{.Agda} 上的常值映射是两个等价的复合。第一步，逐点作用各纤维上的常值映射，由 `equivΠCod`{.Agda} 知这是等价，得到类型为 `(a : A) → ⟨ P ⟩ → B a`{.Agda} 的函数。第二步，交换两个参数是同构，它的两个复合按定义就是恒等。
+**证明** 给定不可反驳的 `P`{.Agda}。`(a : A) → B a`{.Agda} 上的常值映射是两个等价的复合。第一步，逐点作用各纤维上的常值映射，由 `equivΠCod`{.Agda} 知这是等价，得到类型为 `(a : A) → ⟨ P ⟩ → B a`{.Agda} 的函数。第二步，交换两个参数是同构，它的两个复合按定义就是恒等。
 <!--ja-->
-**証明** 稠密な `P`{.Agda} が与えられたとする。`(a : A) → B a`{.Agda} 上の定値写像は二つの同値の合成である。第一に、各ファイバーの定値写像を各点で適用することは、`equivΠCod`{.Agda} により同値であり、型 `(a : A) → ⟨ P ⟩ → B a`{.Agda} の関数を与える。第二に、二つの引数の入れ替えは同型であり、その二つの合成は定義上恒等である。
+**証明** 反論不能な `P`{.Agda} が与えられたとする。`(a : A) → B a`{.Agda} 上の定値写像は二つの同値の合成である。第一に、各ファイバーの定値写像を各点で適用することは、`equivΠCod`{.Agda} により同値であり、型 `(a : A) → ⟨ P ⟩ → B a`{.Agda} の関数を与える。第二に、二つの引数の入れ替えは同型であり、その二つの合成は定義上恒等である。
 <!--/-->
 
 ```agda
@@ -580,17 +580,17 @@ isSheafΣnull : ∀ {ℓx ℓp ℓ₀} {X : Type ℓx} → isSheaf ℓ₀ X → 
 ```
 
 <!--en-->
-**Proof** Apply `isSheafFrom`{.Agda}. The gluing `g`{.Agda} glues the first components in `X`{.Agda}. The glued element satisfies the predicate, because the predicate is null and, by `glueSheaf-β`{.Agda}, holds under every proof of the dense hypothesis.
+**Proof** Apply `isSheafFrom`{.Agda}. The gluing `g`{.Agda} glues the first components in `X`{.Agda}. The glued element satisfies the predicate, because the predicate is null and, by `glueSheaf-β`{.Agda}, holds under every proof of the irrefutable hypothesis.
 <!--zh-->
-**证明** 使用 `isSheafFrom`{.Agda}。粘合运算 `g`{.Agda} 在 `X`{.Agda} 中粘合第一分量。粘合所得的元素满足该谓词，因为谓词是零化命题，而由 `glueSheaf-β`{.Agda}，它在稠密假设的每个证明下都成立。
+**证明** 使用 `isSheafFrom`{.Agda}。粘合运算 `g`{.Agda} 在 `X`{.Agda} 中粘合第一分量。粘合所得的元素满足该谓词，因为谓词是零化命题，而由 `glueSheaf-β`{.Agda}，它在不可反驳的假设的每个证明下都成立。
 <!--ja-->
-**証明** `isSheafFrom`{.Agda} を用いる。貼り合わせの演算 `g`{.Agda} は第一成分を `X`{.Agda} で貼り合わせる。貼り合わせた元が述語を満たすのは、述語が零化命題であり、`glueSheaf-β`{.Agda} によって稠密な仮定のどの証明のもとでも成り立つからである。
+**証明** `isSheafFrom`{.Agda} を用いる。貼り合わせの演算 `g`{.Agda} は第一成分を `X`{.Agda} で貼り合わせる。貼り合わせた元が述語を満たすのは、述語が零化命題であり、`glueSheaf-β`{.Agda} によって反論不能な仮定のどの証明のもとでも成り立つからである。
 <!--/-->
 
 ```agda
 isSheafΣnull {ℓ₀ = ℓ₀} {X = X} sX Q nQ = isSheafFrom g β sp
   where
-  g : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
+  g : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) → Σ[ x ∶ X ] ⟨ Q x ⟩
   g P d h = glueSheaf sX P d (λ p → h p .fst)
           , nQ _ P d λ p → subst (λ w → ⟨ Q w ⟩) (sym (glueSheaf-β sX P d (λ p → h p .fst) p)) (h p .snd)
 ```
@@ -604,66 +604,66 @@ The second components lie in propositions, so `Σ≡Prop`{.Agda} reduces both la
 <!--/-->
 
 ```agda
-  β : (P : hProp ℓ₀) (d : isDense P) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Σ[ x ∶ X ] ⟨ Q x ⟩) (p : ⟨ P ⟩) → g P d h ≡ h p
   β P d h p = Σ≡Prop (λ x → Q x .snd) (glueSheaf-β sX P d (λ p → h p .fst) p)
-  sp : (P : hProp ℓ₀) → isDense P → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp : (P : hProp ℓ₀) → isIrrefutable P → (a b : Σ[ x ∶ X ] ⟨ Q x ⟩) → (⟨ P ⟩ → a ≡ b) → a ≡ b
   sp P d a b k = Σ≡Prop (λ x → Q x .snd) (sepSheaf sX P d (a .fst) (b .fst) λ p → cong (λ u → u .fst) (k p))
 ```
 
 <!--en-->
 ## The [sheaf existential]{.term-intro #sheaf-existential}
 
-The table above shows that the truncated existential `∥ X ∥₁`{.Agda} need not be null. We enlarge it by one constructor that glues along dense propositions, so that the result is null by construction.
+The table above shows that the truncated existential `∥ X ∥₁`{.Agda} need not be null. We enlarge it by one constructor that glues along irrefutable propositions, so that the result is null by construction.
 
 **Definition** (`∥_∥♯[_]`{.Agda}) The sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda} of a type `X`{.Agda} is the higher inductive type with three constructors:
 
 - `∣_∣♯`{.Agda} makes an element of `X`{.Agda} a witness;
 - `squash♯`{.Agda} makes any two elements equal, so the type is a proposition;
-- `dense♯`{.Agda} produces an element from a function out of a dense `⟨ P ⟩`{.Agda} with `P : hProp ℓ₀`{.Agda}.
+- `irrefutable♯`{.Agda} produces an element from a function out of an irrefutable `⟨ P ⟩`{.Agda} with `P : hProp ℓ₀`{.Agda}.
 <!--zh-->
 ## [层化存在量化]{.term-intro #sheaf-existential}
 
-上表表明，截断的存在 `∥ X ∥₁`{.Agda} 不一定是零化命题。我们给它增加一个沿稠密命题粘合的构造子，使结果按构造就是零化命题。
+上表表明，截断的存在 `∥ X ∥₁`{.Agda} 不一定是零化命题。我们给它增加一个沿不可反驳命题粘合的构造子，使结果按构造就是零化命题。
 
 **定义** (`∥_∥♯[_]`{.Agda}) 类型 `X`{.Agda} 的层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} 是具有三个构造子的高阶归纳类型：
 
 - `∣_∣♯`{.Agda} 把 `X`{.Agda} 的元素作为见证；
 - `squash♯`{.Agda} 使任意两个元素相等，因此这个类型是命题；
-- `dense♯`{.Agda} 对 `P : hProp ℓ₀`{.Agda}，从稠密的 `⟨ P ⟩`{.Agda} 出发的函数产生一个元素。
+- `irrefutable♯`{.Agda} 对 `P : hProp ℓ₀`{.Agda}，从不可反驳的 `⟨ P ⟩`{.Agda} 出发的函数产生一个元素。
 <!--ja-->
 ## [層化存在量化]{.term-intro #sheaf-existential}
 
-上の表が示すように、切り詰めた存在 `∥ X ∥₁`{.Agda} は零化命題とは限らない。そこで稠密命題に沿って貼り合わせる構成子を一つ加え、結果が構成上零化命題になるようにする。
+上の表が示すように、切り詰めた存在 `∥ X ∥₁`{.Agda} は零化命題とは限らない。そこで反論不能な命題に沿って貼り合わせる構成子を一つ加え、結果が構成上零化命題になるようにする。
 
 **定義** (`∥_∥♯[_]`{.Agda}) 型 `X`{.Agda} の層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} は、三つの構成子をもつ高次帰納型である。
 
 - `∣_∣♯`{.Agda} は `X`{.Agda} の元を証人にする。
 - `squash♯`{.Agda} は任意の二つの元を等しくするので、この型は命題である。
-- `dense♯`{.Agda} は、`P : hProp ℓ₀`{.Agda} について稠密な `⟨ P ⟩`{.Agda} からの関数から元を作る。
+- `irrefutable♯`{.Agda} は、`P : hProp ℓ₀`{.Agda} について反論不能な `⟨ P ⟩`{.Agda} からの関数から元を作る。
 <!--/-->
 
 ```agda
 data ∥_∥♯[_] {ℓ} (X : Type ℓ) (ℓ₀ : Level) : Type (ℓ-max ℓ (ℓ-suc ℓ₀)) where
   ∣_∣♯    : X → ∥ X ∥♯[ ℓ₀ ]
   squash♯ : isProp ∥ X ∥♯[ ℓ₀ ]
-  dense♯  : (P : hProp ℓ₀) → isDense P → (⟨ P ⟩ → ∥ X ∥♯[ ℓ₀ ]) → ∥ X ∥♯[ ℓ₀ ]
+  irrefutable♯  : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → ∥ X ∥♯[ ℓ₀ ]) → ∥ X ∥♯[ ℓ₀ ]
 ```
 
 <!--en-->
 **Construction** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} packages the sheaf existential as a proposition.
-- `null∥∥♯`{.Agda} says that it is null; the constructor `dense♯`{.Agda} has exactly the type of the nullness condition.
+- `null∥∥♯`{.Agda} says that it is null; the constructor `irrefutable♯`{.Agda} has exactly the type of the nullness condition.
 <!--zh-->
 **构造** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} 把层化存在量化包装成命题。
-- `null∥∥♯`{.Agda} 说它是零化命题；构造子 `dense♯`{.Agda} 的类型恰好就是零化条件。
+- `null∥∥♯`{.Agda} 说它是零化命题；构造子 `irrefutable♯`{.Agda} 的类型恰好就是零化条件。
 <!--ja-->
 **構成** (`∥_∥♯ₚ[_]`{.Agda} `null∥∥♯`{.Agda})
 
 - `∥_∥♯ₚ[_]`{.Agda} は層化存在量化を命題としてまとめる。
-- `null∥∥♯`{.Agda} はそれが零化命題であることを述べる。構成子 `dense♯`{.Agda} の型がちょうど零化条件である。
+- `null∥∥♯`{.Agda} はそれが零化命題であることを述べる。構成子 `irrefutable♯`{.Agda} の型がちょうど零化条件である。
 <!--/-->
 
 ```agda
@@ -671,7 +671,7 @@ data ∥_∥♯[_] {ℓ} (X : Type ℓ) (ℓ₀ : Level) : Type (ℓ-max ℓ (�
 ∥ X ∥♯ₚ[ ℓ₀ ] = ∥ X ∥♯[ ℓ₀ ] , squash♯
 
 null∥∥♯ : ∀ {ℓ} {ℓ₀ : Level} (X : Type ℓ) → isNull ℓ₀ ∥ X ∥♯ₚ[ ℓ₀ ]
-null∥∥♯ X = dense♯
+null∥∥♯ X = irrefutable♯
 ```
 
 <!--en-->
@@ -688,17 +688,17 @@ rec♯ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {X : Type ℓ} (Q : hProp ℓ') → isN
 ```
 
 <!--en-->
-**Proof** Recurse on the three constructors. A witness `x`{.Agda} is sent to `f x`{.Agda}. The path `squash♯ a b`{.Agda} is sent to the path between the two recursive results that `Q`{.Agda} provides as a proposition. An element `dense♯ P d h`{.Agda} is sent to the result of nullness applied to the recursive results along `h`{.Agda}. Thus every constructor has a target in `⟨ Q ⟩`{.Agda}, and the eliminator is defined.
+**Proof** Recurse on the three constructors. A witness `x`{.Agda} is sent to `f x`{.Agda}. The path `squash♯ a b`{.Agda} is sent to the path between the two recursive results that `Q`{.Agda} provides as a proposition. An element `irrefutable♯ P d h`{.Agda} is sent to the result of nullness applied to the recursive results along `h`{.Agda}. Thus every constructor has a target in `⟨ Q ⟩`{.Agda}, and the eliminator is defined.
 <!--zh-->
-**证明** 对三个构造子递归。见证 `x`{.Agda} 被送到 `f x`{.Agda}。路径 `squash♯ a b`{.Agda} 被送到 `Q`{.Agda} 作为命题所提供的、两个递归结果之间的路径。元素 `dense♯ P d h`{.Agda} 被送到把零化性作用于沿 `h`{.Agda} 的递归结果所得的证明。因此每个构造子在 `⟨ Q ⟩`{.Agda} 中都有去处，消去子得以定义。
+**证明** 对三个构造子递归。见证 `x`{.Agda} 被送到 `f x`{.Agda}。路径 `squash♯ a b`{.Agda} 被送到 `Q`{.Agda} 作为命题所提供的、两个递归结果之间的路径。元素 `irrefutable♯ P d h`{.Agda} 被送到把零化性作用于沿 `h`{.Agda} 的递归结果所得的证明。因此每个构造子在 `⟨ Q ⟩`{.Agda} 中都有去处，消去子得以定义。
 <!--ja-->
-**証明** 三つの構成子について再帰する。証人 `x`{.Agda} は `f x`{.Agda} へ送られる。パス `squash♯ a b`{.Agda} は、命題 `Q`{.Agda} が与える二つの再帰的な結果の間のパスへ送られる。元 `dense♯ P d h`{.Agda} は、`h`{.Agda} に沿った再帰的な結果に零化性を適用したものへ送られる。したがってどの構成子にも `⟨ Q ⟩`{.Agda} の中に行き先があり、除去子が定義される。
+**証明** 三つの構成子について再帰する。証人 `x`{.Agda} は `f x`{.Agda} へ送られる。パス `squash♯ a b`{.Agda} は、命題 `Q`{.Agda} が与える二つの再帰的な結果の間のパスへ送られる。元 `irrefutable♯ P d h`{.Agda} は、`h`{.Agda} に沿った再帰的な結果に零化性を適用したものへ送られる。したがってどの構成子にも `⟨ Q ⟩`{.Agda} の中に行き先があり、除去子が定義される。
 <!--/-->
 
 ```agda
 rec♯ Q nQ f ∣ x ∣♯ = f x
 rec♯ Q nQ f (squash♯ a b i) = ⟨ Q ⟩isProp (rec♯ Q nQ f a) (rec♯ Q nQ f b) i
-rec♯ Q nQ f (dense♯ P d h) = nQ P d λ p → rec♯ Q nQ f (h p)
+rec♯ Q nQ f (irrefutable♯ P d h) = nQ P d λ p → rec♯ Q nQ f (h p)
 ```
 
 <!--en-->
@@ -780,24 +780,24 @@ map♯ f t = bind♯ t λ x → ∣ f x ∣♯
 ```
 
 <!--en-->
-**Lemma** (`∥∥♯→¬¬`{.Agda}) A sheaf existential makes the truncated existential dense. The target `¬ ¬ ∥ X ∥ₚ`{.Agda} is a negation and hence null, so `rec♯`{.Agda} applies; a witness `x`{.Agda} refutes every refutation of `∥ X ∥ₚ`{.Agda}.
+**Lemma** (`∥∥♯→¬¬`{.Agda}) A sheaf existential makes the truncated existential irrefutable. The target `¬ ¬ ∥ X ∥ₚ`{.Agda} is a negation and hence null, so `rec♯`{.Agda} applies; a witness `x`{.Agda} refutes every refutation of `∥ X ∥ₚ`{.Agda}.
 <!--zh-->
-**引理** (`∥∥♯→¬¬`{.Agda}) 层化存在量化使截断的存在成为稠密命题。目标 `¬ ¬ ∥ X ∥ₚ`{.Agda} 是否定，因而是零化命题，所以可以使用 `rec♯`{.Agda}；见证 `x`{.Agda} 反驳了 `∥ X ∥ₚ`{.Agda} 的每个反驳。
+**引理** (`∥∥♯→¬¬`{.Agda}) 层化存在量化使截断的存在成为不可反驳命题。目标 `¬ ¬ ∥ X ∥ₚ`{.Agda} 是否定，因而是零化命题，所以可以使用 `rec♯`{.Agda}；见证 `x`{.Agda} 反驳了 `∥ X ∥ₚ`{.Agda} 的每个反驳。
 <!--ja-->
-**補題** (`∥∥♯→¬¬`{.Agda}) 層化存在量化は、切り詰めた存在を稠密にする。終域 `¬ ¬ ∥ X ∥ₚ`{.Agda} は否定なので零化命題であり、`rec♯`{.Agda} が使える。証人 `x`{.Agda} は `∥ X ∥ₚ`{.Agda} のどの反駁も反駁する。
+**補題** (`∥∥♯→¬¬`{.Agda}) 層化存在量化は、切り詰めた存在を反論不能にする。終域 `¬ ¬ ∥ X ∥ₚ`{.Agda} は否定なので零化命題であり、`rec♯`{.Agda} が使える。証人 `x`{.Agda} は `∥ X ∥ₚ`{.Agda} のどの反駁も反駁する。
 <!--/-->
 
 ```agda
-∥∥♯→¬¬ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → ∥ X ∥♯[ ℓ₀ ] → isDense ∥ X ∥ₚ
+∥∥♯→¬¬ : ∀ {ℓ} {ℓ₀ : Level} {X : Type ℓ} → ∥ X ∥♯[ ℓ₀ ] → isIrrefutable ∥ X ∥ₚ
 ∥∥♯→¬¬ {X = X} = rec♯ (¬ ¬ ∥ X ∥ₚ) (null¬ _ (¬ ∥ X ∥ₚ)) λ x nx → nx ∣ x ∣₁
 ```
 
 <!--en-->
-**Lemma** (`absurd♯`{.Agda}) A refutation of every witness refutes the sheaf existential. By `∥∥♯→¬¬`{.Agda} the truncated existential is dense, and the refutation, carried to the propositional truncation by `rec₁`{.Agda}, refutes it.
+**Lemma** (`absurd♯`{.Agda}) A refutation of every witness refutes the sheaf existential. By `∥∥♯→¬¬`{.Agda} the truncated existential is irrefutable, and the refutation, carried to the propositional truncation by `rec₁`{.Agda}, refutes it.
 <!--zh-->
-**引理** (`absurd♯`{.Agda}) 反驳每个见证，就反驳了层化存在量化。由 `∥∥♯→¬¬`{.Agda}，截断的存在是稠密的；而经 `rec₁`{.Agda} 搬到命题截断上的反驳恰好反驳了它。
+**引理** (`absurd♯`{.Agda}) 反驳每个见证，就反驳了层化存在量化。由 `∥∥♯→¬¬`{.Agda}，截断的存在是不可反驳的；而经 `rec₁`{.Agda} 搬到命题截断上的反驳恰好反驳了它。
 <!--ja-->
-**補題** (`absurd♯`{.Agda}) すべての証人を反駁すれば、層化存在量化が反駁される。`∥∥♯→¬¬`{.Agda} により切り詰めた存在は稠密であり、`rec₁`{.Agda} で命題的切り詰めへ移した反駁がそれを反駁する。
+**補題** (`absurd♯`{.Agda}) すべての証人を反駁すれば、層化存在量化が反駁される。`∥∥♯→¬¬`{.Agda} により切り詰めた存在は反論不能であり、`rec₁`{.Agda} で命題的切り詰めへ移した反駁がそれを反駁する。
 <!--/-->
 
 ```agda
@@ -808,21 +808,21 @@ absurd♯ k t = ∥∥♯→¬¬ t (rec₁ isProp⊥ k)
 <!--en-->
 ## The logic of null propositions
 
-Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and its truth values in `hProp (ℓ-suc ℓ)`{.Agda}. The dense hypotheses are taken one level lower.
+Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and its truth values in `hProp (ℓ-suc ℓ)`{.Agda}. The irrefutable hypotheses are taken one level lower.
 
-**Definition** (`Ω♯`{.Agda}) The truth values of the logic of null propositions at level `ℓ`{.Agda} are the propositions at level `ℓ-suc ℓ`{.Agda} that are null for dense propositions at level `ℓ`{.Agda}.
+**Definition** (`Ω♯`{.Agda}) The truth values of the logic of null propositions at level `ℓ`{.Agda} are the propositions at level `ℓ-suc ℓ`{.Agda} that are null for irrefutable propositions at level `ℓ`{.Agda}.
 <!--zh-->
 ## 零化命题的逻辑
 
-等级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。稠密假设取在低一级的等级上。
+等级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。不可反驳的假设取在低一级的等级上。
 
-**定义** (`Ω♯`{.Agda}) 等级 `ℓ`{.Agda} 上零化命题逻辑的真值，是等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的稠密命题为零化的命题。
+**定义** (`Ω♯`{.Agda}) 等级 `ℓ`{.Agda} 上零化命题逻辑的真值，是等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。
 <!--ja-->
 ## 零化命題の論理
 
-レベル `ℓ`{.Agda} の集合論では、集合は `Type (ℓ-suc ℓ)`{.Agda} に、真理値は `hProp (ℓ-suc ℓ)`{.Agda} に属する。稠密な仮定は一つ低いレベルでとる。
+レベル `ℓ`{.Agda} の集合論では、集合は `Type (ℓ-suc ℓ)`{.Agda} に、真理値は `hProp (ℓ-suc ℓ)`{.Agda} に属する。反論不能な仮定は一つ低いレベルでとる。
 
-**定義** (`Ω♯`{.Agda}) レベル `ℓ`{.Agda} における零化命題の論理の真理値とは、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の稠密命題に関して零化命題であるものである。
+**定義** (`Ω♯`{.Agda}) レベル `ℓ`{.Agda} における零化命題の論理の真理値とは、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。
 <!--/-->
 
 ```agda
@@ -844,17 +844,17 @@ recΩ T = rec♯ (T .fst) (T .snd)
 ```
 
 <!--en-->
-The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses that test them. Taking both at the same level gives a second, smaller collection.
+The truth values of `Ω♯ ℓ`{.Agda} sit one level above the irrefutable hypotheses that test them. Taking both at the same level gives a second, smaller collection.
 
-**Definition** (`Ω₀`{.Agda}) The *small truth values* at level `ℓ`{.Agda} are the propositions at level `ℓ`{.Agda} that are null for dense propositions at the same level `ℓ`{.Agda}.
+**Definition** (`Ω₀`{.Agda}) The *small truth values* at level `ℓ`{.Agda} are the propositions at level `ℓ`{.Agda} that are null for irrefutable propositions at the same level `ℓ`{.Agda}.
 <!--zh-->
-`Ω♯ ℓ`{.Agda} 的真值比检验它们的稠密假设高一个等级。把两者取在同一等级上，就得到第二个、更小的集合。
+`Ω♯ ℓ`{.Agda} 的真值比检验它们的不可反驳的假设高一个等级。把两者取在同一等级上，就得到第二个、更小的集合。
 
-**定义** (`Ω₀`{.Agda}) 等级 `ℓ`{.Agda} 上的*小真值*，是等级 `ℓ`{.Agda} 上、相对于同一等级 `ℓ`{.Agda} 的稠密命题为零化的命题。
+**定义** (`Ω₀`{.Agda}) 等级 `ℓ`{.Agda} 上的*小真值*，是等级 `ℓ`{.Agda} 上、相对于同一等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。
 <!--ja-->
-`Ω♯ ℓ`{.Agda} の真理値は、それを検査する稠密な仮定より一つ上のレベルにある。両者を同じレベルにとると、二つ目の、より小さな集まりが得られる。
+`Ω♯ ℓ`{.Agda} の真理値は、それを検査する反論不能な仮定より一つ上のレベルにある。両者を同じレベルにとると、二つ目の、より小さな集まりが得られる。
 
-**定義** (`Ω₀`{.Agda}) レベル `ℓ`{.Agda} の*小さな真理値*とは、レベル `ℓ`{.Agda} の命題のうち、同じレベル `ℓ`{.Agda} の稠密命題に関して零化命題であるものである。
+**定義** (`Ω₀`{.Agda}) レベル `ℓ`{.Agda} の*小さな真理値*とは、レベル `ℓ`{.Agda} の命題のうち、同じレベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。
 <!--/-->
 
 ```agda
@@ -876,11 +876,11 @@ The truth values of `Ω♯ ℓ`{.Agda} sit one level above the dense hypotheses 
 ```
 
 <!--en-->
-**Construction** (`↑₀`{.Agda}) A small truth value is lifted to `Ω♯ ℓ`{.Agda} by `Lift`{.Agda}. Nullness survives the lift, since a dense hypothesis is tested through `lower`{.Agda}.
+**Construction** (`↑₀`{.Agda}) A small truth value is lifted to `Ω♯ ℓ`{.Agda} by `Lift`{.Agda}. Nullness survives the lift, since an irrefutable hypothesis is tested through `lower`{.Agda}.
 <!--zh-->
-**构造** (`↑₀`{.Agda}) 小真值经 `Lift`{.Agda} 抬升到 `Ω♯ ℓ`{.Agda}。零化性在抬升后保留，因为稠密假设经由 `lower`{.Agda} 来检验。
+**构造** (`↑₀`{.Agda}) 小真值经 `Lift`{.Agda} 抬升到 `Ω♯ ℓ`{.Agda}。零化性在抬升后保留，因为不可反驳的假设经由 `lower`{.Agda} 来检验。
 <!--ja-->
-**構成** (`↑₀`{.Agda}) 小さな真理値は `Lift`{.Agda} によって `Ω♯ ℓ`{.Agda} へ持ち上げられる。稠密な仮定は `lower`{.Agda} を通して検査されるので、零化性は持ち上げの後も保たれる。
+**構成** (`↑₀`{.Agda}) 小さな真理値は `Lift`{.Agda} によって `Ω♯ ℓ`{.Agda} へ持ち上げられる。反論不能な仮定は `lower`{.Agda} を通して検査されるので、零化性は持ち上げの後も保たれる。
 <!--/-->
 
 ```agda
@@ -1041,13 +1041,13 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 <!--en-->
 ## Recap
 
-We defined dense propositions (`isDense`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along dense hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence, and the connectives of `Ω♯`{.Agda} complete a logic of null propositions; one level down, the small truth values `Ω₀`{.Agda} are tested at their own level and read in `Ω♯`{.Agda} through `↑₀`{.Agda}. Thus null propositions answer the first opening question, and the sheaf existential answers the second. The next chapter shows that, once propositions can be resized, every null proposition is stable and the logic of `Ω♯`{.Agda} satisfies excluded middle.
+We defined irrefutable propositions (`isIrrefutable`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along irrefutable hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence, and the connectives of `Ω♯`{.Agda} complete a logic of null propositions; one level down, the small truth values `Ω₀`{.Agda} are tested at their own level and read in `Ω♯`{.Agda} through `↑₀`{.Agda}. Thus null propositions answer the first opening question, and the sheaf existential answers the second. The next chapter shows that, once propositions can be resized, every null proposition is stable and the logic of `Ω♯`{.Agda} satisfies excluded middle.
 <!--zh-->
 ## 小结
 
-我们定义了稠密命题 (`isDense`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿稠密假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身等级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以降级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
+我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。层 (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在，`Ω♯`{.Agda} 的联结词补全了零化命题的逻辑；低一级的小真值 `Ω₀`{.Agda} 在自身等级上接受检验，并经 `↑₀`{.Agda} 读作 `Ω♯`{.Agda} 中的真值。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题。下一章将说明，一旦命题可以降级，每个零化命题都是稳定命题，`Ω♯`{.Agda} 的逻辑满足排中律。
 <!--ja-->
 ## まとめ
 
-稠密命題 (`isDense`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、稠密な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、`Ω♯`{.Agda} の結合子が零化命題の論理を完成させる。一つ下の小さな真理値 `Ω₀`{.Agda} は自分のレベルで検査され、`↑₀`{.Agda} を通して `Ω♯`{.Agda} の真理値として読まれる。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに答える。次章では、命題をリサイズできれば、すべての零化命題は安定であり、`Ω♯`{.Agda} の論理が排中律を満たすことを示す。
+反論不能な命題 (`isIrrefutable`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、反論不能な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、`Ω♯`{.Agda} の結合子が零化命題の論理を完成させる。一つ下の小さな真理値 `Ω₀`{.Agda} は自分のレベルで検査され、`↑₀`{.Agda} を通して `Ω♯`{.Agda} の真理値として読まれる。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに答える。次章では、命題をリサイズできれば、すべての零化命題は安定であり、`Ω♯`{.Agda} の論理が排中律を満たすことを示す。
 <!--/-->

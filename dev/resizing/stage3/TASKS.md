@@ -280,3 +280,42 @@ These items are not temporary and stay:
 - `dev/cubical-agda-performance.md` and `dev/craft-base-classical-choice.md`, the two living handbooks (owner decision, 2026-10-08), which stay in the root of `dev/`.
 
 For each file in `dev/literature/`, the owner decides; see the coordinator's list from 2026-10-08.
+
+## 11. Origin refinement round 1 (owner, 2026-10-08)
+
+**Done.**
+- Universe level is 宇宙等级 and resizing is 降级 (zh, whole worktree).
+- The Lévy hierarchy is Lévy 层谱，with 级别 for its level index; h-level is 同伦等级；累积层级 and 可构造层级 are unchanged.
+- Origin's preface was revised.
+- Nested term hovers and recap code rendering landed in Outcrop (87ee7bc).
+
+**Running.**
+- dense becomes irrefutable (不可反驳 / 反論不能) in prose, glossary and code, together with a sentence that explains the name "null".
+- Outcrop: a show-original flag and a lightweight gloss (hover scheme B).
+
+**Next：层/層 disambiguation, after the rename lands.**
+- Scheme A covers zh and ja:
+  - reader entries for the stage family (诞生层，极限层，有限层，后继层，充分层，超充分层，层索引，stage), the hierarchies (累积层级，可构造层级，Lévy 层谱)，presheaf, sheafified and sheafified accessibility;
+  - explicit `[层]{.term-ref #stage}` / `#sheaf` markers on bare zh 层 (about 780);
+  - ja bare 層 auto-matched to sheaf with `auto_exclude_ja`, and the 階層 family as entries.
+- Rewrite instead of gloss:
+  - zh 一层/两层/三层 (nesting) becomes 单重/双重/三重；
+  - ja 二層/三層/何層/一層 becomes 二重/三重/何重/一段；
+  - ja 最下層の宇宙 becomes 最低レベルの宇宙；
+  - ja 層面 and 構文層 become 側面 and 構文の側；
+  - ja 各層 means 段階 where it is a stage.
+- Scheme B (the Outcrop flag and gloss) covers the remaining ordinary words：底层，外层，层面 and others.
+- Add `{.Agda}` markup to the 36 glossary recaps that contain Agda notation, and fix the auto-link collisions in recaps that the hover agent found (高次帰納型，連言の項，宿主/ホスト).
+
+**Outcrop plugin decisions (owner, 2026-10-08).** The design is the session scratchpad `o1/plugin-design.md`; copy it into Outcrop docs when work starts.
+1. Plugins: deep notation, dotted operators, Cubical/HoTT lint and figures. ∎ stays in the base. So do theorem and proof labels and numbering, CJK typography and the inline-math review.
+2. Config: `"plugins": {id: {"version": 1, ...}}`, a hard cutover with no aliases.
+3. The typed constructor families (ℕ/Nat/Fin/Vec/List) stay in the base.
+4. The Cubical dialect becomes a `cubical-conventions` plugin. The Cubical defaults are dropped from `AgdaPolicy.options`, so each project declares its options.
+5. Plugins are in-tree (`outcrop.plugins.*`). No third-party registration API yet.
+6. Deep notation is split into four plugins: universe-levels, numerals, projections and vectors, with `requires`/`after` edges.
+7. Syntax help uses neutral Outcrop wording, with a Bedrock instance overlay that keeps "this book".
+8. The figures, scene CSS and animations, become one plugin.
+9. The font family names are kept.
+10. Lantern has zero plugins and keeps ∎; Prism enables all plugins; a same-process leak test covers both.
+11. Start after the two running tasks finish, with steps 1–2 (the skeleton).

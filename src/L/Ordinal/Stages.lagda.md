@@ -291,11 +291,11 @@ The predicate `Z`{.Agda} states the claim for an ordinal `α`{.Agda}, and it is 
 ```
 
 <!--en-->
-It is null, because its values are memberships, which are null propositions: the proposition `rank x ∈ˢ α`{.Agda} carries its own nullness proof, which absorbs a family over a dense proposition.
+It is null, because its values are memberships, which are null propositions: the proposition `rank x ∈ˢ α`{.Agda} carries its own nullness proof, which absorbs a family over an irrefutable proposition.
 <!--zh-->
-它是零化的，因为它的取值是成员关系，而成员关系是零化命题：命题 `rank x ∈ˢ α`{.Agda} 自带零化性的证明，它吸收稠密命题上的族。
+它是零化的，因为它的取值是成员关系，而成员关系是零化命题：命题 `rank x ∈ˢ α`{.Agda} 自带零化性的证明，它吸收不可反驳命题上的族。
 <!--ja-->
-これは零化的である。値が帰属であり、帰属は零化命題だからである。命題 `rank x ∈ˢ α`{.Agda} は自身の零化性の証明をもち、それが稠密命題上の族を吸収する。
+これは零化的である。値が帰属であり、帰属は零化命題だからである。命題 `rank x ∈ˢ α`{.Agda} は自身の零化性の証明をもち、それが反論不能な命題上の族を吸収する。
 <!--/-->
 
 ```agda

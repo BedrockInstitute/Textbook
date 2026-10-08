@@ -217,11 +217,11 @@ The claim is a proposition, because its conclusion is a sheaf existential and so
 ```
 
 <!--en-->
-It is also null. Given a dense proposition `Q`{.Agda} and a family of proofs of the claim over it, the conclusion at each argument is a null sheaf existential, and `null∥∥♯`{.Agda} glues the family.
+It is also null. Given an irrefutable proposition `Q`{.Agda} and a family of proofs of the claim over it, the conclusion at each argument is a null sheaf existential, and `null∥∥♯`{.Agda} glues the family.
 <!--zh-->
-它还是零化命题。给定稠密命题 `Q`{.Agda} 和它上面这个断言的证明族，每个论元处的结论是零化的层化存在量化，`null∥∥♯`{.Agda} 把这族粘合起来。
+它还是零化命题。给定不可反驳命题 `Q`{.Agda} 和它上面这个断言的证明族，每个论元处的结论是零化的层化存在量化，`null∥∥♯`{.Agda} 把这族粘合起来。
 <!--ja-->
-これは零化命題でもある。稠密命題 `Q`{.Agda} とその上の主張の証明の族が与えられると、各引数での結論は零化的な層化存在量化であり、`null∥∥♯`{.Agda} がその族を貼り合わせる。
+これは零化命題でもある。反論不能な命題 `Q`{.Agda} とその上の主張の証明の族が与えられると、各引数での結論は零化的な層化存在量化であり、`null∥∥♯`{.Agda} がその族を貼り合わせる。
 <!--/-->
 
 ```agda
