@@ -740,6 +740,124 @@ record `isZFModel`{.Agda} そのものは変わらない。弱いモデルと持
 <!--/-->
 
 <!--en-->
+## The basic axioms and their lift
+
+A model built inside the hierarchy, such as the constructible universe, has a different account. Its construction may itself consume part of the assumption, so no field is free; and its separation is limited to the formulas of the object language, so separation by an arbitrary small condition is not available. What can still be recorded is which axioms need nothing beyond the construction. The basic axioms are extensionality, foundation, the empty set, pairing, union, separation by `Δ₀`{.Agda} formulas and infinity; separation for every formula, replacement and power set form the lift.
+
+**Definition** (`isBasicModel`{.Agda}) A basic model provides the basic axioms, each field stated exactly as in `isZFModel`{.Agda}.
+<!--zh-->
+## 基本公理及其提升
+
+在层级内部构造的模型，例如可构造宇宙，有另一种账目。它的构造本身可能就消耗了假设的一部分，所以没有哪个字段是免费的；它的分离又只限于对象语言的公式，所以无法按任意的小条件分离。仍然可以记录的是：哪些公理在构造之外不再需要任何东西。基本公理是外延、基础、空集、配对、并、按 `Δ₀`{.Agda} 公式的分离与无穷；对任意公式的分离、替换与幂集构成提升。
+
+**定义** (`isBasicModel`{.Agda}) 基本模型提供各条基本公理，每个字段的陈述都与 `isZFModel`{.Agda} 中完全相同。
+<!--ja-->
+## 基本公理とその持ち上げ
+
+構成可能宇宙のように階層の内部で構成したモデルは、別の帳簿をもつ。その構成自体が仮定の一部を消費することがあるので、無償のフィールドはない。また分出は対象言語の論理式に限られるので、任意の小さな条件による分出は使えない。それでも記録できるのは、どの公理が構成以上のものを何も必要としないかである。基本公理は、外延性、基礎、空集合、対、和集合、`Δ₀`{.Agda} の論理式による分出、無限である。任意の論理式による分出、置換、冪集合が持ち上げをなす。
+
+**定義** (`isBasicModel`{.Agda}) 基本モデルは基本公理を与える。各フィールドは `isZFModel`{.Agda} とまったく同じ形で述べる。
+<!--/-->
+
+```agda
+record isBasicModel : Type (ℓ-suc (ℓ-suc ℓ)) where
+  field
+    extensional     : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
+    foundation      : Sheafified.WellFounded♯ _∈ᵗ_ ℓ
+    hasEmpty        : isContr (SetOf (λ _ → ⊥̃))
+```
+
+<!--en-->
+Pairing and union build sets from given ones, and `Δ₀`{.Agda}-separation cuts a set by a formula whose quantifiers are bounded.
+<!--zh-->
+配对与并由给定的集合构造集合，`Δ₀`{.Agda} 分离则按量词有界的公式切分一个集合。
+<!--ja-->
+対と和集合は与えられた集合から集合を作り、`Δ₀`{.Agda} 分出は量化子が有界な論理式で集合を切り出す。
+<!--/-->
+
+```agda
+    hasPair         : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+    hasUnion        : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
+    hasSeparationΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
+                    → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+```
+
+<!--en-->
+The numerals and infinity are stated as in `isZFModel`{.Agda}.
+<!--zh-->
+数码与无穷的陈述与 `isZFModel`{.Agda} 中相同。
+<!--ja-->
+数項と無限は `isZFModel`{.Agda} と同じ形で述べる。
+<!--/-->
+
+```agda
+    numeral         : ℕ → S
+    numeral-zero    : (z : S) → ⟨ z ∈ˢ numeral zero ⟩♯ → ⊥₀
+    numeral-suc     : (n : ℕ) (z : S)
+                    → (⟨ z ∈ˢ numeral (suc n) ⟩♯ → ⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯)
+                    × (⟨ (z ∈ˢ numeral n) ∨̃ (z ≈ˢ numeral n) ⟩♯ → ⟨ z ∈ˢ numeral (suc n) ⟩♯)
+```
+
+```agda
+  isNumeral : S → Ω♯ ℓ
+  isNumeral x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeral (lower n)
+```
+
+```agda
+  field
+    hasInfinity : isContr (SetOf isNumeral)
+```
+
+<!--en-->
+**Definition** (`BasicLift`{.Agda}) A lift of a basic model supplies separation for every formula, replacement and power set.
+<!--zh-->
+**定义** (`BasicLift`{.Agda}) 基本模型的提升提供对任意公式的分离、替换与幂集。
+<!--ja-->
+**定義** (`BasicLift`{.Agda}) 基本モデルの持ち上げは、任意の論理式による分出、置換、冪集合を与える。
+<!--/-->
+
+```agda
+record BasicLift (zb : isBasicModel) : Type (ℓ-suc (ℓ-suc ℓ)) where
+  field
+    hasSeparation  : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+```
+
+```agda
+    hasReplacement : (a : S) (φ : Formula S 2)
+                   → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
+                   → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
+    hasPower       : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
+```
+
+<!--en-->
+**Construction** (`assembleBasic`{.Agda}) A basic model and its lift give a model of ZF, field by field.
+<!--zh-->
+**构造** (`assembleBasic`{.Agda}) 基本模型与它的提升逐个字段地给出 ZF 的模型。
+<!--ja-->
+**構成** (`assembleBasic`{.Agda}) 基本モデルとその持ち上げは、フィールドごとに ZF のモデルを与える。
+<!--/-->
+
+```agda
+assembleBasic : (zb : isBasicModel) → BasicLift zb → isZFModel
+assembleBasic zb lf = record
+  { extensional    = B.extensional
+  ; foundation     = B.foundation
+  ; hasEmpty       = B.hasEmpty
+  ; hasPair        = B.hasPair
+  ; hasUnion       = B.hasUnion
+  ; hasSeparation  = L.hasSeparation
+  ; hasReplacement = L.hasReplacement
+  ; hasPower       = L.hasPower
+  ; numeral        = B.numeral
+  ; numeral-zero   = B.numeral-zero
+  ; numeral-suc    = B.numeral-suc
+  ; hasInfinity    = B.hasInfinity }
+  where
+  module B = isBasicModel zb
+  module L = BasicLift lf
+```
+
+<!--en-->
 ## Recap
 
 A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas; and foundation, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a function `ℕ → S` fixed by raw membership equations, and the strong form makes `ω` a set all of whose members are numerals. `isZFCModel`{.Agda} adds choice on top, with nonemptiness and shared-point evidence under the sheaf existential, a conclusion under the sheaf existential, and a plain `isContr` for each chosen intersection. Finally, `isZF₀Model`{.Agda} collects the fields that a structure may satisfy without assumptions, `ZFLift`{.Agda} the three that remain, and `assemble`{.Agda} joins them into `isZFModel`{.Agda}.

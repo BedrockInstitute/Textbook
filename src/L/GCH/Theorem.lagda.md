@@ -28,7 +28,7 @@ module L.GCH.Theorem {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
 ```
 
 ```agda
-open import L.Model {ℓ} Ωr using ( L⊨ZF )
+open import L.Model {ℓ} using ( L⊨ZF )
 open import L.GCH {ℓ} Ωr using ( GCHStatement )
 open import L.GCH.Assembly {ℓ} Ωr using ( gch-from-internal-bill )
 open import L.GCH.StageInjection {ℓ} Ωr using ( stage-counted )
@@ -37,7 +37,7 @@ open import L.GCH.BoundedSubset {ℓ} Ωr using ( internal-bounded-subset )
 ```
 
 ```agda
-L⊨GCH : GCHStatement L⊨ZF
-L⊨GCH = gch-from-internal-bill L⊨ZF stage-counted internal-bounded-subset
-          (succ-into-power L⊨ZF)
+L⊨GCH : GCHStatement (L⊨ZF Ωr)
+L⊨GCH = gch-from-internal-bill (L⊨ZF Ωr) stage-counted internal-bounded-subset
+          (succ-into-power (L⊨ZF Ωr))
 ```

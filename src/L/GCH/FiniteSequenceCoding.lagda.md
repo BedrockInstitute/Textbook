@@ -38,11 +38,11 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ω; sucV; #_ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd )
-open import L.Ordinal {ℓ} Ωr using ( #∈ω; ∈#-elim )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( #∈ω; ∈#-elim )
 import L.Ordinal.SquareLaw {ℓ} Ωr as SQ
-open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
-open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( extensionalL )
+open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ωr
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in

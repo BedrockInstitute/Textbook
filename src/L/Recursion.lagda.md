@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; ΩResizing♯ )
 ```
 
 <!--en-->
@@ -36,10 +36,10 @@ open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
-open import L.Ordinal {ℓ} Ωr using ( boundingOrd )
-open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( boundingOrd )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
 open import L.Axioms.Full {ℓ} Ωr using ( hasReplacementL )
 ```
 

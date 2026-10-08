@@ -1583,6 +1583,39 @@ byCases₀ Q Z nZ f g = nZ (decProp Q) (denseDec Q) (⊎-rec f g)
 ```
 
 <!--en-->
+The level of a proposition is a matter of its type, not of its content. A proposition at a higher level that already has a small copy, `hasSize ℓ`{.Agda}, can be decided through that copy, so the same two principles hold for it with no assumption. These are the forms in which later chapters reason classically about membership and other bounded statements of set theory: such statements quantify only over the members of a given set, and therefore have small copies, although their types live one level up.
+
+**Construction** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) For a proposition `Q`{.Agda} at any level with a small copy at level `ℓ`{.Agda}:
+
+- `byCasesˢ`{.Agda} proves a null goal by cases on `Q`{.Agda}, applying `byCases₀`{.Agda} to the copy and transporting each branch along the equivalence;
+- `null→stableˢ`{.Agda} removes a double negation from `Q`{.Agda} when `Q`{.Agda} is null: the copy is dense under `¬ ¬ Q`{.Agda}, and the nullness of `Q`{.Agda} glues along it.
+<!--zh-->
+命题的层级取决于它的类型，而不是它的内容。一个更高层级的命题若已经有小副本 (`hasSize ℓ`{.Agda})，就可以借这个副本来判定，于是同样的两条原理对它也无需任何假设。后面各章正是以这种形式，对成员关系以及集合论中其他有界陈述做经典推理：这类陈述只量化某个给定集合的成员，因此有小副本，尽管它们的类型位于高一个层级。
+
+**构造** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 对任意层级上、在层级 `ℓ`{.Agda} 有小副本的命题 `Q`{.Agda}：
+
+- `byCasesˢ`{.Agda} 对 `Q`{.Agda} 分情形证明零化的目标：把 `byCases₀`{.Agda} 用于副本，再沿等价搬运每个分支；
+- `null→stableˢ`{.Agda} 在 `Q`{.Agda} 是零化命题时去掉 `Q`{.Agda} 上的双重否定：在 `¬ ¬ Q`{.Agda} 之下副本是稠密的，`Q`{.Agda} 的零化性沿它粘合。
+<!--ja-->
+命題のレベルは、その内容ではなく型によって決まる。より高いレベルの命題でも、すでに小さな複製 (`hasSize ℓ`{.Agda}) をもつならば、その複製を通して判定できる。したがって同じ二つの原理が、仮定なしにそれについても成り立つ。後の章は、所属関係や集合論のほかの有界な主張について、まさにこの形で古典的に推論する。そのような主張は与えられた集合の要素だけを量化するので、型は一つ上のレベルにあっても小さな複製をもつ。
+
+**構成** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 任意のレベルの命題 `Q`{.Agda} で、レベル `ℓ`{.Agda} に小さな複製をもつものについて：
+
+- `byCasesˢ`{.Agda} は零化命題であるゴールを `Q`{.Agda} についての場合分けで証明する。複製に `byCases₀`{.Agda} を適用し、各分岐を同値に沿って運ぶ。
+- `null→stableˢ`{.Agda} は、`Q`{.Agda} が零化命題であるとき、`Q`{.Agda} から二重否定を外す。`¬ ¬ Q`{.Agda} のもとで複製は稠密であり、`Q`{.Agda} の零化性がそれに沿って貼り合わせる。
+<!--/-->
+
+```agda
+byCasesˢ : ∀ {ℓ ℓq ℓ'} (Q : hProp ℓq) → hasSize ℓ Q → (Z : hProp ℓ') → isNull ℓ Z
+         → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+byCasesˢ Q (R , e) Z nZ f g =
+  byCases₀ R Z nZ (λ r → f (invEq e r)) (λ nr → g (λ q → nr (equivFun e q)))
+
+null→stableˢ : ∀ {ℓ ℓq} (Q : hProp ℓq) → hasSize ℓ Q → isNull ℓ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩
+null→stableˢ Q (R , e) nQ nn = nQ R (λ nr → nn (λ q → nr (equivFun e q))) (invEq e)
+```
+
+<!--en-->
 Set theory cannot stay at a single level. Its sets live at level `ℓ-suc ℓ`{.Agda}, so quantifying over all sets produces a proposition at level `ℓ-suc ℓ`{.Agda}, not an element of `Ω₀ ℓ`{.Agda}. The dense hypotheses cannot follow the truth values up. The gluing constructor of a sheafification at level `ℓ-suc ℓ`{.Agda}, as in `Sh♯`{.Agda}, quantifies over `hProp ℓ`{.Agda}; a constructor quantifying over `hProp (ℓ-suc ℓ)`{.Agda} would itself live at level `ℓ-suc (ℓ-suc ℓ)`{.Agda} and could not build an element of a type at level `ℓ-suc ℓ`{.Agda}. Raising everything by one level reproduces the same gap one level higher. The truth values therefore sit one level above the dense hypotheses, and the following statements measure what crossing that gap requires.
 
 **Construction** (`IRₚ`{.Agda} `IEM`{.Agda} `NS`{.Agda} `IR`{.Agda} `IEM♯`{.Agda}) Five statements at level `ℓ`{.Agda}:

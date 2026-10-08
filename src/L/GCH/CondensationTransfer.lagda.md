@@ -36,11 +36,11 @@ open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; sucV )
-open import L.Constructible {ℓ} Ωr using
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using
   ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord )
-open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc; ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} Ωr using ( Lset-suc )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc; ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-suc )
 open import L.GCH.SkolemHull {ℓ} Ωr using
   ( module HullStage; Δ₀-isOrdAt; module Amb
   ; module Frame; _⊨ₚ_; embed-map; isOrd-at-p )

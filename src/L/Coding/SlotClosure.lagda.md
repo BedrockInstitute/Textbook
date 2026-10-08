@@ -37,11 +37,11 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ωr using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ωr
   using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
 open import L.Coding.SatisfactionTable {ℓ} Ωr
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
 ```

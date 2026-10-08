@@ -38,14 +38,14 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ωr using ( env; lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; container )
 open import L.Coding.Expressions {ℓ} Ωr using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
 import L.Coding.Expressions {ℓ} Ωr as CodingExpressions
-open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( extensionalL )
 open import L.Coding.Quantification {ℓ} Ωr using
   ( i12; i14; i16; i17; i19; pr-out; pr-in; down; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth )
 open import L.Coding.CodeDomain {ℓ} Ωr using ( Tags )

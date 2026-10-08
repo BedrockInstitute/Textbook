@@ -34,7 +34,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ωr using ( envOverAt; envOverAt-transport )
 open import L.Coding.Expressions {ℓ} Ωr
   using ( envSetAt; extAt-out; extAt-in; extAt-in-both; numL )

@@ -39,12 +39,12 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; #_; sucV; pair-singleton )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; IsOrd; Lset )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; IsOrd; Lset )
 open import L.Coding.Model {ℓ} Ωr using ( prʟ; prʟ-fst )
 open import L.Coding.Expressions {ℓ} Ωr using ( numL )
-open import L.Axioms.Numerals {ℓ} Ωr using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
 open import L.Coding.Environment {ℓ} Ωr using ( env )
-open import L.Axioms.Basic {ℓ} Ωr using ( finSet; module FinOf )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( finSet; module FinOf )
 ```
 
 <!--en-->

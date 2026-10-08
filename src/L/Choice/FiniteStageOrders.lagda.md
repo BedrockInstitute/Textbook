@@ -36,9 +36,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅-empty; #_; ω; ω→ )
-open import L.Constructible {ℓ} Ωr using ( IsOrd; Lset; Lset-out; 𝒟ₒ; 𝒟ₒ∋⊆ )
-open import L.Ordinal {ℓ} Ωr using ( numeral-ord )
-open import L.Axioms.Basic {ℓ} Ωr using ( finSet; finSet-in; finSet-out; Lset-suc; module FinOf )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( IsOrd; Lset; Lset-out; 𝒟ₒ; 𝒟ₒ∋⊆ )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeral-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( finSet; finSet-in; finSet-out; Lset-suc; module FinOf )
 open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯ )
 ```
 

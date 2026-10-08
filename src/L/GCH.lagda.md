@@ -34,7 +34,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ω )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; IsOrd )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; IsOrd )
 open import L.Cardinal {ℓ} Ωr using ( IsCardinalL; InjL; SuccCardL )
 ```
 

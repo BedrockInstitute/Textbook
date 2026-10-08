@@ -36,7 +36,7 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet )
 open import L.Coding.CodeSet {ℓ} Ωr using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
 open import L.Coding.UniformSatisfaction {ℓ} Ωr using ( module Table; val-at )

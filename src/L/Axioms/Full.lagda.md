@@ -37,10 +37,11 @@ open import FOL.Manipulation.Relativization using ( relativize; Δ₀-relativize
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono )
-open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Separation {ℓ} Ωr using ( module FunctionalImage; separateΔ₀ )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Separation {ℓ} (Ω♯r→Ω₀r Ωr) using ( module FunctionalImage; separateΔ₀ )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
 open import L.FormulaReflection {ℓ} Ωr using ( mkReflect )
 ```
 

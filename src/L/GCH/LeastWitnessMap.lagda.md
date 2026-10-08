@@ -36,9 +36,9 @@ open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL; L≡ )
-open import L.Ordinal.Stages {ℓ} Ωr using ( isL-ord )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL; L≡ )
+open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( isL-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
 open import L.Choice.StageOrders {ℓ} Ωr using ( orderAt; relOf ) renaming ( Mem to MemOf )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( relL; relL-fill; relL-rep )
 import L.WellOrder.Base {ℓ} as WO

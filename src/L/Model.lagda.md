@@ -12,53 +12,234 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter assembles the axioms proved in the preceding chapters into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, with its structure `𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice (`hasChoiceL`{.Agda}), of ZFC. Extensionality, foundation, the elementary constructions, infinity, separation, replacement and the power set each come from their own chapter. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter assembles the axioms proved in the preceding chapters into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, with its structure `𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice (`hasChoiceL`{.Agda}), of ZFC. Like the theorem for the cumulative hierarchy, the result carries a ledger of the assumption it consumes. The construction of the constructible universe uses Ω¬¬-resizing, through the small types of members of sets, and with that alone the basic axioms already hold (`L⊨Basic`{.Agda}). Null resizing is spent only on separation, replacement and the power set (`liftL`{.Agda}), and on choice. The chapter is parameterized by a universe level `ℓ`{.Agda}; its theorems take either half of Ω♯-resizing, or all of it, as explicit arguments.
 <!--zh-->
-本章把前面各章证明的公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：可构造宇宙连同其结构 `𝒮ʟ`{.Agda} 是 ZF 的模型，加上选择公理 (`hasChoiceL`{.Agda}) 后是 ZFC 的模型。外延性、基础、基本构造、无穷、分离、替换与幂集各自来自对应的章节。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把前面各章证明的公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：可构造宇宙连同其结构 `𝒮ʟ`{.Agda} 是 ZF 的模型，加上选择公理 (`hasChoiceL`{.Agda}) 后是 ZFC 的模型。与累积层级的定理一样，这个结论附有它所消耗的假设的账目。可构造宇宙的构造经由集合的小成员类型使用稳定命题宇宙换级，仅凭这一点，基本公理就已经成立 (`L⊨Basic`{.Agda})。零化命题换级只花在分离、替换与幂集上 (`liftL`{.Agda})，以及选择上。本章以宇宙层级 `ℓ`{.Agda} 为参数；其定理把层化命题宇宙换级的一半或全部作为显式参数。
 <!--ja-->
-本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。構成可能宇宙はその構造 `𝒮ʟ`{.Agda} とともに ZF のモデルであり、選択公理 (`hasChoiceL`{.Agda}) を加えて ZFC のモデルである。外延性、基礎、基本的な構成、無限、分出、置換、冪集合は、それぞれ対応する章に由来する。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。構成可能宇宙はその構造 `𝒮ʟ`{.Agda} とともに ZF のモデルであり、選択公理 (`hasChoiceL`{.Agda}) を加えて ZFC のモデルである。累積階層についての定理と同様に、この結論は自らが消費する仮定の帳簿を携える。構成可能宇宙の構成は、集合の小さな成員の型を通して安定命題宇宙リサイズを使い、それだけで基本公理はすでに成り立つ (`L⊨Basic`{.Agda})。零化命題リサイズは、分出、置換、冪集合 (`liftL`{.Agda}) と選択にだけ使われる。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。その定理は層化命題宇宙リサイズの半分または全体を明示的な引数としてとる。
 <!--/-->
 
 ```agda
-module L.Model {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Model {ℓ : Level} where
 ```
 
 ```agda
+open import Base.DoubleNegationSheaf using ( Ω₀ )
+open import Base.InternalClassical using ( ΩResizing♯; isEssSmall; Ω♯r→Ω₀r )
 import FOL.ZFModel
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
-open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL; foundationL; hasEmptyL; hasPairL; hasUnionL )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-zero; numeralL-suc )
-open import L.Axioms.Infinity {ℓ} Ωr using ( hasInfinityL )
-open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL; hasReplacementL )
-open import L.Axioms.Power {ℓ} Ωr using ( hasPowerL )
-open import L.Choice.Transversal {ℓ} Ωr using ( hasChoiceL )
+import L.Constructible
+import L.Axioms.Basic
+import L.Axioms.Numerals
+import L.Axioms.Infinity
+import L.Axioms.Separation
+import L.Axioms.Full
+import L.Axioms.Power
+import L.Choice.Transversal
+```
+
+<!--en-->
+## The basic axioms
+
+The chapters of the axioms are imported without arguments, so that each half of the assumption can be supplied where it is needed; `Ω♯r→Ω₀r`{.Agda} extracts the Ω¬¬-resizing half from an instance of Ω♯-resizing. The first half of the ledger needs only Ω¬¬-resizing, the parameter of the construction itself. Extensionality, foundation, the empty set, pairing and union come from the chapter on the basic axioms, separation by `Δ₀`{.Agda} formulas from the chapter on separation, and the numerals and infinity from their own chapters. None of these chapters uses null resizing: membership and inclusion have small copies, so the classical steps among them, such as the trichotomy of ordinals and the least stage of a set, are decided through those copies.
+<!--zh-->
+## 基本公理
+
+各条公理的章节不带参数地导入，以便在需要之处提供假设的相应一半；`Ω♯r→Ω₀r`{.Agda} 从层化命题宇宙换级的实例中取出稳定命题宇宙换级这一半。账目的前一半只需要稳定命题宇宙换级，也就是构造本身的参数。外延、基础、空集、配对与并来自基本公理一章，按 `Δ₀`{.Agda} 公式的分离来自分离一章，数码与无穷来自各自的章节。这些章节都不使用零化命题换级：成员关系与包含关系有小副本，所以其中的经典步骤，例如序数的三分律与集合的最小层，都经由这些副本来判定。
+<!--ja-->
+## 基本公理
+
+公理の章は引数なしで読み込み、仮定の各半分を必要な場所で与えられるようにする。`Ω♯r→Ω₀r`{.Agda} は層化命題宇宙リサイズの実例から安定命題宇宙リサイズの半分を取り出す。帳簿の前半は、構成そのものの引数である安定命題宇宙リサイズだけを必要とする。外延性、基礎、空集合、対、和集合は基本公理の章から、`Δ₀`{.Agda} の論理式による分出は分出の章から、数項と無限はそれぞれの章から来る。これらの章はどれも零化命題リサイズを使わない。帰属と包含は小さな複製をもつので、順序数の三分律や集合の最小の段階のような古典的な段階は、その複製を通して判定される。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ (Ω₀r : isEssSmall (Ω₀ ℓ)) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The modules are opened at `Ω₀r`{.Agda}; `FOL.ZFModel`{.Agda} supplies the record of basic models for the structure `𝒮ʟ`{.Agda}.
+<!--zh-->
+各模块在 `Ω₀r`{.Agda} 处打开；`FOL.ZFModel`{.Agda} 为结构 `𝒮ʟ`{.Agda} 提供基本模型的 record。
+<!--ja-->
+各モジュールは `Ω₀r`{.Agda} で開く。`FOL.ZFModel`{.Agda} は構造 `𝒮ʟ`{.Agda} に対する基本モデルの record を与える。
+<!--/-->
+
+```agda
+  private module C  = L.Constructible {ℓ} Ω₀r
+  private module AB = L.Axioms.Basic {ℓ} Ω₀r
+  private module AN = L.Axioms.Numerals {ℓ} Ω₀r
+  private module AI = L.Axioms.Infinity {ℓ} Ω₀r
+  private module AS = L.Axioms.Separation {ℓ} Ω₀r
+  open FOL.ZFModel C.𝒮ʟ using ( isBasicModel )
+```
+
+<!--en-->
+**Theorem** (`L⊨Basic`{.Agda}) Under Ω¬¬-resizing alone, the constructible universe is a basic model.
+<!--zh-->
+**定理** (`L⊨Basic`{.Agda}) 仅在稳定命题宇宙换级之下，可构造宇宙就是基本模型。
+<!--ja-->
+**定理** (`L⊨Basic`{.Agda}) 安定命題宇宙リサイズだけのもとで、構成可能宇宙は基本モデルである。
+<!--/-->
+
+```agda
+  L⊨Basic : isBasicModel
+  L⊨Basic = record
+    { extensional     = AB.extensionalL
+    ; foundation      = AB.foundationL
+    ; hasEmpty        = AB.hasEmptyL
+    ; hasPair         = AB.hasPairL
 ```
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( isZFModel; isZFCModel )
+    ; hasUnion        = AB.hasUnionL
+    ; hasSeparationΔ₀ = AS.separateΔ₀
+    ; numeral         = AN.numeralL
+    ; numeral-zero    = AN.numeralL-zero
 ```
 
 ```agda
-L⊨ZF : isZFModel
-L⊨ZF = record
-  { extensional    = extensionalL
-  ; foundation     = foundationL
-  ; hasEmpty       = hasEmptyL
-  ; hasPair        = hasPairL
-  ; hasUnion       = hasUnionL
-  ; hasSeparation  = hasSeparationL
-  ; hasReplacement = hasReplacementL
-  ; hasPower       = hasPowerL
-  ; numeral        = numeralL
-  ; numeral-zero   = numeralL-zero
-  ; numeral-suc    = numeralL-suc
-  ; hasInfinity    = hasInfinityL }
-
-L⊨ZFC : isZFCModel
-L⊨ZFC = record { zf = L⊨ZF ; hasChoice = hasChoiceL L⊨ZF }
+    ; numeral-suc     = AN.numeralL-suc
+    ; hasInfinity     = AI.hasInfinityL }
 ```
+
+</div>
+</details>
+
+<!--en-->
+## The lift, and the full theorems
+
+The second half spends null resizing. Separation and replacement for every formula are proved through the reflection principles, which reason classically about satisfaction in the whole constructible universe; such truth values quantify over all constructible sets and have no small copy without null resizing. The power set collects the constructible subsets of a set, and constructibility is likewise an unbounded property. Choice orders the constructible universe by least names, which again needs excluded middle for unbounded properties.
+<!--zh-->
+## 提升与完整的定理
+
+后一半花费零化命题换级。对任意公式的分离与替换经由反射原理证明，而反射原理对整个可构造宇宙中的满足关系作经典推理；这类真值量化所有可构造集合，没有零化命题换级便没有小副本。幂集收集一个集合的可构造子集，而可构造性同样是无界的性质。选择用最小名字给可构造宇宙排序，这又需要对无界性质的排中律。
+<!--ja-->
+## 持ち上げと完全な定理
+
+後半は零化命題リサイズを使う。任意の論理式による分出と置換は反映原理を通して証明され、反映原理は構成可能宇宙全体での充足について古典的に推論する。そのような真理値はすべての構成可能集合を量化し、零化命題リサイズなしには小さな複製をもたない。冪集合はある集合の構成可能な部分集合を集め、構成可能性も同じく有界でない性質である。選択は最小の名前で構成可能宇宙を順序づけ、これも有界でない性質についての排中律を必要とする。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ (Ωr : ΩResizing♯ ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The chapters of the lift take the whole assumption. Their structure is `𝒮ʟ`{.Agda} at the Ω¬¬-resizing half `Ω♯r→Ω₀r Ωr`{.Agda}, the same structure as the basic model at that argument.
+<!--zh-->
+提升所用的章节接受完整的假设。它们的结构是在稳定命题宇宙换级这一半 `Ω♯r→Ω₀r Ωr`{.Agda} 处的 `𝒮ʟ`{.Agda}，与基本模型在该参数处的结构相同。
+<!--ja-->
+持ち上げの章は仮定の全体をとる。その構造は、安定命題宇宙リサイズの半分 `Ω♯r→Ω₀r Ωr`{.Agda} における `𝒮ʟ`{.Agda} であり、その引数での基本モデルの構造と同じである。
+<!--/-->
+
+```agda
+  private module C  = L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
+  private module AF = L.Axioms.Full {ℓ} Ωr
+  private module AP = L.Axioms.Power {ℓ} Ωr
+  private module CT = L.Choice.Transversal {ℓ} Ωr
+  open FOL.ZFModel C.𝒮ʟ using ( isZFModel; isZFCModel; BasicLift; assembleBasic )
+```
+
+<!--en-->
+**Construction** (`liftL`{.Agda}) Separation and replacement for every formula, and the power set, lift the basic model to ZF.
+<!--zh-->
+**构造** (`liftL`{.Agda}) 对任意公式的分离与替换，以及幂集，把基本模型提升为 ZF。
+<!--ja-->
+**構成** (`liftL`{.Agda}) 任意の論理式による分出と置換、および冪集合が、基本モデルを ZF へ持ち上げる。
+<!--/-->
+
+```agda
+  liftL : BasicLift (L⊨Basic (Ω♯r→Ω₀r Ωr))
+  liftL = record
+    { hasSeparation  = AF.hasSeparationL
+    ; hasReplacement = AF.hasReplacementL
+    ; hasPower       = AP.hasPowerL }
+```
+
+<!--en-->
+**Theorem** (`L⊨ZF`{.Agda}) Under Ω♯-resizing, the constructible universe is a model of ZF: the basic model assembled with its lift.
+<!--zh-->
+**定理** (`L⊨ZF`{.Agda}) 在层化命题宇宙换级之下，可构造宇宙是 ZF 的模型：它是基本模型与其提升的合成。
+<!--ja-->
+**定理** (`L⊨ZF`{.Agda}) 層化命題宇宙リサイズのもとで、構成可能宇宙は ZF のモデルである。それは基本モデルとその持ち上げを組み上げたものである。
+<!--/-->
+
+```agda
+  L⊨ZF : isZFModel
+  L⊨ZF = assembleBasic (L⊨Basic (Ω♯r→Ω₀r Ωr)) liftL
+```
+
+<!--en-->
+**Theorem** (`L⊨ZFC`{.Agda}) Under Ω♯-resizing, the constructible universe is a model of ZFC: choice holds in it, by the well-order of its sets.
+<!--zh-->
+**定理** (`L⊨ZFC`{.Agda}) 在层化命题宇宙换级之下，可构造宇宙是 ZFC 的模型：凭借其集合的良序，选择公理在其中成立。
+<!--ja-->
+**定理** (`L⊨ZFC`{.Agda}) 層化命題宇宙リサイズのもとで、構成可能宇宙は ZFC のモデルである。その集合の整列順序によって、選択公理がその中で成り立つ。
+<!--/-->
+
+```agda
+  L⊨ZFC : isZFCModel
+  L⊨ZFC = record { zf = L⊨ZF ; hasChoice = CT.hasChoiceL L⊨ZF }
+```
+
+</div>
+</details>
+
+<!--en-->
+## Recap
+
+The ledger of the theorem, read off the two records and the choice field:
+
+| Axiom | Consumes | Supplied by |
+| --- | --- | --- |
+| the construction of the constructible universe | Ω¬¬-resizing | `𝒮ʟ`{.Agda} |
+| extensionality, foundation, empty set, pairing, union | nothing more | `L⊨Basic`{.Agda} |
+| separation by `Δ₀`{.Agda} formulas, infinity | nothing more | `L⊨Basic`{.Agda} |
+| separation and replacement for every formula | null resizing | `liftL`{.Agda} |
+| power set | null resizing | `liftL`{.Agda} |
+| choice | null resizing | `hasChoiceL`{.Agda} |
+: Which part of Ω♯-resizing each axiom of ZFC consumes in the constructible universe
+
+Compared with the cumulative hierarchy, the constructible universe pays Ω¬¬-resizing up front, to form its stages, and then gets union for free; it pays null resizing wherever an argument quantifies over the whole universe.
+<!--zh-->
+## 小结
+
+从两个 record 与选择字段读出的该定理的账目：
+
+| 公理 | 消耗 | 提供者 |
+| --- | --- | --- |
+| 可构造宇宙的构造 | 稳定命题宇宙换级 | `𝒮ʟ`{.Agda} |
+| 外延、基础、空集、配对、并 | 不再需要 | `L⊨Basic`{.Agda} |
+| 按 `Δ₀`{.Agda} 公式分离、无穷 | 不再需要 | `L⊨Basic`{.Agda} |
+| 对任意公式的分离与替换 | 零化命题换级 | `liftL`{.Agda} |
+| 幂集 | 零化命题换级 | `liftL`{.Agda} |
+| 选择 | 零化命题换级 | `hasChoiceL`{.Agda} |
+: 在可构造宇宙中，ZFC 的每条公理消耗层化命题宇宙换级的哪一部分
+
+与累积层级相比，可构造宇宙先为构造各层付出稳定命题宇宙换级，于是并集无需另付；凡是论证量化整个宇宙之处，它都要付出零化命题换级。
+<!--ja-->
+## まとめ
+
+二つの record と選択のフィールドから読み取れる、この定理の帳簿は次のとおりである。
+
+| 公理 | 消費 | 与えるもの |
+| --- | --- | --- |
+| 構成可能宇宙の構成 | 安定命題宇宙リサイズ | `𝒮ʟ`{.Agda} |
+| 外延性、基礎、空集合、対、和集合 | それ以上は不要 | `L⊨Basic`{.Agda} |
+| `Δ₀`{.Agda} の論理式による分出、無限 | それ以上は不要 | `L⊨Basic`{.Agda} |
+| 任意の論理式による分出と置換 | 零化命題リサイズ | `liftL`{.Agda} |
+| 冪集合 | 零化命題リサイズ | `liftL`{.Agda} |
+| 選択 | 零化命題リサイズ | `hasChoiceL`{.Agda} |
+: 構成可能宇宙において、ZFC の各公理が層化命題宇宙リサイズのどの部分を消費するか
+
+累積階層と比べると、構成可能宇宙は段階を作るために先に安定命題宇宙リサイズを支払い、そのおかげで和集合は追加の支払いなしに得られる。宇宙全体を量化する論証では、どこでも零化命題リサイズを支払う。
+<!--/-->

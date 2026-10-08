@@ -32,10 +32,10 @@ open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; #_; sucV )
-open import L.Constructible {ℓ} Ωr using ( IsOrd; Lset; Lset-mono )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} Ωr using ( numeral-ord )
-open import L.Ordinal.Stages {ℓ} Ωr using ( ord∈Lset-suc )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( IsOrd; Lset; Lset-mono )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeral-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord∈Lset-suc )
 ```
 
 <!--en-->

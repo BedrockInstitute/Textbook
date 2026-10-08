@@ -12,30 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.DoubleNegationSheaf using ( Ω₀ )
+open import Base.InternalClassical using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在层的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙层级 `ℓ`{.Agda} 和层化命题宇宙换级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在层的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙层级 `ℓ`{.Agda} 和稳定命题宇宙换级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙换级的一半，而层化命题宇宙换级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
-module L.Ordinal.Linear {ℓ : Level} (Ωr : ΩResizing♯ ℓ) where
+module L.Ordinal.Linear {ℓ : Level} (Ω₀r : isEssSmall (Ω₀ ℓ)) where
 ```
 
 ```agda
+open import Base.Impredicativity using ( hasSize )
 open import Base.DoubleNegationSheaf
-  using ( isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
-open import Base.InternalClassical using ( module Classical; Ω♯r→Ω₀r; Ω♯r→NR )
+  using ( isNull; isDense; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalClassical using ( byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction )
-open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( isProp∈ᵗ )
-open import L.Constructible {ℓ} Ωr using ( IsOrd )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small )
+open import V.Presentation {ℓ} Ω₀r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+open import L.Constructible {ℓ} Ω₀r using ( IsOrd )
+open import L.Ordinal {ℓ} Ω₀r using ( mem-ord )
 ```
 
 
@@ -54,17 +56,17 @@ Comparing two ordinals needs one classical step: if `A`{.Agda} is not included i
 <!--/-->
 
 <!--en-->
-We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Ω♯-resizing contains null resizing, by `Ω♯r→NR`{.Agda}, and null resizing makes the logic of null propositions classical. The module `Classical`{.Agda} provides the two consequences used below: every null proposition at level `ℓ-suc ℓ`{.Agda} is stable (`null→stable`{.Agda}), and a null goal can be proved by cases on any proposition at that level (`byCases`{.Agda}).
+We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, but they have small copies: membership by the local smallness of the hierarchy (`∈-small`{.Agda}), and inclusion because a set has a small type of members `⟪ A ⟫`{.Agda}. Classical reasoning about them therefore needs no resizing of null propositions: `byCasesˢ`{.Agda} and `null→stableˢ`{.Agda} decide them through their copies. `propBiimpl→Equiv`{.Agda} builds the equivalence of a copy from two implications.
 <!--zh-->
-我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。层化命题宇宙换级经 `Ω♯r→NR`{.Agda} 包含零化命题换级，而零化命题换级使零化命题的逻辑成为经典逻辑。模块 `Classical`{.Agda} 提供下面用到的两个推论：层级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题都是稳定命题 (`null→stable`{.Agda})，并且零化的目标可以对该层级上的任意命题分情形来证明 (`byCases`{.Agda})。
+我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是层级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自层级的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理不需要零化命题换级：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
 <!--ja-->
-累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。層化命題宇宙リサイズは `Ω♯r→NR`{.Agda} により零化命題リサイズを含み、零化命題リサイズは零化命題の論理を古典的にする。モジュール `Classical`{.Agda} は以下で使う二つの帰結を与える。レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題は安定であり (`null→stable`{.Agda})、零化命題であるゴールは、そのレベルの任意の命題についての場合分けで証明できる (`byCases`{.Agda})。
+累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であるが、小さな複製をもつ。帰属は階層の局所的な小ささにより (`∈-small`{.Agda})、包含は集合が小さな成員の型 `⟪ A ⟫`{.Agda} をもつことによる。したがってそれらについての古典的な推論には零化命題リサイズは要らない。`byCasesˢ`{.Agda} と `null→stableˢ`{.Agda} が複製を通してそれらを判定する。`propBiimpl→Equiv`{.Agda} は二つの含意から複製の同値を作る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (Ω♯r→NR Ωr) using ( null→stable; byCases )
+open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
 ```
 
 <!--en-->
@@ -90,6 +92,23 @@ A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
 
 ⊆ᵇ-prop : (A B : S) → hProp (ℓ-suc ℓ)
 ⊆ᵇ-prop A B = (A ⊆ᵇ B) , isPropΠ (λ x → isPropΠ (λ _ → isProp∈ᵗ x B))
+```
+
+<!--en-->
+**Lemma** (`⊆ᵇ-small`{.Agda}) Inclusion has a small copy: it suffices to check the members of `A`{.Agda} named by `⟪ A ⟫`{.Agda}, each through the small copy of its membership in `B`{.Agda}. Conversely, every element of `A`{.Agda} has a name, by `∈-asFiber`{.Agda}.
+<!--zh-->
+**引理** (`⊆ᵇ-small`{.Agda}) 包含关系有小副本：只需检查由 `⟪ A ⟫`{.Agda} 命名的 `A`{.Agda} 的成员，每个都经由它属于 `B`{.Agda} 的小副本。反过来，`A`{.Agda} 的每个元素都有名字，这由 `∈-asFiber`{.Agda} 给出。
+<!--ja-->
+**補題** (`⊆ᵇ-small`{.Agda}) 包含は小さな複製をもつ。`⟪ A ⟫`{.Agda} が名づける `A`{.Agda} の成員だけを、それぞれ `B`{.Agda} への帰属の小さな複製を通して調べればよい。逆に、`A`{.Agda} のすべての要素は `∈-asFiber`{.Agda} により名前をもつ。
+<!--/-->
+
+```agda
+⊆ᵇ-small : (A B : S) → hasSize ℓ (⊆ᵇ-prop A B)
+⊆ᵇ-small A B = (∀[ m ∶ ⟪ A ⟫ ] ∈-small (⟪ A ⟫↪ m) B .fst)
+  , propBiimpl→Equiv ⟨ ⊆ᵇ-prop A B ⟩isProp (isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
+      (λ h m → equivFun (∈-small (⟪ A ⟫↪ m) B .snd) (h (⟪ A ⟫↪ m) (member A m)))
+      (λ k x x∈A → subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
+         (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) (k (∈-asFiber x∈A .fst))))
 ```
 
 <!--en-->
@@ -119,30 +138,59 @@ ext-⊆ᵇ {A} {B} = extensionality A B
 ```
 
 <!--en-->
-**Proof** The goal is a sheaf existential, hence null, hence stable by `null→stable`{.Agda}. So we may assume `¬wit`{.Agda}, that no witness exists, and must reach a contradiction with `¬sub`{.Agda}. To contradict it we show `A ⊆ᵇ B`{.Agda}. Let `x ∈ᵗ A`{.Agda}. The statement `x ∈ᵗ B`{.Agda} is null, hence stable, so it suffices to refute `¬x∈B`{.Agda}; but `x`{.Agda} would then be a witness, contradicting `¬wit`{.Agda}.
+**Proof** Search for the witness among the names of the members of `A`{.Agda}. The type `X`{.Agda} of names whose member lies outside `B`{.Agda} is small, so at its own level the sheaf existential is its double negation (`¬¬→∥∥♯₀`{.Agda}), and `out`{.Agda} turns a name into a witness. It remains to show that `X`{.Agda} is dense. Suppose `¬x`{.Agda}, that no name is in `X`{.Agda}; we contradict `¬sub`{.Agda} by showing `A ⊆ᵇ B`{.Agda}. Let `x ∈ᵗ A`{.Agda}. The statement `x ∈ᵗ B`{.Agda} is null and has a small copy, hence is stable by `null→stableˢ`{.Agda}, so it suffices to refute `¬x∈B`{.Agda}; but then the name of `x`{.Agda} would lie in `X`{.Agda}.
 <!--zh-->
-**证明** 目标是层化存在量化，所以是零化命题，从而由 `null→stable`{.Agda} 是稳定命题。于是可以假设 `¬wit`{.Agda}，即不存在见证，并需要与 `¬sub`{.Agda} 导出矛盾。为此证明 `A ⊆ᵇ B`{.Agda}。设 `x ∈ᵗ A`{.Agda}。命题 `x ∈ᵗ B`{.Agda} 是零化命题，从而是稳定命题，所以只需反驳 `¬x∈B`{.Agda}；但这时 `x`{.Agda} 就是一个见证，与 `¬wit`{.Agda} 矛盾。
+**证明** 在 `A`{.Agda} 的成员的名字中寻找见证。其成员在 `B`{.Agda} 之外的名字构成的类型 `X`{.Agda} 是小的，所以在它自己的层级上，层化存在量化就是它的双重否定 (`¬¬→∥∥♯₀`{.Agda})，而 `out`{.Agda} 把名字变成见证。剩下要证明 `X`{.Agda} 是稠密的。设 `¬x`{.Agda}，即没有名字属于 `X`{.Agda}；我们通过证明 `A ⊆ᵇ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾。设 `x ∈ᵗ A`{.Agda}。命题 `x ∈ᵗ B`{.Agda} 是零化命题且有小副本，所以由 `null→stableˢ`{.Agda} 是稳定命题，只需反驳 `¬x∈B`{.Agda}；但这时 `x`{.Agda} 的名字就属于 `X`{.Agda}。
 <!--ja-->
-**証明** ゴールは層化存在量化なので零化命題であり、`null→stable`{.Agda} により安定である。したがって `¬wit`{.Agda}、すなわち証人が存在しないと仮定してよく、`¬sub`{.Agda} と矛盾することを示せばよい。そのために `A ⊆ᵇ B`{.Agda} を示す。`x ∈ᵗ A`{.Agda} とする。`x ∈ᵗ B`{.Agda} は零化命題なので安定であり、`¬x∈B`{.Agda} を反駁すれば十分である。しかしそのとき `x`{.Agda} は証人であり、`¬wit`{.Agda} に反する。
+**証明** `A`{.Agda} の成員の名前の中から証人を探す。成員が `B`{.Agda} の外にある名前の型 `X`{.Agda} は小さいので、それ自身のレベルでは層化存在量化はその二重否定であり (`¬¬→∥∥♯₀`{.Agda})、`out`{.Agda} が名前を証人に変える。あとは `X`{.Agda} が稠密であることを示せばよい。`¬x`{.Agda}、すなわちどの名前も `X`{.Agda} に属さないと仮定し、`A ⊆ᵇ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。`x ∈ᵗ A`{.Agda} とする。`x ∈ᵗ B`{.Agda} は零化命題で小さな複製をもつので、`null→stableˢ`{.Agda} により安定であり、`¬x∈B`{.Agda} を反駁すれば十分である。しかしそのとき `x`{.Agda} の名前は `X`{.Agda} に属する。
 <!--/-->
 
 ```agda
-¬⊆ᵇ→witness A B ¬sub = null→stable Witness (null∥∥♯ _) λ ¬wit → ¬sub λ x x∈A →
-  null→stable ((x ∈ˢ B) .fst) ((x ∈ˢ B) .snd) λ ¬x∈B → ¬wit ∣ x , (x∈A , ¬x∈B) ∣♯
+¬⊆ᵇ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ dense)
   where
 ```
 
 <!--en-->
-The proposition `Witness`{.Agda} names the goal, so that `null→stable`{.Agda} can be applied to it.
+The type `X`{.Agda} collects the names of the members of `A`{.Agda} whose membership in `B`{.Agda} fails, read through its small copy; it lives at level `ℓ`{.Agda}.
 <!--zh-->
-命题 `Witness`{.Agda} 给目标命名，以便对它应用 `null→stable`{.Agda}。
+类型 `X`{.Agda} 收集 `A`{.Agda} 的成员中不属于 `B`{.Agda} 者的名字，成员关系经由其小副本来读；它位于层级 `ℓ`{.Agda}。
 <!--ja-->
-命題 `Witness`{.Agda} はゴールに名前を与え、それに `null→stable`{.Agda} を適用できるようにする。
+型 `X`{.Agda} は、`A`{.Agda} の成員のうち `B`{.Agda} への帰属が成り立たないものの名前を集める。帰属はその小さな複製を通して読む。この型はレベル `ℓ`{.Agda} にある。
 <!--/-->
 
 ```agda
-  Witness : hProp (ℓ-suc ℓ)
-  Witness = ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀)) ∥♯ₚ[ ℓ ]
+  X : Type ℓ
+  X = Σ[ m ∶ ⟪ A ⟫ ] (⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩ → ⊥₀)
+```
+
+<!--en-->
+A name in `X`{.Agda} gives a witness: its member lies in `A`{.Agda} by `member`{.Agda}, and outside `B`{.Agda} through the copy.
+<!--zh-->
+`X`{.Agda} 中的名字给出见证：它的成员由 `member`{.Agda} 属于 `A`{.Agda}，并经由副本在 `B`{.Agda} 之外。
+<!--ja-->
+`X`{.Agda} の名前は証人を与える。その成員は `member`{.Agda} により `A`{.Agda} に属し、複製を通して `B`{.Agda} の外にある。
+<!--/-->
+
+```agda
+  out : X → Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀))
+  out (m , ¬m) = ⟪ A ⟫↪ m , member A m , λ h → ¬m (equivFun (∈-small (⟪ A ⟫↪ m) B .snd) h)
+```
+
+<!--en-->
+Density is the argument of the proof: from `¬x`{.Agda} every element of `A`{.Agda} lies in `B`{.Agda}, against `¬sub`{.Agda}.
+<!--zh-->
+稠密性就是证明中的论证：由 `¬x`{.Agda}，`A`{.Agda} 的每个元素都属于 `B`{.Agda}，与 `¬sub`{.Agda} 矛盾。
+<!--ja-->
+稠密性が証明の論証である。`¬x`{.Agda} から `A`{.Agda} のすべての要素が `B`{.Agda} に属し、`¬sub`{.Agda} に反する。
+<!--/-->
+
+```agda
+  dense : isDense ∥ X ∥ₚ
+  dense ¬x = ¬sub λ x x∈A →
+    null→stableˢ ((x ∈ˢ B) .fst) (∈-small x B) ((x ∈ˢ B) .snd) λ ¬x∈B →
+      ¬x ∣ ∈-asFiber x∈A .fst
+         , (λ s → ¬x∈B (subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
+                          (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) s))) ∣₁
 ```
 
 <!--en-->
@@ -279,17 +327,17 @@ In the inner step, assume the claim for all ordinal elements `B'`{.Agda} of `B`{
 ```
 
 <!--en-->
-The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda}, so `byCases`{.Agda} can split on whether `A`{.Agda} is included in `B`{.Agda}. Suppose `A ⊆ᵇ B`{.Agda} and split again on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}. If `B`{.Agda} is not included in `A`{.Agda}, `¬⊆ᵇ→witness`{.Agda} supplies an element of `B`{.Agda} outside `A`{.Agda}, and `fromB`{.Agda} turns it into `A ∈ᵗ B`{.Agda}. If `A`{.Agda} is not included in `B`{.Agda}, the same lemma supplies an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. Each result is injected into the sheaf existential by `∣_∣♯`{.Agda}.
+The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda} with the small copy `⊆ᵇ-small A B`{.Agda}, so `byCasesˢ`{.Agda} can split on whether `A`{.Agda} is included in `B`{.Agda}. Suppose `A ⊆ᵇ B`{.Agda} and split again on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}. If `B`{.Agda} is not included in `A`{.Agda}, `¬⊆ᵇ→witness`{.Agda} supplies an element of `B`{.Agda} outside `A`{.Agda}, and `fromB`{.Agda} turns it into `A ∈ᵗ B`{.Agda}. If `A`{.Agda} is not included in `B`{.Agda}, the same lemma supplies an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. Each result is injected into the sheaf existential by `∣_∣♯`{.Agda}.
 <!--zh-->
-目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上的命题，所以 `byCases`{.Agda} 可以对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。若 `B`{.Agda} 不包含于 `A`{.Agda}，`¬⊆ᵇ→witness`{.Agda} 给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素，`fromB`{.Agda} 把它变成 `A ∈ᵗ B`{.Agda}。若 `A`{.Agda} 不包含于 `B`{.Agda}，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。每个结果都由 `∣_∣♯`{.Agda} 注入层化存在量化。
+目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 是层级 `ℓ-suc ℓ`{.Agda} 上有小副本 `⊆ᵇ-small A B`{.Agda} 的命题，所以 `byCasesˢ`{.Agda} 可以对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。若 `B`{.Agda} 不包含于 `A`{.Agda}，`¬⊆ᵇ→witness`{.Agda} 给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素，`fromB`{.Agda} 把它变成 `A ∈ᵗ B`{.Agda}。若 `A`{.Agda} 不包含于 `B`{.Agda}，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。每个结果都由 `∣_∣♯`{.Agda} 注入层化存在量化。
 <!--ja-->
-ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題なので、`byCases`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかで場合分けできる。`A ⊆ᵇ B`{.Agda} とし、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。`B`{.Agda} が `A`{.Agda} に含まれないなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを与え、`fromB`{.Agda} がそれを `A ∈ᵗ B`{.Agda} に変える。`A`{.Agda} が `B`{.Agda} に含まれないなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。それぞれの結果は `∣_∣♯`{.Agda} によって層化存在量化に入れられる。
+ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題で小さな複製 `⊆ᵇ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかで場合分けできる。`A ⊆ᵇ B`{.Agda} とし、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。`B`{.Agda} が `A`{.Agda} に含まれないなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを与え、`fromB`{.Agda} がそれを `A ∈ᵗ B`{.Agda} に変える。`A`{.Agda} が `B`{.Agda} に含まれないなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。それぞれの結果は `∣_∣♯`{.Agda} によって層化存在量化に入れられる。
 <!--/-->
 
 ```agda
     stepB B IHB ordB =
-      byCases (⊆ᵇ-prop A B) (Tri♯ A B) (null∥∥♯ _)
-        (λ A⊆B → byCases (⊆ᵇ-prop B A) (Tri♯ A B) (null∥∥♯ _)
+      byCasesˢ (⊆ᵇ-prop A B) (⊆ᵇ-small A B) (Tri♯ A B) (null∥∥♯ _)
+        (λ A⊆B → byCasesˢ (⊆ᵇ-prop B A) (⊆ᵇ-small B A) (Tri♯ A B) (null∥∥♯ _)
           (λ B⊆A → ∣ inr (inl (ext-⊆ᵇ A⊆B B⊆A)) ∣♯)
           (λ ¬B⊆A → ∣ inl (rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) fromB
                                 (¬⊆ᵇ→witness B A ¬B⊆A)) ∣♯))
@@ -361,13 +409,13 @@ The alternative `a ∈ᵗ B`{.Agda} contradicts `¬a∈B`{.Agda}. If `a ≡ B`{.
 <!--en-->
 ## Recap
 
-Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stable`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCases`{.Agda}. Both come from null resizing, which is part of Ω♯-resizing, so no excluded middle is assumed outside the logic of null propositions.
+Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs no resizing of null propositions: Ω¬¬-resizing, which gives every set its small type of members, is enough.
 <!--zh-->
 ## 小结
 
-任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stable`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCases`{.Agda}。二者都来自零化命题换级，后者是层化命题宇宙换级的一部分，所以在零化命题的逻辑之外没有假设任何排中律。
+任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证不需要零化命题换级：为每个集合提供小成员类型的稳定命题宇宙换级就足够了。
 <!--ja-->
 ## まとめ
 
-任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stable`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCases`{.Agda} に限られる。どちらも零化命題リサイズから来るが、これは層化命題宇宙リサイズの一部なので、零化命題の論理の外では排中律を何も仮定していない。
+任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に零化命題リサイズは要らない。すべての集合に小さな成員の型を与える安定命題宇宙リサイズで足りる。
 <!--/-->

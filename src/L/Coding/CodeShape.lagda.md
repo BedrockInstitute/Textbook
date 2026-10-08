@@ -39,14 +39,14 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; #mono; module VCode )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Expressions {ℓ} Ωr using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
 open import L.Coding.Closure {ℓ} Ωr
   using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
 open import L.Coding.CodeConstructibility {ℓ} Ωr using ( key; codeL; codeTmL; closure-inv )
 open import L.Coding.SubformulaClosure {ℓ} Ωr using ( clo )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} Ωr using ( ∈#-elim )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∈#-elim )
 ```
 
 <!--en-->

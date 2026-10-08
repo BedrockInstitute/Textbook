@@ -41,7 +41,7 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; exten
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; sucV; self∈sucV )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ωr using ( env; cons )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prʟ; prʟ-fst; container )
 open import L.Coding.Expressions {ℓ} Ωr using
@@ -51,10 +51,10 @@ open import L.Coding.Quantification {ℓ} Ωr using
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in; envSet-out; envS; Ix )
 open import L.Coding.EnvironmentAgreement {ℓ} Ωr using ( module Ambient; module AmbientHolds )
 open import L.Recursion {ℓ} Ωr using ( smallDom )
-open import L.Axioms.Basic {ℓ} Ωr using ( extensionalL )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( extensionalL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL; numeralL-fst )
-open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ; ω-specL )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL; numeralL-fst )
+open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ; ω-specL )
 ```
 
 <!--en-->

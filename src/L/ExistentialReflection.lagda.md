@@ -38,10 +38,10 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL )
-open import L.Ordinal {ℓ} Ωr using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
-open import L.Stage {ℓ} Ωr using ( LeastOrd; leastOrd )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( LeastOrd; leastOrd )
 ```
 
 <!--en-->
@@ -364,7 +364,7 @@ The goal is the truncated existence of an answering ordinal, as a proposition of
 ```agda
 opaque
   pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → LeastOrd (Answers ψ ρ)
-  pick ψ ρ = leastOrd (Answers ψ ρ) (answered ψ ρ)
+  pick ψ ρ = leastOrd (Answers ψ ρ) (λ σ → Ω♯r→NR Ωr (Answers ψ ρ σ .fst) (Answers ψ ρ σ .snd)) (answered ψ ρ)
 ```
 
 <!--en-->

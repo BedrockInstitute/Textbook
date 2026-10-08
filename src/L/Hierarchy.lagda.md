@@ -38,10 +38,10 @@ import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; isL-𝒟ₒ; extensionalL )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; isL-𝒟ₒ; extensionalL )
 open import L.Axioms.Full {ℓ} Ωr using ( hasReplacementL )
 open import L.Recursion {ℓ} Ωr using ( mereFunct )
 open import L.Coding.Model {ℓ} Ωr using ( prʟ; prʟ-fst; domAt-intro )

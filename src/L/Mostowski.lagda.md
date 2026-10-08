@@ -32,7 +32,8 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; rec♯; 
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮ᵥ; isSheafV♯ )
-open import L.Constructible {ℓ} Ωr
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
 ```
 

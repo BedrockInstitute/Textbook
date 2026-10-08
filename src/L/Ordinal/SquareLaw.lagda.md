@@ -38,9 +38,9 @@ open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSheaf⟪⟫; isSet⟪⟫ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_; ω; ω→ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( #-inj′; #mono )
-open import L.Constructible {ℓ} Ωr using ( IsOrd )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; ∈#-elim )
-open import L.Ordinal.Linear {ℓ} Ωr using ( ord-tri )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( IsOrd )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; ∈#-elim )
+open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( ord-tri )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; Tri; lt; eq; gt; module SWO♯ )
 ```
 

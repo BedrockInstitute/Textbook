@@ -41,11 +41,11 @@ import FOL.Coding
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⁅_,_⁆; pair-singleton )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
 open import L.Absoluteness {ℓ} Ωr using ( liftFo; transferFo )
 open import L.Coding.PairFormulas {ℓ} Ωr
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
-open import L.Axioms.Numerals {ℓ} Ωr
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( numeralL; numeralL-fst; pairʟ; pairʟ-fst )
 ```
 

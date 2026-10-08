@@ -38,15 +38,15 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅-empty; #_; ω; ω→ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
-open import L.Ordinal {ℓ} Ωr using
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using
   ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
-open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} Ωr
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL; hasReplacementL )
 open import L.Recursion {ℓ} Ωr using ( smallDom; mereFunct )
-open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
+open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
 open import L.Choice.FiniteStageOrders {ℓ} Ωr
   using ( before; nullBefore; precedes; Agrees; Witness; finiteStage )
 open import L.Choice.LimitStageOrder {ℓ} Ωr

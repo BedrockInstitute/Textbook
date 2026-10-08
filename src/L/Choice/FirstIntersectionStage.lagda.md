@@ -33,12 +33,12 @@ open import Base.InternalClassical using ( Ω♯r→Ω₀r; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; ∈sucV→; self∈sucV; ω )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; isL; Lset; Lset-trans; Lset-out; Lset-mono )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; bound2; ω-ord )
-open import L.Ordinal.Stages {ℓ} Ωr using ( suc∈or≡ )
-open import L.Stage {ℓ} Ωr using ( isLeastOrd; stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} Ωr using ( Lset-suc )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord; bound2; ω-ord )
+open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( suc∈or≡ )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( isLeastOrd; stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-suc )
 ```
 
 <!--en-->

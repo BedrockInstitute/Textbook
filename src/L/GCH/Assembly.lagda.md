@@ -36,12 +36,12 @@ import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( sucV; ω )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; IsOrd; Lset; Lset-mono; isL; isL-trans )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; ω-ord )
-open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord; ω-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( Tri; ord-tri )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; leastExists; module SWO♯ )
-open import L.Axioms.Basic {ℓ} Ωr using ( isL-Lset )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( isL-Lset )
 open import L.Cardinal {ℓ} Ωr
   using ( InjL; SuccCardL; IsCardinalL; module LeastCardInjL )
 open import L.CardinalAbove {ℓ} Ωr using ( CardAboveL )

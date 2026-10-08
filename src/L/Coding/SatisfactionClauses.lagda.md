@@ -32,7 +32,8 @@ open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL )
 open import L.Coding.Expressions {ℓ} Ωr using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )

@@ -39,14 +39,14 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr; pr-inj; #-inj )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡ )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; #∈ω; boundingOrd )
-open import L.Ordinal.Stages {ℓ} Ωr using ( Lset-cumul; ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; ∅ʟ )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; #∈ω; boundingOrd )
+open import L.Ordinal.Stages {ℓ} (Ω♯r→Ω₀r Ωr) using ( Lset-cumul; ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; ∅ʟ )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
-open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
-open import L.Axioms.Numerals {ℓ} Ωr using ( pairʟ; unionʟ )
+open import L.Axioms.Infinity {ℓ} (Ω♯r→Ω₀r Ωr) using ( ωʟ )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( pairʟ; unionʟ )
 open import L.Coding.Model {ℓ} Ωr
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out
         ; domAt; domAt-in )
@@ -60,7 +60,7 @@ open import L.InjectionComposition {ℓ} Ωr
 open import L.DefinableInjection {ℓ} Ωr using ( DefinableMap; module Inj )
 open import L.GCH.LeastWitnessMap {ℓ} Ωr using ( module Least )
 open import L.GCH.CardinalSquareLaw {ℓ} Ωr using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
-open import L.Stage {ℓ} Ωr using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
 open import L.Coding.EnvironmentSet {ℓ} Ωr using ( envSet; envSet-in )
 open import L.GCH.AdequateStages {ℓ} Ωr using ( Superadequate )
 open import L.GCH.SkolemHull {ℓ} Ωr using ( module Frame; module HullStage )
@@ -826,7 +826,7 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 ```agda
   opaque
     ls : (n : ℕ) → LeastOrd (HoldsAt n)
-    ls n = leastOrd (HoldsAt n) (map♯ from (counted n))
+    ls n = leastOrd (HoldsAt n) (λ σ → Ω♯r→NR Ωr (HoldsAt n σ .fst) (HoldsAt n σ .snd)) (map♯ from (counted n))
       where
       from : Σ[ F ∶ S ] InjCode F (hullStep n) κ
            → Σ[ α ∶ V♯ ] (IsOrd α × ⟨ HoldsAt n α ⟩♯)

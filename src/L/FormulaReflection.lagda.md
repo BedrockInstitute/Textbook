@@ -40,10 +40,10 @@ open import FOL.Manipulation.Relativization using ( relativize; module Correct )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅ )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans )
-open import L.Ordinal {ℓ} Ωr using ( ∅-ord; bound2 )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
-open import L.Axioms.Separation {ℓ} Ωr using ( Below′; liftFoTo; mkBoundedFo )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅-ord; bound2 )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
+open import L.Axioms.Separation {ℓ} (Ω♯r→Ω₀r Ωr) using ( Below′; liftFoTo; mkBoundedFo )
 open import L.ExistentialReflection {ℓ} Ωr
   using ( Below; LsetEnv; pickStage; ClosedFor; module Ladder; module Single )
 ```

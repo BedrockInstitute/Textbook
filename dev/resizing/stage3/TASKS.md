@@ -199,7 +199,24 @@ These are for the concept-interface round, not urgent. None is a correctness pro
 - `Answers`, `Below` and `Below′` each have different meanings in different chapters.
 - The catalog title of PinnedRecursion differs from its H1.
 
-## 7. The assumption ledger for L (not required in this round)
+## 7. The assumption ledger for L (done 2026-10-08)
+
+- **Result.** The construction of L and its basic axioms consume only Ω¬¬-resizing. The basic axioms are extensionality, foundation, empty set, pairing, union, Δ₀-separation and infinity; `L⊨Basic` proves them. Null resizing is spent only on separation and replacement (through reflection), power set, choice and GCH.
+- **Code.**
+  - `FOL.ZFModel`: `isBasicModel`, `BasicLift` and `assembleBasic`.
+  - `L.Model`: `L⊨Basic (Ω₀r)`, `liftL`, `L⊨ZF` and `L⊨ZFC (Ωr)`.
+  - Eleven tier modules take `Ω₀r` only.
+  - Three NR uses were replaced through small copies: `⊨ᵐ-small`, `ord-tri` and `leastOrd`, which now takes `sP`. `Base.InternalClassical` gained `byCasesˢ` and `null→stableˢ`.
+- **Follow-up.** Literary-audit fence sizes in the changed chapters:
+  - L.Definability, the 53-line opaque block: split it per helper;
+  - L.Model;
+  - L.Stage `smallSmaller`;
+  - L.Ordinal.Linear;
+  - FOL.ZFModel, the new records and `assembleBasic`;
+  - Base.InternalClassical.
+- **Origin.** Theorems 2 and 3 can now present this ledger.
+
+## 7a. Earlier note on the L ledger
 
 - L modules take `Ωr : ΩResizing♯ ℓ` uniformly.
 - A ledger for `L ⊨ ZFC` and `L ⊨ GCH` would need these, following V.Model:

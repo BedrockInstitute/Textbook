@@ -37,10 +37,10 @@ import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒫V; power← )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
-open import L.Ordinal {ℓ} Ωr using ( boundingOrd )
-open import L.Stage {ℓ} Ωr using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( boundingOrd )
+open import L.Stage {ℓ} (Ω♯r→Ω₀r Ωr) using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 ```
 

@@ -39,10 +39,10 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( #_ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
-open import L.Definability {ℓ} Ωr using ( module DefOf )
-open import L.Axioms.Basic {ℓ} Ωr using ( 𝒟ₒ→isL; LsetS )
+open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ωr using ( domAt-out )
 open import L.Coding.Expressions {ℓ} Ωr using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
 open import L.Coding.Environment {ℓ} Ωr using ( env )

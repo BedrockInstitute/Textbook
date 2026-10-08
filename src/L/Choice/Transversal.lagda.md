@@ -37,8 +37,8 @@ import FOL.ZFModel
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS )
 open import L.Choice.FirstIntersectionStage {ℓ} Ωr using ( bound-below₂ )
 open import L.Choice.StageOrders {ℓ} Ωr using ( Mem; relOf )
 open import L.Choice.InternalWellOrder {ℓ} Ωr using ( module Bound )

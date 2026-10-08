@@ -41,11 +41,11 @@ import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ∅; ∅-empty; #_; sucV; ω )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr using
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using
   ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord; suc-ord; #∈ω )
-open import L.Axioms.Basic {ℓ} Ωr using ( LsetS; Lset-suc )
-open import L.Axioms.Numerals {ℓ} Ωr using ( numeralL-fst )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord; suc-ord; #∈ω )
+open import L.Axioms.Basic {ℓ} (Ω♯r→Ω₀r Ωr) using ( LsetS; Lset-suc )
+open import L.Axioms.Numerals {ℓ} (Ω♯r→Ω₀r Ωr) using ( numeralL-fst )
 open import L.Coding.Expressions {ℓ} Ωr using
   ( sucAtL; sh; i0; i1; i2; i3; i8 )
 open import L.Coding.NumeralBound {ℓ} Ωr using ( module Bound )

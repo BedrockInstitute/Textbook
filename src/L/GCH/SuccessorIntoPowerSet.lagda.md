@@ -41,10 +41,10 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( extract⟪⟫ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr)
   using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡ )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( Tri; ord-tri )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL; SuccCardL )
 open import L.InjectionComposition {ℓ} Ωr using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )

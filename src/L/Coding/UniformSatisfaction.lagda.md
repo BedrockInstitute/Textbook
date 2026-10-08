@@ -38,8 +38,8 @@ import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫ )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; isL; isL-trans )
-open import L.Definability {ℓ} Ωr using ( module DefOf )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; isL; isL-trans )
+open import L.Definability {ℓ} (Ω♯r→Ω₀r Ωr) using ( module DefOf )
 open import L.Coding.Model {ℓ} Ωr using ( domAt; domAt-intro; domAt-out )
 open import L.Coding.Satisfaction {ℓ} Ωr using ( Sat )
 open import L.Coding.SatisfactionBridge {ℓ} Ωr

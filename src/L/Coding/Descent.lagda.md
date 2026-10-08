@@ -34,7 +34,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⁅_,_⁆; pair←; ⁅_⁆s )
 open import V.Coding {ℓ} (Ω♯r→Ω₀r Ωr) using ( pr )
-open import L.Rank {ℓ} Ωr using ( rank; rank-mono; rank-ord )
+open import L.Rank {ℓ} (Ω♯r→Ω₀r Ωr) using ( rank; rank-mono; rank-ord )
 ```
 
 <!--en-->

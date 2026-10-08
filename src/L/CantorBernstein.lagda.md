@@ -33,7 +33,7 @@ open import Base.InternalClassical using ( Ω♯r→Ω₀r )
 open import FOL.ZFStructure using ( ZFStructure )
 open import V.Presentation {ℓ} (Ω♯r→Ω₀r Ωr) using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.CantorBernstein {ℓ} (Ω♯r→Ω₀r Ωr) using ( module MutualInj )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ )
 open import L.Cardinal {ℓ} Ωr using ( InjCode; InjL )
 open import L.Coding.Injection {ℓ} Ωr using ( module Small )
 ```

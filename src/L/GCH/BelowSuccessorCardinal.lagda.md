@@ -12,7 +12,7 @@
 
 ```agda
 open import Base.Prelude
-open import Base.InternalClassical using ( ΩResizing♯ )
+open import Base.InternalClassical using ( Ω♯r→Ω₀r; ΩResizing♯ )
 ```
 
 <!--en-->
@@ -33,9 +33,9 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( module Classical; Ω♯r→NR )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
-open import L.Constructible {ℓ} Ωr using ( 𝒮ʟ; IsOrd; isL )
-open import L.Ordinal {ℓ} Ωr using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ωr using ( Tri; ord-tri )
+open import L.Constructible {ℓ} (Ω♯r→Ω₀r Ωr) using ( 𝒮ʟ; IsOrd; isL )
+open import L.Ordinal {ℓ} (Ω♯r→Ω₀r Ωr) using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} (Ω♯r→Ω₀r Ωr) using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ωr using ( InjL; SuccCardL; IsCardinalL )
 open import L.InjectionComposition {ℓ} Ωr using ( inclusion-coded; injl-trans )
 ```
