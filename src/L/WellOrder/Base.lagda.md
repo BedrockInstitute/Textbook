@@ -201,16 +201,26 @@ module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ {ℓc} A) where
 ```
 
 <!--en-->
-Both components of `IsLeast P a`{.Agda} are propositions: the first by the certificate packed into `P a`{.Agda}, the second because a negation-valued function into propositions is propositional. Hence `IsLeast P a`{.Agda} is a proposition, by closing the pair under products of propositions. For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as soon as their first components agree, provided the second is propositional; the remaining task, equating the first components, is carried out by `rec♯`{.Agda} and the auxiliary `decide`{.Agda}. This needs the carrier to be a set and a sheaf, so that the equation between two candidates is a null proposition.
+Both components of `IsLeast P a`{.Agda} are propositions: the first by the certificate packed into `P a`{.Agda}, the second because a negation-valued function into propositions is propositional. Hence `IsLeast P a`{.Agda} is a proposition, by closing the pair under products of propositions.
 <!--zh-->
-`IsLeast P a`{.Agda} 的两个分量都是命题：第一个由打包进 `P a`{.Agda} 的证书保证，第二个是因为取值于命题的否定值函数是命题。于是借助「命题的二元组仍是命题」把配对闭合，`IsLeast P a`{.Agda} 是命题。对极小元的整体类型，`Σ≡Prop`{.Agda} 在第二分量是命题时，只要两个二元组的第一分量相等就识别它们；剩下的任务，即证明第一分量相等，由 `rec♯`{.Agda} 与辅助函数 `decide`{.Agda} 完成。这要求载体是集合并且是层，使得两个候选之间的等式是零化命题。
+`IsLeast P a`{.Agda} 的两个分量都是命题：第一个由打包进 `P a`{.Agda} 的证书保证，第二个是因为取值于命题的否定值函数是命题。于是借助「命题的二元组仍是命题」把配对闭合，`IsLeast P a`{.Agda} 是命题。
 <!--ja-->
-`IsLeast P a`{.Agda} の両成分は命題である。第一は `P a`{.Agda} に梱包された証明書により、第二は命題値を返す否定値関数が命題であることによる。したがって「命題の対は命題」という閉じ方により、`IsLeast P a`{.Agda} は命題である。最小要素全体の型については、`Σ≡Prop`{.Agda} は第二成分が命題であるとき、第一成分が一致すれば二つの対を同一視する。残る課題である第一成分の一致の証明は、`rec♯`{.Agda} と補助関数 `decide`{.Agda} が行う。これには台が集合かつ層であることが要り、二候補の間の等式が零化命題になる。
+`IsLeast P a`{.Agda} の両成分は命題である。第一は `P a`{.Agda} に梱包された証明書により、第二は命題値を返す否定値関数が命題であることによる。したがって「命題の対は命題」という閉じ方により、`IsLeast P a`{.Agda} は命題である。
 <!--/-->
 
 ```agda
   isPropIsLeast P a = isProp× (P a .fst .snd) (isPropΠ λ b → isPropΠ λ _ → isProp→ isProp⊥)
+```
 
+<!--en-->
+For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as soon as their first components agree, provided the second is propositional; the remaining task, equating the first components, is carried out by `rec♯`{.Agda} and the auxiliary `decide`{.Agda}. This needs the carrier to be a set and a sheaf, so that the equation between two candidates is a null proposition.
+<!--zh-->
+对极小元的整体类型，`Σ≡Prop`{.Agda} 在第二分量是命题时，只要两个二元组的第一分量相等就识别它们；剩下的任务，即证明第一分量相等，由 `rec♯`{.Agda} 与辅助函数 `decide`{.Agda} 完成。这要求载体是集合并且是层，使得两个候选之间的等式是零化命题。
+<!--ja-->
+最小要素全体の型については、`Σ≡Prop`{.Agda} は第二成分が命題であるとき、第一成分が一致すれば二つの対を同一視する。残る課題である第一成分の一致の証明は、`rec♯`{.Agda} と補助関数 `decide`{.Agda} が行う。これには台が集合かつ層であることが要り、二候補の間の等式が零化命題になる。
+<!--/-->
+
+```agda
   isPropLeastOf : isSet A → isSheaf ℓ A → (P : A → Ω♯ ℓ)
                 → isProp (Σ[ a ∶ A ] IsLeast P a)
   isPropLeastOf setA sA P (m , pm , minm) (m' , pm' , minm') =
@@ -218,17 +228,28 @@ Both components of `IsLeast P a`{.Agda} are propositions: the first by the certi
 ```
 
 <!--en-->
-To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m m'`{.Agda}, a sheaf existential of `Tri`{.Agda}. The goal `m ≡ m'`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf: `sepSheaf`{.Agda} says that two elements equal under a dense hypothesis are equal. So `rec♯`{.Agda} applies, and `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, then `m'`{.Agda} is least and `m`{.Agda} satisfies the predicate, so `m`{.Agda} should not be strictly below `m'`{.Agda}: contradiction, via `⊥₀-rec`{.Agda}, which discharges any goal from an impossible case. The symmetric case is analogous. In the remaining case the comparison itself hands over the path `e : m ≡ m'`{.Agda}, which is returned directly. Together with `Σ≡Prop`{.Agda}, this proves `isPropLeastOf`{.Agda}: for a carrier that is a set and a sheaf, the type of least witnesses for `P`{.Agda} is a proposition, so leastness, once it exists, is unique.
+To compare two least elements `m`{.Agda} and `m'`{.Agda}, we eliminate `tri∙ m m'`{.Agda}, a sheaf existential of `Tri`{.Agda}. The goal `m ≡ m'`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf: `sepSheaf`{.Agda} says that two elements equal under a dense hypothesis are equal. So `rec♯`{.Agda} applies.
 <!--zh-->
-为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是层：`sepSheaf`{.Agda} 说在稠密假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用，由 `decide`{.Agda} 检查三种情形。若 `m <∙ m'`{.Agda}，则 `m'`{.Agda} 是极小元而 `m`{.Agda} 满足谓词，于是 `m`{.Agda} 不应严格小于 `m'`{.Agda}：矛盾，经由 `⊥₀-rec`{.Agda}，它从不可能情形导出任何目标。对称情形类似。剩下的情形中比较本身交出路径 `e : m ≡ m'`{.Agda}，直接返回即可。结合 `Σ≡Prop`{.Agda}，这证明了 `isPropLeastOf`{.Agda}：对既是集合又是层的载体，`P`{.Agda} 的极小见证类型是命题，故极小性一旦存在便唯一。
+为比较两个极小元 `m`{.Agda} 与 `m'`{.Agda}，我们消去 `tri∙ m m'`{.Agda}，它是 `Tri`{.Agda} 的层化存在量化。目标 `m ≡ m'`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是层：`sepSheaf`{.Agda} 说在稠密假设下相等的两个元素相等。于是 `rec♯`{.Agda} 适用。
 <!--ja-->
-二つの最小要素 `m`{.Agda} と `m'`{.Agda} を比較するために、`Tri`{.Agda} の層化存在量化である `tri∙ m m'`{.Agda} を除去する。目標 `m ≡ m'`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので零化命題である。`sepSheaf`{.Agda} は、稠密な仮定のもとで等しい二つの要素が等しいことを述べる。したがって `rec♯`{.Agda} が使え、`decide`{.Agda} が三つの場合を検査する。`m <∙ m'`{.Agda} なら、`m'`{.Agda} は最小であり `m`{.Agda} は述語を満たすので、`m`{.Agda} が真に `m'`{.Agda} より小さいはずがない。矛盾である。これは不可能な場合から任意の目標を導く `⊥₀-rec`{.Agda} による。対称な場合も同様である。残る場合では、比較そのものがパス `e : m ≡ m'`{.Agda} を渡してくるので、それを直接返す。`Σ≡Prop`{.Agda} と合わせて、これが `isPropLeastOf`{.Agda} を証明する。台が集合かつ層であれば `P`{.Agda} の最小証人の型は命題であり、したがって最小性は存在すれば一意である。
+二つの最小要素 `m`{.Agda} と `m'`{.Agda} を比較するために、`Tri`{.Agda} の層化存在量化である `tri∙ m m'`{.Agda} を除去する。目標 `m ≡ m'`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので零化命題である。`sepSheaf`{.Agda} は、稠密な仮定のもとで等しい二つの要素が等しいことを述べる。したがって `rec♯`{.Agda} が使える。
 <!--/-->
 
 ```agda
     where
     nullPath : isNull ℓ ((m ≡ m') , setA m m')
     nullPath Q d f = sepSheaf sA Q d m m' f
+```
+
+<!--en-->
+The function `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, then `m'`{.Agda} is least and `m`{.Agda} satisfies the predicate, so `m`{.Agda} should not be strictly below `m'`{.Agda}: contradiction, via `⊥₀-rec`{.Agda}, which discharges any goal from an impossible case. The symmetric case is analogous. In the remaining case the comparison itself hands over the path `e : m ≡ m'`{.Agda}, which is returned directly. Together with `Σ≡Prop`{.Agda}, this proves `isPropLeastOf`{.Agda}: for a carrier that is a set and a sheaf, the type of least witnesses for `P`{.Agda} is a proposition, so leastness, once it exists, is unique.
+<!--zh-->
+函数 `decide`{.Agda} 检查三种情形。若 `m <∙ m'`{.Agda}，则 `m'`{.Agda} 是极小元而 `m`{.Agda} 满足谓词，于是 `m`{.Agda} 不应严格小于 `m'`{.Agda}：矛盾，经由 `⊥₀-rec`{.Agda}，它从不可能情形导出任何目标。对称情形类似。剩下的情形中比较本身交出路径 `e : m ≡ m'`{.Agda}，直接返回即可。结合 `Σ≡Prop`{.Agda}，这证明了 `isPropLeastOf`{.Agda}：对既是集合又是层的载体，`P`{.Agda} 的极小见证类型是命题，故极小性一旦存在便唯一。
+<!--ja-->
+関数 `decide`{.Agda} が三つの場合を検査する。`m <∙ m'`{.Agda} なら、`m'`{.Agda} は最小であり `m`{.Agda} は述語を満たすので、`m`{.Agda} が真に `m'`{.Agda} より小さいはずがない。矛盾である。これは不可能な場合から任意の目標を導く `⊥₀-rec`{.Agda} による。対称な場合も同様である。残る場合では、比較そのものがパス `e : m ≡ m'`{.Agda} を渡してくるので、それを直接返す。`Σ≡Prop`{.Agda} と合わせて、これが `isPropLeastOf`{.Agda} を証明する。台が集合かつ層であれば `P`{.Agda} の最小証人の型は命題であり、したがって最小性は存在すれば一意である。
+<!--/-->
+
+```agda
     decide : Tri (m <∙ m') (m ≡ m') (m' <∙ m) → m ≡ m'
     decide (lt m<m') = ⊥₀-rec (minm' m pm m<m')
     decide (eq e)    = e
@@ -259,33 +280,77 @@ The elimination of the hypothesis is legitimate because the target is itself a s
 ```
 
 <!--en-->
-The auxiliary definitions fix what the descent proves. The proposition `Goal`{.Agda} is the sheaf existential of a least witness, and `Z a`{.Agda} says that if `a`{.Agda} satisfies `P`{.Agda} then `Goal`{.Agda} holds; `nullZ`{.Agda} shows that every `Z a`{.Agda} is null, because its conclusion `Goal`{.Agda} is. At each element the search forms the proposition `Smaller a`{.Agda}: whether there merely exists an element strictly below `a`{.Agda} that still satisfies `P`{.Agda}. This is an `hProp`{.Agda} because its underlying type is a propositional truncation, so the case analysis `byCases`{.Agda}, which eliminates the internal decision `em`{.Agda} into a null goal, applies to it; the level bookkeeping ensures the decision is taken at exactly the level of the data involved.
+The auxiliary definitions fix what the descent proves. The first is the case analysis on the internal decision: `byCases`{.Agda} uses `rec♯`{.Agda} to eliminate the decision `em Q`{.Agda} into any null goal, and the level bookkeeping ensures the decision is taken at exactly the level of the data involved.
 <!--zh-->
-这些辅助定义确定下降要证明什么。命题 `Goal`{.Agda} 是极小见证的层化存在量化；`Z a`{.Agda} 说若 `a`{.Agda} 满足 `P`{.Agda} 则 `Goal`{.Agda} 成立；`nullZ`{.Agda} 证明每个 `Z a`{.Agda} 都是零化命题，因为它的结论 `Goal`{.Agda} 是。在每个元素处，搜索构造命题 `Smaller a`{.Agda}：是否「仅仅存在」一个严格位于 `a`{.Agda} 之下且仍满足 `P`{.Agda} 的元素。由于它的底层类型是命题截断，它是一个 `hProp`{.Agda}，把内部判定 `em`{.Agda} 消去到零化目标中的分情形 `byCases`{.Agda} 因此适用于它；层级簿记保证判定恰好在所涉数据所在的层级作出。
+这些辅助定义确定下降要证明什么。第一个是对内部判定的分情形：`byCases`{.Agda} 用 `rec♯`{.Agda} 把判定 `em Q`{.Agda} 消去到任意零化目标中；层级簿记保证判定恰好在所涉数据所在的层级作出。
 <!--ja-->
-これらの補助定義は、降下が何を証明するのかを定める。命題 `Goal`{.Agda} は最小証人の層化存在量化であり、`Z a`{.Agda} は `a`{.Agda} が `P`{.Agda} を満たすなら `Goal`{.Agda} が成り立つことを述べる。`nullZ`{.Agda} は、結論 `Goal`{.Agda} が零化命題なので、各 `Z a`{.Agda} も零化命題であることを示す。各要素で、探索は命題 `Smaller a`{.Agda} を構成する。すなわち、真に `a`{.Agda} より小さく `P`{.Agda} を満たす要素が「単に存在する」かどうかである。その基礎型は命題的な切り詰めなのでこれは `hProp`{.Agda} であり、内部の判定 `em`{.Agda} を零化命題のゴールへ除去する場合分け `byCases`{.Agda} が適用できる。レベルの帳簿づけにより、判定はまさに関係するデータのレベルで行われる。
+これらの補助定義は、降下が何を証明するのかを定める。最初は内部の判定についての場合分けである。`byCases`{.Agda} は `rec♯`{.Agda} によって判定 `em Q`{.Agda} を任意の零化命題のゴールへ除去し、レベルの帳簿づけにより、判定はまさに関係するデータのレベルで行われる。
 <!--/-->
 
 ```agda
     byCases : ∀ {ℓ'} (Q : hProp (ℓ-max ℓc (ℓ-suc ℓ))) (Z : hProp ℓ') → isNull ℓ Z
             → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
     byCases Q Z nZ f g = rec♯ Z nZ (⊎-rec f g) (em Q)
+```
+
+<!--en-->
+The proposition `Goal`{.Agda} is the sheaf existential of a least witness, the target of the whole descent.
+<!--zh-->
+命题 `Goal`{.Agda} 是极小见证的层化存在量化，即整个下降的目标。
+<!--ja-->
+命題 `Goal`{.Agda} は最小証人の層化存在量化であり、降下全体の目標である。
+<!--/-->
+
+```agda
     Goal : hProp (ℓ-max ℓc (ℓ-suc ℓ))
     Goal = ∥ Σ[ m ∶ A ] IsLeast P m ∥♯ₚ[ ℓ ]
+```
+
+<!--en-->
+At each element the search forms the proposition `Smaller a`{.Agda}: whether there merely exists an element strictly below `a`{.Agda} that still satisfies `P`{.Agda}. This is an `hProp`{.Agda} because its underlying type is a propositional truncation, so the case analysis `byCases`{.Agda} applies to it.
+<!--zh-->
+在每个元素处，搜索构造命题 `Smaller a`{.Agda}：是否「仅仅存在」一个严格位于 `a`{.Agda} 之下且仍满足 `P`{.Agda} 的元素。由于它的底层类型是命题截断，它是一个 `hProp`{.Agda}，分情形 `byCases`{.Agda} 因此适用于它。
+<!--ja-->
+各要素で、探索は命題 `Smaller a`{.Agda} を構成する。すなわち、真に `a`{.Agda} より小さく `P`{.Agda} を満たす要素が「単に存在する」かどうかである。その基礎型は命題的な切り詰めなのでこれは `hProp`{.Agda} であり、場合分け `byCases`{.Agda} が適用できる。
+<!--/-->
+
+```agda
     Smaller : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
     Smaller a = ∥ Σ[ b ∶ A ] ((b <∙ a) × ⟨ P b ⟩♯) ∥ₚ
+```
+
+<!--en-->
+The statement carried along the descent is `Z a`{.Agda}: if `a`{.Agda} satisfies `P`{.Agda}, then `Goal`{.Agda} holds.
+<!--zh-->
+沿下降携带的陈述是 `Z a`{.Agda}：若 `a`{.Agda} 满足 `P`{.Agda}，则 `Goal`{.Agda} 成立。
+<!--ja-->
+降下に沿って運ばれる主張は `Z a`{.Agda} である。`a`{.Agda} が `P`{.Agda} を満たすなら `Goal`{.Agda} が成り立つ、というものである。
+<!--/-->
+
+```agda
     Z : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
     Z a = P a .fst ⇒ Goal
+```
+
+<!--en-->
+The induction along the well-order needs its motive to be null, and `nullZ`{.Agda} shows that every `Z a`{.Agda} is null, because its conclusion `Goal`{.Agda} is.
+<!--zh-->
+沿良序的归纳要求动机是零化命题，`nullZ`{.Agda} 证明每个 `Z a`{.Agda} 都是零化命题，因为它的结论 `Goal`{.Agda} 是。
+<!--ja-->
+整列順序に沿った帰納は、動機が零化命題であることを要求する。`nullZ`{.Agda} は、結論 `Goal`{.Agda} が零化命題なので、各 `Z a`{.Agda} も零化命題であることを示す。
+<!--/-->
+
+```agda
     nullZ : (a : A) → isNull ℓ (Z a)
     nullZ a Q d f p = null∥∥♯ _ Q d λ q → f q p
 ```
 
 <!--en-->
-The step function assumes the induction hypothesis `ih`{.Agda}, which gives `Z b`{.Agda} for every `b`{.Agda} strictly below `a`{.Agda}, and a proof `pa`{.Agda} that `a`{.Agda} satisfies `P`{.Agda}. Applying `byCases`{.Agda} to `Smaller a`{.Agda} yields either a proof or a refutation, and each branch produces `Goal`{.Agda}. In the positive case, `descend`{.Agda} eliminates the truncated statement into the proposition-valued goal, handing a genuine element `b`{.Agda} strictly below `a`{.Agda} with `P b`{.Agda}; the induction hypothesis at `b`{.Agda} continues the descent. In the negative case, `stop`{.Agda} observes that no element below `a`{.Agda} satisfies `P`{.Agda}, so `a`{.Agda} itself, packaged by `∣_∣♯`{.Agda}, is least. Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}, which runs `step`{.Agda} along the sheafified accessibility `wf∙`{.Agda}. This is the descent step, and the accessibility data is what guarantees it cannot go on forever.
+The step function assumes the induction hypothesis `ih`{.Agda}, which gives `Z b`{.Agda} for every `b`{.Agda} strictly below `a`{.Agda}, and a proof `pa`{.Agda} that `a`{.Agda} satisfies `P`{.Agda}. Applying `byCases`{.Agda} to `Smaller a`{.Agda} yields either a proof or a refutation, and each branch produces `Goal`{.Agda}. In the positive case, `descend`{.Agda} eliminates the truncated statement into the proposition-valued goal, handing a genuine element `b`{.Agda} strictly below `a`{.Agda} with `P b`{.Agda}; the induction hypothesis at `b`{.Agda} continues the descent.
 <!--zh-->
-步函数 `step`{.Agda} 假设归纳假设 `ih`{.Agda}，它对每个严格位于 `a`{.Agda} 之下的 `b`{.Agda} 给出 `Z b`{.Agda}，并假设 `pa`{.Agda} 证明 `a`{.Agda} 满足 `P`{.Agda}。把 `byCases`{.Agda} 用于 `Smaller a`{.Agda} 得到证明或反驳，两个分支都产生 `Goal`{.Agda}。肯定情形中，`descend`{.Agda} 把截断陈述消去到命题值的目标，交出真正的元素 `b`{.Agda}，严格小于 `a`{.Agda} 且满足 `P b`{.Agda}；`b`{.Agda} 处的归纳假设让下降继续。否定情形中，`stop`{.Agda} 发现 `a`{.Agda} 之下没有元素满足 `P`{.Agda}，所以 `a`{.Agda} 本身经 `∣_∣♯`{.Agda} 打包后就是极小的。最后 `start`{.Agda} 把初始见证交给 `Sheafified.induction`{.Agda}，由它沿层化的可及性 `wf∙`{.Agda} 运行 `step`{.Agda}。这就是下降步，正是可及性数据保证它不会无限继续。
+步函数 `step`{.Agda} 假设归纳假设 `ih`{.Agda}，它对每个严格位于 `a`{.Agda} 之下的 `b`{.Agda} 给出 `Z b`{.Agda}，并假设 `pa`{.Agda} 证明 `a`{.Agda} 满足 `P`{.Agda}。把 `byCases`{.Agda} 用于 `Smaller a`{.Agda} 得到证明或反驳，两个分支都产生 `Goal`{.Agda}。肯定情形中，`descend`{.Agda} 把截断陈述消去到命题值的目标，交出真正的元素 `b`{.Agda}，严格小于 `a`{.Agda} 且满足 `P b`{.Agda}；`b`{.Agda} 处的归纳假设让下降继续。
 <!--ja-->
-ステップ関数 `step`{.Agda} は、真に `a`{.Agda} より下の各 `b`{.Agda} に対して `Z b`{.Agda} を与える帰納法の仮定 `ih`{.Agda} と、`a`{.Agda} が `P`{.Agda} を満たすことの証明 `pa`{.Agda} を仮定する。`byCases`{.Agda} を `Smaller a`{.Agda} に適用すると証明か反証が得られ、どちらの場合も `Goal`{.Agda} が作られる。肯定の場合、`descend`{.Agda} は切り詰められた主張を命題値の目標へと除去し、真に `a`{.Agda} より小さく `P b`{.Agda} を満たす実際の要素 `b`{.Agda} を渡す。`b`{.Agda} での帰納法の仮定が降下を続ける。否定の場合、`stop`{.Agda} は `a`{.Agda} より下に `P`{.Agda} を満たす要素がないことを見て取り、`∣_∣♯`{.Agda} で包んだ `a`{.Agda} 自身が最小であるとする。最後に `start`{.Agda} が出発点の証人を `Sheafified.induction`{.Agda} に渡し、それが層化された到達可能性 `wf∙`{.Agda} に沿って `step`{.Agda} を走らせる。これが降下の一段であり、これが無限に続かないことを保証するのは到達可能性のデータである。
+ステップ関数 `step`{.Agda} は、真に `a`{.Agda} より下の各 `b`{.Agda} に対して `Z b`{.Agda} を与える帰納法の仮定 `ih`{.Agda} と、`a`{.Agda} が `P`{.Agda} を満たすことの証明 `pa`{.Agda} を仮定する。`byCases`{.Agda} を `Smaller a`{.Agda} に適用すると証明か反証が得られ、どちらの場合も `Goal`{.Agda} が作られる。肯定の場合、`descend`{.Agda} は切り詰められた主張を命題値の目標へと除去し、真に `a`{.Agda} より小さく `P b`{.Agda} を満たす実際の要素 `b`{.Agda} を渡す。`b`{.Agda} での帰納法の仮定が降下を続ける。
 <!--/-->
 
 ```agda
@@ -294,8 +359,30 @@ The step function assumes the induction hypothesis `ih`{.Agda}, which gives `Z b
       where
       descend : ⟨ Smaller a ⟩ → ⟨ Goal ⟩
       descend = rec₁ (Goal .snd) λ s → ih (s .fst) (s .snd .fst) (s .snd .snd)
+```
+
+<!--en-->
+In the negative case, `stop`{.Agda} observes that no element below `a`{.Agda} satisfies `P`{.Agda}, so `a`{.Agda} itself, packaged by `∣_∣♯`{.Agda}, is least.
+<!--zh-->
+否定情形中，`stop`{.Agda} 发现 `a`{.Agda} 之下没有元素满足 `P`{.Agda}，所以 `a`{.Agda} 本身经 `∣_∣♯`{.Agda} 打包后就是极小的。
+<!--ja-->
+否定の場合、`stop`{.Agda} は `a`{.Agda} より下に `P`{.Agda} を満たす要素がないことを見て取り、`∣_∣♯`{.Agda} で包んだ `a`{.Agda} 自身が最小であるとする。
+<!--/-->
+
+```agda
       stop : ⟨ ¬ Smaller a ⟩ → ⟨ Goal ⟩
       stop nsm = ∣ a , pa , (λ b pb b<a → nsm ∣ b , b<a , pb ∣₁) ∣♯
+```
+
+<!--en-->
+Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}, which runs `step`{.Agda} along the sheafified accessibility `wf∙`{.Agda}. This is the descent step, and the accessibility data is what guarantees it cannot go on forever.
+<!--zh-->
+最后 `start`{.Agda} 把初始见证交给 `Sheafified.induction`{.Agda}，由它沿层化的可及性 `wf∙`{.Agda} 运行 `step`{.Agda}。这就是下降步，正是可及性数据保证它不会无限继续。
+<!--ja-->
+最後に `start`{.Agda} が出発点の証人を `Sheafified.induction`{.Agda} に渡し、それが層化された到達可能性 `wf∙`{.Agda} に沿って `step`{.Agda} を走らせる。これが降下の一段であり、これが無限に続かないことを保証するのは到達可能性のデータである。
+<!--/-->
+
+```agda
     start : Σ[ a ∶ A ] ⟨ P a ⟩♯ → ⟨ Goal ⟩
     start s = Sheafified.induction _<∙_ ℓ wf∙ Z nullZ step (s .fst) (s .snd)
 ```
@@ -317,11 +404,11 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
 </details>
 
 <!--en-->
-The search so far yields only a sheaf existential of a least witness. The module `Least`{.Agda} turns it into data. It assumes Ω♯-resizing `Ωr : ΩResizing♯ ℓ`{.Agda} and a carrier `A : Type (ℓ-suc ℓ)`{.Agda} that is a set and a sheaf. Its operation `leastOf`{.Agda} applies `leastExists`{.Agda} with the internal excluded middle that `Classical`{.Agda} derives from the null resizing `Ω♯r→NR Ωr`{.Agda}, and then extracts: leastness is null and least witnesses are unique, so the definite description `extract`{.Agda} returns an actual least element together with its leastness data. Model-facing constructions normally need a narrower boundary. If `P`{.Agda} is supplied through `FormulaPredicate`{.Agda}, its formula, environment, and reading theorem travel with it, and the truth values are those of the logic of null propositions; `leastOfFormula`{.Agda} performs the same search but makes that definability evidence part of the theorem's input. Formula-facing code should call `leastOfFormula`{.Agda}.
+The search so far yields only a sheaf existential of a least witness. The module `Least`{.Agda} turns it into data. It assumes Ω♯-resizing `Ωr : ΩResizing♯ ℓ`{.Agda} and a carrier `A : Type (ℓ-suc ℓ)`{.Agda} that is a set and a sheaf, together with a strict well-order `w`{.Agda} on it.
 <!--zh-->
-到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙换级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是层的载体 `A : Type (ℓ-suc ℓ)`{.Agda}。它的运算 `leastOf`{.Agda} 先用 `Classical`{.Agda} 由零化命题换级 `Ω♯r→NR Ωr`{.Agda} 导出的内部排中律应用 `leastExists`{.Agda}，再作提取：最小性是零化命题，极小见证又唯一，所以限定摹状词 `extract`{.Agda} 返回真正的极小元及其最小性数据。面向模型的构造通常需要更窄的边界。若通过 `FormulaPredicate`{.Agda} 供给 `P`{.Agda}，它的公式、环境与读取定理便会随之同行，真值则取零化命题逻辑的真值；`leastOfFormula`{.Agda} 执行同样的搜索，但把这份可定义性证据纳入定理的输入。面向公式的代码应调用 `leastOfFormula`{.Agda}。
+到目前为止，搜索只给出极小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设层化命题宇宙换级 `Ωr : ΩResizing♯ ℓ`{.Agda}，以及一个既是集合又是层的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
 <!--ja-->
-ここまでの探索は最小証人の層化存在量化を与えるだけである。モジュール `Least`{.Agda} はそれをデータに変える。層化命題宇宙リサイズ `Ωr : ΩResizing♯ ℓ`{.Agda} と、集合かつ層である台 `A : Type (ℓ-suc ℓ)`{.Agda} を仮定する。その演算 `leastOf`{.Agda} は、`Classical`{.Agda} が零化命題リサイズ `Ω♯r→NR Ωr`{.Agda} から導く内部排中律で `leastExists`{.Agda} を適用してから取り出す。最小性は零化命題であり最小証人は一意なので、確定記述 `extract`{.Agda} が実際の最小要素とその最小性のデータを返す。モデルに面する構成には通常、より狭い境界が要る。`P`{.Agda} を `FormulaPredicate`{.Agda} を通して与えれば、その論理式、環境、読み取り定理も一緒に運ばれ、真理値は零化命題の論理のものになる。`leastOfFormula`{.Agda} は同じ探索を行うが、この定義可能性の証拠を定理の入力の一部にする。論理式に面するコードは `leastOfFormula`{.Agda} を使うべきである。
+ここまでの探索は最小証人の層化存在量化を与えるだけである。モジュール `Least`{.Agda} はそれをデータに変える。層化命題宇宙リサイズ `Ωr : ΩResizing♯ ℓ`{.Agda} と、集合かつ層である台 `A : Type (ℓ-suc ℓ)`{.Agda}、およびその上の狭義整列順序 `w`{.Agda} を仮定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -333,14 +420,43 @@ module Least (Ωr : ΩResizing♯ ℓ) {A : Type (ℓ-suc ℓ)} (w : SWO♯ A)
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The operation `leastOf`{.Agda} applies `leastExists`{.Agda} with the internal excluded middle that `Classical`{.Agda} derives from the null resizing `Ω♯r→NR Ωr`{.Agda}, and then extracts: leastness is null and least witnesses are unique, so the definite description `extract`{.Agda} returns an actual least element together with its leastness data.
+<!--zh-->
+运算 `leastOf`{.Agda} 先用 `Classical`{.Agda} 由零化命题换级 `Ω♯r→NR Ωr`{.Agda} 导出的内部排中律应用 `leastExists`{.Agda}，再作提取：最小性是零化命题，极小见证又唯一，所以限定摹状词 `extract`{.Agda} 返回真正的极小元及其最小性数据。
+<!--ja-->
+演算 `leastOf`{.Agda} は、`Classical`{.Agda} が零化命題リサイズ `Ω♯r→NR Ωr`{.Agda} から導く内部排中律で `leastExists`{.Agda} を適用してから取り出す。最小性は零化命題であり最小証人は一意なので、確定記述 `extract`{.Agda} が実際の最小要素とその最小性のデータを返す。
+<!--/-->
+
 ```agda
   leastOf : (P : A → Ω♯ ℓ) → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast w P a
   leastOf P t = extract sA (λ a → IsLeast w P a , isPropIsLeast w P a)
     (nullIsLeast w P) unique (leastExists w (Classical.excluded-middle (Ω♯r→NR Ωr)) P t)
     where
+```
+
+<!--en-->
+The uniqueness that `extract`{.Agda} asks for is `isPropLeastOf`{.Agda}: two least elements form equal pairs, and the first projection of that equality equates them.
+<!--zh-->
+`extract`{.Agda} 所要求的唯一性正是 `isPropLeastOf`{.Agda}：两个极小元构成的二元组相等，取这个等式的第一投影便得到它们相等。
+<!--ja-->
+`extract`{.Agda} が要求する一意性は `isPropLeastOf`{.Agda} である。二つの最小要素の対は等しく、その等式の第一射影が二つの要素を等しくする。
+<!--/-->
+
+```agda
     unique : (m m' : A) → IsLeast w P m → IsLeast w P m' → m ≡ m'
     unique m m' lm lm' = cong (λ p → p .fst) (isPropLeastOf w setA sA P (m , lm) (m' , lm'))
+```
 
+<!--en-->
+Model-facing constructions normally need a narrower boundary. If `P`{.Agda} is supplied through `FormulaPredicate`{.Agda}, its formula, environment, and reading theorem travel with it, and the truth values are those of the logic of null propositions; `leastOfFormula`{.Agda} performs the same search but makes that definability evidence part of the theorem's input. Formula-facing code should call `leastOfFormula`{.Agda}.
+<!--zh-->
+面向模型的构造通常需要更窄的边界。若通过 `FormulaPredicate`{.Agda} 供给 `P`{.Agda}，它的公式、环境与读取定理便会随之同行，真值则取零化命题逻辑的真值；`leastOfFormula`{.Agda} 执行同样的搜索，但把这份可定义性证据纳入定理的输入。面向公式的代码应调用 `leastOfFormula`{.Agda}。
+<!--ja-->
+モデルに面する構成には通常、より狭い境界が要る。`P`{.Agda} を `FormulaPredicate`{.Agda} を通して与えれば、その論理式、環境、読み取り定理も一緒に運ばれ、真理値は零化命題の論理のものになる。`leastOfFormula`{.Agda} は同じ探索を行うが、この定義可能性の証拠を定理の入力の一部にする。論理式に面するコードは `leastOfFormula`{.Agda} を使うべきである。
+<!--/-->
+
+```agda
   leastOfFormula : ∀ {ℓk} {𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)}
       {K : Type ℓk} {ι : K → ZFStructure.S 𝒮} {P : A → Ω♯ ℓ}
     → Semantics.FormulaPredicate 𝒮 (sheafTruth _) A K ι P
