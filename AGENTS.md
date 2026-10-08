@@ -22,9 +22,12 @@ not implicit defaults for either layer.
 
 `site/` owns durable instance configuration, authoring specifications and editorial
 metadata, including the policies used by non-website proof/prose checks. `dev/`
-is a working area for research and active investigations, not a permanent config
-store. Promote lasting decisions into `site/` or the source book, then remove
-completed one-off scripts and reports. Preserve referenced research evidence.
+is the long-lived development workspace, not a config store. It holds two
+continuously maintained handbooks (the Cubical Agda performance handbook and the
+owner's prose-craft guide), research evidence and active investigations; see
+`dev/README.md`. Promote lasting decisions into `site/` or the source book,
+remove one-off scripts and reports when their task ends, and preserve
+referenced research evidence.
 
 Read the relevant specifications before changing an area:
 
@@ -33,6 +36,8 @@ Read the relevant specifications before changing an area:
 | Mathematical modules and dependencies | Actual definitions and imports under `src/`; `site/TEACHING.md` for the parallel teaching architecture |
 | Agda conventions and notation | `site/STYLE-agda.md`, `src/README.md` |
 | Trilingual literary exposition | `site/STYLE-i18n.md` |
+| The owner's prose-craft preferences | `dev/craft-base-classical-choice.md` |
+| Cubical Agda typechecking time and memory | `dev/cubical-agda-performance.md` |
 | Terminology and reader introductions | `site/glossary.toml`, `site/GLOSSARY.md` |
 | Chapter order, routes, titles and review status | `site/reading-catalog.json` |
 | Markdown contract and reusable markup | `outcrop/docs/RENDERER-MARKDOWN.md`, `outcrop/docs/RENDERER-RECIPES.md` |

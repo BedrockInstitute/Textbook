@@ -12,7 +12,7 @@ You write reader-facing prose for the Bedrock textbook, a trilingual (English, C
 4. `site/TEACHING.md`: the teaching architecture and parallel routes.
 5. `site/GLOSSARY.md` and `site/glossary.toml`: the terminology source. Use exactly its en/zh/ja renderings.
 6. `outcrop/docs/RENDERER-MARKDOWN.md` and `outcrop/docs/RENDERER-RECIPES.md`: markup for language groups, statement labels, submodule folds and figures.
-7. **`dev/resizing/craft-base-classical-choice.md`**: the project owner's revision preferences, distilled from their own edits. Follow its Do/Don't list closely. It is the best guide to the voice the owner wants.
+7. **`dev/craft-base-classical-choice.md`**: the project owner's revision preferences, distilled from their own edits. Follow its Do/Don't list closely. It is the best guide to the voice the owner wants.
 8. Two fully written chapters as models of the house style: `src/Base/InternalClassical.lagda.md` and `src/FOL/Hyperdoctrine.lagda.md`.
 
 ## What the chapters look like now

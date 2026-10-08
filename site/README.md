@@ -47,8 +47,9 @@ Directory ownership does not make configuration dependent on running a renderer.
 
 Inline LaTeX is otherwise restricted to standalone displays, figures and
 figure-explanation paragraphs using `图中的` / `in the figure` / `図中の`.
-This mechanical allowance is local to the paragraph, not a human approval. The
-active inventory is [dev/INLINE-LATEX-REVIEW.md](../dev/INLINE-LATEX-REVIEW.md);
+This mechanical allowance is local to the paragraph, not a human approval. An
+inventory for review can be generated with
+`.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-math-inventory markdown`;
 unreviewed occurrences fail lint unless an explicit temporary allowance is active
 while the chapter's catalog flag is `human_reviewed: false`. Text edits and bulk
 replacements are allowed; changing that flag to true ends the allowance. The

@@ -272,12 +272,11 @@ These items are working material for this refactor. Delete them once their lasti
 - **`dev/resizing/`, the whole directory.** It holds the prototypes, probes and research reports, `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements and the open-problems note.
   - Before deleting, decide whether `open-problems.md` and `literature/REPORT.md` (the gap analysis and references) should go into a durable research note or the book's bibliography.
   - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
-- **`dev/INLINE-LATEX-REVIEW.md`.** It is a generated inventory and already stale: it still lists the deleted `Base.Choice`. Regenerate it when inline-LaTeX review resumes, and delete it when that review is complete. Remove its two references in `site/README.md` together with it.
 - **Session scratchpad.** It is not in Git and needs no action.
 
 These items are not temporary and stay:
 
 - `dev/README.md`, the workspace guide, which is referenced by `README.md` and `docs/*/README.md`;
-- `dev/cubical-agda-performance.md`, a durable handbook referenced by `AGENTS.md`. Consider moving it to `site/`.
+- `dev/cubical-agda-performance.md` and `dev/craft-base-classical-choice.md`, the two living handbooks (owner decision, 2026-10-08), which stay in the root of `dev/`.
 
 For each file in `dev/literature/`, the owner decides; see the coordinator's list from 2026-10-08.

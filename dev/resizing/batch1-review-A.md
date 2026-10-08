@@ -15,7 +15,7 @@
 Status 2026-10-06. Batch-1 code is in the overlay `dev/resizing/next/`, written
 as plain `.agda` without prose. Module paths match `src/`. Nothing in `src/` has
 been changed yet. In 1b each module becomes a trilingual `.lagda.md` in `src/`,
-written following `dev/resizing/craft-base-classical-choice.md`.
+written following `dev/craft-base-classical-choice.md`.
 
 ## 1. Verification of 1a
 

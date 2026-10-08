@@ -1,6 +1,10 @@
 # Craft lessons from Base.Classical and Base.Choice
 
-Working note for the `research/resizing` replacement chapters. It describes
+This is the owner's prose-craft guide, a living handbook like the performance
+handbook (see `dev/README.md`). Read it before writing or revising the book's
+exposition, and extend it whenever the owner's own revisions teach a new
+lesson. It was first written for the `research/resizing` replacement chapters,
+from the two human-reviewed chapters below. It describes
 `src/Base/Classical.lagda.md` (491 lines, last touched in `cc0d4a76`) and
 `src/Base/Choice.lagda.md` (887 lines, last touched in `7b3c2a1e`). Both are marked
 `human_reviewed: true`. Line numbers without a commit refer to these HEAD files.
