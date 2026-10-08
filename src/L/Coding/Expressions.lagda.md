@@ -319,18 +319,6 @@ sucAtL-adequate i j γ =
 numL : (k : ℕ) → InL (# k)
 numL k = subst (λ w → ⟨ isL w ⟩) (numeralL-fst k) (numeralL k .snd)
 
-numS : ℕ → S
-numS k = # k , numL k
-
-numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
-numS-fst k = refl
-
-memS : (A : S) (z : V♯) → z ∈ᵗ A .fst → S
-memS A z h = z , isL-trans h (A .snd)
-
-memS-fst : (A : S) (z : V♯) (h : z ∈ᵗ A .fst) → (memS A z h) .fst ≡ z
-memS-fst A z h = refl
-
 private
   bddSgl0 : ∀ {n} (k : Fin n) → BoundedFo InL (sgl0At k)
   bddSgl0 k = (_ , (_ , _)) , (_ , (_ , _))

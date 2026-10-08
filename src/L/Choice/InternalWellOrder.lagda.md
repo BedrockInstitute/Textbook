@@ -48,7 +48,7 @@ open import L.Choice.NameComparison {ℓ} Ωr using ( StepAt )
 open import L.Choice.OrderTable {ℓ} Ωr using ( IsRel; ixRel-fill; ixRel-rep )
 open import L.Choice.StageOrderAdequacy {ℓ} Ωr
   using ( CodesAt; CodesAt-in; CodesAt-out; stepOrder; module Ordered
-        ; towerS; towerS-fst; powS; powS-fst; sh2; sh3; StpOut; StpIn )
+        ; towerS; towerS-fst; powS; powS-fst; StpOut; StpIn )
 open import L.Choice.NameComparisonAdequacy {ℓ} Ωr using ( module At )
 open import L.Choice.EarliestDisagreement {ℓ} Ωr using ( codeOrder; codeOrder-fill; codeOrder-rep )
 open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt )

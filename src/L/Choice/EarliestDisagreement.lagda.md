@@ -54,7 +54,7 @@ open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt; module Rec
 open import L.Hierarchy {ℓ} Ωr using ( Lset-only; Lset-defines )
 open import L.Coding.Model {ℓ} Ωr using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
 open import L.Coding.Expressions {ℓ} Ωr
-  using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6; numS; numS-fst; memS; memS-fst )
+  using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6; numL )
 import FOL.Absoluteness
 import FOL.ZFModel
 ```
@@ -86,6 +86,24 @@ opaque
 
   stageS-fst : (n : ℕ) → (stageS n) .fst ≡ finiteStage n
   stageS-fst n = refl
+
+  numS : ℕ → S
+  numS k = # k , numL k
+
+  numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
+  numS-fst k = refl
+
+  memS : (A : S) (z : V♯) → z ∈ᵗ A .fst → S
+  memS A z h = z , isL-trans h (A .snd)
+
+  memS-fst : (A : S) (z : V♯) (h : z ∈ᵗ A .fst) → (memS A z h) .fst ≡ z
+  memS-fst A z h = refl
+
+  prS : S → S → S
+  prS a b = prʟ a b
+
+  prS-fst : (a b : S) → (prS a b) .fst ≡ pr (a .fst) (b .fst)
+  prS-fst a b = prʟ-fst a b
 
 stageEl : (n : ℕ) (x : V♯) → x ∈ᵗ finiteStage n → S
 stageEl n x h = x , Lset→isL (# n) (numeral-ord n) x h
@@ -235,15 +253,15 @@ relAt-out (suc n) zv h = bind♯ cond
 
 relAt-in 0 zv (x , (y , (x∈ , (y∈ , (qq , hb))))) = ⊥*-rec hb
 relAt-in (suc n) zv (x , (y , (x∈ , (y∈ , (qq , hb))))) =
-  subst (λ t → t ∈ᵗ (relAt (suc n)) .fst) (prʟ-fst x y ∙ sym qq)
-    (subst ⟨_⟩♯ (sym (relAt-mem n (prʟ x y))) (inBound , cond))
+  subst (λ t → t ∈ᵗ (relAt (suc n)) .fst) (prS-fst x y ∙ sym qq)
+    (subst ⟨_⟩♯ (sym (relAt-mem n (prS x y))) (inBound , cond))
   where
-  inBound : ⟨ prʟ x y ∈ˢ pairsAt (suc n) .fst ⟩♯
-  inBound = subst (λ t → t ∈ᵗ (pairsAt (suc n) .fst) .fst) (sym (prʟ-fst x y))
+  inBound : ⟨ prS x y ∈ˢ pairsAt (suc n) .fst ⟩♯
+  inBound = subst (λ t → t ∈ᵗ (pairsAt (suc n) .fst) .fst) (sym (prS-fst x y))
     (pairsAt (suc n) .snd (x .fst) (y .fst) x∈ y∈)
 
   module P = Precedes s3 s2 s1 zero
-                      (y ∷ x ∷ stageS n ∷ relAt n ∷ prʟ x y ∷ [])
+                      (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ [])
                       (Rel n) (λ _ _ p → p) (λ _ _ p → p)
 
   held : ⟨ precedes (Rel n) (finiteStage n) (x .fst) (y .fst) ⟩
@@ -257,22 +275,22 @@ relAt-in (suc n) zv (x , (y , (x∈ , (y∈ , (qq , hb))))) =
       subst2 (λ s u → ⟨ before n s u ⟩)
         (sym (pr-inj qq' .fst)) (sym (pr-inj qq' .snd)) hbf
 
-  hprec : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prʟ x y ∷ [])
+  hprec : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ [])
           ⊨ PrecedesAt s3 s2 s1 zero ⟩♯
   hprec = P.PrecedesAt-in
     (subst (λ w → ⟨ precedes (Rel n) w (x .fst) (y .fst) ⟩) (sym (stageS-fst n))
       held)
 
-  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prʟ x y ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
+  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
   hpr = subst ⟨_⟩♯
     (sym (prAtL-adequate s4 s1 zero
-      (y ∷ x ∷ stageS n ∷ relAt n ∷ prʟ x y ∷ []))) (prʟ-fst x y)
+      (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []))) (prS-fst x y)
 
   onStage : (w : V♯) → w ∈ᵗ finiteStage (suc n)
           → w ∈ᵗ (stageS (suc n)) .fst
   onStage w hw = subst (λ t → w ∈ᵗ t) (sym (stageS-fst (suc n))) hw
 
-  cond : ⟨ (prʟ x y ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
+  cond : ⟨ (prS x y ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
   cond = ∣ relAt n , (refl
        , ∣ stageS n , (refl
        , ∣ x , (onStage (x .fst) x∈
@@ -798,7 +816,7 @@ smallStage X g = bd .fst , (bd .snd .fst , mem)
 
 private
   famOf : (k : ℕ) → Fin k → S
-  famOf k i = prʟ (numS (toℕ i)) (relAt (toℕ i))
+  famOf k i = prS (numS (toℕ i)) (relAt (toℕ i))
 
   famBnd : (k : ℕ) → Σ[ σ ∶ V♯ ] (IsOrd σ
          × ((i : Lift {ℓ-zero} {ℓ} (Fin k)) → (famOf k (lower i)) .fst ∈ᵗ Lset σ))
@@ -806,7 +824,7 @@ private
 
   famEq : (k : ℕ) (i : Fin k)
         → (famOf k i) .fst ≡ pr (# (toℕ i)) ((relAt (toℕ i)) .fst)
-  famEq k i = prʟ-fst (numS (toℕ i)) (relAt (toℕ i))
+  famEq k i = prS-fst (numS (toℕ i)) (relAt (toℕ i))
             ∙ cong (λ t → pr t ((relAt (toℕ i)) .fst)) (numS-fst (toℕ i))
 
 opaque
@@ -950,71 +968,71 @@ private
       atK : Σ[ j ∶ ℕ ] (c .fst ≡ # j)
           → Σ[ y ∶ S ] ( ⟨ (y ∷ c ∷ []) ⊨ φ ⟩♯
                        × ((y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ y) )
-      atK (j , qc) = prʟ c (relAt j) , (holds , only)
+      atK (j , qc) = prS c (relAt j) , (holds , only)
         where
-        holds : ⟨ (prʟ c (relAt j) ∷ c ∷ []) ⊨ φ ⟩♯
+        holds : ⟨ (prS c (relAt j) ∷ c ∷ []) ⊨ φ ⟩♯
         holds = PairRelGraph-in zero (suc zero)
-          (prʟ c (relAt j) ∷ c ∷ []) φ qφ (relAt j)
-          (prʟ-fst c (relAt j))
+          (prS c (relAt j) ∷ c ∷ []) φ qφ (relAt j)
+          (prS-fst c (relAt j))
           (relAt-graph zero (sh2 zero)
-            (relAt j ∷ prʟ c (relAt j) ∷ c ∷ [])
+            (relAt j ∷ prS c (relAt j) ∷ c ∷ [])
             j qc refl)
 
-        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ prʟ c (relAt j)
+        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ prS c (relAt j)
         only y' h = Σ≡Prop (λ t → (isL t) .snd)
-          (recPath (y' .fst) ((prʟ c (relAt j)) .fst) read
+          (recPath (y' .fst) ((prS c (relAt j)) .fst) read
             (PairRelGraph-out zero (suc zero) (y' ∷ c ∷ []) φ qφ h))
           where
           read : PairOf zero (suc zero) (y' ∷ c ∷ []) φ qφ
-               → y' .fst ≡ (prʟ c (relAt j)) .fst
+               → y' .fst ≡ (prS c (relAt j)) .fst
           read (z , (q , hg)) =
               q
             ∙ cong (pr (c .fst))
                 (rel-only zero (sh2 zero) (z ∷ y' ∷ c ∷ []) j qc hg)
-            ∙ sym (prʟ-fst c (relAt j))
+            ∙ sym (prS-fst c (relAt j))
 
     r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧̃ ((y ∷ c ∷ []) ⊨ φ)))
     r = hasReplacementL ωʟ φ fc
 
     inFam : (k : ℕ) → pr (# k) ((relAt k) .fst) ∈ᵗ (r .fst .fst) .fst
     inFam k = subst (λ t → t ∈ᵗ (r .fst .fst) .fst) qe
-      (subst ⟨_⟩♯ (sym (r .fst .snd (prʟ (numS k) (relAt k))))
+      (subst ⟨_⟩♯ (sym (r .fst .snd (prS (numS k) (relAt k))))
         ∣ numS k , (inω , holds) ∣♯)
       where
-      qe : (prʟ (numS k) (relAt k)) .fst ≡ pr (# k) ((relAt k) .fst)
-      qe = prʟ-fst (numS k) (relAt k)
+      qe : (prS (numS k) (relAt k)) .fst ≡ pr (# k) ((relAt k) .fst)
+      qe = prS-fst (numS k) (relAt k)
          ∙ cong (λ t → pr t ((relAt k) .fst)) (numS-fst k)
 
       inω : ⟨ numS k ∈ˢ ωʟ ⟩♯
       inω = subst (λ t → t ∈ᵗ ω) (sym (numS-fst k)) (#∈ω k)
 
-      holds : ⟨ (prʟ (numS k) (relAt k) ∷ numS k ∷ []) ⊨ φ ⟩♯
+      holds : ⟨ (prS (numS k) (relAt k) ∷ numS k ∷ []) ⊨ φ ⟩♯
       holds = PairRelGraph-in zero (suc zero)
-        (prʟ (numS k) (relAt k) ∷ numS k ∷ []) φ qφ (relAt k)
-        (prʟ-fst (numS k) (relAt k))
+        (prS (numS k) (relAt k) ∷ numS k ∷ []) φ qφ (relAt k)
+        (prS-fst (numS k) (relAt k))
         (relAt-graph zero (sh2 zero)
-          (relAt k ∷ prʟ (numS k) (relAt k) ∷ numS k ∷ []) k (numS-fst k) refl)
+          (relAt k ∷ prS (numS k) (relAt k) ∷ numS k ∷ []) k (numS-fst k) refl)
 
     outFam : (cS rS : S) (k : ℕ) → cS .fst ≡ # k
            → pr (cS .fst) (rS .fst) ∈ᵗ (r .fst .fst) .fst
            → rS .fst ≡ (relAt k) .fst
     outFam cS rS k qc h =
       recPath (rS .fst) ((relAt k) .fst) atD
-        (subst ⟨_⟩♯ (r .fst .snd (prʟ cS rS))
-          (subst (λ t → t ∈ᵗ (r .fst .fst) .fst) (sym (prʟ-fst cS rS)) h))
+        (subst ⟨_⟩♯ (r .fst .snd (prS cS rS))
+          (subst (λ t → t ∈ᵗ (r .fst .fst) .fst) (sym (prS-fst cS rS)) h))
       where
-      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩♯ × ⟨ (prʟ cS rS ∷ d ∷ []) ⊨ φ ⟩♯ )
+      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩♯ × ⟨ (prS cS rS ∷ d ∷ []) ⊨ φ ⟩♯ )
           → rS .fst ≡ (relAt k) .fst
       atD (d , (d∈ , hp)) = recPath (rS .fst) ((relAt k) .fst) read
-        (PairRelGraph-out zero (suc zero) (prʟ cS rS ∷ d ∷ []) φ qφ hp)
+        (PairRelGraph-out zero (suc zero) (prS cS rS ∷ d ∷ []) φ qφ hp)
         where
-        read : PairOf zero (suc zero) (prʟ cS rS ∷ d ∷ []) φ qφ
+        read : PairOf zero (suc zero) (prS cS rS ∷ d ∷ []) φ qφ
              → rS .fst ≡ (relAt k) .fst
         read (z , (q , hg)) = pr-inj q' .snd
-          ∙ rel-only zero (sh2 zero) (z ∷ prʟ cS rS ∷ d ∷ []) k qd hg
+          ∙ rel-only zero (sh2 zero) (z ∷ prS cS rS ∷ d ∷ []) k qd hg
           where
           q' : pr (cS .fst) (rS .fst) ≡ pr (d .fst) (z .fst)
-          q' = sym (prʟ-fst cS rS) ∙ q
+          q' = sym (prS-fst cS rS) ∙ q
           qd : d .fst ≡ # k
           qd = sym (pr-inj q' .fst) ∙ qc
 

@@ -362,8 +362,6 @@ module InclGraph (D C : S) (sub : (z : V♯) → z ∈ᵗ D .fst → z ∈ᵗ C 
     code = I.code
 
   private module Sm = Small G D C (code .fst) (code .snd .fst) (code .snd .snd .fst) (code .snd .snd .snd)
-
-  opaque
 ```
 
 </div>

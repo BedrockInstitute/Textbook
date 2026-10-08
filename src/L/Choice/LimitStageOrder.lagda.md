@@ -45,7 +45,7 @@ open import L.Axioms.Infinity {ℓ} Ωr using ( ωʟ )
 open import L.Axioms.Full {ℓ} Ωr using ( hasSeparationL )
 open import L.Recursion {ℓ} Ωr using ( smallDom )
 open import L.Coding.Model {ℓ} Ωr using ( appAt; appAt-adequate; prAtL; prAtL-adequate; prʟ; prʟ-fst )
-open import L.Coding.Expressions {ℓ} Ωr using ( sh2; numS; numS-fst; memS; memS-fst )
+open import L.Coding.Expressions {ℓ} Ωr using ( sh2; numL )
 open import L.Coding.HierarchySequence {ℓ} Ωr using ( LsetGraphAt )
 open import L.Hierarchy {ℓ} Ωr using ( Lset-only; Lset-defines )
 open import L.Choice.FiniteStageOrders {ℓ} Ωr
@@ -80,6 +80,24 @@ private
   recL a b f t = rec♯ (limit≺ₚ a b) (null∥∥♯ _) f t
 
 opaque
+  numS : ℕ → S
+  numS k = # k , numL k
+
+  numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
+  numS-fst k = refl
+
+  memS : (A : S) (z : V♯) → z ∈ᵗ A .fst → S
+  memS A z h = z , isL-trans h (A .snd)
+
+  memS-fst : (A : S) (z : V♯) (h : z ∈ᵗ A .fst) → (memS A z h) .fst ≡ z
+  memS-fst A z h = refl
+
+  prS : S → S → S
+  prS a b = prʟ a b
+
+  prS-fst : (a b : S) → (prS a b) .fst ≡ pr (a .fst) (b .fst)
+  prS-fst a b = prʟ-fst a b
+
   towerS : ℕ → S
   towerS k = LsetS (# k) (numeral-ord k)
 
@@ -207,8 +225,6 @@ module Level (a : Limit) (k : ℕ) (lk : IsLevel a k) where
 </details>
 
 ```agda
-opaque
-
 PrecedesAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 PrecedesAt r A x y =
   ∃̇ ( (var zero ∈̇ var (suc A))
@@ -530,33 +546,33 @@ module Described
   codeOrder-fill u v h =
     recΩ (pr (u .fst) (v .fst) ∈ codeOrder .fst) atU (levelExists u)
     where
-    qz : (prʟ (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
-    qz = prʟ-fst (limitEl u) (limitEl v)
+    qz : (prS (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
+    qz = prS-fst (limitEl u) (limitEl v)
        ∙ cong₂ pr (limitEl-fst u) (limitEl-fst v)
 
-    inBound : (prʟ (limitEl u) (limitEl v)) .fst ∈ᵗ (pairsBound .fst) .fst
+    inBound : (prS (limitEl u) (limitEl v)) .fst ∈ᵗ (pairsBound .fst) .fst
     inBound = subst (λ t → t ∈ᵗ (pairsBound .fst) .fst) (sym qz)
       (pairsBound .snd u v)
 
-    hpr : ⟨ (limitEl v ∷ limitEl u ∷ prʟ (limitEl u) (limitEl v) ∷ [])
+    hpr : ⟨ (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])
           ⊨ prAtL (sh2 zero) (suc zero) zero ⟩♯
     hpr = subst ⟨_⟩♯ (sym (prAtL-adequate (sh2 zero) (suc zero) zero
-      (limitEl v ∷ limitEl u ∷ prʟ (limitEl u) (limitEl v) ∷ [])))
-      (prʟ-fst (limitEl u) (limitEl v))
+      (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])))
+      (prS-fst (limitEl u) (limitEl v))
 
     hord : (ku kv : ℕ) → IsLevel u ku → IsLevel v kv
-         → ⟨ (limitEl v ∷ limitEl u ∷ prʟ (limitEl u) (limitEl v) ∷ [])
+         → ⟨ (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])
              ⊨ LimitOrdAt (suc zero) zero ⟩♯
     hord ku kv lu lv = Order.LimitOrdAt-in (suc zero) zero
-      (limitEl v ∷ limitEl u ∷ prʟ (limitEl u) (limitEl v) ∷ [])
+      (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])
       u v ku kv lu lv (limitEl-fst u) (limitEl-fst v) h
 
     atV : (ku : ℕ) → IsLevel u ku → Σ[ kv ∶ ℕ ] IsLevel v kv
         → pr (u .fst) (v .fst) ∈ᵗ codeOrder .fst
     atV ku lu (kv , lv) =
       subst (λ t → t ∈ᵗ codeOrder .fst) qz
-        (subst ⟨_⟩♯ (sym (codeOrder-mem (prʟ (limitEl u) (limitEl v))))
-          (inBound , cond-in (prʟ (limitEl u) (limitEl v))
+        (subst ⟨_⟩♯ (sym (codeOrder-mem (prS (limitEl u) (limitEl v))))
+          (inBound , cond-in (prS (limitEl u) (limitEl v))
                        (limitEl u) (limitEl v) (hpr , hord ku kv lu lv)))
 
     atU : Σ[ ku ∶ ℕ ] IsLevel u ku → pr (u .fst) (v .fst) ∈ᵗ codeOrder .fst
@@ -566,32 +582,32 @@ module Described
   codeOrder-rep : (u v : Limit)
                 → pr (u .fst) (v .fst) ∈ᵗ codeOrder .fst → u ≺ˡ v
   codeOrder-rep u v h = recL u v atC
-    (cond-out (prʟ (limitEl u) (limitEl v))
-      (subst ⟨_⟩♯ (codeOrder-mem (prʟ (limitEl u) (limitEl v))) inSet .snd))
+    (cond-out (prS (limitEl u) (limitEl v))
+      (subst ⟨_⟩♯ (codeOrder-mem (prS (limitEl u) (limitEl v))) inSet .snd))
     where
-    qz : (prʟ (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
-    qz = prʟ-fst (limitEl u) (limitEl v)
+    qz : (prS (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
+    qz = prS-fst (limitEl u) (limitEl v)
        ∙ cong₂ pr (limitEl-fst u) (limitEl-fst v)
 
-    inSet : (prʟ (limitEl u) (limitEl v)) .fst ∈ᵗ codeOrder .fst
+    inSet : (prS (limitEl u) (limitEl v)) .fst ∈ᵗ codeOrder .fst
     inSet = subst (λ t → t ∈ᵗ codeOrder .fst) (sym qz) h
 
-    atD : (c d : S) → Inner (prʟ (limitEl u) (limitEl v)) c d → u ≺ˡ v
+    atD : (c d : S) → Inner (prS (limitEl u) (limitEl v)) c d → u ≺ˡ v
     atD c d (hpr , hord) =
       recL u v (λ lu → recL u v (λ lv →
         Order.LimitOrdAt-out (suc zero) zero
-          (d ∷ c ∷ prʟ (limitEl u) (limitEl v) ∷ []) u v (lu .fst) (lv .fst)
+          (d ∷ c ∷ prS (limitEl u) (limitEl v) ∷ []) u v (lu .fst) (lv .fst)
           (lu .snd) (lv .snd) (sym (split .fst)) (sym (split .snd)) hord)
         (levelExists v)) (levelExists u)
       where
       qcd : pr (u .fst) (v .fst) ≡ pr (c .fst) (d .fst)
       qcd = sym qz
         ∙ subst ⟨_⟩♯ (prAtL-adequate (sh2 zero) (suc zero) zero
-            (d ∷ c ∷ prʟ (limitEl u) (limitEl v) ∷ [])) hpr
+            (d ∷ c ∷ prS (limitEl u) (limitEl v) ∷ [])) hpr
       split : (u .fst ≡ c .fst) × (v .fst ≡ d .fst)
       split = pr-inj qcd
 
-    atC : Outer (prʟ (limitEl u) (limitEl v)) → u ≺ˡ v
+    atC : Outer (prS (limitEl u) (limitEl v)) → u ≺ˡ v
     atC (c , hd) = recL u v (λ { (d , hi) → atD c d hi }) hd
 ```
 

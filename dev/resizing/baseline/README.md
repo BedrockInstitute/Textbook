@@ -94,3 +94,27 @@ All pairs below were measured the same day, one run after the other, as cold `Or
 - `count-agda.py`: 122 modules, 26,828 nonblank code lines.
 - Import graph: 122 chapters, 1,739 direct imports, 230 reduced edges,
   longest chain 33 modules (README convention: Origin included, nodes counted).
+
+## Concept-interface round regression (2026-10-08)
+
+- `aec30f8a` moved the sealed helpers `numS`, `memS` and `prS` (and their `-fst`
+  lemmas, proved by `refl` inside the `opaque` block) out of
+  L.Choice.LimitStageOrder and EarliestDisagreement into the parameterized
+  module L.Coding.Expressions.
+- LimitStageOrder went from 1.1 s to about 240 s. Four definitions,
+  `Described.Order`'s `split-in`, `same-in`, `lower-in` and `inner-in`, took
+  about 60 s each under `--profile=definitions`. The whole-book cold time rose
+  from 191.6 s to 435 s.
+- Bisection with `git archive` trees localized it:
+  - `5a1bdd76`: 1.1 s.
+  - `aec30f8a`: 245 s.
+  - `aec30f8a` with the old LimitStageOrder: 1.1 s.
+  - Current tree with a local `opaque` block: 1.1 s.
+- The same `opaque` definitions reached through the module application
+  `L.Coding.Expressions {ℓ} Ωr` do not behave like a local seal. Both chapters
+  now keep their own sealed copies again.
+- `make typecheck-cold` afterwards: 186.95 s real, peak RSS 1,526,808,576 B
+  (≈1.42 GiB), 122 `Checking` lines, exit 0. This includes E, the shared
+  `Table` for L.Hierarchy and OrderTable.
+- Rule of thumb: do not consolidate sealed helpers that consumers use in heavy
+  `⊨` goals into a parameterized module without a per-module profile.
