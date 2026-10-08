@@ -80,9 +80,9 @@ The atom `prAtL q u v`{.Agda} says that the set at position `q`{.Agda} is the or
 <!--zh-->
 ## 读取有序对原子
 
-原子 `prAtL q u v`{.Agda} 说：位置 `q`{.Agda} 处的集合是位置 `u`{.Agda} 与 `v`{.Agda} 处集合的有序对。这里 `pr a b`{.Agda} 是层级中的 Kuratowski 有序对。它的充分性定理 `prAtL-adequate`{.Agda} 把该原子的满足关系等同于底层集合之间的等式。下面两条引理把这一等同化为证明实际使用的两个方向，其中环境为 `γ`{.Agda}。
+原子 `prAtL q u v`{.Agda} 说：位置 `q`{.Agda} 处的集合是位置 `u`{.Agda} 与 `v`{.Agda} 处集合的有序对。这里 `pr a b`{.Agda} 是层级中的 Kuratowski 有序对。它的充分性定理 `prAtL-adequate`{.Agda} 把该原子的满足关系等同于[底层]{.gloss}集合之间的等式。下面两条引理把这一等同化为证明实际使用的两个方向，其中环境为 `γ`{.Agda}。
 
-**引理** (`pr-out`{.Agda}) 若 `prAtL q u v`{.Agda} 在 `γ`{.Agda} 处被满足，则 `q`{.Agda} 处的底层集合等于 `u`{.Agda} 与 `v`{.Agda} 处底层集合的有序对。
+**引理** (`pr-out`{.Agda}) 若 `prAtL q u v`{.Agda} 在 `γ`{.Agda} 处被满足，则 `q`{.Agda} 处的[底层]{.gloss}集合等于 `u`{.Agda} 与 `v`{.Agda} 处[底层]{.gloss}集合的有序对。
 <!--ja-->
 ## 順序対の原子を読む
 
@@ -111,7 +111,7 @@ pr-out q u v γ h = subst ⟨_⟩♯ (prAtL-adequate q u v γ) h
 <!--en-->
 **Lemma** (`pr-in`{.Agda}) Conversely, the equation between the underlying sets yields the satisfaction of `prAtL q u v`{.Agda}. The proof transports the equation along the inverse of `prAtL-adequate`{.Agda}.
 <!--zh-->
-**引理** (`pr-in`{.Agda}) 反过来，底层集合之间的等式给出 `prAtL q u v`{.Agda} 的满足关系。证明沿 `prAtL-adequate`{.Agda} 的逆传输这个等式。
+**引理** (`pr-in`{.Agda}) 反过来，[底层]{.gloss}集合之间的等式给出 `prAtL q u v`{.Agda} 的满足关系。证明沿 `prAtL-adequate`{.Agda} 的逆传输这个等式。
 <!--ja-->
 **補題** (`pr-in`{.Agda}) 逆に、基礎となる集合の間の等式から `prAtL q u v`{.Agda} の充足関係が得られる。証明は、その等式を `prAtL-adequate`{.Agda} の逆に沿って輸送する。
 <!--/-->
@@ -132,9 +132,9 @@ If a constructible set equals the pair of two sets of the hierarchy, are those t
 <!--zh-->
 ## 可构造有序对的分量
 
-若一个可构造集合等于层级中两个集合的有序对，这两个集合还是可构造的吗？是的，因为可构造集合对成员关系封闭。对 `L` 的集合 `x`{.Agda} 及其底层集合的成员 `y`{.Agda}，`isL-trans`{.Agda} 证明 `y`{.Agda} 是可构造的，于是 `y`{.Agda} 成为 `S`{.Agda} 的元素。
+若一个可构造集合等于层级中两个集合的有序对，这两个集合还是可构造的吗？是的，因为可构造集合对成员关系封闭。对 `L` 的集合 `x`{.Agda} 及其[底层]{.gloss}集合的成员 `y`{.Agda}，`isL-trans`{.Agda} 证明 `y`{.Agda} 是可构造的，于是 `y`{.Agda} 成为 `S`{.Agda} 的元素。
 
-**构造** (`down`{.Agda}) 函数 `down x y h`{.Agda} 把「`y`{.Agda} 属于 `x`{.Agda} 的底层集合」的证明 `h`{.Agda} 送到 `S`{.Agda} 的元素 `y`{.Agda}。
+**构造** (`down`{.Agda}) 函数 `down x y h`{.Agda} 把「`y`{.Agda} 属于 `x`{.Agda} 的[底层]{.gloss}集合」的证明 `h`{.Agda} 送到 `S`{.Agda} 的元素 `y`{.Agda}。
 <!--ja-->
 ## 構成可能な対の成分
 
@@ -491,7 +491,7 @@ The successor atom `sucAtL i j`{.Agda} has the same kind of reading: the set at 
 <!--zh-->
 后继原子 `sucAtL i j`{.Agda} 有同样的读法：位置 `j`{.Agda} 处的集合是位置 `i`{.Agda} 处集合的后继 `sucV`{.Agda}。充分性定理 `sucAtL-adequate`{.Agda} 以与 `pr-out`{.Agda}、`pr-in`{.Agda} 相同的传输给出下面两个方向。
 
-**引理** (`suc-out`{.Agda}) 若 `sucAtL i j`{.Agda} 在 `γ`{.Agda} 处被满足，则 `j`{.Agda} 处的底层集合等于 `i`{.Agda} 处底层集合的后继。
+**引理** (`suc-out`{.Agda}) 若 `sucAtL i j`{.Agda} 在 `γ`{.Agda} 处被满足，则 `j`{.Agda} 处的[底层]{.gloss}集合等于 `i`{.Agda} 处[底层]{.gloss}集合的后继。
 <!--ja-->
 後者の原子 `sucAtL i j`{.Agda} も同じ読み方をもつ。位置 `j`{.Agda} の集合は位置 `i`{.Agda} の集合の後者 `sucV`{.Agda} である。妥当性定理 `sucAtL-adequate`{.Agda} が、`pr-out`{.Agda} と `pr-in`{.Agda} と同じ輸送によって、以下の二つの向きを与える。
 
@@ -607,9 +607,9 @@ The module below fixes the position `x`{.Agda} of the pair, the position `u`{.Ag
 <!--zh-->
 ## 读取对第二分量的量词
 
-这些公式的满足关系展开为关于容器与分量的嵌套陈述。下面的引理用人们真正需要的数据来陈述它：容器 `s`{.Agda}、分量 `v`{.Agda}、底层集合之间的等式 `X ≡ pr U (v .fst)`{.Agda}，以及在扩张后的环境中的公式体。存在型的宏的满足关系是层化存在量化，所以它们的 `out` 引理在层化存在量化之下返回数据。全称型的宏则把数据作为显式参数。
+这些公式的满足关系展开为关于容器与分量的嵌套陈述。下面的引理用人们真正需要的数据来陈述它：容器 `s`{.Agda}、分量 `v`{.Agda}、[底层]{.gloss}集合之间的等式 `X ≡ pr U (v .fst)`{.Agda}，以及在扩张后的环境中的公式体。存在型的宏的满足关系是层化存在量化，所以它们的 `out` 引理在层化存在量化之下返回数据。全称型的宏则把数据作为显式参数。
 
-下面的模块固定有序对的位置 `x`{.Agda}、其第一分量的位置 `u`{.Agda}、公式体和环境 `γ`{.Agda}。名字 `X`{.Agda} 与 `U`{.Agda} 是这些位置上的底层集合。
+下面的模块固定有序对的位置 `x`{.Agda}、其第一分量的位置 `u`{.Agda}、公式体和环境 `γ`{.Agda}。名字 `X`{.Agda} 与 `U`{.Agda} 是这些位置上的[底层]{.gloss}集合。
 <!--ja-->
 ## 第二成分についての量化子を読む
 
@@ -664,7 +664,7 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 <!--en-->
 **Lemma** (`sndEx-in`{.Agda}) Conversely, a component `v`{.Agda}, a container `s`{.Agda} that is a member of `X`{.Agda} with `v`{.Agda} a member of `s`{.Agda}, the equation `X ≡ pr U (v .fst)`{.Agda} and the body at `v ∷ s ∷ γ`{.Agda} give the satisfaction of `sndEx x u body`{.Agda}. The proof introduces the two sheaf existentials with `∣_∣♯`{.Agda} and rebuilds the pair atom by `pr-in`{.Agda}.
 <!--zh-->
-**引理** (`sndEx-in`{.Agda}) 反过来，分量 `v`{.Agda}、属于 `X`{.Agda} 的容器 `s`{.Agda} 且 `v`{.Agda} 属于 `s`{.Agda}、等式 `X ≡ pr U (v .fst)`{.Agda}，以及 `v ∷ s ∷ γ`{.Agda} 处的公式体，合起来给出 `sndEx x u body`{.Agda} 的满足关系。证明用 `∣_∣♯`{.Agda} 引入两层层化存在量化，并用 `pr-in`{.Agda} 重建有序对原子。
+**引理** (`sndEx-in`{.Agda}) 反过来，分量 `v`{.Agda}、属于 `X`{.Agda} 的容器 `s`{.Agda} 且 `v`{.Agda} 属于 `s`{.Agda}、等式 `X ≡ pr U (v .fst)`{.Agda}，以及 `v ∷ s ∷ γ`{.Agda} 处的公式体，合起来给出 `sndEx x u body`{.Agda} 的满足关系。证明用 `∣_∣♯`{.Agda} 引入双重层化存在量化，并用 `pr-in`{.Agda} 重建有序对原子。
 <!--ja-->
 **補題** (`sndEx-in`{.Agda}) 逆に、成分 `v`{.Agda}、`X`{.Agda} の成員である容器 `s`{.Agda} と、その `s`{.Agda} の成員である `v`{.Agda}、等式 `X ≡ pr U (v .fst)`{.Agda}、そして `v ∷ s ∷ γ`{.Agda} での本体から、`sndEx x u body`{.Agda} の充足関係が得られる。証明は `∣_∣♯`{.Agda} で二つの層化存在量化を導入し、`pr-in`{.Agda} で順序対の原子を再構成する。
 <!--/-->
@@ -715,7 +715,7 @@ The same four readings hold for the macros that bind both components. The body n
 <!--zh-->
 ## 读取对两个分量的量词
 
-对约束两个分量的宏，同样的四种读法成立。公式体现在处于 `v ∷ u ∷ s ∷ γ`{.Agda}，存在型的 `out` 引理要打开三层而不是两层嵌套的层化存在量化。下面的模块固定有序对的位置 `x`{.Agda}、公式体和环境 `γ`{.Agda}，`X`{.Agda} 是 `x`{.Agda} 处的底层集合。
+对约束两个分量的宏，同样的四种读法成立。公式体现在处于 `v ∷ u ∷ s ∷ γ`{.Agda}，存在型的 `out` 引理要打开三重而不是双重嵌套的层化存在量化。下面的模块固定有序对的位置 `x`{.Agda}、公式体和环境 `γ`{.Agda}，`X`{.Agda} 是 `x`{.Agda} 处的[底层]{.gloss}集合。
 <!--ja-->
 ## 両方の成分についての量化子を読む
 
@@ -754,7 +754,7 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--zh-->
 **证明** 假设是依次关于容器 `t₁`{.Agda}、第一分量 `t₂`{.Agda}、第二分量 `r`{.Agda} 的层化存在量化。两次 `bind♯`{.Agda} 打开外层，`map♯`{.Agda} 打开最内层。同前，`pr-out`{.Agda} 把有序对原子化为等式，这里用的是第一、第二分量的位置 `i1`{.Agda} 与 `i0`{.Agda}。
 <!--ja-->
-**証明** 仮定は、容器 `t₁`{.Agda}、第一成分 `t₂`{.Agda}、第二成分 `r`{.Agda} の順の層化存在量化である。二回の `bind♯`{.Agda} が外側の層を開き、`map♯`{.Agda} が最後の層を開く。前と同じく `pr-out`{.Agda} が順序対の原子を等式に直す。ここで使う位置は、第一・第二成分の `i1`{.Agda} と `i0`{.Agda} である。
+**証明** 仮定は、容器 `t₁`{.Agda}、第一成分 `t₂`{.Agda}、第二成分 `r`{.Agda} の順の層化存在量化である。二回の `bind♯`{.Agda} が外側の段を開き、`map♯`{.Agda} が最後の段を開く。前と同じく `pr-out`{.Agda} が順序対の原子を等式に直す。ここで使う位置は、第一・第二成分の `i1`{.Agda} と `i0`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -768,7 +768,7 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--en-->
 **Lemma** (`bothEx-in`{.Agda}) Conversely, the components `u`{.Agda} and `v`{.Agda}, a container `s`{.Agda} in `X`{.Agda} containing both, the equation `X ≡ pr (u .fst) (v .fst)`{.Agda} and the body at `v ∷ u ∷ s ∷ γ`{.Agda} give the satisfaction of `bothEx x body`{.Agda}, by introducing the three sheaf existentials in turn.
 <!--zh-->
-**引理** (`bothEx-in`{.Agda}) 反过来，分量 `u`{.Agda} 与 `v`{.Agda}、`X`{.Agda} 中包含二者的容器 `s`{.Agda}、等式 `X ≡ pr (u .fst) (v .fst)`{.Agda}，以及 `v ∷ u ∷ s ∷ γ`{.Agda} 处的公式体，依次引入三层层化存在量化，给出 `bothEx x body`{.Agda} 的满足关系。
+**引理** (`bothEx-in`{.Agda}) 反过来，分量 `u`{.Agda} 与 `v`{.Agda}、`X`{.Agda} 中包含二者的容器 `s`{.Agda}、等式 `X ≡ pr (u .fst) (v .fst)`{.Agda}，以及 `v ∷ u ∷ s ∷ γ`{.Agda} 处的公式体，依次引入三重层化存在量化，给出 `bothEx x body`{.Agda} 的满足关系。
 <!--ja-->
 **補題** (`bothEx-in`{.Agda}) 逆に、成分 `u`{.Agda}、`v`{.Agda}、両方を含む `X`{.Agda} の中の容器 `s`{.Agda}、等式 `X ≡ pr (u .fst) (v .fst)`{.Agda}、`v ∷ u ∷ s ∷ γ`{.Agda} での本体から、三つの層化存在量化を順に導入して `bothEx x body`{.Agda} の充足関係が得られる。
 <!--/-->
@@ -844,7 +844,7 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--en-->
 **Lemma** (`fillSnd`{.Agda}) Suppose the body holds at `v ∷ c .fst ∷ γ`{.Agda}, and the position `ui`{.Agda} holds a set whose underlying set is `u .fst`{.Agda}. Then `sndEx x ui body`{.Agda} is satisfied at `γ`{.Agda}. The proof is `sndEx-in`{.Agda} at the component `v`{.Agda} and the container `c .fst`{.Agda}, with the equation `e`{.Agda} adjusted along `qu`{.Agda} to read `pr`{.Agda} of the underlying set at `ui`{.Agda}.
 <!--zh-->
-**引理** (`fillSnd`{.Agda}) 设公式体在 `v ∷ c .fst ∷ γ`{.Agda} 处成立，且位置 `ui`{.Agda} 上的集合的底层集合是 `u .fst`{.Agda}。则 `sndEx x ui body`{.Agda} 在 `γ`{.Agda} 处被满足。证明是在分量 `v`{.Agda} 和容器 `c .fst`{.Agda} 处使用 `sndEx-in`{.Agda}，并沿 `qu`{.Agda} 调整等式 `e`{.Agda}，使它读作对 `ui`{.Agda} 处底层集合取 `pr`{.Agda}。
+**引理** (`fillSnd`{.Agda}) 设公式体在 `v ∷ c .fst ∷ γ`{.Agda} 处成立，且位置 `ui`{.Agda} 上的集合的[底层]{.gloss}集合是 `u .fst`{.Agda}。则 `sndEx x ui body`{.Agda} 在 `γ`{.Agda} 处被满足。证明是在分量 `v`{.Agda} 和容器 `c .fst`{.Agda} 处使用 `sndEx-in`{.Agda}，并沿 `qu`{.Agda} 调整等式 `e`{.Agda}，使它读作对 `ui`{.Agda} 处[底层]{.gloss}集合取 `pr`{.Agda}。
 <!--ja-->
 **補題** (`fillSnd`{.Agda}) 本体が `v ∷ c .fst ∷ γ`{.Agda} で成り立ち、位置 `ui`{.Agda} の集合の基礎となる集合が `u .fst`{.Agda} であるとする。このとき `sndEx x ui body`{.Agda} は `γ`{.Agda} で充足される。証明は、成分 `v`{.Agda} と容器 `c .fst`{.Agda} で `sndEx-in`{.Agda} を用い、等式 `e`{.Agda} を `qu`{.Agda} に沿って調整して、`ui`{.Agda} の基礎となる集合の `pr`{.Agda} として読めるようにする。
 <!--/-->

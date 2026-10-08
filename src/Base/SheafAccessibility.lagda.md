@@ -18,7 +18,7 @@ open import Base.DoubleNegationSheaf
 ```
 
 <!--en-->
-Accessibility is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along an [irrefutable proposition]{.term-ref #irrefutable-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
+Accessibility is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along an [irrefutable proposition]{.term-ref #irrefutable-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, the [sheafified accessibility]{.term-intro #sheafified-accessibility}, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
 
 - Can accessibility evidence glue along irrefutable propositions and still be a proposition?
 - Which recursion and induction principles does it support?
@@ -26,7 +26,7 @@ Accessibility is the standard route to well-foundedness: an element is accessibl
 
 The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and no resizing assumption is needed.
 <!--zh-->
-可及性是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[不可反驳命题]{.term-ref #irrefutable-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
+可及性是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[不可反驳命题]{.term-ref #irrefutable-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，即[层化可及性]{.term-intro #sheafified-accessibility}，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
 
 - 可及性的证据能否沿不可反驳命题粘合而仍是命题？
 - 它支持哪些递归与归纳原理？
@@ -34,7 +34,7 @@ The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and no re
 
 不可反驳命题取在一个固定等级 `ℓ₀`{.Agda} 上，不需要任何降级假设。
 <!--ja-->
-到達可能性は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[反論不能な命題]{.term-ref #irrefutable-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
+到達可能性は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[反論不能な命題]{.term-ref #irrefutable-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性、すなわち[層化された到達可能性]{.term-intro #sheafified-accessibility}を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
 
 - 到達可能性の証拠は、反論不能な命題に沿って貼り合わせられ、しかも命題のままでいられるか。
 - どのような再帰と帰納の原理を支えるか。

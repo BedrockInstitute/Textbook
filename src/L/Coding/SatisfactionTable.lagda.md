@@ -263,7 +263,7 @@ For the table to be a function from keys to sets, two formulas with the same key
 
 要使表成为从键到集合的函数，具有相同键的两个公式必须具有相同的满足集。键记录元数与码。当元数相同且码相同时，因为公式的编码是单射，这两个公式相等，因此它们的满足集相等。当元数只知道沿一条路径相等时，同一个论证沿这条路径传输。两条辅助引理是私有的。
 
-**引理** (`same`{.Agda}) 元数相同且底层码相同的两个公式，具有相同的满足集。码是 `S`{.Agda} 的元素，也就是带有可构造性证书的集合。证书是命题，所以 `Σ≡Prop`{.Agda} 把底层集合的相等变成码的相等，`LCode.⌜⌝-inj`{.Agda} 再把它变成公式的相等，最后用 `cong (Sat B)`{.Agda} 即得。
+**引理** (`same`{.Agda}) 元数相同且[底层]{.gloss}码相同的两个公式，具有相同的满足集。码是 `S`{.Agda} 的元素，也就是带有可构造性证书的集合。证书是命题，所以 `Σ≡Prop`{.Agda} 把[底层]{.gloss}集合的相等变成码的相等，`LCode.⌜⌝-inj`{.Agda} 再把它变成公式的相等，最后用 `cong (Sat B)`{.Agda} 即得。
 <!--ja-->
 ## 鍵は項目を定める
 
@@ -283,7 +283,7 @@ For the table to be a function from keys to sets, two formulas with the same key
 <!--en-->
 **Lemma** (`cross`{.Agda}) Two formulas of arities `n`{.Agda} and `m`{.Agda} with `n ≡ m`{.Agda} and the same underlying code have the same satisfaction set.
 <!--zh-->
-**引理** (`cross`{.Agda}) 元数分别为 `n`{.Agda} 与 `m`{.Agda}、满足 `n ≡ m`{.Agda} 且底层码相同的两个公式，具有相同的满足集。
+**引理** (`cross`{.Agda}) 元数分别为 `n`{.Agda} 与 `m`{.Agda}、满足 `n ≡ m`{.Agda} 且[底层]{.gloss}码相同的两个公式，具有相同的满足集。
 <!--ja-->
 **補題** (`cross`{.Agda}) アリティがそれぞれ `n`{.Agda} と `m`{.Agda} で、`n ≡ m`{.Agda} をみたし、基礎となる符号が同じ二つの論理式は、同じ充足集合をもつ。
 <!--/-->
@@ -330,7 +330,7 @@ The two directions between the table and the slot come first. A key of the slot 
 <!--en-->
 **Proof** The instance `slot-ent`{.Agda} gives a formula `χ`{.Agda} with `x`{.Agda} equal to the key of `χ`{.Agda} and the table of `χ`{.Agda} included in the table of `φ`{.Agda}. Take `y`{.Agda} to be `Sat B χ`{.Agda}. The entry of `χ`{.Agda} belongs to its own table by `Parts.self`{.Agda}, hence to the table of `φ`{.Agda} by the inclusion, and `prʟ-fst`{.Agda} converts the entry to the pair of the underlying sets. The result is built with `map♯`{.Agda}, since `slot-ent`{.Agda} provides `χ`{.Agda} only under a sheaf existential.
 <!--zh-->
-**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成底层集合的对。结果用 `map♯`{.Agda} 构造，因为 `slot-ent`{.Agda} 只在层化存在量化之下给出 `χ`{.Agda}。
+**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成[底层]{.gloss}集合的对。结果用 `map♯`{.Agda} 构造，因为 `slot-ent`{.Agda} 只在层化存在量化之下给出 `χ`{.Agda}。
 <!--ja-->
 **証明** 場合 `slot-ent`{.Agda} が論理式 `χ`{.Agda} を与え、`x`{.Agda} は `χ`{.Agda} の鍵に等しく、`χ`{.Agda} の表は `φ`{.Agda} の表に含まれる。`y`{.Agda} を `Sat B χ`{.Agda} ととる。`χ`{.Agda} の項目は `Parts.self`{.Agda} によってそれ自身の表に属し、包含により `φ`{.Agda} の表に属し、`prʟ-fst`{.Agda} が項目を基礎となる集合の対に変える。`slot-ent`{.Agda} は `χ`{.Agda} を層化存在量化の下でしか与えないので、結果は `map♯`{.Agda} で作る。
 <!--/-->
@@ -378,7 +378,7 @@ The two directions between the table and the slot come first. A key of the slot 
 <!--en-->
 **Lemma** (`key-determines`{.Agda}) If the keys of two formulas `ψ`{.Agda} and `χ`{.Agda}, of arities `n`{.Agda} and `m`{.Agda}, have the same underlying set, then `Sat B ψ ≡ Sat B χ`{.Agda}.
 <!--zh-->
-**引理** (`key-determines`{.Agda}) 若元数分别为 `n`{.Agda} 与 `m`{.Agda} 的两个公式 `ψ`{.Agda} 与 `χ`{.Agda} 的键具有相同的底层集合，则 `Sat B ψ ≡ Sat B χ`{.Agda}。
+**引理** (`key-determines`{.Agda}) 若元数分别为 `n`{.Agda} 与 `m`{.Agda} 的两个公式 `ψ`{.Agda} 与 `χ`{.Agda} 的键具有相同的[底层]{.gloss}集合，则 `Sat B ψ ≡ Sat B χ`{.Agda}。
 <!--ja-->
 **補題** (`key-determines`{.Agda}) アリティがそれぞれ `n`{.Agda} と `m`{.Agda} の二つの論理式 `ψ`{.Agda} と `χ`{.Agda} の鍵が同じ基礎となる集合をもつなら、`Sat B ψ ≡ Sat B χ`{.Agda} である。
 <!--/-->
@@ -421,7 +421,7 @@ The auxiliary equation `q`{.Agda} between the two pairs is obtained from the hyp
 <!--en-->
 **Lemma** (`entry-out`{.Agda}) The table is single-valued: if the pair of the key of `ψ`{.Agda} and a set `y`{.Agda} is in the table of `φ`{.Agda}, then `y`{.Agda} is the underlying set of `Sat B ψ`{.Agda}.
 <!--zh-->
-**引理** (`entry-out`{.Agda}) 表是单值的：若 `ψ`{.Agda} 的键与集合 `y`{.Agda} 的对属于 `φ`{.Agda} 的表，则 `y`{.Agda} 是 `Sat B ψ`{.Agda} 的底层集合。
+**引理** (`entry-out`{.Agda}) 表是单值的：若 `ψ`{.Agda} 的键与集合 `y`{.Agda} 的对属于 `φ`{.Agda} 的表，则 `y`{.Agda} 是 `Sat B ψ`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`entry-out`{.Agda}) 表は一価である。`ψ`{.Agda} の鍵と集合 `y`{.Agda} の対が `φ`{.Agda} の表に属するなら、`y`{.Agda} は `Sat B ψ`{.Agda} の基礎となる集合である。
 <!--/-->
@@ -435,7 +435,7 @@ The auxiliary equation `q`{.Agda} between the two pairs is obtained from the hyp
 <!--en-->
 **Proof** By `satTable-inv`{.Agda}, the pair is the entry of some formula `χ`{.Agda}. The injectivity of pairing gives that the key of `ψ`{.Agda} equals the key of `χ`{.Agda}, and that `y`{.Agda} is the underlying set of `Sat B χ`{.Agda}. By `key-determines`{.Agda}, `Sat B ψ`{.Agda} equals `Sat B χ`{.Agda}, so `y`{.Agda} is the underlying set of `Sat B ψ`{.Agda}. The goal is the equality truth value `PathΩ`{.Agda}, so `recΩ`{.Agda} opens the sheaf existential.
 <!--zh-->
-**证明** 由 `satTable-inv`{.Agda}，这个对是某个公式 `χ`{.Agda} 的条目。配对的单射性给出 `ψ`{.Agda} 的键等于 `χ`{.Agda} 的键，且 `y`{.Agda} 是 `Sat B χ`{.Agda} 的底层集合。由 `key-determines`{.Agda}，`Sat B ψ`{.Agda} 等于 `Sat B χ`{.Agda}，所以 `y`{.Agda} 是 `Sat B ψ`{.Agda} 的底层集合。目标是相等的真值 `PathΩ`{.Agda}，所以 `recΩ`{.Agda} 可以打开这个层化存在量化。
+**证明** 由 `satTable-inv`{.Agda}，这个对是某个公式 `χ`{.Agda} 的条目。配对的单射性给出 `ψ`{.Agda} 的键等于 `χ`{.Agda} 的键，且 `y`{.Agda} 是 `Sat B χ`{.Agda} 的[底层]{.gloss}集合。由 `key-determines`{.Agda}，`Sat B ψ`{.Agda} 等于 `Sat B χ`{.Agda}，所以 `y`{.Agda} 是 `Sat B ψ`{.Agda} 的[底层]{.gloss}集合。目标是相等的真值 `PathΩ`{.Agda}，所以 `recΩ`{.Agda} 可以打开这个层化存在量化。
 <!--ja-->
 **証明** `satTable-inv`{.Agda} により、対はある論理式 `χ`{.Agda} の項目である。対の単射性から、`ψ`{.Agda} の鍵は `χ`{.Agda} の鍵に等しく、`y`{.Agda} は `Sat B χ`{.Agda} の基礎となる集合である。`key-determines`{.Agda} により `Sat B ψ`{.Agda} は `Sat B χ`{.Agda} に等しいので、`y`{.Agda} は `Sat B ψ`{.Agda} の基礎となる集合である。目標は等式の真理値 `PathΩ`{.Agda} なので、`recΩ`{.Agda} が層化存在量化を開ける。
 <!--/-->

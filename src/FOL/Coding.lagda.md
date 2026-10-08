@@ -17,11 +17,11 @@ open import FOL.ZFStructure using ( ZFStructure )
 ```
 
 <!--en-->
-To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda}, whose equality and membership take values in the null propositions `Ω♯ ℓ`{.Agda}, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the cumulative hierarchy will supply an instance in a later chapter.
+To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda}, whose equality and membership take values in the null propositions `Ω♯ ℓ`{.Agda}, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} will supply an instance in a later chapter.
 <!--zh-->
-要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个类型为 `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} 的结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于零化命题 `Ω♯ ℓ`{.Agda}，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；累积层级会在后面的章节中给出实例。
+要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个类型为 `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} 的结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于零化命题 `Ω♯ ℓ`{.Agda}，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；[累积层级]{.term-ref #cumulative-hierarchy}会在后面的章节中给出实例。
 <!--ja-->
-構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が零化命題 `Ω♯ ℓ`{.Agda} に値を取る `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} 型の構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、累積階層が後の章で実例を供給する。
+構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が零化命題 `Ω♯ ℓ`{.Agda} に値を取る `ZFStructure (ℓ-suc ℓ) (Ω♯ ℓ)`{.Agda} 型の構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、[累積階層]{.term-ref #cumulative-hierarchy}が後の章で実例を供給する。
 <!--/-->
 
 ```agda
@@ -76,7 +76,7 @@ The objects being coded come from the syntax layer: the inductive types `Term`{.
 <!--zh-->
 被编码的对象来自句法层：归纳类型 `Term`{.Agda} 与 `Formula`{.Agda}，由两个词项构造子 (集合常元 `con` 与变元 `var`) 和十个公式构造子组成，从原子式 `_∈̇_` 与 `_≐_` 一直到联结词以及有界与无界量词。结构本身只用到载体 `S`，因为编码不给语法附加任何集合论运算。空类型只作为不可能等式的值域出现，用于证明某些码不可能重合。
 <!--ja-->
-符号化される対象は構文層から来る。すなわち帰納型 `Term`{.Agda} と `Formula`{.Agda} で、項の構成子は 2 つ (集合定数 `con` と変数 `var`)、論理式の構成子は 10 個あり、原子式 `_∈̇_` と `_≐_` から結合子、有界・無界量化子に至る。構造そのものから使うのは台 `S` だけで、符号化が構文に集合論の演算を付加することはないからである。空型は、特定の符号が一致しえないことを証明するときの、ありえない等式の値域としてだけ現れる。
+符号化される対象は構文の側から来る。すなわち帰納型 `Term`{.Agda} と `Formula`{.Agda} で、項の構成子は 2 つ (集合定数 `con` と変数 `var`)、論理式の構成子は 10 個あり、原子式 `_∈̇_` と `_≐_` から結合子、有界・無界量化子に至る。構造そのものから使うのは台 `S` だけで、符号化が構文に集合論の演算を付加することはないからである。空型は、特定の符号が一致しえないことを証明するときの、ありえない等式の値域としてだけ現れる。
 <!--/-->
 
 ```agda
@@ -378,7 +378,7 @@ shape (∃̇ a)    = refl
 <!--en-->
 The last `shape` clauses close the bounded cases, and the construction now turns around: given a tag, describe what a formula with that tag looks like. The type family `Match` does this. For tag `k`, `Match k φ` is the type of ways `φ` can arise from a constructor of index `k`: one dependent-pair layer per subformula slot, ending in a path `φ ≡` the constructor applied to those slots. For tags `0` and `1` the slots are two terms, closing with the constructors `_∈̇_` and `_≐_`.
 <!--zh-->
-最后几条 `shape` 子句了结有界情形，构造到此转了一个方向：给定标签，描述带该标签的公式长什么样。类型族 `Match` 承担这个任务。对标签 `k`，`Match k φ` 是「`φ` 能由序号为 `k` 的构造子产生」的方式所成的类型：每个子公式槽位一层依值序对，末端是一条路径 `φ ≡` 加上构造子作用于这些槽位的结果。对标签 `0` 与 `1`，槽位是两个词项，分别以构造子 `_∈̇_` 与 `_≐_` 收尾。
+最后几条 `shape` 子句了结有界情形，构造到此转了一个方向：给定标签，描述带该标签的公式长什么样。类型族 `Match` 承担这个任务。对标签 `k`，`Match k φ` 是「`φ` 能由序号为 `k` 的构造子产生」的方式所成的类型：每个子公式槽位一重依值序对，末端是一条路径 `φ ≡` 加上构造子作用于这些槽位的结果。对标签 `0` 与 `1`，槽位是两个词项，分别以构造子 `_∈̇_` 与 `_≐_` 收尾。
 <!--ja-->
 最後の `shape` の節が有界の場合を閉じ、構成はここで逆向きに転じる。タグが与えられたとき、そのタグを持つ論理式がどのような形かを記述する。これを担うのが型族 `Match` である。タグ `k` に対し `Match k φ` は、`φ` が番号 `k` の構成子から生じる仕方の型である。部分論理式のスロットごとに従属対の 1 段があり、最後はそれらのスロットに構成子を適用した結果への道 `φ ≡` で終わる。タグ `0` と `1` ではスロットは 2 つの項で、構成子 `_∈̇_` と `_≐_` で閉じる。
 <!--/-->
@@ -525,7 +525,7 @@ The disjunction and implication clauses instantiate the recipe with their own co
 <!--en-->
 The unbounded quantifiers simplify the recipe: the payload is a single sub-code, so the transported equation is directly `⌜ a ⌝ ≡ ⌜ a' ⌝`, and one recursive call wrapped in `cong ∃̇_` or `cong ∀̇_`, closed with `sym q`, suffices. The bounded quantifier `∀̇∈` is where the two levels of coding meet in one constructor: after the `pr-inj` split, the term component is resolved by `⌜⌝ᵗ-inj` and the formula component by the recursive `⌜⌝-inj`, and `cong₂ ∀̇∈` reassembles both, with `sym q` finishing as always.
 <!--zh-->
-无界量词让配方更简单：载荷是单个子码，转移后的等式直接就是 `⌜ a ⌝ ≡ ⌜ a' ⌝`，一次递归调用包上 `cong ∃̇_` 或 `cong ∀̇_`，再以 `sym q` 收尾即可。有界量词 `∀̇∈` 则是两层编码在一个构造子中相遇之处：经 `pr-inj` 拆分后，项分量由 `⌜⌝ᵗ-inj` 解决，公式分量由递归的 `⌜⌝-inj` 解决，`cong₂ ∀̇∈` 把两者重组，最后照例以 `sym q` 收束。
+无界量词让配方更简单：载荷是单个子码，转移后的等式直接就是 `⌜ a ⌝ ≡ ⌜ a' ⌝`，一次递归调用包上 `cong ∃̇_` 或 `cong ∀̇_`，再以 `sym q` 收尾即可。有界量词 `∀̇∈` 则是两套编码在一个构造子中相遇之处：经 `pr-inj` 拆分后，项分量由 `⌜⌝ᵗ-inj` 解决，公式分量由递归的 `⌜⌝-inj` 解决，`cong₂ ∀̇∈` 把两者重组，最后照例以 `sym q` 收束。
 <!--ja-->
 無界量化子では処方が単純になる。ペイロードは単一の部分符号なので、輸送された等式は直接 `⌜ a ⌝ ≡ ⌜ a' ⌝` であり、`cong ∃̇_` か `cong ∀̇_` で包んだ再帰呼び出し 1 回と、最後の `sym q` で足りる。有界量化子 `∀̇∈` は、2 つのレベルの符号化が 1 つの構成子の中で出会う場所である。`pr-inj` で分解した後、項の成分は `⌜⌝ᵗ-inj` が、論理式の成分は再帰的な `⌜⌝-inj` が解決し、`cong₂ ∀̇∈` が両者を組み立て直し、最後はいつものように `sym q` で締める。
 <!--/-->
@@ -575,7 +575,7 @@ Terms and formulas now have codes in `S`: `⌜_⌝`{.Agda} attaches a constructo
 <!--zh-->
 ## 小结
 
-词项与公式如今都有 `S` 中的码：`⌜_⌝`{.Agda} 把构造子标签附到各部分的码上，常元则以其底层集合作为载荷。本文件记录关系式编码的常元情形与成员关系情形，随后证明在固定元数下一个码至多决定一条公式。整个构造只以单射配对和自然数的单射为参数。
+词项与公式如今都有 `S` 中的码：`⌜_⌝`{.Agda} 把构造子标签附到各部分的码上，常元则以其[底层]{.gloss}集合作为载荷。本文件记录关系式编码的常元情形与成员关系情形，随后证明在固定元数下一个码至多决定一条公式。整个构造只以单射配对和自然数的单射为参数。
 <!--ja-->
 ## まとめ
 

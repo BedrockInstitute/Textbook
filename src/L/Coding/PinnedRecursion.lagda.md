@@ -126,7 +126,7 @@ module _ (A : S) where
 <!--en-->
 **Lemma** (`keyBridge`{.Agda}) For a formula `ψ`{.Agda} of arity `n`{.Agda} over the members of `A`{.Agda}, the underlying sets of `keyS A ψ`{.Agda} and of `keyʟ (mapFo (asConst A) ψ)`{.Agda} are equal. The statement compares first projections, since the certificate of constructibility is a proposition and carries no further content.
 <!--zh-->
-**引理** (`keyBridge`{.Agda}) 对以 `A`{.Agda} 的元素为常元、元数为 `n`{.Agda} 的公式 `ψ`{.Agda}，`keyS A ψ`{.Agda} 与 `keyʟ (mapFo (asConst A) ψ)`{.Agda} 的底层集合相等。陈述只比较第一投影，因为可构造性证书是命题，不带更多内容。
+**引理** (`keyBridge`{.Agda}) 对以 `A`{.Agda} 的元素为常元、元数为 `n`{.Agda} 的公式 `ψ`{.Agda}，`keyS A ψ`{.Agda} 与 `keyʟ (mapFo (asConst A) ψ)`{.Agda} 的[底层]{.gloss}集合相等。陈述只比较第一投影，因为可构造性证书是命题，不带更多内容。
 <!--ja-->
 **補題** (`keyBridge`{.Agda}) アリティ `n`{.Agda} で `A`{.Agda} の要素を定数とする論理式 `ψ`{.Agda} に対し、`keyS A ψ`{.Agda} と `keyʟ (mapFo (asConst A) ψ)`{.Agda} の基礎となる集合は等しい。主張は第一射影だけを比べる。構成可能性の証明書は命題であり、それ以上の内容をもたないからである。
 <!--/-->
@@ -140,7 +140,7 @@ module _ (A : S) where
 <!--en-->
 **Proof** The path is a composite of three steps, one for each ingredient of the key. First the codes. Relabelling the constants along `asConst A`{.Agda} and then forgetting the certificates is the same as relabelling directly, which is `mapFo-comp`{.Agda}, and `codeBridge`{.Agda} says that the underlying set of the internal code of a formula over `S`{.Agda} is the code, in the hierarchy, of the same formula with its certificates forgotten. Applying `cong (pr (# n))`{.Agda} pairs this equality of codes with the numeral.
 <!--zh-->
-**证明** 路径由三步复合而成，对应键的三个组成部分。先看码。沿 `asConst A`{.Agda} 改名之后再忘去证书，等于直接改名，这就是 `mapFo-comp`{.Agda}；而 `codeBridge`{.Agda} 说，`S`{.Agda} 上公式的内部码的底层集合，就是把证书忘去之后的同一公式在累积层级中的码。再用 `cong (pr (# n))`{.Agda} 把这个码的等式与数码配成对。
+**证明** 路径由三步复合而成，对应键的三个组成部分。先看码。沿 `asConst A`{.Agda} 改名之后再忘去证书，等于直接改名，这就是 `mapFo-comp`{.Agda}；而 `codeBridge`{.Agda} 说，`S`{.Agda} 上公式的内部码的[底层]{.gloss}集合，就是把证书忘去之后的同一公式在累积层级中的码。再用 `cong (pr (# n))`{.Agda} 把这个码的等式与数码配成对。
 <!--ja-->
 **証明** パスは、鍵の三つの成分に対応する三つの段階の合成である。まず符号を見る。`asConst A`{.Agda} に沿って付け替えてから証明書を忘れることは、直接付け替えることに等しい。これが `mapFo-comp`{.Agda} である。また `codeBridge`{.Agda} は、`S`{.Agda} 上の論理式の内部の符号の基礎となる集合が、同じ論理式から証明書を忘れたものの累積階層での符号であることを述べる。そして `cong (pr (# n))`{.Agda} が、この符号の等式を数項と対にする。
 <!--/-->
@@ -156,7 +156,7 @@ module _ (A : S) where
 <!--en-->
 Second, the numeral: `numeralL-fst`{.Agda} identifies the underlying set of the internal numeral `numeralL n`{.Agda} with `# n`{.Agda}, and `cong`{.Agda} carries this through the pairing. Third, `prʟ-fst`{.Agda} says that the underlying set of the internal pair is the pair of the underlying sets, which turns the right-hand side into `keyʟ (mapFo (asConst A) ψ)`{.Agda}.
 <!--zh-->
-其次是数码：`numeralL-fst`{.Agda} 把内部数码 `numeralL n`{.Agda} 的底层集合与 `# n`{.Agda} 等同，`cong`{.Agda} 把这一点带过配对。最后，`prʟ-fst`{.Agda} 说内部有序对的底层集合就是底层集合的有序对，从而右端成为 `keyʟ (mapFo (asConst A) ψ)`{.Agda}。
+其次是数码：`numeralL-fst`{.Agda} 把内部数码 `numeralL n`{.Agda} 的[底层]{.gloss}集合与 `# n`{.Agda} 等同，`cong`{.Agda} 把这一点带过配对。最后，`prʟ-fst`{.Agda} 说内部有序对的[底层]{.gloss}集合就是[底层]{.gloss}集合的有序对，从而右端成为 `keyʟ (mapFo (asConst A) ψ)`{.Agda}。
 <!--ja-->
 次に数項である。`numeralL-fst`{.Agda} は内部の数項 `numeralL n`{.Agda} の基礎となる集合を `# n`{.Agda} と同一視し、`cong`{.Agda} がこれを対の中に持ち込む。最後に `prʟ-fst`{.Agda} は、内部の順序対の基礎となる集合が基礎となる集合の順序対であることを述べ、右辺が `keyʟ (mapFo (asConst A) ψ)`{.Agda} になる。
 <!--/-->
@@ -420,7 +420,7 @@ From the preceding chapter we use `Bridge`{.Agda}. For a formula `ψ`{.Agda} ove
 <!--en-->
 The quantifiers in the clauses are bounded by `W`{.Agda}, so its underlying set is named as well.
 <!--zh-->
-子句中的量词以 `W`{.Agda} 为界，所以也给它的底层集合命名。
+子句中的量词以 `W`{.Agda} 为界，所以也给它的[底层]{.gloss}集合命名。
 <!--ja-->
 節の中の量化子は `W`{.Agda} で有界なので、その基礎となる集合にも名前を付ける。
 <!--/-->
@@ -558,7 +558,7 @@ The clause `cl k`{.Agda}, applied to these elements by `Fr.clause-out`{.Agda}, g
 <!--en-->
 **Definition** (`Pinned`{.Agda}) A formula `ψ`{.Agda} is pinned when, if its key belongs to the index set, every entry of the table at that key has the satisfaction set `SatW ψ`{.Agda} as value. The comparison is between the underlying sets of the hierarchy. The theorem `pinned`{.Agda} below says that every formula is pinned.
 <!--zh-->
-**定义** (`Pinned`{.Agda}) 公式 `ψ`{.Agda} 被固定，是指：只要它的键属于索引集，表在该键处的每个表项的取值就是满足关系集 `SatW ψ`{.Agda}。比较发生在累积层级的底层集合之间。下面的定理 `pinned`{.Agda} 说每条公式都被固定。
+**定义** (`Pinned`{.Agda}) 公式 `ψ`{.Agda} 被固定，是指：只要它的键属于索引集，表在该键处的每个表项的取值就是满足关系集 `SatW ψ`{.Agda}。比较发生在累积层级的[底层]{.gloss}集合之间。下面的定理 `pinned`{.Agda} 说每条公式都被固定。
 <!--ja-->
 **定義** (`Pinned`{.Agda}) 論理式 `ψ`{.Agda} が固定されているとは、その鍵が添字集合に属するなら、その鍵での表のどの項目の値も充足関係の集合 `SatW ψ`{.Agda} であることをいう。比較は累積階層の基礎となる集合の間で行う。下の定理 `pinned`{.Agda} は、すべての論理式が固定されていることを述べる。
 <!--/-->
@@ -1124,7 +1124,7 @@ Equality is the same, with tag 1, `eqAgree`{.Agda} and the relation `v .fst ≡ 
 <!--zh-->
 相等原子公式同理，标签是 1，用 `eqAgree`{.Agda} 与关系 `v .fst ≡ x .fst`{.Agda}。合取的标签是 2，`binCase`{.Agda} 在两个层面上都取 `_∧̇_`{.Agda}，并取桥接 `andBridge`{.Agda}、封闭性假设的第一个分量 `hcl .fst`{.Agda}，以及归纳假设 `pinned a`{.Agda} 与 `pinned b`{.Agda}。码等式与关系等式由 `refl`{.Agda} 给出。
 <!--ja-->
-等号の原子論理式も同様で、タグは 1 であり、`eqAgree`{.Agda} と関係 `v .fst ≡ x .fst`{.Agda} を用いる。連言はタグ 2 で、`binCase`{.Agda} を両方の層で `_∧̇_`{.Agda} に適用し、橋渡し `andBridge`{.Agda}、閉性の仮定の第一成分 `hcl .fst`{.Agda}、帰納法の仮定 `pinned a`{.Agda} と `pinned b`{.Agda} を与える。符号の等式と関係の等式は `refl`{.Agda} で与えられる。
+等号の原子論理式も同様で、タグは 1 であり、`eqAgree`{.Agda} と関係 `v .fst ≡ x .fst`{.Agda} を用いる。連言はタグ 2 で、`binCase`{.Agda} を両方の水準で `_∧̇_`{.Agda} に適用し、橋渡し `andBridge`{.Agda}、閉性の仮定の第一成分 `hcl .fst`{.Agda}、帰納法の仮定 `pinned a`{.Agda} と `pinned b`{.Agda} を与える。符号の等式と関係の等式は `refl`{.Agda} で与えられる。
 <!--/-->
 
 
@@ -2177,7 +2177,7 @@ The numerals give `n₁ ≡ n`{.Agda} by `#-inj′`{.Agda}, the formula is trans
 <!--en-->
 **Lemma** (`onc`{.Agda}) This is the fourth fact. By `ent-slot`{.Agda}, an entry `e`{.Agda} of the table is the entry of some formula `χ`{.Agda} over `S`{.Agda}, that is, the pair of the key of `χ`{.Agda} and the satisfaction set `Sat W χ`{.Agda}. **Proof** From the equation `q`{.Agda} and `prʟ-fst`{.Agda}, `e`{.Agda} is the pair of the underlying sets of `keyʟ χ`{.Agda} and `Sat W χ`{.Agda}.
 <!--zh-->
-**引理** (`onc`{.Agda}) 这是第四条事实。由 `ent-slot`{.Agda}，表的表项 `e`{.Agda} 是 `S`{.Agda} 上某条公式 `χ`{.Agda} 的表项，也就是 `χ`{.Agda} 的键与满足关系集 `Sat W χ`{.Agda} 的有序对。**证明** 由等式 `q`{.Agda} 与 `prʟ-fst`{.Agda}，`e`{.Agda} 是 `keyʟ χ`{.Agda} 与 `Sat W χ`{.Agda} 的底层集合的有序对。
+**引理** (`onc`{.Agda}) 这是第四条事实。由 `ent-slot`{.Agda}，表的表项 `e`{.Agda} 是 `S`{.Agda} 上某条公式 `χ`{.Agda} 的表项，也就是 `χ`{.Agda} 的键与满足关系集 `Sat W χ`{.Agda} 的有序对。**证明** 由等式 `q`{.Agda} 与 `prʟ-fst`{.Agda}，`e`{.Agda} 是 `keyʟ χ`{.Agda} 与 `Sat W χ`{.Agda} 的[底层]{.gloss}集合的有序对。
 <!--ja-->
 **補題** (`onc`{.Agda}) これが四つ目の事実である。`ent-slot`{.Agda} により、表の項目 `e`{.Agda} は `S`{.Agda} 上のある論理式 `χ`{.Agda} の項目、すなわち `χ`{.Agda} の鍵と充足関係の集合 `Sat W χ`{.Agda} の順序対である。**証明** 等式 `q`{.Agda} と `prʟ-fst`{.Agda} から、`e`{.Agda} は `keyʟ χ`{.Agda} と `Sat W χ`{.Agda} の基礎となる集合の順序対である。
 <!--/-->

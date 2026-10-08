@@ -378,9 +378,9 @@ The universal quantifier is its dual: for every element `x`{.Agda} of `B`{.Agda}
 <!--en-->
 A bounded universal quantifier has three layers. First `w`{.Agda} ranges over the values of the bounding term `t`{.Agda}, read by `tmIs`{.Agda}. Then `x`{.Agda} ranges over the elements of `B`{.Agda} that belong to `w`{.Agda}. Finally `e'`{.Agda} ranges over the extensions of the environment by `x`{.Agda}, which must belong to the satisfaction set of the body. The set `w`{.Agda} only carries the bound; the environment of the body is `e'`{.Agda}.
 <!--zh-->
-有界全称量词有三层。首先 `w`{.Agda} 取遍界项 `t`{.Agda} 的值 (由 `tmIs`{.Agda} 读取)。然后 `x`{.Agda} 取遍 `B`{.Agda} 中属于 `w`{.Agda} 的元素。最后 `e'`{.Agda} 取遍环境添加 `x`{.Agda} 之后的扩张，它们必须属于量词体的满足集。集合 `w`{.Agda} 只承载界；量词体所用的环境是 `e'`{.Agda}。
+有界全称量词有三重嵌套。首先 `w`{.Agda} 取遍界项 `t`{.Agda} 的值 (由 `tmIs`{.Agda} 读取)。然后 `x`{.Agda} 取遍 `B`{.Agda} 中属于 `w`{.Agda} 的元素。最后 `e'`{.Agda} 取遍环境添加 `x`{.Agda} 之后的扩张，它们必须属于量词体的满足集。集合 `w`{.Agda} 只承载界；量词体所用的环境是 `e'`{.Agda}。
 <!--ja-->
-有界全称量化子は三つの層をもつ。まず `w`{.Agda} が上界の項 `t`{.Agda} の値 (`tmIs`{.Agda} が読む) を動く。次に `x`{.Agda} が `B`{.Agda} の要素のうち `w`{.Agda} に属するものを動く。最後に `e'`{.Agda} が環境を `x`{.Agda} で拡張したものを動き、それらは本体の充足集合に属さなければならない。集合 `w`{.Agda} は上界を担うだけで、本体の環境は `e'`{.Agda} である。
+有界全称量化子は三つの段をもつ。まず `w`{.Agda} が上界の項 `t`{.Agda} の値 (`tmIs`{.Agda} が読む) を動く。次に `x`{.Agda} が `B`{.Agda} の要素のうち `w`{.Agda} に属するものを動く。最後に `e'`{.Agda} が環境を `x`{.Agda} で拡張したものを動き、それらは本体の充足集合に属さなければならない。集合 `w`{.Agda} は上界を担うだけで、本体の環境は `e'`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -394,9 +394,9 @@ A bounded universal quantifier has three layers. First `w`{.Agda} ranges over th
 <!--en-->
 The bounded existential quantifier composes the same three layers as an existence statement: some value `w`{.Agda} of the bounding term, some element `x`{.Agda} of `B`{.Agda} belonging to `w`{.Agda}, and some extension `e'`{.Agda} that belongs to the satisfaction set of the body. Both guards, membership in `B`{.Agda} and in `w`{.Agda}, are kept.
 <!--zh-->
-有界存在量词把同样的三层组合成存在命题：界项的某个值 `w`{.Agda}，`B`{.Agda} 中属于 `w`{.Agda} 的某个元素 `x`{.Agda}，以及属于量词体满足集的某个扩张 `e'`{.Agda}。两道限制，即属于 `B`{.Agda} 与属于 `w`{.Agda}，都保留。
+有界存在量词把同样的三重组合成存在命题：界项的某个值 `w`{.Agda}，`B`{.Agda} 中属于 `w`{.Agda} 的某个元素 `x`{.Agda}，以及属于量词体满足集的某个扩张 `e'`{.Agda}。两道限制，即属于 `B`{.Agda} 与属于 `w`{.Agda}，都保留。
 <!--ja-->
-有界存在量化子は同じ三つの層を存在命題として組み合わせる。上界の項のある値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} のある要素 `x`{.Agda}、本体の充足集合に属するある拡張 `e'`{.Agda} である。`B`{.Agda} への所属と `w`{.Agda} への所属の二つの制限はどちらも保たれる。
+有界存在量化子は同じ三つの段を存在命題として組み合わせる。上界の項のある値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} のある要素 `x`{.Agda}、本体の充足集合に属するある拡張 `e'`{.Agda} である。`B`{.Agda} への所属と `w`{.Agda} への所属の二つの制限はどちらも保たれる。
 <!--/-->
 
 ```agda
@@ -471,7 +471,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 <!--en-->
 **Lemma** (`cond≐-in`{.Agda}) For the equality atom the record carries the equality of the underlying sets of `v`{.Agda} and `w`{.Agda}. The map into satisfaction is the one for membership.
 <!--zh-->
-**引理** (`cond≐-in`{.Agda}) 对等式原子公式，记录带有 `v`{.Agda} 与 `w`{.Agda} 的底层集合的等式。通向满足的映射与成员关系情形相同。
+**引理** (`cond≐-in`{.Agda}) 对等式原子公式，记录带有 `v`{.Agda} 与 `w`{.Agda} 的[底层]{.gloss}集合的等式。通向满足的映射与成员关系情形相同。
 <!--ja-->
 **補題** (`cond≐-in`{.Agda}) 等式の原子論理式では、記録は `v`{.Agda} と `w`{.Agda} の基礎の集合の等式を担う。充足への写像は所属の場合と同じである。
 <!--/-->
@@ -648,9 +648,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 <!--en-->
 **Lemma** (`cond∃∈-out`{.Agda}) Conversely, satisfying the description of `∃̇∈ t a`{.Agda} gives the same two-layer sheaf existential: the value `w`{.Agda} of the bound on the outside, and inside it the sheaf existential of the record `CondBnd a z w`{.Agda}.
 <!--zh-->
-**引理** (`cond∃∈-out`{.Agda}) 反过来，满足 `∃̇∈ t a`{.Agda} 的描述，给出同样的两层层化存在量化：外层是界的值 `w`{.Agda}，其内是记录 `CondBnd a z w`{.Agda} 的层化存在量化。
+**引理** (`cond∃∈-out`{.Agda}) 反过来，满足 `∃̇∈ t a`{.Agda} 的描述，给出同样的双重层化存在量化：外层是界的值 `w`{.Agda}，其内是记录 `CondBnd a z w`{.Agda} 的层化存在量化。
 <!--ja-->
-**補題** (`cond∃∈-out`{.Agda}) 逆に、`∃̇∈ t a`{.Agda} の記述を充足することは、同じ二層の層化存在量化を与える。外側が上界の値 `w`{.Agda}、その内側が記録 `CondBnd a z w`{.Agda} の層化存在量化である。
+**補題** (`cond∃∈-out`{.Agda}) 逆に、`∃̇∈ t a`{.Agda} の記述を充足することは、同じ二重の層化存在量化を与える。外側が上界の値 `w`{.Agda}、その内側が記録 `CondBnd a z w`{.Agda} の層化存在量化である。
 <!--/-->
 
 ```agda
@@ -663,9 +663,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 <!--en-->
 **Proof** The two layers are unfolded in turn with `bind♯`{.Agda}, and the result is repacked as a sheaf existential. The goal is a sheaf existential, so the unfolding is allowed.
 <!--zh-->
-**证明** 依次用 `bind♯`{.Agda} 展开两层，再把结果重新包装成层化存在量化。目标是层化存在量化，所以这样展开是允许的。
+**证明** 依次用 `bind♯`{.Agda} 展开两重，再把结果重新包装成层化存在量化。目标是层化存在量化，所以这样展开是允许的。
 <!--ja-->
-**証明** 二つの層を `bind♯`{.Agda} で順に展開し、結果を層化存在量化として包み直す。ゴールは層化存在量化なので、展開は許される。
+**証明** 二つの段を `bind♯`{.Agda} で順に展開し、結果を層化存在量化として包み直す。ゴールは層化存在量化なので、展開は許される。
 <!--/-->
 
 ```agda
@@ -678,9 +678,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 <!--en-->
 **Lemma** (`cond∀∈-in`{.Agda}) The bounded universal quantifier has a function as its description, over the three layers. Given a function that sends each value `w`{.Agda} of the bounding term, each element `x`{.Agda} of `B`{.Agda} belonging to `w`{.Agda}, and each extension `e'`{.Agda} of the environment by `x`{.Agda} to the membership of `e'`{.Agda} in the satisfaction set of the body, the environment `z`{.Agda} satisfies the description of `∀̇∈ t a`{.Agda}.
 <!--zh-->
-**引理** (`cond∀∈-in`{.Agda}) 有界全称量词的描述是一个跨三层的函数。给定一个函数，把界项的每个值 `w`{.Agda}、`B`{.Agda} 中属于 `w`{.Agda} 的每个元素 `x`{.Agda}，以及环境添加 `x`{.Agda} 之后的每个扩张 `e'`{.Agda}，送到 `e'`{.Agda} 属于量词体满足集这一成员关系，环境 `z`{.Agda} 就满足 `∀̇∈ t a`{.Agda} 的描述。
+**引理** (`cond∀∈-in`{.Agda}) 有界全称量词的描述是一个跨三重的函数。给定一个函数，把界项的每个值 `w`{.Agda}、`B`{.Agda} 中属于 `w`{.Agda} 的每个元素 `x`{.Agda}，以及环境添加 `x`{.Agda} 之后的每个扩张 `e'`{.Agda}，送到 `e'`{.Agda} 属于量词体满足集这一成员关系，环境 `z`{.Agda} 就满足 `∀̇∈ t a`{.Agda} 的描述。
 <!--ja-->
-**補題** (`cond∀∈-in`{.Agda}) 有界全称量化子の記述は、三つの層にわたる関数である。上界の項の各値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} の各要素 `x`{.Agda}、環境を `x`{.Agda} で拡張した各 `e'`{.Agda} を、`e'`{.Agda} の本体の充足集合への所属へ送る関数が与えられると、環境 `z`{.Agda} は `∀̇∈ t a`{.Agda} の記述を充足する。
+**補題** (`cond∀∈-in`{.Agda}) 有界全称量化子の記述は、三つの段にわたる関数である。上界の項の各値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} の各要素 `x`{.Agda}、環境を `x`{.Agda} で拡張した各 `e'`{.Agda} を、`e'`{.Agda} の本体の充足集合への所属へ送る関数が与えられると、環境 `z`{.Agda} は `∀̇∈ t a`{.Agda} の記述を充足する。
 <!--/-->
 
 ```agda
@@ -696,9 +696,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 <!--en-->
 **Proof** The function is supplied layer by layer, for the value, for the element and for the extension, and the description takes the same arguments in the order the quantifiers expect.
 <!--zh-->
-**证明** 这个函数按层逐层给出：先给值，再给元素，最后给扩张；描述按量词所期望的次序取同样的参数。
+**证明** 这个函数一重一重地给出：先给值，再给元素，最后给扩张；描述按量词所期望的次序取同样的参数。
 <!--ja-->
-**証明** 関数は層ごとに、値、要素、拡張の順に与えられ、記述は量化子が期待する順序で同じ引数を取る。
+**証明** 関数は段ごとに、値、要素、拡張の順に与えられ、記述は量化子が期待する順序で同じ引数を取る。
 <!--/-->
 
 ```agda

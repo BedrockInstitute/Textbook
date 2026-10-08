@@ -57,7 +57,7 @@ Everything in this chapter takes place inside the constructible universe. Its st
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有底层集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
@@ -230,7 +230,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--en-->
 **Proof** The proposition `Recorded B z`{.Agda} consists of two nested sheaf existentials. Because `G`{.Agda} is null, `recΩ G`{.Agda} eliminates the outer one, then the inner one, and the hypothesis `k`{.Agda} consumes the components that these eliminations provide.
 <!--zh-->
-**证明** 命题 `Recorded B z`{.Agda} 由两层嵌套的层化存在量化组成。由于 `G`{.Agda} 是零化命题，`recΩ G`{.Agda} 先消去外层，再消去内层，而假设 `k`{.Agda} 使用这两次消去所提供的分量。
+**证明** 命题 `Recorded B z`{.Agda} 由双重嵌套的层化存在量化组成。由于 `G`{.Agda} 是零化命题，`recΩ G`{.Agda} 先消去外层，再消去内层，而假设 `k`{.Agda} 使用这两次消去所提供的分量。
 <!--ja-->
 **証明** 命題 `Recorded B z`{.Agda} は二重の層化存在量化からなる。`G`{.Agda} が零化命題なので、`recΩ G`{.Agda} は外側、続いて内側を除去し、仮定 `k`{.Agda} がこの二つの除去が与える成分を消費する。
 <!--/-->
@@ -273,7 +273,7 @@ Let `h`{.Agda} be a table over `B`{.Agda}, with its specification `sp`{.Agda}. T
 <!--zh-->
 ## 读取表
 
-设 `h`{.Agda} 是 `B`{.Agda} 上的表，其规格为 `sp`{.Agda}。规格谈论的是可构造集合 `z`{.Agda}，而两个可构造集合 `c`{.Agda} 与 `r`{.Agda} 的对，在层级中表现为底层集合 `pr (c .fst) (r .fst)`{.Agda}。可构造宇宙的对 `prʟ c r`{.Agda} 呈现的正是同一个集合 (`prʟ-fst`{.Agda})，所以被记录的对可以在两种描述之间移动。由此得到全章其余部分使用的关于表的事实：如何读取一个条目 (`table-read`{.Agda})，它满足哪些条件 (`table-out`{.Agda})，以及如何记录一个条目 (`table-in`{.Agda})。
+设 `h`{.Agda} 是 `B`{.Agda} 上的表，其规格为 `sp`{.Agda}。规格谈论的是可构造集合 `z`{.Agda}，而两个可构造集合 `c`{.Agda} 与 `r`{.Agda} 的对，在层级中表现为[底层]{.gloss}集合 `pr (c .fst) (r .fst)`{.Agda}。可构造宇宙的对 `prʟ c r`{.Agda} 呈现的正是同一个集合 (`prʟ-fst`{.Agda})，所以被记录的对可以在两种描述之间移动。由此得到全章其余部分使用的关于表的事实：如何读取一个条目 (`table-read`{.Agda})，它满足哪些条件 (`table-out`{.Agda})，以及如何记录一个条目 (`table-in`{.Agda})。
 <!--ja-->
 ## 表を読む
 
@@ -351,7 +351,7 @@ Let `h`{.Agda} be a table over `B`{.Agda}, with its specification `sp`{.Agda}. T
 <!--en-->
 The equation of second components holds in the carrier, not only between the underlying sets, by `Σ≡Prop`{.Agda}, because constructibility is a proposition.
 <!--zh-->
-第二分量的等式在载体中成立，而不仅是底层集合之间的等式，这由 `Σ≡Prop`{.Agda} 得到，因为可构造性是命题。
+第二分量的等式在载体中成立，而不仅是[底层]{.gloss}集合之间的等式，这由 `Σ≡Prop`{.Agda} 得到，因为可构造性是命题。
 <!--ja-->
 第二成分の等式は、基礎の集合の間だけでなく台の中で成り立つ。構成可能性が命題なので、`Σ≡Prop`{.Agda} による。
 <!--/-->
@@ -571,7 +571,7 @@ The induction needs a motive. For a set `u`{.Agda}, the motive `Value u`{.Agda} 
 <!--en-->
 **Proof** The induction runs on the underlying set of `c`{.Agda}, with `Value`{.Agda} as the motive, by `∈-induction`{.Agda}. The inductive step is the function `go`{.Agda}.
 <!--zh-->
-**证明** 由 `∈-induction`{.Agda}，对 `c`{.Agda} 的底层集合作归纳，以 `Value`{.Agda} 为动机。归纳步是函数 `go`{.Agda}。
+**证明** 由 `∈-induction`{.Agda}，对 `c`{.Agda} 的[底层]{.gloss}集合作归纳，以 `Value`{.Agda} 为动机。归纳步是函数 `go`{.Agda}。
 <!--ja-->
 **証明** `∈-induction`{.Agda} により、`c`{.Agda} の基礎の集合について、`Value`{.Agda} を動機として帰納を行う。帰納のステップは関数 `go`{.Agda} である。
 <!--/-->
@@ -1855,7 +1855,7 @@ The two remaining hypotheses of `Build`{.Agda} are immediate for the hierarchy. 
 <!--en-->
 **Lemma** (`lset-unique`{.Agda}) Two sets related to the same index by `IsLset`{.Agda} are equal: both equal the stage there, and the equation of underlying sets is an equation in the carrier, by `Σ≡Prop`{.Agda}.
 <!--zh-->
-**引理** (`lset-unique`{.Agda}) 与同一索引有 `IsLset`{.Agda} 关系的两个集合相等：二者都等于那里的层，而底层集合的等式由 `Σ≡Prop`{.Agda} 成为载体中的等式。
+**引理** (`lset-unique`{.Agda}) 与同一索引有 `IsLset`{.Agda} 关系的两个集合相等：二者都等于那里的层，而[底层]{.gloss}集合的等式由 `Σ≡Prop`{.Agda} 成为载体中的等式。
 <!--ja-->
 **補題** (`lset-unique`{.Agda}) 同じ添字と `IsLset`{.Agda} で結ばれる二つの集合は等しい。どちらもそこでの段階に等しく、基礎の集合の等式は `Σ≡Prop`{.Agda} により台の中の等式になる。
 <!--/-->

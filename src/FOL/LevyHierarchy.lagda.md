@@ -19,13 +19,13 @@ open import FOL.Syntax using
 
 <!--en-->
 
-A first-order formula can quantify in two ways: boundedly, as in "for all $x$ in $t$", or unboundedly, over the whole universe. The Lévy hierarchy measures a formula's syntactic complexity by its unbounded quantifiers: **Δ₀** formulas use only bounded quantifiers, Σ₁ formulas prefix a block of unbounded existentials to a Δ₀ core, and Π₁ formulas prefix a block of unbounded universals. Membership in these classes matters because later chapters prove Δ₀-absoluteness and run definability arguments over the constructible universe by structural induction on quantifier shape. Rather than inspect formulas over and over, this chapter turns the classification itself into data: a **witness** is an inductive datum indexed by a formula, available for any constant domain `K`, so a formula can carry proof of its own complexity class alongside its syntax. The chapter builds the Δ₀ witness, a Boolean checker that recognizes bounded formulas, and the extension to every finite level Σₙ/Πₙ.
+A first-order formula can quantify in two ways: boundedly, as in "for all $x$ in $t$", or unboundedly, over the whole universe. The [Lévy hierarchy]{.term-intro #levy-hierarchy} measures a formula's syntactic complexity by its unbounded quantifiers: **Δ₀** formulas use only bounded quantifiers, Σ₁ formulas prefix a block of unbounded existentials to a Δ₀ core, and Π₁ formulas prefix a block of unbounded universals. Membership in these classes matters because later chapters prove Δ₀-absoluteness and run definability arguments over the constructible universe by structural induction on quantifier shape. Rather than inspect formulas over and over, this chapter turns the classification itself into data: a **witness** is an inductive datum indexed by a formula, available for any constant domain `K`, so a formula can carry proof of its own complexity class alongside its syntax. The chapter builds the Δ₀ witness, a Boolean checker that recognizes bounded formulas, and the extension to every finite level Σₙ/Πₙ.
 <!--zh-->
 
-一阶公式有两种量化方式：有界的，如「对所有 $x$ 属于 $t$」；以及在整个宇宙上取量的无界量化。Lévy 层谱按无界量词衡量公式的语法复杂度：**Δ₀** 公式只用有界量词，Σ₁ 公式在 Δ₀ 核心之前加一段无界存在量词，Π₁ 公式则加一段无界全称量词。这些类的归属之所以重要，是因为后面的章节要证明 Δ₀ 绝对性，并在可构造宇宙上按量词形状做结构归纳的可定义性论证。与其反复去检查公式，本章干脆把分类本身做成数据：**见证**是以公式为下标的归纳数据，对任意常元域 `K` 都可用，于是一个公式可以在语法之外同时携带其复杂度类的证明。本章构造 Δ₀ 见证、一个识别有界公式的布尔检查器，以及推广到每个有限级别 Σₙ/Πₙ 的分类。
+一阶公式有两种量化方式：有界的，如「对所有 $x$ 属于 $t$」；以及在整个宇宙上取量的无界量化。[Lévy 层谱]{.term-intro #levy-hierarchy}按无界量词衡量公式的语法复杂度：**Δ₀** 公式只用有界量词，Σ₁ 公式在 Δ₀ 核心之前加一段无界存在量词，Π₁ 公式则加一段无界全称量词。这些类的归属之所以重要，是因为后面的章节要证明 Δ₀ 绝对性，并在可构造宇宙上按量词形状做结构归纳的可定义性论证。与其反复去检查公式，本章干脆把分类本身做成数据：**见证**是以公式为下标的归纳数据，对任意常元域 `K` 都可用，于是一个公式可以在语法之外同时携带其复杂度类的证明。本章构造 Δ₀ 见证、一个识别有界公式的布尔检查器，以及推广到每个有限级别 Σₙ/Πₙ 的分类。
 <!--ja-->
 
-一階論理式には二つの量化の仕方がある。「$t$ に属するすべての $x$ について」という有界な量化と、宇宙全体にわたる非有界な量化である。Lévy 階層は、論理式の構文的な複雑さを非有界量化子で測る。**Δ₀** 論理式は有界量化子しか使わず、Σ₁ 論理式は Δ₀ の核の前に非有界な存在量化子の列を、Π₁ 論理式は非有界な全称量化子の列を前置する。これらのクラスへの所属が重要なのは、後の章で Δ₀ 絶対性を証明し、構成可能宇宙上で量化子の形に関する構造的帰納による定義可能性の議論を進めるからである。論理式をそのたびに調べる代わりに、本章では分類そのものをデータにする。**証拠**とは論理式で添字付けられた帰納的なデータであり、任意の定数域 `K` に対して使えるので、論理式は自分の構文とともに複雑さのクラスの証明を帯同できる。本章は Δ₀ の証拠、有界論理式を認識するブール判定器、そしてすべての有限レベル Σₙ/Πₙ への拡張を構成する。
+一階論理式には二つの量化の仕方がある。「$t$ に属するすべての $x$ について」という有界な量化と、宇宙全体にわたる非有界な量化である。[Lévy 階層]{.term-intro #levy-hierarchy}は、論理式の構文的な複雑さを非有界量化子で測る。**Δ₀** 論理式は有界量化子しか使わず、Σ₁ 論理式は Δ₀ の核の前に非有界な存在量化子の列を、Π₁ 論理式は非有界な全称量化子の列を前置する。これらのクラスへの所属が重要なのは、後の章で Δ₀ 絶対性を証明し、構成可能宇宙上で量化子の形に関する構造的帰納による定義可能性の議論を進めるからである。論理式をそのたびに調べる代わりに、本章では分類そのものをデータにする。**証拠**とは論理式で添字付けられた帰納的なデータであり、任意の定数域 `K` に対して使えるので、論理式は自分の構文とともに複雑さのクラスの証明を帯同できる。本章は Δ₀ の証拠、有界論理式を認識するブール判定器、そしてすべての有限レベル Σₙ/Πₙ への拡張を構成する。
 <!--/-->
 
 <!--en-->
@@ -279,7 +279,7 @@ One fixed block of unbounded quantifiers is only the first rung. The general Lé
 <!--en-->
 The two families must refer to each other, since an alternation is precisely a change of family, so they are declared in one `mutual` block. `Σₙ` carries the level index `k` before the formula index. The base `σ-Δ₀` lets a Δ₀ formula sit at any level `k`, which is why the level records an upper bound rather than an exact count. The alternation step `σ-Π` promotes a `Πₙ k` witness to `Σₙ (suc k)`, paying one increment of level for crossing polarity. Finally `σ-∃` extends a witness at level `suc k` by one more existential at that same level, the body's arity `suc n` shrinking back to `n`.
 <!--zh-->
-两族必须互相引用，因为交替恰恰就是换族，所以它们在一个 `mutual` 块中声明。`Σₙ` 在公式下标之前带上级别下标 `k`。基座 `σ-Δ₀` 允许 Δ₀ 公式处于任何级别 `k`，这正是级别记录上界而非确切次数的原因。交替台阶 `σ-Π` 把 `Πₙ k` 的见证提升为 `Σₙ (suc k)`，为跨越极性付出一级层。最后，`σ-∃` 在同一级别 `suc k` 上用多一个存在量词扩展见证，体的元数 `suc n` 缩回到 `n`。
+两族必须互相引用，因为交替恰恰就是换族，所以它们在一个 `mutual` 块中声明。`Σₙ` 在公式下标之前带上级别下标 `k`。基座 `σ-Δ₀` 允许 Δ₀ 公式处于任何级别 `k`，这正是级别记录上界而非确切次数的原因。交替台阶 `σ-Π` 把 `Πₙ k` 的见证提升为 `Σₙ (suc k)`，为跨越极性付出一个级别。最后，`σ-∃` 在同一级别 `suc k` 上用多一个存在量词扩展见证，体的元数 `suc n` 缩回到 `n`。
 <!--ja-->
 交替とはまさに族の乗り換えであるから、二つの族は互いを参照せねばならず、一つの `mutual` ブロックで宣言される。`Σₙ` は論理式の添字の前にレベルの添字 `k` を帯ぶ。基底 `σ-Δ₀` は Δ₀ 論理式をどのレベル `k` にも置けるので、レベルが正確な回数ではなく上界を記録する理由がここにある。交互ステップ `σ-Π` は `Πₙ k` の証拠を `Σₙ (suc k)` へ引き上げ、極性を越える代償としてレベルを一段支払う。最後に `σ-∃` はレベル `suc k` の証拠に同じレベルで存在量化子をもう一つ施して延ばし、本体のアリティ `suc n` は `n` に縮む。
 <!--/-->

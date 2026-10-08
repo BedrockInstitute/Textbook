@@ -141,7 +141,7 @@ private
 <!--en-->
 **Proof** The sheaf condition asks that sending an element to the constant family be an equivalence, and we exhibit an isomorphism. Its inverse `g`{.Agda} glues a family `k`{.Agda} of constructible sets by gluing the underlying sets in the sheaf `V♯`{.Agda} of the hierarchy. The glued set is constructible, because constructibility is a null proposition and holds at every `p`{.Agda}.
 <!--zh-->
-**证明** 层条件要求「把元素送到常值族」是等价，我们给出一个同构。它的逆 `g`{.Agda} 把一族可构造集合 `k`{.Agda} 通过在层级的层 `V♯`{.Agda} 中粘合底层集合来粘合。粘合所得的集合是可构造的，因为可构造性是零化命题，并且在每个 `p`{.Agda} 处成立。
+**证明** 层条件要求「把元素送到常值族」是等价，我们给出一个同构。它的逆 `g`{.Agda} 把一族可构造集合 `k`{.Agda} 通过在层级的层 `V♯`{.Agda} 中粘合[底层]{.gloss}集合来粘合。粘合所得的集合是可构造的，因为可构造性是零化命题，并且在每个 `p`{.Agda} 处成立。
 <!--ja-->
 **証明** 層の条件は、要素から定数の族への対応が同値であることを求める。ここでは同型を与える。その逆 `g`{.Agda} は、構成可能集合の族 `k`{.Agda} を、階層の層 `V♯`{.Agda} で基礎の集合を貼り合わせることで貼り合わせる。貼り合わせた集合は構成可能である。構成可能性は零化命題で、すべての `p`{.Agda} で成り立つからである。
 <!--/-->
@@ -156,7 +156,7 @@ private
 <!--en-->
 The two round trips are equations between constructible sets. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces each equation to the underlying sets. For `sec`{.Agda} this is the computation rule `glueSheaf-β`{.Agda} of gluing.
 <!--zh-->
-两个往返是可构造集合之间的等式。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把每个等式归约为底层集合的等式。对 `sec`{.Agda}，这就是粘合的计算规则 `glueSheaf-β`{.Agda}。
+两个往返是可构造集合之间的等式。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把每个等式归约为[底层]{.gloss}集合的等式。对 `sec`{.Agda}，这就是粘合的计算规则 `glueSheaf-β`{.Agda}。
 <!--ja-->
 二つの往復は構成可能集合の間の等式である。構成可能性は命題なので、`Σ≡Prop`{.Agda} が各等式を基礎の集合の等式に還元する。`sec`{.Agda} では、これは貼り合わせの計算規則 `glueSheaf-β`{.Agda} である。
 <!--/-->
@@ -387,7 +387,7 @@ We name the ordinal of this stage `β`{.Agda}, and its property of being an ordi
 <!--en-->
 The pairs required by `envL`{.Agda} are the sets `pr (# (toℕ i)) ((ix (g i)) .fst)`{.Agda}, while the model's pairs have underlying sets given by `prʟ-fst`{.Agda} and `numeralL-fst`{.Agda}. Transporting along these two equations gives the membership in `Lset β`{.Agda}.
 <!--zh-->
-`envL`{.Agda} 所要的有序对是集合 `pr (# (toℕ i)) ((ix (g i)) .fst)`{.Agda}，而模型中的有序对的底层集合由 `prʟ-fst`{.Agda} 与 `numeralL-fst`{.Agda} 给出。沿这两个等式传输，便得到属于 `Lset β`{.Agda} 的成员关系。
+`envL`{.Agda} 所要的有序对是集合 `pr (# (toℕ i)) ((ix (g i)) .fst)`{.Agda}，而模型中的有序对的[底层]{.gloss}集合由 `prʟ-fst`{.Agda} 与 `numeralL-fst`{.Agda} 给出。沿这两个等式传输，便得到属于 `Lset β`{.Agda} 的成员关系。
 <!--ja-->
 `envL`{.Agda} が要求する対は集合 `pr (# (toℕ i)) ((ix (g i)) .fst)`{.Agda} であり、モデルの対の基礎の集合は `prʟ-fst`{.Agda} と `numeralL-fst`{.Agda} が与える。この二つの等式に沿って輸送すると、`Lset β`{.Agda} への所属が得られる。
 <!--/-->
@@ -816,7 +816,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 <!--en-->
 **Lemma** (`entryUnique`{.Agda}) Two entries at the same position are equal. Constructibility is a proposition, so it suffices to compare the underlying sets, and the single-valuedness conjunct `svAt-out`{.Agda} of `h`{.Agda} does so.
 <!--zh-->
-**引理** (`entryUnique`{.Agda}) 同一位置处的两个条目相等。可构造性是命题，所以只需比较底层集合，而 `h`{.Agda} 的单值性合取项 `svAt-out`{.Agda} 做到了这一点。
+**引理** (`entryUnique`{.Agda}) 同一位置处的两个条目相等。可构造性是命题，所以只需比较[底层]{.gloss}集合，而 `h`{.Agda} 的单值性合取项 `svAt-out`{.Agda} 做到了这一点。
 <!--ja-->
 **補題** (`entryUnique`{.Agda}) 同じ位置の二つの項目は等しい。構成可能性は命題なので、基礎の集合を比べれば足りる。それは `h`{.Agda} の一価性の連言肢 `svAt-out`{.Agda} が行う。
 <!--/-->
@@ -1050,7 +1050,7 @@ The two directions now describe `envSet n`{.Agda}. First, the graph of every env
 <!--en-->
 **Proof** By `envSet-mem`{.Agda} the satisfaction of `envFo n`{.Agda} is a sheaf existential over a domain and, inside it, over a base. The goal is again a sheaf existential, so `bind♯`{.Agda} opens the first and `map♯`{.Agda} the second, and `recoverFrom`{.Agda} applies to the witnesses with their equations and the conjunct `envOverAt`{.Agda}.
 <!--zh-->
-**证明** 由 `envSet-mem`{.Agda}，满足 `envFo n`{.Agda} 是关于一个定义域的层化存在量化，其内又是关于一个基集的层化存在量化。目标同样是层化存在量化，所以 `bind♯`{.Agda} 打开第一层，`map♯`{.Agda} 打开第二层，`recoverFrom`{.Agda} 作用于见证、它们的等式以及合取项 `envOverAt`{.Agda}。
+**证明** 由 `envSet-mem`{.Agda}，满足 `envFo n`{.Agda} 是关于一个定义域的层化存在量化，其内又是关于一个基集的层化存在量化。目标同样是层化存在量化，所以 `bind♯`{.Agda} 打开第一重，`map♯`{.Agda} 打开第二重，`recoverFrom`{.Agda} 作用于见证、它们的等式以及合取项 `envOverAt`{.Agda}。
 <!--ja-->
 **証明** `envSet-mem`{.Agda} により、`envFo n`{.Agda} の充足は、定義域についての、さらにその内側の基底集合についての層化存在量化である。ゴールも層化存在量化なので、`bind♯`{.Agda} が外側を、`map♯`{.Agda} が内側を開き、`recoverFrom`{.Agda} が証人とその等式、および連言肢 `envOverAt`{.Agda} に適用される。
 <!--/-->

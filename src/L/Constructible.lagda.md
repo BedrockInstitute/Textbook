@@ -17,11 +17,11 @@ open import Base.InternalClassical using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter builds the constructible hierarchy: the stages `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章构造可构造层级：各层 `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一层收集前面各层的可定义子集。本章证明各层是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的层中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一层收集前面各层的可定义子集。本章证明各层是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的层中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能階層を構成する。各段階 `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
@@ -649,7 +649,7 @@ A family of constructible sets is glued in the sheaf `V♯`{.Agda} by `glueSheaf
 <!--en-->
 Gluing a family and then restricting to a point returns the family, by `glueSheaf-β`{.Agda}. Two constructible sets with the same underlying set are equal, by `Σ≡Prop`{.Agda}.
 <!--zh-->
-先粘合一个族再限制到一个点，便得回这个族，这由 `glueSheaf-β`{.Agda} 得到。底层集合相同的两个可构造集合相等，这由 `Σ≡Prop`{.Agda} 得到。
+先粘合一个族再限制到一个点，便得回这个族，这由 `glueSheaf-β`{.Agda} 得到。[底层]{.gloss}集合相同的两个可构造集合相等，这由 `Σ≡Prop`{.Agda} 得到。
 <!--ja-->
 族を貼り合わせてからある点に制限すると、族に戻る。これは `glueSheaf-β`{.Agda} による。底の集合が同じ二つの構成可能な集合は、`Σ≡Prop`{.Agda} により等しい。
 <!--/-->
@@ -676,7 +676,7 @@ Gluing a constant family returns its value. The two sets agree by separation alo
 <!--en-->
 **Lemma** (`L≡`{.Agda}) Two constructible sets are equal when their underlying sets are, because constructibility is a proposition.
 <!--zh-->
-**引理** (`L≡`{.Agda}) 两个可构造集合，只要底层集合相等，它们就相等，因为可构造性是命题。
+**引理** (`L≡`{.Agda}) 两个可构造集合，只要[底层]{.gloss}集合相等，它们就相等，因为可构造性是命题。
 <!--ja-->
 **補題** (`L≡`{.Agda}) 二つの構成可能な集合は、底の集合が等しければ等しい。構成可能性が命題だからである。
 <!--/-->

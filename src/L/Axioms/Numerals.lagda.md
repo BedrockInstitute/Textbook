@@ -19,7 +19,7 @@ open import Base.InternalClassical using ( isEssSmall )
 <!--en-->
 This chapter builds the chain of natural numbers `numeralL`{.Agda} inside the constructible universe from the model's own empty set, pairs and unions. It proves that the underlying set of each constructible numeral is the numeral of the hierarchy (`numeralL-fst`{.Agda}), and that the members of the successor numeral are exactly the members of the previous one together with that numeral itself (`numeralL-suc`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的底层集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的[底层]{.gloss}集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
 本章は構成可能宇宙の内部で、このモデル自身の空集合、対、和集合から自然数の鎖 `numeralL`{.Agda} を構成する。各構成可能な数項の基礎となる集合が累積階層の対応する数項であること (`numeralL-fst`{.Agda}) と、後者の数項の成員がちょうど前の数項の成員とその数項自身であること (`numeralL-suc`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
@@ -45,9 +45,9 @@ open import L.Axioms.Basic {ℓ} Ω₀r
 
 An element of the carrier of `𝒮ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, and the types `SetOf`{.Agda} and `℩`{.Agda} of the model.
 <!--zh-->
-## 可构造集合的底层集合
+## 可构造集合的[底层]{.gloss}集合
 
-`𝒮ʟ`{.Agda} 的载体元素是层级中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有底层集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应层级中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、层级的成员关系、零化命题的联结词，以及模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}。
+`𝒮ʟ`{.Agda} 的载体元素是层级中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应层级中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、层级的成员关系、零化命题的联结词，以及模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}。
 <!--ja-->
 ## 構成可能集合の基礎となる集合
 
@@ -211,9 +211,9 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--zh-->
 ## 投影等式
 
-我们通过底层集合，把每个运算与层级中对应的运算相比较。可缩类型的中心与任何实现者之间都有路径，所以只需构造一个底层集合已知的实现者，再应用收缩。配对的实现者 `PairOf.mkPair`{.Agda} 需要一个同时包含两个底层集合的层。这样的层只以层化存在量化的形式存在，`isL-directed`{.Agda} 就是这样给出它的。比较的目标是 `V♯`{.Agda} 中的等式，它由 `sep`{.Agda} 成为零化命题，所以 `rec♯`{.Agda} 可以打开这个层。
+我们通过[底层]{.gloss}集合，把每个运算与层级中对应的运算相比较。可缩类型的中心与任何实现者之间都有路径，所以只需构造一个[底层]{.gloss}集合已知的实现者，再应用收缩。配对的实现者 `PairOf.mkPair`{.Agda} 需要一个同时包含两个[底层]{.gloss}集合的层。这样的层只以层化存在量化的形式存在，`isL-directed`{.Agda} 就是这样给出它的。比较的目标是 `V♯`{.Agda} 中的等式，它由 `sep`{.Agda} 成为零化命题，所以 `rec♯`{.Agda} 可以打开这个层。
 
-**引理** (`pairʟ-fst`{.Agda}) `pairʟ a b`{.Agda} 的底层集合是 `a`{.Agda} 与 `b`{.Agda} 的底层集合的配对。
+**引理** (`pairʟ-fst`{.Agda}) `pairʟ a b`{.Agda} 的[底层]{.gloss}集合是 `a`{.Agda} 与 `b`{.Agda} 的[底层]{.gloss}集合的配对。
 <!--ja-->
 ## 射影の等式
 
@@ -229,7 +229,7 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Proof** Apply `rec♯`{.Agda} with the nullness of the path type, `λ P d f → sep P d _ _ f`{.Agda}, to the stage data from `isL-directed`{.Agda}. Given a stage `t`{.Agda}, `PairOf.mkPair`{.Agda} builds from its components a realizer of the specification. The contraction `hasPairL a b .snd`{.Agda} sends this realizer to a path from the centre to it. Applying the function that takes the underlying set of the first component of an element of `SetOf`{.Agda} turns that path into the required equation, because the underlying set of the explicit realizer is exactly the pair in the hierarchy.
 <!--zh-->
-**证明** 对来自 `isL-directed`{.Agda} 的层数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。给定层 `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的底层集合」这一函数，路径就变成所需的等式，因为这个显式实现者的底层集合恰是层级中的那个配对。
+**证明** 对来自 `isL-directed`{.Agda} 的层数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。给定层 `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的[底层]{.gloss}集合」这一函数，路径就变成所需的等式，因为这个显式实现者的[底层]{.gloss}集合恰是层级中的那个配对。
 <!--ja-->
 **証明** `isL-directed`{.Agda} が与える段階のデータに、パス型の零化性 `λ P d f → sep P d _ _ f`{.Agda} とともに `rec♯`{.Agda} を適用する。段階 `t`{.Agda} が与えられると、`PairOf.mkPair`{.Agda} がその成分から仕様の実現者を作る。収縮 `hasPairL a b .snd`{.Agda} はこの実現者を、中心からそれへのパスに送る。`SetOf`{.Agda} の要素の第一成分の基礎となる集合を取る関数をこのパスに適用すると、求める等式が得られる。明示的な実現者の基礎となる集合は、階層の対そのものだからである。
 <!--/-->
@@ -246,7 +246,7 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Lemma** (`unionʟ-fst`{.Agda}) The underlying set of `unionʟ a`{.Agda} is the union of the underlying set of `a`{.Agda}.
 <!--zh-->
-**引理** (`unionʟ-fst`{.Agda}) `unionʟ a`{.Agda} 的底层集合是 `a`{.Agda} 的底层集合的并集。
+**引理** (`unionʟ-fst`{.Agda}) `unionʟ a`{.Agda} 的[底层]{.gloss}集合是 `a`{.Agda} 的[底层]{.gloss}集合的并集。
 <!--ja-->
 **補題** (`unionʟ-fst`{.Agda}) `unionʟ a`{.Agda} の基礎となる集合は、`a`{.Agda} の基礎となる集合の和集合である。
 <!--/-->
@@ -258,7 +258,7 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Proof** The argument has the same shape as for pairs, with one input fewer. The realizer `UnionOf.mkUnion`{.Agda} needs only a stage containing the underlying set of `a`{.Agda}, and the certificate `a .snd`{.Agda} is already such stage data, so it is eliminated directly.
 <!--zh-->
-**证明** 论证与配对的情形形状相同，只是少一个输入。实现者 `UnionOf.mkUnion`{.Agda} 只需要一个包含 `a`{.Agda} 的底层集合的层，而证书 `a .snd`{.Agda} 本身就是这样的层数据，所以直接消去它。
+**证明** 论证与配对的情形形状相同，只是少一个输入。实现者 `UnionOf.mkUnion`{.Agda} 只需要一个包含 `a`{.Agda} 的[底层]{.gloss}集合的层，而证书 `a .snd`{.Agda} 本身就是这样的层数据，所以直接消去它。
 <!--ja-->
 **証明** 論法は対の場合と同じ形で、入力が一つ少ない。実現者 `UnionOf.mkUnion`{.Agda} に必要なのは `a`{.Agda} の基礎となる集合を含む段階だけであり、証明書 `a .snd`{.Agda} がすでにそのような段階のデータなので、それを直接消去する。
 <!--/-->
@@ -274,7 +274,7 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Lemma** (`sucʟ-fst`{.Agda}) The underlying set of `sucʟ a`{.Agda} is `sucV (a .fst)`{.Agda}.
 <!--zh-->
-**引理** (`sucʟ-fst`{.Agda}) `sucʟ a`{.Agda} 的底层集合是 `sucV (a .fst)`{.Agda}。
+**引理** (`sucʟ-fst`{.Agda}) `sucʟ a`{.Agda} 的[底层]{.gloss}集合是 `sucV (a .fst)`{.Agda}。
 <!--ja-->
 **補題** (`sucʟ-fst`{.Agda}) `sucʟ a`{.Agda} の基礎となる集合は `sucV (a .fst)`{.Agda} である。
 <!--/-->
@@ -286,7 +286,7 @@ We compare each operation with its counterpart in the hierarchy through the unde
 <!--en-->
 **Proof** The equations above are composed from the outside in. First, `unionʟ-fst`{.Agda} replaces the outer union by the union in the hierarchy. Next, `pairʟ-fst`{.Agda} at the outer pair, transported by `⋃_`{.Agda}, rewrites the underlying set of that pair. Then `pairʟ-fst`{.Agda} at the inner pair rewrites the second component. What remains is the union of the pair of `a .fst`{.Agda} and its singleton, which `unionPair≡suc`{.Agda} identifies with the successor.
 <!--zh-->
-**证明** 上面的等式由外向内复合。首先，`unionʟ-fst`{.Agda} 把外层的并集换成层级中的并集。其次，在外层配对处使用 `pairʟ-fst`{.Agda}，并用 `⋃_`{.Agda} 搬运，改写该配对的底层集合。再次，在内层配对处使用 `pairʟ-fst`{.Agda}，改写第二个分量。剩下的是 `a .fst`{.Agda} 与其单元素集的配对的并集，由 `unionPair≡suc`{.Agda} 把它等同于后继。
+**证明** 上面的等式由外向内复合。首先，`unionʟ-fst`{.Agda} 把外层的并集换成层级中的并集。其次，在外层配对处使用 `pairʟ-fst`{.Agda}，并用 `⋃_`{.Agda} 搬运，改写该配对的[底层]{.gloss}集合。再次，在内层配对处使用 `pairʟ-fst`{.Agda}，改写第二个分量。剩下的是 `a .fst`{.Agda} 与其单元素集的配对的并集，由 `unionPair≡suc`{.Agda} 把它等同于后继。
 <!--ja-->
 **証明** 上の等式を外側から内側へ合成する。まず `unionʟ-fst`{.Agda} が外側の和集合を階層の和集合に置き換える。次に、外側の対での `pairʟ-fst`{.Agda} を `⋃_`{.Agda} で運び、その対の基礎となる集合を書き換える。続いて、内側の対での `pairʟ-fst`{.Agda} が第二成分を書き換える。残るのは `a .fst`{.Agda} とその一元集合の対の和集合であり、`unionPair≡suc`{.Agda} がそれを後者と同一視する。
 <!--/-->
@@ -328,7 +328,7 @@ The numerals of `L` are defined by recursion, starting at the empty set `∅ʟ`{
 <!--en-->
 **Lemma** (`numeralL-fst`{.Agda}) The underlying set of `numeralL n`{.Agda} is the numeral `# n`{.Agda} of the hierarchy. This is the statement that the chain of `L` projects onto the chain of the hierarchy, which is exactly what `ω`{.Agda} collects.
 <!--zh-->
-**引理** (`numeralL-fst`{.Agda}) `numeralL n`{.Agda} 的底层集合是层级中的数码 `# n`{.Agda}。这说明 `L` 的链投影到层级的链上，而层级的链正是 `ω`{.Agda} 所收集的。
+**引理** (`numeralL-fst`{.Agda}) `numeralL n`{.Agda} 的[底层]{.gloss}集合是层级中的数码 `# n`{.Agda}。这说明 `L` 的链投影到层级的链上，而层级的链正是 `ω`{.Agda} 所收集的。
 <!--ja-->
 **補題** (`numeralL-fst`{.Agda}) `numeralL n`{.Agda} の基礎となる集合は、階層の数項 `# n`{.Agda} である。これは `L` の鎖が階層の鎖に射影されることを述べており、階層の鎖はまさに `ω`{.Agda} が集めるものである。
 <!--/-->
@@ -340,7 +340,7 @@ The numerals of `L` are defined by recursion, starting at the empty set `∅ʟ`{
 <!--en-->
 **Proof** By induction on `n`{.Agda}. At zero, both sides are the empty set of the hierarchy, so the path is `refl`{.Agda}. At `suc n`{.Agda}, `sucʟ-fst`{.Agda} replaces the underlying set of the successor by `sucV`{.Agda} of the underlying set of `numeralL n`{.Agda}, and `cong sucV`{.Agda} applies the induction hypothesis under `sucV`{.Agda}.
 <!--zh-->
-**证明** 对 `n`{.Agda} 归纳。在零处，两边都是层级的空集，所以路径是 `refl`{.Agda}。在 `suc n`{.Agda} 处，`sucʟ-fst`{.Agda} 把后继的底层集合换成 `numeralL n`{.Agda} 的底层集合的 `sucV`{.Agda}，`cong sucV`{.Agda} 再在 `sucV`{.Agda} 之下应用归纳假设。
+**证明** 对 `n`{.Agda} 归纳。在零处，两边都是层级的空集，所以路径是 `refl`{.Agda}。在 `suc n`{.Agda} 处，`sucʟ-fst`{.Agda} 把后继的[底层]{.gloss}集合换成 `numeralL n`{.Agda} 的[底层]{.gloss}集合的 `sucV`{.Agda}，`cong sucV`{.Agda} 再在 `sucV`{.Agda} 之下应用归纳假设。
 <!--ja-->
 **証明** `n`{.Agda} についての帰納法による。零では、両辺とも階層の空集合なので、パスは `refl`{.Agda} である。`suc n`{.Agda} では、`sucʟ-fst`{.Agda} が後者の基礎となる集合を `numeralL n`{.Agda} の基礎となる集合の `sucV`{.Agda} に置き換え、`cong sucV`{.Agda} が帰納法の仮定を `sucV`{.Agda} の下に適用する。
 <!--/-->

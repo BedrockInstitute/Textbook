@@ -142,12 +142,12 @@ A formula can only mention elements of `S`{.Agda}, so two sets are needed in tha
 - `towerS`{.Agda} The stage `Lset β`{.Agda} of an ordinal `β`{.Agda}, as an element of `S`{.Agda}.
 - `towerS-fst`{.Agda} Its underlying set is `Lset β`{.Agda}.
 <!--zh-->
-公式只能提到 `S`{.Agda} 的元素，所以有两个集合需要以这种形式给出：序数 `β`{.Agda} 的层 `Lset β`{.Agda}，以及它的可定义幂集 `𝒟ₒ (Lset β)`{.Agda}，后者就是下一层。它们由 `LsetS`{.Agda} 与 `𝒟ₒS`{.Agda} 连同可构造性证明一起打包。这两个打包是不透明的，所以后面的转换无法展开它们；它们的底层集合由在块内成立于 `refl`{.Agda} 的引理读回。
+公式只能提到 `S`{.Agda} 的元素，所以有两个集合需要以这种形式给出：序数 `β`{.Agda} 的层 `Lset β`{.Agda}，以及它的可定义幂集 `𝒟ₒ (Lset β)`{.Agda}，后者就是下一层。它们由 `LsetS`{.Agda} 与 `𝒟ₒS`{.Agda} 连同可构造性证明一起打包。这两个打包是不透明的，所以后面的转换无法展开它们；它们的[底层]{.gloss}集合由在块内成立于 `refl`{.Agda} 的引理读回。
 
 **构造** (`towerS`{.Agda} `towerS-fst`{.Agda})
 
 - `towerS`{.Agda} 序数 `β`{.Agda} 的层 `Lset β`{.Agda}，作为 `S`{.Agda} 的元素。
-- `towerS-fst`{.Agda} 它的底层集合是 `Lset β`{.Agda}。
+- `towerS-fst`{.Agda} 它的[底层]{.gloss}集合是 `Lset β`{.Agda}。
 <!--ja-->
 論理式が言及できるのは `S`{.Agda} の要素だけなので、二つの集合をその形で用意する必要がある。順序数 `β`{.Agda} の段階 `Lset β`{.Agda} と、その定義可能な冪集合 `𝒟ₒ (Lset β)`{.Agda} であり、後者が次の段階である。これらは `LsetS`{.Agda} と `𝒟ₒS`{.Agda} によって、構成可能であることの証明とともにまとめられる。この二つのまとめは opaque であり、後の変換がそれらを展開することはない。基礎の集合はブロックの内部で `refl`{.Agda} により成り立つ補題で読み戻される。
 
@@ -175,7 +175,7 @@ opaque
 **构造** (`powS`{.Agda} `powS-fst`{.Agda})
 
 - `powS`{.Agda} 可定义幂集 `𝒟ₒ (Lset β)`{.Agda}，作为 `S`{.Agda} 的元素。
-- `powS-fst`{.Agda} 它的底层集合是 `𝒟ₒ (Lset β)`{.Agda}。
+- `powS-fst`{.Agda} 它的[底层]{.gloss}集合是 `𝒟ₒ (Lset β)`{.Agda}。
 <!--ja-->
 **構成** (`powS`{.Agda} `powS-fst`{.Agda})
 
@@ -1189,12 +1189,12 @@ The formula will speak about elements of `S`{.Agda}, while the members of a stag
 - `memS`{.Agda} The member `a`{.Agda} of `Lset α`{.Agda}, as an element of `S`{.Agda}.
 - `memS-fst`{.Agda} Its underlying set is `a .fst`{.Agda}.
 <!--zh-->
-公式将谈论 `S`{.Agda} 的元素，而层的元素却是普通集合。有两个打包把它们搬过来。函数 `memS`{.Agda} 把 `Lset α`{.Agda} 的元素送到 `S`{.Agda} 的元素，这用到序数的层的元素是可构造的。这个打包是不透明的，`memS-fst`{.Agda} 读回底层集合。
+公式将谈论 `S`{.Agda} 的元素，而层的元素却是普通集合。有两个打包把它们搬过来。函数 `memS`{.Agda} 把 `Lset α`{.Agda} 的元素送到 `S`{.Agda} 的元素，这用到序数的层的元素是可构造的。这个打包是不透明的，`memS-fst`{.Agda} 读回[底层]{.gloss}集合。
 
 **构造** (`memS`{.Agda} `memS-fst`{.Agda})
 
 - `memS`{.Agda} `Lset α`{.Agda} 的元素 `a`{.Agda}，作为 `S`{.Agda} 的元素。
-- `memS-fst`{.Agda} 它的底层集合是 `a .fst`{.Agda}。
+- `memS-fst`{.Agda} 它的[底层]{.gloss}集合是 `a .fst`{.Agda}。
 <!--ja-->
 論理式は `S`{.Agda} の要素について語るが、段階の要素はふつうの集合である。二つのまとめ方がそれらを移す。関数 `memS`{.Agda} は `Lset α`{.Agda} の要素を `S`{.Agda} の要素に送る。これには、順序数の段階の要素が構成可能であることを使う。このまとめは opaque で、`memS-fst`{.Agda} が基礎の集合を読み戻す。
 
@@ -1234,7 +1234,7 @@ The read lemma `memS-fst`{.Agda} holds by `refl`{.Agda} inside the block.
 **构造** (`bornS`{.Agda} `bornS-fst`{.Agda} `bornS-birth`{.Agda})
 
 - `bornS`{.Agda} 元素 `a`{.Agda} 的诞生层，作为 `S`{.Agda} 的元素。这需要 `α`{.Agda} 是可构造的：诞生层是 `α`{.Agda} 的元素，而可构造集合是传递的 (`isL-trans`{.Agda})。
-- `bornS-fst`{.Agda} 它的底层集合是诞生层 `bornOf α oα a`{.Agda}。
+- `bornS-fst`{.Agda} 它的[底层]{.gloss}集合是诞生层 `bornOf α oα a`{.Agda}。
 - `bornS-birth`{.Agda} 它是打包后的元素 `memS α oα a`{.Agda} 的诞生层。
 <!--ja-->
 **構成** (`bornS`{.Agda} `bornS-fst`{.Agda} `bornS-birth`{.Agda})
@@ -1576,7 +1576,7 @@ The type `Deep u v du dv`{.Agda} abbreviates the proofs that the body holds at t
 <!--en-->
 **Proof** The goal `Related`{.Agda} is a truth value, hence null, so `recΩ`{.Agda} eliminates the four nested sheaf existentials in turn: the sets `u`{.Agda} and `v`{.Agda}, then the birth stages `du`{.Agda} and `dv`{.Agda}. The case `atDeep`{.Agda} receives the witnesses, the equation of the pair, and the body.
 <!--zh-->
-**证明** 目标 `Related`{.Agda} 是真值，因而是零化命题，所以 `recΩ`{.Agda} 依次消去四层嵌套的层化存在量化：先是集合 `u`{.Agda} 与 `v`{.Agda}，再是诞生层 `du`{.Agda} 与 `dv`{.Agda}。情形 `atDeep`{.Agda} 接收这些见证、对的等式以及主体。
+**证明** 目标 `Related`{.Agda} 是真值，因而是零化命题，所以 `recΩ`{.Agda} 依次消去四重嵌套的层化存在量化：先是集合 `u`{.Agda} 与 `v`{.Agda}，再是诞生层 `du`{.Agda} 与 `dv`{.Agda}。情形 `atDeep`{.Agda} 接收这些见证、对的等式以及主体。
 <!--ja-->
 **証明** 目標 `Related`{.Agda} は真理値で零化命題なので、`recΩ`{.Agda} が四重の層化存在量化を順に除去する。まず集合 `u`{.Agda} と `v`{.Agda}、続いて誕生段階 `du`{.Agda} と `dv`{.Agda} である。場合 `atDeep`{.Agda} は、これらの証人、対の等式、本体を受け取る。
 <!--/-->
@@ -1980,7 +1980,7 @@ The proof transports `strict`{.Agda} of `hord`{.Agda} along the unfolding, after
 <!--en-->
 The first conjunct of the body is the pair equation. By `prAtL-adequate`{.Agda} it is the equation `q`{.Agda}, with the underlying sets of the packaged members identified with those of `a`{.Agda} and `c`{.Agda} through `memS-fst`{.Agda}.
 <!--zh-->
-主体的第一个合取项是对的等式。由 `prAtL-adequate`{.Agda}，它就是等式 `q`{.Agda}，打包后的元素的底层集合经 `memS-fst`{.Agda} 与 `a`{.Agda}、`c`{.Agda} 的底层集合等同。
+主体的第一个合取项是对的等式。由 `prAtL-adequate`{.Agda}，它就是等式 `q`{.Agda}，打包后的元素的[底层]{.gloss}集合经 `memS-fst`{.Agda} 与 `a`{.Agda}、`c`{.Agda} 的[底层]{.gloss}集合等同。
 <!--ja-->
 本体の第一の連言成分は対の等式である。`prAtL-adequate`{.Agda} により、それは等式 `q`{.Agda} であり、まとめられた要素の基礎の集合は `memS-fst`{.Agda} を通して `a`{.Agda} と `c`{.Agda} のものと同一視される。
 <!--/-->
@@ -2269,7 +2269,7 @@ For the constant form, fix an ordinal `B`{.Agda}, a correct and complete table `
 <!--en-->
 The witness `c`{.Agda} has the same underlying set as `F`{.Agda}, and it satisfies the core formula.
 <!--zh-->
-见证 `c`{.Agda} 的底层集合与 `F`{.Agda} 相同，并且它满足核心公式。
+见证 `c`{.Agda} 的[底层]{.gloss}集合与 `F`{.Agda} 相同，并且它满足核心公式。
 <!--ja-->
 証人 `c`{.Agda} は `F`{.Agda} と同じ基礎の集合をもち、核の論理式を満たす。
 <!--/-->
@@ -2323,7 +2323,7 @@ The case applies `CondCore-out`{.Agda} at the environment `c ∷ z ∷ []`{.Agda
 <!--en-->
 The table at position `zero` is now `c`{.Agda}, not `F`{.Agda} itself. Correctness of `F`{.Agda} transfers along the equation of their underlying sets, so `vals`{.Agda} gives correctness for `c`{.Agda}.
 <!--zh-->
-位置 `zero` 处的表现在是 `c`{.Agda}，而不是 `F`{.Agda} 本身。`F`{.Agda} 的正确性沿二者底层集合的等式转移，所以 `vals`{.Agda} 给出 `c`{.Agda} 的正确性。
+位置 `zero` 处的表现在是 `c`{.Agda}，而不是 `F`{.Agda} 本身。`F`{.Agda} 的正确性沿二者[底层]{.gloss}集合的等式转移，所以 `vals`{.Agda} 给出 `c`{.Agda} 的正确性。
 <!--ja-->
 位置 `zero` の表は今や `F`{.Agda} 自身ではなく `c`{.Agda} である。`F`{.Agda} の正しさは基礎の集合の等式に沿って移るので、`vals`{.Agda} が `c`{.Agda} の正しさを与える。
 <!--/-->

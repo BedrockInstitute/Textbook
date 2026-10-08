@@ -52,7 +52,7 @@ The chapter first defines comparison data, then states the order laws together, 
 
 设自然数的一个性质至少对一个数成立。那么它对一个最小的数成立：见证之中必有最小者。对于一般的严格良序，本章采用从已知见证出发的下降论证：若仍有严格更小的元素满足该性质，就移到那里重复；若没有，当前元素即为最小。序的良基性保证这样的下降不可能永远继续，因此过程会停在某个最小见证处。
 
-本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐层下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由零化命题逻辑的内部排中律判定，而它之所以可用，是因为目标是零化命题。外部不假设任何排中律或选择原理；搜索只用到其问题所在等级上命题的内部排中律，最后的提取则从层化命题宇宙降级这个模块参数的零化命题降级一半得到它。搜索先给出极小见证的层化存在量化，再由唯一性提取出真正的元素。
+本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐步下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由零化命题逻辑的内部排中律判定，而它之所以可用，是因为目标是零化命题。外部不假设任何排中律或选择原理；搜索只用到其问题所在等级上命题的内部排中律，最后的提取则从层化命题宇宙降级这个模块参数的零化命题降级一半得到它。搜索先给出极小见证的层化存在量化，再由唯一性提取出真正的元素。
 
 本章先定义比较数据，再把序定律一并陈述，然后证明「是极小元」是命题且极小见证存在，再由此提取出真正的极小元，最后把自然数上的严格序组装成实例，使搜索在那里具体可用。
 <!--ja-->
@@ -125,11 +125,11 @@ A strict well-order is not just a relation: it is a relation together with the l
 <!--zh-->
 ## 束
 
-严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与层这一层面：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A`{.Agda} 住在等级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
+严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三分律、非自反性、传递性与良基性收进载体 `A`{.Agda} 上的单一记录 `SWO♯`{.Agda}。名字后的上标 `♯`{.Agda} 标记零化命题与层这一侧：三分律用层化存在量化陈述，良基性用层化的可及性陈述。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A`{.Agda} 住在等级 `ℓc`{.Agda}，关系取值于 `Type (ℓ-suc ℓ)`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda}。
 <!--ja-->
 ## 狭義整列順序の構造
 
-狭義整列順序は単なる関係ではない。最小要素探索を機能させる法則を伴った関係である。関係、三分律、非反射性、推移性、整礎性を、台 `A`{.Agda} の上の単一のレコード `SWO♯`{.Agda} にまとめる。名前の後に付く上付きの `♯`{.Agda} は、零化命題と層の層面を表す。ここでは三分律を層化存在量化で、整礎性を層化された到達可能性で述べる。このインターフェースに名前を与えることで、以後の構成は特定の順序の作られ方に依存しなくなる。本章の後半で与える自然数の順序も他の実例も、同じ五つのフィールドを供給する。台と関係は異なる宇宙レベルに住んでよく、`A`{.Agda} はレベル `ℓc`{.Agda} に住み、関係は `Type (ℓ-suc ℓ)`{.Agda} に値をとる。このような関係値の型そのものは一つ上の宇宙に住むため、レコードは `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda} に住む。
+狭義整列順序は単なる関係ではない。最小要素探索を機能させる法則を伴った関係である。関係、三分律、非反射性、推移性、整礎性を、台 `A`{.Agda} の上の単一のレコード `SWO♯`{.Agda} にまとめる。名前の後に付く上付きの `♯`{.Agda} は、零化命題と層の側面を表す。ここでは三分律を層化存在量化で、整礎性を層化された到達可能性で述べる。このインターフェースに名前を与えることで、以後の構成は特定の順序の作られ方に依存しなくなる。本章の後半で与える自然数の順序も他の実例も、同じ五つのフィールドを供給する。台と関係は異なる宇宙レベルに住んでよく、`A`{.Agda} はレベル `ℓc`{.Agda} に住み、関係は `Type (ℓ-suc ℓ)`{.Agda} に値をとる。このような関係値の型そのものは一つ上の宇宙に住むため、レコードは `ℓ-max ℓc (ℓ-suc (ℓ-suc ℓ))`{.Agda} に住む。
 <!--/-->
 
 <!--en-->
@@ -151,7 +151,7 @@ record SWO♯ {ℓc : Level} (A : Type ℓc) : Type (ℓ-max ℓc (ℓ-suc (ℓ-
 <!--en-->
 The remaining three fields are the order laws. `irr∙`{.Agda} says no element is below itself, `trans∙`{.Agda} is transitivity, and `wf∙`{.Agda} asserts that every element of `A`{.Agda} is accessible for the relation in the sheafified sense. Accessibility is the inductive principle behind well-founded recursion: given `acc rs`{.Agda} at `a`{.Agda}, the function `rs`{.Agda} produces accessibility data for every smaller element. The sheafified version has further constructors that glue accessibility data along irrefutable propositions, so recursion into families of sheaves and induction into null propositions are available. It is precisely this supply, handed down step by step, that makes the descent in the search terminate.
 <!--zh-->
-其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿不可反驳命题粘合可及性数据的构造子，因此可以向层族递归、向零化命题归纳。正是这份逐层下传的供给使搜索中的下降得以终止。
+其余三个字段是序定律。`irr∙`{.Agda} 说没有元素小于自身，`trans∙`{.Agda} 是传递性，而 `wf∙`{.Agda} 断言 `A`{.Agda} 的每个元素对该关系都是层化意义下可及的。可及性是良基递归背后的归纳原理：给定 `a`{.Agda} 处的 `acc rs`{.Agda}，函数 `rs`{.Agda} 对每个更小的元素给出可及性数据。层化的版本还有沿不可反驳命题粘合可及性数据的构造子，因此可以向层族递归、向零化命题归纳。正是这份逐步下传的供给使搜索中的下降得以终止。
 <!--ja-->
 残りの三つのフィールドは順序の法則である。`irr∙`{.Agda} はどの要素も自分自身より小さくないことを言い、`trans∙`{.Agda} は推移性、そして `wf∙`{.Agda} は `A`{.Agda} のすべての要素がこの関係について層化された意味で到達可能であると主張する。到達可能性は整礎再帰の背後にある帰納原理である。`a`{.Agda} における `acc rs`{.Agda} が与えられると、関数 `rs`{.Agda} はより小さい各要素に対して到達可能性のデータを生み出す。層化された版には、反論不能な命題に沿って到達可能性のデータを貼り合わせる構成子がさらにあり、層の族への再帰と零化命題への帰納が使える。段階ごとに受け渡されるこの供給こそが、探索の降下を停止させるものである。
 <!--/-->
@@ -259,7 +259,7 @@ The function `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, th
 <!--en-->
 Here is the search itself. It takes internal excluded middle `em`{.Agda} for the propositions at the level `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} where the questions are asked, a predicate `P`{.Agda}, and a sheaf-existential inhabitant of the subset of witnesses, and returns a sheaf existential of a least witness together with its leastness data. The argument descends along the well-order: from any starting witness, ask whether some strictly smaller element still satisfies `P`{.Agda}. If yes, recurse there, which terminates because each recursion moves strictly down and accessibility is handed along. If no, the current element is least by definition. Each step needs a classical decision of a proposition built from the arbitrary predicate, and that is the only place classical reasoning enters. It is the internal excluded middle of the logic of null propositions, usable here because the goal is null; the statement and the order laws themselves mention no excluded middle.
 <!--zh-->
-现在给出搜索本身。它取提出问题的等级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的内部排中律 `em`{.Agda}，再取谓词 `P`{.Agda}，以及见证子集的层化存在量化意义下的居民，返回极小见证的层化存在量化，连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`{.Agda}。若有，就在那里递归；由于每次递归严格向下移动且可及性逐层下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是经典推理进入的唯一位置。它是零化命题逻辑的内部排中律，在这里可用是因为目标是零化命题；陈述本身与序定律都不涉及排中律。
+现在给出搜索本身。它取提出问题的等级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的内部排中律 `em`{.Agda}，再取谓词 `P`{.Agda}，以及见证子集的层化存在量化意义下的居民，返回极小见证的层化存在量化，连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`{.Agda}。若有，就在那里递归；由于每次递归严格向下移动且可及性逐步下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是经典推理进入的唯一位置。它是零化命题逻辑的内部排中律，在这里可用是因为目标是零化命题；陈述本身与序定律都不涉及排中律。
 <!--ja-->
 これが探索そのものである。問いが発せられるレベル `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} の命題についての内部排中律 `em`{.Agda}、述語 `P`{.Agda}、そして証人の部分集合の層化存在量化としての住人を受け取り、最小性のデータを伴った最小証人の層化存在量化を返す。議論は整列順序に沿って降下する。任意の出発点の証人から、「より真に小さく `P`{.Agda} を満たす要素があるか」を問い、あればそこで再帰する。再帰のたびに真に下へ移動し、到達可能性が受け渡されるため、これは停止する。なければ、現在の要素が定義により最小である。各段階では任意の述語から構成される命題の古典的判定が必要であり、これが古典的推論が入る唯一の場所である。それは零化命題の論理の内部排中律であり、ゴールが零化命題なのでここで使える。主張自体と順序の法則は排中律に触れない。
 <!--/-->
@@ -477,13 +477,13 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 
 自然数上的通常严格序满足束的全部四条定律，其良基性对上侧自然数作归纳即得。本节组装 `natOrder : SWO♯ {ℓ-zero} ℕ`{.Agda}。关于通常的序，库中已有全部所需材料，因此这个束只需组装而无需另行证明：关系、非自反性与传递性取自库，良基性是库的朴素可及性转换成层化的可及性，三分律则是库的三路判定程序、其答案按本章构造子重新命名，再包装成层化存在量化。已判定的比较正是这个较弱陈述最简单的实例。
 
-剩下的一步是真正的调整。自然数上的序处在最底宇宙等级，而束的关系取值于固定等级 `ℓ-suc ℓ`{.Agda}；因此每次比较都要用 `Lift`{.Agda} 包一层，它只改变类型所在的等级，不改变其居民。
+剩下的一步是真正的调整。自然数上的序处在最底宇宙等级，而束的关系取值于固定等级 `ℓ-suc ℓ`{.Agda}；因此每次比较都要用 `Lift`{.Agda} 包一重，它只改变类型所在的等级，不改变其居民。
 <!--ja-->
 ## 自然数の整列順序
 
 自然数上の通常の狭義順序は束の四つの法則をすべて満たし、その整礎性は上側の自然数についての帰納で従う。この節では `natOrder : SWO♯ {ℓ-zero} ℕ`{.Agda} を組み立てる。通常の順序について必要な材料はすべてライブラリが供給するため、この束は証明するのではなく組み立てるだけである。関係・非反射性・推移性はライブラリのものを使い、整礎性はライブラリの素朴な到達可能性を層化されたものに変換し、三分律はライブラリの三路判定の手続きの答えを本章の構成子に名前を変え、層化存在量化として包んだものである。判定済みの比較は、この弱い主張のもっとも単純な実例である。
 
-残る真の調整が一つある。自然数の順序は最下層の宇宙レベルに住む一方、束の関係は固定レベル `ℓ-suc ℓ`{.Agda} で値をとる。そこで各比較を `Lift`{.Agda} で包む。これは型の住むレベルを変えるだけで、住人については何も変えない。
+残る真の調整が一つある。自然数の順序は最低の宇宙レベルに住む一方、束の関係は固定レベル `ℓ-suc ℓ`{.Agda} で値をとる。そこで各比較を `Lift`{.Agda} で包む。これは型の住むレベルを変えるだけで、住人については何も変えない。
 <!--/-->
 
 <!--en-->

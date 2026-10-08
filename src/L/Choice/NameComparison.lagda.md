@@ -790,7 +790,7 @@ module _ {n : ℕ} (e d : Fin n) (γ : Vec S n)
 <!--en-->
 **Proof** By extensionality inside the constructible universe, `extensionalL`{.Agda}, it suffices to show for every constructible `x`{.Agda} that membership in the entry at `d`{.Agda} equals membership in `# k`{.Agda}, and we then project the equation to the underlying sets. Both sides are null propositions, so `hProp♯≡`{.Agda} reduces this to two implications, `fwd`{.Agda} and `bwd`{.Agda}, assembled in `pt`{.Agda}.
 <!--zh-->
-**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到底层集合。两边都是零化命题，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
+**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到[底层]{.gloss}集合。两边都是零化命题，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
 <!--ja-->
 **証明** 構成可能宇宙の内部での外延性 `extensionalL`{.Agda} により、各構成可能な `x`{.Agda} について、`d`{.Agda} の項目への所属と `# k`{.Agda} への所属が等しいことを示せば十分であり、その後で等式を基礎となる集合へ射影する。両辺は零化命題なので、`hProp♯≡`{.Agda} がこれを二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させ、それらは `pt`{.Agda} で組み合わされる。
 <!--/-->
@@ -952,7 +952,7 @@ module _ {n : ℕ} (B x y : Fin n) (γ : Vec S n) where
 <!--en-->
 The abbreviation `Bs`{.Agda} is the carrier stored at the position `B`{.Agda}. The formulas below have the members of its underlying set as constants.
 <!--zh-->
-缩写 `Bs`{.Agda} 是位置 `B`{.Agda} 处存放的载体。下面的公式以它的底层集合的成员为常元。
+缩写 `Bs`{.Agda} 是位置 `B`{.Agda} 处存放的载体。下面的公式以它的[底层]{.gloss}集合的成员为常元。
 <!--ja-->
 略記 `Bs`{.Agda} は、位置 `B`{.Agda} に格納された台である。以下の論理式は、その基礎となる集合の要素を定数とする。
 <!--/-->
@@ -1862,7 +1862,7 @@ The extended environment with the three new entries is named `γ₃`{.Agda}.
 <!--en-->
 **Proof** The three nested sheaf existentials are eliminated by `bind♯`{.Agda}, in the functions `atIndex`{.Agda}, `atFirst`{.Agda} and `atSecond`{.Agda}, which are defined from the inside out. The innermost step `atValue`{.Agda} builds the difference.
 <!--zh-->
-**证明** 三层嵌套的层化存在量化由 `bind♯`{.Agda} 逐层消去，用到函数 `atIndex`{.Agda}、`atFirst`{.Agda} 与 `atSecond`{.Agda}，它们由内向外定义。最内层的一步 `atValue`{.Agda} 构造相异的数据。
+**证明** 三重嵌套的层化存在量化由 `bind♯`{.Agda} 逐重消去，用到函数 `atIndex`{.Agda}、`atFirst`{.Agda} 与 `atSecond`{.Agda}，它们由内向外定义。最内层的一步 `atValue`{.Agda} 构造相异的数据。
 <!--ja-->
 **証明** 入れ子になった三つの層化存在量化は `bind♯`{.Agda} で除去され、そのために関数 `atIndex`{.Agda}、`atFirst`{.Agda}、`atSecond`{.Agda} が内側から外側へ順に定義される。最も内側の段階 `atValue`{.Agda} が相違を構成する。
 <!--/-->
@@ -2222,7 +2222,7 @@ The second conjunct says that no competing name is below it. Three universal qua
 <!--en-->
 **Lemma** (`exists-map`{.Agda}) To eliminate several nested sheaf existentials in turn, we apply a function that produces a sheaf existential under one. If every witness `x`{.Agda} with a proof of `B x`{.Agda} gives a sheaf existential of `C x`{.Agda}, then a sheaf existential of `Σ A B`{.Agda} gives one of `Σ A C`{.Agda}. The proof eliminates the outer existential with `bind♯`{.Agda} and keeps the witness with `map♯`{.Agda}.
 <!--zh-->
-**引理** (`exists-map`{.Agda}) 要依次消去几层嵌套的层化存在量化，我们在一层之下作用一个产生层化存在量化的函数。若每个见证 `x`{.Agda} 连同 `B x`{.Agda} 的证明都给出 `C x`{.Agda} 的层化存在量化，则 `Σ A B`{.Agda} 的层化存在量化给出 `Σ A C`{.Agda} 的层化存在量化。证明用 `bind♯`{.Agda} 消去外层存在量化，并用 `map♯`{.Agda} 保留见证。
+**引理** (`exists-map`{.Agda}) 要依次消去几重嵌套的层化存在量化，我们在一重之下作用一个产生层化存在量化的函数。若每个见证 `x`{.Agda} 连同 `B x`{.Agda} 的证明都给出 `C x`{.Agda} 的层化存在量化，则 `Σ A B`{.Agda} 的层化存在量化给出 `Σ A C`{.Agda} 的层化存在量化。证明用 `bind♯`{.Agda} 消去外层存在量化，并用 `map♯`{.Agda} 保留见证。
 <!--ja-->
 **補題** (`exists-map`{.Agda}) 入れ子になった複数の層化存在量化を順に除去するために、層化存在量化を生む関数を一つの存在量化の下で適用する。各証人 `x`{.Agda} と `B x`{.Agda} の証明が `C x`{.Agda} の層化存在量化を与えるなら、`Σ A B`{.Agda} の層化存在量化から `Σ A C`{.Agda} の層化存在量化が得られる。証明は `bind♯`{.Agda} で外側の存在量化を除去し、`map♯`{.Agda} で証人を保つ。
 <!--/-->
@@ -3153,7 +3153,7 @@ The entries at `e₁`{.Agda} and `e₂`{.Agda} are the environments of their par
 <!--en-->
 **Lemma** (`codeSame`{.Agda}) Equal entries at the two code positions give equal codes of the names. A code is an element of the limit stage, a set together with a proof of membership in `Lset ω`{.Agda}, which is a proposition, so `Σ≡Prop`{.Agda} reduces the equation to the underlying sets.
 <!--zh-->
-**引理** (`codeSame`{.Agda}) 两个码位置上的条目相等，则名字的码相等。码是极限层的元素，即集合连同属于 `Lset ω`{.Agda} 的证明，而这个证明是命题，所以 `Σ≡Prop`{.Agda} 把等式化归为底层集合的等式。
+**引理** (`codeSame`{.Agda}) 两个码位置上的条目相等，则名字的码相等。码是极限层的元素，即集合连同属于 `Lset ω`{.Agda} 的证明，而这个证明是命题，所以 `Σ≡Prop`{.Agda} 把等式化归为[底层]{.gloss}集合的等式。
 <!--ja-->
 **補題** (`codeSame`{.Agda}) 二つの符号の位置の項目が等しければ、名前の符号は等しい。符号は極限段階の要素、すなわち集合と `Lset ω`{.Agda} への所属の証明の対であり、その証明は命題なので、`Σ≡Prop`{.Agda} は等式を基礎となる集合の等式に帰着させる。
 <!--/-->

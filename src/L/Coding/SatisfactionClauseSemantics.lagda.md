@@ -67,13 +67,13 @@ Two facts about the natural numbers are needed to tell the tags 0 and 1 of term 
 <!--zh-->
 ## 读取被满足的公式
 
-描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干层以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的底层集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
+描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干层以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
 
 要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。别名 `E`{.Agda} 指向有序对表达式的模块。
 <!--ja-->
 ## 充足される論理式を読む
 
-充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何層もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
+充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
 
 項の符号のタグ 0 と 1 を区別するために、自然数についての二つの事実が必要である。`znots`{.Agda} と `snotz`{.Agda} は、零は後者でなく、後者は零でないことを述べる。別名 `E`{.Agda} は対の式のモジュールを指す。
 <!--/-->
@@ -87,7 +87,7 @@ module E = CodingExpressions.PairExpression
 <!--en-->
 The elements of `S`{.Agda} are sets of the hierarchy with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. A formula speaks of elements of `S`{.Agda}, whereas the facts it expresses are about their underlying sets `x .fst`{.Agda}, so every reader ends with a statement about projected sets.
 <!--zh-->
-`S`{.Agda} 的元素是层级中的集合连同可构造性的证明，`x ∈ᵗ y`{.Agda} 是层级中成员关系的底层类型。公式谈论 `S`{.Agda} 的元素，而它所表达的事实是关于元素的底层集合 `x .fst`{.Agda} 的，所以每个读取引理都以关于投影后集合的陈述结束。
+`S`{.Agda} 的元素是层级中的集合连同可构造性的证明，`x ∈ᵗ y`{.Agda} 是层级中成员关系的底层类型。公式谈论 `S`{.Agda} 的元素，而它所表达的事实是关于元素的[底层]{.gloss}集合 `x .fst`{.Agda} 的，所以每个读取引理都以关于投影后集合的陈述结束。
 <!--ja-->
 `S`{.Agda} の要素は構成可能性の証明を伴う階層の集合であり、`x ∈ᵗ y`{.Agda} は階層での帰属関係の基礎型である。論理式は `S`{.Agda} の要素について語るが、それが表す事実は基礎となる集合 `x .fst`{.Agda} についてのものなので、どの読み取り補題も射影された集合についての主張で終わる。
 <!--/-->
@@ -192,7 +192,7 @@ Both readers are the identity, since satisfaction unfolds definitionally to the 
 <!--en-->
 **Lemma** (`ext-unique`{.Agda}) Two elements of `S`{.Agda} that satisfy the same extensional fact over the same `F`{.Agda} and `P`{.Agda} have the same underlying set. This identifies a value computed by the semantic recursion with a value found in a table.
 <!--zh-->
-**引理** (`ext-unique`{.Agda}) 对同一个 `F`{.Agda} 与 `P`{.Agda} 满足同一外延事实的 `S`{.Agda} 的两个元素，具有相同的底层集合。这样，语义递归算出的值就与表中找到的值等同起来。
+**引理** (`ext-unique`{.Agda}) 对同一个 `F`{.Agda} 与 `P`{.Agda} 满足同一外延事实的 `S`{.Agda} 的两个元素，具有相同的[底层]{.gloss}集合。这样，语义递归算出的值就与表中找到的值等同起来。
 <!--ja-->
 **補題** (`ext-unique`{.Agda}) 同じ `F`{.Agda} と `P`{.Agda} について同じ外延的事実を満たす `S`{.Agda} の二つの要素は、同じ基礎となる集合をもつ。こうして、意味論的再帰が計算する値は表で見つかる値と同一視される。
 <!--/-->
@@ -205,7 +205,7 @@ ext-unique : (y y' F : S) (P : S → Type (ℓ-suc ℓ))
 <!--en-->
 **Proof** By extensionality of the constructible universe, `extensionalL`{.Agda}, it suffices to show for each `z`{.Agda} that membership in `y`{.Agda} and in `y'`{.Agda} are equal truth values, and `hProp♯≡`{.Agda} reduces this to an implication in each direction. A member of `y`{.Agda} lies in `F`{.Agda} and satisfies `P`{.Agda} by the first half of the fact for `y`{.Agda}, and then lies in `y'`{.Agda} by the second half of the fact for `y'`{.Agda}. The other direction is the same with the roles exchanged. The equality of elements of `S`{.Agda} is finally projected to their underlying sets by `cong`{.Agda}.
 <!--zh-->
-**证明** 由可构造宇宙的外延性 `extensionalL`{.Agda}，只需对每个 `z`{.Agda} 证明属于 `y`{.Agda} 与属于 `y'`{.Agda} 是相等的真值，而 `hProp♯≡`{.Agda} 把这归结为两个方向上各一个蕴涵。`y`{.Agda} 的元素由关于 `y`{.Agda} 的事实的前一半属于 `F`{.Agda} 且满足 `P`{.Agda}，再由关于 `y'`{.Agda} 的事实的后一半属于 `y'`{.Agda}。另一个方向相同，只是两者的角色互换。最后用 `cong`{.Agda} 把 `S`{.Agda} 的元素的相等投影到它们的底层集合上。
+**证明** 由可构造宇宙的外延性 `extensionalL`{.Agda}，只需对每个 `z`{.Agda} 证明属于 `y`{.Agda} 与属于 `y'`{.Agda} 是相等的真值，而 `hProp♯≡`{.Agda} 把这归结为两个方向上各一个蕴涵。`y`{.Agda} 的元素由关于 `y`{.Agda} 的事实的前一半属于 `F`{.Agda} 且满足 `P`{.Agda}，再由关于 `y'`{.Agda} 的事实的后一半属于 `y'`{.Agda}。另一个方向相同，只是两者的角色互换。最后用 `cong`{.Agda} 把 `S`{.Agda} 的元素的相等投影到它们的[底层]{.gloss}集合上。
 <!--ja-->
 **証明** 構成可能宇宙の外延性 `extensionalL`{.Agda} により、各 `z`{.Agda} について `y`{.Agda} への所属と `y'`{.Agda} への所属が等しい真理値であることを示せば足りる。`hProp♯≡`{.Agda} はこれを各向きの含意に帰着させる。`y`{.Agda} の要素は、`y`{.Agda} についての事実の前半によって `F`{.Agda} に属して `P`{.Agda} を満たし、`y'`{.Agda} についての事実の後半によって `y'`{.Agda} に属する。逆向きも役割を入れ替えて同様である。最後に `cong`{.Agda} で `S`{.Agda} の要素の等式を基礎となる集合の等式へ射影する。
 <!--/-->
@@ -242,7 +242,7 @@ module _ {j : ℕ} (T ar a : Fin j) (body : Formula S (4 + j)) (δ : Vec S j) wh
 <!--en-->
 Four abbreviations name what the statements refer to: `Tv`{.Agda} is the underlying set of the table, `TS`{.Agda} is the table as an element of `S`{.Agda}, and `A`{.Agda} and `Av`{.Agda} are the sets at the arity position and the payload position.
 <!--zh-->
-四个缩写给陈述所指的对象命名：`Tv`{.Agda} 是表的底层集合，`TS`{.Agda} 是作为 `S`{.Agda} 的元素的表，`A`{.Agda} 与 `Av`{.Agda} 是元数位置与载荷位置处的集合。
+四个缩写给陈述所指的对象命名：`Tv`{.Agda} 是表的[底层]{.gloss}集合，`TS`{.Agda} 是作为 `S`{.Agda} 的元素的表，`A`{.Agda} 与 `Av`{.Agda} 是元数位置与载荷位置处的集合。
 <!--ja-->
 四つの略記が、主張の指すものに名前を付ける。`Tv`{.Agda} は表の基礎となる集合、`TS`{.Agda} は `S`{.Agda} の要素としての表、`A`{.Agda} と `Av`{.Agda} はアリティの位置とペイロードの位置にある集合である。
 <!--/-->
@@ -336,7 +336,7 @@ module _ {j : ℕ} (T ar a : Fin j) (body : Formula S (6 + j)) (δ : Vec S j) wh
 <!--en-->
 The same four abbreviations name the table, its underlying set and the sets at the arity and payload positions.
 <!--zh-->
-同样的四个缩写给表、它的底层集合，以及元数与载荷位置处的集合命名。
+同样的四个缩写给表、它的[底层]{.gloss}集合，以及元数与载荷位置处的集合命名。
 <!--ja-->
 同じ四つの略記が、表、その基礎となる集合、アリティとペイロードの位置にある集合に名前を付ける。
 <!--/-->
@@ -702,7 +702,7 @@ The environment `δ3`{.Agda} puts the graph entry, the index and the container i
 <!--en-->
 The statement `hq`{.Agda} is satisfaction of `inner`{.Agda}. Its witness is the graph entry `qS`{.Agda}, with the membership `hp`{.Agda}, and the pair atom holds by `pr-in`{.Agda} and reflexivity, since the underlying set of `qS`{.Agda} is the pair of `i`{.Agda} and `Vv`{.Agda}.
 <!--zh-->
-陈述 `hq`{.Agda} 是 `inner`{.Agda} 的被满足。它的见证是图的条目 `qS`{.Agda}，成员关系是 `hp`{.Agda}，而配对原子由 `pr-in`{.Agda} 与自反性成立，因为 `qS`{.Agda} 的底层集合就是 `i`{.Agda} 与 `Vv`{.Agda} 的有序对。
+陈述 `hq`{.Agda} 是 `inner`{.Agda} 的被满足。它的见证是图的条目 `qS`{.Agda}，成员关系是 `hp`{.Agda}，而配对原子由 `pr-in`{.Agda} 与自反性成立，因为 `qS`{.Agda} 的[底层]{.gloss}集合就是 `i`{.Agda} 与 `Vv`{.Agda} 的有序对。
 <!--ja-->
 主張 `hq`{.Agda} は `inner`{.Agda} の充足である。その証人はグラフの項目 `qS`{.Agda} で、所属は `hp`{.Agda} であり、対の原子は `pr-in`{.Agda} と反射律で成り立つ。`qS`{.Agda} の基礎となる集合が `i`{.Agda} と `Vv`{.Agda} の対だからである。
 <!--/-->
@@ -753,7 +753,7 @@ module Frame {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (
 <!--en-->
 Three abbreviations name the underlying sets of the table, the keys and the tower.
 <!--zh-->
-三个缩写给表、键的集合与塔的底层集合命名。
+三个缩写给表、键的集合与塔的[底层]{.gloss}集合命名。
 <!--ja-->
 三つの略記が、表、鍵の集合、塔の基礎となる集合に名前を付ける。
 <!--/-->
@@ -839,7 +839,7 @@ The module `At`{.Agda} collects the data of one instance of a clause. We are giv
 <!--en-->
 The memberships `q∈`{.Agda} and `e∈`{.Agda} concern pairs of the underlying sets. The function `down`{.Agda} makes elements of `S`{.Agda} from them, the tower entry `qS`{.Agda} and the table entry `eS`{.Agda}, and the pair readers apply to these elements.
 <!--zh-->
-成员关系 `q∈`{.Agda} 与 `e∈`{.Agda} 涉及底层集合的有序对。函数 `down`{.Agda} 由它们造出 `S`{.Agda} 的元素，即塔的条目 `qS`{.Agda} 与表的条目 `eS`{.Agda}，有序对的读取引理就作用在这些元素上。
+成员关系 `q∈`{.Agda} 与 `e∈`{.Agda} 涉及[底层]{.gloss}集合的有序对。函数 `down`{.Agda} 由它们造出 `S`{.Agda} 的元素，即塔的条目 `qS`{.Agda} 与表的条目 `eS`{.Agda}，有序对的读取引理就作用在这些元素上。
 <!--ja-->
 所属 `q∈`{.Agda} と `e∈`{.Agda} は基礎となる集合の対に関わる。関数 `down`{.Agda} はそれらから `S`{.Agda} の要素、すなわち塔の項目 `qS`{.Agda} と表の項目 `eS`{.Agda} を作り、対の読み取り補題はこれらの要素に適用される。
 <!--/-->
@@ -1183,7 +1183,7 @@ Four names pick out the elements at the positions the relations use: the value `
 <!--en-->
 Three more name the underlying sets of the table, the arity and the payload.
 <!--zh-->
-再有三个名字给表、元数与载荷的底层集合命名。
+再有三个名字给表、元数与载荷的[底层]{.gloss}集合命名。
 <!--ja-->
 さらに三つの名前が、表、アリティ、ペイロードの基礎となる集合を名付ける。
 <!--/-->
@@ -1555,7 +1555,7 @@ The readers say what each clause demands of a value. It remains to show that the
 <!--zh-->
 ## 把子句桥接到语义满足
 
-读取引理说明每条子句对值要求什么。接下来要证明，语义递归所给出的集合满足这些要求。固定一个可构造集合 `W`{.Agda}。这样，以 `W`{.Agda} 的元素为字母表 `Ab`{.Agda} 的公式 `ψ`{.Agda} 就有两种含义：一是 `Meaning ψ δ`{.Agda}，即它在 `W`{.Agda} 的元素所成结构中、在内部环境 `δ`{.Agda} 处的满足；二是属于可构造集合 `SatW ψ`{.Agda}，即重新标注后公式的满足集。在底层集合是 `δ`{.Agda} 的图的环境 `z`{.Agda} 处，两者一致，这由 `Semantic.Sat-small-spec`{.Agda} 给出。本节把这种一致性变成外延事实：对每种构造子，复合公式的 `SatW`{.Agda} 恰是环境集合中由该构造子的关系所要求的条件截出的部分，这个条件用子公式的 `SatW`{.Agda} 来表达。模块 `Bridge`{.Agda} 固定 `W : S`{.Agda}。
+读取引理说明每条子句对值要求什么。接下来要证明，语义递归所给出的集合满足这些要求。固定一个可构造集合 `W`{.Agda}。这样，以 `W`{.Agda} 的元素为字母表 `Ab`{.Agda} 的公式 `ψ`{.Agda} 就有两种含义：一是 `Meaning ψ δ`{.Agda}，即它在 `W`{.Agda} 的元素所成结构中、在内部环境 `δ`{.Agda} 处的满足；二是属于可构造集合 `SatW ψ`{.Agda}，即重新标注后公式的满足集。在[底层]{.gloss}集合是 `δ`{.Agda} 的图的环境 `z`{.Agda} 处，两者一致，这由 `Semantic.Sat-small-spec`{.Agda} 给出。本节把这种一致性变成外延事实：对每种构造子，复合公式的 `SatW`{.Agda} 恰是环境集合中由该构造子的关系所要求的条件截出的部分，这个条件用子公式的 `SatW`{.Agda} 来表达。模块 `Bridge`{.Agda} 固定 `W : S`{.Agda}。
 <!--ja-->
 ## 節を意味論的充足へ橋渡しする
 
@@ -1619,7 +1619,7 @@ Satisfaction in the inner structure is renamed `_⊨ᴮ_`{.Agda} and term evalua
 <!--en-->
 The underlying set `Wv`{.Agda} of `W`{.Agda} is the set over which the unbounded quantifiers of the bridge range.
 <!--zh-->
-`W`{.Agda} 的底层集合 `Wv`{.Agda} 是桥梁中无界量词所取遍的集合。
+`W`{.Agda} 的[底层]{.gloss}集合 `Wv`{.Agda} 是桥梁中无界量词所取遍的集合。
 <!--ja-->
 `W`{.Agda} の基礎となる集合 `Wv`{.Agda} は、橋の非有界量化子が走る集合である。
 <!--/-->
@@ -1751,7 +1751,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
 <!--en-->
 **Lemma** (`andBridge`{.Agda}) Let `a`{.Agda} and `b`{.Agda} be formulas and `env`{.Agda} an environment whose positions `ya`{.Agda} and `yb`{.Agda} hold the underlying sets of `SatW a`{.Agda} and `SatW b`{.Agda}. Then `SatW (a ∧̇ b)`{.Agda} is the part of the environment set cut out by the conjunction of the memberships of `z`{.Agda} in the sets at these two positions.
 <!--zh-->
-**引理** (`andBridge`{.Agda}) 设 `a`{.Agda} 与 `b`{.Agda} 是公式，`env`{.Agda} 是一个环境，其位置 `ya`{.Agda} 与 `yb`{.Agda} 存放 `SatW a`{.Agda} 与 `SatW b`{.Agda} 的底层集合。那么 `SatW (a ∧̇ b)`{.Agda} 是环境集合中由「`z`{.Agda} 同时属于这两个位置处的集合」截出的部分。
+**引理** (`andBridge`{.Agda}) 设 `a`{.Agda} 与 `b`{.Agda} 是公式，`env`{.Agda} 是一个环境，其位置 `ya`{.Agda} 与 `yb`{.Agda} 存放 `SatW a`{.Agda} 与 `SatW b`{.Agda} 的[底层]{.gloss}集合。那么 `SatW (a ∧̇ b)`{.Agda} 是环境集合中由「`z`{.Agda} 同时属于这两个位置处的集合」截出的部分。
 <!--ja-->
 **補題** (`andBridge`{.Agda}) `a`{.Agda} と `b`{.Agda} を論理式とし、`env`{.Agda} を位置 `ya`{.Agda} と `yb`{.Agda} が `SatW a`{.Agda} と `SatW b`{.Agda} の基礎となる集合を保持する環境とする。すると `SatW (a ∧̇ b)`{.Agda} は、環境集合のうち、`z`{.Agda} がこの二つの位置の集合の両方に属するという条件で切り出される部分である。
 <!--/-->
@@ -2051,7 +2051,7 @@ The witness is the canonical environment `Semantic.envFor W (x ∷ δ)`{.Agda}. 
 <!--en-->
 **Proof** By `direct-extension`{.Agda} two maps are needed, and each stays under a sheaf existential. From the meaning of `∃̇ a`{.Agda}, which is a sheaf existential of an inner element `x`{.Agda} with `Meaning a (x ∷ δ)`{.Agda}, `map♯`{.Agda} produces the witness of `quEx`{.Agda}: the element `intoL x`{.Agda} of `S`{.Agda}, its membership in the set at `wi`{.Agda}, and the coded extension, from `child`{.Agda} read backwards. Conversely, an element of the set at `wi`{.Agda} with a coded extension gives the inner element made of its underlying set and its membership in `Wv`{.Agda}, and `child`{.Agda} read forwards gives the meaning of `a`{.Agda}.
 <!--zh-->
-**证明** 由 `direct-extension`{.Agda} 需要两个映射，每个都停留在层化存在量化之下。`∃̇ a`{.Agda} 的含义是内部元素 `x`{.Agda} 与 `Meaning a (x ∷ δ)`{.Agda} 的层化存在量化，`map♯`{.Agda} 由它产生 `quEx`{.Agda} 的见证：`S`{.Agda} 的元素 `intoL x`{.Agda}，它属于 `wi`{.Agda} 处集合的证明，以及编码的扩展，后者来自反方向读 `child`{.Agda}。反过来，`wi`{.Agda} 处集合的一个元素连同编码的扩展，给出由它的底层集合及其属于 `Wv`{.Agda} 的证明构成的内部元素，正方向读 `child`{.Agda} 就得到 `a`{.Agda} 的含义。
+**证明** 由 `direct-extension`{.Agda} 需要两个映射，每个都停留在层化存在量化之下。`∃̇ a`{.Agda} 的含义是内部元素 `x`{.Agda} 与 `Meaning a (x ∷ δ)`{.Agda} 的层化存在量化，`map♯`{.Agda} 由它产生 `quEx`{.Agda} 的见证：`S`{.Agda} 的元素 `intoL x`{.Agda}，它属于 `wi`{.Agda} 处集合的证明，以及编码的扩展，后者来自反方向读 `child`{.Agda}。反过来，`wi`{.Agda} 处集合的一个元素连同编码的扩展，给出由它的[底层]{.gloss}集合及其属于 `Wv`{.Agda} 的证明构成的内部元素，正方向读 `child`{.Agda} 就得到 `a`{.Agda} 的含义。
 <!--ja-->
 **証明** `direct-extension`{.Agda} により二つの写像が必要で、どちらも層化存在量化の下にとどまる。`∃̇ a`{.Agda} の意味は、内部の要素 `x`{.Agda} と `Meaning a (x ∷ δ)`{.Agda} の層化存在量化であり、`map♯`{.Agda} がそこから `quEx`{.Agda} の証人を作る。すなわち `S`{.Agda} の要素 `intoL x`{.Agda}、それが位置 `wi`{.Agda} の集合に属する証明、そして `child`{.Agda} を逆向きに読んで得る符号化された拡張である。逆に、位置 `wi`{.Agda} の集合の要素とその符号化された拡張からは、基礎となる集合と `Wv`{.Agda} への所属からなる内部の要素が得られ、`child`{.Agda} を順向きに読めば `a`{.Agda} の意味が得られる。
 <!--/-->
@@ -2170,7 +2170,7 @@ The bounded quantifier and the atoms read terms through their codes, so we first
 <!--en-->
 **Lemma** (`term-out`{.Agda}) Let `z`{.Agda} be an element of `S`{.Agda} whose underlying set is the graph of `δ`{.Agda}. If `TmIsV`{.Agda} holds for the code `ct t`{.Agda}, the set `z .fst`{.Agda} and a value `v`{.Agda}, then `v`{.Agda} is the underlying set of the inner value of `t`{.Agda}.
 <!--zh-->
-**引理** (`term-out`{.Agda}) 设 `z`{.Agda} 是 `S`{.Agda} 的元素，其底层集合是 `δ`{.Agda} 的图。若 `TmIsV`{.Agda} 对码 `ct t`{.Agda}、集合 `z .fst`{.Agda} 与值 `v`{.Agda} 成立，则 `v`{.Agda} 是 `t`{.Agda} 的内部值的底层集合。
+**引理** (`term-out`{.Agda}) 设 `z`{.Agda} 是 `S`{.Agda} 的元素，其[底层]{.gloss}集合是 `δ`{.Agda} 的图。若 `TmIsV`{.Agda} 对码 `ct t`{.Agda}、集合 `z .fst`{.Agda} 与值 `v`{.Agda} 成立，则 `v`{.Agda} 是 `t`{.Agda} 的内部值的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`term-out`{.Agda}) `z`{.Agda} を、基礎となる集合が `δ`{.Agda} のグラフである `S`{.Agda} の要素とする。`TmIsV`{.Agda} が符号 `ct t`{.Agda}、集合 `z .fst`{.Agda}、値 `v`{.Agda} について成り立つならば、`v`{.Agda} は `t`{.Agda} の内部の値の基礎となる集合である。
 <!--/-->
@@ -2213,7 +2213,7 @@ For a variable `i`{.Agda}, the code is the pair of the tag 1 and the numeral of 
 <!--en-->
 **Lemma** (`term-in`{.Agda}) Conversely, if `v`{.Agda} is the underlying set of the inner value of `t`{.Agda}, then `TmIsV`{.Agda} holds for `ct t`{.Agda}, the set `z .fst`{.Agda} and `v`{.Agda}.
 <!--zh-->
-**引理** (`term-in`{.Agda}) 反过来，若 `v`{.Agda} 是 `t`{.Agda} 的内部值的底层集合，则 `TmIsV`{.Agda} 对 `ct t`{.Agda}、集合 `z .fst`{.Agda} 与 `v`{.Agda} 成立。
+**引理** (`term-in`{.Agda}) 反过来，若 `v`{.Agda} 是 `t`{.Agda} 的内部值的[底层]{.gloss}集合，则 `TmIsV`{.Agda} 对 `ct t`{.Agda}、集合 `z .fst`{.Agda} 与 `v`{.Agda} 成立。
 <!--ja-->
 **補題** (`term-in`{.Agda}) 逆に、`v`{.Agda} が `t`{.Agda} の内部の値の基礎となる集合ならば、`TmIsV`{.Agda} は `ct t`{.Agda}、集合 `z .fst`{.Agda}、`v`{.Agda} について成り立つ。
 <!--/-->
@@ -2325,7 +2325,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 <!--en-->
 **Lemma** (`bound-term`{.Agda}) When `z`{.Agda} is the graph of `δ`{.Agda}, the bound is a value of the term code at `z`{.Agda}: `term-in`{.Agda} applies with `refl`{.Agda}, because the underlying set of the bound is the inner value by definition.
 <!--zh-->
-**引理** (`bound-term`{.Agda}) 当 `z`{.Agda} 是 `δ`{.Agda} 的图时，界是词项码在 `z`{.Agda} 处的一个值：`term-in`{.Agda} 配合 `refl`{.Agda} 成立，因为界的底层集合按定义就是内部值。
+**引理** (`bound-term`{.Agda}) 当 `z`{.Agda} 是 `δ`{.Agda} 的图时，界是词项码在 `z`{.Agda} 处的一个值：`term-in`{.Agda} 配合 `refl`{.Agda} 成立，因为界的[底层]{.gloss}集合按定义就是内部值。
 <!--ja-->
 **補題** (`bound-term`{.Agda}) `z`{.Agda} が `δ`{.Agda} のグラフであるとき、上限は項の符号の `z`{.Agda} での値である。上限の基礎となる集合が定義により内部の値なので、`term-in`{.Agda} が `refl`{.Agda} とともに適用できる。
 <!--/-->
@@ -2453,7 +2453,7 @@ An atomic formula has two terms and a relation between their values.
 <!--en-->
 The module `AtomBridge`{.Agda} proves the atomic bridge once for membership and for equality. It fixes the two terms `t`{.Agda} and `u`{.Agda}, the positions and equations as before, the atomic constructor `op`{.Agda}, and a relation `R`{.Agda} between underlying sets. A formula `rel`{.Agda} represents `R`{.Agda}: the hypothesis `agree`{.Agda} says that, at the three newly added positions, `rel`{.Agda} is satisfied exactly when `R`{.Agda} holds of the two values. Finally `cnd-out`{.Agda} and `cnd-in`{.Agda} connect the meaning of `op t u`{.Agda} with `R`{.Agda} of the inner values of the two terms.
 <!--zh-->
-模块 `AtomBridge`{.Agda} 对成员关系和相等一次性证明原子桥。它固定两个词项 `t`{.Agda} 与 `u`{.Agda}、和前面一样的位置与等式、原子构造子 `op`{.Agda}，以及底层集合之间的一个关系 `R`{.Agda}。公式 `rel`{.Agda} 表示 `R`{.Agda}：假设 `agree`{.Agda} 说，在新添的三个位置处，`rel`{.Agda} 被满足恰当 `R`{.Agda} 对这两个值成立。最后，`cnd-out`{.Agda} 与 `cnd-in`{.Agda} 把 `op t u`{.Agda} 的含义与两个词项的内部值之间的 `R`{.Agda} 联系起来。
+模块 `AtomBridge`{.Agda} 对成员关系和相等一次性证明原子桥。它固定两个词项 `t`{.Agda} 与 `u`{.Agda}、和前面一样的位置与等式、原子构造子 `op`{.Agda}，以及[底层]{.gloss}集合之间的一个关系 `R`{.Agda}。公式 `rel`{.Agda} 表示 `R`{.Agda}：假设 `agree`{.Agda} 说，在新添的三个位置处，`rel`{.Agda} 被满足恰当 `R`{.Agda} 对这两个值成立。最后，`cnd-out`{.Agda} 与 `cnd-in`{.Agda} 把 `op t u`{.Agda} 的含义与两个词项的内部值之间的 `R`{.Agda} 联系起来。
 <!--ja-->
 モジュール `AtomBridge`{.Agda} は、原子の橋を帰属関係と等号について一度に証明する。二つの項 `t`{.Agda} と `u`{.Agda}、先と同じ位置と等式、原子論理式の構成子 `op`{.Agda}、基礎となる集合の間の関係 `R`{.Agda} を固定する。論理式 `rel`{.Agda} が `R`{.Agda} を表す。仮定 `agree`{.Agda} は、新しく加わった三つの位置で、`rel`{.Agda} が充足されることと、二つの値に `R`{.Agda} が成り立つことが同値であると述べる。最後に `cnd-out`{.Agda} と `cnd-in`{.Agda} が、`op t u`{.Agda} の意味と、二つの項の内部の値についての `R`{.Agda} を結びつける。
 <!--/-->
@@ -2657,7 +2657,7 @@ Each piece of the table formula now has a pair of readers between its satisfacti
 <!--zh-->
 ## 小结
 
-表公式的每个部分现在都有一对读取引理，联系它的被满足与一个关于集合的陈述。外延描述由 `extB-out`{.Agda} 与 `extB-in`{.Agda} 读取，对子公式的值的查找由 `subAt-out`{.Agda}、`subAt-in`{.Agda}、`subSucAt-out`{.Agda} 与 `subSucAt-in`{.Agda} 读取，词项的值由 `tmIs-out`{.Agda} 与 `tmIs-in`{.Agda} 读取，子句的框架由 `clause-out`{.Agda} 与 `clause-in`{.Agda} 读取，两个定义域条件由 `total-out`{.Agda}、`total-in`{.Agda}、`onC-out`{.Agda} 与 `onC-in`{.Agda} 读取。四类构造子的关系由 `RelRead`{.Agda} 的引理读取。在模块 `Bridge`{.Agda} 中，复合公式的集合 `SatW`{.Agda} 满足每种构造子的外延条件：假与命题联结词是直接的，量词通过 `direct-extension`{.Agda} 中对环境的解码，原子公式与有界量词则通过词项的值。满足同一个外延事实的两个值，由 `ext-unique`{.Agda} 具有相同的底层集合，表中找到的值正是这样与相应的 `SatW`{.Agda} 等同起来。
+表公式的每个部分现在都有一对读取引理，联系它的被满足与一个关于集合的陈述。外延描述由 `extB-out`{.Agda} 与 `extB-in`{.Agda} 读取，对子公式的值的查找由 `subAt-out`{.Agda}、`subAt-in`{.Agda}、`subSucAt-out`{.Agda} 与 `subSucAt-in`{.Agda} 读取，词项的值由 `tmIs-out`{.Agda} 与 `tmIs-in`{.Agda} 读取，子句的框架由 `clause-out`{.Agda} 与 `clause-in`{.Agda} 读取，两个定义域条件由 `total-out`{.Agda}、`total-in`{.Agda}、`onC-out`{.Agda} 与 `onC-in`{.Agda} 读取。四类构造子的关系由 `RelRead`{.Agda} 的引理读取。在模块 `Bridge`{.Agda} 中，复合公式的集合 `SatW`{.Agda} 满足每种构造子的外延条件：假与命题联结词是直接的，量词通过 `direct-extension`{.Agda} 中对环境的解码，原子公式与有界量词则通过词项的值。满足同一个外延事实的两个值，由 `ext-unique`{.Agda} 具有相同的[底层]{.gloss}集合，表中找到的值正是这样与相应的 `SatW`{.Agda} 等同起来。
 <!--ja-->
 ## まとめ
 

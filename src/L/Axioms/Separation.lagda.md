@@ -104,7 +104,7 @@ open SemV.At V♯ id using () renaming ( _⊨_ to _⊨v_ )
 <!--en-->
 Inside the constructible universe, satisfaction `γ ⊨ φ`{.Agda} is the reading of formulas over constructible sets that the absoluteness module for `isL`{.Agda} provides. From the same module we take `abs₀`{.Agda}, the absoluteness of bounded formulas: for such a formula, the satisfaction inside the constructible universe equals the ambient satisfaction at the environment of underlying sets.
 <!--zh-->
-在可构造宇宙内部，满足关系 `γ ⊨ φ`{.Agda} 是类 `isL`{.Agda} 的绝对性模块所提供的、对可构造集合上公式的读法。我们从同一模块取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于底层集合环境处的外围满足。
+在可构造宇宙内部，满足关系 `γ ⊨ φ`{.Agda} 是类 `isL`{.Agda} 的绝对性模块所提供的、对可构造集合上公式的读法。我们从同一模块取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于[底层]{.gloss}集合环境处的外围满足。
 <!--ja-->
 構成可能宇宙の内部では、充足関係 `γ ⊨ φ`{.Agda} は、`isL`{.Agda} の絶対性のモジュールが与える、構成可能集合上の論理式の読み方である。同じモジュールから `abs₀`{.Agda}、すなわち有界な論理式の絶対性を使う。そのような論理式については、構成可能宇宙の内部での充足は、基礎集合の環境での周囲の充足に等しい。
 <!--/-->
@@ -192,7 +192,7 @@ For a member `p`{.Agda}, the contractible type of values has a centre, and `img 
 <!--en-->
 A presented member `m`{.Agda} of the underlying set of `a`{.Agda} is a member of `a`{.Agda}, and it is constructible by the transitivity `isL-trans`{.Agda} of the constructible class. The function `memS`{.Agda} packages it with these proofs as an element of `Mem`{.Agda}. This is the small family through which the relation is read.
 <!--zh-->
-`a`{.Agda} 的底层集合的呈现中的元素 `m`{.Agda} 属于 `a`{.Agda}，并且由可构造类的传递性 `isL-trans`{.Agda} 知它是可构造的。函数 `memS`{.Agda} 把它连同这些证明打包成 `Mem`{.Agda} 的元素。这就是用来读取关系的小族。
+`a`{.Agda} 的[底层]{.gloss}集合的呈现中的元素 `m`{.Agda} 属于 `a`{.Agda}，并且由可构造类的传递性 `isL-trans`{.Agda} 知它是可构造的。函数 `memS`{.Agda} 把它连同这些证明打包成 `Mem`{.Agda} 的元素。这就是用来读取关系的小族。
 <!--ja-->
 `a`{.Agda} の基礎集合の提示の要素 `m`{.Agda} は `a`{.Agda} の要素であり、構成可能なクラスの推移性 `isL-trans`{.Agda} により構成可能である。関数 `memS`{.Agda} は、これをそれらの証明とともに `Mem`{.Agda} の要素として包む。これが関係を読むための小さな族である。
 <!--/-->
@@ -278,7 +278,7 @@ The index `m`{.Agda} of `x`{.Agda} comes from the membership proof by `∈-asFib
 <!--en-->
 The presented member `memS m`{.Agda} and `x`{.Agda} have the same underlying set. Since constructibility is a proposition, `Σ≡Prop`{.Agda} upgrades this equality of sets to an equality of constructible sets.
 <!--zh-->
-呈现中的元素 `memS m`{.Agda} 与 `x`{.Agda} 有相同的底层集合。由于可构造性是命题，`Σ≡Prop`{.Agda} 把集合的这个等式提升为可构造集合之间的等式。
+呈现中的元素 `memS m`{.Agda} 与 `x`{.Agda} 有相同的[底层]{.gloss}集合。由于可构造性是命题，`Σ≡Prop`{.Agda} 把集合的这个等式提升为可构造集合之间的等式。
 <!--ja-->
 提示の要素 `memS m`{.Agda} と `x`{.Agda} は同じ基礎集合をもつ。構成可能性は命題なので、`Σ≡Prop`{.Agda} が集合のこの等式を構成可能集合の等式に引き上げる。
 <!--/-->
@@ -367,7 +367,7 @@ Given transitivity, the refinement `RefC`{.Agda} of `DefC`{.Agda} shows that mem
 <!--en-->
 A constant `c`{.Agda} of the constructible universe is below `σ`{.Agda} when its underlying set belongs to the stage. The certificate `BoundedFo Below φ`{.Agda} asserts this for every constant occurrence of `φ`{.Agda}, and nothing about its free variables or its quantified witnesses.
 <!--zh-->
-可构造宇宙的常元 `c`{.Agda} 在 `σ`{.Agda} 之下，是指它的底层集合属于该层。证书 `BoundedFo Below φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
+可构造宇宙的常元 `c`{.Agda} 在 `σ`{.Agda} 之下，是指它的[底层]{.gloss}集合属于该层。证书 `BoundedFo Below φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
 <!--ja-->
 構成可能宇宙の定数 `c`{.Agda} が `σ`{.Agda} の下にあるとは、その基礎集合が段階に属することである。証明書 `BoundedFo Below φ`{.Agda} は、`φ`{.Agda} のすべての定数の出現についてこれを主張し、自由変数や量化された証人については何も述べない。
 <!--/-->
@@ -529,7 +529,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--en-->
 **Lemma** (`⊨-transport`{.Agda}) Satisfaction in the constructible universe depends only on the underlying set of an element: if two elements have the same underlying set, satisfaction of `φ`{.Agda} at one gives satisfaction at the other. Constructibility is a proposition, so `Σ≡Prop`{.Agda} lifts the equality of underlying sets to an equality of elements, and satisfaction is transported along it.
 <!--zh-->
-**引理** (`⊨-transport`{.Agda}) 可构造宇宙中的满足只依赖元素的底层集合：若两个元素有相同的底层集合，则 `φ`{.Agda} 在其中一个处被满足，就在另一个处被满足。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把底层集合的等式提升为元素的等式，满足关系沿它传输。
+**引理** (`⊨-transport`{.Agda}) 可构造宇宙中的满足只依赖元素的[底层]{.gloss}集合：若两个元素有相同的[底层]{.gloss}集合，则 `φ`{.Agda} 在其中一个处被满足，就在另一个处被满足。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把[底层]{.gloss}集合的等式提升为元素的等式，满足关系沿它传输。
 <!--ja-->
 **補題** (`⊨-transport`{.Agda}) 構成可能宇宙における充足は、要素の基礎集合だけに依存する。二つの要素が同じ基礎集合をもつなら、`φ`{.Agda} が一方で充足されることは他方で充足されることを導く。構成可能性は命題なので、`Σ≡Prop`{.Agda} が基礎集合の等式を要素の等式に引き上げ、充足がそれに沿って輸送される。
 <!--/-->
@@ -586,7 +586,7 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 <!--en-->
 The underlying set of `replElt`{.Agda} is the carved subset. It is a definable subset of the stage by `carve∈𝒟ₒ`{.Agda}, and therefore constructible by `𝒟ₒ→isL`{.Agda}.
 <!--zh-->
-`replElt`{.Agda} 的底层集合是被截取的子集。由 `carve∈𝒟ₒ`{.Agda} 它是层的可定义子集，因而由 `𝒟ₒ→isL`{.Agda} 是可构造的。
+`replElt`{.Agda} 的[底层]{.gloss}集合是被截取的子集。由 `carve∈𝒟ₒ`{.Agda} 它是层的可定义子集，因而由 `𝒟ₒ→isL`{.Agda} 是可构造的。
 <!--ja-->
 `replElt`{.Agda} の基礎集合は截り出した部分集合である。`carve∈𝒟ₒ`{.Agda} によりそれは段階の定義可能部分集合であり、したがって `𝒟ₒ→isL`{.Agda} により構成可能である。
 <!--/-->
@@ -614,7 +614,7 @@ The specification says that, for every element `z`{.Agda}, membership of `z`{.Ag
 <!--en-->
 For `fwd`{.Agda}, suppose `z`{.Agda} belongs to `replElt`{.Agda}. The carved subset lies in the stage, so `z`{.Agda} lies in `Lset σ`{.Agda}, and its presentation gives an index `m`{.Agda}. The membership moves to the presented member, `imageOut`{.Agda} gives the satisfaction there, and `⊨-transport`{.Agda} carries it back to `z`{.Agda} along the equality of underlying sets. The cover is not needed in this direction.
 <!--zh-->
-对 `fwd`{.Agda}，设 `z`{.Agda} 属于 `replElt`{.Agda}。被截取的子集含于该层，所以 `z`{.Agda} 属于 `Lset σ`{.Agda}，它的呈现给出下标 `m`{.Agda}。成员关系移到呈现元素上，`imageOut`{.Agda} 在那里给出满足，`⊨-transport`{.Agda} 再沿底层集合的等式把它带回 `z`{.Agda}。这个方向不需要覆盖。
+对 `fwd`{.Agda}，设 `z`{.Agda} 属于 `replElt`{.Agda}。被截取的子集含于该层，所以 `z`{.Agda} 属于 `Lset σ`{.Agda}，它的呈现给出下标 `m`{.Agda}。成员关系移到呈现元素上，`imageOut`{.Agda} 在那里给出满足，`⊨-transport`{.Agda} 再沿[底层]{.gloss}集合的等式把它带回 `z`{.Agda}。这个方向不需要覆盖。
 <!--ja-->
 `fwd`{.Agda} では、`z`{.Agda} が `replElt`{.Agda} に属するとする。截り出した部分集合は段階に含まれるので、`z`{.Agda} は `Lset σ`{.Agda} に属し、その提示が添字 `m`{.Agda} を与える。帰属は提示された要素に移り、`imageOut`{.Agda} がそこでの充足を与え、`⊨-transport`{.Agda} が基礎集合の等式に沿ってそれを `z`{.Agda} に戻す。この方向では被覆は要らない。
 <!--/-->
@@ -773,7 +773,7 @@ The lemma `separateAt`{.Agda} needs a stage `σ`{.Agda} that contains the source
 <!--zh-->
 ## 寻找层
 
-引理 `separateAt`{.Agda} 需要一个层 `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为层是递增的。首先让层成为变量：`Below′ σ c`{.Agda} 说常元 `c`{.Agda} 的底层集合属于 `Lset σ`{.Agda}。
+引理 `separateAt`{.Agda} 需要一个层 `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为层是递增的。首先让层成为变量：`Below′ σ c`{.Agda} 说常元 `c`{.Agda} 的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
 <!--ja-->
 ## 段階を見つける
 

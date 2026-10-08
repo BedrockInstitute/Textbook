@@ -531,7 +531,7 @@ The result is the pair `i , v`{.Agda} with two equations. The first satisfaction
 <!--en-->
 The forward direction unfolds the five nested sheaf existentials with `bind♯`{.Agda}, which is available since the target `Tgt`{.Agda} is again a sheaf existential. The innermost step applies `conclude`{.Agda} to the five witnesses and the three conjuncts of the satisfaction.
 <!--zh-->
-正向用 `bind♯`{.Agda} 展开五层嵌套的层化存在量化，这是可行的，因为目标 `Tgt`{.Agda} 同样是层化存在量化。最内层对五个见证和满足关系的三个合取项应用 `conclude`{.Agda}。
+正向用 `bind♯`{.Agda} 展开五重嵌套的层化存在量化，这是可行的，因为目标 `Tgt`{.Agda} 同样是层化存在量化。最内层对五个见证和满足关系的三个合取项应用 `conclude`{.Agda}。
 <!--ja-->
 順方向では、`bind♯`{.Agda} で五重に入れ子になった層化存在量化を展開する。目標 `Tgt`{.Agda} もまた層化存在量化なので、これができる。最も内側の段階で、五つの証人と充足関係の三つの連言肢に `conclude`{.Agda} を適用する。
 <!--/-->

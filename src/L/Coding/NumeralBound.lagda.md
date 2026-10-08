@@ -183,7 +183,7 @@ Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-
 <!--en-->
 **Lemma** (`num∈λ`{.Agda}) The underlying set of every model numeral `numeralL k`{.Agda} belongs to the stage `Lset lam`{.Agda}.
 <!--zh-->
-**引理** (`num∈λ`{.Agda}) 每个模型数码 `numeralL k`{.Agda} 的底层集合都属于层 `Lset lam`{.Agda}。
+**引理** (`num∈λ`{.Agda}) 每个模型数码 `numeralL k`{.Agda} 的[底层]{.gloss}集合都属于层 `Lset lam`{.Agda}。
 <!--ja-->
 **補題** (`num∈λ`{.Agda}) モデルの数項 `numeralL k`{.Agda} の基礎となる集合はすべて段階 `Lset lam`{.Agda} に属する。
 <!--/-->

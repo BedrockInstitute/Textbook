@@ -599,11 +599,11 @@ This is a ladder in the sense of the previous construction, and `Lad`{.Agda} is 
 ```
 
 <!--en-->
-The limit stage is `β`{.Agda}, the union of the ladder.
+The [limit stage]{.term-ref #limit-stage} is `β`{.Agda}, the union of the ladder.
 <!--zh-->
-极限层是 `β`{.Agda}，即梯子的并。
+[极限层]{.term-ref #limit-stage}是 `β`{.Agda}，即梯子的并。
 <!--ja-->
-極限段階は `β`{.Agda}、すなわち梯子の和集合である。
+[極限段階]{.term-ref #limit-stage}は `β`{.Agda}、すなわち梯子の和集合である。
 <!--/-->
 
 ```agda
@@ -651,11 +651,11 @@ At every rung, the next rung meets all the requirements of `φ₀`{.Agda}.
 ```
 
 <!--en-->
-**Lemma** (`closureOf`{.Agda}) If the step ordinal of `ψ`{.Agda} at every rung belongs to the next rung, then the limit stage `β`{.Agda} is closed under witnesses for `ψ`{.Agda}.
+**Lemma** (`closureOf`{.Agda}) If the step ordinal of `ψ`{.Agda} at every rung belongs to the next rung, then the [limit stage]{.term-ref #limit-stage} `β`{.Agda} is closed under witnesses for `ψ`{.Agda}.
 <!--zh-->
-**引理** (`closureOf`{.Agda}) 若 `ψ`{.Agda} 在每一级处的步骤序数都属于下一级，则极限层 `β`{.Agda} 对 `ψ`{.Agda} 的见证封闭。
+**引理** (`closureOf`{.Agda}) 若 `ψ`{.Agda} 在每一级处的步骤序数都属于下一级，则[极限层]{.term-ref #limit-stage} `β`{.Agda} 对 `ψ`{.Agda} 的见证封闭。
 <!--ja-->
-**補題** (`closureOf`{.Agda}) すべての段で `ψ`{.Agda} の一段が次の段に属するなら、極限段階 `β`{.Agda} は `ψ`{.Agda} の証拠について閉じている。
+**補題** (`closureOf`{.Agda}) すべての段で `ψ`{.Agda} の一段が次の段に属するなら、[極限段階]{.term-ref #limit-stage} `β`{.Agda} は `ψ`{.Agda} の証拠について閉じている。
 <!--/-->
 
 ```agda

@@ -125,7 +125,7 @@ module Tower (W : S) where
 <!--en-->
 **Definition** (`entry`{.Agda}) The `n`{.Agda}-th entry pairs the constructible numeral `numeralL n`{.Agda} with `envSet W n`{.Agda} by the pairing `prʟ`{.Agda} of the model. By `prʟ-fst`{.Agda}, its underlying set is the ambient Kuratowski pair of the underlying sets.
 <!--zh-->
-**定义** (`entry`{.Agda}) 第 `n`{.Agda} 个条目用模型的配对 `prʟ`{.Agda} 把可构造数码 `numeralL n`{.Agda} 与 `envSet W n`{.Agda} 配成对。由 `prʟ-fst`{.Agda}，它的底层集合就是两个底层集合的外围 Kuratowski 有序对。
+**定义** (`entry`{.Agda}) 第 `n`{.Agda} 个条目用模型的配对 `prʟ`{.Agda} 把可构造数码 `numeralL n`{.Agda} 与 `envSet W n`{.Agda} 配成对。由 `prʟ-fst`{.Agda}，它的[底层]{.gloss}集合就是两个[底层]{.gloss}集合的外围 Kuratowski 有序对。
 <!--ja-->
 **定義** (`entry`{.Agda}) 第 `n`{.Agda} 項目は、モデルの対 `prʟ`{.Agda} によって、構成可能な数項 `numeralL n`{.Agda} と `envSet W n`{.Agda} を対にしたものである。`prʟ-fst`{.Agda} により、その基礎集合は二つの基礎集合の周囲の Kuratowski 順序対である。
 <!--/-->
@@ -242,7 +242,7 @@ module Tower (W : S) where
 <!--en-->
 **Lemma** (`tower-in′`{.Agda}) The same fact in ambient normal form: the ambient pair of `# n`{.Agda} with the underlying set of `envSet W n`{.Agda} belongs to the tower. The constructible pair has the ambient pair as its underlying set by `prʟ-fst`{.Agda}, and the constructible numeral has `# n`{.Agda} as its underlying set by `numeralL-fst`{.Agda}, so `tower-in`{.Agda} transports along these two equations.
 <!--zh-->
-**引理** (`tower-in′`{.Agda}) 同一事实的外围标准形式：`# n`{.Agda} 与 `envSet W n`{.Agda} 的底层集合的外围有序对属于塔。可构造有序对的底层集合是外围有序对，这由 `prʟ-fst`{.Agda} 给出；可构造数码的底层集合是 `# n`{.Agda}，这由 `numeralL-fst`{.Agda} 给出，所以 `tower-in`{.Agda} 沿这两个等式搬运。
+**引理** (`tower-in′`{.Agda}) 同一事实的外围标准形式：`# n`{.Agda} 与 `envSet W n`{.Agda} 的[底层]{.gloss}集合的外围有序对属于塔。可构造有序对的[底层]{.gloss}集合是外围有序对，这由 `prʟ-fst`{.Agda} 给出；可构造数码的[底层]{.gloss}集合是 `# n`{.Agda}，这由 `numeralL-fst`{.Agda} 给出，所以 `tower-in`{.Agda} 沿这两个等式搬运。
 <!--ja-->
 **補題** (`tower-in′`{.Agda}) 同じ事実を周囲の標準形で述べる。`# n`{.Agda} と `envSet W n`{.Agda} の基礎集合の周囲の順序対は塔に属する。構成可能な対の基礎集合は `prʟ-fst`{.Agda} により周囲の順序対であり、構成可能な数項の基礎集合は `numeralL-fst`{.Agda} により `# n`{.Agda} なので、`tower-in`{.Agda} をこの二つの等式に沿って輸送する。
 <!--/-->
@@ -283,7 +283,7 @@ module Tower (W : S) where
 <!--en-->
 The type `Goal`{.Agda} names the conclusion: a sheaf existential of a number `n`{.Agda} with the member equal to the pair of `# n`{.Agda} and the underlying set of `envSet W n`{.Agda}.
 <!--zh-->
-类型 `Goal`{.Agda} 为结论命名：关于数 `n`{.Agda} 的层化存在量化，内容是该成员等于 `# n`{.Agda} 与 `envSet W n`{.Agda} 的底层集合的有序对。
+类型 `Goal`{.Agda} 为结论命名：关于数 `n`{.Agda} 的层化存在量化，内容是该成员等于 `# n`{.Agda} 与 `envSet W n`{.Agda} 的[底层]{.gloss}集合的有序对。
 <!--ja-->
 型 `Goal`{.Agda} は結論に名前を与える。数 `n`{.Agda} についての層化存在量化で、その要素が `# n`{.Agda} と `envSet W n`{.Agda} の基礎集合の対に等しいというものである。
 <!--/-->
@@ -739,7 +739,7 @@ The presenting index comes from the membership of `x`{.Agda} in `W`{.Agda} by th
 <!--en-->
 **Lemma** (`envSuc-in`{.Agda}) The same fact for constructible sets: if `e'`{.Agda} has the underlying set of the graph of `cons x (ι ∘ g)`{.Agda}, then `e'`{.Agda} belongs to `envSet W (suc k)`{.Agda}. The proof transports `envCons∈`{.Agda} along the given identification.
 <!--zh-->
-**引理** (`envSuc-in`{.Agda}) 同一事实对可构造集合的版本：若 `e'`{.Agda} 的底层集合是 `cons x (ι ∘ g)`{.Agda} 的图，则 `e'`{.Agda} 属于 `envSet W (suc k)`{.Agda}。证明沿所给的等同搬运 `envCons∈`{.Agda}。
+**引理** (`envSuc-in`{.Agda}) 同一事实对可构造集合的版本：若 `e'`{.Agda} 的[底层]{.gloss}集合是 `cons x (ι ∘ g)`{.Agda} 的图，则 `e'`{.Agda} 属于 `envSet W (suc k)`{.Agda}。证明沿所给的等同搬运 `envCons∈`{.Agda}。
 <!--ja-->
 **補題** (`envSuc-in`{.Agda}) 構成可能集合についての同じ事実。`e'`{.Agda} の基礎集合が `cons x (ι ∘ g)`{.Agda} のグラフなら、`e'`{.Agda} は `envSet W (suc k)`{.Agda} に属する。証明は、与えられた同一視に沿って `envCons∈`{.Agda} を輸送する。
 <!--/-->
@@ -946,7 +946,7 @@ In the backward direction, a member `z`{.Agda} of `envSet W (suc k)`{.Agda} must
 <!--en-->
 By `envSuc-out`{.Agda}, the member `z`{.Agda} is merely the graph of a cons of a presented value `ι q`{.Agda} onto an environment `g`{.Agda}. The second conjunct `h2`{.Agda}, applied to the environment `envS W g`{.Agda}, which belongs to `F`{.Agda}, and to the value `ι q`{.Agda}, which belongs to `w`{.Agda}, gives a member `e'`{.Agda} of `F'`{.Agda} that is the corresponding cons. By `consAtL-adequate`{.Agda}, the underlying set of `e'`{.Agda} is the graph of that cons, and so is `z`{.Agda}. Hence `z`{.Agda} equals `e'`{.Agda} and belongs to `F'`{.Agda}.
 <!--zh-->
-由 `envSuc-out`{.Agda}，成员 `z`{.Agda} 仅仅是被呈现的取值 `ι q`{.Agda} 加在某个环境 `g`{.Agda} 之前所得 cons 的图。第二个合取项 `h2`{.Agda} 作用于属于 `F`{.Agda} 的环境 `envS W g`{.Agda} 与属于 `w`{.Agda} 的取值 `ι q`{.Agda}，给出 `F'`{.Agda} 的一个成员 `e'`{.Agda}，它是对应的 cons。由 `consAtL-adequate`{.Agda}，`e'`{.Agda} 的底层集合是该 cons 的图，`z`{.Agda} 也是。因此 `z`{.Agda} 等于 `e'`{.Agda}，从而属于 `F'`{.Agda}。
+由 `envSuc-out`{.Agda}，成员 `z`{.Agda} 仅仅是被呈现的取值 `ι q`{.Agda} 加在某个环境 `g`{.Agda} 之前所得 cons 的图。第二个合取项 `h2`{.Agda} 作用于属于 `F`{.Agda} 的环境 `envS W g`{.Agda} 与属于 `w`{.Agda} 的取值 `ι q`{.Agda}，给出 `F'`{.Agda} 的一个成员 `e'`{.Agda}，它是对应的 cons。由 `consAtL-adequate`{.Agda}，`e'`{.Agda} 的[底层]{.gloss}集合是该 cons 的图，`z`{.Agda} 也是。因此 `z`{.Agda} 等于 `e'`{.Agda}，从而属于 `F'`{.Agda}。
 <!--ja-->
 `envSuc-out`{.Agda} により、要素 `z`{.Agda} は、表された値 `ι q`{.Agda} を環境 `g`{.Agda} に付けた cons のグラフである。第二の連言項 `h2`{.Agda} を、`F`{.Agda} に属する環境 `envS W g`{.Agda} と、`w`{.Agda} に属する値 `ι q`{.Agda} に適用すると、対応する cons である `F'`{.Agda} の要素 `e'`{.Agda} が得られる。`consAtL-adequate`{.Agda} により、`e'`{.Agda} の基礎集合はその cons のグラフであり、`z`{.Agda} もそうである。したがって `z`{.Agda} は `e'`{.Agda} に等しく、`F'`{.Agda} に属する。
 <!--/-->
@@ -1308,7 +1308,7 @@ We abbreviate the set at the position `E`{.Agda} by `Ev`{.Agda}, and name the th
 <!--en-->
 **Definition** (`Entry`{.Agda}) The statement `Entry n F`{.Agda} says that the pair of `n`{.Agda} and `F`{.Agda} is merely a standard entry: a sheaf existential of a number `k`{.Agda} with `n`{.Agda} equal to `# k`{.Agda} and `F`{.Agda} equal to the underlying set of `envSet W k`{.Agda}.
 <!--zh-->
-**定义** (`Entry`{.Agda}) 陈述 `Entry n F`{.Agda} 说，`n`{.Agda} 与 `F`{.Agda} 的有序对仅仅是标准条目：它是关于数 `k`{.Agda} 的层化存在量化，内容是 `n`{.Agda} 等于 `# k`{.Agda}，`F`{.Agda} 等于 `envSet W k`{.Agda} 的底层集合。
+**定义** (`Entry`{.Agda}) 陈述 `Entry n F`{.Agda} 说，`n`{.Agda} 与 `F`{.Agda} 的有序对仅仅是标准条目：它是关于数 `k`{.Agda} 的层化存在量化，内容是 `n`{.Agda} 等于 `# k`{.Agda}，`F`{.Agda} 等于 `envSet W k`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 **定義** (`Entry`{.Agda}) 主張 `Entry n F`{.Agda} は、`n`{.Agda} と `F`{.Agda} の対が標準項目であることを、層化存在量化の意味で述べる。数 `k`{.Agda} が存在して、`n`{.Agda} が `# k`{.Agda} に等しく、`F`{.Agda} が `envSet W k`{.Agda} の基礎集合に等しい。
 <!--/-->

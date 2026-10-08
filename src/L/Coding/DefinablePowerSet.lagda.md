@@ -124,7 +124,7 @@ envOneAt e y = extAt e (tagAtL zero 0 (suc y))
 <!--en-->
 The two readings of `envOneAt`{.Agda} are proved for fixed positions `e`{.Agda} and `y`{.Agda} and a fixed environment `γ`{.Agda}. We write `E`{.Agda} for the element at `e`{.Agda} and `v`{.Agda} for the underlying set of the element at `y`{.Agda}.
 <!--zh-->
-`envOneAt`{.Agda} 的两个读法，对固定的位置 `e`{.Agda} 与 `y`{.Agda} 以及固定的环境 `γ`{.Agda} 证明。我们用 `E`{.Agda} 记 `e`{.Agda} 处的元素，用 `v`{.Agda} 记 `y`{.Agda} 处元素的底层集合。
+`envOneAt`{.Agda} 的两个读法，对固定的位置 `e`{.Agda} 与 `y`{.Agda} 以及固定的环境 `γ`{.Agda} 证明。我们用 `E`{.Agda} 记 `e`{.Agda} 处的元素，用 `v`{.Agda} 记 `y`{.Agda} 处元素的[底层]{.gloss}集合。
 <!--ja-->
 `envOneAt`{.Agda} の二つの読解は、固定された位置 `e`{.Agda} と `y`{.Agda}、固定された環境 `γ`{.Agda} について証明する。`e`{.Agda} の要素を `E`{.Agda}、`y`{.Agda} の要素の基礎となる集合を `v`{.Agda} と書く。
 <!--/-->
@@ -146,7 +146,7 @@ module _ {n : ℕ} (e y : Fin n) (γ : Vec S n) where
 **构造** (`E`{.Agda} `v`{.Agda}) 本节的两个简写。
 
 - `E`{.Agda} `e`{.Agda} 处的元素。
-- `v`{.Agda} `y`{.Agda} 处元素的底层集合。
+- `v`{.Agda} `y`{.Agda} 处元素的[底层]{.gloss}集合。
 <!--ja-->
 **構成** (`E`{.Agda} `v`{.Agda}) 本節の二つの略記。
 
@@ -311,7 +311,7 @@ The second inclusion, `sub₂`{.Agda}, takes a member of `envOne v`{.Agda} to a 
 <!--en-->
 A member of `envOne v`{.Agda} is again opened by `recΩ`{.Agda} and is the entry of the single index. That entry is the underlying set of `keyOf 0 (lookup y γ)`{.Agda}, which belongs to `E`{.Agda} by `extAt-in`{.Agda}, since it satisfies the tag reader.
 <!--zh-->
-`envOne v`{.Agda} 的成员同样由 `recΩ`{.Agda} 打开，是唯一下标处的元素。这个元素是 `keyOf 0 (lookup y γ)`{.Agda} 的底层集合，而后者满足标签读式，所以由 `extAt-in`{.Agda} 属于 `E`{.Agda}。
+`envOne v`{.Agda} 的成员同样由 `recΩ`{.Agda} 打开，是唯一下标处的元素。这个元素是 `keyOf 0 (lookup y γ)`{.Agda} 的[底层]{.gloss}集合，而后者满足标签读式，所以由 `extAt-in`{.Agda} 属于 `E`{.Agda}。
 <!--ja-->
 `envOne v`{.Agda} の要素を同じく `recΩ`{.Agda} で開くと、それは唯一の添字の項目である。この項目は `keyOf 0 (lookup y γ)`{.Agda} の基礎となる集合であり、それはタグの読解式を満たすので、`extAt-in`{.Agda} により `E`{.Agda} に属する。
 <!--/-->
@@ -943,7 +943,7 @@ module _ (A : S) where
 <!--zh-->
 **构造** (`DA`{.Agda} `toS`{.Agda}) 针对固定集合 `A`{.Agda} 的两个私有概念。
 
-- `DA`{.Agda} 可定义子集算子 `DefOf`{.Agda} 在 `A`{.Agda} 的底层集合处的取值。
+- `DA`{.Agda} 可定义子集算子 `DefOf`{.Agda} 在 `A`{.Agda} 的[底层]{.gloss}集合处的取值。
 - `toS`{.Agda} 把 `A`{.Agda} 上一元公式的常元换成它们所指的成员的翻译。
 <!--ja-->
 **構成** (`DA`{.Agda} `toS`{.Agda}) 固定された集合 `A`{.Agda} についての二つの非公開の概念。

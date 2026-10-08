@@ -95,7 +95,7 @@ A ∪ B = ⋃ ⁅ A , B ⁆
 <!--zh-->
 **引理** (`prL`{.Agda}) 若 `a`{.Agda} 与 `b`{.Agda} 可构造，则 `pr a b`{.Agda} 可构造。
 
-**证明** 模型在 `S`{.Agda} 的元素上有自己的配对 `prʟ`{.Agda}，`prʟ-fst`{.Agda} 说这个对的底层集合是 `pr a b`{.Agda}。把模型中这个对的可构造性沿此等式传输，即得结论。
+**证明** 模型在 `S`{.Agda} 的元素上有自己的配对 `prʟ`{.Agda}，`prʟ-fst`{.Agda} 说这个对的[底层]{.gloss}集合是 `pr a b`{.Agda}。把模型中这个对的可构造性沿此等式传输，即得结论。
 <!--ja-->
 **補題** (`prL`{.Agda}) `a`{.Agda} と `b`{.Agda} が構成可能なら、`pr a b`{.Agda} も構成可能である。
 
@@ -289,7 +289,7 @@ The tree of subformulas below is assembled from singletons and binary unions. Ea
 <!--zh-->
 ## 模型中的单元素集与并
 
-下面的子公式树由单元素集和二元并装配而成。每种运算先在层级的集合上，用把元素读回来的引理加以描述；再在 `S`{.Agda} 的元素上描述，那里的运算是模型自己的配对与并，其底层集合与层级中的相等。由模型构造出的元素按构造就是可构造的，所以不需要另行归纳。
+下面的子公式树由单元素集和二元并装配而成。每种运算先在层级的集合上，用把元素读回来的引理加以描述；再在 `S`{.Agda} 的元素上描述，那里的运算是模型自己的配对与并，其[底层]{.gloss}集合与层级中的相等。由模型构造出的元素按构造就是可构造的，所以不需要另行归纳。
 <!--ja-->
 ## モデルにおける一元集合と和集合
 
@@ -377,7 +377,7 @@ cup-inr A B x h = ⋃← ∣ B , (pair← ∣ inr refl ∣♯ , h) ∣♯
 **构造** (`sglʟ`{.Agda} `sglʟ-fst`{.Agda})
 
 - `sglʟ`{.Agda} `a`{.Agda} 在模型中的单元素集，是模型中 `a`{.Agda} 与自身的无序对。
-- `sglʟ-fst`{.Agda} 它的底层集合是单元素集 `⁅ a .fst ⁆s`{.Agda}，因为两个相等集合的无序对由 `pair-singleton`{.Agda} 塌缩为单元素集。
+- `sglʟ-fst`{.Agda} 它的[底层]{.gloss}集合是单元素集 `⁅ a .fst ⁆s`{.Agda}，因为两个相等集合的无序对由 `pair-singleton`{.Agda} 塌缩为单元素集。
 <!--ja-->
 **構成** (`sglʟ`{.Agda} `sglʟ-fst`{.Agda})
 
@@ -402,7 +402,7 @@ sglʟ-fst a = pairʟ-fst a a ∙ pair-singleton (a .fst)
 **构造** (`cupʟ`{.Agda} `cupʟ-fst`{.Agda})
 
 - `cupʟ`{.Agda} `a`{.Agda} 与 `b`{.Agda} 在模型中的并，是模型中它们的对的并。
-- `cupʟ-fst`{.Agda} 它的底层集合是 `a .fst ∪ b .fst`{.Agda}，由模型的并与对各自的相应等式得出。
+- `cupʟ-fst`{.Agda} 它的[底层]{.gloss}集合是 `a .fst ∪ b .fst`{.Agda}，由模型的并与对各自的相应等式得出。
 <!--ja-->
 **構成** (`cupʟ`{.Agda} `cupʟ-fst`{.Agda})
 
@@ -574,7 +574,7 @@ A member of `tree f φ`{.Agda} should be one of the collected data. The predicat
 <!--en-->
 The definition quantifies over the arity `m`{.Agda} and the formula `χ`{.Agda}, and requires two facts about them: the set `x`{.Agda} is the underlying set of `f χ`{.Agda}, and every member of the `g`{.Agda}-tree of `χ`{.Agda} is a member of the `g`{.Agda}-tree of `φ`{.Agda}.
 <!--zh-->
-这个定义对元数 `m`{.Agda} 与公式 `χ`{.Agda} 量化，并要求关于它们的两个事实：集合 `x`{.Agda} 是 `f χ`{.Agda} 的底层集合，且 `χ`{.Agda} 的 `g`{.Agda}-树的每个元素都是 `φ`{.Agda} 的 `g`{.Agda}-树的元素。
+这个定义对元数 `m`{.Agda} 与公式 `χ`{.Agda} 量化，并要求关于它们的两个事实：集合 `x`{.Agda} 是 `f χ`{.Agda} 的[底层]{.gloss}集合，且 `χ`{.Agda} 的 `g`{.Agda}-树的每个元素都是 `φ`{.Agda} 的 `g`{.Agda}-树的元素。
 <!--ja-->
 この定義はアリティ `m`{.Agda} と論理式 `χ`{.Agda} について量化し、それらについての二つの事実を要求する。集合 `x`{.Agda} が `f χ`{.Agda} の基礎の集合であること、および `χ`{.Agda} の `g`{.Agda}-木のすべての要素が `φ`{.Agda} の `g`{.Agda}-木の要素であることである。
 <!--/-->
@@ -970,7 +970,7 @@ Pairing the key with its proof of constructibility gives an assignment of an ele
 <!--en-->
 **Definition** (`closure`{.Agda}) The closure `closure φ`{.Agda} of a formula is the underlying set of the tree of `φ`{.Agda} for the assignment of keys. It contains the key of `φ`{.Agda} and the keys of all its subformulas.
 <!--zh-->
-**定义** (`closure`{.Agda}) 公式的闭包 `closure φ`{.Agda} 是以键为指派时 `φ`{.Agda} 的树的底层集合。它包含 `φ`{.Agda} 的键以及它所有子公式的键。
+**定义** (`closure`{.Agda}) 公式的闭包 `closure φ`{.Agda} 是以键为指派时 `φ`{.Agda} 的树的[底层]{.gloss}集合。它包含 `φ`{.Agda} 的键以及它所有子公式的键。
 <!--ja-->
 **定義** (`closure`{.Agda}) 論理式の閉包 `closure φ`{.Agda} は、鍵を割り当てとしたときの `φ`{.Agda} の木の基礎の集合である。これは `φ`{.Agda} の鍵とそのすべての部分式の鍵を含む。
 <!--/-->

@@ -515,7 +515,7 @@ This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, withou
 
 <div class="single-line-code"><code>`mkR a b c`{.Agda}</code></div>
 
-这与嵌套 Σ 类型的 `(a , (b , c))`{.Agda} 表示同样的数据，只是省去了层层嵌套。字段名则充当[投影]{.term-intro #projection}，可以直接从记录中取出相应分量。因此，使用者不必记忆每个分量位于第几层，也不必反复组合 `fst`{.Agda} 与 `snd`{.Agda}。记录类型既保留了多重 Σ 类型的依赖结构，又通过具名字段和构造子提供了更清楚的平面接口。关于记录的声明、构造和投影，可进一步参阅 [Agda 的记录类型文档](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)。
+这与嵌套 Σ 类型的 `(a , (b , c))`{.Agda} 表示同样的数据，只是省去了重重嵌套。字段名则充当[投影]{.term-intro #projection}，可以直接从记录中取出相应分量。因此，使用者不必记忆每个分量嵌套在第几重，也不必反复组合 `fst`{.Agda} 与 `snd`{.Agda}。记录类型既保留了多重 Σ 类型的依赖结构，又通过具名字段和构造子提供了更清楚的平面接口。关于记录的声明、构造和投影，可进一步参阅 [Agda 的记录类型文档](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)。
 <!--ja-->
 レコード型は、複数の Σ 型を入れ子にしたものに対する構文糖と考えられる。たとえば、元 `a : A`{.Agda}、`a`{.Agda} に依存する元 `b : B a`{.Agda}、さらにその両方に依存する証明 `c : C a b`{.Agda} を一緒にまとめるとする。対応する入れ子の型は次のものである。
 
@@ -996,7 +996,7 @@ For further details on path types in Cubical Agda, see the [Cubical chapter of t
 
 关于 Cubical Agda 中的路径类型，可以参阅 [Agda 2.8.0 手册中的 Cubical 章节](https://agda.readthedocs.io/en/v2.8.0/language/cubical.html)。本节只使用理解后续构造所需的基本性质。
 <!--ja-->
-パス自身も型の要素なので、二つのパスがさらに等しいかを考えられる。等しさの構造はこのように高い層へ続く。二つの要素が等しいかだけでなく、その等しさの証明どうしが等しいかも問えるのである。次節では、このような等しさの構造を型が何層まで保つかを測る階層的な分類を導入する。
+パス自身も型の要素なので、二つのパスがさらに等しいかを考えられる。等しさの構造はこのように高い次元へ続く。二つの要素が等しいかだけでなく、その等しさの証明どうしが等しいかも問えるのである。次節では、このような等しさの構造を型が何重まで保つかを測る階層的な分類を導入する。
 
 Cubical Agda のパス型について詳しくは、[Agda 2.8.0 マニュアルの Cubical の章](https://agda.readthedocs.io/en/v2.8.0/language/cubical.html)を参照してほしい。本節では、後の構成を理解するために必要な基本的性質だけを使う。
 <!--/-->
@@ -1564,7 +1564,7 @@ open import Cubical.Foundations.HLevels public
 <!--en-->
 Propositionhood also controls equality between proof-carrying dependent pairs. If every possible second component is a proposition, `Σ≡Prop`{.Agda} says that two such pairs are equal as soon as their first components are equal. Their certificates contain no further distinguishable choice, so equality of the underlying objects determines equality of the complete packages.
 <!--zh-->
-命题性也控制着携带证明的依值对如何相等。若每个可能的第二分量都是命题，`Σ≡Prop`{.Agda} 表明：两个依值对的第一分量相等，就足以推出它们整体相等。证书不携带可进一步区分的选择，所以底层对象相等便能确定整个资料包相等。
+命题性也控制着携带证明的依值对如何相等。若每个可能的第二分量都是命题，`Σ≡Prop`{.Agda} 表明：两个依值对的第一分量相等，就足以推出它们整体相等。证书不携带可进一步区分的选择，所以[底层]{.gloss}对象相等便能确定整个资料包相等。
 <!--ja-->
 命題性は、証明を携える依存対の等しさも制御する。可能な第二成分がすべて命題なら、`Σ≡Prop`{.Agda} により、二つの依存対は第一成分が等しいだけで全体として等しくなる。証明書にはそれ以上区別できる選択がないため、基礎となる対象の等しさが梱包全体の等しさを決定する。
 <!--/-->
@@ -1920,7 +1920,7 @@ open import Cubical.Data.Unit public
 <!--en-->
 The true proposition `⊤`{.Agda} and the unit type express the same trivial truth at two different levels of structure. The unit type is the underlying type of `⊤`{.Agda}; pairing `⊤*`{.Agda} with its propositionhood certificate `isProp⊤*`{.Agda} packages it as a proposition at any required universe level. Thus truth lies in the proposition universe because its underlying unit type is inhabited and all its elements are equal.
 <!--zh-->
-真命题 `⊤`{.Agda} 与单元类型表达的是同一种平凡成立性，只是所处的结构层次不同。单元类型是 `⊤`{.Agda} 的底层类型；把 `⊤*`{.Agda} 与它的命题性证书 `isProp⊤*`{.Agda} 配成一对，便得到所需宇宙等级上的真命题。因此，真属于命题宇宙，因为它的底层单元类型具有元素，且所有元素都相等。
+真命题 `⊤`{.Agda} 与单元类型表达的是同一种平凡成立性，只是所处的结构层次不同。单元类型是 `⊤`{.Agda} 的底层类型；把 `⊤*`{.Agda} 与它的命题性证书 `isProp⊤*`{.Agda} 配成一对，便得到所需宇宙等级上的真命题。因此，真属于命题宇宙，因为它的[底层]{.gloss}单元类型具有元素，且所有元素都相等。
 <!--ja-->
 真の命題 `⊤`{.Agda} と単元型は、同じ自明な真理を異なる構造のレベルで表す。単元型は `⊤`{.Agda} の基礎型である。`⊤*`{.Agda} とその命題性の証明 `isProp⊤*`{.Agda} を対にすれば、必要な宇宙レベルの真の命題としてまとめられる。したがって真は命題の宇宙に属する。基礎となる単元型には要素があり、そのすべての要素が等しいからである。
 <!--/-->
@@ -1974,7 +1974,7 @@ open import Cubical.Data.Empty.Properties public using ( isProp⊥ )
 <!--en-->
 The false proposition `⊥`{.Agda} and the empty type express the same impossibility at two different levels of structure. The empty type is the underlying type of `⊥`{.Agda}; pairing `⊥*`{.Agda} with its propositionhood certificate `isProp⊥*`{.Agda} packages it as a proposition at any required universe level. Thus falsity lies in the proposition universe because its underlying empty type has no elements, so all its elements are vacuously equal.
 <!--zh-->
-假命题 `⊥`{.Agda} 与空类型表达的是同一种不可能性，只是所处的结构层次不同。空类型是 `⊥`{.Agda} 的底层类型；把 `⊥*`{.Agda} 与它的命题性证书 `isProp⊥*`{.Agda} 配成一对，便得到所需宇宙等级上的假命题。因此，假属于命题宇宙，因为它的底层空类型没有元素，所以其中所有元素空虚地相等。
+假命题 `⊥`{.Agda} 与空类型表达的是同一种不可能性，只是所处的结构层次不同。空类型是 `⊥`{.Agda} 的底层类型；把 `⊥*`{.Agda} 与它的命题性证书 `isProp⊥*`{.Agda} 配成一对，便得到所需宇宙等级上的假命题。因此，假属于命题宇宙，因为它的[底层]{.gloss}空类型没有元素，所以其中所有元素空虚地相等。
 <!--ja-->
 偽の命題 `⊥`{.Agda} と空型は、同じ不可能性を異なる構造のレベルで表す。空型は `⊥`{.Agda} の基礎型である。`⊥*`{.Agda} とその命題性の証明 `isProp⊥*`{.Agda} を対にすれば、必要な宇宙レベルの偽の命題としてまとめられる。したがって偽は命題の宇宙に属する。基礎となる空型には要素がないため、そのすべての要素が空虚に等しいからである。
 <!--/-->
@@ -2035,7 +2035,7 @@ open import Cubical.Functions.Logic public using () renaming ( _⇒_ to infixr 1
 <!--en-->
 Negation is the special implication `¬ P`{.Agda} from `P`{.Agda} to the empty type underlying falsity: it says that any proof of `P`{.Agda} would yield an impossibility. Unlike general binary implication, negation remains at the universe level of `P`{.Agda}. Its closure under propositionhood can be read directly from two earlier certificates. First, `isProp⊥`{.Agda} says that the zero-level empty target type is a proposition. Then `isProp→`{.Agda} says that a function type is a proposition whenever its target type is, without requiring its source type to be a proposition. Applying it to `isProp⊥`{.Agda} therefore proves that the type underlying `¬ P`{.Agda} is a proposition. No propositional truncation is needed.
 <!--zh-->
-否定是从 `P`{.Agda} 到假命题底层空类型的特殊蕴涵，记作 `¬ P`{.Agda}：它断言 `P`{.Agda} 的任何证明都会导出不可能性。与一般的二元蕴涵不同，否定仍位于 `P`{.Agda} 所在的宇宙等级。它为何对命题封闭，可以直接由前文的两项证书看出。首先，`isProp⊥`{.Agda} 说明零等级空类型是命题；随后，`isProp→`{.Agda} 说明只要值域是命题，函数类型就是命题，而无须要求定义域也是命题。把 `isProp→`{.Agda} 用于 `isProp⊥`{.Agda}，便证明了 `¬ P`{.Agda} 的底层类型具有命题性。这里不需要命题截断。
+否定是从 `P`{.Agda} 到假命题[底层]{.gloss}空类型的特殊蕴涵，记作 `¬ P`{.Agda}：它断言 `P`{.Agda} 的任何证明都会导出不可能性。与一般的二元蕴涵不同，否定仍位于 `P`{.Agda} 所在的宇宙等级。它为何对命题封闭，可以直接由前文的两项证书看出。首先，`isProp⊥`{.Agda} 说明零等级空类型是命题；随后，`isProp→`{.Agda} 说明只要值域是命题，函数类型就是命题，而无须要求定义域也是命题。把 `isProp→`{.Agda} 用于 `isProp⊥`{.Agda}，便证明了 `¬ P`{.Agda} 的底层类型具有命题性。这里不需要命题截断。
 <!--ja-->
 否定 `¬ P`{.Agda} は、`P`{.Agda} から偽命題の基礎にある空型への特別な含意であり、`P`{.Agda} のどの証明からも不可能性が導かれることを述べる。一般の二項含意とは異なり、否定は `P`{.Agda} と同じ宇宙レベルにある。否定が命題について閉じることは、先に導入した二つの証明書から直接分かる。まず `isProp⊥`{.Agda} は、レベル 0 の空な終域が命題であることを示す。次に `isProp→`{.Agda} は、終域が命題なら、定義域の命題性を仮定せずとも関数型が命題になることを示す。したがって `isProp→`{.Agda} を `isProp⊥`{.Agda} に適用すれば、`¬ P`{.Agda} の基礎型が命題であることが証明される。命題的切り詰めは必要ない。
 <!--/-->

@@ -89,7 +89,7 @@ A set is constructible when it lies in some stage with an ordinal index. The set
 <!--en-->
 **Construction** (`ωʟ`{.Agda}) Pairing `ω`{.Agda} with its certificate gives an element of the carrier, the constructible set `ωʟ`{.Agda}. Its underlying set is `ω`{.Agda} by construction.
 <!--zh-->
-**构造** (`ωʟ`{.Agda}) 把 `ω`{.Agda} 与它的证书配成对，得到载体的一个元素，即可构造集合 `ωʟ`{.Agda}。按构造，它的底层集合就是 `ω`{.Agda}。
+**构造** (`ωʟ`{.Agda}) 把 `ω`{.Agda} 与它的证书配成对，得到载体的一个元素，即可构造集合 `ωʟ`{.Agda}。按构造，它的[底层]{.gloss}集合就是 `ω`{.Agda}。
 <!--ja-->
 **構成** (`ωʟ`{.Agda}) `ω`{.Agda} をその証明書と対にすると台の要素、すなわち構成可能集合 `ωʟ`{.Agda} が得られる。その基礎となる集合は構成から `ω`{.Agda} である。
 <!--/-->

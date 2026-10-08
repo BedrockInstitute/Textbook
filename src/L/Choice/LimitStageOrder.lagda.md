@@ -100,7 +100,7 @@ import Cubical.Data.Nat.Order as NatOrder
 <!--en-->
 The satisfaction relation of the constructible universe comes from the module `AbsL`{.Agda}. It restricts the structure `𝒮ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership (`isL-trans`{.Agda}), and we write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
 <!--zh-->
-可构造宇宙的满足关系来自模块 `AbsL`{.Agda}。它把层级的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的底层集合，即第一投影，在层级中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
+可构造宇宙的满足关系来自模块 `AbsL`{.Agda}。它把层级的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在层级中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
 <!--ja-->
 構成可能宇宙の充足関係はモジュール `AbsL`{.Agda} から来る。それは階層の構造 `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている (`isL-trans`{.Agda})。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
 <!--/-->
@@ -149,12 +149,12 @@ An environment for a formula over `S`{.Agda} is a vector of elements of `S`{.Agd
 <!--zh-->
 ## 环境的项
 
-关于 `S`{.Agda} 的公式所用的环境是 `S`{.Agda} 的元素组成的向量，所以公式谈论的每个对象都必须先打包成 `S`{.Agda} 的元素。下面的论证要把四类对象放入环境：数码、元素的成员、有序对以及有限层。每一类只打包一次，并配一条以 `-fst` 为后缀的投影等式，说明底层集合是什么。这些定义是不透明的：在不透明块的外面只有这些等式可见，所以后文每个证明都经由它们，而不依赖打包的构造方式。
+关于 `S`{.Agda} 的公式所用的环境是 `S`{.Agda} 的元素组成的向量，所以公式谈论的每个对象都必须先打包成 `S`{.Agda} 的元素。下面的论证要把四类对象放入环境：数码、元素的成员、有序对以及有限层。每一类只打包一次，并配一条以 `-fst` 为后缀的投影等式，说明[底层]{.gloss}集合是什么。这些定义是不透明的：在不透明块的外面只有这些等式可见，所以后文每个证明都经由它们，而不依赖打包的构造方式。
 
 **构造** (`numS`{.Agda} `numS-fst`{.Agda})
 
 - `numS`{.Agda} 把 `k` 送到作为 `S`{.Agda} 的元素的数码 `# k`{.Agda}；它由 `numL`{.Agda} 知是可构造的。
-- `numS-fst`{.Agda} 说 `numS k`{.Agda} 的底层集合是 `# k`{.Agda}。
+- `numS-fst`{.Agda} 说 `numS k`{.Agda} 的[底层]{.gloss}集合是 `# k`{.Agda}。
 <!--ja-->
 ## 環境の項目
 
@@ -183,8 +183,8 @@ opaque
 <!--zh-->
 **构造** (`memS`{.Agda} `memS-fst`{.Agda})
 
-- `memS`{.Agda} 取 `S`{.Agda} 的元素 `A`、层级中的集合 `z`，以及 `z` 属于 `A` 的底层集合的证明 `h`，把 `z` 作为 `S`{.Agda} 的元素返回。它的可构造性由 `isL-trans`{.Agda} 从 `A` 继承。
-- `memS-fst`{.Agda} 说 `memS A z h`{.Agda} 的底层集合是 `z`。
+- `memS`{.Agda} 取 `S`{.Agda} 的元素 `A`、层级中的集合 `z`，以及 `z` 属于 `A` 的[底层]{.gloss}集合的证明 `h`，把 `z` 作为 `S`{.Agda} 的元素返回。它的可构造性由 `isL-trans`{.Agda} 从 `A` 继承。
+- `memS-fst`{.Agda} 说 `memS A z h`{.Agda} 的[底层]{.gloss}集合是 `z`。
 <!--ja-->
 **構成** (`memS`{.Agda} `memS-fst`{.Agda})
 
@@ -209,7 +209,7 @@ opaque
 **构造** (`prS`{.Agda} `prS-fst`{.Agda})
 
 - `prS`{.Agda} 是 `S`{.Agda} 的两个元素的有序对，由 `prʟ`{.Agda} 在可构造宇宙内部构造。
-- `prS-fst`{.Agda} 说 `prS a b`{.Agda} 的底层集合是层级中的有序对 `pr (a .fst) (b .fst)`{.Agda}。
+- `prS-fst`{.Agda} 说 `prS a b`{.Agda} 的[底层]{.gloss}集合是层级中的有序对 `pr (a .fst) (b .fst)`{.Agda}。
 <!--ja-->
 **構成** (`prS`{.Agda} `prS-fst`{.Agda})
 
@@ -234,7 +234,7 @@ opaque
 **构造** (`towerS`{.Agda} `towerS-fst`{.Agda})
 
 - `towerS`{.Agda} 把 `k` 送到作为 `S`{.Agda} 的元素的有限层 `Lset (# k)`{.Agda}，由 `LsetS`{.Agda} 连同 `# k`{.Agda} 是序数的证明 `numeral-ord k`{.Agda} 打包而成。
-- `towerS-fst`{.Agda} 说 `towerS k`{.Agda} 的底层集合是 `Lset (# k)`{.Agda}。
+- `towerS-fst`{.Agda} 说 `towerS k`{.Agda} 的[底层]{.gloss}集合是 `Lset (# k)`{.Agda}。
 <!--ja-->
 **構成** (`towerS`{.Agda} `towerS-fst`{.Agda})
 
@@ -257,7 +257,7 @@ The formula `LsetGraphAt`{.Agda} describes the stages of the hierarchy: in an en
 <!--zh-->
 公式 `LsetGraphAt`{.Agda} 描述层级的各层：在环境中，`LsetGraphAt w b`{.Agda} 说位置 `w` 处的项是以位置 `b` 处的项为索引的层。下面的引理说明 `towerS j`{.Agda} 正是这样的项。
 
-**引理** (`towerGraph`{.Agda}) 设 `δ` 是环境，`i` 是一个位置，其处的项的底层集合是 `# j`{.Agda}。则在把 `towerS j`{.Agda} 放在 `δ` 前面所得的环境中，公式 `LsetGraphAt zero (suc i)`{.Agda} 成立：位置 `zero`{.Agda} 处的新项，是以原来 `i` 处的项为索引的层，而那一项已移到位置 `suc i`{.Agda}。
+**引理** (`towerGraph`{.Agda}) 设 `δ` 是环境，`i` 是一个位置，其处的项的[底层]{.gloss}集合是 `# j`{.Agda}。则在把 `towerS j`{.Agda} 放在 `δ` 前面所得的环境中，公式 `LsetGraphAt zero (suc i)`{.Agda} 成立：位置 `zero`{.Agda} 处的新项，是以原来 `i` 处的项为索引的层，而那一项已移到位置 `suc i`{.Agda}。
 <!--ja-->
 論理式 `LsetGraphAt`{.Agda} は階層の各段階を記述する。環境の中で、`LsetGraphAt w b`{.Agda} は、位置 `w` の項目が位置 `b` の項目を添字とする段階であることを述べる。次の補題は、`towerS j`{.Agda} がそのような項目であることを示す。
 
@@ -443,7 +443,7 @@ For the second clause the witness is the finite stage `towerS k`{.Agda}. The lem
 <!--en-->
 The entry at `x` is `a` by `qx`, and `aIn`{.Agda} puts `a` in `Lset (# k)`{.Agda}. The equation `towerS-fst k`{.Agda} identifies this stage with the underlying set of `towerS k`{.Agda}, which gives the required membership.
 <!--zh-->
-`x` 处的项由 `qx` 是 `a`，而 `aIn`{.Agda} 把 `a` 放入 `Lset (# k)`{.Agda}。等式 `towerS-fst k`{.Agda} 把这个层与 `towerS k`{.Agda} 的底层集合等同起来，由此得到所需的成员关系。
+`x` 处的项由 `qx` 是 `a`，而 `aIn`{.Agda} 把 `a` 放入 `Lset (# k)`{.Agda}。等式 `towerS-fst k`{.Agda} 把这个层与 `towerS k`{.Agda} 的[底层]{.gloss}集合等同起来，由此得到所需的成员关系。
 <!--ja-->
 `x` の項目は `qx` により `a` であり、`aIn`{.Agda} が `a` を `Lset (# k)`{.Agda} に入れる。等式 `towerS-fst k`{.Agda} がこの段階を `towerS k`{.Agda} の基礎集合と同一視し、求める所属が得られる。
 <!--/-->
@@ -777,7 +777,7 @@ Several abbreviations simplify the statements. The name `Aʟ`{.Agda} is the entr
 <!--en-->
 The names `xv`{.Agda} and `yv`{.Agda} are the underlying sets of the entries at `x` and `y`, so membership in them can be stated without repeating the lookup.
 <!--zh-->
-名字 `xv`{.Agda} 与 `yv`{.Agda} 是 `x` 与 `y` 处的项的底层集合，这样陈述属于它们的成员关系时不必重复查找。
+名字 `xv`{.Agda} 与 `yv`{.Agda} 是 `x` 与 `y` 处的项的[底层]{.gloss}集合，这样陈述属于它们的成员关系时不必重复查找。
 <!--ja-->
 名前 `xv`{.Agda} と `yv`{.Agda} は `x` と `y` の項目の基礎集合であり、それらへの所属を、参照を繰り返さずに述べられる。
 <!--/-->
@@ -851,7 +851,7 @@ The type `Body z`{.Agda} collects the four properties of a witness `z`: it belon
 <!--en-->
 **Proof** Both the hypothesis and the conclusion are sheaf existentials, over elements of `S`{.Agda} and over sets of the hierarchy respectively, so `map♯`{.Agda} reduces the claim to a map `atZ` between the witnesses. Given a witness `z` of the formula, its underlying set `z .fst`{.Agda} is the witness of `precedes`{.Agda}. The membership in `Aʟ`{.Agda} and in `yv`{.Agda} carry over unchanged, the non-membership in `xv`{.Agda} loses its lift by `lower`{.Agda}, and it remains to prove the agreement `ag`.
 <!--zh-->
-**证明** 假设和结论都是层化存在量化，分别遍历 `S`{.Agda} 的元素与层级的集合，所以 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`。给定公式的见证 `z`，它的底层集合 `z .fst`{.Agda} 就是 `precedes`{.Agda} 的见证。属于 `Aʟ`{.Agda} 与 `yv`{.Agda} 的部分原样带过去，不属于 `xv`{.Agda} 的部分经 `lower`{.Agda} 去掉提升，剩下要证明一致性 `ag`。
+**证明** 假设和结论都是层化存在量化，分别遍历 `S`{.Agda} 的元素与层级的集合，所以 `map♯`{.Agda} 把命题化为见证之间的映射 `atZ`。给定公式的见证 `z`，它的[底层]{.gloss}集合 `z .fst`{.Agda} 就是 `precedes`{.Agda} 的见证。属于 `Aʟ`{.Agda} 与 `yv`{.Agda} 的部分原样带过去，不属于 `xv`{.Agda} 的部分经 `lower`{.Agda} 去掉提升，剩下要证明一致性 `ag`。
 <!--ja-->
 **証明** 仮定も結論も層化存在量化であり、それぞれ `S`{.Agda} の要素と階層の集合を走るので、`map♯`{.Agda} は主張を証人の間の写像 `atZ` に帰着させる。論理式の証人 `z` が与えられたとき、その基礎集合 `z .fst`{.Agda} が `precedes`{.Agda} の証人である。`Aʟ`{.Agda} と `yv`{.Agda} への所属はそのまま移り、`xv`{.Agda} への非所属は `lower`{.Agda} で持ち上げを外され、残るのは一致 `ag` の証明である。
 <!--/-->
@@ -866,7 +866,7 @@ The type `Body z`{.Agda} collects the four properties of a witness `z`: it belon
 <!--en-->
 To prove the agreement, let `w` be a set of the hierarchy in `Aʟ`{.Agda} such that `R w z` holds. The hypothesis `hag` is about elements of `S`{.Agda}, so we apply it to the packaged element `wS`, and transport its answer along `memS-fst`{.Agda}, which says that `wS` has underlying set `w`.
 <!--zh-->
-为证一致性，设 `w` 是层级中属于 `Aʟ`{.Agda} 的集合，且 `R w z` 成立。假设 `hag` 针对 `S`{.Agda} 的元素，所以把它应用于打包的元素 `wS`，再沿 `memS-fst`{.Agda} 搬运它的回答，这条等式说 `wS` 的底层集合是 `w`。
+为证一致性，设 `w` 是层级中属于 `Aʟ`{.Agda} 的集合，且 `R w z` 成立。假设 `hag` 针对 `S`{.Agda} 的元素，所以把它应用于打包的元素 `wS`，再沿 `memS-fst`{.Agda} 搬运它的回答，这条等式说 `wS` 的[底层]{.gloss}集合是 `w`。
 <!--ja-->
 一致を示すために、`w` を階層の集合で `Aʟ`{.Agda} に属し `R w z` が成り立つものとする。仮定 `hag` は `S`{.Agda} の要素についてのものなので、包んだ要素 `wS` に適用し、その答えを `memS-fst`{.Agda} に沿って運ぶ。この等式は `wS` の基礎集合が `w` であることを述べる。
 <!--/-->
@@ -880,7 +880,7 @@ To prove the agreement, let `w` be a set of the hierarchy in `Aʟ`{.Agda} such t
 <!--en-->
 The element `wS` is `w` packaged by `memS`{.Agda}, and its membership `w∈A'` in `Aʟ`{.Agda} is that of `w`, restated for the underlying set of `wS` along `memS-fst`{.Agda}.
 <!--zh-->
-元素 `wS` 是由 `memS`{.Agda} 打包的 `w`，它属于 `Aʟ`{.Agda} 的证明 `w∈A'` 就是 `w` 的证明，沿 `memS-fst`{.Agda} 改述为关于 `wS` 的底层集合。
+元素 `wS` 是由 `memS`{.Agda} 打包的 `w`，它属于 `Aʟ`{.Agda} 的证明 `w∈A'` 就是 `w` 的证明，沿 `memS-fst`{.Agda} 改述为关于 `wS` 的[底层]{.gloss}集合。
 <!--ja-->
 要素 `wS` は `memS`{.Agda} で包んだ `w` であり、`Aʟ`{.Agda} への所属 `w∈A'` は `w` のものを、`memS-fst`{.Agda} に沿って `wS` の基礎集合についての主張に言い換えたものである。
 <!--/-->
@@ -895,7 +895,7 @@ The element `wS` is `w` packaged by `memS`{.Agda}, and its membership `w∈A'` i
 <!--en-->
 The hypothesis `R w z` becomes a membership of the ordered pair in the entry at `r` by the law `Rfill`{.Agda}, after `w` is rewritten as the underlying set of `wS`.
 <!--zh-->
-由定律 `Rfill`{.Agda}，在把 `w` 改写成 `wS` 的底层集合之后，假设 `R w z` 就成为有序对属于 `r` 处的项这一成员关系。
+由定律 `Rfill`{.Agda}，在把 `w` 改写成 `wS` 的[底层]{.gloss}集合之后，假设 `R w z` 就成为有序对属于 `r` 处的项这一成员关系。
 <!--ja-->
 法則 `Rfill`{.Agda} により、`w` を `wS` の基礎集合として書き換えた後、仮定 `R w z` は順序対が `r` の項目に属するという所属になる。
 <!--/-->
@@ -954,7 +954,7 @@ This membership is the satisfaction of `appAt (sh2 r) zero (suc zero)`{.Agda} in
 <!--en-->
 The element `zS`{.Agda} is `z` packaged by `memS`{.Agda}, and `qz` records that its underlying set is `z`.
 <!--zh-->
-元素 `zS`{.Agda} 是由 `memS`{.Agda} 打包的 `z`，`qz` 记录它的底层集合是 `z`。
+元素 `zS`{.Agda} 是由 `memS`{.Agda} 打包的 `z`，`qz` 记录它的[底层]{.gloss}集合是 `z`。
 <!--ja-->
 要素 `zS`{.Agda} は `memS`{.Agda} で包んだ `z` であり、`qz` はその基礎集合が `z` であることを記録する。
 <!--/-->
@@ -997,7 +997,7 @@ The non-membership `z∉x'` does the same, and the formula expects its falsity l
 <!--en-->
 It remains to prove the type `Agreeing zS`{.Agda}. Let `w` be an element of `S`{.Agda} in `Aʟ`{.Agda} that satisfies the lookup, with proof `happ`. We answer with the agreement `ag` of the given witness at the underlying set of `w`, once its remaining hypothesis `hR` has been produced.
 <!--zh-->
-还需证明类型 `Agreeing zS`{.Agda}。设 `w` 是 `S`{.Agda} 中属于 `Aʟ`{.Agda} 且满足该查找的元素，其证明为 `happ`。我们用所给见证在 `w` 的底层集合处的一致性 `ag` 作答，前提是先得到它剩下的假设 `hR`。
+还需证明类型 `Agreeing zS`{.Agda}。设 `w` 是 `S`{.Agda} 中属于 `Aʟ`{.Agda} 且满足该查找的元素，其证明为 `happ`。我们用所给见证在 `w` 的[底层]{.gloss}集合处的一致性 `ag` 作答，前提是先得到它剩下的假设 `hR`。
 <!--ja-->
 残るのは型 `Agreeing zS`{.Agda} の証明である。`w` を `S`{.Agda} の要素で `Aʟ`{.Agda} に属し、参照を満たすものとし、その証明を `happ` とする。与えられた証人の、`w` の基礎集合での一致 `ag` で答える。そのためには、残りの仮定 `hR` を先に作る必要がある。
 <!--/-->
@@ -1043,7 +1043,7 @@ The set `codeOrder`{.Agda} will be cut out of a constructible set that contains 
 **构造** (`limitEl`{.Agda} `limitEl-fst`{.Agda})
 
 - `limitEl`{.Agda} 把 `Limit`{.Agda} 的元素 `a` 送到作为 `S`{.Agda} 的元素的同一个集合。它属于可构造集合 `Lset ω`{.Agda}，因此由 `Lset→isL`{.Agda} 知是可构造的。
-- `limitEl-fst`{.Agda} 说 `limitEl a`{.Agda} 的底层集合是 `a .fst`{.Agda}。
+- `limitEl-fst`{.Agda} 说 `limitEl a`{.Agda} 的[底层]{.gloss}集合是 `a .fst`{.Agda}。
 <!--ja-->
 ## 極限段階の要素の順序対
 
@@ -1108,7 +1108,7 @@ A pair of indices determines the internal ordered pair of the two elements, and 
 <!--en-->
 Now let `u` and `v` be elements of `Limit`{.Agda}. The membership of `u` in `Lset ω`{.Agda} gives an index with image `u`, by `∈-asFiber`{.Agda}, and likewise for `v`. At these two indices the family has the value whose underlying set is the pair of `u` and `v`, by `prʟ-fst`{.Agda} and the two equations of the indices. Transporting the membership of that value in `d` along this equation shows that the pair of `u` and `v` belongs to `d`.
 <!--zh-->
-现在设 `u` 与 `v` 是 `Limit`{.Agda} 的元素。`u` 属于 `Lset ω`{.Agda}，由 `∈-asFiber`{.Agda} 给出一个像为 `u` 的索引，`v` 同理。在这两个索引处，族的取值的底层集合是 `u` 与 `v` 的有序对，这由 `prʟ-fst`{.Agda} 与两个索引的等式得到。沿这条等式搬运该取值属于 `d` 的成员关系，就得到 `u` 与 `v` 的有序对属于 `d`。
+现在设 `u` 与 `v` 是 `Limit`{.Agda} 的元素。`u` 属于 `Lset ω`{.Agda}，由 `∈-asFiber`{.Agda} 给出一个像为 `u` 的索引，`v` 同理。在这两个索引处，族的取值的[底层]{.gloss}集合是 `u` 与 `v` 的有序对，这由 `prʟ-fst`{.Agda} 与两个索引的等式得到。沿这条等式搬运该取值属于 `d` 的成员关系，就得到 `u` 与 `v` 的有序对属于 `d`。
 <!--ja-->
 さて `u` と `v` を `Limit`{.Agda} の要素とする。`u` が `Lset ω`{.Agda} に属することから、`∈-asFiber`{.Agda} により像が `u` である添字が得られ、`v` についても同様である。この二つの添字で、族の値の基礎集合は `prʟ-fst`{.Agda} と二つの添字の等式により `u` と `v` の順序対になる。その値が `d` に属するという所属をこの等式に沿って運ぶと、`u` と `v` の順序対が `d` に属することが分かる。
 <!--/-->
@@ -1226,7 +1226,7 @@ The second alternative says that the two levels agree and that the entries compa
 <!--en-->
 The correctness of `LimitOrdAt`{.Agda} is proved for two limit-stage elements `u` and `v`, with levels `ku` and `kv`, whose underlying sets are the entries at `x` and `y`. The module `Order`{.Agda} fixes these data. The equations `qx` and `qy` identify the entries with `u .fst` and `v .fst`.
 <!--zh-->
-`LimitOrdAt`{.Agda} 的正确性是对两个极限层元素 `u` 与 `v` 证明的，它们的层次是 `ku` 与 `kv`，底层集合是 `x` 与 `y` 处的项。模块 `Order`{.Agda} 固定这些数据，等式 `qx` 与 `qy` 把这两项与 `u .fst` 及 `v .fst` 等同起来。
+`LimitOrdAt`{.Agda} 的正确性是对两个极限层元素 `u` 与 `v` 证明的，它们的层次是 `ku` 与 `kv`，[底层]{.gloss}集合是 `x` 与 `y` 处的项。模块 `Order`{.Agda} 固定这些数据，等式 `qx` 与 `qy` 把这两项与 `u .fst` 及 `v .fst` 等同起来。
 <!--ja-->
 `LimitOrdAt`{.Agda} の正しさは、水準が `ku` と `kv` で、基礎集合が `x` と `y` の項目である二つの極限段階の要素 `u` と `v` について証明される。モジュール `Order`{.Agda} がこれらのデータを固定する。等式 `qx` と `qy` が、二つの項目を `u .fst` と `v .fst` に同一視する。
 <!--/-->
@@ -1291,7 +1291,7 @@ For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is t
 <!--en-->
 **Lemma** (`split-in`{.Agda}) If `ku < kv`{.Agda}, then the numerals `numS ku`{.Agda} and `numS kv`{.Agda} are witnesses of `Split`{.Agda}. The first component says that `numS ku`{.Agda} is the level of `x`. It is the lemma `LevelAt-in`{.Agda} of the module `Lu`, applied in the environment `numS kv ∷ numS ku ∷ γ`, where the entry at `suc zero`{.Agda} has underlying set `# ku`{.Agda} by `numS-fst`{.Agda}.
 <!--zh-->
-**引理** (`split-in`{.Agda}) 若 `ku < kv`{.Agda}，则数码 `numS ku`{.Agda} 与 `numS kv`{.Agda} 是 `Split`{.Agda} 的见证。第一个分量说 `numS ku`{.Agda} 是 `x` 的层次。这是模块 `Lu` 的引理 `LevelAt-in`{.Agda}，应用于环境 `numS kv ∷ numS ku ∷ γ`，其中 `suc zero`{.Agda} 处的项的底层集合由 `numS-fst`{.Agda} 是 `# ku`{.Agda}。
+**引理** (`split-in`{.Agda}) 若 `ku < kv`{.Agda}，则数码 `numS ku`{.Agda} 与 `numS kv`{.Agda} 是 `Split`{.Agda} 的见证。第一个分量说 `numS ku`{.Agda} 是 `x` 的层次。这是模块 `Lu` 的引理 `LevelAt-in`{.Agda}，应用于环境 `numS kv ∷ numS ku ∷ γ`，其中 `suc zero`{.Agda} 处的项的[底层]{.gloss}集合由 `numS-fst`{.Agda} 是 `# ku`{.Agda}。
 <!--ja-->
 **補題** (`split-in`{.Agda}) `ku < kv`{.Agda} ならば、数項 `numS ku`{.Agda} と `numS kv`{.Agda} は `Split`{.Agda} の証人である。第一の成分は `numS ku`{.Agda} が `x` の水準であることを述べる。これはモジュール `Lu` の補題 `LevelAt-in`{.Agda} を環境 `numS kv ∷ numS ku ∷ γ` で適用したものであり、`suc zero`{.Agda} の項目の基礎集合は `numS-fst`{.Agda} により `# ku`{.Agda} である。
 <!--/-->
@@ -1319,7 +1319,7 @@ The second component says that `numS kv`{.Agda} is the level of `y`, by the same
 <!--en-->
 The third component is the membership of `numS ku`{.Agda} in `numS kv`{.Agda}. It follows from `#mono`{.Agda}, which turns `ku < kv`{.Agda} into the membership of `# ku`{.Agda} in `# kv`{.Agda}, after the two underlying sets are renamed with `numS-fst`{.Agda}.
 <!--zh-->
-第三个分量是 `numS ku`{.Agda} 属于 `numS kv`{.Agda}。这由 `#mono`{.Agda} 得出：它把 `ku < kv`{.Agda} 化为 `# ku`{.Agda} 属于 `# kv`{.Agda}，再用 `numS-fst`{.Agda} 改写两个底层集合。
+第三个分量是 `numS ku`{.Agda} 属于 `numS kv`{.Agda}。这由 `#mono`{.Agda} 得出：它把 `ku < kv`{.Agda} 化为 `# ku`{.Agda} 属于 `# kv`{.Agda}，再用 `numS-fst`{.Agda} 改写两个[底层]{.gloss}集合。
 <!--ja-->
 第三の成分は `numS ku`{.Agda} が `numS kv`{.Agda} に属することである。これは `#mono`{.Agda} から従い、`ku < kv`{.Agda} を `# ku`{.Agda} の `# kv`{.Agda} への所属にしたうえで、二つの基礎集合を `numS-fst`{.Agda} で書き換える。
 <!--/-->
@@ -1533,7 +1533,7 @@ The law `BeforeAt-out`{.Agda} at the numeral `ku` turns `hb` into `before ku`{.A
 <!--en-->
 In the first case `ku < kv`{.Agda} holds. We choose the first alternative of the disjunction by `inl`, and we supply the witnesses `numS ku`{.Agda} and `numS kv`{.Agda} under two sheaf existentials. Their proof is `split-in`{.Agda}.
 <!--zh-->
-在第一种情形，`ku < kv`{.Agda} 成立。我们用 `inl` 选取析取的第一个分支，并在两层层化存在量化之下给出见证 `numS ku`{.Agda} 与 `numS kv`{.Agda}。它们的证明是 `split-in`{.Agda}。
+在第一种情形，`ku < kv`{.Agda} 成立。我们用 `inl` 选取析取的第一个分支，并在双重层化存在量化之下给出见证 `numS ku`{.Agda} 与 `numS kv`{.Agda}。它们的证明是 `split-in`{.Agda}。
 <!--ja-->
 第一の場合には `ku < kv`{.Agda} が成り立つ。`inl` で論理和の第一の選択肢を選び、二重の層化存在量化の下で証人 `numS ku`{.Agda} と `numS kv`{.Agda} を与える。その証明は `split-in`{.Agda} である。
 <!--/-->
@@ -1618,7 +1618,7 @@ In each alternative the witnesses rebuild a proof of the order for the given lev
 <!--en-->
 The function `decide` has to treat a sum of two sheaf existentials. The first has two nested quantifiers, for the two levels `c` and `d`.
 <!--zh-->
-函数 `decide` 要处理两个层化存在量化的和。第一个有嵌套的两层量词，对应两个层次 `c` 与 `d`。
+函数 `decide` 要处理两个层化存在量化的和。第一个有嵌套的双重量词，对应两个层次 `c` 与 `d`。
 <!--ja-->
 関数 `decide` は二つの層化存在量化の和を扱わなければならない。第一のものには入れ子の二つの量化子があり、二つの水準 `c` と `d` に対応する。
 <!--/-->
@@ -1792,7 +1792,7 @@ Two functions convert between the data and the satisfaction. The function `cond-
 <!--en-->
 Let `p` be the internal pair `prS (limitEl u) (limitEl v)`{.Agda}. By `prS-fst`{.Agda}, `limitEl-fst`{.Agda} and the congruence of `pr`{.Agda}, the equation `qz` says that its underlying set is the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
 <!--zh-->
-设 `p` 是内部有序对 `prS (limitEl u) (limitEl v)`{.Agda}。由 `prS-fst`{.Agda}、`limitEl-fst`{.Agda} 以及 `pr`{.Agda} 的同余性，等式 `qz` 说它的底层集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
+设 `p` 是内部有序对 `prS (limitEl u) (limitEl v)`{.Agda}。由 `prS-fst`{.Agda}、`limitEl-fst`{.Agda} 以及 `pr`{.Agda} 的同余性，等式 `qz` 说它的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
 <!--ja-->
 `p` を内部の順序対 `prS (limitEl u) (limitEl v)`{.Agda} とする。`prS-fst`{.Agda}、`limitEl-fst`{.Agda} と `pr`{.Agda} の合同性により、等式 `qz` は、その基礎集合が `u .fst`{.Agda} と `v .fst`{.Agda} の順序対であることを述べる。
 <!--/-->
@@ -1935,7 +1935,7 @@ The function `atU` obtains the level of `u` and then, by `recΩ`{.Agda}, the lev
 <!--en-->
 The equation `qz` is the same as in the previous proof: the underlying set of `p` is the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
 <!--zh-->
-等式 `qz` 与上一个证明中的相同：`p` 的底层集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
+等式 `qz` 与上一个证明中的相同：`p` 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
 <!--ja-->
 等式 `qz` は前の証明のものと同じである。`p` の基礎集合は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対である。
 <!--/-->
@@ -1976,7 +1976,7 @@ The function `atD` receives the witnesses `c` and `d` with the data `Inner`{.Agd
 <!--en-->
 With the levels, the lemma `LimitOrdAt-out`{.Agda} of the module `Order`{.Agda} applies to `hord`, at the positions `suc zero`{.Agda} and `zero`{.Agda} of this environment. It requires that the entries at these positions, `c` and `d`, have underlying sets `u .fst`{.Agda} and `v .fst`{.Agda}. These equations are the reverses of the two components of `split`.
 <!--zh-->
-有了层次，模块 `Order`{.Agda} 的引理 `LimitOrdAt-out`{.Agda} 就可以在这个环境的位置 `suc zero`{.Agda} 与 `zero`{.Agda} 处应用于 `hord`。它要求这两个位置上的项 `c` 与 `d` 的底层集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda}。这些等式是 `split` 的两个分量的反向。
+有了层次，模块 `Order`{.Agda} 的引理 `LimitOrdAt-out`{.Agda} 就可以在这个环境的位置 `suc zero`{.Agda} 与 `zero`{.Agda} 处应用于 `hord`。它要求这两个位置上的项 `c` 与 `d` 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda}。这些等式是 `split` 的两个分量的反向。
 <!--ja-->
 水準が得られると、モジュール `Order`{.Agda} の補題 `LimitOrdAt-out`{.Agda} を、この環境の位置 `suc zero`{.Agda} と `zero`{.Agda} で `hord` に適用できる。それには、この二つの位置の項目 `c` と `d` の基礎集合が `u .fst`{.Agda} と `v .fst`{.Agda} であることが必要である。これらの等式は `split` の二つの成分の逆である。
 <!--/-->
@@ -2003,7 +2003,7 @@ The last line closes the two uses of `recL`{.Agda} with the levels of `v` and of
 <!--en-->
 The equations come from the pair clause. The adequacy theorem `prAtL-adequate`{.Agda} turns `hpr` into the equation that `p` has the pair of `c .fst`{.Agda} and `d .fst`{.Agda} as underlying set. Composing it with the reversed `qz` gives that the pair of `u .fst`{.Agda} and `v .fst`{.Agda} equals the pair of `c .fst`{.Agda} and `d .fst`{.Agda}.
 <!--zh-->
-这些等式来自对子句。充分性定理 `prAtL-adequate`{.Agda} 把 `hpr` 化为等式：`p` 的底层集合是 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。把它与反向的 `qz` 复合，得到 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对等于 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。
+这些等式来自对子句。充分性定理 `prAtL-adequate`{.Agda} 把 `hpr` 化为等式：`p` 的[底层]{.gloss}集合是 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。把它与反向的 `qz` 复合，得到 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对等于 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。
 <!--ja-->
 これらの等式は対の節から来る。妥当性定理 `prAtL-adequate`{.Agda} は `hpr` を、`p` の基礎集合が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対であるという等式にする。それを逆向きの `qz` と合成すると、`u .fst`{.Agda} と `v .fst`{.Agda} の順序対が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対に等しいことが得られる。
 <!--/-->

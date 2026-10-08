@@ -128,7 +128,7 @@ The relations `_⊨ᴮ_`{.Agda} and `⟦_⟧ᴮ`{.Agda} are the very ones used t
 <!--zh-->
 **构造** (`DB`{.Agda} `SemB`{.Agda})
 
-- `DB`{.Agda} 把模块 `DefOf`{.Agda} 作用于 `B`{.Agda} 的底层集合。它的载体 `DB.SM`{.Agda} 由附带「属于 `B`{.Agda}」的证明的集合构成，`DB.𝒮M`{.Agda} 对成员关系与相等的解释与累积层级相同。
+- `DB`{.Agda} 把模块 `DefOf`{.Agda} 作用于 `B`{.Agda} 的[底层]{.gloss}集合。它的载体 `DB.SM`{.Agda} 由附带「属于 `B`{.Agda}」的证明的集合构成，`DB.𝒮M`{.Agda} 对成员关系与相等的解释与累积层级相同。
 - `SemB`{.Agda} 在这个结构上做通常的一阶语义，取恒等映射作常元解释，得到内部满足关系 `_⊨ᴮ_`{.Agda} 与词项求值 `⟦_⟧ᴮ`{.Agda}。
 
 关系 `_⊨ᴮ_`{.Agda} 与 `⟦_⟧ᴮ`{.Agda} 正是定义 `DB.defSet`{.Agda} 所用的关系，所以桥梁的语义一端与 `B`{.Agda} 的可定义子集共用同一个结构。它的量词取遍 `DB.SM`{.Agda}，因此无界量词本来就限制在 `B`{.Agda} 之内。
@@ -150,7 +150,7 @@ The relations `_⊨ᴮ_`{.Agda} and `⟦_⟧ᴮ`{.Agda} are the very ones used t
 <!--en-->
 **Definition** (`intoL`{.Agda}) An element of `DB.SM`{.Agda} is a set `x .fst`{.Agda} together with a proof that it belongs to `B`{.Agda}. Since `B`{.Agda} is constructible and the class of constructible sets is transitive, `x .fst`{.Agda} is constructible as well. The map `intoL`{.Agda} keeps the underlying set and supplies this certificate, which turns an inner element into an element of the carrier `S`{.Agda}. No closure of `B`{.Agda} under membership is used.
 <!--zh-->
-**定义** (`intoL`{.Agda}) `DB.SM`{.Agda} 的元素是一个集合 `x .fst`{.Agda} 连同它属于 `B`{.Agda} 的证明。因为 `B`{.Agda} 可构造而可构造集合类是传递的，`x .fst`{.Agda} 也可构造。映射 `intoL`{.Agda} 保持底层集合，并补上这份证书，把内部元素变成载体 `S`{.Agda} 的元素。这里没有用到 `B`{.Agda} 对成员关系的封闭性。
+**定义** (`intoL`{.Agda}) `DB.SM`{.Agda} 的元素是一个集合 `x .fst`{.Agda} 连同它属于 `B`{.Agda} 的证明。因为 `B`{.Agda} 可构造而可构造集合类是传递的，`x .fst`{.Agda} 也可构造。映射 `intoL`{.Agda} 保持[底层]{.gloss}集合，并补上这份证书，把内部元素变成载体 `S`{.Agda} 的元素。这里没有用到 `B`{.Agda} 对成员关系的封闭性。
 <!--ja-->
 **定義** (`intoL`{.Agda}) `DB.SM`{.Agda} の要素は、集合 `x .fst`{.Agda} と、それが `B`{.Agda} に属する証明の組である。`B`{.Agda} は構成可能で、構成可能集合のクラスは推移的なので、`x .fst`{.Agda} も構成可能である。写像 `intoL`{.Agda} は基礎となる集合を保ったままこの証明書を補い、内部の要素を台 `S`{.Agda} の要素にする。`B`{.Agda} が帰属関係について閉じていることは使わない。
 <!--/-->
@@ -286,7 +286,7 @@ The fibre returns more than an index. It also gives a path from the member prese
 <!--en-->
 **Lemma** (`envFor-graph`{.Agda}) The underlying set of `envFor δ`{.Agda} is `graph δ`{.Agda}. Function extensionality combines the pointwise paths `index-eq δ i`{.Agda} into an equality of the two families of values, and `cong env`{.Agda} turns it into an equality of graphs.
 <!--zh-->
-**引理** (`envFor-graph`{.Agda}) `envFor δ`{.Agda} 的底层集合是 `graph δ`{.Agda}。函数外延性把逐点的路径 `index-eq δ i`{.Agda} 合成两个取值族之间的等式，`cong env`{.Agda} 再把它变成图之间的等式。
+**引理** (`envFor-graph`{.Agda}) `envFor δ`{.Agda} 的[底层]{.gloss}集合是 `graph δ`{.Agda}。函数外延性把逐点的路径 `index-eq δ i`{.Agda} 合成两个取值族之间的等式，`cong env`{.Agda} 再把它变成图之间的等式。
 <!--ja-->
 **補題** (`envFor-graph`{.Agda}) `envFor δ`{.Agda} の基礎となる集合は `graph δ`{.Agda} である。関数外延性が各点のパス `index-eq δ i`{.Agda} を値の二つの族の間の等式にまとめ、`cong env`{.Agda} がそれをグラフの間の等式にする。
 <!--/-->
@@ -299,7 +299,7 @@ The fibre returns more than an index. It also gives a path from the member prese
 <!--en-->
 **Lemma** (`graph-envSet`{.Agda}) Let `z`{.Agda} be an element of `S`{.Agda} whose underlying set is `graph δ`{.Agda}. Then `z`{.Agda} belongs to the environment set `envSet B n`{.Agda}. The canonical environment `envFor δ`{.Agda} belongs to it by `envSet-in`{.Agda}, and the equations `envFor-graph δ`{.Agda} and the hypothesis `q`{.Agda} transport this membership from `envFor δ`{.Agda} to `z`{.Agda}. The converse direction is different in kind: `envSet-out`{.Agda} recovers an index family only under a sheaf existential, so it is postponed to the last section.
 <!--zh-->
-**引理** (`graph-envSet`{.Agda}) 设 `z`{.Agda} 是 `S`{.Agda} 的元素，其底层集合是 `graph δ`{.Agda}。则 `z`{.Agda} 属于环境集 `envSet B n`{.Agda}。典范环境 `envFor δ`{.Agda} 由 `envSet-in`{.Agda} 属于它，等式 `envFor-graph δ`{.Agda} 与假设 `q`{.Agda} 把这个成员关系从 `envFor δ`{.Agda} 传输到 `z`{.Agda}。反方向性质不同：`envSet-out`{.Agda} 只能在层化存在量化之下恢复出下标族，所以留到最后一节。
+**引理** (`graph-envSet`{.Agda}) 设 `z`{.Agda} 是 `S`{.Agda} 的元素，其[底层]{.gloss}集合是 `graph δ`{.Agda}。则 `z`{.Agda} 属于环境集 `envSet B n`{.Agda}。典范环境 `envFor δ`{.Agda} 由 `envSet-in`{.Agda} 属于它，等式 `envFor-graph δ`{.Agda} 与假设 `q`{.Agda} 把这个成员关系从 `envFor δ`{.Agda} 传输到 `z`{.Agda}。反方向性质不同：`envSet-out`{.Agda} 只能在层化存在量化之下恢复出下标族，所以留到最后一节。
 <!--ja-->
 **補題** (`graph-envSet`{.Agda}) `z`{.Agda} を、基礎となる集合が `graph δ`{.Agda} である `S`{.Agda} の要素とする。このとき `z`{.Agda} は環境集合 `envSet B n`{.Agda} に属する。正準環境 `envFor δ`{.Agda} は `envSet-in`{.Agda} によってそれに属し、等式 `envFor-graph δ`{.Agda} と仮定 `q`{.Agda} がこの帰属を `envFor δ`{.Agda} から `z`{.Agda} へ輸送する。逆向きは性質が異なる。`envSet-out`{.Agda} は層化存在量化の下でしか添字の族を復元できないので、最後の節に回す。
 <!--/-->
@@ -342,7 +342,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
 <!--zh-->
 ## 读取词项与环境扩张
 
-递归条件并不直接对词项求值或扩张赋值。它通过 `tmIs`{.Agda} 与 `consAtL`{.Agda} 询问：外围环境 `γ`{.Agda} 的某个槽位是否存着某个词项的值，或是某张图的扩张。四条读引理把这些询问翻译成底层集合之间的等式。每一条中，槽位 `ei`{.Agda} 或 `di`{.Agda} 存着被编码的环境，假定其底层集合是 `graph δ`{.Agda}。
+递归条件并不直接对词项求值或扩张赋值。它通过 `tmIs`{.Agda} 与 `consAtL`{.Agda} 询问：外围环境 `γ`{.Agda} 的某个槽位是否存着某个词项的值，或是某张图的扩张。四条读引理把这些询问翻译成[底层]{.gloss}集合之间的等式。每一条中，槽位 `ei`{.Agda} 或 `di`{.Agda} 存着被编码的环境，假定其[底层]{.gloss}集合是 `graph δ`{.Agda}。
 
 **引理** (`tmIs-out`{.Agda}) 设槽位 `ei`{.Agda} 存着 `graph δ`{.Agda}，且 `tmIs (mapTm intoL t) vi ei`{.Agda} 被满足。则槽位 `vi`{.Agda} 中的集合就是该词项的值 `(⟦ t ⟧ᴮ δ) .fst`{.Agda}。
 <!--ja-->
@@ -363,7 +363,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
 <!--en-->
 **Proof** For a constant, `tmIs`{.Agda} is already the required equation, since relabelling by `intoL`{.Agda} changes only the packaged carrier and not the underlying set. For a variable `i`{.Agda}, `tmIs-var-out`{.Agda} reads satisfaction as membership of the pair of the numeral of `i`{.Agda} and the proposed value in the graph held at `ei`{.Agda}. Transport along `qe`{.Agda} replaces that graph by `graph δ`{.Agda}, and `lookup-spec`{.Agda} turns membership of such a pair into equality with the `i`{.Agda}-th value of `δ`{.Agda}. This is the functionality of the graph, which is exactly the variable case of term evaluation.
 <!--zh-->
-**证明** 对常元，`tmIs`{.Agda} 本身就是所需的等式，因为用 `intoL`{.Agda} 改名只改变打包的载体，不改变底层集合。对变元 `i`{.Agda}，`tmIs-var-out`{.Agda} 把满足关系读作：`i`{.Agda} 的数码与所提议的取值所成的对，属于 `ei`{.Agda} 处的图。沿 `qe`{.Agda} 传输，把该图换成 `graph δ`{.Agda}，再由 `lookup-spec`{.Agda} 把这样的对的成员关系变成与 `δ`{.Agda} 的第 `i`{.Agda} 个取值的相等。这就是图的函数性，也正是词项求值的变元情形。
+**证明** 对常元，`tmIs`{.Agda} 本身就是所需的等式，因为用 `intoL`{.Agda} 改名只改变打包的载体，不改变[底层]{.gloss}集合。对变元 `i`{.Agda}，`tmIs-var-out`{.Agda} 把满足关系读作：`i`{.Agda} 的数码与所提议的取值所成的对，属于 `ei`{.Agda} 处的图。沿 `qe`{.Agda} 传输，把该图换成 `graph δ`{.Agda}，再由 `lookup-spec`{.Agda} 把这样的对的成员关系变成与 `δ`{.Agda} 的第 `i`{.Agda} 个取值的相等。这就是图的函数性，也正是词项求值的变元情形。
 <!--ja-->
 **証明** 定数の場合、`intoL`{.Agda} による改名は包まれた台だけを変え基礎となる集合を変えないので、`tmIs`{.Agda} がそのまま求める等式である。変数 `i`{.Agda} の場合、`tmIs-var-out`{.Agda} は充足を、`i`{.Agda} の数項と提案された値の対が `ei`{.Agda} のグラフに属することとして読む。`qe`{.Agda} に沿った輸送がそのグラフを `graph δ`{.Agda} に置き換え、`lookup-spec`{.Agda} がそのような対の帰属を `δ`{.Agda} の `i`{.Agda} 番目の値との等式に変える。これはグラフの関数性であり、項の評価の変数の場合にほかならない。
 <!--/-->
@@ -611,7 +611,7 @@ The backward map `bwd`{.Agda} goes from a membership between the two evaluations
 <!--en-->
 Backward direction. The evaluations themselves are the candidates. The map `intoL`{.Agda} packages `T`{.Agda} and `U`{.Agda} as constructible elements without changing their underlying sets, so `intoL T`{.Agda} and `intoL U`{.Agda} are the two witnesses that `cond∈-in`{.Agda} expects. Each call of `tmIs-in`{.Agda} receives `refl`{.Agda}, because the underlying set of `intoL T`{.Agda} is `T .fst`{.Agda} by definition, and likewise for `U`{.Agda}. The assumed membership is then the relation required between the candidates, and the whole package is inserted into the sheaf existential by `∣_∣♯`{.Agda}.
 <!--zh-->
-反向。求值结果本身就是候选。映射 `intoL`{.Agda} 把 `T`{.Agda} 与 `U`{.Agda} 打包成可构造元素而不改变其底层集合，所以 `intoL T`{.Agda} 与 `intoL U`{.Agda} 正是 `cond∈-in`{.Agda} 所期望的两个见证。每次调用 `tmIs-in`{.Agda} 都传入 `refl`{.Agda}，因为 `intoL T`{.Agda} 的底层集合按定义就是 `T .fst`{.Agda}，`U`{.Agda} 同理。于是假设的成员关系正是候选之间所需的关系，整个组再由 `∣_∣♯`{.Agda} 放入层化存在量化。
+反向。求值结果本身就是候选。映射 `intoL`{.Agda} 把 `T`{.Agda} 与 `U`{.Agda} 打包成可构造元素而不改变其[底层]{.gloss}集合，所以 `intoL T`{.Agda} 与 `intoL U`{.Agda} 正是 `cond∈-in`{.Agda} 所期望的两个见证。每次调用 `tmIs-in`{.Agda} 都传入 `refl`{.Agda}，因为 `intoL T`{.Agda} 的[底层]{.gloss}集合按定义就是 `T .fst`{.Agda}，`U`{.Agda} 同理。于是假设的成员关系正是候选之间所需的关系，整个组再由 `∣_∣♯`{.Agda} 放入层化存在量化。
 <!--ja-->
 逆方向。評価そのものが候補である。写像 `intoL`{.Agda} は `T`{.Agda} と `U`{.Agda} を基礎となる集合を変えずに構成可能な要素として包むので、`intoL T`{.Agda} と `intoL U`{.Agda} が `cond∈-in`{.Agda} の求める二つの証人である。`tmIs-in`{.Agda} の各呼び出しには `refl`{.Agda} を渡す。`intoL T`{.Agda} の基礎となる集合は定義により `T .fst`{.Agda} であり、`U`{.Agda} も同様だからである。すると仮定した帰属が候補の間に必要な関係であり、組全体を `∣_∣♯`{.Agda} で層化存在量化に入れる。
 <!--/-->
@@ -627,7 +627,7 @@ Backward direction. The evaluations themselves are the candidates. The map `into
 <!--en-->
 **Lemma** (`step≐`{.Agda}) The equality atom `t ≐ u`{.Agda} is adequate by the same plan, with equality as the relation between the candidates. The recursive condition supplies two candidate values, their readings, and a path between their underlying sets. The inner semantics asks for a path `T .fst ≡ U .fst`{.Agda}. As before, `hProp♯≡`{.Agda} reduces adequacy to a forward map from candidates to evaluations and a backward construction that uses the evaluations as candidates.
 <!--zh-->
-**引理** (`step≐`{.Agda}) 相等原子 `t ≐ u`{.Agda} 按同样的方案是充分的，只是候选取值之间的关系换成相等。递归条件给出两个候选取值、它们的读取，以及它们的底层集合之间的一条路径。内部语义要求一条路径 `T .fst ≡ U .fst`{.Agda}。与前面一样，`hProp♯≡`{.Agda} 把充分性化归为两部分：从候选到求值结果的正向映射，以及以求值结果作候选的反向构造。
+**引理** (`step≐`{.Agda}) 相等原子 `t ≐ u`{.Agda} 按同样的方案是充分的，只是候选取值之间的关系换成相等。递归条件给出两个候选取值、它们的读取，以及它们的[底层]{.gloss}集合之间的一条路径。内部语义要求一条路径 `T .fst ≡ U .fst`{.Agda}。与前面一样，`hProp♯≡`{.Agda} 把充分性化归为两部分：从候选到求值结果的正向映射，以及以求值结果作候选的反向构造。
 <!--ja-->
 **補題** (`step≐`{.Agda}) 等号の原子 `t ≐ u`{.Agda} は、候補の間の関係を等号として、同じ方針で妥当である。再帰条件は二つの候補の値、それらの読み取り、基礎となる集合の間のパスを与える。内部の意味論はパス `T .fst ≡ U .fst`{.Agda} を求める。前と同様に、`hProp♯≡`{.Agda} は妥当性を、候補から評価への順方向の写像と、評価を候補として使う逆方向の構成に帰着させる。
 <!--/-->
@@ -831,7 +831,7 @@ Backward direction. Given the inner universal statement `k`{.Agda} and an arbitr
 <!--en-->
 **Proof** Forward direction. The reading `cond∃∈-out`{.Agda} gives the set `w`{.Agda}, its reading as the value of `t`{.Agda}, and a further sheaf existential over `x`{.Agda}, `e`{.Agda} and the proofs. The proof continues with `bind♯`{.Agda} and then `map♯`{.Agda}. The witness is `(x .fst , x∈B)`{.Agda}. The membership `x∈w`{.Agda} is moved to the value of `t`{.Agda} by `tmIs-out`{.Agda}, and, as in the unbounded case, `consAtL-out`{.Agda} and the induction hypothesis convert the recorded membership of `e`{.Agda} into inner satisfaction of the subformula.
 <!--zh-->
-**证明** 正向。读取 `cond∃∈-out`{.Agda} 给出集合 `w`{.Agda}、它作为 `t`{.Agda} 的值的读取，以及关于 `x`{.Agda}、`e`{.Agda} 和各证明的又一层层化存在量化。证明接着用 `bind♯`{.Agda} 再用 `map♯`{.Agda} 继续。见证是 `(x .fst , x∈B)`{.Agda}。成员关系 `x∈w`{.Agda} 由 `tmIs-out`{.Agda} 移到 `t`{.Agda} 的值上；与无界情形一样，`consAtL-out`{.Agda} 与归纳假设把已记录的 `e`{.Agda} 的成员关系转换为子公式的内部满足关系。
+**证明** 正向。读取 `cond∃∈-out`{.Agda} 给出集合 `w`{.Agda}、它作为 `t`{.Agda} 的值的读取，以及关于 `x`{.Agda}、`e`{.Agda} 和各证明的又一重层化存在量化。证明接着用 `bind♯`{.Agda} 再用 `map♯`{.Agda} 继续。见证是 `(x .fst , x∈B)`{.Agda}。成员关系 `x∈w`{.Agda} 由 `tmIs-out`{.Agda} 移到 `t`{.Agda} 的值上；与无界情形一样，`consAtL-out`{.Agda} 与归纳假设把已记录的 `e`{.Agda} 的成员关系转换为子公式的内部满足关系。
 <!--ja-->
 **証明** 順方向。読み取り `cond∃∈-out`{.Agda} は集合 `w`{.Agda}、それが `t`{.Agda} の値であるという読み取り、`x`{.Agda}、`e`{.Agda} と各証明についてのさらなる層化存在量化を与える。証明は `bind♯`{.Agda} に続けて `map♯`{.Agda} で進む。証人は `(x .fst , x∈B)`{.Agda} である。帰属 `x∈w`{.Agda} は `tmIs-out`{.Agda} によって `t`{.Agda} の値に移され、非有界の場合と同様に、`consAtL-out`{.Agda} と帰納法の仮定が `e`{.Agda} についての記録された帰属を部分式の内部の充足に変える。
 <!--/-->
@@ -931,7 +931,7 @@ The ten step lemmas combine into the main theorem by recursion on the formula. T
 <!--zh-->
 这十条步骤引理通过对公式的递归合成主定理。先处理两种原子。
 
-**定理** (`Sat-spec`{.Agda}) 以 `B`{.Agda} 的成员为常元的每条公式都是充分的：对每个赋值 `δ`{.Agda} 与每个底层集合为 `graph δ`{.Agda} 的 `z`{.Agda}，`z`{.Agda} 属于改名后公式的满足集，等于该公式在 `δ`{.Agda} 下的内部满足关系。
+**定理** (`Sat-spec`{.Agda}) 以 `B`{.Agda} 的成员为常元的每条公式都是充分的：对每个赋值 `δ`{.Agda} 与每个[底层]{.gloss}集合为 `graph δ`{.Agda} 的 `z`{.Agda}，`z`{.Agda} 属于改名后公式的满足集，等于该公式在 `δ`{.Agda} 下的内部满足关系。
 <!--ja-->
 十個のステップ補題は、論理式に関する再帰によって主定理にまとまる。まず二つの原子から始める。
 
@@ -983,7 +983,7 @@ The theorem `Sat-spec`{.Agda} compares membership in `Sat B φ`{.Agda} with inne
 <!--zh-->
 ## 可定义子集
 
-定理 `Sat-spec`{.Agda} 把属于 `Sat B φ`{.Agda} 与内部满足关系相比较，但只针对底层集合是某个内部赋值之图的环境。最后一步证明环境集的每个成员都是这种形式，并用它把 `B`{.Agda} 的可定义子集等同于 `Sat`{.Agda} 所截出的集合。
+定理 `Sat-spec`{.Agda} 把属于 `Sat B φ`{.Agda} 与内部满足关系相比较，但只针对[底层]{.gloss}集合是某个内部赋值之图的环境。最后一步证明环境集的每个成员都是这种形式，并用它把 `B`{.Agda} 的可定义子集等同于 `Sat`{.Agda} 所截出的集合。
 
 **构造** (`inB`{.Agda}) 对呈现的下标 `m`{.Agda}，成员 `⟪ B .fst ⟫↪ m`{.Agda} 由 `member`{.Agda} 属于 `B`{.Agda}。
 <!--ja-->
@@ -1033,7 +1033,7 @@ The theorem `Sat-spec`{.Agda} compares membership in `Sat B φ`{.Agda} with inne
 <!--en-->
 **Lemma** (`tab-graph`{.Agda}) The graph of the tabulated vector is the underlying set of the canonical environment `envS B g`{.Agda} of the index family. This is `cong env`{.Agda} applied to `tab-values`{.Agda}.
 <!--zh-->
-**引理** (`tab-graph`{.Agda}) 制表所得向量的图，就是该下标族的典范环境 `envS B g`{.Agda} 的底层集合。这是把 `cong env`{.Agda} 作用于 `tab-values`{.Agda}。
+**引理** (`tab-graph`{.Agda}) 制表所得向量的图，就是该下标族的典范环境 `envS B g`{.Agda} 的[底层]{.gloss}集合。这是把 `cong env`{.Agda} 作用于 `tab-values`{.Agda}。
 <!--ja-->
 **補題** (`tab-graph`{.Agda}) 表にしたベクトルのグラフは、添字の族の正準環境 `envS B g`{.Agda} の基礎となる集合である。これは `tab-values`{.Agda} に `cong env`{.Agda} を適用したものである。
 <!--/-->

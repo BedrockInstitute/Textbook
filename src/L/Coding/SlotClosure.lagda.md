@@ -108,7 +108,7 @@ module _ (B : S) where
 <!--en-->
 **Lemma** (`key≡`{.Agda}) If the arity `ar`{.Agda} is the numeral of the arity `j`{.Agda} of a formula `χ`{.Agda}, and `p`{.Agda} is the underlying set of the code of `χ`{.Agda}, then the pair `pr ar p`{.Agda} is the underlying set of the key of `χ`{.Agda}.
 <!--zh-->
-**引理** (`key≡`{.Agda}) 若元数 `ar`{.Agda} 是公式 `χ`{.Agda} 的元数 `j`{.Agda} 的数码，且 `p`{.Agda} 是 `χ`{.Agda} 的码的底层集合，则对 `pr ar p`{.Agda} 是 `χ`{.Agda} 的键的底层集合。
+**引理** (`key≡`{.Agda}) 若元数 `ar`{.Agda} 是公式 `χ`{.Agda} 的元数 `j`{.Agda} 的数码，且 `p`{.Agda} 是 `χ`{.Agda} 的码的[底层]{.gloss}集合，则对 `pr ar p`{.Agda} 是 `χ`{.Agda} 的键的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`key≡`{.Agda}) 元数 `ar`{.Agda} が論理式 `χ`{.Agda} のアリティ `j`{.Agda} の数項であり、`p`{.Agda} が `χ`{.Agda} の符号の基礎となる集合なら、対 `pr ar p`{.Agda} は `χ`{.Agda} の鍵の基礎となる集合である。
 <!--/-->
@@ -121,7 +121,7 @@ module _ (B : S) where
 <!--en-->
 **Proof** The two equations `qa`{.Agda} and `qp`{.Agda} rewrite the pair into the pair of the numeral of `j`{.Agda} and the code of `χ`{.Agda}, by `numeralL-fst`{.Agda}. The equation `prʟ-fst`{.Agda} then identifies it with the underlying set of `keyʟ χ`{.Agda}.
 <!--zh-->
-**证明** 两条等式 `qa`{.Agda} 与 `qp`{.Agda} 把这个对改写为 `j`{.Agda} 的数码与 `χ`{.Agda} 的码的对，其中用到 `numeralL-fst`{.Agda}。再由 `prʟ-fst`{.Agda} 把它等同于 `keyʟ χ`{.Agda} 的底层集合。
+**证明** 两条等式 `qa`{.Agda} 与 `qp`{.Agda} 把这个对改写为 `j`{.Agda} 的数码与 `χ`{.Agda} 的码的对，其中用到 `numeralL-fst`{.Agda}。再由 `prʟ-fst`{.Agda} 把它等同于 `keyʟ χ`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 **証明** 二つの等式 `qa`{.Agda} と `qp`{.Agda} が対を、`numeralL-fst`{.Agda} を使って `j`{.Agda} の数項と `χ`{.Agda} の符号の対に書き換える。次に `prʟ-fst`{.Agda} がそれを `keyʟ χ`{.Agda} の基礎となる集合と同一視する。
 <!--/-->
@@ -136,7 +136,7 @@ module _ (B : S) where
 <!--en-->
 **Lemma** (`keyS≡`{.Agda}) The body of a quantifier has arity `suc j`{.Agda} when the quantifier has arity `j`{.Agda}. The same equation therefore holds with the successor numeral: if `ar`{.Agda} is the numeral of `j`{.Agda} and `p`{.Agda} is the underlying set of the code of a formula `χ`{.Agda} of arity `suc j`{.Agda}, then `pr (sucV ar) p`{.Agda} is the underlying set of the key of `χ`{.Agda}.
 <!--zh-->
-**引理** (`keyS≡`{.Agda}) 量词的元数为 `j`{.Agda} 时，它的主体元数为 `suc j`{.Agda}。因此同一个等式在后继数码下也成立：若 `ar`{.Agda} 是 `j`{.Agda} 的数码，`p`{.Agda} 是元数为 `suc j`{.Agda} 的公式 `χ`{.Agda} 的码的底层集合，则 `pr (sucV ar) p`{.Agda} 是 `χ`{.Agda} 的键的底层集合。
+**引理** (`keyS≡`{.Agda}) 量词的元数为 `j`{.Agda} 时，它的主体元数为 `suc j`{.Agda}。因此同一个等式在后继数码下也成立：若 `ar`{.Agda} 是 `j`{.Agda} 的数码，`p`{.Agda} 是元数为 `suc j`{.Agda} 的公式 `χ`{.Agda} 的码的[底层]{.gloss}集合，则 `pr (sucV ar) p`{.Agda} 是 `χ`{.Agda} 的键的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`keyS≡`{.Agda}) 量化子のアリティが `j`{.Agda} のとき、その本体のアリティは `suc j`{.Agda} である。したがって同じ等式が後者の数項についても成り立つ。`ar`{.Agda} が `j`{.Agda} の数項で、`p`{.Agda} がアリティ `suc j`{.Agda} の論理式 `χ`{.Agda} の符号の基礎となる集合なら、`pr (sucV ar) p`{.Agda} は `χ`{.Agda} の鍵の基礎となる集合である。
 <!--/-->

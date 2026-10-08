@@ -61,7 +61,7 @@ open ZFStructure 𝒮ʟ using ( S )
 <!--en-->
 Nothing below depends on which `W`{.Agda} is chosen, so the module `Alphabet`{.Agda} fixes an arbitrary `W : S`{.Agda}. Only its underlying set `W .fst`{.Agda} is used; the rest of an element of `S`{.Agda} is the proof that this set is constructible.
 <!--zh-->
-下面的内容都不依赖于具体选取哪个 `W`{.Agda}，所以模块 `Alphabet`{.Agda} 固定任意的 `W : S`{.Agda}。只用到它的底层集合 `W .fst`{.Agda}；`S`{.Agda} 的元素的其余部分，是这个集合可构造的证明。
+下面的内容都不依赖于具体选取哪个 `W`{.Agda}，所以模块 `Alphabet`{.Agda} 固定任意的 `W : S`{.Agda}。只用到它的[底层]{.gloss}集合 `W .fst`{.Agda}；`S`{.Agda} 的元素的其余部分，是这个集合可构造的证明。
 <!--ja-->
 以下のどれも `W`{.Agda} の選び方に依存しないので、モジュール `Alphabet`{.Agda} は任意の `W : S`{.Agda} を固定する。使うのはその基礎となる集合 `W .fst`{.Agda} だけであり、`S`{.Agda} の要素の残りの部分は、この集合が構成可能であることの証明である。
 <!--/-->
@@ -77,7 +77,7 @@ module Alphabet (W : S) where
 <!--en-->
 **Definition** (`Ab`{.Agda}) The alphabet is the canonical presentation `⟪ W .fst ⟫`{.Agda} of the underlying set of `W`{.Agda}. This is a type at the universe level `ℓ`{.Agda}, equivalent to the type of members of `W .fst`{.Agda}, so every member has exactly one name, and an element of `Ab`{.Agda} is a name, not yet a set.
 <!--zh-->
-**定义** (`Ab`{.Agda}) 字母表是 `W`{.Agda} 的底层集合的典范呈现 `⟪ W .fst ⟫`{.Agda}。它是宇宙等级 `ℓ`{.Agda} 上的类型，等价于 `W .fst`{.Agda} 的元素类型，所以每个元素恰有一个名字，而 `Ab`{.Agda} 的元素是名字，还不是集合。
+**定义** (`Ab`{.Agda}) 字母表是 `W`{.Agda} 的[底层]{.gloss}集合的典范呈现 `⟪ W .fst ⟫`{.Agda}。它是宇宙等级 `ℓ`{.Agda} 上的类型，等价于 `W .fst`{.Agda} 的元素类型，所以每个元素恰有一个名字，而 `Ab`{.Agda} 的元素是名字，还不是集合。
 <!--ja-->
 **定義** (`Ab`{.Agda}) アルファベットは `W`{.Agda} の基礎となる集合の正準な提示 `⟪ W .fst ⟫`{.Agda} である。これは宇宙レベル `ℓ`{.Agda} の型で、`W .fst`{.Agda} の要素の型と同値なので、各要素はちょうど一つの名前を持ち、`Ab`{.Agda} の元は名前であってまだ集合ではない。
 <!--/-->

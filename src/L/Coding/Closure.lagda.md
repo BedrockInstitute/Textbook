@@ -207,7 +207,7 @@ A satisfied frame is a function, and the first two lemmas apply it to a concrete
 <!--zh-->
 ## 读取框架
 
-被满足的框架是一个函数，前两条引理把它作用到一个具体的键上。形状的检验是模型中的满足关系，而使用者手中握有的是底层集合之间的等式，所以由形状读式的充分性把一个换成另一个。
+被满足的框架是一个函数，前两条引理把它作用到一个具体的键上。形状的检验是模型中的满足关系，而使用者手中握有的是[底层]{.gloss}集合之间的等式，所以由形状读式的充分性把一个换成另一个。
 
 **引理** (`binShape-out`{.Agda}) 设环境 `γ`{.Agda} 满足二元框架 `binShapeAt C k rel`{.Agda}，其中 `rel`{.Agda} 是任意关系，并设 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} 是 `S`{.Agda} 的元素。
 <!--ja-->
@@ -227,7 +227,7 @@ A satisfied frame is a function, and the first two lemmas apply it to a concrete
 <!--en-->
 If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key of arity `ar`{.Agda}, tag `k`{.Agda} and payload `a`{.Agda}, `b`{.Agda}, then the relation `rel`{.Agda} holds in the extended environment `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda}.
 <!--zh-->
-若 `c`{.Agda} 属于 `C`{.Agda} 处的集合，且它的底层集合是元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 与 `b`{.Agda} 的键，则关系 `rel`{.Agda} 在扩张后的环境 `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda} 中成立。
+若 `c`{.Agda} 属于 `C`{.Agda} 处的集合，且它的[底层]{.gloss}集合是元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 与 `b`{.Agda} 的键，则关系 `rel`{.Agda} 在扩张后的环境 `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda} 中成立。
 <!--ja-->
 `c`{.Agda} が `C`{.Agda} の集合に属し、その基礎となる集合がアリティ `ar`{.Agda}、タグ `k`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵であるなら、関係 `rel`{.Agda} は拡張された環境 `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda} で成り立つ。
 <!--/-->
@@ -241,7 +241,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key
 <!--en-->
 **Proof** Apply the satisfied frame `h`{.Agda} to `c`{.Agda}, its membership `c∈`{.Agda} and the components `ar`{.Agda}, `a`{.Agda}, `b`{.Agda}. What remains is the premise of the implication, that the shape reader holds in the extended environment. It is obtained by transporting the equation `shape`{.Agda} backwards along `arityTagPairAtL-adequate`{.Agda}, which identifies satisfaction of the shape reader with an equation between underlying sets.
 <!--zh-->
-**证明** 把被满足的框架 `h`{.Agda} 作用于 `c`{.Agda}、它的成员关系 `c∈`{.Agda} 以及分量 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda}。剩下的是蕴含的前提，即形状读式在扩张后的环境中成立。把等式 `shape`{.Agda} 沿 `arityTagPairAtL-adequate`{.Agda} 反向传输就得到它，该充分性定理把形状读式的满足关系等同于底层集合之间的等式。
+**证明** 把被满足的框架 `h`{.Agda} 作用于 `c`{.Agda}、它的成员关系 `c∈`{.Agda} 以及分量 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda}。剩下的是蕴含的前提，即形状读式在扩张后的环境中成立。把等式 `shape`{.Agda} 沿 `arityTagPairAtL-adequate`{.Agda} 反向传输就得到它，该充分性定理把形状读式的满足关系等同于[底层]{.gloss}集合之间的等式。
 <!--ja-->
 **証明** 充足されたフレーム `h`{.Agda} を `c`{.Agda}、その帰属 `c∈`{.Agda}、成分 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} に適用する。残るのは含意の前提、すなわち形の読解式が拡張された環境で成り立つことである。これは等式 `shape`{.Agda} を `arityTagPairAtL-adequate`{.Agda} に沿って逆向きに輸送して得られる。この妥当性定理は、形の読解式の充足を基礎となる集合の間の等式と同一視する。
 <!--/-->
@@ -392,7 +392,7 @@ A consumer reads a satisfied clause as plain membership data. Each of the four r
 <!--en-->
 If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agda}, tag `k`{.Agda} and payload `a`{.Agda}, `b`{.Agda}, then both subformula keys `pr ar a`{.Agda} and `pr ar b`{.Agda} belong to the set at `C`{.Agda}, as underlying sets.
 <!--zh-->
-若 `c`{.Agda} 属于 `C`{.Agda} 处的集合，且是元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 与 `b`{.Agda} 的键，则两个子公式的键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，作为底层集合，都属于 `C`{.Agda} 处的集合。
+若 `c`{.Agda} 属于 `C`{.Agda} 处的集合，且是元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 与 `b`{.Agda} 的键，则两个子公式的键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，作为[底层]{.gloss}集合，都属于 `C`{.Agda} 处的集合。
 <!--ja-->
 `c`{.Agda} が `C`{.Agda} の集合に属し、アリティ `ar`{.Agda}、タグ `k`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵であるなら、二つの部分式の鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} は、基礎となる集合として、どちらも `C`{.Agda} の集合に属する。
 <!--/-->
@@ -519,7 +519,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 <!--en-->
 For a witness `t`{.Agda}, its first certificate says, by `sucAtL-adequate`{.Agda}, that the underlying set of `t`{.Agda} is `sucV (ar .fst)`{.Agda}. Its second certificate, converted by `appAt-adequate`{.Agda}, places the pair of that underlying set with `a`{.Agda} in the set at `C`{.Agda}. Transporting the second along the first gives the goal.
 <!--zh-->
-对一个见证 `t`{.Agda}，它的第一个证书由 `sucAtL-adequate`{.Agda} 说明 `t`{.Agda} 的底层集合是 `sucV (ar .fst)`{.Agda}。它的第二个证书经 `appAt-adequate`{.Agda} 转换后，把该底层集合与 `a`{.Agda} 所成之对放进 `C`{.Agda} 处的集合。沿第一个证书传输第二个，就得到目标。
+对一个见证 `t`{.Agda}，它的第一个证书由 `sucAtL-adequate`{.Agda} 说明 `t`{.Agda} 的[底层]{.gloss}集合是 `sucV (ar .fst)`{.Agda}。它的第二个证书经 `appAt-adequate`{.Agda} 转换后，把该[底层]{.gloss}集合与 `a`{.Agda} 所成之对放进 `C`{.Agda} 处的集合。沿第一个证书传输第二个，就得到目标。
 <!--ja-->
 証拠 `t`{.Agda} について、その第一の証明書は `sucAtL-adequate`{.Agda} により、`t`{.Agda} の基礎となる集合が `sucV (ar .fst)`{.Agda} であることを述べる。第二の証明書は `appAt-adequate`{.Agda} で変換されて、その基礎となる集合と `a`{.Agda} の対を `C`{.Agda} の集合に入れる。第二を第一に沿って輸送するとゴールが得られる。
 <!--/-->
@@ -603,7 +603,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 <!--en-->
 For a witness `t`{.Agda}, `sucAtL-adequate`{.Agda} identifies its underlying set with `sucV (ar .fst)`{.Agda}, and `appAt-adequate`{.Agda} turns the second certificate into the membership of the pair of that set with `b`{.Agda}. The first transports the second to the goal.
 <!--zh-->
-对一个见证 `t`{.Agda}，`sucAtL-adequate`{.Agda} 把它的底层集合等同于 `sucV (ar .fst)`{.Agda}，`appAt-adequate`{.Agda} 则把第二个证书变成该集合与 `b`{.Agda} 所成之对的成员关系。用前者把后者传输到目标。
+对一个见证 `t`{.Agda}，`sucAtL-adequate`{.Agda} 把它的[底层]{.gloss}集合等同于 `sucV (ar .fst)`{.Agda}，`appAt-adequate`{.Agda} 则把第二个证书变成该集合与 `b`{.Agda} 所成之对的成员关系。用前者把后者传输到目标。
 <!--ja-->
 証拠 `t`{.Agda} について、`sucAtL-adequate`{.Agda} はその基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視し、`appAt-adequate`{.Agda} は第二の証明書を、その集合と `b`{.Agda} の対の帰属関係に変える。前者が後者をゴールへ輸送する。
 <!--/-->
@@ -987,7 +987,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 <!--en-->
 The first certificate says that this witness is the successor of the arity. It follows from `sucʟ-fst`{.Agda}, which identifies the underlying set of `sucʟ ar`{.Agda} with `sucV (ar .fst)`{.Agda}, through `sucAtL-adequate`{.Agda}.
 <!--zh-->
-第一个证书说这个见证是元数的后继。它由 `sucʟ-fst`{.Agda} 经 `sucAtL-adequate`{.Agda} 得到，`sucʟ-fst`{.Agda} 把 `sucʟ ar`{.Agda} 的底层集合等同于 `sucV (ar .fst)`{.Agda}。
+第一个证书说这个见证是元数的后继。它由 `sucʟ-fst`{.Agda} 经 `sucAtL-adequate`{.Agda} 得到，`sucʟ-fst`{.Agda} 把 `sucʟ ar`{.Agda} 的[底层]{.gloss}集合等同于 `sucV (ar .fst)`{.Agda}。
 <!--ja-->
 第一の証明書は、この証拠がアリティの後者であることを述べる。これは `sucʟ-fst`{.Agda} から `sucAtL-adequate`{.Agda} を通して得られる。`sucʟ-fst`{.Agda} は `sucʟ ar`{.Agda} の基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視する。
 <!--/-->

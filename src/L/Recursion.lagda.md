@@ -384,7 +384,7 @@ mereFunct graph x t = (u .fst , u .snd .fst)
 <!--en-->
 Write `Sat y`{.Agda} for the underlying proposition of the statement that the graph holds at `y ∷ x ∷ []`{.Agda}.
 <!--zh-->
-记 `Sat y`{.Agda} 为「图在 `y ∷ x ∷ []`{.Agda} 处成立」这一陈述的底层命题。
+记 `Sat y`{.Agda} 为「图在 `y ∷ x ∷ []`{.Agda} 处成立」这一陈述的[底层]{.gloss}命题。
 <!--ja-->
 `Sat y`{.Agda} を、グラフが `y ∷ x ∷ []`{.Agda} で成り立つという主張の基礎の命題とする。
 <!--/-->
@@ -555,7 +555,7 @@ Applying the value range to the recursion of a definition gives the set of all v
 <!--zh-->
 ## 可定义函数的像
 
-把值域构造作用于定义所对应的递归，就得到函数在其论域上的全部取值所成的集合。函数仍是元理论中的描述。替换所增加的是：这个值域作为整体是可构造集合。下面的模块固定一个定义 `D`{.Agda}，暴露它的字段，并把值域命名为 `table`{.Agda}。`Of`{.Agda} 中关于成员关系的引理没有在此重新导出；它们仍是底层递归的引理。
+把值域构造作用于定义所对应的递归，就得到函数在其论域上的全部取值所成的集合。函数仍是元理论中的描述。替换所增加的是：这个值域作为整体是可构造集合。下面的模块固定一个定义 `D`{.Agda}，暴露它的字段，并把值域命名为 `table`{.Agda}。`Of`{.Agda} 中关于成员关系的引理没有在此重新导出；它们仍是[底层]{.gloss}递归的引理。
 <!--ja-->
 ## 定義可能な関数の像
 

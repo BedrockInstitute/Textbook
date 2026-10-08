@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter defines the cumulative hierarchy as the higher inductive type `V♯`{.Agda}, which is closed under gluing along irrefutable propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter defines the [cumulative hierarchy]{.term-intro #cumulative-hierarchy} as the higher inductive type `V♯`{.Agda}, which is closed under gluing along irrefutable propositions and is therefore a sheaf, with a membership relation `_∈_`{.Agda} valued in null propositions. It equips the hierarchy with the structure `𝒮ᵥ`{.Agda} and proves extensionality, the well-foundedness of membership (`foundationV`{.Agda}), and recursion and induction along membership. With no assumption, the hierarchy is locally small: the bisimulation `_~_`{.Agda} gives every equality and every membership a small truth value (`locallySmall`{.Agda}, `∈-small`{.Agda}). Every set is merely presented as a `sett`{.Agda} (`presented`{.Agda}), and a set can be separated by any condition valued in the small truth values (`separate₀`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章把累积层级定义为高阶归纳类型 `V♯`{.Agda}。它在沿不可反驳命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章把[累积层级]{.term-intro #cumulative-hierarchy}定义为高阶归纳类型 `V♯`{.Agda}。它在沿不可反驳命题的粘合下封闭，因而是一个层，其成员关系 `_∈_`{.Agda} 取值于零化命题。本章为层级配备结构 `𝒮ᵥ`{.Agda}，并证明外延性、成员关系的良基性 `foundationV`{.Agda}，以及沿成员关系的递归与归纳。无需任何假设，层级是局部小的：互模拟 `_~_`{.Agda} 为每个等式与每个成员关系提供小真值 (`locallySmall`{.Agda}、`∈-small`{.Agda})。每个集合都单纯地呈现为一个 `sett`{.Agda} (`presented`{.Agda})，并且集合可以按任何取值于小真值的条件分离 (`separate₀`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は累積階層を高階帰納型 `V♯`{.Agda} として定義する。この型は反論不能な命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は[累積階層]{.term-intro #cumulative-hierarchy}を高階帰納型 `V♯`{.Agda} として定義する。この型は反論不能な命題に沿った貼り合わせで閉じており、したがって層であり、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。階層に構造 `𝒮ᵥ`{.Agda} を備え、外延性、帰属関係の整礎性 `foundationV`{.Agda}、帰属関係に沿った再帰と帰納を示す。仮定なしに階層は局所的に小さい。双模倣 `_~_`{.Agda} がすべての等式とすべての帰属関係に小さな真理値を与える (`locallySmall`{.Agda}、`∈-small`{.Agda})。すべての集合は単に `sett`{.Agda} として提示され (`presented`{.Agda})、集合は小さな真理値に値をとる任意の条件で分出できる (`separate₀`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -1547,7 +1547,7 @@ In the other direction the double negation is turned into the sheaf existential.
 
 Performance note: `∈-small`{.Agda} is sealed with `opaque`{.Agda} where it is defined. When it was transparent, its `elimProp`{.Agda} body was unfolded at every comparison of small memberships between projected members, and one consumer went from 0.4 s to 9.7 s.
 <!--zh-->
-**定理** (`∈-small`{.Agda}) 成员关系有一个小副本：对集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ v`{.Agda} 的底层命题等价于等级 `ℓ`{.Agda} 上的一个命题。具有小副本是命题 (`isPropHasSize`{.Agda})，所以 `elimProp`{.Agda} 可作用于 `v`{.Agda}。对呈现的集合，副本是 `∈sett≃`{.Agda} 中的双重否定；对粘合集合，它是对证明所取的、各部分小副本的全称量化，它们由 `equivΠCod`{.Agda} 等价。
+**定理** (`∈-small`{.Agda}) 成员关系有一个小副本：对集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ v`{.Agda} 的[底层]{.gloss}命题等价于等级 `ℓ`{.Agda} 上的一个命题。具有小副本是命题 (`isPropHasSize`{.Agda})，所以 `elimProp`{.Agda} 可作用于 `v`{.Agda}。对呈现的集合，副本是 `∈sett≃`{.Agda} 中的双重否定；对粘合集合，它是对证明所取的、各部分小副本的全称量化，它们由 `equivΠCod`{.Agda} 等价。
 
 性能说明：`∈-small`{.Agda} 在定义处用 `opaque`{.Agda} 封住。它透明时，它的 `elimProp`{.Agda} 定义体在每次比较投影元素之间的小成员关系时都被展开，一个使用者因此从 0.4 秒变为 9.7 秒。
 <!--ja-->

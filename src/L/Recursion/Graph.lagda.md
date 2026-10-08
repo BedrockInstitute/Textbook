@@ -134,7 +134,7 @@ Three auxiliary facts translate satisfaction in the three-variable context back 
 <!--en-->
 The second fact is the adequacy of the pair atom. By `prAtL-adequate`{.Agda}, satisfaction of the atom in the long environment is the proposition that the underlying set of `e`{.Agda} is the ordered pair `pr (p .fst) (z .fst)`{.Agda}. Applying `⟨_⟩♯`{.Agda} to this equality of truth values gives an equality of the underlying types.
 <!--zh-->
-第二个事实是对原子的充分性。由 `prAtL-adequate`{.Agda}，该原子在长环境中的满足关系，就是 `e`{.Agda} 的底层集合等于有序对 `pr (p .fst) (z .fst)`{.Agda} 这一命题。对这个真值之间的等式作用 `⟨_⟩♯`{.Agda}，便得到底层类型之间的等式。
+第二个事实是对原子的充分性。由 `prAtL-adequate`{.Agda}，该原子在长环境中的满足关系，就是 `e`{.Agda} 的[底层]{.gloss}集合等于有序对 `pr (p .fst) (z .fst)`{.Agda} 这一命题。对这个真值之间的等式作用 `⟨_⟩♯`{.Agda}，便得到底层类型之间的等式。
 <!--ja-->
 第二は対原子の妥当性である。`prAtL-adequate`{.Agda} により、長い環境でのこの原子の充足は、`e`{.Agda} の基礎集合が順序対 `pr (p .fst) (z .fst)`{.Agda} に等しいという命題である。この真理値の間の等式に `⟨_⟩♯`{.Agda} を適用すると、基礎型の間の等式が得られる。
 <!--/-->
@@ -329,7 +329,7 @@ Since any two proofs of `Mem x`{.Agda} are equal, the value does not depend on t
 <!--en-->
 The pair of an input with its value is a constructible set, built by the pairing `prʟ`{.Agda} of the model. By `prʟ-fst`{.Agda} its underlying set is the ambient ordered pair `pr (x .fst) ((fn x m) .fst)`{.Agda}.
 <!--zh-->
-输入与其取值所成的有序对是可构造集合，由模型的配对 `prʟ`{.Agda} 构造。由 `prʟ-fst`{.Agda}，它的底层集合就是外围的有序对 `pr (x .fst) ((fn x m) .fst)`{.Agda}。
+输入与其取值所成的有序对是可构造集合，由模型的配对 `prʟ`{.Agda} 构造。由 `prʟ-fst`{.Agda}，它的[底层]{.gloss}集合就是外围的有序对 `pr (x .fst) ((fn x m) .fst)`{.Agda}。
 <!--ja-->
 入力とその値の順序対は構成可能集合であり、モデルの対 `prʟ`{.Agda} で作る。`prʟ-fst`{.Agda} により、その基礎集合は周囲の順序対 `pr (x .fst) ((fn x m) .fst)`{.Agda} である。
 <!--/-->
@@ -354,7 +354,7 @@ The pair of an input with its value is a constructible set, built by the pairing
 <!--en-->
 **Proof** The hypothesis gives, by `Fo.out`{.Agda}, only a sheaf existential: a witness `z`{.Agda} with `p`{.Agda} equal to the pair of `x`{.Agda} and `z`{.Agda}, and `z`{.Agda} satisfying `graph`{.Agda} at `x`{.Agda}. To use it we eliminate with `rec♯`{.Agda}, which needs the target to be a null proposition. The target is an equality in `S`{.Agda}, a proposition because `S`{.Agda} is a set, and it is null because `S`{.Agda} is a sheaf: `sepSheaf`{.Agda} at `isSheafL`{.Agda} says that elements which agree under an irrefutable hypothesis are equal. Given the witness, `only`{.Agda} identifies `z`{.Agda} with `fn x m`{.Agda}, and `prʟ-fst`{.Agda} identifies the resulting pair with `pairOf x m`{.Agda}. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces the equality in `S`{.Agda} to the equality of underlying sets.
 <!--zh-->
-**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是层，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为底层集合的等式。
+**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是层，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为[底层]{.gloss}集合的等式。
 <!--ja-->
 **証明** `Fo.out`{.Agda} から得られる仮定は層化存在量化にすぎない。`p`{.Agda} が `x`{.Agda} と `z`{.Agda} の順序対に等しく、`z`{.Agda} が `x`{.Agda} で `graph`{.Agda} を満たすような証人 `z`{.Agda} である。これを使うために `rec♯`{.Agda} で除去する。これには目標が零化命題であることが要る。目標は `S`{.Agda} の等式で、`S`{.Agda} は集合なので命題であり、`S`{.Agda} が層なので零化的でもある。`isSheafL`{.Agda} における `sepSheaf`{.Agda} は、反論不能な仮定のもとで一致する元が等しいことを述べる。証人が与えられたら、`only`{.Agda} が `z`{.Agda} を `fn x m`{.Agda} と同一視し、`prʟ-fst`{.Agda} が得られた順序対を `pairOf x m`{.Agda} と同一視する。構成可能性は命題なので、`Σ≡Prop`{.Agda} が `S`{.Agda} の等式を基礎集合の等式に帰着させる。
 <!--/-->
@@ -375,7 +375,7 @@ The new recursion has the same domain and the pair formula as its value relation
 <!--zh-->
 ## 收集函数图
 
-新递归具有同一个论域，并以有序对公式作为取值关系。在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}：引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的底层集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
+新递归具有同一个论域，并以有序对公式作为取值关系。在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}：引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的[底层]{.gloss}集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
 <!--ja-->
 ## グラフを集める
 
@@ -553,7 +553,7 @@ The local definition `m`{.Agda} is the membership part: the membership `x ∈ do
 <!--en-->
 **Lemma** (`pair-out`{.Agda}) If the ambient pair of `x`{.Agda} and `y`{.Agda} lies in `F`{.Agda}, then `y`{.Agda} is the value at `x`{.Agda}: there is a proof that `x`{.Agda} lies in the domain, and `y`{.Agda} has the same underlying set as `fn x m`{.Agda}.
 <!--zh-->
-**引理** (`pair-out`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 的外围有序对属于 `F`{.Agda}，则 `y`{.Agda} 是 `x`{.Agda} 处的取值：存在 `x`{.Agda} 属于论域的证明，并且 `y`{.Agda} 与 `fn x m`{.Agda} 有相同的底层集合。
+**引理** (`pair-out`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 的外围有序对属于 `F`{.Agda}，则 `y`{.Agda} 是 `x`{.Agda} 处的取值：存在 `x`{.Agda} 属于论域的证明，并且 `y`{.Agda} 与 `fn x m`{.Agda} 有相同的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`pair-out`{.Agda}) `x`{.Agda} と `y`{.Agda} の周囲の順序対が `F`{.Agda} に属するなら、`y`{.Agda} は `x`{.Agda} での値である。`x`{.Agda} が論域に属することの証明が存在し、`y`{.Agda} は `fn x m`{.Agda} と同じ基礎集合をもつ。
 <!--/-->
@@ -618,7 +618,7 @@ The two facts that make `F`{.Agda} a function with the right domain are statemen
 <!--en-->
 **Proof** Take pairs `p`{.Agda} of `x`{.Agda} with `y`{.Agda} and `q`{.Agda} of `x`{.Agda} with `y'`{.Agda}. By `pair-out`{.Agda} each gives a membership proof and an equation of the output with the value at `x`{.Agda}. The two proofs may differ, but `fn-irr`{.Agda} identifies the two values, and chaining the three equations gives that `y`{.Agda} and `y'`{.Agda} have the same underlying set.
 <!--zh-->
-**证明** 取 `x`{.Agda} 与 `y`{.Agda} 的有序对 `p`{.Agda}，以及 `x`{.Agda} 与 `y'`{.Agda} 的有序对 `q`{.Agda}。由 `pair-out`{.Agda}，它们各给出一个成员关系证明和输出等于 `x`{.Agda} 处取值的等式。两个证明可以不同，但 `fn-irr`{.Agda} 把两个取值等同起来，把三个等式串联便得到 `y`{.Agda} 与 `y'`{.Agda} 有相同的底层集合。
+**证明** 取 `x`{.Agda} 与 `y`{.Agda} 的有序对 `p`{.Agda}，以及 `x`{.Agda} 与 `y'`{.Agda} 的有序对 `q`{.Agda}。由 `pair-out`{.Agda}，它们各给出一个成员关系证明和输出等于 `x`{.Agda} 处取值的等式。两个证明可以不同，但 `fn-irr`{.Agda} 把两个取值等同起来，把三个等式串联便得到 `y`{.Agda} 与 `y'`{.Agda} 有相同的[底层]{.gloss}集合。
 <!--ja-->
 **証明** `x`{.Agda} と `y`{.Agda} の対 `p`{.Agda}、および `x`{.Agda} と `y'`{.Agda} の対 `q`{.Agda} を取る。`pair-out`{.Agda} により、それぞれが所属の証明と、出力が `x`{.Agda} での値に等しいという等式を与える。二つの証明は異なってもよいが、`fn-irr`{.Agda} が二つの値を同一視し、三つの等式を連ねると、`y`{.Agda} と `y'`{.Agda} が同じ基礎集合をもつことが得られる。
 <!--/-->

@@ -700,7 +700,7 @@ extensionalL : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡
 <!--en-->
 **Proof** Equality in the restricted structure follows from equality of the underlying sets, by `↾-reflects`{.Agda}. For the underlying sets, `extensionalV`{.Agda} asks that the membership truth values agree for every set `v`{.Agda} of the hierarchy, not only for constructible ones. This is `vwise`{.Agda}.
 <!--zh-->
-**证明** 限制结构中的相等由底层集合的相等得出，这是 `↾-reflects`{.Agda}。对底层集合，`extensionalV`{.Agda} 要求对累积层级的每个集合 `v`{.Agda}，而不只是可构造的集合，成员关系的真值都一致。这就是 `vwise`{.Agda}。
+**证明** 限制结构中的相等由[底层]{.gloss}集合的相等得出，这是 `↾-reflects`{.Agda}。对[底层]{.gloss}集合，`extensionalV`{.Agda} 要求对累积层级的每个集合 `v`{.Agda}，而不只是可构造的集合，成员关系的真值都一致。这就是 `vwise`{.Agda}。
 <!--ja-->
 **証明** 制限された構造での等しさは、基礎にある集合の等しさから従う (`↾-reflects`{.Agda})。基礎にある集合について、`extensionalV`{.Agda} は、構成可能なものだけでなく、累積階層のすべての集合 `v`{.Agda} について帰属の真理値が一致することを求める。これが `vwise`{.Agda} である。
 <!--/-->
@@ -859,7 +859,7 @@ private
 <!--en-->
 **Proof** Let `f`{.Agda} be a family of realizers over an irrefutable proposition `P`{.Agda}. We glue the underlying sets of the realizers in the hierarchy, and then check that the glued set is constructible and realizes `Q`{.Agda}.
 <!--zh-->
-**证明** 设 `f`{.Agda} 是不可反驳命题 `P`{.Agda} 上的实现者族。我们在累积层级中粘合这些实现者的底层集合，然后验证粘合所得的集合是可构造的，并且实现 `Q`{.Agda}。
+**证明** 设 `f`{.Agda} 是不可反驳命题 `P`{.Agda} 上的实现者族。我们在累积层级中粘合这些实现者的[底层]{.gloss}集合，然后验证粘合所得的集合是可构造的，并且实现 `Q`{.Agda}。
 <!--ja-->
 **証明** `f`{.Agda} を反論不能な命題 `P`{.Agda} 上の実現者の族とする。累積階層の中で実現者の基礎にある集合を貼り合わせ、貼り合わせた集合が構成可能で `Q`{.Agda} を実現することを確かめる。
 <!--/-->
@@ -872,7 +872,7 @@ private
 <!--en-->
 The function `g`{.Agda} picks the underlying set of the realizer at each point of `P`{.Agda}. The hierarchy is a sheaf, so `glueSheaf`{.Agda} glues `g`{.Agda} into a set `v`{.Agda}.
 <!--zh-->
-函数 `g`{.Agda} 在 `P`{.Agda} 的每一点取出该点处实现者的底层集合。累积层级是层，所以 `glueSheaf`{.Agda} 把 `g`{.Agda} 粘合为集合 `v`{.Agda}。
+函数 `g`{.Agda} 在 `P`{.Agda} 的每一点取出该点处实现者的[底层]{.gloss}集合。累积层级是层，所以 `glueSheaf`{.Agda} 把 `g`{.Agda} 粘合为集合 `v`{.Agda}。
 <!--ja-->
 関数 `g`{.Agda} は `P`{.Agda} の各点で実現者の基礎にある集合を取り出す。累積階層は層なので、`glueSheaf`{.Agda} が `g`{.Agda} を集合 `v`{.Agda} に貼り合わせる。
 <!--/-->
@@ -1303,7 +1303,7 @@ module PairOf (a b : S) where
 <!--en-->
 **Proof** The realizer is the pair `pairElt`{.Agda} of the underlying sets. Its specification at each `z`{.Agda} is the equivalence of membership in a pair with the disjunction, given by `pair→`{.Agda} and `pair←`{.Agda}, which `hProp♯≡`{.Agda} turns into an equality of truth values.
 <!--zh-->
-**证明** 实现者是底层集合的配对 `pairElt`{.Agda}。它在每个 `z`{.Agda} 处的规格，是「属于配对」与析取的等价，由 `pair→`{.Agda} 与 `pair←`{.Agda} 给出，`hProp♯≡`{.Agda} 把它变成真值的相等。
+**证明** 实现者是[底层]{.gloss}集合的配对 `pairElt`{.Agda}。它在每个 `z`{.Agda} 处的规格，是「属于配对」与析取的等价，由 `pair→`{.Agda} 与 `pair←`{.Agda} 给出，`hProp♯≡`{.Agda} 把它变成真值的相等。
 <!--ja-->
 **証明** 実現者は基礎にある集合の対 `pairElt`{.Agda} である。各 `z`{.Agda} での仕様は、対への所属と論理和の同値であり、`pair→`{.Agda} と `pair←`{.Agda} で与えられ、`hProp♯≡`{.Agda} がそれを真理値の等式に変える。
 <!--/-->

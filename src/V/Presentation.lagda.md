@@ -116,7 +116,7 @@ isSheaf≃ e sY P d =
 <!--en-->
 **Lemma** (`isSheafMem`{.Agda}) The type of members of a set is a sheaf. Given an irrefutable `P`{.Agda} and a family of members over `⟨ P ⟩`{.Agda}, we must produce one member that agrees with each of them. The gluing constructor `glue`{.Agda} of `V♯`{.Agda} glues the underlying elements, and the result is again a member of `a`{.Agda}, because membership in `a`{.Agda} is a null proposition and holds as soon as it holds under every proof of the irrefutable hypothesis.
 <!--zh-->
-**引理** (`isSheafMem`{.Agda}) 集合的元素类型是层。给定不可反驳的 `P`{.Agda} 与 `⟨ P ⟩`{.Agda} 上的一族元素，我们必须产生一个与每个元素相合的元素。`V♯`{.Agda} 的粘合构造子 `glue`{.Agda} 粘合底层的元素，而结果仍是 `a`{.Agda} 的元素，因为 `a`{.Agda} 的成员关系命题是零化命题，只要在不可反驳的假设的每个证明之下成立就成立。
+**引理** (`isSheafMem`{.Agda}) 集合的元素类型是层。给定不可反驳的 `P`{.Agda} 与 `⟨ P ⟩`{.Agda} 上的一族元素，我们必须产生一个与每个元素相合的元素。`V♯`{.Agda} 的粘合构造子 `glue`{.Agda} 粘合[底层]{.gloss}的元素，而结果仍是 `a`{.Agda} 的元素，因为 `a`{.Agda} 的成员关系命题是零化命题，只要在不可反驳的假设的每个证明之下成立就成立。
 <!--ja-->
 **補題** (`isSheafMem`{.Agda}) 集合の要素の型は層である。反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の要素の族が与えられたとき、それぞれに一致する一つの要素を作らなければならない。`V♯`{.Agda} の貼り合わせの構成子 `glue`{.Agda} が基礎となる元を貼り合わせ、結果は再び `a`{.Agda} の要素である。`a`{.Agda} への帰属は零化命題であり、反論不能な仮定の各証明のもとで成り立てば成り立つからである。
 <!--/-->
@@ -388,7 +388,7 @@ We abbreviate the presented set by `v`{.Agda}.
 <!--en-->
 **Proof** Membership is a proposition, so by `Σ≡Prop`{.Agda} it suffices to equate the underlying elements. That goal is a path in `V♯`{.Agda}, a null proposition by `nullPath`{.Agda}, so `rec♯`{.Agda} lets us use the membership of `w`{.Agda} in the form of an actual index.
 <!--zh-->
-**证明** 成员关系命题是命题，所以由 `Σ≡Prop`{.Agda}，只需等同底层的元素。这个目标是 `V♯`{.Agda} 中的路径，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 允许我们以一个实际指标的形式使用 `w`{.Agda} 的成员关系。
+**证明** 成员关系命题是命题，所以由 `Σ≡Prop`{.Agda}，只需等同[底层]{.gloss}的元素。这个目标是 `V♯`{.Agda} 中的路径，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 允许我们以一个实际指标的形式使用 `w`{.Agda} 的成员关系。
 <!--ja-->
 **証明** 帰属は命題なので、`Σ≡Prop`{.Agda} により基礎となる元を等しくすれば足りる。この目標は `V♯`{.Agda} の経路であり、`nullPath`{.Agda} によって零化命題なので、`rec♯`{.Agda} により `w`{.Agda} の帰属を実際の添字の形で使える。
 <!--/-->
@@ -557,7 +557,7 @@ small = elimProp (λ v → isPropIsEssSmall (Mem v)) (λ X ix _ → settSmall X 
 <!--en-->
 **Definition** (`_∈ₛ_`{.Agda}) Membership itself is small with no assumption: `∈-small a b`{.Agda} is a small copy of the underlying proposition of `a ∈ b`{.Agda}. We write `a ∈ₛ b`{.Agda} for the small proposition, the first component of `∈-small a b`{.Agda}.
 <!--zh-->
-**定义** (`_∈ₛ_`{.Agda}) 成员关系本身无需假设就是小的：`∈-small a b`{.Agda} 是 `a ∈ b`{.Agda} 的底层命题的一个小副本。我们把这个小命题，即 `∈-small a b`{.Agda} 的第一分量，记作 `a ∈ₛ b`{.Agda}。
+**定义** (`_∈ₛ_`{.Agda}) 成员关系本身无需假设就是小的：`∈-small a b`{.Agda} 是 `a ∈ b`{.Agda} 的[底层]{.gloss}命题的一个小副本。我们把这个小命题，即 `∈-small a b`{.Agda} 的第一分量，记作 `a ∈ₛ b`{.Agda}。
 <!--ja-->
 **定義** (`_∈ₛ_`{.Agda}) 帰属そのものは仮定なしに小さい。`∈-small a b`{.Agda} は `a ∈ b`{.Agda} の基礎となる命題の小さな複製である。この小さな命題、すなわち `∈-small a b`{.Agda} の第一成分を `a ∈ₛ b`{.Agda} と書く。
 <!--/-->

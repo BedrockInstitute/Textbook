@@ -16,7 +16,7 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different stages are ordered by their birth stages, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different stages are ordered by their [birth stages]{.term-intro #birth-stage}, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 
 A constructible set is a definable subset of some earlier stage, and the stage over which it is first definable is its birth stage. Two sets with different birth stages are easy to compare: the earlier birth comes first. Two sets born over the same stage `δ`{.Agda} are subsets of `Lset δ`{.Agda} defined by formulas, and the preceding chapter compares them by their least names, once `Lset δ`{.Agda} carries a well-order. So the order on a stage uses the orders on the stages below it, and it is defined by recursion along membership. Recursion along membership produces values only in sheaves that are h-sets, which forces a particular form for an order. The chapter answers three questions:
 
@@ -24,7 +24,7 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - How does a well-order of one stage induce an order on the sets born over it?
 - How do the orders of all smaller stages assemble into the order of a stage?
 <!--zh-->
-对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：诞生层不同的集合按诞生层排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+对每个序数，本章在相应可构造层的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前层之上的最小名字排序。成员关系归纳同时给出各层的序。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 
 可构造集合是某个更早的层的可定义子集，它首次可定义所在的层就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一层 `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个层上的序要用到它之下各层上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的层中取值，这就决定了序必须采取的形式。本章回答三个问题：
 
@@ -32,7 +32,7 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - 一个层上的良序如何诱导在它之上诞生的集合的序？
 - 所有更小层上的序如何装配成一个层的序？
 <!--ja-->
-本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。誕生段階が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。[誕生段階]{.term-intro #birth-stage}が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 
 構成可能集合は、ある早い段階の定義可能部分集合であり、それが最初に定義可能になる段階が誕生段階である。誕生段階が異なる二つの集合は比較しやすい。誕生が早いほうが前に来る。同じ段階 `δ`{.Agda} の上で誕生した二つの集合は、論理式で定義された `Lset δ`{.Agda} の部分集合であり、`Lset δ`{.Agda} が整列順序をもつなら、前の章がそれらを最小の名前によって比較する。したがって一つの段階の上の順序は、その下の段階の上の順序を用い、帰属に沿った再帰で定義される。帰属に沿った再帰は、h-集合である層にしか値をとれないので、順序のとるべき形が定まる。本章は三つの問いに答える。
 
@@ -457,7 +457,7 @@ Orders have to be carried between three carriers: the canonical presentation `�
 <!--en-->
 **Definition** (`Mem`{.Agda}) A member of `A`{.Agda} is a set together with a proof that it belongs to `A`{.Agda}. The certificate is a proposition, since membership is a null proposition, so two members with the same underlying set are equal. We use this repeatedly, through `Σ≡Prop`{.Agda}.
 <!--zh-->
-**定义** (`Mem`{.Agda}) `A`{.Agda} 的元素是一个集合，连同它属于 `A`{.Agda} 的证明。证明是命题，因为成员关系是零化命题，所以底层集合相同的两个元素相等。我们反复借助 `Σ≡Prop`{.Agda} 使用这一点。
+**定义** (`Mem`{.Agda}) `A`{.Agda} 的元素是一个集合，连同它属于 `A`{.Agda} 的证明。证明是命题，因为成员关系是零化命题，所以[底层]{.gloss}集合相同的两个元素相等。我们反复借助 `Σ≡Prop`{.Agda} 使用这一点。
 <!--ja-->
 **定義** (`Mem`{.Agda}) `A`{.Agda} の要素とは、集合と、それが `A`{.Agda} に属することの証明の組である。帰属は零化命題なので証明は命題であり、基礎となる集合が同じ二つの要素は等しい。これを `Σ≡Prop`{.Agda} を通して繰り返し用いる。
 <!--/-->
@@ -661,7 +661,7 @@ The map from presentation indices to certified members.
 <!--en-->
 The map is injective. Equal certified members have equal underlying sets, and the embedding `⟪ A ⟫↪`{.Agda} is injective (`↪-inj`{.Agda}), so the indices are equal.
 <!--zh-->
-这个映射是单射。相等的带证明元素有相等的底层集合，而嵌入 `⟪ A ⟫↪`{.Agda} 是单射 (`↪-inj`{.Agda})，所以索引相等。
+这个映射是单射。相等的带证明元素有相等的[底层]{.gloss}集合，而嵌入 `⟪ A ⟫↪`{.Agda} 是单射 (`↪-inj`{.Agda})，所以索引相等。
 <!--ja-->
 この写像は単射である。等しい証明つきの要素は基礎となる集合が等しく、埋め込み `⟪ A ⟫↪`{.Agda} は単射 (`↪-inj`{.Agda}) なので、添字も等しい。
 <!--/-->
@@ -819,7 +819,7 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 <!--en-->
 **Lemma** (`sameNew`{.Agda}) If two members have the same least name, they are equal. The underlying sets are the denotation of that name, so they agree, and the certificates are propositions. Thus assigning to a member its least name is injective, although a set can have many names.
 <!--zh-->
-**引理** (`sameNew`{.Agda}) 若两个元素有相同的最小名字，则二者相等。它们的底层集合都是该名字的指称，因而一致，而证明是命题。于是给元素指派它的最小名字是单射，尽管一个集合可以有许多名字。
+**引理** (`sameNew`{.Agda}) 若两个元素有相同的最小名字，则二者相等。它们的[底层]{.gloss}集合都是该名字的指称，因而一致，而证明是命题。于是给元素指派它的最小名字是单射，尽管一个集合可以有许多名字。
 <!--ja-->
 **補題** (`sameNew`{.Agda}) 二つの要素が同じ最小の名前をもつなら、両者は等しい。基礎となる集合はどちらもその名前の指すものなので一致し、証明は命題である。したがって要素に最小の名前を割り当てる対応は単射であるが、一つの集合は多くの名前をもちうる。
 <!--/-->
@@ -1294,7 +1294,7 @@ We write `a ≺ b`{.Agda} for the type underlying `famRel a b`{.Agda}. It is pri
 <!--en-->
 **Lemma** (`packBirth`{.Agda}) Two members of the index ordinal `γ`{.Agda} with the same underlying ordinal are equal, because membership in `γ`{.Agda} is a proposition.
 <!--zh-->
-**引理** (`packBirth`{.Agda}) 索引序数 `γ`{.Agda} 的两个元素，若底层序数相同，则相等，因为属于 `γ`{.Agda} 是命题。
+**引理** (`packBirth`{.Agda}) 索引序数 `γ`{.Agda} 的两个元素，若[底层]{.gloss}序数相同，则相等，因为属于 `γ`{.Agda} 是命题。
 <!--ja-->
 **補題** (`packBirth`{.Agda}) 添字の順序数 `γ`{.Agda} の二つの要素は、基礎となる順序数が同じなら等しい。`γ`{.Agda} への帰属が命題だからである。
 <!--/-->
@@ -1522,7 +1522,7 @@ The verdict of the local trichotomy compares the certified members `(a .fst , ha
 <!--en-->
 If the first is below the second locally, the left alternative holds with the second summand of `Before`{.Agda}, using `sym e`{.Agda} for the orientation. If the certified members are equal, their underlying sets are equal, and since membership in `Lset γ`{.Agda} is a proposition the members `a`{.Agda} and `b`{.Agda} are equal. If the second is below the first, the right alternative holds, with the packaged birth index realigned by `packBirth`{.Agda}.
 <!--zh-->
-若局部地第一个在第二个之下，则左边的可能性成立，用 `Before`{.Agda} 的第二个加项，朝向由 `sym e`{.Agda} 给出。若带证明的元素相等，则它们的底层集合相等，又因为属于 `Lset γ`{.Agda} 是命题，元素 `a`{.Agda} 与 `b`{.Agda} 相等。若第二个在第一个之下，则右边的可能性成立，包装后的诞生层索引由 `packBirth`{.Agda} 重新对齐。
+若局部地第一个在第二个之下，则左边的可能性成立，用 `Before`{.Agda} 的第二个加项，朝向由 `sym e`{.Agda} 给出。若带证明的元素相等，则它们的[底层]{.gloss}集合相等，又因为属于 `Lset γ`{.Agda} 是命题，元素 `a`{.Agda} 与 `b`{.Agda} 相等。若第二个在第一个之下，则右边的可能性成立，包装后的诞生层索引由 `packBirth`{.Agda} 重新对齐。
 <!--ja-->
 局所的に第一が第二の下にあれば、`Before`{.Agda} の第二の直和成分を用いて左の可能性が成り立ち、向きは `sym e`{.Agda} で与えられる。証明つきの要素が等しければ基礎となる集合が等しく、`Lset γ`{.Agda} への帰属は命題なので、要素 `a`{.Agda} と `b`{.Agda} は等しい。第二が第一の下にあれば右の可能性が成り立ち、包まれた誕生段階の添字は `packBirth`{.Agda} で整合させ直す。
 <!--/-->
@@ -1644,7 +1644,7 @@ The sheafified accessibility `WS`{.Agda} of the local order at `d`{.Agda}.
 <!--en-->
 The inner motive `Z u`{.Agda} says that every member `c`{.Agda} born at `d`{.Agda} whose underlying set is the set of `u`{.Agda} is accessible for the main relation.
 <!--zh-->
-内层动机 `Z u`{.Agda} 说：在 `d`{.Agda} 处诞生、底层集合就是 `u`{.Agda} 的集合的每个元素 `c`{.Agda}，对主关系都可及。
+内层动机 `Z u`{.Agda} 说：在 `d`{.Agda} 处诞生、[底层]{.gloss}集合就是 `u`{.Agda} 的集合的每个元素 `c`{.Agda}，对主关系都可及。
 <!--ja-->
 内側の動機 `Z u`{.Agda} は、`d`{.Agda} で誕生し、基礎となる集合が `u`{.Agda} の集合であるすべての要素 `c`{.Agda} が、主関係について到達可能であることを述べる。
 <!--/-->
@@ -1671,7 +1671,7 @@ The inner motive is null, by `WF.nullAcc♯`{.Agda}.
 <!--en-->
 At the inner induction step we are given a new member `u`{.Agda} with the hypothesis `ihu`{.Agda} for the members below it in the local order, and a member `c`{.Agda} of `Lset γ`{.Agda} born at `d`{.Agda} whose underlying set is that of `u`{.Agda}. To prove `c`{.Agda} accessible for the main relation, consider any predecessor `c'`{.Agda}. The helper `go`{.Agda} uses the definition of `Before`{.Agda} to see which of the two descent resources applies.
 <!--zh-->
-在内层归纳步骤中，给定一个新元素 `u`{.Agda} 及关于它在局部序中的前驱的假设 `ihu`{.Agda}，以及 `Lset γ`{.Agda} 中在 `d`{.Agda} 处诞生、底层集合就是 `u`{.Agda} 的集合的元素 `c`{.Agda}。要证明 `c`{.Agda} 对主关系可及，考虑它的任意前驱 `c'`{.Agda}。辅助函数 `go`{.Agda} 利用 `Before`{.Agda} 的定义判断两种下降资源中哪一种适用。
+在内层归纳步骤中，给定一个新元素 `u`{.Agda} 及关于它在局部序中的前驱的假设 `ihu`{.Agda}，以及 `Lset γ`{.Agda} 中在 `d`{.Agda} 处诞生、[底层]{.gloss}集合就是 `u`{.Agda} 的集合的元素 `c`{.Agda}。要证明 `c`{.Agda} 对主关系可及，考虑它的任意前驱 `c'`{.Agda}。辅助函数 `go`{.Agda} 利用 `Before`{.Agda} 的定义判断两种下降资源中哪一种适用。
 <!--ja-->
 内側の帰納段階では、新しい要素 `u`{.Agda} と、局所的な順序でその下にある要素についての仮定 `ihu`{.Agda}、および `Lset γ`{.Agda} の要素で `d`{.Agda} で誕生し基礎となる集合が `u`{.Agda} のものである `c`{.Agda} が与えられる。`c`{.Agda} が主関係について到達可能であることを示すために、任意の前者 `c'`{.Agda} を考える。補助関数 `go`{.Agda} は `Before`{.Agda} の定義を用いて、二つの下降の資源のどちらが使えるかを調べる。
 <!--/-->
@@ -1751,7 +1751,7 @@ The first component of the transported witness certifies that `c'`{.Agda} lies i
 <!--en-->
 Reading the transported witness at the aligned certificates gives a comparison from `c'`{.Agda} to `c`{.Agda}. The assumed equality of the underlying sets of `c`{.Agda} and `u`{.Agda} changes the right endpoint to `u`{.Agda}, so the result is a local predecessor of `u`{.Agda}, as the induction hypothesis requires.
 <!--zh-->
-在对齐的证明处读出被传输的见证，得到从 `c'`{.Agda} 到 `c`{.Agda} 的比较。已假设的 `c`{.Agda} 与 `u`{.Agda} 底层集合的相等把右端点换成 `u`{.Agda}，于是结果是 `u`{.Agda} 的一个局部前驱，正如归纳假设所要求。
+在对齐的证明处读出被传输的见证，得到从 `c'`{.Agda} 到 `c`{.Agda} 的比较。已假设的 `c`{.Agda} 与 `u`{.Agda} [底层]{.gloss}集合的相等把右端点换成 `u`{.Agda}，于是结果是 `u`{.Agda} 的一个局部前驱，正如归纳假设所要求。
 <!--ja-->
 輸送された証人を整合させた証明で読み出すと、`c'`{.Agda} から `c`{.Agda} への比較が得られる。仮定した `c`{.Agda} と `u`{.Agda} の基礎となる集合の等式が右端を `u`{.Agda} に変えるので、結果は帰納法の仮定が求めるとおり `u`{.Agda} の局所的な前者である。
 <!--/-->

@@ -345,7 +345,7 @@ A satisfied `shapedAt`{.Agda} is a statement about nested formulas. What the con
 <!--zh-->
 ## 读取良构的成员
 
-满足的 `shapedAt`{.Agda} 是关于嵌套公式的陈述，使用者想要的却是数据。对键 `c`{.Agda}，我们把每个框架的数据收集在一个见证类型中。二元见证给出元数 `N`{.Agda}、两个部分 `a`{.Agda} 与 `b`{.Agda}、底层集合的等式 `c .fst ≡ pr (N .fst) (pr (# k) (pr (a .fst) (b .fst)))`{.Agda}，以及关系在 `b ∷ a ∷ N ∷ c ∷ γ`{.Agda} 处的成立。
+满足的 `shapedAt`{.Agda} 是关于嵌套公式的陈述，使用者想要的却是数据。对键 `c`{.Agda}，我们把每个框架的数据收集在一个见证类型中。二元见证给出元数 `N`{.Agda}、两个部分 `a`{.Agda} 与 `b`{.Agda}、[底层]{.gloss}集合的等式 `c .fst ≡ pr (N .fst) (pr (# k) (pr (a .fst) (b .fst)))`{.Agda}，以及关系在 `b ∷ a ∷ N ∷ c ∷ γ`{.Agda} 处的成立。
 
 **定义** (`BinWit`{.Agda}) 类型 `BinWit k rel γ c`{.Agda} 是对标签 `k`{.Agda} 和关系 `rel`{.Agda} 的这类数据所成的类型。
 <!--ja-->
@@ -393,7 +393,7 @@ binForm-out : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
 <!--en-->
 **Proof** The frame is three nested sheaf existentials, for `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}. The function `bind♯`{.Agda} opens the first two and `map♯`{.Agda} the last, so that the result stays under the sheaf existential. The shape test is turned into the equation of underlying sets by `arityTagPairAtL-adequate`{.Agda}, and the relation is passed on unchanged.
 <!--zh-->
-**证明** 框架是三层嵌套的层化存在量化，依次针对 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两层，`map♯`{.Agda} 打开最后一层，使结果仍在层化存在量化之下。形状检验由 `arityTagPairAtL-adequate`{.Agda} 化为底层集合的等式，关系则原样传下。
+**证明** 框架是三重嵌套的层化存在量化，依次针对 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两重，`map♯`{.Agda} 打开最后一重，使结果仍在层化存在量化之下。形状检验由 `arityTagPairAtL-adequate`{.Agda} 化为[底层]{.gloss}集合的等式，关系则原样传下。
 <!--ja-->
 **証明** 枠は `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} についての三重の入れ子の層化存在量化である。関数 `bind♯`{.Agda} が最初の二つを、`map♯`{.Agda} が最後の一つを開くので、結果は層化存在量化の下にとどまる。形の検査は `arityTagPairAtL-adequate`{.Agda} によって基礎となる集合の等式に直され、関係はそのまま渡される。
 <!--/-->
@@ -410,7 +410,7 @@ binForm-out k rel γ c h = bind♯ h (λ hN → bind♯ (hN .snd) (λ ha → map
 <!--en-->
 **Lemma** (`unForm-out`{.Agda}) The same holds for the unary frame, with two nested sheaf existentials and `arityTagAtL-adequate`{.Agda}.
 <!--zh-->
-**引理** (`unForm-out`{.Agda}) 一元框架同样成立，打开两层嵌套的层化存在量化，并用 `arityTagAtL-adequate`{.Agda}。
+**引理** (`unForm-out`{.Agda}) 一元框架同样成立，打开双重嵌套的层化存在量化，并用 `arityTagAtL-adequate`{.Agda}。
 <!--ja-->
 **補題** (`unForm-out`{.Agda}) 一項の枠についても同じことが成り立つ。二重の入れ子の層化存在量化を開き、`arityTagAtL-adequate`{.Agda} を用いる。
 <!--/-->
@@ -423,7 +423,7 @@ unForm-out : ∀ {n} (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n) (c : S)
 <!--en-->
 **Proof** The frame is a sheaf existential for `ar`{.Agda}, then one for `a`{.Agda}. We open the first with `bind♯`{.Agda} and the second with `map♯`{.Agda}, rewriting the shape test into an equation.
 <!--zh-->
-**证明** 框架先是关于 `ar`{.Agda} 的层化存在量化，再是关于 `a`{.Agda} 的。我们用 `bind♯`{.Agda} 打开第一层，用 `map♯`{.Agda} 打开第二层，并把形状检验改写为等式。
+**证明** 框架先是关于 `ar`{.Agda} 的层化存在量化，再是关于 `a`{.Agda} 的。我们用 `bind♯`{.Agda} 打开第一重，用 `map♯`{.Agda} 打开第二重，并把形状检验改写为等式。
 <!--ja-->
 **証明** 枠は `ar`{.Agda} についての層化存在量化と、その次の `a`{.Agda} についてのものである。最初を `bind♯`{.Agda} で、次を `map♯`{.Agda} で開き、形の検査を等式に書き直す。
 <!--/-->
@@ -577,7 +577,7 @@ binForm-in : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
 <!--en-->
 **Proof** Introduce the three sheaf existentials with `∣_∣♯`{.Agda} at the witness components `N`{.Agda}, `a`{.Agda} and `b`{.Agda}. The shape test is obtained by transporting the equation `e`{.Agda} along the inverse of `arityTagPairAtL-adequate`{.Agda}, and the relation is `hr`{.Agda}.
 <!--zh-->
-**证明** 在见证的分量 `N`{.Agda}、`a`{.Agda} 和 `b`{.Agda} 处，用 `∣_∣♯`{.Agda} 引入三层层化存在量化。形状检验由等式 `e`{.Agda} 沿 `arityTagPairAtL-adequate`{.Agda} 的逆传输得到，关系就是 `hr`{.Agda}。
+**证明** 在见证的分量 `N`{.Agda}、`a`{.Agda} 和 `b`{.Agda} 处，用 `∣_∣♯`{.Agda} 引入三重层化存在量化。形状检验由等式 `e`{.Agda} 沿 `arityTagPairAtL-adequate`{.Agda} 的逆传输得到，关系就是 `hr`{.Agda}。
 <!--ja-->
 **証明** 証人の成分 `N`{.Agda}、`a`{.Agda}、`b`{.Agda} で、`∣_∣♯`{.Agda} により三つの層化存在量化を導入する。形の検査は、等式 `e`{.Agda} を `arityTagPairAtL-adequate`{.Agda} の逆に沿って輸送して得られ、関係は `hr`{.Agda} である。
 <!--/-->
@@ -592,7 +592,7 @@ binForm-in k rel γ c (N , (a , (b , (e , hr)))) =
 <!--en-->
 **Lemma** (`unForm-in`{.Agda}) Likewise a unary witness gives the satisfaction of the unary frame, with two sheaf existentials and `arityTagAtL-adequate`{.Agda}.
 <!--zh-->
-**引理** (`unForm-in`{.Agda}) 同样，一元见证给出一元框架的满足关系，用两层层化存在量化和 `arityTagAtL-adequate`{.Agda}。
+**引理** (`unForm-in`{.Agda}) 同样，一元见证给出一元框架的满足关系，用双重层化存在量化和 `arityTagAtL-adequate`{.Agda}。
 <!--ja-->
 **補題** (`unForm-in`{.Agda}) 同様に、一項の証人から一項の枠の充足関係が得られる。二つの層化存在量化と `arityTagAtL-adequate`{.Agda} を用いる。
 <!--/-->
@@ -966,13 +966,13 @@ The two halves now meet. Shapedness says which of the ten shapes a member has an
 
 The module `Peel`{.Agda} takes a set at position `C`{.Agda}, a carrier at `A`{.Agda}, an environment `γ`{.Agda}, and the two hypotheses `hcl`{.Agda}, that `C`{.Agda} is closed, and `hsh`{.Agda}, that it is shaped. The name `D`{.Agda} is the underlying set of `C`{.Agda}.
 <!--zh-->
-## 剥掉一层
+## 剥掉一重
 
 两半现在会合。良构性说明成员具有十种形状中的哪一种，并交回它的各部分。封闭性说明公式部分的键也是成员，且处于标签所要求的元数。单靠哪一半都不能给出递归的一步，合起来却恰好给出一步。良构性产生的等式就是封闭性所消耗的那个，因为两者都是对着同一种对带元数的标签对的读法写出的。
 
-模块 `Peel`{.Agda} 取位置 `C`{.Agda} 处的集合、位置 `A`{.Agda} 处的载体、环境 `γ`{.Agda}，以及两个假设：`hcl`{.Agda}，即 `C`{.Agda} 是封闭的；`hsh`{.Agda}，即它是良构的。名字 `D`{.Agda} 是 `C`{.Agda} 的底层集合。
+模块 `Peel`{.Agda} 取位置 `C`{.Agda} 处的集合、位置 `A`{.Agda} 处的载体、环境 `γ`{.Agda}，以及两个假设：`hcl`{.Agda}，即 `C`{.Agda} 是封闭的；`hsh`{.Agda}，即它是良构的。名字 `D`{.Agda} 是 `C`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
-## 一層だけ剥がす
+## 一段だけ剥がす
 
 二つの半分がここで出会う。整形式性は、要素が十種類の形のどれをもつかを述べ、その部分を返す。閉性は、論理式の部分の鍵もタグが求めるアリティで要素になることを述べる。どちらの半分も単独では再帰の一歩を与えないが、合わせるとちょうど一歩を与える。整形式性が生む等式は閉性が消費するものそのものである。両者とも、アリティ付きタグの対の同じ読み方に対して書かれたからである。
 
@@ -1404,7 +1404,7 @@ The binary connectives, at tags 2, 3 and 4, have formula codes as parts and no r
 <!--en-->
 Falsity, at tag 5, has the numeral zero as its payload. The witness is `nn 0`{.Agda} with the equation `numeralL-fst 0`{.Agda}, reversed, to show that its underlying set is the numeral.
 <!--zh-->
-`⊥̇`{.Agda} 的标签是 5，载荷是数码零。见证是 `nn 0`{.Agda} 配上反转后的等式 `numeralL-fst 0`{.Agda}，以表明它的底层集合就是那个数码。
+`⊥̇`{.Agda} 的标签是 5，载荷是数码零。见证是 `nn 0`{.Agda} 配上反转后的等式 `numeralL-fst 0`{.Agda}，以表明它的[底层]{.gloss}集合就是那个数码。
 <!--ja-->
 `⊥̇`{.Agda} はタグ 5 で、ペイロードは数項の零である。証人は `nn 0`{.Agda} と、反転した等式 `numeralL-fst 0`{.Agda} であり、後者はその基礎となる集合がその数項であることを示す。
 <!--/-->

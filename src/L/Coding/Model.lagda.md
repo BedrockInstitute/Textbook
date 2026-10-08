@@ -56,9 +56,9 @@ An element of the constructible universe is not a bare set. It is a set of the h
 
 The chapter builds this dictionary in two parts. The first part reads formulas of the model outward: pairs, graphs, single-valuedness, domains and environments. The second part builds things inside the model whose projections are the ambient sets: pairs and codes. Truth values are null propositions in `Ω♯ ℓ`{.Agda}. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, `x ∈ᵗ y`{.Agda} is the underlying type of the membership of the hierarchy, and the module `Connectives`{.Agda} provides the sheaf existential `∃̃[ y ∶ S ] P y`{.Agda} that some adequacy statements need.
 <!--zh-->
-## 元素及其底层集合
+## 元素及其[底层]{.gloss}集合
 
-可构造宇宙的元素不是裸的集合，而是层级中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于底层集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
+可构造宇宙的元素不是裸的集合，而是层级中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于[底层]{.gloss}集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
 
 本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是层级成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
 <!--ja-->
@@ -239,7 +239,7 @@ private
 <!--en-->
 **Lemma** (`appTerm-adequate`{.Agda}) Satisfaction of `appTerm F x y`{.Agda} equals the membership of the Kuratowski pair of the projected entries at `x`{.Agda} and `y`{.Agda} in the underlying set of `⟦ F ⟧ γ`{.Agda}.
 <!--zh-->
-**引理** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `⟦ F ⟧ γ`{.Agda} 的底层集合。
+**引理** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `⟦ F ⟧ γ`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} の充足は、`x`{.Agda}、`y`{.Agda} の要素の射影の Kuratowski 順序対が `⟦ F ⟧ γ`{.Agda} の基礎となる集合に属することに等しい。
 <!--/-->
@@ -294,7 +294,7 @@ The element `G`{.Agda} of `S`{.Agda} is the graph that `F`{.Agda} denotes, a set
 <!--en-->
 The helper `read`{.Agda} unpacks one witness. For an element `z`{.Agda} of the model whose extended environment satisfies the pair reader, the adequacy of `prAtL`{.Agda} says that the underlying set of `z`{.Agda} is the pair of `a`{.Agda} and `b`{.Agda}.
 <!--zh-->
-辅助函数 `read`{.Agda} 拆开一个见证。对模型的元素 `z`{.Agda}，若扩张后的环境满足对的读式，则由 `prAtL`{.Agda} 的充分性，`z`{.Agda} 的底层集合就是 `a`{.Agda} 与 `b`{.Agda} 的对。
+辅助函数 `read`{.Agda} 拆开一个见证。对模型的元素 `z`{.Agda}，若扩张后的环境满足对的读式，则由 `prAtL`{.Agda} 的充分性，`z`{.Agda} 的[底层]{.gloss}集合就是 `a`{.Agda} 与 `b`{.Agda} 的对。
 <!--ja-->
 補助関数 `read`{.Agda} は一つの証拠を開く。モデルの要素 `z`{.Agda} について、拡張された環境が対の読解式を充足するなら、`prAtL`{.Agda} の妥当性により、`z`{.Agda} の基礎となる集合は `a`{.Agda} と `b`{.Agda} の対である。
 <!--/-->
@@ -321,7 +321,7 @@ The forward direction receives a sheaf existential. Its goal is a membership, wh
 <!--en-->
 The backward direction must produce an element of the model, while the hypothesis supplies only a set. The pair `pr a b`{.Agda} is constructible because it belongs to the underlying set of `G`{.Agda}, which is constructible, and `isL-trans`{.Agda} turns these two facts into a certificate. This is the one step that is specific to the model.
 <!--zh-->
-反向必须产生模型的一个元素，而假设只提供一个集合。对 `pr a b`{.Agda} 是可构造的，因为它属于 `G`{.Agda} 的底层集合，而后者是可构造的，`isL-trans`{.Agda} 把这两件事实变成证书。这是唯一特属于模型的一步。
+反向必须产生模型的一个元素，而假设只提供一个集合。对 `pr a b`{.Agda} 是可构造的，因为它属于 `G`{.Agda} 的[底层]{.gloss}集合，而后者是可构造的，`isL-trans`{.Agda} 把这两件事实变成证书。这是唯一特属于模型的一步。
 <!--ja-->
 逆方向はモデルの要素を作らなければならないが、仮定が与えるのは集合だけである。対 `pr a b`{.Agda} は、構成可能な `G`{.Agda} の基礎となる集合に属するので構成可能であり、`isL-trans`{.Agda} がこの二つの事実を証明書に変える。モデルに固有なのは、この一段だけである。
 <!--/-->
@@ -334,7 +334,7 @@ The backward direction must produce an element of the model, while the hypothesi
 <!--en-->
 With the element `zS h`{.Agda} in hand, the membership is `h`{.Agda} itself. The reader holds because the underlying set of `zS h`{.Agda} is `pr a b`{.Agda} by construction, so `refl`{.Agda} transported backwards along the adequacy of `prAtL`{.Agda} proves it. The witness is injected into the existential by `∣_∣♯`{.Agda}.
 <!--zh-->
-有了元素 `zS h`{.Agda}，成员关系就是 `h`{.Agda} 本身。读式成立，是因为 `zS h`{.Agda} 的底层集合按构造就是 `pr a b`{.Agda}，所以把 `refl`{.Agda} 沿 `prAtL`{.Agda} 的充分性反向传输即可证明。见证由 `∣_∣♯`{.Agda} 放进存在量化。
+有了元素 `zS h`{.Agda}，成员关系就是 `h`{.Agda} 本身。读式成立，是因为 `zS h`{.Agda} 的[底层]{.gloss}集合按构造就是 `pr a b`{.Agda}，所以把 `refl`{.Agda} 沿 `prAtL`{.Agda} 的充分性反向传输即可证明。见证由 `∣_∣♯`{.Agda} 放进存在量化。
 <!--ja-->
 要素 `zS h`{.Agda} が得られれば、帰属関係は `h`{.Agda} 自身である。読解式が成り立つのは、`zS h`{.Agda} の基礎となる集合が構成により `pr a b`{.Agda} だからで、`refl`{.Agda} を `prAtL`{.Agda} の妥当性に沿って逆向きに輸送すれば証明できる。証拠は `∣_∣♯`{.Agda} で存在量化に入れられる。
 <!--/-->
@@ -361,7 +361,7 @@ appAt f = appTerm (var f)
 <!--en-->
 **Theorem** (`appAt-adequate`{.Agda}) Satisfaction of `appAt f x y`{.Agda} equals the membership of the Kuratowski pair of the projected entries at `x`{.Agda} and `y`{.Agda} in the underlying set of the entry at `f`{.Agda}. After projection, every occurrence of a graph has this uniform form, so later arguments use one membership statement throughout.
 <!--zh-->
-**定理** (`appAt-adequate`{.Agda}) `appAt f x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `f`{.Agda} 处元素的底层集合。投影之后，图的每次出现都具有这种统一的形式，所以后面的论证可以始终使用同一个成员关系陈述。
+**定理** (`appAt-adequate`{.Agda}) `appAt f x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `f`{.Agda} 处元素的[底层]{.gloss}集合。投影之后，图的每次出现都具有这种统一的形式，所以后面的论证可以始终使用同一个成员关系陈述。
 <!--ja-->
 **定理** (`appAt-adequate`{.Agda}) `appAt f x y`{.Agda} の充足は、`x`{.Agda} と `y`{.Agda} の要素の射影の Kuratowski 順序対が `f`{.Agda} の要素の基礎となる集合に属することに等しい。射影の後は、グラフの出現はどれもこの一様な形をもつので、後の議論は一つの帰属関係の主張を通して使える。
 <!--/-->
@@ -470,7 +470,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Definition** (`Holds`{.Agda}) The proposition `Holds x y`{.Agda} says that the Kuratowski pair of the projections of `x`{.Agda} and `y`{.Agda} belongs to the underlying set of the graph at `f`{.Agda}. This is exactly the shape that one application of `appAt-adequate`{.Agda} produces.
 <!--zh-->
-**定义** (`Holds`{.Agda}) 命题 `Holds x y`{.Agda} 说 `x`{.Agda}、`y`{.Agda} 的投影所成的 Kuratowski 有序对属于 `f`{.Agda} 处的图的底层集合。这正是一次 `appAt-adequate`{.Agda} 所产生的形状。
+**定义** (`Holds`{.Agda}) 命题 `Holds x y`{.Agda} 说 `x`{.Agda}、`y`{.Agda} 的投影所成的 Kuratowski 有序对属于 `f`{.Agda} 处的图的[底层]{.gloss}集合。这正是一次 `appAt-adequate`{.Agda} 所产生的形状。
 <!--ja-->
 **定義** (`Holds`{.Agda}) 命題 `Holds x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の射影の Kuratowski 順序対が `f`{.Agda} のグラフの基礎となる集合に属することを述べる。これは `appAt-adequate`{.Agda} を一度適用して得られる形そのものである。
 <!--/-->
@@ -516,7 +516,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`svAt-out`{.Agda}) If `svAt f`{.Agda} is satisfied and the pairs of `x`{.Agda} with `y`{.Agda} and of `x`{.Agda} with `y'`{.Agda} both belong to the graph, then the underlying sets of `y`{.Agda} and `y'`{.Agda} are equal.
 <!--zh-->
-**引理** (`svAt-out`{.Agda}) 若 `svAt f`{.Agda} 被满足，且 `x`{.Agda} 与 `y`{.Agda} 的对、`x`{.Agda} 与 `y'`{.Agda} 的对都属于该图，则 `y`{.Agda} 与 `y'`{.Agda} 的底层集合相等。
+**引理** (`svAt-out`{.Agda}) 若 `svAt f`{.Agda} 被满足，且 `x`{.Agda} 与 `y`{.Agda} 的对、`x`{.Agda} 与 `y'`{.Agda} 的对都属于该图，则 `y`{.Agda} 与 `y'`{.Agda} 的[底层]{.gloss}集合相等。
 <!--ja-->
 **補題** (`svAt-out`{.Agda}) `svAt f`{.Agda} が充足され、`x`{.Agda} と `y`{.Agda} の対、`x`{.Agda} と `y'`{.Agda} の対がともにグラフに属するなら、`y`{.Agda} と `y'`{.Agda} の基礎となる集合は等しい。
 <!--/-->
@@ -529,7 +529,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Proof** Satisfaction of the universal quantifiers is a function, which we apply at `x`{.Agda}, `y`{.Agda} and `y'`{.Agda}. The two memberships are first transported backwards along `at`{.Agda} and `at'`{.Agda} into the satisfactions of the antecedents. The conclusion is an equation of underlying sets, not of the elements of the model.
 <!--zh-->
-**证明** 全称量词的满足关系是一个函数，我们把它作用于 `x`{.Agda}、`y`{.Agda}、`y'`{.Agda}。两个成员关系先沿 `at`{.Agda} 与 `at'`{.Agda} 反向传输，变成前提的满足关系。结论是底层集合的等式，而不是模型元素的等式。
+**证明** 全称量词的满足关系是一个函数，我们把它作用于 `x`{.Agda}、`y`{.Agda}、`y'`{.Agda}。两个成员关系先沿 `at`{.Agda} 与 `at'`{.Agda} 反向传输，变成前提的满足关系。结论是[底层]{.gloss}集合的等式，而不是模型元素的等式。
 <!--ja-->
 **証明** 全称量化子の充足は関数であり、これを `x`{.Agda}、`y`{.Agda}、`y'`{.Agda} に適用する。二つの帰属関係は、まず `at`{.Agda} と `at'`{.Agda} に沿って逆向きに輸送され、前提の充足になる。結論は基礎となる集合の等式であり、モデルの要素の等式ではない。
 <!--/-->
@@ -542,7 +542,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`svAt-in`{.Agda}) Conversely, a function that sends any two memberships with the same first component to the equality of the underlying sets of the values gives the satisfaction of `svAt f`{.Agda}.
 <!--zh-->
-**引理** (`svAt-in`{.Agda}) 反过来，把任何两个第一分量相同的成员关系送到值的底层集合之等式的函数，给出 `svAt f`{.Agda} 的满足关系。
+**引理** (`svAt-in`{.Agda}) 反过来，把任何两个第一分量相同的成员关系送到值的[底层]{.gloss}集合之等式的函数，给出 `svAt f`{.Agda} 的满足关系。
 <!--ja-->
 **補題** (`svAt-in`{.Agda}) 逆に、第一成分が同じ二つの帰属関係を、値の基礎となる集合の等式に送る関数は、`svAt f`{.Agda} の充足を与える。
 <!--/-->
@@ -790,7 +790,7 @@ prʟ a b = pairʟ (pairʟ a a) (pairʟ a b)
 <!--en-->
 **Lemma** (`prʟ-fst`{.Agda}) The underlying set of the internal pair is the ambient pair of the underlying sets.
 <!--zh-->
-**引理** (`prʟ-fst`{.Agda}) 内部的对的底层集合，是各底层集合的外围对。
+**引理** (`prʟ-fst`{.Agda}) 内部的对的[底层]{.gloss}集合，是各[底层]{.gloss}集合的外围对。
 <!--ja-->
 **補題** (`prʟ-fst`{.Agda}) 内部の対の基礎となる集合は、基礎となる集合の外側の対である。
 <!--/-->
@@ -1082,7 +1082,7 @@ pairsInAt e d B =
 <!--en-->
 **Lemma** (`pairsIn-out`{.Agda}) If `pairsInAt e d B`{.Agda} is satisfied and `s`{.Agda} belongs to the graph at `e`{.Agda}, then there merely exist `u`{.Agda} in the set at `d`{.Agda} and `v`{.Agda} in the set at `B`{.Agda} such that the underlying set of `s`{.Agda} is the pair of the underlying sets of `u`{.Agda} and `v`{.Agda}. The conclusion is a sheaf existential, because the formula asserts the witnesses only merely.
 <!--zh-->
-**引理** (`pairsIn-out`{.Agda}) 若 `pairsInAt e d B`{.Agda} 被满足，且 `s`{.Agda} 属于 `e`{.Agda} 处的图，则仅仅存在 `d`{.Agda} 处集合中的 `u`{.Agda} 与 `B`{.Agda} 处集合中的 `v`{.Agda}，使 `s`{.Agda} 的底层集合是它们的底层集合所成的对。结论是层化存在量化，因为公式只是仅仅断言有见证。
+**引理** (`pairsIn-out`{.Agda}) 若 `pairsInAt e d B`{.Agda} 被满足，且 `s`{.Agda} 属于 `e`{.Agda} 处的图，则仅仅存在 `d`{.Agda} 处集合中的 `u`{.Agda} 与 `B`{.Agda} 处集合中的 `v`{.Agda}，使 `s`{.Agda} 的[底层]{.gloss}集合是它们的[底层]{.gloss}集合所成的对。结论是层化存在量化，因为公式只是仅仅断言有见证。
 <!--ja-->
 **補題** (`pairsIn-out`{.Agda}) `pairsInAt e d B`{.Agda} が充足され、`s`{.Agda} が `e`{.Agda} のグラフに属するなら、`d`{.Agda} の集合の `u`{.Agda} と `B`{.Agda} の集合の `v`{.Agda} で、`s`{.Agda} の基礎となる集合がそれらの基礎となる集合の対であるものが、単に存在する。この論理式は証拠を単に存在すると主張するだけなので、結論は層化存在量化である。
 <!--/-->
@@ -1110,9 +1110,9 @@ The conclusion lists the two witnesses with their memberships and the equation, 
 <!--en-->
 **Proof** The hypothesis applied to `s`{.Agda} is a sheaf existential for `u`{.Agda} with witness `t`{.Agda}, and its body is another one for `v`{.Agda}. The operations `bind♯`{.Agda} and `map♯`{.Agda} peel the two layers into a sheaf existential of the result.
 <!--zh-->
-**证明** 假设作用于 `s`{.Agda} 得到关于 `u`{.Agda} 的层化存在量化，见证为 `t`{.Agda}，它的主体是关于 `v`{.Agda} 的另一个。运算 `bind♯`{.Agda} 与 `map♯`{.Agda} 把两层剥开，得到结果的层化存在量化。
+**证明** 假设作用于 `s`{.Agda} 得到关于 `u`{.Agda} 的层化存在量化，见证为 `t`{.Agda}，它的主体是关于 `v`{.Agda} 的另一个。运算 `bind♯`{.Agda} 与 `map♯`{.Agda} 把两重剥开，得到结果的层化存在量化。
 <!--ja-->
-**証明** 仮定を `s`{.Agda} に適用すると `u`{.Agda} についての層化存在量化が得られ、その証拠が `t`{.Agda} で、本体は `v`{.Agda} についてのもう一つの層化存在量化である。演算 `bind♯`{.Agda} と `map♯`{.Agda} が二つの層を剥がして、結果の層化存在量化にする。
+**証明** 仮定を `s`{.Agda} に適用すると `u`{.Agda} についての層化存在量化が得られ、その証拠が `t`{.Agda} で、本体は `v`{.Agda} についてのもう一つの層化存在量化である。演算 `bind♯`{.Agda} と `map♯`{.Agda} が二つの段を剥がして、結果の層化存在量化にする。
 <!--/-->
 
 ```agda
@@ -1138,7 +1138,7 @@ The last argument is the proof for the inner layer.
 <!--zh-->
 最后一个参数是内层的证明。
 <!--ja-->
-最後の引数は内側の層の証明である。
+最後の引数は内側の段の証明である。
 <!--/-->
 
 ```agda
@@ -1329,7 +1329,7 @@ Every reader above inspects only the underlying sets that the environment places
 
 **Theorem** (`envOverAt-transport`{.Agda}) Let `γ`{.Agda} and `γ'`{.Agda} be environments of lengths `n`{.Agda} and `n'`{.Agda}, with three positions chosen in each.
 <!--zh-->
-上面的每个读式，都只检查环境放在各位置上的底层集合。因此环境的描述只通过三个投影后的集合依赖于环境：图、定义域和值域。若两个环境 (长度可以不同) 在描述所查阅的位置上放着同样的三个集合，则描述在其中一个环境中成立，当且仅当它在另一个中成立。
+上面的每个读式，都只检查环境放在各位置上的[底层]{.gloss}集合。因此环境的描述只通过三个投影后的集合依赖于环境：图、定义域和值域。若两个环境 (长度可以不同) 在描述所查阅的位置上放着同样的三个集合，则描述在其中一个环境中成立，当且仅当它在另一个中成立。
 
 **定理** (`envOverAt-transport`{.Agda}) 设 `γ`{.Agda} 与 `γ'`{.Agda} 是长度分别为 `n`{.Agda} 与 `n'`{.Agda} 的环境，各自选定三个位置。
 <!--ja-->
@@ -1346,7 +1346,7 @@ envOverAt-transport : ∀ {n n'} (γ : Vec S n) (γ' : Vec S n')
 <!--en-->
 Suppose that the underlying sets of the graph, the domain and the range agree between the two sides, by the paths `qe`{.Agda}, `qd`{.Agda} and `qb`{.Agda}. Then `γ`{.Agda} satisfies `envOverAt e d B`{.Agda} only if `γ'`{.Agda} satisfies `envOverAt e' d' B'`{.Agda}. Nothing is assumed about how the positions on the two sides are related.
 <!--zh-->
-设图、定义域和值域的底层集合在两侧一致，由路径 `qe`{.Agda}、`qd`{.Agda}、`qb`{.Agda} 给出。那么只要 `γ`{.Agda} 满足 `envOverAt e d B`{.Agda}，`γ'`{.Agda} 就满足 `envOverAt e' d' B'`{.Agda}。关于两侧的位置如何相互联系，不作任何假设。
+设图、定义域和值域的[底层]{.gloss}集合在两侧一致，由路径 `qe`{.Agda}、`qd`{.Agda}、`qb`{.Agda} 给出。那么只要 `γ`{.Agda} 满足 `envOverAt e d B`{.Agda}，`γ'`{.Agda} 就满足 `envOverAt e' d' B'`{.Agda}。关于两侧的位置如何相互联系，不作任何假设。
 <!--ja-->
 グラフ、定義域、値域の基礎となる集合が両側で一致し、パス `qe`{.Agda}、`qd`{.Agda}、`qb`{.Agda} で与えられるとする。このとき `γ`{.Agda} が `envOverAt e d B`{.Agda} を充足するなら、`γ'`{.Agda} は `envOverAt e' d' B'`{.Agda} を充足する。両側の位置がどう関係するかについては、何も仮定しない。
 <!--/-->
@@ -1361,7 +1361,7 @@ Suppose that the underlying sets of the graph, the domain and the range agree be
 <!--en-->
 **Proof** The satisfaction of the conjunction is built conjunct by conjunct. For single-valuedness, the extraction lemma `svAt-out`{.Agda} at `γ`{.Agda} is composed with the introduction lemma `svAt-in`{.Agda} at `γ'`{.Agda}, and the memberships of the two pairs are moved between the graphs along the path `at`{.Agda}. The equality of the values needs no transport, since it is an equation of underlying sets.
 <!--zh-->
-**证明** 合取的满足关系逐个合取项地构造。对单值性，把 `γ`{.Agda} 处的提取引理 `svAt-out`{.Agda} 与 `γ'`{.Agda} 处的引入引理 `svAt-in`{.Agda} 复合，两个对的成员关系沿路径 `at`{.Agda} 在两张图之间移动。取值的相等不需要传输，因为它是底层集合的等式。
+**证明** 合取的满足关系逐个合取项地构造。对单值性，把 `γ`{.Agda} 处的提取引理 `svAt-out`{.Agda} 与 `γ'`{.Agda} 处的引入引理 `svAt-in`{.Agda} 复合，两个对的成员关系沿路径 `at`{.Agda} 在两张图之间移动。取值的相等不需要传输，因为它是[底层]{.gloss}集合的等式。
 <!--ja-->
 **証明** 連言の充足は連言項ごとに作る。一価性については、`γ`{.Agda} での取り出しの補題 `svAt-out`{.Agda} と `γ'`{.Agda} での導入の補題 `svAt-in`{.Agda} を合成し、二つの対の帰属関係をパス `at`{.Agda} に沿って二つのグラフの間で移す。値の等しさは基礎となる集合の等式なので、輸送は要らない。
 <!--/-->
@@ -1446,7 +1446,7 @@ The pairs clause is the last to move, and the transports stay inside the sheaf e
 <!--en-->
 The two memberships of the witnesses are carried to the sets at `d'`{.Agda} and `B'`{.Agda} by `qd`{.Agda} and `qb`{.Agda}. The pair equation needs no transport at all: it concerns underlying sets, and the hypotheses say that these agree.
 <!--zh-->
-两个见证的成员关系分别由 `qd`{.Agda} 与 `qb`{.Agda} 搬到 `d'`{.Agda} 与 `B'`{.Agda} 处的集合。对的等式完全不需要传输：它谈的是底层集合，而假设说的正是这些集合一致。
+两个见证的成员关系分别由 `qd`{.Agda} 与 `qb`{.Agda} 搬到 `d'`{.Agda} 与 `B'`{.Agda} 处的集合。对的等式完全不需要传输：它谈的是[底层]{.gloss}集合，而假设说的正是这些集合一致。
 <!--ja-->
 二つの証拠の帰属関係は、`qd`{.Agda} と `qb`{.Agda} によって `d'`{.Agda} と `B'`{.Agda} の集合へ運ばれる。対の等式には輸送がまったく要らない。それは基礎となる集合についてのもので、仮定はまさにそれらが一致することを述べているからである。
 <!--/-->
@@ -1495,9 +1495,9 @@ Reading a pair-shaped code exposes its two components, and it is convenient to h
 <!--zh-->
 ## 容纳对分量的容器
 
-读取形如对的码会暴露它的两个分量，而把两者都作为同一个可构造集合的成员取用是很方便的。这个候选是由数学内容决定的。若 `x`{.Agda} 的底层集合是 `u`{.Agda} 与 `v`{.Agda} 的底层集合所成的对，那么 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的无序对是它的一个成员，因而由传递性是可构造的，而两个分量都是这个无序对的成员。
+读取形如对的码会暴露它的两个分量，而把两者都作为同一个可构造集合的成员取用是很方便的。这个候选是由数学内容决定的。若 `x`{.Agda} 的[底层]{.gloss}集合是 `u`{.Agda} 与 `v`{.Agda} 的[底层]{.gloss}集合所成的对，那么 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的无序对是它的一个成员，因而由传递性是可构造的，而两个分量都是这个无序对的成员。
 
-**定义** (`Container`{.Agda}) 类型 `Container x u v`{.Agda} 把 `S`{.Agda} 的一个元素 `s`{.Agda} 与三个投影后陈述的成员关系打包在一起：`s`{.Agda} 的底层集合属于 `x`{.Agda} 的底层集合，`u`{.Agda} 与 `v`{.Agda} 的底层集合属于 `s`{.Agda} 的底层集合。
+**定义** (`Container`{.Agda}) 类型 `Container x u v`{.Agda} 把 `S`{.Agda} 的一个元素 `s`{.Agda} 与三个投影后陈述的成员关系打包在一起：`s`{.Agda} 的[底层]{.gloss}集合属于 `x`{.Agda} 的[底层]{.gloss}集合，`u`{.Agda} 与 `v`{.Agda} 的[底层]{.gloss}集合属于 `s`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 ## 対の成分のための容器
 
@@ -1515,7 +1515,7 @@ Container x u v =
 <!--en-->
 **Construction** (`container`{.Agda}) Given the equation that the underlying set of `x`{.Agda} is the pair of those of `u`{.Agda} and `v`{.Agda}, the witness is the unordered pair of the two underlying sets. The definition is opaque, so later arguments use only its type.
 <!--zh-->
-**构造** (`container`{.Agda}) 给定「`x`{.Agda} 的底层集合是 `u`{.Agda} 与 `v`{.Agda} 的底层集合所成的对」这一等式，见证就是这两个底层集合的无序对。这个定义是不透明的，所以后面的论证只使用它的类型。
+**构造** (`container`{.Agda}) 给定「`x`{.Agda} 的[底层]{.gloss}集合是 `u`{.Agda} 与 `v`{.Agda} 的[底层]{.gloss}集合所成的对」这一等式，见证就是这两个[底层]{.gloss}集合的无序对。这个定义是不透明的，所以后面的论证只使用它的类型。
 <!--ja-->
 **構成** (`container`{.Agda}) `x`{.Agda} の基礎となる集合が `u`{.Agda} と `v`{.Agda} の基礎となる集合の対であるという等式が与えられたとき、証拠はその二つの基礎となる集合の非順序対である。この定義は opaque なので、後の議論は型だけを使う。
 <!--/-->
@@ -1560,7 +1560,7 @@ The chapter closes the gap between the two sides of the semantics. Formulas are 
 <!--zh-->
 ## 小结
 
-本章弥合了语义两侧之间的缝隙。公式在可构造宇宙中于可构造元素所成的环境处被满足，而它们表达的事实却是关于底层集合的，充分性定理用真值之间的路径把二者联系起来。对的识别 `prAtL-adequate`{.Agda} 是绝对的，作用 `appAt-adequate`{.Agda} 在模型中的见证来自 `isL`{.Agda} 的传递性，单值性 `svAt`{.Agda} 与定义域 `domAt`{.Agda} 各有两个方向。它们连同取值条件与成员皆为对的条件，构成 `envOverAt`{.Agda}，而如 `envOverAt-transport`{.Agda} 所示，它只通过三个投影后的集合依赖于环境。在模型内部，`prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化出编码 `LCode`{.Agda}，`codeBridge`{.Agda} 说明内部的码投影为投影后公式的外围码。最后，对形如对的集合，`container`{.Agda} 给出一个容纳两个分量的可构造集合。于是，层级一侧的读式所表达的事实，可以应用到模型所构造的集合和码上。
+本章弥合了语义两侧之间的缝隙。公式在可构造宇宙中于可构造元素所成的环境处被满足，而它们表达的事实却是关于[底层]{.gloss}集合的，充分性定理用真值之间的路径把二者联系起来。对的识别 `prAtL-adequate`{.Agda} 是绝对的，作用 `appAt-adequate`{.Agda} 在模型中的见证来自 `isL`{.Agda} 的传递性，单值性 `svAt`{.Agda} 与定义域 `domAt`{.Agda} 各有两个方向。它们连同取值条件与成员皆为对的条件，构成 `envOverAt`{.Agda}，而如 `envOverAt-transport`{.Agda} 所示，它只通过三个投影后的集合依赖于环境。在模型内部，`prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化出编码 `LCode`{.Agda}，`codeBridge`{.Agda} 说明内部的码投影为投影后公式的外围码。最后，对形如对的集合，`container`{.Agda} 给出一个容纳两个分量的可构造集合。于是，层级一侧的读式所表达的事实，可以应用到模型所构造的集合和码上。
 <!--ja-->
 ## まとめ
 

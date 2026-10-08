@@ -387,7 +387,7 @@ We write `Small A`{.Agda} for the proposition that a null proposition `A`{.Agda}
 <!--zh-->
 我们把「等级 `ℓ-suc ℓ`{.Agda} 的零化命题 `A`{.Agda} 有小副本」这一命题记作 `Small A`{.Agda}。由 `isPropHasSize`{.Agda}，它是命题。
 <!--ja-->
-層 `ℓ-suc ℓ`{.Agda} の零化命題 `A`{.Agda} が小さな複製をもつという命題を `Small A`{.Agda} と書く。`isPropHasSize`{.Agda} により、これは命題である。
+レベル `ℓ-suc ℓ`{.Agda} の零化命題 `A`{.Agda} が小さな複製をもつという命題を `Small A`{.Agda} と書く。`isPropHasSize`{.Agda} により、これは命題である。
 <!--/-->
 
 ```agda
@@ -415,7 +415,7 @@ private
 <!--en-->
 **Construction** (`small`{.Agda}) A proposition `Q`{.Agda} at level `ℓ`{.Agda} with maps in both directions to a truth value `A`{.Agda} is a small copy of its underlying proposition, by `propBiimpl→Equiv`{.Agda}.
 <!--zh-->
-**构造** (`small`{.Agda}) 等级 `ℓ`{.Agda} 的命题 `Q`{.Agda} 若与真值 `A`{.Agda} 之间有双向的映射，则它是 `A`{.Agda} 的底层命题的小副本，这由 `propBiimpl→Equiv`{.Agda} 得到。
+**构造** (`small`{.Agda}) 等级 `ℓ`{.Agda} 的命题 `Q`{.Agda} 若与真值 `A`{.Agda} 之间有双向的映射，则它是 `A`{.Agda} 的[底层]{.gloss}命题的小副本，这由 `propBiimpl→Equiv`{.Agda} 得到。
 <!--ja-->
 **構成** (`small`{.Agda}) レベル `ℓ`{.Agda} の命題 `Q`{.Agda} が真理値 `A`{.Agda} との間に双方向の写像をもてば、`propBiimpl→Equiv`{.Agda} により `Q`{.Agda} は `A`{.Agda} の基礎となる命題の小さな複製である。
 <!--/-->

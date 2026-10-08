@@ -200,7 +200,7 @@ numTags : ∀ {n} (E C T b : S) (γ : Vec S n) → Tags (ev numν E C T b γ) NN
 <!--en-->
 **Proof** Position `NN k`{.Agda} of `ev numν E C T b γ`{.Agda} holds `numν k`{.Agda}, whose underlying set is the numeral for `toℕ k`{.Agda} by the definition of `nn`{.Agda}. Every equation therefore holds by `refl`{.Agda}. The ten clauses differ only in the index pattern, which Agda needs to see in order to compute the position.
 <!--zh-->
-**证明** `ev numν E C T b γ`{.Agda} 的位置 `NN k`{.Agda} 保存 `numν k`{.Agda}，按 `nn`{.Agda} 的定义，它的底层集合就是 `toℕ k`{.Agda} 对应的数码。因此每个等式都由 `refl`{.Agda} 得到。十条子句只在下标的模式上不同，Agda 需要看到这一模式才能算出位置。
+**证明** `ev numν E C T b γ`{.Agda} 的位置 `NN k`{.Agda} 保存 `numν k`{.Agda}，按 `nn`{.Agda} 的定义，它的[底层]{.gloss}集合就是 `toℕ k`{.Agda} 对应的数码。因此每个等式都由 `refl`{.Agda} 得到。十条子句只在下标的模式上不同，Agda 需要看到这一模式才能算出位置。
 <!--ja-->
 **証明** `ev numν E C T b γ`{.Agda} の位置 `NN k`{.Agda} は `numν k`{.Agda} を保持し、`nn`{.Agda} の定義により、その基礎となる集合は `toℕ k`{.Agda} に対応する数項である。したがってどの等式も `refl`{.Agda} で成り立つ。十個の節は添字のパターンだけが異なり、Agda は位置を計算するためにそのパターンを見る必要がある。
 <!--/-->
@@ -381,7 +381,7 @@ The table and the key set are bound, not named, so a value is justified by any a
 <!--en-->
 **Definition** (`GraphWitOn`{.Agda}) The host-level witness type flattens the same information. A witness consists of the tags `ν`{.Agda} and the sets `E`{.Agda}, `C`{.Agda}, `T`{.Agda}, `b`{.Agda}, followed by seven certificates: the carrier `b`{.Agda} has the same underlying set as the reference `W`{.Agda}; the tags are calibrated; the tower, closure and domain formulas hold at the assembled environment; the pair of the key and the value belongs to the underlying set of `T`{.Agda}; and `tableAt`{.Agda} holds. The entry is an ordinary membership here, whereas the formula uses the application reader `appAt`{.Agda}. The two domain certificates serve different purposes: `domAt`{.Agda} lets a consumer conclude that a queried key lies in `C`{.Agda}, and the totality inside `tableAt`{.Agda} supplies values for subkeys.
 <!--zh-->
-**定义** (`GraphWitOn`{.Agda}) 宿主一侧的见证类型把同样的信息摊平。一个见证由标签 `ν`{.Agda} 与集合 `E`{.Agda}、`C`{.Agda}、`T`{.Agda}、`b`{.Agda} 组成，后跟七项证书：载体 `b`{.Agda} 与参照集合 `W`{.Agda} 有相同的底层集合；标签已校准；塔、封闭性和定义域的公式在装配出的环境中成立；键与取值所成的对属于 `T`{.Agda} 的底层集合；以及 `tableAt`{.Agda} 成立。这里的表项是普通的成员关系，而公式使用的是应用读式 `appAt`{.Agda}。两个定义域证书用途不同：`domAt`{.Agda} 让使用者得出被查询的键属于 `C`{.Agda}，而 `tableAt`{.Agda} 内部的完全性则为子键提供取值。
+**定义** (`GraphWitOn`{.Agda}) 宿主一侧的见证类型把同样的信息摊平。一个见证由标签 `ν`{.Agda} 与集合 `E`{.Agda}、`C`{.Agda}、`T`{.Agda}、`b`{.Agda} 组成，后跟七项证书：载体 `b`{.Agda} 与参照集合 `W`{.Agda} 有相同的[底层]{.gloss}集合；标签已校准；塔、封闭性和定义域的公式在装配出的环境中成立；键与取值所成的对属于 `T`{.Agda} 的[底层]{.gloss}集合；以及 `tableAt`{.Agda} 成立。这里的表项是普通的成员关系，而公式使用的是应用读式 `appAt`{.Agda}。两个定义域证书用途不同：`domAt`{.Agda} 让使用者得出被查询的键属于 `C`{.Agda}，而 `tableAt`{.Agda} 内部的完全性则为子键提供取值。
 <!--ja-->
 **定義** (`GraphWitOn`{.Agda}) ホスト側の証人の型は、同じ情報を平らに並べる。証人は、タグ `ν`{.Agda} と集合 `E`{.Agda}、`C`{.Agda}、`T`{.Agda}、`b`{.Agda}、それに続く七つの証明書からなる。台 `b`{.Agda} は参照 `W`{.Agda} と基礎となる集合が等しい。タグは校正されている。塔、閉包、定義域の論理式は組み立てた環境で成り立つ。鍵と値の対は `T`{.Agda} の基礎となる集合に属する。そして `tableAt`{.Agda} が成り立つ。ここで項目は通常の帰属であり、論理式は適用の読解式 `appAt`{.Agda} を用いる。二つの定義域の証明書は用途が異なる。`domAt`{.Agda} は、問い合わせた鍵が `C`{.Agda} に属すると使う側に結論させ、`tableAt`{.Agda} の内部の全域性は、部分鍵に値を与える。
 <!--/-->
@@ -441,7 +441,7 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--en-->
 **Proof** The hypothesis and the conclusion are both sheaf existentials, so the whole argument is a `map♯`{.Agda}: it sends a flat witness, component by component, to the fourteen-level witness that the formula demands. The existentials are re-nested in the order of the layout. The outermost one receives the tag of the tenth constructor, then come the other nine tags, then `E`{.Agda}, `C`{.Agda}, `T`{.Agda}, and the innermost receives `b`{.Agda}. The carrier condition is supplied by `rd`{.Agda}, and the calibration is converted by `nums-in`{.Agda}. The tower, closure and domain certificates pass through unchanged, since they are satisfactions at the very environment that the frame assembles. The entry of the table is the one component that changes language: `appAt-adequate`{.Agda} identifies the satisfaction of the application reader with the membership of the pair in `T`{.Agda}, and we transport along it. The thirteen inner existentials are introduced by `∣_∣♯`{.Agda}.
 <!--zh-->
-**证明** 假设与结论都是层化存在量化，所以整个论证是一次 `map♯`{.Agda}：它把摊平的见证逐分量送到公式所要求的十四层见证。存在量词按布局的顺序重新嵌套：最外层接收第十个构造子的标签，然后是另外九个标签，再是 `E`{.Agda}、`C`{.Agda}、`T`{.Agda}，最内层接收 `b`{.Agda}。载体条件由 `rd`{.Agda} 提供，校准由 `nums-in`{.Agda} 转换。塔、封闭性和定义域的证书原样通过，因为它们正是框架所装配的那个环境中的满足。表项是唯一需要换语言的分量：`appAt-adequate`{.Agda} 把应用读式的满足等同于该对属于 `T`{.Agda}，我们沿它传输。内部的十三个存在量词由 `∣_∣♯`{.Agda} 引入。
+**证明** 假设与结论都是层化存在量化，所以整个论证是一次 `map♯`{.Agda}：它把摊平的见证逐分量送到公式所要求的十四重见证。存在量词按布局的顺序重新嵌套：最外层接收第十个构造子的标签，然后是另外九个标签，再是 `E`{.Agda}、`C`{.Agda}、`T`{.Agda}，最内层接收 `b`{.Agda}。载体条件由 `rd`{.Agda} 提供，校准由 `nums-in`{.Agda} 转换。塔、封闭性和定义域的证书原样通过，因为它们正是框架所装配的那个环境中的满足。表项是唯一需要换语言的分量：`appAt-adequate`{.Agda} 把应用读式的满足等同于该对属于 `T`{.Agda}，我们沿它传输。内部的十三个存在量词由 `∣_∣♯`{.Agda} 引入。
 <!--ja-->
 **証明** 仮定も結論も層化存在量化なので、議論全体は一回の `map♯`{.Agda} である。それは、平らな証人を成分ごとに、論理式が要求する十四段の証人へ送る。存在量化子は配置の順に入れ子にし直す。最も外側は十番目の構成子のタグを受け取り、次に残りの九個のタグ、そして `E`{.Agda}、`C`{.Agda}、`T`{.Agda} が続き、最も内側が `b`{.Agda} を受け取る。台の条件は `rd`{.Agda} が与え、校正は `nums-in`{.Agda} で変換する。塔、閉包、定義域の証明書は、フレームが組み立てるまさにその環境での充足なので、そのまま通る。表の項目は言語を変える唯一の成分であり、`appAt-adequate`{.Agda} が適用の読解式の充足を、対が `T`{.Agda} に属することと同一視するので、それに沿って輸送する。内側の十三個の存在量化子は `∣_∣♯`{.Agda} で導入する。
 <!--/-->
@@ -480,9 +480,9 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--en-->
 **Proof** The input is a satisfaction of fourteen nested existentials, and the target is again a sheaf existential. Eliminating an existential into a sheaf existential is legitimate, so `bind♯`{.Agda} opens the layers one at a time. It recovers the ten tags from the outside in, then `E`{.Agda}, `C`{.Agda} and `T`{.Agda}, and the last layer, for `b`{.Agda}, is a `map♯`{.Agda}. Every step stays inside the target, and none of the recovered sets escapes from it. The ten tag values are collected into a function `Fin 10 → S`{.Agda} by the local function `ν'`{.Agda}. The calibration is read back by `nums-out`{.Agda}, and `appAt-adequate`{.Agda} turns the satisfaction of the application reader into the membership of the pair in `T`{.Agda}. The reading `rd`{.Agda}, applied to the recovered data and to the satisfaction of `pin`{.Agda}, yields the carrier equation.
 <!--zh-->
-**证明** 输入是十四个嵌套存在量词的满足，目标则仍是层化存在量化。把存在量词消去到层化存在量化中是合法的，所以 `bind♯`{.Agda} 逐层打开：先由外向内取回十个标签，再取回 `E`{.Agda}、`C`{.Agda} 和 `T`{.Agda}，最后一层即 `b`{.Agda} 一层用 `map♯`{.Agda}。每一步都留在目标之内，取回的集合没有一个逃出它。十个标签的取值由局部函数 `ν'`{.Agda} 收集成函数 `Fin 10 → S`{.Agda}。校准由 `nums-out`{.Agda} 读回，`appAt-adequate`{.Agda} 把应用读式的满足变回该对属于 `T`{.Agda}。读法 `rd`{.Agda} 作用于取回的数据和 `pin`{.Agda} 的满足，得出载体等式。
+**证明** 输入是十四个嵌套存在量词的满足，目标则仍是层化存在量化。把存在量词消去到层化存在量化中是合法的，所以 `bind♯`{.Agda} 逐重打开：先由外向内取回十个标签，再取回 `E`{.Agda}、`C`{.Agda} 和 `T`{.Agda}，最后一重即 `b`{.Agda} 一重用 `map♯`{.Agda}。每一步都留在目标之内，取回的集合没有一个逃出它。十个标签的取值由局部函数 `ν'`{.Agda} 收集成函数 `Fin 10 → S`{.Agda}。校准由 `nums-out`{.Agda} 读回，`appAt-adequate`{.Agda} 把应用读式的满足变回该对属于 `T`{.Agda}。读法 `rd`{.Agda} 作用于取回的数据和 `pin`{.Agda} 的满足，得出载体等式。
 <!--ja-->
-**証明** 入力は十四個の入れ子の存在量化子の充足であり、目標はやはり層化存在量化である。存在量化子を層化存在量化の中へ除去するのは正当なので、`bind♯`{.Agda} が層を一枚ずつ開く。外側から順に十個のタグを取り出し、次に `E`{.Agda}、`C`{.Agda}、`T`{.Agda} を取り出し、最後の `b`{.Agda} の層は `map♯`{.Agda} で処理する。どの段階も目標の内側にとどまり、取り出した集合は一つもそこから外へ出ない。十個のタグの値は、局所関数 `ν'`{.Agda} で関数 `Fin 10 → S`{.Agda} にまとめる。校正は `nums-out`{.Agda} で読み戻し、`appAt-adequate`{.Agda} は適用の読解式の充足を、対が `T`{.Agda} に属することへ戻す。取り出したデータと `pin`{.Agda} の充足に `rd`{.Agda} を適用して、台の等式を得る。
+**証明** 入力は十四個の入れ子の存在量化子の充足であり、目標はやはり層化存在量化である。存在量化子を層化存在量化の中へ除去するのは正当なので、`bind♯`{.Agda} が一重ずつ開く。外側から順に十個のタグを取り出し、次に `E`{.Agda}、`C`{.Agda}、`T`{.Agda} を取り出し、最後の `b`{.Agda} の段は `map♯`{.Agda} で処理する。どの段階も目標の内側にとどまり、取り出した集合は一つもそこから外へ出ない。十個のタグの値は、局所関数 `ν'`{.Agda} で関数 `Fin 10 → S`{.Agda} にまとめる。校正は `nums-out`{.Agda} で読み戻し、`appAt-adequate`{.Agda} は適用の読解式の充足を、対が `T`{.Agda} に属することへ戻す。取り出したデータと `pin`{.Agda} の充足に `rd`{.Agda} を適用して、台の等式を得る。
 <!--/-->
 
 ```agda
@@ -545,7 +545,7 @@ The first instance gets its carrier from the caller's environment. The witness t
 <!--zh-->
 ## 由变元提供载体
 
-第一个实例的载体取自调用者的环境。见证类型 `GraphWitAt B x y γ`{.Agda} 要求载体 `b`{.Agda} 与 `lookup B γ`{.Agda}，即位置 `B`{.Agda} 处的元素，有相同的底层集合，而公式 `satGraphAt B x y`{.Agda} 采用载体条件 `var Bi ≐ var (sh14 B)`{.Agda}。载体始终是调用者环境中的一个变元，所以后续公式在它外面添加约束子时，该公式仍有意义。公式是不透明的，使更大的描述把它当作一个整体的关系来用；它的两个读法是建立或使用满足的公开途径。
+第一个实例的载体取自调用者的环境。见证类型 `GraphWitAt B x y γ`{.Agda} 要求载体 `b`{.Agda} 与 `lookup B γ`{.Agda}，即位置 `B`{.Agda} 处的元素，有相同的[底层]{.gloss}集合，而公式 `satGraphAt B x y`{.Agda} 采用载体条件 `var Bi ≐ var (sh14 B)`{.Agda}。载体始终是调用者环境中的一个变元，所以后续公式在它外面添加约束子时，该公式仍有意义。公式是不透明的，使更大的描述把它当作一个整体的关系来用；它的两个读法是建立或使用满足的公开途径。
 <!--ja-->
 ## 変数で与える台
 
@@ -578,7 +578,7 @@ opaque
 <!--en-->
 **Proof** The reading `rd`{.Agda} is the identity, because the satisfaction of a variable equation is exactly the equation between underlying sets that the witness stores. The definition of `satGraphAt`{.Agda} is unfolded only in this block.
 <!--zh-->
-**证明** 读法 `rd`{.Agda} 是恒等映射，因为变元等式的满足恰是见证所保存的底层集合之间的等式。`satGraphAt`{.Agda} 的定义只在这一块中展开。
+**证明** 读法 `rd`{.Agda} 是恒等映射，因为变元等式的满足恰是见证所保存的[底层]{.gloss}集合之间的等式。`satGraphAt`{.Agda} 的定义只在这一块中展开。
 <!--ja-->
 **証明** 読解 `rd`{.Agda} は恒等である。変数の等式の充足は、証人が保持する基礎となる集合の間の等式そのものだからである。`satGraphAt`{.Agda} の定義は、このブロックの中でだけ展開される。
 <!--/-->
@@ -653,7 +653,7 @@ opaque
 <!--en-->
 **Proof** The constant pin reads as the identity, since satisfying the equation `var Bi ≐ con B`{.Agda} is the equation between underlying sets that the witness stores. So the lemma is `graphOn-in`{.Agda} with the identity as the reading `rd`{.Agda}.
 <!--zh-->
-**证明** 常元形式的载体条件的读法是恒等映射，因为等式 `var Bi ≐ con B`{.Agda} 的满足恰是见证所保存的底层集合之间的等式。所以这一引理就是以恒等映射作读法 `rd`{.Agda} 的 `graphOn-in`{.Agda}。
+**证明** 常元形式的载体条件的读法是恒等映射，因为等式 `var Bi ≐ con B`{.Agda} 的满足恰是见证所保存的[底层]{.gloss}集合之间的等式。所以这一引理就是以恒等映射作读法 `rd`{.Agda} 的 `graphOn-in`{.Agda}。
 <!--ja-->
 **証明** 定数の台の条件の読解は恒等である。等式 `var Bi ≐ con B`{.Agda} の充足は、証人が保持する基礎となる集合の間の等式そのものだからである。したがってこの補題は、読解 `rd`{.Agda} を恒等とした `graphOn-in`{.Agda} である。
 <!--/-->

@@ -56,7 +56,7 @@ Everything here happens inside the constructible universe. Its structure `𝒮ʟ
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有底层集合 `z .fst`{.Agda}，成员关系经由它来读取。而层的元素则只是层级中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是层级中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而层的元素则只是层级中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
@@ -211,7 +211,7 @@ related-elim : (α z : V♯) (G : Ω♯ ℓ)
 <!--en-->
 **Proof** The proposition `Related α z`{.Agda} consists of three nested sheaf existentials. Because `G`{.Agda} is null, `recΩ G`{.Agda} eliminates them one after another, and the hypothesis `k`{.Agda} consumes the certificate, the two endpoints, and the pair of the equation with the comparison that these eliminations provide.
 <!--zh-->
-**证明** 命题 `Related α z`{.Agda} 由三层嵌套的层化存在量化组成。由于 `G`{.Agda} 是零化命题，`recΩ G`{.Agda} 逐层消去它们，而假设 `k`{.Agda} 使用这些消去所提供的证书、两个端点，以及等式与比较所成的对。
+**证明** 命题 `Related α z`{.Agda} 由三重嵌套的层化存在量化组成。由于 `G`{.Agda} 是零化命题，`recΩ G`{.Agda} 逐重消去它们，而假设 `k`{.Agda} 使用这些消去所提供的证书、两个端点，以及等式与比较所成的对。
 <!--ja-->
 **証明** 命題 `Related α z`{.Agda} は三重の層化存在量化からなる。`G`{.Agda} が零化命題なので、`recΩ G`{.Agda} がそれらを順に除去し、仮定 `k`{.Agda} がこれらの除去が与える証明書、二つの端点、そして等式と比較の対を消費する。
 <!--/-->
@@ -313,7 +313,7 @@ Being an ordinal is a proposition (`isPropIsOrd`{.Agda}), so `o`{.Agda} and `oα
 <!--en-->
 The endpoints are identified by injectivity of the pair. A member of a stage is a dependent pair of a set and a proof of membership in `Lset α`{.Agda}. Injectivity of `pr`{.Agda} (`pr-inj`{.Agda}) gives equal underlying sets, and since membership is a proposition, `Σ≡Prop`{.Agda} lifts this to equality of the members. Here is the first endpoint.
 <!--zh-->
-端点由对的单射性等同起来。层的元素是集合与它属于 `Lset α`{.Agda} 的证明所成的依值对。`pr`{.Agda} 的单射性 (`pr-inj`{.Agda}) 给出底层集合相等，又因为成员关系是命题，`Σ≡Prop`{.Agda} 把它提升为元素相等。下面是第一个端点。
+端点由对的单射性等同起来。层的元素是集合与它属于 `Lset α`{.Agda} 的证明所成的依值对。`pr`{.Agda} 的单射性 (`pr-inj`{.Agda}) 给出[底层]{.gloss}集合相等，又因为成员关系是命题，`Σ≡Prop`{.Agda} 把它提升为元素相等。下面是第一个端点。
 <!--ja-->
 端点は対の単射性で同一視される。段階の要素は、集合と、それが `Lset α`{.Agda} に属することの証明の依存対である。`pr`{.Agda} の単射性 (`pr-inj`{.Agda}) が基礎の集合の等しさを与え、所属は命題なので、`Σ≡Prop`{.Agda} がそれを要素の等しさへ持ち上げる。まず第一の端点である。
 <!--/-->
@@ -346,7 +346,7 @@ The representation results below are stated for an arbitrary set `r`{.Agda} that
 <!--zh-->
 ## 任意的实现集合，在两种形状下读取
 
-下面的表示结果是对任意实现这个类的集合 `r`{.Agda} 陈述的，而不仅仅对递归将要构造的那个集合。它们说：`r`{.Agda} 包含两个元素的对，当且仅当序比较这两个元素。然而实现证明谈论的是 `S`{.Agda} 的元素，两个普通元素的对却是一个普通集合。为了弥合这一差距，每个元素都被变成 `S`{.Agda} 的元素 (这用到 `α`{.Agda} 是序数)，而模型的内部对 `prʟ`{.Agda} 以普通对为底层集合 (`prʟ-fst`{.Agda})。下面四个私有函数沿这个等式在两个方向上传输对 `r`{.Agda} 的成员关系与相关性。
+下面的表示结果是对任意实现这个类的集合 `r`{.Agda} 陈述的，而不仅仅对递归将要构造的那个集合。它们说：`r`{.Agda} 包含两个元素的对，当且仅当序比较这两个元素。然而实现证明谈论的是 `S`{.Agda} 的元素，两个普通元素的对却是一个普通集合。为了弥合这一差距，每个元素都被变成 `S`{.Agda} 的元素 (这用到 `α`{.Agda} 是序数)，而模型的内部对 `prʟ`{.Agda} 以普通对为[底层]{.gloss}集合 (`prʟ-fst`{.Agda})。下面四个私有函数沿这个等式在两个方向上传输对 `r`{.Agda} 的成员关系与相关性。
 <!--ja-->
 ## 任意の実現集合を二つの形で読む
 
@@ -378,7 +378,7 @@ First, `memL`{.Agda} sends a member of `Lset α`{.Agda} to an element of `S`{.Ag
 <!--en-->
 The function `toPlain`{.Agda} moves membership in `r`{.Agda} from the internal pair of the two elements to the plain pair of the underlying sets.
 <!--zh-->
-函数 `toPlain`{.Agda} 把对 `r`{.Agda} 的成员关系从两个元素的内部对移到底层集合的普通对。
+函数 `toPlain`{.Agda} 把对 `r`{.Agda} 的成员关系从两个元素的内部对移到[底层]{.gloss}集合的普通对。
 <!--ja-->
 関数 `toPlain`{.Agda} は、`r`{.Agda} への所属を、二つの要素の内部の対から基礎の集合のふつうの対へ移す。
 <!--/-->

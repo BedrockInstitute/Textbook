@@ -18,9 +18,9 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 <!--en-->
 This chapter builds inside the constructible universe the formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. The readers, `sucAtL`{.Agda} and `consAtL`{.Agda} come with adequacy theorems identifying their satisfaction in the model with an equation between ambient sets. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与两层元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与双重元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二層のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二重のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
@@ -254,11 +254,11 @@ A formula that recognizes a compound value needs one bounded witness for each la
 <!--zh-->
 ## 对表达式的读式
 
-识别复合值的公式，对每一层配对都需要一个有界的见证。我们用一个小型表达式语言描述复合值，并赋予这门语言三种读法。在层级中，`value`{.Agda} 计算表达式所表示的集合。在模型内部，`element`{.Agda} 计算 `S`{.Agda} 的一个元素。而 `read`{.Agda} 把表达式变成一条公式，说给定的元素具有这个值。充分性定理把这条公式的满足关系等同于集合之间的一个等式。模块 `PairExpression`{.Agda} 收集了这门语言及其读式。
+识别复合值的公式，对每一重配对都需要一个有界的见证。我们用一个小型表达式语言描述复合值，并赋予这门语言三种读法。在层级中，`value`{.Agda} 计算表达式所表示的集合。在模型内部，`element`{.Agda} 计算 `S`{.Agda} 的一个元素。而 `read`{.Agda} 把表达式变成一条公式，说给定的元素具有这个值。充分性定理把这条公式的满足关系等同于集合之间的一个等式。模块 `PairExpression`{.Agda} 收集了这门语言及其读式。
 <!--ja-->
 ## 対の式のための読解式
 
-複合的な値を認識する論理式は、対の層ごとに一つの有界な証拠を必要とする。複合的な値を小さな式の言語で記述し、この言語に三通りの読み方を与える。階層では、`value`{.Agda} が式の表す集合を計算する。モデルの内部では、`element`{.Agda} が `S`{.Agda} の要素を計算する。そして `read`{.Agda} は、式を、与えられた要素がこの値をもつと述べる論理式に変える。妥当性定理は、この論理式の充足を集合の間の等式と同一視する。モジュール `PairExpression`{.Agda} は、この言語とその読解式をまとめる。
+複合的な値を認識する論理式は、対の段ごとに一つの有界な証拠を必要とする。複合的な値を小さな式の言語で記述し、この言語に三通りの読み方を与える。階層では、`value`{.Agda} が式の表す集合を計算する。モデルの内部では、`element`{.Agda} が `S`{.Agda} の要素を計算する。そして `read`{.Agda} は、式を、与えられた要素がこの値をもつと述べる論理式に変える。妥当性定理は、この論理式の充足を集合の間の等式と同一視する。モジュール `PairExpression`{.Agda} は、この言語とその読解式をまとめる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -402,7 +402,7 @@ A pair carries the mathematical content. Three bounded existential quantifiers b
 <!--en-->
 **Lemma** (`out`{.Agda}) If the entry at `q`{.Agda} satisfies `read e ρ q`{.Agda}, then its underlying set is the value of `e`{.Agda} at the projected environment. This is the direction that a soundness argument consumes.
 <!--zh-->
-**引理** (`out`{.Agda}) 若 `q`{.Agda} 处的元素满足 `read e ρ q`{.Agda}，则它的底层集合是 `e`{.Agda} 在投影后环境中的值。这是可靠性论证所用的方向。
+**引理** (`out`{.Agda}) 若 `q`{.Agda} 处的元素满足 `read e ρ q`{.Agda}，则它的[底层]{.gloss}集合是 `e`{.Agda} 在投影后环境中的值。这是可靠性论证所用的方向。
 <!--ja-->
 **補題** (`out`{.Agda}) `q`{.Agda} の要素が `read e ρ q`{.Agda} を充足するなら、その基礎となる集合は、射影された環境での `e`{.Agda} の値である。これは健全性の議論が使う向きである。
 <!--/-->
@@ -429,9 +429,9 @@ A pair carries the mathematical content. Three bounded existential quantifiers b
 <!--en-->
 For a pair, the hypothesis is a sheaf existential with three layers. The goal is an equation of sets, which is a null proposition, so `recΩ`{.Agda} eliminates the layers one at a time without choosing a witness.
 <!--zh-->
-对于对，假设是三层的层化存在量化。目标是集合之间的等式，它是零化命题，所以 `recΩ`{.Agda} 可以逐层消去而无须选出见证。
+对于对，假设是三重的层化存在量化。目标是集合之间的等式，它是零化命题，所以 `recΩ`{.Agda} 可以逐重消去而无须选出见证。
 <!--ja-->
-対の場合、仮定は三層の層化存在量化である。ゴールは集合の間の等式で、零化命題なので、`recΩ`{.Agda} は証拠を選ばずに層を一つずつ除去できる。
+対の場合、仮定は三重の層化存在量化である。ゴールは集合の間の等式で、零化命題なので、`recΩ`{.Agda} は証拠を選ばずに一重ずつ除去できる。
 <!--/-->
 
 ```agda
@@ -442,9 +442,9 @@ For a pair, the hypothesis is a sheaf existential with three layers. The goal is
 <!--en-->
 The first elimination receives the witness `t₁`{.Agda}, the set `s`{.Agda}, and continues with the next layer.
 <!--zh-->
-第一次消去得到见证 `t₁`{.Agda}，即集合 `s`{.Agda}，并继续处理下一层。
+第一次消去得到见证 `t₁`{.Agda}，即集合 `s`{.Agda}，并继续处理下一重。
 <!--ja-->
-最初の除去は証拠 `t₁`{.Agda}、すなわち集合 `s`{.Agda} を受け取り、次の層に進む。
+最初の除去は証拠 `t₁`{.Agda}、すなわち集合 `s`{.Agda} を受け取り、次の段に進む。
 <!--/-->
 
 ```agda
@@ -499,7 +499,7 @@ The remaining arguments close the three eliminations: the proofs `t₂ .snd .snd
 <!--zh-->
 其余的参数把三次消去合上：内层的证明 `t₂ .snd .snd`{.Agda} 与 `t₁ .snd .snd`{.Agda}，以及假设 `h`{.Agda} 本身。
 <!--ja-->
-残りの引数が三つの除去を閉じる。内側の層の証明 `t₂ .snd .snd`{.Agda} と `t₁ .snd .snd`{.Agda}、そして仮定 `h`{.Agda} 自身である。
+残りの引数が三つの除去を閉じる。内側の段の証明 `t₂ .snd .snd`{.Agda} と `t₁ .snd .snd`{.Agda}、そして仮定 `h`{.Agda} 自身である。
 <!--/-->
 
 ```agda
@@ -511,7 +511,7 @@ The remaining arguments close the three eliminations: the proofs `t₂ .snd .snd
 <!--en-->
 **Lemma** (`into`{.Agda}) Conversely, if the entry at `q`{.Agda} has the underlying set that `e`{.Agda} denotes, then it satisfies `read e ρ q`{.Agda}.
 <!--zh-->
-**引理** (`into`{.Agda}) 反过来，若 `q`{.Agda} 处的元素的底层集合就是 `e`{.Agda} 所表示的集合，则它满足 `read e ρ q`{.Agda}。
+**引理** (`into`{.Agda}) 反过来，若 `q`{.Agda} 处的元素的[底层]{.gloss}集合就是 `e`{.Agda} 所表示的集合，则它满足 `read e ρ q`{.Agda}。
 <!--ja-->
 **補題** (`into`{.Agda}) 逆に、`q`{.Agda} の要素の基礎となる集合が `e`{.Agda} の表す集合であるなら、それは `read e ρ q`{.Agda} を充足する。
 <!--/-->
@@ -538,9 +538,9 @@ The remaining arguments close the three eliminations: the proofs `t₂ .snd .snd
 <!--en-->
 For a pair, all three layers of the existential must be supplied, and nothing is extracted from a hypothesis, since the witnesses are constructed outright. The set `s`{.Agda} comes from `container`{.Agda}, and the elements `u`{.Agda} and `v`{.Agda} are the internal elements of the two components.
 <!--zh-->
-对于对，存在量化的三层都必须给出，而且不从任何假设中取出东西，因为见证是直接构造的。集合 `s`{.Agda} 来自 `container`{.Agda}，元素 `u`{.Agda} 与 `v`{.Agda} 是两个分量的内部元素。
+对于对，存在量化的三重都必须给出，而且不从任何假设中取出东西，因为见证是直接构造的。集合 `s`{.Agda} 来自 `container`{.Agda}，元素 `u`{.Agda} 与 `v`{.Agda} 是两个分量的内部元素。
 <!--ja-->
-対の場合、存在量化の三つの層をすべて与えなければならず、証拠は直接構成されるので、仮定から何かを取り出すことはない。集合 `s`{.Agda} は `container`{.Agda} から来て、要素 `u`{.Agda} と `v`{.Agda} は二つの成分の内部の要素である。
+対の場合、存在量化の三つの段をすべて与えなければならず、証拠は直接構成されるので、仮定から何かを取り出すことはない。集合 `s`{.Agda} は `container`{.Agda} から来て、要素 `u`{.Agda} と `v`{.Agda} は二つの成分の内部の要素である。
 <!--/-->
 
 ```agda
@@ -593,7 +593,7 @@ The elements `u`{.Agda} and `v`{.Agda} are the internal readings of the two comp
 <!--en-->
 The equation `e`{.Agda} says that the entry at `q`{.Agda} is the Kuratowski pair of the underlying sets of `u`{.Agda} and `v`{.Agda}. It combines the hypothesis `h`{.Agda} with the symmetry of the projection laws.
 <!--zh-->
-等式 `e`{.Agda} 说 `q`{.Agda} 处的元素是 `u`{.Agda} 与 `v`{.Agda} 的底层集合的 Kuratowski 有序对。它把假设 `h`{.Agda} 与投影律的对称合起来。
+等式 `e`{.Agda} 说 `q`{.Agda} 处的元素是 `u`{.Agda} 与 `v`{.Agda} 的[底层]{.gloss}集合的 Kuratowski 有序对。它把假设 `h`{.Agda} 与投影律的对称合起来。
 <!--ja-->
 等式 `e`{.Agda} は、`q`{.Agda} の要素が `u`{.Agda} と `v`{.Agda} の基礎となる集合の Kuratowski 順序対であることを述べる。これは仮定 `h`{.Agda} と射影の法則の対称を合わせたものである。
 <!--/-->
@@ -685,7 +685,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 <!--en-->
 **Lemma** (`member-out`{.Agda}) If `member e C`{.Agda} is satisfied, then the value of `e`{.Agda} belongs to the interpretation of `C`{.Agda}. The proof eliminates the existential with `recΩ`{.Agda}, since the goal is a membership and hence a null proposition. The witness `t`{.Agda} comes with its membership and with a proof of the reader. By `out`{.Agda}, the reader gives an equation for the underlying set of `t`{.Agda}, and transport along it moves the membership to the value.
 <!--zh-->
-**引理** (`member-out`{.Agda}) 若 `member e C`{.Agda} 被满足，则 `e`{.Agda} 的值属于 `C`{.Agda} 的解释。证明用 `recΩ`{.Agda} 消去存在量化，因为目标是成员关系，因而是零化命题。见证 `t`{.Agda} 带着它的成员关系和读式的证明。由 `out`{.Agda}，读式给出关于 `t`{.Agda} 的底层集合的等式，沿它传输就把成员关系移到这个值上。
+**引理** (`member-out`{.Agda}) 若 `member e C`{.Agda} 被满足，则 `e`{.Agda} 的值属于 `C`{.Agda} 的解释。证明用 `recΩ`{.Agda} 消去存在量化，因为目标是成员关系，因而是零化命题。见证 `t`{.Agda} 带着它的成员关系和读式的证明。由 `out`{.Agda}，读式给出关于 `t`{.Agda} 的[底层]{.gloss}集合的等式，沿它传输就把成员关系移到这个值上。
 <!--ja-->
 **補題** (`member-out`{.Agda}) `member e C`{.Agda} が充足されるなら、`e`{.Agda} の値は `C`{.Agda} の解釈に属する。証明は `recΩ`{.Agda} で存在量化を除去する。ゴールは帰属関係なので零化命題だからである。証拠 `t`{.Agda} はその帰属関係と読解式の証明を伴う。`out`{.Agda} により読解式は `t`{.Agda} の基礎となる集合についての等式を与え、それに沿って輸送すると帰属関係が値へ移る。
 <!--/-->
@@ -757,7 +757,7 @@ tagAtL s k x = PairExpression.read
 <!--en-->
 **Theorem** (`tagAtL-adequate`{.Agda}) Satisfaction of `tagAtL s k x`{.Agda} equals the proposition that the underlying set of the entry at `s`{.Agda} is `pr (# k)`{.Agda} of the underlying set of the entry at `x`{.Agda}.
 <!--zh-->
-**定理** (`tagAtL-adequate`{.Agda}) `tagAtL s k x`{.Agda} 的满足关系，等于命题「`s`{.Agda} 处元素的底层集合是 `# k`{.Agda} 与 `x`{.Agda} 处元素的底层集合的 `pr`{.Agda}」。
+**定理** (`tagAtL-adequate`{.Agda}) `tagAtL s k x`{.Agda} 的满足关系，等于命题「`s`{.Agda} 处元素的[底层]{.gloss}集合是 `# k`{.Agda} 与 `x`{.Agda} 处元素的[底层]{.gloss}集合的 `pr`{.Agda}」。
 <!--ja-->
 **定理** (`tagAtL-adequate`{.Agda}) `tagAtL s k x`{.Agda} の充足は、`s`{.Agda} の要素の基礎となる集合が、`# k`{.Agda} と `x`{.Agda} の要素の基礎となる集合の `pr`{.Agda} であるという命題に等しい。
 <!--/-->
@@ -835,7 +835,7 @@ module _ {n : ℕ} (y : Fin n) (φ : Formula S (suc n)) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`extAt-out`{.Agda}) If `extAt y φ`{.Agda} is satisfied, then every element `z`{.Agda} whose underlying set belongs to the set at `y`{.Agda} satisfies `φ`{.Agda} in the extended environment. The proof is the first projection.
 <!--zh-->
-**引理** (`extAt-out`{.Agda}) 若 `extAt y φ`{.Agda} 被满足，则底层集合属于 `y`{.Agda} 处集合的每个元素 `z`{.Agda}，在扩张后的环境中满足 `φ`{.Agda}。证明是第一投影。
+**引理** (`extAt-out`{.Agda}) 若 `extAt y φ`{.Agda} 被满足，则[底层]{.gloss}集合属于 `y`{.Agda} 处集合的每个元素 `z`{.Agda}，在扩张后的环境中满足 `φ`{.Agda}。证明是第一投影。
 <!--ja-->
 **補題** (`extAt-out`{.Agda}) `extAt y φ`{.Agda} が充足されるなら、基礎となる集合が `y`{.Agda} の集合に属する各要素 `z`{.Agda} は、拡張された環境で `φ`{.Agda} を充足する。証明は第一射影である。
 <!--/-->
@@ -849,7 +849,7 @@ module _ {n : ℕ} (y : Fin n) (φ : Formula S (suc n)) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`extAt-in`{.Agda}) Conversely, every element `z`{.Agda} that satisfies `φ`{.Agda} in the extended environment has its underlying set in the set at `y`{.Agda}. The proof is the second projection.
 <!--zh-->
-**引理** (`extAt-in`{.Agda}) 反过来，在扩张后的环境中满足 `φ`{.Agda} 的每个元素 `z`{.Agda}，其底层集合属于 `y`{.Agda} 处的集合。证明是第二投影。
+**引理** (`extAt-in`{.Agda}) 反过来，在扩张后的环境中满足 `φ`{.Agda} 的每个元素 `z`{.Agda}，其[底层]{.gloss}集合属于 `y`{.Agda} 处的集合。证明是第二投影。
 <!--ja-->
 **補題** (`extAt-in`{.Agda}) 逆に、拡張された環境で `φ`{.Agda} を充足する各要素 `z`{.Agda} の基礎となる集合は、`y`{.Agda} の集合に属する。証明は第二射影である。
 <!--/-->
@@ -885,15 +885,15 @@ A key is an arity paired with a code, and the code is a tag paired with a payloa
 
 **Construction** (`arityTagPairAtL`{.Agda}) The formula `arityTagPairAtL c ar k a b`{.Agda} says that the entry at `c`{.Agda} is the pair of the entry at `ar`{.Agda} with the pair of the numeral `k`{.Agda} and the pair of the entries at `a`{.Agda} and `b`{.Agda}. This is the shape of a key whose payload has two components.
 <!--zh-->
-## 两层的键
+## 双重配对的键
 
-键是元数与码配成的对，而码是标签与载荷配成的对。因此识别键需要两层配对，而表达式读式可以处理任意的嵌套。元数保持为一个槽位，而不固定为某个数码，因为子句必须谈论元数本身。
+键是元数与码配成的对，而码是标签与载荷配成的对。因此识别键需要双重配对，而表达式读式可以处理任意的嵌套。元数保持为一个槽位，而不固定为某个数码，因为子句必须谈论元数本身。
 
 **构造** (`arityTagPairAtL`{.Agda}) 公式 `arityTagPairAtL c ar k a b`{.Agda} 说 `c`{.Agda} 处的元素是 `ar`{.Agda} 处元素与下述对所成的对：数码 `k`{.Agda} 与 `a`{.Agda}、`b`{.Agda} 处元素所成之对的配对。这是载荷有两个分量的键的形状。
 <!--ja-->
-## 二層の鍵
+## 二重の鍵
 
-鍵はアリティと符号の対であり、符号はタグとペイロードの対である。したがって鍵の認識には二層の対が要り、式の読解式は任意の入れ子を扱える。アリティは数項に固定せずスロットとして保つ。節がアリティそのものについて語らなければならないからである。
+鍵はアリティと符号の対であり、符号はタグとペイロードの対である。したがって鍵の認識には二重の対が要り、式の読解式は任意の入れ子を扱える。アリティは数項に固定せずスロットとして保つ。節がアリティそのものについて語らなければならないからである。
 
 **構成** (`arityTagPairAtL`{.Agda}) 論理式 `arityTagPairAtL c ar k a b`{.Agda} は、`c`{.Agda} の要素が、`ar`{.Agda} の要素と、数項 `k`{.Agda} と `a`{.Agda}、`b`{.Agda} の要素の対との対、との対であることを述べる。これはペイロードが二つの成分をもつ鍵の形である。
 <!--/-->
@@ -909,7 +909,7 @@ arityTagPairAtL c ar k a b = PairExpression.read
 <!--en-->
 **Theorem** (`arityTagPairAtL-adequate`{.Agda}) Satisfaction of `arityTagPairAtL c ar k a b`{.Agda} equals the proposition that the underlying set at `c`{.Agda} is the nested Kuratowski pair built from the underlying sets at `ar`{.Agda}, `a`{.Agda} and `b`{.Agda} and the numeral `# k`{.Agda}.
 <!--zh-->
-**定理** (`arityTagPairAtL-adequate`{.Agda}) `arityTagPairAtL c ar k a b`{.Agda} 的满足关系，等于命题「`c`{.Agda} 处的底层集合是由 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} 处的底层集合与数码 `# k`{.Agda} 搭成的嵌套 Kuratowski 有序对」。
+**定理** (`arityTagPairAtL-adequate`{.Agda}) `arityTagPairAtL c ar k a b`{.Agda} 的满足关系，等于命题「`c`{.Agda} 处的[底层]{.gloss}集合是由 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} 处的[底层]{.gloss}集合与数码 `# k`{.Agda} 搭成的嵌套 Kuratowski 有序对」。
 <!--ja-->
 **定理** (`arityTagPairAtL-adequate`{.Agda}) `arityTagPairAtL c ar k a b`{.Agda} の充足は、`c`{.Agda} の基礎となる集合が、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} の基礎となる集合と数項 `# k`{.Agda} から組み立てた入れ子の Kuratowski 順序対であるという命題に等しい。
 <!--/-->
@@ -955,7 +955,7 @@ arityTagAtL c ar k a = PairExpression.read
 <!--en-->
 **Theorem** (`arityTagAtL-adequate`{.Agda}) Satisfaction of `arityTagAtL c ar k a`{.Agda} equals the proposition that the underlying set at `c`{.Agda} is `pr`{.Agda} of the one at `ar`{.Agda} with `pr (# k)`{.Agda} of the one at `a`{.Agda}.
 <!--zh-->
-**定理** (`arityTagAtL-adequate`{.Agda}) `arityTagAtL c ar k a`{.Agda} 的满足关系，等于命题「`c`{.Agda} 处的底层集合是 `ar`{.Agda} 处底层集合与 `a`{.Agda} 处底层集合的 `pr (# k)`{.Agda} 所成的 `pr`{.Agda}」。
+**定理** (`arityTagAtL-adequate`{.Agda}) `arityTagAtL c ar k a`{.Agda} 的满足关系，等于命题「`c`{.Agda} 处的[底层]{.gloss}集合是 `ar`{.Agda} 处[底层]{.gloss}集合与 `a`{.Agda} 处[底层]{.gloss}集合的 `pr (# k)`{.Agda} 所成的 `pr`{.Agda}」。
 <!--ja-->
 **定理** (`arityTagAtL-adequate`{.Agda}) `arityTagAtL c ar k a`{.Agda} の充足は、`c`{.Agda} の基礎となる集合が、`ar`{.Agda} の基礎となる集合と、`a`{.Agda} の基礎となる集合の `pr (# k)`{.Agda} との `pr`{.Agda} であるという命題に等しい。
 <!--/-->
@@ -1034,7 +1034,7 @@ sucAtL i j = liftFo (sucAt i j) _
 <!--en-->
 **Theorem** (`sucAtL-adequate`{.Agda}) Satisfaction of `sucAtL i j`{.Agda} equals the proposition that the underlying set at `j`{.Agda} is `sucV`{.Agda} of the underlying set at `i`{.Agda}.
 <!--zh-->
-**定理** (`sucAtL-adequate`{.Agda}) `sucAtL i j`{.Agda} 的满足关系，等于命题「`j`{.Agda} 处的底层集合是 `i`{.Agda} 处底层集合的 `sucV`{.Agda}」。
+**定理** (`sucAtL-adequate`{.Agda}) `sucAtL i j`{.Agda} 的满足关系，等于命题「`j`{.Agda} 处的[底层]{.gloss}集合是 `i`{.Agda} 处[底层]{.gloss}集合的 `sucV`{.Agda}」。
 <!--ja-->
 **定理** (`sucAtL-adequate`{.Agda}) `sucAtL i j`{.Agda} の充足は、`j`{.Agda} の基礎となる集合が `i`{.Agda} の基礎となる集合の `sucV`{.Agda} であるという命題に等しい。
 <!--/-->
@@ -1172,7 +1172,7 @@ The formula `shiftPairAt`{.Agda} also has a trivial certificate, written `_`{.Ag
 <!--en-->
 The certificate `bddCons`{.Agda} follows the three conjuncts of `consAt`{.Agda} in order. The first conjunct is the entry for index zero, certified by `bddTag0`{.Agda} one binder deeper.
 <!--zh-->
-证书 `bddCons`{.Agda} 依次对应 `consAt`{.Agda} 的三个合取项。第一个合取项是下标零处的条目，由深一层约束子下的 `bddTag0`{.Agda} 证明。
+证书 `bddCons`{.Agda} 依次对应 `consAt`{.Agda} 的三个合取项。第一个合取项是下标零处的条目，由深一重约束子下的 `bddTag0`{.Agda} 证明。
 <!--ja-->
 証明書 `bddCons`{.Agda} は `consAt`{.Agda} の三つの連言項に順に従う。第一の連言項は添字零の項目であり、束縛子一つ分深い所での `bddTag0`{.Agda} が証明する。
 <!--/-->
@@ -1186,7 +1186,7 @@ The certificate `bddCons`{.Agda} follows the three conjuncts of `consAt`{.Agda} 
 <!--en-->
 The second conjunct says that every old entry has its shift in the new graph, and it is certified by `bddShift`{.Agda} two binders deep.
 <!--zh-->
-第二个合取项说旧图的每个条目都有其移位出现在新图中，它由深两层约束子下的 `bddShift`{.Agda} 证明。
+第二个合取项说旧图的每个条目都有其移位出现在新图中，它由深两重约束子下的 `bddShift`{.Agda} 证明。
 <!--ja-->
 第二の連言項は、古い各項目のずらしが新しいグラフにあることを述べ、束縛子二つ分深い所での `bddShift`{.Agda} が証明する。
 <!--/-->
@@ -1224,7 +1224,7 @@ consAtL e' m e = liftFo (consAt e' m e) (bddCons e' m e)
 <!--en-->
 **Theorem** (`consAtL-adequate`{.Agda}) Suppose that the underlying set at `e`{.Agda} is the graph `env g`{.Agda} of a family `g : Fin k → V♯`{.Agda}. Then satisfaction of `consAtL e' m e`{.Agda} equals the proposition that the underlying set at `e'`{.Agda} is the graph of `cons m' g`{.Agda}, where `m'`{.Agda} is the underlying set at `m`{.Agda}. The formula classifies a candidate against an environment that is already coded, and it does not construct one.
 <!--zh-->
-**定理** (`consAtL-adequate`{.Agda}) 设 `e`{.Agda} 处的底层集合是族 `g : Fin k → V♯`{.Agda} 的图 `env g`{.Agda}。那么 `consAtL e' m e`{.Agda} 的满足关系，等于命题「`e'`{.Agda} 处的底层集合是 `cons m' g`{.Agda} 的图，其中 `m'`{.Agda} 是 `m`{.Agda} 处的底层集合」。这条公式针对一个已经编码的环境对候选作分类，而不构造环境。
+**定理** (`consAtL-adequate`{.Agda}) 设 `e`{.Agda} 处的[底层]{.gloss}集合是族 `g : Fin k → V♯`{.Agda} 的图 `env g`{.Agda}。那么 `consAtL e' m e`{.Agda} 的满足关系，等于命题「`e'`{.Agda} 处的[底层]{.gloss}集合是 `cons m' g`{.Agda} 的图，其中 `m'`{.Agda} 是 `m`{.Agda} 处的[底层]{.gloss}集合」。这条公式针对一个已经编码的环境对候选作分类，而不构造环境。
 <!--ja-->
 **定理** (`consAtL-adequate`{.Agda}) `e`{.Agda} の基礎となる集合が、族 `g : Fin k → V♯`{.Agda} のグラフ `env g`{.Agda} であるとする。このとき `consAtL e' m e`{.Agda} の充足は、`e'`{.Agda} の基礎となる集合が `cons m' g`{.Agda} のグラフであるという命題に等しい。ここで `m'`{.Agda} は `m`{.Agda} の基礎となる集合である。この論理式は、すでに符号化された環境に対して候補を分類するだけで、環境を構成しない。
 <!--/-->

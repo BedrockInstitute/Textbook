@@ -60,7 +60,7 @@ Why supply an equality relation instead of using Agda's path equality `x ≡ y`{
 <!--en-->
 **Definition** (`ZFStructure`{.Agda}) At carrier level `ℓ`, the `record`{.Agda} takes a truth-value type `Ω` as a parameter. Its fields are a carrier `S : Type ℓ`{.Agda}, a proof that `S` is an h-set, and two relations `S → S → Ω`{.Agda} for equality and membership. The level of `Ω` need not equal `ℓ`. Keeping this underlying definition general lets us choose the truth values separately. No laws for either relation are assumed.
 <!--zh-->
-**定义** (`ZFStructure`{.Agda}) 给定载体的等级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义结构。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的等级不必与 `ℓ` 相同。这样，底层定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
+**定义** (`ZFStructure`{.Agda}) 给定载体的等级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义结构。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的等级不必与 `ℓ` 相同。这样，[底层]{.gloss}定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
 <!--ja-->
 **定義** (`ZFStructure`{.Agda}) 台がレベル `ℓ` にあるとき、このレコードは真理値の型 `Ω` を引数に取る。フィールドは台 `S : Type ℓ`{.Agda}、`S` が h-集合である証明、および等号と所属を解釈する二つの `S → S → Ω`{.Agda} 型の関係である。`Ω` のレベルは `ℓ` と一致しなくてもよい。基礎となる定義をこのように一般的に保ち、具体的な真理値は別に選ぶ。この時点で二つの関係には法則を課さない。
 <!--/-->
@@ -214,7 +214,7 @@ The structure's fields are re-exported, and the truth-value object is used under
 <!--en-->
 Suppose a class `M`{.Agda} selects some elements of the carrier. If `x`{.Agda} is selected and `y`{.Agda} belongs to `x`{.Agda} according to the structure, must `y`{.Agda} also be selected? A **transitive class** is one for which the answer is yes. This is closure under *members*, not under subsets. Transitivity is a condition on a class, not a field of the structure, and it uses the underlying membership proof type, so it is stated here, where the truth-value object is fixed.
 <!--zh-->
-设类 `M`{.Agda} 选出了载体中的一部分对象。若 `x`{.Agda} 已被选中，`y`{.Agda} 又按结构中的成员关系属于 `x`{.Agda}，那么 `y`{.Agda} 是否也被选中？如果答案总是肯定的，就称 `M`{.Agda} 为**传递类**。这里要求的是对*元素*闭合，而不是对子集闭合。传递性是对类的要求，不是结构的字段；它使用成员关系的底层证明类型，因此在这里陈述，此处真值对象已经固定。
+设类 `M`{.Agda} 选出了载体中的一部分对象。若 `x`{.Agda} 已被选中，`y`{.Agda} 又按结构中的成员关系属于 `x`{.Agda}，那么 `y`{.Agda} 是否也被选中？如果答案总是肯定的，就称 `M`{.Agda} 为**传递类**。这里要求的是对*元素*闭合，而不是对子集闭合。传递性是对类的要求，不是结构的字段；它使用成员关系的[底层]{.gloss}证明类型，因此在这里陈述，此处真值对象已经固定。
 <!--ja-->
 クラス `M`{.Agda} が台の元をいくつか選ぶとする。選ばれた `x`{.Agda} に、構造の所属関係によって `y`{.Agda} が属するなら、`y`{.Agda} も選ばれるだろうか。常にそうなるクラスを**推移的クラス**という。これは*要素*についての閉性であり、部分集合についての閉性ではない。推移性はクラスに課す条件であって構造のフィールドではなく、所属の基礎となる証明の型を使うので、真理値対象を固定したここで述べる。
 <!--/-->
@@ -264,8 +264,8 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 | --- | --- | --- |
 | `t ∈̇ u`{.Agda} | 两个[词项]{.term-ref #object-term} | 尚未赋予真值的[公式]{.term-ref #object-formula} |
 | `x ∈ˢ y`{.Agda} | 两个载体元素 | `Ω`{.Agda} 中的真值 |
-| `x ∈ᵗ y`{.Agda} | 同样的两个元素 | 由真值对象给出的 `x ∈ˢ y`{.Agda} 的底层证明类型 |
-| `x ∈ᶜ M`{.Agda} | 一个元素与一个类 | `M x`{.Agda} 的底层证明类型 |
+| `x ∈ᵗ y`{.Agda} | 同样的两个元素 | 由真值对象给出的 `x ∈ˢ y`{.Agda} 的[底层]{.gloss}证明类型 |
+| `x ∈ᶜ M`{.Agda} | 一个元素与一个类 | `M x`{.Agda} 的[底层]{.gloss}证明类型 |
 : 四种成员关系记号各自的用途
 <!--ja-->
 よく似た所属の記法にも、それぞれ異なる役割がある。特に[クラス]{.term-ref #class}は述語 `M : S → hProp ℓ`{.Agda} であり、`Ω`{.Agda} ではなくホストの命題に値をとる。したがって `x ∈ᶜ M`{.Agda} は元がその述語を満たすかを問い、台の二つの元を比較するものではない。
@@ -421,7 +421,7 @@ Third, the environment of a lifted substitution is the extended environment of t
 <!--en-->
 **Construction** (`hyperdoctrine`{.Agda}) The semantic hyperdoctrine of the structure. Its predicates form a set because `Ω`{.Agda} is one; entailment is pointwise implication of underlying propositions, and antisymmetry is extensionality of truth values.
 <!--zh-->
-**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词预层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是底层命题的逐点蕴涵，反对称性就是真值的外延性。
+**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词预层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是[底层]{.gloss}命题的逐点蕴涵，反对称性就是真值的外延性。
 <!--ja-->
 **構成** (`hyperdoctrine`{.Agda}) 構造の意味論的なハイパードクトリン。`Ω`{.Agda} が集合なので述語は集合をなす。含意関係は基礎命題の各点での含意であり、反対称律は真理値の外延性である。
 <!--/-->
@@ -437,7 +437,7 @@ Third, the environment of a lifted substitution is the extended environment of t
 <!--en-->
 The predicates form a set, entailment is pointwise implication of underlying propositions, and the order laws hold pointwise.
 <!--zh-->
-谓词构成集合，蕴含关系是底层命题的逐点蕴涵，序的规律逐点成立。
+谓词构成集合，蕴含关系是[底层]{.gloss}命题的逐点蕴涵，序的规律逐点成立。
 <!--ja-->
 述語は集合をなし、含意関係は基礎命題の各点での含意であり、順序の法則は各点で成り立つ。
 <!--/-->

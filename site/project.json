@@ -23,6 +23,17 @@
   "numbered_theorems": {"Origin": [0, 1, 2, 3, 4]},
   "catalog": "site/reading-catalog.json",
   "glossary": "site/glossary.toml",
+  "glosses": {
+    "zh": {
+      "底层": {"en": "underlying"},
+      "外层": {"en": "outer", "auto": true},
+      "内层": {"en": "inner", "auto": true},
+      "最外层": {"en": "outermost", "auto": true},
+      "最内层": {"en": "innermost", "auto": true},
+      "层面": {"en": "level", "auto": true},
+      "元层": {"en": "meta-level", "auto": true}
+    }
+  },
   "highlighted": "_build/html",
   "types": "_build/types.json",
   "expression_types": "_build/expression-types.json",

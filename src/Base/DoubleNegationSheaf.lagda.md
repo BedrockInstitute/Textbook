@@ -26,7 +26,7 @@ The foundation of this book does not assume excluded middle, so a proposition ca
 - 哪些命题无需任何公理就能消去双重否定？
 - 基础词汇中的析取与存在量化都是命题截断。能否用始终停留在这类命题之中的运算来代替它们？
 <!--ja-->
-本書の基礎は排中律を仮定しないので、一般には命題をその否定の反駁によって証明することはできない。それでもある種の命題は、構造上の理由から公理なしでこの古典的規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。本章はこのような命題と、それに似た振る舞いをする型を切り出す。[反論不能な命題]{.term-ref #irrefutable-proposition}と、それに関する[零化命題]{.term-ref #null-proposition}を定義し、それらが論理演算について閉じていることを示し、この概念を任意の型へ層として拡張し、値がふたたびこの性質をもつ存在量化を構成する。本章を導く問いは二つである。
+本書の基礎は排中律を仮定しないので、一般には命題をその否定の反駁によって証明することはできない。それでもある種の命題は、構造上の理由から公理なしでこの古典的規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。本章はこのような命題と、それに似た振る舞いをする型を切り出す。[反論不能な命題]{.term-ref #irrefutable-proposition}と、それに関する[零化命題]{.term-ref #null-proposition}を定義し、それらが論理演算について閉じていることを示し、この概念を任意の型へ[層]{.term-ref #sheaf}として拡張し、値がふたたびこの性質をもつ存在量化を構成する。本章を導く問いは二つである。
 
 - どの命題が、公理なしで二重否定を除去できるか。
 - 基礎語彙の選言と存在量化は命題的切り詰めである。これらを、そのような命題の中にとどまる演算で置き換えられるか。
@@ -56,19 +56,19 @@ isIrrefutable P = ⟨ ¬ ¬ P ⟩
 
 Double-negation elimination asks that `¬ ¬ Q`{.Agda} imply `Q`{.Agda}. A closely related requirement mentions only irrefutable hypotheses: `Q`{.Agda} holds whenever it follows from one. The irrefutable hypotheses are taken at a fixed level `ℓ₀`{.Agda}, because the propositions of all levels together do not form a type.
 
-**Definition** (`isNull`{.Agda}) Let `ℓ₀`{.Agda} be a level. A proposition `Q`{.Agda} is null for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, every function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}. In homotopy type theory this is nullness with respect to the irrefutable propositions: since `Q`{.Agda} is a proposition, the condition says that the constant map from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} is an equivalence. The name says that irrefutable hypotheses are nullified for `Q`{.Agda}: if `Q`{.Agda} follows from an irrefutable proposition, it holds outright, so such a hypothesis can be erased.
+**Definition** (`isNull`{.Agda}) Let `ℓ₀`{.Agda} be a level. A proposition `Q`{.Agda} is null for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, every function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}. In homotopy type theory this is nullness with respect to the irrefutable propositions: since `Q`{.Agda} is a proposition, the condition says that the constant map from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} is an equivalence. The name says that, from the point of view of a null proposition `Q`{.Agda}, every irrefutable proposition is nullified to the true one: deriving `Q`{.Agda} from an irrefutable proposition is as good as proving `Q`{.Agda} outright.
 <!--zh-->
 ## [零化命题]{.term-intro #null-proposition}
 
 双重否定消去要求由 `¬ ¬ Q`{.Agda} 推出 `Q`{.Agda}。一个与之密切相关的要求只涉及不可反驳的假设：只要 `Q`{.Agda} 能从某个不可反驳的假设推出，它就成立。不可反驳的假设取在一个固定等级 `ℓ₀`{.Agda} 上，因为所有等级的命题合在一起并不构成一个类型。
 
-**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于不可反驳命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。顾名思义，不可反驳的假设对 `Q`{.Agda} 被「零化」了：只要 `Q`{.Agda} 能由不可反驳的命题推出，它就直接成立，那个假设可以抹去。
+**定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于不可反驳命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。顾名思义，在零化命题 `Q`{.Agda} 看来，每个不可反驳命题都被「零化」成了真命题：从不可反驳命题推出 `Q`{.Agda}，就等于直接证明了 `Q`{.Agda}。
 <!--ja-->
 ## [零化命題]{.term-intro #null-proposition}
 
 二重否定除去は、`¬ ¬ Q`{.Agda} から `Q`{.Agda} が導かれることを求める。これと密接に関係する要請は、反論不能な仮定だけに言及する。すなわち、`Q`{.Agda} は反論不能な仮定から導かれさえすれば成り立つ。反論不能な仮定は固定したレベル `ℓ₀`{.Agda} でとる。すべてのレベルの命題を合わせたものは型をなさないからである。
 
-**定義** (`isNull`{.Agda}) `ℓ₀`{.Agda} をレベルとする。各反論不能な `P : hProp ℓ₀`{.Agda} について、各関数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が `Q`{.Agda} の証明を与えるとき、命題 `Q`{.Agda} は `ℓ₀`{.Agda} に関して零化的であるという。ホモトピー型理論では、これは反論不能な命題に関する零化性である。`Q`{.Agda} は命題なので、この条件は `⟨ Q ⟩`{.Agda} から `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} への定値写像が同値であることにほかならない。名前のとおり、反論不能な仮定は `Q`{.Agda} に対して「零化」される。`Q`{.Agda} が反論不能な命題から従うなら、`Q`{.Agda} はそのまま成り立つので、その仮定は消してよい。
+**定義** (`isNull`{.Agda}) `ℓ₀`{.Agda} をレベルとする。各反論不能な `P : hProp ℓ₀`{.Agda} について、各関数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が `Q`{.Agda} の証明を与えるとき、命題 `Q`{.Agda} は `ℓ₀`{.Agda} に関して零化的であるという。ホモトピー型理論では、これは反論不能な命題に関する零化性である。`Q`{.Agda} は命題なので、この条件は `⟨ Q ⟩`{.Agda} から `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} への定値写像が同値であることにほかならない。名前のとおり、零化命題 `Q`{.Agda} から見ると、反論不能な命題はどれも真な命題へと「零化」されている。反論不能な命題から `Q`{.Agda} を導くことは、`Q`{.Agda} をそのまま証明することと同じである。
 <!--/-->
 
 ```agda
@@ -92,17 +92,17 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 ```
 
 <!--en-->
-**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. The superscript `♯`{.Agda} after a name marks the layer of null propositions and sheaves throughout the book.
+**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. Throughout the book, the superscript `♯`{.Agda} after a name marks a [sheafified]{.term-intro #sheafified} notion, one that belongs to the side of null propositions and sheaves.
 
 - `hProp♯`{.Agda} The type `hProp♯ ℓ₀ ℓ`{.Agda} pairs a proposition at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is null for `ℓ₀`{.Agda}.
 - `⟨_⟩♯`{.Agda} The type `⟨ A ⟩♯`{.Agda} is the underlying type of the proposition in `A`{.Agda}. Its argument is written as the unfolded pair type, from which Agda can read off both levels; from `hProp♯ ℓ₀ ℓ`{.Agda} alone it could not recover `ℓ`{.Agda} inside `ℓ-max ℓ₀ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记零化命题与层这一层面。
+**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记[层化]{.term-intro #sheafified}的概念，即属于零化命题与层这一侧的概念。
 
 - `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
 - `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个等级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
 <!--ja-->
-**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの `♯`{.Agda} は、本書全体で零化命題と層の層面を表す。
+**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの `♯`{.Agda} は、本書全体で[層化]{.term-intro #sheafified}された概念、すなわち零化命題と[層]{.term-ref #sheaf}の側に属する概念を表す。
 
 - `hProp♯`{.Agda} 型 `hProp♯ ℓ₀ ℓ`{.Agda} は、レベル `ℓ-max ℓ₀ ℓ`{.Agda} の命題と、それが `ℓ₀`{.Agda} に関して零化命題であることの証明を対にする。
 - `⟨_⟩♯`{.Agda} 型 `⟨ A ⟩♯`{.Agda} は `A`{.Agda} に含まれる命題の基礎型である。引数は展開した対の型として書かれており、Agda はそこから二つのレベルを読み取れる。`hProp♯ ℓ₀ ℓ`{.Agda} だけからでは、`ℓ-max ℓ₀ ℓ`{.Agda} の中の `ℓ`{.Agda} を復元できない。
@@ -366,11 +366,11 @@ Gluing and separation make sense for every type, not only for propositions. A ty
 
 **定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的层。
 <!--ja-->
-## 層
+## [層]{.term-intro #sheaf}
 
 貼り合わせと分離は、命題に限らずすべての型について意味をもつ。反論不能な命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
 
-**定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する[層]{.term-intro #sheaf}と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
+**定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する層と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
 <!--/-->
 
 ```agda
@@ -865,7 +865,7 @@ The truth values of `Ω♯ ℓ`{.Agda} sit one level above the irrefutable hypot
 <!--en-->
 **Lemma** (`Ω₀≡`{.Agda}) Two small truth values are equal when each implies the other. This is `hProp♯≡`{.Agda} with both levels given: the level `ℓ-max ℓ ℓ`{.Agda} of the underlying proposition reduces to `ℓ`{.Agda}, so Agda cannot recover the two levels from it.
 <!--zh-->
-**引理** (`Ω₀≡`{.Agda}) 两个小真值若互相蕴涵则相等。这就是写明两个等级的 `hProp♯≡`{.Agda}：底层命题的等级 `ℓ-max ℓ ℓ`{.Agda} 化简为 `ℓ`{.Agda}，所以 Agda 无法从中还原这两个等级。
+**引理** (`Ω₀≡`{.Agda}) 两个小真值若互相蕴涵则相等。这就是写明两个等级的 `hProp♯≡`{.Agda}：[底层]{.gloss}命题的等级 `ℓ-max ℓ ℓ`{.Agda} 化简为 `ℓ`{.Agda}，所以 Agda 无法从中还原这两个等级。
 <!--ja-->
 **補題** (`Ω₀≡`{.Agda}) 二つの小さな真理値は、互いに他を含意すれば等しい。これは二つのレベルを明示した `hProp♯≡`{.Agda} である。基礎となる命題のレベル `ℓ-max ℓ ℓ`{.Agda} は `ℓ`{.Agda} に簡約されるので、Agda はそこから二つのレベルを復元できない。
 <!--/-->

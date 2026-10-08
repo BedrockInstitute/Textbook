@@ -59,13 +59,13 @@ Because the formula cannot be chosen from the key, the conclusion is stated unde
 <!--zh-->
 ## 恢复要求什么
 
-对码的递归被交给一个键的集合。集合对子码封闭，所以任何成员的直接部分的键也是成员；集合又是良构的，所以每个成员都具有十种构造子形状之一。到这里还没有任何东西说明这样的成员是某个公式的键。原则上，成员可能是载荷为杂项的键，而形状谓词只看过一层的深度。本章表明，封闭性与良构性合在一起就排除了这种情形。每个成员都是所选常元字母表上某个公式的键，公式通过逐个构造子地下降到各部分而恢复。
+对码的递归被交给一个键的集合。集合对子码封闭，所以任何成员的直接部分的键也是成员；集合又是良构的，所以每个成员都具有十种构造子形状之一。到这里还没有任何东西说明这样的成员是某个公式的键。原则上，成员可能是载荷为杂项的键，而形状谓词只看过一重的深度。本章表明，封闭性与良构性合在一起就排除了这种情形。每个成员都是所选常元字母表上某个公式的键，公式通过逐个构造子地下降到各部分而恢复。
 
 因为公式不能从键中选出，结论用层化存在量化陈述：公式仅仅存在。公式通过它们在模型 `L` 中的键来读取，层级中的成员关系写作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 復元が求めるもの
 
-符号についての再帰には、鍵の集合が渡される。その集合は部分符号について閉じていて、どの要素についてもその直接の部分の鍵が要素になり、また整形式であって、どの要素も十種類の構成子の形のどれかをもつ。しかし、そのような要素が論理式の鍵であることは、まだ何も述べられていない。原理的には、ペイロードが無意味な鍵が要素になりうるし、形の述語は一層の深さしか見なかった。本章は、閉性と整形式性が合わさればそれが排除されることを示す。どの要素も、選ばれた定数のアルファベット上のある論理式の鍵であり、論理式は部分へ構成子ごとに下降して復元される。
+符号についての再帰には、鍵の集合が渡される。その集合は部分符号について閉じていて、どの要素についてもその直接の部分の鍵が要素になり、また整形式であって、どの要素も十種類の構成子の形のどれかをもつ。しかし、そのような要素が論理式の鍵であることは、まだ何も述べられていない。原理的には、ペイロードが無意味な鍵が要素になりうるし、形の述語は一段の深さしか見なかった。本章は、閉性と整形式性が合わさればそれが排除されることを示す。どの要素も、選ばれた定数のアルファベット上のある論理式の鍵であり、論理式は部分へ構成子ごとに下降して復元される。
 
 論理式は鍵から選べないので、結論は層化存在量化で述べる。論理式は単に存在する。論理式は、モデル `L` での鍵を通して読まれ、階層の帰属関係を `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
@@ -117,7 +117,7 @@ keyOf n x = prʟ (numeralL n) x
 <!--en-->
 **Lemma** (`keyOf-fst`{.Agda}) The underlying set of the key is `pr (# n) (x .fst)`{.Agda}. The pair `prʟ`{.Agda} of the model projects to the pair `pr`{.Agda} of the hierarchy by `prʟ-fst`{.Agda}, and `numeralL-fst`{.Agda} identifies the first component with the ambient numeral.
 <!--zh-->
-**引理** (`keyOf-fst`{.Agda}) 键的底层集合是 `pr (# n) (x .fst)`{.Agda}。模型的有序对 `prʟ`{.Agda} 经 `prʟ-fst`{.Agda} 投影为层级的有序对 `pr`{.Agda}，而 `numeralL-fst`{.Agda} 把第一分量等同于周遭数码。
+**引理** (`keyOf-fst`{.Agda}) 键的[底层]{.gloss}集合是 `pr (# n) (x .fst)`{.Agda}。模型的有序对 `prʟ`{.Agda} 经 `prʟ-fst`{.Agda} 投影为层级的有序对 `pr`{.Agda}，而 `numeralL-fst`{.Agda} 把第一分量等同于周遭数码。
 <!--ja-->
 **補題** (`keyOf-fst`{.Agda}) 鍵の基礎となる集合は `pr (# n) (x .fst)`{.Agda} である。モデルの順序対 `prʟ`{.Agda} は `prʟ-fst`{.Agda} により階層の順序対 `pr`{.Agda} に射影され、`numeralL-fst`{.Agda} が第一成分を周囲の数項と同一視する。
 <!--/-->
@@ -271,7 +271,7 @@ The step takes a rank `r`{.Agda} and the induction hypothesis `IH`{.Agda} for ev
 <!--en-->
 The well-formedness says that the key of `z`{.Agda} belongs to the set, so `peel`{.Agda} merely produces a peeled witness for the key. The goal is a sheaf existential, so `bind♯`{.Agda} opens the witness, and `fill`{.Agda} below builds the formula from it in each of the ten cases. The name `D`{.Agda} abbreviates the underlying set of the set of keys.
 <!--zh-->
-合式性说 `z`{.Agda} 的键属于该集合，所以 `peel`{.Agda} 仅仅产生这个键的剥离见证。目标是层化存在量化，所以 `bind♯`{.Agda} 打开见证，下面的 `fill`{.Agda} 在十种情形中分别由它构造公式。名字 `D`{.Agda} 缩写键的集合的底层集合。
+合式性说 `z`{.Agda} 的键属于该集合，所以 `peel`{.Agda} 仅仅产生这个键的剥离见证。目标是层化存在量化，所以 `bind♯`{.Agda} 打开见证，下面的 `fill`{.Agda} 在十种情形中分别由它构造公式。名字 `D`{.Agda} 缩写键的集合的[底层]{.gloss}集合。
 <!--ja-->
 適格性は `z`{.Agda} の鍵が集合に属することを述べるので、`peel`{.Agda} はその鍵の剥がした後の証人を単に生成する。目標は層化存在量化なので、`bind♯`{.Agda} が証人を開き、下の `fill`{.Agda} が十の場合のそれぞれで、それから論理式を作る。名前 `D`{.Agda} は、鍵の集合の基礎となる集合の略記である。
 <!--/-->
@@ -307,7 +307,7 @@ A peeled witness for the key of `z`{.Agda} carries an equation `(keyOf j z) .fst
 
 键的剥离见证带着等式 `(keyOf j z) .fst ≡ pr (N .fst) p`{.Agda}，其中有元数项 `N`{.Agda} 与载荷 `p`{.Agda}。三个小事实在这条等式与递归所用的数据之间做转换。
 
-**引理** (`split`{.Agda}) 这条等式分别给出元数与码：`# j`{.Agda} 等于 `N`{.Agda} 的底层集合，`z`{.Agda} 的码等于载荷 `p`{.Agda}。证明是有序对的单射性 `pr-inj`{.Agda}，作用于用 `keyOf-fst`{.Agda} 改写键之后的等式。
+**引理** (`split`{.Agda}) 这条等式分别给出元数与码：`# j`{.Agda} 等于 `N`{.Agda} 的[底层]{.gloss}集合，`z`{.Agda} 的码等于载荷 `p`{.Agda}。证明是有序对的单射性 `pr-inj`{.Agda}，作用于用 `keyOf-fst`{.Agda} 改写键之后的等式。
 <!--ja-->
 ## 鍵の等式を読む
 

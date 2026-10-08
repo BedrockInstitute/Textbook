@@ -16,11 +16,11 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the limit stage (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the [limit stage]{.term-intro #limit-stage} (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成极限层上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的层都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的层上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把层的编号与这条局部的序合成[极限层]{.term-intro #limit-stage}上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、極限段階上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、[極限段階]{.term-intro #limit-stage}上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
@@ -1743,19 +1743,19 @@ The two outcomes are built in the same way, and the clause below shows the case 
 </details>
 
 <!--en-->
-## The finite stages
+## The [finite stages]{.term-intro #finite-stage}
 
 The finite stages are the stages `Lset (# n)`{.Agda} indexed by numerals. We define the order `before n`{.Agda} on sets by recursion on `n`{.Agda}, and prove by the same recursion that it orders the stage `n`{.Agda}. The stage zero is empty, and nothing precedes anything there. The order of the stage `suc n`{.Agda} is the earliest disagreement over the stage `n`{.Agda}, with the order `before n`{.Agda} of the stage below as the base order. The recursion carries a tally, trichotomy and transitivity, and nothing else. Irreflexivity holds at every stage without induction, and well-foundedness is derived afresh at each stage from the finite search.
 
 **Definition** (`Tri-map`{.Agda}) The helper `Tri-map`{.Agda} applies one function in each alternative of a three-way comparison. It will convert the trichotomy proved about two sets into the trichotomy about two points of a stage, which carry in addition a membership proof.
 <!--zh-->
-## 有限层
+## [有限层]{.term-intro #finite-stage}
 
 有限层是以数码为索引的层 `Lset (# n)`{.Agda}。我们对 `n`{.Agda} 递归地在集合上定义序 `before n`{.Agda}，并用同一个递归证明它给层 `n`{.Agda} 定序。零层是空的，其中没有什么先于什么。层 `suc n`{.Agda} 的序是在层 `n`{.Agda} 之上的最早分歧，以下一层的序 `before n`{.Agda} 作为基序。递归携带一份清单、三分律和传递性，不携带别的。非自反性在每一层都成立，无需归纳，良基性则在每一层由有限搜索重新导出。
 
 **定义** (`Tri-map`{.Agda}) 辅助函数 `Tri-map`{.Agda} 在三向比较的每个可能性中各用一个函数。它将把关于两个集合证得的三分律转换成关于一个层的两个点的三分律，这两个点另外还带有成员关系证明。
 <!--ja-->
-## 有限段階
+## [有限段階]{.term-intro #finite-stage}
 
 有限段階とは、数項で添字づけられた段階 `Lset (# n)`{.Agda} のことである。集合上の順序 `before n`{.Agda} を `n`{.Agda} についての再帰で定義し、同じ再帰でそれが段階 `n`{.Agda} を順序づけることを証明する。段階零は空で、そこでは何も何かに先行しない。段階 `suc n`{.Agda} の順序は、段階 `n`{.Agda} の上の最初の相違であり、基底の順序には一つ下の段階の順序 `before n`{.Agda} を用いる。再帰が運ぶのは tally と三分律と推移性だけである。非反射性は帰納法なしにどの段階でも成り立ち、整礎性は各段階で有限探索から改めて導く。
 
@@ -1863,9 +1863,9 @@ Membership is a proposition, so two points with the same underlying set are equa
 **构造** (`Point`{.Agda} `Below`{.Agda})
 
 - `Point`{.Agda} 是一个层的点所成的类型：一个集合连同它属于 `finiteStage n`{.Agda} 的证明。搜索机制在类型上工作，所以需要把点作成一个类型。
-- `Below`{.Agda} 是在两个点的底层集合处读取的关系 `before n`{.Agda}。
+- `Below`{.Agda} 是在两个点的[底层]{.gloss}集合处读取的关系 `before n`{.Agda}。
 
-成员关系是命题，所以底层集合相同的两个点相等。正是这一事实使我们能在关于集合的陈述与关于点的陈述之间往返。
+成员关系是命题，所以[底层]{.gloss}集合相同的两个点相等。正是这一事实使我们能在关于集合的陈述与关于点的陈述之间往返。
 <!--ja-->
 **構成** (`Point`{.Agda} `Below`{.Agda})
 
@@ -1931,7 +1931,7 @@ Opening the data `r`{.Agda} makes its fields available and re-exports them, and 
 <!--en-->
 **Lemma** (`triPoint`{.Agda}) The trichotomy of `before n`{.Agda} about sets gives trichotomy of `Below n`{.Agda} about points. The function `Tri-map`{.Agda} leaves the two relations alone, and in the middle alternative `Σ≡Prop`{.Agda} turns the equality of the underlying sets into an equality of points, because the second component is a membership proof. All of this takes place under `map♯`{.Agda}.
 <!--zh-->
-**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三分律，给出关于点的 `Below n`{.Agda} 的三分律。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把底层集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
+**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三分律，给出关于点的 `Below n`{.Agda} 的三分律。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把[底层]{.gloss}集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
 <!--ja-->
 **補題** (`triPoint`{.Agda}) 集合についての `before n`{.Agda} の三分律から、点についての `Below n`{.Agda} の三分律が得られる。関数 `Tri-map`{.Agda} は二つの関係には手を付けず、中央の場合では `Σ≡Prop`{.Agda} が基礎となる集合の等しさを点の等しさに変える。第二成分は所属の証明だからである。これらはすべて `map♯`{.Agda} の下で行う。
 <!--/-->
@@ -1999,7 +1999,7 @@ For the points of the stage we now have a trichotomous relation, irreflexivity a
 <!--en-->
 **Proof** Apply `least`{.Agda} to the property of points that `P`{.Agda} defines on their underlying sets, with the witness repackaged from a triple into a point and a proof. The output is a point `m`{.Agda} together with its leastness. The set-level statement is reassembled from the point and the certificate, and the leastness clause applies the certificate to the point `(b , b∈)`{.Agda}.
 <!--zh-->
-**证明** 把 `least`{.Agda} 用于 `P`{.Agda} 在点的底层集合上所定义的点的性质，并把见证从三元组重新打包为一个点和一个证明。输出是一个点 `m`{.Agda} 连同它的最小性。集合层面的陈述由点和证书重新装配，最小性子句把证书作用于点 `(b , b∈)`{.Agda}。
+**证明** 把 `least`{.Agda} 用于 `P`{.Agda} 在点的[底层]{.gloss}集合上所定义的点的性质，并把见证从三元组重新打包为一个点和一个证明。输出是一个点 `m`{.Agda} 连同它的最小性。集合层面的陈述由点和证书重新装配，最小性子句把证书作用于点 `(b , b∈)`{.Agda}。
 <!--ja-->
 **証明** `P`{.Agda} が点の基礎となる集合の上に定める点の性質に `least`{.Agda} を適用する。このとき証人は三つ組から点と証明の組に詰め替える。出力は点 `m`{.Agda} とその最小性である。集合についての主張は点と証明書から組み立て直し、最小性の節では証明書を点 `(b , b∈)`{.Agda} に適用する。
 <!--/-->
@@ -2181,19 +2181,19 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 ## The limit stage
 
-A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such stage index is its level. We compare two members by their levels first, and by the order of the finite stage at that level second. Two members of different levels are compared by the levels alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the level and one on accessibility inside a finite stage.
+A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such [stage index]{.term-ref #stage-index} is its level. We compare two members by their levels first, and by the order of the finite stage at that level second. Two members of different levels are compared by the levels alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the level and one on accessibility inside a finite stage.
 
 **Definition** (`Limit`{.Agda}) The members of the limit stage form a type: a set together with a proof that it belongs to `Lset ω`{.Agda}.
 <!--zh-->
 ## 极限层
 
-极限层 `Lset ω`{.Agda} 的成员属于某个有限层，使其属于的最小层索引就是它的首现层索引，简称层次。我们先按层次比较两个成员，再按该层次上有限层的序比较。层次不同的两个成员只按层次比较，所以不同有限层的序之间既不需要也不断言任何相容性。良基性由两重嵌套的归纳证明，一重对层次，另一重对有限层内部的可及性。
+极限层 `Lset ω`{.Agda} 的成员属于某个有限层，使其属于的最小[层索引]{.term-ref #stage-index}就是它的首现[层索引]{.term-ref #stage-index}，简称层次。我们先按层次比较两个成员，再按该层次上有限层的序比较。层次不同的两个成员只按层次比较，所以不同有限层的序之间既不需要也不断言任何相容性。良基性由两重嵌套的归纳证明，一重对层次，另一重对有限层内部的可及性。
 
 **定义** (`Limit`{.Agda}) 极限层的成员构成一个类型：一个集合连同它属于 `Lset ω`{.Agda} 的证明。
 <!--ja-->
 ## 極限段階
 
-極限段階 `Lset ω`{.Agda} の要素はある有限段階に属し、そのような段階の添字のうち最小のものがその要素の水準である。二つの要素は、まず水準で比べ、次にその水準での有限段階の順序で比べる。水準の異なる二つの要素は水準だけで比べるので、異なる有限段階の順序の間の整合性は必要でもなく、主張もされない。整礎性は二重の入れ子の帰納法で証明する。一つは水準についての帰納法、もう一つは有限段階の内部での到達可能性についての帰納法である。
+極限段階 `Lset ω`{.Agda} の要素はある有限段階に属し、そのような[段階の添字]{.term-ref #stage-index}のうち最小のものがその要素の水準である。二つの要素は、まず水準で比べ、次にその水準での有限段階の順序で比べる。水準の異なる二つの要素は水準だけで比べるので、異なる有限段階の順序の間の整合性は必要でもなく、主張もされない。整礎性は二重の入れ子の帰納法で証明する。一つは水準についての帰納法、もう一つは有限段階の内部での到達可能性についての帰納法である。
 
 **定義** (`Limit`{.Agda}) 極限段階の要素は型をなす。集合と、それが `Lset ω`{.Agda} に属することの証明の組である。
 <!--/-->
@@ -2236,7 +2236,7 @@ Let `δ`{.Agda} equal the numeral `# k`{.Agda}. Then `x`{.Agda} is a definable s
 <!--zh-->
 设 `δ`{.Agda} 等于数码 `# k`{.Agda}。那么 `x`{.Agda} 是 `Lset (# k)`{.Agda} 的可定义子集，而 `Lset-suc`{.Agda} 把 `Lset (# (suc k))`{.Agda} 等同于 `Lset (# k)`{.Agda} 的可定义子集的集合。于是 `x`{.Agda} 属于指标为 `suc k`{.Agda} 的有限层：出现所在层的指标，比在 `ω`{.Agda} 之内找到的数码大一。
 <!--ja-->
-`δ`{.Agda} が数項 `# k`{.Agda} に等しいとする。すると `x`{.Agda} は `Lset (# k)`{.Agda} の定義可能部分集合であり、`Lset-suc`{.Agda} が `Lset (# (suc k))`{.Agda} を `Lset (# k)`{.Agda} の定義可能部分集合の集合と同一視する。したがって `x`{.Agda} は添字 `suc k`{.Agda} の有限段階に属する。現れる段階の添字は、`ω`{.Agda} の中で見つかった数項より一つ大きい。
+`δ`{.Agda} が数項 `# k`{.Agda} に等しいとする。すると `x`{.Agda} は `Lset (# k)`{.Agda} の定義可能部分集合であり、`Lset-suc`{.Agda} が `Lset (# (suc k))`{.Agda} を `Lset (# k)`{.Agda} の定義可能部分集合の集合と同一視する。したがって `x`{.Agda} は添字 `suc k`{.Agda} の有限段階に属する。現れる[段階の添字]{.term-ref #stage-index}は、`ω`{.Agda} の中で見つかった数項より一つ大きい。
 <!--/-->
 
 ```agda
@@ -2248,9 +2248,9 @@ Let `δ`{.Agda} equal the numeral `# k`{.Agda}. Then `x`{.Agda} is a definable s
 <!--en-->
 **Definition** (`IsLevel`{.Agda}) A numeral `k`{.Agda} is the *level* of a member `a`{.Agda} when `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The level is the index of the first finite stage in which `a`{.Agda} appears.
 <!--zh-->
-**定义** (`IsLevel`{.Agda}) 当成员 `a`{.Agda} 属于 `finiteStage k`{.Agda} 而不属于任何更早的有限层时，称数码 `k`{.Agda} 是 `a`{.Agda} 的首现层索引，简称层次。层次是 `a`{.Agda} 首次出现的有限层的指标。
+**定义** (`IsLevel`{.Agda}) 当成员 `a`{.Agda} 属于 `finiteStage k`{.Agda} 而不属于任何更早的有限层时，称数码 `k`{.Agda} 是 `a`{.Agda} 的首现[层索引]{.term-ref #stage-index}，简称层次。层次是 `a`{.Agda} 首次出现的有限层的指标。
 <!--ja-->
-**定義** (`IsLevel`{.Agda}) 数項 `k`{.Agda} が要素 `a`{.Agda} の*水準*であるとは、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことをいう。水準は `a`{.Agda} が最初に現れる有限段階の添字である。
+**定義** (`IsLevel`{.Agda}) 数項 `k`{.Agda} が要素 `a`{.Agda} の*水準*であるとは、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことをいう。水準は `a`{.Agda} が最初に現れる有限[段階の添字]{.term-ref #stage-index}である。
 <!--/-->
 
 ```agda

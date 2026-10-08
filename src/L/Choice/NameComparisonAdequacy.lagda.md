@@ -90,7 +90,7 @@ Filling goes from the meta-language into the formula. Given a name, we insert it
 <!--en-->
 We first fix the structure in which the formulas are interpreted and a few tools for vectors. Then we fix a constructible set `A`{.Agda} with a well-order of its members, show how a parameter vector passes between the meta-language and an environment, define the witnesses that fill the denotation clause, and prove the adequacy of `NameAt`{.Agda}. Least names and one comparison step follow from it. An element of `S`{.Agda} is a set of the hierarchy `V♯`{.Agda} together with a proof that it is constructible, and environments are vectors of such elements. For two of them, `x ∈ˢ y`{.Agda} is the null proposition that `x`{.Agda} belongs to `y`{.Agda} in the constructible structure. The relation `_∈ᵗ_`{.Agda} is the membership of the hierarchy itself, stated as a type for the underlying sets. It is the form in which membership is transported and compared below.
 <!--zh-->
-我们先固定解释公式的结构和几件处理向量的工具；然后固定一个可构造集合 `A`{.Agda} 及其元素上的良序，说明参数向量如何在元语言与环境之间往返，定义填充指称子句的见证，并证明 `NameAt`{.Agda} 的充分性；最小名字与一步比较随之而来。`S`{.Agda} 的元素是层级 `V♯`{.Agda} 中的一个集合，连同它可构造的证明，环境就是这类元素的向量。对其中两个元素，`x ∈ˢ y`{.Agda} 是「在可构造结构中 `x`{.Agda} 属于 `y`{.Agda}」这一零化命题。关系 `_∈ᵗ_`{.Agda} 是层级自身的成员关系，作为底层集合之间的类型陈述；下文传输与比较成员关系时，用的就是这一形式。
+我们先固定解释公式的结构和几件处理向量的工具；然后固定一个可构造集合 `A`{.Agda} 及其元素上的良序，说明参数向量如何在元语言与环境之间往返，定义填充指称子句的见证，并证明 `NameAt`{.Agda} 的充分性；最小名字与一步比较随之而来。`S`{.Agda} 的元素是层级 `V♯`{.Agda} 中的一个集合，连同它可构造的证明，环境就是这类元素的向量。对其中两个元素，`x ∈ˢ y`{.Agda} 是「在可构造结构中 `x`{.Agda} 属于 `y`{.Agda}」这一零化命题。关系 `_∈ᵗ_`{.Agda} 是层级自身的成员关系，作为[底层]{.gloss}集合之间的类型陈述；下文传输与比较成员关系时，用的就是这一形式。
 <!--ja-->
 まず、論理式を解釈する構造と、ベクトルを扱う道具をいくつか固定する。次に、構成可能集合 `A`{.Agda} とその要素の整列順序を固定し、パラメータのベクトルがメタ言語と環境のあいだをどう行き来するかを示し、表示の節を満たす証人を定義して、`NameAt`{.Agda} の妥当性を証明する。最小の名前と一回の比較の段階はそこから導かれる。`S`{.Agda} の要素は、階層 `V♯`{.Agda} の集合と、それが構成可能であることの証明の組であり、環境はこの種の要素のベクトルである。その二つの要素について、`x ∈ˢ y`{.Agda} は、構成可能な構造で `x`{.Agda} が `y`{.Agda} に属するという零化命題である。関係 `_∈ᵗ_`{.Agda} は階層そのものの所属を、基礎となる集合の間の型として述べたものである。以下で所属を輸送したり比較したりするときは、この形を用いる。
 <!--/-->
@@ -168,9 +168,9 @@ The code, arity and graph of the second name lie at `s6b`{.Agda}, `a6b`{.Agda} a
 <!--en-->
 The parameters of a name are presented in two ways in the arguments below. A vector of members of `A`{.Agda} is mapped entry by entry into model elements, and a family recovered from an environment is tabulated as a vector. In both cases an entry has to be read back, and one lemma removes each of the two layers of presentation.
 <!--zh-->
-下文的论证以两种方式呈现名字的参数。`A`{.Agda} 的元素所成的向量被逐项映射为模型元素，而从环境恢复出的族被列表化为向量。两种情形都要把条目读回来，每一层呈现各由一条引理消去。
+下文的论证以两种方式呈现名字的参数。`A`{.Agda} 的元素所成的向量被逐项映射为模型元素，而从环境恢复出的族被列表化为向量。两种情形都要把条目读回来，每一重呈现各由一条引理消去。
 <!--ja-->
-以下の議論では、名前のパラメータが二通りに提示される。`A`{.Agda} の要素のベクトルは成分ごとにモデルの要素へ写され、環境から復元された族はベクトルとして表にまとめられる。どちらの場合も成分を読み戻す必要があり、二つの提示の層をそれぞれ一つの補題が取り除く。
+以下の議論では、名前のパラメータが二通りに提示される。`A`{.Agda} の要素のベクトルは成分ごとにモデルの要素へ写され、環境から復元された族はベクトルとして表にまとめられる。どちらの場合も成分を読み戻す必要があり、提示の二つの段をそれぞれ一つの補題が取り除く。
 <!--/-->
 
 <!--en-->
@@ -241,7 +241,7 @@ module At (A : V♯) (pA : ⟨ isL A ⟩) (w : SWO♯ ⟪ A ⟫) where
 <!--en-->
 We write `Aʟ`{.Agda} for the pair of `A`{.Agda} and its proof, an element of `S`{.Agda}. Formulas below use this element as their carrier, not only its underlying set: the type of a formula and of its satisfaction set depends on the whole element, including the proof of constructibility. The module `Naming A w`{.Agda} supplies the meta-language side against which adequacy is measured, and it is opened privately as `NM`{.Agda}.
 <!--zh-->
-我们把 `A`{.Agda} 与它的证明所成的序对记作 `Aʟ`{.Agda}，它是 `S`{.Agda} 的元素。下文的公式以这个元素而不仅仅是它的底层集合作载体：公式的类型及其满足关系集依赖于整个元素，包括可构造性的证明。模块 `Naming A w`{.Agda} 提供衡量充分性的元语言一侧，并以 `NM`{.Agda} 为名私有地打开。
+我们把 `A`{.Agda} 与它的证明所成的序对记作 `Aʟ`{.Agda}，它是 `S`{.Agda} 的元素。下文的公式以这个元素而不仅仅是它的[底层]{.gloss}集合作载体：公式的类型及其满足关系集依赖于整个元素，包括可构造性的证明。模块 `Naming A w`{.Agda} 提供衡量充分性的元语言一侧，并以 `NM`{.Agda} 为名私有地打开。
 <!--ja-->
 `A`{.Agda} とその証明の対を `Aʟ`{.Agda} と書く。これは `S`{.Agda} の要素である。以下の論理式は、その基礎となる集合だけでなく、この要素を台として用いる。論理式の型とその充足関係集合は、構成可能性の証明も含めた要素全体に依存するからである。モジュール `Naming A w`{.Agda} は、妥当性の基準となるメタ言語の側を与え、`NM`{.Agda} という名前で非公開に開かれる。
 <!--/-->
@@ -471,7 +471,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--en-->
 **Lemma** (`envAt-fst`{.Agda}) The underlying set of `envAt t m`{.Agda} is `envGraph Aʟ (environment t m)`{.Agda}, the canonical graph of the candidate followed by the parameters. Formulas inspect the underlying set of an element, and this is the presentation that the extension formula `consAtL`{.Agda} and the domain formula `domAt`{.Agda} both need. The proof is `envFor-graph`{.Agda}.
 <!--zh-->
-**引理** (`envAt-fst`{.Agda}) `envAt t m`{.Agda} 的底层集合是 `envGraph Aʟ (environment t m)`{.Agda}，即候选元素之后接参数的典范图。公式考察的是元素的底层集合，扩张公式 `consAtL`{.Agda} 与定义域公式 `domAt`{.Agda} 需要的都是这种呈现。证明是 `envFor-graph`{.Agda}。
+**引理** (`envAt-fst`{.Agda}) `envAt t m`{.Agda} 的[底层]{.gloss}集合是 `envGraph Aʟ (environment t m)`{.Agda}，即候选元素之后接参数的典范图。公式考察的是元素的[底层]{.gloss}集合，扩张公式 `consAtL`{.Agda} 与定义域公式 `domAt`{.Agda} 需要的都是这种呈现。证明是 `envFor-graph`{.Agda}。
 <!--ja-->
 **補題** (`envAt-fst`{.Agda}) `envAt t m`{.Agda} の基礎となる集合は `envGraph Aʟ (environment t m)`{.Agda} であり、これは候補の要素にパラメータが続く標準的なグラフである。論理式が調べるのは要素の基礎集合であり、拡張の論理式 `consAtL`{.Agda} も定義域の論理式 `domAt`{.Agda} も、この提示を必要とする。証明は `envFor-graph`{.Agda} である。
 <!--/-->
@@ -491,7 +491,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 **构造** (`numAt`{.Agda} `numAt-fst`{.Agda})
 
 - `numAt`{.Agda} 是第二个见证。对数 `j`{.Agda}，`numAt j`{.Agda} 用冯·诺伊曼数码 `# j`{.Agda} 及其可构造性证明 `numL j`{.Agda} 表示它。指称论证在 `suc (arity t)`{.Agda} 处使用它，这是扩张环境的长度：候选元素占一个位置，`arity t`{.Agda} 个位置留给参数。
-- `numAt-fst`{.Agda} 说明 `numAt j`{.Agda} 的底层集合是 `# j`{.Agda}，由 `refl`{.Agda} 得到。它把元语言中扩张向量的长度与 `domAt`{.Agda} 所见的数码连接起来。
+- `numAt-fst`{.Agda} 说明 `numAt j`{.Agda} 的[底层]{.gloss}集合是 `# j`{.Agda}，由 `refl`{.Agda} 得到。它把元语言中扩张向量的长度与 `domAt`{.Agda} 所见的数码连接起来。
 <!--ja-->
 **構成** (`numAt`{.Agda} `numAt-fst`{.Agda})
 
@@ -523,7 +523,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--en-->
 **Lemma** (`keyAt-fst`{.Agda}) The underlying set of `keyAt t`{.Agda} is the key `keyS Aʟ (embed (formula t))`{.Agda} of the code-set interface. Later arguments can therefore use the packaged element while reasoning about the concrete ordered pair supplied by `keyS`{.Agda}. The proof is `keyIn≡`{.Agda}.
 <!--zh-->
-**引理** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} 的底层集合是码集接口的键 `keyS Aʟ (embed (formula t))`{.Agda}。因此后文的论证可以使用包装好的元素，同时对 `keyS`{.Agda} 给出的具体有序对作推理。证明是 `keyIn≡`{.Agda}。
+**引理** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} 的[底层]{.gloss}集合是码集接口的键 `keyS Aʟ (embed (formula t))`{.Agda}。因此后文的论证可以使用包装好的元素，同时对 `keyS`{.Agda} 给出的具体有序对作推理。证明是 `keyIn≡`{.Agda}。
 <!--ja-->
 **補題** (`keyAt-fst`{.Agda}) `keyAt t`{.Agda} の基礎集合は、符号集合のインターフェースの鍵 `keyS Aʟ (embed (formula t))`{.Agda} である。したがって後の議論は、まとめられた要素を使いながら、`keyS`{.Agda} が与える具体的な順序対について推論できる。証明は `keyIn≡`{.Agda} である。
 <!--/-->
@@ -563,7 +563,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--en-->
 **Lemma** (`valOf-at`{.Agda}) Let `ψ`{.Agda} be a formula over the members of `A`{.Agda}, and let `x`{.Agda} be an element whose underlying set is the key of `ψ`{.Agda}. Then `valOf x x∈`{.Agda} is the satisfaction set `Sat Aʟ (mapFo (asConst Aʟ) ψ)`{.Agda} of `ψ`{.Agda}. The sealed block that proves it is opened by `unfolding valOf`{.Agda}, which makes the definition of `valOf`{.Agda} available there.
 <!--zh-->
-**引理** (`valOf-at`{.Agda}) 设 `ψ`{.Agda} 是常元取自 `A`{.Agda} 之元素的公式，`x`{.Agda} 是底层集合为 `ψ`{.Agda} 的键的元素。则 `valOf x x∈`{.Agda} 就是 `ψ`{.Agda} 的满足关系集 `Sat Aʟ (mapFo (asConst Aʟ) ψ)`{.Agda}。证明它的封存块以 `unfolding valOf`{.Agda} 打开，使 `valOf`{.Agda} 的定义在那里可用。
+**引理** (`valOf-at`{.Agda}) 设 `ψ`{.Agda} 是常元取自 `A`{.Agda} 之元素的公式，`x`{.Agda} 是[底层]{.gloss}集合为 `ψ`{.Agda} 的键的元素。则 `valOf x x∈`{.Agda} 就是 `ψ`{.Agda} 的满足关系集 `Sat Aʟ (mapFo (asConst Aʟ) ψ)`{.Agda}。证明它的封存块以 `unfolding valOf`{.Agda} 打开，使 `valOf`{.Agda} 的定义在那里可用。
 <!--ja-->
 **補題** (`valOf-at`{.Agda}) `ψ`{.Agda} を `A`{.Agda} の要素を定数とする論理式とし、`x`{.Agda} を基礎集合が `ψ`{.Agda} の鍵である要素とする。このとき `valOf x x∈`{.Agda} は `ψ`{.Agda} の充足関係集合 `Sat Aʟ (mapFo (asConst Aʟ) ψ)`{.Agda} である。これを証明する封じられたブロックは `unfolding valOf`{.Agda} で開かれ、そこでは `valOf`{.Agda} の定義が使える。
 <!--/-->
@@ -592,7 +592,7 @@ The denotation clause `DenoteBody`{.Agda} has four existential witnesses of its 
 <!--en-->
 **Lemma** (`valOf-sat`{.Agda}) Under the same assumptions, an element `z`{.Agda} whose underlying set is the graph of an assignment `δ`{.Agda} belongs to `valOf x x∈`{.Agda} exactly when `δ`{.Agda} satisfies `ψ`{.Agda} in the model. This is the table law `val-sat`{.Agda} for the sealed `valOf`{.Agda}, and the denotation argument reads it in both directions.
 <!--zh-->
-**引理** (`valOf-sat`{.Agda}) 在同样的假设下，底层集合是赋值 `δ`{.Agda} 的图的元素 `z`{.Agda}，属于 `valOf x x∈`{.Agda}，当且仅当 `δ`{.Agda} 在模型中满足 `ψ`{.Agda}。这是表的定律 `val-sat`{.Agda} 针对封存后的 `valOf`{.Agda} 的形式，指称论证会在两个方向上使用它。
+**引理** (`valOf-sat`{.Agda}) 在同样的假设下，[底层]{.gloss}集合是赋值 `δ`{.Agda} 的图的元素 `z`{.Agda}，属于 `valOf x x∈`{.Agda}，当且仅当 `δ`{.Agda} 在模型中满足 `ψ`{.Agda}。这是表的定律 `val-sat`{.Agda} 针对封存后的 `valOf`{.Agda} 的形式，指称论证会在两个方向上使用它。
 <!--ja-->
 **補題** (`valOf-sat`{.Agda}) 同じ仮定のもとで、基礎集合が割り当て `δ`{.Agda} のグラフである要素 `z`{.Agda} が `valOf x x∈`{.Agda} に属することは、`δ`{.Agda} がモデルで `ψ`{.Agda} を満たすことと同値である。これは表の法則 `val-sat`{.Agda} を封じられた `valOf`{.Agda} について述べたものであり、表示の議論はこれを両方の向きに読む。
 <!--/-->
@@ -672,7 +672,7 @@ To compare the key of a name's formula with the key used by the table, first obs
 <!--en-->
 **Lemma** (`keyCode`{.Agda}) The table key of `embed χ`{.Agda}, for a formula `χ`{.Agda} with `m`{.Agda} variable positions, is the ordered pair of the numeral `# m`{.Agda} with the underlying set of `limitCode χ`{.Agda}. The key pairs the number of variable positions with the code of the formula. By `sameEmbed`{.Agda} this code is the code of `embed χ`{.Agda}, and the proof is congruence of the pairing along `sameEmbed`{.Agda}. For a name, where `m`{.Agda} is `suc (arity t)`{.Agda}, this is the equation that aligns the table key with the pair of the length numeral and the code of the formula.
 <!--zh-->
-**引理** (`keyCode`{.Agda}) 对有 `m`{.Agda} 个变元位置的公式 `χ`{.Agda}，`embed χ`{.Agda} 的表键，是数码 `# m`{.Agda} 与 `limitCode χ`{.Agda} 的底层集合所成的有序对。键把变元位置的个数与公式的码配成对；由 `sameEmbed`{.Agda}，这个码就是 `embed χ`{.Agda} 的码，证明是配对运算沿 `sameEmbed`{.Agda} 的同余。对名字而言，`m`{.Agda} 取 `suc (arity t)`{.Agda}，这个等式使表键与「长度数码和公式码所成的对」对齐。
+**引理** (`keyCode`{.Agda}) 对有 `m`{.Agda} 个变元位置的公式 `χ`{.Agda}，`embed χ`{.Agda} 的表键，是数码 `# m`{.Agda} 与 `limitCode χ`{.Agda} 的[底层]{.gloss}集合所成的有序对。键把变元位置的个数与公式的码配成对；由 `sameEmbed`{.Agda}，这个码就是 `embed χ`{.Agda} 的码，证明是配对运算沿 `sameEmbed`{.Agda} 的同余。对名字而言，`m`{.Agda} 取 `suc (arity t)`{.Agda}，这个等式使表键与「长度数码和公式码所成的对」对齐。
 <!--ja-->
 **補題** (`keyCode`{.Agda}) `m`{.Agda} 個の変数位置をもつ論理式 `χ`{.Agda} について、`embed χ`{.Agda} の表の鍵は、数項 `# m`{.Agda} と `limitCode χ`{.Agda} の基礎集合の順序対である。鍵は変数位置の個数と論理式の符号を組にしたものである。`sameEmbed`{.Agda} により、この符号は `embed χ`{.Agda} の符号であり、証明は `sameEmbed`{.Agda} に沿った対の構成の合同性である。名前については `m`{.Agda} が `suc (arity t)`{.Agda} であり、この等式が、表の鍵を、長さの数項と論理式の符号の対に揃える。
 <!--/-->
@@ -701,7 +701,7 @@ To compare the key of a name's formula with the key used by the table, first obs
 <!--en-->
 **Lemma** (`valuesL`{.Agda}) Every entry of the extended environment is constructible. The entry at an index `i`{.Agda} is the candidate or one of the parameters, and either way it carries a proof that its underlying set belongs to `A`{.Agda}. Since `A`{.Agda} is constructible, `isL-trans`{.Agda} makes the entry constructible. This pointwise fact is the premise on constructibility that `domAt-fill`{.Agda} and `domAt-numeral`{.Agda} require.
 <!--zh-->
-**引理** (`valuesL`{.Agda}) 扩张环境的每个条目都是可构造的。索引 `i`{.Agda} 处的条目是候选元素或某个参数，无论哪种，它都带有「其底层集合属于 `A`{.Agda}」的证明。因为 `A`{.Agda} 可构造，`isL-trans`{.Agda} 使该条目可构造。这一逐点的事实，正是 `domAt-fill`{.Agda} 与 `domAt-numeral`{.Agda} 所要求的可构造性前提。
+**引理** (`valuesL`{.Agda}) 扩张环境的每个条目都是可构造的。索引 `i`{.Agda} 处的条目是候选元素或某个参数，无论哪种，它都带有「其[底层]{.gloss}集合属于 `A`{.Agda}」的证明。因为 `A`{.Agda} 可构造，`isL-trans`{.Agda} 使该条目可构造。这一逐点的事实，正是 `domAt-fill`{.Agda} 与 `domAt-numeral`{.Agda} 所要求的可构造性前提。
 <!--ja-->
 **補題** (`valuesL`{.Agda}) 拡張された環境のすべての成分は構成可能である。添字 `i`{.Agda} の成分は候補の要素かパラメータのいずれかで、どちらの場合も、その基礎集合が `A`{.Agda} に属する証明を伴う。`A`{.Agda} は構成可能なので、`isL-trans`{.Agda} によりその成分も構成可能である。この点ごとの事実が、`domAt-fill`{.Agda} と `domAt-numeral`{.Agda} の要求する構成可能性の前提である。
 <!--/-->
@@ -761,7 +761,7 @@ The denotation clause of `NameAt`{.Agda} is the formula `DenoteBody`{.Agda}. A s
 <!--en-->
 The module `Named`{.Agda} compares the positions of `NameAt`{.Agda} with one name `t`{.Agda}. The positions are the carrier `B`{.Agda}, the code sets `C`{.Agda} of the carrier and `C₀`{.Agda} of the empty alphabet, the code `s`{.Agda}, the arity `a`{.Agda}, the parameter graph `e`{.Agda} and the denotation `d`{.Agda}. The equation `qB`{.Agda} identifies the whole element at `B`{.Agda} with `Aʟ`{.Agda}, proof included, whereas `qC`{.Agda} and `q₀`{.Agda} identify only underlying sets. The difference is forced by the use: formulas below are typed over the members of the element at `B`{.Agda}, while membership in a code set observes only underlying sets.
 <!--zh-->
-模块 `Named`{.Agda} 把 `NameAt`{.Agda} 的各个位置与一个名字 `t`{.Agda} 作比较。这些位置是：载体 `B`{.Agda}，载体的码集 `C`{.Agda} 与空字母表的码集 `C₀`{.Agda}，码 `s`{.Agda}，元数 `a`{.Agda}，参数图 `e`{.Agda} 以及指称 `d`{.Agda}。等式 `qB`{.Agda} 把 `B`{.Agda} 处的整个元素 (包括证明) 等同于 `Aʟ`{.Agda}，而 `qC`{.Agda} 与 `q₀`{.Agda} 只等同底层集合。这个区别由用法决定：下文的公式以 `B`{.Agda} 处元素的成员为类型的基础，而码集的成员关系只观察底层集合。
+模块 `Named`{.Agda} 把 `NameAt`{.Agda} 的各个位置与一个名字 `t`{.Agda} 作比较。这些位置是：载体 `B`{.Agda}，载体的码集 `C`{.Agda} 与空字母表的码集 `C₀`{.Agda}，码 `s`{.Agda}，元数 `a`{.Agda}，参数图 `e`{.Agda} 以及指称 `d`{.Agda}。等式 `qB`{.Agda} 把 `B`{.Agda} 处的整个元素 (包括证明) 等同于 `Aʟ`{.Agda}，而 `qC`{.Agda} 与 `q₀`{.Agda} 只等同[底层]{.gloss}集合。这个区别由用法决定：下文的公式以 `B`{.Agda} 处元素的成员为类型的基础，而码集的成员关系只观察[底层]{.gloss}集合。
 <!--ja-->
 モジュール `Named`{.Agda} は、`NameAt`{.Agda} の各位置を一つの名前 `t`{.Agda} と比べる。位置は、台 `B`{.Agda}、台の符号集合 `C`{.Agda} と空アルファベットの符号集合 `C₀`{.Agda}、符号 `s`{.Agda}、アリティ `a`{.Agda}、パラメータのグラフ `e`{.Agda}、表示 `d`{.Agda} である。等式 `qB`{.Agda} は `B`{.Agda} の要素全体を証明も含めて `Aʟ`{.Agda} と同一視し、`qC`{.Agda} と `q₀`{.Agda} は基礎集合だけを同一視する。この違いは使い方から決まる。以下の論理式の型は `B`{.Agda} の要素のメンバーを基にしており、符号集合への所属は基礎集合だけを観察するからである。
 <!--/-->
@@ -794,7 +794,7 @@ The dependence on the carrier is isolated in `Fo`{.Agda}. For an element `X`{.Ag
 <!--en-->
 **Construction** (`ψAt`{.Agda}) For a name `t`{.Agda}, the formula `formula t`{.Agda} has no constants, and `embed`{.Agda} regards it as a formula over the carrier `Aʟ`{.Agda}. Transport along `sym qB`{.Agda} moves its type from `Fo Aʟ`{.Agda} to `Fo (lookup B γ)`{.Agda}, which gives `ψAt t`{.Agda}. The transport is possible because `qB`{.Agda} identifies the complete element, not only its underlying set.
 <!--zh-->
-**构造** (`ψAt`{.Agda}) 对名字 `t`{.Agda}，公式 `formula t`{.Agda} 不含常元，`embed`{.Agda} 把它看作载体 `Aʟ`{.Agda} 上的公式。沿 `sym qB`{.Agda} 传输，把它的类型从 `Fo Aʟ`{.Agda} 移到 `Fo (lookup B γ)`{.Agda}，便得到 `ψAt t`{.Agda}。这一传输之所以可行，是因为 `qB`{.Agda} 等同的是完整的元素，而不只是它的底层集合。
+**构造** (`ψAt`{.Agda}) 对名字 `t`{.Agda}，公式 `formula t`{.Agda} 不含常元，`embed`{.Agda} 把它看作载体 `Aʟ`{.Agda} 上的公式。沿 `sym qB`{.Agda} 传输，把它的类型从 `Fo Aʟ`{.Agda} 移到 `Fo (lookup B γ)`{.Agda}，便得到 `ψAt t`{.Agda}。这一传输之所以可行，是因为 `qB`{.Agda} 等同的是完整的元素，而不只是它的[底层]{.gloss}集合。
 <!--ja-->
 **構成** (`ψAt`{.Agda}) 名前 `t`{.Agda} について、論理式 `formula t`{.Agda} は定数を含まず、`embed`{.Agda} がそれを台 `Aʟ`{.Agda} 上の論理式とみなす。`sym qB`{.Agda} に沿った輸送がその型を `Fo Aʟ`{.Agda} から `Fo (lookup B γ)`{.Agda} へ移し、`ψAt t`{.Agda} が得られる。輸送が可能なのは、`qB`{.Agda} が基礎集合だけでなく完全な要素を同一視するからである。
 <!--/-->
@@ -807,7 +807,7 @@ The dependence on the carrier is isolated in `Fo`{.Agda}. For an element `X`{.Ag
 <!--en-->
 **Lemma** (`keyψ`{.Agda}) The key of `ψAt t`{.Agda} over the carrier at `B`{.Agda} has the same underlying set as the key of `embed (formula t)`{.Agda} over `Aʟ`{.Agda}.
 <!--zh-->
-**引理** (`keyψ`{.Agda}) `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的键，与 `embed (formula t)`{.Agda} 在 `Aʟ`{.Agda} 上的键具有相同的底层集合。
+**引理** (`keyψ`{.Agda}) `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的键，与 `embed (formula t)`{.Agda} 在 `Aʟ`{.Agda} 上的键具有相同的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`keyψ`{.Agda}) `B`{.Agda} の台の上での `ψAt t`{.Agda} の鍵は、`Aʟ`{.Agda} の上での `embed (formula t)`{.Agda} の鍵と同じ基礎集合をもつ。
 <!--/-->
@@ -834,7 +834,7 @@ The dependence on the carrier is isolated in `Fo`{.Agda}. For an element `X`{.Ag
 <!--en-->
 **Lemma** (`satψ`{.Agda}) The same holds for satisfaction sets. The set `Sat (lookup B γ) (mapFo (asConst (lookup B γ)) (ψAt t))`{.Agda} and the set `Sat Aʟ (mapFo (asConst Aʟ) (embed (formula t)))`{.Agda} have the same underlying set.
 <!--zh-->
-**引理** (`satψ`{.Agda}) 满足关系集也是如此：集合 `Sat (lookup B γ) (mapFo (asConst (lookup B γ)) (ψAt t))`{.Agda} 与集合 `Sat Aʟ (mapFo (asConst Aʟ) (embed (formula t)))`{.Agda} 具有相同的底层集合。
+**引理** (`satψ`{.Agda}) 满足关系集也是如此：集合 `Sat (lookup B γ) (mapFo (asConst (lookup B γ)) (ψAt t))`{.Agda} 与集合 `Sat Aʟ (mapFo (asConst Aʟ) (embed (formula t)))`{.Agda} 具有相同的[底层]{.gloss}集合。
 <!--ja-->
 **補題** (`satψ`{.Agda}) 充足関係集合についても同じことが成り立つ。集合 `Sat (lookup B γ) (mapFo (asConst (lookup B γ)) (ψAt t))`{.Agda} と集合 `Sat Aʟ (mapFo (asConst Aʟ) (embed (formula t)))`{.Agda} は同じ基礎集合をもつ。
 <!--/-->
@@ -932,7 +932,7 @@ The parameters of a name lie in the small type `⟪ A ⟫`{.Agda}. Mapping `NM.D
 <!--en-->
 **Proof** Start from the sealed key. `keyAt-fst`{.Agda} exposes the key of the code set, and `keyCode`{.Agda} computes it as the pair of `# (suc (arity t))`{.Agda} with the code of the formula. The equation `qs`{.Agda} replaces the code by the set at `s`{.Agda}. The last congruence uses `numAt-fst`{.Agda} in the reverse direction and replaces the numeral by the underlying set of `numAt (suc (arity t))`{.Agda}, which is the form that `DenoteOf`{.Agda} asks for.
 <!--zh-->
-**证明** 从封存的键出发。`keyAt-fst`{.Agda} 显露码集的键，`keyCode`{.Agda} 把它算作 `# (suc (arity t))`{.Agda} 与公式码所成的有序对。等式 `qs`{.Agda} 把码换成位置 `s`{.Agda} 处的集合。最后一步同余反向使用 `numAt-fst`{.Agda}，把数码换成 `numAt (suc (arity t))`{.Agda} 的底层集合，这正是 `DenoteOf`{.Agda} 所要求的形式。
+**证明** 从封存的键出发。`keyAt-fst`{.Agda} 显露码集的键，`keyCode`{.Agda} 把它算作 `# (suc (arity t))`{.Agda} 与公式码所成的有序对。等式 `qs`{.Agda} 把码换成位置 `s`{.Agda} 处的集合。最后一步同余反向使用 `numAt-fst`{.Agda}，把数码换成 `numAt (suc (arity t))`{.Agda} 的[底层]{.gloss}集合，这正是 `DenoteOf`{.Agda} 所要求的形式。
 <!--ja-->
 **証明** 封じられた鍵から始める。`keyAt-fst`{.Agda} が符号集合の鍵を露わにし、`keyCode`{.Agda} がそれを `# (suc (arity t))`{.Agda} と論理式の符号の対として計算する。等式 `qs`{.Agda} が符号を位置 `s`{.Agda} の集合に置き換える。最後の合同では `numAt-fst`{.Agda} を逆向きに使い、数項を `numAt (suc (arity t))`{.Agda} の基礎集合に置き換える。これが `DenoteOf`{.Agda} の求める形である。
 <!--/-->
@@ -947,7 +947,7 @@ The parameters of a name lie in the small type `⟪ A ⟫`{.Agda}. Mapping `NM.D
 <!--en-->
 **Lemma** (`denote-fill`{.Agda}) Let `m`{.Agda} be a member of `⟪ A ⟫`{.Agda} and let `z`{.Agda} be an element of `S`{.Agda} with the same underlying set. If this set belongs to `denote t`{.Agda}, then `DenoteOf B C s e γ z`{.Agda} holds.
 <!--zh-->
-**引理** (`denote-fill`{.Agda}) 设 `m`{.Agda} 是 `⟪ A ⟫`{.Agda} 的元素，`z`{.Agda} 是 `S`{.Agda} 中底层集合与之相同的元素。若这个集合属于 `denote t`{.Agda}，则 `DenoteOf B C s e γ z`{.Agda} 成立。
+**引理** (`denote-fill`{.Agda}) 设 `m`{.Agda} 是 `⟪ A ⟫`{.Agda} 的元素，`z`{.Agda} 是 `S`{.Agda} 中[底层]{.gloss}集合与之相同的元素。若这个集合属于 `denote t`{.Agda}，则 `DenoteOf B C s e γ z`{.Agda} 成立。
 <!--ja-->
 **補題** (`denote-fill`{.Agda}) `m`{.Agda} を `⟪ A ⟫`{.Agda} の要素とし、`z`{.Agda} を基礎集合が同じ `S`{.Agda} の要素とする。この集合が `denote t`{.Agda} に属するならば、`DenoteOf B C s e γ z`{.Agda} が成り立つ。
 <!--/-->
@@ -1002,7 +1002,7 @@ The second condition fixes the domain of the extended environment. Its length is
 <!--en-->
 The domain lemma must also see the chosen witnesses as the sets it compares. The equation `envAt-fst t m`{.Agda} exposes the graph underlying `envAt t m`{.Agda}, and `numAt-fst (suc (arity t))`{.Agda} exposes the numeral underlying the length witness. With these two projections the domain formula says that the numeral is the length of the chosen environment.
 <!--zh-->
-定义域引理还必须把所选的见证看作它所比较的集合。等式 `envAt-fst t m`{.Agda} 显露 `envAt t m`{.Agda} 的底层图，`numAt-fst (suc (arity t))`{.Agda} 显露长度见证的底层数码。借助这两个投影，定义域公式说的就是该数码是所选环境的长度。
+定义域引理还必须把所选的见证看作它所比较的集合。等式 `envAt-fst t m`{.Agda} 显露 `envAt t m`{.Agda} 的[底层]{.gloss}图，`numAt-fst (suc (arity t))`{.Agda} 显露长度见证的[底层]{.gloss}数码。借助这两个投影，定义域公式说的就是该数码是所选环境的长度。
 <!--ja-->
 定義域の補題は、選んだ証人を、それが比べる集合として見ることもできなければならない。等式 `envAt-fst t m`{.Agda} は `envAt t m`{.Agda} の基礎となるグラフを、`numAt-fst (suc (arity t))`{.Agda} は長さの証人の基礎となる数項を露わにする。この二つの射影により、定義域の論理式は、その数項が選んだ環境の長さであることを述べる。
 <!--/-->
@@ -1043,7 +1043,7 @@ The fifth condition says that the chosen value is the value that the satisfactio
 <!--en-->
 The lemma `graphAt-value`{.Agda} needs two alignments. The first identifies the underlying set of `keyAt t`{.Agda} with the key of `ψAt t`{.Agda} over the carrier at `B`{.Agda}, by `keyAt-fst`{.Agda} followed by `keyψ`{.Agda} read backwards.
 <!--zh-->
-引理 `graphAt-value`{.Agda} 需要两个对齐。第一个把 `keyAt t`{.Agda} 的底层集合等同于 `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的键，办法是先用 `keyAt-fst`{.Agda}，再反向使用 `keyψ`{.Agda}。
+引理 `graphAt-value`{.Agda} 需要两个对齐。第一个把 `keyAt t`{.Agda} 的[底层]{.gloss}集合等同于 `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的键，办法是先用 `keyAt-fst`{.Agda}，再反向使用 `keyψ`{.Agda}。
 <!--ja-->
 補題 `graphAt-value`{.Agda} は二つの整合を必要とする。第一は、`keyAt t`{.Agda} の基礎集合を `B`{.Agda} の台の上での `ψAt t`{.Agda} の鍵と同一視するもので、`keyAt-fst`{.Agda} に続けて `keyψ`{.Agda} を逆向きに使う。
 <!--/-->
@@ -1116,7 +1116,7 @@ The table law `valOf-sat`{.Agda}, read backwards because the proof starts from s
 <!--en-->
 **Lemma** (`denote-read`{.Agda}) Conversely, if `z`{.Agda} has the same underlying set as the member represented by `m`{.Agda}, and a package `DenoteOf B C s e γ z`{.Agda} is given, then that member belongs to `denote t`{.Agda}.
 <!--zh-->
-**引理** (`denote-read`{.Agda}) 反过来，若 `z`{.Agda} 的底层集合与 `m`{.Agda} 所表示的元素相同，并且给定了包 `DenoteOf B C s e γ z`{.Agda}，则该元素属于 `denote t`{.Agda}。
+**引理** (`denote-read`{.Agda}) 反过来，若 `z`{.Agda} 的[底层]{.gloss}集合与 `m`{.Agda} 所表示的元素相同，并且给定了包 `DenoteOf B C s e γ z`{.Agda}，则该元素属于 `denote t`{.Agda}。
 <!--ja-->
 **補題** (`denote-read`{.Agda}) 逆に、`z`{.Agda} の基礎集合が `m`{.Agda} の表す要素と同じで、パッケージ `DenoteOf B C s e γ z`{.Agda} が与えられているならば、その要素は `denote t`{.Agda} に属する。
 <!--/-->
@@ -1143,7 +1143,7 @@ The table law `valOf-sat`{.Agda}, read backwards because the proof starts from s
 <!--en-->
 The extension condition is read first. The outward reading `consAtL-out`{.Agda} compares the old graph `qd'`{.Agda}, the identification `sym qm`{.Agda} of the candidate, and the proof `hc`{.Agda}. It follows that the underlying set of `c`{.Agda} is `envGraph Aʟ (environment t m)`{.Agda}. So the first witness is not an arbitrary extension of the parameter graph: its graph is the canonical environment with `m`{.Agda} in front of the parameters of `t`{.Agda}.
 <!--zh-->
-先读扩张条件。向外的读式 `consAtL-out`{.Agda} 比较旧图 `qd'`{.Agda}、候选元素的等同 `sym qm`{.Agda} 以及证明 `hc`{.Agda}，由此得出 `c`{.Agda} 的底层集合是 `envGraph Aʟ (environment t m)`{.Agda}。所以第一个见证并不是参数图的任意扩张：它的图是把 `m`{.Agda} 放在 `t`{.Agda} 的参数之前所得的典范环境。
+先读扩张条件。向外的读式 `consAtL-out`{.Agda} 比较旧图 `qd'`{.Agda}、候选元素的等同 `sym qm`{.Agda} 以及证明 `hc`{.Agda}，由此得出 `c`{.Agda} 的[底层]{.gloss}集合是 `envGraph Aʟ (environment t m)`{.Agda}。所以第一个见证并不是参数图的任意扩张：它的图是把 `m`{.Agda} 放在 `t`{.Agda} 的参数之前所得的典范环境。
 <!--ja-->
 まず拡張の条件を読む。外向きの読解 `consAtL-out`{.Agda} が、古いグラフ `qd'`{.Agda}、候補の同一視 `sym qm`{.Agda}、証明 `hc`{.Agda} を比べる。これにより `c`{.Agda} の基礎集合が `envGraph Aʟ (environment t m)`{.Agda} であることが従う。したがって第一の証人は、パラメータのグラフの任意の拡張ではなく、そのグラフは `m`{.Agda} を `t`{.Agda} のパラメータの前に置いた標準的な環境である。
 <!--/-->
@@ -1157,7 +1157,7 @@ The extension condition is read first. The outward reading `consAtL-out`{.Agda} 
 <!--en-->
 The domain condition then determines the numeral. Since `qcg`{.Agda} identifies `c`{.Agda} with the graph of `environment t m`{.Agda}, the lemma `domAt-numeral`{.Agda} reads `hk`{.Agda} as an equality between the underlying set of `k`{.Agda} and the numeral of the length of that environment, which is `suc (arity t)`{.Agda}. The premise on constructibility is again `valuesL t m`{.Agda}.
 <!--zh-->
-接着由定义域条件确定数码。因为 `qcg`{.Agda} 把 `c`{.Agda} 等同于 `environment t m`{.Agda} 的图，引理 `domAt-numeral`{.Agda} 把 `hk`{.Agda} 读作 `k`{.Agda} 的底层集合与该环境长度的数码之间的等式，而长度是 `suc (arity t)`{.Agda}。可构造性的前提仍是 `valuesL t m`{.Agda}。
+接着由定义域条件确定数码。因为 `qcg`{.Agda} 把 `c`{.Agda} 等同于 `environment t m`{.Agda} 的图，引理 `domAt-numeral`{.Agda} 把 `hk`{.Agda} 读作 `k`{.Agda} 的[底层]{.gloss}集合与该环境长度的数码之间的等式，而长度是 `suc (arity t)`{.Agda}。可构造性的前提仍是 `valuesL t m`{.Agda}。
 <!--ja-->
 次に定義域の条件が数項を定める。`qcg`{.Agda} が `c`{.Agda} を `environment t m`{.Agda} のグラフと同一視するので、補題 `domAt-numeral`{.Agda} は `hk`{.Agda} を、`k`{.Agda} の基礎集合とその環境の長さ `suc (arity t)`{.Agda} の数項とのあいだの等式として読む。構成可能性の前提はここでも `valuesL t m`{.Agda} である。
 <!--/-->
@@ -1198,7 +1198,7 @@ The condition `hi`{.Agda} places this key in the set stored at `C`{.Agda}. Trans
 <!--en-->
 It remains to identify the value `v`{.Agda}. The uniqueness reading `graphAt-only`{.Agda} applies to the graph condition `hg`{.Agda} once `qkey'`{.Agda} and `keyψ`{.Agda} have aligned its key with the key of `ψAt t`{.Agda}. It identifies the underlying set of `v`{.Agda} with the satisfaction set of `ψAt t`{.Agda} over the carrier at `B`{.Agda}.
 <!--zh-->
-还需要识别取值 `v`{.Agda}。当 `qkey'`{.Agda} 与 `keyψ`{.Agda} 把图条件 `hg`{.Agda} 的键与 `ψAt t`{.Agda} 的键对齐之后，唯一性读式 `graphAt-only`{.Agda} 便可作用于 `hg`{.Agda}，它把 `v`{.Agda} 的底层集合等同于 `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的满足关系集。
+还需要识别取值 `v`{.Agda}。当 `qkey'`{.Agda} 与 `keyψ`{.Agda} 把图条件 `hg`{.Agda} 的键与 `ψAt t`{.Agda} 的键对齐之后，唯一性读式 `graphAt-only`{.Agda} 便可作用于 `hg`{.Agda}，它把 `v`{.Agda} 的[底层]{.gloss}集合等同于 `ψAt t`{.Agda} 在 `B`{.Agda} 处载体上的满足关系集。
 <!--ja-->
 残るのは値 `v`{.Agda} の同定である。`qkey'`{.Agda} と `keyψ`{.Agda} がグラフの条件 `hg`{.Agda} の鍵を `ψAt t`{.Agda} の鍵に揃えると、一意性の読解 `graphAt-only`{.Agda} が `hg`{.Agda} に適用でき、`v`{.Agda} の基礎集合を、`B`{.Agda} の台の上での `ψAt t`{.Agda} の充足関係集合と同一視する。
 <!--/-->
@@ -1254,7 +1254,7 @@ The table law `valOf-sat`{.Agda} now reads this membership as satisfaction. Its 
 <!--en-->
 **Lemma** (`member-fill`{.Agda}) The two lemmas above are stated for a member `m`{.Agda} of `⟪ A ⟫`{.Agda}. For an arbitrary element `z`{.Agda} of `S`{.Agda}, membership of its underlying set in `denote t`{.Agda} implies both membership in the carrier at `B`{.Agda} and the package `DenoteOf B C s e γ z`{.Agda}.
 <!--zh-->
-**引理** (`member-fill`{.Agda}) 上面两条引理是对 `⟪ A ⟫`{.Agda} 的元素 `m`{.Agda} 陈述的。对 `S`{.Agda} 的任意元素 `z`{.Agda}，它的底层集合属于 `denote t`{.Agda}，蕴涵它属于 `B`{.Agda} 处的载体，并且蕴涵包 `DenoteOf B C s e γ z`{.Agda}。
+**引理** (`member-fill`{.Agda}) 上面两条引理是对 `⟪ A ⟫`{.Agda} 的元素 `m`{.Agda} 陈述的。对 `S`{.Agda} 的任意元素 `z`{.Agda}，它的[底层]{.gloss}集合属于 `denote t`{.Agda}，蕴涵它属于 `B`{.Agda} 处的载体，并且蕴涵包 `DenoteOf B C s e γ z`{.Agda}。
 <!--ja-->
 **補題** (`member-fill`{.Agda}) 上の二つの補題は、`⟪ A ⟫`{.Agda} の要素 `m`{.Agda} について述べられている。`S`{.Agda} の任意の要素 `z`{.Agda} については、その基礎集合が `denote t`{.Agda} に属すれば、`B`{.Agda} の台への所属とパッケージ `DenoteOf B C s e γ z`{.Agda} の両方が従う。
 <!--/-->
@@ -1267,7 +1267,7 @@ The table law `valOf-sat`{.Agda} now reads this membership as satisfaction. Its 
 <!--en-->
 **Proof** The first component is `denoteMem`{.Agda}, which puts the underlying set of `z`{.Agda} in `A`{.Agda}, followed by transport along `qB`{.Agda}. For the second component, the fibre presentation of membership provides a member `mm`{.Agda} of `⟪ A ⟫`{.Agda} with `⟪ A ⟫↪ mm ≡ z .fst`{.Agda}, and `denote-fill`{.Agda} applies at `mm`{.Agda}.
 <!--zh-->
-**证明** 第一个分量是 `denoteMem`{.Agda}，它把 `z`{.Agda} 的底层集合放进 `A`{.Agda}，再沿 `qB`{.Agda} 传输。对第二个分量，成员关系的纤维呈现给出 `⟪ A ⟫`{.Agda} 的元素 `mm`{.Agda}，满足 `⟪ A ⟫↪ mm ≡ z .fst`{.Agda}，然后在 `mm`{.Agda} 处应用 `denote-fill`{.Agda}。
+**证明** 第一个分量是 `denoteMem`{.Agda}，它把 `z`{.Agda} 的[底层]{.gloss}集合放进 `A`{.Agda}，再沿 `qB`{.Agda} 传输。对第二个分量，成员关系的纤维呈现给出 `⟪ A ⟫`{.Agda} 的元素 `mm`{.Agda}，满足 `⟪ A ⟫↪ mm ≡ z .fst`{.Agda}，然后在 `mm`{.Agda} 处应用 `denote-fill`{.Agda}。
 <!--ja-->
 **証明** 第一成分は、`z`{.Agda} の基礎集合を `A`{.Agda} に入れる `denoteMem`{.Agda} と、`qB`{.Agda} に沿った輸送である。第二成分については、所属のファイバー表示が `⟪ A ⟫↪ mm ≡ z .fst`{.Agda} を満たす `⟪ A ⟫`{.Agda} の要素 `mm`{.Agda} を与え、`mm`{.Agda} で `denote-fill`{.Agda} を適用する。
 <!--/-->
@@ -1282,7 +1282,7 @@ The table law `valOf-sat`{.Agda} now reads this membership as satisfaction. Its 
 <!--en-->
 The membership of `z`{.Agda} in `A`{.Agda} comes from `denoteMem`{.Agda} at the underlying set of `z`{.Agda}.
 <!--zh-->
-`z`{.Agda} 属于 `A`{.Agda} 来自在 `z`{.Agda} 的底层集合处取的 `denoteMem`{.Agda}。
+`z`{.Agda} 属于 `A`{.Agda} 来自在 `z`{.Agda} 的[底层]{.gloss}集合处取的 `denoteMem`{.Agda}。
 <!--ja-->
 `z`{.Agda} の `A`{.Agda} への所属は、`z`{.Agda} の基礎集合での `denoteMem`{.Agda} から得られる。
 <!--/-->
@@ -1308,7 +1308,7 @@ The fibre `fib`{.Agda} of the membership is ordinary dependent data, so no trunc
 <!--en-->
 **Lemma** (`member-read`{.Agda}) Conversely, membership of the underlying set of `z`{.Agda} in the carrier at `B`{.Agda}, together with a package `DenoteOf B C s e γ z`{.Agda}, gives membership of that set in `denote t`{.Agda}.
 <!--zh-->
-**引理** (`member-read`{.Agda}) 反过来，`z`{.Agda} 的底层集合属于 `B`{.Agda} 处的载体，再加上包 `DenoteOf B C s e γ z`{.Agda}，就得出该集合属于 `denote t`{.Agda}。
+**引理** (`member-read`{.Agda}) 反过来，`z`{.Agda} 的[底层]{.gloss}集合属于 `B`{.Agda} 处的载体，再加上包 `DenoteOf B C s e γ z`{.Agda}，就得出该集合属于 `denote t`{.Agda}。
 <!--ja-->
 **補題** (`member-read`{.Agda}) 逆に、`z`{.Agda} の基礎集合が `B`{.Agda} の台に属し、パッケージ `DenoteOf B C s e γ z`{.Agda} があるならば、その集合は `denote t`{.Agda} に属する。
 <!--/-->
@@ -1321,7 +1321,7 @@ The fibre `fib`{.Agda} of the membership is ordinary dependent data, so no trunc
 <!--en-->
 **Proof** First we recover the member of `⟪ A ⟫`{.Agda} that `z`{.Agda} represents. Then `denote-read`{.Agda} gives membership of the embedded member in `denote t`{.Agda}, and transport along the fibre equation returns the conclusion to the underlying set of `z`{.Agda}.
 <!--zh-->
-**证明** 先恢复出 `z`{.Agda} 所表示的 `⟪ A ⟫`{.Agda} 的元素。然后 `denote-read`{.Agda} 给出嵌入后的元素属于 `denote t`{.Agda}，再沿纤维等式传输，把结论带回 `z`{.Agda} 的底层集合。
+**证明** 先恢复出 `z`{.Agda} 所表示的 `⟪ A ⟫`{.Agda} 的元素。然后 `denote-read`{.Agda} 给出嵌入后的元素属于 `denote t`{.Agda}，再沿纤维等式传输，把结论带回 `z`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
 **証明** まず、`z`{.Agda} が表す `⟪ A ⟫`{.Agda} の要素を復元する。次に `denote-read`{.Agda} が、埋め込まれた要素が `denote t`{.Agda} に属することを与え、ファイバーの等式に沿った輸送が、結論を `z`{.Agda} の基礎集合へ戻す。
 <!--/-->
@@ -1335,7 +1335,7 @@ The fibre `fib`{.Agda} of the membership is ordinary dependent data, so no trunc
 <!--en-->
 Here the fibre comes from the carrier hypothesis. The equation `qB`{.Agda} identifies the underlying set at `B`{.Agda} with `A`{.Agda}, so transport first produces membership in `A`{.Agda}, and `∈-asFiber`{.Agda} then returns the member of `⟪ A ⟫`{.Agda} with its embedding equation. Consequently the two member lemmas apply to every element of the model that satisfies the relevant membership hypothesis, not only to an element already presented in the small type `⟪ A ⟫`{.Agda}.
 <!--zh-->
-这里的纤维来自关于载体的假设。等式 `qB`{.Agda} 把 `B`{.Agda} 处的底层集合等同于 `A`{.Agda}，所以传输先给出属于 `A`{.Agda}，然后 `∈-asFiber`{.Agda} 返回 `⟪ A ⟫`{.Agda} 的元素及其嵌入等式。因此这两条关于元素的引理适用于模型中满足相应属于关系假设的每个元素，而不限于已在小类型 `⟪ A ⟫`{.Agda} 中呈现的元素。
+这里的纤维来自关于载体的假设。等式 `qB`{.Agda} 把 `B`{.Agda} 处的[底层]{.gloss}集合等同于 `A`{.Agda}，所以传输先给出属于 `A`{.Agda}，然后 `∈-asFiber`{.Agda} 返回 `⟪ A ⟫`{.Agda} 的元素及其嵌入等式。因此这两条关于元素的引理适用于模型中满足相应属于关系假设的每个元素，而不限于已在小类型 `⟪ A ⟫`{.Agda} 中呈现的元素。
 <!--ja-->
 ここでは、ファイバーは台についての仮定から得られる。等式 `qB`{.Agda} が `B`{.Agda} の基礎集合を `A`{.Agda} と同一視するので、輸送はまず `A`{.Agda} への所属を与え、`∈-asFiber`{.Agda} がその埋め込みの等式とともに `⟪ A ⟫`{.Agda} の要素を返す。したがって、この二つの要素についての補題は、小さい型 `⟪ A ⟫`{.Agda} にすでに提示された要素に限らず、該当する所属の仮定を満たすモデルのすべての要素に適用できる。
 <!--/-->
@@ -1410,7 +1410,7 @@ The arity conjunct only needs membership in `ω`{.Agda}. The fact `#∈ω (arity
 <!--en-->
 For the environment conjunct, the parameters of `t`{.Agda} form the family `λ i → lookup i (params t)`{.Agda}. Its graph equation is `qe`{.Agda}, its domain equation is `qa`{.Agda}, and `qB`{.Agda} identifies its range with `A`{.Agda} on underlying sets. The lemma `paramSeq-in`{.Agda} then gives satisfaction of `envOverAt`{.Agda}.
 <!--zh-->
-对环境合取项，`t`{.Agda} 的参数构成族 `λ i → lookup i (params t)`{.Agda}。它的图等式是 `qe`{.Agda}，定义域等式是 `qa`{.Agda}，值域则由 `qB`{.Agda} 在底层集合上等同于 `A`{.Agda}。于是引理 `paramSeq-in`{.Agda} 给出 `envOverAt`{.Agda} 的满足关系。
+对环境合取项，`t`{.Agda} 的参数构成族 `λ i → lookup i (params t)`{.Agda}。它的图等式是 `qe`{.Agda}，定义域等式是 `qa`{.Agda}，值域则由 `qB`{.Agda} 在[底层]{.gloss}集合上等同于 `A`{.Agda}。于是引理 `paramSeq-in`{.Agda} 给出 `envOverAt`{.Agda} 的满足关系。
 <!--ja-->
 環境の連言肢については、`t`{.Agda} のパラメータが族 `λ i → lookup i (params t)`{.Agda} をなす。そのグラフの等式が `qe`{.Agda}、定義域の等式が `qa`{.Agda} で、値域は `qB`{.Agda} が基礎集合の上で `A`{.Agda} と同一視する。すると補題 `paramSeq-in`{.Agda} が `envOverAt`{.Agda} の充足を与える。
 <!--/-->
@@ -1675,7 +1675,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--en-->
 **Construction** (`codeEl`{.Agda}) `codeEl t`{.Agda} is the element of `S`{.Agda} whose underlying set is the code of `t`{.Agda}, with the proof of constructibility just described. It is sealed with `opaque`{.Agda}.
 <!--zh-->
-**构造** (`codeEl`{.Agda}) `codeEl t`{.Agda} 是 `S`{.Agda} 的元素，其底层集合是 `t`{.Agda} 的码，并配有刚才所述的可构造性证明。它用 `opaque`{.Agda} 封存。
+**构造** (`codeEl`{.Agda}) `codeEl t`{.Agda} 是 `S`{.Agda} 的元素，其[底层]{.gloss}集合是 `t`{.Agda} 的码，并配有刚才所述的可构造性证明。它用 `opaque`{.Agda} 封存。
 <!--ja-->
 **構成** (`codeEl`{.Agda}) `codeEl t`{.Agda} は、基礎集合が `t`{.Agda} の符号である `S`{.Agda} の要素で、いま述べた構成可能性の証明をもつ。これは `opaque`{.Agda} で封じられる。
 <!--/-->
@@ -1690,7 +1690,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--en-->
 **Lemma** (`codeEl-fst`{.Agda}) The underlying set of `codeEl t`{.Agda} is the code of `t`{.Agda}, by `refl`{.Agda}. The proof of constructibility in the second component does not change the code. This is the only fact about `codeEl`{.Agda} that satisfaction arguments need.
 <!--zh-->
-**引理** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} 的底层集合是 `t`{.Agda} 的码，由 `refl`{.Agda} 成立。第二分量中的可构造性证明并不改变这个码。满足关系的论证只需要关于 `codeEl`{.Agda} 的这一条事实。
+**引理** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} 的[底层]{.gloss}集合是 `t`{.Agda} 的码，由 `refl`{.Agda} 成立。第二分量中的可构造性证明并不改变这个码。满足关系的论证只需要关于 `codeEl`{.Agda} 的这一条事实。
 <!--ja-->
 **補題** (`codeEl-fst`{.Agda}) `codeEl t`{.Agda} の基礎集合は `t`{.Agda} の符号であり、`refl`{.Agda} で成り立つ。第二成分の構成可能性の証明は符号を変えない。充足の議論が `codeEl`{.Agda} について必要とするのはこの事実だけである。
 <!--/-->
@@ -1716,7 +1716,7 @@ A name is least when no earlier name denotes the same set. In `LeastNameAt`{.Agd
 <!--en-->
 **Lemma** (`envEl-fst`{.Agda}) The underlying set of `envEl t`{.Agda} is the graph `env (pfam t)`{.Agda}, by `refl`{.Agda}, because `pfam t`{.Agda} is the family obtained by looking up the entries of `params t`{.Agda}. Together with `codeEl-fst`{.Agda} and `numAt-fst`{.Agda}, this gives the three position equations used to insert a concrete name into the universal clause.
 <!--zh-->
-**引理** (`envEl-fst`{.Agda}) `envEl t`{.Agda} 的底层集合是图 `env (pfam t)`{.Agda}，由 `refl`{.Agda} 成立，因为 `pfam t`{.Agda} 正是逐项查 `params t`{.Agda} 所得的族。它与 `codeEl-fst`{.Agda}、`numAt-fst`{.Agda} 一起，给出把具体名字代入全称子句所用的三个位置等式。
+**引理** (`envEl-fst`{.Agda}) `envEl t`{.Agda} 的[底层]{.gloss}集合是图 `env (pfam t)`{.Agda}，由 `refl`{.Agda} 成立，因为 `pfam t`{.Agda} 正是逐项查 `params t`{.Agda} 所得的族。它与 `codeEl-fst`{.Agda}、`numAt-fst`{.Agda} 一起，给出把具体名字代入全称子句所用的三个位置等式。
 <!--ja-->
 **補題** (`envEl-fst`{.Agda}) `envEl t`{.Agda} の基礎集合はグラフ `env (pfam t)`{.Agda} であり、`refl`{.Agda} で成り立つ。`pfam t`{.Agda} が `params t`{.Agda} の成分を参照して得られる族だからである。これと `codeEl-fst`{.Agda}、`numAt-fst`{.Agda} は合わせて、具体的な名前を全称の節に代入するときに使う三つの位置の等式を与える。
 <!--/-->
@@ -1775,7 +1775,7 @@ The module `K`{.Agda} specialises the three-key comparison `Keys`{.Agda} to thes
 <!--en-->
 The module `Min`{.Agda} fixes the nine positions of a least-name formula: the two relations `R`{.Agda} and `P`{.Agda}, the carrier `B`{.Agda}, the code sets `C`{.Agda} and `C₀`{.Agda}, and the code, arity, graph and denotation `s`{.Agda}, `a`{.Agda}, `e`{.Agda}, `d`{.Agda}. The equations `qR`{.Agda} and `qP`{.Agda} identify the underlying sets of the relations at `R`{.Agda} and `P`{.Agda} with `Rs`{.Agda} and `Ps`{.Agda}.
 <!--zh-->
-模块 `Min`{.Agda} 固定最小名字公式的九个位置：两个关系 `R`{.Agda} 与 `P`{.Agda}，载体 `B`{.Agda}，码集 `C`{.Agda} 与 `C₀`{.Agda}，以及码、元数、图和指称 `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda}。等式 `qR`{.Agda} 与 `qP`{.Agda} 把 `R`{.Agda} 与 `P`{.Agda} 处关系的底层集合等同于 `Rs`{.Agda} 与 `Ps`{.Agda}。
+模块 `Min`{.Agda} 固定最小名字公式的九个位置：两个关系 `R`{.Agda} 与 `P`{.Agda}，载体 `B`{.Agda}，码集 `C`{.Agda} 与 `C₀`{.Agda}，以及码、元数、图和指称 `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda}。等式 `qR`{.Agda} 与 `qP`{.Agda} 把 `R`{.Agda} 与 `P`{.Agda} 处关系的[底层]{.gloss}集合等同于 `Rs`{.Agda} 与 `Ps`{.Agda}。
 <!--ja-->
 モジュール `Min`{.Agda} は、最小の名前の論理式の九つの位置を固定する。二つの関係 `R`{.Agda}、`P`{.Agda}、台 `B`{.Agda}、符号集合 `C`{.Agda}、`C₀`{.Agda}、そして符号、アリティ、グラフ、表示の `s`{.Agda}、`a`{.Agda}、`e`{.Agda}、`d`{.Agda} である。等式 `qR`{.Agda} と `qP`{.Agda} は、`R`{.Agda} と `P`{.Agda} にある関係の基礎集合を `Rs`{.Agda} と `Ps`{.Agda} と同一視する。
 <!--/-->
@@ -1789,7 +1789,7 @@ The module `Min`{.Agda} fixes the nine positions of a least-name formula: the tw
 <!--en-->
 The remaining equations are those of `Named`{.Agda}. The equation `qB`{.Agda} identifies the whole carrier element, and `qC`{.Agda} and `q₀`{.Agda} identify the underlying code sets.
 <!--zh-->
-其余的等式与 `Named`{.Agda} 中相同：`qB`{.Agda} 等同整个载体元素，`qC`{.Agda} 与 `q₀`{.Agda} 等同底层的码集。
+其余的等式与 `Named`{.Agda} 中相同：`qB`{.Agda} 等同整个载体元素，`qC`{.Agda} 与 `q₀`{.Agda} 等同[底层]{.gloss}的码集。
 <!--ja-->
 残りの等式は `Named`{.Agda} のものと同じである。`qB`{.Agda} は台の要素全体を、`qC`{.Agda} と `q₀`{.Agda} は符号集合の基礎集合を同一視する。
 <!--/-->

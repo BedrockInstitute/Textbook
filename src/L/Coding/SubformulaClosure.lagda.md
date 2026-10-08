@@ -164,7 +164,7 @@ Fix an element `D`{.Agda} of `S`{.Agda} and a proof `peel`{.Agda} that its under
 <!--zh-->
 ## 可剥离集合的七个合取项
 
-固定 `S`{.Agda} 的一个元素 `D`{.Agda}，以及它的底层集合可剥离的证明 `peel`{.Agda}。下面的一切都对这一对给出。
+固定 `S`{.Agda} 的一个元素 `D`{.Agda}，以及它的[底层]{.gloss}集合可剥离的证明 `peel`{.Agda}。下面的一切都对这一对给出。
 <!--ja-->
 ## 剥がせる集合についての七つの連言肢
 
@@ -182,7 +182,7 @@ Fix an element `D`{.Agda} of `S`{.Agda} and a proof `peel`{.Agda} that its under
 <!--en-->
 Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda}, since the helpers speak about its members.
 <!--zh-->
-在私有块中，我们把 `D`{.Agda} 的底层集合记作 `C`{.Agda}，因为下面的辅助引理谈论的是它的元素。
+在私有块中，我们把 `D`{.Agda} 的[底层]{.gloss}集合记作 `C`{.Agda}，因为下面的辅助引理谈论的是它的元素。
 <!--ja-->
 非公開のブロックの中で、`D`{.Agda} の基礎の集合を `C`{.Agda} と書く。以下の補助補題はその要素について述べるからである。
 <!--/-->

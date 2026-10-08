@@ -36,7 +36,7 @@ The Prelude's names for the logical operations are hidden in this chapter, becau
 
 本章隐藏了基础词汇中逻辑运算的名字，因为下面两个接口声明了同名的运算；在接口之外使用这些运算时，前面要加上模块名。
 <!--ja-->
-前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、層の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して代入補題を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
+前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して代入補題を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
 
 - 結合子と量化を解釈するには、真理値にどんな構造が必要か。
 - 論理式に項を代入すると、その解釈はどう変わるか。
@@ -278,13 +278,13 @@ The simplest notion of truth gives each formula, in each environment, a truth va
 <!--zh-->
 ## [真值对象]{.term-intro #truth-value-object}
 
-最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有底层命题，联结词有各自的引入与消去规则，并且有结构载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与层逻辑中的命题都允许的。
+最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有[底层]{.gloss}命题，联结词有各自的引入与消去规则，并且有结构载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与层逻辑中的命题都允许的。
 
 **定义** (`TruthValues`{.Agda}) 载体 `S`{.Agda} 上的真值对象是一个带有以下资料的集合 `Ω`{.Agda}。
 <!--ja-->
 ## [真理値対象]{.term-intro #truth-value-object}
 
-最も単純な真の概念は、各環境で各論理式に真理値を与える。真理値対象は、そのような真理値の集合が備えるべきものをまとめる。各真理値には基礎命題があり、結合子にはそれぞれの導入則と除去則があり、構造の台 `S`{.Agda} の上の量化がある。選言と存在は真理値へのみ除去される。これはまさに、ホストの命題と層の論理の命題の両方が許すことである。
+最も単純な真の概念は、各環境で各論理式に真理値を与える。真理値対象は、そのような真理値の集合が備えるべきものをまとめる。各真理値には基礎命題があり、結合子にはそれぞれの導入則と除去則があり、構造の台 `S`{.Agda} の上の量化がある。選言と存在は真理値へのみ除去される。これはまさに、ホストの命題と[層]{.term-ref #sheaf}の論理の命題の両方が許すことである。
 
 **定義** (`TruthValues`{.Agda}) 台 `S`{.Agda} の上の真理値対象とは、次のデータをもつ集合 `Ω`{.Agda} である。
 <!--/-->
@@ -311,7 +311,7 @@ The operations take the precedences of the Prelude's connectives.
 <!--en-->
 The underlying proposition `⟨ a ⟩`{.Agda} of a truth value `a`{.Agda} is a proposition, and two truth values with equivalent underlying propositions are equal.
 <!--zh-->
-真值 `a`{.Agda} 的底层命题 `⟨ a ⟩`{.Agda} 是命题，底层命题等价的两个真值相等。
+真值 `a`{.Agda} 的[底层]{.gloss}命题 `⟨ a ⟩`{.Agda} 是命题，[底层]{.gloss}命题等价的两个真值相等。
 <!--ja-->
 真理値 `a`{.Agda} の基礎命題 `⟨ a ⟩`{.Agda} は命題であり、基礎命題が同値な二つの真理値は等しい。
 <!--/-->
@@ -416,7 +416,7 @@ The host propositions form a truth-value object over any carrier, and so do the 
 
 ## Hyperdoctrines
 
-A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a presheaf of Heyting algebras over contexts whose quantifiers are adjoint to reindexing; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
+A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a [presheaf]{.term-intro #presheaf} of Heyting algebras over contexts whose quantifiers are adjoint to reindexing; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
@@ -424,15 +424,15 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 ## 语境谓词预层
 
-真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的预层，量化是重新索引的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
+真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的[预层]{.term-intro #presheaf}，量化是重新索引的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
 
 **定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
-ホストの命題は任意の台の上で真理値対象をなし、層の論理の命題も同様である。命題がリサイズできるとき、後者は古典的な真理値対象をなす。
+ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、後者は古典的な真理値対象をなす。
 
 ## ハイパードクトリン
 
-真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の前層であり、その量化は再添字付けの随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
+真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の[前層]{.term-intro #presheaf}であり、その量化は再添字付けの随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
 
 **定義** (`Hyperdoctrine`{.Agda}) 定数 `K`{.Agda} に対する一階ハイパードクトリンは、次のデータからなる。
 <!--/-->

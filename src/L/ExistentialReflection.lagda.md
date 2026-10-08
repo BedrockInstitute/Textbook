@@ -16,11 +16,11 @@ open import Base.InternalClassical using ( ΩResizing♯ )
 ```
 
 <!--en-->
-This chapter proves the reflection step for a single existential formula: parameters drawn from an ordinal stage receive an answering stage, the least one that holds a witness, and iterating this step along a ladder of ordinals gives a limit stage `top`{.Agda} that is closed under witnesses. For parameters in that stage, the existential formula holds in the constructible universe exactly when it has a witness in the stage (`reflect`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the reflection step for a single existential formula: parameters drawn from an ordinal stage receive an answering stage, the least one that holds a witness, and iterating this step along a ladder of ordinals gives a [limit stage]{.term-ref #limit-stage} `top`{.Agda} that is closed under witnesses. For parameters in that stage, the existential formula holds in the constructible universe exactly when it has a witness in the stage (`reflect`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ωr`{.Agda}, an instance of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章证明单个存在公式的反射步骤：取自某个序数层的参数获得一个应答层，即含有见证的最小层；沿一列序数梯子迭代这一步骤，得到对见证封闭的极限层 `top`{.Agda}。对该层中的参数，存在公式在可构造宇宙中成立，当且仅当它在该层中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明单个存在公式的反射步骤：取自某个序数层的参数获得一个应答层，即含有见证的最小层；沿一列序数梯子迭代这一步骤，得到对见证封闭的[极限层]{.term-ref #limit-stage} `top`{.Agda}。对该层中的参数，存在公式在可构造宇宙中成立，当且仅当它在该层中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和层化命题宇宙降级 `Ωr`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた極限段階 `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と層化命題宇宙リサイズ `Ωr`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
 <!--/-->
 
 ```agda
@@ -216,7 +216,7 @@ The index `m`{.Agda} of the first entry comes from its membership in the stage b
 <!--en-->
 The presented member equals `p`{.Agda}: their underlying sets agree, and constructibility is a proposition, so `Σ≡Prop`{.Agda} applies.
 <!--zh-->
-呈现的元素等于 `p`{.Agda}：它们的底层集合相同，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 适用。
+呈现的元素等于 `p`{.Agda}：它们的[底层]{.gloss}集合相同，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 适用。
 <!--ja-->
 提示された要素は `p`{.Agda} に等しい。基礎集合が一致し、構成可能性は命題なので、`Σ≡Prop`{.Agda} が使える。
 <!--/-->
@@ -274,7 +274,7 @@ SatEx ψ ρ = ∃̃[ q ∶ S ] Sat ψ ρ q
 <!--en-->
 The existence of a witness inside the stage `σ`{.Agda} also requires the underlying set of the witness to belong to `Lset σ`{.Agda}.
 <!--zh-->
-在层 `σ`{.Agda} 内存在见证，还要求见证的底层集合属于 `Lset σ`{.Agda}。
+在层 `σ`{.Agda} 内存在见证，还要求见证的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
 <!--ja-->
 段階 `σ`{.Agda} の中に証拠が存在するには、さらに証拠の基礎集合が `Lset σ`{.Agda} に属することが要る。
 <!--/-->
@@ -484,11 +484,11 @@ The ladder is a family indexed by the natural numbers lifted to level `ℓ`{.Agd
 ```
 
 <!--en-->
-The union of the family is the limit stage `top`{.Agda}.
+The union of the family is the [limit stage]{.term-ref #limit-stage} `top`{.Agda}.
 <!--zh-->
-这个族的并就是极限层 `top`{.Agda}。
+这个族的并就是[极限层]{.term-ref #limit-stage} `top`{.Agda}。
 <!--ja-->
-この族の和集合が極限段階 `top`{.Agda} である。
+この族の和集合が[極限段階]{.term-ref #limit-stage} `top`{.Agda} である。
 <!--/-->
 
 ```agda

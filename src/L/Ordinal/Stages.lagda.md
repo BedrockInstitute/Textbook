@@ -17,11 +17,11 @@ open import Base.InternalClassical using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its successor stage (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω₀r`{.Agda}, an instance of Ω¬¬-resizing, one half of Ω♯-resizing, the one principle the development assumes beyond Cubical Agda.
 <!--zh-->
-本章确定序数在可构造层级各层中的位置：出现在某一层中的序数属于该层的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的后继层中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章确定序数在可构造层级各层中的位置：出现在某一层中的序数属于该层的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその段階の添字に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
@@ -524,7 +524,7 @@ The formula `φ`{.Agda} is `φ-ord`{.Agda}, with the elements of the stage as co
 <!--zh-->
 **引理** (`⊨ᵛ→ord`{.Agda}) 若层中下标为 `m`{.Agda} 的元素在累积层级中满足 `φ`{.Agda}，则它是序数。
 <!--ja-->
-**補題** (`⊨ᵛ→ord`{.Agda}) 段階の添字 `m`{.Agda} の要素が累積階層で `φ`{.Agda} を満たすなら、それは順序数である。
+**補題** (`⊨ᵛ→ord`{.Agda}) [段階の添字]{.term-ref #stage-index} `m`{.Agda} の要素が累積階層で `φ`{.Agda} を満たすなら、それは順序数である。
 <!--/-->
 
 ```agda
@@ -894,9 +894,9 @@ An ordinal belongs to the stage of its successor, whose index is again an ordina
 <!--ja-->
 ## 順序数は構成可能である
 
-順序数はその後者の段階に属し、その段階の添字もまた順序数である。これが構成可能性の求めるものである。
+順序数はその後者の段階に属し、その[段階の添字]{.term-ref #stage-index}もまた順序数である。これが構成可能性の求めるものである。
 
-**定理** (`isL-ord`{.Agda}) すべての順序数 `x`{.Agda} は構成可能である。`x`{.Agda} を含む段階の添字は `sucV x`{.Agda} であり、`suc-ord`{.Agda} により順序数で、`ord∈Lset-suc`{.Agda} が `x ∈ᵗ Lset (sucV x)`{.Agda} を与える。
+**定理** (`isL-ord`{.Agda}) すべての順序数 `x`{.Agda} は構成可能である。`x`{.Agda} を含む[段階の添字]{.term-ref #stage-index}は `sucV x`{.Agda} であり、`suc-ord`{.Agda} により順序数で、`ord∈Lset-suc`{.Agda} が `x ∈ᵗ Lset (sucV x)`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -925,9 +925,9 @@ An ordinal in a stage lies below the stage's index (`ord∈Lset→∈`{.Agda}), 
 <!--zh-->
 ## 小结
 
-层中的序数位于该层索引之下 (`ord∈Lset→∈`{.Agda})，这由秩得出；每个序数都出现在其后继层中 (`ord∈Lset-suc`{.Agda})，因为有界公式 `φ-ord`{.Agda} 在前一层之上定义了它。因此每个序数都属于可构造宇宙 (`isL-ord`{.Agda})，并且层 `Lset α`{.Agda} 中的每个序数都是 `α`{.Agda} 的元素。
+层中的序数位于该[层索引]{.term-ref #stage-index}之下 (`ord∈Lset→∈`{.Agda})，这由秩得出；每个序数都出现在其后继层中 (`ord∈Lset-suc`{.Agda})，因为有界公式 `φ-ord`{.Agda} 在前一层之上定义了它。因此每个序数都属于可构造宇宙 (`isL-ord`{.Agda})，并且层 `Lset α`{.Agda} 中的每个序数都是 `α`{.Agda} 的元素。
 <!--ja-->
 ## まとめ
 
-段階の中の順序数はその段階の添字より下にあり (`ord∈Lset→∈`{.Agda})、これはランクから従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
+段階の中の順序数はその[段階の添字]{.term-ref #stage-index}より下にあり (`ord∈Lset→∈`{.Agda})、これはランクから従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
 <!--/-->

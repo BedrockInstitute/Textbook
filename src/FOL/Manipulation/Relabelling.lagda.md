@@ -246,7 +246,7 @@ Meaning is only half of the story. The Lévy hierarchy classifies formulas by qu
 <!--zh-->
 ## Lévy 见证层
 
-含义只是故事的一半。Lévy 层谱按量词结构给公式分类，这一分类用归纳见证表示：`Δ₀ φ` 是显式数据，证明 `φ` 中每个量词都有界；`Σₙ k φ` 与 `Πₙ k φ` 记录交替的无界块。由于常元改名只替换常元符号，而让每个联结词与量词 (无论有界与否) 原位不动，见证理应幸存。`mapΔ₀` 先在 Δ₀ 层面展示这一点，随后互归纳把它向上扩展。
+含义只是故事的一半。Lévy 层谱按量词结构给公式分类，这一分类用归纳见证表示：`Δ₀ φ` 是显式数据，证明 `φ` 中每个量词都有界；`Σₙ k φ` 与 `Πₙ k φ` 记录交替的无界块。由于常元改名只替换常元符号，而让每个联结词与量词 (无论有界与否) 原位不动，见证理应幸存。`mapΔ₀` 先在 Δ₀ 级别展示这一点，随后互归纳把它向上扩展。
 <!--ja-->
 ## Lévy 証人の水準
 
@@ -288,7 +288,7 @@ mapΔ₀ f (δ-∃∈ c) = δ-∃∈ (mapΔ₀ f c)
 <!--en-->
 The Δ₀ level is the base of an inductively defined hierarchy: a Σₙ witness is either a Δ₀ witness, or a Π witness one level down, or a witness for an unbounded existential block, and dually for Πₙ. Because Σₙ and Πₙ are defined in terms of each other, the relabelling lemma for both must be proved at once, in a `mutual` block.
 <!--zh-->
-Δ₀ 层是一个归纳定义的层谱的基底：Σₙ 见证要么是 Δ₀ 见证，要么是低一层的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。由于 Σₙ 与 Πₙ 相互定义，二者的改名引理必须在同一个 `mutual` 块中同时证明。
+Δ₀ 级别是一个归纳定义的层谱的基底：Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。由于 Σₙ 与 Πₙ 相互定义，二者的改名引理必须在同一个 `mutual` 块中同时证明。
 <!--ja-->
 Δ₀ の水準は、帰納的に定義された階層の基底である。Σₙ の証人は、Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。Σₙ と Πₙ は互いに定義し合うため、両者に対する改名の補題は `mutual` ブロックで一度に証明しなければならない。
 <!--/-->
@@ -296,7 +296,7 @@ The Δ₀ level is the base of an inductively defined hierarchy: a Σₙ witness
 <!--en-->
 Above Δ₀, a Σₙ witness is either a Δ₀ witness, a Π witness one level down, or a witness for a block of unbounded existentials, and dually for Πₙ. The two forms are defined in terms of each other, so their transport lemmas are proved at once in a `mutual` block, with the same shape as `mapΔ₀`: from a Σₙ (respectively Πₙ) witness for `φ`, produce one for `mapFo f φ` at the same level `k`. A witness `σ-Δ₀ d` wraps a Δ₀ witness, and `mapΔ₀ f d` transports it at the leaves. A witness `σ-Π p` records a turn of the alternation, and is handled by calling the Π lemma, which is exactly why the two proofs must be mutually recursive.
 <!--zh-->
-在 Δ₀ 之上，Σₙ 见证要么是 Δ₀ 见证，要么是低一层的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。两种形式相互定义，因此二者的搬运引理在同一个 `mutual` 块中同时证明，其形状与 `mapΔ₀` 相同：从 `φ` 的一个 Σₙ (相应地 Πₙ) 见证，产生同一级别 `k` 上 `mapFo f φ` 的一个见证。见证 `σ-Δ₀ d` 包装一个 Δ₀ 见证，由 `mapΔ₀ f d` 在叶端搬运；见证 `σ-Π p` 记录级别交替中的一次转向，由调用 Π 引理来处理，这正是两个证明必须互递归的原因。
+在 Δ₀ 之上，Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。两种形式相互定义，因此二者的搬运引理在同一个 `mutual` 块中同时证明，其形状与 `mapΔ₀` 相同：从 `φ` 的一个 Σₙ (相应地 Πₙ) 见证，产生同一级别 `k` 上 `mapFo f φ` 的一个见证。见证 `σ-Δ₀ d` 包装一个 Δ₀ 见证，由 `mapΔ₀ f d` 在叶端搬运；见证 `σ-Π p` 记录级别交替中的一次转向，由调用 Π 引理来处理，这正是两个证明必须互递归的原因。
 <!--ja-->
 Δ₀ の上では、Σₙ の証人は Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。二つの形式は互いに定義し合うため、輸送の補題は `mutual` ブロックで一度に証明される。その形は `mapΔ₀` と同じで、`φ` の Σₙ (それぞれ Πₙ) の証人から、同じ水準 `k` の `mapFo f φ` の証人を作る。証人 `σ-Δ₀ d` は Δ₀ の証人を包み、`mapΔ₀ f d` が葉でそれを輸送する。証人 `σ-Π p` は交互の一段回を記録するもので、Π の補題を呼び出して処理する。両方の証明が相互再帰でなければならないのはまさにこのためである。
 <!--/-->
@@ -341,13 +341,13 @@ The final case `π-∀ p` mirrors `σ-Π`, transporting the alternation within t
 <!--en-->
 ## Recap
 
-This chapter established two invariance properties of the relabelling action `mapFo f`. Semantically, `⊨-map` says that renaming constants commutes with satisfaction, in the precise sense that evaluating under `ι` after renaming equals evaluating under `ι ∘ f` before; the parameter-free embedding `embed-⊨` follows as the special case where the source domain is empty. Syntactically, `mapΔ₀`, `mapΣₙ` and `mapΠₙ` say that the Lévy witnesses, which certify a formula's quantifier structure, can be transported along any relabelling. Together these mean that a formula can be moved between constant domains while both its meaning and its complexity witness move with it, which is what later chapters rely on when shifting between the empty domain and the domains of the constructible hierarchy.
+This chapter established two invariance properties of the relabelling action `mapFo f`. Semantically, `⊨-map` says that renaming constants commutes with satisfaction, in the precise sense that evaluating under `ι` after renaming equals evaluating under `ι ∘ f` before; the parameter-free embedding `embed-⊨` follows as the special case where the source domain is empty. Syntactically, `mapΔ₀`, `mapΣₙ` and `mapΠₙ` say that the Lévy witnesses, which certify a formula's quantifier structure, can be transported along any relabelling. Together these mean that a formula can be moved between constant domains while both its meaning and its complexity witness move with it, which is what later chapters rely on when shifting between the empty domain and the domains of the [constructible hierarchy]{.term-ref #constructible-hierarchy}.
 <!--zh-->
 ## 小结
 
-本章确立了常元改名作用 `mapFo f` 的两条不变性。语义上，`⊨-map` 断言常元改名与满足关系可交换，精确地说：改名后在 `ι` 下求值等于改名前在 `ι ∘ f` 下求值；无参嵌入 `embed-⊨` 作为源域为空的特例随之而来。语法上，`mapΔ₀`、`mapΣₙ` 与 `mapΠₙ` 断言证明公式量词结构的 Lévy 见证可沿任意改名搬运。合起来，公式可以在常元域之间移动，其含义与复杂度见证一同移动；这正是后面章节在空域与可构造层级的各域之间转换时所依赖的事实。
+本章确立了常元改名作用 `mapFo f` 的两条不变性。语义上，`⊨-map` 断言常元改名与满足关系可交换，精确地说：改名后在 `ι` 下求值等于改名前在 `ι ∘ f` 下求值；无参嵌入 `embed-⊨` 作为源域为空的特例随之而来。语法上，`mapΔ₀`、`mapΣₙ` 与 `mapΠₙ` 断言证明公式量词结构的 Lévy 见证可沿任意改名搬运。合起来，公式可以在常元域之间移动，其含义与复杂度见证一同移动；这正是后面章节在空域与[可构造层级]{.term-ref #constructible-hierarchy}的各域之间转换时所依赖的事实。
 <!--ja-->
 ## まとめ
 
-この章では、定数の改名の作用 `mapFo f` に関する二つの不変性を確立した。意味論的には、`⊨-map` が定数の改名と充足関係の可換性を主張する。正確には、改名後の `ι` の下での評価は、改名前の `ι ∘ f` の下での評価と等しいということである。無パラメータの埋め込み `embed-⊨` は、源の定数域が空である特別な場合として従う。構文的には、`mapΔ₀`、`mapΣₙ`、`mapΠₙ` が、論理式の量化子構造を証明する Lévy の証人が任意の改名に沿って輸送できることを主張する。合わせて、論理式はその意味と複雑さの証人を伴ったまま定数域の間を移動でき、これは後の章が空の定数域と構成可能階層の諸域との間を移るときに依拠する事実である。
+この章では、定数の改名の作用 `mapFo f` に関する二つの不変性を確立した。意味論的には、`⊨-map` が定数の改名と充足関係の可換性を主張する。正確には、改名後の `ι` の下での評価は、改名前の `ι ∘ f` の下での評価と等しいということである。無パラメータの埋め込み `embed-⊨` は、源の定数域が空である特別な場合として従う。構文的には、`mapΔ₀`、`mapΣₙ`、`mapΠₙ` が、論理式の量化子構造を証明する Lévy の証人が任意の改名に沿って輸送できることを主張する。合わせて、論理式はその意味と複雑さの証人を伴ったまま定数域の間を移動でき、これは後の章が空の定数域と[構成可能階層]{.term-ref #constructible-hierarchy}の諸域との間を移るときに依拠する事実である。
 <!--/-->

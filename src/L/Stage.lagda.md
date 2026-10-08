@@ -21,7 +21,7 @@ This chapter assigns to each constructible set the index of the least stage that
 <!--zh-->
 本章为每个可构造集合指定包含它的最小层的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一层这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和稳定命题宇宙降级 `Ω₀r`{.Agda} 为参数；后者是层化命题宇宙降级的一半，而层化命题宇宙降级是本书在 Cubical Agda 之外唯一假设的原理。
 <!--ja-->
-本章は各構成可能集合に、それを含む最小の段階の添字を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
+本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と安定命題宇宙リサイズ `Ω₀r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である層化命題宇宙リサイズの半分である。
 <!--/-->
 
 ```agda
@@ -360,9 +360,9 @@ theEarliest x = leastOrd (λ σ → x ∈ˢ Lset σ) (λ σ → ∈-small x (Lse
 ```
 
 <!--en-->
-**Definition** (`stage`{.Agda}) The stage index of `x`{.Agda} is the first component of `theEarliest`{.Agda}. We make it opaque, so that only the three properties below are visible.
+**Definition** (`stage`{.Agda}) The [stage index]{.term-intro #stage-index} of `x`{.Agda} is the first component of `theEarliest`{.Agda}. We make it opaque, so that only the three properties below are visible.
 <!--zh-->
-**定义** (`stage`{.Agda}) `x`{.Agda} 的层索引是 `theEarliest`{.Agda} 的第一分量。我们让它保持不透明，使得只有下面三条性质可见。
+**定义** (`stage`{.Agda}) `x`{.Agda} 的[层索引]{.term-intro #stage-index}是 `theEarliest`{.Agda} 的第一分量。我们让它保持不透明，使得只有下面三条性质可见。
 <!--ja-->
 **定義** (`stage`{.Agda}) `x`{.Agda} の段階の添字は `theEarliest`{.Agda} の第一成分である。これを不透明にし、以下の三つの性質だけが見えるようにする。
 <!--/-->

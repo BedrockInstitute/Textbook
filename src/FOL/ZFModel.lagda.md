@@ -471,9 +471,9 @@ The successor case is a pair of implications between underlying types of null pr
 <!--en-->
 `isNumeral`{.Agda} determines the class of objects *equal to some numeral*. The quantification runs over `ℕ` lifted to the level `ℓ-suc ℓ` of the carrier, since the indexing data lives at the bottom universe. The chosen form of the **axiom of infinity** says that this exact class is a set. Consequently `ω` is characterized in both directions: every numeral belongs to it, and every member is equal to a numeral.
 <!--zh-->
-`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到载体等级 `ℓ-suc ℓ` 的 `ℕ`，因为索引数据位于最底层宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
+`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到载体等级 `ℓ-suc ℓ` 的 `ℕ`，因为索引数据位于最低等级的宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
 <!--ja-->
-`isNumeral`{.Agda} が定めるクラスは、**ある数項と等しい**対象からなる。添字のデータが最下層の宇宙にあるため、量化は台のレベル `ℓ-suc ℓ` へ lift された `ℕ` 上を走る。ここで採用する**無限公理**は、この正確なクラスが集合であると述べる。したがって `ω` は双方向に特徴づけられる。すべての数項がそこに属し、そのすべての要素はある数項と等しくなる。
+`isNumeral`{.Agda} が定めるクラスは、**ある数項と等しい**対象からなる。添字のデータが最低レベルの宇宙にあるため、量化は台のレベル `ℓ-suc ℓ` へ lift された `ℕ` 上を走る。ここで採用する**無限公理**は、この正確なクラスが集合であると述べる。したがって `ω` は双方向に特徴づけられる。すべての数項がそこに属し、そのすべての要素はある数項と等しくなる。
 <!--/-->
 
 <!--en-->
