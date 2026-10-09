@@ -141,7 +141,7 @@ make serve
   - The assumption gate is `scripts/gate/check-assumptions.py`
     (`make assumption-gate`), with its policy in `site/assumption-policy.json`.
     The metatheory assumes no excluded-middle or choice principle. Excluded
-    middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺`, `LEMΩ♯⁺` and names derived from
+    middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and names derived from
     them) is studied only as an explicit hypothesis of lemmas, in the
     allowlisted chapters `Base.Resizing` and `Base.InternalClassical`. The gate
     fails on a module parameter that is such a principle or a choice principle,

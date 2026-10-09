@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
 open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalClassical using ( module Classical; internal-excluded-middle )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
 open import FOL.Syntax using
@@ -65,7 +65,7 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( _∪_; cup-out
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable; byCases; excluded-middle )
+open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable; byCases )
 ```
 
 ```agda
@@ -289,12 +289,19 @@ Performance note: `AA` and `AB` write their truth-value objects as `sheafTruth (
         go : {n : ℕ} (i : Fin n) (δ : Vec SA n) → g (lookup i δ) ≡ lookup i (map g δ)
         go zero (x ∷ δ) = refl
         go (suc i) (x ∷ δ) = go i δ
+```
 
+<!--en-->
+The transfer of elementarity needs the truth values of both structures to be classical. This is exactly Theorem 0: `internal-excluded-middle`{.Agda}, applied to the null resizing that this chapter derives from its assumption, since classicality of `sheafTruth X`{.Agda} unfolds to the theorem's statement.
+<!--zh-->
+初等性的传递要求两个结构的真值都是经典的。这正是定理 0：把本章由假设得到的零化命题降级交给 `internal-excluded-middle`{.Agda} 即可，因为 `sheafTruth X`{.Agda} 的经典性展开后就是定理的陈述。
+<!--ja-->
+初等性の移送には、両方の構造の真理値が古典的であることが要る。これはまさに定理 0 である。本章が仮定から得る零化命題リサイズを `internal-excluded-middle`{.Agda} に渡せばよい。`sheafTruth X`{.Agda} が古典的であることは、展開すると定理の主張になるからである。
+<!--/-->
+
+```agda
       classical : (X : Type (ℓ-suc ℓ)) → TruthValues.isClassical (sheafTruth X)
-      classical X a = rec♯ ((a TX.∨ TX.¬ a) .fst) ((a TX.∨ TX.¬ a) .snd)
-        (⊎-rec (TX.∨-inl {a} {TX.¬ a}) (λ na → TX.∨-inr {a} {TX.¬ a} (TX.⇒-intro {a} {TX.⊥} λ x → ⊥₀-rec (na x))))
-        (excluded-middle (a .fst))
-        where module TX = TruthValues (sheafTruth X)
+      classical X = internal-excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)
 
     pull : Morphism AB.H.hyperdoctrine AA.H.hyperdoctrine
     pull = Pullback.Along.morphism {K = SA} (𝒮ᵥ ↾ MA) (𝒮ᵥ ↾ MB) id g g (λ c → refl)

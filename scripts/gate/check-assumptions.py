@@ -2,7 +2,7 @@
 """Check the assumption policy of the literate Agda in src/.
 
 The metatheory assumes no excluded-middle or choice principle. Excluded-middle
-principles (LEM, WLEM, LEM♯, LEM♯⁺, LEMΩ♯⁺) are studied only as explicit
+principles (LEM, WLEM, LEM♯, LEM♯⁺) are studied only as explicit
 hypotheses of lemmas, in the chapters that relate them to resizing. The policy
 data lives in site/assumption-policy.json. The gate fails on:
 

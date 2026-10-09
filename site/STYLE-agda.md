@@ -88,7 +88,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
     assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
   The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
   assumed; classical reasoning lives inside the double-negation sheaves. The
-  excluded-middle principles `LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and `LEMΩ♯⁺` are
+  excluded-middle principles `LEM`, `WLEM`, `LEM♯` and `LEM♯⁺` are
   studied only as explicit hypotheses of lemmas in `Base.Resizing` and
   `Base.InternalClassical`; `make assumption-gate` (policy in
   `site/assumption-policy.json`) rejects them as module parameters anywhere and

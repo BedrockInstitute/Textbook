@@ -54,7 +54,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "parameter")
 
     def test_derived_principle_parameter_fails(self):
-        for principle in ("LEM♯ ℓ", "LEM♯⁺ ℓ", "LEMΩ♯⁺ ℓ"):
+        for principle in ("LEM♯ ℓ", "LEM♯⁺ ℓ", "WLEM ℓ"):
             with self.subTest(principle=principle):
                 problems = self.problems({ALLOWED: f"private module P (h : {principle}) where"})
                 self.assertRule(problems, "parameter")

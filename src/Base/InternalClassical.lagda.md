@@ -24,17 +24,17 @@ open import Base.Resizing
 ```
 
 <!--en-->
-Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter establishes that internal classical logic and identifies exactly what it costs. We show that null resizing makes every null proposition stable, so that excluded middle holds internally; that at a single level the same holds with no assumption (`LEM♯`{.Agda}); and that one level up, [internal excluded middle]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}, and its form `LEMΩ♯⁺`{.Agda} for the truth values) is equivalent to null resizing, as is the agreement of the two orders of sheafifying and lifting. The preceding chapters leave two questions:
+Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter establishes that internal classical logic and identifies exactly what it costs. We show that null resizing makes every null proposition stable, so that excluded middle holds internally; that at a single level the same holds with no assumption (`LEM♯`{.Agda}); and that one level up, [internal excluded middle]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}) and stability (`NullStable⁺`{.Agda}) are each equivalent to null resizing, as are the classicality of the truth values and the agreement of the two orders of sheafifying and lifting. The preceding chapters leave two questions:
 
 - What must be added to the logic of null propositions to make it classical?
 - Can that addition be found inside the logic itself?
 <!--zh-->
-排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑，并确切地指出它的代价。我们证明零化命题降级使每个零化命题都是稳定命题，从而排中律在内部成立；在同一个等级上，同样的结论无需任何假设 (`LEM♯`{.Agda})；而高一个等级时，[内部排中律]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}，以及它对真值的形式 `LEMΩ♯⁺`{.Agda}) 等价于零化命题降级，层化与升级两种顺序的一致也是如此。前面几章留下两个问题：
+排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章建立这种内部经典逻辑，并确切地指出它的代价。我们证明零化命题降级使每个零化命题都是稳定命题，从而排中律在内部成立；在同一个等级上，同样的结论无需任何假设 (`LEM♯`{.Agda})；而高一个等级时，[内部排中律]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}) 与稳定性 (`NullStable⁺`{.Agda}) 都等价于零化命题降级，真值的经典性以及层化与升级两种顺序的一致也是如此。前面几章留下两个问题：
 
 - 要使零化命题的逻辑成为经典逻辑，必须添加什么？
 - 所添加的东西能否在这个逻辑内部找到？
 <!--ja-->
-排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章はこの内部の古典論理を確立し、その代価を正確に特定する。零化命題リサイズのもとですべての零化命題が安定であり、内部で排中律が成り立つこと、同じレベルでは同じことが仮定なしに成り立つこと (`LEM♯`{.Agda})、一つ上のレベルでは[内部排中律]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}、および真理値についてのその形 `LEMΩ♯⁺`{.Agda}) が零化命題リサイズと同値であり、層化と持ち上げの二つの順序が一致することもそれと同値であることを示す。これまでの章から二つの問いが残っている。
+排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章はこの内部の古典論理を確立し、その代価を正確に特定する。零化命題リサイズのもとですべての零化命題が安定であり、内部で排中律が成り立つこと、同じレベルでは同じことが仮定なしに成り立つこと (`LEM♯`{.Agda})、一つ上のレベルでは[内部排中律]{.term-ref #internal-excluded-middle} (`LEM♯⁺`{.Agda}) と安定性 (`NullStable⁺`{.Agda}) がどちらも零化命題リサイズと同値であり、真理値が古典的であることも、層化と持ち上げの二つの順序が一致することもそれと同値であることを示す。これまでの章から二つの問いが残っている。
 
 - 零化命題の論理を古典的にするには、何を加えなければならないか。
 - 加えるべきものは、その論理の内部で見いだせるか。
@@ -55,6 +55,19 @@ Every stable proposition is null (`stable→null`{.Agda}). The converse needs on
 <!--/-->
 
 <!--en-->
+**Definition** (`NullStable⁺`{.Agda}) Stability one level up says that every proposition at level `ℓ-suc ℓ`{.Agda} that is null for the irrefutable propositions at level `ℓ`{.Agda} is stable.
+<!--zh-->
+**定义** (`NullStable⁺`{.Agda}) 高一级的稳定性是说：等级 `ℓ-suc ℓ`{.Agda} 上相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的每个命题都是稳定的。
+<!--ja-->
+**定義** (`NullStable⁺`{.Agda}) 一つ上のレベルの安定性とは、レベル `ℓ-suc ℓ`{.Agda} の命題で、レベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものが、すべて安定であることである。
+<!--/-->
+
+```agda
+NullStable⁺ : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
+NullStable⁺ ℓ = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+```
+
+<!--en-->
 The module below assumes null resizing as the parameter `nr`{.Agda}. Its only role is to make an irrefutable hypothesis small enough to be tested.
 <!--zh-->
 下面的模块把零化命题降级作为参数 `nr`{.Agda} 假设下来。它唯一的作用是把不可反驳的假设变得足够小，从而可以被检验。
@@ -71,15 +84,15 @@ module Classical {ℓ : Level} (nr : NullResizing ℓ) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Lemma** (`null→stable`{.Agda}) Every null proposition at level `ℓ-suc ℓ`{.Agda} is stable.
+**Lemma** (`null→stable`{.Agda}) Under null resizing, stability one level up holds: every null proposition at level `ℓ-suc ℓ`{.Agda} is stable.
 <!--zh-->
-**引理** (`null→stable`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题都是稳定命题。
+**引理** (`null→stable`{.Agda}) 在零化命题降级之下，高一级的稳定性成立：等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题都是稳定命题。
 <!--ja-->
-**補題** (`null→stable`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題は安定である。
+**補題** (`null→stable`{.Agda}) 零化命題リサイズのもとでは、一つ上のレベルの安定性が成り立つ。すなわち、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題は安定である。
 <!--/-->
 
 ```agda
-  null→stable : (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+  null→stable : NullStable⁺ ℓ
 ```
 
 <!--en-->
@@ -158,23 +171,36 @@ module Classical {ℓ : Level} (nr : NullResizing ℓ) where
 
 Null resizing is needed only because the truth values sit one level above the irrefutable hypotheses that test them. At a single level, an irrefutable proposition and the proposition it tests live together, and nothing has to be resized.
 
-**Lemma** (`null→stable₀`{.Agda}) A proposition at level `ℓ`{.Agda} that is null for the irrefutable propositions at its own level is stable: under `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable hypothesis from which `A`{.Agda} follows.
+**Definition** (`NullStable`{.Agda}) Stability at level `ℓ`{.Agda} says that every proposition at level `ℓ`{.Agda} that is null for the irrefutable propositions at its own level is stable.
 <!--zh-->
 ## 同一等级上的经典推理
 
 之所以需要零化命题降级，只是因为真值比检验它们的不可反驳假设高一个等级。在同一个等级上，不可反驳命题与它所检验的命题位于一处，没有什么需要降级。
 
-**引理** (`null→stable₀`{.Agda}) 等级 `ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题是稳定的：在 `¬ ¬ A`{.Agda} 之下，命题 `A`{.Agda} 本身就是一个不可反驳的假设，`A`{.Agda} 由它得出。
+**定义** (`NullStable`{.Agda}) 等级 `ℓ`{.Agda} 上的稳定性是说：等级 `ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的每个命题都是稳定的。
 <!--ja-->
 ## 同じレベルでの古典的推論
 
 零化命題リサイズが必要になるのは、真理値がそれを検査する反論不能な仮定より一つ上のレベルにあるからにすぎない。同じレベルでは、反論不能な命題とそれが検査する命題は同じ場所にあり、リサイズすべきものは何もない。
 
-**補題** (`null→stable₀`{.Agda}) レベル `ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは安定である。`¬ ¬ A`{.Agda} のもとでは、命題 `A`{.Agda} そのものが反論不能な仮定であり、そこから `A`{.Agda} が従う。
+**定義** (`NullStable`{.Agda}) レベル `ℓ`{.Agda} の安定性とは、レベル `ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものが、すべて安定であることである。
 <!--/-->
 
 ```agda
-null→stable₀ : ∀ {ℓ} (A : hProp ℓ) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+NullStable : (ℓ : Level) → Type (ℓ-suc ℓ)
+NullStable ℓ = (A : hProp ℓ) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+```
+
+<!--en-->
+**Lemma** (`null→stable₀`{.Agda}) Stability holds at every level with no assumption: under `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable hypothesis from which `A`{.Agda} follows.
+<!--zh-->
+**引理** (`null→stable₀`{.Agda}) 稳定性在每个等级上都无需任何假设地成立：在 `¬ ¬ A`{.Agda} 之下，命题 `A`{.Agda} 本身就是一个不可反驳的假设，`A`{.Agda} 由它得出。
+<!--ja-->
+**補題** (`null→stable₀`{.Agda}) 安定性はどのレベルでも仮定なしに成り立つ。`¬ ¬ A`{.Agda} のもとでは、命題 `A`{.Agda} そのものが反論不能な仮定であり、そこから `A`{.Agda} が従う。
+<!--/-->
+
+```agda
+null→stable₀ : ∀ {ℓ} → NullStable ℓ
 null→stable₀ A nA nna = nA A nna (λ a → a)
 ```
 
@@ -403,33 +429,27 @@ Theorem 0 found excluded middle inside the logic of null propositions, but only 
 <!--en-->
 Set theory cannot stay at a single level. Its sets live at level `ℓ-suc ℓ`{.Agda}, so quantifying over all sets produces a proposition at level `ℓ-suc ℓ`{.Agda}, not an element of `Ω♯ ℓ`{.Agda}. The irrefutable hypotheses cannot follow the truth values up. The gluing constructor of a sheafification at level `ℓ-suc ℓ`{.Agda}, such as the sheafified Booleans of the preceding chapter, quantifies over `hProp ℓ`{.Agda}; a constructor quantifying over `hProp (ℓ-suc ℓ)`{.Agda} would itself live at level `ℓ-suc (ℓ-suc ℓ)`{.Agda} and could not build an element of a type at level `ℓ-suc ℓ`{.Agda}. Raising everything by one level reproduces the same gap one level higher. The truth values therefore sit one level above the irrefutable hypotheses, and the following statements measure what crossing that gap requires.
 
-**Construction** (`IRₚ`{.Agda} `LEM♯⁺`{.Agda} `NS`{.Agda} `IR`{.Agda} `LEMΩ♯⁺`{.Agda}) Five statements at level `ℓ`{.Agda}:
+**Construction** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) Besides stability `NullStable⁺`{.Agda}, three statements at level `ℓ`{.Agda}:
 
-- `IRₚ`{.Agda} is internal resizing, the null proposition that every truth value of `Ω♯⁺ ℓ`{.Agda} is, in the sheaf existential, logically equivalent to some small truth value;
+- `NullResizing♯ₚ`{.Agda} is internal resizing, the internal version of null resizing: the null proposition that every truth value of `Ω♯⁺ ℓ`{.Agda} is, in the sheaf existential, logically equivalent to some small truth value;
 - `LEM♯⁺`{.Agda} is internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda};
-- `NS`{.Agda} is the stability of the null propositions at level `ℓ-suc ℓ`{.Agda};
-- `IR`{.Agda} is the underlying type of `IRₚ`{.Agda};
-- `LEMΩ♯⁺`{.Agda} is the form of internal excluded middle proved in Theorem 0.
+- `NullResizing♯`{.Agda} is the underlying type of `NullResizing♯ₚ`{.Agda}.
 <!--zh-->
 集合论无法停留在单一等级上。它的集合位于等级 `ℓ-suc ℓ`{.Agda}，所以对所有集合的量化产生等级 `ℓ-suc ℓ`{.Agda} 上的命题，而不是 `Ω♯ ℓ`{.Agda} 的元素。不可反驳的假设无法随真值一起升级。等级 `ℓ-suc ℓ`{.Agda} 上的层化，例如上一章的层化布尔类型，其粘合构造子量化 `hProp ℓ`{.Agda}；一个量化 `hProp (ℓ-suc ℓ)`{.Agda} 的构造子本身会位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}，无法构造等级 `ℓ-suc ℓ`{.Agda} 上类型的元素。把一切都升高一级，只会在高一级处重现同样的缺口。因此真值比不可反驳的假设高一个等级，而下面的陈述度量跨越这个缺口需要什么。
 
-**构造** (`IRₚ`{.Agda} `LEM♯⁺`{.Agda} `NS`{.Agda} `IR`{.Agda} `LEMΩ♯⁺`{.Agda}) 等级 `ℓ`{.Agda} 上的五个陈述：
+**构造** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 除稳定性 `NullStable⁺`{.Agda} 之外，等级 `ℓ`{.Agda} 上还有三个陈述：
 
-- `IRₚ`{.Agda} 是内部降级，即零化命题「`Ω♯⁺ ℓ`{.Agda} 的每个真值在层化存在量化中逻辑等价于某个小真值」；
+- `NullResizing♯ₚ`{.Agda} 是内部降级，即零化命题降级的内部版本：零化命题「`Ω♯⁺ ℓ`{.Agda} 的每个真值在层化存在量化中逻辑等价于某个小真值」；
 - `LEM♯⁺`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律；
-- `NS`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上零化命题的稳定性；
-- `IR`{.Agda} 是 `IRₚ`{.Agda} 的底层类型；
-- `LEMΩ♯⁺`{.Agda} 是定理 0 所证明的内部排中律形式。
+- `NullResizing♯`{.Agda} 是 `NullResizing♯ₚ`{.Agda} 的底层类型。
 <!--ja-->
 集合論は一つのレベルにとどまれない。その集合はレベル `ℓ-suc ℓ`{.Agda} にあるので、すべての集合にわたる量化はレベル `ℓ-suc ℓ`{.Agda} の命題を生み、`Ω♯ ℓ`{.Agda} の元にはならない。反論不能な仮定は真理値と一緒に上がることができない。前章の層化したブール型のようなレベル `ℓ-suc ℓ`{.Agda} の層化の貼り合わせ構成子は `hProp ℓ`{.Agda} を量化する。`hProp (ℓ-suc ℓ)`{.Agda} を量化する構成子はそれ自体がレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にあり、レベル `ℓ-suc ℓ`{.Agda} の型の元を作れない。すべてを一つ上げても、同じ隔たりが一つ上で再現されるだけである。したがって真理値は反論不能な仮定より一つ上のレベルにあり、次の主張は、その隔たりを越えるのに何が要るかを測る。
 
-**構成** (`IRₚ`{.Agda} `LEM♯⁺`{.Agda} `NS`{.Agda} `IR`{.Agda} `LEMΩ♯⁺`{.Agda}) レベル `ℓ`{.Agda} の五つの主張。
+**構成** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 安定性 `NullStable⁺`{.Agda} のほかに、レベル `ℓ`{.Agda} の三つの主張がある。
 
-- `IRₚ`{.Agda} は内部リサイズ、すなわち `Ω♯⁺ ℓ`{.Agda} のすべての真理値が、層化存在量化の中で、ある小さな真理値と論理的に同値であるという零化命題である。
+- `NullResizing♯ₚ`{.Agda} は内部リサイズ、すなわち零化命題リサイズの内部版であり、`Ω♯⁺ ℓ`{.Agda} のすべての真理値が、層化存在量化の中で、ある小さな真理値と論理的に同値であるという零化命題である。
 - `LEM♯⁺`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律である。
-- `NS`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の零化命題の安定性である。
-- `IR`{.Agda} は `IRₚ`{.Agda} の基礎となる型である。
-- `LEMΩ♯⁺`{.Agda} は、定理 0 で証明した形の内部排中律である。
+- `NullResizing♯`{.Agda} は `NullResizing♯ₚ`{.Agda} の基礎となる型である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -441,71 +461,67 @@ module _ (ℓ : Level) where
 <div class="submodule-fold-content">
 
 ```agda
-  open Connectives {ℓ} using ( _∨̃_; ¬̃_ )
-
-  IRₚ : hProp (ℓ-suc (ℓ-suc ℓ))
-  IRₚ = ∀[ P ∶ Ω♯⁺ ℓ ] ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ]
+  NullResizing♯ₚ : hProp (ℓ-suc (ℓ-suc ℓ))
+  NullResizing♯ₚ = ∀[ P ∶ Ω♯⁺ ℓ ] ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
-The other four statements are types at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}: internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda}, stability of the null propositions at that level, the underlying type of `IRₚ`{.Agda}, and internal excluded middle for the truth values.
+The other two statements are types at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}, as `NullStable⁺ ℓ`{.Agda} is: internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda}, and the underlying type of `NullResizing♯ₚ`{.Agda}.
 <!--zh-->
-其余四个陈述是等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda} 上的类型：等级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律、该等级上零化命题的稳定性、`IRₚ`{.Agda} 的底层类型，以及真值的内部排中律。
+其余两个陈述与 `NullStable⁺ ℓ`{.Agda} 一样，是等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda} 上的类型：等级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律，以及 `NullResizing♯ₚ`{.Agda} 的底层类型。
 <!--ja-->
-残る四つの主張はレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} の型である。レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律、そのレベルの零化命題の安定性、`IRₚ`{.Agda} の基礎となる型、真理値についての内部排中律である。
+残る二つの主張は、`NullStable⁺ ℓ`{.Agda} と同じく、レベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} の型である。レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律と、`NullResizing♯ₚ`{.Agda} の基礎となる型である。
 <!--/-->
 
 ```agda
-  LEM♯⁺ NS IR LEMΩ♯⁺ : Type (ℓ-suc (ℓ-suc ℓ))
+  LEM♯⁺ NullResizing♯ : Type (ℓ-suc (ℓ-suc ℓ))
   LEM♯⁺ = (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ]
-  NS = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
-  IR = ⟨ IRₚ ⟩
-  LEMΩ♯⁺ = (Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯
+  NullResizing♯ = ⟨ NullResizing♯ₚ ⟩
 ```
 
 </div>
 </details>
 
 <!--en-->
-**Lemma** (`nullIR`{.Agda}) Internal resizing is a null proposition, as a universal quantification of sheaf existentials. Its internal statement is therefore its own sheaf existential.
+**Lemma** (`nullNullResizing♯`{.Agda}) Internal resizing is a null proposition, as a universal quantification of sheaf existentials. Its internal statement is therefore its own sheaf existential.
 <!--zh-->
-**引理** (`nullIR`{.Agda}) 内部降级作为层化存在量化的全称量化，是零化命题。因此它的内部陈述就是它自己的层化存在量化。
+**引理** (`nullNullResizing♯`{.Agda}) 内部降级作为层化存在量化的全称量化，是零化命题。因此它的内部陈述就是它自己的层化存在量化。
 <!--ja-->
-**補題** (`nullIR`{.Agda}) 内部リサイズは、層化存在量化の全称量化として零化命題である。したがってその内部の主張は、それ自身の層化存在量化である。
+**補題** (`nullNullResizing♯`{.Agda}) 内部リサイズは、層化存在量化の全称量化として零化命題である。したがってその内部の主張は、それ自身の層化存在量化である。
 <!--/-->
 
 ```agda
-nullIR : ∀ {ℓ} → isNull ℓ (IRₚ ℓ)
-nullIR {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ])
+nullNullResizing♯ : ∀ {ℓ} → isNull ℓ (NullResizing♯ₚ ℓ)
+nullNullResizing♯ {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ])
   λ P → null∥∥♯ _
 ```
 
 <!--en-->
-**Construction** (`LEM♯⁺→IR`{.Agda} `IR→NullResizing`{.Agda} `NullResizing→NS`{.Agda} `NS→LEM♯⁺`{.Agda}) At every level `ℓ`{.Agda}, internal excluded middle, internal resizing, null resizing and the stability of null propositions imply one another in a cycle.
+**Construction** (`LEM♯⁺→NullResizing♯`{.Agda} `NullResizing♯→NullResizing`{.Agda} `NullResizing→NullStable⁺`{.Agda} `NullStable⁺→LEM♯⁺`{.Agda}) At every level `ℓ`{.Agda}, internal excluded middle, internal resizing, null resizing and stability one level up imply one another around the main cycle.
 
-- `LEM♯⁺→IR`{.Agda} decides `P`{.Agda} internally and takes truth or falsity as its small equivalent.
-- `IR→NullResizing`{.Agda} uses that the small equivalent of a null `A`{.Agda} is unique, lies in the sheaf `Ω♯ ℓ`{.Agda}, and satisfies a null condition, so `extract`{.Agda} obtains it from the sheaf existential.
-- `NullResizing→NS`{.Agda} is `null→stable`{.Agda}.
-- `NS→LEM♯⁺`{.Agda} observes that the internal decision of `P`{.Agda} is null and irrefutable, by the argument of `irrefutableDec`{.Agda}, hence true.
+- `LEM♯⁺→NullResizing♯`{.Agda} decides `P`{.Agda} internally and takes truth or falsity as its small equivalent.
+- `NullResizing♯→NullResizing`{.Agda} is the bridge from inside to outside. It uses that the small equivalent of a null `A`{.Agda} is unique, lies in the sheaf `Ω♯ ℓ`{.Agda}, and satisfies a null condition, so `extract`{.Agda} obtains it from the sheaf existential.
+- `NullResizing→NullStable⁺`{.Agda} is `null→stable`{.Agda}.
+- `NullStable⁺→LEM♯⁺`{.Agda} observes that the internal decision of `P`{.Agda} is null and irrefutable, by the argument of `irrefutableDec`{.Agda}, hence true.
 <!--zh-->
-**构造** (`LEM♯⁺→IR`{.Agda} `IR→NullResizing`{.Agda} `NullResizing→NS`{.Agda} `NS→LEM♯⁺`{.Agda}) 在每个等级 `ℓ`{.Agda} 上，内部排中律、内部降级、零化命题降级与零化命题的稳定性沿一个循环互相蕴涵。
+**构造** (`LEM♯⁺→NullResizing♯`{.Agda} `NullResizing♯→NullResizing`{.Agda} `NullResizing→NullStable⁺`{.Agda} `NullStable⁺→LEM♯⁺`{.Agda}) 在每个等级 `ℓ`{.Agda} 上，内部排中律、内部降级、零化命题降级与高一级的稳定性沿主循环互相蕴涵。
 
-- `LEM♯⁺→IR`{.Agda} 在内部判定 `P`{.Agda}，取真或假作为它的小等价物。
-- `IR→NullResizing`{.Agda} 利用零化命题 `A`{.Agda} 的小等价物是唯一的，位于[层]{.term-ref #sheaf} `Ω♯ ℓ`{.Agda} 中，并满足一个零化条件，所以 `extract`{.Agda} 从层化存在量化中取出它。
-- `NullResizing→NS`{.Agda} 就是 `null→stable`{.Agda}。
-- `NS→LEM♯⁺`{.Agda} 指出 `P`{.Agda} 的内部判定是零化命题，并按 `irrefutableDec`{.Agda} 的论证是不可反驳的，因而为真。
+- `LEM♯⁺→NullResizing♯`{.Agda} 在内部判定 `P`{.Agda}，取真或假作为它的小等价物。
+- `NullResizing♯→NullResizing`{.Agda} 是从内部到外部的桥。它利用零化命题 `A`{.Agda} 的小等价物是唯一的，位于[层]{.term-ref #sheaf} `Ω♯ ℓ`{.Agda} 中，并满足一个零化条件，所以 `extract`{.Agda} 从层化存在量化中取出它。
+- `NullResizing→NullStable⁺`{.Agda} 就是 `null→stable`{.Agda}。
+- `NullStable⁺→LEM♯⁺`{.Agda} 指出 `P`{.Agda} 的内部判定是零化命题，并按 `irrefutableDec`{.Agda} 的论证是不可反驳的，因而为真。
 <!--ja-->
-**構成** (`LEM♯⁺→IR`{.Agda} `IR→NullResizing`{.Agda} `NullResizing→NS`{.Agda} `NS→LEM♯⁺`{.Agda}) 各レベル `ℓ`{.Agda} で、内部排中律、内部リサイズ、零化命題リサイズ、零化命題の安定性は、循環をなして互いに含意しあう。
+**構成** (`LEM♯⁺→NullResizing♯`{.Agda} `NullResizing♯→NullResizing`{.Agda} `NullResizing→NullStable⁺`{.Agda} `NullStable⁺→LEM♯⁺`{.Agda}) 各レベル `ℓ`{.Agda} で、内部排中律、内部リサイズ、零化命題リサイズ、一つ上のレベルの安定性は、主循環をなして互いに含意しあう。
 
-- `LEM♯⁺→IR`{.Agda} は、`P`{.Agda} を内部で判定し、真または偽をその小さな同値物とする。
-- `IR→NullResizing`{.Agda} では、零化命題 `A`{.Agda} の小さな同値物は一意であり、層 `Ω♯ ℓ`{.Agda} にあり、零化的な条件を満たすので、`extract`{.Agda} が層化存在量化からそれを取り出す。
-- `NullResizing→NS`{.Agda} は `null→stable`{.Agda} そのものである。
-- `NS→LEM♯⁺`{.Agda} では、`P`{.Agda} の内部の判定は零化命題であり、`irrefutableDec`{.Agda} の論証によって反論不能であるから、真である。
+- `LEM♯⁺→NullResizing♯`{.Agda} は、`P`{.Agda} を内部で判定し、真または偽をその小さな同値物とする。
+- `NullResizing♯→NullResizing`{.Agda} は内部から外部への橋である。零化命題 `A`{.Agda} の小さな同値物は一意であり、層 `Ω♯ ℓ`{.Agda} にあり、零化的な条件を満たすので、`extract`{.Agda} が層化存在量化からそれを取り出す。
+- `NullResizing→NullStable⁺`{.Agda} は `null→stable`{.Agda} そのものである。
+- `NullStable⁺→LEM♯⁺`{.Agda} では、`P`{.Agda} の内部の判定は零化命題であり、`irrefutableDec`{.Agda} の論証によって反論不能であるから、真である。
 <!--/-->
 
 ```agda
-LEM♯⁺→IR : ∀ {ℓ} → LEM♯⁺ ℓ → IR ℓ
-LEM♯⁺→IR {ℓ} iem P = map♯ which (iem (P .fst))
+LEM♯⁺→NullResizing♯ : ∀ {ℓ} → LEM♯⁺ ℓ → NullResizing♯ ℓ
+LEM♯⁺→NullResizing♯ {ℓ} iem P = map♯ which (iem (P .fst))
   where
 ```
 
@@ -532,9 +548,9 @@ Internal resizing gives null resizing by extracting the small equivalent of a nu
 <!--/-->
 
 ```agda
-IR→NullResizing : ∀ {ℓ} → IR ℓ → NullResizing ℓ
-IR→NullResizing {ℓ} ir A nA = w .fst .fst , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ w .fst .fst ⟩isProp
-                                (w .snd .fst) (w .snd .snd)
+NullResizing♯→NullResizing : ∀ {ℓ} → NullResizing♯ ℓ → NullResizing ℓ
+NullResizing♯→NullResizing {ℓ} ir A nA =
+  w .fst .fst , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ w .fst .fst ⟩isProp (w .snd .fst) (w .snd .snd)
   where
 ```
 
@@ -576,8 +592,8 @@ Null resizing gives stability by `null→stable`{.Agda}, applied at the resizing
 <!--/-->
 
 ```agda
-NullResizing→NS : ∀ {ℓ} → NullResizing ℓ → NS ℓ
-NullResizing→NS nr = Classical.null→stable nr
+NullResizing→NullStable⁺ : ∀ {ℓ} → NullResizing ℓ → NullStable⁺ ℓ
+NullResizing→NullStable⁺ nr = Classical.null→stable nr
 ```
 
 <!--en-->
@@ -589,8 +605,8 @@ Stability gives internal excluded middle: the internal decision of `P`{.Agda} is
 <!--/-->
 
 ```agda
-NS→LEM♯⁺ : ∀ {ℓ} → NS ℓ → LEM♯⁺ ℓ
-NS→LEM♯⁺ {ℓ} ns P = ns ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ k → k ∣ inr (λ p → k ∣ inl p ∣♯) ∣♯
+NullStable⁺→LEM♯⁺ : ∀ {ℓ} → NullStable⁺ ℓ → LEM♯⁺ ℓ
+NullStable⁺→LEM♯⁺ {ℓ} ns P = ns ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ k → k ∣ inr (λ p → k ∣ inl p ∣♯) ∣♯
 ```
 
 <!--en-->
@@ -603,99 +619,97 @@ NS→LEM♯⁺ {ℓ} ns P = ns ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯ₚ[ ℓ ] (
 
 ```agda
 LEM♯⁺↔NullResizing : ∀ {ℓ} → (LEM♯⁺ ℓ → NullResizing ℓ) × (NullResizing ℓ → LEM♯⁺ ℓ)
-LEM♯⁺↔NullResizing = (λ iem → IR→NullResizing (LEM♯⁺→IR iem)) , λ nr → NS→LEM♯⁺ (NullResizing→NS nr)
+LEM♯⁺↔NullResizing = (λ iem → NullResizing♯→NullResizing (LEM♯⁺→NullResizing♯ iem)) , λ nr → NullStable⁺→LEM♯⁺ (NullResizing→NullStable⁺ nr)
 ```
 
 <!--en-->
-**Construction** (`LEM♯⁺→LEMΩ♯⁺`{.Agda} `LEMΩ♯⁺→NS`{.Agda}) The form `LEMΩ♯⁺`{.Agda} of Theorem 0 belongs to the same cycle.
+**Construction** (`NullStable⁺→NullResizing`{.Agda} `NullResizing↔NullStable⁺`{.Agda}) Null resizing is equivalent to stability one level up.
 
-- `LEM♯⁺→LEMΩ♯⁺`{.Agda} rewrites the right branch as in `internal-excluded-middle`{.Agda}.
-- `LEMΩ♯⁺→NS`{.Agda} eliminates the internal decision of a null `A`{.Agda} into `A`{.Agda}; the right branch contradicts `¬ ¬ A`{.Agda}.
+- `NullStable⁺→NullResizing`{.Agda} goes around the cycle from stability through internal excluded middle and internal resizing.
+- `NullResizing↔NullStable⁺`{.Agda} pairs it with `NullResizing→NullStable⁺`{.Agda}.
 <!--zh-->
-**构造** (`LEM♯⁺→LEMΩ♯⁺`{.Agda} `LEMΩ♯⁺→NS`{.Agda}) 定理 0 的形式 `LEMΩ♯⁺`{.Agda} 属于同一个循环。
+**构造** (`NullStable⁺→NullResizing`{.Agda} `NullResizing↔NullStable⁺`{.Agda}) 零化命题降级等价于高一级的稳定性。
 
-- `LEM♯⁺→LEMΩ♯⁺`{.Agda} 像 `internal-excluded-middle`{.Agda} 中那样改写右分支。
-- `LEMΩ♯⁺→NS`{.Agda} 把零化命题 `A`{.Agda} 的内部判定消去到 `A`{.Agda} 中；右分支与 `¬ ¬ A`{.Agda} 矛盾。
+- `NullStable⁺→NullResizing`{.Agda} 从稳定性出发，经由内部排中律与内部降级，沿循环走一圈。
+- `NullResizing↔NullStable⁺`{.Agda} 把它与 `NullResizing→NullStable⁺`{.Agda} 配成一对。
 <!--ja-->
-**構成** (`LEM♯⁺→LEMΩ♯⁺`{.Agda} `LEMΩ♯⁺→NS`{.Agda}) 定理 0 の形 `LEMΩ♯⁺`{.Agda} も同じ循環に属する。
+**構成** (`NullStable⁺→NullResizing`{.Agda} `NullResizing↔NullStable⁺`{.Agda}) 零化命題リサイズは、一つ上のレベルの安定性と同値である。
 
-- `LEM♯⁺→LEMΩ♯⁺`{.Agda} は、`internal-excluded-middle`{.Agda} と同じように右の分岐を書き換える。
-- `LEMΩ♯⁺→NS`{.Agda} は零化命題 `A`{.Agda} の内部の判定を `A`{.Agda} へ除去する。右の分岐は `¬ ¬ A`{.Agda} と矛盾する。
+- `NullStable⁺→NullResizing`{.Agda} は、安定性から内部排中律と内部リサイズを経て、循環に沿って一周する。
+- `NullResizing↔NullStable⁺`{.Agda} は、それを `NullResizing→NullStable⁺`{.Agda} と対にする。
 <!--/-->
 
 ```agda
-LEM♯⁺→LEMΩ♯⁺ : ∀ {ℓ} → LEM♯⁺ ℓ → LEMΩ♯⁺ ℓ
-LEM♯⁺→LEMΩ♯⁺ iem Q = map♯ (⊎-rec inl (λ nq → inr λ q → ⊥₀-rec (nq q))) (iem (Q .fst))
+NullStable⁺→NullResizing : ∀ {ℓ} → NullStable⁺ ℓ → NullResizing ℓ
+NullStable⁺→NullResizing ns = NullResizing♯→NullResizing (LEM♯⁺→NullResizing♯ (NullStable⁺→LEM♯⁺ ns))
 
-LEMΩ♯⁺→NS : ∀ {ℓ} → LEMΩ♯⁺ ℓ → NS ℓ
-LEMΩ♯⁺→NS iem A nA nna =
-  rec♯ A nA (⊎-rec (λ a → a) (λ na → ⊥₀-rec (nna λ a → ⊥*-rec (na a)))) (iem (A , nA))
+NullResizing↔NullStable⁺ : ∀ {ℓ} → (NullResizing ℓ → NullStable⁺ ℓ) × (NullStable⁺ ℓ → NullResizing ℓ)
+NullResizing↔NullStable⁺ = NullResizing→NullStable⁺ , NullStable⁺→NullResizing
 ```
 
 <!--en-->
-**Construction** (`NS→NullResizing`{.Agda} `NullResizing↔NS`{.Agda}) Null resizing is equivalent to the stability of the null propositions one level up.
-
-- `NS→NullResizing`{.Agda} goes around the cycle from stability through internal excluded middle and internal resizing.
-- `NullResizing↔NS`{.Agda} pairs it with `NullResizing→NS`{.Agda}.
+Theorem 0 is internal excluded middle for the truth values `Ω♯⁺ ℓ`{.Agda} themselves, stated with the connectives of `Ω♯⁺ ℓ`{.Agda}, which the module below opens. Its converse also goes around the cycle.
 <!--zh-->
-**构造** (`NS→NullResizing`{.Agda} `NullResizing↔NS`{.Agda}) 零化命题降级等价于高一级零化命题的稳定性。
-
-- `NS→NullResizing`{.Agda} 从稳定性出发，经由内部排中律与内部降级，沿循环走一圈。
-- `NullResizing↔NS`{.Agda} 把它与 `NullResizing→NS`{.Agda} 配成一对。
+定理 0 是真值 `Ω♯⁺ ℓ`{.Agda} 本身的内部排中律，用 `Ω♯⁺ ℓ`{.Agda} 的联结词陈述；下面的模块打开这些联结词。它的逆同样沿这个循环进行。
 <!--ja-->
-**構成** (`NS→NullResizing`{.Agda} `NullResizing↔NS`{.Agda}) 零化命題リサイズは、一つ上のレベルの零化命題の安定性と同値である。
+定理 0 は真理値 `Ω♯⁺ ℓ`{.Agda} そのものについての内部排中律であり、`Ω♯⁺ ℓ`{.Agda} の結合子で述べられる。次のモジュールはそれらの結合子を開く。その逆もまたこの循環を通る。
+<!--/-->
 
-- `NS→NullResizing`{.Agda} は、安定性から内部排中律と内部リサイズを経て、循環に沿って進む。
-- `NullResizing↔NS`{.Agda} は、それを `NullResizing→NS`{.Agda} と対にする。
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ {ℓ : Level} where
+```
+</summary>
+<div class="submodule-fold-content">
+
+```agda
+  open Connectives {ℓ} using ( _∨̃_; ¬̃_ )
+```
+
+<!--en-->
+**Theorem** (`internal-excluded-middle⁻¹`{.Agda}) If every truth value `Q : Ω♯⁺ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, then null resizing holds. With Theorem 0, the truth values of `Ω♯⁺ ℓ`{.Agda} are classical exactly under null resizing. It suffices to prove `NullStable⁺ ℓ`{.Agda}: eliminate the internal decision of a null `A`{.Agda} into `A`{.Agda}, where the right branch contradicts `¬ ¬ A`{.Agda}.
+<!--zh-->
+**定理** (`internal-excluded-middle⁻¹`{.Agda}) 若每个真值 `Q : Ω♯⁺ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}，则零化命题降级成立。结合定理 0，`Ω♯⁺ ℓ`{.Agda} 的真值恰好在零化命题降级之下是经典的。只需证明 `NullStable⁺ ℓ`{.Agda}：把零化命题 `A`{.Agda} 的内部判定消去到 `A`{.Agda} 中，其中右分支与 `¬ ¬ A`{.Agda} 矛盾。
+<!--ja-->
+**定理** (`internal-excluded-middle⁻¹`{.Agda}) すべての真理値 `Q : Ω♯⁺ ℓ`{.Agda} が `Q ∨̃ ¬̃ Q`{.Agda} を満たすならば、零化命題リサイズが成り立つ。定理 0 と合わせると、`Ω♯⁺ ℓ`{.Agda} の真理値が古典的であるのは、ちょうど零化命題リサイズのもとである。`NullStable⁺ ℓ`{.Agda} を証明すれば足りる。零化命題 `A`{.Agda} の内部の判定を `A`{.Agda} へ除去すればよく、右の分岐は `¬ ¬ A`{.Agda} と矛盾する。
 <!--/-->
 
 ```agda
-NS→NullResizing : ∀ {ℓ} → NS ℓ → NullResizing ℓ
-NS→NullResizing ns = IR→NullResizing (LEM♯⁺→IR (NS→LEM♯⁺ ns))
-
-NullResizing↔NS : ∀ {ℓ} → (NullResizing ℓ → NS ℓ) × (NS ℓ → NullResizing ℓ)
-NullResizing↔NS = NullResizing→NS , NS→NullResizing
+  internal-excluded-middle⁻¹ : ((Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯) → NullResizing ℓ
+  internal-excluded-middle⁻¹ h = NullStable⁺→NullResizing λ A nA nna →
+    rec♯ A nA (⊎-rec (λ a → a) (λ na → ⊥₀-rec (nna λ a → ⊥*-rec (na a)))) (h (A , nA))
 ```
 
-<!--en-->
-**Corollary** (`LEMΩ♯⁺↔NullResizing`{.Agda}) The form of internal excluded middle proved in Theorem 0 is equivalent to null resizing. Theorem 0 is one direction; in the other, `LEMΩ♯⁺→NS`{.Agda} gives stability, and stability gives null resizing.
-<!--zh-->
-**推论** (`LEMΩ♯⁺↔NullResizing`{.Agda}) 定理 0 所证明的内部排中律形式等价于零化命题降级。定理 0 是一个方向；另一个方向上，`LEMΩ♯⁺→NS`{.Agda} 给出稳定性，稳定性再给出零化命题降级。
-<!--ja-->
-**系** (`LEMΩ♯⁺↔NullResizing`{.Agda}) 定理 0 で証明した形の内部排中律は、零化命題リサイズと同値である。定理 0 が一方の向きである。もう一方では、`LEMΩ♯⁺→NS`{.Agda} が安定性を与え、安定性が零化命題リサイズを与える。
-<!--/-->
-
-```agda
-LEMΩ♯⁺↔NullResizing : ∀ {ℓ} → (LEMΩ♯⁺ ℓ → NullResizing ℓ) × (NullResizing ℓ → LEMΩ♯⁺ ℓ)
-LEMΩ♯⁺↔NullResizing = (λ h → NS→NullResizing (LEMΩ♯⁺→NS h)) , internal-excluded-middle
-```
+</div>
+</details>
 
 <!--en-->
-The cycle answers the question that Theorem 0 leaves open. The internal excluded middle proved there is equivalent to null resizing, so finding it inside would have been finding the assumption inside. Internal resizing gives nothing more: its witness lies in a sheaf and is unique, so the internal statement extracts to the external one. What is free is everything at one level; what is assumed is exactly the passage from level `ℓ-suc ℓ`{.Agda} to level `ℓ`{.Agda}. Internal excluded middle one level up is thus equivalent to the pointwise half of Ω♯⁺-resizing; the other half, Ω♯-resizing, is the smallness of the sheafified Booleans.
+The cycle answers the question that Theorem 0 leaves open. Theorem 0 and its converse read the cycle on the truth values: `Ω♯⁺ ℓ`{.Agda} is classical exactly under null resizing, so finding its excluded middle inside would have been finding the assumption inside. The bridge `NullResizing♯→NullResizing`{.Agda} shows that the internal version of null resizing gives nothing more: its witness lies in a sheaf and is unique, so the internal statement extracts to the external one. The next section reads the cycle on objects, as the commutation of sheafifying and lifting. Each principle one level up has a twin at a single level that holds for free, and what is assumed is exactly the passage from level `ℓ-suc ℓ`{.Agda} to level `ℓ`{.Agda}. That passage is null resizing, the pointwise half of Ω♯⁺-resizing; the other half, Ω♯-resizing, is the smallness of the sheafified Booleans.
 
-| Statement | At level `ℓ`{.Agda} | One level up |
+| Face | At level `ℓ`{.Agda}, free | One level up, equivalent to null resizing |
 | --- | --- | --- |
-| stability of null propositions | `null→stable₀`{.Agda} | `NS`{.Agda}, equivalent to null resizing |
-| internal excluded middle | `LEM♯`{.Agda}, by `excluded-middle₀`{.Agda} | `LEM♯⁺`{.Agda} and `LEMΩ♯⁺`{.Agda}, equivalent to null resizing |
-| sheaf existential as double negation | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}, under null resizing |
+| size | trivial | `NullResizing`{.Agda} |
+| stability | `NullStable`{.Agda}, by `null→stable₀`{.Agda} | `NullStable⁺`{.Agda} |
+| excluded middle | `LEM♯`{.Agda}, by `excluded-middle₀`{.Agda} | `LEM♯⁺`{.Agda} |
 : What holds for free at one level costs exactly null resizing one level up
 <!--zh-->
-这个循环回答了定理 0 留下的问题。那里证明的内部排中律等价于零化命题降级，所以在内部找到它，就等于在内部找到了这个假设。内部降级也给不出更多：它的见证位于[层]{.term-ref #sheaf}中且唯一，因此内部陈述可以提取为外部陈述。免费的是同一等级上的一切；被假设的恰好是从等级 `ℓ-suc ℓ`{.Agda} 到等级 `ℓ`{.Agda} 的跨越。因此，高一个等级的内部排中律等价于 Ω♯⁺ 降级逐点的那一半；另一半 Ω♯ 降级，说的是层化的布尔类型是小的。
+这个循环回答了定理 0 留下的问题。定理 0 与它的逆在真值上解读这个循环：`Ω♯⁺ ℓ`{.Agda} 恰好在零化命题降级之下是经典的，所以在内部找到它的排中律，就等于在内部找到了这个假设。桥 `NullResizing♯→NullResizing`{.Agda} 说明零化命题降级的内部版本也给不出更多：它的见证位于[层]{.term-ref #sheaf}中且唯一，因此内部陈述可以提取为外部陈述。下一节在对象上解读这个循环，即层化与升级的可交换性。高一个等级的每条原理在同一等级上都有一个免费成立的对应原理，被假设的恰好是从等级 `ℓ-suc ℓ`{.Agda} 到等级 `ℓ`{.Agda} 的跨越。这个跨越就是零化命题降级，即 Ω♯⁺ 降级逐点的那一半；另一半 Ω♯ 降级，说的是层化的布尔类型是小的。
 
-| 陈述 | 在等级 `ℓ`{.Agda} | 高一个等级 |
+| 方面 | 在等级 `ℓ`{.Agda}，免费 | 高一个等级，等价于零化命题降级 |
 | --- | --- | --- |
-| 零化命题的稳定性 | `null→stable₀`{.Agda} | `NS`{.Agda}，等价于零化命题降级 |
-| 内部排中律 | `LEM♯`{.Agda}，由 `excluded-middle₀`{.Agda} | `LEM♯⁺`{.Agda} 与 `LEMΩ♯⁺`{.Agda}，等价于零化命题降级 |
-| 层化存在量化即双重否定 | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}，在零化命题降级之下 |
+| 大小 | 平凡 | `NullResizing`{.Agda} |
+| 稳定性 | `NullStable`{.Agda}，由 `null→stable₀`{.Agda} | `NullStable⁺`{.Agda} |
+| 排中律 | `LEM♯`{.Agda}，由 `excluded-middle₀`{.Agda} | `LEM♯⁺`{.Agda} |
 : 同一等级上免费成立的东西，在高一个等级上恰好需要零化命题降级
 <!--ja-->
-この循環は、定理 0 が残した問いに答える。そこで証明した内部排中律は零化命題リサイズと同値であり、それを内部で見いだすことは、仮定を内部で見いだすことにほかならなかった。内部リサイズもそれ以上のものを与えない。その証人は層の中にあって一意なので、内部の主張は外部の主張として取り出される。無償なのは同じレベルでのすべてであり、仮定されるのは、ちょうどレベル `ℓ-suc ℓ`{.Agda} からレベル `ℓ`{.Agda} への移行である。したがって一つ上のレベルの内部排中律は Ω♯⁺ リサイズの各点の半分と同値であり、もう一方の半分である Ω♯ リサイズは、層化したブール型が小さいことを述べる。
+この循環は、定理 0 が残した問いに答える。定理 0 とその逆は、真理値の上でこの循環を読む。`Ω♯⁺ ℓ`{.Agda} が古典的であるのはちょうど零化命題リサイズのもとであり、その排中律を内部で見いだすことは、仮定を内部で見いだすことにほかならなかった。橋 `NullResizing♯→NullResizing`{.Agda} は、零化命題リサイズの内部版もそれ以上のものを与えないことを示す。その証人は層の中にあって一意なので、内部の主張は外部の主張として取り出される。次の節は、層化と持ち上げの可換性として、対象の上でこの循環を読む。一つ上のレベルの各原理には、同じレベルで無償に成り立つ対応物があり、仮定されるのは、ちょうどレベル `ℓ-suc ℓ`{.Agda} からレベル `ℓ`{.Agda} への移行である。この移行が零化命題リサイズであり、Ω♯⁺ リサイズの各点の半分である。もう一方の半分である Ω♯ リサイズは、層化したブール型が小さいことを述べる。
 
-| 主張 | レベル `ℓ`{.Agda} で | 一つ上のレベルで |
+| 側面 | レベル `ℓ`{.Agda} で、無償 | 一つ上のレベルで、零化命題リサイズと同値 |
 | --- | --- | --- |
-| 零化命題の安定性 | `null→stable₀`{.Agda} | `NS`{.Agda}、零化命題リサイズと同値 |
-| 内部排中律 | `LEM♯`{.Agda}、`excluded-middle₀`{.Agda} による | `LEM♯⁺`{.Agda} と `LEMΩ♯⁺`{.Agda}、零化命題リサイズと同値 |
-| 二重否定としての層化存在量化 | `∥∥♯≃¬¬`{.Agda} | `Classical.¬¬→∥∥♯`{.Agda}、零化命題リサイズのもとで |
+| 大きさ | 自明 | `NullResizing`{.Agda} |
+| 安定性 | `NullStable`{.Agda}、`null→stable₀`{.Agda} による | `NullStable⁺`{.Agda} |
+| 排中律 | `LEM♯`{.Agda}、`excluded-middle₀`{.Agda} による | `LEM♯⁺`{.Agda} |
 : 同じレベルで無償に成り立つものは、一つ上のレベルではちょうど零化命題リサイズを要する
 <!--/-->
 
@@ -704,36 +718,36 @@ The cycle answers the question that Theorem 0 leaves open. The internal excluded
 
 The preceding chapter compared two ways of reaching truth values one level up. Sheafifying at level `ℓ`{.Agda} and then lifting gives `Ω♯⁺ ℓ`{.Agda}; lifting and then sheafifying at level `ℓ-suc ℓ`{.Agda} gives the stable propositions Ω⁺♯, written `Ω♯ (ℓ-suc ℓ)`{.Agda}. The inclusion `Ω⁺♯→Ω♯⁺`{.Agda} is an embedding. Whether the two orders give the same truth values is the question whether the inclusion is an equivalence, and the cycle above answers it.
 
-**Construction** (`NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda}) The inclusion is an equivalence exactly when the null propositions one level up are stable.
+**Construction** (`NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda}) The inclusion is an equivalence exactly when the null propositions one level up are stable.
 
-- `NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} inverts the inclusion: by the hypothesis `ns`{.Agda}, a proposition in `Ω♯⁺ ℓ`{.Agda} is stable, and a stable proposition is null at its own level by `stable→null`{.Agda}. Both round trips keep the proposition, so `Ω♯⁺≡`{.Agda} and `Ω♯≡`{.Agda} identify them.
-- `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} proves a null proposition one level up from its double negation through its preimage, which is stable.
+- `NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} inverts the inclusion: by the hypothesis `ns`{.Agda}, a proposition in `Ω♯⁺ ℓ`{.Agda} is stable, and a stable proposition is null at its own level by `stable→null`{.Agda}. Both round trips keep the proposition, so `Ω♯⁺≡`{.Agda} and `Ω♯≡`{.Agda} identify them.
+- `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} proves a null proposition one level up from its double negation through its preimage, which is stable.
 <!--zh-->
 ## 层化与升级何时可交换
 
 上一章比较了到达高一级真值的两条途径。先在等级 `ℓ`{.Agda} 上层化再升级，得到 `Ω♯⁺ ℓ`{.Agda}；先升级再在等级 `ℓ-suc ℓ`{.Agda} 上层化，得到稳定命题 Ω⁺♯，记作 `Ω♯ (ℓ-suc ℓ)`{.Agda}。包含映射 `Ω⁺♯→Ω♯⁺`{.Agda} 是嵌入。两种顺序是否给出相同的真值，就是包含映射是否为等价的问题，而上面的循环回答了它。
 
-**构造** (`NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda}) 包含映射是等价，恰好当高一级的零化命题都是稳定的。
+**构造** (`NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda}) 包含映射是等价，恰好当高一级的零化命题都是稳定的。
 
-- `NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} 给出包含映射的逆：由假设 `ns`{.Agda}，`Ω♯⁺ ℓ`{.Agda} 中的命题是稳定的，而由 `stable→null`{.Agda}，稳定命题在自身等级上是零化的。两条往返都保留命题本身，所以 `Ω♯⁺≡`{.Agda} 与 `Ω♯≡`{.Agda} 把它们等同起来。
-- `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} 借助高一级零化命题的原像 (它是稳定的)，由该命题的双重否定证明该命题。
+- `NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} 给出包含映射的逆：由假设 `ns`{.Agda}，`Ω♯⁺ ℓ`{.Agda} 中的命题是稳定的，而由 `stable→null`{.Agda}，稳定命题在自身等级上是零化的。两条往返都保留命题本身，所以 `Ω♯⁺≡`{.Agda} 与 `Ω♯≡`{.Agda} 把它们等同起来。
+- `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} 借助高一级零化命题的原像 (它是稳定的)，由该命题的双重否定证明该命题。
 <!--ja-->
 ## 層化と持ち上げが可換になるとき
 
 前章では、一つ上のレベルの真理値に至る二つの道を比べた。レベル `ℓ`{.Agda} で層化してから持ち上げると `Ω♯⁺ ℓ`{.Agda} が得られ、持ち上げてからレベル `ℓ-suc ℓ`{.Agda} で層化すると安定な命題 Ω⁺♯、すなわち `Ω♯ (ℓ-suc ℓ)`{.Agda} が得られる。包含写像 `Ω⁺♯→Ω♯⁺`{.Agda} は埋め込みである。二つの順序が同じ真理値を与えるかどうかは、包含写像が同値かどうかという問いであり、上の循環がそれに答える。
 
-**構成** (`NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda}) 包含写像が同値であるのは、一つ上のレベルの零化命題がすべて安定であるときであり、そのときに限る。
+**構成** (`NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda}) 包含写像が同値であるのは、一つ上のレベルの零化命題がすべて安定であるときであり、そのときに限る。
 
-- `NS→isEquivΩ⁺♯→Ω♯⁺`{.Agda} は包含写像の逆を与える。仮定 `ns`{.Agda} によって `Ω♯⁺ ℓ`{.Agda} の命題は安定であり、安定な命題は `stable→null`{.Agda} によって自分のレベルで零化命題である。二つの往復はどちらも命題そのものを保つので、`Ω♯⁺≡`{.Agda} と `Ω♯≡`{.Agda} がそれらを同一視する。
-- `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} は、一つ上のレベルの零化命題を、安定なその逆像を通して、二重否定から証明する。
+- `NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`{.Agda} は包含写像の逆を与える。仮定 `ns`{.Agda} によって `Ω♯⁺ ℓ`{.Agda} の命題は安定であり、安定な命題は `stable→null`{.Agda} によって自分のレベルで零化命題である。二つの往復はどちらも命題そのものを保つので、`Ω♯⁺≡`{.Agda} と `Ω♯≡`{.Agda} がそれらを同一視する。
+- `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} は、一つ上のレベルの零化命題を、安定なその逆像を通して、二重否定から証明する。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Equiv using ( isEquiv; secEq )
 
-NS→isEquivΩ⁺♯→Ω♯⁺ : ∀ {ℓ} → NS ℓ → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ})
-NS→isEquivΩ⁺♯→Ω♯⁺ {ℓ} ns = isoToEquiv (iso Ω⁺♯→Ω♯⁺ inv (λ _ → Ω♯⁺≡ (λ a → a) (λ a → a))
-                                                     (λ _ → Ω♯≡ {ℓ-suc ℓ} (λ a → a) (λ a → a))) .snd
+NullStable⁺→isEquivΩ⁺♯→Ω♯⁺ : ∀ {ℓ} → NullStable⁺ ℓ → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ})
+NullStable⁺→isEquivΩ⁺♯→Ω♯⁺ {ℓ} ns = isoToEquiv (iso Ω⁺♯→Ω♯⁺ inv (λ _ → Ω♯⁺≡ (λ a → a) (λ a → a))
+                                                              (λ _ → Ω♯≡ {ℓ-suc ℓ} (λ a → a) (λ a → a))) .snd
   where
 ```
 
@@ -751,16 +765,16 @@ The inverse `inv`{.Agda} keeps the proposition and replaces its nullness by the 
 ```
 
 <!--en-->
-The converse `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} takes a null proposition `A`{.Agda} one level up to its preimage `B`{.Agda} under the inclusion, with the path `secEq e (A , nA)`{.Agda} from the image of `B`{.Agda} to `A`{.Agda}. The proposition `B`{.Agda} is null at its own level, hence stable: under `¬ ¬ B`{.Agda} it is itself an irrefutable hypothesis. The double negation of `A`{.Agda} transports back to one of `B`{.Agda}, and the proof of `B`{.Agda} transports forward to a proof of `A`{.Agda}.
+The converse `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} takes a null proposition `A`{.Agda} one level up to its preimage `B`{.Agda} under the inclusion, with the path `secEq e (A , nA)`{.Agda} from the image of `B`{.Agda} to `A`{.Agda}. The proposition `B`{.Agda} is null at its own level, hence stable: under `¬ ¬ B`{.Agda} it is itself an irrefutable hypothesis. The double negation of `A`{.Agda} transports back to one of `B`{.Agda}, and the proof of `B`{.Agda} transports forward to a proof of `A`{.Agda}.
 <!--zh-->
-反方向的 `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} 把高一级的零化命题 `A`{.Agda} 送到它在包含映射下的原像 `B`{.Agda}，并得到从 `B`{.Agda} 的像到 `A`{.Agda} 的路径 `secEq e (A , nA)`{.Agda}。命题 `B`{.Agda} 在自身等级上是零化的，因而是稳定的：在 `¬ ¬ B`{.Agda} 之下，它本身就是一个不可反驳的假设。`A`{.Agda} 的双重否定反向搬运为 `B`{.Agda} 的双重否定，`B`{.Agda} 的证明再正向搬运为 `A`{.Agda} 的证明。
+反方向的 `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} 把高一级的零化命题 `A`{.Agda} 送到它在包含映射下的原像 `B`{.Agda}，并得到从 `B`{.Agda} 的像到 `A`{.Agda} 的路径 `secEq e (A , nA)`{.Agda}。命题 `B`{.Agda} 在自身等级上是零化的，因而是稳定的：在 `¬ ¬ B`{.Agda} 之下，它本身就是一个不可反驳的假设。`A`{.Agda} 的双重否定反向搬运为 `B`{.Agda} 的双重否定，`B`{.Agda} 的证明再正向搬运为 `A`{.Agda} 的证明。
 <!--ja-->
-逆向きの `isEquivΩ⁺♯→Ω♯⁺→NS`{.Agda} は、一つ上のレベルの零化命題 `A`{.Agda} を包含写像による逆像 `B`{.Agda} に送り、`B`{.Agda} の像から `A`{.Agda} へのパス `secEq e (A , nA)`{.Agda} を得る。命題 `B`{.Agda} は自分のレベルで零化命題なので安定である。`¬ ¬ B`{.Agda} のもとでは、それ自身が反論不能な仮定だからである。`A`{.Agda} の二重否定を逆向きに輸送すると `B`{.Agda} の二重否定になり、`B`{.Agda} の証明を順方向に輸送すると `A`{.Agda} の証明になる。
+逆向きの `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`{.Agda} は、一つ上のレベルの零化命題 `A`{.Agda} を包含写像による逆像 `B`{.Agda} に送り、`B`{.Agda} の像から `A`{.Agda} へのパス `secEq e (A , nA)`{.Agda} を得る。命題 `B`{.Agda} は自分のレベルで零化命題なので安定である。`¬ ¬ B`{.Agda} のもとでは、それ自身が反論不能な仮定だからである。`A`{.Agda} の二重否定を逆向きに輸送すると `B`{.Agda} の二重否定になり、`B`{.Agda} の証明を順方向に輸送すると `A`{.Agda} の証明になる。
 <!--/-->
 
 ```agda
-isEquivΩ⁺♯→Ω♯⁺→NS : ∀ {ℓ} → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}) → NS ℓ
-isEquivΩ⁺♯→Ω♯⁺→NS {ℓ} h A nA nna = subst ⟨_⟩♯ p (B .snd (B .fst) nnb λ b → b)
+isEquivΩ⁺♯→Ω♯⁺→NullStable⁺ : ∀ {ℓ} → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}) → NullStable⁺ ℓ
+isEquivΩ⁺♯→Ω♯⁺→NullStable⁺ {ℓ} h A nA nna = subst ⟨_⟩♯ p (B .snd (B .fst) nnb λ b → b)
   where
 ```
 
@@ -817,7 +831,8 @@ The double negation of `B`{.Agda} comes from that of `A`{.Agda} by transporting 
 isEquivΩ⁺♯→Ω♯⁺↔NullResizing : ∀ {ℓ} → (isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}) → NullResizing ℓ)
                                     × (NullResizing ℓ → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}))
 isEquivΩ⁺♯→Ω♯⁺↔NullResizing =
-  (λ h → NS→NullResizing (isEquivΩ⁺♯→Ω♯⁺→NS h)) , λ nr → NS→isEquivΩ⁺♯→Ω♯⁺ (NullResizing→NS nr)
+    (λ h → NullStable⁺→NullResizing (isEquivΩ⁺♯→Ω♯⁺→NullStable⁺ h))
+  , (λ nr → NullStable⁺→isEquivΩ⁺♯→Ω♯⁺ (NullResizing→NullStable⁺ nr))
 ```
 
 <!--en-->
@@ -852,20 +867,20 @@ In the forward direction, the null resizing comes from the sealed projection `Ω
 
 ```agda
 Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing =
-  (λ r → NS→isEquivΩ⁺♯→Ω♯⁺ (NullResizing→NS (Ω♯⁺Resizing→NullResizing r)) , Ω♯⁺Resizing→Ω⁺♯Resizing r)
+  (λ r → NullStable⁺→isEquivΩ⁺♯→Ω♯⁺ (NullResizing→NullStable⁺ (Ω♯⁺Resizing→NullResizing r)) , Ω♯⁺Resizing→Ω⁺♯Resizing r)
   , λ h → h .snd .fst , compEquiv (invEquiv (Ω⁺♯→Ω♯⁺ , h .fst)) (h .snd .snd)
 ```
 
 <!--en-->
 ## Recap
 
-Null resizing (`NullResizing`{.Agda}) makes every null proposition stable (`null→stable`{.Agda}), so that null and stable propositions coincide (`stable↔null`{.Agda}), an irrefutable truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), and excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}). At a single level all of this is free (`null→stable₀`{.Agda}, `∥∥♯≃¬¬`{.Agda}, `LEM♯`{.Agda}, `excluded-middle₀`{.Agda}, `byCases₀`{.Agda}), and so it is for a proposition with a small copy (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}). Under null resizing alone, every truth value in `Ω♯⁺ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). One level up, internal excluded middle, stability and internal resizing are each equivalent to null resizing (`LEM♯⁺↔NullResizing`{.Agda}, through `LEM♯⁺→IR`{.Agda}, `IR→NullResizing`{.Agda}, `NullResizing→NS`{.Agda}, `NS→LEM♯⁺`{.Agda}; `NullResizing↔NS`{.Agda}), and so is the form proved in Theorem 0 (`LEMΩ♯⁺↔NullResizing`{.Agda}). The same condition makes the two orders of sheafifying and lifting agree (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda}), so the book's assumption is that agreement together with Ω⁺♯-resizing (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda}). Thus what makes the logic of null propositions classical is exactly the resizing of null propositions across one level, and no internal argument supplies it.
+Null resizing (`NullResizing`{.Agda}) makes every null proposition one level up stable (`null→stable`{.Agda}, `NullStable⁺`{.Agda}), so that null and stable propositions coincide (`stable↔null`{.Agda}), an irrefutable truncated existential gives the sheaf existential (`¬¬→∥∥♯`{.Agda}), and excluded middle holds in the sheaf existential (`excluded-middle`{.Agda}, `byCases`{.Agda}). At a single level all of this is free (`NullStable`{.Agda}, `null→stable₀`{.Agda}, `∥∥♯≃¬¬`{.Agda}, `LEM♯`{.Agda}, `excluded-middle₀`{.Agda}, `byCases₀`{.Agda}), and so it is for a proposition with a small copy (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}). Under null resizing alone, every truth value in `Ω♯⁺ ℓ`{.Agda} satisfies internal excluded middle and double-negation elimination (`internal-excluded-middle`{.Agda}, `internal-double-negation`{.Agda}). One level up, internal excluded middle, stability and internal resizing are each equivalent to null resizing (`LEM♯⁺↔NullResizing`{.Agda}, through `LEM♯⁺→NullResizing♯`{.Agda}, `NullResizing♯→NullResizing`{.Agda}, `NullResizing→NullStable⁺`{.Agda}, `NullStable⁺→LEM♯⁺`{.Agda}; `NullResizing↔NullStable⁺`{.Agda}), and Theorem 0 has a converse (`internal-excluded-middle⁻¹`{.Agda}), so the truth values `Ω♯⁺ ℓ`{.Agda} are classical exactly under null resizing. The same condition makes the two orders of sheafifying and lifting agree (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda}), so the book's assumption is that agreement together with Ω⁺♯-resizing (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda}). Thus what makes the logic of null propositions classical is exactly the resizing of null propositions across one level, and no internal argument supplies it.
 <!--zh-->
 ## 小结
 
-零化命题降级 (`NullResizing`{.Agda}) 使每个零化命题都是稳定命题 (`null→stable`{.Agda})，于是零化命题与稳定命题一致 (`stable↔null`{.Agda})，不可反驳的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})。在同一个等级上，这一切都是免费的 (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`LEM♯`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})，对有小副本的命题也是如此 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda})。仅在零化命题降级之下，`Ω♯⁺ ℓ`{.Agda} 中的每个真值就都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。高一个等级时，内部排中律、稳定性与内部降级各自等价于零化命题降级 (`LEM♯⁺↔NullResizing`{.Agda}，经由 `LEM♯⁺→IR`{.Agda}、`IR→NullResizing`{.Agda}、`NullResizing→NS`{.Agda}、`NS→LEM♯⁺`{.Agda}；`NullResizing↔NS`{.Agda})，定理 0 所证明的形式也是如此 (`LEMΩ♯⁺↔NullResizing`{.Agda})。同一条件使层化与升级的两种顺序一致 (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})，所以本书的假设就是这种一致加上 Ω⁺♯ 降级 (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda})。因此，使零化命题的逻辑成为经典逻辑的，恰好是零化命题跨越一个等级的降级，这是任何内部论证都提供不了的。
+零化命题降级 (`NullResizing`{.Agda}) 使高一级的每个零化命题都是稳定命题 (`null→stable`{.Agda}、`NullStable⁺`{.Agda})，于是零化命题与稳定命题一致 (`stable↔null`{.Agda})，不可反驳的截断存在给出层化存在量化 (`¬¬→∥∥♯`{.Agda})，排中律在层化存在量化中成立 (`excluded-middle`{.Agda}、`byCases`{.Agda})。在同一个等级上，这一切都是免费的 (`NullStable`{.Agda}、`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`LEM♯`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})，对有小副本的命题也是如此 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda})。仅在零化命题降级之下，`Ω♯⁺ ℓ`{.Agda} 中的每个真值就都满足内部排中律与双重否定消去 (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。高一个等级时，内部排中律、稳定性与内部降级各自等价于零化命题降级 (`LEM♯⁺↔NullResizing`{.Agda}，经由 `LEM♯⁺→NullResizing♯`{.Agda}、`NullResizing♯→NullResizing`{.Agda}、`NullResizing→NullStable⁺`{.Agda}、`NullStable⁺→LEM♯⁺`{.Agda}；`NullResizing↔NullStable⁺`{.Agda})，而定理 0 有逆 (`internal-excluded-middle⁻¹`{.Agda})，所以真值 `Ω♯⁺ ℓ`{.Agda} 恰好在零化命题降级之下是经典的。同一条件使层化与升级的两种顺序一致 (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})，所以本书的假设就是这种一致加上 Ω⁺♯ 降级 (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda})。因此，使零化命题的逻辑成为经典逻辑的，恰好是零化命题跨越一个等级的降级，这是任何内部论证都提供不了的。
 <!--ja-->
 ## まとめ
 
-零化命題リサイズ (`NullResizing`{.Agda}) はすべての零化命題を安定にし (`null→stable`{.Agda})、零化命題と安定な命題は一致し (`stable↔null`{.Agda})、反論不能な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立つ (`excluded-middle`{.Agda}、`byCases`{.Agda})。同じレベルではこれらはすべて無償であり (`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`LEM♯`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})、小さな複製をもつ命題についても同様である (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda})。零化命題リサイズだけのもとで、`Ω♯⁺ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。一つ上のレベルでは、内部排中律、安定性、内部リサイズはそれぞれ零化命題リサイズと同値であり (`LEM♯⁺↔NullResizing`{.Agda}。`LEM♯⁺→IR`{.Agda}、`IR→NullResizing`{.Agda}、`NullResizing→NS`{.Agda}、`NS→LEM♯⁺`{.Agda}、`NullResizing↔NS`{.Agda} による)、定理 0 で証明した形も同様である (`LEMΩ♯⁺↔NullResizing`{.Agda})。同じ条件が層化と持ち上げの二つの順序を一致させるので (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})、本書の仮定はこの一致と Ω⁺♯ リサイズを合わせたものである (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda})。したがって、零化命題の論理を古典的にするものは、ちょうど一つのレベルを越える零化命題のリサイズであり、それはどんな内部の論証も与えない。
+零化命題リサイズ (`NullResizing`{.Agda}) は一つ上のレベルのすべての零化命題を安定にし (`null→stable`{.Agda}、`NullStable⁺`{.Agda})、零化命題と安定な命題は一致し (`stable↔null`{.Agda})、反論不能な切り詰めた存在は層化存在量化を与え (`¬¬→∥∥♯`{.Agda})、排中律は層化存在量化の中で成り立つ (`excluded-middle`{.Agda}、`byCases`{.Agda})。同じレベルではこれらはすべて無償であり (`NullStable`{.Agda}、`null→stable₀`{.Agda}、`∥∥♯≃¬¬`{.Agda}、`LEM♯`{.Agda}、`excluded-middle₀`{.Agda}、`byCases₀`{.Agda})、小さな複製をもつ命題についても同様である (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda})。零化命題リサイズだけのもとで、`Ω♯⁺ ℓ`{.Agda} のすべての真理値が内部排中律と二重否定除去を満たす (`internal-excluded-middle`{.Agda}、`internal-double-negation`{.Agda})。一つ上のレベルでは、内部排中律、安定性、内部リサイズはそれぞれ零化命題リサイズと同値であり (`LEM♯⁺↔NullResizing`{.Agda}。`LEM♯⁺→NullResizing♯`{.Agda}、`NullResizing♯→NullResizing`{.Agda}、`NullResizing→NullStable⁺`{.Agda}、`NullStable⁺→LEM♯⁺`{.Agda}、`NullResizing↔NullStable⁺`{.Agda} による)、定理 0 には逆がある (`internal-excluded-middle⁻¹`{.Agda})。したがって真理値 `Ω♯⁺ ℓ`{.Agda} が古典的であるのは、ちょうど零化命題リサイズのもとである。同じ条件が層化と持ち上げの二つの順序を一致させるので (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})、本書の仮定はこの一致と Ω⁺♯ リサイズを合わせたものである (`Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`{.Agda})。したがって、零化命題の論理を古典的にするものは、ちょうど一つのレベルを越える零化命題のリサイズであり、それはどんな内部の論証も与えない。
 <!--/-->
