@@ -30,7 +30,7 @@ module V.Presentation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
-        ; isSheafΩ♯[]; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯; extract )
+        ; isSheafHProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯; extract )
 open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
@@ -326,7 +326,7 @@ open Encoding Ω♯r
 ```agda
 private
   isSheafΩ : isSheaf ℓ Ω
-  isSheafΩ = isSheaf≃ (Ω♯r .snd) (isSheafΩ♯[] {ℓ} {ℓ})
+  isSheafΩ = isSheaf≃ (Ω♯r .snd) (isSheafHProp♯ {ℓ} {ℓ})
 ```
 
 <!--en-->

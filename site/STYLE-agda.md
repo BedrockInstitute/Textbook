@@ -87,8 +87,12 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   - Model theorems carry an assumption ledger: a weak model record without
     assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
   The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
-  assumed; classical reasoning lives inside the double-negation sheaves, and
-  `make check` rejects any host `LEM` or set-choice principle.
+  assumed; classical reasoning lives inside the double-negation sheaves. The
+  excluded-middle principles `LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and `LEMΩ♯⁺` are
+  studied only as explicit hypotheses of lemmas in `Base.Resizing` and
+  `Base.InternalClassical`; `make assumption-gate` (policy in
+  `site/assumption-policy.json`) rejects them as module parameters anywhere and
+  as mentions in any other chapter, and rejects any choice principle.
 
 ## 2. Modules and files
 
@@ -98,7 +102,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   **Never** iteration numbers, primes, or provenance flavor (`Foo2`, `FooFinal`,
   `isL'`).
 - Telescope order: levels first, then assumption parameters, then subject
-  parameters (`module L.Choice.Transversal {ℓ : Level} (lem : LEM (ℓ-suc ℓ))`).
+  parameters (`module L.Choice.Transversal {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ)`).
 - Imports needed by the telescope go **before** the module declaration, after
   the title-only trilingual group. Preserve module parameters and their interfaces.
   These imports are direct prerequisites too. All other project imports form one
@@ -276,7 +280,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `Ω♯[_]_`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations

@@ -28,7 +28,7 @@ module V.Model {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯
+  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepHProp♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯
         ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; ↑⁺; module Connectives; decProp
         ; irrefutableDec )
 open import Base.Resizing
@@ -805,7 +805,7 @@ The specification is checked by separating truth values along `P`{.Agda}. For ea
 
 ```agda
   spec : (x : S) → (x ∈ v) ≡ Q x
-  spec x = sepΩ♯[] P d (x ∈ v) (Q x) λ p →
+  spec x = sepHProp♯ P d (x ∈ v) (Q x) λ p →
     cong (x ∈_) (glueSheaf-β isSheafV♯ P d g p) ∙ f p .snd x
 ```
 

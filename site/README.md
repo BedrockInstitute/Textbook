@@ -38,6 +38,7 @@ Framework references:
 | `STYLE-agda.md`, `STYLE-i18n.md` | Formal-code and trilingual authoring rules |
 | `agda-libraries.json`, `AGDA-ENVIRONMENT.md` | Dependency lock and compiler/build policy |
 | `inline-agda-legacy.json` | Narrowly scoped lint allowances |
+| `assumption-policy.json` | Assumption gate policy: excluded-middle and choice names, and the chapters that may study excluded middle as a hypothesis |
 | `inline-latex-approvals.json` | Explicit occurrence approvals and temporary allowances ending at human review; no automatic legacy exemptions |
 | `ARCHITECTURE.md` | Instance boundaries, gate mapping and verification requirements |
 | `ci-docs.json` | Conservative CI documentation-only allowlist; unknown changes retain full checks |
@@ -198,7 +199,11 @@ See the shared recipes rather than adding chapter-specific layout fixes.
 ## Verification
 
 `make check` includes pure Agda typechecking, reusable and instance lint, and both test suites, but does
-not browser-test the website. `make milestone-lint` remains the additional Origin
+not browser-test the website. Its assumption gate (`make assumption-gate`,
+`scripts/gate/check-assumptions.py`) reads `assumption-policy.json`: no module
+takes an excluded-middle or choice principle as a parameter, and excluded
+middle is mentioned only as a lemma hypothesis in `Base.Resizing` and
+`Base.InternalClassical`. `make milestone-lint` remains the additional Origin
 closure gate. A website change also needs fresh rendering, link/search validation
 and actual browser interaction against that output.
 

@@ -916,6 +916,34 @@ recap_ja = "Ω♯ リサイズは、小さな真理値 `Ω♯ ℓ`{.Agda} が本
 avoid = ["zh:稳定命题宇宙降级", "ja:安定命題宇宙リサイズ"]
 notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08."
 
+[[term]]
+category = "Type theory"
+id = "stable-resizing"
+audience = "reader"
+en = "stable resizing"
+zh = "稳定命题降级"
+ja = "安定命題リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Stable resizing gives every stable proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is null resizing with the irrefutable hypotheses at the level of the propositions they test, and it follows from null resizing."
+recap_zh = "稳定命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个稳定命题提供等级 `ℓ`{.Agda} 上的等价命题。它是把不可反驳的假设放到所检验命题的等级上的零化命题降级，并由零化命题降级推出。"
+recap_ja = "安定命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての安定な命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定を検査される命題のレベルに置いた零化命題リサイズであり、零化命題リサイズから従う。"
+notes = "Owner-approved final form 2026-10-09: code name StableResizing ℓ = (A : hProp (ℓ-suc ℓ)) → isNull (ℓ-suc ℓ) A → hasSize ℓ A, the exact parallel of NullResizing (at a single level null is the same as stable). Pointwise half of Ω⁺♯-resizing (Ω⁺♯Resizing↔StableResizing×Ω♯Resizing). The weaker variation of propositional resizing for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). zh and ja name the propositions resized, 稳定命题 / 安定命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching, as for null resizing."
+
+[[term]]
+category = "Type theory"
+id = "omega-plus-sharp-resizing"
+audience = "reader"
+en = "Ω⁺♯-resizing"
+zh = "Ω⁺♯ 降级"
+ja = "Ω⁺♯ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω⁺♯-resizing presents the stable propositions at level `ℓ-suc ℓ`{.Agda}, the type `Ω♯ (ℓ-suc ℓ)`{.Agda}, by a type at level `ℓ`{.Agda}. It is equivalent to stable resizing together with Ω♯-resizing, follows from Ω♯⁺-resizing and from weak excluded middle one level up."
+recap_zh = "Ω⁺♯ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题，即类型 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它等价于稳定命题降级与 Ω♯ 降级之合取，并由 Ω♯⁺ 降级以及高一级的弱排中律推出。"
+recap_ja = "Ω⁺♯ リサイズは、レベル `ℓ-suc ℓ`{.Agda} の安定な命題、すなわち型 `Ω♯ (ℓ-suc ℓ)`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。安定命題リサイズと Ω♯ リサイズを合わせたものと同値であり、Ω♯⁺ リサイズからも、一つ上のレベルの弱排中律からも従う。"
+notes = "Owner-approved final form 2026-10-09: code name Ω⁺♯Resizing ℓ = Σ[ Ω ∶ Type ℓ ] (Ω♯ (ℓ-suc ℓ) ≃ Ω). The reader name Ω⁺♯ records the order: first one level up (⁺), then sheafified (♯), against Ω♯⁺ (sheafified at ℓ, then one level up); in code Ω⁺♯ is written Ω♯ (ℓ-suc ℓ), with no separate definition. This is de Jong and Escardó's Ω¬¬-Resizing one level down (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja use the symbol, following the owner's rule for universe-smallness principles."
+
 # ---- Logic and philosophy ----------------------------------------------------
 
 [[term]]
@@ -2326,7 +2354,7 @@ matching = "auto"
 recap_en = "Excluded middle inside the logic of null propositions: every `Q : Ω♯⁺ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, which gives proofs by cases of null goals but no external decision."
 recap_zh = "零化命题逻辑内部的排中律：每个 `Q : Ω♯⁺ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}；它可用来对零化目标分情形证明，但不给出外部判定。"
 recap_ja = "零化命題の論理の内部での排中律。各 `Q : Ω♯⁺ ℓ`{.Agda} は `Q ∨̃ ¬̃ Q`{.Agda} を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
-notes = "ja attested for topoi (Aratake, トポスにおける排中律: https://researchmap.jp/hisashi-aratake/presentations/41535386/attachment_file.pdf ); zh composed from 内部 + 排中律. Research 2026-10-06."
+notes = "ja attested for topoi (Aratake, トポスにおける排中律: https://researchmap.jp/hisashi-aratake/presentations/41535386/attachment_file.pdf ); zh composed from 内部 + 排中律. Research 2026-10-06. Code names (owner-approved 2026-10-09): LEM♯ ℓ is the same-level form (P : hProp ℓ) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ], free (excluded-middle₀); LEM♯⁺ ℓ is the form one level up, over hProp (ℓ-suc ℓ), equivalent to null resizing (LEM♯⁺↔NullResizing; formerly IEM); LEMΩ♯⁺ ℓ is the Theorem-0 form (Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯, also equivalent to null resizing (LEMΩ♯⁺↔NullResizing; formerly IEM♯). The external principles are LEM (excluded middle) and WLEM (weak excluded middle, formerly WEM). The reader name internal excluded middle stays."
 
 [[term]]
 category = "Logic"

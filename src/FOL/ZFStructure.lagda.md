@@ -14,7 +14,7 @@ module FOL.ZFStructure where
 ```agda
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; isSetΩ♯[]; Ω♯⁺≡; ∣_∣♯; rec♯; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; isSetHProp♯; Ω♯⁺≡; ∣_∣♯; rec♯; module Connectives )
 open import FOL.Syntax using ( Term; con; var )
 open import FOL.Hyperdoctrine
   using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine; Morphism )
@@ -124,7 +124,7 @@ Host propositions with the Prelude's connectives form one such object; in it, di
 ```agda
 sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯⁺ ℓ) (ℓ-suc ℓ)
 sheafTruth {ℓ} S = record
-  { isSetΩ = isSetΩ♯[] ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
+  { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
   ; Ω-ext = Ω♯⁺≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
 ```
 

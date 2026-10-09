@@ -136,11 +136,18 @@ make serve
 ```
 
 - `make check` runs pure typechecking, source/prose/terminology/figure/route/
-  chapter/i18n gates, the strict host-LEM gate, reusable site lint and unit
+  chapter/i18n gates, the assumption gate, reusable site lint and unit
   tests. It does not build or browser-test the website.
-  - The host-LEM gate is `scripts/gate/check-host-lem.py`. On this branch it
-    rejects any host `LEM`, `Base.Classical` import or set-choice principle in
-    Agda code; there is no inventory of allowed uses.
+  - The assumption gate is `scripts/gate/check-assumptions.py`
+    (`make assumption-gate`), with its policy in `site/assumption-policy.json`.
+    The metatheory assumes no excluded-middle or choice principle. Excluded
+    middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺`, `LEMΩ♯⁺` and names derived from
+    them) is studied only as an explicit hypothesis of lemmas, in the
+    allowlisted chapters `Base.Resizing` and `Base.InternalClassical`. The gate
+    fails on a module parameter that is such a principle or a choice principle,
+    in any chapter; on any mention of excluded middle outside the allowlist,
+    in code or inline `{.Agda}` prose; and on any `postulate`, `Base.Classical`,
+    choice principle or `lem` identifier.
 - `make milestone-lint` additionally verifies the Origin import closure. Every
   definition must reach Origin, so a newly added chapter must be consumed by
   Origin's closure in the same change. It runs in pre-push/CI, not as part of
@@ -202,7 +209,9 @@ real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
 unsolved metas or holes into work reported as complete. Keep every metatheoretic
 assumption (`LEM` on `main`; only `Ω♯⁺Resizing` in `research/resizing` code) an
-explicit module parameter, never an ambient axiom.
+explicit module parameter, never an ambient axiom. On this branch an
+excluded-middle principle is never a module parameter; it appears only as a
+hypothesis of a lemma in the chapters allowed by the assumption gate.
 
 Account for every use of an assumption (owner decision, 2026-10-08):
 

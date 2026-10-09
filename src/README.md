@@ -35,7 +35,8 @@ storefront, before the foundations stage. It displays `internal-excluded-middle`
 `L⊨GCH`, each imported from its proving chapter. **Both `L` trophies are
 proved.** `L⊨GCH` was proved on 2026-09-05; its statement type is `GCHStatement` in
 `L/GCH.lagda.md` and its proof term is `L⊨GCH` in `L/GCH/Theorem.lagda.md`. The only
-hypothesis either takes is `LEM (ℓ-suc ℓ)`.
+hypothesis either takes is `Ω♯⁺Resizing ℓ`; the internal excluded middle
+takes only `NullResizing ℓ`.
 
 The namespace tree is the structure catalog, derived and never hand-maintained. **The reading
 order is not the namespace order** (the two-catalog doctrine in

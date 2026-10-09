@@ -110,7 +110,7 @@ Launch only when the owner says so, because of usage limits.
 
 ## 4. Book-wide rename (owner-approved; run after all prose batches)
 
-Status (2026-10-09): superseded by `RENAME.md` and executed from it in the working tree, pending the coordinator's commit.
+Status (2026-10-09): superseded by `RENAME.md` and executed from it in the working tree, pending the coordinator's commit. The `Ω♯[ ℓ₀ ] ℓ` family name and its `Ω♯[]` lemma root were reverted to `hProp♯ ℓ₀ ℓ`, `hProp♯≡`, `isSetHProp♯`, `isSheafHProp♯`, `glueHProp♯`, `glueHProp♯-β` and `sepHProp♯` by the final form of section 13.
 
 Do the steps in this order, so that the two renames of `Ω♯` do not collide:
 
@@ -328,3 +328,11 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - The en avoid item "dense proposition" is added when `dev/resizing/` is deleted after the merge.
 - The V.Constructions en title becomes "…in the cumulative hierarchy", and the zh charter follows the 层 conventions; the rename pass handles both.
 - Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `open-problems.md` and not pursued now.
+
+## 13. Final naming, assumption gate and the resizing map (owner, 2026-10-09; done in the working tree)
+
+- **Objects.** `hProp♯ ℓ₀ ℓ` is the general family again; `Ω♯ ℓ = hProp♯ ℓ ℓ`, `Ω♯⁺ ℓ = hProp♯ ℓ (ℓ-suc ℓ)`. The stable propositions one level up are called Ω⁺♯ in prose and written `Ω♯ (ℓ-suc ℓ)` in code.
+- **Principles.** New `StableResizing` (`sr`) and `Ω⁺♯Resizing` (`Ω⁺♯r`) in `Base.Resizing`, with glossary entries `stable-resizing` and `omega-plus-sharp-resizing`.
+- **Excluded middle.** `LEM`, `WLEM` (was `WEM`), `LEM♯` (same level, free: `excluded-middle₀ : LEM♯ ℓ`), `LEM♯⁺` (was `IEM`) and `LEMΩ♯⁺` (was `IEM♯`, the type of Theorem 0); derived names follow.
+- **Gate.** `scripts/gate/check-assumptions.py` (`make assumption-gate`) replaces `check-host-lem.py`; its policy is `site/assumption-policy.json`, with the allowlist `Base.Resizing`, `Base.InternalClassical`. Tests: `scripts/tests/test_assumption_gate.py`.
+- **Formalized map.** `Base.Resizing`: `codedTruth♯`, `lowerNull`, `Ω⁺♯→Ω♯⁺`, `isEmbeddingΩ⁺♯→Ω♯⁺`, `Ω⁺♯≃Ω♯`, the stable decomposition, `NullResizing→StableResizing`, `Ω♯⁺Resizing→Ω⁺♯Resizing`, `bit`, `bit♯`, `LEM↔isEquivBit`, `WLEM↔isEquivBit♯`, `LEM→Ω⁺Resizing`, `LEM→WLEM`, `WLEM→Ω⁺♯Resizing`, `WLEM→StableResizing`. `Base.InternalClassical`: `NullResizing↔NS`, `LEMΩ♯⁺↔NullResizing`, `isEquivΩ⁺♯→Ω♯⁺↔NullResizing`, `Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`. The non-implications of the map (its Q1 to Q7) stay unformalized remarks.

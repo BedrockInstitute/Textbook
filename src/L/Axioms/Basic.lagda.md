@@ -29,7 +29,7 @@ module L.Axioms.Basic {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepΩ♯[]; glueSheaf; glueSheaf-β
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepHProp♯; glueSheaf; glueSheaf-β
         ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∈̇_; _∨̇_; ⊤̇; ⊥̇; ∃̇∈ )
@@ -899,16 +899,16 @@ At each point `p`{.Agda}, the glued set equals `g p`{.Agda}, by `glueSheaf-β`{.
 ```
 
 <!--en-->
-To see that `v`{.Agda} realizes `Q`{.Agda}, we compare the truth values of `x ∈ v`{.Agda} and `Q x`{.Agda}. Both are null, so by `sepΩ♯[]`{.Agda} it suffices to compare them at each point of `P`{.Agda}, where `v`{.Agda} is `g p`{.Agda} and the realizer at `p`{.Agda} provides the equation.
+To see that `v`{.Agda} realizes `Q`{.Agda}, we compare the truth values of `x ∈ v`{.Agda} and `Q x`{.Agda}. Both are null, so by `sepHProp♯`{.Agda} it suffices to compare them at each point of `P`{.Agda}, where `v`{.Agda} is `g p`{.Agda} and the realizer at `p`{.Agda} provides the equation.
 <!--zh-->
-要看出 `v`{.Agda} 实现 `Q`{.Agda}，我们比较 `x ∈ v`{.Agda} 与 `Q x`{.Agda} 的真值。二者都是零化的，所以由 `sepΩ♯[]`{.Agda}，只需在 `P`{.Agda} 的每一点比较它们，在那里 `v`{.Agda} 就是 `g p`{.Agda}，而 `p`{.Agda} 处的实现者提供了这个等式。
+要看出 `v`{.Agda} 实现 `Q`{.Agda}，我们比较 `x ∈ v`{.Agda} 与 `Q x`{.Agda} 的真值。二者都是零化的，所以由 `sepHProp♯`{.Agda}，只需在 `P`{.Agda} 的每一点比较它们，在那里 `v`{.Agda} 就是 `g p`{.Agda}，而 `p`{.Agda} 处的实现者提供了这个等式。
 <!--ja-->
-`v`{.Agda} が `Q`{.Agda} を実現することを見るには、`x ∈ v`{.Agda} と `Q x`{.Agda} の真理値を比べる。どちらも零化的なので、`sepΩ♯[]`{.Agda} により `P`{.Agda} の各点で比べれば十分であり、そこでは `v`{.Agda} は `g p`{.Agda} で、`p`{.Agda} での実現者が等式を与える。
+`v`{.Agda} が `Q`{.Agda} を実現することを見るには、`x ∈ v`{.Agda} と `Q x`{.Agda} の真理値を比べる。どちらも零化的なので、`sepHProp♯`{.Agda} により `P`{.Agda} の各点で比べれば十分であり、そこでは `v`{.Agda} は `g p`{.Agda} で、`p`{.Agda} での実現者が等式を与える。
 <!--/-->
 
 ```agda
     spec : (x : S) → (x .fst ∈ v) ≡ Q x
-    spec x = sepΩ♯[] P d (x .fst ∈ v) (Q x) λ p →
+    spec x = sepHProp♯ P d (x .fst ∈ v) (Q x) λ p →
       cong (λ w → x .fst ∈ w) (vp p) ∙ f p .snd x
 ```
 

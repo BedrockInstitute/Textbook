@@ -137,31 +137,39 @@ For univalence with HITs, the nLab records that the cubical model can be carried
 - The full reference list with URLs and DOIs is in `dev/resizing/literature/REPORT.md` §4.
 - The probe commands and exit codes are in each probe directory's `REPORT.md` and `logs/`.
 
-## 7. Does pointwise resizing give the smallness of a universe?
+## 7. Open relations in the map of resizing principles
 
-**Statement.** Two decompositions have the same shape:
-- `Ω⁺Resizing ↔ PropResizing × ΩResizing`;
-- `Ω♯⁺Resizing ↔ NullResizing × Ω♯Resizing`.
+The formalized map lives in `Base.Resizing` and `Base.InternalClassical`. Every implication and equivalence in it is proved. These relations remain:
+- open ones, marked "?" on the community page;
+- ones believed unprovable from known models, marked "✗".
 
-The question is whether the pointwise half implies the universe half:
-- whether `PropResizing ℓ` implies `ΩResizing ℓ`, that is, whether every proposition one level up having a small copy makes `hProp ℓ` itself small;
-- whether `NullResizing ℓ` implies `Ω♯Resizing ℓ`.
+The assessments are the project's own judgement (2026-10-09), not literature results. The confidence is in the stated assessment.
 
-**Literature (known).** de Jong and Escardó, *On Small Types in Univalent Foundations*, LMCS 19:2 (2023), Prop. 2.5:
-- Ω-resizing implies propositional resizing;
-- propositional resizing in both directions gives only that Ω_𝒰 is 𝒱⁺-small, one universe up, not 𝒱-small.
+**Literature.** de Jong and Escardó, *On Small Types in Univalent Foundations*, LMCS 19:2 (2023), https://arxiv.org/abs/2111.00482:
+- Prop. 2.5: Ω-resizing implies propositional resizing, and propositional resizing in both directions gives only that Ω_𝒰 is 𝒱⁺-small.
+- Prop. 2.7: excluded middle gives Ω-resizing, and weak excluded middle gives Ω¬¬-resizing.
 
-Their Prop. 2.7: excluded middle gives Ω-resizing, and weak excluded middle gives Ω¬¬-resizing. No independence result was found. https://arxiv.org/abs/2111.00482
+No independence result was found.
 
-**Ours.**
-- Internal excluded middle is equivalent to `NullResizing` (`IEM↔NR`).
-- `Ω♯ ℓ ≃ Bool♯`, and `Bool♯` lives at `ℓ-suc ℓ`.
-- So internal excluded middle gives the pointwise half only. The universe half is the smallness of `Bool♯`, the sheaf-theoretic 1 + 1. Weak excluded middle collapses `Bool♯` to `Bool` (`WEM→Ω₀r`).
+### Open
 
-**Open.**
-- Is there a model of `NullResizing` in which Ω¬¬ is not small?
-- Likewise, is there a model of propositional resizing without Ω-resizing?
+| Id | Question | Assessment | Confidence | Reason | What would settle it |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | `PropResizing ⟹ ΩResizing` | not provable | 75% | Pointwise resizing does not produce a small type representing the whole universe of propositions; that is impredicativity proper. The literature reaches smallness only one universe up. | A model of propositional resizing whose Ω is not small, for instance one with an impredicative Prop, after checking its universe levels. |
+| Q2 | `StableResizing ⟹ Ω♯Resizing`, `NullResizing ⟹ Ω♯Resizing` | not provable | 70% | Same shape as Q1: `Ω♯Resizing` is the smallness of `Bool♯`, which pointwise resizing does not touch. | A model of null or stable resizing in which Ω¬¬ is not small. |
+| Q3 | `WLEM ⟹ NullResizing`, equivalently `WLEM ⟹ Ω♯⁺Resizing` | not provable | 65% | WLEM decides only propositions that are already stable; `NullResizing` asks that null propositions one level up be stable. No small premise connecting them was found. | A model of WLEM with a null, unstable proposition one level up. Topos models resize, so the model must be predicative. |
+| Q4 | `Ω⁺♯Resizing ⟹ Ω♯⁺Resizing`, equivalently `Ω⁺♯Resizing ⟹ LEM♯⁺` | not provable | 65% | WLEM implies `Ω⁺♯Resizing`, so Q4 implies Q3; the confidence cannot exceed Q3's. | The same countermodel as Q3. |
+| Q5 | `WLEM ⟹ PropResizing / ΩResizing / Ω⁺Resizing` | not provable | 70% | WLEM says nothing about unstable propositions. Topos models resize, so no counterexample lives there. | A predicative model of WLEM in which propositional resizing fails. |
 
-Either model would show that the two halves of the book's assumption are independent.
+Q3 to Q5 have lower confidence for a shared reason: proving unprovability needs a predicative model of WLEM in which resizing fails, and none is known to us. A direct derivation, especially for Q3, is not ruled out.
 
-**Owner decision (2026-10-09).** Record only; not pursued now.
+Q3 and Q4 together are the most valuable question. If Q4 held, the book's assumption would be exactly de Jong and Escardó's Ω¬¬-resizing one level down. The expected outcome is that the two differ strictly.
+
+### Believed unprovable from known models
+
+| Id | Claim | Assessment | Confidence | Reason | Reservation |
+| --- | --- | --- | --- | --- | --- |
+| Q6 | `Ω⁺Resizing ⇏ WLEM`, so the book's assumption implies neither WLEM nor LEM | holds | 85% | In the sheaf topos on the real line the subobject classifier is small and De Morgan's law fails. | Transfer to Cubical Agda needs a cubical sheaf model with the book's HITs and guardedness; not checked item by item. |
+| Q7 | `NullResizing`, `Ω♯Resizing` and the like imply neither LEM nor WLEM | holds | 85% | Follows from Q6: these principles are weaker than `Ω⁺Resizing`. | As for Q6. |
+
+**Owner decision (2026-10-09).** Record only; not pursued now. None of these enters the book's text, which states only formalized results.

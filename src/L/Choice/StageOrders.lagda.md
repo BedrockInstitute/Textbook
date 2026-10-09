@@ -47,8 +47,8 @@ module L.Choice.StageOrders {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) whe
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetΩ♯[]; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
-        ; ∣_∣♯; rec♯; map♯; bind♯; isSheafΩ♯[]; isSheafΣnull )
+  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
+        ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -414,29 +414,29 @@ order o = toSWO (o .fst) (o .snd)
 ```
 
 <!--en-->
-**Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `Ω♯⁺ ℓ`{.Agda} (`isSetΩ♯[]`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
+**Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `Ω♯⁺ ℓ`{.Agda} (`isSetHProp♯`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
 <!--zh-->
-**引理** (`isSetOrderData`{.Agda}) 序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetΩ♯[]`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
+**引理** (`isSetOrderData`{.Agda}) 序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
 <!--ja-->
-**補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `Ω♯⁺ ℓ`{.Agda} への関数であり (`isSetΩ♯[]`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
+**補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `Ω♯⁺ ℓ`{.Agda} への関数であり (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
 <!--/-->
 
 ```agda
 isSetOrderData : {A : Type (ℓ-suc ℓ)} → isSet (OrderData A)
-isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetΩ♯[] ℓ (ℓ-suc ℓ)) (λ R → isProp→isSet (isPropIsSWO R))
+isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetHProp♯ ℓ (ℓ-suc ℓ)) (λ R → isProp→isSet (isPropIsSWO R))
 ```
 
 <!--en-->
-**Lemma** (`isSheafOrderData`{.Agda}) Order data is a sheaf. The relations form a sheaf, as functions into the sheaf of null propositions (`isSheafΠ`{.Agda}, `isSheafΩ♯[]`{.Agda}), and a null family of propositions over a sheaf has a sheaf of pairs (`isSheafΣnull`{.Agda}); the family `IsSWO`{.Agda} is null by `nullIsSWO`{.Agda}.
+**Lemma** (`isSheafOrderData`{.Agda}) Order data is a sheaf. The relations form a sheaf, as functions into the sheaf of null propositions (`isSheafΠ`{.Agda}, `isSheafHProp♯`{.Agda}), and a null family of propositions over a sheaf has a sheaf of pairs (`isSheafΣnull`{.Agda}); the family `IsSWO`{.Agda} is null by `nullIsSWO`{.Agda}.
 <!--zh-->
-**引理** (`isSheafOrderData`{.Agda}) 序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafΩ♯[]`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
+**引理** (`isSheafOrderData`{.Agda}) 序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
 <!--ja-->
-**補題** (`isSheafOrderData`{.Agda}) 順序のデータは層である。関係は零化命題の層への関数として層をなし (`isSheafΠ`{.Agda}、`isSheafΩ♯[]`{.Agda})、層の上の零化的な命題の族の対の型は層である (`isSheafΣnull`{.Agda})。族 `IsSWO`{.Agda} は `nullIsSWO`{.Agda} により零化的である。
+**補題** (`isSheafOrderData`{.Agda}) 順序のデータは層である。関係は零化命題の層への関数として層をなし (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})、層の上の零化的な命題の族の対の型は層である (`isSheafΣnull`{.Agda})。族 `IsSWO`{.Agda} は `nullIsSWO`{.Agda} により零化的である。
 <!--/-->
 
 ```agda
 isSheafOrderData : {A : Type (ℓ-suc ℓ)} → isSheaf ℓ (OrderData A)
-isSheafOrderData = isSheafΣnull (isSheafΠ λ _ → isSheafΠ λ _ → isSheafΩ♯[] {ℓ} {ℓ-suc ℓ})
+isSheafOrderData = isSheafΣnull (isSheafΠ λ _ → isSheafΠ λ _ → isSheafHProp♯ {ℓ} {ℓ-suc ℓ})
   (λ R → IsSWO R , isPropIsSWO R) nullIsSWO
 ```
 

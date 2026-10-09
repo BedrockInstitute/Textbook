@@ -29,8 +29,8 @@ module V.Hierarchy {ℓ : Level} where
 ```agda
 open import Base.Resizing using ( hasSize; isPropHasSize )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetΩ♯[]
-        ; glueΩ♯[]; glueΩ♯[]-β; sepΩ♯[]; Ω♯; Ω♯≡
+  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
+        ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω♯; Ω♯≡
         ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -187,30 +187,30 @@ A ∈ seteq X Y ix iy f g i =
 ```
 
 <!--en-->
-For a glued set, membership is the universal quantification, over the proofs of the irrefutable proposition, of membership in the parts. The gluing of null propositions `glueΩ♯[]`{.Agda} provides it, and `glueΩ♯[]-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
+For a glued set, membership is the universal quantification, over the proofs of the irrefutable proposition, of membership in the parts. The gluing of null propositions `glueHProp♯`{.Agda} provides it, and `glueHProp♯-β`{.Agda} handles the path constructor `glue-β`{.Agda}.
 <!--zh-->
-对粘合集合，成员关系是对不可反驳命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueΩ♯[]`{.Agda} 提供它，而 `glueΩ♯[]-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
+对粘合集合，成员关系是对不可反驳命题的各个证明所取的、属于各部分的全称量化。零化命题的粘合 `glueHProp♯`{.Agda} 提供它，而 `glueHProp♯-β`{.Agda} 处理路径构造子 `glue-β`{.Agda}。
 <!--ja-->
-貼り合わせた集合では、帰属は、反論不能な命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueΩ♯[]`{.Agda} がそれを与え、`glueΩ♯[]-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
+貼り合わせた集合では、帰属は、反論不能な命題の各証明にわたる、各部分への帰属の全称量化である。零化命題の貼り合わせ `glueHProp♯`{.Agda} がそれを与え、`glueHProp♯-β`{.Agda} が経路の構成子 `glue-β`{.Agda} を扱う。
 <!--/-->
 
 ```agda
-A ∈ glue P d h = glueΩ♯[] P d (λ p → A ∈ h p)
-A ∈ glue-β P d h p i = glueΩ♯[]-β P d (λ p → A ∈ h p) p i
+A ∈ glue P d h = glueHProp♯ P d (λ p → A ∈ h p)
+A ∈ glue-β P d h p i = glueHProp♯-β P d (λ p → A ∈ h p) p i
 ```
 
 <!--en-->
-The remaining constructors use the other structure of null propositions: `sepΩ♯[]`{.Agda} for `sep`{.Agda}, and, because `Ω♯⁺ ℓ`{.Agda} is a set (`isSetΩ♯[]`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
+The remaining constructors use the other structure of null propositions: `sepHProp♯`{.Agda} for `sep`{.Agda}, and, because `Ω♯⁺ ℓ`{.Agda} is a set (`isSetHProp♯`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
 <!--zh-->
-其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepΩ♯[]`{.Agda}；因为 `Ω♯⁺ ℓ`{.Agda} 是集合 (`isSetΩ♯[]`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
+其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepHProp♯`{.Agda}；因为 `Ω♯⁺ ℓ`{.Agda} 是集合 (`isSetHProp♯`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
 <!--ja-->
-残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepΩ♯[]`{.Agda} を使い、`Ω♯⁺ ℓ`{.Agda} が集合である (`isSetΩ♯[]`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
+残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepHProp♯`{.Agda} を使い、`Ω♯⁺ ℓ`{.Agda} が集合である (`isSetHProp♯`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
 <!--/-->
 
 ```agda
-A ∈ sep P d x y k i = sepΩ♯[] P d (A ∈ x) (A ∈ y) (λ p j → A ∈ k p j) i
+A ∈ sep P d x y k i = sepHProp♯ P d (A ∈ x) (A ∈ y) (λ p j → A ∈ k p j) i
 A ∈ trunc x y p q i j =
-  isSetΩ♯[] ℓ (ℓ-suc ℓ) (A ∈ x) (A ∈ y) (λ k → A ∈ p k) (λ k → A ∈ q k) i j
+  isSetHProp♯ ℓ (ℓ-suc ℓ) (A ∈ x) (A ∈ y) (λ k → A ∈ p k) (λ k → A ∈ q k) i j
 ```
 
 <!--en-->
@@ -816,38 +816,38 @@ private
 <!--en-->
 **Construction** (`glue₀`{.Agda} `glue₀-β`{.Agda}) Small truth values glue along irrefutable propositions as the large ones do. The irrefutable hypothesis and the values are both taken at level `ℓ`{.Agda}.
 
-- `glue₀`{.Agda} is `glueΩ♯[]`{.Agda} at these levels.
-- `glue₀-β`{.Agda} is `glueΩ♯[]-β`{.Agda}, the law that the glued value equals each part.
+- `glue₀`{.Agda} is `glueHProp♯`{.Agda} at these levels.
+- `glue₀-β`{.Agda} is `glueHProp♯-β`{.Agda}, the law that the glued value equals each part.
 <!--zh-->
 **构造** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小真值像大真值一样沿不可反驳命题粘合。不可反驳的假设与取值都取在等级 `ℓ`{.Agda}。
 
-- `glue₀`{.Agda} 是这些等级上的 `glueΩ♯[]`{.Agda}。
-- `glue₀-β`{.Agda} 是 `glueΩ♯[]-β`{.Agda}，即粘合所得的值等于每个部分的定律。
+- `glue₀`{.Agda} 是这些等级上的 `glueHProp♯`{.Agda}。
+- `glue₀-β`{.Agda} 是 `glueHProp♯-β`{.Agda}，即粘合所得的值等于每个部分的定律。
 <!--ja-->
 **構成** (`glue₀`{.Agda} `glue₀-β`{.Agda}) 小さな真理値は、大きな真理値と同じように、反論不能な命題に沿って貼り合わされる。反論不能な仮定も値もレベル `ℓ`{.Agda} で取る。
 
-- `glue₀`{.Agda} はこれらのレベルでの `glueΩ♯[]`{.Agda} である。
-- `glue₀-β`{.Agda} は `glueΩ♯[]-β`{.Agda}、すなわち貼り合わせた値が各部分に等しいという法則である。
+- `glue₀`{.Agda} はこれらのレベルでの `glueHProp♯`{.Agda} である。
+- `glue₀-β`{.Agda} は `glueHProp♯-β`{.Agda}、すなわち貼り合わせた値が各部分に等しいという法則である。
 <!--/-->
 
 ```agda
   glue₀ : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Ω♯ ℓ) → Ω♯ ℓ
-  glue₀ = glueΩ♯[] {ℓ} {ℓ}
+  glue₀ = glueHProp♯ {ℓ} {ℓ}
   glue₀-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Ω♯ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
-  glue₀-β = glueΩ♯[]-β {ℓ} {ℓ}
+  glue₀-β = glueHProp♯-β {ℓ} {ℓ}
 ```
 
 <!--en-->
-**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under an irrefutable hypothesis are equal. This is `sepΩ♯[]`{.Agda} at level `ℓ`{.Agda}.
+**Construction** (`sep₀`{.Agda}) Two small truth values that are equal under an irrefutable hypothesis are equal. This is `sepHProp♯`{.Agda} at level `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`sep₀`{.Agda}) 在不可反驳的假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepΩ♯[]`{.Agda}。
+**构造** (`sep₀`{.Agda}) 在不可反驳的假设之下相等的两个小真值是相等的。这是等级 `ℓ`{.Agda} 上的 `sepHProp♯`{.Agda}。
 <!--ja-->
-**構成** (`sep₀`{.Agda}) 反論不能な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepΩ♯[]`{.Agda} である。
+**構成** (`sep₀`{.Agda}) 反論不能な仮定のもとで等しい二つの小さな真理値は等しい。これはレベル `ℓ`{.Agda} での `sepHProp♯`{.Agda} である。
 <!--/-->
 
 ```agda
   sep₀ : (P : hProp ℓ) → isIrrefutable P → (A B : Ω♯ ℓ) → (⟨ P ⟩ → A ≡ B) → A ≡ B
-  sep₀ = sepΩ♯[] {ℓ} {ℓ}
+  sep₀ = sepHProp♯ {ℓ} {ℓ}
 ```
 
 <!--en-->
@@ -1009,11 +1009,11 @@ On the path constructor `seteq`{.Agda}, the two values are equal as small truth 
 ```
 
 <!--en-->
-The remaining constructors are handled by the structure of small truth values: gluing `glue₀`{.Agda} and its law, separation `sep₀`{.Agda}, and, because `Ω♯ ℓ`{.Agda} is a set, `isSetΩ♯[]`{.Agda} for `trunc`{.Agda}.
+The remaining constructors are handled by the structure of small truth values: gluing `glue₀`{.Agda} and its law, separation `sep₀`{.Agda}, and, because `Ω♯ ℓ`{.Agda} is a set, `isSetHProp♯`{.Agda} for `trunc`{.Agda}.
 <!--zh-->
-其余构造子由小真值的结构处理：粘合 `glue₀`{.Agda} 及其定律，分离 `sep₀`{.Agda}，以及因为 `Ω♯ ℓ`{.Agda} 是集合，用 `isSetΩ♯[]`{.Agda} 处理 `trunc`{.Agda}。
+其余构造子由小真值的结构处理：粘合 `glue₀`{.Agda} 及其定律，分离 `sep₀`{.Agda}，以及因为 `Ω♯ ℓ`{.Agda} 是集合，用 `isSetHProp♯`{.Agda} 处理 `trunc`{.Agda}。
 <!--ja-->
-残りの構成子は小さな真理値の構造で扱われる。貼り合わせ `glue₀`{.Agda} とその法則、分離 `sep₀`{.Agda}、そして `Ω♯ ℓ`{.Agda} が集合であることから `trunc`{.Agda} には `isSetΩ♯[]`{.Agda} を使う。
+残りの構成子は小さな真理値の構造で扱われる。貼り合わせ `glue₀`{.Agda} とその法則、分離 `sep₀`{.Agda}、そして `Ω♯ ℓ`{.Agda} が集合であることから `trunc`{.Agda} には `isSetHProp♯`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -1021,7 +1021,7 @@ The remaining constructors are handled by the structure of small truth values: g
   inner (glue-β P d h p i) = glue₀-β P d (λ p → inner (h p)) p i
   inner (sep P d x y k i) = sep₀ P d (inner x) (inner y) (λ p j → inner (k p j)) i
   inner (trunc x y p q i j) =
-    isSetΩ♯[] ℓ ℓ (inner x) (inner y) (λ k → inner (p k)) (λ k → inner (q k)) i j
+    isSetHProp♯ ℓ ℓ (inner x) (inner y) (λ k → inner (p k)) (λ k → inner (q k)) i j
 ```
 
 </div>
@@ -1257,7 +1257,7 @@ The separation constructor `sep`{.Agda} uses `sep₀`{.Agda}, and `trunc`{.Agda}
 
 ```agda
 sep P d x x' k i ~ y = sep₀ P d (x ~ y) (x' ~ y) (λ p j → k p j ~ y) i
-trunc x x' p q i j ~ y = isSetΩ♯[] ℓ ℓ (x ~ y) (x' ~ y) (λ k → p k ~ y) (λ k → q k ~ y) i j
+trunc x x' p q i j ~ y = isSetHProp♯ ℓ ℓ (x ~ y) (x' ~ y) (λ k → p k ~ y) (λ k → q k ~ y) i j
 ```
 
 <!--en-->
@@ -1297,7 +1297,7 @@ private
 <!--/-->
 
 ```agda
-  ~glue = elimProp (λ x → isPropΠ3 λ P d h → isSetΩ♯[] ℓ ℓ _ _)
+  ~glue = elimProp (λ x → isPropΠ3 λ P d h → isSetHProp♯ ℓ ℓ _ _)
     (λ X ix _ P d h → refl)
     (λ Q e h' ih P d h →
       cong (glue₀ Q e) (funExt λ q → ih q P d h)

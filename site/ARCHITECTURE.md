@@ -34,7 +34,7 @@ package. Independent tests/examples are under `outcrop/tests/` and
 `site-lint-gate`. The ordinary and supplemental gates have different scopes:
 
 The aggregate runs `site-lint-gate` once for all source chapters, then only
-`docs-prose-gate`, `glossary-extras-gate`, `spdx-gate` and `host-lem-gate`.
+`docs-prose-gate`, `glossary-extras-gate`, `spdx-gate` and `assumption-gate`.
 The diagnostic commands below remain available and keep their staged/file hook
 contracts, but are not all rerun inside `lint`. Coverage is preserved as follows:
 
@@ -45,7 +45,7 @@ contracts, but are not all rerun inside `lint`. Coverage is preserved as follows
 | Non-source Markdown prose | `lint-prose.py --docs-only`; no duplicate shared-CJK chapter scan |
 | Non-source glossary use, translated-document presence, inline route metadata | `check-glossary.py --extras-only`; metadata still checked inside chapters |
 | SPDX header policy across owned files | `lint-agda.py --spdx-only`, with the original repository boundary |
-| Host classical assumptions | Bedrock host-LEM gate: no host excluded middle anywhere in `src/` |
+| Host classical assumptions | Bedrock assumption gate: no excluded-middle or choice principle as a module parameter, excluded middle only as a lemma hypothesis in the allowlisted chapters |
 | Origin closure and supplemental literary audit | Remain separate, not silently removed or promoted |
 
 | Existing gate | Shared implementation | Instance policy / invocation |
@@ -53,7 +53,7 @@ contracts, but are not all rerun inside `lint`. Coverage is preserved as follows
 | `typecheck` | Agda adapter/build workflow, not Markdown lint | Bedrock entry `src/Origin.lagda.md`, Cubical/version/safety and memory budget remain in Makefile |
 | `lint-prose-gate` | `prose_lint`, `statement_structure`, `submodule_structure` | Master-vs-development-document scope, exact legacy lines and allowed Origin theorem numbers injected by adapter |
 | `lint-agda-gate` | `agda_lint.AgdaPolicy`, `lint_text` | OPTIONS, prelude names, hub/empty-family/projection conventions from config |
-| `host-lem-gate` | Not a general Markdown rule | Bedrock's `check-host-lem.py`, called by `make check`, fails on any host excluded middle, `Base.Classical` import or set-choice principle in Agda code |
+| `assumption-gate` | Not a general Markdown rule | Bedrock's `check-assumptions.py` with `site/assumption-policy.json`, called by `make check`: fails on an excluded-middle or choice module parameter, on excluded middle outside `Base.Resizing` and `Base.InternalClassical` (code or inline `{.Agda}` prose), and on any `postulate`, `Base.Classical`, choice principle or `lem` identifier |
 | `glossary-gate` | `glossary_lint`, `term_registry` | Explicit glossary forms and exact prose discovery scope |
 | `term-gate` | `term_lint.check_terms` | Configured catalog, glossary and source map; forward explicit references preserve their exception |
 | `fences-gate` | `fence_lint` | Source discovery remains instance-specific; shared code never discovers `src` |

@@ -65,10 +65,10 @@ BASE_URL   :=
 PORT       := 8000
 CF_PROJECT := bedrock
 AGDA_SOURCES := $(shell find src -type f -name '*.lagda.md' | sort)
-DIAGNOSTIC_GATES := lint-prose-gate lint-agda-gate host-lem-gate glossary-gate \
+DIAGNOSTIC_GATES := lint-prose-gate lint-agda-gate assumption-gate glossary-gate \
 	term-gate fences-gate diagrams-gate reading-order-gate routes-gate \
 	chapters-gate i18n-gate site-lint-gate
-LINT_GATES := site-lint-gate docs-prose-gate glossary-extras-gate spdx-gate host-lem-gate
+LINT_GATES := site-lint-gate docs-prose-gate glossary-extras-gate spdx-gate assumption-gate
 # Extraction has at most one Agda loader; the expression normalizer is Python.
 # Do not start two compiler workflows against the same cache concurrently.
 EXTRACT_JOBS = $(if $(filter 1,$(LOCAL_PARALLEL)),$(if $(filter 1,$(LOCAL_JOBS)),1,2),1)
@@ -217,8 +217,10 @@ lint-prose-gate:
 lint-agda-gate:
 	$(PY) scripts/gate/lint-agda.py --check
 
-host-lem-gate:
-	$(PY) scripts/gate/check-host-lem.py
+# Assumption policy (site/assumption-policy.json): no module parameter or
+# chapter outside the allowlist mentions excluded middle; no choice or postulate.
+assumption-gate:
+	$(PY) scripts/gate/check-assumptions.py
 
 glossary-gate:
 	$(PY) scripts/gate/check-glossary.py --check
