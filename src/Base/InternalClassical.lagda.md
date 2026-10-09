@@ -15,7 +15,7 @@ module Base.InternalClassical where
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; stable→null; isSheafHProp♯
-        ; null∥∥♯; null∧; null⇒; null⊤; null⊥; nullΠ
+        ; null∥∥♯; null∧; null⇒; null⊤; null⊥
         ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; squash♯; irrefutable♯; rec♯; map♯; ∥∥♯→¬¬
         ; Ω♯⁺; ⟨_⟩♯; Ω♯; Ω♯≡; Ω♯⁺≡; module Connectives; decProp; irrefutableDec; extract )
 open import Base.Resizing
@@ -429,27 +429,24 @@ Theorem 0 found excluded middle inside the logic of null propositions, but only 
 <!--en-->
 Set theory cannot stay at a single level. Its sets live at level `ℓ-suc ℓ`{.Agda}, so quantifying over all sets produces a proposition at level `ℓ-suc ℓ`{.Agda}, not an element of `Ω♯ ℓ`{.Agda}. The irrefutable hypotheses cannot follow the truth values up. The gluing constructor of a sheafification at level `ℓ-suc ℓ`{.Agda}, such as the sheafified Booleans of the preceding chapter, quantifies over `hProp ℓ`{.Agda}; a constructor quantifying over `hProp (ℓ-suc ℓ)`{.Agda} would itself live at level `ℓ-suc (ℓ-suc ℓ)`{.Agda} and could not build an element of a type at level `ℓ-suc ℓ`{.Agda}. Raising everything by one level reproduces the same gap one level higher. The truth values therefore sit one level above the irrefutable hypotheses, and the following statements measure what crossing that gap requires.
 
-**Construction** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) Besides stability `NullStable⁺`{.Agda}, three statements at level `ℓ`{.Agda}:
+**Construction** (`LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) Besides stability `NullStable⁺`{.Agda}, two statements at level `ℓ`{.Agda}, both types at level `ℓ-suc (ℓ-suc ℓ)`{.Agda} as `NullStable⁺ ℓ`{.Agda} is:
 
-- `NullResizing♯ₚ`{.Agda} is internal resizing, the internal version of null resizing: the null proposition that every truth value of `Ω♯⁺ ℓ`{.Agda} is, in the sheaf existential, logically equivalent to some small truth value;
 - `LEM♯⁺`{.Agda} is internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda};
-- `NullResizing♯`{.Agda} is the underlying type of `NullResizing♯ₚ`{.Agda}.
+- `NullResizing♯`{.Agda} is internal resizing, the internal version of null resizing: every truth value of `Ω♯⁺ ℓ`{.Agda} is, in the sheaf existential, logically equivalent to some small truth value.
 <!--zh-->
 集合论无法停留在单一等级上。它的集合位于等级 `ℓ-suc ℓ`{.Agda}，所以对所有集合的量化产生等级 `ℓ-suc ℓ`{.Agda} 上的命题，而不是 `Ω♯ ℓ`{.Agda} 的元素。不可反驳的假设无法随真值一起升级。等级 `ℓ-suc ℓ`{.Agda} 上的层化，例如上一章的层化布尔类型，其粘合构造子量化 `hProp ℓ`{.Agda}；一个量化 `hProp (ℓ-suc ℓ)`{.Agda} 的构造子本身会位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}，无法构造等级 `ℓ-suc ℓ`{.Agda} 上类型的元素。把一切都升高一级，只会在高一级处重现同样的缺口。因此真值比不可反驳的假设高一个等级，而下面的陈述度量跨越这个缺口需要什么。
 
-**构造** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 除稳定性 `NullStable⁺`{.Agda} 之外，等级 `ℓ`{.Agda} 上还有三个陈述：
+**构造** (`LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 除稳定性 `NullStable⁺`{.Agda} 之外，等级 `ℓ`{.Agda} 上还有两个陈述，它们与 `NullStable⁺ ℓ`{.Agda} 一样，都是等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda} 上的类型：
 
-- `NullResizing♯ₚ`{.Agda} 是内部降级，即零化命题降级的内部版本：零化命题「`Ω♯⁺ ℓ`{.Agda} 的每个真值在层化存在量化中逻辑等价于某个小真值」；
 - `LEM♯⁺`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律；
-- `NullResizing♯`{.Agda} 是 `NullResizing♯ₚ`{.Agda} 的底层类型。
+- `NullResizing♯`{.Agda} 是内部降级，即零化命题降级的内部版本：`Ω♯⁺ ℓ`{.Agda} 的每个真值在层化存在量化中逻辑等价于某个小真值。
 <!--ja-->
 集合論は一つのレベルにとどまれない。その集合はレベル `ℓ-suc ℓ`{.Agda} にあるので、すべての集合にわたる量化はレベル `ℓ-suc ℓ`{.Agda} の命題を生み、`Ω♯ ℓ`{.Agda} の元にはならない。反論不能な仮定は真理値と一緒に上がることができない。前章の層化したブール型のようなレベル `ℓ-suc ℓ`{.Agda} の層化の貼り合わせ構成子は `hProp ℓ`{.Agda} を量化する。`hProp (ℓ-suc ℓ)`{.Agda} を量化する構成子はそれ自体がレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にあり、レベル `ℓ-suc ℓ`{.Agda} の型の元を作れない。すべてを一つ上げても、同じ隔たりが一つ上で再現されるだけである。したがって真理値は反論不能な仮定より一つ上のレベルにあり、次の主張は、その隔たりを越えるのに何が要るかを測る。
 
-**構成** (`NullResizing♯ₚ`{.Agda} `LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 安定性 `NullStable⁺`{.Agda} のほかに、レベル `ℓ`{.Agda} の三つの主張がある。
+**構成** (`LEM♯⁺`{.Agda} `NullResizing♯`{.Agda}) 安定性 `NullStable⁺`{.Agda} のほかに、レベル `ℓ`{.Agda} の主張が二つある。どちらも `NullStable⁺ ℓ`{.Agda} と同じく、レベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} の型である。
 
-- `NullResizing♯ₚ`{.Agda} は内部リサイズ、すなわち零化命題リサイズの内部版であり、`Ω♯⁺ ℓ`{.Agda} のすべての真理値が、層化存在量化の中で、ある小さな真理値と論理的に同値であるという零化命題である。
 - `LEM♯⁺`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律である。
-- `NullResizing♯`{.Agda} は `NullResizing♯ₚ`{.Agda} の基礎となる型である。
+- `NullResizing♯`{.Agda} は内部リサイズ、すなわち零化命題リサイズの内部版であり、`Ω♯⁺ ℓ`{.Agda} のすべての真理値が、層化存在量化の中で、ある小さな真理値と論理的に同値であることをいう。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -461,40 +458,21 @@ module _ (ℓ : Level) where
 <div class="submodule-fold-content">
 
 ```agda
-  NullResizing♯ₚ : hProp (ℓ-suc (ℓ-suc ℓ))
-  NullResizing♯ₚ = ∀[ P ∶ Ω♯⁺ ℓ ] ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ]
-```
-
-<!--en-->
-The other two statements are types at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}, as `NullStable⁺ ℓ`{.Agda} is: internal excluded middle for the propositions at level `ℓ-suc ℓ`{.Agda}, and the underlying type of `NullResizing♯ₚ`{.Agda}.
-<!--zh-->
-其余两个陈述与 `NullStable⁺ ℓ`{.Agda} 一样，是等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda} 上的类型：等级 `ℓ-suc ℓ`{.Agda} 上命题的内部排中律，以及 `NullResizing♯ₚ`{.Agda} 的底层类型。
-<!--ja-->
-残る二つの主張は、`NullStable⁺ ℓ`{.Agda} と同じく、レベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} の型である。レベル `ℓ-suc ℓ`{.Agda} の命題についての内部排中律と、`NullResizing♯ₚ`{.Agda} の基礎となる型である。
-<!--/-->
-
-```agda
   LEM♯⁺ NullResizing♯ : Type (ℓ-suc (ℓ-suc ℓ))
   LEM♯⁺ = (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ]
-  NullResizing♯ = ⟨ NullResizing♯ₚ ⟩
+  NullResizing♯ = (P : Ω♯⁺ ℓ) → ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯[ ℓ ]
 ```
 
 </div>
 </details>
 
 <!--en-->
-**Lemma** (`nullNullResizing♯`{.Agda}) Internal resizing is a null proposition, as a universal quantification of sheaf existentials. Its internal statement is therefore its own sheaf existential.
+Internal resizing is itself a null proposition, a universal quantification of sheaf existentials. Asserting it inside the logic of null propositions is therefore no weaker than asserting it outright, and the cycle below shows that it already amounts to null resizing.
 <!--zh-->
-**引理** (`nullNullResizing♯`{.Agda}) 内部降级作为层化存在量化的全称量化，是零化命题。因此它的内部陈述就是它自己的层化存在量化。
+内部降级本身是零化命题，因为它是层化存在量化的全称量化。所以在零化命题的逻辑内部断言它，并不比直接断言它更弱；下面的循环表明，它已经等同于零化命题降级。
 <!--ja-->
-**補題** (`nullNullResizing♯`{.Agda}) 内部リサイズは、層化存在量化の全称量化として零化命題である。したがってその内部の主張は、それ自身の層化存在量化である。
+内部リサイズはそれ自体が零化命題である。層化存在量化の全称量化だからである。したがって零化命題の論理の内部でそれを主張することは、直接主張することより弱くはない。下の循環は、それがすでに零化命題リサイズに等しいことを示す。
 <!--/-->
-
-```agda
-nullNullResizing♯ : ∀ {ℓ} → isNull ℓ (NullResizing♯ₚ ℓ)
-nullNullResizing♯ {ℓ} = nullΠ ℓ (λ P → ∥ Σ[ Q ∶ Ω♯ ℓ ] ⟨ (P .fst ⇒ Q .fst) ∧ (Q .fst ⇒ P .fst) ⟩ ∥♯ₚ[ ℓ ])
-  λ P → null∥∥♯ _
-```
 
 <!--en-->
 **Construction** (`LEM♯⁺→NullResizing♯`{.Agda} `NullResizing♯→NullResizing`{.Agda} `NullResizing→NullStable⁺`{.Agda} `NullStable⁺→LEM♯⁺`{.Agda}) At every level `ℓ`{.Agda}, internal excluded middle, internal resizing, null resizing and stability one level up imply one another around the main cycle.
