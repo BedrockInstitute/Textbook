@@ -2295,7 +2295,7 @@ show_original = ["zh"]
 recap_en = "Marked by the superscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
 recap_zh = "以上标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
 recap_ja = "上付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
-notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (Sh♯, Base.Resizing) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename to Ω♯⁺ 降级) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
+notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (as in the sheafified Booleans Bool♯, Base.Resizing) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename to Ω♯⁺ 降级) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
 
 [[term]]
 category = "Logic"

@@ -345,3 +345,11 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - **Presentation.** Three faces (size, stability, excluded middle), each with a free same-level twin; main cycle `LEM♯⁺ → NullResizing♯ → NullResizing → NullStable⁺ → LEM♯⁺`; two readings (Theorem 0 with its converse on truth values, the commutation `isEquiv (Ω⁺♯→Ω♯⁺)` on objects); the bridge `NullResizing♯→NullResizing`.
 - **Use.** `L.GCH.SkolemHull.classical` is now Theorem 0 (`internal-excluded-middle` at the module's null resizing), with no inline re-proof.
 - **Left.** `site/STYLE-agda.md`, `AGENTS.md`, the docstring of `scripts/gate/check-assumptions.py` and a synthetic case in `scripts/tests/test_assumption_gate.py` still list `LEMΩ♯⁺` among the principles; they were outside this task's writable paths.
+
+## 15. `Sh♯` specialized to `Bool♯` (owner, 2026-10-09; done in the working tree)
+
+- **Type.** The general HIT `Sh♯ ℓ X` (constructors `η`, `glue`, `glue-β`, `sep`, `trunc`) was used only at `X = Bool`. It is replaced by the top-level `data Bool♯ (ℓ : Level) : Type (ℓ-suc ℓ)` with point constructors `true♯ false♯` and the same `glue`, `glue-β`, `sep`, `trunc`.
+- **Eliminators.** `Bool♯-rec` and `Bool♯-rec-glue` (module parameters `setY sY (t f : Y)`), `Bool♯-elimProp pZ t f g`. The `η` clause became two point clauses; `ℓx` and `X` are gone.
+- **Theorem.** `Bool♯≃Ω♯ : ∀ {ℓ} → Bool♯ ℓ ≃ Ω♯ ℓ`. The local `bit` was dropped (`toΩ♯` passes `(⊤ , null⊤ ℓ)` and `(⊥ , null⊥ ℓ)` to `Bool♯-rec`), and `ηCase` split into `trueCase` and `falseCase`. The proof structure is otherwise unchanged.
+- **Prose.** The section "What Ω♯-resizing says" introduces the sheafified Booleans directly; the topos remark and the recap use `Bool♯ ℓ`. The `sheafified` glossary note now cites `Bool♯`.
+- **Cost.** `Base.Resizing` cold with warm dependencies, `--profile=modules`, three runs each in the same staged tree: old 391/382/383 ms, new 389/376/376 ms (no change beyond noise).
