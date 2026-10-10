@@ -13,5 +13,6 @@ git add "${FILES[@]}" $D/batch-status.txt $D/reports && git commit -q -m "Prose 
 Trilingual exposition for: $(printf '%s ' "${FILES[@]}" | sed 's#src/##g; s#\.lagda\.md##g; s#/#.#g')
 Agda code lines are unchanged (checked against HEAD).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || { echo "COMMIT FAILED (hook)"; sed -i '' "s/^$1 done/$1 running/" $D/batch-status.txt; exit 1; }
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K2Z6nqKrGahsMErWEEDMvU" || { echo "COMMIT FAILED (hook)"; sed -i '' "s/^$1 done/$1 running/" $D/batch-status.txt; exit 1; }
 git log --oneline -1

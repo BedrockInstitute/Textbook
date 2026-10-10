@@ -13,11 +13,11 @@ You write reader-facing prose for the Bedrock textbook, a trilingual (English, C
 5. `site/GLOSSARY.md` and `site/glossary.toml`: the terminology source. Use exactly its en/zh/ja renderings.
 6. `outcrop/docs/RENDERER-MARKDOWN.md` and `outcrop/docs/RENDERER-RECIPES.md`: markup for language groups, statement labels, submodule folds and figures.
 7. **`dev/craft-base-classical-choice.md`**: the project owner's revision preferences, distilled from their own edits. Follow its Do/Don't list closely. It is the best guide to the voice the owner wants.
-8. Two fully written chapters as models of the house style: `src/Base/InternalClassical.lagda.md` and `src/FOL/Hyperdoctrine.lagda.md`.
+8. Two fully written chapters as models of the house style: `src/Base/ResizedLEM.lagda.md` and `src/FOL/Hyperdoctrine.lagda.md`.
 
 ## What the chapters look like now
 
-The book was recently refactored: the metatheory has no excluded middle; classical logic holds inside double-negation sheaves; truth values are null propositions `Ω♯ ℓ`; the cumulative hierarchy is `V♯`.
+The book was recently refactored: the metatheory has no excluded middle; classical logic holds inside double-negation sheaves; truth values are null propositions, `Ω♯⁺ ℓ` one level up and `Ω♯ ℓ` at the same level; the cumulative hierarchy is `V♯`.
 
 During the refactor, each chapter in your batch lost its old prose and kept only:
 
@@ -79,7 +79,14 @@ For each chapter, write a complete trilingual exposition:
 
 - The axiom of well-founded membership is called **foundation**: zh **基础公理**，ja **基礎の公理**. Never write "regularity" or 正则公理 / 正則性公理 for it.
 - The glossary gained entries on 2026-10-08 (end of `site/glossary.toml`). Use them, including: trichotomy 三分律 / 三分律；predecessor 前驱 / 前者；singleton 单元素集 / 一元集合；eliminator 消去子 / 除去子；witness 见证 / 証人；closure 闭包 / 閉包 vs closed under 封闭 / 閉じている；single-valued 单值 / 一価；univalence 泛等性 / 一価性；denotation 指称 / 表示；earliest disagreement 最早分歧 / 最初の相違；container 容器 / 容器；key ja 鍵，frame ja フレーム，code ja 符号.
-- Keep using the code's current names (`Ω♯`, `Ω₀`, `hProp♯`, `ΩResizing♯`, …) in inline code exactly as they are. A book-wide rename will be applied mechanically later; do not anticipate it.
+- Use the code's current names in inline code exactly as the code spells them (`Ω♯`, `Ω♯⁺`, `NullResizing`, `Ω♯Resizing`, …). Do not anticipate later renames.
+
+## Assumptions (owner decision, 2026-10-10)
+
+- The book assumes two resizing atoms, as two parameters: `nr : NullResizing ℓ` ([null resizing]{.term-ref #null-resizing}) and `Ω♯r : Ω♯Resizing ℓ` ([Ω♯-resizing]{.term-ref #omega-not-not-resizing}). Each module takes only the atoms it consumes; read the chapter's own telescope.
+- `Ω♯⁺Resizing`, `Ω⁺Resizing`, `PropResizing` and other composite principles are **not** definitions any more. Do not present them as the book's assumption. Mention them only where the chapter needs the literature comparison, and then as conjunctions of atoms.
+- `Base.InternalClassical` no longer exists. Same-level internal excluded middle and the small-copy tools (`hasSize`, `isEssSmall`, `byCasesˢ`, `null→stableˢ`, …) are in `Base.InternalLEM`; excluded middle one level up (`Classical.excluded-middle`, Theorem 0) is in `Base.ResizedLEM`; the atoms are in `Base.Resizing`.
+- A proposition `A` splits into its *inner part* `¬ ¬ A` and its *outer part* `(¬ ¬ A) ⇒ A`, rendered *层内部分* / *层外部分* in Chinese and *層内部分* / *層外部分* in Japanese. Never write "dense" or 稠密 for anything.
 
 ## Hard rules
 
