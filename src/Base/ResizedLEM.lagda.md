@@ -19,8 +19,8 @@ open import Base.DoubleNegationSheaf
         ; Ω♯⁺; Ω♯; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; module Connectives )
 open import Base.InternalLEM using ( null→stableˢ; byCasesˢ; decided-small )
 open import Base.Resizing
-  using ( NullResizing; StableResizing; Ω♯Resizing; CoveredResizing; ΩⁱʳʳResizing
-        ; Ωⁱʳʳ; lowerNull; Ω⁺♯→Ω♯⁺ )
+  using ( NullResizing; StableResizing; Ω♯Resizing; CoveredResizing; Ω♭Resizing
+        ; Ω♭; lowerNull; Ω⁺♯→Ω♯⁺ )
 ```
 
 <!--en-->
@@ -744,16 +744,16 @@ LEM→CoveredResizing {ℓ} em P t = ⊤ , propBiimpl→Equiv ⟨ P ⟩isProp �
 ```
 
 <!--en-->
-**Lemma** (`LEM→ΩⁱʳʳResizing`{.Agda}) Excluded middle at level `ℓ`{.Agda} implies Ωⁱʳʳ-resizing: every irrefutable proposition equals truth, so the unit type at level `ℓ`{.Agda} is a small copy of `Ωⁱʳʳ ℓ`{.Agda}. Irrefutability is a proposition, so `Σ≡Prop`{.Agda} reduces the equation to the propositions, and the decision of `Q`{.Agda} proves `Q`{.Agda}, its refutation being excluded.
+**Lemma** (`LEM→Ω♭Resizing`{.Agda}) Excluded middle at level `ℓ`{.Agda} implies Ω♭-resizing: every irrefutable proposition equals truth, so the unit type at level `ℓ`{.Agda} is a small copy of `Ω♭ ℓ`{.Agda}. Irrefutability is a proposition, so `Σ≡Prop`{.Agda} reduces the equation to the propositions, and the decision of `Q`{.Agda} proves `Q`{.Agda}, its refutation being excluded.
 <!--zh-->
-**引理** (`LEM→ΩⁱʳʳResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的排中律蕴涵 Ωⁱʳʳ 降级：每个不可反驳命题都等于真，所以等级 `ℓ`{.Agda} 上的单位类型是 `Ωⁱʳʳ ℓ`{.Agda} 的小副本。不可反驳性是命题，所以 `Σ≡Prop`{.Agda} 把等式化归为命题之间的等式，而 `Q`{.Agda} 的判定证明了 `Q`{.Agda}，因为它的反驳被排除。
+**引理** (`LEM→Ω♭Resizing`{.Agda}) 等级 `ℓ`{.Agda} 上的排中律蕴涵 Ω♭ 降级：每个不可反驳命题都等于真，所以等级 `ℓ`{.Agda} 上的单位类型是 `Ω♭ ℓ`{.Agda} 的小副本。不可反驳性是命题，所以 `Σ≡Prop`{.Agda} 把等式化归为命题之间的等式，而 `Q`{.Agda} 的判定证明了 `Q`{.Agda}，因为它的反驳被排除。
 <!--ja-->
-**補題** (`LEM→ΩⁱʳʳResizing`{.Agda}) レベル `ℓ`{.Agda} の排中律は Ωⁱʳʳ リサイズを含意する。反論不能な命題はすべて真に等しいので、レベル `ℓ`{.Agda} の単位型が `Ωⁱʳʳ ℓ`{.Agda} の小さな複製になる。反論不能性は命題なので、`Σ≡Prop`{.Agda} が等式を命題の間の等式に帰着させ、`Q`{.Agda} の判定が `Q`{.Agda} を証明する。その反駁は排除されるからである。
+**補題** (`LEM→Ω♭Resizing`{.Agda}) レベル `ℓ`{.Agda} の排中律は Ω♭ リサイズを含意する。反論不能な命題はすべて真に等しいので、レベル `ℓ`{.Agda} の単位型が `Ω♭ ℓ`{.Agda} の小さな複製になる。反論不能性は命題なので、`Σ≡Prop`{.Agda} が等式を命題の間の等式に帰着させ、`Q`{.Agda} の判定が `Q`{.Agda} を証明する。その反駁は排除されるからである。
 <!--/-->
 
 ```agda
-LEM→ΩⁱʳʳResizing : ∀ {ℓ} → LEM ℓ → ΩⁱʳʳResizing ℓ
-LEM→ΩⁱʳʳResizing {ℓ} em = ⊤* , isoToEquiv (iso (λ _ → ⊤ , λ k → k tt*) (λ _ → tt*) collapse (λ _ → refl))
+LEM→Ω♭Resizing : ∀ {ℓ} → LEM ℓ → Ω♭Resizing ℓ
+LEM→Ω♭Resizing {ℓ} em = ⊤* , isoToEquiv (iso (λ _ → ⊤ , λ k → k tt*) (λ _ → tt*) collapse (λ _ → refl))
   where
 ```
 
@@ -766,7 +766,7 @@ The helper `collapse`{.Agda} identifies every irrefutable proposition with truth
 <!--/-->
 
 ```agda
-  collapse : (D : Ωⁱʳʳ ℓ) → (⊤ , λ k → k tt*) ≡ D
+  collapse : (D : Ω♭ ℓ) → (⊤ , λ k → k tt*) ≡ D
   collapse (Q , d) = Σ≡Prop (λ _ → isPropΠ λ _ → isProp⊥)
     (⇔toPath (λ _ → ⊎-rec (λ q → q) (λ nq → ⊥₀-rec (d nq)) (em Q)) (λ _ → tt*))
 ```
@@ -776,7 +776,7 @@ The external principles at level `ℓ`{.Agda} thus give atoms of resizing, thoug
 
 | External principle | Says | Gives |
 | --- | --- | --- |
-| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} is the Booleans | covered resizing, Ωⁱʳʳ-resizing, and weak excluded middle |
+| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} is the Booleans | covered resizing, Ω♭-resizing, and weak excluded middle |
 | `WLEM ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} is the Booleans | Ω♯-resizing |
 : The external principles at level `ℓ`{.Agda} and the atoms they give
 <!--zh-->
@@ -784,7 +784,7 @@ The external principles at level `ℓ`{.Agda} thus give atoms of resizing, thoug
 
 | 外部原理 | 内容 | 给出 |
 | --- | --- | --- |
-| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} 就是布尔值 | 覆盖命题降级、Ωⁱʳʳ 降级以及弱排中律 |
+| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} 就是布尔值 | 覆盖命题降级、Ω♭ 降级以及弱排中律 |
 | `WLEM ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} 就是布尔值 | Ω♯ 降级 |
 : 等级 `ℓ`{.Agda} 上的外部原理及其给出的原子
 <!--ja-->
@@ -792,7 +792,7 @@ The external principles at level `ℓ`{.Agda} thus give atoms of resizing, thoug
 
 | 外部の原理 | 内容 | 与えるもの |
 | --- | --- | --- |
-| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} がブール値である | 被覆命題リサイズ、Ωⁱʳʳ リサイズ、弱排中律 |
+| `LEM ℓ`{.Agda} | `hProp ℓ`{.Agda} がブール値である | 被覆命題リサイズ、Ω♭ リサイズ、弱排中律 |
 | `WLEM ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} がブール値である | Ω♯ リサイズ |
 : レベル `ℓ`{.Agda} の外部の原理とそれが与える原子
 <!--/-->
@@ -1103,13 +1103,13 @@ Each pointwise atom inside the sheaf makes a map on the chain an equivalence; nu
 <!--en-->
 ## Recap
 
-Internal excluded middle one level up (`LEM♯⁺`{.Agda}) holds under null resizing (Theorem 0, `excluded-middle`{.Agda} in the module `Classical`{.Agda}), with proof by cases on any proposition one level up (`byCases`{.Agda}); conversely it implies null resizing (`LEM♯⁺→NullResizing`{.Agda}, `LEM♯⁺↔NullResizing`{.Agda}). Its weak form (`WLEM♯⁺`{.Agda}) is stable resizing (`StableResizing↔WLEM♯⁺`{.Agda}). Excluded middle and weak excluded middle (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`LEM↔isEquivBit`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}, `LEM→WLEM`{.Agda}), and give atoms at their level (`WLEM→Ω♯Resizing`{.Agda}, `LEM→CoveredResizing`{.Agda}, `LEM→ΩⁱʳʳResizing`{.Agda}). One level up they split into the principle below and the internal principle (`LEM↔LEM×LEM♯⁺`{.Agda}, `WLEM↔WLEM×WLEM♯⁺`{.Agda}). On the chain of truth-value types, null resizing is the collapse of the inclusion of Ω⁺♯ into `Ω♯⁺ ℓ`{.Agda} (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda}). Thus null resizing cannot be found inside the logic of null propositions: it is exactly what makes that logic classical one level up, and the external principles add to it only their own level.
+Internal excluded middle one level up (`LEM♯⁺`{.Agda}) holds under null resizing (Theorem 0, `excluded-middle`{.Agda} in the module `Classical`{.Agda}), with proof by cases on any proposition one level up (`byCases`{.Agda}); conversely it implies null resizing (`LEM♯⁺→NullResizing`{.Agda}, `LEM♯⁺↔NullResizing`{.Agda}). Its weak form (`WLEM♯⁺`{.Agda}) is stable resizing (`StableResizing↔WLEM♯⁺`{.Agda}). Excluded middle and weak excluded middle (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`LEM↔isEquivBit`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}, `LEM→WLEM`{.Agda}), and give atoms at their level (`WLEM→Ω♯Resizing`{.Agda}, `LEM→CoveredResizing`{.Agda}, `LEM→Ω♭Resizing`{.Agda}). One level up they split into the principle below and the internal principle (`LEM↔LEM×LEM♯⁺`{.Agda}, `WLEM↔WLEM×WLEM♯⁺`{.Agda}). On the chain of truth-value types, null resizing is the collapse of the inclusion of Ω⁺♯ into `Ω♯⁺ ℓ`{.Agda} (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda}). Thus null resizing cannot be found inside the logic of null propositions: it is exactly what makes that logic classical one level up, and the external principles add to it only their own level.
 <!--zh-->
 ## 小结
 
-高一级的内部排中律 (`LEM♯⁺`{.Agda}) 在零化命题降级之下成立 (定理 0，即模块 `Classical`{.Agda} 中的 `excluded-middle`{.Agda})，并可对高一级的任意命题分情形证明 (`byCases`{.Agda})；反过来，它蕴涵零化命题降级 (`LEM♯⁺→NullResizing`{.Agda}、`LEM♯⁺↔NullResizing`{.Agda})。它的弱形式 (`WLEM♯⁺`{.Agda}) 就是稳定命题降级 (`StableResizing↔WLEM♯⁺`{.Agda})。排中律与弱排中律 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})，并在它们的等级上给出原子 (`WLEM→Ω♯Resizing`{.Agda}、`LEM→CoveredResizing`{.Agda}、`LEM→ΩⁱʳʳResizing`{.Agda})。在高一级，它们拆成低一级的原理与内部原理 (`LEM↔LEM×LEM♯⁺`{.Agda}、`WLEM↔WLEM×WLEM♯⁺`{.Agda})。在真值类型的链上，零化命题降级就是 Ω⁺♯ 到 `Ω♯⁺ ℓ`{.Agda} 的包含映射的坍缩 (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})。因此，零化命题降级无法在零化命题的逻辑内部找到：它恰好就是使这一逻辑在高一级成为经典逻辑的东西，而外部原理在它之上添加的只是它们自身等级的内容。
+高一级的内部排中律 (`LEM♯⁺`{.Agda}) 在零化命题降级之下成立 (定理 0，即模块 `Classical`{.Agda} 中的 `excluded-middle`{.Agda})，并可对高一级的任意命题分情形证明 (`byCases`{.Agda})；反过来，它蕴涵零化命题降级 (`LEM♯⁺→NullResizing`{.Agda}、`LEM♯⁺↔NullResizing`{.Agda})。它的弱形式 (`WLEM♯⁺`{.Agda}) 就是稳定命题降级 (`StableResizing↔WLEM♯⁺`{.Agda})。排中律与弱排中律 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})，并在它们的等级上给出原子 (`WLEM→Ω♯Resizing`{.Agda}、`LEM→CoveredResizing`{.Agda}、`LEM→Ω♭Resizing`{.Agda})。在高一级，它们拆成低一级的原理与内部原理 (`LEM↔LEM×LEM♯⁺`{.Agda}、`WLEM↔WLEM×WLEM♯⁺`{.Agda})。在真值类型的链上，零化命题降级就是 Ω⁺♯ 到 `Ω♯⁺ ℓ`{.Agda} 的包含映射的坍缩 (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})。因此，零化命题降级无法在零化命题的逻辑内部找到：它恰好就是使这一逻辑在高一级成为经典逻辑的东西，而外部原理在它之上添加的只是它们自身等级的内容。
 <!--ja-->
 ## まとめ
 
-一つ上のレベルの内部排中律 (`LEM♯⁺`{.Agda}) は零化命題リサイズのもとで成り立ち (定理 0、すなわちモジュール `Classical`{.Agda} の `excluded-middle`{.Agda})、一つ上のレベルの任意の命題についての場合分けによる証明を与える (`byCases`{.Agda})。逆にそれは零化命題リサイズを含意する (`LEM♯⁺→NullResizing`{.Agda}、`LEM♯⁺↔NullResizing`{.Agda})。その弱い形 (`WLEM♯⁺`{.Agda}) は安定命題リサイズである (`StableResizing↔WLEM♯⁺`{.Agda})。排中律と弱排中律 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べ (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})、そのレベルで原子を与える (`WLEM→Ω♯Resizing`{.Agda}、`LEM→CoveredResizing`{.Agda}、`LEM→ΩⁱʳʳResizing`{.Agda})。一つ上のレベルでは、それらは一つ下の原理と内部の原理に分かれる (`LEM↔LEM×LEM♯⁺`{.Agda}、`WLEM↔WLEM×WLEM♯⁺`{.Agda})。真理値の型の鎖の上では、零化命題リサイズは Ω⁺♯ から `Ω♯⁺ ℓ`{.Agda} への包含写像の崩壊である (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})。したがって、零化命題リサイズは零化命題の論理の内部では見いだせない。それはちょうど、その論理を一つ上のレベルで古典的にするものであり、外部の原理がそれに加えるのは自分のレベルの内容だけである。
+一つ上のレベルの内部排中律 (`LEM♯⁺`{.Agda}) は零化命題リサイズのもとで成り立ち (定理 0、すなわちモジュール `Classical`{.Agda} の `excluded-middle`{.Agda})、一つ上のレベルの任意の命題についての場合分けによる証明を与える (`byCases`{.Agda})。逆にそれは零化命題リサイズを含意する (`LEM♯⁺→NullResizing`{.Agda}、`LEM♯⁺↔NullResizing`{.Agda})。その弱い形 (`WLEM♯⁺`{.Agda}) は安定命題リサイズである (`StableResizing↔WLEM♯⁺`{.Agda})。排中律と弱排中律 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べ (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})、そのレベルで原子を与える (`WLEM→Ω♯Resizing`{.Agda}、`LEM→CoveredResizing`{.Agda}、`LEM→Ω♭Resizing`{.Agda})。一つ上のレベルでは、それらは一つ下の原理と内部の原理に分かれる (`LEM↔LEM×LEM♯⁺`{.Agda}、`WLEM↔WLEM×WLEM♯⁺`{.Agda})。真理値の型の鎖の上では、零化命題リサイズは Ω⁺♯ から `Ω♯⁺ ℓ`{.Agda} への包含写像の崩壊である (`isEquivΩ⁺♯→Ω♯⁺↔NullResizing`{.Agda})。したがって、零化命題リサイズは零化命題の論理の内部では見いだせない。それはちょうど、その論理を一つ上のレベルで古典的にするものであり、外部の原理がそれに加えるのは自分のレベルの内容だけである。
 <!--/-->

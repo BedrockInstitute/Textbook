@@ -367,9 +367,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "When small copies exist: the atoms null, stable and Ω♯ resizing and their characterizations, small codes, the inner part and outer part of a proposition, the atoms covered and Ωⁱʳʳ resizing, the map of the atoms, and the book's assumption",
-        "zh": "小副本何时存在：零化命题降级、稳定命题降级与 Ω♯ 降级这些原子及其刻画、小编码、命题的层内部分与层外部分、覆盖命题降级与 Ωⁱʳʳ 降级这两个原子、原子全图，以及本书的假设",
-        "ja": "小さな複製はいつ存在するか。零化命題、安定命題、Ω♯ のリサイズという原子とその特徴づけ、小さな符号、命題の層内部分と層外部分、被覆命題と Ωⁱʳʳ のリサイズという原子、原子の全体図、本書の仮定"
+        "en": "When small copies exist: the atoms null, stable and Ω♯ resizing and their characterizations, small codes, the inner part and outer part of a proposition, the atoms covered and Ω♭ resizing, the map of the atoms, and the book's assumption",
+        "zh": "小副本何时存在：零化命题降级、稳定命题降级与 Ω♯ 降级这些原子及其刻画、小编码、命题的层内部分与层外部分、覆盖命题降级与 Ω♭ 降级这两个原子、原子全图，以及本书的假设",
+        "ja": "小さな複製はいつ存在するか。零化命題、安定命題、Ω♯ のリサイズという原子とその特徴づけ、小さな符号、命題の層内部分と層外部分、被覆命題と Ω♭ のリサイズという原子、原子の全体図、本書の仮定"
       },
       "human_reviewed": false
     },

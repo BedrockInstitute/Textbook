@@ -219,7 +219,7 @@ hypothesis of a lemma in the chapters allowed by the assumption gate.
 Account for every use of an assumption (owner decision, 2026-10-08):
 
 1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
-2. **Atomic assumptions** (owner decision, 2026-10-10). Only irreducible principles are concepts with Agda definitions: `NullResizing`, `StableResizing`, `Ω♯Resizing`, `CoveredResizing` and `ΩⁱʳʳResizing`, all in `Base.Resizing`. The book assumes two of them, null resizing and Ω♯-resizing, as separate parameters. Composite principles (propositional resizing, Ω-resizing, Ω⁺-resizing, Ω♯⁺-resizing and the like) are not defined; their equivalence with conjunctions of atoms is stated in prose only.
+2. **Atomic assumptions** (owner decision, 2026-10-10). Only irreducible principles are concepts with Agda definitions: `NullResizing`, `StableResizing`, `Ω♯Resizing`, `CoveredResizing` and `Ω♭Resizing`, all in `Base.Resizing`. The book assumes two of them, null resizing and Ω♯-resizing, as separate parameters. Composite principles (propositional resizing, Ω-resizing, Ω⁺-resizing, Ω♯⁺-resizing and the like) are not defined; their equivalence with conjunctions of atoms is stated in prose only.
 3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
    - none;
    - Ω♯-resizing;

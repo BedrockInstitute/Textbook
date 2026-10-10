@@ -56,21 +56,21 @@ The preceding chapter measured this connection as size (`hasSize`{.Agda}, `isEss
 - Does every truth value of `Ω♯⁺ ℓ`{.Agda} have an equivalent copy among the small truth values `Ω♯ ℓ`{.Agda}?
 - Is there a type at level `ℓ`{.Agda} equivalent to the small truth values `Ω♯ ℓ`{.Agda}?
 
-We state the resizing principles as atoms, principles that do not split into weaker ones. [Null resizing]{.term-ref #null-resizing} answers the first question and [Ω♯-resizing]{.term-ref #omega-not-not-resizing} the second; [stable resizing]{.term-ref #stable-resizing} weakens the first. We characterize the pointwise atoms by maps between types of truth values. Splitting an arbitrary proposition into a part inside the sheaf and a part outside it then shows what the atoms inside the sheaf cannot see, and two further atoms, [covered resizing]{.term-ref #covered-resizing} and [Ωⁱʳʳ-resizing]{.term-ref #omega-irr-resizing}, concern exactly that. All five atoms are arranged in one map, and the book's assumption is the pair that answers the two questions.
+We state the resizing principles as atoms, principles that do not split into weaker ones. [Null resizing]{.term-ref #null-resizing} answers the first question and [Ω♯-resizing]{.term-ref #omega-not-not-resizing} the second; [stable resizing]{.term-ref #stable-resizing} weakens the first. We characterize the pointwise atoms by maps between types of truth values. Splitting an arbitrary proposition into a part inside the sheaf and a part outside it then shows what the atoms inside the sheaf cannot see, and two further atoms, [covered resizing]{.term-ref #covered-resizing} and [Ω♭-resizing]{.term-ref #omega-flat-resizing}, concern exactly that. All five atoms are arranged in one map, and the book's assumption is the pair that answers the two questions.
 <!--zh-->
 上一章把这种联系度量为尺寸 (`hasSize`{.Agda}、`isEssSmall`{.Agda})，并说明有小副本的命题可以免费判定。本章的问题是：小副本何时存在？集合论的真值 `Ω♯⁺ ℓ`{.Agda} 比它们的检验高一个等级，关于它们还剩下两个问题：
 
 - `Ω♯⁺ ℓ`{.Agda} 的每个真值是否都在小真值 `Ω♯ ℓ`{.Agda} 中有等价的副本？
 - 是否有等级 `ℓ`{.Agda} 上的类型与小真值 `Ω♯ ℓ`{.Agda} 等价？
 
-我们把降级原理陈述为原子，即不能再拆成更弱原理的原理。[零化命题降级]{.term-ref #null-resizing}回答第一个问题，[Ω♯ 降级]{.term-ref #omega-not-not-resizing}回答第二个问题；[稳定命题降级]{.term-ref #stable-resizing}是前者的减弱。我们用真值类型之间的映射刻画逐点的原子。随后把任意命题拆成层内部分与层外部分，由此看出层内的原子看不见什么；另外两个原子，即[覆盖命题降级]{.term-ref #covered-resizing}与 [Ωⁱʳʳ 降级]{.term-ref #omega-irr-resizing}，恰好涉及这一部分。五个原子排进同一张全图，本书的假设就是回答这两个问题的那一对原子。
+我们把降级原理陈述为原子，即不能再拆成更弱原理的原理。[零化命题降级]{.term-ref #null-resizing}回答第一个问题，[Ω♯ 降级]{.term-ref #omega-not-not-resizing}回答第二个问题；[稳定命题降级]{.term-ref #stable-resizing}是前者的减弱。我们用真值类型之间的映射刻画逐点的原子。随后把任意命题拆成层内部分与层外部分，由此看出层内的原子看不见什么；另外两个原子，即[覆盖命题降级]{.term-ref #covered-resizing}与 [Ω♭ 降级]{.term-ref #omega-flat-resizing}，恰好涉及这一部分。五个原子排进同一张全图，本书的假设就是回答这两个问题的那一对原子。
 <!--ja-->
 前章はこの結び付きを大きさとして測り (`hasSize`{.Agda}、`isEssSmall`{.Agda})、小さな複製をもつ命題が無償で判定されることを示した。本章の問いは、小さな複製がいつ存在するかである。集合論の真理値 `Ω♯⁺ ℓ`{.Agda} はその検査より一つ上のレベルにあり、それについて二つの問いが残る。
 
 - `Ω♯⁺ ℓ`{.Agda} の各真理値は、小さな真理値 `Ω♯ ℓ`{.Agda} の中に同値な複製をもつか。
 - 小さな真理値 `Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型はあるか。
 
-リサイズの原理を原子、すなわちより弱い原理に分かれない原理として述べる。[零化命題リサイズ]{.term-ref #null-resizing}が第一の問いに、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}が第二の問いに答え、[安定命題リサイズ]{.term-ref #stable-resizing}は前者を弱めたものである。各点の原子を真理値の型の間の写像によって特徴づける。続いて任意の命題を層内部分と層外部分に分け、層の内側の原子から何が見えないかを示す。残る二つの原子、[被覆命題リサイズ]{.term-ref #covered-resizing}と [Ωⁱʳʳ リサイズ]{.term-ref #omega-irr-resizing}は、ちょうどその部分にかかわる。五つの原子を一つの全体図に配置し、本書の仮定は二つの問いに答える一対の原子である。
+リサイズの原理を原子、すなわちより弱い原理に分かれない原理として述べる。[零化命題リサイズ]{.term-ref #null-resizing}が第一の問いに、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}が第二の問いに答え、[安定命題リサイズ]{.term-ref #stable-resizing}は前者を弱めたものである。各点の原子を真理値の型の間の写像によって特徴づける。続いて任意の命題を層内部分と層外部分に分け、層の内側の原子から何が見えないかを示す。残る二つの原子、[被覆命題リサイズ]{.term-ref #covered-resizing}と [Ω♭ リサイズ]{.term-ref #omega-flat-resizing}は、ちょうどその部分にかかわる。五つの原子を一つの全体図に配置し、本書の仮定は二つの問いに答える一対の原子である。
 <!--/-->
 
 
@@ -766,20 +766,20 @@ irrefutableOuter A k = k λ nna → ⊥₀-rec (nna λ a → k λ _ → a)
 <!--en-->
 The inner part carries everything that the logic of null propositions can see. The outer part is invisible to that logic: a null goal that follows from an irrefutable proposition holds outright. The two kinds meet only at truth, since a proposition that is both null and irrefutable is simply true. Collected over one level, the outer parts form a type.
 
-**Definition** (`Ωⁱʳʳ`{.Agda}) The irrefutable propositions at level `ℓ`{.Agda} form the type `Ωⁱʳʳ ℓ`{.Agda}, which pairs a proposition with a proof that it is irrefutable. The superscript abbreviates *irrefutable*.
+**Definition** (`Ω♭`{.Agda}) The irrefutable propositions at level `ℓ`{.Agda} form the type `Ω♭ ℓ`{.Agda}, which pairs a proposition with a proof that it is irrefutable. They are the propositions whose inner part holds, so the outer parts take their values here. The flat sign pairs with the sharp sign of the sheaf: `Ω♯ ℓ`{.Agda} collects what the sheaf can see, and `Ω♭ ℓ`{.Agda} collects what it cannot tell from truth. This ♭ is not the flat modality of cohesive type theory.
 <!--zh-->
 层内部分承载了零化命题的逻辑所能看见的一切。层外部分对这一逻辑是不可见的：从不可反驳命题推出的零化目标直接成立。两类命题只在真处相遇，因为既零化又不可反驳的命题就是真的。在一个等级上把层外部分收集起来，就得到一个类型。
 
-**定义** (`Ωⁱʳʳ`{.Agda}) 等级 `ℓ`{.Agda} 上的不可反驳命题构成类型 `Ωⁱʳʳ ℓ`{.Agda}，它把一个命题与「它不可反驳」的证明配成一对。上标是 *irrefutable* (不可反驳) 的缩写。
+**定义** (`Ω♭`{.Agda}) 等级 `ℓ`{.Agda} 上的不可反驳命题构成类型 `Ω♭ ℓ`{.Agda}，它把一个命题与「它不可反驳」的证明配成一对。它们恰好是层内部分成立的命题，层外部分就取值于此。降号 ♭ 与层的升号 ♯ 成对：`Ω♯ ℓ`{.Agda} 收集层能看见的真值，`Ω♭ ℓ`{.Agda} 收集层无法与真区分的命题。这里的 ♭ 不是内聚类型论中的 flat 模态。
 <!--ja-->
 層内部分は、零化命題の論理から見えるものをすべて担う。層外部分はその論理からは見えない。反論不能な命題から導かれる零化命題のゴールは、そのまま成り立つからである。二種類の命題は真においてのみ出会う。零化的で反論不能な命題は単に真だからである。一つのレベルで層外部分を集めると、一つの型が得られる。
 
-**定義** (`Ωⁱʳʳ`{.Agda}) レベル `ℓ`{.Agda} の反論不能な命題は型 `Ωⁱʳʳ ℓ`{.Agda} をなす。これは命題と、それが反論不能であることの証明を対にする。上付きは *irrefutable* (反論不能) の略である。
+**定義** (`Ω♭`{.Agda}) レベル `ℓ`{.Agda} の反論不能な命題は型 `Ω♭ ℓ`{.Agda} をなす。これは命題と、それが反論不能であることの証明を対にする。これらはちょうど層内部分が成り立つ命題であり、層外部分はここに値をとる。フラット ♭ は層のシャープ ♯ と対をなす。`Ω♯ ℓ`{.Agda} は層から見える真理値を集め、`Ω♭ ℓ`{.Agda} は層が真と区別できない命題を集める。この ♭ は凝集型理論の flat モダリティではない。
 <!--/-->
 
 ```agda
-Ωⁱʳʳ : (ℓ : Level) → Type (ℓ-suc ℓ)
-Ωⁱʳʳ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q
+Ω♭ : (ℓ : Level) → Type (ℓ-suc ℓ)
+Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q
 ```
 
 <!--en-->
@@ -862,7 +862,7 @@ In the other round trip, the pair `(R , Q , p)`{.Agda} is reached from `(innerPa
 <!--/-->
 
 ```agda
-  fibre≃ : (R : Ω♯ ℓ) → Fibre R ≃ (⟨ R ⟩♯ → Ωⁱʳʳ ℓ)
+  fibre≃ : (R : Ω♯ ℓ) → Fibre R ≃ (⟨ R ⟩♯ → Ω♭ ℓ)
 ```
 
 <!--en-->
@@ -876,7 +876,7 @@ In the other round trip, the pair `(R , Q , p)`{.Agda} is reached from `(innerPa
 ```agda
   fibre≃ R = isoToEquiv (iso to from to-from from-to)
     where
-    to : Fibre R → ⟨ R ⟩♯ → Ωⁱʳʳ ℓ
+    to : Fibre R → ⟨ R ⟩♯ → Ω♭ ℓ
     to (Q , p) r = Q , subst ⟨_⟩♯ (sym p) r
 ```
 
@@ -889,7 +889,7 @@ Conversely, a family `f`{.Agda} of irrefutable propositions gathers into one pro
 <!--/-->
 
 ```agda
-    gather : (⟨ R ⟩♯ → Ωⁱʳʳ ℓ) → hProp ℓ
+    gather : (⟨ R ⟩♯ → Ω♭ ℓ) → hProp ℓ
     gather f = (Σ[ r ∶ ⟨ R ⟩♯ ] ⟨ f r .fst ⟩) , isPropΣ ⟨ R .fst ⟩isProp (λ r → ⟨ f r .fst ⟩isProp)
 ```
 
@@ -902,7 +902,7 @@ The inner part of `gather f`{.Agda} is `R`{.Agda}, so it lies in the fibre of `R
 <!--/-->
 
 ```agda
-    from : (⟨ R ⟩♯ → Ωⁱʳʳ ℓ) → Fibre R
+    from : (⟨ R ⟩♯ → Ω♭ ℓ) → Fibre R
     from f = gather f , Ω♯≡ (λ nn → R .snd (R .fst) (λ nr → nn λ s → nr (s .fst)) (λ r → r))
                             (λ r k → f r .snd λ x → k (r , x))
 ```
@@ -916,7 +916,7 @@ Both round trips compare propositions, which are equal once they imply each othe
 <!--/-->
 
 ```agda
-    to-from : (f : ⟨ R ⟩♯ → Ωⁱʳʳ ℓ) → to (from f) ≡ f
+    to-from : (f : ⟨ R ⟩♯ → Ω♭ ℓ) → to (from f) ≡ f
     to-from f = funExt λ r → Σ≡Prop (λ _ → isPropΠ λ _ → isProp⊥)
       (⇔toPath (λ s → subst (λ r' → ⟨ f r' .fst ⟩) (⟨ R .fst ⟩isProp (s .fst) r) (s .snd)) (λ x → r , x))
 ```
@@ -939,28 +939,28 @@ Going from the fibre to a family and back, the gathered proposition pairs a proo
 </details>
 
 <!--en-->
-**Theorem** (`hProp≃ΣΩⁱʳʳ`{.Agda}) The universe `hProp ℓ`{.Agda} is equivalent to the type of pairs of a small truth value `R`{.Agda} and a family of irrefutable propositions over `⟨ R ⟩♯`{.Agda}. The equivalence is `byFibres`{.Agda} followed by `fibre≃`{.Agda} in each fibre, assembled by `Σ-cong-equiv-snd`{.Agda}.
+**Theorem** (`hProp≃ΣΩ♭`{.Agda}) The universe `hProp ℓ`{.Agda} is equivalent to the type of pairs of a small truth value `R`{.Agda} and a family of irrefutable propositions over `⟨ R ⟩♯`{.Agda}. The equivalence is `byFibres`{.Agda} followed by `fibre≃`{.Agda} in each fibre, assembled by `Σ-cong-equiv-snd`{.Agda}.
 <!--zh-->
-**定理** (`hProp≃ΣΩⁱʳʳ`{.Agda}) 命题宇宙 `hProp ℓ`{.Agda} 等价于由一个小真值 `R`{.Agda} 与 `⟨ R ⟩♯`{.Agda} 上的一族不可反驳命题所成的序对的类型。这个等价是 `byFibres`{.Agda} 后接每个纤维上的 `fibre≃`{.Agda}，由 `Σ-cong-equiv-snd`{.Agda} 组装起来。
+**定理** (`hProp≃ΣΩ♭`{.Agda}) 命题宇宙 `hProp ℓ`{.Agda} 等价于由一个小真值 `R`{.Agda} 与 `⟨ R ⟩♯`{.Agda} 上的一族不可反驳命题所成的序对的类型。这个等价是 `byFibres`{.Agda} 后接每个纤维上的 `fibre≃`{.Agda}，由 `Σ-cong-equiv-snd`{.Agda} 组装起来。
 <!--ja-->
-**定理** (`hProp≃ΣΩⁱʳʳ`{.Agda}) 命題宇宙 `hProp ℓ`{.Agda} は、小さな真理値 `R`{.Agda} と `⟨ R ⟩♯`{.Agda} 上の反論不能な命題の族との対の型と同値である。この同値は、`byFibres`{.Agda} の後に各ファイバーでの `fibre≃`{.Agda} を続けたものであり、`Σ-cong-equiv-snd`{.Agda} がそれらを組み立てる。
+**定理** (`hProp≃ΣΩ♭`{.Agda}) 命題宇宙 `hProp ℓ`{.Agda} は、小さな真理値 `R`{.Agda} と `⟨ R ⟩♯`{.Agda} 上の反論不能な命題の族との対の型と同値である。この同値は、`byFibres`{.Agda} の後に各ファイバーでの `fibre≃`{.Agda} を続けたものであり、`Σ-cong-equiv-snd`{.Agda} がそれらを組み立てる。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Equiv using ( compEquiv )
 open import Cubical.Data.Sigma using ( Σ-cong-equiv-snd )
 
-hProp≃ΣΩⁱʳʳ : ∀ {ℓ} → hProp ℓ ≃ (Σ[ R ∶ Ω♯ ℓ ] (⟨ R ⟩♯ → Ωⁱʳʳ ℓ))
-hProp≃ΣΩⁱʳʳ = compEquiv byFibres (Σ-cong-equiv-snd fibre≃)
+hProp≃ΣΩ♭ : ∀ {ℓ} → hProp ℓ ≃ (Σ[ R ∶ Ω♯ ℓ ] (⟨ R ⟩♯ → Ω♭ ℓ))
+hProp≃ΣΩ♭ = compEquiv byFibres (Σ-cong-equiv-snd fibre≃)
   where open Decomposition
 ```
 
 <!--en-->
-Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of irrefutable propositions in $\Omega^{\mathrm{irr}}\,\ell$ over the proofs of $R$.
+Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of irrefutable propositions in $\Omega^{\flat}\,\ell$ over the proofs of $R$.
 <!--zh-->
-两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega^{\mathrm{irr}}\,\ell$ 的不可反驳命题族组装而成。
+两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega^{\flat}\,\ell$ 的不可反驳命题族组装而成。
 <!--ja-->
-どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega^{\mathrm{irr}}\,\ell$ に値をとる反論不能な命題の族とから組み立てられる。
+どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega^{\flat}\,\ell$ に値をとる反論不能な命題の族とから組み立てられる。
 <!--/-->
 
 <figure class="book-diagram type-comparison" id="fig-inner-outer-parts" aria-describedby="fig-inner-outer-parts-caption">
@@ -1006,7 +1006,7 @@ Neither decomposition uses an assumption. In the figure, the left panel shows on
 <span class="path-label" style="left:50%;top:38%">$\simeq$</span>
 <span class="path-label" style="left:50%;top:53%">$\Sigma$</span>
 <span class="path-label" style="left:23.4%;top:84.2%">$R : \Omega^{\sharp}\,\ell$</span>
-<span class="path-label" style="left:73.4%;top:84.2%">$\langle R\rangle^{\sharp} \to \Omega^{\mathrm{irr}}\,\ell$</span>
+<span class="path-label" style="left:73.4%;top:84.2%">$\langle R\rangle^{\sharp} \to \Omega^{\flat}\,\ell$</span>
 </div>
 </div>
 </div>
@@ -1060,16 +1060,16 @@ coveredNull→hasSize P nP t = decided-small P nP (map♯ inl t)
 ```
 
 <!--en-->
-**Definition** (`ΩⁱʳʳResizing`{.Agda}) [Ωⁱʳʳ-resizing]{.term-intro #omega-irr-resizing} at level `ℓ`{.Agda} says that the irrefutable propositions `Ωⁱʳʳ ℓ`{.Agda} form an essentially small type.
+**Definition** (`Ω♭Resizing`{.Agda}) [Ω♭-resizing]{.term-intro #omega-flat-resizing} at level `ℓ`{.Agda} says that the irrefutable propositions `Ω♭ ℓ`{.Agda} form an essentially small type.
 <!--zh-->
-**定义** (`ΩⁱʳʳResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的 [Ωⁱʳʳ 降级]{.term-intro #omega-irr-resizing}是说：不可反驳命题 `Ωⁱʳʳ ℓ`{.Agda} 构成本质上小的类型。
+**定义** (`Ω♭Resizing`{.Agda}) 等级 `ℓ`{.Agda} 上的 [Ω♭ 降级]{.term-intro #omega-flat-resizing}是说：不可反驳命题 `Ω♭ ℓ`{.Agda} 构成本质上小的类型。
 <!--ja-->
-**定義** (`ΩⁱʳʳResizing`{.Agda}) レベル `ℓ`{.Agda} の [Ωⁱʳʳ リサイズ]{.term-intro #omega-irr-resizing}とは、反論不能な命題 `Ωⁱʳʳ ℓ`{.Agda} が本質的に小さな型をなすことである。
+**定義** (`Ω♭Resizing`{.Agda}) レベル `ℓ`{.Agda} の [Ω♭ リサイズ]{.term-intro #omega-flat-resizing}とは、反論不能な命題 `Ω♭ ℓ`{.Agda} が本質的に小さな型をなすことである。
 <!--/-->
 
 ```agda
-ΩⁱʳʳResizing : (ℓ : Level) → Type (ℓ-suc ℓ)
-ΩⁱʳʳResizing ℓ = isEssSmall (Ωⁱʳʳ ℓ)
+Ω♭Resizing : (ℓ : Level) → Type (ℓ-suc ℓ)
+Ω♭Resizing ℓ = isEssSmall (Ω♭ ℓ)
 ```
 
 
@@ -1084,7 +1084,7 @@ The five atoms fall into a two-by-two arrangement. A pointwise atom gives copies
 | `StableResizing ℓ`{.Agda} | stable propositions one level up have copies at level `ℓ`{.Agda} | pointwise, weaker | inside the sheaf |
 | `Ω♯Resizing ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} is essentially small | size | inside the sheaf |
 | `CoveredResizing ℓ`{.Agda} | covered propositions one level up have copies at level `ℓ`{.Agda} | pointwise | outside the sheaf |
-| `ΩⁱʳʳResizing ℓ`{.Agda} | `Ωⁱʳʳ ℓ`{.Agda} is essentially small | size | outside the sheaf |
+| `Ω♭Resizing ℓ`{.Agda} | `Ω♭ ℓ`{.Agda} is essentially small | size | outside the sheaf |
 : The five atoms of resizing at level `ℓ`{.Agda}
 
 In the figure, the columns separate the atoms inside the sheaf from those outside it, and the rows separate the pointwise atoms from the size atoms. The arrow from $\operatorname{NullResizing}$ to $\operatorname{StableResizing}$ is the function `NullResizing→StableResizing`{.Agda}; no other atom implies another.
@@ -1099,7 +1099,7 @@ In the figure, the columns separate the atoms inside the sheaf from those outsid
 | `StableResizing ℓ`{.Agda} | 高一级的稳定命题在等级 `ℓ`{.Agda} 有副本 | 逐点，较弱 | 层内 |
 | `Ω♯Resizing ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} 本质上是小的 | 大小 | 层内 |
 | `CoveredResizing ℓ`{.Agda} | 高一级的被覆盖命题在等级 `ℓ`{.Agda} 有副本 | 逐点 | 层外 |
-| `ΩⁱʳʳResizing ℓ`{.Agda} | `Ωⁱʳʳ ℓ`{.Agda} 本质上是小的 | 大小 | 层外 |
+| `Ω♭Resizing ℓ`{.Agda} | `Ω♭ ℓ`{.Agda} 本质上是小的 | 大小 | 层外 |
 : 等级 `ℓ`{.Agda} 上的五个降级原子
 
 图中的两列把层内的原子与层外的原子分开，两行把逐点的原子与大小的原子分开。从 $\operatorname{NullResizing}$ 到 $\operatorname{StableResizing}$ 的箭头就是函数 `NullResizing→StableResizing`{.Agda}；其余原子互不蕴涵。
@@ -1114,7 +1114,7 @@ In the figure, the columns separate the atoms inside the sheaf from those outsid
 | `StableResizing ℓ`{.Agda} | 一つ上のレベルの安定な命題がレベル `ℓ`{.Agda} に複製をもつ | 各点、より弱い | 層の内側 |
 | `Ω♯Resizing ℓ`{.Agda} | `Ω♯ ℓ`{.Agda} が本質的に小さい | 大きさ | 層の内側 |
 | `CoveredResizing ℓ`{.Agda} | 一つ上のレベルの被覆された命題がレベル `ℓ`{.Agda} に複製をもつ | 各点 | 層の外側 |
-| `ΩⁱʳʳResizing ℓ`{.Agda} | `Ωⁱʳʳ ℓ`{.Agda} が本質的に小さい | 大きさ | 層の外側 |
+| `Ω♭Resizing ℓ`{.Agda} | `Ω♭ ℓ`{.Agda} が本質的に小さい | 大きさ | 層の外側 |
 : レベル `ℓ`{.Agda} の五つのリサイズの原子
 
 図中の二つの列は層の内側の原子と外側の原子を分け、二つの行は各点の原子と大きさの原子を分ける。$\operatorname{NullResizing}$ から $\operatorname{StableResizing}$ への矢印は関数 `NullResizing→StableResizing`{.Agda} であり、それ以外の原子は互いを含意しない。
@@ -1153,7 +1153,7 @@ In the figure, the columns separate the atoms inside the sheaf from those outsid
 <span class="path-label" style="left:42.3%;top:55.8%">$\operatorname{StableResizing}$</span>
 <span class="path-label" style="left:81.7%;top:39.4%">$\operatorname{CoveredResizing}$</span>
 <span class="path-label" style="left:42.3%;top:81.8%">$\Omega^{\sharp}\operatorname{Resizing}$</span>
-<span class="path-label" style="left:81.7%;top:81.8%">$\Omega^{\mathrm{irr}}\operatorname{Resizing}$</span>
+<span class="path-label" style="left:81.7%;top:81.8%">$\Omega^{\flat}\operatorname{Resizing}$</span>
 </div>
 </div>
 <figcaption id="fig-resizing-atoms-caption">
@@ -1168,12 +1168,12 @@ The atoms of resizing: pointwise or size, inside or outside the sheaf; the book 
 </figure>
 
 <!--en-->
-Conjunctions of atoms recover the principles studied in the literature, and the principles of earlier versions of this book; the book states them only as such conjunctions and does not use them. [Propositional resizing]{.term-intro #propositional-resizing}, which gives every proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}, is equivalent to null resizing together with covered resizing. [Ω-resizing]{.term-intro #omega-resizing}, the smallness of `hProp ℓ`{.Agda}, is equivalent to Ω♯-resizing together with Ωⁱʳʳ-resizing. The smallness of `hProp (ℓ-suc ℓ)`{.Agda}, which de Jong and Escardó call Ω-resizing and this book writes [Ω⁺-resizing]{.term-intro #proposition-universe-resizing}, is equivalent to all four cells together. Inside the sheaf, [Ω♯⁺-resizing]{.term-intro #sheaf-omega-resizing}, the smallness of `Ω♯⁺ ℓ`{.Agda}, is null resizing together with Ω♯-resizing, and [Ω⁺♯-resizing]{.term-intro #omega-plus-sharp-resizing}, the smallness of the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} one level up, is stable resizing together with Ω♯-resizing.
+Conjunctions of atoms recover the principles studied in the literature, and the principles of earlier versions of this book; the book states them only as such conjunctions and does not use them. [Propositional resizing]{.term-intro #propositional-resizing}, which gives every proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}, is equivalent to null resizing together with covered resizing. [Ω-resizing]{.term-intro #omega-resizing}, the smallness of `hProp ℓ`{.Agda}, is equivalent to Ω♯-resizing together with Ω♭-resizing. The smallness of `hProp (ℓ-suc ℓ)`{.Agda}, which de Jong and Escardó call Ω-resizing and this book writes [Ω⁺-resizing]{.term-intro #proposition-universe-resizing}, is equivalent to all four cells together. Inside the sheaf, [Ω♯⁺-resizing]{.term-intro #sheaf-omega-resizing}, the smallness of `Ω♯⁺ ℓ`{.Agda}, is null resizing together with Ω♯-resizing, and [Ω⁺♯-resizing]{.term-intro #omega-plus-sharp-resizing}, the smallness of the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} one level up, is stable resizing together with Ω♯-resizing.
 
 | Principle | Smallness of | Atoms |
 | --- | --- | --- |
 | propositional resizing | each proposition one level up | null resizing, covered resizing |
-| Ω-resizing | `hProp ℓ`{.Agda} | Ω♯-resizing, Ωⁱʳʳ-resizing |
+| Ω-resizing | `hProp ℓ`{.Agda} | Ω♯-resizing, Ω♭-resizing |
 | Ω⁺-resizing | `hProp (ℓ-suc ℓ)`{.Agda} | all four cells |
 | Ω♯⁺-resizing | `Ω♯⁺ ℓ`{.Agda} | null resizing, Ω♯-resizing |
 | Ω⁺♯-resizing | `Ω♯ (ℓ-suc ℓ)`{.Agda} | stable resizing, Ω♯-resizing |
@@ -1181,12 +1181,12 @@ Conjunctions of atoms recover the principles studied in the literature, and the 
 
 These results follow de Jong and Escardó, [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023), whose Ω-resizing is the third row of the table.
 <!--zh-->
-原子的合取给出文献中研究的原理，以及本书早先版本中的原理；本书只把它们陈述为这样的合取，并不使用它们。[命题降级]{.term-intro #propositional-resizing}为等级 `ℓ-suc ℓ`{.Agda} 上的每个命题提供等级 `ℓ`{.Agda} 上的副本，它等价于零化命题降级与覆盖命题降级之合取。[Ω 降级]{.term-intro #omega-resizing}说 `hProp ℓ`{.Agda} 是小的，它等价于 Ω♯ 降级与 Ωⁱʳʳ 降级之合取。`hProp (ℓ-suc ℓ)`{.Agda} 是小的，这被 de Jong 与 Escardó 称为 Ω-resizing，本书记作 [Ω⁺ 降级]{.term-intro #proposition-universe-resizing}，它等价于全部四格之合取。在层内，[Ω♯⁺ 降级]{.term-intro #sheaf-omega-resizing}说 `Ω♯⁺ ℓ`{.Agda} 是小的，它就是零化命题降级与 Ω♯ 降级之合取；[Ω⁺♯ 降级]{.term-intro #omega-plus-sharp-resizing}说高一级的稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 是小的，它就是稳定命题降级与 Ω♯ 降级之合取。
+原子的合取给出文献中研究的原理，以及本书早先版本中的原理；本书只把它们陈述为这样的合取，并不使用它们。[命题降级]{.term-intro #propositional-resizing}为等级 `ℓ-suc ℓ`{.Agda} 上的每个命题提供等级 `ℓ`{.Agda} 上的副本，它等价于零化命题降级与覆盖命题降级之合取。[Ω 降级]{.term-intro #omega-resizing}说 `hProp ℓ`{.Agda} 是小的，它等价于 Ω♯ 降级与 Ω♭ 降级之合取。`hProp (ℓ-suc ℓ)`{.Agda} 是小的，这被 de Jong 与 Escardó 称为 Ω-resizing，本书记作 [Ω⁺ 降级]{.term-intro #proposition-universe-resizing}，它等价于全部四格之合取。在层内，[Ω♯⁺ 降级]{.term-intro #sheaf-omega-resizing}说 `Ω♯⁺ ℓ`{.Agda} 是小的，它就是零化命题降级与 Ω♯ 降级之合取；[Ω⁺♯ 降级]{.term-intro #omega-plus-sharp-resizing}说高一级的稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 是小的，它就是稳定命题降级与 Ω♯ 降级之合取。
 
 | 原理 | 何者是小的 | 原子 |
 | --- | --- | --- |
 | 命题降级 | 高一级的每个命题 | 零化命题降级、覆盖命题降级 |
-| Ω 降级 | `hProp ℓ`{.Agda} | Ω♯ 降级、Ωⁱʳʳ 降级 |
+| Ω 降级 | `hProp ℓ`{.Agda} | Ω♯ 降级、Ω♭ 降级 |
 | Ω⁺ 降级 | `hProp (ℓ-suc ℓ)`{.Agda} | 全部四格 |
 | Ω♯⁺ 降级 | `Ω♯⁺ ℓ`{.Agda} | 零化命题降级、Ω♯ 降级 |
 | Ω⁺♯ 降级 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | 稳定命题降级、Ω♯ 降级 |
@@ -1194,12 +1194,12 @@ These results follow de Jong and Escardó, [*On Small Types in Univalent Foundat
 
 这些结果与 de Jong 和 Escardó 的 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 一致，其中的 Ω-resizing 就是表中的第三行。
 <!--ja-->
-原子の連言は、文献で研究される原理と、本書の以前の版の原理を与える。本書はそれらをそのような連言としてのみ述べ、使いはしない。[命題リサイズ]{.term-intro #propositional-resizing}は、レベル `ℓ-suc ℓ`{.Agda} のすべての命題にレベル `ℓ`{.Agda} の複製を与えるものであり、零化命題リサイズと被覆命題リサイズを合わせたものと同値である。[Ω リサイズ]{.term-intro #omega-resizing}は `hProp ℓ`{.Agda} が小さいことであり、Ω♯ リサイズと Ωⁱʳʳ リサイズを合わせたものと同値である。`hProp (ℓ-suc ℓ)`{.Agda} が小さいことを de Jong と Escardó は Ω-resizing と呼び、本書は [Ω⁺ リサイズ]{.term-intro #proposition-universe-resizing}と書く。これは四つの枠すべてを合わせたものと同値である。層の内側では、`Ω♯⁺ ℓ`{.Agda} が小さいという [Ω♯⁺ リサイズ]{.term-intro #sheaf-omega-resizing}は零化命題リサイズと Ω♯ リサイズを合わせたものであり、一つ上のレベルの安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} が小さいという [Ω⁺♯ リサイズ]{.term-intro #omega-plus-sharp-resizing}は安定命題リサイズと Ω♯ リサイズを合わせたものである。
+原子の連言は、文献で研究される原理と、本書の以前の版の原理を与える。本書はそれらをそのような連言としてのみ述べ、使いはしない。[命題リサイズ]{.term-intro #propositional-resizing}は、レベル `ℓ-suc ℓ`{.Agda} のすべての命題にレベル `ℓ`{.Agda} の複製を与えるものであり、零化命題リサイズと被覆命題リサイズを合わせたものと同値である。[Ω リサイズ]{.term-intro #omega-resizing}は `hProp ℓ`{.Agda} が小さいことであり、Ω♯ リサイズと Ω♭ リサイズを合わせたものと同値である。`hProp (ℓ-suc ℓ)`{.Agda} が小さいことを de Jong と Escardó は Ω-resizing と呼び、本書は [Ω⁺ リサイズ]{.term-intro #proposition-universe-resizing}と書く。これは四つの枠すべてを合わせたものと同値である。層の内側では、`Ω♯⁺ ℓ`{.Agda} が小さいという [Ω♯⁺ リサイズ]{.term-intro #sheaf-omega-resizing}は零化命題リサイズと Ω♯ リサイズを合わせたものであり、一つ上のレベルの安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} が小さいという [Ω⁺♯ リサイズ]{.term-intro #omega-plus-sharp-resizing}は安定命題リサイズと Ω♯ リサイズを合わせたものである。
 
 | 原理 | 小さいもの | 原子 |
 | --- | --- | --- |
 | 命題リサイズ | 一つ上のレベルの各命題 | 零化命題リサイズ、被覆命題リサイズ |
-| Ω リサイズ | `hProp ℓ`{.Agda} | Ω♯ リサイズ、Ωⁱʳʳ リサイズ |
+| Ω リサイズ | `hProp ℓ`{.Agda} | Ω♯ リサイズ、Ω♭ リサイズ |
 | Ω⁺ リサイズ | `hProp (ℓ-suc ℓ)`{.Agda} | 四つの枠すべて |
 | Ω♯⁺ リサイズ | `Ω♯⁺ ℓ`{.Agda} | 零化命題リサイズ、Ω♯ リサイズ |
 | Ω⁺♯ リサイズ | `Ω♯ (ℓ-suc ℓ)`{.Agda} | 安定命題リサイズ、Ω♯ リサイズ |
@@ -1225,13 +1225,13 @@ The book assumes the two atoms that answer the questions of this chapter: null r
 <!--en-->
 ## Recap
 
-Null resizing (`NullResizing`{.Agda}) holds exactly when the lift `↑⁺`{.Agda} is an equivalence (`NullResizing↔isEquiv↑⁺`{.Agda}). The stable propositions one level up embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}), and stable resizing (`StableResizing`{.Agda}) follows from null resizing (`NullResizing→StableResizing`{.Agda}) and holds exactly when `liftΩ♯`{.Agda} is an equivalence (`StableResizing↔isEquivLiftΩ♯`{.Agda}). Ω♯-resizing (`Ω♯Resizing`{.Agda}) gives the small truth values small codes (`Encoding`{.Agda}). Every proposition splits into its null inner part and its irrefutable outer part (`split`{.Agda}, `irrefutableOuter`{.Agda}), and the propositions of a level form a dependent sum of small truth values and families in `Ωⁱʳʳ`{.Agda} (`hProp≃ΣΩⁱʳʳ`{.Agda}). Outside the sheaf, covered resizing (`CoveredResizing`{.Agda}) is free for null propositions (`coveredNull→hasSize`{.Agda}), and Ωⁱʳʳ-resizing (`ΩⁱʳʳResizing`{.Agda}) asks for a small type of irrefutable propositions. Thus the two questions of this chapter are answered by two atoms, null resizing and Ω♯-resizing, and these are the book's assumption. The next chapter shows that null resizing is exactly internal excluded middle one level up.
+Null resizing (`NullResizing`{.Agda}) holds exactly when the lift `↑⁺`{.Agda} is an equivalence (`NullResizing↔isEquiv↑⁺`{.Agda}). The stable propositions one level up embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}), and stable resizing (`StableResizing`{.Agda}) follows from null resizing (`NullResizing→StableResizing`{.Agda}) and holds exactly when `liftΩ♯`{.Agda} is an equivalence (`StableResizing↔isEquivLiftΩ♯`{.Agda}). Ω♯-resizing (`Ω♯Resizing`{.Agda}) gives the small truth values small codes (`Encoding`{.Agda}). Every proposition splits into its null inner part and its irrefutable outer part (`split`{.Agda}, `irrefutableOuter`{.Agda}), and the propositions of a level form a dependent sum of small truth values and families in `Ω♭`{.Agda} (`hProp≃ΣΩ♭`{.Agda}). Outside the sheaf, covered resizing (`CoveredResizing`{.Agda}) is free for null propositions (`coveredNull→hasSize`{.Agda}), and Ω♭-resizing (`Ω♭Resizing`{.Agda}) asks for a small type of irrefutable propositions. Thus the two questions of this chapter are answered by two atoms, null resizing and Ω♯-resizing, and these are the book's assumption. The next chapter shows that null resizing is exactly internal excluded middle one level up.
 <!--zh-->
 ## 小结
 
-零化命题降级 (`NullResizing`{.Agda}) 成立，恰好当抬升 `↑⁺`{.Agda} 是等价 (`NullResizing↔isEquiv↑⁺`{.Agda})。高一级的稳定命题嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda}) 由零化命题降级推出 (`NullResizing→StableResizing`{.Agda})，并且恰好当 `liftΩ♯`{.Agda} 是等价时成立 (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 为小真值提供小编码 (`Encoding`{.Agda})。每个命题都拆成零化的层内部分与不可反驳的层外部分 (`split`{.Agda}、`irrefutableOuter`{.Agda})，一个等级上的命题构成小真值与 `Ωⁱʳʳ`{.Agda} 中的族所成的依值和 (`hProp≃ΣΩⁱʳʳ`{.Agda})。在层外，覆盖命题降级 (`CoveredResizing`{.Agda}) 对零化命题是免费的 (`coveredNull→hasSize`{.Agda})，Ωⁱʳʳ 降级 (`ΩⁱʳʳResizing`{.Agda}) 要求不可反驳命题构成小类型。因此，本章的两个问题由两个原子回答，即零化命题降级与 Ω♯ 降级，它们就是本书的假设。下一章说明，零化命题降级恰好就是高一级的内部排中律。
+零化命题降级 (`NullResizing`{.Agda}) 成立，恰好当抬升 `↑⁺`{.Agda} 是等价 (`NullResizing↔isEquiv↑⁺`{.Agda})。高一级的稳定命题嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda}) 由零化命题降级推出 (`NullResizing→StableResizing`{.Agda})，并且恰好当 `liftΩ♯`{.Agda} 是等价时成立 (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 为小真值提供小编码 (`Encoding`{.Agda})。每个命题都拆成零化的层内部分与不可反驳的层外部分 (`split`{.Agda}、`irrefutableOuter`{.Agda})，一个等级上的命题构成小真值与 `Ω♭`{.Agda} 中的族所成的依值和 (`hProp≃ΣΩ♭`{.Agda})。在层外，覆盖命题降级 (`CoveredResizing`{.Agda}) 对零化命题是免费的 (`coveredNull→hasSize`{.Agda})，Ω♭ 降级 (`Ω♭Resizing`{.Agda}) 要求不可反驳命题构成小类型。因此，本章的两个问题由两个原子回答，即零化命题降级与 Ω♯ 降级，它们就是本书的假设。下一章说明，零化命题降级恰好就是高一级的内部排中律。
 <!--ja-->
 ## まとめ
 
-零化命題リサイズ (`NullResizing`{.Agda}) が成り立つのは、ちょうど持ち上げ `↑⁺`{.Agda} が同値であるときである (`NullResizing↔isEquiv↑⁺`{.Agda})。一つ上のレベルの安定な命題は零化命題に埋め込まれ (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})、安定命題リサイズ (`StableResizing`{.Agda}) は零化命題リサイズから従い (`NullResizing→StableResizing`{.Agda})、ちょうど `liftΩ♯`{.Agda} が同値であるときに成り立つ (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) は小さな真理値に小さな符号を与える (`Encoding`{.Agda})。すべての命題は零化的な層内部分と反論不能な層外部分に分かれ (`split`{.Agda}、`irrefutableOuter`{.Agda})、一つのレベルの命題は、小さな真理値と `Ωⁱʳʳ`{.Agda} の族との依存和をなす (`hProp≃ΣΩⁱʳʳ`{.Agda})。層の外では、被覆命題リサイズ (`CoveredResizing`{.Agda}) は零化命題については無償であり (`coveredNull→hasSize`{.Agda})、Ωⁱʳʳ リサイズ (`ΩⁱʳʳResizing`{.Agda}) は反論不能な命題の小さな型を求める。したがって、本章の二つの問いは二つの原子、零化命題リサイズと Ω♯ リサイズによって答えられ、これらが本書の仮定である。次章では、零化命題リサイズがちょうど一つ上のレベルの内部排中律であることを示す。
+零化命題リサイズ (`NullResizing`{.Agda}) が成り立つのは、ちょうど持ち上げ `↑⁺`{.Agda} が同値であるときである (`NullResizing↔isEquiv↑⁺`{.Agda})。一つ上のレベルの安定な命題は零化命題に埋め込まれ (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})、安定命題リサイズ (`StableResizing`{.Agda}) は零化命題リサイズから従い (`NullResizing→StableResizing`{.Agda})、ちょうど `liftΩ♯`{.Agda} が同値であるときに成り立つ (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) は小さな真理値に小さな符号を与える (`Encoding`{.Agda})。すべての命題は零化的な層内部分と反論不能な層外部分に分かれ (`split`{.Agda}、`irrefutableOuter`{.Agda})、一つのレベルの命題は、小さな真理値と `Ω♭`{.Agda} の族との依存和をなす (`hProp≃ΣΩ♭`{.Agda})。層の外では、被覆命題リサイズ (`CoveredResizing`{.Agda}) は零化命題については無償であり (`coveredNull→hasSize`{.Agda})、Ω♭ リサイズ (`Ω♭Resizing`{.Agda}) は反論不能な命題の小さな型を求める。したがって、本章の二つの問いは二つの原子、零化命題リサイズと Ω♯ リサイズによって答えられ、これらが本書の仮定である。次章では、零化命題リサイズがちょうど一つ上のレベルの内部排中律であることを示す。
 <!--/-->
