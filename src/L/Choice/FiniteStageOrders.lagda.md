@@ -767,7 +767,7 @@ The same free excluded middle gives least witnesses for any strict well-order `w
 <!--zh-->
 同样免费的排中律，为载体有小呈现的任意严格良序 `w`{.Agda} 给出极小见证。良序一章的搜索 `leastExistsBy`{.Agda} 需要在每个元素 `a`{.Agda} 处判定是否存在更小的见证，即 `Smaller w P a`{.Agda}。这个命题位于大的等级，但只要序与性质都有小副本，它就有小副本。下面的子模块固定 `w`{.Agda}。
 <!--ja-->
-同じ無償の排中律は、台が小さな提示をもつ任意の狭義整列順序 `w`{.Agda} について最小証人を与える。整列順序の章の探索 `leastExistsBy`{.Agda} は、各要素 `a`{.Agda} で、より小さい証人が存在するか、すなわち `Smaller w P a`{.Agda} の判定を必要とする。この命題は大きなレベルにあるが、順序と性質が小さな複製をもてば小さな複製をもつ。以下の部分モジュールは `w`{.Agda} を固定する。
+同じ無償の排中律は、台が小さな提示をもつ任意の狭義整列順序 `w`{.Agda} について最小の証人を与える。整列順序の章の探索 `leastExistsBy`{.Agda} は、各要素 `a`{.Agda} で、より小さい証人が存在するか、すなわち `Smaller w P a`{.Agda} の判定を必要とする。この命題は大きなレベルにあるが、順序と性質が小さな複製をもてば小さな複製をもつ。以下の部分モジュールは `w`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -810,7 +810,7 @@ Inside the submodule the fields of `w`{.Agda} are in scope: the relation `_<∙_
 <!--zh-->
 **定理** (`leastExistsˢ`{.Agda}) 设载体 `A`{.Agda} 有小呈现 `e : J ≃ A`{.Agda}，其中 `J : Type ℓ`{.Agda}，并设性质 `P`{.Agda} 有小副本 `sP`{.Agda}。若 `P`{.Agda} 在层化存在量化之中在某处成立，则它在层化存在量化之中有极小见证，且无需任何假设。搜索 `leastExistsBy`{.Agda} 使用 `Smaller w P a`{.Agda} 的判定 `excluded-middleˢ`{.Agda}，而这个命题的小副本由 `∥∥♯-small`{.Agda} 借小类型 `Below a`{.Agda} 以及两个方向的映射 `to a`{.Agda} 与 `from a`{.Agda} 构造。
 <!--ja-->
-**定理** (`leastExistsˢ`{.Agda}) 台 `A`{.Agda} が `J : Type ℓ`{.Agda} による小さな提示 `e : J ≃ A`{.Agda} をもち、性質 `P`{.Agda} が小さな複製 `sP`{.Agda} をもつとする。`P`{.Agda} が層化存在量化の中でどこかで成り立つなら、仮定なしに、層化存在量化の中で最小証人をもつ。探索 `leastExistsBy`{.Agda} は `Smaller w P a`{.Agda} の判定 `excluded-middleˢ`{.Agda} で走り、その小さな複製は `∥∥♯-small`{.Agda} が小さな型 `Below a`{.Agda} と両方向の写像 `to a`{.Agda}、`from a`{.Agda} から作る。
+**定理** (`leastExistsˢ`{.Agda}) 台 `A`{.Agda} が `J : Type ℓ`{.Agda} による小さな提示 `e : J ≃ A`{.Agda} をもち、性質 `P`{.Agda} が小さな複製 `sP`{.Agda} をもつとする。`P`{.Agda} が層化存在量化の中でどこかで成り立つなら、仮定なしに、層化存在量化の中で最小の証人をもつ。探索 `leastExistsBy`{.Agda} は `Smaller w P a`{.Agda} の判定 `excluded-middleˢ`{.Agda} で走り、その小さな複製は `∥∥♯-small`{.Agda} が小さな型 `Below a`{.Agda} と両方向の写像 `to a`{.Agda}、`from a`{.Agda} から作る。
 <!--/-->
 
 ```agda

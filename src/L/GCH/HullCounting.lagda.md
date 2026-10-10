@@ -88,13 +88,13 @@ The two assumptions enter as follows. Ω♯-resizing `Ω♯r`{.Agda} is passed o
 
 集合 `X`{.Agda} 的 Skolem 壳，是向 `X`{.Agda} 添入以 `X`{.Agda} 的元素为参数的公式的最小见证并反复进行而得到的。当 `X`{.Agda} 无穷时，这个闭包不应比 `X`{.Agda} 更大：公式只有可数多个，每个公式只取有限多个参数。我们对 `L` 中单射到某个无穷基数 `κ`{.Agda} 的集合证明这一点。
 
-壳是迭代各步 `hullStep n`{.Agda} 的并，其中 `hullStep (suc n)`{.Agda} 由 `hullStep n`{.Agda} 经一步闭包 `B.Φ`{.Agda} 得到。证明分三部分。
+壳是迭代各步 `hullStep n`{.Agda} 的并，其中 `hullStep (suc n)`{.Agda} 由 `hullStep n`{.Agda} 经闭包步骤 `B.Φ`{.Agda} 得到。证明分三部分。
 
-- 一步闭包保持这个界 (`step-count`{.Agda})。每个新元素都是某个公式的最小见证，所以由公式的码和来自上一步的有限参数序列确定。这些数据由平方律和有限序列的计数来计数。
+- 闭包步骤保持这个界 (`step-count`{.Agda})。每个新元素都是某个公式的最小见证，所以由公式的码和来自上一步的有限参数序列确定。这些数据由平方律和有限序列的计数来计数。
 - 由归纳，每一步 `hullStep n`{.Agda} 都单射到 `κ`{.Agda} (`counted`{.Agda})。
 - 把这些单射粘合成并的一个单射。每个 `counted n`{.Agda} 只断言编码存在，是一个层化存在量化，而编码不能一步一步地选取。我们改用最小序数，把所有各步的编码放进同一个层 `Lset γ`{.Agda}，由典范良序为每个 `n`{.Agda} 选出最小的编码。选出的编码给出壳到「自然数与 `κ`{.Agda} 的元素所成有序对」的单射，再由平方律回到 `κ`{.Agda} (`hull↪κ`{.Agda})。
 
-两条假设的使用位置如下。Ω♯ 降级 `Ω♯r`{.Agda} 传给所导入的需要它的章节。零化命题降级 `nr`{.Agda} 在本章直接用于两处：分离定理 `hasSeparationL`{.Agda}，它从一步闭包中截出新元素；以及 `ls`{.Agda} 中对最小序数的搜索，在那里它提供搜索所需的小副本。
+两条假设的使用位置如下。Ω♯ 降级 `Ω♯r`{.Agda} 传给所导入的需要它的章节。零化命题降级 `nr`{.Agda} 在本章直接用于两处：分离定理 `hasSeparationL`{.Agda}，它从闭包步骤中截出新元素；以及 `ls`{.Agda} 中对最小序数的搜索，在那里它提供搜索所需的小副本。
 <!--ja-->
 ## Skolem 包を段階ごとに数える
 
@@ -1760,7 +1760,7 @@ The imported construction `Condense′`{.Agda} presents the Skolem hull of `X`{.
 <!--en-->
 The module `Telescope.Build`{.Agda} describes one closure step. The set `B.Φ Z`{.Agda} consists of `Z`{.Agda}, the empty set, and the least witnesses of formulas with parameters from `Z`{.Agda}: `B.Body`{.Agda} lists these three possibilities for an element, and `B.Φ-out`{.Agda} reads membership in `B.Φ Z`{.Agda} as `B.Body`{.Agda}. The relation `B.LeastWitness Z e s z`{.Agda} says that `z`{.Agda} is the least witness of the formula coded by `s`{.Agda}, with parameters the entries of the finite sequence `e`{.Agda} of elements of `Z`{.Agda}. Three facts about it are used. The lemma `B.leastWitness-data`{.Agda} recovers that `s`{.Agda} lies in the stage `Lω`{.Agda} and `e`{.Agda} is a finite sequence of elements of `Z`{.Agda}. The lemma `B.leastWitness-unique`{.Agda} says that `s`{.Agda} and `e`{.Agda} determine `z`{.Agda}. The lemma `B.witFo-leastWitness`{.Agda} reads the third possibility back as a least witness. The relation is written as the formula `B.leastWitnessFo`{.Agda}, with the readings `B.leastWitness-in`{.Agda} and `B.leastWitness-out`{.Agda}.
 <!--zh-->
-模块 `Telescope.Build`{.Agda} 描述一步闭包。集合 `B.Φ Z`{.Agda} 由 `Z`{.Agda}、空集，以及以 `Z`{.Agda} 中元素为参数的公式的最小见证组成：`B.Body`{.Agda} 列出元素的这三种可能，`B.Φ-out`{.Agda} 把属于 `B.Φ Z`{.Agda} 读作 `B.Body`{.Agda}。关系 `B.LeastWitness Z e s z`{.Agda} 说 `z`{.Agda} 是由 `s`{.Agda} 编码的公式的最小见证，参数是 `Z`{.Agda} 的元素所成有限序列 `e`{.Agda} 的各项。关于它用到三条事实。引理 `B.leastWitness-data`{.Agda} 还原出 `s`{.Agda} 属于层 `Lω`{.Agda}，且 `e`{.Agda} 是 `Z`{.Agda} 的元素的有限序列。引理 `B.leastWitness-unique`{.Agda} 说 `s`{.Agda} 与 `e`{.Agda} 决定 `z`{.Agda}。引理 `B.witFo-leastWitness`{.Agda} 把第三种可能读回最小见证。这个关系写成公式 `B.leastWitnessFo`{.Agda}，有读法 `B.leastWitness-in`{.Agda} 与 `B.leastWitness-out`{.Agda}。
+模块 `Telescope.Build`{.Agda} 描述闭包步骤。集合 `B.Φ Z`{.Agda} 由 `Z`{.Agda}、空集，以及以 `Z`{.Agda} 中元素为参数的公式的最小见证组成：`B.Body`{.Agda} 列出元素的这三种可能，`B.Φ-out`{.Agda} 把属于 `B.Φ Z`{.Agda} 读作 `B.Body`{.Agda}。关系 `B.LeastWitness Z e s z`{.Agda} 说 `z`{.Agda} 是由 `s`{.Agda} 编码的公式的最小见证，参数是 `Z`{.Agda} 的元素所成有限序列 `e`{.Agda} 的各项。关于它用到三条事实。引理 `B.leastWitness-data`{.Agda} 还原出 `s`{.Agda} 属于层 `Lω`{.Agda}，且 `e`{.Agda} 是 `Z`{.Agda} 的元素的有限序列。引理 `B.leastWitness-unique`{.Agda} 说 `s`{.Agda} 与 `e`{.Agda} 决定 `z`{.Agda}。引理 `B.witFo-leastWitness`{.Agda} 把第三种可能读回最小见证。这个关系写成公式 `B.leastWitnessFo`{.Agda}，有读法 `B.leastWitness-in`{.Agda} 与 `B.leastWitness-out`{.Agda}。
 <!--ja-->
 モジュール `Telescope.Build`{.Agda} は閉包の一ステップを記述する。集合 `B.Φ Z`{.Agda} は、`Z`{.Agda}、空集合、そして `Z`{.Agda} の要素をパラメータとする論理式の最小の証人からなる。`B.Body`{.Agda} は要素についてのこの三つの可能性を並べ、`B.Φ-out`{.Agda} は `B.Φ Z`{.Agda} への帰属を `B.Body`{.Agda} として読む。関係 `B.LeastWitness Z e s z`{.Agda} は、`z`{.Agda} が `s`{.Agda} で符号化された論理式の最小の証人であり、パラメータは `Z`{.Agda} の要素の有限列 `e`{.Agda} の各項であることを述べる。これについて三つの事実を使う。補題 `B.leastWitness-data`{.Agda} は、`s`{.Agda} が段階 `Lω`{.Agda} に属し、`e`{.Agda} が `Z`{.Agda} の要素の有限列であることを取り戻す。補題 `B.leastWitness-unique`{.Agda} は、`s`{.Agda} と `e`{.Agda} が `z`{.Agda} を定めることを述べる。補題 `B.witFo-leastWitness`{.Agda} は、第三の可能性を最小の証人として読み戻す。この関係は論理式 `B.leastWitnessFo`{.Agda} として書かれ、読み `B.leastWitness-in`{.Agda} と `B.leastWitness-out`{.Agda} をもつ。
 <!--/-->
@@ -1838,7 +1838,7 @@ The iteration of the step is the module `It`{.Agda}. The set `It.iter`{.Agda} co
 
 Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `κ`{.Agda}; the hypothesis `Z⊆`{.Agda} keeps `Z`{.Agda} inside the stage `Lset lam`{.Agda}. The module `OneStep`{.Agda} shows that `B.Φ Z`{.Agda} injects into `κ`{.Agda}. An element of `B.Φ Z`{.Agda} is in `Z`{.Agda}, or is the empty set, or is a least witness. We cut `B.Φ Z`{.Agda} into pieces and count each: `Z`{.Agda} itself, the new elements, and within the new elements the possible empty set and the proper least witnesses. The pieces are carved out by separation, because membership of an element of `B.Φ Z`{.Agda} in `Z`{.Agda}, or its equality with the empty set, is not decided in advance.
 <!--zh-->
-### 一步闭包
+### 闭包步骤
 
 固定集合 `Z`{.Agda} 和 `Z`{.Agda} 到 `κ`{.Agda} 的单射的码 `E`{.Agda}；假设 `Z⊆`{.Agda} 使 `Z`{.Agda} 保持在层 `Lset lam`{.Agda} 之内。模块 `OneStep`{.Agda} 证明 `B.Φ Z`{.Agda} 单射到 `κ`{.Agda}。`B.Φ Z`{.Agda} 的元素或者属于 `Z`{.Agda}，或者是空集，或者是最小见证。我们把 `B.Φ Z`{.Agda} 切成几块，分别计数：`Z`{.Agda} 本身、新元素，以及新元素中可能出现的空集和真正的最小见证。这些块由分离截出，因为 `B.Φ Z`{.Agda} 的元素是否属于 `Z`{.Agda}、是否等于空集，事先并没有判定。
 <!--ja-->
@@ -1859,7 +1859,7 @@ Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `�
 <!--en-->
 **Definition** (`ΦZ`{.Agda}) The set `ΦZ`{.Agda} abbreviates the closure step `B.Φ Z`{.Agda}.
 <!--zh-->
-**定义** (`ΦZ`{.Agda}) 集合 `ΦZ`{.Agda} 是一步闭包 `B.Φ Z`{.Agda} 的简写。
+**定义** (`ΦZ`{.Agda}) 集合 `ΦZ`{.Agda} 是闭包步骤 `B.Φ Z`{.Agda} 的简写。
 <!--ja-->
 **定義** (`ΦZ`{.Agda}) 集合 `ΦZ`{.Agda} は閉包の一ステップ `B.Φ Z`{.Agda} の略記である。
 <!--/-->
@@ -1874,7 +1874,7 @@ Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `�
 
 **Construction** (`D₂`{.Agda}) The new elements are the elements of `ΦZ`{.Agda} that do not belong to `Z`{.Agda}. They are carved out of `ΦZ`{.Agda} by separation, `hasSeparationL`{.Agda}. This is separation for a formula of arbitrary complexity, one of the two ways in which null resizing is spent directly in this chapter. The definition is sealed with `opaque`{.Agda}.
 <!--zh-->
-### 一步闭包的各块
+### 闭包步骤的各块
 
 **构造** (`D₂`{.Agda}) 新元素是 `ΦZ`{.Agda} 中不属于 `Z`{.Agda} 的元素。它们由分离 `hasSeparationL`{.Agda} 从 `ΦZ`{.Agda} 中截出。这是对任意复杂度公式的分离，是本章直接用到零化命题降级的两种方式之一。该定义用 `opaque`{.Agda} 封装。
 <!--ja-->
@@ -2078,7 +2078,7 @@ As for `D₂-out`{.Agda}, the specification gives a pair, and `lower`{.Agda} tur
 
 The pieces are joined by two binary unions: `U₁.D`{.Agda} is the union of `Z`{.Agda} and `D₂`{.Agda}, and `U₃.D`{.Agda} is the union of `D∅`{.Agda} and `Dw`{.Agda}. We show that `ΦZ`{.Agda} lies in the first and `D₂`{.Agda} in the second.
 <!--zh-->
-### 用并覆盖一步闭包
+### 用并覆盖闭包步骤
 
 各块由两个二元并连接：`U₁.D`{.Agda} 是 `Z`{.Agda} 与 `D₂`{.Agda} 的并，`U₃.D`{.Agda} 是 `D∅`{.Agda} 与 `Dw`{.Agda} 的并。我们证明 `ΦZ`{.Agda} 含于第一个，`D₂`{.Agda} 含于第二个。
 <!--ja-->
@@ -2765,7 +2765,7 @@ The set `PB`{.Agda} is constructible, so it lies in a stage, and `LeastPre`{.Agd
 <!--en-->
 **Lemma** (`result`{.Agda}) The closure step injects into `κ`{.Agda}. The set `ΦZ`{.Agda} is included in the union `U₁.D`{.Agda} of `Z`{.Agda} and `D₂`{.Agda} (`ΦZ⊆`{.Agda}). The set `Z`{.Agda} injects into `κ`{.Agda} by the code `E`{.Agda}, packaged as a sheaf existential, and `D₂`{.Agda} by `D₂↪κ`{.Agda}, so `tag-union`{.Agda} and `pairκ`{.Agda} count the union.
 <!--zh-->
-**引理** (`result`{.Agda}) 一步闭包单射到 `κ`{.Agda}。集合 `ΦZ`{.Agda} 含于 `Z`{.Agda} 与 `D₂`{.Agda} 的并 `U₁.D`{.Agda} (`ΦZ⊆`{.Agda})。`Z`{.Agda} 由码 `E`{.Agda} 单射到 `κ`{.Agda}，该码被包装成层化存在量化，`D₂`{.Agda} 由 `D₂↪κ`{.Agda} 单射到 `κ`{.Agda}，所以 `tag-union`{.Agda} 与 `pairκ`{.Agda} 把这个并计数。
+**引理** (`result`{.Agda}) 闭包步骤单射到 `κ`{.Agda}。集合 `ΦZ`{.Agda} 含于 `Z`{.Agda} 与 `D₂`{.Agda} 的并 `U₁.D`{.Agda} (`ΦZ⊆`{.Agda})。`Z`{.Agda} 由码 `E`{.Agda} 单射到 `κ`{.Agda}，该码被包装成层化存在量化，`D₂`{.Agda} 由 `D₂↪κ`{.Agda} 单射到 `κ`{.Agda}，所以 `tag-union`{.Agda} 与 `pairκ`{.Agda} 把这个并计数。
 <!--ja-->
 **補題** (`result`{.Agda}) 閉包の一ステップは `κ`{.Agda} へ単射する。集合 `ΦZ`{.Agda} は `Z`{.Agda} と `D₂`{.Agda} の和集合 `U₁.D`{.Agda} に含まれる (`ΦZ⊆`{.Agda})。`Z`{.Agda} は符号 `E`{.Agda} によって `κ`{.Agda} へ単射し、この符号は層化存在量化として包まれている。`D₂`{.Agda} は `D₂↪κ`{.Agda} によって単射するので、`tag-union`{.Agda} と `pairκ`{.Agda} がこの和集合を数える。
 <!--/-->
@@ -2788,7 +2788,7 @@ The set `PB`{.Agda} is constructible, so it lies in a stage, and `LeastPre`{.Agd
 <!--zh-->
 ### 计数每一步
 
-**引理** (`step-count`{.Agda}) 若层中的集合 `Z`{.Agda} 单射到 `κ`{.Agda}，则它的一步闭包 `B.Φ Z`{.Agda} 也单射到 `κ`{.Agda}。
+**引理** (`step-count`{.Agda}) 若层中的集合 `Z`{.Agda} 单射到 `κ`{.Agda}，则它的闭包步骤 `B.Φ Z`{.Agda} 也单射到 `κ`{.Agda}。
 
 **证明** 假设是码的层化存在量化，结论也是，因而是零化命题。所以 `rec♯`{.Agda} 打开假设，再把 `OneStep.result`{.Agda} 用于它给出的码。
 <!--ja-->

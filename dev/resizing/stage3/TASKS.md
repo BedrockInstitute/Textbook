@@ -60,7 +60,7 @@ These fixes outside Origin are also pending; apply them once the owner confirms:
 - `src/V/Model.lagda.md` zh opening has a typo：「添加并与幂集」should read「添加并集与幂集」.
 - The worktree `AGENTS.md` project paragraph is stale. It still says that L⊨ZFC needs `LEM (ℓ-suc ℓ)` and that Origin re-exports Theorems 0–4.
 
-## 2. Prose batches B22–B38 (resumed by the owner, 2026-10-10)
+## 2. Prose batches B22–B38 (done 2026-10-10)
 
 The owner resumed the batches on 2026-10-10, after the atomic restructure (§17) landed. Batch briefs must use the two atoms `nr`/`Ω♯r`, the chapter names `Base.InternalLEM`/`Base.ResizedLEM` and the part names of §17; `Ω♯⁺Resizing` and `Base.InternalClassical` no longer exist.
 
@@ -372,4 +372,35 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - **Gate.** `site/assumption-policy.json` lists the two chapters under `chapter_names`, so importing them is not a mention of a principle.
 - **Measurement.** `make typecheck-cold`: 197.05 s, peak 1.60 GB, one Agda process, against 197.29 s / 1.68 GB at 6064fbac. Non-blank staged code lines 27,574 against 27,589; 123 modules against 122.
 - **Open.** 34 sites `open Connectives {ℓ}` leave the second level to unification (I-4); a candidate for small-module slowdowns seen in the P2 profile, not yet measured.
+
+## 18. Prose batches B22–B38 finished (2026-10-10)
+
+- All 17 batches are committed (75926b85 … 851c9c6c); summaries are in `reports/B22.md` … `reports/B38.md`. Every batch kept its code lines identical to the previous commit.
+- `check-glossary.py --check` was added to the batch acceptance list after B26/B27 showed that the pre-commit gate scans the whole tree.
+- Cross-batch term-drift scan (langscan). Unified renderings:
+  - ja 最小証人 → 最小の証人
+  - zh 一步闭包 → 闭包步骤
+  - ja 閉包の操作 → 閉包の一ステップ
+  - zh 抽屉原理 → 鸽笼原理
+
+  Kept: ja 逆像 (inverse image of a set) and 原像 (a preimage element) are distinct senses. The ¬¬-dense remark in `Base.DoubleNegationSheaf` is the owner-approved literature note from ad741417.
+- **For the owner (terminology).**
+  - Both *stage* and *sheaf* have the zh rendering 层 in the glossary. Chapters disambiguate with explicit `term-ref #stage`. A distinct zh rendering for stage would remove the collision.
+  - Unregistered renderings now used consistently across chapters are candidates for glossary entries. Each line gives en, zh and ja:
+    - small copy / 小副本 / 小さな複製
+    - least witness / 最小见证 / 最小の証人
+    - payload / 载荷 / ペイロード
+    - tag / 标签 / タグ
+    - environment tower / 环境塔 / 環境の塔
+    - approximation / 逼近 / 近似
+    - closure step / 闭包步骤 / 閉包の一ステップ
+    - start set / 起始集合 / 始集合
+    - default element / 默认元素 / 既定の要素
+    - pigeonhole principle / 鸽笼原理 / 鳩の巣原理
+    - diagonal set / 对角线集合 / 対角線集合
+    - transversal / 横截集 / 横断集合
+    - generator / 生成元 / 生成元
+    - Hartogs ordinal / Hartogs 序数 / Hartogs 順序数
+  - The chapters write "domain of a function" as 定义域 / 定義域. The glossary term *domain* (of a structure) is 论域 / 論域.
+- **Code observations from the batches (candidates, unchecked):** `HullExt.refute` is redundant (extensionality gives the path directly); `decode-num` duplicates `ω-num` in `ConstructibleHull`; unused imports or aliases (`SemV` in ConstructibleHull, `module SV` in CardinalAbove, several in `Condense′` and `HullStage`); unused hypotheses (`κ∉ω` in `succ-into-power`, `oβ` in `finite-excl-ω`, two hypotheses of `CardAboveLᵀ`, `Z⊆` in `OneStep`); the Gödel order lacks irreflexivity, so it is not an `SWO♯`; several "Δ₀ description" titles have no Δ₀ certificate in the current code.
 
