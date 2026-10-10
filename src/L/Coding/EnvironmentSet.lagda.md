@@ -34,7 +34,6 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
-import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
@@ -96,15 +95,14 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The module `ModelL`{.Agda} is the vocabulary of models of set theory at the constructible structure, and `_⊨_`{.Agda} is satisfaction in the constructible universe, supplied by the module `AbsL`{.Agda}.
+The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, supplied by the module `AbsL`{.Agda}.
 <!--zh-->
-模块 `ModelL`{.Agda} 是可构造结构上的集合论模型的词汇，`_⊨_`{.Agda} 则是可构造宇宙中的满足关系，由模块 `AbsL`{.Agda} 提供。
+关系 `_⊨_`{.Agda} 是可构造宇宙中的满足关系，由模块 `AbsL`{.Agda} 提供。
 <!--ja-->
-モジュール `ModelL`{.Agda} は構成可能構造における集合論のモデルの語彙であり、`_⊨_`{.Agda} は構成可能宇宙での充足関係で、モジュール `AbsL`{.Agda} が与える。
+関係 `_⊨_`{.Agda} は構成可能宇宙での充足関係で、モジュール `AbsL`{.Agda} が与える。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )

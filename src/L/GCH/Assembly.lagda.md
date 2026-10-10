@@ -58,21 +58,20 @@ open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl
 <!--en-->
 ## Four internal estimates
 
-The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, and `SV`{.Agda} is the ambient structure. The module `ModelL`{.Agda} contains the record `isZFModel`{.Agda}; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one.
+The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `isZFModel`{.Agda}; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one.
 <!--zh-->
 ## 四条内部估计
 
-GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，而 `SV`{.Agda} 是环境结构。模块 `ModelL`{.Agda} 含有记录 `isZFModel`{.Agda}；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。
+GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有记录 `isZFModel`{.Agda}；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。
 <!--ja-->
 ## 四つの内部評価
 
-GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。後者を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表し、`SV`{.Agda} は周囲の構造である。モジュール `ModelL`{.Agda} にはレコード `isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。
+GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。後者を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表し。モジュール `ModelL`{.Agda} にはレコード `isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。
 <!--/-->
 
 ```agda
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module SV = ZFStructure 𝒮ᵥ
 
 module SL = ZFStructure 𝒮ʟ
 

@@ -29,7 +29,7 @@ module L.Coding.PinnedRecursion {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; module Connectives; recΩ )
+  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
@@ -67,22 +67,21 @@ open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using
 <!--en-->
 ## The setting
 
-The specification of a satisfaction table is a formula of the first-order language, and its truth is judged in the constructible universe `𝒮ʟ`{.Agda}. Write `S`{.Agda} for its carrier. An element of `S`{.Agda} is a set of the cumulative hierarchy together with a certificate that it is constructible, and most statements below compare only the first projections, because equality of the represented sets is the mathematical content. Membership `x ∈ᵗ y`{.Agda} is a truth value of the sheaf logic, read as the type of its proofs, and `Connectives`{.Agda} supplies the connectives of that logic.
+The specification of a satisfaction table is a formula of the first-order language, and its truth is judged in the constructible universe `𝒮ʟ`{.Agda}. Write `S`{.Agda} for its carrier. An element of `S`{.Agda} is a set of the cumulative hierarchy together with a certificate that it is constructible, and most statements below compare only the first projections, because equality of the represented sets is the mathematical content. Membership `x ∈ᵗ y`{.Agda} is a truth value of the sheaf logic, read as the type of its proofs.
 <!--zh-->
 ## 设定
 
-满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ y`{.Agda} 是[层]{.term-ref #sheaf}逻辑的一个真值，读作其证明的类型，而 `Connectives`{.Agda} 供给该逻辑的联结词。
+满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ y`{.Agda} 是[层]{.term-ref #sheaf}逻辑的一个真值，读作其证明的类型。
 <!--ja-->
 ## 設定
 
-充足関係表の仕様は一階言語の論理式であり、その真は構成可能宇宙 `𝒮ʟ`{.Agda} で判定される。その台を `S`{.Agda} と書く。`S`{.Agda} の要素は、累積階層の集合と、それが構成可能であることの証明書からなる。以下の主張の多くは第一射影だけを比較する。数学的内容は、表される集合の等しさだからである。所属 `x ∈ᵗ y`{.Agda} は層の論理の真理値であり、その証明の型として読まれる。`Connectives`{.Agda} はその論理の結合子を供給する。
+充足関係表の仕様は一階言語の論理式であり、その真は構成可能宇宙 `𝒮ʟ`{.Agda} で判定される。その台を `S`{.Agda} と書く。`S`{.Agda} の要素は、累積階層の集合と、それが構成可能であることの証明書からなる。以下の主張の多くは第一射影だけを比較する。数学的内容は、表される集合の等しさだからである。所属 `x ∈ᵗ y`{.Agda} は層の論理の真理値であり、その証明の型として読まれる。
 <!--/-->
 
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ}
 ```
 
 <!--en-->

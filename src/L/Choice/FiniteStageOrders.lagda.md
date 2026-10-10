@@ -2624,33 +2624,6 @@ IsFirstStage a k = (a .fst ∈ᵗ finiteStage k) × ((m : ℕ) → m < k → a .
 ```
 
 <!--en-->
-**Fact** (`isPropIsFirstStage`{.Agda}) Being the first-appearance stage is a proposition: the first component is a membership, which is a proposition, and the second is a function into the empty type. The packaged form `IsFirstStageₚ`{.Agda} below records this as a proposition of the right level.
-<!--zh-->
-**事实** (`isPropIsFirstStage`{.Agda}) 成为首现层是一个命题：第一分量是成员关系，它是命题，第二分量是到空类型的函数。下面的打包形式 `IsFirstStageₚ`{.Agda} 把它记录为恰当等级上的命题。
-<!--ja-->
-**事実** (`isPropIsFirstStage`{.Agda}) 水準であることは命題である。第一成分は所属で命題であり、第二成分は空型への関数だからである。次の包んだ形 `IsFirstStageₚ`{.Agda} は、これを適切なレベルの命題として記録する。
-<!--/-->
-
-```agda
-isPropIsFirstStage : (a : Limit) (k : ℕ) → isProp (IsFirstStage a k)
-isPropIsFirstStage a k = isProp× ((a .fst ∈ finiteStage k) .fst .snd)
-  (isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → isProp⊥)
-```
-
-<!--en-->
-**Definition** (`IsFirstStageₚ`{.Agda}) The proposition `IsFirstStageₚ a k`{.Agda} is `IsFirstStage a k`{.Agda} paired with `isPropIsFirstStage a k`{.Agda}.
-<!--zh-->
-**定义** (`IsFirstStageₚ`{.Agda}) 命题 `IsFirstStageₚ a k`{.Agda} 是 `IsFirstStage a k`{.Agda} 与 `isPropIsFirstStage a k`{.Agda} 的配对。
-<!--ja-->
-**定義** (`IsFirstStageₚ`{.Agda}) 命題 `IsFirstStageₚ a k`{.Agda} は、`IsFirstStage a k`{.Agda} と `isPropIsFirstStage a k`{.Agda} の組である。
-<!--/-->
-
-```agda
-IsFirstStageₚ : Limit → ℕ → hProp (ℓ-suc ℓ)
-IsFirstStageₚ a k = IsFirstStage a k , isPropIsFirstStage a k
-```
-
-<!--en-->
 **Lemma** (`firstStage-unique`{.Agda}) A member has at most one first-appearance stage. Compare the two candidates `k`{.Agda} and `k'`{.Agda} by the decidable comparison `_≟_`{.Agda}. If `k`{.Agda} is below `k'`{.Agda}, then the member belongs to the stage `k`{.Agda}, which the minimality of `k'`{.Agda} forbids.
 <!--zh-->
 **引理** (`firstStage-unique`{.Agda}) 一个成员至多有一个首现层。用可判定的比较 `_≟_`{.Agda} 比较两个候选 `k`{.Agda} 与 `k'`{.Agda}。若 `k`{.Agda} 小于 `k'`{.Agda}，则该成员属于[层]{.term-ref #stage} `k`{.Agda}，这被 `k'`{.Agda} 的最小性所禁止。
@@ -3025,16 +2998,15 @@ accByFirstStage = WFI.induction <-wellfounded outer
 ```
 
 <!--en-->
-The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in particular the well-foundedness `Ok.wellFounded`{.Agda} of `Below k`{.Agda}, which comes from the finite search. The module `WP`{.Agda} names the sheafified accessibility for `Below k`{.Agda}.
+The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in particular the well-foundedness `Ok.wellFounded`{.Agda} of `Below k`{.Agda}, which comes from the finite search.
 <!--zh-->
-模块 `Ok`{.Agda} 汇集[层]{.term-ref #stage} `k`{.Agda} 的序数据，特别是 `Below k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。模块 `WP`{.Agda} 命名 `Below k`{.Agda} 的层化可及性。
+模块 `Ok`{.Agda} 汇集[层]{.term-ref #stage} `k`{.Agda} 的序数据，特别是 `Below k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。
 <!--ja-->
-モジュール `Ok`{.Agda} は段階 `k`{.Agda} の順序のデータ、とくに有限探索から得られる `Below k`{.Agda} の整礎性 `Ok.wellFounded`{.Agda} をまとめる。モジュール `WP`{.Agda} は `Below k`{.Agda} の層化された到達可能性に名前を与える。
+モジュール `Ok`{.Agda} は段階 `k`{.Agda} の順序のデータ、とくに有限探索から得られる `Below k`{.Agda} の整礎性 `Ok.wellFounded`{.Agda} をまとめる。
 <!--/-->
 
 ```agda
     module Ok = Ordered k (stageOrder k)
-    module WP = Sheafified (Below k) ℓ
 ```
 
 <!--en-->

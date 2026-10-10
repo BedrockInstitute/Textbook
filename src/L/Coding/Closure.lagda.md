@@ -297,38 +297,26 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 <!--en-->
 ## The relations a frame can demand
 
-A frame leaves open the relation that must hold in its extended environment. The seven clauses need three relations, and a fourth completes the family. Each relation is a formula in the extended environment of its frame. The set at `C`{.Agda} sits at the position `sh4 C`{.Agda} in the binary case and `sh3 C`{.Agda} in the unary case, which shift it past the bound slots, and `appAt f x y`{.Agda} says that the pair of the values at `x`{.Agda} and `y`{.Agda} belongs to the set at `f`{.Agda}.
+A frame leaves open the relation that must hold in its extended environment. The seven clauses need three relations. Each relation is a formula in the extended environment of its frame. The set at `C`{.Agda} sits at the position `sh4 C`{.Agda} in the binary case and `sh3 C`{.Agda} in the unary case, which shift it past the bound slots, and `appAt f x y`{.Agda} says that the pair of the values at `x`{.Agda} and `y`{.Agda} belongs to the set at `f`{.Agda}.
 
-**Construction** (`bothSameAt`{.Agda} `oneSameAt`{.Agda})
-
-- `bothSameAt`{.Agda} demands both subformula keys at the arity `n4`{.Agda} of the key, with the payloads `a4`{.Agda} and `b4`{.Agda}.
-- `oneSameAt`{.Agda} demands the one subformula key at the arity `n3`{.Agda}, with the payload `a3`{.Agda}. No constructor has a single subformula at the same arity, so none of the seven clauses uses it.
+**Construction** (`bothSameAt`{.Agda}) The relation `bothSameAt`{.Agda} demands both subformula keys at the arity `n4`{.Agda} of the key, with the payloads `a4`{.Agda} and `b4`{.Agda}.
 <!--zh-->
 ## 框架可以要求的关系
 
-框架留着扩张后的环境中必须成立的关系未定。七条子句需要三种关系，第四种使这一族完整。每种关系都是其框架扩张后的环境中的一条公式。`C`{.Agda} 处的集合在二元情形位于位置 `sh4 C`{.Agda}，在一元情形位于 `sh3 C`{.Agda}，这两个位移把它移到被约束的位置之外；`appAt f x y`{.Agda} 说 `x`{.Agda} 与 `y`{.Agda} 处的值所成的对属于 `f`{.Agda} 处的集合。
+框架留着扩张后的环境中必须成立的关系未定。七条子句需要三种关系。每种关系都是其框架扩张后的环境中的一条公式。`C`{.Agda} 处的集合在二元情形位于位置 `sh4 C`{.Agda}，在一元情形位于 `sh3 C`{.Agda}，这两个位移把它移到被约束的位置之外；`appAt f x y`{.Agda} 说 `x`{.Agda} 与 `y`{.Agda} 处的值所成的对属于 `f`{.Agda} 处的集合。
 
-**构造** (`bothSameAt`{.Agda} `oneSameAt`{.Agda})
-
-- `bothSameAt`{.Agda} 要求两个子公式的键都在，它们的元数是键的元数 `n4`{.Agda}，载荷分别是 `a4`{.Agda} 与 `b4`{.Agda}。
-- `oneSameAt`{.Agda} 要求那个子公式的键在，它的元数是 `n3`{.Agda}，载荷是 `a3`{.Agda}。没有任何构造子在同一元数上恰有一个子公式，所以七条子句都不用它。
+**构造** (`bothSameAt`{.Agda}) 关系 `bothSameAt`{.Agda} 要求两个子公式的键都在，它们的元数是键的元数 `n4`{.Agda}，载荷分别是 `a4`{.Agda} 与 `b4`{.Agda}。
 <!--ja-->
 ## フレームが要求できる関係
 
-フレームは、拡張された環境で成り立つべき関係を未定のまま残す。七つの節には三つの関係が必要で、四つ目がその族を完成させる。各関係は、そのフレームの拡張された環境における論理式である。`C`{.Agda} の集合は、二項の場合は位置 `sh4 C`{.Agda}、一項の場合は `sh3 C`{.Agda} にあり、これらのずらしが集合を束縛されたスロットの外へ移す。`appAt f x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の値の対が `f`{.Agda} の集合に属することを述べる。
+フレームは、拡張された環境で成り立つべき関係を未定のまま残す。七つの節には三つの関係が必要である。各関係は、そのフレームの拡張された環境における論理式である。`C`{.Agda} の集合は、二項の場合は位置 `sh4 C`{.Agda}、一項の場合は `sh3 C`{.Agda} にあり、これらのずらしが集合を束縛されたスロットの外へ移す。`appAt f x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の値の対が `f`{.Agda} の集合に属することを述べる。
 
-**構成** (`bothSameAt`{.Agda} `oneSameAt`{.Agda})
-
-- `bothSameAt`{.Agda} は、二つの部分式の鍵がともにあることを要求する。そのアリティは鍵のアリティ `n4`{.Agda} であり、ペイロードはそれぞれ `a4`{.Agda} と `b4`{.Agda} である。
-- `oneSameAt`{.Agda} は、一つの部分式の鍵があることを要求する。そのアリティは `n3`{.Agda}、ペイロードは `a3`{.Agda} である。同じアリティに部分式をちょうど一つもつ構成子はないので、七つの節はどれもこれを使わない。
+**構成** (`bothSameAt`{.Agda}) 関係 `bothSameAt`{.Agda} は、二つの部分式の鍵がともにあることを要求する。そのアリティは鍵のアリティ `n4`{.Agda} であり、ペイロードはそれぞれ `a4`{.Agda} と `b4`{.Agda} である。
 <!--/-->
 
 ```agda
   bothSameAt : Fin n → Formula S (4 + n)
   bothSameAt C = appAt (sh4 C) n4 a4 ∧̇ appAt (sh4 C) n4 b4
-
-  oneSameAt : Fin n → Formula S (3 + n)
-  oneSameAt C = appAt (sh3 C) n3 a3
 ```
 
 <!--en-->
@@ -430,48 +418,6 @@ Here `δ`{.Agda} is the extended environment of the frame, and `r`{.Agda} is the
     δ : Vec S (4 + n)
     δ = b ∷ a ∷ ar ∷ c ∷ γ
     r = binShape-out C k (bothSameAt C) γ h c ar a b c∈ shape
-```
-
-<!--en-->
-**Lemma** (`unSameClosed-out`{.Agda}) The unary frame at the relation `oneSameAt`{.Agda} is read in the same way, with one subformula key. Suppose that `γ`{.Agda} satisfies `unShapeAt C k (oneSameAt C)`{.Agda}, and let `c`{.Agda}, `ar`{.Agda} and `a`{.Agda} be elements of `S`{.Agda}.
-<!--zh-->
-**引理** (`unSameClosed-out`{.Agda}) 一元框架在关系 `oneSameAt`{.Agda} 处以同样的方式读取，只是只有一个子公式的键。设 `γ`{.Agda} 满足 `unShapeAt C k (oneSameAt C)`{.Agda}，并设 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda} 是 `S`{.Agda} 的元素。
-<!--ja-->
-**補題** (`unSameClosed-out`{.Agda}) 関係 `oneSameAt`{.Agda} での一項のフレームも同じように読む。部分式の鍵は一つである。`γ`{.Agda} が `unShapeAt C k (oneSameAt C)`{.Agda} を充足するとし、`c`{.Agda}、`ar`{.Agda}、`a`{.Agda} を `S`{.Agda} の要素とする。
-<!--/-->
-
-```agda
-  unSameClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ unShapeAt C k (oneSameAt C) ⟩♯
-    → (c ar a : S)
-```
-
-<!--en-->
-If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agda}, tag `k`{.Agda} and payload `a`{.Agda}, then the subformula key `pr ar a`{.Agda} belongs to the set at `C`{.Agda}.
-<!--zh-->
-若 `c`{.Agda} 属于 `C`{.Agda} 处的集合，且是元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 的键，则子公式的键 `pr ar a`{.Agda} 属于 `C`{.Agda} 处的集合。
-<!--ja-->
-`c`{.Agda} が `C`{.Agda} の集合に属し、アリティ `ar`{.Agda}、タグ `k`{.Agda}、ペイロード `a`{.Agda} の鍵であるなら、部分式の鍵 `pr ar a`{.Agda} は `C`{.Agda} の集合に属する。
-<!--/-->
-
-```agda
-    → c .fst ∈ᵗ (lookup C γ) .fst
-    → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-    → pr (ar .fst) (a .fst) ∈ᵗ (lookup C γ) .fst
-```
-
-<!--en-->
-**Proof** The relation `oneSameAt C`{.Agda} is a single application, so `appAt-adequate`{.Agda} converts the result of `unShape-out`{.Agda} directly into the required membership.
-<!--zh-->
-**证明** 关系 `oneSameAt C`{.Agda} 只是一个作用，所以 `appAt-adequate`{.Agda} 直接把 `unShape-out`{.Agda} 的结果转换成所需的成员关系。
-<!--ja-->
-**証明** 関係 `oneSameAt C`{.Agda} は一つの適用だけなので、`appAt-adequate`{.Agda} が `unShape-out`{.Agda} の結果をそのまま求める帰属関係に変換する。
-<!--/-->
-
-```agda
-  unSameClosed-out C k γ h c ar a c∈ shape =
-    subst ⟨_⟩♯ (appAt-adequate (sh3 C) n3 a3 (a ∷ ar ∷ c ∷ γ))
-      (unShape-out C k (oneSameAt C) γ h c ar a c∈ shape)
 ```
 
 <!--en-->
@@ -897,49 +843,6 @@ The second component does the same for `pr ar b`{.Agda}.
 ```agda
       , subst ⟨_⟩♯ (sym (appAt-adequate (sh4 C) n4 b4 (b ∷ a ∷ ar ∷ c ∷ γ)))
           (g c ar a b c∈ sh .snd))
-```
-
-<!--en-->
-**Lemma** (`unSameClosed-in`{.Agda}) The same holds for the unary frame at the relation `oneSameAt`{.Agda}. Let `g`{.Agda} be a function that takes three elements `c`{.Agda}, `ar`{.Agda}, `a`{.Agda} of `S`{.Agda}, the membership of `c`{.Agda} in the set at `C`{.Agda}
-<!--zh-->
-**引理** (`unSameClosed-in`{.Agda}) 对关系 `oneSameAt`{.Agda} 处的一元框架同样成立。设 `g`{.Agda} 是这样的函数：它接受 `S`{.Agda} 的三个元素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}，`c`{.Agda} 属于 `C`{.Agda} 处集合的成员关系
-<!--ja-->
-**補題** (`unSameClosed-in`{.Agda}) 関係 `oneSameAt`{.Agda} での一項のフレームについても同じことが成り立つ。`g`{.Agda} を、`S`{.Agda} の三つの要素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda} と、`c`{.Agda} が `C`{.Agda} の集合に属するという帰属関係
-<!--/-->
-
-```agda
-  unSameClosed-in : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ((c ar a : S)
-       → c .fst ∈ᵗ (lookup C γ) .fst
-```
-
-<!--en-->
-and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{.Agda} and payload `a`{.Agda}, to the membership of the subformula key `pr ar a`{.Agda}. Then `γ`{.Agda} satisfies `unShapeAt C k (oneSameAt C)`{.Agda}.
-<!--zh-->
-以及把 `c`{.Agda} 呈现为元数 `ar`{.Agda}、标签 `k`{.Agda}、载荷 `a`{.Agda} 的键的等式，映到子公式的键 `pr ar a`{.Agda} 的成员关系。那么 `γ`{.Agda} 满足 `unShapeAt C k (oneSameAt C)`{.Agda}。
-<!--ja-->
-および `c`{.Agda} をアリティ `ar`{.Agda}、タグ `k`{.Agda}、ペイロード `a`{.Agda} の鍵として表す等式から、部分式の鍵 `pr ar a`{.Agda} の帰属関係への関数とする。このとき `γ`{.Agda} は `unShapeAt C k (oneSameAt C)`{.Agda} を充足する。
-<!--/-->
-
-```agda
-       → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-       → pr (ar .fst) (a .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ unShapeAt C k (oneSameAt C) ⟩♯
-```
-
-<!--en-->
-**Proof** The frame introduction `unShape-in`{.Agda} at `oneSameAt C`{.Agda} leaves one application, and `appAt-adequate`{.Agda} turns the membership returned by `g`{.Agda} into its satisfaction.
-<!--zh-->
-**证明** 在 `oneSameAt C`{.Agda} 处的框架引入 `unShape-in`{.Agda} 只剩一个作用，`appAt-adequate`{.Agda} 把 `g`{.Agda} 返回的成员关系变成它的满足关系。
-<!--ja-->
-**証明** `oneSameAt C`{.Agda} でのフレームの導入 `unShape-in`{.Agda} は適用を一つだけ残し、`appAt-adequate`{.Agda} が `g`{.Agda} の返す帰属関係をその充足に変える。
-<!--/-->
-
-```agda
-  unSameClosed-in C k γ g = unShape-in C k (oneSameAt C) γ
-    (λ c ar a c∈ sh →
-      subst ⟨_⟩♯ (sym (appAt-adequate (sh3 C) n3 a3 (a ∷ ar ∷ c ∷ γ)))
-        (g c ar a c∈ sh))
 ```
 
 <!--en-->

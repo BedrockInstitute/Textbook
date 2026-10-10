@@ -153,19 +153,6 @@ Membership in the domain is a one-place predicate on the carrier.
 ```
 
 <!--en-->
-**Fact** (`isPropMem`{.Agda}) Membership is proposition-valued, so any two proofs that `x`{.Agda} belongs to `D`{.Agda} are equal. A construction can therefore depend on such a proof without carrying extra data.
-<!--zh-->
-**事实** (`isPropMem`{.Agda}) 成员关系取值于命题，所以 `x`{.Agda} 属于 `D`{.Agda} 的任意两个证明相等。因此构造可以依赖这样的证明，而不携带额外的数据。
-<!--ja-->
-**事実** (`isPropMem`{.Agda}) 帰属は命題値なので、`x`{.Agda} が `D`{.Agda} に属することの任意の二つの証明は等しい。したがって構成は、余分なデータを運ぶことなく、そのような証明に依存できる。
-<!--/-->
-
-```agda
-  isPropMem : (x : S) → isProp (Mem x)
-  isPropMem x = (x .fst ∈ D .fst) .fst .snd
-```
-
-<!--en-->
 The members of `D`{.Agda} are presented by a type of indices at level `ℓ`{.Agda}, and each index names a member of the hierarchy.
 
 **Construction** (`Dom`{.Agda} `↪`{.Agda})

@@ -354,27 +354,28 @@ We can now assemble the frame. The formula takes a formula `pin`{.Agda} over the
 
 ```agda
 private
-  satGraphOn : ∀ {n} → Formula S (14 + n)
-             → Fin n → Fin n → Formula S n
+  opaque
+    satGraphOn : ∀ {n} → Formula S (14 + n)
+               → Fin n → Fin n → Formula S n
 ```
 
 <!--en-->
-The table and the key set are bound, not named, so a value is justified by any admissible table: the formula asserts that some admissible table records the pair.
+The table and the key set are bound, not named, so a value is justified by any admissible table: the formula asserts that some admissible table records the pair. The construction is opaque, so satisfying it at a concrete environment does not evaluate its body; only the two lemmas of the next section unfold it.
 <!--zh-->
-表与键集是被约束的，而不是被点名的，所以一个取值可以由任何合格的表来证成：该公式断言某张合格的表记录了这个对。
+表与键集是被约束的，而不是被点名的，所以一个取值可以由任何合格的表来证成：该公式断言某张合格的表记录了这个对。这个构造是不透明的，所以在具体环境中满足它时不会求值其主体；只有下一节的两个引理展开它。
 <!--ja-->
-表と鍵集合は名指されるのではなく束縛されるので、値は任意の条件を満たす表で正当化される。論理式が主張するのは、条件を満たすある表がその対を記録することである。
+表と鍵集合は名指されるのではなく束縛されるので、値は任意の条件を満たす表で正当化される。論理式が主張するのは、条件を満たすある表がその対を記録することである。この構成は不透明なので、具体的な環境で充足するときに本体は評価されない。それを展開するのは次の節の二つの補題だけである。
 <!--/-->
 
 ```agda
-  satGraphOn pin x y =
-    ∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (( pin
-      ∧̇ ( numsAt
-      ∧̇ ( towerAt Ei Bi (NN f0)
-      ∧̇ ( closedAt Ci
-      ∧̇ ( domAt Ti Ci
-      ∧̇ ( appAt Ti (sh14 x) (sh14 y)
-      ∧̇ tableAt Ti Bi Ci Ei NN ))))))))))))))))))))
+    satGraphOn pin x y =
+      ∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (( pin
+        ∧̇ ( numsAt
+        ∧̇ ( towerAt Ei Bi (NN f0)
+        ∧̇ ( closedAt Ci
+        ∧̇ ( domAt Ti Ci
+        ∧̇ ( appAt Ti (sh14 x) (sh14 y)
+        ∧̇ tableAt Ti Bi Ci Ei NN ))))))))))))))))))))
 ```
 
 <!--en-->
@@ -424,6 +425,19 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <div class="submodule-fold-content">
 
 <!--en-->
+The two lemmas below unfold the opaque definition of `satGraphOn`{.Agda}.
+<!--zh-->
+下面两个引理展开 `satGraphOn`{.Agda} 的不透明定义。
+<!--ja-->
+以下の二つの補題は `satGraphOn`{.Agda} の不透明な定義を展開する。
+<!--/-->
+
+```agda
+    opaque
+      unfolding satGraphOn
+```
+
+<!--en-->
 **Lemma** (`graphOn-in`{.Agda}) Suppose that `rd`{.Agda} reads the carrier condition: for any tags and sets whose carrier agrees with `W`{.Agda}, the condition `pin`{.Agda} holds at the assembled environment. Then a witness, under the sheaf existential, gives a satisfaction of `satGraphOn pin x y`{.Agda}.
 <!--zh-->
 **引理** (`graphOn-in`{.Agda}) 设 `rd`{.Agda} 读取载体条件：对任意标签与集合，只要其载体与 `W`{.Agda} 一致，条件 `pin`{.Agda} 就在装配出的环境中成立。那么层化存在量化之下的见证给出 `satGraphOn pin x y`{.Agda} 的满足。
@@ -432,9 +446,9 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--/-->
 
 ```agda
-    graphOn-in : ((ν : Fin 10 → S) (E C T b : S) → b .fst ≡ W .fst
-                   → ⟨ ev ν E C T b γ ⊨ pin ⟩♯)
-               → ∥ GraphWitOn W x y γ ∥♯[ ℓ ] → ⟨ γ ⊨ satGraphOn pin x y ⟩♯
+      graphOn-in : ((ν : Fin 10 → S) (E C T b : S) → b .fst ≡ W .fst
+                     → ⟨ ev ν E C T b γ ⊨ pin ⟩♯)
+                 → ∥ GraphWitOn W x y γ ∥♯[ ℓ ] → ⟨ γ ⊨ satGraphOn pin x y ⟩♯
 ```
 
 <!--en-->
@@ -446,20 +460,20 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--/-->
 
 ```agda
-    graphOn-in rd = map♯
-      (λ { (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12))))))))))) →
-          ν f9
-        , ∣ ν f8 , ∣ ν f7 , ∣ ν f6 , ∣ ν f5 , ∣ ν f4
-        , ∣ ν f3 , ∣ ν f2 , ∣ ν f1 , ∣ ν f0 , ∣ E , ∣ C , ∣ T , ∣ b
-        , ( rd ν E C T b eb
-          , ( nums-in ν E C T b γ tg
-          , ( hE
-          , ( hc
-          , ( hd
-          , ( subst ⟨_⟩♯
-                (sym (appAt-adequate Ti (sh14 x) (sh14 y) (ev ν E C T b γ))) ha
-            , h12 ))))))
-          ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ })
+      graphOn-in rd = map♯
+        (λ { (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12))))))))))) →
+            ν f9
+          , ∣ ν f8 , ∣ ν f7 , ∣ ν f6 , ∣ ν f5 , ∣ ν f4
+          , ∣ ν f3 , ∣ ν f2 , ∣ ν f1 , ∣ ν f0 , ∣ E , ∣ C , ∣ T , ∣ b
+          , ( rd ν E C T b eb
+            , ( nums-in ν E C T b γ tg
+            , ( hE
+            , ( hc
+            , ( hd
+            , ( subst ⟨_⟩♯
+                  (sym (appAt-adequate Ti (sh14 x) (sh14 y) (ev ν E C T b γ))) ha
+              , h12 ))))))
+            ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ })
 ```
 
 <!--en-->
@@ -471,9 +485,9 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--/-->
 
 ```agda
-    graphOn-out : ((ν : Fin 10 → S) (E C T b : S)
-                    → ⟨ ev ν E C T b γ ⊨ pin ⟩♯ → b .fst ≡ W .fst)
-                → ⟨ γ ⊨ satGraphOn pin x y ⟩♯ → ∥ GraphWitOn W x y γ ∥♯[ ℓ ]
+      graphOn-out : ((ν : Fin 10 → S) (E C T b : S)
+                      → ⟨ ev ν E C T b γ ⊨ pin ⟩♯ → b .fst ≡ W .fst)
+                  → ⟨ γ ⊨ satGraphOn pin x y ⟩♯ → ∥ GraphWitOn W x y γ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -485,31 +499,31 @@ The theorems sit in a submodule that fixes the carrier condition `pin`{.Agda}, t
 <!--/-->
 
 ```agda
-    graphOn-out rd h = bind♯ h (λ { (n9 , h9) →
-      bind♯ h9 (λ { (n8 , h8) →
-      bind♯ h8 (λ { (n7 , h7) →
-      bind♯ h7 (λ { (n6 , h6) →
-      bind♯ h6 (λ { (n5 , h5) →
-      bind♯ h5 (λ { (n4 , h4) →
-      bind♯ h4 (λ { (n3 , h3) →
-      bind♯ h3 (λ { (n2 , h2) →
-      bind♯ h2 (λ { (n1 , h1) →
-      bind♯ h1 (λ { (n0 , h0) →
-      bind♯ h0 (λ { (E , hE') →
-      bind♯ hE' (λ { (C , hC') →
-      bind♯ hC' (λ { (T , hT') →
-      map♯ (λ { (b , (hpin , (hnum , (hE , (hc , (hd , (ha , h12))))))) →
-        let ν : Fin 10 → S
-            ν = ν' n0 n1 n2 n3 n4 n5 n6 n7 n8 n9
-        in ν , (E , (C , (T , (b , (rd ν E C T b hpin
-           , ( nums-out ν E C T b γ hnum
-           , ( hE
-           , ( hc
-           , ( hd
-           , ( subst ⟨_⟩♯ (appAt-adequate Ti (sh14 x) (sh14 y) (ev ν E C T b γ)) ha
-             , h12 )))))))))) })
-        hT' }) }) }) }) }) }) }) }) }) }) }) }) })
-      where
+      graphOn-out rd h = bind♯ h (λ { (n9 , h9) →
+        bind♯ h9 (λ { (n8 , h8) →
+        bind♯ h8 (λ { (n7 , h7) →
+        bind♯ h7 (λ { (n6 , h6) →
+        bind♯ h6 (λ { (n5 , h5) →
+        bind♯ h5 (λ { (n4 , h4) →
+        bind♯ h4 (λ { (n3 , h3) →
+        bind♯ h3 (λ { (n2 , h2) →
+        bind♯ h2 (λ { (n1 , h1) →
+        bind♯ h1 (λ { (n0 , h0) →
+        bind♯ h0 (λ { (E , hE') →
+        bind♯ hE' (λ { (C , hC') →
+        bind♯ hC' (λ { (T , hT') →
+        map♯ (λ { (b , (hpin , (hnum , (hE , (hc , (hd , (ha , h12))))))) →
+          let ν : Fin 10 → S
+              ν = ν' n0 n1 n2 n3 n4 n5 n6 n7 n8 n9
+          in ν , (E , (C , (T , (b , (rd ν E C T b hpin
+             , ( nums-out ν E C T b γ hnum
+             , ( hE
+             , ( hc
+             , ( hd
+             , ( subst ⟨_⟩♯ (appAt-adequate Ti (sh14 x) (sh14 y) (ev ν E C T b γ)) ha
+               , h12 )))))))))) })
+          hT' }) }) }) }) }) }) }) }) }) }) }) }) })
+        where
 ```
 
 <!--en-->
@@ -521,17 +535,17 @@ The function `ν'`{.Agda} is the one place where the presentation differs: the f
 <!--/-->
 
 ```agda
-      ν' : S → S → S → S → S → S → S → S → S → S → Fin 10 → S
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 zero = a0
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc zero) = a1
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc zero)) = a2
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc zero))) = a3
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc zero)))) = a4
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc zero))))) = a5
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc zero)))))) = a6
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc zero))))))) = a7
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))) = a8
-      ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) = a9
+        ν' : S → S → S → S → S → S → S → S → S → S → Fin 10 → S
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 zero = a0
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc zero) = a1
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc zero)) = a2
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc zero))) = a3
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc zero)))) = a4
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc zero))))) = a5
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc zero)))))) = a6
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc zero))))))) = a7
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))) = a8
+        ν' a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) = a9
 ```
 
 </div>

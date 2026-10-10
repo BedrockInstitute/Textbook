@@ -45,7 +45,6 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
-import FOL.Semantics
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
@@ -124,11 +123,11 @@ open import Cubical.Data.Nat.Order using ( _≤_; left-≤-max; right-≤-max )
 ```
 
 <!--en-->
-Four aliases name the structures in which formulas are read. The structure `𝒮ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The module `AbsL`{.Agda} gives the satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}. Finally `SemV`{.Agda} is the satisfaction of the hierarchy `V♯`{.Agda} itself, whose module `At`{.Agda} reads formulas whose constant names come from an arbitrary type.
+Three aliases name the structures in which formulas are read. The structure `𝒮ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The module `AbsL`{.Agda} gives the satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}.
 <!--zh-->
-四个别名给出读取公式所用的结构。可构造集合的结构 `𝒮ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。模块 `AbsL`{.Agda} 给出公式 `φ`{.Agda} 在可构造集合中的满足关系 `γ ⊨ φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。最后，`SemV`{.Agda} 是层级 `V♯`{.Agda} 自身的满足关系，其模块 `At`{.Agda} 读取常元名取自任意类型的公式。
+三个别名给出读取公式所用的结构。可构造集合的结构 `𝒮ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。模块 `AbsL`{.Agda} 给出公式 `φ`{.Agda} 在可构造集合中的满足关系 `γ ⊨ φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。
 <!--ja-->
-四つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。モジュール `AbsL`{.Agda} は、論理式 `φ`{.Agda} の構成可能集合での充足関係 `γ ⊨ φ`{.Agda} を与える。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。最後に `SemV`{.Agda} は階層 `V♯`{.Agda} 自身の充足関係であり、そのモジュール `At`{.Agda} は、定数名が任意の型から来る論理式を読む。
+三つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。モジュール `AbsL`{.Agda} は、論理式 `φ`{.Agda} の構成可能集合での充足関係 `γ ⊨ φ`{.Agda} を与える。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。
 <!--/-->
 
 ```agda
@@ -137,7 +136,6 @@ module CS = ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
 ```
 
 <!--en-->
@@ -4225,31 +4223,17 @@ The number of parameters of the first witness is decoded by `decode-num`{.Agda},
 ```
 
 <!--en-->
-### Numerals and vectors
+### Vectors
 
-The last helpers serve the construction of the step. **Lemma** (`ω-num`{.Agda}) The statement of `decode-num`{.Agda} is needed again outside the private block, by the construction of the step: a member of `ωʟ`{.Agda} is, in the sense of a sheaf existential, a numeral.
+The last helpers serve the construction of the step. **Construction** (`vecOf`{.Agda}) A function from positions to elements of `SL`{.Agda} is converted into a vector of the same length, by recursion on the length. The step formula needs vectors of parameters, whereas the tuples recovered from environments are functions.
 <!--zh-->
-### 数码与向量
+### 向量
 
-最后几个辅助事实服务于步骤的构造。**引理** (`ω-num`{.Agda}) 步骤的构造在私有块之外也需要 `decode-num`{.Agda} 的陈述：`ωʟ`{.Agda} 的成员在层化存在量化的意义下是数码。
+最后几个辅助事实服务于步骤的构造。**构造** (`vecOf`{.Agda}) 位置到 `SL`{.Agda} 的元素的函数，按长度递归，转成同样长度的向量。步骤公式需要参数向量，而从环境恢复出的参数组是函数。
 <!--ja-->
-### 数項とベクトル
+### ベクトル
 
-最後の補助事項は、操作の構成に使う。**補題** (`ω-num`{.Agda}) 操作の構成は、非公開のブロックの外でも `decode-num`{.Agda} の主張を必要とする。`ωʟ`{.Agda} の要素は、層化存在量化の意味で、数項である。
-<!--/-->
-
-```agda
-    ω-num : (q : CS.S) → q .fst ∈ᵗ ωʟ .fst → ∥ Σ[ n ∶ ℕ ] (q .fst ≡ # n) ∥♯[ ℓ ]
-    ω-num q h = map♯ (λ { (n , e) → lower n , (e ∙ numeralL-fst (lower n)) })
-      (subst ⟨_⟩♯ (ω-specL q) h)
-```
-
-<!--en-->
-**Construction** (`vecOf`{.Agda}) A function from positions to elements of `SL`{.Agda} is converted into a vector of the same length, by recursion on the length. The step formula needs vectors of parameters, whereas the tuples recovered from environments are functions.
-<!--zh-->
-**构造** (`vecOf`{.Agda}) 位置到 `SL`{.Agda} 的元素的函数，按长度递归，转成同样长度的向量。步骤公式需要参数向量，而从环境恢复出的参数组是函数。
-<!--ja-->
-**構成** (`vecOf`{.Agda}) 位置から `SL`{.Agda} の要素への関数を、長さについての再帰で、同じ長さのベクトルに変換する。操作の論理式はパラメータのベクトルを必要とするが、環境から復元される組は関数である。
+最後の補助事項は、操作の構成に使う。**構成** (`vecOf`{.Agda}) 位置から `SL`{.Agda} の要素への関数を、長さについての再帰で、同じ長さのベクトルに変換する。操作の論理式はパラメータのベクトルを必要とするが、環境から復元される組は関数である。
 <!--/-->
 
 ```agda
@@ -4997,16 +4981,16 @@ The two existentials are opened by `bind♯`{.Agda}, the conclusion being a shea
 ```
 
 <!--en-->
-**Lemma** (`searched`{.Agda}) The witness `w`{.Agda} is searched from `Z`{.Agda}. The number of parameters is a numeral, in the sense of a sheaf existential, by `ω-num`{.Agda} and `b-num`{.Agda}, and `AtNum.code`{.Agda} applies.
+**Lemma** (`searched`{.Agda}) The witness `w`{.Agda} is searched from `Z`{.Agda}. The number of parameters is a numeral, in the sense of a sheaf existential, by `decode-num`{.Agda} and `b-num`{.Agda}, and `AtNum.code`{.Agda} applies.
 <!--zh-->
-**引理** (`searched`{.Agda}) 见证 `w`{.Agda} 是从 `Z`{.Agda} 中搜得的。参数个数在层化存在量化的意义下是数码，由 `ω-num`{.Agda} 与 `b-num`{.Agda} 得出，随后 `AtNum.code`{.Agda} 适用。
+**引理** (`searched`{.Agda}) 见证 `w`{.Agda} 是从 `Z`{.Agda} 中搜得的。参数个数在层化存在量化的意义下是数码，由 `decode-num`{.Agda} 与 `b-num`{.Agda} 得出，随后 `AtNum.code`{.Agda} 适用。
 <!--ja-->
-**補題** (`searched`{.Agda}) 証人 `w`{.Agda} は `Z`{.Agda} から探索される。パラメータの個数は、層化存在量化の意味で、`ω-num`{.Agda} と `b-num`{.Agda} により数項であり、`AtNum.code`{.Agda} が適用される。
+**補題** (`searched`{.Agda}) 証人 `w`{.Agda} は `Z`{.Agda} から探索される。パラメータの個数は、層化存在量化の意味で、`decode-num`{.Agda} と `b-num`{.Agda} により数項であり、`AtNum.code`{.Agda} が適用される。
 <!--/-->
 
 ```agda
       searched : ∥ Searched Z (w .fst) ∥♯[ ℓ ]
-      searched = bind♯ (ω-num k (Rd.b-num h)) (λ { (n , qk) → AtNum.code n qk })
+      searched = bind♯ (decode-num k (Rd.b-num h)) (λ { (n , qk) → AtNum.code n qk })
 ```
 
 <!--en-->

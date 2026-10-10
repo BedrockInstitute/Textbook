@@ -1629,18 +1629,6 @@ The fixed packaged birth stage `d`{.Agda} and the certificate `hb`{.Agda}.
 ```
 
 <!--en-->
-The sheafified accessibility `WS`{.Agda} of the local order at `d`{.Agda}.
-<!--zh-->
-`d`{.Agda} 处局部序的层化可及性 `WS`{.Agda}。
-<!--ja-->
-`d`{.Agda} での局所的な順序の層化された到達可能性 `WS`{.Agda} である。
-<!--/-->
-
-```agda
-        module WS = Sheafified (λ u v → ⟨ stepIn d .fst u v ⟩♯) ℓ
-```
-
-<!--en-->
 The inner motive `Z u`{.Agda} says that every member `c`{.Agda} born at `d`{.Agda} whose underlying set is the set of `u`{.Agda} is accessible for the main relation.
 <!--zh-->
 内层动机 `Z u`{.Agda} 说：在 `d`{.Agda} 处诞生、[底层]{.gloss}集合就是 `u`{.Agda} 的集合的每个元素 `c`{.Agda}，对主关系都可及。

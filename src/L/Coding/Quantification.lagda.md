@@ -43,25 +43,23 @@ open import L.Coding.PairFormulas {ℓ} Ω♯r using ( Δ₀-prAt; ∈pair-intro
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; sucAtL-adequate; i0; i1; i11; sh )
-import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
 ```
 
 <!--en-->
 ## Elements of the model and satisfaction
 
-A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy. The alias `E`{.Agda} abbreviates the module of pair expressions.
+A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy.
 <!--zh-->
 ## 模型的元素与满足关系
 
-码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。别名 `E`{.Agda} 是有序对表达式模块的缩写。
+码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。
 <!--ja-->
 ## モデルの要素と充足関係
 
-符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。別名 `E`{.Agda} は順序対の式のモジュールの略記である。
+符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。
 <!--/-->
 
 ```agda
-module E = CodingExpressions.PairExpression
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 open ZFStructure 𝒮ʟ using ( S )

@@ -38,8 +38,6 @@ open import Base.DoubleNegationSheaf
 open import Base.Resizing using ( NullResizing )
 open import Base.ResizedLEM using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
-import FOL.Semantics as Semantics
 ```
 
 <!--en-->
@@ -477,22 +475,6 @@ The operation `leastOf`{.Agda} applies `leastExists`{.Agda} with internal exclud
   leastOf P t = extractLeast w setA sA P (leastExists w
     (λ Q → Classical.byCases nr Q ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)) P t)
 ```
-
-<!--en-->
-Model-facing constructions normally need a narrower boundary. If `P`{.Agda} is supplied through `FormulaPredicate`{.Agda}, its formula, environment, and reading theorem travel with it, and the truth values are those of the logic of null propositions; `leastOfFormula`{.Agda} performs the same search but makes that definability evidence part of the theorem's input. Formula-facing code should call `leastOfFormula`{.Agda}.
-<!--zh-->
-面向模型的构造通常需要更窄的边界。若通过 `FormulaPredicate`{.Agda} 供给 `P`{.Agda}，它的公式、环境与读取定理便会随之同行，真值则取零化命题逻辑的真值；`leastOfFormula`{.Agda} 执行同样的搜索，但把这份可定义性证据纳入定理的输入。面向公式的代码应调用 `leastOfFormula`{.Agda}。
-<!--ja-->
-モデルに面する構成には通常、より狭い境界が要る。`P`{.Agda} を `FormulaPredicate`{.Agda} を通して与えれば、その論理式、環境、読み取り定理も一緒に運ばれ、真理値は零化命題の論理のものになる。`leastOfFormula`{.Agda} は同じ探索を行うが、この定義可能性の証拠を定理の入力の一部にする。論理式に面するコードは `leastOfFormula`{.Agda} を使うべきである。
-<!--/-->
-
-```agda
-  leastOfFormula : ∀ {ℓk} {𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)}
-      {K : Type ℓk} {ι : K → ZFStructure.S 𝒮} {P : A → Ω♯⁺ ℓ}
-    → Semantics.FormulaPredicate 𝒮 (sheafTruth _) A K ι P
-    → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast w P a
-  leastOfFormula {P = P} defined = leastOf P
-```
 </div>
 </details>
 
@@ -581,13 +563,13 @@ The three clauses of `fromNat` complete the translation. Reading them together s
 <!--en-->
 ## Recap
 
-Strict well-orders can now be passed around as a single structure, compared by trichotomy, and searched for least witnesses. `SWO♯`{.Agda} gathers the relation with its four laws, stated with the sheaf existential and sheafified accessibility. `leastExistsBy`{.Agda} finds a least witness inside the sheaf existential from decisions of its questions, `leastExists`{.Agda} supplies the decisions from internal excluded middle, `extractLeast`{.Agda} turns the existential into an element, and `leastOf`{.Agda}, in the module `Least`{.Agda}, extracts an actual one when the carrier is a set and a sheaf, while `leastOfFormula`{.Agda} requires a formula, environment, and reading theorem before model-facing code can use the same search. The natural-number instance `natOrder`{.Agda} shows how a concrete order is assembled into the bundle. Classical reasoning enters only as the decision asked at each descent step of the search; it is free when the questions have small copies, and otherwise its only cost is null resizing, never an external excluded middle. The bundle definition, its laws and the natural-number order use neither.
+Strict well-orders can now be passed around as a single structure, compared by trichotomy, and searched for least witnesses. `SWO♯`{.Agda} gathers the relation with its four laws, stated with the sheaf existential and sheafified accessibility. `leastExistsBy`{.Agda} finds a least witness inside the sheaf existential from decisions of its questions, `leastExists`{.Agda} supplies the decisions from internal excluded middle, `extractLeast`{.Agda} turns the existential into an element, and `leastOf`{.Agda}, in the module `Least`{.Agda}, extracts an actual one when the carrier is a set and a sheaf. The natural-number instance `natOrder`{.Agda} shows how a concrete order is assembled into the bundle. Classical reasoning enters only as the decision asked at each descent step of the search; it is free when the questions have small copies, and otherwise its only cost is null resizing, never an external excluded middle. The bundle definition, its laws and the natural-number order use neither.
 <!--zh-->
 ## 小结
 
-现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExistsBy`{.Agda} 借其问题的判定在层化存在量化之内找到最小见证，`leastExists`{.Agda} 由内部排中律提供这些判定，`extractLeast`{.Agda} 把存在量化变成元素，而当载体既是集合又是[层]{.term-ref #sheaf}时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证；`leastOfFormula`{.Agda} 则要求公式、环境与读取定理齐备，面向模型的代码才能使用同一套搜索。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的判定的形式进入；问题有小副本时它是免费的，否则它唯一的代价是零化命题降级，从不假设外部的排中律。束的定义、其定律与自然数序本身两者都不涉及。
+现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，三分律用层化存在量化陈述，良基性用层化的可及性陈述。`leastExistsBy`{.Agda} 借其问题的判定在层化存在量化之内找到最小见证，`leastExists`{.Agda} 由内部排中律提供这些判定，`extractLeast`{.Agda} 把存在量化变成元素，而当载体既是集合又是[层]{.term-ref #sheaf}时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的判定的形式进入；问题有小副本时它是免费的，否则它唯一的代价是零化命题降级，从不假设外部的排中律。束的定义、其定律与自然数序本身两者都不涉及。
 <!--ja-->
 ## まとめ
 
-これで狭義整列順序を一つの構造として受け渡し、三分律で比較し、最小の証人を探索できるようになった。`SWO♯`{.Agda} は関係と四つの法則をまとめ、三分律は層化存在量化で、整礎性は層化された到達可能性で述べる。`leastExistsBy`{.Agda} は問いの判定から層化存在量化の内部で最小の証人を見つけ、`leastExists`{.Agda} は内部排中律から判定を与え、`extractLeast`{.Agda} は存在量化を要素に変え、台が集合かつ層のとき、モジュール `Least`{.Agda} の `leastOf`{.Agda} が実際の最小の証人を取り出す。`leastOfFormula`{.Agda} は論理式、環境、読み取り定理を要求してから、モデルに面するコードに同じ探索を許す。自然数の実例 `natOrder`{.Agda} は、具体的な順序をこの束に組み立てる方法を示す。古典的な推論が入るのは探索の各降下段階で問われる判定としてだけである。問いが小さな複製をもてばそれは無償であり、そうでなければ代価は零化命題リサイズだけで、外部の排中律は仮定されない。束の定義、その法則、そして自然数の順序は、どちらにも触れない。
+これで狭義整列順序を一つの構造として受け渡し、三分律で比較し、最小の証人を探索できるようになった。`SWO♯`{.Agda} は関係と四つの法則をまとめ、三分律は層化存在量化で、整礎性は層化された到達可能性で述べる。`leastExistsBy`{.Agda} は問いの判定から層化存在量化の内部で最小の証人を見つけ、`leastExists`{.Agda} は内部排中律から判定を与え、`extractLeast`{.Agda} は存在量化を要素に変え、台が集合かつ層のとき、モジュール `Least`{.Agda} の `leastOf`{.Agda} が実際の最小の証人を取り出す。自然数の実例 `natOrder`{.Agda} は、具体的な順序をこの束に組み立てる方法を示す。古典的な推論が入るのは探索の各降下段階で問われる判定としてだけである。問いが小さな複製をもてばそれは無償であり、そうでなければ代価は零化命題リサイズだけで、外部の排中律は仮定されない。束の定義、その法則、そして自然数の順序は、どちらにも触れない。
 <!--/-->

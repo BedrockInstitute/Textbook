@@ -1033,36 +1033,25 @@ The `BinSucc`{.Agda} case is the second clause of the pair: the term part comes 
 ```
 
 <!--en-->
-**Construction** (`UnSame`{.Agda} `UnSucc`{.Agda}) The one-part shapes have the same two forms.
-
-- `UnSame`{.Agda} says that the key `pr N a`{.Agda} of the part, at the same arity, is in `D`{.Agda}.
-- `UnSucc`{.Agda} says that the key `pr (sucV N) a`{.Agda} of the part, at the successor arity, is in `D`{.Agda}, as the unbounded quantifiers demand.
+**Construction** (`UnSucc`{.Agda}) The one-part shape that the unbounded quantifiers demand says that the key `pr (sucV N) a`{.Agda} of the part, at the successor arity, is in `D`{.Agda}.
 <!--zh-->
-**构造** (`UnSame`{.Agda} `UnSucc`{.Agda}) 含一个部分的形状有同样的两种形式。
-
-- `UnSame`{.Agda} 说该部分在同一元数下的键 `pr N a`{.Agda} 在 `D`{.Agda} 中。
-- `UnSucc`{.Agda} 说该部分在后继元数下的键 `pr (sucV N) a`{.Agda} 在 `D`{.Agda} 中，这是无界量词所要求的。
+**构造** (`UnSucc`{.Agda}) 无界量词所要求的含一个部分的形状说：该部分在后继元数下的键 `pr (sucV N) a`{.Agda} 在 `D`{.Agda} 中。
 <!--ja-->
-**構成** (`UnSame`{.Agda} `UnSucc`{.Agda}) 部分が一つの形にも同じ二つの形がある。
-
-- `UnSame`{.Agda} は、同じアリティでの部分の鍵 `pr N a`{.Agda} が `D`{.Agda} にあることを述べる。
-- `UnSucc`{.Agda} は、後者のアリティでの部分の鍵 `pr (sucV N) a`{.Agda} が `D`{.Agda} にあることを述べる。有界でない量化子がこれを要求する。
+**構成** (`UnSucc`{.Agda}) 有界でない量化子が要求する、部分が一つの形は、後者のアリティでの部分の鍵 `pr (sucV N) a`{.Agda} が `D`{.Agda} にあることを述べる。
 <!--/-->
 
 ```agda
-  UnSame UnSucc : ℕ → S → Type (ℓ-suc ℓ)
-  UnSame k c = Σ[ N ∶ S ] (Σ[ a ∶ S ]
-    ((c .fst ≡ pr (N .fst) (pr (# k) (a .fst))) × (pr (N .fst) (a .fst) ∈ᵗ D)))
+  UnSucc : ℕ → S → Type (ℓ-suc ℓ)
   UnSucc k c = Σ[ N ∶ S ] (Σ[ a ∶ S ]
     ((c .fst ≡ pr (N .fst) (pr (# k) (a .fst))) × (pr (sucV (N .fst)) (a .fst) ∈ᵗ D)))
 ```
 
 <!--en-->
-**Definition** (`PeelWit`{.Agda}) The type `PeelWit c`{.Agda} is the ten-way sum of peeled witnesses. The atoms and falsity keep their shape witnesses `BinWit`{.Agda} and `UnWit`{.Agda}, since they have no formula part. The binary connectives use `BinSame`{.Agda}, the unbounded quantifiers use `UnSucc`{.Agda}, and the bounded quantifiers use `BinSucc`{.Agda}. The type `UnSame`{.Agda} is not used by a tag.
+**Definition** (`PeelWit`{.Agda}) The type `PeelWit c`{.Agda} is the ten-way sum of peeled witnesses. The atoms and falsity keep their shape witnesses `BinWit`{.Agda} and `UnWit`{.Agda}, since they have no formula part. The binary connectives use `BinSame`{.Agda}, the unbounded quantifiers use `UnSucc`{.Agda}, and the bounded quantifiers use `BinSucc`{.Agda}.
 <!--zh-->
-**定义** (`PeelWit`{.Agda}) 类型 `PeelWit c`{.Agda} 是剥离后见证的十路和。原子与 `⊥̇`{.Agda} 没有公式部分，所以保留形状见证 `BinWit`{.Agda} 与 `UnWit`{.Agda}。二元联结词用 `BinSame`{.Agda}，无界量词用 `UnSucc`{.Agda}，有界量词用 `BinSucc`{.Agda}。类型 `UnSame`{.Agda} 没有标签使用。
+**定义** (`PeelWit`{.Agda}) 类型 `PeelWit c`{.Agda} 是剥离后见证的十路和。原子与 `⊥̇`{.Agda} 没有公式部分，所以保留形状见证 `BinWit`{.Agda} 与 `UnWit`{.Agda}。二元联结词用 `BinSame`{.Agda}，无界量词用 `UnSucc`{.Agda}，有界量词用 `BinSucc`{.Agda}。
 <!--ja-->
-**定義** (`PeelWit`{.Agda}) 型 `PeelWit c`{.Agda} は、剥がした後の証人の十路の直和である。原子と `⊥̇`{.Agda} は論理式の部分をもたないので、形の証人 `BinWit`{.Agda} と `UnWit`{.Agda} を保つ。二項の結合子は `BinSame`{.Agda} を、有界でない量化子は `UnSucc`{.Agda} を、有界量化子は `BinSucc`{.Agda} を使う。型 `UnSame`{.Agda} を使うタグはない。
+**定義** (`PeelWit`{.Agda}) 型 `PeelWit c`{.Agda} は、剥がした後の証人の十路の直和である。原子と `⊥̇`{.Agda} は論理式の部分をもたないので、形の証人 `BinWit`{.Agda} と `UnWit`{.Agda} を保つ。二項の結合子は `BinSame`{.Agda} を、有界でない量化子は `UnSucc`{.Agda} を、有界量化子は `BinSucc`{.Agda} を使う。
 <!--/-->
 
 ```agda

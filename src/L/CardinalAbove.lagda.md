@@ -58,19 +58,18 @@ open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
 <!--en-->
 ## Ambient cardinals
 
-The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}, and the constructible universe carries `𝒮ʟ`{.Agda}. We open both as modules, `SV`{.Agda} and `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}.
+The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}, and the constructible universe carries `𝒮ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}.
 <!--zh-->
 ## 环境中的基数
 
-本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮ʟ`{.Agda}。我们把两者都打开为模块 `SV`{.Agda} 与 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。
+本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。
 <!--ja-->
 ## 周囲の階層の基数
 
-本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮ʟ`{.Agda} をもつ。両者をモジュール `SV`{.Agda} と `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。
+本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮ʟ`{.Agda} をもつ。後者をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。
 <!--/-->
 
 ```agda
-module SV = ZFStructure 𝒮ᵥ
 module SL = ZFStructure 𝒮ʟ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```

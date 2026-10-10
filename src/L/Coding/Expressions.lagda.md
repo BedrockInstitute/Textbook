@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds inside the constructible universe the formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. The readers, `sucAtL`{.Agda} and `consAtL`{.Agda} come with adequacy theorems identifying their satisfaction in the model with an equation between ambient sets. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter builds inside the constructible universe the formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. The readers, `sucAtL`{.Agda} and `consAtL`{.Agda} come with adequacy theorems identifying their satisfaction in the model with an equation between ambient sets. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与双重元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}) 与双重元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二重のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}) と二重のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -781,21 +781,6 @@ tagAtL-adequate s k x γ = PairExpression.adequate
 ```
 
 <!--en-->
-**Construction** (`tagPairAtL`{.Agda}) For a payload that is itself a pair, the formula `tagPairAtL s k a b`{.Agda} reads the numeral `k`{.Agda} paired with the pair of the entries at `a`{.Agda} and `b`{.Agda}, a tag over two components.
-<!--zh-->
-**构造** (`tagPairAtL`{.Agda}) 当载荷本身是一个对时，公式 `tagPairAtL s k a b`{.Agda} 读出数码 `k`{.Agda} 与 `a`{.Agda}、`b`{.Agda} 处元素所成之对的配对，即两个分量之上的标签。
-<!--ja-->
-**構成** (`tagPairAtL`{.Agda}) ペイロードがそれ自身対であるとき、論理式 `tagPairAtL s k a b`{.Agda} は、数項 `k`{.Agda} と、`a`{.Agda}、`b`{.Agda} の要素の対との対を読む。二つの成分の上のタグである。
-<!--/-->
-
-```agda
-tagPairAtL : ∀ {n} → Fin n → ℕ → Fin n → Fin n → Formula S n
-tagPairAtL s k a b = PairExpression.read
-  (PairExpression.pair (PairExpression.numeral k)
-    (PairExpression.pair (PairExpression.slot a) (PairExpression.slot b))) id s
-```
-
-<!--en-->
 ## Sets by extension
 
 Many clauses must say which members a set has rather than recognize a pair. The formula `extAt y φ`{.Agda} says that the set at `y`{.Agda} has exactly the members that satisfy the condition `φ`{.Agda}: it is the conjunction of two universally quantified implications, one from membership to `φ`{.Agda} and one back. It describes a candidate set and says nothing about whether such a set exists.
@@ -1267,13 +1252,13 @@ The last path moves the two remaining lookups to projections of lookups in `γ`{
 <!--en-->
 ## Recap
 
-The reader `read`{.Agda} of the expression language recognizes a compound value inside the model through a constructible intermediate set, and `adequate`{.Agda} identifies its satisfaction with an equation between sets, in the directions `out`{.Agda} and `into`{.Agda}. Its application `member`{.Agda} places the value of an expression in the interpretation of a term. The tag and key readers `tagAtL`{.Agda}, `tagPairAtL`{.Agda}, `arityTagPairAtL`{.Agda} and `arityTagAtL`{.Agda} are specializations of it, and `tagAtL-adequate`{.Agda}, `arityTagPairAtL-adequate`{.Agda} and `arityTagAtL-adequate`{.Agda} read off their meaning. The formula `extAt`{.Agda} describes a set by its members, with the readers `extAt-out`{.Agda} and `extAt-in`{.Agda} and the introduction `extAt-in-both`{.Agda}, and `envSetAt`{.Agda} uses it to describe the set of environments. Finally `sucAtL`{.Agda} and `consAtL`{.Agda} lift the successor and the extension of an environment from the hierarchy to the model, with adequacy theorems obtained from the transfer theorem. Thus every compound value that a coded satisfaction recursion has to recognize can be described by a formula in the model, together with an equation between ambient sets that says what the formula means.
+The reader `read`{.Agda} of the expression language recognizes a compound value inside the model through a constructible intermediate set, and `adequate`{.Agda} identifies its satisfaction with an equation between sets, in the directions `out`{.Agda} and `into`{.Agda}. Its application `member`{.Agda} places the value of an expression in the interpretation of a term. The tag and key readers `tagAtL`{.Agda}, `arityTagPairAtL`{.Agda} and `arityTagAtL`{.Agda} are specializations of it, and `tagAtL-adequate`{.Agda}, `arityTagPairAtL-adequate`{.Agda} and `arityTagAtL-adequate`{.Agda} read off their meaning. The formula `extAt`{.Agda} describes a set by its members, with the readers `extAt-out`{.Agda} and `extAt-in`{.Agda} and the introduction `extAt-in-both`{.Agda}, and `envSetAt`{.Agda} uses it to describe the set of environments. Finally `sucAtL`{.Agda} and `consAtL`{.Agda} lift the successor and the extension of an environment from the hierarchy to the model, with adequacy theorems obtained from the transfer theorem. Thus every compound value that a coded satisfaction recursion has to recognize can be described by a formula in the model, together with an equation between ambient sets that says what the formula means.
 <!--zh-->
 ## 小结
 
-表达式语言的读式 `read`{.Agda} 通过一个可构造的中间集合在模型内部识别复合值，`adequate`{.Agda} 把它的满足关系等同于集合之间的等式，方向由 `out`{.Agda} 与 `into`{.Agda} 给出。它的应用 `member`{.Agda} 把表达式的值放进项的解释之中。标签与键的读式 `tagAtL`{.Agda}、`tagPairAtL`{.Agda}、`arityTagPairAtL`{.Agda} 与 `arityTagAtL`{.Agda} 是它的特化，`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda} 与 `arityTagAtL-adequate`{.Agda} 读出它们的含义。公式 `extAt`{.Agda} 按成员描述集合，配有读取引理 `extAt-out`{.Agda}、`extAt-in`{.Agda} 与引入引理 `extAt-in-both`{.Agda}，`envSetAt`{.Agda} 用它描述环境之集。最后，`sucAtL`{.Agda} 与 `consAtL`{.Agda} 把后继和环境扩张从[层级]{.term-ref #hierarchy}提升到模型，它们的充分性定理由转移定理得到。因此，码化满足关系递归要识别的每个复合值，都可以用模型中的一条公式来描述，并配有一个说明这条公式含义的外围集合之间的等式。
+表达式语言的读式 `read`{.Agda} 通过一个可构造的中间集合在模型内部识别复合值，`adequate`{.Agda} 把它的满足关系等同于集合之间的等式，方向由 `out`{.Agda} 与 `into`{.Agda} 给出。它的应用 `member`{.Agda} 把表达式的值放进项的解释之中。标签与键的读式 `tagAtL`{.Agda}、`arityTagPairAtL`{.Agda} 与 `arityTagAtL`{.Agda} 是它的特化，`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda} 与 `arityTagAtL-adequate`{.Agda} 读出它们的含义。公式 `extAt`{.Agda} 按成员描述集合，配有读取引理 `extAt-out`{.Agda}、`extAt-in`{.Agda} 与引入引理 `extAt-in-both`{.Agda}，`envSetAt`{.Agda} 用它描述环境之集。最后，`sucAtL`{.Agda} 与 `consAtL`{.Agda} 把后继和环境扩张从[层级]{.term-ref #hierarchy}提升到模型，它们的充分性定理由转移定理得到。因此，码化满足关系递归要识别的每个复合值，都可以用模型中的一条公式来描述，并配有一个说明这条公式含义的外围集合之间的等式。
 <!--ja-->
 ## まとめ
 
-式の言語の読解式 `read`{.Agda} は、構成可能な中間の集合を通して、モデルの内部で複合的な値を認識する。`adequate`{.Agda} はその充足を集合の間の等式と同一視し、その向きは `out`{.Agda} と `into`{.Agda} で与えられる。応用 `member`{.Agda} は、式の値を項の解釈に入れる。タグと鍵の読解式 `tagAtL`{.Agda}、`tagPairAtL`{.Agda}、`arityTagPairAtL`{.Agda}、`arityTagAtL`{.Agda} はその特殊化であり、`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda}、`arityTagAtL-adequate`{.Agda} がそれらの意味を読み取る。論理式 `extAt`{.Agda} は成員によって集合を記述し、読み取りの補題 `extAt-out`{.Agda}、`extAt-in`{.Agda} と導入の補題 `extAt-in-both`{.Agda} をもつ。`envSetAt`{.Agda} はそれを用いて環境の集合を記述する。最後に `sucAtL`{.Agda} と `consAtL`{.Agda} は、後者と環境の拡張を階層からモデルへ持ち上げ、その妥当性定理は転送定理から得られる。したがって、符号化された充足関係の再帰が認識しなければならない複合的な値はどれも、モデルの論理式で記述でき、その意味を述べる周囲の集合の間の等式が対になる。
+式の言語の読解式 `read`{.Agda} は、構成可能な中間の集合を通して、モデルの内部で複合的な値を認識する。`adequate`{.Agda} はその充足を集合の間の等式と同一視し、その向きは `out`{.Agda} と `into`{.Agda} で与えられる。応用 `member`{.Agda} は、式の値を項の解釈に入れる。タグと鍵の読解式 `tagAtL`{.Agda}、`arityTagPairAtL`{.Agda}、`arityTagAtL`{.Agda} はその特殊化であり、`tagAtL-adequate`{.Agda}、`arityTagPairAtL-adequate`{.Agda}、`arityTagAtL-adequate`{.Agda} がそれらの意味を読み取る。論理式 `extAt`{.Agda} は成員によって集合を記述し、読み取りの補題 `extAt-out`{.Agda}、`extAt-in`{.Agda} と導入の補題 `extAt-in-both`{.Agda} をもつ。`envSetAt`{.Agda} はそれを用いて環境の集合を記述する。最後に `sucAtL`{.Agda} と `consAtL`{.Agda} は、後者と環境の拡張を階層からモデルへ持ち上げ、その妥当性定理は転送定理から得られる。したがって、符号化された充足関係の再帰が認識しなければならない複合的な値はどれも、モデルの論理式で記述でき、その意味を述べる周囲の集合の間の等式が対になる。
 <!--/-->

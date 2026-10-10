@@ -769,20 +769,21 @@ The formula over `A`{.Agda} comes from `witnessAt-out`{.Agda}, which asks for th
 <!--en-->
 Second, the description of the whole set of codes. We say that the set at one position consists exactly of the entries that satisfy `isCodeAnyAt`{.Agda} over the alphabet at another.
 
-**Definition** (`CodesAt`{.Agda}) The formula `CodesAt c w`{.Agda} says that the set at position `c`{.Agda} has exactly the members that satisfy `isCodeAnyAt`{.Agda} over the alphabet at `w`{.Agda}. It is `extAt`{.Agda} applied to that formula: the candidate member sits at position `zero`{.Agda}, so the alphabet is at `suc w`{.Agda}.
+**Definition** (`CodesAt`{.Agda}) The formula `CodesAt c w`{.Agda} says that the set at position `c`{.Agda} has exactly the members that satisfy `isCodeAnyAt`{.Agda} over the alphabet at `w`{.Agda}. It is `extAt`{.Agda} applied to that formula: the candidate member sits at position `zero`{.Agda}, so the alphabet is at `suc w`{.Agda}. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
 第二步，描述全体码之集。我们说一个位置处的集合恰由满足 `isCodeAnyAt`{.Agda} 的条目组成，其字母表在另一个位置。
 
-**定义** (`CodesAt`{.Agda}) 公式 `CodesAt c w`{.Agda} 说：位置 `c`{.Agda} 处的集合恰以满足 `w`{.Agda} 处字母表上 `isCodeAnyAt`{.Agda} 的元素为元素。它是把 `extAt`{.Agda} 作用于该公式：候选元素在位置 `zero`{.Agda}，所以字母表在 `suc w`{.Agda}。
+**定义** (`CodesAt`{.Agda}) 公式 `CodesAt c w`{.Agda} 说：位置 `c`{.Agda} 处的集合恰以满足 `w`{.Agda} 处字母表上 `isCodeAnyAt`{.Agda} 的元素为元素。它是把 `extAt`{.Agda} 作用于该公式：候选元素在位置 `zero`{.Agda}，所以字母表在 `suc w`{.Agda}。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
 第二に、符号全体の集合を記述する。ある位置の集合が、別の位置のアルファベット上で `isCodeAnyAt`{.Agda} を満たす項目からちょうどなる、と述べる。
 
-**定義** (`CodesAt`{.Agda}) 論理式 `CodesAt c w`{.Agda} は、位置 `c`{.Agda} の集合が、`w`{.Agda} のアルファベット上で `isCodeAnyAt`{.Agda} を満たす要素をちょうど要素にもつことを述べる。これはその論理式に `extAt`{.Agda} を適用したものであり、候補の要素は位置 `zero`{.Agda} にあるので、アルファベットは `suc w`{.Agda} にある。
+**定義** (`CodesAt`{.Agda}) 論理式 `CodesAt c w`{.Agda} は、位置 `c`{.Agda} の集合が、`w`{.Agda} のアルファベット上で `isCodeAnyAt`{.Agda} を満たす要素をちょうど要素にもつことを述べる。これはその論理式に `extAt`{.Agda} を適用したものであり、候補の要素は位置 `zero`{.Agda} にあるので、アルファベットは `suc w`{.Agda} にある。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-CodesAt : ∀ {n} → Fin n → Fin n → Formula S n
-CodesAt c w = extAt c (isCodeAnyAt zero (suc w))
+opaque
+  CodesAt : ∀ {n} → Fin n → Fin n → Formula S n
+  CodesAt c w = extAt c (isCodeAnyAt zero (suc w))
 ```
 
 <!--en-->
@@ -803,6 +804,19 @@ module _ (A : S) {n : ℕ} (c w : Fin n) (γ : Vec S n)
 <div class="submodule-fold-content">
 
 <!--en-->
+The readings below unfold the opaque definition of `CodesAt`{.Agda}.
+<!--zh-->
+下面的读法展开 `CodesAt`{.Agda} 的不透明定义。
+<!--ja-->
+以下の読み方は `CodesAt`{.Agda} の不透明な定義を展開する。
+<!--/-->
+
+```agda
+  opaque
+    unfolding CodesAt
+```
+
+<!--en-->
 **Lemma** (`CodesAt-out`{.Agda}) If `γ`{.Agda} satisfies `CodesAt c w`{.Agda}, then the set at `c`{.Agda} is `AllCodes A`{.Agda}.
 <!--zh-->
 **引理** (`CodesAt-out`{.Agda}) 若 `γ`{.Agda} 满足 `CodesAt c w`{.Agda}，则 `c`{.Agda} 处的集合是 `AllCodes A`{.Agda}。
@@ -811,7 +825,7 @@ module _ (A : S) {n : ℕ} (c w : Fin n) (γ : Vec S n)
 <!--/-->
 
 ```agda
-  CodesAt-out : ⟨ γ ⊨ CodesAt c w ⟩♯ → lookup c γ ≡ AllCodes A
+    CodesAt-out : ⟨ γ ⊨ CodesAt c w ⟩♯ → lookup c γ ≡ AllCodes A
 ```
 
 <!--en-->
@@ -823,8 +837,8 @@ module _ (A : S) {n : ℕ} (c w : Fin n) (γ : Vec S n)
 <!--/-->
 
 ```agda
-  CodesAt-out h = extensionalL step
-    where
+    CodesAt-out h = extensionalL step
+      where
 ```
 
 <!--en-->
@@ -836,10 +850,10 @@ The helper `toCode`{.Agda} shows that a key satisfies the code formula. The null
 <!--/-->
 
 ```agda
-    toCode : (x : S) → ⟨ IsKeyOverAny A x ⟩♯
-           → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
-    toCode x = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
-      (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
+      toCode : (x : S) → ⟨ IsKeyOverAny A x ⟩♯
+             → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
+      toCode x = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
+        (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
 ```
 
 <!--en-->
@@ -851,8 +865,8 @@ For one element `x`{.Agda}, the claim is an equation between two truth values, s
 <!--/-->
 
 ```agda
-    step : (x : S) → (x ∈ˢ lookup c γ) ≡ (x ∈ˢ AllCodes A)
-    step x = Ω♯⁺≡
+      step : (x : S) → (x ∈ˢ lookup c γ) ≡ (x ∈ˢ AllCodes A)
+      step x = Ω♯⁺≡
 ```
 
 <!--en-->
@@ -864,9 +878,9 @@ From membership in the set at `c`{.Agda}, `extAt-out`{.Agda} gives satisfaction 
 <!--/-->
 
 ```agda
-      (λ hx → AllCodes-in A x
-        (codeAnyAt-out A zero (suc w) (x ∷ γ) qw
-          (extAt-out c (isCodeAnyAt zero (suc w)) γ h x hx)))
+        (λ hx → AllCodes-in A x
+          (codeAnyAt-out A zero (suc w) (x ∷ γ) qw
+            (extAt-out c (isCodeAnyAt zero (suc w)) γ h x hx)))
 ```
 
 <!--en-->
@@ -878,8 +892,8 @@ From membership in `AllCodes A`{.Agda}, `AllCodes-out`{.Agda} gives a key, `toCo
 <!--/-->
 
 ```agda
-      (λ hx → extAt-in c (isCodeAnyAt zero (suc w)) γ h x
-        (toCode x (AllCodes-out A x hx)))
+        (λ hx → extAt-in c (isCodeAnyAt zero (suc w)) γ h x
+          (toCode x (AllCodes-out A x hx)))
 ```
 
 <!--en-->
@@ -891,7 +905,7 @@ From membership in `AllCodes A`{.Agda}, `AllCodes-out`{.Agda} gives a key, `toCo
 <!--/-->
 
 ```agda
-  CodesAt-in : lookup c γ ≡ AllCodes A → ⟨ γ ⊨ CodesAt c w ⟩♯
+    CodesAt-in : lookup c γ ≡ AllCodes A → ⟨ γ ⊨ CodesAt c w ⟩♯
 ```
 
 <!--en-->
@@ -903,8 +917,8 @@ From membership in `AllCodes A`{.Agda}, `AllCodes-out`{.Agda} gives a key, `toCo
 <!--/-->
 
 ```agda
-  CodesAt-in q = extAt-in-both c (isCodeAnyAt zero (suc w)) γ into back
-    where
+    CodesAt-in q = extAt-in-both c (isCodeAnyAt zero (suc w)) γ into back
+      where
 ```
 
 <!--en-->
@@ -916,11 +930,11 @@ The function `into`{.Agda} sends membership in the set at `c`{.Agda} to satisfac
 <!--/-->
 
 ```agda
-    into : (x : S) → x .fst ∈ᵗ (lookup c γ) .fst
-         → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
-    into x hx = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
-      (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
-      (AllCodes-out A x (subst (λ u → x .fst ∈ᵗ u .fst) q hx))
+      into : (x : S) → x .fst ∈ᵗ (lookup c γ) .fst
+           → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
+      into x hx = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
+        (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
+        (AllCodes-out A x (subst (λ u → x .fst ∈ᵗ u .fst) q hx))
 ```
 
 <!--en-->
@@ -932,10 +946,10 @@ The function `back`{.Agda} sends satisfaction to membership. `codeAnyAt-out`{.Ag
 <!--/-->
 
 ```agda
-    back : (x : S) → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
-         → x .fst ∈ᵗ (lookup c γ) .fst
-    back x hx = subst (λ u → x .fst ∈ᵗ u .fst) (sym q)
-      (AllCodes-in A x (codeAnyAt-out A zero (suc w) (x ∷ γ) qw hx))
+      back : (x : S) → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
+           → x .fst ∈ᵗ (lookup c γ) .fst
+      back x hx = subst (λ u → x .fst ∈ᵗ u .fst) (sym q)
+        (AllCodes-in A x (codeAnyAt-out A zero (suc w) (x ∷ γ) qw hx))
 ```
 
 </div>

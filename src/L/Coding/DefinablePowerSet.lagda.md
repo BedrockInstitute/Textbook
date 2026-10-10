@@ -893,16 +893,17 @@ DefBody w = isCodeAt (suc zero) (sh3 w)
 ```
 
 <!--en-->
-**Definition** (`DefAt`{.Agda}) The formula `DefAt u w`{.Agda} describes the set at `u`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda} and `v`{.Agda} satisfy the body.
+**Definition** (`DefAt`{.Agda}) The formula `DefAt u w`{.Agda} describes the set at `u`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda} and `v`{.Agda} satisfy the body. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
-**定义** (`DefAt`{.Agda}) 公式 `DefAt u w`{.Agda} 按外延描述 `u`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda} 与 `v`{.Agda} 满足主体。
+**定义** (`DefAt`{.Agda}) 公式 `DefAt u w`{.Agda} 按外延描述 `u`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda} 与 `v`{.Agda} 满足主体。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
-**定義** (`DefAt`{.Agda}) 論理式 `DefAt u w`{.Agda} は `u`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda} と `v`{.Agda} が本体を満たすような集合 `z`{.Agda} である。
+**定義** (`DefAt`{.Agda}) 論理式 `DefAt u w`{.Agda} は `u`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda} と `v`{.Agda} が本体を満たすような集合 `z`{.Agda} である。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-DefAt : ∀ {n} → Fin n → Fin n → Formula S n
-DefAt u w = extAt u (∃̇ (∃̇ (DefBody w)))
+opaque
+  DefAt : ∀ {n} → Fin n → Fin n → Formula S n
+  DefAt u w = extAt u (∃̇ (∃̇ (DefBody w)))
 ```
 
 <!--en-->
@@ -1402,6 +1403,19 @@ The step receives the defining formula and the equation that says it defines `z`
 ```
 
 <!--en-->
+The readings below unfold the opaque definition of `DefAt`{.Agda}.
+<!--zh-->
+下面的读法展开 `DefAt`{.Agda} 的不透明定义。
+<!--ja-->
+以下の読み方は `DefAt`{.Agda} の不透明な定義を展開する。
+<!--/-->
+
+```agda
+  opaque
+    unfolding DefAt
+```
+
+<!--en-->
 **Theorem** (`DefAt-in`{.Agda}) If the position `w`{.Agda} holds `A`{.Agda} and the position `u`{.Agda} holds the definable power set `𝒟ₒ A`{.Agda}, then `DefAt u w`{.Agda} is satisfied.
 <!--zh-->
 **定理** (`DefAt-in`{.Agda}) 若位置 `w`{.Agda} 保存 `A`{.Agda}，位置 `u`{.Agda} 保存可定义幂集 `𝒟ₒ A`{.Agda}，则 `DefAt u w`{.Agda} 得到满足。
@@ -1410,10 +1424,10 @@ The step receives the defining formula and the equation that says it defines `z`
 <!--/-->
 
 ```agda
-  DefAt-in : ∀ {n} (u w : Fin n) (γ : Vec S n)
-           → (lookup w γ) .fst ≡ A .fst
-           → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
-           → ⟨ γ ⊨ DefAt u w ⟩♯
+    DefAt-in : ∀ {n} (u w : Fin n) (γ : Vec S n)
+             → (lookup w γ) .fst ≡ A .fst
+             → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
+             → ⟨ γ ⊨ DefAt u w ⟩♯
 ```
 
 <!--en-->
@@ -1425,8 +1439,8 @@ The step receives the defining formula and the equation that says it defines `z`
 <!--/-->
 
 ```agda
-  DefAt-in {n} u w γ qw qu = extAt-in-both u Φ γ f g
-    where
+    DefAt-in {n} u w γ qw qu = extAt-in-both u Φ γ f g
+      where
 ```
 
 <!--en-->
@@ -1438,8 +1452,8 @@ The formula `Φ`{.Agda} is the two existentials over the body.
 <!--/-->
 
 ```agda
-    Φ : Formula S (suc n)
-    Φ = ∃̇ (∃̇ (DefBody w))
+      Φ : Formula S (suc n)
+      Φ = ∃̇ (∃̇ (DefBody w))
 ```
 
 <!--en-->
@@ -1451,9 +1465,9 @@ For `f`{.Agda}, a member of `𝒟ₒ A`{.Agda} is merely the set defined by some
 <!--/-->
 
 ```agda
-    f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
-    f z z∈ = assemble w γ qw z
-      (𝒟ₒ-inv (A .fst) (z .fst) (subst (λ X → z .fst ∈ᵗ X) qu z∈))
+      f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
+      f z z∈ = assemble w γ qw z
+        (𝒟ₒ-inv (A .fst) (z .fst) (subst (λ X → z .fst ∈ᵗ X) qu z∈))
 ```
 
 <!--en-->
@@ -1465,9 +1479,9 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 <!--/-->
 
 ```agda
-    g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
-    g z hz = subst (λ X → z .fst ∈ᵗ X) (sym qu)
-      (𝒟ₒ-intro (A .fst) (z .fst) (describe w γ qw z hz))
+      g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
+      g z hz = subst (λ X → z .fst ∈ᵗ X) (sym qu)
+        (𝒟ₒ-intro (A .fst) (z .fst) (describe w γ qw z hz))
 ```
 
 <!--en-->
@@ -1479,10 +1493,10 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 <!--/-->
 
 ```agda
-  DefAt-out : ∀ {n} (u w : Fin n) (γ : Vec S n) → DefOK A
-            → (lookup w γ) .fst ≡ A .fst
-            → ⟨ γ ⊨ DefAt u w ⟩♯
-            → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
+    DefAt-out : ∀ {n} (u w : Fin n) (γ : Vec S n) → DefOK A
+              → (lookup w γ) .fst ≡ A .fst
+              → ⟨ γ ⊨ DefAt u w ⟩♯
+              → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
 ```
 
 <!--en-->
@@ -1494,9 +1508,9 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 <!--/-->
 
 ```agda
-  DefAt-out {n} u w γ ok qw h =
-    extensionality ((lookup u γ) .fst) (𝒟ₒ (A .fst)) sub₁ sub₂
-    where
+    DefAt-out {n} u w γ ok qw h =
+      extensionality ((lookup u γ) .fst) (𝒟ₒ (A .fst)) sub₁ sub₂
+      where
 ```
 
 <!--en-->
@@ -1508,8 +1522,8 @@ As before, `Φ`{.Agda} abbreviates the two existentials over the body.
 <!--/-->
 
 ```agda
-    Φ : Formula S (suc n)
-    Φ = ∃̇ (∃̇ (DefBody w))
+      Φ : Formula S (suc n)
+      Φ = ∃̇ (∃̇ (DefBody w))
 ```
 
 <!--en-->
@@ -1521,9 +1535,9 @@ For `sub₁`{.Agda}, a member of the set at `u`{.Agda} is constructible by trans
 <!--/-->
 
 ```agda
-    sub₁ : (y : V♯) → y ∈ᵗ (lookup u γ) .fst → y ∈ᵗ 𝒟ₒ (A .fst)
-    sub₁ y y∈ = 𝒟ₒ-intro (A .fst) y (describe w γ qw yS (extAt-out u Φ γ h yS y∈))
-      where
+      sub₁ : (y : V♯) → y ∈ᵗ (lookup u γ) .fst → y ∈ᵗ 𝒟ₒ (A .fst)
+      sub₁ y y∈ = 𝒟ₒ-intro (A .fst) y (describe w γ qw yS (extAt-out u Φ γ h yS y∈))
+        where
 ```
 
 <!--en-->
@@ -1535,8 +1549,8 @@ The element `yS`{.Agda} is the member `y`{.Agda} packaged with its constructibil
 <!--/-->
 
 ```agda
-      yS : S
-      yS = y , isL-trans {x = (lookup u γ) .fst} {y = y} y∈ ((lookup u γ) .snd)
+        yS : S
+        yS = y , isL-trans {x = (lookup u γ) .fst} {y = y} y∈ ((lookup u γ) .snd)
 ```
 
 <!--en-->
@@ -1548,9 +1562,9 @@ For `sub₂`{.Agda}, a member of `𝒟ₒ A`{.Agda} is constructible by `DefOK A
 <!--/-->
 
 ```agda
-    sub₂ : (y : V♯) → y ∈ᵗ 𝒟ₒ (A .fst) → y ∈ᵗ (lookup u γ) .fst
-    sub₂ y y∈ = extAt-in u Φ γ h yS (assemble w γ qw yS (𝒟ₒ-inv (A .fst) y y∈))
-      where
+      sub₂ : (y : V♯) → y ∈ᵗ 𝒟ₒ (A .fst) → y ∈ᵗ (lookup u γ) .fst
+      sub₂ y y∈ = extAt-in u Φ γ h yS (assemble w γ qw yS (𝒟ₒ-inv (A .fst) y y∈))
+        where
 ```
 
 <!--en-->
@@ -1562,8 +1576,8 @@ Here the constructibility of `y`{.Agda} is the hypothesis `DefOK A`{.Agda}.
 <!--/-->
 
 ```agda
-      yS : S
-      yS = y , ok y y∈
+        yS : S
+        yS = y , ok y y∈
 ```
 
 </div>

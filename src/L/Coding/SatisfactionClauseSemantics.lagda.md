@@ -43,7 +43,6 @@ open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
-import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( i12; i14; i16; i17; i19; pr-out; pr-in; down; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth )
@@ -62,25 +61,23 @@ import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r as Semantic
 
 The table formula of the chapter on describing the satisfaction table is a formula over the constructible carrier `S`{.Agda}, and a formula is useful only through what its satisfaction says about sets. Here that statement hides behind several layers of bounded quantifiers over pair containers. This chapter proves, for each piece of the formula, a pair of readers. An outward reader, named with the suffix `-out`, turns satisfaction of the piece into a statement about the underlying sets of the elements involved. An inward reader, named with `-in`, rebuilds satisfaction from such a statement. Satisfaction is a truth value of `Ω♯⁺ ℓ`{.Agda} and its underlying type is `⟨ δ ⊨ φ ⟩♯`{.Agda}, so a reader is a function between that type and a type about sets. The second half of the chapter uses the readers to show that the sets of the semantic recursion satisfy the extensional condition of each constructor clause.
 
-Two facts about the natural numbers are needed to tell the tags 0 and 1 of term codes apart: `znots`{.Agda} and `snotz`{.Agda} say that zero is not a successor and a successor is not zero. The alias `E`{.Agda} names the module of pair expressions.
+Two facts about the natural numbers are needed to tell the tags 0 and 1 of term codes apart: `znots`{.Agda} and `snotz`{.Agda} say that zero is not a successor and a successor is not zero.
 <!--zh-->
 ## 读取被满足的公式
 
 描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯⁺ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
 
-要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。别名 `E`{.Agda} 指向有序对表达式的模块。
+要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。
 <!--ja-->
 ## 充足される論理式を読む
 
 充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯⁺ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
 
-項の符号のタグ 0 と 1 を区別するために、自然数についての二つの事実が必要である。`znots`{.Agda} と `snotz`{.Agda} は、零は後者でなく、後者は零でないことを述べる。別名 `E`{.Agda} は対の式のモジュールを指す。
+項の符号のタグ 0 と 1 を区別するために、自然数についての二つの事実が必要である。`znots`{.Agda} と `snotz`{.Agda} は、零は後者でなく、後者は零でないことを述べる。
 <!--/-->
 
 ```agda
 open import Cubical.Data.Nat using ( znots; snotz )
-
-module E = CodingExpressions.PairExpression
 ```
 
 <!--en-->

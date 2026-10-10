@@ -16,11 +16,11 @@ open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a definition given by a function of the metatheory (`Definition`{.Agda}) and a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理由元理论中的函数给出的定义 (`Definition`{.Agda}) 和以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。メタ理論の関数で与えられる定義 (`Definition`{.Agda}) と、小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -460,154 +460,15 @@ Finally `extract`{.Agda}, applied to the sheaf `L`, the family `φ`{.Agda}, its 
 ```
 
 <!--en-->
-## Starting from a function of the metatheory
-
-Often the values are already given by a function `fn : S → S`{.Agda} of the metatheory, with a graph formula describing it. The record `Definition`{.Agda} packages such data. Its first fields are the domain, the function and the graph.
-<!--zh-->
-## 从元理论中的函数出发
-
-取值常常已经由元理论中的函数 `fn : S → S`{.Agda} 给出，并有一个描述它的图公式。记录 `Definition`{.Agda} 把这样的数据打包起来。它的前几个字段是论域、函数和图。
-<!--ja-->
-## メタ理論の関数から出発する
-
-値がすでにメタ理論の関数 `fn : S → S`{.Agda} で与えられ、それを記述するグラフの論理式があることはよくある。レコード `Definition`{.Agda} はそのようなデータをまとめる。最初のフィールドは論域、関数、グラフである。
-<!--/-->
-
-```agda
-record Definition : Type (ℓ-suc (ℓ-suc ℓ)) where
-  field
-    dom     : S
-    fn      : S → S
-    graph   : Formula S 2
-```
-
-<!--en-->
-That the formula describes the function takes two implications. The field `defines`{.Agda} says that at each index of the domain the graph holds of the function's own value. The field `only`{.Agda} says that nothing else satisfies it: any value the graph admits at an index equals the function's value there.
-<!--zh-->
-公式描述函数，需要两个蕴涵。字段 `defines`{.Agda} 说在论域的每个索引上，图对函数自己的值成立。字段 `only`{.Agda} 说没有别的值满足图：图在某个索引上容许的任何值，都等于函数在该处的值。
-<!--ja-->
-論理式が関数を記述するというのは、二つの含意からなる。フィールド `defines`{.Agda} は、論域の各添字でグラフが関数自身の値について成り立つことを述べる。フィールド `only`{.Agda} は、ほかに何も満たさないこと、すなわちグラフがある添字で許す値はその点での関数の値に等しいことを述べる。
-<!--/-->
-
-```agda
-    defines : (x : S) → ⟨ x ∈ˢ dom ⟩♯ → ⟨ (fn x ∷ x ∷ []) ⊨ graph ⟩♯
-    only    : (x : S) → ⟨ x ∈ˢ dom ⟩♯ → (y : S)
-            → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x
-```
-
-<!--en-->
-**Construction** (`asRecursion`{.Agda}) A definition determines a recursion with the same domain and graph. Functionality is derived rather than assumed.
-<!--zh-->
-**构造** (`asRecursion`{.Agda}) 定义决定一个论域和图都相同的递归。函数性是推出的，而不是假设的。
-<!--ja-->
-**構成** (`asRecursion`{.Agda}) 定義は、同じ論域とグラフをもつ再帰を定める。関数性は仮定されるのではなく導かれる。
-<!--/-->
-
-```agda
-asRecursion : Definition → Recursion
-```
-
-<!--en-->
-The domain and the graph are inherited unchanged. Here `D.dom`{.Agda} and `D.graph`{.Agda} are fields of the definition `D`{.Agda}.
-<!--zh-->
-论域和图原样继承。这里 `D.dom`{.Agda} 与 `D.graph`{.Agda} 是定义 `D`{.Agda} 的字段。
-<!--ja-->
-論域とグラフはそのまま引き継がれる。ここで `D.dom`{.Agda} と `D.graph`{.Agda} は定義 `D`{.Agda} のフィールドである。
-<!--/-->
-
-```agda
-asRecursion D = record
-  { dom   = D.dom
-  ; graph = D.graph
-```
-
-<!--en-->
-The centre of the contractible type at an index `x`{.Agda} of the domain is the function's value `D.fn x`{.Agda} with the proof `D.defines x x∈`{.Agda}. For the contraction, `D.only`{.Agda} shows that the first component of any competing pair equals `D.fn x`{.Agda}. The graph proof is a proposition, so `Σ≡Prop`{.Agda} gives the path between the pairs, again reversed to start at the centre.
-<!--zh-->
-论域索引 `x`{.Agda} 处可缩类型的中心，是函数的值 `D.fn x`{.Agda} 配上证明 `D.defines x x∈`{.Agda}。对收缩，`D.only`{.Agda} 表明任何竞争序对的第一分量都等于 `D.fn x`{.Agda}。图的证明是命题，所以 `Σ≡Prop`{.Agda} 给出序对之间的路径，同样要反转为从中心出发。
-<!--ja-->
-論域の添字 `x`{.Agda} における可縮な型の中心は、関数の値 `D.fn x`{.Agda} と証明 `D.defines x x∈`{.Agda} の対である。収縮については、`D.only`{.Agda} が、競合する対の第一成分が `D.fn x`{.Agda} に等しいことを示す。グラフの証明は命題なので、`Σ≡Prop`{.Agda} が対の間のパスを与える。これも中心から始まるように反転する。
-<!--/-->
-
-```agda
-  ; funct = λ x x∈ → (D.fn x , D.defines x x∈)
-          , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ D.graph) .fst .snd)
-                         (sym (D.only x x∈ (v .fst) (v .snd))) }
-```
-
-<!--en-->
-The qualifier `D`{.Agda} in `D.dom`{.Agda} and its companions names the module of the fields of the definition, opened here.
-<!--zh-->
-`D.dom`{.Agda} 等记号中的限定词 `D`{.Agda}，命名这里打开的、由定义的字段组成的模块。
-<!--ja-->
-`D.dom`{.Agda} などの記法の修飾子 `D`{.Agda} は、ここで開く、定義のフィールドからなるモジュールを名付ける。
-<!--/-->
-
-```agda
-  where module D = Definition D
-```
-
-<!--en-->
-## The image of a definable function
-
-Applying the value range to the recursion of a definition gives the set of all values of the function over its domain. The function stays a description in the metatheory. What replacement adds is that the range, as a whole, is a constructible set. The module below fixes a definition `D`{.Agda}, exposes its fields, and names the range `table`{.Agda}. The membership lemmas of `Of`{.Agda} are not re-exported; they remain those of the underlying recursion.
-<!--zh-->
-## 可定义函数的像
-
-把值域构造作用于定义所对应的递归，就得到函数在其论域上的全部取值所成的集合。函数仍是元理论中的描述。替换所增加的是：这个值域作为整体是可构造集合。下面的模块固定一个定义 `D`{.Agda}，暴露它的字段，并把值域命名为 `table`{.Agda}。`Of`{.Agda} 中关于成员关系的引理没有在此重新导出；它们仍是[底层]{.gloss}递归的引理。
-<!--ja-->
-## 定義可能な関数の像
-
-値域の構成を定義に対応する再帰に適用すると、関数が論域の上でとるすべての値の集合が得られる。関数はメタ理論での記述のままである。置換が加えるのは、この値域が全体として構成可能集合であるということである。次のモジュールは定義 `D`{.Agda} を固定し、そのフィールドを公開して、値域を `table`{.Agda} と名付ける。`Of`{.Agda} の所属に関する補題はここでは再公開せず、基礎の再帰のものがそのまま残る。
-<!--/-->
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module Image (D : Definition) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-<!--en-->
-The fields are exported publicly, and the module `R`{.Agda}, private, is the value range module `Of`{.Agda} applied to the recursion `asRecursion D`{.Agda}.
-<!--zh-->
-字段公开导出；私有的模块 `R`{.Agda} 是把值域模块 `Of`{.Agda} 作用于递归 `asRecursion D`{.Agda} 所得。
-<!--ja-->
-フィールドは公開で再公開され、非公開のモジュール `R`{.Agda} は、値域のモジュール `Of`{.Agda} を再帰 `asRecursion D`{.Agda} に適用したものである。
-<!--/-->
-
-```agda
-  open Definition D public
-  private module R = Of (asRecursion D)
-```
-
-<!--en-->
-**Construction** (`table`{.Agda}) The range of the definition is the range of its recursion.
-<!--zh-->
-**构造** (`table`{.Agda}) 定义的值域就是其递归的值域。
-<!--ja-->
-**構成** (`table`{.Agda}) 定義の値域は、その再帰の値域である。
-<!--/-->
-
-```agda
-  table : S
-  table = R.table
-```
-
-</div>
-</details>
-
-<!--en-->
 ## Recap
 
-A `Recursion`{.Agda} is a domain and a graph formula that has exactly one value at each index of the domain, stated as contractibility. Replacement collects the values into the set `table`{.Agda}, and `table-in`{.Agda}, `table-out`{.Agda}, `val`{.Agda} and `val-uniq`{.Agda} relate it to the graph. Functionality can be obtained from a sheaf existential of a unique value by `mereFunct`{.Agda}, and from a function of the metatheory with its two adequacy implications by `asRecursion`{.Agda}. Thus a recursive definition, once written as a graph formula over a domain in `L`, yields the set of its values in `L`.
+A `Recursion`{.Agda} is a domain and a graph formula that has exactly one value at each index of the domain, stated as contractibility. Replacement collects the values into the set `table`{.Agda}, and `table-in`{.Agda}, `table-out`{.Agda}, `val`{.Agda} and `val-uniq`{.Agda} relate it to the graph. Functionality can be obtained from a sheaf existential of a unique value by `mereFunct`{.Agda}. Thus a recursive definition, once written as a graph formula over a domain in `L`, yields the set of its values in `L`.
 <!--zh-->
 ## 回顾
 
-`Recursion`{.Agda} 是一个论域加上一个在论域每个索引上恰有一个值的图公式，这以可缩性陈述。替换把取值收集成集合 `table`{.Agda}，而 `table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda} 与 `val-uniq`{.Agda} 把它与图联系起来。函数性可以由唯一取值的层化存在量化经 `mereFunct`{.Agda} 得到，也可以由元理论中的函数及其两个充分性蕴涵经 `asRecursion`{.Agda} 得到。因此，一个递归定义一旦写成 `L` 中某个论域上的图公式，就在 `L` 中产生其取值的集合。
+`Recursion`{.Agda} 是一个论域加上一个在论域每个索引上恰有一个值的图公式，这以可缩性陈述。替换把取值收集成集合 `table`{.Agda}，而 `table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda} 与 `val-uniq`{.Agda} 把它与图联系起来。函数性可以由唯一取值的层化存在量化经 `mereFunct`{.Agda} 得到。因此，一个递归定义一旦写成 `L` 中某个论域上的图公式，就在 `L` 中产生其取值的集合。
 <!--ja-->
 ## まとめ
 
-`Recursion`{.Agda} は論域と、論域の各添字でちょうど一つの値をもつグラフの論理式の組であり、それは可縮性として述べられる。置換は値を集合 `table`{.Agda} に集め、`table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda}、`val-uniq`{.Agda} がそれをグラフに結びつける。関数性は、一意な値の層化存在量化から `mereFunct`{.Agda} によって、またメタ理論の関数とその二つの妥当性の含意から `asRecursion`{.Agda} によって得られる。こうして、再帰的定義は、`L` の論域の上のグラフの論理式として書かれれば、`L` の中でその値の集合を生む。
+`Recursion`{.Agda} は論域と、論域の各添字でちょうど一つの値をもつグラフの論理式の組であり、それは可縮性として述べられる。置換は値を集合 `table`{.Agda} に集め、`table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda}、`val-uniq`{.Agda} がそれをグラフに結びつける。関数性は、一意な値の層化存在量化から `mereFunct`{.Agda} によって得られる。こうして、再帰的定義は、`L` の論域の上のグラフの論理式として書かれれば、`L` の中でその値の集合を生む。
 <!--/-->

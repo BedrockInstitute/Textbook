@@ -14,7 +14,7 @@ module FOL.LevyHierarchy where
 ```agda
 open import Base.Prelude
 open import FOL.Syntax using
-  ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
+  ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 ```
 
 <!--en-->
@@ -91,24 +91,15 @@ Implication `δ-⇒` and falsity `δ-⊥`, which carries no quantifier, complete
   δ-⊥  : ∀ {n} → Δ₀ {n = n} ⊥̇
   δ-∀∈ : ∀ {n} {t : Term K n} {φ : Formula K (suc n)} → Δ₀ φ → Δ₀ (∀̇∈ t φ)
   δ-∃∈ : ∀ {n} {t : Term K n} {φ : Formula K (suc n)} → Δ₀ φ → Δ₀ (∃̇∈ t φ)
-
-δ-¬ : ∀ {ℓc} {K : Type ℓc} {n} {φ : Formula K n} → Δ₀ φ → Δ₀ (¬̇ φ)
 ```
 
 <!--en-->
-Negation and truth need no special treatment because they are not primitive: in this syntax `¬̇ φ` is defined as `φ ⇒̇ ⊥̇` and `⊤̇` as `⊥̇ ⇒̇ ⊥̇`. Since implication and falsity already carry witnesses, boundedness of the defined formulas follows by the `δ-⇒` constructor. The derived witness `δ-¬ d` packages the witness `d` with `δ-⊥`, and `δ-⊤` places `δ-⊥` on both sides of an implication. These are lemmas about the existing family, not new constructors, and they let later code certify negated and trivial formulas without new case analysis.
+Negation and truth need no special treatment because they are not primitive: in this syntax `¬̇ φ` is defined as `φ ⇒̇ ⊥̇` and `⊤̇` as `⊥̇ ⇒̇ ⊥̇`. Since implication and falsity already carry witnesses, boundedness of the defined formulas follows by the `δ-⇒` constructor.
 <!--zh-->
-否定与真无需特殊处理，因为它们不是原始的：在这套语法中，`¬̇ φ` 定义为 `φ ⇒̇ ⊥̇`，`⊤̇` 定义为 `⊥̇ ⇒̇ ⊥̇`。既然蕴涵与伪式已有见证，被定义公式的有界性便由 `δ-⇒` 构造子推出。派生见证 `δ-¬ d` 把见证 `d` 与 `δ-⊥` 打包，`δ-⊤` 则把 `δ-⊥` 放在蕴涵两端。它们是关于既有族的引理而非新构造子，使后面的代码无需新的分情形即可证明否定式与平凡式。
+否定与真无需特殊处理，因为它们不是原始的：在这套语法中，`¬̇ φ` 定义为 `φ ⇒̇ ⊥̇`，`⊤̇` 定义为 `⊥̇ ⇒̇ ⊥̇`。既然蕴涵与伪式已有见证，被定义公式的有界性便由 `δ-⇒` 构造子推出。
 <!--ja-->
-否定と真理に特別な扱いは要らない。それらは原始的ではないからである。この構文では `¬̇ φ` は `φ ⇒̇ ⊥̇` として、`⊤̇` は `⊥̇ ⇒̇ ⊥̇` として定義されている。含意と偽がすでに証拠を持つため、定義された論理式の有界性は `δ-⇒` 構成子から従う。派生証拠 `δ-¬ d` は証拠 `d` を `δ-⊥` とまとめ、`δ-⊤` は含意の両辺に `δ-⊥` を置く。これらは既存の族についての補題であって新しい構成子ではなく、後のコードが新たな場合分けなしに否定された論理式や自明な論理式を証明できるようにする。
+否定と真理に特別な扱いは要らない。それらは原始的ではないからである。この構文では `¬̇ φ` は `φ ⇒̇ ⊥̇` として、`⊤̇` は `⊥̇ ⇒̇ ⊥̇` として定義されている。含意と偽がすでに証拠を持つため、定義された論理式の有界性は `δ-⇒` 構成子から従う。
 <!--/-->
-
-```agda
-δ-¬ d = δ-⇒ d δ-⊥
-
-δ-⊤ : ∀ {ℓc} {K : Type ℓc} {n} → Δ₀ {K = K} {n = n} ⊤̇
-δ-⊤ = δ-⇒ δ-⊥ δ-⊥
-```
 
 <!--en-->
 ## Checking concrete formulas

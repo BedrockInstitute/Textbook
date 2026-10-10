@@ -2579,19 +2579,6 @@ The set of ordinals of the image is formed by separation. A private block names 
 ```
 
 <!--en-->
-**Lemma** (`β-spec`{.Agda}) Membership in `β`{.Agda} is membership in `πX`{.Agda} together with the satisfaction of `isOrdAt`{.Agda} by the member. The two directions are the elimination and the introduction of separation.
-<!--zh-->
-**引理** (`β-spec`{.Agda}) 属于 `β`{.Agda} 就是属于 `πX`{.Agda} 并且该成员满足 `isOrdAt`{.Agda}。两个方向分别是分离的消去与引入。
-<!--ja-->
-**補題** (`β-spec`{.Agda}) `β`{.Agda} への所属は、`πX`{.Agda} への所属と、その要素による `isOrdAt`{.Agda} の充足を合わせたものである。二つの向きは分出の除去と導入である。
-<!--/-->
-
-```agda
-    β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ∧̃ ((y ∷ []) ⊨ₚ isOrdAt))
-    β-spec y = Ω♯⁺≡ (separateˢ→ C.πX Q nQ isOrdAt-small) (λ h → separateˢ← C.πX Q nQ isOrdAt-small (h .fst) (h .snd))
-```
-
-<!--en-->
 **Lemma** (`β∈πX`{.Agda}) Every member of `β`{.Agda} is a member of the collapse image. This is the first component of the elimination of separation.
 <!--zh-->
 **引理** (`β∈πX`{.Agda}) `β`{.Agda} 的每个成员都是塌缩像的成员。这是分离消去的第一个分量。

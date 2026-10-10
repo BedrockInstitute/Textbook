@@ -87,16 +87,17 @@ StepBody b f = (var (suc (suc zero)) ∈̇ var (sh4 b))
 ```
 
 <!--en-->
-**Definition** (`StepAt`{.Agda}) The formula `StepAt v b f`{.Agda} describes the set at `v`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda}, `w`{.Agda} and `d`{.Agda} satisfy the body. The condition is written once, inside `extAt`{.Agda}, and both readings of the extension are its projections.
+**Definition** (`StepAt`{.Agda}) The formula `StepAt v b f`{.Agda} describes the set at `v`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda}, `w`{.Agda} and `d`{.Agda} satisfy the body. The condition is written once, inside `extAt`{.Agda}, and both readings of the extension are its projections. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
-**定义** (`StepAt`{.Agda}) 公式 `StepAt v b f`{.Agda} 按外延描述 `v`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda}、`w`{.Agda} 和 `d`{.Agda} 满足主体。条件只在 `extAt`{.Agda} 之内写一次，外延的两个读法都是它的投影。
+**定义** (`StepAt`{.Agda}) 公式 `StepAt v b f`{.Agda} 按外延描述 `v`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda}、`w`{.Agda} 和 `d`{.Agda} 满足主体。条件只在 `extAt`{.Agda} 之内写一次，外延的两个读法都是它的投影。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
-**定義** (`StepAt`{.Agda}) 論理式 `StepAt v b f`{.Agda} は `v`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda}、`w`{.Agda}、`d`{.Agda} が本体を満たすような集合 `z`{.Agda} である。条件は `extAt`{.Agda} の中で一度だけ書かれ、外延の二つの読解はその射影である。
+**定義** (`StepAt`{.Agda}) 論理式 `StepAt v b f`{.Agda} は `v`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda}、`w`{.Agda}、`d`{.Agda} が本体を満たすような集合 `z`{.Agda} である。条件は `extAt`{.Agda} の中で一度だけ書かれ、外延の二つの読解はその射影である。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-StepAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
-StepAt v b f = extAt v (∃̇ (∃̇ (∃̇ (StepBody b f))))
+opaque
+  StepAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
+  StepAt v b f = extAt v (∃̇ (∃̇ (∃̇ (StepBody b f))))
 ```
 
 <!--en-->
@@ -368,6 +369,19 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 ```
 
 <!--en-->
+The readings below unfold the opaque definition of `StepAt`{.Agda}.
+<!--zh-->
+下面的读法展开 `StepAt`{.Agda} 的不透明定义。
+<!--ja-->
+以下の読み方は `StepAt`{.Agda} の不透明な定義を展開する。
+<!--/-->
+
+```agda
+  opaque
+    unfolding StepAt
+```
+
+<!--en-->
 **Theorem** (`StepAt-out`{.Agda}) If `StepAt v b f`{.Agda} is satisfied and `PowOK b f γ`{.Agda} holds, then every member of the set at `v`{.Agda} is, under the sheaf existential, a witness of `StepOf`{.Agda}.
 <!--zh-->
 **定理** (`StepAt-out`{.Agda}) 若 `StepAt v b f`{.Agda} 得到满足且 `PowOK b f γ`{.Agda} 成立，则 `v`{.Agda} 处集合的每个成员，在层化存在量化之下，都是 `StepOf`{.Agda} 的一个见证。
@@ -376,8 +390,8 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
-             → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
+    StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+               → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -389,7 +403,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-out h ok z z∈ = unfold ok z (extAt-out v Φ γ h z z∈)
+    StepAt-out h ok z z∈ = unfold ok z (extAt-out v Φ γ h z z∈)
 ```
 
 <!--en-->
@@ -401,8 +415,8 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
-              → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
+    StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+                → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
 ```
 
 <!--en-->
@@ -414,7 +428,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-back h ok z s = extAt-in v Φ γ h z (fill ok z s)
+    StepAt-back h ok z s = extAt-in v Φ γ h z (fill ok z s)
 ```
 
 <!--en-->
@@ -426,10 +440,10 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-in : PowOK b f γ
-            → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
-            → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
-            → ⟨ γ ⊨ StepAt v b f ⟩♯
+    StepAt-in : PowOK b f γ
+              → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
+              → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
+              → ⟨ γ ⊨ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -441,9 +455,9 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-in ok into back = extAt-in-both v Φ γ
-    (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
-    (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
+    StepAt-in ok into back = extAt-in-both v Φ γ
+      (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
+      (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
 ```
 
 </div>
