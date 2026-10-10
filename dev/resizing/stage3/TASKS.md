@@ -353,3 +353,12 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - **Theorem.** `Bool♯≃Ω♯ : ∀ {ℓ} → Bool♯ ℓ ≃ Ω♯ ℓ`. The local `bit` was dropped (`toΩ♯` passes `(⊤ , null⊤ ℓ)` and `(⊥ , null⊥ ℓ)` to `Bool♯-rec`), and `ηCase` split into `trueCase` and `falseCase`. The proof structure is otherwise unchanged.
 - **Prose.** The section "What Ω♯-resizing says" introduces the sheafified Booleans directly; the topos remark and the recap use `Bool♯ ℓ`. The `sheafified` glossary note now cites `Bool♯`.
 - **Cost.** `Base.Resizing` cold with warm dependencies, `--profile=modules`, three runs each in the same staged tree: old 391/382/383 ms, new 389/376/376 ms (no change beyond noise).
+
+## 16. Composite arrows removed from the resizing map (owner, 2026-10-09; done in the working tree)
+
+- **Principle.** A relation that follows by chaining existing arrows gets no lemma of its own. Pairing lemmas `A↔B` stay.
+- **Removed.** `WLEM→Ω♯Resizing` (unused), `WLEM→StableResizing` (= `Ω⁺♯Resizing→StableResizing ∘ WLEM→Ω⁺♯Resizing`), `Classical.stable↔null` (unused), `NullResizing→NullStable⁺` (= `Classical.null→stable`), `NullStable⁺→NullResizing` (the cycle composite, now written inline in `NullResizing↔NullStable⁺`, `internal-excluded-middle⁻¹` and `isEquivΩ⁺♯→Ω♯⁺↔NullResizing`).
+- **Added.** `lowerLEM : ∀ {ℓ} → LEM (ℓ-suc ℓ) → LEM ℓ` and `lowerWLEM : ∀ {ℓ} → WLEM (ℓ-suc ℓ) → WLEM ℓ` in `Base.Resizing`, by deciding the `Lift` of the proposition.
+- **Moved.** `LEM♯⁺` (now a top-level definition) and `NullStable⁺→LEM♯⁺` moved to the first section of `Base.InternalClassical`, next to `NullStable⁺`. `NullResizing♯` became a top-level definition (same type). `Classical.excluded-middle = NullStable⁺→LEM♯⁺ null→stable`, with its type unchanged; the backward half of `LEM♯⁺↔NullResizing` is `Classical.excluded-middle`.
+- **Composites kept.** `Ω♯⁺Resizing→Ω⁺♯Resizing` is a pure chain (`StableResizing×Ω♯Resizing→Ω⁺♯Resizing` applied to `NullResizing→StableResizing ∘ Ω♯⁺Resizing→NullResizing` and `Ω♯⁺Resizing→Ω♯Resizing`); `NullResizing→StableResizing` is `nr` precomposed with `lowerNull`. Both are left for an owner decision. `Classical.¬¬→∥∥♯` no longer has a consumer.
+- **Cost.** Cold with warm dependencies, `--profile=modules`, three runs: `Base.Resizing` 385/380/380 ms, `Base.InternalClassical` 118/110/110 ms.

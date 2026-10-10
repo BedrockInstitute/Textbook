@@ -1797,6 +1797,20 @@ LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩
 ```
 
 <!--en-->
+**Lemma** (`lowerLEM`{.Agda}) Excluded middle at level `ℓ-suc ℓ`{.Agda} gives it at level `ℓ`{.Agda}: decide the lift of `P`{.Agda} to level `ℓ-suc ℓ`{.Agda} and carry the decision back along `lower`{.Agda} and `lift`{.Agda}.
+<!--zh-->
+**引理** (`lowerLEM`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的排中律给出等级 `ℓ`{.Agda} 上的排中律：判定 `P`{.Agda} 抬升到等级 `ℓ-suc ℓ`{.Agda} 后的命题，再经由 `lower`{.Agda} 与 `lift`{.Agda} 把判定带回来。
+<!--ja-->
+**補題** (`lowerLEM`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の排中律はレベル `ℓ`{.Agda} の排中律を与える。`P`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} へ持ち上げた命題を判定し、その判定を `lower`{.Agda} と `lift`{.Agda} によって持ち帰ればよい。
+<!--/-->
+
+```agda
+lowerLEM : ∀ {ℓ} → LEM (ℓ-suc ℓ) → LEM ℓ
+lowerLEM {ℓ} em P = ⊎-rec (λ p → inl (lower p)) (λ np → inr λ p → np (lift p))
+  (em (Lift {ℓ} {ℓ-suc ℓ} ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp))
+```
+
+<!--en-->
 **Definition** (`bit`{.Agda}) The map `bit`{.Agda} sends the lifted Booleans to truth and falsity at level `ℓ`{.Agda}. The Booleans are lifted to an arbitrary level `ℓ'`{.Agda}, so that the same map compares a proposition universe with a type at any level.
 <!--zh-->
 **定义** (`bit`{.Agda}) 映射 `bit`{.Agda} 把抬升后的布尔值送到等级 `ℓ`{.Agda} 上的真与假。布尔值被抬升到任意等级 `ℓ'`{.Agda}，这样同一个映射就能把命题宇宙与任意等级上的类型相比较。
@@ -1997,6 +2011,20 @@ WLEM ℓ = (P : hProp ℓ) → ⟨ ¬ P ⟩ ⊎ ⟨ ¬ ¬ P ⟩
 ```
 
 <!--en-->
+**Lemma** (`lowerWLEM`{.Agda}) Weak excluded middle at level `ℓ-suc ℓ`{.Agda} gives it at level `ℓ`{.Agda}, again by deciding the lift of `P`{.Agda} and carrying the refutation or the irrefutability back along `lift`{.Agda} and `lower`{.Agda}.
+<!--zh-->
+**引理** (`lowerWLEM`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的弱排中律给出等级 `ℓ`{.Agda} 上的弱排中律，办法同样是判定 `P`{.Agda} 的抬升，再经由 `lift`{.Agda} 与 `lower`{.Agda} 把反驳或不可反驳性带回来。
+<!--ja-->
+**補題** (`lowerWLEM`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の弱排中律はレベル `ℓ`{.Agda} の弱排中律を与える。ここでも `P`{.Agda} の持ち上げを判定し、反駁または反論不能性を `lift`{.Agda} と `lower`{.Agda} によって持ち帰る。
+<!--/-->
+
+```agda
+lowerWLEM : ∀ {ℓ} → WLEM (ℓ-suc ℓ) → WLEM ℓ
+lowerWLEM {ℓ} wem P = ⊎-rec (λ np → inl λ p → np (lift p)) (λ nnp → inr λ np → nnp λ p → np (lower p))
+  (wem (Lift {ℓ} {ℓ-suc ℓ} ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp))
+```
+
+<!--en-->
 **Theorem** (`LEM→WLEM`{.Agda}) Excluded middle implies its weak form: the decision of `¬ P`{.Agda} is a decision between `¬ P`{.Agda} and `¬ ¬ P`{.Agda}.
 <!--zh-->
 **定理** (`LEM→WLEM`{.Agda}) 排中律蕴涵它的弱形式：对 `¬ P`{.Agda} 的判定，就是在 `¬ P`{.Agda} 与 `¬ ¬ P`{.Agda} 之间的判定。
@@ -2190,50 +2218,22 @@ WLEM↔isEquivBit♯ = WLEM→isEquivBit♯ , isEquivBit♯→WLEM
 ```
 
 <!--en-->
-The two-element type is small at every level, so weak excluded middle gives both universe principles of the stable column. Compare `Bool♯≃Ω♯`{.Agda}: without any assumption, the small truth values are the sheafified Booleans, and weak excluded middle collapses them to the Booleans themselves.
+The two-element type is small at every level, so weak excluded middle one level up makes the stable propositions one level up small. Compare `Bool♯≃Ω♯`{.Agda}: without any assumption, the small truth values are the sheafified Booleans, and weak excluded middle collapses them to the Booleans themselves.
 
-**Construction** (`WLEM→Ω♯Resizing`{.Agda} `WLEM→Ω⁺♯Resizing`{.Agda} `WLEM→StableResizing`{.Agda}) Weak excluded middle yields smallness of the small and of the large stable truth values.
-
-- `WLEM→Ω♯Resizing`{.Agda} takes the Booleans lifted to level `ℓ`{.Agda} as a small copy of `Ω♯ ℓ`{.Agda}.
-- `WLEM→Ω⁺♯Resizing`{.Agda} does the same one level up: weak excluded middle at level `ℓ-suc ℓ`{.Agda} makes Ω⁺♯ equivalent to the Booleans, which lie at level `ℓ`{.Agda}.
-- `WLEM→StableResizing`{.Agda} follows by `Ω⁺♯Resizing→StableResizing`{.Agda}.
+**Theorem** (`WLEM→Ω⁺♯Resizing`{.Agda}) Weak excluded middle at level `ℓ-suc ℓ`{.Agda} implies Ω⁺♯-resizing: it makes Ω⁺♯ equivalent to the Booleans, which lie at level `ℓ`{.Agda}. Its two halves, stable resizing and Ω♯-resizing, then follow by `Ω⁺♯Resizing→StableResizing`{.Agda} and `Ω⁺♯Resizing→Ω♯Resizing`{.Agda}.
 <!--zh-->
-二元类型在每个等级上都是小的，所以弱排中律给出稳定命题这一列的两条宇宙原理。比较 `Bool♯≃Ω♯`{.Agda}：不加任何假设时，小真值是层化的布尔值，而弱排中律把它们压缩为布尔值本身。
+二元类型在每个等级上都是小的，所以高一级的弱排中律使高一级的稳定命题成为小的。比较 `Bool♯≃Ω♯`{.Agda}：不加任何假设时，小真值是层化的布尔值，而弱排中律把它们压缩为布尔值本身。
 
-**构造** (`WLEM→Ω♯Resizing`{.Agda} `WLEM→Ω⁺♯Resizing`{.Agda} `WLEM→StableResizing`{.Agda}) 弱排中律使小的与大的稳定真值都成为小的。
-
-- `WLEM→Ω♯Resizing`{.Agda} 取抬升到等级 `ℓ`{.Agda} 的布尔值作为 `Ω♯ ℓ`{.Agda} 的小副本。
-- `WLEM→Ω⁺♯Resizing`{.Agda} 在高一级做同样的事：等级 `ℓ-suc ℓ`{.Agda} 上的弱排中律使 Ω⁺♯ 等价于位于等级 `ℓ`{.Agda} 的布尔值。
-- `WLEM→StableResizing`{.Agda} 由 `Ω⁺♯Resizing→StableResizing`{.Agda} 得出。
+**定理** (`WLEM→Ω⁺♯Resizing`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的弱排中律蕴涵 Ω⁺♯ 降级：它使 Ω⁺♯ 等价于位于等级 `ℓ`{.Agda} 的布尔值。它的两半，即稳定命题降级与 Ω♯ 降级，随后由 `Ω⁺♯Resizing→StableResizing`{.Agda} 与 `Ω⁺♯Resizing→Ω♯Resizing`{.Agda} 得出。
 <!--ja-->
-二元型はどのレベルでも小さいので、弱排中律は安定な命題の列の二つの宇宙の原理を与える。`Bool♯≃Ω♯`{.Agda} と比べてみよう。仮定なしでは小さな真理値は層化したブール値であり、弱排中律はそれをブール値そのものに潰す。
+二元型はどのレベルでも小さいので、一つ上のレベルの弱排中律は、一つ上のレベルの安定な命題を小さくする。`Bool♯≃Ω♯`{.Agda} と比べてみよう。仮定なしでは小さな真理値は層化したブール値であり、弱排中律はそれをブール値そのものに潰す。
 
-**構成** (`WLEM→Ω♯Resizing`{.Agda} `WLEM→Ω⁺♯Resizing`{.Agda} `WLEM→StableResizing`{.Agda}) 弱排中律は、小さな安定な真理値と大きな安定な真理値をともに小さくする。
-
-- `WLEM→Ω♯Resizing`{.Agda} は、レベル `ℓ`{.Agda} へ持ち上げたブール値を `Ω♯ ℓ`{.Agda} の小さな複製とする。
-- `WLEM→Ω⁺♯Resizing`{.Agda} は一つ上で同じことをする。レベル `ℓ-suc ℓ`{.Agda} の弱排中律は、Ω⁺♯ をレベル `ℓ`{.Agda} にあるブール値と同値にする。
-- `WLEM→StableResizing`{.Agda} は `Ω⁺♯Resizing→StableResizing`{.Agda} から従う。
+**定理** (`WLEM→Ω⁺♯Resizing`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の弱排中律は Ω⁺♯ リサイズを含意する。それは Ω⁺♯ を、レベル `ℓ`{.Agda} にあるブール値と同値にする。その二つの半分である安定命題リサイズと Ω♯ リサイズは、`Ω⁺♯Resizing→StableResizing`{.Agda} と `Ω⁺♯Resizing→Ω♯Resizing`{.Agda} から従う。
 <!--/-->
 
 ```agda
-WLEM→Ω♯Resizing : ∀ {ℓ} → WLEM ℓ → Ω♯Resizing ℓ
-WLEM→Ω♯Resizing {ℓ} wem = Lift {ℓ-zero} {ℓ} Bool , bit♯ , WLEM→isEquivBit♯ wem
-
 WLEM→Ω⁺♯Resizing : ∀ {ℓ} → WLEM (ℓ-suc ℓ) → Ω⁺♯Resizing ℓ
 WLEM→Ω⁺♯Resizing {ℓ} wem = Lift {ℓ-zero} {ℓ} Bool , invEquiv (bit♯ , WLEM→isEquivBit♯ wem)
-```
-
-<!--en-->
-Stable resizing is the first half of the last principle.
-<!--zh-->
-稳定命题降级是上一条原理的第一半。
-<!--ja-->
-安定命題リサイズは、直前の原理の前半である。
-<!--/-->
-
-```agda
-WLEM→StableResizing : ∀ {ℓ} → WLEM (ℓ-suc ℓ) → StableResizing ℓ
-WLEM→StableResizing wem = Ω⁺♯Resizing→StableResizing (WLEM→Ω⁺♯Resizing wem)
 ```
 
 <!--en-->
@@ -2343,9 +2343,9 @@ The principles of this chapter form three columns, one for each kind of proposit
 
 The columns are linked through the order of sheafifying and lifting. Sheafifying after lifting gives the stable propositions Ω⁺♯, which `Ω⁺♯→Ω♯⁺`{.Agda} embeds into the null propositions `Ω♯⁺ ℓ`{.Agda} obtained in the other order. Restricting along this embedding takes each null principle to the stable one (`NullResizing→StableResizing`{.Agda}, `Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda}). Thus the assumption of this book lies between the familiar Ω⁺-resizing and its analogue for stable propositions.
 
-Excluded middle sits at the other end. It is the statement that `hProp ℓ`{.Agda} is the two-element type (`LEM↔isEquivBit`{.Agda}), and weak excluded middle is the same statement for the stable propositions `Ω♯ ℓ`{.Agda} (`WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}). Weak excluded middle is to Ω⁺♯-resizing what excluded middle is to Ω⁺-resizing. Among null propositions, the classical case distinction is the gluing along the irrefutable decision `decProp`{.Agda}, and `Bool♯≃Ω♯`{.Agda} shows what it produces: the small truth values are the sheafified Booleans `Bool♯ ℓ`{.Agda}, a type at level `ℓ-suc ℓ`{.Agda}, not the Booleans. Whether that type has a copy at level `ℓ`{.Agda} is exactly Ω♯-resizing.
+Excluded middle sits at the other end. It is the statement that `hProp ℓ`{.Agda} is the two-element type (`LEM↔isEquivBit`{.Agda}), and weak excluded middle is the same statement for the stable propositions `Ω♯ ℓ`{.Agda} (`WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}), and each passes from level `ℓ-suc ℓ`{.Agda} down to level `ℓ`{.Agda} (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). Weak excluded middle is to Ω⁺♯-resizing what excluded middle is to Ω⁺-resizing. Among null propositions, the classical case distinction is the gluing along the irrefutable decision `decProp`{.Agda}, and `Bool♯≃Ω♯`{.Agda} shows what it produces: the small truth values are the sheafified Booleans `Bool♯ ℓ`{.Agda}, a type at level `ℓ-suc ℓ`{.Agda}, not the Booleans. Whether that type has a copy at level `ℓ`{.Agda} is exactly Ω♯-resizing.
 
-These results follow de Jong and Escardó, [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023). Their Proposition 2.5 derives propositional resizing from the smallness of a proposition universe, as `Ω⁺Resizing→PropResizing`{.Agda} does here. Their Proposition 2.7 derives the smallness of the proposition universe from excluded middle, and the smallness of the stable propositions from weak excluded middle; `LEM→Ω⁺Resizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda} and `WLEM→Ω⁺♯Resizing`{.Agda} are their forms here. Whether the pointwise half implies the other half, in any column, is not known.
+These results follow de Jong and Escardó, [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023). Their Proposition 2.5 derives propositional resizing from the smallness of a proposition universe, as `Ω⁺Resizing→PropResizing`{.Agda} does here. Their Proposition 2.7 derives the smallness of the proposition universe from excluded middle, and the smallness of the stable propositions from weak excluded middle; `LEM→Ω⁺Resizing`{.Agda} and `WLEM→Ω⁺♯Resizing`{.Agda} are their forms here. Whether the pointwise half implies the other half, in any column, is not known.
 <!--zh-->
 ## 降级原理全图
 
@@ -2362,9 +2362,9 @@ These results follow de Jong and Escardó, [*On Small Types in Univalent Foundat
 
 各列之间经由层化与升级的顺序联系起来。先升级后层化得到稳定命题 Ω⁺♯，`Ω⁺♯→Ω♯⁺`{.Agda} 把它嵌入按另一顺序得到的零化命题 `Ω♯⁺ ℓ`{.Agda}。沿这个嵌入作限制，就把每条零化命题的原理带到相应的稳定命题的原理 (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。因此，本书的假设介于通常的 Ω⁺ 降级与它对稳定命题的类比之间。
 
-排中律位于另一端。它说的是 `hProp ℓ`{.Agda} 就是二元类型 (`LEM↔isEquivBit`{.Agda})，弱排中律则是对稳定命题 `Ω♯ ℓ`{.Agda} 的同一陈述 (`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})。弱排中律之于 Ω⁺♯ 降级，正如排中律之于 Ω⁺ 降级。在零化命题中，经典的分情形是沿不可反驳的判定 `decProp`{.Agda} 的粘合，而 `Bool♯≃Ω♯`{.Agda} 说明了它产生什么：小真值是层化的布尔类型 `Bool♯ ℓ`{.Agda}，一个位于等级 `ℓ-suc ℓ`{.Agda} 的类型，而不是布尔值本身。这个类型在等级 `ℓ`{.Agda} 上是否有副本，恰好就是 Ω♯ 降级。
+排中律位于另一端。它说的是 `hProp ℓ`{.Agda} 就是二元类型 (`LEM↔isEquivBit`{.Agda})，弱排中律则是对稳定命题 `Ω♯ ℓ`{.Agda} 的同一陈述 (`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，并且两者都从等级 `ℓ-suc ℓ`{.Agda} 下传到等级 `ℓ`{.Agda} (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。弱排中律之于 Ω⁺♯ 降级，正如排中律之于 Ω⁺ 降级。在零化命题中，经典的分情形是沿不可反驳的判定 `decProp`{.Agda} 的粘合，而 `Bool♯≃Ω♯`{.Agda} 说明了它产生什么：小真值是层化的布尔类型 `Bool♯ ℓ`{.Agda}，一个位于等级 `ℓ-suc ℓ`{.Agda} 的类型，而不是布尔值本身。这个类型在等级 `ℓ`{.Agda} 上是否有副本，恰好就是 Ω♯ 降级。
 
-这些结果与 de Jong 和 Escardó 的 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 一致。其命题 2.5 由命题宇宙是小的推出命题降级，正如这里的 `Ω⁺Resizing→PropResizing`{.Agda}。其命题 2.7 由排中律推出命题宇宙是小的，并由弱排中律推出稳定命题构成的宇宙是小的；`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda} 与 `WLEM→Ω⁺♯Resizing`{.Agda} 是它们在这里的形式。无论在哪一列，逐点的一半是否蕴涵另一半，都还不知道。
+这些结果与 de Jong 和 Escardó 的 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 一致。其命题 2.5 由命题宇宙是小的推出命题降级，正如这里的 `Ω⁺Resizing→PropResizing`{.Agda}。其命题 2.7 由排中律推出命题宇宙是小的，并由弱排中律推出稳定命题构成的宇宙是小的；`LEM→Ω⁺Resizing`{.Agda} 与 `WLEM→Ω⁺♯Resizing`{.Agda} 是它们在这里的形式。无论在哪一列，逐点的一半是否蕴涵另一半，都还不知道。
 <!--ja-->
 ## リサイズの原理の全体図
 
@@ -2381,21 +2381,21 @@ These results follow de Jong and Escardó, [*On Small Types in Univalent Foundat
 
 列どうしは、層化と持ち上げの順序を通して結ばれる。持ち上げてから層化すると安定な命題 Ω⁺♯ が得られ、`Ω⁺♯→Ω♯⁺`{.Agda} はそれを、逆の順序で得られる零化命題 `Ω♯⁺ ℓ`{.Agda} に埋め込む。この埋め込みに沿って制限すると、零化命題についての各原理は安定な命題についての原理に移る (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。したがって本書の仮定は、通常の Ω⁺ リサイズと、その安定な命題についての類比との間にある。
 
-排中律は反対の端にある。排中律は `hProp ℓ`{.Agda} が二元型であるという主張であり (`LEM↔isEquivBit`{.Agda})、弱排中律は安定な命題 `Ω♯ ℓ`{.Agda} について同じことを述べる (`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意する (`LEM→WLEM`{.Agda})。弱排中律と Ω⁺♯ リサイズの関係は、排中律と Ω⁺ リサイズの関係と同じである。零化命題の中では、古典的な場合分けは反論不能な判定 `decProp`{.Agda} に沿った貼り合わせであり、`Bool♯≃Ω♯`{.Agda} がそれの生み出すものを示す。小さな真理値はブール値そのものではなく、レベル `ℓ-suc ℓ`{.Agda} の型である層化したブール型 `Bool♯ ℓ`{.Agda} である。この型がレベル `ℓ`{.Agda} に複製をもつかどうかが、ちょうど Ω♯ リサイズである。
+排中律は反対の端にある。排中律は `hProp ℓ`{.Agda} が二元型であるという主張であり (`LEM↔isEquivBit`{.Agda})、弱排中律は安定な命題 `Ω♯ ℓ`{.Agda} について同じことを述べる (`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、どちらもレベル `ℓ-suc ℓ`{.Agda} からレベル `ℓ`{.Agda} へ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。弱排中律と Ω⁺♯ リサイズの関係は、排中律と Ω⁺ リサイズの関係と同じである。零化命題の中では、古典的な場合分けは反論不能な判定 `decProp`{.Agda} に沿った貼り合わせであり、`Bool♯≃Ω♯`{.Agda} がそれの生み出すものを示す。小さな真理値はブール値そのものではなく、レベル `ℓ-suc ℓ`{.Agda} の型である層化したブール型 `Bool♯ ℓ`{.Agda} である。この型がレベル `ℓ`{.Agda} に複製をもつかどうかが、ちょうど Ω♯ リサイズである。
 
-これらの結果は de Jong と Escardó の [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) に沿っている。その命題 2.5 は、ここでの `Ω⁺Resizing→PropResizing`{.Agda} と同じく、命題宇宙が小さいことから命題リサイズを導く。その命題 2.7 は、排中律から命題宇宙が小さいことを導き、弱排中律から安定な命題の宇宙が小さいことを導く。`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→Ω⁺♯Resizing`{.Agda} がここでのその形である。どの列でも、各点の半分がもう一方の半分を含意するかどうかは知られていない。
+これらの結果は de Jong と Escardó の [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) に沿っている。その命題 2.5 は、ここでの `Ω⁺Resizing→PropResizing`{.Agda} と同じく、命題宇宙が小さいことから命題リサイズを導く。その命題 2.7 は、排中律から命題宇宙が小さいことを導き、弱排中律から安定な命題の宇宙が小さいことを導く。`LEM→Ω⁺Resizing`{.Agda} と `WLEM→Ω⁺♯Resizing`{.Agda} がここでのその形である。どの列でも、各点の半分がもう一方の半分を含意するかどうかは知られていない。
 <!--/-->
 
 <!--en-->
 ## Recap
 
-Size is measured by equivalence: a proposition has size `ℓ`{.Agda} when it has an equivalent copy at that level (`hasSize`{.Agda}, a proposition by `isPropHasSize`{.Agda}), and a type is essentially small when it has a copy one level down (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). For all propositions, propositional resizing (`PropResizing`{.Agda}) asks for the copies one by one, Ω⁺-resizing (`Ω⁺Resizing`{.Agda}) for a small presentation of the universe one level up, and Ω-resizing (`ΩResizing`{.Agda}) for one of the universe at its own level; Ω⁺-resizing gives propositional resizing through coded truth (`Ω⁺Resizing→PropResizing`{.Agda}) and is equivalent to the other two together (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda}). For null propositions, null resizing (`NullResizing`{.Agda}), Ω♯⁺-resizing (`Ω♯⁺Resizing`{.Agda}) and Ω♯-resizing (`Ω♯Resizing`{.Agda}) stand in the same relation (`codedTruth♯`{.Agda}, `Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda}), and Ω♯⁺-resizing follows from Ω⁺-resizing (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda}). The stable propositions one level up, Ω⁺♯, embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}); stable resizing (`StableResizing`{.Agda}), Ω⁺♯-resizing (`Ω⁺♯Resizing`{.Agda}) and Ω♯-resizing stand in the same relation again (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda}), and each follows from its null counterpart (`NullResizing→StableResizing`{.Agda}, `Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda}). Ω♯-resizing says that the sheafified Booleans are small (`Bool♯≃Ω♯`{.Agda}). Excluded middle and weak excluded middle say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`LEM↔isEquivBit`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}, `LEM→WLEM`{.Agda}); one level up they give Ω⁺-resizing and Ω⁺♯-resizing (`LEM→Ω⁺Resizing`{.Agda}, `WLEM→Ω⁺♯Resizing`{.Agda}, `WLEM→StableResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}). The module `Encoding`{.Agda} gives the small truth values small codes. Thus the two questions left by the preceding chapter are the two halves of the book's single assumption: null resizing gives every truth value of `Ω♯⁺ ℓ`{.Agda} a small copy, and Ω♯-resizing gives the small truth values a small type. The next chapter shows that null resizing is exactly what makes the logic of null propositions classical, and exactly what makes the embedding of Ω⁺♯ into `Ω♯⁺ ℓ`{.Agda} an equivalence.
+Size is measured by equivalence: a proposition has size `ℓ`{.Agda} when it has an equivalent copy at that level (`hasSize`{.Agda}, a proposition by `isPropHasSize`{.Agda}), and a type is essentially small when it has a copy one level down (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). For all propositions, propositional resizing (`PropResizing`{.Agda}) asks for the copies one by one, Ω⁺-resizing (`Ω⁺Resizing`{.Agda}) for a small presentation of the universe one level up, and Ω-resizing (`ΩResizing`{.Agda}) for one of the universe at its own level; Ω⁺-resizing gives propositional resizing through coded truth (`Ω⁺Resizing→PropResizing`{.Agda}) and is equivalent to the other two together (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda}). For null propositions, null resizing (`NullResizing`{.Agda}), Ω♯⁺-resizing (`Ω♯⁺Resizing`{.Agda}) and Ω♯-resizing (`Ω♯Resizing`{.Agda}) stand in the same relation (`codedTruth♯`{.Agda}, `Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda}), and Ω♯⁺-resizing follows from Ω⁺-resizing (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda}). The stable propositions one level up, Ω⁺♯, embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}); stable resizing (`StableResizing`{.Agda}), Ω⁺♯-resizing (`Ω⁺♯Resizing`{.Agda}) and Ω♯-resizing stand in the same relation again (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda}), and each follows from its null counterpart (`NullResizing→StableResizing`{.Agda}, `Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda}). Ω♯-resizing says that the sheafified Booleans are small (`Bool♯≃Ω♯`{.Agda}). Excluded middle and weak excluded middle say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`LEM↔isEquivBit`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}, `LEM→WLEM`{.Agda}), and each passes down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}); one level up they give Ω⁺-resizing and Ω⁺♯-resizing (`LEM→Ω⁺Resizing`{.Agda}, `WLEM→Ω⁺♯Resizing`{.Agda}). The module `Encoding`{.Agda} gives the small truth values small codes. Thus the two questions left by the preceding chapter are the two halves of the book's single assumption: null resizing gives every truth value of `Ω♯⁺ ℓ`{.Agda} a small copy, and Ω♯-resizing gives the small truth values a small type. The next chapter shows that null resizing is exactly what makes the logic of null propositions classical, and exactly what makes the embedding of Ω⁺♯ into `Ω♯⁺ ℓ`{.Agda} an equivalence.
 <!--zh-->
 ## 小结
 
-尺寸由等价来衡量：命题在某个等级上有等价副本时，就具有该等级的尺寸 (`hasSize`{.Agda}，由 `isPropHasSize`{.Agda} 知它是命题)；类型在低一级有副本时，就是本质上小的 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。对所有命题而言，命题降级 (`PropResizing`{.Agda}) 逐个要求副本，Ω⁺ 降级 (`Ω⁺Resizing`{.Agda}) 要求高一级的宇宙有小的呈现，Ω 降级 (`ΩResizing`{.Agda}) 要求同一等级的宇宙有小的呈现；Ω⁺ 降级经由编码真值给出命题降级 (`Ω⁺Resizing→PropResizing`{.Agda})，并等价于另外两者之合 (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda})。对零化命题而言，零化命题降级 (`NullResizing`{.Agda})、Ω♯⁺ 降级 (`Ω♯⁺Resizing`{.Agda}) 与 Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 之间有同样的关系 (`codedTruth♯`{.Agda}、`Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda})，而 Ω♯⁺ 降级由 Ω⁺ 降级推出 (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda})。高一级的稳定命题 Ω⁺♯ 嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda})、Ω⁺♯ 降级 (`Ω⁺♯Resizing`{.Agda}) 与 Ω♯ 降级之间再次有同样的关系 (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda})，并且每一条都由对应的零化命题原理推出 (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。Ω♯ 降级说的是层化的布尔类型是小的 (`Bool♯≃Ω♯`{.Agda})。排中律与弱排中律分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})；在高一级，它们给出 Ω⁺ 降级与 Ω⁺♯ 降级 (`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω⁺♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda})。模块 `Encoding`{.Agda} 为小真值提供小编码。因此，上一章留下的两个问题正是本书唯一假设的两半：零化命题降级为 `Ω♯⁺ ℓ`{.Agda} 的每个真值提供小副本，Ω♯ 降级为小真值提供一个小类型。下一章将说明，使零化命题的逻辑成为经典逻辑的，恰好是零化命题降级；使 Ω⁺♯ 到 `Ω♯⁺ ℓ`{.Agda} 的嵌入成为等价的，也恰好是它。
+尺寸由等价来衡量：命题在某个等级上有等价副本时，就具有该等级的尺寸 (`hasSize`{.Agda}，由 `isPropHasSize`{.Agda} 知它是命题)；类型在低一级有副本时，就是本质上小的 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。对所有命题而言，命题降级 (`PropResizing`{.Agda}) 逐个要求副本，Ω⁺ 降级 (`Ω⁺Resizing`{.Agda}) 要求高一级的宇宙有小的呈现，Ω 降级 (`ΩResizing`{.Agda}) 要求同一等级的宇宙有小的呈现；Ω⁺ 降级经由编码真值给出命题降级 (`Ω⁺Resizing→PropResizing`{.Agda})，并等价于另外两者之合 (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda})。对零化命题而言，零化命题降级 (`NullResizing`{.Agda})、Ω♯⁺ 降级 (`Ω♯⁺Resizing`{.Agda}) 与 Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 之间有同样的关系 (`codedTruth♯`{.Agda}、`Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda})，而 Ω♯⁺ 降级由 Ω⁺ 降级推出 (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda})。高一级的稳定命题 Ω⁺♯ 嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda})、Ω⁺♯ 降级 (`Ω⁺♯Resizing`{.Agda}) 与 Ω♯ 降级之间再次有同样的关系 (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda})，并且每一条都由对应的零化命题原理推出 (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。Ω♯ 降级说的是层化的布尔类型是小的 (`Bool♯≃Ω♯`{.Agda})。排中律与弱排中律分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})，并且都能下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})；在高一级，它们给出 Ω⁺ 降级与 Ω⁺♯ 降级 (`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω⁺♯Resizing`{.Agda})。模块 `Encoding`{.Agda} 为小真值提供小编码。因此，上一章留下的两个问题正是本书唯一假设的两半：零化命题降级为 `Ω♯⁺ ℓ`{.Agda} 的每个真值提供小副本，Ω♯ 降级为小真值提供一个小类型。下一章将说明，使零化命题的逻辑成为经典逻辑的，恰好是零化命题降级；使 Ω⁺♯ 到 `Ω♯⁺ ℓ`{.Agda} 的嵌入成为等价的，也恰好是它。
 <!--ja-->
 ## まとめ
 
-大きさは同値によって測られる。命題は、あるレベルに同値な複製をもつとき、そのレベルのサイズをもち (`hasSize`{.Agda}。`isPropHasSize`{.Agda} によって命題である)、型は一つ下のレベルに複製をもつとき本質的に小さい (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題について、命題リサイズ (`PropResizing`{.Agda}) は複製を一つずつ求め、Ω⁺ リサイズ (`Ω⁺Resizing`{.Agda}) は一つ上の宇宙の小さな提示を、Ω リサイズ (`ΩResizing`{.Agda}) は同じレベルの宇宙の小さな提示を求める。Ω⁺ リサイズは符号化された真理を通して命題リサイズを与え (`Ω⁺Resizing→PropResizing`{.Agda})、残りの二つを合わせたものと同値である (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda})。零化命題については、零化命題リサイズ (`NullResizing`{.Agda})、Ω♯⁺ リサイズ (`Ω♯⁺Resizing`{.Agda})、Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) が同じ関係にあり (`codedTruth♯`{.Agda}、`Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda})、Ω♯⁺ リサイズは Ω⁺ リサイズから従う (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda})。一つ上のレベルの安定な命題 Ω⁺♯ は零化命題に埋め込まれる (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})。安定命題リサイズ (`StableResizing`{.Agda})、Ω⁺♯ リサイズ (`Ω⁺♯Resizing`{.Agda})、Ω♯ リサイズはふたたび同じ関係にあり (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda})、それぞれ対応する零化命題の原理から従う (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。Ω♯ リサイズは層化したブール型が小さいことを述べる (`Bool♯≃Ω♯`{.Agda})。排中律と弱排中律は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べ (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})、一つ上のレベルでは Ω⁺ リサイズと Ω⁺♯ リサイズを与える (`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω⁺♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda})。モジュール `Encoding`{.Agda} は小さな真理値に小さな符号を与える。したがって、前章が残した二つの問いは、本書の唯一の仮定の二つの半分にほかならない。零化命題リサイズは `Ω♯⁺ ℓ`{.Agda} の各真理値に小さな複製を与え、Ω♯ リサイズは小さな真理値に小さな型を与える。次章では、零化命題の論理を古典的にするものが、ちょうど零化命題リサイズであり、Ω⁺♯ から `Ω♯⁺ ℓ`{.Agda} への埋め込みを同値にするものも、ちょうどそれであることを示す。
+大きさは同値によって測られる。命題は、あるレベルに同値な複製をもつとき、そのレベルのサイズをもち (`hasSize`{.Agda}。`isPropHasSize`{.Agda} によって命題である)、型は一つ下のレベルに複製をもつとき本質的に小さい (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題について、命題リサイズ (`PropResizing`{.Agda}) は複製を一つずつ求め、Ω⁺ リサイズ (`Ω⁺Resizing`{.Agda}) は一つ上の宇宙の小さな提示を、Ω リサイズ (`ΩResizing`{.Agda}) は同じレベルの宇宙の小さな提示を求める。Ω⁺ リサイズは符号化された真理を通して命題リサイズを与え (`Ω⁺Resizing→PropResizing`{.Agda})、残りの二つを合わせたものと同値である (`Ω⁺Resizing↔PropResizing×ΩResizing`{.Agda})。零化命題については、零化命題リサイズ (`NullResizing`{.Agda})、Ω♯⁺ リサイズ (`Ω♯⁺Resizing`{.Agda})、Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) が同じ関係にあり (`codedTruth♯`{.Agda}、`Ω♯⁺Resizing↔NullResizing×Ω♯Resizing`{.Agda})、Ω♯⁺ リサイズは Ω⁺ リサイズから従う (`Ω⁺Resizing→Ω♯⁺Resizing`{.Agda})。一つ上のレベルの安定な命題 Ω⁺♯ は零化命題に埋め込まれる (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})。安定命題リサイズ (`StableResizing`{.Agda})、Ω⁺♯ リサイズ (`Ω⁺♯Resizing`{.Agda})、Ω♯ リサイズはふたたび同じ関係にあり (`Ω⁺♯Resizing↔StableResizing×Ω♯Resizing`{.Agda})、それぞれ対応する零化命題の原理から従う (`NullResizing→StableResizing`{.Agda}、`Ω♯⁺Resizing→Ω⁺♯Resizing`{.Agda})。Ω♯ リサイズは層化したブール型が小さいことを述べる (`Bool♯≃Ω♯`{.Agda})。排中律と弱排中律は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べ (`LEM↔isEquivBit`{.Agda}、`WLEM↔isEquivBit♯`{.Agda}、`LEM→WLEM`{.Agda})、どちらも一つ下のレベルへ下ろすことができ (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})、一つ上のレベルでは Ω⁺ リサイズと Ω⁺♯ リサイズを与える (`LEM→Ω⁺Resizing`{.Agda}、`WLEM→Ω⁺♯Resizing`{.Agda})。モジュール `Encoding`{.Agda} は小さな真理値に小さな符号を与える。したがって、前章が残した二つの問いは、本書の唯一の仮定の二つの半分にほかならない。零化命題リサイズは `Ω♯⁺ ℓ`{.Agda} の各真理値に小さな複製を与え、Ω♯ リサイズは小さな真理値に小さな型を与える。次章では、零化命題の論理を古典的にするものが、ちょうど零化命題リサイズであり、Ω⁺♯ から `Ω♯⁺ ℓ`{.Agda} への埋め込みを同値にするものも、ちょうどそれであることを示す。
 <!--/-->
