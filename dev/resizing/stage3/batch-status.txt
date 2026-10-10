@@ -22,7 +22,7 @@ B21 done
 B22 done
 B23 done
 B24 done
-B25 running
+B25 done
 B26 running
 B27 running
 B28 pending
