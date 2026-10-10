@@ -405,3 +405,13 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - **Code observations from the batches (candidates, unchecked):** `HullExt.refute` is redundant (extensionality gives the path directly); `decode-num` duplicates `ω-num` in `ConstructibleHull`; unused imports or aliases (`SemV` in ConstructibleHull, `module SV` in CardinalAbove, several in `Condense′` and `HullStage`); unused hypotheses (`κ∉ω` in `succ-into-power`, `oβ` in `finite-excl-ω`, two hypotheses of `CardAboveLᵀ`, `Z⊆` in `OneStep`); the Gödel order lacks irreflexivity, so it is not an `SWO♯`; several "Δ₀ description" titles have no Δ₀ certificate in the current code.
 - **Superscript (owner, 2026-10-10).** `Ωⁱʳʳ` became `Ω♭` (`Ω♭Resizing`, glossary id `omega-flat-resizing`): the abbreviation of irrefutable read as a notion inside the sheaf, while `Ω♭ ℓ` is where the outer parts live, the fibre over truth of the inner part. The chapter notes that this ♭ is not the flat modality of cohesive type theory.
 - **Ω♭ named as the outer parts (owner, 2026-10-10).** "Irrefutable" stays the property word book-wide (a book-wide rename to "covering" was considered and rejected). `Ω♭ ℓ` is described as the type of outer parts, as `Ω♯ ℓ` is the type of inner parts; the pointwise outer atom keeps the name covered resizing, so the size dimension never says "covered".
+
+## 19. Site build and browser acceptance (2026-10-10, at 95b1356a)
+
+- `make site` exit 0; a fresh render (`make site-render SITE_OUT=_build/site-accept3`) has 265 modules × 3 languages, and `outcrop check-links` finds 0 broken links in 803 pages. The default `_build/site` still holds stale pages of deleted chapters (Base.Classical, Base.InternalClassical, V.Smallness), because rendering does not remove old outputs.
+- Fixtures (Playwright 1.60, Chromium 148 and desktop WebKit 26.4): all 13 pass in Chromium; WebKit passes 12, and mobile-reader stops at text-size-adjust, which desktop WebKit does not implement. Real iPhone Safari is not covered.
+- Affected chapters (Origin, the six Base chapters, L.Model, L.GCH.Theorem, L.GCH.SkolemHull) in both engines, three languages, 1280 and 390 px, light and dark: no page errors, no HTTP errors, no horizontal overflow, no figure overflow. ♭, ♯ and ⁺ render in code and figures.
+- **Open.**
+  - Outcrop: `deep-notation/universe.js` (`markCertifiedLevels`) throws on a detached `span.universe-parameter` whose parent is null (Chromium, universe fixture; no assertion fails). It belongs to the Outcrop repository.
+  - Bare ♭ and ♯ in prose (outside code spans) render small through a fallback font.
+
