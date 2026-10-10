@@ -12,11 +12,11 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a name, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a name, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 
 A definable subset usually has many definitions, so choosing one canonically requires an order on definitions. A definition is a formula with constants taken from the stage. Replacing the constants by fresh variables and listing them in a vector leaves a parameter-free formula and a vector of parameters, and this pair is the name. Names are compared by three keys in turn: the code of the formula, a hereditarily finite set that the order on the limit stage already compares; the number of parameters; and the parameter vector, compared lexicographically by a given well-order of the stage. The chapter answers three questions:
 
@@ -24,7 +24,7 @@ A definable subset usually has many definitions, so choosing one canonically req
 - Do the three keys together form a strict well-order of the names?
 - Can a least name be selected among the names of a given set?
 <!--zh-->
-后继层的元素由一条公式及前一[层]{.term-ref #stage}中的有限多个参数确定。本章把这些数据封装为名字，证明一个[层]{.term-ref #stage}的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+后继层的元素由一条公式及前一[层]{.term-ref #stage}中的有限多个参数确定。本章把这些数据封装为名字，证明一个[层]{.term-ref #stage}的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 
 一个可定义子集通常有许多定义，所以要典范地选出其中一个，就需要给定义排序。定义是一条常元取自该[层]{.term-ref #stage}的公式。把常元换成新的变元，并把它们列成一个向量，就得到一条无参公式和一个参数向量，这一对就是名字。名字依次按三个键比较：公式的编码，它是一个遗传有限集，极限层上已有的序可以比较它；参数的个数；以及参数向量，后者按该[层]{.term-ref #stage}上给定的良序做字典序比较。本章回答三个问题：
 
@@ -32,7 +32,7 @@ A definable subset usually has many definitions, so choosing one canonically req
 - 三个键合起来是否构成名字上的严格良序？
 - 能否在给定集合的名字中选出一个最小的名字？
 <!--ja-->
-後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを名前としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを名前としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 
 定義可能部分集合には通常多くの定義があるので、その一つを正準に選ぶには、定義の間に順序が必要になる。定義とは、定数を段階から取る論理式である。定数を新しい変数に置き換えてベクトルに並べると、無パラメータの論理式とパラメータのベクトルが残り、この対が名前である。名前は三つの鍵で順に比較される。論理式の符号は、極限段階上の順序がすでに比較できる遺伝的有限集合である。次にパラメータの個数、最後にパラメータのベクトルであり、後者は段階上に与えられた整列順序による辞書式順序で比較する。本章は三つの問いに答える。
 
@@ -42,15 +42,13 @@ A definable subset usually has many definitions, so choosing one canonically req
 <!--/-->
 
 ```agda
-module L.Choice.CanonicalNames {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.CanonicalNames {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -59,17 +57,17 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨ )
 open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs₁ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( self∈sucV; #_; ω )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; module VCode )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset; Lset-mono; 𝒟ₒ; 𝒟ₒ-inv )
-open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeral-ord; #∈ω )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr∈Lset-suc )
-open import L.Choice.FiniteStageOrders {ℓ} Ω♯⁺r using ( Limit; inSome; limitOrder; Tri-map )
-open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; IsLeast; leastExists )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; locallySmall )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
+open import V.Constructions {ℓ} Ω♯r using ( self∈sucV; #_; ω )
+open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( Lset; Lset-mono; 𝒟ₒ; 𝒟ₒ-inv )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord; #∈ω )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( pr∈Lset-suc )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( Limit; inSome; limitOrder; Tri-map; leastExistsˢ )
+open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; IsLeast )
 ```
 
 <!--en-->
@@ -112,15 +110,16 @@ open import Cubical.Data.Sigma using ( ΣPathP )
 ```
 
 <!--en-->
-Arities are natural numbers, compared by their usual strict order: `_<_`{.Agda} is transitive (`<-trans`{.Agda}), irreflexive (`¬m<m`{.Agda}) and well-founded (`<-wellfounded`{.Agda}), and its trichotomy is decidable (`_≟_`{.Agda}). Well-founded induction on `ℕ`{.Agda} is provided by the module `WFI`{.Agda}. Transport along an equality of arities commutes with any function whose codomain does not depend on the arity (`constSubstCommSlice`{.Agda}).
+Arities are natural numbers, compared by their usual strict order: `_<_`{.Agda} is transitive (`<-trans`{.Agda}), irreflexive (`¬m<m`{.Agda}) and well-founded (`<-wellfounded`{.Agda}), and its trichotomy is decidable (`_≟_`{.Agda}). Well-founded induction on `ℕ`{.Agda} is provided by the module `WFI`{.Agda}. Transport along an equality of arities commutes with any function whose codomain does not depend on the arity (`constSubstCommSlice`{.Agda}). The identity equivalence `idEquiv`{.Agda} will present the type of names as its own small presentation.
 <!--zh-->
-元数是自然数，按通常的严格序比较：`_<_`{.Agda} 是传递的 (`<-trans`{.Agda})、非自反的 (`¬m<m`{.Agda})、良基的 (`<-wellfounded`{.Agda})，而且它的三分律是可判定的 (`_≟_`{.Agda})。`ℕ`{.Agda} 上的良基归纳由模块 `WFI`{.Agda} 提供。沿元数之间的相等做传输，与任何值域不依赖元数的函数可交换 (`constSubstCommSlice`{.Agda})。
+元数是自然数，按通常的严格序比较：`_<_`{.Agda} 是传递的 (`<-trans`{.Agda})、非自反的 (`¬m<m`{.Agda})、良基的 (`<-wellfounded`{.Agda})，而且它的三分律是可判定的 (`_≟_`{.Agda})。`ℕ`{.Agda} 上的良基归纳由模块 `WFI`{.Agda} 提供。沿元数之间的相等做传输，与任何值域不依赖元数的函数可交换 (`constSubstCommSlice`{.Agda})。恒等等价 `idEquiv`{.Agda} 将把名字的类型作为它自己的小呈现。
 <!--ja-->
-アリティは自然数であり、通常の狭義順序で比較する。`_<_`{.Agda} は推移的 (`<-trans`{.Agda})、非反射的 (`¬m<m`{.Agda})、整礎 (`<-wellfounded`{.Agda}) であり、その三分律は決定可能である (`_≟_`{.Agda})。`ℕ`{.Agda} 上の整礎帰納法はモジュール `WFI`{.Agda} が与える。アリティの間の等式に沿った輸送は、余域がアリティに依存しない任意の関数と可換である (`constSubstCommSlice`{.Agda})。
+アリティは自然数であり、通常の狭義順序で比較する。`_<_`{.Agda} は推移的 (`<-trans`{.Agda})、非反射的 (`¬m<m`{.Agda})、整礎 (`<-wellfounded`{.Agda}) であり、その三分律は決定可能である (`_≟_`{.Agda})。`ℕ`{.Agda} 上の整礎帰納法はモジュール `WFI`{.Agda} が与える。アリティの間の等式に沿った輸送は、余域がアリティに依存しない任意の関数と可換である (`constSubstCommSlice`{.Agda})。恒等同値 `idEquiv`{.Agda} は、名前の型をそれ自身の小さな提示として与える。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Transport using ( constSubstCommSlice )
+open import Cubical.Foundations.Equiv using ( idEquiv )
 open import Cubical.Data.Nat.Order using ( _<_; <-trans; ¬m<m; <-wellfounded; _≟_ )
 import Cubical.Data.Nat.Order as NatOrder
 open import Cubical.Induction.WellFounded using ( module WFI )
@@ -612,11 +611,11 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 ```
 
 <!--en-->
-**Construction** (`satAt`{.Agda}) The satisfaction of the formula of `a`{.Agda} at the environment of `m`{.Agda} is a null proposition of `Ω♯⁺ ℓ`{.Agda}, one level too large for `subsetOf`{.Agda}. Ω♯⁺-resizing makes it small: `DA.⊨ᵐ-small`{.Agda} returns a proposition of level `ℓ`{.Agda} that is equivalent to it, and `satAt a m`{.Agda} is that proposition.
+**Construction** (`satAt`{.Agda}) The satisfaction of the formula of `a`{.Agda} at the environment of `m`{.Agda} is a null proposition of `Ω♯⁺ ℓ`{.Agda}, one level too large for `subsetOf`{.Agda}. It has a small copy all the same, because every quantifier of the restricted structure ranges over the small type of members of `A`{.Agda}: `DA.⊨ᵐ-small`{.Agda} returns a proposition of level `ℓ`{.Agda} that is equivalent to it, and `satAt a m`{.Agda} is that proposition.
 <!--zh-->
-**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一等级。Ω♯⁺ 降级使它变小：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的等级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
+**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一等级。它仍然有小副本，因为受限结构的每个量词都在 `A`{.Agda} 的小成员类型上取值：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的等级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
 <!--ja-->
-**構成** (`satAt`{.Agda}) `a`{.Agda} の論理式の `m`{.Agda} の環境での充足は `Ω♯⁺ ℓ`{.Agda} の零化命題であり、`subsetOf`{.Agda} には一つレベルが高すぎる。Ω♯⁺ リサイズがそれを小さくする。`DA.⊨ᵐ-small`{.Agda} はそれと同値なレベル `ℓ`{.Agda} の命題を返し、`satAt a m`{.Agda} はその命題である。
+**構成** (`satAt`{.Agda}) `a`{.Agda} の論理式の `m`{.Agda} の環境での充足は `Ω♯⁺ ℓ`{.Agda} の零化命題であり、`subsetOf`{.Agda} には一つレベルが高すぎる。それでも小さな複製をもつ。制限した構造の量化子はどれも `A`{.Agda} の小さな成員の型を動くからである。`DA.⊨ᵐ-small`{.Agda} はそれと同値なレベル `ℓ`{.Agda} の命題を返し、`satAt a m`{.Agda} はその命題である。
 <!--/-->
 
 ```agda
@@ -1676,17 +1675,17 @@ The field `_<∙_`{.Agda} is the comparison `_≺ₙ_`{.Agda}, and the other fie
 ```
 
 <!--en-->
-**Theorem** (`leastName`{.Agda}) If a set `x`{.Agda} is merely denoted by some name, then it is merely denoted by a least name. The search `leastExists`{.Agda} descends along the well-foundedness of `nameOrder`{.Agda} and at each name asks whether a smaller name still denotes `x`{.Agda}. This question is answered by internal excluded middle, which `Classical.excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)`{.Agda} obtains from null resizing, and hence from the parameter `Ω♯⁺r`{.Agda}. No other step of this chapter uses it.
+**Theorem** (`leastName`{.Agda}) If a set `x`{.Agda} is merely denoted by some name, then it is merely denoted by a least name. The search `leastExistsˢ`{.Agda} descends along the well-foundedness of `nameOrder`{.Agda} and at each name asks whether a smaller name still denotes `x`{.Agda}. The question is answered by the free excluded middle for propositions with small copies. The type of names is small and presented by itself through `idEquiv Name`{.Agda}, and denotation is an equality of sets, which has a small copy because the hierarchy is locally small (`locallySmall`{.Agda}). So no resizing is used.
 <!--zh-->
-**定理** (`leastName`{.Agda}) 若集合 `x`{.Agda} 仅仅被某个名字指称，则它仅仅被一个最小名字指称。搜索 `leastExists`{.Agda} 沿 `nameOrder`{.Agda} 的良基性下降，在每个名字处问：是否还有更小的名字指称 `x`{.Agda}。这个问题由内部排中律回答，`Classical.excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)`{.Agda} 从零化命题降级，从而从参数 `Ω♯⁺r`{.Agda} 得到它。本章的其他步骤都不使用它。
+**定理** (`leastName`{.Agda}) 若集合 `x`{.Agda} 仅仅被某个名字指称，则它仅仅被一个最小名字指称。搜索 `leastExistsˢ`{.Agda} 沿 `nameOrder`{.Agda} 的良基性下降，在每个名字处问：是否还有更小的名字指称 `x`{.Agda}。这个问题由对有小副本的命题免费的排中律回答。名字的类型是小的，经由 `idEquiv Name`{.Agda} 以自身为呈现；指称是集合之间的相等，由于[层级]{.term-ref #hierarchy}是局部小的 (`locallySmall`{.Agda})，它有小副本。因此这里不用任何降级。
 <!--ja-->
-**定理** (`leastName`{.Agda}) 集合 `x`{.Agda} が単にある名前に指されるなら、単にある最小の名前に指される。探索 `leastExists`{.Agda} は `nameOrder`{.Agda} の整礎性に沿って下り、各名前で、`x`{.Agda} を指すより小さな名前がまだあるかを問う。この問いには内部排中律が答える。`Classical.excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)`{.Agda} は、それを零化命題リサイズから、したがって引数 `Ω♯⁺r`{.Agda} から得る。本章の他のステップはこれを使わない。
+**定理** (`leastName`{.Agda}) 集合 `x`{.Agda} が単にある名前に指されるなら、単にある最小の名前に指される。探索 `leastExistsˢ`{.Agda} は `nameOrder`{.Agda} の整礎性に沿って下り、各名前で、`x`{.Agda} を指すより小さな名前がまだあるかを問う。この問いには、小さな複製をもつ命題についての無償の排中律が答える。名前の型は小さく、`idEquiv Name`{.Agda} によってそれ自身で提示される。指すことは集合の等しさであり、階層は局所的に小さい (`locallySmall`{.Agda}) ので小さな複製をもつ。したがってリサイズは使わない。
 <!--/-->
 
 ```agda
   leastName : (x : S) → ∥ Σ[ a ∶ Name ] ⟨ Denotes x a ⟩♯ ∥♯[ ℓ ]
             → ∥ Σ[ a ∶ Name ] IsLeast nameOrder (Denotes x) a ∥♯[ ℓ ]
-  leastName x = leastExists nameOrder (Classical.excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)) (Denotes x)
+  leastName x = leastExistsˢ nameOrder (idEquiv Name) (Denotes x) (λ b → locallySmall (denote b) x)
 ```
 
 </div>

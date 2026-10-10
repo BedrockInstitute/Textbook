@@ -12,39 +12,38 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that every ordinal below the successor cardinal of a cardinal admits an internal coded injection into that cardinal (`below-succ-injects`{.Agda}). The proof combines well-founded induction with the trichotomy of ordinals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that every ordinal below the successor cardinal of a cardinal admits an internal coded injection into that cardinal (`below-succ-injects`{.Agda}). The proof combines well-founded induction with the trichotomy of ordinals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明：低于某个基数的后继基数的每个序数，都有到该基数的内部编码单射 (`below-succ-injects`{.Agda})。证明结合良基归纳与序数三分法。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：低于某个基数的后继基数的每个序数，都有到该基数的内部编码单射 (`below-succ-injects`{.Agda})。证明结合良基归纳与序数三分法。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、ある基数の後続基数より小さい各順序数から、その基数への内部の符号化された単射があることを証明する (`below-succ-injects`{.Agda})。証明は整礎帰納法と順序数の三分法を組み合わせる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、ある基数の後続基数より小さい各順序数から、その基数への内部の符号化された単射があることを証明する (`below-succ-injects`{.Agda})。証明は整礎帰納法と順序数の三分法を組み合わせる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.BelowSuccessorCardinal {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.BelowSuccessorCardinal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∥∥♯; ∥_∥♯ₚ[_]; squash♯; ∣_∣♯; rec♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.ResizedLEM using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; IsOrd; isL )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Tri; ord-tri )
-open import L.Cardinal {ℓ} Ω♯⁺r using ( InjL; SuccCardL; IsCardinalL )
-open import L.InjectionComposition {ℓ} Ω♯⁺r using ( inclusion-coded; injl-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isL )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Cardinal {ℓ} Ω♯r using ( InjL; SuccCardL; IsCardinalL )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
+open Classical nr using ( byCases )
 ```
 
 ```agda

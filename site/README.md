@@ -202,8 +202,8 @@ See the shared recipes rather than adding chapter-specific layout fixes.
 not browser-test the website. Its assumption gate (`make assumption-gate`,
 `scripts/gate/check-assumptions.py`) reads `assumption-policy.json`: no module
 takes an excluded-middle or choice principle as a parameter, and excluded
-middle is mentioned only as a lemma hypothesis in `Base.Resizing` and
-`Base.InternalClassical`. `make milestone-lint` remains the additional Origin
+middle is mentioned only as a lemma hypothesis in `Base.InternalLEM` and
+`Base.ResizedLEM`. `make milestone-lint` remains the additional Origin
 closure gate. A website change also needs fresh rendering, link/search validation
 and actual browser interaction against that output.
 

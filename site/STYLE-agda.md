@@ -70,27 +70,26 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `Ω♯⁺Resizing ℓ`. Refactoring
+  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `NullResizing ℓ` and
+  `Ω♯Resizing ℓ`. Refactoring
   must not add an unresolved hypothesis to any of them.
 - **Assumptions are module parameters, never axioms**. The development assumes
-  only Ω♯⁺-resizing `Ω♯⁺Resizing ℓ`, defined once in `Base.Resizing` together
-  with every other resizing principle (Ω⁺-resizing `Ω⁺Resizing ℓ` implies it,
-  `Ω⁺Resizing→Ω♯⁺Resizing`). A module that needs it takes `(Ω♯⁺r : Ω♯⁺Resizing ℓ)` in its
-  telescope, after the level parameters, and applies it when importing other
-  such modules (`open import L.Stage {ℓ} Ω♯⁺r using (...)`).
-  - A module that needs only one half takes that half: `(Ω♯r : Ω♯Resizing ℓ)`
+  only two resizing atoms, null resizing `NullResizing ℓ` and Ω♯-resizing
+  `Ω♯Resizing ℓ`. They are defined in `Base.Resizing` together with the other
+  atoms; composite principles such as Ω⁺-resizing are not defined. A module takes
+  the atoms it consumes in its telescope, after the level parameters, as
+  `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, and applies them when importing
+  other such modules (`open import L.Stage {ℓ} Ω♯r using (...)`).
+  - A module that needs only one atom takes that atom: `(Ω♯r : Ω♯Resizing ℓ)`
     (Ω♯-resizing, for presentations) or `(nr : NullResizing ℓ)` (null resizing). A module
     that needs neither takes no assumption parameter.
-  - A consumer holding `Ω♯⁺r` reaches a half only through the sealed projections
-    `Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r` and `Ω♯⁺Resizing→NullResizing Ω♯⁺r`, so that every application meets one spelling
-    and an atom (performance handbook A-5, C-1, S-1).
   - Model theorems carry an assumption ledger: a weak model record without
     assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
   The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
   assumed; classical reasoning lives inside the double-negation sheaves. The
   excluded-middle principles `LEM`, `WLEM`, `LEM♯` and `LEM♯⁺` are
-  studied only as explicit hypotheses of lemmas in `Base.Resizing` and
-  `Base.InternalClassical`; `make assumption-gate` (policy in
+  studied only as explicit hypotheses of lemmas in `Base.InternalLEM` and
+  `Base.ResizedLEM`; `make assumption-gate` (policy in
   `site/assumption-policy.json`) rejects them as module parameters anywhere and
   as mentions in any other chapter, and rejects any choice principle.
 
@@ -102,7 +101,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   **Never** iteration numbers, primes, or provenance flavor (`Foo2`, `FooFinal`,
   `isL'`).
 - Telescope order: levels first, then assumption parameters, then subject
-  parameters (`module L.Choice.Transversal {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ)`).
+  parameters (`module L.Choice.Transversal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`).
 - Imports needed by the telescope go **before** the module declaration, after
   the title-only trilingual group. Preserve module parameters and their interfaces.
   These imports are direct prerequisites too. All other project imports form one

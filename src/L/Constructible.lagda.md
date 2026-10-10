@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda

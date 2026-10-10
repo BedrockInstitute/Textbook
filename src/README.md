@@ -30,13 +30,13 @@ checks exact coverage and prerequisite order. Origin is the explicitly labelled 
 ## Current modules
 
 `Origin.lagda.md` is the trophy case and reads first in the catalog: the
-storefront, before the foundations stage. It displays `internal-excluded-middle` and
-`internal-double-negation`, followed by `V⊨ZF`, `L⊨ZFC` and
+storefront, before the foundations stage. It displays Theorem 0, `Classical.excluded-middle`
+(re-exported as `module Classical` of `Base.ResizedLEM`), followed by `V⊨ZF`, `L⊨ZFC` and
 `L⊨GCH`, each imported from its proving chapter. **Both `L` trophies are
 proved.** `L⊨GCH` was proved on 2026-09-05; its statement type is `GCHStatement` in
 `L/GCH.lagda.md` and its proof term is `L⊨GCH` in `L/GCH/Theorem.lagda.md`. The only
-hypothesis either takes is `Ω♯⁺Resizing ℓ`; the internal excluded middle
-takes only `NullResizing ℓ`.
+hypotheses either takes are the two atoms `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`;
+`V⊨ZF` takes the same two, and Theorem 0 takes only `NullResizing ℓ`.
 
 The namespace tree is the structure catalog, derived and never hand-maintained. **The reading
 order is not the namespace order** (the two-catalog doctrine in

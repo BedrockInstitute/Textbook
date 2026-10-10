@@ -12,40 +12,39 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.FormulaRecovery {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.FormulaRecovery {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; squash♯; isNull; null∥∥♯; ∣_∣♯; map♯; bind♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Rank {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( rank )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prʟ; prʟ-fst )
-open import L.Coding.Closure {ℓ} Ω♯⁺r using ( closedAt )
-open import L.Coding.Descent {ℓ} Ω♯⁺r using ( payload≺; leftPart; rightPart )
-open import L.Coding.CodeShape {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Rank {ℓ} Ω♯r using ( rank )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
+open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt )
+open import L.Coding.Descent {ℓ} Ω♯r using ( payload≺; leftPart; rightPart )
+open import L.Coding.CodeShape {ℓ} Ω♯r
   using ( shapedAt; isTmAt-decode; Onto; BinWit; UnWit; bothTm; zeroPay
         ; module Peel )
 ```

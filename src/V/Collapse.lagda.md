@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between them. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between them. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到其属于给定集合的那些成员的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出两个结构之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到其属于给定集合的那些成员的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出两个结构之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、与えられた集合に属するその成員たちの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、二つの構造の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、与えられた集合に属するその成員たちの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、二つの構造の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda

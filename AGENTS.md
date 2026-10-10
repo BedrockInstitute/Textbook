@@ -8,7 +8,7 @@ website task merely because a historical report names a restart point.
 
 Bedrock is a trilingual mathematics textbook and a machine-checked development
 of set theory in Cubical Agda. On this branch the milestones are stated under
-`Ω♯⁺Resizing`, with no excluded middle and no choice principle in the metatheory:
+two resizing atoms, `NullResizing` and `Ω♯Resizing`, with no excluded middle and no choice principle in the metatheory:
 `V⊨ZF` in `src/V/Model.lagda.md`, `L⊨ZFC` in `src/L/Model.lagda.md` and
 `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`, re-exported with internal excluded
 middle by `src/Origin.lagda.md`. (`main` still states `L⊨ZFC` and `L⊨GCH` under
@@ -57,15 +57,16 @@ machine. `.worktrees/` is excluded locally, not ignored by the repository.
 - `main`: the published book.
 - `research/resizing` (`.worktrees/resizing`): the LEM-free categorical
   refactor.
-  - **Target.** The metatheory assumes at most `Ω♯⁺Resizing ℓ`, with no LEM
-    and no choice, and each part of the development takes only the half of it
-    that it consumes (see "Account for every use of an assumption"). Classical logic holds inside the universe of
+  - **Target.** The metatheory assumes at most the two resizing atoms
+    `NullResizing ℓ` and `Ω♯Resizing ℓ`, with no LEM and no choice, and each
+    part of the development takes only the atoms it consumes (see "Account for every use of an assumption"). Classical logic holds inside the universe of
     ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
     interface.
   - **Staging.** Human-reviewed foundation chapters came first. Old and new
     chapters coexisted until the single W7 cutover, which removed
     `Base.Classical` and `V.Smallness`. On this branch, `V⊨ZF`, `L⊨ZFC` and
-    `L⊨GCH` take `Ω♯⁺Resizing ℓ`, with the proved ledgers described below.
+    `L⊨GCH` take `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, with the proved
+    ledgers described below.
   - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
   - **New code.** It adds no LEM or choice.
   - **Records.** The prototype, probes, research notes and the working task
@@ -143,7 +144,9 @@ make serve
     The metatheory assumes no excluded-middle or choice principle. Excluded
     middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and names derived from
     them) is studied only as an explicit hypothesis of lemmas, in the
-    allowlisted chapters `Base.Resizing` and `Base.InternalClassical`. The gate
+    allowlisted chapters `Base.InternalLEM` and `Base.ResizedLEM`. Their module
+    names contain `LEM`; the policy lists them as `chapter_names`, and a
+    reference to such a module name is not a mention. The gate
     fails on a module parameter that is such a principle or a choice principle,
     in any chapter; on any mention of excluded middle outside the allowlist,
     in code or inline `{.Agda}` prose; and on any `postulate`, `Base.Classical`,
@@ -208,7 +211,7 @@ Read the actual definition whenever an explanation depends on it, and inspect
 real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
 unsolved metas or holes into work reported as complete. Keep every metatheoretic
-assumption (`LEM` on `main`; only `Ω♯⁺Resizing` in `research/resizing` code) an
+assumption (`LEM` on `main`; only the resizing atoms in `research/resizing` code) an
 explicit module parameter, never an ambient axiom. On this branch an
 excluded-middle principle is never a module parameter; it appears only as a
 hypothesis of a lemma in the chapters allowed by the assumption gate.
@@ -216,7 +219,7 @@ hypothesis of a lemma in the chapters allowed by the assumption gate.
 Account for every use of an assumption (owner decision, 2026-10-08):
 
 1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
-2. **One assumption.** It is stated as weakly as the construction allows: `Ω♯⁺Resizing`, "the sheaf truth-value object is small". The equivalent decompositions, such as `NullResizing × Ω♯Resizing`, are theorems in the book.
+2. **Atomic assumptions** (owner decision, 2026-10-10). Only irreducible principles are concepts with Agda definitions: `NullResizing`, `StableResizing`, `Ω♯Resizing`, `CoveredResizing` and `ΩⁱʳʳResizing`, all in `Base.Resizing`. The book assumes two of them, null resizing and Ω♯-resizing, as separate parameters. Composite principles (propositional resizing, Ω-resizing, Ω⁺-resizing, Ω♯⁺-resizing and the like) are not defined; their equivalence with conjunctions of atoms is stated in prose only.
 3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
    - none;
    - Ω♯-resizing;
@@ -231,14 +234,14 @@ Account for every use of an assumption (owner decision, 2026-10-08):
    - nothing;
    - `Ω♯r : Ω♯Resizing ℓ` (Ω♯-resizing);
    - `nr : NullResizing ℓ` (null resizing);
-   - `Ω♯⁺r : Ω♯⁺Resizing ℓ` only when both halves are consumed.
+   - both, `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, only when both are consumed.
 
-   Never pass the full assumption where a half suffices, and never add a parameter "for uniformity". Prefer, in this order:
+   Never pass both atoms where one suffices, and never add a parameter "for uniformity". Prefer, in this order:
    1. reasoning at a single level, which is free;
    2. small copies (`hasSize ℓ`, `byCasesˢ`, `null→stableˢ`), which turn bounded statements about sets into same-level ones;
    3. null resizing, which is needed only where a proposition quantifies over the whole universe.
 
-   Importers pass the half they hold, spelled uniformly, for example `Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r`.
+   Importers pass exactly the atoms that the imported module takes.
 
 - Milestones and Origin state the full results.
 - This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development, the geology goals and every future target.
@@ -297,7 +300,7 @@ The established conventions include:
   explicit human approval recorded in `site/inline-latex-approvals.json` against
   its exact source-context fingerprint. Do not automatically approve old usage.
   The strict chapters are those listed in `site/STYLE-i18n.md` (at present
-  the first four). Update that list together with the catalog when chapters
+  the opening six). Update that list together with the catalog when chapters
   are retired or replaced. Explicit `temporary` records for later
   chapters apply only while the catalog's `human_reviewed` flag is false. Text
   edits and bulk replacements remain allowed; changing the flag to true ends

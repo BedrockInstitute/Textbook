@@ -12,38 +12,37 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines cardinals inside the constructible universe through injections. An internal injection `InjL`{.Agda} is witnessed by a constructible graph (`InjCode`{.Agda}); a set is a cardinal, `IsCardinalL`{.Agda}, when it injects into none of its own members, and `SuccCardL`{.Agda} relates a cardinal to the least cardinal above it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines cardinals inside the constructible universe through injections. An internal injection `InjL`{.Agda} is witnessed by a constructible graph (`InjCode`{.Agda}); a set is a cardinal, `IsCardinalL`{.Agda}, when it injects into none of its own members, and `SuccCardL`{.Agda} relates a cardinal to the least cardinal above it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章借助单射在可构造宇宙内部定义基数。内部单射 `InjL`{.Agda} 由一个可构造的图作见证 (`InjCode`{.Agda})；一个集合是基数 `IsCardinalL`{.Agda}，当且仅当它不单射到自己的任何成员中；`SuccCardL`{.Agda} 把一个基数与其上方最小的基数联系起来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章借助单射在可构造宇宙内部定义基数。内部单射 `InjL`{.Agda} 由一个可构造的图作见证 (`InjCode`{.Agda})；一个集合是基数 `IsCardinalL`{.Agda}，当且仅当它不单射到自己的任何成员中；`SuccCardL`{.Agda} 把一个基数与其上方最小的基数联系起来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は単射を通じて構成可能宇宙の内部で基数を定義する。内部の単射 `InjL`{.Agda} は構成可能なグラフを証拠とし (`InjCode`{.Agda})、集合が基数 `IsCardinalL`{.Agda} であるとは、自分自身のどの成員への単射ももたないことである。`SuccCardL`{.Agda} は基数と、その上にある最小の基数を結びつける。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は単射を通じて構成可能宇宙の内部で基数を定義する。内部の単射 `InjL`{.Agda} は構成可能なグラフを証拠とし (`InjCode`{.Agda})、集合が基数 `IsCardinalL`{.Agda} であるとは、自分自身のどの成員への単射ももたないことである。`SuccCardL`{.Agda} は基数と、その上にある最小の基数を結びつける。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Cardinal {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Cardinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; self∈sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
-open import L.Ordinal.SquareLaw {ℓ} Ω♯⁺r using ( ordSWO )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( ordSWO )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( svAt; domAt )
-open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt )
+open import L.Coding.Model {ℓ} Ω♯r using ( svAt; domAt )
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt )
 ```
 
 ```agda

@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -58,11 +58,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-**Definition** (`rankStep`{.Agda}) A set `x`{.Agda} is presented by a type `⟪ x ⟫`{.Agda} of its elements at level `ℓ`{.Agda}, with an embedding `⟪ x ⟫↪`{.Agda} into the hierarchy. This presentation is where Ω♯⁺-resizing enters. Given a function `rec`{.Agda} that assigns a value to every element of `x`{.Agda}, the step replaces each element by the successor of its value and takes the union `⋃ᶠ`{.Agda} of the resulting family over `⟪ x ⟫`{.Agda}.
+**Definition** (`rankStep`{.Agda}) A set `x`{.Agda} is presented by a type `⟪ x ⟫`{.Agda} of its elements at level `ℓ`{.Agda}, with an embedding `⟪ x ⟫↪`{.Agda} into the hierarchy. This presentation is where Ω♯-resizing enters. Given a function `rec`{.Agda} that assigns a value to every element of `x`{.Agda}, the step replaces each element by the successor of its value and takes the union `⋃ᶠ`{.Agda} of the resulting family over `⟪ x ⟫`{.Agda}.
 <!--zh-->
-**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由等级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。Ω♯⁺ 降级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
+**定义** (`rankStep`{.Agda}) 集合 `x`{.Agda} 由等级 `ℓ`{.Agda} 上的元素类型 `⟪ x ⟫`{.Agda} 呈现，并带有到累积层级的嵌入 `⟪ x ⟫↪`{.Agda}。Ω♯ 降级正是在这个呈现处发挥作用。给定函数 `rec`{.Agda}，它为 `x`{.Agda} 的每个元素指定一个值，递归步把每个元素换成其值的后继，并对所得的族在 `⟪ x ⟫`{.Agda} 上取并 `⋃ᶠ`{.Agda}。
 <!--ja-->
-**定義** (`rankStep`{.Agda}) 集合 `x`{.Agda} はレベル `ℓ`{.Agda} の要素の型 `⟪ x ⟫`{.Agda} で提示され、累積階層への埋め込み `⟪ x ⟫↪`{.Agda} をもつ。Ω♯⁺ リサイズが働くのはこの提示においてである。`x`{.Agda} の各要素に値を割り当てる関数 `rec`{.Agda} が与えられたとき、このステップは各要素をその値の後者に置き換え、得られた族の `⟪ x ⟫`{.Agda} 上の和集合 `⋃ᶠ`{.Agda} をとる。
+**定義** (`rankStep`{.Agda}) 集合 `x`{.Agda} はレベル `ℓ`{.Agda} の要素の型 `⟪ x ⟫`{.Agda} で提示され、累積階層への埋め込み `⟪ x ⟫↪`{.Agda} をもつ。Ω♯ リサイズが働くのはこの提示においてである。`x`{.Agda} の各要素に値を割り当てる関数 `rec`{.Agda} が与えられたとき、このステップは各要素をその値の後者に置き換え、得られた族の `⟪ x ⟫`{.Agda} 上の和集合 `⋃ᶠ`{.Agda} をとる。
 <!--/-->
 
 ```agda

@@ -12,65 +12,63 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CardinalSquareLaw {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.CardinalSquareLaw {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalLEM using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
+open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
-open import L.Choice.FirstIntersectionStage {ℓ} Ω♯⁺r using ( ord-suc-inj )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ordL )
-open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
-import L.Ordinal.SquareLaw {ℓ} Ω♯⁺r as SQ
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡ )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.WellOrder.Base {ℓ} using ( lt; eq; gt ) renaming ( Tri to TriW )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅ʟ )
-open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucʟ; sucʟ-fst )
-open import L.Coding.Model {ℓ} Ω♯⁺r
+open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ )
+open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
+open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5 )
-open import L.Coding.Injection {ℓ} Ω♯⁺r using ( injAt; module Extract; module Small )
-open import L.Cardinal {ℓ} Ω♯⁺r using ( InjCode; InjL; IsCardinalL; _↪_ )
-open import L.InjectionComposition {ℓ} Ω♯⁺r
+open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5 )
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
+open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
+open import L.InjectionComposition {ℓ} nr Ω♯r
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
-open import L.GCH.CardinalRepresentative {ℓ} Ω♯⁺r using ( cardOf )
-open import L.DefinableInjection {ℓ} Ω♯⁺r using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} Ω♯⁺r using ( Holds; module Code )
-open import L.InjectionComposition {ℓ} Ω♯⁺r public using ( module Relation )
+open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
+open import L.InjectionComposition {ℓ} nr Ω♯r public using ( module Relation )
 ```
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S; isSetS )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using (_⊨ᵐ_)
 open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
@@ -345,7 +343,7 @@ module Order (κ : S) (oκ : IsOrd (κ .fst)) where
       (λ h → na (subst2 _∈ᵗ_ (sym ea) (sym eb) h))))
 
   max-in : (a' b' : ⟪ K ⟫) → MaxIs (upK (maxOrd a' b')) (upK a') (upK b')
-  max-in a' b' = byCases ((↑ a' ∈ ↑ b') .fst)
+  max-in a' b' = byCasesˢ ((↑ a' ∈ ↑ b') .fst) (∈-small (↑ a') (↑ b'))
     ∥ MaxIs₀ (upK (maxOrd a' b')) (upK a') (upK b') ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ h → ∣ inl (h , cong ↑ (O.max-lt a' b' h)) ∣♯)
     (λ nh → ∣ inr (nh , cong ↑ (O.max-nlt a' b' nh)) ∣♯)
@@ -829,7 +827,7 @@ module Shift (mL : S) (om : IsOrd (mL .fst)) (m∉ω : mL .fst ∈ᵗ ω → ⊥
       go (inr (inr (_ , e)))     (inr (inr (_ , e')))     = L≡ (e ∙ sym e')
 
     exists : (x : S) → Mem x → ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯[ ℓ ]
-    exists x h = byCases ((x .fst ∈ ω) .fst) ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    exists x h = byCasesˢ ((x .fst ∈ ω) .fst) (∈-small (x .fst) ω) ∥ Σ[ y ∶ S ] ⟨ Sat x y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
       (λ k → ∣ sucʟ x , in-fin (sucʟ x) x k (sucʟ-fst x) ∣♯)
       (λ n → map♯ (⊎-rec (λ k → x , in-mid x x n k refl) (λ q → ∅ʟ , in-top ∅ʟ x q refl))
          (∈sucV→ (subst (x .fst ∈ᵗ_) (sucʟ-fst mL) h)))

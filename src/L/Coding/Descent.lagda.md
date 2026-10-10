@@ -12,29 +12,28 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that the rank of each component of a coded pair, and of each part of a tagged pair of parts, is strictly below the rank of the code, by composing membership steps through the unordered pair of the Kuratowski construction (`payload≺`{.Agda}, `leftPart`{.Agda}, `rightPart`{.Agda}). Membership alone does not descend through a pair, so this rank comparison is the measure that justifies recursion over codes. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the rank of each component of a coded pair, and of each part of a tagged pair of parts, is strictly below the rank of the code, by composing membership steps through the unordered pair of the Kuratowski construction (`payload≺`{.Agda}, `leftPart`{.Agda}, `rightPart`{.Agda}). Membership alone does not descend through a pair, so this rank comparison is the measure that justifies recursion over codes. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章证明，码化有序对的每个分量，以及带标签的双部分之对的每个部分，其秩都严格小于该码的秩；证明的办法是沿 Kuratowski 构造中的无序对把若干步成员关系复合起来 (`payload≺`{.Agda}、`leftPart`{.Agda}、`rightPart`{.Agda})。仅凭成员关系无法穿过一个对作下降，故这一秩的比较就是为沿编码递归提供依据的度量。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明，码化有序对的每个分量，以及带标签的双部分之对的每个部分，其秩都严格小于该码的秩；证明的办法是沿 Kuratowski 构造中的无序对把若干步成员关系复合起来 (`payload≺`{.Agda}、`leftPart`{.Agda}、`rightPart`{.Agda})。仅凭成员关系无法穿过一个对作下降，故这一秩的比较就是为沿编码递归提供依据的度量。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、符号化された順序対の各成分と、タグ付きの二部分の対の各部分について、その階数が符号の階数より真に小さいことを証明する。証明は、Kuratowski 対の構成に現れる非順序対を通して所属の各段階を合成して行う (`payload≺`{.Agda}、`leftPart`{.Agda}、`rightPart`{.Agda})。所属だけでは対を通って降下できないので、この階数の比較が符号上の再帰を正当化する尺度になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、符号化された順序対の各成分と、タグ付きの二部分の対の各部分について、その階数が符号の階数より真に小さいことを証明する。証明は、Kuratowski 対の構成に現れる非順序対を通して所属の各段階を合成して行う (`payload≺`{.Agda}、`leftPart`{.Agda}、`rightPart`{.Agda})。所属だけでは対を通って降下できないので、この階数の比較が符号上の再帰を正当化する尺度になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Descent {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.Descent {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ∣_∣♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⁅_,_⁆; pair←; ⁅_⁆s )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Rank {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( rank; rank-mono; rank-ord )
+open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair←; ⁅_⁆s )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Rank {ℓ} Ω♯r using ( rank; rank-mono; rank-ord )
 ```
 
 <!--en-->

@@ -12,34 +12,33 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-For a constructible set, this chapter collects the uniform satisfaction values into one element `pairs`{.Agda} of the constructible universe, whose members are exactly the ordered pairs of a code in `AllCodes`{.Agda} with its satisfaction value. This is an instance of replacement applied to the uniquely valued graph formula, and it gives uniform satisfaction an internal graph. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+For a constructible set, this chapter collects the uniform satisfaction values into one element `pairs`{.Agda} of the constructible universe, whose members are exactly the ordered pairs of a code in `AllCodes`{.Agda} with its satisfaction value. This is an instance of replacement applied to the uniquely valued graph formula, and it gives uniform satisfaction an internal graph. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-对于一个可构造集合，本章把一致满足关系的各个取值汇集成可构造宇宙的一个元素 `pairs`{.Agda}，其成员恰是 `AllCodes`{.Agda} 中的码与它的满足关系取值所成的有序对。这是把替换公理用于取值唯一的图公式的一个实例，它给一致满足关系提供了内部的图。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+对于一个可构造集合，本章把一致满足关系的各个取值汇集成可构造宇宙的一个元素 `pairs`{.Agda}，其成员恰是 `AllCodes`{.Agda} 中的码与它的满足关系取值所成的有序对。这是把替换公理用于取值唯一的图公式的一个实例，它给一致满足关系提供了内部的图。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能集合に対して、本章は一様な充足関係の値を、構成可能宇宙の一つの要素 `pairs`{.Agda} に集める。その要素は、`AllCodes`{.Agda} の符号とその充足関係の値の順序対にちょうど一致する。これは値が一意なグラフの論理式に置換公理を適用した例であり、一様な充足関係に内部のグラフを与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能集合に対して、本章は一様な充足関係の値を、構成可能宇宙の一つの要素 `pairs`{.Agda} に集める。その要素は、`AllCodes`{.Agda} の符号とその充足関係の値の順序対にちょうど一致する。これは値が一意なグラフの論理式に置換公理を適用した例であり、一様な充足関係に内部のグラフを与える。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionGraphSet {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.SatisfactionGraphSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
 open import FOL.Syntax using ( Formula )
-open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( module Table )
-open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion )
-open import L.Recursion.Graph {ℓ} Ω♯⁺r using () renaming ( module Graph to MapGraph )
+open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table )
+open import L.Recursion {ℓ} nr Ω♯r using ( Recursion )
+open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to MapGraph )
 ```
 
 ```agda

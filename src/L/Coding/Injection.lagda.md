@@ -12,32 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Injection {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.Injection {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; extract )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; isSheafL )
-open import L.Coding.Model {ℓ} Ω♯⁺r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL )
+open import L.Coding.Model {ℓ} Ω♯r
   using ( appAt; appAt-adequate; svAt; svAt-out; domAt; domAt-in )
 ```
 

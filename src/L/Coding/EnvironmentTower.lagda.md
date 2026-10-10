@@ -12,49 +12,48 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentTower {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.EnvironmentTower {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
         ; module Connectives; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV; self∈sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; cons )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prʟ; prʟ-fst; container )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV; self∈sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prʟ; prʟ-fst; container )
+open import L.Coding.Expressions {ℓ} Ω♯r using
   ( envSetAt; sucAtL; consAtL; consAtL-adequate; numL; i0; i1; i2; i3; sh; i4; i5 )
-open import L.Coding.Quantification {ℓ} Ω♯⁺r using
+open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; suc-out; suc-in; sndEx; bothEx; bothAll; sndEx-out; bothEx-out; bothAll-in; fillSnd; fillBoth; useBoth )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet; envSet-in; envSet-out; envS; Ix )
-open import L.Coding.EnvironmentAgreement {ℓ} Ω♯⁺r using ( module Ambient; module AmbientHolds )
-open import L.Recursion {ℓ} Ω♯⁺r using ( smallDom )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( extensionalL )
-open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
-open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ; ω-specL )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet; envSet-in; envSet-out; envS; Ix )
+open import L.Coding.EnvironmentAgreement {ℓ} nr Ω♯r using ( module Ambient; module AmbientHolds )
+open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 ```
 
 <!--en-->

@@ -53,7 +53,7 @@ contracts, but are not all rerun inside `lint`. Coverage is preserved as follows
 | `typecheck` | Agda adapter/build workflow, not Markdown lint | Bedrock entry `src/Origin.lagda.md`, Cubical/version/safety and memory budget remain in Makefile |
 | `lint-prose-gate` | `prose_lint`, `statement_structure`, `submodule_structure` | Master-vs-development-document scope, exact legacy lines and allowed Origin theorem numbers injected by adapter |
 | `lint-agda-gate` | `agda_lint.AgdaPolicy`, `lint_text` | OPTIONS, prelude names, hub/empty-family/projection conventions from config |
-| `assumption-gate` | Not a general Markdown rule | Bedrock's `check-assumptions.py` with `site/assumption-policy.json`, called by `make check`: fails on an excluded-middle or choice module parameter, on excluded middle outside `Base.Resizing` and `Base.InternalClassical` (code or inline `{.Agda}` prose), and on any `postulate`, `Base.Classical`, choice principle or `lem` identifier |
+| `assumption-gate` | Not a general Markdown rule | Bedrock's `check-assumptions.py` with `site/assumption-policy.json`, called by `make check`: fails on an excluded-middle or choice module parameter, on excluded middle outside `Base.InternalLEM` and `Base.ResizedLEM` (code or inline `{.Agda}` prose; references to these two module names are exempt), and on any `postulate`, `Base.Classical`, choice principle or `lem` identifier |
 | `glossary-gate` | `glossary_lint`, `term_registry` | Explicit glossary forms and exact prose discovery scope |
 | `term-gate` | `term_lint.check_terms` | Configured catalog, glossary and source map; forward explicit references preserve their exception |
 | `fences-gate` | `fence_lint` | Source discovery remains instance-specific; shared code never discovers `src` |

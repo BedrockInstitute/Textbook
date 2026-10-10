@@ -69,7 +69,7 @@ document.querySelector('#run').onclick=async()=>{
     'touch hover followed by click keeps the prose term explanation open');
   tap(w,d.body);
   check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
-  await load('/zh/Base.InternalClassical.html');
+  await load('/zh/Base.ResizedLEM.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
   for(const expression of ['r A .fst','r A .snd','F p .fst']) {

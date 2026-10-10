@@ -12,33 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-A stage of the constructible hierarchy is the union of the definable power sets of the earlier stages. A formula cannot name the function that sends each earlier index to its stage, since the formula is itself part of the description of that function. So we describe the stages relative to an approximation, a function that records a value at each member of a set. This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+A stage of the constructible hierarchy is the union of the definable power sets of the earlier stages. A formula cannot name the function that sends each earlier index to its stage, since the formula is itself part of the description of that function. So we describe the stages relative to an approximation, a function that records a value at each member of a set. This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-可构造层级的一[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的[层]{.term-ref #stage}的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各[层]{.term-ref #stage}，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各[层]{.term-ref #stage}：相对于在某个集合之下逼近该[层级]{.term-ref #hierarchy}的函数，一个集合是该集合处的[层]{.term-ref #stage}，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造层级的一[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的[层]{.term-ref #stage}的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各[层]{.term-ref #stage}，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各[层]{.term-ref #stage}：相对于在某个集合之下逼近该[层级]{.term-ref #hierarchy}的函数，一个集合是该集合处的[层]{.term-ref #stage}，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能階層の段階は、それより前の段階の定義可能な冪集合の和集合である。論理式は、各前の添字をその段階へ送る関数を名指すことができない。論理式自身がその関数の記述の一部だからである。そこで、集合の各要素に値を記録する関数である近似に対して、段階を記述する。本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能階層の段階は、それより前の段階の定義可能な冪集合の和集合である。論理式は、各前の添字をその段階へ送る関数を名指すことができない。論理式自身がその関数の記述の一部だからである。そこで、集合の各要素に値を記録する関数である近似に対して、段階を記述する。本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.HierarchySequence {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.HierarchySequence {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
-open import L.Coding.DefinablePowerSet {ℓ} Ω♯⁺r using ( DefAt; DefAt-in; DefAt-out )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
+open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-in; DefAt-out )
 ```
 
 <!--en-->

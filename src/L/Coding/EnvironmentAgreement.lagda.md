@@ -12,33 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that the formula `envSetAt`{.Agda}, which describes a set of environments by its members, agrees with the constructed set `envSet`{.Agda}. A set that satisfies the description has exactly the members of `envSet`{.Agda}, and `envSet`{.Agda} itself satisfies the description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the formula `envSetAt`{.Agda}, which describes a set of environments by its members, agrees with the constructed set `envSet`{.Agda}. A set that satisfies the description has exactly the members of `envSet`{.Agda}, and `envSet`{.Agda} itself satisfies the description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、環境の集合をその要素で記述する論理式 `envSetAt`{.Agda} が、構成された集合 `envSet`{.Agda} と一致することを証明する。この記述を満たす集合の要素は `envSet`{.Agda} の要素にちょうど一致し、`envSet`{.Agda} 自身もこの記述を満たす。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、環境の集合をその要素で記述する論理式 `envSetAt`{.Agda} が、構成された集合 `envSet`{.Agda} と一致することを証明する。この記述を満たす集合の要素は `envSet`{.Agda} の要素にちょうど一致し、`envSet`{.Agda} 自身もこの記述を満たす。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentAgreement {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.EnvironmentAgreement {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_ )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( #_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport )
+open import L.Coding.Expressions {ℓ} Ω♯r
   using ( envSetAt; extAt-out; extAt-in; extAt-in-both; numL )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
   using ( envSet; envSet-in; envSet-out; envS; envOver; module Recover )
 ```
 

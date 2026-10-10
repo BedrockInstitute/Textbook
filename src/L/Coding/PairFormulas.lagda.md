@@ -12,32 +12,31 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.PairFormulas {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.PairFormulas {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.Syntax
   using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
+open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
+open import V.Coding {ℓ} Ω♯r using ( pr )
 ```
 
 <!--en-->

@@ -12,49 +12,48 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter represents the earliest-disagreement order of each finite stage by a set of the constructible universe (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes used later in name comparison. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter represents the earliest-disagreement order of each finite stage by a set of the constructible universe (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes used later in name comparison. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章用可构造宇宙中的集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即后文名字比较所用的码的比较关系。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用可构造宇宙中的集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即后文名字比较所用的码的比较关系。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、各有限段階上の最初の相違による順序を構成可能宇宙の集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは後の名前の比較で使われるコードの比較関係である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各有限段階上の最初の相違による順序を構成可能宇宙の集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは後の名前の比較で使われるコードの比較関係である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.EarliestDisagreement {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.EarliestDisagreement {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅-empty; #_; ω; ω→ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
+open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
+open import L.Ordinal {ℓ} Ω♯r using
   ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
-open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} Ω♯r
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )
-open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL; hasReplacementL )
-open import L.Recursion {ℓ} Ω♯⁺r using ( smallDom; mereFunct )
-open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ )
-open import L.Choice.FiniteStageOrders {ℓ} Ω♯⁺r
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL; hasReplacementL )
+open import L.Recursion {ℓ} nr Ω♯r using ( smallDom; mereFunct )
+open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( before; nullBefore; precedes; Agrees; Witness; finiteStage )
-open import L.Choice.LimitStageOrder {ℓ} Ω♯⁺r
+open import L.Choice.LimitStageOrder {ℓ} nr Ω♯r
   using ( PrecedesAt; module Precedes; module Described )
-open import L.Coding.HierarchySequence {ℓ} Ω♯⁺r using ( LsetGraphAt; module RecShape )
-open import L.Hierarchy {ℓ} Ω♯⁺r using ( Lset-only; Lset-defines )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r
+open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt; module RecShape )
+open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
+open import L.Coding.Expressions {ℓ} Ω♯r
   using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6; numL )
 import FOL.Absoluteness
 import FOL.ZFModel

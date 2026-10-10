@@ -12,25 +12,24 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter carries the pair and graph readers over to the constructible universe, whose elements are sets paired with a proof of constructibility, and proves adequacy for `prAtL`{.Agda}, graph application, single-valuedness and domain. It assembles `envOverAt`{.Agda}, the predicate saying that a set is an environment over a given domain into a given range, and shows with `codeBridge`{.Agda} that coding a formula inside the model projects to coding it in the cumulative hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter carries the pair and graph readers over to the constructible universe, whose elements are sets paired with a proof of constructibility, and proves adequacy for `prAtL`{.Agda}, graph application, single-valuedness and domain. It assembles `envOverAt`{.Agda}, the predicate saying that a set is an environment over a given domain into a given range, and shows with `codeBridge`{.Agda} that coding a formula inside the model projects to coding it in the cumulative hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章把配对与图的读式搬到可构造宇宙上，其元素是带有可构造性证明的集合，并对 `prAtL`{.Agda}、图的作用、单值性和定义域证明充分性定理。本章还组装出 `envOverAt`{.Agda}，即「某个集合是给定定义域到给定值域上的环境」这一谓词，并用 `codeBridge`{.Agda} 证明在模型内部对公式的编码，投影后就是在累积层级中对它的编码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把配对与图的读式搬到可构造宇宙上，其元素是带有可构造性证明的集合，并对 `prAtL`{.Agda}、图的作用、单值性和定义域证明充分性定理。本章还组装出 `envOverAt`{.Agda}，即「某个集合是给定定义域到给定值域上的环境」这一谓词，并用 `codeBridge`{.Agda} 证明在模型内部对公式的编码，投影后就是在累积层级中对它的编码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は対とグラフの読解式を構成可能宇宙へ移す。構成可能宇宙の要素は、構成可能性の証明を伴う集合である。`prAtL`{.Agda}、グラフの適用、一価性、定義域について妥当性定理を示す。さらに、ある集合が与えられた定義域から与えられた値域への環境であることを述べる述語 `envOverAt`{.Agda} を組み立て、モデル内部での論理式の符号化が射影すると累積階層での符号化になることを `codeBridge`{.Agda} で示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は対とグラフの読解式を構成可能宇宙へ移す。構成可能宇宙の要素は、構成可能性の証明を伴う集合である。`prAtL`{.Agda}、グラフの適用、一価性、定義域について妥当性定理を示す。さらに、ある集合が与えられた定義域から与えられた値域への環境であることを述べる述語 `envOverAt`{.Agda} を組み立て、モデル内部での論理式の符号化が射影すると累積階層での符号化になることを `codeBridge`{.Agda} で示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Model {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.Model {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
@@ -39,13 +38,13 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 import FOL.Coding
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⁅_,_⁆; pair-singleton )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Absoluteness {ℓ} Ω♯⁺r using ( liftFo; transferFo )
-open import L.Coding.PairFormulas {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair-singleton )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Absoluteness {ℓ} Ω♯r using ( liftFo; transferFo )
+open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import L.Axioms.Numerals {ℓ} Ω♯r
   using ( numeralL; numeralL-fst; pairʟ; pairʟ-fst )
 ```
 

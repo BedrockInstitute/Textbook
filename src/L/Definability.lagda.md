@@ -12,15 +12,16 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( hasSize; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import Base.InternalLEM using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
 ```
 
 <!--en-->
-This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -30,7 +31,7 @@ module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
-open import Base.InternalClassical using ( ¬¬→∥∥♯₀; ∥∥♯≃¬¬ )
+open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈; ⊤̇ )
@@ -47,22 +48,21 @@ open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 <!--en-->
 ## Satisfaction inside a set
 
-Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}, and `propBiimpl→Equiv`{.Agda} turns two implications between propositions into an equivalence.
+Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
 <!--zh-->
 ## 集合内部的满足关系
 
-集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}，`propBiimpl→Equiv`{.Agda} 则把命题之间的两个蕴涵合成一个等价。
+集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
 <!--ja-->
 ## 集合の内部での充足関係
 
-集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来て、`propBiimpl→Equiv`{.Agda} は命題の間の二つの含意を同値にまとめる。
+集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 open Connectives {ℓ}
-open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
 ```
 
 <!--en-->
@@ -153,80 +153,212 @@ We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structur
 ```
 
 <!--en-->
-The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its quantifiers range over the members of `A`{.Agda} as elements of the hierarchy. Every quantifier is nevertheless bounded by `A`{.Agda}, and `A`{.Agda} has the small type of members `⟪ A ⟫`{.Agda}. So a small copy can be built by induction on the formula, with no resizing of null propositions. The atoms have small copies because the hierarchy is locally small (`∈-small`{.Agda}, `locallySmall`{.Agda}). The connectives preserve small copies. A quantifier over the members of `A`{.Agda} becomes a quantifier over `⟪ A ⟫`{.Agda}: `from`{.Agda} finds, for each member, its name in `⟪ A ⟫`{.Agda}. The existential takes the double negation of the small mere existence, which at a single level is the sheaf existential (`∥∥♯≃¬¬`{.Agda}). The proof is sealed, so that later chapters see only the copy.
+The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its quantifiers range over the members of `A`{.Agda} as elements of the hierarchy. Every quantifier is nevertheless bounded by `A`{.Agda}, and `A`{.Agda} has the small type of members `⟪ A ⟫`{.Agda}. So a small copy can be built by induction on the formula, with no resizing of null propositions. The atoms have small copies because the hierarchy is locally small (`∈-small`{.Agda}, `locallySmall`{.Agda}). The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, and `sizeBy`{.Agda} builds a small copy from implications in both directions. A quantifier over the members of `A`{.Agda} becomes a quantifier over `⟪ A ⟫`{.Agda}. The helpers are sealed, so that later chapters see only the copies.
 
-**Lemma** (`⊨ᵐ-small`{.Agda}) The truth value of a formula in an environment has a small copy, by the helpers `copy`{.Agda}, `allS`{.Agda}, `someS`{.Agda}, `andS`{.Agda}, `orS`{.Agda} and `impS`{.Agda}.
+**Lemma** (`from`{.Agda}) Every member of `A`{.Agda} has a name in `⟪ A ⟫`{.Agda}: `∈-asFiber`{.Agda} gives the name and the path, and the path between the sets lifts to `SM`{.Agda} because membership in `A`{.Agda} is a proposition.
 <!--zh-->
-公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词保持小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词：`from`{.Agda} 为每个成员找到它在 `⟪ A ⟫`{.Agda} 中的名字。存在量词取小的仅仅存在的双重否定，在同一等级上它就是层化存在量化 (`∥∥♯≃¬¬`{.Agda})。证明被封装，后面各章只看到副本。
+公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，`sizeBy`{.Agda} 则由两个方向的蕴涵构造小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词。这些辅助引理都被封装，后面各章只看到副本。
 
-**引理** (`⊨ᵐ-small`{.Agda}) 公式在环境中的真值有小副本，借助辅助引理 `copy`{.Agda}、`allS`{.Agda}、`someS`{.Agda}、`andS`{.Agda}、`orS`{.Agda} 与 `impS`{.Agda}。
+**引理** (`from`{.Agda}) `A`{.Agda} 的每个成员在 `⟪ A ⟫`{.Agda} 中都有名字：`∈-asFiber`{.Agda} 给出名字与路径，由于属于 `A`{.Agda} 是命题，集合之间的路径可以提升到 `SM`{.Agda}。
 <!--ja-->
-論理式の真理値はレベル `ℓ-suc ℓ`{.Agda} にある。その量化子は、階層の要素としての `A`{.Agda} の成員を動くからである。しかし量化子はどれも `A`{.Agda} で有界であり、`A`{.Agda} は小さな成員の型 `⟪ A ⟫`{.Agda} をもつ。したがって小さな複製は、零化命題リサイズなしに論理式についての帰納で構成できる。原子論理式は、階層が局所的に小さいので小さな複製をもつ (`∈-small`{.Agda}、`locallySmall`{.Agda})。結合子は小さな複製を保つ。`A`{.Agda} の成員についての量化子は `⟪ A ⟫`{.Agda} についての量化子になる。`from`{.Agda} は各成員に対して `⟪ A ⟫`{.Agda} の中のその名前を見つける。存在量化子は小さな単なる存在の二重否定をとり、同じレベルではそれが層化存在量化である (`∥∥♯≃¬¬`{.Agda})。証明は封じられ、後の章は複製だけを見る。
+論理式の真理値はレベル `ℓ-suc ℓ`{.Agda} にある。その量化子は、階層の要素としての `A`{.Agda} の成員を動くからである。しかし量化子はどれも `A`{.Agda} で有界であり、`A`{.Agda} は小さな成員の型 `⟪ A ⟫`{.Agda} をもつ。したがって小さな複製は、零化命題リサイズなしに論理式についての帰納で構成できる。原子論理式は、階層が局所的に小さいので小さな複製をもつ (`∈-small`{.Agda}、`locallySmall`{.Agda})。結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保ち、`sizeBy`{.Agda} は両方向の含意から小さな複製を作る。`A`{.Agda} の成員についての量化子は `⟪ A ⟫`{.Agda} についての量化子になる。補助の定義は不透明にされ、後の章は複製だけを見る。
 
-**補題** (`⊨ᵐ-small`{.Agda}) 環境における論理式の真理値は小さな複製をもつ。補助の `copy`{.Agda}、`allS`{.Agda}、`someS`{.Agda}、`andS`{.Agda}、`orS`{.Agda}、`impS`{.Agda} による。
+**補題** (`from`{.Agda}) `A`{.Agda} の各成員は `⟪ A ⟫`{.Agda} の中に名前をもつ。`∈-asFiber`{.Agda} が名前とパスを与え、`A`{.Agda} への所属は命題なので、集合の間のパスは `SM`{.Agda} へ持ち上がる。
 <!--/-->
 
 ```agda
   opaque
-    copy : (P : Ω♯⁺ ℓ) (Q : hProp ℓ) → (⟨ P ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ P ⟩♯) → hasSize ℓ (P .fst)
-    copy P Q f g = Q , propBiimpl→Equiv ⟨ P .fst ⟩isProp ⟨ Q ⟩isProp f g
-
     from : (x : SM) → Σ[ m ∶ ⟪ A ⟫ ] (ι m ≡ x)
     from x = ∈-asFiber (x .snd) .fst , Σ≡Prop (λ y → M y .snd) (∈-asFiber (x .snd) .snd)
+```
 
+<!--en-->
+**Lemma** (`allS`{.Agda}) A universal quantifier over the members of `A`{.Agda} has a small copy when its body has small copies `sB`{.Agda}: the copy quantifies over the names `m`{.Agda} of `⟪ A ⟫`{.Agda}. Forward, a proof for all members is read at `ι m`{.Agda}. Backward, a member `x`{.Agda} is reached through its name `from x`{.Agda}.
+<!--zh-->
+**引理** (`allS`{.Agda}) 当主体有小副本 `sB`{.Agda} 时，对 `A`{.Agda} 的成员的全称量词有小副本：副本对 `⟪ A ⟫`{.Agda} 中的名字 `m`{.Agda} 作量化。正向，对所有成员的证明在 `ι m`{.Agda} 处读取。反向，成员 `x`{.Agda} 经由它的名字 `from x`{.Agda} 达到。
+<!--ja-->
+**補題** (`allS`{.Agda}) 本体が小さな複製 `sB`{.Agda} をもつとき、`A`{.Agda} の成員についての全称量化子は小さな複製をもつ。複製は `⟪ A ⟫`{.Agda} の名前 `m`{.Agda} について量化する。順方向では、すべての成員についての証明を `ι m`{.Agda} で読む。逆方向では、成員 `x`{.Agda} にその名前 `from x`{.Agda} を通って到達する。
+<!--/-->
+
+```agda
     allS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
          → hasSize ℓ ((∀̃[ x ∶ SM ] B x) .fst)
-    allS B sB = copy (∀̃[ x ∶ SM ] B x) (∀[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst)
+```
+
+<!--en-->
+**Proof** `sizeBy`{.Agda} takes the copy and the two directions.
+<!--zh-->
+**证明** `sizeBy`{.Agda} 接受这个副本与两个方向。
+<!--ja-->
+**証明** `sizeBy`{.Agda} が複製と二つの向きを受け取る。
+<!--/-->
+
+```agda
+    allS B sB = sizeBy (∀̃[ x ∶ SM ] B x) (∀[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst)
       (λ H m → equivFun (sB (ι m) .snd) (H (ι m)))
       (λ K x → subst (λ y → ⟨ B y ⟩♯) (from x .snd)
                  (invEq (sB (ι (from x .fst)) .snd) (K (from x .fst))))
+```
 
+<!--en-->
+**Lemma** (`someS`{.Agda}) An existential quantifier over the members of `A`{.Agda} has a small copy: the double negation of the small mere existence `W`{.Agda} of a name. Forward, the sheaf existential is eliminated into the null negation `¬ ¬ W`{.Agda}. Backward, `¬¬→∥∥♯₀`{.Agda} turns the double negation of a small existence into the sheaf existential at the same level, and `map♯`{.Agda} reads each name back as a member.
+<!--zh-->
+**引理** (`someS`{.Agda}) 对 `A`{.Agda} 的成员的存在量词有小副本：名字的小的单纯存在 `W`{.Agda} 的双重否定。正向，层化存在量化被消去到零化的否定 `¬ ¬ W`{.Agda} 中。反向，`¬¬→∥∥♯₀`{.Agda} 把小的存在的双重否定变成同一等级上的层化存在量化，`map♯`{.Agda} 把每个名字读回为成员。
+<!--ja-->
+**補題** (`someS`{.Agda}) `A`{.Agda} の成員についての存在量化子は小さな複製をもつ。それは名前の小さな単なる存在 `W`{.Agda} の二重否定である。順方向では、層化存在量化を零化命題である否定 `¬ ¬ W`{.Agda} へ除去する。逆方向では、`¬¬→∥∥♯₀`{.Agda} が小さな存在の二重否定を同じレベルの層化存在量化に変え、`map♯`{.Agda} が各名前を成員として読み戻す。
+<!--/-->
+
+```agda
     someS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
           → hasSize ℓ ((∃̃[ x ∶ SM ] B x) .fst)
-    someS B sB = copy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
+```
+
+<!--en-->
+**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions; the forward direction gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness.
+<!--zh-->
+**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向；正向把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}。
+<!--ja-->
+**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。
+<!--/-->
+
+```agda
+    someS B sB = sizeBy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
       (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
          k ∣ from (u .fst) .fst
            , equivFun (sB (ι (from (u .fst) .fst)) .snd)
                (subst (λ y → ⟨ B y ⟩♯) (sym (from (u .fst) .snd)) (u .snd)) ∣₁)
       (λ nn → map♯ (λ w → ι (w .fst) , invEq (sB (ι (w .fst)) .snd) (w .snd)) (¬¬→∥∥♯₀ nn))
       where
+```
+
+<!--en-->
+The proposition `W`{.Agda} is the small mere existence of a name whose member satisfies the small copy of the body.
+<!--zh-->
+命题 `W`{.Agda} 是「存在一个名字，其成员满足主体的小副本」这一小的单纯存在。
+<!--ja-->
+命題 `W`{.Agda} は、成員が本体の小さな複製を満たす名前が存在するという、小さな単なる存在である。
+<!--/-->
+
+```agda
       W : hProp ℓ
       W = ∃[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst
+```
 
-    andS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
-    andS P Q sP sQ = copy (P ∧̃ Q) (sP .fst ∧ sQ .fst)
-      (λ h → equivFun (sP .snd) (h .fst) , equivFun (sQ .snd) (h .snd))
-      (λ q → invEq (sP .snd) (q .fst) , invEq (sQ .snd) (q .snd))
+<!--en-->
+Satisfaction has small copies also for formulas whose constants are interpreted by any map `κ : K → SM`{.Agda} into the members of `A`{.Agda}, not only by `ι`{.Agda}. The submodule below fixes `κ`{.Agda}; `Z`{.Agda} is the semantics at that interpretation.
+<!--zh-->
+不只是由 `ι`{.Agda} 解释的公式，常元由任意映射 `κ : K → SM`{.Agda} 解释到 `A`{.Agda} 的成员中的公式，其满足关系也有小副本。下面的子模块固定 `κ`{.Agda}；`Z`{.Agda} 是该解释下的语义。
+<!--ja-->
+`ι`{.Agda} で解釈される論理式に限らず、定数を `A`{.Agda} の成員への任意の写像 `κ : K → SM`{.Agda} で解釈する論理式でも、充足は小さな複製をもつ。以下の部分モジュールは `κ`{.Agda} を固定し、`Z`{.Agda} はその解釈での意味論である。
+<!--/-->
 
-    orS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∨̃ Q) .fst)
-    orS P Q sP sQ = copy (P ∨̃ Q) (¬ ¬ (sP .fst ∨ sQ .fst))
-      (λ h → equivFun (∥∥♯≃¬¬ _)
-               (map♯ (⊎-rec (λ a → inl (equivFun (sP .snd) a)) (λ b → inr (equivFun (sQ .snd) b))) h))
-      (λ nn → map♯ (⊎-rec (λ a → inl (invEq (sP .snd) a)) (λ b → inr (invEq (sQ .snd) b)))
-                   (invEq (∥∥♯≃¬¬ _) nn))
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+  module _ {ℓk : Level} {K : Type ℓk} (κ : K → SM) where
+```
+</summary>
+<div class="submodule-fold-content">
 
-    impS : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
-    impS P Q sP sQ = copy (P ⇒̃ Q) (sP .fst ⇒ sQ .fst)
-      (λ h q → equivFun (sQ .snd) (h (invEq (sP .snd) q)))
-      (λ k a → invEq (sQ .snd) (k (equivFun (sP .snd) a)))
+<!--en-->
+**Lemma** (`sat-small`{.Agda}) The truth value of a formula in an environment has a small copy. The proof is by induction on the formula: atoms by local smallness, the connectives by the kit, falsity by `sizeBy`{.Agda}, and the quantifiers, bounded or not, by `allS`{.Agda} and `someS`{.Agda}. The generality in `κ`{.Agda} lets a later chapter read formulas with other constants in the same structure.
+<!--zh-->
+**引理** (`sat-small`{.Agda}) 公式在环境中的真值有小副本。证明对公式归纳：原子公式用局部小性，联结词用上面的工具，假用 `sizeBy`{.Agda}，量词 (无论有界与否) 用 `allS`{.Agda} 与 `someS`{.Agda}。对 `κ`{.Agda} 的一般性让后面的一章能在同一结构中读带其他常元的公式。
+<!--ja-->
+**補題** (`sat-small`{.Agda}) 環境における論理式の真理値は小さな複製をもつ。証明は論理式についての帰納法による。原子論理式は局所的な小ささで、結合子は上の道具で、偽は `sizeBy`{.Agda} で、量化子は有界かどうかによらず `allS`{.Agda} と `someS`{.Agda} で扱う。`κ`{.Agda} についての一般性により、後の章は別の定数をもつ論理式を同じ構造の中で読める。
+<!--/-->
 
-    ⊨ᵐ-small : ∀ {n} (φ : Formula ⟪ A ⟫ n) (δ : Vec SM n) → hasSize ℓ ((δ ⊨ᵐ φ) .fst)
-    ⊨ᵐ-small (t ∈̇ u)  δ = ∈-small (⟦ t ⟧ᵐ δ .fst) (⟦ u ⟧ᵐ δ .fst)
-    ⊨ᵐ-small (t ≐ u)  δ = locallySmall (⟦ t ⟧ᵐ δ .fst) (⟦ u ⟧ᵐ δ .fst)
-    ⊨ᵐ-small (φ ∧̇ ψ)  δ = andS (δ ⊨ᵐ φ) (δ ⊨ᵐ ψ) (⊨ᵐ-small φ δ) (⊨ᵐ-small ψ δ)
-    ⊨ᵐ-small (φ ∨̇ ψ)  δ = orS (δ ⊨ᵐ φ) (δ ⊨ᵐ ψ) (⊨ᵐ-small φ δ) (⊨ᵐ-small ψ δ)
-    ⊨ᵐ-small (φ ⇒̇ ψ)  δ = impS (δ ⊨ᵐ φ) (δ ⊨ᵐ ψ) (⊨ᵐ-small φ δ) (⊨ᵐ-small ψ δ)
-    ⊨ᵐ-small ⊥̇        δ = copy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
-    ⊨ᵐ-small (∃̇ φ)    δ = someS (λ x → (x ∷ δ) ⊨ᵐ φ) (λ x → ⊨ᵐ-small φ (x ∷ δ))
-    ⊨ᵐ-small (∀̇ φ)    δ = allS (λ x → (x ∷ δ) ⊨ᵐ φ) (λ x → ⊨ᵐ-small φ (x ∷ δ))
-    ⊨ᵐ-small (∀̇∈ t φ) δ =
-      allS (λ x → (x .fst ∈ˢ ⟦ t ⟧ᵐ δ .fst) ⇒̃ ((x ∷ δ) ⊨ᵐ φ))
-        (λ x → impS (x .fst ∈ˢ ⟦ t ⟧ᵐ δ .fst) ((x ∷ δ) ⊨ᵐ φ)
-                 (∈-small (x .fst) (⟦ t ⟧ᵐ δ .fst)) (⊨ᵐ-small φ (x ∷ δ)))
-    ⊨ᵐ-small (∃̇∈ t φ) δ =
-      someS (λ x → (x .fst ∈ˢ ⟦ t ⟧ᵐ δ .fst) ∧̃ ((x ∷ δ) ⊨ᵐ φ))
-        (λ x → andS (x .fst ∈ˢ ⟦ t ⟧ᵐ δ .fst) ((x ∷ δ) ⊨ᵐ φ)
-                 (∈-small (x .fst) (⟦ t ⟧ᵐ δ .fst)) (⊨ᵐ-small φ (x ∷ δ)))
+```agda
+    private module Z = SemanticsM.At K κ using ( _⊨_; ⟦_⟧ )
+    opaque
+      sat-small : ∀ {n} (φ : Formula K n) (δ : Vec SM n) → hasSize ℓ ((δ Z.⊨ φ) .fst)
+```
+
+<!--en-->
+Atomic formulas have small copies because the hierarchy is locally small.
+<!--zh-->
+原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的。
+<!--ja-->
+原子論理式は、階層が局所的に小さいので小さな複製をもつ。
+<!--/-->
+
+```agda
+      sat-small (t ∈̇ u)  δ = ∈-small (Z.⟦ t ⟧ δ .fst) (Z.⟦ u ⟧ δ .fst)
+      sat-small (t ≐ u)  δ = locallySmall (Z.⟦ t ⟧ δ .fst) (Z.⟦ u ⟧ δ .fst)
+```
+
+<!--en-->
+The connectives combine the copies of their parts, and falsity is its own copy.
+<!--zh-->
+联结词组合其各部分的副本，假则以自身为副本。
+<!--ja-->
+結合子は部分の複製を組み合わせ、偽はそれ自身が複製である。
+<!--/-->
+
+```agda
+      sat-small (φ ∧̇ ψ)  δ = ∧̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small (φ ∨̇ ψ)  δ = ∨̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small (φ ⇒̇ ψ)  δ = ⇒̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small ⊥̇        δ = sizeBy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
+```
+
+<!--en-->
+The quantifiers range over the members of `A`{.Agda}, so `someS`{.Agda} and `allS`{.Agda} apply to the copies of the body given by the induction.
+<!--zh-->
+量词在 `A`{.Agda} 的成员上取值，所以 `someS`{.Agda} 与 `allS`{.Agda} 作用于归纳给出的主体副本。
+<!--ja-->
+量化子は `A`{.Agda} の成員を動くので、帰納法が与える本体の複製に `someS`{.Agda} と `allS`{.Agda} を適用する。
+<!--/-->
+
+```agda
+      sat-small (∃̇ φ)    δ = someS (λ x → (x ∷ δ) Z.⊨ φ) (λ x → sat-small φ (x ∷ δ))
+      sat-small (∀̇ φ)    δ = allS (λ x → (x ∷ δ) Z.⊨ φ) (λ x → sat-small φ (x ∷ δ))
+```
+
+<!--en-->
+A bounded universal quantifier is a universal quantifier of an implication, whose copy combines the copy of membership with that of the body.
+<!--zh-->
+有界全称量词是对一个蕴涵的全称量化，这个蕴涵的副本由成员关系的副本与主体的副本组合而成。
+<!--ja-->
+有界な全称量化子は含意の全称量化であり、その含意の複製は所属の複製と本体の複製を組み合わせたものである。
+<!--/-->
+
+```agda
+      sat-small (∀̇∈ t φ) δ =
+        allS (λ x → (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ⇒̃ ((x ∷ δ) Z.⊨ φ))
+          (λ x → ⇒̃-small (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ((x ∷ δ) Z.⊨ φ)
+                   (∈-small (x .fst) (Z.⟦ t ⟧ δ .fst)) (sat-small φ (x ∷ δ)))
+```
+
+<!--en-->
+Dually, a bounded existential quantifier is an existential quantifier of a conjunction.
+<!--zh-->
+对偶地，有界存在量词是对一个合取的存在量化。
+<!--ja-->
+双対的に、有界な存在量化子は連言の存在量化である。
+<!--/-->
+
+```agda
+      sat-small (∃̇∈ t φ) δ =
+        someS (λ x → (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ∧̃ ((x ∷ δ) Z.⊨ φ))
+          (λ x → ∧̃-small (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ((x ∷ δ) Z.⊨ φ)
+                   (∈-small (x .fst) (Z.⟦ t ⟧ δ .fst)) (sat-small φ (x ∷ δ)))
+```
+
+</div>
+</details>
+
+<!--en-->
+**Corollary** (`⊨ᵐ-small`{.Agda}) In particular, satisfaction with the constants of `⟪ A ⟫`{.Agda}, interpreted by `ι`{.Agda}, has small copies.
+<!--zh-->
+**推论** (`⊨ᵐ-small`{.Agda}) 特别地，以 `⟪ A ⟫`{.Agda} 的成员为常元、由 `ι`{.Agda} 解释的满足关系有小副本。
+<!--ja-->
+**系** (`⊨ᵐ-small`{.Agda}) 特に、`⟪ A ⟫`{.Agda} の成員を定数とし `ι`{.Agda} で解釈する充足は小さな複製をもつ。
+<!--/-->
+
+```agda
+  ⊨ᵐ-small : ∀ {n} (φ : Formula ⟪ A ⟫ n) (δ : Vec SM n) → hasSize ℓ ((δ ⊨ᵐ φ) .fst)
+  ⊨ᵐ-small = sat-small ι
 ```
 
 <!--en-->

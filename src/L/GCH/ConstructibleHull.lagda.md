@@ -12,27 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter shows that the Skolem hull of a constructible set and every value of its collapse belong to the constructible universe, by coding the collapse and presenting the hull as an iteration through the natural numbers (`hullL`{.Agda}). With this, condensation applies to hulls of constructible sets (`condenses′`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that the Skolem hull of a constructible set and every value of its collapse belong to the constructible universe, by coding the collapse and presenting the hull as an iteration through the natural numbers (`hullL`{.Agda}). With this, condensation applies to hulls of constructible sets (`condenses′`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明可构造集合的 Skolem 壳及其塌缩的每个值都属于可构造宇宙：办法是编码塌缩，并把壳表示为经自然数的迭代 (`hullL`{.Agda})。据此，凝聚适用于可构造集合的壳 (`condenses′`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能集合の Skolem 包と、その崩壊の各値が構成可能宇宙に属することを証明する。崩壊を符号化し、包を自然数にわたる反復として表す (`hullL`{.Agda})。これにより、構成可能集合の包に対して凝縮が適用できる (`condenses′`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能集合の Skolem 包と、その崩壊の各値が構成可能宇宙に属することを証明する。崩壊を符号化し、包を自然数にわたる反復として表す (`hullL`{.Agda})。これにより、構成可能集合の包に対して凝縮が適用できる (`condenses′`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.ConstructibleHull {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.ConstructibleHull {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalLEM using ( byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ⊥̇ )
@@ -43,52 +42,51 @@ import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; module VCode )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
-open import V.Collapse {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module Collapse )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
+open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
+open import V.Collapse {ℓ} Ω♯r using ( module Collapse )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; #∈ω )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( isL-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; ∅ʟ; extensionalL )
-open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
-open import L.Axioms.Infinity {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ωʟ; ω-specL )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL-fst )
-open import L.Recursion {ℓ} Ω♯⁺r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} Ω♯⁺r using () renaming ( module Graph to RecursionGraph )
-open import L.Definability {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module DefOf )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
-open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env; cons )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envS; Ix; envOver; module Recover )
-open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r using ( graph; envFor; envFor-graph )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes; keyS; key∈AllCodes )
-open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( cupʟ; cupʟ-inl; cupʟ-inr )
-open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( val-sat )
-open import L.Choice.CanonicalNames {ℓ} Ω♯⁺r using ( limitCode; numeral∈limit; pr∈limit )
-open import L.Choice.NameComparison {ℓ} Ω♯⁺r using ( freeCode-in; freeCode-out )
-open import L.Choice.InternalWellOrder {ℓ} Ω♯⁺r using ( relL; relL-fill; relL-rep )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( orderAt; relOf )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
+open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
+open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envS; Ix; envOver; module Recover )
+open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( graph; envFor; envFor-graph )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; keyS; key∈AllCodes )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( cupʟ; cupʟ-inl; cupʟ-inr )
+open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( val-sat )
+open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( limitCode; numeral∈limit; pr∈limit )
+open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( freeCode-in; freeCode-out )
+open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( relL; relL-fill; relL-rep )
+open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPropLeastOf )
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
-open import L.GCH.CardinalSquareLaw {ℓ} Ω♯⁺r using ( module Relation )
-open import L.GCH.OrderType {ℓ} Ω♯⁺r
+open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( module Relation )
+open import L.GCH.OrderType {ℓ} nr Ω♯r
   using ( Holds; Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
         ; value-in; value-out; correctAt; correct-in; correct-out )
-open import L.GCH.OmegaRecursion {ℓ} Ω♯⁺r using ( module Iterate )
-open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using ( module HullStage; module Frame )
-open import L.InjectionComposition {ℓ} Ω♯⁺r using ( appC; appC-adequate )
-open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Superadequate )
-open import L.Coding.SatisfactionGraphSet {ℓ} Ω♯⁺r using ( module SatGraph )
-open import L.GCH.CondensationTransfer {ℓ} Ω♯⁺r using ( module Condense )
+open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( module Iterate )
+open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module HullStage; module Frame )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate )
+open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate )
+open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.GCH.CondensationTransfer {ℓ} nr Ω♯r using ( module Condense )
 ```
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
 ```
 
 ```agda
@@ -549,7 +547,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
     using ( ∅∈Lsetα; hull-member; X⊆M; Hull⊆L )
   open HullStage.H.T lam ordλ succλ X X⊆L ∅∈λ public
     using ( Code; base; wit; val; vals; search; search-least; Sat; Hull; val-wit; val-unsat )
-  open HullStage.H.T lam ordλ succλ X X⊆L ∅∈λ using ( inHull; _⊨₀_ )
+  open HullStage.H.T lam ordλ succλ X X⊆L ∅∈λ using ( inHull; _⊨₀_; Sat-small )
 
   SL : Type (ℓ-suc ℓ)
   SL = HullStage.ASt.SL lam ordλ succλ X X⊆L ∅∈λ
@@ -630,7 +628,7 @@ module Telescope (lam : S) (ordλ : IsOrd lam)
       hullStep-in : (c : Code) → (val c) .fst ∈ᵗ (hullStep (depth c)) .fst
       hullStep-in (base m) = member X m
       hullStep-in (wit k ψ cs) =
-        byCases (SatP k ψ (vals cs)) (((val (wit k ψ cs)) .fst ∈ (hullStep (suc (depths cs))) .fst) .fst)
+        byCasesˢ (SatP k ψ (vals cs)) (Sat-small k ψ (vals cs)) (((val (wit k ψ cs)) .fst ∈ (hullStep (suc (depths cs))) .fst) .fst)
           (((val (wit k ψ cs)) .fst ∈ (hullStep (suc (depths cs))) .fst) .snd) inSat inUnsat
         where
         n : ℕ

@@ -12,56 +12,55 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉包の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉包の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeDomainAdequacy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.CodeDomainAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; isNull; null∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
         ; module Connectives; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL-fst; sucʟ; sucʟ-fst )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( appAt; appAt-adequate; container )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Environment {ℓ} Ω♯r using ( env )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; container )
+open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; tagAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh )
-import L.Coding.Expressions {ℓ} Ω♯⁺r as CodingExpressions
-open import L.Coding.Quantification {ℓ} Ω♯⁺r using
+import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
+open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; fstS; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; bigOr-in; bigOr-out )
-open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( module Tower; nn )
-open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower; nn )
+open import L.Coding.CodeDomain {ℓ} Ω♯r using
   ( isTm; keyUp; keyExpr; atomKeyExpr; bndKeyExpr
   ; unKey; binKey; atomKey; bndKey
   ; Tags; shN; module Shape; shapeAt; module Close; closeAt; codesAt )
-open import L.Coding.CodeAlphabet {ℓ} Ω♯⁺r using ( module Alphabet )
-open import L.Coding.Closure {ℓ} Ω♯⁺r using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
-open import L.Coding.CodeShape {ℓ} Ω♯⁺r using
+open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
+open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
+open import L.Coding.CodeShape {ℓ} Ω♯r using
   ( shapedAt; shaped-in; ShapeWit; BinWit; bothTm; fstTm; noneB; isTmAt )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using
   ( AllCodes; AllCodes-out; key∈AllCodes; keyS; codeS; witnessAt-out )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∈#-elim )
+open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
 
 ```agda

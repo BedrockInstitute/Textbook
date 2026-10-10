@@ -60,9 +60,9 @@ These fixes outside Origin are also pending; apply them once the owner confirms:
 - `src/V/Model.lagda.md` zh opening has a typo：「添加并与幂集」should read「添加并集与幂集」.
 - The worktree `AGENTS.md` project paragraph is stale. It still says that L⊨ZFC needs `LEM (ℓ-suc ℓ)` and that Origin re-exports Theorems 0–4.
 
-## 2. Prose batches B22–B38 (paused by the owner, 2026-10-08)
+## 2. Prose batches B22–B38 (resumed by the owner, 2026-10-10)
 
-Launch only when the owner says so, because of usage limits.
+The owner resumed the batches on 2026-10-10, after the atomic restructure (§17) landed. Batch briefs must use the two atoms `nr`/`Ω♯r`, the chapter names `Base.InternalLEM`/`Base.ResizedLEM` and the part names of §17; `Ω♯⁺Resizing` and `Base.InternalClassical` no longer exist.
 
 **Files.**
 - `batch-files.txt` lists the batches.
@@ -362,3 +362,14 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - **Moved.** `LEM♯⁺` (now a top-level definition) and `NullStable⁺→LEM♯⁺` moved to the first section of `Base.InternalClassical`, next to `NullStable⁺`. `NullResizing♯` became a top-level definition (same type). `Classical.excluded-middle = NullStable⁺→LEM♯⁺ null→stable`, with its type unchanged; the backward half of `LEM♯⁺↔NullResizing` is `Classical.excluded-middle`.
 - **Composites kept.** `Ω♯⁺Resizing→Ω⁺♯Resizing` is a pure chain (`StableResizing×Ω♯Resizing→Ω⁺♯Resizing` applied to `NullResizing→StableResizing ∘ Ω♯⁺Resizing→NullResizing` and `Ω♯⁺Resizing→Ω♯Resizing`); `NullResizing→StableResizing` is `nr` precomposed with `lowerNull`. Both are left for an owner decision. `Classical.¬¬→∥∥♯` no longer has a consumer.
 - **Cost.** Cold with warm dependencies, `--profile=modules`, three runs: `Base.Resizing` 385/380/380 ms, `Base.InternalClassical` 118/110/110 ms.
+
+## 17. Atomic restructure (owner, 2026-10-10; committed)
+
+- **Concepts.** Only atoms are Agda definitions, all in `Base.Resizing`: `NullResizing`, `StableResizing` (NR → SR), `Ω♯Resizing`, `CoveredResizing` and `ΩⁱʳʳResizing`. Composites (`PropResizing`, `ΩResizing`, `Ω⁺Resizing`, `Ω♯⁺Resizing`, `Ω⁺♯Resizing`, `NullLEM`, `LEM⁺♯`) are not defined; their equivalence with conjunctions of atoms is prose only. The word "dense" is not used.
+- **Assumption.** Two parameters `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`; each module takes only the atoms it consumes. Theorems 1–3 take both; Theorem 0 is `Classical.excluded-middle` from `Base.ResizedLEM`.
+- **Chapters.** `Base.DoubleNegationSheaf` (connective generalization only); `Base.InternalLEM` (new; free reasoning: `LEM♯`, `Bool♯`, `hasSize`/`isEssSmall` and the small-copy tools); `Base.Resizing` (atoms; the decomposition `split`/`irrefutableOuter`/`Ωⁱʳʳ`/`hProp≃ΣΩⁱʳʳ` sits in the section on the two atoms outside the sheaf); `Base.ResizedLEM` (renamed from `Base.InternalClassical`; the meaning). All six opening chapters are strict.
+- **Part names.** A proposition splits into its *inner part* `¬¬A` and its *outer part* `¬¬A → A`. They are italic, not glossary terms, and are rendered 层内部分 / 层外部分 in Chinese and 層内部分 / 層外部分 in Japanese. "Irrefutable" stays only as the property word.
+- **Gate.** `site/assumption-policy.json` lists the two chapters under `chapter_names`, so importing them is not a mention of a principle.
+- **Measurement.** `make typecheck-cold`: 197.05 s, peak 1.60 GB, one Agda process, against 197.29 s / 1.68 GB at 6064fbac. Non-blank staged code lines 27,574 against 27,589; 123 modules against 122.
+- **Open.** 34 sites `open Connectives {ℓ}` leave the second level to unification (I-4); a candidate for small-module slowdowns seen in the P2 profile, not yet measured.
+

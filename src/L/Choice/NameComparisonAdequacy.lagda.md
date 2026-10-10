@@ -12,50 +12,49 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that the formulas for name comparison are adequate: a concrete name can be inserted into the formulas (`NameAt-fill`{.Agda}), whereas a satisfying assignment is read back only as the sheaf existential statement that suitable names exist (`NameAt-read`{.Agda}). The same holds for leastness among the names of one set and for the comparison of least names. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that the formulas for name comparison are adequate: a concrete name can be inserted into the formulas (`NameAt-fill`{.Agda}), whereas a satisfying assignment is read back only as the sheaf existential statement that suitable names exist (`NameAt-read`{.Agda}). The same holds for leastness among the names of one set and for the comparison of least names. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明名字比较的公式是充分的：具体的名字可以填入公式 (`NameAt-fill`{.Agda})，而由一个满足的赋值反向读取，只得到适当名字存在这一层化存在量化的断言 (`NameAt-read`{.Agda})。对同一集合的名字中的最小性，以及对两个最小名字的比较，情形相同。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、名前の比較を表す論理式が妥当であることを証明する。具体的な名前は論理式に代入できる (`NameAt-fill`{.Agda}) が、充足する割り当てから読み戻せるのは、適切な名前が存在するという層化存在量化の主張だけである (`NameAt-read`{.Agda})。同じ集合を指示する名前の中での最小性と、二つの最小の名前の比較についても同様である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、名前の比較を表す論理式が妥当であることを証明する。具体的な名前は論理式に代入できる (`NameAt-fill`{.Agda}) が、充足する割り当てから読み戻せるのは、適切な名前が存在するという層化存在量化の主張だけである (`NameAt-read`{.Agda})。同じ集合を指示する名前の中での最小性と、二つの最小の名前の比較についても同様である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.NameComparisonAdequacy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.NameComparisonAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ; absurd♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; ω; ω→ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; module VCode )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #∈ω; ω-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅ʟ; LsetS )
-open import L.Coding.Environment {ℓ} Ω♯⁺r using ( env )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( envOverAt; envOverAt-transport; domAt )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt-in; extAt-out; numL; consAtL; sh2; sh3; sh5; sh6 )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( module Recover; envS; envOver )
-open import L.Coding.SatisfactionGraph {ℓ} Ω♯⁺r using ( satGraphAt )
-open import L.Coding.Satisfaction {ℓ} Ω♯⁺r using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} Ω♯⁺r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
+open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; LsetS )
+open import L.Coding.Environment {ℓ} Ω♯r using ( env )
+open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport; domAt )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt-in; extAt-out; numL; consAtL; sh2; sh3; sh5; sh6 )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( module Recover; envS; envOver )
+open import L.Coding.SatisfactionGraph {ℓ} nr Ω♯r using ( satGraphAt )
+open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r
   using ( consAtL-in; consAtL-out; asConst; values; envFor; envFor-graph )
   renaming ( graph to envGraph )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( keyS; AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( keyS; AllCodes )
+open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r
   using ( val-at; val-sat; keyIn; keyIn≡; keyIn∈; module Table )
-open import L.Choice.CanonicalNames {ℓ} Ω♯⁺r using ( module Naming; limitCode )
-open import L.Choice.FiniteStageOrders {ℓ} Ω♯⁺r using ( Limit; limitOrder )
-open import L.Choice.NameComparison {ℓ} Ω♯⁺r
+open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( module Naming; limitCode )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( Limit; limitOrder )
+open import L.Choice.NameComparison {ℓ} nr Ω♯r
   using ( NameAt; NameAt-in; LeastNameAt; ≺At; StepAt; StepOf; StepAt-in; StepAt-out; DenoteOf; DenoteBody; DenoteBody-in; DenoteBody-out
         ; FreeAt; codeFree-in; codeFree-out
         ; graphAt-value; graphAt-only

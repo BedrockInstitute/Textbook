@@ -12,30 +12,29 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that, for an ordinal that contains the empty set and is closed under successors, every finite von Neumann numeral lies in the stage of the constructible hierarchy indexed by that ordinal. The argument is first carried out for any monotone family of stages (`BoundOver`{.Agda}) and then specialized to the constructible hierarchy, where `numeralL`{.Agda} gives the numerals of the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves that, for an ordinal that contains the empty set and is closed under successors, every finite von Neumann numeral lies in the stage of the constructible hierarchy indexed by that ordinal. The argument is first carried out for any monotone family of stages (`BoundOver`{.Agda}) and then specialized to the constructible hierarchy, where `numeralL`{.Agda} gives the numerals of the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章证明：对于包含空集且对后继封闭的序数，每个有穷冯·诺伊曼数码都属于可构造层级中以该序数为索引的[层]{.term-ref #stage}。论证先对任意单调的[层]{.term-ref #stage}族进行 (`BoundOver`{.Agda})，再特化到可构造层级，其中 `numeralL`{.Agda} 给出模型中的数码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明：对于包含空集且对后继封闭的序数，每个有穷冯·诺伊曼数码都属于可构造层级中以该序数为索引的[层]{.term-ref #stage}。论证先对任意单调的[层]{.term-ref #stage}族进行 (`BoundOver`{.Agda})，再特化到可构造层级，其中 `numeralL`{.Agda} 给出模型中的数码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、空集合を含み後者演算について閉じた順序数に対して、すべての有限なフォン・ノイマン数項が、その順序数で添字づけられた構成可能階層の段階に属することを証明する。議論はまず任意の単調な段階の族について行い (`BoundOver`{.Agda})、その後に構成可能階層へ特殊化する。そこでは `numeralL`{.Agda} がモデルの数項を与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、空集合を含み後者演算について閉じた順序数に対して、すべての有限なフォン・ノイマン数項が、その順序数で添字づけられた構成可能階層の段階に属することを証明する。議論はまず任意の単調な段階の族について行い (`BoundOver`{.Agda})、その後に構成可能階層へ特殊化する。そこでは `numeralL`{.Agda} がモデルの数項を与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.NumeralBound {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.NumeralBound {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; #_; sucV )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( IsOrd; Lset; Lset-mono )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeral-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; #_; sucV )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; Lset; Lset-mono )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 ```
 
 <!--en-->

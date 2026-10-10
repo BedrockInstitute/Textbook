@@ -12,69 +12,81 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the [limit stage]{.term-intro #limit-stage} (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+A well-order of the sets of the constructible universe selects a least member of every inhabited property, without a choice principle. This chapter proves that every stage indexed by a numeral is finite, in the sense that it comes with a finite list of sets containing all its members, and equips each such stage with a well-order that compares two sets at their earliest disagreement (`stageOrder`{.Agda}). It then combines the stage number with this local order into a well-order on the [limit stage]{.term-intro #limit-stage} (`limitOrder`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的[层]{.term-ref #stage}都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的[层]{.term-ref #stage}上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把[层]{.term-ref #stage}的编号与这条局部的序合成[极限层]{.term-intro #limit-stage}上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+可构造宇宙中集合上的良序，能为每个有居的性质选出一个最小的成员，而不需要选择原理。本章证明每个以数码为索引的[层]{.term-ref #stage}都是有限的，即它附带一个包含其全部元素的有限列表，并在每个这样的[层]{.term-ref #stage}上给出一个良序，按两个集合最早出现分歧之处比较它们 (`stageOrder`{.Agda})。随后把[层]{.term-ref #stage}的编号与这条局部的序合成[极限层]{.term-intro #limit-stage}上的良序 (`limitOrder`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、[極限段階]{.term-intro #limit-stage}上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+構成可能宇宙の集合上の整列順序は、居住されたすべての性質について最小の要素を、選択原理なしに選び出す。本章は、数項で添字づけられた各段階が有限であること、すなわちその全要素を含む集合の有限な一覧をもつことを示し、各段階に、二つの集合を最初に相違する箇所で比較する整列順序を与える (`stageOrder`{.Agda})。続いて、段階の番号とこの局所的な順序を組み合わせ、[極限段階]{.term-intro #limit-stage}上の整列順序を得る (`limitOrder`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Choice.FiniteStageOrders {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.FiniteStageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
+open import Base.InternalLEM using ( hasSize; byCasesˢ; null→stableˢ; excluded-middleˢ; ∥∥♯-small; decided-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅-empty; #_; ω; ω→ )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( IsOrd; Lset; Lset-out; 𝒟ₒ; 𝒟ₒ∋⊆ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeral-ord )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( finSet; finSet-in; finSet-out; Lset-suc; module FinOf )
-open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; ∈-small )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; ∃∈-small )
+open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; Lset; Lset-out; 𝒟ₒ; 𝒟ₒ∋⊆ )
+open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( finSet; finSet-in; finSet-out; Lset-suc; module FinOf )
+open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; triDec; SWO♯; module SWO♯; IsLeast; Smaller; leastExistsBy; natOrder )
 ```
 
 <!--en-->
 ## Sets, membership and classical reasoning
 
-The sets of this chapter are elements of the carrier `S`{.Agda} of the structure `𝒮ᵥ`{.Agda} of the cumulative hierarchy. Opening that structure brings `S`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `x`{.Agda} and `y`{.Agda}, a [null proposition]{.term-ref #null-proposition}. The metatheory has no excluded middle. Classical reasoning is available only through the module `Classical`{.Agda}, instantiated at the resizing assumption `Ω♯⁺r`{.Agda}: `excluded-middle`{.Agda} decides any proposition at level `ℓ-suc ℓ`{.Agda} inside a [sheaf existential]{.term-ref #sheaf-existential}, `byCases`{.Agda} uses such a decision to prove a null goal, and `null→stable`{.Agda} removes a double negation from a null proposition. In every use below the goal is a null proposition, which is why a decision that exists only in the sheaf existential suffices.
+The sets of this chapter are elements of the carrier `S`{.Agda} of the structure `𝒮ᵥ`{.Agda} of the cumulative hierarchy. Opening that structure brings `S`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `x`{.Agda} and `y`{.Agda}, a [null proposition]{.term-ref #null-proposition}. The metatheory has no excluded middle, and yet this chapter needs no resizing for its classical reasoning: every proposition it decides has a small copy, a proposition at level `ℓ`{.Agda} equivalent to it, and for such propositions classical reasoning is free. Membership has small copies by `∈-small`{.Agda}. For a proposition with a small copy, `excluded-middleˢ`{.Agda} decides it inside a [sheaf existential]{.term-ref #sheaf-existential}, `byCasesˢ`{.Agda} uses such a decision to prove a null goal, and `null→stableˢ`{.Agda} removes a double negation from it when it is null. New small copies come from three sources: `decided-small`{.Agda} for a null proposition that is decided in the sheaf existential, `∥∥♯-small`{.Agda} for the sheaf existential of a type that has maps to and from a small type, and `∃∈-small`{.Agda} for a sheaf existential bounded by the members of a set. In every use below the goal is a null proposition, which is why a decision that exists only in the sheaf existential suffices.
 <!--zh-->
 ## 集合、成员关系与经典推理
 
-本章的集合都是累积层级的结构 `𝒮ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律。经典推理只通过模块 `Classical`{.Agda} 获得，该模块在降级假设 `Ω♯⁺r`{.Agda} 处实例化：`excluded-middle`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定等级 `ℓ-suc ℓ`{.Agda} 上的任意命题，`byCases`{.Agda} 用这样的判定证明零化的目标，`null→stable`{.Agda} 则从零化命题中消去双重否定。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
+本章的集合都是累积层级的结构 `𝒮ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律，但本章的经典推理无需任何降级：本章所判定的每个命题都有小副本，即等级 `ℓ`{.Agda} 上与之等价的命题，而对这样的命题，经典推理是免费的。成员关系由 `∈-small`{.Agda} 有小副本。对有小副本的命题，`excluded-middleˢ`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定它，`byCasesˢ`{.Agda} 用这样的判定证明零化的目标，`null→stableˢ`{.Agda} 则在它是零化命题时消去其双重否定。新的小副本有三个来源：`decided-small`{.Agda} 用于在层化存在量化中被判定的零化命题，`∥∥♯-small`{.Agda} 用于与某个小类型之间有来回映射的类型的层化存在量化，`∃∈-small`{.Agda} 用于以某个集合的成员为界的层化存在量化。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
 <!--ja-->
 ## 集合、所属と古典的推論
 
-本章の集合は、累積階層の構造 `𝒮ᵥ`{.Agda} の台 `S`{.Agda} の元である。この構造を開くと `S`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} は `x`{.Agda} と `y`{.Agda} の所属の真理値の基礎型、すなわち[零化命題]{.term-ref #null-proposition}である。メタ理論には排中律がない。古典的推論は、リサイズの仮定 `Ω♯⁺r`{.Agda} で具体化したモジュール `Classical`{.Agda} を通じてのみ得られる。`excluded-middle`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の任意の命題を[層化存在量化]{.term-ref #sheaf-existential}の中で判定し、`byCases`{.Agda} はその判定を用いて零化命題であるゴールを証明し、`null→stable`{.Agda} は零化命題から二重否定を除去する。以下のどの使用でもゴールは零化命題であり、層化存在量化の中にしか存在しない判定で足りるのはこのためである。
+本章の集合は、累積階層の構造 `𝒮ᵥ`{.Agda} の台 `S`{.Agda} の元である。この構造を開くと `S`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} は `x`{.Agda} と `y`{.Agda} の所属の真理値の基礎型、すなわち[零化命題]{.term-ref #null-proposition}である。メタ理論には排中律がないが、本章の古典的推論にはリサイズがまったく要らない。本章が判定する命題はどれも小さな複製、すなわちそれと同値なレベル `ℓ`{.Agda} の命題をもち、そのような命題については古典的推論が無償で使えるからである。所属は `∈-small`{.Agda} により小さな複製をもつ。小さな複製をもつ命題について、`excluded-middleˢ`{.Agda} はそれを[層化存在量化]{.term-ref #sheaf-existential}の中で判定し、`byCasesˢ`{.Agda} はその判定を用いて零化命題であるゴールを証明し、`null→stableˢ`{.Agda} はそれが零化命題であるときに二重否定を除去する。新しい小さな複製は三通りに得られる。`decided-small`{.Agda} は層化存在量化の中で判定される零化命題に、`∥∥♯-small`{.Agda} は小さな型との間に往復の写像をもつ型の層化存在量化に、`∃∈-small`{.Agda} はある集合の要素で有界な層化存在量化に、それぞれ小さな複製を与える。以下のどの使用でもゴールは零化命題であり、層化存在量化の中にしか存在しない判定で足りるのはこのためである。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable; byCases; excluded-middle )
 ```
 
 <!--en-->
-Two small facts about Booleans and natural numbers complete the setting. The Booleans `true` and `false` are different (`false≢true`{.Agda}), so a bit can record a decision. The strict order `_<_`{.Agda} on `ℕ` is transitive (`<-trans`{.Agda}), irreflexive (`¬m<m`{.Agda}), well-founded (`<-wellfounded`{.Agda}), and any two numbers are compared by `_≟_`{.Agda}. The module `WFI`{.Agda} turns well-foundedness into an induction principle, and `NatOrder.Trichotomy`{.Agda} is the type of the three outcomes of the comparison.
+Two small facts about Booleans and natural numbers complete the setting. The Booleans `true` and `false` are different (`false≢true`{.Agda}), so a bit can record a decision. The strict order `_<_`{.Agda} on `ℕ` is transitive (`<-trans`{.Agda}), irreflexive (`¬m<m`{.Agda}), well-founded (`<-wellfounded`{.Agda}), and any two numbers are compared by `_≟_`{.Agda}. The non-strict order `_≤_`{.Agda} is reflexive (`≤-refl`{.Agda}), has `0`{.Agda} at the bottom (`zero-≤`{.Agda}), and is compatible with addition and with the strict order: `≤-+-≤`{.Agda} and `<-+-≤`{.Agda} add two comparisons, `≤-+k`{.Agda} and `<-k+`{.Agda} add a constant on one side, `≤<-trans`{.Agda} and `<≤-trans`{.Agda} chain mixed comparisons, `pred-≤-pred`{.Agda} removes a successor from both sides, and `¬-<-zero`{.Agda} says that nothing is below `0`{.Agda}. These facts serve the counting argument for well-foundedness below.
 <!--zh-->
-关于布尔值和自然数的两个小事实补全了这里的设定。布尔值 `true` 与 `false` 不同 (`false≢true`{.Agda})，所以一个比特可以记录一次判定。`ℕ` 上的严格序 `_<_`{.Agda} 是传递的 (`<-trans`{.Agda})、非自反的 (`¬m<m`{.Agda})、良基的 (`<-wellfounded`{.Agda})，而任意两个数由 `_≟_`{.Agda} 比较。模块 `WFI`{.Agda} 把良基性变成归纳原理，`NatOrder.Trichotomy`{.Agda} 是这次比较的三种结果所构成的类型。
+关于布尔值和自然数的两个小事实补全了这里的设定。布尔值 `true` 与 `false` 不同 (`false≢true`{.Agda})，所以一个比特可以记录一次判定。`ℕ` 上的严格序 `_<_`{.Agda} 是传递的 (`<-trans`{.Agda})、非自反的 (`¬m<m`{.Agda})、良基的 (`<-wellfounded`{.Agda})，而任意两个数由 `_≟_`{.Agda} 比较。非严格序 `_≤_`{.Agda} 是自反的 (`≤-refl`{.Agda})，以 `0`{.Agda} 为最小 (`zero-≤`{.Agda})，并与加法和严格序相容：`≤-+-≤`{.Agda} 与 `<-+-≤`{.Agda} 把两个比较相加，`≤-+k`{.Agda} 与 `<-k+`{.Agda} 在一侧加上常数，`≤<-trans`{.Agda} 与 `<≤-trans`{.Agda} 串联混合的比较，`pred-≤-pred`{.Agda} 从两边去掉一个后继，`¬-<-zero`{.Agda} 说没有数小于 `0`{.Agda}。这些事实服务于下文良基性的计数论证。
 <!--ja-->
-ブール値と自然数についての二つの小さな事実で設定が整う。ブール値 `true` と `false` は `false≢true`{.Agda} により異なるので、ビットは判定を記録できる。`ℕ` 上の狭義順序 `_<_`{.Agda} は推移的 (`<-trans`{.Agda})、非反射的 (`¬m<m`{.Agda})、整礎 (`<-wellfounded`{.Agda}) であり、任意の二つの数は `_≟_`{.Agda} で比較される。モジュール `WFI`{.Agda} は整礎性を帰納法の原理に変え、`NatOrder.Trichotomy`{.Agda} はこの比較の三つの結果からなる型である。
+ブール値と自然数についての二つの小さな事実で設定が整う。ブール値 `true` と `false` は `false≢true`{.Agda} により異なるので、ビットは判定を記録できる。`ℕ` 上の狭義順序 `_<_`{.Agda} は推移的 (`<-trans`{.Agda})、非反射的 (`¬m<m`{.Agda})、整礎 (`<-wellfounded`{.Agda}) であり、任意の二つの数は `_≟_`{.Agda} で比較される。非狭義の順序 `_≤_`{.Agda} は反射的であり (`≤-refl`{.Agda})、`0`{.Agda} を最小とし (`zero-≤`{.Agda})、加法と狭義順序に整合する。`≤-+-≤`{.Agda} と `<-+-≤`{.Agda} は二つの比較を足し合わせ、`≤-+k`{.Agda} と `<-k+`{.Agda} は片側に定数を足し、`≤<-trans`{.Agda} と `<≤-trans`{.Agda} は混合した比較をつなぎ、`pred-≤-pred`{.Agda} は両辺から後者を一つ外し、`¬-<-zero`{.Agda} は `0`{.Agda} より小さい数がないことを述べる。これらの事実は、後で整礎性を示す計数の議論に使う。
 <!--/-->
 
 ```agda
 open import Cubical.Data.Bool using ( false≢true )
-open import Cubical.Data.Nat.Order using ( _<_; <-trans; ¬m<m; <-wellfounded; _≟_ )
+open import Cubical.Data.Nat.Order
+  using ( _<_; _≤_; <-trans; ¬m<m; <-wellfounded; _≟_; ≤-refl; zero-≤; ≤-+-≤; <-+-≤; ≤-+k; <-k+
+        ; ≤<-trans; <≤-trans; pred-≤-pred; ¬-<-zero )
+```
+
+<!--en-->
+The module `WFI`{.Agda} turns well-foundedness into an induction principle, and `NatOrder.Trichotomy`{.Agda} is the type of the three outcomes of the comparison. Finally, `invEquiv`{.Agda}, `secEq`{.Agda} and `LiftEquiv`{.Agda} invert an equivalence, rewrite along its section, and identify a type with its lift; they transport indices along small presentations.
+<!--zh-->
+模块 `WFI`{.Agda} 把良基性变成归纳原理，`NatOrder.Trichotomy`{.Agda} 是这次比较的三种结果所构成的类型。最后，`invEquiv`{.Agda}、`secEq`{.Agda} 与 `LiftEquiv`{.Agda} 分别求等价的逆、沿等价的截面改写、把类型与它的提升等同起来；它们用于沿小呈现搬运索引。
+<!--ja-->
+モジュール `WFI`{.Agda} は整礎性を帰納法の原理に変え、`NatOrder.Trichotomy`{.Agda} はこの比較の三つの結果からなる型である。最後に、`invEquiv`{.Agda}、`secEq`{.Agda}、`LiftEquiv`{.Agda} は、同値の逆をとり、同値の切断に沿って書き換え、型をその持ち上げと同一視する。これらは小さな提示に沿って添字を運ぶのに使う。
+<!--/-->
+
+```agda
 import Cubical.Data.Nat.Order as NatOrder
+open import Cubical.Foundations.Equiv using ( invEquiv; LiftEquiv; secEq )
 open import Cubical.Induction.WellFounded using ( module WFI )
 ```
 
@@ -575,6 +587,126 @@ toBool-true (inr n) x = ⊥₀-rec (n x)
 ```
 
 <!--en-->
+**Lemma** (`toBool-false`{.Agda}) Dually, a refutation of the type forces the bit to be `false`{.Agda}. In the proof case, the refutation applied to the proof gives the empty type.
+<!--zh-->
+**引理** (`toBool-false`{.Agda}) 对偶地，该类型的一个反驳迫使比特为 `false`{.Agda}。在证明的情形，把反驳作用于证明就得到空类型。
+<!--ja-->
+**補題** (`toBool-false`{.Agda}) 双対的に、その型の反駁があればビットは `false`{.Agda} になる。証明の場合は、反駁を証明に適用すると空型が得られる。
+<!--/-->
+
+```agda
+toBool-false : ∀ {ℓx} {X : Type ℓx} (d : Dec′ X) → (X → ⊥₀) → toBool d ≡ false
+toBool-false (inl x) n = ⊥₀-rec (n x)
+toBool-false (inr _) n = refl
+```
+
+<!--en-->
+A row of bits can also be measured by a number. This measure is used below to prove a well-foundedness by induction on natural numbers.
+
+**Definition** (`b2n`{.Agda}) A bit is read as a number: `false`{.Agda} as `0`{.Agda} and `true`{.Agda} as `1`{.Agda}.
+<!--zh-->
+一行比特也可以用一个数来度量。下文用这个度量，借自然数上的归纳来证明一个良基性。
+
+**定义** (`b2n`{.Agda}) 把比特读成数：`false`{.Agda} 读成 `0`{.Agda}，`true`{.Agda} 读成 `1`{.Agda}。
+<!--ja-->
+ビットの列は数で測ることもできる。この尺度は後で、自然数についての帰納法によってある整礎性を示すのに使う。
+
+**定義** (`b2n`{.Agda}) ビットを数として読む。`false`{.Agda} は `0`{.Agda}、`true`{.Agda} は `1`{.Agda} である。
+<!--/-->
+
+```agda
+b2n : Bool → ℕ
+b2n false = 0
+b2n true  = 1
+```
+
+<!--en-->
+**Definition** (`count`{.Agda}) The count of a row of bits `u : Fin n → Bool`{.Agda} is the sum of its bits, that is, the number of positions at which `u`{.Agda} is `true`{.Agda}.
+<!--zh-->
+**定义** (`count`{.Agda}) 一行比特 `u : Fin n → Bool`{.Agda} 的计数是它各比特之和，即 `u`{.Agda} 取 `true`{.Agda} 的位置的个数。
+<!--ja-->
+**定義** (`count`{.Agda}) ビットの列 `u : Fin n → Bool`{.Agda} の計数はそのビットの和、すなわち `u`{.Agda} が `true`{.Agda} となる位置の個数である。
+<!--/-->
+
+```agda
+count : (n : ℕ) → (Fin n → Bool) → ℕ
+count zero    u = 0
+count (suc n) u = b2n (u zero) + count n (λ k → u (suc k))
+```
+
+<!--en-->
+**Lemma** (`b2n-≤`{.Agda}) If `b`{.Agda} being `true`{.Agda} forces `c`{.Agda} to be `true`{.Agda}, then `b2n b ≤ b2n c`{.Agda}. For `b = false`{.Agda} the left side is `0`{.Agda}. For `b = true`{.Agda} the hypothesis makes `c`{.Agda} equal to `true`{.Agda}, and both sides are `1`{.Agda}.
+<!--zh-->
+**引理** (`b2n-≤`{.Agda}) 若 `b`{.Agda} 为 `true`{.Agda} 迫使 `c`{.Agda} 为 `true`{.Agda}，则 `b2n b ≤ b2n c`{.Agda}。当 `b = false`{.Agda} 时左边是 `0`{.Agda}。当 `b = true`{.Agda} 时，假设使 `c`{.Agda} 等于 `true`{.Agda}，两边都是 `1`{.Agda}。
+<!--ja-->
+**補題** (`b2n-≤`{.Agda}) `b`{.Agda} が `true`{.Agda} であることから `c`{.Agda} が `true`{.Agda} であることが従うなら、`b2n b ≤ b2n c`{.Agda} である。`b = false`{.Agda} なら左辺は `0`{.Agda} である。`b = true`{.Agda} なら仮定により `c`{.Agda} は `true`{.Agda} に等しく、両辺とも `1`{.Agda} である。
+<!--/-->
+
+```agda
+b2n-≤ : (b c : Bool) → (b ≡ true → c ≡ true) → b2n b ≤ b2n c
+b2n-≤ false c h = zero-≤
+b2n-≤ true  c h = subst (λ x → 1 ≤ b2n x) (sym (h refl)) ≤-refl
+```
+
+<!--en-->
+**Lemma** (`count-≤`{.Agda}) Counting is monotone: if every position at which `u`{.Agda} is `true`{.Agda} is also one at which `v`{.Agda} is `true`{.Agda}, then `count n u ≤ count n v`{.Agda}. By induction on `n`{.Agda}, `≤-+-≤`{.Agda} adds the comparison `b2n-≤`{.Agda} of the first bits to the comparison of the rest.
+<!--zh-->
+**引理** (`count-≤`{.Agda}) 计数是单调的：若 `u`{.Agda} 取 `true`{.Agda} 的每个位置也是 `v`{.Agda} 取 `true`{.Agda} 的位置，则 `count n u ≤ count n v`{.Agda}。对 `n`{.Agda} 归纳，`≤-+-≤`{.Agda} 把首位比特的比较 `b2n-≤`{.Agda} 与其余部分的比较相加。
+<!--ja-->
+**補題** (`count-≤`{.Agda}) 計数は単調である。`u`{.Agda} が `true`{.Agda} となる位置がどれも `v`{.Agda} が `true`{.Agda} となる位置でもあるなら、`count n u ≤ count n v`{.Agda} である。`n`{.Agda} についての帰納法で、`≤-+-≤`{.Agda} が先頭のビットの比較 `b2n-≤`{.Agda} を残りの比較に足し合わせる。
+<!--/-->
+
+```agda
+count-≤ : (n : ℕ) (u v : Fin n → Bool) → ((k : Fin n) → u k ≡ true → v k ≡ true)
+        → count n u ≤ count n v
+count-≤ zero    u v h = ≤-refl
+count-≤ (suc n) u v h = ≤-+-≤ (b2n-≤ (u zero) (v zero) (h zero))
+  (count-≤ n (λ k → u (suc k)) (λ k → v (suc k)) (λ k → h (suc k)))
+```
+
+<!--en-->
+**Lemma** (`count-<`{.Agda}) Counting is strictly monotone as soon as, in addition, some position `j`{.Agda} is `false`{.Agda} in `u`{.Agda} and `true`{.Agda} in `v`{.Agda}: then `count n u < count n v`{.Agda}. The proof is by induction on `j`{.Agda}. If `j`{.Agda} is the first position, the first bits are `0`{.Agda} and `1`{.Agda}, so the first summand is strictly smaller (`head`{.Agda}), and `<-+-≤`{.Agda} adds the comparison `count-≤`{.Agda} of the rest.
+<!--zh-->
+**引理** (`count-<`{.Agda}) 若此外还有某个位置 `j`{.Agda} 在 `u`{.Agda} 中为 `false`{.Agda}、在 `v`{.Agda} 中为 `true`{.Agda}，则计数严格单调：`count n u < count n v`{.Agda}。证明对 `j`{.Agda} 归纳。若 `j`{.Agda} 是首位，则首位比特分别是 `0`{.Agda} 与 `1`{.Agda}，所以首项严格更小 (`head`{.Agda})，再由 `<-+-≤`{.Agda} 加上其余部分的比较 `count-≤`{.Agda}。
+<!--ja-->
+**補題** (`count-<`{.Agda}) さらにある位置 `j`{.Agda} が `u`{.Agda} では `false`{.Agda}、`v`{.Agda} では `true`{.Agda} であれば、計数は真に単調である。すなわち `count n u < count n v`{.Agda} である。証明は `j`{.Agda} についての帰納法による。`j`{.Agda} が先頭の位置なら、先頭のビットは `0`{.Agda} と `1`{.Agda} なので先頭の項は真に小さく (`head`{.Agda})、`<-+-≤`{.Agda} が残りの比較 `count-≤`{.Agda} を足し合わせる。
+<!--/-->
+
+```agda
+count-< : (n : ℕ) (u v : Fin n → Bool) → ((k : Fin n) → u k ≡ true → v k ≡ true)
+        → (j : Fin n) → u j ≡ false → v j ≡ true → count n u < count n v
+count-< (suc n) u v h zero    uj vj = <-+-≤ head
+  (count-≤ n (λ k → u (suc k)) (λ k → v (suc k)) (λ k → h (suc k)))
+  where
+```
+
+<!--en-->
+The comparison `head`{.Agda} of the first summands rewrites the two first bits along `uj`{.Agda} and `vj`{.Agda} to `false`{.Agda} and `true`{.Agda}, where `0 < 1`{.Agda} holds by `≤-refl`{.Agda}.
+<!--zh-->
+首项的比较 `head`{.Agda} 沿 `uj`{.Agda} 与 `vj`{.Agda} 把两个首位比特改写为 `false`{.Agda} 与 `true`{.Agda}，此时 `0 < 1`{.Agda} 由 `≤-refl`{.Agda} 成立。
+<!--ja-->
+先頭の項の比較 `head`{.Agda} は、二つの先頭ビットを `uj`{.Agda} と `vj`{.Agda} に沿って `false`{.Agda} と `true`{.Agda} に書き換える。そこでは `0 < 1`{.Agda} が `≤-refl`{.Agda} で成り立つ。
+<!--/-->
+
+```agda
+  head : b2n (u zero) < b2n (v zero)
+  head = subst2 (λ x y → b2n x < b2n y) (sym uj) (sym vj) ≤-refl
+```
+
+<!--en-->
+Otherwise the first bits are compared by `b2n-≤`{.Agda}, and the remaining bits strictly, by the induction hypothesis at the position `j`{.Agda} of the shorter row. `≤-+k`{.Agda} and `<-k+`{.Agda} add the other summand to each comparison, and `≤<-trans`{.Agda} chains them.
+<!--zh-->
+否则，首位比特由 `b2n-≤`{.Agda} 比较，其余比特则由较短一行在位置 `j`{.Agda} 处的归纳假设严格比较。`≤-+k`{.Agda} 与 `<-k+`{.Agda} 给每个比较加上另一项，`≤<-trans`{.Agda} 把它们串联起来。
+<!--ja-->
+そうでなければ、先頭のビットは `b2n-≤`{.Agda} で比べ、残りのビットは短い方の列の位置 `j`{.Agda} での帰納法の仮定により真に比べる。`≤-+k`{.Agda} と `<-k+`{.Agda} がそれぞれの比較にもう一方の項を足し、`≤<-trans`{.Agda} がそれらをつなぐ。
+<!--/-->
+
+```agda
+count-< (suc n) u v h (suc j) uj vj = ≤<-trans (≤-+k (b2n-≤ (u zero) (v zero) (h zero)))
+  (<-k+ (count-< n (λ k → u (suc k)) (λ k → v (suc k)) (λ k → h (suc k)) j uj vj))
+```
+
+<!--en-->
 **Lemma** (`finChoice`{.Agda}) Finite choice for the sheaf existential: if each of finitely many types `B i`{.Agda} has an element in the sense of `∥ B i ∥♯[ ℓ ]`{.Agda}, then the dependent function type `(i : Fin n) → B i`{.Agda} has an element in the same sense. The proof is by induction on `n`{.Agda}, and for `n = zero`{.Agda} the empty function is the witness.
 <!--zh-->
 **引理** (`finChoice`{.Agda}) 层化存在量化的有限选择：若有限多个类型 `B i`{.Agda} 中的每一个在 `∥ B i ∥♯[ ℓ ]`{.Agda} 的意义下都有元素，则依值函数类型 `(i : Fin n) → B i`{.Agda} 在同一意义下有元素。证明对 `n`{.Agda} 归纳，当 `n = zero`{.Agda} 时，空函数就是见证。
@@ -617,17 +749,109 @@ The helper `cons`{.Agda} extends a function on the tail positions by the value `
 ```
 
 <!--en-->
-**Lemma** (`decisions`{.Agda}) For a family `Q`{.Agda} of propositions at level `ℓ-suc ℓ`{.Agda} indexed by `Fin n`{.Agda}, there is, in the sheaf existential, an explicit decision `Dec′ ⟨ Q i ⟩`{.Agda} at every position. This is `finChoice`{.Agda} applied to the internal excluded middle at each position. It is the point where classical reasoning enters the construction of masks, and every consumer must have a null goal.
+**Lemma** (`decisions`{.Agda}) For a family `Q`{.Agda} of propositions at level `ℓ-suc ℓ`{.Agda} indexed by `Fin n`{.Agda}, each with a small copy `sQ i`{.Agda}, there is, in the sheaf existential, an explicit decision `Dec′ ⟨ Q i ⟩`{.Agda} at every position. This is `finChoice`{.Agda} applied to the free excluded middle `excluded-middleˢ`{.Agda} at each position. It is the point where classical reasoning enters the construction of masks, and every consumer must have a null goal.
 <!--zh-->
-**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为指标、等级为 `ℓ-suc ℓ`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上的内部排中律。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
+**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为指标、等级为 `ℓ-suc ℓ`{.Agda} 且各自带有小副本 `sQ i`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上免费的排中律 `excluded-middleˢ`{.Agda}。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
 <!--ja-->
-**補題** (`decisions`{.Agda}) `Fin n`{.Agda} で添字づけられた、レベル `ℓ-suc ℓ`{.Agda} の命題の族 `Q`{.Agda} に対し、層化存在量化の中で、すべての位置に明示的な判定 `Dec′ ⟨ Q i ⟩`{.Agda} が存在する。これは各位置の内部排中律に `finChoice`{.Agda} を適用したものである。古典的推論がマスクの構成に入るのはここであり、利用する側のゴールは必ず零化命題でなければならない。
+**補題** (`decisions`{.Agda}) `Fin n`{.Agda} で添字づけられた、レベル `ℓ-suc ℓ`{.Agda} の命題の族 `Q`{.Agda} で、各命題が小さな複製 `sQ i`{.Agda} をもつものに対し、層化存在量化の中で、すべての位置に明示的な判定 `Dec′ ⟨ Q i ⟩`{.Agda} が存在する。これは各位置の無償の排中律 `excluded-middleˢ`{.Agda} に `finChoice`{.Agda} を適用したものである。古典的推論がマスクの構成に入るのはここであり、利用する側のゴールは必ず零化命題でなければならない。
 <!--/-->
 
 ```agda
-decisions : (n : ℕ) (Q : Fin n → hProp (ℓ-suc ℓ)) → ∥ ((i : Fin n) → Dec′ ⟨ Q i ⟩) ∥♯[ ℓ ]
-decisions n Q = finChoice n (λ i → Dec′ ⟨ Q i ⟩) (λ i → excluded-middle (Q i))
+decisions : (n : ℕ) (Q : Fin n → hProp (ℓ-suc ℓ)) → ((i : Fin n) → hasSize ℓ (Q i))
+          → ∥ ((i : Fin n) → Dec′ ⟨ Q i ⟩) ∥♯[ ℓ ]
+decisions n Q sQ = finChoice n (λ i → Dec′ ⟨ Q i ⟩) (λ i → excluded-middleˢ (Q i) (sQ i))
 ```
+
+<!--en-->
+The same free excluded middle gives least witnesses for any strict well-order `w`{.Agda} whose carrier has a small presentation. The search `leastExistsBy`{.Agda} of the chapter on well-orders needs, at each element `a`{.Agda}, a decision whether a smaller witness exists, `Smaller w P a`{.Agda}. That proposition lives at a large level, but it has a small copy once the order and the property have small copies. The submodule below fixes `w`{.Agda}.
+<!--zh-->
+同样免费的排中律，为载体有小呈现的任意严格良序 `w`{.Agda} 给出极小见证。良序一章的搜索 `leastExistsBy`{.Agda} 需要在每个元素 `a`{.Agda} 处判定是否存在更小的见证，即 `Smaller w P a`{.Agda}。这个命题位于大的等级，但只要序与性质都有小副本，它就有小副本。下面的子模块固定 `w`{.Agda}。
+<!--ja-->
+同じ無償の排中律は、台が小さな提示をもつ任意の狭義整列順序 `w`{.Agda} について最小証人を与える。整列順序の章の探索 `leastExistsBy`{.Agda} は、各要素 `a`{.Agda} で、より小さい証人が存在するか、すなわち `Smaller w P a`{.Agda} の判定を必要とする。この命題は大きなレベルにあるが、順序と性質が小さな複製をもてば小さな複製をもつ。以下の部分モジュールは `w`{.Agda} を固定する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ {ℓc} A) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+Inside the submodule the fields of `w`{.Agda} are in scope: the relation `_<∙_`{.Agda}, its trichotomy `tri∙`{.Agda}, irreflexivity `irr∙`{.Agda} and transitivity `trans∙`{.Agda}.
+<!--zh-->
+在子模块内部，`w`{.Agda} 的字段都在作用域中：关系 `_<∙_`{.Agda}、三分律 `tri∙`{.Agda}、非自反性 `irr∙`{.Agda} 与传递性 `trans∙`{.Agda}。
+<!--ja-->
+部分モジュールの内部では `w`{.Agda} のフィールドが使える。関係 `_<∙_`{.Agda}、三分律 `tri∙`{.Agda}、非反射性 `irr∙`{.Agda}、推移性 `trans∙`{.Agda} である。
+<!--/-->
+
+```agda
+  open SWO♯ w
+```
+
+<!--en-->
+**Lemma** (`lt-small`{.Agda}) The sheaf existential of the relation, `∥ a <∙ b ∥♯ₚ[ ℓ ]`{.Agda}, has a small copy. Trichotomy compares `a`{.Agda} and `b`{.Agda} in the sheaf existential, and `triDec`{.Agda} turns the outcome into a decision of `a <∙ b`{.Agda}: a proof in the `lt` case and a refutation in the other two. This decides the sheaf existential itself, which is null, so `decided-small`{.Agda} produces the copy. The lemma is sealed with `opaque`{.Agda}, because consumers use only its type.
+<!--zh-->
+**引理** (`lt-small`{.Agda}) 关系的层化存在量化 `∥ a <∙ b ∥♯ₚ[ ℓ ]`{.Agda} 有小副本。三分律在层化存在量化之中比较 `a`{.Agda} 与 `b`{.Agda}，`triDec`{.Agda} 把比较结果变成 `a <∙ b`{.Agda} 的判定：`lt` 情形给出证明，另外两种情形给出反驳。这就判定了零化的层化存在量化本身，于是 `decided-small`{.Agda} 给出副本。这个引理用 `opaque`{.Agda} 封装，因为使用者只用到它的类型。
+<!--ja-->
+**補題** (`lt-small`{.Agda}) 関係の層化存在量化 `∥ a <∙ b ∥♯ₚ[ ℓ ]`{.Agda} は小さな複製をもつ。三分律が層化存在量化の中で `a`{.Agda} と `b`{.Agda} を比べ、`triDec`{.Agda} がその結果を `a <∙ b`{.Agda} の判定に変える。`lt` の場合は証明、他の二つの場合は反駁である。これにより零化命題である層化存在量化そのものが判定されるので、`decided-small`{.Agda} が複製を与える。利用する側は型しか使わないので、この補題は `opaque`{.Agda} で不透明にする。
+<!--/-->
+
+```agda
+  opaque
+    lt-small : (a b : A) → hasSize ℓ ∥ a <∙ b ∥♯ₚ[ ℓ ]
+    lt-small a b = decided-small ∥ a <∙ b ∥♯ₚ[ ℓ ] (null∥∥♯ _) (map♯ (λ t →
+      ⊎-rec (λ h → inl ∣ h ∣♯) (λ n → inr (absurd♯ n)) (triDec _<∙_ irr∙ trans∙ a b t)) (tri∙ a b))
+```
+
+<!--en-->
+**Theorem** (`leastExistsˢ`{.Agda}) Let the carrier `A`{.Agda} have a small presentation `e : J ≃ A`{.Agda} with `J : Type ℓ`{.Agda}, and let the property `P`{.Agda} have small copies `sP`{.Agda}. If `P`{.Agda} holds somewhere, in the sheaf existential, then it has a least witness, in the sheaf existential, with no assumption. The search `leastExistsBy`{.Agda} runs with the decision `excluded-middleˢ`{.Agda} of `Smaller w P a`{.Agda}, whose small copy `∥∥♯-small`{.Agda} builds from the small type `Below a`{.Agda} and maps `to a`{.Agda} and `from a`{.Agda} in both directions.
+<!--zh-->
+**定理** (`leastExistsˢ`{.Agda}) 设载体 `A`{.Agda} 有小呈现 `e : J ≃ A`{.Agda}，其中 `J : Type ℓ`{.Agda}，并设性质 `P`{.Agda} 有小副本 `sP`{.Agda}。若 `P`{.Agda} 在层化存在量化之中在某处成立，则它在层化存在量化之中有极小见证，且无需任何假设。搜索 `leastExistsBy`{.Agda} 使用 `Smaller w P a`{.Agda} 的判定 `excluded-middleˢ`{.Agda}，而这个命题的小副本由 `∥∥♯-small`{.Agda} 借小类型 `Below a`{.Agda} 以及两个方向的映射 `to a`{.Agda} 与 `from a`{.Agda} 构造。
+<!--ja-->
+**定理** (`leastExistsˢ`{.Agda}) 台 `A`{.Agda} が `J : Type ℓ`{.Agda} による小さな提示 `e : J ≃ A`{.Agda} をもち、性質 `P`{.Agda} が小さな複製 `sP`{.Agda} をもつとする。`P`{.Agda} が層化存在量化の中でどこかで成り立つなら、仮定なしに、層化存在量化の中で最小証人をもつ。探索 `leastExistsBy`{.Agda} は `Smaller w P a`{.Agda} の判定 `excluded-middleˢ`{.Agda} で走り、その小さな複製は `∥∥♯-small`{.Agda} が小さな型 `Below a`{.Agda} と両方向の写像 `to a`{.Agda}、`from a`{.Agda} から作る。
+<!--/-->
+
+```agda
+  leastExistsˢ : {J : Type ℓ} → J ≃ A → (P : A → Ω♯⁺ ℓ) → ((a : A) → hasSize ℓ (P a .fst))
+               → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast w P a ∥♯[ ℓ ]
+  leastExistsˢ {J} e P sP = leastExistsBy w P λ a →
+    excluded-middleˢ (Smaller w P a) (∥∥♯-small (Below a) (to a) (from a))
+    where
+```
+
+<!--en-->
+The small type `Below a`{.Agda} indexes candidates by the small presentation `J`{.Agda} and replaces both conditions by their small copies. The map `to a`{.Agda} sends a smaller witness `b`{.Agda} to its index `invEq e b`{.Agda}, transporting the two conditions along `secEq e b`{.Agda}; the map `from a`{.Agda} reads an index back through `e`{.Agda} and the equivalences of the copies.
+<!--zh-->
+小类型 `Below a`{.Agda} 用小呈现 `J`{.Agda} 为候选者编号，并把两个条件都换成它们的小副本。映射 `to a`{.Agda} 把更小的见证 `b`{.Agda} 送到它的编号 `invEq e b`{.Agda}，并沿 `secEq e b`{.Agda} 搬运两个条件；映射 `from a`{.Agda} 经由 `e`{.Agda} 与各副本的等价把编号读回。
+<!--ja-->
+小さな型 `Below a`{.Agda} は候補を小さな提示 `J`{.Agda} で番号づけ、二つの条件をそれぞれ小さな複製に置き換える。写像 `to a`{.Agda} はより小さい証人 `b`{.Agda} をその番号 `invEq e b`{.Agda} に送り、二つの条件を `secEq e b`{.Agda} に沿って運ぶ。写像 `from a`{.Agda} は `e`{.Agda} と複製の同値を通して番号を読み戻す。
+<!--/-->
+
+```agda
+    Below : A → Type ℓ
+    Below a = Σ[ j ∶ J ] (⟨ lt-small (equivFun e j) a .fst ⟩ × ⟨ sP (equivFun e j) .fst ⟩)
+```
+
+<!--en-->
+The two maps relate `Below a`{.Agda} to the smaller witnesses, which is all that `∥∥♯-small`{.Agda} needs.
+<!--zh-->
+这两个映射把 `Below a`{.Agda} 与更小的见证联系起来，这正是 `∥∥♯-small`{.Agda} 所需要的。
+<!--ja-->
+二つの写像は `Below a`{.Agda} をより小さい証人と結びつける。`∥∥♯-small`{.Agda} が必要とするのはそれだけである。
+<!--/-->
+
+```agda
+    to : (a : A) → Σ[ b ∶ A ] (∥ b <∙ a ∥♯[ ℓ ] × ⟨ P b ⟩♯) → Below a
+    to a (b , h , p) = invEq e b , subst (λ c → ⟨ lt-small c a .fst ⟩ × ⟨ sP c .fst ⟩) (sym (secEq e b))
+                                     (equivFun (lt-small b a .snd) h , equivFun (sP b .snd) p)
+    from : (a : A) → Below a → Σ[ b ∶ A ] (∥ b <∙ a ∥♯[ ℓ ] × ⟨ P b ⟩♯)
+    from a (j , h , p) = equivFun e j , invEq (lt-small (equivFun e j) a .snd) h , invEq (sP (equivFun e j) .snd) p
+```
+
+</div>
+</details>
 
 <!--en-->
 The stage after `σ`{.Agda} is the set `𝒟ₒ (Lset σ)`{.Agda} of definable subsets of the stage `Lset σ`{.Agda}, by `Lset-suc`{.Agda}. If `Lset σ`{.Agda} has a tally, so does this set. A definable subset of a stage is a subset of it, and a subset of a listed set is determined by which listed items it contains, that is, by a mask. Conversely, the finite set spanned by the items that a mask keeps is a definable subset of the stage. The submodule `PowerStep`{.Agda} fixes an ordinal `σ`{.Agda} and a tally `t`{.Agda} of `Lset σ`{.Agda} and carries out this step.
@@ -929,11 +1153,11 @@ The field `inside`{.Agda} is `part-def`{.Agda} at the mask that `j`{.Agda} reads
 ```
 
 <!--en-->
-**Proof** To cover a definable subset `x`{.Agda}, we need an index `j`{.Agda} in the sheaf existential whose entry is `x`{.Agda}. The decisions whether each listed item belongs to `x`{.Agda} exist in the sheaf existential, by `decisions`{.Agda}, and `map♯`{.Agda} works under that existential.
+**Proof** To cover a definable subset `x`{.Agda}, we need an index `j`{.Agda} in the sheaf existential whose entry is `x`{.Agda}. The decisions whether each listed item belongs to `x`{.Agda} exist in the sheaf existential, by `decisions`{.Agda}, whose small copies are those of membership, `∈-small`{.Agda}, and `map♯`{.Agda} works under that existential.
 <!--zh-->
-**证明** 为了覆盖一个可定义子集 `x`{.Agda}，我们需要在层化存在量化之中有一个索引 `j`{.Agda}，使它的条目是 `x`{.Agda}。由 `decisions`{.Agda}，关于每个所列条目是否属于 `x`{.Agda} 的判定在层化存在量化之中存在，而 `map♯`{.Agda} 在这个存在量化之下工作。
+**证明** 为了覆盖一个可定义子集 `x`{.Agda}，我们需要在层化存在量化之中有一个索引 `j`{.Agda}，使它的条目是 `x`{.Agda}。由 `decisions`{.Agda}，关于每个所列条目是否属于 `x`{.Agda} 的判定在层化存在量化之中存在，所需的小副本就是成员关系的小副本 `∈-small`{.Agda}，而 `map♯`{.Agda} 在这个存在量化之下工作。
 <!--ja-->
-**証明** 定義可能部分集合 `x`{.Agda} を覆うには、層化存在量化の中に、項目が `x`{.Agda} であるような添字 `j`{.Agda} が必要である。挙げた各項目が `x`{.Agda} に属するかの判定は、`decisions`{.Agda} により層化存在量化の中に存在し、`map♯`{.Agda} はこの存在量化の下で働く。
+**証明** 定義可能部分集合 `x`{.Agda} を覆うには、層化存在量化の中に、項目が `x`{.Agda} であるような添字 `j`{.Agda} が必要である。挙げた各項目が `x`{.Agda} に属するかの判定は、`decisions`{.Agda} により層化存在量化の中に存在する。必要な小さな複製は所属の小さな複製 `∈-small`{.Agda} であり、`map♯`{.Agda} はこの存在量化の下で働く。
 <!--/-->
 
 ```agda
@@ -943,18 +1167,18 @@ The field `inside`{.Agda} is `part-def`{.Agda} at the mask that `j`{.Agda} reads
 ```
 
 <!--en-->
-Given the decisions `d`{.Agda}, `mask-onto`{.Agda} supplies an index whose mask is `maskOf x d`{.Agda}, and `part-mask`{.Agda} identifies the set spanned by that mask with `x`{.Agda}. Classical reasoning is used only for the decisions, and everything else in this module is constructive.
+Given the decisions `d`{.Agda}, `mask-onto`{.Agda} supplies an index whose mask is `maskOf x d`{.Agda}, and `part-mask`{.Agda} identifies the set spanned by that mask with `x`{.Agda}. Classical reasoning is used only for the decisions, where it is free, and everything else in this module is constructive.
 <!--zh-->
-给定判定 `d`{.Agda}，`mask-onto`{.Agda} 提供一个索引，其掩码是 `maskOf x d`{.Agda}，而 `part-mask`{.Agda} 把该掩码张成的集合与 `x`{.Agda} 等同。经典推理只用于这些判定，本模块的其余部分都是构造性的。
+给定判定 `d`{.Agda}，`mask-onto`{.Agda} 提供一个索引，其掩码是 `maskOf x d`{.Agda}，而 `part-mask`{.Agda} 把该掩码张成的集合与 `x`{.Agda} 等同。经典推理只用于这些判定，而且在那里是免费的，本模块的其余部分都是构造性的。
 <!--ja-->
-判定 `d`{.Agda} が与えられれば、`mask-onto`{.Agda} がマスクが `maskOf x d`{.Agda} となる添字を供給し、`part-mask`{.Agda} がそのマスクの張る集合を `x`{.Agda} と同一視する。古典的推論は判定にだけ使われ、このモジュールの残りは構成的である。
+判定 `d`{.Agda} が与えられれば、`mask-onto`{.Agda} がマスクが `maskOf x d`{.Agda} となる添字を供給し、`part-mask`{.Agda} がそのマスクの張る集合を `x`{.Agda} と同一視する。古典的推論は判定にだけ使われ、そこでは無償であり、このモジュールの残りは構成的である。
 <!--/-->
 
 ```agda
     cover x x∈ = map♯
       (λ d → mask-onto size (maskOf x d) .fst
            , (cong part (mask-onto size (maskOf x d) .snd) ∙ part-mask x d x∈))
-      (decisions size (λ i → (item i ∈ x) .fst))
+      (decisions size (λ i → (item i ∈ x) .fst) (λ i → ∈-small (item i) x))
 ```
 
 </div>
@@ -1182,17 +1406,17 @@ The submodule `Over`{.Agda} adds a list `f`{.Agda} that covers `A`{.Agda}, in th
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`least`{.Agda}) If a property `P`{.Agda} is inhabited in the sense of the sheaf existential, then there is, in the sheaf existential, a least element of `A`{.Agda} for `P`{.Agda}. First `decisions`{.Agda} supplies a decision of `P`{.Agda} at every entry of the list, then `scan`{.Agda} finds the outcome for the whole list, and the local function `decide`{.Agda} turns the outcome into an element. Each step continues under `bind♯`{.Agda}.
+**Construction** (`least`{.Agda}) If a property `P`{.Agda} with small copies `sP`{.Agda} is inhabited in the sense of the sheaf existential, then there is, in the sheaf existential, a least element of `A`{.Agda} for `P`{.Agda}. First `decisions`{.Agda} supplies a decision of `P`{.Agda} at every entry of the list, using the small copies at the entries, then `scan`{.Agda} finds the outcome for the whole list, and the local function `decide`{.Agda} turns the outcome into an element. Each step continues under `bind♯`{.Agda}.
 <!--zh-->
-**构造** (`least`{.Agda}) 若性质 `P`{.Agda} 在层化存在量化的意义下是有居的，则在层化存在量化之中，存在 `A`{.Agda} 中关于 `P`{.Agda} 的最小元。先由 `decisions`{.Agda} 给出清单每个条目处对 `P`{.Agda} 的判定，再由 `scan`{.Agda} 找出整个清单的结果，局部函数 `decide`{.Agda} 把结果变成一个元素。每一步都在 `bind♯`{.Agda} 之下继续。
+**构造** (`least`{.Agda}) 若带有小副本 `sP`{.Agda} 的性质 `P`{.Agda} 在层化存在量化的意义下是有居的，则在层化存在量化之中，存在 `A`{.Agda} 中关于 `P`{.Agda} 的最小元。先由 `decisions`{.Agda} 借各条目处的小副本给出清单每个条目处对 `P`{.Agda} 的判定，再由 `scan`{.Agda} 找出整个清单的结果，局部函数 `decide`{.Agda} 把结果变成一个元素。每一步都在 `bind♯`{.Agda} 之下继续。
 <!--ja-->
-**構成** (`least`{.Agda}) 性質 `P`{.Agda} が層化存在量化の意味で居住されているなら、層化存在量化の中に、`P`{.Agda} についての `A`{.Agda} の最小要素が存在する。まず `decisions`{.Agda} が一覧の各項目での `P`{.Agda} の判定を供給し、次に `scan`{.Agda} が一覧全体の結果を見つけ、局所関数 `decide`{.Agda} がその結果を要素に変える。どの段階も `bind♯`{.Agda} の下で続く。
+**構成** (`least`{.Agda}) 小さな複製 `sP`{.Agda} をもつ性質 `P`{.Agda} が層化存在量化の意味で居住されているなら、層化存在量化の中に、`P`{.Agda} についての `A`{.Agda} の最小要素が存在する。まず `decisions`{.Agda} が各項目での小さな複製を使って一覧の各項目での `P`{.Agda} の判定を供給し、次に `scan`{.Agda} が一覧全体の結果を見つけ、局所関数 `decide`{.Agda} がその結果を要素に変える。どの段階も `bind♯`{.Agda} の下で続く。
 <!--/-->
 
 ```agda
-    least : (P : A → hProp (ℓ-suc ℓ)) → ∥ Σ[ a ∶ A ] ⟨ P a ⟩ ∥♯[ ℓ ]
+    least : (P : A → hProp (ℓ-suc ℓ)) → ((a : A) → hasSize ℓ (P a)) → ∥ Σ[ a ∶ A ] ⟨ P a ⟩ ∥♯[ ℓ ]
           → ∥ Σ[ m ∶ A ] Least P m ∥♯[ ℓ ]
-    least P h = bind♯ (decisions n (λ i → P (f i))) λ dec →
+    least P sP h = bind♯ (decisions n (λ i → P (f i)) (λ i → sP (f i))) λ dec →
       bind♯ (scan P n f dec) λ fd → ∣ decide fd ∣♯
       where
 ```
@@ -1253,11 +1477,11 @@ If the scan found no satisfier among the entries, `nowhere`{.Agda} refutes this 
 ```
 
 <!--en-->
-Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along irrefutable propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is stable, which is the property used next.
+Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along irrefutable propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is a legitimate goal for `rec♯`{.Agda}, which is the property used next: the proof below eliminates sheaf existentials into it. The proof is a counting argument and needs no excluded middle. From a table of decisions of the relation between entries, each entry gets a rank, the number of entries below it; ranks increase strictly along `≺`{.Agda}, and accessibility follows by induction on the rank.
 <!--zh-->
-良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿不可反驳命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，所以它是稳定的，这正是接下来要用的性质。
+良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿不可反驳命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，它可以作为 `rec♯`{.Agda} 的目标，这正是接下来要用的性质：下面的证明把层化存在量化消去到其中。证明是一个计数论证，不需要排中律。由条目之间关系的判定表，每个条目得到一个秩，即在它之下的条目个数；秩沿 `≺`{.Agda} 严格递增，于是可及性由对秩的归纳得出。
 <!--ja-->
-整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は反論不能な命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから安定であり、これが次に使う性質である。
+整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は反論不能な命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから `rec♯`{.Agda} のゴールにでき、これが次に使う性質である。以下の証明は層化存在量化をこの型へ除去する。証明は計数による議論であり、排中律を必要としない。項目間の関係の判定表から各項目にランク、すなわちその下にある項目の個数を与える。ランクは `≺`{.Agda} に沿って真に増加し、到達可能性はランクについての帰納法から従う。
 <!--/-->
 
 ```agda
@@ -1265,45 +1489,143 @@ Well-foundedness is stated with the sheafified accessibility predicate. For the 
 ```
 
 <!--en-->
-**Theorem** (`wellFounded`{.Agda}) The relation `≺`{.Agda} is well-founded in the sheafified sense. The goal `W.Acc♯ a`{.Agda} is null, hence stable, so it suffices to derive a contradiction from the assumption `nh`{.Agda} that `a`{.Agda} is not accessible. Then `a`{.Agda} witnesses that the property of being non-accessible is inhabited, `least`{.Agda} gives a least non-accessible element, and the contradiction comes from that element. We use `absurd♯`{.Agda} once more to reason under the sheaf existential.
+**Definition** (`Table`{.Agda}) A table records, for every pair of entries `k`{.Agda} and `i`{.Agda}, a decision whether `f k ≺ f i`{.Agda}. The definitions of the counting argument are private to the submodule.
 <!--zh-->
-**定理** (`wellFounded`{.Agda}) 关系 `≺`{.Agda} 在层化的意义下是良基的。目标 `W.Acc♯ a`{.Agda} 是零化的，因而是稳定的，所以只需从「`a`{.Agda} 不可及」的假设 `nh`{.Agda} 导出矛盾。此时 `a`{.Agda} 见证了「不可及」这一性质是有居的，`least`{.Agda} 给出一个最小的不可及元素，矛盾就来自这个元素。我们再次用 `absurd♯`{.Agda} 在层化存在量化之下推理。
+**定义** (`Table`{.Agda}) 判定表对每一对条目 `k`{.Agda} 与 `i`{.Agda} 记录 `f k ≺ f i`{.Agda} 是否成立的判定。计数论证中的定义都是该子模块私有的。
 <!--ja-->
-**定理** (`wellFounded`{.Agda}) 関係 `≺`{.Agda} は層化された意味で整礎である。ゴール `W.Acc♯ a`{.Agda} は零化命題であり、したがって安定なので、`a`{.Agda} が到達可能でないという仮定 `nh`{.Agda} から矛盾を導けばよい。このとき `a`{.Agda} は到達不能という性質が居住されていることの証人となり、`least`{.Agda} が到達不能な最小要素を与え、矛盾はその要素から生じる。層化存在量化の下で推論するために、もう一度 `absurd♯`{.Agda} を用いる。
+**定義** (`Table`{.Agda}) 判定表は、項目の各組 `k`{.Agda}、`i`{.Agda} について `f k ≺ f i`{.Agda} かどうかの判定を記録する。計数の議論の定義はこの部分モジュールの中だけで使う。
+<!--/-->
+
+```agda
+    private
+      Table : Type (ℓ-suc ℓ)
+      Table = (k i : Fin n) → Dec′ (f k ≺ f i)
+```
+
+<!--en-->
+**Lemma** (`table`{.Agda}) A table exists in the sheaf existential. Trichotomy compares two entries in the sheaf existential, `triDec`{.Agda} turns the outcome into a decision of `f k ≺ f i`{.Agda}, and `finChoice`{.Agda}, applied twice, collects the decisions for all pairs.
+<!--zh-->
+**引理** (`table`{.Agda}) 判定表在层化存在量化之中存在。三分律在层化存在量化之中比较两个条目，`triDec`{.Agda} 把结果变成 `f k ≺ f i`{.Agda} 的判定，两次应用 `finChoice`{.Agda} 收集所有条目对上的判定。
+<!--ja-->
+**補題** (`table`{.Agda}) 判定表は層化存在量化の中に存在する。三分律が二つの項目を層化存在量化の中で比べ、`triDec`{.Agda} がその結果を `f k ≺ f i`{.Agda} の判定に変え、`finChoice`{.Agda} を二度適用してすべての組の判定を集める。
+<!--/-->
+
+```agda
+      table : ∥ Table ∥♯[ ℓ ]
+      table = finChoice n (λ k → (i : Fin n) → Dec′ (f k ≺ f i))
+        (λ k → finChoice n (λ i → Dec′ (f k ≺ f i)) (λ i → map♯ (triDec _≺_ irr trans (f k) (f i)) (tri (f k) (f i))))
+```
+
+<!--en-->
+**Definition** (`rank`{.Agda}) Given a table `T`{.Agda}, the rank of the entry `i`{.Agda} is the count of its column: the number of entries `k`{.Agda} with `f k ≺ f i`{.Agda}.
+<!--zh-->
+**定义** (`rank`{.Agda}) 给定判定表 `T`{.Agda}，条目 `i`{.Agda} 的秩是它那一列的计数，即满足 `f k ≺ f i`{.Agda} 的条目 `k`{.Agda} 的个数。
+<!--ja-->
+**定義** (`rank`{.Agda}) 判定表 `T`{.Agda} が与えられたとき、項目 `i`{.Agda} のランクはその列の計数、すなわち `f k ≺ f i`{.Agda} となる項目 `k`{.Agda} の個数である。
+<!--/-->
+
+```agda
+      rank : Table → Fin n → ℕ
+      rank T i = count n (λ k → toBool (T k i))
+```
+
+<!--en-->
+**Lemma** (`rank-<`{.Agda}) Ranks increase strictly along the relation: if `f j ≺ f i`{.Agda}, then `rank T j < rank T i`{.Agda}. Every entry below `f j`{.Agda} is below `f i`{.Agda} by transitivity, which `toBool-sound`{.Agda} and `toBool-true`{.Agda} translate between bits and proofs. The entry `j`{.Agda} itself is below `f i`{.Agda} but not below itself, by irreflexivity and `toBool-false`{.Agda}. So `count-<`{.Agda} applies at the position `j`{.Agda}.
+<!--zh-->
+**引理** (`rank-<`{.Agda}) 秩沿关系严格递增：若 `f j ≺ f i`{.Agda}，则 `rank T j < rank T i`{.Agda}。由传递性，`f j`{.Agda} 之下的每个条目都在 `f i`{.Agda} 之下，`toBool-sound`{.Agda} 与 `toBool-true`{.Agda} 在比特与证明之间翻译。条目 `j`{.Agda} 本身在 `f i`{.Agda} 之下，但由非自反性与 `toBool-false`{.Agda}，它不在自身之下。于是 `count-<`{.Agda} 在位置 `j`{.Agda} 处适用。
+<!--ja-->
+**補題** (`rank-<`{.Agda}) ランクは関係に沿って真に増加する。`f j ≺ f i`{.Agda} なら `rank T j < rank T i`{.Agda} である。推移性により `f j`{.Agda} より下の項目はすべて `f i`{.Agda} より下にあり、`toBool-sound`{.Agda} と `toBool-true`{.Agda} がビットと証明の間を翻訳する。項目 `j`{.Agda} 自身は `f i`{.Agda} より下にあるが、非反射性と `toBool-false`{.Agda} により自分自身より下にはない。したがって位置 `j`{.Agda} で `count-<`{.Agda} が使える。
+<!--/-->
+
+```agda
+      rank-< : (T : Table) (j i : Fin n) → f j ≺ f i → rank T j < rank T i
+      rank-< T j i h = count-< n (λ k → toBool (T k j)) (λ k → toBool (T k i))
+        (λ k e → toBool-true (T k i) (trans (f k) (f j) (f i) (toBool-sound (T k j) e) h))
+        j (toBool-false (T j j) (irr (f j))) (toBool-true (T j i) h)
+```
+
+<!--en-->
+**Lemma** (`accBy`{.Agda}) An entry whose rank is below a bound `m`{.Agda} is accessible. The proof is by induction on `m`{.Agda}. No rank is below `0`{.Agda}, by `¬-<-zero`{.Agda}.
+<!--zh-->
+**引理** (`accBy`{.Agda}) 秩低于界 `m`{.Agda} 的条目是可及的。证明对 `m`{.Agda} 归纳。由 `¬-<-zero`{.Agda}，没有秩低于 `0`{.Agda}。
+<!--ja-->
+**補題** (`accBy`{.Agda}) ランクが上界 `m`{.Agda} より小さい項目は到達可能である。証明は `m`{.Agda} についての帰納法による。`¬-<-zero`{.Agda} により、`0`{.Agda} より小さいランクはない。
+<!--/-->
+
+```agda
+      accBy : (T : Table) (m : ℕ) (i : Fin n) → rank T i < m → W.Acc♯ (f i)
+      accBy T zero    i r = ⊥₀-rec (¬-<-zero r)
+```
+
+<!--en-->
+For the bound `suc m`{.Agda}, `W.acc`{.Agda} reduces the accessibility of `f i`{.Agda} to that of every predecessor `b`{.Agda}, in the local function `down`{.Agda}. The goal `W.Acc♯ b`{.Agda} is null, so `rec♯`{.Agda} eliminates the covering `cov b`{.Agda} into it.
+<!--zh-->
+对界 `suc m`{.Agda}，`W.acc`{.Agda} 在局部函数 `down`{.Agda} 中把 `f i`{.Agda} 的可及性归结为每个前驱 `b`{.Agda} 的可及性。目标 `W.Acc♯ b`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把覆盖 `cov b`{.Agda} 消去到其中。
+<!--ja-->
+上界が `suc m`{.Agda} のとき、`W.acc`{.Agda} は局所関数 `down`{.Agda} の中で `f i`{.Agda} の到達可能性を各前者 `b`{.Agda} の到達可能性に帰着させる。ゴール `W.Acc♯ b`{.Agda} は零化命題なので、`rec♯`{.Agda} が被覆 `cov b`{.Agda} をそこへ除去する。
+<!--/-->
+
+```agda
+      accBy T (suc m) i r = W.acc down
+        where
+        down : (b : A) → b ≺ f i → W.Acc♯ b
+        down b hb = rec♯ (W.Acc♯ b , W.isPropAcc♯) (W.nullAcc♯ b) at (cov b)
+          where
+```
+
+<!--en-->
+The covering gives an entry `f j`{.Agda} equal to `b`{.Agda}. Its rank is below that of `i`{.Agda} by `rank-<`{.Agda}, hence below `m`{.Agda} by `<≤-trans`{.Agda} and `pred-≤-pred`{.Agda}, and the induction hypothesis, transported along the equation, gives the accessibility of `b`{.Agda}.
+<!--zh-->
+覆盖给出一个等于 `b`{.Agda} 的条目 `f j`{.Agda}。由 `rank-<`{.Agda}，它的秩低于 `i`{.Agda} 的秩，于是由 `<≤-trans`{.Agda} 与 `pred-≤-pred`{.Agda} 低于 `m`{.Agda}；归纳假设沿等式搬运后给出 `b`{.Agda} 的可及性。
+<!--ja-->
+被覆は `b`{.Agda} に等しい項目 `f j`{.Agda} を与える。そのランクは `rank-<`{.Agda} により `i`{.Agda} のランクより小さく、したがって `<≤-trans`{.Agda} と `pred-≤-pred`{.Agda} により `m`{.Agda} より小さい。帰納法の仮定を等式に沿って運ぶと、`b`{.Agda} の到達可能性が得られる。
+<!--/-->
+
+```agda
+          at : Σ[ j ∶ Fin n ] (f j ≡ b) → W.Acc♯ b
+          at (j , q) = subst W.Acc♯ q
+            (accBy T m j (<≤-trans (rank-< T j i (subst (_≺ f i) (sym q) hb)) (pred-≤-pred r)))
+```
+
+<!--en-->
+**Theorem** (`wellFounded`{.Agda}) The relation `≺`{.Agda} is well-founded in the sheafified sense. The goal `W.Acc♯ a`{.Agda} is null, so `rec♯`{.Agda} eliminates the sheaf existential of a table, and the local function `withTable`{.Agda} proves the accessibility of `a`{.Agda} from a table.
+<!--zh-->
+**定理** (`wellFounded`{.Agda}) 关系 `≺`{.Agda} 在层化的意义下是良基的。目标 `W.Acc♯ a`{.Agda} 是零化的，所以 `rec♯`{.Agda} 消去判定表的层化存在量化，局部函数 `withTable`{.Agda} 由判定表证明 `a`{.Agda} 的可及性。
+<!--ja-->
+**定理** (`wellFounded`{.Agda}) 関係 `≺`{.Agda} は層化された意味で整礎である。ゴール `W.Acc♯ a`{.Agda} は零化命題なので、`rec♯`{.Agda} が判定表の層化存在量化を除去し、局所関数 `withTable`{.Agda} が判定表から `a`{.Agda} の到達可能性を示す。
 <!--/-->
 
 ```agda
     wellFounded : W.WellFounded♯
-    wellFounded a = null→stable (W.Acc♯ a , W.isPropAcc♯) (W.nullAcc♯ a) λ nh →
-      absurd♯ (λ found → found .snd .fst (W.acc (below found))) (least NotAcc ∣ a , nh ∣♯)
+    wellFounded a = rec♯ (W.Acc♯ a , W.isPropAcc♯) (W.nullAcc♯ a) withTable table
 ```
 
 <!--en-->
-**Proof** The property to minimize is `NotAcc`{.Agda}. Its underlying type is a negation, and a negation is a proposition, so `NotAcc`{.Agda} is a legitimate property in the sense of `Least`{.Agda}.
+**Proof** Given a table `T`{.Agda}, the element `a`{.Agda} is covered by some entry, again in the sheaf existential, and `rec♯`{.Agda} eliminates the covering into the null goal.
 <!--zh-->
-**证明** 要取最小的性质是 `NotAcc`{.Agda}。它的底层类型是一个否定，而否定是命题，所以 `NotAcc`{.Agda} 是 `Least`{.Agda} 意义下的合法性质。
+**证明** 给定判定表 `T`{.Agda}，元素 `a`{.Agda} 被某个条目覆盖，这同样在层化存在量化之中，`rec♯`{.Agda} 把这个覆盖消去到零化的目标中。
 <!--ja-->
-**証明** 最小化する性質は `NotAcc`{.Agda} である。その基礎型は否定であり、否定は命題なので、`NotAcc`{.Agda} は `Least`{.Agda} の意味での正当な性質である。
+**証明** 判定表 `T`{.Agda} が与えられたとき、要素 `a`{.Agda} はある項目に覆われる。これもまた層化存在量化の中であり、`rec♯`{.Agda} がこの被覆を零化命題であるゴールへ除去する。
 <!--/-->
 
 ```agda
       where
-      NotAcc : A → hProp (ℓ-suc ℓ)
-      NotAcc b = (W.Acc♯ b → ⊥₀) , isProp→ isProp⊥
+      withTable : Table → W.Acc♯ a
+      withTable T = rec♯ (W.Acc♯ a , W.isPropAcc♯) (W.nullAcc♯ a) at (cov a)
 ```
 
 <!--en-->
-Let `found`{.Agda} be a least non-accessible element `m`{.Agda}. Every predecessor `b`{.Agda} of `m`{.Agda} is accessible. Indeed, `W.Acc♯ b`{.Agda} is null and thus stable, so it suffices to refute its negation `nb`{.Agda}, and the minimality of `m`{.Agda} does exactly that. Hence `W.acc`{.Agda} makes `m`{.Agda} accessible, contradicting that `m`{.Agda} is not accessible. No infinite descending sequence is constructed, and the argument is this contradiction.
+If `a`{.Agda} is the entry `f i`{.Agda}, then `accBy`{.Agda} with the bound `suc (rank T i)`{.Agda}, which exceeds the rank by `≤-refl`{.Agda}, gives the accessibility of `f i`{.Agda}, transported along the equation to `a`{.Agda}. No infinite descending sequence is constructed, and no least non-accessible element is needed: the ranks give a direct induction.
 <!--zh-->
-设 `found`{.Agda} 是一个最小的不可及元素 `m`{.Agda}。`m`{.Agda} 的每个前驱 `b`{.Agda} 都是可及的。事实上，`W.Acc♯ b`{.Agda} 是零化的，因而是稳定的，所以只需反驳它的否定 `nb`{.Agda}，而 `m`{.Agda} 的最小性恰好做到了这一点。于是 `W.acc`{.Agda} 使 `m`{.Agda} 可及，这与 `m`{.Agda} 不可及相矛盾。这里并没有构造任何无穷下降序列，论证就是这个矛盾。
+若 `a`{.Agda} 就是条目 `f i`{.Agda}，则以 `suc (rank T i)`{.Agda} 为界的 `accBy`{.Agda} 给出 `f i`{.Agda} 的可及性 (由 `≤-refl`{.Agda}，这个界大于秩)，再沿等式搬运到 `a`{.Agda}。这里既没有构造任何无穷下降序列，也不需要最小的不可及元素：秩直接给出归纳。
 <!--ja-->
-`found`{.Agda} を到達不能な最小要素 `m`{.Agda} とする。`m`{.Agda} の前者 `b`{.Agda} はすべて到達可能である。実際、`W.Acc♯ b`{.Agda} は零化命題であり安定なので、その否定 `nb`{.Agda} を反駁すればよく、`m`{.Agda} の最小性がちょうどそれを行う。したがって `W.acc`{.Agda} が `m`{.Agda} を到達可能にし、`m`{.Agda} が到達不能であることに矛盾する。無限下降列は構成されておらず、議論はこの矛盾そのものである。
+`a`{.Agda} が項目 `f i`{.Agda} であるとき、上界を `suc (rank T i)`{.Agda} とした `accBy`{.Agda} が `f i`{.Agda} の到達可能性を与え (`≤-refl`{.Agda} によりこの上界はランクより大きい)、それを等式に沿って `a`{.Agda} へ運ぶ。無限下降列は構成されず、到達不能な最小要素も必要ない。ランクが直接の帰納法を与える。
 <!--/-->
 
 ```agda
-      below : (found : Σ[ m ∶ A ] Least NotAcc m) (b : A) → b ≺ found .fst → W.Acc♯ b
-      below found b hb = null→stable (W.Acc♯ b , W.isPropAcc♯) (W.nullAcc♯ b)
-        (λ nb → found .snd .snd b nb hb)
+        where
+        at : Σ[ i ∶ Fin n ] (f i ≡ a) → W.Acc♯ a
+        at (i , q) = subst W.Acc♯ q (accBy T (suc (rank T i)) i ≤-refl)
 ```
 
 </div>
@@ -1409,11 +1731,11 @@ Tri♯ R x y = ∥ Tri ⟨ R x y ⟩ (x ≡ y) ⟨ R y x ⟩ ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
-Transitivity and trichotomy of `precedes R A`{.Agda} do need assumptions on the base order `R`{.Agda}, and they need different ones. The submodule `Difference`{.Agda} takes three. The hypotheses `baseTri`{.Agda} and `baseTrans`{.Agda} say that `R`{.Agda} is trichotomous and transitive on the members of `A`{.Agda}. The hypothesis `baseLeast`{.Agda} is the least-element principle: from a property of members of `A`{.Agda} that is inhabited in the sheaf existential, it returns, in the sheaf existential, a member satisfying it with no smaller member of `A`{.Agda} satisfying it. In the tower these hypotheses are supplied by the stage below.
+Transitivity and trichotomy of `precedes R A`{.Agda} do need assumptions on the base order `R`{.Agda}, and they need different ones. The submodule `Difference`{.Agda} takes three. The hypotheses `baseTri`{.Agda} and `baseTrans`{.Agda} say that `R`{.Agda} is trichotomous and transitive on the members of `A`{.Agda}. The hypothesis `baseLeast`{.Agda} is the least-element principle: from a property of members of `A`{.Agda} that has small copies and is inhabited in the sheaf existential, it returns, in the sheaf existential, a member satisfying it with no smaller member of `A`{.Agda} satisfying it. In the tower these hypotheses are supplied by the stage below.
 <!--zh-->
-`precedes R A`{.Agda} 的传递性与三分律确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一[层]{.term-ref #stage}提供。
+`precedes R A`{.Agda} 的传递性与三分律确实需要对基序 `R`{.Agda} 作假设，而且二者需要的假设不同。子模块 `Difference`{.Agda} 取三条假设。假设 `baseTri`{.Agda} 与 `baseTrans`{.Agda} 说 `R`{.Agda} 在 `A`{.Agda} 的成员上是三歧、传递的。假设 `baseLeast`{.Agda} 是最小元原理：对于 `A`{.Agda} 的成员上一个有小副本且在层化存在量化中有居的性质，它在层化存在量化之中返回一个满足该性质的成员，使得 `A`{.Agda} 中没有更小的成员满足它。在塔中，这些假设由下一[层]{.term-ref #stage}提供。
 <!--ja-->
-`precedes R A`{.Agda} の推移性と三分律には、基底の順序 `R`{.Agda} についての仮定が実際に必要であり、必要な仮定は二つで異なる。部分モジュール `Difference`{.Agda} は三つの仮定を取る。仮定 `baseTri`{.Agda} と `baseTrans`{.Agda} は、`R`{.Agda} が `A`{.Agda} の要素上で三分的かつ推移的であることを述べる。仮定 `baseLeast`{.Agda} は最小要素の原理である。層化存在量化の中で居住されている `A`{.Agda} の要素の性質に対し、層化存在量化の中で、それを満たし、それを満たすより小さい `A`{.Agda} の要素が存在しない要素を返す。塔では、これらの仮定は一つ下の段階が供給する。
+`precedes R A`{.Agda} の推移性と三分律には、基底の順序 `R`{.Agda} についての仮定が実際に必要であり、必要な仮定は二つで異なる。部分モジュール `Difference`{.Agda} は三つの仮定を取る。仮定 `baseTri`{.Agda} と `baseTrans`{.Agda} は、`R`{.Agda} が `A`{.Agda} の要素上で三分的かつ推移的であることを述べる。仮定 `baseLeast`{.Agda} は最小要素の原理である。小さな複製をもち、層化存在量化の中で居住されている `A`{.Agda} の要素の性質に対し、層化存在量化の中で、それを満たし、それを満たすより小さい `A`{.Agda} の要素が存在しない要素を返す。塔では、これらの仮定は一つ下の段階が供給する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1422,7 +1744,8 @@ Transitivity and trichotomy of `precedes R A`{.Agda} do need assumptions on the 
 module Difference (R : S → S → hProp (ℓ-suc ℓ)) (A : S)
   (baseTri : (a b : S) → a ∈ᵗ A → b ∈ᵗ A → ⟨ Tri♯ R a b ⟩)
   (baseTrans : (a b c : S) → ⟨ R a b ⟩ → ⟨ R b c ⟩ → ⟨ R a c ⟩)
-  (baseLeast : (P : S → hProp (ℓ-suc ℓ)) → ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × ⟨ P a ⟩) ∥♯[ ℓ ]
+  (baseLeast : (P : S → hProp (ℓ-suc ℓ)) → ((a : S) → hasSize ℓ (P a))
+             → ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × ⟨ P a ⟩) ∥♯[ ℓ ]
              → ∥ Σ[ m ∶ S ] ((m ∈ᵗ A) × ⟨ P m ⟩ × ((b : S) → b ∈ᵗ A → ⟨ P b ⟩ → ⟨ R b m ⟩ → ⊥₀)) ∥♯[ ℓ ])
   where
 ```
@@ -1521,57 +1844,97 @@ The agreement of `x`{.Agda} and `z`{.Agda} below `q`{.Agda} is composed in the m
 ```
 
 <!--en-->
-**Lemma** (`precedes-tri`{.Agda}) Two sets `x`{.Agda} and `y`{.Agda} whose members all lie in `A`{.Agda} are comparable, in the sheaf existential. The proof asks whether some member of `A`{.Agda} is apart, which means that it belongs to exactly one of the two sets. The question is decided by cases, with `byCases`{.Agda}, and the goal `Tri♯ (precedes R A) x y`{.Agda} is null.
+**Lemma** (`precedes-tri`{.Agda}) Two sets `x`{.Agda} and `y`{.Agda} whose members all lie in `A`{.Agda} are comparable, in the sheaf existential. The proof asks whether some member of `A`{.Agda} is apart, which means that it belongs to exactly one of the two sets. The question has a small copy, `someSmall`{.Agda}, so it is decided by cases with `byCasesˢ`{.Agda}, and the goal `Tri♯ (precedes R A) x y`{.Agda} is null.
 <!--zh-->
-**引理** (`precedes-tri`{.Agda}) 成员全都在 `A`{.Agda} 中的两个集合 `x`{.Agda} 与 `y`{.Agda}，在层化存在量化之中是可比较的。证明询问 `A`{.Agda} 中是否有某个成员是分离的，即恰好属于两个集合之一。这个问题用 `byCases`{.Agda} 分情形判定，目标 `Tri♯ (precedes R A) x y`{.Agda} 是零化的。
+**引理** (`precedes-tri`{.Agda}) 成员全都在 `A`{.Agda} 中的两个集合 `x`{.Agda} 与 `y`{.Agda}，在层化存在量化之中是可比较的。证明询问 `A`{.Agda} 中是否有某个成员是分离的，即恰好属于两个集合之一。这个问题有小副本 `someSmall`{.Agda}，所以用 `byCasesˢ`{.Agda} 分情形判定，目标 `Tri♯ (precedes R A) x y`{.Agda} 是零化的。
 <!--ja-->
-**補題** (`precedes-tri`{.Agda}) 要素がすべて `A`{.Agda} にある二つの集合 `x`{.Agda} と `y`{.Agda} は、層化存在量化の中で比較可能である。証明は、`A`{.Agda} の要素のうち二つの集合のちょうど一方にだけ属するもの、すなわち分離するものがあるかを問う。この問いは `byCases`{.Agda} による場合分けで決まり、ゴール `Tri♯ (precedes R A) x y`{.Agda} は零化命題である。
+**補題** (`precedes-tri`{.Agda}) 要素がすべて `A`{.Agda} にある二つの集合 `x`{.Agda} と `y`{.Agda} は、層化存在量化の中で比較可能である。証明は、`A`{.Agda} の要素のうち二つの集合のちょうど一方にだけ属するもの、すなわち分離するものがあるかを問う。この問いは小さな複製 `someSmall`{.Agda} をもつので `byCasesˢ`{.Agda} による場合分けで決まり、ゴール `Tri♯ (precedes R A) x y`{.Agda} は零化命題である。
 <!--/-->
 
 ```agda
   precedes-tri : (x y : S) → ((w : S) → w ∈ᵗ x → w ∈ᵗ A) → ((w : S) → w ∈ᵗ y → w ∈ᵗ A)
                → ⟨ Tri♯ (precedes R A) x y ⟩
-  precedes-tri x y x⊆ y⊆ = byCases Some (Tri♯ (precedes R A) x y) (null∥∥♯ _) present absent
+  precedes-tri x y x⊆ y⊆ = byCasesˢ Some someSmall (Tri♯ (precedes R A) x y) (null∥∥♯ _) present absent
     where
 ```
 
 <!--en-->
-**Construction** (`Apart`{.Agda} `Some`{.Agda})
-
-- `Apart`{.Agda} says that a point `w`{.Agda} belongs to exactly one of `x`{.Agda} and `y`{.Agda}, as a sheaf existential of the two alternatives.
-- `Some`{.Agda} says that some member of `A`{.Agda} is apart, again as a sheaf existential.
-
-Both are propositions at level `ℓ-suc ℓ`{.Agda}, which is what allows `byCases`{.Agda} to decide `Some`{.Agda}.
+**Definition** (`Apart`{.Agda}) A point `w`{.Agda} is apart when it belongs to exactly one of `x`{.Agda} and `y`{.Agda}. This is stated as a sheaf existential of the two alternatives, a proposition at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-**构造** (`Apart`{.Agda} `Some`{.Agda})
-
-- `Apart`{.Agda} 说点 `w`{.Agda} 恰好属于 `x`{.Agda} 与 `y`{.Agda} 之一，它是这两种可能的层化存在量化。
-- `Some`{.Agda} 说 `A`{.Agda} 中有某个成员是分离的，同样是层化存在量化。
-
-二者都是等级 `ℓ-suc ℓ`{.Agda} 上的命题，这使 `byCases`{.Agda} 可以判定 `Some`{.Agda}。
+**定义** (`Apart`{.Agda}) 点 `w`{.Agda} 恰好属于 `x`{.Agda} 与 `y`{.Agda} 之一时，称它是分离的。这表述为两种可能的层化存在量化，是等级 `ℓ-suc ℓ`{.Agda} 上的命题。
 <!--ja-->
-**構成** (`Apart`{.Agda} `Some`{.Agda})
-
-- `Apart`{.Agda} は、点 `w`{.Agda} が `x`{.Agda} と `y`{.Agda} のちょうど一方に属することを、二つの場合の層化存在量化として述べる。
-- `Some`{.Agda} は、`A`{.Agda} のある要素が分離することを、これも層化存在量化として述べる。
-
-どちらもレベル `ℓ-suc ℓ`{.Agda} の命題であり、そのため `byCases`{.Agda} が `Some`{.Agda} を判定できる。
+**定義** (`Apart`{.Agda}) 点 `w`{.Agda} が `x`{.Agda} と `y`{.Agda} のちょうど一方に属するとき、それは分離するという。これは二つの場合の層化存在量化として述べられ、レベル `ℓ-suc ℓ`{.Agda} の命題である。
 <!--/-->
 
 ```agda
     Apart : S → hProp (ℓ-suc ℓ)
     Apart w = ∥ ((w ∈ᵗ x) × (w ∈ᵗ y → ⊥₀)) ⊎ ((w ∈ᵗ x → ⊥₀) × (w ∈ᵗ y)) ∥♯ₚ[ ℓ ]
+```
 
+<!--en-->
+**Lemma** (`apartSmall`{.Agda}) Being apart has a small copy. Membership in `x`{.Agda} and in `y`{.Agda} is decided, in the sheaf existential, by `excluded-middleˢ`{.Agda} with the small copies `∈-small`{.Agda}. The local function `decide`{.Agda} turns the two decisions into a decision of `Apart w`{.Agda}: the point is apart exactly when the two decisions differ. Since `Apart w`{.Agda} is null, `decided-small`{.Agda} produces the copy.
+<!--zh-->
+**引理** (`apartSmall`{.Agda}) 分离性有小副本。借小副本 `∈-small`{.Agda}，`excluded-middleˢ`{.Agda} 在层化存在量化之中判定属于 `x`{.Agda} 与属于 `y`{.Agda}。局部函数 `decide`{.Agda} 把这两个判定变成 `Apart w`{.Agda} 的判定：两个判定不同时，该点恰是分离的。由于 `Apart w`{.Agda} 是零化的，`decided-small`{.Agda} 给出副本。
+<!--ja-->
+**補題** (`apartSmall`{.Agda}) 分離することは小さな複製をもつ。`x`{.Agda} への所属と `y`{.Agda} への所属は、小さな複製 `∈-small`{.Agda} を用いた `excluded-middleˢ`{.Agda} によって層化存在量化の中で判定される。局所関数 `decide`{.Agda} は二つの判定を `Apart w`{.Agda} の判定に変える。点が分離するのはちょうど二つの判定が異なるときである。`Apart w`{.Agda} は零化命題なので、`decided-small`{.Agda} が複製を与える。
+<!--/-->
+
+```agda
+    apartSmall : (w : S) → hasSize ℓ (Apart w)
+    apartSmall w = decided-small (Apart w) (null∥∥♯ _)
+      (bind♯ (excluded-middleˢ ((w ∈ x) .fst) (∈-small w x)) λ dx →
+        map♯ (decide dx) (excluded-middleˢ ((w ∈ y) .fst) (∈-small w y)))
+      where
+```
+
+<!--en-->
+The local function `decide`{.Agda} goes through the four combinations of the two decisions. If `w`{.Agda} belongs to both sets or to neither, both alternatives of `Apart w`{.Agda} are refuted under `absurd♯`{.Agda}. If it belongs to exactly one, the corresponding alternative holds.
+<!--zh-->
+局部函数 `decide`{.Agda} 逐一处理两个判定的四种组合。若 `w`{.Agda} 同时属于两个集合或都不属于，则在 `absurd♯`{.Agda} 之下 `Apart w`{.Agda} 的两种可能都被反驳。若它恰好属于其中一个，则相应的可能成立。
+<!--ja-->
+局所関数 `decide`{.Agda} は二つの判定の四つの組み合わせを順に扱う。`w`{.Agda} が両方の集合に属するか、どちらにも属さないなら、`absurd♯`{.Agda} の下で `Apart w`{.Agda} の二つの場合がともに反駁される。ちょうど一方に属するなら、対応する場合が成り立つ。
+<!--/-->
+
+```agda
+      decide : Dec′ (w ∈ᵗ x) → Dec′ (w ∈ᵗ y) → Dec′ ⟨ Apart w ⟩
+      decide (inl wx) (inl wy) = inr (absurd♯ (⊎-rec (λ u → u .snd wy) (λ u → u .fst wx)))
+      decide (inl wx) (inr ny) = inl ∣ inl (wx , ny) ∣♯
+      decide (inr nx) (inl wy) = inl ∣ inr (nx , wy) ∣♯
+      decide (inr nx) (inr ny) = inr (absurd♯ (⊎-rec (λ u → nx (u .fst)) (λ u → ny (u .snd))))
+```
+
+<!--en-->
+**Definition** (`Some`{.Agda}) The question of the proof says that some member of `A`{.Agda} is apart, again as a sheaf existential.
+<!--zh-->
+**定义** (`Some`{.Agda}) 证明所问的问题说 `A`{.Agda} 中有某个成员是分离的，同样表述为层化存在量化。
+<!--ja-->
+**定義** (`Some`{.Agda}) 証明が問う問いは、`A`{.Agda} のある要素が分離することを、これも層化存在量化として述べる。
+<!--/-->
+
+```agda
     Some : hProp (ℓ-suc ℓ)
     Some = ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × ⟨ Apart a ⟩) ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
-**Lemma** (`agree`{.Agda}) If no disagreement occurs at `w`{.Agda}, then `w`{.Agda} belongs to `x`{.Agda} exactly when it belongs to `y`{.Agda}. The step from a refutation of `Apart w`{.Agda} to a membership statement is double-negation elimination. It is available because a membership is a null proposition, hence stable.
+**Lemma** (`someSmall`{.Agda}) The question has a small copy, by `∃∈-small`{.Agda}: it is a sheaf existential bounded by the members of `A`{.Agda}, and the bounded property has the small copies `apartSmall`{.Agda}.
 <!--zh-->
-**引理** (`agree`{.Agda}) 若在 `w`{.Agda} 处没有分歧，则 `w`{.Agda} 属于 `x`{.Agda} 当且仅当属于 `y`{.Agda}。从 `Apart w`{.Agda} 的反驳到一个成员关系陈述，这一步是双重否定消去。它之所以可用，是因为成员关系是零化命题，因而是稳定的。
+**引理** (`someSmall`{.Agda}) 由 `∃∈-small`{.Agda}，这个问题有小副本：它是以 `A`{.Agda} 的成员为界的层化存在量化，而受界的性质有小副本 `apartSmall`{.Agda}。
 <!--ja-->
-**補題** (`agree`{.Agda}) `w`{.Agda} で相違が起こらないなら、`w`{.Agda} が `x`{.Agda} に属することと `y`{.Agda} に属することは同値である。`Apart w`{.Agda} の反駁から所属の主張へ進む歩みは二重否定除去である。所属は零化命題であり、したがって安定なので、これが使える。
+**補題** (`someSmall`{.Agda}) この問いは `∃∈-small`{.Agda} により小さな複製をもつ。これは `A`{.Agda} の要素で有界な層化存在量化であり、有界にされる性質は小さな複製 `apartSmall`{.Agda} をもつからである。
+<!--/-->
+
+```agda
+    someSmall : hasSize ℓ Some
+    someSmall = ∃∈-small A Apart apartSmall
+```
+
+<!--en-->
+**Lemma** (`agree`{.Agda}) If no disagreement occurs at `w`{.Agda}, then `w`{.Agda} belongs to `x`{.Agda} exactly when it belongs to `y`{.Agda}. The step from a refutation of `Apart w`{.Agda} to a membership statement is double-negation elimination. It is available because a membership is a null proposition with a small copy, hence stable.
+<!--zh-->
+**引理** (`agree`{.Agda}) 若在 `w`{.Agda} 处没有分歧，则 `w`{.Agda} 属于 `x`{.Agda} 当且仅当属于 `y`{.Agda}。从 `Apart w`{.Agda} 的反驳到一个成员关系陈述，这一步是双重否定消去。它之所以可用，是因为成员关系是有小副本的零化命题，因而是稳定的。
+<!--ja-->
+**補題** (`agree`{.Agda}) `w`{.Agda} で相違が起こらないなら、`w`{.Agda} が `x`{.Agda} に属することと `y`{.Agda} に属することは同値である。`Apart w`{.Agda} の反駁から所属の主張へ進む歩みは二重否定除去である。所属は小さな複製をもつ零化命題であり、したがって安定なので、これが使える。
 <!--/-->
 
 ```agda
@@ -1581,18 +1944,18 @@ Both are propositions at level `ℓ-suc ℓ`{.Agda}, which is what allows `byCas
 ```
 
 <!--en-->
-**Proof** For the forward direction, suppose that `w`{.Agda} belongs to `x`{.Agda}. By `null→stable`{.Agda} it suffices to refute that `w`{.Agda} does not belong to `y`{.Agda}; but then `w`{.Agda} would be apart, through the left alternative, against the hypothesis `na`{.Agda}. The backward direction is the mirror image, using the right alternative.
+**Proof** For the forward direction, suppose that `w`{.Agda} belongs to `x`{.Agda}. By `null→stableˢ`{.Agda}, with the small copy `∈-small w y`{.Agda}, it suffices to refute that `w`{.Agda} does not belong to `y`{.Agda}; but then `w`{.Agda} would be apart, through the left alternative, against the hypothesis `na`{.Agda}. The backward direction is the mirror image, using the right alternative.
 <!--zh-->
-**证明** 对正向，设 `w`{.Agda} 属于 `x`{.Agda}。由 `null→stable`{.Agda}，只需反驳「`w`{.Agda} 不属于 `y`{.Agda}」；但那样 `w`{.Agda} 就经左边的可能性成为分离的，与假设 `na`{.Agda} 相违。反向是镜像，用右边的可能性。
+**证明** 对正向，设 `w`{.Agda} 属于 `x`{.Agda}。借小副本 `∈-small w y`{.Agda}，由 `null→stableˢ`{.Agda}，只需反驳「`w`{.Agda} 不属于 `y`{.Agda}」；但那样 `w`{.Agda} 就经左边的可能性成为分离的，与假设 `na`{.Agda} 相违。反向是镜像，用右边的可能性。
 <!--ja-->
-**証明** 順方向では、`w`{.Agda} が `x`{.Agda} に属するとする。`null→stable`{.Agda} により、`w`{.Agda} が `y`{.Agda} に属さないことを反駁すれば足りる。しかしそうなれば `w`{.Agda} は左の場合によって分離することになり、仮定 `na`{.Agda} に反する。逆方向は鏡像であり、右の場合を使う。
+**証明** 順方向では、`w`{.Agda} が `x`{.Agda} に属するとする。小さな複製 `∈-small w y`{.Agda} を用いた `null→stableˢ`{.Agda} により、`w`{.Agda} が `y`{.Agda} に属さないことを反駁すれば足りる。しかしそうなれば `w`{.Agda} は左の場合によって分離することになり、仮定 `na`{.Agda} に反する。逆方向は鏡像であり、右の場合を使う。
 <!--/-->
 
 ```agda
       fwd : w ∈ᵗ x → w ∈ᵗ y
-      fwd wx = null→stable ((w ∈ y) .fst) ((w ∈ y) .snd) λ nh → na ∣ inl (wx , nh) ∣♯
+      fwd wx = null→stableˢ ((w ∈ y) .fst) (∈-small w y) ((w ∈ y) .snd) λ nh → na ∣ inl (wx , nh) ∣♯
       bwd : w ∈ᵗ y → w ∈ᵗ x
-      bwd wy = null→stable ((w ∈ x) .fst) ((w ∈ x) .snd) λ nh → na ∣ inr (nh , wy) ∣♯
+      bwd wy = null→stableˢ ((w ∈ x) .fst) (∈-small w x) ((w ∈ x) .snd) λ nh → na ∣ inr (nh , wy) ∣♯
 ```
 
 <!--en-->
@@ -1637,11 +2000,11 @@ An apart point lies in `A`{.Agda}, provided both sets stay inside `A`{.Agda}. Th
 ```
 
 <!--en-->
-Now suppose that `Some`{.Agda} holds. The least-element principle `baseLeast`{.Agda}, applied to `Apart`{.Agda}, returns a point `m`{.Agda} of `A`{.Agda} that is apart, with nothing apart below it. Whether `m`{.Agda} belongs to `x`{.Agda} is decided by `byCases`{.Agda} once more. If it does, the point `m`{.Agda} witnesses that `y`{.Agda} precedes `x`{.Agda}, the `gt` outcome, and if it does not, it witnesses that `x`{.Agda} precedes `y`{.Agda}, the `lt` outcome.
+Now suppose that `Some`{.Agda} holds. The least-element principle `baseLeast`{.Agda}, applied to `Apart`{.Agda} and its small copies `apartSmall`{.Agda}, returns a point `m`{.Agda} of `A`{.Agda} that is apart, with nothing apart below it. Whether `m`{.Agda} belongs to `x`{.Agda} is decided by `byCasesˢ`{.Agda} once more, with the small copy of membership. If it does, the point `m`{.Agda} witnesses that `y`{.Agda} precedes `x`{.Agda}, the `gt` outcome, and if it does not, it witnesses that `x`{.Agda} precedes `y`{.Agda}, the `lt` outcome.
 <!--zh-->
-现在设 `Some`{.Agda} 成立。把最小元原理 `baseLeast`{.Agda} 用于 `Apart`{.Agda}，返回 `A`{.Agda} 中一个分离的点 `m`{.Agda}，它之下没有分离的点。`m`{.Agda} 是否属于 `x`{.Agda}，再次由 `byCases`{.Agda} 判定。若属于，则点 `m`{.Agda} 见证 `y`{.Agda} 先于 `x`{.Agda}，即 `gt` 结果；若不属于，则它见证 `x`{.Agda} 先于 `y`{.Agda}，即 `lt` 结果。
+现在设 `Some`{.Agda} 成立。把最小元原理 `baseLeast`{.Agda} 用于 `Apart`{.Agda} 及其小副本 `apartSmall`{.Agda}，返回 `A`{.Agda} 中一个分离的点 `m`{.Agda}，它之下没有分离的点。`m`{.Agda} 是否属于 `x`{.Agda}，借成员关系的小副本再次由 `byCasesˢ`{.Agda} 判定。若属于，则点 `m`{.Agda} 见证 `y`{.Agda} 先于 `x`{.Agda}，即 `gt` 结果；若不属于，则它见证 `x`{.Agda} 先于 `y`{.Agda}，即 `lt` 结果。
 <!--ja-->
-次に `Some`{.Agda} が成り立つとする。最小要素の原理 `baseLeast`{.Agda} を `Apart`{.Agda} に適用すると、分離する `A`{.Agda} の点 `m`{.Agda} で、その下に分離する点がないものが得られる。`m`{.Agda} が `x`{.Agda} に属するかは、もう一度 `byCases`{.Agda} で決める。属するなら点 `m`{.Agda} は `y`{.Agda} が `x`{.Agda} に先行することの証人であり、これが `gt` の結果である。属さないなら `x`{.Agda} が `y`{.Agda} に先行することの証人であり、`lt` の結果である。
+次に `Some`{.Agda} が成り立つとする。最小要素の原理 `baseLeast`{.Agda} を `Apart`{.Agda} とその小さな複製 `apartSmall`{.Agda} に適用すると、分離する `A`{.Agda} の点 `m`{.Agda} で、その下に分離する点がないものが得られる。`m`{.Agda} が `x`{.Agda} に属するかは、所属の小さな複製を用いて、もう一度 `byCasesˢ`{.Agda} で決める。属するなら点 `m`{.Agda} は `y`{.Agda} が `x`{.Agda} に先行することの証人であり、これが `gt` の結果である。属さないなら `x`{.Agda} が `y`{.Agda} に先行することの証人であり、`lt` の結果である。
 <!--/-->
 
 ```agda
@@ -1657,8 +2020,8 @@ The two outcomes are built in the same way, and the clause below shows the case 
 <!--/-->
 
 ```agda
-    present hs = bind♯ (baseLeast Apart hs) λ found →
-      byCases ((found .fst ∈ x) .fst) (Tri♯ (precedes R A) x y) (null∥∥♯ _)
+    present hs = bind♯ (baseLeast Apart apartSmall hs) λ found →
+      byCasesˢ ((found .fst ∈ x) .fst) (∈-small (found .fst) x) (Tri♯ (precedes R A) x y) (null∥∥♯ _)
         (λ mx → ∣ gt ∣ found .fst , (found .snd .fst , (mx , (m∉y found mx , agYX found))) ∣♯ ∣♯)
         (λ nmx → ∣ lt ∣ found .fst , (found .snd .fst , (my found nmx , (nmx , agXY found))) ∣♯ ∣♯)
       where
@@ -1984,31 +2347,32 @@ For the points of the stage we now have a trichotomous relation, irreflexivity a
 ```
 
 <!--en-->
-**Lemma** (`leastMem`{.Agda}) The least-element principle in the form the next stage needs, stated about sets. If a property `P`{.Agda} of sets is inhabited by a member of the stage, in the sheaf existential, then in the sheaf existential there is a member `m`{.Agda} of the stage that satisfies it, with no member of the stage below `m`{.Agda} for `before n`{.Agda} satisfying it.
+**Lemma** (`leastMem`{.Agda}) The least-element principle in the form the next stage needs, stated about sets. If a property `P`{.Agda} of sets with small copies `sP`{.Agda} is inhabited by a member of the stage, in the sheaf existential, then in the sheaf existential there is a member `m`{.Agda} of the stage that satisfies it, with no member of the stage below `m`{.Agda} for `before n`{.Agda} satisfying it.
 <!--zh-->
-**引理** (`leastMem`{.Agda}) 下一[层]{.term-ref #stage}所需形式的最小元原理，对集合陈述。若集合的性质 `P`{.Agda} 在层化存在量化之中被该[层]{.term-ref #stage}的某个成员居住，则在层化存在量化之中存在该[层]{.term-ref #stage}的一个成员 `m`{.Agda}，它满足 `P`{.Agda}，且该[层]{.term-ref #stage}中按 `before n`{.Agda} 在 `m`{.Agda} 之下的成员都不满足 `P`{.Agda}。
+**引理** (`leastMem`{.Agda}) 下一[层]{.term-ref #stage}所需形式的最小元原理，对集合陈述。若集合的带有小副本 `sP`{.Agda} 的性质 `P`{.Agda} 在层化存在量化之中被该[层]{.term-ref #stage}的某个成员居住，则在层化存在量化之中存在该[层]{.term-ref #stage}的一个成员 `m`{.Agda}，它满足 `P`{.Agda}，且该[层]{.term-ref #stage}中按 `before n`{.Agda} 在 `m`{.Agda} 之下的成员都不满足 `P`{.Agda}。
 <!--ja-->
-**補題** (`leastMem`{.Agda}) 次の段階が必要とする形での最小要素の原理で、集合について述べる。集合の性質 `P`{.Agda} が、層化存在量化の中で段階の要素によって居住されているなら、層化存在量化の中に、`P`{.Agda} を満たす段階の要素 `m`{.Agda} で、`before n`{.Agda} に関して `m`{.Agda} より下にある段階の要素が `P`{.Agda} を満たさないものが存在する。
+**補題** (`leastMem`{.Agda}) 次の段階が必要とする形での最小要素の原理で、集合について述べる。小さな複製 `sP`{.Agda} をもつ集合の性質 `P`{.Agda} が、層化存在量化の中で段階の要素によって居住されているなら、層化存在量化の中に、`P`{.Agda} を満たす段階の要素 `m`{.Agda} で、`before n`{.Agda} に関して `m`{.Agda} より下にある段階の要素が `P`{.Agda} を満たさないものが存在する。
 <!--/-->
 
 ```agda
-  leastMem : (P : S → hProp (ℓ-suc ℓ)) → ∥ Σ[ a ∶ S ] ((a ∈ᵗ finiteStage n) × ⟨ P a ⟩) ∥♯[ ℓ ]
+  leastMem : (P : S → hProp (ℓ-suc ℓ)) → ((a : S) → hasSize ℓ (P a))
+           → ∥ Σ[ a ∶ S ] ((a ∈ᵗ finiteStage n) × ⟨ P a ⟩) ∥♯[ ℓ ]
            → ∥ Σ[ m ∶ S ] ((m ∈ᵗ finiteStage n) × ⟨ P m ⟩
                × ((b : S) → b ∈ᵗ finiteStage n → ⟨ P b ⟩ → ⟨ before n b m ⟩ → ⊥₀)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-**Proof** Apply `least`{.Agda} to the property of points that `P`{.Agda} defines on their underlying sets, with the witness repackaged from a triple into a point and a proof. The output is a point `m`{.Agda} together with its leastness. The set-level statement is reassembled from the point and the certificate, and the leastness clause applies the certificate to the point `(b , b∈)`{.Agda}.
+**Proof** Apply `least`{.Agda} to the property of points that `P`{.Agda} defines on their underlying sets, with the small copies read at the underlying sets and the witness repackaged from a triple into a point and a proof. The output is a point `m`{.Agda} together with its leastness. The set-level statement is reassembled from the point and the certificate, and the leastness clause applies the certificate to the point `(b , b∈)`{.Agda}.
 <!--zh-->
-**证明** 把 `least`{.Agda} 用于 `P`{.Agda} 在点的[底层]{.gloss}集合上所定义的点的性质，并把见证从三元组重新打包为一个点和一个证明。输出是一个点 `m`{.Agda} 连同它的最小性。集合层面的陈述由点和证书重新装配，最小性子句把证书作用于点 `(b , b∈)`{.Agda}。
+**证明** 把 `least`{.Agda} 用于 `P`{.Agda} 在点的[底层]{.gloss}集合上所定义的点的性质，小副本也在底层集合处读取，并把见证从三元组重新打包为一个点和一个证明。输出是一个点 `m`{.Agda} 连同它的最小性。集合层面的陈述由点和证书重新装配，最小性子句把证书作用于点 `(b , b∈)`{.Agda}。
 <!--ja-->
-**証明** `P`{.Agda} が点の基礎となる集合の上に定める点の性質に `least`{.Agda} を適用する。このとき証人は三つ組から点と証明の組に詰め替える。出力は点 `m`{.Agda} とその最小性である。集合についての主張は点と証明書から組み立て直し、最小性の節では証明書を点 `(b , b∈)`{.Agda} に適用する。
+**証明** `P`{.Agda} が点の基礎となる集合の上に定める点の性質に `least`{.Agda} を適用する。小さな複製も基礎となる集合で読む。このとき証人は三つ組から点と証明の組に詰め替える。出力は点 `m`{.Agda} とその最小性である。集合についての主張は点と証明書から組み立て直し、最小性の節では証明書を点 `(b , b∈)`{.Agda} に適用する。
 <!--/-->
 
 ```agda
-  leastMem P h = map♯ (λ found → found .fst .fst , (found .fst .snd , (found .snd .fst
+  leastMem P sP h = map♯ (λ found → found .fst .fst , (found .fst .snd , (found .snd .fst
                                 , (λ b b∈ pb hb → found .snd .snd (b , b∈) pb hb))))
-    (least (λ a → P (a .fst)) (map♯ (λ t → (t .fst , t .snd .fst) , t .snd .snd) h))
+    (least (λ a → P (a .fst)) (λ a → sP (a .fst)) (map♯ (λ t → (t .fst , t .snd .fst) , t .snd .snd) h))
 ```
 
 </div>
@@ -2316,84 +2680,18 @@ The case `k'`{.Agda} below `k`{.Agda} is symmetric, and the case of equality is 
 ```
 
 <!--en-->
-**Lemma** (`firstStageExists`{.Agda}) Every member has a first-appearance stage, in the sheaf existential. By `inSome`{.Agda}, the member belongs to some finite stage `n`{.Agda}, and a strong induction on `n`{.Agda} descends to the first such stage. The induction is `WFI.induction`{.Agda} with `<-wellfounded`{.Agda}, and its motive `P`{.Agda} says that membership in the stage `n`{.Agda} yields the goal.
+**Lemma** (`firstStageExists`{.Agda}) Every member has a first-appearance stage, in the sheaf existential. By `inSome`{.Agda}, the member belongs to some finite stage, so the property of a number `k`{.Agda} that the member belongs to the stage `k`{.Agda} is inhabited. The order `natOrder`{.Agda} on the natural numbers has the small presentation `invEquiv LiftEquiv`{.Agda} by the lifted numbers, and membership has small copies `∈-small`{.Agda}, so `leastExistsˢ`{.Agda} gives a least such number with no assumption. A least number is a first-appearance stage: `map♯`{.Agda} repackages its leastness, lifting the comparison `m<k`{.Agda} to the universe of `natOrder`{.Agda}.
 <!--zh-->
-**引理** (`firstStageExists`{.Agda}) 每个成员在层化存在量化之中都有首现层。由 `inSome`{.Agda}，该成员属于某个有限层 `n`{.Agda}，对 `n`{.Agda} 作强归纳便下降到第一个这样的[层]{.term-ref #stage}。归纳是配合 `<-wellfounded`{.Agda} 的 `WFI.induction`{.Agda}，其动机 `P`{.Agda} 说属于[层]{.term-ref #stage} `n`{.Agda} 就得到目标。
+**引理** (`firstStageExists`{.Agda}) 每个成员在层化存在量化之中都有首现层。由 `inSome`{.Agda}，该成员属于某个有限层，所以数 `k`{.Agda} 的性质「该成员属于[层]{.term-ref #stage} `k`{.Agda}」是有居的。自然数上的序 `natOrder`{.Agda} 借提升后的数有小呈现 `invEquiv LiftEquiv`{.Agda}，成员关系有小副本 `∈-small`{.Agda}，所以 `leastExistsˢ`{.Agda} 无需任何假设便给出最小的这样的数。最小的数就是首现层：`map♯`{.Agda} 重新打包它的最小性，并把比较 `m<k`{.Agda} 提升到 `natOrder`{.Agda} 所在的宇宙。
 <!--ja-->
-**補題** (`firstStageExists`{.Agda}) どの要素も、層化存在量化の中で水準をもつ。`inSome`{.Agda} により、要素はある有限段階 `n`{.Agda} に属し、`n`{.Agda} についての強い帰納法が最初のそのような段階まで降りる。帰納法は `<-wellfounded`{.Agda} を伴う `WFI.induction`{.Agda} であり、その動機 `P`{.Agda} は、段階 `n`{.Agda} への所属からゴールが従うことを述べる。
+**補題** (`firstStageExists`{.Agda}) どの要素も、層化存在量化の中で水準をもつ。`inSome`{.Agda} により要素はある有限段階に属するので、数 `k`{.Agda} についての「要素が段階 `k`{.Agda} に属する」という性質は居住されている。自然数上の順序 `natOrder`{.Agda} は持ち上げた数による小さな提示 `invEquiv LiftEquiv`{.Agda} をもち、所属は小さな複製 `∈-small`{.Agda} をもつので、`leastExistsˢ`{.Agda} が仮定なしにそのような最小の数を与える。最小の数は水準である。`map♯`{.Agda} がその最小性を詰め替え、比較 `m<k`{.Agda} を `natOrder`{.Agda} の宇宙へ持ち上げる。
 <!--/-->
 
 ```agda
 firstStageExists : (a : Limit) → ∥ Σ[ k ∶ ℕ ] IsFirstStage a k ∥♯[ ℓ ]
-firstStageExists a = bind♯ (inSome (a .fst) (a .snd)) λ t → descend (t .fst) (t .snd)
-  where
-```
-
-<!--en-->
-**Construction** (`Goal`{.Agda} `P`{.Agda})
-
-- `Goal`{.Agda} is the sheaf existential of a first-appearance stage of `a`{.Agda}, packaged as a proposition.
-- `P`{.Agda} is the motive of the induction: membership in the stage `n`{.Agda} yields the goal.
-<!--zh-->
-**构造** (`Goal`{.Agda} `P`{.Agda})
-
-- `Goal`{.Agda} 是 `a`{.Agda} 的某个首现层的层化存在量化，包装成一个命题。
-- `P`{.Agda} 是归纳的动机：属于[层]{.term-ref #stage} `n`{.Agda} 就得到目标。
-<!--ja-->
-**構成** (`Goal`{.Agda} `P`{.Agda})
-
-- `Goal`{.Agda} は `a`{.Agda} の水準の層化存在量化を、命題としてまとめたものである。
-- `P`{.Agda} は帰納法の動機であり、段階 `n`{.Agda} への所属からゴールが従う。
-<!--/-->
-
-```agda
-  Goal : hProp (ℓ-suc ℓ)
-  Goal = ∥ Σ[ k ∶ ℕ ] IsFirstStage a k ∥♯ₚ[ ℓ ]
-  P : ℕ → Type (ℓ-suc ℓ)
-  P n = a .fst ∈ᵗ finiteStage n → ⟨ Goal ⟩
-```
-
-<!--en-->
-**Proof** The function `descend`{.Agda} is the induction, with the step proved in the local function `step`{.Agda}.
-<!--zh-->
-**证明** 函数 `descend`{.Agda} 就是这个归纳，归纳步在局部函数 `step`{.Agda} 中证明。
-<!--ja-->
-**証明** 関数 `descend`{.Agda} がこの帰納法であり、帰納段階は局所関数 `step`{.Agda} で証明する。
-<!--/-->
-
-```agda
-  descend : (n : ℕ) → P n
-  descend = WFI.induction <-wellfounded step
-    where
-```
-
-<!--en-->
-At the stage `n`{.Agda}, ask whether the member already belongs to some earlier stage. The question `Earlier`{.Agda} is a proposition, decided by `byCases`{.Agda} for the null goal. If it holds, the induction hypothesis applies at that earlier stage. If not, then `n`{.Agda} is the first-appearance stage, because belonging to an earlier stage would make `Earlier`{.Agda} true.
-<!--zh-->
-在[层]{.term-ref #stage} `n`{.Agda} 处，询问该成员是否已属于某个更早的[层]{.term-ref #stage}。问题 `Earlier`{.Agda} 是一个命题，对零化的目标由 `byCases`{.Agda} 判定。若成立，则归纳假设适用于那个更早的[层]{.term-ref #stage}。若不成立，则 `n`{.Agda} 就是首现层，因为属于更早的[层]{.term-ref #stage}会使 `Earlier`{.Agda} 为真。
-<!--ja-->
-段階 `n`{.Agda} で、要素がすでにそれより前の段階に属するかを問う。問い `Earlier`{.Agda} は命題で、零化命題であるゴールに対して `byCases`{.Agda} が判定する。成り立つなら、その前の段階で帰納法の仮定が使える。成り立たないなら `n`{.Agda} が水準である。前の段階に属すれば `Earlier`{.Agda} が真になってしまうからである。
-<!--/-->
-
-```agda
-    step : (n : ℕ) → ((m : ℕ) → m < n → P m) → P n
-    step n ih a∈ = byCases Earlier Goal (null∥∥♯ _)
-      (rec♯ Goal (null∥∥♯ _) (λ u → ih (u .fst) (u .snd .fst) (u .snd .snd)))
-      (λ ne → ∣ n , (a∈ , λ m m<n m∈ → ne ∣ m , (m<n , m∈) ∣♯) ∣♯)
-      where
-```
-
-<!--en-->
-The proposition `Earlier`{.Agda} is the sheaf existential of an earlier stage in which the member appears.
-<!--zh-->
-命题 `Earlier`{.Agda} 是该成员在其中出现的某个更早的[层]{.term-ref #stage}的层化存在量化。
-<!--ja-->
-命題 `Earlier`{.Agda} は、要素が現れるより前の段階の層化存在量化である。
-<!--/-->
-
-```agda
-      Earlier : hProp (ℓ-suc ℓ)
-      Earlier = ∥ Σ[ m ∶ ℕ ] ((m < n) × (a .fst ∈ᵗ finiteStage m)) ∥♯ₚ[ ℓ ]
+firstStageExists a = map♯ (λ s → s .fst , s .snd .fst , λ m m<k m∈ → s .snd .snd m m∈ (lift m<k))
+  (leastExistsˢ natOrder (invEquiv LiftEquiv) (λ k → a .fst ∈ finiteStage k)
+    (λ k → ∈-small (a .fst) (finiteStage k)) (inSome (a .fst) (a .snd)))
 ```
 
 <!--en-->
@@ -2884,7 +3182,7 @@ The remaining three fields are the order laws: irreflexivity is `limit-irrefl`{.
 
 Tallies climb through the definable power sets, support the well-founded order of the earliest disagreement at every numeral stage, and culminate in `limitOrder`{.Agda} on `Lset ω`{.Agda}. The tally `Tally`{.Agda} is all the finiteness the chapter owns: a finite list that covers a stage, with no injectivity and no decidable equality. The function `powerTally`{.Agda} carries a tally from a stage to its definable power set, by enumerating the masks over the list, and `stageOrder`{.Agda} runs this step along the numerals, so every finite stage has a tally and an order.
 
-The relation `precedes`{.Agda} compares two subsets at the earliest point of disagreement. It is irreflexive without hypotheses, transitive by comparing two witnesses, and trichotomous by classical case distinctions inside the sheaf existential, together with the least elements of the base order. Well-foundedness does not follow from the definition of the comparison alone, as the descending chain of subsets of the natural numbers shows. Here it comes from the tally, through the module `Search`{.Agda}. Classical reasoning entered only at null goals, in `decisions`{.Agda}, in `precedes-tri`{.Agda}, in `wellFounded`{.Agda} and in `firstStageExists`{.Agda}, and none of the statements mentions excluded middle.
+The relation `precedes`{.Agda} compares two subsets at the earliest point of disagreement. It is irreflexive without hypotheses, transitive by comparing two witnesses, and trichotomous by classical case distinctions inside the sheaf existential, together with the least elements of the base order. Well-foundedness does not follow from the definition of the comparison alone, as the descending chain of subsets of the natural numbers shows. Here it comes from the tally, through the module `Search`{.Agda}. Classical reasoning entered only at null goals and only for propositions with small copies, in `decisions`{.Agda}, in `precedes-tri`{.Agda} and in `leastExistsˢ`{.Agda}, so it cost no assumption, and none of the statements mentions excluded middle. Well-foundedness on a finite stage is a counting argument.
 
 Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.Agda}. The first-appearance stage is the primary key, and the order of that finite stage is the secondary one.
 <!--zh-->
@@ -2892,7 +3190,7 @@ Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.
 
 清单沿着可定义幂集向上攀升，在每个数码[层]{.term-ref #stage}上支撑最早分歧所定的良基序，最终在 `Lset ω`{.Agda} 上得到 `limitOrder`{.Agda}。清单 `Tally`{.Agda} 是本章拥有的全部有限性：一份覆盖某[层]{.term-ref #stage}的有限列表，不要求单射，也不要求相等可判定。函数 `powerTally`{.Agda} 通过枚举清单上的掩码，把清单从一个[层]{.term-ref #stage}带到它的可定义幂集，`stageOrder`{.Agda} 沿数码运行这一步，于是每个有限层都有清单和序。
 
-关系 `precedes`{.Agda} 在最早的分歧点比较两个子集。它无需假设就是非自反的，通过比较两个见证而传递，通过层化存在量化之内的经典分情形，连同基序的最小元而三歧。良基性不能仅由比较的定义得出，自然数子集的下降链说明了这一点。在这里，它通过模块 `Search`{.Agda} 来自清单。经典推理只在零化的目标处进入，出现在 `decisions`{.Agda}、`precedes-tri`{.Agda}、`wellFounded`{.Agda} 和 `firstStageExists`{.Agda} 中，所有陈述都没有提到排中律。
+关系 `precedes`{.Agda} 在最早的分歧点比较两个子集。它无需假设就是非自反的，通过比较两个见证而传递，通过层化存在量化之内的经典分情形，连同基序的最小元而三歧。良基性不能仅由比较的定义得出，自然数子集的下降链说明了这一点。在这里，它通过模块 `Search`{.Agda} 来自清单。经典推理只在零化的目标处、只对有小副本的命题进入，出现在 `decisions`{.Agda}、`precedes-tri`{.Agda} 和 `leastExistsˢ`{.Agda} 中，因此不花费任何假设，所有陈述都没有提到排中律。有限层上的良基性是一个计数论证。
 
 最后，`limitOrder`{.Agda} 是 `Lset ω`{.Agda} 的成员上的严格良序。首现层是主键，该有限层的序是次键。
 <!--ja-->
@@ -2900,7 +3198,7 @@ Finally `limitOrder`{.Agda} is a strict well-order on the members of `Lset ω`{.
 
 tally は可定義冪集合を通って上へ進み、各数項段階で最初の相違による整礎な順序を支え、`Lset ω`{.Agda} 上の `limitOrder`{.Agda} に至る。tally `Tally`{.Agda} は本章が持つ有限性のすべてであり、段階を覆う有限の一覧で、単射性も決定可能な等しさも要求しない。関数 `powerTally`{.Agda} は一覧の上のマスクを列挙して tally を段階からその可定義冪集合へ運び、`stageOrder`{.Agda} はこの歩みを数項に沿って走らせるので、どの有限段階も tally と順序をもつ。
 
-関係 `precedes`{.Agda} は二つの部分集合を最初の相違で比べる。仮定なしに非反射的であり、二つの証人を比べることで推移的であり、層化存在量化の内部での古典的な場合分けと基底の順序の最小要素によって三分的である。整礎性は比較の定義だけからは従わず、自然数の部分集合の降下列がそれを示している。ここではモジュール `Search`{.Agda} を通じて tally から得られる。古典的推論が入ったのは零化命題であるゴールだけで、`decisions`{.Agda}、`precedes-tri`{.Agda}、`wellFounded`{.Agda}、`firstStageExists`{.Agda} に現れ、どの主張も排中律に言及しない。
+関係 `precedes`{.Agda} は二つの部分集合を最初の相違で比べる。仮定なしに非反射的であり、二つの証人を比べることで推移的であり、層化存在量化の内部での古典的な場合分けと基底の順序の最小要素によって三分的である。整礎性は比較の定義だけからは従わず、自然数の部分集合の降下列がそれを示している。ここではモジュール `Search`{.Agda} を通じて tally から得られる。古典的推論が入ったのは零化命題であるゴールで、しかも小さな複製をもつ命題についてだけであり、`decisions`{.Agda}、`precedes-tri`{.Agda}、`leastExistsˢ`{.Agda} に現れる。したがって仮定は何も消費せず、どの主張も排中律に言及しない。有限段階上の整礎性は計数による議論である。
 
 最後に、`limitOrder`{.Agda} は `Lset ω`{.Agda} の要素上の狭義整列順序である。水準が第一の鍵であり、その水準での有限段階の順序が第二の鍵である。
 <!--/-->

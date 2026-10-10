@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8">
-<base href="/zh/Base.InternalClassical.html">
+<base href="/zh/Base.ResizedLEM.html">
 <link rel="stylesheet" href="/static/outcrop.css?regression=details-v1">
 <link rel="stylesheet" href="/static/reading-routes.css?regression=details-v1">
 <script>
-window.outcrop = {baseUrl:'', lang:'zh', module:'Base.InternalClassical',preludeModule:'Base.Prelude',levelNameConvention:true,storageNamespace:'bedrock'};
+window.outcrop = {baseUrl:'', lang:'zh', module:'Base.ResizedLEM',preludeModule:'Base.Prelude',levelNameConvention:true,storageNamespace:'bedrock'};
 const savedTheme=localStorage.getItem('bedrock-theme');
 const nativeMedia = window.matchMedia.bind(window);
 const testPointer = {matches:true, addEventListener(){}};
@@ -47,7 +47,7 @@ function checkLoading(theme) {
 document.addEventListener('DOMContentLoaded',async()=>{
 try {
   await delay(50);
-  const source=await fetch('/zh/Base.InternalClassical.html').then(r=>r.text());
+  const source=await fetch('/zh/Base.ResizedLEM.html').then(r=>r.text());
   const doc=new DOMParser().parseFromString(source,'text/html');
   const sheafDoc=new DOMParser().parseFromString(await fetch('/zh/Base.DoubleNegationSheaf.html').then(r=>r.text()),'text/html');
   for(const module of ['Base.Resizing','Base.Classical']) {
@@ -56,7 +56,7 @@ try {
     check(declarations.some(pre=>/^private module\b/.test(pre.textContent.trim())) && declarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),module+' uses inline private module fold headers');
   }
   const mainDeclarations=[...doc.querySelectorAll('.submodule-fold-heading pre.Agda')];
-  check(mainDeclarations.length>0 && mainDeclarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),'Base.InternalClassical uses inline module fold headers');
+  check(mainDeclarations.length>0 && mainDeclarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),'Base.ResizedLEM uses inline module fold headers');
   const fixture=document.querySelector('#fixture');
   fixture.append(doc.querySelector('article h1, h1').cloneNode(true));
   doc.querySelectorAll('template[data-boilerplate-module]').forEach(t=>fixture.append(t.cloneNode(true)));
@@ -76,7 +76,7 @@ try {
     check(surface.borderLeftWidth==='3px' && surface.boxShadow!=='none',theme+' source edge and floating shadow');
   }
   document.documentElement.className=themeBefore;reference.remove();
-  check(popup.textContent.includes('OPTIONS') && popup.textContent.includes('module Base.InternalClassical where'), 'real title code');
+  check(popup.textContent.includes('OPTIONS') && popup.textContent.includes('module Base.ResizedLEM where'), 'real title code');
   check(!popup.textContent.includes('import Base.Prelude'),'imports not duplicated in title');
   await delay(700);
   check(popups().length===1,'mobile hover persists beyond desktop delay');
@@ -89,7 +89,7 @@ try {
   document.querySelector('#test-status').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));
   check(popups().length===0,'outside touch closes chain');
   const route=document.createElement('div');
-  route.id='reading-explorer'; route.dataset.lang='zh'; route.dataset.current='Base.InternalClassical';
+  route.id='reading-explorer'; route.dataset.lang='zh'; route.dataset.current='Base.ResizedLEM';
   route.dataset.source='/zh/reading-routes.json'; fixture.append(route);
   const routes=document.createElement('script');routes.type='module';routes.src='/static/reading-routes.js?regression=details-v1';document.body.append(routes);
   await until(()=>route.querySelector('.compact-done'));
@@ -285,7 +285,7 @@ try {
   jumpSink.remove();
   document.querySelector('.definition-modal-close').click();
   check(!document.querySelector('.definition-modal'),'modal closes');
-  open.href='/zh/Base.InternalClassical.html#missing-regression-target';open.click();
+  open.href='/zh/Base.ResizedLEM.html#missing-regression-target';open.click();
   await until(()=>document.querySelector('.definition-modal-loading.is-error'));
   check(!document.querySelector('.definition-modal-loading-indicator') && document.querySelector('.definition-modal-body').getAttribute('aria-busy')==='false','failed load stops animation and busy state');
   document.querySelector('.definition-modal-close').click();
@@ -311,7 +311,7 @@ try {
   check(bounds.left>=0 && bounds.right<=narrow.contentWindow.innerWidth+1,'390px boilerplate popup stays within viewport',bounds.width);
   check(narrowPopup.textContent.includes('OPTIONS') && !narrowPopup.textContent.includes('module'),'390px parameterized title still shows only OPTIONS');
   check(narrowDoc.querySelector('.chapter-review.is-unreviewed')?.getAttribute('aria-label')==='正在人工校阅','later chapter displays the in-review warning');
-  narrow.src='/zh/Base.InternalClassical.html';
+  narrow.src='/zh/Base.ResizedLEM.html';
   await until(()=>narrow.contentDocument?.querySelector('article > pre.Agda:has(> .agda-definition-end)'));
   await narrow.contentDocument.fonts.ready;
   const mobileDoc=narrow.contentDocument;

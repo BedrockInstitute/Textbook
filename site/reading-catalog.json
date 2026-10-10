@@ -16,8 +16,9 @@
       "chapters": [
         "Base.Prelude",
         "Base.DoubleNegationSheaf",
+        "Base.InternalLEM",
         "Base.Resizing",
-        "Base.InternalClassical",
+        "Base.ResizedLEM",
         "Base.SheafAccessibility",
         "FOL.Syntax",
         "FOL.Hyperdoctrine",
@@ -328,9 +329,28 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Irrefutable and null propositions, sheaves, the sheaf existential, case distinction into sheaves, the universe of sheaves and definite description",
-        "zh": "不可反驳命题、零化命题、层、层化存在量化、分情形落到层上、层宇宙与限定摹状词",
-        "ja": "反論不能な命題、零化命題、層、層化存在量化、層への場合分け、層の宇宙と確定記述"
+        "en": "Irrefutable and null propositions, sheaves, the sheaf existential, case distinction into sheaves, the universe of sheaves, definite description, and the connectives of null propositions at any pair of levels",
+        "zh": "不可反驳命题、零化命题、层、层化存在量化、分情形落到层上、层宇宙、限定摹状词，以及任意一对等级上零化命题的联结词",
+        "ja": "反論不能な命題、零化命題、層、層化存在量化、層への場合分け、層の宇宙、確定記述、任意の二つのレベルでの零化命題の結合子"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.InternalLEM",
+      "title": {
+        "en": "Internal excluded middle",
+        "zh": "内部排中律",
+        "ja": "内部排中律"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Free classical reasoning: irrefutable existence and internal excluded middle at a single level, proof by cases, the sheafified Booleans, the size of propositions and types, and reasoning with small copies",
+        "zh": "免费的经典推理：同一等级上的不可反驳存在与内部排中律、分情形证明、层化的布尔值、命题与类型的尺寸，以及借助小副本推理",
+        "ja": "無償の古典的推論。同じレベルでの反論不能な存在と内部排中律、場合分けによる証明、層化したブール値、命題と型の大きさ、小さな複製による推論"
       },
       "human_reviewed": false
     },
@@ -347,18 +367,18 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Size, pointwise and universe resizing for all, stable and null propositions, their decompositions, and their relation to excluded middle",
-        "zh": "尺寸、所有命题、稳定命题与零化命题的逐点降级和宇宙降级、它们的分解，以及它们与排中律的关系",
-        "ja": "大きさ、すべての命題、安定な命題、零化命題についての各点のリサイズと宇宙のリサイズ、それらの分解、排中律との関係"
+        "en": "When small copies exist: the atoms null, stable and Ω♯ resizing and their characterizations, small codes, the inner part and outer part of a proposition, the atoms covered and Ωⁱʳʳ resizing, the map of the atoms, and the book's assumption",
+        "zh": "小副本何时存在：零化命题降级、稳定命题降级与 Ω♯ 降级这些原子及其刻画、小编码、命题的层内部分与层外部分、覆盖命题降级与 Ωⁱʳʳ 降级这两个原子、原子全图，以及本书的假设",
+        "ja": "小さな複製はいつ存在するか。零化命題、安定命題、Ω♯ のリサイズという原子とその特徴づけ、小さな符号、命題の層内部分と層外部分、被覆命題と Ωⁱʳʳ のリサイズという原子、原子の全体図、本書の仮定"
       },
       "human_reviewed": false
     },
     {
-      "id": "Base.InternalClassical",
+      "id": "Base.ResizedLEM",
       "title": {
-        "en": "Internal classical logic",
-        "zh": "内部经典逻辑",
-        "ja": "内部の古典論理"
+        "en": "Excluded middle one level up",
+        "zh": "高一级的排中律",
+        "ja": "一つ上のレベルの排中律"
       },
       "stage": {
         "en": "Foundations",
@@ -366,9 +386,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Stability under null resizing, classical reasoning at a single level, internal excluded middle, why resizing cannot be found inside, and when sheafifying and lifting commute",
-        "zh": "零化命题降级下的稳定性、同一等级上的经典推理、内部排中律、降级为何无法在内部找到，以及层化与升级何时可交换",
-        "ja": "零化命題リサイズのもとでの安定性、同じレベルでの古典的推論、内部排中律、リサイズが内部では見いだせない理由、層化と持ち上げが可換になるとき"
+        "en": "Internal excluded middle one level up as null resizing (Theorem 0 and its converse), its weak form as stable resizing, external excluded middle and the atoms, and the atoms on the chain of truth values",
+        "zh": "高一级的内部排中律即零化命题降级 (定理 0 及其逆)、其弱形式即稳定命题降级、外部排中律与原子，以及真值链上的原子",
+        "ja": "零化命題リサイズとしての一つ上のレベルの内部排中律 (定理 0 とその逆)、安定命題リサイズとしての弱い形、外部の排中律と原子、真理値の鎖の上の原子"
       },
       "human_reviewed": false
     },

@@ -12,40 +12,39 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CondensationTransfer {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.CondensationTransfer {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; sucV )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using
+open import V.Constructions {ℓ} Ω♯r using ( ∅; sucV )
+open import L.Constructible {ℓ} Ω♯r using
   ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc; ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset-suc )
-open import L.GCH.SkolemHull {ℓ} Ω♯⁺r using
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc; ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
+open import L.GCH.SkolemHull {ℓ} Ω♯r using
   ( module HullStage; Δ₀-isOrdAt; module Amb
   ; module Frame; _⊨ₚ_; embed-map; isOrd-at-p )
-open import L.GCH.HierarchyDescription {ℓ} Ω♯⁺r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
-open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( Superadequate; Adequate; Lset∈suc )
+open import L.GCH.HierarchyDescription {ℓ} nr Ω♯r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
+open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate; Adequate; Lset∈suc )
 ```
 
 ```agda

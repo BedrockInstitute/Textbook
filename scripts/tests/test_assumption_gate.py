@@ -17,7 +17,7 @@ sys.modules[SPEC.name] = CHECK
 SPEC.loader.exec_module(CHECK)
 
 POLICY = CHECK.load_policy()
-ALLOWED = "Base.Resizing"
+ALLOWED = "Base.ResizedLEM"
 
 
 def write(root: Path, name: str, code: str, prose: str = "") -> None:
@@ -42,7 +42,21 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertEqual(CHECK.check(), [])
 
     def test_policy_allows_exactly_the_resizing_chapters(self):
-        self.assertEqual(POLICY.em_allowed, {"Base.Resizing", "Base.InternalClassical"})
+        self.assertEqual(POLICY.em_allowed, {"Base.InternalLEM", "Base.ResizedLEM"})
+
+    # Chapter names contain LEM; importing such a chapter is not a mention of a principle.
+    def test_import_of_excluded_middle_chapter_passes(self):
+        problems = self.problems({"L.Other": "open import Base.ResizedLEM using ( module Classical )\n"
+                                             "open import Base.InternalLEM using ( byCases₀ )"})
+        self.assertEqual(problems, [])
+
+    def test_qualified_principle_through_chapter_name_fails(self):
+        problems = self.problems({"L.Other": "x = Base.ResizedLEM.LEM"})
+        self.assertRule(problems, "excluded-middle")
+
+    def test_lowercase_prefixed_principle_name_fails(self):
+        problems = self.problems({"L.Other": "x = lowerLEM"})
+        self.assertRule(problems, "excluded-middle")
 
     # Rule 1: no module takes an assumption as a parameter.
     def test_excluded_middle_parameter_fails_even_in_allowed_chapter(self):
@@ -64,11 +78,11 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "parameter")
 
     def test_resizing_parameter_passes(self):
-        problems = self.problems({"A": "module A {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where"})
+        problems = self.problems({"A": "module A {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where"})
         self.assertEqual(problems, [])
 
     def test_module_application_is_not_a_telescope(self):
-        problems = self.problems({"A": "module M = N Ω♯⁺r using ( x )\nwhere-free = x"})
+        problems = self.problems({"A": "module M = N nr Ω♯r using ( x )\nwhere-free = x"})
         self.assertEqual(problems, [])
 
     # Rule 2: excluded middle is mentioned only in the allowed chapters.
@@ -81,7 +95,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "excluded-middle")
 
     def test_derived_name_outside_allowed_chapters_fails(self):
-        problems = self.problems({"Origin": "open import Base.InternalClassical using ( LEM♯⁺↔NullResizing )"})
+        problems = self.problems({"Origin": "open import Base.ResizedLEM using ( LEM♯⁺↔NullResizing )"})
         self.assertRule(problems, "excluded-middle")
 
     def test_inline_span_outside_allowed_chapters_fails(self):
@@ -90,7 +104,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "excluded-middle")
 
     def test_theorem_names_and_comments_pass(self):
-        code = ("open import Base.InternalClassical using ( internal-excluded-middle; excluded-middle₀ )\n"
+        code = ("open import Base.ResizedLEM using ( module Classical )\nopen import Base.InternalLEM using ( excluded-middle₀ )\n"
                 "-- LEM is not used here\n{- nor WLEM -}\nx = excluded-middle₀")
         self.assertEqual(self.problems({"Origin": code}), [])
 

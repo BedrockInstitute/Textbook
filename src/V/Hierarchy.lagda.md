@@ -27,7 +27,7 @@ module V.Hierarchy {ℓ : Level} where
 ```
 
 ```agda
-open import Base.Resizing using ( hasSize; isPropHasSize )
+open import Base.InternalLEM using ( hasSize; isPropHasSize )
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω♯; Ω♯≡

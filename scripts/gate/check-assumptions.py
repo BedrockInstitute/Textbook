@@ -13,6 +13,12 @@ data lives in site/assumption-policy.json. The gate fails on:
    ``{.Agda}`` span, outside the allowed chapters;
 3. a ``postulate``, the retired ``Base.Classical`` module, a choice principle
    or a ``lem`` identifier anywhere in Agda code.
+
+The names of the chapters that study excluded middle (``chapter_names`` in the
+policy) contain ``LEM`` themselves. A reference to such a module name, as in
+``open import Base.ResizedLEM``, is not a mention of a principle: the module
+name is removed from the token before the excluded-middle pattern is applied,
+so a qualified principle such as ``Base.ResizedLEM.LEM`` is still found.
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ WHERE_RE = re.compile(r"(?<![^\s(){};])where(?![^\s(){};])")
 class Policy:
     em_pattern: re.Pattern[str]
     em_allowed: frozenset[str]
+    em_chapters: tuple[str, ...]
     choice_pattern: re.Pattern[str]
     keywords: frozenset[str]
     modules: frozenset[str]
@@ -54,6 +61,7 @@ def load_policy(path: Path = POLICY_PATH) -> Policy:
     return Policy(
         em_pattern=re.compile(em["pattern"]),
         em_allowed=frozenset(em["allowed_modules"]),
+        em_chapters=tuple(em.get("chapter_names", ())),
         choice_pattern=re.compile(data["choice"]["pattern"]),
         keywords=frozenset(forbidden["keywords"]),
         modules=frozenset(forbidden["modules"]),
@@ -128,6 +136,15 @@ def telescopes(code: list[tuple[int, str]]) -> list[tuple[int, str, str]]:
     return result
 
 
+def mentions_em(token: str, policy: Policy) -> bool:
+    """Whether a token mentions an excluded-middle principle, ignoring chapter names."""
+    for name in policy.em_chapters:
+        if token == name or token.startswith(name + "."):
+            token = token[len(name):]
+            break
+    return bool(policy.em_pattern.search(token))
+
+
 def check_file(path: Path, source_root: Path, policy: Policy) -> list[str]:
     relative = path.relative_to(source_root.parent).as_posix()
     module = module_name(path, source_root)
@@ -137,7 +154,7 @@ def check_file(path: Path, source_root: Path, policy: Policy) -> list[str]:
 
     for number, name, telescope in telescopes(code):
         for token in tokens(telescope):
-            if (policy.em_pattern.search(token) or policy.choice_pattern.search(token)
+            if (mentions_em(token, policy) or policy.choice_pattern.search(token)
                     or token in policy.identifiers):
                 problems.append(
                     f"{relative}:{number}: [parameter] module {name} takes `{token}` as a parameter")
@@ -152,7 +169,7 @@ def check_file(path: Path, source_root: Path, policy: Policy) -> list[str]:
                 problems.append(f"{relative}:{number}: [forbidden] identifier `{token}` in `{line.strip()}`")
             if policy.choice_pattern.search(token):
                 problems.append(f"{relative}:{number}: [choice] `{token}` in `{line.strip()}`")
-            if not em_allowed and policy.em_pattern.search(token):
+            if not em_allowed and mentions_em(token, policy):
                 problems.append(
                     f"{relative}:{number}: [excluded-middle] `{token}` outside the allowed chapters")
 
@@ -160,7 +177,7 @@ def check_file(path: Path, source_root: Path, policy: Policy) -> list[str]:
         for number, line in prose:
             for span in INLINE_AGDA_RE.findall(line):
                 for token in tokens(span):
-                    if policy.em_pattern.search(token):
+                    if mentions_em(token, policy):
                         problems.append(
                             f"{relative}:{number}: [excluded-middle] `{token}` in prose outside the allowed chapters")
     return problems

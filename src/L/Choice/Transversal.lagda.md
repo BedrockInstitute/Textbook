@@ -12,38 +12,39 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界[层]{.term-ref #stage}内，取每个元素按典范良序的最小元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界[层]{.term-ref #stage}内，取每个元素按典范良序的最小元素。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.Transversal {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.Transversal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; isSheafΣnull )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
-open import L.Choice.FirstIntersectionStage {ℓ} Ω♯⁺r using ( bound-below₂ )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( Mem; relOf )
-open import L.Choice.InternalWellOrder {ℓ} Ω♯⁺r using ( module Bound )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( appC; appC-adequate )
-open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropLeastOf; module Least )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-small )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( bound-below₂ )
+open import L.Choice.StageOrders {ℓ} Ω♯r using ( Mem; relOf )
+open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( module Bound )
+open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
+open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropLeastOf; extractLeast )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 ```
 
 ```agda
@@ -106,8 +107,6 @@ module Trans (zf : isZFModel) (a : S)
     sheafMem : isSheaf ℓ (Mem (Lset β))
     sheafMem = isSheafΣnull isSheafV♯ (λ x → (x ∈ Lset β) .fst) (λ x → (x ∈ Lset β) .snd)
 
-    module LW = Least Ω♯⁺r W setMem sheafMem
-
   Least′ : S → S → Type (ℓ-suc ℓ)
   Least′ x z = Σ[ h ∶ z .fst ∈ᵗ Lset β ] IsLeast W (Cell x) (z .fst , h)
 
@@ -126,7 +125,8 @@ module Trans (zf : isZFModel) (a : S)
 
   opaque
     least : (x : S) → ⟨ x ∈ˢ a ⟩♯ → Σ[ m ∶ Mem (Lset β) ] IsLeast W (Cell x) m
-    least x x∈a = LW.leastOf (Cell x) (members x x∈a)
+    least x x∈a = extractLeast W setMem sheafMem (Cell x)
+      (leastExistsˢ W ⟪ Lset β ⟫≃ (Cell x) (λ m → ∈-small (m .fst) (x .fst)) (members x x∈a))
 
   opaque
     unfolding Pick

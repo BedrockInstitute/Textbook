@@ -12,53 +12,52 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter combines the preceding descriptions into a formula for one step of the stage orders (`Stp`{.Agda}), proves it correct, and obtains for every constructible set a bounding ordinal together with a set of the constructible universe that represents the canonical well-ordering of its stage (`orderL`{.Agda}). The canonical well-ordering is thereby available to formulas interpreted in the constructible universe. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter combines the preceding descriptions into a formula for one step of the stage orders (`Stp`{.Agda}), proves it correct, and obtains for every constructible set a bounding ordinal together with a set of the constructible universe that represents the canonical well-ordering of its stage (`orderL`{.Agda}). The canonical well-ordering is thereby available to formulas interpreted in the constructible universe. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把前面各章的描述合并为描述[层]{.term-ref #stage}序单步的公式 (`Stp`{.Agda})，证明它正确，并对每个可构造集合得到一个上界序数，以及可构造宇宙中表示该序数所对应[层]{.term-ref #stage}的典范良序的集合 (`orderL`{.Agda})。这样，在可构造宇宙中解释的公式便可使用这条典范良序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把前面各章的描述合并为描述[层]{.term-ref #stage}序单步的公式 (`Stp`{.Agda})，证明它正确，并对每个可构造集合得到一个上界序数，以及可构造宇宙中表示该序数所对应[层]{.term-ref #stage}的典范良序的集合 (`orderL`{.Agda})。这样，在可构造宇宙中解释的公式便可使用这条典范良序。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、これまでの章の記述を、段階順序の一段階を表す論理式 (`Stp`{.Agda}) にまとめ、その正しさを証明し、各構成可能集合に対して、上界順序数と、その順序数に対応する段階の正準整列順序を表す構成可能宇宙の集合 (`orderL`{.Agda}) を得る。これにより、構成可能宇宙で解釈される論理式が、この正準整列順序を使えるようになる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、これまでの章の記述を、段階順序の一段階を表す論理式 (`Stp`{.Agda}) にまとめ、その正しさを証明し、各構成可能集合に対して、上界順序数と、その順序数に対応する段階の正準整列順序を表す構成可能宇宙の集合 (`orderL`{.Agda}) を得る。これにより、構成可能宇宙で解釈される論理式が、この正準整列順序を使えるようになる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.InternalWellOrder {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.InternalWellOrder {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS; ∅ʟ; Lset-suc )
-open import L.Choice.FirstIntersectionStage {ℓ} Ω♯⁺r using ( stageBound )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
+open import V.Constructions {ℓ} Ω♯r using ( sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; 𝒟ₒ )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; Lset-suc )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( stageBound )
+open import L.Choice.StageOrders {ℓ} Ω♯r
   using ( Mem; New; relOf; carry; orderAt; Under; stepAt-fill; stepAt-read; IsLeastName; leastNameOf )
-open import L.Choice.CanonicalNames {ℓ} Ω♯⁺r using ( module Naming )
-open import L.Choice.NameComparison {ℓ} Ω♯⁺r using ( StepAt )
-open import L.Choice.OrderTable {ℓ} Ω♯⁺r using ( IsRel; ixRel-fill; ixRel-rep )
-open import L.Choice.StageOrderAdequacy {ℓ} Ω♯⁺r
+open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( module Naming )
+open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( StepAt )
+open import L.Choice.OrderTable {ℓ} nr Ω♯r using ( IsRel; ixRel-fill; ixRel-rep )
+open import L.Choice.StageOrderAdequacy {ℓ} nr Ω♯r
   using ( CodesAt; CodesAt-in; CodesAt-out; stepOrder; module Ordered
         ; towerS; towerS-fst; powS; powS-fst; StpOut; StpIn )
-open import L.Choice.NameComparisonAdequacy {ℓ} Ω♯⁺r using ( module At )
-open import L.Choice.EarliestDisagreement {ℓ} Ω♯⁺r using ( codeOrder; codeOrder-fill; codeOrder-rep )
-open import L.Coding.HierarchySequence {ℓ} Ω♯⁺r using ( LsetGraphAt )
-open import L.Coding.DefinablePowerSet {ℓ} Ω♯⁺r using ( DefAt; DefAt-stage )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( appAt; appAt-adequate )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes )
-open import L.Hierarchy {ℓ} Ω♯⁺r using ( Lset-only; Lset-defines )
+open import L.Choice.NameComparisonAdequacy {ℓ} nr Ω♯r using ( module At )
+open import L.Choice.EarliestDisagreement {ℓ} nr Ω♯r using ( codeOrder; codeOrder-fill; codeOrder-rep )
+open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt )
+open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-stage )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
 open import L.WellOrder.Base {ℓ} using ( SWO♯ )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( sh2; sh3; sh6 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2; sh3; sh6 )
 ```
 
 ```agda

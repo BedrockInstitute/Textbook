@@ -12,42 +12,41 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter reduces the generalized continuum hypothesis for the constructible universe to four internal estimates: the counting of infinite stages (`StageCountedCoded`{.Agda}), the placement of bounded subsets in controlled stages (`InternalBoundedSubset`{.Agda}), the injection of a successor cardinal into the power set (`SuccIntoPower`{.Agda}) and the existence of successor cardinals (`SuccCardExists`{.Agda}). It proves the last of them and derives `GCHStatement`{.Agda} from the four (`gch-from-internal-bill`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter reduces the generalized continuum hypothesis for the constructible universe to four internal estimates: the counting of infinite stages (`StageCountedCoded`{.Agda}), the placement of bounded subsets in controlled stages (`InternalBoundedSubset`{.Agda}), the injection of a successor cardinal into the power set (`SuccIntoPower`{.Agda}) and the existence of successor cardinals (`SuccCardExists`{.Agda}). It proves the last of them and derives `GCHStatement`{.Agda} from the four (`gch-from-internal-bill`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把可构造宇宙的广义连续统假设归结为四条内部估计：无穷[层]{.term-ref #stage}的计数 (`StageCountedCoded`{.Agda})、有界子集落在受控[层]{.term-ref #stage} (`InternalBoundedSubset`{.Agda})、后继基数单射到幂集 (`SuccIntoPower`{.Agda})、后继基数的存在 (`SuccCardExists`{.Agda})。本章证明其中最后一条，并由这四条推出 `GCHStatement`{.Agda}(`gch-from-internal-bill`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章把可构造宇宙的广义连续统假设归结为四条内部估计：无穷[层]{.term-ref #stage}的计数 (`StageCountedCoded`{.Agda})、有界子集落在受控[层]{.term-ref #stage} (`InternalBoundedSubset`{.Agda})、后继基数单射到幂集 (`SuccIntoPower`{.Agda})、后继基数的存在 (`SuccCardExists`{.Agda})。本章证明其中最后一条，并由这四条推出 `GCHStatement`{.Agda}(`gch-from-internal-bill`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙に対する一般連続体仮説を四つの内部評価に帰着させる。無限段階の計数 (`StageCountedCoded`{.Agda})、有界部分集合が制御された段階に現れること (`InternalBoundedSubset`{.Agda})、後続基数の冪集合への単射 (`SuccIntoPower`{.Agda})、後続基数の存在 (`SuccCardExists`{.Agda}) である。最後の一つを本章で証明し、四つから `GCHStatement`{.Agda} を導く (`gch-from-internal-bill`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能宇宙に対する一般連続体仮説を四つの内部評価に帰着させる。無限段階の計数 (`StageCountedCoded`{.Agda})、有界部分集合が制御された段階に現れること (`InternalBoundedSubset`{.Agda})、後続基数の冪集合への単射 (`SuccIntoPower`{.Agda})、後続基数の存在 (`SuccCardExists`{.Agda}) である。最後の一つを本章で証明し、四つから `GCHStatement`{.Agda} を導く (`gch-from-internal-bill`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.Assembly {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.Assembly {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+  using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.ResizedLEM using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; ω )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; ω )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; IsOrd; Lset; Lset-mono; isL; isL-trans )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; suc-ord; ω-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Tri; ord-tri )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; leastExists; module SWO♯ )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( isL-Lset )
-open import L.Cardinal {ℓ} Ω♯⁺r
+open import L.Axioms.Basic {ℓ} Ω♯r using ( isL-Lset )
+open import L.Cardinal {ℓ} Ω♯r
   using ( InjL; SuccCardL; IsCardinalL; module LeastCardInjL )
-open import L.CardinalAbove {ℓ} Ω♯⁺r using ( CardAboveL )
-open import L.GCH {ℓ} Ω♯⁺r using ( GCHStatement )
-open import L.InjectionComposition {ℓ} Ω♯⁺r using ( inclusion-coded; injl-trans )
+open import L.CardinalAbove {ℓ} nr Ω♯r using ( CardAboveL )
+open import L.GCH {ℓ} Ω♯r using ( GCHStatement )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 ```agda
@@ -133,7 +132,8 @@ module Reduce (κ : SL.S) (oκ : IsOrd (κ .fst))
                 (sym upSelf) (cθ , κ∈θ) ∣♯
 
   least : ∥ Σ[ b ∶ A ] IsLeast w Good b ∥♯[ ℓ ]
-  least = leastExists w (Classical.excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)) Good nonempty
+  least = leastExists w
+    (λ Q → Classical.byCases nr Q ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)) Good nonempty
 ```
 
 <details open class="submodule-fold">

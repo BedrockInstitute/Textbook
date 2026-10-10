@@ -12,40 +12,39 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter gives every ordinal `α`{.Agda} a strict well-order `orderAt α oα`{.Agda} of the members of the stage `Lset α`{.Agda}; the order itself belongs to the host, as a relation on the type `Mem (Lset α)`{.Agda}, and is not a set of the constructible universe, so a formula interpreted there cannot yet quantify over it. We represent the order by a set of the constructible universe (`relL`{.Agda}) whose members are the Kuratowski ordered pairs of related members. First we say which class of pairs the order determines and what it means for a set to realize that class. Then we collect the realizing sets of all earlier ordinals into a table. Finally we show that the recursion producing these sets goes through as soon as one step of it is described correctly by a formula. This formula is a parameter of the module `Described`{.Agda}. The table that collects the sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter gives every ordinal `α`{.Agda} a strict well-order `orderAt α oα`{.Agda} of the members of the stage `Lset α`{.Agda}; the order itself belongs to the host, as a relation on the type `Mem (Lset α)`{.Agda}, and is not a set of the constructible universe, so a formula interpreted there cannot yet quantify over it. We represent the order by a set of the constructible universe (`relL`{.Agda}) whose members are the Kuratowski ordered pairs of related members. First we say which class of pairs the order determines and what it means for a set to realize that class. Then we collect the realizing sets of all earlier ordinals into a table. Finally we show that the recursion producing these sets goes through as soon as one step of it is described correctly by a formula. This formula is a parameter of the module `Described`{.Agda}. The table that collects the sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章为每个序数 `α`{.Agda} 提供[层]{.term-ref #stage} `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各[层]{.term-ref #stage}的构造相同。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个序数 `α`{.Agda} 提供[层]{.term-ref #stage} `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各[层]{.term-ref #stage}的构造相同。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、各順序数 `α`{.Agda} に対して、段階 `Lset α`{.Agda} の要素上の狭義整列順序 `orderAt α oα`{.Agda} を与える。この順序はホストに属し、型 `Mem (Lset α)`{.Agda} 上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はまだそれに対して量化できない。そこでこの順序を構成可能宇宙の集合 (`relL`{.Agda}) で表す。その要素は、関係にある要素の Kuratowski 順序対である。まず、この順序がどのような対のクラスを定めるか、また集合がそのクラスを実現するとはどういうことかを述べる。次に、すべての前の順序数での実現集合を表に集める。最後に、再帰の一ステップを論理式が正しく記述しさえすれば、これらの集合を生む再帰が成立することを示す。この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、各順序数 `α`{.Agda} に対して、段階 `Lset α`{.Agda} の要素上の狭義整列順序 `orderAt α oα`{.Agda} を与える。この順序はホストに属し、型 `Mem (Lset α)`{.Agda} 上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はまだそれに対して量化できない。そこでこの順序を構成可能宇宙の集合 (`relL`{.Agda}) で表す。その要素は、関係にある要素の Kuratowski 順序対である。まず、この順序がどのような対のクラスを定めるか、また集合がそのクラスを実現するとはどういうことかを述べる。次に、すべての前の順序数での実現集合を表に集める。最後に、再帰の一ステップを論理式が正しく記述しさえすれば、これらの集合を生む再帰が成立することを示す。この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.OrderTable {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.OrderTable {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; module Connectives; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; isPropIsOrd )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( extensionalL )
-open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
-open import L.Recursion {ℓ} Ω♯⁺r using ( smallDom )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prʟ; prʟ-fst )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-in; extAt-out; extAt-in-both )
-open import L.Hierarchy {ℓ} Ω♯⁺r using ( module Table )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( Mem; relOf; orderData; orderAt; carry )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; isPropIsOrd )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
+open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-in; extAt-out; extAt-in-both )
+open import L.Hierarchy {ℓ} nr Ω♯r using ( module Table )
+open import L.Choice.StageOrders {ℓ} Ω♯r using ( Mem; relOf; orderData; orderAt; carry )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 ```
 

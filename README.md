@@ -27,11 +27,12 @@ The first, self-contained target was a full mechanization of
 > This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
-[src/Origin.lagda.md](src/Origin.lagda.md), each on `Ω♯⁺Resizing ℓ` and
+[src/Origin.lagda.md](src/Origin.lagda.md), each on two resizing atoms and
 nothing else: the metatheory assumes no excluded middle and no choice principle.
-`Ω♯⁺Resizing ℓ` (Ω♯⁺-resizing) says that the truth values of the logic of null
-propositions have a copy one universe level down; it follows from Ω⁺-resizing
-`Ω⁺Resizing ℓ` and splits into null resizing and Ω♯-resizing.
+Null resizing `NullResizing ℓ` gives every null proposition one level up a copy
+at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the truth values of the
+logic of null propositions form a small type. Both follow from the familiar
+Ω⁺-resizing.
 GCH itself is stated internally: internal cardinals, internal injections, the
 model's own power set.
 The proof term is `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`.

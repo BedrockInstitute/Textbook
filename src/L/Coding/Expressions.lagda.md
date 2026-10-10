@@ -12,39 +12,38 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds inside the constructible universe the formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. The readers, `sucAtL`{.Agda} and `consAtL`{.Agda} come with adequacy theorems identifying their satisfaction in the model with an equation between ambient sets. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds inside the constructible universe the formulas that a coded satisfaction recursion needs: readers for tagged pairs (`tagAtL`{.Agda}, `tagPairAtL`{.Agda}) and for two-layer arity keys, the description `extAt`{.Agda} of a set by extension, and the formulas `envSetAt`{.Agda}, `sucAtL`{.Agda} and `consAtL`{.Agda} for environment sets, successors and environment extension. The readers, `sucAtL`{.Agda} and `consAtL`{.Agda} come with adequacy theorems identifying their satisfaction in the model with an equation between ambient sets. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与双重元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙内部构造码化满足关系递归所需的公式：带标签之对的读式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) 与双重元数键的读式，按外延描述集合的 `extAt`{.Agda}，以及分别对应环境集、后继与环境扩张的 `envSetAt`{.Agda}、`sucAtL`{.Agda} 和 `consAtL`{.Agda}。读式、`sucAtL`{.Agda} 和 `consAtL`{.Agda} 都附有充分性定理，把它们在模型中的满足关系等同于外围集合之间的等式。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二重のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙の内部で、符号化された充足関係の再帰が必要とする論理式を構成する。タグ付きの対の読解式 (`tagAtL`{.Agda}、`tagPairAtL`{.Agda}) と二重のアリティ鍵の読解式、集合を外延で記述する `extAt`{.Agda}、そして環境の集合、後者、環境の拡張にそれぞれ対応する `envSetAt`{.Agda}、`sucAtL`{.Agda}、`consAtL`{.Agda} である。読解式、`sucAtL`{.Agda}、`consAtL`{.Agda} は、モデルでの充足関係を周囲の集合の間の等式と同一視する妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Expressions {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.Expressions {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
-open import L.Absoluteness {ℓ} Ω♯⁺r using ( InL; liftFo; transferFo )
-open import L.Coding.Environment {ℓ} Ω♯⁺r
+open import L.Absoluteness {ℓ} Ω♯r using ( InL; liftFo; transferFo )
+open import L.Coding.Environment {ℓ} Ω♯r
   using ( sucAt; Δ₀-sucAt; sucAt-adequate; consAt; Δ₀-consAt; consAt-adequate
         ; env; cons; shiftPairAt; sgl0At; pair0At; tag0At )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
-open import L.Coding.Model {ℓ} Ω♯⁺r
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Coding.Model {ℓ} Ω♯r
   using ( PairIs; lookup-fst; prʟ; prʟ-fst; prAtL; prAtL-adequate; envOverAt
         ; Container; container )
 ```

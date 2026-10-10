@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under Ω♯⁺-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω♯-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under the two assumptions of the book, null resizing and Ω♯-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω♯-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在 Ω♯⁺ 降级下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由 Ω♯ 降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在本书的两条假设，即零化命题降级与 Ω♯ 降级之下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由 Ω♯ 降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が Ω♯⁺ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、Ω♯ リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が本書の二つの仮定、すなわち零化命題リサイズと Ω♯ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、Ω♯ リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -31,10 +31,9 @@ open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepHProp♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯
         ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; ↑⁺; module Connectives; decProp
         ; irrefutableDec )
-open import Base.Resizing
-  using ( hasSize; NullResizing; isEssSmall; Ω♯Resizing; Ω♯⁺Resizing; Ω♯⁺Resizing→NullResizing
-        ; Ω♯⁺Resizing→Ω♯Resizing; isPropHasSize )
-open import Base.InternalClassical using ( null→stable₀; ¬¬→∥∥♯₀; ∥∥♯≃¬¬ )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.InternalLEM
+  using ( hasSize; isEssSmall; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -105,15 +104,15 @@ open At S id using ( _⊨_; ⟦_⟧ )
 ```
 
 <!--en-->
-We also need fibres, the composition of equivalences, the equivalence between two logically equivalent propositions (`propBiimpl→Equiv`{.Agda}), and the fact that being contractible is a proposition (`isPropIsContr`{.Agda}).
+We also need fibres, the composition of equivalences, and the fact that being contractible is a proposition (`isPropIsContr`{.Agda}).
 <!--zh-->
-我们还需要纤维、类型等价的复合、两个逻辑等价的命题之间的等价 (`propBiimpl→Equiv`{.Agda})，以及可缩性是命题这一事实 (`isPropIsContr`{.Agda})。
+我们还需要纤维、类型等价的复合，以及可缩性是命题这一事实 (`isPropIsContr`{.Agda})。
 <!--ja-->
-さらに、ファイバー、型同値の合成、論理的に同値な二つの命題の間の同値 (`propBiimpl→Equiv`{.Agda})、そして可縮であることが命題であるという事実 (`isPropIsContr`{.Agda}) を使う。
+さらに、ファイバー、型同値の合成、そして可縮であることが命題であるという事実 (`isPropIsContr`{.Agda}) を使う。
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.Equiv using ( fiber; compEquiv; propBiimpl→Equiv )
+open import Cubical.Foundations.Equiv using ( fiber; compEquiv )
 open import Cubical.Foundations.Prelude using ( isPropIsContr )
 ```
 
@@ -376,11 +375,11 @@ separationZ₀ a Q = realize _ (separate₀ Q a)
 ```
 
 <!--en-->
-A formula of the class `Δ₀`{.Agda} has a truth value with a small copy. Atomic formulas are small by `∈-small`{.Agda} and `locallySmall`{.Agda}, and the connectives preserve smallness, a disjunction through `∥∥♯≃¬¬`{.Agda}. A bounded quantifier ranges over the members of a set. Having a small copy is a null proposition (`nullSmall`{.Agda}), so the set may be taken in the form `sett X ix`{.Agda} given by `presented`{.Agda}, and the quantifier is then read over the small index type `X`{.Agda}.
+A formula of the class `Δ₀`{.Agda} has a truth value with a small copy. Atomic formulas are small by `∈-small`{.Agda} and `locallySmall`{.Agda}, and the connectives preserve smallness, by the kit `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda} of small copies. A bounded quantifier ranges over the members of a set. Having a small copy is a null proposition (`nullHasSize`{.Agda}), so the set may be taken in the form `sett X ix`{.Agda} given by `presented`{.Agda}, and the quantifier is then read over the small index type `X`{.Agda}.
 <!--zh-->
-`Δ₀`{.Agda} 类公式的真值有一个小副本。原子公式由 `∈-small`{.Agda} 与 `locallySmall`{.Agda} 知是小的，联结词保持小性，析取则经由 `∥∥♯≃¬¬`{.Agda}。有界量词的范围是一个集合的成员。拥有小副本是零化命题 (`nullSmall`{.Agda})，所以可以把这个集合取成 `presented`{.Agda} 给出的形式 `sett X ix`{.Agda}，然后在小索引类型 `X`{.Agda} 上解读量词。
+`Δ₀`{.Agda} 类公式的真值有一个小副本。原子公式由 `∈-small`{.Agda} 与 `locallySmall`{.Agda} 知是小的，联结词由小副本的工具 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小性。有界量词的范围是一个集合的成员。拥有小副本是零化命题 (`nullHasSize`{.Agda})，所以可以把这个集合取成 `presented`{.Agda} 给出的形式 `sett X ix`{.Agda}，然后在小索引类型 `X`{.Agda} 上解读量词。
 <!--ja-->
-`Δ₀`{.Agda} の論理式の真理値は小さな複製をもつ。原子論理式は `∈-small`{.Agda} と `locallySmall`{.Agda} によって小さく、結合子は小ささを保つ。選言は `∥∥♯≃¬¬`{.Agda} を通る。有界量化子は集合の成員を範囲とする。小さな複製をもつことは零化命題である (`nullSmall`{.Agda}) から、その集合を `presented`{.Agda} の与える形 `sett X ix`{.Agda} にとってよく、量化子は小さな添字型 `X`{.Agda} の上で読まれる。
+`Δ₀`{.Agda} の論理式の真理値は小さな複製をもつ。原子論理式は `∈-small`{.Agda} と `locallySmall`{.Agda} によって小さく、結合子は小さな複製の道具 `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小ささを保つ。有界量化子は集合の成員を範囲とする。小さな複製をもつことは零化命題である (`nullHasSize`{.Agda}) から、その集合を `presented`{.Agda} の与える形 `sett X ix`{.Agda} にとってよく、量化子は小さな添字型 `X`{.Agda} の上で読まれる。
 <!--/-->
 
 <!--en-->
@@ -395,35 +394,6 @@ We write `Small A`{.Agda} for the proposition that a null proposition `A`{.Agda}
 private
   Small : (A : hProp (ℓ-suc ℓ)) → hProp (ℓ-suc ℓ)
   Small A = hasSize ℓ A , isPropHasSize ℓ A
-```
-
-<!--en-->
-**Lemma** (`nullSmall`{.Agda}) Having a small copy is a null proposition. Let an irrefutable proposition `P`{.Agda} be given, with a small copy `f p`{.Agda} of `A`{.Agda} for each `p`{.Agda} in `P`{.Agda}. The small copy of `A`{.Agda} is the universal quantification over `P`{.Agda} of these copies. A proof of `A`{.Agda} gives a proof of each copy, and conversely the copies give proofs of `A`{.Agda} indexed by `P`{.Agda}, which the nullness `nA`{.Agda} of `A`{.Agda} glues.
-<!--zh-->
-**引理** (`nullSmall`{.Agda}) 拥有小副本是零化命题。给定不可反驳命题 `P`{.Agda}，并对 `P`{.Agda} 中的每个 `p`{.Agda} 给定 `A`{.Agda} 的小副本 `f p`{.Agda}。`A`{.Agda} 的小副本就是这些副本在 `P`{.Agda} 上的全称量化。`A`{.Agda} 的证明给出每个副本的证明；反过来，这些副本给出由 `P`{.Agda} 索引的 `A`{.Agda} 的证明，再由 `A`{.Agda} 的零化性 `nA`{.Agda} 把它们粘合起来。
-<!--ja-->
-**補題** (`nullSmall`{.Agda}) 小さな複製をもつことは零化命題である。反論不能な命題 `P`{.Agda} と、`P`{.Agda} の各 `p`{.Agda} に対する `A`{.Agda} の小さな複製 `f p`{.Agda} が与えられたとする。`A`{.Agda} の小さな複製は、これらの複製の `P`{.Agda} についての全称量化である。`A`{.Agda} の証明は各複製の証明を与え、逆に複製たちは `P`{.Agda} で添字づけられた `A`{.Agda} の証明を与えて、`A`{.Agda} の零化性 `nA`{.Agda} がそれを貼り合わせる。
-<!--/-->
-
-```agda
-  nullSmall : (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → isNull ℓ (Small A)
-  nullSmall A nA P d f = (∀[ p ∶ ⟨ P ⟩ ] f p .fst)
-    , propBiimpl→Equiv ⟨ A ⟩isProp (isPropΠ λ p → ⟨ f p .fst ⟩isProp)
-        (λ a p → equivFun (f p .snd) a)
-        (λ k → nA P d λ p → invEq (f p .snd) (k p))
-```
-
-<!--en-->
-**Construction** (`small`{.Agda}) A proposition `Q`{.Agda} at level `ℓ`{.Agda} with maps in both directions to a truth value `A`{.Agda} is a small copy of its underlying proposition, by `propBiimpl→Equiv`{.Agda}.
-<!--zh-->
-**构造** (`small`{.Agda}) 等级 `ℓ`{.Agda} 的命题 `Q`{.Agda} 若与真值 `A`{.Agda} 之间有双向的映射，则它是 `A`{.Agda} 的[底层]{.gloss}命题的小副本，这由 `propBiimpl→Equiv`{.Agda} 得到。
-<!--ja-->
-**構成** (`small`{.Agda}) レベル `ℓ`{.Agda} の命題 `Q`{.Agda} が真理値 `A`{.Agda} との間に双方向の写像をもてば、`propBiimpl→Equiv`{.Agda} により `Q`{.Agda} は `A`{.Agda} の基礎となる命題の小さな複製である。
-<!--/-->
-
-```agda
-  small : (A : Ω♯⁺ ℓ) (Q : hProp ℓ) → (⟨ A ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ A ⟩♯) → hasSize ℓ (A .fst)
-  small A Q f g = Q , propBiimpl→Equiv ⟨ A .fst ⟩isProp ⟨ Q ⟩isProp f g
 ```
 
 <!--en-->
@@ -489,7 +459,7 @@ private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X 
 <!--/-->
 
 ```agda
-  all-small = small (∀̃[ z ∶ S ] (z ∈ v) ⇒̃ B z) (∀[ x ∶ X ] Q (ix x) .fst)
+  all-small = sizeBy (∀̃[ z ∶ S ] (z ∈ v) ⇒̃ B z) (∀[ x ∶ X ] Q (ix x) .fst)
     (λ H x → equivFun (Q (ix x) .snd) (H (ix x) (mem x)))
     (λ K z m → rec♯ (B z .fst) (B z .snd)
         (λ u → subst (λ z → ⟨ B z ⟩♯) (u .snd) (invEq (Q (ix (u .fst)) .snd) (K (u .fst))))
@@ -517,7 +487,7 @@ private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X 
 <!--/-->
 
 ```agda
-  some-small = small (∃̃[ z ∶ S ] (z ∈ v) ∧̃ B z) (¬ ¬ W)
+  some-small = sizeBy (∃̃[ z ∶ S ] (z ∈ v) ∧̃ B z) (¬ ¬ W)
     (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
        absurd♯ (λ w → k ∣ w .fst , equivFun (Q (ix (w .fst)) .snd)
                          (subst (λ z → ⟨ B z ⟩♯) (sym (w .snd)) (u .snd .snd)) ∣₁)
@@ -558,125 +528,31 @@ The proposition `W`{.Agda} is the mere existence of an index satisfying the smal
 ```
 
 <!--en-->
-For a conjunction, the conjunction of the two small copies is a small copy, by `small`{.Agda}. The copies `Qφ`{.Agda} and `Qψ`{.Agda} come from the induction hypotheses.
+The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, applied to the small copies of the two parts that the induction hypotheses give. The false formula has the false proposition `⊥`{.Agda} as its small copy, by `sizeBy`{.Agda}, and both directions are `⊥*-rec`{.Agda}.
 <!--zh-->
-对于合取，两个小副本的合取就是小副本，这由 `small`{.Agda} 得到。副本 `Qφ`{.Agda} 与 `Qψ`{.Agda} 来自归纳假设。
+联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，它们作用于归纳假设给出的两部分的小副本。假公式以假命题 `⊥`{.Agda} 为小副本，这由 `sizeBy`{.Agda} 得到，两个方向都是 `⊥*-rec`{.Agda}。
 <!--ja-->
-連言については、二つの小さな複製の連言が小さな複製であり、これは `small`{.Agda} による。複製 `Qφ`{.Agda} と `Qψ`{.Agda} は帰納法の仮定から来る。
+結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保つ。これらは帰納法の仮定が与える二つの部分の小さな複製に適用する。偽の論理式は `sizeBy`{.Agda} により偽の命題 `⊥`{.Agda} を小さな複製とし、どちらの向きも `⊥*-rec`{.Agda} である。
 <!--/-->
 
 ```agda
-Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = small ((γ ⊨ φ) ∧̃ (γ ⊨ ψ)) (Qφ .fst ∧ Qψ .fst)
-  (λ h → equivFun (Qφ .snd) (h .fst) , equivFun (Qψ .snd) (h .snd))
-  (λ q → invEq (Qφ .snd) (q .fst) , invEq (Qψ .snd) (q .snd))
-  where
-  Qφ = Δ₀-small dφ γ
+Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = ∧̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+Δ₀-small (δ-∨ {φ = φ} {ψ} dφ dψ) γ = ∨̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = ⇒̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+Δ₀-small δ-⊥ γ = sizeBy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
 ```
 
 <!--en-->
-The copy `Qψ`{.Agda} of the second conjunct is obtained in the same way.
+A bounded universal quantifier `∀̇∈ t φ`{.Agda} ranges over the members of the set `⟦ t ⟧ γ`{.Agda}. Having a small copy is a null proposition (`nullHasSize`{.Agda}), and the set is merely presented as `sett X ix`{.Agda} (`presented`{.Agda}). We therefore eliminate that presentation with `rec♯`{.Agda} and apply `Bounded.all-small`{.Agda} to the body `φ`{.Agda} in the extended environment, whose small copies come from the induction hypothesis.
 <!--zh-->
-第二个合取项的副本 `Qψ`{.Agda} 以同样的方式得到。
+有界全称量词 `∀̇∈ t φ`{.Agda} 的范围是集合 `⟦ t ⟧ γ`{.Agda} 的成员。拥有小副本是零化命题 (`nullHasSize`{.Agda})，而该集合仅仅被呈现为 `sett X ix`{.Agda} (`presented`{.Agda})。因此我们用 `rec♯`{.Agda} 消去这个呈现，并把 `Bounded.all-small`{.Agda} 作用于扩张环境中的公式体 `φ`{.Agda}，它的小副本来自归纳假设。
 <!--ja-->
-第二の連言肢の複製 `Qψ`{.Agda} も同様に得られる。
-<!--/-->
-
-```agda
-  Qψ = Δ₀-small dψ γ
-```
-
-<!--en-->
-A disjunction is a sheaf existential of a sum, which `∥∥♯≃¬¬`{.Agda} identifies with a double negation. The small copy is therefore `¬ ¬ (Qφ .fst ∨ Qψ .fst)`{.Agda}, and each direction of the equivalence applies the conversions of the two disjuncts under `map♯`{.Agda}.
-<!--zh-->
-析取是和类型的层化存在量化，`∥∥♯≃¬¬`{.Agda} 把它等同于双重否定。所以小副本是 `¬ ¬ (Qφ .fst ∨ Qψ .fst)`{.Agda}，等价的每个方向都在 `map♯`{.Agda} 之下作用两个析取项的转换。
-<!--ja-->
-選言は直和の層化存在量化であり、`∥∥♯≃¬¬`{.Agda} がそれを二重否定と同一視する。したがって小さな複製は `¬ ¬ (Qφ .fst ∨ Qψ .fst)`{.Agda} であり、同値の各向きは二つの選言肢の変換を `map♯`{.Agda} の下で適用する。
-<!--/-->
-
-```agda
-Δ₀-small (δ-∨ {φ = φ} {ψ} dφ dψ) γ = small ((γ ⊨ φ) ∨̃ (γ ⊨ ψ)) (¬ ¬ (Qφ .fst ∨ Qψ .fst))
-  (λ h → equivFun (∥∥♯≃¬¬ _)
-           (map♯ (⊎-rec (λ a → inl (equivFun (Qφ .snd) a)) (λ b → inr (equivFun (Qψ .snd) b))) h))
-  (λ nn → map♯ (⊎-rec (λ a → inl (invEq (Qφ .snd) a)) (λ b → inr (invEq (Qψ .snd) b)))
-               (invEq (∥∥♯≃¬¬ _) nn))
-```
-
-<!--en-->
-The copy `Qφ`{.Agda} of the first disjunct comes from the induction hypothesis.
-<!--zh-->
-第一个析取项的副本 `Qφ`{.Agda} 来自归纳假设。
-<!--ja-->
-第一の選言肢の複製 `Qφ`{.Agda} は帰納法の仮定から来る。
-<!--/-->
-
-```agda
-  where
-  Qφ = Δ₀-small dφ γ
-```
-
-<!--en-->
-The copy `Qψ`{.Agda} of the second disjunct is obtained in the same way.
-<!--zh-->
-第二个析取项的副本 `Qψ`{.Agda} 以同样的方式得到。
-<!--ja-->
-第二の選言肢の複製 `Qψ`{.Agda} も同様に得られる。
-<!--/-->
-
-```agda
-  Qψ = Δ₀-small dψ γ
-```
-
-<!--en-->
-An implication needs no double negation. The small copy is the implication `Qφ .fst ⇒ Qψ .fst`{.Agda} of the two copies, and the equivalence composes with their conversions.
-<!--zh-->
-蕴涵不需要双重否定。小副本是两个副本的蕴涵 `Qφ .fst ⇒ Qψ .fst`{.Agda}，等价由它们的转换复合而成。
-<!--ja-->
-含意には二重否定が要らない。小さな複製は二つの複製の含意 `Qφ .fst ⇒ Qψ .fst`{.Agda} であり、同値はそれらの変換を合成したものである。
-<!--/-->
-
-```agda
-Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = small ((γ ⊨ φ) ⇒̃ (γ ⊨ ψ)) (Qφ .fst ⇒ Qψ .fst)
-  (λ h q → equivFun (Qψ .snd) (h (invEq (Qφ .snd) q)))
-  (λ k a → invEq (Qψ .snd) (k (equivFun (Qφ .snd) a)))
-  where
-  Qφ = Δ₀-small dφ γ
-```
-
-<!--en-->
-The copy `Qψ`{.Agda} of the conclusion is obtained in the same way.
-<!--zh-->
-结论的副本 `Qψ`{.Agda} 以同样的方式得到。
-<!--ja-->
-結論の複製 `Qψ`{.Agda} も同様に得られる。
-<!--/-->
-
-```agda
-  Qψ = Δ₀-small dψ γ
-```
-
-<!--en-->
-The false formula has the false proposition `⊥`{.Agda} as its small copy, and both directions are `⊥*-rec`{.Agda}.
-<!--zh-->
-假公式以假命题 `⊥`{.Agda} 为小副本，两个方向都是 `⊥*-rec`{.Agda}。
-<!--ja-->
-偽の論理式は偽の命題 `⊥`{.Agda} を小さな複製とし、どちらの向きも `⊥*-rec`{.Agda} である。
-<!--/-->
-
-```agda
-Δ₀-small δ-⊥ γ = small ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
-```
-
-<!--en-->
-A bounded universal quantifier `∀̇∈ t φ`{.Agda} ranges over the members of the set `⟦ t ⟧ γ`{.Agda}. Having a small copy is a null proposition (`nullSmall`{.Agda}), and the set is merely presented as `sett X ix`{.Agda} (`presented`{.Agda}). We therefore eliminate that presentation with `rec♯`{.Agda} and apply `Bounded.all-small`{.Agda} to the body `φ`{.Agda} in the extended environment, whose small copies come from the induction hypothesis.
-<!--zh-->
-有界全称量词 `∀̇∈ t φ`{.Agda} 的范围是集合 `⟦ t ⟧ γ`{.Agda} 的成员。拥有小副本是零化命题 (`nullSmall`{.Agda})，而该集合仅仅被呈现为 `sett X ix`{.Agda} (`presented`{.Agda})。因此我们用 `rec♯`{.Agda} 消去这个呈现，并把 `Bounded.all-small`{.Agda} 作用于扩张环境中的公式体 `φ`{.Agda}，它的小副本来自归纳假设。
-<!--ja-->
-有界全称量化子 `∀̇∈ t φ`{.Agda} は集合 `⟦ t ⟧ γ`{.Agda} の成員を範囲とする。小さな複製をもつことは零化命題であり (`nullSmall`{.Agda})、この集合は単に `sett X ix`{.Agda} として提示されている (`presented`{.Agda})。そこで `rec♯`{.Agda} でその提示を除去し、拡張した環境での本体 `φ`{.Agda} に `Bounded.all-small`{.Agda} を適用する。その小さな複製は帰納法の仮定から来る。
+有界全称量化子 `∀̇∈ t φ`{.Agda} は集合 `⟦ t ⟧ γ`{.Agda} の成員を範囲とする。小さな複製をもつことは零化命題であり (`nullHasSize`{.Agda})、この集合は単に `sett X ix`{.Agda} として提示されている (`presented`{.Agda})。そこで `rec♯`{.Agda} でその提示を除去し、拡張した環境での本体 `φ`{.Agda} に `Bounded.all-small`{.Agda} を適用する。その小さな複製は帰納法の仮定から来る。
 <!--/-->
 
 ```agda
 Δ₀-small (δ-∀∈ {t = t} {φ} dφ) γ =
-  rec♯ (Small ((γ ⊨ ∀̇∈ t φ) .fst)) (nullSmall ((γ ⊨ ∀̇∈ t φ) .fst) ((γ ⊨ ∀̇∈ t φ) .snd))
+  rec♯ (Small ((γ ⊨ ∀̇∈ t φ) .fst)) (nullHasSize ((γ ⊨ ∀̇∈ t φ) .fst) ((γ ⊨ ∀̇∈ t φ) .snd))
     (λ pr → Bounded.all-small (⟦ t ⟧ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
               (λ x → (x ∷ γ) ⊨ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
     (presented (⟦ t ⟧ γ))
@@ -692,7 +568,7 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} is treated in the same
 
 ```agda
 Δ₀-small (δ-∃∈ {t = t} {φ} dφ) γ =
-  rec♯ (Small ((γ ⊨ ∃̇∈ t φ) .fst)) (nullSmall ((γ ⊨ ∃̇∈ t φ) .fst) ((γ ⊨ ∃̇∈ t φ) .snd))
+  rec♯ (Small ((γ ⊨ ∃̇∈ t φ) .fst)) (nullHasSize ((γ ⊨ ∃̇∈ t φ) .fst) ((γ ⊨ ∃̇∈ t φ) .snd))
     (λ pr → Bounded.some-small (⟦ t ⟧ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
               (λ x → (x ∷ γ) ⊨ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
     (presented (⟦ t ⟧ γ))
@@ -1092,32 +968,32 @@ separationNullResizing nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ 
 ```
 
 <!--en-->
-**Construction** (`liftV`{.Agda}) Ω♯⁺-resizing lifts the weak model: union and power set from its Ω♯-resizing half, separation from its null-resizing half.
+**Construction** (`liftV`{.Agda}) The two assumptions lift the weak model: union and power set from Ω♯-resizing `Ω♯r`{.Agda}, separation from null resizing `nr`{.Agda}.
 <!--zh-->
-**构造** (`liftV`{.Agda}) Ω♯⁺ 降级提升弱模型：并与幂集取自它的 Ω♯ 降级一半，分离取自它的零化命题降级一半。
+**构造** (`liftV`{.Agda}) 两条假设提升弱模型：并与幂集取自 Ω♯ 降级 `Ω♯r`{.Agda}，分离取自零化命题降级 `nr`{.Agda}。
 <!--ja-->
-**構成** (`liftV`{.Agda}) Ω♯⁺ リサイズは弱いモデルを持ち上げる。和集合と冪集合はその Ω♯ リサイズの半分から、分出はその零化命題リサイズの半分から得る。
+**構成** (`liftV`{.Agda}) 二つの仮定が弱いモデルを持ち上げる。和集合と冪集合は Ω♯ リサイズ `Ω♯r`{.Agda} から、分出は零化命題リサイズ `nr`{.Agda} から得る。
 <!--/-->
 
 ```agda
-liftV : Ω♯⁺Resizing ℓ → ZFLift V⊨ZF₀
-liftV Ω♯⁺r = record
-  { hasUnion      = Lift₀.unionZ (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
-  ; hasSeparation = separationNullResizing (Ω♯⁺Resizing→NullResizing Ω♯⁺r)
-  ; hasPower      = Lift₀.powerZ (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) }
+liftV : NullResizing ℓ → Ω♯Resizing ℓ → ZFLift V⊨ZF₀
+liftV nr Ω♯r = record
+  { hasUnion      = Lift₀.unionZ Ω♯r
+  ; hasSeparation = separationNullResizing nr
+  ; hasPower      = Lift₀.powerZ Ω♯r }
 ```
 
 <!--en-->
-**Theorem** (`V⊨ZF`{.Agda}) Under Ω♯⁺-resizing, the cumulative hierarchy is a model of ZF: the weak model assembled with its lift.
+**Theorem** (`V⊨ZF`{.Agda}) Under null resizing and Ω♯-resizing, the cumulative hierarchy is a model of ZF: the weak model assembled with its lift.
 <!--zh-->
-**定理** (`V⊨ZF`{.Agda}) 在 Ω♯⁺ 降级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
+**定理** (`V⊨ZF`{.Agda}) 在零化命题降级与 Ω♯ 降级之下，累积层级是 ZF 的模型：它就是弱模型与其提升的合成。
 <!--ja-->
-**定理** (`V⊨ZF`{.Agda}) Ω♯⁺ リサイズのもとで、累積階層は ZF のモデルである。それは弱いモデルとその持ち上げを組み上げたものである。
+**定理** (`V⊨ZF`{.Agda}) 零化命題リサイズと Ω♯ リサイズのもとで、累積階層は ZF のモデルである。それは弱いモデルとその持ち上げを組み上げたものである。
 <!--/-->
 
 ```agda
-V⊨ZF : Ω♯⁺Resizing ℓ → isZFModel
-V⊨ZF Ω♯⁺r = assemble V⊨ZF₀ (liftV Ω♯⁺r)
+V⊨ZF : NullResizing ℓ → Ω♯Resizing ℓ → isZFModel
+V⊨ZF nr Ω♯r = assemble V⊨ZF₀ (liftV nr Ω♯r)
 ```
 
 <!--en-->
@@ -1135,7 +1011,7 @@ The ledger of the theorem, read off the two records:
 | union | Ω♯-resizing | `Lift₀.unionZ`{.Agda} |
 | power set | Ω♯-resizing | `Lift₀.powerZ`{.Agda} |
 | separation for every formula | null resizing | `separationNullResizing`{.Agda} |
-: Which part of Ω♯⁺-resizing each axiom of ZF consumes in the cumulative hierarchy
+: Which of the two assumptions each axiom of ZF consumes in the cumulative hierarchy
 <!--zh-->
 从两个 record 读出的该定理的账目：
 
@@ -1151,7 +1027,7 @@ The ledger of the theorem, read off the two records:
 | 并 | Ω♯ 降级 | `Lift₀.unionZ`{.Agda} |
 | 幂集 | Ω♯ 降级 | `Lift₀.powerZ`{.Agda} |
 | 对任意公式分离 | 零化命题降级 | `separationNullResizing`{.Agda} |
-: 在累积层级中，ZF 的每条公理消耗 Ω♯⁺ 降级的哪一部分
+: 在累积层级中，ZF 的每条公理消耗两条假设中的哪一条
 <!--ja-->
 二つの record から読み取れる、この定理の帳簿は次のとおりである。
 
@@ -1167,7 +1043,7 @@ The ledger of the theorem, read off the two records:
 | 和集合 | Ω♯ リサイズ | `Lift₀.unionZ`{.Agda} |
 | 冪集合 | Ω♯ リサイズ | `Lift₀.powerZ`{.Agda} |
 | 任意の論理式による分出 | 零化命題リサイズ | `separationNullResizing`{.Agda} |
-: 累積階層において、ZF の各公理が Ω♯⁺ リサイズのどの部分を消費するか
+: 累積階層において、ZF の各公理が二つの仮定のどちらを消費するか
 <!--/-->
 
 <!--en-->
@@ -1392,16 +1268,16 @@ The index `inl _`{.Agda} gives the equality directly. The index `inr _`{.Agda} m
 ```
 
 <!--en-->
-**Lemma** (`ΨΦ`{.Agda}) Reading off the truth value of `sub T`{.Agda} returns `T`{.Agda}. By `Ω♯≡`{.Agda} it suffices to give implications in both directions. Suppose that `∅`{.Agda} belongs to `sub T`{.Agda}. If `T`{.Agda} were refuted by `nq`{.Agda}, the membership at the decision `inr nq`{.Agda} would put `∅`{.Agda} in `∅`{.Agda}, which `∅∉∅`{.Agda} forbids. Since `T`{.Agda} is null, `null→stable₀`{.Agda} turns this double negation into a proof of `T`{.Agda}.
+**Lemma** (`ΨΦ`{.Agda}) Reading off the truth value of `sub T`{.Agda} returns `T`{.Agda}. By `Ω♯≡`{.Agda} it suffices to give implications in both directions. Suppose that `∅`{.Agda} belongs to `sub T`{.Agda}. If `T`{.Agda} were refuted by `nq`{.Agda}, the membership at the decision `inr nq`{.Agda} would put `∅`{.Agda} in `∅`{.Agda}, which `∅∉∅`{.Agda} forbids. Since `T`{.Agda} is null, its nullness applied to `T`{.Agda} itself, whose double negation we now have, with the identity as the map, turns this double negation into a proof of `T`{.Agda}.
 <!--zh-->
-**引理** (`ΨΦ`{.Agda}) 读出 `sub T`{.Agda} 的真值，得回 `T`{.Agda}。由 `Ω♯≡`{.Agda}，只需给出两个方向的蕴涵。设 `∅`{.Agda} 属于 `sub T`{.Agda}。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则在判定 `inr nq`{.Agda} 处的成员关系会把 `∅`{.Agda} 放进 `∅`{.Agda}，这被 `∅∉∅`{.Agda} 禁止。因为 `T`{.Agda} 是零化命题，`null→stable₀`{.Agda} 把这个双重否定变成 `T`{.Agda} 的证明。
+**引理** (`ΨΦ`{.Agda}) 读出 `sub T`{.Agda} 的真值，得回 `T`{.Agda}。由 `Ω♯≡`{.Agda}，只需给出两个方向的蕴涵。设 `∅`{.Agda} 属于 `sub T`{.Agda}。若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则在判定 `inr nq`{.Agda} 处的成员关系会把 `∅`{.Agda} 放进 `∅`{.Agda}，这被 `∅∉∅`{.Agda} 禁止。因为 `T`{.Agda} 是零化命题，把它的零化性质用在 `T`{.Agda} 自身上 (其双重否定刚刚得到)，并取恒等映射，就把这个双重否定变成 `T`{.Agda} 的证明。
 <!--ja-->
-**補題** (`ΨΦ`{.Agda}) `sub T`{.Agda} の真理値を読み取ると `T`{.Agda} に戻る。`Ω♯≡`{.Agda} により、両方向の含意を与えれば十分である。`∅`{.Agda} が `sub T`{.Agda} に属するとする。`T`{.Agda} が `nq`{.Agda} で反駁されるとすれば、判定 `inr nq`{.Agda} での帰属関係が `∅`{.Agda} を `∅`{.Agda} に属させるが、`∅∉∅`{.Agda} がこれを禁じる。`T`{.Agda} は零化命題なので、`null→stable₀`{.Agda} がこの二重否定を `T`{.Agda} の証明に変える。
+**補題** (`ΨΦ`{.Agda}) `sub T`{.Agda} の真理値を読み取ると `T`{.Agda} に戻る。`Ω♯≡`{.Agda} により、両方向の含意を与えれば十分である。`∅`{.Agda} が `sub T`{.Agda} に属するとする。`T`{.Agda} が `nq`{.Agda} で反駁されるとすれば、判定 `inr nq`{.Agda} での帰属関係が `∅`{.Agda} を `∅`{.Agda} に属させるが、`∅∉∅`{.Agda} がこれを禁じる。`T`{.Agda} は零化命題なので、その零化性を `T`{.Agda} 自身 (その二重否定はいま得られている) に恒等写像とともに適用すると、この二重否定が `T`{.Agda} の証明に変わる。
 <!--/-->
 
 ```agda
   ΨΦ : (T : Ω♯ ℓ) → Ψ (Φ T) ≡ T
-  ΨΦ T = Ω♯≡ (λ h → null→stable₀ (T .fst) (T .snd) λ nq → ∅∉∅ (invEq (∈-small ∅ (sub T) .snd) h (inr nq)))
+  ΨΦ T = Ω♯≡ (λ h → T .snd (T .fst) (λ nq → ∅∉∅ (invEq (∈-small ∅ (sub T) .snd) h (inr nq))) λ t → t)
              (λ q → equivFun (∈-small ∅ (sub T) .snd) (in∅ q))
     where
 ```

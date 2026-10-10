@@ -12,15 +12,16 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( isEssSmall; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import Base.InternalLEM using ( isEssSmall )
 ```
 
 <!--en-->
-This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是[层]{.term-ref #sheaf}；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是[层]{.term-ref #sheaf}；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -30,8 +31,9 @@ module V.Presentation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
-        ; isSheafHProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯; extract )
-open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
+        ; isSheafHProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; absurd♯; extract )
+open import Base.Resizing using ( module Encoding )
+open import Base.InternalLEM using ( hasSize; isPropIsEssSmall; ∥∥♯-small )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath
@@ -659,6 +661,59 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ↪-inj {v} {m} {n} p = sym (retEq ⟪ v ⟫≃ m)
   ∙ cong (invEq ⟪ v ⟫≃) (Σ≡Prop (λ z → isProp∈ᵗ z v) p)
   ∙ retEq ⟪ v ⟫≃ n
+```
+
+<!--en-->
+**Lemma** (`∃∈-small`{.Agda}) A sheaf existential bounded by the members of a set `v`{.Agda} has a small copy as soon as its condition `B`{.Agda} has small copies `sB`{.Agda}. The witnesses can be traded for names: the small type of names `m`{.Agda} of `⟪ v ⟫`{.Agda} at which the small copy of `B`{.Agda} holds has maps to and from the type of witnesses. The map `to`{.Agda} sends a witness `z`{.Agda} to its name given by `∈-asFiber`{.Agda}, transporting the condition along the path, and `from`{.Agda} reads a name back as the member `⟪ v ⟫↪ m`{.Agda}, with `member`{.Agda}. So `∥∥♯-small`{.Agda} gives the copy, with no resizing beyond the presentation itself.
+<!--zh-->
+**引理** (`∃∈-small`{.Agda}) 以集合 `v`{.Agda} 的成员为界的层化存在量化，只要其条件 `B`{.Agda} 有小副本 `sB`{.Agda}，就有小副本。见证可以换成名字：使 `B`{.Agda} 的小副本成立的那些 `⟪ v ⟫`{.Agda} 中的名字 `m`{.Agda} 构成一个小类型，它与见证的类型之间有来回映射。映射 `to`{.Agda} 把见证 `z`{.Agda} 送到 `∈-asFiber`{.Agda} 给出的名字，并沿路径搬运条件；`from`{.Agda} 借 `member`{.Agda} 把名字读回为成员 `⟪ v ⟫↪ m`{.Agda}。于是 `∥∥♯-small`{.Agda} 给出副本，除呈现本身之外不用任何降级。
+<!--ja-->
+**補題** (`∃∈-small`{.Agda}) 集合 `v`{.Agda} の成員で有界な層化存在量化は、条件 `B`{.Agda} が小さな複製 `sB`{.Agda} をもてば小さな複製をもつ。証人は名前と交換できる。`B`{.Agda} の小さな複製が成り立つ `⟪ v ⟫`{.Agda} の名前 `m`{.Agda} のなす小さな型は、証人の型との間に往復の写像をもつ。写像 `to`{.Agda} は証人 `z`{.Agda} を `∈-asFiber`{.Agda} が与える名前に送り、条件をパスに沿って運ぶ。`from`{.Agda} は `member`{.Agda} を用いて名前を成員 `⟪ v ⟫↪ m`{.Agda} として読み戻す。したがって `∥∥♯-small`{.Agda} が複製を与え、提示そのもの以外にリサイズは使わない。
+<!--/-->
+
+```agda
+∃∈-small : ∀ {ℓb} (v : V♯) (B : V♯ → hProp ℓb) → ((z : V♯) → hasSize ℓ (B z))
+         → hasSize ℓ ∥ Σ[ z ∶ V♯ ] ((z ∈ᵗ v) × ⟨ B z ⟩) ∥♯ₚ[ ℓ ]
+```
+
+<!--en-->
+**Proof** `∥∥♯-small`{.Agda} is applied to the small type of names and the two maps below.
+<!--zh-->
+**证明** 把 `∥∥♯-small`{.Agda} 用于名字的小类型与下面的两个映射。
+<!--ja-->
+**証明** 名前の小さな型と以下の二つの写像に `∥∥♯-small`{.Agda} を適用する。
+<!--/-->
+
+```agda
+∃∈-small v B sB = ∥∥♯-small (Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩) to from
+  where
+```
+
+<!--en-->
+The map `to`{.Agda} names a witness by `∈-asFiber`{.Agda} and transports the condition back along the path from the named member.
+<!--zh-->
+映射 `to`{.Agda} 用 `∈-asFiber`{.Agda} 为见证命名，并沿从所命名成员出发的路径反向搬运条件。
+<!--ja-->
+写像 `to`{.Agda} は `∈-asFiber`{.Agda} で証人に名前を付け、名指された成員からのパスに沿って条件を逆向きに運ぶ。
+<!--/-->
+
+```agda
+  to : Σ[ z ∶ V♯ ] ((z ∈ᵗ v) × ⟨ B z ⟩) → Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩
+  to (z , z∈ , b) = ∈-asFiber z∈ .fst
+    , equivFun (sB (⟪ v ⟫↪ (∈-asFiber z∈ .fst)) .snd) (subst (λ w → ⟨ B w ⟩) (sym (∈-asFiber z∈ .snd)) b)
+```
+
+<!--en-->
+The map `from`{.Agda} reads a name back as the member `⟪ v ⟫↪ m`{.Agda}, which belongs to `v`{.Agda} by `member`{.Agda}.
+<!--zh-->
+映射 `from`{.Agda} 把名字读回为成员 `⟪ v ⟫↪ m`{.Agda}，由 `member`{.Agda}，它属于 `v`{.Agda}。
+<!--ja-->
+写像 `from`{.Agda} は名前を成員 `⟪ v ⟫↪ m`{.Agda} として読み戻す。それは `member`{.Agda} により `v`{.Agda} に属する。
+<!--/-->
+
+```agda
+  from : Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩ → Σ[ z ∶ V♯ ] ((z ∈ᵗ v) × ⟨ B z ⟩)
+  from (m , s) = ⟪ v ⟫↪ m , member v m , invEq (sB (⟪ v ⟫↪ m) .snd) s
 ```
 
 <!--en-->

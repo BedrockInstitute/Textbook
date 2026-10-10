@@ -12,24 +12,23 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines `shapedAt`{.Agda}, a bounded formula saying that every member of a set is a well-formed key, an arity paired with one of the ten constructor tags and the data that the tag calls for. It proves in both directions that satisfying `shapedAt`{.Agda} is equivalent to an explicit description of each member, recovers and constructs term codes, combines shapedness with closedness so that each member peels into its immediate parts, and shows that the subformula closure of a formula is well shaped. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter defines `shapedAt`{.Agda}, a bounded formula saying that every member of a set is a well-formed key, an arity paired with one of the ten constructor tags and the data that the tag calls for. It proves in both directions that satisfying `shapedAt`{.Agda} is equivalent to an explicit description of each member, recovers and constructs term codes, combines shapedness with closedness so that each member peels into its immediate parts, and shows that the subformula closure of a formula is well shaped. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章定义 `shapedAt`{.Agda}，这是一条有界公式，说一个集合的每个成员都是良构的键，即元数与十种构造子标签之一以及该标签所需数据配成的对。本章对两个方向证明：满足 `shapedAt`{.Agda} 等价于对每个成员的显式刻画；本章还恢复并构造项的码，把良构性与封闭性结合起来，使每个成员可以剥离出它的直接部分，并证明一条公式的子公式闭包是良构的。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章定义 `shapedAt`{.Agda}，这是一条有界公式，说一个集合的每个成员都是良构的键，即元数与十种构造子标签之一以及该标签所需数据配成的对。本章对两个方向证明：满足 `shapedAt`{.Agda} 等价于对每个成员的显式刻画；本章还恢复并构造项的码，把良构性与封闭性结合起来，使每个成员可以剥离出它的直接部分，并证明一条公式的子公式闭包是良构的。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は有界な論理式 `shapedAt`{.Agda} を定義する。これは、集合のすべての要素が整形式の鍵、すなわちアリティと十個の構成子のタグの一つ、およびそのタグが求めるデータとの対であることを述べる。`shapedAt`{.Agda} を満たすことが各要素の明示的な記述と同値であることを両方向に証明し、項の符号を復元し構成し、整形式性と閉性を結びつけて各要素をその直接の部分に剥がせるようにし、論理式の部分式の閉包が整形式であることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界な論理式 `shapedAt`{.Agda} を定義する。これは、集合のすべての要素が整形式の鍵、すなわちアリティと十個の構成子のタグの一つ、およびそのタグが求めるデータとの対であることを述べる。`shapedAt`{.Agda} を満たすことが各要素の明示的な記述と同値であることを両方向に証明し、項の符号を復元し構成し、整形式性と閉性を結びつけて各要素をその直接の部分に剥がせるようにし、論理式の部分式の閉包が整形式であることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.CodeShape {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Coding.CodeShape {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇
@@ -37,16 +36,16 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_; sucV )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; #mono; module VCode )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
-open import L.Coding.Closure {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr; #mono; module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
+open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
-open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( key; codeL; codeTmL; closure-inv )
-open import L.Coding.SubformulaClosure {ℓ} Ω♯⁺r using ( clo )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∈#-elim )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( key; codeL; codeTmL; closure-inv )
+open import L.Coding.SubformulaClosure {ℓ} Ω♯r using ( clo )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
 
 <!--en-->

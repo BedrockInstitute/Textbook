@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter assigns to each constructible set the index of the least stage that contains it. It first shows that a property of ordinals valued in null propositions with small copies, once some ordinal satisfies it, has a least such ordinal, `LeastOrd`{.Agda}, unique by `least-unique`{.Agda} and extracted from a sheaf existential; specializing to membership in a stage gives the function `stage`{.Agda}, with `stage-ord`{.Agda}, `stage-mem`{.Agda} and `stage-earliest`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章为每个可构造集合指定包含它的最小[层]{.term-ref #stage}的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一[层]{.term-ref #stage}这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章为每个可构造集合指定包含它的最小[层]{.term-ref #stage}的索引。首先证明：对取值于零化命题且有小副本的序数性质，只要某个序数满足它，就存在满足它的最小序数 `LeastOrd`{.Agda}，其唯一性由 `least-unique`{.Agda} 给出，并从层化存在量化中提取；再特化为属于某一[层]{.term-ref #stage}这一性质，便得到函数 `stage`{.Agda}，以及 `stage-ord`{.Agda}、`stage-mem`{.Agda} 与 `stage-earliest`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は各構成可能集合に、それを含む最小の[段階の添字]{.term-intro #stage-index}を割り当てる。まず、零化命題に値をとり小さな複製をもつ順序数の性質は、ある順序数がそれを満たせば、それを満たす最小の順序数 `LeastOrd`{.Agda} をもち、その一意性は `least-unique`{.Agda} で与えられ、層化存在量化から取り出されることを示す。次に段階への所属という性質に特殊化して関数 `stage`{.Agda} と、`stage-ord`{.Agda}、`stage-mem`{.Agda}、`stage-earliest`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -29,12 +29,11 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; null¬; extract )
-open import Base.Resizing using ( hasSize )
-open import Base.InternalClassical using ( byCasesˢ; ¬¬→∥∥♯₀ )
+  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; extract )
+open import Base.InternalLEM using ( hasSize; byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; ∈-small )
-open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Presentation {ℓ} Ω♯r using ( ∃∈-small )
 open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; Lset; isL )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
@@ -65,7 +64,6 @@ As in the previous chapters, we work in the hierarchy with its structure `𝒮�
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
 ```
 
 <!--en-->
@@ -290,27 +288,16 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 ```
 
 <!--en-->
-`Smaller`{.Agda} has a small copy: the double negation of the mere existence of a name in `⟪ α ⟫`{.Agda} whose member satisfies the small copy of `P`{.Agda}. At level `ℓ`{.Agda} that double negation is the sheaf existential (`¬¬→∥∥♯₀`{.Agda}), and `∈-asFiber`{.Agda} gives every element of `α`{.Agda} a name.
+`Smaller`{.Agda} has a small copy, by `∃∈-small`{.Agda}: it is a sheaf existential bounded by the members of `α`{.Agda}, and the bounded property `P`{.Agda} has small copies `sP`{.Agda}.
 <!--zh-->
-`Smaller`{.Agda} 有小副本：它是「`⟪ α ⟫`{.Agda} 中存在一个名字，其成员满足 `P`{.Agda} 的小副本」这一仅仅存在的双重否定。在等级 `ℓ`{.Agda} 上，这个双重否定就是层化存在量化 (`¬¬→∥∥♯₀`{.Agda})，而 `∈-asFiber`{.Agda} 为 `α`{.Agda} 的每个元素给出名字。
+由 `∃∈-small`{.Agda}，`Smaller`{.Agda} 有小副本：它是以 `α`{.Agda} 的成员为界的层化存在量化，而受界的性质 `P`{.Agda} 有小副本 `sP`{.Agda}。
 <!--ja-->
-`Smaller`{.Agda} は小さな複製をもつ。それは、`⟪ α ⟫`{.Agda} の中に、成員が `P`{.Agda} の小さな複製を満たす名前が単に存在することの二重否定である。レベル `ℓ`{.Agda} ではその二重否定が層化存在量化であり (`¬¬→∥∥♯₀`{.Agda})、`∈-asFiber`{.Agda} は `α`{.Agda} のすべての要素に名前を与える。
+`∃∈-small`{.Agda} により、`Smaller`{.Agda} は小さな複製をもつ。これは `α`{.Agda} の要素で有界な層化存在量化であり、有界にされる性質 `P`{.Agda} は小さな複製 `sP`{.Agda} をもつからである。
 <!--/-->
 
 ```agda
-      W : hProp ℓ
-      W = ∃[ m ∶ ⟪ α ⟫ ] sP (⟪ α ⟫↪ m) .fst
-```
-
-```agda
       smallSmaller : hasSize ℓ Smaller
-      smallSmaller = ¬ ¬ W , propBiimpl→Equiv ⟨ Smaller ⟩isProp ⟨ ¬ ¬ W ⟩isProp
-        (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
-           k ∣ ∈-asFiber (u .snd .fst) .fst
-             , equivFun (sP (⟪ α ⟫↪ (∈-asFiber (u .snd .fst) .fst)) .snd)
-                 (subst (λ β → ⟨ P β ⟩♯) (sym (∈-asFiber (u .snd .fst) .snd)) (u .snd .snd)) ∣₁)
-        (λ nn → map♯ (λ w → ⟪ α ⟫↪ (w .fst) , member α (w .fst) , invEq (sP (⟪ α ⟫↪ (w .fst)) .snd) (w .snd))
-                     (¬¬→∥∥♯₀ nn))
+      smallSmaller = ∃∈-small α (λ β → P β .fst) sP
 ```
 
 <!--en-->

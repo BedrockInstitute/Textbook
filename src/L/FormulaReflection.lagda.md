@@ -12,26 +12,25 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves reflection for an arbitrary formula: for any formula and any ordinal, `mkReflect`{.Agda} produces a larger ordinal such that, for parameters lying in the corresponding stage, the formula holds in the constructible universe exactly when its relativization to that stage holds. The stage is built by combining the existential reflection step for every quantifier of the formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves reflection for an arbitrary formula: for any formula and any ordinal, `mkReflect`{.Agda} produces a larger ordinal such that, for parameters lying in the corresponding stage, the formula holds in the constructible universe exactly when its relativization to that stage holds. The stage is built by combining the existential reflection step for every quantifier of the formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明任意公式的反射：对任意公式和任意序数，`mkReflect`{.Agda} 给出一个更大的序数，使得对落在相应[层]{.term-ref #stage}中的参数，该公式在可构造宇宙中成立，当且仅当它相对化到该[层]{.term-ref #stage}后成立。这一[层]{.term-ref #stage}由公式中每个量词的存在反射步骤合并而成。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明任意公式的反射：对任意公式和任意序数，`mkReflect`{.Agda} 给出一个更大的序数，使得对落在相应[层]{.term-ref #stage}中的参数，该公式在可构造宇宙中成立，当且仅当它相对化到该[层]{.term-ref #stage}后成立。这一[层]{.term-ref #stage}由公式中每个量词的存在反射步骤合并而成。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は任意の論理式に対する反映を証明する。任意の論理式と任意の順序数に対して、`mkReflect`{.Agda} はより大きい順序数を与え、対応する段階にあるパラメータについて、その論理式が構成可能宇宙で成り立つことは、その段階への相対化が成り立つことと同値になる。この段階は、論理式の各量化子に対する存在反映の手順を組み合わせて作られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は任意の論理式に対する反映を証明する。任意の論理式と任意の順序数に対して、`mkReflect`{.Agda} はより大きい順序数を与え、対応する段階にあるパラメータについて、その論理式が構成可能宇宙で成り立つことは、その段階への相対化が成り立つことと同値になる。この段階は、論理式の各量化子に対する存在反映の手順を組み合わせて作られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.FormulaReflection {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.FormulaReflection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.InternalLEM using ( null→stableˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇
@@ -40,12 +39,12 @@ open import FOL.Manipulation.ConstantBounding using ( BoundedTm; BoundedFo )
 open import FOL.Manipulation.Relativization using ( relativize; module Correct )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅ )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅-ord; bound2 )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
-open import L.Axioms.Separation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Below′; liftFoTo; mkBoundedFo )
-open import L.ExistentialReflection {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( ∅ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans )
+open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; bound2 )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Axioms.Separation {ℓ} Ω♯r using ( Below′; liftFoTo; mkBoundedFo )
+open import L.ExistentialReflection {ℓ} nr Ω♯r
   using ( Below; LsetEnv; pickStage; ClosedFor; module Ladder; module Single )
 ```
 
@@ -67,18 +66,6 @@ Reflection for an arbitrary formula `φ`{.Agda} finds a stage such that the quan
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-```
-
-<!--en-->
-Every null proposition is stable, that is, it holds as soon as its negation is refuted. The reflection of a universal quantifier uses this fact in the form `null→stable`{.Agda}.
-<!--zh-->
-每个零化命题都是稳定的，即只要它的否定被反驳，它就成立。全称量词的反射用到这一事实，其形式是 `null→stable`{.Agda}。
-<!--ja-->
-零化命題はすべて安定であり、その否定が反駁されればそれ自身が成り立つ。全称量化子の反映はこの事実を `null→stable`{.Agda} の形で使う。
-<!--/-->
-
-```agda
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable )
 ```
 
 <!--en-->
@@ -855,16 +842,17 @@ For the forward direction, a universal statement holds in particular for the ele
 ```
 
 <!--en-->
-For the backward direction, let the restricted statement hold and let `x`{.Agda} be any constructible set. The satisfaction of the body at `x`{.Agda} is a null proposition, hence stable, so it suffices to refute its negation. Suppose the body fails at `x`{.Agda}. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails.
+For the backward direction, let the restricted statement hold and let `x`{.Agda} be any constructible set. The satisfaction of the body at `x`{.Agda} is a null proposition at level `ℓ-suc ℓ`{.Agda}. Null resizing `nr`{.Agda} gives it a small copy, and a null proposition with a small copy is stable by `null→stableˢ`{.Agda}, so it suffices to refute its negation. Suppose the body fails at `x`{.Agda}. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails.
 <!--zh-->
-反向：设受限的陈述成立，并设 `x`{.Agda} 是任意可构造集合。主体在 `x`{.Agda} 处的满足是零化命题，因而是稳定的，所以只需反驳它的否定。设主体在 `x`{.Agda} 处不成立。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。
+反向：设受限的陈述成立，并设 `x`{.Agda} 是任意可构造集合。主体在 `x`{.Agda} 处的满足是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。零化命题降级 `nr`{.Agda} 给它一个小副本，而有小副本的零化命题由 `null→stableˢ`{.Agda} 是稳定的，所以只需反驳它的否定。设主体在 `x`{.Agda} 处不成立。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。
 <!--ja-->
-逆方向では、制限した主張が成り立つとし、`x`{.Agda} を任意の構成可能集合とする。本体の `x`{.Agda} での充足は零化命題であり、したがって安定なので、その否定が矛盾することを示せば足りる。本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証拠が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証拠 `q`{.Agda} がある。
+逆方向では、制限した主張が成り立つとし、`x`{.Agda} を任意の構成可能集合とする。本体の `x`{.Agda} での充足はレベル `ℓ-suc ℓ`{.Agda} の零化命題である。零化命題リサイズ `nr`{.Agda} がその小さな複製を与え、小さな複製をもつ零化命題は `null→stableˢ`{.Agda} により安定なので、その否定が矛盾することを示せば足りる。本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証拠が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証拠 `q`{.Agda} がある。
 <!--/-->
 
 ```agda
       bwd : ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯ → ⟨ γ ⊨ (∀̇ χ) ⟩♯
-      bwd H x = null→stable (((x ∷ γ) ⊨ χ) .fst) (((x ∷ γ) ⊨ χ) .snd) λ nsat →
+      bwd H x = null→stableˢ (((x ∷ γ) ⊨ χ) .fst) (nr (((x ∷ γ) ⊨ χ) .fst) (((x ∷ γ) ⊨ χ) .snd))
+                              (((x ∷ γ) ⊨ χ) .snd) λ nsat →
         rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) collide
           (cl γ bγ ∣ x , (λ sat → lift (nsat sat)) ∣♯) .lower
         where

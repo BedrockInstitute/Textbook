@@ -12,45 +12,44 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the bounded subset theorem: for an infinite internal cardinal and a constructible set all of whose members lie in the cardinal, there is, as a sheaf existential, an ordinal whose stage contains the set and which admits a coded injection into the cardinal (`internal-bounded-subset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the bounded subset theorem: for an infinite internal cardinal and a constructible set all of whose members lie in the cardinal, there is, as a sheaf existential, an ordinal whose stage contains the set and which admits a coded injection into the cardinal (`internal-bounded-subset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明有界子集定理：对一个无穷的内部基数，以及一个其全部元素都属于该基数的可构造集合，在层化存在量化的意义下存在一个序数，其[层]{.term-ref #stage}包含该集合，且该序数有到该基数的编码单射 (`internal-bounded-subset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明有界子集定理：对一个无穷的内部基数，以及一个其全部元素都属于该基数的可构造集合，在层化存在量化的意义下存在一个序数，其[层]{.term-ref #stage}包含该集合，且该序数有到该基数的编码单射 (`internal-bounded-subset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は有界部分集合定理を証明する。無限な内部基数と、その要素がすべてその基数に属する構成可能集合に対して、層化存在量化の意味で、その段階がこの集合を含み、かつその基数への符号化された単射をもつ順序数が存在する (`internal-bounded-subset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は有界部分集合定理を証明する。無限な内部基数と、その要素がすべてその基数に属する構成可能集合に対して、層化存在量化の意味で、その段階がこの集合を含み、かつその基数への符号化された単射をもつ順序数が存在する (`internal-bounded-subset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.BoundedSubset {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.BoundedSubset {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ω; sucV; #_; ⁅_⁆s )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #∈ω )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
-open import L.Axioms.Numerals {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pairʟ )
-open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
-open import L.Cardinal {ℓ} Ω♯⁺r using ( InjL; IsCardinalL )
-open import L.GCH.Assembly {ℓ} Ω♯⁺r using ( InternalBoundedSubset )
-open import L.InjectionComposition {ℓ} Ω♯⁺r using ( inclusion-coded; injl-trans )
-open import L.GCH.SkolemHull {ℓ} Ω♯⁺r
+open import L.Ordinal {ℓ} Ω♯r using ( #∈ω )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
+open import L.GCH.Assembly {ℓ} nr Ω♯r using ( InternalBoundedSubset )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module UnionKit; module HullStage; module HullElemDown )
-open import L.GCH.CardinalSquareLaw {ℓ} Ω♯⁺r using ( prodL; ω⊆; pair-law )
-open import L.GCH.AdequateStages {ℓ} Ω♯⁺r using ( superadequate-above; Superadequate )
-open import L.GCH.StageCountingTools {ℓ} Ω♯⁺r using ( move )
-open import L.GCH.StageInjection {ℓ} Ω♯⁺r using ( stage-counted; module Site )
-open import L.GCH.OmegaRecursion {ℓ} Ω♯⁺r using ( pairʟ-in )
-open import L.GCH.HullCounting {ℓ} Ω♯⁺r
+open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; ω⊆; pair-law )
+open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( superadequate-above; Superadequate )
+open import L.GCH.StageCountingTools {ℓ} nr Ω♯r using ( move )
+open import L.GCH.StageInjection {ℓ} nr Ω♯r using ( stage-counted; module Site )
+open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( pairʟ-in )
+open import L.GCH.HullCounting {ℓ} nr Ω♯r
   using ( ord⊆Lset; module Union2; tag-union; module Point; module Count )
 ```
 

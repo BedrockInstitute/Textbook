@@ -12,37 +12,36 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the reflection step for a single existential formula: parameters drawn from an ordinal stage receive an answering stage, the least one that holds a witness, and iterating this step along a ladder of ordinals gives a [limit stage]{.term-ref #limit-stage} `top`{.Agda} that is closed under witnesses. For parameters in that stage, the existential formula holds in the constructible universe exactly when it has a witness in the stage (`reflect`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the reflection step for a single existential formula: parameters drawn from an ordinal stage receive an answering stage, the least one that holds a witness, and iterating this step along a ladder of ordinals gives a [limit stage]{.term-ref #limit-stage} `top`{.Agda} that is closed under witnesses. For parameters in that stage, the existential formula holds in the constructible universe exactly when it has a witness in the stage (`reflect`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明单个存在公式的反射步骤：取自某个序数[层]{.term-ref #stage}的参数获得一个应答[层]{.term-ref #stage}，即含有见证的最小[层]{.term-ref #stage}；沿一列序数梯子迭代这一步骤，得到对见证封闭的[极限层]{.term-ref #limit-stage} `top`{.Agda}。对该[层]{.term-ref #stage}中的参数，存在公式在可构造宇宙中成立，当且仅当它在该[层]{.term-ref #stage}中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章证明单个存在公式的反射步骤：取自某个序数[层]{.term-ref #stage}的参数获得一个应答[层]{.term-ref #stage}，即含有见证的最小[层]{.term-ref #stage}；沿一列序数梯子迭代这一步骤，得到对见证封闭的[极限层]{.term-ref #limit-stage} `top`{.Agda}。对该[层]{.term-ref #stage}中的参数，存在公式在可构造宇宙中成立，当且仅当它在该[层]{.term-ref #stage}中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.ExistentialReflection {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.ExistentialReflection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; module Connectives )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical )
+open import Base.ResizedLEM using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
-open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LeastOrd; leastOrd )
+open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
+open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
 
 <!--en-->
@@ -66,15 +65,15 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-Classical reasoning is available inside the null propositions. The module `Classical`{.Agda}, instantiated with null resizing `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda}, provides `byCases`{.Agda}: a null goal can be proved by cases on any proposition of the large universe, with no decision made from outside. It is used once below, to distinguish whether the existential holds.
+Classical reasoning is available inside the null propositions. The module `Classical`{.Agda}, instantiated with the null resizing `nr`{.Agda} of this chapter, provides `byCases`{.Agda}: a null goal can be proved by cases on any proposition of the large universe, with no decision made from outside. It is used once below, to distinguish whether the existential holds.
 <!--zh-->
-经典推理在零化命题内部可用。模块 `Classical`{.Agda} 以零化命题降级 `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda} 实例化，提供 `byCases`{.Agda}：零化的目标可以对大宇宙中的任意命题分情形来证明，而无需从外部作出判定。它在下面只用一次，用来区分存在命题是否成立。
+经典推理在零化命题内部可用。模块 `Classical`{.Agda} 以本章的零化命题降级 `nr`{.Agda} 实例化，提供 `byCases`{.Agda}：零化的目标可以对大宇宙中的任意命题分情形来证明，而无需从外部作出判定。它在下面只用一次，用来区分存在命题是否成立。
 <!--ja-->
-古典的な推論は零化命題の内部で使える。モジュール `Classical`{.Agda} を零化命題リサイズ `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda} で実例化すると `byCases`{.Agda} が得られる。これは、零化命題であるゴールを大きな宇宙の任意の命題についての場合分けで証明でき、外部からの判定を必要としない。以下で一度だけ、存在命題が成り立つかどうかを区別するために使う。
+古典的な推論は零化命題の内部で使える。モジュール `Classical`{.Agda} を本章の零化命題リサイズ `nr`{.Agda} で実例化すると `byCases`{.Agda} が得られる。これは、零化命題であるゴールを大きな宇宙の任意の命題についての場合分けで証明でき、外部からの判定を必要としない。以下で一度だけ、存在命題が成り立つかどうかを区別するために使う。
 <!--/-->
 
 ```agda
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( byCases )
+open Classical nr using ( byCases )
 ```
 
 <!--en-->
@@ -365,7 +364,7 @@ The goal is the truncated existence of an answering ordinal, as a proposition of
 ```agda
 opaque
   pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → LeastOrd (Answers ψ ρ)
-  pick ψ ρ = leastOrd (Answers ψ ρ) (λ σ → Ω♯⁺Resizing→NullResizing Ω♯⁺r (Answers ψ ρ σ .fst) (Answers ψ ρ σ .snd)) (answered ψ ρ)
+  pick ψ ρ = leastOrd (Answers ψ ρ) (λ σ → nr (Answers ψ ρ σ .fst) (Answers ψ ρ σ .snd)) (answered ψ ρ)
 ```
 
 <!--en-->

@@ -12,36 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is a null proposition, so null resizing, one half of Ω♯⁺-resizing, makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is a null proposition, so null resizing makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；可构造性是零化命题，所以 Ω♯⁺ 降级的一半，即零化命题降级，使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；可构造性是零化命题，所以零化命题降级使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。構成可能性は零化命題なので、Ω♯⁺ リサイズの半分である零化命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。構成可能性は零化命題なので、零化命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Axioms.Power {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Axioms.Power {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
 import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒫V; power← )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( boundingOrd )
-open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( LsetS )
-open import L.Axioms.Full {ℓ} Ω♯⁺r using ( hasSeparationL )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( 𝒫V; power← )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
+open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 ```
 
 <!--en-->
@@ -139,16 +138,16 @@ module Bound (a : S) where
 ```
 
 <!--en-->
-For every set `v`{.Agda}, constructibility `isL v`{.Agda} is a null proposition by `nullIsL v`{.Agda}. Null resizing, in the form `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda}, therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
+For every set `v`{.Agda}, constructibility `isL v`{.Agda} is a null proposition by `nullIsL v`{.Agda}. Null resizing `nr`{.Agda} therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
 <!--zh-->
-对每个集合 `v`{.Agda}，`nullIsL v`{.Agda} 说明可构造性 `isL v`{.Agda} 是零化命题。因此零化命题降级，即 `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda}，给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
+对每个集合 `v`{.Agda}，`nullIsL v`{.Agda} 说明可构造性 `isL v`{.Agda} 是零化命题。因此零化命题降级 `nr`{.Agda} 给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
 <!--ja-->
-任意の集合 `v`{.Agda} について、`nullIsL v`{.Agda} により構成可能性 `isL v`{.Agda} は零化命題である。したがって零化命題リサイズ、すなわち `Ω♯⁺Resizing→NullResizing Ω♯⁺r`{.Agda} は、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
+任意の集合 `v`{.Agda} について、`nullIsL v`{.Agda} により構成可能性 `isL v`{.Agda} は零化命題である。したがって零化命題リサイズ `nr`{.Agda} は、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
 <!--/-->
 
 ```agda
     rsz : (v : V♯) → Σ[ Q ∶ hProp ℓ ] (⟨ isL v ⟩ ≃ ⟨ Q ⟩)
-    rsz v = Ω♯⁺Resizing→NullResizing Ω♯⁺r (isL v) (nullIsL v)
+    rsz v = nr (isL v) (nullIsL v)
 ```
 
 <!--en-->

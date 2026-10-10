@@ -830,17 +830,19 @@ notes = "The HoTT Book distinguishes equivalence of types from mere maps in both
 [[term]]
 category = "Type theory"
 id = "propositional-resizing"
+auto_exclude_zh = ["零化命题降级", "稳定命题降级", "覆盖命题降级"]
+auto_exclude_ja = ["零化命題リサイズ", "安定命題リサイズ", "被覆命題リサイズ"]
 audience = "reader"
 en = "propositional resizing"
 zh = "命题降级"
 ja = "命題リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative one universe level down."
-recap_zh = "命题降级为每个命题在低一个宇宙等级中选取一个类型等价的代表。"
-recap_ja = "命題リサイズは、各命題を一つ下の宇宙レベルにある型同値な代表で置き換える。"
+recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative one universe level down. It is equivalent to null resizing together with covered resizing."
+recap_zh = "命题降级为每个命题在低一个宇宙等级中选取一个类型等价的代表。它等价于零化命题降级与覆盖命题降级之合取。"
+recap_ja = "命題リサイズは、各命題を一つ下の宇宙レベルにある型同値な代表で置き換える。零化命題リサイズと被覆命題リサイズを合わせたものと同値である。"
 avoid = ["zh:换级", "zh:命题降层", "zh:命题降成"]
-notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级)."
+notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级). 2026-10-10 atoms restructure: PropResizing is no longer an Agda definition; prose only (Base.Resizing, composite principles)."
 
 [[term]]
 category = "Type theory"
@@ -851,11 +853,11 @@ zh = "Ω⁺ 降级"
 ja = "Ω⁺ リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Ω⁺-resizing presents the proposition universe `hProp (ℓ-suc ℓ)`{.Agda} by a type at level `ℓ`{.Agda}. It is equivalent to propositional resizing together with Ω-resizing."
-recap_zh = "Ω⁺ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现命题宇宙 `hProp (ℓ-suc ℓ)`{.Agda}。它等价于命题降级与 Ω 降级之合取。"
-recap_ja = "Ω⁺ リサイズは、命題宇宙 `hProp (ℓ-suc ℓ)`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。命題リサイズと Ω リサイズを合わせたものと同値である。"
+recap_en = "Ω⁺-resizing says that the proposition universe `hProp (ℓ-suc ℓ)`{.Agda} is equivalent to a type at level `ℓ`{.Agda}. It is equivalent to null resizing, covered resizing, Ω♯-resizing and Ωⁱʳʳ-resizing together."
+recap_zh = "Ω⁺ 降级说命题宇宙 `hProp (ℓ-suc ℓ)`{.Agda} 等价于等级 `ℓ`{.Agda} 上的一个类型。它等价于零化命题降级、覆盖命题降级、Ω♯ 降级与 Ωⁱʳʳ 降级之合取。"
+recap_ja = "Ω⁺ リサイズは、命題宇宙 `hProp (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} の型と同値であることを述べる。零化命題リサイズ、被覆命題リサイズ、Ω♯ リサイズ、Ωⁱʳʳ リサイズを合わせたものと同値である。"
 avoid = ["zh:命题宇宙换级", "zh:命题宇宙降级", "ja:命題宇宙リサイズ"]
-notes = "Owner ruling 2026-09-16: this was the reader-facing name of the two-level ΩResizing. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the id is kept and its renderings are retargeted to Ω⁺-resizing, the code name Ω⁺Resizing ℓ (hProp (ℓ-suc ℓ) is small at ℓ); this is de Jong and Escardó's Ω-Resizing (https://arxiv.org/abs/2111.00482 , Definition 2.4). The same-level principle is the separate entry omega-resizing. The retired zh/ja renderings 命题宇宙降级 / 命題宇宙リサイズ and the en form proposition-universe resizing are historical; zh and ja now use the symbol, Ω⁺ 降级 / Ω⁺ リサイズ."
+notes = "Owner ruling 2026-09-16: this was the reader-facing name of the two-level ΩResizing. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the id is kept and its renderings are retargeted to Ω⁺-resizing, the code name Ω⁺Resizing ℓ (hProp (ℓ-suc ℓ) is small at ℓ); this is de Jong and Escardó's Ω-Resizing (https://arxiv.org/abs/2111.00482 , Definition 2.4). The same-level principle is the separate entry omega-resizing. The retired zh/ja renderings 命题宇宙降级 / 命題宇宙リサイズ and the en form proposition-universe resizing are historical; zh and ja now use the symbol, Ω⁺ 降级 / Ω⁺ リサイズ. 2026-10-10 atoms restructure: Ω⁺Resizing is no longer an Agda definition; prose only (Base.Resizing, composite principles; Origin preface, as the familiar principle from which both assumptions follow)."
 
 [[term]]
 category = "Type theory"
@@ -866,10 +868,10 @@ zh = "Ω 降级"
 ja = "Ω リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Ω-resizing says that the proposition universe `hProp ℓ`{.Agda} is equivalent to a type at its own level `ℓ`{.Agda}."
-recap_zh = "Ω 降级说命题宇宙 `hProp ℓ`{.Agda} 等价于其自身等级 `ℓ`{.Agda} 上的一个类型。"
-recap_ja = "Ω リサイズは、命題宇宙 `hProp ℓ`{.Agda} がそれ自身のレベル `ℓ`{.Agda} の型と同値であることを述べる。"
-notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles."
+recap_en = "Ω-resizing says that the proposition universe `hProp ℓ`{.Agda} is equivalent to a type at its own level `ℓ`{.Agda}. It is equivalent to Ω♯-resizing together with Ωⁱʳʳ-resizing."
+recap_zh = "Ω 降级说命题宇宙 `hProp ℓ`{.Agda} 等价于其自身等级 `ℓ`{.Agda} 上的一个类型。它等价于 Ω♯ 降级与 Ωⁱʳʳ 降级之合取。"
+recap_ja = "Ω リサイズは、命題宇宙 `hProp ℓ`{.Agda} がそれ自身のレベル `ℓ`{.Agda} の型と同値であることを述べる。Ω♯ リサイズと Ωⁱʳʳ リサイズを合わせたものと同値である。"
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles. 2026-10-10 atoms restructure: ΩResizing and Ω⁺Resizing↔PropResizing×ΩResizing are no longer Agda definitions; prose only (Base.Resizing, composite principles)."
 
 [[term]]
 category = "Type theory"
@@ -881,11 +883,11 @@ zh = "Ω♯⁺ 降级"
 ja = "Ω♯⁺ リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Ω♯⁺-resizing presents the truth values `Ω♯⁺ ℓ`{.Agda} of the logic of null propositions by a type at level `ℓ`{.Agda}. It is the book's single assumption, equivalent to null resizing together with Ω♯-resizing."
-recap_zh = "Ω♯⁺ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现零化命题逻辑的真值 `Ω♯⁺ ℓ`{.Agda}。它是本书唯一的假设，等价于零化命题降级与 Ω♯ 降级之合取。"
-recap_ja = "Ω♯⁺ リサイズは、零化命題の論理の真理値 `Ω♯⁺ ℓ`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。本書の唯一の仮定であり、零化命題リサイズと Ω♯ リサイズを合わせたものと同値である。"
+recap_en = "Ω♯⁺-resizing says that the truth values `Ω♯⁺ ℓ`{.Agda} of the logic of null propositions form an essentially small type. It is equivalent to null resizing together with Ω♯-resizing, the two atoms that the book assumes as separate parameters; the book states it only as that conjunction."
+recap_zh = "Ω♯⁺ 降级说零化命题逻辑的真值 `Ω♯⁺ ℓ`{.Agda} 构成本质上小的类型。它等价于零化命题降级与 Ω♯ 降级之合取，本书把这两个原子作为分开的参数假设，只把 Ω♯⁺ 降级陈述为这一合取。"
+recap_ja = "Ω♯⁺ リサイズは、零化命題の論理の真理値 `Ω♯⁺ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。零化命題リサイズと Ω♯ リサイズを合わせたものと同値であり、本書はこの二つの原子を別々の引数として仮定し、Ω♯⁺ リサイズはその連言としてだけ述べる。"
 avoid = ["zh:层化命题宇宙降级", "ja:層化命題宇宙リサイズ"]
-notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯⁺Resizing (formerly ΩResizing♯, en Ω♯-resizing); the id is kept, en becomes Ω♯⁺-resizing and zh/ja use the symbol, Ω♯⁺ 降级 / Ω♯⁺ リサイズ; the earlier 层化命题宇宙降级 / 層化命題宇宙リサイズ are avoid items. Earlier record: Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙降级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题降级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general."
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯⁺Resizing (formerly ΩResizing♯, en Ω♯-resizing); the id is kept, en becomes Ω♯⁺-resizing and zh/ja use the symbol, Ω♯⁺ 降级 / Ω♯⁺ リサイズ; the earlier 层化命题宇宙降级 / 層化命題宇宙リサイズ are avoid items. Earlier record: Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙降级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题降级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general. P2 2026-10-10 (assumption split, owner decision): Ω♯⁺Resizing is no longer an Agda definition and no longer the book's assumption; the book assumes the pair (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ). The entry is kept as a prose-only composite name because Base.Resizing introduces it (term-intro) in the paragraph on composite principles; chapters outside Base no longer mention it."
 
 [[term]]
 category = "Type theory"
@@ -899,7 +901,7 @@ matching = "auto"
 recap_en = "Null resizing gives every null proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is equivalent to internal excluded middle one level above the irrefutable hypotheses."
 recap_zh = "零化命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题提供等级 `ℓ`{.Agda} 上的等价命题。它等价于比不可反驳的假设高一级的内部排中律。"
 recap_ja = "零化命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定より一つ上のレベルでの内部排中律と同値である。"
-notes = "Name of NullResizing, formerly NR (renamed 2026-10-08, dev/resizing/stage3/RENAME.md). Resizing refactor, 2026-10-08. Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching."
+notes = "Name of NullResizing, formerly NR (renamed 2026-10-08, dev/resizing/stage3/RENAME.md). Resizing refactor, 2026-10-08. Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching. P2 2026-10-10: one of the two atoms the book assumes, taken as the separate parameter nr : NullResizing ℓ."
 
 [[term]]
 category = "Type theory"
@@ -914,7 +916,7 @@ recap_en = "Ω♯-resizing says that the small truth values `Ω♯ ℓ`{.Agda} f
 recap_zh = "Ω♯ 降级说小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
 recap_ja = "Ω♯ リサイズは、小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
 avoid = ["zh:稳定命题宇宙降级", "ja:安定命題宇宙リサイズ"]
-notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08."
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08. P2 2026-10-10: one of the two atoms the book assumes, taken as the separate parameter Ω♯r : Ω♯Resizing ℓ."
 
 [[term]]
 category = "Type theory"
@@ -2349,7 +2351,7 @@ audience = "reader"
 en = "internal excluded middle"
 zh = "内部排中律"
 ja = "内部排中律"
-introduced_in = "Base.InternalClassical"
+introduced_in = "Base.InternalLEM"
 matching = "auto"
 recap_en = "Excluded middle inside the logic of null propositions: every `Q : Ω♯⁺ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, which gives proofs by cases of null goals but no external decision."
 recap_zh = "零化命题逻辑内部的排中律：每个 `Q : Ω♯⁺ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}；它可用来对零化目标分情形证明，但不给出外部判定。"
@@ -2657,3 +2659,31 @@ zh = "容器"
 ja = "容器"
 avoid = ["ja:容れ物"]
 notes = "Local name in L.Coding and L.Choice: a set bounding a class so that separation yields its realizer (smallDom, bound). Composed."
+
+[[term]]
+category = "Type theory"
+id = "covered-resizing"
+audience = "reader"
+en = "covered resizing"
+zh = "覆盖命题降级"
+ja = "被覆命題リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Covered resizing gives every proposition at level `ℓ-suc ℓ`{.Agda} that holds in the sheaf existential at level `ℓ`{.Agda}, that is, every proposition covered by irrefutable propositions at level `ℓ`{.Agda}, an equivalent proposition at level `ℓ`{.Agda}. It is free for null propositions, so its content lies outside the sheaf; with null resizing it gives propositional resizing."
+recap_zh = "覆盖命题降级为等级 `ℓ-suc ℓ`{.Agda} 上在等级 `ℓ`{.Agda} 的层化存在量化中成立的每个命题，即被等级 `ℓ`{.Agda} 上的不可反驳命题覆盖的每个命题，提供等级 `ℓ`{.Agda} 上的等价命题。它对零化命题是免费的，所以内容都在层外；与零化命题降级合起来就是命题降级。"
+recap_ja = "被覆命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} の命題のうちレベル `ℓ`{.Agda} の層化存在量化の中で成り立つもの、すなわちレベル `ℓ`{.Agda} の反論不能な命題で被覆されるものすべてに、レベル `ℓ`{.Agda} の同値な命題を与える。零化命題については無償なので、その内容は層の外にある。零化命題リサイズと合わせると命題リサイズになる。"
+notes = "New 2026-10-10 (atoms restructure, owner-approved name CoveredResizing). Composed. 'Covered' follows the Grothendieck-topology reading of the sheaf existential: a proposition holds in ∥ ⟨ P ⟩ ∥♯[ ℓ ] when it is covered by irrefutable propositions (covering sieve / covering family; 'what counts is what gets covered', https://en.wikipedia.org/wiki/Grothendieck_topology , https://ncatlab.org/nlab/show/Grothendieck+topology , https://ncatlab.org/nlab/show/dense+topology ). zh 覆盖 is the standard rendering of cover (开覆盖, 覆盖筛); ja 被覆 likewise (開被覆, 被覆篩). The zh/ja forms name the propositions resized, like 零化命题降级 / 零化命題リサイズ and 稳定命题降级 / 安定命題リサイズ, so the longer form wins over 命题降级 / 命題リサイズ in automatic matching. No source names this exact principle; a probe outside the book (2026-10-10) checked CoveredResizing ↔ DecidedResizing and PropResizing ↔ NullResizing × CoveredResizing. Never write 'dense' for it (owner decision 2026-10-08)."
+
+[[term]]
+category = "Type theory"
+id = "omega-irr-resizing"
+audience = "reader"
+en = "Ωⁱʳʳ-resizing"
+zh = "Ωⁱʳʳ 降级"
+ja = "Ωⁱʳʳ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ωⁱʳʳ-resizing says that the irrefutable propositions `Ωⁱʳʳ ℓ`{.Agda} at level `ℓ`{.Agda} form an essentially small type. Together with Ω♯-resizing it gives Ω-resizing."
+recap_zh = "Ωⁱʳʳ 降级说等级 `ℓ`{.Agda} 上的不可反驳命题 `Ωⁱʳʳ ℓ`{.Agda} 构成本质上小的类型。它与 Ω♯ 降级合起来就是 Ω 降级。"
+recap_ja = "Ωⁱʳʳ リサイズは、レベル `ℓ`{.Agda} の反論不能な命題 `Ωⁱʳʳ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。Ω♯ リサイズと合わせると Ω リサイズになる。"
+notes = "New 2026-10-10 (atoms restructure; code ΩⁱʳʳResizing ℓ = isEssSmall (Ωⁱʳʳ ℓ), Ωⁱʳʳ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q, defined in Base.DoubleNegationSheaf). zh and ja use the symbol, following the owner's rule for universe-smallness principles (Ω 降级, Ω♯ 降级). The superscript abbreviates irrefutable (agda-unimath Irrefutable-Prop, https://unimath.github.io/agda-unimath/foundation.irrefutable-propositions.html ). The equivalence ΩResizing ↔ Ω♯Resizing × ΩⁱʳʳResizing was proved in the probe (as DenseSmall, a retired name: never 'dense')."

@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the Cantor–Schröder–Bernstein theorem for the small presentations of sets of `V♯`{.Agda}. Given injections in both directions between the member types of two sets, `cantor-bernstein`{.Agda} gives an injection from the first to the second that is surjective in the sense of the sheaf existential; the argument reasons classically inside the logic of sheaves, and `MutualInj`{.Agda} packages the result for any family of presented types. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one half of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter proves the Cantor–Schröder–Bernstein theorem for the small presentations of sets of `V♯`{.Agda}. Given injections in both directions between the member types of two sets, `cantor-bernstein`{.Agda} gives an injection from the first to the second that is surjective in the sense of the sheaf existential; the argument reasons classically inside the logic of sheaves, and `MutualInj`{.Agda} packages the result for any family of presented types. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章对 `V♯`{.Agda} 中集合的小呈现证明 Cantor–Schröder–Bernstein 定理。给定两个集合的成员类型之间双向的单射，`cantor-bernstein`{.Agda} 给出从前者到后者的一个单射，它在层化存在量化的意义下是满射；论证在[层]{.term-ref #sheaf}的逻辑内部作经典推理，而 `MutualInj`{.Agda} 把结果打包，适用于任何由呈现给出的类型族。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是 Ω♯⁺ 降级的一半，而 Ω♯⁺ 降级是本书在 Cubical Agda 之外唯一假设的原理。
+本章对 `V♯`{.Agda} 中集合的小呈现证明 Cantor–Schröder–Bernstein 定理。给定两个集合的成员类型之间双向的单射，`cantor-bernstein`{.Agda} 给出从前者到后者的一个单射，它在层化存在量化的意义下是满射；论证在[层]{.term-ref #sheaf}的逻辑内部作经典推理，而 `MutualInj`{.Agda} 把结果打包，适用于任何由呈现给出的类型族。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は前者から後者への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である Ω♯⁺ リサイズの半分である。
+本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は前者から後者への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -30,8 +30,7 @@ module V.CantorBernstein {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; ∥_∥♯[_]; ∣_∣♯; squash♯; rec♯; bind♯
-        ; caseSheaf; caseSheaf-yes; caseSheaf-no )
-open import Base.InternalClassical using ( excluded-middle₀ )
+        ; caseSheaf; caseSheaf-yes; caseSheaf-no; irrefutable♯; decProp; irrefutableDec )
 open import V.Hierarchy {ℓ} using ( V♯ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 ```
@@ -135,8 +134,8 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
   ĥ-inj : (x x' : A) → ĥ x ≡ ĥ x' → x ≡ x'
   ĥ-inj x x' e = rec♯ Eq nullEq
     (λ dx → rec♯ Eq nullEq (λ dx' → h-inj x x' dx dx' (sym (ĥ≡h x dx) ∙ e ∙ ĥ≡h x' dx'))
-                 (excluded-middle₀ (C x')))
-    (excluded-middle₀ (C x))
+                 (irrefutable♯ (decProp (C x')) (irrefutableDec (C x')) ∣_∣♯))
+    (irrefutable♯ (decProp (C x)) (irrefutableDec (C x)) ∣_∣♯)
     where
     Eq : hProp ℓ
     Eq = (x ≡ x') , setA x x'
@@ -144,7 +143,7 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
     nullEq P d k = sepSheaf sA P d x x' k
 
   ĥ-surj : (y : B) → ∥ Σ[ x ∶ A ] (ĥ x ≡ y) ∥♯[ ℓ ]
-  ĥ-surj y = bind♯ (excluded-middle₀ (C (g y))) λ d →
+  ĥ-surj y = bind♯ (irrefutable♯ (decProp (C (g y))) (irrefutableDec (C (g y))) ∣_∣♯) λ d →
     rec₁ squash♯ (λ t → ∣ t .fst , ĥ≡h (t .fst) (t .snd .fst) ∙ t .snd .snd ∣♯) (h-surj y d)
 ```
 

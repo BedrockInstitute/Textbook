@@ -12,45 +12,44 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章用有界公式描述可构造[层]{.term-ref #stage}的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章用有界公式描述可构造[层]{.term-ref #stage}的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SatisfactionDescription {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.SatisfactionDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( #_ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr; pr-inj )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.EnvironmentSet {ℓ} Ω♯⁺r using ( envSet )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
-open import L.Coding.UniformSatisfaction {ℓ} Ω♯⁺r using ( module Table; val-at )
-open import L.Coding.PinnedRecursion {ℓ} Ω♯⁺r using ( module Match ) public
-open import L.Coding.PinnedRecursion {ℓ} Ω♯⁺r using ( module SatSoundC; module SatHoldsC )
-open import L.Coding.Quantification {ℓ} Ω♯⁺r using ( f0; down )
-open import L.Coding.CodeAlphabet {ℓ} Ω♯⁺r using ( module Alphabet )
-open import L.Coding.CodeDomain {ℓ} Ω♯⁺r using ( Tags; codesAt )
-open import L.Coding.CodeDomainAdequacy {ℓ} Ω♯⁺r
+open import V.Constructions {ℓ} Ω♯r using ( #_ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
+open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table; val-at )
+open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module Match ) public
+open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SatHoldsC )
+open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; down )
+open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
+open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt )
+open import L.Coding.CodeDomainAdequacy {ℓ} nr Ω♯r
   using ( module CodesSound; module CodesComplete; module CodesHolds )
-open import L.Coding.EnvironmentTower {ℓ} Ω♯⁺r using ( towerAt; module Tower; module TowerRead; module TowerHolds )
-open import L.Coding.SatisfactionClauses {ℓ} Ω♯⁺r using ( tableAt )
-open import L.Coding.SatisfactionClauseSemantics {ℓ} Ω♯⁺r using ( module Frame; module Bridge )
-open import L.Coding.SatisfactionGraphSet {ℓ} Ω♯⁺r using ( module SatGraph )
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower; module TowerRead; module TowerHolds )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
+open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using ( module Frame; module Bridge )
+open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
 ```
 
 ```agda

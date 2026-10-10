@@ -12,55 +12,54 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-The preceding chapter represents the stage orders by sets of the constructible universe, provided that a formula describes one step of the recursion correctly. This chapter turns the stage orders into formulas of the language of sets. Two members of a stage are compared first by their birth stages, the ordinals at which they are born, and, when these agree, by the order of the new sets of that stage. We describe the birth stage of a set by a formula (`BirthAt`{.Agda}) and the set of all codes over a carrier by another (`CodesAt`{.Agda}). We assemble the comparison rule of the stage order from the birth description and a description of the comparison inside one birth stage, and we prove that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+The preceding chapter represents the stage orders by sets of the constructible universe, provided that a formula describes one step of the recursion correctly. This chapter turns the stage orders into formulas of the language of sets. Two members of a stage are compared first by their birth stages, the ordinals at which they are born, and, when these agree, by the order of the new sets of that stage. We describe the birth stage of a set by a formula (`BirthAt`{.Agda}) and the set of all codes over a carrier by another (`CodesAt`{.Agda}). We assemble the comparison rule of the stage order from the birth description and a description of the comparison inside one birth stage, and we prove that each description is adequate for its meaning in the host language. The comparison inside a single birth stage is left as a parameter of the module `Ordered`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示[层]{.term-ref #stage}序。本章把[层]{.term-ref #stage}序翻译成集合论语言的公式。[层]{.term-ref #stage}的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该[层]{.term-ref #stage}新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出[层]{.term-ref #stage}序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+上一章在一条公式正确描述递归一步的前提下，用可构造宇宙的集合表示[层]{.term-ref #stage}序。本章把[层]{.term-ref #stage}序翻译成集合论语言的公式。[层]{.term-ref #stage}的两个元素的比较，先看它们的诞生层，即它们诞生时所在的序数；诞生层相同时，再看该[层]{.term-ref #stage}新出现的集合之间的序。我们用一条公式描述集合的诞生层 (`BirthAt`{.Agda})，用另一条公式描述随载体变化的全体码之集 (`CodesAt`{.Agda})；由诞生层的描述和固定诞生层内部比较的描述，组装出[层]{.term-ref #stage}序的比较规则；并证明每条描述对于其在宿主语言中的含义都是充分的。固定诞生层内部的比较留作模块 `Ordered`{.Agda} 的参数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-前章は、再帰の一ステップを論理式が正しく記述するという前提のもとで、段階順序を構成可能宇宙の集合で表した。本章は段階順序を集合論の言語の論理式に翻訳する。段階の二つの要素は、まず誕生段階、すなわちそれらが誕生する順序数で比較され、これが一致するときは、その段階で新しく現れる集合の間の順序で比較される。集合の誕生段階を論理式で記述し (`BirthAt`{.Agda})、台の上のすべての符号の集合をもう一つの論理式で記述する (`CodesAt`{.Agda})。誕生段階の記述と、固定された誕生段階の内部での比較の記述から段階順序の比較の規則を組み立て、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+前章は、再帰の一ステップを論理式が正しく記述するという前提のもとで、段階順序を構成可能宇宙の集合で表した。本章は段階順序を集合論の言語の論理式に翻訳する。段階の二つの要素は、まず誕生段階、すなわちそれらが誕生する順序数で比較され、これが一致するときは、その段階で新しく現れる集合の間の順序で比較される。集合の誕生段階を論理式で記述し (`BirthAt`{.Agda})、台の上のすべての符号の集合をもう一つの論理式で記述する (`CodesAt`{.Agda})。誕生段階の記述と、固定された誕生段階の内部での比較の記述から段階順序の比較の規則を組み立て、各記述がホスト言語での意味に対して妥当であることを証明する。固定された誕生段階の内部での比較は、モジュール `Ordered`{.Agda} の引数として残される。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.StageOrderAdequacy {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.Choice.StageOrderAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫ )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( sucV; #_; ∈sucV→ )
-open import V.Coding {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( pr )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ∈sucV→ )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc-ord; mem-ord )
-open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( suc∈or≡ )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( Lset-suc; LsetS; 𝒟ₒS; extensionalL )
-open import L.Stage {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( stage; stage-ord; stage-mem; stage-earliest )
-open import L.Choice.FirstIntersectionStage {ℓ} Ω♯⁺r using ( ord-suc-inj )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc; LsetS; 𝒟ₒS; extensionalL )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stage-earliest )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
+open import L.Choice.StageOrders {ℓ} Ω♯r
   using ( birth; birth-ord; birth-suc; birth-mem; birth-stage; birth-proof
         ; Mem; New; relOf; carry; Under; stepAt; OrderData
         ; orderData; orderData-step; famStep-rel; orderAt; module Family )
-open import L.Coding.Model {ℓ} Ω♯⁺r using ( prAtL; prAtL-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯⁺r using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2; sh3; sh4 )
-open import L.Coding.HierarchySequence {ℓ} Ω♯⁺r using ( LsetGraphAt )
-open import L.Coding.DefinablePowerSet {ℓ} Ω♯⁺r using ( DefAt; DefAt-stage )
-open import L.Coding.CodeSet {ℓ} Ω♯⁺r
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-in; extAt-out; extAt-in-both; sh2; sh3; sh4 )
+open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt )
+open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-stage )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r
   using ( arityNumAtL; arityNumAtL-in; arityNumAtL-out; hasWitnessAt
         ; witnessAt-in; witnessAt-out; keyS; codeS
         ; AllCodes; AllCodes-in; AllCodes-out; IsKeyOverAny )
-open import L.Hierarchy {ℓ} Ω♯⁺r using ( Lset-only; Lset-defines )
-open import L.Choice.OrderTable {ℓ} Ω♯⁺r
+open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.Choice.OrderTable {ℓ} nr Ω♯r
   using ( Ordering; strict; Related; IsRel; Values; Entries
         ; related-in; related-elim; module Described )
 ```

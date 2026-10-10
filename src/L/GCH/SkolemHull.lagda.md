@@ -12,29 +12,27 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯⁺Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯⁺r`{.Agda}, an instance of Ω♯⁺-resizing, the one principle the development assumes beyond Cubical Agda.
+This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯⁺ 降级 `Ω♯⁺r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外唯一假设的原理。
+本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯⁺ リサイズ `Ω♯⁺r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する唯一の原理である。
+本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.GCH.SkolemHull {ℓ : Level} (Ω♯⁺r : Ω♯⁺Resizing ℓ) where
+module L.GCH.SkolemHull {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
-open import Base.Resizing using ( Ω♯⁺Resizing→Ω♯Resizing; Ω♯⁺Resizing→NullResizing )
-open import Base.InternalClassical using ( module Classical; internal-excluded-middle )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
-open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; TruthValues )
+open import Base.InternalLEM using ( hasSize; null→stableˢ; byCasesˢ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -45,27 +43,30 @@ open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality )
-open import V.Presentation {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅; ⁅_⁆s; singl←; sucV; ω; separate; separate→; separate← )
-open import V.Collapse {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( module Collapse; isExt; isTrans )
-open import L.Axioms.Basic {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ∅∈𝒟ₒ; Lset-suc )
-open import L.Constructible {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r)
+open import V.Hierarchy {ℓ}
+  using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality; ∈-small; locallySmall )
+open import V.Model {ℓ} using ( Δ₀-small )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫≃; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ← )
+open import V.Collapse {ℓ} Ω♯r using ( module Collapse; isExt; isTrans )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅∈𝒟ₒ; Lset-suc )
+open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isTransV; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
-open import L.Ordinal {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( mem-ord; ω-ord; #∈ω; ∅-ord )
-open import L.Ordinal.Stages {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord∈Lset→∈; rank-Lset )
-open import L.Ordinal.Linear {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( ord-tri )
-open import L.Rank {ℓ} (Ω♯⁺Resizing→Ω♯Resizing Ω♯⁺r) using ( rank-fix )
-open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; module Least )
-open import L.Choice.StageOrders {ℓ} Ω♯⁺r using ( orderAt )
-open import L.Coding.CodeConstructibility {ℓ} Ω♯⁺r using ( _∪_; cup-out; cup-inl; cup-inr; sgl-out )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; ω-ord; #∈ω; ∅-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; rank-Lset )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+open import L.Rank {ℓ} Ω♯r using ( rank-fix )
+open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; extractLeast )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
+open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( _∪_; cup-out; cup-inl; cup-inr; sgl-out )
 ```
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open Classical (Ω♯⁺Resizing→NullResizing Ω♯⁺r) using ( null→stable; byCases )
 ```
 
 ```agda
@@ -86,7 +87,9 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
                    (wo : SWO♯ (ZFStructure.S 𝒮))
                    (sheafS : isSheaf ℓ (ZFStructure.S 𝒮))
                    (junk : ZFStructure.S 𝒮)
-                   {K : Type ℓ} (emb : K → ZFStructure.S 𝒮) where
+                   {K : Type ℓ} (emb : K → ZFStructure.S 𝒮) {J : Type ℓ} (e : J ≃ ZFStructure.S 𝒮)
+                   (small₀ : {n : ℕ} (φ : Formula (⊥* {ℓ}) n) (vs : Vec (ZFStructure.S 𝒮) n) → hasSize ℓ
+                     ((let module A = FOL.Semantics.At 𝒮 (sheafTruth (ZFStructure.S 𝒮)) (⊥* {ℓ}) ⊥*-rec in vs A.⊨ φ) .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -106,11 +109,17 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
   Sat : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → Type (ℓ-suc ℓ)
   Sat k ψ vs = ∥ Σ[ a ∶ S𝒮 ] ⟨ (a ∷ vs) ⊨₀ ψ ⟩♯ ∥♯[ ℓ ]
 
-  private module LW = Least Ω♯⁺r wo isSetS𝒮 sheafS
+  Sat-small : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k)
+            → hasSize ℓ (∥ Σ[ a ∶ S𝒮 ] ⟨ (a ∷ vs) ⊨₀ ψ ⟩♯ ∥♯ₚ[ ℓ ])
+  Sat-small k ψ vs = small₀ (∃̇ ψ) vs
 
   private
     Pred : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → S𝒮 → Ω♯⁺ ℓ
     Pred k ψ vs a = (a ∷ vs) ⊨₀ ψ
+
+    least : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) → Sat k ψ vs → Σ[ a ∶ S𝒮 ] IsLeast wo (Pred k ψ vs) a
+    least k ψ vs w = extractLeast wo isSetS𝒮 sheafS (Pred k ψ vs)
+      (leastExistsˢ wo e (Pred k ψ vs) (λ a → small₀ ψ (a ∷ vs)) w)
 
     Wants : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) → S𝒮 → hProp (ℓ-suc ℓ)
     Wants k ψ vs y = (((w : Sat k ψ vs) → IsLeast wo (Pred k ψ vs) y) × ((Sat k ψ vs → ⊥₀) → y ≡ junk))
@@ -124,7 +133,7 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
     uniqueWants : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) (y y' : S𝒮)
                 → ⟨ Wants k ψ vs y ⟩ → ⟨ Wants k ψ vs y' ⟩ → y ≡ y'
     uniqueWants k ψ vs y y' h h' =
-      byCases ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] ((y ≡ y') , isSetS𝒮 y y')
+      byCasesˢ ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] (Sat-small k ψ vs) ((y ≡ y') , isSetS𝒮 y y')
         (λ P d f → sepSheaf sheafS P d y y' f)
         (λ w → cong (λ u → u .fst)
                  (isPropLeastOf wo isSetS𝒮 sheafS (Pred k ψ vs) (y , h .fst w) (y' , h' .fst w)))
@@ -133,9 +142,9 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
     existsWants : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k)
                 → ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯[ ℓ ]
     existsWants k ψ vs =
-      byCases ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-        (λ w → ∣ LW.leastOf (Pred k ψ vs) w .fst
-               , ((λ _ → LW.leastOf (Pred k ψ vs) w .snd) , (λ n → ⊥₀-rec (n w))) ∣♯)
+      byCasesˢ ∥ Σ[ a ∶ S𝒮 ] ⟨ Pred k ψ vs a ⟩♯ ∥♯ₚ[ ℓ ] (Sat-small k ψ vs) ∥ Σ[ y ∶ S𝒮 ] ⟨ Wants k ψ vs y ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+        (λ w → ∣ least k ψ vs w .fst
+               , ((λ _ → least k ψ vs w .snd) , (λ n → ⊥₀-rec (n w))) ∣♯)
         (λ n → ∣ junk , ((λ w → ⊥₀-rec (n w)) , (λ _ → refl)) ∣♯)
 
   opaque
@@ -143,11 +152,11 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
     choose k ψ vs = extract sheafS (Wants k ψ vs) (nullWants k ψ vs) (uniqueWants k ψ vs) (existsWants k ψ vs)
 
     search : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) → Sat k ψ vs → S𝒮
-    search k ψ vs w = LW.leastOf (Pred k ψ vs) w .fst
+    search k ψ vs w = least k ψ vs w .fst
 
     search-least : (k : ℕ) (ψ : Formula (⊥* {ℓ}) (suc k)) (vs : Vec S𝒮 k) (w : Sat k ψ vs)
                  → IsLeast wo (Pred k ψ vs) (search k ψ vs w)
-    search-least k ψ vs w = LW.leastOf (Pred k ψ vs) w .snd
+    search-least k ψ vs w = least k ψ vs w .snd
 
   mutual
     vals : {m : ℕ} → Vec Code m → Vec S𝒮 m
@@ -189,12 +198,15 @@ module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
+module SatTransfer (MA : S → hProp (ℓ-suc ℓ)) (B : S) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
+  MB : S → hProp (ℓ-suc ℓ)
+  MB x = (x ∈ B) .fst
+
   SA : Type (ℓ-suc ℓ)
   SA = Σ[ x ∶ S ] ⟨ MA x ⟩
 
@@ -203,7 +215,7 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
 
   module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At )
   module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At )
-  open SemA.At SA id using () renaming ( _⊨_ to _⊨ᴬ_ )
+  open SemA.At SA id using () renaming ( _⊨_ to _⊨ᴬ_ ; ⟦_⟧ to ⟦_⟧ᴬ )
   open SemB.At SB id renaming ( _⊨_ to _⊨ᴮ_ ; ⟦_⟧ to ⟦_⟧ᴮ )
 
   Agree : (SA → SB) → Type (ℓ-suc (ℓ-suc ℓ))
@@ -226,131 +238,89 @@ module SatTransfer (MA MB : S → hProp (ℓ-suc ℓ)) where
 </summary>
 <div class="submodule-fold-content">
 
-<!--en-->
-Performance note: `AA` and `AB` write their truth-value objects as `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} and `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda}, the spelling that `Pullback`{.Agda} uses for the hyperdoctrines of `pull`{.Agda}. With `sheafTruth SA`{.Agda} and `sheafTruth SB`{.Agda}, which only unfold to the same objects, the check of this module did not finish within 180 s.
-<!--zh-->
-性能说明：`AA` 与 `AB` 把真值对象写作 `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} 与 `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda}，与 `Pullback`{.Agda} 为 `pull`{.Agda} 的语境谓词预层所用的写法相同。若写作只在展开后才相同的 `sheafTruth SA`{.Agda} 与 `sheafTruth SB`{.Agda}，本模块的检查在 180 秒内没有完成。
-<!--ja-->
-性能についての注記：`AA` と `AB` は真理値対象を `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))`{.Agda} と `sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))`{.Agda} と書く。これは `Pullback`{.Agda} が `pull`{.Agda} のハイパードクトリンに使う書き方である。展開して初めて同じになる `sheafTruth SA`{.Agda} と `sheafTruth SB`{.Agda} と書くと、このモジュールの検査が 180 秒以内に終わらなかった。
-<!--/-->
-
 ```agda
-    private module AA = FOL.Semantics.Agree (𝒮ᵥ ↾ MA) (sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MA))) SA id
-    private module AB = FOL.Semantics.Agree (𝒮ᵥ ↾ MB) (sheafTruth (ZFStructure.S (𝒮ᵥ ↾ MB))) SA g
-    private module HA = Hyperdoctrine AA.H.hyperdoctrine
-    private module HB = Hyperdoctrine AB.H.hyperdoctrine
-    private module TB = TruthValues (sheafTruth SB)
-    private module Bg = SemB.At SA g
-
     private
-      tm : {n : ℕ} (t : Term SA n) (γ : Vec SB n) → Bg.⟦ t ⟧ γ ≡ ⟦ mapTm g t ⟧ᴮ γ
-      tm (con c) γ = refl
-      tm (var i) γ = refl
+      stableB : {n : ℕ} (φ : Formula SB n) (γ : Vec SB n) → ⟨ ¬ ¬ ((γ ⊨ᴮ φ) .fst) ⟩ → ⟨ γ ⊨ᴮ φ ⟩♯
+      stableB φ γ = null→stableˢ ((γ ⊨ᴮ φ) .fst) (DefOf.sat-small B id φ γ) ((γ ⊨ᴮ φ) .snd)
 
-      mapped : {n : ℕ} (φ : Formula SA n) (γ : Vec SB n) → (γ Bg.⊨ φ) ≡ (γ ⊨ᴮ mapFo g φ)
-      mapped (t ∈̇ u) γ = cong₂ (λ a b → a .fst ∈ˢ b .fst) (tm t γ) (tm u γ)
-      mapped (t ≐ u) γ = cong₂ (λ a b → a .fst ≈ˢ b .fst) (tm t γ) (tm u γ)
-      mapped (φ ∧̇ ψ) γ = cong₂ TB._∧_ (mapped φ γ) (mapped ψ γ)
-      mapped (φ ∨̇ ψ) γ = cong₂ TB._∨_ (mapped φ γ) (mapped ψ γ)
-      mapped (φ ⇒̇ ψ) γ = cong₂ TB._⇒_ (mapped φ γ) (mapped ψ γ)
-      mapped ⊥̇ γ = refl
-      mapped (∃̇ φ) γ = cong TB.∃[_] (funExt λ x → mapped φ (x ∷ γ))
-      mapped (∀̇ φ) γ = cong TB.∀[_] (funExt λ x → mapped φ (x ∷ γ))
-      mapped (∀̇∈ t φ) γ = cong TB.∀[_] (funExt λ x →
-        cong₂ TB._⇒_ (cong (λ s → x .fst ∈ s .fst) (tm t γ)) (mapped φ (x ∷ γ)))
-      mapped (∃̇∈ t φ) γ = cong TB.∃[_] (funExt λ x →
-        cong₂ TB._∧_ (cong (λ s → x .fst ∈ s .fst) (tm t γ)) (mapped φ (x ∷ γ)))
+      _∈ᴬ_ : SA → SA → Ω♯⁺ ℓ
+      _∈ᴬ_ = let module ZA = ZFStructure (𝒮ᵥ ↾ MA) in ZA._∈ˢ_
 
-      vecOf : {n : ℕ} → AB.H.Env n → Vec SB n
-      vecOf {zero} ρ = []
-      vecOf {suc n} ρ = ρ zero ∷ vecOf (λ i → ρ (suc i))
+      _∈ᴮ_ : SB → SB → Ω♯⁺ ℓ
+      _∈ᴮ_ = let module ZB = ZFStructure (𝒮ᵥ ↾ MB) in ZB._∈ˢ_
 
-      look-vecOf : {n : ℕ} (ρ : AB.H.Env n) → AB.look (vecOf ρ) ≡ ρ
-      look-vecOf ρ = funExt (go ρ)
+      wk : {n : ℕ} → Term SA n → Term SA (suc n)
+      wk (con c) = con c
+      wk (var i) = var (suc i)
+
+      wkA : {n : ℕ} (t : Term SA n) (δ : Vec SA n) (x : SA)
+          → ((x ∷ δ) ⊨ᴬ (var zero ∈̇ wk t)) ≡ (x ∈ᴬ ⟦ t ⟧ᴬ δ)
+      wkA (con c) δ x = refl
+      wkA (var i) δ x = refl
+
+      wkB : {n : ℕ} (t : Term SA n) (γ : Vec SB n) (y : SB)
+          → ((y ∷ γ) ⊨ᴮ mapFo g (var zero ∈̇ wk t)) ≡ (y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ)
+      wkB (con c) γ y = refl
+      wkB (var i) γ y = refl
+
+      memAg : {n : ℕ} (t : Term SA n) (δ : Vec SA n) (x : SA)
+            → (x ∈ᴬ ⟦ t ⟧ᴬ δ) ≡ (g x ∈ᴮ ⟦ mapTm g t ⟧ᴮ (map g δ))
+      memAg {n} t δ x = sym (wkA t δ x) ∙ at∈ (suc n) (var zero) (wk t) (x ∷ δ) ∙ wkB t (map g δ) (g x)
+
+      go : {n : ℕ} (φ : Formula SA n) (δ : Vec SA n) → (δ ⊨ᴬ φ) ≡ (map g δ ⊨ᴮ mapFo g φ)
+      go {n} (t ∈̇ u) δ = at∈ n t u δ
+      go {n} (t ≐ u) δ = at≐ n t u δ
+      go (φ ∧̇ ψ) δ = cong₂ _∧̃_ (go φ δ) (go ψ δ)
+      go (φ ∨̇ ψ) δ = cong₂ _∨̃_ (go φ δ) (go ψ δ)
+      go (φ ⇒̇ ψ) δ = cong₂ _⇒̃_ (go φ δ) (go ψ δ)
+      go ⊥̇ δ = refl
+      go {n} (∃̇ φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n φ δ h))
         where
-        go : {n : ℕ} (ρ : AB.H.Env n) (i : Fin n) → lookup i (vecOf ρ) ≡ ρ i
-        go ρ zero = refl
-        go ρ (suc i) = go (λ j → ρ (suc j)) i
-
-      vecA : {n : ℕ} → AA.H.Env n → Vec SA n
-      vecA {zero} δ = []
-      vecA {suc n} δ = δ zero ∷ vecA (λ i → δ (suc i))
-
-      vecOf-map : {n : ℕ} (δ : AA.H.Env n) → vecOf (λ i → g (δ i)) ≡ map g (vecA δ)
-      vecOf-map {zero} δ = refl
-      vecOf-map {suc n} δ = cong (g (δ zero) ∷_) (vecOf-map (λ i → δ (suc i)))
-
-      toB : {n : ℕ} (ψ : Formula SA n) (ρ : AB.H.Env n) → HB.⟦ ψ ⟧ ρ ≡ (vecOf ρ ⊨ᴮ mapFo g ψ)
-      toB ψ ρ = cong HB.⟦ ψ ⟧ (sym (look-vecOf ρ)) ∙ AB.agree ψ (vecOf ρ) ∙ mapped ψ (vecOf ρ)
-
-      look-map : {n : ℕ} (δ : Vec SA n) → (λ i → g (AA.look δ i)) ≡ AB.look (map g δ)
-      look-map δ = funExt λ i → go i δ
+        fore : Σ[ x ∶ SA ] ⟨ (x ∷ δ) ⊨ᴬ φ ⟩♯ → Σ[ y ∶ SB ] ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯
+        fore (x , p) = g x , subst ⟨_⟩♯ (go φ (x ∷ δ)) p
+        back : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯ → Σ[ x ∶ SA ] ⟨ (x ∷ δ) ⊨ᴬ φ ⟩♯
+        back (q , p) = q , subst ⟨_⟩♯ (sym (go φ (q ∷ δ))) p
+      go {n} (∀̇ φ) δ = Ω♯⁺≡ fwd bwd
         where
-        go : {n : ℕ} (i : Fin n) (δ : Vec SA n) → g (lookup i δ) ≡ lookup i (map g δ)
-        go zero (x ∷ δ) = refl
-        go (suc i) (x ∷ δ) = go i δ
-```
-
-<!--en-->
-The transfer of elementarity needs the truth values of both structures to be classical. This is exactly Theorem 0: `internal-excluded-middle`{.Agda}, applied to the null resizing that this chapter derives from its assumption, since classicality of `sheafTruth X`{.Agda} unfolds to the theorem's statement.
-<!--zh-->
-初等性的传递要求两个结构的真值都是经典的。这正是定理 0：把本章由假设得到的零化命题降级交给 `internal-excluded-middle`{.Agda} 即可，因为 `sheafTruth X`{.Agda} 的经典性展开后就是定理的陈述。
-<!--ja-->
-初等性の移送には、両方の構造の真理値が古典的であることが要る。これはまさに定理 0 である。本章が仮定から得る零化命題リサイズを `internal-excluded-middle`{.Agda} に渡せばよい。`sheafTruth X`{.Agda} が古典的であることは、展開すると定理の主張になるからである。
-<!--/-->
-
-```agda
-      classical : (X : Type (ℓ-suc ℓ)) → TruthValues.isClassical (sheafTruth X)
-      classical X = internal-excluded-middle (Ω♯⁺Resizing→NullResizing Ω♯⁺r)
-
-    pull : Morphism AB.H.hyperdoctrine AA.H.hyperdoctrine
-    pull = Pullback.Along.morphism {K = SA} (𝒮ᵥ ↾ MA) (𝒮ᵥ ↾ MB) id g g (λ c → refl)
-      (λ x y → sym (at∈ 2 (var zero) (var (suc zero)) (x ∷ y ∷ [])))
-      (λ x y → sym (at≐ 2 (var zero) (var (suc zero)) (x ∷ y ∷ [])))
-
-    private
-      open Morphism pull using ( TarskiVaught; module Elementary )
-
-      tarski-vaught : TarskiVaught
-      tarski-vaught {n} ψ = funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
-        where
-        P : HB.Pred (suc n)
-        P = HB.⟦ ψ ⟧
-
-        gδ : {m : ℕ} → AA.H.Env m → AB.H.Env m
-        gδ δ i = g (δ i)
-
-        cons-g : (q : SA) (δ : AA.H.Env n) → (λ i → g (AA.H.cons q δ i)) ≡ AB.H.cons (g q) (gδ δ)
-        cons-g q δ = funExt λ { zero → refl ; (suc i) → refl }
-
-        fwd : (δ : AA.H.Env n) → ⟨ HB.∃[ P ] (gδ δ) ⟩♯ → ⟨ HA.∃[ (λ ρ → P (gδ ρ)) ] δ ⟩♯
-        fwd δ h = map♯ (λ u → u .fst , back u) (wit n ψ (vecA δ) (map♯ (λ v → v .fst , forth v) h))
+        fwd : ⟨ δ ⊨ᴬ ∀̇ φ ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∀̇ φ) ⟩♯
+        fwd h y = stableB (mapFo g φ) (y ∷ map g δ) λ ny → absurd♯ refute (wit n (φ ⇒̇ ⊥̇) δ (counter ny))
           where
-          forth : (v : Σ[ y ∶ SB ] ⟨ P (AB.H.cons y (gδ δ)) ⟩♯)
-                → ⟨ (v .fst ∷ map g (vecA δ)) ⊨ᴮ mapFo g ψ ⟩♯
-          forth (y , hy) = subst (λ w → ⟨ (y ∷ w) ⊨ᴮ mapFo g ψ ⟩♯) (vecOf-map δ)
-            (subst ⟨_⟩♯ (toB ψ (AB.H.cons y (gδ δ))) hy)
-
-          back : (u : Σ[ q ∶ SA ] ⟨ (g q ∷ map g (vecA δ)) ⊨ᴮ mapFo g ψ ⟩♯)
-               → ⟨ P (gδ (AA.H.cons (u .fst) δ)) ⟩♯
-          back (q , hq) = subst (λ w → ⟨ P w ⟩♯) (sym (cons-g q δ))
-            (subst ⟨_⟩♯ (sym (toB ψ (AB.H.cons (g q) (gδ δ))))
-              (subst (λ w → ⟨ (g q ∷ w) ⊨ᴮ mapFo g ψ ⟩♯) (sym (vecOf-map δ)) hq))
-
-        bwd : (δ : AA.H.Env n) → ⟨ HA.∃[ (λ ρ → P (gδ ρ)) ] δ ⟩♯ → ⟨ HB.∃[ P ] (gδ δ) ⟩♯
-        bwd δ = map♯ λ u → g (u .fst) , subst (λ w → ⟨ P w ⟩♯) (cons-g (u .fst) δ) (u .snd)
-
-      open Elementary (AB.H.boolean (classical SB)) (AA.H.boolean (classical SA)) tarski-vaught
-        using ( elementary )
+          counter : (⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯ → ⊥₀) → ⟨ map g δ ⊨ᴮ mapFo g (∃̇ (φ ⇒̇ ⊥̇)) ⟩♯
+          counter ny = ∣ y , (λ k → ⊥₀-rec (ny k)) ∣♯
+          refute : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g (φ ⇒̇ ⊥̇) ⟩♯ → ⊥₀
+          refute (q , nq) = ⊥*-rec (nq (subst ⟨_⟩♯ (go φ (q ∷ δ)) (h q)))
+        bwd : ⟨ map g δ ⊨ᴮ mapFo g (∀̇ φ) ⟩♯ → ⟨ δ ⊨ᴬ ∀̇ φ ⟩♯
+        bwd h x = subst ⟨_⟩♯ (sym (go φ (x ∷ δ))) (h (g x))
+      go {n} (∀̇∈ t φ) δ = Ω♯⁺≡ fwd bwd
+        where
+        fwd : ⟨ δ ⊨ᴬ ∀̇∈ t φ ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∀̇∈ t φ) ⟩♯
+        fwd h y my = stableB (mapFo g φ) (y ∷ map g δ) λ ny →
+          absurd♯ refute (wit n ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇)) δ (counter ny))
+          where
+          counter : (⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯ → ⊥₀)
+                  → ⟨ map g δ ⊨ᴮ mapFo g (∃̇ ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇))) ⟩♯
+          counter ny = ∣ y , (subst ⟨_⟩♯ (sym (wkB t (map g δ) y)) my , λ k → ⊥₀-rec (ny k)) ∣♯
+          refute : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇)) ⟩♯ → ⊥₀
+          refute (q , mq , nq) = ⊥*-rec (nq (subst ⟨_⟩♯ (go φ (q ∷ δ))
+            (h q (subst ⟨_⟩♯ (sym (memAg t δ q)) (subst ⟨_⟩♯ (wkB t (map g δ) (g q)) mq)))))
+        bwd : ⟨ map g δ ⊨ᴮ mapFo g (∀̇∈ t φ) ⟩♯ → ⟨ δ ⊨ᴬ ∀̇∈ t φ ⟩♯
+        bwd h x m = subst ⟨_⟩♯ (sym (go φ (x ∷ δ))) (h (g x) (subst ⟨_⟩♯ (memAg t δ x) m))
+      go {n} (∃̇∈ t φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n ((var zero ∈̇ wk t) ∧̇ φ) δ (map♯ toConj h)))
+        where
+        fore : Σ[ x ∶ SA ] (⟨ x ∈ᴬ ⟦ t ⟧ᴬ δ ⟩♯ × ⟨ (x ∷ δ) ⊨ᴬ φ ⟩♯)
+             → Σ[ y ∶ SB ] (⟨ y ∈ᴮ ⟦ mapTm g t ⟧ᴮ (map g δ) ⟩♯ × ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯)
+        fore (x , m , p) = g x , subst ⟨_⟩♯ (memAg t δ x) m , subst ⟨_⟩♯ (go φ (x ∷ δ)) p
+        toConj : Σ[ y ∶ SB ] (⟨ y ∈ᴮ ⟦ mapTm g t ⟧ᴮ (map g δ) ⟩♯ × ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯)
+             → Σ[ y ∶ SB ] ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ φ) ⟩♯
+        toConj (y , m , p) = y , subst ⟨_⟩♯ (sym (wkB t (map g δ) y)) m , p
+        back : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ φ) ⟩♯
+             → Σ[ x ∶ SA ] (⟨ x ∈ᴬ ⟦ t ⟧ᴬ δ ⟩♯ × ⟨ (x ∷ δ) ⊨ᴬ φ ⟩♯)
+        back (q , m , p) = q , subst ⟨_⟩♯ (sym (memAg t δ q)) (subst ⟨_⟩♯ (wkB t (map g δ) (g q)) m)
+                             , subst ⟨_⟩♯ (sym (go φ (q ∷ δ))) p
 
     opaque
       agree : Agree g
-      agree n φ δ =
-          sym (AA.agree φ δ)
-        ∙ sym (cong (λ h → h (AA.look δ)) (elementary φ))
-        ∙ cong HB.⟦ φ ⟧ (look-map δ)
-        ∙ AB.agree φ (map g δ)
-        ∙ mapped φ (map g δ)
+      agree n φ δ = go φ δ
 ```
 
 </div>
@@ -419,7 +389,7 @@ module AtStage (α : S) (ordα : IsOrd α) where
       tm-agree n (con c) δ = refl
       tm-agree n (var i) δ = sym (cong (λ p → p .fst) (lookup-inL i δ))
 
-    module Tr = SatTransfer (λ x → (x ∈ M) .fst) (λ x → (x ∈ Lset α) .fst)
+    module Tr = SatTransfer (λ x → (x ∈ M) .fst) (Lset α)
 
     TV→elem : TarskiVaught → Elementary
     TV→elem tv = Tr.Along.agree inL
@@ -446,7 +416,8 @@ module AtStage (α : S) (ordα : IsOrd α) where
     inStg : ⟪ X ⟫ → SL
     inStg m = ⟪ X ⟫↪ m , X⊆L (⟪ X ⟫↪ m) (member X m)
 
-    module T = TermAlgebra AbsL.𝒮M (λ p → p .fst) wL sheafSL (∅ , ∅∈Lsetα) {K = ⟪ X ⟫} inStg
+    module T = TermAlgebra AbsL.𝒮M (λ p → p .fst) wL sheafSL (∅ , ∅∈Lsetα) {K = ⟪ X ⟫} inStg ⟪ Lset α ⟫≃
+      (DefOf.sat-small (Lset α) ⊥*-rec)
     open T using ( Code; base; val; Hull; inHull )
 
     Hull⊆L : (x : S) → x ∈ᵗ Hull → x ∈ᵗ Lset α
@@ -512,7 +483,7 @@ module IsoInv (M : S) (PM : S)
   surj' : (p' : SPM) → ∥ Σ[ q ∶ SM ] (g q ≡ p') ∥♯[ ℓ ]
   surj' (z , z∈) = map♯ (λ t → (t .fst , t .snd .fst) , Σ≡Prop (λ w → (w ∈ PM) .fst .snd) (t .snd .snd)) (surj z z∈)
 
-  module Tr = SatTransfer (λ x → (x ∈ M) .fst) (λ x → (x ∈ PM) .fst)
+  module Tr = SatTransfer (λ x → (x ∈ M) .fst) PM
 
   private
     lookup-g : {n : ℕ} (i : Fin n) (δ : Vec SM n) → p ((lookup i δ) .fst) ≡ (lookup i (map g δ)) .fst
@@ -722,6 +693,17 @@ module Amb where
 </details>
 
 ```agda
+isOrdAt-small : (y : S) → hasSize ℓ (((y ∷ []) ⊨ₚ isOrdAt) .fst)
+isOrdAt-small y = subst (λ (P : Ω♯⁺ ℓ) → hasSize ℓ (P .fst)) atV
+  (Δ₀-small (mapΔ₀ ⊥*-rec Δ₀-isOrdAt) (y ∷ []))
+  where
+  atV : (let module I = SemV.At S id in (y ∷ []) I.⊨ embed isOrdAt) ≡ ((y ∷ []) ⊨ₚ isOrdAt)
+  atV = embed-⊨ 𝒮ᵥ {K = S} id isOrdAt (y ∷ [])
+      ∙ cong (λ ι → let module I = SemV.At (⊥* {ℓ-suc ℓ}) ι in (y ∷ []) I.⊨ isOrdAt)
+             (funExt (λ b → ⊥*-rec b))
+```
+
+```agda
 isOrd-at-p : Formula (⊥* {ℓ-suc ℓ}) 3
 isOrd-at-p =
     (∀̇∈ (var (suc zero)) (∀̇∈ (var zero) (var zero ∈̇ var (suc (suc (suc zero))))))
@@ -784,19 +766,19 @@ module HullStage (lam : S) (ordλ : IsOrd lam)
       nQ y = ((y ∷ []) ⊨ₚ isOrdAt) .snd
 
     β : S
-    β = separate (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ
+    β = separateˢ C.πX Q nQ isOrdAt-small
 
     β-spec : (y : S) → (y ∈ˢ β) ≡ ((y ∈ˢ C.πX) ∧̃ ((y ∷ []) ⊨ₚ isOrdAt))
-    β-spec y = Ω♯⁺≡ (separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ) (λ h → separate← (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ (h .fst) (h .snd))
+    β-spec y = Ω♯⁺≡ (separateˢ→ C.πX Q nQ isOrdAt-small) (λ h → separateˢ← C.πX Q nQ isOrdAt-small (h .fst) (h .snd))
 
     β∈πX : (δ : S) → δ ∈ᵗ β → δ ∈ᵗ C.πX
-    β∈πX δ δ∈β = separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈β .fst
+    β∈πX δ δ∈β = separateˢ→ C.πX Q nQ isOrdAt-small δ∈β .fst
 
     β-ord : (δ : S) → δ ∈ᵗ β → IsOrd δ
-    β-ord δ δ∈β = Amb.isOrdAt-out δ (separate→ (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈β .snd)
+    β-ord δ δ∈β = Amb.isOrdAt-out δ (separateˢ→ C.πX Q nQ isOrdAt-small δ∈β .snd)
 
     ord∈β : (δ : S) → δ ∈ᵗ C.πX → IsOrd δ → δ ∈ᵗ β
-    ord∈β δ δ∈πX oδ = separate← (Ω♯⁺Resizing→NullResizing Ω♯⁺r) C.πX Q nQ δ∈πX (Amb.isOrdAt-in δ oδ)
+    ord∈β δ δ∈πX oδ = separateˢ← C.πX Q nQ isOrdAt-small δ∈πX (Amb.isOrdAt-in δ oδ)
 
     β-isOrd : IsOrd β
     β-isOrd = β-trans , β-mem
@@ -926,15 +908,6 @@ module HullExt (α : S) (ordα : IsOrd α)
   Different : S → S → S → Type (ℓ-suc ℓ)
   Different x y z = ((z ∈ᵗ x) × (z ∈ᵗ y → ⊥₀)) ⊎ ((z ∈ᵗ y) × (z ∈ᵗ x → ⊥₀))
 
-  different : (x y : S) → (x ≡ y → ⊥₀) → ∥ Σ[ z ∶ S ] Different x y z ∥♯[ ℓ ]
-  different x y nxy = null→stable ∥ Σ[ z ∶ S ] Different x y z ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ np →
-    nxy (extensionality x y (fwd np) (bwd np))
-    where
-    fwd : (∥ Σ[ z ∶ S ] Different x y z ∥♯[ ℓ ] → ⊥₀) → (z : S) → z ∈ᵗ x → z ∈ᵗ y
-    fwd np z zx = null→stable ((z ∈ y) .fst) ((z ∈ y) .snd) λ nzy → np ∣ z , inl (zx , nzy) ∣♯
-    bwd : (∥ Σ[ z ∶ S ] Different x y z ∥♯[ ℓ ] → ⊥₀) → (z : S) → z ∈ᵗ y → z ∈ᵗ x
-    bwd np z zy = null→stable ((z ∈ x) .fst) ((z ∈ x) .snd) λ nzx → np ∣ z , inr (zy , nzx) ∣♯
-
   φ : A.SM → A.SM → Formula A.SM 1
   φ x y = ((var zero ∈̇ con x) ∧̇ (¬̇ (var zero ∈̇ con y)))
         ∨̇ ((var zero ∈̇ con y) ∧̇ (¬̇ (var zero ∈̇ con x)))
@@ -957,7 +930,7 @@ module HullExt (α : S) (ordα : IsOrd α)
          → (ag1 : (z : S) → z ∈ᵗ M → z ∈ᵗ x → z ∈ᵗ y)
          → (ag2 : (z : S) → z ∈ᵗ M → z ∈ᵗ y → z ∈ᵗ x)
          → (x ≡ y → ⊥₀) → ⊥₀
-  refute x y x∈M y∈M ag1 ag2 nxy = absurd♯ diff (different x y nxy)
+  refute x y x∈M y∈M ag1 ag2 nxy = nxy (extensionality x y fwd bwd)
     where
     xS : A.SM
     xS = x , x∈M
@@ -974,10 +947,14 @@ module HullExt (α : S) (ordα : IsOrd α)
         cases : ((b .fst ∈ᵗ x) × (b .fst ∈ᵗ y → Lift ⊥₀)) ⊎ ((b .fst ∈ᵗ y) × (b .fst ∈ᵗ x → Lift ⊥₀)) → ⊥₀
         cases (inl (bx , nby)) = lower (nby (ag1 (b .fst) (b .snd) bx))
         cases (inr (by , nbx)) = lower (nbx (ag2 (b .fst) (b .snd) by))
+    fwd : (z : S) → z ∈ᵗ x → z ∈ᵗ y
+    fwd z zx = null→stableˢ ((z ∈ y) .fst) (∈-small z y) ((z ∈ y) .snd) λ nzy → diff (z , inl (zx , nzy))
+    bwd : (z : S) → z ∈ᵗ y → z ∈ᵗ x
+    bwd z zy = null→stableˢ ((z ∈ x) .fst) (∈-small z x) ((z ∈ x) .snd) λ nzx → diff (z , inr (zy , nzx))
 
   hullExt : isExt M
   hullExt x y x∈M y∈M ag1 ag2 =
-    null→stable ((x ≡ y) , trunc x y) (λ P d f → sep P d x y f) (refute x y x∈M y∈M ag1 ag2)
+    null→stableˢ ((x ≡ y) , trunc x y) (locallySmall x y) (λ P d f → sep P d x y f) (refute x y x∈M y∈M ag1 ag2)
 ```
 
 </div>
