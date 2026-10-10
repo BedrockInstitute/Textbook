@@ -119,7 +119,10 @@ For each chapter, write a complete trilingual exposition:
 .venv/bin/python scripts/gate/check-term-introductions.py
 .venv/bin/python scripts/site/weave-i18n.py --check
 .venv/bin/python scripts/gate/lint-agda.py --check
+.venv/bin/python scripts/gate/check-glossary.py --check
 ```
+
+`check-glossary.py --check` is the pre-commit terminology gate: a glossary term that appears in English must appear with its canonical zh/ja rendering in the same language group. If an English word auto-matches a glossary term in a different sense, reword the English rather than adding an exception.
 
 `check-literary-exposition.py --check` reports fence-size and missing-prose findings per file.
 
