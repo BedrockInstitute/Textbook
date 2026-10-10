@@ -34,8 +34,8 @@ open import Base.Resizing using ( module Encoding )
 open import Base.InternalLEM using ( hasSize )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; ∈-small; ∈-smallNull )
-open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; isProp∈ᵗ )
+  using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; ∈-small; ∈-smallNull; isProp∈ᵗ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 ```
 
 <!--en-->

@@ -37,7 +37,7 @@ open import Base.InternalLEM using ( hasSize; isPropIsEssSmall; ∥∥♯-small 
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath
-        ; Mem; _~_; ≡→~; ~→≡; ∈-small )
+        ; Mem; isProp∈ᵗ; _~_; ≡→~; ~→≡; ∈-small )
 ```
 
 <!--en-->
@@ -85,19 +85,6 @@ Three further facts serve sheaves and sums. If a map becomes an equivalence afte
 open import Cubical.Foundations.Equiv.Properties using ( isEquiv[equivFunA≃B∘f]→isEquiv[f] )
 open import Cubical.Data.Sigma using ( Σ-cong-equiv-snd )
 open import Cubical.Functions.Fibration using ( totalEquiv )
-```
-
-<!--en-->
-**Fact** (`isProp∈ᵗ`{.Agda}) Membership is a proposition. The type `z ∈ᵗ v`{.Agda} is the underlying type of the null proposition `z ∈ v`{.Agda}, and the second component of its first component certifies that it is a proposition.
-<!--zh-->
-**事实** (`isProp∈ᵗ`{.Agda}) 成员关系命题是命题。类型 `z ∈ᵗ v`{.Agda} 是零化命题 `z ∈ v`{.Agda} 的底层类型，其第一分量的第二分量证明它是命题。
-<!--ja-->
-**事実** (`isProp∈ᵗ`{.Agda}) 帰属は命題である。型 `z ∈ᵗ v`{.Agda} は零化命題 `z ∈ v`{.Agda} の基礎型であり、その第一成分の第二成分がそれが命題であることを証明する。
-<!--/-->
-
-```agda
-isProp∈ᵗ : (z v : V♯) → isProp (z ∈ᵗ v)
-isProp∈ᵗ z v = (z ∈ v) .fst .snd
 ```
 
 <!--en-->

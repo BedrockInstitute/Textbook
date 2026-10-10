@@ -39,7 +39,7 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; #mono; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; numL )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; nn )
 open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( key; codeL; codeTmL; closure-inv )
@@ -1212,19 +1212,6 @@ The function `ct`{.Agda} does the same for terms, with `codeTmL`{.Agda}.
 ```agda
     ct : ∀ {n} → Term K n → S
     ct t = VCode.⌜ mapTm f t ⌝ᵗ , codeTmL f h t
-```
-
-<!--en-->
-The function `nn`{.Agda} sends a number to its numeral in `S`{.Agda}, constructible by `numL`{.Agda}.
-<!--zh-->
-函数 `nn`{.Agda} 把数送到它在 `S`{.Agda} 中的数码，由 `numL`{.Agda} 知它是可构造的。
-<!--ja-->
-関数 `nn`{.Agda} は数を `S`{.Agda} の数項に送り、その構成可能性は `numL`{.Agda} による。
-<!--/-->
-
-```agda
-    nn : ℕ → S
-    nn n = # n , numL n
 ```
 
 <!--en-->

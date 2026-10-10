@@ -29,17 +29,16 @@ module L.Coding.EnvironmentSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; isSheaf; glueSheaf; glueSheaf-β; sepSheaf
-        ; module Connectives; recΩ; extract )
+  using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
+  using ( 𝒮ʟ; isL; isL-trans; isSheafL; IsOrd; Lset; Lset-mono )
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; ∈#-elim )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -48,7 +47,7 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( envL )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; svAt; domAt; valuesInAt; pairsInAt; inDomAt; prʟ; prʟ-fst; svAt-in; svAt-out; inDomAt-adequate; appAt-adequate; domAt-in; valuesInAt-out; envOver-sv; envOver-dom; envOver-values; envOver-pairs; pairsIn-in; pairsIn-out )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( numL )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( nn )
 ```
 
 <!--en-->
@@ -66,16 +65,15 @@ To quantify over environments inside the constructible universe, as separation d
 <!--/-->
 
 <!--en-->
-Positions of an environment are elements of `Fin n`{.Agda}, while the indices in the object language are numerals, so we pass between the two. The map `inj-toℕ`{.Agda} says that a position is determined by its number, `toℕ<n`{.Agda} bounds the number of a position by `n`{.Agda}, and `fromℕ'`{.Agda} with `toFromId'`{.Agda} returns from a number below `n`{.Agda} to a position and back. The map `isoToIsEquiv`{.Agda} turns an isomorphism into an equivalence.
+Positions of an environment are elements of `Fin n`{.Agda}, while the indices in the object language are numerals, so we pass between the two. The map `inj-toℕ`{.Agda} says that a position is determined by its number, `toℕ<n`{.Agda} bounds the number of a position by `n`{.Agda}, and `fromℕ'`{.Agda} with `toFromId'`{.Agda} returns from a number below `n`{.Agda} to a position and back.
 <!--zh-->
-环境的位置是 `Fin n`{.Agda} 的元素，而对象语言中的下标是数码，所以我们要在两者之间来回转换。`inj-toℕ`{.Agda} 说位置由它的数值确定，`toℕ<n`{.Agda} 说位置的数值小于 `n`{.Agda}，`fromℕ'`{.Agda} 与 `toFromId'`{.Agda} 则把小于 `n`{.Agda} 的数变回位置，并保证来回一致。`isoToIsEquiv`{.Agda} 把同构变成等价。
+环境的位置是 `Fin n`{.Agda} 的元素，而对象语言中的下标是数码，所以我们要在两者之间来回转换。`inj-toℕ`{.Agda} 说位置由它的数值确定，`toℕ<n`{.Agda} 说位置的数值小于 `n`{.Agda}，`fromℕ'`{.Agda} 与 `toFromId'`{.Agda} 则把小于 `n`{.Agda} 的数变回位置，并保证来回一致。
 <!--ja-->
-環境の位置は `Fin n`{.Agda} の要素であるが、対象言語の添字は数項なので、両者の間を行き来する。`inj-toℕ`{.Agda} は位置がその番号で定まることを、`toℕ<n`{.Agda} は位置の番号が `n`{.Agda} 未満であることを述べる。`fromℕ'`{.Agda} と `toFromId'`{.Agda} は、`n`{.Agda} 未満の番号から位置へ戻り、往復が一致することを保証する。`isoToIsEquiv`{.Agda} は同型を同値にする。
+環境の位置は `Fin n`{.Agda} の要素であるが、対象言語の添字は数項なので、両者の間を行き来する。`inj-toℕ`{.Agda} は位置がその番号で定まることを、`toℕ<n`{.Agda} は位置の番号が `n`{.Agda} 未満であることを述べる。`fromℕ'`{.Agda} と `toFromId'`{.Agda} は、`n`{.Agda} 未満の番号から位置へ戻り、往復が一致することを保証する。
 <!--/-->
 
 ```agda
 open import Cubical.Data.FinData using ( inj-toℕ )
-open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
 
 open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId' )
 ```
@@ -106,76 +104,6 @@ The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, suppl
 
 module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
 open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-## The carrier is a sheaf
-
-Recovering an environment from its graph will require extracting a unique element of `S`{.Agda} from a sheaf existential. This is possible when `S`{.Agda} is a [sheaf]{.term-ref #sheaf}: a family of elements of `S`{.Agda} indexed by an irrefutable proposition glues to exactly one element.
-
-**Lemma** (`isSheafS`{.Agda}) The type `S`{.Agda} of constructible sets is a sheaf.
-<!--zh-->
-## 载体是[层]{.term-ref #sheaf}
-
-从图恢复环境，需要从层化存在量化中抽出 `S`{.Agda} 的唯一元素。当 `S`{.Agda} 是[层]{.term-ref #sheaf}时这可以做到：以不可反驳命题为索引的 `S`{.Agda} 的元素族，恰好粘合成一个元素。
-
-**引理** (`isSheafS`{.Agda}) 可构造集合的类型 `S`{.Agda} 是[层]{.term-ref #sheaf}。
-<!--ja-->
-## 台は層である
-
-環境をそのグラフから復元するには、層化存在量化から `S`{.Agda} の一意な要素を取り出す必要がある。`S`{.Agda} が[層]{.term-ref #sheaf}であれば、これは可能である。反論不能な命題で添字付けられた `S`{.Agda} の要素の族は、ちょうど一つの要素に貼り合わさる。
-
-**補題** (`isSheafS`{.Agda}) 構成可能集合の型 `S`{.Agda} は層である。
-<!--/-->
-
-```agda
-private
-
-  isSheafS : isSheaf ℓ S
-  isSheafS P d = isoToIsEquiv (iso (λ y _ → y) g sec ret)
-    where
-```
-
-<!--en-->
-**Proof** The sheaf condition asks that sending an element to the constant family be an equivalence, and we exhibit an isomorphism. Its inverse `g`{.Agda} glues a family `k`{.Agda} of constructible sets by gluing the underlying sets in the sheaf `V♯`{.Agda} of the hierarchy. The glued set is constructible, because constructibility is a null proposition and holds at every `p`{.Agda}.
-<!--zh-->
-**证明** [层]{.term-ref #sheaf}条件要求「把元素送到常值族」是等价，我们给出一个同构。它的逆 `g`{.Agda} 把一族可构造集合 `k`{.Agda} 通过在作为[层]{.term-ref #sheaf}的累积层级 `V♯`{.Agda} 中粘合[底层]{.gloss}集合来粘合。粘合所得的集合是可构造的，因为可构造性是零化命题，并且在每个 `p`{.Agda} 处成立。
-<!--ja-->
-**証明** 層の条件は、要素から定数の族への対応が同値であることを求める。ここでは同型を与える。その逆 `g`{.Agda} は、構成可能集合の族 `k`{.Agda} を、階層の層 `V♯`{.Agda} で基礎の集合を貼り合わせることで貼り合わせる。貼り合わせた集合は構成可能である。構成可能性は零化命題で、すべての `p`{.Agda} で成り立つからである。
-<!--/-->
-
-```agda
-    g : (⟨ P ⟩ → S) → S
-    g k = glueSheaf isSheafV♯ P d (λ p → k p .fst)
-        , nullIsL _ P d λ p →
-            subst (λ w → ⟨ isL w ⟩) (sym (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)) (k p .snd)
-```
-
-<!--en-->
-The two round trips are equations between constructible sets. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces each equation to the underlying sets. For `sec`{.Agda} this is the computation rule `glueSheaf-β`{.Agda} of gluing.
-<!--zh-->
-两个往返是可构造集合之间的等式。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把每个等式归约为[底层]{.gloss}集合的等式。对 `sec`{.Agda}，这就是粘合的计算规则 `glueSheaf-β`{.Agda}。
-<!--ja-->
-二つの往復は構成可能集合の間の等式である。構成可能性は命題なので、`Σ≡Prop`{.Agda} が各等式を基礎の集合の等式に還元する。`sec`{.Agda} では、これは貼り合わせの計算規則 `glueSheaf-β`{.Agda} である。
-<!--/-->
-
-```agda
-    sec : (k : ⟨ P ⟩ → S) → (λ _ → g k) ≡ k
-    sec k = funExt λ p → Σ≡Prop (λ v → isL v .snd) (glueSheaf-β isSheafV♯ P d (λ p → k p .fst) p)
-```
-
-<!--en-->
-For `ret`{.Agda}, gluing a constant family returns the constant. Two sets that agree on an irrefutable proposition are equal in the sheaf `V♯`{.Agda} by `sepSheaf`{.Agda}, and `glueSheaf-β`{.Agda} gives the agreement.
-<!--zh-->
-对 `ret`{.Agda}，粘合一个常值族得回这个常值。在不可反驳命题上相合的两个集合，在[层]{.term-ref #sheaf} `V♯`{.Agda} 中由 `sepSheaf`{.Agda} 相等，相合性由 `glueSheaf-β`{.Agda} 给出。
-<!--ja-->
-`ret`{.Agda} では、定数の族を貼り合わせるとその定数に戻る。反論不能な命題の上で一致する二つの集合は、層 `V♯`{.Agda} で `sepSheaf`{.Agda} により等しく、一致は `glueSheaf-β`{.Agda} が与える。
-<!--/-->
-
-```agda
-    ret : (w : S) → g (λ _ → w) ≡ w
-    ret w = Σ≡Prop (λ v → isL v .snd)
-      (sepSheaf isSheafV♯ P d _ _ λ p → glueSheaf-β isSheafV♯ P d (λ _ → w .fst) p)
 ```
 
 <!--en-->
@@ -414,22 +342,16 @@ The pairs required by `envL`{.Agda} are the sets `pr (# (toℕ i)) ((ix (g i)) .
 <!--en-->
 ## Separating the environments
 
-We now write the description that selects the environment graphs. The numeral `k`{.Agda} as an element of `S`{.Agda}, with its constructibility proof, is `nn k`{.Agda}.
+We now write the description that selects the environment graphs. The numeral `k`{.Agda} as an element of `S`{.Agda}, with its constructibility proof, is `nn k`{.Agda} from the chapter on formula expressions.
 <!--zh-->
 ## 分离出环境
 
-现在写出选出环境图的描述。数码 `k`{.Agda} 连同它可构造的证明，作为 `S`{.Agda} 的元素，记作 `nn k`{.Agda}。
+现在写出选出环境图的描述。数码 `k`{.Agda} 连同它可构造的证明，作为 `S`{.Agda} 的元素，就是公式表达式那一章的 `nn k`{.Agda}。
 <!--ja-->
 ## 環境の分出
 
-ここで、環境のグラフを選ぶ記述を書く。数項 `k`{.Agda} とその構成可能性の証明の組が、`S`{.Agda} の要素 `nn k`{.Agda} である。
+ここで、環境のグラフを選ぶ記述を書く。数項 `k`{.Agda} とその構成可能性の証明の組が、論理式表現の章の `S`{.Agda} の要素 `nn k`{.Agda} である。
 <!--/-->
-
-```agda
-  private
-    nn : ℕ → S
-    nn k = # k , numL k
-```
 
 <!--en-->
 **Definition** (`envFo`{.Agda}) The formula `envFo n`{.Agda} has one free variable, the candidate set. Two existential quantifiers introduce the variables for a domain and a base, and equations pin them to the numeral `nn n`{.Agda} and to `B`{.Agda}. The last conjunct is `envOverAt`{.Agda}, which says that the candidate is a single-valued set of pairs with this domain and with values in this base. The three sets are quantified and pinned because `envOverAt`{.Agda} takes them as variables of the context, whereas separation supplies only the candidate.
@@ -840,15 +762,15 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 ```
 
 <!--en-->
-**Proof** The numeral of `i`{.Agda} belongs to the domain `# n`{.Agda}, and the domain conjunct `domAt-in`{.Agda} turns this into a sheaf existential of an entry. By `entryUnique`{.Agda} the entry is unique, and `S`{.Agda} is a sheaf, so the extraction theorem `extract`{.Agda} returns the entry itself, with no choice involved.
+**Proof** The numeral of `i`{.Agda} belongs to the domain `# n`{.Agda}, and the domain conjunct `domAt-in`{.Agda} turns this into a sheaf existential of an entry. By `entryUnique`{.Agda} the entry is unique, and `S`{.Agda} is a sheaf by `isSheafL`{.Agda} of the chapter on constructible sets, so the extraction theorem `extract`{.Agda} returns the entry itself, with no choice involved.
 <!--zh-->
-**证明** `i`{.Agda} 的数码属于定义域 `# n`{.Agda}，定义域合取项 `domAt-in`{.Agda} 把这一点变成条目的层化存在量化。由 `entryUnique`{.Agda} 条目是唯一的，而 `S`{.Agda} 是[层]{.term-ref #sheaf}，所以抽取定理 `extract`{.Agda} 返回条目本身，其间不涉及任何选取。
+**证明** `i`{.Agda} 的数码属于定义域 `# n`{.Agda}，定义域合取项 `domAt-in`{.Agda} 把这一点变成条目的层化存在量化。由 `entryUnique`{.Agda} 条目是唯一的，而由可构造集合那一章的 `isSheafL`{.Agda}，`S`{.Agda} 是[层]{.term-ref #sheaf}，所以抽取定理 `extract`{.Agda} 返回条目本身，其间不涉及任何选取。
 <!--ja-->
-**証明** `i`{.Agda} の数項は定義域 `# n`{.Agda} に属し、定義域の連言肢 `domAt-in`{.Agda} がこれを項目の層化存在量化に変える。`entryUnique`{.Agda} により項目は一意であり、`S`{.Agda} は層なので、取り出し定理 `extract`{.Agda} が項目そのものを返す。選択は一切用いない。
+**証明** `i`{.Agda} の数項は定義域 `# n`{.Agda} に属し、定義域の連言肢 `domAt-in`{.Agda} がこれを項目の層化存在量化に変える。`entryUnique`{.Agda} により項目は一意であり、構成可能集合の章の `isSheafL`{.Agda} により `S`{.Agda} は層なので、取り出し定理 `extract`{.Agda} が項目そのものを返す。選択は一切用いない。
 <!--/-->
 
 ```agda
-      entry i = extract isSheafS (EntryP i) (λ y → (pr (# (toℕ i)) (y .fst) ∈ e .fst) .snd)
+      entry i = extract isSheafL (EntryP i) (λ y → (pr (# (toℕ i)) (y .fst) ∈ e .fst) .snd)
         (entryUnique i)
         (domAt-in Ei di γ (envOver-dom Ei di bi γ h)
           (nn (toℕ i)) (subst ((# (toℕ i)) ∈ᵗ_) (sym qd)

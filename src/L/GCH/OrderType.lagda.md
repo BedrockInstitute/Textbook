@@ -48,7 +48,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath; ∈-small; recPath )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
@@ -1184,16 +1184,15 @@ The induction hypothesis at `r`{.Agda} identifies `u`{.Agda} with `col r`{.Agda}
 ```
 
 <!--en-->
-**Proof** The goal is an equality in the hierarchy, a null proposition by `nullPath`{.Agda}, so `rec♯`{.Agda} opens the sheaf existential given by `colFo-out`{.Agda}: a correct table `F`{.Agda} that holds of `q`{.Agda} and `v`{.Agda}. Then `correct-val`{.Agda} applies at the recovered index, after the input is rewritten along `toDom-val`{.Agda}.
+**Proof** The goal is an equality in the hierarchy, a null proposition by `nullPath`{.Agda}, so `recPath`{.Agda} opens the sheaf existential given by `colFo-out`{.Agda}: a correct table `F`{.Agda} that holds of `q`{.Agda} and `v`{.Agda}. Then `correct-val`{.Agda} applies at the recovered index, after the input is rewritten along `toDom-val`{.Agda}.
 <!--zh-->
-**证明** 目标是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 打开 `colFo-out`{.Agda} 给出的层化存在量化：一张对 `q`{.Agda} 与 `v`{.Agda} 成立的正确表 `F`{.Agda}。随后在沿 `toDom-val`{.Agda} 改写输入之后，`correct-val`{.Agda} 作用于恢复出的指标。
+**证明** 目标是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `recPath`{.Agda} 打开 `colFo-out`{.Agda} 给出的层化存在量化：一张对 `q`{.Agda} 与 `v`{.Agda} 成立的正确表 `F`{.Agda}。随后在沿 `toDom-val`{.Agda} 改写输入之后，`correct-val`{.Agda} 作用于恢复出的指标。
 <!--ja-->
-**証明** ゴールは階層での等式であり、`nullPath`{.Agda} によって零化命題なので、`rec♯`{.Agda} が `colFo-out`{.Agda} の与える層化存在量化、すなわち `q`{.Agda} と `v`{.Agda} について成り立つ正しい表 `F`{.Agda} を開く。入力を `toDom-val`{.Agda} に沿って書き換えたあと、`correct-val`{.Agda} が復元された添字に適用される。
+**証明** ゴールは階層での等式であり、`nullPath`{.Agda} によって零化命題なので、`recPath`{.Agda} が `colFo-out`{.Agda} の与える層化存在量化、すなわち `q`{.Agda} と `v`{.Agda} について成り立つ正しい表 `F`{.Agda} を開く。入力を `toDom-val`{.Agda} に沿って書き換えたあと、`correct-val`{.Agda} が復元された添字に適用される。
 <!--/-->
 
 ```agda
-    colFo-val q mq v h = rec♯ ((v .fst ≡ col (toDom q mq)) , trunc _ _)
-      (nullPath (v .fst) (col (toDom q mq)))
+    colFo-val q mq v h = recPath (v .fst) (col (toDom q mq))
       (λ { (F , (hc , hv)) → correct-val F hc (toDom q mq) v
              (subst (λ t → pr t (v .fst) ∈ᵗ F .fst) (sym (toDom-val q mq)) hv) })
       (CF.colFo-out v q h)

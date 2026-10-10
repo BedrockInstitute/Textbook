@@ -36,7 +36,7 @@ open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport )
 open import L.Coding.Expressions {ℓ} Ω♯r
-  using ( envSetAt; extAt-out; extAt-in; extAt-in-both; numL )
+  using ( envSetAt; extAt-out; extAt-in; extAt-in-both; nn )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
   using ( envSet; envSet-in; envSet-out; envS; envOver; module Recover )
 ```
@@ -70,31 +70,17 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
-**Definition** (`nn`{.Agda}) The length slot is filled by a numeral, and the numeral must itself be an element of the constructible universe. The helper `nn j`{.Agda} forms it: the numeral `# j`{.Agda} of the hierarchy paired with the proof `numL j`{.Agda} that it is constructible. The helper is private.
-<!--zh-->
-**定义** (`nn`{.Agda}) 长度槽位由数码填入，而数码本身必须是可构造宇宙的元素。辅助函数 `nn j`{.Agda} 构成它：[层级]{.term-ref #hierarchy}的数码 `# j`{.Agda} 连同它可构造的证明 `numL j`{.Agda}。该辅助函数是私有的。
-<!--ja-->
-**定義** (`nn`{.Agda}) 長さのスロットは数項で満たされ、その数項自身が構成可能宇宙の要素でなければならない。補助関数 `nn j`{.Agda} がそれを作る。階層の数項 `# j`{.Agda} と、それが構成可能であるという証明 `numL j`{.Agda} の組である。補助関数は非公開である。
-<!--/-->
-
-```agda
-private
-  nn : ℕ → S
-  nn j = # j , numL j
-```
-
-<!--en-->
 ## From the description to membership
 
-The first module collects the data of one instance of the question. The set `B`{.Agda} is the base, `γ`{.Agda} is an ambient environment of length `k`{.Agda}, and three of its slots are named: `Ei`{.Agda} holds the candidate set, `di`{.Agda} holds the numeral of the length, and `bi`{.Agda} holds the base. The equations `qd`{.Agda} and `qb`{.Agda} say that these two slots are really filled by the numeral of `m`{.Agda} and by `B`{.Agda}, and `hE`{.Agda} says that `γ`{.Agda} satisfies the description with the set slot at `Ei`{.Agda}. Under these data, the set at `Ei`{.Agda} and `envSet B m`{.Agda} have the same members. Both directions run on the same two ingredients, the recovery module `Recover`{.Agda} and the transport lemma `envOverAt-transport`{.Agda}. The recovery reads an environment off the four clauses of `envOverAt`{.Agda} and identifies the set it came from with the canonical graph of that environment. The transport carries a satisfaction of the clause between environments whose named slots agree.
+The first module collects the data of one instance of the question. The set `B`{.Agda} is the base, `γ`{.Agda} is an ambient environment of length `k`{.Agda}, and three of its slots are named: `Ei`{.Agda} holds the candidate set, `di`{.Agda} holds the numeral of the length, and `bi`{.Agda} holds the base. The equations `qd`{.Agda} and `qb`{.Agda} say that these two slots are really filled by the numeral of `m`{.Agda} and by `B`{.Agda}, and `hE`{.Agda} says that `γ`{.Agda} satisfies the description with the set slot at `Ei`{.Agda}. Under these data, the set at `Ei`{.Agda} and `envSet B m`{.Agda} have the same members. Both directions run on the same two ingredients, the recovery module `Recover`{.Agda} and the transport lemma `envOverAt-transport`{.Agda}. The recovery reads an environment off the four clauses of `envOverAt`{.Agda} and identifies the set it came from with the canonical graph of that environment. The transport carries a satisfaction of the clause between environments whose named slots agree. Inside the model, the numeral of `m`{.Agda} is the element `nn m`{.Agda} from the chapter on formula expressions.
 <!--zh-->
 ## 从描述到成员关系
 
-第一个模块汇集该问题的一个实例的数据。集合 `B`{.Agda} 是基，`γ`{.Agda} 是长度为 `k`{.Agda} 的外围环境，它的三个槽位有名字：`Ei`{.Agda} 存候选集合，`di`{.Agda} 存长度的数码，`bi`{.Agda} 存基。等式 `qd`{.Agda} 与 `qb`{.Agda} 说明这两个槽位确实被 `m`{.Agda} 的数码和 `B`{.Agda} 填入，`hE`{.Agda} 说明 `γ`{.Agda} 满足集合槽位在 `Ei`{.Agda} 的描述。在这些数据之下，`Ei`{.Agda} 处的集合与 `envSet B m`{.Agda} 有相同的成员。两个方向用的是同样的两样材料：恢复模块 `Recover`{.Agda} 与传输引理 `envOverAt-transport`{.Agda}。恢复从 `envOverAt`{.Agda} 的四条子句读出一个环境，并把它所来自的集合等同于该环境的典范图。传输则在命名的槽位一致的环境之间搬运子句的满足关系。
+第一个模块汇集该问题的一个实例的数据。集合 `B`{.Agda} 是基，`γ`{.Agda} 是长度为 `k`{.Agda} 的外围环境，它的三个槽位有名字：`Ei`{.Agda} 存候选集合，`di`{.Agda} 存长度的数码，`bi`{.Agda} 存基。等式 `qd`{.Agda} 与 `qb`{.Agda} 说明这两个槽位确实被 `m`{.Agda} 的数码和 `B`{.Agda} 填入，`hE`{.Agda} 说明 `γ`{.Agda} 满足集合槽位在 `Ei`{.Agda} 的描述。在这些数据之下，`Ei`{.Agda} 处的集合与 `envSet B m`{.Agda} 有相同的成员。两个方向用的是同样的两样材料：恢复模块 `Recover`{.Agda} 与传输引理 `envOverAt-transport`{.Agda}。恢复从 `envOverAt`{.Agda} 的四条子句读出一个环境，并把它所来自的集合等同于该环境的典范图。传输则在命名的槽位一致的环境之间搬运子句的满足关系。在模型内部，`m`{.Agda} 的数码是公式表达式那一章的元素 `nn m`{.Agda}。
 <!--ja-->
 ## 記述から帰属へ
 
-最初のモジュールは、問いの一つの場合のデータを集める。集合 `B`{.Agda} は基底、`γ`{.Agda} は長さ `k`{.Agda} の周囲の環境で、そのうち三つのスロットに名前がある。`Ei`{.Agda} は候補の集合を、`di`{.Agda} は長さの数項を、`bi`{.Agda} は基底を保持する。等式 `qd`{.Agda} と `qb`{.Agda} は、この二つのスロットが実際に `m`{.Agda} の数項と `B`{.Agda} で満たされていることを述べ、`hE`{.Agda} は `γ`{.Agda} が `Ei`{.Agda} の集合のスロットをもつ記述を充足することを述べる。これらのデータのもとで、`Ei`{.Agda} の集合と `envSet B m`{.Agda} は同じ要素をもつ。二つの向きは、同じ二つの材料、復元のモジュール `Recover`{.Agda} と輸送の補題 `envOverAt-transport`{.Agda} の上で進む。復元は `envOverAt`{.Agda} の四つの節から環境を読み取り、それが来た集合をその環境の正準グラフと同一視する。輸送は、名指されたスロットが一致する環境の間で、節の充足を運ぶ。
+最初のモジュールは、問いの一つの場合のデータを集める。集合 `B`{.Agda} は基底、`γ`{.Agda} は長さ `k`{.Agda} の周囲の環境で、そのうち三つのスロットに名前がある。`Ei`{.Agda} は候補の集合を、`di`{.Agda} は長さの数項を、`bi`{.Agda} は基底を保持する。等式 `qd`{.Agda} と `qb`{.Agda} は、この二つのスロットが実際に `m`{.Agda} の数項と `B`{.Agda} で満たされていることを述べ、`hE`{.Agda} は `γ`{.Agda} が `Ei`{.Agda} の集合のスロットをもつ記述を充足することを述べる。これらのデータのもとで、`Ei`{.Agda} の集合と `envSet B m`{.Agda} は同じ要素をもつ。二つの向きは、同じ二つの材料、復元のモジュール `Recover`{.Agda} と輸送の補題 `envOverAt-transport`{.Agda} の上で進む。復元は `envOverAt`{.Agda} の四つの節から環境を読み取り、それが来た集合をその環境の正準グラフと同一視する。輸送は、名指されたスロットが一致する環境の間で、節の充足を運ぶ。モデルの内部では、`m`{.Agda} の数項は論理式表現の章の要素 `nn m`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">

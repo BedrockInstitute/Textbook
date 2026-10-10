@@ -748,6 +748,19 @@ Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
 ```
 
 <!--en-->
+**Fact** (`isProp∈ᵗ`{.Agda}) Membership is a proposition. The type `z ∈ᵗ v`{.Agda} is the underlying type of the null proposition `z ∈ v`{.Agda}, and the second component of its first component certifies that it is a proposition.
+<!--zh-->
+**事实** (`isProp∈ᵗ`{.Agda}) 成员关系是命题。类型 `z ∈ᵗ v`{.Agda} 是零化命题 `z ∈ v`{.Agda} 的底层类型，其第一分量的第二分量证明它是命题。
+<!--ja-->
+**事実** (`isProp∈ᵗ`{.Agda}) 帰属は命題である。型 `z ∈ᵗ v`{.Agda} は零化命題 `z ∈ v`{.Agda} の基礎型であり、その第一成分の第二成分がそれが命題であることを証明する。
+<!--/-->
+
+```agda
+isProp∈ᵗ : (z v : V♯) → isProp (z ∈ᵗ v)
+isProp∈ᵗ z v = (z ∈ v) .fst .snd
+```
+
+<!--en-->
 ## Equality is small
 
 Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{.Agda}. We show, with no assumption, that it is small: it is equivalent to a proposition at level `ℓ`{.Agda}. The small proposition is a bisimulation `x ~ y`{.Agda}. For presented sets it says that every index of one set has a counterpart in the other, and conversely. A classical definition would quantify existentially over the counterparts. Here the quantifier is the double negation of an existence, which is again a null proposition and stays at level `ℓ`{.Agda}, and `~→≡`{.Agda} turns it back into the sheaf existential that equality requires. The natural home of `~`{.Agda} is therefore the small truth values `Ω♯ ℓ`{.Agda}, the null propositions at level `ℓ`{.Agda} that are tested against irrefutable propositions at the same level.
@@ -798,19 +811,6 @@ private
   ⊥ₚ = ⊥₀ , isProp⊥
   null⊥₀ : isNull ℓ ⊥ₚ
   null⊥₀ P d h = d h
-```
-
-<!--en-->
-**Fact** (`isProp∈`{.Agda}) Membership is a proposition: `z ∈ᵗ v`{.Agda} is the underlying type of the null proposition `z ∈ v`{.Agda}.
-<!--zh-->
-**事实** (`isProp∈`{.Agda}) 成员关系是命题：`z ∈ᵗ v`{.Agda} 是零化命题 `z ∈ v`{.Agda} 的底层类型。
-<!--ja-->
-**事実** (`isProp∈`{.Agda}) 帰属は命題である。`z ∈ᵗ v`{.Agda} は零化命題 `z ∈ v`{.Agda} の基礎型である。
-<!--/-->
-
-```agda
-  isProp∈ : (z v : V♯) → isProp (z ∈ᵗ v)
-  isProp∈ z v = (z ∈ v) .fst .snd
 ```
 
 <!--en-->
@@ -1751,7 +1751,7 @@ The constructors `sep`{.Agda} and `trunc`{.Agda} are carried over in the same wa
 <!--/-->
 
 ```agda
-  separate₀→ z = elimProp (λ v → isPropΠ λ _ → isProp× (isProp∈ z v) ⟨ φ z .fst ⟩isProp)
+  separate₀→ z = elimProp (λ v → isPropΠ λ _ → isProp× (isProp∈ᵗ z v) ⟨ φ z .fst ⟩isProp)
     settCase glueCase
     where
 ```
@@ -1796,7 +1796,7 @@ For a glued set, membership in the separated set is a universal quantification o
 
 ```agda
   separate₀← : (z v : V♯) → z ∈ᵗ v → ⟨ φ z ⟩♯ → z ∈ᵗ separate₀ v
-  separate₀← z = elimProp (λ v → isPropΠ2 λ _ _ → isProp∈ z (separate₀ v)) settCase glueCase
+  separate₀← z = elimProp (λ v → isPropΠ2 λ _ _ → isProp∈ᵗ z (separate₀ v)) settCase glueCase
     where
 ```
 

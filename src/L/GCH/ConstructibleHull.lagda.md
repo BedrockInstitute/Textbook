@@ -46,7 +46,7 @@ open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 import FOL.Absoluteness
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath )
+  using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
@@ -63,7 +63,7 @@ open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct 
 open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( numL; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envS; Ix; envOver; module Recover )
 open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( graph; envFor; envFor-graph )
@@ -738,16 +738,15 @@ The equation `eu`{.Agda} is the induction hypothesis at `y`{.Agda}, a member of 
 ```
 
 <!--en-->
-**Proof** The goal is an equation in `V♯`{.Agda}, hence null by `nullPath`{.Agda}, so `rec♯`{.Agda} opens the table that `piFo-out`{.Agda} provides, and `value-val`{.Agda} applies to it.
+**Proof** The goal is an equation in `V♯`{.Agda}, hence null by `nullPath`{.Agda}, so `recPath`{.Agda} opens the table that `piFo-out`{.Agda} provides, and `value-val`{.Agda} applies to it.
 <!--zh-->
-**证明** 目标是 `V♯`{.Agda} 中的等式，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 打开 `piFo-out`{.Agda} 提供的表，再对它应用 `value-val`{.Agda}。
+**证明** 目标是 `V♯`{.Agda} 中的等式，由 `nullPath`{.Agda} 它是零化命题，所以 `recPath`{.Agda} 打开 `piFo-out`{.Agda} 提供的表，再对它应用 `value-val`{.Agda}。
 <!--ja-->
-**証明** 目標は `V♯`{.Agda} の等式であり、`nullPath`{.Agda} により零化命題なので、`rec♯`{.Agda} が `piFo-out`{.Agda} の与える表を開き、それに `value-val`{.Agda} を適用する。
+**証明** 目標は `V♯`{.Agda} の等式であり、`nullPath`{.Agda} により零化命題なので、`recPath`{.Agda} が `piFo-out`{.Agda} の与える表を開き、それに `value-val`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-  piFo-val q mq v h = rec♯ ((v .fst ≡ C.π (q .fst)) , trunc (v .fst) (C.π (q .fst)))
-    (nullPath (v .fst) (C.π (q .fst)))
+  piFo-val q mq v h = recPath (v .fst) (C.π (q .fst))
     (λ { (F , (hc , (hm , hv))) → value-val F hc q mq v hm hv })
     (piFo-out v q h)
 ```
@@ -2616,19 +2615,6 @@ The chapter on the satisfaction graph builds, for the constructible set `A`{.Agd
       isL-trans {x = ⁅ a , b ⁆} {y = b} (pair← {a = a} {b = b} {z = b} ∣ inr refl ∣♯)
         (isL-trans {x = pr a b} {y = ⁅ a , b ⁆}
           (pair← {a = ⁅ a ⁆s} {b = ⁅ a , b ⁆} {z = ⁅ a , b ⁆} ∣ inr refl ∣♯) h)
-```
-
-<!--en-->
-**Construction** (`nn`{.Agda}) The numeral `# k`{.Agda} of a natural number `k`{.Agda}, paired with its proof `numL k`{.Agda} of constructibility, is an element of `CS.S`{.Agda}. Numerals are the indices of environments and the arities of keys.
-<!--zh-->
-**构造** (`nn`{.Agda}) 自然数 `k`{.Agda} 的数码 `# k`{.Agda}，配上它的可构造性证明 `numL k`{.Agda}，是 `CS.S`{.Agda} 的元素。数码是环境的下标，也是键的元数。
-<!--ja-->
-**構成** (`nn`{.Agda}) 自然数 `k`{.Agda} の数項 `# k`{.Agda} に、構成可能性の証明 `numL k`{.Agda} を添えたものは、`CS.S`{.Agda} の要素である。数項は環境の添字であり、鍵のアリティである。
-<!--/-->
-
-```agda
-    nn : ℕ → CS.S
-    nn k = # k , numL k
 ```
 
 <!--en-->

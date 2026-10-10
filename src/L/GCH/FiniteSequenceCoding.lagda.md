@@ -29,11 +29,11 @@ module L.GCH.FiniteSequenceCoding {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
@@ -47,7 +47,7 @@ open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
         ; envOver-dom; envOverAt-transport; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( numL; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract )
 open import L.Coding.Environment {ℓ} Ω♯r using ( lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
@@ -113,31 +113,18 @@ open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId'
 ```
 
 <!--en-->
-Equality of two elements of `V♯`{.Agda} is a null proposition (`nullPath`{.Agda}), so a sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda} can be eliminated into it. The helper `recPath`{.Agda} packages this: from a function `X → x ≡ y`{.Agda} and a sheaf existential of `X`{.Agda} it produces `x ≡ y`{.Agda}. Below it is the form in which a sheaf existential of witnesses is used to prove an equality.
+Equality of two elements of `V♯`{.Agda} is a null proposition, so a sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda} can be eliminated into it. The function `recPath`{.Agda} of the hierarchy chapter packages this: from a function `X → x ≡ y`{.Agda} and a sheaf existential of `X`{.Agda} it produces `x ≡ y`{.Agda}. Below it is the form in which a sheaf existential of witnesses is used to prove an equality.
+
+The von Neumann numeral `# k`{.Agda} is an element of `V♯`{.Agda}, and `nn k`{.Agda}, from the chapter on formula expressions, pairs it with the proof that it is constructible, so that it is an element of `S`{.Agda}. Numerals play three roles below. They mark the exact domains of finite environments, zero is the initial value of the fold and the default value of `ext`{.Agda}, and the numeral of the length tags the finished fold.
 <!--zh-->
-`V♯`{.Agda} 的两个元素相等是零化命题 (`nullPath`{.Agda})，所以可以把层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 消去到相等中。辅助函数 `recPath`{.Agda} 打包了这一点：由函数 `X → x ≡ y`{.Agda} 和 `X`{.Agda} 的层化存在量化，得到 `x ≡ y`{.Agda}。下文正是这样用见证的层化存在量化来证明相等的。
+`V♯`{.Agda} 的两个元素相等是零化命题，所以可以把层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 消去到相等中。[层级]{.term-ref #hierarchy}那一章的函数 `recPath`{.Agda} 打包了这一点：由函数 `X → x ≡ y`{.Agda} 和 `X`{.Agda} 的层化存在量化，得到 `x ≡ y`{.Agda}。下文正是这样用见证的层化存在量化来证明相等的。
+
+冯·诺伊曼数码 `# k`{.Agda} 是 `V♯`{.Agda} 的元素，公式表达式那一章的 `nn k`{.Agda} 把它与其可构造性证明配成对，成为 `S`{.Agda} 的元素。数码在下文有三种用途：它们标记有限环境的准确定义域；数码零是折叠的初值，也是 `ext`{.Agda} 的默认值；长度的数码则为完成的折叠加上标签。
 <!--ja-->
-`V♯`{.Agda} の二つの要素が等しいことは零化命題 (`nullPath`{.Agda}) なので、層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} をその中へ除去できる。補助関数 `recPath`{.Agda} はこれをまとめたもので、関数 `X → x ≡ y`{.Agda} と `X`{.Agda} の層化存在量化から `x ≡ y`{.Agda} を作る。以下では、証人の層化存在量化から等式を証明するときにこの形を使う。
+`V♯`{.Agda} の二つの要素が等しいことは零化命題なので、層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} をその中へ除去できる。階層の章の関数 `recPath`{.Agda} はこれをまとめたもので、関数 `X → x ≡ y`{.Agda} と `X`{.Agda} の層化存在量化から `x ≡ y`{.Agda} を作る。以下では、証人の層化存在量化から等式を証明するときにこの形を使う。
+
+フォン・ノイマン数項 `# k`{.Agda} は `V♯`{.Agda} の要素であり、論理式表現の章の `nn k`{.Agda} はそれを構成可能であることの証明と対にして `S`{.Agda} の要素にする。数項は以下で三つの役割をもつ。有限環境の正確な定義域を示し、零は畳み込みの初期値と `ext`{.Agda} の既定値になり、長さの数項は完了した畳み込みにタグを付ける。
 <!--/-->
-
-```agda
-private
-  recPath : ∀ {ℓx} {X : Type ℓx} {x y : V♯} → (X → x ≡ y) → ∥ X ∥♯[ ℓ ] → x ≡ y
-  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPath x y) f t
-```
-
-<!--en-->
-The von Neumann numeral `# k`{.Agda} is an element of `V♯`{.Agda}, and `nn k`{.Agda} pairs it with the proof `numL k`{.Agda} that it is constructible, so that it is an element of `S`{.Agda}. Numerals play three roles below. They mark the exact domains of finite environments, zero is the initial value of the fold and the default value of `ext`{.Agda}, and the numeral of the length tags the finished fold.
-<!--zh-->
-冯·诺伊曼数码 `# k`{.Agda} 是 `V♯`{.Agda} 的元素，`nn k`{.Agda} 把它与其可构造性证明 `numL k`{.Agda} 配成对，成为 `S`{.Agda} 的元素。数码在下文有三种用途：它们标记有限环境的准确定义域；数码零是折叠的初值，也是 `ext`{.Agda} 的默认值；长度的数码则为完成的折叠加上标签。
-<!--ja-->
-フォン・ノイマン数項 `# k`{.Agda} は `V♯`{.Agda} の要素であり、`nn k`{.Agda} はそれを構成可能であることの証明 `numL k`{.Agda} と対にして `S`{.Agda} の要素にする。数項は以下で三つの役割をもつ。有限環境の正確な定義域を示し、零は畳み込みの初期値と `ext`{.Agda} の既定値になり、長さの数項は完了した畳み込みにタグを付ける。
-<!--/-->
-
-```agda
-nn : ℕ → S
-nn k = # k , numL k
-```
 
 <!--en-->
 ## Collecting all finite sequences over a set
@@ -859,21 +846,19 @@ The trace is an environment `C`{.Agda} over `α`{.Agda} with domain `m`{.Agda}, 
 <!--en-->
 ### Writing the graph as a formula
 
-The formulas below are written with de Bruijn indices, so the position of a variable shifts whenever a quantifier is added. The names `i0`{.Agda} to `i7`{.Agda} for the first positions come from the expression chapter. The deeper positions `i8`{.Agda} and `i12`{.Agda} are needed only under the five quantifiers of the step formula, where the original sequence variable has moved to position twelve. The long index is forced by the binding depth and is private to this chapter.
+The formulas below are written with de Bruijn indices, so the position of a variable shifts whenever a quantifier is added. The names `i0`{.Agda} to `i8`{.Agda} for the first positions come from the expression chapter. The deeper position `i12`{.Agda} is needed only under the five quantifiers of the step formula, where the original sequence variable has moved to position twelve. This long index is forced by the binding depth and is private to this chapter.
 <!--zh-->
 ### 把图写成公式
 
-下面的公式采用 de Bruijn 索引，所以每增加一个量词，变元的位置就会移动。前几个位置的名称 `i0`{.Agda} 到 `i7`{.Agda} 来自表达式章节。更深的位置 `i8`{.Agda} 与 `i12`{.Agda} 只在步进公式的五个量词之下才需要，那里原来的序列变元移到了第十二位。这个较深的索引由约束深度决定，只在本章内部使用。
+下面的公式采用 de Bruijn 索引，所以每增加一个量词，变元的位置就会移动。前几个位置的名称 `i0`{.Agda} 到 `i8`{.Agda} 来自表达式章节。更深的位置 `i12`{.Agda} 只在步进公式的五个量词之下才需要，那里原来的序列变元移到了第十二位。这个较深的索引由约束深度决定，只在本章内部使用。
 <!--ja-->
 ### グラフを論理式として書く
 
-以下の論理式は de Bruijn 添字で書かれるので、量化子を一つ加えるたびに変数の位置がずれる。最初の位置の名前 `i0`{.Agda} から `i7`{.Agda} は式の章から来る。さらに深い位置 `i8`{.Agda} と `i12`{.Agda} は、ステップ論理式の五つの量化子の内側でだけ必要になり、そこではもとの列の変数が位置十二へ移っている。この深い添字は束縛の深さで決まり、本章の内部でだけ使う。
+以下の論理式は de Bruijn 添字で書かれるので、量化子を一つ加えるたびに変数の位置がずれる。最初の位置の名前 `i0`{.Agda} から `i8`{.Agda} は式の章から来る。さらに深い位置 `i12`{.Agda} は、ステップ論理式の五つの量化子の内側でだけ必要になり、そこではもとの列の変数が位置十二へ移っている。この深い添字は束縛の深さで決まり、本章の内部でだけ使う。
 <!--/-->
 
 ```agda
   private
-    i8 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc (suc k)))))))))
-    i8 = suc i7
     i12 : ∀ {k} → Fin (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc k)))))))))))))
     i12 = suc (suc (suc (suc i8)))
 ```
@@ -1663,7 +1648,7 @@ The facts required by the transition now follow from the two graphs and the defi
 
 ```agda
     only : (y : S) → Wit y s → y .fst ≡ ((code N g) .fst) .fst
-    only y = recPath (λ { (n , m , C' , (n∈ω , em , hd , hE , h0 , hS , hF)) →
+    only y = recPath _ _ (λ { (n , m , C' , (n∈ω , em , hd , hE , h0 , hS , hF)) →
         Only.final n m C' n∈ω em hd hE h0 hS hF })
       where
 ```
@@ -1769,7 +1754,7 @@ The central induction `entry`{.Agda} states that every value that `C'`{.Agda} re
         entry : (k : ℕ) → k < suc N → (v : S)
               → pr (# k) (v .fst) ∈ᵗ C' .fst → v .fst ≡ ((chain N g k) .fst) .fst
         entry 0    p v hv = svC (nn zero) v (nn zero) hv h0
-        entry (suc k) p v hv = recPath
+        entry (suc k) p v hv = recPath _ _
           (λ { (j , a , u , w , (ej , ha , hu , hw , hFw)) →
 ```
 
@@ -1829,7 +1814,7 @@ It remains to determine the output `y`{.Agda}. The final clause `hF`{.Agda} is a
 
 ```agda
         final : y .fst ≡ ((code N g) .fst) .fst
-        final = recPath
+        final = recPath _ _
           (λ { (v , (hv , hy)) →
             let hv' : pr (# N) (v .fst) ∈ᵗ C' .fst
                 hv' = subst (λ z → pr z (v .fst) ∈ᵗ C' .fst) n≡ hv
@@ -2013,7 +1998,7 @@ These facts form a `DefinableMap`{.Agda} from `seqL α`{.Agda} to `α`{.Agda}. T
 ```agda
   inj : (s : S) (m : Mem s) (s' : S) (m' : Mem s')
       → (fn s m) .fst ≡ (fn s' m') .fst → s .fst ≡ s' .fst
-  inj s m s' m' e = recPath (λ t → recPath (λ t' → go t t') (rep s' m')) (rep s m)
+  inj s m s' m' e = recPath _ _ (λ t → recPath _ _ (λ t' → go t t') (rep s' m')) (rep s m)
     where
     go : (t : Σ[ n ∶ ℕ ] Σ[ g ∶ Ix α n ] (s .fst ≡ (envS α g) .fst))
 ```

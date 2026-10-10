@@ -425,35 +425,29 @@ For each of the two compared sets, the instance provides `LeastOf`{.Agda}, the s
 ```
 
 <!--en-->
-Reversing the equation converts the host statement into the formula statement, and the minimality clause is converted by reversing each competing equation in the same way. This gives `leastFst-in`{.Agda} and `leastSnd-in`{.Agda}.
+Reversing the equation converts the host statement into the formula statement, and the minimality clause is converted by reversing each competing equation in the same way. The conversion does not depend on the position of the set, so it is stated once, as `least-in`{.Agda} at an arbitrary position `k`{.Agda}, and used at `u`{.Agda} and at `v`{.Agda}.
 <!--zh-->
-把等式反过来，就把宿主的陈述转换成公式的陈述；最小性子句则同样地把每个竞争者的等式反过来来转换。这给出 `leastFst-in`{.Agda} 与 `leastSnd-in`{.Agda}。
+把等式反过来，就把宿主的陈述转换成公式的陈述；最小性子句则同样地把每个竞争者的等式反过来来转换。这一转换与集合所在的位置无关，所以只陈述一次，即任意位置 `k`{.Agda} 处的 `least-in`{.Agda}，再在 `u`{.Agda} 与 `v`{.Agda} 处使用。
 <!--ja-->
-等式を反転すると、ホストの主張が論理式の主張に変わる。最小性の節も、競合する各等式を同じように反転して変換する。これが `leastFst-in`{.Agda} と `leastSnd-in`{.Agda} を与える。
+等式を反転すると、ホストの主張が論理式の主張に変わる。最小性の節も、競合する各等式を同じように反転して変換する。この変換は集合の位置によらないので、任意の位置 `k`{.Agda} での `least-in`{.Agda} として一度だけ述べ、`u`{.Agda} と `v`{.Agda} で使う。
 <!--/-->
 
 ```agda
-    leastFst-in : (t : NM.Name) → IsLeastName δ ordW t ((lookup u γ) .fst) → LeastFst t
-    leastFst-in t (q , mn) = sym q , λ t' q' → mn t' (sym q')
-
-    leastSnd-in : (t : NM.Name) → IsLeastName δ ordW t ((lookup v γ) .fst) → LeastSnd t
-    leastSnd-in t (q , mn) = sym q , λ t' q' → mn t' (sym q')
+    least-in : (k : Fin n) (t : NM.Name) → IsLeastName δ ordW t ((lookup k γ) .fst) → St.LeastOf (sh6 k) t
+    least-in k t (q , mn) = sym q , λ t' q' → mn t' (sym q')
 ```
 
 <!--en-->
-The same reversal gives the converse conversions `leastFst-out`{.Agda} and `leastSnd-out`{.Agda}. Since reversing a path twice returns the original path, no information is lost.
+The same reversal gives the converse conversion `least-out`{.Agda}. Since reversing a path twice returns the original path, no information is lost.
 <!--zh-->
-同样的反转给出反向的转换 `leastFst-out`{.Agda} 与 `leastSnd-out`{.Agda}。路径反转两次得回原来的路径，所以不丢失任何信息。
+同样的反转给出反向的转换 `least-out`{.Agda}。路径反转两次得回原来的路径，所以不丢失任何信息。
 <!--ja-->
-同じ反転が逆向きの変換 `leastFst-out`{.Agda} と `leastSnd-out`{.Agda} を与える。パスを二度反転すれば元のパスに戻るので、情報は失われない。
+同じ反転が逆向きの変換 `least-out`{.Agda} を与える。パスを二度反転すれば元のパスに戻るので、情報は失われない。
 <!--/-->
 
 ```agda
-    leastFst-out : (t : NM.Name) → LeastFst t → IsLeastName δ ordW t ((lookup u γ) .fst)
-    leastFst-out t (q , mn) = sym q , λ t' q' → mn t' (sym q')
-
-    leastSnd-out : (t : NM.Name) → LeastSnd t → IsLeastName δ ordW t ((lookup v γ) .fst)
-    leastSnd-out t (q , mn) = sym q , λ t' q' → mn t' (sym q')
+    least-out : (k : Fin n) (t : NM.Name) → St.LeastOf (sh6 k) t → IsLeastName δ ordW t ((lookup k γ) .fst)
+    least-out k t (q , mn) = sym q , λ t' q' → mn t' (sym q')
 ```
 
 <!--en-->
@@ -651,7 +645,7 @@ Suppose the least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets are in t
       atNames : Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ] (K.LeastFst t₁ × (K.LeastSnd t₂ × (t₁ NM.≺ₙ t₂)))
               → Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst)
       atNames (t₁ , (t₂ , (l₁ , (l₂ , lt)))) =
-        a .snd , (b .snd , stepAt-fill δ ordW a b t₁ t₂ (K.leastFst-out t₁ l₁) (K.leastSnd-out t₂ l₂) lt)
+        a .snd , (b .snd , stepAt-fill δ ordW a b t₁ t₂ (K.least-out u t₁ l₁) (K.least-out v t₂ l₂) lt)
 ```
 
 <!--en-->
@@ -807,8 +801,8 @@ Inside, `stepAt-read`{.Agda} turns the comparison in the step order into the com
 <!--/-->
 
 ```agda
-          map♯ (λ lt → K.holds-in (n₁ .fst) (n₂ .fst) (K.leastFst-in (n₁ .fst) (n₁ .snd))
-                                    (K.leastSnd-in (n₂ .fst) (n₂ .snd)) lt)
+          map♯ (λ lt → K.holds-in (n₁ .fst) (n₂ .fst) (K.least-in u (n₁ .fst) (n₁ .snd))
+                                    (K.least-in v (n₂ .fst) (n₂ .snd)) lt)
                (stepAt-read δ ordW a b (n₁ .fst) (n₂ .fst) (n₁ .snd) (n₂ .snd) cmp))
 ```
 

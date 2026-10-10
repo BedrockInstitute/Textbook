@@ -44,7 +44,7 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prʟ; prʟ-fst; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
-  ( envSetAt; sucAtL; consAtL; consAtL-adequate; numL; i0; i1; i2; i3; sh; i4; i5 )
+  ( envSetAt; sucAtL; consAtL; consAtL-adequate; nn; i0; i1; i2; i3; sh; i4; i5 )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; suc-out; suc-in; sndEx; bothEx; bothAll; sndEx-out; bothEx-out; bothAll-in; fillSnd; fillBoth; useBoth )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet; envSet-in; envSet-out; envS; Ix )
@@ -1077,27 +1077,16 @@ The member `e`{.Agda} is merely the graph of an environment `g`{.Agda}, by `envS
 <!--en-->
 ## The base entry
 
-The base entry pairs the numeral zero with the singleton of the empty set. The formula `sglEmpty`{.Agda} recognizes the second coordinate, and this section shows that it recognizes exactly `envSet W 0`{.Agda}. Before that, we need numerals as elements of the carrier, so that they can fill the slots of an environment.
-
-**Definition** (`nn`{.Agda}) The numeral `# k`{.Agda} of the hierarchy, paired with the certificate `numL k`{.Agda} that it is constructible, is an element of `S`{.Agda}.
+The base entry pairs the numeral zero with the singleton of the empty set. The formula `sglEmpty`{.Agda} recognizes the second coordinate, and this section shows that it recognizes exactly `envSet W 0`{.Agda}. The numerals that fill the slots of an environment are the elements `nn k`{.Agda} of the carrier, from the chapter on formula expressions.
 <!--zh-->
 ## 基条目
 
-基条目把数码零与空集的单元素集配成对。公式 `sglEmpty`{.Agda} 识别第二坐标，本节证明它恰好识别 `envSet W 0`{.Agda}。在此之前，我们需要把数码取为载体的元素，使它们可以填入环境的槽位。
-
-**定义** (`nn`{.Agda}) [层级]{.term-ref #hierarchy}的数码 `# k`{.Agda}，连同它是可构造的证书 `numL k`{.Agda}，是 `S`{.Agda} 的元素。
+基条目把数码零与空集的单元素集配成对。公式 `sglEmpty`{.Agda} 识别第二坐标，本节证明它恰好识别 `envSet W 0`{.Agda}。填入环境槽位的数码，是公式表达式那一章中载体的元素 `nn k`{.Agda}。
 <!--ja-->
 ## 基底の項目
 
-基底の項目は、数項の零と空集合の一元集合の対である。論理式 `sglEmpty`{.Agda} が第二座標を認識し、本節はそれがちょうど `envSet W 0`{.Agda} を認識することを示す。その前に、数項を台の要素として扱い、環境のスロットを満たせるようにする。
-
-**定義** (`nn`{.Agda}) 階層の数項 `# k`{.Agda} に、それが構成可能であるという証明書 `numL k`{.Agda} を付けたものは、`S`{.Agda} の要素である。
+基底の項目は、数項の零と空集合の一元集合の対である。論理式 `sglEmpty`{.Agda} が第二座標を認識し、本節はそれがちょうど `envSet W 0`{.Agda} を認識することを示す。環境のスロットを満たす数項は、論理式表現の章の台の要素 `nn k`{.Agda} である。
 <!--/-->
-
-```agda
-nn : ℕ → S
-nn k = # k , numL k
-```
 
 <!--en-->
 The module `SglEmpty`{.Agda} fixes the set `W`{.Agda} and the position `F`{.Agda} of a candidate set in the environment `γ`{.Agda}. It proves the two directions of the agreement between the formula and the environment set of length zero.

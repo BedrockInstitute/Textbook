@@ -1069,6 +1069,19 @@ numL k = subst (λ w → ⟨ isL w ⟩) (numeralL-fst k) (numeralL k .snd)
 ```
 
 <!--en-->
+**Construction** (`nn`{.Agda}) Paired with this proof, the numeral `# k`{.Agda} is an element `nn k`{.Agda} of `S`{.Agda}. Later chapters use it to put numerals into the slots of environments, as indices, lengths and tags.
+<!--zh-->
+**构造** (`nn`{.Agda}) 数码 `# k`{.Agda} 配上这个证明，就是 `S`{.Agda} 的元素 `nn k`{.Agda}。后面各章用它把数码填入环境的槽位，作为下标、长度与标签。
+<!--ja-->
+**構成** (`nn`{.Agda}) 数項 `# k`{.Agda} にこの証明を添えたものが、`S`{.Agda} の要素 `nn k`{.Agda} である。後の章では、これを使って数項を環境のスロットに入れ、添字、長さ、タグとして用いる。
+<!--/-->
+
+```agda
+nn : ℕ → S
+nn k = # k , numL k
+```
+
+<!--en-->
 **Construction** (`bddSgl0`{.Agda} `bddPair0`{.Agda} `bddTag0`{.Agda} `bddShift`{.Agda} `bddCons`{.Agda})
 
 - `bddSgl0`{.Agda} is the certificate for `sgl0At`{.Agda}, which says that a set is the singleton of the empty set.

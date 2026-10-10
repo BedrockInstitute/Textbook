@@ -47,7 +47,7 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; prʟ; prʟ-fst )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; numL )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; nn )
 ```
 
 <!--en-->
@@ -128,17 +128,12 @@ Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 ```
 
 <!--en-->
-**Definition** (`nn`{.Agda}) The indices of a table are numerals. For a natural number `k`{.Agda}, the element `nn k`{.Agda} of `S`{.Agda} is the numeral `# k`{.Agda} of the hierarchy together with its proof `numL k`{.Agda} of constructibility.
+The indices of a table are numerals. For a natural number `k`{.Agda}, the element `nn k`{.Agda} of `S`{.Agda}, from the chapter on formula expressions, is the numeral `# k`{.Agda} of the hierarchy together with its proof of constructibility.
 <!--zh-->
-**定义** (`nn`{.Agda}) 表的索引是数码。对自然数 `k`{.Agda}，`S`{.Agda} 的元素 `nn k`{.Agda} 是[层级]{.term-ref #hierarchy}的数码 `# k`{.Agda} 连同它可构造的证明 `numL k`{.Agda}。
+表的索引是数码。对自然数 `k`{.Agda}，公式表达式那一章中 `S`{.Agda} 的元素 `nn k`{.Agda} 是[层级]{.term-ref #hierarchy}的数码 `# k`{.Agda} 连同它可构造的证明。
 <!--ja-->
-**定義** (`nn`{.Agda}) 表の添字は数項である。自然数 `k`{.Agda} に対し、`S`{.Agda} の要素 `nn k`{.Agda} は、[階層]{.term-ref #hierarchy}の数項 `# k`{.Agda} とその構成可能性の証明 `numL k`{.Agda} の組である。
+表の添字は数項である。自然数 `k`{.Agda} に対し、論理式表現の章の `S`{.Agda} の要素 `nn k`{.Agda} は、[階層]{.term-ref #hierarchy}の数項 `# k`{.Agda} とその構成可能性の証明の組である。
 <!--/-->
-
-```agda
-nn : ℕ → S
-nn k = # k , numL k
-```
 
 <!--en-->
 **Lemma** (`pairʟ-in`{.Agda}) An element enters the unordered pair `pairʟ a b`{.Agda} of the universe as soon as its underlying set equals the underlying set of `a`{.Agda} or that of `b`{.Agda}. The underlying set of `pairʟ a b`{.Agda} is the pair of the underlying sets (`pairʟ-fst`{.Agda}), so we transport along that equation the membership that `pair←`{.Agda} gives to the alternative, injected by `∣_∣♯`{.Agda}.

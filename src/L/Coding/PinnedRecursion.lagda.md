@@ -43,7 +43,7 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ-fst; codeBridge )
 open import L.Coding.Expressions {ℓ} Ω♯r using
-  ( consAtL; sh; i0; i1; i2; i3; i4; i7; i8 )
+  ( consAtL; sh; i0; i1; i2; i3; i4; i7; i8; nn )
 open import L.Coding.Closure {ℓ} Ω♯r using
   ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
   ; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
@@ -56,7 +56,7 @@ open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r using
   ( keyʟ; slot; satTable; entry-out; inSlot; ent-slot ) renaming ( total to slotTotal )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; fstS; sndS; bigAnd-in; bigAnd-out )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( nn; towerAt; module TowerRead )
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module TowerRead )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tmIs; tableAt; module Clause; module Rel )

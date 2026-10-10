@@ -36,7 +36,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; ∈-small; locallySmall )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; ∈-small; locallySmall; recPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ω♯r
@@ -50,7 +50,7 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ; unionʟ )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out
         ; domAt; domAt-in )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( numL; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
   using ( sglʟ; sglʟ-in; sglʟ-out; cupʟ; cupʟ-inl; cupʟ-inr; cupʟ-out )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-out; module Extract )
@@ -157,17 +157,12 @@ Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 ```
 
 <!--en-->
-**Definition** (`nn`{.Agda}) The numeral `# k`{.Agda} is a constructible set (`numL`{.Agda}), and `nn k`{.Agda} is that numeral as an element of `S`{.Agda}. The elements `nn 0`{.Agda} and `nn 1`{.Agda} serve as the two tags below.
+The numeral `# k`{.Agda} as an element of `S`{.Agda} is `nn k`{.Agda}, from the chapter on formula expressions. The elements `nn 0`{.Agda} and `nn 1`{.Agda} serve as the two tags below.
 <!--zh-->
-**定义** (`nn`{.Agda}) 数码 `# k`{.Agda} 是可构造集合 (`numL`{.Agda})，`nn k`{.Agda} 是以 `S`{.Agda} 的元素身份出现的这个数码。元素 `nn 0`{.Agda} 与 `nn 1`{.Agda} 充当下面的两个标签。
+以 `S`{.Agda} 的元素身份出现的数码 `# k`{.Agda} 是公式表达式那一章的 `nn k`{.Agda}。元素 `nn 0`{.Agda} 与 `nn 1`{.Agda} 充当下面的两个标签。
 <!--ja-->
-**定義** (`nn`{.Agda}) 数項 `# k`{.Agda} は構成可能集合であり (`numL`{.Agda})、`nn k`{.Agda} はその数項を `S`{.Agda} の要素として表したものである。要素 `nn 0`{.Agda} と `nn 1`{.Agda} が、以下の二つのタグとして働く。
+数項 `# k`{.Agda} を `S`{.Agda} の要素として表したものは、論理式表現の章の `nn k`{.Agda} である。要素 `nn 0`{.Agda} と `nn 1`{.Agda} が、以下の二つのタグとして働く。
 <!--/-->
-
-```agda
-nn : ℕ → S
-nn k = # k , numL k
-```
 
 <!--en-->
 **Lemma** (`ord⊆Lset`{.Agda}) Every member of an ordinal `α`{.Agda} belongs to the stage `Lset α`{.Agda}.
@@ -2556,34 +2551,33 @@ The remaining arguments of `G-in`{.Agda} are the membership of `z`{.Agda} in `Dw
 <!--en-->
 **Lemma** (`funct`{.Agda}) A code determines its element: if `p`{.Agda} is related by `G`{.Agda} to `z`{.Agda} and to `z'`{.Agda}, then `z`{.Agda} and `z'`{.Agda} have the same underlying set.
 
-**Proof** The goal is a null proposition, so `rec♯`{.Agda} opens both relations through `G-out`{.Agda}.
+**Proof** The goal is an equation in the hierarchy, a null proposition, so `recPath`{.Agda} opens both relations through `G-out`{.Agda}.
 <!--zh-->
 **引理** (`funct`{.Agda}) 码决定它的元素：若 `G`{.Agda} 把 `p`{.Agda} 与 `z`{.Agda} 以及 `z'`{.Agda} 相联系，则 `z`{.Agda} 与 `z'`{.Agda} 有相同的底层集合。
 
-**证明** 目标是零化命题，所以 `rec♯`{.Agda} 通过 `G-out`{.Agda} 打开两个关系。
+**证明** 目标是[层级]{.term-ref #hierarchy}中的等式，即零化命题，所以 `recPath`{.Agda} 通过 `G-out`{.Agda} 打开两个关系。
 <!--ja-->
 **補題** (`funct`{.Agda}) 符号はその要素を定める。`p`{.Agda} が `G`{.Agda} で `z`{.Agda} にも `z'`{.Agda} にも結ばれるなら、`z`{.Agda} と `z'`{.Agda} の基礎となる集合は等しい。
 
-**証明** 目標は零化命題なので、`rec♯`{.Agda} が `G-out`{.Agda} を通して二つの関係を開く。
+**証明** 目標は階層の等式、すなわち零化命題なので、`recPath`{.Agda} が `G-out`{.Agda} を通して二つの関係を開く。
 <!--/-->
 
 ```agda
     funct : (p z z' : S) → Holds G p z → Holds G p z' → z .fst ≡ z' .fst
-    funct p z z' h h' = rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-      (nullPath (z .fst) (z' .fst))
+    funct p z z' h h' = recPath (z .fst) (z' .fst)
 ```
 
 <!--en-->
-The second `rec♯`{.Agda} opens the other relation, and the helper `read`{.Agda} compares the two triples.
+The second `recPath`{.Agda} opens the other relation, and the helper `read`{.Agda} compares the two triples.
 <!--zh-->
-第二个 `rec♯`{.Agda} 打开另一个关系，辅助函数 `read`{.Agda} 比较两个三元组。
+第二个 `recPath`{.Agda} 打开另一个关系，辅助函数 `read`{.Agda} 比较两个三元组。
 <!--ja-->
-二つ目の `rec♯`{.Agda} がもう一方の関係を開き、補助関数 `read`{.Agda} が二つの組を比べる。
+二つ目の `recPath`{.Agda} がもう一方の関係を開き、補助関数 `read`{.Agda} が二つの組を比べる。
 <!--/-->
 
 ```agda
-      (λ a → rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-        (nullPath (z .fst) (z' .fst)) (read a) (G-out p z' h' .snd))
+      (λ a → recPath (z .fst) (z' .fst)
+        (read a) (G-out p z' h' .snd))
       (G-out p z h .snd)
       where
 ```
@@ -3799,34 +3793,33 @@ The code lies in `prodL κ`{.Agda}, because the tag `nn n`{.Agda} lies in `κ`{.
 <!--en-->
 **Lemma** (`funct-fin`{.Agda}) A code determines its element: if `Gf`{.Agda} relates `p`{.Agda} to `z`{.Agda} and to `z'`{.Agda}, then `z`{.Agda} and `z'`{.Agda} have the same underlying set.
 
-**Proof** The goal is a null proposition, so `rec♯`{.Agda} opens both relations through `Gf-out`{.Agda}, and the helper `read`{.Agda} compares the data.
+**Proof** The goal is an equation in the hierarchy, a null proposition, so `recPath`{.Agda} opens both relations through `Gf-out`{.Agda}, and the helper `read`{.Agda} compares the data.
 <!--zh-->
 **引理** (`funct-fin`{.Agda}) 码决定它的元素：若 `Gf`{.Agda} 把 `p`{.Agda} 与 `z`{.Agda} 以及 `z'`{.Agda} 相联系，则 `z`{.Agda} 与 `z'`{.Agda} 有相同的底层集合。
 
-**证明** 目标是零化命题，所以 `rec♯`{.Agda} 通过 `Gf-out`{.Agda} 打开两个关系，辅助函数 `read`{.Agda} 比较数据。
+**证明** 目标是[层级]{.term-ref #hierarchy}中的等式，即零化命题，所以 `recPath`{.Agda} 通过 `Gf-out`{.Agda} 打开两个关系，辅助函数 `read`{.Agda} 比较数据。
 <!--ja-->
 **補題** (`funct-fin`{.Agda}) 符号はその要素を定める。`Gf`{.Agda} が `p`{.Agda} を `z`{.Agda} にも `z'`{.Agda} にも結ぶなら、`z`{.Agda} と `z'`{.Agda} の基礎となる集合は等しい。
 
-**証明** 目標は零化命題なので、`rec♯`{.Agda} が `Gf-out`{.Agda} を通して二つの関係を開き、補助関数 `read`{.Agda} がデータを比べる。
+**証明** 目標は階層の等式、すなわち零化命題なので、`recPath`{.Agda} が `Gf-out`{.Agda} を通して二つの関係を開き、補助関数 `read`{.Agda} がデータを比べる。
 <!--/-->
 
 ```agda
   funct-fin : (p z z' : S) → Holds Gf p z → Holds Gf p z' → z .fst ≡ z' .fst
-  funct-fin p z z' h h' = rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-    (nullPath (z .fst) (z' .fst))
+  funct-fin p z z' h h' = recPath (z .fst) (z' .fst)
 ```
 
 <!--en-->
-The second `rec♯`{.Agda} opens the relation of `p`{.Agda} to `z'`{.Agda}.
+The second `recPath`{.Agda} opens the relation of `p`{.Agda} to `z'`{.Agda}.
 <!--zh-->
-第二个 `rec♯`{.Agda} 打开 `p`{.Agda} 与 `z'`{.Agda} 的关系。
+第二个 `recPath`{.Agda} 打开 `p`{.Agda} 与 `z'`{.Agda} 的关系。
 <!--ja-->
-二つ目の `rec♯`{.Agda} が `p`{.Agda} と `z'`{.Agda} の関係を開く。
+二つ目の `recPath`{.Agda} が `p`{.Agda} と `z'`{.Agda} の関係を開く。
 <!--/-->
 
 ```agda
-    (λ a → rec♯ ((z .fst ≡ z' .fst) , trunc (z .fst) (z' .fst))
-      (nullPath (z .fst) (z' .fst)) (read a) (Gf-out p z' h'))
+    (λ a → recPath (z .fst) (z' .fst)
+      (read a) (Gf-out p z' h'))
     (Gf-out p z h)
     where
 ```

@@ -40,20 +40,20 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
 <!--en-->
 ## Naming the members of a constructible set
 
-A statement about a constructible set `W`{.Agda} usually mentions members of `W`{.Agda}, so a formula about `W`{.Agda} carries them as parameters, that is, as constants of the first-order language. The syntax `Formula K n`{.Agda} is generic in its alphabet of constants `K`{.Agda}: it never looks at what the constants are. The coding of syntax by sets, on the other hand, is defined for formulas whose constants are themselves sets of `V♯`{.Agda}. We therefore take for `K`{.Agda} a type of names for the members of `W`{.Agda}, and replace each name by the set it denotes. Three items of the surrounding development are used below: membership in the hierarchy, written `x ∈ᵗ y`{.Agda}, the carrier `S`{.Agda} of the constructible universe, and the path induction `J`{.Agda} together with `substRefl`{.Agda}, which the last lemma needs.
+A statement about a constructible set `W`{.Agda} usually mentions members of `W`{.Agda}, so a formula about `W`{.Agda} carries them as parameters, that is, as constants of the first-order language. The syntax `Formula K n`{.Agda} is generic in its alphabet of constants `K`{.Agda}: it never looks at what the constants are. The coding of syntax by sets, on the other hand, is defined for formulas whose constants are themselves sets of `V♯`{.Agda}. We therefore take for `K`{.Agda} a type of names for the members of `W`{.Agda}, and replace each name by the set it denotes. Three items of the surrounding development are used below: membership in the hierarchy, written `x ∈ᵗ y`{.Agda}, the carrier `S`{.Agda} of the constructible universe, and `constSubstCommSlice`{.Agda}, which the last lemma needs: a function into a fixed type does not notice a transport of its argument along the index.
 <!--zh-->
 ## 为可构造集合的元素命名
 
-关于可构造集合 `W`{.Agda} 的陈述通常会提到 `W`{.Agda} 的元素，所以关于 `W`{.Agda} 的公式要把这些元素当作参数携带，也就是一阶语言的常元。句法 `Formula K n`{.Agda} 对常元的字母表 `K`{.Agda} 是泛型的：它从不检查常元是什么。而用集合对句法编码，只对常元本身是 `V♯`{.Agda} 的集合的公式有定义。因此我们取 `K`{.Agda} 为 `W`{.Agda} 的元素的名字的类型，再把每个名字换成它所指的集合。下面要用到周围开发中的三样东西：[层级]{.term-ref #hierarchy}中的成员关系 `x ∈ᵗ y`{.Agda}，可构造宇宙的载体 `S`{.Agda}，以及路径归纳 `J`{.Agda} 与 `substRefl`{.Agda}，最后一条引理需要它们。
+关于可构造集合 `W`{.Agda} 的陈述通常会提到 `W`{.Agda} 的元素，所以关于 `W`{.Agda} 的公式要把这些元素当作参数携带，也就是一阶语言的常元。句法 `Formula K n`{.Agda} 对常元的字母表 `K`{.Agda} 是泛型的：它从不检查常元是什么。而用集合对句法编码，只对常元本身是 `V♯`{.Agda} 的集合的公式有定义。因此我们取 `K`{.Agda} 为 `W`{.Agda} 的元素的名字的类型，再把每个名字换成它所指的集合。下面要用到周围开发中的三样东西：[层级]{.term-ref #hierarchy}中的成员关系 `x ∈ᵗ y`{.Agda}，可构造宇宙的载体 `S`{.Agda}，以及最后一条引理需要的 `constSubstCommSlice`{.Agda}：取值于固定类型的函数察觉不到其参数沿索引所作的传送。
 <!--ja-->
 ## 構成可能集合の要素に名前を付ける
 
-構成可能集合 `W`{.Agda} についての主張は通常 `W`{.Agda} の要素に言及するので、`W`{.Agda} についての論理式はそれらの要素を引数として、すなわち一階言語の定数として持つ。構文 `Formula K n`{.Agda} は定数のアルファベット `K`{.Agda} について汎用であり、定数が何であるかを調べることはない。一方、集合による構文の符号化は、定数そのものが `V♯`{.Agda} の集合である論理式に対して定義されている。そこで `K`{.Agda} として `W`{.Agda} の要素の名前の型を取り、各名前をそれが指す集合に置き換える。以下では、周囲の展開から三つのものを使う。階層での帰属関係 `x ∈ᵗ y`{.Agda}、構成可能宇宙の台 `S`{.Agda}、そして最後の補題が必要とするパス帰納法 `J`{.Agda} と `substRefl`{.Agda} である。
+構成可能集合 `W`{.Agda} についての主張は通常 `W`{.Agda} の要素に言及するので、`W`{.Agda} についての論理式はそれらの要素を引数として、すなわち一階言語の定数として持つ。構文 `Formula K n`{.Agda} は定数のアルファベット `K`{.Agda} について汎用であり、定数が何であるかを調べることはない。一方、集合による構文の符号化は、定数そのものが `V♯`{.Agda} の集合である論理式に対して定義されている。そこで `K`{.Agda} として `W`{.Agda} の要素の名前の型を取り、各名前をそれが指す集合に置き換える。以下では、周囲の展開から三つのものを使う。階層での帰属関係 `x ∈ᵗ y`{.Agda}、構成可能宇宙の台 `S`{.Agda}、そして最後の補題が必要とする `constSubstCommSlice`{.Agda} である。これは、固定された型に値をとる関数が、引数の添字に沿った輸送に気づかないことを述べる。
 <!--/-->
 
 ```agda
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open import Cubical.Foundations.Prelude using ( J; substRefl )
+open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 open ZFStructure 𝒮ʟ using ( S )
 ```
 
@@ -138,17 +138,16 @@ module Alphabet (W : S) where
 ```
 
 <!--en-->
-**Lemma** (`cd-subst`{.Agda}) A formula of type `Formula Ab n`{.Agda} has its arity in its type. Given a path `e : n ≡ n'`{.Agda} of arities, `subst (Formula Ab) e ψ`{.Agda} is the same formula transported to the other arity, and the lemma says that its code is the code of `ψ`{.Agda}, so the code does not notice how an arity is presented. **Proof** By path induction on `e`{.Agda}, using `J`{.Agda}. When `e`{.Agda} is reflexive, `substRefl`{.Agda} says that transport is the identity, and `cong cd`{.Agda} carries this path to the codes.
+**Lemma** (`cd-subst`{.Agda}) A formula of type `Formula Ab n`{.Agda} has its arity in its type. Given a path `e : n ≡ n'`{.Agda} of arities, `subst (Formula Ab) e ψ`{.Agda} is the same formula transported to the other arity, and the lemma says that its code is the code of `ψ`{.Agda}, so the code does not notice how an arity is presented. **Proof** The code `cd`{.Agda} takes its values in the fixed type `V♯`{.Agda}, so the lemma is an instance of `constSubstCommSlice`{.Agda}, read in the reverse direction.
 <!--zh-->
-**引理** (`cd-subst`{.Agda}) 类型为 `Formula Ab n`{.Agda} 的公式把元数写在类型里。给定元数的路径 `e : n ≡ n'`{.Agda}，`subst (Formula Ab) e ψ`{.Agda} 是传送到另一个元数上的同一条公式，引理说它的码就是 `ψ`{.Agda} 的码，所以码不会察觉元数是怎样呈现的。**证明** 对 `e`{.Agda} 作路径归纳，用 `J`{.Agda}。当 `e`{.Agda} 是自反路径时，`substRefl`{.Agda} 说传送是恒等，`cong cd`{.Agda} 把这条路径送到码上。
+**引理** (`cd-subst`{.Agda}) 类型为 `Formula Ab n`{.Agda} 的公式把元数写在类型里。给定元数的路径 `e : n ≡ n'`{.Agda}，`subst (Formula Ab) e ψ`{.Agda} 是传送到另一个元数上的同一条公式，引理说它的码就是 `ψ`{.Agda} 的码，所以码不会察觉元数是怎样呈现的。**证明** 码 `cd`{.Agda} 取值于固定类型 `V♯`{.Agda}，所以这条引理是 `constSubstCommSlice`{.Agda} 的一个实例，方向反过来读。
 <!--ja-->
-**補題** (`cd-subst`{.Agda}) 型が `Formula Ab n`{.Agda} の論理式は、アリティを型の中に持つ。アリティのパス `e : n ≡ n'`{.Agda} が与えられると、`subst (Formula Ab) e ψ`{.Agda} は同じ論理式を別のアリティへ移したものであり、補題はその符号が `ψ`{.Agda} の符号であることを述べる。したがって符号はアリティがどう提示されているかに影響されない。**証明** `e`{.Agda} についてのパス帰納法により、`J`{.Agda} を用いる。`e`{.Agda} が反射的なとき、`substRefl`{.Agda} は輸送が恒等であることを述べ、`cong cd`{.Agda} がこのパスを符号へ移す。
+**補題** (`cd-subst`{.Agda}) 型が `Formula Ab n`{.Agda} の論理式は、アリティを型の中に持つ。アリティのパス `e : n ≡ n'`{.Agda} が与えられると、`subst (Formula Ab) e ψ`{.Agda} は同じ論理式を別のアリティへ移したものであり、補題はその符号が `ψ`{.Agda} の符号であることを述べる。したがって符号はアリティがどう提示されているかに影響されない。**証明** 符号 `cd`{.Agda} は固定された型 `V♯`{.Agda} に値をとるので、この補題は `constSubstCommSlice`{.Agda} の事例であり、逆向きに読んだものである。
 <!--/-->
 
 ```agda
   cd-subst : ∀ {n n'} (e : n ≡ n') (ψ : Formula Ab n) → cd (subst (Formula Ab) e ψ) ≡ cd ψ
-  cd-subst {n} e ψ = J (λ n' e' → cd (subst (Formula Ab) e' ψ) ≡ cd ψ)
-    (cong cd (substRefl {B = Formula Ab} ψ)) e
+  cd-subst e ψ = sym (constSubstCommSlice (Formula Ab) V♯ (λ _ → cd) e ψ)
 ```
 
 </div>

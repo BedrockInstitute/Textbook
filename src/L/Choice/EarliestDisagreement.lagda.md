@@ -49,12 +49,12 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( before; nullBefore; precedes; Agrees; Witness; finiteStage )
 open import L.Choice.LimitStageOrder {ℓ} nr Ω♯r
-  using ( PrecedesAt; module Precedes; module Described )
+  using ( PrecedesAt; module Precedes; module Described; numS; numS-fst; memS; memS-fst; prS; prS-fst )
 open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt; module RecShape )
 open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
 open import L.Coding.Expressions {ℓ} Ω♯r
-  using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6; numL )
+  using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6 )
 import FOL.Absoluteness
 import FOL.ZFModel
 ```
@@ -122,11 +122,11 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
-A formula is read over `S`{.Agda}, while the statements about stages and numerals concern sets of the hierarchy. Four packages connect the two by attaching to a set the proof that it is constructible. They are opaque, so later arguments cannot depend on the form of the proof component, and each comes with an equation that reveals the underlying set.
+A formula is read over `S`{.Agda}, while the statements about stages and numerals concern sets of the hierarchy. Four packages connect the two by attaching to a set the proof that it is constructible. They are opaque, so later arguments cannot depend on the form of the proof component, and each comes with an equation that reveals the underlying set. Three of them come from the chapter on the order of the limit stage: `numS k`{.Agda} is the numeral `# k`{.Agda} (`numS-fst`{.Agda}), `memS A z h`{.Agda} is a member `z`{.Agda} of an element `A`{.Agda} (`memS-fst`{.Agda}), and `prS a b`{.Agda} is the ordered pair `pr (a .fst) (b .fst)`{.Agda} of two elements (`prS-fst`{.Agda}). The fourth packages the finite stages and is defined here.
 <!--zh-->
-公式在 `S`{.Agda} 上读取，而关于[层]{.term-ref #stage}与数码的陈述涉及[层级]{.term-ref #hierarchy}中的集合。四个封装通过给集合附上可构造性证明，把两者联系起来。它们是不透明的，所以后面的论证不会依赖证明部分的具体形式，并且每个封装都附带一条揭示底层集合的等式。
+公式在 `S`{.Agda} 上读取，而关于[层]{.term-ref #stage}与数码的陈述涉及[层级]{.term-ref #hierarchy}中的集合。四个封装通过给集合附上可构造性证明，把两者联系起来。它们是不透明的，所以后面的论证不会依赖证明部分的具体形式，并且每个封装都附带一条揭示底层集合的等式。其中三个来自讲极限层之序的那一章：`numS k`{.Agda} 是数码 `# k`{.Agda} (`numS-fst`{.Agda})，`memS A z h`{.Agda} 是元素 `A`{.Agda} 的成员 `z`{.Agda} (`memS-fst`{.Agda})，`prS a b`{.Agda} 是两个元素的有序对 `pr (a .fst) (b .fst)`{.Agda} (`prS-fst`{.Agda})。第四个封装有限层，在这里定义。
 <!--ja-->
-論理式は `S`{.Agda} の上で読まれるが、段階と数項についての主張は階層の集合に関わる。四つの包みは、集合に構成可能性の証明を添えることで両者を結ぶ。包みは不透明であり、後の議論は証明成分の具体的な形に依存しない。各包みには、基礎となる集合を明らかにする等式が付く。
+論理式は `S`{.Agda} の上で読まれるが、段階と数項についての主張は階層の集合に関わる。四つの包みは、集合に構成可能性の証明を添えることで両者を結ぶ。包みは不透明であり、後の議論は証明成分の具体的な形に依存しない。各包みには、基礎となる集合を明らかにする等式が付く。そのうち三つは極限段階の順序の章から来る。`numS k`{.Agda} は数項 `# k`{.Agda} であり (`numS-fst`{.Agda})、`memS A z h`{.Agda} は要素 `A`{.Agda} の成員 `z`{.Agda} であり (`memS-fst`{.Agda})、`prS a b`{.Agda} は二つの要素の順序対 `pr (a .fst) (b .fst)`{.Agda} である (`prS-fst`{.Agda})。四つ目は有限段階を包むもので、ここで定義する。
 <!--/-->
 
 <!--en-->
@@ -144,54 +144,6 @@ opaque
 
   stageS-fst : (n : ℕ) → (stageS n) .fst ≡ finiteStage n
   stageS-fst n = refl
-```
-
-<!--en-->
-**Definition** (`numS`{.Agda}) The element `numS k`{.Agda} is the numeral `# k`{.Agda} together with the proof `numL k`{.Agda} of its constructibility, and `numS-fst`{.Agda} identifies its underlying set.
-<!--zh-->
-**定义** (`numS`{.Agda}) 元素 `numS k`{.Agda} 是数码 `# k`{.Agda} 连同它的可构造性证明 `numL k`{.Agda}，`numS-fst`{.Agda} 确定它的底层集合。
-<!--ja-->
-**定義** (`numS`{.Agda}) 要素 `numS k`{.Agda} は数項 `# k`{.Agda} とその構成可能性の証明 `numL k`{.Agda} の組であり、`numS-fst`{.Agda} がその基礎となる集合を確定する。
-<!--/-->
-
-```agda
-  numS : ℕ → S
-  numS k = # k , numL k
-
-  numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
-  numS-fst k = refl
-```
-
-<!--en-->
-**Definition** (`memS`{.Agda}) A member of a constructible set is constructible, by the transitivity `isL-trans`{.Agda} of the class. So if `z`{.Agda} belongs to the underlying set of `A`{.Agda}, then `memS A z h`{.Agda} is `z`{.Agda} as an element of `S`{.Agda}, and `memS-fst`{.Agda} identifies its underlying set.
-<!--zh-->
-**定义** (`memS`{.Agda}) 可构造集合的元素是可构造的，这由类的传递性 `isL-trans`{.Agda} 得到。所以若 `z`{.Agda} 属于 `A`{.Agda} 的底层集合，则 `memS A z h`{.Agda} 就是作为 `S`{.Agda} 的元素的 `z`{.Agda}，`memS-fst`{.Agda} 确定它的底层集合。
-<!--ja-->
-**定義** (`memS`{.Agda}) 構成可能集合の要素は構成可能であり、これはクラスの推移性 `isL-trans`{.Agda} による。したがって `z`{.Agda} が `A`{.Agda} の基礎となる集合に属するなら、`memS A z h`{.Agda} は `S`{.Agda} の要素としての `z`{.Agda} であり、`memS-fst`{.Agda} がその基礎となる集合を確定する。
-<!--/-->
-
-```agda
-  memS : (A : S) (z : V♯) → z ∈ᵗ A .fst → S
-  memS A z h = z , isL-trans h (A .snd)
-
-  memS-fst : (A : S) (z : V♯) (h : z ∈ᵗ A .fst) → (memS A z h) .fst ≡ z
-  memS-fst A z h = refl
-```
-
-<!--en-->
-**Definition** (`prS`{.Agda}) The element `prS a b`{.Agda} is the ordered pair of two elements, formed inside the constructible universe by `prʟ`{.Agda}. Its underlying set is the ordered pair `pr (a .fst) (b .fst)`{.Agda} of the underlying sets, by `prS-fst`{.Agda}. This equation connects membership of pairs in the sets below with the relation `before`{.Agda} on sets of the hierarchy.
-<!--zh-->
-**定义** (`prS`{.Agda}) 元素 `prS a b`{.Agda} 是两个元素的有序对，由 `prʟ`{.Agda} 在可构造宇宙内部构成。它的底层集合是底层集合的有序对 `pr (a .fst) (b .fst)`{.Agda}，这由 `prS-fst`{.Agda} 给出。这条等式把下面各集合中有序对的成员关系，与[层级]{.term-ref #hierarchy}的集合上的关系 `before`{.Agda} 联系起来。
-<!--ja-->
-**定義** (`prS`{.Agda}) 要素 `prS a b`{.Agda} は二つの要素の順序対であり、`prʟ`{.Agda} によって構成可能宇宙の内部で作られる。その基礎となる集合は、基礎となる集合の順序対 `pr (a .fst) (b .fst)`{.Agda} であり、これは `prS-fst`{.Agda} による。この等式が、以下の集合における順序対の所属を、階層の集合上の関係 `before`{.Agda} に結びつける。
-<!--/-->
-
-```agda
-  prS : S → S → S
-  prS a b = prʟ a b
-
-  prS-fst : (a b : S) → (prS a b) .fst ≡ pr (a .fst) (b .fst)
-  prS-fst a b = prʟ-fst a b
 ```
 
 <!--en-->

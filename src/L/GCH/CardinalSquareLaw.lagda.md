@@ -54,7 +54,7 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; sh6 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
 open import L.InjectionComposition {ℓ} nr Ω♯r
@@ -633,18 +633,12 @@ Lt p q = ⟨ LtP p q ⟩♯
 ```
 
 <!--en-->
-The formula `ltAt`{.Agda} below quantifies six variables, so it is read in a context six positions longer than the caller's. The function `↑6`{.Agda} shifts a position of the caller's context past the six new ones.
+The formula `ltAt`{.Agda} below quantifies six variables, so it is read in a context six positions longer than the caller's. The shift `sh6`{.Agda} from the chapter on formula expressions moves a position of the caller's context past the six new ones.
 <!--zh-->
-下面的公式 `ltAt`{.Agda} 量化六个变元，所以它在比调用者的语境长六个位置的语境中解读。函数 `↑6`{.Agda} 把调用者语境的一个位置移到六个新位置之后。
+下面的公式 `ltAt`{.Agda} 量化六个变元，所以它在比调用者的语境长六个位置的语境中解读。公式表达式那一章的移位 `sh6`{.Agda} 把调用者语境的一个位置移到六个新位置之后。
 <!--ja-->
-次の論理式 `ltAt`{.Agda} は六つの変数を量化するので、呼び出し側の文脈より六つ長い文脈で読まれる。関数 `↑6`{.Agda} は、呼び出し側の文脈の位置を六つの新しい位置の後ろへずらす。
+次の論理式 `ltAt`{.Agda} は六つの変数を量化するので、呼び出し側の文脈より六つ長い文脈で読まれる。論理式表現の章のずらし `sh6`{.Agda} は、呼び出し側の文脈の位置を六つの新しい位置の後ろへずらす。
 <!--/-->
-
-```agda
-private
-  ↑6 : ∀ {k} → Fin k → Fin (suc (suc (suc (suc (suc (suc k))))))
-  ↑6 i = suc (suc (suc (suc (suc (suc i)))))
-```
 
 <!--en-->
 **Construction** (`ltAt`{.Agda}) The formula that `p`{.Agda} is below `q`{.Agda}. Its signature is that of a relation between two positions of a context. It is `opaque`{.Agda}: later proofs know the formula only through the readings `lt-out`{.Agda} and `lt-in`{.Agda}.
@@ -669,8 +663,8 @@ The body quantifies the six witnesses existentially. The six variables are named
 
 ```agda
   ltAt p q = ∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (∃̇ (
-        prAtL (↑6 p) i5 i4
-     ∧̇ (prAtL (↑6 q) i3 i2
+        prAtL (sh6 p) i5 i4
+     ∧̇ (prAtL (sh6 q) i3 i2
 ```
 
 <!--en-->
@@ -712,9 +706,9 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atP : ∀ {k} (p : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (↑6 p) i5 i4 ⟩♯
+        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 p) i5 i4 ⟩♯
         ≡ ((lookup p γ) .fst ≡ pr (a .fst) (b .fst))
-    atP p γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (↑6 p) i5 i4 (env γ a b c d m n))
+    atP p γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 p) i5 i4 (env γ a b c d m n))
 ```
 
 <!--en-->
@@ -727,9 +721,9 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atQ : ∀ {k} (q : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (↑6 q) i3 i2 ⟩♯
+        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 q) i3 i2 ⟩♯
         ≡ ((lookup q γ) .fst ≡ pr (c .fst) (d .fst))
-    atQ q γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (↑6 q) i3 i2 (env γ a b c d m n))
+    atQ q γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 q) i3 i2 (env γ a b c d m n))
 ```
 
 <!--en-->

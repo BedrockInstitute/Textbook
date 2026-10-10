@@ -45,11 +45,11 @@ open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
-  ( sucAtL; tagAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh )
+  ( sucAtL; tagAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh; nn )
 import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; fstS; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; bigOr-in; bigOr-out )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower; nn )
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using
   ( isTm; keyUp; keyExpr; atomKeyExpr; bndKeyExpr
   ; unKey; binKey; atomKey; bndKey

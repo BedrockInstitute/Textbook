@@ -36,6 +36,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
+open import FOL.Hyperdoctrine using ( wkₜ )
 import FOL.Absoluteness
 import FOL.Manipulation.ConstantOccurrences
 import FOL.Semantics
@@ -53,7 +54,7 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅∈𝒟ₒ; Lset-suc )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; isTransV; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; ω-ord; #∈ω; ∅-ord )
-open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; rank-Lset )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; rank-Lset; φ-ord; φ-ord-Δ₀ )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Rank {ℓ} Ω♯r using ( rank-fix )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
@@ -703,45 +704,39 @@ The membership relations of the two restricted structures, as truth values in `�
 ```
 
 <!--en-->
-**Definition** (`wk`{.Agda}) A bounded quantifier binds a new variable at the head of the environment. The bound term `t`{.Agda} must then be read in the extended context, and the weakening `wk`{.Agda} does this: it renames every variable of a term of arity `n`{.Agda} by `suc`{.Agda} and leaves the constants alone.
+A bounded quantifier binds a new variable at the head of the environment. The bound term `t`{.Agda} must then be read in the extended context, and the weakening `wkₜ`{.Agda} of the hyperdoctrine chapter does this: it renames every variable of a term of arity `n`{.Agda} by `suc`{.Agda} and leaves the constants alone.
 <!--zh-->
-**定义** (`wk`{.Agda}) 有界量词在环境的头部约束一个新变元，于是约束词项 `t`{.Agda} 必须在扩张后的语境中读取，弱化 `wk`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
+有界量词在环境的头部约束一个新变元，于是约束词项 `t`{.Agda} 必须在扩张后的语境中读取，语境谓词预层那一章的弱化 `wkₜ`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
 <!--ja-->
-**定義** (`wk`{.Agda}) 有界量化子は環境の先頭に新しい変数を束縛する。そこで束縛項 `t`{.Agda} は拡張した文脈で読まれなければならず、それを行うのが弱化 `wk`{.Agda} である。アリティ `n`{.Agda} の項のすべての変数を `suc`{.Agda} で改名し、定数はそのままにする。
+有界量化子は環境の先頭に新しい変数を束縛する。そこで束縛項 `t`{.Agda} は拡張した文脈で読まれなければならず、それを行うのがハイパードクトリンの章の弱化 `wkₜ`{.Agda} である。アリティ `n`{.Agda} の項のすべての変数を `suc`{.Agda} で改名し、定数はそのままにする。
 <!--/-->
 
-```agda
-      wk : {n : ℕ} → Term SA n → Term SA (suc n)
-      wk (con c) = con c
-      wk (var i) = var (suc i)
-```
-
 <!--en-->
-**Lemma** (`wkA`{.Agda}) In the source, the formula `var zero ∈̇ wk t`{.Agda} at the environment `x ∷ δ`{.Agda} has the same truth value as `x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda}. **Proof** Weakening only shifts variables, so both sides agree by `refl`{.Agda} on each of the two kinds of term.
+**Lemma** (`wkA`{.Agda}) In the source, the formula `var zero ∈̇ wkₜ t`{.Agda} at the environment `x ∷ δ`{.Agda} has the same truth value as `x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda}. **Proof** Weakening only shifts variables, so both sides agree by `refl`{.Agda} on each of the two kinds of term.
 <!--zh-->
-**引理** (`wkA`{.Agda}) 在源中，公式 `var zero ∈̇ wk t`{.Agda} 在环境 `x ∷ δ`{.Agda} 处的真值与 `x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda} 相同。**证明** 弱化只移动变元，所以两边对两类词项都由 `refl`{.Agda} 相等。
+**引理** (`wkA`{.Agda}) 在源中，公式 `var zero ∈̇ wkₜ t`{.Agda} 在环境 `x ∷ δ`{.Agda} 处的真值与 `x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda} 相同。**证明** 弱化只移动变元，所以两边对两类词项都由 `refl`{.Agda} 相等。
 <!--ja-->
-**補題** (`wkA`{.Agda}) 源において、論理式 `var zero ∈̇ wk t`{.Agda} の環境 `x ∷ δ`{.Agda} での真理値は、`x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda} のそれに等しい。**証明** 弱化は変数をずらすだけなので、二種類の項のどちらでも両辺は `refl`{.Agda} で一致する。
+**補題** (`wkA`{.Agda}) 源において、論理式 `var zero ∈̇ wkₜ t`{.Agda} の環境 `x ∷ δ`{.Agda} での真理値は、`x ∈ᴬ ⟦ t ⟧ᴬ δ`{.Agda} のそれに等しい。**証明** 弱化は変数をずらすだけなので、二種類の項のどちらでも両辺は `refl`{.Agda} で一致する。
 <!--/-->
 
 ```agda
       wkA : {n : ℕ} (t : Term SA n) (δ : Vec SA n) (x : SA)
-          → ((x ∷ δ) ⊨ᴬ (var zero ∈̇ wk t)) ≡ (x ∈ᴬ ⟦ t ⟧ᴬ δ)
+          → ((x ∷ δ) ⊨ᴬ (var zero ∈̇ wkₜ t)) ≡ (x ∈ᴬ ⟦ t ⟧ᴬ δ)
       wkA (con c) δ x = refl
       wkA (var i) δ x = refl
 ```
 
 <!--en-->
-**Lemma** (`wkB`{.Agda}) The same holds in the target for the relabelled formula: at the environment `y ∷ γ`{.Agda}, the formula `mapFo g (var zero ∈̇ wk t)`{.Agda} has the same truth value as `y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda}.
+**Lemma** (`wkB`{.Agda}) The same holds in the target for the relabelled formula: at the environment `y ∷ γ`{.Agda}, the formula `mapFo g (var zero ∈̇ wkₜ t)`{.Agda} has the same truth value as `y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda}.
 <!--zh-->
-**引理** (`wkB`{.Agda}) 在目标中，常元改名后的公式同样成立：在环境 `y ∷ γ`{.Agda} 处，公式 `mapFo g (var zero ∈̇ wk t)`{.Agda} 的真值与 `y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda} 相同。
+**引理** (`wkB`{.Agda}) 在目标中，常元改名后的公式同样成立：在环境 `y ∷ γ`{.Agda} 处，公式 `mapFo g (var zero ∈̇ wkₜ t)`{.Agda} 的真值与 `y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda} 相同。
 <!--ja-->
-**補題** (`wkB`{.Agda}) 目標でも、定数を改名した論理式について同じことが成り立つ。環境 `y ∷ γ`{.Agda} での論理式 `mapFo g (var zero ∈̇ wk t)`{.Agda} の真理値は、`y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda} のそれに等しい。
+**補題** (`wkB`{.Agda}) 目標でも、定数を改名した論理式について同じことが成り立つ。環境 `y ∷ γ`{.Agda} での論理式 `mapFo g (var zero ∈̇ wkₜ t)`{.Agda} の真理値は、`y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ`{.Agda} のそれに等しい。
 <!--/-->
 
 ```agda
       wkB : {n : ℕ} (t : Term SA n) (γ : Vec SB n) (y : SB)
-          → ((y ∷ γ) ⊨ᴮ mapFo g (var zero ∈̇ wk t)) ≡ (y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ)
+          → ((y ∷ γ) ⊨ᴮ mapFo g (var zero ∈̇ wkₜ t)) ≡ (y ∈ᴮ ⟦ mapTm g t ⟧ᴮ γ)
       wkB (con c) γ y = refl
       wkB (var i) γ y = refl
 ```
@@ -757,7 +752,7 @@ The membership relations of the two restricted structures, as truth values in `�
 ```agda
       memAg : {n : ℕ} (t : Term SA n) (δ : Vec SA n) (x : SA)
             → (x ∈ᴬ ⟦ t ⟧ᴬ δ) ≡ (g x ∈ᴮ ⟦ mapTm g t ⟧ᴮ (map g δ))
-      memAg {n} t δ x = sym (wkA t δ x) ∙ at∈ (suc n) (var zero) (wk t) (x ∷ δ) ∙ wkB t (map g δ) (g x)
+      memAg {n} t δ x = sym (wkA t δ x) ∙ at∈ (suc n) (var zero) (wkₜ t) (x ∷ δ) ∙ wkB t (map g δ) (g x)
 ```
 
 <!--en-->
@@ -895,11 +890,11 @@ Backward, the target hypothesis is applied at `g x`{.Agda} and its satisfaction 
 ```
 
 <!--en-->
-The bounded universal quantifier `∀̇∈ t φ`{.Agda} is treated the same way, with one change. The element `y`{.Agda} ranges over the members of the bound `t`{.Agda}, so the counterexample must also keep the side condition `var zero ∈̇ wk t`{.Agda}, and the existential formula to which the witness principle is applied is the conjunction of the side condition and the failure of the matrix.
+The bounded universal quantifier `∀̇∈ t φ`{.Agda} is treated the same way, with one change. The element `y`{.Agda} ranges over the members of the bound `t`{.Agda}, so the counterexample must also keep the side condition `var zero ∈̇ wkₜ t`{.Agda}, and the existential formula to which the witness principle is applied is the conjunction of the side condition and the failure of the matrix.
 <!--zh-->
-有界全称量词 `∀̇∈ t φ`{.Agda} 以同样的方式处理，只有一处不同。元素 `y`{.Agda} 在界 `t`{.Agda} 的成员中取值，所以反例还必须保留旁条件 `var zero ∈̇ wk t`{.Agda}，应用见证原理的存在公式就是旁条件与矩阵不成立的合取。
+有界全称量词 `∀̇∈ t φ`{.Agda} 以同样的方式处理，只有一处不同。元素 `y`{.Agda} 在界 `t`{.Agda} 的成员中取值，所以反例还必须保留旁条件 `var zero ∈̇ wkₜ t`{.Agda}，应用见证原理的存在公式就是旁条件与矩阵不成立的合取。
 <!--ja-->
-有界全称量化子 `∀̇∈ t φ`{.Agda} も同じように扱うが、一点だけ異なる。要素 `y`{.Agda} は限界 `t`{.Agda} の要素にわたるので、反例は側条件 `var zero ∈̇ wk t`{.Agda} も保たなければならず、証人の原理を適用する存在論理式は、側条件と母式の不成立の連言になる。
+有界全称量化子 `∀̇∈ t φ`{.Agda} も同じように扱うが、一点だけ異なる。要素 `y`{.Agda} は限界 `t`{.Agda} の要素にわたるので、反例は側条件 `var zero ∈̇ wkₜ t`{.Agda} も保たなければならず、証人の原理を適用する存在論理式は、側条件と母式の不成立の連言になる。
 <!--/-->
 
 ```agda
@@ -918,7 +913,7 @@ Forward, `stableB`{.Agda} reduces the goal to refuting the failure `ny`{.Agda}, 
 
 ```agda
         fwd h y my = stableB (mapFo g φ) (y ∷ map g δ) λ ny →
-          absurd♯ refute (wit n ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇)) δ (counter ny))
+          absurd♯ refute (wit n ((var zero ∈̇ wkₜ t) ∧̇ (φ ⇒̇ ⊥̇)) δ (counter ny))
           where
 ```
 
@@ -932,7 +927,7 @@ The element `y`{.Agda} witnesses the auxiliary formula: its membership `my`{.Agd
 
 ```agda
           counter : (⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯ → ⊥₀)
-                  → ⟨ map g δ ⊨ᴮ mapFo g (∃̇ ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇))) ⟩♯
+                  → ⟨ map g δ ⊨ᴮ mapFo g (∃̇ ((var zero ∈̇ wkₜ t) ∧̇ (φ ⇒̇ ⊥̇))) ⟩♯
           counter ny = ∣ y , (subst ⟨_⟩♯ (sym (wkB t (map g δ) y)) my , λ k → ⊥₀-rec (ny k)) ∣♯
 ```
 
@@ -945,7 +940,7 @@ A source element `q`{.Agda} whose image lies in the bound and fails the matrix i
 <!--/-->
 
 ```agda
-          refute : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ (φ ⇒̇ ⊥̇)) ⟩♯ → ⊥₀
+          refute : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wkₜ t) ∧̇ (φ ⇒̇ ⊥̇)) ⟩♯ → ⊥₀
           refute (q , mq , nq) = ⊥*-rec (nq (subst ⟨_⟩♯ (go φ (q ∷ δ))
             (h q (subst ⟨_⟩♯ (sym (memAg t δ q)) (subst ⟨_⟩♯ (wkB t (map g δ) (g q)) mq)))))
 ```
@@ -972,7 +967,7 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} needs no stability. Bo
 <!--/-->
 
 ```agda
-      go {n} (∃̇∈ t φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n ((var zero ∈̇ wk t) ∧̇ φ) δ (map♯ toConj h)))
+      go {n} (∃̇∈ t φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n ((var zero ∈̇ wkₜ t) ∧̇ φ) δ (map♯ toConj h)))
         where
 ```
 
@@ -991,16 +986,16 @@ Forward, a source pair consisting of a member `x`{.Agda} of the bound and the ma
 ```
 
 <!--en-->
-A target pair made of a member of the mapped bound and the matrix is the same data as the satisfaction of the conjunction `(var zero ∈̇ wk t) ∧̇ φ`{.Agda}, once the membership is converted through `wkB`{.Agda}.
+A target pair made of a member of the mapped bound and the matrix is the same data as the satisfaction of the conjunction `(var zero ∈̇ wkₜ t) ∧̇ φ`{.Agda}, once the membership is converted through `wkB`{.Agda}.
 <!--zh-->
-目标中由映射后的界的成员与矩阵组成的一对，在成员关系经 `wkB`{.Agda} 转换之后，与合取 `(var zero ∈̇ wk t) ∧̇ φ`{.Agda} 的满足关系是同一份数据。
+目标中由映射后的界的成员与矩阵组成的一对，在成员关系经 `wkB`{.Agda} 转换之后，与合取 `(var zero ∈̇ wkₜ t) ∧̇ φ`{.Agda} 的满足关系是同一份数据。
 <!--ja-->
-映された限界の要素と母式からなる目標の対は、所属を `wkB`{.Agda} で変換すれば、連言 `(var zero ∈̇ wk t) ∧̇ φ`{.Agda} の充足と同じデータである。
+映された限界の要素と母式からなる目標の対は、所属を `wkB`{.Agda} で変換すれば、連言 `(var zero ∈̇ wkₜ t) ∧̇ φ`{.Agda} の充足と同じデータである。
 <!--/-->
 
 ```agda
         toConj : Σ[ y ∶ SB ] (⟨ y ∈ᴮ ⟦ mapTm g t ⟧ᴮ (map g δ) ⟩♯ × ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g φ ⟩♯)
-             → Σ[ y ∶ SB ] ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ φ) ⟩♯
+             → Σ[ y ∶ SB ] ⟨ (y ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wkₜ t) ∧̇ φ) ⟩♯
         toConj (y , m , p) = y , subst ⟨_⟩♯ (sym (wkB t (map g δ) y)) m , p
 ```
 
@@ -1013,7 +1008,7 @@ Backward, the witness principle gives `q`{.Agda} whose image satisfies the conju
 <!--/-->
 
 ```agda
-        back : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wk t) ∧̇ φ) ⟩♯
+        back : Σ[ q ∶ SA ] ⟨ (g q ∷ map g δ) ⊨ᴮ mapFo g ((var zero ∈̇ wkₜ t) ∧̇ φ) ⟩♯
              → Σ[ x ∶ SA ] (⟨ x ∈ᴬ ⟦ t ⟧ᴬ δ ⟩♯ × ⟨ (x ∷ δ) ⊨ᴬ φ ⟩♯)
         back (q , m , p) = q , subst ⟨_⟩♯ (sym (memAg t δ q)) (subst ⟨_⟩♯ (wkB t (map g δ) (g q)) m)
                              , subst ⟨_⟩♯ (sym (go φ (q ∷ δ))) p
@@ -2225,43 +2220,30 @@ embed-map f φ = mapFo-comp ⊥*-rec f φ ∙ cong (λ h → mapFo h φ) (funExt
 ```
 
 <!--en-->
-**Definition** (`isOrdAt`{.Agda}) The formula with one free variable, the set to be tested, is the conjunction of the two conditions. The first says that every member of a member of the variable is a member of the variable.
+**Definition** (`isOrdAt`{.Agda}) The formula with one free variable, the set to be tested, is the formula `φ-ord`{.Agda} of the chapter on locating ordinals, over the empty alphabet. It is the conjunction of two conditions. The first says that every member of a member of the variable is a member of the variable. The second says that every member `a`{.Agda} of the variable is transitive: whenever `c`{.Agda} belongs to a member `b`{.Agda} of `a`{.Agda}, it belongs to `a`{.Agda}. The definition is `opaque`, and the lemmas that need its form unfold it explicitly.
 <!--zh-->
-**定义** (`isOrdAt`{.Agda}) 含一个自由变元的公式，其变元是待检验的集合，它是两个条件的合取。第一个条件说，该变元的成员的成员仍是该变元的成员。
+**定义** (`isOrdAt`{.Agda}) 含一个自由变元的公式，其变元是待检验的集合，就是定位序数那一章的公式 `φ-ord`{.Agda}，取在空字母表上。它是两个条件的合取。第一个条件说，该变元的成员的成员仍是该变元的成员。第二个条件说，该变元的每个成员 `a`{.Agda} 都是传递的：只要 `c`{.Agda} 属于 `a`{.Agda} 的成员 `b`{.Agda}，它就属于 `a`{.Agda}。该定义是 `opaque` 的，需要用到它的形状的引理会显式地展开它。
 <!--ja-->
-**定義** (`isOrdAt`{.Agda}) 自由変数を一つ、すなわち検査する集合をもつ論理式は、二つの条件の連言である。第一の条件は、変数の要素の要素がまた変数の要素であることを述べる。
+**定義** (`isOrdAt`{.Agda}) 自由変数を一つ、すなわち検査する集合をもつ論理式は、順序数を位置付ける章の論理式 `φ-ord`{.Agda} を空のアルファベット上でとったものである。それは二つの条件の連言である。第一の条件は、変数の要素の要素がまた変数の要素であることを述べる。第二の条件は、変数のどの要素 `a`{.Agda} も推移的であること、すなわち `c`{.Agda} が `a`{.Agda} の要素 `b`{.Agda} に属するなら `c`{.Agda} は `a`{.Agda} に属することを述べる。この定義は `opaque` で、その形を必要とする補題は明示的に展開する。
 <!--/-->
 
 ```agda
 opaque
   isOrdAt : Formula (⊥* {ℓ-suc ℓ}) 1
-  isOrdAt =
-    (∀̇∈ (var zero) (∀̇∈ (var zero) (var zero ∈̇ var (suc (suc zero)))))
+  isOrdAt = φ-ord
 ```
 
 <!--en-->
-The second condition says that every member `a`{.Agda} of the variable is transitive: whenever `c`{.Agda} belongs to a member `b`{.Agda} of `a`{.Agda}, it belongs to `a`{.Agda}. The definition is `opaque`, and the lemmas that need its form unfold it explicitly.
+**Lemma** (`Δ₀-isOrdAt`{.Agda}) The formula `isOrdAt`{.Agda} is a `Δ₀`{.Agda} formula. **Proof** It is the derivation `φ-ord-Δ₀`{.Agda} of the same chapter, which follows the formula: a conjunction, whose first conjunct has two bounded universal quantifiers above a membership atom, and whose second has three.
 <!--zh-->
-第二个条件说，该变元的每个成员 `a`{.Agda} 都是传递的：只要 `c`{.Agda} 属于 `a`{.Agda} 的成员 `b`{.Agda}，它就属于 `a`{.Agda}。该定义是 `opaque` 的，需要用到它的形状的引理会显式地展开它。
+**引理** (`Δ₀-isOrdAt`{.Agda}) 公式 `isOrdAt`{.Agda} 是 `Δ₀`{.Agda} 公式。**证明** 就是同一章的推导 `φ-ord-Δ₀`{.Agda}，它沿公式的结构：一个合取，第一个合取项是两层有界全称量词加一个成员关系原子，第二个合取项是三层。
 <!--ja-->
-第二の条件は、変数のどの要素 `a`{.Agda} も推移的であること、すなわち `c`{.Agda} が `a`{.Agda} の要素 `b`{.Agda} に属するなら `c`{.Agda} は `a`{.Agda} に属することを述べる。この定義は `opaque` で、その形を必要とする補題は明示的に展開する。
-<!--/-->
-
-```agda
-    ∧̇ (∀̇∈ (var zero) (∀̇∈ (var zero) (∀̇∈ (var zero) (var zero ∈̇ var (suc (suc zero))))))
-```
-
-<!--en-->
-**Lemma** (`Δ₀-isOrdAt`{.Agda}) The formula `isOrdAt`{.Agda} is a `Δ₀`{.Agda} formula. **Proof** The derivation follows the formula: a conjunction, whose first conjunct has two bounded universal quantifiers above a membership atom, and whose second has three.
-<!--zh-->
-**引理** (`Δ₀-isOrdAt`{.Agda}) 公式 `isOrdAt`{.Agda} 是 `Δ₀`{.Agda} 公式。**证明** 推导沿公式的结构：一个合取，第一个合取项是两层有界全称量词加一个成员关系原子，第二个合取项是三层。
-<!--ja-->
-**補題** (`Δ₀-isOrdAt`{.Agda}) 論理式 `isOrdAt`{.Agda} は `Δ₀`{.Agda} 論理式である。**証明** 導出は論理式の構造に従う。連言であり、その第一の連言項は所属の原子の上に二つの有界全称量化子をもち、第二の連言項は三つをもつ。
+**補題** (`Δ₀-isOrdAt`{.Agda}) 論理式 `isOrdAt`{.Agda} は `Δ₀`{.Agda} 論理式である。**証明** 同じ章の導出 `φ-ord-Δ₀`{.Agda} であり、論理式の構造に従う。連言であり、その第一の連言項は所属の原子の上に二つの有界全称量化子をもち、第二の連言項は三つをもつ。
 <!--/-->
 
 ```agda
   Δ₀-isOrdAt : Δ₀ isOrdAt
-  Δ₀-isOrdAt = δ-∧ (δ-∀∈ (δ-∀∈ δ-∈)) (δ-∀∈ (δ-∀∈ (δ-∀∈ δ-∈)))
+  Δ₀-isOrdAt = φ-ord-Δ₀
 ```
 
 <!--en-->

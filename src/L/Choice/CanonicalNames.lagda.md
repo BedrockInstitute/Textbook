@@ -1168,17 +1168,17 @@ The constructor `acc`{.Agda}, applied to `below`{.Agda}, assembles the accessibi
 ```
 
 <!--en-->
-**Lemma** (`≺ᵥ-subst-right`{.Agda}) The same holds when the vector on the right is transported. The comparison of names transports parameters in one direction or the other according to which name is smaller, so both orientations are needed.
+**Lemma** (`≺ᵥ-subst-right`{.Agda}) The same holds when the vector on the right is transported. The comparison of names transports parameters in one direction or the other according to which name is smaller, so both orientations are needed. Unlike the left version, this lemma is public: the comparison of names inside the model uses it too.
 <!--zh-->
-**引理** (`≺ᵥ-subst-right`{.Agda}) 当被传输的是右边的向量时，同样成立。名字的比较根据哪个名字更小，在两个方向之一传输参数，所以两种朝向都需要。
+**引理** (`≺ᵥ-subst-right`{.Agda}) 当被传输的是右边的向量时，同样成立。名字的比较根据哪个名字更小，在两个方向之一传输参数，所以两种朝向都需要。与左边的版本不同，这条引理是公开的：模型内部的名字比较也要用到它。
 <!--ja-->
-**補題** (`≺ᵥ-subst-right`{.Agda}) 右側のベクトルを輸送する場合も同様に成り立つ。名前の比較は、どちらの名前が小さいかに応じて、どちらか一方の向きにパラメータを輸送するので、両方の向きが必要である。
+**補題** (`≺ᵥ-subst-right`{.Agda}) 右側のベクトルを輸送する場合も同様に成り立つ。名前の比較は、どちらの名前が小さいかに応じて、どちらか一方の向きにパラメータを輸送するので、両方の向きが必要である。左側の版と違い、この補題は公開されている。モデルの内部での名前の比較もこれを使うからである。
 <!--/-->
 
 ```agda
-    ≺ᵥ-subst-right : {i j k : ℕ} (e : i ≡ j) (p : Vec ⟪ A ⟫ k) (q : Vec ⟪ A ⟫ i)
-                   → (p ≺ᵥ subst (Vec ⟪ A ⟫) e q) ≡ (p ≺ᵥ q)
-    ≺ᵥ-subst-right e p q = sym (constSubstCommSlice (Vec ⟪ A ⟫) (Type (ℓ-suc ℓ)) (λ _ v → p ≺ᵥ v) e q)
+  ≺ᵥ-subst-right : {i j k : ℕ} (e : i ≡ j) (p : Vec ⟪ A ⟫ k) (q : Vec ⟪ A ⟫ i)
+                 → (p ≺ᵥ subst (Vec ⟪ A ⟫) e q) ≡ (p ≺ᵥ q)
+  ≺ᵥ-subst-right e p q = sym (constSubstCommSlice (Vec ⟪ A ⟫) (Type (ℓ-suc ℓ)) (λ _ v → p ≺ᵥ v) e q)
 ```
 
 <!--en-->

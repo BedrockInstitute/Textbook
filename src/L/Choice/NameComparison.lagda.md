@@ -2456,7 +2456,7 @@ A name `t`{.Agda} has an arity `arity t`{.Agda}, a vector of parameters `params 
 ```agda
   private module NM = Naming A w
 
-  open NM using ( Name; arity; params; codeOf; _≺ᵥ_; _≺ₙ_ )
+  open NM using ( Name; arity; params; codeOf; _≺ᵥ_; _≺ₙ_; ≺ᵥ-subst-right )
   open SWO♯ w using () renaming ( _<∙_ to _≺ₚ_ )
 ```
 
@@ -3094,21 +3094,6 @@ A common value `x`{.Agda} gives the equation. By `at₁`{.Agda} it is the set of
 ```
 
 <!--en-->
-**Lemma** (`vecShift`{.Agda}) Likewise, the proposition `p ≺ᵥ q`{.Agda} does not change when `q`{.Agda} is transported along an equation of lengths, because the order lives in a type that does not depend on the lengths. The proof is again `constSubstCommSlice`{.Agda}.
-<!--zh-->
-**引理** (`vecShift`{.Agda}) 同样，沿长度的等式传输 `q`{.Agda} 时，命题 `p ≺ᵥ q`{.Agda} 不变，因为这个次序所在的类型不依赖长度。证明仍是 `constSubstCommSlice`{.Agda}。
-<!--ja-->
-**補題** (`vecShift`{.Agda}) 同様に、長さの等式に沿って `q`{.Agda} を輸送しても命題 `p ≺ᵥ q`{.Agda} は変わらない。この順序が属する型は長さに依存しないからである。証明はここでも `constSubstCommSlice`{.Agda} である。
-<!--/-->
-
-```agda
-      vecShift : {i j k : ℕ} (e : i ≡ j) (p : Vec ⟪ A ⟫ k) (q : Vec ⟪ A ⟫ i)
-               → (p ≺ᵥ subst (Vec ⟪ A ⟫) e q) ≡ (p ≺ᵥ q)
-      vecShift e p q = sym (constSubstCommSlice
-        (Vec ⟪ A ⟫) (Type (ℓ-suc ℓ)) (λ _ v → p ≺ᵥ v) e q)
-```
-
-<!--en-->
 The last two lemmas relate `≺At`{.Agda} to the order of names. They work in an environment where the entries at `R`{.Agda} and `P`{.Agda} are the sets `Rs`{.Agda} and `Ps`{.Agda} that represent the orders, by `qR`{.Agda} and `qP`{.Agda}.
 <!--zh-->
 最后两条引理把 `≺At`{.Agda} 与名字次序联系起来。它们在这样的环境中进行：`R`{.Agda} 与 `P`{.Agda} 处的条目是表示两个次序的集合 `Rs`{.Agda} 与 `Ps`{.Agda} (`qR`{.Agda} 与 `qP`{.Agda})。
@@ -3248,17 +3233,17 @@ In the third case the codes are equal and so are the arities, by `ek`{.Agda}. Th
 ```
 
 <!--en-->
-The parameter vectors are compared by `_≺ᵥ_`{.Agda}. The hypothesis is transported along `ek`{.Agda} by `vecShift`{.Agda}, `vec-lex`{.Agda} turns it into a first difference, and `lex-fill`{.Agda} turns that into `Differs`{.Agda}, using `shiftEnv`{.Agda} for the second environment.
+The parameter vectors are compared by `_≺ᵥ_`{.Agda}. The hypothesis is transported along `ek`{.Agda} by `≺ᵥ-subst-right`{.Agda} from the chapter on canonical names, `vec-lex`{.Agda} turns it into a first difference, and `lex-fill`{.Agda} turns that into `Differs`{.Agda}, using `shiftEnv`{.Agda} for the second environment.
 <!--zh-->
-参数向量按 `_≺ᵥ_`{.Agda} 比较。假设借助 `vecShift`{.Agda} 沿 `ek`{.Agda} 传输，`vec-lex`{.Agda} 把它变成首次相异，`lex-fill`{.Agda} 再把它变成 `Differs`{.Agda}，其中第二个环境用 `shiftEnv`{.Agda}。
+参数向量按 `_≺ᵥ_`{.Agda} 比较。假设借助典范名字那一章的 `≺ᵥ-subst-right`{.Agda} 沿 `ek`{.Agda} 传输，`vec-lex`{.Agda} 把它变成首次相异，`lex-fill`{.Agda} 再把它变成 `Differs`{.Agda}，其中第二个环境用 `shiftEnv`{.Agda}。
 <!--ja-->
-パラメータのベクトルは `_≺ᵥ_`{.Agda} で比較される。仮定は `vecShift`{.Agda} により `ek`{.Agda} に沿って輸送され、`vec-lex`{.Agda} がそれを最初の相違に変え、`lex-fill`{.Agda} がそれを `Differs`{.Agda} に変える。第二の環境には `shiftEnv`{.Agda} を用いる。
+パラメータのベクトルは `_≺ᵥ_`{.Agda} で比較される。仮定は正準名の章の `≺ᵥ-subst-right`{.Agda} により `ek`{.Agda} に沿って輸送され、`vec-lex`{.Agda} がそれを最初の相違に変え、`lex-fill`{.Agda} がそれを `Differs`{.Agda} に変える。第二の環境には `shiftEnv`{.Agda} を用いる。
 <!--/-->
 
 ```agda
           , lex-fill P a₁ e₁ e₂ γ t₁ t₂ qP qa₁ ek qe₁ (shiftEnv ek)
               (vec-lex (params t₁) (subst (Vec ⟪ A ⟫) ek (params t₂))
-                (transport (sym (vecShift ek (params t₁) (params t₂))) hv)))))
+                (transport (sym (≺ᵥ-subst-right ek (params t₁) (params t₂))) hv)))))
 ```
 
 <!--en-->
@@ -3344,17 +3329,17 @@ The equation `ek`{.Agda} of the arities follows from the equation of the numeral
 ```
 
 <!--en-->
-The function `atLex`{.Agda} turns the first difference into the recursive order by `lex-vec`{.Agda}, moves it back along `ek`{.Agda} by `vecShift`{.Agda}, and assembles the third case of the order of names.
+The function `atLex`{.Agda} turns the first difference into the recursive order by `lex-vec`{.Agda}, moves it back along `ek`{.Agda} by `≺ᵥ-subst-right`{.Agda}, and assembles the third case of the order of names.
 <!--zh-->
-函数 `atLex`{.Agda} 用 `lex-vec`{.Agda} 把首次相异变成递归定义的次序，再借助 `vecShift`{.Agda} 沿 `ek`{.Agda} 把它移回去，组装出名字次序的第三种情形。
+函数 `atLex`{.Agda} 用 `lex-vec`{.Agda} 把首次相异变成递归定义的次序，再借助 `≺ᵥ-subst-right`{.Agda} 沿 `ek`{.Agda} 把它移回去，组装出名字次序的第三种情形。
 <!--ja-->
-関数 `atLex`{.Agda} は、`lex-vec`{.Agda} で最初の相違を再帰的に定義された順序に変え、`vecShift`{.Agda} で `ek`{.Agda} に沿ってそれを戻し、名前の順序の第三の場合を組み立てる。
+関数 `atLex`{.Agda} は、`lex-vec`{.Agda} で最初の相違を再帰的に定義された順序に変え、`≺ᵥ-subst-right`{.Agda} で `ek`{.Agda} に沿ってそれを戻し、名前の順序の第三の場合を組み立てる。
 <!--/-->
 
 ```agda
           atLex : Lex (params t₁) (subst (Vec ⟪ A ⟫) ek (params t₂)) → t₁ ≺ₙ t₂
           atLex lx = inr (codeSame q , inr (ek
-            , transport (vecShift ek (params t₁) (params t₂))
+            , transport (≺ᵥ-subst-right ek (params t₁) (params t₂))
                 (lex-vec (params t₁) (subst (Vec ⟪ A ⟫) ek (params t₂)) lx)))
 ```
 

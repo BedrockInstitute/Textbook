@@ -47,7 +47,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _≐_; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
@@ -61,7 +61,7 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out
         ; domAt-intro; appAt; appAt-adequate; envOverAt; envOverAt-transport )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( numL; i0; i1; i2; i5; i6 )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; i0; i1; i2; i5; i6 )
 open import L.Coding.Injection {ℓ} Ω♯r
   using ( injAt; injAt-in; injAt-out; module Small )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
@@ -166,31 +166,18 @@ open FiniteBase using ( fromFin; fromFin-inj; no-inj-Fin; finChoice )
 ```
 
 <!--en-->
-A sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda} keeps the witness of `X`{.Agda} only up to gluing along irrefutable propositions, so it can be eliminated only into a null proposition. An equation between two sets of the hierarchy is such a proposition. The helper `recPath`{.Agda} packages this case: to prove `x ≡ y`{.Agda} from a sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda}, it suffices to prove it from an arbitrary element of `X`{.Agda}.
+A sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda} keeps the witness of `X`{.Agda} only up to gluing along irrefutable propositions, so it can be eliminated only into a null proposition. An equation between two sets of the hierarchy is such a proposition. The function `recPath`{.Agda} of the hierarchy chapter packages this case: to prove `x ≡ y`{.Agda} from a sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda}, it suffices to prove it from an arbitrary element of `X`{.Agda}.
+
+The numerals `# k`{.Agda} of the constructible universe, packaged with their proofs of constructibility, serve as the positions of environments inside the model. For a natural number `k`{.Agda}, the element of `S`{.Agda} with underlying set `# k`{.Agda} is `nn k`{.Agda}, from the chapter on formula expressions.
 <!--zh-->
-层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 只在沿不可反驳命题粘合的意义下保留 `X`{.Agda} 的见证，所以只能消去到零化命题中。[层级]{.term-ref #hierarchy}的两个集合之间的等式就是这样的命题。辅助函数 `recPath`{.Agda} 打包了这种情形：要从层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 证明 `x ≡ y`{.Agda}，只需从 `X`{.Agda} 的任意元素证明它。
+层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 只在沿不可反驳命题粘合的意义下保留 `X`{.Agda} 的见证，所以只能消去到零化命题中。[层级]{.term-ref #hierarchy}的两个集合之间的等式就是这样的命题。[层级]{.term-ref #hierarchy}那一章的函数 `recPath`{.Agda} 打包了这种情形：要从层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 证明 `x ≡ y`{.Agda}，只需从 `X`{.Agda} 的任意元素证明它。
+
+可构造宇宙的数码 `# k`{.Agda} 连同它们可构造的证明，充当模型内部环境的位置。对自然数 `k`{.Agda}，底层集合为 `# k`{.Agda} 的 `S`{.Agda} 的元素是公式表达式那一章的 `nn k`{.Agda}。
 <!--ja-->
-層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} は、反論不能な命題に沿った貼り合わせを除いて `X`{.Agda} の証人を保たないので、零化命題へしか除去できない。階層の二つの集合の間の等式はそのような命題である。補助関数 `recPath`{.Agda} はこの場合をまとめる。層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} から `x ≡ y`{.Agda} を証明するには、`X`{.Agda} の任意の要素から証明すれば十分である。
+層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} は、反論不能な命題に沿った貼り合わせを除いて `X`{.Agda} の証人を保たないので、零化命題へしか除去できない。階層の二つの集合の間の等式はそのような命題である。階層の章の関数 `recPath`{.Agda} はこの場合をまとめる。層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} から `x ≡ y`{.Agda} を証明するには、`X`{.Agda} の任意の要素から証明すれば十分である。
+
+構成可能宇宙の数項 `# k`{.Agda} は、構成可能性の証明を添えて、モデルの内部での環境の位置の役を果たす。自然数 `k`{.Agda} に対して、基礎となる集合が `# k`{.Agda} である `S`{.Agda} の要素は、論理式表現の章の `nn k`{.Agda} である。
 <!--/-->
-
-```agda
-private
-  recPath : ∀ {ℓx} {X : Type ℓx} {x y : V♯} → (X → x ≡ y) → ∥ X ∥♯[ ℓ ] → x ≡ y
-  recPath {x = x} {y} f t = rec♯ ((x ≡ y) , trunc x y) (nullPath x y) f t
-```
-
-<!--en-->
-The numerals `# k`{.Agda} of the constructible universe, packaged with their proofs of constructibility, serve as the positions of environments inside the model. For a natural number `k`{.Agda} we write `nn k`{.Agda} for the element of `S`{.Agda} with underlying set `# k`{.Agda}; the second component is the proof `numL k`{.Agda} that this numeral is constructible.
-<!--zh-->
-可构造宇宙的数码 `# k`{.Agda} 连同它们可构造的证明，充当模型内部环境的位置。对自然数 `k`{.Agda}，我们把底层集合为 `# k`{.Agda} 的 `S`{.Agda} 的元素记作 `nn k`{.Agda}；第二分量是该数码可构造的证明 `numL k`{.Agda}。
-<!--ja-->
-構成可能宇宙の数項 `# k`{.Agda} は、構成可能性の証明を添えて、モデルの内部での環境の位置の役を果たす。自然数 `k`{.Agda} に対して、基礎となる集合が `# k`{.Agda} である `S`{.Agda} の要素を `nn k`{.Agda} と書く。第二成分は、この数項が構成可能であることの証明 `numL k`{.Agda} である。
-<!--/-->
-
-```agda
-nn : ℕ → S
-nn k = # k , numL k
-```
 
 <!--en-->
 ## Environments are rigid
@@ -875,7 +862,7 @@ The equation `qi`{.Agda} says that `i`{.Agda} is the numeral of the number of `j
 <!--/-->
 
 ```agda
-    only y = recPath (λ { (n , (hd , he , hS)) → Only.final n hd he hS })
+    only y = recPath _ _ (λ { (n , (hd , he , hS)) → Only.final n hd he hS })
       where
 ```
 
@@ -944,7 +931,7 @@ Third, the recovered environment agrees with `fg g`{.Agda} at each position `j`{
 
 ```agda
         pt : (j : Fin N) → gR j ≡ fg g j
-        pt j = ↪-inj {v = B .fst} (recPath read (hS (nn (toℕ j)) j∈n))
+        pt j = ↪-inj {v = B .fst} (recPath _ _ read (hS (nn (toℕ j)) j∈n))
           where
 ```
 
@@ -1343,7 +1330,7 @@ At the common length the argument is pointwise. By `env-pt`{.Agda}, equal graphs
 <!--/-->
 
 ```agda
-  inj s m s' m' q = recPath (λ t → recPath (λ t' → go t t') (rep s' m')) (rep s m)
+  inj s m s' m' q = recPath _ _ (λ t → recPath _ _ (λ t' → go t t') (rep s' m')) (rep s m)
     where
 ```
 

@@ -41,7 +41,7 @@ open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
-open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; numL )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; nn )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 ```
 
@@ -79,28 +79,16 @@ open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 <!--en-->
 ## Reading a term in an environment
 
-A description must say that a term has a given value in an environment. The environment is a set, the graph of pairs of an index with its value, sitting at a position of the context. A constant has itself as its value. A variable `var i`{.Agda} has the value `v`{.Agda} when the pair of the numeral of `i`{.Agda} and `v`{.Agda} belongs to the graph. The numeral of `i`{.Agda} as an element of the constructible structure is `nn (toℕ i)`{.Agda}.
-
-**Construction** (`nn`{.Agda}) The numeral `# k`{.Agda} paired with the proof `numL k`{.Agda} that it is constructible.
+A description must say that a term has a given value in an environment. The environment is a set, the graph of pairs of an index with its value, sitting at a position of the context. A constant has itself as its value. A variable `var i`{.Agda} has the value `v`{.Agda} when the pair of the numeral of `i`{.Agda} and `v`{.Agda} belongs to the graph. The numeral of `i`{.Agda} as an element of the constructible structure is `nn (toℕ i)`{.Agda}, where `nn`{.Agda}, from the chapter on formula expressions, pairs the numeral `# k`{.Agda} with the proof that it is constructible.
 <!--zh-->
 ## 在环境中读取项
 
-描述必须说明一个项在某个环境中取给定的值。环境是一个集合，即「下标与其取值」之对的图，位于语境的某个位置。常元的值就是它自己。变元 `var i`{.Agda} 取值 `v`{.Agda}，当且仅当 `i`{.Agda} 的数码与 `v`{.Agda} 所成的对属于这个图。`i`{.Agda} 的数码作为可构造结构的元素，是 `nn (toℕ i)`{.Agda}。
-
-**构造** (`nn`{.Agda}) 数码 `# k`{.Agda} 与它可构造的证明 `numL k`{.Agda} 所成的对。
+描述必须说明一个项在某个环境中取给定的值。环境是一个集合，即「下标与其取值」之对的图，位于语境的某个位置。常元的值就是它自己。变元 `var i`{.Agda} 取值 `v`{.Agda}，当且仅当 `i`{.Agda} 的数码与 `v`{.Agda} 所成的对属于这个图。`i`{.Agda} 的数码作为可构造结构的元素，是 `nn (toℕ i)`{.Agda}；这里公式表达式那一章的 `nn`{.Agda} 把数码 `# k`{.Agda} 与它可构造的证明配成对。
 <!--ja-->
 ## 環境で項を読む
 
-記述は、項が環境で与えられた値をとることを述べなければならない。環境は集合であり、添字とその値の対のグラフで、文脈のある位置にある。定数の値はそれ自身である。変数 `var i`{.Agda} が値 `v`{.Agda} をとるのは、`i`{.Agda} の数項と `v`{.Agda} の対がグラフに属するときである。`i`{.Agda} の数項を構成可能構造の要素として表したものが `nn (toℕ i)`{.Agda} である。
-
-**構成** (`nn`{.Agda}) 数項 `# k`{.Agda} とその構成可能性の証明 `numL k`{.Agda} の組。
+記述は、項が環境で与えられた値をとることを述べなければならない。環境は集合であり、添字とその値の対のグラフで、文脈のある位置にある。定数の値はそれ自身である。変数 `var i`{.Agda} が値 `v`{.Agda} をとるのは、`i`{.Agda} の数項と `v`{.Agda} の対がグラフに属するときである。`i`{.Agda} の数項を構成可能構造の要素として表したものが `nn (toℕ i)`{.Agda} である。ここで論理式表現の章の `nn`{.Agda} は、数項 `# k`{.Agda} とその構成可能性の証明を組にする。
 <!--/-->
-
-```agda
-private
-  nn : ℕ → S
-  nn k = # k , numL k
-```
 
 <!--en-->
 **Definition** (`tmIs`{.Agda}) The formula `tmIs t v e`{.Agda} says that the term `t`{.Agda} has, in the environment at position `e`{.Agda}, the value at position `v`{.Agda}. For a variable it is an existential: some `x`{.Agda} equals the numeral of the index, and the pair of `x`{.Agda} and the value belongs to the graph, as `appAt`{.Agda} reads it. The numeral enters through a bound variable because `appAt`{.Agda} takes positions of the context, not terms. For a constant the value position is identified with the constant.
