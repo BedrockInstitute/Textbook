@@ -59,19 +59,29 @@ The chapters of the axioms are imported without arguments, so that each of the t
 module _ (Ω♯r : Ω♯Resizing ℓ) where
 ```
 </summary>
-<div class="submodule-fold-content">
 
 <!--en-->
-The modules are opened at `Ω♯r`{.Agda}; `FOL.ZFModel`{.Agda} supplies the record of basic models for the structure `𝒮ʟ`{.Agda}.
+The modules are opened at `Ω♯r`{.Agda}. The constructible universe `C`{.Agda} and the chapter of the basic axioms `AB`{.Agda} come first, and the abbreviations are private, since they serve only the proof below.
 <!--zh-->
-各模块在 `Ω♯r`{.Agda} 处打开；`FOL.ZFModel`{.Agda} 为结构 `𝒮ʟ`{.Agda} 提供基本模型的 record。
+各模块在 `Ω♯r`{.Agda} 处打开。先是可构造宇宙 `C`{.Agda} 与基本公理一章 `AB`{.Agda}；这些缩写是私有的，因为它们只服务于下面的证明。
 <!--ja-->
-各モジュールは `Ω♯r`{.Agda} で開く。`FOL.ZFModel`{.Agda} は構造 `𝒮ʟ`{.Agda} に対する基本モデルの record を与える。
+各モジュールは `Ω♯r`{.Agda} で開く。まず構成可能宇宙 `C`{.Agda} と基本公理の章 `AB`{.Agda} が来る。これらの略記は、下の証明のためだけにあるので、非公開である。
 <!--/-->
 
 ```agda
   private module C  = L.Constructible {ℓ} Ω♯r
   private module AB = L.Axioms.Basic {ℓ} Ω♯r
+```
+
+<!--en-->
+The numerals `AN`{.Agda}, infinity `AI`{.Agda} and separation by `Δ₀`{.Agda} formulas `AS`{.Agda} are opened in the same way. The record `isBasicModel`{.Agda} of `FOL.ZFModel`{.Agda}, for the structure `𝒮ʟ`{.Agda}, collects the axioms that hold once the construction is given.
+<!--zh-->
+数码 `AN`{.Agda}、无穷 `AI`{.Agda} 与按 `Δ₀`{.Agda} 公式的分离 `AS`{.Agda} 以同样方式打开。`FOL.ZFModel`{.Agda} 中针对结构 `𝒮ʟ`{.Agda} 的 record `isBasicModel`{.Agda}，汇集构造一经给出就成立的那些公理。
+<!--ja-->
+数項 `AN`{.Agda}、無限 `AI`{.Agda}、`Δ₀`{.Agda} の論理式による分出 `AS`{.Agda} も同じように開く。構造 `𝒮ʟ`{.Agda} に対する `FOL.ZFModel`{.Agda} の record `isBasicModel`{.Agda} は、構成が与えられればただちに成り立つ公理を集める。
+<!--/-->
+
+```agda
   private module AN = L.Axioms.Numerals {ℓ} Ω♯r
   private module AI = L.Axioms.Infinity {ℓ} Ω♯r
   private module AS = L.Axioms.Separation {ℓ} Ω♯r
@@ -79,11 +89,11 @@ The modules are opened at `Ω♯r`{.Agda}; `FOL.ZFModel`{.Agda} supplies the rec
 ```
 
 <!--en-->
-**Theorem** (`L⊨Basic`{.Agda}) Under Ω♯-resizing alone, the constructible universe is a basic model.
+**Theorem** (`L⊨Basic`{.Agda}) Under Ω♯-resizing alone, the constructible universe is a basic model. The record is assembled field by field. Extensionality and foundation come first, from the chapter on the basic axioms.
 <!--zh-->
-**定理** (`L⊨Basic`{.Agda}) 仅在 Ω♯ 降级之下，可构造宇宙就是基本模型。
+**定理** (`L⊨Basic`{.Agda}) 仅在 Ω♯ 降级之下，可构造宇宙就是基本模型。这个 record 逐字段装配。首先是外延与基础，来自基本公理一章。
 <!--ja-->
-**定理** (`L⊨Basic`{.Agda}) Ω♯ リサイズだけのもとで、構成可能宇宙は基本モデルである。
+**定理** (`L⊨Basic`{.Agda}) Ω♯ リサイズだけのもとで、構成可能宇宙は基本モデルである。この record はフィールドごとに組み立てる。最初は外延性と基礎で、基本公理の章から来る。
 <!--/-->
 
 ```agda
@@ -91,16 +101,54 @@ The modules are opened at `Ω♯r`{.Agda}; `FOL.ZFModel`{.Agda} supplies the rec
   L⊨Basic = record
     { extensional     = AB.extensionalL
     ; foundation      = AB.foundationL
+```
+
+<!--en-->
+The empty set and pairing come from the same chapter.
+<!--zh-->
+空集与配对来自同一章。
+<!--ja-->
+空集合と対も同じ章から来る。
+<!--/-->
+
+```agda
     ; hasEmpty        = AB.hasEmptyL
     ; hasPair         = AB.hasPairL
 ```
 
+<!--en-->
+Union also comes from the chapter on the basic axioms. Separation by `Δ₀`{.Agda} formulas, whose quantifiers are bounded, comes from the chapter on separation.
+<!--zh-->
+并集也来自基本公理一章。量词有界的 `Δ₀`{.Agda} 公式的分离，来自分离一章。
+<!--ja-->
+和集合も基本公理の章から来る。量化子が有界である `Δ₀`{.Agda} の論理式による分出は、分出の章から来る。
+<!--/-->
+
 ```agda
     ; hasUnion        = AB.hasUnionL
     ; hasSeparationΔ₀ = AS.separateΔ₀
+```
+
+<!--en-->
+The numerals form the chain of von Neumann naturals, fixed by the equation for the zeroth numeral and the equation for the successor numeral. Both come, with the chain itself, from the chapter on numerals.
+<!--zh-->
+数码是冯·诺伊曼自然数链，由第零个数码的等式和后继数码的等式固定。链本身及这两个等式都来自数码一章。
+<!--ja-->
+数項はフォン・ノイマンの自然数の列であり、第零の数項の等式と後者の数項の等式で固定される。列そのものと二つの等式は、数項の章から来る。
+<!--/-->
+
+```agda
     ; numeral         = AN.numeralL
     ; numeral-zero    = AN.numeralL-zero
 ```
+
+<!--en-->
+The equation for the successor numeral and infinity, which says that the numerals form a set, come from the chapters on numerals and on infinity.
+<!--zh-->
+后继数码的等式，以及说明数码构成集合的无穷，分别来自数码一章与无穷一章。
+<!--ja-->
+後者の数項の等式と、数項が集合をなすことを述べる無限は、それぞれ数項の章と無限の章から来る。
+<!--/-->
 
 ```agda
     ; numeral-suc     = AN.numeralL-suc
@@ -113,15 +161,15 @@ The modules are opened at `Ω♯r`{.Agda}; `FOL.ZFModel`{.Agda} supplies the rec
 <!--en-->
 ## The lift, and the full theorems
 
-The second half spends null resizing. Separation and replacement for every formula are proved through the reflection principles, which reason classically about satisfaction in the whole constructible universe; such truth values quantify over all constructible sets and have no small copy without null resizing. The power set collects the constructible subsets of a set, and constructibility is likewise an unbounded property. Choice orders the constructible universe by least names, which again needs excluded middle for unbounded properties.
+The second half spends null resizing. Separation and replacement for every formula are proved through the reflection principles, which speak about satisfaction in the whole constructible universe; such truth values quantify over all constructible sets and have no small copy without null resizing. The power set collects the constructible subsets of a set. Constructibility is a null proposition, and null resizing makes it small, so that the stages of the constructible subsets are bounded below a single ordinal. Choice picks the least element of each member in the canonical well-ordering of a stage, and the formulas that describe this ordering quantify over the whole constructible universe, so choice also consumes null resizing.
 <!--zh-->
 ## 提升与完整的定理
 
-后一半花费零化命题降级。对任意公式的分离与替换经由反射原理证明，而反射原理对整个可构造宇宙中的满足关系作经典推理；这类真值量化所有可构造集合，没有零化命题降级便没有小副本。幂集收集一个集合的可构造子集，而可构造性同样是无界的性质。选择用最小名字给可构造宇宙排序，这又需要对无界性质的排中律。
+后一半花费零化命题降级。对任意公式的分离与替换经由反射原理证明，而反射原理谈论整个可构造宇宙中的满足关系；这类真值量化所有可构造集合，没有零化命题降级便没有小副本。幂集收集一个集合的可构造子集。可构造性是零化命题，零化命题降级使它变小，于是这些可构造子集的[层]{.term-ref #stage}被界在同一个序数之下。选择公理在一个[层]{.term-ref #stage}的典范良序中，取每个元素的最小元，而描述这个序的公式量化整个可构造宇宙，所以选择公理也消耗零化命题降级。
 <!--ja-->
 ## 持ち上げと完全な定理
 
-後半は零化命題リサイズを使う。任意の論理式による分出と置換は反映原理を通して証明され、反映原理は構成可能宇宙全体での充足について古典的に推論する。そのような真理値はすべての構成可能集合を量化し、零化命題リサイズなしには小さな複製をもたない。冪集合はある集合の構成可能な部分集合を集め、構成可能性も同じく有界でない性質である。選択は最小の名前で構成可能宇宙を順序づけ、これも有界でない性質についての排中律を必要とする。
+後半は零化命題リサイズを使う。任意の論理式による分出と置換は反映原理を通して証明され、反映原理は構成可能宇宙全体での充足について語る。そのような真理値はすべての構成可能集合を量化し、零化命題リサイズなしには小さな複製をもたない。冪集合はある集合の構成可能な部分集合を集める。構成可能性は零化命題であり、零化命題リサイズがそれを小さくするので、構成可能な部分集合の段階は一つの順序数の下に抑えられる。選択は、段階の正準整列順序で各成員の最小元を取り、この順序を記述する論理式は構成可能宇宙全体を量化するので、選択も零化命題リサイズを消費する。
 <!--/-->
 
 <details open class="submodule-fold">
