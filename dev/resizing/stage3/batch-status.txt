@@ -27,12 +27,12 @@ B26 done
 B27 done
 B28 done
 B29 done
-B30 running
+B30 done
 B31 done
 B32 done
 B33 running
-B34 pending
-B35 pending
-B36 pending
-B37 pending
+B34 running
+B35 running
+B36 running
+B37 running
 B38 pending
