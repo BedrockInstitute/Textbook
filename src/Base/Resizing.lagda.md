@@ -766,15 +766,15 @@ irrefutableOuter A k = k λ nna → ⊥₀-rec (nna λ a → k λ _ → a)
 <!--en-->
 The inner part carries everything that the logic of null propositions can see. The outer part is invisible to that logic: a null goal that follows from an irrefutable proposition holds outright. The two kinds meet only at truth, since a proposition that is both null and irrefutable is simply true. Collected over one level, the outer parts form a type.
 
-**Definition** (`Ω♭`{.Agda}) The irrefutable propositions at level `ℓ`{.Agda} form the type `Ω♭ ℓ`{.Agda}, which pairs a proposition with a proof that it is irrefutable. They are the propositions whose inner part holds, so the outer parts take their values here. The flat sign pairs with the sharp sign of the sheaf: `Ω♯ ℓ`{.Agda} collects what the sheaf can see, and `Ω♭ ℓ`{.Agda} collects what it cannot tell from truth. This ♭ is not the flat modality of cohesive type theory.
+**Definition** (`Ω♭`{.Agda}) The outer parts at level `ℓ`{.Agda} form the type `Ω♭ ℓ`{.Agda}, which pairs a proposition with a proof that it is irrefutable. Every outer part is irrefutable (`irrefutableOuter`{.Agda}), and an irrefutable proposition is its own outer part, because its double negation already holds. Likewise the small truth values `Ω♯ ℓ`{.Agda} are exactly the inner parts: every inner part is null, and a null proposition is its own inner part. The flat sign pairs with the sharp sign of the sheaf: `Ω♯ ℓ`{.Agda} collects what the sheaf can see, and `Ω♭ ℓ`{.Agda} collects what it cannot tell from truth. This ♭ is not the flat modality of cohesive type theory.
 <!--zh-->
 层内部分承载了零化命题的逻辑所能看见的一切。层外部分对这一逻辑是不可见的：从不可反驳命题推出的零化目标直接成立。两类命题只在真处相遇，因为既零化又不可反驳的命题就是真的。在一个等级上把层外部分收集起来，就得到一个类型。
 
-**定义** (`Ω♭`{.Agda}) 等级 `ℓ`{.Agda} 上的不可反驳命题构成类型 `Ω♭ ℓ`{.Agda}，它把一个命题与「它不可反驳」的证明配成一对。它们恰好是层内部分成立的命题，层外部分就取值于此。降号 ♭ 与层的升号 ♯ 成对：`Ω♯ ℓ`{.Agda} 收集层能看见的真值，`Ω♭ ℓ`{.Agda} 收集层无法与真区分的命题。这里的 ♭ 不是内聚类型论中的 flat 模态。
+**定义** (`Ω♭`{.Agda}) 等级 `ℓ`{.Agda} 上的层外部分构成类型 `Ω♭ ℓ`{.Agda}，它把一个命题与「它不可反驳」的证明配成一对。每个层外部分都是不可反驳的 (`irrefutableOuter`{.Agda})；反过来，不可反驳命题的双重否定已经成立，所以它就是它自己的层外部分。同样，小真值 `Ω♯ ℓ`{.Agda} 恰好就是层内部分：每个层内部分都是零化命题，而零化命题就是它自己的层内部分。降号 ♭ 与层的升号 ♯ 成对：`Ω♯ ℓ`{.Agda} 收集层能看见的真值，`Ω♭ ℓ`{.Agda} 收集层无法与真区分的命题。这里的 ♭ 不是内聚类型论中的 flat 模态。
 <!--ja-->
 層内部分は、零化命題の論理から見えるものをすべて担う。層外部分はその論理からは見えない。反論不能な命題から導かれる零化命題のゴールは、そのまま成り立つからである。二種類の命題は真においてのみ出会う。零化的で反論不能な命題は単に真だからである。一つのレベルで層外部分を集めると、一つの型が得られる。
 
-**定義** (`Ω♭`{.Agda}) レベル `ℓ`{.Agda} の反論不能な命題は型 `Ω♭ ℓ`{.Agda} をなす。これは命題と、それが反論不能であることの証明を対にする。これらはちょうど層内部分が成り立つ命題であり、層外部分はここに値をとる。フラット ♭ は層のシャープ ♯ と対をなす。`Ω♯ ℓ`{.Agda} は層から見える真理値を集め、`Ω♭ ℓ`{.Agda} は層が真と区別できない命題を集める。この ♭ は凝集型理論の flat モダリティではない。
+**定義** (`Ω♭`{.Agda}) レベル `ℓ`{.Agda} の層外部分は型 `Ω♭ ℓ`{.Agda} をなす。これは命題と、それが反論不能であることの証明を対にする。層外部分はすべて反論不能であり (`irrefutableOuter`{.Agda})、逆に反論不能な命題はその二重否定がすでに成り立つので、それ自身の層外部分である。同様に、小さな真理値 `Ω♯ ℓ`{.Agda} はちょうど層内部分である。層内部分はすべて零化命題であり、零化命題はそれ自身の層内部分だからである。フラット ♭ は層のシャープ ♯ と対をなす。`Ω♯ ℓ`{.Agda} は層から見える真理値を集め、`Ω♭ ℓ`{.Agda} は層が真と区別できない命題を集める。この ♭ は凝集型理論の flat モダリティではない。
 <!--/-->
 
 ```agda
@@ -854,11 +854,11 @@ In the other round trip, the pair `(R , Q , p)`{.Agda} is reached from `(innerPa
 ```
 
 <!--en-->
-**Lemma** (`fibre≃`{.Agda}) The fibre of `R`{.Agda} is equivalent to the families of irrefutable propositions over `⟨ R ⟩♯`{.Agda}.
+**Lemma** (`fibre≃`{.Agda}) The fibre of `R`{.Agda} is equivalent to the families of outer parts over `⟨ R ⟩♯`{.Agda}.
 <!--zh-->
-**引理** (`fibre≃`{.Agda}) `R`{.Agda} 的纤维等价于 `⟨ R ⟩♯`{.Agda} 上的不可反驳命题族。
+**引理** (`fibre≃`{.Agda}) `R`{.Agda} 的纤维等价于 `⟨ R ⟩♯`{.Agda} 上的层外部分族。
 <!--ja-->
-**補題** (`fibre≃`{.Agda}) `R`{.Agda} のファイバーは、`⟨ R ⟩♯`{.Agda} 上の反論不能な命題の族と同値である。
+**補題** (`fibre≃`{.Agda}) `R`{.Agda} のファイバーは、`⟨ R ⟩♯`{.Agda} 上の層外部分の族と同値である。
 <!--/-->
 
 ```agda
@@ -939,11 +939,11 @@ Going from the fibre to a family and back, the gathered proposition pairs a proo
 </details>
 
 <!--en-->
-**Theorem** (`hProp≃ΣΩ♭`{.Agda}) The universe `hProp ℓ`{.Agda} is equivalent to the type of pairs of a small truth value `R`{.Agda} and a family of irrefutable propositions over `⟨ R ⟩♯`{.Agda}. The equivalence is `byFibres`{.Agda} followed by `fibre≃`{.Agda} in each fibre, assembled by `Σ-cong-equiv-snd`{.Agda}.
+**Theorem** (`hProp≃ΣΩ♭`{.Agda}) The universe `hProp ℓ`{.Agda} is equivalent to the type of pairs of a small truth value `R`{.Agda} and a family of outer parts over `⟨ R ⟩♯`{.Agda}. The equivalence is `byFibres`{.Agda} followed by `fibre≃`{.Agda} in each fibre, assembled by `Σ-cong-equiv-snd`{.Agda}.
 <!--zh-->
-**定理** (`hProp≃ΣΩ♭`{.Agda}) 命题宇宙 `hProp ℓ`{.Agda} 等价于由一个小真值 `R`{.Agda} 与 `⟨ R ⟩♯`{.Agda} 上的一族不可反驳命题所成的序对的类型。这个等价是 `byFibres`{.Agda} 后接每个纤维上的 `fibre≃`{.Agda}，由 `Σ-cong-equiv-snd`{.Agda} 组装起来。
+**定理** (`hProp≃ΣΩ♭`{.Agda}) 命题宇宙 `hProp ℓ`{.Agda} 等价于由一个小真值 `R`{.Agda} 与 `⟨ R ⟩♯`{.Agda} 上的一族层外部分所成的序对的类型。这个等价是 `byFibres`{.Agda} 后接每个纤维上的 `fibre≃`{.Agda}，由 `Σ-cong-equiv-snd`{.Agda} 组装起来。
 <!--ja-->
-**定理** (`hProp≃ΣΩ♭`{.Agda}) 命題宇宙 `hProp ℓ`{.Agda} は、小さな真理値 `R`{.Agda} と `⟨ R ⟩♯`{.Agda} 上の反論不能な命題の族との対の型と同値である。この同値は、`byFibres`{.Agda} の後に各ファイバーでの `fibre≃`{.Agda} を続けたものであり、`Σ-cong-equiv-snd`{.Agda} がそれらを組み立てる。
+**定理** (`hProp≃ΣΩ♭`{.Agda}) 命題宇宙 `hProp ℓ`{.Agda} は、小さな真理値 `R`{.Agda} と `⟨ R ⟩♯`{.Agda} 上の層外部分の族との対の型と同値である。この同値は、`byFibres`{.Agda} の後に各ファイバーでの `fibre≃`{.Agda} を続けたものであり、`Σ-cong-equiv-snd`{.Agda} がそれらを組み立てる。
 <!--/-->
 
 ```agda
@@ -956,11 +956,11 @@ hProp≃ΣΩ♭ = compEquiv byFibres (Σ-cong-equiv-snd fibre≃)
 ```
 
 <!--en-->
-Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of irrefutable propositions in $\Omega^{\flat}\,\ell$ over the proofs of $R$.
+Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of outer parts in $\Omega^{\flat}\,\ell$ over the proofs of $R$.
 <!--zh-->
-两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega^{\flat}\,\ell$ 的不可反驳命题族组装而成。
+两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega^{\flat}\,\ell$ 的层外部分族组装而成。
 <!--ja-->
-どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega^{\flat}\,\ell$ に値をとる反論不能な命題の族とから組み立てられる。
+どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega^{\flat}\,\ell$ に値をとる層外部分の族とから組み立てられる。
 <!--/-->
 
 <figure class="book-diagram type-comparison" id="fig-inner-outer-parts" aria-describedby="fig-inner-outer-parts-caption">
@@ -1024,19 +1024,19 @@ A proposition is its null inner part together with its irrefutable outer part; g
 <!--en-->
 ### Two atoms for the outer part
 
-The inner part of a proposition is a small truth value, and the atoms inside the sheaf speak about it. The outer part is what the logic of null propositions cannot tell from truth, and the two remaining atoms concern it: one asks for copies of propositions that are not null, the other for a small type of irrefutable propositions.
+The inner part of a proposition is a small truth value, and the atoms inside the sheaf speak about it. The outer part is what the logic of null propositions cannot tell from truth, and the two remaining atoms concern it: one asks for copies of propositions that are not null, the other for a small type of outer parts.
 
 **Definition** (`CoveredResizing`{.Agda}) [Covered resizing]{.term-intro #covered-resizing} at level `ℓ`{.Agda} gives an equivalent proposition at level `ℓ`{.Agda} to every proposition at level `ℓ-suc ℓ`{.Agda} that holds in the sheaf existential at level `ℓ`{.Agda}, that is, to every proposition covered by irrefutable propositions at level `ℓ`{.Agda}.
 <!--zh-->
 ### 关于层外部分的两个原子
 
-命题的层内部分是一个小真值，层内的原子谈论的正是它。层外部分则是零化命题的逻辑无法与真区分的东西，剩下的两个原子涉及的正是它：一个为非零化命题要求副本，另一个要求不可反驳命题构成小类型。
+命题的层内部分是一个小真值，层内的原子谈论的正是它。层外部分则是零化命题的逻辑无法与真区分的东西，剩下的两个原子涉及的正是它：一个为非零化命题要求副本，另一个要求层外部分构成小类型。
 
 **定义** (`CoveredResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的[覆盖命题降级]{.term-intro #covered-resizing}，为等级 `ℓ-suc ℓ`{.Agda} 上在等级 `ℓ`{.Agda} 的层化存在量化中成立的每个命题，即被等级 `ℓ`{.Agda} 上的不可反驳命题覆盖的每个命题，提供等级 `ℓ`{.Agda} 上的一个等价命题。
 <!--ja-->
 ### 層外部分にかかわる二つの原子
 
-命題の層内部分は小さな真理値であり、層の内側の原子はそれについて語る。層外部分は、零化命題の論理からは真と区別できないものであり、残る二つの原子はそれにかかわる。一つは零化命題でない命題の複製を求め、もう一つは反論不能な命題の小さな型を求める。
+命題の層内部分は小さな真理値であり、層の内側の原子はそれについて語る。層外部分は、零化命題の論理からは真と区別できないものであり、残る二つの原子はそれにかかわる。一つは零化命題でない命題の複製を求め、もう一つは層外部分の小さな型を求める。
 
 **定義** (`CoveredResizing`{.Agda}) レベル `ℓ`{.Agda} の[被覆命題リサイズ]{.term-intro #covered-resizing}は、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の層化存在量化の中で成り立つもの、すなわちレベル `ℓ`{.Agda} の反論不能な命題で被覆されるものすべてに、レベル `ℓ`{.Agda} の同値な命題を与える。
 <!--/-->
@@ -1060,11 +1060,11 @@ coveredNull→hasSize P nP t = decided-small P nP (map♯ inl t)
 ```
 
 <!--en-->
-**Definition** (`Ω♭Resizing`{.Agda}) [Ω♭-resizing]{.term-intro #omega-flat-resizing} at level `ℓ`{.Agda} says that the irrefutable propositions `Ω♭ ℓ`{.Agda} form an essentially small type.
+**Definition** (`Ω♭Resizing`{.Agda}) [Ω♭-resizing]{.term-intro #omega-flat-resizing} at level `ℓ`{.Agda} says that the outer parts `Ω♭ ℓ`{.Agda} form an essentially small type.
 <!--zh-->
-**定义** (`Ω♭Resizing`{.Agda}) 等级 `ℓ`{.Agda} 上的 [Ω♭ 降级]{.term-intro #omega-flat-resizing}是说：不可反驳命题 `Ω♭ ℓ`{.Agda} 构成本质上小的类型。
+**定义** (`Ω♭Resizing`{.Agda}) 等级 `ℓ`{.Agda} 上的 [Ω♭ 降级]{.term-intro #omega-flat-resizing}是说：层外部分 `Ω♭ ℓ`{.Agda} 构成本质上小的类型。
 <!--ja-->
-**定義** (`Ω♭Resizing`{.Agda}) レベル `ℓ`{.Agda} の [Ω♭ リサイズ]{.term-intro #omega-flat-resizing}とは、反論不能な命題 `Ω♭ ℓ`{.Agda} が本質的に小さな型をなすことである。
+**定義** (`Ω♭Resizing`{.Agda}) レベル `ℓ`{.Agda} の [Ω♭ リサイズ]{.term-intro #omega-flat-resizing}とは、層外部分 `Ω♭ ℓ`{.Agda} が本質的に小さな型をなすことである。
 <!--/-->
 
 ```agda
