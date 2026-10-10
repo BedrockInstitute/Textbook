@@ -21,7 +21,7 @@ B20 done
 B21 done
 B22 done
 B23 done
-B24 running
+B24 done
 B25 running
 B26 running
 B27 running
