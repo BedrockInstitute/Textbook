@@ -1122,38 +1122,38 @@ In the figure, the columns separate the atoms inside the sheaf from those outsid
 
 <figure class="book-diagram" id="fig-resizing-atoms" aria-describedby="fig-resizing-atoms-caption">
 <div class="diagram-framed">
-<div class="path-stage" style="aspect-ratio:520/330">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:520/330">
 <svg viewBox="0 0 520 330" aria-hidden="true" focusable="false">
-<path class="diagram-guide" d="M110 8 V322 M330 8 V322 M8 44 H512 M8 220 H512"/>
-<rect class="diagram-space-shape" x="135" y="64" width="170" height="40"/>
-<rect class="diagram-space-shape" x="135" y="164" width="170" height="40"/>
-<rect class="diagram-space-shape" x="345" y="110" width="160" height="40"/>
-<rect class="diagram-space-shape" x="135" y="250" width="170" height="40"/>
-<rect class="diagram-space-shape" x="345" y="250" width="160" height="40"/>
-<path class="diagram-map-line" d="M220 104 V161"/>
-<path class="diagram-map-tip" d="M215 152 L220 161 L225 152"/>
+<path class="diagram-guide" d="M96 8 V322 M308 8 V322 M8 44 H512 M8 220 H512"/>
+<rect class="diagram-space-shape" x="104" y="64" width="200" height="40"/>
+<rect class="diagram-space-shape" x="104" y="164" width="200" height="40"/>
+<rect class="diagram-space-shape" x="314" y="110" width="200" height="40"/>
+<rect class="diagram-space-shape" x="104" y="250" width="200" height="40"/>
+<rect class="diagram-space-shape" x="314" y="250" width="200" height="40"/>
+<path class="diagram-map-line" d="M204 104 V161"/>
+<path class="diagram-map-tip" d="M199 152 L204 161 L209 152"/>
 </svg>
 <!--en-->
-<span class="path-label" style="left:42.3%;top:6.7%">inside the sheaf</span>
-<span class="path-label" style="left:81.7%;top:6.7%">outside the sheaf</span>
-<span class="path-label" style="left:10.6%;top:40%">pointwise</span>
-<span class="path-label" style="left:10.6%;top:81.8%">size</span>
+<span class="path-label" style="left:39.2%;top:6.7%">inside the sheaf</span>
+<span class="path-label" style="left:79.6%;top:6.7%">outside the sheaf</span>
+<span class="path-label" style="left:9.2%;top:40%">pointwise</span>
+<span class="path-label" style="left:9.2%;top:81.8%">size</span>
 <!--zh-->
-<span class="path-label" style="left:42.3%;top:6.7%">层内</span>
-<span class="path-label" style="left:81.7%;top:6.7%">层外</span>
-<span class="path-label" style="left:10.6%;top:40%">逐点</span>
-<span class="path-label" style="left:10.6%;top:81.8%">大小</span>
+<span class="path-label" style="left:39.2%;top:6.7%">层内</span>
+<span class="path-label" style="left:79.6%;top:6.7%">层外</span>
+<span class="path-label" style="left:9.2%;top:40%">逐点</span>
+<span class="path-label" style="left:9.2%;top:81.8%">大小</span>
 <!--ja-->
-<span class="path-label" style="left:42.3%;top:6.7%">層の内側</span>
-<span class="path-label" style="left:81.7%;top:6.7%">層の外側</span>
-<span class="path-label" style="left:10.6%;top:40%">各点</span>
-<span class="path-label" style="left:10.6%;top:81.8%">大きさ</span>
+<span class="path-label" style="left:39.2%;top:6.7%">層の内側</span>
+<span class="path-label" style="left:79.6%;top:6.7%">層の外側</span>
+<span class="path-label" style="left:9.2%;top:40%">各点</span>
+<span class="path-label" style="left:9.2%;top:81.8%">大きさ</span>
 <!--/-->
-<span class="path-label" style="left:42.3%;top:25.5%">$\operatorname{NullResizing}$</span>
-<span class="path-label" style="left:42.3%;top:55.8%">$\operatorname{StableResizing}$</span>
-<span class="path-label" style="left:81.7%;top:39.4%">$\operatorname{CoveredResizing}$</span>
-<span class="path-label" style="left:42.3%;top:81.8%">$\Omega^{\sharp}\operatorname{Resizing}$</span>
-<span class="path-label" style="left:81.7%;top:81.8%">$\Omega^{\flat}\operatorname{Resizing}$</span>
+<span class="path-label" style="left:39.2%;top:25.5%">$\operatorname{NullResizing}$</span>
+<span class="path-label" style="left:39.2%;top:55.8%">$\operatorname{StableResizing}$</span>
+<span class="path-label" style="left:79.6%;top:39.4%">$\operatorname{CoveredResizing}$</span>
+<span class="path-label" style="left:39.2%;top:81.8%">$\Omega^{\sharp}\operatorname{Resizing}$</span>
+<span class="path-label" style="left:79.6%;top:81.8%">$\Omega^{\flat}\operatorname{Resizing}$</span>
 </div>
 </div>
 <figcaption id="fig-resizing-atoms-caption">

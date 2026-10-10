@@ -6,10 +6,10 @@
     {"prefix": "Cubical", "name": "Cubical", "url": "https://github.com/agda/cubical"},
     {"prefix": "Agda", "name": "Agda", "url": "https://agda.readthedocs.io/"}
   ],
-  "name": "Bedrock Textbook",
+  "name": "Bedrock",
   "publisher": "Bedrock Institute",
   "storage_namespace": "bedrock",
-  "canonical": "https://textbook.bedrock.institute",
+  "canonical": "https://bedrock.institute",
   "repository": "https://github.com/BedrockInstitute/Bedrock",
   "source_tree": "https://github.com/BedrockInstitute/Bedrock/blob/main/src",
   "languages": [
@@ -47,9 +47,9 @@
     "Base.Prelude"
   ],
   "descriptions": {
-    "en": "A trilingual textbook of machine-checked set theory in Cubical Agda. Proving ZFC and GCH in the constructible universe L, assuming excluded middle.",
-    "zh": "以 Cubical Agda 形式化构建集合论的三语交互式教科书。在排中律假设下，证明可构造宇宙 L 满足 ZFC 与 GCH。",
-    "ja": "Cubical Agda で集合論を形式化する三言語の対話型教科書。排中律の仮定のもとで、構成可能宇宙 L が ZFC と GCH を満たすことを証明する。"
+    "en": "A trilingual textbook of machine-checked set theory in Cubical Agda. Proving ZFC and GCH in the constructible universe L without excluded middle, from two resizing principles.",
+    "zh": "以 Cubical Agda 形式化构建集合论的三语交互式教科书。不假设排中律，只用两条降级原理，证明可构造宇宙 L 满足 ZFC 与 GCH。",
+    "ja": "Cubical Agda で集合論を形式化する三言語の対話型教科書。排中律を仮定せず、二つのリサイズ原理だけから、構成可能宇宙 L が ZFC と GCH を満たすことを証明する。"
   },
   "taglines": {
     "en": "Laying the groundwork for the metaphysics of 𝑉",
@@ -68,7 +68,7 @@
     "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "agent": {
-    "guide": "# Bedrock Textbook\n\n> {blurb}\n\nBedrock is a machine-checked development, in Cubical Agda, of the set theory behind\ncontemporary questions about the universe of sets. Two results are proved and both are\nre-exported by the chapter `Origin`: `L⊨ZFC` and `L⊨GCH`, the constructible universe\nas a model of ZFC and as a model in which the generalized continuum hypothesis holds.\nBesides their universe parameter, each requires only excluded middle at `LEM (ℓ-suc ℓ)`.\nThe long-term aim is forcing, set-theoretic geology, the definability of ground models\nand the mantle.\n\nThe project is host-language maximalist: every set-theoretic notion is rebuilt in\ntype-theory-native idiom rather than transcribed from the textbook ZF axioms, and the\ndeeply embedded first-order `Formula` is used only where syntax is itself the object of\nstudy. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the\n`--safe` flag, so nothing here is postulated.\n\nThis site is the development published as a trilingual mathematics textbook. One chapter\nis one Agda module. The displayed Agda is the formal content; the prose around it is the\nexposition, written in English, Chinese and Japanese from a single master. The reading\norder is a dependency order: a chapter's prerequisites are the modules it imports.\n",
+    "guide": "# Bedrock\n\n> {blurb}\n\nBedrock is a machine-checked development, in Cubical Agda, of the set theory behind\ncontemporary questions about the universe of sets. Two results are proved and both are\nre-exported by the chapter `Origin`: `L⊨ZFC` and `L⊨GCH`, the constructible universe\nas a model of ZFC and as a model in which the generalized continuum hypothesis holds.\nBesides their universe parameter, each requires only two resizing principles, null\nresizing `NullResizing ℓ` and Ω♯-resizing `Ω♯Resizing ℓ`; the metatheory assumes no\nexcluded middle and no choice principle. The long-term aim is forcing, set-theoretic geology, the definability of ground models\nand the mantle.\n\nThe project is host-language maximalist: every set-theoretic notion is rebuilt in\ntype-theory-native idiom rather than transcribed from the textbook ZF axioms, and the\ndeeply embedded first-order `Formula` is used only where syntax is itself the object of\nstudy. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the\n`--safe` flag, so nothing here is postulated.\n\nThis site is the development published as a trilingual mathematics textbook. One chapter\nis one Agda module. The displayed Agda is the formal content; the prose around it is the\nexposition, written in English, Chinese and Japanese from a single master. The reading\norder is a dependency order: a chapter's prerequisites are the modules it imports.\n",
     "translations": {
       "en": {
         "docTitle": "Explain a passage of the Bedrock textbook",
@@ -76,7 +76,7 @@
         "hProject": "What Bedrock is",
         "fLibrary": "This page is an external library module, rendered inside Bedrock for reference. It is not a chapter of the book.",
         "project": [
-          "Bedrock is a machine-checked development of set theory in Cubical Agda. Two results are proved: the constructible universe L is a model of ZFC, and GCH holds in it. They are the definitions `L⊨ZFC` and `L⊨GCH` re-exported by the chapter Origin. Besides their universe parameter, each requires only excluded middle at `LEM (ℓ-suc ℓ)`. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the `--safe` flag, so nothing in the development is postulated. The long-term aim is forcing, set-theoretic geology, and the definability of ground models.",
+          "Bedrock is a machine-checked development of set theory in Cubical Agda. Two results are proved: the constructible universe L is a model of ZFC, and GCH holds in it. They are the definitions `L⊨ZFC` and `L⊨GCH` re-exported by the chapter Origin. Besides their universe parameter, each requires only two resizing principles, null resizing `NullResizing ℓ` and Ω♯-resizing `Ω♯Resizing ℓ`; the metatheory assumes no excluded middle and no choice principle. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the `--safe` flag, so nothing in the development is postulated. The long-term aim is forcing, set-theoretic geology, and the definability of ground models.",
           "The project is host-language maximalist: every set-theoretic notion is rebuilt in type-theory-native idiom rather than transcribed from the textbook ZF axioms, and the deeply embedded first-order `Formula` is used only where syntax is itself the object of study. This matters when you read a definition here, because it will often not look like the one in a set theory textbook.",
           "The site is that development published as a trilingual textbook, in English, Chinese and Japanese. One chapter is one Agda module. The displayed Agda is the formal content and the prose around it is the exposition; the reading order is a dependency order, so a chapter's prerequisites are the modules it imports."
         ],
@@ -92,7 +92,7 @@
         "hProject": "关于 Bedrock 这个项目",
         "fLibrary": "本页是外部库的一个模块，在 Bedrock 中渲染以供查阅，并不是本书的章节。",
         "project": [
-          "Bedrock 是用 Cubical Agda 完成的机器验证集合论。目前已经证明两项结果：可构造宇宙 L 是 ZFC 的模型，并且 GCH 在其中成立。它们是由原点一章重新导出的定义 `L⊨ZFC` 与 `L⊨GCH`；除宇宙参数外，二者都仅需 `LEM (ℓ-suc ℓ)` 这一层的排中律假设。全部文件都在 Agda 2.8.0 与 cubical 0.9 库下带 `--safe` 通过类型检查，因此开发中没有任何公设。长期目标是力迫法、集合论地质学，以及基模型的可定义性。",
+          "Bedrock 是用 Cubical Agda 完成的机器验证集合论。目前已经证明两项结果：可构造宇宙 L 是 ZFC 的模型，并且 GCH 在其中成立。它们是由原点一章重新导出的定义 `L⊨ZFC` 与 `L⊨GCH`；除宇宙参数外，二者都只需要两条降级原理：零化命题降级 `NullResizing ℓ` 与 Ω♯ 降级 `Ω♯Resizing ℓ`；元理论既不假设排中律，也不假设任何选择原理。全部文件都在 Agda 2.8.0 与 cubical 0.9 库下带 `--safe` 通过类型检查，因此开发中没有任何公设。长期目标是力迫法、集合论地质学，以及基模型的可定义性。",
           "本项目采取宿主语言最大化的路线：每个集合论概念都以类型论原生的方式重建，而不是照抄教科书的 ZF 公理；深嵌入的一阶 `Formula` 只在语法本身成为研究对象时才使用。读这里的定义时这一点很关键，因为它往往与集合论教科书里的写法并不相同。",
           "本站是该开发成果出版成的三语教科书，语言为英文、中文与日文。一章即一个 Agda 模块。展示的 Agda 是形式内容，围绕它的散文是讲解；阅读顺序就是依赖顺序，一章的先修就是它导入的模块。"
         ],
@@ -108,7 +108,7 @@
         "hProject": "Bedrock とは",
         "fLibrary": "このページは外部ライブラリのモジュールで、参照用に Bedrock 内へ描画したものです。本書の章ではありません。",
         "project": [
-          "Bedrock は Cubical Agda による機械検証された集合論です。二つの結果が証明されています。構成可能宇宙 L が ZFC のモデルであること、そしてその中で GCH が成り立つことです。それらは原点の章から再エクスポートされる定義 `L⊨ZFC` と `L⊨GCH` で、宇宙パラメータのほかに必要なのは `LEM (ℓ-suc ℓ)` の排中律のみです。すべてのファイルは Agda 2.8.0 と cubical 0.9 ライブラリのもとで `--safe` 付きに型検査を通るので、この開発には postulate がありません。長期的な目標は強制法、集合論的地質学、そして基礎モデルの定義可能性です。",
+          "Bedrock は Cubical Agda による機械検証された集合論です。二つの結果が証明されています。構成可能宇宙 L が ZFC のモデルであること、そしてその中で GCH が成り立つことです。それらは原点の章から再エクスポートされる定義 `L⊨ZFC` と `L⊨GCH` で、宇宙パラメータのほかに必要なのは、零化命題リサイズ `NullResizing ℓ` と Ω♯ リサイズ `Ω♯Resizing ℓ` という二つのリサイズ原理だけで、メタ理論は排中律も選択原理も仮定しません。すべてのファイルは Agda 2.8.0 と cubical 0.9 ライブラリのもとで `--safe` 付きに型検査を通るので、この開発には postulate がありません。長期的な目標は強制法、集合論的地質学、そして基礎モデルの定義可能性です。",
           "この企画はホスト言語最大主義を採ります。集合論の概念はすべて型理論に固有の語法で作り直され、教科書の ZF 公理を書き写したものではありません。深く埋め込まれた一階の `Formula` は、構文そのものが研究対象になる場面でのみ使われます。ここでの定義を読むときこの点が重要です。集合論の教科書に載っている形とは違って見えることが多いからです。",
           "本サイトはその開発成果を英語、中国語、日本語の三言語の教科書として公開したものです。一つの章が一つの Agda モジュールです。表示された Agda が形式的な内容で、その周りの文章が解説です。読書順は依存順であり、章の前提はその章が import するモジュールです。"
         ],
@@ -127,7 +127,7 @@
     "level_name_convention": true,
     "natural_literal_default": true
   },
-  "notation": {"code": {"vectors": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"]}},
+  "vector_notation": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"],
   "inline_math_approvals": "site/inline-latex-approvals.json",
   "inline_agda_scope": {"mode": "report", "placeholders": "ignore"},
   "visible_import_chapters": [
