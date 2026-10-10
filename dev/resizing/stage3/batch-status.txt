@@ -31,8 +31,8 @@ B30 done
 B31 done
 B32 done
 B33 done
-B34 running
+B34 done
 B35 running
 B36 running
 B37 running
-B38 pending
+B38 running
