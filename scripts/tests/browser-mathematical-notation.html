@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   check('single-line and formal syntax share the same definition and hover',!!sigmaDisplay&&!!sigmaFormal&&
     sigmaDisplay.getAttribute('href')===sigmaFormal.getAttribute('href')&&sigmaDisplay.dataset.type===sigmaFormal.dataset.type);
   check('record in structure prose uses keyword hover help',
-    structureDoc.querySelectorAll('p code.Agda [data-hover-help="record"]').length===3);
+    structureDoc.querySelectorAll('p code.Agda [data-hover-help="record"]').length===2);
   const external=document.createElement('a');external.className='type-definition-link';
   external.href='/zh/Cubical.Core.Primitives.html#6245';external.dataset.name='Σ-syntax';fixture.appendChild(external);
   external.click();

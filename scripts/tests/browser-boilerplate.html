@@ -50,7 +50,7 @@ try {
   const source=await fetch('/zh/Base.ResizedLEM.html').then(r=>r.text());
   const doc=new DOMParser().parseFromString(source,'text/html');
   const sheafDoc=new DOMParser().parseFromString(await fetch('/zh/Base.DoubleNegationSheaf.html').then(r=>r.text()),'text/html');
-  for(const module of ['Base.Resizing','Base.Classical']) {
+  for(const module of ['Base.Resizing','V.Model']) {
     const page=new DOMParser().parseFromString(await fetch('/zh/'+module+'.html').then(r=>r.text()),'text/html');
     const declarations=[...page.querySelectorAll('.submodule-fold-heading pre.Agda')];
     check(declarations.some(pre=>/^private module\b/.test(pre.textContent.trim())) && declarations.every(pre=>/^(private\s+)?module\b/.test(pre.textContent.trim()) && !/private\s*\n/.test(pre.textContent)),module+' uses inline private module fold headers');
@@ -216,10 +216,10 @@ try {
   // Definitions imported for a parameterized module are prerequisites too.
   const stage=await fetch('/zh/L.Stage.html').then(r=>r.text());
   const stageDoc=new DOMParser().parseFromString(stage,'text/html');
-  check(stageDoc.getElementById('boilerplate-import-L.Stage-Base.Prelude') && stageDoc.getElementById('boilerplate-import-L.Stage-Base.Classical'),'pre-module imports have hover payloads');
+  check(stageDoc.getElementById('boilerplate-import-L.Stage-Base.Prelude') && stageDoc.getElementById('boilerplate-import-L.Stage-Base.Resizing'),'pre-module imports have hover payloads');
   const stageHeader=stageDoc.getElementById('boilerplate-header-L.Stage').content.textContent;
   check(stageHeader.includes('OPTIONS') && !stageHeader.includes('module'),'parameterized title contains only OPTIONS');
-  check([...stageDoc.querySelectorAll('pre.Agda')].some(pre=>pre.textContent.includes('module L.Stage {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where')),'parameterized declaration remains visible body code');
+  check([...stageDoc.querySelectorAll('pre.Agda')].some(pre=>pre.textContent.includes('module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where')),'parameterized declaration remains visible body code');
   const current=sheafDoc.querySelector('a[id][class="Function"][href$="#'+
     ([...sheafDoc.querySelectorAll('a[id][class="Function"]')].find(a=>a.textContent==='𝔅')?.id)+'"]')
     || [...sheafDoc.querySelectorAll('a[id]')].find(a=>a.textContent==='𝔅');
@@ -236,7 +236,7 @@ try {
   check(frameDoc.documentElement.classList.contains('theme-light'),'explicit light parent overrides dark system preference in frame');
   const modalTitle=document.querySelector('.definition-modal-title');
   check(modalTitle.tagName==='DIV' && !modalTitle.querySelector('a') && !modalTitle.hasAttribute('href'),'modal title has no navigation link');
-  check(modalTitle.textContent==='内部经典逻辑 𝔅','localized chapter plus code name',modalTitle.textContent);
+  check(modalTitle.textContent==='双重否定层 𝔅','localized chapter plus code name',modalTitle.textContent);
   check(modalTitle.querySelector('code.Agda').textContent==='𝔅','definition name retains code styling');
   const jump=document.querySelector('.definition-modal-jump');
   check(jump.nextElementSibling?.classList.contains('definition-modal-close') && jump.getAttribute('aria-label')==='跳转进入','enter-page action sits immediately left of Close');
@@ -266,16 +266,16 @@ try {
     nextDefinition.click();
   });
   await until(()=>document.querySelector('.definition-modal-frame.is-ready'));
-  check(document.querySelector('.definition-modal-title').textContent==='内部经典逻辑 isSheaf𝔅','modal navigation reveals the new target');
+  check(document.querySelector('.definition-modal-title').textContent==='双重否定层 isSheaf𝔅','modal navigation reveals the new target');
   check(new URL(jump.href).hash==='#'+nextDefinition.id,'enter-page action follows modal forward navigation');
   const historyButtons=document.querySelectorAll('.definition-modal-history-button');
   historyButtons[0].click();checkLoading('light');
   await until(()=>document.querySelector('.definition-modal-frame.is-ready'));
-  check(document.querySelector('.definition-modal-title').textContent==='内部经典逻辑 𝔅','back navigation reloads and reveals the prior target');
+  check(document.querySelector('.definition-modal-title').textContent==='双重否定层 𝔅','back navigation reloads and reveals the prior target');
   check(new URL(jump.href).hash==='#'+current.id,'enter-page action follows modal Back to the original anchor');
   historyButtons[1].click();checkLoading('light');
   await until(()=>document.querySelector('.definition-modal-frame.is-ready'));
-  check(document.querySelector('.definition-modal-title').textContent==='内部经典逻辑 isSheaf𝔅','forward navigation reloads and reveals the next target');
+  check(document.querySelector('.definition-modal-title').textContent==='双重否定层 isSheaf𝔅','forward navigation reloads and reveals the next target');
   const jumpSink=document.createElement('iframe');jumpSink.name='modal-jump-sink';jumpSink.hidden=true;document.body.append(jumpSink);
   jump.target=jumpSink.name;
   document.querySelector('.definition-modal-frame').contentDocument.getElementById('main-content').scrollTop=0;

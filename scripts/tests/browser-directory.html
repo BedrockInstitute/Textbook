@@ -51,7 +51,7 @@
   doc.querySelector('article').click();
   check('outside tap closes status help',!reviewButton.classList.contains('is-tip-open'));
   check('graph title matches tab',doc.querySelector('#tab-dependency-map').textContent===root.querySelector('h2').textContent);
-  check('namespace default with every chapter',button('[data-depmap-layout]').value==='namespace'&&canvas.querySelectorAll('.depmap-node').length===122);
+  check('namespace default with every chapter',button('[data-depmap-layout]').value==='namespace'&&canvas.querySelectorAll('.depmap-node').length===123);
   check('secondary controls folded',!root.querySelector('.depmap-options').open);
   button('[data-depmap-zoom]').click(); let before=view();
   button('[data-depmap-in]').click(); check('zoom button changes camera',view()[2]<before[2]);
@@ -68,7 +68,7 @@
   function gesture(type,scale){const e=new win.Event(type,{bubbles:true,cancelable:true});Object.defineProperties(e,{scale:{value:scale},clientX:{value:rect.x+160},clientY:{value:rect.y+160}});canvas.dispatchEvent(e);}
   before=view();gesture('gesturestart',1);gesture('gesturechange',1.4);gesture('gestureend',1.4);check('Safari gesture path zooms',view()[2]<before[2]);
   canvas.dispatchEvent(new win.KeyboardEvent('keydown',{key:'0',bubbles:true}));before=view();canvas.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));check('keyboard alternative pans',view()[0]>before[0]);
-  for(const layout of ['compact','teaching','namespace']){button('[data-depmap-layout]').value=layout;button('[data-depmap-layout]').dispatchEvent(new win.Event('change'));check(layout+' retains all nodes',canvas.querySelectorAll('.depmap-node').length===122);}
+  for(const layout of ['compact','teaching','namespace']){button('[data-depmap-layout]').value=layout;button('[data-depmap-layout]').dispatchEvent(new win.Event('change'));check(layout+' retains all nodes',canvas.querySelectorAll('.depmap-node').length===123);}
   const radio=root.querySelector('input[value=all]');radio.checked=true;radio.dispatchEvent(new win.Event('change'));const all=canvas.querySelectorAll('.depmap-edge').length;
   const landmark=button('[data-depmap-landmark]');check('all edges reveals Origin switch',!landmark.closest('label').hidden);landmark.checked=false;landmark.dispatchEvent(new win.Event('change'));check('Origin reference filtering works',canvas.querySelectorAll('.depmap-edge').length<all);
   const find=button('[data-depmap-search]');find.value='基础词汇';find.dispatchEvent(new win.Event('input'));check('localized graph search selects chapter',canvas.querySelector('[data-id="Base.Prelude"]').getAttribute('aria-pressed')==='true');
@@ -87,7 +87,7 @@
   }
   doc.querySelector('#tab-milestones').click();
   check('Origin has Preface then Milestones', [...doc.querySelectorAll('#milestones h3')].map(e=>e.textContent).join('|')==='前言|里程碑');
-  for(const id of ['sheaf-omega-resizing','null-resizing','omega-not-not-resizing'])check(id+' is a term link in Origin prose',!!doc.querySelector('#milestones .term-ref[data-term="'+id+'"]'));
+  for(const id of ['proposition-universe-resizing','null-resizing','omega-not-not-resizing'])check(id+' is a term link in Origin prose',!!doc.querySelector('#milestones .term-ref[data-term="'+id+'"]'));
   for(const [model,chapter] of [['isZFModel','V.Model'],['isZFCModel','L.Model']]){
     const payload=await (await fetch('/zh/types/'+chapter+'.json')).json();check(model+' has recursive hover target',Object.values(payload).some(x=>typeof x==='string'&&new RegExp('data-type="FOL.ZFModel#[0-9]+"[^>]*[^<]*>'+model+'</a>').test(x)));
   }
