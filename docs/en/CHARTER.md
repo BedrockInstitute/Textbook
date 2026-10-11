@@ -9,7 +9,7 @@ links here for the complete treatment, preserved below in three parts.
 ## Approach
 
 The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
-choice principle; its only principles beyond Cubical Agda are two resizing atoms.
+choice principle; its only principles beyond Cubical Agda are resizing atoms.
 Null resizing gives every null proposition one level up a copy at the level
 below, and Ω♯-resizing says that the small truth values, the stable propositions
 of a level, form a small type. Together they amount to Ω♯⁺-resizing, the
@@ -19,7 +19,7 @@ theorem of the logic of ¬¬-sheaves, whose truth values are the null propositio
 At a single level it needs no assumption; one level up, where the truth values of
 set theory live, it is equivalent to null resizing. Case distinction produces data
 in every sheaf. No result needs more: ZF for the cumulative hierarchy, and ZFC and
-GCH for `L`, are proved from the two atoms alone. Each module takes only the atoms
+GCH for `L`, are proved from these atoms alone. Each module takes only the atoms
 it consumes, and each model theorem keeps a per-axiom assumption ledger that
 records which atom every axiom consumes; many consume neither. The
 constructive/classical boundary is enforced by types, since classical reasoning

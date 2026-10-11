@@ -27,7 +27,7 @@ The first, self-contained target was a full mechanization of
 > double-negation sheaf. This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
-[src/Origin.lagda.md](src/Origin.lagda.md), each on two resizing atoms and
+[src/Origin.lagda.md](src/Origin.lagda.md), each on resizing principles and
 nothing else: the metatheory assumes no excluded middle and no choice principle.
 Null resizing `NullResizing ℓ` gives every null proposition one level up a copy
 at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the small truth values
