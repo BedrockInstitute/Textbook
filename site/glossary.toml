@@ -206,9 +206,9 @@ introduced_in = "V.Hierarchy"
 matching = "auto"
 show_original = ["zh"]
 forms_en = ["cumulative hierarchies"]
-recap_en = "In set theory, the universe of well-founded sets. Following the [HoTT Book](https://homotopytypetheory.org/book/), the book constructs it as a higher inductive type of sets, with one more construction: sets given under an irrefutable hypothesis glue into a single set. We call this type `V♯`{.Agda}."
-recap_zh = "集合论中的良基集合宇宙。本书沿用 [HoTT Book](https://homotopytypetheory.org/book/) 的做法，把它构造为集合的高阶归纳类型，并增加一种构造：在一个不可反驳的假设下给出的集合，可以粘合成一个集合。我们称这样的类型为 `V♯`{.Agda}。"
-recap_ja = "集合論における整礎的な集合の宇宙。本書は [HoTT Book](https://homotopytypetheory.org/book/) にならい、それを集合の高階帰納型として構成し、さらに構成を一つ加える。反論不能な仮定のもとで与えられた集合は、一つの集合に貼り合わされる。この型を `V♯`{.Agda} と呼ぶ。"
+recap_en = "In set theory, the universe of well-founded sets. Following the [HoTT Book](https://homotopytypetheory.org/book/), the book constructs it as a higher inductive type of sets, closed under gluing along irrefutable propositions. We call this type `V♯`{.Agda}."
+recap_zh = "集合论中的良基集合宇宙。本书沿用 [HoTT Book](https://homotopytypetheory.org/book/) 的做法，把它构造为集合的高阶归纳类型，并让它在沿不可反驳命题的粘合下封闭。我们称这样的类型为 `V♯`{.Agda}。"
+recap_ja = "集合論における整礎的な集合の宇宙。本書は [HoTT Book](https://homotopytypetheory.org/book/) にならい、それを集合の高階帰納型として構成し、反論不能な命題に沿った貼り合わせで閉じさせる。この型を `V♯`{.Agda} と呼ぶ。"
 presence = true
 notes = "V; the zh rendering is already in use in site/reading-catalog.json"
 
