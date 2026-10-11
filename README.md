@@ -44,11 +44,9 @@ language, the cumulative hierarchy, `L`, and the dual-semantics machinery. And i
 commits from line one to the host-language-maximalist approach described below.
 Getting it right calibrated the infrastructure everything else will stand on.
 
-As of 2026-10-11: **26,933 nonblank Agda code lines · 143.81 s fresh project typecheck (Cubical cache retained) · 1.52 GiB peak RSS.**
+As of 2026-10-11: **26,975 nonblank Agda code lines · 123.35 s fresh project typecheck (Cubical cache retained) · 1.68 GiB peak RSS.**
 
-The line count is 105 above the 26,828 recorded on 2026-10-08. The difference is new mathematics, not repetition: the split of the assumption into its two resizing atoms, excluded middle one level up, and a named assumption for each axiom of the models. Removing duplicated code and sharing one satisfaction relation for `L` took about 400 lines out over the same period, and the typecheck became 25 % faster.
-
-As of 2026-10-11, the source dependency graph has 123 chapters, 1,691 unique direct imports, 231 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
+As of 2026-10-11, the source dependency graph has 123 chapters, 1,693 unique direct imports, 231 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
 
 These are dated measurements, not a benchmark or verification result for the
 current checkout. Use `make typecheck-cold` and the source metrics command in the
