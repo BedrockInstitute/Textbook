@@ -172,7 +172,7 @@ module FromTheory
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
   private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models sheafS nr using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Sets.hasPair Sets.hasSeparation
-    Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection public
+    Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS public
 
 module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
 

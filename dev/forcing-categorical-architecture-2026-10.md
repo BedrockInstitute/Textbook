@@ -247,3 +247,16 @@ Boolean form of the forcing theorem.
 - DROP-AFTER-REMAP (22): RegularOpenMapSyntax, RegularOpenNames, RegularOpenRefinement, RegularOpenAtomicMatches, RegularOpenGenericBackward, RegularOpenGenericForward, RegularOpenRoundtripEntries, RegularOpenEquality, RegularOpenGenericCorrespondence, RegularOpenNameRoundtrip, RegularOpenMembership, RegularOpenPredicateTransport, RegularOpenFilterComparison, RegularOpenFormulas, RegularOpenTruth, RegularOpenQuotientNames, RegularOpenQuotient, CohenQuotient, K11.CountableRegularOpen, TrivialForcingExamples, FormulaLawAlignment, FormulaCompilerAlignment.
 
 Prefix `Forcing.` omitted.
+
+## Gate L3 result (2026-10-11)
+
+The layer-3 probe passed all six criteria (scratch probe, `--safe`): `Point` 11 lines, `Validity`
+20 lines, `ExtensionModel` with extensionality and pairing 56 lines (0.23 s), the P = 1 instance
+60 lines (0.16 s); adding union cost 6 lines and 0.05 s. `nr` enters `ExtensionModel` only through
+`Truth.AtGeneric`. Findings for the full version: `Point` is `(U, Generic)` in layer 3 because
+`Truth.AtGeneric` is keyed on `Generic` (a `Truth.AtPoint` variant belongs to layer 4); write
+every class and level implicit explicitly and use one spelling of the empty constant map (three
+walls above 40 s otherwise, handbook I-7, A-3, C-1); define `models : ModelsZF` once and open
+`OrdinaryOperations.FromTheory` instead of restating readings (estimate 100 to 140 lines, 0.6 to
+1.0 s for 15 axioms, replacing 826 lines and 10.8 s). `GenericExtensionality` stays: its
+`value-entry-reading` has consumers outside `Extension*`.

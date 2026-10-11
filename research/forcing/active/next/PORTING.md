@@ -233,6 +233,58 @@ file records the interface decisions that later waves must follow.
     - Codemod pitfall: `readfix.py` also rewrites `-reading … = refl` on paths in `S`
       (`CheckBounded.weaken-reading`); those stay `refl`.
 
+37. `Forcing.ExtensionModel 𝒮` replaces `ExtensionTheory` and the other `Extension*` (layer 3).
+    `WithOperations reflect realize ground-extensional pairing separate unite power induction collect
+    infinity sheafS` (no well-order; `sheafS` last, decision 21) `.AtGeneric nr B R z order U generic`
+    exports the `Truth` quotient names (`ValidName`, `Carrier`, `value`, `membership`, `structure`,
+    `value-equality`, `value-membership`, `representative`, `point`, `extensional` (explicit
+    arguments), `value-entry-reading`, `names`, `values`, `EnvVal`, `env-cons`, `env-values`,
+    `lift-environment`, `names-vec`, `lift-formula`, `literal-truth`, `module WithConstants`), and
+    `module Theory`, `sheafQ`, `GT-⊤`, `modelsZF`, `hasEmpty`, `hasPair`, `hasUnion`, `hasPower`,
+    `hasSeparation`, `hasReplacement`, `hasCollection`, `hasInfinity`, `hasFoundation` (the
+    `OrdinaryOperations.FromTheory` forms) and `FoundationWitness` (= `Foundation.Minimum` of the
+    extension). Choice is a nested module: `.WithChoice well-order` gives `modelsZFC`, `hasChoice`,
+    `hasUniqueChoice`, `ordinaryZFC`. A consumer of legacy `ExtensionTheory.WithOperations … wo` drops
+    `wo` from the application, appends `sheafS`, and reads choice from `Extension.WithChoice wo`; a
+    consumer of `ExtensionInfinity` (ZF only) needs no choice at all. `AtPoint nr B R z order π` is
+    `AtGeneric … (Point.U π) (Point.generic π)`; `Point` has the constructor `mkPoint`. Measured: the
+    choice part as a second module layer over the ZF layer cost 1.85 s against 0.82 s for one layer
+    with the nested `WithChoice` (cold module time; `DeadCode` and copies, no definition above 35 ms).
+    Removed hand-built names with no successor here: `emptyName`, `pairName`, `orderedName`,
+    `ordered-name-value`, `source-value`, `CheckedValue`/`checked-membership` (moved to
+    `GroundEmbedding.AtGeneric`, the only consumer). `FOL.ZFModel.isZFModel` is not emitted: it needs
+    numerals with `NumeralSuc`, ω as their set and `WellFounded♯` foundation, a bridge module of its
+    own (no consumer yet).
+
+38. Membership and equality of the generic extension are negative (`Gt`, decision 31). A consumer
+    that read them positively uses `GroundEmbedding.AtGeneric`'s `member-at s t p hp forced`
+    (`gt-in`), `member-witness s t T member k` and `equal-witness s t T equal k` (into a null `T`,
+    by `stable♯ nr` and `gt-out`); `GroundEmbedding.injective` is proved this way.
+    `GroundEmbedding.WithOperations` appends `sheafS` (after `infinity`); its `Extension` is
+    `ExtensionModel.WithOperations…AtGeneric` (ZF layer) and it owns `CheckedValue`,
+    `checked-membership`. `CheckForcing.FromTheory` now passes `sheafS` to `WithOperations` (its
+    exports took `sheafS` as an extra argument before).
+39. One instantiation chain for the extension (C-31). Every consumer reaches the quotient through
+    `GroundEmbedding.FromZFC`/`FromTheory` at the same `model` (directly or through
+    `GenericFunction`, `PossibleValueTruth`, `NameValueGraphs`, `CohenFamily`); then two structures
+    reached by different modules are equal by `refl` at no cost, membership agreements are `λ _ _ →
+    refl`, and `QuotientPresentation` is not needed (`CohenFamily`, `CohenNotCH`,
+    `CohenGroundBoundary` dropped it; `CohenFamily`'s `Extension` is `GenericFunction`'s, its choice
+    part `module Choice = Extension.WithChoice hasWellOrder`; `NameValueGraphs` likewise exports
+    `Choice`). Measured: with `NameValueGraphs` on `GroundEmbedding.WithOperations` over its own
+    `OrdinaryOperations.FromZFC` copies, `structureᶜ ≡ structureⁿ` by `refl` did not finish in 100 s;
+    through `GroundEmbedding.FromZFC` it costs below 10 ms (`CohenOrdinals` 0.38 s).
+40. I-7 at the quotient: write the endpoints of `subst ⟨_⟩♯ p x` (or route it through a helper
+    with a named statement) when they are statements over the extension, and split `Ω♯⁺≡ (recΩ …)
+    (λ …)` into typed helpers. Measured (definition profiles): `NameValueGraphs` `include` past
+    300 s to 66 ms, `output-pair` 2,972 to below 10 ms; `CohenFamily` `law`/`injective` past 100 s to
+    0.7 s (`entry-law` with `RowFiber`); `GroundEmbedding` `checked-value-reading` 13,841 ms to below
+    10 ms. A statement passed between modules keeps the producer's named type: `CohenNotCH` exports
+    `NotContinuum` (from `Continuum.FromZFC.not-continuum`) and defines `OnSecondHartogs`'s
+    `NotContinuumSentence` as `OnCardinal`'s; `CohenGenericConsequences` reuses them and spells its
+    own sentences and readings with one explicit empty map `⊥₀-rec {A = ZFStructure.S
+    Extension.structure}` and `sheafTruth (ZFStructure.S Extension.structure)`: 17.9 s to 0.81 s.
+
 ## Wave status
 
 - Wave 0: `SheafQuotient`, `Surjective`, `Extraction`, `ClassicalSheaf`.
@@ -405,3 +457,118 @@ file records the interface decisions that later waves must follow.
   `CheckFormulas` 0.36 to 0.45; `CompletionCertificate` 2.77 to 2.99 (1.08). Gate files in the
   session scratch `sheafify/wave2/` (`W2-gate.txt`, `mods.txt`, tools `ck.sh`, `w2fix.py`,
   `impelim.py`, `gate.sh`).
+
+## Wave 3a log
+
+- EXTENSIONMODEL READY (2026-10-11): `Forcing.ExtensionModel` (all 15 axioms through GT-⊤ and
+  `OrdinaryOperations.FromTheory`, API in decision 37), with `Forcing.Point`, `Forcing.Validity`,
+  `Forcing.OneCondition` (P = 1 instance) and the validity modules it needs: `UnionForcing`,
+  `MinSelection`, `NameChoices`, `ChoiceForcing`, `ChoiceSchema`. All `--safe`, checked. Gate
+  (measure.py, two cold runs, minimum, same-session legacy control): `ExtensionModel` 0.95 s (138
+  lines) + `Point` 0.00 (12) + `Validity` 0.03 (20) = 0.98 s and 170 lines against the eight
+  `Extension*` modules 11.72 s and 826 lines (0.08×, 0.21×). Ported: `UnionForcing` 0.67 to 0.68,
+  `MinSelection` 0.21 to 0.27, `NameChoices` 0.40 to 0.45, `ChoiceForcing` 0.82 to 0.79,
+  `ChoiceSchema` 0.83 to 0.85 (all within bound). `nr` enters `ExtensionModel` only as the argument
+  of `Truth.AtGeneric` and of the per-axiom validity lemmas that take it; `ChoiceSchema`'s
+  `disjoint-out`/`use` no longer take `nr` (decision 36).
+- Ported the non-geology, non-L modules of PORT-after-L3 against `ExtensionModel` (22 modules
+  with the five above; all `--safe`, checked; no postulates, holes or pragmas): `GroundEmbedding`,
+  `GenericFunction`, `GenericName`, `PossibleValueTruth`, `CheckRelationName`,
+  `CheckRelationForcing`, `NameValueGraphs`, `ExistentialExamples`, `InternalGenericRealization`,
+  `NoNewOrdinals`, `CCCSetCover`, `CCCCardinals`, `CohenFamily`, `CohenNotCH`,
+  `CohenGenericConsequences`, `CohenOrdinals`, `CohenGroundBoundary`. Decisions 38 to 40. Lines:
+  2,870 nonblank legacy, 3,037 ported (`NameValueGraphs` +65: the pair-name readings that lived in
+  `ExtensionOperations`; `GroundEmbedding` +49: `CheckedValue` and the `Gt` helpers).
+  Other changes: `InternalGenericRealization`'s fiber is `extract sheafS` (null by `sepSheaf
+  sheafQ`); `NameValueGraphs` uses a null ground path `_≡ᴳ_` (`null≡`), `GraphReading` at
+  `ℓ-suc (ℓ-suc ℓ)` and `exists` in `∥ … ∥♯[ ℓ ]`; `CohenFamily.row-injective` by `byCases♯ nr`.
+- Gate (`measure.py`, two cold runs each, minimum, same-session legacy control; one other Agda
+  process running in most runs; bound 1.1× or legacy + 0.3 s under 2 s; files `g1-gate.txt`,
+  `g1-next.json`, `g1-legacy.json` in the session scratch `sheafify/wave3a/`): no module above its
+  bound. `ExtensionModel` 0.95 + `Point` 0.00 + `Validity` 0.02 = 0.98 s, 170 lines, against the eight
+  `Extension*` 11.62 s, 826 lines (0.08×, 0.21×). Ported modules (legacy → ported, s):
+  `GroundEmbedding` 10.64 → 2.46, `NameValueGraphs` 6.07 → 1.61, `CohenFamily` 4.88 → 4.52,
+  `InternalGenericRealization` 3.85 → 1.46, `GenericFunction` 2.53 → 1.52, `NoNewOrdinals` 2.34 →
+  1.53, `CohenNotCH` 2.23 → 2.18; the rest below 1 s, highest ratios within the allowance:
+  `CohenGenericConsequences` 0.65 → 0.87, `CheckRelationName` 0.20 → 0.27, `CCCCardinals` 0.49 →
+  0.63, `MinSelection` 0.21 → 0.26. Sum of the gated set 51.93 s legacy, 24.28 s ported (with
+  `OneCondition` 0.17 s, new).
+- Atoms: `nr` only where `lem` was and is consumed (`Truth.AtGeneric`, the per-axiom lemmas,
+  `stable♯` in the `Gt` helpers, `byCases♯` in `CohenFamily`, `existential-density`); none new.
+- Stopped here: the PORT-after-L3 list of this wave is complete. Not done: `CohenFamily` spends
+  about 0.5 s each in `row-member`'s `law`, `forward`, `backward` (spelling of `Fibers`' semantics
+  `At (ZFStructure.S structure)` against `At Carrier`, untested); `FOL.ZFModel.isZFModel` is not
+  emitted (decision 37). Tools in `sheafify/wave3a/`: `ck.sh`, `try.sh` (check with definition
+  profile, no interface deletion), `gate.sh`/`gate.py`/`mkentry.py`, `pathfix.py`, `extfix.py`.
+
+## Wave 3b log
+
+- Legacy profiles of the three copy walls (same-session control in the session scratch
+  `sheafify/wave3b/legacy-tree`, `--profile=definitions` and `--profile=internal`, ms):
+  - `K10.LOrdinaryZFC` (78 lines, 5,549 module ms): no definition above noise; internal profile
+    `Deserialization` 3,389, `Serialization` 2,900, `InterfaceInstantiateFull` 1,538, `DeadCode`
+    785, `Typing` 387. Mechanism A-5/M-6: 27 public module applications of the ordinary library at
+    `𝒮ʟ` plus imports of `GroundEmbedding`, `GenericFunction`, `CohenFamily`. Consumers
+    (`K11.LGroundTheory`, `K14.LCohenGround`, `K15.LContinuum`) use only `modelsZF`, `modelsZFC`,
+    `ordinaryZFC`. Cure (M-14) applied: the 27 applications and their imports are deleted; ported
+    module 5.26 s to 0.011 s (below). It no longer depends on the layer-3 modules.
+  - `Geology.GroundDefinability` (49 lines, 11,986 ms): `ground-definable` 7,690, its `reading`
+    3,947, `Miscellaneous` 3,105. Two mechanisms. (a) C-31: `ground-definable` substs the
+    statement of `Definability`'s chain (`VCand.GroundPredicate`, a module copy over
+    `Reflection.Truth.structure`) into a statement over GroundDefinability's own `GroundReflect`
+    application; every leaf of the unfolded predicate compares two spellings of the extension
+    structure. Taking the structure from `Definability`'s chain alone changed nothing (7,401 ms):
+    the copy name in the module argument against the inlined body form is the wall. (b)
+    `groundFormula 𝒮` against `groundFormula V` (`CandidateSyntax` takes the structure as a module
+    parameter, so the two built trees are compared node by node): `reading` by `ground-reading`
+    3,642 ms against 1,514 ms by direct evaluation. Cure, measured on the legacy copy: state the
+    headline in `Definability.AtGeneric` as the producer's named statement (C-31): a module
+    application `VSem = FOL.Semantics.At Reflection.Truth.structure ⊥₀ emptyV` beside `VCand` (same
+    copy-form argument), `_⊨ⱽ_` re-exported from it, `Ground`, `formula-reading` at
+    `CandidateSyntax.groundFormula 𝒮` (no second tree), `ground-definable-formula` (below 0.12 s);
+    `GroundDefinability` only re-exports. Result: `GroundDefinability` 11,986 to 89 ms,
+    `Definability` 1,947 to 3,261 ms (the new `formula-reading` 1,434 ms by legacy `refl`; in
+    `next/` it is decision 14, `ground-reading` there costs 320 ms); pair 13.93 to 3.35 s.
+  - `K11.LCohen` (166 lines, 27,272 ms, 7.3 GB peak): `Miscellaneous` 25,316, definitions
+    `cohen-real-family-injection` 7,294, `cohen-real-family-power` 740, the two
+    `embedded-*-hartogs-canonical` 627 and 615, `embedded-first-hartogs` 356. Prefix cuts (module
+    ms, peak): through `module Cohen` 1,270 / 1.0 GB; adding `module Generic =
+    K11.LGeneric.OnPositiveOrder …` 8,713 / 3.8 GB; all applications 11,128 / 4.4 GB; all but the
+    final transfers 12,279 / 4.8 GB. Wall 1 (A-5, M-6, C-31 last bullets): `LGeneric` re-exports
+    `ExtensionTheory.AtGeneric` unrestricted (`module Extension where open … public`), so every
+    application of `OnPositiveOrder` copies the whole extension theory; 23 of its 39 ordinary-library
+    applications have no consumer. Restricting `Extension` with `using` (the 25 names its users read):
+    `LGeneric` 3,067 to 1,801 ms, `LCohen` 27,272 to 18,756 ms and 7.3 to 3.4 GB; deleting the 23
+    dead applications: `LGeneric` 1,400 ms, `LCohen` unchanged. Wall 2 (C-31, two chains): the
+    final transfers compare the `CohenFamily` chain's statements (`FamilyInjection`, a
+    `FunctionSyntax` copy over its own `Extension.structure`) with `OrdinarySemanticInvariants` over
+    `LCohen`'s spelling `Family.Extension.structure`. Neither the named `injection`/`TargetInjection`
+    (13,111 ms) nor a body application of the lemma (12,591 ms) helped: the two chains themselves are
+    the wall (legacy `LCohen` bridges four: `LGeneric`, `CohenFamily`, `CohenFamily`'s
+    `GenericFunction`, `CohenNotCH`'s `CCCCardinals`).
+- Cure plan for the port (applies decisions 23, 24, 29 and C-31):
+  - `K11.LGeneric`: `module Extension = ExtensionModel….AtGeneric nr … using ( … )` with only the
+    names its users read (decision 29), choice from `Extension.WithChoice`; delete the 23 unconsumed
+    applications (M-14).
+  - `K11.LCohen`: one chain. Take the extension, `Family` and the conclusion from the
+    `CohenNotCH` chain (`Conclusion.Family`, `Conclusion.Extension`, which re-export `CohenFamily`'s),
+    and drop `Theory.CohenFamily`, `QuotientPresentation`, `Agreement`, `Invariants`, `Transfer`
+    wherever the layer-3 port makes the presentations coincide (all chains now end in
+    `ExtensionModel.AtGeneric` at the same arguments); bridge to `LGeneric`'s `model` only where an
+    acceptance witness needs it (`model-ordinary-zfc`, `model-not-continuum`), and through one
+    generic invariance lemma per predicate (C-31). Readings `Ω♯⁺≡ (λ h → h) (λ h → h)` (decisions 14,
+    24); named goals for `recΩ` (decision 23); `using` on every application (decision 29).
+  - `Geology.Definability`/`GroundDefinability`: the producer's named statement as measured above.
+  - Not yet decided: deleting `LCohen`'s exports without consumer or acceptance witness
+    (`generic-coordinate(-unique)`, `generic-rows-split`, `ground-common-extension`,
+    `ground-*-bound`, `ground-cohen-ccc`, `ground-embed-*`, `generic-function`,
+    `cohen-real-family-*`, `embedded-*`) is an M-14 option that needs the owner; the port keeps them.
+- Ported now (all imports already in `next/`): `K10.LOrdinaryZFC nr Ω♯r` (11 nonblank lines; legacy 78)
+  and `K15.LContinuum nr Ω♯r` (44; legacy 42; `isSheafL` passed to the alignment modules, decision
+  15). Gate (`measure.py`, two cold runs, minimum, same-session legacy control, bound 1.1× or legacy
+  + 0.3 s under 2 s): `K10.LOrdinaryZFC` 5.26 to 0.01 s, `K15.LContinuum` 0.31 to 0.48 s (within
+  the allowance). Atoms: both take `nr` (`StrongTheory.FromModel`, `L⊨ZFC`, alignment) and `Ω♯r`
+  (`𝒮ʟ`). Gate files in the session scratch `sheafify/wave3b/` (`G1-gate.txt`, tools `gate.sh`,
+  `lprof.sh`, `bisect.sh`, `pchk.sh`).
+- (Withdrawn: the request for `names; EnvVal` in `GroundEmbedding`'s `Extension`. `GroundTransfer`
+  no longer needs them, see below.)
