@@ -370,11 +370,11 @@ Then come the calibration `frTags`{.Agda}, the tower `frTow`{.Agda}, the closure
 ```
 
 <!--en-->
-The query entry is `entry-in`{.Agda}, the membership of the entry of `toB ψ`{.Agda} in its own table, transported along the equation of `x`{.Agda} with the key. The last component is `tableAt`{.Agda}, given by `SlotHolds.holds`{.Agda}. The local environment `δ2`{.Agda} holds the value and the key.
+The query entry is `entry-in`{.Agda}, the membership of the entry of `toB ψ`{.Agda} in its own table, transported along the equation of `x`{.Agda} with the key. The last component is [tableAt](L.Coding.SatisfactionClauses.html#tableAt){.Agda}, given by `SlotHolds.holds`{.Agda}. The local environment `δ2`{.Agda} holds the value and the key.
 <!--zh-->
-查询的条目是 `entry-in`{.Agda}，即 `toB ψ`{.Agda} 的条目属于它自己的表，再沿 `x`{.Agda} 与键的等式传输。最后一个分量是 `tableAt`{.Agda}，由 `SlotHolds.holds`{.Agda} 给出。局部环境 `δ2`{.Agda} 存放取值与键。
+查询的条目是 `entry-in`{.Agda}，即 `toB ψ`{.Agda} 的条目属于它自己的表，再沿 `x`{.Agda} 与键的等式传输。最后一个分量是 [tableAt](L.Coding.SatisfactionClauses.html#tableAt){.Agda}，由 `SlotHolds.holds`{.Agda} 给出。局部环境 `δ2`{.Agda} 存放取值与键。
 <!--ja-->
-問い合わせの項目は `entry-in`{.Agda}、すなわち `toB ψ`{.Agda} の項目がそれ自身の表に属することを、`x`{.Agda} と鍵の等式に沿って輸送したものである。最後の成分は `tableAt`{.Agda} で、`SlotHolds.holds`{.Agda} が与える。局所的な環境 `δ2`{.Agda} は値と鍵を保持する。
+問い合わせの項目は `entry-in`{.Agda}、すなわち `toB ψ`{.Agda} の項目がそれ自身の表に属することを、`x`{.Agda} と鍵の等式に沿って輸送したものである。最後の成分は [tableAt](L.Coding.SatisfactionClauses.html#tableAt){.Agda} で、`SlotHolds.holds`{.Agda} が与える。局所的な環境 `δ2`{.Agda} は値と鍵を保持する。
 <!--/-->
 
 ```agda
@@ -468,11 +468,11 @@ The recursion `satRec`{.Agda} takes the set `AllCodes B`{.Agda} as its domain an
 ```
 
 <!--en-->
-The field `funct`{.Agda} of the recursion is given by the following clause. In it, the value at the member comes from `map♯`{.Agda} over the formula that `AllCodes-out`{.Agda} provides.
+The field `Recursion.funct`{.Agda} of the recursion is given by the following clause. In it, the value at the member comes from `map♯`{.Agda} over the formula that `AllCodes-out`{.Agda} provides.
 <!--zh-->
-递归的字段 `funct`{.Agda} 由下面的子句给出。其中成员处的取值来自对 `AllCodes-out`{.Agda} 所给公式的 `map♯`{.Agda}。
+递归的字段 `Recursion.funct`{.Agda} 由下面的子句给出。其中成员处的取值来自对 `AllCodes-out`{.Agda} 所给公式的 `map♯`{.Agda}。
 <!--ja-->
-再帰のフィールド `funct`{.Agda} は次の節で与える。ここで、要素での値は、`AllCodes-out`{.Agda} が与える論理式についての `map♯`{.Agda} から得られる。
+再帰のフィールド `Recursion.funct`{.Agda} は次の節で与える。ここで、要素での値は、`AllCodes-out`{.Agda} が与える論理式についての `map♯`{.Agda} から得られる。
 <!--/-->
 
 ```agda
@@ -496,11 +496,11 @@ For the code of `ψ`{.Agda}, the value is `Sat B (toB ψ)`{.Agda}: `exists`{.Agd
 ```
 
 <!--en-->
-**Construction** (`Table`{.Agda}) The module `Of satRec`{.Agda} supplies the set `table`{.Agda} of values, the value function `val`{.Agda} and its uniqueness principle `val-uniq`{.Agda}. We open it under the name `Table`{.Agda}.
+**Construction** (`Table`{.Agda}) The module `Of satRec`{.Agda} supplies the set `Table.table`{.Agda} of values, the value function `Table.val`{.Agda} and its uniqueness principle `Table.val-uniq`{.Agda}. We open it under the name `Table`{.Agda}.
 <!--zh-->
-**构造** (`Table`{.Agda}) 模块 `Of satRec`{.Agda} 提供取值的集合 `table`{.Agda}、取值函数 `val`{.Agda} 及其唯一性原理 `val-uniq`{.Agda}。我们把它以 `Table`{.Agda} 之名打开。
+**构造** (`Table`{.Agda}) 模块 `Of satRec`{.Agda} 提供取值的集合 `Table.table`{.Agda}、取值函数 `Table.val`{.Agda} 及其唯一性原理 `Table.val-uniq`{.Agda}。我们把它以 `Table`{.Agda} 之名打开。
 <!--ja-->
-**構成** (`Table`{.Agda}) モジュール `Of satRec`{.Agda} は、値の集合 `table`{.Agda}、値の関数 `val`{.Agda}、その一意性原理 `val-uniq`{.Agda} を与える。これを `Table`{.Agda} という名前で開く。
+**構成** (`Table`{.Agda}) モジュール `Of satRec`{.Agda} は、値の集合 `Table.table`{.Agda}、値の関数 `Table.val`{.Agda}、その一意性原理 `Table.val-uniq`{.Agda} を与える。これを `Table`{.Agda} という名前で開く。
 <!--/-->
 
 ```agda
@@ -536,11 +536,11 @@ The value function is defined from a contractibility, so it computes nothing by 
 ```
 
 <!--en-->
-**Proof** The lemma `exists`{.Agda} shows that `Sat B (toB ψ)`{.Agda} satisfies the graph at `x`{.Agda}. The principle `val-uniq`{.Agda} says that any such value equals the value of the recursion.
+**Proof** The lemma `exists`{.Agda} shows that `Sat B (toB ψ)`{.Agda} satisfies the graph at `x`{.Agda}. The principle `Table.val-uniq`{.Agda} says that any such value equals the value of the recursion.
 <!--zh-->
-**证明** 引理 `exists`{.Agda} 表明 `Sat B (toB ψ)`{.Agda} 在 `x`{.Agda} 处满足图。原理 `val-uniq`{.Agda} 说明任何这样的取值都等于递归的取值。
+**证明** 引理 `exists`{.Agda} 表明 `Sat B (toB ψ)`{.Agda} 在 `x`{.Agda} 处满足图。原理 `Table.val-uniq`{.Agda} 说明任何这样的取值都等于递归的取值。
 <!--ja-->
-**証明** 補題 `exists`{.Agda} は、`Sat B (toB ψ)`{.Agda} が `x`{.Agda} でグラフを満たすことを示す。原理 `val-uniq`{.Agda} は、そのような値がどれも再帰の値に等しいと述べる。
+**証明** 補題 `exists`{.Agda} は、`Sat B (toB ψ)`{.Agda} が `x`{.Agda} でグラフを満たすことを示す。原理 `Table.val-uniq`{.Agda} は、そのような値がどれも再帰の値に等しいと述べる。
 <!--/-->
 
 ```agda

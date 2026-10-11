@@ -48,19 +48,19 @@ open import L.Coding.Quantification {ℓ} Ω♯r using
 
 The formulas of the object language are coded as sets, and a recursion over formulas needs a set that contains the keys of all of them. The key of a formula pairs its arity with its code, and a code pairs a tag, one of the ten numerals from zero to nine that name the constructors, with a payload. To use such a set inside the model, we need a formula in the language of set theory that recognizes it, and the formula should only use bounded quantifiers so that it means the same in every transitive class. This chapter writes that formula for a candidate set `C`{.Agda} of keys. It takes three more parameters: a set `w`{.Agda} of constants, a set `E`{.Agda} whose entries supply the arities as first components, and ten positions `N`{.Agda} that hold the tags, so that the formula names no constant of its own.
 
-The formulas are read over `S`{.Agda}, the constructible sets. Keys are nested pairs, and the expression language of `PairExpression`{.Agda}, with the constructors `E.slot`{.Agda} and `E.pair`{.Agda}, writes such a nested pair once; `E.member`{.Agda} turns it into a membership formula.
+The formulas are read over `S`{.Agda}, the constructible sets. Keys are nested pairs, and the expression language of [PairExpression](L.Coding.Expressions.html#PairExpression){.Agda}, with the constructors `E.slot`{.Agda} and `E.pair`{.Agda}, writes such a nested pair once; `E.member`{.Agda} turns it into a membership formula.
 <!--zh-->
 ## 描述必须说什么
 
 对象语言的公式被编码为集合，对公式的递归需要一个含有所有这些公式的键的集合。公式的键把它的元数与它的码配成对，而码把一个标签与一个载荷配成对，标签是命名十个构造子的从零到九的十个数码之一。要在模型内部使用这样的集合，我们需要一条集合论语言中的公式来识别它，并且这条公式只使用有界量词，使它在每个传递类中含义相同。本章为候选的键集合 `C`{.Agda} 写出这条公式。它还有三个参数：提供常元的集合 `w`{.Agda}、以元数为第一分量的条目所成的集合 `E`{.Agda}，以及保存标签的十个位置 `N`{.Agda}，因此公式本身不命名任何常元。
 
-公式在 `S`{.Agda}，即可构造集合上读出。键是嵌套的有序对，`PairExpression`{.Agda} 的表达式语言用构造子 `E.slot`{.Agda} 与 `E.pair`{.Agda} 把这样的嵌套对写一次，`E.member`{.Agda} 再把它变成成员关系公式。
+公式在 `S`{.Agda}，即可构造集合上读出。键是嵌套的有序对，[PairExpression](L.Coding.Expressions.html#PairExpression){.Agda} 的表达式语言用构造子 `E.slot`{.Agda} 与 `E.pair`{.Agda} 把这样的嵌套对写一次，`E.member`{.Agda} 再把它变成成员关系公式。
 <!--ja-->
 ## 記述が述べるべきこと
 
 対象言語の論理式は集合として符号化され、論理式についての再帰には、そのすべての鍵を含む集合が必要である。論理式の鍵はそのアリティと符号の対であり、符号は、構成子に名前を与える 0 から 9 までの十個の数項のいずれかであるタグと、ペイロードの対である。このような集合をモデルの内部で使うには、集合論の言語でそれを認識する論理式が要る。その論理式は有界量化子しか使わないようにして、どの推移的クラスでも同じ意味をもつようにする。本章は、鍵の候補の集合 `C`{.Agda} についてこの論理式を書く。パラメータはさらに三つある。定数を与える集合 `w`{.Agda}、アリティを第一成分とする項目の集合 `E`{.Agda}、タグを保持する十個の位置 `N`{.Agda} であり、論理式自身はどの定数も名指さない。
 
-論理式は構成可能集合 `S`{.Agda} 上で読まれる。鍵は入れ子の順序対であり、`PairExpression`{.Agda} の式の言語は、構成子 `E.slot`{.Agda} と `E.pair`{.Agda} によってその入れ子の対を一度だけ書き、`E.member`{.Agda} がそれを所属の論理式にする。
+論理式は構成可能集合 `S`{.Agda} 上で読まれる。鍵は入れ子の順序対であり、[PairExpression](L.Coding.Expressions.html#PairExpression){.Agda} の式の言語は、構成子 `E.slot`{.Agda} と `E.pair`{.Agda} によってその入れ子の対を一度だけ書き、`E.member`{.Agda} がそれを所属の論理式にする。
 <!--/-->
 
 ```agda
@@ -111,11 +111,11 @@ keyUp C ar r =
 ```
 
 <!--en-->
-**Construction** (`keyExpr`{.Agda}) The expression `keyExpr ar N p`{.Agda} writes the key `(ar, (N, p))`{.Agda}: the arity in one slot, the tag in another, and an arbitrary payload expression `p`{.Agda}.
+**Construction** (`keyExpr`{.Agda}) The expression `keyExpr ar N p`{.Agda} writes the key `(ar , (N , p))`{.Agda}: the arity in one slot, the tag in another, and an arbitrary payload expression `p`{.Agda}.
 <!--zh-->
-**构造** (`keyExpr`{.Agda}) 表达式 `keyExpr ar N p`{.Agda} 写出键 `(ar, (N, p))`{.Agda}：元数在一个槽位，标签在另一个槽位，载荷是任意的表达式 `p`{.Agda}。
+**构造** (`keyExpr`{.Agda}) 表达式 `keyExpr ar N p`{.Agda} 写出键 `(ar , (N , p))`{.Agda}：元数在一个槽位，标签在另一个槽位，载荷是任意的表达式 `p`{.Agda}。
 <!--ja-->
-**構成** (`keyExpr`{.Agda}) 式 `keyExpr ar N p`{.Agda} は鍵 `(ar, (N, p))`{.Agda} を書く。アリティは一つのスロットに、タグは別のスロットにあり、ペイロードは任意の式 `p`{.Agda} である。
+**構成** (`keyExpr`{.Agda}) 式 `keyExpr ar N p`{.Agda} は鍵 `(ar , (N , p))`{.Agda} を書く。アリティは一つのスロットに、タグは別のスロットにあり、ペイロードは任意の式 `p`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -124,11 +124,11 @@ keyExpr ar N p = E.pair (E.slot ar) (E.pair (E.slot N) p)
 ```
 
 <!--en-->
-**Construction** (`atomKeyExpr`{.Agda}) The payload of an atomic formula holds two term codes, each a pair of its own tag with its own payload. The expression `atomKeyExpr ar N Nx x Ny y`{.Agda} is `keyExpr`{.Agda} at the payload `((Nx, x), (Ny, y))`{.Agda}, so the tags `Nx`{.Agda} and `Ny`{.Agda} can independently say that each side is a constant or a variable.
+**Construction** (`atomKeyExpr`{.Agda}) The payload of an atomic formula holds two term codes, each a pair of its own tag with its own payload. The expression `atomKeyExpr ar N Nx x Ny y`{.Agda} is `keyExpr`{.Agda} at the payload `((Nx , x) , (Ny , y))`{.Agda}, so the tags `Nx`{.Agda} and `Ny`{.Agda} can independently say that each side is a constant or a variable.
 <!--zh-->
-**构造** (`atomKeyExpr`{.Agda}) 原子公式的载荷含两个词项码，每个都是自己的标签与自己的载荷的对。表达式 `atomKeyExpr ar N Nx x Ny y`{.Agda} 是载荷为 `((Nx, x), (Ny, y))`{.Agda} 处的 `keyExpr`{.Agda}，所以标签 `Nx`{.Agda} 与 `Ny`{.Agda} 可以各自说明两侧是常元还是变元。
+**构造** (`atomKeyExpr`{.Agda}) 原子公式的载荷含两个词项码，每个都是自己的标签与自己的载荷的对。表达式 `atomKeyExpr ar N Nx x Ny y`{.Agda} 是载荷为 `((Nx , x) , (Ny , y))`{.Agda} 处的 `keyExpr`{.Agda}，所以标签 `Nx`{.Agda} 与 `Ny`{.Agda} 可以各自说明两侧是常元还是变元。
 <!--ja-->
-**構成** (`atomKeyExpr`{.Agda}) 原子論理式のペイロードは二つの項の符号を含み、それぞれが自分のタグと自分のペイロードの対である。式 `atomKeyExpr ar N Nx x Ny y`{.Agda} はペイロードが `((Nx, x), (Ny, y))`{.Agda} のときの `keyExpr`{.Agda} であり、タグ `Nx`{.Agda} と `Ny`{.Agda} が、両側がそれぞれ定数か変数かを独立に述べる。
+**構成** (`atomKeyExpr`{.Agda}) 原子論理式のペイロードは二つの項の符号を含み、それぞれが自分のタグと自分のペイロードの対である。式 `atomKeyExpr ar N Nx x Ny y`{.Agda} はペイロードが `((Nx , x) , (Ny , y))`{.Agda} のときの `keyExpr`{.Agda} であり、タグ `Nx`{.Agda} と `Ny`{.Agda} が、両側がそれぞれ定数か変数かを独立に述べる。
 <!--/-->
 
 ```agda
@@ -139,11 +139,11 @@ atomKeyExpr ar N Nx x Ny y = keyExpr ar N
 ```
 
 <!--en-->
-**Construction** (`bndKeyExpr`{.Agda}) A bounded quantifier carries a term code and a body code. The expression `bndKeyExpr ar N Nx x a`{.Agda} is `keyExpr`{.Agda} at the payload `((Nx, x), a)`{.Agda}.
+**Construction** (`bndKeyExpr`{.Agda}) A bounded quantifier carries a term code and a body code. The expression `bndKeyExpr ar N Nx x a`{.Agda} is `keyExpr`{.Agda} at the payload `((Nx , x) , a)`{.Agda}.
 <!--zh-->
-**构造** (`bndKeyExpr`{.Agda}) 有界量词带有一个词项码和一个主体码。表达式 `bndKeyExpr ar N Nx x a`{.Agda} 是载荷为 `((Nx, x), a)`{.Agda} 处的 `keyExpr`{.Agda}。
+**构造** (`bndKeyExpr`{.Agda}) 有界量词带有一个词项码和一个主体码。表达式 `bndKeyExpr ar N Nx x a`{.Agda} 是载荷为 `((Nx , x) , a)`{.Agda} 处的 `keyExpr`{.Agda}。
 <!--ja-->
-**構成** (`bndKeyExpr`{.Agda}) 有界量化子は項の符号と本体の符号を運ぶ。式 `bndKeyExpr ar N Nx x a`{.Agda} はペイロードが `((Nx, x), a)`{.Agda} のときの `keyExpr`{.Agda} である。
+**構成** (`bndKeyExpr`{.Agda}) 有界量化子は項の符号と本体の符号を運ぶ。式 `bndKeyExpr ar N Nx x a`{.Agda} はペイロードが `((Nx , x) , a)`{.Agda} のときの `keyExpr`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -156,17 +156,17 @@ bndKeyExpr ar N Nx x a = keyExpr ar N
 **Construction** (`unKey`{.Agda} `binKey`{.Agda}) Two of the membership templates are for the connectives and quantifiers whose payload is a code or a pair of codes.
 
 - `unKey`{.Agda} The formula `unKey C ar N a`{.Agda} says that the key with tag `N`{.Agda} and the single payload `a`{.Agda} belongs to `C`{.Agda}.
-- `binKey`{.Agda} The formula `binKey C ar N a b`{.Agda} says the same for the payload `(a, b)`{.Agda}.
+- `binKey`{.Agda} The formula `binKey C ar N a b`{.Agda} says the same for the payload `(a , b)`{.Agda}.
 <!--zh-->
 **构造** (`unKey`{.Agda} `binKey`{.Agda}) 两个成员关系模板对应载荷是一个码或一对码的联结词与量词。
 
 - `unKey`{.Agda} 公式 `unKey C ar N a`{.Agda} 说标签为 `N`{.Agda}、载荷为单个 `a`{.Agda} 的键属于 `C`{.Agda}。
-- `binKey`{.Agda} 公式 `binKey C ar N a b`{.Agda} 对载荷 `(a, b)`{.Agda} 作同样的陈述。
+- `binKey`{.Agda} 公式 `binKey C ar N a b`{.Agda} 对载荷 `(a , b)`{.Agda} 作同样的陈述。
 <!--ja-->
 **構成** (`unKey`{.Agda} `binKey`{.Agda}) 二つの所属の雛形は、ペイロードが一つの符号または符号の対である結合子と量化子のためのものである。
 
 - `unKey`{.Agda} 論理式 `unKey C ar N a`{.Agda} は、タグが `N`{.Agda} でペイロードが単独の `a`{.Agda} である鍵が `C`{.Agda} に属することを述べる。
-- `binKey`{.Agda} 論理式 `binKey C ar N a b`{.Agda} は、ペイロード `(a, b)`{.Agda} について同じことを述べる。
+- `binKey`{.Agda} 論理式 `binKey C ar N a b`{.Agda} は、ペイロード `(a , b)`{.Agda} について同じことを述べる。
 <!--/-->
 
 ```agda
@@ -517,15 +517,15 @@ shapeAt C w E N =
 <!--en-->
 ## Closure under constructors
 
-The shape half only reads keys that are already in `C`{.Agda}. It cannot force `C`{.Agda} to contain a genuine key, so the description also needs a closure half in the other direction: whenever the pieces that a constructor demands are present, the key built from them is present. The module `Close`{.Agda} writes one clause for each way of building a key, and conjoins them for every entry `(ar, F)`{.Agda} of `E`{.Agda}. The clauses fall into five families: atomic formulas, binary connectives, falsity, unbounded quantifiers and bounded quantifiers.
+The shape half only reads keys that are already in `C`{.Agda}. It cannot force `C`{.Agda} to contain a genuine key, so the description also needs a closure half in the other direction: whenever the pieces that a constructor demands are present, the key built from them is present. The module `Close`{.Agda} writes one clause for each way of building a key, and conjoins them for every entry `(ar , F)`{.Agda} of `E`{.Agda}. The clauses fall into five families: atomic formulas, binary connectives, falsity, unbounded quantifiers and bounded quantifiers.
 <!--zh-->
 ## 在构造子下封闭
 
-形状部分只读取已经在 `C`{.Agda} 中的键。它不能强迫 `C`{.Agda} 含有真正的键，所以描述还需要方向相反的封闭部分：只要某个构造子所要求的部件都在，由它们造出的键也在。模块 `Close`{.Agda} 为造出键的每种方式写一条子句，并对 `E`{.Agda} 的每个条目 `(ar, F)`{.Agda} 合取这些子句。这些子句分成五族：原子公式、二元联结词、「假」、无界量词与有界量词。
+形状部分只读取已经在 `C`{.Agda} 中的键。它不能强迫 `C`{.Agda} 含有真正的键，所以描述还需要方向相反的封闭部分：只要某个构造子所要求的部件都在，由它们造出的键也在。模块 `Close`{.Agda} 为造出键的每种方式写一条子句，并对 `E`{.Agda} 的每个条目 `(ar , F)`{.Agda} 合取这些子句。这些子句分成五族：原子公式、二元联结词、「假」、无界量词与有界量词。
 <!--ja-->
 ## 構成子のもとでの閉性
 
-形の部分はすでに `C`{.Agda} にある鍵を読むだけである。それは `C`{.Agda} が本物の鍵を含むことを強制できないので、記述には逆向きの閉性の部分も要る。構成子が要求する部品がそろっているとき、それらから作られる鍵も存在する、というものである。モジュール `Close`{.Agda} は、鍵を作るそれぞれの仕方に対して一つの節を書き、`E`{.Agda} の各項目 `(ar, F)`{.Agda} についてそれらを連言する。節は五つの族、すなわち原子論理式、二項結合子、偽、非有界量化子、有界量化子に分かれる。
+形の部分はすでに `C`{.Agda} にある鍵を読むだけである。それは `C`{.Agda} が本物の鍵を含むことを強制できないので、記述には逆向きの閉性の部分も要る。構成子が要求する部品がそろっているとき、それらから作られる鍵も存在する、というものである。モジュール `Close`{.Agda} は、鍵を作るそれぞれの仕方に対して一つの節を書き、`E`{.Agda} の各項目 `(ar , F)`{.Agda} についてそれらを連言する。節は五つの族、すなわち原子論理式、二項結合子、偽、非有界量化子、有界量化子に分かれる。
 <!--/-->
 
 <details open class="submodule-fold">

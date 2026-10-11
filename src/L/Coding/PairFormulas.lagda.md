@@ -607,19 +607,19 @@ Every clause is an atom, a connective or a bounded quantifier, so the syntactic 
 <!--en-->
 ## Adequacy
 
-The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of `Ω♯⁺ ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
+The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} at level `ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
 
 **Theorem** (`prAt-adequate`{.Agda}) For every environment `γ`{.Agda}, the satisfaction of `prAt q u v`{.Agda} equals the proposition that `⟦ var q ⟧ γ`{.Agda} is `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}.
 <!--zh-->
 ## 充分性
 
-这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为 `Ω♯⁺ ℓ`{.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
+这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为等级 `ℓ`{.Agda} 上 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
 
 **定理** (`prAt-adequate`{.Agda}) 对每个环境 `γ`{.Agda}，`prAt q u v`{.Agda} 的满足关系等于命题「`⟦ var q ⟧ γ`{.Agda} 是 `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}」。
 <!--ja-->
 ## 妥当性
 
-この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式を `Ω♯⁺ ℓ`{.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
+この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式をレベル `ℓ`{.Agda} の [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
 
 **定理** (`prAt-adequate`{.Agda}) 任意の環境 `γ`{.Agda} について、`prAt q u v`{.Agda} の充足関係は、`⟦ var q ⟧ γ`{.Agda} が `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda} であるという命題に等しい。
 <!--/-->

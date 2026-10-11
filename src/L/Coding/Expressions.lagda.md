@@ -1123,11 +1123,11 @@ The certificate for `pair0At`{.Agda} has the same form, with one more bounded co
 ```
 
 <!--en-->
-The formula `tag0At`{.Agda} combines `sgl0At`{.Agda} and `pair0At`{.Agda} in the pattern of `prAt`{.Agda}: a member that is the singleton, a member that is the pair, and no other member. Its certificate pairs the certificates of its conjuncts.
+The formula `tag0At`{.Agda} combines `sgl0At`{.Agda} and `pair0At`{.Agda} in the pattern of [prAt](L.Coding.PairFormulas.html#prAt){.Agda}: a member that is the singleton, a member that is the pair, and no other member. Its certificate pairs the certificates of its conjuncts.
 <!--zh-->
-公式 `tag0At`{.Agda} 按 `prAt`{.Agda} 的模式把 `sgl0At`{.Agda} 与 `pair0At`{.Agda} 合在一起：一个是单元素集的成员，一个是无序对的成员，没有别的成员。它的证书把各合取项的证书配成对。
+公式 `tag0At`{.Agda} 按 [prAt](L.Coding.PairFormulas.html#prAt){.Agda} 的模式把 `sgl0At`{.Agda} 与 `pair0At`{.Agda} 合在一起：一个是单元素集的成员，一个是无序对的成员，没有别的成员。它的证书把各合取项的证书配成对。
 <!--ja-->
-論理式 `tag0At`{.Agda} は `prAt`{.Agda} の型に従って `sgl0At`{.Agda} と `pair0At`{.Agda} を組み合わせる。一元集合である成員、非順序対である成員があり、ほかの成員はない。その証明書は各連言項の証明書を対にする。
+論理式 `tag0At`{.Agda} は [prAt](L.Coding.PairFormulas.html#prAt){.Agda} の型に従って `sgl0At`{.Agda} と `pair0At`{.Agda} を組み合わせる。一元集合である成員、非順序対である成員があり、ほかの成員はない。その証明書は各連言項の証明書を対にする。
 <!--/-->
 
 ```agda

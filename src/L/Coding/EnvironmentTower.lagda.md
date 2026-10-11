@@ -789,11 +789,11 @@ module EnvFacts (W : S) where
 ```
 
 <!--en-->
-**Lemma** (`cons-env`{.Agda}) The coding of environments agrees with cons. Prepending the presented value `ι q`{.Agda} to the images `ι ∘ g`{.Agda} and taking the graph gives the graph of the environment `cons q g`{.Agda} of indices. The two functions agree at every position by computation, so `funExt`{.Agda} and `cong env`{.Agda} give the equation.
+**Lemma** (`cons-env`{.Agda}) The coding of environments agrees with cons. Prepending the presented value `ι q`{.Agda} to the images `λ i → ι (g i)`{.Agda} and taking the graph gives the graph of the environment `cons q g`{.Agda} of indices. The two functions agree at every position by computation, so `funExt`{.Agda} and `cong env`{.Agda} give the equation.
 <!--zh-->
-**引理** (`cons-env`{.Agda}) 环境的编码与 cons 相容。把被呈现的取值 `ι q`{.Agda} 放在像 `ι ∘ g`{.Agda} 之前再取图，得到下标环境 `cons q g`{.Agda} 的图。两个函数在每个位置按计算一致，所以 `funExt`{.Agda} 与 `cong env`{.Agda} 给出这个等式。
+**引理** (`cons-env`{.Agda}) 环境的编码与 cons 相容。把被呈现的取值 `ι q`{.Agda} 放在像 `λ i → ι (g i)`{.Agda} 之前再取图，得到下标环境 `cons q g`{.Agda} 的图。两个函数在每个位置按计算一致，所以 `funExt`{.Agda} 与 `cong env`{.Agda} 给出这个等式。
 <!--ja-->
-**補題** (`cons-env`{.Agda}) 環境の符号化は cons と整合する。表された値 `ι q`{.Agda} を像 `ι ∘ g`{.Agda} の前に置いてグラフを取ると、添字の環境 `cons q g`{.Agda} のグラフが得られる。二つの関数はすべての位置で計算によって一致するので、`funExt`{.Agda} と `cong env`{.Agda} が等式を与える。
+**補題** (`cons-env`{.Agda}) 環境の符号化は cons と整合する。表された値 `ι q`{.Agda} を像 `λ i → ι (g i)`{.Agda} の前に置いてグラフを取ると、添字の環境 `cons q g`{.Agda} のグラフが得られる。二つの関数はすべての位置で計算によって一致するので、`funExt`{.Agda} と `cong env`{.Agda} が等式を与える。
 <!--/-->
 
 ```agda
@@ -803,11 +803,11 @@ module EnvFacts (W : S) where
 ```
 
 <!--en-->
-**Lemma** (`envCons∈`{.Agda}) Every value of `W`{.Agda} extends every environment of length `k`{.Agda} to one of length `suc k`{.Agda}: for `x`{.Agda} in `W`{.Agda} and `g : Ix W k`{.Agda}, the graph of `cons x (ι ∘ g)`{.Agda} belongs to `envSet W (suc k)`{.Agda}.
+**Lemma** (`envCons∈`{.Agda}) Every value of `W`{.Agda} extends every environment of length `k`{.Agda} to one of length `suc k`{.Agda}: for `x`{.Agda} in `W`{.Agda} and `g : Ix W k`{.Agda}, the graph of `cons x (λ i → ι (g i))`{.Agda} belongs to `envSet W (suc k)`{.Agda}.
 <!--zh-->
-**引理** (`envCons∈`{.Agda}) `W`{.Agda} 的每个取值都把每个长度为 `k`{.Agda} 的环境扩张为长度 `suc k`{.Agda} 的环境：对 `W`{.Agda} 中的 `x`{.Agda} 和 `g : Ix W k`{.Agda}，`cons x (ι ∘ g)`{.Agda} 的图属于 `envSet W (suc k)`{.Agda}。
+**引理** (`envCons∈`{.Agda}) `W`{.Agda} 的每个取值都把每个长度为 `k`{.Agda} 的环境扩张为长度 `suc k`{.Agda} 的环境：对 `W`{.Agda} 中的 `x`{.Agda} 和 `g : Ix W k`{.Agda}，`cons x (λ i → ι (g i))`{.Agda} 的图属于 `envSet W (suc k)`{.Agda}。
 <!--ja-->
-**補題** (`envCons∈`{.Agda}) `W`{.Agda} の各値は、長さ `k`{.Agda} の各環境を長さ `suc k`{.Agda} の環境へ拡張する。`W`{.Agda} の `x`{.Agda} と `g : Ix W k`{.Agda} について、`cons x (ι ∘ g)`{.Agda} のグラフは `envSet W (suc k)`{.Agda} に属する。
+**補題** (`envCons∈`{.Agda}) `W`{.Agda} の各値は、長さ `k`{.Agda} の各環境を長さ `suc k`{.Agda} の環境へ拡張する。`W`{.Agda} の `x`{.Agda} と `g : Ix W k`{.Agda} について、`cons x (λ i → ι (g i))`{.Agda} のグラフは `envSet W (suc k)`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -845,11 +845,11 @@ The presenting index comes from the membership of `x`{.Agda} in `W`{.Agda} by th
 ```
 
 <!--en-->
-**Lemma** (`envSuc-in`{.Agda}) The same fact for constructible sets: if `e'`{.Agda} has the underlying set of the graph of `cons x (ι ∘ g)`{.Agda}, then `e'`{.Agda} belongs to `envSet W (suc k)`{.Agda}. The proof transports `envCons∈`{.Agda} along the given identification.
+**Lemma** (`envSuc-in`{.Agda}) The same fact for constructible sets: if `e'`{.Agda} has the underlying set of the graph of `cons x (λ i → ι (g i))`{.Agda}, then `e'`{.Agda} belongs to `envSet W (suc k)`{.Agda}. The proof transports `envCons∈`{.Agda} along the given identification.
 <!--zh-->
-**引理** (`envSuc-in`{.Agda}) 同一事实对可构造集合的版本：若 `e'`{.Agda} 的[底层]{.gloss}集合是 `cons x (ι ∘ g)`{.Agda} 的图，则 `e'`{.Agda} 属于 `envSet W (suc k)`{.Agda}。证明沿所给的等同搬运 `envCons∈`{.Agda}。
+**引理** (`envSuc-in`{.Agda}) 同一事实对可构造集合的版本：若 `e'`{.Agda} 的[底层]{.gloss}集合是 `cons x (λ i → ι (g i))`{.Agda} 的图，则 `e'`{.Agda} 属于 `envSet W (suc k)`{.Agda}。证明沿所给的等同搬运 `envCons∈`{.Agda}。
 <!--ja-->
-**補題** (`envSuc-in`{.Agda}) 構成可能集合についての同じ事実。`e'`{.Agda} の基礎集合が `cons x (ι ∘ g)`{.Agda} のグラフなら、`e'`{.Agda} は `envSet W (suc k)`{.Agda} に属する。証明は、与えられた同一視に沿って `envCons∈`{.Agda} を輸送する。
+**補題** (`envSuc-in`{.Agda}) 構成可能集合についての同じ事実。`e'`{.Agda} の基礎集合が `cons x (λ i → ι (g i))`{.Agda} のグラフなら、`e'`{.Agda} は `envSet W (suc k)`{.Agda} に属する。証明は、与えられた同一視に沿って `envCons∈`{.Agda} を輸送する。
 <!--/-->
 
 ```agda
@@ -889,11 +889,11 @@ The presenting index comes from the membership of `x`{.Agda} in `W`{.Agda} by th
 ```
 
 <!--en-->
-**Proof** The outward reading `envSet-out`{.Agda} gives a sheaf existential of a full environment `g'`{.Agda}, and `map♯`{.Agda} splits it by `env-split`{.Agda} into the head index `g' zero`{.Agda} and the tail `g' ∘ suc`{.Agda}.
+**Proof** The outward reading `envSet-out`{.Agda} gives a sheaf existential of a full environment `g'`{.Agda}, and `map♯`{.Agda} splits it by `env-split`{.Agda} into the head index `g' zero`{.Agda} and the tail `λ i → g' (suc i)`{.Agda}.
 <!--zh-->
-**证明** 向外读取 `envSet-out`{.Agda} 给出关于完整环境 `g'`{.Agda} 的层化存在量化，`map♯`{.Agda} 用 `env-split`{.Agda} 把它拆成头下标 `g' zero`{.Agda} 与尾 `g' ∘ suc`{.Agda}。
+**证明** 向外读取 `envSet-out`{.Agda} 给出关于完整环境 `g'`{.Agda} 的层化存在量化，`map♯`{.Agda} 用 `env-split`{.Agda} 把它拆成头下标 `g' zero`{.Agda} 与尾 `λ i → g' (suc i)`{.Agda}。
 <!--ja-->
-**証明** 外向きの読み取り `envSet-out`{.Agda} は完全な環境 `g'`{.Agda} についての層化存在量化を与え、`map♯`{.Agda} が `env-split`{.Agda} によってそれを頭の添字 `g' zero`{.Agda} と尾 `g' ∘ suc`{.Agda} に分ける。
+**証明** 外向きの読み取り `envSet-out`{.Agda} は完全な環境 `g'`{.Agda} についての層化存在量化を与え、`map♯`{.Agda} が `env-split`{.Agda} によってそれを頭の添字 `g' zero`{.Agda} と尾 `λ i → g' (suc i)`{.Agda} に分ける。
 <!--/-->
 
 ```agda
@@ -1020,11 +1020,11 @@ The first conjunct `h1`{.Agda} makes `z`{.Agda} merely a cons of some value `x`{
 ```
 
 <!--en-->
-In the innermost case, the adequacy theorem `consAtL-adequate`{.Agda} identifies `z`{.Agda} with the graph of `cons x (ι ∘ g)`{.Agda}, and `envSuc-in`{.Agda} puts it in `envSet W (suc k)`{.Agda}. The value `x`{.Agda} belongs to `W`{.Agda} because the position `w`{.Agda} holds `W`{.Agda}, by `qw`{.Agda}.
+In the innermost case, the adequacy theorem `consAtL-adequate`{.Agda} identifies `z`{.Agda} with the graph of `cons x (λ i → ι (g i))`{.Agda}, and `envSuc-in`{.Agda} puts it in `envSet W (suc k)`{.Agda}. The value `x`{.Agda} belongs to `W`{.Agda} because the position `w`{.Agda} holds `W`{.Agda}, by `qw`{.Agda}.
 <!--zh-->
-在最内层，充分性定理 `consAtL-adequate`{.Agda} 把 `z`{.Agda} 等同于 `cons x (ι ∘ g)`{.Agda} 的图，`envSuc-in`{.Agda} 再把它放入 `envSet W (suc k)`{.Agda}。取值 `x`{.Agda} 属于 `W`{.Agda}，因为由 `qw`{.Agda}，位置 `w`{.Agda} 保存 `W`{.Agda}。
+在最内层，充分性定理 `consAtL-adequate`{.Agda} 把 `z`{.Agda} 等同于 `cons x (λ i → ι (g i))`{.Agda} 的图，`envSuc-in`{.Agda} 再把它放入 `envSet W (suc k)`{.Agda}。取值 `x`{.Agda} 属于 `W`{.Agda}，因为由 `qw`{.Agda}，位置 `w`{.Agda} 保存 `W`{.Agda}。
 <!--ja-->
-最も内側では、妥当性定理 `consAtL-adequate`{.Agda} が `z`{.Agda} を `cons x (ι ∘ g)`{.Agda} のグラフと同一視し、`envSuc-in`{.Agda} がそれを `envSet W (suc k)`{.Agda} に入れる。値 `x`{.Agda} が `W`{.Agda} に属するのは、`qw`{.Agda} により位置 `w`{.Agda} が `W`{.Agda} を保持するからである。
+最も内側では、妥当性定理 `consAtL-adequate`{.Agda} が `z`{.Agda} を `cons x (λ i → ι (g i))`{.Agda} のグラフと同一視し、`envSuc-in`{.Agda} がそれを `envSet W (suc k)`{.Agda} に入れる。値 `x`{.Agda} が `W`{.Agda} に属するのは、`qw`{.Agda} により位置 `w`{.Agda} が `W`{.Agda} を保持するからである。
 <!--/-->
 
 ```agda
@@ -1227,11 +1227,11 @@ The second conjunct says that for every member `e`{.Agda} of `F`{.Agda} and ever
 ```
 
 <!--en-->
-The member `e`{.Agda} is merely the graph of an environment `g`{.Agda}, by `envSet-out`{.Agda}, and `map♯`{.Agda} carries this into the target existential. The extended environment `cons x (ι ∘ g)`{.Agda} lies in `envSet W (suc k)`{.Agda} by `envCons∈`{.Agda}.
+The member `e`{.Agda} is merely the graph of an environment `g`{.Agda}, by `envSet-out`{.Agda}, and `map♯`{.Agda} carries this into the target existential. The extended environment `cons x (λ i → ι (g i))`{.Agda} lies in `envSet W (suc k)`{.Agda} by `envCons∈`{.Agda}.
 <!--zh-->
-由 `envSet-out`{.Agda}，成员 `e`{.Agda} 仅仅是某个环境 `g`{.Agda} 的图，`map♯`{.Agda} 把它带入目标的存在量化。扩张后的环境 `cons x (ι ∘ g)`{.Agda} 由 `envCons∈`{.Agda} 属于 `envSet W (suc k)`{.Agda}。
+由 `envSet-out`{.Agda}，成员 `e`{.Agda} 仅仅是某个环境 `g`{.Agda} 的图，`map♯`{.Agda} 把它带入目标的存在量化。扩张后的环境 `cons x (λ i → ι (g i))`{.Agda} 由 `envCons∈`{.Agda} 属于 `envSet W (suc k)`{.Agda}。
 <!--ja-->
-要素 `e`{.Agda} は、`envSet-out`{.Agda} により、ある環境 `g`{.Agda} のグラフであり、`map♯`{.Agda} がこれを目標の存在量化へ運ぶ。拡張した環境 `cons x (ι ∘ g)`{.Agda} は `envCons∈`{.Agda} により `envSet W (suc k)`{.Agda} に属する。
+要素 `e`{.Agda} は、`envSet-out`{.Agda} により、ある環境 `g`{.Agda} のグラフであり、`map♯`{.Agda} がこれを目標の存在量化へ運ぶ。拡張した環境 `cons x (λ i → ι (g i))`{.Agda} は `envCons∈`{.Agda} により `envSet W (suc k)`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -1660,11 +1660,11 @@ In the base case, the numeral equals the numeral zero held at `N0`{.Agda}, and t
 ```
 
 <!--en-->
-In the step case, there is an entry `(n', F')`{.Agda} of `E`{.Agda} that satisfies `downBody`{.Agda}: the numeral `n`{.Agda} is the successor of `n'`{.Agda}, and `F`{.Agda} is the cons image of `F'`{.Agda}. The first `bind♯`{.Agda} opens the bounded existential over `E`{.Agda}, and `bothEx-out`{.Agda} splits the member `p'`{.Agda} into the numeral `n'`{.Agda}, the set `F'`{.Agda}, their container `s'`{.Agda}, the equation `qp'`{.Agda} of `p'`{.Agda} with their pair, and the two conjuncts `hsuc`{.Agda} and `hci`{.Agda} of the body.
+In the step case, there is an entry `(n' , F')`{.Agda} of `E`{.Agda} that satisfies `downBody`{.Agda}: the numeral `n`{.Agda} is the successor of `n'`{.Agda}, and `F`{.Agda} is the cons image of `F'`{.Agda}. The first `bind♯`{.Agda} opens the bounded existential over `E`{.Agda}, and `bothEx-out`{.Agda} splits the member `p'`{.Agda} into the numeral `n'`{.Agda}, the set `F'`{.Agda}, their container `s'`{.Agda}, the equation `qp'`{.Agda} of `p'`{.Agda} with their pair, and the two conjuncts `hsuc`{.Agda} and `hci`{.Agda} of the body.
 <!--zh-->
-在步骤的情形，`E`{.Agda} 中有一个条目 `(n', F')`{.Agda} 满足 `downBody`{.Agda}：数码 `n`{.Agda} 是 `n'`{.Agda} 的后继，`F`{.Agda} 是 `F'`{.Agda} 的 cons 像。第一个 `bind♯`{.Agda} 打开对 `E`{.Agda} 的有界存在量化，`bothEx-out`{.Agda} 把成员 `p'`{.Agda} 拆成数码 `n'`{.Agda}、集合 `F'`{.Agda}、它们的容器 `s'`{.Agda}、`p'`{.Agda} 与它们的有序对相等的等式 `qp'`{.Agda}，以及公式体的两个合取项 `hsuc`{.Agda} 与 `hci`{.Agda}。
+在步骤的情形，`E`{.Agda} 中有一个条目 `(n' , F')`{.Agda} 满足 `downBody`{.Agda}：数码 `n`{.Agda} 是 `n'`{.Agda} 的后继，`F`{.Agda} 是 `F'`{.Agda} 的 cons 像。第一个 `bind♯`{.Agda} 打开对 `E`{.Agda} 的有界存在量化，`bothEx-out`{.Agda} 把成员 `p'`{.Agda} 拆成数码 `n'`{.Agda}、集合 `F'`{.Agda}、它们的容器 `s'`{.Agda}、`p'`{.Agda} 与它们的有序对相等的等式 `qp'`{.Agda}，以及公式体的两个合取项 `hsuc`{.Agda} 与 `hci`{.Agda}。
 <!--ja-->
-段階の場合、`E`{.Agda} に `downBody`{.Agda} を満たす項目 `(n', F')`{.Agda} がある。数項 `n`{.Agda} は `n'`{.Agda} の後者であり、`F`{.Agda} は `F'`{.Agda} の cons 像である。最初の `bind♯`{.Agda} が `E`{.Agda} 上の有界存在量化を開き、`bothEx-out`{.Agda} が要素 `p'`{.Agda} を、数項 `n'`{.Agda}、集合 `F'`{.Agda}、それらの容器 `s'`{.Agda}、`p'`{.Agda} がそれらの対に等しいという等式 `qp'`{.Agda}、本体の二つの連言項 `hsuc`{.Agda} と `hci`{.Agda} に分ける。
+段階の場合、`E`{.Agda} に `downBody`{.Agda} を満たす項目 `(n' , F')`{.Agda} がある。数項 `n`{.Agda} は `n'`{.Agda} の後者であり、`F`{.Agda} は `F'`{.Agda} の cons 像である。最初の `bind♯`{.Agda} が `E`{.Agda} 上の有界存在量化を開き、`bothEx-out`{.Agda} が要素 `p'`{.Agda} を、数項 `n'`{.Agda}、集合 `F'`{.Agda}、それらの容器 `s'`{.Agda}、`p'`{.Agda} がそれらの対に等しいという等式 `qp'`{.Agda}、本体の二つの連言項 `hsuc`{.Agda} と `hci`{.Agda} に分ける。
 <!--/-->
 
 ```agda
@@ -1701,11 +1701,11 @@ Since `n`{.Agda} equals the successor of `n'`{.Agda}, the numeral `n'`{.Agda} be
 ```
 
 <!--en-->
-The induction hypothesis makes the pair `(n', F')`{.Agda} merely a standard entry for some `k`{.Agda}, and `map♯`{.Agda} converts this into the goal. The number is `suc k`{.Agda}. The numeral equation composes `qsuc`{.Agda} with the successor of `qk`{.Agda}, since the numeral of `suc k`{.Agda} is the successor of the numeral of `k`{.Agda} by definition. Then `consImage-out`{.Agda} shows that `F`{.Agda} is `envSet W (suc k)`{.Agda}.
+The induction hypothesis makes the pair `(n' , F')`{.Agda} merely a standard entry for some `k`{.Agda}, and `map♯`{.Agda} converts this into the goal. The number is `suc k`{.Agda}. The numeral equation composes `qsuc`{.Agda} with the successor of `qk`{.Agda}, since the numeral of `suc k`{.Agda} is the successor of the numeral of `k`{.Agda} by definition. Then `consImage-out`{.Agda} shows that `F`{.Agda} is `envSet W (suc k)`{.Agda}.
 <!--zh-->
-归纳假设使有序对 `(n', F')`{.Agda} 仅仅是某个 `k`{.Agda} 的标准条目，`map♯`{.Agda} 把它转成目标。所用的数是 `suc k`{.Agda}。数码的等式把 `qsuc`{.Agda} 与 `qk`{.Agda} 的后继复合，因为按定义，`suc k`{.Agda} 的数码就是 `k`{.Agda} 的数码的后继。随后 `consImage-out`{.Agda} 说明 `F`{.Agda} 是 `envSet W (suc k)`{.Agda}。
+归纳假设使有序对 `(n' , F')`{.Agda} 仅仅是某个 `k`{.Agda} 的标准条目，`map♯`{.Agda} 把它转成目标。所用的数是 `suc k`{.Agda}。数码的等式把 `qsuc`{.Agda} 与 `qk`{.Agda} 的后继复合，因为按定义，`suc k`{.Agda} 的数码就是 `k`{.Agda} 的数码的后继。随后 `consImage-out`{.Agda} 说明 `F`{.Agda} 是 `envSet W (suc k)`{.Agda}。
 <!--ja-->
-帰納法の仮定により、対 `(n', F')`{.Agda} はある `k`{.Agda} についての標準項目であり、`map♯`{.Agda} がこれを目標に変える。数は `suc k`{.Agda} である。数項の等式は `qsuc`{.Agda} と `qk`{.Agda} の後者を合成したものである。定義により、`suc k`{.Agda} の数項は `k`{.Agda} の数項の後者だからである。次に `consImage-out`{.Agda} が、`F`{.Agda} は `envSet W (suc k)`{.Agda} であることを示す。
+帰納法の仮定により、対 `(n' , F')`{.Agda} はある `k`{.Agda} についての標準項目であり、`map♯`{.Agda} がこれを目標に変える。数は `suc k`{.Agda} である。数項の等式は `qsuc`{.Agda} と `qk`{.Agda} の後者を合成したものである。定義により、`suc k`{.Agda} の数項は `k`{.Agda} の数項の後者だからである。次に `consImage-out`{.Agda} が、`F`{.Agda} は `envSet W (suc k)`{.Agda} であることを示す。
 <!--/-->
 
 ```agda
@@ -1782,11 +1782,11 @@ The split comes from `sndEx-out`{.Agda} applied to the satisfaction `hs`{.Agda},
 ```
 
 <!--en-->
-For the successor, the induction hypothesis puts the standard entry for `k`{.Agda} in `E`{.Agda}. The upward clause `hup`{.Agda}, read at that entry, gives an entry `(n', F')`{.Agda} of `E`{.Agda} with `n'`{.Agda} the successor of `# k`{.Agda} and `F'`{.Agda} the cons image of `envSet W k`{.Agda}. The goal is a membership, so `recΩ`{.Agda} opens it, and `bothEx-out`{.Agda} splits it as in the step case of `entry-out`{.Agda}.
+For the successor, the induction hypothesis puts the standard entry for `k`{.Agda} in `E`{.Agda}. The upward clause `hup`{.Agda}, read at that entry, gives an entry `(n' , F')`{.Agda} of `E`{.Agda} with `n'`{.Agda} the successor of `# k`{.Agda} and `F'`{.Agda} the cons image of `envSet W k`{.Agda}. The goal is a membership, so `recΩ`{.Agda} opens it, and `bothEx-out`{.Agda} splits it as in the step case of `entry-out`{.Agda}.
 <!--zh-->
-对后继，归纳假设把 `k`{.Agda} 的标准条目放入 `E`{.Agda}。向上子句 `hup`{.Agda} 在该条目处读出，给出 `E`{.Agda} 的一个条目 `(n', F')`{.Agda}，其中 `n'`{.Agda} 是 `# k`{.Agda} 的后继，`F'`{.Agda} 是 `envSet W k`{.Agda} 的 cons 像。目标是成员关系，所以 `recΩ`{.Agda} 打开它，`bothEx-out`{.Agda} 按 `entry-out`{.Agda} 步骤情形中的方式拆开它。
+对后继，归纳假设把 `k`{.Agda} 的标准条目放入 `E`{.Agda}。向上子句 `hup`{.Agda} 在该条目处读出，给出 `E`{.Agda} 的一个条目 `(n' , F')`{.Agda}，其中 `n'`{.Agda} 是 `# k`{.Agda} 的后继，`F'`{.Agda} 是 `envSet W k`{.Agda} 的 cons 像。目标是成员关系，所以 `recΩ`{.Agda} 打开它，`bothEx-out`{.Agda} 按 `entry-out`{.Agda} 步骤情形中的方式拆开它。
 <!--ja-->
-後者については、帰納法の仮定が `k`{.Agda} の標準項目を `E`{.Agda} に入れる。上向きの節 `hup`{.Agda} をその項目で読むと、`n'`{.Agda} が `# k`{.Agda} の後者で `F'`{.Agda} が `envSet W k`{.Agda} の cons 像である `E`{.Agda} の項目 `(n', F')`{.Agda} が得られる。目標は所属なので `recΩ`{.Agda} がそれを開き、`bothEx-out`{.Agda} が `entry-out`{.Agda} の段階の場合と同じように分解する。
+後者については、帰納法の仮定が `k`{.Agda} の標準項目を `E`{.Agda} に入れる。上向きの節 `hup`{.Agda} をその項目で読むと、`n'`{.Agda} が `# k`{.Agda} の後者で `F'`{.Agda} が `envSet W k`{.Agda} の cons 像である `E`{.Agda} の項目 `(n' , F')`{.Agda} が得られる。目標は所属なので `recΩ`{.Agda} がそれを開き、`bothEx-out`{.Agda} が `entry-out`{.Agda} の段階の場合と同じように分解する。
 <!--/-->
 
 ```agda
@@ -1990,11 +1990,11 @@ The upward clause says that every pair in `E`{.Agda} has a successor entry in `E
 ```
 
 <!--en-->
-The lemma `bothAll-in`{.Agda} reduces the claim to a pair `(n, F)`{.Agda} with an equation `e`{.Agda} of `p`{.Agda} with the ambient pair. By `read`{.Agda}, the member `p`{.Agda} is merely a standard entry for some `k`{.Agda}, and `recΩ`{.Agda} opens that, since the goal is a satisfaction, a null proposition.
+The lemma `bothAll-in`{.Agda} reduces the claim to a pair `(n , F)`{.Agda} with an equation `e`{.Agda} of `p`{.Agda} with the ambient pair. By `read`{.Agda}, the member `p`{.Agda} is merely a standard entry for some `k`{.Agda}, and `recΩ`{.Agda} opens that, since the goal is a satisfaction, a null proposition.
 <!--zh-->
-引理 `bothAll-in`{.Agda} 把断言化归为一个有序对 `(n, F)`{.Agda}，连同 `p`{.Agda} 与外围有序对相等的等式 `e`{.Agda}。由 `read`{.Agda}，成员 `p`{.Agda} 仅仅是某个 `k`{.Agda} 的标准条目，`recΩ`{.Agda} 打开它，因为目标是满足关系，是零化命题。
+引理 `bothAll-in`{.Agda} 把断言化归为一个有序对 `(n , F)`{.Agda}，连同 `p`{.Agda} 与外围有序对相等的等式 `e`{.Agda}。由 `read`{.Agda}，成员 `p`{.Agda} 仅仅是某个 `k`{.Agda} 的标准条目，`recΩ`{.Agda} 打开它，因为目标是满足关系，是零化命题。
 <!--ja-->
-補題 `bothAll-in`{.Agda} が主張を、対 `(n, F)`{.Agda} と、`p`{.Agda} が周囲の順序対に等しいという等式 `e`{.Agda} に帰着させる。`read`{.Agda} により、要素 `p`{.Agda} はある `k`{.Agda} の標準項目であり、目標が充足、すなわち零化命題なので、`recΩ`{.Agda} がそれを開く。
+補題 `bothAll-in`{.Agda} が主張を、対 `(n , F)`{.Agda} と、`p`{.Agda} が周囲の順序対に等しいという等式 `e`{.Agda} に帰着させる。`read`{.Agda} により、要素 `p`{.Agda} はある `k`{.Agda} の標準項目であり、目標が充足、すなわち零化命題なので、`recΩ`{.Agda} がそれを開く。
 <!--/-->
 
 ```agda

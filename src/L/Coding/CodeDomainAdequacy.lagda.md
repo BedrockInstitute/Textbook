@@ -155,19 +155,19 @@ module CodesSem (Wv Cv : V♯) where
 **Construction** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) The first three conditions all take an arity and a payload, so one signature serves for all five.
 
 - `AtomP`{.Agda} Merely, the payload is a pair of two term codes at the arity `ar`{.Agda}.
-- `BinP`{.Agda} Merely, the payload is a pair `(a, b)`{.Agda} such that the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}, the codes `a`{.Agda} and `b`{.Agda} at the same arity, belong to `Cv`{.Agda}.
+- `BinP`{.Agda} Merely, the payload is a pair `(a , b)`{.Agda} such that the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}, the codes `a`{.Agda} and `b`{.Agda} at the same arity, belong to `Cv`{.Agda}.
 - `ConP`{.Agda} The payload is the numeral zero. This is a plain equation, with no existential witness.
 <!--zh-->
 **构造** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) 前三个条件都以一个元数和一个载荷为参数，所以五个条件共用同一个签名。
 
 - `AtomP`{.Agda} 载荷仅仅是元数 `ar`{.Agda} 处两个词项码所成的有序对。
-- `BinP`{.Agda} 载荷仅仅是有序对 `(a, b)`{.Agda}，使得键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，即同一元数处的码 `a`{.Agda} 与 `b`{.Agda}，都属于 `Cv`{.Agda}。
+- `BinP`{.Agda} 载荷仅仅是有序对 `(a , b)`{.Agda}，使得键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，即同一元数处的码 `a`{.Agda} 与 `b`{.Agda}，都属于 `Cv`{.Agda}。
 - `ConP`{.Agda} 载荷是数码零。这是一个单纯的等式，不含存在见证。
 <!--ja-->
 **構成** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) 最初の三つの条件はどれもアリティとペイロードを取るので、五つの条件が一つのシグネチャを共有する。
 
 - `AtomP`{.Agda} 単に存在する形で、ペイロードはアリティ `ar`{.Agda} での二つの項の符号の順序対である。
-- `BinP`{.Agda} 単に存在する形で、ペイロードは順序対 `(a, b)`{.Agda} であり、同じアリティでの符号 `a`{.Agda} と `b`{.Agda} の鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} がともに `Cv`{.Agda} に属する。
+- `BinP`{.Agda} 単に存在する形で、ペイロードは順序対 `(a , b)`{.Agda} であり、同じアリティでの符号 `a`{.Agda} と `b`{.Agda} の鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} がともに `Cv`{.Agda} に属する。
 - `ConP`{.Agda} ペイロードは数項の零である。これは単なる等式であり、存在の証人を含まない。
 <!--/-->
 
@@ -182,17 +182,17 @@ module CodesSem (Wv Cv : V♯) where
 **Construction** (`QuP`{.Agda} `BqP`{.Agda}) The two quantifier conditions move to the successor arity, because the body of a quantifier binds one more variable.
 
 - `QuP`{.Agda} The key `pr (sucV ar) r`{.Agda}, of the successor arity with the payload as its code, belongs to `Cv`{.Agda}. This is a membership, not an existential.
-- `BqP`{.Agda} Merely, the payload is a pair `(t, a)`{.Agda} of a term code `t`{.Agda} at the arity `ar`{.Agda} and a body code `a`{.Agda} such that `pr (sucV ar) a`{.Agda} belongs to `Cv`{.Agda}.
+- `BqP`{.Agda} Merely, the payload is a pair `(t , a)`{.Agda} of a term code `t`{.Agda} at the arity `ar`{.Agda} and a body code `a`{.Agda} such that `pr (sucV ar) a`{.Agda} belongs to `Cv`{.Agda}.
 <!--zh-->
 **构造** (`QuP`{.Agda} `BqP`{.Agda}) 两个量词条件移到后继元数，因为量词的主体多约束一个变元。
 
 - `QuP`{.Agda} 以后继元数为元数、以载荷为码的键 `pr (sucV ar) r`{.Agda} 属于 `Cv`{.Agda}。这是一个成员关系，不是存在量化。
-- `BqP`{.Agda} 载荷仅仅是有序对 `(t, a)`{.Agda}，其中 `t`{.Agda} 是元数 `ar`{.Agda} 处的词项码，`a`{.Agda} 是主体的码，使得 `pr (sucV ar) a`{.Agda} 属于 `Cv`{.Agda}。
+- `BqP`{.Agda} 载荷仅仅是有序对 `(t , a)`{.Agda}，其中 `t`{.Agda} 是元数 `ar`{.Agda} 处的词项码，`a`{.Agda} 是主体的码，使得 `pr (sucV ar) a`{.Agda} 属于 `Cv`{.Agda}。
 <!--ja-->
 **構成** (`QuP`{.Agda} `BqP`{.Agda}) 二つの量化子の条件は後者のアリティへ移る。量化子の本体がもう一つ変数を束縛するからである。
 
 - `QuP`{.Agda} 後者のアリティをアリティとし、ペイロードを符号とする鍵 `pr (sucV ar) r`{.Agda} が `Cv`{.Agda} に属する。これは所属であり、存在量化ではない。
-- `BqP`{.Agda} 単に存在する形で、ペイロードは順序対 `(t, a)`{.Agda} であり、`t`{.Agda} はアリティ `ar`{.Agda} での項の符号、`a`{.Agda} は本体の符号で、`pr (sucV ar) a`{.Agda} が `Cv`{.Agda} に属する。
+- `BqP`{.Agda} 単に存在する形で、ペイロードは順序対 `(t , a)`{.Agda} であり、`t`{.Agda} はアリティ `ar`{.Agda} での項の符号、`a`{.Agda} は本体の符号で、`pr (sucV ar) a`{.Agda} が `Cv`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -1187,15 +1187,15 @@ Tag nine is `bq-in`{.Agda}, and the numbers above nine again use the identity of
 <!--en-->
 ## Reading the ten-way test
 
-A tagged payload passes the test `ten`{.Agda} when it passes the test `at j`{.Agda} for one of the ten tags `j`{.Agda}. The test for a tag `j`{.Agda} splits the tagged payload into the tag, held at the position `N j`{.Agda}, and a payload, and applies the payload formula of that tag. The module below reads the whole test as the statement `Key A P`{.Agda}. It fixes an environment `δ`{.Agda} of seven further entries, those that the shape test sits under, in which the arity `A`{.Agda} is at the position `i3`{.Agda} and the tagged payload `P`{.Agda} at `i0`{.Agda}. The hypothesis `tg`{.Agda} again fixes the tags. We write `Cv`{.Agda} and `Wv`{.Agda} for the values at the shifted positions of `C`{.Agda} and `w`{.Agda}.
+A tagged payload passes the test `Sh.ten`{.Agda} when it passes the test `at j`{.Agda} for one of the ten tags `j`{.Agda}. The test for a tag `j`{.Agda} splits the tagged payload into the tag, held at the position `N j`{.Agda}, and a payload, and applies the payload formula of that tag. The module below reads the whole test as the statement `Key A P`{.Agda}. It fixes an environment `δ`{.Agda} of seven further entries, those that the shape test sits under, in which the arity `A`{.Agda} is at the position `i3`{.Agda} and the tagged payload `P`{.Agda} at `i0`{.Agda}. The hypothesis `tg`{.Agda} again fixes the tags. We write `Cv`{.Agda} and `Wv`{.Agda} for the values at the shifted positions of `C`{.Agda} and `w`{.Agda}.
 <!--zh-->
 ## 读取十路检验
 
-带标签的载荷通过检验 `ten`{.Agda}，当且仅当它对十个标签 `j`{.Agda} 之一通过检验 `at j`{.Agda}。标签 `j`{.Agda} 的检验把带标签的载荷分成标签 (保存在位置 `N j`{.Agda}) 与载荷两部分，再应用该标签的载荷公式。下面的模块把整个检验读成断言 `Key A P`{.Agda}。它固定一个多出七项的环境 `δ`{.Agda}，那七项是形状检验所处的约束子，其中元数 `A`{.Agda} 位于位置 `i3`{.Agda}，带标签的载荷 `P`{.Agda} 位于 `i0`{.Agda}。假设 `tg`{.Agda} 同样确定各个标签。我们用 `Cv`{.Agda} 与 `Wv`{.Agda} 记 `C`{.Agda} 与 `w`{.Agda} 移动后位置处的值。
+带标签的载荷通过检验 `Sh.ten`{.Agda}，当且仅当它对十个标签 `j`{.Agda} 之一通过检验 `at j`{.Agda}。标签 `j`{.Agda} 的检验把带标签的载荷分成标签 (保存在位置 `N j`{.Agda}) 与载荷两部分，再应用该标签的载荷公式。下面的模块把整个检验读成断言 `Key A P`{.Agda}。它固定一个多出七项的环境 `δ`{.Agda}，那七项是形状检验所处的约束子，其中元数 `A`{.Agda} 位于位置 `i3`{.Agda}，带标签的载荷 `P`{.Agda} 位于 `i0`{.Agda}。假设 `tg`{.Agda} 同样确定各个标签。我们用 `Cv`{.Agda} 与 `Wv`{.Agda} 记 `C`{.Agda} 与 `w`{.Agda} 移动后位置处的值。
 <!--ja-->
 ## 十通りの検査を読む
 
-タグ付きのペイロードが検査 `ten`{.Agda} を通るのは、十個のタグ `j`{.Agda} のうちのどれかについて検査 `at j`{.Agda} を通るときである。タグ `j`{.Agda} の検査は、タグ付きのペイロードを、位置 `N j`{.Agda} に保持されたタグとペイロードに分け、そのタグのペイロードの論理式を適用する。次のモジュールは、検査全体を主張 `Key A P`{.Agda} として読む。このモジュールは、形の検査が置かれる七つの束縛子の分だけ長い環境 `δ`{.Agda} を固定する。その中でアリティ `A`{.Agda} は位置 `i3`{.Agda}、タグ付きのペイロード `P`{.Agda} は `i0`{.Agda} にある。仮定 `tg`{.Agda} はここでもタグを固定する。ずらした `C`{.Agda} と `w`{.Agda} の位置にある値を `Cv`{.Agda} と `Wv`{.Agda} と書く。
+タグ付きのペイロードが検査 `Sh.ten`{.Agda} を通るのは、十個のタグ `j`{.Agda} のうちのどれかについて検査 `at j`{.Agda} を通るときである。タグ `j`{.Agda} の検査は、タグ付きのペイロードを、位置 `N j`{.Agda} に保持されたタグとペイロードに分け、そのタグのペイロードの論理式を適用する。次のモジュールは、検査全体を主張 `Key A P`{.Agda} として読む。このモジュールは、形の検査が置かれる七つの束縛子の分だけ長い環境 `δ`{.Agda} を固定する。その中でアリティ `A`{.Agda} は位置 `i3`{.Agda}、タグ付きのペイロード `P`{.Agda} は `i0`{.Agda} にある。仮定 `tg`{.Agda} はここでもタグを固定する。ずらした `C`{.Agda} と `w`{.Agda} の位置にある値を `Cv`{.Agda} と `Wv`{.Agda} と書く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1720,11 +1720,11 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 ```
 
 <!--en-->
-**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar', a)`{.Agda} whose arity `ar'`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
+**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar' , a)`{.Agda} whose arity `ar'`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
 <!--zh-->
-**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar', a)`{.Agda} 且元数 `ar'`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
+**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar' , a)`{.Agda} 且元数 `ar'`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
 <!--ja-->
-**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar', a)`{.Agda} であり、そのアリティ `ar'`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
+**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar' , a)`{.Agda} であり、そのアリティ `ar'`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -2085,7 +2085,7 @@ The key itself is the sheaf existential that is eliminated.
 <!--en-->
 ### Recovering term witnesses
 
-The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term tags by the atoms `tagAtL`{.Agda} instead of by positions that hold them. Soundness must supply this form, so the term condition `IsTmV`{.Agda} has to be converted into it.
+The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term tags by the atoms [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} instead of by positions that hold them. Soundness must supply this form, so the term condition `IsTmV`{.Agda} has to be converted into it.
 
 **Lemma** (`tmWit`{.Agda}) For positions `ti`{.Agda}, `Ni`{.Agda} and `Ai`{.Agda} of an environment, the statement `IsTmV`{.Agda} about the values at the code, the arity and the constants gives the satisfaction of `isTmAt ti Ni Ai`{.Agda}.
 
@@ -2093,7 +2093,7 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 <!--zh-->
 ### 恢复词项见证
 
-形状一章用 `isTmAt`{.Agda} 书写词项码，它用原子 `tagAtL`{.Agda} 给两个词项标签命名，而不是用保存标签的位置。可靠性必须提供这种形式，所以要把词项条件 `IsTmV`{.Agda} 转换成它。
+形状一章用 `isTmAt`{.Agda} 书写词项码，它用原子 [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} 给两个词项标签命名，而不是用保存标签的位置。可靠性必须提供这种形式，所以要把词项条件 `IsTmV`{.Agda} 转换成它。
 
 **引理** (`tmWit`{.Agda}) 对环境的位置 `ti`{.Agda}、`Ni`{.Agda} 与 `Ai`{.Agda}，关于码、元数与常元处的值的断言 `IsTmV`{.Agda}，给出 `isTmAt ti Ni Ai`{.Agda} 的满足关系。
 
@@ -2101,7 +2101,7 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 <!--ja-->
 ### 項の証人を取り戻す
 
-形の章は項の符号を `isTmAt`{.Agda} で書く。これは二つの項のタグを、それを保持する位置ではなく原子 `tagAtL`{.Agda} で名指す。健全性はこの形を与えなければならないので、項の条件 `IsTmV`{.Agda} をそれに変換する必要がある。
+形の章は項の符号を `isTmAt`{.Agda} で書く。これは二つの項のタグを、それを保持する位置ではなく原子 [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} で名指す。健全性はこの形を与えなければならないので、項の条件 `IsTmV`{.Agda} をそれに変換する必要がある。
 
 **補題** (`tmWit`{.Agda}) 環境の位置 `ti`{.Agda}、`Ni`{.Agda}、`Ai`{.Agda} について、符号、アリティ、定数にある値についての主張 `IsTmV`{.Agda} は、`isTmAt ti Ni Ai`{.Agda} の充足を与える。
 
@@ -2667,11 +2667,11 @@ The unbounded quantifiers use `unSuccClosed-in`{.Agda} with `at`{.Agda}, and the
 ```
 
 <!--en-->
-**Proof** The shape data of `c`{.Agda} is a sheaf existential given by `shape-out`{.Agda}, and `bind♯`{.Agda} opens it, since the goal is again a sheaf existential. It gives the tower entry `(ar, F)`{.Agda}, the payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with their pair.
+**Proof** The shape data of `c`{.Agda} is a sheaf existential given by `shape-out`{.Agda}, and `bind♯`{.Agda} opens it, since the goal is again a sheaf existential. It gives the tower entry `(ar , F)`{.Agda}, the payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with their pair.
 <!--zh-->
-**证明** `c`{.Agda} 的形状数据是由 `shape-out`{.Agda} 给出的层化存在量化，目标仍是层化存在量化，所以用 `bind♯`{.Agda} 打开它。它给出塔的条目 `(ar, F)`{.Agda}、载荷 `p`{.Agda} 以及 `c`{.Agda} 等于二者有序对的等式 `ec`{.Agda}。
+**证明** `c`{.Agda} 的形状数据是由 `shape-out`{.Agda} 给出的层化存在量化，目标仍是层化存在量化，所以用 `bind♯`{.Agda} 打开它。它给出塔的条目 `(ar , F)`{.Agda}、载荷 `p`{.Agda} 以及 `c`{.Agda} 等于二者有序对的等式 `ec`{.Agda}。
 <!--ja-->
-**証明** `c`{.Agda} の形のデータは `shape-out`{.Agda} が与える層化存在量化で、目標もまた層化存在量化なので、`bind♯`{.Agda} でそれを開く。塔の項目 `(ar, F)`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が二つの順序対に等しいという等式 `ec`{.Agda} が得られる。
+**証明** `c`{.Agda} の形のデータは `shape-out`{.Agda} が与える層化存在量化で、目標もまた層化存在量化なので、`bind♯`{.Agda} でそれを開く。塔の項目 `(ar , F)`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が二つの順序対に等しいという等式 `ec`{.Agda} が得られる。
 <!--/-->
 
 ```agda

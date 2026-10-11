@@ -643,25 +643,25 @@ Each step yields a triple: the witness, its membership in the bounding set, and 
 <!--en-->
 For the backward direction, let `i`{.Agda} and `v`{.Agda} be given with `P ≡ pr i v`{.Agda} and `P' ≡ pr (sucV i) v`{.Agda}. The witnesses are chosen to match the nesting of the quantifiers.
 
-- `c := ⁅ i , v ⁆`{.Agda} is the second member of `P`{.Agda}, by `∈pair-introR`{.Agda}.
+- `c`{.Agda}, defined as `⁅ i , v ⁆`{.Agda}, is the second member of `P`{.Agda}, by `∈pair-introR`{.Agda}.
 - `i`{.Agda} and `v`{.Agda} are the two members of `c`{.Agda}, by `∈pair-introL`{.Agda} and `∈pair-introR`{.Agda}.
-- `c' := ⁅ sucV i , v ⁆`{.Agda} is the second member of `P'`{.Agda}, and `sucV i`{.Agda} is its first member.
+- `c'`{.Agda}, defined as `⁅ sucV i , v ⁆`{.Agda}, is the second member of `P'`{.Agda}, and `sucV i`{.Agda} is its first member.
 
 The three satisfactions are the equations `eP`{.Agda} and `eP'`{.Agda} and the reflexivity of `sucV i`{.Agda}, each moved into the extended environment by the adequacy theorems, read backwards.
 <!--zh-->
 反向时，设 `i`{.Agda} 与 `v`{.Agda} 满足 `P ≡ pr i v`{.Agda} 与 `P' ≡ pr (sucV i) v`{.Agda}。见证按量词的嵌套方式选取。
 
-- `c := ⁅ i , v ⁆`{.Agda} 是 `P`{.Agda} 的第二个成员，由 `∈pair-introR`{.Agda} 得出。
+- `c`{.Agda} (定义为 `⁅ i , v ⁆`{.Agda}) 是 `P`{.Agda} 的第二个成员，由 `∈pair-introR`{.Agda} 得出。
 - `i`{.Agda} 与 `v`{.Agda} 是 `c`{.Agda} 的两个成员，由 `∈pair-introL`{.Agda} 与 `∈pair-introR`{.Agda} 得出。
-- `c' := ⁅ sucV i , v ⁆`{.Agda} 是 `P'`{.Agda} 的第二个成员，`sucV i`{.Agda} 是它的第一个成员。
+- `c'`{.Agda} (定义为 `⁅ sucV i , v ⁆`{.Agda}) 是 `P'`{.Agda} 的第二个成员，`sucV i`{.Agda} 是它的第一个成员。
 
 三个满足关系就是等式 `eP`{.Agda}、`eP'`{.Agda} 以及 `sucV i`{.Agda} 的自反性，每个都由倒着读的充分性定理搬运到扩展环境中。
 <!--ja-->
 逆方向では、`P ≡ pr i v`{.Agda} と `P' ≡ pr (sucV i) v`{.Agda} を満たす `i`{.Agda} と `v`{.Agda} が与えられたとする。証人は量化子の入れ子に合わせて選ぶ。
 
-- `c := ⁅ i , v ⁆`{.Agda} は `P`{.Agda} の第二の成員であり、`∈pair-introR`{.Agda} による。
+- `c`{.Agda} (`⁅ i , v ⁆`{.Agda} と定める) は `P`{.Agda} の第二の成員であり、`∈pair-introR`{.Agda} による。
 - `i`{.Agda} と `v`{.Agda} は `c`{.Agda} の二つの成員であり、`∈pair-introL`{.Agda} と `∈pair-introR`{.Agda} による。
-- `c' := ⁅ sucV i , v ⁆`{.Agda} は `P'`{.Agda} の第二の成員であり、`sucV i`{.Agda} はその第一の成員である。
+- `c'`{.Agda} (`⁅ sucV i , v ⁆`{.Agda} と定める) は `P'`{.Agda} の第二の成員であり、`sucV i`{.Agda} はその第一の成員である。
 
 三つの充足関係は、等式 `eP`{.Agda}、`eP'`{.Agda} と `sucV i`{.Agda} の反射性であり、それぞれ逆向きに読んだ妥当性定理によって拡張環境に運ばれる。
 <!--/-->
@@ -672,11 +672,11 @@ The three satisfactions are the equations `eP`{.Agda} and `eP'`{.Agda} and the r
 ```
 
 <!--en-->
-Since `pr i v`{.Agda} is the Kuratowski pair of `⁅ i ⁆s`{.Agda} and `⁅ i , v ⁆`{.Agda}, the set `c := ⁅ i , v ⁆`{.Agda} is its second member by `∈pair-introR`{.Agda}. The equation `eP`{.Agda} transports this membership from `pr i v`{.Agda} to `P`{.Agda}.
+Since `pr i v`{.Agda} is the Kuratowski pair of `⁅ i ⁆s`{.Agda} and `⁅ i , v ⁆`{.Agda}, the set `c`{.Agda}, defined as `⁅ i , v ⁆`{.Agda}, is its second member by `∈pair-introR`{.Agda}. The equation `eP`{.Agda} transports this membership from `pr i v`{.Agda} to `P`{.Agda}.
 <!--zh-->
-由于 `pr i v`{.Agda} 是 `⁅ i ⁆s`{.Agda} 与 `⁅ i , v ⁆`{.Agda} 的 Kuratowski 对，由 `∈pair-introR`{.Agda}，集合 `c := ⁅ i , v ⁆`{.Agda} 是它的第二个成员。等式 `eP`{.Agda} 把这个成员关系从 `pr i v`{.Agda} 搬运到 `P`{.Agda}。
+由于 `pr i v`{.Agda} 是 `⁅ i ⁆s`{.Agda} 与 `⁅ i , v ⁆`{.Agda} 的 Kuratowski 对，由 `∈pair-introR`{.Agda}，集合 `c`{.Agda} (定义为 `⁅ i , v ⁆`{.Agda}) 是它的第二个成员。等式 `eP`{.Agda} 把这个成员关系从 `pr i v`{.Agda} 搬运到 `P`{.Agda}。
 <!--ja-->
-`pr i v`{.Agda} は `⁅ i ⁆s`{.Agda} と `⁅ i , v ⁆`{.Agda} の Kuratowski 対なので、`∈pair-introR`{.Agda} により集合 `c := ⁅ i , v ⁆`{.Agda} はその第二の成員である。等式 `eP`{.Agda} がこの所属を `pr i v`{.Agda} から `P`{.Agda} へ運ぶ。
+`pr i v`{.Agda} は `⁅ i ⁆s`{.Agda} と `⁅ i , v ⁆`{.Agda} の Kuratowski 対なので、`∈pair-introR`{.Agda} により集合 `c`{.Agda} (`⁅ i , v ⁆`{.Agda} と定める) はその第二の成員である。等式 `eP`{.Agda} がこの所属を `pr i v`{.Agda} から `P`{.Agda} へ運ぶ。
 <!--/-->
 
 ```agda
@@ -699,11 +699,11 @@ Inside `c`{.Agda}, the index `i`{.Agda} is the left member and the value `v`{.Ag
 ```
 
 <!--en-->
-The quantifiers over `p'`{.Agda} are treated in the same way. The set `c' := ⁅ sucV i , v ⁆`{.Agda} is the second member of `pr (sucV i) v`{.Agda}, and the equation `eP'`{.Agda} moves this membership to `P'`{.Agda}.
+The quantifiers over `p'`{.Agda} are treated in the same way. The set `c'`{.Agda}, defined as `⁅ sucV i , v ⁆`{.Agda}, is the second member of `pr (sucV i) v`{.Agda}, and the equation `eP'`{.Agda} moves this membership to `P'`{.Agda}.
 <!--zh-->
-关于 `p'`{.Agda} 的量词同样处理。集合 `c' := ⁅ sucV i , v ⁆`{.Agda} 是 `pr (sucV i) v`{.Agda} 的第二个成员，等式 `eP'`{.Agda} 把这个成员关系搬到 `P'`{.Agda}。
+关于 `p'`{.Agda} 的量词同样处理。集合 `c'`{.Agda} (定义为 `⁅ sucV i , v ⁆`{.Agda}) 是 `pr (sucV i) v`{.Agda} 的第二个成员，等式 `eP'`{.Agda} 把这个成员关系搬到 `P'`{.Agda}。
 <!--ja-->
-`p'`{.Agda} についての量化子も同じように扱う。集合 `c' := ⁅ sucV i , v ⁆`{.Agda} は `pr (sucV i) v`{.Agda} の第二の成員であり、等式 `eP'`{.Agda} がこの所属を `P'`{.Agda} へ移す。
+`p'`{.Agda} についての量化子も同じように扱う。集合 `c'`{.Agda} (`⁅ sucV i , v ⁆`{.Agda} と定める) は `pr (sucV i) v`{.Agda} の第二の成員であり、等式 `eP'`{.Agda} がこの所属を `P'`{.Agda} へ移す。
 <!--/-->
 
 ```agda
@@ -714,11 +714,11 @@ The quantifiers over `p'`{.Agda} are treated in the same way. The set `c' := ⁅
 ```
 
 <!--en-->
-The last witness is `j := sucV i`{.Agda}, the left member of `c'`{.Agda}. All five witnesses are now chosen, and what remains is the satisfaction of the body in the environment `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda}.
+The last witness is `j`{.Agda}, defined as `sucV i`{.Agda}; it is the left member of `c'`{.Agda}. All five witnesses are now chosen, and what remains is the satisfaction of the body in the environment `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda}.
 <!--zh-->
-最后一个见证是 `j := sucV i`{.Agda}，它是 `c'`{.Agda} 的左成员。五个见证至此都已选定，剩下的是公式主体在环境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} 中的满足关系。
+最后一个见证是 `j`{.Agda} (定义为 `sucV i`{.Agda})，它是 `c'`{.Agda} 的左成员。五个见证至此都已选定，剩下的是公式主体在环境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} 中的满足关系。
 <!--ja-->
-最後の証人は `j := sucV i`{.Agda} であり、`c'`{.Agda} の左の成員である。これで五つの証人がすべて選ばれ、残るのは環境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} での本体の充足関係である。
+最後の証人は `j`{.Agda} (`sucV i`{.Agda} と定める) であり、`c'`{.Agda} の左の成員である。これで五つの証人がすべて選ばれ、残るのは環境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} での本体の充足関係である。
 <!--/-->
 
 ```agda
@@ -805,19 +805,19 @@ The backward implication applies `build`{.Agda} after eliminating the sheaf exis
 <!--en-->
 ## The entry at index zero
 
-The first entry of `env (cons m g)`{.Agda} is the pair `pr ∅ m`{.Agda}, whose index is the empty set. The formulas of this chapter use variables only, so there is no variable at hand that denotes `∅`{.Agda}. The empty set is expressed by its defining property instead: a set `z`{.Agda} is empty when every `y`{.Agda} in `z`{.Agda} yields a contradiction. This is the bounded formula `∀̇∈ (var zero) ⊥̇`{.Agda} for the innermost variable. Three readers parallel `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, with the empty set in the place of the element `u`{.Agda}.
+The first entry of `env (cons m g)`{.Agda} is the pair `pr ∅ m`{.Agda}, whose index is the empty set. The formulas of this chapter use variables only, so there is no variable at hand that denotes `∅`{.Agda}. The empty set is expressed by its defining property instead: a set `z`{.Agda} is empty when every `y`{.Agda} in `z`{.Agda} yields a contradiction. This is the bounded formula `∀̇∈ (var zero) ⊥̇`{.Agda} for the innermost variable. Three readers parallel [sglAt](L.Coding.PairFormulas.html#sglAt){.Agda}, [pairAt](L.Coding.PairFormulas.html#pairAt){.Agda} and `prAt`{.Agda}, with the empty set in the place of the element `u`{.Agda}.
 
 **Construction** (`sgl0At`{.Agda}) The formula `sgl0At k`{.Agda} says that the set at `k`{.Agda} has an empty member and that all of its members are empty. This is the singleton of the empty set.
 <!--zh-->
 ## 下标零处的条目
 
-`env (cons m g)`{.Agda} 的第一个条目是有序对 `pr ∅ m`{.Agda}，其下标是空集。本章的公式只使用变元，所以手头没有指称 `∅`{.Agda} 的变元。空集改由其定义性质来表达：集合 `z`{.Agda} 是空集，当且仅当 `z`{.Agda} 中的任何 `y`{.Agda} 都导出矛盾。对最内层的变元，这就是有界公式 `∀̇∈ (var zero) ⊥̇`{.Agda}。三个读取公式分别对应 `sglAt`{.Agda}、`pairAt`{.Agda} 与 `prAt`{.Agda}，只是以空集代替元素 `u`{.Agda}。
+`env (cons m g)`{.Agda} 的第一个条目是有序对 `pr ∅ m`{.Agda}，其下标是空集。本章的公式只使用变元，所以手头没有指称 `∅`{.Agda} 的变元。空集改由其定义性质来表达：集合 `z`{.Agda} 是空集，当且仅当 `z`{.Agda} 中的任何 `y`{.Agda} 都导出矛盾。对最内层的变元，这就是有界公式 `∀̇∈ (var zero) ⊥̇`{.Agda}。三个读取公式分别对应 [sglAt](L.Coding.PairFormulas.html#sglAt){.Agda}、[pairAt](L.Coding.PairFormulas.html#pairAt){.Agda} 与 `prAt`{.Agda}，只是以空集代替元素 `u`{.Agda}。
 
 **构造** (`sgl0At`{.Agda}) 公式 `sgl0At k`{.Agda} 说：位置 `k`{.Agda} 处的集合有一个空成员，并且它的所有成员都是空集。这就是空集的单元素集。
 <!--ja-->
 ## 添字零の項目
 
-`env (cons m g)`{.Agda} の最初の項目は対 `pr ∅ m`{.Agda} であり、その添字は空集合である。本章の論理式は変数だけを使うので、`∅`{.Agda} を指す変数は手元にない。そこで空集合をその定義的な性質で表す。集合 `z`{.Agda} が空であるとは、`z`{.Agda} のどの `y`{.Agda} からも矛盾が導かれることである。最も内側の変数についてこれは有界論理式 `∀̇∈ (var zero) ⊥̇`{.Agda} である。三つの読解式は `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} に並行し、要素 `u`{.Agda} の代わりに空集合を使う。
+`env (cons m g)`{.Agda} の最初の項目は対 `pr ∅ m`{.Agda} であり、その添字は空集合である。本章の論理式は変数だけを使うので、`∅`{.Agda} を指す変数は手元にない。そこで空集合をその定義的な性質で表す。集合 `z`{.Agda} が空であるとは、`z`{.Agda} のどの `y`{.Agda} からも矛盾が導かれることである。最も内側の変数についてこれは有界論理式 `∀̇∈ (var zero) ⊥̇`{.Agda} である。三つの読解式は [sglAt](L.Coding.PairFormulas.html#sglAt){.Agda}、[pairAt](L.Coding.PairFormulas.html#pairAt){.Agda}、`prAt`{.Agda} に並行し、要素 `u`{.Agda} の代わりに空集合を使う。
 
 **構成** (`sgl0At`{.Agda}) 論理式 `sgl0At k`{.Agda} は、位置 `k`{.Agda} の集合が空の成員をもち、そのすべての成員が空であることを述べる。これは空集合の一元集合である。
 <!--/-->
@@ -859,15 +859,15 @@ tag0At s x = (∃̇∈ (var s) (sgl0At zero))
 ```
 
 <!--en-->
-The adequacy theorem for `tag0At`{.Agda} should follow from `prChar-fwd`{.Agda} and `prChar-bwd`{.Agda}. Those lemmas, however, speak of the condition `SglOf ∅`{.Agda}, with `∅`{.Agda} as an element, whereas the semantics of `sgl0At`{.Agda} speaks of emptiness. We therefore name the semantic side and compare. A set is empty when it has no member, in the universe level of the semantics.
+The adequacy theorem for `tag0At`{.Agda} should follow from `prChar-fwd`{.Agda} and `prChar-bwd`{.Agda}. Those lemmas, however, speak of the condition [SglOf](L.Coding.PairFormulas.html#SglOf){.Agda} at `∅`{.Agda}, with `∅`{.Agda} as an element, whereas the semantics of `sgl0At`{.Agda} speaks of emptiness. We therefore name the semantic side and compare. A set is empty when it has no member, in the universe level of the semantics.
 
 **Definition** (`Empty'`{.Agda}) The type `Empty' z`{.Agda} says that every `y`{.Agda} in `z`{.Agda} yields the empty type.
 <!--zh-->
-`tag0At`{.Agda} 的充分性定理应当由 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 推出。但这两条引理谈论的是以 `∅`{.Agda} 为元素的条件 `SglOf ∅`{.Agda}，而 `sgl0At`{.Agda} 的语义谈论的是空性。所以我们给语义一侧命名，再作比较。集合是空的，当且仅当它没有成员，这里取语义所在的宇宙等级。
+`tag0At`{.Agda} 的充分性定理应当由 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 推出。但这两条引理谈论的是以 `∅`{.Agda} 为元素的条件，即 `∅`{.Agda} 处的 [SglOf](L.Coding.PairFormulas.html#SglOf){.Agda}，而 `sgl0At`{.Agda} 的语义谈论的是空性。所以我们给语义一侧命名，再作比较。集合是空的，当且仅当它没有成员，这里取语义所在的宇宙等级。
 
 **定义** (`Empty'`{.Agda}) 类型 `Empty' z`{.Agda} 说：`z`{.Agda} 中的每个 `y`{.Agda} 都导出空类型。
 <!--ja-->
-`tag0At`{.Agda} の妥当性定理は `prChar-fwd`{.Agda} と `prChar-bwd`{.Agda} から従うはずである。しかしこれらの補題が語るのは `∅`{.Agda} を要素とする条件 `SglOf ∅`{.Agda} であり、`sgl0At`{.Agda} の意味論が語るのは空であることである。そこで意味論の側に名前を付けて比較する。集合が空であるとは成員をもたないことであり、ここでは意味論の宇宙レベルで考える。
+`tag0At`{.Agda} の妥当性定理は `prChar-fwd`{.Agda} と `prChar-bwd`{.Agda} から従うはずである。しかしこれらの補題が語るのは `∅`{.Agda} を要素とする条件、すなわち `∅`{.Agda} での [SglOf](L.Coding.PairFormulas.html#SglOf){.Agda} であり、`sgl0At`{.Agda} の意味論が語るのは空であることである。そこで意味論の側に名前を付けて比較する。集合が空であるとは成員をもたないことであり、ここでは意味論の宇宙レベルで考える。
 
 **定義** (`Empty'`{.Agda}) 型 `Empty' z`{.Agda} は、`z`{.Agda} のどの `y`{.Agda} からも空型が導かれることを述べる。
 <!--/-->
@@ -1701,11 +1701,11 @@ The witness in `E'`{.Agda} is the entry of `G'`{.Agda} at the successor index `s
 ```
 
 <!--en-->
-The shift relation is again produced from adequacy read backwards, with `a := # (toℕ j)`{.Agda} and `b := g j`{.Agda}. The first equation is `p ≡ pr a b`{.Agda}, which is the reverse of the index equation. The second holds by `refl`{.Agda}, because the entry at `suc j`{.Agda} is `pr (sucV a) b`{.Agda} by the definition of `#_`{.Agda}.
+The shift relation is again produced from adequacy read backwards, with `a`{.Agda} defined as `# (toℕ j)`{.Agda} and `b`{.Agda} as `g j`{.Agda}. The first equation is `p ≡ pr a b`{.Agda}, which is the reverse of the index equation. The second holds by `refl`{.Agda}, because the entry at `suc j`{.Agda} is `pr (sucV a) b`{.Agda} by the definition of `#_`{.Agda}.
 <!--zh-->
-移位关系同样由倒着读的充分性定理产生，其中 `a := # (toℕ j)`{.Agda}，`b := g j`{.Agda}。第一个等式 `p ≡ pr a b`{.Agda} 是下标等式的反向。第二个由 `refl`{.Agda} 成立，因为按 `#_`{.Agda} 的定义，`suc j`{.Agda} 处的条目就是 `pr (sucV a) b`{.Agda}。
+移位关系同样由倒着读的充分性定理产生，其中 `a`{.Agda} 定义为 `# (toℕ j)`{.Agda}，`b`{.Agda} 定义为 `g j`{.Agda}。第一个等式 `p ≡ pr a b`{.Agda} 是下标等式的反向。第二个由 `refl`{.Agda} 成立，因为按 `#_`{.Agda} 的定义，`suc j`{.Agda} 处的条目就是 `pr (sucV a) b`{.Agda}。
 <!--ja-->
-移動関係はここでも逆向きに読んだ妥当性定理から作られ、`a := # (toℕ j)`{.Agda}、`b := g j`{.Agda} とする。第一の等式 `p ≡ pr a b`{.Agda} は添字の等式を逆にしたものである。第二の等式は `refl`{.Agda} で成り立つ。`#_`{.Agda} の定義により、`suc j`{.Agda} での項目はちょうど `pr (sucV a) b`{.Agda} だからである。
+移動関係はここでも逆向きに読んだ妥当性定理から作られ、`a`{.Agda} を `# (toℕ j)`{.Agda}、`b`{.Agda} を `g j`{.Agda} とする。第一の等式 `p ≡ pr a b`{.Agda} は添字の等式を逆にしたものである。第二の等式は `refl`{.Agda} で成り立つ。`#_`{.Agda} の定義により、`suc j`{.Agda} での項目はちょうど `pr (sucV a) b`{.Agda} だからである。
 <!--/-->
 
 ```agda

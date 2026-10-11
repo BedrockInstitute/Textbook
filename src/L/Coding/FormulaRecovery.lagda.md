@@ -123,11 +123,11 @@ keyOf-fst n x = prʟ-fst (numeralL n) x ∙ cong₂ pr (numeralL-fst n) refl
 ```
 
 <!--en-->
-**Definition** (`Coded`{.Agda}) For an alphabet, that is, a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, a set `x`{.Agda} is coded at arity `n`{.Agda} when it merely is the code of a formula over `K`{.Agda} in `n`{.Agda} variables. The code of a formula `φ`{.Agda} is `⌜ mapFo f φ ⌝`{.Agda}, the constants being sent into the hierarchy by `f`{.Agda}. The existence is a sheaf existential, so no formula is selected.
+**Definition** (`Coded`{.Agda}) For an alphabet, that is, a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, a set `x`{.Agda} is coded at arity `n`{.Agda} when it merely is the code of a formula over `K`{.Agda} in `n`{.Agda} variables. The code of a formula `φ`{.Agda} is `VCode.⌜ mapFo f φ ⌝`{.Agda}, the constants being sent into the hierarchy by `f`{.Agda}. The existence is a sheaf existential, so no formula is selected.
 <!--zh-->
-**定义** (`Coded`{.Agda}) 对一个字母表，即带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入[层级]{.term-ref #hierarchy}。这里的存在是层化存在量化，所以并不选出某个公式。
+**定义** (`Coded`{.Agda}) 对一个字母表，即带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `VCode.⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入[层级]{.term-ref #hierarchy}。这里的存在是层化存在量化，所以并不选出某个公式。
 <!--ja-->
-**定義** (`Coded`{.Agda}) アルファベット、すなわち階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} について、集合 `x`{.Agda} がアリティ `n`{.Agda} で符号化されているとは、それが `n`{.Agda} 個の変数をもつ `K`{.Agda} 上の論理式の符号に単になっていることをいう。論理式 `φ`{.Agda} の符号は `⌜ mapFo f φ ⌝`{.Agda} で、定数は `f`{.Agda} によって階層へ送られる。この存在は層化存在量化なので、論理式は選ばれない。
+**定義** (`Coded`{.Agda}) アルファベット、すなわち階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} について、集合 `x`{.Agda} がアリティ `n`{.Agda} で符号化されているとは、それが `n`{.Agda} 個の変数をもつ `K`{.Agda} 上の論理式の符号に単になっていることをいう。論理式 `φ`{.Agda} の符号は `VCode.⌜ mapFo f φ ⌝`{.Agda} で、定数は `f`{.Agda} によって階層へ送られる。この存在は層化存在量化なので、論理式は選ばれない。
 <!--/-->
 
 ```agda
@@ -550,11 +550,11 @@ The third kind is falsity, tag 5, whose payload is the dummy numeral zero and wh
 ```
 
 <!--en-->
-**Proof** The payload test `ha`{.Agda} says that the part `a`{.Agda} is the numeral zero, so the payload of the key is `# 0`{.Agda}. The code of `op`{.Agda} is `mkTag k (# 0)`{.Agda} by `qop`{.Agda}, which equals the code of `z`{.Agda} by `qx`{.Agda}. The result is introduced under `∣_∣♯`{.Agda}.
+**Proof** The payload test `ha`{.Agda} says that the part `a`{.Agda} is the numeral zero, so the payload of the key is `# 0`{.Agda}. The code of `op`{.Agda} is `VCode.mkTag k (# 0)`{.Agda} by `qop`{.Agda}, which equals the code of `z`{.Agda} by `qx`{.Agda}. The result is introduced under `∣_∣♯`{.Agda}.
 <!--zh-->
-**证明** 载荷检验 `ha`{.Agda} 说部分 `a`{.Agda} 是数码零，所以键的载荷是 `# 0`{.Agda}。由 `qop`{.Agda}，`op`{.Agda} 的码是 `mkTag k (# 0)`{.Agda}，由 `qx`{.Agda} 它等于 `z`{.Agda} 的码。结果用 `∣_∣♯`{.Agda} 引入。
+**证明** 载荷检验 `ha`{.Agda} 说部分 `a`{.Agda} 是数码零，所以键的载荷是 `# 0`{.Agda}。由 `qop`{.Agda}，`op`{.Agda} 的码是 `VCode.mkTag k (# 0)`{.Agda}，由 `qx`{.Agda} 它等于 `z`{.Agda} 的码。结果用 `∣_∣♯`{.Agda} 引入。
 <!--ja-->
-**証明** ペイロードの検査 `ha`{.Agda} は部分 `a`{.Agda} が数項の零であることを述べるので、鍵のペイロードは `# 0`{.Agda} である。`op`{.Agda} の符号は `qop`{.Agda} により `mkTag k (# 0)`{.Agda} であり、`qx`{.Agda} によりそれは `z`{.Agda} の符号に等しい。結果は `∣_∣♯`{.Agda} の下で導入される。
+**証明** ペイロードの検査 `ha`{.Agda} は部分 `a`{.Agda} が数項の零であることを述べるので、鍵のペイロードは `# 0`{.Agda} である。`op`{.Agda} の符号は `qop`{.Agda} により `VCode.mkTag k (# 0)`{.Agda} であり、`qx`{.Agda} によりそれは `z`{.Agda} の符号に等しい。結果は `∣_∣♯`{.Agda} の下で導入される。
 <!--/-->
 
 ```agda

@@ -548,13 +548,13 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 ## Recap
 
-The formula `injAt`{.Agda} expresses injectivity of a graph inside the model, and `injAt-out`{.Agda} and `injAt-in`{.Agda} show that it is adequate for the projected statement. Single-valuedness and an exact domain let `Extract.toVal`{.Agda} eliminate the sheaf existential of a value by definite description, so `Extract.toFun`{.Agda} reads the graph as a function into the model, and the separate hypothesis `ij`{.Agda} makes `Extract.toFun-inj`{.Agda} available. Under a range condition, `Small.small`{.Agda} transfers that injection to the canonical presentations of the domain and the range, and `Small.small-inj`{.Agda} shows that it stays injective. Thus an injective graph in the model gives an injection between types at level `ℓ`{.Agda}.
+The formula `injAt`{.Agda} expresses injectivity of a graph inside the model, and `injAt-out`{.Agda} and `injAt-in`{.Agda} show that it is adequate for the projected statement. Single-valuedness and an exact domain let `Extract.toVal`{.Agda} eliminate the sheaf existential of a value by definite description, so `Extract.toFun`{.Agda} reads the graph as a function into the model, and the separate hypothesis `ij`{.Agda} makes `toFun-inj`{.Agda} available. Under a range condition, `Small.small`{.Agda} transfers that injection to the canonical presentations of the domain and the range, and `Small.small-inj`{.Agda} shows that it stays injective. Thus an injective graph in the model gives an injection between types at level `ℓ`{.Agda}.
 <!--zh-->
 ## 小结
 
-公式 `injAt`{.Agda} 在模型内部表达图的单射性，`injAt-out`{.Agda} 与 `injAt-in`{.Agda} 说明它对投影后的陈述是充分的。单值性与定义域恰当使 `Extract.toVal`{.Agda} 能由限定摹状词消去取值的层化存在量化，于是 `Extract.toFun`{.Agda} 把图读成进入模型的函数，而单独的假设 `ij`{.Agda} 使 `Extract.toFun-inj`{.Agda} 可用。在值域条件之下，`Small.small`{.Agda} 把这个单射转移到定义域与值域的典范呈现上，`Small.small-inj`{.Agda} 说明它仍是单射。因此模型中的单射图给出等级 `ℓ`{.Agda} 的类型之间的单射。
+公式 `injAt`{.Agda} 在模型内部表达图的单射性，`injAt-out`{.Agda} 与 `injAt-in`{.Agda} 说明它对投影后的陈述是充分的。单值性与定义域恰当使 `Extract.toVal`{.Agda} 能由限定摹状词消去取值的层化存在量化，于是 `Extract.toFun`{.Agda} 把图读成进入模型的函数，而单独的假设 `ij`{.Agda} 使 `toFun-inj`{.Agda} 可用。在值域条件之下，`Small.small`{.Agda} 把这个单射转移到定义域与值域的典范呈现上，`Small.small-inj`{.Agda} 说明它仍是单射。因此模型中的单射图给出等级 `ℓ`{.Agda} 的类型之间的单射。
 <!--ja-->
 ## まとめ
 
-論理式 `injAt`{.Agda} はモデルの内部でグラフの単射性を表し、`injAt-out`{.Agda} と `injAt-in`{.Agda} は、それが射影された主張に対して妥当であることを示す。一価性と定義域が正確であることにより、`Extract.toVal`{.Agda} は値の層化存在量化を確定記述で除去でき、`Extract.toFun`{.Agda} はグラフをモデルへの関数として読む。別個の仮定 `ij`{.Agda} が `Extract.toFun-inj`{.Agda} を使えるようにする。値域の条件のもとで、`Small.small`{.Agda} はその単射を定義域と値域の正準な提示へ移し、`Small.small-inj`{.Agda} はそれが単射のままであることを示す。こうして、モデルの中の単射なグラフは、レベル `ℓ`{.Agda} の型の間の単射を与える。
+論理式 `injAt`{.Agda} はモデルの内部でグラフの単射性を表し、`injAt-out`{.Agda} と `injAt-in`{.Agda} は、それが射影された主張に対して妥当であることを示す。一価性と定義域が正確であることにより、`Extract.toVal`{.Agda} は値の層化存在量化を確定記述で除去でき、`Extract.toFun`{.Agda} はグラフをモデルへの関数として読む。別個の仮定 `ij`{.Agda} が `toFun-inj`{.Agda} を使えるようにする。値域の条件のもとで、`Small.small`{.Agda} はその単射を定義域と値域の正準な提示へ移し、`Small.small-inj`{.Agda} はそれが単射のままであることを示す。こうして、モデルの中の単射なグラフは、レベル `ℓ`{.Agda} の型の間の単射を与える。
 <!--/-->

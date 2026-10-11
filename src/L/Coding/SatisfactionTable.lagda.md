@@ -155,11 +155,11 @@ The facts about trees are proved for an arbitrary function `f`{.Agda} of formula
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`Parts`{.Agda}) Opening the tree facts for `f`{.Agda} gives four membership facts. The value `f φ`{.Agda} belongs to the tree of `φ`{.Agda}, and the tree of each immediate subformula is included in the tree of the compound formula: `Parts.left`{.Agda} and `Parts.right`{.Agda} for the two subformulas of a binary connective, and `Parts.only`{.Agda} for the single subformula of a quantifier.
+**Construction** (`Parts`{.Agda}) Opening the tree facts for `f`{.Agda} gives four membership facts. The first, `Parts.self`{.Agda}, says that the value `f φ`{.Agda} belongs to the tree of `φ`{.Agda}. The other three include the tree of each immediate subformula in the tree of the compound formula: one each for the left and the right subformula of a binary connective, and one for the single subformula of a quantifier.
 <!--zh-->
-**构造** (`Parts`{.Agda}) 为 `f`{.Agda} 打开关于树的事实，得到四条成员关系事实。值 `f φ`{.Agda} 属于 `φ`{.Agda} 的树，每个直接子公式的树包含于复合公式的树：二元联结词的两个子公式用 `Parts.left`{.Agda} 与 `Parts.right`{.Agda}，量词的唯一子公式用 `Parts.only`{.Agda}。
+**构造** (`Parts`{.Agda}) 为 `f`{.Agda} 打开关于树的事实，得到四条成员关系事实。第一条 `Parts.self`{.Agda} 说值 `f φ`{.Agda} 属于 `φ`{.Agda} 的树。其余三条说每个直接子公式的树包含于复合公式的树：二元联结词的左、右子公式各有一条，量词的唯一子公式有一条。
 <!--ja-->
-**構成** (`Parts`{.Agda}) `f`{.Agda} に対して木についての事実を開くと、四つの帰属の事実が得られる。値 `f φ`{.Agda} は `φ`{.Agda} の木に属し、各直接の部分式の木は複合論理式の木に含まれる。二項結合子の二つの部分式には `Parts.left`{.Agda} と `Parts.right`{.Agda}、量化子の唯一の部分式には `Parts.only`{.Agda} を使う。
+**構成** (`Parts`{.Agda}) `f`{.Agda} に対して木についての事実を開くと、四つの帰属の事実が得られる。一つ目の `Parts.self`{.Agda} は、値 `f φ`{.Agda} が `φ`{.Agda} の木に属することを述べる。残りの三つは、各直接の部分式の木が複合論理式の木に含まれることを述べる。二項結合子の左と右の部分式に一つずつ、量化子の唯一の部分式に一つである。
 <!--/-->
 
 ```agda

@@ -378,11 +378,11 @@ Last come `sndUp`{.Agda} at the bounded quantifiers, tags 8 and 9, whose demand 
 ```
 
 <!--en-->
-**Proof** The set `closure f h φ`{.Agda} peels by `closure-inv f h φ`{.Agda}. Indeed, for `C`{.Agda} equal to `closure f h φ`{.Agda} the definition of `Peel`{.Agda} unfolds to the conclusion of that lemma, with `key`{.Agda} and `closure`{.Agda} in place of the general `Of`{.Agda}. So `closedOf`{.Agda} applies to `clo φ`{.Agda}.
+**Proof** The set `closure f h φ`{.Agda} peels by `closure-inv f h φ`{.Agda}. Indeed, for `C`{.Agda} equal to `closure f h φ`{.Agda} the definition of `Peel`{.Agda} unfolds to the conclusion of that lemma, with `key`{.Agda} and `closure`{.Agda} in place of the general membership predicate for trees. So `closedOf`{.Agda} applies to `clo φ`{.Agda}.
 <!--zh-->
-**证明** 集合 `closure f h φ`{.Agda} 由 `closure-inv f h φ`{.Agda} 可剥离。事实上，当 `C`{.Agda} 取 `closure f h φ`{.Agda} 时，`Peel`{.Agda} 的定义展开后就是该引理的结论，只是把一般的 `Of`{.Agda} 换成了 `key`{.Agda} 与 `closure`{.Agda}。于是 `closedOf`{.Agda} 可作用于 `clo φ`{.Agda}。
+**证明** 集合 `closure f h φ`{.Agda} 由 `closure-inv f h φ`{.Agda} 可剥离。事实上，当 `C`{.Agda} 取 `closure f h φ`{.Agda} 时，`Peel`{.Agda} 的定义展开后就是该引理的结论，只是把关于树的一般成员谓词换成了 `key`{.Agda} 与 `closure`{.Agda}。于是 `closedOf`{.Agda} 可作用于 `clo φ`{.Agda}。
 <!--ja-->
-**証明** 集合 `closure f h φ`{.Agda} は `closure-inv f h φ`{.Agda} によって剥がせる。実際、`C`{.Agda} を `closure f h φ`{.Agda} とすると、`Peel`{.Agda} の定義は展開してこの補題の結論になる。一般の `Of`{.Agda} が `key`{.Agda} と `closure`{.Agda} に置き換わるだけである。したがって `closedOf`{.Agda} が `clo φ`{.Agda} に適用できる。
+**証明** 集合 `closure f h φ`{.Agda} は `closure-inv f h φ`{.Agda} によって剥がせる。実際、`C`{.Agda} を `closure f h φ`{.Agda} とすると、`Peel`{.Agda} の定義は展開してこの補題の結論になる。木についての一般的な所属述語が `key`{.Agda} と `closure`{.Agda} に置き換わるだけである。したがって `closedOf`{.Agda} が `clo φ`{.Agda} に適用できる。
 <!--/-->
 
 ```agda

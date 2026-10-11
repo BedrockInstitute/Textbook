@@ -249,11 +249,11 @@ Four abbreviations name what the statements refer to: `Tv`{.Agda} is the underly
 ```
 
 <!--en-->
-**Lemma** (`subAt-out`{.Agda}) Suppose `subAt T ar a body`{.Agda} is satisfied. Let `(c₁, ya)`{.Agda} be an entry of the table, given by a proof `m`{.Agda} of membership, and let its key satisfy `c₁ .fst ≡ pr A Av`{.Agda}. Then `body`{.Agda} is satisfied at the extension `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda}, where `e'`{.Agda} is the entry as an element of `S`{.Agda}, made from `m`{.Agda} by `down`{.Agda}, and `s`{.Agda} is the container of its decomposition.
+**Lemma** (`subAt-out`{.Agda}) Suppose `subAt T ar a body`{.Agda} is satisfied. Let `(c₁ , ya)`{.Agda} be an entry of the table, given by a proof `m`{.Agda} of membership, and let its key satisfy `c₁ .fst ≡ pr A Av`{.Agda}. Then `body`{.Agda} is satisfied at the extension `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda}, where `e'`{.Agda} is the entry as an element of `S`{.Agda}, made from `m`{.Agda} by `down`{.Agda}, and `s`{.Agda} is the container of its decomposition.
 <!--zh-->
-**引理** (`subAt-out`{.Agda}) 设 `subAt T ar a body`{.Agda} 被满足。设 `(c₁, ya)`{.Agda} 是表的一个条目，由成员关系的证明 `m`{.Agda} 给出，并设它的键满足 `c₁ .fst ≡ pr A Av`{.Agda}。那么 `body`{.Agda} 在扩展环境 `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} 处被满足，其中 `e'`{.Agda} 是作为 `S`{.Agda} 的元素的条目，由 `m`{.Agda} 经 `down`{.Agda} 得到，`s`{.Agda} 是它的拆分的容器。
+**引理** (`subAt-out`{.Agda}) 设 `subAt T ar a body`{.Agda} 被满足。设 `(c₁ , ya)`{.Agda} 是表的一个条目，由成员关系的证明 `m`{.Agda} 给出，并设它的键满足 `c₁ .fst ≡ pr A Av`{.Agda}。那么 `body`{.Agda} 在扩展环境 `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} 处被满足，其中 `e'`{.Agda} 是作为 `S`{.Agda} 的元素的条目，由 `m`{.Agda} 经 `down`{.Agda} 得到，`s`{.Agda} 是它的拆分的容器。
 <!--ja-->
-**補題** (`subAt-out`{.Agda}) `subAt T ar a body`{.Agda} が充足されているとする。`(c₁, ya)`{.Agda} を所属の証明 `m`{.Agda} で与えられた表の項目とし、その鍵が `c₁ .fst ≡ pr A Av`{.Agda} を満たすとする。すると `body`{.Agda} は拡張環境 `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} で充足される。ここで `e'`{.Agda} は `m`{.Agda} から `down`{.Agda} で作った `S`{.Agda} の要素としての項目であり、`s`{.Agda} はその分解の容器である。
+**補題** (`subAt-out`{.Agda}) `subAt T ar a body`{.Agda} が充足されているとする。`(c₁ , ya)`{.Agda} を所属の証明 `m`{.Agda} で与えられた表の項目とし、その鍵が `c₁ .fst ≡ pr A Av`{.Agda} を満たすとする。すると `body`{.Agda} は拡張環境 `ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} で充足される。ここで `e'`{.Agda} は `m`{.Agda} から `down`{.Agda} で作った `S`{.Agda} の要素としての項目であり、`s`{.Agda} はその分解の容器である。
 <!--/-->
 
 ```agda
@@ -264,11 +264,11 @@ Four abbreviations name what the statements refer to: `Tv`{.Agda} is the underly
 ```
 
 <!--en-->
-**Proof** The satisfied lookup is a function over the entries of the table, so it is applied to `e'`{.Agda}. The reader `useBoth`{.Agda} then opens the entry as the pair `(c₁, ya)`{.Agda}, supplies the container, and leaves the implication of the lookup.
+**Proof** The satisfied lookup is a function over the entries of the table, so it is applied to `e'`{.Agda}. The reader `useBoth`{.Agda} then opens the entry as the pair `(c₁ , ya)`{.Agda}, supplies the container, and leaves the implication of the lookup.
 <!--zh-->
-**证明** 被满足的查找是定义在表的条目上的函数，所以把它作用于 `e'`{.Agda}。读取式 `useBoth`{.Agda} 随后把条目拆成有序对 `(c₁, ya)`{.Agda}，给出容器，留下查找中的蕴涵。
+**证明** 被满足的查找是定义在表的条目上的函数，所以把它作用于 `e'`{.Agda}。读取式 `useBoth`{.Agda} 随后把条目拆成有序对 `(c₁ , ya)`{.Agda}，给出容器，留下查找中的蕴涵。
 <!--ja-->
-**証明** 充足された参照は表の項目の上の関数なので、これを `e'`{.Agda} に適用する。読み取り式 `useBoth`{.Agda} は項目を対 `(c₁, ya)`{.Agda} として開き、容器を与え、参照の含意を残す。
+**証明** 充足された参照は表の項目の上の関数なので、これを `e'`{.Agda} に適用する。読み取り式 `useBoth`{.Agda} は項目を対 `(c₁ , ya)`{.Agda} として開き、容器を与え、参照の含意を残す。
 <!--/-->
 
 ```agda
@@ -354,11 +354,11 @@ The same four abbreviations name the table, its underlying set and the sets at t
 ```
 
 <!--en-->
-**Lemma** (`subSucAt-out`{.Agda}) Suppose `subSucAt T ar a body`{.Agda} is satisfied. Let `(c₁, ya)`{.Agda} be an entry of the table, given by a proof `m`{.Agda}, whose key is the pair `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda}, and let `ar'`{.Agda} be the successor of `A`{.Agda}. Then `body`{.Agda} is satisfied at `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda}, where `s'`{.Agda} and `s`{.Agda} are the containers of the decompositions of the key and of the entry, and `e'`{.Agda} is the entry as an element of `S`{.Agda}.
+**Lemma** (`subSucAt-out`{.Agda}) Suppose `subSucAt T ar a body`{.Agda} is satisfied. Let `(c₁ , ya)`{.Agda} be an entry of the table, given by a proof `m`{.Agda}, whose key is the pair `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda}, and let `ar'`{.Agda} be the successor of `A`{.Agda}. Then `body`{.Agda} is satisfied at `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda}, where `s'`{.Agda} and `s`{.Agda} are the containers of the decompositions of the key and of the entry, and `e'`{.Agda} is the entry as an element of `S`{.Agda}.
 <!--zh-->
-**引理** (`subSucAt-out`{.Agda}) 设 `subSucAt T ar a body`{.Agda} 被满足。设 `(c₁, ya)`{.Agda} 是表的一个条目，由证明 `m`{.Agda} 给出，它的键是有序对 `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda}，并设 `ar'`{.Agda} 是 `A`{.Agda} 的后继。那么 `body`{.Agda} 在 `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} 处被满足，其中 `s'`{.Agda} 与 `s`{.Agda} 是键的拆分与条目的拆分的容器，`e'`{.Agda} 是作为 `S`{.Agda} 的元素的条目。
+**引理** (`subSucAt-out`{.Agda}) 设 `subSucAt T ar a body`{.Agda} 被满足。设 `(c₁ , ya)`{.Agda} 是表的一个条目，由证明 `m`{.Agda} 给出，它的键是有序对 `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda}，并设 `ar'`{.Agda} 是 `A`{.Agda} 的后继。那么 `body`{.Agda} 在 `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} 处被满足，其中 `s'`{.Agda} 与 `s`{.Agda} 是键的拆分与条目的拆分的容器，`e'`{.Agda} 是作为 `S`{.Agda} 的元素的条目。
 <!--ja-->
-**補題** (`subSucAt-out`{.Agda}) `subSucAt T ar a body`{.Agda} が充足されているとする。`(c₁, ya)`{.Agda} を証明 `m`{.Agda} で与えられた表の項目とし、その鍵が対 `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda} であるとし、`ar'`{.Agda} を `A`{.Agda} の後者とする。すると `body`{.Agda} は `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} で充足される。ここで `s'`{.Agda} と `s`{.Agda} は鍵の分解と項目の分解の容器であり、`e'`{.Agda} は `S`{.Agda} の要素としての項目である。
+**補題** (`subSucAt-out`{.Agda}) `subSucAt T ar a body`{.Agda} が充足されているとする。`(c₁ , ya)`{.Agda} を証明 `m`{.Agda} で与えられた表の項目とし、その鍵が対 `c₁ .fst ≡ pr (ar' .fst) Av`{.Agda} であるとし、`ar'`{.Agda} を `A`{.Agda} の後者とする。すると `body`{.Agda} は `ar' ∷ s' ∷ ya ∷ c₁ ∷ s ∷ e' ∷ δ`{.Agda} で充足される。ここで `s'`{.Agda} と `s`{.Agda} は鍵の分解と項目の分解の容器であり、`e'`{.Agda} は `S`{.Agda} の要素としての項目である。
 <!--/-->
 
 ```agda
@@ -370,11 +370,11 @@ The same four abbreviations name the table, its underlying set and the sets at t
 ```
 
 <!--en-->
-**Proof** The proof reads the lookup in two stages. First, the satisfied lookup is applied to the entry and `useBoth`{.Agda} opens it as `(c₁, ya)`{.Agda}, which leaves the remaining statement `h4`{.Agda}, a satisfied `fstAll`{.Agda} at the environment `δ4`{.Agda}. Second, `h4`{.Agda} is applied to the container and the first component `ar'`{.Agda} of the key, with `pr-in`{.Agda} proving that the key is the pair of `ar'`{.Agda} and `Av`{.Agda}. The result is an implication whose antecedent says that `ar'`{.Agda} is the successor of `A`{.Agda}, and `suc-in`{.Agda} proves it from the hypothesis. The conclusion is the body at the environment `δ6`{.Agda}. The where-block names the pieces.
+**Proof** The proof reads the lookup in two stages. First, the satisfied lookup is applied to the entry and `useBoth`{.Agda} opens it as `(c₁ , ya)`{.Agda}, which leaves the remaining statement `h4`{.Agda}, a satisfied `fstAll`{.Agda} at the environment `δ4`{.Agda}. Second, `h4`{.Agda} is applied to the container and the first component `ar'`{.Agda} of the key, with `pr-in`{.Agda} proving that the key is the pair of `ar'`{.Agda} and `Av`{.Agda}. The result is an implication whose antecedent says that `ar'`{.Agda} is the successor of `A`{.Agda}, and `suc-in`{.Agda} proves it from the hypothesis. The conclusion is the body at the environment `δ6`{.Agda}. The where-block names the pieces.
 <!--zh-->
-**证明** 证明分两步读出查找。首先，把被满足的查找作用于条目，`useBoth`{.Agda} 把它拆成 `(c₁, ya)`{.Agda}，留下余下的陈述 `h4`{.Agda}，即在环境 `δ4`{.Agda} 处被满足的 `fstAll`{.Agda}。其次，把 `h4`{.Agda} 作用于键的容器与第一分量 `ar'`{.Agda}，并由 `pr-in`{.Agda} 证明键是 `ar'`{.Agda} 与 `Av`{.Agda} 的有序对。结果是一个蕴涵，它的前件说 `ar'`{.Agda} 是 `A`{.Agda} 的后继，`suc-in`{.Agda} 由假设证明它。结论是环境 `δ6`{.Agda} 处的主体。where 块给各个部分命名。
+**证明** 证明分两步读出查找。首先，把被满足的查找作用于条目，`useBoth`{.Agda} 把它拆成 `(c₁ , ya)`{.Agda}，留下余下的陈述 `h4`{.Agda}，即在环境 `δ4`{.Agda} 处被满足的 `fstAll`{.Agda}。其次，把 `h4`{.Agda} 作用于键的容器与第一分量 `ar'`{.Agda}，并由 `pr-in`{.Agda} 证明键是 `ar'`{.Agda} 与 `Av`{.Agda} 的有序对。结果是一个蕴涵，它的前件说 `ar'`{.Agda} 是 `A`{.Agda} 的后继，`suc-in`{.Agda} 由假设证明它。结论是环境 `δ6`{.Agda} 处的主体。where 块给各个部分命名。
 <!--ja-->
-**証明** 証明は参照を二段階で読む。まず、充足された参照を項目に適用し、`useBoth`{.Agda} がそれを `(c₁, ya)`{.Agda} として開くと、残りの主張 `h4`{.Agda}、すなわち環境 `δ4`{.Agda} で充足された `fstAll`{.Agda} が残る。次に、`h4`{.Agda} を鍵の容器と第一成分 `ar'`{.Agda} に適用し、鍵が `ar'`{.Agda} と `Av`{.Agda} の対であることを `pr-in`{.Agda} が証明する。結果は含意であり、その前件は `ar'`{.Agda} が `A`{.Agda} の後者であることを述べ、`suc-in`{.Agda} が仮定からそれを証明する。結論は環境 `δ6`{.Agda} での本体である。where ブロックが各部分に名前を付ける。
+**証明** 証明は参照を二段階で読む。まず、充足された参照を項目に適用し、`useBoth`{.Agda} がそれを `(c₁ , ya)`{.Agda} として開くと、残りの主張 `h4`{.Agda}、すなわち環境 `δ4`{.Agda} で充足された `fstAll`{.Agda} が残る。次に、`h4`{.Agda} を鍵の容器と第一成分 `ar'`{.Agda} に適用し、鍵が `ar'`{.Agda} と `Av`{.Agda} の対であることを `pr-in`{.Agda} が証明する。結果は含意であり、その前件は `ar'`{.Agda} が `A`{.Agda} の後者であることを述べ、`suc-in`{.Agda} が仮定からそれを証明する。結論は環境 `δ6`{.Agda} での本体である。where ブロックが各部分に名前を付ける。
 <!--/-->
 
 ```agda
@@ -783,11 +783,11 @@ The modules `Cl`{.Agda} and `R`{.Agda} instantiate the clause formulas and the r
 ```
 
 <!--en-->
-The clause of a constructor `k`{.Agda} is the tower step followed by three more. We name what remains after each step, from the inside out, indexing by the number of positions added to the environment. The innermost, `inner9 k`{.Agda}, says that for every entry of the table, decomposed as `(c, yc)`{.Agda} at the known key `c`{.Agda}, the relation of `k`{.Agda} holds.
+The clause of a constructor `k`{.Agda} is the tower step followed by three more. We name what remains after each step, from the inside out, indexing by the number of positions added to the environment. The innermost, `inner9 k`{.Agda}, says that for every entry of the table, decomposed as `(c , yc)`{.Agda} at the known key `c`{.Agda}, the relation of `k`{.Agda} holds.
 <!--zh-->
-构造子 `k`{.Agda} 的子句是塔这一步，加上三个后续步骤。我们由内向外给每一步之后所剩的部分命名，并以环境所添的位置数作下标。最内层的 `inner9 k`{.Agda} 说：对表的每个条目，只要它在已知的键 `c`{.Agda} 处拆成 `(c, yc)`{.Agda}，`k`{.Agda} 的关系就成立。
+构造子 `k`{.Agda} 的子句是塔这一步，加上三个后续步骤。我们由内向外给每一步之后所剩的部分命名，并以环境所添的位置数作下标。最内层的 `inner9 k`{.Agda} 说：对表的每个条目，只要它在已知的键 `c`{.Agda} 处拆成 `(c , yc)`{.Agda}，`k`{.Agda} 的关系就成立。
 <!--ja-->
-構成子 `k`{.Agda} の節は、塔の段階とそれに続く三つの段階からなる。各段階の後に残るものを内側から順に名付け、環境に加えられた位置の数を添字とする。最も内側の `inner9 k`{.Agda} は、表のどの項目も、既知の鍵 `c`{.Agda} で `(c, yc)`{.Agda} と分解されるならば、`k`{.Agda} の関係が成り立つ、と述べる。
+構成子 `k`{.Agda} の節は、塔の段階とそれに続く三つの段階からなる。各段階の後に残るものを内側から順に名付け、環境に加えられた位置の数を添字とする。最も内側の `inner9 k`{.Agda} は、表のどの項目も、既知の鍵 `c`{.Agda} で `(c , yc)`{.Agda} と分解されるならば、`k`{.Agda} の関係が成り立つ、と述べる。
 <!--/-->
 
 ```agda
@@ -822,11 +822,11 @@ Outside that, `inner4 k`{.Agda} runs over the keys of `C`{.Agda} and decomposes 
 ```
 
 <!--en-->
-The module `At`{.Agda} collects the data of one instance of a clause. We are given elements `ar`{.Agda}, `F`{.Agda}, `c`{.Agda}, `p`{.Agda}, `r`{.Agda} and `yc`{.Agda} of `S`{.Agda}, a tower entry `(ar, F)`{.Agda} with its membership `q∈`{.Agda}, the equation `ec`{.Agda} saying that the key `c`{.Agda} is the pair of `ar`{.Agda} and `p`{.Agda}, the constructor `k`{.Agda}, the equation `ep`{.Agda} saying that the code `p`{.Agda} is the pair of the tag at `N k`{.Agda} and `r`{.Agda}, and the membership `e∈`{.Agda} of the table entry `(c, yc)`{.Agda}. From them it builds the elements and the environments through which the clause is read.
+The module `At`{.Agda} collects the data of one instance of a clause. We are given elements `ar`{.Agda}, `F`{.Agda}, `c`{.Agda}, `p`{.Agda}, `r`{.Agda} and `yc`{.Agda} of `S`{.Agda}, a tower entry `(ar , F)`{.Agda} with its membership `q∈`{.Agda}, the equation `ec`{.Agda} saying that the key `c`{.Agda} is the pair of `ar`{.Agda} and `p`{.Agda}, the constructor `k`{.Agda}, the equation `ep`{.Agda} saying that the code `p`{.Agda} is the pair of the tag at `N k`{.Agda} and `r`{.Agda}, and the membership `e∈`{.Agda} of the table entry `(c , yc)`{.Agda}. From them it builds the elements and the environments through which the clause is read.
 <!--zh-->
-模块 `At`{.Agda} 收集一条子句的一个实例的数据。我们得到 `S`{.Agda} 的元素 `ar`{.Agda}、`F`{.Agda}、`c`{.Agda}、`p`{.Agda}、`r`{.Agda} 与 `yc`{.Agda}，塔的条目 `(ar, F)`{.Agda} 及其成员关系 `q∈`{.Agda}，说键 `c`{.Agda} 是 `ar`{.Agda} 与 `p`{.Agda} 的有序对的等式 `ec`{.Agda}，构造子 `k`{.Agda}，说码 `p`{.Agda} 是 `N k`{.Agda} 处标签与 `r`{.Agda} 的有序对的等式 `ep`{.Agda}，以及表的条目 `(c, yc)`{.Agda} 的成员关系 `e∈`{.Agda}。模块由这些数据构造读取子句时所经过的元素与环境。
+模块 `At`{.Agda} 收集一条子句的一个实例的数据。我们得到 `S`{.Agda} 的元素 `ar`{.Agda}、`F`{.Agda}、`c`{.Agda}、`p`{.Agda}、`r`{.Agda} 与 `yc`{.Agda}，塔的条目 `(ar , F)`{.Agda} 及其成员关系 `q∈`{.Agda}，说键 `c`{.Agda} 是 `ar`{.Agda} 与 `p`{.Agda} 的有序对的等式 `ec`{.Agda}，构造子 `k`{.Agda}，说码 `p`{.Agda} 是 `N k`{.Agda} 处标签与 `r`{.Agda} 的有序对的等式 `ep`{.Agda}，以及表的条目 `(c , yc)`{.Agda} 的成员关系 `e∈`{.Agda}。模块由这些数据构造读取子句时所经过的元素与环境。
 <!--ja-->
-モジュール `At`{.Agda} は、節の一つの事例のデータを集める。`S`{.Agda} の要素 `ar`{.Agda}、`F`{.Agda}、`c`{.Agda}、`p`{.Agda}、`r`{.Agda}、`yc`{.Agda}、塔の項目 `(ar, F)`{.Agda} とその所属 `q∈`{.Agda}、鍵 `c`{.Agda} が `ar`{.Agda} と `p`{.Agda} の対であるという等式 `ec`{.Agda}、構成子 `k`{.Agda}、符号 `p`{.Agda} が `N k`{.Agda} のタグと `r`{.Agda} の対であるという等式 `ep`{.Agda}、そして表の項目 `(c, yc)`{.Agda} の所属 `e∈`{.Agda} が与えられる。モジュールはこれらから、節を読むときに通る要素と環境を作る。
+モジュール `At`{.Agda} は、節の一つの事例のデータを集める。`S`{.Agda} の要素 `ar`{.Agda}、`F`{.Agda}、`c`{.Agda}、`p`{.Agda}、`r`{.Agda}、`yc`{.Agda}、塔の項目 `(ar , F)`{.Agda} とその所属 `q∈`{.Agda}、鍵 `c`{.Agda} が `ar`{.Agda} と `p`{.Agda} の対であるという等式 `ec`{.Agda}、構成子 `k`{.Agda}、符号 `p`{.Agda} が `N k`{.Agda} のタグと `r`{.Agda} の対であるという等式 `ep`{.Agda}、そして表の項目 `(c , yc)`{.Agda} の所属 `e∈`{.Agda} が与えられる。モジュールはこれらから、節を読むときに通る要素と環境を作る。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -910,11 +910,11 @@ Finally `δ12`{.Agda} adds the value `yc`{.Agda}, the container of the table ent
 </details>
 
 <!--en-->
-**Lemma** (`clause-out`{.Agda}) Suppose the clause of `k`{.Agda} is satisfied. Let `(ar, F)`{.Agda} be an entry of the tower, `c`{.Agda} a key in `C`{.Agda} that is the pair of `ar`{.Agda} and `p`{.Agda}, the code `p`{.Agda} the pair of the numeral `# (toℕ k)`{.Agda} and `r`{.Agda}, and `(c, yc)`{.Agda} an entry of the table. Then the relation `relN (toℕ k)`{.Agda} is satisfied at the frame `δ12`{.Agda} of `At`{.Agda}.
+**Lemma** (`clause-out`{.Agda}) Suppose the clause of `k`{.Agda} is satisfied. Let `(ar , F)`{.Agda} be an entry of the tower, `c`{.Agda} a key in `C`{.Agda} that is the pair of `ar`{.Agda} and `p`{.Agda}, the code `p`{.Agda} the pair of the numeral `# (toℕ k)`{.Agda} and `r`{.Agda}, and `(c , yc)`{.Agda} an entry of the table. Then the relation `R.relN (toℕ k)`{.Agda} is satisfied at the frame `δ12`{.Agda} of `At`{.Agda}.
 <!--zh-->
-**引理** (`clause-out`{.Agda}) 设 `k`{.Agda} 的子句被满足。设 `(ar, F)`{.Agda} 是塔的一个条目，`c`{.Agda} 是 `C`{.Agda} 中是 `ar`{.Agda} 与 `p`{.Agda} 的有序对的键，码 `p`{.Agda} 是数码 `# (toℕ k)`{.Agda} 与 `r`{.Agda} 的有序对，`(c, yc)`{.Agda} 是表的一个条目。那么关系 `relN (toℕ k)`{.Agda} 在 `At`{.Agda} 的框架 `δ12`{.Agda} 处被满足。
+**引理** (`clause-out`{.Agda}) 设 `k`{.Agda} 的子句被满足。设 `(ar , F)`{.Agda} 是塔的一个条目，`c`{.Agda} 是 `C`{.Agda} 中是 `ar`{.Agda} 与 `p`{.Agda} 的有序对的键，码 `p`{.Agda} 是数码 `# (toℕ k)`{.Agda} 与 `r`{.Agda} 的有序对，`(c , yc)`{.Agda} 是表的一个条目。那么关系 `R.relN (toℕ k)`{.Agda} 在 `At`{.Agda} 的框架 `δ12`{.Agda} 处被满足。
 <!--ja-->
-**補題** (`clause-out`{.Agda}) `k`{.Agda} の節が充足されているとする。`(ar, F)`{.Agda} を塔の項目、`c`{.Agda} を `ar`{.Agda} と `p`{.Agda} の対である `C`{.Agda} の鍵、符号 `p`{.Agda} を数項 `# (toℕ k)`{.Agda} と `r`{.Agda} の対、`(c, yc)`{.Agda} を表の項目とする。すると関係 `relN (toℕ k)`{.Agda} は `At`{.Agda} の枠 `δ12`{.Agda} で充足される。
+**補題** (`clause-out`{.Agda}) `k`{.Agda} の節が充足されているとする。`(ar , F)`{.Agda} を塔の項目、`c`{.Agda} を `ar`{.Agda} と `p`{.Agda} の対である `C`{.Agda} の鍵、符号 `p`{.Agda} を数項 `# (toℕ k)`{.Agda} と `r`{.Agda} の対、`(c , yc)`{.Agda} を表の項目とする。すると関係 `R.relN (toℕ k)`{.Agda} は `At`{.Agda} の枠 `δ12`{.Agda} で充足される。
 <!--/-->
 
 ```agda
@@ -926,11 +926,11 @@ Finally `δ12`{.Agda} adds the value `yc`{.Agda}, the container of the table ent
 ```
 
 <!--en-->
-**Proof** The clause is a function at each step, and the proof applies it to the data one step at a time. Write `A`{.Agda} for the instance of `At`{.Agda} at the given data, with the equation on `p`{.Agda} moved from the numeral to the tag position by `tg k`{.Agda}. The relation follows from the innermost statement `h9`{.Agda} by one more step: `useSnd`{.Agda} opens the table entry `eS`{.Agda} as `(c, yc)`{.Agda} and gives the relation at the frame. The statements `h4`{.Agda}, `h7`{.Agda} and `h9`{.Agda} are defined in the where-block.
+**Proof** The clause is a function at each step, and the proof applies it to the data one step at a time. Write `A`{.Agda} for the instance of `At`{.Agda} at the given data, with the equation on `p`{.Agda} moved from the numeral to the tag position by `tg k`{.Agda}. The relation follows from the innermost statement `h9`{.Agda} by one more step: `useSnd`{.Agda} opens the table entry `eS`{.Agda} as `(c , yc)`{.Agda} and gives the relation at the frame. The statements `h4`{.Agda}, `h7`{.Agda} and `h9`{.Agda} are defined in the where-block.
 <!--zh-->
-**证明** 子句在每一步都是函数，证明就逐步把它作用于这些数据。用 `A`{.Agda} 表示 `At`{.Agda} 在所给数据处的实例，其中关于 `p`{.Agda} 的等式经 `tg k`{.Agda} 由数码改成标签位置。关系由最内层的陈述 `h9`{.Agda} 再走一步得到：`useSnd`{.Agda} 把表的条目 `eS`{.Agda} 拆成 `(c, yc)`{.Agda}，给出框架处的关系。陈述 `h4`{.Agda}、`h7`{.Agda} 与 `h9`{.Agda} 在 where 块中定义。
+**证明** 子句在每一步都是函数，证明就逐步把它作用于这些数据。用 `A`{.Agda} 表示 `At`{.Agda} 在所给数据处的实例，其中关于 `p`{.Agda} 的等式经 `tg k`{.Agda} 由数码改成标签位置。关系由最内层的陈述 `h9`{.Agda} 再走一步得到：`useSnd`{.Agda} 把表的条目 `eS`{.Agda} 拆成 `(c , yc)`{.Agda}，给出框架处的关系。陈述 `h4`{.Agda}、`h7`{.Agda} 与 `h9`{.Agda} 在 where 块中定义。
 <!--ja-->
-**証明** 節は各段階で関数であり、証明はそれをデータに一段階ずつ適用する。`A`{.Agda} を与えられたデータでの `At`{.Agda} の事例とし、`p`{.Agda} についての等式は `tg k`{.Agda} で数項からタグ位置へ移しておく。関係は最も内側の主張 `h9`{.Agda} からもう一段階で得られる。`useSnd`{.Agda} が表の項目 `eS`{.Agda} を `(c, yc)`{.Agda} として開き、枠での関係を与える。主張 `h4`{.Agda}、`h7`{.Agda}、`h9`{.Agda} は where ブロックで定義される。
+**証明** 節は各段階で関数であり、証明はそれをデータに一段階ずつ適用する。`A`{.Agda} を与えられたデータでの `At`{.Agda} の事例とし、`p`{.Agda} についての等式は `tg k`{.Agda} で数項からタグ位置へ移しておく。関係は最も内側の主張 `h9`{.Agda} からもう一段階で得られる。`useSnd`{.Agda} が表の項目 `eS`{.Agda} を `(c , yc)`{.Agda} として開き、枠での関係を与える。主張 `h4`{.Agda}、`h7`{.Agda}、`h9`{.Agda} は where ブロックで定義される。
 <!--/-->
 
 ```agda
@@ -952,11 +952,11 @@ The module `A`{.Agda} is `At`{.Agda} at these data, with the equation on `p`{.Ag
 ```
 
 <!--en-->
-First `h4`{.Agda}: the clause is applied to the tower entry `qS`{.Agda} and opened with `useBoth`{.Agda} as `(ar, F)`{.Agda}, which leaves `inner4 k`{.Agda} at `δ4`{.Agda}.
+First `h4`{.Agda}: the clause is applied to the tower entry `qS`{.Agda} and opened with `useBoth`{.Agda} as `(ar , F)`{.Agda}, which leaves `inner4 k`{.Agda} at `δ4`{.Agda}.
 <!--zh-->
-先看 `h4`{.Agda}：把子句作用于塔的条目 `qS`{.Agda}，并用 `useBoth`{.Agda} 把它拆成 `(ar, F)`{.Agda}，留下 `δ4`{.Agda} 处的 `inner4 k`{.Agda}。
+先看 `h4`{.Agda}：把子句作用于塔的条目 `qS`{.Agda}，并用 `useBoth`{.Agda} 把它拆成 `(ar , F)`{.Agda}，留下 `δ4`{.Agda} 处的 `inner4 k`{.Agda}。
 <!--ja-->
-まず `h4`{.Agda}。節を塔の項目 `qS`{.Agda} に適用し、`useBoth`{.Agda} で `(ar, F)`{.Agda} として開くと、`δ4`{.Agda} での `inner4 k`{.Agda} が残る。
+まず `h4`{.Agda}。節を塔の項目 `qS`{.Agda} に適用し、`useBoth`{.Agda} で `(ar , F)`{.Agda} として開くと、`δ4`{.Agda} での `inner4 k`{.Agda} が残る。
 <!--/-->
 
 ```agda
@@ -965,11 +965,11 @@ First `h4`{.Agda}: the clause is applied to the tower entry `qS`{.Agda} and open
 ```
 
 <!--en-->
-Then `h7`{.Agda}: `h4`{.Agda} is applied to the key `c`{.Agda} and its membership, and `useSnd`{.Agda} opens the key as `(ar, p)`{.Agda} by the equation `ec`{.Agda}, which leaves `inner7 k`{.Agda} at `δ7`{.Agda}.
+Then `h7`{.Agda}: `h4`{.Agda} is applied to the key `c`{.Agda} and its membership, and `useSnd`{.Agda} opens the key as `(ar , p)`{.Agda} by the equation `ec`{.Agda}, which leaves `inner7 k`{.Agda} at `δ7`{.Agda}.
 <!--zh-->
-再看 `h7`{.Agda}：把 `h4`{.Agda} 作用于键 `c`{.Agda} 及其成员关系，`useSnd`{.Agda} 依等式 `ec`{.Agda} 把键拆成 `(ar, p)`{.Agda}，留下 `δ7`{.Agda} 处的 `inner7 k`{.Agda}。
+再看 `h7`{.Agda}：把 `h4`{.Agda} 作用于键 `c`{.Agda} 及其成员关系，`useSnd`{.Agda} 依等式 `ec`{.Agda} 把键拆成 `(ar , p)`{.Agda}，留下 `δ7`{.Agda} 处的 `inner7 k`{.Agda}。
 <!--ja-->
-次に `h7`{.Agda}。`h4`{.Agda} を鍵 `c`{.Agda} とその所属に適用し、`useSnd`{.Agda} が等式 `ec`{.Agda} によって鍵を `(ar, p)`{.Agda} として開くと、`δ7`{.Agda} での `inner7 k`{.Agda} が残る。
+次に `h7`{.Agda}。`h4`{.Agda} を鍵 `c`{.Agda} とその所属に適用し、`useSnd`{.Agda} が等式 `ec`{.Agda} によって鍵を `(ar , p)`{.Agda} として開くと、`δ7`{.Agda} での `inner7 k`{.Agda} が残る。
 <!--/-->
 
 ```agda
@@ -978,11 +978,11 @@ Then `h7`{.Agda}: `h4`{.Agda} is applied to the key `c`{.Agda} and its membershi
 ```
 
 <!--en-->
-Last `h9`{.Agda}: `useSnd`{.Agda} opens the code as `(N k, r)`{.Agda} by the equation `ep`{.Agda}, which leaves `inner9 k`{.Agda} at `δ9`{.Agda}.
+Last `h9`{.Agda}: `useSnd`{.Agda} opens the code as `(N k , r)`{.Agda} by the equation `ep`{.Agda}, which leaves `inner9 k`{.Agda} at `δ9`{.Agda}.
 <!--zh-->
-最后是 `h9`{.Agda}：`useSnd`{.Agda} 依等式 `ep`{.Agda} 把码拆成 `(N k, r)`{.Agda}，留下 `δ9`{.Agda} 处的 `inner9 k`{.Agda}。
+最后是 `h9`{.Agda}：`useSnd`{.Agda} 依等式 `ep`{.Agda} 把码拆成 `(N k , r)`{.Agda}，留下 `δ9`{.Agda} 处的 `inner9 k`{.Agda}。
 <!--ja-->
-最後に `h9`{.Agda}。`useSnd`{.Agda} が等式 `ep`{.Agda} によって符号を `(N k, r)`{.Agda} として開くと、`δ9`{.Agda} での `inner9 k`{.Agda} が残る。
+最後に `h9`{.Agda}。`useSnd`{.Agda} が等式 `ep`{.Agda} によって符号を `(N k , r)`{.Agda} として開くと、`δ9`{.Agda} での `inner9 k`{.Agda} が残る。
 <!--/-->
 
 ```agda
@@ -991,11 +991,11 @@ Last `h9`{.Agda}: `useSnd`{.Agda} opens the code as `(N k, r)`{.Agda} by the equ
 ```
 
 <!--en-->
-**Lemma** (`clause-in`{.Agda}) Conversely, suppose the relation `relN (toℕ k)`{.Agda} is satisfied at the corresponding frame for every complete set of matching data: a tower entry `q`{.Agda} that is the pair of `ar`{.Agda} and `F`{.Agda}, a key `c`{.Agda} in `C`{.Agda} that is the pair of `ar`{.Agda} and `p`{.Agda}, a code `p`{.Agda} that is the pair of `# (toℕ k)`{.Agda} and `r`{.Agda}, a table entry `e`{.Agda} that is the pair of `c`{.Agda} and `yc`{.Agda}, and the four containers `s`{.Agda}, `s1`{.Agda}, `s2`{.Agda} and `s3`{.Agda} of these decompositions. Then the clause of `k`{.Agda} is satisfied.
+**Lemma** (`clause-in`{.Agda}) Conversely, suppose the relation `R.relN (toℕ k)`{.Agda} is satisfied at the corresponding frame for every complete set of matching data: a tower entry `q`{.Agda} that is the pair of `ar`{.Agda} and `F`{.Agda}, a key `c`{.Agda} in `C`{.Agda} that is the pair of `ar`{.Agda} and `p`{.Agda}, a code `p`{.Agda} that is the pair of `# (toℕ k)`{.Agda} and `r`{.Agda}, a table entry `e`{.Agda} that is the pair of `c`{.Agda} and `yc`{.Agda}, and the four containers `s`{.Agda}, `s1`{.Agda}, `s2`{.Agda} and `s3`{.Agda} of these decompositions. Then the clause of `k`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`clause-in`{.Agda}) 反过来，设对每一组完整的匹配数据，关系 `relN (toℕ k)`{.Agda} 都在相应的框架处被满足：塔的条目 `q`{.Agda} 是 `ar`{.Agda} 与 `F`{.Agda} 的有序对，`C`{.Agda} 中的键 `c`{.Agda} 是 `ar`{.Agda} 与 `p`{.Agda} 的有序对，码 `p`{.Agda} 是 `# (toℕ k)`{.Agda} 与 `r`{.Agda} 的有序对，表的条目 `e`{.Agda} 是 `c`{.Agda} 与 `yc`{.Agda} 的有序对，以及这些拆分的四个容器 `s`{.Agda}、`s1`{.Agda}、`s2`{.Agda} 与 `s3`{.Agda}。那么 `k`{.Agda} 的子句被满足。
+**引理** (`clause-in`{.Agda}) 反过来，设对每一组完整的匹配数据，关系 `R.relN (toℕ k)`{.Agda} 都在相应的框架处被满足：塔的条目 `q`{.Agda} 是 `ar`{.Agda} 与 `F`{.Agda} 的有序对，`C`{.Agda} 中的键 `c`{.Agda} 是 `ar`{.Agda} 与 `p`{.Agda} 的有序对，码 `p`{.Agda} 是 `# (toℕ k)`{.Agda} 与 `r`{.Agda} 的有序对，表的条目 `e`{.Agda} 是 `c`{.Agda} 与 `yc`{.Agda} 的有序对，以及这些拆分的四个容器 `s`{.Agda}、`s1`{.Agda}、`s2`{.Agda} 与 `s3`{.Agda}。那么 `k`{.Agda} 的子句被满足。
 <!--ja-->
-**補題** (`clause-in`{.Agda}) 逆に、一致するデータの完全な組のすべてについて、関係 `relN (toℕ k)`{.Agda} が対応する枠で充足されるとする。すなわち、`ar`{.Agda} と `F`{.Agda} の対である塔の項目 `q`{.Agda}、`ar`{.Agda} と `p`{.Agda} の対である `C`{.Agda} の鍵 `c`{.Agda}、`# (toℕ k)`{.Agda} と `r`{.Agda} の対である符号 `p`{.Agda}、`c`{.Agda} と `yc`{.Agda} の対である表の項目 `e`{.Agda}、そしてこれらの分解の四つの容器 `s`{.Agda}、`s1`{.Agda}、`s2`{.Agda}、`s3`{.Agda} である。すると `k`{.Agda} の節は充足される。
+**補題** (`clause-in`{.Agda}) 逆に、一致するデータの完全な組のすべてについて、関係 `R.relN (toℕ k)`{.Agda} が対応する枠で充足されるとする。すなわち、`ar`{.Agda} と `F`{.Agda} の対である塔の項目 `q`{.Agda}、`ar`{.Agda} と `p`{.Agda} の対である `C`{.Agda} の鍵 `c`{.Agda}、`# (toℕ k)`{.Agda} と `r`{.Agda} の対である符号 `p`{.Agda}、`c`{.Agda} と `yc`{.Agda} の対である表の項目 `e`{.Agda}、そしてこれらの分解の四つの容器 `s`{.Agda}、`s1`{.Agda}、`s2`{.Agda}、`s3`{.Agda} である。すると `k`{.Agda} の節は充足される。
 <!--/-->
 
 ```agda
@@ -1035,11 +1035,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Lemma** (`total-out`{.Agda}) If `total`{.Agda} is satisfied, then every key `c`{.Agda} in `C`{.Agda} has, under a sheaf existential, a value `yc`{.Agda} such that the pair of `c`{.Agda} and `yc`{.Agda} belongs to the table.
+**Lemma** (`total-out`{.Agda}) If `Cl.total`{.Agda} is satisfied, then every key `c`{.Agda} in `C`{.Agda} has, under a sheaf existential, a value `yc`{.Agda} such that the pair of `c`{.Agda} and `yc`{.Agda} belongs to the table.
 <!--zh-->
-**引理** (`total-out`{.Agda}) 若 `total`{.Agda} 被满足，则 `C`{.Agda} 中的每个键 `c`{.Agda} 在层化存在量化之下都有一个值 `yc`{.Agda}，使得 `c`{.Agda} 与 `yc`{.Agda} 的有序对属于表。
+**引理** (`total-out`{.Agda}) 若 `Cl.total`{.Agda} 被满足，则 `C`{.Agda} 中的每个键 `c`{.Agda} 在层化存在量化之下都有一个值 `yc`{.Agda}，使得 `c`{.Agda} 与 `yc`{.Agda} 的有序对属于表。
 <!--ja-->
-**補題** (`total-out`{.Agda}) `total`{.Agda} が充足されているならば、`C`{.Agda} のすべての鍵 `c`{.Agda} について、層化存在量化の下で、`c`{.Agda} と `yc`{.Agda} の対が表に属するような値 `yc`{.Agda} がある。
+**補題** (`total-out`{.Agda}) `Cl.total`{.Agda} が充足されているならば、`C`{.Agda} のすべての鍵 `c`{.Agda} について、層化存在量化の下で、`c`{.Agda} と `yc`{.Agda} の対が表に属するような値 `yc`{.Agda} がある。
 <!--/-->
 
 ```agda
@@ -1047,11 +1047,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Proof** For the key `c`{.Agda}, the totality statement is a sheaf existential of an entry `e`{.Agda} of the table with a decomposition. The reader `sndEx-out`{.Agda} opens that decomposition as `(c, yc)`{.Agda}, so the membership of `e`{.Agda} in the table becomes the membership of the pair. The value `yc`{.Agda} is found under a sheaf existential, and none is chosen.
+**Proof** For the key `c`{.Agda}, the totality statement is a sheaf existential of an entry `e`{.Agda} of the table with a decomposition. The reader `sndEx-out`{.Agda} opens that decomposition as `(c , yc)`{.Agda}, so the membership of `e`{.Agda} in the table becomes the membership of the pair. The value `yc`{.Agda} is found under a sheaf existential, and none is chosen.
 <!--zh-->
-**证明** 对键 `c`{.Agda}，全称性陈述是表的某个条目 `e`{.Agda} 连同一个拆分的层化存在量化。读取式 `sndEx-out`{.Agda} 把这个拆分展开成 `(c, yc)`{.Agda}，于是 `e`{.Agda} 属于表就成了该有序对属于表。值 `yc`{.Agda} 是在层化存在量化之下找到的，没有选定任何值。
+**证明** 对键 `c`{.Agda}，全称性陈述是表的某个条目 `e`{.Agda} 连同一个拆分的层化存在量化。读取式 `sndEx-out`{.Agda} 把这个拆分展开成 `(c , yc)`{.Agda}，于是 `e`{.Agda} 属于表就成了该有序对属于表。值 `yc`{.Agda} 是在层化存在量化之下找到的，没有选定任何值。
 <!--ja-->
-**証明** 鍵 `c`{.Agda} について、全域性の主張は、分解を伴う表の項目 `e`{.Agda} の層化存在量化である。読み取り式 `sndEx-out`{.Agda} がその分解を `(c, yc)`{.Agda} として開くので、`e`{.Agda} が表に属することは、その対が表に属することになる。値 `yc`{.Agda} は層化存在量化の下で見つかり、選択は行われない。
+**証明** 鍵 `c`{.Agda} について、全域性の主張は、分解を伴う表の項目 `e`{.Agda} の層化存在量化である。読み取り式 `sndEx-out`{.Agda} がその分解を `(c , yc)`{.Agda} として開くので、`e`{.Agda} が表に属することは、その対が表に属することになる。値 `yc`{.Agda} は層化存在量化の下で見つかり、選択は行われない。
 <!--/-->
 
 ```agda
@@ -1063,11 +1063,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Lemma** (`total-in`{.Agda}) Conversely, if every key in `C`{.Agda} has, under a sheaf existential, a value whose pair with it belongs to the table, then `total`{.Agda} is satisfied.
+**Lemma** (`total-in`{.Agda}) Conversely, if every key in `C`{.Agda} has, under a sheaf existential, a value whose pair with it belongs to the table, then `Cl.total`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`total-in`{.Agda}) 反过来，若 `C`{.Agda} 中的每个键在层化存在量化之下都有一个值，使它与该键的有序对属于表，则 `total`{.Agda} 被满足。
+**引理** (`total-in`{.Agda}) 反过来，若 `C`{.Agda} 中的每个键在层化存在量化之下都有一个值，使它与该键的有序对属于表，则 `Cl.total`{.Agda} 被满足。
 <!--ja-->
-**補題** (`total-in`{.Agda}) 逆に、`C`{.Agda} のすべての鍵について、層化存在量化の下で、その鍵との対が表に属する値があるならば、`total`{.Agda} は充足される。
+**補題** (`total-in`{.Agda}) 逆に、`C`{.Agda} のすべての鍵について、層化存在量化の下で、その鍵との対が表に属する値があるならば、`Cl.total`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -1075,11 +1075,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Proof** For a key `c`{.Agda}, `map♯`{.Agda} transports the given value inside the sheaf existential. The entry is made an element of `S`{.Agda} from its membership by `down`{.Agda}, `fillSnd`{.Agda} supplies its decomposition as `(c, yc)`{.Agda} with the container, and the remaining body is truth, which holds by the identity.
+**Proof** For a key `c`{.Agda}, `map♯`{.Agda} transports the given value inside the sheaf existential. The entry is made an element of `S`{.Agda} from its membership by `down`{.Agda}, `fillSnd`{.Agda} supplies its decomposition as `(c , yc)`{.Agda} with the container, and the remaining body is truth, which holds by the identity.
 <!--zh-->
-**证明** 对键 `c`{.Agda}，`map♯`{.Agda} 在层化存在量化内部传送所给的值。条目由它的成员关系经 `down`{.Agda} 成为 `S`{.Agda} 的元素，`fillSnd`{.Agda} 连同容器给出它拆成 `(c, yc)`{.Agda} 的分解，余下的主体是真，由恒等函数成立。
+**证明** 对键 `c`{.Agda}，`map♯`{.Agda} 在层化存在量化内部传送所给的值。条目由它的成员关系经 `down`{.Agda} 成为 `S`{.Agda} 的元素，`fillSnd`{.Agda} 连同容器给出它拆成 `(c , yc)`{.Agda} 的分解，余下的主体是真，由恒等函数成立。
 <!--ja-->
-**証明** 鍵 `c`{.Agda} について、`map♯`{.Agda} が与えられた値を層化存在量化の内側で運ぶ。項目はその所属から `down`{.Agda} で `S`{.Agda} の要素となり、`fillSnd`{.Agda} が容器とともにその `(c, yc)`{.Agda} としての分解を与え、残る本体は真であり、恒等関数で成り立つ。
+**証明** 鍵 `c`{.Agda} について、`map♯`{.Agda} が与えられた値を層化存在量化の内側で運ぶ。項目はその所属から `down`{.Agda} で `S`{.Agda} の要素となり、`fillSnd`{.Agda} が容器とともにその `(c , yc)`{.Agda} としての分解を与え、残る本体は真であり、恒等関数で成り立つ。
 <!--/-->
 
 ```agda
@@ -1090,11 +1090,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Lemma** (`onC-out`{.Agda}) If `onC`{.Agda} is satisfied, then every entry `e`{.Agda} of the table decomposes, under a sheaf existential, as a pair of a key `c`{.Agda} in `C`{.Agda} and a value `yc`{.Agda}.
+**Lemma** (`onC-out`{.Agda}) If `Cl.onC`{.Agda} is satisfied, then every entry `e`{.Agda} of the table decomposes, under a sheaf existential, as a pair of a key `c`{.Agda} in `C`{.Agda} and a value `yc`{.Agda}.
 <!--zh-->
-**引理** (`onC-out`{.Agda}) 若 `onC`{.Agda} 被满足，则表的每个条目 `e`{.Agda} 在层化存在量化之下都拆成 `C`{.Agda} 中的键 `c`{.Agda} 与一个值 `yc`{.Agda} 的有序对。
+**引理** (`onC-out`{.Agda}) 若 `Cl.onC`{.Agda} 被满足，则表的每个条目 `e`{.Agda} 在层化存在量化之下都拆成 `C`{.Agda} 中的键 `c`{.Agda} 与一个值 `yc`{.Agda} 的有序对。
 <!--ja-->
-**補題** (`onC-out`{.Agda}) `onC`{.Agda} が充足されているならば、表のすべての項目 `e`{.Agda} は、層化存在量化の下で、`C`{.Agda} の鍵 `c`{.Agda} と値 `yc`{.Agda} の対に分解される。
+**補題** (`onC-out`{.Agda}) `Cl.onC`{.Agda} が充足されているならば、表のすべての項目 `e`{.Agda} は、層化存在量化の下で、`C`{.Agda} の鍵 `c`{.Agda} と値 `yc`{.Agda} の対に分解される。
 <!--/-->
 
 ```agda
@@ -1116,11 +1116,11 @@ The frame at which the relation is read lists these twelve elements in the rever
 ```
 
 <!--en-->
-**Lemma** (`onC-in`{.Agda}) Conversely, if every entry of the table decomposes, under a sheaf existential, as a pair of a key in `C`{.Agda} and a value, then `onC`{.Agda} is satisfied.
+**Lemma** (`onC-in`{.Agda}) Conversely, if every entry of the table decomposes, under a sheaf existential, as a pair of a key in `C`{.Agda} and a value, then `Cl.onC`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`onC-in`{.Agda}) 反过来，若表的每个条目在层化存在量化之下都拆成 `C`{.Agda} 中的键与一个值的有序对，则 `onC`{.Agda} 被满足。
+**引理** (`onC-in`{.Agda}) 反过来，若表的每个条目在层化存在量化之下都拆成 `C`{.Agda} 中的键与一个值的有序对，则 `Cl.onC`{.Agda} 被满足。
 <!--ja-->
-**補題** (`onC-in`{.Agda}) 逆に、表のすべての項目が、層化存在量化の下で、`C`{.Agda} の鍵と値の対に分解されるならば、`onC`{.Agda} は充足される。
+**補題** (`onC-in`{.Agda}) 逆に、表のすべての項目が、層化存在量化の下で、`C`{.Agda} の鍵と値の対に分解されるならば、`Cl.onC`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -1223,11 +1223,11 @@ Three more name the underlying sets of the table, the arity and the payload.
 ```
 
 <!--en-->
-**Lemma** (`bin-out`{.Agda}) Let `op`{.Agda} be a binary connective and suppose `binRel op`{.Agda} is satisfied. Let the payload be the pair of `a`{.Agda} and `b`{.Agda}, and let `(c₁, ya)`{.Agda} and `(c₂, yb)`{.Agda} be entries of the table whose keys are the pairs of the arity with `a`{.Agda} and with `b`{.Agda}. Then, under a sheaf existential, there are a container `s`{.Agda} of the payload, entries `e₁`{.Agda} and `e₂`{.Agda} of the table as elements of `S`{.Agda} with their containers `s₁`{.Agda} and `s₂`{.Agda}, such that `Ext`{.Agda} holds for the body `binBody op`{.Agda} at the extension by these eleven elements.
+**Lemma** (`bin-out`{.Agda}) Let `op`{.Agda} be a binary connective and suppose `R.binRel op`{.Agda} is satisfied. Let the payload be the pair of `a`{.Agda} and `b`{.Agda}, and let `(c₁ , ya)`{.Agda} and `(c₂ , yb)`{.Agda} be entries of the table whose keys are the pairs of the arity with `a`{.Agda} and with `b`{.Agda}. Then, under a sheaf existential, there are a container `s`{.Agda} of the payload, entries `e₁`{.Agda} and `e₂`{.Agda} of the table as elements of `S`{.Agda} with their containers `s₁`{.Agda} and `s₂`{.Agda}, such that `Ext`{.Agda} holds for the body `R.binBody op`{.Agda} at the extension by these eleven elements.
 <!--zh-->
-**引理** (`bin-out`{.Agda}) 设 `op`{.Agda} 是二元联结词，并设 `binRel op`{.Agda} 被满足。设载荷是 `a`{.Agda} 与 `b`{.Agda} 的有序对，`(c₁, ya)`{.Agda} 与 `(c₂, yb)`{.Agda} 是表的条目，其键分别是元数与 `a`{.Agda}、元数与 `b`{.Agda} 的有序对。那么在层化存在量化之下，存在载荷的容器 `s`{.Agda}、作为 `S`{.Agda} 的元素的表的条目 `e₁`{.Agda} 与 `e₂`{.Agda} 及其容器 `s₁`{.Agda} 与 `s₂`{.Agda}，使得 `Ext`{.Agda} 对主体 `binBody op`{.Agda} 在添上这十一个元素的扩展处成立。
+**引理** (`bin-out`{.Agda}) 设 `op`{.Agda} 是二元联结词，并设 `R.binRel op`{.Agda} 被满足。设载荷是 `a`{.Agda} 与 `b`{.Agda} 的有序对，`(c₁ , ya)`{.Agda} 与 `(c₂ , yb)`{.Agda} 是表的条目，其键分别是元数与 `a`{.Agda}、元数与 `b`{.Agda} 的有序对。那么在层化存在量化之下，存在载荷的容器 `s`{.Agda}、作为 `S`{.Agda} 的元素的表的条目 `e₁`{.Agda} 与 `e₂`{.Agda} 及其容器 `s₁`{.Agda} 与 `s₂`{.Agda}，使得 `Ext`{.Agda} 对主体 `R.binBody op`{.Agda} 在添上这十一个元素的扩展处成立。
 <!--ja-->
-**補題** (`bin-out`{.Agda}) `op`{.Agda} を二項結合子とし、`binRel op`{.Agda} が充足されているとする。ペイロードを `a`{.Agda} と `b`{.Agda} の対とし、`(c₁, ya)`{.Agda} と `(c₂, yb)`{.Agda} を、鍵がそれぞれアリティと `a`{.Agda}、アリティと `b`{.Agda} の対である表の項目とする。すると層化存在量化の下で、ペイロードの容器 `s`{.Agda}、`S`{.Agda} の要素としての表の項目 `e₁`{.Agda} と `e₂`{.Agda}、およびそれらの容器 `s₁`{.Agda} と `s₂`{.Agda} があって、これら十一個の要素による拡張において、本体 `binBody op`{.Agda} について `Ext`{.Agda} が成り立つ。
+**補題** (`bin-out`{.Agda}) `op`{.Agda} を二項結合子とし、`R.binRel op`{.Agda} が充足されているとする。ペイロードを `a`{.Agda} と `b`{.Agda} の対とし、`(c₁ , ya)`{.Agda} と `(c₂ , yb)`{.Agda} を、鍵がそれぞれアリティと `a`{.Agda}、アリティと `b`{.Agda} の対である表の項目とする。すると層化存在量化の下で、ペイロードの容器 `s`{.Agda}、`S`{.Agda} の要素としての表の項目 `e₁`{.Agda} と `e₂`{.Agda}、およびそれらの容器 `s₁`{.Agda} と `s₂`{.Agda} があって、これら十一個の要素による拡張において、本体 `R.binBody op`{.Agda} について `Ext`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
@@ -1277,11 +1277,11 @@ The extensional fact comes from the satisfied relation in three steps. The term 
 ```
 
 <!--en-->
-The first step is the reader `useBoth`{.Agda}, which opens the payload as `(a, b)`{.Agda} and leaves the first lookup. The inner `subAt-out`{.Agda}, applied to the entry for `a`{.Agda}, leaves the second lookup, and the outer one, applied to the entry for `b`{.Agda}, leaves the description by `extB`{.Agda}, which `Ext`{.Agda} states.
+The first step is the reader `useBoth`{.Agda}, which opens the payload as `(a , b)`{.Agda} and leaves the first lookup. The inner `subAt-out`{.Agda}, applied to the entry for `a`{.Agda}, leaves the second lookup, and the outer one, applied to the entry for `b`{.Agda}, leaves the description by `extB`{.Agda}, which `Ext`{.Agda} states.
 <!--zh-->
-第一步是读取式 `useBoth`{.Agda}，它把载荷拆成 `(a, b)`{.Agda}，留下第一个查找。内层的 `subAt-out`{.Agda} 作用于 `a`{.Agda} 的条目，留下第二个查找；外层的作用于 `b`{.Agda} 的条目，留下 `extB`{.Agda} 的描述，这正是 `Ext`{.Agda} 所陈述的。
+第一步是读取式 `useBoth`{.Agda}，它把载荷拆成 `(a , b)`{.Agda}，留下第一个查找。内层的 `subAt-out`{.Agda} 作用于 `a`{.Agda} 的条目，留下第二个查找；外层的作用于 `b`{.Agda} 的条目，留下 `extB`{.Agda} 的描述，这正是 `Ext`{.Agda} 所陈述的。
 <!--ja-->
-第一段階は読み取り式 `useBoth`{.Agda} で、ペイロードを `(a, b)`{.Agda} として開き、最初の参照を残す。内側の `subAt-out`{.Agda} を `a`{.Agda} の項目に適用すると二つ目の参照が残り、外側のものを `b`{.Agda} の項目に適用すると `extB`{.Agda} による記述が残る。これが `Ext`{.Agda} の述べるものである。
+第一段階は読み取り式 `useBoth`{.Agda} で、ペイロードを `(a , b)`{.Agda} として開き、最初の参照を残す。内側の `subAt-out`{.Agda} を `a`{.Agda} の項目に適用すると二つ目の参照が残り、外側のものを `b`{.Agda} の項目に適用すると `extB`{.Agda} による記述が残る。これが `Ext`{.Agda} の述べるものである。
 <!--/-->
 
 ```agda
@@ -1344,11 +1344,11 @@ The second entry becomes the element `e₂S`{.Agda} in the same way, now at the 
 ```
 
 <!--en-->
-**Lemma** (`bin-in`{.Agda}) Conversely, suppose that for every complete matching, namely the components `a`{.Agda} and `b`{.Agda} of the payload with the container, and the entries `(c₁, ya)`{.Agda} and `(c₂, yb)`{.Agda} with their containers and the equations on their keys, the fact `Ext`{.Agda} holds for the body `binBody op`{.Agda} at the corresponding extension. Then `binRel op`{.Agda} is satisfied.
+**Lemma** (`bin-in`{.Agda}) Conversely, suppose that for every complete matching, namely the components `a`{.Agda} and `b`{.Agda} of the payload with the container, and the entries `(c₁ , ya)`{.Agda} and `(c₂ , yb)`{.Agda} with their containers and the equations on their keys, the fact `Ext`{.Agda} holds for the body `R.binBody op`{.Agda} at the corresponding extension. Then `R.binRel op`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`bin-in`{.Agda}) 反过来，设对每一组完整的匹配，即载荷的分量 `a`{.Agda} 与 `b`{.Agda} 及其容器，以及条目 `(c₁, ya)`{.Agda} 与 `(c₂, yb)`{.Agda} 连同它们的容器和关于键的等式，事实 `Ext`{.Agda} 都对主体 `binBody op`{.Agda} 在相应的扩展处成立。那么 `binRel op`{.Agda} 被满足。
+**引理** (`bin-in`{.Agda}) 反过来，设对每一组完整的匹配，即载荷的分量 `a`{.Agda} 与 `b`{.Agda} 及其容器，以及条目 `(c₁ , ya)`{.Agda} 与 `(c₂ , yb)`{.Agda} 连同它们的容器和关于键的等式，事实 `Ext`{.Agda} 都对主体 `R.binBody op`{.Agda} 在相应的扩展处成立。那么 `R.binRel op`{.Agda} 被满足。
 <!--ja-->
-**補題** (`bin-in`{.Agda}) 逆に、一致するすべての完全な組、すなわちペイロードの成分 `a`{.Agda} と `b`{.Agda} とその容器、項目 `(c₁, ya)`{.Agda} と `(c₂, yb)`{.Agda} とそれらの容器および鍵についての等式について、対応する拡張で本体 `binBody op`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `binRel op`{.Agda} は充足される。
+**補題** (`bin-in`{.Agda}) 逆に、一致するすべての完全な組、すなわちペイロードの成分 `a`{.Agda} と `b`{.Agda} とその容器、項目 `(c₁ , ya)`{.Agda} と `(c₂ , yb)`{.Agda} とそれらの容器および鍵についての等式について、対応する拡張で本体 `R.binBody op`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `R.binRel op`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -1412,11 +1412,11 @@ The second application handles the lookup for `b`{.Agda} in the environment exte
 ```
 
 <!--en-->
-**Lemma** (`qu-out`{.Agda}) Let `q`{.Agda} be an unbounded quantifier and suppose `quRel q`{.Agda} is satisfied. Let `(c₁, ya)`{.Agda} be an entry of the table whose key is the pair of `ar'`{.Agda} and the payload, where `ar'`{.Agda} is the successor of the arity. Then, under a sheaf existential, there are containers `s`{.Agda} and `s'`{.Agda} and an entry `e'`{.Agda} of the table such that `Ext`{.Agda} holds for the body `quBody q`{.Agda} at the extension of the frame by `ar'`{.Agda}, `s'`{.Agda}, `ya`{.Agda}, `c₁`{.Agda}, `s`{.Agda} and `e'`{.Agda}.
+**Lemma** (`qu-out`{.Agda}) Let `q`{.Agda} be an unbounded quantifier and suppose `R.quRel q`{.Agda} is satisfied. Let `(c₁ , ya)`{.Agda} be an entry of the table whose key is the pair of `ar'`{.Agda} and the payload, where `ar'`{.Agda} is the successor of the arity. Then, under a sheaf existential, there are containers `s`{.Agda} and `s'`{.Agda} and an entry `e'`{.Agda} of the table such that `Ext`{.Agda} holds for the body `R.quBody q`{.Agda} at the extension of the frame by `ar'`{.Agda}, `s'`{.Agda}, `ya`{.Agda}, `c₁`{.Agda}, `s`{.Agda} and `e'`{.Agda}.
 <!--zh-->
-**引理** (`qu-out`{.Agda}) 设 `q`{.Agda} 是无界量词，并设 `quRel q`{.Agda} 被满足。设 `(c₁, ya)`{.Agda} 是表的条目，其键是 `ar'`{.Agda} 与载荷的有序对，其中 `ar'`{.Agda} 是元数的后继。那么在层化存在量化之下，存在容器 `s`{.Agda} 与 `s'`{.Agda} 以及表的条目 `e'`{.Agda}，使得 `Ext`{.Agda} 对主体 `quBody q`{.Agda} 在框架添上 `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda} 与 `e'`{.Agda} 的扩展处成立。
+**引理** (`qu-out`{.Agda}) 设 `q`{.Agda} 是无界量词，并设 `R.quRel q`{.Agda} 被满足。设 `(c₁ , ya)`{.Agda} 是表的条目，其键是 `ar'`{.Agda} 与载荷的有序对，其中 `ar'`{.Agda} 是元数的后继。那么在层化存在量化之下，存在容器 `s`{.Agda} 与 `s'`{.Agda} 以及表的条目 `e'`{.Agda}，使得 `Ext`{.Agda} 对主体 `R.quBody q`{.Agda} 在框架添上 `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda} 与 `e'`{.Agda} 的扩展处成立。
 <!--ja-->
-**補題** (`qu-out`{.Agda}) `q`{.Agda} を非有界量化子とし、`quRel q`{.Agda} が充足されているとする。`(c₁, ya)`{.Agda} を、鍵が `ar'`{.Agda} とペイロードの対であり、`ar'`{.Agda} がアリティの後者である表の項目とする。すると層化存在量化の下で、容器 `s`{.Agda} と `s'`{.Agda}、および表の項目 `e'`{.Agda} があって、枠を `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda}、`e'`{.Agda} で拡張したところで、本体 `quBody q`{.Agda} に対する `Ext`{.Agda} が成り立つ。
+**補題** (`qu-out`{.Agda}) `q`{.Agda} を非有界量化子とし、`R.quRel q`{.Agda} が充足されているとする。`(c₁ , ya)`{.Agda} を、鍵が `ar'`{.Agda} とペイロードの対であり、`ar'`{.Agda} がアリティの後者である表の項目とする。すると層化存在量化の下で、容器 `s`{.Agda} と `s'`{.Agda}、および表の項目 `e'`{.Agda} があって、枠を `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda}、`e'`{.Agda} で拡張したところで、本体 `R.quBody q`{.Agda} に対する `Ext`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
@@ -1454,11 +1454,11 @@ As before, the entry becomes an element `e'S`{.Agda} of `S`{.Agda} by `down`{.Ag
 ```
 
 <!--en-->
-**Lemma** (`qu-in`{.Agda}) Conversely, suppose `Ext`{.Agda} holds for the body `quBody q`{.Agda} at the extension by `ar'`{.Agda}, `s'`{.Agda}, `ya`{.Agda}, `c₁`{.Agda}, `s`{.Agda} and `e'`{.Agda}, for every entry `e'`{.Agda} of the table that is the pair of `c₁`{.Agda} and `ya`{.Agda}, whose key is the pair of `ar'`{.Agda} and the payload, with `ar'`{.Agda} the successor of the arity. Then `quRel q`{.Agda} is satisfied.
+**Lemma** (`qu-in`{.Agda}) Conversely, suppose `Ext`{.Agda} holds for the body `R.quBody q`{.Agda} at the extension by `ar'`{.Agda}, `s'`{.Agda}, `ya`{.Agda}, `c₁`{.Agda}, `s`{.Agda} and `e'`{.Agda}, for every entry `e'`{.Agda} of the table that is the pair of `c₁`{.Agda} and `ya`{.Agda}, whose key is the pair of `ar'`{.Agda} and the payload, with `ar'`{.Agda} the successor of the arity. Then `R.quRel q`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`qu-in`{.Agda}) 反过来，设对表的每个条目 `e'`{.Agda}，只要它是 `c₁`{.Agda} 与 `ya`{.Agda} 的有序对，其键是 `ar'`{.Agda} 与载荷的有序对，且 `ar'`{.Agda} 是元数的后继，`Ext`{.Agda} 就对主体 `quBody q`{.Agda} 在添上 `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda} 与 `e'`{.Agda} 的扩展处成立。那么 `quRel q`{.Agda} 被满足。
+**引理** (`qu-in`{.Agda}) 反过来，设对表的每个条目 `e'`{.Agda}，只要它是 `c₁`{.Agda} 与 `ya`{.Agda} 的有序对，其键是 `ar'`{.Agda} 与载荷的有序对，且 `ar'`{.Agda} 是元数的后继，`Ext`{.Agda} 就对主体 `R.quBody q`{.Agda} 在添上 `ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda} 与 `e'`{.Agda} 的扩展处成立。那么 `R.quRel q`{.Agda} 被满足。
 <!--ja-->
-**補題** (`qu-in`{.Agda}) 逆に、`c₁`{.Agda} と `ya`{.Agda} の対であり、鍵が `ar'`{.Agda} とペイロードの対で、`ar'`{.Agda} がアリティの後者であるような表の各項目 `e'`{.Agda} について、`ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda}、`e'`{.Agda} による拡張で本体 `quBody q`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `quRel q`{.Agda} は充足される。
+**補題** (`qu-in`{.Agda}) 逆に、`c₁`{.Agda} と `ya`{.Agda} の対であり、鍵が `ar'`{.Agda} とペイロードの対で、`ar'`{.Agda} がアリティの後者であるような表の各項目 `e'`{.Agda} について、`ar'`{.Agda}、`s'`{.Agda}、`ya`{.Agda}、`c₁`{.Agda}、`s`{.Agda}、`e'`{.Agda} による拡張で本体 `R.quBody q`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `R.quRel q`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -1482,11 +1482,11 @@ As before, the entry becomes an element `e'S`{.Agda} of `S`{.Agda} by `down`{.Ag
 ```
 
 <!--en-->
-**Lemma** (`bq-out`{.Agda}) Let `q`{.Agda} and `c`{.Agda} be the quantifier and the connective of a bounded quantifier and suppose `bqRel q c`{.Agda} is satisfied. Let the payload be the pair of `t`{.Agda} and `a`{.Agda}, and let `(c₁, ya)`{.Agda} be an entry of the table whose key is the pair of `ar'`{.Agda} and `a`{.Agda}, with `ar'`{.Agda} the successor of the arity. Then, under a sheaf existential, there are containers `s`{.Agda}, `s₁`{.Agda} and `s'`{.Agda} and an entry `e'`{.Agda} of the table such that `Ext`{.Agda} holds for the body `bqBody q c`{.Agda} at the corresponding extension.
+**Lemma** (`bq-out`{.Agda}) Let `q`{.Agda} and `c`{.Agda} be the quantifier and the connective of a bounded quantifier and suppose `R.bqRel q c`{.Agda} is satisfied. Let the payload be the pair of `t`{.Agda} and `a`{.Agda}, and let `(c₁ , ya)`{.Agda} be an entry of the table whose key is the pair of `ar'`{.Agda} and `a`{.Agda}, with `ar'`{.Agda} the successor of the arity. Then, under a sheaf existential, there are containers `s`{.Agda}, `s₁`{.Agda} and `s'`{.Agda} and an entry `e'`{.Agda} of the table such that `Ext`{.Agda} holds for the body `R.bqBody q c`{.Agda} at the corresponding extension.
 <!--zh-->
-**引理** (`bq-out`{.Agda}) 设 `q`{.Agda} 与 `c`{.Agda} 是有界量词的量词与联结词，并设 `bqRel q c`{.Agda} 被满足。设载荷是 `t`{.Agda} 与 `a`{.Agda} 的有序对，`(c₁, ya)`{.Agda} 是表的条目，其键是 `ar'`{.Agda} 与 `a`{.Agda} 的有序对，且 `ar'`{.Agda} 是元数的后继。那么在层化存在量化之下，存在容器 `s`{.Agda}、`s₁`{.Agda} 与 `s'`{.Agda} 以及表的条目 `e'`{.Agda}，使得 `Ext`{.Agda} 对主体 `bqBody q c`{.Agda} 在相应的扩展处成立。
+**引理** (`bq-out`{.Agda}) 设 `q`{.Agda} 与 `c`{.Agda} 是有界量词的量词与联结词，并设 `R.bqRel q c`{.Agda} 被满足。设载荷是 `t`{.Agda} 与 `a`{.Agda} 的有序对，`(c₁ , ya)`{.Agda} 是表的条目，其键是 `ar'`{.Agda} 与 `a`{.Agda} 的有序对，且 `ar'`{.Agda} 是元数的后继。那么在层化存在量化之下，存在容器 `s`{.Agda}、`s₁`{.Agda} 与 `s'`{.Agda} 以及表的条目 `e'`{.Agda}，使得 `Ext`{.Agda} 对主体 `R.bqBody q c`{.Agda} 在相应的扩展处成立。
 <!--ja-->
-**補題** (`bq-out`{.Agda}) `q`{.Agda} と `c`{.Agda} を有界量化子の量化子と結合子とし、`bqRel q c`{.Agda} が充足されているとする。ペイロードを `t`{.Agda} と `a`{.Agda} の対とし、`(c₁, ya)`{.Agda} を、鍵が `ar'`{.Agda} と `a`{.Agda} の対で、`ar'`{.Agda} がアリティの後者である表の項目とする。すると層化存在量化の下で、容器 `s`{.Agda}、`s₁`{.Agda}、`s'`{.Agda} と表の項目 `e'`{.Agda} があって、対応する拡張で本体 `bqBody q c`{.Agda} に対する `Ext`{.Agda} が成り立つ。
+**補題** (`bq-out`{.Agda}) `q`{.Agda} と `c`{.Agda} を有界量化子の量化子と結合子とし、`R.bqRel q c`{.Agda} が充足されているとする。ペイロードを `t`{.Agda} と `a`{.Agda} の対とし、`(c₁ , ya)`{.Agda} を、鍵が `ar'`{.Agda} と `a`{.Agda} の対で、`ar'`{.Agda} がアリティの後者である表の項目とする。すると層化存在量化の下で、容器 `s`{.Agda}、`s₁`{.Agda}、`s'`{.Agda} と表の項目 `e'`{.Agda} があって、対応する拡張で本体 `R.bqBody q c`{.Agda} に対する `Ext`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
@@ -1510,11 +1510,11 @@ In the conclusion, the extension follows the positions of the lookup `subSucAt`{
 ```
 
 <!--en-->
-**Proof** The reader `useBoth`{.Agda} opens the payload as `(t, a)`{.Agda}, and `subSucAt-out`{.Agda} then reads the value of the body `a`{.Agda} at the successor arity. The term `t`{.Agda} is not looked up in the table: it stays inside the description for `tmIs`{.Agda} to evaluate. The four witnesses are the container of the payload, the container of the entry, the container of the key and the entry.
+**Proof** The reader `useBoth`{.Agda} opens the payload as `(t , a)`{.Agda}, and `subSucAt-out`{.Agda} then reads the value of the body `a`{.Agda} at the successor arity. The term `t`{.Agda} is not looked up in the table: it stays inside the description for `tmIs`{.Agda} to evaluate. The four witnesses are the container of the payload, the container of the entry, the container of the key and the entry.
 <!--zh-->
-**证明** 读取式 `useBoth`{.Agda} 把载荷拆成 `(t, a)`{.Agda}，`subSucAt-out`{.Agda} 再在后继元数处读出主体 `a`{.Agda} 的值。词项 `t`{.Agda} 不在表中查找，它留在描述内部，由 `tmIs`{.Agda} 去求值。四个见证是载荷的容器、条目的容器、键的容器和条目。
+**证明** 读取式 `useBoth`{.Agda} 把载荷拆成 `(t , a)`{.Agda}，`subSucAt-out`{.Agda} 再在后继元数处读出主体 `a`{.Agda} 的值。词项 `t`{.Agda} 不在表中查找，它留在描述内部，由 `tmIs`{.Agda} 去求值。四个见证是载荷的容器、条目的容器、键的容器和条目。
 <!--ja-->
-**証明** 読み取り式 `useBoth`{.Agda} がペイロードを `(t, a)`{.Agda} として開き、`subSucAt-out`{.Agda} が本体 `a`{.Agda} の値を後者のアリティで読む。項 `t`{.Agda} は表では参照されず、記述の内部に残り、`tmIs`{.Agda} が評価する。四つの証人は、ペイロードの容器、項目の容器、鍵の容器、項目である。
+**証明** 読み取り式 `useBoth`{.Agda} がペイロードを `(t , a)`{.Agda} として開き、`subSucAt-out`{.Agda} が本体 `a`{.Agda} の値を後者のアリティで読む。項 `t`{.Agda} は表では参照されず、記述の内部に残り、`tmIs`{.Agda} が評価する。四つの証人は、ペイロードの容器、項目の容器、鍵の容器、項目である。
 <!--/-->
 
 ```agda
@@ -1553,11 +1553,11 @@ The entry becomes an element `e'S`{.Agda} of `S`{.Agda} by `down`{.Agda}, at the
 ```
 
 <!--en-->
-**Lemma** (`bq-in`{.Agda}) Conversely, suppose that for every complete matching, namely the components `t`{.Agda} and `a`{.Agda} of the payload with its container, the entry `e'`{.Agda} with the key `c₁`{.Agda}, the value `ya`{.Agda} and the containers, and the equations saying that `c₁`{.Agda} is the pair of `ar'`{.Agda} and `a`{.Agda} and that `ar'`{.Agda} is the successor of the arity, the fact `Ext`{.Agda} holds for the body `bqBody q c`{.Agda} at the corresponding extension. Then `bqRel q c`{.Agda} is satisfied.
+**Lemma** (`bq-in`{.Agda}) Conversely, suppose that for every complete matching, namely the components `t`{.Agda} and `a`{.Agda} of the payload with its container, the entry `e'`{.Agda} with the key `c₁`{.Agda}, the value `ya`{.Agda} and the containers, and the equations saying that `c₁`{.Agda} is the pair of `ar'`{.Agda} and `a`{.Agda} and that `ar'`{.Agda} is the successor of the arity, the fact `Ext`{.Agda} holds for the body `R.bqBody q c`{.Agda} at the corresponding extension. Then `R.bqRel q c`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`bq-in`{.Agda}) 反过来，设对每一组完整的匹配，即载荷的分量 `t`{.Agda} 与 `a`{.Agda} 及其容器、带有键 `c₁`{.Agda}、值 `ya`{.Agda} 与各容器的条目 `e'`{.Agda}，以及说 `c₁`{.Agda} 是 `ar'`{.Agda} 与 `a`{.Agda} 的有序对、`ar'`{.Agda} 是元数的后继的等式，事实 `Ext`{.Agda} 都对主体 `bqBody q c`{.Agda} 在相应的扩展处成立。那么 `bqRel q c`{.Agda} 被满足。
+**引理** (`bq-in`{.Agda}) 反过来，设对每一组完整的匹配，即载荷的分量 `t`{.Agda} 与 `a`{.Agda} 及其容器、带有键 `c₁`{.Agda}、值 `ya`{.Agda} 与各容器的条目 `e'`{.Agda}，以及说 `c₁`{.Agda} 是 `ar'`{.Agda} 与 `a`{.Agda} 的有序对、`ar'`{.Agda} 是元数的后继的等式，事实 `Ext`{.Agda} 都对主体 `R.bqBody q c`{.Agda} 在相应的扩展处成立。那么 `R.bqRel q c`{.Agda} 被满足。
 <!--ja-->
-**補題** (`bq-in`{.Agda}) 逆に、一致するすべての完全な組、すなわちペイロードの成分 `t`{.Agda} と `a`{.Agda} とその容器、鍵 `c₁`{.Agda}、値 `ya`{.Agda}、容器を伴う項目 `e'`{.Agda}、そして `c₁`{.Agda} が `ar'`{.Agda} と `a`{.Agda} の対であること、`ar'`{.Agda} がアリティの後者であることを述べる等式について、対応する拡張で本体 `bqBody q c`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `bqRel q c`{.Agda} は充足される。
+**補題** (`bq-in`{.Agda}) 逆に、一致するすべての完全な組、すなわちペイロードの成分 `t`{.Agda} と `a`{.Agda} とその容器、鍵 `c₁`{.Agda}、値 `ya`{.Agda}、容器を伴う項目 `e'`{.Agda}、そして `c₁`{.Agda} が `ar'`{.Agda} と `a`{.Agda} の対であること、`ar'`{.Agda} がアリティの後者であることを述べる等式について、対応する拡張で本体 `R.bqBody q c`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `R.bqRel q c`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -1597,11 +1597,11 @@ The fact `Ext`{.Agda} is required at the same extension as in the conclusion of 
 ```
 
 <!--en-->
-**Lemma** (`atom-out`{.Agda}) Let `rel`{.Agda} be a formula and suppose `atomRel rel`{.Agda} is satisfied. Let the payload be the pair of `t`{.Agda} and `u`{.Agda}. Then, under a sheaf existential, there is a container `s`{.Agda} of the payload such that `Ext`{.Agda} holds for the body `atomBody rel`{.Agda} at the extension by `u`{.Agda}, `t`{.Agda} and `s`{.Agda}.
+**Lemma** (`atom-out`{.Agda}) Let `rel`{.Agda} be a formula and suppose `R.atomRel rel`{.Agda} is satisfied. Let the payload be the pair of `t`{.Agda} and `u`{.Agda}. Then, under a sheaf existential, there is a container `s`{.Agda} of the payload such that `Ext`{.Agda} holds for the body `R.atomBody rel`{.Agda} at the extension by `u`{.Agda}, `t`{.Agda} and `s`{.Agda}.
 <!--zh-->
-**引理** (`atom-out`{.Agda}) 设 `rel`{.Agda} 是公式，并设 `atomRel rel`{.Agda} 被满足。设载荷是 `t`{.Agda} 与 `u`{.Agda} 的有序对。那么在层化存在量化之下，存在载荷的容器 `s`{.Agda}，使得 `Ext`{.Agda} 对主体 `atomBody rel`{.Agda} 在添上 `u`{.Agda}、`t`{.Agda} 与 `s`{.Agda} 的扩展处成立。
+**引理** (`atom-out`{.Agda}) 设 `rel`{.Agda} 是公式，并设 `R.atomRel rel`{.Agda} 被满足。设载荷是 `t`{.Agda} 与 `u`{.Agda} 的有序对。那么在层化存在量化之下，存在载荷的容器 `s`{.Agda}，使得 `Ext`{.Agda} 对主体 `R.atomBody rel`{.Agda} 在添上 `u`{.Agda}、`t`{.Agda} 与 `s`{.Agda} 的扩展处成立。
 <!--ja-->
-**補題** (`atom-out`{.Agda}) `rel`{.Agda} を論理式とし、`atomRel rel`{.Agda} が充足されているとする。ペイロードを `t`{.Agda} と `u`{.Agda} の対とする。すると層化存在量化の下で、ペイロードの容器 `s`{.Agda} があって、`u`{.Agda}、`t`{.Agda}、`s`{.Agda} による拡張で本体 `atomBody rel`{.Agda} に対する `Ext`{.Agda} が成り立つ。
+**補題** (`atom-out`{.Agda}) `rel`{.Agda} を論理式とし、`R.atomRel rel`{.Agda} が充足されているとする。ペイロードを `t`{.Agda} と `u`{.Agda} の対とする。すると層化存在量化の下で、ペイロードの容器 `s`{.Agda} があって、`u`{.Agda}、`t`{.Agda}、`s`{.Agda} による拡張で本体 `R.atomBody rel`{.Agda} に対する `Ext`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
@@ -1623,11 +1623,11 @@ The fact `Ext`{.Agda} is required at the same extension as in the conclusion of 
 ```
 
 <!--en-->
-**Lemma** (`atom-in`{.Agda}) Conversely, suppose `Ext`{.Agda} holds for the body `atomBody rel`{.Agda} at the extension by `u`{.Agda}, `t`{.Agda} and `s`{.Agda}, for all `t`{.Agda}, `u`{.Agda} and `s`{.Agda} such that the payload is the pair of `t`{.Agda} and `u`{.Agda}. Then `atomRel rel`{.Agda} is satisfied.
+**Lemma** (`atom-in`{.Agda}) Conversely, suppose `Ext`{.Agda} holds for the body `R.atomBody rel`{.Agda} at the extension by `u`{.Agda}, `t`{.Agda} and `s`{.Agda}, for all `t`{.Agda}, `u`{.Agda} and `s`{.Agda} such that the payload is the pair of `t`{.Agda} and `u`{.Agda}. Then `R.atomRel rel`{.Agda} is satisfied.
 <!--zh-->
-**引理** (`atom-in`{.Agda}) 反过来，设对所有 `t`{.Agda}、`u`{.Agda} 与 `s`{.Agda}，只要载荷是 `t`{.Agda} 与 `u`{.Agda} 的有序对，`Ext`{.Agda} 就对主体 `atomBody rel`{.Agda} 在添上 `u`{.Agda}、`t`{.Agda} 与 `s`{.Agda} 的扩展处成立。那么 `atomRel rel`{.Agda} 被满足。
+**引理** (`atom-in`{.Agda}) 反过来，设对所有 `t`{.Agda}、`u`{.Agda} 与 `s`{.Agda}，只要载荷是 `t`{.Agda} 与 `u`{.Agda} 的有序对，`Ext`{.Agda} 就对主体 `R.atomBody rel`{.Agda} 在添上 `u`{.Agda}、`t`{.Agda} 与 `s`{.Agda} 的扩展处成立。那么 `R.atomRel rel`{.Agda} 被满足。
 <!--ja-->
-**補題** (`atom-in`{.Agda}) 逆に、ペイロードが `t`{.Agda} と `u`{.Agda} の対であるようなすべての `t`{.Agda}、`u`{.Agda}、`s`{.Agda} について、`u`{.Agda}、`t`{.Agda}、`s`{.Agda} による拡張で本体 `atomBody rel`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `atomRel rel`{.Agda} は充足される。
+**補題** (`atom-in`{.Agda}) 逆に、ペイロードが `t`{.Agda} と `u`{.Agda} の対であるようなすべての `t`{.Agda}、`u`{.Agda}、`s`{.Agda} について、`u`{.Agda}、`t`{.Agda}、`s`{.Agda} による拡張で本体 `R.atomBody rel`{.Agda} に対する `Ext`{.Agda} が成り立つとする。すると `R.atomRel rel`{.Agda} は充足される。
 <!--/-->
 
 ```agda
@@ -2045,11 +2045,11 @@ For the inward half, a member `z`{.Agda} of the environment set is again the gra
 ```
 
 <!--en-->
-**Lemma** (`child`{.Agda}) The coded extension and the inner extension agree. Let `a`{.Agda} be a formula with one more variable, `δ`{.Agda} an inner environment, `x`{.Agda} an inner element, and `γ`{.Agda} an environment whose position `zi`{.Agda} holds the graph of `δ`{.Agda} and whose position `yai`{.Agda} holds the set `SatW a`{.Agda}. Then the statement that some member of the set at `yai`{.Agda} is the extension of the environment at `zi`{.Agda} by `x`{.Agda}, evaluated with `intoL x`{.Agda} in front of `γ`{.Agda}, equals `Meaning a (x ∷ δ)`{.Agda} as a truth value.
+**Lemma** (`child`{.Agda}) The coded extension and the inner extension agree. Let `a`{.Agda} be a formula with one more variable, `δ`{.Agda} an inner environment, `x`{.Agda} an inner element, and `γ`{.Agda} an environment whose position `zi`{.Agda} holds the graph of `δ`{.Agda} and whose position `yai`{.Agda} holds the set `SatW a`{.Agda}. Then the statement that some member of the set at `yai`{.Agda} is the extension of the environment at `zi`{.Agda} by `x`{.Agda}, evaluated with `Semantic.intoL W x`{.Agda} in front of `γ`{.Agda}, equals `Meaning a (x ∷ δ)`{.Agda} as a truth value.
 <!--zh-->
-**引理** (`child`{.Agda}) 编码的扩展与内部的扩展一致。设 `a`{.Agda} 是多含一个变元的公式，`δ`{.Agda} 是内部环境，`x`{.Agda} 是内部元素，`γ`{.Agda} 是一个环境，其位置 `zi`{.Agda} 存放 `δ`{.Agda} 的图，位置 `yai`{.Agda} 存放集合 `SatW a`{.Agda}。那么「位置 `yai`{.Agda} 处集合的某个元素是位置 `zi`{.Agda} 处环境经 `x`{.Agda} 扩展所得」这一陈述，在 `intoL x`{.Agda} 置于 `γ`{.Agda} 之前的环境中求值，作为真值等于 `Meaning a (x ∷ δ)`{.Agda}。
+**引理** (`child`{.Agda}) 编码的扩展与内部的扩展一致。设 `a`{.Agda} 是多含一个变元的公式，`δ`{.Agda} 是内部环境，`x`{.Agda} 是内部元素，`γ`{.Agda} 是一个环境，其位置 `zi`{.Agda} 存放 `δ`{.Agda} 的图，位置 `yai`{.Agda} 存放集合 `SatW a`{.Agda}。那么「位置 `yai`{.Agda} 处集合的某个元素是位置 `zi`{.Agda} 处环境经 `x`{.Agda} 扩展所得」这一陈述，在 `Semantic.intoL W x`{.Agda} 置于 `γ`{.Agda} 之前的环境中求值，作为真值等于 `Meaning a (x ∷ δ)`{.Agda}。
 <!--ja-->
-**補題** (`child`{.Agda}) 符号化された拡張と内部の拡張は一致する。`a`{.Agda} を変数が一つ多い論理式、`δ`{.Agda} を内部の環境、`x`{.Agda} を内部の要素、`γ`{.Agda} を位置 `zi`{.Agda} が `δ`{.Agda} のグラフを、位置 `yai`{.Agda} が集合 `SatW a`{.Agda} を保持する環境とする。すると、位置 `yai`{.Agda} の集合のある要素が、位置 `zi`{.Agda} の環境を `x`{.Agda} で拡張したものである、という主張は、`intoL x`{.Agda} を `γ`{.Agda} の前に置いた環境で評価すると、真理値として `Meaning a (x ∷ δ)`{.Agda} に等しい。
+**補題** (`child`{.Agda}) 符号化された拡張と内部の拡張は一致する。`a`{.Agda} を変数が一つ多い論理式、`δ`{.Agda} を内部の環境、`x`{.Agda} を内部の要素、`γ`{.Agda} を位置 `zi`{.Agda} が `δ`{.Agda} のグラフを、位置 `yai`{.Agda} が集合 `SatW a`{.Agda} を保持する環境とする。すると、位置 `yai`{.Agda} の集合のある要素が、位置 `zi`{.Agda} の環境を `x`{.Agda} で拡張したものである、という主張は、`Semantic.intoL W x`{.Agda} を `γ`{.Agda} の前に置いた環境で評価すると、真理値として `Meaning a (x ∷ δ)`{.Agda} に等しい。
 <!--/-->
 
 ```agda
@@ -2186,11 +2186,11 @@ The reader `Semantic.consAtL-in`{.Agda} shows that the same environment is the e
 ```
 
 <!--en-->
-The meaning of `∃̇ a`{.Agda} is a sheaf existential of an inner element `x`{.Agda} with `Meaning a (x ∷ δ)`{.Agda}. From it `map♯`{.Agda} produces the witness of `quEx`{.Agda}: the element `intoL x`{.Agda} of `S`{.Agda}, its membership in the set at `wi`{.Agda}, and the coded extension, from `child`{.Agda} read backwards.
+The meaning of `∃̇ a`{.Agda} is a sheaf existential of an inner element `x`{.Agda} with `Meaning a (x ∷ δ)`{.Agda}. From it `map♯`{.Agda} produces the witness of `quEx`{.Agda}: the element `Semantic.intoL W x`{.Agda} of `S`{.Agda}, its membership in the set at `wi`{.Agda}, and the coded extension, from `child`{.Agda} read backwards.
 <!--zh-->
-`∃̇ a`{.Agda} 的含义是内部元素 `x`{.Agda} 与 `Meaning a (x ∷ δ)`{.Agda} 的层化存在量化。`map♯`{.Agda} 由它产生 `quEx`{.Agda} 的见证：`S`{.Agda} 的元素 `intoL x`{.Agda}，它属于 `wi`{.Agda} 处集合的证明，以及编码的扩展，后者来自反方向读 `child`{.Agda}。
+`∃̇ a`{.Agda} 的含义是内部元素 `x`{.Agda} 与 `Meaning a (x ∷ δ)`{.Agda} 的层化存在量化。`map♯`{.Agda} 由它产生 `quEx`{.Agda} 的见证：`S`{.Agda} 的元素 `Semantic.intoL W x`{.Agda}，它属于 `wi`{.Agda} 处集合的证明，以及编码的扩展，后者来自反方向读 `child`{.Agda}。
 <!--ja-->
-`∃̇ a`{.Agda} の意味は、内部の要素 `x`{.Agda} と `Meaning a (x ∷ δ)`{.Agda} の層化存在量化である。`map♯`{.Agda} がそこから `quEx`{.Agda} の証人を作る。すなわち `S`{.Agda} の要素 `intoL x`{.Agda}、それが位置 `wi`{.Agda} の集合に属する証明、そして `child`{.Agda} を逆向きに読んで得る符号化された拡張である。
+`∃̇ a`{.Agda} の意味は、内部の要素 `x`{.Agda} と `Meaning a (x ∷ δ)`{.Agda} の層化存在量化である。`map♯`{.Agda} がそこから `quEx`{.Agda} の証人を作る。すなわち `S`{.Agda} の要素 `Semantic.intoL W x`{.Agda}、それが位置 `wi`{.Agda} の集合に属する証明、そして `child`{.Agda} を逆向きに読んで得る符号化された拡張である。
 <!--/-->
 
 ```agda
@@ -2254,11 +2254,11 @@ Given the meaning of `∀̇ a`{.Agda}, a function over inner elements, and an el
 ```
 
 <!--en-->
-Given the coded statement and an inner element `x`{.Agda}, apply it to `intoL x`{.Agda} with its membership in the set at `wi`{.Agda}, and read `child`{.Agda} forwards.
+Given the coded statement and an inner element `x`{.Agda}, apply it to `Semantic.intoL W x`{.Agda} with its membership in the set at `wi`{.Agda}, and read `child`{.Agda} forwards.
 <!--zh-->
-给定编码的陈述和内部元素 `x`{.Agda}，把它作用于 `intoL x`{.Agda} 及其属于 `wi`{.Agda} 处集合的证明，再正方向读 `child`{.Agda}。
+给定编码的陈述和内部元素 `x`{.Agda}，把它作用于 `Semantic.intoL W x`{.Agda} 及其属于 `wi`{.Agda} 处集合的证明，再正方向读 `child`{.Agda}。
 <!--ja-->
-符号化された主張と内部の要素 `x`{.Agda} が与えられたときは、それを `intoL x`{.Agda} とそれが位置 `wi`{.Agda} の集合に属する証明に適用し、`child`{.Agda} を順向きに読む。
+符号化された主張と内部の要素 `x`{.Agda} が与えられたときは、それを `Semantic.intoL W x`{.Agda} とそれが位置 `wi`{.Agda} の集合に属する証明に適用し、`child`{.Agda} を順向きに読む。
 <!--/-->
 
 ```agda
@@ -2562,11 +2562,11 @@ Forward: we are given the meaning, a function over the inner elements in the val
 ```
 
 <!--en-->
-Backward: given the coded statement and an inner element `x`{.Agda} in the value of `t`{.Agda}, apply the statement to the bound, with `bound∈W`{.Agda} and `bound-read`{.Agda}, and to `intoL x`{.Agda} with its membership, and read `child`{.Agda} forwards.
+Backward: given the coded statement and an inner element `x`{.Agda} in the value of `t`{.Agda}, apply the statement to the bound, with `bound∈W`{.Agda} and `bound-read`{.Agda}, and to `Semantic.intoL W x`{.Agda} with its membership, and read `child`{.Agda} forwards.
 <!--zh-->
-向后：给定编码的陈述和 `t`{.Agda} 的值中的内部元素 `x`{.Agda}，把陈述作用于界，并配以 `bound∈W`{.Agda} 与 `bound-read`{.Agda}，再作用于 `intoL x`{.Agda} 及其成员关系，最后正方向读 `child`{.Agda}。
+向后：给定编码的陈述和 `t`{.Agda} 的值中的内部元素 `x`{.Agda}，把陈述作用于界，并配以 `bound∈W`{.Agda} 与 `bound-read`{.Agda}，再作用于 `Semantic.intoL W x`{.Agda} 及其成员关系，最后正方向读 `child`{.Agda}。
 <!--ja-->
-逆方向。符号化された主張と `t`{.Agda} の値にある内部の要素 `x`{.Agda} が与えられたとき、主張を上限に、`bound∈W`{.Agda} と `bound-read`{.Agda} を添えて適用し、さらに `intoL x`{.Agda} とその所属に適用して、`child`{.Agda} を順向きに読む。
+逆方向。符号化された主張と `t`{.Agda} の値にある内部の要素 `x`{.Agda} が与えられたとき、主張を上限に、`bound∈W`{.Agda} と `bound-read`{.Agda} を添えて適用し、さらに `Semantic.intoL W x`{.Agda} とその所属に適用して、`child`{.Agda} を順向きに読む。
 <!--/-->
 
 ```agda
@@ -2615,11 +2615,11 @@ Forward: from an inner element `x`{.Agda} of the value of `t`{.Agda} with `Meani
 ```
 
 <!--en-->
-Its inner part is the element `intoL x`{.Agda}, with its membership in the set at `wi`{.Agda} and in the bound, and the coded extension from `child`{.Agda} read backwards.
+Its inner part is the element `Semantic.intoL W x`{.Agda}, with its membership in the set at `wi`{.Agda} and in the bound, and the coded extension from `child`{.Agda} read backwards.
 <!--zh-->
-它的内层是元素 `intoL x`{.Agda}，连同它属于 `wi`{.Agda} 处集合以及属于界的证明，以及反方向读 `child`{.Agda} 得到的编码扩展。
+它的内层是元素 `Semantic.intoL W x`{.Agda}，连同它属于 `wi`{.Agda} 处集合以及属于界的证明，以及反方向读 `child`{.Agda} 得到的编码扩展。
 <!--ja-->
-その内側は要素 `intoL x`{.Agda} であり、位置 `wi`{.Agda} の集合と上限への所属、そして `child`{.Agda} を逆向きに読んで得る符号化された拡張を伴う。
+その内側は要素 `Semantic.intoL W x`{.Agda} であり、位置 `wi`{.Agda} の集合と上限への所属、そして `child`{.Agda} を逆向きに読んで得る符号化された拡張を伴う。
 <!--/-->
 
 ```agda

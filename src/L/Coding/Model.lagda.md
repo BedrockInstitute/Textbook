@@ -771,19 +771,19 @@ one from the merely existing entry of `x`{.Agda} to membership in `d`{.Agda}, an
 
 The adequacy theorems so far read formulas of the model outward. The remaining task runs the other way: to build, inside the model, sets whose projections are the ambient sets that the readers talk about. Everything rests on the Kuratowski pair of two elements of the model. The model has its own pairing `pairʟ`{.Agda}, and applying it along the Kuratowski scheme gives an internal pair of any two elements. It lies in the carrier by construction and needs no certificate.
 
-**Construction** (`prʟ`{.Agda}) The internal pair `prʟ a b`{.Agda} is `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda}, the model's version of `pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}.
+**Construction** (`prʟ`{.Agda}) The internal pair `prʟ a b`{.Agda} is `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda}, the model's version of `pr a b`{.Agda}, the pair of the singleton of `a`{.Agda} with `⁅ a , b ⁆`{.Agda}.
 <!--zh-->
 ## 模型内部的对与码
 
 到目前为止的充分性定理都是把模型中的公式向外读出。剩下的任务方向相反：在模型内部构造出这样的集合，它们的投影就是读式所谈论的外围集合。一切都建立在模型中两个元素的 Kuratowski 有序对上。模型有自己的配对 `pairʟ`{.Agda}，沿 Kuratowski 的方案应用它，就得到任意两个元素的内部对。这个对按构造落在载体中，不需要证书。
 
-**构造** (`prʟ`{.Agda}) 内部的对 `prʟ a b`{.Agda} 是 `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda}，即模型中的 `pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}。
+**构造** (`prʟ`{.Agda}) 内部的对 `prʟ a b`{.Agda} 是 `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda}，即模型中的 `pr a b`{.Agda}，也就是 `a`{.Agda} 的单元素集与 `⁅ a , b ⁆`{.Agda} 构成的对。
 <!--ja-->
 ## モデルの内部の対と符号
 
 ここまでの妥当性定理は、モデルの論理式を外側へ読むものであった。残る課題は逆向きで、モデルの内部に、射影が読解式の語る外側の集合になるような集合を作ることである。すべてはモデルの二つの要素の Kuratowski 順序対に基づく。モデルは自身の対 `pairʟ`{.Agda} をもち、これを Kuratowski の方式に沿って適用すれば、任意の二つの要素の内部の対が得られる。それは構成により台に入り、証明書を要しない。
 
-**構成** (`prʟ`{.Agda}) 内部の対 `prʟ a b`{.Agda} は `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda} であり、`pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda} のモデルでの版である。
+**構成** (`prʟ`{.Agda}) 内部の対 `prʟ a b`{.Agda} は `pairʟ (pairʟ a a) (pairʟ a b)`{.Agda} であり、`pr a b`{.Agda}、すなわち `a`{.Agda} の一元集合と `⁅ a , b ⁆`{.Agda} の対のモデルでの版である。
 <!--/-->
 
 ```agda

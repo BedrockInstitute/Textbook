@@ -50,7 +50,7 @@ open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 <!--en-->
 ## Keys and their ten shapes
 
-A formula is coded as a tagged pair, and its key pairs its arity with its code. A key therefore has the form `pr ar (pr (# k) p)`{.Agda}. Here `ar`{.Agda} is the numeral of the arity, `# k`{.Agda} is the numeral of the tag `k`{.Agda} that names the outermost constructor, and `p`{.Agda} is a payload holding the codes of the immediate parts. The ten tags and their payloads are as follows.
+A formula is coded as a tagged pair, and its key pairs its arity with its code. A key therefore has the form `pr N (pr (# k) p)`{.Agda}. Here `N`{.Agda} is the numeral of the arity, `# k`{.Agda} is the numeral of the tag `k`{.Agda} that names the outermost constructor, and `p`{.Agda} is a payload holding the codes of the immediate parts. The ten tags and their payloads are as follows.
 
 | Tag | Constructor | Payload |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ A recursion over codes runs on a set of keys, and it constrains nothing unless t
 <!--zh-->
 ## 键及其十种形状
 
-公式被编码为带标签的对，它的键把元数与码配成对。因此键具有形式 `pr ar (pr (# k) p)`{.Agda}。其中 `ar`{.Agda} 是元数的数码，`# k`{.Agda} 是标签 `k`{.Agda} 的数码，标签命名最外层的构造子，`p`{.Agda} 是载荷，载荷中放着直接各部分的码。十个标签及其载荷如下。
+公式被编码为带标签的对，它的键把元数与码配成对。因此键具有形式 `pr N (pr (# k) p)`{.Agda}。其中 `N`{.Agda} 是元数的数码，`# k`{.Agda} 是标签 `k`{.Agda} 的数码，标签命名最外层的构造子，`p`{.Agda} 是载荷，载荷中放着直接各部分的码。十个标签及其载荷如下。
 
 | 标签 | 构造子 | 载荷 |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ A recursion over codes runs on a set of keys, and it constrains nothing unless t
 <!--ja-->
 ## 鍵とその十種類の形
 
-論理式はタグ付きの対として符号化され、その鍵はアリティと符号の対である。したがって鍵は `pr ar (pr (# k) p)`{.Agda} の形をしている。ここで `ar`{.Agda} はアリティの数項、`# k`{.Agda} は最も外側の構成子を名指すタグ `k`{.Agda} の数項、`p`{.Agda} は直接の部分の符号を収めたペイロードである。十個のタグとそのペイロードは次のとおりである。
+論理式はタグ付きの対として符号化され、その鍵はアリティと符号の対である。したがって鍵は `pr N (pr (# k) p)`{.Agda} の形をしている。ここで `N`{.Agda} はアリティの数項、`# k`{.Agda} は最も外側の構成子を名指すタグ `k`{.Agda} の数項、`p`{.Agda} は直接の部分の符号を収めたペイロードである。十個のタグとそのペイロードは次のとおりである。
 
 | タグ | 構成子 | ペイロード |
 | --- | --- | --- |
@@ -131,15 +131,15 @@ open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 <!--en-->
 ## The two payload frames
 
-Ten tags, but only two payload frames matter for the quantifier structure. A payload with two components gives a key `pr ar (pr (# k) (pr a b))`{.Agda}, and a payload with one component gives a key `pr ar (pr (# k) a)`{.Agda}. Which frame a tag uses is fixed by its constructor, and the rest of what the tag demands of its payload is a relation that the frame carries as a parameter. As in the closedness predicate, we write each frame once, with the relation left open, and obtain the ten shapes by instantiation. Both frames live in an environment of `n`{.Agda} positions, which the module below fixes.
+Ten tags, but only two payload frames matter for the quantifier structure. A payload with two components gives a key `pr N (pr (# k) (pr a b))`{.Agda}, and a payload with one component gives a key `pr N (pr (# k) a)`{.Agda}. Which frame a tag uses is fixed by its constructor, and the rest of what the tag demands of its payload is a relation that the frame carries as a parameter. As in the closedness predicate, we write each frame once, with the relation left open, and obtain the ten shapes by instantiation. Both frames live in an environment of `n`{.Agda} positions, which the module below fixes.
 <!--zh-->
 ## 两种载荷框架
 
-标签有十个，但就量词结构而言只有两种载荷框架有区别。含两个分量的载荷给出键 `pr ar (pr (# k) (pr a b))`{.Agda}，含一个分量的载荷给出键 `pr ar (pr (# k) a)`{.Agda}。一个标签用哪种框架由其构造子决定，标签对载荷的其余要求，则是框架作为参数携带的一个关系。与封闭性谓词一样，我们把每种框架只写一次，让关系保持开放，再经实例化得到十种形状。两种框架都在含 `n`{.Agda} 个位置的环境中，下面的模块固定这个环境。
+标签有十个，但就量词结构而言只有两种载荷框架有区别。含两个分量的载荷给出键 `pr N (pr (# k) (pr a b))`{.Agda}，含一个分量的载荷给出键 `pr N (pr (# k) a)`{.Agda}。一个标签用哪种框架由其构造子决定，标签对载荷的其余要求，则是框架作为参数携带的一个关系。与封闭性谓词一样，我们把每种框架只写一次，让关系保持开放，再经实例化得到十种形状。两种框架都在含 `n`{.Agda} 个位置的环境中，下面的模块固定这个环境。
 <!--ja-->
 ## 二つのペイロードの枠
 
-タグは十個あるが、量化子の構造として区別があるのはペイロードの二つの枠だけである。成分が二つのペイロードは鍵 `pr ar (pr (# k) (pr a b))`{.Agda} を与え、成分が一つのペイロードは鍵 `pr ar (pr (# k) a)`{.Agda} を与える。どちらの枠を使うかは構成子で決まり、タグがペイロードに課す残りの条件は、枠がパラメータとして運ぶ関係である。閉性の述語と同じく、各枠を関係を開いたまま一度だけ書き、十種類の形を実体化によって得る。どちらの枠も `n`{.Agda} 個の位置をもつ環境の中にあり、次のモジュールがそれを固定する。
+タグは十個あるが、量化子の構造として区別があるのはペイロードの二つの枠だけである。成分が二つのペイロードは鍵 `pr N (pr (# k) (pr a b))`{.Agda} を与え、成分が一つのペイロードは鍵 `pr N (pr (# k) a)`{.Agda} を与える。どちらの枠を使うかは構成子で決まり、タグがペイロードに課す残りの条件は、枠がパラメータとして運ぶ関係である。閉性の述語と同じく、各枠を関係を開いたまま一度だけ書き、十種類の形を実体化によって得る。どちらの枠も `n`{.Agda} 個の位置をもつ環境の中にあり、次のモジュールがそれを固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -151,11 +151,11 @@ module _ {n : ℕ} where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`binForm`{.Agda}) The binary frame `binForm k rel`{.Agda} is a formula in the environment `c ∷ γ`{.Agda}, with `c`{.Agda} the key. It says that there exist `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}, bound in this order so that `b`{.Agda} is innermost, such that the key is `pr ar (pr (# k) (pr a b))`{.Agda} and the relation `rel`{.Agda} holds in the environment `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda}. The shape test is the reader `arityTagPairAtL`{.Agda}, applied at the positions of `c`{.Agda}, `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}.
+**Construction** (`binForm`{.Agda}) The binary frame `binForm k rel`{.Agda} is a formula in the environment `c ∷ γ`{.Agda}, with `c`{.Agda} the key. It says that there exist `N`{.Agda}, `a`{.Agda} and `b`{.Agda}, bound in this order so that `b`{.Agda} is innermost, such that the key is `pr N (pr (# k) (pr a b))`{.Agda} and the relation `rel`{.Agda} holds in the environment `b ∷ a ∷ N ∷ c ∷ γ`{.Agda}. The shape test is the reader `arityTagPairAtL`{.Agda}, applied at the positions of `c`{.Agda}, `N`{.Agda}, `a`{.Agda} and `b`{.Agda}.
 <!--zh-->
-**构造** (`binForm`{.Agda}) 二元框架 `binForm k rel`{.Agda} 是环境 `c ∷ γ`{.Agda} 中的公式，其中 `c`{.Agda} 是键。它说：存在 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}，按这个顺序约束，使 `b`{.Agda} 在最内层，并且键是 `pr ar (pr (# k) (pr a b))`{.Agda}，关系 `rel`{.Agda} 在环境 `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda} 中成立。形状检验用读式 `arityTagPairAtL`{.Agda}，作用于 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda} 的位置。
+**构造** (`binForm`{.Agda}) 二元框架 `binForm k rel`{.Agda} 是环境 `c ∷ γ`{.Agda} 中的公式，其中 `c`{.Agda} 是键。它说：存在 `N`{.Agda}、`a`{.Agda} 和 `b`{.Agda}，按这个顺序约束，使 `b`{.Agda} 在最内层，并且键是 `pr N (pr (# k) (pr a b))`{.Agda}，关系 `rel`{.Agda} 在环境 `b ∷ a ∷ N ∷ c ∷ γ`{.Agda} 中成立。形状检验用读式 `arityTagPairAtL`{.Agda}，作用于 `c`{.Agda}、`N`{.Agda}、`a`{.Agda} 和 `b`{.Agda} 的位置。
 <!--ja-->
-**構成** (`binForm`{.Agda}) 二項の枠 `binForm k rel`{.Agda} は環境 `c ∷ γ`{.Agda} での論理式で、`c`{.Agda} は鍵である。それは、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} をこの順に、`b`{.Agda} が最も内側になるよう束縛したとき、鍵が `pr ar (pr (# k) (pr a b))`{.Agda} であり、関係 `rel`{.Agda} が環境 `b ∷ a ∷ ar ∷ c ∷ γ`{.Agda} で成り立つようなものが存在する、と述べる。形の検査には読解式 `arityTagPairAtL`{.Agda} を、`c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} の位置に適用して用いる。
+**構成** (`binForm`{.Agda}) 二項の枠 `binForm k rel`{.Agda} は環境 `c ∷ γ`{.Agda} での論理式で、`c`{.Agda} は鍵である。それは、`N`{.Agda}、`a`{.Agda}、`b`{.Agda} をこの順に、`b`{.Agda} が最も内側になるよう束縛したとき、鍵が `pr N (pr (# k) (pr a b))`{.Agda} であり、関係 `rel`{.Agda} が環境 `b ∷ a ∷ N ∷ c ∷ γ`{.Agda} で成り立つようなものが存在する、と述べる。形の検査には読解式 `arityTagPairAtL`{.Agda} を、`c`{.Agda}、`N`{.Agda}、`a`{.Agda}、`b`{.Agda} の位置に適用して用いる。
 <!--/-->
 
 ```agda
@@ -165,11 +165,11 @@ module _ {n : ℕ} where
 ```
 
 <!--en-->
-**Construction** (`unForm`{.Agda}) The unary frame `unForm k rel`{.Agda} is the same demand for a payload with a single component. It binds one position fewer, `ar`{.Agda} and then `a`{.Agda}, so the relation lives in the environment `a ∷ ar ∷ c ∷ γ`{.Agda}, and the shape test is `arityTagAtL`{.Agda}.
+**Construction** (`unForm`{.Agda}) The unary frame `unForm k rel`{.Agda} is the same demand for a payload with a single component. It binds one position fewer, `N`{.Agda} and then `a`{.Agda}, so the relation lives in the environment `a ∷ N ∷ c ∷ γ`{.Agda}, and the shape test is `arityTagAtL`{.Agda}.
 <!--zh-->
-**构造** (`unForm`{.Agda}) 一元框架 `unForm k rel`{.Agda} 是对含单个分量的载荷提出的同样要求。它少约束一个位置，先约束 `ar`{.Agda}，再约束 `a`{.Agda}，所以关系处于环境 `a ∷ ar ∷ c ∷ γ`{.Agda} 中，形状检验是 `arityTagAtL`{.Agda}。
+**构造** (`unForm`{.Agda}) 一元框架 `unForm k rel`{.Agda} 是对含单个分量的载荷提出的同样要求。它少约束一个位置，先约束 `N`{.Agda}，再约束 `a`{.Agda}，所以关系处于环境 `a ∷ N ∷ c ∷ γ`{.Agda} 中，形状检验是 `arityTagAtL`{.Agda}。
 <!--ja-->
-**構成** (`unForm`{.Agda}) 一項の枠 `unForm k rel`{.Agda} は、成分が一つのペイロードに対する同じ要求である。束縛する位置は一つ少なく、`ar`{.Agda} の次に `a`{.Agda} を束縛するので、関係は環境 `a ∷ ar ∷ c ∷ γ`{.Agda} にあり、形の検査は `arityTagAtL`{.Agda} である。
+**構成** (`unForm`{.Agda}) 一項の枠 `unForm k rel`{.Agda} は、成分が一つのペイロードに対する同じ要求である。束縛する位置は一つ少なく、`N`{.Agda} の次に `a`{.Agda} を束縛するので、関係は環境 `a ∷ N ∷ c ∷ γ`{.Agda} にあり、形の検査は `arityTagAtL`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -386,11 +386,11 @@ binForm-out : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
 ```
 
 <!--en-->
-**Proof** The frame is three nested sheaf existentials, for `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}. The function `bind♯`{.Agda} opens the first two and `map♯`{.Agda} the last, so that the result stays under the sheaf existential.
+**Proof** The frame is three nested sheaf existentials, for `N`{.Agda}, `a`{.Agda} and `b`{.Agda}. The function `bind♯`{.Agda} opens the first two and `map♯`{.Agda} the last, so that the result stays under the sheaf existential.
 <!--zh-->
-**证明** 框架是三重嵌套的层化存在量化，依次针对 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两重，`map♯`{.Agda} 打开最后一重，使结果仍在层化存在量化之下。
+**证明** 框架是三重嵌套的层化存在量化，依次针对 `N`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两重，`map♯`{.Agda} 打开最后一重，使结果仍在层化存在量化之下。
 <!--ja-->
-**証明** 枠は `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} についての三重の入れ子の層化存在量化である。関数 `bind♯`{.Agda} が最初の二つを、`map♯`{.Agda} が最後の一つを開くので、結果は層化存在量化の下にとどまる。
+**証明** 枠は `N`{.Agda}、`a`{.Agda}、`b`{.Agda} についての三重の入れ子の層化存在量化である。関数 `bind♯`{.Agda} が最初の二つを、`map♯`{.Agda} が最後の一つを開くので、結果は層化存在量化の下にとどまる。
 <!--/-->
 
 ```agda
@@ -427,11 +427,11 @@ unForm-out : ∀ {n} (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n) (c : S)
 ```
 
 <!--en-->
-**Proof** The frame is a sheaf existential for `ar`{.Agda}, then one for `a`{.Agda}. We open the first with `bind♯`{.Agda} and the second with `map♯`{.Agda}, rewriting the shape test into an equation.
+**Proof** The frame is a sheaf existential for `N`{.Agda}, then one for `a`{.Agda}. We open the first with `bind♯`{.Agda} and the second with `map♯`{.Agda}, rewriting the shape test into an equation.
 <!--zh-->
-**证明** 框架先是关于 `ar`{.Agda} 的层化存在量化，再是关于 `a`{.Agda} 的。我们用 `bind♯`{.Agda} 打开第一重，用 `map♯`{.Agda} 打开第二重，并把形状检验改写为等式。
+**证明** 框架先是关于 `N`{.Agda} 的层化存在量化，再是关于 `a`{.Agda} 的。我们用 `bind♯`{.Agda} 打开第一重，用 `map♯`{.Agda} 打开第二重，并把形状检验改写为等式。
 <!--ja-->
-**証明** 枠は `ar`{.Agda} についての層化存在量化と、その次の `a`{.Agda} についてのものである。最初を `bind♯`{.Agda} で、次を `map♯`{.Agda} で開き、形の検査を等式に書き直す。
+**証明** 枠は `N`{.Agda} についての層化存在量化と、その次の `a`{.Agda} についてのものである。最初を `bind♯`{.Agda} で、次を `map♯`{.Agda} で開き、形の検査を等式に書き直す。
 <!--/-->
 
 ```agda
@@ -708,19 +708,19 @@ For the quantifier tags they use `noneU`{.Agda} and `fstTm A`{.Agda}. As in `rea
 <!--en-->
 ## Terms, recovered
 
-The first decode needs no induction. A term code is the code of a constant or of a variable, and neither has a part, so decoding it never descends into a subcode. The question is what the term is produced over. The alphabet is a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, and a term over `K`{.Agda} has the code `⌜ mapTm f t ⌝ᵗ`{.Agda}. A decoded term must therefore come with this equation, which is what the type `TmWit`{.Agda} records.
+The first decode needs no induction. A term code is the code of a constant or of a variable, and neither has a part, so decoding it never descends into a subcode. The question is what the term is produced over. The alphabet is a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, and a term over `K`{.Agda} has the code `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda}. A decoded term must therefore come with this equation, which is what the type `TmWit`{.Agda} records.
 
 The constant case needs one fact that the shape predicate cannot supply: every member of the carrier is the image of a constant. That is a hypothesis about the pair of the alphabet and the carrier, not about the code, and it is the type `Onto`{.Agda}. The module below fixes the alphabet.
 <!--zh-->
 ## 恢复词项
 
-第一个解码不需要归纳。词项码是常元的码或变元的码，二者都没有部分，所以解码从不下降到子码。问题是词项在什么之上产生。字母表是带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，而 `K`{.Agda} 上的词项 `t`{.Agda} 的码是 `⌜ mapTm f t ⌝ᵗ`{.Agda}。因此解码得到的词项必须附带这个等式，这正是类型 `TmWit`{.Agda} 所记录的。
+第一个解码不需要归纳。词项码是常元的码或变元的码，二者都没有部分，所以解码从不下降到子码。问题是词项在什么之上产生。字母表是带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，而 `K`{.Agda} 上的词项 `t`{.Agda} 的码是 `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda}。因此解码得到的词项必须附带这个等式，这正是类型 `TmWit`{.Agda} 所记录的。
 
 常元的情形需要形状谓词无法提供的一个事实：载体的每个成员都是某个常元的像。这是关于字母表与载体这一对的假设，而不是关于码的假设，它就是类型 `Onto`{.Agda}。下面的模块固定字母表。
 <!--ja-->
 ## 項を復元する
 
-最初の復号は帰納法を要しない。項の符号は定数の符号か変数の符号であり、どちらも部分をもたないので、復号が部分符号へ下降することはない。問題は、項が何の上で作られるかである。アルファベットは階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} であり、`K`{.Agda} 上の項 `t`{.Agda} の符号は `⌜ mapTm f t ⌝ᵗ`{.Agda} である。したがって復号された項はこの等式を伴わなければならず、それを記録するのが型 `TmWit`{.Agda} である。
+最初の復号は帰納法を要しない。項の符号は定数の符号か変数の符号であり、どちらも部分をもたないので、復号が部分符号へ下降することはない。問題は、項が何の上で作られるかである。アルファベットは階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} であり、`K`{.Agda} 上の項 `t`{.Agda} の符号は `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda} である。したがって復号された項はこの等式を伴わなければならず、それを記録するのが型 `TmWit`{.Agda} である。
 
 定数の場合には、形の述語が与えられない一つの事実が要る。台のすべての成員が、ある定数の像であるということである。これは符号についての仮定ではなく、アルファベットと台の組についての仮定であり、型 `Onto`{.Agda} がそれである。次のモジュールがアルファベットを固定する。
 <!--/-->
@@ -800,11 +800,11 @@ The helper `go`{.Agda} takes the opened data: a set `y`{.Agda} that satisfies th
 ```
 
 <!--en-->
-Applying `onto`{.Agda} to `y`{.Agda} and its membership yields, under the sheaf existential, a constant `c`{.Agda} with `f c ≡ y`{.Agda}. The term is `con c`{.Agda}. Its code is `mkTag 0`{.Agda} of `f c`{.Agda}, hence of `y`{.Agda} by the equation `qc`{.Agda}, and the tag test, read by `tagAtL-adequate`{.Agda}, identifies that with the entry at `t`{.Agda}.
+Applying `onto`{.Agda} to `y`{.Agda} and its membership yields, under the sheaf existential, a constant `c`{.Agda} with `f c ≡ y`{.Agda}. The term is `con c`{.Agda}. Its code is `VCode.mkTag 0`{.Agda} of `f c`{.Agda}, hence of `y`{.Agda} by the equation `qc`{.Agda}, and the tag test, read by `tagAtL-adequate`{.Agda}, identifies that with the entry at `t`{.Agda}.
 <!--zh-->
-把 `onto`{.Agda} 作用于 `y`{.Agda} 及其成员关系，在层化存在量化之下得到常元 `c`{.Agda}，使 `f c ≡ y`{.Agda}。词项取 `con c`{.Agda}。它的码是 `f c`{.Agda} 的 `mkTag 0`{.Agda}，由等式 `qc`{.Agda} 也就是 `y`{.Agda} 的，而标签检验经 `tagAtL-adequate`{.Agda} 读出，把它与位置 `t`{.Agda} 处的项等同。
+把 `onto`{.Agda} 作用于 `y`{.Agda} 及其成员关系，在层化存在量化之下得到常元 `c`{.Agda}，使 `f c ≡ y`{.Agda}。词项取 `con c`{.Agda}。它的码是 `f c`{.Agda} 的 `VCode.mkTag 0`{.Agda}，由等式 `qc`{.Agda} 也就是 `y`{.Agda} 的，而标签检验经 `tagAtL-adequate`{.Agda} 读出，把它与位置 `t`{.Agda} 处的项等同。
 <!--ja-->
-`onto`{.Agda} を `y`{.Agda} とその所属に適用すると、層化存在量化の下で `f c ≡ y`{.Agda} をみたす定数 `c`{.Agda} が得られる。項は `con c`{.Agda} である。その符号は `f c`{.Agda} の `mkTag 0`{.Agda}、したがって等式 `qc`{.Agda} により `y`{.Agda} のものであり、`tagAtL-adequate`{.Agda} で読んだタグの検査が、それを位置 `t`{.Agda} の要素と同一視する。
+`onto`{.Agda} を `y`{.Agda} とその所属に適用すると、層化存在量化の下で `f c ≡ y`{.Agda} をみたす定数 `c`{.Agda} が得られる。項は `con c`{.Agda} である。その符号は `f c`{.Agda} の `VCode.mkTag 0`{.Agda}、したがって等式 `qc`{.Agda} により `y`{.Agda} のものであり、`tagAtL-adequate`{.Agda} で読んだタグの検査が、それを位置 `t`{.Agda} の要素と同一視する。
 <!--/-->
 
 ```agda
@@ -871,11 +871,11 @@ The set `z`{.Agda} is a member of the numeral `# n`{.Agda}, by the hypothesis `q
 ```
 
 <!--en-->
-The code of this variable is `mkTag 1`{.Agda} of the numeral of its index. By `toFromId'`{.Agda} that index reads back as `j`{.Agda}, and `ez`{.Agda} identifies `# j`{.Agda} with `z`{.Agda}. The tag test `hz`{.Agda}, read through `tagAtL-adequate`{.Agda}, then identifies the code with the entry at `t`{.Agda}. The opened data come from `∈#-elim`{.Agda}.
+The code of this variable is `VCode.mkTag 1`{.Agda} of the numeral of its index. By `toFromId'`{.Agda} that index reads back as `j`{.Agda}, and `ez`{.Agda} identifies `# j`{.Agda} with `z`{.Agda}. The tag test `hz`{.Agda}, read through `tagAtL-adequate`{.Agda}, then identifies the code with the entry at `t`{.Agda}. The opened data come from `∈#-elim`{.Agda}.
 <!--zh-->
-这个变元的码是其下标的数码的 `mkTag 1`{.Agda}。由 `toFromId'`{.Agda}，该下标读回为 `j`{.Agda}，而 `ez`{.Agda} 把 `# j`{.Agda} 等同于 `z`{.Agda}。标签检验 `hz`{.Agda} 经 `tagAtL-adequate`{.Agda} 读出，再把这个码与位置 `t`{.Agda} 处的项等同。打开的数据来自 `∈#-elim`{.Agda}。
+这个变元的码是其下标的数码的 `VCode.mkTag 1`{.Agda}。由 `toFromId'`{.Agda}，该下标读回为 `j`{.Agda}，而 `ez`{.Agda} 把 `# j`{.Agda} 等同于 `z`{.Agda}。标签检验 `hz`{.Agda} 经 `tagAtL-adequate`{.Agda} 读出，再把这个码与位置 `t`{.Agda} 处的项等同。打开的数据来自 `∈#-elim`{.Agda}。
 <!--ja-->
-この変数の符号は、その添字の数項の `mkTag 1`{.Agda} である。`toFromId'`{.Agda} によりその添字は `j`{.Agda} と読み戻され、`ez`{.Agda} が `# j`{.Agda} を `z`{.Agda} と同一視する。タグの検査 `hz`{.Agda} を `tagAtL-adequate`{.Agda} を通して読むと、この符号は位置 `t`{.Agda} の要素と同一視される。開いたデータは `∈#-elim`{.Agda} から来る。
+この変数の符号は、その添字の数項の `VCode.mkTag 1`{.Agda} である。`toFromId'`{.Agda} によりその添字は `j`{.Agda} と読み戻され、`ez`{.Agda} が `# j`{.Agda} を `z`{.Agda} と同一視する。タグの検査 `hz`{.Agda} を `tagAtL-adequate`{.Agda} を通して読むと、この符号は位置 `t`{.Agda} の要素と同一視される。開いたデータは `∈#-elim`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -1310,11 +1310,11 @@ The function `ct`{.Agda} does the same for terms, with `codeTmL`{.Agda}.
 ```
 
 <!--en-->
-The function `tw`{.Agda} gives the term witness of `ct t`{.Agda}: the term itself, with the equation by reflexivity, because the code of a term over the alphabet is already defined as `⌜ mapTm f t ⌝ᵗ`{.Agda}.
+The function `tw`{.Agda} gives the term witness of `ct t`{.Agda}: the term itself, with the equation by reflexivity, because the code of a term over the alphabet is already defined as `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda}.
 <!--zh-->
-函数 `tw`{.Agda} 给出 `ct t`{.Agda} 的词项见证：词项本身，等式由自反性给出，因为字母表上词项的码本来就定义为 `⌜ mapTm f t ⌝ᵗ`{.Agda}。
+函数 `tw`{.Agda} 给出 `ct t`{.Agda} 的词项见证：词项本身，等式由自反性给出，因为字母表上词项的码本来就定义为 `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda}。
 <!--ja-->
-関数 `tw`{.Agda} は `ct t`{.Agda} の項の証人を与える。項そのものと、反射律による等式である。アルファベット上の項の符号は、もともと `⌜ mapTm f t ⌝ᵗ`{.Agda} として定義されているからである。
+関数 `tw`{.Agda} は `ct t`{.Agda} の項の証人を与える。項そのものと、反射律による等式である。アルファベット上の項の符号は、もともと `VCode.⌜ mapTm f t ⌝ᵗ`{.Agda} として定義されているからである。
 <!--/-->
 
 ```agda

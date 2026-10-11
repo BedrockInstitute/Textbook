@@ -224,11 +224,11 @@ module AmbientHolds (B : S) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k) (m : ℕ
 <div class="submodule-fold-content">
 
 <!--en-->
-**Lemma** (`holds`{.Agda}) The environment `γ`{.Agda} satisfies `envSetAt Ei di bi`{.Agda}. The description is an extensional one, built by `extAt`{.Agda}, and it is a conjunction of two universally quantified implications. They are proved separately as `fwd`{.Agda} and `bwd`{.Agda} and joined by `extAt-in-both`{.Agda}.
+**Lemma** (`holds`{.Agda}) The environment `γ`{.Agda} satisfies `envSetAt Ei di bi`{.Agda}. The description is an extensional one, built by [extAt](L.Coding.Expressions.html#extAt){.Agda}, and it is a conjunction of two universally quantified implications. They are proved separately as `fwd`{.Agda} and `bwd`{.Agda} and joined by `extAt-in-both`{.Agda}.
 <!--zh-->
-**引理** (`holds`{.Agda}) 环境 `γ`{.Agda} 满足 `envSetAt Ei di bi`{.Agda}。该描述是外延式的，由 `extAt`{.Agda} 构造，是两个全称量化的蕴涵的合取。它们分别作为 `fwd`{.Agda} 与 `bwd`{.Agda} 证明，再由 `extAt-in-both`{.Agda} 合并。
+**引理** (`holds`{.Agda}) 环境 `γ`{.Agda} 满足 `envSetAt Ei di bi`{.Agda}。该描述是外延式的，由 [extAt](L.Coding.Expressions.html#extAt){.Agda} 构造，是两个全称量化的蕴涵的合取。它们分别作为 `fwd`{.Agda} 与 `bwd`{.Agda} 证明，再由 `extAt-in-both`{.Agda} 合并。
 <!--ja-->
-**補題** (`holds`{.Agda}) 環境 `γ`{.Agda} は `envSetAt Ei di bi`{.Agda} を充足する。この記述は外延的で `extAt`{.Agda} によって作られ、二つの全称量化された含意の連言である。それらは `fwd`{.Agda} と `bwd`{.Agda} として別々に証明され、`extAt-in-both`{.Agda} で結ばれる。
+**補題** (`holds`{.Agda}) 環境 `γ`{.Agda} は `envSetAt Ei di bi`{.Agda} を充足する。この記述は外延的で [extAt](L.Coding.Expressions.html#extAt){.Agda} によって作られ、二つの全称量化された含意の連言である。それらは `fwd`{.Agda} と `bwd`{.Agda} として別々に証明され、`extAt-in-both`{.Agda} で結ばれる。
 <!--/-->
 
 ```agda

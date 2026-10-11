@@ -193,11 +193,11 @@ The second fact, uniqueness, says that any other value satisfying the formula at
 ```
 
 <!--en-->
-The module `Graph`{.Agda} of the chapter on graphs applies replacement to a recursion and collects the ordered pairs of an input and its value. We open it at `M`{.Agda} under the name `G`{.Agda}, keeping the set `F`{.Agda} of pairs and the two laws about it that the next declarations quote.
+The module [Graph](L.Recursion.Graph.html#Graph){.Agda} of the chapter on graphs, imported here as `MapGraph`{.Agda}, applies replacement to a recursion and collects the ordered pairs of an input and its value. We open it at `M`{.Agda} under the name `G`{.Agda}, keeping the set `F`{.Agda} of pairs and the two laws about it that the next declarations quote.
 <!--zh-->
-关于图的章节中的模块 `Graph`{.Agda} 把替换公理用于一个递归，收集输入与其取值的有序对。我们在 `M`{.Agda} 处以 `G`{.Agda} 之名打开它，保留有序对的集合 `F`{.Agda}，以及下面的声明所引用的关于它的两条定律。
+关于图的章节中的模块 [Graph](L.Recursion.Graph.html#Graph){.Agda} 在本章以 `MapGraph`{.Agda} 之名引入，它把替换公理用于一个递归，收集输入与其取值的有序对。我们在 `M`{.Agda} 处以 `G`{.Agda} 之名打开它，保留有序对的集合 `F`{.Agda}，以及下面的声明所引用的关于它的两条定律。
 <!--ja-->
-グラフの章のモジュール `Graph`{.Agda} は、再帰に置換を適用して、入力とその値の順序対を集める。これを `M`{.Agda} で `G`{.Agda} という名前で開き、順序対の集合 `F`{.Agda} と、以下の宣言が引用するそれについての二つの法則を残す。
+グラフの章のモジュール [Graph](L.Recursion.Graph.html#Graph){.Agda} は、本章では `MapGraph`{.Agda} という名前で読み込まれ、再帰に置換を適用して、入力とその値の順序対を集める。これを `M`{.Agda} で `G`{.Agda} という名前で開き、順序対の集合 `F`{.Agda} と、以下の宣言が引用するそれについての二つの法則を残す。
 <!--/-->
 
 ```agda

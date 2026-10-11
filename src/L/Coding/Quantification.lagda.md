@@ -167,7 +167,7 @@ sndS x u v e = down (down x ⁅ u , v ⁆ (subst (⁅ u , v ⁆ ∈ᵗ_) (sym e)
 <!--en-->
 ## Named positions
 
-The macros of the coded formulas bind many variables, one after another, and each binder pushes the outer variables one position inward. The innermost position is `i0`{.Agda}, the next is `i1`{.Agda}, and in general `ik`{.Agda} is the position `k`{.Agda} binders deep, which exists in every environment with more than `k`{.Agda} entries. The first twelve names, up to `i11`{.Agda}, come with the expressions. The definitions below continue the sequence to `i19`{.Agda}, each name being the successor position of the previous one.
+The macros of the coded formulas bind many variables, one after another, and each binder pushes the outer variables one position inward. The innermost position is `i0`{.Agda}, the next is `i1`{.Agda}, and in general the name formed from i and the numeral `k`{.Agda} is the position `k`{.Agda} binders deep, which exists in every environment with more than `k`{.Agda} entries. The first twelve names, up to `i11`{.Agda}, come with the expressions. The definitions below continue the sequence to `i19`{.Agda}, each name being the successor position of the previous one.
 
 **Construction** (`i12`{.Agda} `i13`{.Agda})
 
@@ -176,7 +176,7 @@ The macros of the coded formulas bind many variables, one after another, and eac
 <!--zh-->
 ## 具名位置
 
-编码公式的宏会一个接一个地约束许多变元，每个约束子都把外层变元向内推移一个位置。最内层的位置是 `i0`{.Agda}，其次是 `i1`{.Agda}，一般地，`ik`{.Agda} 是向内 `k`{.Agda} 个约束子的位置，它存在于每个多于 `k`{.Agda} 项的环境中。前十二个名字直到 `i11`{.Agda} 都随表达式一并给出。下面的定义把这个序列延伸到 `i19`{.Agda}，每个名字都是前一个名字的后继位置。
+编码公式的宏会一个接一个地约束许多变元，每个约束子都把外层变元向内推移一个位置。最内层的位置是 `i0`{.Agda}，其次是 `i1`{.Agda}，一般地，由 i 与数字 `k`{.Agda} 组成的名字是向内 `k`{.Agda} 个约束子的位置，它存在于每个多于 `k`{.Agda} 项的环境中。前十二个名字直到 `i11`{.Agda} 都随表达式一并给出。下面的定义把这个序列延伸到 `i19`{.Agda}，每个名字都是前一个名字的后继位置。
 
 **构造** (`i12`{.Agda} `i13`{.Agda})
 
@@ -185,7 +185,7 @@ The macros of the coded formulas bind many variables, one after another, and eac
 <!--ja-->
 ## 名前付きの位置
 
-符号化された論理式のマクロは、多くの変数を次々に束縛し、束縛子ごとに外側の変数が一つ内側の位置へずれる。最も内側の位置は `i0`{.Agda}、その次が `i1`{.Agda} であり、一般に `ik`{.Agda} は `k`{.Agda} 個の束縛子の分だけ内側にある位置で、`k`{.Agda} より多くの項目をもつすべての環境に存在する。最初の十二個の名前は `i11`{.Agda} まで、式とともに与えられる。以下の定義は列を `i19`{.Agda} まで延ばし、各名前は直前の名前の次の位置である。
+符号化された論理式のマクロは、多くの変数を次々に束縛し、束縛子ごとに外側の変数が一つ内側の位置へずれる。最も内側の位置は `i0`{.Agda}、その次が `i1`{.Agda} であり、一般に i と数字 `k`{.Agda} からなる名前は `k`{.Agda} 個の束縛子の分だけ内側にある位置で、`k`{.Agda} より多くの項目をもつすべての環境に存在する。最初の十二個の名前は `i11`{.Agda} まで、式とともに与えられる。以下の定義は列を `i19`{.Agda} まで延ばし、各名前は直前の名前の次の位置である。
 
 **構成** (`i12`{.Agda} `i13`{.Agda})
 
@@ -315,7 +315,7 @@ The constructors of a coded formula family are finitely many, and a statement ab
 
 **Construction** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} is the disjunction `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda} of the whole family, nested to the right.
+- `bigOr`{.Agda} is the disjunction of the whole family, `φ zero`{.Agda}, then `φ (suc zero)`{.Agda}, and so on, joined by `_∨̇_`{.Agda} and nested to the right.
 - `bigAnd`{.Agda} is the corresponding conjunction.
 
 In both, the family with one member is that member, and a larger family splits into its first member and the fold of the rest.
@@ -324,7 +324,7 @@ In both, the family with one member is that member, and a larger family splits i
 
 **构造** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} 是整个族的析取 `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda}，向右嵌套。
+- `bigOr`{.Agda} 是整个族的析取：`φ zero`{.Agda}、`φ (suc zero)`{.Agda} 等等依次由 `_∨̇_`{.Agda} 连接，向右嵌套。
 - `bigAnd`{.Agda} 是相应的合取。
 
 在两者中，只有一个成员的族就是那个成员，较大的族则拆成它的第一个成员与其余部分的折叠。
@@ -333,7 +333,7 @@ In both, the family with one member is that member, and a larger family splits i
 
 **構成** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} は族全体の選言 `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda} で、右に入れ子になる。
+- `bigOr`{.Agda} は族全体の選言で、`φ zero`{.Agda}、`φ (suc zero)`{.Agda} などを順に `_∨̇_`{.Agda} で結び、右に入れ子になる。
 - `bigAnd`{.Agda} は対応する連言である。
 
 どちらでも、成員が一つの族はその成員であり、より大きな族は最初の成員と残りの畳み込みに分かれる。

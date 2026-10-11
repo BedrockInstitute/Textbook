@@ -525,11 +525,11 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 ```
 
 <!--en-->
-Single-valuedness: suppose the pairs `(x, y)`{.Agda} and `(x, y')`{.Agda} both belong to the graph. The goal is a path, a null proposition, so `recΩ`{.Agda} unpacks the two sheaf existentials, which give the positions `i`{.Agda} and `j`{.Agda} the pairs come from.
+Single-valuedness: suppose the pairs `(x , y)`{.Agda} and `(x , y')`{.Agda} both belong to the graph. The goal is a path, a null proposition, so `recΩ`{.Agda} unpacks the two sheaf existentials, which give the positions `i`{.Agda} and `j`{.Agda} the pairs come from.
 <!--zh-->
-单值性：设有序对 `(x, y)`{.Agda} 与 `(x, y')`{.Agda} 都属于图。目标是路径，它是零化命题，所以 `recΩ`{.Agda} 打开两个层化存在量化，它们给出两个有序对所来自的位置 `i`{.Agda} 与 `j`{.Agda}。
+单值性：设有序对 `(x , y)`{.Agda} 与 `(x , y')`{.Agda} 都属于图。目标是路径，它是零化命题，所以 `recΩ`{.Agda} 打开两个层化存在量化，它们给出两个有序对所来自的位置 `i`{.Agda} 与 `j`{.Agda}。
 <!--ja-->
-一価性。対 `(x, y)`{.Agda} と `(x, y')`{.Agda} がともにグラフに属するとする。ゴールはパスで零化命題なので、`recΩ`{.Agda} が二つの層化存在量化を開き、それらが対の由来する位置 `i`{.Agda} と `j`{.Agda} を与える。
+一価性。対 `(x , y)`{.Agda} と `(x , y')`{.Agda} がともにグラフに属するとする。ゴールはパスで零化命題なので、`recΩ`{.Agda} が二つの層化存在量化を開き、それらが対の由来する位置 `i`{.Agda} と `j`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -582,11 +582,11 @@ The domain: an element `x`{.Agda} is the first component of some pair in the gra
 ```
 
 <!--en-->
-In the forward direction, the satisfaction of `inDomAt`{.Agda} says, through `inDomAt-adequate`{.Agda}, that some pair `(x, y)`{.Agda} lies in the graph. Membership in `# n`{.Agda} is a null proposition, so `recΩ`{.Agda} opens this existential and then the one for the position `i`{.Agda} the pair comes from.
+In the forward direction, the satisfaction of `inDomAt`{.Agda} says, through `inDomAt-adequate`{.Agda}, that some pair `(x , y)`{.Agda} lies in the graph. Membership in `# n`{.Agda} is a null proposition, so `recΩ`{.Agda} opens this existential and then the one for the position `i`{.Agda} the pair comes from.
 <!--zh-->
-正向：经 `inDomAt-adequate`{.Agda}，`inDomAt`{.Agda} 的满足关系说某个有序对 `(x, y)`{.Agda} 在图中。属于 `# n`{.Agda} 是零化命题，所以 `recΩ`{.Agda} 打开这个存在量化，再打开该有序对所来自的位置 `i`{.Agda} 的存在量化。
+正向：经 `inDomAt-adequate`{.Agda}，`inDomAt`{.Agda} 的满足关系说某个有序对 `(x , y)`{.Agda} 在图中。属于 `# n`{.Agda} 是零化命题，所以 `recΩ`{.Agda} 打开这个存在量化，再打开该有序对所来自的位置 `i`{.Agda} 的存在量化。
 <!--ja-->
-順方向では、`inDomAt`{.Agda} の充足は、`inDomAt-adequate`{.Agda} を通して、ある対 `(x, y)`{.Agda} がグラフに属することを述べる。`# n`{.Agda} への所属は零化命題なので、`recΩ`{.Agda} がこの存在量化を開き、続いてその対の由来する位置 `i`{.Agda} の存在量化を開く。
+順方向では、`inDomAt`{.Agda} の充足は、`inDomAt-adequate`{.Agda} を通して、ある対 `(x , y)`{.Agda} がグラフに属することを述べる。`# n`{.Agda} への所属は零化命題なので、`recΩ`{.Agda} がこの存在量化を開き、続いてその対の由来する位置 `i`{.Agda} の存在量化を開く。
 <!--/-->
 
 ```agda
@@ -665,11 +665,11 @@ The number `m`{.Agda} comes from `∈#-elim`{.Agda} applied to `hx`{.Agda}.
 ```
 
 <!--en-->
-The values: whenever a pair `(x, y)`{.Agda} belongs to the graph, the value `y`{.Agda} lies in `B`{.Agda}.
+The values: whenever a pair `(x , y)`{.Agda} belongs to the graph, the value `y`{.Agda} lies in `B`{.Agda}.
 <!--zh-->
-取值：只要有序对 `(x, y)`{.Agda} 属于图，取值 `y`{.Agda} 就在 `B`{.Agda} 中。
+取值：只要有序对 `(x , y)`{.Agda} 属于图，取值 `y`{.Agda} 就在 `B`{.Agda} 中。
 <!--ja-->
-値。対 `(x, y)`{.Agda} がグラフに属するなら、値 `y`{.Agda} は `B`{.Agda} に属する。
+値。対 `(x , y)`{.Agda} がグラフに属するなら、値 `y`{.Agda} は `B`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -944,11 +944,11 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 ```
 
 <!--en-->
-The pairs conjunct writes `w`{.Agda} as a pair `(u, v)`{.Agda}, with `u`{.Agda} in the domain, `v`{.Agda} in `B`{.Agda}, and the equation `eq`{.Agda} of `w`{.Agda} with their pair.
+The pairs conjunct writes `w`{.Agda} as a pair `(u , v)`{.Agda}, with `u`{.Agda} in the domain, `v`{.Agda} in `B`{.Agda}, and the equation `eq`{.Agda} of `w`{.Agda} with their pair.
 <!--zh-->
-有序对合取项把 `w`{.Agda} 写成有序对 `(u, v)`{.Agda}，其中 `u`{.Agda} 在定义域中，`v`{.Agda} 在 `B`{.Agda} 中，并给出 `w`{.Agda} 与它们的对相等的等式 `eq`{.Agda}。
+有序对合取项把 `w`{.Agda} 写成有序对 `(u , v)`{.Agda}，其中 `u`{.Agda} 在定义域中，`v`{.Agda} 在 `B`{.Agda} 中，并给出 `w`{.Agda} 与它们的对相等的等式 `eq`{.Agda}。
 <!--ja-->
-対の連言肢は `w`{.Agda} を対 `(u, v)`{.Agda} として書く。`u`{.Agda} は定義域に、`v`{.Agda} は `B`{.Agda} に属し、`eq`{.Agda} は `w`{.Agda} がそれらの対に等しいという等式である。
+対の連言肢は `w`{.Agda} を対 `(u , v)`{.Agda} として書く。`u`{.Agda} は定義域に、`v`{.Agda} は `B`{.Agda} に属し、`eq`{.Agda} は `w`{.Agda} がそれらの対に等しいという等式である。
 <!--/-->
 
 ```agda

@@ -393,15 +393,15 @@ The bounded existential quantifier composes the same three layers as an existenc
 <!--en-->
 ## Reading the conditions
 
-The description of an atom or a quantifier nests existential quantifiers, and satisfying it is a sheaf existential whose body is again a sheaf existential. The witnesses are easier to use when they are flat. For each such clause we state the flat record of witnesses as a type, and the two maps between the record and the satisfaction of the description. A map named with `-in`{.Agda} passes from the record to satisfaction, and one named with `-out`{.Agda} passes back. The clauses of conjunction, disjunction, implication and falsity have no quantifier and need no such reading.
+The description of an atom or a quantifier nests existential quantifiers, and satisfying it is a sheaf existential whose body is again a sheaf existential. The witnesses are easier to use when they are flat. For each such clause we state the flat record of witnesses as a type, and the two maps between the record and the satisfaction of the description. A map whose name ends in -in, such as `cond∈-in`{.Agda}, passes from the record to satisfaction, and one whose name ends in -out, such as `cond∈-out`{.Agda}, passes back. The clauses of conjunction, disjunction, implication and falsity have no quantifier and need no such reading.
 <!--zh-->
 ## 读取描述
 
-原子公式或量词的描述嵌套着存在量词，满足它就是一个层化存在量化，其内部又是层化存在量化。见证摊平之后更便于使用。对每个这样的子句，我们把见证摊平后的记录陈述为一个类型，并给出记录与描述的满足之间的两个映射。名字带 `-in`{.Agda} 的映射由记录通向满足，带 `-out`{.Agda} 的映射则通回来。合取、析取、蕴涵与假的子句不含量词，不需要这样的读取。
+原子公式或量词的描述嵌套着存在量词，满足它就是一个层化存在量化，其内部又是层化存在量化。见证摊平之后更便于使用。对每个这样的子句，我们把见证摊平后的记录陈述为一个类型，并给出记录与描述的满足之间的两个映射。名字以 -in 结尾的映射 (如 `cond∈-in`{.Agda}) 由记录通向满足，以 -out 结尾的映射 (如 `cond∈-out`{.Agda}) 则通回来。合取、析取、蕴涵与假的子句不含量词，不需要这样的读取。
 <!--ja-->
 ## 記述を読む
 
-原子論理式や量化子の記述は存在量化子を入れ子にしており、それを充足することは、本体がまた層化存在量化である層化存在量化である。証人は平らな形のほうが扱いやすい。そのような各節について、平らな証人の記録を型として述べ、記録と記述の充足の間の二つの写像を与える。名前に `-in`{.Agda} を付けた写像は記録から充足へ、`-out`{.Agda} を付けた写像は充足から記録へ戻る。連言、選言、含意、矛盾の節には量化子がなく、このような読みは要らない。
+原子論理式や量化子の記述は存在量化子を入れ子にしており、それを充足することは、本体がまた層化存在量化である層化存在量化である。証人は平らな形のほうが扱いやすい。そのような各節について、平らな証人の記録を型として述べ、記録と記述の充足の間の二つの写像を与える。名前が -in で終わる写像 (`cond∈-in`{.Agda} など) は記録から充足へ、-out で終わる写像 (`cond∈-out`{.Agda} など) は充足から記録へ戻る。連言、選言、含意、矛盾の節には量化子がなく、このような読みは要らない。
 <!--/-->
 
 <!--en-->
