@@ -87,7 +87,7 @@
   }
   doc.querySelector('#tab-milestones').click();
   check('Origin has Preface then Milestones', [...doc.querySelectorAll('#milestones h3')].map(e=>e.textContent).join('|')==='前言|里程碑');
-  for(const id of ['proposition-universe-resizing','null-resizing','omega-not-not-resizing'])check(id+' is a term link in Origin prose',!!doc.querySelector('#milestones .term-ref[data-term="'+id+'"]'));
+  for(const id of ['proposition-universe-resizing','sheaf'])check(id+' is a term link in Origin prose',!!doc.querySelector('#milestones .term-ref[data-term="'+id+'"]'));
   for(const [model,chapter] of [['isZFModel','V.Model'],['isZFCModel','L.Model']]){
     const payload=await (await fetch('/zh/types/'+chapter+'.json')).json();check(model+' has recursive hover target',Object.values(payload).some(x=>typeof x==='string'&&new RegExp('data-type="FOL.ZFModel#[0-9]+"[^>]*[^<]*>'+model+'</a>').test(x)));
   }
