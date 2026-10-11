@@ -8,26 +8,20 @@ module Forcing.Logic {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) whe
 
 open import FOL.ZFStructure using ( sheafTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; absurd♯; module Connectives )
-open import Base.Resizing using ( NullResizing )
 open import FOL.Syntax using ( Formula; Term; con; var; _∧̇_; _⇒̇_; ⊥̇ )
 open import FOL.Hyperdoctrine using ( Subst )
 open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Positive )
-open import Forcing.Definability 𝒮 using ( Defined; defined-disjunction; defined-congr )
-open import Forcing.ClassicalSheaf using ( stable♯ )
 open import Forcing.Doctrine.Frame using ( NegLogic; Site; Frame; Filter; Env; cons; term; env )
 open import Forcing.Doctrine.Realize using ( sheafLogic )
 import Forcing.ConditionOrder
 import Forcing.Generic
-import Forcing.Definability
 import Forcing.FormulaCode
-open import Forcing.FormulaCode 𝒮 using ( negCode; impCode; allCode; someCode )
-import Forcing.Doctrine.Generic
+open import Forcing.FormulaCode 𝒮 using ( negCode; impCode; allCode )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open Connectives {ℓ} {ℓ-suc ℓ}
@@ -232,41 +226,3 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
     ; G-dir = λ {p} {q} gp gq h → absurd♯ (λ { (r , hr , hrp , hrq) → h (r , proper r hr) hr hrp hrq })
         (directed (fst p) (fst q) gp gq) }
     where open Forcing.Generic.Filter 𝒻
-
-  module WithSeparation
-    (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-    (nr : NullResizing ℓ) (U : S → Ω♯⁺ ℓ) (𝒢 : Forcing.Generic.Generic 𝒮 B R z U) where
-
-    open Forcing.Generic.Generic 𝒢 using ( proper )
-    private module Decisions = Forcing.Definability.AtOrder.WithSeparation.AtGeneric 𝒮 B R z order separate nr U 𝒢 using ( generic-pick )
-
-    meet : (P : S → Ω♯⁺ ℓ) → Defined P → (p : S) → ⟨ U p ⟩♯
-      → ((q : S) → ⟨ Below B R z q p ⟩♯ → ((r : S) → ⟨ Below B R z r q ⟩♯ → ⟨ P r ⟩♯ → ⊥₀) → ⊥₀)
-      → ((r : S) → ⟨ U r ⟩♯ → ⟨ P r ⟩♯ → ⊥₀) → ⊥₀
-    meet P h p hp dense none = absurd♯ (λ { (r , hr , hP) → none r hr hP })
-      (Decisions.generic-pick P h p hp λ q hq → stable♯ nr (∃̃[ r ∶ S ] Below B R z r q ∧̃ P r)
-        λ k → dense q hq λ r hr hP → k ∣ r , hr , hP ∣♯)
-
-    module _ {κ} (K : Type κ) (ν : K → Name♯) where
-
-      open Ground K ν using ( frame; Adm )
-      private module GP = Forcing.Doctrine.Generic frame using ( Meets )
-
-      meets : GP.Meets (filter U (Forcing.Generic.Generic.filter 𝒢))
-      meets = record
-        { G-meets₂ = λ d e hd he ρ c g z nd ne → rec₁ isProp⊥ (λ { (Cd , ed) → rec₁ isProp⊥ (λ { (Ce , ee) →
-            meet (λ q → Code Cd (vec ρ) q ∨̃ Code Ce (vec ρ) q)
-              (defined-disjunction _ _ (Codes.defined-code Cd (vec ρ)) (Codes.defined-code Ce (vec ρ))) (fst c) g
-              (λ q hq k → ⊥*-rec (z (q , fst hq , fst (snd hq)) hq (
-                (λ r b x → ⊥₀-rec (k (fst r) b ∣ inl (subst ⟨_⟩♯ (sym (ed ρ r)) x) ∣♯)) ,
-                (λ r b x → ⊥₀-rec (k (fst r) b ∣ inr (subst ⟨_⟩♯ (sym (ee ρ r)) x) ∣♯)))))
-              (λ r hr → absurd♯ (⊎-rec
-                (λ x → nd (r , proper r hr) hr (subst ⟨_⟩♯ (ed ρ (r , proper r hr)) x))
-                (λ x → ne (r , proper r hr) hr (subst ⟨_⟩♯ (ee ρ (r , proper r hr)) x)))) }) he }) hd
-        ; G-meets = λ a ha ρ c g z none → rec₁ isProp⊥ (λ { (Ca , ea) →
-            meet (λ q → ∃̃[ x ∶ S ] Name B x ∧̃ Code Ca (x ∷ vec ρ) q)
-              (defined-congr _ _ (Codes.defined-code (someCode Ca) (vec ρ)) (Codes.some-reading Ca (vec ρ))) (fst c) g
-              (λ q hq k → ⊥*-rec (z (q , fst hq , fst (snd hq)) hq λ x r b y →
-                ⊥₀-rec (k (fst r) b ∣ fst x , snd x , subst ⟨_⟩♯ (sym (ea (cons ν x ρ) r)) y ∣♯)))
-              (λ r hr → absurd♯ λ { (x , hx , y) →
-                none (x , hx) (r , proper r hr) hr (subst ⟨_⟩♯ (ea (cons ν (x , hx) ρ) (r , proper r hr)) y) }) }) ha }

@@ -260,3 +260,97 @@ walls above 40 s otherwise, handbook I-7, A-3, C-1); define `models : ModelsZF` 
 `OrdinaryOperations.FromTheory` instead of restating readings (estimate 100 to 140 lines, 0.6 to
 1.0 s for 15 axioms, replacing 826 lines and 10.8 s). `GenericExtensionality` stays: its
 `value-entry-reading` has consumers outside `Extension*`.
+
+## Layers 5 and 6 revisited after layer 3 (2026-10-11)
+
+Decided by a Fable 5.1 subagent (read-only, no Agda run) under the owner's ¬CH condition
+(statements and assumption strength unchanged, the road does not narrow). Line and second targets
+are estimates against `cost/modules.tsv`.
+
+1. **Both routes stay; the duplication is essential.** R1 needs genericity for ground-definable
+   dense sets (`CohenFamily` `Splitting.rows-split` through `Generic.meets`; `CCCSetCover` through
+   `Definability`'s `meets (conditionSet …)`). A ground-internal ultrafilter does not meet those
+   sets, so R1 cannot run at K14's point. R2 is a validity proof (every positive condition has a
+   witnessing refinement) and uses points only to transfer Tarskian consequences
+   (`BooleanModelTransfer` `Consequence`, `forcing-on-names`). Proving those consequences in the
+   doctrine's internal logic would re-prove the ordinary library against `FOL.Hyperdoctrine`,
+   which has no deductive calculus: a third proof, no gain.
+2. **Where "valid once, two points" pays.** R2's `CohenBooleanNotCH.not-continuum` is
+   `Validity.Valid notContinuumSentence` on the B⁺ site. Then K14 `models-not-continuum` is GT-⊤
+   at the ultrafilter point (`CohenOrdinaryNotCH` 57 lines to about 15), `l-algebra`'s
+   `not-continuum-top` is `Values.value-top` of the same `Valid`, and the remap of
+   `countable-constructor.boolean-not-continuum` runs the site-agnostic `K11.LGeneric.OnPositiveOrder`
+   on B⁺ and applies GT-⊤ (40 to 80 lines). K10 stays on P: moving it to B⁺ would change its
+   statement.
+3. **Module plan.** Keep and rebase the 27: the 22 R2 modules (2,285 lines, 19.7 s legacy) plus
+   `RegularOpenRelation`, `FormulaFullness(Construction)`, `BooleanMixing`, `OrdinaryUltrafilter`
+   (473 lines, 6.2 s), target 2,350 to 2,550 lines and 13 to 19 s. Expected walls:
+   `BooleanCheckPairs` (decision 14), `CohenBooleanSeparation` and `CohenBooleanFibers` (`from-X =
+   id` coercions between `Compiled.Forces` copies, C-31, cure decision 41). Replace
+   `BooleanModelTransfer` by `Forcing.UltrafilterConsequence` keeping the `Consequence` /
+   `forcing-on-names` API (8 R2 consumers), proved by regularity, K12b `OnSeed.extend`,
+   `UltrafilterPoint`, `ExtensionModel.AtPoint` and GT (60 to 150 lines). Shrink
+   `CohenOrdinaryNotCH` and `CohenBooleanValues`. Drop nothing beyond decision 3. R1 untouched.
+4. **Statements and atoms.** No headline (K10 `supplied-non-ch`, `cardinal-preservation`; K11
+   `l-countable-client`, `l-ground-boundary`; K13 `ordinary-truth`; K14 `l-algebra`,
+   `l-certificate`, `l-final-model`; K15 `semantic-independence`) changes statement or atoms.
+   `l-algebra` keeps `value φ [] ≡ ⊤ᴮ` with `value` the layer-4 map (accepted remap).
+5. **Road.** Two routes keep two doors: points (countable transitive models, geology, other
+   forcings) and validity on complete Boolean algebras (arbitrary grounds, iterations). Moving K11
+   to B⁺ would couple the countable route to completions and delete nothing: rejected. Factoring
+   `CohenFamily`'s P-specific inputs into one interface record would widen the road further; not
+   before a consumer exists.
+6. **Probe L5** (after L4a and L4b, before the 27-module rebase): (a) `UltrafilterConsequence`
+   with the legacy API, at most 150 lines and 1.5 s; (b) pilots `BooleanFiberRules` and
+   `BooleanCheckCardinality` + `BooleanCheckFunctions` at most 1.1× legacy lines and seconds; (c)
+   from a hypothesis `Valid notContinuumSentence` on B⁺: `models-not-continuum` at the ultrafilter
+   point, `value-top`, and the same at a B⁺-generic, at most 60 lines and 0.5 s; (d) `boolean-model-truth`
+   as a one-liner, `injection-consequence` and `separated-injection` through `forcing-on-names`.
+   Order after L5: `RegularOpenRelation`, fullness, mixing, `OrdinaryUltrafilter`,
+   `CohenCompletion(CCC)`, the Boolean check and rule chain, the `CohenBoolean` chain, NotCH and
+   values; then the 7 post-L4 modules (`K11.CountableCohenPresentations` needs owner sign-off: its
+   Boolean generic would be built from an enumeration of B⁺ instead of the image of the P-generic);
+   then the remaps and deletions.
+7. **Wave 3b questions.** (a) Delete (M-14) the `K11.LCohen` and `K11.LGeneric` exports that
+   nothing consumes and no acceptance witness names; keep `embedded-first/second-hartogs-canonical`
+   (the K11 scope names the canonical Hartogs identification); record deleted names in
+   `PORTING.md` as one-line re-applications. (b) `LCohen`'s four laws stated over
+   `Family.Extension.structure` are the same propositions as over `model` (definitional, decision
+   39); add the witness `family-structure-model : Family.Extension.structure ≡ model` by `refl`
+   rather than restating the laws (the measured 40 s wall).
+
+## Layer 4 probes and port decisions (2026-10-11)
+
+Both probes passed (scratch, `--safe`, independently rechecked cold). L4a `Forcing.Values`: 394
+lines, 2.08 s against the bound 400 lines / 3 s; `codes : Iso Code (Pred 0)`, `value-top`,
+`valid-top`, the value laws, P-site and B⁺ instances; `BooleanValidity`'s theorem in 7 lines
+(legacy 61) and `BooleanPairing` in 6 (legacy 47). The B⁺ principal-sieve lemma is the ported
+`BooleanDensity.OnSet.sup-dense`, so section B's risk did not materialize. L4b points: about 290
+lines, new modules 0.92 s, existing modules +0.59 s net, consumers within 1.07×; the scratch
+tree (303 modules) checks cold in 168.4 s. `UltrafilterTruth`, `UltrafilterQuantifiers`,
+`OrdinaryQuotient`, `OrdinaryUltrafilter` (526 lines, 6.69 s) become 163 lines and 0.83 s.
+
+Decided by a Fable 5.1 subagent from the probe code:
+
+- Section B is amended: `G-meets₂` ranges over regular admissible pairs (`Pred`s), the only pairs
+  any consumer passes (an ultrafilter meets no more); the point axiom is "decides regular
+  definable families", from which `G-meets₂` is derived; `Point` is keyed on `order`. Neither
+  narrows the road: other frames, products and geology enter at `Doctrine.Generic.Meets` or
+  `ExtensionModel.AtGeneric`, and the R1/R2 split is untouched. `Logic` becomes atom-free again.
+- Interface decisions 44 to 53 go into `PORTING.md`: one `Truth` with three layers (`AtOrder`
+  generic-free, `AtMeets` primary, `AtPoint` alias); one `Values` family; the generic-free `valid`
+  table in `ExtensionModel.AtOrder`; points in conversion positions as components (`AtMeets`), with
+  legacy-shape facts as named lemmas over `U` (an inline composition over `Point.U π` walled past
+  40 s, the named form 10 ms); K13's `OrdinaryQuotient` takes no `fullness` parameter, fullness
+  comes from the rebased `FormulaFullnessConstruction` through the value laws, so its witnesses
+  keep their statements and assumption strength.
+- Waves: 4a ports the merged layer-4 interface into `next/`; 4b rebases `RegularOpenRelation`,
+  `BooleanMixing`, `FormulaFullnessConstruction` and closes `OrdinaryQuotient`. Then L5, the 22 R2
+  rebases, and the deletions with remap, each after its last consumer is rebased. Gates
+  unchanged; family F2 (points) bound 390 lines and 5.4 s.
+
+Owner decisions (2026-10-11): delete the unconsumed `K11.LCohen`/`K11.LGeneric` exports with
+one-line re-applications recorded in `PORTING.md` (keep the canonical Hartogs identification);
+`K11.CountableCohenPresentations` builds its Boolean generic from an enumeration of B⁺; the four
+`LCohen` laws stay stated over `Family.Extension.structure` with a `refl` witness
+`family-structure-model`.

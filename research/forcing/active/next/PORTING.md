@@ -304,6 +304,19 @@ file records the interface decisions that later waves must follow.
     `Extension`/`Ground`. Restating them over `model` through `OrdinarySemanticInvariants` walled
     (past 40 s each; `Fibers.Family` over `Choice.ordinaryZFC` is compared field by field).
 
+44. `Doctrine.Generic`: `Meets memReg eqReg 𝒻` with `G-meets₂ : (a b : S.Pred n) …` and `G-meets : (ψ : Formula K (suc n)) …` through `⟦_⟧`; `Decides 𝒻`, `meets₂ : Decides → G-meets₂`; `Quotient.AtGeneric` takes `Meets memReg eqReg 𝒻`. Supersedes section B on `G-meets₂`.
+45. `Forcing.Point 𝒮 .AtOrder B R z order`: `NamedEnv`, `Meeting`, `record Meets U filter (decide; meets)`, `record Point (U; filter; meets)` with `mkPoint`, `FromGeneric separate nr U generic .meets`. `Logic.WithSeparation` deleted; `Logic` imports neither `NullResizing` nor `Definability`.
+46. One `Forcing.Truth`, three layers. `AtOrder nr B R z order .WithConstants K ν` (ν : K → Name♯): `Compiled`, `memReg`, `eqReg`, `⟦_⟧ᴾ`, `⟦_⟧ᴰ`, `agree`, `negative`, the only definitions of these (one chain, decisions 39/41; `frame`/`Pred` come from `Logic.Ground K ν`, spelled with the same `B R z order`). `AtMeets nr B R z order U filter m` is primary (quotient names, `names` … `lift-formula`, `WithConstants` with `gt-truth`, `forcing-truth`, `canonical-truth`, `literal-truth`); `AtPoint … π = AtMeets … (Point.U π) (Point.filter π) (Point.meets π)`. `Truth.AtGeneric` is removed (its only consumer was `ExtensionModel`). L4a's `TruthAtOrder.agda` is not a separate module; `Values.Boolean` consumes `Truth.AtOrder`.
+47. Values: `Forcing.Values F` (frame-generic `Codes`, `AtCodes`: `value`, `codes : Iso Code (Pred 0)`, `⊤ᶜ/⊥ᶜ/∧ᶜ/⇒ᶜ/∨ᶜ`, `value-*` laws, `value-top`, `valid-top`, `AtFilter.factor/top-true`, `AtDoctrine.law-*`); `Forcing.Values.Ground 𝒮 .AtOrder separate B R z order K ν` (`Witness`, `Select`, `RegularOpen extensional power .algebra`, P-site codes `Pt completion`); `Forcing.Values.Boolean 𝒮 .WithOperations … .AtAlgebra nr B L Cm Kc R reading .WithConstants K ν` (`algebra` with `Code = Pt B`, `top : ⊤ᶜ ≡ ⊤ᴮ`, `validity-reading`); both `coded` opaque. `pairing-top` is the shape of every axiom top.
+48. `ExtensionModel.WithOperations … .AtOrder nr B R z order` holds the generic-free table `valid : (a : ZFAxiom) → Valid (zfSentence a)` and `.WithChoice well-order .valid-choice`; `AtMeets` applies GT-⊤ to it. Export lists of `AtMeets`/`AtPoint`/`AtGeneric` as decision 37; `AtGeneric` additionally re-exports `extensional`, `value-entry-reading` from `GenericExtensionality.AtGeneric` (same quotient chain).
+49. `Validity.valid-true U filter φ` takes the filter.
+50. Points in conversion positions (decision 28): a consumer that constructs its point applies `AtMeets … U filter meets` to the components; `AtPoint` only for a point that is a module parameter. Legacy-shape facts are named lemmas over `U` (`accepted : U (fst (value φ (names γ))) ≡ Truth U (Forces φ (names γ))`, then `accepted ∙ forcing-truth`); the inline composition over `Point.U π` walled past 40 s, the named form 10 ms (session scratch `sheafify/layer4b/OrdinaryQuotient.{full,accepted}.agda`). Using `AtMeets` on components should remove the conversion entirely: estimate, to be measured.
+51. `UltrafilterPoint.AtAlgebra reflect realize extensional separate nr B L Cm Kc R reading`: `order`, `z`, `Principal P h regular` (`⋁P`, `upper`, `attained`, via `BooleanDensity.OnSet.sup-dense`), `decide`, `Fullness`, `AtUltrafilter U filter decides fullness .point`, `FromValues value value-reading .fullness`. `decides` is a hypothesis only (C-23).
+52. K13: `OrdinaryQuotient.FromZFC model sheafS nr .AtAlgebra … .AtUltrafilter U filter decides` with no `fullness` parameter: fullness is supplied inside from the rebased `FormulaFullnessConstruction … WithWitnesses hasCollection hasWellOrder .fullness` (shape `∥ Σ t. Name B t × value φ (t ∷ γ) ≡ value (∃̇ φ) γ ∥♯`) through `UltrafilterPoint.FromValues` at `Values.Boolean`; `literal-truth` restated in value form through `accepted`. Witnesses `boolean-model-truth`, `literal-truth`, `modelsZFC`, `ordinaryZFC` keep their names; `modelsZFC` and `ordinaryZFC` keep their statements, and `boolean-model-truth`/`literal-truth` take the valid-name environment directly (`boolean-value φ γ` for legacy `boolean-value φ (names γ)`) with `∥…∥♯[ ℓ ]` for `∥…∥₁` (legacy took `model lem`; ported `model sheafS nr`). `FormulaFullness` and `OrdinaryUltrafilter` get no successor. The scratch `fullness` parameter is not acceptable for the `ordinary-truth` remap.
+    Implementation (wave 4b): the value map of `Values.Boolean` is indexed by environments of names (`Env ν n`), so `UltrafilterPoint.FromValues` takes `value : Formula Name♯ n → Env (λ (x : Name♯) → x) n → Pt B` and `value-reading … ρ p hp : ((p , fst hp) ≤ᴮ value φ ρ) ≡ Named.Forces φ (Logic.vec ρ) p`, and its `fullness` hypothesis is `∥ Σ[ x ∶ Name♯ ] value φ (cons (λ (x : Name♯) → x) x ρ) ≡ value (∃̇ φ) ρ ∥♯[ ℓ ]` (the L4b `Vec S`-indexed form cannot be instantiated with `Values.Boolean`). `FormulaFullnessConstruction.WithOperations … .AtAlgebra nr B L Cm Kc R reading .WithConstants K ν` exports `value`, `⟦_⟧ᴾ`, `_∋_`, `value-reading`, `Fullness φ ρ` in that form and `.WithWitnesses collect wellOrders .fullness` (opaque); its pool is collected over the definable set of conditions that force some named instance (no image of the value map, no `valueFormula`), and the existential bound is `value-∃-ub/lub`. `BooleanMixing.…OnSelection W supported φ .WithConstants K ν .branch-member` is the mixing lemma on codes (`value ψ (s∷ρ) ∋ c ≡ value ψ (mixed∷ρ) ∋ c` below a selected `p`, by `FormulaCongruence.forces-congr-below`); `FormulaBooleanCongruence`/`FormulaBooleanQuantifiers` have no successor. `OrdinaryQuotient` is stated at variable level, `WithOperations reflect realize extensional pairing separate unite power induction collect infinity sheafS wellOrders nr`, and `FromZFC model sheafS nr` is the one application `module AtAlgebra … = WithOperations.AtAlgebra … B L Cm Kc R reading` (an `open WithOperations … public` copy cost 1.98 s against 0.99 s). `WithConstants K ν` adds `boolean-value φ γ = value ⟦ φ ⟧ᴾ (λ i → lookup i γ)` (environments of valid names, not `names γ`) and `accepted`.
+    Measured walls (C-31, decision 50): the ∃ law of `Values` typed at Truth's `⟦ ∃̇ φ ⟧ᴾ` (`value-∃-ub ⟦ φ ⟧ᴾ ρ` against `Values.Ground`'s `D.∃ᶠ`) 88.9 s; routed through `value-in`/`value-out` with a local `Doctrine.Regular (Logic.Ground.frame K ν) using ( ∃ᶠ )` 31 ms. Reading lemmas between the `Values.Boolean` and `Truth` chains with explicit statements at `FromZFC` level (concrete `Sets.*`) walled past 60 to 300 s (3 to 8 GB); the same at `WithOperations` level 11 to 35 ms. `accepted` with an inline `where` reading and `Filter.proper filter _ u` walled past 60 s also at variable level; as named `member`/`forward`/`backward` lemmas 20 to 35 ms.
+53. L5 does not absorb fullness: fullness is what makes the ultrafilter a point (layer 4). `UltrafilterConsequence` consumes the closed `OrdinaryQuotient.AtUltrafilter` and K12b.
+
 ## Wave status
 
 - Wave 0: `SheafQuotient`, `Surjective`, `Extraction`, `ClassicalSheaf`.
@@ -628,3 +641,128 @@ file records the interface decisions that later waves must follow.
 - Stopping point: all assigned modules ported; open items are the two bounds above (owner decision
   or the decision-41 cure for geology) and the unconsumed `LCohen`/`LGeneric` exports (M-14, owner).
 
+## Wave 4a log
+
+- WAVE 4A LANDED (2026-10-11): decisions 44 to 51 are in `next/`, which checks (304 modules, `--safe`, no
+  postulates, holes or pragmas, no warnings). Details, gates and deleted names follow.
+- Ported from the L4b scratch tree: `Doctrine.Generic`, `Doctrine.Quotient`, `Logic`, `Point`, `Validity`,
+  `OneCondition`, `Truth` (with L4a's `TruthAtOrder` as `Truth.AtOrder`, no separate module),
+  `ExtensionModel`, new `UltrafilterPoint`; from L4a: `Values`, `Values.Ground`, `Values.Boolean` (on
+  `Truth.AtOrder`). `ExtensionModel.WithOperations … .AtOrder nr B R z order` exports `V`, the abstract
+  `valid` table and `WithChoice well-order .valid-choice` (abstract); `AtMeets` reads them through one
+  private `Order = AtOrder nr B R z order` and keeps `modelsZF`/`modelsZFC` abstract. `OrdinaryQuotient`
+  is not in `next/` (wave 4b).
+- `K11.LCohen` and `K11.LGeneric` reduced to what `next/` consumes and the acceptance witnesses need;
+  `family-structure-model : Family.Extension.structure ≡ model` by `refl` (25 ms, definition profile).
+  The four `LCohen` laws are deleted with the other unconsumed exports (re-applications below; they
+  would be stated over `Family.Extension.structure`, which `family-structure-model` identifies with
+  `model`). `K11.LGroundTheory` now has six applications without a consumer (`Cohen`, `OmegaCardinal`,
+  `FiniteProducts`, `CountableBounds`, `CohenCCC`, `CohenCoordinates`): an M-14 candidate, not applied.
+- Gate (`measure.py`, two cold runs each, minimum, module ms of `--profile=modules`; same-session
+  control on the committed tree; mostly no other Agda process; seconds legacy / committed / new):
+  `Doctrine.Generic` new / 1.19 / 1.15, `Doctrine.Quotient` new / 1.56 / 1.55, `Logic` 0.35 / 1.62 /
+  1.47, `Point` stub / 0.00 / 0.10, `Validity` new / 0.02 / 0.02, `OneCondition` new / 0.16 / 0.16,
+  `Truth` 7.34 / 1.27 / 1.73, `ExtensionModel` 11.72 (eight `Extension*`) / 0.90 / 1.29,
+  `UltrafilterPoint` new / 0.27, `Values` 0.35, `Values.Ground` 0.28, `Values.Boolean` 0.90,
+  `K11.LGeneric` 2.86 / 2.26 / 0.25, `K11.LCohen` 24.46 / 8.13 / 5.87; consumers `GroundEmbedding`
+  9.35 / 2.26 / 2.23, `CohenFamily` 4.63 / 4.15 / 4.27, `LCohenGroundBoundary` 0.70 / 0.26 / 0.25,
+  `Geology.LCohenGround` 0.51 / 0.22 / 0.19. Every module with a legacy counterpart is within its
+  legacy bound except `Logic`, which since Track B holds the D3 ground frame (committed 1.62 s against
+  legacy 0.35 s, see Track B log) and drops 0.15 s here. Above the
+  committed value: `Truth` +0.45 s (it now holds the `Meets`-to-doctrine conversion that was
+  `Logic.WithSeparation`, and `AtOrder`, which L4a measured at 0.45 s as `TruthAtOrder`) and
+  `ExtensionModel` +0.39 s (all `Miscellaneous`: the `AtMeets` application inside `AtGeneric` and
+  the `GenericExtensionality.AtGeneric` re-export of decision 48; no definition above 31 ms); the
+  probe tree measured the same (1.72, 1.24).
+- Families. F1 {`Values` ×3}: 287 lines, 1.53 s against 1,498 lines, 17.93 s legacy (the probe's
+  394 lines, 2.08 s included `TruthAtOrder`, now `Truth.AtOrder`: +46 lines, +0.45 s in `Truth`).
+  F2 without `OrdinaryQuotient` (wave 4b): `Point` 66 + `UltrafilterPoint` 93 lines and the deltas
+  `Truth` +46, `ExtensionModel` +13, `Logic` −38, `Doctrine.Generic` +10 = 190 lines; seconds 0.10 +
+  0.27 + 0.45 + 0.39 − 0.15 − 0.04 = 1.03 s; bound 390 lines, 5.4 s against 557 lines, 6.73 s legacy.
+- Whole tree, cold (one process, interfaces of `next/` removed, src warm; entry of all modules):
+  304 modules 176.3 s and 176.9 s wall (2.7 / 2.4 GB peak); same-session committed tree (300 modules)
+  178.6 s, with another agent's Agda process running during part of each run.
+- Atoms: `nr` in `Truth.AtOrder` (`memReg`/`eqReg`), `Point.FromGeneric`, `ExtensionModel.AtOrder`
+  (per-axiom lemmas), `Values.Boolean.AtAlgebra`, `UltrafilterPoint.AtAlgebra` (`sup-dense`);
+  atom-free: `Doctrine.Generic`, `Logic`, `Point.AtOrder`, `Validity`, `Values`, `Values.Ground`.
+  `K11.LCohen`/`LGeneric` keep `nr` and `Ω♯r`.
+- Deleted exports (M-14, owner decision 2026-10-11; nothing in `next/` consumes them and no requirement
+  of `dev/forcing-acceptance/acceptance.json` names them; the legacy tree has no other consumer either).
+  Each line is the re-application at the committed `7feaf94f` spelling; a name marked (+u) also needs
+  the listed names added back to the `using` list it reads from.
+  - `K11.LCohen` (consumers read only `first/second-hartogs(-reading)`, `Generic`, `Ground`, `Theory`;
+    witnesses `model-ordinary-zfc`, `model-not-continuum`; kept with their lemmas:
+    `embedded-first/second-hartogs-canonical`, `embedded-first/second-hartogs`,
+    `embedded-omega-canonical`, `ground-embed`, `Embedded*Hartogs`, `ModelNotContinuum`):
+    - `module Cohen` (now private, `using ( base; base-positive; carrier; order; relation )`): public
+      `module Cohen = NonCHκ.Cohen using ( …; common-extension; coordinate; coordinate-member; coordinates; module AtGeneric )`.
+    - `module Coordinates = Cohen.AtGeneric Generic.filter Generic.generic using ( coordinate-value; unique-value )`.
+    - `module Rows = Theory.CohenCoordinates.OnCardinal second-hartogs using ( module AtGeneric )` (+u `Theory`: `CohenCoordinates`).
+    - `module Splitting = Rows.AtGeneric Generic.filter Generic.generic using ( rows-split )`.
+    - `module Countable = Theory.CountableBounds.OnNaturals Theory.Naturals.ω Theory.Naturals.omega-natural using ( countable-product-bound; countable-union-bound; omega-square-bound )` (+u `CountableBounds`).
+    - `module FamilyCardinal`, `module Invariants`, `module Transfer`: now private, same applications.
+    - `ground-omega-cardinal = Theory.OmegaCardinal.omega-cardinal` (+u `OmegaCardinal`).
+    - `generic-coordinate i n hi hn = Coordinates.coordinate-value (Cohen.coordinate i n) Theory.Cohen.zero-bit (Cohen.coordinate-member i n hi hn) Theory.Cohen.zero-member` (+u `Theory`: `Cohen`).
+    - `generic-coordinate-unique p q i n y t = Coordinates.unique-value p q (Cohen.coordinate i n) y t`.
+    - `generic-rows-split = Splitting.rows-split`.
+    - `ground-common-extension = Cohen.common-extension`.
+    - `ground-finite-square-bound = Theory.FiniteProducts.OnNaturals.finite-square-bound Theory.Naturals.ω Theory.Naturals.omega-natural` (+u `FiniteProducts`).
+    - `ground-omega-square-bound = Countable.omega-square-bound`; `ground-countable-product-bound = Countable.countable-product-bound`; `ground-countable-union-bound = Countable.countable-union-bound`.
+    - `ground-cohen-ccc = Theory.CohenCCC.OnCardinal.countable-chain-condition second-hartogs` (+u `CohenCCC`).
+    - `ground-embed-injective = Family.Ground.injective`; `ground-embed-membership a b = Family.ground-membership a b` (+u `Family`: `ground-membership`).
+    - Restored by the coordinator (owner decision: the four laws stay, stated over
+      `Family.Extension.structure`, with the witness `family-structure-model`): the graph renamings
+      `generic-function-graph`, `cohen-family-power`, `cohen-family-graph` and the four laws
+      `GenericFunction`, `CohenRealFamilyInjection`, `EmbeddedOmegaNatural`, `CohenRealFamilyPower`
+      with `generic-function`, `cohen-real-family-injection`, `embedded-omega-natural`,
+      `cohen-real-family-power` are exported again.
+    - `Generic.Extension` (re-export of `LGeneric`'s `Extension`): +u `Generic`: `module Extension`.
+  - `K11.LGeneric` (its only consumer is `LCohen`; kept: `Ground`, `OnPositiveOrder` with `filter`,
+    `generic`, `Extension` (`Carrier; structure; sheafQ; module Theory; module WithChoice`), `model`,
+    `model-ordinary-zfc`, `Naturals`, `Hartogs`, `model-hartogs(-law)`, `model-omega(-natural)`,
+    `model-first/second-hartogs`). In `OnPositiveOrder`, `X` below stands for the committed
+    application `Forcing.X.FromZFC model model-ordinary-zfc Extension.sheafQ [nr] using ( … )`:
+    - `module OnCarrier carrier` (`Poset`, `WithOrder … .ExtensionFilter`) = `K11.CountablePoset Ground.structure Ground.sheafS nr Ground.enumeration Ground.covers carrier .WithOrder order reflexive transitive base`.
+    - `module Filter`, `generic-pick`, `generic-decide`, `generic-negative`, `generic-dense`, `generic-conjunction` = `Separated.AtOrder B R z order base base-positive` (+u those names).
+    - `Extension` names `ValidName; value; membership; value-membership; representative; point; extensional; module WithConstants; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation; hasCollection; hasInfinity; hasFoundation; FoundationWitness`: +u `Extension`.
+    - `model-extensional = Extension.extensional`; `module Formulas K ν = Extension.WithConstants K ν using ( module Compiled; module Model; termName; agree; gt-truth; forcing-truth; canonical-truth )`.
+    - `model-empty = Extension.hasEmpty`; `model-pair = Extension.hasPair`; `model-union = Extension.hasUnion`; `model-foundation = Extension.hasFoundation`; `model-collection = Extension.hasCollection`; `model-infinity = Extension.hasInfinity`; `model-separation = Extension.hasSeparation`; `model-power = Extension.hasPower`; `model-zf = Extension.modelsZF`.
+    - `model-choice = Chosen.hasChoice`; `model-choice-unique = Chosen.hasUniqueChoice` (type from `Forcing.Choice.WithEquality model (λ x y equal → equal) Extension.sheafQ`); `model-zfc = Chosen.modelsZFC` (+u `Chosen`).
+    - `model-point = Extension.point (℩ Operations.hasEmpty) (λ q hq → subst ⟨_⟩♯ (℩-spec Operations.hasEmpty q) hq)` (+u `Operations`: `hasEmpty`).
+    - Module applications `BoundedInduction`, `Induction`, `Choice`, `Ordinals`, `OrderInduction`, `OrderRecursion`, `OrderTypes`, `Enumerations`, `WellOrders`, `Cardinals`, `Cantor`, `Continuum`, `OmegaCardinal`, `OmegaProducts` (each `X`, from `OrdinaryX`/`WellOrderX`/`X` of `Forcing`), `OmegaRecursionSyntax = Forcing.RecursionSyntax.WithRelation model (Forcing.WellOrderRecursion.predecessorFormula model model-omega model-omega-order) using ( Graph; Operator )`; `Naturals` +u `omega-transitive`, `Hartogs` +u `cardinal-above; hartogs-cardinal; not-injection`.
+    - `model-subset-choice = Choice.hasSelectors`; `model-family-choice = Choice.hasFamilyChoice`; `model-well-order = WellOrders.hasWellOrder`; `model-ordinal-enumeration = Enumerations.hasEnumerations`; `model-membership-induction = Induction.membership-induction`.
+    - `model-hartogs-no-injection A = Hartogs.not-injection (model-hartogs A) A (model-hartogs-law A)`.
+    - `model-omega-ordinal = Ordinals.omega-ordinal`; `model-omega-cardinal = OmegaCardinal.omega-cardinal`; `model-omega-square-bound = OmegaProducts.OnNaturals.omega-square-bound model-omega model-omega-natural`; `model-countable-product-bound = OmegaProducts.OnNaturals.countable-product-bound model-omega model-omega-natural`.
+    - `model-first-hartogs-cardinal = Hartogs.hartogs-cardinal model-first-hartogs model-omega (model-hartogs-law model-omega)`; `model-second-hartogs-cardinal = Hartogs.hartogs-cardinal model-second-hartogs model-first-hartogs (model-hartogs-law model-first-hartogs)`.
+    - `model-first-hartogs-successor = Cardinals.hartogs-successor model-omega model-omega-ordinal`; `model-second-hartogs-successor = Cardinals.hartogs-successor model-first-hartogs (fst model-first-hartogs-cardinal)`.
+    - `model-first-hartogs-small α member = fst (snd (model-hartogs-law model-omega) α (Ordinals.member-ordinal model-first-hartogs α (fst model-first-hartogs-cardinal) member)) member`.
+    - `model-real-set = Cantor.power model-omega`; `model-real-set-power = Cantor.power-law model-omega`; `model-real-set-not-countable = Cantor.no-power-injection model-omega model-real-set model-real-set-power`; `model-continuum-equivalence = Continuum.continuum-equivalence`.
+    - `model-hartogs-bounds = fst (Hartogs.cardinal-above model-omega model-omega-ordinal) , fst (Hartogs.cardinal-above model-first-hartogs (fst model-first-hartogs-cardinal))`.
+    - `model-omega-order = Ordinals.membership-graph model-omega`; `model-omega-well-order = Ordinals.omega-coded-well-order`; `model-omega-order-induction = OrderInduction.formula-induction model-omega model-omega-order model-omega-well-order`.
+    - `model-omega-recursion φ operator = OrderRecursion.On.complete model-omega model-omega-order model-omega-well-order φ operator`; `model-omega-order-type = OrderTypes.On.hasOrderType model-omega model-omega-order model-omega-well-order`; `model-natural-membership-induction = BoundedInduction.formula-induction model-omega Naturals.omega-transitive`.
+- Stopping point: step 1 and 2 of wave 4a done, `next/` checks. Not done here: `OrdinaryQuotient`
+  (wave 4b), the `LGroundTheory` M-14 candidate above. Gate files in the session scratch
+  `sheafify/wave4a/` (`m-new.txt`, `m-base2.txt`, `logs/cold*.time`, tools `measure.py`, `chk.sh`,
+  `cold.sh`).
+
+## Wave 4b log
+
+- Rebased in the session scratch `sheafify/wave4b/tree` (copy of the L4b tree with L4a's `Values*` on
+  `Truth.AtOrder`, and wave 4a's final `Values*`, `UltrafilterPoint`, `ExtensionModel`): `RegularOpenRelation`
+  (codemod port), `BooleanMixing` (on `Values.Boolean` codes and `FormulaCongruence`), `FormulaFullnessConstruction`
+  (pool and existential part re-derived from `value-∃-ub/lub`), `OrdinaryQuotient` per decision 52, and
+  `UltrafilterPoint.FromValues` in environment form (decision 52). All `--safe`, no postulates, holes or pragmas.
+- Gate (`measure.py`, two cold runs each, minimum, module ms of `--profile=modules`, no other Agda process;
+  seconds legacy (`cost/modules.tsv`) → new; lines nonblank legacy → new): `RegularOpenRelation` 0.48 → 0.61
+  (allowance), 110 → 113; `BooleanMixing` 1.89 → 0.50, 86 → 70; `FormulaFullnessConstruction` 2.45 → 1.61
+  (bound 2.7), 172 → 159; `OrdinaryQuotient` 0.20 → 0.99, 125 → 105; `UltrafilterPoint` 0.27 (wave 4a) → 0.32,
+  93 → 101. No successor: `FormulaBooleanCongruence` (105, 1.29), `FormulaFullness` (31, 0.04),
+  `OrdinaryUltrafilter` (74, 1.32); the pool part of `FormulaBooleanQuantifiers` (163, 1.71).
+- Family F2: wave 4a's 190 lines / 1.03 s, plus `OrdinaryQuotient` 105 / 0.99 and the `FromValues` delta
+  +8 / +0.05 = 303 lines / 2.07 s; bound 390 / 5.4 against legacy 557 / 6.73.
+- Atoms: `nr` in `BooleanMixing.AtAlgebra`, `FormulaFullnessConstruction.AtAlgebra` (both through
+  `Values.Boolean.AtAlgebra`), `OrdinaryQuotient` (`WithOperations … nr`, `FromZFC model sheafS nr`), and
+  `RegularOpenRelation.FromZFC model sheafS nr` (where `lem` was); `sheafS` in `OrdinaryQuotient` and
+  `RegularOpenRelation`. No `fullness` parameter anywhere.
+- Landed in `next/` by the coordinator (the agent's write into `next/` was denied by the permission
+  system; the owner approved landing it).

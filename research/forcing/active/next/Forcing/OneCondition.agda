@@ -42,10 +42,10 @@ private
   𝒻 = record { G = λ _ → ⊤̃ ; G-pos = λ _ → tt* ; G-inh = λ h → h tt* tt* ; G-dir = λ _ _ h → h tt* tt* tt* tt* }
   open Filter 𝒻 using ( Gt; gt-in; gt-out )
 
-  𝓂 : GP.Meets 𝒻
+  𝓂 : GP.Meets (λ x y → reg (x ∈ˢ y)) (λ x y → reg (x ≈ˢ y)) 𝒻
   𝓂 = record
-    { G-meets₂ = λ d e _ _ ρ p _ z nd ne → ⊥*-rec (z tt* tt* ((λ r _ x → ⊥₀-rec (nd r tt* x)) , (λ r _ x → ⊥₀-rec (ne r tt* x))))
-    ; G-meets = λ a _ ρ p _ z none → ⊥*-rec (z tt* tt* (λ x r _ y → ⊥₀-rec (none x r tt* y))) }
+    { G-meets₂ = λ a b ρ p _ z nd ne → ⊥*-rec (z tt* tt* ((λ r _ x → ⊥₀-rec (nd r tt* x)) , (λ r _ x → ⊥₀-rec (ne r tt* x))))
+    ; G-meets = λ ψ ρ p _ z none → ⊥*-rec (z tt* tt* (λ x r _ y → ⊥₀-rec (none x r tt* y))) }
 
   module FT = Forcing.Doctrine.Quotient.AtGeneric frame (λ x y → reg (x ∈ˢ y)) (λ x y → reg (x ≈ˢ y)) 𝒻 𝓂 isSetS using ( module H₁; module Into )
   module I = FT.Into 𝒮 ι₀ using ( forcing-theorem; module Sur )

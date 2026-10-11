@@ -20,15 +20,32 @@ private variable n : ℕ
 
 module S = Forcing.Doctrine.Regular F
 
-record Meets (𝒻 : Filter L Below) : Type (ℓ-max (ℓ-max (ℓ-suc ℓX) ℓΩ) (ℓ-max ℓT (ℓ-max ℓK ℓA))) where
-  open Filter 𝒻 using ( G )
-  field
-    G-meets₂ : {n : ℕ} (d e : Env ι n → C → Ω) → Adm d → Adm e → (ρ : Env ι n) (p : C) → ⟨ G p ⟩
-             → ⟨ S.Neg (λ q → S.Neg (d ρ) q ∧ S.Neg (e ρ) q) p ⟩
-             → ((q : C) → ⟨ G q ⟩ → ⟨ d ρ q ⟩ → ⊥₀) → ((q : C) → ⟨ G q ⟩ → ⟨ e ρ q ⟩ → ⊥₀) → ⊥₀
-    G-meets  : {n : ℕ} (a : Env ι (suc n) → C → Ω) → Adm a → (ρ : Env ι n) (p : C) → ⟨ G p ⟩
-             → ⟨ S.Neg (λ q → Π (λ x → S.Neg (a (cons ι x ρ)) q)) p ⟩
-             → ((x : N) (q : C) → ⟨ G q ⟩ → ⟨ a (cons ι x ρ) q ⟩ → ⊥₀) → ⊥₀
+module _ (memReg : (x y : N) → S.Reg (memF x y)) (eqReg : (x y : N) → S.Reg (eqF x y)) where
+  private module H = Hyperdoctrine (S.Doctrine.forcing memReg eqReg) using ( ⟦_⟧ )
+
+  record Meets (𝒻 : Filter L Below) : Type (ℓ-max (ℓ-max (ℓ-suc ℓX) ℓΩ) (ℓ-max ℓT (ℓ-max ℓK ℓA))) where
+    open Filter 𝒻 using ( G )
+    field
+      G-meets₂ : {n : ℕ} (a b : S.Pred n) (ρ : Env ι n) (p : C) → ⟨ G p ⟩
+               → ⟨ S.Neg (λ q → S.Neg (a .fst ρ) q ∧ S.Neg (b .fst ρ) q) p ⟩
+               → ((q : C) → ⟨ G q ⟩ → ⟨ a .fst ρ q ⟩ → ⊥₀) → ((q : C) → ⟨ G q ⟩ → ⟨ b .fst ρ q ⟩ → ⊥₀) → ⊥₀
+      G-meets  : {n : ℕ} (ψ : Formula K (suc n)) (ρ : Env ι n) (p : C) → ⟨ G p ⟩
+               → ⟨ S.Neg (λ q → Π (λ x → S.Neg (H.⟦ ψ ⟧ .fst (cons ι x ρ)) q)) p ⟩
+               → ((x : N) (q : C) → ⟨ G q ⟩ → ⟨ H.⟦ ψ ⟧ .fst (cons ι x ρ) q ⟩ → ⊥₀) → ⊥₀
+
+module _ (𝒻 : Filter L Below) where
+  open Filter 𝒻 using ( G; G-dir )
+
+  Decides : Type (ℓ-max (ℓ-max (ℓ-max ℓX ℓΩ) ℓT) ℓA)
+  Decides = {n : ℕ} (a : S.Pred n) (ρ : Env ι n) → ((p : C) → ⟨ G p ⟩ → ⟨ a .fst ρ p ⟩ → ⊥₀)
+          → ((p : C) → ⟨ G p ⟩ → ⟨ S.Neg (a .fst ρ) p ⟩ → ⊥₀) → ⊥₀
+
+  meets₂ : Decides → {n : ℕ} (a b : S.Pred n) (ρ : Env ι n) (p : C) → ⟨ G p ⟩
+         → ⟨ S.Neg (λ q → S.Neg (a .fst ρ) q ∧ S.Neg (b .fst ρ) q) p ⟩
+         → ((q : C) → ⟨ G q ⟩ → ⟨ a .fst ρ q ⟩ → ⊥₀) → ((q : C) → ⟨ G q ⟩ → ⟨ b .fst ρ q ⟩ → ⊥₀) → ⊥₀
+  meets₂ dec a b ρ p g z na nb = dec a ρ na λ q gq x → dec b ρ nb λ r gr y →
+    G-dir g gq λ s gs sp sq → G-dir gs gr λ t gt ts tr → S.neg-out z t (below-trans ts sp)
+      (∧-in (S.neg-lower (a .fst ρ) q t (below-trans ts sq) x) (S.neg-lower (b .fst ρ) r t tr y))
 
 module AtFilter (𝒻 : Filter L Below) where
   open Filter 𝒻
@@ -43,7 +60,7 @@ module AtFilter (𝒻 : Filter L Below) where
 
 module AtGeneric
   (memReg : (x y : N) → S.Reg (memF x y)) (eqReg : (x y : N) → S.Reg (eqF x y))
-  (𝒻 : Filter L Below) (𝓂 : Meets 𝒻) where
+  (𝒻 : Filter L Below) (𝓂 : Meets memReg eqReg 𝒻) where
 
   open Filter 𝒻
   open Meets 𝓂
@@ -51,10 +68,6 @@ module AtGeneric
 
   module H₁ = S.Doctrine memReg eqReg
   module H₂ = T.Doctrine (λ x y → gt-reg (memF x y)) (λ x y → gt-reg (eqF x y))
-
-  private
-    adm : (a : S.Pred n) → Adm (a .fst)
-    adm a = a .snd .snd
 
   generic : Morphism H₁.forcing H₂.forcing
   generic = record
@@ -70,7 +83,7 @@ module AtGeneric
            G-dir g h λ r gr rp rq → H r gr (∧-in (S.lowerᶠ a ρ p r rp ya) (S.lowerᶠ b ρ q r rq yb)))
     ; act-∨  = λ a b → T.Pred≡
         (λ ρ _ x → T.neg-in λ q _ y → gt-out x λ p g z →
-           G-meets₂ (a .fst) (b .fst) (adm a) (adm b) ρ p g z
+           G-meets₂ a b ρ p g z
              (λ q gq aq → T.neg-out (∧-fst y) tt* ⊤-in (gt-in λ H → H q gq aq))
              (λ q gq bq → T.neg-out (∧-snd y) tt* ⊤-in (gt-in λ H → H q gq bq)))
         (λ ρ _ x → gt-in λ H → T.neg-out x tt* ⊤-in (∧-in
@@ -89,8 +102,7 @@ module AtGeneric
     implication-back : (a b : S.Pred n) (ρ : Env ι n) → (⟨ Gt (a .fst ρ) ⟩ → ⟨ Gt (b .fst ρ) ⟩)
                      → ⟨ Gt ((a S.⇒ᶠ b) .fst ρ) ⟩
     implication-back a b ρ f = gt-in λ H → G-inh λ p₀ g₀ →
-      G-meets₂ ((a S.⇒ᶠ b) .fst) ((a S.∧ᶠ (b S.⇒ᶠ S.⊥ᶠ)) .fst)
-        (adm (a S.⇒ᶠ b)) (adm (a S.∧ᶠ (b S.⇒ᶠ S.⊥ᶠ))) ρ p₀ g₀ (dense p₀) H second
+      G-meets₂ (a S.⇒ᶠ b) (a S.∧ᶠ (b S.⇒ᶠ S.⊥ᶠ)) ρ p₀ g₀ (dense p₀) H second
       where
       dense : (p₀ : C) → ⟨ S.Neg (λ q → S.Neg ((a S.⇒ᶠ b) .fst ρ) q ∧ S.Neg ((a S.∧ᶠ (b S.⇒ᶠ S.⊥ᶠ)) .fst ρ) q) p₀ ⟩
       dense p₀ = S.neg-in λ q c y → S.neg-out (∧-fst y) q (below-refl c)
@@ -107,14 +119,15 @@ module AtGeneric
   private
     module H₁′ = Hyperdoctrine H₁.forcing using ( ∃[_] )
     module H₂′ = Hyperdoctrine H₂.forcing using ( ∃[_] )
+    module D₁ = Hyperdoctrine H₁.forcing using ( ⟦_⟧ )
 
-  tarski-vaught : (a : S.Pred (suc n)) → act′ (H₁′.∃[ a ]) ≡ H₂′.∃[ act′ a ]
-  tarski-vaught a = T.Pred≡
-    (λ ρ _ x → T.neg-in λ q _ y → gt-out x λ p g z → G-meets (a .fst) (adm a) ρ p g z
+  tarski-vaught : (ψ : Formula K (suc n)) → act′ (H₁′.∃[ D₁.⟦ ψ ⟧ ]) ≡ H₂′.∃[ act′ D₁.⟦ ψ ⟧ ]
+  tarski-vaught ψ = T.Pred≡
+    (λ ρ _ x → T.neg-in λ q _ y → gt-out x λ p g z → G-meets ψ ρ p g z
        (λ w q gq aw → T.neg-out (Π-elim y w) tt* ⊤-in (gt-in λ H → H q gq aw)))
     (λ ρ _ y → gt-in λ H → T.neg-out y tt* ⊤-in (Π-intro λ w → T.neg-in λ _ _ ga →
        gt-out ga λ p g ap → H p g (S.neg-in λ q c z →
-         S.neg-out (Π-elim z w) q (below-refl c) (S.lowerᶠ a _ p q c ap))))
+         S.neg-out (Π-elim z w) q (below-refl c) (S.lowerᶠ D₁.⟦ ψ ⟧ _ p q c ap))))
 
   truth : (φ : Formula K n) → act (Hyperdoctrine.⟦_⟧ H₁.forcing φ) ≡ Hyperdoctrine.⟦_⟧ H₂.forcing φ
-  truth = Elementary.elementary H₁.boolean H₂.boolean (λ ψ → tarski-vaught (Hyperdoctrine.⟦_⟧ H₁.forcing ψ))
+  truth = Elementary.elementary H₁.boolean H₂.boolean tarski-vaught

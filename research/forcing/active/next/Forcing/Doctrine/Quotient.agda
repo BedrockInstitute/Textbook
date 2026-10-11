@@ -86,7 +86,7 @@ module AtFilter (𝔖 : Site (sheafLogic ℓ)) (isSetN : isSet (Site.N 𝔖)) (�
 module AtGeneric {ℓK ℓA : Level} {𝔖 : Site (sheafLogic ℓ)} {K : Type ℓK} {ι : K → Site.N 𝔖} (F : Frame (sheafLogic ℓ) 𝔖 K ι ℓA)
   (memReg : (x y : Site.N 𝔖) → Forcing.Doctrine.Regular.Reg F (Site.memF 𝔖 x y))
   (eqReg : (x y : Site.N 𝔖) → Forcing.Doctrine.Regular.Reg F (Site.eqF 𝔖 x y))
-  (𝒻 : Filter (sheafLogic ℓ) (Site.Below 𝔖)) (𝓂 : Forcing.Doctrine.Generic.Meets F 𝒻)
+  (𝒻 : Filter (sheafLogic ℓ) (Site.Below 𝔖)) (𝓂 : Forcing.Doctrine.Generic.Meets F memReg eqReg 𝒻)
   (isSetN : isSet (Site.N 𝔖)) where
 
   open Site 𝔖 using ( N; memF; eqF )
