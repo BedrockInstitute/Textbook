@@ -411,7 +411,50 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - `make site` exit 0; a fresh render (`make site-render SITE_OUT=_build/site-accept3`) has 265 modules × 3 languages, and `outcrop check-links` finds 0 broken links in 803 pages. The default `_build/site` still holds stale pages of deleted chapters (Base.Classical, Base.InternalClassical, V.Smallness), because rendering does not remove old outputs.
 - Fixtures (Playwright 1.60, Chromium 148 and desktop WebKit 26.4): all 13 pass in Chromium; WebKit passes 12, and mobile-reader stops at text-size-adjust, which desktop WebKit does not implement. Real iPhone Safari is not covered.
 - Affected chapters (Origin, the six Base chapters, L.Model, L.GCH.Theorem, L.GCH.SkolemHull) in both engines, three languages, 1280 and 390 px, light and dark: no page errors, no HTTP errors, no horizontal overflow, no figure overflow. ♭, ♯ and ⁺ render in code and figures.
-- **Open.**
-  - Outcrop: `deep-notation/universe.js` (`markCertifiedLevels`) throws on a detached `span.universe-parameter` whose parent is null (Chromium, universe fixture; no assertion fails). It belongs to the Outcrop repository.
-  - Bare ♭ and ♯ in prose (outside code spans) render small through a fallback font.
+- **Resolved on 2026-10-11** (Outcrop 7f72947): the detached-scope error in `deep-notation` and the small bare ♭ and ♯ in prose. See §20.
+
+## 20. Optimization, cleanup, terminology and Origin review (2026-10-11)
+
+**Performance.**
+- Commits 05f9ab8d to ca17df65, then 3f4819e6 and 19e66544. Reports in `reports/`: perf-baseline, redundancy, ledger-names, shared-satisfaction, formula-seals, cleanup.
+- Seven formula builders are sealed: DefAt, CodesAt, satGraphOn, towerAt, closedAt and tableAt. StepAt's seal was removed (handbook S-16).
+- L has one satisfaction instance, `AbsL`, in L.Constructible.
+- Measurements:
+  - cold typecheck about 123 to 132 s, depending on the day, against 194.6 s before;
+  - peak RSS 1.55 to 1.68 GiB;
+  - 26,922 code lines.
+- README records the latest figures only, by owner rule.
+- Handbook: rule S-16 and new evidence (5be2ec1a).
+
+**Cleanup.**
+- Duplicates unified: Holds, skip (was ρ) and ev-wk.
+- ZFLift and BasicLift lost their unused parameter.
+- Named axiom types are used in V.Model and most of L.Axioms. L separation and replacement keep their hand-written types, because the named spelling made CodeSet four times slower.
+- Unused hypotheses removed from SuccIntoPower, finite-excl-ω, CardAboveLᵀ, OneStep, step-count, SuccCardExists and no-fin.
+- §6 is done or answered in `reports/cleanup.md`.
+
+**Terminology.**
+- The owner answered every question in `reports/terminology-decisions.md`. It was applied in 2c20a21c and 9ae74ef5. Key rulings:
+  - the zh rendering of stage is unchanged;
+  - the term is the adjective irrefutable, with the proposition as a form;
+  - rank covers every well-founded measure, including FiniteStageOrders' table rank.
+- Outcrop's glossary matching is one model, `core/term_matching.py` (Outcrop 1a448b3), with `auto_phrases_<lang>`.
+- Fixed phrases are registered and several entries became automatic (2f29e49e, `reports/auto-phrases.md`).
+- §3 item 1 is done: all 119 fence-size findings were split and the audit reports 0 errors (f1316b4b, `reports/fence-splits.md`).
+
+**Origin and site texts, owner review in progress.**
+- The preface now:
+  - finds classical logic in double-negation sheaves;
+  - mentions resizing once and says that every milestone assumes it;
+  - accounts for the principles across the whole inquiry.
+- The milestones are Theorems 0 to 2: V⊨ZF, L⊨ZFC and L⊨GCH. L is introduced as an inner model of V♯, and there are no links on ZF, ZFC or GCH.
+- Former Theorem 0 (internal excluded middle one level up) is no longer a milestone. Citing chapters name `excluded-middle` instead.
+- The site description, the Ask AI project text, the README and the charter no longer count the resizing atoms.
+
+**Open.**
+- Stage 4, the merge into main, waits for the owner's final manual acceptance and for human review of the first ten Base chapters.
+- Remaining ja former/latter anaphora outside the ordinal and relation chapters: revisit them as chapters are edited.
+- Two Δ₀ titles lack certificates: SatisfactionDescription (easy) and DefinablePowerSetDescription (moderate, or retitle as bounded). See `reports/cleanup.md`.
+- `Answers`, `Below` and `Below′` mean different things in different chapters.
+- The catalog title of PinnedRecursion differs from its H1.
 
