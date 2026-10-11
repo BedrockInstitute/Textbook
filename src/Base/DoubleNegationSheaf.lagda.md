@@ -16,7 +16,7 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The foundation of this book does not assume excluded middle, so a proposition cannot in general be proved by refuting its negation. Some propositions nevertheless obey this classical rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. This chapter isolates these propositions and the types that behave like them. We define [irrefutable propositions]{.term-ref #irrefutable-proposition} and the [null propositions]{.term-ref #null-proposition} for them, show that they are closed under the logical operations, extend the notion to arbitrary types as sheaves, and construct an existential quantification whose values are again null. We then show that a case distinction on an undecided proposition can produce data in a sheaf, that the sheaves themselves form a sheaf, and that a unique element of a sheaf can be extracted. Three questions guide the chapter:
+The foundation of this book does not assume excluded middle, so a proposition cannot in general be proved by refuting its negation. Some propositions nevertheless obey this classical rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. This chapter isolates these propositions and the types that behave like them. We define [irrefutable propositions]{.term-ref #irrefutable-proposition} and the [null propositions]{.term-ref #null-proposition} for them, show that they are closed under the logical operations, extend the notion to arbitrary types as [sheaves]{.term-ref #sheaf}, and construct an existential quantification whose values are again null. We then show that a case distinction on an undecided proposition can produce data in a [sheaf]{.term-ref #sheaf}, that the [sheaves]{.term-ref #sheaf} themselves form a [sheaf]{.term-ref #sheaf}, and that a unique element of a [sheaf]{.term-ref #sheaf} can be extracted. Three questions guide the chapter:
 
 - Which propositions admit double-negation elimination without any axiom?
 - The disjunction and existential quantification of the Prelude are propositional truncations. Can they be replaced by operations that stay among those propositions?
@@ -95,7 +95,7 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 ```
 
 <!--en-->
-**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. Throughout the book, the superscript `♯`{.Agda} after a name marks a [sheafified]{.term-intro #sheafified} notion, one that belongs to the side of null propositions and sheaves.
+**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. Throughout the book, the superscript `♯`{.Agda} after a name marks a [sheafified]{.term-intro #sheafified} notion, one that belongs to the side of null propositions and [sheaves]{.term-ref #sheaf}.
 
 - `hProp♯`{.Agda} The type `hProp♯ ℓ₀ ℓ`{.Agda} pairs a proposition at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is null for `ℓ₀`{.Agda}.
 - `⟨_⟩♯`{.Agda} The type `⟨ A ⟩♯`{.Agda} is the underlying type of the proposition in `A`{.Agda}. Its argument is written as the unfolded pair type, from which Agda can read off both levels; from `hProp♯ ℓ₀ ℓ`{.Agda} alone it could not recover `ℓ`{.Agda} inside `ℓ-max ℓ₀ ℓ`{.Agda}.
@@ -357,7 +357,7 @@ module _ {ℓ₀ ℓ : Level} where
 </details>
 
 <!--en-->
-## Sheaves
+## [Sheaves]{.term-ref #sheaf}
 
 [Gluing]{.term-intro #gluing} and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by an irrefutable proposition is constant at exactly one element.
 
@@ -1029,15 +1029,15 @@ module _ (ℓ₀ ℓ : Level) where
 </details>
 
 <!--en-->
-## Definite description
+## [Definite description]{.term-ref #definite-description}
 
 A sheaf existential does not in general supply a witness. When the witness is unique and lies in a sheaf, however, it can be obtained as data. This is the [definite description]{.term-intro #definite-description} of the element satisfying a property. The module below fixes a sheaf `Y`{.Agda}, a property `φ`{.Agda} with null values, and its uniqueness.
 <!--zh-->
-## 限定摹状词
+## [限定摹状词]{.term-ref #definite-description}
 
 层化存在量化一般不提供见证。然而当见证唯一且位于[层]{.term-ref #sheaf}中时，它可以作为数据取得。这就是满足某一性质的元素的[限定摹状词]{.term-intro #definite-description}。下面的模块固定一个[层]{.term-ref #sheaf} `Y`{.Agda}、一个取值为零化命题的性质 `φ`{.Agda}，以及它的唯一性。
 <!--ja-->
-## 確定記述
+## [確定記述]{.term-ref #definite-description}
 
 層化存在量化は一般には証人を与えない。しかし証人が一意で層の中にあるときは、それをデータとして取り出せる。これが、性質を満たす元の[確定記述]{.term-intro #definite-description}である。次のモジュールは、層 `Y`{.Agda}、値が零化命題である性質 `φ`{.Agda}、およびその一意性を固定する。
 <!--/-->

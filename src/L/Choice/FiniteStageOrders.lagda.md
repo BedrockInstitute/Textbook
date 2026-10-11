@@ -1477,11 +1477,11 @@ If the scan found no satisfier among the entries, `nowhere`{.Agda} refutes this 
 ```
 
 <!--en-->
-Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along irrefutable propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is a legitimate goal for `rec♯`{.Agda}, which is the property used next: the proof below eliminates sheaf existentials into it. The proof is a counting argument and needs no excluded middle. From a table of decisions of the relation between entries, each entry gets a rank, the number of entries below it; ranks increase strictly along `≺`{.Agda}, and accessibility follows by induction on the rank.
+Well-foundedness is stated with the sheafified accessibility predicate. For the relation `≺`{.Agda}, the type `W.Acc♯ a`{.Agda} holds evidence that `a`{.Agda} is accessible: evidence for every predecessor gives evidence for `a`{.Agda} by `W.acc`{.Agda}, and the evidence may be glued along irrefutable propositions. This type is a proposition, by `W.isPropAcc♯`{.Agda}, and null, by `W.nullAcc♯`{.Agda}. Being null, it is a legitimate goal for `rec♯`{.Agda}, which is the property used next: the proof below eliminates sheaf existentials into it. The proof is a counting argument and needs no excluded middle. From a table of decisions of the relation between entries, each entry gets a height, the number of entries below it; heights increase strictly along `≺`{.Agda}, and accessibility follows by induction on the height.
 <!--zh-->
-良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿不可反驳命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，它可以作为 `rec♯`{.Agda} 的目标，这正是接下来要用的性质：下面的证明把层化存在量化消去到其中。证明是一个计数论证，不需要排中律。由条目之间关系的判定表，每个条目得到一个秩，即在它之下的条目个数；秩沿 `≺`{.Agda} 严格递增，于是可及性由对秩的归纳得出。
+良基性用层化的可及性谓词来陈述。对关系 `≺`{.Agda}，类型 `W.Acc♯ a`{.Agda} 持有 `a`{.Agda} 可及的证据：每个前驱的证据经 `W.acc`{.Agda} 给出 `a`{.Agda} 的证据，而且证据可以沿不可反驳命题粘合。这个类型是命题 (`W.isPropAcc♯`{.Agda})，并且是零化的 (`W.nullAcc♯`{.Agda})。因为是零化的，它可以作为 `rec♯`{.Agda} 的目标，这正是接下来要用的性质：下面的证明把层化存在量化消去到其中。证明是一个计数论证，不需要排中律。由条目之间关系的判定表，每个条目得到一个高度，即在它之下的条目个数；高度沿 `≺`{.Agda} 严格递增，于是可及性由对高度的归纳得出。
 <!--ja-->
-整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は反論不能な命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから `rec♯`{.Agda} のゴールにでき、これが次に使う性質である。以下の証明は層化存在量化をこの型へ除去する。証明は計数による議論であり、排中律を必要としない。項目間の関係の判定表から各項目に階数、すなわちその下にある項目の個数を与える。階数は `≺`{.Agda} に沿って真に増加し、到達可能性は階数についての帰納法から従う。
+整礎性は層化された到達可能性の述語で述べる。関係 `≺`{.Agda} について、型 `W.Acc♯ a`{.Agda} は `a`{.Agda} が到達可能であることの証拠をもつ。すべての前者の証拠から `W.acc`{.Agda} によって `a`{.Agda} の証拠が得られ、証拠は反論不能な命題に沿って貼り合わせられる。この型は命題 (`W.isPropAcc♯`{.Agda}) であり、零化命題 (`W.nullAcc♯`{.Agda}) である。零化命題であるから `rec♯`{.Agda} のゴールにでき、これが次に使う性質である。以下の証明は層化存在量化をこの型へ除去する。証明は計数による議論であり、排中律を必要としない。項目間の関係の判定表から各項目に高さ、すなわちその下にある項目の個数を与える。高さは `≺`{.Agda} に沿って真に増加し、到達可能性は高さについての帰納法から従う。
 <!--/-->
 
 ```agda
@@ -1517,11 +1517,11 @@ Well-foundedness is stated with the sheafified accessibility predicate. For the 
 ```
 
 <!--en-->
-**Definition** (`rank`{.Agda}) Given a table `T`{.Agda}, the rank of the entry `i`{.Agda} is the count of its column: the number of entries `k`{.Agda} with `f k ≺ f i`{.Agda}.
+**Definition** (`rank`{.Agda}) Given a table `T`{.Agda}, the height of the entry `i`{.Agda} is the count of its column: the number of entries `k`{.Agda} with `f k ≺ f i`{.Agda}.
 <!--zh-->
-**定义** (`rank`{.Agda}) 给定判定表 `T`{.Agda}，条目 `i`{.Agda} 的秩是它那一列的计数，即满足 `f k ≺ f i`{.Agda} 的条目 `k`{.Agda} 的个数。
+**定义** (`rank`{.Agda}) 给定判定表 `T`{.Agda}，条目 `i`{.Agda} 的高度是它那一列的计数，即满足 `f k ≺ f i`{.Agda} 的条目 `k`{.Agda} 的个数。
 <!--ja-->
-**定義** (`rank`{.Agda}) 判定表 `T`{.Agda} が与えられたとき、項目 `i`{.Agda} の階数はその列の計数、すなわち `f k ≺ f i`{.Agda} となる項目 `k`{.Agda} の個数である。
+**定義** (`rank`{.Agda}) 判定表 `T`{.Agda} が与えられたとき、項目 `i`{.Agda} の高さはその列の計数、すなわち `f k ≺ f i`{.Agda} となる項目 `k`{.Agda} の個数である。
 <!--/-->
 
 ```agda
@@ -1530,11 +1530,11 @@ Well-foundedness is stated with the sheafified accessibility predicate. For the 
 ```
 
 <!--en-->
-**Lemma** (`rank-<`{.Agda}) Ranks increase strictly along the relation: if `f j ≺ f i`{.Agda}, then `rank T j < rank T i`{.Agda}. Every entry below `f j`{.Agda} is below `f i`{.Agda} by transitivity, which `toBool-sound`{.Agda} and `toBool-true`{.Agda} translate between bits and proofs. The entry `j`{.Agda} itself is below `f i`{.Agda} but not below itself, by irreflexivity and `toBool-false`{.Agda}. So `count-<`{.Agda} applies at the position `j`{.Agda}.
+**Lemma** (`rank-<`{.Agda}) Heights increase strictly along the relation: if `f j ≺ f i`{.Agda}, then `rank T j < rank T i`{.Agda}. Every entry below `f j`{.Agda} is below `f i`{.Agda} by transitivity, which `toBool-sound`{.Agda} and `toBool-true`{.Agda} translate between bits and proofs. The entry `j`{.Agda} itself is below `f i`{.Agda} but not below itself, by irreflexivity and `toBool-false`{.Agda}. So `count-<`{.Agda} applies at the position `j`{.Agda}.
 <!--zh-->
-**引理** (`rank-<`{.Agda}) 秩沿关系严格递增：若 `f j ≺ f i`{.Agda}，则 `rank T j < rank T i`{.Agda}。由传递性，`f j`{.Agda} 之下的每个条目都在 `f i`{.Agda} 之下，`toBool-sound`{.Agda} 与 `toBool-true`{.Agda} 在比特与证明之间翻译。条目 `j`{.Agda} 本身在 `f i`{.Agda} 之下，但由非自反性与 `toBool-false`{.Agda}，它不在自身之下。于是 `count-<`{.Agda} 在位置 `j`{.Agda} 处适用。
+**引理** (`rank-<`{.Agda}) 高度沿关系严格递增：若 `f j ≺ f i`{.Agda}，则 `rank T j < rank T i`{.Agda}。由传递性，`f j`{.Agda} 之下的每个条目都在 `f i`{.Agda} 之下，`toBool-sound`{.Agda} 与 `toBool-true`{.Agda} 在比特与证明之间翻译。条目 `j`{.Agda} 本身在 `f i`{.Agda} 之下，但由非自反性与 `toBool-false`{.Agda}，它不在自身之下。于是 `count-<`{.Agda} 在位置 `j`{.Agda} 处适用。
 <!--ja-->
-**補題** (`rank-<`{.Agda}) 階数は関係に沿って真に増加する。`f j ≺ f i`{.Agda} なら `rank T j < rank T i`{.Agda} である。推移性により `f j`{.Agda} より下の項目はすべて `f i`{.Agda} より下にあり、`toBool-sound`{.Agda} と `toBool-true`{.Agda} がビットと証明の間を翻訳する。項目 `j`{.Agda} 自身は `f i`{.Agda} より下にあるが、非反射性と `toBool-false`{.Agda} により自分自身より下にはない。したがって位置 `j`{.Agda} で `count-<`{.Agda} が使える。
+**補題** (`rank-<`{.Agda}) 高さは関係に沿って真に増加する。`f j ≺ f i`{.Agda} なら `rank T j < rank T i`{.Agda} である。推移性により `f j`{.Agda} より下の項目はすべて `f i`{.Agda} より下にあり、`toBool-sound`{.Agda} と `toBool-true`{.Agda} がビットと証明の間を翻訳する。項目 `j`{.Agda} 自身は `f i`{.Agda} より下にあるが、非反射性と `toBool-false`{.Agda} により自分自身より下にはない。したがって位置 `j`{.Agda} で `count-<`{.Agda} が使える。
 <!--/-->
 
 ```agda
@@ -1545,11 +1545,11 @@ Well-foundedness is stated with the sheafified accessibility predicate. For the 
 ```
 
 <!--en-->
-**Lemma** (`accBy`{.Agda}) An entry whose rank is below a bound `m`{.Agda} is accessible. The proof is by induction on `m`{.Agda}. No rank is below `0`{.Agda}, by `¬-<-zero`{.Agda}.
+**Lemma** (`accBy`{.Agda}) An entry whose height is below a bound `m`{.Agda} is accessible. The proof is by induction on `m`{.Agda}. No height is below `0`{.Agda}, by `¬-<-zero`{.Agda}.
 <!--zh-->
-**引理** (`accBy`{.Agda}) 秩低于界 `m`{.Agda} 的条目是可及的。证明对 `m`{.Agda} 归纳。由 `¬-<-zero`{.Agda}，没有秩低于 `0`{.Agda}。
+**引理** (`accBy`{.Agda}) 高度低于界 `m`{.Agda} 的条目是可及的。证明对 `m`{.Agda} 归纳。由 `¬-<-zero`{.Agda}，没有高度低于 `0`{.Agda}。
 <!--ja-->
-**補題** (`accBy`{.Agda}) 階数が上界 `m`{.Agda} より小さい項目は到達可能である。証明は `m`{.Agda} についての帰納法による。`¬-<-zero`{.Agda} により、`0`{.Agda} より小さい階数はない。
+**補題** (`accBy`{.Agda}) 高さが上界 `m`{.Agda} より小さい項目は到達可能である。証明は `m`{.Agda} についての帰納法による。`¬-<-zero`{.Agda} により、`0`{.Agda} より小さい高さはない。
 <!--/-->
 
 ```agda
@@ -1574,11 +1574,11 @@ For the bound `suc m`{.Agda}, `W.acc`{.Agda} reduces the accessibility of `f i`{
 ```
 
 <!--en-->
-The covering gives an entry `f j`{.Agda} equal to `b`{.Agda}. Its rank is below that of `i`{.Agda} by `rank-<`{.Agda}, hence below `m`{.Agda} by `<≤-trans`{.Agda} and `pred-≤-pred`{.Agda}, and the induction hypothesis, transported along the equation, gives the accessibility of `b`{.Agda}.
+The covering gives an entry `f j`{.Agda} equal to `b`{.Agda}. Its height is below that of `i`{.Agda} by `rank-<`{.Agda}, hence below `m`{.Agda} by `<≤-trans`{.Agda} and `pred-≤-pred`{.Agda}, and the induction hypothesis, transported along the equation, gives the accessibility of `b`{.Agda}.
 <!--zh-->
-覆盖给出一个等于 `b`{.Agda} 的条目 `f j`{.Agda}。由 `rank-<`{.Agda}，它的秩低于 `i`{.Agda} 的秩，于是由 `<≤-trans`{.Agda} 与 `pred-≤-pred`{.Agda} 低于 `m`{.Agda}；归纳假设沿等式搬运后给出 `b`{.Agda} 的可及性。
+覆盖给出一个等于 `b`{.Agda} 的条目 `f j`{.Agda}。由 `rank-<`{.Agda}，它的高度低于 `i`{.Agda} 的高度，于是由 `<≤-trans`{.Agda} 与 `pred-≤-pred`{.Agda} 低于 `m`{.Agda}；归纳假设沿等式搬运后给出 `b`{.Agda} 的可及性。
 <!--ja-->
-被覆は `b`{.Agda} に等しい項目 `f j`{.Agda} を与える。その階数は `rank-<`{.Agda} により `i`{.Agda} の階数より小さく、したがって `<≤-trans`{.Agda} と `pred-≤-pred`{.Agda} により `m`{.Agda} より小さい。帰納法の仮定を等式に沿って運ぶと、`b`{.Agda} の到達可能性が得られる。
+被覆は `b`{.Agda} に等しい項目 `f j`{.Agda} を与える。その高さは `rank-<`{.Agda} により `i`{.Agda} の高さより小さく、したがって `<≤-trans`{.Agda} と `pred-≤-pred`{.Agda} により `m`{.Agda} より小さい。帰納法の仮定を等式に沿って運ぶと、`b`{.Agda} の到達可能性が得られる。
 <!--/-->
 
 ```agda
@@ -1615,11 +1615,11 @@ The covering gives an entry `f j`{.Agda} equal to `b`{.Agda}. Its rank is below 
 ```
 
 <!--en-->
-If `a`{.Agda} is the entry `f i`{.Agda}, then `accBy`{.Agda} with the bound `suc (rank T i)`{.Agda}, which exceeds the rank by `≤-refl`{.Agda}, gives the accessibility of `f i`{.Agda}, transported along the equation to `a`{.Agda}. No infinite descending sequence is constructed, and no least non-accessible element is needed: the ranks give a direct induction.
+If `a`{.Agda} is the entry `f i`{.Agda}, then `accBy`{.Agda} with the bound `suc (rank T i)`{.Agda}, which exceeds the height by `≤-refl`{.Agda}, gives the accessibility of `f i`{.Agda}, transported along the equation to `a`{.Agda}. No infinite descending sequence is constructed, and no least non-accessible element is needed: the heights give a direct induction.
 <!--zh-->
-若 `a`{.Agda} 就是条目 `f i`{.Agda}，则以 `suc (rank T i)`{.Agda} 为界的 `accBy`{.Agda} 给出 `f i`{.Agda} 的可及性 (由 `≤-refl`{.Agda}，这个界大于秩)，再沿等式搬运到 `a`{.Agda}。这里既没有构造任何无穷下降序列，也不需要最小的不可及元素：秩直接给出归纳。
+若 `a`{.Agda} 就是条目 `f i`{.Agda}，则以 `suc (rank T i)`{.Agda} 为界的 `accBy`{.Agda} 给出 `f i`{.Agda} 的可及性 (由 `≤-refl`{.Agda}，这个界大于高度)，再沿等式搬运到 `a`{.Agda}。这里既没有构造任何无穷下降序列，也不需要最小的不可及元素：高度直接给出归纳。
 <!--ja-->
-`a`{.Agda} が項目 `f i`{.Agda} であるとき、上界を `suc (rank T i)`{.Agda} とした `accBy`{.Agda} が `f i`{.Agda} の到達可能性を与え (`≤-refl`{.Agda} によりこの上界は階数より大きい)、それを等式に沿って `a`{.Agda} へ運ぶ。無限下降列は構成されず、到達不能な最小要素も必要ない。階数が直接の帰納法を与える。
+`a`{.Agda} が項目 `f i`{.Agda} であるとき、上界を `suc (rank T i)`{.Agda} とした `accBy`{.Agda} が `f i`{.Agda} の到達可能性を与え (`≤-refl`{.Agda} によりこの上界は高さより大きい)、それを等式に沿って `a`{.Agda} へ運ぶ。無限下降列は構成されず、到達不能な最小要素も必要ない。高さが直接の帰納法を与える。
 <!--/-->
 
 ```agda
@@ -2546,7 +2546,7 @@ Only the places where membership is read change. The field `inside`{.Agda} trans
 <!--en-->
 ## The limit stage
 
-A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such [stage index]{.term-ref #stage-index} is its first-appearance stage. We compare two members by their first-appearance stages first, and then by the order of that finite stage. Two members with different first-appearance stages are compared by those alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the first-appearance stage and one on accessibility inside a finite stage.
+A member of the limit stage `Lset ω`{.Agda} belongs to some finite stage, and the least such [stage index]{.term-ref #stage-index} is its [first-appearance stage]{.term-ref #first-appearance-stage}. We compare two members by their [first-appearance stages]{.term-ref #first-appearance-stage} first, and then by the order of that finite stage. Two members with different [first-appearance stages]{.term-ref #first-appearance-stage} are compared by those alone, so no compatibility between the orders of different finite stages is needed or asserted. Well-foundedness is proved by two nested inductions, one on the [first-appearance stage]{.term-ref #first-appearance-stage} and one on accessibility inside a finite stage.
 
 **Definition** (`Limit`{.Agda}) The members of the limit stage form a type: a set together with a proof that it belongs to `Lset ω`{.Agda}.
 <!--zh-->

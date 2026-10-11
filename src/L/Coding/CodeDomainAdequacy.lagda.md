@@ -3324,7 +3324,7 @@ With the terms `t`{.Agda} and `u`{.Agda} in hand, the equation is assembled in t
 <!--zh-->
 有了词项 `t`{.Agda} 与 `u`{.Agda}，等式分三层装配。假设 `qa`{.Agda} 对齐外层元数，两个词项码的等式对齐成对的载荷，构造子的等式 `code`{.Agda} 对齐原子标签。然后 `in-key`{.Agda} 给出 `G`{.Agda} 属于 `Cv`{.Agda}。
 <!--ja-->
-項 `t`{.Agda} と `u`{.Agda} が手に入ると、等式は三層で組み立てられる。仮定 `qa`{.Agda} が外側のアリティを揃え、二つの項の符号の等式が対のペイロードを揃え、構成子の等式 `code`{.Agda} が原子のタグを揃える。そして `in-key`{.Agda} が `G`{.Agda} の `Cv`{.Agda} への所属を与える。
+項 `t`{.Agda} と `u`{.Agda} が手に入ると、等式は三段で組み立てられる。仮定 `qa`{.Agda} が外側のアリティを揃え、二つの項の符号の等式が対のペイロードを揃え、構成子の等式 `code`{.Agda} が原子のタグを揃える。そして `in-key`{.Agda} が `G`{.Agda} の `Cv`{.Agda} への所属を与える。
 <!--/-->
 
 ```agda

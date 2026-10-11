@@ -73,7 +73,7 @@ Type theory must distinguish the sizes of types. A type that quantifies over all
 
 <div class="single-line-code" data-note="This reader-facing line is Agda-like pseudocode, not a formal Agda code block. It is closer to code than a traditional mathematical display, but it is not promised to compile on its own. In formal precision, it lies between a conventional mathematical display and complete Agda code."><code>Type ℓ : Type (ℓ-suc ℓ)</code></div>
 
-Whenever the book surveys a totality such as "all sets" or "all propositions", the attached level records how large that totality is taken to be.
+Whenever the book surveys a totality such as "all sets" or "all [propositions]{.term-ref #proposition}", the attached level records how large that totality is taken to be.
 
 <!--zh-->
 ## [宇宙等级]{.term-intro #universe-level}
@@ -147,7 +147,7 @@ The first says that packaging an element and immediately retrieving it returns t
 
 More precisely, if `A`{.Agda} lives in `Type ℓ₁`{.Agda}, then `Lift ℓ₂ A`{.Agda} lives in `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}. If either universe level is already above the other, `ℓ-max`{.Agda} keeps it; otherwise it gives a common universe level large enough for both. Hence `Lift`{.Agda} does not raise a type by a fixed number of levels. It places the type in a universe large enough for the levels at hand.
 
-A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">Propositions (types satisfying `isProp`{.Agda}) are the exception: the <a href="Base.Resizing.html">Resizing</a> chapter takes exactly this downward direction for them as an assumption.</aside>.
+A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">[Propositions]{.term-ref #proposition} (types satisfying `isProp`{.Agda}) are the exception: the <a href="Base.Resizing.html">Resizing</a> chapter takes exactly this downward direction for them as an assumption.</aside>.
 <!--zh-->
 我们使用的 Agda 类型宇宙不是累积的。`Type ℓ`{.Agda} 的元素并不自动成为 `Type (ℓ-suc ℓ)`{.Agda} 的元素；在等级之间搬移类型需要显式运算 `Lift`{.Agda}。
 

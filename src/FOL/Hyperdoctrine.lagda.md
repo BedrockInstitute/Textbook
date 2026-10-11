@@ -20,7 +20,7 @@ open import FOL.Syntax
 ```
 
 <!--en-->
-The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth: the propositions of the host, and the propositions of the logic built on sheaves. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the substitution lemma, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
+The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth: the propositions of the host, and the propositions of the logic built on [sheaves]{.term-ref #sheaf}. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the [substitution lemma]{.term-ref #substitution}, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
 
 - What structure on truth values is needed to interpret connectives and quantifiers?
 - How does substituting terms into a formula affect its interpretation?
@@ -28,7 +28,7 @@ The preceding chapter fixed which formulas can be written; it did not say what m
 
 The Prelude's names for the logical operations are hidden in this chapter, because the two interfaces below declare operations with the same names; outside them those operations are used with a module name in front.
 <!--zh-->
-上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
+上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明[代入引理]{.term-ref #substitution}，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
 
 - 解释联结词与量化需要真值上的什么结构？
 - 把项代入公式会怎样影响它的解释？
@@ -36,7 +36,7 @@ The Prelude's names for the logical operations are hidden in this chapter, becau
 
 本章隐藏了基础词汇中逻辑运算的名字，因为下面两个接口声明了同名的运算；在接口之外使用这些运算时，前面要加上模块名。
 <!--ja-->
-前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して代入補題を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
+前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して[代入補題]{.term-ref #substitution}を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
 
 - 結合子と量化を解釈するには、真理値にどんな構造が必要か。
 - 論理式に項を代入すると、その解釈はどう変わるか。
@@ -272,7 +272,7 @@ Under a quantifier it continues with the lifted substitution `⇑ σ`{.Agda}; a 
 <!--en-->
 ## [Truth-value objects]{.term-intro #truth-value-object}
 
-The simplest notion of truth gives each formula, in each environment, a truth value. A truth-value object collects what such a set of truth values must provide: each truth value has an underlying proposition, the connectives have their introduction and elimination rules, and there are quantifiers over the carrier `S`{.Agda} of a structure. Disjunction and existence are eliminated only into truth values, which is exactly what both the host propositions and those of the sheaf logic allow.
+The simplest notion of truth gives each formula, in each environment, a truth value. A truth-value object collects what such a set of truth values must provide: each truth value has an underlying proposition, the connectives have their introduction and elimination rules, and there are quantifiers over the carrier `S`{.Agda} of a structure. Disjunction and existence are eliminated only into truth values, which is exactly what both the host propositions and those of the [sheaf logic]{.term-ref #sheaf} allow.
 
 **Definition** (`TruthValues`{.Agda}) A truth-value object over a carrier `S`{.Agda} is a set `Ω`{.Agda} with the following data.
 <!--zh-->
@@ -412,11 +412,11 @@ The quantifiers take a family of truth values over the carrier. The existential 
 ```
 
 <!--en-->
-The host propositions form a truth-value object over any carrier, and so do the propositions of the sheaf logic; when propositions are resized, the latter form a classical one.
+The host propositions form a truth-value object over any carrier, and so do the propositions of the [sheaf logic]{.term-ref #sheaf}; when propositions are resized, the latter form a classical one.
 
 ## Hyperdoctrines
 
-A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a [presheaf]{.term-intro #presheaf} of Heyting algebras over contexts whose quantifiers are adjoint to reindexing; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
+A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a [presheaf]{.term-intro #presheaf} of Heyting algebras over contexts whose quantifiers are adjoint to [reindexing]{.term-ref #reindexing}; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
@@ -424,7 +424,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 ## 语境谓词预层
 
-真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的[预层]{.term-intro #presheaf}，量化是重新索引的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
+真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的[预层]{.term-intro #presheaf}，量化是[重新索引]{.term-ref #reindexing}的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
 
 **定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
@@ -432,7 +432,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 ## ハイパードクトリン
 
-真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の[前層]{.term-intro #presheaf}であり、その量化は再添字付けの随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
+真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の[前層]{.term-intro #presheaf}であり、その量化は[再添字付け]{.term-ref #reindexing}の随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
 
 **定義** (`Hyperdoctrine`{.Agda}) 定数 `K`{.Agda} に対する一階ハイパードクトリンは、次のデータからなる。
 <!--/-->
@@ -442,11 +442,11 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
 ```
 
 <!--en-->
-Entailment binds more loosely than the connectives, and reindexing more tightly.
+Entailment binds more loosely than the connectives, and [reindexing]{.term-ref #reindexing} more tightly.
 <!--zh-->
-蕴含关系 `_≤_`{.Agda} 的结合比联结词松，重新索引的结合比联结词紧。
+蕴含关系 `_≤_`{.Agda} 的结合比联结词松，[重新索引]{.term-ref #reindexing}的结合比联结词紧。
 <!--ja-->
-含意関係 `_≤_`{.Agda} は結合子より弱く結合し、再添字付けは結合子より強く結合する。
+含意関係 `_≤_`{.Agda} は結合子より弱く結合し、[再添字付け]{.term-ref #reindexing}は結合子より強く結合する。
 <!--/-->
 
 ```agda

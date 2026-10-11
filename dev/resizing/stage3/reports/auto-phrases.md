@@ -469,3 +469,79 @@ Scripts and raw outputs (not in Git) are in the session scratchpad,
 `autophrase-scan/`: `corpus.py` (extraction), `evaluate.py` (simulation),
 `tm_snapshot.py` (copy of the matcher), `final.json` / `final.out` (tier A and
 B), `bare/*.txt` (bare-form simulations).
+
+## 10. Applied (2026-10-11, after the owner's approval)
+
+Applied on top of commit 9ae74ef5 (Outcrop 1a448b3), with the committed
+Outcrop matcher. Only `site/glossary.toml`, prose in 18 chapters and this
+section changed. In every changed chapter the concatenated Agda fence lines are
+identical to HEAD.
+
+### Glossary
+
+- Tier A phrases of section 9 for `sheaf`, `stage`, `stage-index`,
+  `hierarchy`, `proposition`, `class`, `variable-environment`, `substitution`,
+  `predecessor`, `closure`, `presentation`, `canonical-name` and
+  `object-sentence`, plus the tier B zh `stage` phrases and the guard
+  `最小层索引`.
+- Also registered: `投影后环境`, `投影后的环境`, `射影後の環境`
+  (`variable-environment`, taking over the `projection` link there);
+  "substitution lemma", `代入引理`, `代入補題` (`substitution`); `二重否定層`
+  (`sheaf`, so that the three languages link the whole phrase). `代换引理` does
+  not occur in the book and would not contain the form `代入`, so it was not
+  added.
+- `variable-environment`: `forms_en = ["environments"]`.
+- Automatic matching: `sheaf` en (`auto_languages = ["en", "ja"]`),
+  `proposition` en (`auto_languages = ["en"]`), `hierarchy` zh
+  (`["zh", "ja"]`), `first-appearance-stage` en (`["en", "zh"]`), `weakening`
+  zh and ja with `auto_exclude_ja = ["この弱化は不可逆"]`, and in all languages
+  `universe-of-sheaves`, `definite-description`, `reindexing`, `mere-existence`
+  (with `auto_exclude_zh = ["仅仅存在两个方向的函数"]`) and `rank` (with
+  `auto_exclude_ja = ["段階数"]`, the number of steps in
+  L.GCH.FiniteSequenceCoding:632). The notes of the changed entries record the
+  ruling.
+- Reverse fix: `arity` `auto_exclude_zh = ["元数据"]`.
+
+### Prose
+
+- Introduction order, with explicit `term-ref` markers: Base.DoubleNegationSheaf
+  (en sheaf, 7 uses before the definition, including the heading
+  `## Sheaves`; the `## Definite description` heading in all three
+  languages), Base.Prelude (en propositions, 2), FOL.Hyperdoctrine (en sheaves
+  and sheaf logic, 3; substitution lemma in all three languages, 1 each;
+  reindexing in all three languages, 2 each), FOL.ZFStructure:394 (extended
+  environment), L.Choice.FiniteStageOrders:2549 (en first-appearance stage, 4).
+- FOL.Manipulation.ConstantBounding: the generic "brought to a common stage"
+  became "brought to a common one", and `共通の段階へ` became `共通のものへ`
+  (zh keeps its explicit marker).
+- L.GCH.CardinalSquareLaw:726 zh: `提升到层级` became `提升到等级` (a universe
+  level).
+- V.Presentation:749 zh: `该[层]由 isSheaf⟪⟫ 提供` became
+  `它的层性质由 isSheaf⟪⟫ 提供`.
+- ja layer uses of `層` became `段`: the four listed in section 6 and 21 more
+  found after the change, in L.Choice.InternalWellOrder (the layers `Six` to
+  `One` of a nested statement and their continuations, 19 in all),
+  L.CantorBernstein:57 (`二つの段`), L.GCH.SatisfactionDescription:94 and
+  L.GCH.HierarchyDescription:86 (`段をなして`), L.GCH.AdequateStages:282
+  (`二つの段`), L.GCH.FiniteSequenceCoding:540 (`一段ずつ`) and
+  L.Coding.CodeDomainAdequacy:3327 (`三段で`). Every remaining automatic ja
+  `層` link was read and denotes a sheaf.
+- L.Choice.FiniteStageOrders: the count of entries below a table entry, formerly
+  "rank" (`秩` / `階数`), is now "height" (`高度` / `高さ`) in prose, 18 lines.
+  The Agda identifiers `rank` and `rank-<` keep their names.
+- Double-negation sheaves (item 6): the markers inside
+  `double-negation [sheaves]`, `双重否定[层]` and `二重否定[層]` were removed,
+  so the registered phrase links as a whole. This touched Origin
+  (src/Origin.lagda.md lines 30, 40, 50, 60: one marker each), FOL.ZFModel:75
+  and Base.InternalLEM:572.
+
+### New automatic links
+
+Counted with the committed `TermMatcher` over the extraction of section 1
+(current prose, old versus new glossary), not with a site build: en 16507 to
+18352 (+1845), zh 18780 to 19438 (+658), ja 18171 to 18719 (+548). The
+largest gains are en `proposition` 805, en `sheaf` 348, en
+`variable-environment` 157, en `first-appearance-stage` 113, en `stage` 110,
+zh `hierarchy` 104, `rank` 95 / 102 / 102, ja `stage` 94 and `canonical-name`
+77 / 92 / 90. Links taken over: zh `projection` 15 and ja 4 (the projected
+environment phrases), ja `sheaf` 3 (`層の宇宙`), zh `arity` 1 (`元数据`).

@@ -27,7 +27,7 @@ A formula is bounded by a predicate when every constant occurrence satisfies tha
 
 This chapter is that certificate. `BoundedFo P φ` records, occurrence by occurrence, that every constant appearing in `φ` satisfies `P`. It is defined by the same case analysis as the formula it inspects, so it splits automatically under pattern matching, and no proof ever has to reason about a list of the constants of a formula. Being pure syntax, the chapter mentions neither hierarchies nor stages, and introduces no extra cost.
 
-The companion is monotonicity. A certificate for a narrower predicate is one for a wider predicate, which is how certificates written against different stages are brought to a common stage before being used together.
+The companion is monotonicity. A certificate for a narrower predicate is one for a wider predicate, which is how certificates written against different stages are brought to a common one before being used together.
 <!--zh-->
 
 当公式中每次出现的常元都满足一个谓词时，称该公式受此谓词约束。这些结构化证书可随谓词的蕴含而放宽，并使部分定义的常元映射恰好能对其定义域内的公式作常元改名。
@@ -41,7 +41,7 @@ The companion is monotonicity. A certificate for a narrower predicate is one for
 
 本章はその証明書そのものである。`BoundedFo P φ` は、`φ` に現れるすべての定数の出現ごとに `P` を満たすことを記録する。証明書は検査対象の論理式と同じ場合分けで定義されるため、パターン照合の下で自動的に分解され、いかなる証明も「論理式の定数のリスト」について推論する必要はない。純粋な構文だけを扱うので、本章は[階層]{.term-ref #hierarchy}も段階も言及せず、追加のコストも生じない。
 
-これに伴うのが単調性である。より狭い述語に対する証明書は、より広い述語に対する証明書でもある。異なる段階に対して書かれた証明書を、共通の段階へ移してから併せて使うのが、まさにこの仕組みである。
+これに伴うのが単調性である。より狭い述語に対する証明書は、より広い述語に対する証明書でもある。異なる段階に対して書かれた証明書を、共通のものへ移してから併せて使うのが、まさにこの仕組みである。
 <!--/-->
 
 <!--en-->

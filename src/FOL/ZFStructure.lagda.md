@@ -391,7 +391,7 @@ Second, a weakened term ignores the value of the new variable.
 ```
 
 <!--en-->
-Third, the environment of a lifted substitution is the extended environment of the original one. Fourth, an environment is recovered from its first value and its weakened rest.
+Third, the environment of a lifted substitution is the [extended environment]{.term-ref #variable-environment} of the original one. Fourth, an environment is recovered from its first value and its weakened rest.
 <!--zh-->
 第三，提升后代入的环境，就是原代入环境的扩展。第四，环境可由它的第一个值与弱化后的其余部分复原。
 <!--ja-->

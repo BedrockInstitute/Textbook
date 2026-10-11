@@ -723,7 +723,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 <!--en-->
 **Lemma** (`maxRead`{.Agda}) The maximum atoms are satisfied exactly when `MaxIs`{.Agda} holds, but the two sides differ in one detail. Satisfaction of a negation lands in the empty type lifted to level `ℓ-suc ℓ`{.Agda}, whereas `MaxIs₀`{.Agda} uses the empty type itself. The reading goes from satisfaction to `MaxIs`{.Agda}.
 <!--zh-->
-**引理** (`maxRead`{.Agda}) 最大值的原子公式恰在 `MaxIs`{.Agda} 成立时被满足，但两边有一个细节不同：否定的满足关系落在提升到层级 `ℓ-suc ℓ`{.Agda} 的空类型中，而 `MaxIs₀`{.Agda} 用的是空类型本身。读法从满足关系走到 `MaxIs`{.Agda}。
+**引理** (`maxRead`{.Agda}) 最大值的原子公式恰在 `MaxIs`{.Agda} 成立时被满足，但两边有一个细节不同：否定的满足关系落在提升到等级 `ℓ-suc ℓ`{.Agda} 的空类型中，而 `MaxIs₀`{.Agda} 用的是空类型本身。读法从满足关系走到 `MaxIs`{.Agda}。
 <!--ja-->
 **補題** (`maxRead`{.Agda}) 最大値の原子論理式が充足されるのは、ちょうど `MaxIs`{.Agda} が成り立つときであるが、両辺は一点だけ異なる。否定の充足はレベル `ℓ-suc ℓ`{.Agda} へ持ち上げた空型に落ちるが、`MaxIs₀`{.Agda} は空型そのものを使う。読みは充足から `MaxIs`{.Agda} へ進む。
 <!--/-->

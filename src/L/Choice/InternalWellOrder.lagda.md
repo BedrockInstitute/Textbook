@@ -272,7 +272,7 @@ Satisfying an existential quantifier in the constructible universe is a sheaf ex
 <!--zh-->
 在可构造宇宙中，满足存在量词是层化存在量化，满足合取是积。因此逐个子句展开 `Stp`{.Agda} 得到一个嵌套的陈述，我们从内向外给它的各层命名。最内层 `Six`{.Agda} 说，最后一个见证 `c0`{.Agda} 等于常元 `AllCodes ∅ʟ`{.Agda}，并且最后的比较成立。
 <!--ja-->
-構成可能宇宙で存在量化子を満たすことは層化存在量化であり、連言を満たすことは積である。したがって `Stp`{.Agda} を節ごとに展開すると入れ子の主張が得られる。その層に内側から名前をつける。最も内側の層 `Six`{.Agda} は、最後の証人 `c0`{.Agda} が定数 `AllCodes ∅ʟ`{.Agda} に等しく、最後の比較が成り立つことを述べる。
+構成可能宇宙で存在量化子を満たすことは層化存在量化であり、連言を満たすことは積である。したがって `Stp`{.Agda} を節ごとに展開すると入れ子の主張が得られる。その段に内側から名前をつける。最も内側の段 `Six`{.Agda} は、最後の証人 `c0`{.Agda} が定数 `AllCodes ∅ʟ`{.Agda} に等しく、最後の比較が成り立つことを述べる。
 <!--/-->
 
 ```agda
@@ -287,7 +287,7 @@ The layer `Five`{.Agda} adds the equation that fixes `ro`{.Agda} to `codeOrder`{
 <!--zh-->
 `Five`{.Agda} 层添加固定 `ro`{.Agda} 为 `codeOrder`{.Agda} 的等式，以及对内一层的见证 `c0`{.Agda} 的层化存在量化。
 <!--ja-->
-層 `Five`{.Agda} は、`ro`{.Agda} を `codeOrder`{.Agda} に固定する等式と、内側の層の証人 `c0`{.Agda} に対する層化存在量化を加える。
+段 `Five`{.Agda} は、`ro`{.Agda} を `codeOrder`{.Agda} に固定する等式と、内側の段の証人 `c0`{.Agda} に対する層化存在量化を加える。
 <!--/-->
 
 ```agda
@@ -302,7 +302,7 @@ The layer `Four`{.Agda} adds the clause `CodesAt`{.Agda} for the set of codes `c
 <!--zh-->
 `Four`{.Agda} 层添加码集 `cs`{.Agda} 的子句 `CodesAt`{.Agda}，并对 `ro`{.Agda} 量化。
 <!--ja-->
-層 `Four`{.Agda} は、符号の集合 `cs`{.Agda} についての節 `CodesAt`{.Agda} を加え、`ro`{.Agda} について量化する。
+段 `Four`{.Agda} は、符号の集合 `cs`{.Agda} についての節 `CodesAt`{.Agda} を加え、`ro`{.Agda} について量化する。
 <!--/-->
 
 ```agda
@@ -317,7 +317,7 @@ The layer `Three`{.Agda} adds the table clause `appAt`{.Agda} for the entry `rl`
 <!--zh-->
 `Three`{.Agda} 层添加针对条目 `rl`{.Agda} 的表子句 `appAt`{.Agda}，并对 `cs`{.Agda} 量化。
 <!--ja-->
-層 `Three`{.Agda} は、表の項 `rl`{.Agda} についての節 `appAt`{.Agda} を加え、`cs`{.Agda} について量化する。
+段 `Three`{.Agda} は、表の項 `rl`{.Agda} についての節 `appAt`{.Agda} を加え、`cs`{.Agda} について量化する。
 <!--/-->
 
 ```agda
@@ -332,7 +332,7 @@ The layer `Two`{.Agda} concerns the definable power set `pw`{.Agda}. It begins w
 <!--zh-->
 `Two`{.Agda} 层涉及可定义幂集 `pw`{.Agda}。它以 `pw`{.Agda} 的子句 `DefAt`{.Agda} 开头。
 <!--ja-->
-層 `Two`{.Agda} は定義可能冪集合 `pw`{.Agda} に関わる。それは `pw`{.Agda} についての節 `DefAt`{.Agda} から始まる。
+段 `Two`{.Agda} は定義可能冪集合 `pw`{.Agda} に関わる。それは `pw`{.Agda} についての節 `DefAt`{.Agda} から始まる。
 <!--/-->
 
 ```agda
@@ -360,7 +360,7 @@ The outermost layer `One`{.Agda} is the clause `LsetGraphAt`{.Agda} for the towe
 <!--zh-->
 最外层 `One`{.Agda} 是塔 `tw`{.Agda} 的子句 `LsetGraphAt`{.Agda}，连同对 `pw`{.Agda} 的层化存在量化。被满足的 `Stp`{.Agda} 就是对 `tw`{.Agda} 的、`One tw`{.Agda} 的层化存在量化。
 <!--ja-->
-最も外側の層 `One`{.Agda} は、塔 `tw`{.Agda} についての節 `LsetGraphAt`{.Agda} と、`pw`{.Agda} に対する層化存在量化からなる。満たされた `Stp`{.Agda} は、`tw`{.Agda} についての `One tw`{.Agda} の層化存在量化である。
+最も外側の段 `One`{.Agda} は、塔 `tw`{.Agda} についての節 `LsetGraphAt`{.Agda} と、`pw`{.Agda} に対する層化存在量化からなる。満たされた `Stp`{.Agda} は、`tw`{.Agda} についての `One tw`{.Agda} の層化存在量化である。
 <!--/-->
 
 ```agda
@@ -485,7 +485,7 @@ With the identifications packaged, we can read a complete tuple of witnesses. Th
 <!--zh-->
 把这些等同打包之后，就可以读出一整组见证。引理 `atAll`{.Agda} 取六个见证，连同它们按各层的顺序所满足的子句。前两条子句等同出塔与可定义幂集。
 <!--ja-->
-この同一視をまとめたので、証人の組全体を読み出せる。補題 `atAll`{.Agda} は六つの証人と、それらが各層の順に満たす節を引数にとる。最初の二つの節が、塔と定義可能冪集合を同定する。
+この同一視をまとめたので、証人の組全体を読み出せる。補題 `atAll`{.Agda} は六つの証人と、それらが各段の順に満たす節を引数にとる。最初の二つの節が、塔と定義可能冪集合を同定する。
 <!--/-->
 
 ```agda
@@ -821,7 +821,7 @@ Packing assembles the nested tuple of the six layers. The first components are t
 <!--zh-->
 打包把六层的嵌套元组装配起来。最先的分量是塔及其图子句。
 <!--ja-->
-パッキングは六つの層の入れ子の組を組み立てる。最初の成分は塔とそのグラフの節である。
+パッキングは六つの段の入れ子の組を組み立てる。最初の成分は塔とそのグラフの節である。
 <!--/-->
 
 ```agda
@@ -935,7 +935,7 @@ The type `T₁`{.Agda} is a witness `tw`{.Agda} with a proof of `One tw`{.Agda},
 <!--zh-->
 类型 `T₁`{.Agda} 是见证 `tw`{.Agda} 连同 `One tw`{.Agda} 的证明，之后每个类型都把前面各见证的元组再延长一层。
 <!--ja-->
-型 `T₁`{.Agda} は証人 `tw`{.Agda} と `One tw`{.Agda} の証明であり、以後の各型は、それまでの証人の組をもう一層延ばす。
+型 `T₁`{.Agda} は証人 `tw`{.Agda} と `One tw`{.Agda} の証明であり、以後の各型は、それまでの証人の組をもう一段延ばす。
 <!--/-->
 
 ```agda
@@ -951,7 +951,7 @@ The types `T₃`{.Agda} and `T₄`{.Agda} add the entry `rl`{.Agda} with its lay
 <!--zh-->
 类型 `T₃`{.Agda} 与 `T₄`{.Agda} 分别添加条目 `rl`{.Agda} 及其层，以及码集 `cs`{.Agda} 及其层。
 <!--ja-->
-型 `T₃`{.Agda} と `T₄`{.Agda} は、項 `rl`{.Agda} とその層、符号の集合 `cs`{.Agda} とその層を加える。
+型 `T₃`{.Agda} と `T₄`{.Agda} は、項 `rl`{.Agda} とその段、符号の集合 `cs`{.Agda} とその段を加える。
 <!--/-->
 
 ```agda
@@ -983,7 +983,7 @@ The innermost continuation `k₆`{.Agda} receives all six witnesses, each with t
 <!--zh-->
 最内层的续延 `k₆`{.Agda} 接收全部六个见证，每个都带着它那一层的子句，它的目标就是读出方向的目标。
 <!--ja-->
-最も内側の継続 `k₆`{.Agda} は六つの証人を、それぞれの層の節とともに受け取り、その目標は読み出しの方向の目標である。
+最も内側の継続 `k₆`{.Agda} は六つの証人を、それぞれの段の節とともに受け取り、その目標は読み出しの方向の目標である。
 <!--/-->
 
 ```agda
@@ -996,7 +996,7 @@ It hands the witnesses to `atAll`{.Agda}, and the projections select, in order, 
 <!--zh-->
 它把这些见证交给 `atAll`{.Agda}，各投影依次选出各层的子句。
 <!--ja-->
-それは証人を `atAll`{.Agda} に渡し、射影が各層の節を順に選び出す。
+それは証人を `atAll`{.Agda} に渡し、射影が各段の節を順に選び出す。
 <!--/-->
 
 ```agda
@@ -1011,7 +1011,7 @@ Each of the other continuations opens one more sheaf existential, with `rec♯`{
 <!--zh-->
 其余每个续延都用 `rec♯`{.Agda} 再打开一层层化存在量化，并把新的见证向内传递。续延 `k₅`{.Agda} 打开 `c0`{.Agda} 的层，`k₄`{.Agda} 打开 `ro`{.Agda} 的层。
 <!--ja-->
-他の各継続は `rec♯`{.Agda} でもう一つの層化存在量化を開き、新しい証人を内側へ渡す。継続 `k₅`{.Agda} は `c0`{.Agda} の層を、`k₄`{.Agda} は `ro`{.Agda} の層を開く。
+他の各継続は `rec♯`{.Agda} でもう一つの層化存在量化を開き、新しい証人を内側へ渡す。継続 `k₅`{.Agda} は `c0`{.Agda} の段を、`k₄`{.Agda} は `ro`{.Agda} の段を開く。
 <!--/-->
 
 ```agda
@@ -1027,7 +1027,7 @@ The continuations `k₃`{.Agda} and `k₂`{.Agda} open the layers for `cs`{.Agda
 <!--zh-->
 续延 `k₃`{.Agda} 与 `k₂`{.Agda} 打开 `cs`{.Agda} 与 `rl`{.Agda} 的层。
 <!--ja-->
-継続 `k₃`{.Agda} と `k₂`{.Agda} は `cs`{.Agda} と `rl`{.Agda} の層を開く。
+継続 `k₃`{.Agda} と `k₂`{.Agda} は `cs`{.Agda} と `rl`{.Agda} の段を開く。
 <!--/-->
 
 ```agda
@@ -1043,7 +1043,7 @@ The continuation `k₁`{.Agda} opens the layer for `pw`{.Agda}, which completes 
 <!--zh-->
 续延 `k₁`{.Agda} 打开 `pw`{.Agda} 的层，读出方向到此完成。
 <!--ja-->
-継続 `k₁`{.Agda} は `pw`{.Agda} の層を開き、読み出しの方向が完成する。
+継続 `k₁`{.Agda} は `pw`{.Agda} の段を開き、読み出しの方向が完成する。
 <!--/-->
 
 ```agda

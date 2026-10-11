@@ -569,7 +569,7 @@ At a glued element, the induction hypothesis `ih`{.Agda} handles each member. Se
 <!--en-->
 So the small truth values are the sheafified Booleans, and internal excluded middle is the statement that each of them is true or false inside the sheaf existential. In the language of topos theory, the null propositions are the propositions that are sheaves for the double-negation topology, and their logic is that of the subtopos of double-negation sheaves. That subtopos is Boolean, and in a Boolean topos the subobject classifier is the coproduct 1 + 1. Here the classifier is `Bool♯ ℓ`{.Agda}, the sheafification of the two-element type, which is `Ω♯ ℓ`{.Agda} by `Bool♯≃Ω♯`{.Agda}.
 <!--zh-->
-所以小真值就是层化的布尔值，而内部排中律说的是：它们中的每一个在层化存在量化之中非真即假。用拓扑斯理论的语言说，零化命题是对双重否定拓扑为[层]{.term-ref #sheaf}的命题，它们的逻辑就是双重否定[层]{.term-ref #sheaf}这个子拓扑斯的逻辑。这个子拓扑斯是布尔的，而在布尔拓扑斯中，子对象分类子是余积 1 + 1。这里的分类子就是 `Bool♯ ℓ`{.Agda}，即二元类型的层化；由 `Bool♯≃Ω♯`{.Agda}，它就是 `Ω♯ ℓ`{.Agda}。
+所以小真值就是层化的布尔值，而内部排中律说的是：它们中的每一个在层化存在量化之中非真即假。用拓扑斯理论的语言说，零化命题是对双重否定拓扑为[层]{.term-ref #sheaf}的命题，它们的逻辑就是双重否定层这个子拓扑斯的逻辑。这个子拓扑斯是布尔的，而在布尔拓扑斯中，子对象分类子是余积 1 + 1。这里的分类子就是 `Bool♯ ℓ`{.Agda}，即二元类型的层化；由 `Bool♯≃Ω♯`{.Agda}，它就是 `Ω♯ ℓ`{.Agda}。
 <!--ja-->
 したがって小さな真理値は層化したブール値であり、内部排中律は、そのそれぞれが層化存在量化の中で真か偽かのどちらかであるという主張である。トポス理論の言葉でいえば、零化命題とは二重否定位相に関して層である命題であり、その論理は二重否定層の部分トポスの論理である。この部分トポスはブール的であり、ブール・トポスでは部分対象分類子は余積 1 + 1 である。ここではその分類子が `Bool♯ ℓ`{.Agda}、すなわち二元型の層化であり、`Bool♯≃Ω♯`{.Agda} によってそれは `Ω♯ ℓ`{.Agda} である。
 <!--/-->

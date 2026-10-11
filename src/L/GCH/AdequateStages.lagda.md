@@ -279,7 +279,7 @@ The last condition is where the two levels of the construction meet. Its hypothe
 <!--zh-->
 最后一个条件是构造的两个层次相会之处。它的假设 `c ∈ᵗ γ`{.Agda} 是序数之间的成员关系，而它的结论把 `c`{.Agda} 的四个集合放进另一个集合 `Lset γ`{.Agda} 之中。
 <!--ja-->
-最後の条件は、構成の二つの層が出会う場所である。その仮定 `c ∈ᵗ γ`{.Agda} は順序数の間の帰属であり、結論は `c`{.Agda} の四つの集合を、別の集合 `Lset γ`{.Agda} に置く。
+最後の条件は、構成の二つの段が出会う場所である。その仮定 `c ∈ᵗ γ`{.Agda} は順序数の間の帰属であり、結論は `c`{.Agda} の四つの集合を、別の集合 `Lset γ`{.Agda} に置く。
 <!--/-->
 
 ```agda

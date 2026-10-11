@@ -746,7 +746,7 @@ isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc 
 <!--en-->
 **Theorem** (`extract⟪⟫`{.Agda}) Let `φ`{.Agda} be a condition on the indices of `v`{.Agda} whose values are null propositions, and which at most one index satisfies. If some index satisfies it in the sense of the sheaf existential, then an actual index does, together with its proof. This is `extract`{.Agda} at the sheaf `⟪ v ⟫`{.Agda}, which `isSheaf⟪⟫`{.Agda} provides. The extraction is declared `opaque`{.Agda}, so consumers never meet the eliminated sheaf existential.
 <!--zh-->
-**定理** (`extract⟪⟫`{.Agda}) 设 `φ`{.Agda} 是 `v`{.Agda} 的指标上取值于零化命题的条件，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足它，则有一个实际的指标满足它，并带着相应的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的 `extract`{.Agda}，该[层]{.term-ref #sheaf}由 `isSheaf⟪⟫`{.Agda} 提供。提取声明为 `opaque`{.Agda}，所以使用者永远不会遇到被消去的层化存在量化。
+**定理** (`extract⟪⟫`{.Agda}) 设 `φ`{.Agda} 是 `v`{.Agda} 的指标上取值于零化命题的条件，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足它，则有一个实际的指标满足它，并带着相应的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的 `extract`{.Agda}，它的层性质由 `isSheaf⟪⟫`{.Agda} 提供。提取声明为 `opaque`{.Agda}，所以使用者永远不会遇到被消去的层化存在量化。
 <!--ja-->
 **定理** (`extract⟪⟫`{.Agda}) `φ`{.Agda} を、値が零化命題であり、高々一つの添字しか満たさない `v`{.Agda} の添字上の条件とする。層化存在量化の意味である添字がそれを満たすなら、実際の添字がその証明とともにそれを満たす。これは層 `⟪ v ⟫`{.Agda} 上の `extract`{.Agda} であり、層であることは `isSheaf⟪⟫`{.Agda} が与える。取り出しは `opaque`{.Agda} と宣言されているので、使用者は除去された層化存在量化に出会わない。
 <!--/-->
