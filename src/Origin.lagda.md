@@ -75,7 +75,7 @@ open import V.Model public using ( V⊨ZF )
 <!--/-->
 
 ```agda
-open import L.Model public using ( L⊨ZFC )
+open import L.Model public using ( L⊨ZFC; isInnerModelL )
 ```
 
 <!--en-->
