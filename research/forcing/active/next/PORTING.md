@@ -210,6 +210,29 @@ file records the interface decisions that later waves must follow.
     (`Relation` needs `nr`). `LOmegaContinuum nr Ω♯r` has no `Main`: `L-gchω`, `L-GCHωsent` take only
     `IsCardinalL ωʟ`; it passes `isZFModel.hasPower (L⊨ZF nr Ω♯r)` to `Power`.
 
+36. Consumers above the D3 core (wave 2). The facade sufficed; no adapter module was needed.
+    - `implication-elim φ ψ γ p positive` (decision 32) frees `nr` where it was the only consumer, and
+      the minimal-assumption rule drops it: `ExtensionalityForcing.AtOrder B R z order` (no `nr`),
+      `PowerForcing.{subset-elim,subset-power-member,all-forcing,power-forcing}` (atom-free),
+      `CheckBounded.AtTerm.{universal-out,universal-reading}`, `ReplacementSchema…functional-reading`.
+      Their consumers above wave 2 drop the `nr` argument.
+    - A proof by induction on the formula (`FormulaCongruence.forces-congr-below`) unfolds
+      `Compiled.Forces` and follows the D3 clauses with three local lemmas (`implication-local`,
+      `negative-local` as its instance at `⊥̃`, `all-local`) instead of the old code-level lemmas;
+      `Local` is `Type (ℓ-suc (ℓ-suc ℓ))`. A reading proved through codes appends `code-reading`
+      (`CollectionWitnesses.force-formula-reading`, `FormulaConstantMapping.forcing-mapping`).
+    - `CheckFormulas.WithOperations` and `InfinityForcing.WithOperations` take `sheafS` last (after
+      `collect`, resp. `infinity`), and pass it to `CheckSuccessors`/`CheckFormulas` (decision 21).
+    - `K11.GenericBridge 𝒮 sheafS nr enumeration covers` (`covers` in `∥ … ∥♯[ ℓ ]`), as
+      `K11.CountablePoset` (decision 34).
+    - `RegularOpenCompletion`: `Nonzero` as in decision 16; the `Dec (lem …)` splits are `byCases♯ nr`.
+      `Forcing.CompletionCertificate` applies `Compatibility.CompletionCertificate 𝒮 extensional
+      reflect realize`; that record spells its lattice fields `⊓-lb₁ … ⊓-⊔-dist`, while
+      `Forcing.BooleanAlgebra` spells them `∧̃-lb₁ … ∧̃-∨̃-dist` (codemod rename), so record
+      literals that convert one into the other name the fields explicitly.
+    - Codemod pitfall: `readfix.py` also rewrites `-reading … = refl` on paths in `S`
+      (`CheckBounded.weaken-reading`); those stay `refl`.
+
 ## Wave status
 
 - Wave 0: `SheafQuotient`, `Surjective`, `Extraction`, `ClassicalSheaf`.
@@ -365,3 +388,20 @@ file records the interface decisions that later waves must follow.
   atom readings of the admissibility witness (`reads-∈`, `reads-≈`: a `MemForce`/`EqForce` with
   differently spelled arguments is unfolded, C-1).
 
+## Wave 2 log
+
+- Port-now set of `dev/forcing-categorical-architecture-2026-10.md` (31 modules: the 30 `Forcing.*`
+  modules and `K11.GenericBridge`), all checked in dependency order, `--safe`, no postulates, holes
+  or pragmas; the four Track B pilots and `FoundationForcing` (its leftover `rec₁ target-isProp`
+  sites became `recΩ target`, E-8) are included. Lines: 3,758 nonblank legacy, 3,818 ported.
+  Decision 36. Atoms: `nr` only where `lem` was and is still consumed (`existential-density`,
+  `disjunction-density`, `byCases♯`); new atom-free: `PowerForcing`, `ExtensionalityForcing`.
+- Gate (`measure.py`, two cold runs each, minimum, same-session legacy control, mostly one other
+  Agda process running; bound 1.1× or legacy + 0.3 s under 2 s): module sum 22.68 s legacy against
+  22.54 s ported (0.99), no module above its bound. Largest gains `SeparationSchema` 0.82 to 0.40 s,
+  `FoundationForcing` 1.35 to 0.83, `CheckBounded` 1.80 to 1.10 (Kripke `implication-elim`, no
+  regularity arguments). Highest ratios, within the +0.3 s allowance: `RegularOpenExamples` 0.16 to
+  0.22, `NamePowers` 0.26 to 0.36, `NameUnions` 0.06 to 0.08, `RegularOpenDensity` 0.93 to 1.17,
+  `CheckFormulas` 0.36 to 0.45; `CompletionCertificate` 2.77 to 2.99 (1.08). Gate files in the
+  session scratch `sheafify/wave2/` (`W2-gate.txt`, `mods.txt`, tools `ck.sh`, `w2fix.py`,
+  `impelim.py`, `gate.sh`).
