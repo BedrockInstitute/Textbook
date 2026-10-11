@@ -453,8 +453,5 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 
 **Open.**
 - Stage 4, the merge into main, waits for the owner's final manual acceptance and for human review of the first ten Base chapters.
-- Remaining ja former/latter anaphora outside the ordinal and relation chapters: revisit them as chapters are edited.
-- Two Δ₀ titles lack certificates: SatisfactionDescription (easy) and DefinablePowerSetDescription (moderate, or retitle as bounded). See `reports/cleanup.md`.
-- `Answers`, `Below` and `Below′` mean different things in different chapters.
-- The catalog title of PinnedRecursion differs from its H1.
 
+**Closed later on 2026-10-11.** Remaining ja former/latter anaphora rewritten (b1d6ea6d, beb104ec); Δ₀ certificates for SatisfactionDescription and DefinablePowerSetDescription (4533cd6b); exported Answers/Below given one meaning each (4533cd6b); PinnedRecursion title aligned; all 1,289 inline Agda scope findings fixed and the rule set to error mode (e31c7801, 312513b5, 7d44a208, c1dfd6a8); subscript names and clash removal in the satisfaction clause chapters (ebfe3db2, 6c77feed). Remaining name: the public `At.qS` (tower entry) in L.Coding.SatisfactionClauseSemantics, used by CodeDomainAdequacy and ConstructibleHull, keeps its q.
