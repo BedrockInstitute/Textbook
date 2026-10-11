@@ -8,7 +8,7 @@ module Geology.Uniqueness {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
 
 open import FOL.ZFStructure using ( sheafTruth )
 open import Base.DoubleNegationSheaf
-  using ( null∥∥♯; isSheaf; ⟨_⟩♯; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Geology.PairProperties 𝒮
@@ -25,11 +25,13 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
   private module Pairs = Geology.PairProperties.FromZFC 𝒮 model sheafS using ( small-in )
 
   small-subset : (δ A C : S) → ⟨ A ⊆ˢ C ⟩♯ → ⟨ Small δ C ⟩♯ → ⟨ Small δ A ⟩♯
-  small-subset δ A C sub = rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-    (λ { (γ , rest) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  small-subset δ A C sub = recΩ target
+    (λ { (γ , rest) → recΩ target
       (λ { (f , hγ , injection) → map♯ (λ { (g , restricted) → γ , ∣ g , hγ , restricted ∣♯ })
         (Functions.restrict A C γ f sub injection) })
       rest })
+    where
+    target = Small δ A
 
   bounded-agreement : (M N δ θ : S) → ⟨ Approximation N δ θ ⟩♯
     → ⟨ IntersectionClosed M ⟩♯ → ⟨ IntersectionClosed N ⟩♯ → ⟨ θ ⊆ˢ N ⟩♯
@@ -42,8 +44,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
     where
     tests : (α : S) → ⟨ α ∈ˢ θ ⟩♯ → ⟨ A ⊆ˢ α ⟩♯ → (C : S) → ⟨ C ∈ˢ N ⟩♯ → ⟨ SmallIn N δ C ⟩♯
       → ⟨ ∃̃[ D ∶ S ] (D ∈ˢ N) ∧̃ Intersection A C D ⟩♯
-    tests α hα subA C hC smallC = rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-      (λ { (C′ , hC′ , cut) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    tests α hα subA C hC smallC = recΩ target
+      (λ { (C′ , hC′ , cut) → recΩ target
         (λ { (D , hD , meet) → ∣ D ,
           forward D (bounded-meet C′ D meet) hD (small-meet C′ cut D meet) ,
           exact C′ cut D meet ∣♯ })
@@ -51,6 +53,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
         })
       (closedN C α hC (height α hα))
       where
+      target = ∃̃[ D ∶ S ] (D ∈ˢ N) ∧̃ Intersection A C D
       small = Pairs.small-in N δ C smallC
 
       sub-cut : (C′ : S) → ⟨ Intersection C α C′ ⟩♯ → ⟨ C′ ⊆ˢ C ⟩♯

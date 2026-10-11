@@ -8,7 +8,7 @@ module Geology.PairProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ 
 
 open import FOL.ZFStructure using ( sheafTruth )
 open import Base.DoubleNegationSheaf
-  using ( null∥∥♯; isSheaf; ⟨_⟩♯; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection )
@@ -87,10 +87,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
       where
       typed : (p : S) → ⟨ p ∈ˢ G ⟩♯
         → ⟨ ∃̃[ x ∶ S ] ∃̃[ y ∶ S ] (x ∈ˢ A) ∧̃ ((y ∈ˢ γ) ∧̃ KPair p x y) ⟩♯
-      typed p hp = rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-        (λ { (x , rest) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-          (λ { (y , pair , hx) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-            (λ { (x′ , rest′) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+      typed p hp = recΩ target
+        (λ { (x , rest) → recΩ target
+          (λ { (y , pair , hx) → recΩ target
+            (λ { (x′ , rest′) → recΩ target
               (λ { (y′ , hx′ , hy′ , pair′) →
                 ∣ x , ∣ y , hx , subst (λ w → ⟨ w ∈ˢ γ ⟩♯)
                   (sym (snd (Pairs.kPair-injective p x y x′ y′ pair pair′))) hy′ , pair ∣♯ ∣♯ })
@@ -99,6 +99,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
           rest })
         (snd inside)
         where
+        target = ∃̃[ x ∶ S ] ∃̃[ y ∶ S ] (x ∈ˢ A) ∧̃ ((y ∈ˢ γ) ∧̃ KPair p x y)
         inside = fst (restricted p) hp
 
       covered : (x : S) → ⟨ x ∈ˢ A ⟩♯ → ⟨ ∃̃[ s ∶ S ] Entry x s G ⟩♯
@@ -112,13 +113,15 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
 
   small-from-cover : (M δ θ A : S) → ⟨ Cover M δ θ ⟩♯ → ⟨ RestrictionClosed M ⟩♯
     → ⟨ A ∈ˢ M ⟩♯ → ⟨ Bounded θ A ⟩♯ → ⟨ Small δ A ⟩♯ → ⟨ SmallIn M δ A ⟩♯
-  small-from-cover M δ θ A cover closed hA bounded small = rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-    (λ { (C , hC , sub , smallC) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-      (λ { (γ , rest) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-        (λ { (g , hg , hγ , injection) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  small-from-cover M δ θ A cover closed hA bounded small = recΩ target
+    (λ { (C , hC , sub , smallC) → recΩ target
+      (λ { (γ , rest) → recΩ target
+        (λ { (g , hg , hγ , injection) → recΩ target
           (λ { (G , hG , restricted) → ∣ γ , ∣ G , hG , hγ ,
             Restricted.injection-restricted C γ g A G injection sub restricted ∣♯ ∣♯ })
           (closed g A hg hA) })
         rest })
       smallC })
     (cover A bounded small)
+    where
+    target = SmallIn M δ A
