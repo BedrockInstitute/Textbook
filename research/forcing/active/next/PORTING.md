@@ -284,6 +284,25 @@ file records the interface decisions that later waves must follow.
     `NotContinuumSentence` as `OnCardinal`'s; `CohenGenericConsequences` reuses them and spells its
     own sentences and readings with one explicit empty map `⊥₀-rec {A = ZFStructure.S
     Extension.structure}` and `sheafTruth (ZFStructure.S Extension.structure)`: 17.9 s to 0.81 s.
+41. Name a heavily used extension structure once as a definition (`K11.LGeneric`: `model :
+    ZFStructure …; model = Extension.structure`) and pass that name to every module application and
+    statement. A definition is not inlined in bodies; a copy (also a `renaming` of a copy) is (C-31).
+    Measured on one fact (`model-hartogs-law`): 901 ms with the renamed copy, 54 ms with the
+    definition; `LGeneric` 17.9 s to 2.3 s.
+42. Δ₀ absoluteness along a transitive embedding is generic: `Geology.GroundTransfer.Embedded 𝒯 ι ιᵀ
+    g g-con g-∈ g-≈ members` (`Pullback.Along` + `Morphism.preservation`, as `FOL.Absoluteness`)
+    gives `transfer`; `GroundTransfer` no longer goes through `forcing-truth`, `CheckAbsoluteness`,
+    `FormulaRegularity`. Spell `sheafTruth (ZFStructure.S 𝒯)` as in `Pullback`: a private alias `T =
+    ZFStructure.S 𝒯` made two `Semantic` hyperdoctrines meet (past 60 s; 0.76 s without it).
+    `GroundTransfer.AtGeneric.Truth` also exports `sheafQ` and `module WithChoice`; extension models
+    over it are `Truth.WithChoice.ordinaryZFC hasWellOrder` (no structure path, `SmallForcing.Vmodel`).
+43. A fact re-exported from another chain keeps the producer's named statement (C-31, decision 40):
+    `K11.LCohen` states `GenericFunction`, `CohenRealFamilyInjection`, `EmbeddedOmegaNatural`,
+    `CohenRealFamilyPower` as `CohenFamily`'s `GenericFunctionLaw`, `FamilyInjection`,
+    `EmbeddedOmegaNatural`, `FamilyPowerLaw` (same structure by decision 39, so the same
+    propositions); `K11.LCohenGroundBoundary` states its witnesses over the supplier's
+    `Extension`/`Ground`. Restating them over `model` through `OrdinarySemanticInvariants` walled
+    (past 40 s each; `Fibers.Family` over `Choice.ordinaryZFC` is compared field by field).
 
 ## Wave status
 
@@ -572,3 +591,40 @@ file records the interface decisions that later waves must follow.
   `lprof.sh`, `bisect.sh`, `pchk.sh`).
 - (Withdrawn: the request for `names; EnvVal` in `GroundEmbedding`'s `Extension`. `GroundTransfer`
   no longer needs them, see below.)
+- Phase 2 done: all 18 modules ported and checked in `next/` (`--safe`, no postulates, holes,
+  pragmas or `Dec`/`lem`): 2,823 nonblank lines legacy, 2,719 ported. Decisions 41 to 43.
+  - `K11.LGeneric` reaches the extension through `GroundEmbedding.FromZFC Ground.structure
+    Theory.ordinaryZFC Ground.sheafS nr` (decision 39; its own `ExtensionModel` application over
+    `LGroundOperations` made `LCohen`'s `refl` agreements wall past 120 s, since `ordinaryZFC` is
+    abstract); 23 unconsumed applications deleted (M-14). `K11.LGroundTheory` keeps only the
+    consumed applications (now with `CohenFamily`). `K11.LCohen` takes `Cohen` and the conclusion
+    from `CohenNotCH`, `Family` from `Theory.CohenFamily`, no `QuotientPresentation`, invariance
+    lemmas with `λ _ _ → refl`.
+  - `Geology.GroundTransfer` restated through `Pullback.Along` (decision 42); `GroundDefinability`
+    is a re-export of `Definability`'s named statement (`_⊨ⱽ_` from `VSem`, `Ground`,
+    `formula-reading` by `Ω♯⁺≡ (λ h → h) (λ h → h)`, `ground-definable-formula`); `CohenGround`
+    reads the generic set from `GenericName` directly; `SmallApproximation` reads membership with
+    `member-at`/`member-witness` (decision 38); `byCases♯`/`stable♯ nr` for the old `Dec` splits;
+    named `recΩ` targets (decision 23) in `GroundReflect`, `GroundClosure` (3.15 to 2.51 s),
+    `GroundCandidate`, `SmallApproximation`.
+- Gate (`measure.py`, two cold runs, minimum, same-session legacy control, no other Agda process of
+  this wave; bound 1.1× or legacy + 0.3 s under 2 s; seconds legacy → ported): `GroundTransfer` 1.57
+  → 0.78, `GroundReflect` 1.61 → 0.75, `GroundClosure` 2.42 → 2.43, `SmallForcing` 0.82 → 0.68,
+  `SmallApproximation` 4.13 → 4.26, `GroundCodes` 4.45 → 5.05 (1.14, OVER), `GroundCandidate` 3.16
+  → 3.21, `Definability` 1.85 → 4.45 (OVER, see below), `GroundDefinability` 11.51 → 0.10,
+  `CohenGround` 1.31 → 0.61, `K10.LOrdinaryZFC` 5.31 → 0.00, `K11.LGroundTheory` 1.39 → 0.55,
+  `LGroundOperations` 0.03 → 0.02, `LGeneric` 2.87 → 2.29, `LCohen` 25.49 → 8.56,
+  `LCohenGroundBoundary` 0.71 → 0.27, `Geology.LCohenGround` 0.55 → 0.23, `K15.LContinuum` 0.32 →
+  0.51 (allowance). Slice 69.49 → 34.72 s (0.50). Gate files `sheafify/wave3b/ALL-gate.txt`.
+  - `Definability` carries the moved reading of `GroundDefinability` (M-18): pair 13.37 → 4.55 s.
+    `formula-reading` costs 2.1 s, a floor of evaluating `groundFormula` at the concrete extension
+    (each atom projects the quotient structure); a generic reading at an abstract structure (0.35 s)
+    instantiated by module application cost 3.5 s, `ground-reading` at V 5.3 s total; not adopted.
+  - `GroundCodes` +0.6 s spread over `matrix-transfer` (979 against 729 ms) and readings at
+    `Reflection.Truth.structure`. Next cure to try (decision 41 for geology): one definition for the
+    extension structure in `GroundReflect.AtGeneric`, used by `V`, `VC` and every geology consumer.
+  - Atoms: `nr` only for all geology modules (`GroundDefinability`, `CohenGround`: `nr`);
+    `Geology.LCohenGround` and the K10/K11/K15 L modules take `nr` and `Ω♯r`.
+- Stopping point: all assigned modules ported; open items are the two bounds above (owner decision
+  or the decision-41 cure for geology) and the unconsumed `LCohen`/`LGeneric` exports (M-14, owner).
+
