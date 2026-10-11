@@ -1,0 +1,4 @@
+name: bedrock-forcing-next
+include: . ../../../../src
+depend: cubical
+flags: -WnoUnsupportedIndexedMatch

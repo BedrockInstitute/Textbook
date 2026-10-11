@@ -1134,6 +1134,11 @@ syntactic.
   0.05 s. A three-line lemma that met a membership statement from the ground-embedding chain with
   one from the truth-lemma chain of the same extension ran past 120 s; taking the truth lemma from
   the ground-embedding chain checked the module in 3 s.
+  Two applications of one doctrine module whose arguments agreed only after a record projection
+  reduced (`ZFStructure.S 𝒩` against a locally named carrier) made Agda compare the two doctrine
+  records field by field: past 200 s and 6.4 GB, while the arguments alone compared in 0.45 s.
+  Passing syntactically identical arguments (the producer's exact `sheafTruth (ZFStructure.S 𝒩)`)
+  checked in 0.76 s.
 
 ## Part 3. Sealing with `opaque`
 
@@ -1901,6 +1906,9 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   (archive: pod-2026-09-04/dev/LESSONS.md R-34, C-21, I-2, I-7, I-8; archive:
   agents-2026-09-05/tasks/LJ-1-234; LJ-1-237; LJ-1-238; archive:
   agents-2026-09-05/tasks/archive/L3-32-T59; R2C; R1A.)
+  A sheaf-proposition family that exposes only `ℓ-max ℓ₀ ℓr` in its type left both levels
+  unsolvable: a 116-line sheaf-quotient probe ran to a 300 s timeout at 4.4 GB instead of
+  failing; with the levels passed explicitly it checked in 0.15 s.
 
 ### I-5. Eta-expand a hypothesis whose type ignores its own implicits before passing it to a module
 

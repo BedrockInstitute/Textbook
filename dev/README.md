@@ -42,6 +42,11 @@ records the route after ground definability: uniform grounds, the mantle and the
 Ground Axiom with schema-level validity, avoiding Gödel operations and rud
 functions, and what is deferred.
 
+[forcing-sheafification-assessment-2026-10.md](forcing-sheafification-assessment-2026-10.md)
+assesses porting the forcing research onto the ¬¬-sheaf foundation and presenting forcing as
+the double-negation sheaf semantics of presheaves on the condition order, with measured
+baselines, targets and the owner decisions it needs.
+
 ## Research evidence
 
 `literature/` contains source digests, bibliography and investigations cited by
