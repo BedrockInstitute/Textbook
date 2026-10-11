@@ -2813,9 +2813,9 @@ zh = "覆盖命题降级"
 ja = "被覆命題リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Covered resizing gives every proposition at level `ℓ-suc ℓ`{.Agda} that holds in the sheaf existential at level `ℓ`{.Agda}, that is, every proposition covered by irrefutable propositions at level `ℓ`{.Agda}, an equivalent proposition at level `ℓ`{.Agda}. It is free for null propositions, so its content lies outside the sheaf; with null resizing it gives propositional resizing."
-recap_zh = "覆盖命题降级为等级 `ℓ-suc ℓ`{.Agda} 上在等级 `ℓ`{.Agda} 的层化存在量化中成立的每个命题，即被等级 `ℓ`{.Agda} 上的不可反驳命题覆盖的每个命题，提供等级 `ℓ`{.Agda} 上的等价命题。它对零化命题是免费的，所以内容都在层外；与零化命题降级合起来就是命题降级。"
-recap_ja = "被覆命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} の命題のうちレベル `ℓ`{.Agda} の層化存在量化の中で成り立つもの、すなわちレベル `ℓ`{.Agda} の反論不能な命題で被覆されるものすべてに、レベル `ℓ`{.Agda} の同値な命題を与える。零化命題については無償なので、その内容は層の外にある。零化命題リサイズと合わせると命題リサイズになる。"
+recap_en = "Covered resizing gives every proposition at level `ℓ-suc ℓ`{.Agda} that is covered by irrefutable propositions an equivalent proposition at level `ℓ`{.Agda}. Together with null resizing it is propositional resizing."
+recap_zh = "覆盖命题降级为等级 `ℓ-suc ℓ`{.Agda} 上每个被不可反驳命题覆盖的命题提供等级 `ℓ`{.Agda} 上的等价命题。它与零化命题降级合起来就是命题降级。"
+recap_ja = "被覆命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} の命題のうち反論不能な命題で被覆されるものすべてに、レベル `ℓ`{.Agda} の同値な命題を与える。零化命題リサイズと合わせると命題リサイズになる。"
 notes = "New 2026-10-10 (atoms restructure, owner-approved name CoveredResizing). Composed. 'Covered' follows the Grothendieck-topology reading of the sheaf existential: a proposition holds in ∥ ⟨ P ⟩ ∥♯[ ℓ ] when it is covered by irrefutable propositions (covering sieve / covering family; 'what counts is what gets covered', https://en.wikipedia.org/wiki/Grothendieck_topology , https://ncatlab.org/nlab/show/Grothendieck+topology , https://ncatlab.org/nlab/show/dense+topology ). zh 覆盖 is the standard rendering of cover (开覆盖, 覆盖筛); ja 被覆 likewise (開被覆, 被覆篩). The zh/ja forms name the propositions resized, like 零化命题降级 / 零化命題リサイズ and 稳定命题降级 / 安定命題リサイズ, so the longer form wins over 命题降级 / 命題リサイズ in automatic matching. No source names this exact principle; a probe outside the book (2026-10-10) checked CoveredResizing ↔ DecidedResizing and PropResizing ↔ NullResizing × CoveredResizing. Never write 'dense' for it (owner decision 2026-10-08)."
 
 [[term]]
