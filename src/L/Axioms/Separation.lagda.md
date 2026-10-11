@@ -401,17 +401,28 @@ A formula to be separated names its constants by elements of the constructible u
 ```
 
 <!--en-->
-**Proof** The two sides are connected by five equalities, composed in order. The first two use `⊨-map`{.Agda} to read the constants of the relabelled formula as the sets they present, first through `DefC.ι`{.Agda} and the first projection, then through the presentation map. The third replaces the relabelled formula by the formula whose constants are first projections, by `RL.liftFo-correct`{.Agda}. The fourth is `⊨-map`{.Agda} again, now for the original formula, whose constants and environment are read through the first projection. The last is the absoluteness `abs₀`{.Agda} of the bounded formula, which identifies this ambient satisfaction with the satisfaction inside the constructible universe.
+**Proof** The two sides are connected by five equalities, composed in order. The first two use `⊨-map`{.Agda} to read the constants of the relabelled formula as the sets they present, first through `DefC.ι`{.Agda} and the first projection, then through the presentation map.
 <!--zh-->
-**证明** 两边由五个等式依次复合相连。前两个用 `⊨-map`{.Agda} 把改名后公式的常元读作它们所呈现的集合，先是经 `DefC.ι`{.Agda} 与第一投影，再是经呈现映射。第三个由 `RL.liftFo-correct`{.Agda}，把改名后的公式换成常元为第一投影的公式。第四个仍是 `⊨-map`{.Agda}，这次针对原公式，它的常元与环境都经第一投影读取。最后一个是有界公式的绝对性 `abs₀`{.Agda}，它把这个外围满足与可构造宇宙内部的满足等同起来。
+**证明** 两边由五个等式依次复合相连。前两个用 `⊨-map`{.Agda} 把改名后公式的常元读作它们所呈现的集合，先是经 `DefC.ι`{.Agda} 与第一投影，再是经呈现映射。
 <!--ja-->
-**証明** 両辺は五つの等式を順に合成して結ばれる。最初の二つは `⊨-map`{.Agda} により、改名した論理式の定数を、それが提示する集合として読む。まず `DefC.ι`{.Agda} と第一射影を通し、次に提示の写像を通す。三つ目は `RL.liftFo-correct`{.Agda} により、改名した論理式を、定数が第一射影である論理式に取り替える。四つ目は再び `⊨-map`{.Agda} であり、今度は元の論理式について、その定数と環境を第一射影を通して読む。最後は有界な論理式の絶対性 `abs₀`{.Agda} で、この周囲の充足を構成可能宇宙の内部の充足と同一視する。
+**証明** 両辺は五つの等式を順に合成して結ばれる。最初の二つは `⊨-map`{.Agda} により、改名した論理式の定数を、それが提示する集合として読む。まず `DefC.ι`{.Agda} と第一射影を通し、次に提示の写像を通す。
 <!--/-->
 
 ```agda
   satBridge φ h dφ m xL =
       ⊨-map 𝒮ᵥ DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
     ∙ sym (⊨-map 𝒮ᵥ ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
+```
+
+<!--en-->
+The third replaces the relabelled formula by the formula whose constants are first projections, by `RL.liftFo-correct`{.Agda}. The fourth is `⊨-map`{.Agda} again, now for the original formula, whose constants and environment are read through the first projection. The last is the absoluteness `abs₀`{.Agda} of the bounded formula, which identifies this ambient satisfaction with the satisfaction inside the constructible universe.
+<!--zh-->
+第三个由 `RL.liftFo-correct`{.Agda}，把改名后的公式换成常元为第一投影的公式。第四个仍是 `⊨-map`{.Agda}，这次针对原公式，它的常元与环境都经第一投影读取。最后一个是有界公式的绝对性 `abs₀`{.Agda}，它把这个外围满足与可构造宇宙内部的满足等同起来。
+<!--ja-->
+三つ目は `RL.liftFo-correct`{.Agda} により、改名した論理式を、定数が第一射影である論理式に取り替える。四つ目は再び `⊨-map`{.Agda} であり、今度は元の論理式について、その定数と環境を第一射影を通して読む。最後は有界な論理式の絶対性 `abs₀`{.Agda} で、この周囲の充足を構成可能宇宙の内部の充足と同一視する。
+<!--/-->
+
+```agda
     ∙ cong (λ ψ → (⟪ Lset σ ⟫↪ m ∷ []) ⊨v ψ) (RL.liftFo-correct φ h)
     ∙ ⊨-map 𝒮ᵥ (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
     ∙ sym (abs₀ dφ ((⟪ Lset σ ⟫↪ m , xL) ∷ []))
@@ -838,6 +849,17 @@ private
   mkBounded : ∀ {ℓc ℓd} {C : V♯ → Type ℓc} {D : V♯ → Type ℓd}
             → (liftC : {σ β : V♯} → σ ∈ᵗ β → C σ → C β)
             → (liftD : {σ β : V♯} → σ ∈ᵗ β → D σ → D β)
+```
+
+<!--en-->
+Each result is an ordinal stage index with a certificate at that index. The merged result is a single ordinal index that carries both certificates, after both have been lifted to it.
+<!--zh-->
+每个结果都是一个序数层索引，连同该索引处的证书。合并后的结果是同一个序数索引，两个证书都提升到它之后由它携带。
+<!--ja-->
+それぞれの結果は、順序数である段階の添字と、その添字での証明書の組である。併合した結果は、両方の証明書をそこへ引き上げたうえで、それらを担う一つの順序数の添字である。
+<!--/-->
+
+```agda
             → (r₁ : Σ[ σ ∶ V♯ ] (IsOrd σ × C σ))
             → (r₂ : Σ[ σ ∶ V♯ ] (IsOrd σ × D σ))
             → Σ[ σ ∶ V♯ ] (IsOrd σ × (C σ × D σ))

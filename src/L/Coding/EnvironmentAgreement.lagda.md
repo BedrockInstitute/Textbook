@@ -144,21 +144,54 @@ The satisfaction `ov`{.Agda} is obtained from the hypothesis `hE`{.Agda} by `ext
 ```
 
 <!--en-->
-**Proof** Membership in the constructed set hands over only a sheaf existential: an environment `g`{.Agda} whose canonical graph is `z`{.Agda}, by `envSet-out`{.Agda}. The goal is a membership truth value, so `recΩ`{.Agda} opens the existential. The canonical environment of `g`{.Agda} satisfies the environment clause by `envOver`{.Agda}, in the environment whose three slots hold `B`{.Agda}, the numeral of `m`{.Agda}, and its graph. The transport lemma moves this satisfaction to the extended environment `z ∷ γ`{.Agda} along three equations, reading the graph as `z`{.Agda}, the numeral as the entry at `di`{.Agda}, and `B`{.Agda} as the entry at `bi`{.Agda}. The description then applies in its inward direction, by `extAt-in`{.Agda}, and concludes that `z`{.Agda} belongs to the set at `Ei`{.Agda}.
+**Proof** Membership in the constructed set hands over only a sheaf existential: an environment `g`{.Agda} whose canonical graph is `z`{.Agda}, by `envSet-out`{.Agda}. The goal is a membership truth value, so `recΩ`{.Agda} opens the existential.
 <!--zh-->
-**证明** 构造集合的成员关系只交出层化存在量化，即由 `envSet-out`{.Agda} 得到的、典范图为 `z`{.Agda} 的环境 `g`{.Agda}。目标是成员关系的真值，所以 `recΩ`{.Agda} 可以打开这个存在量化。`g`{.Agda} 的典范环境由 `envOver`{.Agda} 满足环境子句，其环境的三个槽位存着 `B`{.Agda}、`m`{.Agda} 的数码和它的图。传输引理沿三条等式把这个满足关系移到扩张后的环境 `z ∷ γ`{.Agda}，把图读作 `z`{.Agda}，把数码读作 `di`{.Agda} 处的项，把 `B`{.Agda} 读作 `bi`{.Agda} 处的项。然后描述以向内的方向 (`extAt-in`{.Agda}) 作用，得出 `z`{.Agda} 属于 `Ei`{.Agda} 处的集合。
+**证明** 构造集合的成员关系只交出层化存在量化，即由 `envSet-out`{.Agda} 得到的、典范图为 `z`{.Agda} 的环境 `g`{.Agda}。目标是成员关系的真值，所以 `recΩ`{.Agda} 可以打开这个存在量化。
 <!--ja-->
-**証明** 構成された集合への帰属は、`envSet-out`{.Agda} により、正準グラフが `z`{.Agda} である環境 `g`{.Agda} という層化存在量化しか渡さない。目標は帰属の真理値なので、`recΩ`{.Agda} が存在量化を開ける。`g`{.Agda} の正準環境は `envOver`{.Agda} により環境の節を充足し、その環境の三つのスロットは `B`{.Agda}、`m`{.Agda} の数項、そのグラフを保持する。輸送の補題は三つの等式に沿って、この充足を拡張された環境 `z ∷ γ`{.Agda} へ移し、グラフを `z`{.Agda} と、数項を `di`{.Agda} の項と、`B`{.Agda} を `bi`{.Agda} の項と読む。そこで記述が内向きに、`extAt-in`{.Agda} により適用され、`z`{.Agda} が `Ei`{.Agda} の集合に属することが得られる。
+**証明** 構成された集合への帰属は、`envSet-out`{.Agda} により、正準グラフが `z`{.Agda} である環境 `g`{.Agda} という層化存在量化しか渡さない。目標は帰属の真理値なので、`recΩ`{.Agda} が存在量化を開ける。
 <!--/-->
 
 ```agda
   outof z hz = recΩ (z .fst ∈ (lookup Ei γ) .fst)
     (λ { (g , eg) →
+```
+
+<!--en-->
+The description applies in its inward direction, by `extAt-in`{.Agda}, and concludes that `z`{.Agda} belongs to the set at `Ei`{.Agda}. It needs the environment clause in the extended environment `z ∷ γ`{.Agda}.
+<!--zh-->
+描述以向内的方向 (`extAt-in`{.Agda}) 作用，得出 `z`{.Agda} 属于 `Ei`{.Agda} 处的集合。它需要扩张后的环境 `z ∷ γ`{.Agda} 中的环境子句。
+<!--ja-->
+記述が内向きに、`extAt-in`{.Agda} により適用され、`z`{.Agda} が `Ei`{.Agda} の集合に属することが得られる。それには拡張された環境 `z ∷ γ`{.Agda} での環境の節が要る。
+<!--/-->
+
+```agda
       extAt-in Ei (envOverAt zero (suc di) (suc bi)) γ hE z
+```
+
+<!--en-->
+The canonical environment of `g`{.Agda} satisfies the environment clause by `envOver`{.Agda}, in the environment whose three slots hold `B`{.Agda}, the numeral of `m`{.Agda}, and its graph. The transport lemma moves this satisfaction to `z ∷ γ`{.Agda} along three equations, reading the graph as `z`{.Agda}, the numeral as the entry at `di`{.Agda}, and `B`{.Agda} as the entry at `bi`{.Agda}.
+<!--zh-->
+`g`{.Agda} 的典范环境由 `envOver`{.Agda} 满足环境子句，其环境的三个槽位存着 `B`{.Agda}、`m`{.Agda} 的数码和它的图。传输引理沿三条等式把这个满足关系移到 `z ∷ γ`{.Agda}，把图读作 `z`{.Agda}，把数码读作 `di`{.Agda} 处的项，把 `B`{.Agda} 读作 `bi`{.Agda} 处的项。
+<!--ja-->
+`g`{.Agda} の正準環境は `envOver`{.Agda} により環境の節を充足し、その環境の三つのスロットは `B`{.Agda}、`m`{.Agda} の数項、そのグラフを保持する。輸送の補題は三つの等式に沿って、この充足を `z ∷ γ`{.Agda} へ移し、グラフを `z`{.Agda} と、数項を `di`{.Agda} の項と、`B`{.Agda} を `bi`{.Agda} の項と読む。
+<!--/-->
+
+```agda
         (envOverAt-transport (B ∷ nn m ∷ envS B g ∷ []) (z ∷ γ)
           (suc (suc zero)) (suc zero) zero zero (suc di) (suc bi)
           (sym eg) (sym qd) (sym qb)
           (envOver B g)) })
+```
+
+<!--en-->
+The existential itself is `envSet-out`{.Agda} applied to the membership `hz`{.Agda}.
+<!--zh-->
+存在量化本身是 `envSet-out`{.Agda} 作用于成员关系 `hz`{.Agda}。
+<!--ja-->
+存在量化そのものは、帰属 `hz`{.Agda} に `envSet-out`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (envSet-out B m z hz)
 ```
 

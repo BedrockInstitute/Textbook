@@ -764,11 +764,11 @@ module _ (B : S) where
 ```
 
 <!--en-->
-**Proof** We apply `graphAt-in`{.Agda} to the canonical frame of `toB ψ`{.Agda} over the environment `γ`{.Agda}, built exactly as for the constant carrier: the numerals as tags, the tower over `B`{.Agda}, the slot and the satisfaction table of `toB ψ`{.Agda}, and then the certificates `frTags`{.Agda}, `frTow`{.Agda}, `slotClosed`{.Agda} and `frDom`{.Agda}. Two components differ. The carrier equation is the reverse of the hypothesis on the position `w`{.Agda}, and the query entry is the entry of `toB ψ`{.Agda} transported along the equations on the positions `c`{.Agda} and `v`{.Agda}. The last component is the table specification `SlotHolds.holds`{.Agda}.
+**Proof** We apply `graphAt-in`{.Agda} to the canonical frame of `toB ψ`{.Agda} over the environment `γ`{.Agda}, built exactly as for the constant carrier: the numerals as tags, the tower over `B`{.Agda}, and the slot and the satisfaction table of `toB ψ`{.Agda}.
 <!--zh-->
-**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表，然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}。有两个分量不同：载体等式是位置 `w`{.Agda} 上假设的反向，查询的条目则是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
+**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表。
 <!--ja-->
-**証明** 環境 `γ`{.Agda} の上の `toB ψ`{.Agda} の標準的なフレームに `graphAt-in`{.Agda} を適用する。フレームは定数の台の場合とまったく同じに作る。タグは数項、塔は `B`{.Agda} 上の塔、それに `toB ψ`{.Agda} のスロットと充足関係表、続いて証明書 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda}、`frDom`{.Agda} である。二つの成分が異なる。台の等式は位置 `w`{.Agda} についての仮定の逆であり、問い合わせの項目は、`toB ψ`{.Agda} の項目を位置 `c`{.Agda} と `v`{.Agda} の等式に沿って輸送したものである。最後の成分は表の仕様 `SlotHolds.holds`{.Agda} である。
+**証明** 環境 `γ`{.Agda} の上の `toB ψ`{.Agda} の標準的なフレームに `graphAt-in`{.Agda} を適用する。フレームは定数の台の場合とまったく同じに作る。タグは数項、塔は `B`{.Agda} 上の塔、それに `toB ψ`{.Agda} のスロットと充足関係表である。
 <!--/-->
 
 ```agda
@@ -777,13 +777,46 @@ module _ (B : S) where
     , (Tower.tower B
     , (slot B φ
     , (satTable B φ
+```
+
+<!--en-->
+The carrier is `B`{.Agda}, and its equation is the first of two components that differ from the constant case: it is the reverse of the hypothesis on the position `w`{.Agda}.
+<!--zh-->
+载体是 `B`{.Agda}，它的等式是与常元情形不同的两个分量中的第一个：它是位置 `w`{.Agda} 上假设的反向。
+<!--ja-->
+台は `B`{.Agda} であり、その等式は定数の場合と異なる二つの成分の一つ目である。それは位置 `w`{.Agda} についての仮定の逆である。
+<!--/-->
+
+```agda
     , (B
     , (sym qw
+```
+
+<!--en-->
+Then come the certificates `frTags`{.Agda}, `frTow`{.Agda}, `slotClosed`{.Agda} and `frDom`{.Agda}, as for the constant carrier.
+<!--zh-->
+然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}，与常元载体的情形相同。
+<!--ja-->
+続いて、定数の台の場合と同じく、証明書 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda}、`frDom`{.Agda} が来る。
+<!--/-->
+
+```agda
     , (frTags B φ γ
     , (frTow B φ γ
     , (slotClosed B φ (Tower.tower B ∷ numν f0 ∷ numν f1 ∷ numν f2 ∷ numν f3
          ∷ numν f4 ∷ numν f5 ∷ numν f6 ∷ numν f7 ∷ numν f8 ∷ numν f9 ∷ γ)
     , (frDom B φ γ
+```
+
+<!--en-->
+The second component that differs is the query entry, which is the entry of `toB ψ`{.Agda} transported along the equations on the positions `c`{.Agda} and `v`{.Agda}. The last component is the table specification `SlotHolds.holds`{.Agda}.
+<!--zh-->
+另一个不同的分量是查询的条目，它是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
+<!--ja-->
+もう一つの異なる成分は問い合わせの項目で、`toB ψ`{.Agda} の項目を位置 `c`{.Agda} と `v`{.Agda} の等式に沿って輸送したものである。最後の成分は表の仕様 `SlotHolds.holds`{.Agda} である。
+<!--/-->
+
+```agda
     , (entry
     , SlotHolds.holds B Ti Bi Ci Ei NN (fr B φ γ) refl
         (frTags B φ γ) (frTow B φ γ) ψ refl refl)))))))))) ∣♯
@@ -838,17 +871,28 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
 ```
 
 <!--en-->
-For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carries records `Sat B (toB ψ)`{.Agda} at the key of `ψ`{.Agda}, provided that this key lies in the key set and the entry of the key and the value lies in the table. Both follow from the query entry, with `domAt-out`{.Agda} for the key set, after converting between the two codings of the key by `keyBridge`{.Agda}.
+For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carries records `Sat B (toB ψ)`{.Agda} at the key of `ψ`{.Agda}, provided that this key lies in the key set and the entry of the key and the value lies in the table. Its carrier equation is `eb`{.Agda} followed by the hypothesis `qw`{.Agda}.
 <!--zh-->
-对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。这两点都来自查询的条目，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
+对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。它的载体等式是 `eb`{.Agda} 接上假设 `qw`{.Agda}。
 <!--ja-->
-証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。どちらも問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
+証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。その台の等式は、`eb`{.Agda} に仮定 `qw`{.Agda} を続けたものである。
 <!--/-->
 
 ```agda
     step : GraphWitAt w c v γ → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
     step (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12)))))))))))
       = SatSoundC.pinned Ti Bi Ci Ei NN (ev ν E C T b γ) B (eb ∙ qw) tg hE hc h12
+```
+
+<!--en-->
+Both provisos follow from the query entry, with `domAt-out`{.Agda} for the key set, after converting between the two codings of the key by `keyBridge`{.Agda}.
+<!--zh-->
+这两点都来自查询的条目，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
+<!--ja-->
+どちらの条件も問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
+<!--/-->
+
+```agda
           ψ (subst (λ u → u ∈ᵗ C .fst) (qc ∙ sym (keyBridge B ψ))
                (domAt-out Ti Ci (ev ν E C T b γ) hd (lookup c γ) (lookup v γ) ha))
           (lookup v γ)

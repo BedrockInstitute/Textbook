@@ -321,11 +321,11 @@ Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda},
 ```
 
 <!--en-->
-**Proof** The seven conjuncts are `same`{.Agda} at the tags 2, 3 and 4, `up`{.Agda} at 6 and 7, and `sndUp`{.Agda} at 8 and 9. In each case the demand `Concl f h C k ar p`{.Agda} unfolds, for its tag, to the hypothesis that the helper expects. For the binary connectives and the bounded quantifiers it is a function of two components `u`{.Agda} and `v`{.Agda} and an equation `p ≡ pr u v`{.Agda}, and we apply it to `a`{.Agda}, `b`{.Agda} and `refl`{.Agda}. For the quantifiers it already is the wanted membership. The lemma `closedAt-in`{.Agda} turns the seven conjuncts into a satisfaction of `closedAt zero`{.Agda}.
+**Proof** The lemma `closedAt-in`{.Agda} turns seven conjuncts into a satisfaction of `closedAt zero`{.Agda}. In each case the demand `Concl f h C k ar p`{.Agda} unfolds, for its tag, to the hypothesis that the helper expects. The first three conjuncts are `same`{.Agda} at the binary connectives, tags 2, 3 and 4. There the demand is a function of two components `u`{.Agda} and `v`{.Agda} and an equation `p ≡ pr u v`{.Agda}, and we apply it to `a`{.Agda}, `b`{.Agda} and `refl`{.Agda}.
 <!--zh-->
-**证明** 七个合取项依次是：标签 2、3、4 处的 `same`{.Agda}，标签 6、7 处的 `up`{.Agda}，标签 8、9 处的 `sndUp`{.Agda}。每一处，要求 `Concl f h C k ar p`{.Agda} 在相应标签下展开后，就是辅助引理所需的假设。对二元联结词和有界量词，它是关于两个分量 `u`{.Agda}、`v`{.Agda} 和一个等式 `p ≡ pr u v`{.Agda} 的函数，我们把它作用于 `a`{.Agda}、`b`{.Agda} 和 `refl`{.Agda}。对量词，它本身就是所要的成员关系。引理 `closedAt-in`{.Agda} 把七个合取项变成 `closedAt zero`{.Agda} 的满足。
+**证明** 引理 `closedAt-in`{.Agda} 把七个合取项变成 `closedAt zero`{.Agda} 的满足。每一处，要求 `Concl f h C k ar p`{.Agda} 在相应标签下展开后，就是辅助引理所需的假设。前三个合取项是二元联结词 (标签 2、3、4) 处的 `same`{.Agda}。在那里，要求是关于两个分量 `u`{.Agda}、`v`{.Agda} 和一个等式 `p ≡ pr u v`{.Agda} 的函数，我们把它作用于 `a`{.Agda}、`b`{.Agda} 和 `refl`{.Agda}。
 <!--ja-->
-**証明** 七つの連言肢は、タグ 2、3、4 での `same`{.Agda}、タグ 6、7 での `up`{.Agda}、タグ 8、9 での `sndUp`{.Agda} である。どの場合も、要求 `Concl f h C k ar p`{.Agda} はそのタグで展開すると、補助補題が必要とする仮定になる。二項結合子と有界量化子では、それは二つの成分 `u`{.Agda}、`v`{.Agda} と等式 `p ≡ pr u v`{.Agda} についての関数であり、`a`{.Agda}、`b`{.Agda}、`refl`{.Agda} に適用する。量化子では、それ自体が欲しい所属である。補題 `closedAt-in`{.Agda} が七つの連言肢を `closedAt zero`{.Agda} の充足に変える。
+**証明** 補題 `closedAt-in`{.Agda} が七つの連言肢を `closedAt zero`{.Agda} の充足に変える。どの場合も、要求 `Concl f h C k ar p`{.Agda} はそのタグで展開すると、補助補題が必要とする仮定になる。最初の三つの連言肢は、二項結合子のタグ 2、3、4 での `same`{.Agda} である。そこでは要求は二つの成分 `u`{.Agda}、`v`{.Agda} と等式 `p ≡ pr u v`{.Agda} についての関数であり、`a`{.Agda}、`b`{.Agda}、`refl`{.Agda} に適用する。
 <!--/-->
 
 ```agda
@@ -333,8 +333,30 @@ Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda},
       ( same γ 2 (λ _ a b r → r a b refl)
       , ( same γ 3 (λ _ a b r → r a b refl)
       , ( same γ 4 (λ _ a b r → r a b refl)
+```
+
+<!--en-->
+Next come `up`{.Agda} at the unbounded quantifiers, tags 6 and 7, where the demand already is the wanted membership.
+<!--zh-->
+接着是无界量词 (标签 6、7) 处的 `up`{.Agda}，在那里要求本身就是所要的成员关系。
+<!--ja-->
+続いて、非有界量化子のタグ 6、7 での `up`{.Agda} が来る。そこでは要求そのものが欲しい所属である。
+<!--/-->
+
+```agda
       , ( up γ 6 (λ _ _ r → r)
       , ( up γ 7 (λ _ _ r → r)
+```
+
+<!--en-->
+Last come `sndUp`{.Agda} at the bounded quantifiers, tags 8 and 9, whose demand has the same shape as for the binary connectives.
+<!--zh-->
+最后是有界量词 (标签 8、9) 处的 `sndUp`{.Agda}，其要求的形状与二元联结词的相同。
+<!--ja-->
+最後に、有界量化子のタグ 8、9 での `sndUp`{.Agda} が来る。その要求は二項結合子の場合と同じ形である。
+<!--/-->
+
+```agda
       , ( sndUp γ 8 (λ _ a b r → r a b refl)
       , sndUp γ 9 (λ _ a b r → r a b refl) ))))))
 ```

@@ -250,11 +250,11 @@ The singleton `⁅ a ⁆s`{.Agda} belongs to `pr a b`{.Agda}, hence by `p`{.Agda
 ```
 
 <!--en-->
-The second components are harder, because a pair `⁅ a , a ⁆`{.Agda} collapses to a singleton. We first treat the degenerate case: if `a ≡ b`{.Agda}, then `d ≡ b`{.Agda}. The unordered pair `⁅ c , d ⁆`{.Agda} belongs to `pr c d`{.Agda}, hence to `pr a b`{.Agda}, so it equals `⁅ a ⁆s`{.Agda} or `⁅ a , b ⁆`{.Agda}. If it equals `⁅ a ⁆s`{.Agda}, then `d ≡ a`{.Agda} by `singl≡pair`{.Agda}, and `a ≡ b`{.Agda} finishes. If it equals `⁅ a , b ⁆`{.Agda}, then `d`{.Agda} belongs to `⁅ a , b ⁆`{.Agda}, so `d ≡ a`{.Agda} or `d ≡ b`{.Agda}, and the first alternative again uses `a ≡ b`{.Agda}.
+The second components are harder, because a pair `⁅ a , a ⁆`{.Agda} collapses to a singleton. We first treat the degenerate case: if `a ≡ b`{.Agda}, then `d ≡ b`{.Agda}. The unordered pair `⁅ c , d ⁆`{.Agda} belongs to `pr c d`{.Agda}, hence to `pr a b`{.Agda}, so it equals `⁅ a ⁆s`{.Agda} or `⁅ a , b ⁆`{.Agda}; the goal is a null path, so `rec♯`{.Agda} may split on this. If it equals `⁅ a ⁆s`{.Agda}, then `d ≡ a`{.Agda} by `singl≡pair`{.Agda}, and `a ≡ b`{.Agda} finishes.
 <!--zh-->
-第二分量更难，因为对 `⁅ a , a ⁆`{.Agda} 会坍缩成单元素集。我们先处理退化情形：若 `a ≡ b`{.Agda}，则 `d ≡ b`{.Agda}。无序对 `⁅ c , d ⁆`{.Agda} 属于 `pr c d`{.Agda}，因而属于 `pr a b`{.Agda}，所以它等于 `⁅ a ⁆s`{.Agda} 或 `⁅ a , b ⁆`{.Agda}。若它等于 `⁅ a ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `d ≡ a`{.Agda}，再由 `a ≡ b`{.Agda} 即得结论。若它等于 `⁅ a , b ⁆`{.Agda}，则 `d`{.Agda} 属于 `⁅ a , b ⁆`{.Agda}，于是 `d ≡ a`{.Agda} 或 `d ≡ b`{.Agda}，前一个选项同样用到 `a ≡ b`{.Agda}。
+第二分量更难，因为对 `⁅ a , a ⁆`{.Agda} 会坍缩成单元素集。我们先处理退化情形：若 `a ≡ b`{.Agda}，则 `d ≡ b`{.Agda}。无序对 `⁅ c , d ⁆`{.Agda} 属于 `pr c d`{.Agda}，因而属于 `pr a b`{.Agda}，所以它等于 `⁅ a ⁆s`{.Agda} 或 `⁅ a , b ⁆`{.Agda}；目标是零化的路径，所以 `rec♯`{.Agda} 可以据此分情形。若它等于 `⁅ a ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `d ≡ a`{.Agda}，再由 `a ≡ b`{.Agda} 即得结论。
 <!--ja-->
-第二成分はより難しい。対 `⁅ a , a ⁆`{.Agda} は一元集合に潰れるからである。まず退化した場合を扱う。`a ≡ b`{.Agda} ならば `d ≡ b`{.Agda} である。非順序対 `⁅ c , d ⁆`{.Agda} は `pr c d`{.Agda} に属し、したがって `pr a b`{.Agda} に属するので、`⁅ a ⁆s`{.Agda} または `⁅ a , b ⁆`{.Agda} に等しい。`⁅ a ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `d ≡ a`{.Agda} となり、`a ≡ b`{.Agda} で結論が出る。`⁅ a , b ⁆`{.Agda} に等しければ、`d`{.Agda} は `⁅ a , b ⁆`{.Agda} に属し、`d ≡ a`{.Agda} または `d ≡ b`{.Agda} となる。前者の選択肢でも `a ≡ b`{.Agda} を使う。
+第二成分はより難しい。対 `⁅ a , a ⁆`{.Agda} は一元集合に潰れるからである。まず退化した場合を扱う。`a ≡ b`{.Agda} ならば `d ≡ b`{.Agda} である。非順序対 `⁅ c , d ⁆`{.Agda} は `pr c d`{.Agda} に属し、したがって `pr a b`{.Agda} に属するので、`⁅ a ⁆s`{.Agda} または `⁅ a , b ⁆`{.Agda} に等しい。目標は零化されたパスなので、`rec♯`{.Agda} でこれを場合分けできる。`⁅ a ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `d ≡ a`{.Agda} となり、`a ≡ b`{.Agda} で結論が出る。
 <!--/-->
 
 ```agda
@@ -262,18 +262,40 @@ The second components are harder, because a pair `⁅ a , a ⁆`{.Agda} collapse
   d≡b-from-K a≡b = rec♯ (Path♯ d b) (nullPath d b)
     (⊎-rec
       (λ e → singl≡pair (sym e) .snd ∙ a≡b)
+```
+
+<!--en-->
+If it equals `⁅ a , b ⁆`{.Agda}, then `d`{.Agda} belongs to `⁅ a , b ⁆`{.Agda}, so `d ≡ a`{.Agda} or `d ≡ b`{.Agda}, and the first alternative again uses `a ≡ b`{.Agda}.
+<!--zh-->
+若它等于 `⁅ a , b ⁆`{.Agda}，则 `d`{.Agda} 属于 `⁅ a , b ⁆`{.Agda}，于是 `d ≡ a`{.Agda} 或 `d ≡ b`{.Agda}，第一个选项同样用到 `a ≡ b`{.Agda}。
+<!--ja-->
+`⁅ a , b ⁆`{.Agda} に等しければ、`d`{.Agda} は `⁅ a , b ⁆`{.Agda} に属し、`d ≡ a`{.Agda} または `d ≡ b`{.Agda} となる。第一の選択肢でも `a ≡ b`{.Agda} を使う。
+<!--/-->
+
+```agda
       (λ e → rec♯ (Path♯ d b) (nullPath d b)
         (⊎-rec (λ d≡a → d≡a ∙ a≡b) (λ d≡b → d≡b))
         (pair→ (subst (d ∈ᵗ_) e (inr∈⁅,⁆ {a = c} refl)))))
+```
+
+<!--en-->
+The outer split is `pair→`{.Agda} applied to the membership of `⁅ c , d ⁆`{.Agda} in `pr a b`{.Agda}, obtained along the equation `p`{.Agda}.
+<!--zh-->
+外层的分情形是对 `⁅ c , d ⁆`{.Agda} 属于 `pr a b`{.Agda} 应用 `pair→`{.Agda}，这个成员关系沿等式 `p`{.Agda} 得到。
+<!--ja-->
+外側の場合分けは、等式 `p`{.Agda} に沿って得た `⁅ c , d ⁆`{.Agda} の `pr a b`{.Agda} への所属に `pair→`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (pair→ (subst (⁅ c , d ⁆ ∈ᵗ_) (sym p) (inr∈⁅,⁆ {a = ⁅ c ⁆s} refl)))
 ```
 
 <!--en-->
-For the general case, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a b`{.Agda}, hence to `pr c d`{.Agda}, so it equals `⁅ c ⁆s`{.Agda} or `⁅ c , d ⁆`{.Agda}. If it equals `⁅ c ⁆s`{.Agda}, then `b ≡ c`{.Agda} by `singl≡pair`{.Agda}, so `a ≡ b`{.Agda} follows from `a ≡ c`{.Agda}, and the degenerate case gives `d ≡ b`{.Agda}. If it equals `⁅ c , d ⁆`{.Agda}, then `b`{.Agda} belongs to `⁅ c , d ⁆`{.Agda}, so `b ≡ c`{.Agda} or `b ≡ d`{.Agda}. The first alternative reduces to the degenerate case as before, and the second is the goal. Thus `b ≡ d`{.Agda} in every case.
+For the general case, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a b`{.Agda}, hence to `pr c d`{.Agda}, so it equals `⁅ c ⁆s`{.Agda} or `⁅ c , d ⁆`{.Agda}. If it equals `⁅ c ⁆s`{.Agda}, then `b ≡ c`{.Agda} by `singl≡pair`{.Agda}, so `a ≡ b`{.Agda} follows from `a ≡ c`{.Agda}, and the degenerate case gives `d ≡ b`{.Agda}.
 <!--zh-->
-一般情形：无序对 `⁅ a , b ⁆`{.Agda} 属于 `pr a b`{.Agda}，因而属于 `pr c d`{.Agda}，所以它等于 `⁅ c ⁆s`{.Agda} 或 `⁅ c , d ⁆`{.Agda}。若它等于 `⁅ c ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `b ≡ c`{.Agda}，于是由 `a ≡ c`{.Agda} 得 `a ≡ b`{.Agda}，退化情形给出 `d ≡ b`{.Agda}。若它等于 `⁅ c , d ⁆`{.Agda}，则 `b`{.Agda} 属于 `⁅ c , d ⁆`{.Agda}，于是 `b ≡ c`{.Agda} 或 `b ≡ d`{.Agda}。前一个选项和之前一样化归为退化情形，后一个选项就是目标。因此在每种情形下都有 `b ≡ d`{.Agda}。
+一般情形：无序对 `⁅ a , b ⁆`{.Agda} 属于 `pr a b`{.Agda}，因而属于 `pr c d`{.Agda}，所以它等于 `⁅ c ⁆s`{.Agda} 或 `⁅ c , d ⁆`{.Agda}。若它等于 `⁅ c ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `b ≡ c`{.Agda}，于是由 `a ≡ c`{.Agda} 得 `a ≡ b`{.Agda}，退化情形给出 `d ≡ b`{.Agda}。
 <!--ja-->
-一般の場合を扱う。非順序対 `⁅ a , b ⁆`{.Agda} は `pr a b`{.Agda} に属し、したがって `pr c d`{.Agda} に属するので、`⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。`⁅ c ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `b ≡ c`{.Agda} となり、`a ≡ c`{.Agda} から `a ≡ b`{.Agda} が従い、退化した場合が `d ≡ b`{.Agda} を与える。`⁅ c , d ⁆`{.Agda} に等しければ、`b`{.Agda} は `⁅ c , d ⁆`{.Agda} に属し、`b ≡ c`{.Agda} または `b ≡ d`{.Agda} となる。前者の選択肢は先と同じく退化した場合に帰着し、後者が目標である。したがってどの場合も `b ≡ d`{.Agda} である。
+一般の場合を扱う。非順序対 `⁅ a , b ⁆`{.Agda} は `pr a b`{.Agda} に属し、したがって `pr c d`{.Agda} に属するので、`⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。`⁅ c ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `b ≡ c`{.Agda} となり、`a ≡ c`{.Agda} から `a ≡ b`{.Agda} が従い、退化した場合が `d ≡ b`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -281,9 +303,31 @@ For the general case, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a
   b≡d = rec♯ (Path♯ b d) (nullPath b d)
     (⊎-rec
       (λ e → sym (d≡b-from-K (a≡c ∙ sym (singl≡pair (sym e) .snd))))
+```
+
+<!--en-->
+If it equals `⁅ c , d ⁆`{.Agda}, then `b`{.Agda} belongs to `⁅ c , d ⁆`{.Agda}, so `b ≡ c`{.Agda} or `b ≡ d`{.Agda}. The first alternative reduces to the degenerate case as before, and the second is the goal.
+<!--zh-->
+若它等于 `⁅ c , d ⁆`{.Agda}，则 `b`{.Agda} 属于 `⁅ c , d ⁆`{.Agda}，于是 `b ≡ c`{.Agda} 或 `b ≡ d`{.Agda}。第一个选项和之前一样化归为退化情形，第二个选项就是目标。
+<!--ja-->
+`⁅ c , d ⁆`{.Agda} に等しければ、`b`{.Agda} は `⁅ c , d ⁆`{.Agda} に属し、`b ≡ c`{.Agda} または `b ≡ d`{.Agda} となる。第一の選択肢は先と同じく退化した場合に帰着し、第二の選択肢が目標である。
+<!--/-->
+
+```agda
       (λ e → rec♯ (Path♯ b d) (nullPath b d)
         (⊎-rec (λ b≡c → sym (d≡b-from-K (a≡c ∙ sym b≡c))) (λ b≡d → b≡d))
         (pair→ (subst (b ∈ᵗ_) e (inr∈⁅,⁆ {a = a} refl)))))
+```
+
+<!--en-->
+The outer split is `pair→`{.Agda} applied to the membership of `⁅ a , b ⁆`{.Agda} in `pr c d`{.Agda}, along `p`{.Agda}. Thus `b ≡ d`{.Agda} in every case.
+<!--zh-->
+外层的分情形是沿 `p`{.Agda} 对 `⁅ a , b ⁆`{.Agda} 属于 `pr c d`{.Agda} 应用 `pair→`{.Agda}。因此在每种情形下都有 `b ≡ d`{.Agda}。
+<!--ja-->
+外側の場合分けは、`p`{.Agda} に沿って `⁅ a , b ⁆`{.Agda} の `pr c d`{.Agda} への所属に `pair→`{.Agda} を適用したものである。したがってどの場合も `b ≡ d`{.Agda} である。
+<!--/-->
+
+```agda
     (pair→ (subst (⁅ a , b ⁆ ∈ᵗ_) p (inr∈⁅,⁆ {a = ⁅ a ⁆s} refl)))
 ```
 

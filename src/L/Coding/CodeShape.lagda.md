@@ -386,16 +386,27 @@ binForm-out : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
 ```
 
 <!--en-->
-**Proof** The frame is three nested sheaf existentials, for `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}. The function `bind♯`{.Agda} opens the first two and `map♯`{.Agda} the last, so that the result stays under the sheaf existential. The shape test is turned into the equation of underlying sets by `arityTagPairAtL-adequate`{.Agda}, and the relation is passed on unchanged.
+**Proof** The frame is three nested sheaf existentials, for `ar`{.Agda}, `a`{.Agda} and `b`{.Agda}. The function `bind♯`{.Agda} opens the first two and `map♯`{.Agda} the last, so that the result stays under the sheaf existential.
 <!--zh-->
-**证明** 框架是三重嵌套的层化存在量化，依次针对 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两重，`map♯`{.Agda} 打开最后一重，使结果仍在层化存在量化之下。形状检验由 `arityTagPairAtL-adequate`{.Agda} 化为[底层]{.gloss}集合的等式，关系则原样传下。
+**证明** 框架是三重嵌套的层化存在量化，依次针对 `ar`{.Agda}、`a`{.Agda} 和 `b`{.Agda}。函数 `bind♯`{.Agda} 打开前两重，`map♯`{.Agda} 打开最后一重，使结果仍在层化存在量化之下。
 <!--ja-->
-**証明** 枠は `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} についての三重の入れ子の層化存在量化である。関数 `bind♯`{.Agda} が最初の二つを、`map♯`{.Agda} が最後の一つを開くので、結果は層化存在量化の下にとどまる。形の検査は `arityTagPairAtL-adequate`{.Agda} によって基礎となる集合の等式に直され、関係はそのまま渡される。
+**証明** 枠は `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} についての三重の入れ子の層化存在量化である。関数 `bind♯`{.Agda} が最初の二つを、`map♯`{.Agda} が最後の一つを開くので、結果は層化存在量化の下にとどまる。
 <!--/-->
 
 ```agda
 binForm-out k rel γ c h = bind♯ h (λ hN → bind♯ (hN .snd) (λ ha → map♯
     (λ hb → hN .fst , (ha .fst , (hb .fst , (subst ⟨_⟩♯
+```
+
+<!--en-->
+The shape test is turned into the equation of underlying sets by `arityTagPairAtL-adequate`{.Agda}, read in the environment of the three witnesses, and the relation is passed on unchanged.
+<!--zh-->
+形状检验由 `arityTagPairAtL-adequate`{.Agda} 在三个见证构成的环境中读出，化为[底层]{.gloss}集合的等式，关系则原样传下。
+<!--ja-->
+形の検査は、三つの証人からなる環境で読んだ `arityTagPairAtL-adequate`{.Agda} によって基礎となる集合の等式に直され、関係はそのまま渡される。
+<!--/-->
+
+```agda
        (arityTagPairAtL-adequate (suc (suc (suc zero))) (suc (suc zero)) k
           (suc zero) zero (hb .fst ∷ ha .fst ∷ hN .fst ∷ c ∷ γ)) (hb .snd .fst)
        , hb .snd .snd))))
@@ -522,11 +533,11 @@ shaped-out C A γ h c c∈ = read (h c c∈)
 ```
 
 <!--en-->
-The reader is the ten-fold nesting of `sum-out`{.Agda}, with the frame reader of each tag: `binForm-out`{.Agda} for the binary tags and `unForm-out`{.Agda} for the unary ones. Only the last position has no `sum-out`{.Agda}, since the last disjunct is not a sum.
+The reader is the ten-fold nesting of `sum-out`{.Agda}, with the frame reader of each tag: `binForm-out`{.Agda} for the binary tags and `unForm-out`{.Agda} for the unary ones. The atomic tags 0 and 1 carry two terms, so their relation is `bothTm A`{.Agda}.
 <!--zh-->
-读式是 `sum-out`{.Agda} 的十重嵌套，每个标签配上它的框架读式：二元标签用 `binForm-out`{.Agda}，一元标签用 `unForm-out`{.Agda}。只有最后一个位置没有 `sum-out`{.Agda}，因为最后一个析取项不是和。
+读式是 `sum-out`{.Agda} 的十重嵌套，每个标签配上它的框架读式：二元标签用 `binForm-out`{.Agda}，一元标签用 `unForm-out`{.Agda}。原子标签 0 与 1 带有两个词项，所以它们的关系是 `bothTm A`{.Agda}。
 <!--ja-->
-読解式は `sum-out`{.Agda} の十重の入れ子であり、各タグに枠の読解式、すなわち二項のタグには `binForm-out`{.Agda}、一項のタグには `unForm-out`{.Agda} を合わせる。最後の位置だけは `sum-out`{.Agda} がない。最後の選言項は直和ではないからである。
+読解式は `sum-out`{.Agda} の十重の入れ子であり、各タグに枠の読解式、すなわち二項のタグには `binForm-out`{.Agda}、一項のタグには `unForm-out`{.Agda} を合わせる。原子のタグ 0 と 1 は二つの項をもつので、その関係は `bothTm A`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -534,10 +545,32 @@ The reader is the ten-fold nesting of `sum-out`{.Agda}, with the frame reader of
   read =
     sum-out (binForm-out 0 (bothTm A) γ c)
     (sum-out (binForm-out 1 (bothTm A) γ c)
+```
+
+<!--en-->
+The propositional tags come next. The binary connectives 2 to 4 carry two subformulas, on which the shape test imposes nothing, so their relation is `noneB`{.Agda}. Falsity, tag 5, is unary, and `zeroPay`{.Agda} fixes its payload to the numeral zero.
+<!--zh-->
+接下来是命题的标签。二元联结词 2 至 4 带有两个子公式，形状检验对它们不加任何要求，所以关系是 `noneB`{.Agda}。假，即标签 5，是一元的，`zeroPay`{.Agda} 把它的载荷固定为数码零。
+<!--ja-->
+次は命題のタグである。二項結合子 2 から 4 は二つの部分式をもち、形の検査はそれらに何も課さないので、関係は `noneB`{.Agda} である。偽、すなわちタグ 5 は一項で、`zeroPay`{.Agda} がそのペイロードを数項の零に固定する。
+<!--/-->
+
+```agda
     (sum-out (binForm-out 2 noneB γ c)
     (sum-out (binForm-out 3 noneB γ c)
     (sum-out (binForm-out 4 noneB γ c)
     (sum-out (unForm-out 5 zeroPay γ c)
+```
+
+<!--en-->
+The four quantifier tags close the nesting. The unbounded quantifiers 6 and 7 carry one subformula without condition, `noneU`{.Agda}, and the bounded quantifiers 8 and 9 carry a term and a subformula, of which `fstTm A`{.Agda} checks the term. Only the last position has no `sum-out`{.Agda}, since the last disjunct is not a sum.
+<!--zh-->
+四个量词标签结束这个嵌套。无界量词 6 与 7 带有一个不加条件的子公式，关系为 `noneU`{.Agda}；有界量词 8 与 9 带有一个词项和一个子公式，`fstTm A`{.Agda} 检验其中的词项。只有最后一个位置没有 `sum-out`{.Agda}，因为最后一个析取项不是和。
+<!--ja-->
+四つの量化子のタグが入れ子を閉じる。無界量化子 6 と 7 は条件のない一つの部分式をもち、関係は `noneU`{.Agda} である。有界量化子 8 と 9 は項と部分式をもち、`fstTm A`{.Agda} がその項を検査する。最後の位置だけは `sum-out`{.Agda} がない。最後の選言項は直和ではないからである。
+<!--/-->
+
+```agda
     (sum-out (unForm-out 6 noneU γ c)
     (sum-out (unForm-out 7 noneU γ c)
     (sum-out (binForm-out 8 (fstTm A) γ c)
@@ -628,11 +661,11 @@ shaped-in C A γ g c c∈ = recΩ ((c ∷ γ) ⊨ shapes A) fill (g c c∈)
 ```
 
 <!--en-->
-The map `fill`{.Agda} chooses the disjunct from the injection that the witness lies in. It is the ten-fold nesting of `sum-in`{.Agda} with the frame introductions, in the order of the tags.
+The map `fill`{.Agda} chooses the disjunct from the injection that the witness lies in. It is the ten-fold nesting of `sum-in`{.Agda} with the frame introductions, in the order of the tags, and the atomic tags again use `bothTm A`{.Agda}.
 <!--zh-->
-映射 `fill`{.Agda} 按见证所在的内射选出析取项。它是 `sum-in`{.Agda} 的十重嵌套，配上各框架的引入，次序与标签相同。
+映射 `fill`{.Agda} 按见证所在的内射选出析取项。它是 `sum-in`{.Agda} 的十重嵌套，配上各框架的引入，次序与标签相同，原子标签同样用 `bothTm A`{.Agda}。
 <!--ja-->
-写像 `fill`{.Agda} は、証人が属する入射から選言項を選ぶ。これは `sum-in`{.Agda} の十重の入れ子に各枠の導入を合わせたもので、順序はタグの順である。
+写像 `fill`{.Agda} は、証人が属する入射から選言項を選ぶ。これは `sum-in`{.Agda} の十重の入れ子に各枠の導入を合わせたもので、順序はタグの順であり、原子のタグはやはり `bothTm A`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -640,10 +673,32 @@ The map `fill`{.Agda} chooses the disjunct from the injection that the witness l
   fill =
     sum-in (binForm-in 0 (bothTm A) γ c)
     (sum-in (binForm-in 1 (bothTm A) γ c)
+```
+
+<!--en-->
+For the propositional tags the introductions use the same relations as `read`{.Agda}: `noneB`{.Agda} for the binary connectives and `zeroPay`{.Agda} for falsity.
+<!--zh-->
+对命题标签，引入所用的关系与 `read`{.Agda} 相同：二元联结词用 `noneB`{.Agda}，假用 `zeroPay`{.Agda}。
+<!--ja-->
+命題のタグについて、導入は `read`{.Agda} と同じ関係を使う。二項結合子には `noneB`{.Agda}、偽には `zeroPay`{.Agda} である。
+<!--/-->
+
+```agda
     (sum-in (binForm-in 2 noneB γ c)
     (sum-in (binForm-in 3 noneB γ c)
     (sum-in (binForm-in 4 noneB γ c)
     (sum-in (unForm-in 5 zeroPay γ c)
+```
+
+<!--en-->
+For the quantifier tags they use `noneU`{.Agda} and `fstTm A`{.Agda}. As in `read`{.Agda}, the last disjunct is introduced without `sum-in`{.Agda}.
+<!--zh-->
+对量词标签则用 `noneU`{.Agda} 与 `fstTm A`{.Agda}。与 `read`{.Agda} 一样，最后一个析取项不经 `sum-in`{.Agda} 引入。
+<!--ja-->
+量化子のタグについては `noneU`{.Agda} と `fstTm A`{.Agda} を使う。`read`{.Agda} と同じく、最後の選言項は `sum-in`{.Agda} なしで導入される。
+<!--/-->
+
+```agda
     (sum-in (unForm-in 6 noneU γ c)
     (sum-in (unForm-in 7 noneU γ c)
     (sum-in (binForm-in 8 (fstTm A) γ c)
@@ -802,17 +857,28 @@ The helper `go`{.Agda} takes the opened data: a set `z`{.Agda} that satisfies th
 ```
 
 <!--en-->
-The set `z`{.Agda} is a member of the numeral `# n`{.Agda}, by the hypothesis `qN`{.Agda}. The lemma `∈#-elim`{.Agda} says that a member of `# n`{.Agda} is merely `# j`{.Agda} for some `j`{.Agda} below `n`{.Agda}. The term is the variable at the position `fromℕ' n j j<n`{.Agda}, and `toFromId'`{.Agda} shows that its index reads back as `j`{.Agda}. The code is `mkTag 1`{.Agda} of `# j`{.Agda}, which the tag test identifies with the entry at `t`{.Agda}.
+The set `z`{.Agda} is a member of the numeral `# n`{.Agda}, by the hypothesis `qN`{.Agda}. The lemma `∈#-elim`{.Agda} says that a member of `# n`{.Agda} is merely `# j`{.Agda} for some `j`{.Agda} below `n`{.Agda}. The term is the variable at the position `fromℕ' n j j<n`{.Agda}.
 <!--zh-->
-由假设 `qN`{.Agda}，集合 `z`{.Agda} 是数码 `# n`{.Agda} 的成员。引理 `∈#-elim`{.Agda} 说：`# n`{.Agda} 的成员仅仅是某个低于 `n`{.Agda} 的 `j`{.Agda} 的 `# j`{.Agda}。词项取位置 `fromℕ' n j j<n`{.Agda} 处的变元，`toFromId'`{.Agda} 表明它的下标读回为 `j`{.Agda}。码是 `# j`{.Agda} 的 `mkTag 1`{.Agda}，标签检验把它与位置 `t`{.Agda} 处的项等同。
+由假设 `qN`{.Agda}，集合 `z`{.Agda} 是数码 `# n`{.Agda} 的成员。引理 `∈#-elim`{.Agda} 说：`# n`{.Agda} 的成员仅仅是某个低于 `n`{.Agda} 的 `j`{.Agda} 的 `# j`{.Agda}。词项取位置 `fromℕ' n j j<n`{.Agda} 处的变元。
 <!--ja-->
-仮定 `qN`{.Agda} により、集合 `z`{.Agda} は数項 `# n`{.Agda} の成員である。補題 `∈#-elim`{.Agda} は、`# n`{.Agda} の成員が `n`{.Agda} より小さいある `j`{.Agda} について単に `# j`{.Agda} であることを述べる。項は位置 `fromℕ' n j j<n`{.Agda} の変数で、`toFromId'`{.Agda} がその添字が `j`{.Agda} と読み戻されることを示す。符号は `# j`{.Agda} の `mkTag 1`{.Agda} であり、タグの検査がそれを位置 `t`{.Agda} の要素と同一視する。
+仮定 `qN`{.Agda} により、集合 `z`{.Agda} は数項 `# n`{.Agda} の成員である。補題 `∈#-elim`{.Agda} は、`# n`{.Agda} の成員が `n`{.Agda} より小さいある `j`{.Agda} について単に `# j`{.Agda} であることを述べる。項は位置 `fromℕ' n j j<n`{.Agda} の変数である。
 <!--/-->
 
 ```agda
     go (z , (hz , z∈)) = map♯
       (λ { (j , (j<n , ez)) →
         var (fromℕ' n j j<n)
+```
+
+<!--en-->
+The code of this variable is `mkTag 1`{.Agda} of the numeral of its index. By `toFromId'`{.Agda} that index reads back as `j`{.Agda}, and `ez`{.Agda} identifies `# j`{.Agda} with `z`{.Agda}. The tag test `hz`{.Agda}, read through `tagAtL-adequate`{.Agda}, then identifies the code with the entry at `t`{.Agda}. The opened data come from `∈#-elim`{.Agda}.
+<!--zh-->
+这个变元的码是其下标的数码的 `mkTag 1`{.Agda}。由 `toFromId'`{.Agda}，该下标读回为 `j`{.Agda}，而 `ez`{.Agda} 把 `# j`{.Agda} 等同于 `z`{.Agda}。标签检验 `hz`{.Agda} 经 `tagAtL-adequate`{.Agda} 读出，再把这个码与位置 `t`{.Agda} 处的项等同。打开的数据来自 `∈#-elim`{.Agda}。
+<!--ja-->
+この変数の符号は、その添字の数項の `mkTag 1`{.Agda} である。`toFromId'`{.Agda} によりその添字は `j`{.Agda} と読み戻され、`ez`{.Agda} が `# j`{.Agda} を `z`{.Agda} と同一視する。タグの検査 `hz`{.Agda} を `tagAtL-adequate`{.Agda} を通して読むと、この符号は位置 `t`{.Agda} の要素と同一視される。開いたデータは `∈#-elim`{.Agda} から来る。
+<!--/-->
+
+```agda
         , ( cong (VCode.mkTag 1) (cong #_ (toFromId' n j j<n) ∙ sym ez)
           ∙ sym (subst ⟨_⟩♯ (tagAtL-adequate (suc t) 1 zero (z ∷ γ)) hz) ) })
       (∈#-elim n (z .fst) (subst (λ w → z .fst ∈ᵗ w) qN z∈))
@@ -921,17 +987,28 @@ The element `y`{.Agda} is the image of the constant with the certificate that it
 ```
 
 <!--en-->
-For a variable `var i`{.Agda}, choose the right disjunct and the element `z`{.Agda} below, the model numeral of the index. The tag test is again the equation `e`{.Agda}, rewritten along `numeralL-fst`{.Agda}. For the membership, `#mono`{.Agda} gives `toℕ i`{.Agda} below `n`{.Agda} by `toℕ<n`{.Agda}, and the hypothesis `qN`{.Agda} turns the numeral `# n`{.Agda} into the entry at `N`{.Agda}.
+For a variable `var i`{.Agda}, choose the right disjunct and the element `z`{.Agda} below, the model numeral of the index. The tag test is again the equation `e`{.Agda}, rewritten along `numeralL-fst`{.Agda}.
 <!--zh-->
-对变元 `var i`{.Agda}，选右析取项和下面的元素 `z`{.Agda}，它是下标在模型中的数码。标签检验仍是等式 `e`{.Agda}，沿 `numeralL-fst`{.Agda} 改写。对于成员关系，`#mono`{.Agda} 借助 `toℕ<n`{.Agda} 给出 `toℕ i`{.Agda} 低于 `n`{.Agda}，而假设 `qN`{.Agda} 把数码 `# n`{.Agda} 换成位置 `N`{.Agda} 处的项。
+对变元 `var i`{.Agda}，选右析取项和下面的元素 `z`{.Agda}，它是下标在模型中的数码。标签检验仍是等式 `e`{.Agda}，沿 `numeralL-fst`{.Agda} 改写。
 <!--ja-->
-変数 `var i`{.Agda} では、右の選言項と、下で定める要素 `z`{.Agda}、すなわち添字のモデルでの数項を選ぶ。タグの検査はやはり等式 `e`{.Agda} で、`numeralL-fst`{.Agda} に沿って書き直す。所属については、`#mono`{.Agda} が `toℕ<n`{.Agda} によって `toℕ i`{.Agda} が `n`{.Agda} より小さいことを与え、仮定 `qN`{.Agda} が数項 `# n`{.Agda} を位置 `N`{.Agda} の要素に置き換える。
+変数 `var i`{.Agda} では、右の選言項と、下で定める要素 `z`{.Agda}、すなわち添字のモデルでの数項を選ぶ。タグの検査はやはり等式 `e`{.Agda} で、`numeralL-fst`{.Agda} に沿って書き直す。
 <!--/-->
 
 ```agda
   isTmAt-in t N A γ n qN into (var i , e) = ∣ inr ∣ z
     , ( subst ⟨_⟩♯ (sym (tagAtL-adequate (suc t) 1 zero (z ∷ γ)))
           (sym e ∙ cong (VCode.mkTag 1) (sym (numeralL-fst (toℕ i))))
+```
+
+<!--en-->
+For the membership, `#mono`{.Agda} gives `toℕ i`{.Agda} below `n`{.Agda} by `toℕ<n`{.Agda}, and the hypothesis `qN`{.Agda} turns the numeral `# n`{.Agda} into the entry at `N`{.Agda}.
+<!--zh-->
+对于成员关系，`#mono`{.Agda} 借助 `toℕ<n`{.Agda} 给出 `toℕ i`{.Agda} 低于 `n`{.Agda}，而假设 `qN`{.Agda} 把数码 `# n`{.Agda} 换成位置 `N`{.Agda} 处的项。
+<!--ja-->
+所属については、`#mono`{.Agda} が `toℕ<n`{.Agda} によって `toℕ i`{.Agda} が `n`{.Agda} より小さいことを与え、仮定 `qN`{.Agda} が数項 `# n`{.Agda} を位置 `N`{.Agda} の要素に置き換える。
+<!--/-->
+
+```agda
       , subst (λ w → z .fst ∈ᵗ w) (sym qN)
           (subst (λ w → w ∈ᵗ (# n)) (sym (numeralL-fst (toℕ i)))
             (#mono (toℕ i) n (toℕ<n i))) ) ∣♯ ∣♯
@@ -1130,11 +1207,11 @@ The third adapter handles the bounded quantifiers. It keeps the relation `hr`{.A
 ```
 
 <!--en-->
-The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fold nesting. It uses `sumMap id`{.Agda} for the tags that keep their witness, and the projection of `closedAt-out C γ hcl`{.Agda} that belongs to the tag for the others.
+The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fold nesting. It uses `sumMap id`{.Agda} for the tags that keep their witness, and the projection of `closedAt-out C γ hcl`{.Agda} that belongs to the tag for the others. The atomic tags have no formula part, so their witnesses are kept.
 <!--zh-->
-映射 `fill`{.Agda} 以同样的十重嵌套，在每个标签处应用合适的适配器。对保持见证的标签用 `sumMap id`{.Agda}，对其他标签用 `closedAt-out C γ hcl`{.Agda} 中属于该标签的投影。
+映射 `fill`{.Agda} 以同样的十重嵌套，在每个标签处应用合适的适配器。对保持见证的标签用 `sumMap id`{.Agda}，对其他标签用 `closedAt-out C γ hcl`{.Agda} 中属于该标签的投影。原子标签没有公式部分，所以它们的见证保持不变。
 <!--ja-->
-写像 `fill`{.Agda} は、同じ十重の入れ子で各タグに適切なアダプタを適用する。証人を保つタグには `sumMap id`{.Agda} を、ほかのタグにはそのタグに属する `closedAt-out C γ hcl`{.Agda} の射影を用いる。
+写像 `fill`{.Agda} は、同じ十重の入れ子で各タグに適切なアダプタを適用する。証人を保つタグには `sumMap id`{.Agda} を、ほかのタグにはそのタグに属する `closedAt-out C γ hcl`{.Agda} の射影を用いる。原子のタグには論理式の部分がないので、その証人は保たれる。
 <!--/-->
 
 ```agda
@@ -1142,10 +1219,32 @@ The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fol
     fill =
       sumMap id
       (sumMap id
+```
+
+<!--en-->
+The binary connectives use the adapter `bs`{.Agda} with the first three projections of the closure hypothesis. Falsity also has no formula part and keeps its witness.
+<!--zh-->
+二元联结词用适配器 `bs`{.Agda}，配上封闭性假设的前三个投影。假同样没有公式部分，保持它的见证。
+<!--ja-->
+二項結合子は、閉性の仮定の最初の三つの射影とともにアダプタ `bs`{.Agda} を使う。偽にも論理式の部分はなく、その証人を保つ。
+<!--/-->
+
+```agda
       (sumMap (bs 2 (closedAt-out C γ hcl .fst))
       (sumMap (bs 3 (closedAt-out C γ hcl .snd .fst))
       (sumMap (bs 4 (closedAt-out C γ hcl .snd .snd .fst))
       (sumMap id
+```
+
+<!--en-->
+The quantifiers use `uz`{.Agda} for the unbounded ones and `bz`{.Agda} for the bounded ones, with the remaining four projections. The last projection has no final `.fst`{.Agda}, because it is the last component of the conjunction.
+<!--zh-->
+量词中，无界的用 `uz`{.Agda}，有界的用 `bz`{.Agda}，配上其余四个投影。最后一个投影末尾没有 `.fst`{.Agda}，因为它是合取的最后一个分量。
+<!--ja-->
+量化子は、無界のものに `uz`{.Agda}、有界のものに `bz`{.Agda} を、残りの四つの射影とともに使う。最後の射影の末尾に `.fst`{.Agda} がないのは、それが連言の最後の成分だからである。
+<!--/-->
+
+```agda
       (sumMap (uz 6 (closedAt-out C γ hcl .snd .snd .snd .fst))
       (sumMap (uz 7 (closedAt-out C γ hcl .snd .snd .snd .snd .fst))
       (sumMap (bz 8 (closedAt-out C γ hcl .snd .snd .snd .snd .snd .fst))

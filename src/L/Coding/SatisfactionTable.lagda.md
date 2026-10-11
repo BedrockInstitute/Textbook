@@ -327,20 +327,42 @@ The two directions between the table and the slot come first. A key of the slot 
 ```
 
 <!--en-->
-**Proof** The instance `slot-ent`{.Agda} gives a formula `χ`{.Agda} with `x`{.Agda} equal to the key of `χ`{.Agda} and the table of `χ`{.Agda} included in the table of `φ`{.Agda}. Take `y`{.Agda} to be `Sat B χ`{.Agda}. The entry of `χ`{.Agda} belongs to its own table by `Parts.self`{.Agda}, hence to the table of `φ`{.Agda} by the inclusion, and `prʟ-fst`{.Agda} converts the entry to the pair of the underlying sets. The result is built with `map♯`{.Agda}, since `slot-ent`{.Agda} provides `χ`{.Agda} only under a sheaf existential.
+**Proof** The instance `slot-ent`{.Agda} gives a formula `χ`{.Agda} with `x`{.Agda} equal to the key of `χ`{.Agda} and the table of `χ`{.Agda} included in the table of `φ`{.Agda}. It provides `χ`{.Agda} only under a sheaf existential, so the result is built with `map♯`{.Agda}. Take `y`{.Agda} to be `Sat B χ`{.Agda}.
 <!--zh-->
-**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成[底层]{.gloss}集合的对。结果用 `map♯`{.Agda} 构造，因为 `slot-ent`{.Agda} 只在层化存在量化之下给出 `χ`{.Agda}。
+**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。它只在层化存在量化之下给出 `χ`{.Agda}，所以结果用 `map♯`{.Agda} 构造。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。
 <!--ja-->
-**証明** 場合 `slot-ent`{.Agda} が論理式 `χ`{.Agda} を与え、`x`{.Agda} は `χ`{.Agda} の鍵に等しく、`χ`{.Agda} の表は `φ`{.Agda} の表に含まれる。`y`{.Agda} を `Sat B χ`{.Agda} ととる。`χ`{.Agda} の項目は `Parts.self`{.Agda} によってそれ自身の表に属し、包含により `φ`{.Agda} の表に属し、`prʟ-fst`{.Agda} が項目を基礎となる集合の対に変える。`slot-ent`{.Agda} は `χ`{.Agda} を層化存在量化の下でしか与えないので、結果は `map♯`{.Agda} で作る。
+**証明** 場合 `slot-ent`{.Agda} が論理式 `χ`{.Agda} を与え、`x`{.Agda} は `χ`{.Agda} の鍵に等しく、`χ`{.Agda} の表は `φ`{.Agda} の表に含まれる。それは `χ`{.Agda} を層化存在量化の下でしか与えないので、結果は `map♯`{.Agda} で作る。`y`{.Agda} を `Sat B χ`{.Agda} ととる。
 <!--/-->
 
 ```agda
   total φ x h = map♯
     (λ { (m , χ , (q , incl)) → Sat B χ
+```
+
+<!--en-->
+The entry of `χ`{.Agda} belongs to its own table by `Parts.self`{.Agda}, hence to the table of `φ`{.Agda} by the inclusion, and `prʟ-fst`{.Agda} converts the entry to the pair of the underlying sets. The equation `q`{.Agda} then replaces the key of `χ`{.Agda} by `x`{.Agda}.
+<!--zh-->
+`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成[底层]{.gloss}集合的对。然后等式 `q`{.Agda} 把 `χ`{.Agda} 的键换成 `x`{.Agda}。
+<!--ja-->
+`χ`{.Agda} の項目は `Parts.self`{.Agda} によってそれ自身の表に属し、包含により `φ`{.Agda} の表に属し、`prʟ-fst`{.Agda} が項目を基礎となる集合の対に変える。そして等式 `q`{.Agda} が `χ`{.Agda} の鍵を `x`{.Agda} に置き換える。
+<!--/-->
+
+```agda
        , subst (λ w → pr w ((Sat B χ) .fst) ∈ᵗ (satTable φ) .fst) (sym q)
            (incl (pr ((keyʟ χ) .fst) ((Sat B χ) .fst))
              (subst (λ w → w ∈ᵗ (tree ent χ) .fst)
                (prʟ-fst (keyʟ χ) (Sat B χ)) (Parts.self ent χ))) })
+```
+
+<!--en-->
+The sheaf existential is `slot-ent`{.Agda} applied to the membership `h`{.Agda} of `x`{.Agda} in the slot.
+<!--zh-->
+这个层化存在量化就是 `slot-ent`{.Agda} 作用于 `x`{.Agda} 属于槽位的成员关系 `h`{.Agda}。
+<!--ja-->
+この層化存在量化は、`x`{.Agda} のスロットへの所属 `h`{.Agda} に `slot-ent`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (slot-ent φ x h)
 ```
 
@@ -358,19 +380,41 @@ The two directions between the table and the slot come first. A key of the slot 
 ```
 
 <!--en-->
-**Proof** The instance `ent-slot`{.Agda} writes the pair as the entry of some formula `χ`{.Agda} whose slot lies in the slot of `φ`{.Agda}. By `pr-inj`{.Agda}, the first component `x`{.Agda} is the key of `χ`{.Agda}, and `Parts.self`{.Agda} places that key in the slot of `χ`{.Agda}, hence in the slot of `φ`{.Agda}. The goal is a truth value, so `recΩ`{.Agda} opens the sheaf existential.
+**Proof** The goal is a truth value, so `recΩ`{.Agda} opens the sheaf existential in which the instance `ent-slot`{.Agda} writes the pair as the entry of some formula `χ`{.Agda} whose slot lies in the slot of `φ`{.Agda}.
 <!--zh-->
-**证明** 实例 `ent-slot`{.Agda} 把这个对写成某个公式 `χ`{.Agda} 的条目，`χ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。由 `pr-inj`{.Agda}，第一分量 `x`{.Agda} 是 `χ`{.Agda} 的键，`Parts.self`{.Agda} 把这个键放进 `χ`{.Agda} 的槽位，从而放进 `φ`{.Agda} 的槽位。目标是真值，所以 `recΩ`{.Agda} 可以打开这个层化存在量化。
+**证明** 目标是真值，所以 `recΩ`{.Agda} 可以打开层化存在量化，在其中实例 `ent-slot`{.Agda} 把这个对写成某个公式 `χ`{.Agda} 的条目，`χ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。
 <!--ja-->
-**証明** 場合 `ent-slot`{.Agda} は対を、あるスロットが `φ`{.Agda} のスロットに含まれる論理式 `χ`{.Agda} の項目として書く。`pr-inj`{.Agda} により第一成分 `x`{.Agda} は `χ`{.Agda} の鍵であり、`Parts.self`{.Agda} がその鍵を `χ`{.Agda} のスロットに、したがって `φ`{.Agda} のスロットに置く。目標は真理値なので、`recΩ`{.Agda} が層化存在量化を開ける。
+**証明** 目標は真理値なので、`recΩ`{.Agda} が層化存在量化を開ける。その中で場合 `ent-slot`{.Agda} は対を、あるスロットが `φ`{.Agda} のスロットに含まれる論理式 `χ`{.Agda} の項目として書く。
 <!--/-->
 
 ```agda
   inSlot φ x y h = recΩ (x ∈ (slot φ) .fst)
     (λ { (m , χ , (q , incl)) →
+```
+
+<!--en-->
+By `pr-inj`{.Agda}, the first component `x`{.Agda} is the key of `χ`{.Agda}, and `Parts.self`{.Agda} places that key in the slot of `χ`{.Agda}, hence in the slot of `φ`{.Agda}.
+<!--zh-->
+由 `pr-inj`{.Agda}，第一分量 `x`{.Agda} 是 `χ`{.Agda} 的键，`Parts.self`{.Agda} 把这个键放进 `χ`{.Agda} 的槽位，从而放进 `φ`{.Agda} 的槽位。
+<!--ja-->
+`pr-inj`{.Agda} により第一成分 `x`{.Agda} は `χ`{.Agda} の鍵であり、`Parts.self`{.Agda} がその鍵を `χ`{.Agda} のスロットに、したがって `φ`{.Agda} のスロットに置く。
+<!--/-->
+
+```agda
       subst (λ w → w ∈ᵗ (slot φ) .fst)
         (sym (pr-inj (q ∙ prʟ-fst (keyʟ χ) (Sat B χ)) .fst))
         (incl ((keyʟ χ) .fst) (Parts.self keyʟ χ)) })
+```
+
+<!--en-->
+The existential is `ent-slot`{.Agda} applied to the membership `h`{.Agda} of the pair in the table.
+<!--zh-->
+这个存在量化就是 `ent-slot`{.Agda} 作用于该对属于表的成员关系 `h`{.Agda}。
+<!--ja-->
+この存在量化は、対の表への所属 `h`{.Agda} に `ent-slot`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (ent-slot φ (pr x y) h)
 ```
 

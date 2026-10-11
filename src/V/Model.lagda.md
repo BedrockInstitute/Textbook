@@ -480,11 +480,11 @@ private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X 
 ```
 
 <!--en-->
-**Proof** The small copy is the double negation `¬ ¬ W`{.Agda} of the mere existence `W`{.Agda} of an index at which the small copy of `B`{.Agda} holds. In one direction, a witness `z`{.Agda} in `v`{.Agda} is merely an index by `out`{.Agda}. If `W`{.Agda} were refuted, that index would give a contradiction, which `absurd♯`{.Agda} derives under the sheaf existential. In the other direction, `¬¬→∥∥♯₀`{.Agda} turns the double negation into a sheaf existential over indices, and `map♯`{.Agda} sends the index `x`{.Agda} to the member `ix x`{.Agda} of `v`{.Agda}.
+**Proof** The small copy is the double negation `¬ ¬ W`{.Agda} of the mere existence `W`{.Agda} of an index at which the small copy of `B`{.Agda} holds. In one direction, a witness `z`{.Agda} in `v`{.Agda} is merely an index by `out`{.Agda}. If `W`{.Agda} were refuted, that index would give a contradiction, which `absurd♯`{.Agda} derives under the sheaf existential.
 <!--zh-->
-**证明** 小副本是 `W`{.Agda} 的双重否定 `¬ ¬ W`{.Agda}，其中 `W`{.Agda} 是「存在某个索引使 `B`{.Agda} 的小副本成立」这一仅仅存在。一个方向上，`v`{.Agda} 中的见证 `z`{.Agda} 由 `out`{.Agda} 仅仅是某个索引。若 `W`{.Agda} 被反驳，这个索引就给出矛盾，`absurd♯`{.Agda} 在层化存在量化之下推出这一点。另一个方向上，`¬¬→∥∥♯₀`{.Agda} 把双重否定变成对索引的层化存在量化，`map♯`{.Agda} 再把索引 `x`{.Agda} 送到 `v`{.Agda} 的成员 `ix x`{.Agda}。
+**证明** 小副本是 `W`{.Agda} 的双重否定 `¬ ¬ W`{.Agda}，其中 `W`{.Agda} 是「存在某个索引使 `B`{.Agda} 的小副本成立」这一仅仅存在。一个方向上，`v`{.Agda} 中的见证 `z`{.Agda} 由 `out`{.Agda} 仅仅是某个索引。若 `W`{.Agda} 被反驳，这个索引就给出矛盾，`absurd♯`{.Agda} 在层化存在量化之下推出这一点。
 <!--ja-->
-**証明** 小さな複製は、`W`{.Agda} の二重否定 `¬ ¬ W`{.Agda} である。ここで `W`{.Agda} は「`B`{.Agda} の小さな複製が成り立つ添字が存在する」という単なる存在である。一方の向きでは、`v`{.Agda} の中の証人 `z`{.Agda} は `out`{.Agda} により単にある添字である。`W`{.Agda} が反駁されるとすれば、その添字が矛盾を与え、`absurd♯`{.Agda} が層化存在量化の下でそれを導く。他方の向きでは、`¬¬→∥∥♯₀`{.Agda} が二重否定を添字についての層化存在量化に変え、`map♯`{.Agda} が添字 `x`{.Agda} を `v`{.Agda} の成員 `ix x`{.Agda} へ送る。
+**証明** 小さな複製は、`W`{.Agda} の二重否定 `¬ ¬ W`{.Agda} である。ここで `W`{.Agda} は「`B`{.Agda} の小さな複製が成り立つ添字が存在する」という単なる存在である。一方の向きでは、`v`{.Agda} の中の証人 `z`{.Agda} は `out`{.Agda} により単にある添字である。`W`{.Agda} が反駁されるとすれば、その添字が矛盾を与え、`absurd♯`{.Agda} が層化存在量化の下でそれを導く。
 <!--/-->
 
 ```agda
@@ -493,6 +493,17 @@ private module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X 
        absurd♯ (λ w → k ∣ w .fst , equivFun (Q (ix (w .fst)) .snd)
                          (subst (λ z → ⟨ B z ⟩♯) (sym (w .snd)) (u .snd .snd)) ∣₁)
          (out (u .fst) (u .snd .fst)))
+```
+
+<!--en-->
+In the other direction, `¬¬→∥∥♯₀`{.Agda} turns the double negation into a sheaf existential over indices, and `map♯`{.Agda} sends the index `x`{.Agda} to the member `ix x`{.Agda} of `v`{.Agda}.
+<!--zh-->
+另一个方向上，`¬¬→∥∥♯₀`{.Agda} 把双重否定变成对索引的层化存在量化，`map♯`{.Agda} 再把索引 `x`{.Agda} 送到 `v`{.Agda} 的成员 `ix x`{.Agda}。
+<!--ja-->
+他方の向きでは、`¬¬→∥∥♯₀`{.Agda} が二重否定を添字についての層化存在量化に変え、`map♯`{.Agda} が添字 `x`{.Agda} を `v`{.Agda} の成員 `ix x`{.Agda} へ送る。
+<!--/-->
+
+```agda
     (λ nn → map♯ (λ w → ix (w .fst) , mem (w .fst) , invEq (Q (ix (w .fst)) .snd) (w .snd))
                  (¬¬→∥∥♯₀ nn))
 ```
@@ -810,21 +821,43 @@ The image is the set `sett X F`{.Agda}, indexed by the same type as `a`{.Agda}.
 ```
 
 <!--en-->
-**Lemma** (`inn`{.Agda}) Conversely, suppose that `y`{.Agda} satisfies `Img a y`{.Agda}, so some member of `a`{.Agda} has `φ`{.Agda} at `y`{.Agda}. The goal `y ∈ image`{.Agda} is null, so `rec♯`{.Agda} eliminates the sheaf existential twice, once for the witness and once for the index of that member in `sett X ix`{.Agda}. By the uniqueness of the value at `ix x`{.Agda}, `y`{.Agda} equals `F x`{.Agda}, so `x`{.Agda} is an index of `y`{.Agda} in the image.
+**Lemma** (`inn`{.Agda}) Conversely, suppose that `y`{.Agda} satisfies `Img a y`{.Agda}, so some member of `a`{.Agda} has `φ`{.Agda} at `y`{.Agda}. The goal `y ∈ image`{.Agda} is null, so `rec♯`{.Agda} eliminates the sheaf existential twice, once for the witness and once for the index of that member in `sett X ix`{.Agda}.
 <!--zh-->
-**引理** (`inn`{.Agda}) 反过来，设 `y`{.Agda} 满足 `Img a y`{.Agda}，即 `a`{.Agda} 的某个成员使 `φ`{.Agda} 在 `y`{.Agda} 处成立。目标 `y ∈ image`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 两次消去层化存在量化：一次针对见证，一次针对该成员在 `sett X ix`{.Agda} 中的索引。由 `ix x`{.Agda} 处的值唯一，`y`{.Agda} 等于 `F x`{.Agda}，所以 `x`{.Agda} 是 `y`{.Agda} 在像中的索引。
+**引理** (`inn`{.Agda}) 反过来，设 `y`{.Agda} 满足 `Img a y`{.Agda}，即 `a`{.Agda} 的某个成员使 `φ`{.Agda} 在 `y`{.Agda} 处成立。目标 `y ∈ image`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 两次消去层化存在量化：一次针对见证，一次针对该成员在 `sett X ix`{.Agda} 中的索引。
 <!--ja-->
-**補題** (`inn`{.Agda}) 逆に、`y`{.Agda} が `Img a y`{.Agda} を満たす、すなわち `a`{.Agda} のある成員が `y`{.Agda} で `φ`{.Agda} を成り立たせるとする。目標 `y ∈ image`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化を二度除去する。一度は証人について、もう一度はその成員の `sett X ix`{.Agda} における添字についてである。`ix x`{.Agda} での値の一意性により `y`{.Agda} は `F x`{.Agda} に等しく、したがって `x`{.Agda} は像における `y`{.Agda} の添字である。
+**補題** (`inn`{.Agda}) 逆に、`y`{.Agda} が `Img a y`{.Agda} を満たす、すなわち `a`{.Agda} のある成員が `y`{.Agda} で `φ`{.Agda} を成り立たせるとする。目標 `y ∈ image`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化を二度除去する。一度は証人について、もう一度はその成員の `sett X ix`{.Agda} における添字についてである。
 <!--/-->
 
 ```agda
       inn : (y : S) → ⟨ Img a y ⟩♯ → y ∈ᵗ image
       inn y = rec♯ ((y ∈ image) .fst) ((y ∈ image) .snd) λ w →
         rec♯ ((y ∈ image) .fst) ((y ∈ image) .snd)
+```
+
+<!--en-->
+By the uniqueness of the value at `ix x`{.Agda}, `y`{.Agda} equals `F x`{.Agda}, so `x`{.Agda} is an index of `y`{.Agda} in the image.
+<!--zh-->
+由 `ix x`{.Agda} 处的值唯一，`y`{.Agda} 等于 `F x`{.Agda}，所以 `x`{.Agda} 是 `y`{.Agda} 在像中的索引。
+<!--ja-->
+`ix x`{.Agda} での値の一意性により `y`{.Agda} は `F x`{.Agda} に等しく、したがって `x`{.Agda} は像における `y`{.Agda} の添字である。
+<!--/-->
+
+```agda
           (λ u → ∣ u .fst
                , cong (λ p → p .fst)
                    (fc (ix (u .fst)) ∣ u .fst , refl ∣♯ .snd
                      (y , subst (λ v → ⟨ (y ∷ v ∷ []) ⊨ φ ⟩♯) (sym (u .snd)) (w .snd .snd))) ∣♯)
+```
+
+<!--en-->
+The index comes from the membership of the witness in `a`{.Agda}.
+<!--zh-->
+索引来自见证属于 `a`{.Agda} 的成员关系。
+<!--ja-->
+添字は、証人の `a`{.Agda} への所属から得られる。
+<!--/-->
+
+```agda
           (w .snd .fst)
 ```
 

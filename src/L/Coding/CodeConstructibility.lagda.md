@@ -688,29 +688,73 @@ We prove that every member of `tree f φ`{.Agda} satisfies `Of`{.Agda}, by induc
         → ((z : V♯)
            → z ∈ᵗ (cupʟ (sglʟ (g φ)) (cupʟ (tree g a) (tree g b))) .fst
            → z ∈ᵗ (tree g φ) .fst)
+```
+
+<!--en-->
+The next two hypotheses are the inversions for the operands: every member of `tree f a`{.Agda} satisfies `Of`{.Agda} for `a`{.Agda}, and every member of `tree f b`{.Agda} satisfies it for `b`{.Agda}.
+<!--zh-->
+接下来的两个假设是对运算对象的反演：`tree f a`{.Agda} 的每个元素对 `a`{.Agda} 满足 `Of`{.Agda}，`tree f b`{.Agda} 的每个元素对 `b`{.Agda} 满足它。
+<!--ja-->
+次の二つの仮定はオペランドについての反転である。`tree f a`{.Agda} のすべての要素は `a`{.Agda} について `Of`{.Agda} を満たし、`tree f b`{.Agda} のすべての要素は `b`{.Agda} についてそれを満たす。
+<!--/-->
+
+```agda
         → ((x : V♯) → x ∈ᵗ (tree f a) .fst → Of f g a x)
         → ((x : V♯) → x ∈ᵗ (tree f b) .fst → Of f g b x)
+```
+
+<!--en-->
+The conclusion is the inversion for `φ`{.Agda} itself, for the members of the `f`{.Agda}-set formed from `φ`{.Agda}, `a`{.Agda} and `b`{.Agda}.
+<!--zh-->
+结论是对 `φ`{.Agda} 本身的反演，涉及由 `φ`{.Agda}、`a`{.Agda} 与 `b`{.Agda} 构成的 `f`{.Agda}-集合的元素。
+<!--ja-->
+結論は `φ`{.Agda} 自身についての反転であり、`φ`{.Agda}、`a`{.Agda}、`b`{.Agda} から作る `f`{.Agda}-集合の要素にかかわる。
+<!--/-->
+
+```agda
         → (x : V♯)
         → x ∈ᵗ (cupʟ (sglʟ (f φ)) (cupʟ (tree f a) (tree f b))) .fst
         → Of f g φ x
 ```
 
 <!--en-->
-**Proof** The argument is that of `un`{.Agda} with one more case. The singleton is handled by `one`{.Agda}. A member of the union of the two trees lies in `tree f a`{.Agda} or in `tree f b`{.Agda} by `cupʟ-out`{.Agda}, and `ra`{.Agda} or `rb`{.Agda} gives the inversion for that operand. Then `wider`{.Agda} moves it to `φ`{.Agda}, with the inclusions `cupʟ-inl`{.Agda} or `cupʟ-inr`{.Agda} into the inner union, followed by `cupʟ-inr`{.Agda} into the outer one.
+**Proof** The argument is that of `un`{.Agda} with one more case. The outer `cupʟ-out`{.Agda} sends a member to the singleton, handled by `one`{.Agda}, or to the union of the two trees, and a second `cupʟ-out`{.Agda} places it in `tree f a`{.Agda} or in `tree f b`{.Agda}.
 <!--zh-->
-**证明** 论证是 `un`{.Agda} 多出一种情形。单元素集由 `one`{.Agda} 处理。由 `cupʟ-out`{.Agda}，两棵树之并的元素属于 `tree f a`{.Agda} 或 `tree f b`{.Agda}，`ra`{.Agda} 或 `rb`{.Agda} 给出对应运算对象的反演。再由 `wider`{.Agda} 把它移到 `φ`{.Agda}：先用 `cupʟ-inl`{.Agda} 或 `cupʟ-inr`{.Agda} 进入内层的并，再用 `cupʟ-inr`{.Agda} 进入外层的并。
+**证明** 论证是 `un`{.Agda} 多出一种情形。外层的 `cupʟ-out`{.Agda} 把元素分到单元素集，由 `one`{.Agda} 处理，或分到两棵树之并，再由第二个 `cupʟ-out`{.Agda} 把它放进 `tree f a`{.Agda} 或 `tree f b`{.Agda}。
 <!--ja-->
-**証明** 議論は `un`{.Agda} にもう一つ場合を加えたものである。一元集合は `one`{.Agda} が扱う。二つの木の和集合の要素は、`cupʟ-out`{.Agda} により `tree f a`{.Agda} か `tree f b`{.Agda} に属し、`ra`{.Agda} または `rb`{.Agda} がそのオペランドについての反転を与える。次に `wider`{.Agda} がそれを `φ`{.Agda} へ移す。内側の和集合への `cupʟ-inl`{.Agda} または `cupʟ-inr`{.Agda}、続いて外側の和集合への `cupʟ-inr`{.Agda} の包含を用いる。
+**証明** 議論は `un`{.Agda} にもう一つ場合を加えたものである。外側の `cupʟ-out`{.Agda} は要素を一元集合か二つの木の和集合に振り分ける。一元集合は `one`{.Agda} が扱い、和集合の要素は二つ目の `cupʟ-out`{.Agda} により `tree f a`{.Agda} か `tree f b`{.Agda} に置かれる。
 <!--/-->
 
 ```agda
     bin φ a b into ra rb x h = bind♯ (cupʟ-out (sglʟ (f φ)) (cupʟ (tree f a) (tree f b)) x h)
       (⊎-rec (λ e → one φ x e)
          (λ e → bind♯ (cupʟ-out (tree f a) (tree f b) x e)
+```
+
+<!--en-->
+For a member of `tree f a`{.Agda}, `ra`{.Agda} gives the inversion for the operand `a`{.Agda}. Then `wider`{.Agda} moves it to `φ`{.Agda}, with the inclusion `cupʟ-inl`{.Agda} into the inner union followed by `cupʟ-inr`{.Agda} into the outer one.
+<!--zh-->
+对 `tree f a`{.Agda} 的元素，`ra`{.Agda} 给出对运算对象 `a`{.Agda} 的反演。再由 `wider`{.Agda} 把它移到 `φ`{.Agda}：先用 `cupʟ-inl`{.Agda} 进入内层的并，再用 `cupʟ-inr`{.Agda} 进入外层的并。
+<!--ja-->
+`tree f a`{.Agda} の要素については、`ra`{.Agda} がオペランド `a`{.Agda} についての反転を与える。次に `wider`{.Agda} がそれを `φ`{.Agda} へ移す。内側の和集合への包含 `cupʟ-inl`{.Agda}、続いて外側の和集合への `cupʟ-inr`{.Agda} を用いる。
+<!--/-->
+
+```agda
              (⊎-rec (λ ea → wider φ a (λ z hz → into z
                     (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
                       (cupʟ-inl (tree g a) (tree g b) z hz)))
                     (ra x ea))
+```
+
+<!--en-->
+The case of `tree f b`{.Agda} is symmetric, with `rb`{.Agda} and the inclusion `cupʟ-inr`{.Agda} into the inner union.
+<!--zh-->
+`tree f b`{.Agda} 的情形是对称的，用 `rb`{.Agda} 以及进入内层并的包含 `cupʟ-inr`{.Agda}。
+<!--ja-->
+`tree f b`{.Agda} の場合は対称的で、`rb`{.Agda} と内側の和集合への包含 `cupʟ-inr`{.Agda} を用いる。
+<!--/-->
+
+```agda
                 (λ eb → wider φ b (λ z hz → into z
                     (cupʟ-inr (sglʟ (g φ)) (cupʟ (tree g a) (tree g b)) z
                       (cupʟ-inr (tree g a) (tree g b) z hz)))
@@ -1242,6 +1286,17 @@ The proof of `byTag`{.Agda} uses a few helpers, kept in a private block. A formu
       sndUpOf : ∀ {n m'} (φ' : Formula K n) (t : Term K m')
                 (a : Formula K (suc m'))
               → Below φ' → key a ∈ᵗ closure φ'
+```
+
+<!--en-->
+The remaining hypotheses describe the key of the quantified formula: its arity `ar`{.Agda} is the numeral of `m'`{.Agda}, and its payload `p`{.Agda} pairs the code of `t`{.Agda} with the code of `a`{.Agda}.
+<!--zh-->
+其余的假设描述量化公式的键：它的元数 `ar`{.Agda} 是 `m'`{.Agda} 的数码，它的载荷 `p`{.Agda} 把 `t`{.Agda} 的码与 `a`{.Agda} 的码配成对。
+<!--ja-->
+残りの仮定は量化された論理式の鍵を記述する。そのアリティ `ar`{.Agda} は `m'`{.Agda} の数項であり、ペイロード `p`{.Agda} は `t`{.Agda} の符号と `a`{.Agda} の符号を対にする。
+<!--/-->
+
+```agda
               → (ar p : V♯) → # m' ≡ ar
               → pr VCode.⌜ mapTm f t ⌝ᵗ VCode.⌜ mapFo f a ⌝ ≡ p
               → SecondSucc ar p

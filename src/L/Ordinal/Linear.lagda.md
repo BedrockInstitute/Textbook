@@ -103,6 +103,17 @@ A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
 ```agda
 ⊆ᵇ-small : (A B : S) → hasSize ℓ (⊆ᵇ-prop A B)
 ⊆ᵇ-small A B = (∀[ m ∶ ⟪ A ⟫ ] ∈-small (⟪ A ⟫↪ m) B .fst)
+```
+
+<!--en-->
+Both sides are propositions, so `propBiimpl→Equiv`{.Agda} builds the equivalence from two implications. Forward, an inclusion restricted to the named members is converted by `equivFun`{.Agda}. Backward, an element `x`{.Agda} of `A`{.Agda} has a name by `∈-asFiber`{.Agda}, and `invEq`{.Agda} turns the small membership of that name back into membership of `x`{.Agda} in `B`{.Agda}, along the fibre equation.
+<!--zh-->
+两边都是命题，所以 `propBiimpl→Equiv`{.Agda} 由两个蕴含构造等价。正向，限制在被命名成员上的包含经 `equivFun`{.Agda} 转换。反向，`A`{.Agda} 的元素 `x`{.Agda} 由 `∈-asFiber`{.Agda} 有名字，`invEq`{.Agda} 把这个名字的小成员关系沿纤维等式变回 `x`{.Agda} 属于 `B`{.Agda}。
+<!--ja-->
+両辺は命題なので、`propBiimpl→Equiv`{.Agda} が二つの含意から同値を作る。順方向では、名前のついた成員に制限した包含を `equivFun`{.Agda} で変換する。逆方向では、`A`{.Agda} の要素 `x`{.Agda} は `∈-asFiber`{.Agda} により名前をもち、`invEq`{.Agda} がその名前の小さな帰属を、ファイバーの等式に沿って `x`{.Agda} の `B`{.Agda} への帰属に戻す。
+<!--/-->
+
+```agda
   , propBiimpl→Equiv ⟨ ⊆ᵇ-prop A B ⟩isProp (isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
       (λ h m → equivFun (∈-small (⟪ A ⟫↪ m) B .snd) (h (⟪ A ⟫↪ m) (member A m)))
       (λ k x x∈A → subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
@@ -185,6 +196,17 @@ Irrefutability is the argument of the proof: from `¬x`{.Agda} every element of 
 ```agda
   irrefutable : isIrrefutable ∥ X ∥ₚ
   irrefutable ¬x = ¬sub λ x x∈A →
+```
+
+<!--en-->
+Membership of an element `x`{.Agda} of `A`{.Agda} in `B`{.Agda} is a null proposition with the small copy `∈-small`{.Agda}, so `null→stableˢ`{.Agda} reduces it to refuting `¬x∈B`{.Agda}. If `x`{.Agda} were outside `B`{.Agda}, then its name from `∈-asFiber`{.Agda}, with the failure of the small membership, would be an element of `X`{.Agda}, which `¬x`{.Agda} excludes.
+<!--zh-->
+`A`{.Agda} 的元素 `x`{.Agda} 属于 `B`{.Agda} 是有小副本 `∈-small`{.Agda} 的零化命题，所以 `null→stableˢ`{.Agda} 把它化归为反驳 `¬x∈B`{.Agda}。若 `x`{.Agda} 在 `B`{.Agda} 之外，则它由 `∈-asFiber`{.Agda} 得到的名字连同小成员关系的失败，就是 `X`{.Agda} 的元素，而 `¬x`{.Agda} 排除了这一点。
+<!--ja-->
+`A`{.Agda} の要素 `x`{.Agda} の `B`{.Agda} への帰属は小さな複製 `∈-small`{.Agda} をもつ零化命題なので、`null→stableˢ`{.Agda} がそれを `¬x∈B`{.Agda} の反駁に帰着させる。`x`{.Agda} が `B`{.Agda} の外にあるなら、`∈-asFiber`{.Agda} による名前と小さな帰属の不成立の組は `X`{.Agda} の要素になるが、`¬x`{.Agda} はそれを排除する。
+<!--/-->
+
+```agda
     null→stableˢ ((x ∈ˢ B) .fst) (∈-small x B) ((x ∈ˢ B) .snd) λ ¬x∈B →
       ¬x ∣ ∈-asFiber x∈A .fst
          , (λ s → ¬x∈B (subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
@@ -325,20 +347,53 @@ In the inner step, assume the claim for all ordinal elements `B'`{.Agda} of `B`{
 ```
 
 <!--en-->
-The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda} with the small copy `⊆ᵇ-small A B`{.Agda}, so `byCasesˢ`{.Agda} can split on whether `A`{.Agda} is included in `B`{.Agda}. Suppose `A ⊆ᵇ B`{.Agda} and split again on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}. If `B`{.Agda} is not included in `A`{.Agda}, `¬⊆ᵇ→witness`{.Agda} supplies an element of `B`{.Agda} outside `A`{.Agda}, and `fromB`{.Agda} turns it into `A ∈ᵗ B`{.Agda}. If `A`{.Agda} is not included in `B`{.Agda}, the same lemma supplies an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. Each result is injected into the sheaf existential by `∣_∣♯`{.Agda}.
+The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda} with the small copy `⊆ᵇ-small A B`{.Agda}, so `byCasesˢ`{.Agda} can split on whether `A`{.Agda} is included in `B`{.Agda}.
 <!--zh-->
-目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上有小副本 `⊆ᵇ-small A B`{.Agda} 的命题，所以 `byCasesˢ`{.Agda} 可以对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。若 `B`{.Agda} 不包含于 `A`{.Agda}，`¬⊆ᵇ→witness`{.Agda} 给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素，`fromB`{.Agda} 把它变成 `A ∈ᵗ B`{.Agda}。若 `A`{.Agda} 不包含于 `B`{.Agda}，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。每个结果都由 `∣_∣♯`{.Agda} 注入层化存在量化。
+目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上有小副本 `⊆ᵇ-small A B`{.Agda} 的命题，所以 `byCasesˢ`{.Agda} 可以对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。
 <!--ja-->
-ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題で小さな複製 `⊆ᵇ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかで場合分けできる。`A ⊆ᵇ B`{.Agda} とし、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。`B`{.Agda} が `A`{.Agda} に含まれないなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを与え、`fromB`{.Agda} がそれを `A ∈ᵗ B`{.Agda} に変える。`A`{.Agda} が `B`{.Agda} に含まれないなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。それぞれの結果は `∣_∣♯`{.Agda} によって層化存在量化に入れられる。
+ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題で小さな複製 `⊆ᵇ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかで場合分けできる。
 <!--/-->
 
 ```agda
     stepB B IHB ordB =
       byCasesˢ (⊆ᵇ-prop A B) (⊆ᵇ-small A B) (Tri♯ A B) (null∥∥♯ _)
+```
+
+<!--en-->
+Suppose `A ⊆ᵇ B`{.Agda} and split again on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}.
+<!--zh-->
+设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。
+<!--ja-->
+`A ⊆ᵇ B`{.Agda} とし、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。
+<!--/-->
+
+```agda
         (λ A⊆B → byCasesˢ (⊆ᵇ-prop B A) (⊆ᵇ-small B A) (Tri♯ A B) (null∥∥♯ _)
           (λ B⊆A → ∣ inr (inl (ext-⊆ᵇ A⊆B B⊆A)) ∣♯)
+```
+
+<!--en-->
+If `B`{.Agda} is not included in `A`{.Agda}, `¬⊆ᵇ→witness`{.Agda} supplies an element of `B`{.Agda} outside `A`{.Agda}, and `fromB`{.Agda} turns it into `A ∈ᵗ B`{.Agda}.
+<!--zh-->
+若 `B`{.Agda} 不包含于 `A`{.Agda}，`¬⊆ᵇ→witness`{.Agda} 给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素，`fromB`{.Agda} 把它变成 `A ∈ᵗ B`{.Agda}。
+<!--ja-->
+`B`{.Agda} が `A`{.Agda} に含まれないなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを与え、`fromB`{.Agda} がそれを `A ∈ᵗ B`{.Agda} に変える。
+<!--/-->
+
+```agda
           (λ ¬B⊆A → ∣ inl (rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) fromB
                                 (¬⊆ᵇ→witness B A ¬B⊆A)) ∣♯))
+```
+
+<!--en-->
+If `A`{.Agda} is not included in `B`{.Agda}, the same lemma supplies an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. Each result is injected into the sheaf existential by `∣_∣♯`{.Agda}.
+<!--zh-->
+若 `A`{.Agda} 不包含于 `B`{.Agda}，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。每个结果都由 `∣_∣♯`{.Agda} 注入层化存在量化。
+<!--ja-->
+`A`{.Agda} が `B`{.Agda} に含まれないなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。それぞれの結果は `∣_∣♯`{.Agda} によって層化存在量化に入れられる。
+<!--/-->
+
+```agda
         (λ ¬A⊆B → ∣ inr (inr (rec♯ ((B ∈ˢ A) .fst) ((B ∈ˢ A) .snd) fromA
                                    (¬⊆ᵇ→witness A B ¬A⊆B))) ∣♯)
       where

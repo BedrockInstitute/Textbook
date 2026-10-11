@@ -572,20 +572,42 @@ The atomic formulas need the term readings, because their recursive conditions q
 ```
 
 <!--en-->
-**Proof** Forward direction. The reading `cond∈-out`{.Agda} exposes the candidates under a sheaf existential. The target `T .fst ∈ᵗ U .fst`{.Agda} is a truth value, so `recΩ`{.Agda} may open the existential and inspect a candidate package. In the environment `w ∷ v ∷ z ∷ []`{.Agda}, two applications of `tmIs-out`{.Agda} identify `v`{.Agda} with the value of `t`{.Agda} and `w`{.Agda} with that of `u`{.Agda}. Then `subst2`{.Agda} carries the recorded membership of the candidates to the membership between the evaluations.
+**Proof** Forward direction. The target `T .fst ∈ᵗ U .fst`{.Agda} is a truth value, so `recΩ`{.Agda} may open the sheaf existential of candidates and inspect a candidate package. Then `subst2`{.Agda} carries the recorded membership `r`{.Agda} of the candidates to the membership between the evaluations.
 <!--zh-->
-**证明** 正向。读取 `cond∈-out`{.Agda} 在层化存在量化之下给出候选取值。目标 `T .fst ∈ᵗ U .fst`{.Agda} 是真值，所以 `recΩ`{.Agda} 可以打开这个存在量化并检视候选组。在环境 `w ∷ v ∷ z ∷ []`{.Agda} 中，两次使用 `tmIs-out`{.Agda}，把 `v`{.Agda} 等同于 `t`{.Agda} 的值，把 `w`{.Agda} 等同于 `u`{.Agda} 的值。然后 `subst2`{.Agda} 把候选取值之间已记录的成员关系传到两个求值结果之间的成员关系。
+**证明** 正向。目标 `T .fst ∈ᵗ U .fst`{.Agda} 是真值，所以 `recΩ`{.Agda} 可以打开候选取值的层化存在量化并检视候选组。然后 `subst2`{.Agda} 把候选取值之间已记录的成员关系 `r`{.Agda} 传到两个求值结果之间的成员关系。
 <!--ja-->
-**証明** 順方向。読み取り `cond∈-out`{.Agda} は候補を層化存在量化の下に取り出す。目標 `T .fst ∈ᵗ U .fst`{.Agda} は真理値なので、`recΩ`{.Agda} はこの存在量化を開いて候補の組を調べられる。環境 `w ∷ v ∷ z ∷ []`{.Agda} で `tmIs-out`{.Agda} を二度使い、`v`{.Agda} を `t`{.Agda} の値と、`w`{.Agda} を `u`{.Agda} の値と同一視する。そして `subst2`{.Agda} が、候補の間に記録された帰属を二つの評価の間の帰属へ運ぶ。
+**証明** 順方向。目標 `T .fst ∈ᵗ U .fst`{.Agda} は真理値なので、`recΩ`{.Agda} は候補の層化存在量化を開いて候補の組を調べられる。そして `subst2`{.Agda} が、候補の間に記録された帰属 `r`{.Agda} を二つの評価の間の帰属へ運ぶ。
 <!--/-->
 
 ```agda
     fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (t ∈̇ u)) ⟩♯ → T .fst ∈ᵗ U .fst
     fwd h = recΩ (T .fst ∈ U .fst)
       (λ { (v , (w , (ht , (hu , r)))) → subst2 (λ p s → p ∈ᵗ s)
+```
+
+<!--en-->
+The two paths of the transport come from the readings. In the environment `w ∷ v ∷ z ∷ []`{.Agda}, two applications of `tmIs-out`{.Agda} identify `v`{.Agda} with the value of `t`{.Agda} and `w`{.Agda} with that of `u`{.Agda}.
+<!--zh-->
+传输所用的两条路径来自读取。在环境 `w ∷ v ∷ z ∷ []`{.Agda} 中，两次使用 `tmIs-out`{.Agda}，把 `v`{.Agda} 等同于 `t`{.Agda} 的值，把 `w`{.Agda} 等同于 `u`{.Agda} 的值。
+<!--ja-->
+輸送に使う二つのパスは読み取りから来る。環境 `w ∷ v ∷ z ∷ []`{.Agda} で `tmIs-out`{.Agda} を二度使い、`v`{.Agda} を `t`{.Agda} の値と、`w`{.Agda} を `u`{.Agda} の値と同一視する。
+<!--/-->
+
+```agda
         (tmIs-out t δ (w ∷ v ∷ z ∷ []) (suc zero) (suc (suc zero)) q ht)
         (tmIs-out u δ (w ∷ v ∷ z ∷ []) zero (suc (suc zero)) q hu)
         r })
+```
+
+<!--en-->
+The candidates themselves are exposed under a sheaf existential by the reading `cond∈-out`{.Agda}.
+<!--zh-->
+候选取值本身由读取 `cond∈-out`{.Agda} 在层化存在量化之下给出。
+<!--ja-->
+候補そのものは、読み取り `cond∈-out`{.Agda} が層化存在量化の下に取り出す。
+<!--/-->
+
+```agda
       (cond∈-out B (mapTm intoL t) (mapTm intoL u) z h)
 ```
 
@@ -646,19 +668,41 @@ The forward map `fwd`{.Agda} goes from the recursive condition to a path between
 ```
 
 <!--en-->
-**Proof** Forward direction. The target is the truth value `PathΩ (T .fst) (U .fst)`{.Agda}, so `recΩ`{.Agda} can open the sheaf existential of candidates. If the readings give `ht : v .fst ≡ T .fst`{.Agda} and `hu : w .fst ≡ U .fst`{.Agda}, and the candidate relation is `r : v .fst ≡ w .fst`{.Agda}, then the required path is `sym ht ∙ r ∙ hu`{.Agda}. It travels from the value of `t`{.Agda} back to its candidate, crosses the recorded equation, and then forward to the value of `u`{.Agda}.
+**Proof** Forward direction. The target is the truth value `PathΩ (T .fst) (U .fst)`{.Agda}, so `recΩ`{.Agda} can open the sheaf existential of candidates.
 <!--zh-->
-**证明** 正向。目标是真值 `PathΩ (T .fst) (U .fst)`{.Agda}，所以 `recΩ`{.Agda} 可以打开候选的层化存在量化。若两个读取给出 `ht : v .fst ≡ T .fst`{.Agda} 与 `hu : w .fst ≡ U .fst`{.Agda}，而候选间的关系是 `r : v .fst ≡ w .fst`{.Agda}，则所需的路径是 `sym ht ∙ r ∙ hu`{.Agda}。它从 `t`{.Agda} 的值回到它的候选，跨过已记录的等式，再前行到 `u`{.Agda} 的值。
+**证明** 正向。目标是真值 `PathΩ (T .fst) (U .fst)`{.Agda}，所以 `recΩ`{.Agda} 可以打开候选的层化存在量化。
 <!--ja-->
-**証明** 順方向。目標は真理値 `PathΩ (T .fst) (U .fst)`{.Agda} なので、`recΩ`{.Agda} は候補の層化存在量化を開ける。読み取りが `ht : v .fst ≡ T .fst`{.Agda} と `hu : w .fst ≡ U .fst`{.Agda} を与え、候補の間の関係が `r : v .fst ≡ w .fst`{.Agda} なら、求めるパスは `sym ht ∙ r ∙ hu`{.Agda} である。それは `t`{.Agda} の値からその候補へ戻り、記録された等式を渡り、さらに `u`{.Agda} の値へ進む。
+**証明** 順方向。目標は真理値 `PathΩ (T .fst) (U .fst)`{.Agda} なので、`recΩ`{.Agda} は候補の層化存在量化を開ける。
 <!--/-->
 
 ```agda
     fwd h = recΩ (PathΩ (T .fst) (U .fst))
       (λ { (v , (w , (ht , (hu , r)))) →
+```
+
+<!--en-->
+If the readings give `ht : v .fst ≡ T .fst`{.Agda} and `hu : w .fst ≡ U .fst`{.Agda}, and the candidate relation is `r : v .fst ≡ w .fst`{.Agda}, then the required path is `sym ht ∙ r ∙ hu`{.Agda}. It travels from the value of `t`{.Agda} back to its candidate, crosses the recorded equation, and then forward to the value of `u`{.Agda}.
+<!--zh-->
+若两个读取给出 `ht : v .fst ≡ T .fst`{.Agda} 与 `hu : w .fst ≡ U .fst`{.Agda}，而候选间的关系是 `r : v .fst ≡ w .fst`{.Agda}，则所需的路径是 `sym ht ∙ r ∙ hu`{.Agda}。它从 `t`{.Agda} 的值回到它的候选，跨过已记录的等式，再前行到 `u`{.Agda} 的值。
+<!--ja-->
+読み取りが `ht : v .fst ≡ T .fst`{.Agda} と `hu : w .fst ≡ U .fst`{.Agda} を与え、候補の間の関係が `r : v .fst ≡ w .fst`{.Agda} なら、求めるパスは `sym ht ∙ r ∙ hu`{.Agda} である。それは `t`{.Agda} の値からその候補へ戻り、記録された等式を渡り、さらに `u`{.Agda} の値へ進む。
+<!--/-->
+
+```agda
           sym (tmIs-out t δ (w ∷ v ∷ z ∷ []) (suc zero) (suc (suc zero)) q ht)
         ∙ r
         ∙ tmIs-out u δ (w ∷ v ∷ z ∷ []) zero (suc (suc zero)) q hu })
+```
+
+<!--en-->
+The candidates are exposed by the reading `cond≐-out`{.Agda}, as in the case of membership.
+<!--zh-->
+候选由读取 `cond≐-out`{.Agda} 给出，与成员关系的情形相同。
+<!--ja-->
+候補は、帰属の場合と同じく、読み取り `cond≐-out`{.Agda} が取り出す。
+<!--/-->
+
+```agda
       (cond≐-out B (mapTm intoL t) (mapTm intoL u) z h)
 ```
 
@@ -739,19 +783,41 @@ The forward map `fwd`{.Agda} goes from the recursive condition to inner satisfac
 ```
 
 <!--en-->
-Backward direction. The semantic witness is available only inside the inner existential, so the construction is mapped over it by `map♯`{.Agda}, and no choice of a witness escapes. A witness `x`{.Agda} is already an element of the restricted carrier, with its set `x .fst`{.Agda} and its membership proof `x .snd`{.Agda}. The recursive condition is witnessed by `intoL x`{.Agda} together with the canonical environment `envFor (x ∷ δ)`{.Agda}. The inward reading `consAtL-in`{.Agda} certifies this extension from the three equations of that lemma, and the induction hypothesis is read backwards to turn inner satisfaction into membership of the canonical environment in the subformula's set.
+Backward direction. The semantic witness is available only inside the inner existential, so the construction is mapped over it by `map♯`{.Agda}, and no choice of a witness escapes. A witness `x`{.Agda} is already an element of the restricted carrier, with its set `x .fst`{.Agda} and its membership proof `x .snd`{.Agda}. The recursive condition is witnessed by `intoL x`{.Agda} together with the canonical environment `envFor (x ∷ δ)`{.Agda}.
 <!--zh-->
-反向。语义见证只在内部存在量化之内可得，所以构造用 `map♯`{.Agda} 施于其上，没有任何见证的选取逃出这个量化。见证 `x`{.Agda} 本来就是受限载体的元素，带有集合 `x .fst`{.Agda} 与成员关系证明 `x .snd`{.Agda}。递归条件的见证是 `intoL x`{.Agda} 加上典范环境 `envFor (x ∷ δ)`{.Agda}。向内的读取 `consAtL-in`{.Agda} 由该引理的三个等式证明这个扩张，归纳假设则反过来读，把内部满足关系变成典范环境属于子公式之集的成员关系。
+反向。语义见证只在内部存在量化之内可得，所以构造用 `map♯`{.Agda} 施于其上，没有任何见证的选取逃出这个量化。见证 `x`{.Agda} 本来就是受限载体的元素，带有集合 `x .fst`{.Agda} 与成员关系证明 `x .snd`{.Agda}。递归条件的见证是 `intoL x`{.Agda} 加上典范环境 `envFor (x ∷ δ)`{.Agda}。
 <!--ja-->
-逆方向。意味の側の証人は内部の存在量化の内側でしか得られないので、構成は `map♯`{.Agda} でその上に写され、証人の選択は外に出ない。証人 `x`{.Agda} は初めから制限された台の要素であり、集合 `x .fst`{.Agda} と帰属の証明 `x .snd`{.Agda} をもつ。再帰条件の証人は `intoL x`{.Agda} と正準環境 `envFor (x ∷ δ)`{.Agda} である。内向きの読み取り `consAtL-in`{.Agda} がこの補題の三つの等式からこの拡張を保証し、帰納法の仮定を逆向きに読んで、内部の充足を正準環境が部分式の集合に属することに変える。
+逆方向。意味の側の証人は内部の存在量化の内側でしか得られないので、構成は `map♯`{.Agda} でその上に写され、証人の選択は外に出ない。証人 `x`{.Agda} は初めから制限された台の要素であり、集合 `x .fst`{.Agda} と帰属の証明 `x .snd`{.Agda} をもつ。再帰条件の証人は `intoL x`{.Agda} と正準環境 `envFor (x ∷ δ)`{.Agda} である。
 <!--/-->
 
 ```agda
     bwd : ⟨ δ ⊨ᴮ (∃̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇ a)) ⟩♯
     bwd h = cond∃-in B (mapFo intoL a) z (map♯
       (λ { (x , ha) → intoL x , (x .snd , (envFor (x ∷ δ)
+```
+
+<!--en-->
+The inward reading `consAtL-in`{.Agda} certifies this extension from the three equations of that lemma.
+<!--zh-->
+向内的读取 `consAtL-in`{.Agda} 由该引理的三个等式证明这个扩张。
+<!--ja-->
+内向きの読み取り `consAtL-in`{.Agda} が、この補題の三つの等式からこの拡張を保証する。
+<!--/-->
+
+```agda
          , ( consAtL-in δ x (envFor (x ∷ δ) ∷ intoL x ∷ z ∷ [])
                zero (suc zero) (suc (suc zero)) q refl (envFor-graph (x ∷ δ))
+```
+
+<!--en-->
+The induction hypothesis is read backwards to turn inner satisfaction into membership of the canonical environment in the subformula's set.
+<!--zh-->
+归纳假设则反过来读，把内部满足关系变成典范环境属于子公式之集的成员关系。
+<!--ja-->
+帰納法の仮定を逆向きに読んで、内部の充足を正準環境が部分式の集合に属することに変える。
+<!--/-->
+
+```agda
            , subst ⟨_⟩♯ (sym (ia (x ∷ δ) (envFor (x ∷ δ))
                (envFor-graph (x ∷ δ)))) ha ))) })
       h)
@@ -788,20 +854,42 @@ Backward direction. The semantic witness is available only inside the inner exis
 ```
 
 <!--en-->
-Backward direction. Given the inner universal statement `k`{.Agda} and an arbitrary `x`{.Agda}, `e`{.Agda}, `x∈B`{.Agda} and proof `hc`{.Agda} of the extension predicate, form the inner element `(x .fst , x∈B)`{.Agda}. Then `consAtL-out`{.Agda} shows that `e`{.Agda} has the graph of `(x .fst , x∈B) ∷ δ`{.Agda}, and the induction hypothesis, read backwards, converts the value of `k`{.Agda} at this element into membership of `e`{.Agda} in the set of the subformula.
+Backward direction. Given the inner universal statement `k`{.Agda} and an arbitrary `x`{.Agda}, `e`{.Agda}, `x∈B`{.Agda} and proof `hc`{.Agda} of the extension predicate, form the inner element `(x .fst , x∈B)`{.Agda}.
 <!--zh-->
-反向。给定内部全称命题 `k`{.Agda}，以及任意的 `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda} 和扩张谓词的证明 `hc`{.Agda}，构造内部元素 `(x .fst , x∈B)`{.Agda}。然后 `consAtL-out`{.Agda} 表明 `e`{.Agda} 的图是 `(x .fst , x∈B) ∷ δ`{.Agda} 的图，归纳假设反过来读，把 `k`{.Agda} 在该元素处的值转换为 `e`{.Agda} 属于子公式之集的成员关系。
+反向。给定内部全称命题 `k`{.Agda}，以及任意的 `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda} 和扩张谓词的证明 `hc`{.Agda}，构造内部元素 `(x .fst , x∈B)`{.Agda}。
 <!--ja-->
-逆方向。内部の全称命題 `k`{.Agda} と、任意の `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、拡張の述語の証明 `hc`{.Agda} が与えられたとき、内部の要素 `(x .fst , x∈B)`{.Agda} を作る。すると `consAtL-out`{.Agda} は `e`{.Agda} が `(x .fst , x∈B) ∷ δ`{.Agda} のグラフをもつことを示し、帰納法の仮定を逆向きに読んで、`k`{.Agda} のこの要素での値を `e`{.Agda} が部分式の集合に属することに変える。
+逆方向。内部の全称命題 `k`{.Agda} と、任意の `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、拡張の述語の証明 `hc`{.Agda} が与えられたとき、内部の要素 `(x .fst , x∈B)`{.Agda} を作る。
 <!--/-->
 
 ```agda
     bwd : ⟨ δ ⊨ᴮ (∀̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇ a)) ⟩♯
     bwd k = cond∀-in B (mapFo intoL a) z
       (λ x e x∈B hc → subst ⟨_⟩♯
+```
+
+<!--en-->
+Then `consAtL-out`{.Agda} shows that `e`{.Agda} has the graph of `(x .fst , x∈B) ∷ δ`{.Agda}. Along this, the induction hypothesis, read backwards, identifies inner satisfaction at that environment with membership of `e`{.Agda} in the set of the subformula.
+<!--zh-->
+然后 `consAtL-out`{.Agda} 表明 `e`{.Agda} 的图是 `(x .fst , x∈B) ∷ δ`{.Agda} 的图。沿此，反过来读的归纳假设把该环境处的内部满足关系等同于 `e`{.Agda} 属于子公式之集的成员关系。
+<!--ja-->
+すると `consAtL-out`{.Agda} は `e`{.Agda} が `(x .fst , x∈B) ∷ δ`{.Agda} のグラフをもつことを示す。これに沿って、逆向きに読んだ帰納法の仮定が、その環境での内部の充足を `e`{.Agda} が部分式の集合に属することと同一視する。
+<!--/-->
+
+```agda
         (sym (ia ((x .fst , x∈B) ∷ δ) e
           (consAtL-out δ (x .fst , x∈B) (e ∷ x ∷ z ∷ [])
             zero (suc zero) (suc (suc zero)) q refl hc)))
+```
+
+<!--en-->
+The inner satisfaction is the value of `k`{.Agda} at the inner element.
+<!--zh-->
+这个内部满足关系就是 `k`{.Agda} 在该内部元素处的值。
+<!--ja-->
+その内部の充足は、`k`{.Agda} のこの内部の要素での値である。
+<!--/-->
+
+```agda
         (k (x .fst , x∈B)))
 ```
 
@@ -822,20 +910,42 @@ Backward direction. Given the inner universal statement `k`{.Agda} and an arbitr
 ```
 
 <!--en-->
-**Proof** Forward direction. The reading `cond∃∈-out`{.Agda} gives the set `w`{.Agda}, its reading as the value of `t`{.Agda}, and a further sheaf existential over `x`{.Agda}, `e`{.Agda} and the proofs. The proof continues with `bind♯`{.Agda} and then `map♯`{.Agda}. The witness is `(x .fst , x∈B)`{.Agda}. The membership `x∈w`{.Agda} is moved to the value of `t`{.Agda} by `tmIs-out`{.Agda}, and, as in the unbounded case, `consAtL-out`{.Agda} and the induction hypothesis convert the recorded membership of `e`{.Agda} into inner satisfaction of the subformula.
+**Proof** Forward direction. The reading `cond∃∈-out`{.Agda} gives the set `w`{.Agda}, its reading `hw`{.Agda} as the value of `t`{.Agda}, and a further sheaf existential over `x`{.Agda}, `e`{.Agda} and the proofs. The proof continues with `bind♯`{.Agda} and then `map♯`{.Agda}.
 <!--zh-->
-**证明** 正向。读取 `cond∃∈-out`{.Agda} 给出集合 `w`{.Agda}、它作为 `t`{.Agda} 的值的读取，以及关于 `x`{.Agda}、`e`{.Agda} 和各证明的又一重层化存在量化。证明接着用 `bind♯`{.Agda} 再用 `map♯`{.Agda} 继续。见证是 `(x .fst , x∈B)`{.Agda}。成员关系 `x∈w`{.Agda} 由 `tmIs-out`{.Agda} 移到 `t`{.Agda} 的值上；与无界情形一样，`consAtL-out`{.Agda} 与归纳假设把已记录的 `e`{.Agda} 的成员关系转换为子公式的内部满足关系。
+**证明** 正向。读取 `cond∃∈-out`{.Agda} 给出集合 `w`{.Agda}、它作为 `t`{.Agda} 的值的读取 `hw`{.Agda}，以及关于 `x`{.Agda}、`e`{.Agda} 和各证明的又一重层化存在量化。证明接着用 `bind♯`{.Agda} 再用 `map♯`{.Agda} 继续。
 <!--ja-->
-**証明** 順方向。読み取り `cond∃∈-out`{.Agda} は集合 `w`{.Agda}、それが `t`{.Agda} の値であるという読み取り、`x`{.Agda}、`e`{.Agda} と各証明についてのさらなる層化存在量化を与える。証明は `bind♯`{.Agda} に続けて `map♯`{.Agda} で進む。証人は `(x .fst , x∈B)`{.Agda} である。帰属 `x∈w`{.Agda} は `tmIs-out`{.Agda} によって `t`{.Agda} の値に移され、非有界の場合と同様に、`consAtL-out`{.Agda} と帰納法の仮定が `e`{.Agda} についての記録された帰属を部分式の内部の充足に変える。
+**証明** 順方向。読み取り `cond∃∈-out`{.Agda} は集合 `w`{.Agda}、それが `t`{.Agda} の値であるという読み取り `hw`{.Agda}、`x`{.Agda}、`e`{.Agda} と各証明についてのさらなる層化存在量化を与える。証明は `bind♯`{.Agda} に続けて `map♯`{.Agda} で進む。
 <!--/-->
 
 ```agda
     fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∃̇∈ t a) ⟩♯
     fwd h = bind♯ (cond∃∈-out B (mapTm intoL t) (mapFo intoL a) z h)
       (λ { (w , (hw , hb)) → map♯
+```
+
+<!--en-->
+The witness is `(x .fst , x∈B)`{.Agda}. The membership `x∈w`{.Agda} is moved to the value of `t`{.Agda} by `tmIs-out`{.Agda}.
+<!--zh-->
+见证是 `(x .fst , x∈B)`{.Agda}。成员关系 `x∈w`{.Agda} 由 `tmIs-out`{.Agda} 移到 `t`{.Agda} 的值上。
+<!--ja-->
+証人は `(x .fst , x∈B)`{.Agda} である。帰属 `x∈w`{.Agda} は `tmIs-out`{.Agda} によって `t`{.Agda} の値に移される。
+<!--/-->
+
+```agda
         (λ { (x , ((x∈B , x∈w) , (e , (hc , he)))) → (x .fst , x∈B)
            , ( subst (λ s → x .fst ∈ᵗ s)
                  (tmIs-out t δ (w ∷ z ∷ []) zero (suc zero) q hw) x∈w
+```
+
+<!--en-->
+As in the unbounded case, `consAtL-out`{.Agda} and the induction hypothesis convert the recorded membership of `e`{.Agda} into inner satisfaction of the subformula.
+<!--zh-->
+与无界情形一样，`consAtL-out`{.Agda} 与归纳假设把已记录的 `e`{.Agda} 的成员关系转换为子公式的内部满足关系。
+<!--ja-->
+非有界の場合と同様に、`consAtL-out`{.Agda} と帰納法の仮定が `e`{.Agda} についての記録された帰属を部分式の内部の充足に変える。
+<!--/-->
+
+```agda
              , subst ⟨_⟩♯ (ia ((x .fst , x∈B) ∷ δ) e
                  (consAtL-out δ (x .fst , x∈B) (e ∷ x ∷ w ∷ z ∷ [])
                    zero (suc zero) (suc (suc (suc zero))) q refl hc)) he ) })
@@ -843,11 +953,11 @@ Backward direction. Given the inner universal statement `k`{.Agda} and an arbitr
 ```
 
 <!--en-->
-Backward direction. The inner existential is mapped over by `map♯`{.Agda}. Its witness `x`{.Agda} yields the set `intoL T`{.Agda} for the bounding term, read as the value of `t`{.Agda} by `tmIs-in`{.Agda} with `refl`{.Agda}. The member of the bounded condition is `intoL x`{.Agda}, with the proofs `x .snd`{.Agda} and `hx`{.Agda} of membership in `B`{.Agda} and in `T`{.Agda}, together with the canonical environment `envFor (x ∷ δ)`{.Agda}, certified by `consAtL-in`{.Agda} and the backward induction hypothesis.
+Backward direction. The inner existential is mapped over by `map♯`{.Agda}. Its witness `x`{.Agda} yields the set `intoL T`{.Agda} for the bounding term, read as the value of `t`{.Agda} by `tmIs-in`{.Agda} with `refl`{.Agda}.
 <!--zh-->
-反向。对内部存在量化用 `map♯`{.Agda}。它的见证 `x`{.Agda} 给出界定词项的集合 `intoL T`{.Agda}，并由 `tmIs-in`{.Agda} 以 `refl`{.Agda} 把它读作 `t`{.Agda} 的值。有界条件的成员是 `intoL x`{.Agda}，带有它属于 `B`{.Agda} 与属于 `T`{.Agda} 的证明 `x .snd`{.Agda} 和 `hx`{.Agda}，再加上典范环境 `envFor (x ∷ δ)`{.Agda}，后者由 `consAtL-in`{.Agda} 与反向使用的归纳假设来保证。
+反向。对内部存在量化用 `map♯`{.Agda}。它的见证 `x`{.Agda} 给出界定词项的集合 `intoL T`{.Agda}，并由 `tmIs-in`{.Agda} 以 `refl`{.Agda} 把它读作 `t`{.Agda} 的值。
 <!--ja-->
-逆方向。内部の存在量化に `map♯`{.Agda} を適用する。その証人 `x`{.Agda} から、限定する項のための集合 `intoL T`{.Agda} が得られ、`tmIs-in`{.Agda} に `refl`{.Agda} を渡して `t`{.Agda} の値と読まれる。有界条件の要素は `intoL x`{.Agda} であり、`B`{.Agda} と `T`{.Agda} への帰属の証明 `x .snd`{.Agda} と `hx`{.Agda}、さらに `consAtL-in`{.Agda} と逆向きに使う帰納法の仮定で保証される正準環境 `envFor (x ∷ δ)`{.Agda} を伴う。
+逆方向。内部の存在量化に `map♯`{.Agda} を適用する。その証人 `x`{.Agda} から、限定する項のための集合 `intoL T`{.Agda} が得られ、`tmIs-in`{.Agda} に `refl`{.Agda} を渡して `t`{.Agda} の値と読まれる。
 <!--/-->
 
 ```agda
@@ -855,10 +965,43 @@ Backward direction. The inner existential is mapped over by `map♯`{.Agda}. Its
     bwd h = cond∃∈-in B (mapTm intoL t) (mapFo intoL a) z (map♯
       (λ { (x , (hx , ha)) → intoL T
          , ( tmIs-in t δ (intoL T ∷ z ∷ []) zero (suc zero) q refl
+```
+
+<!--en-->
+The member of the bounded condition is `intoL x`{.Agda}, with the proofs `x .snd`{.Agda} and `hx`{.Agda} of membership in `B`{.Agda} and in `T`{.Agda}, together with the canonical environment `envFor (x ∷ δ)`{.Agda}.
+<!--zh-->
+有界条件的成员是 `intoL x`{.Agda}，带有它属于 `B`{.Agda} 与属于 `T`{.Agda} 的证明 `x .snd`{.Agda} 和 `hx`{.Agda}，再加上典范环境 `envFor (x ∷ δ)`{.Agda}。
+<!--ja-->
+有界条件の要素は `intoL x`{.Agda} であり、`B`{.Agda} と `T`{.Agda} への帰属の証明 `x .snd`{.Agda} と `hx`{.Agda}、さらに正準環境 `envFor (x ∷ δ)`{.Agda} を伴う。
+<!--/-->
+
+```agda
            , ∣ intoL x , ((x .snd , hx) , (envFor (x ∷ δ)
+```
+
+<!--en-->
+The reading `consAtL-in`{.Agda} certifies that the canonical environment extends the environment of the free variables by `intoL x`{.Agda}.
+<!--zh-->
+读取 `consAtL-in`{.Agda} 保证典范环境是自由变元的环境经 `intoL x`{.Agda} 扩张所得。
+<!--ja-->
+読み取り `consAtL-in`{.Agda} が、正準環境は自由変数の環境を `intoL x`{.Agda} で拡張したものであることを保証する。
+<!--/-->
+
+```agda
              , ( consAtL-in δ x (envFor (x ∷ δ) ∷ intoL x ∷ intoL T ∷ z ∷ [])
                    zero (suc zero) (suc (suc (suc zero))) q refl
                    (envFor-graph (x ∷ δ))
+```
+
+<!--en-->
+The backward induction hypothesis turns the inner satisfaction `ha`{.Agda} into membership of the canonical environment in the set of the subformula.
+<!--zh-->
+反向使用的归纳假设把内部满足关系 `ha`{.Agda} 变成典范环境属于子公式之集的成员关系。
+<!--ja-->
+逆向きに使う帰納法の仮定が、内部の充足 `ha`{.Agda} を正準環境が部分式の集合に属することに変える。
+<!--/-->
+
+```agda
                , subst ⟨_⟩♯ (sym (ia (x ∷ δ) (envFor (x ∷ δ))
                    (envFor-graph (x ∷ δ)))) ha ))) ∣♯ ) })
       h)
@@ -881,38 +1024,82 @@ Backward direction. The inner existential is mapped over by `map♯`{.Agda}. Its
 ```
 
 <!--en-->
-**Proof** Forward direction. Given the recursive condition `h`{.Agda}, an inner element `x`{.Agda} and its membership `hx`{.Agda} in the value `T`{.Agda}, apply `cond∀∈-out`{.Agda} with the set `intoL T`{.Agda}, which `tmIs-in`{.Agda} reads as the value of `t`{.Agda}. Take `intoL x`{.Agda}, the canonical environment `envFor (x ∷ δ)`{.Agda} and the memberships `x .snd`{.Agda} and `hx`{.Agda}, with the extension predicate supplied by `consAtL-in`{.Agda}. The induction hypothesis converts the resulting membership into inner satisfaction.
+**Proof** Forward direction. Let the recursive condition `h`{.Agda}, an inner element `x`{.Agda} and its membership `hx`{.Agda} in the value `T`{.Agda} be given. The goal is inner satisfaction, which the induction hypothesis converts from a membership of the canonical environment.
 <!--zh-->
-**证明** 正向。给定递归条件 `h`{.Agda}、内部元素 `x`{.Agda} 及其属于值 `T`{.Agda} 的成员关系 `hx`{.Agda}，用集合 `intoL T`{.Agda} 应用 `cond∀∈-out`{.Agda}，`tmIs-in`{.Agda} 把它读作 `t`{.Agda} 的值。取 `intoL x`{.Agda}、典范环境 `envFor (x ∷ δ)`{.Agda} 和成员关系 `x .snd`{.Agda}、`hx`{.Agda}，扩张谓词由 `consAtL-in`{.Agda} 提供。归纳假设把所得的成员关系转换为内部满足关系。
+**证明** 正向。设给定递归条件 `h`{.Agda}、内部元素 `x`{.Agda} 及其属于值 `T`{.Agda} 的成员关系 `hx`{.Agda}。目标是内部满足关系，归纳假设由典范环境的成员关系把它转换出来。
 <!--ja-->
-**証明** 順方向。再帰条件 `h`{.Agda}、内部の要素 `x`{.Agda} とその値 `T`{.Agda} への帰属 `hx`{.Agda} が与えられたとき、集合 `intoL T`{.Agda} で `cond∀∈-out`{.Agda} を適用する。この集合は `tmIs-in`{.Agda} により `t`{.Agda} の値と読める。`intoL x`{.Agda}、正準環境 `envFor (x ∷ δ)`{.Agda}、帰属 `x .snd`{.Agda} と `hx`{.Agda} をとり、拡張の述語は `consAtL-in`{.Agda} が供給する。帰納法の仮定が得られた帰属を内部の充足に変える。
+**証明** 順方向。再帰条件 `h`{.Agda}、内部の要素 `x`{.Agda} とその値 `T`{.Agda} への帰属 `hx`{.Agda} が与えられたとする。目標は内部の充足であり、帰納法の仮定が正準環境の帰属からそれへ変換する。
 <!--/-->
 
 ```agda
     fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯
     fwd h x hx = subst ⟨_⟩♯ (ia (x ∷ δ) (envFor (x ∷ δ)) (envFor-graph (x ∷ δ)))
+```
+
+<!--en-->
+That membership comes from `cond∀∈-out`{.Agda}, applied with the set `intoL T`{.Agda}, which `tmIs-in`{.Agda} reads as the value of `t`{.Agda}.
+<!--zh-->
+这个成员关系来自 `cond∀∈-out`{.Agda}，它以集合 `intoL T`{.Agda} 应用，`tmIs-in`{.Agda} 把该集合读作 `t`{.Agda} 的值。
+<!--ja-->
+その帰属は、集合 `intoL T`{.Agda} で適用した `cond∀∈-out`{.Agda} から来る。この集合は `tmIs-in`{.Agda} により `t`{.Agda} の値と読める。
+<!--/-->
+
+```agda
       (cond∀∈-out B (mapTm intoL t) (mapFo intoL a) z h (intoL T)
         (tmIs-in t δ (intoL T ∷ z ∷ []) zero (suc zero) q refl)
+```
+
+<!--en-->
+The remaining arguments are `intoL x`{.Agda}, the canonical environment `envFor (x ∷ δ)`{.Agda} and the memberships `x .snd`{.Agda} and `hx`{.Agda}, with the extension predicate supplied by `consAtL-in`{.Agda}.
+<!--zh-->
+其余的参数是 `intoL x`{.Agda}、典范环境 `envFor (x ∷ δ)`{.Agda} 和成员关系 `x .snd`{.Agda}、`hx`{.Agda}，扩张谓词由 `consAtL-in`{.Agda} 提供。
+<!--ja-->
+残りの引数は `intoL x`{.Agda}、正準環境 `envFor (x ∷ δ)`{.Agda}、帰属 `x .snd`{.Agda} と `hx`{.Agda} であり、拡張の述語は `consAtL-in`{.Agda} が供給する。
+<!--/-->
+
+```agda
         (intoL x) (envFor (x ∷ δ)) (x .snd) hx
         (consAtL-in δ x (envFor (x ∷ δ) ∷ intoL x ∷ intoL T ∷ z ∷ [])
           zero (suc zero) (suc (suc (suc zero))) q refl (envFor-graph (x ∷ δ))))
 ```
 
 <!--en-->
-Backward direction. Let `w`{.Agda} be a set read as the value of `t`{.Agda}, and let `x`{.Agda}, `e`{.Agda}, `x∈B`{.Agda}, `x∈w`{.Agda} and the extension predicate `hc`{.Agda} be given. The reading `tmIs-out`{.Agda} identifies `w`{.Agda} with `T`{.Agda}, which moves `x∈w`{.Agda} to the value of the bounding term, so the inner universal statement `k`{.Agda} applies to `(x .fst , x∈B)`{.Agda}. The backward induction hypothesis, with `consAtL-out`{.Agda} fixing the graph of `e`{.Agda}, gives membership of `e`{.Agda} in the set of the subformula.
+Backward direction. Let `w`{.Agda} be a set read as the value of `t`{.Agda}, and let `x`{.Agda}, `e`{.Agda}, `x∈B`{.Agda}, `x∈w`{.Agda} and the extension predicate `hc`{.Agda} be given.
 <!--zh-->
-反向。设 `w`{.Agda} 是读作 `t`{.Agda} 的值的集合，并给定 `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、`x∈w`{.Agda} 与扩张谓词 `hc`{.Agda}。读取 `tmIs-out`{.Agda} 把 `w`{.Agda} 等同于 `T`{.Agda}，从而把 `x∈w`{.Agda} 移到界定词项的值上，于是内部全称命题 `k`{.Agda} 可作用于 `(x .fst , x∈B)`{.Agda}。反向使用的归纳假设，配合 `consAtL-out`{.Agda} 确定 `e`{.Agda} 的图，给出 `e`{.Agda} 属于子公式之集的成员关系。
+反向。设 `w`{.Agda} 是读作 `t`{.Agda} 的值的集合，并给定 `x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、`x∈w`{.Agda} 与扩张谓词 `hc`{.Agda}。
 <!--ja-->
-逆方向。`w`{.Agda} を `t`{.Agda} の値と読める集合とし、`x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、`x∈w`{.Agda}、拡張の述語 `hc`{.Agda} が与えられたとする。読み取り `tmIs-out`{.Agda} が `w`{.Agda} を `T`{.Agda} と同一視し、`x∈w`{.Agda} を限定する項の値へ移すので、内部の全称命題 `k`{.Agda} を `(x .fst , x∈B)`{.Agda} に適用できる。逆向きに使う帰納法の仮定が、`consAtL-out`{.Agda} で `e`{.Agda} のグラフを定めた上で、`e`{.Agda} が部分式の集合に属することを与える。
+逆方向。`w`{.Agda} を `t`{.Agda} の値と読める集合とし、`x`{.Agda}、`e`{.Agda}、`x∈B`{.Agda}、`x∈w`{.Agda}、拡張の述語 `hc`{.Agda} が与えられたとする。
 <!--/-->
 
 ```agda
     bwd : ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯
     bwd k = cond∀∈-in B (mapTm intoL t) (mapFo intoL a) z
       (λ w hw x e x∈B x∈w hc → subst ⟨_⟩♯
+```
+
+<!--en-->
+The backward induction hypothesis, with `consAtL-out`{.Agda} fixing the graph of `e`{.Agda}, gives membership of `e`{.Agda} in the set of the subformula from inner satisfaction.
+<!--zh-->
+反向使用的归纳假设，配合 `consAtL-out`{.Agda} 确定 `e`{.Agda} 的图，由内部满足关系给出 `e`{.Agda} 属于子公式之集的成员关系。
+<!--ja-->
+逆向きに使う帰納法の仮定が、`consAtL-out`{.Agda} で `e`{.Agda} のグラフを定めた上で、内部の充足から `e`{.Agda} が部分式の集合に属することを与える。
+<!--/-->
+
+```agda
         (sym (ia ((x .fst , x∈B) ∷ δ) e
           (consAtL-out δ (x .fst , x∈B) (e ∷ x ∷ w ∷ z ∷ [])
             zero (suc zero) (suc (suc (suc zero))) q refl hc)))
+```
+
+<!--en-->
+The inner satisfaction is `k`{.Agda} at `(x .fst , x∈B)`{.Agda}. The reading `tmIs-out`{.Agda} identifies `w`{.Agda} with `T`{.Agda}, which moves `x∈w`{.Agda} to the value of the bounding term, so `k`{.Agda} applies.
+<!--zh-->
+内部满足关系就是 `k`{.Agda} 在 `(x .fst , x∈B)`{.Agda} 处的值。读取 `tmIs-out`{.Agda} 把 `w`{.Agda} 等同于 `T`{.Agda}，从而把 `x∈w`{.Agda} 移到界定词项的值上，于是 `k`{.Agda} 可以应用。
+<!--ja-->
+内部の充足は `(x .fst , x∈B)`{.Agda} での `k`{.Agda} である。読み取り `tmIs-out`{.Agda} が `w`{.Agda} を `T`{.Agda} と同一視し、`x∈w`{.Agda} を限定する項の値へ移すので、`k`{.Agda} を適用できる。
+<!--/-->
+
+```agda
         (k (x .fst , x∈B) (subst (λ s → x .fst ∈ᵗ s)
           (tmIs-out t δ (w ∷ z ∷ []) zero (suc zero) q hw) x∈w)))
 ```
@@ -1123,17 +1310,28 @@ The definable subsets of `B`{.Agda} are those of `DefOf`{.Agda}, defined by sati
 ```
 
 <!--en-->
-**Proof** The equation is a chain of four steps. First `DB.defSet-mem`{.Agda} turns membership in the definable set into satisfaction of `ψ`{.Agda} at the one-entry vector `DB.ι m ∷ []`{.Agda}. Then the relabelling theorem `⊨-map`{.Agda} replaces this by satisfaction of `mapFo DB.ι ψ`{.Agda}, with the constants interpreted by the identity. Reading `Sat-spec`{.Agda} backwards, with the equation `graph-single m`{.Agda}, turns this into membership of the canonical environment in the satisfaction set of `mapFo intoL (mapFo DB.ι ψ)`{.Agda}. Finally `mapFo-fuse`{.Agda} contracts the double relabelling to `asConst`{.Agda}.
+**Proof** The equation is a chain of four steps. First `DB.defSet-mem`{.Agda} turns membership in the definable set into satisfaction of `ψ`{.Agda} at the one-entry vector `DB.ι m ∷ []`{.Agda}. Then the relabelling theorem `⊨-map`{.Agda} replaces this by satisfaction of `mapFo DB.ι ψ`{.Agda}, with the constants interpreted by the identity.
 <!--zh-->
-**证明** 这个等式是四步的链。首先 `DB.defSet-mem`{.Agda} 把属于可定义集合变成 `ψ`{.Agda} 在单项向量 `DB.ι m ∷ []`{.Agda} 处的满足关系。然后改名定理 `⊨-map`{.Agda} 把它换成 `mapFo DB.ι ψ`{.Agda} 的满足关系，其中常元由恒等映射解释。反向读 `Sat-spec`{.Agda}，配合等式 `graph-single m`{.Agda}，把它变成典范环境属于 `mapFo intoL (mapFo DB.ι ψ)`{.Agda} 的满足集。最后 `mapFo-fuse`{.Agda} 把两次改名收缩为 `asConst`{.Agda}。
+**证明** 这个等式是四步的链。首先 `DB.defSet-mem`{.Agda} 把属于可定义集合变成 `ψ`{.Agda} 在单项向量 `DB.ι m ∷ []`{.Agda} 处的满足关系。然后改名定理 `⊨-map`{.Agda} 把它换成 `mapFo DB.ι ψ`{.Agda} 的满足关系，其中常元由恒等映射解释。
 <!--ja-->
-**証明** 等式は四段の連鎖である。まず `DB.defSet-mem`{.Agda} が、定義可能集合への帰属を一項のベクトル `DB.ι m ∷ []`{.Agda} での `ψ`{.Agda} の充足に変える。次に改名の定理 `⊨-map`{.Agda} がこれを、定数を恒等写像で解釈した `mapFo DB.ι ψ`{.Agda} の充足に置き換える。`Sat-spec`{.Agda} を等式 `graph-single m`{.Agda} とともに逆向きに読むと、これは正準環境が `mapFo intoL (mapFo DB.ι ψ)`{.Agda} の充足集合に属することになる。最後に `mapFo-fuse`{.Agda} が二重の改名を `asConst`{.Agda} に縮める。
+**証明** 等式は四段の連鎖である。まず `DB.defSet-mem`{.Agda} が、定義可能集合への帰属を一項のベクトル `DB.ι m ∷ []`{.Agda} での `ψ`{.Agda} の充足に変える。次に改名の定理 `⊨-map`{.Agda} がこれを、定数を恒等写像で解釈した `mapFo DB.ι ψ`{.Agda} の充足に置き換える。
 <!--/-->
 
 ```agda
   defSet-Sat ψ m =
       DB.defSet-mem ψ m
     ∙ sym (⊨-map DB.𝒮M DB.ι id ψ (DB.ι m ∷ []))
+```
+
+<!--en-->
+Reading `Sat-spec`{.Agda} backwards, with the equation `graph-single m`{.Agda}, turns this into membership of the canonical environment in the satisfaction set of `mapFo intoL (mapFo DB.ι ψ)`{.Agda}. Finally `mapFo-fuse`{.Agda} contracts the double relabelling to `asConst`{.Agda}.
+<!--zh-->
+反向读 `Sat-spec`{.Agda}，配合等式 `graph-single m`{.Agda}，把它变成典范环境属于 `mapFo intoL (mapFo DB.ι ψ)`{.Agda} 的满足集。最后 `mapFo-fuse`{.Agda} 把两次改名收缩为 `asConst`{.Agda}。
+<!--ja-->
+`Sat-spec`{.Agda} を等式 `graph-single m`{.Agda} とともに逆向きに読むと、これは正準環境が `mapFo intoL (mapFo DB.ι ψ)`{.Agda} の充足集合に属することになる。最後に `mapFo-fuse`{.Agda} が二重の改名を `asConst`{.Agda} に縮める。
+<!--/-->
+
+```agda
     ∙ sym (Sat-spec (mapFo DB.ι ψ) (DB.ι m ∷ []) (envS B (λ _ → m))
              (graph-single m))
     ∙ cong (λ χ → envS B (λ _ → m) ∈ˢ Sat B χ) (mapFo-fuse ψ)

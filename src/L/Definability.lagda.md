@@ -214,19 +214,41 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 ```
 
 <!--en-->
-**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions; the forward direction gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness.
+**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions. The forward direction eliminates the sheaf existential into the null proposition `¬ ¬ W`{.Agda} by `rec♯`{.Agda}.
 <!--zh-->
-**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向；正向把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}。
+**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向。正向由 `rec♯`{.Agda} 把层化存在量化消去到零化命题 `¬ ¬ W`{.Agda} 中。
 <!--ja-->
-**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。
+**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`rec♯`{.Agda} が層化存在量化を零化命題 `¬ ¬ W`{.Agda} へ除去する。
 <!--/-->
 
 ```agda
     someS B sB = sizeBy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
       (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
+```
+
+<!--en-->
+It gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness: `from`{.Agda} presents the witness by a name, and the small copy of `B`{.Agda} holds at that name, after transport along the equation that `from`{.Agda} supplies.
+<!--zh-->
+它把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}：`from`{.Agda} 用一个名字呈现见证，沿 `from`{.Agda} 提供的等式传输之后，`B`{.Agda} 的小副本在该名字处成立。
+<!--ja-->
+順方向は、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。`from`{.Agda} が証人を名前で提示し、`from`{.Agda} の与える等式に沿って輸送すると、`B`{.Agda} の小さな複製がその名前で成り立つ。
+<!--/-->
+
+```agda
          k ∣ from (u .fst) .fst
            , equivFun (sB (ι (from (u .fst) .fst)) .snd)
                (subst (λ y → ⟨ B y ⟩♯) (sym (from (u .fst) .snd)) (u .snd)) ∣₁)
+```
+
+<!--en-->
+The backward direction turns the double negation into a sheaf existential of a name by `¬¬→∥∥♯₀`{.Agda}, and `map♯`{.Agda} sends the name to its member, reading the property back through `invEq`{.Agda}.
+<!--zh-->
+反向由 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成关于名字的层化存在量化，`map♯`{.Agda} 再把名字送到它的成员，并经 `invEq`{.Agda} 读回性质。
+<!--ja-->
+逆方向では、`¬¬→∥∥♯₀`{.Agda} が二重否定を名前についての層化存在量化に変え、`map♯`{.Agda} が名前をその成員へ送り、`invEq`{.Agda} を通して性質を読み戻す。
+<!--/-->
+
+```agda
       (λ nn → map♯ (λ w → ι (w .fst) , invEq (sB (ι (w .fst)) .snd) (w .snd)) (¬¬→∥∥♯₀ nn))
       where
 ```

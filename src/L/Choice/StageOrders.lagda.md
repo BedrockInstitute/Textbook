@@ -367,17 +367,28 @@ The abbreviation `squash♯′`{.Agda}, for any type `X`{.Agda}.
 ```
 
 <!--en-->
-The record has the relation `_<_`{.Agda} and one field for each component of the proof `o`{.Agda}.
+The record has the relation `_<_`{.Agda} and one field for each component of the proof `o`{.Agda}. The first component of `o`{.Agda} is trichotomy.
 <!--zh-->
-这个记录以关系 `_<_`{.Agda} 为关系字段，证明 `o`{.Agda} 的每个分量对应一个字段。
+这个记录以关系 `_<_`{.Agda} 为关系字段，证明 `o`{.Agda} 的每个分量对应一个字段。`o`{.Agda} 的第一个分量是三分律。
 <!--ja-->
-このレコードは関係 `_<_`{.Agda} と、証明 `o`{.Agda} の各成分に対応するフィールドをもつ。
+このレコードは関係 `_<_`{.Agda} と、証明 `o`{.Agda} の各成分に対応するフィールドをもつ。`o`{.Agda} の第一成分は三分律である。
 <!--/-->
 
 ```agda
   toSWO o = record
     { _<∙_   = _<_
     ; tri∙   = o .fst
+```
+
+<!--en-->
+The remaining components, in order, are irreflexivity, transitivity and well-foundedness.
+<!--zh-->
+其余分量依次是非自反性、传递性与良基性。
+<!--ja-->
+残りの成分は、順に非反射性、推移性、整礎性である。
+<!--/-->
+
+```agda
     ; irr∙   = o .snd .fst
     ; trans∙ = o .snd .snd .fst
     ; wf∙    = o .snd .snd .snd }
@@ -611,17 +622,28 @@ At the induction step, `WB.acc`{.Agda} asks for the accessibility of every prede
 ```
 
 <!--en-->
-The comparison is `_<ᵇ_`{.Agda}. Trichotomy in `C`{.Agda} gives three outcomes for `f u`{.Agda} and `f v`{.Agda}; the strict outcomes are comparisons in `B`{.Agda}, and an equality of images is an equality in `B`{.Agda} by injectivity, which `Tri-map`{.Agda} applies to the middle outcome. Irreflexivity and transitivity are those of `C`{.Agda} at the images, and well-foundedness is `pullAcc`{.Agda}.
+The comparison is `_<ᵇ_`{.Agda}. Trichotomy in `C`{.Agda} gives three outcomes for `f u`{.Agda} and `f v`{.Agda}; the strict outcomes are comparisons in `B`{.Agda}, and an equality of images is an equality in `B`{.Agda} by injectivity, which `Tri-map`{.Agda} applies to the middle outcome.
 <!--zh-->
-比较就是 `_<ᵇ_`{.Agda}。`C`{.Agda} 中的三分律给出 `f u`{.Agda} 与 `f v`{.Agda} 的三种结果；严格的结果就是 `B`{.Agda} 中的比较，像的相等由单射性成为 `B`{.Agda} 中的相等，`Tri-map`{.Agda} 把这一点作用于中间的结果。非自反性与传递性就是 `C`{.Agda} 在像处的非自反性与传递性，良基性则是 `pullAcc`{.Agda}。
+比较就是 `_<ᵇ_`{.Agda}。`C`{.Agda} 中的三分律给出 `f u`{.Agda} 与 `f v`{.Agda} 的三种结果；严格的结果就是 `B`{.Agda} 中的比较，像的相等由单射性成为 `B`{.Agda} 中的相等，`Tri-map`{.Agda} 把这一点作用于中间的结果。
 <!--ja-->
-比較は `_<ᵇ_`{.Agda} である。`C`{.Agda} の三分律が `f u`{.Agda} と `f v`{.Agda} について三つの結果を与える。狭義の結果は `B`{.Agda} での比較であり、像の等しさは単射性により `B`{.Agda} での等しさになる。これを `Tri-map`{.Agda} が中央の結果に適用する。非反射性と推移性は `C`{.Agda} の像での非反射性と推移性であり、整礎性は `pullAcc`{.Agda} である。
+比較は `_<ᵇ_`{.Agda} である。`C`{.Agda} の三分律が `f u`{.Agda} と `f v`{.Agda} について三つの結果を与える。狭義の結果は `B`{.Agda} での比較であり、像の等しさは単射性により `B`{.Agda} での等しさになる。これを `Tri-map`{.Agda} が中央の結果に適用する。
 <!--/-->
 
 ```agda
   pullOrder = record
     { _<∙_   = _<ᵇ_
     ; tri∙   = λ u v → map♯ (Tri-map (λ h → h) (finj u v) (λ h → h)) (triᶜ (f u) (f v))
+```
+
+<!--en-->
+Irreflexivity and transitivity are those of `C`{.Agda} at the images, and well-foundedness is `pullAcc`{.Agda}.
+<!--zh-->
+非自反性与传递性就是 `C`{.Agda} 在像处的非自反性与传递性，良基性则是 `pullAcc`{.Agda}。
+<!--ja-->
+非反射性と推移性は `C`{.Agda} の像での非反射性と推移性であり、整礎性は `pullAcc`{.Agda} である。
+<!--/-->
+
+```agda
     ; irr∙   = λ u h → irrᶜ (f u) h
     ; trans∙ = λ u v z → transᶜ (f u) (f v) (f z)
     ; wf∙    = pullAcc }

@@ -320,34 +320,56 @@ The pair of an input with its value is a constructible set, built by the pairing
 ```
 
 <!--en-->
-**Proof** The hypothesis gives, by `Fo.out`{.Agda}, only a sheaf existential: a witness `z`{.Agda} with `p`{.Agda} equal to the pair of `x`{.Agda} and `z`{.Agda}, and `z`{.Agda} satisfying `graph`{.Agda} at `x`{.Agda}. To use it we eliminate with `rec♯`{.Agda}, which needs the target to be a null proposition. The target is an equality in `S`{.Agda}, a proposition because `S`{.Agda} is a set, and it is null because `S`{.Agda} is a sheaf: `sepSheaf`{.Agda} at `isSheafL`{.Agda} says that elements which agree under an irrefutable hypothesis are equal. Given the witness, `only`{.Agda} identifies `z`{.Agda} with `fn x m`{.Agda}, and `prʟ-fst`{.Agda} identifies the resulting pair with `pairOf x m`{.Agda}. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces the equality in `S`{.Agda} to the equality of underlying sets.
+**Proof** The hypothesis gives, by `Fo.out`{.Agda}, only a sheaf existential: a witness `z`{.Agda} with `p`{.Agda} equal to the pair of `x`{.Agda} and `z`{.Agda}, and `z`{.Agda} satisfying `graph`{.Agda} at `x`{.Agda}. To use it we eliminate with `rec♯`{.Agda}, which needs the target to be a null proposition. The target is an equality in `S`{.Agda}, a proposition because `S`{.Agda} is a set, and it is null because `S`{.Agda} is a sheaf: `sepSheaf`{.Agda} at `isSheafL`{.Agda} says that elements which agree under an irrefutable hypothesis are equal.
 <!--zh-->
-**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是[层]{.term-ref #sheaf}，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为[底层]{.gloss}集合的等式。
+**证明** 由 `Fo.out`{.Agda} 得到的假设只是一个层化存在量化：一个见证 `z`{.Agda}，使 `p`{.Agda} 等于 `x`{.Agda} 与 `z`{.Agda} 的有序对，并且 `z`{.Agda} 在 `x`{.Agda} 处满足 `graph`{.Agda}。要使用它，我们用 `rec♯`{.Agda} 消去，这要求目标是零化命题。目标是 `S`{.Agda} 中的等式；`S`{.Agda} 是集合，所以它是命题，又因为 `S`{.Agda} 是[层]{.term-ref #sheaf}，所以它是零化的：`isSheafL`{.Agda} 处的 `sepSheaf`{.Agda} 说明在不可反驳的假设下一致的元素相等。
 <!--ja-->
-**証明** `Fo.out`{.Agda} から得られる仮定は層化存在量化にすぎない。`p`{.Agda} が `x`{.Agda} と `z`{.Agda} の順序対に等しく、`z`{.Agda} が `x`{.Agda} で `graph`{.Agda} を満たすような証人 `z`{.Agda} である。これを使うために `rec♯`{.Agda} で除去する。これには目標が零化命題であることが要る。目標は `S`{.Agda} の等式で、`S`{.Agda} は集合なので命題であり、`S`{.Agda} が層なので零化的でもある。`isSheafL`{.Agda} における `sepSheaf`{.Agda} は、反論不能な仮定のもとで一致する元が等しいことを述べる。証人が与えられたら、`only`{.Agda} が `z`{.Agda} を `fn x m`{.Agda} と同一視し、`prʟ-fst`{.Agda} が得られた順序対を `pairOf x m`{.Agda} と同一視する。構成可能性は命題なので、`Σ≡Prop`{.Agda} が `S`{.Agda} の等式を基礎集合の等式に帰着させる。
+**証明** `Fo.out`{.Agda} から得られる仮定は層化存在量化にすぎない。`p`{.Agda} が `x`{.Agda} と `z`{.Agda} の順序対に等しく、`z`{.Agda} が `x`{.Agda} で `graph`{.Agda} を満たすような証人 `z`{.Agda} である。これを使うために `rec♯`{.Agda} で除去する。これには目標が零化命題であることが要る。目標は `S`{.Agda} の等式で、`S`{.Agda} は集合なので命題であり、`S`{.Agda} が層なので零化的でもある。`isSheafL`{.Agda} における `sepSheaf`{.Agda} は、反論不能な仮定のもとで一致する元が等しいことを述べる。
 <!--/-->
 
 ```agda
     uniq x m p h = rec♯ ((p ≡ pairOf x m) , isSetS p (pairOf x m))
       (λ P d f → sepSheaf isSheafL P d p (pairOf x m) f)
+```
+
+<!--en-->
+Given the witness, `only`{.Agda} identifies `z`{.Agda} with `fn x m`{.Agda}, and `prʟ-fst`{.Agda} identifies the resulting pair with `pairOf x m`{.Agda}. Constructibility is a proposition, so `Σ≡Prop`{.Agda} reduces the equality in `S`{.Agda} to the equality of underlying sets.
+<!--zh-->
+给定见证后，`only`{.Agda} 把 `z`{.Agda} 等同于 `fn x m`{.Agda}，`prʟ-fst`{.Agda} 再把所得的有序对等同于 `pairOf x m`{.Agda}。可构造性是命题，所以 `Σ≡Prop`{.Agda} 把 `S`{.Agda} 中的等式化归为[底层]{.gloss}集合的等式。
+<!--ja-->
+証人が与えられたら、`only`{.Agda} が `z`{.Agda} を `fn x m`{.Agda} と同一視し、`prʟ-fst`{.Agda} が得られた順序対を `pairOf x m`{.Agda} と同一視する。構成可能性は命題なので、`Σ≡Prop`{.Agda} が `S`{.Agda} の等式を基礎集合の等式に帰着させる。
+<!--/-->
+
+```agda
       (λ t → Σ≡Prop (λ v → (isL v) .snd)
         (t .snd .fst ∙ cong (λ w → pr (x .fst) (w .fst)) (only x m (t .fst) (t .snd .snd))
                      ∙ sym (prʟ-fst x (fn x m))))
+```
+
+<!--en-->
+The sheaf existential itself is `Fo.out`{.Agda} applied to the hypothesis `h`{.Agda}.
+<!--zh-->
+层化存在量化本身就是 `Fo.out`{.Agda} 作用于假设 `h`{.Agda}。
+<!--ja-->
+層化存在量化そのものは、仮定 `h`{.Agda} に `Fo.out`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
       (Fo.out p x h)
 ```
 
 <!--en-->
 ## Collecting the graph
 
-The new recursion has the same domain and the pair formula as its value relation. At an input `x`{.Agda} with a membership proof `m`{.Agda}, the centre is `pairOf x m`{.Agda}: the lemma `Fo.into`{.Agda} shows that it satisfies the pair formula, because its underlying set is the pair of `x`{.Agda} and `fn x m`{.Agda}, and `fn x m`{.Agda} satisfies `graph`{.Agda} by `defines`{.Agda}. The contraction compares an arbitrary candidate, given with its satisfaction proof, to this centre. Equality of the first components is `uniq`{.Agda}, and the satisfaction components are propositions, so `Σ≡Prop`{.Agda} finishes the argument.
+The new recursion has the same domain and the pair formula as its value relation.
 <!--zh-->
 ## 收集函数图
 
-新递归具有同一个定义域，并以有序对公式作为取值关系。在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}：引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的[底层]{.gloss}集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
+新递归具有同一个定义域，并以有序对公式作为取值关系。
 <!--ja-->
 ## グラフを集める
 
-新しい再帰は同じ定義域をもち、順序対の論理式を値の関係とする。所属の証明 `m`{.Agda} をもつ入力 `x`{.Agda} での中心は `pairOf x m`{.Agda} である。補題 `Fo.into`{.Agda} が、これが順序対の論理式を満たすことを示す。その基礎集合が `x`{.Agda} と `fn x m`{.Agda} の順序対であり、`fn x m`{.Agda} が `defines`{.Agda} により `graph`{.Agda} を満たすからである。収縮は、任意の候補をその充足の証明とともにこの中心と比較する。第一成分の等式が `uniq`{.Agda} であり、充足の成分は命題なので、`Σ≡Prop`{.Agda} が議論を完成させる。
+新しい再帰は同じ定義域をもち、順序対の論理式を値の関係とする。
 <!--/-->
 
 ```agda
@@ -355,9 +377,31 @@ The new recursion has the same domain and the pair formula as its value relation
     R = record
       { dom   = dom
       ; graph = Fo.fo
+```
+
+<!--en-->
+At an input `x`{.Agda} with a membership proof `m`{.Agda}, the centre is `pairOf x m`{.Agda}. The lemma `Fo.into`{.Agda} shows that it satisfies the pair formula, because its underlying set is the pair of `x`{.Agda} and `fn x m`{.Agda}, and `fn x m`{.Agda} satisfies `graph`{.Agda} by `defines`{.Agda}.
+<!--zh-->
+在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}。引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的[底层]{.gloss}集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。
+<!--ja-->
+所属の証明 `m`{.Agda} をもつ入力 `x`{.Agda} での中心は `pairOf x m`{.Agda} である。補題 `Fo.into`{.Agda} が、これが順序対の論理式を満たすことを示す。その基礎集合が `x`{.Agda} と `fn x m`{.Agda} の順序対であり、`fn x m`{.Agda} が `defines`{.Agda} により `graph`{.Agda} を満たすからである。
+<!--/-->
+
+```agda
       ; funct = λ x m →
           ( pairOf x m
           , Fo.into (pairOf x m) x (fn x m) (prʟ-fst x (fn x m)) (defines x m) )
+```
+
+<!--en-->
+The contraction compares an arbitrary candidate, given with its satisfaction proof, to this centre. Equality of the first components is `uniq`{.Agda}, and the satisfaction components are propositions, so `Σ≡Prop`{.Agda} finishes the argument.
+<!--zh-->
+收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
+<!--ja-->
+収縮は、任意の候補をその充足の証明とともにこの中心と比較する。第一成分の等式が `uniq`{.Agda} であり、充足の成分は命題なので、`Σ≡Prop`{.Agda} が議論を完成させる。
+<!--/-->
+
+```agda
         , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ Fo.fo) .fst .snd) (sym (uniq x m (v .fst) (v .snd))) }
 ```
 

@@ -116,20 +116,42 @@ The function `step`{.Agda} takes a witness `y`{.Agda} with its membership proofs
 ```
 
 <!--en-->
-By `pair→`{.Agda}, the witness `y`{.Agda} is either `x`{.Agda} or the pair `⁅ x , x ⁆`{.Agda}. If `y`{.Agda} equals `x`{.Agda}, then `z`{.Agda} belongs to `x`{.Agda}, and `∈sucV-inl`{.Agda} places it in the successor. If `y`{.Agda} is `⁅ x , x ⁆`{.Agda}, then `pair→`{.Agda} applies again: either component of the pair is `x`{.Agda}, so `z`{.Agda} equals `x`{.Agda} in both cases, and `self∈sucV`{.Agda} says that `x`{.Agda} belongs to its own successor.
+By `pair→`{.Agda}, the witness `y`{.Agda} is either `x`{.Agda} or the pair `⁅ x , x ⁆`{.Agda}. If `y`{.Agda} equals `x`{.Agda}, then `z`{.Agda} belongs to `x`{.Agda}, and `∈sucV-inl`{.Agda} places it in the successor.
 <!--zh-->
-由 `pair→`{.Agda}，见证 `y`{.Agda} 要么是 `x`{.Agda}，要么是配对 `⁅ x , x ⁆`{.Agda}。若 `y`{.Agda} 等于 `x`{.Agda}，则 `z`{.Agda} 属于 `x`{.Agda}，由 `∈sucV-inl`{.Agda} 它属于后继。若 `y`{.Agda} 是 `⁅ x , x ⁆`{.Agda}，则再次使用 `pair→`{.Agda}：配对的两个分量都是 `x`{.Agda}，所以两种情形下 `z`{.Agda} 都等于 `x`{.Agda}，而 `self∈sucV`{.Agda} 说明 `x`{.Agda} 属于它自己的后继。
+由 `pair→`{.Agda}，见证 `y`{.Agda} 要么是 `x`{.Agda}，要么是配对 `⁅ x , x ⁆`{.Agda}。若 `y`{.Agda} 等于 `x`{.Agda}，则 `z`{.Agda} 属于 `x`{.Agda}，由 `∈sucV-inl`{.Agda} 它属于后继。
 <!--ja-->
-`pair→`{.Agda} により、証人 `y`{.Agda} は `x`{.Agda} か対 `⁅ x , x ⁆`{.Agda} のいずれかである。`y`{.Agda} が `x`{.Agda} に等しければ、`z`{.Agda} は `x`{.Agda} に属し、`∈sucV-inl`{.Agda} により後者に属する。`y`{.Agda} が `⁅ x , x ⁆`{.Agda} であれば、`pair→`{.Agda} をもう一度使う。対の二つの成分はどちらも `x`{.Agda} なので、どちらの場合も `z`{.Agda} は `x`{.Agda} に等しく、`self∈sucV`{.Agda} が `x`{.Agda} は自分自身の後者に属することを述べる。
+`pair→`{.Agda} により、証人 `y`{.Agda} は `x`{.Agda} か対 `⁅ x , x ⁆`{.Agda} のいずれかである。`y`{.Agda} が `x`{.Agda} に等しければ、`z`{.Agda} は `x`{.Agda} に属し、`∈sucV-inl`{.Agda} により後者に属する。
 <!--/-->
 
 ```agda
       step (y , y∈ , z∈y) = rec♯ ((z ∈ sucV x) .fst) ((z ∈ sucV x) .snd)
         (⊎-rec (λ y≡x → ∈sucV-inl (subst (z ∈ᵗ_) y≡x z∈y))
+```
+
+<!--en-->
+If `y`{.Agda} is `⁅ x , x ⁆`{.Agda}, then `pair→`{.Agda} applies again: either component of the pair is `x`{.Agda}, so `z`{.Agda} equals `x`{.Agda} in both cases, and `self∈sucV`{.Agda} says that `x`{.Agda} belongs to its own successor.
+<!--zh-->
+若 `y`{.Agda} 是 `⁅ x , x ⁆`{.Agda}，则再次使用 `pair→`{.Agda}：配对的两个分量都是 `x`{.Agda}，所以两种情形下 `z`{.Agda} 都等于 `x`{.Agda}，而 `self∈sucV`{.Agda} 说明 `x`{.Agda} 属于它自己的后继。
+<!--ja-->
+`y`{.Agda} が `⁅ x , x ⁆`{.Agda} であれば、`pair→`{.Agda} をもう一度使う。対の二つの成分はどちらも `x`{.Agda} なので、どちらの場合も `z`{.Agda} は `x`{.Agda} に等しく、`self∈sucV`{.Agda} が `x`{.Agda} は自分自身の後者に属することを述べる。
+<!--/-->
+
+```agda
                (λ y≡xx → rec♯ ((z ∈ sucV x) .fst) ((z ∈ sucV x) .snd)
                   (⊎-rec (λ z≡x → subst (_∈ᵗ sucV x) (sym z≡x) (self∈sucV x))
                          (λ z≡x → subst (_∈ᵗ sucV x) (sym z≡x) (self∈sucV x)))
                   (pair→ (subst (z ∈ᵗ_) y≡xx z∈y))))
+```
+
+<!--en-->
+The outer case split is `pair→`{.Agda} applied to the membership of `y`{.Agda}.
+<!--zh-->
+外层的分情形就是对 `y`{.Agda} 的成员关系应用 `pair→`{.Agda}。
+<!--ja-->
+外側の場合分けは、`y`{.Agda} の所属に `pair→`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
         (pair→ y∈)
 ```
 
@@ -226,19 +248,41 @@ We compare each operation with its counterpart in the hierarchy through the unde
 ```
 
 <!--en-->
-**Proof** Apply `rec♯`{.Agda} with the nullness of the path type, `λ P d f → sep P d _ _ f`{.Agda}, to the stage data from `isL-directed`{.Agda}. Given a stage `t`{.Agda}, `PairOf.mkPair`{.Agda} builds from its components a realizer of the specification. The contraction `hasPairL a b .snd`{.Agda} sends this realizer to a path from the centre to it. Applying the function that takes the underlying set of the first component of an element of `SetOf`{.Agda} turns that path into the required equation, because the underlying set of the explicit realizer is exactly the pair in the hierarchy.
+**Proof** Apply `rec♯`{.Agda} with the nullness of the path type, `λ P d f → sep P d _ _ f`{.Agda}, to the stage data from `isL-directed`{.Agda}.
 <!--zh-->
-**证明** 对来自 `isL-directed`{.Agda} 的[层]{.term-ref #stage}数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。给定[层]{.term-ref #stage} `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的[底层]{.gloss}集合」这一函数，路径就变成所需的等式，因为这个显式实现者的[底层]{.gloss}集合恰是[层级]{.term-ref #hierarchy}中的那个配对。
+**证明** 对来自 `isL-directed`{.Agda} 的[层]{.term-ref #stage}数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。
 <!--ja-->
-**証明** `isL-directed`{.Agda} が与える段階のデータに、パス型の零化性 `λ P d f → sep P d _ _ f`{.Agda} とともに `rec♯`{.Agda} を適用する。段階 `t`{.Agda} が与えられると、`PairOf.mkPair`{.Agda} がその成分から仕様の実現者を作る。収縮 `hasPairL a b .snd`{.Agda} はこの実現者を、中心からそれへのパスに送る。`SetOf`{.Agda} の要素の第一成分の基礎となる集合を取る関数をこのパスに適用すると、求める等式が得られる。明示的な実現者の基礎となる集合は、階層の対そのものだからである。
+**証明** `isL-directed`{.Agda} が与える段階のデータに、パス型の零化性 `λ P d f → sep P d _ _ f`{.Agda} とともに `rec♯`{.Agda} を適用する。
 <!--/-->
 
 ```agda
   pairʟ-fst a b = rec♯ (Path♯ ((pairʟ a b) .fst) ⁅ a .fst , b .fst ⁆)
     (λ P d f → sep P d _ _ f)
+```
+
+<!--en-->
+Given a stage `t`{.Agda}, `PairOf.mkPair`{.Agda} builds from its components a realizer of the specification. The contraction `hasPairL a b .snd`{.Agda} sends this realizer to a path from the centre to it. Applying the function that takes the underlying set of the first component of an element of `SetOf`{.Agda} turns that path into the required equation, because the underlying set of the explicit realizer is exactly the pair in the hierarchy.
+<!--zh-->
+给定[层]{.term-ref #stage} `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的[底层]{.gloss}集合」这一函数，路径就变成所需的等式，因为这个显式实现者的[底层]{.gloss}集合恰是[层级]{.term-ref #hierarchy}中的那个配对。
+<!--ja-->
+段階 `t`{.Agda} が与えられると、`PairOf.mkPair`{.Agda} がその成分から仕様の実現者を作る。収縮 `hasPairL a b .snd`{.Agda} はこの実現者を、中心からそれへのパスに送る。`SetOf`{.Agda} の要素の第一成分の基礎となる集合を取る関数をこのパスに適用すると、求める等式が得られる。明示的な実現者の基礎となる集合は、階層の対そのものだからである。
+<!--/-->
+
+```agda
     (λ t → cong (λ (e : SetOf (PairOf.Q a b)) → (e .fst) .fst)
              (hasPairL a b .snd (PairOf.mkPair a b (t .fst) (t .snd .fst)
                                    (t .snd .snd .fst) (t .snd .snd .snd))))
+```
+
+<!--en-->
+The stage data come from `isL-directed`{.Agda}, applied to `a`{.Agda} and `b`{.Agda} with their constructibility.
+<!--zh-->
+[层]{.term-ref #stage}数据来自对 `a`{.Agda}、`b`{.Agda} 及其可构造性应用 `isL-directed`{.Agda}。
+<!--ja-->
+段階のデータは、`a`{.Agda} と `b`{.Agda} とその構成可能性に `isL-directed`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
     (isL-directed (a .fst) (b .fst) (a .snd) (b .snd))
 ```
 

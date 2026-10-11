@@ -73,41 +73,61 @@ module Sheafified {A : Type ℓa} (_<_ : A → A → Type ℓr) (ℓ₀ : Level)
 <div class="submodule-fold-content">
 
 <!--en-->
-**Definition** (`Acc♯`{.Agda}) The type `Acc♯ x`{.Agda} of accessibility evidence for `x`{.Agda} is a [higher inductive type]{.term-ref #higher-inductive-type} with five constructors.
+**Definition** (`Acc♯`{.Agda}) The type `Acc♯ x`{.Agda} of accessibility evidence for `x`{.Agda} is a [higher inductive type]{.term-ref #higher-inductive-type} with five constructors. The first two produce evidence.
 
 - `acc`{.Agda} is the usual constructor: evidence for every `y`{.Agda} below `x`{.Agda} gives evidence for `x`{.Agda}.
 - `glue`{.Agda} takes an irrefutable `P : hProp ℓ₀`{.Agda} and a family of evidence for `x`{.Agda} indexed by the proofs of `P`{.Agda}, and returns one piece of evidence.
-- `glue-β`{.Agda} says that the glued evidence agrees with the family at every proof `p`{.Agda}.
-- `sep`{.Agda} says that two pieces of evidence that are equal under an irrefutable hypothesis are equal.
-- `trunc`{.Agda} makes `Acc♯ x`{.Agda} a set, so that a function out of it into a set is determined by its values on the other constructors.
 
-The middle three constructors give `Acc♯ x`{.Agda} the gluing operation of a sheaf together with its two laws. Because `glue`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, the type lives one level above `ℓ₀`{.Agda}.
+Because `glue`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, the type lives one level above `ℓ₀`{.Agda}.
 <!--zh-->
-**定义** (`Acc♯`{.Agda}) 关于 `x`{.Agda} 的可及性证据的类型 `Acc♯ x`{.Agda} 是一个有五个构造子的[高阶归纳类型]{.term-ref #higher-inductive-type}。
+**定义** (`Acc♯`{.Agda}) 关于 `x`{.Agda} 的可及性证据的类型 `Acc♯ x`{.Agda} 是一个有五个构造子的[高阶归纳类型]{.term-ref #higher-inductive-type}。前两个构造子产生证据。
 
 - `acc`{.Agda} 是通常的构造子：`x`{.Agda} 之下每个 `y`{.Agda} 的证据给出 `x`{.Agda} 的证据。
 - `glue`{.Agda} 取一个不可反驳的 `P : hProp ℓ₀`{.Agda}，以及一族以 `P`{.Agda} 的证明为指标的 `x`{.Agda} 的证据，返回一个证据。
-- `glue-β`{.Agda} 说粘合所得的证据在每个证明 `p`{.Agda} 处与该族一致。
-- `sep`{.Agda} 说在不可反驳的假设下相等的两个证据相等。
-- `trunc`{.Agda} 使 `Acc♯ x`{.Agda} 成为集合，于是从它到集合的函数由它在其余构造子上的取值决定。
 
-中间三个构造子赋予 `Acc♯ x`{.Agda} [层]{.term-ref #sheaf}的粘合运算及其两条规律。由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，这个类型位于 `ℓ₀`{.Agda} 之上一级。
+由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，这个类型位于 `ℓ₀`{.Agda} 之上一级。
 <!--ja-->
-**定義** (`Acc♯`{.Agda}) `x`{.Agda} についての到達可能性の証拠の型 `Acc♯ x`{.Agda} は、五つの構成子をもつ[高階帰納型]{.term-ref #higher-inductive-type}である。
+**定義** (`Acc♯`{.Agda}) `x`{.Agda} についての到達可能性の証拠の型 `Acc♯ x`{.Agda} は、五つの構成子をもつ[高階帰納型]{.term-ref #higher-inductive-type}である。最初の二つは証拠を作る。
 
 - `acc`{.Agda} は通常の構成子である。`x`{.Agda} より下のすべての `y`{.Agda} の証拠から `x`{.Agda} の証拠が得られる。
 - `glue`{.Agda} は、反論不能な `P : hProp ℓ₀`{.Agda} と、`P`{.Agda} の証明で添字づけられた `x`{.Agda} の証拠の族を取り、一つの証拠を返す。
-- `glue-β`{.Agda} は、貼り合わせた証拠が各証明 `p`{.Agda} で族と一致することを述べる。
-- `sep`{.Agda} は、反論不能な仮定のもとで等しい二つの証拠は等しいことを述べる。
-- `trunc`{.Agda} は `Acc♯ x`{.Agda} を集合にする。これにより、そこから集合への関数は、残りの構成子での値で定まる。
 
-中央の三つの構成子は、`Acc♯ x`{.Agda} に層の貼り合わせの演算とその二つの法則を与える。`glue`{.Agda} が `hProp ℓ₀`{.Agda} 上で量化するので、この型は `ℓ₀`{.Agda} より一つ上のレベルにある。
+`glue`{.Agda} が `hProp ℓ₀`{.Agda} 上で量化するので、この型は `ℓ₀`{.Agda} より一つ上のレベルにある。
 <!--/-->
 
 ```agda
   data Acc♯ : A → Type (ℓ-max (ℓ-max ℓa ℓr) (ℓ-suc ℓ₀)) where
     acc    : {x : A} → ((y : A) → y < x → Acc♯ y) → Acc♯ x
     glue   : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Acc♯ x) → Acc♯ x
+```
+
+<!--en-->
+The last three constructors produce paths rather than evidence.
+
+- `glue-β`{.Agda} says that the glued evidence agrees with the family at every proof `p`{.Agda}.
+- `sep`{.Agda} says that two pieces of evidence that are equal under an irrefutable hypothesis are equal.
+- `trunc`{.Agda} makes `Acc♯ x`{.Agda} a set, so that a function out of it into a set is determined by its values on the other constructors.
+
+With `glue`{.Agda}, the first two of them give `Acc♯ x`{.Agda} the gluing operation of a sheaf together with its two laws.
+<!--zh-->
+后三个构造子产生的是路径，而不是证据。
+
+- `glue-β`{.Agda} 说粘合所得的证据在每个证明 `p`{.Agda} 处与该族一致。
+- `sep`{.Agda} 说在不可反驳的假设下相等的两个证据相等。
+- `trunc`{.Agda} 使 `Acc♯ x`{.Agda} 成为集合，于是从它到集合的函数由它在其余构造子上的取值决定。
+
+连同 `glue`{.Agda}，其中前两个赋予 `Acc♯ x`{.Agda} [层]{.term-ref #sheaf}的粘合运算及其两条规律。
+<!--ja-->
+最後の三つの構成子は、証拠ではなくパスを作る。
+
+- `glue-β`{.Agda} は、貼り合わせた証拠が各証明 `p`{.Agda} で族と一致することを述べる。
+- `sep`{.Agda} は、反論不能な仮定のもとで等しい二つの証拠は等しいことを述べる。
+- `trunc`{.Agda} は `Acc♯ x`{.Agda} を集合にする。これにより、そこから集合への関数は、残りの構成子での値で定まる。
+
+`glue`{.Agda} とともに、そのうち最初の二つが `Acc♯ x`{.Agda} に層の貼り合わせの演算とその二つの法則を与える。
+<!--/-->
+
+```agda
     glue-β : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x) (p : ⟨ P ⟩)
            → glue P d h ≡ h p
     sep    : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (a b : Acc♯ x) → (⟨ P ⟩ → a ≡ b) → a ≡ b

@@ -439,17 +439,28 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 ```
 
 <!--en-->
-For `suc n`{.Agda}, the hit is a sheaf existential of an index, eliminated into the null satisfaction proposition. If the index is `zero`{.Agda}, the first disjunct holds, by the equation. If the index is `suc i`{.Agda}, the element is hit by the tail of `g`{.Agda}, and the recursion gives the second disjunct.
+For `suc n`{.Agda}, the hit is a sheaf existential of an index, and `rec♯`{.Agda} eliminates it into the null satisfaction proposition.
 <!--zh-->
-对 `suc n`{.Agda}，命中是下标的层化存在量化，被消去到零化的满足命题中。若下标是 `zero`{.Agda}，由那条等式，第一个析取项成立。若下标是 `suc i`{.Agda}，则元素被 `g`{.Agda} 的尾部命中，递归给出第二个析取项。
+对 `suc n`{.Agda}，命中是下标的层化存在量化，`rec♯`{.Agda} 把它消去到零化的满足命题中。
 <!--ja-->
-`suc n`{.Agda} のとき、当たることは添字の層化存在量化であり、零化命題である充足の命題へ除去される。添字が `zero`{.Agda} なら、等式により第一の選言肢が成り立つ。添字が `suc i`{.Agda} なら、要素は `g`{.Agda} の残りに当たり、再帰が第二の選言肢を与える。
+`suc n`{.Agda} のとき、当たることは添字の層化存在量化であり、`rec♯`{.Agda} がそれを零化命題である充足の命題へ除去する。
 <!--/-->
 
 ```agda
     hits→sat (suc n) g m =
       rec♯ (((DefC.ι m ∷ []) DefC.⊨ᵐ finDisj (suc n) g) .fst)
            (((DefC.ι m ∷ []) DefC.⊨ᵐ finDisj (suc n) g) .snd)
+```
+
+<!--en-->
+If the index is `zero`{.Agda}, the first disjunct holds, by the equation. If the index is `suc i`{.Agda}, the element is hit by the tail of `g`{.Agda}, and the recursion gives the second disjunct.
+<!--zh-->
+若下标是 `zero`{.Agda}，由那条等式，第一个析取项成立。若下标是 `suc i`{.Agda}，则元素被 `g`{.Agda} 的尾部命中，递归给出第二个析取项。
+<!--ja-->
+添字が `zero`{.Agda} なら、等式により第一の選言肢が成り立つ。添字が `suc i`{.Agda} なら、要素は `g`{.Agda} の残りに当たり、再帰が第二の選言肢を与える。
+<!--/-->
+
+```agda
         (λ { (zero  , q) → ∣ inl (sym q) ∣♯
            ; (suc i , q) →
              ∣ inr (hits→sat n (λ j → g (suc j)) m ∣ i , q ∣♯) ∣♯ })
@@ -1494,11 +1505,11 @@ For the inclusion of `D`{.Agda} in the union, we use that an element of `D`{.Agd
 ```
 
 <!--en-->
-Let `t`{.Agda} be that element. By `DefA.sat→`{.Agda}, the satisfaction holds in the structure, so it is a sheaf existential of an element `u`{.Agda} of the stage with `u ∈ᵗ a .fst`{.Agda}, after transport along `qₐ`{.Agda}, and `t`{.Agda} an element of `u`{.Agda}. The goal is null, so `rec♯`{.Agda} lets us use `u`{.Agda}, and `⋃←`{.Agda} concludes that the element belongs to the union.
+The reader `sett-out`{.Agda} presents a member of the defined set as the image of an element `t`{.Agda} of the stage, with the equation `q`{.Agda}, so it suffices to place the image of `t`{.Agda} in the union. The goal is null, so `rec♯`{.Agda} may open the sheaf existential that the satisfaction provides.
 <!--zh-->
-设 `t`{.Agda} 是这个元素。由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该[层]{.term-ref #stage}的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用 `u`{.Agda}，`⋃←`{.Agda} 得出该元素属于并集。
+读取 `sett-out`{.Agda} 把所定义集合的成员呈现为[层]{.term-ref #stage}的元素 `t`{.Agda} 的像，并给出等式 `q`{.Agda}，所以只需把 `t`{.Agda} 的像放进并集。目标是零化命题，所以 `rec♯`{.Agda} 可以打开满足关系所提供的层化存在量化。
 <!--ja-->
-その要素を `t`{.Agda} とする。`DefA.sat→`{.Agda} により充足は構造内で成り立ち、それは段階の要素 `u`{.Agda} の層化存在量化であって、`qₐ`{.Agda} に沿った輸送の後 `u ∈ᵗ a .fst`{.Agda} であり、`t`{.Agda} は `u`{.Agda} の要素である。ゴールは零化命題なので、`rec♯`{.Agda} により `u`{.Agda} を使え、`⋃←`{.Agda} がその要素が和集合に属することを結論する。
+読み取り `sett-out`{.Agda} は、定義された集合の成員を、段階の要素 `t`{.Agda} の像として等式 `q`{.Agda} とともに提示するので、`t`{.Agda} の像を和集合に入れれば足りる。ゴールは零化命題なので、`rec♯`{.Agda} が充足の与える層化存在量化を開ける。
 <!--/-->
 
 ```agda
@@ -1506,6 +1517,17 @@ Let `t`{.Agda} be that element. By `DefA.sat→`{.Agda}, the satisfaction holds 
         subst (_∈ᵗ ⋃ (a .fst)) q
           (rec♯ ((⟪ Lset σ ⟫↪ (t .fst) ∈ ⋃ (a .fst)) .fst)
                 ((⟪ Lset σ ⟫↪ (t .fst) ∈ ⋃ (a .fst)) .snd)
+```
+
+<!--en-->
+By `DefA.sat→`{.Agda}, the satisfaction holds in the structure, so it is a sheaf existential of an element `u`{.Agda} of the stage with `u ∈ᵗ a .fst`{.Agda}, after transport along `qₐ`{.Agda}, and `t`{.Agda} an element of `u`{.Agda}. Then `⋃←`{.Agda} concludes that the element belongs to the union.
+<!--zh-->
+由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该[层]{.term-ref #stage}的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。然后 `⋃←`{.Agda} 得出该元素属于并集。
+<!--ja-->
+`DefA.sat→`{.Agda} により充足は構造内で成り立ち、それは段階の要素 `u`{.Agda} の層化存在量化であって、`qₐ`{.Agda} に沿った輸送の後 `u ∈ᵗ a .fst`{.Agda} であり、`t`{.Agda} は `u`{.Agda} の要素である。そして `⋃←`{.Agda} がその要素が和集合に属することを結論する。
+<!--/-->
+
+```agda
             (λ u → ⋃← ∣ u .fst .fst
                       , ( subst (λ w → u .fst .fst ∈ᵗ w) qₐ (u .snd .fst)
                         , u .snd .snd ) ∣♯)

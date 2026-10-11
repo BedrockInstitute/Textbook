@@ -231,6 +231,17 @@ private
   suc-char : (I J : V♯)
     → I ∈ᵗ J
     → ((z : V♯) → z ∈ᵗ I → z ∈ᵗ J)
+```
+
+<!--en-->
+The first two hypotheses together say that `sucV I`{.Agda}, which consists of `I`{.Agda} and its members, is included in `J`{.Agda}. The third hypothesis is the reverse inclusion, read member by member, and the conclusion is the equation that the two inclusions yield.
+<!--zh-->
+前两个假设合起来说：由 `I`{.Agda} 及其成员组成的 `sucV I`{.Agda} 包含于 `J`{.Agda}。第三个假设是逐个成员读出的反向包含，结论就是两个包含给出的等式。
+<!--ja-->
+最初の二つの仮定を合わせると、`I`{.Agda} とその成員からなる `sucV I`{.Agda} が `J`{.Agda} に含まれることになる。第三の仮定は成員ごとに読んだ逆向きの包含であり、結論は二つの包含から得られる等式である。
+<!--/-->
+
+```agda
     → ((z : V♯) → z ∈ᵗ J → ∥ (z ∈ᵗ I) ⊎ (z ≡ I) ∥♯[ ℓ ])
     → J ≡ sucV I
 ```
@@ -412,8 +423,36 @@ shiftPairAt p' p =
   ∃̇∈ (var p)
     (∃̇∈ (var zero)
       (∃̇∈ (var (suc zero))
+```
+
+<!--en-->
+These three quantifiers descend into `p`{.Agda}. The first ranges over the members of the set at `p`{.Agda} and binds `c`{.Agda}. When the second quantifier opens, `c`{.Agda} has index zero, and when the third opens it has index one, so both range over the members of `c`{.Agda} and bind `i`{.Agda} and `v`{.Agda}.
+
+The next two quantifiers start from `p'`{.Agda}. Three binders have been opened since the outer environment, so its position is `suc (suc (suc p'))`{.Agda}. The last quantifier ranges over the members of the newly bound `c'`{.Agda}, again at index zero, and binds `j`{.Agda}.
+<!--zh-->
+这三个量词深入 `p`{.Agda}。第一个量词遍历位置 `p`{.Agda} 处集合的成员，约束 `c`{.Agda}。第二个量词展开时 `c`{.Agda} 的索引为零，第三个量词展开时它的索引为一，所以二者都遍历 `c`{.Agda} 的成员，分别约束 `i`{.Agda} 与 `v`{.Agda}。
+
+接下来的两个量词从 `p'`{.Agda} 出发。自外层环境以来已经展开了三个约束，所以它的位置是 `suc (suc (suc p'))`{.Agda}。最后一个量词遍历新约束的 `c'`{.Agda} 的成员，它的索引同样是零，约束 `j`{.Agda}。
+<!--ja-->
+この三つの量化子は `p`{.Agda} の内部へ降りていく。第一の量化子は位置 `p`{.Agda} の集合の成員を動き、`c`{.Agda} を束縛する。第二の量化子が開くとき `c`{.Agda} の添字は零であり、第三の量化子が開くときは一であるから、どちらも `c`{.Agda} の成員を動き、それぞれ `i`{.Agda} と `v`{.Agda} を束縛する。
+
+次の二つの量化子は `p'`{.Agda} から出発する。外側の環境から三つの束縛子が開かれているので、その位置は `suc (suc (suc p'))`{.Agda} である。最後の量化子は新しく束縛された `c'`{.Agda} の成員を動き、その添字はやはり零であり、`j`{.Agda} を束縛する。
+<!--/-->
+
+```agda
         (∃̇∈ (var (suc (suc (suc p'))))
           (∃̇∈ (var zero)
+```
+
+<!--en-->
+In the body the environment is `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda}, so `j`{.Agda}, `c'`{.Agda}, `v`{.Agda}, `i`{.Agda} and `c`{.Agda} have the indices zero to four. The pairs `c`{.Agda} and `c'`{.Agda} do not occur in the body: they serve only to bound the search for `i`{.Agda}, `v`{.Agda} and `j`{.Agda}. The conjuncts compare the set at `p`{.Agda} with the pair at indices three and two, the set at `p'`{.Agda} with the pair at indices zero and two, and the index zero with the successor of index three.
+<!--zh-->
+在公式主体中，环境是 `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda}，所以 `j`{.Agda}、`c'`{.Agda}、`v`{.Agda}、`i`{.Agda}、`c`{.Agda} 的索引依次为零到四。有序对 `c`{.Agda} 与 `c'`{.Agda} 不出现在主体中：它们只用来为 `i`{.Agda}、`v`{.Agda}、`j`{.Agda} 的搜索划定范围。三个合取项分别把位置 `p`{.Agda} 处的集合与索引三、二处的有序对比较，把位置 `p'`{.Agda} 处的集合与索引零、二处的有序对比较，并把索引零与索引三的后继比较。
+<!--ja-->
+本体での環境は `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda} であるから、`j`{.Agda}、`c'`{.Agda}、`v`{.Agda}、`i`{.Agda}、`c`{.Agda} の添字は順に零から四である。対 `c`{.Agda} と `c'`{.Agda} は本体に現れない。これらは `i`{.Agda}、`v`{.Agda}、`j`{.Agda} の探索範囲を限るためだけに使われる。三つの連言肢は、位置 `p`{.Agda} の集合を添字三と二の対と比べ、位置 `p'`{.Agda} の集合を添字零と二の対と比べ、添字零を添字三の後者と比べる。
+<!--/-->
+
+```agda
             ( prAt (suc (suc (suc (suc (suc p)))))
                    (suc (suc (suc zero))) (suc (suc zero))
             ∧̇ ( prAt (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
@@ -495,6 +534,17 @@ Once the five witnesses are unfolded, the three satisfactions must be turned int
   conclude : (c i v c' j : V♯)
     → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ)
         ⊨ prAt (suc (suc (suc (suc (suc p))))) (suc (suc (suc zero))) (suc (suc zero)) ⟩♯
+```
+
+<!--en-->
+The second satisfaction concerns `p'`{.Agda}, with `j`{.Agda} at index zero in place of `i`{.Agda}, and the third is the successor condition from index three to index zero, that is from `i`{.Agda} to `j`{.Agda}.
+<!--zh-->
+第二个满足关系涉及 `p'`{.Agda}，其中索引零处的 `j`{.Agda} 代替了 `i`{.Agda}；第三个是从索引三到索引零的后继条件，也就是从 `i`{.Agda} 到 `j`{.Agda}。
+<!--ja-->
+第二の充足関係は `p'`{.Agda} にかかわり、`i`{.Agda} の代わりに添字零の `j`{.Agda} が現れる。第三は添字三から添字零への後者条件、すなわち `i`{.Agda} から `j`{.Agda} への条件である。
+<!--/-->
+
+```agda
     → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ)
         ⊨ prAt (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero)) ⟩♯
     → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ) ⊨ sucAt (suc (suc (suc zero))) zero ⟩♯
@@ -512,14 +562,47 @@ The result is the pair `i , v`{.Agda} with two equations. The first satisfaction
 ```agda
   conclude c i v c' j sat₁ sat₂ sat₃ =
     ∣ i , v
+```
+
+<!--en-->
+The witnesses of the target are `i`{.Agda} and `v`{.Agda}. The first equation is the first satisfaction read through `prAt-adequate`{.Agda} in the extended environment, where the shifted position of `p`{.Agda} evaluates to `P`{.Agda}.
+<!--zh-->
+目标的见证是 `i`{.Agda} 与 `v`{.Agda}。第一个等式是在扩展环境中经 `prAt-adequate`{.Agda} 读出的第一个满足关系，在那里 `p`{.Agda} 移位后的位置取值为 `P`{.Agda}。
+<!--ja-->
+目標の証人は `i`{.Agda} と `v`{.Agda} である。第一の等式は、拡張された環境で `prAt-adequate`{.Agda} を通して読んだ第一の充足関係である。そこでは `p`{.Agda} のずれた位置の値が `P`{.Agda} になる。
+<!--/-->
+
+```agda
     , subst ⟨_⟩♯
         (prAt-adequate (suc (suc (suc (suc (suc p)))))
           (suc (suc (suc zero))) (suc (suc zero)) (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
         sat₁
+```
+
+<!--en-->
+The second equation is a composite of two paths. Its first step is the second satisfaction, read through `prAt-adequate`{.Agda} as `P' ≡ pr j v`{.Agda}.
+<!--zh-->
+第二个等式是两条路径的复合。第一步是第二个满足关系，经 `prAt-adequate`{.Agda} 读作 `P' ≡ pr j v`{.Agda}。
+<!--ja-->
+第二の等式は二つの道の合成である。第一段は第二の充足関係であり、`prAt-adequate`{.Agda} を通して `P' ≡ pr j v`{.Agda} と読まれる。
+<!--/-->
+
+```agda
     , (subst ⟨_⟩♯
         (prAt-adequate (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
           (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
         sat₂
+```
+
+<!--en-->
+The second step replaces `j`{.Agda} by `sucV i`{.Agda} in the first component of the pair. The required equation `j ≡ sucV i`{.Agda} is the third satisfaction read through `sucAt-adequate`{.Agda}.
+<!--zh-->
+第二步把有序对第一个分量中的 `j`{.Agda} 换成 `sucV i`{.Agda}。所需的等式 `j ≡ sucV i`{.Agda} 是经 `sucAt-adequate`{.Agda} 读出的第三个满足关系。
+<!--ja-->
+第二段は、対の第一成分の `j`{.Agda} を `sucV i`{.Agda} に置き換える。必要な等式 `j ≡ sucV i`{.Agda} は、`sucAt-adequate`{.Agda} を通して読んだ第三の充足関係である。
+<!--/-->
+
+```agda
        ∙ cong (λ z → pr z v)
           (subst ⟨_⟩♯
             (sucAt-adequate (suc (suc (suc zero))) zero (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
@@ -540,6 +623,17 @@ The forward direction unfolds the five nested sheaf existentials with `bind♯`{
   fwd h = bind♯ h (λ t₁ →
     bind♯ (t₁ .snd .snd) (λ t₂ →
     bind♯ (t₂ .snd .snd) (λ t₃ →
+```
+
+<!--en-->
+Each step yields a triple: the witness, its membership in the bounding set, and the satisfaction of the rest of the formula. So each `bind♯`{.Agda} continues with the third component `.snd .snd`{.Agda} of the previous one. The first three steps open `c`{.Agda}, `i`{.Agda} and `v`{.Agda}, and the last two open `c'`{.Agda} and `j`{.Agda}. The third component of `t₅`{.Agda} is the satisfaction of the threefold conjunction, whose components are passed to `conclude`{.Agda}.
+<!--zh-->
+每一步给出一个三元组：见证、它属于界定集合的证明，以及公式其余部分的满足关系。所以每个 `bind♯`{.Agda} 都接着上一步的第三个分量 `.snd .snd`{.Agda} 继续。前三步展开 `c`{.Agda}、`i`{.Agda}、`v`{.Agda}，后两步展开 `c'`{.Agda} 与 `j`{.Agda}。`t₅`{.Agda} 的第三个分量是三重合取的满足关系，它的各分量交给 `conclude`{.Agda}。
+<!--ja-->
+各段は三つ組を与える。証人、範囲を限る集合へのその所属、論理式の残りの部分の充足関係である。そこで各 `bind♯`{.Agda} は、一つ前の段の第三成分 `.snd .snd`{.Agda} から続ける。最初の三段は `c`{.Agda}、`i`{.Agda}、`v`{.Agda} を開き、残りの二段は `c'`{.Agda} と `j`{.Agda} を開く。`t₅`{.Agda} の第三成分は三重の連言の充足関係であり、その各成分が `conclude`{.Agda} に渡される。
+<!--/-->
+
+```agda
     bind♯ (t₃ .snd .snd) (λ t₄ →
     bind♯ (t₄ .snd .snd) (λ t₅ →
       conclude (t₁ .fst) (t₂ .fst) (t₃ .fst) (t₄ .fst) (t₅ .fst)
@@ -575,31 +669,119 @@ The three satisfactions are the equations `eP`{.Agda} and `eP'`{.Agda} and the r
 ```agda
   build : (i v : V♯) → P ≡ pr i v → P' ≡ pr (sucV i) v → ⟨ γ ⊨ shiftPairAt p' p ⟩♯
   build i v eP eP' =
+```
+
+<!--en-->
+Since `pr i v`{.Agda} is the Kuratowski pair of `⁅ i ⁆s`{.Agda} and `⁅ i , v ⁆`{.Agda}, the set `c := ⁅ i , v ⁆`{.Agda} is its second member by `∈pair-introR`{.Agda}. The equation `eP`{.Agda} transports this membership from `pr i v`{.Agda} to `P`{.Agda}.
+<!--zh-->
+由于 `pr i v`{.Agda} 是 `⁅ i ⁆s`{.Agda} 与 `⁅ i , v ⁆`{.Agda} 的 Kuratowski 对，由 `∈pair-introR`{.Agda}，集合 `c := ⁅ i , v ⁆`{.Agda} 是它的第二个成员。等式 `eP`{.Agda} 把这个成员关系从 `pr i v`{.Agda} 搬运到 `P`{.Agda}。
+<!--ja-->
+`pr i v`{.Agda} は `⁅ i ⁆s`{.Agda} と `⁅ i , v ⁆`{.Agda} の Kuratowski 対なので、`∈pair-introR`{.Agda} により集合 `c := ⁅ i , v ⁆`{.Agda} はその第二の成員である。等式 `eP`{.Agda} がこの所属を `pr i v`{.Agda} から `P`{.Agda} へ運ぶ。
+<!--/-->
+
+```agda
     ∣ ⁅ i , v ⁆
     , subst (⁅ i , v ⁆ ∈ᵗ_) (sym eP)
         (∈pair-introR {u = ⁅ i ⁆s} {v = ⁅ i , v ⁆} {y = ⁅ i , v ⁆} refl)
+```
+
+<!--en-->
+Inside `c`{.Agda}, the index `i`{.Agda} is the left member and the value `v`{.Agda} the right member. These memberships hold by definition of the unordered pair, so no transport is needed.
+<!--zh-->
+在 `c`{.Agda} 之内，下标 `i`{.Agda} 是左成员，值 `v`{.Agda} 是右成员。这两个成员关系由无序对的定义直接成立，无需搬运。
+<!--ja-->
+`c`{.Agda} の中では、添字 `i`{.Agda} が左の成員、値 `v`{.Agda} が右の成員である。これらの所属は非順序対の定義からそのまま成り立つので、運ぶ必要はない。
+<!--/-->
+
+```agda
     , ∣ i , ∈pair-introL {u = i} {v = v} {y = i} refl
       , ∣ v , ∈pair-introR {u = i} {v = v} {y = v} refl
+```
+
+<!--en-->
+The quantifiers over `p'`{.Agda} are treated in the same way. The set `c' := ⁅ sucV i , v ⁆`{.Agda} is the second member of `pr (sucV i) v`{.Agda}, and the equation `eP'`{.Agda} moves this membership to `P'`{.Agda}.
+<!--zh-->
+关于 `p'`{.Agda} 的量词同样处理。集合 `c' := ⁅ sucV i , v ⁆`{.Agda} 是 `pr (sucV i) v`{.Agda} 的第二个成员，等式 `eP'`{.Agda} 把这个成员关系搬到 `P'`{.Agda}。
+<!--ja-->
+`p'`{.Agda} についての量化子も同じように扱う。集合 `c' := ⁅ sucV i , v ⁆`{.Agda} は `pr (sucV i) v`{.Agda} の第二の成員であり、等式 `eP'`{.Agda} がこの所属を `P'`{.Agda} へ移す。
+<!--/-->
+
+```agda
         , ∣ ⁅ sucV i , v ⁆
           , subst (⁅ sucV i , v ⁆ ∈ᵗ_) (sym eP')
               (∈pair-introR {u = ⁅ sucV i ⁆s} {v = ⁅ sucV i , v ⁆}
                             {y = ⁅ sucV i , v ⁆} refl)
+```
+
+<!--en-->
+The last witness is `j := sucV i`{.Agda}, the left member of `c'`{.Agda}. All five witnesses are now chosen, and what remains is the satisfaction of the body in the environment `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda}.
+<!--zh-->
+最后一个见证是 `j := sucV i`{.Agda}，它是 `c'`{.Agda} 的左成员。五个见证至此都已选定，剩下的是公式主体在环境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} 中的满足关系。
+<!--ja-->
+最後の証人は `j := sucV i`{.Agda} であり、`c'`{.Agda} の左の成員である。これで五つの証人がすべて選ばれ、残るのは環境 `sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ`{.Agda} での本体の充足関係である。
+<!--/-->
+
+```agda
           , ∣ sucV i
             , ∈pair-introL {u = sucV i} {v = v} {y = sucV i} refl
+```
+
+<!--en-->
+The first conjunct asks that `P`{.Agda} be the pair at indices three and two, which are `i`{.Agda} and `v`{.Agda}. This is the equation `eP`{.Agda}, turned into a satisfaction by `prAt-adequate`{.Agda} read from right to left.
+<!--zh-->
+第一个合取项要求 `P`{.Agda} 是索引三、二处的有序对，这两个索引处是 `i`{.Agda} 与 `v`{.Agda}。这正是等式 `eP`{.Agda}，由从右向左读的 `prAt-adequate`{.Agda} 变成满足关系。
+<!--ja-->
+第一の連言肢は、`P`{.Agda} が添字三と二の対、すなわち `i`{.Agda} と `v`{.Agda} の対であることを求める。これは等式 `eP`{.Agda} であり、右から左へ読んだ `prAt-adequate`{.Agda} によって充足関係に変わる。
+<!--/-->
+
+```agda
             , subst ⟨_⟩♯
                 (sym (prAt-adequate (suc (suc (suc (suc (suc p)))))
                   (suc (suc (suc zero))) (suc (suc zero))
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
                 eP
+```
+
+<!--en-->
+The second conjunct asks that `P'`{.Agda} be the pair of `sucV i`{.Agda} and `v`{.Agda}, at indices zero and two, which is the equation `eP'`{.Agda}.
+<!--zh-->
+第二个合取项要求 `P'`{.Agda} 是索引零、二处的 `sucV i`{.Agda} 与 `v`{.Agda} 的有序对，这正是等式 `eP'`{.Agda}。
+<!--ja-->
+第二の連言肢は、`P'`{.Agda} が添字零と二にある `sucV i`{.Agda} と `v`{.Agda} の対であることを求める。これは等式 `eP'`{.Agda} である。
+<!--/-->
+
+```agda
             , subst ⟨_⟩♯
                 (sym (prAt-adequate (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
                 eP'
+```
+
+<!--en-->
+The third conjunct asks that the set at index zero be the successor of the set at index three. Both sides are `sucV i`{.Agda}, so `refl`{.Agda} suffices.
+<!--zh-->
+第三个合取项要求索引零处的集合是索引三处集合的后继。两边都是 `sucV i`{.Agda}，所以 `refl`{.Agda} 就够了。
+<!--ja-->
+第三の連言肢は、添字零の集合が添字三の集合の後者であることを求める。両辺とも `sucV i`{.Agda} なので、`refl`{.Agda} で足りる。
+<!--/-->
+
+```agda
             , subst ⟨_⟩♯
                 (sym (sucAt-adequate (suc (suc (suc zero))) zero
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
                 refl
             ∣♯
+```
+
+<!--en-->
+The remaining brackets close the sheaf existentials for `c'`{.Agda}, `v`{.Agda}, `i`{.Agda} and `c`{.Agda}, from the inside out. The backward direction thus builds in one term the five witnesses that the forward direction unpacks with five `bind♯`{.Agda} steps.
+<!--zh-->
+其余的括号由内向外依次结束 `c'`{.Agda}、`v`{.Agda}、`i`{.Agda}、`c`{.Agda} 的层化存在量化。于是反向在一个项中构造出正向用五步 `bind♯`{.Agda} 拆开的五个见证。
+<!--ja-->
+残りの括弧は、内側から順に `c'`{.Agda}、`v`{.Agda}、`i`{.Agda}、`c`{.Agda} の層化存在量化を閉じる。こうして逆方向は、順方向が五段の `bind♯`{.Agda} でほどく五つの証人を一つの項で組み立てる。
+<!--/-->
+
+```agda
           ∣♯
         ∣♯
       ∣♯
@@ -1115,6 +1297,17 @@ The adequacy theorem has a hypothesis: the set at `e`{.Agda} is the graph of som
 consAt-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec V♯ n)
   {k : ℕ} (g : Fin k → V♯)
   → ⟦ var e ⟧ γ ≡ env g
+```
+
+<!--en-->
+The conclusion is an equation between null propositions. Its right side is the path type from the set at `e'`{.Agda} to the graph of `cons (⟦ var m ⟧ γ) g`{.Agda}, packaged with `nullPath`{.Agda}, the proof that this path type is null.
+<!--zh-->
+结论是零化命题之间的等式。右边是从位置 `e'`{.Agda} 处的集合到 `cons (⟦ var m ⟧ γ) g`{.Agda} 的图的路径类型，并附上 `nullPath`{.Agda}，即这个路径类型是零化的证明。
+<!--ja-->
+結論は零化命題どうしの等式である。右辺は、位置 `e'`{.Agda} の集合から `cons (⟦ var m ⟧ γ) g`{.Agda} のグラフへの道の型であり、この道の型が零化であることの証明 `nullPath`{.Agda} と組にされている。
+<!--/-->
+
+```agda
   → (γ ⊨ consAt e' m e)
   ≡ (Path♯ (⟦ var e' ⟧ γ) (env (cons (⟦ var m ⟧ γ) g))
     , nullPath (⟦ var e' ⟧ γ) (env (cons (⟦ var m ⟧ γ) g)))
@@ -1217,18 +1410,73 @@ The forward direction has two halves, one for each inclusion of extensionality. 
 ```agda
   classify h₃ y y∈E' = recΩ (y ∈ env G')
     (⊎-rec
+```
+
+<!--en-->
+In the tagged case, the satisfaction `tsat`{.Agda} becomes the equation `y ≡ pr ∅ M`{.Agda} by `tag0At-adequate`{.Agda}. The pair `pr ∅ M`{.Agda} is the entry of `G'`{.Agda} at index zero, so `lift zero`{.Agda} is the required index.
+<!--zh-->
+在带标签的情形，满足关系 `tsat`{.Agda} 由 `tag0At-adequate`{.Agda} 变成等式 `y ≡ pr ∅ M`{.Agda}。有序对 `pr ∅ M`{.Agda} 是 `G'`{.Agda} 在下标零处的条目，所以 `lift zero`{.Agda} 就是所需的下标。
+<!--ja-->
+タグ付きの場合、充足関係 `tsat`{.Agda} は `tag0At-adequate`{.Agda} により等式 `y ≡ pr ∅ M`{.Agda} になる。対 `pr ∅ M`{.Agda} は添字零での `G'`{.Agda} の項目なので、`lift zero`{.Agda} が求める添字である。
+<!--/-->
+
+```agda
       (λ tsat →
         ∣ lift zero
         , sym (subst ⟨_⟩♯ (tag0At-adequate zero (suc m) (y ∷ γ)) tsat) ∣♯)
+```
+
+<!--en-->
+The shifted case opens three sheaf existentials in turn. The first, `t₁`{.Agda}, is the bounded existential of the formula: a member `p`{.Agda} of `E`{.Agda}. The second, `t₂`{.Agda}, is an index `j`{.Agda} of `g`{.Agda} with `pr (# (toℕ j)) (g j) ≡ p`{.Agda}. The third, `t₃`{.Agda}, gives `i`{.Agda} and `v`{.Agda} with `p ≡ pr i v`{.Agda} and `y ≡ pr (sucV i) v`{.Agda}.
+<!--zh-->
+移位的情形依次展开三个层化存在量化。第一个 `t₁`{.Agda} 是公式中的有界存在量词：`E`{.Agda} 的一个成员 `p`{.Agda}。第二个 `t₂`{.Agda} 是 `g`{.Agda} 的一个下标 `j`{.Agda}，满足 `pr (# (toℕ j)) (g j) ≡ p`{.Agda}。第三个 `t₃`{.Agda} 给出 `i`{.Agda} 与 `v`{.Agda}，满足 `p ≡ pr i v`{.Agda} 与 `y ≡ pr (sucV i) v`{.Agda}。
+<!--ja-->
+移動の場合は、三つの層化存在量化を順に開く。第一の `t₁`{.Agda} は論理式の有界存在量化で、`E`{.Agda} の成員 `p`{.Agda} である。第二の `t₂`{.Agda} は `pr (# (toℕ j)) (g j) ≡ p`{.Agda} を満たす `g`{.Agda} の添字 `j`{.Agda} である。第三の `t₃`{.Agda} は、`p ≡ pr i v`{.Agda} と `y ≡ pr (sucV i) v`{.Agda} を満たす `i`{.Agda} と `v`{.Agda} を与える。
+<!--/-->
+
+```agda
       (λ ssat → recΩ (y ∈ env G')
         (λ t₁ → recΩ (y ∈ env G')
           (λ t₂ → recΩ (y ∈ env G')
+```
+
+<!--en-->
+The index of `y`{.Agda} in `G'`{.Agda} is the successor of `j`{.Agda}. The equation first glues the two descriptions of `p`{.Agda}, as `pr i v`{.Agda} and as the entry of `g`{.Agda} at `j`{.Agda}, and shifts the result with `shift-path`{.Agda}. Since `# (suc n)`{.Agda} is `sucV (# n)`{.Agda} by definition, the shifted entry is the entry of `G'`{.Agda} at `suc j`{.Agda}. The second equation of `t₃`{.Agda} then identifies the shifted pair with `y`{.Agda}.
+<!--zh-->
+`y`{.Agda} 在 `G'`{.Agda} 中的下标是 `j`{.Agda} 的后继。等式先把 `p`{.Agda} 的两种描述粘合起来，即 `pr i v`{.Agda} 与 `g`{.Agda} 在 `j`{.Agda} 处的条目，再用 `shift-path`{.Agda} 把结果移位。由于 `# (suc n)`{.Agda} 按定义就是 `sucV (# n)`{.Agda}，移位后的条目就是 `G'`{.Agda} 在 `suc j`{.Agda} 处的条目。然后 `t₃`{.Agda} 的第二个等式把移位后的有序对等同于 `y`{.Agda}。
+<!--ja-->
+`G'`{.Agda} における `y`{.Agda} の添字は `j`{.Agda} の後者である。等式はまず `p`{.Agda} の二つの記述、すなわち `pr i v`{.Agda} と添字 `j`{.Agda} での `g`{.Agda} の項目を貼り合わせ、その結果を `shift-path`{.Agda} で移動する。`# (suc n)`{.Agda} は定義により `sucV (# n)`{.Agda} なので、移動した項目は添字 `suc j`{.Agda} での `G'`{.Agda} の項目である。続いて `t₃`{.Agda} の第二の等式が、移動した対を `y`{.Agda} と同一視する。
+<!--/-->
+
+```agda
             (λ t₃ →
                 ∣ lift (suc (lower (t₂ .fst)))
                 , sym (shift-path (sym (t₃ .snd .snd .fst) ∙ sym (t₂ .snd)))
                 ∙ sym (t₃ .snd .snd .snd) ∣♯)
+```
+
+<!--en-->
+The witness `t₃`{.Agda} comes from the satisfaction in `t₁`{.Agda}. In the environment `p ∷ y ∷ γ`{.Agda}, the formula `shiftPairAt (suc zero) zero`{.Agda} relates `y`{.Agda} to `p`{.Agda}, and `shiftPairAt-adequate`{.Agda} turns it into the sheaf existential of the two pair equations.
+<!--zh-->
+见证 `t₃`{.Agda} 来自 `t₁`{.Agda} 中的满足关系。在环境 `p ∷ y ∷ γ`{.Agda} 中，公式 `shiftPairAt (suc zero) zero`{.Agda} 把 `y`{.Agda} 与 `p`{.Agda} 联系起来，`shiftPairAt-adequate`{.Agda} 把它变成两个有序对等式的层化存在量化。
+<!--ja-->
+証人 `t₃`{.Agda} は `t₁`{.Agda} の中の充足関係から来る。環境 `p ∷ y ∷ γ`{.Agda} で、論理式 `shiftPairAt (suc zero) zero`{.Agda} は `y`{.Agda} を `p`{.Agda} と結び、`shiftPairAt-adequate`{.Agda} がそれを二つの対の等式の層化存在量化に変える。
+<!--/-->
+
+```agda
             (subst ⟨_⟩♯ (shiftPairAt-adequate (suc zero) zero (t₁ .fst ∷ y ∷ γ))
                    (t₁ .snd .snd)))
+```
+
+<!--en-->
+The witness `t₂`{.Agda} comes from the membership of `p`{.Agda} in `E`{.Agda}, moved along `hE`{.Agda} to membership in `env g`{.Agda}, which is the sheaf existential of an index. The outermost argument is the third conjunct `h₃`{.Agda} applied to `y`{.Agda}.
+<!--zh-->
+见证 `t₂`{.Agda} 来自 `p`{.Agda} 属于 `E`{.Agda}，沿 `hE`{.Agda} 移成属于 `env g`{.Agda}，而后者正是关于下标的层化存在量化。最外层的参数是第三个合取项 `h₃`{.Agda} 在 `y`{.Agda} 处的应用。
+<!--ja-->
+証人 `t₂`{.Agda} は `p`{.Agda} の `E`{.Agda} への所属から来る。この所属は `hE`{.Agda} に沿って `env g`{.Agda} への所属に移され、それは添字についての層化存在量化である。最も外側の引数は、第三の連言肢 `h₃`{.Agda} を `y`{.Agda} に適用したものである。
+<!--/-->
+
+```agda
           (subst (t₁ .fst ∈ᵗ_) hE (t₁ .snd .fst)))
         ssat))
     (h₃ y y∈E')
@@ -1293,6 +1541,17 @@ At index zero, the entry is `pr ∅ M`{.Agda}. The first conjunct `h₁`{.Agda} 
 ```agda
     byKey zero eq = recΩ (y ∈ E')
       (λ t →
+```
+
+<!--en-->
+The witness `t`{.Agda} supplied by `h₁`{.Agda} is a member of `E'`{.Agda} together with the satisfaction of its tag. By `tag0At-adequate`{.Agda} that member equals `pr ∅ M`{.Agda}, and `eq`{.Agda} continues the path to `y`{.Agda}. The membership of the witness in `E'`{.Agda} is transported along the composite.
+<!--zh-->
+`h₁`{.Agda} 提供的见证 `t`{.Agda} 是 `E'`{.Agda} 的一个成员，连同它的标签的满足关系。由 `tag0At-adequate`{.Agda}，这个成员等于 `pr ∅ M`{.Agda}，`eq`{.Agda} 再把路径延伸到 `y`{.Agda}。见证属于 `E'`{.Agda} 的证明沿这条复合路径搬运。
+<!--ja-->
+`h₁`{.Agda} が与える証人 `t`{.Agda} は、`E'`{.Agda} の成員とそのタグの充足関係の組である。`tag0At-adequate`{.Agda} によりその成員は `pr ∅ M`{.Agda} に等しく、`eq`{.Agda} が道を `y`{.Agda} まで延ばす。証人の `E'`{.Agda} への所属は、この合成に沿って運ばれる。
+<!--/-->
+
+```agda
         subst (_∈ᵗ E')
           (subst ⟨_⟩♯ (tag0At-adequate zero (suc m) (t .fst ∷ γ)) (t .snd .snd) ∙ eq)
           (t .snd .fst))
@@ -1311,14 +1570,47 @@ At index `suc i₀`{.Agda}, the entry is the shift of the entry `pr (# (toℕ i�
     byKey (suc i₀) eq = recΩ (y ∈ E')
       (λ t₁ → recΩ (y ∈ E')
         (λ t₂ →
+```
+
+<!--en-->
+The witness `t₁`{.Agda} is a member `x`{.Agda} of `E'`{.Agda} with the satisfaction of the shift relation, and `t₂`{.Agda} gives `a`{.Agda} and `b`{.Agda} with `pr (# (toℕ i₀)) (g i₀) ≡ pr a b`{.Agda} and `x ≡ pr (sucV a) b`{.Agda}. The path from `x`{.Agda} to `y`{.Agda} has three steps: the second equation of `t₂`{.Agda}, the shift of the first equation by `shift-path`{.Agda}, and `eq`{.Agda}.
+<!--zh-->
+见证 `t₁`{.Agda} 是 `E'`{.Agda} 的成员 `x`{.Agda} 连同移位关系的满足关系，`t₂`{.Agda} 给出 `a`{.Agda} 与 `b`{.Agda}，满足 `pr (# (toℕ i₀)) (g i₀) ≡ pr a b`{.Agda} 与 `x ≡ pr (sucV a) b`{.Agda}。从 `x`{.Agda} 到 `y`{.Agda} 的路径分三步：`t₂`{.Agda} 的第二个等式，用 `shift-path`{.Agda} 移位后的第一个等式，以及 `eq`{.Agda}。
+<!--ja-->
+証人 `t₁`{.Agda} は `E'`{.Agda} の成員 `x`{.Agda} と移動関係の充足関係の組であり、`t₂`{.Agda} は `pr (# (toℕ i₀)) (g i₀) ≡ pr a b`{.Agda} と `x ≡ pr (sucV a) b`{.Agda} を満たす `a`{.Agda} と `b`{.Agda} を与える。`x`{.Agda} から `y`{.Agda} への道は三段からなる。`t₂`{.Agda} の第二の等式、`shift-path`{.Agda} で移動した第一の等式、そして `eq`{.Agda} である。
+<!--/-->
+
+```agda
           subst (_∈ᵗ E')
             (t₂ .snd .snd .snd
              ∙ shift-path (sym (t₂ .snd .snd .fst))
              ∙ eq)
             (t₁ .snd .fst))
+```
+
+<!--en-->
+The witness `t₂`{.Agda} is obtained from the satisfaction in `t₁`{.Agda}. In the environment `x ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ`{.Agda}, the formula `shiftPairAt zero (suc zero)`{.Agda} says that `x`{.Agda} is the shift of the old entry, and `shiftPairAt-adequate`{.Agda} unfolds this into the two pair equations.
+<!--zh-->
+见证 `t₂`{.Agda} 由 `t₁`{.Agda} 中的满足关系得到。在环境 `x ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ`{.Agda} 中，公式 `shiftPairAt zero (suc zero)`{.Agda} 说 `x`{.Agda} 是旧条目的移位，`shiftPairAt-adequate`{.Agda} 把它展开成两个有序对等式。
+<!--ja-->
+証人 `t₂`{.Agda} は `t₁`{.Agda} の中の充足関係から得られる。環境 `x ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ`{.Agda} で、論理式 `shiftPairAt zero (suc zero)`{.Agda} は `x`{.Agda} が古い項目の移動であることを述べ、`shiftPairAt-adequate`{.Agda} がこれを二つの対の等式に展開する。
+<!--/-->
+
+```agda
         (subst ⟨_⟩♯
           (shiftPairAt-adequate zero (suc zero) (t₁ .fst ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ))
           (t₁ .snd .snd)))
+```
+
+<!--en-->
+The witness `t₁`{.Agda} itself is the second conjunct `h₂`{.Agda} applied to the old entry `pr (# (toℕ i₀)) (g i₀)`{.Agda}. Its membership in `E`{.Agda} is the index `lift i₀`{.Agda} of `env g`{.Agda}, moved to `E`{.Agda} along `hE`{.Agda}.
+<!--zh-->
+见证 `t₁`{.Agda} 本身是第二个合取项 `h₂`{.Agda} 在旧条目 `pr (# (toℕ i₀)) (g i₀)`{.Agda} 处的应用。旧条目属于 `E`{.Agda}，是因为下标 `lift i₀`{.Agda} 见证它属于 `env g`{.Agda}，再沿 `hE`{.Agda} 移到 `E`{.Agda}。
+<!--ja-->
+証人 `t₁`{.Agda} 自身は、第二の連言肢 `h₂`{.Agda} を古い項目 `pr (# (toℕ i₀)) (g i₀)`{.Agda} に適用したものである。古い項目が `E`{.Agda} に属するのは、添字 `lift i₀`{.Agda} が `env g`{.Agda} への所属を保証し、それを `hE`{.Agda} に沿って `E`{.Agda} へ移すからである。
+<!--/-->
+
+```agda
       (h₂ (pr (# (toℕ i₀)) (g i₀))
           (subst (pr (# (toℕ i₀)) (g i₀) ∈ᵗ_) (sym hE) ∣ lift i₀ , refl ∣♯))
 ```
@@ -1365,19 +1657,74 @@ For the backward direction, suppose that `E'`{.Agda} equals `env G'`{.Agda}. The
 ```agda
   bwd : E' ≡ env G' → ⟨ γ ⊨ consAt e' m e ⟩♯
   bwd e'eq =
+```
+
+<!--en-->
+The first conjunct needs a member of `E'`{.Agda} tagged by zero. The entry `pr (# 0) M`{.Agda} belongs to `env G'`{.Agda} with index `lift zero`{.Agda}, hence to `E'`{.Agda} along `e'eq`{.Agda}, and its tag holds by `refl`{.Agda} through `tag0At-adequate`{.Agda}.
+<!--zh-->
+第一个合取项需要 `E'`{.Agda} 中一个标签为零的成员。条目 `pr (# 0) M`{.Agda} 以下标 `lift zero`{.Agda} 属于 `env G'`{.Agda}，从而沿 `e'eq`{.Agda} 属于 `E'`{.Agda}，它的标签经 `tag0At-adequate`{.Agda} 由 `refl`{.Agda} 成立。
+<!--ja-->
+第一の連言肢には、零でタグ付けされた `E'`{.Agda} の成員が必要である。項目 `pr (# 0) M`{.Agda} は添字 `lift zero`{.Agda} で `env G'`{.Agda} に属し、したがって `e'eq`{.Agda} に沿って `E'`{.Agda} に属する。そのタグは `tag0At-adequate`{.Agda} を通して `refl`{.Agda} により成り立つ。
+<!--/-->
+
+```agda
       ∣ pr (# 0) M
       , subst (pr (# 0) M ∈ᵗ_) (sym e'eq) ∣ lift zero , refl ∣♯
       , subst ⟨_⟩♯ (sym (tag0At-adequate zero (suc m) (pr (# 0) M ∷ γ))) refl ∣♯
+```
+
+<!--en-->
+The second conjunct ranges over the members `p`{.Agda} of `E`{.Agda}. The goal is a satisfaction, which is a null proposition, so `recΩ`{.Agda} may extract from the membership of `p`{.Agda} in `env g`{.Agda} an index `j`{.Agda} with `pr (# (toℕ j)) (g j) ≡ p`{.Agda}.
+<!--zh-->
+第二个合取项遍历 `E`{.Agda} 的成员 `p`{.Agda}。目标是满足关系，它是零化命题，所以 `recΩ`{.Agda} 可以从 `p`{.Agda} 属于 `env g`{.Agda} 中取出下标 `j`{.Agda}，使 `pr (# (toℕ j)) (g j) ≡ p`{.Agda}。
+<!--ja-->
+第二の連言肢は `E`{.Agda} の成員 `p`{.Agda} を動く。目標は充足関係であり零化命題なので、`recΩ`{.Agda} は `p`{.Agda} の `env g`{.Agda} への所属から、`pr (# (toℕ j)) (g j) ≡ p`{.Agda} を満たす添字 `j`{.Agda} を取り出せる。
+<!--/-->
+
+```agda
     , (λ p p∈E → recΩ ((p ∷ γ) ⊨ ∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero)))
         (λ t →
+```
+
+<!--en-->
+The witness in `E'`{.Agda} is the entry of `G'`{.Agda} at the successor index `suc j`{.Agda}. It belongs to `env G'`{.Agda} by that index, and to `E'`{.Agda} along `e'eq`{.Agda}.
+<!--zh-->
+`E'`{.Agda} 中的见证是 `G'`{.Agda} 在后继下标 `suc j`{.Agda} 处的条目。它以这个下标属于 `env G'`{.Agda}，并沿 `e'eq`{.Agda} 属于 `E'`{.Agda}。
+<!--ja-->
+`E'`{.Agda} の中の証人は、後者の添字 `suc j`{.Agda} での `G'`{.Agda} の項目である。それはこの添字で `env G'`{.Agda} に属し、`e'eq`{.Agda} に沿って `E'`{.Agda} に属する。
+<!--/-->
+
+```agda
           ∣ pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst)))
           , subst (pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst))) ∈ᵗ_)
               (sym e'eq) ∣ lift (suc (lower (t .fst))) , refl ∣♯
+```
+
+<!--en-->
+The shift relation is again produced from adequacy read backwards, with `a := # (toℕ j)`{.Agda} and `b := g j`{.Agda}. The first equation is `p ≡ pr a b`{.Agda}, which is the reverse of the index equation. The second holds by `refl`{.Agda}, because the entry at `suc j`{.Agda} is `pr (sucV a) b`{.Agda} by the definition of `#_`{.Agda}.
+<!--zh-->
+移位关系同样由倒着读的充分性定理产生，其中 `a := # (toℕ j)`{.Agda}，`b := g j`{.Agda}。第一个等式 `p ≡ pr a b`{.Agda} 是下标等式的反向。第二个由 `refl`{.Agda} 成立，因为按 `#_`{.Agda} 的定义，`suc j`{.Agda} 处的条目就是 `pr (sucV a) b`{.Agda}。
+<!--ja-->
+移動関係はここでも逆向きに読んだ妥当性定理から作られ、`a := # (toℕ j)`{.Agda}、`b := g j`{.Agda} とする。第一の等式 `p ≡ pr a b`{.Agda} は添字の等式を逆にしたものである。第二の等式は `refl`{.Agda} で成り立つ。`#_`{.Agda} の定義により、`suc j`{.Agda} での項目はちょうど `pr (sucV a) b`{.Agda} だからである。
+<!--/-->
+
+```agda
           , subst ⟨_⟩♯
               (sym (shiftPairAt-adequate zero (suc zero)
                 (pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst))) ∷ p ∷ γ)))
               ∣ # (toℕ (lower (t .fst))) , g (lower (t .fst)) , sym (t .snd) , refl ∣♯ ∣♯)
         (subst (p ∈ᵗ_) hE p∈E))
+```
+
+<!--en-->
+The third conjunct ranges over the members `p'`{.Agda} of `E'`{.Agda}. Along `e'eq`{.Agda} each is a member of `env G'`{.Agda}, so `recΩ`{.Agda} extracts its index, and `byKey'`{.Agda} decides the alternative from that index.
+<!--zh-->
+第三个合取项遍历 `E'`{.Agda} 的成员 `p'`{.Agda}。沿 `e'eq`{.Agda}，每个这样的成员都属于 `env G'`{.Agda}，所以 `recΩ`{.Agda} 取出它的下标，再由 `byKey'`{.Agda} 根据这个下标决定取哪个选项。
+<!--ja-->
+第三の連言肢は `E'`{.Agda} の成員 `p'`{.Agda} を動く。`e'eq`{.Agda} に沿ってそれぞれは `env G'`{.Agda} の成員なので、`recΩ`{.Agda} がその添字を取り出し、`byKey'`{.Agda} がその添字から選択肢を決める。
+<!--/-->
+
+```agda
     , (λ p' p'∈E' → recΩ ((p' ∷ γ) ⊨ (tag0At zero (suc m)
                           ∨̇ (∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero))))
         (λ t → byKey' p' (lower (t .fst)) (t .snd))
@@ -1426,6 +1773,17 @@ At `suc i₀`{.Agda}, the entry is the shift of the pair `pr (# (toℕ i₀)) (g
       ∣ inr ∣ pr (# (toℕ i₀)) (g i₀)
             , subst (pr (# (toℕ i₀)) (g i₀) ∈ᵗ_) (sym hE)
                 ∣ lift i₀ , refl ∣♯
+```
+
+<!--en-->
+The relation between `p'`{.Agda} and the old entry is certified as in `bwd`{.Agda}: the old entry is `pr (# (toℕ i₀)) (g i₀)`{.Agda} by `refl`{.Agda}, and `p'`{.Agda} is its shift by the reversed index equation `sym eq`{.Agda}.
+<!--zh-->
+`p'`{.Agda} 与旧条目之间的关系按与 `bwd`{.Agda} 中相同的方式担保：旧条目由 `refl`{.Agda} 就是 `pr (# (toℕ i₀)) (g i₀)`{.Agda}，而 `p'`{.Agda} 由反向的下标等式 `sym eq`{.Agda} 是它的移位。
+<!--ja-->
+`p'`{.Agda} と古い項目との関係は `bwd`{.Agda} と同じように保証される。古い項目は `refl`{.Agda} によって `pr (# (toℕ i₀)) (g i₀)`{.Agda} であり、`p'`{.Agda} は逆にした添字の等式 `sym eq`{.Agda} によってその移動である。
+<!--/-->
+
+```agda
             , subst ⟨_⟩♯
                 (sym (shiftPairAt-adequate (suc zero) zero
                   (pr (# (toℕ i₀)) (g i₀) ∷ p' ∷ γ)))

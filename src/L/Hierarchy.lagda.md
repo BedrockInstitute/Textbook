@@ -1166,19 +1166,41 @@ The remaining step is the equation itself.
 ```
 
 <!--en-->
-By `graph-only`{.Agda}, `z`{.Agda} is related to `c`{.Agda} by `Entry`{.Agda}, and so is `value c c∈`{.Agda}. The relation is unique by `entry-unique`{.Agda}, so the two agree. Then `k`{.Agda} is the pair of `c`{.Agda} and `z`{.Agda}, which is `entry c c∈`{.Agda} by `prʟ-fst`{.Agda}. The equality of sets becomes an equality in the carrier by `Σ≡Prop`{.Agda}.
+The equality in the carrier reduces by `Σ≡Prop`{.Agda} to an equality of underlying sets, a chain of three steps. The first step, `q`{.Agda}, says that `k`{.Agda} is the pair of `c`{.Agda} and the witness `r`{.Agda}.
 <!--zh-->
-由 `graph-only`{.Agda}，`z`{.Agda} 与 `c`{.Agda} 有 `Entry`{.Agda} 关系，`value c c∈`{.Agda} 也是。该关系由 `entry-unique`{.Agda} 是唯一的，所以二者一致。于是 `k`{.Agda} 是 `c`{.Agda} 与 `z`{.Agda} 所成的对，由 `prʟ-fst`{.Agda} 它就是 `entry c c∈`{.Agda}。集合的相等由 `Σ≡Prop`{.Agda} 变成载体中的相等。
+载体中的相等由 `Σ≡Prop`{.Agda} 化归为[底层]{.gloss}集合的相等，它是三步的链。第一步 `q`{.Agda} 说 `k`{.Agda} 是 `c`{.Agda} 与见证 `r`{.Agda} 所成的对。
 <!--ja-->
-`graph-only`{.Agda} により、`z`{.Agda} は `c`{.Agda} と `Entry`{.Agda} で結ばれ、`value c c∈`{.Agda} もそうである。この関係は `entry-unique`{.Agda} により一意なので、二つは一致する。すると `k`{.Agda} は `c`{.Agda} と `z`{.Agda} の対であり、`prʟ-fst`{.Agda} によりそれは `entry c c∈`{.Agda} である。集合の等式は `Σ≡Prop`{.Agda} によって台の中の等式になる。
+台の中の等式は `Σ≡Prop`{.Agda} により基礎集合の等式に帰着し、それは三段の連鎖である。第一段 `q`{.Agda} は、`k`{.Agda} が `c`{.Agda} と証人 `r`{.Agda} の対であることを述べる。
 <!--/-->
 
 ```agda
           read (r , (q , hg)) = Σ≡Prop (λ x → ⟨ isL x ⟩isProp)
             ( q
+```
+
+<!--en-->
+By `graph-only`{.Agda}, `r`{.Agda} is related to `c`{.Agda} by `Entry`{.Agda}, and so is `value c c∈`{.Agda}. The relation is unique by `entry-unique`{.Agda}, so the two agree, and the second component of the pair is replaced accordingly.
+<!--zh-->
+由 `graph-only`{.Agda}，`r`{.Agda} 与 `c`{.Agda} 有 `Entry`{.Agda} 关系，`value c c∈`{.Agda} 也是。该关系由 `entry-unique`{.Agda} 是唯一的，所以二者一致，有序对的第二分量随之替换。
+<!--ja-->
+`graph-only`{.Agda} により、`r`{.Agda} は `c`{.Agda} と `Entry`{.Agda} で結ばれ、`value c c∈`{.Agda} もそうである。この関係は `entry-unique`{.Agda} により一意なので、二つは一致し、対の第二成分がそれに応じて置き換えられる。
+<!--/-->
+
+```agda
             ∙ cong (pr (c .fst)) (cong (λ p → p .fst) (entry-unique (c .fst) r (value c c∈)
                 (graph-only zero (suc (suc zero)) (r ∷ k ∷ c ∷ []) hg (ordOf c c∈))
                 (valueOK c c∈)))
+```
+
+<!--en-->
+Finally the pair of `c`{.Agda} and `value c c∈`{.Agda} is the underlying set of `entry c c∈`{.Agda}, by `prʟ-fst`{.Agda}.
+<!--zh-->
+最后，由 `prʟ-fst`{.Agda}，`c`{.Agda} 与 `value c c∈`{.Agda} 的对就是 `entry c c∈`{.Agda} 的[底层]{.gloss}集合。
+<!--ja-->
+最後に、`prʟ-fst`{.Agda} により、`c`{.Agda} と `value c c∈`{.Agda} の対は `entry c c∈`{.Agda} の基礎集合である。
+<!--/-->
+
+```agda
             ∙ sym (prʟ-fst c (value c c∈)) )
 ```
 

@@ -1408,6 +1408,17 @@ The sheafified accessibility predicate of the name order, with its constructor `
   private
     accAtParam : (c : Limit) → ((b : Name) → codeOf b ≺ c → WN.Acc♯ b)
                → (k : ℕ) → ((b : Name) → codeOf b ≡ c → arity b < k → WN.Acc♯ b)
+```
+
+<!--en-->
+The two induction hypotheses follow the first two layers of the comparison of names: first the code, then the arity. The parameter vector `p`{.Agda} is the third layer. The name `a`{.Agda} is tied to `p`{.Agda} only up to transport along `ek`{.Agda}, because its arity is equal to `k`{.Agda} only by a path.
+<!--zh-->
+两个归纳假设对应名字比较的前两层：先比较编码，再比较元数。参数向量 `p`{.Agda} 是第三层。名字 `a`{.Agda} 与 `p`{.Agda} 的联系只是沿 `ek`{.Agda} 传输意义下的，因为它的元数只是经由一条路径等于 `k`{.Agda}。
+<!--ja-->
+二つの帰納法の仮定は、名前の比較の最初の二つの段、すなわち符号、次にアリティに対応する。パラメータのベクトル `p`{.Agda} が第三の段である。名前 `a`{.Agda} は `ek`{.Agda} に沿った輸送を介してのみ `p`{.Agda} と結ばれる。そのアリティは道によってのみ `k`{.Agda} に等しいからである。
+<!--/-->
+
+```agda
                → (p : Vec ⟪ A ⟫ k)
                → (a : Name) → codeOf a ≡ c → (ek : arity a ≡ k) → subst (Vec ⟪ A ⟫) ek (params a) ≡ p
                → WN.Acc♯ a
@@ -1645,17 +1656,28 @@ The four laws are now proved, and a record packages them as a strict well-order 
 ```
 
 <!--en-->
-The field `_<∙_`{.Agda} is the comparison `_≺ₙ_`{.Agda}, and the other fields are the laws proved above: `≺ₙ-tri`{.Agda}, `≺ₙ-irr`{.Agda}, `≺ₙ-trans`{.Agda} and `≺ₙ-wf`{.Agda}.
+The field `_<∙_`{.Agda} is the comparison `_≺ₙ_`{.Agda}, and its trichotomy is `≺ₙ-tri`{.Agda}.
 <!--zh-->
-字段 `_<∙_`{.Agda} 是比较 `_≺ₙ_`{.Agda}，其余字段是上面证明的定律：`≺ₙ-tri`{.Agda}、`≺ₙ-irr`{.Agda}、`≺ₙ-trans`{.Agda} 与 `≺ₙ-wf`{.Agda}。
+字段 `_<∙_`{.Agda} 是比较 `_≺ₙ_`{.Agda}，它的三分律是 `≺ₙ-tri`{.Agda}。
 <!--ja-->
-フィールド `_<∙_`{.Agda} は比較 `_≺ₙ_`{.Agda} であり、他のフィールドは上で証明した法則 `≺ₙ-tri`{.Agda}、`≺ₙ-irr`{.Agda}、`≺ₙ-trans`{.Agda}、`≺ₙ-wf`{.Agda} である。
+フィールド `_<∙_`{.Agda} は比較 `_≺ₙ_`{.Agda} であり、その三分律は `≺ₙ-tri`{.Agda} である。
 <!--/-->
 
 ```agda
   nameOrder = record
     { _<∙_   = _≺ₙ_
     ; tri∙   = ≺ₙ-tri
+```
+
+<!--en-->
+The other fields are the remaining laws proved above, which make the comparison a strict well-order: `≺ₙ-irr`{.Agda}, `≺ₙ-trans`{.Agda} and `≺ₙ-wf`{.Agda}.
+<!--zh-->
+其余字段是上面证明的其他定律，它们使比较成为严格良序：`≺ₙ-irr`{.Agda}、`≺ₙ-trans`{.Agda} 与 `≺ₙ-wf`{.Agda}。
+<!--ja-->
+他のフィールドは上で証明した残りの法則であり、比較を狭義の整列順序にする。`≺ₙ-irr`{.Agda}、`≺ₙ-trans`{.Agda}、`≺ₙ-wf`{.Agda} である。
+<!--/-->
+
+```agda
     ; irr∙   = ≺ₙ-irr
     ; trans∙ = ≺ₙ-trans
     ; wf∙    = ≺ₙ-wf }

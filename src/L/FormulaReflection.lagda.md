@@ -306,17 +306,28 @@ A property of ordinals is liftable, as recorded by `Raise P`{.Agda}, when it pas
 ```
 
 <!--en-->
-The new ordinal is the bound `b`{.Agda} of the two ordinals. It lies above `σ`{.Agda}, since `σ`{.Agda} belongs to the first ordinal, which belongs to `b`{.Agda}, and the ordinal `b`{.Agda} is transitive. Each property is raised from its ordinal to `b`{.Agda}.
+The new ordinal is the bound `b`{.Agda} of the two ordinals, with its proof `ob`{.Agda} of being an ordinal.
 <!--zh-->
-新的序数是两个序数的上界 `b`{.Agda}。它高于 `σ`{.Agda}，因为 `σ`{.Agda} 属于第一个序数，第一个序数属于 `b`{.Agda}，而序数 `b`{.Agda} 是传递的。每个性质都从它的序数提升到 `b`{.Agda}。
+新的序数是两个序数的上界 `b`{.Agda}，连同它是序数的证明 `ob`{.Agda}。
 <!--ja-->
-新しい順序数は、二つの順序数の上界 `b`{.Agda} である。`σ`{.Agda} は最初の順序数に属し、それは `b`{.Agda} に属し、順序数 `b`{.Agda} は推移的なので、`b`{.Agda} は `σ`{.Agda} より上にある。各性質はその順序数から `b`{.Agda} へ持ち上げられる。
+新しい順序数は、二つの順序数の上界 `b`{.Agda} であり、それが順序数であることの証明 `ob`{.Agda} を伴う。
 <!--/-->
 
 ```agda
   joinBox {σ} rP rQ (τ₁ , (o₁ , (s₁ , p))) (τ₂ , (o₂ , (_ , q))) =
     b .fst
     , ( ob
+```
+
+<!--en-->
+It lies above `σ`{.Agda}, since `σ`{.Agda} belongs to the first ordinal, which belongs to `b`{.Agda}, and the ordinal `b`{.Agda} is transitive. Each property is raised from its ordinal to `b`{.Agda}.
+<!--zh-->
+它高于 `σ`{.Agda}，因为 `σ`{.Agda} 属于第一个序数，第一个序数属于 `b`{.Agda}，而序数 `b`{.Agda} 是传递的。每个性质都从它的序数提升到 `b`{.Agda}。
+<!--ja-->
+`σ`{.Agda} は最初の順序数に属し、それは `b`{.Agda} に属し、順序数 `b`{.Agda} は推移的なので、`b`{.Agda} は `σ`{.Agda} より上にある。各性質はその順序数から `b`{.Agda} へ持ち上げられる。
+<!--/-->
+
+```agda
       , ( ob .fst {x = τ₁} {y = σ} s₁ (b .snd .snd .fst)
         , ( rP (b .snd .snd .fst) ob p , rQ (b .snd .snd .snd) ob q ) ) )
     where
@@ -351,17 +362,28 @@ The bound comes from `bound2`{.Agda}, and `ob`{.Agda} records that it is an ordi
 ```
 
 <!--en-->
-The new ordinal is the bound `b`{.Agda} of `F`{.Agda} and the ordinal of the given box. It lies above `σ`{.Agda} by transitivity, as in `joinBox`{.Agda}, it has `F`{.Agda} as a member, and the property `P`{.Agda} is raised to it.
+The new ordinal is the bound `b`{.Agda} of `F`{.Agda} and the ordinal of the given box.
 <!--zh-->
-新的序数是 `F`{.Agda} 与已给盒的序数的上界 `b`{.Agda}。与 `joinBox`{.Agda} 中一样，由传递性它高于 `σ`{.Agda}，它以 `F`{.Agda} 为元素，并且性质 `P`{.Agda} 被提升到它。
+新的序数是 `F`{.Agda} 与已给盒的序数的上界 `b`{.Agda}。
 <!--ja-->
-新しい順序数は、`F`{.Agda} と与えられた `Box`{.Agda} の順序数の上界 `b`{.Agda} である。`joinBox`{.Agda} と同様に推移性により `σ`{.Agda} より上にあり、`F`{.Agda} を要素とし、性質 `P`{.Agda} がそれへ持ち上げられる。
+新しい順序数は、`F`{.Agda} と与えられた `Box`{.Agda} の順序数の上界 `b`{.Agda} である。
 <!--/-->
 
 ```agda
   addBox {σ} rP F oF (τ , (oτ , (s , p))) =
     b .fst
     , ( ob
+```
+
+<!--en-->
+It lies above `σ`{.Agda} by transitivity, as in `joinBox`{.Agda}, it has `F`{.Agda} as a member, and the property `P`{.Agda} is raised to it.
+<!--zh-->
+与 `joinBox`{.Agda} 中一样，由传递性它高于 `σ`{.Agda}，它以 `F`{.Agda} 为元素，并且性质 `P`{.Agda} 被提升到它。
+<!--ja-->
+`joinBox`{.Agda} と同様に推移性により `σ`{.Agda} より上にあり、`F`{.Agda} を要素とし、性質 `P`{.Agda} がそれへ持ち上げられる。
+<!--/-->
+
+```agda
       , ( ob .fst {x = τ} {y = σ} s (b .snd .snd .snd)
         , ( b .snd .snd .fst , rP (b .snd .snd .snd) ob p ) ) )
     where
@@ -836,17 +858,28 @@ For the forward direction, a universal statement holds in particular for the ele
 ```
 
 <!--en-->
-For the backward direction, let the restricted statement hold and let `x`{.Agda} be any constructible set. The satisfaction of the body at `x`{.Agda} is a null proposition at level `ℓ-suc ℓ`{.Agda}. Null resizing `nr`{.Agda} gives it a small copy, and a null proposition with a small copy is stable by `null→stableˢ`{.Agda}, so it suffices to refute its negation. Suppose the body fails at `x`{.Agda}. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails.
+For the backward direction, let the restricted statement hold and let `x`{.Agda} be any constructible set. The satisfaction of the body at `x`{.Agda} is a null proposition at level `ℓ-suc ℓ`{.Agda}. Null resizing `nr`{.Agda} gives it a small copy, and a null proposition with a small copy is stable by `null→stableˢ`{.Agda}, so it suffices to refute its negation.
 <!--zh-->
-反向：设受限的陈述成立，并设 `x`{.Agda} 是任意可构造集合。主体在 `x`{.Agda} 处的满足是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。零化命题降级 `nr`{.Agda} 给它一个小副本，而有小副本的零化命题由 `null→stableˢ`{.Agda} 是稳定的，所以只需反驳它的否定。设主体在 `x`{.Agda} 处不成立。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。
+反向：设受限的陈述成立，并设 `x`{.Agda} 是任意可构造集合。主体在 `x`{.Agda} 处的满足是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。零化命题降级 `nr`{.Agda} 给它一个小副本，而有小副本的零化命题由 `null→stableˢ`{.Agda} 是稳定的，所以只需反驳它的否定。
 <!--ja-->
-逆方向では、制限した主張が成り立つとし、`x`{.Agda} を任意の構成可能集合とする。本体の `x`{.Agda} での充足はレベル `ℓ-suc ℓ`{.Agda} の零化命題である。零化命題リサイズ `nr`{.Agda} がその小さな複製を与え、小さな複製をもつ零化命題は `null→stableˢ`{.Agda} により安定なので、その否定が矛盾することを示せば足りる。本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証人が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証人 `q`{.Agda} がある。
+逆方向では、制限した主張が成り立つとし、`x`{.Agda} を任意の構成可能集合とする。本体の `x`{.Agda} での充足はレベル `ℓ-suc ℓ`{.Agda} の零化命題である。零化命題リサイズ `nr`{.Agda} がその小さな複製を与え、小さな複製をもつ零化命題は `null→stableˢ`{.Agda} により安定なので、その否定が矛盾することを示せば足りる。
 <!--/-->
 
 ```agda
       bwd : ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯ → ⟨ γ ⊨ (∀̇ χ) ⟩♯
       bwd H x = null→stableˢ (((x ∷ γ) ⊨ χ) .fst) (nr (((x ∷ γ) ⊨ χ) .fst) (((x ∷ γ) ⊨ χ) .snd))
                               (((x ∷ γ) ⊨ χ) .snd) λ nsat →
+```
+
+<!--en-->
+Suppose the body fails at `x`{.Agda}, as `nsat`{.Agda} says. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails. The empty type is a null proposition, so `rec♯`{.Agda} eliminates this sheaf existential with `collide`{.Agda}, defined below.
+<!--zh-->
+设主体在 `x`{.Agda} 处不成立，如 `nsat`{.Agda} 所说。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。空类型是零化命题，所以 `rec♯`{.Agda} 借助下面定义的 `collide`{.Agda} 消去这个层化存在量化。
+<!--ja-->
+`nsat`{.Agda} が述べるように、本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証人が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証人 `q`{.Agda} がある。空型は零化命題なので、`rec♯`{.Agda} が下で定義する `collide`{.Agda} によりこの層化存在量化を除去する。
+<!--/-->
+
+```agda
         rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) collide
           (cl γ bγ ∣ x , (λ sat → lift (nsat sat)) ∣♯) .lower
         where
@@ -1111,6 +1144,17 @@ opaque
   mkReflect : ∀ {n} (φ : Formula S n) (δ : V♯) → IsOrd δ
             → Σ[ β ∶ V♯ ] Σ[ oβ ∶ IsOrd β ]
                 ((δ ∈ᵗ β)
+```
+
+<!--en-->
+The first component places `β`{.Agda} above `δ`{.Agda}, so the reflecting ordinals are unbounded. The second is the reflection equation itself, an equation of null propositions for every environment below `β`{.Agda}.
+<!--zh-->
+第一个分量把 `β`{.Agda} 置于 `δ`{.Agda} 之上，所以反射序数是无界的。第二个分量就是反射等式本身，它是对 `β`{.Agda} 之下每个环境成立的零化命题之间的等式。
+<!--ja-->
+第一の成分は `β`{.Agda} を `δ`{.Agda} より上に置くので、反映する順序数は非有界である。第二の成分は反映の等式そのもので、`β`{.Agda} の下にあるすべての環境についての零化命題の等式である。
+<!--/-->
+
+```agda
                  × ((γ : Vec S n) → Below β γ
                     → (γ ⊨ φ) ≡ (γ ⊨ relativize (LsetS β oβ) φ)))
 ```

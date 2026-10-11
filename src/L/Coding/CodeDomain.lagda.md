@@ -620,40 +620,55 @@ Each clause is read under four binders, which bring an entry of `E`{.Agda}, its 
 ```
 
 <!--en-->
-**Construction** (`all`{.Agda}) The closure at one entry is the conjunction of eighteen clauses.
-
-- Eight atomic clauses: two outer tags, and for each side a choice between constant and variable.
-- Three binary clauses, for the tags two, three and four.
-- One falsity clause, for the tag five.
-- Two unbounded quantifier clauses, for the tags six and seven.
-- Four bounded quantifier clauses: the tags eight and nine, each with a constant bound and a variable bound.
+**Construction** (`all`{.Agda}) The closure at one entry is the conjunction of eighteen clauses, one for each shape of formula that the entry may code.
 <!--zh-->
-**构造** (`all`{.Agda}) 一个条目处的封闭是十八条子句的合取。
-
-- 八条原子子句：两个外层标签，每一侧在常元与变元之间选择。
-- 三条二元子句，对应标签二、三、四。
-- 一条「假」子句，对应标签五。
-- 两条无界量词子句，对应标签六与七。
-- 四条有界量词子句：标签八与九，各带一个常元界和一个变元界。
+**构造** (`all`{.Agda}) 一个条目处的封闭是十八条子句的合取，条目可能编码的每种公式形状各对应一条。
 <!--ja-->
-**構成** (`all`{.Agda}) 一つの項目での閉性は十八個の節の連言である。
-
-- 八個の原子の節。二つの外側のタグと、各側についての定数と変数の選択による。
-- 三個の二項の節。タグ 2、3、4 に対応する。
-- 一個の偽の節。タグ 5 に対応する。
-- 二個の非有界量化子の節。タグ 6 と 7 に対応する。
-- 四個の有界量化子の節。タグ 8 と 9 のそれぞれに、定数の上界と変数の上界を付ける。
+**構成** (`all`{.Agda}) 一つの項目での閉性は十八個の節の連言であり、項目が符号化しうる論理式の形ごとに一つずつある。
 <!--/-->
 
 ```agda
   all : Formula S (4 + m)
   all =
+```
+
+<!--en-->
+The first eight are the atomic clauses: two outer tags, and for each side a choice between constant and variable.
+<!--zh-->
+前八条是原子子句：两个外层标签，每一侧在常元与变元之间选择。
+<!--ja-->
+最初の八個は原子の節である。二つの外側のタグと、各側についての定数と変数の選択による。
+<!--/-->
+
+```agda
       atomClose f0 f0 f0 w4 (sh 1 w4) ∧̇ (atomClose f0 f0 f1 w4 i2
     ∧̇ (atomClose f0 f1 f0 i1 (sh 1 w4) ∧̇ (atomClose f0 f1 f1 i1 i2
     ∧̇ (atomClose f1 f0 f0 w4 (sh 1 w4) ∧̇ (atomClose f1 f0 f1 w4 i2
     ∧̇ (atomClose f1 f1 f0 i1 (sh 1 w4) ∧̇ (atomClose f1 f1 f1 i1 i2
+```
+
+<!--en-->
+Then come three binary clauses, for the tags two, three and four, one falsity clause, for the tag five, and two unbounded quantifier clauses, for the tags six and seven.
+<!--zh-->
+接着是三条二元子句，对应标签二、三、四；一条「假」子句，对应标签五；以及两条无界量词子句，对应标签六与七。
+<!--ja-->
+続いて、タグ 2、3、4 に対応する三個の二項の節、タグ 5 に対応する一個の偽の節、タグ 6 と 7 に対応する二個の非有界量化子の節が来る。
+<!--/-->
+
+```agda
     ∧̇ (binClose f2 ∧̇ (binClose f3 ∧̇ (binClose f4
     ∧̇ (conClose f5 ∧̇ (quClose f6 ∧̇ (quClose f7
+```
+
+<!--en-->
+The last four are the bounded quantifier clauses: the tags eight and nine, each with a constant bound and a variable bound.
+<!--zh-->
+最后四条是有界量词子句：标签八与九，各带一个常元界和一个变元界。
+<!--ja-->
+最後の四個は有界量化子の節である。タグ 8 と 9 のそれぞれに、定数の上界と変数の上界を付ける。
+<!--/-->
+
+```agda
     ∧̇ (bqClose f8 f0 (sh 8 w) ∧̇ (bqClose f8 f1 i5
     ∧̇ (bqClose f9 f0 (sh 8 w) ∧̇ bqClose f9 f1 i5))))))))))))))))
 ```

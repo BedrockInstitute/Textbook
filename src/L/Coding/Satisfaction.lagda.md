@@ -670,6 +670,17 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   cond∀∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
                → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
+```
+
+<!--en-->
+The extension `e'`{.Agda} is recognized by `consAtL`{.Agda} in the environment `e' ∷ x ∷ w ∷ z ∷ []`{.Agda}. Its positions zero, one and three hold `e'`{.Agda}, `x`{.Agda} and `z`{.Agda}, so the condition says that `e'`{.Agda} is the environment `z`{.Agda} extended by `x`{.Agda}.
+<!--zh-->
+扩张 `e'`{.Agda} 由 `consAtL`{.Agda} 在环境 `e' ∷ x ∷ w ∷ z ∷ []`{.Agda} 中识别。它的位置零、一、三分别存放 `e'`{.Agda}、`x`{.Agda} 与 `z`{.Agda}，所以该条件说 `e'`{.Agda} 是环境 `z`{.Agda} 添加 `x`{.Agda} 之后的扩张。
+<!--ja-->
+拡張 `e'`{.Agda} は、環境 `e' ∷ x ∷ w ∷ z ∷ []`{.Agda} で `consAtL`{.Agda} によって認識される。その位置零、一、三には `e'`{.Agda}、`x`{.Agda}、`z`{.Agda} があるので、この条件は `e'`{.Agda} が環境 `z`{.Agda} を `x`{.Agda} で拡張したものであることを述べる。
+<!--/-->
+
+```agda
                → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
                     ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
                → e' .fst ∈ᵗ (Sat a) .fst)
@@ -700,6 +711,17 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   cond∀∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
              → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
              → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+```
+
+<!--en-->
+The values `w`{.Agda} of the bounding term are recognized by `tmIs`{.Agda}, and the extension again by `consAtL`{.Agda}, exactly as in the hypothesis of `cond∀∈-in`{.Agda}.
+<!--zh-->
+界项的值 `w`{.Agda} 由 `tmIs`{.Agda} 识别，扩张同样由 `consAtL`{.Agda} 识别，与 `cond∀∈-in`{.Agda} 的假设完全相同。
+<!--ja-->
+上界の項の値 `w`{.Agda} は `tmIs`{.Agda} で、拡張はやはり `consAtL`{.Agda} で認識される。`cond∀∈-in`{.Agda} の仮定とまったく同じである。
+<!--/-->
+
+```agda
                 → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
                 → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
                      ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯

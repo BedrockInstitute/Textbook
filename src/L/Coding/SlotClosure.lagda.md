@@ -221,8 +221,30 @@ Both are private.
     binSame : (k' : ℕ) (op : ∀ {m} → Formula S m → Formula S m → Formula S m)
             → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
                → Σ[ a' ∶ Formula S m ] (Σ[ b' ∶ Formula S m ] (ψ ≡ op a' b')))
+```
+
+<!--en-->
+The second hypothesis connects the coding with the syntax: the payload of `op a' b'`{.Agda} is the constructible pair of the codes of its two immediate subformulas.
+<!--zh-->
+第二个假设把编码与语法联系起来：`op a' b'`{.Agda} 的载荷是它的两个直接子公式的码所成的可构造有序对。
+<!--ja-->
+第二の仮定は符号化と構文を結びつける。`op a' b'`{.Agda} のペイロードは、その二つの直接の部分式の符号からなる構成可能な対である。
+<!--/-->
+
+```agda
             → (∀ {m} (a' b' : Formula S m)
                → LCode.payOf (op a' b') ≡ prʟ LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
+```
+
+<!--en-->
+The last two hypotheses include the slots of the two immediate subformulas in the slot of the compound formula. They are what will move the demanded keys into the slot of `φ`{.Agda}.
+<!--zh-->
+最后两个假设把两个直接子公式的槽位包含进复合公式的槽位。正是它们将把所要求的键移入 `φ`{.Agda} 的槽位。
+<!--ja-->
+最後の二つの仮定は、二つの直接の部分式のスロットを複合した論理式のスロットに含める。要求された鍵を `φ`{.Agda} のスロットへ運ぶのは、これらの仮定である。
+<!--/-->
+
+```agda
             → (∀ {m} (a' b' : Formula S m) (z : V♯)
                → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a' b')) .fst)
             → (∀ {m} (a' b' : Formula S m) (z : V♯)
@@ -231,11 +253,11 @@ Both are private.
 ```
 
 <!--en-->
-**Proof** The introduction lemma `binSameClosed-in`{.Agda} reduces the demand to a statement about a key `c`{.Agda} of the slot of `φ`{.Agda} with the given shape `sh`{.Agda}. By `slot-inv`{.Agda}, under a sheaf existential, `c`{.Agda} is the key of a formula `ψ`{.Agda} whose slot is included in that of `φ`{.Agda}. The goal is a conjunction of truth values, so `recΩ`{.Agda} opens the existential. The reading `keyʟ-shape`{.Agda} shows that `ψ`{.Agda} has the tag `k'`{.Agda} and arity `ar`{.Agda}, so `get`{.Agda} writes it as `op a' b'`{.Agda}, and the payload equations give that `a`{.Agda} and `b`{.Agda} are the codes of `a'`{.Agda} and `b'`{.Agda}. By `key≡`{.Agda}, the keys `pr ar a`{.Agda} and `pr ar b`{.Agda} are the keys of `a'`{.Agda} and `b'`{.Agda}. Each lies in the slot of `ψ`{.Agda}, from the slot of the subformula by the inclusions `inL`{.Agda} and `inR`{.Agda} and `Parts.self`{.Agda}, and so in the slot of `φ`{.Agda} by the inclusion for `ψ`{.Agda}.
+**Proof** The introduction lemma `binSameClosed-in`{.Agda} reduces the demand to a statement about a key `c`{.Agda} of the slot of `φ`{.Agda} with the given shape `sh`{.Agda}. By `slot-inv`{.Agda}, under a sheaf existential, `c`{.Agda} is the key of a formula `ψ`{.Agda} whose slot is included in that of `φ`{.Agda}. The goal is a conjunction of truth values, so `recΩ`{.Agda} opens the existential.
 <!--zh-->
-**证明** 引入引理 `binSameClosed-in`{.Agda} 把要求化归为关于槽位中具有给定形状 `sh`{.Agda} 的键 `c`{.Agda} 的命题。由 `slot-inv`{.Agda}，在层化存在量化之下，`c`{.Agda} 是公式 `ψ`{.Agda} 的键，`ψ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。目标是真值的合取，所以 `recΩ`{.Agda} 打开这个存在量化。读取 `keyʟ-shape`{.Agda} 表明 `ψ`{.Agda} 的标签是 `k'`{.Agda}、元数是 `ar`{.Agda}，于是 `get`{.Agda} 把它写成 `op a' b'`{.Agda}，载荷等式给出 `a`{.Agda} 与 `b`{.Agda} 是 `a'`{.Agda} 与 `b'`{.Agda} 的码。由 `key≡`{.Agda}，键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda} 是 `a'`{.Agda} 与 `b'`{.Agda} 的键。每个键都由子公式的槽位经包含关系 `inL`{.Agda}、`inR`{.Agda} 与 `Parts.self`{.Agda} 属于 `ψ`{.Agda} 的槽位，再由 `ψ`{.Agda} 的包含关系属于 `φ`{.Agda} 的槽位。
+**证明** 引入引理 `binSameClosed-in`{.Agda} 把要求化归为关于槽位中具有给定形状 `sh`{.Agda} 的键 `c`{.Agda} 的命题。由 `slot-inv`{.Agda}，在层化存在量化之下，`c`{.Agda} 是公式 `ψ`{.Agda} 的键，`ψ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。目标是真值的合取，所以 `recΩ`{.Agda} 打开这个存在量化。
 <!--ja-->
-**証明** 導入の補題 `binSameClosed-in`{.Agda} が要求を、与えられた形 `sh`{.Agda} をもつ `φ`{.Agda} のスロットの鍵 `c`{.Agda} についての主張に帰着させる。`slot-inv`{.Agda} により、層化存在量化の下で、`c`{.Agda} はあるスロットが `φ`{.Agda} のスロットに含まれる論理式 `ψ`{.Agda} の鍵である。目標は真理値の連言なので、`recΩ`{.Agda} が存在量化を開ける。読み取り `keyʟ-shape`{.Agda} は `ψ`{.Agda} のタグが `k'`{.Agda}、アリティが `ar`{.Agda} であることを示すので、`get`{.Agda} がそれを `op a' b'`{.Agda} と書き、ペイロードの等式から `a`{.Agda} と `b`{.Agda} が `a'`{.Agda} と `b'`{.Agda} の符号だと分かる。`key≡`{.Agda} により、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} は `a'`{.Agda} と `b'`{.Agda} の鍵である。それぞれは部分式のスロットから、包含 `inL`{.Agda}、`inR`{.Agda} と `Parts.self`{.Agda} によって `ψ`{.Agda} のスロットに入り、`ψ`{.Agda} についての包含により `φ`{.Agda} のスロットに入る。
+**証明** 導入の補題 `binSameClosed-in`{.Agda} が要求を、与えられた形 `sh`{.Agda} をもつ `φ`{.Agda} のスロットの鍵 `c`{.Agda} についての主張に帰着させる。`slot-inv`{.Agda} により、層化存在量化の下で、`c`{.Agda} はあるスロットが `φ`{.Agda} のスロットに含まれる論理式 `ψ`{.Agda} の鍵である。目標は真理値の連言なので、`recΩ`{.Agda} が存在量化を開ける。
 <!--/-->
 
 ```agda
@@ -243,21 +265,76 @@ Both are private.
       (λ c ar a b c∈ sh → recΩ
         ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) ∧̃ (pr (ar .fst) (b .fst) ∈ (Sl φ) .fst))
         (λ { (m , ψ , (q , incl)) →
+```
+
+<!--en-->
+The reading `keyʟ-shape`{.Agda} shows that `ψ`{.Agda} has the tag `k'`{.Agda} and arity `ar`{.Agda}, so `get`{.Agda} writes it as `op a' b'`{.Agda}, with the equation `eψ`{.Agda}.
+<!--zh-->
+读取 `keyʟ-shape`{.Agda} 表明 `ψ`{.Agda} 的标签是 `k'`{.Agda}、元数是 `ar`{.Agda}，于是 `get`{.Agda} 把它写成 `op a' b'`{.Agda}，等式为 `eψ`{.Agda}。
+<!--ja-->
+読み取り `keyʟ-shape`{.Agda} は `ψ`{.Agda} のタグが `k'`{.Agda}、アリティが `ar`{.Agda} であることを示すので、`get`{.Agda} がそれを等式 `eψ`{.Agda} とともに `op a' b'`{.Agda} と書く。
+<!--/-->
+
+```agda
           let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
               a' = g .fst
               b' = g .snd .fst
               eψ = g .snd .snd
+```
+
+<!--en-->
+The payload equation `pay`{.Agda} is a chain of three steps. The ambient pair of the two codes is the underlying set of their constructible pair, by `prʟ-fst`{.Agda}. That pair is the payload of `op a' b'`{.Agda}, by `payOp`{.Agda}, and along `eψ`{.Agda} this is the payload of `ψ`{.Agda}, which `keyʟ-shape`{.Agda} identified with the pair of `a`{.Agda} and `b`{.Agda}.
+<!--zh-->
+载荷等式 `pay`{.Agda} 是三步的链。两个码的外围有序对是它们的可构造有序对的[底层]{.gloss}集合，由 `prʟ-fst`{.Agda} 给出。该有序对由 `payOp`{.Agda} 是 `op a' b'`{.Agda} 的载荷，沿 `eψ`{.Agda} 又是 `ψ`{.Agda} 的载荷，而 `keyʟ-shape`{.Agda} 已把后者等同于 `a`{.Agda} 与 `b`{.Agda} 的有序对。
+<!--ja-->
+ペイロードの等式 `pay`{.Agda} は三段の連鎖である。二つの符号の周囲の対は、`prʟ-fst`{.Agda} により、それらの構成可能な対の基礎集合である。その対は `payOp`{.Agda} により `op a' b'`{.Agda} のペイロードであり、`eψ`{.Agda} に沿って `ψ`{.Agda} のペイロードとなる。`keyʟ-shape`{.Agda} はこれを `a`{.Agda} と `b`{.Agda} の対と同一視していた。
+<!--/-->
+
+```agda
               pay = sym (prʟ-fst LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
                   ∙ cong (λ p → p .fst) (sym (payOp a' b'))
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+```
+
+<!--en-->
+The helper `inψ`{.Agda} moves the key of a formula from the slot of `ψ`{.Agda} to the slot of `φ`{.Agda}, by the inclusion `incl`{.Agda} that came with `ψ`{.Agda}.
+<!--zh-->
+辅助函数 `inψ`{.Agda} 借助随 `ψ`{.Agda} 一起得到的包含关系 `incl`{.Agda}，把公式的键从 `ψ`{.Agda} 的槽位移到 `φ`{.Agda} 的槽位。
+<!--ja-->
+補助関数 `inψ`{.Agda} は、`ψ`{.Agda} とともに得た包含 `incl`{.Agda} により、論理式の鍵を `ψ`{.Agda} のスロットから `φ`{.Agda} のスロットへ移す。
+<!--/-->
+
+```agda
               inψ : (χ : Formula S m) → (keyʟ χ) .fst ∈ᵗ (Sl ψ) .fst
                   → (keyʟ χ) .fst ∈ᵗ (Sl φ) .fst
               inψ χ h = incl ((keyʟ χ) .fst) h
+```
+
+<!--en-->
+For the first conjunct, `key≡`{.Agda} identifies `pr ar a`{.Agda} with the key of `a'`{.Agda}, using the first component of `pr-inj pay`{.Agda}. The key of `a'`{.Agda} lies in the slot of `a'`{.Agda} by `Parts.self`{.Agda}, in the slot of `op a' b'`{.Agda} by `inL`{.Agda}, hence along `eψ`{.Agda} in the slot of `ψ`{.Agda}, and finally in the slot of `φ`{.Agda} by `inψ`{.Agda}.
+<!--zh-->
+对于第一个合取项，`key≡`{.Agda} 利用 `pr-inj pay`{.Agda} 的第一分量，把 `pr ar a`{.Agda} 等同于 `a'`{.Agda} 的键。`a'`{.Agda} 的键由 `Parts.self`{.Agda} 属于 `a'`{.Agda} 的槽位，由 `inL`{.Agda} 属于 `op a' b'`{.Agda} 的槽位，从而沿 `eψ`{.Agda} 属于 `ψ`{.Agda} 的槽位，最后由 `inψ`{.Agda} 属于 `φ`{.Agda} 的槽位。
+<!--ja-->
+第一の連言肢については、`key≡`{.Agda} が `pr-inj pay`{.Agda} の第一成分を使って、`pr ar a`{.Agda} を `a'`{.Agda} の鍵と同一視する。`a'`{.Agda} の鍵は `Parts.self`{.Agda} により `a'`{.Agda} のスロットに、`inL`{.Agda} により `op a' b'`{.Agda} のスロットに入り、したがって `eψ`{.Agda} に沿って `ψ`{.Agda} のスロットに入り、最後に `inψ`{.Agda} により `φ`{.Agda} のスロットに入る。
+<!--/-->
+
+```agda
           in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym (pr-inj pay .fst))))
                (inψ a' (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                  (inL a' b' _ (Parts.self B keyʟ a'))))
+```
+
+<!--en-->
+The second conjunct is symmetric, with `b'`{.Agda}, the second component of `pr-inj pay`{.Agda} and the inclusion `inR`{.Agda}. The existential opened at the start is `slot-inv`{.Agda} applied to the membership of `c`{.Agda}.
+<!--zh-->
+第二个合取项是对称的，用 `b'`{.Agda}、`pr-inj pay`{.Agda} 的第二分量和包含关系 `inR`{.Agda}。开头打开的存在量化是 `slot-inv`{.Agda} 作用于 `c`{.Agda} 的成员关系所得。
+<!--ja-->
+第二の連言肢は対称的で、`b'`{.Agda}、`pr-inj pay`{.Agda} の第二成分、包含 `inR`{.Agda} を使う。最初に開いた存在量化は、`c`{.Agda} の帰属に `slot-inv`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
            , subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (key≡ b' (ar .fst) (b .fst) (r .snd .fst) (sym (pr-inj pay .snd))))
                (inψ b' (subst (λ w → (keyʟ b') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
@@ -340,6 +417,17 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
     unSucc : (k' : ℕ) (op : ∀ {m} → Formula S (suc m) → Formula S m)
            → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
               → Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op a'))
+```
+
+<!--en-->
+Here the payload is the code of the body itself, not a pair, because the quantifier has a single immediate subformula, one arity higher.
+<!--zh-->
+这里载荷就是主体本身的码，而不是有序对，因为量词只有一个直接子公式，其元数高一。
+<!--ja-->
+ここでペイロードは対ではなく本体そのものの符号である。量化子の直接の部分式は一つだけで、そのアリティは一つ高いからである。
+<!--/-->
+
+```agda
            → (∀ {m} (a' : Formula S (suc m)) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
            → (∀ {m} (a' : Formula S (suc m)) (z : V♯)
               → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a')) .fst)
@@ -347,25 +435,69 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
 ```
 
 <!--en-->
-**Proof** The argument of `binSame`{.Agda} is followed with the introduction lemma `unSuccClosed-in`{.Agda}. The key `c`{.Agda} is the key of some `ψ`{.Agda} by `slot-inv`{.Agda}, `keyʟ-shape`{.Agda} and `get`{.Agda} write `ψ`{.Agda} as `op a'`{.Agda}, and the payload equation gives that the code of `a'`{.Agda} is `a`{.Agda}. The body key `pr (sucV ar) a`{.Agda} is the key of `a'`{.Agda} by `keyS≡`{.Agda}, in the slot of `ψ`{.Agda} by `inA`{.Agda} and `Parts.self`{.Agda}, and so in the slot of `φ`{.Agda}. The goal is a single membership, a truth value, so `recΩ`{.Agda} again opens the existential.
+**Proof** The argument of `binSame`{.Agda} is followed with the introduction lemma `unSuccClosed-in`{.Agda}. The goal is a single membership, a truth value, so `recΩ`{.Agda} again opens the existential.
 <!--zh-->
-**证明** 论证沿用 `binSame`{.Agda}，使用引入引理 `unSuccClosed-in`{.Agda}。由 `slot-inv`{.Agda}，键 `c`{.Agda} 是某个 `ψ`{.Agda} 的键；`keyʟ-shape`{.Agda} 与 `get`{.Agda} 把 `ψ`{.Agda} 写成 `op a'`{.Agda}，载荷等式给出 `a'`{.Agda} 的码就是 `a`{.Agda}。由 `keyS≡`{.Agda}，主体的键 `pr (sucV ar) a`{.Agda} 是 `a'`{.Agda} 的键，由 `inA`{.Agda} 与 `Parts.self`{.Agda} 属于 `ψ`{.Agda} 的槽位，从而属于 `φ`{.Agda} 的槽位。目标是单个成员关系，即真值，所以 `recΩ`{.Agda} 再次打开这个存在量化。
+**证明** 论证沿用 `binSame`{.Agda}，使用引入引理 `unSuccClosed-in`{.Agda}。目标是单个成员关系，即真值，所以 `recΩ`{.Agda} 再次打开这个存在量化。
 <!--ja-->
-**証明** `binSame`{.Agda} の議論を、導入の補題 `unSuccClosed-in`{.Agda} を用いてたどる。`slot-inv`{.Agda} により鍵 `c`{.Agda} はある `ψ`{.Agda} の鍵であり、`keyʟ-shape`{.Agda} と `get`{.Agda} が `ψ`{.Agda} を `op a'`{.Agda} と書き、ペイロードの等式から `a'`{.Agda} の符号が `a`{.Agda} だと分かる。本体の鍵 `pr (sucV ar) a`{.Agda} は `keyS≡`{.Agda} により `a'`{.Agda} の鍵であり、`inA`{.Agda} と `Parts.self`{.Agda} によって `ψ`{.Agda} のスロットに入り、したがって `φ`{.Agda} のスロットに入る。目標は単一の帰属、すなわち真理値なので、`recΩ`{.Agda} が再び存在量化を開ける。
+**証明** `binSame`{.Agda} の議論を、導入の補題 `unSuccClosed-in`{.Agda} を用いてたどる。目標は単一の帰属、すなわち真理値なので、`recΩ`{.Agda} が再び存在量化を開ける。
 <!--/-->
 
 ```agda
     unSucc k' op get payOp inA = unSuccClosed-in Ci k' δ
       (λ c ar a c∈ sh → recΩ (pr (sucV (ar .fst)) (a .fst) ∈ (Sl φ) .fst)
         (λ { (m , ψ , (q , incl)) →
+```
+
+<!--en-->
+The key `c`{.Agda} is the key of some `ψ`{.Agda} by `slot-inv`{.Agda}, and `keyʟ-shape`{.Agda} and `get`{.Agda} write `ψ`{.Agda} as `op a'`{.Agda}.
+<!--zh-->
+由 `slot-inv`{.Agda}，键 `c`{.Agda} 是某个 `ψ`{.Agda} 的键；`keyʟ-shape`{.Agda} 与 `get`{.Agda} 把 `ψ`{.Agda} 写成 `op a'`{.Agda}。
+<!--ja-->
+`slot-inv`{.Agda} により鍵 `c`{.Agda} はある `ψ`{.Agda} の鍵であり、`keyʟ-shape`{.Agda} と `get`{.Agda} が `ψ`{.Agda} を `op a'`{.Agda} と書く。
+<!--/-->
+
+```agda
           let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
               g  = get ψ (r .fst)
               a' = g .fst
               eψ = g .snd
+```
+
+<!--en-->
+The payload equation gives that the code of `a'`{.Agda} is `a`{.Agda}. Since the payload is a single code, no pair has to be split.
+<!--zh-->
+载荷等式给出 `a'`{.Agda} 的码就是 `a`{.Agda}。由于载荷是单个码，不必拆开有序对。
+<!--ja-->
+ペイロードの等式から `a'`{.Agda} の符号が `a`{.Agda} だと分かる。ペイロードは単一の符号なので、対を分ける必要はない。
+<!--/-->
+
+```agda
               pay = cong (λ p → p .fst) (sym (payOp a'))
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+```
+
+<!--en-->
+The body key `pr (sucV ar) a`{.Agda} is the key of `a'`{.Agda} by `keyS≡`{.Agda}.
+<!--zh-->
+由 `keyS≡`{.Agda}，主体的键 `pr (sucV ar) a`{.Agda} 是 `a'`{.Agda} 的键。
+<!--ja-->
+本体の鍵 `pr (sucV ar) a`{.Agda} は `keyS≡`{.Agda} により `a'`{.Agda} の鍵である。
+<!--/-->
+
+```agda
           in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (keyS≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
+```
+
+<!--en-->
+That key lies in the slot of `ψ`{.Agda} by `inA`{.Agda} and `Parts.self`{.Agda}, and so in the slot of `φ`{.Agda} by `incl`{.Agda}. The existential is again provided by `slot-inv`{.Agda}.
+<!--zh-->
+这个键由 `inA`{.Agda} 与 `Parts.self`{.Agda} 属于 `ψ`{.Agda} 的槽位，从而由 `incl`{.Agda} 属于 `φ`{.Agda} 的槽位。存在量化同样由 `slot-inv`{.Agda} 提供。
+<!--ja-->
+その鍵は `inA`{.Agda} と `Parts.self`{.Agda} によって `ψ`{.Agda} のスロットに入り、したがって `incl`{.Agda} により `φ`{.Agda} のスロットに入る。存在量化はやはり `slot-inv`{.Agda} が与える。
+<!--/-->
+
+```agda
                (incl ((keyʟ a') .fst)
                  (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                    (inA a' _ (Parts.self B keyʟ a')))) })
@@ -385,36 +517,102 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
             → (op : ∀ {m} → Term S m → Formula S (suc m) → Formula S m)
             → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
                → Σ[ t ∶ Term S m ] (Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op t a')))
+```
+
+<!--en-->
+The payload of `op t a'`{.Agda} pairs the code `LCode.⌜ t ⌝ᵗ`{.Agda} of the bounding term with the code of the body.
+<!--zh-->
+`op t a'`{.Agda} 的载荷把界定词项的码 `LCode.⌜ t ⌝ᵗ`{.Agda} 与主体的码配成有序对。
+<!--ja-->
+`op t a'`{.Agda} のペイロードは、限定する項の符号 `LCode.⌜ t ⌝ᵗ`{.Agda} と本体の符号を対にする。
+<!--/-->
+
+```agda
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m))
                → LCode.payOf (op t a') ≡ prʟ LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
+```
+
+<!--en-->
+Only the slot of the body needs to be included, because the term `t`{.Agda} is not a subformula and has no slot.
+<!--zh-->
+只需包含主体的槽位，因为词项 `t`{.Agda} 不是子公式，没有槽位。
+<!--ja-->
+含める必要があるのは本体のスロットだけである。項 `t`{.Agda} は部分式ではなく、スロットをもたないからである。
+<!--/-->
+
+```agda
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m)) (z : V♯)
                → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op t a')) .fst)
             → ⟨ δ ⊨ binShapeAt Ci k' (succSndAt Ci) ⟩♯
 ```
 
 <!--en-->
-**Proof** The argument is that of `unSucc`{.Agda}, with the introduction lemma `binSuccClosed-in`{.Agda} and the pair of payload components. The payload equation of the pair, split by `pr-inj`{.Agda}, gives that the second component `b`{.Agda} is the code of the body `a'`{.Agda}, and `keyS≡`{.Agda} identifies the key `pr (sucV ar) b`{.Agda} with the key of `a'`{.Agda}. The term `t`{.Agda} plays no role beyond being carried along.
+**Proof** The argument is that of `unSucc`{.Agda}, with the introduction lemma `binSuccClosed-in`{.Agda} and the pair of payload components.
 <!--zh-->
-**证明** 论证同 `unSucc`{.Agda}，使用引入引理 `binSuccClosed-in`{.Agda} 和载荷分量之对。载荷的对等式经 `pr-inj`{.Agda} 拆开，给出第二分量 `b`{.Agda} 是主体 `a'`{.Agda} 的码，`keyS≡`{.Agda} 再把键 `pr (sucV ar) b`{.Agda} 等同于 `a'`{.Agda} 的键。词项 `t`{.Agda} 除了被带着走，不起任何作用。
+**证明** 论证同 `unSucc`{.Agda}，使用引入引理 `binSuccClosed-in`{.Agda} 和载荷分量之对。
 <!--ja-->
-**証明** 議論は `unSucc`{.Agda} のものと同じで、導入の補題 `binSuccClosed-in`{.Agda} とペイロード成分の対を用いる。ペイロードの対の等式を `pr-inj`{.Agda} で分けると、第二成分 `b`{.Agda} が本体 `a'`{.Agda} の符号だと分かり、`keyS≡`{.Agda} が鍵 `pr (sucV ar) b`{.Agda} を `a'`{.Agda} の鍵と同一視する。項 `t`{.Agda} は持ち回られるだけで、他の役割はもたない。
+**証明** 議論は `unSucc`{.Agda} のものと同じで、導入の補題 `binSuccClosed-in`{.Agda} とペイロード成分の対を用いる。
 <!--/-->
 
 ```agda
     binSucc k' op get payOp inA = binSuccClosed-in Ci k' δ
       (λ c ar a b c∈ sh → recΩ (pr (sucV (ar .fst)) (b .fst) ∈ (Sl φ) .fst)
         (λ { (m , ψ , (q , incl)) →
+```
+
+<!--en-->
+The readings `keyʟ-shape`{.Agda} and `get`{.Agda} write `ψ`{.Agda} as `op t a'`{.Agda}. The term `t`{.Agda} plays no role beyond being carried along.
+<!--zh-->
+读取 `keyʟ-shape`{.Agda} 与 `get`{.Agda} 把 `ψ`{.Agda} 写成 `op t a'`{.Agda}。词项 `t`{.Agda} 除了被带着走，不起任何作用。
+<!--ja-->
+読み取り `keyʟ-shape`{.Agda} と `get`{.Agda} が `ψ`{.Agda} を `op t a'`{.Agda} と書く。項 `t`{.Agda} は持ち回られるだけで、他の役割はもたない。
+<!--/-->
+
+```agda
           let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
               t  = g .fst
               a' = g .snd .fst
               eψ = g .snd .snd
+```
+
+<!--en-->
+The payload equation is the chain of `binSame`{.Agda}, now for the pair of the codes of `t`{.Agda} and `a'`{.Agda}.
+<!--zh-->
+载荷等式就是 `binSame`{.Agda} 中的那条链，只是现在针对 `t`{.Agda} 与 `a'`{.Agda} 的码所成的有序对。
+<!--ja-->
+ペイロードの等式は `binSame`{.Agda} の連鎖と同じで、今度は `t`{.Agda} と `a'`{.Agda} の符号の対についてのものである。
+<!--/-->
+
+```agda
               pay = sym (prʟ-fst LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
                   ∙ cong (λ p → p .fst) (sym (payOp t a'))
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
+```
+
+<!--en-->
+Split by `pr-inj`{.Agda}, its second component gives that `b`{.Agda} is the code of the body `a'`{.Agda}, and `keyS≡`{.Agda} identifies the key `pr (sucV ar) b`{.Agda} with the key of `a'`{.Agda}.
+<!--zh-->
+经 `pr-inj`{.Agda} 拆开，它的第二分量给出 `b`{.Agda} 是主体 `a'`{.Agda} 的码，`keyS≡`{.Agda} 再把键 `pr (sucV ar) b`{.Agda} 等同于 `a'`{.Agda} 的键。
+<!--ja-->
+`pr-inj`{.Agda} で分けると、その第二成分から `b`{.Agda} が本体 `a'`{.Agda} の符号だと分かり、`keyS≡`{.Agda} が鍵 `pr (sucV ar) b`{.Agda} を `a'`{.Agda} の鍵と同一視する。
+<!--/-->
+
+```agda
           in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (keyS≡ a' (ar .fst) (b .fst) (r .snd .fst)
                  (sym (pr-inj pay .snd))))
+```
+
+<!--en-->
+That key reaches the slot of `φ`{.Agda} through `inA`{.Agda} and `incl`{.Agda}, as in `unSucc`{.Agda}.
+<!--zh-->
+这个键经 `inA`{.Agda} 与 `incl`{.Agda} 进入 `φ`{.Agda} 的槽位，与 `unSucc`{.Agda} 中相同。
+<!--ja-->
+その鍵は、`unSucc`{.Agda} と同じく `inA`{.Agda} と `incl`{.Agda} を通って `φ`{.Agda} のスロットに入る。
+<!--/-->
+
+```agda
                (incl ((keyʟ a') .fst)
                  (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                    (inA t a' _ (Parts.self B keyʟ a')))) })

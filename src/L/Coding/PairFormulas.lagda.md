@@ -417,19 +417,41 @@ prChar-fwd : (Q U W : V♯)
 ```
 
 <!--en-->
-**Proof** The set `pr U W`{.Agda} is the pair of `⁅ U ⁆s`{.Agda} and `⁅ U , W ⁆`{.Agda}, so `pair-char`{.Agda} asks for three facts. The first hypothesis yields a member `w`{.Agda} of `Q`{.Agda} satisfying `SglOf U`{.Agda}; the equation `sglOf→≡`{.Agda} identifies it with the singleton, so the singleton belongs to `Q`{.Agda}. The second hypothesis does the same for the pair. Both eliminations are into membership in `Q`{.Agda}, a null proposition, so `rec♯`{.Agda} applies. For the third fact, `map♯`{.Agda} and `sumMap`{.Agda} convert the alternatives `SglOf`{.Agda} and `PairOf`{.Agda} of each member into the equations required by `pair-char`{.Agda}.
+**Proof** The set `pr U W`{.Agda} is the pair of `⁅ U ⁆s`{.Agda} and `⁅ U , W ⁆`{.Agda}, so `pair-char`{.Agda} asks for three facts. The first hypothesis yields a member `w`{.Agda} of `Q`{.Agda} satisfying `SglOf U`{.Agda}; the equation `sglOf→≡`{.Agda} identifies it with the singleton, so the singleton belongs to `Q`{.Agda}. The elimination is into membership in `Q`{.Agda}, a null proposition, so `rec♯`{.Agda} applies.
 <!--zh-->
-**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单元素集，所以单元素集属于 `Q`{.Agda}。第二个假设对无序对作同样的事。这两处消去的目标都是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
+**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单元素集，所以单元素集属于 `Q`{.Agda}。这里消去的目标是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。
 <!--ja-->
-**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを一元集合と同一視するので、一元集合は `Q`{.Agda} に属する。第二の仮定は非順序対について同じことを行う。どちらの消去も目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
+**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを一元集合と同一視するので、一元集合は `Q`{.Agda} に属する。この消去の目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。
 <!--/-->
 
 ```agda
 prChar-fwd Q U W h₁ h₂ h₃ = pair-char Q ⁅ U ⁆s ⁅ U , W ⁆
   (rec♯ ((⁅ U ⁆s ∈ Q) .fst) ((⁅ U ⁆s ∈ Q) .snd)
     (λ t → subst (_∈ᵗ Q) (sglOf→≡ (t .snd .snd)) (t .snd .fst)) h₁)
+```
+
+<!--en-->
+The second hypothesis does the same for the pair, with `pairOf→≡`{.Agda}.
+<!--zh-->
+第二个假设借助 `pairOf→≡`{.Agda} 对无序对作同样的事。
+<!--ja-->
+第二の仮定は、`pairOf→≡`{.Agda} を用いて非順序対について同じことを行う。
+<!--/-->
+
+```agda
   (rec♯ ((⁅ U , W ⁆ ∈ Q) .fst) ((⁅ U , W ⁆ ∈ Q) .snd)
     (λ t → subst (_∈ᵗ Q) (pairOf→≡ (t .snd .snd)) (t .snd .fst)) h₂)
+```
+
+<!--en-->
+For the third fact, `map♯`{.Agda} and `sumMap`{.Agda} convert the alternatives `SglOf`{.Agda} and `PairOf`{.Agda} of each member into the equations required by `pair-char`{.Agda}.
+<!--zh-->
+对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
+<!--ja-->
+第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
+<!--/-->
+
+```agda
   (λ y hy → map♯ (sumMap sglOf→≡ pairOf→≡) (h₃ y hy))
 ```
 

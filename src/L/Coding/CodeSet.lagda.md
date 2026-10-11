@@ -257,16 +257,27 @@ The function `go`{.Agda} receives the pair atom and the membership of the arity 
 ```
 
 <!--en-->
-Membership in `ωʟ`{.Agda} is itself a sheaf existential: by `ω-specL`{.Agda}, it is the statement that the arity is merely the numeral of some number. The function `map♯`{.Agda} acts on that number `m`{.Agda}. The pair atom gives an equation of the entry with the pair of the arity and `z`{.Agda}, and the equation of the arity with the numeral of `m`{.Agda}, composed with `numeralL-fst`{.Agda}, rewrites it to the pair of `# m`{.Agda} and `z`{.Agda}.
+Membership in `ωʟ`{.Agda} is itself a sheaf existential: by `ω-specL`{.Agda}, it is the statement that the arity is merely the numeral of some number. The function `map♯`{.Agda} acts on that number `m`{.Agda}, which together with `z`{.Agda} is the witness.
 <!--zh-->
-属于 `ωʟ`{.Agda} 本身就是层化存在量化：由 `ω-specL`{.Agda}，它说明元数仅仅是某个数的数码。函数 `map♯`{.Agda} 作用于这个数 `m`{.Agda}。对原子给出该条目等于元数与 `z`{.Agda} 的对的等式；元数等于 `m`{.Agda} 的数码的等式，与 `numeralL-fst`{.Agda} 复合后，把它改写为 `# m`{.Agda} 与 `z`{.Agda} 的对。
+属于 `ωʟ`{.Agda} 本身就是层化存在量化：由 `ω-specL`{.Agda}，它说明元数仅仅是某个数的数码。函数 `map♯`{.Agda} 作用于这个数 `m`{.Agda}，它与 `z`{.Agda} 一起构成见证。
 <!--ja-->
-`ωʟ`{.Agda} への所属はそれ自体が層化存在量化である。`ω-specL`{.Agda} により、それはアリティがある数の数項であるという主張である。関数 `map♯`{.Agda} はその数 `m`{.Agda} に作用する。対原子は項目がアリティと `z`{.Agda} の対に等しいという等式を与え、アリティが `m`{.Agda} の数項に等しいという等式を `numeralL-fst`{.Agda} と合成すると、それが `# m`{.Agda} と `z`{.Agda} の対に書き換わる。
+`ωʟ`{.Agda} への所属はそれ自体が層化存在量化である。`ω-specL`{.Agda} により、それはアリティがある数の数項であるという主張である。関数 `map♯`{.Agda} はその数 `m`{.Agda} に作用し、それが `z`{.Agda} とともに証人となる。
 <!--/-->
 
 ```agda
   go ar z hp hω = map♯
     (λ { (m , qm) → lower m , z
+```
+
+<!--en-->
+The pair atom gives an equation of the entry with the pair of the arity and `z`{.Agda}, and the equation of the arity with the numeral of `m`{.Agda}, composed with `numeralL-fst`{.Agda}, rewrites it to the pair of `# m`{.Agda} and `z`{.Agda}.
+<!--zh-->
+对原子给出该条目等于元数与 `z`{.Agda} 的对的等式；元数等于 `m`{.Agda} 的数码的等式，与 `numeralL-fst`{.Agda} 复合后，把它改写为 `# m`{.Agda} 与 `z`{.Agda} 的对。
+<!--ja-->
+対原子は項目がアリティと `z`{.Agda} の対に等しいという等式を与え、アリティが `m`{.Agda} の数項に等しいという等式を `numeralL-fst`{.Agda} と合成すると、それが `# m`{.Agda} と `z`{.Agda} の対に書き換わる。
+<!--/-->
+
+```agda
        , ( subst ⟨_⟩♯
              (prAtL-adequate (suc (suc c)) (suc zero) zero (z ∷ ar ∷ γ)) hp
          ∙ cong (λ w → pr w (z .fst)) (qm ∙ numeralL-fst (lower m)) ) })
@@ -528,6 +539,17 @@ The second conjunct is proved once, at a variable arity, a variable alphabet pos
   witnessAt-out : ∀ {n} (b c : Fin n) (γ : Vec S n)
                 → (lookup b γ) .fst ≡ A .fst
                 → ⟨ γ ⊨ hasWitnessAt b c ⟩♯
+```
+
+<!--en-->
+The last hypothesis supplies the arity `k`{.Agda} from outside, as the shape of the entry at `c`{.Agda}. The conclusion is then a sheaf existential of a formula with `k`{.Agda} free variables whose key is that entry.
+<!--zh-->
+最后一个假设从外部提供元数 `k`{.Agda}，即 `c`{.Agda} 处条目的形状。于是结论是一个层化存在量化：存在一个带 `k`{.Agda} 个自由变元的公式，它的键就是该条目。
+<!--ja-->
+最後の仮定は、位置 `c`{.Agda} の項目の形として、アリティ `k`{.Agda} を外から与える。すると結論は、自由変数を `k`{.Agda} 個もちその鍵がその項目である論理式についての層化存在量化になる。
+<!--/-->
+
+```agda
                 → (k : ℕ) (z : S) → (lookup c γ) .fst ≡ pr (# k) (z .fst)
                 → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ]
                       ((lookup c γ) .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
