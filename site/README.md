@@ -153,15 +153,15 @@ controls; scrolling never toggles the search field. A code-block touch commits
 AST highlighting and its help only on a completed tap or stationary hold, not
 at touch-down when the gesture might become native scrolling.
 
-`inline_agda_scope` runs Outcrop's inline-Agda scope rule in `report` mode:
+`inline_agda_scope` runs Outcrop's inline-Agda scope rule in `error` mode:
 names in prose `{.Agda}` spans that are outside their chapter's compiler scope
-appear as lint warnings and do not fail `make check`. Placeholders are ignored.
+are lint errors and fail `make check`. Placeholders are ignored.
 Only chapters whose code matches the existing `_build/html` and
 `_build/types.json` evidence are checked; otherwise lint prints one summary
 warning. Lint never runs Agda for this rule. For the complete list, including
 chapters with stale evidence, run
 `.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-agda-scope-inventory markdown`.
-Changing the mode to `error` is an editorial decision for the coordinator.
+The owner switched the mode to `error` on 2026-10-11, once the book had no finding left.
 
 `policies.level_name_convention: true` records the book-wide convention that `ℓ`
 with its supported suffixes denotes a universe-level parameter. Outcrop defaults
