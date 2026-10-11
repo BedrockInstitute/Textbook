@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
-open import FOL.LevyHierarchy  using ( Δ₀ )
+open import FOL.LevyHierarchy  using ( Δ₀; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; ⁅_⁆s; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
@@ -589,6 +589,38 @@ bothEx x body =
 bothAll : ∀ {m} → Fin m → Formula S (3 + m) → Formula S m
 bothAll x body =
   ∀̇∈ (var x) (∀̇∈ (var i0) (∀̇∈ (var i1) (prAtL (sh 3 x) i1 i0 ⇒̇ body)))
+```
+
+<!--en-->
+The macros keep a bounded body bounded. Each new quantifier ranges over the pair or over the container, and the pair atom is bounded by `Δ₀-prAtL`{.Agda}. A formula built with them therefore receives its certificate from the certificate of its body, without a traversal of the whole formula. We record it for the two macros over the second component.
+
+**Lemma** (`Δ₀-sndEx`{.Agda}) If the body is a `Δ₀`{.Agda} formula, so is `sndEx x u body`{.Agda}. The two bounded existentials are `δ-∃∈`{.Agda}, and the conjunction of the pair atom with the body is `δ-∧`{.Agda}.
+<!--zh-->
+这些宏保持公式体的有界性。每个新量词都取遍有序对或容器，有序对原子由 `Δ₀-prAtL`{.Agda} 是有界的。因此用它们构造的公式可以从公式体的证书得到自己的证书，而不必遍历整条公式。我们对第二分量上的两个宏记下这一点。
+
+**引理** (`Δ₀-sndEx`{.Agda}) 若公式体是 `Δ₀`{.Agda} 公式，则 `sndEx x u body`{.Agda} 也是。两个有界存在量词由 `δ-∃∈`{.Agda} 给出，有序对原子与公式体的合取由 `δ-∧`{.Agda} 给出。
+<!--ja-->
+これらのマクロは、有界な本体を有界なまま保つ。新しい量化子はどれも対か容器の上を走り、順序対の原子は `Δ₀-prAtL`{.Agda} により有界である。したがって、これらで作った論理式は、論理式全体をたどらなくても、本体の証明書から自分の証明書を得る。第二成分についての二つのマクロについて、このことを記録しておく。
+
+**補題** (`Δ₀-sndEx`{.Agda}) 本体が `Δ₀`{.Agda} 論理式なら、`sndEx x u body`{.Agda} もそうである。二つの有界存在量化子は `δ-∃∈`{.Agda} であり、順序対の原子と本体の連言は `δ-∧`{.Agda} である。
+<!--/-->
+
+```agda
+Δ₀-sndEx : ∀ {m} (x u : Fin m) {body : Formula S (2 + m)} → Δ₀ body → Δ₀ (sndEx x u body)
+Δ₀-sndEx x u d = δ-∃∈ (δ-∃∈ (δ-∧ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
+```
+
+<!--en-->
+**Lemma** (`Δ₀-sndAll`{.Agda}) Likewise for `sndAll x u body`{.Agda}, with `δ-∀∈`{.Agda} for the bounded universals and `δ-⇒`{.Agda} for the implication from the pair atom to the body.
+<!--zh-->
+**引理** (`Δ₀-sndAll`{.Agda}) `sndAll x u body`{.Agda} 同理，有界全称量词由 `δ-∀∈`{.Agda} 给出，从有序对原子到公式体的蕴涵由 `δ-⇒`{.Agda} 给出。
+<!--ja-->
+**補題** (`Δ₀-sndAll`{.Agda}) `sndAll x u body`{.Agda} についても同様である。有界全称量化子は `δ-∀∈`{.Agda} であり、順序対の原子から本体への含意は `δ-⇒`{.Agda} である。
+<!--/-->
+
+```agda
+Δ₀-sndAll : ∀ {m} (x u : Fin m) {body : Formula S (2 + m)} → Δ₀ body → Δ₀ (sndAll x u body)
+Δ₀-sndAll x u d = δ-∀∈ (δ-∀∈ (δ-⇒ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
 ```
 
 <!--en-->

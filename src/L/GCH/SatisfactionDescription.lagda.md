@@ -31,6 +31,7 @@ module L.GCH.SatisfactionDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω�
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
+open import FOL.LevyHierarchy using ( Δ₀; δ-∧ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
@@ -42,11 +43,11 @@ open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module Match ) publ
 open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SatHoldsC )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; down )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
-open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt )
+open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt; Δ₀-codesAt )
 open import L.Coding.CodeDomainAdequacy {ℓ} nr Ω♯r
   using ( module CodesSound; module CodesComplete; module CodesHolds )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower; module TowerRead; module TowerHolds )
-open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out )
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; Δ₀-towerAt; module Tower; module TowerRead; module TowerHolds )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out; Δ₀-tableAt )
 open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using ( module Frame; module Bridge )
 open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
 ```
@@ -68,7 +69,7 @@ The data are held at named positions of one environment `γ`{.Agda} of construct
 
 充足関係を定義する再帰は論理式の上を走るが、対象言語の論理式はそれを呼び出せない。そこで前の諸章は、その再帰のグラフの各部分を有界な論理式で記述した。各論理式は、環境のいくつかの変数位置にある集合について語る。`towerAt`{.Agda} は環境集合の塔を、`codesAt`{.Agda} は論理式の鍵の集合を、`tableAt`{.Agda} は各鍵とその値を対にする表を記述する。記述が役に立つのは、それが忠実なときに限る。すなわち、それを満たすものは意図した対象を記録し、意図した対象はそれを満たす。本章はこの三つの記述を連言で一つの論理式 `satAt`{.Agda} にまとめ、この連言について忠実性の両方向を証明する。
 
-データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。
+データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
 <!--/-->
 
 ```agda
@@ -584,11 +585,11 @@ opaque
 ```
 
 <!--en-->
-The two rules below are proved inside a block that unfolds `satAt`{.Agda}. There the conjunction is a product of the three descriptions, and both rules are the identity on proofs.
+The two rules below, and the certificate that the formula is bounded, are proved inside a block that unfolds `satAt`{.Agda}. There the conjunction is a product of the three descriptions, and both rules are the identity on proofs.
 <!--zh-->
-下面两条规则在展开 `satAt`{.Agda} 的块中证明。在那里，合取是三条描述的积，两条规则作用于证明都是恒等。
+下面两条规则以及公式有界的证书，都在展开 `satAt`{.Agda} 的块中证明。在那里，合取是三条描述的积，两条规则作用于证明都是恒等。
 <!--ja-->
-以下の二つの規則は、`satAt`{.Agda} を展開するブロックの中で証明される。そこでは連言は三つの記述の積であり、どちらの規則も証明の上では恒等である。
+以下の二つの規則と、論理式が有界であることの証明書は、`satAt`{.Agda} を展開するブロックの中で証明される。そこでは連言は三つの記述の積であり、どちらの規則も証明の上では恒等である。
 <!--/-->
 
 ```agda
@@ -624,6 +625,30 @@ opaque
            → ⟨ γ ⊨ towerAt E w (N f0) ⟩♯ → ⟨ γ ⊨ codesAt C w E N ⟩♯ → ⟨ γ ⊨ tableAt T w C E N ⟩♯
            → ⟨ γ ⊨ satAt T w C E N ⟩♯
   satAt-in T w C E N γ hE hC hT = hE , (hC , hT)
+```
+
+<!--en-->
+**Theorem** (`Δ₀-satAt`{.Agda}) The description `satAt`{.Agda} is a Δ₀ formula: every quantifier in it is bounded. Like the certificates of its components, this classifies the shape of the formula only. It says nothing about which sets satisfy it, which is the content of the soundness and completeness results of this chapter.
+<!--zh-->
+**定理** (`Δ₀-satAt`{.Agda}) 描述 `satAt`{.Agda} 是 Δ₀ 公式：其中每个量词都有界。和它各部分的证书一样，这只是对公式形状的分类。它不涉及哪些集合满足这条公式，那是本章可靠性与完备性结果的内容。
+<!--ja-->
+**定理** (`Δ₀-satAt`{.Agda}) 記述 `satAt`{.Agda} は Δ₀ 論理式である。すなわち、その中のすべての量化子は有界である。各部分の証明書と同じく、これは論理式の形を分類するだけである。どの集合がそれを満たすかについては何も述べず、それは本章の健全性と完全性の結果の内容である。
+<!--/-->
+
+```agda
+  Δ₀-satAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (satAt T w C E N)
+```
+
+<!--en-->
+**Proof** Inside the block, `satAt`{.Agda} is the conjunction of its three components, so the constructor `δ-∧`{.Agda} for conjunctions combines the certificates that the preceding chapters proved for them: `Δ₀-towerAt`{.Agda} for the tower, `Δ₀-codesAt`{.Agda} for the set of keys and `Δ₀-tableAt`{.Agda} for the table. The long formula is not traversed again, and the opaque tower and table formulas are not unfolded.
+<!--zh-->
+**证明** 在这个块中，`satAt`{.Agda} 是它三个部分的合取，所以合取的构造子 `δ-∧`{.Agda} 把前面几章为这三部分证明的证书组合起来：塔的 `Δ₀-towerAt`{.Agda}、键集的 `Δ₀-codesAt`{.Agda} 与表的 `Δ₀-tableAt`{.Agda}。这条长公式不必再遍历一遍，不透明的塔公式与表公式也不必展开。
+<!--ja-->
+**証明** このブロックの中では、`satAt`{.Agda} は三つの部分の連言なので、連言の構成子 `δ-∧`{.Agda} が、前の諸章でそれらについて証明された証明書を組み合わせる。塔については `Δ₀-towerAt`{.Agda}、鍵の集合については `Δ₀-codesAt`{.Agda}、表については `Δ₀-tableAt`{.Agda} である。長い論理式をもう一度たどる必要はなく、opaque な塔と表の論理式も展開しない。
+<!--/-->
+
+```agda
+  Δ₀-satAt T w C E N = δ-∧ (Δ₀-towerAt E w (N f0)) (δ-∧ (Δ₀-codesAt C w E N) (Δ₀-tableAt T w C E N))
 ```
 
 <!--en-->
@@ -768,13 +793,13 @@ The table component is `SatHolds.holds`{.Agda}. It is the only component whose p
 <!--en-->
 ## Recap
 
-The three descriptions of the tower, the set of keys and the table are faithful as one formula. If a candidate satisfies `satAt`{.Agda}, then its keys are the canonical codes, its tower pairs are the standard entries, and its table records the uniform satisfaction at every canonical code (`SatRead`{.Agda}). Conversely, the canonical objects satisfy `satAt`{.Agda} (`sat-complete`{.Agda}). The three descriptions are bounded, so `satAt`{.Agda} can be evaluated in the constructible universe and compared with the hierarchy. Both directions need the position of the carrier and the tags to be calibrated, and neither asserts that a satisfying candidate is unique. The next chapter uses `satAt`{.Agda} to describe the definable power set of a stage by a bounded formula.
+The three descriptions of the tower, the set of keys and the table are faithful as one formula. If a candidate satisfies `satAt`{.Agda}, then its keys are the canonical codes, its tower pairs are the standard entries, and its table records the uniform satisfaction at every canonical code (`SatRead`{.Agda}). Conversely, the canonical objects satisfy `satAt`{.Agda} (`sat-complete`{.Agda}). The three descriptions are bounded, and so is their conjunction (`Δ₀-satAt`{.Agda}), so `satAt`{.Agda} can be evaluated in the constructible universe and compared with the hierarchy. Both directions need the position of the carrier and the tags to be calibrated, and neither asserts that a satisfying candidate is unique. The next chapter uses `satAt`{.Agda} to describe the definable power set of a stage by a bounded formula.
 <!--zh-->
 ## 小结
 
-塔、键集和表的三条描述作为一条公式是忠实的。若一个候选满足 `satAt`{.Agda}，则它的键是典范的码，它的塔中的有序对是标准条目，它的表在每个典范的码处记录一致满足关系 (`SatRead`{.Agda})。反过来，典范对象满足 `satAt`{.Agda} (`sat-complete`{.Agda})。三条描述都是有界的，所以 `satAt`{.Agda} 可以在可构造宇宙中求值，并同累积层级作比较。两个方向都要求载体的位置与标签已经校准，也都不断言满足条件的候选是唯一的。下一章用 `satAt`{.Agda} 以一条有界公式描述一个[层]{.term-ref #stage}的可定义幂集。
+塔、键集和表的三条描述作为一条公式是忠实的。若一个候选满足 `satAt`{.Agda}，则它的键是典范的码，它的塔中的有序对是标准条目，它的表在每个典范的码处记录一致满足关系 (`SatRead`{.Agda})。反过来，典范对象满足 `satAt`{.Agda} (`sat-complete`{.Agda})。三条描述都是有界的，它们的合取也是有界的 (`Δ₀-satAt`{.Agda})，所以 `satAt`{.Agda} 可以在可构造宇宙中求值，并同累积层级作比较。两个方向都要求载体的位置与标签已经校准，也都不断言满足条件的候选是唯一的。下一章用 `satAt`{.Agda} 以一条有界公式描述一个[层]{.term-ref #stage}的可定义幂集。
 <!--ja-->
 ## まとめ
 
-塔、鍵の集合、表の三つの記述は、一つの論理式としても忠実である。候補が `satAt`{.Agda} を満たすなら、その鍵は正準な符号であり、塔の対は標準項目であり、表はすべての正準な符号で一様な充足関係を記録する (`SatRead`{.Agda})。逆に、正準な対象は `satAt`{.Agda} を満たす (`sat-complete`{.Agda})。三つの記述は有界なので、`satAt`{.Agda} は構成可能宇宙で評価でき、階層と比較できる。どちらの方向も、台の位置とタグが校正されていることを要求し、どちらも、条件を満たす候補が一意であるとは主張しない。次の章は `satAt`{.Agda} を用いて、[段階]{.term-ref #stage}の定義可能冪集合を有界な論理式で記述する。
+塔、鍵の集合、表の三つの記述は、一つの論理式としても忠実である。候補が `satAt`{.Agda} を満たすなら、その鍵は正準な符号であり、塔の対は標準項目であり、表はすべての正準な符号で一様な充足関係を記録する (`SatRead`{.Agda})。逆に、正準な対象は `satAt`{.Agda} を満たす (`sat-complete`{.Agda})。三つの記述は有界であり、その連言も有界である (`Δ₀-satAt`{.Agda}) ので、`satAt`{.Agda} は構成可能宇宙で評価でき、階層と比較できる。どちらの方向も、台の位置とタグが校正されていることを要求し、どちらも、条件を満たす候補が一意であるとは主張しない。次の章は `satAt`{.Agda} を用いて、[段階]{.term-ref #stage}の定義可能冪集合を有界な論理式で記述する。
 <!--/-->

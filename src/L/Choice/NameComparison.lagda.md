@@ -90,7 +90,7 @@ Environments and arities are indexed by natural numbers and finite indices. We u
 <!--zh-->
 环境与元数由自然数和有限下标索引。我们用到 `ℕ`{.Agda} 上的序、`Fin k`{.Agda} 与 `ℕ`{.Agda} 之间的转换，以及 `constSubstCommSlice`{.Agda}：它说沿下标的等式传输一个参数，不改变值域不依赖下标的函数的取值。
 <!--ja-->
-環境とアリティは自然数と有限の添字で添字づけられる。ここでは `ℕ`{.Agda} の順序、`Fin k`{.Agda} と `ℕ`{.Agda} の間の変換、そして `constSubstCommSlice`{.Agda} を用いる。後者は、添字の等式に沿って引数を輸送しても、値域が添字に依存しない関数の値は変わらないことを述べる。
+環境とアリティは自然数と有限の添字で添字づけられる。ここでは `ℕ`{.Agda} の順序、`Fin k`{.Agda} と `ℕ`{.Agda} の間の変換、そして `constSubstCommSlice`{.Agda} を用いる。`constSubstCommSlice`{.Agda} は、添字の等式に沿って引数を輸送しても、値域が添字に依存しない関数の値は変わらないことを述べる。
 <!--/-->
 
 ```agda
@@ -254,7 +254,7 @@ The function `read`{.Agda} receives the arity `n`{.Agda}, a formula `ψ : Fo∅ 
 <!--zh-->
 函数 `read`{.Agda} 接收元数 `n`{.Agda}、公式 `ψ : Fo∅ n`{.Agda}，以及说明键 `pr (# k) c`{.Agda} 是 `ψ`{.Agda} 的键的等式 `q`{.Agda}。它返回的公式由 `ψ`{.Agda} 移到元数 `k`{.Agda} 并用 `ε`{.Agda} 常元改名得到，同时返回 `c`{.Agda} 与其码之间的等式，即 `q`{.Agda} 的第二分量接上 `step`{.Agda}。
 <!--ja-->
-関数 `read`{.Agda} は、アリティ `n`{.Agda}、論理式 `ψ : Fo∅ n`{.Agda}、そして鍵 `pr (# k) c`{.Agda} が `ψ`{.Agda} の鍵であることを述べる等式 `q`{.Agda} を受け取る。`ψ`{.Agda} をアリティ `k`{.Agda} へ移し `ε`{.Agda} で定数の改名をして得た論理式と、`c`{.Agda} とその符号の間の等式を返す。後者は `q`{.Agda} の第二成分に `step`{.Agda} を接続したものである。
+関数 `read`{.Agda} は、アリティ `n`{.Agda}、論理式 `ψ : Fo∅ n`{.Agda}、そして鍵 `pr (# k) c`{.Agda} が `ψ`{.Agda} の鍵であることを述べる等式 `q`{.Agda} を受け取る。`ψ`{.Agda} をアリティ `k`{.Agda} へ移し `ε`{.Agda} で定数の改名をして得た論理式と、`c`{.Agda} とその符号の間の等式を返す。この等式は `q`{.Agda} の第二成分に `step`{.Agda} を接続したものである。
 <!--/-->
 
 ```agda
@@ -480,7 +480,7 @@ The function `atNum`{.Agda} handles one witness `z`{.Agda} of the outer quantifi
 <!--zh-->
 函数 `atNum`{.Agda} 处理外层量词的一个见证 `z`{.Agda}。它接收 `z`{.Agda} 满足后继子句的证明，以及内层存在量词的满足，后者仍是层化存在量化。
 <!--ja-->
-関数 `atNum`{.Agda} は外側の量化子の一つの証人 `z`{.Agda} を扱う。`z`{.Agda} が後者の節を満たすことの証明と、内側の存在量化子の充足を受け取る。後者はまだ層化存在量化である。
+関数 `atNum`{.Agda} は外側の量化子の一つの証人 `z`{.Agda} を扱う。`z`{.Agda} が後者の節を満たすことの証明と、内側の存在量化子の充足を受け取る。内側の存在量化子の充足はまだ層化存在量化である。
 <!--/-->
 
 ```agda
@@ -1955,11 +1955,11 @@ The function `atIndex`{.Agda} receives an actual position `i`{.Agda}, its member
 </details>
 
 <!--en-->
-The formula `≺At`{.Agda} has the three cases of the order of names. Their decoded form is `Below`{.Agda}, a sum over the cases, and we prove that `≺At`{.Agda} holds exactly when `Below`{.Agda} does, with the relation at `R`{.Agda} and the order of parameters at `P`{.Agda} still arbitrary.
+The formula `≺At`{.Agda} has the three cases of the order of names. Their decoded form is `NameOrderCases`{.Agda}, a sum over the cases, and we prove that `≺At`{.Agda} holds exactly when `NameOrderCases`{.Agda} does, with the relation at `R`{.Agda} and the order of parameters at `P`{.Agda} still arbitrary.
 <!--zh-->
-公式 `≺At`{.Agda} 含有名字次序的三种情形。它们的解码形式是 `Below`{.Agda}，即按情形取的和；我们证明 `≺At`{.Agda} 成立当且仅当 `Below`{.Agda} 成立，这里 `R`{.Agda} 处的关系和 `P`{.Agda} 处的参数序仍是任意的。
+公式 `≺At`{.Agda} 含有名字次序的三种情形。它们的解码形式是 `NameOrderCases`{.Agda}，即按情形取的和；我们证明 `≺At`{.Agda} 成立当且仅当 `NameOrderCases`{.Agda} 成立，这里 `R`{.Agda} 处的关系和 `P`{.Agda} 处的参数序仍是任意的。
 <!--ja-->
-論理式 `≺At`{.Agda} は名前の順序の三つの場合をもつ。その復号した形が `Below`{.Agda}、すなわち場合ごとの直和であり、`≺At`{.Agda} が成り立つことと `Below`{.Agda} が成り立つことが同値であることを示す。このとき `R`{.Agda} の関係と `P`{.Agda} のパラメータの順序は任意のままである。
+論理式 `≺At`{.Agda} は名前の順序の三つの場合をもつ。その復号した形が `NameOrderCases`{.Agda}、すなわち場合ごとの直和であり、`≺At`{.Agda} が成り立つことと `NameOrderCases`{.Agda} が成り立つことが同値であることを示す。このとき `R`{.Agda} の関係と `P`{.Agda} のパラメータの順序は任意のままである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1971,16 +1971,16 @@ module _ {n : ℕ} (R P s₁ a₁ e₁ s₂ a₂ e₂ : Fin n) (γ : Vec S n) wh
 <div class="submodule-fold-content">
 
 <!--en-->
-**Definition** (`Below`{.Agda}) The first case is that the pair of the two codes belongs to the relation at `R`{.Agda}.
+**Definition** (`NameOrderCases`{.Agda}) The first case is that the pair of the two codes belongs to the relation at `R`{.Agda}.
 <!--zh-->
-**定义** (`Below`{.Agda}) 第一种情形是两个码的对属于 `R`{.Agda} 处的关系。
+**定义** (`NameOrderCases`{.Agda}) 第一种情形是两个码的对属于 `R`{.Agda} 处的关系。
 <!--ja-->
-**定義** (`Below`{.Agda}) 第一の場合は、二つの符号の対が `R`{.Agda} の関係に属することである。
+**定義** (`NameOrderCases`{.Agda}) 第一の場合は、二つの符号の対が `R`{.Agda} の関係に属することである。
 <!--/-->
 
 ```agda
-  Below : Type (ℓ-suc ℓ)
-  Below = (pr ((lookup s₁ γ) .fst) ((lookup s₂ γ) .fst) ∈ᵗ (lookup R γ) .fst)
+  NameOrderCases : Type (ℓ-suc ℓ)
+  NameOrderCases = (pr ((lookup s₁ γ) .fst) ((lookup s₂ γ) .fst) ∈ᵗ (lookup R γ) .fst)
 ```
 
 <!--en-->
@@ -2010,15 +2010,15 @@ In the third case the codes and the arities are equal, and the parameter environ
 ```
 
 <!--en-->
-**Lemma** (`≺At-in`{.Agda}) Each case of `Below`{.Agda} gives a satisfaction of `≺At`{.Agda}.
+**Lemma** (`≺At-in`{.Agda}) Each case of `NameOrderCases`{.Agda} gives a satisfaction of `≺At`{.Agda}.
 <!--zh-->
-**引理** (`≺At-in`{.Agda}) `Below`{.Agda} 的每种情形都给出 `≺At`{.Agda} 的满足。
+**引理** (`≺At-in`{.Agda}) `NameOrderCases`{.Agda} 的每种情形都给出 `≺At`{.Agda} 的满足。
 <!--ja-->
-**補題** (`≺At-in`{.Agda}) `Below`{.Agda} の各場合から `≺At`{.Agda} の充足が得られる。
+**補題** (`≺At-in`{.Agda}) `NameOrderCases`{.Agda} の各場合から `≺At`{.Agda} の充足が得られる。
 <!--/-->
 
 ```agda
-  ≺At-in : Below → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
+  ≺At-in : NameOrderCases → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -2060,15 +2060,15 @@ In the third case the difference is turned into a satisfaction of `LexAt`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`≺At-out`{.Agda}) Conversely, a satisfaction of `≺At`{.Agda} gives `Below`{.Agda}, under a sheaf existential.
+**Lemma** (`≺At-out`{.Agda}) Conversely, a satisfaction of `≺At`{.Agda} gives `NameOrderCases`{.Agda}, under a sheaf existential.
 <!--zh-->
-**引理** (`≺At-out`{.Agda}) 反过来，`≺At`{.Agda} 的满足在层化存在量化之下给出 `Below`{.Agda}。
+**引理** (`≺At-out`{.Agda}) 反过来，`≺At`{.Agda} 的满足在层化存在量化之下给出 `NameOrderCases`{.Agda}。
 <!--ja-->
-**補題** (`≺At-out`{.Agda}) 逆に、`≺At`{.Agda} の充足は、層化存在量化の下で `Below`{.Agda} を与える。
+**補題** (`≺At-out`{.Agda}) 逆に、`≺At`{.Agda} の充足は、層化存在量化の下で `NameOrderCases`{.Agda} を与える。
 <!--/-->
 
 ```agda
-  ≺At-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ Below ∥♯[ ℓ ]
+  ≺At-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2097,15 +2097,15 @@ The function `inner`{.Agda} handles equal codes. It receives the equation of the
           → ((lookup a₁ γ) .fst ∈ᵗ (lookup a₂ γ) .fst)
           ⊎ ( ((lookup a₂ γ) .fst ≡ (lookup a₁ γ) .fst)
             × ⟨ γ ⊨ LexAt P a₁ e₁ e₂ ⟩♯ )
-          → ∥ Below ∥♯[ ℓ ]
+          → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The arity case is immediate. In the parameter case `LexAt-out`{.Agda} gives `Differs`{.Agda} under a sheaf existential, which `map♯`{.Agda} places into `Below`{.Agda}.
+The arity case is immediate. In the parameter case `LexAt-out`{.Agda} gives `Differs`{.Agda} under a sheaf existential, which `map♯`{.Agda} places into `NameOrderCases`{.Agda}.
 <!--zh-->
-元数情形是直接的。在参数情形中，`LexAt-out`{.Agda} 在层化存在量化之下给出 `Differs`{.Agda}，`map♯`{.Agda} 把它放入 `Below`{.Agda}。
+元数情形是直接的。在参数情形中，`LexAt-out`{.Agda} 在层化存在量化之下给出 `Differs`{.Agda}，`map♯`{.Agda} 把它放入 `NameOrderCases`{.Agda}。
 <!--ja-->
-アリティの場合は直ちに従う。パラメータの場合は、`LexAt-out`{.Agda} が層化存在量化の下で `Differs`{.Agda} を与え、`map♯`{.Agda} がそれを `Below`{.Agda} に入れる。
+アリティの場合は直ちに従う。パラメータの場合は、`LexAt-out`{.Agda} が層化存在量化の下で `Differs`{.Agda} を与え、`map♯`{.Agda} がそれを `NameOrderCases`{.Agda} に入れる。
 <!--/-->
 
 ```agda
@@ -2127,7 +2127,7 @@ The function `outer`{.Agda} receives the outer disjunction as a sum: a satisfact
           ⊎ ( ((lookup s₂ γ) .fst ≡ (lookup s₁ γ) .fst)
             × ⟨ γ ⊨ ( (var a₁ ∈̇ var a₂)
                     ∨̇ ( (var a₂ ≐ var a₁) ∧̇ LexAt P a₁ e₁ e₂ ) ) ⟩♯ )
-          → ∥ Below ∥♯[ ℓ ]
+          → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2420,15 +2420,15 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--en-->
 ## Adequacy of the order of names
 
-So far `≺At`{.Agda} has been compared only with its decoded cases `Below`{.Agda}. It remains to compare it with the order of the meta-level names, defined for a constructible set `A`{.Agda} and a strict well-order `w`{.Agda} of its elements. In an environment a name is represented by its code, by the numeral of its arity and by the graph of its parameters, and the orders of codes and of parameters are represented by sets of pairs. We prove that a name below another in the meta-level order gives a satisfaction of `≺At`{.Agda} for the entries that represent them (`order-in`{.Agda}), and that a satisfaction of `≺At`{.Agda} gives, under a sheaf existential, the meta-level order (`order-out`{.Agda}). The module `Adequacy`{.Agda} fixes the set `A`{.Agda}, a proof `pA`{.Agda} that it is constructible and the order `w`{.Agda}.
+So far `≺At`{.Agda} has been compared only with its decoded cases `NameOrderCases`{.Agda}. It remains to compare it with the order of the meta-level names, defined for a constructible set `A`{.Agda} and a strict well-order `w`{.Agda} of its elements. In an environment a name is represented by its code, by the numeral of its arity and by the graph of its parameters, and the orders of codes and of parameters are represented by sets of pairs. We prove that a name below another in the meta-level order gives a satisfaction of `≺At`{.Agda} for the entries that represent them (`order-in`{.Agda}), and that a satisfaction of `≺At`{.Agda} gives, under a sheaf existential, the meta-level order (`order-out`{.Agda}). The module `Adequacy`{.Agda} fixes the set `A`{.Agda}, a proof `pA`{.Agda} that it is constructible and the order `w`{.Agda}.
 <!--zh-->
 ## 名字次序的充分性
 
-到目前为止，`≺At`{.Agda} 只与它的解码情形 `Below`{.Agda} 作过比较。还需要把它与元层名字的次序比较，这个次序是为可构造集合 `A`{.Agda} 及其元素上的严格良序 `w`{.Agda} 而定义的。在环境中，名字由它的码、元数的数码以及参数的图来表示，码的次序与参数的次序则由对的集合来表示。我们证明：按元层次序一个名字小于另一个名字，就给出表示它们的条目满足 `≺At`{.Agda} (`order-in`{.Agda})；而 `≺At`{.Agda} 的满足在层化存在量化之下给出元层次序 (`order-out`{.Agda})。模块 `Adequacy`{.Agda} 固定集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda} 与次序 `w`{.Agda}。
+到目前为止，`≺At`{.Agda} 只与它的解码情形 `NameOrderCases`{.Agda} 作过比较。还需要把它与元层名字的次序比较，这个次序是为可构造集合 `A`{.Agda} 及其元素上的严格良序 `w`{.Agda} 而定义的。在环境中，名字由它的码、元数的数码以及参数的图来表示，码的次序与参数的次序则由对的集合来表示。我们证明：按元层次序一个名字小于另一个名字，就给出表示它们的条目满足 `≺At`{.Agda} (`order-in`{.Agda})；而 `≺At`{.Agda} 的满足在层化存在量化之下给出元层次序 (`order-out`{.Agda})。模块 `Adequacy`{.Agda} 固定集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda} 与次序 `w`{.Agda}。
 <!--ja-->
 ## 名前の順序の妥当性
 
-ここまでは、`≺At`{.Agda} を復号した場合 `Below`{.Agda} とだけ比べてきた。残るのは、メタレベルの名前の順序との比較である。この順序は、構成可能集合 `A`{.Agda} とその要素の上の狭義整列順序 `w`{.Agda} に対して定義される。環境の中では、名前はその符号、アリティの数項、パラメータのグラフで表され、符号の順序とパラメータの順序は対の集合で表される。メタレベルの順序である名前が別の名前より小さければ、それらを表す項目について `≺At`{.Agda} の充足が得られること (`order-in`{.Agda})、そして `≺At`{.Agda} の充足から、層化存在量化の下でメタレベルの順序が得られること (`order-out`{.Agda}) を証明する。モジュール `Adequacy`{.Agda} は、集合 `A`{.Agda}、それが構成可能であることの証明 `pA`{.Agda}、順序 `w`{.Agda} を固定する。
+ここまでは、`≺At`{.Agda} を復号した場合 `NameOrderCases`{.Agda} とだけ比べてきた。残るのは、メタレベルの名前の順序との比較である。この順序は、構成可能集合 `A`{.Agda} とその要素の上の狭義整列順序 `w`{.Agda} に対して定義される。環境の中では、名前はその符号、アリティの数項、パラメータのグラフで表され、符号の順序とパラメータの順序は対の集合で表される。メタレベルの順序である名前が別の名前より小さければ、それらを表す項目について `≺At`{.Agda} の充足が得られること (`order-in`{.Agda})、そして `≺At`{.Agda} の充足から、層化存在量化の下でメタレベルの順序が得られること (`order-out`{.Agda}) を証明する。モジュール `Adequacy`{.Agda} は、集合 `A`{.Agda}、それが構成可能であることの証明 `pA`{.Agda}、順序 `w`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -3203,7 +3203,7 @@ In the second case the codes are equal, and `codeBack`{.Agda} gives the equation
 <!--zh-->
 第二种情形中，码相等，`codeBack`{.Agda} 给出条目之间的等式。`t₁`{.Agda} 的元数小于 `t₂`{.Agda} 的元数，所以 `#mono`{.Agda} 把前者的数码放进后者，再由 `qa₁`{.Agda} 与 `qa₂`{.Agda} 移到条目上。
 <!--ja-->
-第二の場合は、符号が等しく、`codeBack`{.Agda} が項目の間の等式を与える。`t₁`{.Agda} のアリティは `t₂`{.Agda} のものより小さいので、`#mono`{.Agda} が前者の数項を後者に入れ、`qa₁`{.Agda} と `qa₂`{.Agda} がこれを項目へ移す。
+第二の場合は、符号が等しく、`codeBack`{.Agda} が項目の間の等式を与える。`t₁`{.Agda} のアリティは `t₂`{.Agda} のものより小さいので、`#mono`{.Agda} が `t₁`{.Agda} のアリティの数項を `t₂`{.Agda} のアリティの数項に入れ、`qa₁`{.Agda} と `qa₂`{.Agda} がこれを項目へ移す。
 <!--/-->
 
 ```agda
@@ -3253,17 +3253,17 @@ The parameter vectors are compared by `_≺ᵥ_`{.Agda}. The hypothesis is trans
 ```
 
 <!--en-->
-**Proof** The reading `≺At-out`{.Agda} gives `Below`{.Agda} under a sheaf existential. The goal is again a sheaf existential, so `bind♯`{.Agda} applies the function `read`{.Agda}, which treats the three cases.
+**Proof** The reading `≺At-out`{.Agda} gives `NameOrderCases`{.Agda} under a sheaf existential. The goal is again a sheaf existential, so `bind♯`{.Agda} applies the function `read`{.Agda}, which treats the three cases.
 <!--zh-->
-**证明** 读法 `≺At-out`{.Agda} 在层化存在量化之下给出 `Below`{.Agda}。目标仍是层化存在量化，所以 `bind♯`{.Agda} 应用函数 `read`{.Agda}，它处理三种情形。
+**证明** 读法 `≺At-out`{.Agda} 在层化存在量化之下给出 `NameOrderCases`{.Agda}。目标仍是层化存在量化，所以 `bind♯`{.Agda} 应用函数 `read`{.Agda}，它处理三种情形。
 <!--ja-->
-**証明** 読解 `≺At-out`{.Agda} は、層化存在量化の下で `Below`{.Agda} を与える。目標もまた層化存在量化なので、`bind♯`{.Agda} が三つの場合を扱う関数 `read`{.Agda} を適用する。
+**証明** 読解 `≺At-out`{.Agda} は、層化存在量化の下で `NameOrderCases`{.Agda} を与える。目標もまた層化存在量化なので、`bind♯`{.Agda} が三つの場合を扱う関数 `read`{.Agda} を適用する。
 <!--/-->
 
 ```agda
       order-out h = bind♯ (≺At-out R P s₁ a₁ e₁ s₂ a₂ e₂ γ h) read
         where
-        read : Below R P s₁ a₁ e₁ s₂ a₂ e₂ γ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
+        read : NameOrderCases R P s₁ a₁ e₁ s₂ a₂ e₂ γ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
 ```
 
 <!--en-->

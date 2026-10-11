@@ -664,7 +664,7 @@ We prove that every member of `tree f φ`{.Agda} satisfies `Of`{.Agda}, by induc
 <!--zh-->
 **证明** 由 `cupʟ-out`{.Agda}，并的元素 `x`{.Agda} 属于单元素集或属于 `tree f a`{.Agda}。前一情形用 `one`{.Agda}。后一情形，`ra`{.Agda} 给出 `Of f g a x`{.Agda}，再由 `wider`{.Agda} 把它移到 `φ`{.Agda}：`a`{.Agda} 的 `g`{.Agda}-树由 `cupʟ-inr`{.Agda} 落在并之内，而并由 `into`{.Agda} 落在 `φ`{.Agda} 的 `g`{.Agda}-树之内。
 <!--ja-->
-**証明** `cupʟ-out`{.Agda} により、和集合の要素 `x`{.Agda} は一元集合か `tree f a`{.Agda} に属する。前者では `one`{.Agda} が適用できる。後者では `ra`{.Agda} が `Of f g a x`{.Agda} を与え、`wider`{.Agda} がそれを `φ`{.Agda} へ移す。`a`{.Agda} の `g`{.Agda}-木は `cupʟ-inr`{.Agda} により和集合に含まれ、和集合は `into`{.Agda} により `φ`{.Agda} の `g`{.Agda}-木に含まれる。
+**証明** `cupʟ-out`{.Agda} により、和集合の要素 `x`{.Agda} は一元集合か `tree f a`{.Agda} に属する。一元集合に属する場合は `one`{.Agda} が適用できる。`tree f a`{.Agda} に属する場合は `ra`{.Agda} が `Of f g a x`{.Agda} を与え、`wider`{.Agda} がそれを `φ`{.Agda} へ移す。`a`{.Agda} の `g`{.Agda}-木は `cupʟ-inr`{.Agda} により和集合に含まれ、和集合は `into`{.Agda} により `φ`{.Agda} の `g`{.Agda}-木に含まれる。
 <!--/-->
 
 ```agda

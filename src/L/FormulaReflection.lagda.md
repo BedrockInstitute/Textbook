@@ -42,9 +42,9 @@ open import V.Constructions {ℓ} Ω♯r using ( ∅ )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; Lset; Lset-trans; _⊨_; ⟦_⟧ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; bound2 )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
-open import L.Axioms.Separation {ℓ} Ω♯r using ( Below′; liftFoTo; mkBoundedFo )
+open import L.Axioms.Separation {ℓ} Ω♯r using ( ConstBelow; liftFoTo; mkBoundedFo )
 open import L.ExistentialReflection {ℓ} nr Ω♯r
-  using ( Below; LsetEnv; pickStage; ClosedFor; module Ladder; module Single )
+  using ( EnvBelow; LsetEnv; pickStage; ClosedFor; module Ladder; module Single )
 ```
 
 <!--en-->
@@ -90,21 +90,21 @@ module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮ʟ id (LsetS β oβ)
 <!--en-->
 ## What a formula asks of a stage
 
-An existential quantifier `∃̇ φ`{.Agda} is reflected by existential reflection for its body `φ`{.Agda}, which needs a stage above the step ordinal `Single.Fstep φ σ oσ`{.Agda} built from the stage `σ`{.Agda} of the parameters. A universal quantifier `∀̇ φ`{.Agda} is not an existential one, but it is the negation of `∃̇ (¬̇ φ)`{.Agda}, so it needs the step ordinal for `¬̇ φ`{.Agda}. The type `Answers φ σ oσ τ`{.Agda} collects these requirements. It says that `τ`{.Agda} contains the step ordinal of every unbounded quantifier of `φ`{.Agda} at `σ`{.Agda}. The definition is by recursion on `φ`{.Agda}. Atoms and falsity ask for nothing.
+An existential quantifier `∃̇ φ`{.Agda} is reflected by existential reflection for its body `φ`{.Agda}, which needs a stage above the step ordinal `Single.Fstep φ σ oσ`{.Agda} built from the stage `σ`{.Agda} of the parameters. A universal quantifier `∀̇ φ`{.Agda} is not an existential one, but it is the negation of `∃̇ (¬̇ φ)`{.Agda}, so it needs the step ordinal for `¬̇ φ`{.Agda}. The type `ContainsSteps φ σ oσ τ`{.Agda} collects these requirements. It says that `τ`{.Agda} contains the step ordinal of every unbounded quantifier of `φ`{.Agda} at `σ`{.Agda}. The definition is by recursion on `φ`{.Agda}. Atoms and falsity ask for nothing.
 <!--zh-->
 ## 公式对[层]{.term-ref #stage}的要求
 
-存在量词 `∃̇ φ`{.Agda} 通过对其主体 `φ`{.Agda} 的存在反射得到反射，这需要一个[层]{.term-ref #stage}高于由参数所在的[层]{.term-ref #stage} `σ`{.Agda} 构造的步骤序数 `Single.Fstep φ σ oσ`{.Agda}。全称量词 `∀̇ φ`{.Agda} 不是存在量词，但它是 `∃̇ (¬̇ φ)`{.Agda} 的否定，所以它需要 `¬̇ φ`{.Agda} 的步骤序数。类型 `Answers φ σ oσ τ`{.Agda} 收集这些要求。它说：`τ`{.Agda} 含有 `φ`{.Agda} 的每个无界量词在 `σ`{.Agda} 处的步骤序数。定义对 `φ`{.Agda} 递归。原子公式与伪式不提任何要求。
+存在量词 `∃̇ φ`{.Agda} 通过对其主体 `φ`{.Agda} 的存在反射得到反射，这需要一个[层]{.term-ref #stage}高于由参数所在的[层]{.term-ref #stage} `σ`{.Agda} 构造的步骤序数 `Single.Fstep φ σ oσ`{.Agda}。全称量词 `∀̇ φ`{.Agda} 不是存在量词，但它是 `∃̇ (¬̇ φ)`{.Agda} 的否定，所以它需要 `¬̇ φ`{.Agda} 的步骤序数。类型 `ContainsSteps φ σ oσ τ`{.Agda} 收集这些要求。它说：`τ`{.Agda} 含有 `φ`{.Agda} 的每个无界量词在 `σ`{.Agda} 处的步骤序数。定义对 `φ`{.Agda} 递归。原子公式与伪式不提任何要求。
 <!--ja-->
 ## 論理式が段階に求めるもの
 
-存在量化子 `∃̇ φ`{.Agda} は、その本体 `φ`{.Agda} に対する存在反映によって反映される。これには、パラメータの段階 `σ`{.Agda} から作られる段階の一段 `Single.Fstep φ σ oσ`{.Agda} より上にある段階が要る。全称量化子 `∀̇ φ`{.Agda} は存在量化子ではないが、`∃̇ (¬̇ φ)`{.Agda} の否定なので、`¬̇ φ`{.Agda} の一段が要る。型 `Answers φ σ oσ τ`{.Agda} はこれらの要求を集める。これは、`τ`{.Agda} が `φ`{.Agda} のすべての非有界量化子について `σ`{.Agda} での一段を含むことを述べる。定義は `φ`{.Agda} についての再帰である。原子論理式と偽は何も求めない。
+存在量化子 `∃̇ φ`{.Agda} は、その本体 `φ`{.Agda} に対する存在反映によって反映される。これには、パラメータの段階 `σ`{.Agda} から作られる段階の一段 `Single.Fstep φ σ oσ`{.Agda} より上にある段階が要る。全称量化子 `∀̇ φ`{.Agda} は存在量化子ではないが、`∃̇ (¬̇ φ)`{.Agda} の否定なので、`¬̇ φ`{.Agda} の一段が要る。型 `ContainsSteps φ σ oσ τ`{.Agda} はこれらの要求を集める。これは、`τ`{.Agda} が `φ`{.Agda} のすべての非有界量化子について `σ`{.Agda} での一段を含むことを述べる。定義は `φ`{.Agda} についての再帰である。原子論理式と偽は何も求めない。
 <!--/-->
 
 ```agda
-Answers : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) (τ : V♯) → Type (ℓ-suc ℓ)
-Answers (t ∈̇ u)  σ oσ τ = ⊤*
-Answers (t ≐ u)  σ oσ τ = ⊤*
+ContainsSteps : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) (τ : V♯) → Type (ℓ-suc ℓ)
+ContainsSteps (t ∈̇ u)  σ oσ τ = ⊤*
+ContainsSteps (t ≐ u)  σ oσ τ = ⊤*
 ```
 
 <!--en-->
@@ -116,9 +116,9 @@ A conjunction, a disjunction and an implication ask for the requirements of both
 <!--/-->
 
 ```agda
-Answers (φ ∧̇ ψ)  σ oσ τ = Answers φ σ oσ τ × Answers ψ σ oσ τ
-Answers (φ ∨̇ ψ)  σ oσ τ = Answers φ σ oσ τ × Answers ψ σ oσ τ
-Answers (φ ⇒̇ ψ)  σ oσ τ = Answers φ σ oσ τ × Answers ψ σ oσ τ
+ContainsSteps (φ ∧̇ ψ)  σ oσ τ = ContainsSteps φ σ oσ τ × ContainsSteps ψ σ oσ τ
+ContainsSteps (φ ∨̇ ψ)  σ oσ τ = ContainsSteps φ σ oσ τ × ContainsSteps ψ σ oσ τ
+ContainsSteps (φ ⇒̇ ψ)  σ oσ τ = ContainsSteps φ σ oσ τ × ContainsSteps ψ σ oσ τ
 ```
 
 <!--en-->
@@ -130,7 +130,7 @@ Falsity asks for nothing.
 <!--/-->
 
 ```agda
-Answers ⊥̇        σ oσ τ = ⊤*
+ContainsSteps ⊥̇        σ oσ τ = ⊤*
 ```
 
 <!--en-->
@@ -142,8 +142,8 @@ An unbounded quantifier asks for the step ordinal of its body, in the case of `�
 <!--/-->
 
 ```agda
-Answers (∃̇ φ)    σ oσ τ = (Single.Fstep φ σ oσ ∈ᵗ τ) × Answers φ σ oσ τ
-Answers (∀̇ φ)    σ oσ τ = (Single.Fstep (¬̇ φ) σ oσ ∈ᵗ τ) × Answers φ σ oσ τ
+ContainsSteps (∃̇ φ)    σ oσ τ = (Single.Fstep φ σ oσ ∈ᵗ τ) × ContainsSteps φ σ oσ τ
+ContainsSteps (∀̇ φ)    σ oσ τ = (Single.Fstep (¬̇ φ) σ oσ ∈ᵗ τ) × ContainsSteps φ σ oσ τ
 ```
 
 <!--en-->
@@ -155,22 +155,22 @@ A bounded quantifier asks only what its body asks. Its range is the value of a t
 <!--/-->
 
 ```agda
-Answers (∀̇∈ t φ) σ oσ τ = Answers φ σ oσ τ
-Answers (∃̇∈ t φ) σ oσ τ = Answers φ σ oσ τ
+ContainsSteps (∀̇∈ t φ) σ oσ τ = ContainsSteps φ σ oσ τ
+ContainsSteps (∃̇∈ t φ) σ oσ τ = ContainsSteps φ σ oσ τ
 ```
 
 <!--en-->
-**Lemma** (`Answers-mono`{.Agda}) The requirements persist upward: if `τ ∈ᵗ τ'`{.Agda} and `τ'`{.Agda} is an ordinal, then `Answers φ σ oσ τ`{.Agda} implies `Answers φ σ oσ τ'`{.Agda}.
+**Lemma** (`ContainsSteps-mono`{.Agda}) The requirements persist upward: if `τ ∈ᵗ τ'`{.Agda} and `τ'`{.Agda} is an ordinal, then `ContainsSteps φ σ oσ τ`{.Agda} implies `ContainsSteps φ σ oσ τ'`{.Agda}.
 <!--zh-->
-**引理** (`Answers-mono`{.Agda}) 要求向上保持：若 `τ ∈ᵗ τ'`{.Agda} 且 `τ'`{.Agda} 是序数，则 `Answers φ σ oσ τ`{.Agda} 蕴涵 `Answers φ σ oσ τ'`{.Agda}。
+**引理** (`ContainsSteps-mono`{.Agda}) 要求向上保持：若 `τ ∈ᵗ τ'`{.Agda} 且 `τ'`{.Agda} 是序数，则 `ContainsSteps φ σ oσ τ`{.Agda} 蕴涵 `ContainsSteps φ σ oσ τ'`{.Agda}。
 <!--ja-->
-**補題** (`Answers-mono`{.Agda}) 要求は上へ保たれる。`τ ∈ᵗ τ'`{.Agda} で `τ'`{.Agda} が順序数なら、`Answers φ σ oσ τ`{.Agda} は `Answers φ σ oσ τ'`{.Agda} を含意する。
+**補題** (`ContainsSteps-mono`{.Agda}) 要求は上へ保たれる。`τ ∈ᵗ τ'`{.Agda} で `τ'`{.Agda} が順序数なら、`ContainsSteps φ σ oσ τ`{.Agda} は `ContainsSteps φ σ oσ τ'`{.Agda} を含意する。
 <!--/-->
 
 ```agda
-Answers-mono : {τ τ' : V♯} → τ ∈ᵗ τ' → IsOrd τ'
-             → ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ)
-             → Answers φ σ oσ τ → Answers φ σ oσ τ'
+ContainsSteps-mono : {τ τ' : V♯} → τ ∈ᵗ τ' → IsOrd τ'
+                   → ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ)
+                   → ContainsSteps φ σ oσ τ → ContainsSteps φ σ oσ τ'
 ```
 
 <!--en-->
@@ -182,8 +182,8 @@ Answers-mono : {τ τ' : V♯} → τ ∈ᵗ τ' → IsOrd τ'
 <!--/-->
 
 ```agda
-Answers-mono h o (t ∈̇ u)  σ oσ _       = tt*
-Answers-mono h o (t ≐ u)  σ oσ _       = tt*
+ContainsSteps-mono h o (t ∈̇ u)  σ oσ _       = tt*
+ContainsSteps-mono h o (t ≐ u)  σ oσ _       = tt*
 ```
 
 <!--en-->
@@ -195,10 +195,10 @@ For a conjunction and a disjunction, both components are carried up by the recur
 <!--/-->
 
 ```agda
-Answers-mono h o (φ ∧̇ ψ)  σ oσ (a , b) =
-  Answers-mono h o φ σ oσ a , Answers-mono h o ψ σ oσ b
-Answers-mono h o (φ ∨̇ ψ)  σ oσ (a , b) =
-  Answers-mono h o φ σ oσ a , Answers-mono h o ψ σ oσ b
+ContainsSteps-mono h o (φ ∧̇ ψ)  σ oσ (a , b) =
+  ContainsSteps-mono h o φ σ oσ a , ContainsSteps-mono h o ψ σ oσ b
+ContainsSteps-mono h o (φ ∨̇ ψ)  σ oσ (a , b) =
+  ContainsSteps-mono h o φ σ oσ a , ContainsSteps-mono h o ψ σ oσ b
 ```
 
 <!--en-->
@@ -210,9 +210,9 @@ An implication behaves in the same way, and falsity again carries nothing.
 <!--/-->
 
 ```agda
-Answers-mono h o (φ ⇒̇ ψ)  σ oσ (a , b) =
-  Answers-mono h o φ σ oσ a , Answers-mono h o ψ σ oσ b
-Answers-mono h o ⊥̇        σ oσ _       = tt*
+ContainsSteps-mono h o (φ ⇒̇ ψ)  σ oσ (a , b) =
+  ContainsSteps-mono h o φ σ oσ a , ContainsSteps-mono h o ψ σ oσ b
+ContainsSteps-mono h o ⊥̇        σ oσ _       = tt*
 ```
 
 <!--en-->
@@ -224,10 +224,10 @@ For an unbounded quantifier, the step ordinal belongs to `τ`{.Agda}, hence to `
 <!--/-->
 
 ```agda
-Answers-mono {τ} h o (∃̇ φ) σ oσ (F , a) =
-  o .fst {x = τ} {y = Single.Fstep φ σ oσ} F h , Answers-mono h o φ σ oσ a
-Answers-mono {τ} h o (∀̇ φ) σ oσ (F , a) =
-  o .fst {x = τ} {y = Single.Fstep (¬̇ φ) σ oσ} F h , Answers-mono h o φ σ oσ a
+ContainsSteps-mono {τ} h o (∃̇ φ) σ oσ (F , a) =
+  o .fst {x = τ} {y = Single.Fstep φ σ oσ} F h , ContainsSteps-mono h o φ σ oσ a
+ContainsSteps-mono {τ} h o (∀̇ φ) σ oσ (F , a) =
+  o .fst {x = τ} {y = Single.Fstep (¬̇ φ) σ oσ} F h , ContainsSteps-mono h o φ σ oσ a
 ```
 
 <!--en-->
@@ -239,8 +239,8 @@ A bounded quantifier asks what its body asks, so the recursive call suffices.
 <!--/-->
 
 ```agda
-Answers-mono h o (∀̇∈ t φ) σ oσ a       = Answers-mono h o φ σ oσ a
-Answers-mono h o (∃̇∈ t φ) σ oσ a       = Answers-mono h o φ σ oσ a
+ContainsSteps-mono h o (∀̇∈ t φ) σ oσ a       = ContainsSteps-mono h o φ σ oσ a
+ContainsSteps-mono h o (∃̇∈ t φ) σ oσ a       = ContainsSteps-mono h o φ σ oσ a
 ```
 
 <!--en-->
@@ -264,11 +264,11 @@ private
 ```
 
 <!--en-->
-A property of ordinals is liftable, as recorded by `Raise P`{.Agda}, when it passes from an ordinal `τ`{.Agda} to any ordinal `τ'`{.Agda} that has `τ`{.Agda} as a member. Liftable properties combine well, and `Answers φ σ oσ`{.Agda} is liftable by `Answers-mono`{.Agda}.
+A property of ordinals is liftable, as recorded by `Raise P`{.Agda}, when it passes from an ordinal `τ`{.Agda} to any ordinal `τ'`{.Agda} that has `τ`{.Agda} as a member. Liftable properties combine well, and `ContainsSteps φ σ oσ`{.Agda} is liftable by `ContainsSteps-mono`{.Agda}.
 <!--zh-->
-一个序数性质若能从序数 `τ`{.Agda} 传到任何以 `τ`{.Agda} 为元素的序数 `τ'`{.Agda}，就称它可提升，这由 `Raise P`{.Agda} 记录。可提升的性质容易组合，而 `Answers φ σ oσ`{.Agda} 由 `Answers-mono`{.Agda} 是可提升的。
+一个序数性质若能从序数 `τ`{.Agda} 传到任何以 `τ`{.Agda} 为元素的序数 `τ'`{.Agda}，就称它可提升，这由 `Raise P`{.Agda} 记录。可提升的性质容易组合，而 `ContainsSteps φ σ oσ`{.Agda} 由 `ContainsSteps-mono`{.Agda} 是可提升的。
 <!--ja-->
-順序数の性質が、順序数 `τ`{.Agda} から `τ`{.Agda} を要素とする任意の順序数 `τ'`{.Agda} へ移るとき、その性質は持ち上げ可能であるといい、これを `Raise P`{.Agda} が記録する。持ち上げ可能な性質はうまく組み合わさり、`Answers φ σ oσ`{.Agda} は `Answers-mono`{.Agda} により持ち上げ可能である。
+順序数の性質が、順序数 `τ`{.Agda} から `τ`{.Agda} を要素とする任意の順序数 `τ'`{.Agda} へ移るとき、その性質は持ち上げ可能であるといい、これを `Raise P`{.Agda} が記録する。持ち上げ可能な性質はうまく組み合わさり、`ContainsSteps φ σ oσ`{.Agda} は `ContainsSteps-mono`{.Agda} により持ち上げ可能である。
 <!--/-->
 
 ```agda
@@ -405,16 +405,16 @@ Again the bound comes from `bound2`{.Agda}, and `ob`{.Agda} records that it is a
 ```
 
 <!--en-->
-The requirements of a formula are liftable, by `Answers-mono`{.Agda}.
+The requirements of a formula are liftable, by `ContainsSteps-mono`{.Agda}.
 <!--zh-->
-公式的要求是可提升的，这由 `Answers-mono`{.Agda} 给出。
+公式的要求是可提升的，这由 `ContainsSteps-mono`{.Agda} 给出。
 <!--ja-->
-論理式の要求は、`Answers-mono`{.Agda} により持ち上げ可能である。
+論理式の要求は、`ContainsSteps-mono`{.Agda} により持ち上げ可能である。
 <!--/-->
 
 ```agda
-  raiseAns : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) → Raise (Answers φ σ oσ)
-  raiseAns φ σ oσ h o = Answers-mono h o φ σ oσ
+  raiseSteps : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) → Raise (ContainsSteps φ σ oσ)
+  raiseSteps φ σ oσ h o = ContainsSteps-mono h o φ σ oσ
 ```
 
 <!--en-->
@@ -426,7 +426,7 @@ The requirements of a formula are liftable, by `Answers-mono`{.Agda}.
 <!--/-->
 
 ```agda
-gstep : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) → Box σ (Answers φ σ oσ)
+gstep : ∀ {n} (φ : Formula S n) (σ : V♯) (oσ : IsOrd σ) → Box σ (ContainsSteps φ σ oσ)
 ```
 
 <!--en-->
@@ -451,9 +451,9 @@ For a conjunction and a disjunction, `joinBox`{.Agda} combines the boxes of the 
 <!--/-->
 
 ```agda
-gstep (φ ∧̇ ψ)  σ oσ = joinBox (raiseAns φ σ oσ) (raiseAns ψ σ oσ)
+gstep (φ ∧̇ ψ)  σ oσ = joinBox (raiseSteps φ σ oσ) (raiseSteps ψ σ oσ)
                         (gstep φ σ oσ) (gstep ψ σ oσ)
-gstep (φ ∨̇ ψ)  σ oσ = joinBox (raiseAns φ σ oσ) (raiseAns ψ σ oσ)
+gstep (φ ∨̇ ψ)  σ oσ = joinBox (raiseSteps φ σ oσ) (raiseSteps ψ σ oσ)
                         (gstep φ σ oσ) (gstep ψ σ oσ)
 ```
 
@@ -466,7 +466,7 @@ An implication is the same, and falsity is again served by `unitBox`{.Agda}.
 <!--/-->
 
 ```agda
-gstep (φ ⇒̇ ψ)  σ oσ = joinBox (raiseAns φ σ oσ) (raiseAns ψ σ oσ)
+gstep (φ ⇒̇ ψ)  σ oσ = joinBox (raiseSteps φ σ oσ) (raiseSteps ψ σ oσ)
                         (gstep φ σ oσ) (gstep ψ σ oσ)
 gstep ⊥̇        σ oσ = unitBox σ oσ
 ```
@@ -480,7 +480,7 @@ For `∃̇ φ`{.Agda}, `addBox`{.Agda} adds the step ordinal `Single.Fstep φ σ
 <!--/-->
 
 ```agda
-gstep (∃̇ φ)    σ oσ = addBox (raiseAns φ σ oσ)
+gstep (∃̇ φ)    σ oσ = addBox (raiseSteps φ σ oσ)
                         (Single.Fstep φ σ oσ) (Single.Fstep-ord φ σ oσ)
                         (gstep φ σ oσ)
 ```
@@ -494,7 +494,7 @@ For `∀̇ φ`{.Agda}, it adds the step ordinal for the negated body `¬̇ φ`{.
 <!--/-->
 
 ```agda
-gstep (∀̇ φ)    σ oσ = addBox (raiseAns φ σ oσ)
+gstep (∀̇ φ)    σ oσ = addBox (raiseSteps φ σ oσ)
                         (Single.Fstep (¬̇ φ) σ oσ) (Single.Fstep-ord (¬̇ φ) σ oσ)
                         (gstep φ σ oσ)
 ```
@@ -530,23 +530,23 @@ Fix a formula `φ₀`{.Agda} whose constants lie below an ordinal `κ`{.Agda}, a
 <summary class="submodule-fold-heading">
 ```agda
 module Mk {n : ℕ} (φ₀ : Formula S n) (κ : V♯) (oκ : IsOrd κ)
-          (bdd : BoundedFo (Below′ κ) φ₀) where
+          (bdd : BoundedFo (ConstBelow κ) φ₀) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The box for the next rung combines two things. It is the box of requirements of `φ₀`{.Agda} at the present rung `σ`{.Agda}, with `κ`{.Agda} added as a member, so the new ordinal contains `κ`{.Agda} and answers all quantifiers of `φ₀`{.Agda}.
+The box for the next rung combines two things. It is the box of requirements of `φ₀`{.Agda} at the present rung `σ`{.Agda}, with `κ`{.Agda} added as a member, so the new ordinal contains `κ`{.Agda} and the step ordinals of all unbounded quantifiers of `φ₀`{.Agda}.
 <!--zh-->
-下一级的盒结合两件事。它是 `φ₀`{.Agda} 在当前一级 `σ`{.Agda} 处的要求之盒，再加入 `κ`{.Agda} 作为元素，所以新序数含有 `κ`{.Agda}，并对 `φ₀`{.Agda} 的所有量词作出应答。
+下一级的盒结合两件事。它是 `φ₀`{.Agda} 在当前一级 `σ`{.Agda} 处的要求之盒，再加入 `κ`{.Agda} 作为元素，所以新序数含有 `κ`{.Agda}，也含有 `φ₀`{.Agda} 的所有无界量词的步骤序数。
 <!--ja-->
-次の段の `Box`{.Agda} は二つのものを合わせる。現在の段 `σ`{.Agda} での `φ₀`{.Agda} の要求の `Box`{.Agda} に `κ`{.Agda} を要素として加えたものであり、新しい順序数は `κ`{.Agda} を含み、`φ₀`{.Agda} のすべての量化子に応答する。
+次の段の `Box`{.Agda} は二つのものを合わせる。現在の段 `σ`{.Agda} での `φ₀`{.Agda} の要求の `Box`{.Agda} に `κ`{.Agda} を要素として加えたものであり、新しい順序数は `κ`{.Agda} を含み、`φ₀`{.Agda} のすべての非有界量化子の一段も含む。
 <!--/-->
 
 ```agda
   private
-    jstep : (σ : V♯) (oσ : IsOrd σ) → Box σ (λ τ → (κ ∈ᵗ τ) × Answers φ₀ σ oσ τ)
-    jstep σ oσ = addBox (raiseAns φ₀ σ oσ) κ oκ (gstep φ₀ σ oσ)
+    jstep : (σ : V♯) (oσ : IsOrd σ) → Box σ (λ τ → (κ ∈ᵗ τ) × ContainsSteps φ₀ σ oσ τ)
+    jstep σ oσ = addBox (raiseSteps φ₀ σ oσ) κ oκ (gstep φ₀ σ oσ)
 ```
 
 <!--en-->
@@ -650,8 +650,8 @@ At every rung, the next rung meets all the requirements of `φ₀`{.Agda}.
 <!--/-->
 
 ```agda
-  answersAt : (N : ℕ) → Answers φ₀ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N))
-  answersAt N = jstep (Gₙ N) (Gₙ-ord N) .snd .snd .snd .snd
+  containsStepsAt : (N : ℕ) → ContainsSteps φ₀ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N))
+  containsStepsAt N = jstep (Gₙ N) (Gₙ-ord N) .snd .snd .snd .snd
 ```
 
 <!--en-->
@@ -720,7 +720,7 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 <!--/-->
 
 ```agda
-    lookupInLayer : ∀ {m} (i : Fin m) (γ : Vec S m) → Below β γ
+    lookupInLayer : ∀ {m} (i : Fin m) (γ : Vec S m) → EnvBelow β γ
                   → (lookup i γ) .fst ∈ᵗ Lset β
     lookupInLayer zero    (a ∷ γ) (ha , _)  = ha
     lookupInLayer (suc i) (a ∷ γ) (_  , hγ) = lookupInLayer i γ hγ
@@ -735,8 +735,8 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 <!--/-->
 
 ```agda
-    tmInLayer : ∀ {m} (t : Term S m) (γ : Vec S m) → Below β γ
-              → BoundedTm (Below′ β) t → (⟦ t ⟧ γ) .fst ∈ᵗ Lset β
+    tmInLayer : ∀ {m} (t : Term S m) (γ : Vec S m) → EnvBelow β γ
+              → BoundedTm (ConstBelow β) t → (⟦ t ⟧ γ) .fst ∈ᵗ Lset β
     tmInLayer (con c) γ _  h = h
     tmInLayer (var i) γ bγ _ = lookupInLayer i γ bγ
 ```
@@ -751,9 +751,9 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 
 ```agda
   reflectFo : ∀ {m} (χ : Formula S m)
-            → ((N : ℕ) → Answers χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
-            → BoundedFo (Below′ β) χ
-            → (γ : Vec S m) → Below β γ → (γ ⊨ χ) ≡ (γ ⊨ᴬ χ)
+            → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
+            → BoundedFo (ConstBelow β) χ
+            → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ χ) ≡ (γ ⊨ᴬ χ)
 ```
 
 <!--en-->
@@ -767,9 +767,9 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 ```agda
   private
     reflect∃ : ∀ {m} (χ : Formula S (suc m)) → ClosedFor β χ
-             → ((N : ℕ) → Answers χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
-             → BoundedFo (Below′ β) χ
-             → (γ : Vec S m) → Below β γ → (γ ⊨ (∃̇ χ)) ≡ (γ ⊨ᴬ (∃̇ χ))
+             → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
+             → BoundedFo (ConstBelow β) χ
+             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ (∃̇ χ)) ≡ (γ ⊨ᴬ (∃̇ χ))
 ```
 
 <!--en-->
@@ -826,9 +826,9 @@ For the backward direction, a witness in `Lset β`{.Agda} for the restricted rea
 
 ```agda
     reflect∀ : ∀ {m} (χ : Formula S (suc m)) → ClosedFor β (¬̇ χ)
-             → ((N : ℕ) → Answers χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
-             → BoundedFo (Below′ β) χ
-             → (γ : Vec S m) → Below β γ → (γ ⊨ (∀̇ χ)) ≡ (γ ⊨ᴬ (∀̇ χ))
+             → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
+             → BoundedFo (ConstBelow β) χ
+             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ (∀̇ χ)) ≡ (γ ⊨ᴬ (∀̇ χ))
 ```
 
 <!--en-->
@@ -1101,18 +1101,18 @@ The backward direction is the same with the equality reversed.
 ```
 
 <!--en-->
-**Lemma** (`reflectRel`{.Agda}) For every environment `γ`{.Agda} below `β`{.Agda}, the satisfaction of `φ₀`{.Agda} equals the satisfaction of its relativization to `Lset β`{.Agda}. We apply `reflectFo`{.Agda} to `φ₀`{.Agda}, with the requirements met by `answersAt`{.Agda} and the certificate `bdd`{.Agda} lifted to `β`{.Agda} through `κ ∈ᵗ β`{.Agda}. The relativization theorem then identifies the restricted reading with the satisfaction of the relativized formula.
+**Lemma** (`reflectRel`{.Agda}) For every environment `γ`{.Agda} below `β`{.Agda}, the satisfaction of `φ₀`{.Agda} equals the satisfaction of its relativization to `Lset β`{.Agda}. We apply `reflectFo`{.Agda} to `φ₀`{.Agda}, with the requirements met by `containsStepsAt`{.Agda} and the certificate `bdd`{.Agda} lifted to `β`{.Agda} through `κ ∈ᵗ β`{.Agda}. The relativization theorem then identifies the restricted reading with the satisfaction of the relativized formula.
 <!--zh-->
-**引理** (`reflectRel`{.Agda}) 对 `β`{.Agda} 之下的每个环境 `γ`{.Agda}，`φ₀`{.Agda} 的满足等于它相对化到 `Lset β`{.Agda} 后的满足。我们把 `reflectFo`{.Agda} 应用于 `φ₀`{.Agda}，要求由 `answersAt`{.Agda} 满足，证书 `bdd`{.Agda} 经 `κ ∈ᵗ β`{.Agda} 提升到 `β`{.Agda}。再由相对化定理，受限读法等同于相对化后公式的满足。
+**引理** (`reflectRel`{.Agda}) 对 `β`{.Agda} 之下的每个环境 `γ`{.Agda}，`φ₀`{.Agda} 的满足等于它相对化到 `Lset β`{.Agda} 后的满足。我们把 `reflectFo`{.Agda} 应用于 `φ₀`{.Agda}，要求由 `containsStepsAt`{.Agda} 满足，证书 `bdd`{.Agda} 经 `κ ∈ᵗ β`{.Agda} 提升到 `β`{.Agda}。再由相对化定理，受限读法等同于相对化后公式的满足。
 <!--ja-->
-**補題** (`reflectRel`{.Agda}) `β`{.Agda} の下にあるすべての環境 `γ`{.Agda} について、`φ₀`{.Agda} の充足は、それを `Lset β`{.Agda} へ相対化したものの充足に等しい。`reflectFo`{.Agda} を `φ₀`{.Agda} に適用し、要求は `answersAt`{.Agda} で満たし、証明書 `bdd`{.Agda} は `κ ∈ᵗ β`{.Agda} を通して `β`{.Agda} へ引き上げる。すると相対化定理が、制限した読み方を相対化した論理式の充足と同一視する。
+**補題** (`reflectRel`{.Agda}) `β`{.Agda} の下にあるすべての環境 `γ`{.Agda} について、`φ₀`{.Agda} の充足は、それを `Lset β`{.Agda} へ相対化したものの充足に等しい。`reflectFo`{.Agda} を `φ₀`{.Agda} に適用し、要求は `containsStepsAt`{.Agda} で満たし、証明書 `bdd`{.Agda} は `κ ∈ᵗ β`{.Agda} を通して `β`{.Agda} へ引き上げる。すると相対化定理が、制限した読み方を相対化した論理式の充足と同一視する。
 <!--/-->
 
 ```agda
-  reflectRel : (γ : Vec S n) → Below β γ
+  reflectRel : (γ : Vec S n) → EnvBelow β γ
              → (γ ⊨ φ₀) ≡ (γ ⊨ relativize (LsetS β oβ) φ₀)
   reflectRel γ bγ =
-    reflectFo φ₀ answersAt (liftFoTo κ∈β φ₀ bdd) γ bγ
+    reflectFo φ₀ containsStepsAt (liftFoTo κ∈β φ₀ bdd) γ bγ
     ∙ sym (relativize-correct φ₀ γ)
 ```
 
@@ -1155,7 +1155,7 @@ The first component places `β`{.Agda} above `δ`{.Agda}, so the reflecting ordi
 <!--/-->
 
 ```agda
-                 × ((γ : Vec S n) → Below β γ
+                 × ((γ : Vec S n) → EnvBelow β γ
                     → (γ ⊨ φ) ≡ (γ ⊨ relativize (LsetS β oβ) φ)))
 ```
 
@@ -1181,7 +1181,7 @@ The constants of `φ`{.Agda} lie below the stage index that `mkBoundedFo`{.Agda}
 <!--/-->
 
 ```agda
-    bdd : Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (Below′ σ) φ)
+    bdd : Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (ConstBelow σ) φ)
     bdd = mkBoundedFo φ
 ```
 
@@ -1227,13 +1227,13 @@ The ordinal `δ`{.Agda} belongs to `κ`{.Agda}, and `κ`{.Agda} belongs to the l
 <!--en-->
 ## Recap
 
-Reflection for an arbitrary formula is `mkReflect`{.Agda}. The requirements of a formula, `Answers`{.Agda}, collect the step ordinal of every unbounded quantifier, and `gstep`{.Agda} meets them by combining ordinals above a given one. The ladder built from `gstep`{.Agda} has a limit `β`{.Agda} that is closed under witnesses for the bodies of the existential quantifiers and for the negated bodies of the universal ones. By induction on the formula, `reflectFo`{.Agda} shows that its satisfaction equals the reading restricted to `Lset β`{.Agda}. The existential cases use closedness directly, the universal cases go through stability of null propositions, and the bounded cases use that members of elements of `Lset β`{.Agda} stay in `Lset β`{.Agda}. Thus every formula holds in the constructible universe exactly when its relativization to the stage `Lset β`{.Agda} holds, for parameters in the stage.
+Reflection for an arbitrary formula is `mkReflect`{.Agda}. The requirements of a formula, `ContainsSteps`{.Agda}, collect the step ordinal of every unbounded quantifier, and `gstep`{.Agda} meets them by combining ordinals above a given one. The ladder built from `gstep`{.Agda} has a limit `β`{.Agda} that is closed under witnesses for the bodies of the existential quantifiers and for the negated bodies of the universal ones. By induction on the formula, `reflectFo`{.Agda} shows that its satisfaction equals the reading restricted to `Lset β`{.Agda}. The existential cases use closedness directly, the universal cases go through stability of null propositions, and the bounded cases use that members of elements of `Lset β`{.Agda} stay in `Lset β`{.Agda}. Thus every formula holds in the constructible universe exactly when its relativization to the stage `Lset β`{.Agda} holds, for parameters in the stage.
 <!--zh-->
 ## 小结
 
-任意公式的反射是 `mkReflect`{.Agda}。公式的要求 `Answers`{.Agda} 收集每个无界量词的步骤序数，`gstep`{.Agda} 通过合并高于给定序数的序数来满足它们。由 `gstep`{.Agda} 构造的梯子有极限 `β`{.Agda}，它对存在量词的主体以及全称量词的否定主体的见证封闭。对公式归纳，`reflectFo`{.Agda} 说明它的满足等于受限到 `Lset β`{.Agda} 的读法。存在情形直接用封闭性，全称情形经过零化命题的稳定性，有界情形则用 `Lset β`{.Agda} 的元素的元素仍在 `Lset β`{.Agda} 中。因此，对该[层]{.term-ref #stage}中的参数，每个公式在可构造宇宙中成立，当且仅当它相对化到[层]{.term-ref #stage} `Lset β`{.Agda} 后成立。
+任意公式的反射是 `mkReflect`{.Agda}。公式的要求 `ContainsSteps`{.Agda} 收集每个无界量词的步骤序数，`gstep`{.Agda} 通过合并高于给定序数的序数来满足它们。由 `gstep`{.Agda} 构造的梯子有极限 `β`{.Agda}，它对存在量词的主体以及全称量词的否定主体的见证封闭。对公式归纳，`reflectFo`{.Agda} 说明它的满足等于受限到 `Lset β`{.Agda} 的读法。存在情形直接用封闭性，全称情形经过零化命题的稳定性，有界情形则用 `Lset β`{.Agda} 的元素的元素仍在 `Lset β`{.Agda} 中。因此，对该[层]{.term-ref #stage}中的参数，每个公式在可构造宇宙中成立，当且仅当它相对化到[层]{.term-ref #stage} `Lset β`{.Agda} 后成立。
 <!--ja-->
 ## まとめ
 
-任意の論理式に対する反映が `mkReflect`{.Agda} である。論理式の要求 `Answers`{.Agda} は各非有界量化子の一段を集め、`gstep`{.Agda} は与えられた順序数より上の順序数を組み合わせてそれらを満たす。`gstep`{.Agda} から作る梯子の極限 `β`{.Agda} は、存在量化子の本体と、全称量化子の否定した本体の証人について閉じている。論理式についての帰納法により、`reflectFo`{.Agda} はその充足が `Lset β`{.Agda} に制限した読み方に等しいことを示す。存在の場合は閉性を直接使い、全称の場合は零化命題の安定性を通り、有界な場合は `Lset β`{.Agda} の要素の要素が `Lset β`{.Agda} に留まることを使う。したがって、段階のパラメータについて、すべての論理式は構成可能宇宙で成り立つことと、段階 `Lset β`{.Agda} への相対化が成り立つことが同値である。
+任意の論理式に対する反映が `mkReflect`{.Agda} である。論理式の要求 `ContainsSteps`{.Agda} は各非有界量化子の一段を集め、`gstep`{.Agda} は与えられた順序数より上の順序数を組み合わせてそれらを満たす。`gstep`{.Agda} から作る梯子の極限 `β`{.Agda} は、存在量化子の本体と、全称量化子の否定した本体の証人について閉じている。論理式についての帰納法により、`reflectFo`{.Agda} はその充足が `Lset β`{.Agda} に制限した読み方に等しいことを示す。存在の場合は閉性を直接使い、全称の場合は零化命題の安定性を通り、有界な場合は `Lset β`{.Agda} の要素の要素が `Lset β`{.Agda} に留まることを使う。したがって、段階のパラメータについて、すべての論理式は構成可能宇宙で成り立つことと、段階 `Lset β`{.Agda} への相対化が成り立つことが同値である。
 <!--/-->

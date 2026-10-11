@@ -3,11 +3,11 @@
 ```
 
 <!--en-->
-# Pinning recursion on a subcode-closed domain
+# Recursion pinned to a subcode-closed index set
 <!--zh-->
-# 在对子码封闭的定义域上钉扎递归
+# 固定在对子码封闭的索引集上的递归
 <!--ja-->
-# 部分符号で閉じた領域上で再帰を固定する
+# 部分符号で閉じた添字集合に固定された再帰
 <!--/-->
 
 ```agda
@@ -250,7 +250,7 @@ Tag 9 is the bounded existential quantifier `∃̇∈ t a`{.Agda}, with the same
 <!--zh-->
 **引理** (`at`{.Agda}) 标签与载荷的有序对相等，则匹配相同：只要 `pr (# j) r ≡ pr (# k) r'`{.Agda}，标签 `j`{.Agda}、载荷 `r`{.Agda} 处的匹配就是标签 `k`{.Agda}、载荷 `r'`{.Agda} 处的匹配。有序对 `pr`{.Agda} 的单射性把这个等式拆成数码的等式与载荷的等式，数码的单射性 `#-inj′`{.Agda} 把前者变成标签的等式，`subst2`{.Agda} 再沿两者传输匹配。该引理在模块内是私有的。
 <!--ja-->
-**補題** (`at`{.Agda}) タグとペイロードの順序対が等しければ一致も同じである。`pr (# j) r ≡ pr (# k) r'`{.Agda} であれば、タグ `j`{.Agda}、ペイロード `r`{.Agda} での一致は、タグ `k`{.Agda}、ペイロード `r'`{.Agda} での一致である。順序対 `pr`{.Agda} の単射性がこの等式を数項の等式とペイロードの等式に分け、数項の単射性 `#-inj′`{.Agda} が前者をタグの等式に変え、`subst2`{.Agda} が両方に沿って一致を輸送する。この補題はモジュール内で非公開である。
+**補題** (`at`{.Agda}) タグとペイロードの順序対が等しければ一致も同じである。`pr (# j) r ≡ pr (# k) r'`{.Agda} であれば、タグ `j`{.Agda}、ペイロード `r`{.Agda} での一致は、タグ `k`{.Agda}、ペイロード `r'`{.Agda} での一致である。順序対 `pr`{.Agda} の単射性がこの等式を数項の等式とペイロードの等式に分け、数項の単射性 `#-inj′`{.Agda} が数項の等式をタグの等式に変え、`subst2`{.Agda} が両方に沿って一致を輸送する。この補題はモジュール内で非公開である。
 <!--/-->
 
 
@@ -1442,7 +1442,7 @@ The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is s
 <!--zh-->
 **引理** (`transfer`{.Agda}) 每个情形都以同一步结束。桥接引理给出满足关系集 `SatW ψ`{.Agda} 在环境集 `envSet W n`{.Agda} 上的外延，而 `frame`{.Agda} 中的关系要求的是表的取值 `yc`{.Agda} 在 `F`{.Agda} 上的外延。该引理把前者转移到后者：若 `ar`{.Agda} 是 `# n`{.Agda}，`F`{.Agda} 是 `envSet W n`{.Agda}，`p`{.Agda} 是元数为 `n`{.Agda} 的公式 `ψ`{.Agda} 的码，则对任意环境 `env`{.Agda} 与条件 `φ`{.Agda}，`SatW ψ`{.Agda} 由 `φ`{.Agda} 给出的外延推出 `RR.Ext env φ`{.Agda}，即 `yc`{.Agda} 具有该外延这一陈述。
 <!--ja-->
-**補題** (`transfer`{.Agda}) どの場合も同じ段階で終わる。橋渡し補題は、充足関係の集合 `SatW ψ`{.Agda} の環境の集合 `envSet W n`{.Agda} の上での外延を与えるが、`frame`{.Agda} の関係が求めるのは、表の値 `yc`{.Agda} の `F`{.Agda} の上での外延である。補題は前者を後者へ移す。`ar`{.Agda} が `# n`{.Agda}、`F`{.Agda} が `envSet W n`{.Agda}、`p`{.Agda} がアリティ `n`{.Agda} の論理式 `ψ`{.Agda} の符号であるなら、任意の環境 `env`{.Agda} と条件 `φ`{.Agda} について、`φ`{.Agda} が与える `SatW ψ`{.Agda} の外延から `RR.Ext env φ`{.Agda}、すなわち `yc`{.Agda} がその外延をもつという主張が得られる。
+**補題** (`transfer`{.Agda}) どの場合も同じ段階で終わる。橋渡し補題は、充足関係の集合 `SatW ψ`{.Agda} の環境の集合 `envSet W n`{.Agda} の上での外延を与えるが、`frame`{.Agda} の関係が求めるのは、表の値 `yc`{.Agda} の `F`{.Agda} の上での外延である。補題は `SatW ψ`{.Agda} の外延を `yc`{.Agda} の外延へ移す。`ar`{.Agda} が `# n`{.Agda}、`F`{.Agda} が `envSet W n`{.Agda}、`p`{.Agda} がアリティ `n`{.Agda} の論理式 `ψ`{.Agda} の符号であるなら、任意の環境 `env`{.Agda} と条件 `φ`{.Agda} について、`φ`{.Agda} が与える `SatW ψ`{.Agda} の外延から `RR.Ext env φ`{.Agda}、すなわち `yc`{.Agda} がその外延をもつという主張が得られる。
 <!--/-->
 
 

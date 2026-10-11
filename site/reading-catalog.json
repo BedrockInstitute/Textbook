@@ -2220,7 +2220,7 @@
       "id": "L.GCH.SatisfactionDescription",
       "title": {
         "en": "A Δ₀ description of the satisfaction table",
-        "zh": "满足表的 Δ₀ 描述",
+        "zh": "满足关系表的 Δ₀ 描述",
         "ja": "充足関係表の Δ₀ 記述"
       },
       "stage": {
@@ -2230,7 +2230,7 @@
       },
       "description": {
         "en": "A Δ₀ description of the satisfaction table",
-        "zh": "满足表的 Δ₀ 描述",
+        "zh": "满足关系表的 Δ₀ 描述",
         "ja": "充足関係表の Δ₀ 記述"
       },
       "human_reviewed": false

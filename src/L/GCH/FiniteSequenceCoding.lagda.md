@@ -772,7 +772,7 @@ Two clauses complete the transition. The trace `C`{.Agda} records the state `w`{
 <!--zh-->
 再有两条子句完成这次转移。轨迹 `C`{.Agda} 在 `j`{.Agda} 处记录状态 `w`{.Agda}，并且 `F`{.Agda} 把 `a`{.Agda} 与 `u`{.Agda} 的对映到 `w`{.Agda}，即 `a`{.Agda} 与 `u`{.Agda} 的对码同 `w`{.Agda} 构成的有序对属于 `F`{.Agda}。第二条子句就是写成图事实的递推等式。因此 `StepAt`{.Agda} 是下面的一阶步进公式所要表达的含义。
 <!--ja-->
-さらに二つの条件で遷移が完成する。軌跡 `C`{.Agda} が `j`{.Agda} に状態 `w`{.Agda} を記録し、`F`{.Agda} が `a`{.Agda} と `u`{.Agda} の対を `w`{.Agda} へ写す。すなわち `a`{.Agda} と `u`{.Agda} の対の符号と `w`{.Agda} の順序対が `F`{.Agda} に属する。後者の条件が、漸化式をグラフの事実として書いたものである。したがって `StepAt`{.Agda} は、下の一階のステップ論理式が表すべき意味である。
+さらに二つの条件で遷移が完成する。軌跡 `C`{.Agda} が `j`{.Agda} に状態 `w`{.Agda} を記録し、`F`{.Agda} が `a`{.Agda} と `u`{.Agda} の対を `w`{.Agda} へ写す。すなわち `a`{.Agda} と `u`{.Agda} の対の符号と `w`{.Agda} の順序対が `F`{.Agda} に属する。二つ目の条件が、漸化式をグラフの事実として書いたものである。したがって `StepAt`{.Agda} は、下の一階のステップ論理式が表すべき意味である。
 <!--/-->
 
 ```agda

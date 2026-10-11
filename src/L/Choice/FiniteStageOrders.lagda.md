@@ -2217,24 +2217,24 @@ zero-empty x h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (∅-empty
 ```
 
 <!--en-->
-**Construction** (`Point`{.Agda} `Below`{.Agda})
+**Construction** (`Point`{.Agda} `PointBefore`{.Agda})
 
 - `Point`{.Agda} is the type of the points of a stage: a set together with a proof that it belongs to `finiteStage n`{.Agda}. The search machinery works over types, so it needs the points as a type.
-- `Below`{.Agda} is the relation `before n`{.Agda} read at the underlying sets of two points.
+- `PointBefore`{.Agda} is the relation `before n`{.Agda} read at the underlying sets of two points.
 
 Membership is a proposition, so two points with the same underlying set are equal. This one fact is what moves between statements about sets and statements about points.
 <!--zh-->
-**构造** (`Point`{.Agda} `Below`{.Agda})
+**构造** (`Point`{.Agda} `PointBefore`{.Agda})
 
 - `Point`{.Agda} 是一个[层]{.term-ref #stage}的点所成的类型：一个集合连同它属于 `finiteStage n`{.Agda} 的证明。搜索机制在类型上工作，所以需要把点作成一个类型。
-- `Below`{.Agda} 是在两个点的[底层]{.gloss}集合处读取的关系 `before n`{.Agda}。
+- `PointBefore`{.Agda} 是在两个点的[底层]{.gloss}集合处读取的关系 `before n`{.Agda}。
 
 成员关系是命题，所以[底层]{.gloss}集合相同的两个点相等。正是这一事实使我们能在关于集合的陈述与关于点的陈述之间往返。
 <!--ja-->
-**構成** (`Point`{.Agda} `Below`{.Agda})
+**構成** (`Point`{.Agda} `PointBefore`{.Agda})
 
 - `Point`{.Agda} は段階の点の型であり、集合と、それが `finiteStage n`{.Agda} に属する証明の組である。探索の仕組みは型の上で働くので、点を型として用意する必要がある。
-- `Below`{.Agda} は二つの点の基礎となる集合で読んだ関係 `before n`{.Agda} である。
+- `PointBefore`{.Agda} は二つの点の基礎となる集合で読んだ関係 `before n`{.Agda} である。
 
 所属は命題なので、基礎となる集合が同じ二つの点は等しい。集合についての主張と点についての主張を行き来できるのは、この一事による。
 <!--/-->
@@ -2243,8 +2243,8 @@ Membership is a proposition, so two points with the same underlying set are equa
 Point : ℕ → Type (ℓ-suc ℓ)
 Point n = Σ[ x ∶ S ] (x ∈ᵗ finiteStage n)
 
-Below : (n : ℕ) → Point n → Point n → Type (ℓ-suc ℓ)
-Below n a b = ⟨ before n (a .fst) (b .fst) ⟩
+PointBefore : (n : ℕ) → Point n → Point n → Type (ℓ-suc ℓ)
+PointBefore n a b = ⟨ before n (a .fst) (b .fst) ⟩
 ```
 
 <!--en-->
@@ -2293,15 +2293,15 @@ Opening the data `r`{.Agda} makes its fields available and re-exports them, and 
 ```
 
 <!--en-->
-**Lemma** (`triPoint`{.Agda}) The trichotomy of `before n`{.Agda} about sets gives trichotomy of `Below n`{.Agda} about points. The function `Tri-map`{.Agda} leaves the two relations alone, and in the middle alternative `Σ≡Prop`{.Agda} turns the equality of the underlying sets into an equality of points, because the second component is a membership proof. All of this takes place under `map♯`{.Agda}.
+**Lemma** (`triPoint`{.Agda}) The trichotomy of `before n`{.Agda} about sets gives trichotomy of `PointBefore n`{.Agda} about points. The function `Tri-map`{.Agda} leaves the two relations alone, and in the middle alternative `Σ≡Prop`{.Agda} turns the equality of the underlying sets into an equality of points, because the second component is a membership proof. All of this takes place under `map♯`{.Agda}.
 <!--zh-->
-**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三分律，给出关于点的 `Below n`{.Agda} 的三分律。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把[底层]{.gloss}集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
+**引理** (`triPoint`{.Agda}) 关于集合的 `before n`{.Agda} 的三分律，给出关于点的 `PointBefore n`{.Agda} 的三分律。函数 `Tri-map`{.Agda} 保持两个关系不变，在中间的可能性里，`Σ≡Prop`{.Agda} 把[底层]{.gloss}集合的相等变成点的相等，因为第二分量是成员关系证明。这一切都在 `map♯`{.Agda} 之下进行。
 <!--ja-->
-**補題** (`triPoint`{.Agda}) 集合についての `before n`{.Agda} の三分律から、点についての `Below n`{.Agda} の三分律が得られる。関数 `Tri-map`{.Agda} は二つの関係には手を付けず、中央の場合では `Σ≡Prop`{.Agda} が基礎となる集合の等しさを点の等しさに変える。第二成分は所属の証明だからである。これらはすべて `map♯`{.Agda} の下で行う。
+**補題** (`triPoint`{.Agda}) 集合についての `before n`{.Agda} の三分律から、点についての `PointBefore n`{.Agda} の三分律が得られる。関数 `Tri-map`{.Agda} は二つの関係には手を付けず、中央の場合では `Σ≡Prop`{.Agda} が基礎となる集合の等しさを点の等しさに変える。第二成分は所属の証明だからである。これらはすべて `map♯`{.Agda} の下で行う。
 <!--/-->
 
 ```agda
-  triPoint : (a b : Point n) → ∥ Tri (Below n a b) (a ≡ b) (Below n b a) ∥♯[ ℓ ]
+  triPoint : (a b : Point n) → ∥ Tri (PointBefore n a b) (a ≡ b) (PointBefore n b a) ∥♯[ ℓ ]
   triPoint a b = map♯ (Tri-map (λ h → h) (Σ≡Prop (λ z → (z ∈ finiteStage n) .fst .snd)) (λ h → h))
     (tri (a .fst) (b .fst) (a .snd) (b .snd))
 ```
@@ -2333,15 +2333,15 @@ Opening the data `r`{.Agda} makes its fields available and re-exports them, and 
 ```
 
 <!--en-->
-For the points of the stage we now have a trichotomous relation, irreflexivity and transitivity, together with a covering list. These are exactly the parameters of the module `Search`{.Agda}, so we open it at the relation `Below n`{.Agda}, and then open `Over`{.Agda} at the list `points`{.Agda} and its covering `covers`{.Agda}. The results `least`{.Agda} and `wellFounded`{.Agda} for the type of points are thereby available and re-exported.
+For the points of the stage we now have a trichotomous relation, irreflexivity and transitivity, together with a covering list. These are exactly the parameters of the module `Search`{.Agda}, so we open it at the relation `PointBefore n`{.Agda}, and then open `Over`{.Agda} at the list `points`{.Agda} and its covering `covers`{.Agda}. The results `least`{.Agda} and `wellFounded`{.Agda} for the type of points are thereby available and re-exported.
 <!--zh-->
-对该[层]{.term-ref #stage}的点，我们现在有一个三歧的关系、非自反性与传递性，还有一份覆盖的清单。这恰是模块 `Search`{.Agda} 的参数，所以我们在关系 `Below n`{.Agda} 处打开它，再在清单 `points`{.Agda} 及其覆盖性 `covers`{.Agda} 处打开 `Over`{.Agda}。关于点的类型的 `least`{.Agda} 与 `wellFounded`{.Agda} 因而可用，并被重新导出。
+对该[层]{.term-ref #stage}的点，我们现在有一个三歧的关系、非自反性与传递性，还有一份覆盖的清单。这恰是模块 `Search`{.Agda} 的参数，所以我们在关系 `PointBefore n`{.Agda} 处打开它，再在清单 `points`{.Agda} 及其覆盖性 `covers`{.Agda} 处打开 `Over`{.Agda}。关于点的类型的 `least`{.Agda} 与 `wellFounded`{.Agda} 因而可用，并被重新导出。
 <!--ja-->
-段階の点について、三分的な関係、非反射性、推移性、そして被覆する一覧がそろった。これらはちょうどモジュール `Search`{.Agda} の引数なので、関係 `Below n`{.Agda} でそれを開き、次に一覧 `points`{.Agda} とその被覆 `covers`{.Agda} で `Over`{.Agda} を開く。これで点の型についての `least`{.Agda} と `wellFounded`{.Agda} が使え、再エクスポートされる。
+段階の点について、三分的な関係、非反射性、推移性、そして被覆する一覧がそろった。これらはちょうどモジュール `Search`{.Agda} の引数なので、関係 `PointBefore n`{.Agda} でそれを開き、次に一覧 `points`{.Agda} とその被覆 `covers`{.Agda} で `Over`{.Agda} を開く。これで点の型についての `least`{.Agda} と `wellFounded`{.Agda} が使え、再エクスポートされる。
 <!--/-->
 
 ```agda
-  open Search (Below n) triPoint (λ a → before-irrefl n (a .fst))
+  open Search (PointBefore n) triPoint (λ a → before-irrefl n (a .fst))
               (λ a b c → trans (a .fst) (b .fst) (c .fst)) public
   open Over size points covers public
 ```
@@ -2998,11 +2998,11 @@ accByFirstStage = WFI.induction <-wellfounded outer
 ```
 
 <!--en-->
-The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in particular the well-foundedness `Ok.wellFounded`{.Agda} of `Below k`{.Agda}, which comes from the finite search.
+The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in particular the well-foundedness `Ok.wellFounded`{.Agda} of `PointBefore k`{.Agda}, which comes from the finite search.
 <!--zh-->
-模块 `Ok`{.Agda} 汇集[层]{.term-ref #stage} `k`{.Agda} 的次序数据，特别是 `Below k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。
+模块 `Ok`{.Agda} 汇集[层]{.term-ref #stage} `k`{.Agda} 的次序数据，特别是 `PointBefore k`{.Agda} 的良基性 `Ok.wellFounded`{.Agda}，它来自有限搜索。
 <!--ja-->
-モジュール `Ok`{.Agda} は段階 `k`{.Agda} の順序のデータ、とくに有限探索から得られる `Below k`{.Agda} の整礎性 `Ok.wellFounded`{.Agda} をまとめる。
+モジュール `Ok`{.Agda} は段階 `k`{.Agda} の順序のデータ、とくに有限探索から得られる `PointBefore k`{.Agda} の整礎性 `Ok.wellFounded`{.Agda} をまとめる。
 <!--/-->
 
 ```agda
@@ -3045,7 +3045,7 @@ The module `Ok`{.Agda} collects the order data of the stage `k`{.Agda}, in parti
 <!--/-->
 
 ```agda
-    step : (u : Point k) → ((v : Point k) → Below k v u → ⟨ Z v ⟩) → ⟨ Z u ⟩
+    step : (u : Point k) → ((v : Point k) → PointBefore k v u → ⟨ Z v ⟩) → ⟨ Z u ⟩
 ```
 
 <!--en-->
@@ -3094,16 +3094,16 @@ If the first-appearance stages are equal, then `d`{.Agda} lies in the stage `k`{
 ```
 
 <!--en-->
-The inner induction is the sheafified induction principle of the order `Below k`{.Agda}. Its inputs are the well-foundedness `Ok.wellFounded`{.Agda} of the stage, the property `Z`{.Agda} with its nullness `nZ`{.Agda}, and the step. It proves `Z u`{.Agda} for every point `u`{.Agda}, and in particular for the point of `b`{.Agda}.
+The inner induction is the sheafified induction principle of the order `PointBefore k`{.Agda}. Its inputs are the well-foundedness `Ok.wellFounded`{.Agda} of the stage, the property `Z`{.Agda} with its nullness `nZ`{.Agda}, and the step. It proves `Z u`{.Agda} for every point `u`{.Agda}, and in particular for the point of `b`{.Agda}.
 <!--zh-->
-内层归纳是序 `Below k`{.Agda} 的层化归纳原理。它的输入是该[层]{.term-ref #stage}的良基性 `Ok.wellFounded`{.Agda}、性质 `Z`{.Agda} 及其零化性 `nZ`{.Agda}，以及归纳步。它对每个点 `u`{.Agda} 证明 `Z u`{.Agda}，特别地，对 `b`{.Agda} 的点也成立。
+内层归纳是序 `PointBefore k`{.Agda} 的层化归纳原理。它的输入是该[层]{.term-ref #stage}的良基性 `Ok.wellFounded`{.Agda}、性质 `Z`{.Agda} 及其零化性 `nZ`{.Agda}，以及归纳步。它对每个点 `u`{.Agda} 证明 `Z u`{.Agda}，特别地，对 `b`{.Agda} 的点也成立。
 <!--ja-->
-内側の帰納法は、順序 `Below k`{.Agda} の層化された帰納法の原理である。入力は段階の整礎性 `Ok.wellFounded`{.Agda}、性質 `Z`{.Agda} とその零化性 `nZ`{.Agda}、そして帰納段階である。これはすべての点 `u`{.Agda} について、とくに `b`{.Agda} の点について `Z u`{.Agda} を証明する。
+内側の帰納法は、順序 `PointBefore k`{.Agda} の層化された帰納法の原理である。入力は段階の整礎性 `Ok.wellFounded`{.Agda}、性質 `Z`{.Agda} とその零化性 `nZ`{.Agda}、そして帰納段階である。これはすべての点 `u`{.Agda} について、とくに `b`{.Agda} の点について `Z u`{.Agda} を証明する。
 <!--/-->
 
 ```agda
     inside : (u : Point k) → ⟨ Z u ⟩
-    inside = Sheafified.induction (Below k) ℓ Ok.wellFounded Z nZ step
+    inside = Sheafified.induction (PointBefore k) ℓ Ok.wellFounded Z nZ step
 ```
 
 <!--en-->

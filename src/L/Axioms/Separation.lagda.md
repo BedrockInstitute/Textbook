@@ -300,15 +300,34 @@ Transporting the proof of `R x y`{.Agda} along the inverse of `q`{.Agda} gives `
 <!--en-->
 ## Separation at a fixed stage
 
-Fix an ordinal `σ`{.Agda}. A subset of the stage `Lset σ`{.Agda} that is defined by a formula is a constructible set, and we show that a bounded formula defines exactly the subset it should. The stage is a set, so the operator of definable subsets applies to it, and a definable subset of `Lset σ`{.Agda} lies in the next stage. Its defining formulas take their constants from a presentation of the stage, whereas the formula to be separated takes constants from the constructible universe. The bridge between the two is relabelling of constants, which a certificate that the constants lie below `σ`{.Agda} makes possible, followed by the absoluteness of bounded formulas. The module `AtStage`{.Agda} carries out the construction for a fixed ordinal.
+Fix an ordinal `σ`{.Agda}. A subset of the stage `Lset σ`{.Agda} that is defined by a formula is a constructible set, and we show that a bounded formula defines exactly the subset it should. The stage is a set, so the operator of definable subsets applies to it, and a definable subset of `Lset σ`{.Agda} lies in the next stage. Its defining formulas take their constants from a presentation of the stage, whereas the formula to be separated takes constants from the constructible universe. The bridge between the two is relabelling of constants, which a certificate that the constants lie below `σ`{.Agda} makes possible, followed by the absoluteness of bounded formulas.
+
+**Definition** (`ConstBelow`{.Agda}) A constant `c`{.Agda} of the constructible universe lies below a stage index `σ`{.Agda} when its underlying set belongs to the stage `Lset σ`{.Agda}. The certificate `BoundedFo (ConstBelow σ) φ`{.Agda} asserts this for every constant occurrence of `φ`{.Agda}, and nothing about its free variables or its quantified witnesses.
 <!--zh-->
 ## 在固定[层]{.term-ref #stage}上分离
 
-固定一个序数 `σ`{.Agda}。由公式定义的[层]{.term-ref #stage} `Lset σ`{.Agda} 的子集是可构造集合，我们要证明，有界公式所定义的恰是它应当定义的子集。[层]{.term-ref #stage}是集合，所以可定义子集算子可以作用于它，而 `Lset σ`{.Agda} 的可定义子集落在下一[层]{.term-ref #stage}中。定义这些子集的公式从[层]{.term-ref #stage}的一个呈现中取常元，而待分离的公式从可构造宇宙中取常元。联结两者的是常元改名，常元落在 `σ`{.Agda} 之下的证书使它成为可能，随后是有界公式的绝对性。模块 `AtStage`{.Agda} 对固定的序数完成这一构造。
+固定一个序数 `σ`{.Agda}。由公式定义的[层]{.term-ref #stage} `Lset σ`{.Agda} 的子集是可构造集合，我们要证明，有界公式所定义的恰是它应当定义的子集。[层]{.term-ref #stage}是集合，所以可定义子集算子可以作用于它，而 `Lset σ`{.Agda} 的可定义子集落在下一[层]{.term-ref #stage}中。定义这些子集的公式从[层]{.term-ref #stage}的一个呈现中取常元，而待分离的公式从可构造宇宙中取常元。联结两者的是常元改名，常元落在 `σ`{.Agda} 之下的证书使它成为可能，随后是有界公式的绝对性。
+
+**定义** (`ConstBelow`{.Agda}) 可构造宇宙的常元 `c`{.Agda} 在层索引 `σ`{.Agda} 之下，是指它的[底层]{.gloss}集合属于[层]{.term-ref #stage} `Lset σ`{.Agda}。证书 `BoundedFo (ConstBelow σ) φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
 <!--ja-->
 ## 固定した段階での分出
 
-順序数 `σ`{.Agda} を固定する。段階 `Lset σ`{.Agda} の部分集合で論理式によって定義されるものは構成可能集合であり、有界な論理式が本来あるべき部分集合をちょうど定義することを示す。段階は集合なので定義可能部分集合の演算子が適用でき、`Lset σ`{.Agda} の定義可能部分集合は次の段階に属する。それらを定義する論理式は定数を段階の提示から取るが、分出したい論理式は定数を構成可能宇宙から取る。両者の橋渡しをするのは定数の改名であり、定数が `σ`{.Agda} の下にあるという証明書がそれを可能にする。その後で有界な論理式の絶対性を使う。モジュール `AtStage`{.Agda} は固定した順序数についてこの構成を行う。
+順序数 `σ`{.Agda} を固定する。段階 `Lset σ`{.Agda} の部分集合で論理式によって定義されるものは構成可能集合であり、有界な論理式が本来あるべき部分集合をちょうど定義することを示す。段階は集合なので定義可能部分集合の演算子が適用でき、`Lset σ`{.Agda} の定義可能部分集合は次の段階に属する。それらを定義する論理式は定数を段階の提示から取るが、分出したい論理式は定数を構成可能宇宙から取る。両者の橋渡しをするのは定数の改名であり、定数が `σ`{.Agda} の下にあるという証明書がそれを可能にする。その後で有界な論理式の絶対性を使う。
+
+**定義** (`ConstBelow`{.Agda}) 構成可能宇宙の定数 `c`{.Agda} が段階の添字 `σ`{.Agda} の下にあるとは、その基礎集合が段階 `Lset σ`{.Agda} に属することである。証明書 `BoundedFo (ConstBelow σ) φ`{.Agda} は、`φ`{.Agda} のすべての定数の出現についてこれを主張し、自由変数や量化された証人については何も述べない。
+<!--/-->
+
+```agda
+ConstBelow : V♯ → S → Type (ℓ-suc ℓ)
+ConstBelow σ c = c .fst ∈ᵗ Lset σ
+```
+
+<!--en-->
+The module `AtStage`{.Agda} carries out the construction for a fixed ordinal.
+<!--zh-->
+模块 `AtStage`{.Agda} 对固定的序数完成这一构造。
+<!--ja-->
+モジュール `AtStage`{.Agda} は固定した順序数についてこの構成を行う。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -358,19 +377,6 @@ Given transitivity, the refinement `RefC`{.Agda} of `DefC`{.Agda} shows that mem
 ```
 
 <!--en-->
-A constant `c`{.Agda} of the constructible universe is below `σ`{.Agda} when its underlying set belongs to the stage. The certificate `BoundedFo Below φ`{.Agda} asserts this for every constant occurrence of `φ`{.Agda}, and nothing about its free variables or its quantified witnesses.
-<!--zh-->
-可构造宇宙的常元 `c`{.Agda} 在 `σ`{.Agda} 之下，是指它的[底层]{.gloss}集合属于该[层]{.term-ref #stage}。证书 `BoundedFo Below φ`{.Agda} 对 `φ`{.Agda} 的每次常元出现断言这一点，而不涉及它的自由变元或被量化的见证。
-<!--ja-->
-構成可能宇宙の定数 `c`{.Agda} が `σ`{.Agda} の下にあるとは、その基礎集合が段階に属することである。証明書 `BoundedFo Below φ`{.Agda} は、`φ`{.Agda} のすべての定数の出現についてこれを主張し、自由変数や量化された証人については何も述べない。
-<!--/-->
-
-```agda
-  Below : S → Type (ℓ-suc ℓ)
-  Below c = c .fst ∈ᵗ Lset σ
-```
-
-<!--en-->
 A formula to be separated names its constants by elements of the constructible universe, but `DefC`{.Agda} expects indices of the presentation of the stage. The module `RL`{.Agda} relabels the constants that lie below `σ`{.Agda}. The partial map sends such a constant, with its proof of membership, to the index that `∈-asFiber`{.Agda} extracts, and the path that `∈-asFiber`{.Agda} also returns says that this index presents the same set. These are the two maps into `V♯`{.Agda}, the first projection and the presentation map, and the path is the commuting triangle that relabelling requires.
 <!--zh-->
 待分离的公式用可构造宇宙的元素命名它的常元，而 `DefC`{.Agda} 期望的是[层]{.term-ref #stage}的呈现的下标。模块 `RL`{.Agda} 对落在 `σ`{.Agda} 之下的常元改名。部分映射把这样的常元连同其属于该[层]{.term-ref #stage}的证明，送到 `∈-asFiber`{.Agda} 取出的下标；`∈-asFiber`{.Agda} 同时返回的路径说明这个下标呈现的是同一个集合。两个映射是指向 `V♯`{.Agda} 的第一投影与呈现映射，而这条路径就是改名所要求的交换三角。
@@ -380,7 +386,7 @@ A formula to be separated names its constants by elements of the constructible u
 
 ```agda
   module RL = Relabel {K = S} {K' = ⟪ Lset σ ⟫} {W = V♯}
-                (λ p → p .fst) ⟪ Lset σ ⟫↪ Below
+                (λ p → p .fst) ⟪ Lset σ ⟫↪ (ConstBelow σ)
                 (λ c p → ∈-asFiber p .fst)
                 (λ c p → ∈-asFiber p .snd)
 ```
@@ -394,7 +400,7 @@ A formula to be separated names its constants by elements of the constructible u
 <!--/-->
 
 ```agda
-  satBridge : (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
+  satBridge : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
             → ((⟪ Lset σ ⟫↪ m ∷ []) ⊨σ (mapFo DefC.ι (RL.liftFo φ h)))
               ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ)
@@ -437,7 +443,7 @@ The third replaces the relabelled formula by the formula whose constants are fir
 <!--/-->
 
 ```agda
-  carveSat : (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
+  carveSat : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
              (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
            → (⟪ Lset σ ⟫↪ m ∈ DefC.defSet (RL.liftFo φ h))
              ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ)
@@ -507,7 +513,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--/-->
 
 ```agda
-    imageOut : (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
+    imageOut : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
                (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
              → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
              → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ ⟩♯
@@ -523,7 +529,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 <!--/-->
 
 ```agda
-    imageIn : (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
+    imageIn : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
             → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ ⟩♯
             → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
@@ -569,7 +575,7 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 <!--/-->
 
 ```agda
-  carveAt : (χ : Formula S 1) (hχ : BoundedFo Below χ) (dχ : Δ₀ χ)
+  carveAt : (χ : Formula S 1) (hχ : BoundedFo (ConstBelow σ) χ) (dχ : Δ₀ χ)
             (cover : (z : S) → ⟨ (z ∷ []) ⊨ χ ⟩♯ → z .fst ∈ᵗ Lset σ)
           → isContr (SetOf (λ z → (z ∷ []) ⊨ χ))
 ```
@@ -749,7 +755,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 
 ```agda
   separateAt : (a : S) (fa∈σ : a .fst ∈ᵗ Lset σ)
-               (φ : Formula S 1) (h : BoundedFo Below φ) (dφ : Δ₀ φ)
+               (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
              → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
 ```
 
@@ -773,21 +779,16 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 <!--en-->
 ## Finding the stage
 
-The lemma `separateAt`{.Agda} needs a stage `σ`{.Agda} that contains the source set and all constants of the formula. We find it by recursion on the formula. The constants of each part have stage indices, a bound of these indices is an ordinal, and certificates move to a larger index because stages increase. First the stage becomes a variable: `Below′ σ c`{.Agda} says that the underlying set of the constant `c`{.Agda} lies in `Lset σ`{.Agda}.
+The lemma `separateAt`{.Agda} needs a stage `σ`{.Agda} that contains the source set and all constants of the formula. We find it by recursion on the formula. The constants of each part have stage indices, a bound of these indices is an ordinal, and certificates move to a larger index because stages increase. The predicate `ConstBelow σ`{.Agda} takes the stage index as an argument, so certificates for different indices can be compared.
 <!--zh-->
 ## 寻找[层]{.term-ref #stage}
 
-引理 `separateAt`{.Agda} 需要一个[层]{.term-ref #stage} `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为[层]{.term-ref #stage}是递增的。首先让[层]{.term-ref #stage}成为变量：`Below′ σ c`{.Agda} 说常元 `c`{.Agda} 的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
+引理 `separateAt`{.Agda} 需要一个[层]{.term-ref #stage} `σ`{.Agda}，它包含源集合以及公式的所有常元。我们对公式递归地找到它。每个部分的常元都有层索引，这些索引的上界是序数，而证书可以移到更大的索引，因为[层]{.term-ref #stage}是递增的。谓词 `ConstBelow σ`{.Agda} 以层索引为参数，所以不同索引上的证书可以相互比较。
 <!--ja-->
 ## 段階を見つける
 
-補題 `separateAt`{.Agda} は、元の集合と論理式のすべての定数を含む段階 `σ`{.Agda} を必要とする。これを論理式についての再帰で見つける。各部分の定数は段階の添字をもち、これらの添字の上界は順序数であり、段階は増大するので証明書はより大きな添字に移せる。まず段階を変数にする。`Below′ σ c`{.Agda} は、定数 `c`{.Agda} の基礎集合が `Lset σ`{.Agda} に属することを述べる。
+補題 `separateAt`{.Agda} は、元の集合と論理式のすべての定数を含む段階 `σ`{.Agda} を必要とする。これを論理式についての再帰で見つける。各部分の定数は段階の添字をもち、これらの添字の上界は順序数であり、段階は増大するので証明書はより大きな添字に移せる。述語 `ConstBelow σ`{.Agda} は段階の添字を引数にとるので、異なる添字での証明書を比べられる。
 <!--/-->
-
-```agda
-Below′ : V♯ → S → Type (ℓ-suc ℓ)
-Below′ σ c = c .fst ∈ᵗ Lset σ
-```
 
 <!--en-->
 **Lemma** (`liftTmTo`{.Agda}) If `σ ∈ᵗ β`{.Agda}, a certificate that the constants of a term lie below `σ`{.Agda} gives one for `β`{.Agda}. Stages increase along membership by `Lset-mono`{.Agda}, so every constant below `σ`{.Agda} is below `β`{.Agda}, and `BoundedTm-mono`{.Agda} transports the certificate along this implication of predicates.
@@ -799,9 +800,9 @@ Below′ σ c = c .fst ∈ᵗ Lset σ
 
 ```agda
 liftTmTo : {σ β : V♯} → σ ∈ᵗ β → ∀ {n} (t : Term S n)
-         → BoundedTm (Below′ σ) t → BoundedTm (Below′ β) t
+         → BoundedTm (ConstBelow σ) t → BoundedTm (ConstBelow β) t
 liftTmTo {σ} {β} σ∈β t h =
-  BoundedTm-mono {P = Below′ σ} {Q = Below′ β}
+  BoundedTm-mono {P = ConstBelow σ} {Q = ConstBelow β}
     (λ (c : S) h' → Lset-mono {α = β} {β = σ} σ∈β {x = c .fst} h') t h
 ```
 
@@ -815,9 +816,9 @@ liftTmTo {σ} {β} σ∈β t h =
 
 ```agda
 liftFoTo : {σ β : V♯} → σ ∈ᵗ β → ∀ {n} (φ : Formula S n)
-         → BoundedFo (Below′ σ) φ → BoundedFo (Below′ β) φ
+         → BoundedFo (ConstBelow σ) φ → BoundedFo (ConstBelow β) φ
 liftFoTo {σ} {β} σ∈β φ h =
-  BoundedFo-mono {P = Below′ σ} {Q = Below′ β}
+  BoundedFo-mono {P = ConstBelow σ} {Q = ConstBelow β}
     (λ (c : S) h' → Lset-mono {α = β} {β = σ} σ∈β {x = c .fst} h') φ h
 ```
 
@@ -830,7 +831,7 @@ liftFoTo {σ} {β} σ∈β φ h =
 <!--/-->
 
 ```agda
-mkBoundedTm : ∀ {n} (t : Term S n) → Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedTm (Below′ σ) t)
+mkBoundedTm : ∀ {n} (t : Term S n) → Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedTm (ConstBelow σ) t)
 mkBoundedTm (con c) = stage (c .fst) (c .snd)
                     , (stage-ord (c .fst) (c .snd) , stage-mem (c .fst) (c .snd))
 mkBoundedTm (var i) = ∅ , (∅-ord , _)
@@ -902,7 +903,7 @@ The common bound is `bound2`{.Agda} of the two indices: an ordinal that has both
 <!--/-->
 
 ```agda
-mkBoundedFo : ∀ {n} (φ : Formula S n) → Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (Below′ σ) φ)
+mkBoundedFo : ∀ {n} (φ : Formula S n) → Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (ConstBelow σ) φ)
 ```
 
 <!--en-->
@@ -1006,7 +1007,7 @@ The constants of `φ`{.Agda} lie below the stage index that `mkBoundedFo`{.Agda}
 <!--/-->
 
 ```agda
-  rφ : Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (Below′ σ) φ)
+  rφ : Σ[ σ ∶ V♯ ] (IsOrd σ × BoundedFo (ConstBelow σ) φ)
   rφ = mkBoundedFo φ
 ```
 
@@ -1060,7 +1061,7 @@ The certificate for the constants of `φ`{.Agda} is lifted from the first stage 
 <!--/-->
 
 ```agda
-  h : BoundedFo (AtStage.Below σ oσ) φ
+  h : BoundedFo (ConstBelow σ) φ
   h = liftFoTo {σ = rφ .fst} {β = σ} (bb .snd .snd .fst) φ (rφ .snd .snd)
 ```
 

@@ -129,17 +129,17 @@ LsetEnv σ oσ (m ∷ ms) = LsetElt σ oσ m ∷ LsetEnv σ oσ ms
 ```
 
 <!--en-->
-An environment lies below `σ`{.Agda} when all its entries belong to `Lset σ`{.Agda}. The definition is by recursion on the vector, with `⊤*`{.Agda} for the empty environment.
+An environment `ρ`{.Agda} lies below `σ`{.Agda}, written `EnvBelow σ ρ`{.Agda}, when all its entries belong to `Lset σ`{.Agda}. The definition is by recursion on the vector, with `⊤*`{.Agda} for the empty environment.
 <!--zh-->
-环境的所有分量都属于 `Lset σ`{.Agda} 时，称它在 `σ`{.Agda} 之下。定义对向量递归，空环境对应 `⊤*`{.Agda}。
+环境 `ρ`{.Agda} 的所有分量都属于 `Lset σ`{.Agda} 时，称它在 `σ`{.Agda} 之下，记作 `EnvBelow σ ρ`{.Agda}。定义对向量递归，空环境对应 `⊤*`{.Agda}。
 <!--ja-->
-環境のすべての成分が `Lset σ`{.Agda} に属するとき、その環境は `σ`{.Agda} の下にあるという。定義はベクトルについての再帰であり、空の環境には `⊤*`{.Agda} を対応させる。
+環境 `ρ`{.Agda} のすべての成分が `Lset σ`{.Agda} に属するとき、その環境は `σ`{.Agda} の下にあるといい、`EnvBelow σ ρ`{.Agda} と書く。定義はベクトルについての再帰であり、空の環境には `⊤*`{.Agda} を対応させる。
 <!--/-->
 
 ```agda
-Below : (σ : V♯) {k : ℕ} → Vec S k → Type (ℓ-suc ℓ)
-Below σ []      = ⊤*
-Below σ (p ∷ ρ) = (p .fst ∈ᵗ Lset σ) × Below σ ρ
+EnvBelow : (σ : V♯) {k : ℕ} → Vec S k → Type (ℓ-suc ℓ)
+EnvBelow σ []      = ⊤*
+EnvBelow σ (p ∷ ρ) = (p .fst ∈ᵗ Lset σ) × EnvBelow σ ρ
 ```
 
 <!--en-->
@@ -151,9 +151,9 @@ Stages increase along membership, so an environment below `σ`{.Agda} is below e
 <!--/-->
 
 ```agda
-Below-mono : {σ τ : V♯} → σ ∈ᵗ τ → {k : ℕ} {ρ : Vec S k} → Below σ ρ → Below τ ρ
-Below-mono σ∈τ {ρ = []}    _        = tt*
-Below-mono σ∈τ {ρ = p ∷ ρ} (h , hs) = Lset-mono σ∈τ h , Below-mono σ∈τ hs
+EnvBelow-mono : {σ τ : V♯} → σ ∈ᵗ τ → {k : ℕ} {ρ : Vec S k} → EnvBelow σ ρ → EnvBelow τ ρ
+EnvBelow-mono σ∈τ {ρ = []}    _        = tt*
+EnvBelow-mono σ∈τ {ρ = p ∷ ρ} (h , hs) = Lset-mono σ∈τ h , EnvBelow-mono σ∈τ hs
 ```
 
 <!--en-->
@@ -165,7 +165,7 @@ Below-mono σ∈τ {ρ = p ∷ ρ} (h , hs) = Lset-mono σ∈τ h , Below-mono �
 <!--/-->
 
 ```agda
-indexEnv : (σ : V♯) (oσ : IsOrd σ) {k : ℕ} (ρ : Vec S k) → Below σ ρ
+indexEnv : (σ : V♯) (oσ : IsOrd σ) {k : ℕ} (ρ : Vec S k) → EnvBelow σ ρ
          → Σ[ ms ∶ Vec (⟪ Lset σ ⟫) k ] (LsetEnv σ oσ ms ≡ ρ)
 ```
 
@@ -294,16 +294,16 @@ witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩
 ```
 
 <!--en-->
-**Definition** (`Answers`{.Agda}) A stage `σ`{.Agda} answers the question for `ψ`{.Agda} and `ρ`{.Agda} when the existence of a witness implies the existence of a witness in `Lset σ`{.Agda}. This is an implication of null propositions, and it does not require deciding whether a witness exists.
+**Definition** (`AnswersWitness`{.Agda}) A stage `σ`{.Agda} answers the question for `ψ`{.Agda} and `ρ`{.Agda} when the existence of a witness implies the existence of a witness in `Lset σ`{.Agda}. This is an implication of null propositions, and it does not require deciding whether a witness exists.
 <!--zh-->
-**定义** (`Answers`{.Agda}) [层]{.term-ref #stage} `σ`{.Agda} 对 `ψ`{.Agda} 与 `ρ`{.Agda} 的问题作出应答，是指见证的存在蕴涵 `Lset σ`{.Agda} 中见证的存在。这是零化命题之间的蕴涵，不要求判定见证是否存在。
+**定义** (`AnswersWitness`{.Agda}) [层]{.term-ref #stage} `σ`{.Agda} 对 `ψ`{.Agda} 与 `ρ`{.Agda} 的问题作出应答，是指见证的存在蕴涵 `Lset σ`{.Agda} 中见证的存在。这是零化命题之间的蕴涵，不要求判定见证是否存在。
 <!--ja-->
-**定義** (`Answers`{.Agda}) 段階 `σ`{.Agda} が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答するとは、証人の存在が `Lset σ`{.Agda} の中の証人の存在を含意することである。これは零化命題の間の含意であり、証人が存在するかどうかを判定する必要はない。
+**定義** (`AnswersWitness`{.Agda}) 段階 `σ`{.Agda} が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答するとは、証人の存在が `Lset σ`{.Agda} の中の証人の存在を含意することである。これは零化命題の間の含意であり、証人が存在するかどうかを判定する必要はない。
 <!--/-->
 
 ```agda
-Answers : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
-Answers ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
+AnswersWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
+AnswersWitness ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
 ```
 
 <!--en-->
@@ -316,7 +316,7 @@ Answers ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
 
 ```agda
 answered : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
-         → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Answers ψ ρ α ⟩♯) ∥♯[ ℓ ]
+         → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ AnswersWitness ψ ρ α ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -344,7 +344,7 @@ The goal is the truncated existence of an answering ordinal, as a proposition of
 
 ```agda
   Goal : hProp (ℓ-suc ℓ)
-  Goal = ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Answers ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ]
+  Goal = ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ AnswersWitness ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
@@ -357,8 +357,8 @@ The goal is the truncated existence of an answering ordinal, as a proposition of
 
 ```agda
 opaque
-  pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → LeastOrd (Answers ψ ρ)
-  pick ψ ρ = leastOrd (Answers ψ ρ) (λ σ → nr (Answers ψ ρ σ .fst) (Answers ψ ρ σ .snd)) (answered ψ ρ)
+  pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → LeastOrd (AnswersWitness ψ ρ)
+  pick ψ ρ = leastOrd (AnswersWitness ψ ρ) (λ σ → nr (AnswersWitness ψ ρ σ .fst) (AnswersWitness ψ ρ σ .snd)) (answered ψ ρ)
 ```
 
 <!--en-->
@@ -411,7 +411,7 @@ pickWitness ψ ρ = pick ψ ρ .snd .snd .fst
 
 ```agda
 ClosedFor : (β : V♯) {k : ℕ} (ψ : Formula S (suc k)) → Type (ℓ-suc ℓ)
-ClosedFor β {k} ψ = (ρ : Vec S k) → Below β ρ → ⟨ SatEx ψ ρ ⟩♯ → ⟨ Wit ψ ρ β ⟩♯
+ClosedFor β {k} ψ = (ρ : Vec S k) → EnvBelow β ρ → ⟨ SatEx ψ ρ ⟩♯ → ⟨ Wit ψ ρ β ⟩♯
 ```
 
 <!--en-->
@@ -455,7 +455,7 @@ In the successor step, `G n`{.Agda} belongs to `G (suc (d + n))`{.Agda} by induc
 <!--zh-->
 在后继步骤中，由归纳假设 `G n`{.Agda} 属于 `G (suc (d + n))`{.Agda}，而由 `G-up`{.Agda}，该序数属于 `G (suc (suc (d + n)))`{.Agda}。后者作为序数是传递的，由此得到结论。
 <!--ja-->
-後者のステップでは、帰納法の仮定により `G n`{.Agda} は `G (suc (d + n))`{.Agda} に属し、`G-up`{.Agda} によりその順序数は `G (suc (suc (d + n)))`{.Agda} に属する。後者の順序数の推移性が主張を与える。
+後者のステップでは、帰納法の仮定により `G n`{.Agda} は `G (suc (d + n))`{.Agda} に属し、`G-up`{.Agda} によりその順序数は `G (suc (suc (d + n)))`{.Agda} に属する。順序数 `G (suc (suc (d + n)))`{.Agda} の推移性が主張を与える。
 <!--/-->
 
 ```agda
@@ -554,7 +554,7 @@ Conversely, a member of `top`{.Agda} belongs to some `G N`{.Agda}. The membershi
 <!--/-->
 
 ```agda
-  localize : {j : ℕ} (ρ : Vec S j) → Below top ρ → ∥ Σ[ N ∶ ℕ ] Below (G N) ρ ∥♯[ ℓ ]
+  localize : {j : ℕ} (ρ : Vec S j) → EnvBelow top ρ → ∥ Σ[ N ∶ ℕ ] EnvBelow (G N) ρ ∥♯[ ℓ ]
   localize []      _        = ∣ zero , tt* ∣♯
 ```
 
@@ -567,7 +567,7 @@ Conversely, a member of `top`{.Agda} belongs to some `G N`{.Agda}. The membershi
 <!--/-->
 
 ```agda
-  localize (p ∷ ρ) (h , hs) = rec♯ ∥ Σ[ N ∶ ℕ ] Below (G N) (p ∷ ρ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  localize (p ∷ ρ) (h , hs) = rec♯ ∥ Σ[ N ∶ ℕ ] EnvBelow (G N) (p ∷ ρ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
     (λ u → map♯ (merge (u .fst) (u .snd)) (localize ρ hs))
     (localize₁ (p .fst) h)
     where
@@ -583,22 +583,22 @@ Merging takes the first entry in `Lset (G N)`{.Agda} and the tail below `G M`{.A
 
 ```agda
     merge : (N : ℕ) → p .fst ∈ᵗ Lset (G N)
-          → Σ[ M ∶ ℕ ] Below (G M) ρ
-          → Σ[ M ∶ ℕ ] Below (G M) (p ∷ ρ)
+          → Σ[ M ∶ ℕ ] EnvBelow (G M) ρ
+          → Σ[ M ∶ ℕ ] EnvBelow (G M) (p ∷ ρ)
 ```
 
 <!--en-->
-We take `suc (M + N)`{.Agda}. By `reach`{.Agda}, `G N`{.Agda} belongs to `G (suc (M + N))`{.Agda}, and so does `G M`{.Agda}, after rewriting the sum by `+-comm`{.Agda}. The monotonicity of stages carries the first entry up, and the monotonicity of `Below`{.Agda} carries the tail up.
+We take `suc (M + N)`{.Agda}. By `reach`{.Agda}, `G N`{.Agda} belongs to `G (suc (M + N))`{.Agda}, and so does `G M`{.Agda}, after rewriting the sum by `+-comm`{.Agda}. The monotonicity of stages carries the first entry up, and the monotonicity of `EnvBelow`{.Agda} carries the tail up.
 <!--zh-->
-我们取 `suc (M + N)`{.Agda}。由 `reach`{.Agda}，`G N`{.Agda} 属于 `G (suc (M + N))`{.Agda}，`G M`{.Agda} 也是如此，只需先用 `+-comm`{.Agda} 改写其中的和。[层]{.term-ref #stage}的单调性把首项上推，`Below`{.Agda} 的单调性把尾部上推。
+我们取 `suc (M + N)`{.Agda}。由 `reach`{.Agda}，`G N`{.Agda} 属于 `G (suc (M + N))`{.Agda}，`G M`{.Agda} 也是如此，只需先用 `+-comm`{.Agda} 改写其中的和。[层]{.term-ref #stage}的单调性把首项上推，`EnvBelow`{.Agda} 的单调性把尾部上推。
 <!--ja-->
-`suc (M + N)`{.Agda} を取る。`reach`{.Agda} により `G N`{.Agda} は `G (suc (M + N))`{.Agda} に属し、`G M`{.Agda} も、和を `+-comm`{.Agda} で書き換えれば同様に属する。段階の単調性が先頭の成分を引き上げ、`Below`{.Agda} の単調性が尾部を引き上げる。
+`suc (M + N)`{.Agda} を取る。`reach`{.Agda} により `G N`{.Agda} は `G (suc (M + N))`{.Agda} に属し、`G M`{.Agda} も、和を `+-comm`{.Agda} で書き換えれば同様に属する。段階の単調性が先頭の成分を引き上げ、`EnvBelow`{.Agda} の単調性が尾部を引き上げる。
 <!--/-->
 
 ```agda
     merge N h' (M , hs') = suc (M + N)
       , ( Lset-mono (reach N M) h'
-        , Below-mono (subst (λ n → G M ∈ᵗ G (suc n)) (+-comm N M) (reach M N)) hs' )
+        , EnvBelow-mono (subst (λ n → G M ∈ᵗ G (suc n)) (+-comm N M) (reach M N)) hs' )
 ```
 
 <!--en-->
@@ -664,7 +664,7 @@ For a fixed `N`{.Agda} with `ρ`{.Agda} below `G N`{.Agda}, we use the answering
 <!--/-->
 
 ```agda
-      atRung : Σ[ N ∶ ℕ ] Below (G N) ρ → ⟨ Wit ψ ρ top ⟩♯
+      atRung : Σ[ N ∶ ℕ ] EnvBelow (G N) ρ → ⟨ Wit ψ ρ top ⟩♯
       atRung (N , belowN) = map♯ found (pickWitness ψ ρₘ satₘ)
         where
 ```
@@ -760,7 +760,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--/-->
 
 ```agda
-    reflect : (ρ : Vec S k) → Below top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
+    reflect : (ρ : Vec S k) → EnvBelow top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
     reflect ρ below = Ω♯⁺≡ (closure ρ below) (reflect-bwd ρ)
 ```
 

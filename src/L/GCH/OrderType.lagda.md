@@ -737,7 +737,7 @@ The antecedent is the table atom for the input at position one and the value at 
 <!--zh-->
 **证明** 给定 `x`{.Agda}、`v`{.Agda} 和表中的有序对 `p`{.Agda}，`appAt-adequate`{.Agda} 把 `p`{.Agda} 转为假设的前件。结论分成完整性和取值条件，前者由 `complete-out`{.Agda} 翻译，后者由 `value-out`{.Agda} 翻译。
 <!--ja-->
-**証明** `x`{.Agda}、`v`{.Agda} と、表の中の対 `p`{.Agda} が与えられたとする。`appAt-adequate`{.Agda} が `p`{.Agda} を仮定の前件に変換する。結論は完全性と値の条件に分かれ、前者は `complete-out`{.Agda} で、後者は `value-out`{.Agda} で翻訳される。
+**証明** `x`{.Agda}、`v`{.Agda} と、表の中の対 `p`{.Agda} が与えられたとする。`appAt-adequate`{.Agda} が `p`{.Agda} を仮定の前件に変換する。結論は完全性と値の条件に分かれ、完全性は `complete-out`{.Agda} で、値の条件は `value-out`{.Agda} で翻訳される。
 <!--/-->
 
 ```agda
@@ -802,7 +802,7 @@ module ColFo (R : S) where
 <!--zh-->
 **构造** (`colFo`{.Agda}) 在表的存在量词之下，公式把 `correctAt zero R`{.Agda}，即位置零的表是正确的，与 `appAt zero (suc (suc zero)) (suc zero)`{.Agda} 合取，后者说输入 (现在在位置二) 与取值 (现在在位置一) 的有序对属于该表。与上面的公式一样，它是 `opaque`{.Agda} 的。
 <!--ja-->
-**構成** (`colFo`{.Agda}) 論理式は、表についての存在量化子の下で、位置 0 の表が正しいことを表す `correctAt zero R`{.Agda} と、`appAt zero (suc (suc zero)) (suc zero)`{.Agda} の連言をとる。後者は、いま位置 2 にある入力と位置 1 にある値の順序対が表に属することを述べる。上の論理式と同様に、これは `opaque`{.Agda} である。
+**構成** (`colFo`{.Agda}) 論理式は、表についての存在量化子の下で、位置 0 の表が正しいことを表す `correctAt zero R`{.Agda} と、`appAt zero (suc (suc zero)) (suc zero)`{.Agda} の連言をとる。二つ目の連言肢 `appAt zero (suc (suc zero)) (suc zero)`{.Agda} は、いま位置 2 にある入力と位置 1 にある値の順序対が表に属することを述べる。上の論理式と同様に、これは `opaque`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1507,16 +1507,16 @@ By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion
 ```
 
 <!--en-->
-**Definition** (`Below`{.Agda}) An index `b`{.Agda} is below `a`{.Agda} when `b ≺ a`{.Agda} or `b ≡ a`{.Agda}. These are the indices that have an entry in `Fa`{.Agda}.
+**Definition** (`AtOrBelow`{.Agda}) An index `b`{.Agda} lies at or below `a`{.Agda} when `b ≺ a`{.Agda} or `b ≡ a`{.Agda}; in the rest of this module, an index below `a`{.Agda} means such an index. These are the indices that have an entry in `Fa`{.Agda}.
 <!--zh-->
-**定义** (`Below`{.Agda}) 当 `b ≺ a`{.Agda} 或 `b ≡ a`{.Agda} 时，指标 `b`{.Agda} 在 `a`{.Agda} 之下。这些就是在 `Fa`{.Agda} 中有条目的指标。
+**定义** (`AtOrBelow`{.Agda}) 当 `b ≺ a`{.Agda} 或 `b ≡ a`{.Agda} 时，指标 `b`{.Agda} 在 `a`{.Agda} 处或 `a`{.Agda} 之下；在这个模块的其余部分，说指标在 `a`{.Agda} 之下就是指这种指标。这些就是在 `Fa`{.Agda} 中有条目的指标。
 <!--ja-->
-**定義** (`Below`{.Agda}) 添字 `b`{.Agda} は、`b ≺ a`{.Agda} または `b ≡ a`{.Agda} のとき、`a`{.Agda} の下にある。これらが `Fa`{.Agda} に項目をもつ添字である。
+**定義** (`AtOrBelow`{.Agda}) 添字 `b`{.Agda} は、`b ≺ a`{.Agda} または `b ≡ a`{.Agda} のとき、`a`{.Agda} の位置かその下にある。このモジュールの以下の部分で、`a`{.Agda} の下にある添字というときは、このような添字を指す。これらが `Fa`{.Agda} に項目をもつ添字である。
 <!--/-->
 
 ```agda
-      Below : Dom → Type ℓ
-      Below b = (b ≺ a) ⊎ (b ≡ a)
+      AtOrBelow : Dom → Type ℓ
+      AtOrBelow b = (b ≺ a) ⊎ (b ≡ a)
 ```
 
 <!--en-->
@@ -1528,11 +1528,11 @@ By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion
 <!--/-->
 
 ```agda
-      Fa-in : (b : Dom) → Below b → Holds Fa (up b) (colʟ b)
+      Fa-in : (b : Dom) → AtOrBelow b → Holds Fa (up b) (colʟ b)
       Fa-in b k = subst (_∈ᵗ Fa .fst) (prʟ-fst (up b) (colʟ b))
         (T.table-in (up b) (prʟ (up b) (colʟ b)) (up-mem b) (ψ-in _ (up b) (bodyOf k)))
         where
-        bodyOf : Below b → Body (prʟ (up b) (colʟ b)) (up b)
+        bodyOf : AtOrBelow b → Body (prʟ (up b) (colʟ b)) (up b)
 ```
 
 <!--en-->
@@ -1571,8 +1571,8 @@ If `b ≡ a`{.Agda}, then `up b`{.Agda} is not a predecessor of `up a`{.Agda}: a
 
 ```agda
       Fa-out : (y : S) → ⟨ y ∈ˢ Fa ⟩♯
-             → ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
-      Fa-out y hy = rec♯ ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
+             → ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
+      Fa-out y hy = rec♯ ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
         (null∥∥♯ _) step (T.table-out y hy)
 ```
 
@@ -1587,7 +1587,7 @@ The helper `step`{.Agda} receives this input `q`{.Agda}, its membership proof `m
 ```agda
         where
         step : Σ[ q ∶ S ] ((q .fst ∈ᵗ D .fst) × ⟨ (y ∷ q ∷ []) ⊨ ψ ⟩♯)
-             → ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
+             → ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1599,7 +1599,7 @@ We open `ψ-out`{.Agda} on `hψ`{.Agda}. The goal is again a sheaf existential, 
 <!--/-->
 
 ```agda
-        step (q , (mq , hψ)) = rec♯ ∥ Σ[ b ∶ Dom ] (Below b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
+        step (q , (mq , hψ)) = rec♯ ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (y .fst ≡ pr (↪ b) (col b))) ∥♯ₚ[ ℓ ]
           (null∥∥♯ _)
 ```
 
@@ -1642,7 +1642,7 @@ In the second case, `y`{.Agda} is `ea`{.Agda}, the pair of `a`{.Agda} itself, an
 
 ```agda
       Fa-pair : (x v : S) → Holds Fa x v
-              → ∥ Σ[ b ∶ Dom ] (Below b × (↪ b ≡ x .fst) × (col b ≡ v .fst)) ∥♯[ ℓ ]
+              → ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (↪ b ≡ x .fst) × (col b ≡ v .fst)) ∥♯[ ℓ ]
       Fa-pair x v h = map♯ step
         (Fa-out (prʟ x v) (subst (_∈ᵗ Fa .fst) (sym (prʟ-fst x v)) h))
 ```
@@ -1657,8 +1657,8 @@ The remaining step splits the equation of the underlying sets of the pair into i
 
 ```agda
         where
-        step : Σ[ b ∶ Dom ] (Below b × ((prʟ x v) .fst ≡ pr (↪ b) (col b)))
-             → Σ[ b ∶ Dom ] (Below b × (↪ b ≡ x .fst) × (col b ≡ v .fst))
+        step : Σ[ b ∶ Dom ] (AtOrBelow b × ((prʟ x v) .fst ≡ pr (↪ b) (col b)))
+             → Σ[ b ∶ Dom ] (AtOrBelow b × (↪ b ≡ x .fst) × (col b ≡ v .fst))
 ```
 
 <!--en-->
@@ -1677,17 +1677,17 @@ The injectivity `pr-inj`{.Agda} of the ordered pair, applied after `prʟ-fst`{.A
 ```
 
 <!--en-->
-**Lemma** (`below-trans`{.Agda}) If `c ≺ b`{.Agda} and `b`{.Agda} is below `a`{.Agda}, then `c ≺ a`{.Agda}: by transitivity in the first case, and by transport along the equality in the second.
+**Lemma** (`atOrBelow-trans`{.Agda}) If `c ≺ b`{.Agda} and `b`{.Agda} is below `a`{.Agda}, then `c ≺ a`{.Agda}: by transitivity in the first case, and by transport along the equality in the second.
 <!--zh-->
-**引理** (`below-trans`{.Agda}) 若 `c ≺ b`{.Agda} 且 `b`{.Agda} 在 `a`{.Agda} 之下，则 `c ≺ a`{.Agda}：第一种情形用传递性，第二种情形沿相等传输。
+**引理** (`atOrBelow-trans`{.Agda}) 若 `c ≺ b`{.Agda} 且 `b`{.Agda} 在 `a`{.Agda} 之下，则 `c ≺ a`{.Agda}：第一种情形用传递性，第二种情形沿相等传输。
 <!--ja-->
-**補題** (`below-trans`{.Agda}) `c ≺ b`{.Agda} で `b`{.Agda} が `a`{.Agda} の下にあるなら、`c ≺ a`{.Agda} である。最初の場合は推移性により、二番目の場合は等式に沿った輸送による。
+**補題** (`atOrBelow-trans`{.Agda}) `c ≺ b`{.Agda} で `b`{.Agda} が `a`{.Agda} の下にあるなら、`c ≺ a`{.Agda} である。最初の場合は推移性により、二番目の場合は等式に沿った輸送による。
 <!--/-->
 
 ```agda
-      below-trans : {c b : Dom} → c ≺ b → Below b → c ≺ a
-      below-trans cb (inl k) = ≺-trans cb k
-      below-trans {c} cb (inr e) = subst (c ≺_) e cb
+      atOrBelow-trans : {c b : Dom} → c ≺ b → AtOrBelow b → c ≺ a
+      atOrBelow-trans cb (inl k) = ≺-trans cb k
+      atOrBelow-trans {c} cb (inr e) = subst (c ≺_) e cb
 ```
 
 <!--en-->
@@ -1703,7 +1703,7 @@ The injectivity `pr-inj`{.Agda} of the ordered pair, applied after `prʟ-fst`{.A
       Fa-correct x v hxv = cmp , (λ w → fwd w , bwd w)
         where
         Read : Type (ℓ-suc ℓ)
-        Read = Σ[ b ∶ Dom ] (Below b × (↪ b ≡ x .fst) × (col b ≡ v .fst))
+        Read = Σ[ b ∶ Dom ] (AtOrBelow b × (↪ b ≡ x .fst) × (col b ≡ v .fst))
 ```
 
 <!--en-->
@@ -1765,17 +1765,17 @@ The membership `my`{.Agda} and the index `c`{.Agda} are named here.
 ```
 
 <!--en-->
-**Completeness** For a predecessor `y`{.Agda} of `x`{.Agda}, the table records the pair of `y`{.Agda} with `colʟ c`{.Agda}. This is `Fa-in`{.Agda} at `c`{.Agda}, which is below `b`{.Agda}, hence below `a`{.Agda} by `below-trans`{.Agda}, transported along the equation `ec`{.Agda} between `↪ c`{.Agda} and `y`{.Agda}.
+**Completeness** For a predecessor `y`{.Agda} of `x`{.Agda}, the table records the pair of `y`{.Agda} with `colʟ c`{.Agda}. This is `Fa-in`{.Agda} at `c`{.Agda}, which is below `b`{.Agda}, hence below `a`{.Agda} by `atOrBelow-trans`{.Agda}, transported along the equation `ec`{.Agda} between `↪ c`{.Agda} and `y`{.Agda}.
 <!--zh-->
-**完整性** 对 `x`{.Agda} 的前驱 `y`{.Agda}，表记录 `y`{.Agda} 与 `colʟ c`{.Agda} 的有序对。这是 `c`{.Agda} 处的 `Fa-in`{.Agda}，而 `c`{.Agda} 在 `b`{.Agda} 之下，因此由 `below-trans`{.Agda} 在 `a`{.Agda} 之下，再沿 `↪ c`{.Agda} 与 `y`{.Agda} 之间的等式 `ec`{.Agda} 传输。
+**完整性** 对 `x`{.Agda} 的前驱 `y`{.Agda}，表记录 `y`{.Agda} 与 `colʟ c`{.Agda} 的有序对。这是 `c`{.Agda} 处的 `Fa-in`{.Agda}，而 `c`{.Agda} 在 `b`{.Agda} 之下，因此由 `atOrBelow-trans`{.Agda} 在 `a`{.Agda} 之下，再沿 `↪ c`{.Agda} 与 `y`{.Agda} 之间的等式 `ec`{.Agda} 传输。
 <!--ja-->
-**完全性** `x`{.Agda} の前者 `y`{.Agda} について、表は `y`{.Agda} と `colʟ c`{.Agda} の対を記録する。これは `c`{.Agda} での `Fa-in`{.Agda} であり、`c`{.Agda} は `b`{.Agda} の下にあり、したがって `below-trans`{.Agda} により `a`{.Agda} の下にある。さらに `↪ c`{.Agda} と `y`{.Agda} の間の等式 `ec`{.Agda} に沿って輸送する。
+**完全性** `x`{.Agda} の前者 `y`{.Agda} について、表は `y`{.Agda} と `colʟ c`{.Agda} の対を記録する。これは `c`{.Agda} での `Fa-in`{.Agda} であり、`c`{.Agda} は `b`{.Agda} の下にあり、したがって `atOrBelow-trans`{.Agda} により `a`{.Agda} の下にある。さらに `↪ c`{.Agda} と `y`{.Agda} の間の等式 `ec`{.Agda} に沿って輸送する。
 <!--/-->
 
 ```agda
           cmpB : Complete Fa R x
           cmpB y hy = ∣ colʟ c , subst (λ t → pr t (col c) ∈ᵗ Fa .fst) ec
-                                 (Fa-in c (inl (below-trans cb k))) ∣♯
+                                 (Fa-in c (inl (atOrBelow-trans cb k))) ∣♯
 ```
 
 <!--en-->
@@ -1808,18 +1808,18 @@ The index `c`{.Agda}, the relation `cb`{.Agda} and the equation `ec`{.Agda} are 
 ```
 
 <!--en-->
-The source is `up r`{.Agda}. It is a predecessor of `x`{.Agda} by `≺-out`{.Agda}, because `x`{.Agda} is named by `b`{.Agda}, and `Fa`{.Agda} records `w`{.Agda} there by `Fa-in`{.Agda}, with `r`{.Agda} below `a`{.Agda} by `below-trans`{.Agda}.
+The source is `up r`{.Agda}. It is a predecessor of `x`{.Agda} by `≺-out`{.Agda}, because `x`{.Agda} is named by `b`{.Agda}, and `Fa`{.Agda} records `w`{.Agda} there by `Fa-in`{.Agda}, with `r`{.Agda} below `a`{.Agda} by `atOrBelow-trans`{.Agda}.
 <!--zh-->
-源是 `up r`{.Agda}。因为 `x`{.Agda} 由 `b`{.Agda} 命名，由 `≺-out`{.Agda} 它是 `x`{.Agda} 的前驱；又由 `Fa-in`{.Agda}，`Fa`{.Agda} 在那里记录 `w`{.Agda}，其中 `r`{.Agda} 由 `below-trans`{.Agda} 在 `a`{.Agda} 之下。
+源是 `up r`{.Agda}。因为 `x`{.Agda} 由 `b`{.Agda} 命名，由 `≺-out`{.Agda} 它是 `x`{.Agda} 的前驱；又由 `Fa-in`{.Agda}，`Fa`{.Agda} 在那里记录 `w`{.Agda}，其中 `r`{.Agda} 由 `atOrBelow-trans`{.Agda} 在 `a`{.Agda} 之下。
 <!--ja-->
-源は `up r`{.Agda} である。`x`{.Agda} が `b`{.Agda} に名指されているので、`≺-out`{.Agda} によりそれは `x`{.Agda} の前者であり、`Fa-in`{.Agda} により `Fa`{.Agda} はそこで `w`{.Agda} を記録する。ここで `r`{.Agda} は `below-trans`{.Agda} により `a`{.Agda} の下にある。
+源は `up r`{.Agda} である。`x`{.Agda} が `b`{.Agda} に名指されているので、`≺-out`{.Agda} によりそれは `x`{.Agda} の前者であり、`Fa-in`{.Agda} により `Fa`{.Agda} はそこで `w`{.Agda} を記録する。ここで `r`{.Agda} は `atOrBelow-trans`{.Agda} により `a`{.Agda} の下にある。
 <!--/-->
 
 ```agda
             read : Σ[ r ∶ Dom ] ((r ≺ b) × (col r ≡ w .fst)) → Σ[ y ∶ S ] (Holds R y x × Holds Fa y w)
             read (r , (rb , er)) = up r
               , ( subst (λ t → pr (↪ r) t ∈ᵗ R .fst) ex (≺-out r b rb)
-                , subst (λ t → pr (↪ r) t ∈ᵗ Fa .fst) er (Fa-in r (inl (below-trans rb k))) )
+                , subst (λ t → pr (↪ r) t ∈ᵗ Fa .fst) er (Fa-in r (inl (atOrBelow-trans rb k))) )
 ```
 
 <!--en-->
@@ -1847,7 +1847,7 @@ The reading gives an index `c`{.Agda} with `↪ c`{.Agda} equal to `y`{.Agda} an
 ```agda
             where
             read : (y : S) → Holds R y x
-                 → Σ[ c ∶ Dom ] (Below c × (↪ c ≡ y .fst) × (col c ≡ w .fst))
+                 → Σ[ c ∶ Dom ] (AtOrBelow c × (↪ c ≡ y .fst) × (col c ≡ w .fst))
                  → w .fst ∈ᵗ v .fst
 ```
 
