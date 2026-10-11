@@ -193,19 +193,19 @@ The auxiliary fact `oz`{.Agda} says that `z`{.Agda} is an ordinal, because membe
 <!--en-->
 ## Tagged unions
 
-Suppose `E₁`{.Agda} and `E₂`{.Agda} code injections of constructible sets `D₁`{.Agda} and `D₂`{.Agda} into `κ`{.Agda}. A function on `D₁ ∪ D₂`{.Agda} can use `E₁`{.Agda} on one part and `E₂`{.Agda} on the other, but the two parts may overlap, so their values could collide. Tagging the value with 0 on the first part and with 1 on the second separates them, and the result is an injection of the union into the ordered pairs of `κ`{.Agda}. We build it in three steps: the union itself, the tagged function with the formula that defines its graph, and the resulting injection `tag-union`{.Agda}.
+Suppose `E₁`{.Agda} and `E₂`{.Agda} code injections of constructible sets `D₁`{.Agda} and `D₂`{.Agda} into `κ`{.Agda}. A function on the union of `D₁`{.Agda} and `D₂`{.Agda} can use `E₁`{.Agda} on one part and `E₂`{.Agda} on the other, but the two parts may overlap, so their values could collide. Tagging the value with 0 on the first part and with 1 on the second separates them, and the result is an injection of the union into the ordered pairs of `κ`{.Agda}. We build it in three steps: the union itself, the tagged function with the formula that defines its graph, and the resulting injection `tag-union`{.Agda}.
 
 The module `Union2`{.Agda} fixes `D₁`{.Agda} and `D₂`{.Agda} and collects what the construction needs about their union.
 <!--zh-->
 ## 带标签的并
 
-设 `E₁`{.Agda} 与 `E₂`{.Agda} 分别编码可构造集合 `D₁`{.Agda} 与 `D₂`{.Agda} 到 `κ`{.Agda} 的单射。`D₁ ∪ D₂`{.Agda} 上的函数可以在一部分上用 `E₁`{.Agda}，在另一部分上用 `E₂`{.Agda}，但两部分可能相交，它们的取值也就可能相撞。在第一部分的取值上标 0，在第二部分的取值上标 1，就把两者分开，结果是并到 `κ`{.Agda} 的有序对的一个单射。我们分三步构造它：并本身，带标签的函数连同定义其图的公式，以及由此得到的单射 `tag-union`{.Agda}。
+设 `E₁`{.Agda} 与 `E₂`{.Agda} 分别编码可构造集合 `D₁`{.Agda} 与 `D₂`{.Agda} 到 `κ`{.Agda} 的单射。`D₁`{.Agda} 与 `D₂`{.Agda} 之并上的函数可以在一部分上用 `E₁`{.Agda}，在另一部分上用 `E₂`{.Agda}，但两部分可能相交，它们的取值也就可能相撞。在第一部分的取值上标 0，在第二部分的取值上标 1，就把两者分开，结果是并到 `κ`{.Agda} 的有序对的一个单射。我们分三步构造它：并本身，带标签的函数连同定义其图的公式，以及由此得到的单射 `tag-union`{.Agda}。
 
 模块 `Union2`{.Agda} 固定 `D₁`{.Agda} 与 `D₂`{.Agda}，收集构造所需的关于它们的并的事实。
 <!--ja-->
 ## タグ付きの和集合
 
-構成可能集合 `D₁`{.Agda} と `D₂`{.Agda} から `κ`{.Agda} への単射を、`E₁`{.Agda} と `E₂`{.Agda} がそれぞれ符号化するとする。`D₁ ∪ D₂`{.Agda} の上の関数は、一方の部分で `E₁`{.Agda} を、他方の部分で `E₂`{.Agda} を使えるが、二つの部分は重なるかもしれず、そのとき値が衝突しうる。第一の部分では値にタグ 0 を、第二の部分ではタグ 1 を付けると両者が分かれ、結果は和集合から `κ`{.Agda} の順序対への単射になる。構成は三つの段階で行う。和集合そのもの、タグ付きの関数とそのグラフを定める論理式、そして得られる単射 `tag-union`{.Agda} である。
+構成可能集合 `D₁`{.Agda} と `D₂`{.Agda} から `κ`{.Agda} への単射を、`E₁`{.Agda} と `E₂`{.Agda} がそれぞれ符号化するとする。`D₁`{.Agda} と `D₂`{.Agda} の和集合の上の関数は、一方の部分で `E₁`{.Agda} を、他方の部分で `E₂`{.Agda} を使えるが、二つの部分は重なるかもしれず、そのとき値が衝突しうる。第一の部分では値にタグ 0 を、第二の部分ではタグ 1 を付けると両者が分かれ、結果は和集合から `κ`{.Agda} の順序対への単射になる。構成は三つの段階で行う。和集合そのもの、タグ付きの関数とそのグラフを定める論理式、そして得られる単射 `tag-union`{.Agda} である。
 
 モジュール `Union2`{.Agda} は `D₁`{.Agda} と `D₂`{.Agda} を固定し、構成が必要とする和集合についての事実を集める。
 <!--/-->
@@ -2357,11 +2357,11 @@ The statement of `at₁`{.Agda} has the second quantifier under a truncation, an
 ```
 
 <!--en-->
-The second hypothesis, `fill`{.Agda}, goes back. The truncated triple in `GW p z`{.Agda} is opened with `rec♯`{.Agda}, the goal being a satisfaction, which is null, and `se₃-in`{.Agda} supplies the formula.
+The second hypothesis goes back, from the relation to the formula. The truncated triple in `GW p z`{.Agda} is opened with `rec♯`{.Agda}, the goal being a satisfaction, which is null, and `se₃-in`{.Agda} supplies the formula.
 <!--zh-->
-第二个假设 `fill`{.Agda} 走回头路。`GW p z`{.Agda} 中被截断的三元组用 `rec♯`{.Agda} 打开，目标是一个满足关系，它是零化的，再由 `se₃-in`{.Agda} 给出公式。
+第二个假设走回头路，从关系回到公式。`GW p z`{.Agda} 中被截断的三元组用 `rec♯`{.Agda} 打开，目标是一个满足关系，它是零化的，再由 `se₃-in`{.Agda} 给出公式。
 <!--ja-->
-第二の仮定 `fill`{.Agda} は逆向きである。`GW p z`{.Agda} の切り詰められた組を `rec♯`{.Agda} で開く。目標は充足であり零化的で、`se₃-in`{.Agda} が論理式を与える。
+第二の仮定は逆向きであり、関係から論理式へ戻る。`GW p z`{.Agda} の切り詰められた組を `rec♯`{.Agda} で開く。目標は充足であり零化的で、`se₃-in`{.Agda} が論理式を与える。
 <!--/-->
 
 ```agda
@@ -2400,11 +2400,11 @@ The second hypothesis, `fill`{.Agda}, goes back. The truncated triple in `GW p z
 ```
 
 <!--en-->
-**Lemma** (`G-out`{.Agda}) Conversely, if `p`{.Agda} is related to `z`{.Agda} by `G`{.Agda}, then `p`{.Agda} belongs to `PB`{.Agda} and `GW p z`{.Agda} holds. This is `pair-out`{.Agda} of the relation.
+**Lemma** (`G-out`{.Agda}) Conversely, if `p`{.Agda} is related to `z`{.Agda} by `G`{.Agda}, then `p`{.Agda} belongs to `PB`{.Agda} and `GW p z`{.Agda} holds. This is `WitnessGraph.pair-out`{.Agda} of the relation.
 <!--zh-->
-**引理** (`G-out`{.Agda}) 反过来，若 `G`{.Agda} 把 `p`{.Agda} 与 `z`{.Agda} 联系起来，则 `p`{.Agda} 属于 `PB`{.Agda} 且 `GW p z`{.Agda} 成立。这是该关系的 `pair-out`{.Agda}。
+**引理** (`G-out`{.Agda}) 反过来，若 `G`{.Agda} 把 `p`{.Agda} 与 `z`{.Agda} 联系起来，则 `p`{.Agda} 属于 `PB`{.Agda} 且 `GW p z`{.Agda} 成立。这是该关系的 `WitnessGraph.pair-out`{.Agda}。
 <!--ja-->
-**補題** (`G-out`{.Agda}) 逆に、`p`{.Agda} が `G`{.Agda} で `z`{.Agda} に結ばれるなら、`p`{.Agda} は `PB`{.Agda} に属し、`GW p z`{.Agda} が成り立つ。これは関係の `pair-out`{.Agda} である。
+**補題** (`G-out`{.Agda}) 逆に、`p`{.Agda} が `G`{.Agda} で `z`{.Agda} に結ばれるなら、`p`{.Agda} は `PB`{.Agda} に属し、`GW p z`{.Agda} が成り立つ。これは関係の `WitnessGraph.pair-out`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -3176,11 +3176,11 @@ For `tab-fill`{.Agda}, the membership is transported back along `Lγ-fst`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`Gt-out`{.Agda}) Conversely, a pair in `Gt`{.Agda} gives `TabWit F n`{.Agda}. This is `pair-out`{.Agda} of the relation.
+**Lemma** (`Gt-out`{.Agda}) Conversely, a pair in `Gt`{.Agda} gives `TabWit F n`{.Agda}. This is `TableGraph.pair-out`{.Agda} of the relation.
 <!--zh-->
-**引理** (`Gt-out`{.Agda}) 反过来，`Gt`{.Agda} 中的有序对给出 `TabWit F n`{.Agda}。这是该关系的 `pair-out`{.Agda}。
+**引理** (`Gt-out`{.Agda}) 反过来，`Gt`{.Agda} 中的有序对给出 `TabWit F n`{.Agda}。这是该关系的 `TableGraph.pair-out`{.Agda}。
 <!--ja-->
-**補題** (`Gt-out`{.Agda}) 逆に、`Gt`{.Agda} の対は `TabWit F n`{.Agda} を与える。これは関係の `pair-out`{.Agda} である。
+**補題** (`Gt-out`{.Agda}) 逆に、`Gt`{.Agda} の対は `TabWit F n`{.Agda} を与える。これは関係の `TableGraph.pair-out`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -3646,11 +3646,11 @@ The function `at₁`{.Agda} opens the truncation over `v`{.Agda} with `bind♯`{
 ```
 
 <!--en-->
-**Lemma** (`Gf-out`{.Agda}) Conversely, a pair in `Gf`{.Agda} gives `FinWit p z`{.Agda}. This is `pair-out`{.Agda} of the relation.
+**Lemma** (`Gf-out`{.Agda}) Conversely, a pair in `Gf`{.Agda} gives `FinWit p z`{.Agda}. This is `FinalGraph.pair-out`{.Agda} of the relation.
 <!--zh-->
-**引理** (`Gf-out`{.Agda}) 反过来，`Gf`{.Agda} 中的有序对给出 `FinWit p z`{.Agda}。这是该关系的 `pair-out`{.Agda}。
+**引理** (`Gf-out`{.Agda}) 反过来，`Gf`{.Agda} 中的有序对给出 `FinWit p z`{.Agda}。这是该关系的 `FinalGraph.pair-out`{.Agda}。
 <!--ja-->
-**補題** (`Gf-out`{.Agda}) 逆に、`Gf`{.Agda} の対は `FinWit p z`{.Agda} を与える。これは関係の `pair-out`{.Agda} である。
+**補題** (`Gf-out`{.Agda}) 逆に、`Gf`{.Agda} の対は `FinWit p z`{.Agda} を与える。これは関係の `FinalGraph.pair-out`{.Agda} である。
 <!--/-->
 
 ```agda

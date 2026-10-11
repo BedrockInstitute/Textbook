@@ -749,11 +749,11 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`R-out`{.Agda}) An entry of `R`{.Agda} reads as `Read a b`{.Agda}. This is the reading `pair-out`{.Agda} of the relation module.
+**Lemma** (`R-out`{.Agda}) An entry of `R`{.Agda} reads as `Read a b`{.Agda}. This is the reading `Pullback.pair-out`{.Agda} of the relation module.
 <!--zh-->
-**引理** (`R-out`{.Agda}) `R`{.Agda} 的一个条目读作 `Read a b`{.Agda}。这是关系模块的读法 `pair-out`{.Agda}。
+**引理** (`R-out`{.Agda}) `R`{.Agda} 的一个条目读作 `Read a b`{.Agda}。这是关系模块的读法 `Pullback.pair-out`{.Agda}。
 <!--ja-->
-**補題** (`R-out`{.Agda}) `R`{.Agda} の項目は `Read a b`{.Agda} と読める。これは関係のモジュールの読み `pair-out`{.Agda} である。
+**補題** (`R-out`{.Agda}) `R`{.Agda} の項目は `Read a b`{.Agda} と読める。これは関係のモジュールの読み `Pullback.pair-out`{.Agda} である。
 <!--/-->
 
 ```agda

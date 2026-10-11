@@ -544,11 +544,11 @@ To find a stage index above `δ`{.Agda}, we need a stage that contains `δ`{.Agd
 ```
 
 <!--en-->
-The theorem `stage-mem`{.Agda} puts `δ`{.Agda} in `Lset α₀`{.Agda}. The function `superadequate-above`{.Agda} then produces a superadequate stage index above `α₀`{.Agda}. It is a tuple `sa`{.Agda} of an index `lam`{.Agda} with `α₀ ∈ lam`{.Agda}, a proof that `lam`{.Agda} satisfies `Adequate`{.Agda}, which includes closure under successor, and a proof that it satisfies `Superadequate`{.Agda}.
+The theorem `stage-mem`{.Agda} puts `δ`{.Agda} in `Lset α₀`{.Agda}. The function `superadequate-above`{.Agda} then produces a superadequate stage index above `α₀`{.Agda}. It is a tuple `sa`{.Agda} of an index `lam`{.Agda} with `α₀ ∈ lam`{.Agda}, a proof that `lam`{.Agda} satisfies [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda}, which includes closure under successor, and a proof that it satisfies `Superadequate`{.Agda}.
 <!--zh-->
-定理 `stage-mem`{.Agda} 把 `δ`{.Agda} 放进 `Lset α₀`{.Agda}。函数 `superadequate-above`{.Agda} 随后产生 `α₀`{.Agda} 之上的超充分层索引。它是一个元组 `sa`{.Agda}，含索引 `lam`{.Agda} 及 `α₀ ∈ lam`{.Agda}、`lam`{.Agda} 满足 `Adequate`{.Agda} 的证明 (其中包括对后继封闭)，以及它满足 `Superadequate`{.Agda} 的证明。
+定理 `stage-mem`{.Agda} 把 `δ`{.Agda} 放进 `Lset α₀`{.Agda}。函数 `superadequate-above`{.Agda} 随后产生 `α₀`{.Agda} 之上的超充分层索引。它是一个元组 `sa`{.Agda}，含索引 `lam`{.Agda} 及 `α₀ ∈ lam`{.Agda}、`lam`{.Agda} 满足 [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda} 的证明 (其中包括对后继封闭)，以及它满足 `Superadequate`{.Agda} 的证明。
 <!--ja-->
-定理 `stage-mem`{.Agda} は `δ`{.Agda} を `Lset α₀`{.Agda} に入れる。関数 `superadequate-above`{.Agda} は、`α₀`{.Agda} より上の強化された十分な段階の添字を作る。これは組 `sa`{.Agda} であり、添字 `lam`{.Agda} と `α₀ ∈ lam`{.Agda}、`lam`{.Agda} が `Adequate`{.Agda} を満たすという証明 (後者についての閉性を含む)、そして `Superadequate`{.Agda} を満たすという証明からなる。
+定理 `stage-mem`{.Agda} は `δ`{.Agda} を `Lset α₀`{.Agda} に入れる。関数 `superadequate-above`{.Agda} は、`α₀`{.Agda} より上の強化された十分な段階の添字を作る。これは組 `sa`{.Agda} であり、添字 `lam`{.Agda} と `α₀ ∈ lam`{.Agda}、`lam`{.Agda} が [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda} を満たすという証明 (後者についての閉性を含む)、そして `Superadequate`{.Agda} を満たすという証明からなる。
 <!--/-->
 
 ```agda

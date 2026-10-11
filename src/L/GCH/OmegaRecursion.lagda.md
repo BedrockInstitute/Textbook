@@ -615,11 +615,11 @@ A correct table records at the numeral `nn k`{.Agda} no value other than the ite
 ```
 
 <!--en-->
-**Proof** At `suc k`{.Agda}, the clause `Down`{.Agda} applies to the entry `(nn (suc k), v)`{.Agda} and to the membership `self∈sucV (# k)`{.Agda} of `nn k`{.Agda} in its successor. It says that some value is recorded at `nn k`{.Agda}, in the sense of the sheaf existential, and `recPath`{.Agda} eliminates this into the goal.
+**Proof** At `suc k`{.Agda}, the clause `Down`{.Agda} applies to the entry `(nn (suc k) , v)`{.Agda} and to the membership `self∈sucV (# k)`{.Agda} of `nn k`{.Agda} in its successor. It says that some value is recorded at `nn k`{.Agda}, in the sense of the sheaf existential, and `recPath`{.Agda} eliminates this into the goal.
 <!--zh-->
-**证明** 在 `suc k`{.Agda} 处，子句 `Down`{.Agda} 应用于条目 `(nn (suc k), v)`{.Agda}，以及 `nn k`{.Agda} 属于其后继的成员关系 `self∈sucV (# k)`{.Agda}。它说明在层化存在量化的意义下，`nn k`{.Agda} 处记录了某个值，而 `recPath`{.Agda} 把它消去到目标中。
+**证明** 在 `suc k`{.Agda} 处，子句 `Down`{.Agda} 应用于条目 `(nn (suc k) , v)`{.Agda}，以及 `nn k`{.Agda} 属于其后继的成员关系 `self∈sucV (# k)`{.Agda}。它说明在层化存在量化的意义下，`nn k`{.Agda} 处记录了某个值，而 `recPath`{.Agda} 把它消去到目标中。
 <!--ja-->
-**証明** `suc k`{.Agda} では、節 `Down`{.Agda} を項目 `(nn (suc k), v)`{.Agda} と、`nn k`{.Agda} がその後者に属すること `self∈sucV (# k)`{.Agda} に適用する。すると層化存在量化の意味で `nn k`{.Agda} にある値が記録されていることが分かり、`recPath`{.Agda} がそれをゴールへ除去する。
+**証明** `suc k`{.Agda} では、節 `Down`{.Agda} を項目 `(nn (suc k) , v)`{.Agda} と、`nn k`{.Agda} がその後者に属すること `self∈sucV (# k)`{.Agda} に適用する。すると層化存在量化の意味で `nn k`{.Agda} にある値が記録されていることが分かり、`recPath`{.Agda} がそれをゴールへ除去する。
 <!--/-->
 
 ```agda
@@ -644,11 +644,11 @@ For the recorded value `u`{.Agda}, the hypothesis `only`{.Agda} says that every 
 ```
 
 <!--en-->
-The clause `Step`{.Agda} for the entries `(nn k, u)`{.Agda} and `(nn (suc k), v)`{.Agda} relates `v`{.Agda} to `u`{.Agda}, and the second index is the successor of the first by `refl`{.Agda}. The induction hypothesis identifies `u`{.Agda} with `it k`{.Agda} as elements of `S`{.Agda}, by `L≡`{.Agda}, and `subst`{.Agda} replaces the input slot.
+The clause `Step`{.Agda} for the entries `(nn k , u)`{.Agda} and `(nn (suc k) , v)`{.Agda} relates `v`{.Agda} to `u`{.Agda}, and the second index is the successor of the first by `refl`{.Agda}. The induction hypothesis identifies `u`{.Agda} with `it k`{.Agda} as elements of `S`{.Agda}, by `L≡`{.Agda}, and `subst`{.Agda} replaces the input slot.
 <!--zh-->
-子句 `Step`{.Agda} 作用于条目 `(nn k, u)`{.Agda} 与 `(nn (suc k), v)`{.Agda}，把 `v`{.Agda} 与 `u`{.Agda} 联系起来，而第二个索引是第一个的后继，由 `refl`{.Agda} 成立。归纳假设经 `L≡`{.Agda} 把 `u`{.Agda} 与 `it k`{.Agda} 等同为 `S`{.Agda} 的元素，再由 `subst`{.Agda} 替换输入位置。
+子句 `Step`{.Agda} 作用于条目 `(nn k , u)`{.Agda} 与 `(nn (suc k) , v)`{.Agda}，把 `v`{.Agda} 与 `u`{.Agda} 联系起来，而第二个索引是第一个的后继，由 `refl`{.Agda} 成立。归纳假设经 `L≡`{.Agda} 把 `u`{.Agda} 与 `it k`{.Agda} 等同为 `S`{.Agda} 的元素，再由 `subst`{.Agda} 替换输入位置。
 <!--ja-->
-節 `Step`{.Agda} を項目 `(nn k, u)`{.Agda} と `(nn (suc k), v)`{.Agda} に適用すると、`v`{.Agda} と `u`{.Agda} が結ばれる。第二の添字は第一の後者であり、これは `refl`{.Agda} で成り立つ。帰納法の仮定が `L≡`{.Agda} によって `u`{.Agda} を `S`{.Agda} の要素として `it k`{.Agda} に等しくし、`subst`{.Agda} が入力の位置を置き換える。
+節 `Step`{.Agda} を項目 `(nn k , u)`{.Agda} と `(nn (suc k) , v)`{.Agda} に適用すると、`v`{.Agda} と `u`{.Agda} が結ばれる。第二の添字は第一の後者であり、これは `refl`{.Agda} で成り立つ。帰納法の仮定が `L≡`{.Agda} によって `u`{.Agda} を `S`{.Agda} の要素として `it k`{.Agda} に等しくし、`subst`{.Agda} が入力の位置を置き換える。
 <!--/-->
 
 ```agda
@@ -759,11 +759,11 @@ Every entry belongs to the stage `Lset entryBound`{.Agda}: it belongs to the sta
 ```
 
 <!--en-->
-**Lemma** (`Fn-in`{.Agda}) If `k ≤ n`{.Agda}, the table `Fn n`{.Agda} records `it k`{.Agda} at `nn k`{.Agda}. The entry is the member with the index `fromℕ' (suc n) k`{.Agda}, which exists because `k < suc n`{.Agda}, and `toFromId'`{.Agda} shows that this index returns `k`{.Agda}. Then `finSet-in`{.Agda} gives the membership, and `prʟ-fst`{.Agda} identifies the internal pair with the ambient pair.
+**Lemma** (`Fn-in`{.Agda}) If `k ≤ n`{.Agda}, the table `Fn n`{.Agda} records `it k`{.Agda} at `nn k`{.Agda}. The entry is the member with the index `fromℕ' (suc n) k`{.Agda}, which exists because `suc k ≤ suc n`{.Agda}, and `toFromId'`{.Agda} shows that this index returns `k`{.Agda}. Then `finSet-in`{.Agda} gives the membership, and `prʟ-fst`{.Agda} identifies the internal pair with the ambient pair.
 <!--zh-->
-**引理** (`Fn-in`{.Agda}) 若 `k ≤ n`{.Agda}，则表 `Fn n`{.Agda} 在 `nn k`{.Agda} 处记录 `it k`{.Agda}。该条目是索引为 `fromℕ' (suc n) k`{.Agda} 的元素，这个索引存在是因为 `k < suc n`{.Agda}，而 `toFromId'`{.Agda} 说明这个索引还原为 `k`{.Agda}。然后 `finSet-in`{.Agda} 给出成员关系，`prʟ-fst`{.Agda} 把内部有序对等同于外围有序对。
+**引理** (`Fn-in`{.Agda}) 若 `k ≤ n`{.Agda}，则表 `Fn n`{.Agda} 在 `nn k`{.Agda} 处记录 `it k`{.Agda}。该条目是索引为 `fromℕ' (suc n) k`{.Agda} 的元素，这个索引存在是因为 `suc k ≤ suc n`{.Agda}，而 `toFromId'`{.Agda} 说明这个索引还原为 `k`{.Agda}。然后 `finSet-in`{.Agda} 给出成员关系，`prʟ-fst`{.Agda} 把内部有序对等同于外围有序对。
 <!--ja-->
-**補題** (`Fn-in`{.Agda}) `k ≤ n`{.Agda} なら、表 `Fn n`{.Agda} は `nn k`{.Agda} に `it k`{.Agda} を記録する。この項目は添字 `fromℕ' (suc n) k`{.Agda} をもつ要素であり、`k < suc n`{.Agda} なのでこの添字は存在し、`toFromId'`{.Agda} がこの添字が `k`{.Agda} に戻ることを示す。そして `finSet-in`{.Agda} が帰属を与え、`prʟ-fst`{.Agda} が内部の順序対を周囲の順序対と同一視する。
+**補題** (`Fn-in`{.Agda}) `k ≤ n`{.Agda} なら、表 `Fn n`{.Agda} は `nn k`{.Agda} に `it k`{.Agda} を記録する。この項目は添字 `fromℕ' (suc n) k`{.Agda} をもつ要素であり、`suc k ≤ suc n`{.Agda} なのでこの添字は存在し、`toFromId'`{.Agda} がこの添字が `k`{.Agda} に戻ることを示す。そして `finSet-in`{.Agda} が帰属を与え、`prʟ-fst`{.Agda} が内部の順序対を周囲の順序対と同一視する。
 <!--/-->
 
 ```agda
@@ -836,11 +836,11 @@ Every entry belongs to the stage `Lset entryBound`{.Agda}: it belongs to the sta
 ```
 
 <!--en-->
-The clause `Step`{.Agda}. Let the table record `v`{.Agda} at `x`{.Agda} and `v'`{.Agda} at `x'`{.Agda}, with `s`{.Agda} the equation saying that `x'`{.Agda} is the successor of `x`{.Agda}. The goal is a truth value of the universe, hence a null proposition, so `recΩ`{.Agda} eliminates the sheaf existentials that `Fn-pair`{.Agda} provides for the two entries. We start with the entry `(x, v)`{.Agda}.
+The clause `Step`{.Agda}. Let the table record `v`{.Agda} at `x`{.Agda} and `v'`{.Agda} at `x'`{.Agda}, with `s`{.Agda} the equation saying that `x'`{.Agda} is the successor of `x`{.Agda}. The goal is a truth value of the universe, hence a null proposition, so `recΩ`{.Agda} eliminates the sheaf existentials that `Fn-pair`{.Agda} provides for the two entries. We start with the entry `(x , v)`{.Agda}.
 <!--zh-->
-子句 `Step`{.Agda}。设表在 `x`{.Agda} 处记录 `v`{.Agda}，在 `x'`{.Agda} 处记录 `v'`{.Agda}，并设 `s`{.Agda} 是说明 `x'`{.Agda} 为 `x`{.Agda} 的后继的等式。目标是宇宙的真值，因而是零化命题，所以 `recΩ`{.Agda} 可以消去 `Fn-pair`{.Agda} 为两个条目提供的层化存在量化。我们先处理条目 `(x, v)`{.Agda}。
+子句 `Step`{.Agda}。设表在 `x`{.Agda} 处记录 `v`{.Agda}，在 `x'`{.Agda} 处记录 `v'`{.Agda}，并设 `s`{.Agda} 是说明 `x'`{.Agda} 为 `x`{.Agda} 的后继的等式。目标是宇宙的真值，因而是零化命题，所以 `recΩ`{.Agda} 可以消去 `Fn-pair`{.Agda} 为两个条目提供的层化存在量化。我们先处理条目 `(x , v)`{.Agda}。
 <!--ja-->
-節 `Step`{.Agda}。表が `x`{.Agda} に `v`{.Agda} を、`x'`{.Agda} に `v'`{.Agda} を記録し、`s`{.Agda} を `x'`{.Agda} が `x`{.Agda} の後者であることを表す等式とする。ゴールは宇宙の真理値であり、したがって零化命題なので、`recΩ`{.Agda} は `Fn-pair`{.Agda} が二つの項目について与える層化存在量化を除去できる。まず項目 `(x, v)`{.Agda} から始める。
+節 `Step`{.Agda}。表が `x`{.Agda} に `v`{.Agda} を、`x'`{.Agda} に `v'`{.Agda} を記録し、`s`{.Agda} を `x'`{.Agda} が `x`{.Agda} の後者であることを表す等式とする。ゴールは宇宙の真理値であり、したがって零化命題なので、`recΩ`{.Agda} は `Fn-pair`{.Agda} が二つの項目について与える層化存在量化を除去できる。まず項目 `(x , v)`{.Agda} から始める。
 <!--/-->
 
 ```agda
@@ -852,11 +852,11 @@ The clause `Step`{.Agda}. Let the table record `v`{.Agda} at `x`{.Agda} and `v'`
 ```
 
 <!--en-->
-The first reading gives a number `k`{.Agda} with `x`{.Agda} equal to `# k`{.Agda} and `v`{.Agda} equal to `it k`{.Agda}. The second, for the entry `(x', v')`{.Agda}, gives a number `k'`{.Agda} with `x'`{.Agda} equal to `# k'`{.Agda} and `v'`{.Agda} equal to `it k'`{.Agda}.
+The first reading gives a number `k`{.Agda} with `x`{.Agda} equal to `# k`{.Agda} and `v`{.Agda} equal to `it k`{.Agda}. The second, for the entry `(x' , v')`{.Agda}, gives a number `k'`{.Agda} with `x'`{.Agda} equal to `# k'`{.Agda} and `v'`{.Agda} equal to `it k'`{.Agda}.
 <!--zh-->
-第一次读取给出编号 `k`{.Agda}，使 `x`{.Agda} 等于 `# k`{.Agda}，`v`{.Agda} 等于 `it k`{.Agda}。第二次针对条目 `(x', v')`{.Agda}，给出编号 `k'`{.Agda}，使 `x'`{.Agda} 等于 `# k'`{.Agda}，`v'`{.Agda} 等于 `it k'`{.Agda}。
+第一次读取给出编号 `k`{.Agda}，使 `x`{.Agda} 等于 `# k`{.Agda}，`v`{.Agda} 等于 `it k`{.Agda}。第二次针对条目 `(x' , v')`{.Agda}，给出编号 `k'`{.Agda}，使 `x'`{.Agda} 等于 `# k'`{.Agda}，`v'`{.Agda} 等于 `it k'`{.Agda}。
 <!--ja-->
-最初の読み取りは、`x`{.Agda} が `# k`{.Agda} に、`v`{.Agda} が `it k`{.Agda} に等しい番号 `k`{.Agda} を与える。二つ目は項目 `(x', v')`{.Agda} についてのもので、`x'`{.Agda} が `# k'`{.Agda} に、`v'`{.Agda} が `it k'`{.Agda} に等しい番号 `k'`{.Agda} を与える。
+最初の読み取りは、`x`{.Agda} が `# k`{.Agda} に、`v`{.Agda} が `it k`{.Agda} に等しい番号 `k`{.Agda} を与える。二つ目は項目 `(x' , v')`{.Agda} についてのもので、`x'`{.Agda} が `# k'`{.Agda} に、`v'`{.Agda} が `it k'`{.Agda} に等しい番号 `k'`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -915,11 +915,11 @@ The clause `Down`{.Agda}. Let the table record `v'`{.Agda} at `x'`{.Agda} and le
 ```
 
 <!--en-->
-A member `x`{.Agda} of `# k'`{.Agda} is a numeral `# j`{.Agda} with `j < k'`{.Agda}, in the sense of the sheaf existential, by `∈#-elim`{.Agda}. Then `j ≤ n`{.Agda}, so the entry for `j`{.Agda} lies in `Fn n`{.Agda} by `Fn-in`{.Agda}, and `it j`{.Agda} is the value recorded at `x`{.Agda}.
+A member `x`{.Agda} of `# k'`{.Agda} is a numeral `# j`{.Agda} with `suc j ≤ k'`{.Agda}, in the sense of the sheaf existential, by `∈#-elim`{.Agda}. Then `j ≤ n`{.Agda}, so the entry for `j`{.Agda} lies in `Fn n`{.Agda} by `Fn-in`{.Agda}, and `it j`{.Agda} is the value recorded at `x`{.Agda}.
 <!--zh-->
-由 `∈#-elim`{.Agda}，`# k'`{.Agda} 的元素 `x`{.Agda} 在层化存在量化的意义下是数码 `# j`{.Agda}，其中 `j < k'`{.Agda}。于是 `j ≤ n`{.Agda}，所以 `j`{.Agda} 对应的条目由 `Fn-in`{.Agda} 属于 `Fn n`{.Agda}，而 `it j`{.Agda} 就是在 `x`{.Agda} 处记录的值。
+由 `∈#-elim`{.Agda}，`# k'`{.Agda} 的元素 `x`{.Agda} 在层化存在量化的意义下是数码 `# j`{.Agda}，其中 `suc j ≤ k'`{.Agda}。于是 `j ≤ n`{.Agda}，所以 `j`{.Agda} 对应的条目由 `Fn-in`{.Agda} 属于 `Fn n`{.Agda}，而 `it j`{.Agda} 就是在 `x`{.Agda} 处记录的值。
 <!--ja-->
-`∈#-elim`{.Agda} により、`# k'`{.Agda} の要素 `x`{.Agda} は、層化存在量化の意味で `j < k'`{.Agda} を満たす数項 `# j`{.Agda} である。すると `j ≤ n`{.Agda} なので、`j`{.Agda} に対する項目は `Fn-in`{.Agda} により `Fn n`{.Agda} に属し、`it j`{.Agda} が `x`{.Agda} に記録された値である。
+`∈#-elim`{.Agda} により、`# k'`{.Agda} の要素 `x`{.Agda} は、層化存在量化の意味で `suc j ≤ k'`{.Agda} を満たす数項 `# j`{.Agda} である。すると `j ≤ n`{.Agda} なので、`j`{.Agda} に対する項目は `Fn-in`{.Agda} により `Fn n`{.Agda} に属し、`it j`{.Agda} が `x`{.Agda} に記録された値である。
 <!--/-->
 
 ```agda
@@ -1064,11 +1064,11 @@ Replacement for the recursion `valR`{.Agda} is available through the module `Of`
 ```
 
 <!--en-->
-**Lemma** (`values-in`{.Agda}) Every iterate belongs to `values`{.Agda}. The numeral `nn n`{.Agda} lies in `ωʟ`{.Agda} by `#∈ω`{.Agda}, and `it-graph n`{.Agda} gives the satisfaction that `table-in`{.Agda} needs.
+**Lemma** (`values-in`{.Agda}) Every iterate belongs to `values`{.Agda}. The numeral `nn n`{.Agda} lies in `ωʟ`{.Agda} by `#∈ω`{.Agda}, and `it-graph n`{.Agda} gives the satisfaction that `VR.table-in`{.Agda} needs.
 <!--zh-->
-**引理** (`values-in`{.Agda}) 每个迭代都属于 `values`{.Agda}。数码 `nn n`{.Agda} 由 `#∈ω`{.Agda} 属于 `ωʟ`{.Agda}，而 `it-graph n`{.Agda} 给出 `table-in`{.Agda} 所需的满足。
+**引理** (`values-in`{.Agda}) 每个迭代都属于 `values`{.Agda}。数码 `nn n`{.Agda} 由 `#∈ω`{.Agda} 属于 `ωʟ`{.Agda}，而 `it-graph n`{.Agda} 给出 `VR.table-in`{.Agda} 所需的满足。
 <!--ja-->
-**補題** (`values-in`{.Agda}) どの反復も `values`{.Agda} に属する。数項 `nn n`{.Agda} は `#∈ω`{.Agda} により `ωʟ`{.Agda} に属し、`it-graph n`{.Agda} が `table-in`{.Agda} の必要とする充足を与える。
+**補題** (`values-in`{.Agda}) どの反復も `values`{.Agda} に属する。数項 `nn n`{.Agda} は `#∈ω`{.Agda} により `ωʟ`{.Agda} に属し、`it-graph n`{.Agda} が `VR.table-in`{.Agda} の必要とする充足を与える。
 <!--/-->
 
 ```agda
@@ -1077,11 +1077,11 @@ Replacement for the recursion `valR`{.Agda} is available through the module `Of`
 ```
 
 <!--en-->
-**Lemma** (`values-out`{.Agda}) Conversely, every member of `values`{.Agda} is, in the sense of the sheaf existential, the underlying set of some iterate. The rule `table-out`{.Agda} gives a numeral `q`{.Agda} in the domain at which the member satisfies the formula, `ω-num`{.Agda} reads `q`{.Agda} as `nn k`{.Agda}, and `itFo-val`{.Agda} identifies the member with `it k`{.Agda}.
+**Lemma** (`values-out`{.Agda}) Conversely, every member of `values`{.Agda} is, in the sense of the sheaf existential, the underlying set of some iterate. The rule `VR.table-out`{.Agda} gives a numeral `q`{.Agda} in the domain at which the member satisfies the formula, `ω-num`{.Agda} reads `q`{.Agda} as `nn k`{.Agda}, and `itFo-val`{.Agda} identifies the member with `it k`{.Agda}.
 <!--zh-->
-**引理** (`values-out`{.Agda}) 反过来，`values`{.Agda} 的每个元素在层化存在量化的意义下都是某个迭代的底层集合。规则 `table-out`{.Agda} 给出定义域中的数码 `q`{.Agda}，该元素在 `q`{.Agda} 处满足公式；`ω-num`{.Agda} 把 `q`{.Agda} 读作 `nn k`{.Agda}；`itFo-val`{.Agda} 把该元素与 `it k`{.Agda} 等同。
+**引理** (`values-out`{.Agda}) 反过来，`values`{.Agda} 的每个元素在层化存在量化的意义下都是某个迭代的底层集合。规则 `VR.table-out`{.Agda} 给出定义域中的数码 `q`{.Agda}，该元素在 `q`{.Agda} 处满足公式；`ω-num`{.Agda} 把 `q`{.Agda} 读作 `nn k`{.Agda}；`itFo-val`{.Agda} 把该元素与 `it k`{.Agda} 等同。
 <!--ja-->
-**補題** (`values-out`{.Agda}) 逆に、`values`{.Agda} のどの要素も、層化存在量化の意味で、ある反復の基礎となる集合である。規則 `table-out`{.Agda} は、その要素が論理式を満たす定義域の数項 `q`{.Agda} を与え、`ω-num`{.Agda} が `q`{.Agda} を `nn k`{.Agda} として読み、`itFo-val`{.Agda} がその要素を `it k`{.Agda} と同一視する。
+**補題** (`values-out`{.Agda}) 逆に、`values`{.Agda} のどの要素も、層化存在量化の意味で、ある反復の基礎となる集合である。規則 `VR.table-out`{.Agda} は、その要素が論理式を満たす定義域の数項 `q`{.Agda} を与え、`ω-num`{.Agda} が `q`{.Agda} を `nn k`{.Agda} として読み、`itFo-val`{.Agda} がその要素を `it k`{.Agda} と同一視する。
 <!--/-->
 
 ```agda
@@ -1148,15 +1148,15 @@ The union of the value set collects every member that appears after finitely man
 <!--en-->
 ## The indexed graph
 
-The set `values`{.Agda} forgets at which numeral each value occurs. The graph of the iteration keeps this information, since it records the iterate at each numeral. The same recursion `valR`{.Agda} determines it: the module `Graph`{.Agda} of the construction of recursion graphs collects the ordered pairs of an input and its value into a set `F`{.Agda}, with the membership rules `F-in`{.Agda} and `F-out`{.Agda}.
+The set `values`{.Agda} forgets at which numeral each value occurs. The graph of the iteration keeps this information, since it records the iterate at each numeral. The same recursion `valR`{.Agda} determines it: the module `RecursionGraph`{.Agda} of the construction of recursion graphs collects the ordered pairs of an input and its value into a set `F`{.Agda}, with the membership rules `F-in`{.Agda} and `F-out`{.Agda}.
 <!--zh-->
 ## 带索引的图
 
-集合 `values`{.Agda} 忘记了每个值出现在哪个数码处。迭代的图保留了这一信息，因为它在每个数码处记录相应的迭代。同一个递归 `valR`{.Agda} 决定了它：递归之图的构造中的模块 `Graph`{.Agda} 把输入及其值的有序对收集成集合 `F`{.Agda}，并带有成员关系规则 `F-in`{.Agda} 与 `F-out`{.Agda}。
+集合 `values`{.Agda} 忘记了每个值出现在哪个数码处。迭代的图保留了这一信息，因为它在每个数码处记录相应的迭代。同一个递归 `valR`{.Agda} 决定了它：递归之图的构造中的模块 `RecursionGraph`{.Agda} 把输入及其值的有序对收集成集合 `F`{.Agda}，并带有成员关系规则 `F-in`{.Agda} 与 `F-out`{.Agda}。
 <!--ja-->
 ## 添字つきグラフ
 
-集合 `values`{.Agda} は、各値がどの数項で現れるかを忘れている。反復のグラフは、各数項での反復を記録するので、この情報を保つ。同じ再帰 `valR`{.Agda} がそれを決める。再帰のグラフの構成にあるモジュール `Graph`{.Agda} が、入力とその値の順序対を集合 `F`{.Agda} に集め、帰属の規則 `F-in`{.Agda} と `F-out`{.Agda} を与える。
+集合 `values`{.Agda} は、各値がどの数項で現れるかを忘れている。反復のグラフは、各数項での反復を記録するので、この情報を保つ。同じ再帰 `valR`{.Agda} がそれを決める。再帰のグラフの構成にあるモジュール `RecursionGraph`{.Agda} が、入力とその値の順序対を集合 `F`{.Agda} に集め、帰属の規則 `F-in`{.Agda} と `F-out`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -1177,11 +1177,11 @@ The set `values`{.Agda} forgets at which numeral each value occurs. The graph of
 ```
 
 <!--en-->
-**Lemma** (`iter-in`{.Agda}) Every pair of a numeral and the corresponding iterate is a member of `iter`{.Agda}. The rule `F-in`{.Agda} gives the pair of `nn n`{.Agda} with the value of the recursion at `nn n`{.Agda}, and the uniqueness `val-uniq`{.Agda} identifies that value with `it n`{.Agda}.
+**Lemma** (`iter-in`{.Agda}) Every pair of a numeral and the corresponding iterate is a member of `iter`{.Agda}. The rule `F-in`{.Agda} gives the pair of `nn n`{.Agda} with the value of the recursion at `nn n`{.Agda}, and the uniqueness `VR.val-uniq`{.Agda} identifies that value with `it n`{.Agda}.
 <!--zh-->
-**引理** (`iter-in`{.Agda}) 数码与相应迭代所成的每个对都是 `iter`{.Agda} 的元素。规则 `F-in`{.Agda} 给出 `nn n`{.Agda} 与递归在 `nn n`{.Agda} 处的值所成的对，而唯一性 `val-uniq`{.Agda} 把这个值与 `it n`{.Agda} 等同。
+**引理** (`iter-in`{.Agda}) 数码与相应迭代所成的每个对都是 `iter`{.Agda} 的元素。规则 `F-in`{.Agda} 给出 `nn n`{.Agda} 与递归在 `nn n`{.Agda} 处的值所成的对，而唯一性 `VR.val-uniq`{.Agda} 把这个值与 `it n`{.Agda} 等同。
 <!--ja-->
-**補題** (`iter-in`{.Agda}) 数項と対応する反復の対は、どれも `iter`{.Agda} の要素である。規則 `F-in`{.Agda} が `nn n`{.Agda} と、再帰の `nn n`{.Agda} での値との対を与え、一意性 `val-uniq`{.Agda} がその値を `it n`{.Agda} と同一視する。
+**補題** (`iter-in`{.Agda}) 数項と対応する反復の対は、どれも `iter`{.Agda} の要素である。規則 `F-in`{.Agda} が `nn n`{.Agda} と、再帰の `nn n`{.Agda} での値との対を与え、一意性 `VR.val-uniq`{.Agda} がその値を `it n`{.Agda} と同一視する。
 <!--/-->
 
 ```agda
@@ -1191,11 +1191,11 @@ The set `values`{.Agda} forgets at which numeral each value occurs. The graph of
 ```
 
 <!--en-->
-**Lemma** (`iter-out`{.Agda}) Conversely, every member of `iter`{.Agda} is, in the sense of the sheaf existential, the pair of some `# n`{.Agda} with the underlying set of `it n`{.Agda}. The rule `F-out`{.Agda} gives a source `q`{.Agda} in `ωʟ`{.Agda} and an equation for the member. Then `ω-num`{.Agda} reads `q`{.Agda} as a numeral `nn k`{.Agda}, and `val-uniq`{.Agda} identifies the second component of the pair with `it k`{.Agda}. The natural number stays under the sheaf existential.
+**Lemma** (`iter-out`{.Agda}) Conversely, every member of `iter`{.Agda} is, in the sense of the sheaf existential, the pair of some `# n`{.Agda} with the underlying set of `it n`{.Agda}. The rule `F-out`{.Agda} gives a source `q`{.Agda} in `ωʟ`{.Agda} and an equation for the member. Then `ω-num`{.Agda} reads `q`{.Agda} as a numeral `nn k`{.Agda}, and `VR.val-uniq`{.Agda} identifies the second component of the pair with `it k`{.Agda}. The natural number stays under the sheaf existential.
 <!--zh-->
-**引理** (`iter-out`{.Agda}) 反过来，`iter`{.Agda} 的每个元素在层化存在量化的意义下，是某个 `# n`{.Agda} 与 `it n`{.Agda} 的底层集合所成的对。规则 `F-out`{.Agda} 给出 `ωʟ`{.Agda} 中的来源 `q`{.Agda} 以及该元素的一条等式。然后 `ω-num`{.Agda} 把 `q`{.Agda} 读作数码 `nn k`{.Agda}，`val-uniq`{.Agda} 把对的第二个分量与 `it k`{.Agda} 等同。自然数始终留在层化存在量化之下。
+**引理** (`iter-out`{.Agda}) 反过来，`iter`{.Agda} 的每个元素在层化存在量化的意义下，是某个 `# n`{.Agda} 与 `it n`{.Agda} 的底层集合所成的对。规则 `F-out`{.Agda} 给出 `ωʟ`{.Agda} 中的来源 `q`{.Agda} 以及该元素的一条等式。然后 `ω-num`{.Agda} 把 `q`{.Agda} 读作数码 `nn k`{.Agda}，`VR.val-uniq`{.Agda} 把对的第二个分量与 `it k`{.Agda} 等同。自然数始终留在层化存在量化之下。
 <!--ja-->
-**補題** (`iter-out`{.Agda}) 逆に、`iter`{.Agda} のどの要素も、層化存在量化の意味で、ある `# n`{.Agda} と `it n`{.Agda} の基礎となる集合の対である。規則 `F-out`{.Agda} は `ωʟ`{.Agda} の中の源 `q`{.Agda} と、その要素についての等式を与える。次に `ω-num`{.Agda} が `q`{.Agda} を数項 `nn k`{.Agda} として読み、`val-uniq`{.Agda} が対の第二成分を `it k`{.Agda} と同一視する。自然数は層化存在量化の下に留まる。
+**補題** (`iter-out`{.Agda}) 逆に、`iter`{.Agda} のどの要素も、層化存在量化の意味で、ある `# n`{.Agda} と `it n`{.Agda} の基礎となる集合の対である。規則 `F-out`{.Agda} は `ωʟ`{.Agda} の中の源 `q`{.Agda} と、その要素についての等式を与える。次に `ω-num`{.Agda} が `q`{.Agda} を数項 `nn k`{.Agda} として読み、`VR.val-uniq`{.Agda} が対の第二成分を `it k`{.Agda} と同一視する。自然数は層化存在量化の下に留まる。
 <!--/-->
 
 ```agda
@@ -1242,11 +1242,11 @@ If each set is contained in its image under the step, the iterates grow. The mod
 ```
 
 <!--en-->
-**Lemma** (`it-up`{.Agda}) Iterating the adjacent containment `k`{.Agda} times gives `it n ⊆ it (k + n)`{.Agda}. The induction counts the additional steps, so the lemma compares two stages separated by an explicit number of steps.
+**Lemma** (`it-up`{.Agda}) Iterating the adjacent containment `k`{.Agda} times shows that every member of `it n`{.Agda} is a member of `it (k + n)`{.Agda}. The induction counts the additional steps, so the lemma compares two stages separated by an explicit number of steps.
 <!--zh-->
-**引理** (`it-up`{.Agda}) 把相邻包含重复 `k`{.Agda} 次，得到 `it n ⊆ it (k + n)`{.Agda}。归纳计数的是额外的步数，所以引理比较的是相隔明确步数的两个[层]{.term-ref #stage}。
+**引理** (`it-up`{.Agda}) 把相邻包含重复 `k`{.Agda} 次，得到 `it n`{.Agda} 的每个元素都是 `it (k + n)`{.Agda} 的元素。归纳计数的是额外的步数，所以引理比较的是相隔明确步数的两个[层]{.term-ref #stage}。
 <!--ja-->
-**補題** (`it-up`{.Agda}) 隣り合う反復の包含を `k`{.Agda} 回繰り返すと、`it n ⊆ it (k + n)`{.Agda} が得られる。帰納法は追加の操作の回数を数えるので、この補題は明示された回数だけ離れた二つの段階を比べる。
+**補題** (`it-up`{.Agda}) 隣り合う反復の包含を `k`{.Agda} 回繰り返すと、`it n`{.Agda} のどの要素も `it (k + n)`{.Agda} の要素であることが得られる。帰納法は追加の操作の回数を数えるので、この補題は明示された回数だけ離れた二つの段階を比べる。
 <!--/-->
 
 ```agda

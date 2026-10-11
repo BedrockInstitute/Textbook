@@ -1038,19 +1038,19 @@ Backward, the witness principle gives `q`{.Agda} whose image satisfies the conju
 <!--en-->
 ## The Tarski–Vaught test and the hull in a stage
 
-Elementarity is studied inside one stage. Fix an ordinal `α`{.Agda}. The stage `Lset α`{.Agda} is transitive, so bounded formulas mean the same in it as in `V♯`{.Agda}, and the module `Single`{.Agda} of `FOL.Absoluteness`{.Agda} packages this: it provides the carrier of the stage, its restricted structure and the absoluteness of `Δ₀`{.Agda} formulas. The carrier has a strict well-order, `orderAt α ordα`{.Agda}, and it is a sheaf. These are the data that the term algebra of the previous section asks for.
+Elementarity is studied inside one stage. Fix an ordinal `α`{.Agda}. The stage `Lset α`{.Agda} is transitive, so bounded formulas mean the same in it as in `V♯`{.Agda}, and the module `FOL.Absoluteness.Single`{.Agda} packages this: it provides the carrier of the stage, its restricted structure and the absoluteness of `Δ₀`{.Agda} formulas. The carrier has a strict well-order, `orderAt α ordα`{.Agda}, and it is a sheaf. These are the data that the term algebra of the previous section asks for.
 
 The module `AtM`{.Agda} below studies a set `M`{.Agda} contained in the stage as a substructure, and states elementarity of the inclusion together with the Tarski–Vaught test. The module `Hull`{.Agda} applies the term algebra to a starting set `X`{.Agda} and obtains such a set `M`{.Agda}.
 <!--zh-->
 ## 塔斯基-沃特判别准则与层中的壳
 
-初等性在一个[层]{.term-ref #stage}之内研究。固定序数 `α`{.Agda}。[层]{.term-ref #stage} `Lset α`{.Agda} 是传递的，所以有界公式在其中的含义与在 `V♯`{.Agda} 中相同；`FOL.Absoluteness`{.Agda} 的模块 `Single`{.Agda} 把这一点打包起来：它给出该[层]{.term-ref #stage}的载体、它的限制结构以及 `Δ₀`{.Agda} 公式的绝对性。这个载体上有严格良序 `orderAt α ordα`{.Agda}，并且它是[层]{.term-ref #sheaf}。这些正是上一节的项代数所要求的资料。
+初等性在一个[层]{.term-ref #stage}之内研究。固定序数 `α`{.Agda}。[层]{.term-ref #stage} `Lset α`{.Agda} 是传递的，所以有界公式在其中的含义与在 `V♯`{.Agda} 中相同；模块 `FOL.Absoluteness.Single`{.Agda} 把这一点打包起来：它给出该[层]{.term-ref #stage}的载体、它的限制结构以及 `Δ₀`{.Agda} 公式的绝对性。这个载体上有严格良序 `orderAt α ordα`{.Agda}，并且它是[层]{.term-ref #sheaf}。这些正是上一节的项代数所要求的资料。
 
 下面的模块 `AtM`{.Agda} 把包含在该[层]{.term-ref #stage}中的集合 `M`{.Agda} 当作子结构来研究，陈述包含映射的初等性以及[塔斯基-沃特判别准则]{.term-ref #tarski-vaught-test}。模块 `Hull`{.Agda} 把项代数用于起始集合 `X`{.Agda}，得到这样的集合 `M`{.Agda}。
 <!--ja-->
 ## タルスキ-ヴォート判定法と段階の中の包
 
-初等性は一つの段階の中で調べる。順序数 `α`{.Agda} を固定する。段階 `Lset α`{.Agda} は推移的なので、有界論理式の意味はそこでも `V♯`{.Agda} と同じであり、`FOL.Absoluteness`{.Agda} のモジュール `Single`{.Agda} がこれをまとめる。それは段階の台、その制限された構造、および `Δ₀`{.Agda} 論理式の絶対性を与える。台には狭義整列順序 `orderAt α ordα`{.Agda} があり、台は[層]{.term-ref #sheaf}である。これらは前の節の項代数が要求するデータである。
+初等性は一つの段階の中で調べる。順序数 `α`{.Agda} を固定する。段階 `Lset α`{.Agda} は推移的なので、有界論理式の意味はそこでも `V♯`{.Agda} と同じであり、モジュール `FOL.Absoluteness.Single`{.Agda} がこれをまとめる。それは段階の台、その制限された構造、および `Δ₀`{.Agda} 論理式の絶対性を与える。台には狭義整列順序 `orderAt α ordα`{.Agda} があり、台は[層]{.term-ref #sheaf}である。これらは前の節の項代数が要求するデータである。
 
 次のモジュール `AtM`{.Agda} は、段階に含まれる集合 `M`{.Agda} を部分構造として調べ、包含の初等性と[タルスキ-ヴォート判定法]{.term-ref #tarski-vaught-test}を述べる。モジュール `Hull`{.Agda} は、始集合 `X`{.Agda} に項代数を適用して、そのような集合 `M`{.Agda} を得る。
 <!--/-->
@@ -1077,11 +1077,11 @@ module AtStage (α : S) (ordα : IsOrd α) where
 ```
 
 <!--en-->
-**Definition** (`AbsL`{.Agda}) The module `Single`{.Agda} is applied to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
+**Definition** (`AbsL`{.Agda}) The module `FOL.Absoluteness.Single`{.Agda} is applied to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
 <!--zh-->
-**定义** (`AbsL`{.Agda}) 模块 `Single`{.Agda} 被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
+**定义** (`AbsL`{.Agda}) 模块 `FOL.Absoluteness.Single`{.Agda} 被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
 <!--ja-->
-**定義** (`AbsL`{.Agda}) モジュール `Single`{.Agda} を `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
+**定義** (`AbsL`{.Agda}) モジュール `FOL.Absoluteness.Single`{.Agda} を `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
 <!--/-->
 
 ```agda
@@ -3291,11 +3291,11 @@ module Unpack (U : S) (Utr : isTrans U) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The absoluteness module `Single`{.Agda} is applied to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
+The absoluteness module `FOL.Absoluteness.Single`{.Agda} is applied to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
 <!--zh-->
-绝对性模块 `Single`{.Agda} 被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
+绝对性模块 `FOL.Absoluteness.Single`{.Agda} 被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
 <!--ja-->
-絶対性のモジュール `Single`{.Agda} を推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
+絶対性のモジュール `FOL.Absoluteness.Single`{.Agda} を推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
 <!--/-->
 
 ```agda

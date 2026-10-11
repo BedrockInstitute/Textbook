@@ -481,11 +481,11 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 ```
 
 <!--en-->
-**Lemma** (`val≡`{.Agda}) An entry of the table at the key of a formula `ψ`{.Agda} records the satisfaction set of `ψ`{.Agda}. **Proof** The pair belongs to the graph `SatGraph.pairs W`{.Agda} by `qT`{.Agda}, so `pairs-out`{.Agda} reads it as an entry of the uniform satisfaction, whose second component has the underlying set of the value `valOf`{.Agda} there. Then `val-at`{.Agda} identifies that value at the key of `ψ`{.Agda} with `SatW ψ`{.Agda}. Three equations of underlying sets are composed.
+**Lemma** (`val≡`{.Agda}) An entry of the table at the key of a formula `ψ`{.Agda} records the satisfaction set of `ψ`{.Agda}. **Proof** The pair belongs to the graph `SatGraph.pairs W`{.Agda} by `qT`{.Agda}, so `SatGraph.pairs-out`{.Agda} reads it as an entry of the uniform satisfaction, whose second component has the underlying set of the value `SatGraph.valOf`{.Agda} there. Then `val-at`{.Agda} identifies that value at the key of `ψ`{.Agda} with `SatW ψ`{.Agda}. Three equations of underlying sets are composed.
 <!--zh-->
-**引理** (`val≡`{.Agda}) 表在公式 `ψ`{.Agda} 的键处的条目记录 `ψ`{.Agda} 的满足关系集。**证明** 由 `qT`{.Agda}，这个有序对属于图 `SatGraph.pairs W`{.Agda}，所以 `pairs-out`{.Agda} 把它读成一致满足关系的一个条目，其第二分量的[底层]{.gloss}集合就是那里的取值 `valOf`{.Agda} 的[底层]{.gloss}集合。然后 `val-at`{.Agda} 把这个取值在 `ψ`{.Agda} 的键处等同于 `SatW ψ`{.Agda}。三个[底层]{.gloss}集合的等式复合在一起。
+**引理** (`val≡`{.Agda}) 表在公式 `ψ`{.Agda} 的键处的条目记录 `ψ`{.Agda} 的满足关系集。**证明** 由 `qT`{.Agda}，这个有序对属于图 `SatGraph.pairs W`{.Agda}，所以 `SatGraph.pairs-out`{.Agda} 把它读成一致满足关系的一个条目，其第二分量的[底层]{.gloss}集合就是那里的取值 `SatGraph.valOf`{.Agda} 的[底层]{.gloss}集合。然后 `val-at`{.Agda} 把这个取值在 `ψ`{.Agda} 的键处等同于 `SatW ψ`{.Agda}。三个[底层]{.gloss}集合的等式复合在一起。
 <!--ja-->
-**補題** (`val≡`{.Agda}) 論理式 `ψ`{.Agda} の鍵での表の項目は、`ψ`{.Agda} の充足集合を記録する。**証明** 対は `qT`{.Agda} によりグラフ `SatGraph.pairs W`{.Agda} に属するので、`pairs-out`{.Agda} がそれを一様な充足関係の項目として読み、その第二成分の基礎となる集合は、そこでの値 `valOf`{.Agda} の基礎となる集合である。次に `val-at`{.Agda} が、`ψ`{.Agda} の鍵でのその値を `SatW ψ`{.Agda} と同一視する。基礎となる集合の三つの等式が合成される。
+**補題** (`val≡`{.Agda}) 論理式 `ψ`{.Agda} の鍵での表の項目は、`ψ`{.Agda} の充足集合を記録する。**証明** 対は `qT`{.Agda} によりグラフ `SatGraph.pairs W`{.Agda} に属するので、`SatGraph.pairs-out`{.Agda} がそれを一様な充足関係の項目として読み、その第二成分の基礎となる集合は、そこでの値 `SatGraph.valOf`{.Agda} の基礎となる集合である。次に `val-at`{.Agda} が、`ψ`{.Agda} の鍵でのその値を `SatW ψ`{.Agda} と同一視する。基礎となる集合の三つの等式が合成される。
 <!--/-->
 
 ```agda
@@ -511,11 +511,11 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 ```
 
 <!--en-->
-**Lemma** (`tot`{.Agda}) Every member of the set of keys has an entry. **Proof** By `qC`{.Agda} the key is in `AllCodes W`{.Agda}, so the uniform satisfaction has a value `valOf`{.Agda} there. `pairs-in`{.Agda} puts the pair of the key and the value in the graph, and `qT`{.Agda} moves it into `Tv`{.Agda}. The conclusion is introduced with `∣_∣♯`{.Agda}, as totality demands a sheaf existential.
+**Lemma** (`tot`{.Agda}) Every member of the set of keys has an entry. **Proof** By `qC`{.Agda} the key is in `AllCodes W`{.Agda}, so the uniform satisfaction has a value `SatGraph.valOf`{.Agda} there. `SatGraph.pairs-in`{.Agda} puts the pair of the key and the value in the graph, and `qT`{.Agda} moves it into `Tv`{.Agda}. The conclusion is introduced with `∣_∣♯`{.Agda}, as totality demands a sheaf existential.
 <!--zh-->
-**引理** (`tot`{.Agda}) 键集的每个成员都有条目。**证明** 由 `qC`{.Agda}，键在 `AllCodes W`{.Agda} 中，所以一致满足关系在那里有取值 `valOf`{.Agda}。`pairs-in`{.Agda} 把键与取值的有序对放进图中，`qT`{.Agda} 再把它搬进 `Tv`{.Agda}。结论用 `∣_∣♯`{.Agda} 引入，因为全定义性要求的是层化存在量化。
+**引理** (`tot`{.Agda}) 键集的每个成员都有条目。**证明** 由 `qC`{.Agda}，键在 `AllCodes W`{.Agda} 中，所以一致满足关系在那里有取值 `SatGraph.valOf`{.Agda}。`SatGraph.pairs-in`{.Agda} 把键与取值的有序对放进图中，`qT`{.Agda} 再把它搬进 `Tv`{.Agda}。结论用 `∣_∣♯`{.Agda} 引入，因为全定义性要求的是层化存在量化。
 <!--ja-->
-**補題** (`tot`{.Agda}) 鍵の集合のすべての要素には項目がある。**証明** `qC`{.Agda} により鍵は `AllCodes W`{.Agda} にあるので、一様な充足関係はそこで値 `valOf`{.Agda} をもつ。`pairs-in`{.Agda} が鍵と値の対をグラフに入れ、`qT`{.Agda} がそれを `Tv`{.Agda} に移す。全域性は層化存在量化を要求するので、結論は `∣_∣♯`{.Agda} で導入する。
+**補題** (`tot`{.Agda}) 鍵の集合のすべての要素には項目がある。**証明** `qC`{.Agda} により鍵は `AllCodes W`{.Agda} にあるので、一様な充足関係はそこで値 `SatGraph.valOf`{.Agda} をもつ。`SatGraph.pairs-in`{.Agda} が鍵と値の対をグラフに入れ、`qT`{.Agda} がそれを `Tv`{.Agda} に移す。全域性は層化存在量化を要求するので、結論は `∣_∣♯`{.Agda} で導入する。
 <!--/-->
 
 ```agda
@@ -526,11 +526,11 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 ```
 
 <!--en-->
-**Lemma** (`onc`{.Agda}) Every entry of the table is the pair of a key in the set of keys and a value. **Proof** The graph knows the shape of its members: by `qT`{.Agda} and `pairs-shape`{.Agda}, an entry `e`{.Agda} is merely the pair of some canonical code `x`{.Agda} and the value `valOf`{.Agda} at `x`{.Agda}. The equation `qC`{.Agda} moves `x`{.Agda} into `Cv`{.Agda}, and `map♯`{.Agda} repackages the record.
+**Lemma** (`onc`{.Agda}) Every entry of the table is the pair of a key in the set of keys and a value. **Proof** The graph knows the shape of its members: by `qT`{.Agda} and `SatGraph.pairs-shape`{.Agda}, an entry `e`{.Agda} is merely the pair of some canonical code `x`{.Agda} and the value `SatGraph.valOf`{.Agda} at `x`{.Agda}. The equation `qC`{.Agda} moves `x`{.Agda} into `Cv`{.Agda}, and `map♯`{.Agda} repackages the record.
 <!--zh-->
-**引理** (`onc`{.Agda}) 表的每个条目都是键集中的某个键与某个取值的有序对。**证明** 图知道它的成员的形状：由 `qT`{.Agda} 与 `pairs-shape`{.Agda}，条目 `e`{.Agda} 仅仅是某个典范的码 `x`{.Agda} 与 `x`{.Agda} 处的取值 `valOf`{.Agda} 所成的有序对。等式 `qC`{.Agda} 把 `x`{.Agda} 搬进 `Cv`{.Agda}，`map♯`{.Agda} 再重新打包这份记录。
+**引理** (`onc`{.Agda}) 表的每个条目都是键集中的某个键与某个取值的有序对。**证明** 图知道它的成员的形状：由 `qT`{.Agda} 与 `SatGraph.pairs-shape`{.Agda}，条目 `e`{.Agda} 仅仅是某个典范的码 `x`{.Agda} 与 `x`{.Agda} 处的取值 `SatGraph.valOf`{.Agda} 所成的有序对。等式 `qC`{.Agda} 把 `x`{.Agda} 搬进 `Cv`{.Agda}，`map♯`{.Agda} 再重新打包这份记录。
 <!--ja-->
-**補題** (`onc`{.Agda}) 表のすべての項目は、鍵の集合の鍵と値の対である。**証明** グラフはその要素の形を知っている。`qT`{.Agda} と `pairs-shape`{.Agda} により、項目 `e`{.Agda} は単にある正準な符号 `x`{.Agda} と `x`{.Agda} での値 `valOf`{.Agda} の対である。等式 `qC`{.Agda} が `x`{.Agda} を `Cv`{.Agda} に移し、`map♯`{.Agda} が記録を詰め直す。
+**補題** (`onc`{.Agda}) 表のすべての項目は、鍵の集合の鍵と値の対である。**証明** グラフはその要素の形を知っている。`qT`{.Agda} と `SatGraph.pairs-shape`{.Agda} により、項目 `e`{.Agda} は単にある正準な符号 `x`{.Agda} と `x`{.Agda} での値 `SatGraph.valOf`{.Agda} の対である。等式 `qC`{.Agda} が `x`{.Agda} を `Cv`{.Agda} に移し、`map♯`{.Agda} が記録を詰め直す。
 <!--/-->
 
 ```agda

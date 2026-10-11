@@ -819,11 +819,11 @@ The field `defines`{.Agda} says that the selected value satisfies `fo`{.Agda}: i
 ```
 
 <!--en-->
-The entries of this set are ordered pairs of an input and its value, with the input first. This reverses the order of the environment `value ∷ input ∷ []`{.Agda} in which the formula is read. We name the set `T`{.Agda}.
+The entries of this set are ordered pairs of an input and its value, with the input first. This reverses the order of the environment `fn x m ∷ x ∷ []`{.Agda} in which the formula is read. We name the set `T`{.Agda}.
 <!--zh-->
-这个集合的条目是输入与其取值的有序对，输入在前。这与公式读取时所用的环境 `value ∷ input ∷ []`{.Agda} 的次序相反。我们把这个集合记作 `T`{.Agda}。
+这个集合的条目是输入与其取值的有序对，输入在前。这与公式读取时所用的环境 `fn x m ∷ x ∷ []`{.Agda} 的次序相反。我们把这个集合记作 `T`{.Agda}。
 <!--ja-->
-この集合の項目は入力とその値の順序対であり、入力が先である。これは論理式を読むときの環境 `value ∷ input ∷ []`{.Agda} の順序と逆である。この集合を `T`{.Agda} と名づける。
+この集合の項目は入力とその値の順序対であり、入力が先である。これは論理式を読むときの環境 `fn x m ∷ x ∷ []`{.Agda} の順序と逆である。この集合を `T`{.Agda} と名づける。
 <!--/-->
 
 ```agda

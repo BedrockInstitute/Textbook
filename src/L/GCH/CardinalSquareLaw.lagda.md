@@ -950,11 +950,11 @@ godel-in P p q mp mq l = Godel.into P p q mp mq (mp , mq , l)
 ```
 
 <!--en-->
-**Lemma** (`godel-out`{.Agda}) Conversely, if the coded pair of `p`{.Agda} and `q`{.Agda} belongs to `godel P`{.Agda}, then `p`{.Agda} and `q`{.Agda} belong to `P`{.Agda} and `Lt`{.Agda} holds between them. This is `pair-out`{.Agda}, which applies to genuine coded pairs and returns the memberships and the order without a sheaf existential.
+**Lemma** (`godel-out`{.Agda}) Conversely, if the coded pair of `p`{.Agda} and `q`{.Agda} belongs to `godel P`{.Agda}, then `p`{.Agda} and `q`{.Agda} belong to `P`{.Agda} and `Lt`{.Agda} holds between them. This is `Godel.pair-out`{.Agda}, which applies to genuine coded pairs and returns the memberships and the order without a sheaf existential.
 <!--zh-->
-**引理** (`godel-out`{.Agda}) 反过来，若 `p`{.Agda} 与 `q`{.Agda} 的编码有序对属于 `godel P`{.Agda}，则 `p`{.Agda} 与 `q`{.Agda} 属于 `P`{.Agda}，且二者之间满足 `Lt`{.Agda}。这就是 `pair-out`{.Agda}，它适用于真正的编码有序对，并且不经层化存在量化直接返回成员关系与序。
+**引理** (`godel-out`{.Agda}) 反过来，若 `p`{.Agda} 与 `q`{.Agda} 的编码有序对属于 `godel P`{.Agda}，则 `p`{.Agda} 与 `q`{.Agda} 属于 `P`{.Agda}，且二者之间满足 `Lt`{.Agda}。这就是 `Godel.pair-out`{.Agda}，它适用于真正的编码有序对，并且不经层化存在量化直接返回成员关系与序。
 <!--ja-->
-**補題** (`godel-out`{.Agda}) 逆に、`p`{.Agda} と `q`{.Agda} の符号化された順序対が `godel P`{.Agda} に属するなら、`p`{.Agda} と `q`{.Agda} は `P`{.Agda} に属し、それらの間に `Lt`{.Agda} が成り立つ。これは `pair-out`{.Agda} であり、本物の符号化された順序対に適用でき、層化存在量化を介さずに帰属と順序を返す。
+**補題** (`godel-out`{.Agda}) 逆に、`p`{.Agda} と `q`{.Agda} の符号化された順序対が `godel P`{.Agda} に属するなら、`p`{.Agda} と `q`{.Agda} は `P`{.Agda} に属し、それらの間に `Lt`{.Agda} が成り立つ。これは `Godel.pair-out`{.Agda} であり、本物の符号化された順序対に適用でき、層化存在量化を介さずに帰属と順序を返す。
 <!--/-->
 
 ```agda
@@ -1923,11 +1923,11 @@ no-fin : (a b : S) → IsOrd (a .fst) → (a .fst ∈ᵗ ω → ⊥₀)
 ```
 
 <!--en-->
-**Proof** The statement `InjL a b`{.Agda} is a sheaf existential and the goal is the empty type, so `absurd♯`{.Agda} reduces the claim to a refutation for each graph `c`{.Agda}. For a given graph, the diagonal `x ↦ (h c x , h c x)`{.Agda} maps `ω`{.Agda} into the square of the finite ordinal `b`{.Agda}, and `finite-excl-ω`{.Agda} excludes such an injection.
+**Proof** The statement `InjL a b`{.Agda} is a sheaf existential and the goal is the empty type, so `absurd♯`{.Agda} reduces the claim to a refutation for each graph `c`{.Agda}. For a given graph, the diagonal `λ x → (h c x , h c x)`{.Agda} maps `ω`{.Agda} into the square of the finite ordinal `b`{.Agda}, and `finite-excl-ω`{.Agda} excludes such an injection.
 <!--zh-->
-**证明** 陈述 `InjL a b`{.Agda} 是层化存在量化，而目标是空类型，所以 `absurd♯`{.Agda} 把断言化归为对每张图 `c`{.Agda} 的反驳。对给定的图，对角映射 `x ↦ (h c x , h c x)`{.Agda} 把 `ω`{.Agda} 映入有限序数 `b`{.Agda} 的平方，而 `finite-excl-ω`{.Agda} 排除这样的单射。
+**证明** 陈述 `InjL a b`{.Agda} 是层化存在量化，而目标是空类型，所以 `absurd♯`{.Agda} 把断言化归为对每张图 `c`{.Agda} 的反驳。对给定的图，对角映射 `λ x → (h c x , h c x)`{.Agda} 把 `ω`{.Agda} 映入有限序数 `b`{.Agda} 的平方，而 `finite-excl-ω`{.Agda} 排除这样的单射。
 <!--ja-->
-**証明** 主張 `InjL a b`{.Agda} は層化存在量化であり、目標は空型なので、`absurd♯`{.Agda} は主張を各グラフ `c`{.Agda} に対する反駁へ帰着させる。与えられたグラフについて、対角写像 `x ↦ (h c x , h c x)`{.Agda} は `ω`{.Agda} を有限順序数 `b`{.Agda} の平方へ写し、`finite-excl-ω`{.Agda} がそのような単射を排除する。
+**証明** 主張 `InjL a b`{.Agda} は層化存在量化であり、目標は空型なので、`absurd♯`{.Agda} は主張を各グラフ `c`{.Agda} に対する反駁へ帰着させる。与えられたグラフについて、対角写像 `λ x → (h c x , h c x)`{.Agda} は `ω`{.Agda} を有限順序数 `b`{.Agda} の平方へ写し、`finite-excl-ω`{.Agda} がそのような単射を排除する。
 <!--/-->
 
 ```agda

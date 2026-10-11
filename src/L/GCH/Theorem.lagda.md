@@ -39,19 +39,19 @@ open import L.GCH.BoundedSubset {ℓ} nr Ω♯r using ( internal-bounded-subset 
 <!--en-->
 ## What is to be proved
 
-The generalized continuum hypothesis compares two sets attached to an infinite internal cardinal `κ`{.Agda}: its power set and its successor cardinal. In this book, having the same size means having coded injections in both directions, so the hypothesis says that the power set of `κ`{.Agda} and the successor cardinal of `κ`{.Agda} inject into each other inside the constructible universe. For a proof `zf`{.Agda} that the constructible structure is a model of ZF, the type `GCHStatement zf`{.Agda} states exactly this. The power set is the one that `zf`{.Agda} supplies, the internal power set of the constructible universe, and the successor cardinal is found as a sheaf existential, so no particular one is selected.
+The generalized continuum hypothesis compares two sets attached to an infinite internal cardinal `κ`{.Agda}: its power set and its successor cardinal. In this book, having the same size means having coded injections in both directions, so the hypothesis says that the power set of `κ`{.Agda} and the successor cardinal of `κ`{.Agda} inject into each other inside the constructible universe. For a proof that the constructible structure is a model of ZF, the type `GCHStatement`{.Agda} applied to that proof states exactly this. The power set is the one that the proof supplies, the internal power set of the constructible universe, and the successor cardinal is found as a sheaf existential, so no particular one is selected.
 
 The model to which we apply the statement is `L⊨ZF nr Ω♯r`{.Agda}. It takes both atoms. Ω♯-resizing builds the constructible universe, through the small types of members of sets, and with it the basic axioms hold. Null resizing is spent on separation and replacement for every formula and on the power set, whose arguments quantify over the whole constructible universe. The statement `GCHStatement`{.Agda} itself needs only Ω♯-resizing, since it speaks of the constructible structure and of the power-set operation of whatever model is given.
 <!--zh-->
 ## 要证明什么
 
-广义连续统假设比较附属于无穷内部基数 `κ`{.Agda} 的两个集合：它的幂集与它的后继基数。在本书中，大小相同意味着在两个方向上都有编码单射，所以这个假设说：`κ`{.Agda} 的幂集与 `κ`{.Agda} 的后继基数在可构造宇宙内部互相单射。对于「可构造结构是 ZF 的模型」的证明 `zf`{.Agda}，类型 `GCHStatement zf`{.Agda} 陈述的正是这件事。幂集是 `zf`{.Agda} 所提供的，即可构造宇宙的内部幂集，而后继基数是作为层化存在量化找到的，所以并未选出特定的一个。
+广义连续统假设比较附属于无穷内部基数 `κ`{.Agda} 的两个集合：它的幂集与它的后继基数。在本书中，大小相同意味着在两个方向上都有编码单射，所以这个假设说：`κ`{.Agda} 的幂集与 `κ`{.Agda} 的后继基数在可构造宇宙内部互相单射。对于「可构造结构是 ZF 的模型」的一个证明，把 `GCHStatement`{.Agda} 应用于该证明，所得的类型陈述的正是这件事。幂集是该证明所提供的，即可构造宇宙的内部幂集，而后继基数是作为层化存在量化找到的，所以并未选出特定的一个。
 
 我们把这个陈述用于模型 `L⊨ZF nr Ω♯r`{.Agda}。它接受两个原子。Ω♯ 降级借助集合的小成员类型构造可构造宇宙，有了它，基本公理便成立。零化命题降级花在对每个公式的分离与替换以及幂集上，这些论证对整个可构造宇宙量化。陈述 `GCHStatement`{.Agda} 本身只需要 Ω♯ 降级，因为它谈论的是可构造结构，以及任何给定模型的幂集运算。
 <!--ja-->
 ## 何を証明するか
 
-一般連続体仮説は、無限な内部基数 `κ`{.Agda} に付随する二つの集合、すなわちその冪集合とその後続基数を比べる。本書では、大きさが等しいとは両方向の符号化された単射があることなので、この仮説は、`κ`{.Agda} の冪集合と `κ`{.Agda} の後続基数が構成可能宇宙の内部で互いに単射に入ることを述べる。構成可能構造が ZF のモデルであることの証明 `zf`{.Agda} に対して、型 `GCHStatement zf`{.Agda} がまさにこれを述べる。冪集合は `zf`{.Agda} が与えるもの、すなわち構成可能宇宙の内部の冪集合であり、後続基数は層化存在量化として見つかるので、特定のものは選ばれない。
+一般連続体仮説は、無限な内部基数 `κ`{.Agda} に付随する二つの集合、すなわちその冪集合とその後続基数を比べる。本書では、大きさが等しいとは両方向の符号化された単射があることなので、この仮説は、`κ`{.Agda} の冪集合と `κ`{.Agda} の後続基数が構成可能宇宙の内部で互いに単射に入ることを述べる。構成可能構造が ZF のモデルであることの証明に対して、`GCHStatement`{.Agda} をその証明に適用した型が、まさにこれを述べる。冪集合はその証明が与えるもの、すなわち構成可能宇宙の内部の冪集合であり、後続基数は層化存在量化として見つかるので、特定のものは選ばれない。
 
 この主張を適用するモデルは `L⊨ZF nr Ω♯r`{.Agda} である。これは二つの原子をとる。Ω♯ リサイズは集合の小さな成員の型を通して構成可能宇宙を構成し、それがあれば基本公理が成り立つ。零化命題リサイズは、すべての論理式についての分出と置換、および冪集合に使われる。これらの議論が構成可能宇宙全体にわたって量化するからである。主張 `GCHStatement`{.Agda} 自身は Ω♯ リサイズだけを必要とする。それが語るのは、構成可能構造と、与えられたモデルの冪集合の演算だからである。
 <!--/-->
@@ -59,19 +59,19 @@ The model to which we apply the statement is `L⊨ZF nr Ω♯r`{.Agda}. It takes
 <!--en-->
 ## Three estimates and the assembly
 
-Let `κ`{.Agda} be an infinite internal cardinal. The assembly proves that `κ`{.Agda} has a successor cardinal `δ`{.Agda} in the sheaf-existential sense, and combines three estimates for it. The bounded subset theorem places every member `y`{.Agda} of the power set of `κ`{.Agda} in a stage `Lset β`{.Agda} whose index `β`{.Agda} injects into `κ`{.Agda}. Since `δ`{.Agda} is a cardinal above `κ`{.Agda}, the ordinal `β`{.Agda} belongs to `δ`{.Agda}. Otherwise, by ordinal trichotomy, `δ`{.Agda} would be included in `β`{.Agda} and would inject into `κ`{.Agda}, which a cardinal that has `κ`{.Agda} as a member cannot do. So `y`{.Agda} lies in `Lset δ`{.Agda}, the whole power set lies in `Lset δ`{.Agda}, and the stage estimate `stage-counted`{.Agda} injects that stage into `δ`{.Agda}. This gives the injection of the power set into `δ`{.Agda}. The estimate `succ-into-power`{.Agda} turns it into the reverse injection of `δ`{.Agda} into the power set.
+Let `κ`{.Agda} be an infinite internal cardinal. The assembly proves that `κ`{.Agda} has a successor cardinal `δ`{.Agda} in the sheaf-existential sense, and combines three estimates for it. The bounded subset theorem places every member `y`{.Agda} of the power set of `κ`{.Agda} in the stage at an ordinal `β`{.Agda} that injects into `κ`{.Agda}. Since `δ`{.Agda} is a cardinal above `κ`{.Agda}, the ordinal `β`{.Agda} belongs to `δ`{.Agda}. Otherwise, by ordinal trichotomy, `δ`{.Agda} would be included in `β`{.Agda} and would inject into `κ`{.Agda}, which a cardinal that has `κ`{.Agda} as a member cannot do. So `y`{.Agda} lies in the stage at `δ`{.Agda}, the whole power set lies in that stage, and the stage estimate `stage-counted`{.Agda} injects that stage into `δ`{.Agda}. This gives the injection of the power set into `δ`{.Agda}. The estimate `succ-into-power`{.Agda} turns it into the reverse injection of `δ`{.Agda} into the power set.
 
 The three estimates come from the chapters imported here. The estimates `stage-counted`{.Agda} and `internal-bounded-subset`{.Agda} concern the constructible universe alone. The estimate `succ-into-power`{.Agda} is relative to a model, because it concerns the power set that the model supplies. Each of the three chapters takes both atoms.
 <!--zh-->
 ## 三项估计与装配
 
-设 `κ`{.Agda} 是无穷内部基数。装配引理证明 `κ`{.Agda} 在层化存在量化的意义下有后继基数 `δ`{.Agda}，并为它结合三项估计。有界子集定理把 `κ`{.Agda} 的幂集的每个元素 `y`{.Agda} 放进某个层 `Lset β`{.Agda} 中，其索引 `β`{.Agda} 单射到 `κ`{.Agda}。由于 `δ`{.Agda} 是 `κ`{.Agda} 之上的基数，序数 `β`{.Agda} 属于 `δ`{.Agda}。否则由序数三分律，`δ`{.Agda} 包含于 `β`{.Agda}，从而单射到 `κ`{.Agda}，而以 `κ`{.Agda} 为元素的基数不可能这样。于是 `y`{.Agda} 落在 `Lset δ`{.Agda} 中，整个幂集都落在 `Lset δ`{.Agda} 中，层估计 `stage-counted`{.Agda} 再把这一层单射到 `δ`{.Agda}。这给出幂集到 `δ`{.Agda} 的单射。估计 `succ-into-power`{.Agda} 把它变成 `δ`{.Agda} 到幂集的反向单射。
+设 `κ`{.Agda} 是无穷内部基数。装配引理证明 `κ`{.Agda} 在层化存在量化的意义下有后继基数 `δ`{.Agda}，并为它结合三项估计。有界子集定理把 `κ`{.Agda} 的幂集的每个元素 `y`{.Agda} 放进以某个序数 `β`{.Agda} 为索引的层中，而 `β`{.Agda} 单射到 `κ`{.Agda}。由于 `δ`{.Agda} 是 `κ`{.Agda} 之上的基数，序数 `β`{.Agda} 属于 `δ`{.Agda}。否则由序数三分律，`δ`{.Agda} 包含于 `β`{.Agda}，从而单射到 `κ`{.Agda}，而以 `κ`{.Agda} 为元素的基数不可能这样。于是 `y`{.Agda} 落在 `δ`{.Agda} 处的层中，整个幂集都落在这一层中，层估计 `stage-counted`{.Agda} 再把这一层单射到 `δ`{.Agda}。这给出幂集到 `δ`{.Agda} 的单射。估计 `succ-into-power`{.Agda} 把它变成 `δ`{.Agda} 到幂集的反向单射。
 
 三项估计来自这里所导入的各章。估计 `stage-counted`{.Agda} 与 `internal-bounded-subset`{.Agda} 只涉及可构造宇宙。估计 `succ-into-power`{.Agda} 是相对于模型的，因为它涉及模型所提供的幂集。这三章中的每一章都接受两个原子。
 <!--ja-->
 ## 三つの評価と組み立て
 
-`κ`{.Agda} を無限な内部基数とする。組み立ては、`κ`{.Agda} が層化存在量化の意味で後続基数 `δ`{.Agda} をもつことを証明し、それに対して三つの評価を組み合わせる。有界部分集合定理は、`κ`{.Agda} の冪集合の各要素 `y`{.Agda} を、添字 `β`{.Agda} が `κ`{.Agda} へ単射に入る段階 `Lset β`{.Agda} に置く。`δ`{.Agda} は `κ`{.Agda} より上の基数なので、順序数 `β`{.Agda} は `δ`{.Agda} に属する。そうでなければ、順序数の三分律により `δ`{.Agda} は `β`{.Agda} に含まれて `κ`{.Agda} へ単射に入ることになるが、`κ`{.Agda} を要素にもつ基数にはそれはできない。したがって `y`{.Agda} は `Lset δ`{.Agda} に入り、冪集合全体が `Lset δ`{.Agda} に入る。段階の評価 `stage-counted`{.Agda} がこの段階を `δ`{.Agda} へ単射に入れ、冪集合から `δ`{.Agda} への単射が得られる。評価 `succ-into-power`{.Agda} は、それを `δ`{.Agda} から冪集合への逆向きの単射に変える。
+`κ`{.Agda} を無限な内部基数とする。組み立ては、`κ`{.Agda} が層化存在量化の意味で後続基数 `δ`{.Agda} をもつことを証明し、それに対して三つの評価を組み合わせる。有界部分集合定理は、`κ`{.Agda} の冪集合の各要素 `y`{.Agda} を、`κ`{.Agda} へ単射に入る順序数 `β`{.Agda} を添字とする段階に置く。`δ`{.Agda} は `κ`{.Agda} より上の基数なので、順序数 `β`{.Agda} は `δ`{.Agda} に属する。そうでなければ、順序数の三分律により `δ`{.Agda} は `β`{.Agda} に含まれて `κ`{.Agda} へ単射に入ることになるが、`κ`{.Agda} を要素にもつ基数にはそれはできない。したがって `y`{.Agda} は `δ`{.Agda} での段階に入り、冪集合全体がこの段階に入る。段階の評価 `stage-counted`{.Agda} がこの段階を `δ`{.Agda} へ単射に入れ、冪集合から `δ`{.Agda} への単射が得られる。評価 `succ-into-power`{.Agda} は、それを `δ`{.Agda} から冪集合への逆向きの単射に変える。
 
 三つの評価は、ここで導入した各章から来る。評価 `stage-counted`{.Agda} と `internal-bounded-subset`{.Agda} は構成可能宇宙だけに関わる。評価 `succ-into-power`{.Agda} は、モデルが与える冪集合に関わるので、モデルに相対的である。三つの章はいずれも二つの原子をとる。
 <!--/-->

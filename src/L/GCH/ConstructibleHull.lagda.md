@@ -4040,11 +4040,11 @@ The two memberships of the pairs in `pairs`{.Agda} give the values as `p`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`result`{.Agda}) The two witnesses are equal. The goal is an equation in `V♯`{.Agda}, hence null by `nullPath`{.Agda}, and the order of the stage is trichotomous, by `tri∙`{.Agda}, in the sense of a sheaf existential. So `rec♯`{.Agda} opens a trichotomy into the function `go`{.Agda}.
+**Lemma** (`result`{.Agda}) The two witnesses are equal. The goal is an equation in `V♯`{.Agda}, hence null by `nullPath`{.Agda}, and the order of the stage is trichotomous, by `SWO♯.tri∙`{.Agda}, in the sense of a sheaf existential. So `rec♯`{.Agda} opens a trichotomy into the function `go`{.Agda}.
 <!--zh-->
-**引理** (`result`{.Agda}) 两个见证相等。目标是 `V♯`{.Agda} 中的等式，由 `nullPath`{.Agda} 它是零化命题，而[层]{.term-ref #stage}的序满足三分律 `tri∙`{.Agda}，是层化存在量化意义下的。所以 `rec♯`{.Agda} 把一个三分律拆开，交给函数 `go`{.Agda}。
+**引理** (`result`{.Agda}) 两个见证相等。目标是 `V♯`{.Agda} 中的等式，由 `nullPath`{.Agda} 它是零化命题，而[层]{.term-ref #stage}的序满足三分律 `SWO♯.tri∙`{.Agda}，是层化存在量化意义下的。所以 `rec♯`{.Agda} 把一个三分律拆开，交给函数 `go`{.Agda}。
 <!--ja-->
-**補題** (`result`{.Agda}) 二つの証人は等しい。目標は `V♯`{.Agda} の等式であり、`nullPath`{.Agda} により零化命題である。段階の順序は、層化存在量化の意味で、`tri∙`{.Agda} により三分律をみたす。そこで `rec♯`{.Agda} が三分律の一つを開いて関数 `go`{.Agda} に渡す。
+**補題** (`result`{.Agda}) 二つの証人は等しい。目標は `V♯`{.Agda} の等式であり、`nullPath`{.Agda} により零化命題である。段階の順序は、層化存在量化の意味で、`SWO♯.tri∙`{.Agda} により三分律をみたす。そこで `rec♯`{.Agda} が三分律の一つを開いて関数 `go`{.Agda} に渡す。
 <!--/-->
 
 ```agda
@@ -5648,11 +5648,11 @@ The results of the iteration are restated in terms of the hull `M`{.Agda} of the
 ```
 
 <!--en-->
-**Theorem** (`condenses′`{.Agda}) For a set `X`{.Agda} of `L` inside a superadequate stage `Lset lam`{.Agda}, whose hull is elementary in the stage, the Mostowski collapse of the hull is a stage: there is an ordinal `β`{.Agda} such that the collapse image `πX`{.Agda} equals `Lset β`{.Agda}. **Proof** This is the theorem `condenses`{.Agda} of the chapter on condensation, with the hypothesis `pixL`{.Agda} supplied by `Discharge`{.Agda}.
+**Theorem** (`condenses′`{.Agda}) For a set `X`{.Agda} of `L` inside a superadequate stage `Lset lam`{.Agda}, whose hull is elementary in the stage, the Mostowski collapse of the hull is a stage: there is an ordinal `β`{.Agda} such that the collapse image `πX`{.Agda} equals `Lset β`{.Agda}. **Proof** This is the theorem `Condense.condenses`{.Agda} of the chapter on condensation, with the hypothesis `pixL`{.Agda} supplied by `Discharge`{.Agda}.
 <!--zh-->
-**定理** (`condenses′`{.Agda}) 设 `L` 的集合 `X`{.Agda} 位于超充分[层]{.term-ref #stage} `Lset lam`{.Agda} 内，且它的壳在该[层]{.term-ref #stage}中是初等的，则壳的 Mostowski 塌缩是一个[层]{.term-ref #stage}：存在序数 `β`{.Agda}，使塌缩像 `πX`{.Agda} 等于 `Lset β`{.Agda}。**证明** 这就是讲凝聚的那一章的定理 `condenses`{.Agda}，其假设 `pixL`{.Agda} 由 `Discharge`{.Agda} 提供。
+**定理** (`condenses′`{.Agda}) 设 `L` 的集合 `X`{.Agda} 位于超充分[层]{.term-ref #stage} `Lset lam`{.Agda} 内，且它的壳在该[层]{.term-ref #stage}中是初等的，则壳的 Mostowski 塌缩是一个[层]{.term-ref #stage}：存在序数 `β`{.Agda}，使塌缩像 `πX`{.Agda} 等于 `Lset β`{.Agda}。**证明** 这就是讲凝聚的那一章的定理 `Condense.condenses`{.Agda}，其假设 `pixL`{.Agda} 由 `Discharge`{.Agda} 提供。
 <!--ja-->
-**定理** (`condenses′`{.Agda}) `L` の集合 `X`{.Agda} が強化された十分な段階 `Lset lam`{.Agda} の中にあり、その包が段階の中で初等的なら、包の Mostowski 崩壊は段階である。順序数 `β`{.Agda} で、崩壊像 `πX`{.Agda} が `Lset β`{.Agda} に等しいものが存在する。**証明** これは凝縮の章の定理 `condenses`{.Agda} であり、仮定 `pixL`{.Agda} は `Discharge`{.Agda} が供給する。
+**定理** (`condenses′`{.Agda}) `L` の集合 `X`{.Agda} が強化された十分な段階 `Lset lam`{.Agda} の中にあり、その包が段階の中で初等的なら、包の Mostowski 崩壊は段階である。順序数 `β`{.Agda} で、崩壊像 `πX`{.Agda} が `Lset β`{.Agda} に等しいものが存在する。**証明** これは凝縮の章の定理 `Condense.condenses`{.Agda} であり、仮定 `pixL`{.Agda} は `Discharge`{.Agda} が供給する。
 <!--/-->
 
 ```agda

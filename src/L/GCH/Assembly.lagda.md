@@ -58,15 +58,15 @@ open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl
 <!--en-->
 ## Four internal estimates
 
-The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `isZFModel`{.Agda}; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one.
+The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `ModelL.isZFModel`{.Agda}; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one.
 <!--zh-->
 ## 四条内部估计
 
-GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有记录 `isZFModel`{.Agda}；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。
+GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有记录 `ModelL.isZFModel`{.Agda}；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。
 <!--ja-->
 ## 四つの内部評価
 
-GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} にはレコード `isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。
+GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} にはレコード `ModelL.isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。
 <!--/-->
 
 ```agda
@@ -158,19 +158,19 @@ SuccCardExists =
 
 Let `κ`{.Agda} be a constructible ordinal, and let `θ`{.Agda} be an ordinal internal cardinal with `κ ∈ᵗ θ`{.Agda}, which `CardAboveL`{.Agda} provides. The module `Reduce`{.Agda} below turns this into a least cardinal above `κ`{.Agda}. The search space is the small presentation of the ordinal `sucV (θ .fst)`{.Agda}. Its indices stand for the ordinals up to `θ`{.Agda}, and `θ`{.Agda} itself is among them, so the family of candidates is nonempty. The strict well-order of this presentation by membership lets the search find the least candidate.
 
-The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `byCases`{.Agda} of internal excluded middle one level up, and null resizing is what lets us use it.
+The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `Classical.byCases`{.Agda} of internal excluded middle one level up, and null resizing is what lets us use it.
 <!--zh-->
 ## 更大的内部基数存在
 
 设 `κ`{.Agda} 是可构造序数，设 `θ`{.Agda} 是满足 `κ ∈ᵗ θ`{.Agda} 的序数内部基数，它由 `CardAboveL`{.Agda} 提供。下面的模块 `Reduce`{.Agda} 把它化为 `κ`{.Agda} 之上的最小基数。搜索空间是序数 `sucV (θ .fst)`{.Agda} 的小呈现。它的索引代表不超过 `θ`{.Agda} 的序数，`θ`{.Agda} 本身也在其中，所以候选族非空。这个呈现按成员关系构成的严格良序，让搜索得以找到最小的候选。
 
-最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是高一级内部排中律的推论 `byCases`{.Agda}，而零化命题降级使我们能够使用它。
+最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是高一级内部排中律的推论 `Classical.byCases`{.Agda}，而零化命题降级使我们能够使用它。
 <!--ja-->
 ## より大きい内部の基数が存在する
 
 `κ`{.Agda} を構成可能な順序数とし、`θ`{.Agda} を `κ ∈ᵗ θ`{.Agda} を満たす順序数の内部の基数とする。これは `CardAboveL`{.Agda} が与える。以下のモジュール `Reduce`{.Agda} は、これを `κ`{.Agda} より上の最小の基数に変える。探索空間は順序数 `sucV (θ .fst)`{.Agda} の小さな提示である。その添字は `θ`{.Agda} までの順序数を表し、`θ`{.Agda} 自身もその中にあるので、候補の族は空でない。この提示の帰属による狭義の整列順序が、最小の候補の探索を可能にする。
 
-最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが一つ上のレベルの内部排中律の系 `byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
+最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが一つ上のレベルの内部排中律の系 `Classical.byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -223,11 +223,11 @@ The module `LeastCardInjL`{.Agda} of the chapter on cardinals, applied to `θ`{.
 ```
 
 <!--en-->
-**Lemma** (`w-lt`{.Agda}) For indices `m`{.Agda} and `n`{.Agda}, the relation `m < n`{.Agda} of the order holds exactly when the set presented by `m`{.Agda} belongs to the set presented by `n`{.Agda}. Being earlier in the search order thus means being a smaller ordinal.
+**Lemma** (`w-lt`{.Agda}) For indices `m`{.Agda} and `n`{.Agda}, the relation `m W.<∙ n`{.Agda} of the order holds exactly when the set presented by `m`{.Agda} belongs to the set presented by `n`{.Agda}. Being earlier in the search order thus means being a smaller ordinal.
 <!--zh-->
-**引理** (`w-lt`{.Agda}) 对索引 `m`{.Agda} 与 `n`{.Agda}，序关系 `m < n`{.Agda} 成立，恰当 `m`{.Agda} 所呈现的集合属于 `n`{.Agda} 所呈现的集合。所以在搜索序中靠前，就是序数更小。
+**引理** (`w-lt`{.Agda}) 对索引 `m`{.Agda} 与 `n`{.Agda}，序关系 `m W.<∙ n`{.Agda} 成立，恰当 `m`{.Agda} 所呈现的集合属于 `n`{.Agda} 所呈现的集合。所以在搜索序中靠前，就是序数更小。
 <!--ja-->
-**補題** (`w-lt`{.Agda}) 添字 `m`{.Agda} と `n`{.Agda} について、順序の関係 `m < n`{.Agda} が成り立つのは、`m`{.Agda} が提示する集合が `n`{.Agda} が提示する集合に属するときに限る。したがって探索の順序で前にあることは、より小さい順序数であることを意味する。
+**補題** (`w-lt`{.Agda}) 添字 `m`{.Agda} と `n`{.Agda} について、順序の関係 `m W.<∙ n`{.Agda} が成り立つのは、`m`{.Agda} が提示する集合が `n`{.Agda} が提示する集合に属するときに限る。したがって探索の順序で前にあることは、より小さい順序数であることを意味する。
 <!--/-->
 
 ```agda
@@ -402,11 +402,11 @@ Fix an index `m`{.Agda} and a proof `lm`{.Agda} that `m`{.Agda} is a least candi
 ```
 
 <!--en-->
-**Lemma** (`δ-min`{.Agda}) Leastness of the index says that no earlier index is a candidate: if `b`{.Agda} is a candidate, then `b < m`{.Agda} is refuted.
+**Lemma** (`δ-min`{.Agda}) Leastness of the index says that no earlier index is a candidate: if `b`{.Agda} is a candidate, then `b W.<∙ m`{.Agda} is refuted.
 <!--zh-->
-**引理** (`δ-min`{.Agda}) 索引的最小性说，没有更靠前的索引是候选：若 `b`{.Agda} 是候选，则 `b < m`{.Agda} 被反驳。
+**引理** (`δ-min`{.Agda}) 索引的最小性说，没有更靠前的索引是候选：若 `b`{.Agda} 是候选，则 `b W.<∙ m`{.Agda} 被反驳。
 <!--ja-->
-**補題** (`δ-min`{.Agda}) 添字の最小性は、より前の添字が候補になることはないと述べる。`b`{.Agda} が候補なら、`b < m`{.Agda} は反証される。
+**補題** (`δ-min`{.Agda}) 添字の最小性は、より前の添字が候補になることはないと述べる。`b`{.Agda} が候補なら、`b W.<∙ m`{.Agda} は反証される。
 <!--/-->
 
 ```agda
@@ -549,11 +549,11 @@ The candidate predicate at `b`{.Agda} is obtained by transporting the cardinalit
 ```
 
 <!--en-->
-Finally, the membership of `c`{.Agda} in `δ`{.Agda} is converted into the strict order of the search space by `w-lt`{.Agda}, so `b < m`{.Agda}, against the leastness of `m`{.Agda}.
+Finally, the membership of `c`{.Agda} in `δ`{.Agda} is converted into the strict order of the search space by `w-lt`{.Agda}, so `b W.<∙ m`{.Agda}, against the leastness of `m`{.Agda}.
 <!--zh-->
-最后，`c`{.Agda} 属于 `δ`{.Agda} 的关系由 `w-lt`{.Agda} 转换为搜索空间的严格序，得到 `b < m`{.Agda}，与 `m`{.Agda} 的最小性矛盾。
+最后，`c`{.Agda} 属于 `δ`{.Agda} 的关系由 `w-lt`{.Agda} 转换为搜索空间的严格序，得到 `b W.<∙ m`{.Agda}，与 `m`{.Agda} 的最小性矛盾。
 <!--ja-->
-最後に、`c`{.Agda} が `δ`{.Agda} に属することを `w-lt`{.Agda} によって探索空間の狭義の順序に変換すると `b < m`{.Agda} が得られ、これは `m`{.Agda} の最小性に反する。
+最後に、`c`{.Agda} が `δ`{.Agda} に属することを `w-lt`{.Agda} によって探索空間の狭義の順序に変換すると `b W.<∙ m`{.Agda} が得られ、これは `m`{.Agda} の最小性に反する。
 <!--/-->
 
 ```agda
@@ -714,11 +714,11 @@ First, `z`{.Agda} is constructible: it belongs to the constructible set `y`{.Agd
 ```
 
 <!--en-->
-Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ⊆ κ`{.Agda}, by `℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda} into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
+Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ModelL.⊆ˢ κ`{.Agda}, by `ModelL.℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda} into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
 <!--zh-->
-第二步，幂集的规格由 `℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ⊆ κ`{.Agda}，传输把假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
+第二步，幂集的规格由 `ModelL.℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ModelL.⊆ˢ κ`{.Agda}，传输把假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
 <!--ja-->
-第二に、冪集合の仕様が `℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ⊆ κ`{.Agda} と同一視し、輸送によって仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
+第二に、冪集合の仕様が `ModelL.℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ModelL.⊆ˢ κ`{.Agda} と同一視し、輸送によって仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
 <!--/-->
 
 ```agda
@@ -804,11 +804,11 @@ No injection of `δ`{.Agda} into `κ`{.Agda} can exist, because `δ`{.Agda} is a
 ```
 
 <!--en-->
-Once a local witness is exposed, with the ordinality of `β`{.Agda}, the landing `y ∈ Lset β`{.Agda} and a coded injection `β ↪ κ`{.Agda}, the function `place`{.Agda} compares `β`{.Agda} with `δ`{.Agda} by trichotomy and shows that `y`{.Agda} already lies in `Lset δ`{.Agda}.
+Once a local witness is exposed, with the ordinality of `β`{.Agda}, the landing `y ∈ Lset β`{.Agda} and a coded injection `InjL β κ`{.Agda}, the function `place`{.Agda} compares `β`{.Agda} with `δ`{.Agda} by trichotomy and shows that `y`{.Agda} already lies in `Lset δ`{.Agda}.
 <!--zh-->
-一旦局部见证露出，即 `β`{.Agda} 的序数性、落点 `y ∈ Lset β`{.Agda} 与编码单射 `β ↪ κ`{.Agda}，函数 `place`{.Agda} 就用三分律比较 `β`{.Agda} 与 `δ`{.Agda}，并证明 `y`{.Agda} 已经落在 `Lset δ`{.Agda} 中。
+一旦局部见证露出，即 `β`{.Agda} 的序数性、落点 `y ∈ Lset β`{.Agda} 与编码单射 `InjL β κ`{.Agda}，函数 `place`{.Agda} 就用三分律比较 `β`{.Agda} 与 `δ`{.Agda}，并证明 `y`{.Agda} 已经落在 `Lset δ`{.Agda} 中。
 <!--ja-->
-局所的な証人、すなわち `β`{.Agda} の順序数性、着地 `y ∈ Lset β`{.Agda}、符号化された単射 `β ↪ κ`{.Agda} が現れたら、関数 `place`{.Agda} が `β`{.Agda} と `δ`{.Agda} を三分律で比べ、`y`{.Agda} がすでに `Lset δ`{.Agda} に入ることを示す。
+局所的な証人、すなわち `β`{.Agda} の順序数性、着地 `y ∈ Lset β`{.Agda}、符号化された単射 `InjL β κ`{.Agda} が現れたら、関数 `place`{.Agda} が `β`{.Agda} と `δ`{.Agda} を三分律で比べ、`y`{.Agda} がすでに `Lset δ`{.Agda} に入ることを示す。
 <!--/-->
 
 ```agda
@@ -891,19 +891,19 @@ The inclusion `δ⊆β`{.Agda} is the transitivity of the ordinal `β`{.Agda}, a
 <!--en-->
 ## Coding the power set below the successor
 
-The power-set comparison follows from the chain `𝒫 κ ↪ Lset δ ↪ δ`{.Agda}. The first arrow holds because every member of the power set lies in `Lset δ`{.Agda}, and the second counts the stage by `δ`{.Agda}. No stage index is chosen uniformly for the members of `𝒫 κ`{.Agda}.
+The power-set comparison composes two coded injections through the stage `Lδ`{.Agda} at `δ`{.Agda}, namely `InjL (𝒫 κ) Lδ`{.Agda} and `InjL Lδ δ`{.Agda}. The first holds because every member of the power set lies in `Lset δ`{.Agda}, and the second counts the stage by `δ`{.Agda}. No stage index is chosen uniformly for the members of `𝒫 κ`{.Agda}.
 
 **Lemma** (`power-into-succ`{.Agda}) Let `zf`{.Agda} be a model satisfying the stage-counting and bounded-subset estimates, and let `δ`{.Agda} be a successor cardinal of `κ`{.Agda}. Then the power set `𝒫 κ`{.Agda} injects into `δ`{.Agda} by a coded injection.
 <!--zh-->
 ## 在后继之下对幂集编码
 
-幂集的比较来自链 `𝒫 κ ↪ Lset δ ↪ δ`{.Agda}。第一个箭头成立，因为幂集的每个元素都落在 `Lset δ`{.Agda} 中；第二个箭头由 `δ`{.Agda} 为该层计数。并不为 `𝒫 κ`{.Agda} 的元素统一选取层的索引。
+幂集的比较经过 `δ`{.Agda} 处的层 `Lδ`{.Agda} 复合两个编码单射，即 `InjL (𝒫 κ) Lδ`{.Agda} 与 `InjL Lδ δ`{.Agda}。第一个成立，因为幂集的每个元素都落在 `Lset δ`{.Agda} 中；第二个由 `δ`{.Agda} 为该层计数。并不为 `𝒫 κ`{.Agda} 的元素统一选取层的索引。
 
 **引理** (`power-into-succ`{.Agda}) 设 `zf`{.Agda} 是满足层计数估计与有界子集估计的模型，设 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数。则幂集 `𝒫 κ`{.Agda} 通过一个编码单射单射到 `δ`{.Agda} 中。
 <!--ja-->
 ## 後続基数の下での冪集合の符号化
 
-冪集合の比較は鎖 `𝒫 κ ↪ Lset δ ↪ δ`{.Agda} から従う。最初の矢印は、冪集合のすべての要素が `Lset δ`{.Agda} に入ることから成り立ち、二番目の矢印は `δ`{.Agda} によってその段階を数える。`𝒫 κ`{.Agda} の要素に対して段階の添字を一様に選ぶことはしない。
+冪集合の比較は、`δ`{.Agda} での段階 `Lδ`{.Agda} を経由して二つの符号化された単射 `InjL (𝒫 κ) Lδ`{.Agda} と `InjL Lδ δ`{.Agda} を合成する。最初の単射は、冪集合のすべての要素が `Lset δ`{.Agda} に入ることから成り立ち、二番目の単射は `δ`{.Agda} によってその段階を数える。`𝒫 κ`{.Agda} の要素に対して段階の添字を一様に選ぶことはしない。
 
 **補題** (`power-into-succ`{.Agda}) `zf`{.Agda} を段階の計数の評価と有界部分集合の評価を満たすモデルとし、`δ`{.Agda} を `κ`{.Agda} の後続基数とする。このとき冪集合 `𝒫 κ`{.Agda} は符号化された単射によって `δ`{.Agda} へ単射に入る。
 <!--/-->
@@ -975,19 +975,19 @@ power-into-succ zf scc ibs κ ordκ cardκ κ∉ω δ sc@(ordδ , _ , κ∈δ , 
 <!--en-->
 ## The generalized continuum hypothesis
 
-The final theorem keeps the two directions of GCH logically separate. Stage counting and the bounded-subset estimate give `𝒫 κ ↪ δ`{.Agda}. Only after that injection is available does the conditional estimate `SuccIntoPower`{.Agda} apply, and it gives `δ ↪ 𝒫 κ`{.Agda}.
+The final theorem keeps the two directions of GCH logically separate. Stage counting and the bounded-subset estimate give `InjL (𝒫 κ) δ`{.Agda}. Only after that injection is available does the conditional estimate `SuccIntoPower`{.Agda} apply, and it gives `InjL δ (𝒫 κ)`{.Agda}.
 
 **Theorem** (`gch-from-internal-bill`{.Agda}) The three estimates `StageCountedCoded`{.Agda}, `InternalBoundedSubset`{.Agda} and `SuccIntoPower`{.Agda}, together with the proved `SuccCardExists`{.Agda}, imply `GCHStatement`{.Agda} for every model `zf`{.Agda}.
 <!--zh-->
 ## 广义连续统假设
 
-最后的定理让 GCH 的两个方向在逻辑上保持分开。层计数与有界子集估计给出 `𝒫 κ ↪ δ`{.Agda}。只有在得到这个单射之后，条件性估计 `SuccIntoPower`{.Agda} 才适用，并给出 `δ ↪ 𝒫 κ`{.Agda}。
+最后的定理让 GCH 的两个方向在逻辑上保持分开。层计数与有界子集估计给出 `InjL (𝒫 κ) δ`{.Agda}。只有在得到这个单射之后，条件性估计 `SuccIntoPower`{.Agda} 才适用，并给出 `InjL δ (𝒫 κ)`{.Agda}。
 
 **定理** (`gch-from-internal-bill`{.Agda}) 三条估计 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda} 与 `SuccIntoPower`{.Agda}，连同已证明的 `SuccCardExists`{.Agda}，对每个模型 `zf`{.Agda} 蕴涵 `GCHStatement`{.Agda}。
 <!--ja-->
 ## 一般連続体仮説
 
-最後の定理は、GCH の二つの向きを論理的に分けたままにする。段階の計数と有界部分集合の評価が `𝒫 κ ↪ δ`{.Agda} を与える。その単射が得られて初めて条件つきの評価 `SuccIntoPower`{.Agda} が適用でき、`δ ↪ 𝒫 κ`{.Agda} を与える。
+最後の定理は、GCH の二つの向きを論理的に分けたままにする。段階の計数と有界部分集合の評価が `InjL (𝒫 κ) δ`{.Agda} を与える。その単射が得られて初めて条件つきの評価 `SuccIntoPower`{.Agda} が適用でき、`InjL δ (𝒫 κ)`{.Agda} を与える。
 
 **定理** (`gch-from-internal-bill`{.Agda}) 三つの評価 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda}、`SuccIntoPower`{.Agda} と、証明済みの `SuccCardExists`{.Agda} から、各モデル `zf`{.Agda} について `GCHStatement`{.Agda} が従う。
 <!--/-->
@@ -1000,11 +1000,11 @@ gch-from-internal-bill :
 ```
 
 <!--en-->
-**Proof** The theorem `succCardExists`{.Agda} gives only a sheaf existential of a successor cardinal `δ`{.Agda}, so `map♯`{.Agda} works inside each local branch. The function `step`{.Agda} keeps the successor-cardinal data `sc`{.Agda}, constructs the coded injection `𝒫 κ ↪ δ`{.Agda}, and passes it to the conditional estimate to obtain the coded injection `δ ↪ 𝒫 κ`{.Agda}.
+**Proof** The theorem `succCardExists`{.Agda} gives only a sheaf existential of a successor cardinal `δ`{.Agda}, so `map♯`{.Agda} works inside each local branch. The function `step`{.Agda} keeps the successor-cardinal data `sc`{.Agda}, constructs the coded injection `InjL (𝒫 κ) δ`{.Agda}, and passes it to the conditional estimate to obtain the coded injection `InjL δ (𝒫 κ)`{.Agda}.
 <!--zh-->
-**证明** 定理 `succCardExists`{.Agda} 只给出后继基数 `δ`{.Agda} 的层化存在量化，所以 `map♯`{.Agda} 在每个局部分支内部工作。函数 `step`{.Agda} 保留后继基数的数据 `sc`{.Agda}，构造编码单射 `𝒫 κ ↪ δ`{.Agda}，并把它交给条件性估计，得到编码单射 `δ ↪ 𝒫 κ`{.Agda}。
+**证明** 定理 `succCardExists`{.Agda} 只给出后继基数 `δ`{.Agda} 的层化存在量化，所以 `map♯`{.Agda} 在每个局部分支内部工作。函数 `step`{.Agda} 保留后继基数的数据 `sc`{.Agda}，构造编码单射 `InjL (𝒫 κ) δ`{.Agda}，并把它交给条件性估计，得到编码单射 `InjL δ (𝒫 κ)`{.Agda}。
 <!--ja-->
-**証明** 定理 `succCardExists`{.Agda} が与えるのは後続基数 `δ`{.Agda} の層化存在量化だけなので、`map♯`{.Agda} は各局所的な分岐の内側で働く。関数 `step`{.Agda} は後続基数のデータ `sc`{.Agda} を保ち、符号化された単射 `𝒫 κ ↪ δ`{.Agda} を構成し、それを条件つきの評価に渡して、符号化された単射 `δ ↪ 𝒫 κ`{.Agda} を得る。
+**証明** 定理 `succCardExists`{.Agda} が与えるのは後続基数 `δ`{.Agda} の層化存在量化だけなので、`map♯`{.Agda} は各局所的な分岐の内側で働く。関数 `step`{.Agda} は後続基数のデータ `sc`{.Agda} を保ち、符号化された単射 `InjL (𝒫 κ) δ`{.Agda} を構成し、それを条件つきの評価に渡して、符号化された単射 `InjL δ (𝒫 κ)`{.Agda} を得る。
 <!--/-->
 
 ```agda

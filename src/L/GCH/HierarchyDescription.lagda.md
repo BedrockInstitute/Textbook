@@ -230,7 +230,7 @@ The chain of successor conditions ends with the last pair of positions.
 <!--en-->
 ## Read lemmas
 
-The formulas above are useful only together with lemmas that translate between their satisfaction and the facts they express. For each building block we prove a pair of such read lemmas. The one whose name ends in `-out`{.Agda} extracts the facts from the satisfaction, and the one whose name ends in `-in`{.Agda} proves the formula satisfied from the facts. Both are proved for an arbitrary environment `γ`{.Agda}, and the positions are parameters of the submodule that collects them.
+The formulas above are useful only together with lemmas that translate between their satisfaction and the facts they express. For each building block we prove a pair of such read lemmas. The one whose name ends in `-out` extracts the facts from the satisfaction, and the one whose name ends in `-in` proves the formula satisfied from the facts. Both are proved for an arbitrary environment `γ`{.Agda}, and the positions are parameters of the submodule that collects them.
 
 ### The numerals
 
@@ -238,7 +238,7 @@ The first block pins down the ten tag positions. Its read lemmas translate betwe
 <!--zh-->
 ## 读引理
 
-上面的公式只有配上读引理才有用，读引理在公式的满足关系与它所表达的事实之间互相翻译。对每个基本部件，我们证明一对这样的读引理。名字以 `-out`{.Agda} 结尾的从满足关系中提取事实，名字以 `-in`{.Agda} 结尾的则由事实证明公式被满足。两者都对任意环境 `γ`{.Agda} 证明，位置是收集它们的子模块的参数。
+上面的公式只有配上读引理才有用，读引理在公式的满足关系与它所表达的事实之间互相翻译。对每个基本部件，我们证明一对这样的读引理。名字以 `-out` 结尾的从满足关系中提取事实，名字以 `-in` 结尾的则由事实证明公式被满足。两者都对任意环境 `γ`{.Agda} 证明，位置是收集它们的子模块的参数。
 
 ### 数码
 
@@ -246,7 +246,7 @@ The first block pins down the ten tag positions. Its read lemmas translate betwe
 <!--ja-->
 ## 読み補題
 
-上の論理式が役に立つのは、その充足関係と、それが表す事実との間を翻訳する補題と一緒のときだけである。各部品について、そのような読み補題の対を証明する。名前が `-out`{.Agda} で終わるものは充足関係から事実を取り出し、名前が `-in`{.Agda} で終わるものは事実から論理式が充足されることを証明する。どちらも任意の環境 `γ`{.Agda} について証明され、位置はそれらを集めるサブモジュールの引数である。
+上の論理式が役に立つのは、その充足関係と、それが表す事実との間を翻訳する補題と一緒のときだけである。各部品について、そのような読み補題の対を証明する。名前が `-out` で終わるものは充足関係から事実を取り出し、名前が `-in` で終わるものは事実から論理式が充足されることを証明する。どちらも任意の環境 `γ`{.Agda} について証明され、位置はそれらを集めるサブモジュールの引数である。
 
 ### 数項
 
@@ -2085,11 +2085,11 @@ The tags come from the pinning conjunct by `pins-out`{.Agda}.
 ```
 
 <!--en-->
-**Proof** The satisfaction is a pair of the ordinal part `ho`{.Agda} and the erased part `hφ`{.Agda}. By `erase-inv`{.Agda}, the erased part is a satisfaction of `three`{.Agda}, which `go`{.Agda} consumes.
+**Proof** The satisfaction is a pair of the ordinal part `ho`{.Agda} and the erased part `hφ`{.Agda}. By `Cnt.erase-inv`{.Agda}, the erased part is a satisfaction of `three`{.Agda}, which `go`{.Agda} consumes.
 <!--zh-->
-**证明** 满足关系是序数部分 `ho`{.Agda} 与擦除部分 `hφ`{.Agda} 的有序对。由 `erase-inv`{.Agda}，擦除部分是 `three`{.Agda} 的满足关系，由 `go`{.Agda} 消去。
+**证明** 满足关系是序数部分 `ho`{.Agda} 与擦除部分 `hφ`{.Agda} 的有序对。由 `Cnt.erase-inv`{.Agda}，擦除部分是 `three`{.Agda} 的满足关系，由 `go`{.Agda} 消去。
 <!--ja-->
-**証明** 充足関係は、順序数の部分 `ho`{.Agda} と消去された部分 `hφ`{.Agda} の対である。`erase-inv`{.Agda} により、消去された部分は `three`{.Agda} の充足関係であり、`go`{.Agda} がそれを消費する。
+**証明** 充足関係は、順序数の部分 `ho`{.Agda} と消去された部分 `hφ`{.Agda} の対である。`Cnt.erase-inv`{.Agda} により、消去された部分は `three`{.Agda} の充足関係であり、`go`{.Agda} がそれを消費する。
 <!--/-->
 
 ```agda
@@ -2495,11 +2495,11 @@ The numerals 2 and 1 follow, and the innermost application supplies the numeral 
 ```
 
 <!--en-->
-By `erase-inv`{.Agda}, the satisfaction of `three`{.Agda} is a satisfaction of the embedded erased formula.
+By `Cnt.erase-inv`{.Agda}, the satisfaction of `three`{.Agda} is a satisfaction of the embedded erased formula.
 <!--zh-->
-由 `erase-inv`{.Agda}，`three`{.Agda} 的满足关系就是嵌入后的擦除公式的满足关系。
+由 `Cnt.erase-inv`{.Agda}，`three`{.Agda} 的满足关系就是嵌入后的擦除公式的满足关系。
 <!--ja-->
-`erase-inv`{.Agda} により、`three`{.Agda} の充足関係は、埋め込まれた消去後の論理式の充足関係である。
+`Cnt.erase-inv`{.Agda} により、`three`{.Agda} の充足関係は、埋め込まれた消去後の論理式の充足関係である。
 <!--/-->
 
 ```agda

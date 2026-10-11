@@ -245,11 +245,11 @@ Two further projections are passed unchanged to the hull modules: the closure of
 ```
 
 <!--en-->
-**Lemma** (`y∈Lλ`{.Agda}) The set `y`{.Agda} belongs to the stage `Lset lam`{.Agda}. **Proof** Since `α₀ ∈ lam`{.Agda}, the monotonicity `Lset-mono`{.Agda} of stages gives `Lset α₀ ⊆ Lset lam`{.Agda}, and we apply it to `y ∈ Lset α₀`{.Agda}. No ordinality of `y`{.Agda} is needed.
+**Lemma** (`y∈Lλ`{.Agda}) The set `y`{.Agda} belongs to the stage `Lset lam`{.Agda}. **Proof** Since `α₀ ∈ lam`{.Agda}, the monotonicity `Lset-mono`{.Agda} of stages says that every member of `Lset α₀`{.Agda} belongs to `Lset lam`{.Agda}, and we apply it to `y ∈ Lset α₀`{.Agda}. No ordinality of `y`{.Agda} is needed.
 <!--zh-->
-**引理** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} 属于层 `Lset lam`{.Agda}。**证明** 由 `α₀ ∈ lam`{.Agda}，各层的单调性 `Lset-mono`{.Agda} 给出 `Lset α₀ ⊆ Lset lam`{.Agda}，我们把它用于 `y ∈ Lset α₀`{.Agda}。这里不需要 `y`{.Agda} 是序数。
+**引理** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} 属于层 `Lset lam`{.Agda}。**证明** 由 `α₀ ∈ lam`{.Agda}，各层的单调性 `Lset-mono`{.Agda} 说明 `Lset α₀`{.Agda} 的每个元素都属于 `Lset lam`{.Agda}，我们把它用于 `y ∈ Lset α₀`{.Agda}。这里不需要 `y`{.Agda} 是序数。
 <!--ja-->
-**補題** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} は段階 `Lset lam`{.Agda} に属する。**証明** `α₀ ∈ lam`{.Agda} なので、段階の単調性 `Lset-mono`{.Agda} が `Lset α₀ ⊆ Lset lam`{.Agda} を与え、これを `y ∈ Lset α₀`{.Agda} に適用する。`y`{.Agda} が順序数であることは要らない。
+**補題** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} は段階 `Lset lam`{.Agda} に属する。**証明** `α₀ ∈ lam`{.Agda} なので、段階の単調性 `Lset-mono`{.Agda} により `Lset α₀`{.Agda} のすべての要素は `Lset lam`{.Agda} に属し、これを `y ∈ Lset α₀`{.Agda} に適用する。`y`{.Agda} が順序数であることは要らない。
 <!--/-->
 
 ```agda
@@ -273,17 +273,17 @@ Two further projections are passed unchanged to the hull modules: the closure of
 <!--en-->
 **Construction** (`UK`{.Agda} `X`{.Agda})
 
-- `UK`{.Agda} The module `UnionKit`{.Agda} builds the start set, the union of `Lset κ`{.Agda} and the singleton of `y`{.Agda}, inside `Lset lam`{.Agda}, and proves what the hull argument needs of it. The set lies in `Lset lam`{.Agda} (`X⊆Lλ`{.Agda}) and `∅`{.Agda} belongs to `lam`{.Agda} (`∅∈λ`{.Agda}). The inclusion `Lα∈X`{.Agda} and the membership `x∈X`{.Agda} say that `Lset κ`{.Agda} is included in the set and that `y`{.Agda} belongs to it. By `X-mem`{.Agda} and `sgl≡`{.Agda}, a member of the set lies, in the sheaf-existential sense, in `Lset κ`{.Agda} or equals `y`{.Agda}. Finally `Xtr`{.Agda} says that the set is transitive: members of `Lset κ`{.Agda} stay in it, and members of `y`{.Agda} lie in `Lset κ`{.Agda} by `y⊆Lκ`{.Agda}. Transitivity is what lets the collapse fix `y`{.Agda}.
+- `UK`{.Agda} The module `UnionKit`{.Agda} builds the start set, the union of `Lset κ`{.Agda} and the singleton of `y`{.Agda}, inside `Lset lam`{.Agda}, and proves what the hull argument needs of it. The set lies in `Lset lam`{.Agda} (`X⊆Lλ`{.Agda}) and the empty set belongs to `lam`{.Agda} (`∅∈λ`{.Agda}). The inclusion `Lα∈X`{.Agda} and the membership `x∈X`{.Agda} say that `Lset κ`{.Agda} is included in the set and that `y`{.Agda} belongs to it. By `X-mem`{.Agda} and `sgl≡`{.Agda}, a member of the set lies, in the sheaf-existential sense, in `Lset κ`{.Agda} or equals `y`{.Agda}. Finally `Xtr`{.Agda} says that the set is transitive: members of `Lset κ`{.Agda} stay in it, and members of `y`{.Agda} lie in `Lset κ`{.Agda} by `y⊆Lκ`{.Agda}. Transitivity is what lets the collapse fix `y`{.Agda}.
 - `X`{.Agda} The start set itself, as an ambient set.
 <!--zh-->
 **构造** (`UK`{.Agda} `X`{.Agda})
 
-- `UK`{.Agda} 模块 `UnionKit`{.Agda} 在 `Lset lam`{.Agda} 内构造起始集合，即 `Lset κ`{.Agda} 与 `y`{.Agda} 的单元素集之并，并证明壳论证对它所需要的性质。该集合位于 `Lset lam`{.Agda} 之内 (`X⊆Lλ`{.Agda})，且 `∅`{.Agda} 属于 `lam`{.Agda} (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} 与成员关系 `x∈X`{.Agda} 说明 `Lset κ`{.Agda} 包含于该集合，且 `y`{.Agda} 属于它。由 `X-mem`{.Agda} 与 `sgl≡`{.Agda}，该集合的元素在层化存在量化的意义下属于 `Lset κ`{.Agda} 或等于 `y`{.Agda}。最后 `Xtr`{.Agda} 说该集合是传递集：`Lset κ`{.Agda} 的元素仍在其中，而 `y`{.Agda} 的元素由 `y⊆Lκ`{.Agda} 属于 `Lset κ`{.Agda}。传递性正是塌缩得以固定 `y`{.Agda} 的原因。
+- `UK`{.Agda} 模块 `UnionKit`{.Agda} 在 `Lset lam`{.Agda} 内构造起始集合，即 `Lset κ`{.Agda} 与 `y`{.Agda} 的单元素集之并，并证明壳论证对它所需要的性质。该集合位于 `Lset lam`{.Agda} 之内 (`X⊆Lλ`{.Agda})，且空集属于 `lam`{.Agda} (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} 与成员关系 `x∈X`{.Agda} 说明 `Lset κ`{.Agda} 包含于该集合，且 `y`{.Agda} 属于它。由 `X-mem`{.Agda} 与 `sgl≡`{.Agda}，该集合的元素在层化存在量化的意义下属于 `Lset κ`{.Agda} 或等于 `y`{.Agda}。最后 `Xtr`{.Agda} 说该集合是传递集：`Lset κ`{.Agda} 的元素仍在其中，而 `y`{.Agda} 的元素由 `y⊆Lκ`{.Agda} 属于 `Lset κ`{.Agda}。传递性正是塌缩得以固定 `y`{.Agda} 的原因。
 - `X`{.Agda} 起始集合本身，作为环境集合。
 <!--ja-->
 **構成** (`UK`{.Agda} `X`{.Agda})
 
-- `UK`{.Agda} モジュール `UnionKit`{.Agda} は、`Lset κ`{.Agda} と `y`{.Agda} の一元集合の合併である始集合を `Lset lam`{.Agda} の内部に作り、包の議論がそれに必要とする性質を証明する。この集合は `Lset lam`{.Agda} の内部にあり (`X⊆Lλ`{.Agda})、`∅`{.Agda} は `lam`{.Agda} に属する (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} と所属 `x∈X`{.Agda} は、`Lset κ`{.Agda} がこの集合に含まれ、`y`{.Agda} がそれに属することを述べる。`X-mem`{.Agda} と `sgl≡`{.Agda} により、この集合の要素は層化存在量化の意味で `Lset κ`{.Agda} に属するか `y`{.Agda} に等しい。最後に `Xtr`{.Agda} はこの集合が推移的であることを述べる。`Lset κ`{.Agda} の要素はその中にとどまり、`y`{.Agda} の要素は `y⊆Lκ`{.Agda} により `Lset κ`{.Agda} に属する。推移性こそが、崩壊が `y`{.Agda} を動かさない理由である。
+- `UK`{.Agda} モジュール `UnionKit`{.Agda} は、`Lset κ`{.Agda} と `y`{.Agda} の一元集合の合併である始集合を `Lset lam`{.Agda} の内部に作り、包の議論がそれに必要とする性質を証明する。この集合は `Lset lam`{.Agda} の内部にあり (`X⊆Lλ`{.Agda})、空集合は `lam`{.Agda} に属する (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} と所属 `x∈X`{.Agda} は、`Lset κ`{.Agda} がこの集合に含まれ、`y`{.Agda} がそれに属することを述べる。`X-mem`{.Agda} と `sgl≡`{.Agda} により、この集合の要素は層化存在量化の意味で `Lset κ`{.Agda} に属するか `y`{.Agda} に等しい。最後に `Xtr`{.Agda} はこの集合が推移的であることを述べる。`Lset κ`{.Agda} の要素はその中にとどまり、`y`{.Agda} の要素は `y⊆Lκ`{.Agda} により `Lset κ`{.Agda} に属する。推移性こそが、崩壊が `y`{.Agda} を動かさない理由である。
 - `X`{.Agda} 始集合そのもの。周囲の集合として扱う。
 <!--/-->
 
@@ -312,11 +312,11 @@ To count the start set we need the same union presented inside the constructible
 ```
 
 <!--en-->
-**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in `Ω♯⁺ ℓ`{.Agda} are equal when each implies the other (`Ω♯⁺≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
+**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} are equal when each implies the other (`Ω♯⁺≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 `Ω♯⁺ ℓ`{.Agda} 中的两个真值若互相蕴涵则相等 (`Ω♯⁺≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
+**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} 中的两个真值若互相蕴涵则相等 (`Ω♯⁺≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、`Ω♯⁺ ℓ`{.Agda} の二つの真理値は互いに他を含意すれば等しい (`Ω♯⁺≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
+**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、[Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} の二つの真理値は互いに他を含意すれば等しい (`Ω♯⁺≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
 <!--/-->
 
 ```agda
@@ -592,13 +592,13 @@ internal-bounded-subset κ oκ cκ κ∉ω y y⊆κ =
 <!--en-->
 ## Recap
 
-The chapter placed a subset `y`{.Agda} of an infinite internal cardinal `κ`{.Agda} in a stage whose index injects into `κ`{.Agda}. The start set `Lset κ ∪ {y}`{.Agda} is transitive and constructible; the stage estimate, the singleton, the tagged union and the square law count it by `κ`{.Agda}; the counting of hulls carries the bound to the Skolem hull; and the module `Site`{.Agda} identifies the collapse of the hull with a stage `Lset β`{.Agda} that contains `y`{.Agda}, because the collapse fixes `y`{.Agda}. The theorem `internal-bounded-subset`{.Agda} states the result as a sheaf existential.
+The chapter placed a subset `y`{.Agda} of an infinite internal cardinal `κ`{.Agda} in a stage whose index injects into `κ`{.Agda}. The start set `X`{.Agda}, the union of `Lset κ`{.Agda} and the singleton of `y`{.Agda}, is transitive and constructible; the stage estimate, the singleton, the tagged union and the square law count it by `κ`{.Agda}; the counting of hulls carries the bound to the Skolem hull; and the module `Site`{.Agda} identifies the collapse of the hull with a stage `Lset β`{.Agda} that contains `y`{.Agda}, because the collapse fixes `y`{.Agda}. The theorem `internal-bounded-subset`{.Agda} states the result as a sheaf existential.
 <!--zh-->
 ## 小结
 
-本章把无穷内部基数 `κ`{.Agda} 的子集 `y`{.Agda} 放进一个索引可单射到 `κ`{.Agda} 的层中。起始集合 `Lset κ ∪ {y}`{.Agda} 是传递的、可构造的；层估计、单元素集、带标签的并与平方律用 `κ`{.Agda} 对它计数；壳的计数把这个界带到 Skolem 壳上；模块 `Site`{.Agda} 则把壳的塌缩等同于包含 `y`{.Agda} 的层 `Lset β`{.Agda}，因为塌缩固定 `y`{.Agda}。定理 `internal-bounded-subset`{.Agda} 把结果陈述为层化存在量化。
+本章把无穷内部基数 `κ`{.Agda} 的子集 `y`{.Agda} 放进一个索引可单射到 `κ`{.Agda} 的层中。起始集合 `X`{.Agda}，即 `Lset κ`{.Agda} 与 `y`{.Agda} 的单元素集之并，是传递的、可构造的；层估计、单元素集、带标签的并与平方律用 `κ`{.Agda} 对它计数；壳的计数把这个界带到 Skolem 壳上；模块 `Site`{.Agda} 则把壳的塌缩等同于包含 `y`{.Agda} 的层 `Lset β`{.Agda}，因为塌缩固定 `y`{.Agda}。定理 `internal-bounded-subset`{.Agda} 把结果陈述为层化存在量化。
 <!--ja-->
 ## まとめ
 
-本章は、無限な内部基数 `κ`{.Agda} の部分集合 `y`{.Agda} を、添字が `κ`{.Agda} へ単射に入る段階の中に置いた。始集合 `Lset κ ∪ {y}`{.Agda} は推移的かつ構成可能であり、段階の評価、一元集合、タグ付き合併、平方律がそれを `κ`{.Agda} で数え、包の計数がこの上界を Skolem 包へ運び、モジュール `Site`{.Agda} が、包の崩壊を `y`{.Agda} を含む段階 `Lset β`{.Agda} と同一視する。崩壊が `y`{.Agda} を動かさないからである。定理 `internal-bounded-subset`{.Agda} は結果を層化存在量化として述べる。
+本章は、無限な内部基数 `κ`{.Agda} の部分集合 `y`{.Agda} を、添字が `κ`{.Agda} へ単射に入る段階の中に置いた。`Lset κ`{.Agda} と `y`{.Agda} の一元集合の合併である始集合 `X`{.Agda} は推移的かつ構成可能であり、段階の評価、一元集合、タグ付き合併、平方律がそれを `κ`{.Agda} で数え、包の計数がこの上界を Skolem 包へ運び、モジュール `Site`{.Agda} が、包の崩壊を `y`{.Agda} を含む段階 `Lset β`{.Agda} と同一視する。崩壊が `y`{.Agda} を動かさないからである。定理 `internal-bounded-subset`{.Agda} は結果を層化存在量化として述べる。
 <!--/-->

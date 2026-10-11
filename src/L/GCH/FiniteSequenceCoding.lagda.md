@@ -1884,11 +1884,11 @@ Membership in `seqL α`{.Agda} gives a representation. First `seqL-out`{.Agda} g
 ```
 
 <!--en-->
-The graph formula `fo`{.Agda} now defines a function on `seqL α`{.Agda}. The record `Recursion`{.Agda} needs, for every `s`{.Agda} in `seqL α`{.Agda}, a contractible type of outputs satisfying `fo`{.Agda}. Each representation `(n, g, e)`{.Agda} supplies the candidate `code n g`{.Agda} together with the proof that it is the only output. Mapping the sheaf existential `rep s m`{.Agda} of representations into this unique existence makes it a valid input to `mereFunct`{.Agda}, which concludes contractibility without choosing a representation.
+The graph formula `fo`{.Agda} now defines a function on `seqL α`{.Agda}. The record `Recursion`{.Agda} needs, for every `s`{.Agda} in `seqL α`{.Agda}, a contractible type of outputs satisfying `fo`{.Agda}. Each representation `(n , g , e)`{.Agda} supplies the candidate `code n g`{.Agda} together with the proof that it is the only output. Mapping the sheaf existential `rep s m`{.Agda} of representations into this unique existence makes it a valid input to `mereFunct`{.Agda}, which concludes contractibility without choosing a representation.
 <!--zh-->
-图公式 `fo`{.Agda} 现在在 `seqL α`{.Agda} 上定义了一个函数。记录 `Recursion`{.Agda} 要求：对 `seqL α`{.Agda} 中的每个 `s`{.Agda}，满足 `fo`{.Agda} 的输出所成的类型可缩。每个表示 `(n, g, e)`{.Agda} 都给出候选值 `code n g`{.Agda}，以及它是唯一输出的证明。把表示的层化存在量化 `rep s m`{.Agda} 映到这条唯一存在之中，它就成为 `mereFunct`{.Agda} 的合法输入，后者在不选定表示的情况下得出可缩性。
+图公式 `fo`{.Agda} 现在在 `seqL α`{.Agda} 上定义了一个函数。记录 `Recursion`{.Agda} 要求：对 `seqL α`{.Agda} 中的每个 `s`{.Agda}，满足 `fo`{.Agda} 的输出所成的类型可缩。每个表示 `(n , g , e)`{.Agda} 都给出候选值 `code n g`{.Agda}，以及它是唯一输出的证明。把表示的层化存在量化 `rep s m`{.Agda} 映到这条唯一存在之中，它就成为 `mereFunct`{.Agda} 的合法输入，后者在不选定表示的情况下得出可缩性。
 <!--ja-->
-こうして論理式 `fo`{.Agda} は `seqL α`{.Agda} の上の関数を定める。レコード `Recursion`{.Agda} は、`seqL α`{.Agda} の各 `s`{.Agda} に対し、`fo`{.Agda} を満たす出力の型が可縮であることを要求する。各表示 `(n, g, e)`{.Agda} は候補 `code n g`{.Agda} と、それが唯一の出力であることの証明を与える。表示の層化存在量化 `rep s m`{.Agda} をこの一意存在へ写すと、`mereFunct`{.Agda} の正しい入力になり、`mereFunct`{.Agda} は表示を選ぶことなく可縮性を結論する。
+こうして論理式 `fo`{.Agda} は `seqL α`{.Agda} の上の関数を定める。レコード `Recursion`{.Agda} は、`seqL α`{.Agda} の各 `s`{.Agda} に対し、`fo`{.Agda} を満たす出力の型が可縮であることを要求する。各表示 `(n , g , e)`{.Agda} は候補 `code n g`{.Agda} と、それが唯一の出力であることの証明を与える。表示の層化存在量化 `rep s m`{.Agda} をこの一意存在へ写すと、`mereFunct`{.Agda} の正しい入力になり、`mereFunct`{.Agda} は表示を選ぶことなく可縮性を結論する。
 <!--/-->
 
 ```agda
@@ -1954,11 +1954,11 @@ If `s`{.Agda} is represented by an environment `g`{.Agda} of length `n`{.Agda}, 
 ```
 
 <!--en-->
-The value of `fn`{.Agda} lies in `α`{.Agda}. The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the representation `rep s m`{.Agda}. For a representative `(n, g)`{.Agda}, the second component of `code n g`{.Agda} proves membership in `α`{.Agda}, and `fn-code`{.Agda} moves it to `fn s m`{.Agda}.
+The value of `fn`{.Agda} lies in `α`{.Agda}. The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the representation `rep s m`{.Agda}. For a representative `(n , g)`{.Agda}, the second component of `code n g`{.Agda} proves membership in `α`{.Agda}, and `fn-code`{.Agda} moves it to `fn s m`{.Agda}.
 <!--zh-->
-`fn`{.Agda} 的取值仍位于 `α`{.Agda} 中。目标是成员关系，也就是零化命题，所以 `recΩ`{.Agda} 消去表示 `rep s m`{.Agda}。对代表 `(n, g)`{.Agda}，`code n g`{.Agda} 的第二分量证明它属于 `α`{.Agda}，再由 `fn-code`{.Agda} 搬运到 `fn s m`{.Agda}。
+`fn`{.Agda} 的取值仍位于 `α`{.Agda} 中。目标是成员关系，也就是零化命题，所以 `recΩ`{.Agda} 消去表示 `rep s m`{.Agda}。对代表 `(n , g)`{.Agda}，`code n g`{.Agda} 的第二分量证明它属于 `α`{.Agda}，再由 `fn-code`{.Agda} 搬运到 `fn s m`{.Agda}。
 <!--ja-->
-`fn`{.Agda} の値は `α`{.Agda} の内部にとどまる。目標は所属、したがって零化命題なので、`recΩ`{.Agda} が表示 `rep s m`{.Agda} を除去する。代表 `(n, g)`{.Agda} については、`code n g`{.Agda} の第二成分が `α`{.Agda} への所属を証し、`fn-code`{.Agda} がそれを `fn s m`{.Agda} へ運ぶ。
+`fn`{.Agda} の値は `α`{.Agda} の内部にとどまる。目標は所属、したがって零化命題なので、`recΩ`{.Agda} が表示 `rep s m`{.Agda} を除去する。代表 `(n , g)`{.Agda} については、`code n g`{.Agda} の第二成分が `α`{.Agda} への所属を証し、`fn-code`{.Agda} がそれを `fn s m`{.Agda} へ運ぶ。
 <!--/-->
 
 ```agda
@@ -1985,11 +1985,11 @@ These facts form a `DefinableMap`{.Agda} from `seqL α`{.Agda} to `α`{.Agda}. T
 ```
 
 <!--en-->
-**Lemma** (`inj`{.Agda}) To prove injectivity, suppose two members of `seqL α`{.Agda} have equal values of `fn`{.Agda}. Their representations are sheaf existentials, but the equality of underlying sets we want is a null proposition, so `recPath`{.Agda} eliminates both and lets us compare arbitrary representatives `(n, g)`{.Agda} and `(n', g')`{.Agda}. The helper `go`{.Agda} does the comparison.
+**Lemma** (`inj`{.Agda}) To prove injectivity, suppose two members of `seqL α`{.Agda} have equal values of `fn`{.Agda}. Their representations are sheaf existentials, but the equality of underlying sets we want is a null proposition, so `recPath`{.Agda} eliminates both and lets us compare arbitrary representatives `(n , g)`{.Agda} and `(n' , g')`{.Agda}. The helper `go`{.Agda} does the comparison.
 <!--zh-->
-**引理** (`inj`{.Agda}) 为证明单射性，设 `seqL α`{.Agda} 的两个元素的 `fn`{.Agda} 取值相等。它们的表示是层化存在量化，但所求的底层集合的相等是零化命题，所以 `recPath`{.Agda} 可以同时消去两份，使我们比较任意代表 `(n, g)`{.Agda} 与 `(n', g')`{.Agda}。比较由辅助函数 `go`{.Agda} 完成。
+**引理** (`inj`{.Agda}) 为证明单射性，设 `seqL α`{.Agda} 的两个元素的 `fn`{.Agda} 取值相等。它们的表示是层化存在量化，但所求的底层集合的相等是零化命题，所以 `recPath`{.Agda} 可以同时消去两份，使我们比较任意代表 `(n , g)`{.Agda} 与 `(n' , g')`{.Agda}。比较由辅助函数 `go`{.Agda} 完成。
 <!--ja-->
-**補題** (`inj`{.Agda}) 単射性を示すため、`seqL α`{.Agda} の二つの要素が同じ `fn`{.Agda} の値をもつと仮定する。それぞれの表示は層化存在量化であるが、求める基礎となる集合の等式は零化命題なので、`recPath`{.Agda} で両方を除去し、任意の代表 `(n, g)`{.Agda} と `(n', g')`{.Agda} を比較できる。比較は補助関数 `go`{.Agda} が行う。
+**補題** (`inj`{.Agda}) 単射性を示すため、`seqL α`{.Agda} の二つの要素が同じ `fn`{.Agda} の値をもつと仮定する。それぞれの表示は層化存在量化であるが、求める基礎となる集合の等式は零化命題なので、`recPath`{.Agda} で両方を除去し、任意の代表 `(n , g)`{.Agda} と `(n' , g')`{.Agda} を比較できる。比較は補助関数 `go`{.Agda} が行う。
 <!--/-->
 
 ```agda

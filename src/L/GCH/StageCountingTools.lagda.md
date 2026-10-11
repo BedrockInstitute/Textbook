@@ -2032,11 +2032,11 @@ private
 ```
 
 <!--en-->
-**Proof** A member of `ω`{.Agda} is merely a numeral, by `ω-mem→numeral`{.Agda}. The claim is null, so `rec♯`{.Agda} opens the sheaf existential into a number `k`{.Agda} and an equation `e`{.Agda} from `g`{.Agda} to `# k`{.Agda}. Transport along `e`{.Agda} reduces the claim to the numeral case, which is `FinNo.noinj k`{.Agda}.
+**Proof** A member of `ω`{.Agda} is merely a numeral, by `FiniteBase.ω-mem→numeral`{.Agda}. The claim is null, so `rec♯`{.Agda} opens the sheaf existential into a number `k`{.Agda} and an equation `e`{.Agda} from `g`{.Agda} to `# k`{.Agda}. Transport along `e`{.Agda} reduces the claim to the numeral case, which is `FinNo.noinj k`{.Agda}.
 <!--zh-->
-**证明** 由 `ω-mem→numeral`{.Agda}，`ω`{.Agda} 的元素仅仅是一个数码。该断言是零化的，所以 `rec♯`{.Agda} 把层化存在量化打开为数 `k`{.Agda} 与从 `g`{.Agda} 到 `# k`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，断言化归为数码的情形，这就是 `FinNo.noinj k`{.Agda}。
+**证明** 由 `FiniteBase.ω-mem→numeral`{.Agda}，`ω`{.Agda} 的元素仅仅是一个数码。该断言是零化的，所以 `rec♯`{.Agda} 把层化存在量化打开为数 `k`{.Agda} 与从 `g`{.Agda} 到 `# k`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，断言化归为数码的情形，这就是 `FinNo.noinj k`{.Agda}。
 <!--ja-->
-**証明** `ω-mem→numeral`{.Agda} により、`ω`{.Agda} の要素は単に数項である。主張は零化命題なので、`rec♯`{.Agda} が層化存在量化を、数 `k`{.Agda} と `g`{.Agda} から `# k`{.Agda} への等式 `e`{.Agda} に開く。`e`{.Agda} に沿って運ぶと、主張は数項の場合に帰着し、それが `FinNo.noinj k`{.Agda} である。
+**証明** `FiniteBase.ω-mem→numeral`{.Agda} により、`ω`{.Agda} の要素は単に数項である。主張は零化命題なので、`rec♯`{.Agda} が層化存在量化を、数 `k`{.Agda} と `g`{.Agda} から `# k`{.Agda} への等式 `e`{.Agda} に開く。`e`{.Agda} に沿って運ぶと、主張は数項の場合に帰着し、それが `FinNo.noinj k`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2258,11 +2258,11 @@ opaque
 ```
 
 <!--en-->
-**Proof** The induction principle for sheafified accessibility along `<ω`{.Agda} applies to a family of null propositions. The family is the accessibility evidence `Acc♯ n`{.Agda} for `≺`{.Agda}, and the induction step is the local function `step`{.Agda}.
+**Proof** The induction principle for sheafified accessibility along `<ω`{.Agda} applies to a family of null propositions. The family is the accessibility evidence `WD.Acc♯ n`{.Agda} for `≺`{.Agda}, and the induction step is the local function `step`{.Agda}.
 <!--zh-->
-**证明** 沿 `<ω`{.Agda} 的层化可及性的归纳原理适用于一族零化命题。这一族就是关于 `≺`{.Agda} 的可及性证据 `Acc♯ n`{.Agda}，归纳步就是局部函数 `step`{.Agda}。
+**证明** 沿 `<ω`{.Agda} 的层化可及性的归纳原理适用于一族零化命题。这一族就是关于 `≺`{.Agda} 的可及性证据 `WD.Acc♯ n`{.Agda}，归纳步就是局部函数 `step`{.Agda}。
 <!--ja-->
-**証明** `<ω`{.Agda} に沿った層化された到達可能性の帰納原理は、零化命題の族に適用できる。この族は `≺`{.Agda} についての到達可能性の証拠 `Acc♯ n`{.Agda} であり、帰納段階は局所関数 `step`{.Agda} である。
+**証明** `<ω`{.Agda} に沿った層化された到達可能性の帰納原理は、零化命題の族に適用できる。この族は `≺`{.Agda} についての到達可能性の証拠 `WD.Acc♯ n`{.Agda} であり、帰納段階は局所関数 `step`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2271,11 +2271,11 @@ opaque
 ```
 
 <!--en-->
-The family is `Acc♯ n`{.Agda} for the relation `≺`{.Agda}, a proposition, with values in the universe one level above `ℓ`{.Agda}.
+The family is `WD.Acc♯ n`{.Agda} for the relation `≺`{.Agda}, a proposition, with values in the universe one level above `ℓ`{.Agda}.
 <!--zh-->
-这一族是关系 `≺`{.Agda} 的 `Acc♯ n`{.Agda}，是命题，取值于比 `ℓ`{.Agda} 高一级的宇宙。
+这一族是关系 `≺`{.Agda} 的 `WD.Acc♯ n`{.Agda}，是命题，取值于比 `ℓ`{.Agda} 高一级的宇宙。
 <!--ja-->
-この族は関係 `≺`{.Agda} についての `Acc♯ n`{.Agda} であり、命題で、`ℓ`{.Agda} より一つ上の宇宙に値をとる。
+この族は関係 `≺`{.Agda} についての `WD.Acc♯ n`{.Agda} であり、命題で、`ℓ`{.Agda} より一つ上の宇宙に値をとる。
 <!--/-->
 
 ```agda
@@ -2284,11 +2284,11 @@ The family is `Acc♯ n`{.Agda} for the relation `≺`{.Agda}, a proposition, wi
 ```
 
 <!--en-->
-Each member of the family is a null proposition, which the sheafified accessibility proves directly as `nullAcc♯`{.Agda}.
+Each member of the family is a null proposition, which the sheafified accessibility proves directly as `WD.nullAcc♯`{.Agda}.
 <!--zh-->
-这一族的每个成员都是零化命题，层化可及性直接证明了这一点，即 `nullAcc♯`{.Agda}。
+这一族的每个成员都是零化命题，层化可及性直接证明了这一点，即 `WD.nullAcc♯`{.Agda}。
 <!--ja-->
-この族の各成員は零化命題であり、層化された到達可能性がこれを `nullAcc♯`{.Agda} として直接証明する。
+この族の各成員は零化命題であり、層化された到達可能性がこれを `WD.nullAcc♯`{.Agda} として直接証明する。
 <!--/-->
 
 ```agda
@@ -2297,11 +2297,11 @@ Each member of the family is a null proposition, which the sheafified accessibil
 ```
 
 <!--en-->
-The induction step builds `Acc♯ n`{.Agda} by the constructor `acc`{.Agda} from the evidence of the `≺`{.Agda}-predecessors. Each `≺`{.Agda}-predecessor is first converted to a `<ω`{.Agda}-predecessor by `≺→<`{.Agda}, and the induction hypothesis then applies.
+The induction step builds `WD.Acc♯ n`{.Agda} by the constructor `WD.acc`{.Agda} from the evidence of the `≺`{.Agda}-predecessors. Each `≺`{.Agda}-predecessor is first converted to a `<ω`{.Agda}-predecessor by `≺→<`{.Agda}, and the induction hypothesis then applies.
 <!--zh-->
-归纳步用构造子 `acc`{.Agda} 由 `≺`{.Agda} 的各前驱的证据构造 `Acc♯ n`{.Agda}。每个 `≺`{.Agda} 前驱先由 `≺→<`{.Agda} 转换为 `<ω`{.Agda} 前驱，然后归纳假设适用。
+归纳步用构造子 `WD.acc`{.Agda} 由 `≺`{.Agda} 的各前驱的证据构造 `WD.Acc♯ n`{.Agda}。每个 `≺`{.Agda} 前驱先由 `≺→<`{.Agda} 转换为 `<ω`{.Agda} 前驱，然后归纳假设适用。
 <!--ja-->
-帰納段階は、`≺`{.Agda} の各前者の証拠から構成子 `acc`{.Agda} で `Acc♯ n`{.Agda} を作る。各 `≺`{.Agda} の前者は、まず `≺→<`{.Agda} で `<ω`{.Agda} の前者に変換され、そのうえで帰納法の仮定が適用される。
+帰納段階は、`≺`{.Agda} の各前者の証拠から構成子 `WD.acc`{.Agda} で `WD.Acc♯ n`{.Agda} を作る。各 `≺`{.Agda} の前者は、まず `≺→<`{.Agda} で `<ω`{.Agda} の前者に変換され、そのうえで帰納法の仮定が適用される。
 <!--/-->
 
 ```agda
@@ -2872,11 +2872,11 @@ otL⊆ω : (z : V♯) → z ∈ᵗ C.otL .fst → z ∈ᵗ ω
 ```
 
 <!--en-->
-**Proof** The function `recΩ`{.Agda} opens the reading of `z`{.Agda} into an index `b`{.Agda} and an equation `e`{.Agda} from `z`{.Agda} to `col b`{.Agda}. Transport along `e`{.Agda} moves the membership `col-fin b`{.Agda} to `z`{.Agda}. This proves the inclusion `otL ⊆ ω`{.Agda} and nothing more.
+**Proof** The function `recΩ`{.Agda} opens the reading of `z`{.Agda} into an index `b`{.Agda} and an equation `e`{.Agda} from `z`{.Agda} to `col b`{.Agda}. Transport along `e`{.Agda} moves the membership `col-fin b`{.Agda} to `z`{.Agda}. This proves the inclusion `otL⊆ω`{.Agda} and nothing more.
 <!--zh-->
-**证明** 函数 `recΩ`{.Agda} 把 `z`{.Agda} 的读法打开为指标 `b`{.Agda} 与从 `z`{.Agda} 到 `col b`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，把成员关系 `col-fin b`{.Agda} 移到 `z`{.Agda}。这证明包含 `otL ⊆ ω`{.Agda}，仅此而已。
+**证明** 函数 `recΩ`{.Agda} 把 `z`{.Agda} 的读法打开为指标 `b`{.Agda} 与从 `z`{.Agda} 到 `col b`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，把成员关系 `col-fin b`{.Agda} 移到 `z`{.Agda}。这证明包含 `otL⊆ω`{.Agda}，仅此而已。
 <!--ja-->
-**証明** 関数 `recΩ`{.Agda} は `z`{.Agda} の読みを、添字 `b`{.Agda} と `z`{.Agda} から `col b`{.Agda} への等式 `e`{.Agda} に開く。`e`{.Agda} に沿って運ぶと、帰属 `col-fin b`{.Agda} が `z`{.Agda} へ移る。これが示すのは包含 `otL ⊆ ω`{.Agda} だけである。
+**証明** 関数 `recΩ`{.Agda} は `z`{.Agda} の読みを、添字 `b`{.Agda} と `z`{.Agda} から `col b`{.Agda} への等式 `e`{.Agda} に開く。`e`{.Agda} に沿って運ぶと、帰属 `col-fin b`{.Agda} が `z`{.Agda} へ移る。これが示すのは包含 `otL⊆ω`{.Agda} だけである。
 <!--/-->
 
 ```agda
@@ -2910,11 +2910,11 @@ limit-stage-counted : LimitStageCounted
 ```
 
 <!--en-->
-**Proof** The table `C.colTable`{.Agda} with its code `I.code`{.Agda} is a coded injection from `Lω`{.Agda} into `otL`{.Agda}, packaged under the sheaf existential. The inclusion `otL ⊆ ω`{.Agda} is a coded injection by `inclusion-coded`{.Agda}. The composition `injl-trans`{.Agda} joins them. The conclusion keeps only the mere existence of a code: it asserts no bijection and no equation `otL = ω`{.Agda}.
+**Proof** The table `C.colTable`{.Agda} with its code `I.code`{.Agda} is a coded injection from `Lω`{.Agda} into `otL`{.Agda}, packaged under the sheaf existential. The inclusion `otL⊆ω`{.Agda} is a coded injection by `inclusion-coded`{.Agda}. The composition `injl-trans`{.Agda} joins them. The conclusion keeps only the mere existence of a code: it asserts no bijection and no equation `otL = ω`{.Agda}.
 <!--zh-->
-**证明** 表 `C.colTable`{.Agda} 连同它的编码 `I.code`{.Agda}，是从 `Lω`{.Agda} 到 `otL`{.Agda} 的编码单射，打包在层化存在量化之下。包含 `otL ⊆ ω`{.Agda} 由 `inclusion-coded`{.Agda} 是编码单射。复合 `injl-trans`{.Agda} 把两者连起来。结论只保留编码的仅仅存在：它不断言双射，也不断言等式 `otL = ω`{.Agda}。
+**证明** 表 `C.colTable`{.Agda} 连同它的编码 `I.code`{.Agda}，是从 `Lω`{.Agda} 到 `otL`{.Agda} 的编码单射，打包在层化存在量化之下。包含 `otL⊆ω`{.Agda} 由 `inclusion-coded`{.Agda} 是编码单射。复合 `injl-trans`{.Agda} 把两者连起来。结论只保留编码的仅仅存在：它不断言双射，也不断言等式 `otL = ω`{.Agda}。
 <!--ja-->
-**証明** 表 `C.colTable`{.Agda} とその符号 `I.code`{.Agda} は、`Lω`{.Agda} から `otL`{.Agda} への符号化された単射であり、層化存在量化の下に包まれている。包含 `otL ⊆ ω`{.Agda} は `inclusion-coded`{.Agda} により符号化された単射である。合成 `injl-trans`{.Agda} が両者をつなぐ。結論が保つのは符号の単なる存在だけで、全単射も等式 `otL = ω`{.Agda} も主張しない。
+**証明** 表 `C.colTable`{.Agda} とその符号 `I.code`{.Agda} は、`Lω`{.Agda} から `otL`{.Agda} への符号化された単射であり、層化存在量化の下に包まれている。包含 `otL⊆ω`{.Agda} は `inclusion-coded`{.Agda} により符号化された単射である。合成 `injl-trans`{.Agda} が両者をつなぐ。結論が保つのは符号の単なる存在だけで、全単射も等式 `otL = ω`{.Agda} も主張しない。
 <!--/-->
 
 ```agda
