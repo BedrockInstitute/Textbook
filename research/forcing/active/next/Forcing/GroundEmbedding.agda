@@ -69,7 +69,7 @@ module WithOperations
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; extensional; value-entry-reading; names; values; EnvVal; env-cons
             ; env-values; lift-environment; names-vec; lift-formula; literal-truth; module WithConstants
-            ; module Theory; sheafQ; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
+            ; module Theory; sheafQ; GT-⊤; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
             ; hasReplacement; hasCollection; hasInfinity; hasFoundation; FoundationWitness; module WithChoice )
     private module Model = ZFStructure Extension.structure using ( _≈ˢ_ )
     private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; Pair; Singleton )

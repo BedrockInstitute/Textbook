@@ -69,8 +69,8 @@ module WithOperations
 
       private module Constructed = Ultrafilters.AtUltrafilter U filter decides fullness using ( meets )
       module Extension = Models.AtMeets nr B R Ultrafilters.z Ultrafilters.order U filter Constructed.meets
-        using ( ValidName; Carrier; value; structure; names; values; EnvVal; names-vec; literal-truth; module WithConstants; module WithChoice )
-      open Extension public using ( ValidName; Carrier; value; structure; names; values; EnvVal )
+        using ( ValidName; Carrier; value; structure; names; values; EnvVal; names-vec; literal-truth; sheafQ; GT-⊤; module WithConstants; module WithChoice )
+      open Extension public using ( ValidName; Carrier; value; structure; names; values; EnvVal; sheafQ; GT-⊤ )
       module Choice = Extension.WithChoice wellOrders using ( modelsZFC; ordinaryZFC )
       open Choice public using ( modelsZFC; ordinaryZFC )
 

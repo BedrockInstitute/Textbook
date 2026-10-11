@@ -354,3 +354,24 @@ one-line re-applications recorded in `PORTING.md` (keep the canonical Hartogs id
 `K11.CountableCohenPresentations` builds its Boolean generic from an enumeration of B⁺; the four
 `LCohen` laws stay stated over `Family.Extension.structure` with a `refl` witness
 `family-structure-model`.
+
+## L5 result (2026-10-11)
+
+Scratch probe, `--safe`, statements and atoms (`nr`, `sheafS`) as legacy except the branch-wide
+substitutions. (a) `Forcing.UltrafilterConsequence` replaces `BooleanModelTransfer` with its API
+(`Consequence`, `forcing-on-names`) in 92 lines and 0.64 s (legacy 105 lines, 1.15 s; bound 150
+lines, 1.5 s); its proof needs no value map: regularity, `BooleanOrderReflection.contains-point`,
+one application of `OrdinaryQuotient.AtUltrafilter` and GT in both directions. (b) Pilots
+`BooleanFiberRules` 0.19 s (legacy 0.22), `BooleanCheckFunctions` 0.38 (0.47),
+`BooleanCheckCardinality` 0.26 (0.22, inside the +0.3 s allowance). (c) The ¬CH wiring from one
+`Valid notContinuumSentence` at the ultrafilter point, by `value-top`, and at a B⁺-generic took
+114 lines and 0.66 s against the estimated 60 lines and 0.5 s; the statements and proofs are about
+20 lines, the rest is the `WithOperations` telescope and imports. Accepted by the coordinator: the
+bound was an estimate for new wiring, and the real accounting is the R2 family against legacy.
+(d) `boolean-model-truth` is a one-liner; `injection-consequence` and `separated-injection` go
+through `forcing-on-names`. Recurring walls with cures: an `_` in a where-helper's type (bind the
+implicit), `subst` of `canonical-truth` against a consumer's spelling (named path at a variable
+formula), `⊥₀-rec` through two chains (one named empty map), GT-⊤ at a concrete sentence (state
+for a variable sentence, then instantiate). Amendment: `OrdinaryQuotient.AtUltrafilter` and
+`GroundEmbedding`'s `Extension` export `GT-⊤` (and `sheafQ`), so `CohenOrdinaryNotCH` shrinks as
+planned; the B⁺-generic needs only `L`, `R`, `reading` and a positive base.

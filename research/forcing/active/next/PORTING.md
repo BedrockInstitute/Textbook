@@ -316,6 +316,14 @@ file records the interface decisions that later waves must follow.
     Implementation (wave 4b): the value map of `Values.Boolean` is indexed by environments of names (`Env ν n`), so `UltrafilterPoint.FromValues` takes `value : Formula Name♯ n → Env (λ (x : Name♯) → x) n → Pt B` and `value-reading … ρ p hp : ((p , fst hp) ≤ᴮ value φ ρ) ≡ Named.Forces φ (Logic.vec ρ) p`, and its `fullness` hypothesis is `∥ Σ[ x ∶ Name♯ ] value φ (cons (λ (x : Name♯) → x) x ρ) ≡ value (∃̇ φ) ρ ∥♯[ ℓ ]` (the L4b `Vec S`-indexed form cannot be instantiated with `Values.Boolean`). `FormulaFullnessConstruction.WithOperations … .AtAlgebra nr B L Cm Kc R reading .WithConstants K ν` exports `value`, `⟦_⟧ᴾ`, `_∋_`, `value-reading`, `Fullness φ ρ` in that form and `.WithWitnesses collect wellOrders .fullness` (opaque); its pool is collected over the definable set of conditions that force some named instance (no image of the value map, no `valueFormula`), and the existential bound is `value-∃-ub/lub`. `BooleanMixing.…OnSelection W supported φ .WithConstants K ν .branch-member` is the mixing lemma on codes (`value ψ (s∷ρ) ∋ c ≡ value ψ (mixed∷ρ) ∋ c` below a selected `p`, by `FormulaCongruence.forces-congr-below`); `FormulaBooleanCongruence`/`FormulaBooleanQuantifiers` have no successor. `OrdinaryQuotient` is stated at variable level, `WithOperations reflect realize extensional pairing separate unite power induction collect infinity sheafS wellOrders nr`, and `FromZFC model sheafS nr` is the one application `module AtAlgebra … = WithOperations.AtAlgebra … B L Cm Kc R reading` (an `open WithOperations … public` copy cost 1.98 s against 0.99 s). `WithConstants K ν` adds `boolean-value φ γ = value ⟦ φ ⟧ᴾ (λ i → lookup i γ)` (environments of valid names, not `names γ`) and `accepted`.
     Measured walls (C-31, decision 50): the ∃ law of `Values` typed at Truth's `⟦ ∃̇ φ ⟧ᴾ` (`value-∃-ub ⟦ φ ⟧ᴾ ρ` against `Values.Ground`'s `D.∃ᶠ`) 88.9 s; routed through `value-in`/`value-out` with a local `Doctrine.Regular (Logic.Ground.frame K ν) using ( ∃ᶠ )` 31 ms. Reading lemmas between the `Values.Boolean` and `Truth` chains with explicit statements at `FromZFC` level (concrete `Sets.*`) walled past 60 to 300 s (3 to 8 GB); the same at `WithOperations` level 11 to 35 ms. `accepted` with an inline `where` reading and `Filter.proper filter _ u` walled past 60 s also at variable level; as named `member`/`forward`/`backward` lemmas 20 to 35 ms.
 53. L5 does not absorb fullness: fullness is what makes the ultrafilter a point (layer 4). `UltrafilterConsequence` consumes the closed `OrdinaryQuotient.AtUltrafilter` and K12b.
+54. `OrdinaryQuotient.…AtUltrafilter` exports `sheafQ` and `GT-⊤ : (φ : Sentence) → V.Valid φ → ⟨ Pure._⊨_ [] φ ⟩♯` (stated for a variable sentence, `ExtensionModel.AtMeets`'s), both in its `Extension` and public; `GroundEmbedding.…AtGeneric.Extension` adds `GT-⊤` (it had `sheafQ`). A concrete sentence is reached by applying GT-⊤, never by restating it at that sentence (L5 wall 4).
+55. Decision 41 for the R2 Cohen chain (C-31, one chain). `CohenBooleanRows.…OnCardinal` defines `B`, `R`, `z`, `order`, `reading`, `b`, `hb` once (from its `Density`/`Weighted`); `CohenBooleanGraph`, `CohenBooleanFibers`, `CohenBooleanSeparation`, `CohenBooleanNotCH`, `K11.CountableCohenPresentations` take them from `Family`, never from `Family.Density` or `Family.Weighted`. Re-exports are `open M public using ( module X )`, not `module X = M.X using (…)` copies (`Checks`, `Density`, `Family`, `Graph`, `Cohen`, `Weighted`), so every statement in the chain names the same copy. `Fibers`' `Compiled` is its own `FormulaInference` chain at these `B R z`; `Forces` is opaque, so cross-chain uses (`BooleanEntryValues`, `BooleanFiberRules`, `BooleanContinuum`) compare arguments only and the legacy `from-X = id` coercions are unnecessary (removed in `Fibers` and `NotCH`). Measured (definition profiles, ms): `Fibers` `entry-member-reading` 894 → 298 (legacy 651), `row-inclusion` 527 → 76 (391); module `Fibers` 3.22 → 1.38 s, `Graph` 1.83 → 1.53 s. `Graph.row-membership` is two maps under `Ω♯⁺≡` instead of `cong (λ Q → Dense Q p) (funExt …)` (462 → 244 ms).
+56. R2 ¬CH is one validity fact. `CohenBooleanNotCH.FromZFC model sheafS nr .OnCardinal κ .WithReading reading` exports `valid : ⟨ Hartogs κ H ⟩♯ → Validity.AtOrder.Valid 𝒮 B R (fst (Lattice.⊥ᴮ Algebra.lattice)) notContinuumSentence` (`noName`, `WithConstants … .not-continuum` as legacy). `CohenBooleanValues.…WithReading reading` holds the value form at `CohenCompletion`'s algebra: `noName`, `ε : Env noName 0`, `value φ = Values.Boolean…WithConstants ⊥₀ noName .value ⟦ φ ⟧ᴾ` (environment `Env noName n` for legacy `Vec S n`), `not-continuum-top : ⟨ Hartogs κ H ⟩♯ → value notContinuumSentence ε ≡ ⊤ᴮ` by `validity-reading`, and re-exports `valid`. Model facts (`CohenOrdinaryNotCH`, `K11.CountableCohenPresentations`) apply GT-⊤ through a private lemma at a variable sentence and one `refl` sentence path `notContinuumSentence 𝒮 ≡ notContinuumSentence structure`. The extension structure is a definition (`structure = Quotient.structure`, decision 41) and its semantics is spelled `FOL.Semantics.At structure (sheafTruth (ZFStructure.S structure)) ⊥₀ (⊥₀-rec {A = ZFStructure.S structure})` (decision 40). Measured walls: GT-⊤ against `notContinuumSentence structure` with `structure` re-exported as a copy, past 150 s and 4.7 GB; with the definition 42 ms. `K14.LCohenModel`'s abstract `not-continuum` typed `⟨ Continuum structure ⇒̃ ⊥̃ ⟩♯` 3.9 s, typed by the named `NotContinuum` below 10 ms (so also `K14.LCohenContinuum`'s `NotOmegaContinuum`, `NotGeneralizedContinuum`); `K15.SemanticIndependence` with `sheafTruth _`/`⊥₀-rec` in the record field 4.0 s per Cohen record, with the explicit spelling and a `subst` along a sentence path (`along`) below 10 ms.
+57. K14/K15 L instances take `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)` for `lem : LEM (ℓ-suc ℓ)` (decision 26): `ground = K10.LOrdinaryZFC.ordinaryZFC nr Ω♯r`, sheaf property `isSheafL`. `K14.LCohenModel` re-exports `structure`, `Carrier`, `modelsZFC`, `ordinaryZFC`, `sheafQ`, `negativeSentence`, `Model` from `CohenOrdinaryNotCH` (one chain); `inhabitant`, `equality-reflects`, `equality-realizes` are the fields of `ordinaryZFC`. `K11.CountableCohenPresentations.FromZFC model sheafS nr enumeration covers` (`covers` in `∥ … ∥♯[ ℓ ]`): both generics come from `K11.GenericBridge … .WithSeparation hasSeparation .AtOrder` (the construction behind `K11.LGeneric.OnPositiveOrder`), the Boolean one on B⁺ = `CohenBooleanRows`'s `B R z order` with base `Density.principal Cohen.base` (owner decision); `boolean-not-continuum` is GT-⊤ of `CohenBooleanNotCH`'s `valid` at that generic. `K11.CountableRegularOpen` and `CohenQuotient` have no successor.
+58. Deleted exports with no consumer in `current/` or `next/` and no acceptance witness (M-14; one-line re-applications at the `next/` spelling):
+    - `CohenCompletion.…OnCardinal`: `Values`, `Logical`, `Quantifiers`, `Sentences` = `Forcing.Values.Boolean.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.extensional Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower .AtAlgebra nr B lattice complement complete R (Orders.entry-reading B) using ( module WithConstants )` (the value laws are in `WithConstants`); `FormulaPools`, `Maximum.WithConstants K ν` = `Forcing.FormulaFullnessConstruction.WithOperations 𝒮 … .AtAlgebra nr B lattice complement complete R (Orders.entry-reading B) .WithConstants K ν using ( Fullness; module WithWitnesses )`; `SentenceMaximum`, `sentence-fullness φ` = that module at `⊥₀ noName`, `.WithWitnesses Operations.hasCollection (Forcing.OrdinaryWellOrder.FromZFC.hasWellOrder 𝒮 model sheafS nr) .fullness φ ε` (statement `Fullness φ ε`, decision 52's form).
+    - `CohenBooleanNotCH.…WithReading`: `value`, `not-continuum-top` (now in `CohenBooleanValues`, decision 56; NotCH 1.63 → 1.01 s without them).
+    - `CohenOrdinaryNotCH.…AtUltrafilter`: `inhabitant = OrdinaryZFC.point ordinaryZFC`; `equality-reflects`/`equality-realizes` = the fields of `ordinaryZFC`; `not-continuum-top` (legacy boolean-value form at the quotient) = `CohenBooleanValues.…not-continuum-top` at the same algebra.
 
 ## Wave status
 
@@ -813,3 +821,82 @@ file records the interface decisions that later waves must follow.
 - Rechecked in `next/` with `check.py` (exit 0 each): the seven changed modules and every consumer:
   `GroundDefinability`, `CohenGround`, `Geology.LCohenGround`, `CohenNotCH`, `CohenGenericConsequences`,
   `CohenOrdinals`, `CohenGroundBoundary`, `K11.{LGroundOperations,LGroundTheory,LGeneric,LCohen,LCohenGroundBoundary}`.
+
+## Wave 5x log
+
+- DECISION 54 LANDED (2026-10-11): `GT-⊤` and `sheafQ` in `OrdinaryQuotient.AtUltrafilter` (its `Extension`
+  and public) and `GT-⊤` in `GroundEmbedding`'s `Extension`. Rechecked the 35 modules of `next/` that import
+  either transitively (one entry, 39 modules checked, exit 0, 56.6 s, 2.6 GB).
+- FIBERRULES READY (2026-10-11): the L5 modules `UltrafilterConsequence`, `BooleanFiberRules`,
+  `BooleanCheckFunctions`, `BooleanCheckCardinality` are in `next/` byte-identical to the passed probe
+  (`check` exit 0). API: `UltrafilterConsequence.FromZFC model sheafS nr .AtAlgebra B L Cm Kc R reading`
+  (`ValidName`, `.WithConstants K ν`: `Compiled`, `Named`, `Consequence`, `forcing-on-names`); the other three
+  take the same `FromZFC model sheafS nr .AtAlgebra …` telescope as legacy.
+- ENTRYVALUES READY (2026-10-11): `BooleanCheckNaturals`, `BooleanCheckOrdinals`, `BooleanContinuum`,
+  `BooleanFunctionRules`, `BooleanCheckPairs`, `BooleanEntryValues` are in `next/` (`check` exit 0; gate below).
+  Telescopes as legacy with `model lem` → `model sheafS nr`; `Consequence` hypotheses take `𝒯 target sheafT ι η`;
+  `Named` comes from `UltrafilterConsequence` (legacy `Values.Formulas`). `BooleanCheckPairs` needed no
+  cure: `CheckAbsoluteness.WithOperations` takes `sheafS` (decision 21), `checked-pair` 141 ms.
+- HARTOGSPRESERVATION AND CONTINUUM LANDED (2026-10-11): with `BooleanInjectionBound`, `BooleanCardinalBound`,
+  `BooleanHartogsBounds`, `BooleanHartogsPreservation` the chain is complete (14 modules, all `--safe`, no
+  postulates, holes, pragmas, `Dec` or `lem`; `check.py` exit 0 each). `cardinal-preservation`'s witnesses
+  `first-hartogs`/`second-hartogs` keep their statements up to the branch-wide substitutions. Other changes:
+  `CheckBounded.WithOperations` takes `sheafS`; `AtTerm.universal-out` no longer takes `nr` (decision 36);
+  `BooleanCardinalBound.…Inference` exports `module Compiled` (legacy `module Clauses`, decision 32). Codemod
+  pitfall (as decision 36): `readfix.py` also rewrites `-reading … = refl` between `Formula`s behind `opaque`
+  aliases (`value-formula-reading`, `injection-formula-reading`, `injection-body-reading`,
+  `predecessor-body-reading`); those stay `refl`.
+- Gate (`measure.py`, two cold runs, minimum, module ms of `--profile=modules`, one other Agda process in some
+  runs; same-session legacy control in the session scratch `sheafify/wave5x/legacy`; seconds legacy → new, lines
+  nonblank legacy → new): `UltrafilterConsequence` (for `BooleanModelTransfer`) 1.18 → 0.60, 105 → 92;
+  `BooleanFiberRules` 0.22 → 0.19, 59 → 60; `BooleanCheckFunctions` 0.48 → 0.35, 90 → 92;
+  `BooleanCheckCardinality` 0.22 → 0.24, 101 → 99; `BooleanCheckNaturals` 0.27 → 0.18, 77 → 79;
+  `BooleanCheckOrdinals` 0.28 → 0.17, 77 → 79; `BooleanContinuum` 0.41 → 0.35, 78 → 80; `BooleanFunctionRules`
+  0.37 → 0.30, 114 → 116; `BooleanCheckPairs` 4.64 → 0.40, 82 → 84; `BooleanEntryValues` 0.26 → 0.28, 82 → 84;
+  `BooleanInjectionBound` 0.99 → 1.04, 256 → 258; `BooleanCardinalBound` 0.24 → 0.26, 108 → 110;
+  `BooleanHartogsBounds` 0.10 → 0.11, 58 → 60; `BooleanHartogsPreservation` 0.45 → 0.53 (+0.3 s allowance),
+  156 → 158. No module above its bound. Chain 10.12 → 5.00 s, 1,443 → 1,451 lines. Files `sheafify/wave5x/`
+  (`m-new.txt`, `m-legacy.txt`, tools `ck.sh`, `measure.py`, `bmt.py`, `cm/`).
+- Atoms: `nr` and `sheafS` in every `FromZFC model sheafS nr` (where `lem` was); `nr` is consumed through
+  `UltrafilterConsequence` (`stable♯`, `BooleanOrderReflection`, `OrdinaryQuotient`), `CheckFormulaLifting`,
+  `CheckForcing`, `OrdinaryInduction`, the `Consequence` proofs (`NaturalCriteria`, `OrdinalCriteria`,
+  `Continuum`, `OrdinaryHartogs` at the target) and `existential-density`. No `Ω♯r`. Stopping point: wave 5x done.
+
+## Wave 5y log
+
+- Landed and checked in `next/` (`check.py` exit 0 each, `--safe`, no postulates, holes, pragmas, `Dec`,
+  `lem` or warnings): `CohenCompletion`, `CohenCompletionCCC`, `CohenBooleanRows`, `CohenBooleanGraph`,
+  `CohenBooleanFibers`, `CohenBooleanSeparation`, `CohenBooleanNotCH`, `CohenBooleanValues`, `CohenOrdinaryNotCH`,
+  `K14.{LCohenGround,LCohenModel,LCohenContinuum,LCohenCompatibility,LCohenCertificate}`,
+  `K15.SemanticIndependence`, `K11.CountableCohenPresentations`. Decisions 55 to 58. No successor:
+  `CohenQuotient`, `K11.CountableRegularOpen` (owner decision).
+- Gate (`measure.py`, two cold runs each, minimum, module ms of `--profile=modules`, no other Agda process during
+  the final runs; same-session legacy control in the session scratch `sheafify/wave5y/legacy`; seconds legacy →
+  new, lines nonblank legacy → new): `CohenCompletion` 1.50 → 0.36, 92 → 65; `CohenCompletionCCC` 0.24 → 0.08,
+  30 → 31; `CohenBooleanRows` 0.96 → 1.02 (+0.3 s allowance), 111 → 129; `CohenBooleanGraph` 1.42 → 1.53
+  (allowance), 85 → 87; `CohenBooleanFibers` 2.74 → 1.38, 165 → 147; `CohenBooleanSeparation` 3.44 → 1.48,
+  245 → 232; `CohenBooleanNotCH` 1.19 → 1.01, 116 → 92; `CohenBooleanValues` 0.10 → 0.23 (allowance), 46 → 60;
+  `CohenOrdinaryNotCH` 0.24 → 0.13, 57 → 54; `K14.LCohenGround` 0.11 → 0.11, 61 → 60; `K14.LCohenModel` 4.50 →
+  0.24, 77 → 60; `K14.LCohenContinuum` 0.83 → 0.07, 29 → 36; `K14.LCohenCompatibility` 0.65 → 0.06, 28 → 31;
+  `K14.LCohenCertificate` 0.90 → 0.93, 23 → 24; `K15.SemanticIndependence` 0.15 → 0.30 (allowance), 51 → 58;
+  `K11.CountableCohenPresentations` 0.26 → 1.10, 37 → 72, as a family with the dropped `CohenQuotient` (7.67 s,
+  45 lines) and `K11.CountableRegularOpen` (0.08 s, 35 lines): 8.00 → 1.10 s, 117 → 72 lines. Chains: R2 Cohen
+  (nine `Forcing` modules) 11.81 → 7.21 s, 947 → 897 lines; K14/K15 (six) 7.14 → 1.71 s, 269 → 269 lines; all
+  sixteen with the two dropped 26.95 → 10.02 s, 1,333 → 1,238 lines. Files `sheafify/wave5y/` (`g-legacy.txt`,
+  `final-new.txt`, tools `measure.py`, `chk.sh`, `lchk.sh`).
+- Statements: as legacy up to the branch-wide substitutions, except (all unconsumed or accepted remaps)
+  `CohenBooleanValues`/`K14.LCohenGround` `value : PureFormula n → Env noName n → Pt B` and
+  `not-continuum-top : value notContinuumSentence ε ≡ ⊤ᴮ` (legacy `Vec S n`, `[]`; `l-algebra` remap of the
+  architecture doc); `CohenBooleanNotCH` adds `valid`, `noName`; `K14.LCohenModel.not-continuum : NotContinuum`
+  and `K14.LCohenContinuum.not-{omega,generalized}-continuum : Not{Omega,Generalized}Continuum` (named types
+  unfolding to the legacy ones, decision 56); `K14.LCohenModel.structure` and the other model names are
+  re-exports of `CohenOrdinaryNotCH`'s; model semantics spelled with `sheafTruth (ZFStructure.S structure)` and
+  `⊥₀-rec {A = ZFStructure.S structure}`, also in `K15.SemanticIndependence.OrdinaryModel.satisfies`;
+  `K11.CountableCohenPresentations.Generic` exports `filter`, `generic` (legacy `poset-filter`, `poset-generic`),
+  the Boolean side is `BooleanGeneric`, `boolean-model`, `NotContinuumSentence` (legacy `Correspondence.*`).
+  Re-exported modules (`Checks`, `Density`, `Family`, `Graph`, `Cohen`, `Weighted`) are now the producers'
+  modules, supersets of the legacy restricted copies.
+- Atoms: `sheafS` and `nr` in every `FromZFC model sheafS nr` where `lem` was; `nr` consumed through the Cohen
+  poset, `RegularOpenRelation`, `OrdinaryHartogs`, the Boolean check chain, `Values.Boolean`, `OrdinaryQuotient`,
+  `GroundEmbedding` and `stable♯` (`Separation`'s `equality-or-contradiction`); K14/K15 take `nr` and `Ω♯r` (L);
+  `K11.CountableCohenPresentations` takes `sheafS` and `nr`, no `Ω♯r`. Stopping point: wave 5y done.
