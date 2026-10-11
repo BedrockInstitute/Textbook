@@ -2306,9 +2306,9 @@ auto_phrases_en = ["double-negation sheaf", "double-negation sheaves", "¬¬-she
 auto_phrases_zh = ["双重否定层", "¬¬-层", "层逻辑", "层的逻辑", "层性质"]
 auto_phrases_ja = ["二重否定層"]
 show_original = ["zh"]
-recap_en = "A type `Y`{.Agda}, for a level `ℓ₀`{.Agda}, such that for every irrefutable `P : hProp ℓ₀`{.Agda} the constant map `Y → (⟨ P ⟩ → Y)`{.Agda} is an equivalence: every family over an irrefutable proposition glues to exactly one element. These are the sheaves for the double-negation topology."
-recap_zh = "相对于等级 `ℓ₀`{.Agda} 的类型 `Y`{.Agda}：对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，常值映射 `Y → (⟨ P ⟩ → Y)`{.Agda} 是等价，即不可反驳命题上的每个族都恰好粘合为一个元素。它们就是双重否定拓扑的层。"
-recap_ja = "レベル `ℓ₀`{.Agda} に関する型 `Y`{.Agda} で、各反論不能な `P : hProp ℓ₀`{.Agda} について定値写像 `Y → (⟨ P ⟩ → Y)`{.Agda} が同値であるもの。反論不能な命題上のどの族もちょうど一つの元に貼り合わされる。二重否定位相に関する層である。"
+recap_en = "A type in which an element given under an irrefutable hypothesis glues to exactly one element. These are the sheaves for the double-negation topology."
+recap_zh = "这样的类型：在一个不可反驳的假设下给出的元素，恰好粘合成它的一个元素。它们就是双重否定拓扑下的层。"
+recap_ja = "反論不能な仮定のもとで与えられた元が、ちょうど一つの元に貼り合わされる型。二重否定位相に関する層である。"
 notes = "Attested: zh 层 (https://zh.wikipedia.org/wiki/层_(数学)), ja 層 (https://ja.wikipedia.org/wiki/層_(数学); Aratake, Sh(P,¬¬), https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). Owner ruling 2026-10-06: keep 层/層 with explicit matching, because zh 层 also renders stage and layer and ja 層 renders layer. 2026-10-08: the Japanese layer and stage uses of 層 were rewritten (段, 重, 段階, 側面), so ja is automatic, with 階層 (hierarchy) excluded; zh and en stay explicit. Write ¬¬-层 / ¬¬-層 where the topology must be named. Owner ruling 2026-10-11 (dev/resizing/stage3/reports/auto-phrases.md): English is automatic, since bare sheaf has no other sense in the English prose; zh stays explicit and links the audited auto_phrases_zh."
 
 [[term]]
