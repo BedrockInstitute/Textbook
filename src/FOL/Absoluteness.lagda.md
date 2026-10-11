@@ -289,7 +289,7 @@ Quantifiers need not commute, so the preservation theorem asks for an equation o
 <!--zh-->
 量词则不必交换，所以保持定理只在所论公式的量词结点处要求等式。`restrict`{.Agda} 的模块提供义务 `Obligation`{.Agda}，它收集这些等式；也提供它的单向形式 `UpObligation`{.Agda}、从前者到后者的转换 `exact→up`{.Agda}，以及两条保持定理 `preservation`{.Agda} 与 `preservation-up`{.Agda}。
 <!--ja-->
-量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。`restrict`{.Agda} のモジュールは、これらの等式を集める義務 `Obligation`{.Agda}、その片側の形 `UpObligation`{.Agda}、前者から後者への移行 `exact→up`{.Agda}、そして二つの保存定理 `preservation`{.Agda} と `preservation-up`{.Agda} を与える。
+量化子は可換とは限らないので、保存定理は対象の論理式の量化子の節点でだけ等式を求める。`restrict`{.Agda} のモジュールは、これらの等式を集める義務 `Obligation`{.Agda}、その片側の形 `UpObligation`{.Agda}、`Obligation`{.Agda} から `UpObligation`{.Agda} への移行 `exact→up`{.Agda}、そして二つの保存定理 `preservation`{.Agda} と `preservation-up`{.Agda} を与える。
 <!--/-->
 
 ```agda

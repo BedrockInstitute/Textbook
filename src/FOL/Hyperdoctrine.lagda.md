@@ -428,7 +428,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 **定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
-ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、後者は古典的な真理値対象をなす。
+ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、[層]{.term-ref #sheaf}の論理の命題は古典的な真理値対象をなす。
 
 ## ハイパードクトリン
 

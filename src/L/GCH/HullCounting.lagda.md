@@ -105,7 +105,7 @@ The two assumptions enter as follows. Ω♯-resizing `Ω♯r`{.Agda} is passed o
 - 帰納法により、各ステップ `hullStep n`{.Agda} は `κ`{.Agda} へ単射する (`counted`{.Agda})。
 - これらの単射を和集合の一つの単射に貼り合わせる。各 `counted n`{.Agda} は符号が存在することだけを述べる層化存在量化であり、符号をステップごとに一つずつ選ぶことはできない。そこで最小の順序数を用いて、すべてのステップの符号を一つの段階 `Lset γ`{.Agda} に収め、正準整列順序が各 `n`{.Agda} に最小の符号を選ぶ。選ばれた符号は、包から「自然数と `κ`{.Agda} の要素の順序対」への単射を与え、平方則によって `κ`{.Agda} に戻る (`hull↪κ`{.Agda})。
 
-二つの仮定の使われ方は次のとおりである。Ω♯ リサイズ `Ω♯r`{.Agda} は、それを必要とする輸入した章に渡される。零化命題リサイズ `nr`{.Agda} は本章で直接二か所に使われる。閉包の一ステップから新しい要素を切り出す分出定理 `hasSeparationL`{.Agda} と、`ls`{.Agda} における最小の順序数の探索であり、後者では探索が要る小さな複製を与える。
+二つの仮定の使われ方は次のとおりである。Ω♯ リサイズ `Ω♯r`{.Agda} は、それを必要とする輸入した章に渡される。零化命題リサイズ `nr`{.Agda} は本章で直接二か所に使われる。閉包の一ステップから新しい要素を切り出す分出定理 `hasSeparationL`{.Agda} と、`ls`{.Agda} における最小の順序数の探索である。最小の順序数の探索では、`nr`{.Agda} が探索に要る小さな複製を与える。
 <!--/-->
 
 <!--en-->
@@ -2069,7 +2069,7 @@ The pieces are joined by two binary unions: `U₁.D`{.Agda} is the union of `Z`{
 <!--ja-->
 ### 和集合による被覆
 
-部分は二つの二項和集合で結ぶ。`U₁.D`{.Agda} は `Z`{.Agda} と `D₂`{.Agda} の和集合、`U₃.D`{.Agda} は `D∅`{.Agda} と `Dw`{.Agda} の和集合である。`ΦZ`{.Agda} が前者に、`D₂`{.Agda} が後者に含まれることを示す。
+部分は二つの二項和集合で結ぶ。`U₁.D`{.Agda} は `Z`{.Agda} と `D₂`{.Agda} の和集合、`U₃.D`{.Agda} は `D∅`{.Agda} と `Dw`{.Agda} の和集合である。`ΦZ`{.Agda} が `U₁.D`{.Agda} に、`D₂`{.Agda} が `U₃.D`{.Agda} に含まれることを示す。
 <!--/-->
 
 ```agda
@@ -3385,7 +3385,7 @@ The lemma `injcode-resp`{.Agda} transports a code along equalities of its graph 
 <!--zh-->
 引理 `injcode-resp`{.Agda} 沿图的等式与定义域的等式传输码。图保持不变，定义域的等式把 `Zn`{.Agda} 与 `hullStep k'`{.Agda} 的认同同等式 `k' ≡ k`{.Agda} 串起来，后者是对 `ee`{.Agda} 的第一部分使用 `#-inj`{.Agda} 的结果。
 <!--ja-->
-補題 `injcode-resp`{.Agda} は、符号をそのグラフの等式と定義域の等式に沿って輸送する。グラフは変わらず、定義域の等式は、`Zn`{.Agda} と `hullStep k'`{.Agda} の同一視を等式 `k' ≡ k`{.Agda} とつなぐ。後者は `ee`{.Agda} の第一の部分に `#-inj`{.Agda} を適用して得られる。
+補題 `injcode-resp`{.Agda} は、符号をそのグラフの等式と定義域の等式に沿って輸送する。グラフは変わらず、定義域の等式は、`Zn`{.Agda} と `hullStep k'`{.Agda} の同一視を等式 `k' ≡ k`{.Agda} とつなぐ。等式 `k' ≡ k`{.Agda} は `ee`{.Agda} の第一の部分に `#-inj`{.Agda} を適用して得られる。
 <!--/-->
 
 ```agda

@@ -2597,7 +2597,7 @@ The hull is built from formulas over the empty alphabet `⊥*`{.Agda}, whereas t
 <!--ja-->
 ### 鍵と充足集合
 
-包は空のアルファベット `⊥*`{.Agda} 上の論理式から作られるが、段階の充足関係の表は、定数が段階の提示の添字であるような論理式で添字づけられる。空写像 `ε′`{.Agda} は前者を後者に改名する。空のアルファベット上の論理式は定数をもたないので、改名された論理式は同じことを述べる。
+包は空のアルファベット `⊥*`{.Agda} 上の論理式から作られるが、段階の充足関係の表は、定数が段階の提示の添字であるような論理式で添字づけられる。空写像 `ε′`{.Agda} は、空のアルファベット上の論理式を、定数が段階の提示の添字であるような論理式に改名する。空のアルファベット上の論理式は定数をもたないので、改名された論理式は同じことを述べる。
 <!--/-->
 
 ```agda
@@ -2936,7 +2936,7 @@ The function `atNum`{.Agda} receives a set `z`{.Agda} that is the successor of t
 <!--zh-->
 函数 `atNum`{.Agda} 接收集合 `z`{.Agda}，它是 `a`{.Agda} 处元素的后继，并接收内层存在量化的满足关系，该存在量化是第二坐标上的层化存在量化。
 <!--ja-->
-関数 `atNum`{.Agda} は、`a`{.Agda} の要素の後者である集合 `z`{.Agda} と、内側の存在量化の充足を受け取る。後者はやはり第二座標の層化存在量化である。
+関数 `atNum`{.Agda} は、`a`{.Agda} の要素の後者である集合 `z`{.Agda} と、内側の存在量化の充足を受け取る。この充足はやはり第二座標の層化存在量化である。
 <!--/-->
 
 ```agda
@@ -4869,7 +4869,7 @@ The uniqueness of the least element of a well-order needs the carrier to be a se
 <!--zh-->
 **引理** (`searched`{.Agda}) 见证 `w`{.Agda} 是从 `Z`{.Agda} 中搜得的。数据是 `n`{.Agda}、`χ`{.Agda}、`vs`{.Agda}、证明 `w₀`{.Agda}、事实 `from`{.Agda}，以及 `w`{.Agda} 是最小见证这一等式。该等式是最小元的唯一性 `isPropLeastOf`{.Agda}：`search n χ vs w₀`{.Agda} 与 `wS`{.Agda} 都对 `P`{.Agda} 是最小的，后者由 `sat`{.Agda} 满足 `χ`{.Agda}，并由 `min`{.Agda} 知其下没有满足 `χ`{.Agda} 的元素。
 <!--ja-->
-**補題** (`searched`{.Agda}) 証人 `w`{.Agda} は `Z`{.Agda} から探索される。データは `n`{.Agda}、`χ`{.Agda}、`vs`{.Agda}、証明 `w₀`{.Agda}、事実 `from`{.Agda}、そして `w`{.Agda} が最小の証人であるという等式である。この等式は最小元の一意性 `isPropLeastOf`{.Agda} による。`search n χ vs w₀`{.Agda} と `wS`{.Agda} はどちらも `P`{.Agda} について最小である。後者は `sat`{.Agda} により `χ`{.Agda} を充足し、`min`{.Agda} によりその下に充足するものがない。
+**補題** (`searched`{.Agda}) 証人 `w`{.Agda} は `Z`{.Agda} から探索される。データは `n`{.Agda}、`χ`{.Agda}、`vs`{.Agda}、証明 `w₀`{.Agda}、事実 `from`{.Agda}、そして `w`{.Agda} が最小の証人であるという等式である。この等式は最小元の一意性 `isPropLeastOf`{.Agda} による。`search n χ vs w₀`{.Agda} と `wS`{.Agda} はどちらも `P`{.Agda} について最小である。`wS`{.Agda} は `sat`{.Agda} により `χ`{.Agda} を充足し、`min`{.Agda} によりその下に充足するものがない。
 <!--/-->
 
 ```agda
@@ -5129,7 +5129,7 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 <!--zh-->
 **引理** (`Φ-in`{.Agda}) `Body Z w`{.Agda} 的每种可能都把 `w`{.Agda} 放进 `Φ Z`{.Agda}。由 `Φ-mem`{.Agda}，只需证明 `w`{.Agda} 属于界并且满足 `sepFo Z`{.Agda}；后者是 `sep-in`{.Agda}。
 <!--ja-->
-**補題** (`Φ-in`{.Agda}) `Body Z w`{.Agda} の各選択肢が `w`{.Agda} を `Φ Z`{.Agda} に入れる。`Φ-mem`{.Agda} により、`w`{.Agda} が上界に属し `sepFo Z`{.Agda} を充足することを示せば十分で、後者は `sep-in`{.Agda} である。
+**補題** (`Φ-in`{.Agda}) `Body Z w`{.Agda} の各選択肢が `w`{.Agda} を `Φ Z`{.Agda} に入れる。`Φ-mem`{.Agda} により、`w`{.Agda} が上界に属し `sepFo Z`{.Agda} を充足することを示せば十分で、`sepFo Z`{.Agda} の充足は `sep-in`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -5499,7 +5499,7 @@ The chapter on transferring structure through condensation proves that the colla
 <!--ja-->
 ## 構成可能集合の包の凝縮
 
-凝縮を通して構造を移す章は、強化された十分な段階の中の初等的な包の崩壊が段階であることを、一つの仮定の下で証明した。仮定とは、崩壊像のすべての要素が構成可能であること (`pixL`{.Agda}) である。この仮定の二つの材料は、いまそろっている。包は構成可能であり、これは反復の `M-isL`{.Agda} による。構成可能集合の崩壊の値は構成可能であり、これは `πX-isL`{.Agda} による。モジュール `Discharge`{.Agda} は後者の事実と構成可能な包から仮定を作り、モジュール `Condense′`{.Agda} は全体の展開をつなぐ。モジュール `Discharge`{.Agda} は、包のデータと、包が構成可能であることの証明を受け取る。
+凝縮を通して構造を移す章は、強化された十分な段階の中の初等的な包の崩壊が段階であることを、一つの仮定の下で証明した。仮定とは、崩壊像のすべての要素が構成可能であること (`pixL`{.Agda}) である。この仮定の二つの材料は、いまそろっている。包は構成可能であり、これは反復の `M-isL`{.Agda} による。構成可能集合の崩壊の値は構成可能であり、これは `πX-isL`{.Agda} による。モジュール `Discharge`{.Agda} は崩壊の値が構成可能であるという事実と構成可能な包から仮定を作り、モジュール `Condense′`{.Agda} は全体の展開をつなぐ。モジュール `Discharge`{.Agda} は、包のデータと、包が構成可能であることの証明を受け取る。
 <!--/-->
 
 <details open class="submodule-fold">

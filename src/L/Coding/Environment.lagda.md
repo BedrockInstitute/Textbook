@@ -183,7 +183,7 @@ Extending an environment shifts every index by one, so the formulas must relate 
 
 環境を拡張すると各添字が一つずれるので、論理式は添字とその後者を結びつけなければならない。`I`{.Agda} のフォン・ノイマンの後者は、`I`{.Agda} を含み、`I`{.Agda} のすべての成員を含み、`I`{.Agda} の成員と `I`{.Agda} 自身のほかに成員をもたない集合 `J`{.Agda} である。各条件は有界である。
 
-**構成** (`sucAt`{.Agda}) 論理式 `sucAt i j`{.Agda} は、位置 `i`{.Agda} の集合が位置 `j`{.Agda} の集合に属し、前者のすべての成員が後者に属し、後者のすべての成員が前者に属するか前者に等しいことを述べる。各量化子の束縛変数は添字零をとるので、外側の位置 `i`{.Agda} と `j`{.Agda} は `suc`{.Agda} だけずれて現れる。
+**構成** (`sucAt`{.Agda}) 論理式 `sucAt i j`{.Agda} は、位置 `i`{.Agda} の集合が位置 `j`{.Agda} の集合に属し、`i`{.Agda} の集合のすべての成員が `j`{.Agda} の集合に属し、`j`{.Agda} の集合のすべての成員が `i`{.Agda} の集合に属するか `i`{.Agda} の集合に等しいことを述べる。各量化子の束縛変数は添字零をとるので、外側の位置 `i`{.Agda} と `j`{.Agda} は `suc`{.Agda} だけずれて現れる。
 <!--/-->
 
 ```agda

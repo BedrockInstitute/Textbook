@@ -84,7 +84,7 @@ Leastness will be tested in an environment with one more entry than the one in w
 <!--zh-->
 最小性要在比给出 `P`{.Agda} 的环境多一项的环境里检验，多出的一项位于 `P`{.Agda} 的两个变元之间。沿映射 `skip`{.Agda} 改名公式的变元位置 (`renameFo`{.Agda})，即保持位置 0 并把位置 1 送到位置 2，就把 `P`{.Agda} 移入这样的环境，而 `⊨-skip`{.Agda} 得出：改名后的公式与原公式的满足关系相同。我们通过模块 `Ren`{.Agda} 打开后者。
 <!--ja-->
-最小性は、`P`{.Agda} が与えられた環境より項目が一つ多い環境で検査され、余分な項目は `P`{.Agda} の二つの変数の間にある。位置 0 を保ち位置 1 を位置 2 へ送る写像 `skip`{.Agda} に沿って論理式の変数位置を改名すると (`renameFo`{.Agda})、`P`{.Agda} はそのような環境へ移り、`⊨-skip`{.Agda} が、改名された論理式ともとの論理式の充足が同じであることを結論する。後者をモジュール `Ren`{.Agda} を通して開く。
+最小性は、`P`{.Agda} が与えられた環境より項目が一つ多い環境で検査され、余分な項目は `P`{.Agda} の二つの変数の間にある。位置 0 を保ち位置 1 を位置 2 へ送る写像 `skip`{.Agda} に沿って論理式の変数位置を改名すると (`renameFo`{.Agda})、`P`{.Agda} はそのような環境へ移り、`⊨-skip`{.Agda} が、改名された論理式ともとの論理式の充足が同じであることを結論する。`⊨-skip`{.Agda} はモジュール `Ren`{.Agda} を通して開く。
 <!--/-->
 
 ```agda
@@ -742,7 +742,7 @@ For the minimality component, fix `w'`{.Agda} in the stage and suppose that the 
 <!--zh-->
 **证明** 前两个合取项是 `P`{.Agda} 的满足关系，以及 `w`{.Agda} 属于该[层]{.term-ref #stage}，后者现在沿 `Lγ-fst`{.Agda} 反方向搬运。
 <!--ja-->
-**証明** 最初の二つの連言項は `P`{.Agda} の充足と `w`{.Agda} が段階に属することであり、後者は今度は `Lγ-fst`{.Agda} に沿って逆向きに輸送する。
+**証明** 最初の二つの連言項は `P`{.Agda} の充足と `w`{.Agda} が段階に属することであり、段階への所属は今度は `Lγ-fst`{.Agda} に沿って逆向きに輸送する。
 <!--/-->
 
 ```agda

@@ -357,7 +357,7 @@ The function `Σ[∶]-syntax`{.Agda} has the same type and is defined as the fir
 函数 `Σ[∶]-syntax`{.Agda} 有同样的类型，并定义为前者。它的作用是承载那个写出第一分量类型的记号。
 
 <!--ja-->
-関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、前者として定義される。その役割は、第一成分の型を明示する表記を担うことである。
+関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、`Σ[]-syntax`{.Agda} として定義される。その役割は、第一成分の型を明示する表記を担うことである。
 
 <!--/-->
 
@@ -2183,7 +2183,7 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 <!--ja-->
 対象に依存する命題を使うと、与えられた対象のうち、その命題が成り立つものだけを選び出せる。集合論では、このように性質によって定められる対象の範囲をクラスと呼ぶ。
 
-ここでいう**クラス**は集合論における class であり、型理論における type ではない。本書では以後、前者を**クラス**、後者を**型**と呼び分ける。形式化の中で両者は密接に関係するが、同じ概念ではない。型はどの項がその要素になれるかを定め、クラスは、すでに与えられた対象の中から、ある性質を満たすものを選び出す。
+ここでいう**クラス**は集合論における class であり、型理論における type ではない。本書では以後、集合論の意味のものを**クラス**、型理論の意味のものを**型**と呼び分ける。形式化の中で両者は密接に関係するが、同じ概念ではない。型はどの項がその要素になれるかを定め、クラスは、すでに与えられた対象の中から、ある性質を満たすものを選び出す。
 
 クラスが考察する対象の範囲を、そのクラスの**[論域]{.term-intro #domain}**と呼ぶ。`A`{.Agda} と書くとき、論域は型 `A`{.Agda} であり、その要素が現在分類されるすべての対象である。`A`{.Agda} を論域と呼ぶことは、変数 `x : A`{.Agda} がこれらの対象を動くということだけを表し、`A`{.Agda} に所属関係や演算などの構造がすでに備わっていることを意味しない。後に集合論のモデルを構成するとき、`A`{.Agda} に集合論的な所属関係を加える。そのとき `A`{.Agda} はモデルの[台]{.term-intro #carrier}にもなり、その要素がモデル内の集合の役割を果たす。
 
@@ -2199,7 +2199,7 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 <div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
 
-したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。前者は対象がある性質を満たすかを述べ、後者は[対象言語]{.term-ref #object-language}の関係である。
+したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。クラスへの所属は対象がある性質を満たすかを述べ、集合間の所属関係は[対象言語]{.term-ref #object-language}の関係である。
 <!--/-->
 
 ```agda
@@ -2289,7 +2289,7 @@ $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\ma
 
 对于类型为 `ℕ`{.Agda} 的闭合值，Agda 还允许把 `zero`{.Agda .raw-notation}、`suc zero`{.Agda .raw-notation}、`suc (suc zero)`{.Agda .raw-notation} 分别写成数字字面量 `0`{.Agda}、`1`{.Agda}、`2`{.Agda}。含变量时，原始写法 `suc (suc (suc n))`{.Agda .raw-notation type="ℕ"} 在这里也可紧凑显示为 `suc (suc (suc n))`{.Agda type="ℕ"}；悬停仍能看到未改动的 Agda 代码。
 <!--ja-->
-自然数 `ℕ`{.Agda} は帰納型であり、Agda における元の構成子は `zero : ℕ`{.Agda .raw-notation} と `suc : ℕ → ℕ`{.Agda .raw-notation} である。前者は自然数を直接与え、後者は `n : ℕ`{.Agda} から `suc n : ℕ`{.Agda .raw-notation} を作る。構成規則は次のとおりである。
+自然数 `ℕ`{.Agda} は帰納型であり、Agda における元の構成子は `zero : ℕ`{.Agda .raw-notation} と `suc : ℕ → ℕ`{.Agda .raw-notation} である。一つ目の構成子は自然数を直接与え、二つ目の構成子は `n : ℕ`{.Agda} から `suc n : ℕ`{.Agda .raw-notation} を作る。構成規則は次のとおりである。
 
 $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\mathbb{N}}$$
 

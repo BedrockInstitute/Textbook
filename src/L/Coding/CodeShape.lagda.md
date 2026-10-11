@@ -1476,7 +1476,7 @@ Falsity, at tag 5, has the numeral zero as its payload. The witness is `nn 0`{.A
 <!--zh-->
 `⊥̇`{.Agda} 的标签是 5，载荷是数码零。见证是 `nn 0`{.Agda} 配上反转后的等式 `numeralL-fst 0`{.Agda}，以表明它的[底层]{.gloss}集合就是那个数码。
 <!--ja-->
-`⊥̇`{.Agda} はタグ 5 で、ペイロードは数項の零である。証人は `nn 0`{.Agda} と、反転した等式 `numeralL-fst 0`{.Agda} であり、後者はその基礎となる集合がその数項であることを示す。
+`⊥̇`{.Agda} はタグ 5 で、ペイロードは数項の零である。証人は `nn 0`{.Agda} と、反転した等式 `numeralL-fst 0`{.Agda} であり、この等式はその基礎となる集合がその数項であることを示す。
 <!--/-->
 
 ```agda

@@ -655,7 +655,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 <!--zh-->
 **定理** (`adequate`{.Agda}) 两个方向合成为真值之间的一个等同。`read e ρ q`{.Agda} 的满足关系等于命题「`q`{.Agda} 处的元素是 `e`{.Agda} 的值」，后者封装为 `PairIs`{.Agda}。证明用 `Ω♯⁺≡`{.Agda} 把两个蕴含 `out`{.Agda} 与 `into`{.Agda} 变成一条路径。
 <!--ja-->
-**定理** (`adequate`{.Agda}) 二つの向きは、真理値の間の同一視にまとまる。`read e ρ q`{.Agda} の充足は、`q`{.Agda} の要素が `e`{.Agda} の値であるという命題に等しく、後者は `PairIs`{.Agda} として包まれる。証明は、二つの含意 `out`{.Agda} と `into`{.Agda} を `Ω♯⁺≡`{.Agda} でパスに変える。
+**定理** (`adequate`{.Agda}) 二つの向きは、真理値の間の同一視にまとまる。`read e ρ q`{.Agda} の充足は、`q`{.Agda} の要素が `e`{.Agda} の値であるという命題に等しく、この命題は `PairIs`{.Agda} として包まれる。証明は、二つの含意 `out`{.Agda} と `into`{.Agda} を `Ω♯⁺≡`{.Agda} でパスに変える。
 <!--/-->
 
 ```agda
@@ -712,7 +712,7 @@ The value becomes an element of the model because it belongs to the interpretati
 <!--zh-->
 这个值之所以成为模型的元素，是因为它属于 `C`{.Agda} 的解释，而后者是可构造的，`isL-trans`{.Agda} 给了它证书。这一步构造的是数据，不同于 `member-out`{.Agda} 中的消去，后者只用到目标是零化命题。
 <!--ja-->
-値がモデルの要素になるのは、それが `C`{.Agda} の解釈に属し、後者が構成可能だからであり、`isL-trans`{.Agda} が証明書を与える。この段はデータを構成する。目標が零化命題であることだけを使う `member-out`{.Agda} の除去とは異なる。
+値がモデルの要素になるのは、それが `C`{.Agda} の解釈に属し、その解釈が構成可能だからであり、`isL-trans`{.Agda} が証明書を与える。この段はデータを構成する。目標が零化命題であることだけを使う `member-out`{.Agda} の除去とは異なる。
 <!--/-->
 
 ```agda

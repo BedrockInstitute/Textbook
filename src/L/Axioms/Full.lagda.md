@@ -129,7 +129,7 @@ The environments `x ∷ z ∷ []`{.Agda} and `z ∷ x ∷ []`{.Agda} agree along
 <!--zh-->
 环境 `x ∷ z ∷ []`{.Agda} 与 `z ∷ x ∷ []`{.Agda} 沿 `swap`{.Agda} 相符：前者的每个位置所取的值，正是后者在交换后的位置所取的值，两种情形都是 `refl`{.Agda}。
 <!--ja-->
-環境 `x ∷ z ∷ []`{.Agda} と `z ∷ x ∷ []`{.Agda} は `swap`{.Agda} に沿って一致する。前者の各位置の値は、後者の入れ替えた位置の値であり、どちらの場合も `refl`{.Agda} である。
+環境 `x ∷ z ∷ []`{.Agda} と `z ∷ x ∷ []`{.Agda} は `swap`{.Agda} に沿って一致する。一つ目の環境の各位置の値は、二つ目の環境の入れ替えた位置の値であり、どちらの場合も `refl`{.Agda} である。
 <!--/-->
 
 ```agda

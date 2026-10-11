@@ -392,7 +392,7 @@ The successor of `x`{.Agda} adds `x`{.Agda} itself to its members. Its index typ
 <!--ja-->
 ## 後者と自然数
 
-`x`{.Agda} の後者は、`x`{.Agda} 自身をその成員に加える。添字型は提示 `⟪ x ⟫`{.Agda} と新しい一点との直和であり、前者は元からの成員を添字づけ、後者は `x`{.Agda} に送られる。
+`x`{.Agda} の後者は、`x`{.Agda} 自身をその成員に加える。添字型は提示 `⟪ x ⟫`{.Agda} と新しい一点との直和であり、提示 `⟪ x ⟫`{.Agda} は元からの成員を添字づけ、新しい一点は `x`{.Agda} に送られる。
 
 **構成** (`sucV`{.Agda}) 後者 `sucV x`{.Agda} は `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} で添字づけられる。左の成分は `⟪ x ⟫↪`{.Agda} で埋め込まれ、右の点は `x`{.Agda} に送られる。
 <!--/-->

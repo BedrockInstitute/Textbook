@@ -70,7 +70,7 @@ We state the resizing principles as atoms, principles that do not split into wea
 - `Ω♯⁺ ℓ`{.Agda} の各真理値は、小さな真理値 `Ω♯ ℓ`{.Agda} の中に同値な複製をもつか。
 - 小さな真理値 `Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型はあるか。
 
-リサイズの原理を原子、すなわちより弱い原理に分かれない原理として述べる。[零化命題リサイズ]{.term-ref #null-resizing}が第一の問いに、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}が第二の問いに答え、[安定命題リサイズ]{.term-ref #stable-resizing}は前者を弱めたものである。各点の原子を真理値の型の間の写像によって特徴づける。続いて任意の命題を層内部分と層外部分に分け、層の内側の原子から何が見えないかを示す。残る二つの原子、[被覆命題リサイズ]{.term-ref #covered-resizing}と [Ω♭ リサイズ]{.term-ref #omega-flat-resizing}は、ちょうどその部分にかかわる。五つの原子を一つの全体図に配置し、本書の仮定は二つの問いに答える一対の原子である。
+リサイズの原理を原子、すなわちより弱い原理に分かれない原理として述べる。[零化命題リサイズ]{.term-ref #null-resizing}が第一の問いに、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}が第二の問いに答え、[安定命題リサイズ]{.term-ref #stable-resizing}は[零化命題リサイズ]{.term-ref #null-resizing}を弱めたものである。各点の原子を真理値の型の間の写像によって特徴づける。続いて任意の命題を層内部分と層外部分に分け、層の内側の原子から何が見えないかを示す。残る二つの原子、[被覆命題リサイズ]{.term-ref #covered-resizing}と [Ω♭ リサイズ]{.term-ref #omega-flat-resizing}は、ちょうどその部分にかかわる。五つの原子を一つの全体図に配置し、本書の仮定は二つの問いに答える一対の原子である。
 <!--/-->
 
 

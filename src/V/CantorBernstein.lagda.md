@@ -20,7 +20,7 @@ This chapter proves the Cantor–Schröder–Bernstein theorem for the small pre
 <!--zh-->
 本章对 `V♯`{.Agda} 中集合的小呈现证明 Cantor–Schröder–Bernstein 定理。给定两个集合的成员类型之间双向的单射，`cantor-bernstein`{.Agda} 给出从前者到后者的一个单射，它在层化存在量化的意义下是满射；论证在[层]{.term-ref #sheaf}的逻辑内部作经典推理，而 `MutualInj`{.Agda} 把结果打包，适用于任何由呈现给出的类型族。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は前者から後者への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は一つ目の集合の成員の型から二つ目の集合の成員の型への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda

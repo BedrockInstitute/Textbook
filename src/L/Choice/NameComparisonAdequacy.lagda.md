@@ -748,7 +748,7 @@ The denotation clause of `NameAt`{.Agda} is the formula `DenoteBody`{.Agda}. A s
 <!--zh-->
 `NameAt`{.Agda} 的指称子句是公式 `DenoteBody`{.Agda}。集合 `z`{.Agda} 满足它，当且仅当 `z`{.Agda} 属于载体，并且存在四个见证。第一个是用 `z`{.Agda} 扩张参数图所得的扩张环境 `c`{.Agda}。第二个是数码 `k`{.Agda}，它是 `c`{.Agda} 的长度。第三个是码集中的一个键，它是 `k`{.Agda} 与码 `s`{.Agda} 所成的有序对。第四个是满足关系图在该键处的取值 `v`{.Agda}，并且 `c`{.Agda} 属于 `v`{.Agda}。类型 `DenoteOf`{.Agda} 收集这四个见证以及联系它们的六个条件，`DenoteBody-in`{.Agda} 与 `DenoteBody-out`{.Agda} 在它与 `DenoteBody`{.Agda} 的满足关系之间互相转换，其中后一个方向返回层化存在量化。
 <!--ja-->
-`NameAt`{.Agda} の表示の節は論理式 `DenoteBody`{.Agda} である。集合 `z`{.Agda} がこれを満たすのは、`z`{.Agda} が台に属し、四つの証人があるときである。第一は、パラメータのグラフを `z`{.Agda} で拡張した環境 `c`{.Agda}。第二は、`c`{.Agda} の長さである数項 `k`{.Agda}。第三は、`k`{.Agda} と符号 `s`{.Agda} の対である符号集合の鍵。第四は、その鍵における充足関係グラフの値 `v`{.Agda} で、`c`{.Agda} は `v`{.Agda} に属さなければならない。型 `DenoteOf`{.Agda} はこの四つの証人とそれらを結ぶ六つの条件をまとめ、`DenoteBody-in`{.Agda} と `DenoteBody-out`{.Agda} がそれと `DenoteBody`{.Agda} の充足とのあいだを移す。後者の向きは層化存在量化を返す。
+`NameAt`{.Agda} の表示の節は論理式 `DenoteBody`{.Agda} である。集合 `z`{.Agda} がこれを満たすのは、`z`{.Agda} が台に属し、四つの証人があるときである。第一は、パラメータのグラフを `z`{.Agda} で拡張した環境 `c`{.Agda}。第二は、`c`{.Agda} の長さである数項 `k`{.Agda}。第三は、`k`{.Agda} と符号 `s`{.Agda} の対である符号集合の鍵。第四は、その鍵における充足関係グラフの値 `v`{.Agda} で、`c`{.Agda} は `v`{.Agda} に属さなければならない。型 `DenoteOf`{.Agda} はこの四つの証人とそれらを結ぶ六つの条件をまとめ、`DenoteBody-in`{.Agda} と `DenoteBody-out`{.Agda} がそれと `DenoteBody`{.Agda} の充足とのあいだを移す。`DenoteBody-out`{.Agda} の向きは層化存在量化を返す。
 <!--/-->
 
 <!--en-->
@@ -1824,7 +1824,7 @@ With the three equations fixed, the private module `N`{.Agda} supplies the fill 
 <!--zh-->
 **定义** (`Least`{.Agda}) `Least t`{.Agda} 把 `N.Data t`{.Agda} 与 `IsMin t`{.Agda} 配成一对：前者是把各位置等同于 `t`{.Agda} 的数据的四个等式，后者是排除同一集合的每个更小的名字。这对应 `LeastNameAt`{.Agda} 的两个合取项：命名与全称的最小性。
 <!--ja-->
-**定義** (`Least`{.Agda}) `Least t`{.Agda} は `N.Data t`{.Agda} と `IsMin t`{.Agda} の対である。前者は各位置を `t`{.Agda} のデータと同一視する四つの等式、後者は同じ集合を指示するより小さい名前をすべて排除することである。これは `LeastNameAt`{.Agda} の二つの連言肢、命名と全称の最小性に対応する。
+**定義** (`Least`{.Agda}) `Least t`{.Agda} は `N.Data t`{.Agda} と `IsMin t`{.Agda} の対である。`N.Data t`{.Agda} は各位置を `t`{.Agda} のデータと同一視する四つの等式、`IsMin t`{.Agda} は同じ集合を指示するより小さい名前をすべて排除することである。これは `LeastNameAt`{.Agda} の二つの連言肢、命名と全称の最小性に対応する。
 <!--/-->
 
 ```agda

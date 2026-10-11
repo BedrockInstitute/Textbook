@@ -92,7 +92,7 @@ open import Cubical.Functions.Fibration using ( totalEquiv )
 <!--zh-->
 **引理** (`isSheaf≃`{.Agda}) 等价于[层]{.term-ref #sheaf}的类型是[层]{.term-ref #sheaf}。对不可反驳的 `P`{.Agda}，`X`{.Agda} 上的常值映射再逐点作用等价，等于先作用等价再取 `Y`{.Agda} 上的常值映射。后者是等价，因为 `Y`{.Agda} 是[层]{.term-ref #sheaf}；而与等价复合后成为等价的映射本身就是等价。
 <!--ja-->
-**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。後者は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
+**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。この二つ目の合成は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
 <!--/-->
 
 ```agda
@@ -392,7 +392,7 @@ Let `a`{.Agda} be an index with `p : ix a ≡ w .fst`{.Agda}. Then `ix a`{.Agda}
 <!--zh-->
 设 `a`{.Agda} 为一个指标，带有 `p : ix a ≡ w .fst`{.Agda}。于是 `ix a`{.Agda} 与 `w .fst`{.Agda} 互模拟，由 `eq`{.Agda} 也与 `w' .fst`{.Agda} 互模拟，而 `~→≡`{.Agda} 把后一个互模拟变成路径 `ix a ≡ w' .fst`{.Agda}。再与 `p`{.Agda} 的反向路径复合，就得到从 `w .fst`{.Agda} 到 `w' .fst`{.Agda} 的路径。
 <!--ja-->
-`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `ix a`{.Agda} は `w .fst`{.Agda} と双模倣であり、`eq`{.Agda} により `w' .fst`{.Agda} とも双模倣である。`~→≡`{.Agda} が後者の双模倣を経路 `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} への経路が得られる。
+`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `ix a`{.Agda} は `w .fst`{.Agda} と双模倣であり、`eq`{.Agda} により `w' .fst`{.Agda} とも双模倣である。`~→≡`{.Agda} が `w' .fst`{.Agda} との双模倣を経路 `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} への経路が得られる。
 <!--/-->
 
 ```agda
@@ -502,7 +502,7 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 <!--zh-->
 **定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 不可反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的不可反驳性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
 <!--ja-->
-**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、後者は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
+**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、`totalEquiv χ`{.Agda} は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
 <!--/-->
 
 ```agda

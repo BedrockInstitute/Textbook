@@ -47,7 +47,7 @@ The generic coding of `FOL.Coding`{.Agda} needs two operations on the carrier. O
 <!--ja-->
 ## [数項]{.term-ref #numeral}は単射である
 
-`FOL.Coding`{.Agda} の一般的な符号化は台の上の二つの操作を必要とする。一つは単射な対の操作、もう一つは自然数からの単射な写像である。二つの構文が同じ集合に対応してしまうと、符号化は逆にたどれない。後者には[数項]{.term-ref #numeral} `#_`{.Agda} を用いる。小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属し、どの集合も自分自身には属さないので、異なる[数項]{.term-ref #numeral}は異なる集合である。`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
+`FOL.Coding`{.Agda} の一般的な符号化は台の上の二つの操作を必要とする。一つは単射な対の操作、もう一つは自然数からの単射な写像である。二つの構文が同じ集合に対応してしまうと、符号化は逆にたどれない。自然数からの単射な写像には[数項]{.term-ref #numeral} `#_`{.Agda} を用いる。小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属し、どの集合も自分自身には属さないので、異なる[数項]{.term-ref #numeral}は異なる集合である。`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -241,7 +241,7 @@ The singleton `⁅ a ⁆s`{.Agda} belongs to `pr a b`{.Agda}, hence by `p`{.Agda
 <!--zh-->
 单元素集 `⁅ a ⁆s`{.Agda} 属于 `pr a b`{.Agda}，因而由 `p`{.Agda} 属于 `pr c d`{.Agda}。所以它等于 `⁅ c ⁆s`{.Agda} 或 `⁅ c , d ⁆`{.Agda}。第一种情形是 `singl-inj`{.Agda}。第二种情形由 `singl≡pair`{.Agda} 得到 `c ≡ a`{.Agda}，再把它反转。
 <!--ja-->
-一元集合 `⁅ a ⁆s`{.Agda} は `pr a b`{.Agda} に属し、したがって `p`{.Agda} により `pr c d`{.Agda} に属する。よってそれは `⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。前者の場合は `singl-inj`{.Agda} である。後者の場合は `singl≡pair`{.Agda} が `c ≡ a`{.Agda} を与え、それを反転する。
+一元集合 `⁅ a ⁆s`{.Agda} は `pr a b`{.Agda} に属し、したがって `p`{.Agda} により `pr c d`{.Agda} に属する。よってそれは `⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。`⁅ c ⁆s`{.Agda} に等しい場合は `singl-inj`{.Agda} である。`⁅ c , d ⁆`{.Agda} に等しい場合は `singl≡pair`{.Agda} が `c ≡ a`{.Agda} を与え、それを反転する。
 <!--/-->
 
 ```agda

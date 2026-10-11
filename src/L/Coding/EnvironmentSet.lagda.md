@@ -426,7 +426,7 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--ja-->
 ## すべての環境はこの集合に属する
 
-`g`{.Agda} を `B`{.Agda} 上の長さ `n`{.Agda} の環境とする。`envSet-mem`{.Agda} により、そのグラフが外側の段階に属し、かつ `envFo n`{.Agda} を満たすなら、それは `envSet n`{.Agda} に属する。前者は段階の選び方が保証する。後者が本来の仕事である。二つの証人を `nn n`{.Agda} と `B`{.Agda} とすると、グラフが `envOverAt`{.Agda} の四つの連言肢を満たすことが要求される。
+`g`{.Agda} を `B`{.Agda} 上の長さ `n`{.Agda} の環境とする。`envSet-mem`{.Agda} により、そのグラフが外側の段階に属し、かつ `envFo n`{.Agda} を満たすなら、それは `envSet n`{.Agda} に属する。段階への所属は段階の選び方が保証する。`envFo n`{.Agda} の充足が本来の仕事である。二つの証人を `nn n`{.Agda} と `B`{.Agda} とすると、グラフが `envOverAt`{.Agda} の四つの連言肢を満たすことが要求される。
 <!--/-->
 
 <details open class="submodule-fold">

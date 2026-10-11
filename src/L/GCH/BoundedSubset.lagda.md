@@ -220,7 +220,7 @@ Two further projections are passed unchanged to the hull modules: the closure of
 <!--zh-->
 另外两个投影原样传给壳的各模块：`lam`{.Agda} 对后继的封闭 `succλ`{.Agda}，以及它的超充分性 `sup`{.Agda}；后者说，`lam`{.Agda} 的每个元素在层化存在量化的意义下，都落在某个更小的充分层索引之下。
 <!--ja-->
-さらに二つの射影が、そのまま包の各モジュールへ渡される。`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。後者は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
+さらに二つの射影が、そのまま包の各モジュールへ渡される。`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。強化された十分性は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
 <!--/-->
 
 ```agda

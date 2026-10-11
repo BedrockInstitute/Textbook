@@ -742,7 +742,7 @@ The class we want is described by a null proposition. It says that a set is mere
 <!--zh-->
 **证明** 由被分离出的集合的规格，属于 `AllCodes`{.Agda} 就是属于超集并且满足 `isCodeAny`{.Agda}。前者由 `smallAny`{.Agda} 给出。后者有两部分：元数条件，由 `arityNumAtL-in`{.Agda} 在 `n`{.Agda} 的数码和 `φ`{.Agda} 的码处给出；见证条件，由 `witness-in`{.Agda} 给出。
 <!--ja-->
-**証明** 分出された集合の仕様により、`AllCodes`{.Agda} への所属は、上位集合への所属と `isCodeAny`{.Agda} の充足の連言である。前者は `smallAny`{.Agda} が与える。後者は二つの部分からなる。アリティの条件は、`n`{.Agda} の数項と `φ`{.Agda} の符号での `arityNumAtL-in`{.Agda} により、証人の条件は `witness-in`{.Agda} による。
+**証明** 分出された集合の仕様により、`AllCodes`{.Agda} への所属は、上位集合への所属と `isCodeAny`{.Agda} の充足の連言である。上位集合への所属は `smallAny`{.Agda} が与える。`isCodeAny`{.Agda} の充足は二つの部分からなる。アリティの条件は、`n`{.Agda} の数項と `φ`{.Agda} の符号での `arityNumAtL-in`{.Agda} により、証人の条件は `witness-in`{.Agda} による。
 <!--/-->
 
 ```agda

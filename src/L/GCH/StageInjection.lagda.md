@@ -336,7 +336,7 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--zh-->
 环境 `x ∷ v ∷ []`{.Agda} 与 `v ∷ x ∷ []`{.Agda} 沿 `ρ`{.Agda} 相符：前者每个位置上的值，等于后者在交换后位置上的值。这正是定理 `⊨-rename`{.Agda} 的假设。
 <!--ja-->
-環境 `x ∷ v ∷ []`{.Agda} と `v ∷ x ∷ []`{.Agda} は `ρ`{.Agda} に沿って一致する。前者の各位置の値は、後者の入れ替えた位置の値に等しい。これが定理 `⊨-rename`{.Agda} の仮定である。
+環境 `x ∷ v ∷ []`{.Agda} と `v ∷ x ∷ []`{.Agda} は `ρ`{.Agda} に沿って一致する。一つ目の環境の各位置の値は、二つ目の環境の入れ替えた位置の値に等しい。これが定理 `⊨-rename`{.Agda} の仮定である。
 <!--/-->
 
 ```agda
@@ -580,7 +580,7 @@ The remaining projections are the closure of `lam`{.Agda} under successor, `succ
 <!--zh-->
 其余的投影是 `lam`{.Agda} 对后继的封闭 `succλ`{.Agda}，以及它的超充分性 `sup`{.Agda}；后者说，`lam`{.Agda} 的每个元素在层化存在量化的意义下，都落在某个更小的充分层索引之下。
 <!--ja-->
-残りの射影は、`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。後者は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
+残りの射影は、`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。強化された十分性は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
 <!--/-->
 
 ```agda

@@ -616,7 +616,7 @@ The read lemmas for `stepAt`{.Agda} relate its satisfaction to the equation of t
 <!--ja-->
 ### 階層の一歩
 
-`stepAt`{.Agda} の読み補題は、その充足関係を、`v`{.Agda} にある集合が段階 `Lset Bv`{.Agda} に等しいという等式に結び付ける。前提は、`f`{.Agda} にある表が `Bv`{.Agda} より下で正しく (`Values`{.Agda})、各添字に項目がある (`Entries`{.Agda}) ことである。補題 `step-out`{.Agda} は充足関係から等式を導き、補題 `step-in`{.Agda} は等式から充足関係を導く。後者は、界集合が `Bv`{.Agda} より下のすべての段階の証人を供給することを要求する。
+`stepAt`{.Agda} の読み補題は、その充足関係を、`v`{.Agda} にある集合が段階 `Lset Bv`{.Agda} に等しいという等式に結び付ける。前提は、`f`{.Agda} にある表が `Bv`{.Agda} より下で正しく (`Values`{.Agda})、各添字に項目がある (`Entries`{.Agda}) ことである。補題 `step-out`{.Agda} は充足関係から等式を導き、補題 `step-in`{.Agda} は等式から充足関係を導く。`step-in`{.Agda} は、界集合が `Bv`{.Agda} より下のすべての段階の証人を供給することを要求する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1451,7 +1451,7 @@ The remaining hypotheses are completeness below `c`{.Agda}, from `hin`{.Agda}, a
 <!--zh-->
 其余假设是 `c`{.Agda} 之下的完备性，由 `hin`{.Agda} 给出，以及 `c`{.Agda} 之下的见证供给，它继承自 `Bv`{.Agda}，因为 `c`{.Agda} 属于 `Bv`{.Agda} 且 `Bv`{.Agda} 是传递的。
 <!--ja-->
-残りの仮定は、`c`{.Agda} より下での完全性 (`hin`{.Agda} から) と、`c`{.Agda} より下での証人の供給である。後者は、`c`{.Agda} が `Bv`{.Agda} に属し `Bv`{.Agda} が推移的なので、`Bv`{.Agda} から受け継がれる。
+残りの仮定は、`c`{.Agda} より下での完全性 (`hin`{.Agda} から) と、`c`{.Agda} より下での証人の供給である。証人の供給は、`c`{.Agda} が `Bv`{.Agda} に属し `Bv`{.Agda} が推移的なので、`Bv`{.Agda} から受け継がれる。
 <!--/-->
 
 ```agda

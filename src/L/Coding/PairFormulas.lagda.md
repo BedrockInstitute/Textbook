@@ -548,7 +548,7 @@ The three characterizations are now written as formulas. Positions are de Bruijn
 
 三つの特徴づけを論理式として書く。位置は環境への de Bruijn 添字である。有界量化子の内側では、束縛変数が添字零をとり、外側の位置はすべて `suc`{.Agda} だけずれる。
 
-**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、一元集合の生成元が位置 `i`{.Agda} にある。
+**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、位置 `k`{.Agda} の集合のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、一元集合の生成元が位置 `i`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -561,7 +561,7 @@ sglAt k i = (var i ∈̇ var k) ∧̇ (∀̇∈ (var k) (var zero ≐ var (suc i
 <!--zh-->
 **构造** (`pairAt`{.Agda}) 公式 `pairAt k i j`{.Agda} 说：位置 `i`{.Agda} 与 `j`{.Agda} 处的集合属于位置 `k`{.Agda} 处的集合，并且后者的每个成员都等于二者之一。这就是条件 `PairOf`{.Agda}。其中的析取是公式联结词 `∨̇`{.Agda}，它的语义是层化析取，与 `PairOf`{.Agda} 中的层化存在量化相匹配。
 <!--ja-->
-**構成** (`pairAt`{.Agda}) 論理式 `pairAt k i j`{.Agda} は、位置 `i`{.Agda} と `j`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそのどちらかに等しいことを述べる。これは条件 `PairOf`{.Agda} である。選言は論理式の結合子 `∨̇`{.Agda} であり、その意味論は層化された選言で、`PairOf`{.Agda} の層化存在量化に対応する。
+**構成** (`pairAt`{.Agda}) 論理式 `pairAt k i j`{.Agda} は、位置 `i`{.Agda} と `j`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、位置 `k`{.Agda} の集合のすべての成員がそのどちらかに等しいことを述べる。これは条件 `PairOf`{.Agda} である。選言は論理式の結合子 `∨̇`{.Agda} であり、その意味論は層化された選言で、`PairOf`{.Agda} の層化存在量化に対応する。
 <!--/-->
 
 ```agda
