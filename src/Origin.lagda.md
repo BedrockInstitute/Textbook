@@ -67,11 +67,11 @@ open import V.Model public using ( V⊨ZF )
 ```
 
 <!--en-->
-**Theorem 1** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} is a model of [ZFC](FOL.ZFModel.html#isZFCModel): the axiom of choice holds in it.
+**Theorem 1** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} is a model of [ZFC](FOL.ZFModel.html#isZFCModel).
 <!--zh-->
-**定理1** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 [ZFC](FOL.ZFModel.html#isZFCModel) 的模型：选择公理在其中成立。
+**定理1** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 [ZFC](FOL.ZFModel.html#isZFCModel) 的模型。
 <!--ja-->
-**定理1** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は [ZFC](FOL.ZFModel.html#isZFCModel) のモデルであり、その中で選択公理が成り立つ。
+**定理1** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は [ZFC](FOL.ZFModel.html#isZFCModel) のモデルである。
 <!--/-->
 
 ```agda
