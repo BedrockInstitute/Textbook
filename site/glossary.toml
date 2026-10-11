@@ -2259,6 +2259,7 @@ category = "Logic"
 id = "sheaf"
 audience = "reader"
 en = "sheaf"
+forms_en = ["sheaves"]
 zh = "层"
 ja = "層"
 introduced_in = "Base.DoubleNegationSheaf"
