@@ -77,9 +77,6 @@ The working vocabulary for the axioms is assembled here. The syntax chapter supp
 ここで公理に必要な作業用の語彙をそろえる。構文の章は `Formula`{.Agda}、所属記号 `∈̇`{.Agda}、構成子 `var`{.Agda} と `con`{.Agda} を供給し、分出と置換は論理式を本物の入力として受け取ることになる。意味論の章はモジュール `At` を提供する。これは定数解釈を一つに固定し、その解釈での論理式の充足を公開する。ホストのライブラリからは、第二成分が命題である依存対のパスを帰着させる `Σ≡Prop`{.Agda} と、空の型 `⊥₀` が来る。二重否定層の章は、零化命題の基礎型 `⟨_⟩♯`{.Agda}、零化命題が集合をなすという事実 `isSetHProp♯`{.Agda}、選択公理で使う層化存在量化 `∥_∥♯[_]`{.Agda}、零化命題の結合子と量化子のモジュール `Connectives` を供給する。層化された到達可能性の章はモジュール `Sheafified`{.Agda} を供給し、基礎の公理が記録するのはその整礎性 `WellFounded♯` である。
 <!--/-->
 
-```agda
-```
-
 <!--en-->
 Three openings put the structure, connective and satisfaction names into scope. Opening `TruthView 𝒮 (sheafTruth _)` brings the structure's carrier `S`, its h-set certificate, and the two truth-valued relations `≈ˢ` and `∈ˢ`, together with the Type-valued reading `∈ᵗ`{.Agda} of membership; its second argument `sheafTruth _` is the truth-value object that makes `Ω♯⁺ ℓ` the structure's truth values. Opening `Connectives {ℓ}` brings the connectives and quantifiers of null propositions, such as `∧̃`, `∨̃`, `⇒̃`, `∀̃[ x ] P` and `∃̃[ x ] P`, which replace the prelude's operations on `hProp`. Finally, opening `At S id`{.Agda} instantiates the satisfaction relation `_⊨_`{.Agda} at the canonical constant interpretation, where a constant denotes itself, so a free variable slot in a formula is read as membership of a specific set.
 <!--zh-->
