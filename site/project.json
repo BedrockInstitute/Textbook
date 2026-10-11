@@ -128,6 +128,7 @@
     "natural_literal_default": true
   },
   "vector_notation": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"],
+  "script_suffixes": {"subscripts": ["♯", "♭"], "superscripts": ["⁺"]},
   "inline_math_approvals": "site/inline-latex-approvals.json",
   "inline_agda_scope": {"mode": "error", "placeholders": "ignore"},
   "visible_import_chapters": [

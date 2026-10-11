@@ -179,6 +179,11 @@ Long names, other compound operands and raw-notation examples retain their sourc
 Short, closed, type-certified vector constructor chains use bracket notation;
 the Prelude also introduces this with raw/compact examples. Open tails and
 patterns remain raw. Outcrop's Markdown contract defines the conservative bounds.
+`script_suffixes` lists the modal marks `♯` and `♭` as name-suffix subscripts
+and `⁺` as a superscript that may share their suffix cluster. Names such as
+`V♯`, `Acc♯`, `Ω♯Resizing` and `∥_∥♯[_]` show a lowered suffix in code, inline
+code and prose; `Ω♯⁺` and `Ω⁺♯` keep their suffixes in source order because
+they denote different objects. The characters, links and copied code are unchanged.
 All deep-notation rendering and styles are maintained through Outcrop's
 [`static/deep-notation/`](../outcrop/src/outcrop/site/resources/static/deep-notation/README.md)
 entry. This instance supplies policies, not a parallel implementation.
