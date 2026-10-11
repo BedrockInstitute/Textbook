@@ -386,9 +386,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Internal excluded middle one level up as null resizing (Theorem 0 and its converse), its weak form as stable resizing, external excluded middle and the atoms, and the atoms on the chain of truth values",
-        "zh": "高一级的内部排中律即零化命题降级 (定理 0 及其逆)、其弱形式即稳定命题降级、外部排中律与原子，以及真值链上的原子",
-        "ja": "零化命題リサイズとしての一つ上のレベルの内部排中律 (定理 0 とその逆)、安定命題リサイズとしての弱い形、外部の排中律と原子、真理値の鎖の上の原子"
+        "en": "Internal excluded middle one level up as null resizing, in both directions, its weak form as stable resizing, external excluded middle and the atoms, and the atoms on the chain of truth values",
+        "zh": "高一级的内部排中律即零化命题降级 (双向)、其弱形式即稳定命题降级、外部排中律与原子，以及真值链上的原子",
+        "ja": "零化命題リサイズとしての一つ上のレベルの内部排中律 (両方向)、安定命題リサイズとしての弱い形、外部の排中律と原子、真理値の鎖の上の原子"
       },
       "human_reviewed": false
     },

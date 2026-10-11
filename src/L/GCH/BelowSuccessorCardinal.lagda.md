@@ -45,19 +45,19 @@ open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl
 
 In `L`, the successor cardinal of a set `κ`{.Agda} is the least cardinal above it (`SuccCardL δ κ`{.Agda}). Such a `δ`{.Agda} is an ordinal that injects into none of its members, has `κ`{.Agda} as a member, and is included in every constructible cardinal that has `κ`{.Agda} as a member. The expected consequence is that every ordinal `α`{.Agda} below `δ`{.Agda} is no larger than `κ`{.Agda}. Inside `L` this means that a coded injection from `α`{.Agda} to `κ`{.Agda} exists (`InjL α κ`{.Agda}). The idea is to compare `α`{.Agda} with `κ`{.Agda} by trichotomy. If `α`{.Agda} is a member of `κ`{.Agda} or equal to it, inclusion already gives an injection. If `κ`{.Agda} is a member of `α`{.Agda}, then `α`{.Agda} cannot be a cardinal: otherwise `δ`{.Agda} would be included in it, and `α`{.Agda} would be a member of itself. So `α`{.Agda} injects into one of its members `γ`{.Agda}, and the induction hypothesis for `γ`{.Agda} finishes the argument.
 
-Elements of the constructible universe are sets of the cumulative hierarchy `V♯`{.Agda} together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}. The third line opens `byCases`{.Agda}, the case analysis of Theorem 0 in the chapter on excluded middle one level up, at the null resizing instance `nr`{.Agda}. Where this tool is used, and why the proof needs it, is explained at the end of the argument.
+Elements of the constructible universe are sets of the cumulative hierarchy `V♯`{.Agda} together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}. The third line opens `byCases`{.Agda}, the case analysis that follows from internal excluded middle in the chapter on excluded middle one level up, at the null resizing instance `nr`{.Agda}. Where this tool is used, and why the proof needs it, is explained at the end of the argument.
 <!--zh-->
 ## 陈述
 
 在 `L` 中，集合 `κ`{.Agda} 的后继基数是它上方最小的基数 (`SuccCardL δ κ`{.Agda})。这样的 `δ`{.Agda} 是一个序数，它不单射到自己的任何成员中，以 `κ`{.Agda} 为成员，并且包含于每个以 `κ`{.Agda} 为成员的可构造基数。预期的后果是：`δ`{.Agda} 之下的每个序数 `α`{.Agda} 都不大于 `κ`{.Agda}。在 `L` 内部，这是说存在从 `α`{.Agda} 到 `κ`{.Agda} 的编码单射 (`InjL α κ`{.Agda})。证明的想法是用三分律比较 `α`{.Agda} 与 `κ`{.Agda}。若 `α`{.Agda} 属于 `κ`{.Agda} 或与 `κ`{.Agda} 相等，则包含关系已经给出单射。若 `κ`{.Agda} 属于 `α`{.Agda}，则 `α`{.Agda} 不能是基数：否则 `δ`{.Agda} 包含于 `α`{.Agda}，`α`{.Agda} 就会属于它自己。于是 `α`{.Agda} 单射到它的某个成员 `γ`{.Agda} 中，对 `γ`{.Agda} 的归纳假设完成论证。
 
-可构造宇宙的元素是[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}。第三行打开 `byCases`{.Agda}，即关于高一级排中律的那一章中定理 0 的分情形工具，并把它取在零化命题降级的实例 `nr`{.Agda} 上。这个工具用在哪里，以及证明为什么需要它，将在论证的末尾说明。
+可构造宇宙的元素是[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}。第三行打开 `byCases`{.Agda}，即关于高一级排中律的那一章中由内部排中律得到的分情形工具，并把它取在零化命题降级的实例 `nr`{.Agda} 上。这个工具用在哪里，以及证明为什么需要它，将在论证的末尾说明。
 <!--ja-->
 ## 主張
 
 `L` の中で、集合 `κ`{.Agda} の後続基数とは、その上にある最小の基数である (`SuccCardL δ κ`{.Agda})。そのような `δ`{.Agda} は、自分のどの要素への単射ももたない順序数であり、`κ`{.Agda} を要素にもち、`κ`{.Agda} を要素にもつすべての構成可能な基数に含まれる。期待される帰結は、`δ`{.Agda} より小さいどの順序数 `α`{.Agda} も `κ`{.Agda} より大きくないことである。`L` の内部では、これは `α`{.Agda} から `κ`{.Agda} への符号化された単射が存在するという主張になる (`InjL α κ`{.Agda})。証明の着想は、`α`{.Agda} と `κ`{.Agda} を三分律で比べることである。`α`{.Agda} が `κ`{.Agda} に属するか `κ`{.Agda} に等しいなら、包含がすでに単射を与える。`κ`{.Agda} が `α`{.Agda} に属するなら、`α`{.Agda} は基数ではありえない。基数だとすると `δ`{.Agda} が `α`{.Agda} に含まれ、`α`{.Agda} が自分自身に属してしまうからである。したがって `α`{.Agda} はその要素のある `γ`{.Agda} へ単射し、`γ`{.Agda} についての帰納法の仮定が議論を完成させる。
 
-構成可能宇宙の要素は、[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。三行目は、一つ上のレベルの排中律の章にある定理 0 の場合分けの道具 `byCases`{.Agda} を、零化命題リサイズの実例 `nr`{.Agda} で開く。この道具がどこで使われ、なぜ証明がそれを必要とするかは、議論の最後で説明する。
+構成可能宇宙の要素は、[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。三行目は、一つ上のレベルの排中律の章にある、内部排中律から得られる場合分けの道具 `byCases`{.Agda} を、零化命題リサイズの実例 `nr`{.Agda} で開く。この道具がどこで使われ、なぜ証明がそれを必要とするかは、議論の最後で説明する。
 <!--/-->
 
 ```agda
@@ -249,15 +249,15 @@ The induction hypothesis `ih`{.Agda} is applied at the underlying set of `γ`{.A
 <!--en-->
 ## The use of null resizing
 
-In the case `κ ∈ a`{.Agda}, the argument needs a case distinction exactly once: either there merely is a member `γ`{.Agda} of `a`{.Agda} into which `α'`{.Agda} injects, or there is none. The proposition `Ex`{.Agda} lives one level above the null propositions of level `ℓ`{.Agda}, so the tools of a single level cannot decide it. Deciding a proposition one level up is Theorem 0 of the chapter on excluded middle one level up, and that theorem rests on null resizing. This is the chapter's direct use of `nr`{.Agda}, through `byCases`{.Agda}. First we name the goal: `Goal`{.Agda} is the proposition `InjL α' κ`{.Agda}, which is a proposition because a sheaf existential is one (`squash♯`{.Agda}).
+In the case `κ ∈ a`{.Agda}, the argument needs a case distinction exactly once: either there merely is a member `γ`{.Agda} of `a`{.Agda} into which `α'`{.Agda} injects, or there is none. The proposition `Ex`{.Agda} lives one level above the null propositions of level `ℓ`{.Agda}, so the tools of a single level cannot decide it. Deciding a proposition one level up is the theorem `excluded-middle`{.Agda} of the chapter on excluded middle one level up, and that theorem rests on null resizing. This is the chapter's direct use of `nr`{.Agda}, through `byCases`{.Agda}. First we name the goal: `Goal`{.Agda} is the proposition `InjL α' κ`{.Agda}, which is a proposition because a sheaf existential is one (`squash♯`{.Agda}).
 <!--zh-->
 ## 零化命题降级的用处
 
-在 `κ ∈ a`{.Agda} 的情形，论证恰好需要一次分情形：要么仅仅存在 `a`{.Agda} 的某个成员 `γ`{.Agda}，使 `α'`{.Agda} 单射到 `γ`{.Agda} 中，要么不存在。命题 `Ex`{.Agda} 位于等级 `ℓ`{.Agda} 的零化命题之上一级，所以单一等级的工具无法判定它。对高一级的命题作判定，正是高一级排中律那一章中的定理 0，而该定理依赖零化命题降级。这就是本章对 `nr`{.Agda} 的直接使用，经由 `byCases`{.Agda}。先给目标命名：`Goal`{.Agda} 是命题 `InjL α' κ`{.Agda}，它是命题，因为层化存在量化是命题 (`squash♯`{.Agda})。
+在 `κ ∈ a`{.Agda} 的情形，论证恰好需要一次分情形：要么仅仅存在 `a`{.Agda} 的某个成员 `γ`{.Agda}，使 `α'`{.Agda} 单射到 `γ`{.Agda} 中，要么不存在。命题 `Ex`{.Agda} 位于等级 `ℓ`{.Agda} 的零化命题之上一级，所以单一等级的工具无法判定它。对高一级的命题作判定，正是高一级排中律那一章中的定理 `excluded-middle`{.Agda}，而该定理依赖零化命题降级。这就是本章对 `nr`{.Agda} 的直接使用，经由 `byCases`{.Agda}。先给目标命名：`Goal`{.Agda} 是命题 `InjL α' κ`{.Agda}，它是命题，因为层化存在量化是命题 (`squash♯`{.Agda})。
 <!--ja-->
 ## 零化命題リサイズの使いどころ
 
-`κ ∈ a`{.Agda} の場合、議論は場合分けをちょうど一度だけ必要とする。`a`{.Agda} の要素 `γ`{.Agda} で `α'`{.Agda} が `γ`{.Agda} へ単射するものが単に存在するか、存在しないかである。命題 `Ex`{.Agda} はレベル `ℓ`{.Agda} の零化命題より一つ上にあるので、単一のレベルの道具ではこれを判定できない。一つ上のレベルの命題を判定することは、一つ上のレベルの排中律の章の定理 0 であり、その定理は零化命題リサイズに依る。これが本章での `nr`{.Agda} の直接の使用であり、`byCases`{.Agda} を通して行われる。まずゴールに名前を付ける。`Goal`{.Agda} は命題 `InjL α' κ`{.Agda} であり、層化存在量化は命題なので (`squash♯`{.Agda})、これは命題である。
+`κ ∈ a`{.Agda} の場合、議論は場合分けをちょうど一度だけ必要とする。`a`{.Agda} の要素 `γ`{.Agda} で `α'`{.Agda} が `γ`{.Agda} へ単射するものが単に存在するか、存在しないかである。命題 `Ex`{.Agda} はレベル `ℓ`{.Agda} の零化命題より一つ上にあるので、単一のレベルの道具ではこれを判定できない。一つ上のレベルの命題を判定することは、一つ上のレベルの排中律の章の定理 `excluded-middle`{.Agda} であり、その定理は零化命題リサイズに依る。これが本章での `nr`{.Agda} の直接の使用であり、`byCases`{.Agda} を通して行われる。まずゴールに名前を付ける。`Goal`{.Agda} は命題 `InjL α' κ`{.Agda} であり、層化存在量化は命題なので (`squash♯`{.Agda})、これは命題である。
 <!--/-->
 
 ```agda

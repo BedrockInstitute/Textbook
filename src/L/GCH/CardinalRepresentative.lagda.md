@@ -20,19 +20,19 @@ For each ordinal of the constructible universe, this chapter shows that a cardin
 
 An ordinal need not be a cardinal, because it may inject into a smaller ordinal. The ordinals into which it injects form a nonempty collection, since it injects into itself, and the least member `μ`{.Agda} of this collection is a cardinal: if `μ`{.Agda} injected into one of its members `δ`{.Agda}, composition would make `δ`{.Agda} a smaller member of the collection. The question is how to find this least member. We search over the small type of indices of the successor of the ordinal, ordered by membership, and ask of each index whether the ordinal injects into the ordinal that it names. We then show that the least such index names a cardinal, contained in the ordinal and injectable in both directions, and assemble the representative.
 
-The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and the decision is made by internal excluded middle one level up. That principle is Theorem 0, and it is the one place where null resizing is consumed directly, as `nr`{.Agda}. The imported results on composition of injections come from a chapter that is itself parameterized by both atoms.
+The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and the decision is made by internal excluded middle one level up. That principle is `Classical.excluded-middle`{.Agda} of `Base.ResizedLEM`{.Agda}, and it is the one place where null resizing is consumed directly, as `nr`{.Agda}. The imported results on composition of injections come from a chapter that is itself parameterized by both atoms.
 <!--zh-->
 本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 序数不一定是基数，因为它可能单射到更小的序数中。它所能单射到的序数构成一个非空的集合，因为它能单射到自身；这个集合的最小成员 `μ`{.Agda} 是基数：若 `μ`{.Agda} 单射到它的某个成员 `δ`{.Agda} 中，复合会使 `δ`{.Agda} 成为该集合中更小的成员。问题是如何找到这个最小成员。我们在该序数的后继的指标所成的小类型上搜索，指标按成员关系定序，并对每个指标询问：该序数是否单射到这个指标所命名的序数中。然后证明最小的这样的指标命名一个基数，它包含于该序数，并且两个方向都有单射，最后装配出代表。
 
-搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，判定由高一级的内部排中律作出。这条原理就是定理 0，它是直接用到零化命题降级 `nr`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以两个原子为参数的章节。
+搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，判定由高一级的内部排中律作出。这条原理就是 `Base.ResizedLEM`{.Agda} 中的 `Classical.excluded-middle`{.Agda}，它是直接用到零化命题降级 `nr`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以两个原子为参数的章节。
 <!--ja-->
 本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 順序数は基数であるとは限らない。より小さい順序数への単射をもつことがあるからである。順序数が単射する順序数は空でない集まりをなす。自分自身への単射があるからである。この集まりの最小の要素 `μ`{.Agda} は基数である。`μ`{.Agda} がその要素 `δ`{.Agda} の一つへ単射するなら、合成によって `δ`{.Agda} が集まりのより小さい要素になってしまうからである。問題は、この最小の要素をどう見つけるかである。順序数の後者の添字がなす小さな型の上で、帰属による順序に従って探索し、各添字について、その順序数がその添字の名指す順序数へ単射するかどうかを問う。次に、そのような最小の添字が、順序数に含まれ、両方向に単射をもつ基数を名指すことを示し、代表を組み立てる。
 
-探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、判定は一つ上のレベルの内部排中律で行われる。この原理が定理 0 であり、零化命題リサイズ `nr`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身が二つの原子を引数にとる章から来る。
+探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、判定は一つ上のレベルの内部排中律で行われる。この原理が `Base.ResizedLEM`{.Agda} の `Classical.excluded-middle`{.Agda} であり、零化命題リサイズ `nr`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身が二つの原子を引数にとる章から来る。
 <!--/-->
 
 ```agda
@@ -216,11 +216,11 @@ The search space and its order come from the chapter on cardinals. The module `L
 ```
 
 <!--en-->
-The second input is the decision procedure. For every proposition `Q`{.Agda} one level above `ℓ`{.Agda}, it asks for the sheaf existential of `Q`{.Agda} or its negation, which is how the questions of the search are decided. The goal is null, by `null∥∥♯`{.Agda}, so `Classical.byCases`{.Agda} applies. It is the corollary of Theorem 0, internal excluded middle one level up, that proves a null goal by cases on any proposition `Q`{.Agda} at that level, null or not, using `nr`{.Agda}. In the first branch the proof `q`{.Agda} gives the left alternative, and in the second the refutation `nq`{.Agda} gives the right one. Null resizing is consumed here, and nowhere else in the code of this chapter. The remaining arguments are the predicate `Good`{.Agda} and the proof `nonempty`{.Agda}.
+The second input is the decision procedure. For every proposition `Q`{.Agda} one level above `ℓ`{.Agda}, it asks for the sheaf existential of `Q`{.Agda} or its negation, which is how the questions of the search are decided. The goal is null, by `null∥∥♯`{.Agda}, so `Classical.byCases`{.Agda} applies. It is the corollary of internal excluded middle one level up that proves a null goal by cases on any proposition `Q`{.Agda} at that level, null or not, using `nr`{.Agda}. In the first branch the proof `q`{.Agda} gives the left alternative, and in the second the refutation `nq`{.Agda} gives the right one. Null resizing is consumed here, and nowhere else in the code of this chapter. The remaining arguments are the predicate `Good`{.Agda} and the proof `nonempty`{.Agda}.
 <!--zh-->
-第二项输入是判定方法。对 `ℓ`{.Agda} 之上一级的每个命题 `Q`{.Agda}，它要求 `Q`{.Agda} 或其否定的层化存在量化，搜索的各个问题就是这样判定的。目标由 `null∥∥♯`{.Agda} 是零化的，所以 `Classical.byCases`{.Agda} 适用。它是定理 0，即高一级的内部排中律的推论，借助 `nr`{.Agda}，对该等级上的任意命题 `Q`{.Agda} 分情形证明零化的目标，无论 `Q`{.Agda} 是否零化。在第一个分支中，证明 `q`{.Agda} 给出左边的选项；在第二个分支中，反驳 `nq`{.Agda} 给出右边的选项。零化命题降级在这里被用到，而在本章自己的代码中没有别处。其余的参数是谓词 `Good`{.Agda} 与证明 `nonempty`{.Agda}。
+第二项输入是判定方法。对 `ℓ`{.Agda} 之上一级的每个命题 `Q`{.Agda}，它要求 `Q`{.Agda} 或其否定的层化存在量化，搜索的各个问题就是这样判定的。目标由 `null∥∥♯`{.Agda} 是零化的，所以 `Classical.byCases`{.Agda} 适用。它是高一级的内部排中律的推论，借助 `nr`{.Agda}，对该等级上的任意命题 `Q`{.Agda} 分情形证明零化的目标，无论 `Q`{.Agda} 是否零化。在第一个分支中，证明 `q`{.Agda} 给出左边的选项；在第二个分支中，反驳 `nq`{.Agda} 给出右边的选项。零化命题降级在这里被用到，而在本章自己的代码中没有别处。其余的参数是谓词 `Good`{.Agda} 与证明 `nonempty`{.Agda}。
 <!--ja-->
-第二の入力は判定の手続きである。`ℓ`{.Agda} より一つ上のレベルの各命題 `Q`{.Agda} について、`Q`{.Agda} かその否定の層化存在量化を求める。探索の問いはこのようにして判定される。ゴールは `null∥∥♯`{.Agda} により零化命題なので、`Classical.byCases`{.Agda} が使える。これは定理 0、すなわち一つ上のレベルの内部排中律の系であり、`nr`{.Agda} を使って、そのレベルの任意の命題 `Q`{.Agda} についての場合分けで、`Q`{.Agda} が零化命題かどうかによらず零化命題であるゴールを証明する。最初の分岐では証明 `q`{.Agda} が左の選択肢を与え、二番目の分岐では反駁 `nq`{.Agda} が右の選択肢を与える。零化命題リサイズが消費されるのはここであり、本章自身のコードにはほかにない。残りの引数は述語 `Good`{.Agda} と証明 `nonempty`{.Agda} である。
+第二の入力は判定の手続きである。`ℓ`{.Agda} より一つ上のレベルの各命題 `Q`{.Agda} について、`Q`{.Agda} かその否定の層化存在量化を求める。探索の問いはこのようにして判定される。ゴールは `null∥∥♯`{.Agda} により零化命題なので、`Classical.byCases`{.Agda} が使える。これは一つ上のレベルの内部排中律の系であり、`nr`{.Agda} を使って、そのレベルの任意の命題 `Q`{.Agda} についての場合分けで、`Q`{.Agda} が零化命題かどうかによらず零化命題であるゴールを証明する。最初の分岐では証明 `q`{.Agda} が左の選択肢を与え、二番目の分岐では反駁 `nq`{.Agda} が右の選択肢を与える。零化命題リサイズが消費されるのはここであり、本章自身のコードにはほかにない。残りの引数は述語 `Good`{.Agda} と証明 `nonempty`{.Agda} である。
 <!--/-->
 
 ```agda
