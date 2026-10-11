@@ -2,9 +2,12 @@
 
 Date: 2026-10-11. Status: assessment complete; the owner accepted all five recommendations in
 section 7 on 2026-10-11 (D3 conditional on probes P1 to P3). The tier-1 prune is done.
-Waves 0 and 1 are ported into the staging root `research/forcing/active/next/` (interface
-decisions in its `PORTING.md`): 23 modules, 2,276 lines, slice module sum 4.68 s against
-5.30 s legacy, cold check of the staging tree 6.9 s.
+The port is complete in the staging root `research/forcing/active/next/` (interface decisions
+1 to 58 in its `PORTING.md`; layers 3 to 6 in
+[forcing-categorical-architecture-2026-10.md](forcing-categorical-architecture-2026-10.md)):
+every legacy module has a ported module or a named successor. The acceptance remap of eight
+requirements and the deletion of `current/` are pending (owner sign-off); see "Result" in
+section 6.
 Branch `research/forcing` after the back-merge of `research/resizing` (`1c722596`).
 Present proof status lives in [research/forcing/STATUS.md](../research/forcing/STATUS.md).
 
@@ -153,6 +156,21 @@ straight into D3 form (the forcing core is rewritten, not ported first).
 Committed target: at most 44.1 k lines and 375 s; stretch 41 k lines and 300 s. A port
 inflation of +15 % would cancel stages 3 and 4, hence the pilot gate. Whole-system estimate
 (`src` plus tree): about 614 s before, 450 to 575 s after.
+
+**Result (2026-10-12, measured).** Paired cold checks in one session, no other Agda process,
+research modules cold against precompiled `src` interfaces (old `src` for the legacy tree, new
+`src` for the staging tree):
+
+| Tree | Modules | Nonblank lines | Cold check | Peak memory |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline (before the prune) | 445 | 47,271 | 410.8 s | 7.8 GB |
+| Legacy after the prune (`current/`) | 379 | 42,981 | 361.9 s | 7.3 GB |
+| Staging tree (`next/`) | 338 | 39,804 | 183.0 s | not recorded (2.7 GB at 304 modules) |
+
+Against the baseline: −7,467 lines (−15.8 %) and −227.8 s (−55.5 %); against the pruned
+legacy tree: −3,177 lines (−7.4 %) and −178.9 s (−49.4 %). Both the committed target (44.1 k
+lines, 375 s) and the stretch target (41 k lines, 300 s) are met. All modules are `--safe`
+with no postulates, holes, termination pragmas, `Dec`, `lem` or host choice.
 
 Gates: each wave is cold-checked with a fixed budget, paired runs, `--profile=modules`, one
 research Agda process; any port slice above 1.1 times its baseline module sum stops the wave
