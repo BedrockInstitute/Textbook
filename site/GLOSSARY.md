@@ -129,6 +129,19 @@ form inside that phrase; other occurrences on the same line still link. Audit
 the phrase rather than imposing CJK word boundaries, which would also hide
 legitimate mathematical compounds. For example, Japanese `台` remains the
 carrier term in `台の要素` but not in `土台` or `舞台`.
+The converse is `auto_phrases_en`, `auto_phrases_zh` or `auto_phrases_ja`: whole
+phrases that link automatically to the term even in a language where its bare form
+is explicit, because the phrase is unambiguous although the bare form is not. For
+example, Chinese `层` is both *sheaf* and *stage*, but `双重否定层` can only mean the
+sheaf. The whole phrase becomes the link. Longer automatic forms of other terms still
+win by the usual longest-match rule. Each phrase must properly contain one of the
+term's forms, may not also be listed in `auto_exclude_*`, and may not be a form of
+another reader term: `层宇宙` is the separate term `universe-of-sheaves`, so it is
+linked through that term, never as a sheaf phrase. A phrase links only as plain
+running text: `双重否定[层]{.term-ref #sheaf}` stays an explicit link on `层`
+alone, so write the phrase unmarked (or `[双重否定层]{.term-ref #sheaf}`) to link
+it whole. An unmarked phrase is a bare use of the term, so it must respect the
+term's introduction chapter and prerequisites like any automatic form.
 
 How often a term occurs is not a criterion (owner ruling, 2026-09-12). A page carrying many
 term links is acceptable and useful: the link marks the word as a registered term rather than
