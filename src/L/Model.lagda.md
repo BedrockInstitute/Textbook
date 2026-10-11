@@ -74,11 +74,11 @@ The modules are opened at `Ω♯r`{.Agda}. The constructible universe `C`{.Agda}
 ```
 
 <!--en-->
-The numerals `AN`{.Agda}, infinity `AI`{.Agda} and separation by `Δ₀`{.Agda} formulas `AS`{.Agda} are opened in the same way. The record `isBasicModel`{.Agda} of `FOL.ZFModel`{.Agda}, for the structure `𝒮ʟ`{.Agda}, collects the axioms that hold once the construction is given.
+The numerals `AN`{.Agda}, infinity `AI`{.Agda} and separation by `Δ₀`{.Agda} formulas `AS`{.Agda} are opened in the same way. The record `isBasicModel`{.Agda} of `FOL.ZFModel`{.Agda}, for the structure `𝒮ʟ`{.Agda}, collects the axioms that hold once the construction is given; each of its fields has as its type one of the named axioms of that chapter.
 <!--zh-->
-数码 `AN`{.Agda}、无穷 `AI`{.Agda} 与按 `Δ₀`{.Agda} 公式的分离 `AS`{.Agda} 以同样方式打开。`FOL.ZFModel`{.Agda} 中针对结构 `𝒮ʟ`{.Agda} 的 record `isBasicModel`{.Agda}，汇集构造一经给出就成立的那些公理。
+数码 `AN`{.Agda}、无穷 `AI`{.Agda} 与按 `Δ₀`{.Agda} 公式的分离 `AS`{.Agda} 以同样方式打开。`FOL.ZFModel`{.Agda} 中针对结构 `𝒮ʟ`{.Agda} 的 record `isBasicModel`{.Agda}，汇集构造一经给出就成立的那些公理；它的每个字段都以该章的某条具名公理为类型。
 <!--ja-->
-数項 `AN`{.Agda}、無限 `AI`{.Agda}、`Δ₀`{.Agda} の論理式による分出 `AS`{.Agda} も同じように開く。構造 `𝒮ʟ`{.Agda} に対する `FOL.ZFModel`{.Agda} の record `isBasicModel`{.Agda} は、構成が与えられればただちに成り立つ公理を集める。
+数項 `AN`{.Agda}、無限 `AI`{.Agda}、`Δ₀`{.Agda} の論理式による分出 `AS`{.Agda} も同じように開く。構造 `𝒮ʟ`{.Agda} に対する `FOL.ZFModel`{.Agda} の record `isBasicModel`{.Agda} は、構成が与えられればただちに成り立つ公理を集める。そのフィールドの型は、どれもその章の名前つきの公理の一つである。
 <!--/-->
 
 ```agda

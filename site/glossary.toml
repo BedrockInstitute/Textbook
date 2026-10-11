@@ -1593,7 +1593,7 @@ category = "Set theory"
 en = "numeral"
 zh = "数码"
 ja = "数項"
-notes = "The von Neumann naturals inside a model; ZF field numeral, class isNumeral. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral."
+notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral."
 
 [[term]]
 category = "Set theory"

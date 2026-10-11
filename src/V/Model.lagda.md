@@ -78,11 +78,11 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The records that state the axioms are those of `FOL.ZFModel`{.Agda} at the structure `𝒮ᵥ`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two. The inclusion `_⊆ˢ_`{.Agda} is the condition of the power set.
+The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮ᵥ`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. The inclusion `_⊆ˢ_`{.Agda} is the condition of the power set.
 <!--zh-->
-陈述公理的 record 来自 `FOL.ZFModel`{.Agda} 在结构 `𝒮ᵥ`{.Agda} 处的实例。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成。包含 `_⊆ˢ_`{.Agda} 是幂集的条件。
+公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮ᵥ`{.Agda} 处取用。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。包含 `_⊆ˢ_`{.Agda} 是幂集的条件。
 <!--ja-->
-公理を述べる record は、構造 `𝒮ᵥ`{.Agda} での `FOL.ZFModel`{.Agda} のものである。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。包含 `_⊆ˢ_`{.Agda} は冪集合の条件である。
+公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮ᵥ`{.Agda} でとる。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。包含 `_⊆ˢ_`{.Agda} は冪集合の条件である。
 <!--/-->
 
 ```agda
