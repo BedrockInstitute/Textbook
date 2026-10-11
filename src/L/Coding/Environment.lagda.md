@@ -12,56 +12,62 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-Everything in this chapter takes place at one fixed universe level `ℓ`: the sets being manipulated are elements of `V ℓ`, and the formulas of the language quantify over those sets. Keeping the level as an explicit parameter means the whole construction can be instantiated wherever a hierarchy at that level is available.
+This chapter represents a finite environment as a set, the graph of pairs of a numeral index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章的一切都在一个固定的宇宙层级 `ℓ` 上进行：所操作的集合是 `V ℓ` 的元素，语言中的公式对这些集合作量化。把层级作为显式参数，意味着整个构造可以在任何拥有该层级的地方被实例化。
+本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章のすべてのことは、固定された一つの宇宙レベル `ℓ` の上で行われる。操作される集合は `V ℓ` の要素であり、言語の論理式はそれらの集合の上で量化する。レベルを明示的なパラメータとして保つことで、この構成全体は、そのレベルの階層が利用できるどこでもインスタンス化できる。
+本章は有限環境を集合として、すなわち「数項の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Environment {ℓ : Level} where
+module L.Coding.Environment {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
+open import Base.DoubleNegationSheaf
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
 open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈; ⊥̇ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
+open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; extensionalV )
-open import V.Model {ℓ} using ( self∈sucV; ∈sucV-inl; ∈sucV-elim )
-open import V.Coding {ℓ} using ( pr; pr-inj; #-inj′ )
-open import L.Coding.PairFormulas {ℓ}
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Constructions {ℓ} Ω♯r
+  using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #_ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
+open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; prAt-adequate; prChar-fwd; prChar-bwd
         ; ∈pair-introL; ∈pair-introR )
 ```
 
 <!--en-->
+## Environments as graphs
 
-A satisfaction clause of the first-order language speaks about the value of a variable, but it can only quantify over sets. So before satisfaction can be computed inside set theory, a variable assignment itself must become a set. This chapter performs that encoding: a finite assignment, a function from variable indices to sets of `V ℓ`, is represented by its graph, the set of ordered pairs of the numeral for an index with the value there.
-
-The encoding is designed so that lookup inside the graph is exact. Because the key side consists of numerals, and numerals are injective, a pair sitting at the key for `i` in the graph has as its second component exactly the value at `i`, and nothing else. That functionality statement is the main lemma here.
-
-The second concern is extension. When satisfaction descends under a quantifier, the new value is placed at index zero and every old index moves up by one; on the key side this is precisely the von Neumann successor. The chapter therefore builds bounded formulas that say, in membership alone, that one index is the successor of another, that one pair is obtained from another by shifting its key, and finally that a whole set is the graph of the extended assignment. Each of these is proved as an adequacy statement: satisfaction of the formula is a path of truth values to the corresponding external fact about sets, and the graphs involved are compared by extensionality, member by member, never by selecting witnesses out of the truncated membership data.
+A formula with `n`{.Agda} free variables is evaluated in an environment, an assignment of `n`{.Agda} sets to its positions. To reason about environments inside the object language, an environment must itself be a set of the hierarchy. We encode a function `g : Fin n → V♯`{.Agda} by its graph, the set of Kuratowski pairs of a numeral index with the value at that index. The formula `prAt`{.Agda} of the preceding chapter recognizes such pairs by membership alone, and this chapter builds the formulas that recognize the operations on graphs. The membership of the hierarchy is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
+## 作为图的环境
 
-一阶语言的满足子句谈论变元的取值，却只能对集合作量化。因此，要使满足关系能在集合论内部被计算，变元赋值本身必须先成为一个集合。本章完成这一编码：一个有穷赋值，即从变元序号到 `V ℓ` 中集合的函数，由它的图表示，也就是「序号的数码与该处取值」之对的集合。
-
-这一编码的设计目标是图中的查值精确。由于键的一侧由数码构成，而数码是单射的，坐在键 `i` 处的那个对的第二分量恰为 `i` 处的值，别无他物。这条函数性命题是本章的主引理。
-
-第二个关注点是扩张。当满足关系下降到量词之下时，新值被放在索引零处，每个旧索引上移一位；在键的一侧，这恰是 von Neumann 后继。故本章构造若干有界公式，仅凭成员关系说出：一个索引是另一个的后继；一个对是把另一个的键移位后得到的；以及最终，一个集合是扩张后赋值的图。每一条都以充分性命题的形式证明：公式的满足是一条真值路径，通向关于集合的相应外部事实，而所涉的图都靠外延性逐元素比较，从不从截断的成员关系数据中挑选见证。
+带 `n`{.Agda} 个自由变元的公式在环境中求值，环境把 `n`{.Agda} 个集合分配给各个位置。要在对象语言内部谈论环境，环境本身必须是[层级]{.term-ref #hierarchy}中的一个集合。我们用图来编码函数 `g : Fin n → V♯`{.Agda}：图是「数码下标与该下标处的取值」所成的 Kuratowski 有序对的集合。上一章的公式 `prAt`{.Agda} 仅凭成员关系就能识别这样的对，本章则构造识别图上各种运算的公式。[层级]{.term-ref #hierarchy}的成员关系记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
+## グラフとしての環境
 
-一階言語の充足の各節は変数の値について語るが、量化できるのは集合の上だけである。したがって充足関係を集合論の内部で計算するには、変数割当てそのものが先に集合にならなければならない。本章はこの符号化を行う。すなわち、変数の添字から `V ℓ` の集合への関数という有限な割当てを、そのグラフ、つまり「添字の数項とそこでの値」の対の集合として表す。
-
-この符号化の設計目標は、グラフの中での参照を正確にすることである。鍵の側が数項からなり、数項が単射であるため、鍵 `i` の位置に座る対の第二成分は `i` での値にちょうど等しく、それ以外の何ものでもない。この関数性の主張が本章の主補題である。
-
-第二の関心事は拡張である。充足が量化子の内側へ降りるとき、新しい値は添字 0 に置かれ、すべての旧添字は一つ上へ動く。鍵の側では、これはまさに von Neumann 後者である。そこで本章は、所属だけを用いて、一方の添字が他方の後者であること、ある対が他の対の鍵をずらして得られること、そして最後に、ある集合が拡張後の割当てのグラフであることを述べる有界論理式を組み立てる。それぞれは妥当性の主張として証明される。論理式の充足は真理値のパスであり、集合についての対応する外側の事実へ通じており、そこで扱われるグラフは外延性によって一要素ずつ比較され、切り捨てられた所属データから証人を選び出すことは決してない。
+`n`{.Agda} 個の自由変数をもつ論理式は、`n`{.Agda} 個の集合を各位置に割り当てる環境で評価される。対象言語の内部で環境について論じるには、環境自体が階層の集合でなければならない。関数 `g : Fin n → V♯`{.Agda} を、そのグラフ、すなわち数項の添字とその添字での値の Kuratowski 順序対の集合で符号化する。前章の論理式 `prAt`{.Agda} は、所属だけでそのような対を認識する。本章では、グラフ上の演算を認識する論理式を作る。階層の所属関係は `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
 
+```agda
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
 
+<!--en-->
+Two library items are needed. The map `sumMap`{.Agda} on sums applies a function to each alternative of a disjunction, and `inj-toℕ`{.Agda} says that a position of `Fin n`{.Agda} is determined by its numeric value.
+<!--zh-->
+需要两个库中的对象。和类型上的映射 `sumMap`{.Agda} 把函数分别施于析取的两个选项，`inj-toℕ`{.Agda} 说明 `Fin n`{.Agda} 的位置由其数值确定。
+<!--ja-->
+ライブラリから二つの項目を使う。直和上の写像 `sumMap`{.Agda} は選言の各選択肢に関数を適用し、`inj-toℕ`{.Agda} は `Fin n`{.Agda} の位置がその数値で決まることを述べる。
+<!--/-->
 
 ```agda
 open import Cubical.Data.Sum using () renaming ( map to sumMap )
@@ -69,1338 +75,1359 @@ open import Cubical.Data.FinData using ( inj-toℕ )
 ```
 
 <!--en-->
-The chapter works inside the bounded fragment of the first-order language: a Δ₀ formula is one whose every quantifier is bounded by a variable of the environment, so its satisfaction under an assignment depends only on membership in the exhibited bounding sets. Two host-level facts do the mathematical work of the encoding. The Kuratowski pair `pr` is injective, so a pair determines its components; and the numerals `# n` are injective, so a numeral determines its index. Between them, these two injections are what make the graph of an assignment behave like the graph of a function.
+Satisfaction is the generic semantics over `𝒮ᵥ`{.Agda}, with constants interpreted by the identity, as in the preceding chapter. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the entry of `γ`{.Agda} at position `k`{.Agda}.
 <!--zh-->
-本章在一阶语言的有界片段内工作：Δ₀ 公式指每个量词都以环境中的某个变元为界，故其满足只依赖于已给出的界定集合中的成员关系。编码在数学上依赖两条宿主层事实：Kuratowski 对 `pr` 是单射的，故一个对决定其分量；数码 `# n` 是单射的，故一个数码决定其序号。这两条单射性合在一起，使一个赋值的图表现出函数图的行为。
+满足关系是 `𝒮ᵥ`{.Agda} 上的泛型语义，常元解释取恒等函数，与上一章相同。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 在位置 `k`{.Agda} 处的分量。
 <!--ja-->
-本章は一階言語の有界な断片の中で作業する。Δ₀ 論理式とは、すべての量化子が環境の変数によって有界化されている論理式であり、その充足は提示された界定集合への所属のみに依存する。符号化の数学的な仕事を担うのは、ホスト側の二つの事実である。Kuratowski 対 `pr` が単射であること、すなわち対がその成分を決めること。そして数項 `# n` が単射であること、すなわち数項がその添字を決めることである。この二つの単射性が合わさって、割当てのグラフに関数のグラフとしての振る舞いを与える。
-<!--/-->
-
-<!--en-->
-The bounded reader `prAt`, proved adequate in the chapter on pair formulas, says of a set at a given variable slot that it is the Kuratowski pair of the sets at two other slots. Its adequacy lemma and the two introduction rules placing a component inside a pair are reused here directly, since a shifted entry is still a Kuratowski pair, only with a moved key. The binary sum type serves on the host side wherever a formula produces a disjunction: a value is one thing or another, recorded as a choice of side without claiming uniqueness of the witness.
-<!--zh-->
-有界读式 `prAt` 在配对公式一章中已被证明是充分的，它断言给定变元槽位处的集合是另外两个槽位处的集合的 Kuratowski 对。本章直接复用其充分性引理，以及把一个分量放入对内的两条引入规则，因为移位后的条目仍是 Kuratowski 对，只是键被移动了。宿主侧使用二元和类型的地方，对应公式产生析取之处：一个值是此物或彼物，只记录取了哪一侧，不断言见证唯一。
-<!--ja-->
-有界な読み取り `prAt` は対の論理式の章で妥当であることが証明されており、指定された変数スロットの集合が、他の二つのスロットの集合の Kuratowski 対であることを述べる。ここでは、その妥当性補題と、成分を対の内側に置く二つの導入規則をそのまま再利用する。ずらされた項目もまた Kuratowski 対であり、鍵が動いただけだからである。ホスト側で二元の直和型が使われるのは、論理式が選言を生む場所に対応する。値がこれかあれかであることを、どちらの側かの選択として記録し、証人の一意性を主張しない。
-<!--/-->
-
-<!--en-->
-Membership in a set of the hierarchy is a proposition, so a proof that some entry of the graph is related to a given pair is always a *merely exists*: it records that a witness exists without providing it as ordinary data. Eliminating such a truncation is legitimate only into a proposition-valued target, and no chosen witness can be recovered from it globally. Whenever two propositions are identified in this chapter, the identification is built by `⇔toPath`, which turns an if-and-only-if into a path between truth values; that is the shape every adequacy lemma here takes.
-<!--zh-->
-层级中集合的成员关系是一个命题，因此「图中某个条目与给定的对相关」的证明总是**仅仅存在**：它记录见证存在，却不把它当作普通数据提供。这种截断只能消除到取值为命题的目标中，且无法由此整体恢复出一个被选定的见证。本章凡辨认两个命题为同一，都经 `⇔toPath` 完成，它把一个当且仅当变成真值之间的路径；这里的每条充分性引理都是这个形状。
-<!--ja-->
-階層の集合への所属は命題であるため、「グラフのある項目が与えられた対と関係する」という証明は常に「単に存在する」という形をとる。証人が存在することは記録されるが、通常のデータとして与えられるわけではない。この切り捨てを消除できるのは命題値の対象へのみであり、そこから全体として選ばれた証人を取り戻すことはできない。本章で二つの命題が同一視されるときは、常に `⇔toPath` によって行われる。これは同値を真理値の間のパスに変えるもので、ここにある各妥当性補題はみなこの形をしている。
-<!--/-->
-
-<!--en-->
-The ambient universe is the cubical cumulative hierarchy. A set is introduced as `sett A f`, an index type together with a family of elements, and its membership relation is truncated like any other membership in this setting. The principle `extensionality` says that two sets with the same members are equal as paths. This is the tool by which encoded graphs will be compared: to show that one candidate graph equals another, one proves, for each element, that membership in the first is a path of truth values away from membership in the second.
-<!--zh-->
-背景宇宙是 cubical 累积层级。集合以 `sett A f` 引入，即一个索引类型配一个元素族，其成员关系与该设定中其他成员关系一样是截断的。外延性原理断言：元素相同的两个集合作为路径相等。这正是比较编码图所用的工具：要证明一个候选图等于另一个，只需对每个元素证明，属于前者的命题与属于后者的命题相差一条真值路径。
-<!--ja-->
-背景となる宇宙は cubical 累積階層である。集合は `sett A f` として導入される。これは索引型と要素の族の組であり、その所属関係はこの設定における他の所属と同様に切り捨てられる。外延性の原理は、同じ要素を持つ二つの集合がパスとして等しいと述べる。符号化されたグラフの比較はまさにこの道具によって行われる。ある候補グラフが別のグラフに等しいことを示すには、各要素について、一方への所属という命題が他方への所属という命題と真理値のパス一本分しか違わないことを証明すればよいのである。
+充足関係は `𝒮ᵥ`{.Agda} 上の汎用の意味論で、前章と同じく定数解釈は恒等関数である。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} の位置 `k`{.Agda} の成分である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base
-  using ( V; sett; setIsSet; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( _∈ₛ_; ∈∈ₛ; _⊆_; extensionality )
+module Sem = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 ```
 
 <!--en-->
-The constructions of the hierarchy supply the pieces the encoding uses: the empty set, singletons, the unordered pair `⁅_,_⁆`, and the numerals. The numeral recursion is the key point: `# 0` is `∅` and `# (suc n)` is `sucV (# n)`, the von Neumann successor. So incrementing an index and taking the successor of its key are the same operation, which is exactly why extending an environment can be described by a bounded formula. On the semantic side, truth values are propositions packaged with proofs of propositionhood, so the satisfaction of a formula is itself a proposition and can be identified with an external set-theoretic statement by a path.
+**Definition** (`env`{.Agda}) The graph of `g : Fin n → V♯`{.Agda} is the set whose members are the pairs `pr (# (toℕ i)) (g i)`{.Agda}, one for each `i : Fin n`{.Agda}. It is built by `sett`{.Agda} from the index type `Fin n`{.Agda}, lifted to the universe level of the hierarchy.
 <!--zh-->
-层级的构造给出编码所用的材料：空集、单点集、无序对 `⁅_,_⁆`，以及数码。数码的递归定义是关键：`# 0` 是 `∅`，`# (suc n)` 是 `sucV (# n)`，即 von Neumann 后继。于是「序号加一」与「键取后继」是同一个运算，这正是环境扩张能够被有界公式描述的原因。在语义一侧，真值是伴随命题性证明的命题，故公式的满足本身是一个命题，可以经一条路径与外部的集合论陈述相等同。
+**定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到[层级]{.term-ref #hierarchy}所在的宇宙等级。
 <!--ja-->
-階層の構成は、符号化が使う材料を供給する。空集合、単集合、非順序対 `⁅_,_⁆`、そして数項である。ここで鍵となるのは数項の再帰的定義である。`# 0` は `∅` であり、`# (suc n)` は `sucV (# n)`、つまり von Neumann 後者である。したがって「添字を一つ進めること」と「鍵の後者を取ること」は同じ操作であり、これこそ環境の拡張が有界論理式で記述できる理由である。意味論の側では、真理値は命題性の証明を伴う命題なので、論理式の充足それ自体が命題であり、一つのパスによって外側の集合論的な主張と同一視できる。
+**定義** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} のグラフは、各 `i : Fin n`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} を成員とする集合である。これは添字の型 `Fin n`{.Agda} から `sett`{.Agda} で作られ、添字の型は階層の宇宙レベルに持ち上げられている。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; module InfinitySet )
-open InfinitySet using ( sucV; #_ )
-
-module Sem = FOL.Semantics 𝒮ᵥ
-```
-
-<!--en-->
-Finally, the satisfaction relation `_⊨_`{.Agda} and the term interpretation `⟦_⟧`{.Agda} are taken over the carrier `V ℓ`{.Agda} itself, with the identity embedding of constants. An environment for a formula of arity `n`{.Agda} is then a vector of type `Vec (V ℓ) n`{.Agda}, a finite tuple of sets. What this chapter encodes is the assignment carried inside certificate data, not this semantic carrier: the tuple form is what the semantics evaluates, while the graph form is what certificates can store and manipulate as a single set.
-<!--zh-->
-最后，满足关系 `_⊨_`{.Agda} 与项解释 `⟦_⟧`{.Agda} 取在载体 `V ℓ`{.Agda} 自身上，常元解释为恒等。于是元数为 `n`{.Agda} 的公式的环境就是类型为 `Vec (V ℓ) n`{.Agda} 的向量，即有穷的集合组。本章编码的是证书数据所携带的赋值，而非这个语义载体：组形式是语义求值所用的，图形式才是证书能够作为单个集合存储与操作的。
-<!--ja-->
-最後に、充足関係 `_⊨_`{.Agda} と項の解釈 `⟦_⟧`{.Agda} は、台となる集合として `V ℓ`{.Agda} 自身の上に、定数の恒等解釈とともに取られる。したがって項数 `n`{.Agda} の論理式に対する環境とは、型 `Vec (V ℓ) n`{.Agda} のベクトル、すなわち集合の有限な組である。本章が符号化するのは、証明書データが担う割当てであって、この意味論の台となる集合ではない。組の形は意味論が評価する対象であり、グラフの形こそが証明書が一つの集合として保管し操作できる対象である。
-<!--/-->
-
-```agda
-open Sem.At (V ℓ) id using ( _⊨_; ⟦_⟧ )
-```
-
-<!--en-->
-## The graph of an environment
-
-An assignment `g : Fin n → V ℓ` becomes the set `env g` whose entry at the key for index `i` is the ordered pair of the numeral `# (toℕ i)` with the value `g i`. The section proves the statement that makes this representation usable: `lookup-spec` identifies membership of a pair at key `i` in `env g` with the proposition that its second component equals `g i`.
-
-Membership in `env g` is truncated, as all hierarchy membership is; the point of `lookup-spec` is that this truncated fiber data nevertheless determines the value exactly.
-<!--zh-->
-## 环境的图
-
-赋值 `g : Fin n → V ℓ` 成为集合 `env g`，其在索引 `i` 的键处的条目是数码 `# (toℕ i)` 与值 `g i` 的有序对。本节证明使这一表示可用的命题：`lookup-spec` 把「键 `i` 处的对属于 `env g`」等同于「该对的第二分量等于 `g i`」这一命题。
-
-与其他层级成员关系一样，`env g` 中的成员关系是截断的；`lookup-spec` 的要点在于：这截断的纤维数据仍然精确地决定取值。
-<!--ja-->
-## 環境のグラフと参照
-
-割当て `g : Fin n → V ℓ` は集合 `env g` になる。添字 `i` の鍵の位置にある項目は、数項 `# (toℕ i)` と値 `g i` の順序対である。この節は、この表現を使い物にする主張を証明する。`lookup-spec` は、「鍵 `i` の対が `env g` に属する」という命題を、「その対の第二成分が `g i` に等しい」という命題と同一視するのである。`env g` への所属は、他の階層の所属と同様に切り捨てられている。`lookup-spec` の要点は、この切り捨てられたファイバーデータであっても、値を正確に決定するという点にある。
-<!--/-->
-
-<!--en-->
-The gathering is an instance of the set constructor `sett`, which takes an index type and a family of elements. The finite index type `Fin n` lives below level `ℓ`, so it is lifted first; `Lift` adjusts only the universe, and `lower` recovers the index. Each index `li` then contributes one entry, the pair of the numeral for its index with the value of `g` there. The entries themselves are ordinary data; it is only membership in the resulting set that is truncated. The index is turned into a key `# (toℕ i)` rather than used directly, because the formula language must be able to talk about keys, and what formulas talk about are sets, here the numerals.
-<!--zh-->
-这一汇集是集合构造子 `sett` 的实例，它取一个索引类型与一个元素族。有穷索引类型 `Fin n` 层级低于 `ℓ`，故先提升；`Lift` 只调整宇宙，`lower` 取回索引。于是每个索引 `li` 贡献一个条目，即其序号的数码与 `g` 在该处的值配成的对。条目本身是普通数据；被截断的只是最终集合中的成员关系。索引之所以换成键 `# (toℕ i)` 而非直接使用，是因为公式语言必须能够谈论键，而公式所谈论的是集合，在这里就是数码。
-<!--ja-->
-この集め方は集合の構成子 `sett` のインスタンスであり、索引型と要素の族を受け取る。有限な索引型 `Fin n` はレベル `ℓ` より下に住むので、先に持ち上げる。`Lift` は宇宙を調整するだけであり、`lower` が索引を取り戻す。そして各索引 `li` は一つの項目、すなわちその添字の数項と `g` のそこでの値の対に寄与する。項目そのものは通常のデータであり、切り捨てられるのは結果の集合への所属だけである。索引をそのまま使わず鍵 `# (toℕ i)` に変えるのは、論理式言語が鍵について語えなければならず、論理式が語る対象は集合、ここでは数項だからである。
-<!--/-->
-
-```agda
-env : ∀ {n} → (Fin n → V ℓ) → V ℓ
+env : ∀ {n} → (Fin n → V♯) → V♯
 env {n} g = sett (Lift {ℓ-zero} {ℓ} (Fin n))
                  (λ li → pr (# (toℕ (lower li))) (g (lower li)))
 ```
 
 <!--en-->
-The graph is *functional*: a pair belongs to `env g` at key `i` exactly when its second component is the value `g i`. This is an extensional statement about membership, and it is what makes the encoding usable for lookup rather than merely definable.
+Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.Agda} belongs to the graph exactly when `v`{.Agda} is the value `g i`{.Agda}. Since both sides are null propositions, the equation is proved by `Ω♯⁺≡`{.Agda} from two implications.
 
-The argument reads off the three layers of the key. The witnessing entry is a Kuratowski pair, and the pair is injective, so its key equals the key asked about. The keys are numerals, and numerals are injective, so the underlying indices agree as natural numbers. Finally `Fin n` embeds in the naturals, so the two indices are the same index, and the value component says it holds `g i`. The reverse direction simply exhibits the entry at `i` itself.
+**Lemma** (`lookup-spec`{.Agda}) For `g`{.Agda}, `i`{.Agda} and `v`{.Agda}, membership of `pr (# (toℕ i)) v`{.Agda} in `env g`{.Agda} equals the proposition that `v`{.Agda} equals `g i`{.Agda}.
 <!--zh-->
-这个图是**函数性的**：一个对属于 `env g` 在键 `i` 处，恰当其第二分量为值 `g i`。这是关于成员关系的外延陈述，也正是这个编码不只可定义、而且可用于查值的原因。
+在图中查值是精确的。下标 `i`{.Agda} 与取值 `v`{.Agda} 的有序对属于图，当且仅当 `v`{.Agda} 就是取值 `g i`{.Agda}。两边都是零化命题，所以等式由 `Ω♯⁺≡`{.Agda} 从两个蕴含得出。
 
-论证沿着键的三个层次展开。作证的条目是一个 Kuratowski 对，而对是单射的，故其键等于所问的键。键是数码，数码是单射的，故底层的序号作为自然数相等。最后 `Fin n` 嵌入自然数，故两个序号是同一个索引，值分量便说明那里放着 `g i`。反向只需展示 `i` 处的条目本身。
+**引理** (`lookup-spec`{.Agda}) 对 `g`{.Agda}、`i`{.Agda} 与 `v`{.Agda}，`pr (# (toℕ i)) v`{.Agda} 属于 `env g`{.Agda}，等于「`v`{.Agda} 等于 `g i`{.Agda}」这个命题。
 <!--ja-->
-このグラフは**関数的**である。すなわち、ある対が鍵 `i` の位置で `env g` に属するのは、その第二成分が値 `g i` であるとき、そのときに限る。これは所属についての外延的な主張であり、この符号化が単に定義可能であるだけでなく参照に使える理由でもある。
+グラフでの参照は正確である。添字 `i`{.Agda} と値 `v`{.Agda} の対がグラフに属するのは、`v`{.Agda} が値 `g i`{.Agda} であるときに限る。両辺は零化命題なので、等式は二つの含意から `Ω♯⁺≡`{.Agda} で証明される。
 
-議論は鍵の三つの層に沿って進む。証拠となる項目は Kuratowski 対であり、対は単射なので、その鍵は問われた鍵と等しくなる。鍵は数項であり、数項は単射なので、根底にある添字は自然数として一致する。最後に `Fin n` は自然数へ埋め込まれるので、二つの添字は同じ索引であり、値の成分はそこに `g i` があることを示す。逆方向は `i` の項目そのものを示すだけである。
-<!--/-->
-
-<!--en-->
-The statement is an equality of propositions: membership of the pair at key `i` in the graph is the proposition `v ≡ g i`, packaged with its proof of propositionhood, which comes from the fact that `V ℓ` is an h-set. An equivalence between propositions converts into a path of truth values, so the lemma is proved from two implications, one in each direction.
-<!--zh-->
-陈述是命题的等式：键 `i` 处的对属于图，这一命题恰为 `v ≡ g i`，并附有其命题性的证明，它来自 `V ℓ` 是 h-集合这一事实。命题之间的等价可转换为真值之间的路径，故引理由两个方向各一的蕴含拼成。
-<!--ja-->
-主張は命題の等式である。鍵 `i` の対がグラフに属するという命題は、ちょうど `v ≡ g i` であり、その命題性の証明を伴う。これは `V ℓ` が h-集合であることから来る。命題の間の同値は真理値の間のパスに変換できるので、補題は各方向一つずつの二つの含意から組み立てられる。
+**補題** (`lookup-spec`{.Agda}) `g`{.Agda}、`i`{.Agda}、`v`{.Agda} に対して、`pr (# (toℕ i)) v`{.Agda} が `env g`{.Agda} に属することは、`v`{.Agda} が `g i`{.Agda} に等しいという命題に等しい。
 <!--/-->
 
 ```agda
-lookup-spec : ∀ {n} (g : Fin n → V ℓ) (i : Fin n) (v : V ℓ)
-  → (pr (# (toℕ i)) v ∈ env g) ≡ ((v ≡ g i) , setIsSet v (g i))
-lookup-spec {n} g i v = ⇔toPath fwd bwd
+lookup-spec : ∀ {n} (g : Fin n → V♯) (i : Fin n) (v : V♯)
+  → (pr (# (toℕ i)) v ∈ env g) ≡ (Path♯ v (g i) , nullPath v (g i))
+lookup-spec {n} g i v = Ω♯⁺≡ fwd bwd
   where
-  step : (lj : Lift {ℓ-zero} {ℓ} (Fin n))
 ```
 
 <!--en-->
-The forward direction works on a truncated witness, so the case analysis is factored into an ordinary function on an explicit entry. Its input is a path saying that some entry of the graph equals the pair asked about, and its output is the goal `v ≡ g i`. Since the goal is a proposition, eliminating the truncation into it is legitimate; no entry is extracted into ordinary data.
+**Proof** In the forward direction, a member of the graph is, by the definition of `sett`{.Agda}, a pair `pr (# (toℕ lj)) (g lj)`{.Agda} for some index `lj`{.Agda}. The function `step`{.Agda} takes such an index together with the equation of pairs.
 <!--zh-->
-正向作用于被截断的见证，故情形分析被分解为显式条目上的一个普通函数。其输入是一条路径，断言图中某个条目等于所问的对；其输出即目标 `v ≡ g i`。由于目标是命题，把截断消入其中是合法的；没有任何条目被提取为普通数据。
+**证明** 正向：按 `sett`{.Agda} 的定义，图的成员是某个下标 `lj`{.Agda} 对应的有序对 `pr (# (toℕ lj)) (g lj)`{.Agda}。函数 `step`{.Agda} 接受这样的下标和有序对的等式。
 <!--ja-->
-順方向は切り捨てられた証拠に作用するので、場合分けは明示的な項目上の通常の関数として切り出される。入力は、グラフのある項目が問われた対と等しいというパスであり、出力は目標の `v ≡ g i` である。目標が命題であるため、切り捨てをそこへ消去することは正当であり、項目が通常のデータとして取り出されることはない。
+**証明** 順方向では、`sett`{.Agda} の定義により、グラフの成員はある添字 `lj`{.Agda} に対する対 `pr (# (toℕ lj)) (g lj)`{.Agda} である。関数 `step`{.Agda} は、そのような添字と対の等式を受け取る。
 <!--/-->
 
 ```agda
+  step : (lj : Lift {ℓ-zero} {ℓ} (Fin n))
        → pr (# (toℕ (lower lj))) (g (lower lj)) ≡ pr (# (toℕ i)) v
        → v ≡ g i
+```
+
+<!--en-->
+The injectivity `pr-inj`{.Agda} of the pair splits the equation of pairs into an equation of numerals and an equation of values. The numerals give equal positions by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, so the value `g (lower lj)`{.Agda} is `g i`{.Agda}, and it equals `v`{.Agda} by the second equation.
+<!--zh-->
+有序对的单射性 `pr-inj`{.Agda} 把有序对的等式拆成数码的等式和取值的等式。数码的等式经 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 给出位置相等，所以取值 `g (lower lj)`{.Agda} 就是 `g i`{.Agda}，并由第二个等式等于 `v`{.Agda}。
+<!--ja-->
+対の単射性 `pr-inj`{.Agda} は、対の等式を数項の等式と値の等式に分ける。数項の等式から `#-inj′`{.Agda} と `inj-toℕ`{.Agda} により位置が等しいことが分かり、したがって値 `g (lower lj)`{.Agda} は `g i`{.Agda} であり、第二の等式により `v`{.Agda} に等しい。
+<!--/-->
+
+```agda
   step lj e = sym (ps .snd) ∙ cong g (inj-toℕ (#-inj′ (ps .fst)))
     where
     ps : (# (toℕ (lower lj)) ≡ # (toℕ i)) × (g (lower lj) ≡ v)
-```
-
-<!--en-->
-Injectivity of the pair splits the assumed equality into a path of keys and a path of values. The reversed value path is one half of the goal. The key path says the two numerals agree; injectivity of numerals together with the embedding into the naturals turns that into equality of the indices themselves, and applying `g` gives the other half. The backward direction exhibits the entry at `i` directly: the truncated witness is the lifted index, and the path is filled by applying the pair constructor to the reversed assumption. No canonical witness is chosen, and uniqueness of the witness is not claimed.
-<!--zh-->
-对的单射性把假设的等式拆成键的路径与值的路径。值路径取反向即目标的一半。键路径说两个数码相符；数码的单射性连同到自然数的嵌入把它化为序号本身的相等，再用 `g` 作用得到另一半。反向直接展示 `i` 处的条目：截断见证是提升后的索引，路径由对构造子作用于反向假设填充。这里没有挑选任何典范见证，也不主张见证唯一。
-<!--ja-->
-対の単射性が仮定された等式を、鍵のパスと値のパスに分解する。値のパスを逆向きにしたものが目標の半分である。鍵のパスは二つの数項が一致することを言い、数項の単射性と自然数への埋め込みがそれを添字自身の等式に変え、`g` を適用して残りの半分を得る。逆方向は `i` の項目を直接示する。切り捨てられた証拠は持ち上げられた索引であり、パスは対の構成子を逆向きの仮定に適用して埋められる。正準な証拠は選ばれず、証拠の一意性も主張されない。
-<!--/-->
-
-```agda
     ps = pr-inj e
-  fwd : ⟨ pr (# (toℕ i)) v ∈ env g ⟩ → v ≡ g i
-  fwd = rec₁ (setIsSet v (g i)) (λ { (lj , e) → step lj e })
-  bwd : v ≡ g i → ⟨ pr (# (toℕ i)) v ∈ env g ⟩
-  bwd e = ∣ lift i , cong (pr (# (toℕ i))) (sym e) ∣₁
 ```
 
 <!--en-->
-## Recognizing successor indices
-
-`sucAt i j` is a bounded formula saying that the value at `j` is the von Neumann successor of the value at `i`; `sucAt-adequate` proves that satisfaction of the formula under an environment is exactly this equality of values.
-
-The extension of an environment shifts every index up by one, and on numerals that shift is the von Neumann successor. So the certificate machinery, which descends under a binder, must be able to say "this index is the successor of that one". The language has no successor symbol, so the relation is said with membership alone, in three clauses: the smaller belongs to the larger, everything belonging to the smaller belongs to the larger, and everything belonging to the larger merely belongs to the smaller or equals it.
+The forward direction eliminates the membership into the equation, which is a null proposition, by `recΩ`{.Agda} and `step`{.Agda}. Backward, if `v`{.Agda} equals `g i`{.Agda}, the index `lift i`{.Agda} witnesses membership.
 <!--zh-->
-## 识别后继索引
-
-有界公式 `sucAt i j` 表示 `j` 处的值是 `i` 处的值的 von Neumann 后继；`sucAt-adequate` 证明该公式在环境下的满足恰好就是这两个值的相等。
-
-环境的扩张把每个序号上移一位，而在数码上这一移位就是 von Neumann 后继。因此要下降到约束之下的证书机制，必须能说出「这个序号是那个的后继」。语言中没有后继符号，故该关系只用成员关系来说，分三条子句：小者属于大者；属于小者的一切都属大者；而属于大者的一切仅仅属于小者或与之相等。
+正向用 `recΩ`{.Agda} 与 `step`{.Agda} 把成员关系消去到等式，它是零化命题。反向：若 `v`{.Agda} 等于 `g i`{.Agda}，下标 `lift i`{.Agda} 就见证了成员关系。
 <!--ja-->
-## 後者となる添字を認識する
-
-有界論理式 `sucAt i j` は、`j` での値が `i` での値の von Neumann 後者であることを表す。`sucAt-adequate` は、環境の下でのこの論理式の充足が、ちょうどこの二つの値の等しいことであることを証明する。
-
-環境の拡張はすべての添字を一つずつずらし、数項の上ではこのずれが von Neumann 後者にあたる。したがって、束縛子の内側へ降りていく証明書の機構は、「この添字はあの添字の後者である」と言えなければならない。言語には後者の記号がないため、この関係は所属だけを用いて三つの節で述べられる。小さい方が大きい方に属すること、小さい方に属するすべてが大きい方に属すること、そして大きい方に属するすべてが、命題的に小さい方に属するかそれと等しいかのいずれかであることである。
-<!--/-->
-
-<!--en-->
-Three bounded clauses do it: the smaller set belongs to the larger; membership in the smaller transfers into the larger; and membership in the larger is merely classified, as belonging to the smaller or being the smaller itself. The bounded quantifiers bind `var zero`, and inside a quantifier body every other variable is read at its shifted slot, so `var (suc i)` in the body refers to the value that `var i` had before descending. The second and third clauses say exactly that the larger set has no members beyond those of the smaller together with the smaller itself, which is the extensional content of being its successor. Boundedness is recorded separately by `Δ₀-sucAt`: conjunction, bounded universal quantification, and the leaves, membership and equality, all preserve Δ₀.
-<!--zh-->
-三条有界子句即可做到：小者属于大者；小者中的成员关系可转移到大者中；而大者中的成员关系只被**仅仅**分类，为属于小者或等于小者。有界量词约束 `var zero`，量词体内的其余变元按移位后的槽位读取，故体内的 `var (suc i)` 指的正是下降前 `var i` 的值。第二、三条子句恰说明：大者除小者的元素与小者自身之外别无元素，这正是「是其后继」的外延内容。有界性由 `Δ₀-sucAt` 单独记录：合取、有界全称量词，以及叶子的成员关系与相等，都保持 Δ₀。
-<!--ja-->
-三つの有界な条件でそれができる。小さい方が大きい方に属すること、小さい方への所属が大きい方へ移ること、そして大きい方への所属は切り捨てられた形で分類され、小さい方に属するか小さい方と等しいかのいずれかであることである。有界量化子は `var zero` を束縛し、量化子の本体では他の変数はずらしたスロットで読まれるため、本体の `var (suc i)` は降りる前の `var i` の値を指す。第二と第三の節は、大きい方が小さい方の要素と小さい方自身のほかに要素を持たないことを、まさに述べており、これがその後者であることの外延的な内容である。有界性は `Δ₀-sucAt` によって別途記録される。連言、有界な全称量化、そして葉にあたる所属と等式は、いずれも Δ₀ を保つ。
+順方向は `recΩ`{.Agda} と `step`{.Agda} により所属を等式へ消去する。等式は零化命題である。逆方向では、`v`{.Agda} が `g i`{.Agda} に等しければ、添字 `lift i`{.Agda} が所属を保証する。
 <!--/-->
 
 ```agda
-sucAt : ∀ {n} → Fin n → Fin n → Formula (V ℓ) n
+  fwd : pr (# (toℕ i)) v ∈ᵗ env g → v ≡ g i
+  fwd = recΩ (Path♯ v (g i) , nullPath v (g i)) (λ t → step (t .fst) (t .snd))
+  bwd : v ≡ g i → pr (# (toℕ i)) v ∈ᵗ env g
+  bwd e = ∣ lift i , cong (pr (# (toℕ i))) (sym e) ∣♯
+```
+
+<!--en-->
+## The successor of an index
+
+Extending an environment shifts every index by one, so the formulas must relate an index to its successor. The von Neumann successor of `I`{.Agda} is the set `J`{.Agda} that contains `I`{.Agda}, contains every member of `I`{.Agda}, and has no other members than the members of `I`{.Agda} and `I`{.Agda} itself. Each condition is bounded.
+
+**Construction** (`sucAt`{.Agda}) The formula `sucAt i j`{.Agda} says that the set at `i`{.Agda} belongs to the set at `j`{.Agda}, that every member of the former belongs to the latter, and that every member of the latter belongs to the former or equals it. The bound variable of each quantifier takes index zero, so the outer positions `i`{.Agda} and `j`{.Agda} appear shifted by `suc`{.Agda}.
+<!--zh-->
+## 下标的后继
+
+扩展环境会把每个下标移动一位，所以公式必须把一个下标与它的后继联系起来。`I`{.Agda} 的冯·诺伊曼后继是这样的集合 `J`{.Agda}：它包含 `I`{.Agda}，包含 `I`{.Agda} 的每个成员，并且除了 `I`{.Agda} 的成员与 `I`{.Agda} 本身之外没有别的成员。每个条件都是有界的。
+
+**构造** (`sucAt`{.Agda}) 公式 `sucAt i j`{.Agda} 说：位置 `i`{.Agda} 处的集合属于位置 `j`{.Agda} 处的集合，前者的每个成员都属于后者，后者的每个成员属于前者或等于前者。每个量词的约束变元取索引零，所以外层位置 `i`{.Agda} 与 `j`{.Agda} 出现时要加 `suc`{.Agda}。
+<!--ja-->
+## 添字の後者
+
+環境を拡張すると各添字が一つずれるので、論理式は添字とその後者を結びつけなければならない。`I`{.Agda} のフォン・ノイマンの後者は、`I`{.Agda} を含み、`I`{.Agda} のすべての成員を含み、`I`{.Agda} の成員と `I`{.Agda} 自身のほかに成員をもたない集合 `J`{.Agda} である。各条件は有界である。
+
+**構成** (`sucAt`{.Agda}) 論理式 `sucAt i j`{.Agda} は、位置 `i`{.Agda} の集合が位置 `j`{.Agda} の集合に属し、前者のすべての成員が後者に属し、後者のすべての成員が前者に属するか前者に等しいことを述べる。各量化子の束縛変数は添字零をとるので、外側の位置 `i`{.Agda} と `j`{.Agda} は `suc`{.Agda} だけずれて現れる。
+<!--/-->
+
+```agda
+sucAt : ∀ {n} → Fin n → Fin n → Formula V♯ n
 sucAt i j = (var i ∈̇ var j)
          ∧̇ ((∀̇∈ (var i) (var zero ∈̇ var (suc j)))
          ∧̇ (∀̇∈ (var j) ((var zero ∈̇ var (suc i)) ∨̇ (var zero ≐ var (suc i)))))
+```
 
+<!--en-->
+The formula is built from atoms, a conjunction, a disjunction and bounded universal quantifiers, so a Δ₀ witness is assembled directly from the constructors `δ-∧`{.Agda}, `δ-∈`{.Agda}, `δ-∀∈`{.Agda}, `δ-∨`{.Agda} and `δ-≐`{.Agda}.
+
+**Lemma** (`Δ₀-sucAt`{.Agda}) The formula `sucAt i j`{.Agda} is Δ₀.
+<!--zh-->
+这个公式由原子公式、合取、析取和有界全称量词构成，所以 Δ₀ 见证可以直接由构造子 `δ-∧`{.Agda}、`δ-∈`{.Agda}、`δ-∀∈`{.Agda}、`δ-∨`{.Agda} 和 `δ-≐`{.Agda} 组装。
+
+**引理** (`Δ₀-sucAt`{.Agda}) 公式 `sucAt i j`{.Agda} 是 Δ₀ 的。
+<!--ja-->
+この論理式は原子論理式、連言、選言、有界全称量化子から作られているので、Δ₀ の証拠は構成子 `δ-∧`{.Agda}、`δ-∈`{.Agda}、`δ-∀∈`{.Agda}、`δ-∨`{.Agda}、`δ-≐`{.Agda} から直接組み立てられる。
+
+**補題** (`Δ₀-sucAt`{.Agda}) 論理式 `sucAt i j`{.Agda} は Δ₀ である。
+<!--/-->
+
+```agda
 Δ₀-sucAt : ∀ {n} (i j : Fin n) → Δ₀ (sucAt i j)
-```
-
-<!--en-->
-The adequacy proof rests on a host-level characterization, stated first at the level of sets. It says that the three formula clauses, read as facts about sets `I` and `J`, hold exactly when `J` and `sucV I` are equal as sets.
-<!--zh-->
-充分性证明建立在集合层面的宿主级刻画之上。它说：把三条公式子句读作关于集合 `I` 与 `J` 的事实，它们成立恰当 `J` 与 `sucV I` 作为集合相等时。
-<!--ja-->
-妥当性の証明は、まず集合のレベルで述べたホスト側の特徴づけに依拠する。それは、三つの論理式の節を集合 `I` と `J` についての事実として読んだとき、それらが成り立つのは、`J` と `sucV I` が集合として等しいとき、ちょうどそのときだというものである。
-<!--/-->
-
-```agda
 Δ₀-sucAt i j = δ-∧ δ-∈ (δ-∧ (δ-∀∈ δ-∈) (δ-∀∈ (δ-∨ δ-∈ δ-≐)))
+```
 
+<!--en-->
+The adequacy theorem rests on two characterizations of the successor in the hierarchy. The first reads the three conditions of `sucAt`{.Agda} as a hypothesis and concludes that `J`{.Agda} is the successor of `I`{.Agda}. The last condition is stated under the sheaf existential, because the hierarchy does not decide which side of the disjunction holds.
+
+**Lemma** (`suc-char`{.Agda}) If `I`{.Agda} belongs to `J`{.Agda}, every member of `I`{.Agda} belongs to `J`{.Agda}, and every member of `J`{.Agda} belongs to `I`{.Agda} or equals it, then `J`{.Agda} equals `sucV I`{.Agda}.
+<!--zh-->
+充分性定理依赖[层级]{.term-ref #hierarchy}中后继的两个刻画。第一个把 `sucAt`{.Agda} 的三个条件当作假设，结论是 `J`{.Agda} 为 `I`{.Agda} 的后继。最后一个条件陈述在层化存在量化之下，因为[层级]{.term-ref #hierarchy}并不判定析取的哪一边成立。
+
+**引理** (`suc-char`{.Agda}) 若 `I`{.Agda} 属于 `J`{.Agda}，`I`{.Agda} 的每个成员属于 `J`{.Agda}，且 `J`{.Agda} 的每个成员属于 `I`{.Agda} 或等于 `I`{.Agda}，则 `J`{.Agda} 等于 `sucV I`{.Agda}。
+<!--ja-->
+妥当性定理は、階層における後者の二つの特徴づけに基づく。第一のものは、`sucAt`{.Agda} の三つの条件を仮定として読み、`J`{.Agda} が `I`{.Agda} の後者であると結論する。最後の条件は層化存在量化の下で述べられる。階層は選言のどちら側が成り立つかを判定しないからである。
+
+**補題** (`suc-char`{.Agda}) `I`{.Agda} が `J`{.Agda} に属し、`I`{.Agda} のすべての成員が `J`{.Agda} に属し、`J`{.Agda} のすべての成員が `I`{.Agda} に属するか `I`{.Agda} に等しいなら、`J`{.Agda} は `sucV I`{.Agda} に等しい。
+<!--/-->
+
+```agda
 private
-  suc-char : (I J : V ℓ)
-    → ⟨ I ∈ J ⟩
-    → ((z : V ℓ) → ⟨ z ∈ I ⟩ → ⟨ z ∈ J ⟩)
-```
-
-<!--en-->
-The forward lemma takes the three clauses as hypotheses, now at the level of sets: `I` is a member of `J`, membership in `I` transfers into `J`, and every member of `J` is merely in `I` or equal to `I`. Its conclusion is a path `J ≡ sucV I`, a genuine equality of sets, not merely a biconditional of memberships.
-<!--zh-->
-正向引理把三条子句作为假设，落在集合层面：`I` 属于 `J`；`I` 中的成员关系可转移到 `J` 中；`J` 的每个元素**仅仅**属于 `I` 或等于 `I`。结论是路径 `J ≡ sucV I`，即集合的真正相等，而非成员关系间的双条件。
-<!--ja-->
-順方向の補題は、三つの節を仮定として、今度は集合のレベルで取る。`I` が `J` に属すること、`I` への所属が `J` へ移ること、そして `J` の各要素は切り捨てられた形で `I` に属するか `I` と等しいかのいずれかであることである。結論はパス `J ≡ sucV I` であり、所属同士の双条件ではなく集合の本当の等式である。
-<!--/-->
-
-```agda
-    → ((z : V ℓ) → ⟨ z ∈ J ⟩ → ∥ ⟨ z ∈ I ⟩ ⊎ (z ≡ I) ∥₁)
+  suc-char : (I J : V♯)
+    → I ∈ᵗ J
+    → ((z : V♯) → z ∈ᵗ I → z ∈ᵗ J)
+    → ((z : V♯) → z ∈ᵗ J → ∥ (z ∈ᵗ I) ⊎ (z ≡ I) ∥♯[ ℓ ])
     → J ≡ sucV I
-  suc-char I J hIJ mono cover = extensionality J (sucV I) (sub₁ , sub₂)
+```
+
+<!--en-->
+**Proof** Extensionality asks for two inclusions.
+<!--zh-->
+**证明** 外延性要求两个包含关系。
+<!--ja-->
+**証明** 外延性は二つの包含を要求する。
+<!--/-->
+
+```agda
+  suc-char I J hIJ mono cover = extensionality J (sucV I) sub₁ sub₂
     where
-    sub₁ : ⟨ J ⊆ sucV I ⟩
 ```
 
 <!--en-->
-The equality is produced by extensionality, split into two inclusions. The first inclusion sends each member of `J` across. The classification hypothesis yields a truncated disjunction, and both disjuncts are eliminated into the proposition-valued membership in `sucV I`: in the left case the member transfers through the union clause of the successor, in the right case the member is `I` itself, which belongs to `sucV I` as its own top element.
+A member `z`{.Agda} of `J`{.Agda} satisfies the third hypothesis. The goal is membership in `sucV I`{.Agda}, a null proposition, so `recΩ`{.Agda} eliminates the disjunction. If `z`{.Agda} belongs to `I`{.Agda}, then `∈sucV-inl`{.Agda} applies. If `z`{.Agda} equals `I`{.Agda}, then `self∈sucV`{.Agda} gives membership after rewriting along the equation.
 <!--zh-->
-相等由外延性产生，拆成两个包含。第一个包含把 `J` 的每个元素送过去：分类假设给出一个截断的析取，两个析取支都被消入「属于 `sucV I`」这一取值为命题的目标。左支的元素经后继的并集分支转移；右支的元素就是 `I` 本身，它作为自身的顶端元素属于 `sucV I`。
+`J`{.Agda} 的成员 `z`{.Agda} 满足第三个假设。目标是属于 `sucV I`{.Agda}，它是零化命题，所以 `recΩ`{.Agda} 可以消去析取。若 `z`{.Agda} 属于 `I`{.Agda}，使用 `∈sucV-inl`{.Agda}。若 `z`{.Agda} 等于 `I`{.Agda}，沿等式改写后由 `self∈sucV`{.Agda} 得出属于。
 <!--ja-->
-等式は外延性によって作られ、二つの包含に分けられる。第一の包含は `J` の各要素を送る。分類の仮定は切り捨てられた選言を与え、各選言肢は「`sucV I` に属する」という命題値の対象へと消去される。左の場合、要素は後者の合併の枝を通して移り、右の場合、要素は `I` 自身であり、それは自分自身を頂点要素として `sucV I` に属する。
+`J`{.Agda} の成員 `z`{.Agda} は第三の仮定を満たす。目標は `sucV I`{.Agda} への所属で、これは零化命題なので、`recΩ`{.Agda} で選言を消去できる。`z`{.Agda} が `I`{.Agda} に属するなら `∈sucV-inl`{.Agda} を使う。`z`{.Agda} が `I`{.Agda} に等しいなら、等式に沿って書き換えたうえで `self∈sucV`{.Agda} が所属を与える。
 <!--/-->
 
 ```agda
-    sub₁ z z∈ₛJ = rec₁ (⟨ z ∈ₛ sucV I ⟩isProp)
+    sub₁ : (z : V♯) → z ∈ᵗ J → z ∈ᵗ sucV I
+```
+
+<!--en-->
+Here `recΩ`{.Agda} is available because membership in `sucV I`{.Agda} is a null proposition.
+<!--zh-->
+这里 `recΩ`{.Agda} 可用，因为属于 `sucV I`{.Agda} 是零化命题。
+<!--ja-->
+ここで `recΩ`{.Agda} が使えるのは、`sucV I`{.Agda} への所属が零化命題だからである。
+<!--/-->
+
+```agda
+    sub₁ z z∈J = recΩ (z ∈ sucV I)
       (⊎-rec
-        (λ h → ∈∈ₛ {a = z} {b = sucV I} .fst (∈sucV-inl {A = I} {x = z} h))
-        (λ e → subst (λ w → ⟨ w ∈ₛ sucV I ⟩) (sym e)
-                 (∈∈ₛ {a = I} {b = sucV I} .fst (self∈sucV I))))
+        (λ h → ∈sucV-inl h)
+        (λ e → subst (_∈ᵗ sucV I) (sym e) (self∈sucV I)))
+      (cover z z∈J)
 ```
 
 <!--en-->
-The second inclusion reads members of `sucV I` back into `J`. Membership in a successor is classified by an eliminator with two cases, and this is where the truncation of the classification hypothesis is discharged: the eliminator's target is the proposition `z ∈ J`, so case analysis on the truncated classification is legitimate. The two cases use the two clauses already in hand, transferring the member from `I` or rewriting it to `I`.
+Conversely, `∈sucV→`{.Agda} splits a member `z`{.Agda} of `sucV I`{.Agda} into the cases that `z`{.Agda} belongs to `I`{.Agda} or equals `I`{.Agda}. In the first case the second hypothesis `mono`{.Agda} applies, and in the second case `hIJ`{.Agda} gives membership after rewriting.
 <!--zh-->
-第二个包含把 `sucV I` 的元素读回 `J`。属于后继这一事实由带两个分支的消去器分类，分类假设的截断正是在此处被消费：消去器的目标是命题 `z ∈ J`，故对截断分类作情形分析是合法的。两个分支各自使用已有的子句：把元素从 `I` 中转移过来，或把它改写成 `I`。
+反过来，`∈sucV→`{.Agda} 把 `sucV I`{.Agda} 的成员 `z`{.Agda} 分成属于 `I`{.Agda} 与等于 `I`{.Agda} 两种情形。第一种情形用第二个假设 `mono`{.Agda}，第二种情形沿等式改写后由 `hIJ`{.Agda} 得出属于。
 <!--ja-->
-第二の包含は `sucV I` の要素を `J` の方へ読み戻す。後者への所属は二つの場合を持つ消去子によって分類され、分類の仮定の切り捨てがここで消費される。消去子の対象が命題 `z ∈ J` であるため、切り捨てられた分類についての場合分けが正当化される。二つの場合は、すでに手元にある節をそれぞれ使い、要素を `I` から移すか、`I` へと書き換える。
+逆に、`∈sucV→`{.Agda} は `sucV I`{.Agda} の成員 `z`{.Agda} を、`I`{.Agda} に属する場合と `I`{.Agda} に等しい場合に分ける。前者では第二の仮定 `mono`{.Agda} を使い、後者では書き換えたうえで `hIJ`{.Agda} が所属を与える。
 <!--/-->
 
 ```agda
-      (cover z (∈∈ₛ {a = z} {b = J} .snd z∈ₛJ))
-    sub₂ : ⟨ sucV I ⊆ J ⟩
-    sub₂ z z∈ₛs = ∈∈ₛ {a = z} {b = J} .fst
-      (∈sucV-elim {A = I} {x = z} {P = ⟨ z ∈ J ⟩} (⟨ z ∈ J ⟩isProp)
-        (∈∈ₛ {a = z} {b = sucV I} .snd z∈ₛs)
+    sub₂ : (z : V♯) → z ∈ᵗ sucV I → z ∈ᵗ J
 ```
 
 <!--en-->
-The converse lemma `suc-intro` runs the characterization in the opposite direction. Given `J ≡ sucV I`, it transports the first two successor-membership facts to `J`. For the third clause it transports a member of `J` to `sucV I` and applies the successor-membership eliminator, whose result is already the required truncated classification. Thus this direction does not consume an assumed truncated classification.
+The elimination `recΩ`{.Agda} is again available, because membership in `J`{.Agda} is a null proposition.
 <!--zh-->
-逆命题 `suc-intro` 把刻画沿反方向运行。给定 `J ≡ sucV I`，前两条子句由后继集合的成员关系事实搬运到 `J` 得到。第三条先把 `J` 的元素搬到 `sucV I`，再用后继成员关系的消去器，直接得到所需的截断分类。因此这一方向并不消除一条作为假设给出的截断分类。
+这里 `recΩ`{.Agda} 同样可用，因为属于 `J`{.Agda} 是零化命题。
 <!--ja-->
-逆の補題 `suc-intro` は特徴づけを逆向きに用いる。`J ≡ sucV I` が与えられると、最初の二条件は後者集合についての所属の事実を `J` へ輸送して得られる。第三条件では `J` の要素を `sucV I` へ輸送し、後者への所属の消去子を適用して、必要な切り捨てられた分類を直接得る。したがってこの方向は、仮定として与えられた切り捨てられた分類を消去するものではない。
+ここでも `recΩ`{.Agda} が使える。`J`{.Agda} への所属は零化命題だからである。
 <!--/-->
 
 ```agda
+    sub₂ z z∈s = recΩ (z ∈ J)
+      (⊎-rec
         (λ h → mono z h)
-        (λ e → subst (λ w → ⟨ w ∈ J ⟩) (sym e) hIJ))
-
-  suc-intro : (I J : V ℓ) → J ≡ sucV I
-    → ⟨ I ∈ J ⟩
-    × (((z : V ℓ) → ⟨ z ∈ I ⟩ → ⟨ z ∈ J ⟩)
+        (λ e → subst (_∈ᵗ J) (sym e) hIJ))
+      (∈sucV→ z∈s)
 ```
 
 <!--en-->
-Each clause is produced by transporting a membership fact about `sucV I` along the assumed path, in whichever direction lands it at `J`. The first clause transports the fact that `I` belongs to its own successor; the second transports the transfer rule `∈sucV-inl` member by member.
+The second characterization is the converse: the successor satisfies all three conditions.
+
+**Lemma** (`suc-intro`{.Agda}) If `J`{.Agda} equals `sucV I`{.Agda}, then `I`{.Agda} belongs to `J`{.Agda}, every member of `I`{.Agda} belongs to `J`{.Agda}, and every member of `J`{.Agda} belongs to `I`{.Agda} or equals it.
 <!--zh-->
-每条子句都是把关于 `sucV I` 的成员关系事实沿已给路径搬运得到，方向以使事实落在 `J` 上为准。第一条搬运「`I` 属于自己的后继」这一事实；第二条逐元素搬运转移规则 `∈sucV-inl`。
+第二个刻画是它的逆：后继满足这三个条件。
+
+**引理** (`suc-intro`{.Agda}) 若 `J`{.Agda} 等于 `sucV I`{.Agda}，则 `I`{.Agda} 属于 `J`{.Agda}，`I`{.Agda} 的每个成员属于 `J`{.Agda}，且 `J`{.Agda} 的每个成员属于 `I`{.Agda} 或等于 `I`{.Agda}。
 <!--ja-->
-各条件は、`sucV I` に関する所属の事実を仮定されたパスに沿って輸送することで作られる。向きは、事実が `J` の側に着くように選ぶ。第一の条件は「`I` が自身の後者に属する」という事実を輸送し、第二の条件は移行規則 `∈sucV-inl` を要素ごとに輸送する。
+第二の特徴づけはその逆で、後者は三つの条件をすべて満たす。
+
+**補題** (`suc-intro`{.Agda}) `J`{.Agda} が `sucV I`{.Agda} に等しいなら、`I`{.Agda} は `J`{.Agda} に属し、`I`{.Agda} のすべての成員は `J`{.Agda} に属し、`J`{.Agda} のすべての成員は `I`{.Agda} に属するか `I`{.Agda} に等しい。
 <!--/-->
 
 ```agda
-    × ((z : V ℓ) → ⟨ z ∈ J ⟩ → ∥ ⟨ z ∈ I ⟩ ⊎ (z ≡ I) ∥₁))
+  suc-intro : (I J : V♯) → J ≡ sucV I
+    → (I ∈ᵗ J)
+    × (((z : V♯) → z ∈ᵗ I → z ∈ᵗ J)
+    × ((z : V♯) → z ∈ᵗ J → ∥ (z ∈ᵗ I) ⊎ (z ≡ I) ∥♯[ ℓ ]))
+```
+
+<!--en-->
+**Proof** After rewriting along the equation `e`{.Agda}, the three components are `self∈sucV`{.Agda}, `∈sucV-inl`{.Agda} and `∈sucV→`{.Agda}.
+<!--zh-->
+**证明** 沿等式 `e`{.Agda} 改写之后，三个分量分别是 `self∈sucV`{.Agda}、`∈sucV-inl`{.Agda} 和 `∈sucV→`{.Agda}。
+<!--ja-->
+**証明** 等式 `e`{.Agda} に沿って書き換えると、三つの成分はそれぞれ `self∈sucV`{.Agda}、`∈sucV-inl`{.Agda}、`∈sucV→`{.Agda} である。
+<!--/-->
+
+```agda
   suc-intro I J e =
-      subst (λ w → ⟨ I ∈ w ⟩) (sym e) (self∈sucV I)
-    , (λ z h → subst (λ w → ⟨ z ∈ w ⟩) (sym e) (∈sucV-inl {A = I} {x = z} h))
-    , (λ z z∈J → ∈sucV-elim {A = I} {x = z} {P = ∥ ⟨ z ∈ I ⟩ ⊎ (z ≡ I) ∥₁} squash₁
+      subst (I ∈ᵗ_) (sym e) (self∈sucV I)
+    , (λ z h → subst (z ∈ᵗ_) (sym e) (∈sucV-inl h))
+    , (λ z z∈J → ∈sucV→ (subst (z ∈ᵗ_) e z∈J))
 ```
 
 <!--en-->
-The third clause is the classification of the members of `J`, and its target is the truncated disjunction itself. The successor eliminator is applied with that truncation as the elimination target, so each of its two cases is met by simply re-truncating the corresponding branch. With all three clauses assembled, the adequacy statement takes the same shape as `lookup-spec`: satisfaction of `sucAt i j` under `γ` is the proposition that the value at `j` equals the von Neumann successor of the value at `i`.
+The adequacy theorem identifies satisfaction of `sucAt i j`{.Agda} with the proposition that the set at `j`{.Agda} is the successor of the set at `i`{.Agda}.
+
+**Theorem** (`sucAt-adequate`{.Agda}) For every environment `γ`{.Agda}, the satisfaction of `sucAt i j`{.Agda} equals the proposition that `⟦ var j ⟧ γ`{.Agda} equals `sucV (⟦ var i ⟧ γ)`{.Agda}.
 <!--zh-->
-第三条子句是对 `J` 元素的分类，其目标正是那个截断析取本身。后继消去器以该截断为消除目标而施用，于是它的两个分支情形各由重新截断相应分支来回应。三条子句齐备后，充分性陈述取得与 `lookup-spec` 相同的形状：`γ` 满足 `sucAt i j` 这一命题，就是「`j` 处的值等于 `i` 处的值的 von Neumann 后继」。
+充分性定理把 `sucAt i j`{.Agda} 的满足关系等同于这样的命题：位置 `j`{.Agda} 处的集合是位置 `i`{.Agda} 处集合的后继。
+
+**定理** (`sucAt-adequate`{.Agda}) 对每个环境 `γ`{.Agda}，`sucAt i j`{.Agda} 的满足关系等于命题「`⟦ var j ⟧ γ`{.Agda} 等于 `sucV (⟦ var i ⟧ γ)`{.Agda}」。
 <!--ja-->
-第三の条件は `J` の要素の分類であり、その対象は切り捨てられた選言そのものである。後者の消去子はこの切り捨てを消除の対象として適用されるので、二つの分岐はいずれも、対応する枝を切り捨て直すだけで応えられる。三つの条件がそろえば、妥当性の主張は `lookup-spec` と同じ形を取る。`γ` が `sucAt i j` を充足するという命題とは、`j` での値が `i` での値の von Neumann 後者と等しいことである。
+妥当性定理は、`sucAt i j`{.Agda} の充足関係を、位置 `j`{.Agda} の集合が位置 `i`{.Agda} の集合の後者であるという命題と同一視する。
+
+**定理** (`sucAt-adequate`{.Agda}) 任意の環境 `γ`{.Agda} について、`sucAt i j`{.Agda} の充足関係は、`⟦ var j ⟧ γ`{.Agda} が `sucV (⟦ var i ⟧ γ)`{.Agda} に等しいという命題に等しい。
 <!--/-->
 
 ```agda
-        (subst (λ w → ⟨ z ∈ w ⟩) e z∈J)
-        (λ h → ∣ inl h ∣₁)
-        (λ q → ∣ inr q ∣₁))
-
-sucAt-adequate : ∀ {n} (i j : Fin n) (γ : Vec (V ℓ) n)
-  → (γ ⊨ sucAt i j) ≡ ((⟦ var j ⟧ γ ≡ sucV (⟦ var i ⟧ γ)) , setIsSet _ _)
+sucAt-adequate : ∀ {n} (i j : Fin n) (γ : Vec V♯ n)
+  → (γ ⊨ sucAt i j)
+  ≡ (Path♯ (⟦ var j ⟧ γ) (sucV (⟦ var i ⟧ γ))
+    , nullPath (⟦ var j ⟧ γ) (sucV (⟦ var i ⟧ γ)))
 ```
 
 <!--en-->
-The two lemmas fit the adequacy statement exactly. Forwards, the satisfaction of the conjunction unpacks into three clauses, which `suc-char` receives as its three hypotheses and turns into the semantic equation; since the conclusion is a proposition, the truncated structure of the quantifier data passes through the elimination legally. Backwards, `suc-intro` produces the three clauses from the semantic equation. The two directions compose into the path of truth values that an adequacy lemma is.
+**Proof** The two directions are `suc-char`{.Agda} and `suc-intro`{.Agda} at the values of the two positions. The three components of satisfaction are exactly the three hypotheses of `suc-char`{.Agda}.
 <!--zh-->
-两条引理与充分性陈述恰好吻合。正向：合取的满足拆成三条子句，`suc-char` 把它们当作三条假设，转为语义等式；由于结论是命题，量词数据的截断结构得以合法通过消除。反向：`suc-intro` 从语义等式产出三条子句。两个方向复合成一条真值路径，这正是充分性引理的形态。
+**证明** 两个方向分别是 `suc-char`{.Agda} 与 `suc-intro`{.Agda} 在两个位置的取值处的实例。满足关系的三个分量恰是 `suc-char`{.Agda} 的三个假设。
 <!--ja-->
-二つの補題は妥当性の主張にちょうどはまる。順方向では、連言の充足が三つの条件にほどけ、`suc-char` がそれを三つの仮定として受け取り意味論の等式へ変える。結論が命題であるため、量化子データの切り捨てられた構造は消去を正しく通過する。逆方向では、`suc-intro` が意味論の等式から三つの条件を作る。二方向が合成されて一つの真理値のパスになり、それが妥当性補題の姿である。
+**証明** 二つの方向は、二つの位置の値での `suc-char`{.Agda} と `suc-intro`{.Agda} である。充足関係の三つの成分は、ちょうど `suc-char`{.Agda} の三つの仮定である。
 <!--/-->
 
 ```agda
-sucAt-adequate i j γ = ⇔toPath
-  (λ { (h₁ , h₂ , h₃) → suc-char (⟦ var i ⟧ γ) (⟦ var j ⟧ γ) h₁ h₂ h₃ })
+sucAt-adequate i j γ = Ω♯⁺≡
+  (λ h → suc-char (⟦ var i ⟧ γ) (⟦ var j ⟧ γ) (h .fst) (h .snd .fst) (h .snd .snd))
   (suc-intro (⟦ var i ⟧ γ) (⟦ var j ⟧ γ))
 ```
 
 <!--en-->
 ## Shifting an entry
 
-`shiftPairAt p' p` recognizes when the pair at `p'` is obtained from the pair at `p` by replacing its numeral key with its von Neumann successor and keeping the value unchanged.
+An entry of the graph `env (cons m g)`{.Agda} at a positive index is an entry of `env g`{.Agda} whose numeral index has been replaced by its successor. So we need a formula that relates two entries: `p`{.Agda} is a pair `pr i v`{.Agda}, and `p'`{.Agda} is the pair `pr (sucV i) v`{.Agda} with the same value and the shifted index.
 
-Extending an environment does not only insert a new entry at key zero; it renumbers the old ones, so that what was keyed `# i` becomes keyed `# (suc i)`. This section isolates one step of that renumbering and gives it a bounded description. Since a single bounded quantifier can only bind one member of a set, and one entry of a Kuratowski pair yields its index and value one at a time, the formula runs five bounded quantifiers in sequence to hold the two entries, their two indices and their shared value simultaneously. Its body is then the two Kuratowski readers of the pair-reader chapter, plus the successor reader of the previous section, and together they say precisely that the two entries share a value while the keys are one successor step apart.
+**Construction** (`shiftPairAt`{.Agda}) The formula `shiftPairAt p' p`{.Agda} says that the entry at `p'`{.Agda} is the shift of the entry at `p`{.Agda}.
 <!--zh-->
 ## 移位一个条目
 
-`shiftPairAt p' p` 识别如下情形：把 `p` 处有序对的数码键换成其 von Neumann 后继、值保持不变，便得到 `p'` 处的有序对。
+图 `env (cons m g)`{.Agda} 在正下标处的条目，是 `env g`{.Agda} 的条目，其数码下标被换成了它的后继。所以我们需要一个联系两个条目的公式：`p`{.Agda} 是有序对 `pr i v`{.Agda}，`p'`{.Agda} 是有序对 `pr (sucV i) v`{.Agda}，取值相同而下标被移位。
 
-扩张环境不只是在零键处插入一个新条目，它还给旧条目重新编号：原来键为 `# i` 的条目变为键为 `# (suc i)`。本节把这一重编号的单步分离出来，给它一个有界的描述。由于一个有界量词只能约束集合的一个元素，而一个 Kuratowski 对的条目一次只给出索引与值之一，公式便依次运行五层有界量词，同时持有两个条目、各自的索引以及共享的值。其主体随后是配对读式一章的两条 Kuratowski 读式，加上上一节的后继读式，合起来恰好说明：两个条目共享一个值，而两个键相差一个后继步。
+**构造** (`shiftPairAt`{.Agda}) 公式 `shiftPairAt p' p`{.Agda} 说：位置 `p'`{.Agda} 处的条目是位置 `p`{.Agda} 处条目的移位。
 <!--ja-->
-## 一つの項目をずらす
+## 項目の移動
 
-`shiftPairAt p' p` は、`p` にある対の数項の鍵をその von Neumann 後者に置き換え、値を変えずに得られる対が `p'` にあることを認識する。
+グラフ `env (cons m g)`{.Agda} の正の添字での項目は、`env g`{.Agda} の項目で数項の添字をその後者に置き換えたものである。そこで二つの項目を結びつける論理式が必要になる。`p`{.Agda} は対 `pr i v`{.Agda} であり、`p'`{.Agda} は値が同じで添字が移動した対 `pr (sucV i) v`{.Agda} である。
 
-環境を拡張すると、鍵 0 に新しい項目を挿入するだけでなく、既存の項目の番号も付け替わる。鍵 `# i` だったものが鍵 `# (suc i)` になるのである。この節ではその付け替えの一歩を切り出し、有界な記述を与える。一つの有界量化子が束縛できるのは集合の一つの要素だけで、Kuratowski 対の一つの要素からは添字と値が一度に一つずつしか得られないため、論理式は五つの有界量化子を順に重ね、二つの項目、それぞれの添字、そして共有される値を同時に手元に置く。本体は対読み取りの章の二つの Kuratowski 読み取りと前節の後者の読み取りであり、合わせて、二つの項目が同じ値を共有し鍵が一歩の後者だけ違うことを正確に述べる。
-<!--/-->
-
-<!--en-->
-The formula is a five-fold bounded quantification over the value at `p`. Each bounded existential extends the environment by one slot, so the bound witnesses are read at positions determined by how many quantifiers have been entered: the first three quantifiers produce the entry at `p`, its index, and its value.
-<!--zh-->
-公式是对 `p` 处之值的五层有界量化。每个有界存在量词都给环境增添一个槽位，故被约束的见证按已进入量词的层数落在确定的位置上：前三层量词产出 `p` 处的条目、其索引与值。
-<!--ja-->
-この論理式は、`p` の値に対する五重の有界量化である。各有界存在量化子は環境に一つのスロットを加えるので、束縛された証人はすでに入った量化子の数で決まる位置に現れる。最初の三つは `p` の項目、その添字、その値を捉える。
+**構成** (`shiftPairAt`{.Agda}) 論理式 `shiftPairAt p' p`{.Agda} は、位置 `p'`{.Agda} の項目が位置 `p`{.Agda} の項目の移動であることを述べる。
 <!--/-->
 
 ```agda
-shiftPairAt : ∀ {n} → Fin n → Fin n → Formula (V ℓ) n
+shiftPairAt : ∀ {n} → Fin n → Fin n → Formula V♯ n
+```
+
+<!--en-->
+The formula uses only bounded quantifiers, so every variable must be reached by membership from `p`{.Agda} or `p'`{.Agda}. From `p = pr i v`{.Agda}, the first quantifier reaches its member `c`{.Agda}, which is the pair of `i`{.Agda} and `v`{.Agda}, and the next two reach `i`{.Agda} and `v`{.Agda} inside `c`{.Agda}. From `p'`{.Agda} the next quantifier reaches the member `c'`{.Agda}, the pair of the shifted index with `v`{.Agda}, and the last reaches the shifted index `j`{.Agda} inside it. The body then says three things in the extended environment `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda}: that `p`{.Agda} is `pr i v`{.Agda}, that `p'`{.Agda} is `pr j v`{.Agda}, and that `j`{.Agda} is the successor of `i`{.Agda}. The outer positions `p`{.Agda} and `p'`{.Agda} are shifted by five.
+<!--zh-->
+这个公式只用有界量词，所以每个变元都必须通过成员关系从 `p`{.Agda} 或 `p'`{.Agda} 到达。由 `p = pr i v`{.Agda}，第一个量词到达它的成员 `c`{.Agda}，即 `i`{.Agda} 与 `v`{.Agda} 的对，接下来两个量词在 `c`{.Agda} 之内到达 `i`{.Agda} 与 `v`{.Agda}。从 `p'`{.Agda} 出发，下一个量词到达成员 `c'`{.Agda}，即移位后的下标与 `v`{.Agda} 的对，最后一个量词在其中到达移位后的下标 `j`{.Agda}。公式主体在扩展环境 `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda} 中说三件事：`p`{.Agda} 是 `pr i v`{.Agda}，`p'`{.Agda} 是 `pr j v`{.Agda}，`j`{.Agda} 是 `i`{.Agda} 的后继。外层位置 `p`{.Agda} 与 `p'`{.Agda} 要移位五次。
+<!--ja-->
+この論理式は有界量化子だけを使うので、すべての変数は所属によって `p`{.Agda} か `p'`{.Agda} から到達されなければならない。`p = pr i v`{.Agda} から、最初の量化子はその成員 `c`{.Agda}、すなわち `i`{.Agda} と `v`{.Agda} の対に到達し、次の二つが `c`{.Agda} の中で `i`{.Agda} と `v`{.Agda} に到達する。`p'`{.Agda} からは、次の量化子が成員 `c'`{.Agda}、すなわち移動後の添字と `v`{.Agda} の対に到達し、最後の量化子がその中で移動後の添字 `j`{.Agda} に到達する。本体は拡張された環境 `j ∷ c' ∷ v ∷ i ∷ c ∷ γ`{.Agda} で三つのことを述べる。`p`{.Agda} が `pr i v`{.Agda} であること、`p'`{.Agda} が `pr j v`{.Agda} であること、`j`{.Agda} が `i`{.Agda} の後者であることである。外側の位置 `p`{.Agda} と `p'`{.Agda} は五回ずれる。
+<!--/-->
+
+```agda
 shiftPairAt p' p =
   ∃̇∈ (var p)
     (∃̇∈ (var zero)
       (∃̇∈ (var (suc zero))
-```
-
-<!--en-->
-The remaining two quantifiers produce the entry at `p'` and its index. At that point all five pieces are simultaneously available to the body: the original entry, its index, its value, the shifted entry, and the shifted index.
-<!--zh-->
-剩下的两层量词产出 `p'` 处的条目及其索引。至此主体可以同时使用全部五件东西：原条目、其索引、其值、移位条目、以及移位索引。
-<!--ja-->
-残りの二つの量化子は `p'` の項目とその添字を捉える。ここで本体は、元の項目、その添字、その値、ずらされた項目、そしてずらされた添字の五つを同時に使える。
-<!--/-->
-
-```agda
         (∃̇∈ (var (suc (suc (suc p'))))
           (∃̇∈ (var zero)
             ( prAt (suc (suc (suc (suc (suc p)))))
                    (suc (suc (suc zero))) (suc (suc zero))
             ∧̇ ( prAt (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
-```
-
-<!--en-->
-The body is the conjunction of three bounded assertions about those five witnesses. The two Kuratowski readers say that the original entry is the pair of its index and value, and that the shifted entry is the pair of the shifted index and the same value; the successor reader says that the shifted index is the von Neumann successor of the original one. Read together, the shifted entry carries the same value at a key one successor step higher.
-<!--zh-->
-主体是对这五个见证的三条有界断言的合取。两条 Kuratowski 读式说：原条目是其索引与值的对，移位条目是移位索引与同一个值的对；后继读式说：移位索引是原索引的 von Neumann 后继。合起来读，移位条目在升高一个后继步的键处携带同一个值。
-<!--ja-->
-本体は、この五つの証人についての三つの有界な主張の連言である。二つの Kuratowski 読み取りは、元の項目がその添字と値の対であり、ずらされた項目がずらされた添字と同じ値の対であると言い、後者の読み取りは、ずらされた添字が元の添字の von Neumann 後者であると言う。合わせて読めば、ずらされた項目は一歩の後者だけ高い鍵で同じ値を担っている。
-<!--/-->
-
-```agda
             ∧̇ sucAt (suc (suc (suc zero))) zero ))))))
+```
 
-shiftPairAt-adequate : ∀ {n} (p' p : Fin n) (γ : Vec (V ℓ) n)
+<!--en-->
+The adequacy theorem states that satisfaction is the sheaf existential, over `i`{.Agda} and `v`{.Agda}, of the two equations `p ≡ pr i v`{.Agda} and `p' ≡ pr (sucV i) v`{.Agda}, with `p`{.Agda} and `p'`{.Agda} read as the entries of the environment.
+
+**Theorem** (`shiftPairAt-adequate`{.Agda}) Satisfaction of `shiftPairAt p' p`{.Agda} in `γ`{.Agda} equals the proposition that some `i`{.Agda} and `v`{.Agda} exist, in the sense of the sheaf existential, with `⟦ var p ⟧ γ`{.Agda} equal to `pr i v`{.Agda} and `⟦ var p' ⟧ γ`{.Agda} equal to `pr (sucV i) v`{.Agda}.
+<!--zh-->
+充分性定理说：满足关系就是对 `i`{.Agda} 与 `v`{.Agda} 的层化存在量化，其中包含两个等式 `p ≡ pr i v`{.Agda} 与 `p' ≡ pr (sucV i) v`{.Agda}，而 `p`{.Agda} 与 `p'`{.Agda} 取为环境的分量。
+
+**定理** (`shiftPairAt-adequate`{.Agda}) `shiftPairAt p' p`{.Agda} 在 `γ`{.Agda} 中的满足关系，等于这样的命题：在层化存在量化的意义下存在 `i`{.Agda} 与 `v`{.Agda}，使 `⟦ var p ⟧ γ`{.Agda} 等于 `pr i v`{.Agda}，且 `⟦ var p' ⟧ γ`{.Agda} 等于 `pr (sucV i) v`{.Agda}。
+<!--ja-->
+妥当性定理は、充足関係が `i`{.Agda} と `v`{.Agda} についての層化存在量化であり、二つの等式 `p ≡ pr i v`{.Agda} と `p' ≡ pr (sucV i) v`{.Agda} を含むことを述べる。ここで `p`{.Agda} と `p'`{.Agda} は環境の成分として読まれる。
+
+**定理** (`shiftPairAt-adequate`{.Agda}) `γ`{.Agda} での `shiftPairAt p' p`{.Agda} の充足関係は、層化存在量化の意味で `i`{.Agda} と `v`{.Agda} が存在して `⟦ var p ⟧ γ`{.Agda} が `pr i v`{.Agda} に等しく、`⟦ var p' ⟧ γ`{.Agda} が `pr (sucV i) v`{.Agda} に等しいという命題に等しい。
+<!--/-->
+
+```agda
+shiftPairAt-adequate : ∀ {n} (p' p : Fin n) (γ : Vec V♯ n)
   → (γ ⊨ shiftPairAt p' p)
-  ≡ (∥ Σ[ i ∶ V ℓ ] Σ[ v ∶ V ℓ ]
-       ((⟦ var p ⟧ γ ≡ pr i v) × (⟦ var p' ⟧ γ ≡ pr (sucV i) v)) ∥₁ , squash₁)
+  ≡ (∥ Σ[ i ∶ V♯ ] Σ[ v ∶ V♯ ]
+       ((⟦ var p ⟧ γ ≡ pr i v) × (⟦ var p' ⟧ γ ≡ pr (sucV i) v)) ∥♯ₚ[ ℓ ]
+    , null∥∥♯ _)
 ```
 
 <!--en-->
-The adequacy statement records what satisfaction of such nested quantification actually provides: a merely-exists claim. It says that the set at slot `p` is, merely, the pair of some index and value, and the set at slot `p'` is, merely, the pair of the successor of that index and the same value. The truncation is faithful to the formula: nothing in it singles out a particular decomposition of either entry, and none is needed.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-充分性陈述记录了这种嵌套量化的满足实际提供的东西：一个仅仅存在的断言。它说槽位 `p` 处的集合仅仅是某个索引与值的对，槽位 `p'` 处的集合仅仅是该索引的后继与同一个值的对。截断忠实于公式本身：公式中没有挑出任何一个条目的特定分解，也不需要。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-妥当性の主張は、このような入れ子の量化の充足が実際に何を与えるかを記録する。すなわち「単に存在する」という主張である。スロット `p` の集合はある添字と値の対として単に存在し、スロット `p'` の集合はその添字の後者と同じ値の対として単に存在する、と言う。切り捨ては論理式に忠実である。式のどこにも特定の分解が選ばれておらず、それを選ぶ必要もない。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-shiftPairAt-adequate p' p γ = ⇔toPath fwd bwd
+shiftPairAt-adequate p' p γ = Ω♯⁺≡ fwd bwd
   where
+```
+
+<!--en-->
+We abbreviate the two entries by `P`{.Agda} and `P'`{.Agda}.
+<!--zh-->
+我们用 `P`{.Agda} 与 `P'`{.Agda} 简记这两个条目。
+<!--ja-->
+二つの項目を `P`{.Agda} と `P'`{.Agda} と略記する。
+<!--/-->
+
+```agda
+  P : V♯
   P = ⟦ var p ⟧ γ
+  P' : V♯
   P' = ⟦ var p' ⟧ γ
+```
+
+<!--en-->
+The target of the forward direction is the sheaf existential `Tgt`{.Agda} of the two equations.
+<!--zh-->
+正向的目标是这两个等式的层化存在量化 `Tgt`{.Agda}。
+<!--ja-->
+順方向の目標は、二つの等式の層化存在量化 `Tgt`{.Agda} である。
+<!--/-->
+
+```agda
   Tgt : Type (ℓ-suc ℓ)
+  Tgt = ∥ Σ[ i ∶ V♯ ] Σ[ v ∶ V♯ ] ((P ≡ pr i v) × (P' ≡ pr (sucV i) v)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The forward direction must convert a chain of truncated witnesses into one inhabitant of the truncated target, and it does so by working with all five witnesses at once once they are explicit. The hypotheses available at that point are the three body conjuncts, each asserted in the environment extended by all five bound witnesses, and the conclusion is a single inhabitant of the truncated existence statement.
+Once the five witnesses are unfolded, the three satisfactions must be turned into equations. The function `conclude`{.Agda} receives the witnesses `c`{.Agda}, `i`{.Agda}, `v`{.Agda}, `c'`{.Agda} and `j`{.Agda} of the five quantifiers, and the three satisfactions in the extended environment, one for each conjunct.
 <!--zh-->
-正向要把一串截断的见证转换成截断目标的一个居民，其做法是在五个见证全部显式之后一次性使用它们。此时可用的假设是主体的三个合取支，各自在扩张了全部五个被约束见证的环境中陈述；结论是截断存在陈述的一个居民。
+五个见证展开之后，要把三个满足关系变成等式。函数 `conclude`{.Agda} 接受五个量词的见证 `c`{.Agda}、`i`{.Agda}、`v`{.Agda}、`c'`{.Agda}、`j`{.Agda}，以及扩展环境中的三个满足关系，每个合取项一个。
 <!--ja-->
-順方向は、切り捨てられた証人の連なりを切り捨てられた対象の一つの要素へ変換する。やり方は、五つの証人がすべて明示になった時点でそれらを一度に使うことである。その時点で使える仮定は本体の三つの連言肢であり、いずれも五つの束縛された証人全員で拡張した環境の中で述べられている。結論は、切り捨てられた存在の主張の一つの要素である。
+五つの証人を展開したあと、三つの充足関係を等式に変えなければならない。関数 `conclude`{.Agda} は、五つの量化子の証人 `c`{.Agda}、`i`{.Agda}、`v`{.Agda}、`c'`{.Agda}、`j`{.Agda} と、各連言肢に対応する拡張環境での三つの充足関係を受け取る。
 <!--/-->
 
 ```agda
-  Tgt = ∥ Σ[ i ∶ V ℓ ] Σ[ v ∶ V ℓ ] ((P ≡ pr i v) × (P' ≡ pr (sucV i) v)) ∥₁
-
-  conclude : (c i v c' j : V ℓ)
+  conclude : (c i v c' j : V♯)
     → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ)
-        ⊨ prAt (suc (suc (suc (suc (suc p))))) (suc (suc (suc zero))) (suc (suc zero)) ⟩
+        ⊨ prAt (suc (suc (suc (suc (suc p))))) (suc (suc (suc zero))) (suc (suc zero)) ⟩♯
     → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ)
-```
-
-<!--en-->
-Once the five witnesses are explicit, the truncated target is filled by the index `i`, the value `v`, and two path equations. The three satisfaction hypotheses yield those equations through the adequacy lemmas already proved; transporting along the resulting paths aligns their endpoints with the target. The propositionhood of the outer target matters for the surrounding truncation eliminations, while path transport itself requires no such assumption.
-<!--zh-->
-五个见证都显式之后，以索引 `i`、值 `v` 与两条路径等式即可填入截断目标。三条满足假设经前面证明的充分性引理给出这些等式，再沿所得路径搬运，使端点与目标对齐。外层目标的命题性用于周围的截断消除；路径搬运本身并不要求这一条件。
-<!--ja-->
-五つの証人が明示されれば、添字 `i`、値 `v`、二つのパス等式を切り捨てられた対象へ入れられる。三つの充足仮定は既に証明した妥当性補題を通してそれらの等式を与え、得られたパスに沿う輸送が端点を対象に合わせる。外側の対象が命題であることは周囲の切り捨て消去に必要であるが、パスに沿う輸送そのものにはその仮定は要らない。
-<!--/-->
-
-```agda
-        ⊨ prAt (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero)) ⟩
-    → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ) ⊨ sucAt (suc (suc (suc zero))) zero ⟩
+        ⊨ prAt (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero)) ⟩♯
+    → ⟨ (j ∷ c' ∷ v ∷ i ∷ c ∷ γ) ⊨ sucAt (suc (suc (suc zero))) zero ⟩♯
     → Tgt
+```
+
+<!--en-->
+The result is the pair `i , v`{.Agda} with two equations. The first satisfaction becomes `P ≡ pr i v`{.Agda} by `prAt-adequate`{.Agda}. The second becomes `P' ≡ pr j v`{.Agda} in the same way, and the third becomes `j ≡ sucV i`{.Agda} by `sucAt-adequate`{.Agda}. Congruence of the pair `pr`{.Agda} in the first argument composes the last two into `P' ≡ pr (sucV i) v`{.Agda}.
+<!--zh-->
+结果是 `i , v`{.Agda} 以及两个等式。第一个满足关系由 `prAt-adequate`{.Agda} 变成 `P ≡ pr i v`{.Agda}。第二个同样变成 `P' ≡ pr j v`{.Agda}，第三个由 `sucAt-adequate`{.Agda} 变成 `j ≡ sucV i`{.Agda}。对有序对 `pr`{.Agda} 的第一个参数作同余，就把后两个合成 `P' ≡ pr (sucV i) v`{.Agda}。
+<!--ja-->
+結果は `i , v`{.Agda} と二つの等式である。第一の充足関係は `prAt-adequate`{.Agda} により `P ≡ pr i v`{.Agda} になる。第二も同様に `P' ≡ pr j v`{.Agda} になり、第三は `sucAt-adequate`{.Agda} により `j ≡ sucV i`{.Agda} になる。対 `pr`{.Agda} の第一引数についての合同性が、後の二つを `P' ≡ pr (sucV i) v`{.Agda} にまとめる。
+<!--/-->
+
+```agda
   conclude c i v c' j sat₁ sat₂ sat₃ =
     ∣ i , v
-```
-
-<!--en-->
-The adequacy lemma for the pair reader reinterprets its satisfaction hypothesis at slot `p`: it says precisely that the entry there is the Kuratowski pair of the bound index and the bound value. This turns the first satisfaction proof into the first of the two recorded equations, `P ≡ pr i v`.
-<!--zh-->
-配对读式的充分性引理重新解释槽位 `p` 处的满足假设：它恰断言该处的条目是约束索引与约束值的 Kuratowski 对。这把第一条满足证明转成了所记录的两条等式中的第一条：`P ≡ pr i v`。
-<!--ja-->
-対の読み取りに対する妥当性補題は、スロット `p` での充足仮定を再解釈する。それは、そこにある項目が束縛された添字と束縛された値の Kuratowski 対であることを、ちょうど述べている。これにより最初の充足の証明が、記録された二つの等式のうちの第一、すなわち `P ≡ pr i v` に変わる。
-<!--/-->
-
-```agda
-    , subst ⟨_⟩
+    , subst ⟨_⟩♯
         (prAt-adequate (suc (suc (suc (suc (suc p)))))
           (suc (suc (suc zero))) (suc (suc zero)) (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
         sat₁
-    , (subst ⟨_⟩
-```
-
-<!--en-->
-The second pair reader's hypothesis yields the equation `P' ≡ pr j v`, and the successor reader's hypothesis yields `j ≡ sucV i`. Composing the second into the first and mapping the successor operation over the first component of the pair produces the second recorded equation, `P' ≡ pr (sucV i) v`. Together with the first equation this is exactly the target: the two entries share a value, and the second key is the von Neumann successor of the first.
-<!--zh-->
-第二条配对读式的假设给出等式 `P' ≡ pr j v`，后继读式的假设给出 `j ≡ sucV i`。把第二条复合进第一条，并让后继运算作用于对的第一个分量，便产生所记录的第二条等式：`P' ≡ pr (sucV i) v`。它与第一条等式合起来恰是目标：两个条目共享一个值，且第二个键是第一个键的 von Neumann 后继。
-<!--ja-->
-二つ目の対の読み取りの仮定からは等式 `P' ≡ pr j v` が、後者の読み取りの仮定からは `j ≡ sucV i` が得られる。後者を前者に合成し、対の第一成分に後者の操作を作用させれば、記録された第二の等式 `P' ≡ pr (sucV i) v` が生まれる。これと第一の等式を合わせたものがまさに目標である。二つの項目は値を共有し、第二の鍵は第一の鍵の von Neumann 後者である。
-<!--/-->
-
-```agda
+    , (subst ⟨_⟩♯
         (prAt-adequate (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
           (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
         sat₂
        ∙ cong (λ z → pr z v)
-          (subst ⟨_⟩
-```
-
-<!--en-->
-The assembled index, value and two equations are then truncated into the target. This completes the forward direction of adequacy, which unwraps the five quantifiers one at a time. Each is a truncated existential, so each elimination must land in a proposition; the target is truncated precisely so that this nesting of eliminations is legal.
-<!--zh-->
-拼装好的索引、值与两条等式随后被截断入目标。至此充分性的正向完成，它逐层剥开五个量词。每层都是截断的存在，故每次消除都必须落入命题；目标恰被截断，正是为了使这层消除嵌套合法。
-<!--ja-->
-組み上げられた添字、値、二つの等式は、切り詰められて目標の中へ入る。これで妥当性の順方向が完成する。この方向は五つの量化子を一度に一つずつほどいていく。各量化子は切り詰められた存在なので、各消除は命題へ着地しなければならない。目標が切り詰められているのは、まさにこの消除の入れ子を正当化するためである。
-<!--/-->
-
-```agda
+          (subst ⟨_⟩♯
             (sucAt-adequate (suc (suc (suc zero))) zero (j ∷ c' ∷ v ∷ i ∷ c ∷ γ))
             sat₃))
-    ∣₁
-
-  fwd : ⟨ γ ⊨ shiftPairAt p' p ⟩ → Tgt
-  fwd = rec₁ squash₁ (λ { (c , _ , h₁) → rec₁ squash₁
+    ∣♯
 ```
 
 <!--en-->
-The innermost elimination reaches the three satisfaction proofs, and with them the forward proof is done. Note that the five witnesses never become ordinary data outside the eliminations: each elimination consumes a truncated layer into a proposition, so the witnesses exist only inside that chain.
+The forward direction unfolds the five nested sheaf existentials with `bind♯`{.Agda}, which is available since the target `Tgt`{.Agda} is again a sheaf existential. The innermost step applies `conclude`{.Agda} to the five witnesses and the three conjuncts of the satisfaction.
 <!--zh-->
-最内层的消除到达三条满足证明，正向证明随之完成。注意这五个见证从未成为消除之外的普通数据：每次消除都把一个截断层消耗进一个命题，见证只存在于这条链之内。
+正向用 `bind♯`{.Agda} 展开五重嵌套的层化存在量化，这是可行的，因为目标 `Tgt`{.Agda} 同样是层化存在量化。最内层对五个见证和满足关系的三个合取项应用 `conclude`{.Agda}。
 <!--ja-->
-最も内側の消除が三つの充足の証明に到達し、順方向の証明はこれで完成する。五つの証人が消除の外で通常のデータになることは決してない。各消除は切り詰められた一層を命題の中へ消費するので、証人はその連鎖の中にのみ存在する。
+順方向では、`bind♯`{.Agda} で五重に入れ子になった層化存在量化を展開する。目標 `Tgt`{.Agda} もまた層化存在量化なので、これができる。最も内側の段階で、五つの証人と充足関係の三つの連言肢に `conclude`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-    (λ { (i , _ , h₂) → rec₁ squash₁
-      (λ { (v , _ , h₃) → rec₁ squash₁
-        (λ { (c' , _ , h₄) → rec₁ squash₁
-          (λ { (j , _ , sat₁ , sat₂ , sat₃) → conclude c i v c' j sat₁ sat₂ sat₃ })
-          h₄ })
+  fwd : ⟨ γ ⊨ shiftPairAt p' p ⟩♯ → Tgt
+  fwd h = bind♯ h (λ t₁ →
+    bind♯ (t₁ .snd .snd) (λ t₂ →
+    bind♯ (t₂ .snd .snd) (λ t₃ →
+    bind♯ (t₃ .snd .snd) (λ t₄ →
+    bind♯ (t₄ .snd .snd) (λ t₅ →
+      conclude (t₁ .fst) (t₂ .fst) (t₃ .fst) (t₄ .fst) (t₅ .fst)
+        (t₅ .snd .snd .fst) (t₅ .snd .snd .snd .fst) (t₅ .snd .snd .snd .snd))))))
 ```
 
 <!--en-->
-The backward direction runs on introduction instead of analysis. Given an index, a value, and the two equations identifying the slots with the corresponding pairs, a satisfaction proof must be produced, and everything it needs is ordinary set construction: the entry sets are built with the pairing operation, and their memberships follow from the component introduction rules.
+For the backward direction, let `i`{.Agda} and `v`{.Agda} be given with `P ≡ pr i v`{.Agda} and `P' ≡ pr (sucV i) v`{.Agda}. The witnesses are chosen to match the nesting of the quantifiers.
+
+- `c := ⁅ i , v ⁆`{.Agda} is the second member of `P`{.Agda}, by `∈pair-introR`{.Agda}.
+- `i`{.Agda} and `v`{.Agda} are the two members of `c`{.Agda}, by `∈pair-introL`{.Agda} and `∈pair-introR`{.Agda}.
+- `c' := ⁅ sucV i , v ⁆`{.Agda} is the second member of `P'`{.Agda}, and `sucV i`{.Agda} is its first member.
+
+The three satisfactions are the equations `eP`{.Agda} and `eP'`{.Agda} and the reflexivity of `sucV i`{.Agda}, each moved into the extended environment by the adequacy theorems, read backwards.
 <!--zh-->
-反向依靠引入而非分析。给定一个索引、一个值，以及把两个槽位与相应配对等同的两条等式，需要产出一条满足证明；它所需的每件东西都是普通的集合构造：条目集合用配对运算造出，其成员关系由分量引入规则给出。
+反向时，设 `i`{.Agda} 与 `v`{.Agda} 满足 `P ≡ pr i v`{.Agda} 与 `P' ≡ pr (sucV i) v`{.Agda}。见证按量词的嵌套方式选取。
+
+- `c := ⁅ i , v ⁆`{.Agda} 是 `P`{.Agda} 的第二个成员，由 `∈pair-introR`{.Agda} 得出。
+- `i`{.Agda} 与 `v`{.Agda} 是 `c`{.Agda} 的两个成员，由 `∈pair-introL`{.Agda} 与 `∈pair-introR`{.Agda} 得出。
+- `c' := ⁅ sucV i , v ⁆`{.Agda} 是 `P'`{.Agda} 的第二个成员，`sucV i`{.Agda} 是它的第一个成员。
+
+三个满足关系就是等式 `eP`{.Agda}、`eP'`{.Agda} 以及 `sucV i`{.Agda} 的自反性，每个都由倒着读的充分性定理搬运到扩展环境中。
 <!--ja-->
-逆方向は分析ではなく導入で進む。添字、値、そして二つのスロットを対応する対と同一視する等式が与えられれば、充足の証明を作らねばならない。そこで必要なものはすべて通常の集合の構成である。項目の集合は対の操作で作られ、その所属は成分の導入規則から従う。
+逆方向では、`P ≡ pr i v`{.Agda} と `P' ≡ pr (sucV i) v`{.Agda} を満たす `i`{.Agda} と `v`{.Agda} が与えられたとする。証人は量化子の入れ子に合わせて選ぶ。
+
+- `c := ⁅ i , v ⁆`{.Agda} は `P`{.Agda} の第二の成員であり、`∈pair-introR`{.Agda} による。
+- `i`{.Agda} と `v`{.Agda} は `c`{.Agda} の二つの成員であり、`∈pair-introL`{.Agda} と `∈pair-introR`{.Agda} による。
+- `c' := ⁅ sucV i , v ⁆`{.Agda} は `P'`{.Agda} の第二の成員であり、`sucV i`{.Agda} はその第一の成員である。
+
+三つの充足関係は、等式 `eP`{.Agda}、`eP'`{.Agda} と `sucV i`{.Agda} の反射性であり、それぞれ逆向きに読んだ妥当性定理によって拡張環境に運ばれる。
 <!--/-->
 
 ```agda
-        h₃ })
-      h₂ })
-    h₁ })
-
-  build : (i v : V ℓ) → P ≡ pr i v → P' ≡ pr (sucV i) v → ⟨ γ ⊨ shiftPairAt p' p ⟩
+  build : (i v : V♯) → P ≡ pr i v → P' ≡ pr (sucV i) v → ⟨ γ ⊨ shiftPairAt p' p ⟩♯
   build i v eP eP' =
-```
-
-<!--en-->
-The first witness for the outer existential is the pair `⁅ i , v ⁆` itself. It belongs to the set at slot `p` because the assumed equation identifies that set with `pr i v`, and by the component introduction rule the unordered pair `⁅ i , v ⁆` sits inside its own Kuratowski encoding; transporting along the equation moves the membership to the right side. Opening the pair then needs no work: its index witness is `i` and its value witness is `v`, each supplied by one of the two component rules.
-<!--zh-->
-最外层存在的第一个见证就是对 `⁅ i , v ⁆` 本身。它属于槽位 `p` 处的集合，因为假定的等式把该集合等同于 `pr i v`，而由分量引入规则，无序对 `⁅ i , v ⁆` 就在其自身的 Kuratowski 编码之内；沿等式搬运即把成员关系移到正确的位置。随后打开这个对无需任何工作：索引见证是 `i`，值见证是 `v`，各由一条分量规则给出。
-<!--ja-->
-最外層の存在に対する最初の証人は、対 `⁅ i , v ⁆` そのものである。仮定の等式がスロット `p` の集合を `pr i v` と同一視し、成分の導入規則により非順序対 `⁅ i , v ⁆` はそれ自身の Kuratowski 符号化の内側にあるので、これはその集合に属する。等式に沿って輸送すれば所属が正しい側に移る。次に対を開くのに仕事は要らない。添字の証人は `i`、値の証人は `v` であり、それぞれ一つの成分規則が与える。
-<!--/-->
-
-```agda
     ∣ ⁅ i , v ⁆
-    , subst (λ z → ⟨ ⁅ i , v ⁆ ∈ z ⟩) (sym eP)
+    , subst (⁅ i , v ⁆ ∈ᵗ_) (sym eP)
         (∈pair-introR {u = ⁅ i ⁆s} {v = ⁅ i , v ⁆} {y = ⁅ i , v ⁆} refl)
     , ∣ i , ∈pair-introL {u = i} {v = v} {y = i} refl
       , ∣ v , ∈pair-introR {u = i} {v = v} {y = v} refl
-```
-
-<!--en-->
-The shifted entry is built from `sucV i` and `v` by the same construction, with the shifted index witness being the successor set itself. The remaining clauses are satisfied by the two assumed equations, which the adequacy lemmas read back as satisfaction proofs. Where the forward direction had to analyze a hypothetical witness, the backward direction simply assembles the five witnesses the formula asks for, and the truncated outer layer receives a single explicit one.
-<!--zh-->
-移位条目由 `sucV i` 与 `v` 经同一构造得到，移位索引见证就是后继集合本身。其余子句由两条假定的等式满足，充分性引理会把它们读回满足证明。正向不得不分析一个假想的见证，反向则只是装配公式要求的五个见证，截断的外层由一个显式见证填充。
-<!--ja-->
-ずらされた項目は `sucV i` と `v` から同じ構成で作られ、ずらされた添字の証人は後者の集合そのものである。残りの節は仮定された二つの等式で満たされ、妥当性補題がそれらを充足の証明として読み戻す。順方向が仮想的な証人を分析しなければならなかったのに対し、逆方向は論理式が求める五つの証人を組み立てるだけで、切り詰められた外側の層は一つの明示的な証人で満たされる。
-<!--/-->
-
-```agda
         , ∣ ⁅ sucV i , v ⁆
-          , subst (λ z → ⟨ ⁅ sucV i , v ⁆ ∈ z ⟩) (sym eP')
+          , subst (⁅ sucV i , v ⁆ ∈ᵗ_) (sym eP')
               (∈pair-introR {u = ⁅ sucV i ⁆s} {v = ⁅ sucV i , v ⁆}
                             {y = ⁅ sucV i , v ⁆} refl)
           , ∣ sucV i
-```
-
-<!--en-->
-The innermost witness is the shifted entry `⁅ sucV i , v ⁆`, and its index witness is the successor set `sucV i` itself, introduced by the left-component rule for a Kuratowski pair. The two clauses about the entries remain. The first is filled from the assumed equation `eP : ⟦ var p ⟧ γ ≡ pr i v`. The clause is evaluated in the environment extended five times, holding `sucV i`, the shifted pair, `v`, `i` and the original pair in slots zero through four; the bound variables occupy those slots, so slot `p` still reads `⟦ var p ⟧ γ`, which is exactly the left side of `eP`. The adequacy lemma for the pair reader identifies the clause's satisfaction with that equation, so transporting `eP` along the symmetric adequacy path fills the clause.
-<!--zh-->
-最内层的见证是移位后的条目 `⁅ sucV i , v ⁆`，其索引见证就是后继集合 `sucV i` 本身，由 Kuratowski 对的左分量规则引入。剩下的是关于两个条目的子句。第一条由假定的等式 `eP : ⟦ var p ⟧ γ ≡ pr i v` 填入。该子句在扩张五次的环境中求值，槽位零至四依次放着 `sucV i`、移位后的对、`v`、`i` 与原对；被约束的变元占据这些槽位，故槽位 `p` 在其中读出的仍是 `⟦ var p ⟧ γ`，恰为 `eP` 的左侧。配对读式的充分性引理把该子句的满足等同于这条等式，因此沿对称的充分性路径搬运 `eP` 即填入第一条子句。
-<!--ja-->
-最も内側の証人はずらされた項目 `⁅ sucV i , v ⁆` であり、その添字の証人は後者の集合 `sucV i` そのものである。これは Kuratowski 対の左成分規則で導入される。残るのは二つの項目に関する節である。第一の節は仮定された等式 `eP : ⟦ var p ⟧ γ ≡ pr i v` から埋められる。この節は五回拡張された環境で評価される。スロット 0 から 4 に `sucV i`、ずらされた対、`v`、`i`、元の対が並び、束縛された変数がこれらのスロットを占めるため、スロット `p` が読む値はそこでも `⟦ var p ⟧ γ` であり、これは `eP` の左辺そのものである。対の読み取りの妥当性補題はこの節の充足をその等式と同一視するので、対称な妥当性のパスに沿って `eP` を輸送すれば第一の節が満たされる。
-<!--/-->
-
-```agda
             , ∈pair-introL {u = sucV i} {v = v} {y = sucV i} refl
-            , subst ⟨_⟩
+            , subst ⟨_⟩♯
                 (sym (prAt-adequate (suc (suc (suc (suc (suc p)))))
                   (suc (suc (suc zero))) (suc (suc zero))
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
-```
-
-<!--en-->
-The second clause about the entries is filled the same way from `eP'`. The pair reader at slot `p'` reads its index from slot zero, which now holds `sucV i`, and its value from slot two, which holds `v`; so the equation the adequacy lemma expects is precisely `⟦ var p' ⟧ γ ≡ pr (sucV i) v`, the second assumption. Note that the shifted entry itself never needs to be taken apart here: the pair readers supply the two decompositions, and the successor reader, filled by `refl` since slot zero holds the successor of slot three, records that the new key is the successor of the old one with the value preserved.
-<!--zh-->
-关于条目的第二条子句同样由 `eP'` 填入。槽位 `p'` 处的配对读式从槽位零取索引，而槽位零现在放着 `sucV i`；从槽位二取值，槽位二放着 `v`。于是充分性引理所期待的等式恰为 `⟦ var p' ⟧ γ ≡ pr (sucV i) v`，即第二条假定。注意此处无需拆开移位后的条目本身：两条配对读式给出两个分解，而后继读式由于槽位零放着槽位三的后继而由 `refl` 填入，它记录了新键是旧键的后继且值保持不变。
-<!--ja-->
-項目に関する第二の節も同じやり方で `eP'` から埋められる。スロット `p'` の対の読み取りは添字をスロット 0 から読むが、そこには今 `sucV i` が入っており、値は `v` の入るスロット 2 から読む。したがって妥当性補題が期待する等式はちょうど `⟦ var p' ⟧ γ ≡ pr (sucV i) v`、すなわち第二の仮定である。ここでずらされた項目そのものを分解する必要はない点に注意してほしい。二つの対の読み取りが二つの分解を与え、後者の読み取りはスロット 0 にスロット 3 の後者が入っているため `refl` で満たされ、新しい鍵が古い鍵の後者であり値が保たれていることを記録する。
-<!--/-->
-
-```agda
                 eP
-            , subst ⟨_⟩
+            , subst ⟨_⟩♯
                 (sym (prAt-adequate (suc (suc (suc (suc (suc p'))))) zero (suc (suc zero))
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
                 eP'
-```
-
-<!--en-->
-The last conjunct of the body is the successor reader of the previous section, applied to the two index witnesses. In the assembled environment the value at slot three is the index `i` and the value at slot zero is its von Neumann successor `sucV i`, so the characterization of that reader is witnessed by the reflexive path `sucV i ≡ sucV i`, transported through its adequacy lemma into the satisfaction clause. With this, all three assertions of the body hold: the two entries are genuine pairs sharing a value, and the second key is the successor of the first. This is exactly the mathematical content of one renumbered entry.
-<!--zh-->
-主体的最后一个合取支是上一节的后继读式，作用于两个索引见证。在拼装好的环境中，槽位三处的值是索引 `i`，槽位零处的值是它的 von Neumann 后继 `sucV i`，故该读式的刻画由自反路径 `sucV i ≡ sucV i` 见证，再经其充分性引理搬运为满足子句。至此主体的三条断言全部成立：两个条目都是真正的对且共享一个值，第二个键是第一个键的后继。这正是一条重编号条目的数学内容。
-<!--ja-->
-本体の最後の連言肢は、前節の後者の読み取りを二つの添字の証人に適用したものである。組み上げた環境では、スロット 3 の値が添字 `i` であり、スロット 0 の値がその von Neumann 後者 `sucV i` である。したがってこの読み取りの特徴づけは自反パス `sucV i ≡ sucV i` によって与えられ、その妥当性補題を通して充足の節へと輸送される。これで本体の三つの主張がすべて成立する。二つの項目が値を共有する本物の対であり、第二の鍵が第一の鍵の後者である、ということが。これこそ一項目分の番号付け替えの数学的内容である。
-<!--/-->
-
-```agda
-            , subst ⟨_⟩
+            , subst ⟨_⟩♯
                 (sym (sucAt-adequate (suc (suc (suc zero))) zero
                   (sucV i ∷ ⁅ sucV i , v ⁆ ∷ v ∷ i ∷ ⁅ i , v ⁆ ∷ γ)))
                 refl
-            ∣₁
+            ∣♯
+          ∣♯
+        ∣♯
+      ∣♯
+    ∣♯
 ```
 
 <!--en-->
-What remains is bookkeeping across the five nested bounded existentials. Each layer is a proposition, so supplying one witness at a time and sealing it as merely present is legitimate: no choice among candidates is being made, because no candidate was competing. Once each existential has its witness, the satisfaction proof of the whole formula stands assembled.
+The backward implication applies `build`{.Agda} after eliminating the sheaf existential of the target by `recΩ`{.Agda}, which is possible since the goal, satisfaction, is a null proposition.
 <!--zh-->
-剩下的只是跨越五层嵌套有界存在量词的整理。每一层都是命题，因此逐层给出一个见证、并把它封为「仅仅在场」是合法的：并未在候选之间作选择，因为本无候选在竞争。每层存在量词各有见证之后，整条公式的满足证明便拼装完成。
+反向的蕴含先用 `recΩ`{.Agda} 消去目标中的层化存在量化，再应用 `build`{.Agda}；这是可行的，因为目标，即满足关系，是零化命题。
 <!--ja-->
-残るのは、五重に入れ子になった有界存在量化子をまたぐ整理である。各層は命題なので、一つずつ証人を示し、それを「単に存在する」として封入することは正当である。候補が競合していたわけではないので、候補の中から選択が行われることもない。各存在量化子に証人が揃えば、論理式全体の充足の証明が組み上がる。
+逆方向の含意は、目標の層化存在量化を `recΩ`{.Agda} で消去してから `build`{.Agda} を適用する。目標である充足関係は零化命題なので、これができる。
 <!--/-->
 
 ```agda
-          ∣₁
-        ∣₁
-      ∣₁
-    ∣₁
+  bwd : Tgt → ⟨ γ ⊨ shiftPairAt p' p ⟩♯
+  bwd = recΩ (γ ⊨ shiftPairAt p' p)
+    (λ t → build (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd))
 ```
 
 <!--en-->
-The backward direction closes the adequacy theorem. Its input is the truncated existence of an index and value with the two equations, and its output is a satisfaction proof, itself a proposition. Elimination of a truncation into a proposition-valued target is exactly what the rules allow, so the assumed pair decomposition may be used inside the elimination even though it is not recovered as ordinary data outside. The constructed witness then matches the formula clause by clause, completing the identification: satisfaction of the shift formula is, as a truth value, the truncated statement that the two entries are pairs sharing a value with successor-related keys.
+## The entry at index zero
+
+The first entry of `env (cons m g)`{.Agda} is the pair `pr ∅ m`{.Agda}, whose index is the empty set. The formulas of this chapter use variables only, so there is no variable at hand that denotes `∅`{.Agda}. The empty set is expressed by its defining property instead: a set `z`{.Agda} is empty when every `y`{.Agda} in `z`{.Agda} yields a contradiction. This is the bounded formula `∀̇∈ (var zero) ⊥̇`{.Agda} for the innermost variable. Three readers parallel `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, with the empty set in the place of the element `u`{.Agda}.
+
+**Construction** (`sgl0At`{.Agda}) The formula `sgl0At k`{.Agda} says that the set at `k`{.Agda} has an empty member and that all of its members are empty. This is the singleton of the empty set.
 <!--zh-->
-反向方向完成充分性定理。其输入是「存在索引与值以及两条等式」的截断存在，其输出是满足证明，而满足证明本身是命题。把截断消除到取值为命题的目标正是规则所允许的，因此假定的一对分解可在消除内部使用，尽管它不会在消除之外作为普通数据被取回。构造出的见证随后逐子句匹配公式，完成了这层等同：移位公式的满足作为真值，恰是「两个条目是以对的形式共享一个值且键相差一个后继」这一截断陈述。
+## 下标零处的条目
+
+`env (cons m g)`{.Agda} 的第一个条目是有序对 `pr ∅ m`{.Agda}，其下标是空集。本章的公式只使用变元，所以手头没有指称 `∅`{.Agda} 的变元。空集改由其定义性质来表达：集合 `z`{.Agda} 是空集，当且仅当 `z`{.Agda} 中的任何 `y`{.Agda} 都导出矛盾。对最内层的变元，这就是有界公式 `∀̇∈ (var zero) ⊥̇`{.Agda}。三个读取公式分别对应 `sglAt`{.Agda}、`pairAt`{.Agda} 与 `prAt`{.Agda}，只是以空集代替元素 `u`{.Agda}。
+
+**构造** (`sgl0At`{.Agda}) 公式 `sgl0At k`{.Agda} 说：位置 `k`{.Agda} 处的集合有一个空成员，并且它的所有成员都是空集。这就是空集的单元素集。
 <!--ja-->
-逆方向で妥当性定理が閉じる。入力は「添字と値、そして二つの等式が存在する」という切り詰められた主張であり、出力は充足の証明、それ自体命題である。切り詰めを命題値の対象へ消除することはまさに規則が許すところなので、仮定された対の分解は消除の内部で使える。ただし、消除の外では通常のデータとして取り出されることはない。構成された証人は論理式の各節と一致し、次の同一視が完成する。ずらしの論理式の充足とは、真理値として、二つの項目が対として値を共有し鍵が後者関係にあるという切り詰められた主張なのである。
+## 添字零の項目
+
+`env (cons m g)`{.Agda} の最初の項目は対 `pr ∅ m`{.Agda} であり、その添字は空集合である。本章の論理式は変数だけを使うので、`∅`{.Agda} を指す変数は手元にない。そこで空集合をその定義的な性質で表す。集合 `z`{.Agda} が空であるとは、`z`{.Agda} のどの `y`{.Agda} からも矛盾が導かれることである。最も内側の変数についてこれは有界論理式 `∀̇∈ (var zero) ⊥̇`{.Agda} である。三つの読解式は `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} に並行し、要素 `u`{.Agda} の代わりに空集合を使う。
+
+**構成** (`sgl0At`{.Agda}) 論理式 `sgl0At k`{.Agda} は、位置 `k`{.Agda} の集合が空の成員をもち、そのすべての成員が空であることを述べる。これは空集合の一元集合である。
 <!--/-->
 
 ```agda
-  bwd : Tgt → ⟨ γ ⊨ shiftPairAt p' p ⟩
-  bwd = rec₁ (⟨ γ ⊨ shiftPairAt p' p ⟩isProp)
-    (λ { (i , v , eP , eP') → build i v eP eP' })
-```
-
-<!--en-->
-## Coding the empty entry
-
-The new zeroth entry of an extended environment is a Kuratowski pair tagged with `# 0`, and `# 0` is the empty set by definition. This section builds readers that recognize such a pair while mentioning the tag only through its mathematical property: a member is empty, expressible by bounded quantification into the falsity formula, with no constant needed. The three formulas `sgl0At`, `pair0At` and `tag0At` say, respectively, that a set is the singleton of the empty set, the unordered pair of the empty set with a given set, and the tagged pair assembled from these.
-
-The metalevel work converts the satisfaction reading of these formulas, phrased with the predicate `Empty'` saying that a set has no members, into the shapes that the pair characterization `prChar-fwd` and `prChar-bwd` of the pair-reader chapter already accept, where the empty set appears by name. Since a set with no members is equal to `∅` by extensionality, the two phrasings describe the same mathematics, and the adequacy lemma `tag0At-adequate` identifies satisfaction of the tag reader with the equation that the tagged set is `pr ∅` applied to the value at the second slot.
-<!--zh-->
-## 编码空条目
-
-扩张后的环境的第零个新条目是带标签 `# 0` 的 Kuratowski 对，而 `# 0` 按定义就是空集。本节构造的读式识别这样的对，但只通过标签的数学性质提到它：一个元素是空的，这可用进入否定式公式的有界量化表达，无需任何常元。三条公式 `sgl0At`、`pair0At` 与 `tag0At` 分别说：一个集合是空集的单点集，是空集与给定集合的无序对，以及是由前两者装配的带标签对。
-
-元层工作把这些公式的满足读式，即以谓词 `Empty'` (说一个集合没有元素) 表述的版本，转换为配对读式一章中 `prChar-fwd` 与 `prChar-bwd` 已接受的形状，在那里空集是直接点名的。由于没有元素的集合按外延性等于 `∅`，两种表述描述的是同一数学内容；充分性引理 `tag0At-adequate` 把标签读式的满足等同于「带标签的集合等于 `pr ∅` 作用于第二槽位之值」这条等式。
-<!--ja-->
-## 空の項目を符号化する
-
-拡張された環境の新しい第 0 項目は、タグ `# 0` を付された Kuratowski 対であり、`# 0` は定義により空集合である。本節で構成する読み取りは、このような対を、タグをその数学的性質を通してのみ言及することで認識する。すなわち、ある要素が空であるということを、偽の論理式への有界量化で表し、定数を一切必要としない。三つの論理式 `sgl0At`、`pair0At`、`tag0At` はそれぞれ、ある集合が空集合の一元集合であること、空集合と与えられた集合の非順序対であること、そして両者から組み立てられるタグ付きの対であることを述べる。
-
-メタレベルの仕事は、これらの論理式の充足の読み、すなわち集合が要素を持たないことを述べる述語 `Empty'` による表現を、対読み取りの章の `prChar-fwd` と `prChar-bwd` がすでに受け入れる形、つまり空集合が名指しで現れる形へ変換することである。要素を持たない集合は外延性により `∅` と等しいので、二つの表現は同じ数学を述べている。そして妥当性補題 `tag0At-adequate` は、タグの読み取りの充足を、「タグ付きの集合が `pr ∅` を第二のスロットの値に作用したものと等しい」という等式と同一視する。
-<!--/-->
-
-<!--en-->
-The first reader describes the singleton `{∅}` without naming the empty set. `sgl0At k` conjoins two bounded clauses about the value at `k`: merely some member satisfies the body `∀̇∈ (var zero) ⊥̇`, and every member does. Under the bounded quantifier, the body `⊥̇` holds exactly when the bound member has no members of its own, so each clause says its subject is empty. The existential clause is what allows the value to be inhabited at all; without it, the condition would also be satisfied by the empty set itself. Together the two clauses say that the value at `k` has a member and all its members are empty, which pins it down extensionally as `{∅}`.
-<!--zh-->
-第一条读式在不点名空集的情况下描述单点集 `{∅}`。`sgl0At k` 对 `k` 处的值合取两条有界子句：仅仅有一个元素满足主体 `∀̇∈ (var zero) ⊥̇`，且每个元素都满足。在有界量词之下，主体 `⊥̇` 恰在被量化的元素自身没有元素时成立，故每条子句都说其主语是空的。存在子句保证该值确实非空；没有它，空集自身也会满足该条件。两条子句合起来说：`k` 处的值有元素，且其元素全为空集，这在外延上把它确定为 `{∅}`。
-<!--ja-->
-最初の読み取りは、空集合を名指しすることなく一元集合 `{∅}` を記述する。`sgl0At k` は `k` の値について二つの有界な節を連言する。すなわち、本体 `∀̇∈ (var zero) ⊥̇` を満たす要素が命題的に一つあることと、すべての要素がそれを満たすことである。有界な量化子の下では、本体 `⊥̇` は量化された要素が自身の要素を持たないとき、そのときに限って成り立つので、各節はその主語が空であると言っている。存在の節があるおかげで値が非空であることが保証される。これがなければ、空集合自身も条件を満たしてしまう。二つの節を合わせると、`k` の値は要素を持ち、その要素がすべて空集合であり、これは外延的にちょうど `{∅}` である。
-<!--/-->
-
-```agda
-sgl0At : ∀ {n} → Fin n → Formula (V ℓ) n
+sgl0At : ∀ {n} → Fin n → Formula V♯ n
 sgl0At k = (∃̇∈ (var k) (∀̇∈ (var zero) ⊥̇))
         ∧̇ (∀̇∈ (var k) (∀̇∈ (var zero) ⊥̇))
-
-pair0At : ∀ {n} → Fin n → Fin n → Formula (V ℓ) n
-pair0At k j = (∃̇∈ (var k) (∀̇∈ (var zero) ⊥̇))
 ```
 
 <!--en-->
-The second reader `pair0At k j` describes the unordered pair `{∅, W}`, where `W` is the value at slot `j` of the original assignment; under the new binder it is addressed by `suc j`. Its three clauses are: the value at `k` merely has an empty member; the value at `j` belongs to it; and every member of it merely is empty or equals `W`. The first clause is the same empty-member existence the singleton reader used, and the third is the pair classification with the first component fixed at `∅`. The third formula `tag0At s x` combines the two readers: the value at `s` merely has a member satisfying the empty singleton clause, merely has one satisfying the empty pair clause, and every member merely satisfies one or the other.
+**Construction** (`pair0At`{.Agda}) The formula `pair0At k j`{.Agda} says that the set at `k`{.Agda} has an empty member, that the set at `j`{.Agda} belongs to it, and that every member is empty or equals the set at `j`{.Agda}. This is the pair of the empty set and the set at `j`{.Agda}.
 <!--zh-->
-第二条读式 `pair0At k j` 描述无序对 `{∅, W}`，其中 `W` 是原赋值槽位 `j` 处的值；进入新绑定后由 `suc j` 指向同一取值。它的三条子句是：`k` 处的值仅仅有一个空元素；`j` 处的值属于它；它的每个元素仅仅是空的或等于 `W`。第一子句正是单点集读式用过的那个空元素存在，第三子句是把第一分量固定为 `∅` 的配对分类。第三条公式 `tag0At s x` 把两条读式合并：`s` 处的值仅仅有一个元素满足空单点集子句，仅仅有一个元素满足空对子句，且每个元素仅仅满足其一。
+**构造** (`pair0At`{.Agda}) 公式 `pair0At k j`{.Agda} 说：位置 `k`{.Agda} 处的集合有一个空成员，位置 `j`{.Agda} 处的集合属于它，并且它的每个成员是空集或等于位置 `j`{.Agda} 处的集合。这就是空集与位置 `j`{.Agda} 处集合的无序对。
 <!--ja-->
-第二の読み取り `pair0At k j` は非順序対 `{∅, W}` を記述する。ここで `W` は元の割り当てのスロット `j` の値であり、新しい束縛子の内側では `suc j` が同じ値を指す。三つの節は、`k` の値に空な要素が命題的に存在すること、`j` の値がそれに属すること、そしてそのすべての要素が命題的に空であるか `W` と等しいか、である。第一の節は単集合の読み取りが使ったのと同じ空要素の存在であり、第三の節は第一成分を `∅` に固定した対の分類である。第三の論理式 `tag0At s x` はこの二つの読み取りを組み合わせる。`s` の値は空単集合の節を満たす要素を命題的に持ち、空対の節を満たす要素を命題的に持ち、そのすべての要素は命題的にいずれかを満たす。
+**構成** (`pair0At`{.Agda}) 論理式 `pair0At k j`{.Agda} は、位置 `k`{.Agda} の集合が空の成員をもち、位置 `j`{.Agda} の集合がそれに属し、すべての成員が空であるか位置 `j`{.Agda} の集合に等しいことを述べる。これは空集合と位置 `j`{.Agda} の集合の非順序対である。
 <!--/-->
 
 ```agda
+pair0At : ∀ {n} → Fin n → Fin n → Formula V♯ n
+pair0At k j = (∃̇∈ (var k) (∀̇∈ (var zero) ⊥̇))
            ∧̇ ((var j ∈̇ var k)
            ∧̇ (∀̇∈ (var k) ((∀̇∈ (var zero) ⊥̇) ∨̇ (var zero ≐ var (suc j)))))
+```
 
-tag0At : ∀ {n} → Fin n → Fin n → Formula (V ℓ) n
+<!--en-->
+**Construction** (`tag0At`{.Agda}) The formula `tag0At s x`{.Agda} says that the set at `s`{.Agda} is the Kuratowski pair of the empty set with the set at `x`{.Agda}. It has the shape of `prAt`{.Agda}: a member satisfying `sgl0At`{.Agda}, a member satisfying `pair0At`{.Agda}, and no other member.
+<!--zh-->
+**构造** (`tag0At`{.Agda}) 公式 `tag0At s x`{.Agda} 说：位置 `s`{.Agda} 处的集合是空集与位置 `x`{.Agda} 处集合的 Kuratowski 有序对。它与 `prAt`{.Agda} 形状相同：一个满足 `sgl0At`{.Agda} 的成员，一个满足 `pair0At`{.Agda} 的成员，并且没有别的成员。
+<!--ja-->
+**構成** (`tag0At`{.Agda}) 論理式 `tag0At s x`{.Agda} は、位置 `s`{.Agda} の集合が空集合と位置 `x`{.Agda} の集合の Kuratowski 順序対であることを述べる。形は `prAt`{.Agda} と同じで、`sgl0At`{.Agda} を満たす成員、`pair0At`{.Agda} を満たす成員、ほかに成員がないことからなる。
+<!--/-->
+
+```agda
+tag0At : ∀ {n} → Fin n → Fin n → Formula V♯ n
 tag0At s x = (∃̇∈ (var s) (sgl0At zero))
           ∧̇ ((∃̇∈ (var s) (pair0At zero (suc x)))
-```
-
-<!--en-->
-On the metalevel side, emptiness is expressed by the private predicate `Empty' z`, a function that takes any member `y` of `z` and returns an inhabitant of the empty type `⊥*`. This function expresses that `z` has no members: any alleged membership produces a term of `⊥*`, and `⊥*` is the empty type. It is distinct from the object-language falsity formula `⊥̇`, which is syntax. The first lemma, `empty'→∅`, is the bridge to the named empty set: any set of which `Empty'` holds equals `∅`.
-<!--zh-->
-在元层一侧，空性由私有谓词 `Empty' z` 表达：它是一个函数，取 `z` 的任意元素 `y`，返回空类型 `⊥*` 的一个元素。这个函数表达 `z` 没有元素：任何声称的成员关系都会产生空类型 `⊥*` 的元素。它不同于对象语言中的否定式公式 `⊥̇`，后者是语法。第一条引理 `empty'→∅` 是通向被点名的空集的桥梁：凡使 `Empty'` 成立的集合都等于 `∅`。
-<!--ja-->
-メタレベルでは、空性は private な述語 `Empty' z` で表される。これは `z` への任意の所属から空の型 `⊥*` の要素を導く関数であり、`z` が要素を持たないことを表す。空の型なのは `⊥*` であり、`Empty' z` はその型へ至る関数型である。対象言語の偽の論理式 `⊥̇` は構文なので、これとは区別される。最初の補題 `empty'→∅` が、名指しされた空集合への橋となる。`Empty'` が成り立つ集合はすべて `∅` と等しい、というものである。
-<!--/-->
-
-```agda
           ∧̇ (∀̇∈ (var s) (sgl0At zero ∨̇ pair0At zero (suc x))))
+```
 
+<!--en-->
+The adequacy theorem for `tag0At`{.Agda} should follow from `prChar-fwd`{.Agda} and `prChar-bwd`{.Agda}. Those lemmas, however, speak of the condition `SglOf ∅`{.Agda}, with `∅`{.Agda} as an element, whereas the semantics of `sgl0At`{.Agda} speaks of emptiness. We therefore name the semantic side and compare. A set is empty when it has no member, in the universe level of the semantics.
+
+**Definition** (`Empty'`{.Agda}) The type `Empty' z`{.Agda} says that every `y`{.Agda} in `z`{.Agda} yields the empty type.
+<!--zh-->
+`tag0At`{.Agda} 的充分性定理应当由 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 推出。但这两条引理谈论的是以 `∅`{.Agda} 为元素的条件 `SglOf ∅`{.Agda}，而 `sgl0At`{.Agda} 的语义谈论的是空性。所以我们给语义一侧命名，再作比较。集合是空的，当且仅当它没有成员，这里取语义所在的宇宙等级。
+
+**定义** (`Empty'`{.Agda}) 类型 `Empty' z`{.Agda} 说：`z`{.Agda} 中的每个 `y`{.Agda} 都导出空类型。
+<!--ja-->
+`tag0At`{.Agda} の妥当性定理は `prChar-fwd`{.Agda} と `prChar-bwd`{.Agda} から従うはずである。しかしこれらの補題が語るのは `∅`{.Agda} を要素とする条件 `SglOf ∅`{.Agda} であり、`sgl0At`{.Agda} の意味論が語るのは空であることである。そこで意味論の側に名前を付けて比較する。集合が空であるとは成員をもたないことであり、ここでは意味論の宇宙レベルで考える。
+
+**定義** (`Empty'`{.Agda}) 型 `Empty' z`{.Agda} は、`z`{.Agda} のどの `y`{.Agda} からも空型が導かれることを述べる。
+<!--/-->
+
+```agda
 private
-  Empty' : V ℓ → Type (ℓ-suc ℓ)
-  Empty' z = (y : V ℓ) → ⟨ y ∈ z ⟩ → ⊥* {ℓ-suc ℓ}
-
-  empty'→∅ : (z : V ℓ) → Empty' z → z ≡ ∅
+  Empty' : V♯ → Type (ℓ-suc ℓ)
+  Empty' z = (y : V♯) → y ∈ᵗ z → ⊥* {ℓ-suc ℓ}
 ```
 
 <!--en-->
-The proof of the bridge is extensionality with both directions vacuous. To show each `y` belongs to `z` exactly when it belongs to `∅`, suppose `y` belonged to `z`: applying `Empty' z` to that membership yields an inhabitant of the empty type, from which anything follows, in particular membership in `∅`. In the other direction, `∅-empty` refutes any membership in `∅`, and from that refutation membership in `z` follows as well. The converse bridge `∅→empty'` needs only the defining path: a membership of `z` transported along `e : z ≡ ∅` lands in `∅`, where `∅-empty` again contradicts it. Thus `Empty' z` and `z ≡ ∅` are interchangeable.
+**Lemma** (`empty'→∅`{.Agda}) A set with no member equals `∅`{.Agda}. By extensionality, a member of `z`{.Agda} is refuted by the hypothesis, and a member of `∅`{.Agda} is refuted by `∅-empty`{.Agda}.
 <!--zh-->
-这座桥的证明是外延性，且两个方向都是空洞的。为证每个 `y` 属于 `z` 恰当其属于 `∅`：设 `y` 属于 `z`，把 `Empty' z` 施于该成员关系便得空类型的一个元素，由此可得任何结论，特别是属于 `∅`。另一方向上，`∅-empty` 反驳任何属于 `∅` 的成员关系，而由这个反驳同样可得属于 `z`。反向的桥 `∅→empty'` 只需定义性路径：把 `z` 的一个成员关系沿 `e : z ≡ ∅` 搬运落入 `∅`，在那里 `∅-empty` 再次给出矛盾。于是 `Empty' z` 与 `z ≡ ∅` 可以互换。
+**引理** (`empty'→∅`{.Agda}) 没有成员的集合等于 `∅`{.Agda}。由外延性，`z`{.Agda} 的成员被假设反驳，`∅`{.Agda} 的成员被 `∅-empty`{.Agda} 反驳。
 <!--ja-->
-この橋の証明は外延性であり、どちらの向きも空虚に成り立つ。各 `y` が `z` に属することと `∅` に属することがちょうど一致することを示すには、`y` が `z` に属すると仮定する。その所属に `Empty' z` を適用すれば空の型の住人が得られ、そこから何でも、特に `∅` への所属が従う。逆の向きでは、`∅-empty` が `∅` へのあらゆる所属を反駁し、その反駁から同じく `z` への所属が従う。逆向きの橋 `∅→empty'` は定義的なパスだけで足りる。`z` への所属を `e : z ≡ ∅` に沿って輸送すれば `∅` の中に落ち、そこで再び `∅-empty` が矛盾を与える。こうして `Empty' z` と `z ≡ ∅` は取り替え可能である。
+**補題** (`empty'→∅`{.Agda}) 成員をもたない集合は `∅`{.Agda} に等しい。外延性により、`z`{.Agda} の成員は仮定によって、`∅`{.Agda} の成員は `∅-empty`{.Agda} によって反駁される。
 <!--/-->
 
 ```agda
-  empty'→∅ z hz = extensionalV (λ y → ⇔toPath
-    (λ h → ⊥*-rec (hz y h))
-    (λ h → ⊥*-rec (lift {j = ℓ} (∅-empty y (∈∈ₛ {a = y} {b = ∅} .fst h)))))
-
-  ∅→empty' : (z : V ℓ) → z ≡ ∅ → Empty' z
-  ∅→empty' z e y y∈z = lift (∅-empty y (∈∈ₛ {a = y} {b = ∅} .fst (subst (λ w → ⟨ y ∈ w ⟩) e y∈z)))
+  empty'→∅ : (z : V♯) → Empty' z → z ≡ ∅
+  empty'→∅ z hz = extensionality z ∅
+    (λ y h → ⊥*-rec (hz y h))
+    (λ y h → ⊥₀-rec (∅-empty y h))
 ```
 
 <!--en-->
-The satisfaction of the two readers, once unfolded, takes the shape of two metalevel packages. `EmptySgl w` consists of a truncated existence of a member of `w` that is empty, and an untruncated universal clause demanding that every member is empty. `EmptyPair W w` keeps the truncated empty-member existence and replaces the rest by a membership of `W` in `w` together with a truncated classification: every member is merely empty or equals `W`. The truncations sit exactly where the bounded existentials and the truncated disjunction of the formulas put them; in particular no chosen pair decomposition is ever extracted.
+**Lemma** (`∅→empty'`{.Agda}) A set equal to `∅`{.Agda} has no member, by rewriting along the equation and applying `∅-empty`{.Agda}.
 <!--zh-->
-两条读式的满足展开后，呈两个元层包裹的形状。`EmptySgl w` 由「`w` 有一个空元素」的截断存在，加上非截断的全称子句「每个元素都是空的」组成。`EmptyPair W w` 保留截断的空元素存在，把其余换成 `W` 属于 `w`，加上截断的分类：每个元素仅仅是空的或等于 `W`。截断的位置恰是公式的有界存在量词与截断析取所放置之处；特别地，任何时候都不会取出一个被选定的对分解。
+**引理** (`∅→empty'`{.Agda}) 等于 `∅`{.Agda} 的集合没有成员，沿等式改写后应用 `∅-empty`{.Agda} 即可。
 <!--ja-->
-二つの読み取りの充足を展開すると、二つのメタレベルの包みの形になる。`EmptySgl w` は、「`w` の空な要素が存在する」という切り詰められた存在と、「すべての要素が空である」という切り詰められていない全称の節からなる。`EmptyPair W w` は切り詰められた空要素の存在を保ち、残りを `W` の `w` への所属と、切り詰められた分類、すなわちすべての要素が命題的に空であるか `W` と等しいか、に置き換える。切り詰めの位置は、論理式の有界存在量化子と切り詰められた選言が置いた場所とまさに一致する。特に、選ばれた対の分解が取り出されることは決してない。
+**補題** (`∅→empty'`{.Agda}) `∅`{.Agda} に等しい集合は成員をもたない。等式に沿って書き換えて `∅-empty`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
-  EmptySgl : V ℓ → Type (ℓ-suc ℓ)
-  EmptySgl w = ∥ Σ[ z ∶ V ℓ ] (⟨ z ∈ w ⟩ × Empty' z) ∥₁
-            × ((z : V ℓ) → ⟨ z ∈ w ⟩ → Empty' z)
-
-  EmptyPair : V ℓ → V ℓ → Type (ℓ-suc ℓ)
-  EmptyPair W w = ∥ Σ[ z ∶ V ℓ ] (⟨ z ∈ w ⟩ × Empty' z) ∥₁
+  ∅→empty' : (z : V♯) → z ≡ ∅ → Empty' z
+  ∅→empty' z e y y∈z = lift (∅-empty y (subst (y ∈ᵗ_) e y∈z))
 ```
 
 <!--en-->
-The counterpart packages name the empty set outright. `SglOf∅ w` states that `∅` belongs to `w` and every member of `w` equals `∅`, with no truncation since the witness is given. `PairOf∅ W w` states that `∅` and `W` belong to `w` and every member is merely `∅` or `W`; the classification stays truncated, matching the unordered-pair membership of the hierarchy, from which one does not get to choose a side. These are exactly the shapes the pair characterization of the pair-reader chapter consumes, with its first component instantiated at `∅`, so the whole remaining task is to pass between the two phrasings of the same membership facts.
+The semantics of `sgl0At`{.Agda} and `pair0At`{.Agda} is described by two types.
+
+**Definition** (`EmptySgl`{.Agda}) The type `EmptySgl w`{.Agda} says that some member of `w`{.Agda} is empty, in the sense of the sheaf existential, and that every member of `w`{.Agda} is empty.
 <!--zh-->
-对应的包裹直接点名空集。`SglOf∅ w` 断言 `∅` 属于 `w` 且 `w` 的每个元素都等于 `∅`，因见证已给出而无需截断。`PairOf∅ W w` 断言 `∅` 与 `W` 属于 `w` 且每个元素仅仅是 `∅` 或 `W`；分类保持截断，与层级的无序对成员关系一致，从那里并不能选出在哪一侧。这些恰是配对读式一章的配对刻画所消耗的形状，只是第一分量取在 `∅`，于是剩下的全部任务就是在同一成员关系事实的两种表述之间往返。
+`sgl0At`{.Agda} 与 `pair0At`{.Agda} 的语义由两个类型描述。
+
+**定义** (`EmptySgl`{.Agda}) 类型 `EmptySgl w`{.Agda} 说：`w`{.Agda} 有一个空成员，这在层化存在量化的意义下成立，并且 `w`{.Agda} 的每个成员都是空集。
 <!--ja-->
-対応する包みは空集合を直接名指しする。`SglOf∅ w` は、`∅` が `w` に属し `w` のすべての要素が `∅` と等しいと主張する。証人が与えられているため、切り詰めは不要である。`PairOf∅ W w` は、`∅` と `W` が `w` に属し、すべての要素が命題的に `∅` か `W` であると主張する。分類は切り詰められたままであり、階層の非順序対の所属と一致する。そこからどちらの側かを選び取ることはできない。これらはまさに、対読み取りの章の対の特徴づけが受け取る形であり、第一成分を `∅` に具体化したものである。したがって残る仕事のすべては、同じ所属の事実の二つの表現の間を行き来することである。
+`sgl0At`{.Agda} と `pair0At`{.Agda} の意味論は二つの型で記述される。
+
+**定義** (`EmptySgl`{.Agda}) 型 `EmptySgl w`{.Agda} は、`w`{.Agda} のある成員が層化存在量化の意味で空であることと、`w`{.Agda} のすべての成員が空であることを述べる。
 <!--/-->
 
 ```agda
-               × (⟨ W ∈ w ⟩ × ((z : V ℓ) → ⟨ z ∈ w ⟩ → ∥ Empty' z ⊎ (z ≡ W) ∥₁))
-
-  SglOf∅ : V ℓ → Type (ℓ-suc ℓ)
-  SglOf∅ w = ⟨ ∅ ∈ w ⟩ × ((z : V ℓ) → ⟨ z ∈ w ⟩ → z ≡ ∅)
-
-  PairOf∅ : V ℓ → V ℓ → Type (ℓ-suc ℓ)
-  PairOf∅ W w = ⟨ ∅ ∈ w ⟩ × (⟨ W ∈ w ⟩ × ((z : V ℓ) → ⟨ z ∈ w ⟩ → ∥ (z ≡ ∅) ⊎ (z ≡ W) ∥₁))
+  EmptySgl : V♯ → Type (ℓ-suc ℓ)
+  EmptySgl w = ∥ Σ[ z ∶ V♯ ] ((z ∈ᵗ w) × Empty' z) ∥♯[ ℓ ]
+            × ((z : V♯) → z ∈ᵗ w → Empty' z)
 ```
 
 <!--en-->
-The forward conversion turns the truncated existence of an empty member into the plain fact that `∅` belongs to `w`. Membership in a set of the hierarchy is a proposition, so eliminating the truncation into `⟨ ∅ ∈ w ⟩` is legitimate. Inside, an explicitly given witness `z`, with a membership proof and a proof of `Empty' z`, is first identified with `∅` by the previous lemma; its membership in `w` then transports along that path to a membership of `∅`. The rest of `EmptySgl w` converts wholesale: the untruncated universal clause hands back `Empty' z` for each member `z` of `w`, and the same lemma rewrites that into `z ≡ ∅`.
+**Definition** (`EmptyPair`{.Agda}) The type `EmptyPair W w`{.Agda} says that `w`{.Agda} has an empty member, that `W`{.Agda} belongs to `w`{.Agda}, and that every member of `w`{.Agda} is empty or equals `W`{.Agda}, the last in the sense of the sheaf existential.
 <!--zh-->
-正向转换把「存在一个空元素」的截断陈述变成直接的事实：`∅` 属于 `w`。层级中集合的成员关系是一个命题，故把截断消除到 `⟨ ∅ ∈ w ⟩` 是合法的。在内部，显式给出的见证 `z` 带有成员关系证明与 `Empty' z` 的证明，先由前一条引理把它与 `∅` 等同，其成员关系便沿该路径搬运成 `∅` 的成员关系。`EmptySgl w` 的其余部分随之整体转换：非截断的全称子句对 `w` 的每个元素 `z` 给出 `Empty' z`，同一引理再把它改写为 `z ≡ ∅`。
+**定义** (`EmptyPair`{.Agda}) 类型 `EmptyPair W w`{.Agda} 说：`w`{.Agda} 有一个空成员，`W`{.Agda} 属于 `w`{.Agda}，并且 `w`{.Agda} 的每个成员是空集或等于 `W`{.Agda}，最后一项在层化存在量化的意义下成立。
 <!--ja-->
-順方向の変換は、空な要素の存在という切り捨てられた主張を、`∅` が `w` に属するという普通の事実へ変える。階層の集合への所属は命題なので、切り詰めを `⟨ ∅ ∈ w ⟩` へ消除するのは正当である。内部では、所属の証明と `Empty' z` の証明を伴って明示的に与えられた証人 `z` を、まず前の補題で `∅` と同一視し、その所属をこのパスに沿って輸送して `∅` の所属にする。`EmptySgl w` の残りの部分はそのまま変換される。切り詰められていない全称の節は `w` の各要素 `z` に対して `Empty' z` を与え、同じ補題がそれを `z ≡ ∅` に書き換える。
+**定義** (`EmptyPair`{.Agda}) 型 `EmptyPair W w`{.Agda} は、`w`{.Agda} が空の成員をもち、`W`{.Agda} が `w`{.Agda} に属し、`w`{.Agda} のすべての成員が空であるか `W`{.Agda} に等しいことを述べる。最後は層化存在量化の意味である。
 <!--/-->
 
 ```agda
-  empty-member : (w : V ℓ) → ∥ Σ[ z ∶ V ℓ ] (⟨ z ∈ w ⟩ × Empty' z) ∥₁ → ⟨ ∅ ∈ w ⟩
-  empty-member w = rec₁ (⟨ ∅ ∈ w ⟩isProp)
-    (λ { (z , hz , ez) → subst (λ u → ⟨ u ∈ w ⟩) (empty'→∅ z ez) hz })
+  EmptyPair : V♯ → V♯ → Type (ℓ-suc ℓ)
+  EmptyPair W w = ∥ Σ[ z ∶ V♯ ] ((z ∈ᵗ w) × Empty' z) ∥♯[ ℓ ]
+               × ((W ∈ᵗ w) × ((z : V♯) → z ∈ᵗ w → ∥ Empty' z ⊎ (z ≡ W) ∥♯[ ℓ ]))
+```
 
-  EmptySgl→SglOf∅ : (w : V ℓ) → EmptySgl w → SglOf∅ w
+<!--en-->
+The other side is the condition of `prChar-fwd`{.Agda} and `prChar-bwd`{.Agda} with the element `∅`{.Agda}.
+
+**Construction** (`SglOf∅`{.Agda} `PairOf∅`{.Agda})
+
+- `SglOf∅`{.Agda} says that `∅`{.Agda} belongs to `w`{.Agda} and every member of `w`{.Agda} equals `∅`{.Agda}.
+- `PairOf∅`{.Agda} says that `∅`{.Agda} and `W`{.Agda} belong to `w`{.Agda} and every member of `w`{.Agda} equals `∅`{.Agda} or `W`{.Agda}, in the sense of the sheaf existential.
+<!--zh-->
+另一侧是 `prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 的条件，其中的元素取 `∅`{.Agda}。
+
+**构造** (`SglOf∅`{.Agda} `PairOf∅`{.Agda})
+
+- `SglOf∅`{.Agda} 说：`∅`{.Agda} 属于 `w`{.Agda}，且 `w`{.Agda} 的每个成员都等于 `∅`{.Agda}。
+- `PairOf∅`{.Agda} 说：`∅`{.Agda} 与 `W`{.Agda} 属于 `w`{.Agda}，且 `w`{.Agda} 的每个成员在层化存在量化的意义下等于 `∅`{.Agda} 或 `W`{.Agda}。
+<!--ja-->
+もう一方の側は、元を `∅`{.Agda} とした `prChar-fwd`{.Agda} と `prChar-bwd`{.Agda} の条件である。
+
+**構成** (`SglOf∅`{.Agda} `PairOf∅`{.Agda})
+
+- `SglOf∅`{.Agda} は、`∅`{.Agda} が `w`{.Agda} に属し、`w`{.Agda} のすべての成員が `∅`{.Agda} に等しいことを述べる。
+- `PairOf∅`{.Agda} は、`∅`{.Agda} と `W`{.Agda} が `w`{.Agda} に属し、`w`{.Agda} のすべての成員が層化存在量化の意味で `∅`{.Agda} か `W`{.Agda} に等しいことを述べる。
+<!--/-->
+
+```agda
+  SglOf∅ : V♯ → Type (ℓ-suc ℓ)
+  SglOf∅ w = (∅ ∈ᵗ w) × ((z : V♯) → z ∈ᵗ w → z ≡ ∅)
+
+  PairOf∅ : V♯ → V♯ → Type (ℓ-suc ℓ)
+  PairOf∅ W w = (∅ ∈ᵗ w) × ((W ∈ᵗ w) × ((z : V♯) → z ∈ᵗ w → ∥ (z ≡ ∅) ⊎ (z ≡ W) ∥♯[ ℓ ]))
+```
+
+<!--en-->
+The two sides are equivalent. The only subtlety is the element `∅`{.Agda}: an empty member of `w`{.Agda} is `∅`{.Agda} itself, by `empty'→∅`{.Agda}.
+
+**Lemma** (`empty-member`{.Agda}) If some member of `w`{.Agda} is empty, then `∅`{.Agda} belongs to `w`{.Agda}.
+<!--zh-->
+两侧是等价的。唯一的微妙之处是元素 `∅`{.Agda}：`w`{.Agda} 的空成员由 `empty'→∅`{.Agda} 就是 `∅`{.Agda} 本身。
+
+**引理** (`empty-member`{.Agda}) 若 `w`{.Agda} 有某个空成员，则 `∅`{.Agda} 属于 `w`{.Agda}。
+<!--ja-->
+二つの側は同値である。微妙な点は元 `∅`{.Agda} だけで、`w`{.Agda} の空の成員は、`empty'→∅`{.Agda} により `∅`{.Agda} そのものである。
+
+**補題** (`empty-member`{.Agda}) `w`{.Agda} のある成員が空であれば、`∅`{.Agda} は `w`{.Agda} に属する。
+<!--/-->
+
+```agda
+  empty-member : (w : V♯) → ∥ Σ[ z ∶ V♯ ] ((z ∈ᵗ w) × Empty' z) ∥♯[ ℓ ] → ∅ ∈ᵗ w
+  empty-member w = recΩ (∅ ∈ w)
+    (λ t → subst (_∈ᵗ w) (empty'→∅ (t .fst) (t .snd .snd)) (t .snd .fst))
+```
+
+<!--en-->
+**Lemma** (`EmptySgl→SglOf∅`{.Agda}) An `EmptySgl w`{.Agda} yields `SglOf∅ w`{.Agda}: the member `∅`{.Agda} comes from `empty-member`{.Agda}, and every member equals `∅`{.Agda} by `empty'→∅`{.Agda}.
+<!--zh-->
+**引理** (`EmptySgl→SglOf∅`{.Agda}) `EmptySgl w`{.Agda} 给出 `SglOf∅ w`{.Agda}：成员 `∅`{.Agda} 来自 `empty-member`{.Agda}，每个成员由 `empty'→∅`{.Agda} 等于 `∅`{.Agda}。
+<!--ja-->
+**補題** (`EmptySgl→SglOf∅`{.Agda}) `EmptySgl w`{.Agda} から `SglOf∅ w`{.Agda} が得られる。成員 `∅`{.Agda} は `empty-member`{.Agda} から、すべての成員が `∅`{.Agda} に等しいことは `empty'→∅`{.Agda} から従う。
+<!--/-->
+
+```agda
+  EmptySgl→SglOf∅ : (w : V♯) → EmptySgl w → SglOf∅ w
   EmptySgl→SglOf∅ w (h₁ , hall) = empty-member w h₁ , (λ z hz → empty'→∅ z (hall z hz))
 ```
 
 <!--en-->
-The pair case follows the same plan. `EmptyPair→PairOf∅` reuses the empty-member conversion for the first component, keeps the membership of `W` unchanged, and rewrites the classification member by member: a truncated statement that each member is empty or equals `W` maps to the corresponding truncated statement with `Empty'` replaced by equality with `∅`. The result is exactly the `∅`-based classification, and the truncation is preserved throughout rather than resolved into a chosen side.
+**Lemma** (`EmptyPair→PairOf∅`{.Agda}) An `EmptyPair W w`{.Agda} yields `PairOf∅ W w`{.Agda}. In the disjunction of each member, `sumMap`{.Agda} applies `empty'→∅`{.Agda} to the first alternative and leaves the second unchanged.
 <!--zh-->
-有序对情形沿用同一方案。`EmptyPair→PairOf∅` 对第一分量复用空元素转换，`W` 的成员关系保持不变，并逐元素改写分类：把「每个元素是空的或等于 `W`」的截断陈述，映射为把 `Empty'` 换成「等于 `∅`」后的对应截断陈述。结果恰是以 `∅` 为基准的分类，且截断全程保留，并未被解析为选定的某一边。
+**引理** (`EmptyPair→PairOf∅`{.Agda}) `EmptyPair W w`{.Agda} 给出 `PairOf∅ W w`{.Agda}。对每个成员的析取，`sumMap`{.Agda} 把 `empty'→∅`{.Agda} 施于第一个选项，第二个选项保持不变。
 <!--ja-->
-対の場合も同じ計画に従う。`EmptyPair→PairOf∅` は第一成分に空要素の変換を再利用し、`W` の所属はそのまま保ち、分類を要素ごとに書き換える。すなわち、各要素が空であるか `W` と等しいかという切り捨てられた主張を、`Empty'` を `∅` との等しさに置き換えた対応する切り捨てられた主張へ写すのである。結果はまさに `∅` を基準とする分類であり、切り詰めは選ばれた側に解決されることなく全体を通じて保たれる。
+**補題** (`EmptyPair→PairOf∅`{.Agda}) `EmptyPair W w`{.Agda} から `PairOf∅ W w`{.Agda} が得られる。各成員の選言では、`sumMap`{.Agda} が第一の選択肢に `empty'→∅`{.Agda} を適用し、第二の選択肢はそのままにする。
 <!--/-->
 
 ```agda
-  EmptyPair→PairOf∅ : (W w : V ℓ) → EmptyPair W w → PairOf∅ W w
+  EmptyPair→PairOf∅ : (W w : V♯) → EmptyPair W w → PairOf∅ W w
   EmptyPair→PairOf∅ W w (h₁ , hW , hall) = empty-member w h₁ , hW
-    , (λ z hz → map₁ (sumMap (empty'→∅ z) (λ e → e)) (hall z hz))
+    , (λ z hz → map♯ (sumMap (empty'→∅ z) (λ e → e)) (hall z hz))
+```
 
-  SglOf∅→EmptySgl : (w : V ℓ) → SglOf∅ w → EmptySgl w
+<!--en-->
+**Lemma** (`SglOf∅→EmptySgl`{.Agda}) Conversely, a `SglOf∅ w`{.Agda} yields `EmptySgl w`{.Agda}. The member `∅`{.Agda} is empty by `∅→empty'`{.Agda}, and so is every member, since it equals `∅`{.Agda}.
+<!--zh-->
+**引理** (`SglOf∅→EmptySgl`{.Agda}) 反过来，`SglOf∅ w`{.Agda} 给出 `EmptySgl w`{.Agda}。成员 `∅`{.Agda} 由 `∅→empty'`{.Agda} 是空集，每个成员也是，因为它等于 `∅`{.Agda}。
+<!--ja-->
+**補題** (`SglOf∅→EmptySgl`{.Agda}) 逆に、`SglOf∅ w`{.Agda} から `EmptySgl w`{.Agda} が得られる。成員 `∅`{.Agda} は `∅→empty'`{.Agda} により空であり、すべての成員も `∅`{.Agda} に等しいので空である。
+<!--/-->
+
+```agda
+  SglOf∅→EmptySgl : (w : V♯) → SglOf∅ w → EmptySgl w
   SglOf∅→EmptySgl w (h∅ , hall) =
-```
-
-<!--en-->
-The converse direction needs no witness at all, since the empty set is named from the start. `SglOf∅→EmptySgl` produces the truncated witness directly: `∅` belongs to `w` by assumption, and it is empty by the converse lemma applied to the definitional path `∅ ≡ ∅`. The universal clause converts by the same lemma in the other direction. `PairOf∅→EmptyPair` keeps that witness, carries the membership of `W` over unchanged, and rewrites the classification clause pointwise.
-<!--zh-->
-反方向完全不需要寻找见证，因为空集从一开始就被点名。`SglOf∅→EmptySgl` 直接产出截断见证：`∅` 按假定属于 `w`，而由沿定义性路径 `∅ ≡ ∅` 应用反向引理知它是空的。全称子句由同一引理朝另一方向转换。`PairOf∅→EmptyPair` 保留该见证，原样继承 `W` 的成员关系，并逐点改写分类子句。
-<!--ja-->
-逆方向では証人を探す必要はまったくない。空集合が最初から名指しされているからである。`SglOf∅→EmptySgl` は切り詰められた証人を直接作る。`∅` は仮定により `w` に属し、定義的なパス `∅ ≡ ∅` に逆向きの補題を適用すれば空であることが分かる。全称の節は同じ補題を逆の向きで変換する。`PairOf∅→EmptyPair` はこの証人を保ち、`W` の所属をそのまま引き継ぎ、分類の節を各点で書き換える。
-<!--/-->
-
-```agda
-      (∣ ∅ , (h∅ , ∅→empty' ∅ refl) ∣₁)
+      (∣ ∅ , (h∅ , ∅→empty' ∅ refl) ∣♯)
     , (λ z z∈w → ∅→empty' z (hall z z∈w))
+```
 
-  PairOf∅→EmptyPair : (W w : V ℓ) → PairOf∅ W w → EmptyPair W w
+<!--en-->
+**Lemma** (`PairOf∅→EmptyPair`{.Agda}) Likewise, a `PairOf∅ W w`{.Agda} yields `EmptyPair W w`{.Agda}, where `map♯`{.Agda} converts the first alternative of each disjunction by `∅→empty'`{.Agda}.
+<!--zh-->
+**引理** (`PairOf∅→EmptyPair`{.Agda}) 同样，`PairOf∅ W w`{.Agda} 给出 `EmptyPair W w`{.Agda}，其中 `map♯`{.Agda} 用 `∅→empty'`{.Agda} 转换每个析取的第一个选项。
+<!--ja-->
+**補題** (`PairOf∅→EmptyPair`{.Agda}) 同様に、`PairOf∅ W w`{.Agda} から `EmptyPair W w`{.Agda} が得られる。ここで `map♯`{.Agda} が各選言の第一の選択肢を `∅→empty'`{.Agda} で変換する。
+<!--/-->
+
+```agda
+  PairOf∅→EmptyPair : (W w : V♯) → PairOf∅ W w → EmptyPair W w
   PairOf∅→EmptyPair W w (h∅ , hW , hall) =
-      (∣ ∅ , (h∅ , ∅→empty' ∅ refl) ∣₁)
-```
-
-<!--en-->
-In that pair conversion, the classification runs in the opposite direction: a member known merely to be `∅` or `W` becomes one that is empty or equals `W`, using `∅→empty'` on the first branch and nothing on the second. The section then abstracts the pattern both directions share. `PairWitness P R Q` packages the three clauses that a Kuratowski-pair characterization reads off a set `Q`: a truncated existence of a member of `Q` carrying `P`, the same for `R`, and a truncated dichotomy assigning to every member of `Q` one of `P` or `R`.
-<!--zh-->
-在这条有序对转换中，分类沿反方向运行：仅已知为 `∅` 或 `W` 的元素变成「空的或等于 `W`」的元素，第一分支用 `∅→empty'`，第二分支无需改动。本节随后抽象出两个方向共享的模式。`PairWitness P R Q` 打包了从集合 `Q` 读出 Kuratowski 对刻画所需的三条子句：`Q` 的某个携带 `P` 的元素的截断存在，对 `R` 同样，以及给 `Q` 的每个元素指派 `P` 或 `R` 之一的截断二分。
-<!--ja-->
-この対の変換では、分類が逆向きに走る。`∅` か `W` であると命題的に分かっている要素を、空であるか `W` と等しいかの要素へ変える。第一の分岐には `∅→empty'` を使い、第二の分岐はそのままで構わない。続いてこの節は、両方向が共有するパターンを抽象化する。`PairWitness P R Q` は、Kuratowski 対の特徴づけが集合 `Q` から読み取る三つの節を束ねる。すなわち、`P` を持つ `Q` の要素の切り詰められた存在、`R` についても同様、そして `Q` のすべての要素に `P` か `R` のいずれかを割り当てる切り詰められた二分法である。
-<!--/-->
-
-```agda
-    , (hW , λ z z∈w → map₁ (⊎-rec (λ e → inl (∅→empty' z e)) (λ e → inr e))
+      (∣ ∅ , (h∅ , ∅→empty' ∅ refl) ∣♯)
+    , (hW , λ z z∈w → map♯ (⊎-rec (λ e → inl (∅→empty' z e)) (λ e → inr e))
         (hall z z∈w))
-
-  PairWitness : (V ℓ → Type (ℓ-suc ℓ)) → (V ℓ → Type (ℓ-suc ℓ)) → V ℓ → Type (ℓ-suc ℓ)
-  PairWitness P R Q = ∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × P w) ∥₁
-    × (∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × R w) ∥₁
 ```
 
 <!--en-->
-Everything above is one conversion applied three times. `map-witness` takes a `PairWitness P R Q` together with two pointwise implications, one sending each `P w` to `P' w` and one sending each `R w` to `R' w`, and returns a `PairWitness P' R' Q`. This is exactly the shape of the whole section: the empty-based predicates and the `∅`-based predicates package the same three-clause structure about the same set, and the four conversion lemmas supply the required pointwise implications in both directions.
+The hypotheses of `prChar-fwd`{.Agda} and `prChar-bwd`{.Agda} share one shape: a member satisfying a first condition, a member satisfying a second condition, and every member satisfying one of the two. We name the shape, because the translation between the two sides acts on both conditions at once.
+
+**Definition** (`PairWitness`{.Agda}) The type `PairWitness P R Q`{.Agda} is the triple of these three statements about `Q`{.Agda}, for conditions `P`{.Agda} and `R`{.Agda}.
 <!--zh-->
-上述的一切只是同一次转换应用三遍。`map-witness` 取一个 `PairWitness P R Q` 以及两条逐点蕴含，一条把每个 `P w` 送到 `P' w`，另一条把每个 `R w` 送到 `R' w`，并返回 `PairWitness P' R' Q`。这正是整节的形状：以空性为基准的谓词与以 `∅` 为基准的谓词，是关于同一集合的同一三子句结构的两种包装，而四条转换引理恰在两个方向提供所需的逐点蕴含。
+`prChar-fwd`{.Agda} 与 `prChar-bwd`{.Agda} 的假设形状相同：一个满足第一个条件的成员，一个满足第二个条件的成员，且每个成员满足二者之一。我们给这个形状命名，因为两侧之间的翻译同时作用于两个条件。
+
+**定义** (`PairWitness`{.Agda}) 对条件 `P`{.Agda} 与 `R`{.Agda}，类型 `PairWitness P R Q`{.Agda} 是关于 `Q`{.Agda} 的这三条陈述所成的三元组。
 <!--ja-->
-ここまでの内容は、一つの変換を三度適用したものにすぎない。`map-witness` は `PairWitness P R Q` と二つの各点の含意、すなわち各 `P w` を `P' w` に送るものと各 `R w` を `R' w` に送るものを受け取り、`PairWitness P' R' Q` を返す。これがまさにこの節全体の形である。空性に基づく述語と `∅` に基づく述語は、同じ集合についての同じ三節の構造を包んだ二つの形であり、四つの変換補題が必要な各点の含意を両方向に供給する。
+`prChar-fwd`{.Agda} と `prChar-bwd`{.Agda} の仮定は同じ形をしている。第一の条件を満たす成員、第二の条件を満たす成員、そしてすべての成員が二つのどちらかを満たすことである。この形に名前を付ける。二つの側の間の翻訳が、二つの条件に同時に働くからである。
+
+**定義** (`PairWitness`{.Agda}) 条件 `P`{.Agda} と `R`{.Agda} に対し、型 `PairWitness P R Q`{.Agda} は `Q`{.Agda} についてのこの三つの主張の三つ組である。
 <!--/-->
 
 ```agda
-    × ((y : V ℓ) → ⟨ y ∈ Q ⟩ → ∥ P y ⊎ R y ∥₁))
+  PairWitness : (V♯ → Type (ℓ-suc ℓ)) → (V♯ → Type (ℓ-suc ℓ)) → V♯ → Type (ℓ-suc ℓ)
+  PairWitness P R Q = ∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × P w) ∥♯[ ℓ ]
+    × (∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × R w) ∥♯[ ℓ ]
+    × ((y : V♯) → y ∈ᵗ Q → ∥ P y ⊎ R y ∥♯[ ℓ ]))
+```
 
-  map-witness : {P R P' R' : V ℓ → Type (ℓ-suc ℓ)} (Q : V ℓ)
-    → ((w : V ℓ) → P w → P' w) → ((w : V ℓ) → R w → R' w)
+<!--en-->
+A witness for conditions `P`{.Agda} and `R`{.Agda} can be transported to conditions `P'`{.Agda} and `R'`{.Agda} that they imply.
+
+**Lemma** (`map-witness`{.Agda}) If `P`{.Agda} implies `P'`{.Agda} and `R`{.Agda} implies `R'`{.Agda} on all sets, then `PairWitness P R Q`{.Agda} implies `PairWitness P' R' Q`{.Agda}.
+<!--zh-->
+条件 `P`{.Agda} 与 `R`{.Agda} 的见证，可以搬运到它们所蕴含的条件 `P'`{.Agda} 与 `R'`{.Agda}。
+
+**引理** (`map-witness`{.Agda}) 若在所有集合上 `P`{.Agda} 蕴含 `P'`{.Agda}，`R`{.Agda} 蕴含 `R'`{.Agda}，则 `PairWitness P R Q`{.Agda} 蕴含 `PairWitness P' R' Q`{.Agda}。
+<!--ja-->
+条件 `P`{.Agda} と `R`{.Agda} についての証拠は、それらが含意する条件 `P'`{.Agda} と `R'`{.Agda} に運べる。
+
+**補題** (`map-witness`{.Agda}) すべての集合上で `P`{.Agda} が `P'`{.Agda} を、`R`{.Agda} が `R'`{.Agda} を含意するなら、`PairWitness P R Q`{.Agda} は `PairWitness P' R' Q`{.Agda} を含意する。
+<!--/-->
+
+```agda
+  map-witness : {P R P' R' : V♯ → Type (ℓ-suc ℓ)} (Q : V♯)
+    → ((w : V♯) → P w → P' w) → ((w : V♯) → R w → R' w)
     → PairWitness P R Q → PairWitness P' R' Q
+```
+
+<!--en-->
+**Proof** The first two components are transported under the sheaf existential by `map♯`{.Agda}, and the third by applying `sumMap`{.Agda} to the two alternatives.
+<!--zh-->
+**证明** 前两个分量在层化存在量化之下用 `map♯`{.Agda} 搬运，第三个分量对两个选项应用 `sumMap`{.Agda} 搬运。
+<!--ja-->
+**証明** 最初の二つの成分は層化存在量化の下で `map♯`{.Agda} により運ばれ、第三の成分は二つの選択肢に `sumMap`{.Agda} を適用して運ばれる。
+<!--/-->
+
+```agda
   map-witness Q f g (h₁ , h₂ , h₃) =
+      map♯ (λ t → t .fst , (t .snd .fst , f (t .fst) (t .snd .snd))) h₁
+    , map♯ (λ t → t .fst , (t .snd .fst , g (t .fst) (t .snd .snd))) h₂
+    , (λ y hy → map♯ (sumMap (f y) (g y)) (h₃ y hy))
 ```
 
 <!--en-->
-The forward theorem `prChar∅-fwd` now takes the three empty-based hypotheses, in the truncated shapes in which satisfaction of `tag0At` presents them, and concludes the path `Q ≡ pr ∅ W`. The conversion lemma is applied once, transforming the hypotheses into the three clauses about `∅`; the general pair characterization then identifies `Q` with the Kuratowski pair of `∅` and `W` by extensionality. The truncated witnesses are never extracted into ordinary data; they are used only inside conversions whose outputs are the proposition-shaped clauses the characterization accepts.
+The characterization of the pair `pr ∅ W`{.Agda} through emptiness follows by translating the conditions with the lemmas above.
+
+**Lemma** (`prChar∅-fwd`{.Agda}) If `Q`{.Agda} has a member with `EmptySgl`{.Agda}, a member with `EmptyPair W`{.Agda}, and every member satisfies one of the two, then `Q`{.Agda} equals `pr ∅ W`{.Agda}.
 <!--zh-->
-于是正向定理 `prChar∅-fwd` 取三条以空性为基准的假设，其截断形状正是 `tag0At` 的满足呈现出来的形状，并得出路径 `Q ≡ pr ∅ W`。转换引理被应用一次，把假设变成关于 `∅` 的三子句；随后一般配对刻画由外延性把 `Q` 等同为 `∅` 与 `W` 的 Kuratowski 对。截断的见证从不被提取为普通数据；它们只在转换内部使用，而转换的输出正是该刻画所接受的取值为命题的子句。
+通过空性对 `pr ∅ W`{.Agda} 的刻画，只需用上面的引理翻译条件即可得到。
+
+**引理** (`prChar∅-fwd`{.Agda}) 若 `Q`{.Agda} 有一个满足 `EmptySgl`{.Agda} 的成员，一个满足 `EmptyPair W`{.Agda} 的成员，且每个成员满足二者之一，则 `Q`{.Agda} 等于 `pr ∅ W`{.Agda}。
 <!--ja-->
-そこで順方向の定理 `prChar∅-fwd` は、空性に基づく三つの仮定、すなわち `tag0At` の充足が現す切り詰められた形の仮定を受け取り、パス `Q ≡ pr ∅ W` を結論する。変換補題が一度適用され、仮定は `∅` に関する三つの節へ変わる。続いて一般の対の特徴づけが外延性により、`Q` を `∅` と `W` の Kuratowski 対と同一視する。切り詰められた証人が通常のデータとして取り出されることは決してなく、それらは変換の内部でのみ使われ、その出力は特徴づけが受け入れる命題の形をした節である。
+空であることによる `pr ∅ W`{.Agda} の特徴づけは、上の補題で条件を翻訳すれば得られる。
+
+**補題** (`prChar∅-fwd`{.Agda}) `Q`{.Agda} が `EmptySgl`{.Agda} を満たす成員と `EmptyPair W`{.Agda} を満たす成員をもち、すべての成員がその二つのどちらかを満たすなら、`Q`{.Agda} は `pr ∅ W`{.Agda} に等しい。
 <!--/-->
 
 ```agda
-      map₁ (λ { (w , hw , h) → w , hw , f w h }) h₁
-    , map₁ (λ { (w , hw , h) → w , hw , g w h }) h₂
-    , (λ y hy → map₁ (sumMap (f y) (g y)) (h₃ y hy))
-
-prChar∅-fwd : (Q W : V ℓ)
-  → ∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × EmptySgl w) ∥₁
-```
-
-<!--en-->
-The backward theorem `prChar∅-bwd` mirrors this: from the path `Q ≡ pr ∅ W` it returns the three empty-based clauses, by running the general pair characterization backwards with its first component at `∅` and its second at `W`, and then converting each resulting clause into its empty-based counterpart. With both theorems in place, satisfaction of `tag0At s x` is interchangeable with the equality of the value at slot `s` with the tagged pair `pr ∅ (⟦ var x ⟧ γ)`, which is the reading the extension clauses of the next section consume.
-<!--zh-->
-反向定理 `prChar∅-bwd` 与之互为镜像：从路径 `Q ≡ pr ∅ W` 出发，先把一般配对刻画反向运行，第一分量取 `∅`、第二分量取 `W`，再把所得的每条子句转换成以空性为基准的对应物，返回三条这样的子句。两条定理就位后，`tag0At s x` 的满足即可与「槽位 `s` 处的值等于带标签对 `pr ∅ (⟦ var x ⟧ γ)`」互换，这正是下一节扩张子句要使用的读式。
-<!--ja-->
-逆方向の定理 `prChar∅-bwd` はこれと鏡像である。パス `Q ≡ pr ∅ W` から出発し、一般の対の特徴づけを第一成分 `∅`、第二成分 `W` で逆向きに走らせ、得られた各節を空性に基づく対応物へ変換して、三つの節を返す。両定理がそろえば、`tag0At s x` の充足は「スロット `s` の値がタグ付き対 `pr ∅ (⟦ var x ⟧ γ)` と等しい」という主張と互いに交換可能になり、これが次の節の拡張の条件が使う読みになる。
-<!--/-->
-
-```agda
-  → ∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × EmptyPair W w) ∥₁
-  → ((y : V ℓ) → ⟨ y ∈ Q ⟩ → ∥ EmptySgl y ⊎ EmptyPair W y ∥₁)
+prChar∅-fwd : (Q W : V♯)
+  → ∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × EmptySgl w) ∥♯[ ℓ ]
+  → ∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × EmptyPair W w) ∥♯[ ℓ ]
+  → ((y : V♯) → y ∈ᵗ Q → ∥ EmptySgl y ⊎ EmptyPair W y ∥♯[ ℓ ])
   → Q ≡ pr ∅ W
+```
+
+<!--en-->
+**Proof** The three hypotheses form a `PairWitness`{.Agda} for `EmptySgl`{.Agda} and `EmptyPair W`{.Agda}. By `map-witness`{.Agda} and the two translations, it becomes a `PairWitness`{.Agda} for `SglOf∅`{.Agda} and `PairOf∅ W`{.Agda}, which is the hypothesis of `prChar-fwd`{.Agda}.
+<!--zh-->
+**证明** 三个假设构成关于 `EmptySgl`{.Agda} 与 `EmptyPair W`{.Agda} 的 `PairWitness`{.Agda}。经 `map-witness`{.Agda} 与两个翻译，它变成关于 `SglOf∅`{.Agda} 与 `PairOf∅ W`{.Agda} 的 `PairWitness`{.Agda}，这正是 `prChar-fwd`{.Agda} 的假设。
+<!--ja-->
+**証明** 三つの仮定は `EmptySgl`{.Agda} と `EmptyPair W`{.Agda} についての `PairWitness`{.Agda} をなす。`map-witness`{.Agda} と二つの翻訳により、それは `SglOf∅`{.Agda} と `PairOf∅ W`{.Agda} についての `PairWitness`{.Agda} になり、これが `prChar-fwd`{.Agda} の仮定である。
+<!--/-->
+
+```agda
 prChar∅-fwd Q W h₁ h₂ h₃ = prChar-fwd Q ∅ W (h .fst) ((h .snd) .fst) ((h .snd) .snd)
   where
-```
-
-<!--en-->
-The intermediate predicate `PairWitness` keeps the argument independent of any particular construction of `Q`. Only the pointwise meaning of its two possible components changes: first emptiness is replaced by equality with `∅`, or conversely, and the general pair characterization then applies without reopening the truncated witnesses.
-<!--zh-->
-中间谓词 `PairWitness` 使论证不依赖于 `Q` 的具体构造。改变的只有两个可能分量的逐点含义：先把空性换成「等于 `∅`」，或沿反方向换回；随后即可应用一般的配对刻画，而无需重新打开截断见证。
-<!--ja-->
-中間述語 `PairWitness` によって、議論は `Q` の具体的な構成から独立になる。変わるのは二つの候補成分の各点での意味だけである。空であることを `∅` との等しさに置き換えるか、その逆に戻した後、切り捨てられた証人を開き直さずに一般の対の特徴づけを適用できる。
-<!--/-->
-
-```agda
   h : PairWitness SglOf∅ (PairOf∅ W) Q
   h = map-witness Q EmptySgl→SglOf∅ (EmptyPair→PairOf∅ W) (h₁ , h₂ , h₃)
-
-prChar∅-bwd : (Q W : V ℓ) → Q ≡ pr ∅ W
-  → ∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × EmptySgl w) ∥₁
-  × (∥ Σ[ w ∶ V ℓ ] (⟨ w ∈ Q ⟩ × EmptyPair W w) ∥₁
 ```
 
 <!--en-->
-The adequacy lemma is stated as a path between truth values, in the same form the earlier readers used. On the left is the satisfaction of `tag0At s x`; on the right, the proposition that the value at slot `s` equals `pr ∅ (⟦ var x ⟧ γ)`, the Kuratowski pair whose tag is the empty set and whose second component is the value at slot `x`, packaged with the proof that the equality type is a proposition because `V ℓ` is an h-set. This says exactly that the encoded zeroth entry is the pair of the empty tag with the new value.
+**Lemma** (`prChar∅-bwd`{.Agda}) Conversely, if `Q`{.Agda} equals `pr ∅ W`{.Agda}, then `Q`{.Agda} has the three properties in terms of emptiness. The proof applies `map-witness`{.Agda} with the reverse translations to the result of `prChar-bwd`{.Agda}.
 <!--zh-->
-充分性引理与前面各读式一样，被陈述为真值之间的一条路径。左侧是 `tag0At s x` 的满足关系；右侧是命题「槽位 `s` 处的值等于 `pr ∅ (⟦ var x ⟧ γ)`」，即标签为空集、第二分量为槽位 `x` 处之值的 Kuratowski 对，并附上该相等类型为命题的证明，因为 `V ℓ` 是 h-集合。这恰好说明：编码后的第零个条目就是空标签与新值组成的对。
+**引理** (`prChar∅-bwd`{.Agda}) 反过来，若 `Q`{.Agda} 等于 `pr ∅ W`{.Agda}，则 `Q`{.Agda} 具有以空性表述的三条性质。证明把 `map-witness`{.Agda} 与反向的翻译应用于 `prChar-bwd`{.Agda} 的结果。
 <!--ja-->
-妥当性補題は、これまでの読み取りと同じ形式で、真理値の間のパスとして述べられる。左辺は `tag0At s x` の充足であり、右辺は「スロット `s` の値が `pr ∅ (⟦ var x ⟧ γ)` と等しい」という命題である。これは空集合をタグとし第二成分にスロット `x` の値を持つ Kuratowski 対であり、`V ℓ` が h-集合であることから等号の型が命題である証明とともに包まれている。これはまさに、符号化された第 0 項目が空のタグと新しい値の対であることを言っている。
+**補題** (`prChar∅-bwd`{.Agda}) 逆に、`Q`{.Agda} が `pr ∅ W`{.Agda} に等しいなら、`Q`{.Agda} は空であることで述べた三つの性質をもつ。証明は、`prChar-bwd`{.Agda} の結果に、逆向きの翻訳とともに `map-witness`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-  × ((y : V ℓ) → ⟨ y ∈ Q ⟩ → ∥ EmptySgl y ⊎ EmptyPair W y ∥₁))
+prChar∅-bwd : (Q W : V♯) → Q ≡ pr ∅ W
+  → ∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × EmptySgl w) ∥♯[ ℓ ]
+  × (∥ Σ[ w ∶ V♯ ] ((w ∈ᵗ Q) × EmptyPair W w) ∥♯[ ℓ ]
+  × ((y : V♯) → y ∈ᵗ Q → ∥ EmptySgl y ⊎ EmptyPair W y ∥♯[ ℓ ]))
 prChar∅-bwd Q W e = map-witness Q SglOf∅→EmptySgl (PairOf∅→EmptyPair W) (prChar-bwd Q ∅ W e)
-
-tag0At-adequate : ∀ {n} (s x : Fin n) (γ : Vec (V ℓ) n)
-                → (γ ⊨ tag0At s x) ≡ ((⟦ var s ⟧ γ ≡ pr ∅ (⟦ var x ⟧ γ)) , setIsSet _ _)
-tag0At-adequate s x γ = ⇔toPath
 ```
 
 <!--en-->
-The proof composes the two lemmas of this section in each direction. Unfolding the satisfaction of the conjunction and the three bounded quantifiers turns the left side into exactly the truncated existence of an empty singleton member, the truncated existence of an empty pair member, and the truncated classification, which is what `prChar∅-fwd` consumes. Backwards, the path `e` goes to `prChar∅-bwd`, whose output the semantics reassembles into satisfaction. Neither direction inspects how any set was built; emptiness is handled entirely through the equivalence between `Empty'` and equality with `∅`.
+**Theorem** (`tag0At-adequate`{.Agda}) For every environment `γ`{.Agda}, the satisfaction of `tag0At s x`{.Agda} equals the proposition that `⟦ var s ⟧ γ`{.Agda} equals `pr ∅ (⟦ var x ⟧ γ)`{.Agda}.
 <!--zh-->
-证明在两个方向各复合本节的两条引理。展开合取与三个有界量词的满足关系后，左边恰变成空单点集元素的截断存在、空对元素的截断存在与截断分类，这正是 `prChar∅-fwd` 所消耗的内容。反向则把路径 `e` 交给 `prChar∅-bwd`，其输出由语义重新组装为满足关系。两个方向都不检查任何集合是如何构造的；空性完全通过 `Empty'` 与「等于 `∅`」之间的等价来处理。
+**定理** (`tag0At-adequate`{.Agda}) 对每个环境 `γ`{.Agda}，`tag0At s x`{.Agda} 的满足关系等于命题「`⟦ var s ⟧ γ`{.Agda} 等于 `pr ∅ (⟦ var x ⟧ γ)`{.Agda}」。
 <!--ja-->
-証明は両方向でこの節の二つの補題を合成する。連言と三つの有界量子の充足を展開すると、左辺はちょうど、空単集合の要素の切り詰められた存在、空対の要素の切り詰められた存在、そして切り詰められた分類になる。これは `prChar∅-fwd` が受け取るものである。逆方向ではパス `e` が `prChar∅-bwd` に渡され、その出力は意味論が充足へと組み立て直す。どちらの向きも集合の構成方法を検査せず、空性はすべて `Empty'` と `∅` との等しいことの間の同値を通じて処理される。
+**定理** (`tag0At-adequate`{.Agda}) 任意の環境 `γ`{.Agda} について、`tag0At s x`{.Agda} の充足関係は、`⟦ var s ⟧ γ`{.Agda} が `pr ∅ (⟦ var x ⟧ γ)`{.Agda} に等しいという命題に等しい。
 <!--/-->
 
 ```agda
-  (λ { (h₁ , h₂ , h₃) → prChar∅-fwd _ _ h₁ h₂ h₃ })
+tag0At-adequate : ∀ {n} (s x : Fin n) (γ : Vec V♯ n)
+                → (γ ⊨ tag0At s x)
+                ≡ (Path♯ (⟦ var s ⟧ γ) (pr ∅ (⟦ var x ⟧ γ))
+                  , nullPath (⟦ var s ⟧ γ) (pr ∅ (⟦ var x ⟧ γ)))
+```
+
+<!--en-->
+**Proof** The two directions are `prChar∅-fwd`{.Agda} and `prChar∅-bwd`{.Agda}. The semantics of `tag0At`{.Agda} is exactly the triple of the hypotheses.
+<!--zh-->
+**证明** 两个方向分别是 `prChar∅-fwd`{.Agda} 与 `prChar∅-bwd`{.Agda}。`tag0At`{.Agda} 的语义恰是这些假设组成的三元组。
+<!--ja-->
+**証明** 二つの方向は `prChar∅-fwd`{.Agda} と `prChar∅-bwd`{.Agda} である。`tag0At`{.Agda} の意味論は、これらの仮定の三つ組そのものである。
+<!--/-->
+
+```agda
+tag0At-adequate s x γ = Ω♯⁺≡
+  (λ h → prChar∅-fwd _ _ (h .fst) (h .snd .fst) (h .snd .snd))
   (λ e → prChar∅-bwd _ _ e)
 ```
+
 
 <!--en-->
 ## Extending an environment
 
-Consing a value onto an assignment does two things at once: the new value lands at index zero, and every old index moves up by one. This section proves that a bounded formula, `consAt`, expresses exactly this transformation on encoded graphs, and that its adequacy holds against an *encoded* environment.
+Extending the environment by a new value `m`{.Agda} at index zero shifts the old values to the successor indices. The function `cons`{.Agda} does this for functions on `Fin`{.Agda}, and the graph of the extension is the object that `consAt`{.Agda} will recognize.
 
-The formula has three clauses: an entry of the new set carries the empty tag and the new value; every entry of the old graph appears in the new one shifted; and every entry of the new one either is that new entry or is a shift of an old one. The adequacy statement is not that the formula merely relates two sets in a cons-like way. Given a function `g` and the hypothesis that the old slot equals the graph `env g`, it concludes the path from the new slot to the graph `env (cons M g)`. Both sides of that equation are sets of the hierarchy, so the proof is extensional: two inclusions are shown, member by member. One direction classifies each member of the new set using the readers of this chapter, the other walks the graph of `cons M g` key by key. At the index the agreement is definitional, since the numeral for `suc k` is the successor of the numeral for `k`.
+**Definition** (`cons`{.Agda}) The function `cons m g`{.Agda} sends `zero`{.Agda} to `m`{.Agda} and `suc i`{.Agda} to `g i`{.Agda}.
 <!--zh-->
-## 扩张环境
+## 扩展环境
 
-向赋值前置一个值同时做两件事：新值落在索引零处，而每个旧序号上移一位。本节证明一条有界公式 `consAt` 恰好在编码图上表达这一变换，并且其充分性针对**编码后的**环境成立。
+用新值 `m`{.Agda} 在下标零处扩展环境，会把旧的取值移到后继下标。函数 `cons`{.Agda} 对 `Fin`{.Agda} 上的函数完成这件事，而扩展后的图就是 `consAt`{.Agda} 要识别的对象。
 
-公式有三条子句：新集合的一个条目带有空标签与新值；旧图的每个条目都出现在新图中并已移位；新图的每个条目要么是那条新条目，要么是某个旧条目的移位。充分性陈述并不是说该公式仅以某种类似 cons 的方式把两个集合联系起来。在给定函数 `g` 与「旧槽位等于图 `env g`」这一假设后，它得出从新槽位到图 `env (cons M g)` 的路径。等式两侧都是层级中的集合，故证明是外延的：逐成员关系证明两个包含。一个方向用本章各读式对新集合的每个元素分类；另一方向按键逐个走遍 `cons M g` 的图。在索引处相符是定义性的，因为 `suc k` 的数码就是 `k` 的数码的后继。
+**定义** (`cons`{.Agda}) 函数 `cons m g`{.Agda} 把 `zero`{.Agda} 送到 `m`{.Agda}，把 `suc i`{.Agda} 送到 `g i`{.Agda}。
 <!--ja-->
-## 環境を拡張する
+## 環境の拡張
 
-割当てに値をひとつ前置きすると、二つのことが同時に起こる。新しい値が添字 0 に置かれ、すべての旧添字が一つずつ動くのである。本節は、有界論理式 `consAt` がこの変換を符号化されたグラフの上で正確に表すこと、そしてその妥当性が**符号化された**環境に対して成り立つことを証明する。
+新しい値 `m`{.Agda} を添字零で環境に加えると、古い値は後者の添字にずれる。関数 `cons`{.Agda} は `Fin`{.Agda} 上の関数についてこれを行い、拡張後のグラフが `consAt`{.Agda} の認識する対象である。
 
-論理式は三つの節を持つ。新しい集合のある項目が空のタグと新しい値を持つこと、旧グラフのすべての項目がずらされて新しいグラフに現れること、そして新しいグラフのすべての項目が、その新しい項目であるか旧項目のずらしであること、である。妥当性の主張は、この論理式が二つの集合を cons に似た形で結びつけるだけだと言うのではない。関数 `g` と「旧スロットがグラフ `env g` と等しい」という仮定が与えられれば、新しいスロットからグラフ `env (cons M g)` へのパスが結論される。この等式の両辺はともに階層の集合なので、証明は外延的である。すなわち二つの包含を一要素ずつ示す。一つの方向では本章の読み取りで新しい集合の各要素を分類し、もう一つの方向では鍵ごとに `cons M g` のグラフを辿る。添字での一致は定義的である。`suc k` の数項は `k` の数項の後者だからである。
-<!--/-->
-
-<!--en-->
-The host-level operation `cons m g` is the function on `Fin (suc n)` returning `m` at index zero and `g i` at index `suc i`: one value is prepended, and each old value keeps its value only after its index has moved up by one. The formula `consAt e' m e` names three environment variables: the value at `e'` is the candidate extended graph, the value at `m` is the element being consed on, and the value at `e` is the graph being extended.
-<!--zh-->
-宿主层运算 `cons m g` 是 `Fin (suc n)` 上的函数：索引零处返回 `m`，索引 `suc i` 处返回 `g i`。也就是前置一个值，而每个旧值只在序号上移一位之后仍取原值。公式 `consAt e' m e` 点名三个环境变元：`e'` 处的值是候选的扩张图，`m` 处的值是被前置的元素，`e` 处的值是被扩张的图。
-<!--ja-->
-ホストレベルの操作 `cons m g` は `Fin (suc n)` 上の関数で、添字 0 では `m` を、添字 `suc i` では `g i` を返す。すなわち値を一つ前置きし、各旧値は添字が一つ動いてから同じ値を保つ。論理式 `consAt e' m e` は三つの環境変数を名指しする。`e'` の値が候補となる拡張グラフ、`m` の値が前置きされる要素、`e` の値が拡張されるグラフである。
+**定義** (`cons`{.Agda}) 関数 `cons m g`{.Agda} は `zero`{.Agda} を `m`{.Agda} に、`suc i`{.Agda} を `g i`{.Agda} に送る。
 <!--/-->
 
 ```agda
 cons : ∀ {ℓ'} {X : Type ℓ'} {n : ℕ} → X → (Fin n → X) → Fin (suc n) → X
 cons m g zero    = m
 cons m g (suc i) = g i
-
-consAt : ∀ {n} → Fin n → Fin n → Fin n → Formula (V ℓ) n
-consAt e' m e =
 ```
 
 <!--en-->
-The three clauses of `consAt` mirror the three defining equations of `cons`. Read under `γ`: the value at `e'` merely has a member satisfying the tagged-pair reader `tag0At zero (suc m)`, so it holds an entry whose tag is empty and whose second component is the value at `m`; every entry of the value at `e` merely has a shift inside the value at `e'`, said by `shiftPairAt` with the old entry in the later slot; and every entry of the value at `e'` merely is that tagged zero entry or the shift of an entry of the value at `e`. Each subformula is built from bounded quantifiers, equations and the two earlier readers, so the checker certifies the whole conjunction as Δ₀, recorded once and for all by `Δ₀-consAt`.
+Three conditions describe that a set `e'`{.Agda} is the graph of `cons m g`{.Agda}, where `e`{.Agda} is the graph of `g`{.Agda}:
+
+- `e'`{.Agda} contains the entry `pr ∅ m`{.Agda} for index zero.
+- Every entry of `e`{.Agda} has its shift in `e'`{.Agda}.
+- Every entry of `e'`{.Agda} is the entry for index zero or the shift of an entry of `e`{.Agda}.
+
+**Construction** (`consAt`{.Agda}) The formula `consAt e' m e`{.Agda} says these three things, using `tag0At`{.Agda} for the first and `shiftPairAt`{.Agda} for the others. The positions of `e'`{.Agda} and `e`{.Agda} are shifted by `suc`{.Agda} inside the quantifiers.
 <!--zh-->
-`consAt` 的三条子句与 `cons` 的三个定义等式一一对应。在 `γ` 下读：`e'` 处的值仅仅有一个元素满足带标签对读式 `tag0At zero (suc m)`，即它持有一个标签为空、第二分量为 `m` 处之值的条目；`e` 处之值的每个条目仅仅在 `e'` 处之值中有一个移位，由 `shiftPairAt` 表述且旧条目放在靠后的槽位；而 `e'` 处之值的每个条目仅仅是那条带标签的零条目，或 `e` 处之值某条目的移位。每条子公式都由有界量词、等式与前面两条读式构成，故检查器把整个合取认证为 Δ₀，由 `Δ₀-consAt` 一次性记录。
+集合 `e'`{.Agda} 是 `cons m g`{.Agda} 的图，其中 `e`{.Agda} 是 `g`{.Agda} 的图，这由三个条件描述：
+
+- `e'`{.Agda} 含有下标零对应的条目 `pr ∅ m`{.Agda}。
+- `e`{.Agda} 的每个条目的移位都在 `e'`{.Agda} 中。
+- `e'`{.Agda} 的每个条目，或是下标零对应的条目，或是 `e`{.Agda} 的某个条目的移位。
+
+**构造** (`consAt`{.Agda}) 公式 `consAt e' m e`{.Agda} 说出这三件事，第一件用 `tag0At`{.Agda}，其余用 `shiftPairAt`{.Agda}。在量词之内，`e'`{.Agda} 与 `e`{.Agda} 的位置要加 `suc`{.Agda}。
 <!--ja-->
-`consAt` の三つの節は `cons` の三つの定義等式と対応する。`γ` の下で読むと、`e'` の値はタグ付き対の読み取り `tag0At zero (suc m)` を満たす要素を命題的に一つ持ち、すなわちタグが空で第二成分が `m` の値である項目を保持する。`e` の値の各項目は、`e'` の値の中に自分のずらしが命題的に存在し、これは `shiftPairAt` で、旧項目を後ろのスロットに置いて述べられる。そして `e'` の値のすべての項目は、命題的に、そのタグ付き 0 項目であるか `e` の値の項目のずらしである。各部分式は有界量化子、等式、そして前の二つの読み取りから構成されるので、検査器は連言全体を Δ₀ として証明し、`Δ₀-consAt` が一度だけこれを記録する。
+`e`{.Agda} が `g`{.Agda} のグラフであるとき、集合 `e'`{.Agda} が `cons m g`{.Agda} のグラフであることは、次の三つの条件で記述される。
+
+- `e'`{.Agda} は添字零の項目 `pr ∅ m`{.Agda} を含む。
+- `e`{.Agda} のすべての項目の移動が `e'`{.Agda} にある。
+- `e'`{.Agda} のすべての項目は、添字零の項目か、`e`{.Agda} のある項目の移動である。
+
+**構成** (`consAt`{.Agda}) 論理式 `consAt e' m e`{.Agda} はこの三つのことを述べる。第一には `tag0At`{.Agda}、残りには `shiftPairAt`{.Agda} を使う。量化子の内側では `e'`{.Agda} と `e`{.Agda} の位置は `suc`{.Agda} だけずれる。
 <!--/-->
 
 ```agda
+consAt : ∀ {n} → Fin n → Fin n → Fin n → Formula V♯ n
+```
+
+<!--en-->
+The three conjuncts of the formula, in order, are the clauses above. Inside the quantifiers, the new bound variable has index zero.
+<!--zh-->
+公式的三个合取项依次就是上面的三个子句。在量词之内，新的约束变元取索引零。
+<!--ja-->
+論理式の三つの連言肢は、順に上の三つの条件である。量化子の内側では、新しい束縛変数が添字零をとる。
+<!--/-->
+
+```agda
+consAt e' m e =
   (∃̇∈ (var e') (tag0At zero (suc m)))
   ∧̇ ((∀̇∈ (var e) (∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero))))
   ∧̇ (∀̇∈ (var e') ((tag0At zero (suc m))
                    ∨̇ (∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero)))))
-
-Δ₀-consAt : ∀ {n} (e' m e : Fin n) → Δ₀ (consAt e' m e)
 ```
 
 <!--en-->
-The adequacy lemma carries one extra hypothesis, and it is what makes the conclusion true. Satisfaction of `consAt` alone says only that the new set stands to the old one in the cons relation; to name the old set as a graph, the lemma is given a function `g` of length `k` together with the path `⟦ var e ⟧ γ ≡ env g`. This is the encoded form that certificates hold: a candidate environment appears in a slot as a set, and the hypothesis identifies that set with the graph of the assignment it encodes.
+Every quantifier of the formula is bounded and the syntactic check applies.
+
+**Lemma** (`Δ₀-consAt`{.Agda}) The formula `consAt e' m e`{.Agda} is Δ₀, by `checkΔ₀`{.Agda}.
 <!--zh-->
-充分性引理带有一条额外假设，而正是它使命题为真。`consAt` 的满足本身只说新集合与旧集合处于 cons 关系；要把旧集合指认为一个图，引理额外给定长度为 `k` 的函数 `g` 与路径 `⟦ var e ⟧ γ ≡ env g`。这正是证书所持的编码形式：候选环境以集合的形式出现在槽位中，而该假设把这个集合等同于它所编码的赋值的图。
+这个公式的每个量词都是有界的，语法检查适用。
+
+**引理** (`Δ₀-consAt`{.Agda}) 公式 `consAt e' m e`{.Agda} 是 Δ₀ 的，由 `checkΔ₀`{.Agda} 得出。
 <!--ja-->
-妥当性補題は一つの追加仮定を持ち、これこそが結論を真にするものである。`consAt` の充足だけでは、新しい集合が古い集合と cons の関係にあることしか言えない。古い集合をグラフとして名指しするために、補題は長さ `k` の関数 `g` とパス `⟦ var e ⟧ γ ≡ env g` を追加で受け取る。これが証明書の保持する符号化された形である。候補の環境は集合としてスロットに現れ、仮定がその集合を、それが符号化する割当てのグラフと同一視する。
+この論理式のすべての量化子は有界であり、構文検査が適用できる。
+
+**補題** (`Δ₀-consAt`{.Agda}) 論理式 `consAt e' m e`{.Agda} は Δ₀ であり、`checkΔ₀`{.Agda} による。
 <!--/-->
 
 ```agda
+Δ₀-consAt : ∀ {n} (e' m e : Fin n) → Δ₀ (consAt e' m e)
 Δ₀-consAt e' m e = checkΔ₀ (consAt e' m e) tt
+```
 
-consAt-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec (V ℓ) n)
-  {k : ℕ} (g : Fin k → V ℓ)
+<!--en-->
+The adequacy theorem has a hypothesis: the set at `e`{.Agda} is the graph of some `g`{.Agda}. Under this hypothesis, satisfaction of `consAt e' m e`{.Agda} is the proposition that the set at `e'`{.Agda} is the graph of the extension of `g`{.Agda} by the value at `m`{.Agda}.
+
+**Theorem** (`consAt-adequate`{.Agda}) If `⟦ var e ⟧ γ`{.Agda} equals `env g`{.Agda}, then satisfaction of `consAt e' m e`{.Agda} equals the proposition that `⟦ var e' ⟧ γ`{.Agda} equals `env (cons (⟦ var m ⟧ γ) g)`{.Agda}.
+<!--zh-->
+充分性定理有一个假设：位置 `e`{.Agda} 处的集合是某个 `g`{.Agda} 的图。在此假设下，`consAt e' m e`{.Agda} 的满足关系等于这样的命题：位置 `e'`{.Agda} 处的集合是 `g`{.Agda} 以位置 `m`{.Agda} 处的值扩展之后的图。
+
+**定理** (`consAt-adequate`{.Agda}) 若 `⟦ var e ⟧ γ`{.Agda} 等于 `env g`{.Agda}，则 `consAt e' m e`{.Agda} 的满足关系等于命题「`⟦ var e' ⟧ γ`{.Agda} 等于 `env (cons (⟦ var m ⟧ γ) g)`{.Agda}」。
+<!--ja-->
+妥当性定理には仮定がある。位置 `e`{.Agda} の集合が、ある `g`{.Agda} のグラフであることである。この仮定の下で、`consAt e' m e`{.Agda} の充足関係は、位置 `e'`{.Agda} の集合が `g`{.Agda} を位置 `m`{.Agda} の値で拡張したもののグラフであるという命題である。
+
+**定理** (`consAt-adequate`{.Agda}) `⟦ var e ⟧ γ`{.Agda} が `env g`{.Agda} に等しいなら、`consAt e' m e`{.Agda} の充足関係は、`⟦ var e' ⟧ γ`{.Agda} が `env (cons (⟦ var m ⟧ γ) g)`{.Agda} に等しいという命題に等しい。
+<!--/-->
+
+```agda
+consAt-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec V♯ n)
+  {k : ℕ} (g : Fin k → V♯)
   → ⟦ var e ⟧ γ ≡ env g
   → (γ ⊨ consAt e' m e)
+  ≡ (Path♯ (⟦ var e' ⟧ γ) (env (cons (⟦ var m ⟧ γ) g))
+    , nullPath (⟦ var e' ⟧ γ) (env (cons (⟦ var m ⟧ γ) g)))
 ```
 
 <!--en-->
-The conclusion is the analogous identification for the new slot: the value at `e'` equals the graph of `cons M g`, where `M` is the value at `m`. As with the earlier readers, the statement is a path of truth values, with the h-set property of `V ℓ` supplying the propositionhood of the equality. The abbreviations `M`, `E`, `E'` name the values at the three slots, and `⇔toPath` reduces the claim to the two inclusions.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-结论是对新槽位的同类指认：`e'` 处的值等于 `cons M g` 的图，其中 `M` 是 `m` 处的值。与前面的读式一样，陈述是真值之间的一条路径，等式的命题性由 `V ℓ` 的 h-集合性质提供。缩写 `M`、`E`、`E'` 命名三个槽位处的值，`⇔toPath` 把论断归约为两个包含。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-結論は新しいスロットに対する同種の同一視である。`e'` の値は `cons M g` のグラフと等しく、ここで `M` は `m` の値である。これまでの読み取りと同様に、主張は真理値の間のパスであり、等式の型の命題性は `V ℓ` の h-集合性から供給される。略称 `M`、`E`、`E'` が三つのスロットの値を名指しし、`⇔toPath` が主張を二つの包含へ帰着させる。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-  ≡ ((⟦ var e' ⟧ γ ≡ env (cons (⟦ var m ⟧ γ) g)) , setIsSet _ _)
-consAt-adequate e' m e γ {k} g hE = ⇔toPath fwd bwd
+consAt-adequate e' m e γ {k} g hE = Ω♯⁺≡ fwd bwd
   where
+```
+
+<!--en-->
+The value at `m`{.Agda} is abbreviated by `M`{.Agda}, and the value at `e`{.Agda}, which is the graph of `g`{.Agda}, by `E`{.Agda}.
+<!--zh-->
+位置 `m`{.Agda} 处的取值简记为 `M`{.Agda}，位置 `e`{.Agda} 处的取值 (即 `g`{.Agda} 的图) 简记为 `E`{.Agda}。
+<!--ja-->
+位置 `m`{.Agda} の値を `M`{.Agda}、位置 `e`{.Agda} の値を `E`{.Agda} と略記する。これは `g`{.Agda} のグラフである。
+<!--/-->
+
+```agda
+  M : V♯
   M = ⟦ var m ⟧ γ
+  E : V♯
   E = ⟦ var e ⟧ γ
 ```
 
 <!--en-->
-The auxiliary `shift-path` records the renumbering arithmetic once: if two encoded entries are equal as pairs, then the entries with both keys replaced by their von Neumann successors and the values kept are equal as well. The injectivity of the Kuratowski pair `pr-inj` splits the assumed path into a path of keys and a path of values, and `cong₂` recombines them under the shifted pair constructor.
+The value at `e'`{.Agda} is `E'`{.Agda}. The extended function is `G'`{.Agda}, whose graph is the intended value of `E'`{.Agda}.
 <!--zh-->
-辅助引理 `shift-path` 一次性记录重编号算术：若两个编码条目作为对相等，则把两侧的键都换成各自的 von Neumann 后继、值保持不变后的条目也相等。Kuratowski 对的单射性 `pr-inj` 把假定路径拆成键的路径与值的路径，再用 `cong₂` 在移位后的对构造子下重新组合。
+位置 `e'`{.Agda} 处的取值记为 `E'`{.Agda}。扩展后的函数是 `G'`{.Agda}，它的图就是 `E'`{.Agda} 的预期取值。
 <!--ja-->
-補助的な `shift-path` は番号付け替えの算術を一度に記録する。符号化された二つの項目が対として等しければ、両側の鍵をそれぞれの von Neumann 後者に置き換え、値を保った項目もまた等しい、というものである。Kuratowski 対の単射性 `pr-inj` が仮定のパスを鍵のパスと値のパスに分解し、`cong₂` がずらした対の構成子の下で再結合する。
+位置 `e'`{.Agda} の値を `E'`{.Agda} と書く。拡張後の関数が `G'`{.Agda} であり、そのグラフが `E'`{.Agda} の期待される値である。
 <!--/-->
 
 ```agda
+  E' : V♯
   E' = ⟦ var e' ⟧ γ
-  G' : Fin (suc k) → V ℓ
+  G' : Fin (suc k) → V♯
   G' = cons M g
-
-  shift-path : {a b x y : V ℓ} → pr a x ≡ pr b y → pr (sucV a) x ≡ pr (sucV b) y
-  shift-path {a} {b} {x} {y} e = cong₂ (λ a b → pr (sucV a) b) (p .fst) (p .snd)
 ```
 
 <!--en-->
-The forward inclusion takes the third clause of the formula and turns it into a genuine membership statement. Its hypothesis says: every member `y` of `E'` merely either satisfies the tagged zero reader in the environment extended by `y`, or satisfies the bounded existential whose witness is an entry of `E` shifting to `y`. The goal is that `y` belongs to `env G'`, the graph of the extended assignment. Note the shape of the hypothesis: it is the truncated disjunction exactly as the bounded universal quantifier of the formula produces it.
+Shifting an entry preserves equations: if the pairs `pr a x`{.Agda} and `pr b y`{.Agda} are equal, then so are `pr (sucV a) x`{.Agda} and `pr (sucV b) y`{.Agda}. The injectivity of the pair gives the equations `a ≡ b`{.Agda} and `x ≡ y`{.Agda}, which are transported by congruence.
+
+**Lemma** (`shift-path`{.Agda}) An equation of pairs `pr a x ≡ pr b y`{.Agda} yields the equation `pr (sucV a) x ≡ pr (sucV b) y`{.Agda}.
 <!--zh-->
-正向包含取公式的第三条子句，把它变成真正的成员关系陈述。其假设说：`E'` 的每个元素 `y`，仅仅或者在扩张了 `y` 的环境中满足带标签零读式，或者满足一个有界存在式，其见证是 `E` 中移位到 `y` 的条目。目标是 `y` 属于 `env G'`，即扩张后赋值的图。注意假设的形状：它恰如公式的有界全称量词所产出的那个截断析取。
+移位保持等式：若有序对 `pr a x`{.Agda} 与 `pr b y`{.Agda} 相等，则 `pr (sucV a) x`{.Agda} 与 `pr (sucV b) y`{.Agda} 也相等。有序对的单射性给出等式 `a ≡ b`{.Agda} 与 `x ≡ y`{.Agda}，再经同余搬运。
+
+**引理** (`shift-path`{.Agda}) 有序对的等式 `pr a x ≡ pr b y`{.Agda} 给出等式 `pr (sucV a) x ≡ pr (sucV b) y`{.Agda}。
 <!--ja-->
-順方向の包含は、論理式の第三の節を受け取り、それを本物の所属の主張に変える。その仮定は、`E'` の各要素 `y` が、命題的に、`y` を追加した環境でタグ付き 0 の読み取りを満たすか、あるいは `E` の要素で `y` へとずらされるものを証人とする有界存在を満たすかのいずれかである、と言う。目標は `y` が拡張後の割当てのグラフ `env G'` に属することである。仮定の形に注意してほしい。これは論理式の有界全称量化子が生むのとまさに同じ、切り詰められた選言である。
+項目の移動は等式を保つ。対 `pr a x`{.Agda} と `pr b y`{.Agda} が等しいなら、`pr (sucV a) x`{.Agda} と `pr (sucV b) y`{.Agda} も等しい。対の単射性が等式 `a ≡ b`{.Agda} と `x ≡ y`{.Agda} を与え、それらを合同性で運ぶ。
+
+**補題** (`shift-path`{.Agda}) 対の等式 `pr a x ≡ pr b y`{.Agda} から、等式 `pr (sucV a) x ≡ pr (sucV b) y`{.Agda} が得られる。
 <!--/-->
 
 ```agda
+  shift-path : {a b x y : V♯} → pr a x ≡ pr b y → pr (sucV a) x ≡ pr (sucV b) y
+  shift-path {a} {b} {x} {y} e = cong₂ (λ a b → pr (sucV a) b) (p .fst) (p .snd)
     where
     p : (a ≡ b) × (x ≡ y)
     p = pr-inj e
-
-  classify : ((y : V ℓ) → ⟨ y ∈ E' ⟩
-               → ∥ ⟨ (y ∷ γ) ⊨ tag0At zero (suc m) ⟩
 ```
 
 <!--en-->
-The truncated disjunction can be eliminated only into a proposition-valued target, and membership in `env G'` is one. The two branches are then handled separately: the first receives the satisfaction of the tagged zero reader and produces the zero key of the graph.
+The forward direction has two halves, one for each inclusion of extensionality. For the inclusion into the graph of the extension, the third conjunct of the formula says that every entry `y`{.Agda} of `E'`{.Agda} is tagged by zero or is the shift of an entry of `E`{.Agda}. The function `classify`{.Agda} turns this into membership in `env G'`{.Agda}.
+
+**Lemma** (`classify`{.Agda}) If every member `y`{.Agda} of `E'`{.Agda} satisfies `tag0At zero (suc m)`{.Agda} or has an entry of `E`{.Agda} which `shiftPairAt`{.Agda} relates to it, in the sense of the sheaf existential, then every member of `E'`{.Agda} belongs to `env G'`{.Agda}.
 <!--zh-->
-截断析取只能消除到取值为命题的目标，而「属于 `env G'`」正是命题。随后两个分支分别处理：第一分支接收带标签零读式的满足，产出图的零键。
+正向有两半，对应外延性的两个包含。对于进入扩展图的包含，公式的第三个合取项说：`E'`{.Agda} 的每个条目 `y`{.Agda}，或者标记为零，或者是 `E`{.Agda} 的某个条目的移位。函数 `classify`{.Agda} 把这一点变成属于 `env G'`{.Agda}。
+
+**引理** (`classify`{.Agda}) 若 `E'`{.Agda} 的每个成员 `y`{.Agda} 满足 `tag0At zero (suc m)`{.Agda}，或者在层化存在量化的意义下有 `E`{.Agda} 的一个条目与它由 `shiftPairAt`{.Agda} 相联系，则 `E'`{.Agda} 的每个成员都属于 `env G'`{.Agda}。
 <!--ja-->
-切り詰められた選言は命題値の対象へしか消除できないが、`env G'` への所属はまさに命題である。二つの分岐はそれぞれ別に処理される。最初の分岐はタグ付き 0 の読み取りの充足を受け取り、グラフの鍵 0 を生み出す。
+順方向には、外延性の二つの包含に対応する二つの半分がある。拡張のグラフへの包含については、論理式の第三の連言肢が、`E'`{.Agda} のすべての項目 `y`{.Agda} は零でタグ付けされているか、`E`{.Agda} のある項目の移動であると述べる。関数 `classify`{.Agda} はこれを `env G'`{.Agda} への所属に変える。
+
+**補題** (`classify`{.Agda}) `E'`{.Agda} のすべての成員 `y`{.Agda} が `tag0At zero (suc m)`{.Agda} を満たすか、層化存在量化の意味で `E`{.Agda} の項目で `shiftPairAt`{.Agda} により結ばれるものをもつなら、`E'`{.Agda} のすべての成員は `env G'`{.Agda} に属する。
 <!--/-->
 
 ```agda
-                 ⊎ ⟨ (y ∷ γ) ⊨ ∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero) ⟩ ∥₁)
-           → (y : V ℓ) → ⟨ y ∈ E' ⟩ → ⟨ y ∈ env G' ⟩
-  classify h₃ y y∈E' = rec₁ (⟨ y ∈ env G' ⟩isProp)
+  classify : ((y : V♯) → y ∈ᵗ E'
+               → ∥ ⟨ (y ∷ γ) ⊨ tag0At zero (suc m) ⟩♯
+                 ⊎ ⟨ (y ∷ γ) ⊨ ∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero) ⟩♯ ∥♯[ ℓ ])
+           → (y : V♯) → y ∈ᵗ E' → y ∈ᵗ env G'
+```
+
+<!--en-->
+**Proof** The goal is membership in `env G'`{.Agda}, a null proposition, so `recΩ`{.Agda} eliminates each sheaf existential. In the tagged case, `tag0At-adequate`{.Agda} says that `y`{.Agda} equals `pr ∅ M`{.Agda}, and the index `lift zero`{.Agda} witnesses membership in the graph of the extension. In the shifted case, the witness `p`{.Agda} of the bounded existential belongs to `E`{.Agda}, so by the hypothesis `hE`{.Agda} it is an entry `pr (# (toℕ j)) (g j)`{.Agda}. By `shiftPairAt-adequate`{.Agda}, `p`{.Agda} equals some `pr i v`{.Agda} and `y`{.Agda} equals `pr (sucV i) v`{.Agda}. Then `shift-path`{.Agda} identifies `y`{.Agda} with the entry of `G'`{.Agda} at the index `suc j`{.Agda}.
+<!--zh-->
+**证明** 目标是属于 `env G'`{.Agda}，它是零化命题，所以 `recΩ`{.Agda} 可以消去每一个层化存在量化。在标记为零的情形，`tag0At-adequate`{.Agda} 说 `y`{.Agda} 等于 `pr ∅ M`{.Agda}，下标 `lift zero`{.Agda} 见证了它属于扩展的图。在移位的情形，有界存在量词的见证 `p`{.Agda} 属于 `E`{.Agda}，所以由假设 `hE`{.Agda}，它是某个条目 `pr (# (toℕ j)) (g j)`{.Agda}。由 `shiftPairAt-adequate`{.Agda}，`p`{.Agda} 等于某个 `pr i v`{.Agda}，且 `y`{.Agda} 等于 `pr (sucV i) v`{.Agda}。于是 `shift-path`{.Agda} 把 `y`{.Agda} 等同于 `G'`{.Agda} 在下标 `suc j`{.Agda} 处的条目。
+<!--ja-->
+**証明** 目標は `env G'`{.Agda} への所属で、これは零化命題なので、`recΩ`{.Agda} で各層化存在量化を消去できる。零でタグ付けされた場合、`tag0At-adequate`{.Agda} により `y`{.Agda} は `pr ∅ M`{.Agda} に等しく、添字 `lift zero`{.Agda} が拡張のグラフへの所属を保証する。移動の場合、有界存在量化の証人 `p`{.Agda} は `E`{.Agda} に属するので、仮定 `hE`{.Agda} によりある項目 `pr (# (toℕ j)) (g j)`{.Agda} である。`shiftPairAt-adequate`{.Agda} により、`p`{.Agda} はある `pr i v`{.Agda} に等しく、`y`{.Agda} は `pr (sucV i) v`{.Agda} に等しい。すると `shift-path`{.Agda} が `y`{.Agda} を、`G'`{.Agda} の添字 `suc j`{.Agda} での項目と同一視する。
+<!--/-->
+
+```agda
+  classify h₃ y y∈E' = recΩ (y ∈ env G')
     (⊎-rec
       (λ tsat →
-```
-
-<!--en-->
-In the first branch, the member `y` satisfies `tag0At zero (suc m)` in `y ∷ γ`, and the adequacy lemma for that reader converts the satisfaction into the path `y ≡ pr ∅ M`: the value in slot zero is `y` itself, and the original value at slot `m` is still addressed by `suc m` under the new binder. Reversing this path gives `pr ∅ M ≡ y`, which is exactly the entry of `env G'` at key zero, since `G' zero` computes to `M` and the numeral of zero computes to the empty set. The witness is therefore `lift zero` with that path.
-<!--zh-->
-第一分支中，元素 `y` 在 `y ∷ γ` 中满足 `tag0At zero (suc m)`，该读式的充分性引理把满足转换为路径 `y ≡ pr ∅ M`：槽位零处的值就是 `y` 本身，而新绑定之下的 `suc m` 仍指向原赋值槽位 `m` 的取值。反转这条路径得 `pr ∅ M ≡ y`，恰是 `env G'` 在键零处的条目，因为 `G' zero` 化归为 `M`，零的数码化归为空集。于是见证就是 `lift zero` 配上该路径。
-<!--ja-->
-第一の分岐では、要素 `y` が `y ∷ γ` の中で `tag0At zero (suc m)` を満たし、この読み取りの妥当性補題が充足をパス `y ≡ pr ∅ M` に変換する。スロット 0 の値は `y` そのものであり、新しい束縛子の内側で `suc m` は元の割り当てのスロット `m` の値を指す。このパスを逆向きにすれば `pr ∅ M ≡ y` が得られ、これは鍵 0 における `env G'` の項目そのものである。`G' zero` は `M` に、0 の数項は空集合に計算されるからである。したがって証人はこのパスを伴う `lift zero` である。
-<!--/-->
-
-```agda
         ∣ lift zero
-        , sym (subst ⟨_⟩ (tag0At-adequate zero (suc m) (y ∷ γ)) tsat) ∣₁)
-      (λ ssat → rec₁ (⟨ y ∈ env G' ⟩isProp)
-        (λ { (p , p∈E , sh) → rec₁ (⟨ y ∈ env G' ⟩isProp)
-          (λ { (li , peq) → rec₁ (⟨ y ∈ env G' ⟩isProp)
-```
-
-<!--en-->
-The second branch is the shift case, and it opens three nested truncations in turn. The satisfaction of the bounded existential yields merely an entry `p` of `E` together with a shift clause about the two-entry environment `p ∷ y ∷ γ`; the adequacy lemma for `shiftPairAt` converts that clause into the mere existence of sets `i` and `v` with `p ≡ pr i v` and `y ≡ pr (sucV i) v`. Here the roles of the two slots matter: in `shiftPairAt (suc zero) zero` the old entry sits in the later slot and the shifted one in slot zero, which is why `y` is the pair with the successor key.
-<!--zh-->
-第二分支是移位情形，它依次打开三层嵌套的截断。有界存在式的满足仅仅给出 `E` 的一个条目 `p`，以及关于二元环境 `p ∷ y ∷ γ` 的一条移位子句；`shiftPairAt` 的充分性引理把该子句转换为集合 `i` 与 `v` 的仅仅存在，使 `p ≡ pr i v` 且 `y ≡ pr (sucV i) v`。这里两个槽位的角色很关键：在 `shiftPairAt (suc zero) zero` 中，旧条目坐在靠后的槽位，被移位者坐在槽位零，故 `y` 是带后继键的那个对。
-<!--ja-->
-第二の分岐はずらしの場合で、入れ子になった三つの切り詰めを順に開く。有界存在の充足は、`E` の要素 `p` と、二項目の環境 `p ∷ y ∷ γ` に関するずらしの節を命題的に与え、`shiftPairAt` の妥当性補題がその節を、`p ≡ pr i v` かつ `y ≡ pr (sucV i) v` となる集合 `i` と `v` の単なる存在へ変換する。ここで二つのスロットの役割が重要である。`shiftPairAt (suc zero) zero` では旧項目が後ろのスロットに、ずらされたものがスロット 0 に置かれるため、`y` が後続の鍵を持つ対になるのである。
-<!--/-->
-
-```agda
-            (λ { (i , v , epv , eyv) →
-                ∣ lift (suc (lower li))
-                , sym (shift-path (sym epv ∙ sym peq))
-                ∙ sym eyv ∣₁ })
-            (subst ⟨_⟩ (shiftPairAt-adequate (suc zero) zero (p ∷ y ∷ γ)) sh) })
-```
-
-<!--en-->
-In the shift case, once the index `i` and value `v` behind the old entry are explicit, the membership in `env G'` is assembled from what the graph of the extended assignment holds. Its entry at the successor of the old key carries the old value, so the required witness is the index `suc (lower li)` together with a path from that entry to `y`. The path is composed from three equations: the old entry equals the pair `pr i v`, shifting both keys by the von Neumann successor turns it into the pair with the shifted key and the same value, and the entry of `env G'` at that key equals `y`. What the composition records is exactly the mathematical content of the case: the new key is the successor of the old one and the value is preserved.
-<!--zh-->
-在移位情形中，一旦旧条目背后的索引 `i` 与值 `v` 显式可得，`env G'` 中的成员关系便可由扩张后赋值的图直接拼出。图在后继键处的条目携带旧值，故所需的见证是索引 `suc (lower li)` 连同从该条目到 `y` 的一条路径。这条路径由三个等式复合：旧条目等于对 `pr i v`；把两侧的键都换成 von Neumann 后继后，它变成带后继键、值不变的对；而 `env G'` 在该键处的条目等于 `y`。这一复合记录的正是该情形的数学内容：新键是旧键的后继，且值保持不变。
-<!--ja-->
-ずらしの場合では、古い項目の背後にある添字 `i` と値 `v` が明示できれば、`env G'` への所属は拡張後の割当てのグラフが持つ項目から直接組み立てられる。グラフは後続の鍵の位置で古い値を担うので、必要な証人は添字 `suc (lower li)` と、その項目から `y` へのパスである。このパスは三つの等式の合成である。古い項目が対 `pr i v` に等しいこと、両側の鍵を von Neumann 後者に置き換えると同じ値を持つずらされた鍵の対になること、そして `env G'` のその鍵での項目が `y` に等しいことである。この合成が記録しているのはまさにこの場合の数学的内容、すなわち新しい鍵が古い鍵の後者であり値が保たれるということである。
-<!--/-->
-
-```agda
-          (subst (λ z → ⟨ p ∈ z ⟩) hE p∈E) })
+        , sym (subst ⟨_⟩♯ (tag0At-adequate zero (suc m) (y ∷ γ)) tsat) ∣♯)
+      (λ ssat → recΩ (y ∈ env G')
+        (λ t₁ → recΩ (y ∈ env G')
+          (λ t₂ → recΩ (y ∈ env G')
+            (λ t₃ →
+                ∣ lift (suc (lower (t₂ .fst)))
+                , sym (shift-path (sym (t₃ .snd .snd .fst) ∙ sym (t₂ .snd)))
+                ∙ sym (t₃ .snd .snd .snd) ∣♯)
+            (subst ⟨_⟩♯ (shiftPairAt-adequate (suc zero) zero (t₁ .fst ∷ y ∷ γ))
+                   (t₁ .snd .snd)))
+          (subst (t₁ .fst ∈ᵗ_) hE (t₁ .snd .fst)))
         ssat))
     (h₃ y y∈E')
-
-  covered : ⟨ γ ⊨ ∃̇∈ (var e') (tag0At zero (suc m)) ⟩
-          → ((p : V ℓ) → ⟨ p ∈ E ⟩
 ```
 
 <!--en-->
-One step of the shift case remains. The entry `p` was found as a member of `E`, but the graph membership the argument needs sits in `env g`, and the hypothesis `E ≡ env g` transports the membership across. Inside the graph, the lookup lemma of the first section identifies the value stored at the key for the index the witness names. With this the first inclusion is complete: every member of the new set merely lands in the graph of the extended assignment.
+The other inclusion goes from the graph of the extension to `E'`{.Agda}. An entry of `env G'`{.Agda} has an index `j`{.Agda} in `Fin (suc k)`{.Agda}, and the proof proceeds by the two cases of `cons`{.Agda}.
+
+**Lemma** (`covered`{.Agda}) If the formula provides the entry for index zero in `E'`{.Agda}, and provides in `E'` a shift of every member of `E`{.Agda}, then every member of `env G'`{.Agda} belongs to `E'`{.Agda}.
 <!--zh-->
-移位情形还剩一步。条目 `p` 是作为 `E` 的元素找到的，而论证所需的图成员关系在 `env g` 中，假设 `E ≡ env g` 把这条成员关系沿路径搬运过去。在图内部，第一节证明的查值引理辨认出见证所指索引的键处存放的值。至此第一个包含完成：新集合的每个元素仅仅落入扩张后赋值的图。
+另一个包含从扩展的图进入 `E'`{.Agda}。`env G'`{.Agda} 的条目有一个 `Fin (suc k)`{.Agda} 中的下标 `j`{.Agda}，证明按 `cons`{.Agda} 的两种情形进行。
+
+**引理** (`covered`{.Agda}) 若公式在 `E'`{.Agda} 中提供了下标零的条目，并且对 `E`{.Agda} 的每个成员在 `E'`{.Agda} 中提供了它的移位，则 `env G'`{.Agda} 的每个成员都属于 `E'`{.Agda}。
 <!--ja-->
-ずらしの場合にはもう一歩残っている。項目 `p` は `E` の要素として見つかったが、議論が必要とするグラフへの所属は `env g` の中にあり、仮定 `E ≡ env g` がこの所属をパスに沿って輸送する。グラフの内部では、最初の節で証明した参照の補題が、証人の指す添字の鍵に格納された値を特定する。これで第一の包含は完成である。新しい集合のすべての要素が命題的に拡張後の割当てのグラフに落ちる。
+もう一方の包含は、拡張のグラフから `E'`{.Agda} へ向かう。`env G'`{.Agda} の項目は `Fin (suc k)`{.Agda} の添字 `j`{.Agda} をもち、証明は `cons`{.Agda} の二つの場合に従って進む。
+
+**補題** (`covered`{.Agda}) 論理式が `E'`{.Agda} の中に添字零の項目を与え、`E`{.Agda} のすべての成員の移動を `E'`{.Agda} の中に与えるなら、`env G'`{.Agda} のすべての成員は `E'`{.Agda} に属する。
 <!--/-->
 
 ```agda
-              → ⟨ (p ∷ γ) ⊨ ∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero)) ⟩)
-          → (y : V ℓ) → ⟨ y ∈ env G' ⟩ → ⟨ y ∈ E' ⟩
-  covered h₁ h₂ y y∈G' = rec₁ (⟨ y ∈ E' ⟩isProp)
-    (λ { (lj , eq) → byKey (lower lj) eq })
+  covered : ⟨ γ ⊨ ∃̇∈ (var e') (tag0At zero (suc m)) ⟩♯
+          → ((p : V♯) → p ∈ᵗ E
+              → ⟨ (p ∷ γ) ⊨ ∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero)) ⟩♯)
+          → (y : V♯) → y ∈ᵗ env G' → y ∈ᵗ E'
+```
+
+<!--en-->
+**Proof** The membership of `y`{.Agda} in `env G'`{.Agda} is a sheaf existential, and the goal is membership in `E'`{.Agda}, so `recΩ`{.Agda} gives an index `j`{.Agda} with `pr (# (toℕ j)) (G' j) ≡ y`{.Agda}. The local function `byKey`{.Agda} handles it.
+<!--zh-->
+**证明** `y`{.Agda} 属于 `env G'`{.Agda} 是层化存在量化，而目标是属于 `E'`{.Agda}，所以 `recΩ`{.Agda} 给出下标 `j`{.Agda}，使 `pr (# (toℕ j)) (G' j) ≡ y`{.Agda}。局部函数 `byKey`{.Agda} 处理这个下标。
+<!--ja-->
+**証明** `y`{.Agda} が `env G'`{.Agda} に属することは層化存在量化であり、目標は `E'`{.Agda} への所属なので、`recΩ`{.Agda} は `pr (# (toℕ j)) (G' j) ≡ y`{.Agda} を満たす添字 `j`{.Agda} を与える。局所関数 `byKey`{.Agda} がそれを処理する。
+<!--/-->
+
+```agda
+  covered h₁ h₂ y y∈G' = recΩ (y ∈ E')
+    (λ t → byKey (lower (t .fst)) (t .snd))
     y∈G'
-```
-
-<!--en-->
-The reverse inclusion must show that every member of the graph of the extended assignment belongs to the new set. Membership in a graph is truncated fiber data: an index of the graph together with a path saying that the entry at that index equals the given element. So a member `y` is read off with its index and entry path, and the proof then splits on the index, because the two defining equations of `cons` produce exactly two kinds of entries: the new one at index zero and the shifted old ones at successor indices.
-<!--zh-->
-反向包含要证明：扩张后赋值的图的每个元素都属于新集合。图中的成员关系是截断的纤维数据：一个图索引，加上说该索引处条目等于给定元素的路径。于是元素 `y` 连同它的索引与条目路径一起被读出，随后证明对索引分情形，因为 `cons` 的两条定义等式恰好产出两类条目：索引零处的新条目，以及各后继索引处的移位旧条目。
-<!--ja-->
-逆向きの包含は、拡張後の割当てのグラフのすべての要素が新しい集合に属することを示さねばならない。グラフへの所属は切り詰められたファイバーのデータ、すなわちグラフの添字と、その添字の項目が与えられた要素に等しいというパスからなる。したがって要素 `y` はその添字と項目のパスとともに読み取られ、その後、証明は添字について場合分けして進む。`cons` の二つの定義等式が生むのはちょうど二種類の項目、添字 0 の新しい項目と、後続の添字にあるずらされた古い項目だからである。
-<!--/-->
-
-```agda
     where
-    byKey : (j : Fin (suc k)) → pr (# (toℕ j)) (G' j) ≡ y → ⟨ y ∈ E' ⟩
-    byKey zero eq = rec₁ (⟨ y ∈ E' ⟩isProp)
-      (λ { (q , q∈E' , tsat) →
-        subst (λ z → ⟨ z ∈ E' ⟩)
 ```
 
 <!--en-->
-In the zero case the entry equation computes to the statement that the entry with the empty tag and the value `M` equals `y`. The first clause of the formula supplies, merely, a member `q` of the new set whose tagged entry is the pair of the empty tag and `M`; its adequacy lemma turns the satisfaction into exactly that equality. Chaining the two paths gives `q ≡ y`, and transporting the membership of `q` along it yields the membership of `y` in the new set. Nothing about `q` beyond this equation is used, so the truncated witness inside the first clause is eliminated only into a proposition, as required. The successor case runs the argument the other way: the entry equation now names an old entry of `g`, and the second clause of the formula must produce its shift inside the new set.
+The function `byKey`{.Agda} takes the index and the equation to `y`{.Agda}.
 <!--zh-->
-零键情形中，条目等式按定义化归为「带空标签、值为 `M` 的条目等于 `y`」。公式的第一条子句仅仅给出新集合的一个元素 `q`，其带标签条目是空标签与 `M` 配成的对；它的充分性引理把满足关系变成恰好那条等式。把两条路径链接起来得 `q ≡ y`，沿它搬运 `q` 的成员关系便得 `y` 在新集合中的成员关系。除这条等式外并未使用 `q` 的任何信息，故第一条子句内部的截断见证只被消除进一个命题，恰如所需。后继情形则反向运行该论证：条目等式此时点名了 `g` 的一个旧条目，而公式的第二条子句必须在新集合中产出它的移位。
+函数 `byKey`{.Agda} 接受下标以及通向 `y`{.Agda} 的等式。
 <!--ja-->
-0 の場合、項目の等式は定義計算により「空のタグと値 `M` を持つ項目が `y` に等しい」という主張に帰着する。論理式の第一の節は、新しい集合の要素 `q` で、そのタグ付き項目が空のタグと `M` の対であるものを命題的に与え、その妥当性補題が充足をちょうどその等式に変える。二つのパスを連結すれば `q ≡ y` となり、これに沿って `q` の所属を輸送すれば新しい集合への `y` の所属が得られる。この等式以外に `q` についての情報は使われないため、第一の節の内部の切り詰められた証人は、求められているとおり、命題の中へのみ消去される。後続の場合は議論を逆向きに走らせる。項目の等式が今や `g` の古い項目を名指しし、論理式の第二の節がそのずらしを新しい集合の中に生み出さねばならないのである。
+関数 `byKey`{.Agda} は、添字と `y`{.Agda} への等式を受け取る。
 <!--/-->
 
 ```agda
-          (subst ⟨_⟩ (tag0At-adequate zero (suc m) (q ∷ γ)) tsat ∙ eq)
-          q∈E' })
+    byKey : (j : Fin (suc k)) → pr (# (toℕ j)) (G' j) ≡ y → y ∈ᵗ E'
+```
+
+<!--en-->
+At index zero, the entry is `pr ∅ M`{.Agda}. The first conjunct `h₁`{.Agda} supplies a member of `E'`{.Agda} that `tag0At-adequate`{.Agda} identifies with this pair, so `y`{.Agda} belongs to `E'`{.Agda}.
+<!--zh-->
+在下标零处，条目是 `pr ∅ M`{.Agda}。第一个合取项 `h₁`{.Agda} 提供 `E'`{.Agda} 的一个成员，由 `tag0At-adequate`{.Agda} 它等同于这个有序对，所以 `y`{.Agda} 属于 `E'`{.Agda}。
+<!--ja-->
+添字零では、項目は `pr ∅ M`{.Agda} である。第一の連言肢 `h₁`{.Agda} が `E'`{.Agda} の成員を与え、`tag0At-adequate`{.Agda} がそれをこの対と同一視するので、`y`{.Agda} は `E'`{.Agda} に属する。
+<!--/-->
+
+```agda
+    byKey zero eq = recΩ (y ∈ E')
+      (λ t →
+        subst (_∈ᵗ E')
+          (subst ⟨_⟩♯ (tag0At-adequate zero (suc m) (t .fst ∷ γ)) (t .snd .snd) ∙ eq)
+          (t .snd .fst))
       h₁
-    byKey (suc i₀) eq = rec₁ (⟨ y ∈ E' ⟩isProp)
-      (λ { (p' , p'∈E' , sh) → rec₁ (⟨ y ∈ E' ⟩isProp)
 ```
 
 <!--en-->
-In the successor case, the shift clause of the formula yields an index `i`, a value `v`, and two equations: the old entry equals the pair `pr i v`, and the candidate equals the shifted pair `pr (sucV i) v`. The goal is a path from the candidate to the member `y`, and the fiber equation provides the shifted graph entry at the successor key, which equals `y`. Since the numeral of the successor index is the successor of the numeral, replacing both keys of the pair `pr i v` by their successors lands exactly on that graph entry. The three equations compose into the required path, and transporting the candidate's membership along it closes the case.
+At index `suc i₀`{.Agda}, the entry is the shift of the entry `pr (# (toℕ i₀)) (g i₀)`{.Agda} of `E`{.Agda}, which belongs to `E`{.Agda} by `hE`{.Agda}. The second conjunct `h₂`{.Agda} gives a member of `E'`{.Agda} related to it by `shiftPairAt`{.Agda}. By `shiftPairAt-adequate`{.Agda} and `shift-path`{.Agda}, this member equals `y`{.Agda}.
 <!--zh-->
-后继情形中，公式的移位子句给出索引 `i`、值 `v` 以及两条等式：旧条目等于对 `pr i v`，候选者等于移位后的对 `pr (sucV i) v`。目标是得到从候选者到元素 `y` 的路径，而纤维等式提供后继键处的移位图条目，它等于 `y`。由于后继索引的数码是原数码的后继，把对 `pr i v` 的两个键都换成各自后继后，恰好落在那个图条目上。三条等式复合成所需的路径，沿它搬运候选者的成员关系即闭合此情形。
+在下标 `suc i₀`{.Agda} 处，条目是 `E`{.Agda} 的条目 `pr (# (toℕ i₀)) (g i₀)`{.Agda} 的移位，这个条目由 `hE`{.Agda} 属于 `E`{.Agda}。第二个合取项 `h₂`{.Agda} 给出 `E'`{.Agda} 的一个由 `shiftPairAt`{.Agda} 与它相联系的成员。由 `shiftPairAt-adequate`{.Agda} 与 `shift-path`{.Agda}，这个成员等于 `y`{.Agda}。
 <!--ja-->
-後続の場合、論理式のずらしの節は添字 `i`、値 `v`、そして二つの等式を与える。古い項目が対 `pr i v` に等しいことと、候補がずらされた対 `pr (sucV i) v` に等しいことである。目標は候補から要素 `y` へのパスであり、ファイバーの等式は後続の鍵にあるずらされたグラフの項目を提供し、それは `y` に等しくなる。後続の添字の数項は元の数項の後者なので、対 `pr i v` の両方の鍵をそれぞれの後者に置き換えると、ちょうどそのグラフの項目に着地する。三つの等式が合成されて必要なパスとなり、これに沿って候補の所属を輸送すればこの場合が閉じる。
+添字 `suc i₀`{.Agda} では、項目は `E`{.Agda} の項目 `pr (# (toℕ i₀)) (g i₀)`{.Agda} の移動であり、その項目は `hE`{.Agda} により `E`{.Agda} に属する。第二の連言肢 `h₂`{.Agda} は、`shiftPairAt`{.Agda} によりそれと結ばれる `E'`{.Agda} の成員を与える。`shiftPairAt-adequate`{.Agda} と `shift-path`{.Agda} により、この成員は `y`{.Agda} に等しい。
 <!--/-->
 
 ```agda
-        (λ { (i , v , epv , ep'v) →
-          subst (λ z → ⟨ z ∈ E' ⟩)
-            (ep'v
-             ∙ shift-path (sym epv)
+    byKey (suc i₀) eq = recΩ (y ∈ E')
+      (λ t₁ → recΩ (y ∈ E')
+        (λ t₂ →
+          subst (_∈ᵗ E')
+            (t₂ .snd .snd .snd
+             ∙ shift-path (sym (t₂ .snd .snd .fst))
              ∙ eq)
-```
-
-<!--en-->
-One input was still missing. The shift clause is a satisfaction statement evaluated in an environment whose second slot must hold the old entry `pr (# (toℕ i₀)) (g i₀)` itself, and the second clause of the formula supplies the corresponding membership. This is where the lookup lemma is spent: at the key for `i₀` the graph of `g` holds exactly `g i₀`, and the canonical fiber consisting of the index and `refl` witnesses that membership. Transporting it along the hypothesis that the old set equals the graph of `g` turns it into membership in the encoded environment.
-<!--zh-->
-还差一个输入。移位子句是一条满足陈述，它所在环境的第二槽必须真的存放旧条目 `pr (# (toℕ i₀)) (g i₀)` 本身，而公式的第二条子句提供相应的成员关系。查值引理正是在此处被使用：在 `i₀` 的键处，`g` 的图恰好存放 `g i₀`，由索引与 `refl` 组成的典范纤维见证这条成员关系。沿「旧集合等于 `g` 的图」这条假设搬运，便把它变成编码环境中的成员关系。
-<!--ja-->
-まだ一つ入力が欠けていた。ずらしの節は充足の主張であり、その評価に使われる環境の第 2 スロットには、古い項目 `pr (# (toℕ i₀)) (g i₀)` そのものが入っていなければならない。この対応する所属を論理式の第二の節が供給する。参照の補題が使われるのはまさにここである。`i₀` の鍵の位置で `g` のグラフはちょうど `g i₀` を保持し、添字と `refl` からなる正準なファイバーがその所属を証する。これを「古い集合は `g` のグラフに等しい」という仮定に沿って輸送すれば、符号化された環境への所属になる。
-<!--/-->
-
-```agda
-            p'∈E' })
-        (subst ⟨_⟩
-          (shiftPairAt-adequate zero (suc zero) (p' ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ)) sh) })
+            (t₁ .snd .fst))
+        (subst ⟨_⟩♯
+          (shiftPairAt-adequate zero (suc zero) (t₁ .fst ∷ pr (# (toℕ i₀)) (g i₀) ∷ γ))
+          (t₁ .snd .snd)))
       (h₂ (pr (# (toℕ i₀)) (g i₀))
-          (subst (λ z → ⟨ pr (# (toℕ i₀)) (g i₀) ∈ z ⟩) (sym hE) ∣ lift i₀ , refl ∣₁))
+          (subst (pr (# (toℕ i₀)) (g i₀) ∈ᵗ_) (sym hE) ∣ lift i₀ , refl ∣♯))
 ```
 
 <!--en-->
-With both inclusions established, the forward direction of the adequacy lemma is a single appeal to extensionality of the cumulative hierarchy: two sets with the same members are equal. The three clauses of the formula supply, for each element `y`, the two directions of the membership comparison: from a member of the new set into the graph of the extended assignment, and back. Read in this direction, satisfaction of the formula is converted into an equality of encoded graphs. The remaining direction of the lemma constructs the satisfaction from such an equality.
+Extensionality combines the two inclusions. The third conjunct of satisfaction is the hypothesis of `classify`{.Agda}, and the first two conjuncts are the hypotheses of `covered`{.Agda}.
 <!--zh-->
-两个包含都建立之后，充分性引理的正向只需一次引用累积层级的外延性：元素相同的两个集合相等。公式的三条子句对每个元素 `y` 给出成员关系比较的两个方向：从新集合的元素到扩张后赋值的图，再从图回到新集合。沿这个方向读，公式的满足被转换成编码图之间的相等。引理剩下的方向则从这样的相等构造满足关系。
+外延性把两个包含合起来。满足关系的第三个合取项是 `classify`{.Agda} 的假设，前两个合取项是 `covered`{.Agda} 的假设。
 <!--ja-->
-両方の包含が確立されれば、妥当性補題の順方向は累積階層の外延性への一度の訴えで済む。同じ元を持つ二つの集合は等しいからである。論理式の三つの節が、各要素 `y` に対して所属の比較の二方向を与える。新しい集合の要素から拡張後の割当てのグラフへ、そしてグラフから新しい集合へ、という方向である。この方向に読めば、論理式の充足は符号化されたグラフの間の等式へと変換される。補題の残りの方向は、そのような等式から充足を構成する。
+外延性が二つの包含を結ぶ。充足関係の第三の連言肢は `classify`{.Agda} の仮定であり、最初の二つの連言肢は `covered`{.Agda} の仮定である。
 <!--/-->
 
 ```agda
-  fwd : ⟨ γ ⊨ consAt e' m e ⟩ → E' ≡ env G'
-  fwd (h₁ , h₂ , h₃) = extensionalV
-    (λ y → ⇔toPath (classify h₃ y) (covered h₁ h₂ y))
+  fwd : ⟨ γ ⊨ consAt e' m e ⟩♯ → E' ≡ env G'
+  fwd h = extensionality E' (env G') (classify (h .snd .snd)) (covered (h .fst) (h .snd .fst))
+```
 
-  bwd : E' ≡ env G' → ⟨ γ ⊨ consAt e' m e ⟩
+<!--en-->
+For the backward direction, suppose that `E'`{.Agda} equals `env G'`{.Agda}. The proof must supply a witness for each of the three conjuncts of the formula. The conjuncts use the following entries.
+
+- The tagged entry `pr (# 0) M`{.Agda} belongs to `E'`{.Agda} through the index `lift zero`{.Agda}, and it satisfies `tag0At`{.Agda} by `tag0At-adequate`{.Agda}.
+- For an entry `p`{.Agda} of `E`{.Agda} with index `lower (t .fst)`{.Agda}, the witness is the entry of `E'`{.Agda} at the successor index, and `shiftPairAt-adequate`{.Agda} certifies the relation with the pair `# (toℕ (lower (t .fst))) , g (lower (t .fst))`{.Agda}.
+- For an entry of `E'`{.Agda}, the local function `byKey'`{.Agda} considers its index: zero gives the tagged alternative, and a successor index gives the shift of an entry of `E`{.Agda}.
+
+**Lemma** (`byKey'`{.Agda}) An entry `p'`{.Agda} of `E'`{.Agda} with index `j`{.Agda} satisfies `tag0At`{.Agda} or is the shift of an entry of `E`{.Agda}, in the sense of the sheaf existential.
+<!--zh-->
+反向时，设 `E'`{.Agda} 等于 `env G'`{.Agda}。证明要为公式的三个合取项各给出一个见证，用到的条目如下。
+
+- 标记条目 `pr (# 0) M`{.Agda} 经下标 `lift zero`{.Agda} 属于 `E'`{.Agda}，并由 `tag0At-adequate`{.Agda} 满足 `tag0At`{.Agda}。
+- 对 `E`{.Agda} 的条目 `p`{.Agda}，其下标为 `lower (t .fst)`{.Agda}，见证是 `E'`{.Agda} 在后继下标处的条目，而 `shiftPairAt-adequate`{.Agda} 以有序对 `# (toℕ (lower (t .fst))) , g (lower (t .fst))`{.Agda} 担保这个关系。
+- 对 `E'`{.Agda} 的条目，局部函数 `byKey'`{.Agda} 考察它的下标：下标为零给出标记选项，后继下标给出 `E`{.Agda} 某个条目的移位。
+
+**引理** (`byKey'`{.Agda}) `E'`{.Agda} 中下标为 `j`{.Agda} 的条目 `p'`{.Agda}，或者满足 `tag0At`{.Agda}，或者在层化存在量化的意义下是 `E`{.Agda} 某个条目的移位。
+<!--ja-->
+逆方向では、`E'`{.Agda} が `env G'`{.Agda} に等しいとする。証明は、論理式の三つの連言肢のそれぞれに証人を与えなければならない。用いる項目は次のとおりである。
+
+- タグ付き項目 `pr (# 0) M`{.Agda} は添字 `lift zero`{.Agda} を通して `E'`{.Agda} に属し、`tag0At-adequate`{.Agda} により `tag0At`{.Agda} を満たす。
+- 添字が `lower (t .fst)`{.Agda} である `E`{.Agda} の項目 `p`{.Agda} に対しては、証人は後者の添字での `E'`{.Agda} の項目であり、`shiftPairAt-adequate`{.Agda} が対 `# (toℕ (lower (t .fst))) , g (lower (t .fst))`{.Agda} によってこの関係を保証する。
+- `E'`{.Agda} の項目に対しては、局所関数 `byKey'`{.Agda} がその添字を調べる。零ならタグ付きの選択肢が、後者の添字なら `E`{.Agda} のある項目の移動が得られる。
+
+**補題** (`byKey'`{.Agda}) 添字が `j`{.Agda} である `E'`{.Agda} の項目 `p'`{.Agda} は、`tag0At`{.Agda} を満たすか、層化存在量化の意味で `E`{.Agda} のある項目の移動である。
+<!--/-->
+
+```agda
+  bwd : E' ≡ env G' → ⟨ γ ⊨ consAt e' m e ⟩♯
   bwd e'eq =
-```
-
-<!--en-->
-The backward direction starts from a path identifying the new set with the graph of the extended assignment and builds the three satisfaction clauses directly. The first clause exhibits the entry at key zero: membership in the graph at index zero holds by the defining equation of `cons`, and the assumed path transfers it to membership in the new set. The tagged-entry clause then holds outright, since the entry with the empty tag and the value `M` is by construction the pair `pr ∅ M`, and the numeral of zero is the empty set.
-<!--zh-->
-反向从把新集合与扩张后赋值的图等同起来的那条路径出发，直接构造三条满足子句。第一条给出键零处的条目：按 `cons` 的定义等式，图在索引零处的成员关系成立，而假定的路径把它转移到新集合中的成员关系。带标签条目的子句随后直接成立，因为带空标签、值为 `M` 的条目按构造就是对 `pr ∅ M`，而零的数码就是空集。
-<!--ja-->
-逆方向は、新しい集合を拡張後の割当てのグラフと同一視するパスから出発し、三つの充足の節を直接構成する。第一の節は鍵 0 の項目を示す。`cons` の定義等式によりグラフの添字 0 での所属は成り立ち、仮定のパスがそれを新しい集合への所属へ移す。タグ付き項目の節はそのまま成り立つ。空のタグと値 `M` を持つ項目は構成上対 `pr ∅ M` であり、0 の数項は空集合だからである。
-<!--/-->
-
-```agda
       ∣ pr (# 0) M
-      , subst (λ z → ⟨ pr (# 0) M ∈ z ⟩) (sym e'eq) ∣ lift zero , refl ∣₁
-      , subst ⟨_⟩ (sym (tag0At-adequate zero (suc m) (pr (# 0) M ∷ γ))) refl ∣₁
-    , (λ p p∈E → rec₁
-        ⟨ (p ∷ γ) ⊨ ∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero)) ⟩isProp
-```
-
-<!--en-->
-The second clause must produce, for every member of the old environment, its shifted counterpart inside the new set. The member's membership transports along the hypothesis to the graph of `g`, where the lookup lemma reads off an index and the equation identifying the entry with the member. The shifted entry is then the pair with the successor numeral as key and the same value; its membership in the new set again comes from the graph of the extended assignment, at the successor index, transferred through the assumed path. What remains is the satisfaction certificate for the shift formula itself.
-<!--zh-->
-第二条子句要对旧环境的每个元素给出它在新集合中的移位对应物。该元素的成员关系沿假设搬运到 `g` 的图中，在那里查值引理读出一个索引以及把条目与该元素等同的等式。移位后的条目于是是以后继数码为键、值不变的对；它在新集合中的成员关系同样来自扩张后赋值的图，位于后继索引处，再经假定的路径转移。剩下的只是移位公式本身的满足证书。
-<!--ja-->
-第二の節は、古い環境の各要素に対して、新しい集合の内側へそのずらされた対応物を生産しなければならない。その要素の所属は仮定に沿って `g` のグラフへ輸送され、そこで参照の補題が添字と、項目をその要素と同一視する等式を読み取る。ずらされた項目は、後続の数項を鍵とし値を保つ対である。新しい集合へのその所属も同様に、拡張後の割当てのグラフの後続の添字で成り立ち、仮定のパスを通して移される。残るのはずらしの論理式そのものの充足の証明である。
-<!--/-->
-
-```agda
-        (λ { (li , peq) →
-          ∣ pr (# (suc (toℕ (lower li)))) (g (lower li))
-          , subst (λ z → ⟨ pr (# (suc (toℕ (lower li)))) (g (lower li)) ∈ z ⟩)
-              (sym e'eq) ∣ lift (suc (lower li)) , refl ∣₁
-          , subst ⟨_⟩
-```
-
-<!--en-->
-The certificate is produced by running the shift adequacy lemma backwards. Its reading of the formula asks for an index, a value, and two equations: one identifying the old entry with the pair at the index found by lookup, and one saying that the shifted pair is the shifted entry itself, which holds by computation. Because the adequacy statement is an equality of propositions, transporting `refl` along it yields the required satisfaction, and the second clause of the formula is complete for this member.
-<!--zh-->
-该证书靠反向运行移位的充分性引理得到。引理对公式的解读要求一个索引、一个值和两条等式：一条把旧条目与查值所得索引处的对等同；另一条说移位后的对就是移位后的条目本身，这一点按计算成立。由于充分性陈述是命题之间的相等，沿它搬运 `refl` 便得所需的满足，公式的第二条子句对该元素宣告完成。
-<!--ja-->
-この証明は、ずらしの妥当性補題を逆向きに走らせることで得られる。補題による論理式の読みは、添字、値、そして二つの等式を要求する。一方は古い項目を、参照が見つけた添字の位置の対と同一視し、もう一方はずらされた対がずらされた項目そのものであると言う。これは計算によって成り立つ。妥当性の主張は命題の間の等式なので、それに沿って `refl` を輸送すれば必要な充足が得られ、この要素に対して論理式の第二の節が完成する。
-<!--/-->
-
-```agda
+      , subst (pr (# 0) M ∈ᵗ_) (sym e'eq) ∣ lift zero , refl ∣♯
+      , subst ⟨_⟩♯ (sym (tag0At-adequate zero (suc m) (pr (# 0) M ∷ γ))) refl ∣♯
+    , (λ p p∈E → recΩ ((p ∷ γ) ⊨ ∃̇∈ (var (suc e')) (shiftPairAt zero (suc zero)))
+        (λ t →
+          ∣ pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst)))
+          , subst (pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst))) ∈ᵗ_)
+              (sym e'eq) ∣ lift (suc (lower (t .fst))) , refl ∣♯
+          , subst ⟨_⟩♯
               (sym (shiftPairAt-adequate zero (suc zero)
-                (pr (# (suc (toℕ (lower li)))) (g (lower li)) ∷ p ∷ γ)))
-              ∣ # (toℕ (lower li)) , g (lower li) , sym peq , refl ∣₁ ∣₁ })
-        (subst (λ z → ⟨ p ∈ z ⟩) hE p∈E))
-    , (λ p' p'∈E' → rec₁ squash₁
-```
-
-<!--en-->
-The third clause is the classification clause: every member of the new environment must satisfy one of the two tagged clauses, merely. To use it, a member `p'` of `E'` is first transported along the path `e'eq` into membership in the encoded graph `env G'`, which is truncated fiber data: an index `j` and the equation `pr (# (toℕ j)) (G' j) ≡ p'` saying that the entry at that key is `p'`. The proof now splits on the index, because the consed graph has exactly two kinds of entries, one for each equation defining `cons`. Since the goal is a truncated disjunction of two propositions, each case may return its clause under the corresponding disjunct, and the truncation wraps the case distinction.
-<!--zh-->
-第三条子句是分类子句：新环境的每个元素都必须**仅仅**满足两条带标签子句之一。为使用它，先把 `E'` 的元素 `p'` 沿路径 `e'eq` 搬运为编码图 `env G'` 中的成员关系，那是截断的纤维数据：一个索引 `j`，以及说该键处条目等于 `p'` 的等式 `pr (# (toℕ j)) (G' j) ≡ p'`。随后按索引分情形，因为 cons 后的图恰有两类条目，对应定义 `cons` 的两条等式。由于目标是一个由两个命题组成的截断析取，每个情形都可以在相应析取支下给出自己的子句，而截断把情形划分包裹起来。
-<!--ja-->
-第三の節は分類の節である。新しい環境のすべての要素が、タグ付きの二つの節のいずれかを命題的に満たさねばならない。これを使うには、まず `E'` の要素 `p'` をパス `e'eq` に沿って符号化グラフ `env G'` への所属へ輸送する。これは切り捨てられたファイバーデータ、すなわちインデックス `j` と、その鍵の項目が `p'` に等しいという等式 `pr (# (toℕ j)) (G' j) ≡ p'` である。続いてインデックスで場合分けする。cons 後のグラフの項目は、`cons` を定義する二つの等式に対応して、ちょうど二種類あるからである。目標は二つの命題からなる切り捨てられた選言なので、各場合は対応する選言肢の下で自らの節を返すことができ、切り捨てが場合分けを包み込む。
-<!--/-->
-
-```agda
-        (λ { (lj , eq) → byKey' p' (lower lj) eq })
-        (subst (λ z → ⟨ p' ∈ z ⟩) e'eq p'∈E'))
+                (pr (# (suc (toℕ (lower (t .fst))))) (g (lower (t .fst))) ∷ p ∷ γ)))
+              ∣ # (toℕ (lower (t .fst))) , g (lower (t .fst)) , sym (t .snd) , refl ∣♯ ∣♯)
+        (subst (p ∈ᵗ_) hE p∈E))
+    , (λ p' p'∈E' → recΩ ((p' ∷ γ) ⊨ (tag0At zero (suc m)
+                          ∨̇ (∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero))))
+        (λ t → byKey' p' (lower (t .fst)) (t .snd))
+        (subst (p' ∈ᵗ_) e'eq p'∈E'))
     where
-    byKey' : (p' : V ℓ) (j : Fin (suc k))
+```
+
+<!--en-->
+The remaining local function `byKey'`{.Agda} has the following statement.
+<!--zh-->
+剩下的局部函数 `byKey'`{.Agda} 的陈述如下。
+<!--ja-->
+残りの局所関数 `byKey'`{.Agda} の主張は次のとおりである。
+<!--/-->
+
+```agda
+    byKey' : (p' : V♯) (j : Fin (suc k))
            → pr (# (toℕ j)) (G' j) ≡ p'
+           → ∥ ⟨ (p' ∷ γ) ⊨ tag0At zero (suc m) ⟩♯
+             ⊎ ⟨ (p' ∷ γ) ⊨ ∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero) ⟩♯ ∥♯[ ℓ ]
 ```
 
 <!--en-->
-At index zero the entry of `G'` is the new one: the equation is `pr (# 0) M ≡ p'`. This is the statement, up to the direction of the path, that `p'` carries the empty tag with value `M`. The adequacy lemma for the tagged reader identifies its satisfaction proposition with the equality `⟦ var zero ⟧ (p' ∷ γ) ≡ pr ∅ M`, and `# 0` computes to `∅`. So the reversed equation, transported along the adequacy path, yields the left disjunct.
+At index zero, the entry is the tagged pair, and the left alternative follows from `tag0At-adequate`{.Agda}.
 <!--zh-->
-索引零处 `G'` 的条目是新条目：等式为 `pr (# 0) M ≡ p'`。在调整路径方向之后，这恰好是说 `p'` 带有以 `M` 为值的空标签。带标签读式的充分性引理把其满足命题等同于等式 `⟦ var zero ⟧ (p' ∷ γ) ≡ pr ∅ M`，而 `# 0` 计算为 `∅`。于是取反向的等式、沿充分性路径搬运，便得到左边的析取支。
+在下标零处，条目是标记的有序对，左选项由 `tag0At-adequate`{.Agda} 得出。
 <!--ja-->
-インデックス 0 における `G'` の項目は新しい項目で、等式は `pr (# 0) M ≡ p'` である。パスの向きを整えれば、これは `p'` が値 `M` を伴う空のタグを持つという主張そのものである。タグ付き読み取りの妥当性補題はその充足命題を等式 `⟦ var zero ⟧ (p' ∷ γ) ≡ pr ∅ M` と同一視し、`# 0` は `∅` に計算される。そこで逆向きの等式を妥当性のパスに沿って輸送すれば、左の選言肢が得られる。
+添字零では、項目はタグ付きの対であり、左の選択肢は `tag0At-adequate`{.Agda} から従う。
 <!--/-->
 
 ```agda
-           → ∥ ⟨ (p' ∷ γ) ⊨ tag0At zero (suc m) ⟩
-             ⊎ ⟨ (p' ∷ γ) ⊨ ∃̇∈ (var (suc e)) (shiftPairAt (suc zero) zero) ⟩ ∥₁
     byKey' p' zero eq =
-      ∣ inl (subst ⟨_⟩ (sym (tag0At-adequate zero (suc m) (p' ∷ γ))) (sym eq)) ∣₁
+      ∣ inl (subst ⟨_⟩♯ (sym (tag0At-adequate zero (suc m) (p' ∷ γ))) (sym eq)) ∣♯
+```
+
+<!--en-->
+At `suc i₀`{.Agda}, the entry is the shift of the pair `pr (# (toℕ i₀)) (g i₀)`{.Agda}, which belongs to `E`{.Agda} by `hE`{.Agda} and is related to `p'`{.Agda} by `shiftPairAt-adequate`{.Agda}. This is the right alternative.
+<!--zh-->
+在 `suc i₀`{.Agda} 处，条目是有序对 `pr (# (toℕ i₀)) (g i₀)`{.Agda} 的移位，这个有序对由 `hE`{.Agda} 属于 `E`{.Agda}，并由 `shiftPairAt-adequate`{.Agda} 与 `p'`{.Agda} 相联系。这是右选项。
+<!--ja-->
+`suc i₀`{.Agda} では、項目は対 `pr (# (toℕ i₀)) (g i₀)`{.Agda} の移動であり、その対は `hE`{.Agda} により `E`{.Agda} に属し、`shiftPairAt-adequate`{.Agda} により `p'`{.Agda} と結ばれる。これが右の選択肢である。
+<!--/-->
+
+```agda
     byKey' p' (suc i₀) eq =
-```
-
-<!--en-->
-At a successor index, the entry of `G'` is a shifted old entry, and the right disjunct must certify this with the shift formula. The fiber the shift formula asks for has five components, of which the index-as-set and the value slot are straightforward. The old entry slot needs `pr (# (toℕ i₀)) (g i₀)` to be a member of the old environment, which follows from `lookup-spec`: at index `i₀` of `env g`, the entry at that key is the pair with value `g i₀`, and this membership is transported along `hE` into membership in `E`. The shifted entry slot is filled by the numeral-keyed entry `pr (# (toℕ i₀)) (g i₀)` itself, which by `eq` equals `p'`, up to orientation.
-<!--zh-->
-后继索引处，`G'` 的条目是一个移位后的旧条目，右边的析取支必须用移位公式给出证书。移位公式要求的纤维有五个分量，其中「作为集合的索引」与值槽是直接的。旧条目槽需要 `pr (# (toℕ i₀)) (g i₀)` 属于旧环境，这由 `lookup-spec` 得到：在 `env g` 的索引 `i₀` 处，该键的条目正是以 `g i₀` 为值的对，再沿 `hE` 搬运即得 `E` 中的成员关系。移位条目槽由以数码为键的条目 `pr (# (toℕ i₀)) (g i₀)` 本身填入，按 `eq` 它等于 `p'` (方向待调整)。
-<!--ja-->
-後続インデックスでは、`G'` の項目はずらされた旧項目であり、右の選言肢は shift 式による証明を与えねばならない。shift 式が要求するファイバーは五つの成分を持ち、そのうち集合としてのインデックスと値のスロットは直接である。旧項目のスロットは `pr (# (toℕ i₀)) (g i₀)` が旧環境に属することを必要とするが、これは `lookup-spec` から従う。`env g` のインデックス `i₀` では、その鍵の項目が値 `g i₀` を持つ対であり、これを `hE` に沿って輸送すれば `E` への所属になる。ずらした項目のスロットは、数項を鍵とする項目 `pr (# (toℕ i₀)) (g i₀)` そのもので埋められ、`eq` により (向きを除けば)`p'` と等しくなる。
-<!--/-->
-
-```agda
       ∣ inr ∣ pr (# (toℕ i₀)) (g i₀)
-            , subst (λ z → ⟨ pr (# (toℕ i₀)) (g i₀) ∈ z ⟩) (sym hE)
-                ∣ lift i₀ , refl ∣₁
-            , subst ⟨_⟩
+            , subst (pr (# (toℕ i₀)) (g i₀) ∈ᵗ_) (sym hE)
+                ∣ lift i₀ , refl ∣♯
+            , subst ⟨_⟩♯
                 (sym (shiftPairAt-adequate (suc zero) zero
-```
-
-<!--en-->
-The two remaining paths complete the fiber. The old-entry path is definitional: the chosen index and value are exactly the numeral of `i₀` and `g i₀`. The shifted path is the reversed `eq`, since the shifted entry is required to equal the candidate pair with the successor key, and that pair is `p'` by assumption. Running the adequacy lemma of `shiftPairAt (suc zero) zero` backwards converts the assembled fiber into its satisfaction, which sits in the right disjunct. Both branches of the case split thus supply their clause merely, exactly as the truncated disjunction of the third clause demands.
-<!--zh-->
-剩下的两条路径补全纤维。旧条目路径是定义性的：所选的索引与值恰是 `i₀` 的数码与 `g i₀`。移位路径取反向的 `eq`，因为移位条目须等于以后继键构成的那个对，而按假定它就是 `p'`。反向运行 `shiftPairAt (suc zero) zero` 的充分性引理，把装配好的纤维转换为它的满足关系，置于右边析取支之下。于是情形划分的两个分支都只是「仅仅」给出各自的子句，恰如第三条子句的截断析取所要求的那样。
-<!--ja-->
-残る二つのパスがファイバーを完成させる。旧項目のパスは定義的である。選ばれたインデックスと値は、ちょうど `i₀` の数項と `g i₀` だからである。ずらしのパスは逆向きの `eq` を取る。ずらされた項目は後続の鍵を持つ対と等しくなければならず、仮定によりその対は `p'` だからである。`shiftPairAt (suc zero) zero` の妥当性補題を逆向きに走らせると、組み立てたファイバーはその充足に変換され、右の選言肢の下に置かれる。こうして場合分けの両分岐は、第三の節の切り捨てられた選言が求めるとおり、それぞれの節を命題的に与えるだけにとどまる。
-<!--/-->
-
-```agda
                   (pr (# (toℕ i₀)) (g i₀) ∷ p' ∷ γ)))
-                ∣ # (toℕ i₀) , g i₀ , refl , sym eq ∣₁ ∣₁ ∣₁
+                ∣ # (toℕ i₀) , g i₀ , refl , sym eq ∣♯ ∣♯ ∣♯
 ```
-
-<!--en-->
-## Recap
-
-The chapter turned the two environment operations that satisfaction clauses need into statements about sets: looking a value up, and extending an assignment under a quantifier.
-
-The encoding itself is `env`, which stores an assignment as the graph of numeral-keyed pairs, and `lookup-spec` shows the graph is functional: membership of a pair at key `i` holds exactly when its value is `g i`. On the operation side, `sucAt` characterizes the von Neumann successor of a set by the three membership clauses the language can express, and `shiftPairAt` recognizes a single renumbered entry. `consAt` assembles these into the whole transformation: assuming the old slot is the graph of `g`, satisfaction of the formula is the equality of the new slot with the graph of `cons M g`, proved by two inclusions compared through set extensionality, with the truncated witnesses eliminated only into propositions.
-<!--zh-->
-## 小结
-
-本章把满足关系子句所需的两种环境操作化为关于集合的陈述：查出一个值，以及在量词之下扩张赋值。
-
-编码本身是 `env`，它把赋值存成以数码为键的对的图，而 `lookup-spec` 证明该图是函数性的：一个对在键 `i` 处属于图，恰在其值为 `g i` 时成立。在运算一侧，`sucAt` 用语言所能表达的三条成员关系子句刻画一个集合的 von Neumann 后继，`shiftPairAt` 识别单个重编号的条目。`consAt` 把这些装配成整个变换：在旧槽位等于 `g` 的图的假设下，公式的满足就是新槽位与 `cons M g` 的图的相等，其证明由两个包含经集合外延性比较而成，截断的见证只被消除进命题。
-<!--ja-->
-## まとめ
-
-本章は、充足関係の各節が必要とする二つの環境操作、すなわち値の参照と、量化子の下での割当ての拡張を、集合についての主張に変えた。
-
-符号化そのものは `env` であり、割当てを数項を鍵とする対のグラフとして格納する。`lookup-spec` はこのグラフが関数的であることを示す。ある対が鍵 `i` の位置でグラフに属するのは、その値が `g i` であるとき、そのときに限る。操作の側では、`sucAt` が言語で表現できる三つの所属の節によって集合の von Neumann 後者を特徴づけ、`shiftPairAt` が番号付け替えされた一つの項目を認識する。`consAt` はこれらを変換全体へ組み立てる。旧スロットが `g` のグラフに等しいという仮定のもとで、論理式の充足は、新しいスロットと `cons M g` のグラフとの等式であり、その証明は二つの包含を集合の外延性で比較するもので、切り捨てられた証人は命題の中へのみ消除される。
-<!--/-->

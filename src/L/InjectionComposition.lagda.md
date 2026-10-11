@@ -12,193 +12,109 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.InjectionComposition {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.InjectionComposition {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax
-  using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr; pr-inj )
-open import V.Presentation {ℓ} using ( member; fiber; ↪-inj )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd )
-open import L.Ordinal {ℓ} using ( ω-ord; #∈ω )
-import L.Ordinal.SquareLaw {ℓ} lem as SQ
-open import L.Recursion {ℓ} lem using ( smallDom )
-open import L.Axioms.Full {ℓ} lem using ( hasSeparationL )
-open import L.Coding.Model {ℓ} using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out; domAt-intro )
-open import L.Coding.Model {ℓ} using ( appC; appC-adequate ) public
-open import L.Coding.Injection {ℓ} lem
-  using ( injAt; injAt-out; injAt-in; module Small )
-open import L.Cardinal {ℓ} lem using ( InjCode; InjL )
-open import L.DefinableInjection {ℓ} lem
-  using ( DefinableMap ) renaming ( module Inj to DefinableInj )
-```
-
-<!--en-->
-
-This chapter develops two constructions of coded injections inside `L` and proves one exclusion. First, two coded injections compose: the composite is the graph relating `x` to `z` when some intermediate `y` has `(x, y)` in the first graph and `(y, z)` in the second. Second, an inclusion of sets is coded by the identity map on the smaller set, whose graph is the set of ordered pairs defined by equality: the pairs `(x, y)` with `y = x`. Finally, no injection exists from `ω` into the square of a finite ordinal.
-<!--zh-->
-
-本章在 `L` 内部发展两种编码单射的构造，并证明一个排除。其一，两个编码单射的复合：当某个中间值 `y` 使 `(x, y)` 落在第一个图、`(y, z)` 落在第二个图时，复合图把 `x` 关联到 `z`。其二，集合的包含由较小集合上的恒等映射编码，其图是由相等定义的有序对集合：即满足 `y = x` 的那些对 `(x, y)`。最后，从 `ω` 到有限序数平方的单射不存在。
-<!--ja-->
-
-本章は、`L` の内部で符号化された単射の構成を二つ発展させ、一つの排除を証明する。第一に、二つの符号化された単射の合成である。ある中間の `y` が `(x, y)` を最初のグラフに、`(y, z)` を第二のグラフに持つとき、合成のグラフは `x` を `z` に関係付ける。第二に、集合の包含は、小さい方の集合上の恒等写像によって符号化される。そのグラフは、等号で定義される順序対の集合、すなわち `y = x` を満たす対 `(x, y)` の全体である。最後に、`ω` から有限順序数の平方への単射は存在しない。
-<!--/-->
-
-```agda
-open import Cubical.HITs.PropositionalTruncation using ( rec2 )
-```
-
-<!--en-->
-Properties and applications of graphs are expressed by formulas of the model language. Each variable slot is read against a list of elements, and satisfaction is the semantics of the structures. Two structures are in play. The ambient hierarchy supplies the sets; the constructible structure supplies the carrier inside which the graphs live and are read.
-<!--zh-->
-图的性质与应用由模型语言的公式表达。每个变元空位对照一列元素读取，满足关系即结构的语义。这里有两个结构。外围层级提供集合本身；可构造结构提供图所居、被读取的载体。
-<!--ja-->
-グラフの性質と適用は、モデル言語の論理式によって表される。各変数の枠は要素の列に対して読まれ、充足が構造の意味論となる。二つの構造が現れる。周囲の階層が集合を供給し、構成可能構造がグラフの住み、読まれる台を供給する。
-<!--/-->
-
-<!--en-->
-Ordered pairs of ambient sets are coded by a pairing operation whose two components are recoverable: equal codes have equal components. Small sets come with presentations, an index type embedded into the hierarchy, so that facts about presented elements transfer to facts about indices. Constructibility is a predicate with downward closure along membership: a member of a constructible set is constructible.
-<!--zh-->
-外围集合的有序对由一个配对运算编码，其两个分量皆可恢复：相等的码有相等的分量。小集合带有呈现，即嵌入层级的索引类型，因此关于被呈现元素的事实可转移为关于索引的事实。可构造性是沿成员关系向下封闭的谓词：可构造集合的元素是可构造的。
-<!--ja-->
-周囲の集合の順序対は、二つの成分が復元できる対の演算で符号化される。等しい符号は等しい成分をもつ。小さな集合には提示が伴い、階層へ埋め込まれた索引型によって、提示された要素についての事実が索引についての事実へ移る。構成可能性は、所属に沿って下方閉な述語である。構成可能な集合の要素は構成可能である。
-<!--/-->
-
-<!--en-->
-Four materials carry the chapter. The ordinal `ω` with the fact that its members are exactly the numerals. The finite dictionary between numerals and finite sets, with its abstract chase argument. The small-domain principle, which bounds any small family of constructible sets by a single stage. And separation inside `L`, available for formulas of arbitrary complexity, which carves every relation below out of a shared bound.
-<!--zh-->
-四项材料支撑全章。序数 `ω`，连同「其元素恰为数码」的事实。数码与有限集之间的有限词典，及其抽象追逐论证。小域原理：把由可构造集合组成的任何小族界于单一层。以及 `L` 内部的分离，对任意复杂度的公式可用，下文的每个关系都由此从公共界中刻出。
-<!--ja-->
-四つの材料が本章を支える。序数 `ω` と、その要素がちょうど数項であるという事実。数項と有限集合の間の有限の対応辞と、その抽象的な追跡論法。小さな定義域の原理、すなわち構成可能集合の小さな族を一つの段階で抑えるもの。そして `L` 内部の分出であり、任意の複雑さの論理式に使えるので、以下のどの関係も共有の上界から刻み出される。
-<!--/-->
-
-```agda
-open SQ using ( module FiniteBase )
-```
-
-<!--en-->
-Inside `L`, the application atoms of the language are read at constants: a graph applied to arguments is again a formula, and this reading is faithful. The three formula conditions of an injection each have an introduction and an elimination form under these atoms. A coded injection can also be read back as a genuine function between the presentations of its domain and codomain.
-<!--zh-->
-在 `L` 内部，语言的应用原子在常元处读取：图施于参数后仍是公式，且该读取是忠实的。单射的三条公式条件在这些原子下各有引入与消去两种形式。编码单射还可读回为其定义域与陪域的呈现之间的真正函数。
-<!--ja-->
-`L` の内部では、言語の適用のアトムは定数のもとで読まれる。グラフに引数を適用したものは再び論理式であり、この読みは忠実である。単射の三つの論理条件は、これらのアトムのもとでそれぞれ導入と除去の形をもつ。符号化された単射は、定義域と終域の提示の間の本物の関数として読み戻すこともできる。
-<!--/-->
-
-<!--en-->
-The code of an injection is the graph together with all four conditions: single-valuedness, domain totality, and injectivity as formulas read over the domain, plus the range clause stated in the meta-language. The internal injection relation `InjL`{.Agda} asserts, merely, that such a graph with its four conditions exists. The definable-injection construction converts a map given with a defining formula into such a code.
-<!--zh-->
-单射的码是图连同全部四项条件：单值性、定义域上的全域性、单射性作为在定义域上读取的公式，外加以元语言陈述的值域条款。内部单射关系 `InjL`{.Agda} 仅仅地断言：这样的图连同其四项条件存在。可定义单射构造把连同定义公式一起给出的映射变成这样的码。
-<!--ja-->
-単射の符号とは、グラフに四条件のすべてを合わせたものである。すなわち、定義域の上で読まれる論理式としての一価性・定義域の全域性・単射性と、メタ言語で述べられる値域の条項である。内部単射の関係 `InjL`{.Agda} は、そのようなグラフと四条件が、単に、存在すると主張する。定義可能な単射の構成は、定義の論理式とともに与えられた写像をそのような符号へ変える。
-<!--/-->
-
-<!--en-->
-Internal existence is asserted through propositional truncation: a statement holds without a selected witness, and truncated statements eliminate only into propositions. The empty type and the natural numbers bound the finite argument below from both sides.
-<!--zh-->
-内部存在经命题截断来断言：陈述成立而无需选定见证，截断后的陈述只能消去到命题。空类型与自然数从两端抑住下文的有限论证。
-<!--ja-->
-内部の存在は命題的切り詰めによって主張される。主張は証人を選ばずに成り立ち、切り詰められた主張は命題へしか消去できない。空の型と自然数が、後の有限の議論を両側から抑える。
-<!--/-->
-
-<!--en-->
-A path between sets yields an equivalence between their presentation types, along which functions and injections can be moved. When proving injectivity, `retEq e x` supplies the round-trip path `invEq e (equivFun e x) ≡ x`, so a recovered preimage can be identified with the original input. The ambient hierarchy is the carrier on which every membership statement of the chapter is read.
-<!--zh-->
-集合之间的路径给出呈现类型之间的等价，函数与单射可沿这份等价搬运。证明单射性时，`retEq e x` 提供往返路径 `invEq e (equivFun e x) ≡ x`，从而把恢复出的原像与原来的输入等同。外围层级是本章一切成员关系陈述所读取的载体。
-<!--ja-->
-集合間のパスは提示型間の同値を与え、それに沿って関数と単射を移せる。単射性の証明では、`retEq e x` が往復のパス `invEq e (equivFun e x) ≡ x` を与え、復元した原像を元の入力と同一視できる。周囲の階層は、本章のすべての所属の主張が読まれる台である。
-<!--/-->
-
-```agda
-open import Cubical.Foundations.Equiv using ( retEq )
-open import Cubical.Foundations.Univalence using ( pathToEquiv )
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_; setIsSet )
-```
-
-<!--en-->
-The hierarchy builds successors and limits alike: the successor operation adds one element to a set, and the infinity set `ω` collects the numerals, one per finite ordinal.
-<!--zh-->
-层级同样地构造后继与极限：后继运算向集合添入一个元素，无穷集合 `ω` 收集诸数码，每个有限序数一个。
-<!--ja-->
-階層は後続も極限も同じように構成する。後続の演算は集合に一つの要素を加え、無限集合 `ω` は数項、有限順序数ごとに一つを集める。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-module IS = InfinitySet {ℓ}
-open IS using ( sucV; #_; ω )
-```
-
-<!--en-->
-Presentations pair index types with embeddings into the hierarchy, and their fibers move facts between elements and indices. A proposition-valued existential quantifier states the domain condition used by the composite.
-<!--zh-->
-呈现把索引类型与到层级的嵌入配成一对，其纤维在元素与索引之间搬运事实。取值于命题的存在量词陈述复合所用的定义域条件。
-<!--ja-->
-提示は索引型と階層への埋め込みを対にし、その繊維が要素と索引の間で事実を運ぶ。命題値の存在量化子が、合成が使う定義域の条件を述べる。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ⟪_⟫; ⟪_⟫↪ )
-```
-
-<!--en-->
-The constructible carrier is opened under the name on which every set of the chapter lives. From the absoluteness development come two readings: satisfaction at the constructible structure, renamed for local use, and its raised form, in which an atom is evaluated at a list of constants. Every application of a graph to arguments below goes through the raised reading.
-<!--zh-->
-可构造载体以本章一切集合所居之名打开。绝对性一章带来两种读法：在可构造结构处的满足 (为本地使用而改名)，及其抬升形式，即原子在常元列表处求值。下文图的一切应用都经过这一抬升读法。
-<!--ja-->
-構成可能な台は、本章のすべての集合の住む名前で開かれる。絶対性の展開からは二つの読みが来る。構成可能構造での充足、これを局所の使用のために改名したもの、そしてその持ち上げられた形、すなわちアトムを定数の列のもとで評価する形である。以下のグラフの適用はすべて、この持ち上げられた読みを通す。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-The finite side opens its numeral dictionary and its abstract chase, both stated in a form that this chapter only instantiates.
-<!--zh-->
-有限一侧打开其数码词典与抽象追逐，二者都以本章只需例示的形式陈述。
-<!--ja-->
-有限の側は、数項の対応辞と抽象的な追跡を開く。どちらも、本章が具体化するだけの形で述べられている。
-<!--/-->
-
-```agda
-open FiniteBase using ( ω-mem→numeral; toFin; toFin-inj; fromFin; fromFin-inj )
-open FiniteBase using ( module AbstractChase )
+open import Base.DoubleNegationSheaf
+  using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using ( ω-ord; #∈ω )
+import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
+open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Coding.Model {ℓ} Ω♯r
+  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-in; svAt-out
+        ; domAt; domAt-in; domAt-out; domAt-intro )
+open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate ) public
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-out; injAt-in; module Small )
+open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
+open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
 ```
 
 <!--en-->
 ## A common constructible bound
 
-Carving a relation by separation needs its candidates to lie in one constructible set. The shared device accepts any small indexed family `g : I → S` and returns a constructible set containing every `g i`. The later `PairBound` specializes it to the ordered pairs arising from a chosen domain and codomain.
+Composition and inclusion produce new coded injections, so each of them has to build a new graph. A graph is a set of ordered pairs, and the way to build it inside `L` is to separate it from a set that contains every candidate pair. Separation for a formula of arbitrary complexity is available in `L` by null resizing, which this chapter receives as the parameter `nr`{.Agda}. What it needs from us is a single constructible set that bounds all candidates. The chapter also proves, independently of these constructions, that no injection exists from `ω`{.Agda} into the square of a finite ordinal.
+
+As before, `S`{.Agda} is the carrier of the constructible structure and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. The module `SQ`{.Agda} provides the finite side of the argument, and its submodule `FiniteBase`{.Agda} is opened.
 <!--zh-->
 ## 共同的可构造界
 
-用分离刻出关系，需要候选元素落在同一个可构造集合中。共享装置接收任意小索引族 `g : I → S`，返回包含每个 `g i` 的可构造集合；稍后的 `PairBound` 才把它例示于由选定定义域与陪域产生的有序对。
-<!--ja-->
-## 共通の構成可能な上界
+复合与包含都产生新的编码单射，所以各自都要构造一张新的图。图是有序对的集合，在 `L` 内部构造它的办法，是从一个包含所有候选有序对的集合中把它分离出来。`L` 中对任意复杂度的公式都有分离，这依赖零化命题降级，本章以参数 `nr`{.Agda} 接收它。它要求我们提供的，只是一个界住所有候选者的可构造集合。本章还独立于这些构造证明：不存在从 `ω`{.Agda} 到有限序数之平方的单射。
 
-分出で関係を刻むには、候補となる要素が一つの構成可能集合の中になければならない。共有の装置は任意の小さな添字族 `g : I → S` を受け取り、各 `g i` を含む構成可能集合を返す。後の `PairBound` で初めて、選んだ定義域と終域から生じる順序対に具体化する。
+如前，`S`{.Agda} 是可构造结构的载体，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。模块 `SQ`{.Agda} 提供论证的有限部分，其子模块 `FiniteBase`{.Agda} 被打开。
+<!--ja-->
+## 構成可能な共通の上界
+
+合成と包含はどちらも新しい符号化された単射を作るので、それぞれ新しいグラフを構成しなければならない。グラフは順序対の集合であり、`L` の内部でそれを作る方法は、すべての候補の対を含む集合から分出することである。`L` では任意の複雑さの論理式について分出が使えるが、それは零化命題リサイズによるものであり、本章はそれを引数 `nr`{.Agda} として受け取る。分出が私たちに求めるのは、すべての候補を抑える一つの構成可能集合だけである。本章はまた、これらの構成とは独立に、`ω`{.Agda} から有限順序数の平方への単射が存在しないことも示す。
+
+これまでどおり、`S`{.Agda} は構成可能構造の台であり、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。モジュール `SQ`{.Agda} は議論の有限の側を供給し、その部分モジュール `FiniteBase`{.Agda} を開く。
+<!--/-->
+
+```agda
+open SQ using ( module FiniteBase )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
+
+<!--en-->
+Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
+<!--zh-->
+满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
+<!--ja-->
+充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
+<!--/-->
+
+<!--en-->
+The finite side is the numeral dictionary of `FiniteBase`{.Agda}. A member of `ω`{.Agda} is a numeral, in the sense of a sheaf existential (`ω-mem→numeral`{.Agda}). The map `fromFin`{.Agda} sends the standard finite set to the presentation of a numeral, injectively (`fromFin-inj`{.Agda}) and surjectively up to a sheaf existential (`fromFin-onto`{.Agda}). The module `AbstractChase`{.Agda} derives the exclusion from these facts.
+<!--zh-->
+有限部分是 `FiniteBase`{.Agda} 的数码词典。`ω`{.Agda} 的成员是数码，意思是层化存在量化意义下的 (`ω-mem→numeral`{.Agda})。映射 `fromFin`{.Agda} 把标准有限集送到数码的呈现，它是单射 (`fromFin-inj`{.Agda})，并在层化存在量化的意义下是满射 (`fromFin-onto`{.Agda})。模块 `AbstractChase`{.Agda} 由这些事实推出排除结论。
+<!--ja-->
+有限の側は `FiniteBase`{.Agda} の数項の辞書である。`ω`{.Agda} の要素は数項であり、それは層化存在量化の意味である (`ω-mem→numeral`{.Agda})。写像 `fromFin`{.Agda} は標準の有限集合を数項の提示へ送り、単射であり (`fromFin-inj`{.Agda})、層化存在量化の意味で全射である (`fromFin-onto`{.Agda})。モジュール `AbstractChase`{.Agda} は、これらの事実から排除の結論を導く。
+<!--/-->
+
+```agda
+open FiniteBase using ( ω-mem→numeral; fromFin; fromFin-inj; fromFin-onto; module AbstractChase )
+```
+
+<!--en-->
+Two lemmas of the cubical library serve the exclusion below. The map `pathToEquiv`{.Agda} turns a path between types into an equivalence, and the round-trip law `retEq`{.Agda} of an equivalence recovers an input from the output of the inverse.
+<!--zh-->
+下面的排除结论用到立方库的两个引理。映射 `pathToEquiv`{.Agda} 把类型之间的路径变成类型等价，而类型等价的往返律 `retEq`{.Agda} 从逆的输出恢复出输入。
+<!--ja-->
+以下の排除の結論には、キュービカルライブラリの二つの補題が使われる。写像 `pathToEquiv`{.Agda} は型の間のパスを型同値に変え、型同値の往復則 `retEq`{.Agda} は逆の出力から入力を取り戻す。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Equiv using ( retEq )
+open import Cubical.Foundations.Univalence using ( pathToEquiv )
+```
+
+<!--en-->
+The shared device accepts any small indexed family `g : I → S` and returns a constructible set that contains every `g i`. It rests on the lemma `smallDom`{.Agda}: the stages of the members of a small family lie below one ordinal, and the stage at that ordinal is the bound. The later module `PairBound`{.Agda} specializes the device to the ordered pairs arising from a chosen domain and codomain.
+<!--zh-->
+这个共用的装置接受任何小的索引族 `g : I → S`，返回一个含有每个 `g i` 的可构造集合。它依赖引理 `smallDom`{.Agda}：小族各成员所在的[层]{.term-ref #stage}都在某个序数之下，而该序数处的[层]{.term-ref #stage}就是界。后面的模块 `PairBound`{.Agda} 把这个装置专门用于由选定的定义域和余域产生的有序对。
+<!--ja-->
+共通の仕組みは、小さな添字族 `g : I → S` を受け取り、すべての `g i` を含む構成可能集合を返す。これは補題 `smallDom`{.Agda} に基づく。小さな族の各要素の[段階]{.term-ref #stage}はある順序数の下にあり、その順序数での段階が上界になる。後のモジュール `PairBound`{.Agda} は、この仕組みを、選ばれた定義域と余域から生じる順序対に特化する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -209,6 +125,14 @@ module StageBound (I : Type ℓ) (g : I → S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Construction** (`bnd`{.Agda}) The bound is the constructible set that `smallDom`{.Agda} returns for the family `g`{.Agda}. It is declared `opaque`{.Agda}, because later proofs need only the membership property below, not the way the set was obtained.
+<!--zh-->
+**构造** (`bnd`{.Agda}) 界是 `smallDom`{.Agda} 对族 `g`{.Agda} 返回的可构造集合。它声明为 `opaque`{.Agda}，因为之后的证明只需要下面的成员关系性质，而不需要这个集合是怎样得到的。
+<!--ja-->
+**構成** (`bnd`{.Agda}) 上界は、`smallDom`{.Agda} が族 `g`{.Agda} に対して返す構成可能集合である。これは `opaque`{.Agda} と宣言される。以後の証明が必要とするのは次の帰属の性質だけであり、この集合がどう得られたかではないからである。
+<!--/-->
+
 ```agda
   opaque
     bnd : S
@@ -216,169 +140,159 @@ module StageBound (I : Type ℓ) (g : I → S) where
 ```
 
 <!--en-->
-The reader states the bound's purpose directly: each member of the family, read as an ambient element, belongs to the bound. Every pair later admitted to a `Relation` reaches the bound through this reader.
+**Lemma** (`below`{.Agda}) Every member of the family, read as an element of the hierarchy, belongs to the bound. Each pair admitted to a relation later reaches the bound through this fact.
 <!--zh-->
-读取器直接陈述界的用途：族的每个元素按外围元素读取时都属于该界。此后每个被纳入 `Relation` 的对都经此读取器进入该界。
+**引理** (`below`{.Agda}) 族的每个成员，作为[层级]{.term-ref #hierarchy}的元素读出，都属于这个界。之后进入某个关系的每个有序对，都通过这个事实到达界。
 <!--ja-->
-読み手は上界の目的をそのまま述べる。族の各構成員は、周囲の要素として読めば上界に属する。後で `Relation` に入れられる各対は、この読み手を通して上界に入る。
+**補題** (`below`{.Agda}) 族の各要素は、階層の要素として読むと、上界に属する。後で関係に入る各対は、この事実を通して上界に届く。
 <!--/-->
 
 ```agda
-    below : (i : I) → ⟨ (g i) .fst ∈ bnd .fst ⟩
+    below : (i : I) → (g i) .fst ∈ᵗ bnd .fst
     below = smallDom I g .snd
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Excluding finite targets
 
-The exclusion reads: no injection exists from `ω` into the square of a finite ordinal. The route avoids the internal membership of `ω` almost entirely. What is used is that every member of `ω` is, merely, a numeral; that each numeral presents a finite set with an injective dictionary in both directions; and an abstract chase which, given injections from each finite presentation into a fixed type and an injection from that fixed type into the square of one finite presentation, derives an injection from a larger finite set into a smaller one.
+The next claim is that no injection exists from `ω`{.Agda} into the square of a finite ordinal. It is independent of the graph constructions that follow. The argument uses three facts. Every member of `ω`{.Agda} is a numeral in the sense of a sheaf existential. Each numeral presents a finite set, with injective dictionaries in both directions. And an abstract chase turns an injection from a fixed type into the square of a finite set, together with injections of all finite presentations into that fixed type, into an injection from a larger finite set into a smaller one.
+
+The first fact about `ω`{.Agda} is that it is closed under successor.
+
+**Lemma** (`ω-limit`{.Agda}) If `γ`{.Agda} belongs to `ω`{.Agda}, so does its successor `sucV γ`{.Agda}. A member of `ω`{.Agda} is a numeral only in the weak sense, but the membership of the successor is a null proposition, so the sheaf existential can be eliminated into it. For a numeral `n`{.Agda} with `γ ≡ # n`{.Agda}, the successor is the numeral `suc n`{.Agda}, which belongs to `ω`{.Agda}, and the identification is transported along the path.
 <!--zh-->
-## 排除有限目标
+## 排除有限的目标
 
-后文所需的有限排除取如下形式：从 `ω` 到有限序数平方的单射不存在。这条路线几乎完全避开 `ω` 的内部成员关系。所用到的只是：`ω` 的每个元素仅仅地是某个数码；每个数码呈现一个有限集，且词典在两个方向上都单射；以及一条抽象追逐。给定从每个有限呈现到某个固定类型的单射、再给定从该固定类型到某个有限呈现之平方的单射，便导出从较大有限集到较小有限集的单射。
+接下来要证明：不存在从 `ω`{.Agda} 到有限序数之平方的单射。这与后面的图的构造无关。论证用到三个事实。`ω`{.Agda} 的每个成员在层化存在量化的意义下是数码。每个数码呈现一个有限集，两个方向都有单射的词典。最后，一个抽象的追逐把「从固定类型到有限集平方的单射」连同「所有有限呈现到该固定类型的单射」变成一个从较大有限集到较小有限集的单射。
+
+关于 `ω`{.Agda} 的第一个事实是它对后继封闭。
+
+**引理** (`ω-limit`{.Agda}) 若 `γ`{.Agda} 属于 `ω`{.Agda}，则它的后继 `sucV γ`{.Agda} 也属于 `ω`{.Agda}。`ω`{.Agda} 的成员只在弱的意义下是数码，但后继的成员关系是零化命题，所以可以把层化存在量化消去到其中。对满足 `γ ≡ # n`{.Agda} 的数码 `n`{.Agda}，后继就是数码 `suc n`{.Agda}，它属于 `ω`{.Agda}，同一性沿路径传输。
 <!--ja-->
-## 有限な終域の排除
+## 有限の対象の排除
 
-後に使う有限の排除は次の形を取る。`ω` から有限順序数の平方への単射は存在しない。道は `ω` の内部の所属をほとんど避ける。使うのは、`ω` の各要素が単にある数項であること、各数項が有限集合を提示し対応辞が両方向で単射であること、そして抽象的な追跡である。各有限の提示から固定された型への単射と、その固定型からある有限の提示の平方への単射が与えられれば、大きい有限集合から小さい有限集合への単射が導かれる。
-<!--/-->
+次に、`ω`{.Agda} から有限順序数の平方への単射が存在しないことを示す。これは後に続くグラフの構成とは独立である。議論は三つの事実を使う。`ω`{.Agda} の各要素は、層化存在量化の意味で数項である。各数項は有限集合を提示し、両方向に単射な辞書がある。そして抽象的な追跡が、固定された型から有限集合の平方への単射と、すべての有限な提示からその固定された型への単射から、より大きな有限集合からより小さな有限集合への単射を作る。
 
-<!--en-->
-A fact about `ω` itself, at the strength the membership predicate supports: a member of `ω` is, merely, a numeral, and the successor of the numeral `n` is again a numeral, hence again a member. The identification of `γ` with its numeral is transported along the successor.
-<!--zh-->
-关于 `ω` 自身的一条事实，取其成员关系谓词所能支撑的强度：`ω` 的元素仅仅地是某个数码，而数码 `n` 的后继仍是数码，因而仍是元素。`γ` 与其数码的同一视沿后继搬运。
-<!--ja-->
-`ω` 自身についての事実であり、所属の述語が支える強さでのものである。`ω` の要素は、単に、ある数項であり、数項 `n` の後続は再び数項、したがって再び要素である。`γ` とその数項の同一視は後続に沿って輸送される。
+`ω`{.Agda} についての第一の事実は、それが後者について閉じていることである。
+
+**補題** (`ω-limit`{.Agda}) `γ`{.Agda} が `ω`{.Agda} に属するなら、その後者 `sucV γ`{.Agda} も `ω`{.Agda} に属する。`ω`{.Agda} の要素が数項であるのは弱い意味でだけだが、後者の帰属は零化命題なので、層化存在量化をその中へ除去できる。`γ ≡ # n`{.Agda} をみたす数項 `n`{.Agda} について、後者は数項 `suc n`{.Agda} であり、それは `ω`{.Agda} に属し、同一視はパスに沿って輸送される。
 <!--/-->
 
 ```agda
-ω-limit : (γ : V ℓ) → ⟨ γ ∈ ω ⟩ → ⟨ sucV γ ∈ ω ⟩
-ω-limit γ γ∈ω = rec₁ ((sucV γ ∈ ω) .snd) go (ω-mem→numeral γ γ∈ω)
+ω-limit : (γ : V♯) → γ ∈ᵗ ω → sucV γ ∈ᵗ ω
+ω-limit γ γ∈ω = rec♯ ((sucV γ ∈ ω) .fst) ((sucV γ ∈ ω) .snd) go (ω-mem→numeral γ γ∈ω)
   where
-  go : Σ[ n ∶ ℕ ] (γ ≡ # n) → ⟨ sucV γ ∈ ω ⟩
-  go (n , p) = subst (λ w → ⟨ sucV w ∈ ω ⟩) (sym p) (#∈ω (suc n))
+  go : Σ[ n ∶ ℕ ] (γ ≡ # n) → sucV γ ∈ᵗ ω
+  go (n , p) = subst (λ w → sucV w ∈ᵗ ω) (sym p) (#∈ω (suc n))
 ```
 
 <!--en-->
-The numerals embed into the presentation of `ω`, and the route is direct. An index of the presentation of the numeral `m` names an element of that numeral; the numeral belongs to `ω`, and by transitivity of `ω` the named element belongs to `ω` as well; the fiber of the presentation of `ω` at that element returns the index of the presentation of `ω` that presents it.
+**Construction** (`numeral-into-ω`{.Agda}) The numerals embed into the presentation of `ω`{.Agda}. An index `i`{.Agda} of the presentation of the numeral `# m`{.Agda} names an element of that numeral. The numeral belongs to `ω`{.Agda}, and `ω`{.Agda} is transitive, so the named element belongs to `ω`{.Agda} as well. Its fibre in the presentation of `ω`{.Agda}, given by `∈-asFiber`{.Agda}, returns the index of `⟪ ω ⟫`{.Agda} that presents it.
 <!--zh-->
-诸数码嵌入 `ω` 的呈现，路线是直接的。数码 `m` 的呈现的一个索引指名该数码的一个元素；该数码属于 `ω`，而由 `ω` 的传递性，被指名的元素也属于 `ω`；取 `ω` 的呈现在该元素处的纤维，即得呈现它的那个 `ω` 呈现索引。
+**构造** (`numeral-into-ω`{.Agda}) 数码嵌入 `ω`{.Agda} 的呈现。数码 `# m`{.Agda} 的呈现的指标 `i`{.Agda} 命名该数码的一个元素。这个数码属于 `ω`{.Agda}，而 `ω`{.Agda} 是传递的，所以被命名的元素也属于 `ω`{.Agda}。由 `∈-asFiber`{.Agda} 给出的它在 `ω`{.Agda} 的呈现中的纤维，返回呈现它的 `⟪ ω ⟫`{.Agda} 的指标。
 <!--ja-->
-数項は `ω` の提示へ埋め込まれる。道すじは直接である。数項 `m` の提示の索引は、その数項の要素を名指す。その数項は `ω` に属し、`ω` の推移性により、名指された要素も `ω` に属する。`ω` の提示のその要素での繊維を取れば、それを提示する `ω` の提示の索引が得られる。
+**構成** (`numeral-into-ω`{.Agda}) 数項は `ω`{.Agda} の提示に埋め込まれる。数項 `# m`{.Agda} の提示の添字 `i`{.Agda} は、その数項の要素を名指す。数項は `ω`{.Agda} に属し、`ω`{.Agda} は推移的なので、名指された要素も `ω`{.Agda} に属する。`∈-asFiber`{.Agda} が与える `ω`{.Agda} の提示におけるそのファイバーは、それを提示する `⟪ ω ⟫`{.Agda} の添字を返す。
 <!--/-->
 
 ```agda
 numeral-into-ω : (m : ℕ) → ⟪ # m ⟫ → ⟪ ω ⟫
-numeral-into-ω m i = fiber ω (ω-ord .fst (member (# m) i) (#∈ω m)) .fst
+numeral-into-ω m i = ∈-asFiber (ω-ord .fst (member (# m) i) (#∈ω m)) .fst
 ```
 
 <!--en-->
-The embedding is injective. If two indices of the same numeral have equal images in the presentation of `ω`, the two fiber identifications convert the equality of images into an equality of the presented elements inside that numeral; and since the numeral's own presentation is injective, the indices coincide.
+**Lemma** (`numeral-into-ω-inj`{.Agda}) The embedding is injective. Suppose two indices `i₁`{.Agda} and `i₂`{.Agda} of the same numeral have equal images in the presentation of `ω`{.Agda}.
 <!--zh-->
-嵌入是单射的。若同一数码的两个索引在 `ω` 的呈现中取值相等，两条纤维的同一视就把像的相等换成该数码内部被呈现元素的相等；而数码自身的呈现是单射的，故两个索引重合。
+**引理** (`numeral-into-ω-inj`{.Agda}) 这个嵌入是单射。设同一数码的两个指标 `i₁`{.Agda} 与 `i₂`{.Agda} 在 `ω`{.Agda} 的呈现中的像相等。
 <!--ja-->
-埋め込みは単射である。同じ数項の二つの索引が `ω` の提示の中で等しい値をもつなら、二つの繊維の同一視が、像の等しさをその数項の内部の提示された要素の等しさへ変える。そして数項自身の提示は単射なので、二つの索引は一致する。
+**補題** (`numeral-into-ω-inj`{.Agda}) この埋め込みは単射である。同じ数項の二つの添字 `i₁`{.Agda} と `i₂`{.Agda} の `ω`{.Agda} の提示における像が等しいとする。
 <!--/-->
 
 ```agda
 numeral-into-ω-inj : (m : ℕ) (i₁ i₂ : ⟪ # m ⟫)
                    → numeral-into-ω m i₁ ≡ numeral-into-ω m i₂ → i₁ ≡ i₂
-numeral-into-ω-inj m i₁ i₂ e = ↪-inj {a = # m}
-  (sym (fiber ω (ω-ord .fst (member (# m) i₁) (#∈ω m)) .snd)
-    ∙ cong (⟪ ω ⟫↪) e
 ```
 
 <!--en-->
-The only injectivity fact used on the `ω` side is that of the numeral's presentation.
+**Proof** The two fibre equations convert the equality of images into an equality of the presented elements inside the numeral. Since the presentation of the numeral is injective, by `↪-inj`{.Agda}, the indices coincide. The only injectivity used on the `ω`{.Agda} side is that of the numeral's own presentation.
 <!--zh-->
-`ω` 一侧用到的单射事实只有数码呈现的单射性。
+**证明** 两条纤维等式把像的相等转化为数码内部所呈现元素的相等。数码自己的呈现是单射的，由 `↪-inj`{.Agda}，两个指标重合。在 `ω`{.Agda} 一侧用到的唯一单射性，是数码自己的呈现的单射性。
 <!--ja-->
-`ω` の側で使われる単射の事実は、数項の提示の単射性だけである。
+**証明** 二つのファイバーの等式が、像の等しさを数項の内部で提示される要素の等しさに変える。数項自身の提示は単射なので、`↪-inj`{.Agda} により添字は一致する。`ω`{.Agda} の側で使う単射性は、数項自身の提示のそれだけである。
 <!--/-->
 
 ```agda
-    ∙ fiber ω (ω-ord .fst (member (# m) i₂) (#∈ω m)) .snd)
+numeral-into-ω-inj m i₁ i₂ e = ↪-inj {v = # m}
+  (sym (∈-asFiber (ω-ord .fst (member (# m) i₁) (#∈ω m)) .snd)
+    ∙ cong (⟪ ω ⟫↪) e
+    ∙ ∈-asFiber (ω-ord .fst (member (# m) i₂) (#∈ω m)) .snd)
 ```
 
 <!--en-->
-The chase is a statement of the metatheory about presentation index types; it is not the internal injection relation. Its assumptions are, first, that for each numeral `n` the presentation type `⟪ # n ⟫` and the finite set `Fin n` admit injections in each direction, each injective on its own; second, that every `⟪ # m ⟫` admits an injection into the fixed type `⟪ ω ⟫`. Its conclusion: an injection from `⟪ ω ⟫` into `⟪ # n ⟫ × ⟪ # n ⟫` is impossible.
+**Lemma** (`no-inj-finite-ω`{.Agda}) For every numeral `# n`{.Agda}, there is no injective function from the presentation of `ω`{.Agda} to the square of the presentation of `# n`{.Agda}. The statement is about functions between types, not about the internal relation `InjL`{.Agda}.
 <!--zh-->
-追逐是元理论层面关于呈现索引类型的陈述，并非内部单射关系。其假设有二：其一，对每个数码 `n`，呈现类型 `⟪ # n ⟫` 与有限集 `Fin n` 之间在两个方向各有一个单射，各自单射；其二，每个 `⟪ # m ⟫` 都有到固定类型 `⟪ ω ⟫` 的单射。其结论：从 `⟪ ω ⟫` 到 `⟪ # n ⟫ × ⟪ # n ⟫` 的单射不可能存在。
+**引理** (`no-inj-finite-ω`{.Agda}) 对每个数码 `# n`{.Agda}，不存在从 `ω`{.Agda} 的呈现到 `# n`{.Agda} 的呈现之平方的单射函数。这个陈述是关于类型之间的函数的，而不是关于内部关系 `InjL`{.Agda} 的。
 <!--ja-->
-追跡は、提示の索引型についてのメタ理論の主張であり、内部の単射の関係ではない。仮定は二つである。第一に、各数項 `n` について、提示の型 `⟪ # n ⟫` と有限集合 `Fin n` の間に両方向の単射があり、それぞれの向きがそれ自身として単射であること。第二に、すべての `⟪ # m ⟫` から固定された型 `⟪ ω ⟫` への単射があること。結論は、`⟪ ω ⟫` から `⟪ # n ⟫ × ⟪ # n ⟫` への単射は不可能だ、ということである。
+**補題** (`no-inj-finite-ω`{.Agda}) 各数項 `# n`{.Agda} について、`ω`{.Agda} の提示から `# n`{.Agda} の提示の平方への単射な関数は存在しない。主張は型の間の関数についてのものであり、内部の関係 `InjL`{.Agda} についてのものではない。
 <!--/-->
 
 ```agda
 no-inj-finite-ω : (n : ℕ) → (f : ⟪ ω ⟫ → ⟪ # n ⟫ × ⟪ # n ⟫)
                 → ((x y : ⟪ ω ⟫) → f x ≡ f y → x ≡ y) → ⊥₀
+```
+
+<!--en-->
+**Proof** The abstract chase takes three kinds of data. First, for each numeral the presentation `⟪ # n ⟫`{.Agda} and the standard finite set are related by `fromFin`{.Agda}, `fromFin-inj`{.Agda} and `fromFin-onto`{.Agda}. Second, the fixed type is `⟪ ω ⟫`{.Agda}, with the injections `numeral-into-ω`{.Agda} of every `⟪ # m ⟫`{.Agda} into it. Third, there is the assumed injection into `⟪ # n ⟫ × ⟪ # n ⟫`{.Agda}. Restricting the assumed injection to the copy of the finite set with `suc (n · n)` points, and choosing preimages for finitely many points, gives an injection from `suc (n · n)` points into `n · n` points, which the pigeonhole principle forbids.
+<!--zh-->
+**证明** 抽象的追逐取三类数据。第一，对每个数码，呈现 `⟪ # n ⟫`{.Agda} 与标准有限集由 `fromFin`{.Agda}、`fromFin-inj`{.Agda} 和 `fromFin-onto`{.Agda} 相联系。第二，固定类型是 `⟪ ω ⟫`{.Agda}，每个 `⟪ # m ⟫`{.Agda} 通过 `numeral-into-ω`{.Agda} 单射到其中。第三，是被假设的、进入 `⟪ # n ⟫ × ⟪ # n ⟫`{.Agda} 的单射。把假设的单射限制到有 `suc (n · n)` 个点的有限集的那一份拷贝上，并为有限多个点选取原像，就得到从 `suc (n · n)` 个点到 `n · n` 个点的单射，而鸽笼原理禁止这样的单射。
+<!--ja-->
+**証明** 抽象的な追跡は三種類のデータを取る。第一に、各数項について、提示 `⟪ # n ⟫`{.Agda} と標準の有限集合が `fromFin`{.Agda}、`fromFin-inj`{.Agda}、`fromFin-onto`{.Agda} で結ばれる。第二に、固定された型は `⟪ ω ⟫`{.Agda} であり、各 `⟪ # m ⟫`{.Agda} は `numeral-into-ω`{.Agda} でそこへ単射に入る。第三に、`⟪ # n ⟫ × ⟪ # n ⟫`{.Agda} への仮定された単射がある。仮定された単射を `suc (n · n)` 個の点をもつ有限集合の複製に制限し、有限個の点について原像を選ぶと、`suc (n · n)` 個の点から `n · n` 個の点への単射が得られ、鳩の巣原理がそれを禁じる。
+<!--/-->
+
+```agda
 no-inj-finite-ω n f finj =
-```
-
-<!--en-->
-The abstract argument consumes exactly the dictionaries and the family of injections into the fixed type. Its core is the pigeonhole count: an injection from `Fin (suc (n · n))` into `Fin (n · n)` cannot exist, and the chase reduces the assumed injection to precisely that shape.
-<!--zh-->
-抽象论证恰好消耗那两本词典与到固定类型的单射族。其核心是鸽笼计数：从 `Fin (suc (n · n))` 到 `Fin (n · n)` 的单射不存在，而追逐把所设单射化归为恰是这一形状。
-<!--ja-->
-抽象的な議論が消費するのは、対応辞と、固定型への単射の族である。その中心は鳩の巣の数え上げである。`Fin (suc (n · n))` から `Fin (n · n)` への単射は存在せず、追跡は仮定された単射をまさにその形へ帰着させる。
-<!--/-->
-
-```agda
   AbstractChase.NoInj.no-inj
-    (λ n → ⟪ # n ⟫)
-    toFin toFin-inj
-    fromFin fromFin-inj
-    (⟪ ω ⟫)
-```
-
-<!--en-->
-The chapter only has to hand over the numerals' dictionary and the embedding into the presentation of `ω`.
-<!--zh-->
-本章只需交出数码的词典与到 `ω` 呈现的嵌入。
-<!--ja-->
-本章が渡すべきは、数項の対応辞と `ω` の提示への埋め込みだけである。
-<!--/-->
-
-```agda
-    (numeral-into-ω)
-    (numeral-into-ω-inj)
+    (λ n → ⟪ # n ⟫) fromFin fromFin-inj fromFin-onto
+    (⟪ ω ⟫) numeral-into-ω numeral-into-ω-inj
     n f finj
 ```
 
 <!--en-->
-The clause lifts the exclusion to an arbitrary finite ordinal, and it stays at the level of presentation index types, in the shape of the chase: here the fixed type is `⟪ ω ⟫` and the finite presentations are the `⟪ # n ⟫`.
+**Lemma** (`finite-excl-ω`{.Agda}) The exclusion extends to an arbitrary finite ordinal. Let `β`{.Agda} be an ordinal that belongs to `ω`{.Agda}, and let `f`{.Agda} be an injective function from the presentation of `ω`{.Agda} to the square of the presentation of `β`{.Agda}. The claim is a contradiction.
 <!--zh-->
-该条款把排除提升到任意有限序数，且始终停留在呈现索引类型层面，保持追逐的形状：此处固定类型是 `⟪ ω ⟫`，有限呈现是诸 `⟪ # n ⟫`。
+**引理** (`finite-excl-ω`{.Agda}) 排除结论推广到任意有限序数。设 `β`{.Agda} 是属于 `ω`{.Agda} 的序数，`f`{.Agda} 是从 `ω`{.Agda} 的呈现到 `β`{.Agda} 的呈现之平方的单射函数。要证的是矛盾。
 <!--ja-->
-この条項は排除を任意の有限順序数へ持ち上げる。しかも追跡の形のまま、提示の索引型の水準にとどまる。ここで固定された型は `⟪ ω ⟫`、有限の提示は诸 `⟪ # n ⟫` である。
+**補題** (`finite-excl-ω`{.Agda}) 排除は任意の有限順序数に拡張される。`β`{.Agda} を `ω`{.Agda} に属する順序数とし、`f`{.Agda} を `ω`{.Agda} の提示から `β`{.Agda} の提示の平方への単射な関数とする。主張は矛盾である。
 <!--/-->
 
 ```agda
-finite-excl-ω : (β : V ℓ) → IsOrd β → ⟨ β ∈ ω ⟩
+finite-excl-ω : (β : V♯) → IsOrd β → β ∈ᵗ ω
               → (f : ⟪ ω ⟫ → ⟪ β ⟫ × ⟪ β ⟫)
               → ((x y : ⟪ ω ⟫) → f x ≡ f y → x ≡ y) → ⊥₀
-finite-excl-ω β oβ β∈ω f finj =
-  rec₁ isProp⊥ go (ω-mem→numeral β β∈ω)
 ```
 
 <!--en-->
-Let `β` be an ordinal member of `ω`, and let a function from the presentation of `ω` to the square of the presentation of `β` be injective; the claim is a contradiction.
+**Proof** The membership of `β`{.Agda} in `ω`{.Agda} yields a numeral with which `β`{.Agda} is identified, in the weak sense of a sheaf existential. It is enough to refute the numeral case, because the empty type is a null proposition, so the existential can be eliminated into it.
 <!--zh-->
-设 `β` 是 `ω` 的序数元素，并设从 `ω` 的呈现到 `β` 之呈现的平方的函数为单射；要证的是矛盾。
+**证明** `β`{.Agda} 属于 `ω`{.Agda}，给出一个与 `β`{.Agda} 等同的数码，是层化存在量化意义下的。只需驳斥数码的情形，因为空类型是零化命题，所以可以把存在量化消去到其中。
 <!--ja-->
-`β` を `ω` の順序数の要素とし、`ω` の提示から `β` の提示の平方への関数が単射だとする。主張は矛盾であり、
+**証明** `β`{.Agda} が `ω`{.Agda} に属することは、`β`{.Agda} と同一視される数項を、層化存在量化の弱い意味で与える。数項の場合を反駁すれば足りる。空型は零化命題なので、存在量化をその中へ除去できるからである。
 <!--/-->
 
 ```agda
+finite-excl-ω β oβ β∈ω f finj =
+  rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) (ω-mem→numeral β β∈ω) .lower
   where
 ```
 
 <!--en-->
-Membership of `β` in `ω` yields, merely, a numeral with which `β` is identified, so it is enough to refute the numeral case; the truncation is eliminated into the empty type, which is a proposition.
+The numeral case `go`{.Agda} receives a number `n`{.Agda} and an identification `p : β ≡ # n`{.Agda}. It applies the exclusion for numerals, `no-inj-finite-ω`{.Agda}, to a transported function `f'`{.Agda} together with a proof `finj'`{.Agda} of its injectivity, both defined locally below.
 <!--zh-->
-`β` 属于 `ω` 仅仅地给出一个与 `β` 同一视的数码，故只需对数码情形导出反驳；截断消去到空类型，而空类型是命题。
+数码的情形 `go`{.Agda} 接收自然数 `n`{.Agda} 和等同 `p : β ≡ # n`{.Agda}。它把数码的排除结论 `no-inj-finite-ω`{.Agda} 应用于一个传输得到的函数 `f'`{.Agda} 和它的单射性证明 `finj'`{.Agda}，二者都在下面局部定义。
 <!--ja-->
-`β` の `ω` への所属は、`β` と同一視される数項を単に与える。したがって数項の場合を反証すれば十分で、切り詰めは空の型へ消去される。空の型は命題である。
+数項の場合 `go`{.Agda} は、自然数 `n`{.Agda} と同一視 `p : β ≡ # n`{.Agda} を受け取る。数項についての排除 `no-inj-finite-ω`{.Agda} を、輸送された関数 `f'`{.Agda} とその単射性の証明 `finj'`{.Agda} に適用する。どちらも以下で局所的に定義される。
 <!--/-->
 
 ```agda
@@ -388,11 +302,26 @@ Membership of `β` in `ω` yields, merely, a numeral with which `β` is identifi
 ```
 
 <!--en-->
-The identification is a path between sets, and squaring the path gives an equivalence between the two squared presentations. The assumed function is composed with this equivalence, and its injectivity transfers along the equivalence's unit laws: if the transported function identified two inputs, the original would identify them too.
+The identification `p`{.Agda} is a path between sets. Squaring the presentations along `p`{.Agda} gives an equivalence between the square of the presentation of `β`{.Agda} and that of `# n`{.Agda}.
+
+**Construction** (`e`{.Agda} `f'`{.Agda})
+
+- `e`{.Agda} is the equivalence obtained by `pathToEquiv`{.Agda} from the squared path.
+- `f'`{.Agda} is the assumed function composed with `e`{.Agda}, which lands in the square of the presentation of `# n`{.Agda}.
 <!--zh-->
-该同一视是集合之间的路径，对路径取平方便得两个平方呈现之间的等价。所设函数与该等价复合，其单射性沿等价的单位律转移：若被搬运的函数等同了两个输入，原来的函数也会等同它们。
+同一 `p`{.Agda} 是集合之间的路径。沿 `p`{.Agda} 对呈现取平方，得到 `β`{.Agda} 的呈现之平方与 `# n`{.Agda} 的呈现之平方之间的类型等价。
+
+**构造** (`e`{.Agda} `f'`{.Agda})
+
+- `e`{.Agda} 是由 `pathToEquiv`{.Agda} 从取平方后的路径得到的类型等价。
+- `f'`{.Agda} 是假设的函数与 `e`{.Agda} 的复合，它落在 `# n`{.Agda} 的呈现之平方中。
 <!--ja-->
-この同一視は集合の間のパスであり、パスを平方すると二つの平方の提示の間の同値が得られる。仮定された関数はこの同値と合成され、その単射性は同値の単位則に沿って移る。輸送された関数が二つの入力を同一視するなら、元の関数も同一視する。
+同一視 `p`{.Agda} は集合の間のパスである。`p`{.Agda} に沿って提示の平方をとると、`β`{.Agda} の提示の平方と `# n`{.Agda} の提示の平方の間の型同値が得られる。
+
+**構成** (`e`{.Agda} `f'`{.Agda})
+
+- `e`{.Agda} は、平方をとったパスから `pathToEquiv`{.Agda} によって得られる型同値である。
+- `f'`{.Agda} は、仮定された関数と `e`{.Agda} の合成であり、`# n`{.Agda} の提示の平方に値をとる。
 <!--/-->
 
 ```agda
@@ -400,34 +329,33 @@ The identification is a path between sets, and squaring the path gives an equiva
     e = pathToEquiv (cong (λ w → ⟪ w ⟫ × ⟪ w ⟫) p)
     f' : ⟪ ω ⟫ → ⟪ # n ⟫ × ⟪ # n ⟫
     f' x = equivFun e (f x)
-    finj' : (x y : ⟪ ω ⟫) → f' x ≡ f' y → x ≡ y
 ```
 
 <!--en-->
-The chase then applies at the numeral, and its contradiction is of the stated pigeonhole shape, an injection from `Fin (suc (n · n))` into `Fin (n · n)`.
+**Proof** The composite `f'`{.Agda} is injective, by the round-trip law of `e`{.Agda}. If `f'`{.Agda} identified two inputs, then `f`{.Agda} would, after applying the inverse of `e`{.Agda}, and `retEq`{.Agda} brings both images back to `f x`{.Agda} and `f y`{.Agda}. The chase of the numeral case then applies to `f'`{.Agda}.
 <!--zh-->
-于是追逐施于该数码，其矛盾正是所述鸽笼形状：从 `Fin (suc (n · n))` 到 `Fin (n · n)` 的单射。
+**证明** 复合 `f'`{.Agda} 是单射，这由 `e`{.Agda} 的往返律给出。若 `f'`{.Agda} 把两个输入等同，则对它施以 `e`{.Agda} 的逆之后 `f`{.Agda} 也把它们等同，而 `retEq`{.Agda} 把两个像带回 `f x`{.Agda} 与 `f y`{.Agda}。然后数码情形的追逐就适用于 `f'`{.Agda}。
 <!--ja-->
-こうして追跡は数項に適用され、その矛盾は述べた鳩の巣の形、すなわち `Fin (suc (n · n))` から `Fin (n · n)` への単射である。
+**証明** 合成 `f'`{.Agda} は、`e`{.Agda} の往復則によって単射である。`f'`{.Agda} が二つの入力を同一視するなら、`e`{.Agda} の逆を適用して `f`{.Agda} もそれらを同一視し、`retEq`{.Agda} が二つの像を `f x`{.Agda} と `f y`{.Agda} に戻す。そのうえで数項の場合の追跡が `f'`{.Agda} に適用できる。
 <!--/-->
 
 ```agda
-    finj' x y e' = finj x y
-      (sym (retEq e (f x)) ∙ cong (invEq e) e' ∙ retEq e (f y))
+    finj' : (x y : ⟪ ω ⟫) → f' x ≡ f' y → x ≡ y
+    finj' x y e' = finj x y (sym (retEq e (f x)) ∙ cong (invEq e) e' ∙ retEq e (f y))
 ```
 
 <!--en-->
 ## Relations as bounded pair graphs
 
-A relation between two sets of `L` will be a set of coded ordered pairs. The bound enumerates its pairs before any formula appears: the index type is the product of one presentation index from the domain and one from the codomain.
+A relation between two sets of `L` is a set of coded ordered pairs. The bound enumerates its candidate pairs before any formula appears: the index type is the product of one index of the presentation of the domain and one index of the presentation of the codomain. The module below fixes the domain `D`{.Agda} and the codomain `C`{.Agda}.
 <!--zh-->
-## 有界有序对图所呈现的关系
+## 作为有界有序对图的关系
 
-`L` 中两个集合之间的关系将成为编码有序对组成的集合。界在任何公式出现之前就枚举了这些对：索引类型是定义域的一个呈现索引与陪域的一个呈现索引之积。
+`L` 的两个集合之间的关系，是编码有序对的集合。在任何公式出现之前，界先枚举了它的候选有序对：指标类型是定义域的呈现的一个指标与余域的呈现的一个指标之积。下面的模块固定定义域 `D`{.Agda} 与余域 `C`{.Agda}。
 <!--ja-->
-## 有界な順序対グラフとしての関係
+## 有界な対のグラフとしての関係
 
-`L` の二つの集合の間の関係は、符号化された順序対の集合になる。上界はどの論理式が現れるより先に、対を数え上げる。索引型は、定義域からの提示の索引と終域からの索引の積である。
+`L` の二つの集合の間の関係は、符号化された順序対の集合である。上界は、論理式が現れる前に候補の対を数え上げる。添字の型は、定義域の提示の添字一つと余域の提示の添字一つの積である。次のモジュールは、定義域 `D`{.Agda} と余域 `C`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -438,62 +366,77 @@ module PairBound (D C : S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`Ix`{.Agda}) The index type of the candidate pairs is the product of the two presentations. It is a type at level `ℓ`{.Agda}, as `smallDom`{.Agda} requires.
+<!--zh-->
+**定义** (`Ix`{.Agda}) 候选有序对的指标类型是两个呈现之积。它是等级 `ℓ`{.Agda} 的类型，正如 `smallDom`{.Agda} 所要求的。
+<!--ja-->
+**定義** (`Ix`{.Agda}) 候補の対の添字の型は、二つの提示の積である。それはレベル `ℓ`{.Agda} の型であり、`smallDom`{.Agda} が要求するとおりである。
+<!--/-->
+
 ```agda
   Ix : Type ℓ
   Ix = ⟪ D .fst ⟫ × ⟪ C .fst ⟫
 ```
 
 <!--en-->
-Each presentation index is realized as an element of the carrier: the presented set, which is constructible because it is a member of the constructible set `D` or `C`, the constructibility being transported down along membership.
+**Construction** (`toD`{.Agda}) Each index of the presentation of `D`{.Agda} is realized as an element of the carrier: the presented set, which is constructible because it is a member of the constructible set `D`{.Agda}. The certificate is `isL-trans`{.Agda}, applied to the explicit membership.
 <!--zh-->
-每个呈现索引被实现为载体的元素：即那个被呈现的集合；它是可构造集合 `D` 或 `C` 的元素，可构造性沿成员关系向下搬运。
+**构造** (`toD`{.Agda}) `D`{.Agda} 的呈现的每个指标都被实现为载体的元素：所呈现的集合，它是可构造的，因为它是可构造集合 `D`{.Agda} 的成员。证书由 `isL-trans`{.Agda} 作用于明确的成员关系给出。
 <!--ja-->
-各提示の索引は台の要素として実現される。それは提示された集合であり、構成可能な集合 `D` または `C` の要素なので、所属に沿って構成可能性が降ろされる。
+**構成** (`toD`{.Agda}) `D`{.Agda} の提示の各添字は、台の要素として実現される。それは提示される集合であり、構成可能集合 `D`{.Agda} の要素なので構成可能である。証明書は、明示的な帰属に `isL-trans`{.Agda} を適用して得られる。
 <!--/-->
 
 ```agda
   private
     toD : ⟪ D .fst ⟫ → S
-    toD m = ⟪ D .fst ⟫↪ m
-          , isL-trans {x = D .fst} {y = ⟪ D .fst ⟫↪ m} (member (D .fst) m) (D .snd)
-
-    toC : ⟪ C .fst ⟫ → S
+    toD m = ⟪ D .fst ⟫↪ m , isL-trans {x = D .fst} {y = ⟪ D .fst ⟫↪ m} (member (D .fst) m) (D .snd)
 ```
 
 <!--en-->
-One L-element per index, on each side.
+**Construction** (`toC`{.Agda}) The same realization applies to the presentation of `C`{.Agda}. This gives one element of the carrier for each index, on each side.
 <!--zh-->
-每一侧各为每个索引产生一个 L 元素。
+**构造** (`toC`{.Agda}) 对 `C`{.Agda} 的呈现作同样的实现。这样，每一侧的每个指标都对应载体的一个元素。
 <!--ja-->
-それぞれの側で、索引ごとに一つの L 要素である。
+**構成** (`toC`{.Agda}) `C`{.Agda} の提示にも同じ実現を行う。これで、各側の各添字に台の要素が一つずつ対応する。
 <!--/-->
 
 ```agda
-    toC k = ⟪ C .fst ⟫↪ k
-          , isL-trans {x = C .fst} {y = ⟪ C .fst ⟫↪ k} (member (C .fst) k) (C .snd)
+    toC : ⟪ C .fst ⟫ → S
+    toC k = ⟪ C .fst ⟫↪ k , isL-trans {x = C .fst} {y = ⟪ C .fst ⟫↪ k} (member (C .fst) k) (C .snd)
 ```
 
 <!--en-->
-The family sends each pair of indices to the coded ordered pair of the two realized elements, and the shared bound device is applied once to this family: one constructible set contains every coded pair that can arise from `D` and `C`.
+**Construction** (`pw`{.Agda}) The family sends each pair of indices to the coded ordered pair of the two realized elements, by the pairing `prʟ`{.Agda} of the model.
 <!--zh-->
-该族把每对索引送到两个实现元素的编码有序对，共享界装置对这个族一次施用：一个可构造集合包含由 `D` 与 `C` 可能产生的一切编码对。
+**构造** (`pw`{.Agda}) 这个族把每对指标送到两个被实现元素的编码有序对，用的是模型的配对 `prʟ`{.Agda}。
 <!--ja-->
-この族は、索引の各対を、実現された二要素の符号化された順序対へ送る。共有の上界の装置がこの族に一度だけ施され、一つの構成可能集合が `D` と `C` から生じうるすべての符号化された対を含む。
+**構成** (`pw`{.Agda}) この族は、各添字の対を、二つの実現された要素の符号化された順序対へ、モデルの対 `prʟ`{.Agda} によって送る。
 <!--/-->
 
 ```agda
     pw : Ix → S
     pw (m , k) = prʟ (toD m) (toC k)
+```
 
+<!--en-->
+The shared device is applied once to this family. The result is one constructible set that contains every coded pair that can arise from `D`{.Agda} and `C`{.Agda}.
+<!--zh-->
+共用装置对这个族应用一次，得到一个可构造集合，它含有能由 `D`{.Agda} 与 `C`{.Agda} 产生的每个编码有序对。
+<!--ja-->
+共通の仕組みをこの族に一度適用する。結果は、`D`{.Agda} と `C`{.Agda} から生じうるすべての符号化された順序対を含む一つの構成可能集合である。
+<!--/-->
+
+```agda
     module SB = StageBound Ix pw
 ```
 
 <!--en-->
-The bound is read off the device and used from here on only through membership; nothing below needs its construction.
+The bound is read off the device and from here on used only through membership. Nothing below needs its construction.
 <!--zh-->
-界从该装置读出，此后只通过成员关系使用；下文无需其构造。
+界直接从这个装置读出，此后只通过成员关系使用，下面的任何内容都不需要它的构造。
 <!--ja-->
-上界は装置から読み出され、以降は所属を通してのみ使われる。以下でその構成は必要とされない。
+上界はこの仕組みから読み取り、以後は帰属を通してだけ使う。以下のどの部分も、その構成を必要としない。
 <!--/-->
 
 ```agda
@@ -502,234 +445,335 @@ The bound is read off the device and used from here on only through membership; 
 ```
 
 <!--en-->
-The reader extends the bound beyond presentations: for arbitrary elements `x` of `D` and `z` of `C`, not given by indices, their coded pair still lies in the bound. This is the form in which every later construction touches the bound.
+**Lemma** (`below`{.Agda}) For arbitrary elements `x`{.Agda} of `D`{.Agda} and `z`{.Agda} of `C`{.Agda}, not necessarily given by indices, the coded pair of `x`{.Agda} and `z`{.Agda} still lies in the bound. This is the form in which every later construction touches the bound.
 <!--zh-->
-读取器把界扩展到呈现之外：对 `D` 的任意元素 `x` 与 `C` 的任意元素 `z`，即便不由索引给出，其编码对仍在界内。此后每个构造触及界用的都是这个形式。
+**引理** (`below`{.Agda}) 对 `D`{.Agda} 的任意元素 `x`{.Agda} 和 `C`{.Agda} 的任意元素 `z`{.Agda}，它们不必由指标给出，`x`{.Agda} 与 `z`{.Agda} 的编码有序对仍属于界。之后的每个构造都以这种形式接触界。
 <!--ja-->
-読み手は上界を提示の外へ広げる。`D` の任意の要素 `x` と `C` の任意の要素 `z` は、索引で与えられなくても、その符号化された対が上界の中にある。以降のどの構成も、この形で上界に触れる。
+**補題** (`below`{.Agda}) `D`{.Agda} の任意の要素 `x`{.Agda} と `C`{.Agda} の任意の要素 `z`{.Agda} について、それらが添字で与えられていなくても、`x`{.Agda} と `z`{.Agda} の符号化された順序対は上界に属する。後の構成はすべてこの形で上界に触れる。
 <!--/-->
 
 ```agda
-  below : (x z : S) → ⟨ x .fst ∈ D .fst ⟩ → ⟨ z .fst ∈ C .fst ⟩
-        → ⟨ pr (x .fst) (z .fst) ∈ bnd .fst ⟩
-  below x z mx mz = subst (λ w → ⟨ w ∈ bnd .fst ⟩) pa (SB.below i)
+  below : (x z : S) → x .fst ∈ᵗ D .fst → z .fst ∈ᵗ C .fst → pr (x .fst) (z .fst) ∈ᵗ bnd .fst
+```
+
+<!--en-->
+**Proof** The index of the bound's family is built from the fibres of the two elements, and the coded pair of the realized elements equals the coded pair of `x`{.Agda} and `z`{.Agda}, so membership transports along that equation. We take the fibres first.
+<!--zh-->
+**证明** 界的族的指标由两个元素的纤维构成，两个被实现元素的编码有序对等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对，所以成员关系沿这个等式传输。我们先取纤维。
+<!--ja-->
+**証明** 上界の族の添字は二つの要素のファイバーから作られ、実現された二つの要素の符号化された順序対は `x`{.Agda} と `z`{.Agda} の符号化された順序対に等しいので、帰属はその等式に沿って輸送される。まずファイバーをとる。
+<!--/-->
+
+```agda
+  below x z mx mz = subst (_∈ᵗ bnd .fst) pa (SB.below i)
     where
 ```
 
 <!--en-->
-Since `D` and `C` are presented, each of the two elements has a fiber: an index whose presented set is identified with the element. The two fibers are taken independently.
+Since `D`{.Agda} is presented, the element `x`{.Agda} has a fibre: an index whose presented set is identified with `x`{.Agda}.
 <!--zh-->
-由于 `D` 与 `C` 是被呈现的，两个元素各有纤维：一个索引，其被呈现集合与该元素被等同。两条纤维各自独立取得。
+由于 `D`{.Agda} 有呈现，元素 `x`{.Agda} 有一条纤维：一个所呈现的集合与 `x`{.Agda} 相等的指标。
 <!--ja-->
-`D` と `C` は提示されているので、二つの要素はそれぞれ繊維をもつ。提示された集合がその要素と同一視される索引である。二つの繊維は独立に取られる。
+`D`{.Agda} は提示をもつので、要素 `x`{.Agda} にはファイバー、すなわち提示される集合が `x`{.Agda} と同一視される添字がある。
 <!--/-->
 
 ```agda
     fD : Σ[ m ∶ ⟪ D .fst ⟫ ] (⟪ D .fst ⟫↪ m ≡ x .fst)
-    fD = fiber (D .fst) mx
-    fC : Σ[ k ∶ ⟪ C .fst ⟫ ] (⟪ C .fst ⟫↪ k ≡ z .fst)
-    fC = fiber (C .fst) mz
+    fD = ∈-asFiber mx
 ```
 
 <!--en-->
-The two indices form one index of the bound's family, whose value is the coded pair of the presented elements; along the two fiber paths this equals the coded pair of `x` and `z`. Transporting membership along that equality finishes the reader.
+The element `z`{.Agda} has a fibre in the presentation of `C`{.Agda} in the same way. The two fibres are taken independently.
 <!--zh-->
-两个索引构成界的族的一个索引，族在该索引处的取值是被呈现元素们的编码对，沿两条纤维路径它等于 `x` 与 `z` 的编码对。沿该相等搬运成员关系，读取器即告完成。
+元素 `z`{.Agda} 在 `C`{.Agda} 的呈现中同样有一条纤维，两条纤维独立地取。
 <!--ja-->
-二つの索引は上界の族の一つの索引となり、その索引での族の値は提示された要素たちの符号化された対で、二つの繊維のパスに沿って `x` と `z` の符号化された対と等しくなる。その等しさに沿って所属を輸送すれば、読み手は完了する。
+要素 `z`{.Agda} も、`C`{.Agda} の提示に同じようにファイバーをもつ。二つのファイバーは独立にとる。
+<!--/-->
+
+```agda
+    fC : Σ[ k ∶ ⟪ C .fst ⟫ ] (⟪ C .fst ⟫↪ k ≡ z .fst)
+    fC = ∈-asFiber mz
+```
+
+<!--en-->
+The two indices form one index of the product.
+<!--zh-->
+这两个指标构成积中的一个指标。
+<!--ja-->
+二つの添字は、積の一つの添字をなす。
 <!--/-->
 
 ```agda
     i : Ix
     i = fD .fst , fC .fst
-    pa : (pw i) .fst ≡ pr (x .fst) (z .fst)
-    pa = prʟ-fst (toD (fD .fst)) (toC (fC .fst))
-       ∙ cong₂ pr (fD .snd) (fC .snd)
 ```
+
+<!--en-->
+The family's value at this index is the coded pair of the realized elements. By the computation of the pairing and the two fibre equations, it equals the coded pair of `x`{.Agda} and `z`{.Agda}. Transporting membership along this equation finishes the proof.
+<!--zh-->
+族在这个指标处的值是两个被实现元素的编码有序对。由配对的计算和两条纤维等式，它等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对。沿这个等式传输成员关系，证明即告完成。
+<!--ja-->
+この添字での族の値は、実現された二つの要素の符号化された順序対である。対の計算と二つのファイバーの等式により、それは `x`{.Agda} と `z`{.Agda} の符号化された順序対に等しい。この等式に沿って帰属を輸送すれば証明が終わる。
+<!--/-->
+
+```agda
+    pa : (pw i) .fst ≡ pr (x .fst) (z .fst)
+    pa = prʟ-fst (toD (fD .fst)) (toC (fC .fst)) ∙ cong₂ pr (fD .snd) (fC .snd)
+```
+
 </div>
 </details>
 
 <!--en-->
-A relation is carved from the bound given three data: a formula in three slots and a host predicate `P` on pairs, with adequacy in both directions. The reading order of the formula is value, index, pair: at the environment `y ∷ x ∷ e`, the formula is read as `P x y`.
+A relation is carved from the bound given three pieces of data: a formula `φ`{.Agda} with three variables, a predicate `P`{.Agda} on pairs of elements, and the adequacy of `φ`{.Agda} for `P`{.Agda} in both directions, `read`{.Agda} and `fill`{.Agda}. The reading order of the formula is value, input, pair: at the environment `y ∷ x ∷ e ∷ []`{.Agda}, the formula is read as `P x y`{.Agda}. The predicate takes its values in the null propositions `Ω♯⁺ ℓ`{.Agda}.
 <!--zh-->
-从界中刻出关系需要三份数据：一个三空位公式，以及定义在有序对上的宿主谓词 `P`，连同两个方向的充分性。公式的读取次序是值、索引、对：在环境 `y ∷ x ∷ e` 下，该公式被读作 `P x y`。
+关系是从界中雕出的，给定三项数据：一条含三个变元的公式 `φ`{.Agda}，一个作用于元素对的谓词 `P`{.Agda}，以及 `φ`{.Agda} 对 `P`{.Agda} 的双向充分性 `read`{.Agda} 与 `fill`{.Agda}。公式的读取次序是值、输入、序对：在环境 `y ∷ x ∷ e ∷ []`{.Agda} 中，公式读作 `P x y`{.Agda}。谓词的取值在零化命题 `Ω♯⁺ ℓ`{.Agda} 中。
 <!--ja-->
-上界から関係を刻むのに三つのデータが要る。三つの枠をもつ論理式と、対の上の述語 `P`、そして両方向の妥当性である。論理式の読みの順は値、添字、対である。環境 `y ∷ x ∷ e` のもとで、論理式は `P x y` として読まれる。
+関係は上界から、三つのデータを与えて切り出される。三つの変数をもつ論理式 `φ`{.Agda}、要素の対についての述語 `P`{.Agda}、そして `φ`{.Agda} の `P`{.Agda} に対する両方向の妥当性 `read`{.Agda} と `fill`{.Agda} である。論理式の読み順は値、入力、対であり、環境 `y ∷ x ∷ e ∷ []`{.Agda} では論理式は `P x y`{.Agda} と読まれる。述語は零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Relation (D C : S) (φ : Formula S 3) (P : S → S → hProp (ℓ-suc ℓ))
-                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩ → ⟨ P x y ⟩)
-                (fill : (x y e : S) → ⟨ P x y ⟩ → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩) where
+module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯⁺ ℓ)
+                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯ → ⟨ P x y ⟩♯)
+                (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The carving formula quantifies the two slots existentially, and besides the given formula it asserts, in the object language, that the third slot codes the ordered pair of the first two. Separation at the shared bound, applied to this one-slot formula, returns the relation as an element of `L`.
+**Construction** (`fo`{.Agda}) The carving formula quantifies two slots existentially. Besides the given formula `φ`{.Agda}, it asserts in the object language that the free slot codes the ordered pair of the first two, by the pair atom `prAtL`{.Agda}. The definition is opaque, so the formula is known only through the readings proved below.
 <!--zh-->
-刻画公式对两个空位作存在量化，并且除给定公式外，还在对象语言中断言第三空位编码前两者的有序对。共享界上的分离施于这个单空位公式，返回作为 `L` 元素的关系。
+**构造** (`fo`{.Agda}) 雕刻公式对两个位置作存在量化。除了给定的公式 `φ`{.Agda}，它还在对象语言中用序对原子 `prAtL`{.Agda} 断言：自由位置编码前两个位置的有序对。该定义是 opaque 的，所以这条公式只通过下面证明的读法被了解。
 <!--ja-->
-刻むための論理式は、二つの枠を存在量化し、さらに与えられた論理式に加えて、第三の枠が最初の二つの順序対を符号化することを対象言語の中で主張する。共有の上界での分出をこの一枠の論理式に施すと、関係が `L` の要素として返る。
+**構成** (`fo`{.Agda}) 切り出しの論理式は、二つの位置を存在量化する。与えられた論理式 `φ`{.Agda} のほかに、自由な位置が最初の二つの位置の順序対を符号化していることを、対原子 `prAtL`{.Agda} により対象言語で主張する。この定義は opaque なので、論理式は以下で証明される読みを通してだけ知られる。
 <!--/-->
 
 ```agda
   opaque
     fo : Formula S 1
     fo = ∃̇ (∃̇ (prAtL (suc (suc zero)) (suc zero) zero ∧̇ φ))
+```
 
+<!--en-->
+**Construction** (`rel`{.Agda}) Separation at the shared bound, applied to the one-variable formula `fo`{.Agda}, returns the relation as an element of `L`. This uses `hasSeparationL`{.Agda}, separation for a formula of arbitrary complexity, and so null resizing.
+<!--zh-->
+**构造** (`rel`{.Agda}) 在共用的界上，对单变元公式 `fo`{.Agda} 作分离，把关系作为 `L` 的元素返回。这里用到 `hasSeparationL`{.Agda}，即对任意复杂度公式的分离，因而用到零化命题降级。
+<!--ja-->
+**構成** (`rel`{.Agda}) 共通の上界で一変数の論理式 `fo`{.Agda} による分出を行うと、関係が `L` の要素として得られる。ここでは任意の複雑さの論理式に対する分出 `hasSeparationL`{.Agda} を使い、したがって零化命題リサイズを使う。
+<!--/-->
+
+```agda
     rel : S
     rel = hasSeparationL (PairBound.bnd D C) fo .fst .fst
 ```
 
 <!--en-->
-The backward reading turns membership into truncated data about a pair. A member `e` of the relation satisfies the carving formula by the separation specification; the two existentials unwrap to components `x` and `y` with a proof that `e` codes their pair, restored to the coding operation's own form by adequacy, and the formula part is read into `P x y`.
+**Lemma** (`out`{.Agda}) A member of the relation is, in the sense of a sheaf existential, the coded pair of some `x`{.Agda} and `y`{.Agda} with `P x y`{.Agda}.
 <!--zh-->
-反向读取把成员关系换成关于某一对的截断数据。关系的元素 `e` 由分离规格满足刻画公式；两层存在量化解开得到分量 `x`、`y`，以及「`e` 编码其对子」的证明，经充分性恢复为编码运算自身的形式，而公式部分被读成 `P x y`。
+**引理** (`out`{.Agda}) 关系的成员，在层化存在量化的意义下，是某个满足 `P x y`{.Agda} 的 `x`{.Agda} 与 `y`{.Agda} 的编码有序对。
 <!--ja-->
-逆の読みは、所属を一つの対についての切り詰められたデータへ変える。関係の要素 `e` は分出の仕様により刻むための論理式を満たす。二つの存在量化が解けて成分 `x` と `y` が現れ、`e` がその対を符号化することの証明が、妥当性によって符号化の演算自身の形に戻され、論理式の部分は `P x y` へ読み替えられる。
+**補題** (`out`{.Agda}) 関係の要素は、層化存在量化の意味で、`P x y`{.Agda} をみたすある `x`{.Agda} と `y`{.Agda} の符号化された順序対である。
 <!--/-->
 
 ```agda
-    out : (e : S) → ⟨ e .fst ∈ rel .fst ⟩
-        → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (x .fst) (y .fst)) × ⟨ P x y ⟩) ∥₁
-    out e h = rec₁ squash₁ (λ { (x , hx) → map₁
-      (λ { (y , q , hy) → x , y
-         , subst ⟨_⟩ (prAtL-adequate (suc (suc zero)) (suc zero) zero (y ∷ x ∷ e ∷ [])) q
+    out : (e : S) → e .fst ∈ᵗ rel .fst
+        → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (x .fst) (y .fst)) × ⟨ P x y ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-Everything is truncated, matching the form in which the relation will be consumed.
+**Proof** A member `e`{.Agda} of the relation satisfies the carving formula by the separation specification. Satisfaction of each existential quantifier is a sheaf existential, and the conclusion is a null proposition, so `rec♯`{.Agda} unwraps them. We eliminate into the null proposition `∥ ... ∥♯ₚ[ ℓ ]`{.Agda}, whose nullity is `null∥∥♯`{.Agda}.
 <!--zh-->
-一切都是截断的，与该关系日后被消耗的形式一致。
+**证明** 关系的成员 `e`{.Agda} 由分离的规格满足雕刻公式。每个存在量词的满足关系是层化存在量化，而结论是零化命题，所以 `rec♯`{.Agda} 可以把它们拆开。我们消去到零化命题 `∥ ... ∥♯ₚ[ ℓ ]`{.Agda} 中，其零化性是 `null∥∥♯`{.Agda}。
 <!--ja-->
-すべて切り詰められており、この関係が後に消費される形と一致する。
+**証明** 関係の要素 `e`{.Agda} は、分出の仕様により切り出しの論理式を満たす。各存在量化子の充足は層化存在量化であり、結論は零化命題なので、`rec♯`{.Agda} がそれらを開く。零化命題 `∥ ... ∥♯ₚ[ ℓ ]`{.Agda} へ除去し、その零化性は `null∥∥♯`{.Agda} である。
 <!--/-->
 
 ```agda
-         , read x y e hy }) hx })
-      (subst ⟨_⟩ (hasSeparationL (PairBound.bnd D C) fo .fst .snd e) h .snd)
+    out e h = rec♯ ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (x .fst) (y .fst)) × ⟨ P x y ⟩♯) ∥♯ₚ[ ℓ ]
+      (null∥∥♯ _)
 ```
 
 <!--en-->
-The forward direction builds membership from the predicate.
+For the witnesses `x`{.Agda} and `y`{.Agda} that the two existentials unwrap to, the pair atom is restored to the coding operation's own form by `prAtL-adequate`{.Agda}, and `read`{.Agda} converts the formula part into `P x y`{.Agda}.
 <!--zh-->
-正向由谓词构造成员关系。
+对两个存在量词拆开所得的见证 `x`{.Agda} 与 `y`{.Agda}，序对原子由 `prAtL-adequate`{.Agda} 还原为编码运算自己的形式，而 `read`{.Agda} 把公式部分转化为 `P x y`{.Agda}。
 <!--ja-->
-順方向は述語から所属を作る。
+二つの存在量化子を開いて得られる証人 `x`{.Agda} と `y`{.Agda} について、対原子は `prAtL-adequate`{.Agda} によって符号化の演算自身の形に戻され、`read`{.Agda} が論理式の部分を `P x y`{.Agda} に変える。
 <!--/-->
 
 ```agda
-    into : (x y : S) → ⟨ x .fst ∈ D .fst ⟩ → ⟨ y .fst ∈ C .fst ⟩ → ⟨ P x y ⟩
-         → ⟨ pr (x .fst) (y .fst) ∈ rel .fst ⟩
-    into x y mx my h = subst (λ w → ⟨ w ∈ rel .fst ⟩) (prʟ-fst x y)
-      (subst ⟨_⟩ (sym (hasSeparationL (PairBound.bnd D C) fo .fst .snd (prʟ x y)))
-        ( subst (λ w → ⟨ w ∈ (PairBound.bnd D C) .fst ⟩) (sym (prʟ-fst x y))
+      (λ tx → map♯ (λ ty → tx .fst , ty .fst
+         , subst ⟨_⟩♯ (prAtL-adequate (suc (suc zero)) (suc zero) zero (ty .fst ∷ tx .fst ∷ e ∷ []))
+                 (ty .snd .fst)
+         , read (tx .fst) (ty .fst) e (ty .snd .snd)) (tx .snd))
 ```
 
 <!--en-->
-The coded pair of `x` and `y` lies in the shared bound by the bound's reader; the coding clause of the formula holds by the coding operation's computation, and the given formula holds by adequacy; separation certifies membership, transported along the coding's definitional equality.
+The membership of `e`{.Agda} in the relation is turned into satisfaction of the carving formula by the separation specification, whose second component is the formula part.
 <!--zh-->
-`x` 与 `y` 的编码对由界的读取器进入共享界；公式的编码条款由编码运算的计算成立，给定公式由充分性成立；分离给出成员关系，并沿编码的定义性相等搬运。
+`e`{.Agda} 属于关系，由分离的规格变成雕刻公式的满足关系，规格的第二分量就是公式部分。
 <!--ja-->
-`x` と `y` の符号化された対は、上界の読み手によって共有の上界に入る。論理式の符号化の条項は符号化の演算の計算で成り立ち、与えられた論理式は妥当性で成り立つ。分出が所属を証明し、符号化の定義的な等しさに沿って輸送される。
+`e`{.Agda} が関係に属することは、分出の仕様により、切り出しの論理式の充足に変わる。仕様の第二成分が論理式の部分である。
 <!--/-->
 
 ```agda
-            (PairBound.below D C x y mx my)
+      (subst ⟨_⟩♯ (hasSeparationL (PairBound.bnd D C) fo .fst .snd e) h .snd)
+```
+
+<!--en-->
+**Lemma** (`into`{.Agda}) Conversely, if `x`{.Agda} belongs to `D`{.Agda}, `y`{.Agda} belongs to `C`{.Agda} and `P x y`{.Agda} holds, then the coded pair of `x`{.Agda} and `y`{.Agda} belongs to the relation.
+<!--zh-->
+**引理** (`into`{.Agda}) 反过来，若 `x`{.Agda} 属于 `D`{.Agda}，`y`{.Agda} 属于 `C`{.Agda}，且 `P x y`{.Agda} 成立，则 `x`{.Agda} 与 `y`{.Agda} 的编码有序对属于关系。
+<!--ja-->
+**補題** (`into`{.Agda}) 逆に、`x`{.Agda} が `D`{.Agda} に、`y`{.Agda} が `C`{.Agda} に属し、`P x y`{.Agda} が成り立つなら、`x`{.Agda} と `y`{.Agda} の符号化された順序対は関係に属する。
+<!--/-->
+
+```agda
+    into : (x y : S) → x .fst ∈ᵗ D .fst → y .fst ∈ᵗ C .fst → ⟨ P x y ⟩♯
+         → pr (x .fst) (y .fst) ∈ᵗ rel .fst
+```
+
+<!--en-->
+**Proof** The membership is built by the separation specification, from membership in the bound and satisfaction of the carving formula. Transport along the computation `prʟ-fst`{.Agda} of the pairing restates a membership of a constructible set as a membership of the ambient pair.
+<!--zh-->
+**证明** 成员关系由分离的规格建立，材料是属于界和雕刻公式的满足关系。沿配对的计算 `prʟ-fst`{.Agda} 传输，把可构造集合的成员关系重述为外围有序对的成员关系。
+<!--ja-->
+**証明** 帰属は分出の仕様により、上界への帰属と切り出しの論理式の充足から建てられる。対の計算 `prʟ-fst`{.Agda} に沿った輸送が、構成可能集合の帰属を、外側の順序対の帰属として言い直す。
+<!--/-->
+
+```agda
+    into x y mx my h = subst (_∈ᵗ rel .fst) (prʟ-fst x y)
+      (subst ⟨_⟩♯ (sym (hasSeparationL (PairBound.bnd D C) fo .fst .snd (prʟ x y)))
+```
+
+<!--en-->
+The first component is membership in the bound, by `PairBound.below`{.Agda}, transported along the same computation.
+<!--zh-->
+第一个分量是属于界，由 `PairBound.below`{.Agda} 给出，并沿同一个计算传输。
+<!--ja-->
+第一成分は上界への帰属であり、`PairBound.below`{.Agda} が与え、同じ計算に沿って輸送される。
+<!--/-->
+
+```agda
+        ( subst (_∈ᵗ (PairBound.bnd D C) .fst) (sym (prʟ-fst x y)) (PairBound.below D C x y mx my)
+```
+
+<!--en-->
+The second component is the carving formula. Its two existentials are witnessed by `x`{.Agda} and `y`{.Agda}. The pair atom holds by the computation of the pairing, restored by `prAtL-adequate`{.Agda}, and the given formula holds because `fill`{.Agda} supplies it from `P x y`{.Agda}.
+<!--zh-->
+第二个分量是雕刻公式。它的两个存在量词由 `x`{.Agda} 与 `y`{.Agda} 见证。序对原子由配对的计算成立，并由 `prAtL-adequate`{.Agda} 还原，给定的公式成立是因为 `fill`{.Agda} 从 `P x y`{.Agda} 提供了它。
+<!--ja-->
+第二成分は切り出しの論理式である。その二つの存在量化子は `x`{.Agda} と `y`{.Agda} が証人となる。対原子は対の計算により成り立ち、`prAtL-adequate`{.Agda} で戻され、与えられた論理式は `fill`{.Agda} が `P x y`{.Agda} から供給するので成り立つ。
+<!--/-->
+
+```agda
         , ∣ x , ∣ y
-          , subst ⟨_⟩ (sym (prAtL-adequate (suc (suc zero)) (suc zero) zero (y ∷ x ∷ prʟ x y ∷ [])))
+          , subst ⟨_⟩♯ (sym (prAtL-adequate (suc (suc zero)) (suc zero) zero (y ∷ x ∷ prʟ x y ∷ [])))
               (prʟ-fst x y)
-          , fill x y (prʟ x y) h ∣₁ ∣₁ ))
+          , fill x y (prʟ x y) h ∣♯ ∣♯ ))
 ```
 
 <!--en-->
-For the genuine coded pair of `x` and `y`, the backward reading sharpens to an untruncated conclusion.
+**Lemma** (`pair-out`{.Agda}) For the genuine coded pair of `x`{.Agda} and `y`{.Agda}, the reading of `out`{.Agda} sharpens to an untruncated conclusion: the coded pair of `x`{.Agda} and `y`{.Agda} belongs to the relation only if `P x y`{.Agda} holds.
 <!--zh-->
-对 `x` 与 `y` 的真实编码对，反向读取可锐化为非截断的结论。
+**引理** (`pair-out`{.Agda}) 对 `x`{.Agda} 与 `y`{.Agda} 的真正的编码有序对，`out`{.Agda} 的读法加强为不带层化存在量化的结论：`x`{.Agda} 与 `y`{.Agda} 的编码有序对属于关系，仅当 `P x y`{.Agda} 成立。
 <!--ja-->
-`x` と `y` の本来の符号化された対に対しては、逆の読みは切り詰めのない結論へ鋭くなる。
+**補題** (`pair-out`{.Agda}) `x`{.Agda} と `y`{.Agda} の本物の符号化された順序対については、`out`{.Agda} の読みは、層化存在量化を含まない結論へ強まる。`x`{.Agda} と `y`{.Agda} の符号化された順序対が関係に属するのは、`P x y`{.Agda} が成り立つときに限る。
 <!--/-->
 
 ```agda
-  pair-out : (x y : S) → ⟨ pr (x .fst) (y .fst) ∈ rel .fst ⟩ → ⟨ P x y ⟩
-  pair-out x y h = rec₁ ((P x y) .snd)
-    (λ { (x' , y' , q , h') →
-      subst2 (λ a b → ⟨ P a b ⟩)
-        (Σ≡Prop (λ v → (isL v) .snd) (sym (pr-inj (sym (prʟ-fst x y) ∙ q) .fst)))
+  pair-out : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ rel .fst → ⟨ P x y ⟩♯
 ```
 
 <!--en-->
-Its witness presents `e` as the coded pair of some `x'` and `y'`; injectivity of the coding identifies the underlying elements of `x'` with those of `x` and of `y'` with those of `y`; and since constructibility is a proposition, these underlying equalities lift to equalities of carrier elements. The predicate is then transported exactly to `P x y`.
+**Proof** The truth value `P x y`{.Agda} is a null proposition, so `rec♯`{.Agda} eliminates the sheaf existential from `out`{.Agda} into it directly.
 <!--zh-->
-其见证把 `e` 呈现为某对 `x'`、`y'` 的编码对；编码的单射性把 `x'` 的底层元素等同于 `x` 的底层元素、`y'` 的等同于 `y` 的；又因可构造性是命题，这些底层等式提升为载体元素的等式。谓词随即被恰好搬到 `P x y`。
+**证明** 真值 `P x y`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 可以把 `out`{.Agda} 给出的层化存在量化直接消去到其中。
 <!--ja-->
-その証人は `e` をある `x'` と `y'` の符号化された対として提示する。符号化の単射性により、`x'` の底の要素は `x` のそれと、`y'` の底の要素は `y` のそれと同一視される。さらに構成可能性は命題なので、これらの底の等しさは台の要素の等しさへ持ち上がる。述語は、ちょうど `P x y` の場所へ輸送される。
+**証明** 真理値 `P x y`{.Agda} は零化命題なので、`rec♯`{.Agda} は `out`{.Agda} が与える層化存在量化を、その中へ直接除去する。
 <!--/-->
 
 ```agda
-        (Σ≡Prop (λ v → (isL v) .snd) (sym (pr-inj (sym (prʟ-fst x y) ∙ q) .snd))) h' })
-    (out (prʟ x y) (subst (λ w → ⟨ w ∈ rel .fst ⟩) (sym (prʟ-fst x y)) h))
+  pair-out x y h = rec♯ (P x y .fst) (P x y .snd)
 ```
+
+<!--en-->
+Its witness presents the member as the coded pair of some `x'`{.Agda} and `y'`{.Agda}. Injectivity of the coding, `pr-inj`{.Agda}, identifies the underlying sets of `x'`{.Agda} with those of `x`{.Agda}, and of `y'`{.Agda} with those of `y`{.Agda}. Constructibility is a proposition, so these underlying equations lift to equations of carrier elements by `Σ≡Prop`{.Agda}, and `P`{.Agda} is transported to `P x y`{.Agda}.
+<!--zh-->
+它的见证把该成员呈现为某个 `x'`{.Agda} 与 `y'`{.Agda} 的编码有序对。编码的单射性 `pr-inj`{.Agda} 使 `x'`{.Agda} 与 `x`{.Agda} 的[底层]{.gloss}集合相等，`y'`{.Agda} 与 `y`{.Agda} 的[底层]{.gloss}集合相等。可构造性是命题，所以这些[底层]{.gloss}等式经 `Σ≡Prop`{.Agda} 提升为载体元素的等式，再把 `P`{.Agda} 传输为 `P x y`{.Agda}。
+<!--ja-->
+その証人は、要素をある `x'`{.Agda} と `y'`{.Agda} の符号化された順序対として提示する。符号化の単射性 `pr-inj`{.Agda} が、`x'`{.Agda} と `x`{.Agda}、`y'`{.Agda} と `y`{.Agda} の基礎となる集合を等しくする。構成可能性は命題なので、これらの基礎となる集合の等式は `Σ≡Prop`{.Agda} によって台の要素の等式へ持ち上がり、`P`{.Agda} が `P x y`{.Agda} へ輸送される。
+<!--/-->
+
+```agda
+    (λ t → subst2 (λ a b → ⟨ P a b ⟩♯)
+        (Σ≡Prop (λ v → (isL v) .snd) (sym (pr-inj (sym (prʟ-fst x y) ∙ t .snd .snd .fst) .fst)))
+        (Σ≡Prop (λ v → (isL v) .snd) (sym (pr-inj (sym (prʟ-fst x y) ∙ t .snd .snd .fst) .snd)))
+        (t .snd .snd .snd))
+```
+
+<!--en-->
+The scrutinee is `out`{.Agda} at the constructible pair `prʟ x y`{.Agda}, whose underlying set is the ambient coded pair.
+<!--zh-->
+被检视的对象是 `out`{.Agda} 在可构造有序对 `prʟ x y`{.Agda} 处的实例，其[底层]{.gloss}集合就是外围的编码有序对。
+<!--ja-->
+検査される項は、構成可能な対 `prʟ x y`{.Agda} における `out`{.Agda} であり、その基礎となる集合は外側の符号化された順序対である。
+<!--/-->
+
+```agda
+    (out (prʟ x y) (subst (_∈ᵗ rel .fst) (sym (prʟ-fst x y)) h))
+```
+
 </div>
 </details>
 
 <!--en-->
 ## Composing coded injections
 
-Two coded injections compose when the codomain of the first is the domain of the second. The composite is again a graph, and its verification never re-runs replacement: both input graphs already exist as sets, and the composite is a relation separated inside a shared bound. The module receives the two graphs with three reading conditions each.
+Two coded injections compose when the codomain of the first is the domain of the second. The composite is again a graph, and its verification never reruns replacement: both input graphs already exist as sets, and the composite is a relation separated inside the shared bound. The module below receives a domain `D`{.Agda}, a middle set `E`{.Agda} and a codomain `C`{.Agda}, a graph `F`{.Agda} from `D`{.Agda} to `E`{.Agda}, and a graph `H`{.Agda} from `E`{.Agda} to `C`{.Agda}. Each graph arrives with its three formula conditions, single-valuedness, exact domain and injectivity, and with its range clause, which is stated outside the model: every pair of `F`{.Agda} has its value in `E`{.Agda}, and every pair of `H`{.Agda} has its value in `C`{.Agda}.
 <!--zh-->
 ## 复合编码单射
 
-第一个的陪域是第二个的定义域时，两个编码单射可以复合。复合物仍是图，其验证从不重跑替换：两个输入图已作为集合存在，复合物只是从共享界内分离出的一个关系。模块收取两个图，以及各自的三条读取条件。
+当第一个单射的余域就是第二个单射的定义域时，两个编码单射可以复合。复合仍是一张图，对它的验证从不重新运行替换：两张输入图已经作为集合存在，复合是在共用的界之内分离出的关系。下面的模块接收定义域 `D`{.Agda}、中间集合 `E`{.Agda}、余域 `C`{.Agda}，一张从 `D`{.Agda} 到 `E`{.Agda} 的图 `F`{.Agda}，以及一张从 `E`{.Agda} 到 `C`{.Agda} 的图 `H`{.Agda}。每张图都带着它的三个公式条件，即单值性、定义域恰当和单射性，以及它在模型之外陈述的值域条款：`F`{.Agda} 的每个有序对的取值都在 `E`{.Agda} 中，`H`{.Agda} 的每个有序对的取值都在 `C`{.Agda} 中。
 <!--ja-->
 ## 符号化された単射の合成
 
-最初の終域が第二の定義域であるとき、二つの符号化された単射は合成できる。合成物もまたグラフであり、その検証は置換をやり直さない。二つの入力グラフはすでに集合として存在し、合成物は共有の上界の中で分出された一つの関係である。モジュールは二つのグラフと、それぞれ三つの読みの条件を受け取る。
+最初の単射の余域が二番目の単射の定義域であるとき、二つの符号化された単射は合成できる。合成はやはりグラフであり、その検証は置換を再び走らせない。二つの入力グラフはすでに集合として存在し、合成は共通の上界の内部で分出された関係だからである。次のモジュールは、定義域 `D`{.Agda}、中間の集合 `E`{.Agda}、余域 `C`{.Agda}、`D`{.Agda} から `E`{.Agda} へのグラフ `F`{.Agda}、`E`{.Agda} から `C`{.Agda} へのグラフ `H`{.Agda} を受け取る。各グラフは、一価性、定義域が正確であること、単射性という三つの論理式の条件と、モデルの外側で述べられる値域の条項を伴う。`F`{.Agda} の各対の値は `E`{.Agda} にあり、`H`{.Agda} の各対の値は `C`{.Agda} にある。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Comp (D E C F H : S)
-            (svF : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩)
-            (dmF : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩)
-            (ijF : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩)
-            (ranF : (x y : S) → ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
-                  → ⟨ y .fst ∈ E .fst ⟩)
-            (svH : ⟨ (H ∷ E ∷ []) ⊨ svAt zero ⟩)
-            (dmH : ⟨ (H ∷ E ∷ []) ⊨ domAt zero (suc zero) ⟩)
-            (ijH : ⟨ (H ∷ E ∷ []) ⊨ injAt zero ⟩)
-            (ranH : (y z : S) → ⟨ pr (y .fst) (z .fst) ∈ H .fst ⟩
-                  → ⟨ z .fst ∈ C .fst ⟩) where
+            (svF : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
+            (dmF : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
+            (ijF : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩♯)
+            (ranF : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ E .fst)
+            (svH : ⟨ (H ∷ E ∷ []) ⊨ svAt zero ⟩♯)
+            (dmH : ⟨ (H ∷ E ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
+            (ijH : ⟨ (H ∷ E ∷ []) ⊨ injAt zero ⟩♯)
+            (ranH : (y z : S) → pr (y .fst) (z .fst) ∈ᵗ H .fst → z .fst ∈ᵗ C .fst) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-Besides the three reading conditions, each graph carries its range clause as a separate assumption of the module: every coded pair of the first graph has its value in the middle set, and every coded pair of the second has its value in the final codomain.
-<!--zh-->
-除三条读取条件外，每个图还以模块的独立假设携带值域条款：第一个图的每个编码对的取值落在中间集合，第二个图的每个编码对的取值落在最终陪域。
-<!--ja-->
-三つの読みの条件に加えて、各グラフは値域の条項をモジュールの独立な仮定として運ぶ。最初のグラフの各符号化された対の値は中間の集合にあり、第二のグラフの各対の値は最終の終域にある。
-<!--/-->
+**Construction** (`γF`{.Agda} `γH`{.Agda})
 
-<!--en-->
-These two clauses are stated in the meta-language, not as formulas.
+- `γF`{.Agda} is the two-slot environment that the three formula conditions of `F`{.Agda} require: slot zero holds the graph and slot one holds its domain `D`{.Agda}.
+- `γH`{.Agda} is the same for `H`{.Agda}, with the domain `E`{.Agda}.
 <!--zh-->
-这两条条款以元语言陈述，而非公式。
-<!--ja-->
-この二つの条項は、論理式としてではなくメタ言語で述べられる。
-<!--/-->
+**构造** (`γF`{.Agda} `γH`{.Agda})
 
-<!--en-->
-Each pair of a code and its domain is just the two-slot environment that the three formula conditions require: slot zero holds the graph, slot one holds the domain. One environment per graph.
-<!--zh-->
-每个「码与定义域」的对，正是三条公式条件所需的两槽环境：槽 0 放图，槽 1 放定义域。每个图一个环境。
+- `γF`{.Agda} 是 `F`{.Agda} 的三个公式条件所要求的双位置环境：位置零是图，位置一是它的定义域 `D`{.Agda}。
+- `γH`{.Agda} 对 `H`{.Agda} 同样，其定义域是 `E`{.Agda}。
 <!--ja-->
-「符号と定義域」の各対は、三つの論理条件が要求する二枠の環境にすぎない。枠 0 にグラフ、枠 1 に定義域である。環境はグラフごとに一つである。
+**構成** (`γF`{.Agda} `γH`{.Agda})
+
+- `γF`{.Agda} は、`F`{.Agda} の三つの論理式の条件が要求する二つの位置の環境であり、位置零がグラフ、位置一がその定義域 `D`{.Agda} である。
+- `γH`{.Agda} は `H`{.Agda} について同じもので、定義域は `E`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -742,26 +786,37 @@ Each pair of a code and its domain is just the two-slot environment that the thr
 ```
 
 <!--en-->
-The linking relation says: `x` and `z` are related when the object language can produce an intermediate `y` with `(x, y)` in the first graph and `(y, z)` in the second. Its truncation is inherited from the semantics of the existential quantifier, which is proposition-valued: a satisfaction of the formula carries a witness only up to the truncation built into the quantifier.
+**Definition** (`Link`{.Agda}) The type `Link x z y`{.Agda} says that `y`{.Agda} links `x`{.Agda} to `z`{.Agda}: the pair of `x`{.Agda} and `y`{.Agda} belongs to `F`{.Agda}, and the pair of `y`{.Agda} and `z`{.Agda} belongs to `H`{.Agda}.
 <!--zh-->
-连接关系说：当对象语言能产生中间值 `y`，使 `(x, y)` 在第一个图中、`(y, z)` 在第二个图中时，`x` 与 `z` 相关。它的截断继承自存在量词的语义：量词取值于命题，公式的满足只带有量化器内建截断意义上的见证。
+**定义** (`Link`{.Agda}) 类型 `Link x z y`{.Agda} 说 `y`{.Agda} 把 `x`{.Agda} 与 `z`{.Agda} 连起来：`x`{.Agda} 与 `y`{.Agda} 的对属于 `F`{.Agda}，`y`{.Agda} 与 `z`{.Agda} 的对属于 `H`{.Agda}。
 <!--ja-->
-結びの関係は次を言う。対象言語が中間の `y` で、`(x, y)` が最初のグラフに、`(y, z)` が第二のグラフにあるものを生み出せるなら、`x` と `z` は関係する。その切り詰めは存在量化子の意味論から受け継がれる。量化子は命題値であり、論理式の充足が運ぶ証人は、量化子に組み込まれた切り詰めの分だけである。
+**定義** (`Link`{.Agda}) 型 `Link x z y`{.Agda} は、`y`{.Agda} が `x`{.Agda} と `z`{.Agda} を結ぶことを述べる。`x`{.Agda} と `y`{.Agda} の対が `F`{.Agda} に属し、`y`{.Agda} と `z`{.Agda} の対が `H`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  private
-    Chain : S → S → Type (ℓ-suc ℓ)
-    Chain x z = ∥ Σ[ y ∶ S ] (⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
-                             × ⟨ pr (y .fst) (z .fst) ∈ H .fst ⟩) ∥₁
+    Link : S → S → S → Type (ℓ-suc ℓ)
+    Link x z y = (pr (x .fst) (y .fst) ∈ᵗ F .fst) × (pr (y .fst) (z .fst) ∈ᵗ H .fst)
 ```
 
 <!--en-->
-The carving formula has a single existential, over the intermediate value. Inside it, two application atoms are conjoined: the first graph read with the intermediate in the value slot and `x` in the index slot, the second read with `z` in the value slot and the intermediate in the index slot. This is the object-language shape of `(x, y) ∈ F` and `(y, z) ∈ H`.
+**Definition** (`Chain`{.Agda}) The truth value `Chain x z`{.Agda} says that some intermediate value links `x`{.Agda} to `z`{.Agda}. The existential is a sheaf existential, so `Chain x z`{.Agda} is a null proposition, and a witness is available only in the weak sense.
 <!--zh-->
-刻画公式只有一个存在量化，遍历中间值。其内合取两个应用原子：第一个图以中间值居取值空位、`x` 居索引空位读取，第二个图以 `z` 居取值空位、中间值居索引空位读取。这正是 `(x, y) ∈ F` 与 `(y, z) ∈ H` 的对象语言形状。
+**定义** (`Chain`{.Agda}) 真值 `Chain x z`{.Agda} 说某个中间值把 `x`{.Agda} 与 `z`{.Agda} 连起来。这个存在量化是层化存在量化，所以 `Chain x z`{.Agda} 是零化命题，见证只在弱的意义下可得。
 <!--ja-->
-刻むための論理式には、中間の値の上の一つの存在量化だけがある。その内側で二つの適用のアトムが連言される。最初のグラフは、値の枠に中間値、添字の枠に `x` を置いて読まれ、第二のグラフは、値の枠に `z`、添字の枠に中間値を置いて読まれる。これが `(x, y) ∈ F` と `(y, z) ∈ H` の対象言語としての形である。
+**定義** (`Chain`{.Agda}) 真理値 `Chain x z`{.Agda} は、ある中間の値が `x`{.Agda} と `z`{.Agda} を結ぶことを述べる。存在量化は層化存在量化なので、`Chain x z`{.Agda} は零化命題であり、証人は弱い意味でしか得られない。
+<!--/-->
+
+```agda
+    Chain : S → S → Ω♯⁺ ℓ
+    Chain x z = ∥ Σ[ y ∶ S ] Link x z y ∥♯ₚ[ ℓ ] , null∥∥♯ _
+```
+
+<!--en-->
+**Construction** (`body`{.Agda}) The carving formula has a single existential, over the intermediate value. Inside it, two application atoms are conjoined. The first reads `F`{.Agda} with the input in the index slot and the intermediate in the value slot, and the second reads `H`{.Agda} with the intermediate in the index slot and the output in the value slot. This is the object-language shape of "the pair of `x`{.Agda} and `y`{.Agda} lies in `F`{.Agda} and the pair of `y`{.Agda} and `z`{.Agda} lies in `H`{.Agda}". The graphs are named by constants, through `appC`{.Agda}, so the environment holds only the output, the input and the third slot required by `Relation`{.Agda}.
+<!--zh-->
+**构造** (`body`{.Agda}) 雕刻公式只有一个存在量词，量化中间值。在其内部，合取两个作用原子。第一个读 `F`{.Agda}，输入在索引位置，中间值在取值位置；第二个读 `H`{.Agda}，中间值在索引位置，输出在取值位置。这是「`x`{.Agda} 与 `y`{.Agda} 的对属于 `F`{.Agda}，且 `y`{.Agda} 与 `z`{.Agda} 的对属于 `H`{.Agda}」在对象语言中的形状。两张图通过 `appC`{.Agda} 由常元命名，所以环境里只有输出、输入和 `Relation`{.Agda} 所要求的第三个位置。
+<!--ja-->
+**構成** (`body`{.Agda}) 切り出しの論理式には、中間の値についての存在量化子が一つだけある。その内側で二つの適用原子が連言される。最初は `F`{.Agda} を、入力を添字の位置、中間の値を値の位置に置いて読み、二番目は `H`{.Agda} を、中間の値を添字の位置、出力を値の位置に置いて読む。これは「`x`{.Agda} と `y`{.Agda} の対が `F`{.Agda} に属し、`y`{.Agda} と `z`{.Agda} の対が `H`{.Agda} に属する」ことの対象言語での形である。グラフは `appC`{.Agda} により定数で名指されるので、環境にあるのは出力、入力、そして `Relation`{.Agda} が要求する第三の位置だけである。
 <!--/-->
 
 ```agda
@@ -771,308 +826,376 @@ The carving formula has a single existential, over the intermediate value. Insid
 ```
 
 <!--en-->
-Adequacy of the application atoms moves each conjunct to its intended membership: the first into the first graph at the pair `(x, y)`, the second into the second graph at `(y, z)`. What remains is exactly a linking witness, in truncated form.
+**Lemma** (`read`{.Agda}) Adequacy of the application atoms, `appC-adequate`{.Agda}, moves each conjunct to its intended membership. What remains of a satisfaction of `body`{.Agda} is exactly a witness of `Chain x z`{.Agda}, in the weak form.
 <!--zh-->
-应用原子的充分性把每个合取项搬到其本意的成员关系：第一个搬到第一个图在 `(x, y)` 处的成员关系，第二个搬到第二个图在 `(y, z)` 处的成员关系。剩下的恰是截断形式的连接见证。
+**引理** (`read`{.Agda}) 作用原子的充分性 `appC-adequate`{.Agda} 把每个合取项移到它所要的成员关系。`body`{.Agda} 的满足关系剩下的，恰好是 `Chain x z`{.Agda} 的一个见证，是弱的形式。
 <!--ja-->
-適用アトムの妥当性が、各連言を本来の所属へ運ぶ。第一は `(x, y)` における最初のグラフへの所属へ、第二は `(y, z)` における第二のグラフへの所属へ。残るのは、切り詰められた形の結びの証人である。
+**補題** (`read`{.Agda}) 適用原子の妥当性 `appC-adequate`{.Agda} が、各連言項を意図された帰属へ移す。`body`{.Agda} の充足から残るのは、弱い形での `Chain x z`{.Agda} の証人にほかならない。
 <!--/-->
 
 ```agda
-      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩ → Chain x z
-      read x z p = map₁ (λ { (y , hf , hh) → y
-        , subst ⟨_⟩ (appC-adequate F (suc (suc zero)) zero (y ∷ z ∷ x ∷ p ∷ [])) hf
-        , subst ⟨_⟩ (appC-adequate H zero (suc zero) (y ∷ z ∷ x ∷ p ∷ [])) hh })
+      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯ → ⟨ Chain x z ⟩♯
+      read x z p = map♯ (λ t → t .fst
+        , subst ⟨_⟩♯ (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .fst)
+        , subst ⟨_⟩♯ (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .snd))
 ```
 
 <!--en-->
-The converse moves a linking witness back into the object language along the same adequacy, reversed. The two directions say that the formula and the linking relation express one another.
+**Lemma** (`fill`{.Agda}) The converse moves a witness of `Chain x z`{.Agda} back into the object language along the same adequacy, reversed. The two directions say that the formula and the linking relation express one another.
 <!--zh-->
-逆向把连接见证沿同一条充分性的反向搬回对象语言。两个方向合起来说：公式与连接关系互相表达。
+**引理** (`fill`{.Agda}) 反过来，沿同一个充分性的逆，把 `Chain x z`{.Agda} 的见证移回对象语言。两个方向合起来说明，这条公式与连接关系互相表达。
 <!--ja-->
-逆方向は、結びの証人を同じ妥当性を逆にたどって対象言語へ戻す。二つの向きは、論理式と結びの関係が互いを表現することを言う。
+**補題** (`fill`{.Agda}) 逆に、`Chain x z`{.Agda} の証人を、同じ妥当性を逆向きにたどって対象言語へ戻す。二つの向きを合わせると、論理式と結びの関係が互いを表現することが分かる。
 <!--/-->
 
 ```agda
-      fill : (x z p : S) → Chain x z → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩
-      fill x z p = map₁ (λ { (y , hf , hh) → y
-        , subst ⟨_⟩ (sym (appC-adequate F (suc (suc zero)) zero (y ∷ z ∷ x ∷ p ∷ []))) hf
-        , subst ⟨_⟩ (sym (appC-adequate H zero (suc zero) (y ∷ z ∷ x ∷ p ∷ []))) hh })
+      fill : (x z p : S) → ⟨ Chain x z ⟩♯ → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯
+      fill x z p = map♯ (λ t → t .fst
+        , subst ⟨_⟩♯ (sym (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .fst)
+        , subst ⟨_⟩♯ (sym (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .snd))
 ```
 
 <!--en-->
-The bounded-relation device is instantiated once, with the linking relation as its host predicate; everything below is read off that single instance.
+The relation device is instantiated once, with `Chain`{.Agda} as its predicate. Everything below is read off this single instance.
 <!--zh-->
-有界关系装置被例示一次，宿主谓词取为连接关系；下文一切都从这个唯一实例读出。
+关系装置只实例化一次，以 `Chain`{.Agda} 为谓词。下面的一切都从这个唯一的实例读出。
 <!--ja-->
-有界関係の装置は一度だけ具体化され、その述語として結びの関係が与えられる。以下のすべてはこの一つの実例から読み出される。
+関係の仕組みを、述語を `Chain`{.Agda} として一度だけ具体化する。以下はすべてこの唯一の具体例から読み取られる。
 <!--/-->
 
 ```agda
-    module Composite = Relation D C body (λ x z → Chain x z , squash₁) read fill
+    module Composite = Relation D C body Chain read fill
 ```
 
 <!--en-->
-The composite graph is the separated relation itself.
+The target of later eliminations is an equality of elements of the hierarchy. Equality in `V♯`{.Agda} is a proposition, and it is null because `V♯`{.Agda} is a sheaf, which `sep`{.Agda} expresses. The helper `pathV`{.Agda} packages such an equality as a truth value.
 <!--zh-->
-复合图就是那个分离出的关系。
+后面的消去所针对的目标，是[层级]{.term-ref #hierarchy}元素之间的等式。`V♯`{.Agda} 中的等式是命题，并且是零化的，因为 `V♯`{.Agda} 是[层]{.term-ref #sheaf}，`sep`{.Agda} 表达的正是这一点。辅助定义 `pathV`{.Agda} 把这样的等式包装为真值。
 <!--ja-->
-合成のグラフは、分出された関係そのものである。
+以後の除去の目標は、階層の要素の間の等式である。`V♯`{.Agda} の等式は命題であり、`V♯`{.Agda} が層なので零化命題でもあり、`sep`{.Agda} がそれを表す。補助定義 `pathV`{.Agda} は、そのような等式を真理値として包む。
+<!--/-->
+
+```agda
+    pathV : (a b : V♯) → hProp (ℓ-suc ℓ)
+    pathV a b = (a ≡ b) , trunc a b
+```
+
+<!--en-->
+**Definition** (`K`{.Agda}) The composite graph is the separated relation itself.
+<!--zh-->
+**定义** (`K`{.Agda}) 复合的图就是分离出的关系本身。
+<!--ja-->
+**定義** (`K`{.Agda}) 合成のグラフは、分出された関係そのものである。
 <!--/-->
 
 ```agda
   K : S
   K = Composite.rel
-
-  K-out : (x z : S) → ⟨ pr (x .fst) (z .fst) ∈ K .fst ⟩
-        → ∥ Σ[ y ∶ S ] (⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
-                      × ⟨ pr (y .fst) (z .fst) ∈ H .fst ⟩) ∥₁
 ```
 
 <!--en-->
-Its backward reading is inherited unchanged: a coded pair in the composite yields, merely, an intermediate `y` with `(x, y)` in the first graph and `(y, z)` in the second. This one reader drives all four verifications.
+**Lemma** (`K-out`{.Agda}) A coded pair in the composite yields, in the weak sense, an intermediate `y`{.Agda} with the pair of `x`{.Agda} and `y`{.Agda} in the first graph and the pair of `y`{.Agda} and `z`{.Agda} in the second. This one reader, inherited unchanged from the relation device, drives all four verifications below.
 <!--zh-->
-其反向读取原样继承：复合物中的一个编码对仅仅地给出中间值 `y`，使 `(x, y)` 在第一个图、`(y, z)` 在第二个图。下文四项验证都由这一条读取驱动。
+**引理** (`K-out`{.Agda}) 复合中的编码有序对，在弱的意义下给出一个中间值 `y`{.Agda}：`x`{.Agda} 与 `y`{.Agda} 的对在第一张图中，`y`{.Agda} 与 `z`{.Agda} 的对在第二张图中。这个读取引理原样继承自关系装置，下面四项验证全靠它。
 <!--ja-->
-逆の読みはそのまま引き継がれる。合成の中の符号化された対は、単に、`(x, y)` が最初のグラフに、`(y, z)` が第二のグラフにあるような中間の `y` を与える。以下の四つの検証はすべて、この一つの読み手が駆動する。
+**補題** (`K-out`{.Agda}) 合成に含まれる符号化された順序対は、弱い意味で中間の値 `y`{.Agda} を与える。`x`{.Agda} と `y`{.Agda} の対が最初のグラフに、`y`{.Agda} と `z`{.Agda} の対が二番目のグラフにある。関係の仕組みからそのまま引き継ぐこの一つの読み出しが、以下の四つの検証をすべて動かす。
 <!--/-->
 
 ```agda
+  K-out : (x z : S) → pr (x .fst) (z .fst) ∈ᵗ K .fst → ∥ Σ[ y ∶ S ] Link x z y ∥♯[ ℓ ]
   K-out = Composite.pair-out
 ```
 
 <!--en-->
-The forward reading is the composition law: given an intermediate `y` with the two pairs in the two graphs, the truncated witness is handed to the device, which places the coded pair of `x` and `z` inside the composite.
+**Lemma** (`K-in`{.Agda}) The forward reading is the composition law. Given an intermediate `y`{.Agda} with the two pairs in the two graphs, together with the memberships of `x`{.Agda} in `D`{.Agda} and of `z`{.Agda} in `C`{.Agda}, the truncated witness is handed to the device, which places the coded pair of `x`{.Agda} and `z`{.Agda} inside the composite.
 <!--zh-->
-正向读取即复合律：给定中间值 `y`，使两对分别落在两个图中，把截断的见证交给装置，装置便把 `x` 与 `z` 的编码对放进复合物。
+**引理** (`K-in`{.Agda}) 正向的读法是复合律。给定中间值 `y`{.Agda}，两个对分别在两张图中，再给定 `x`{.Agda} 属于 `D`{.Agda} 和 `z`{.Agda} 属于 `C`{.Agda}，把被截断的见证交给装置，装置就把 `x`{.Agda} 与 `z`{.Agda} 的编码有序对放进复合之中。
 <!--ja-->
-順方向の読みは合成の法則である。二つの対がそれぞれ二つのグラフにある中間の `y` が与えられれば、切り詰められた証人が装置に渡され、装置は `x` と `z` の符号化された対を合成の中に置く。
+**補題** (`K-in`{.Agda}) 順方向の読みが合成の法則である。二つのグラフにそれぞれ対をもつ中間の値 `y`{.Agda} と、`x`{.Agda} が `D`{.Agda} に、`z`{.Agda} が `C`{.Agda} に属することが与えられたとき、層化された証人が仕組みに渡され、仕組みが `x`{.Agda} と `z`{.Agda} の符号化された順序対を合成の中に置く。
 <!--/-->
 
 ```agda
-  K-in : (x y z : S) → ⟨ x .fst ∈ D .fst ⟩ → ⟨ z .fst ∈ C .fst ⟩
-       → ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩ → ⟨ pr (y .fst) (z .fst) ∈ H .fst ⟩
-       → ⟨ pr (x .fst) (z .fst) ∈ K .fst ⟩
-  K-in x y z mx mz hf hh = Composite.into x z mx mz ∣ y , hf , hh ∣₁
+  K-in : (x y z : S) → x .fst ∈ᵗ D .fst → z .fst ∈ᵗ C .fst
+       → pr (x .fst) (y .fst) ∈ᵗ F .fst → pr (y .fst) (z .fst) ∈ᵗ H .fst
+       → pr (x .fst) (z .fst) ∈ᵗ K .fst
+  K-in x y z mx mz hf hh = Composite.into x z mx mz ∣ y , (hf , hh) ∣♯
 ```
 
 <!--en-->
-The composite must now satisfy the four conditions on its own, under the environment pairing the composite graph with the first domain. Single-valuedness is first.
+The composite must now satisfy the four conditions of a code, in the environment that lists the composite graph first and the first domain second.
+
+**Definition** (`γK`{.Agda}) The environment `γK`{.Agda} pairs the composite graph with the first domain.
 <!--zh-->
-复合物现在必须以其自身资格满足四项条件，环境把复合图与第一个定义域配对。先证单值性。
+复合现在必须满足编码的四个条件，所在的环境先列出复合的图，再列出第一个定义域。
+
+**定义** (`γK`{.Agda}) 环境 `γK`{.Agda} 把复合的图与第一个定义域配对。
 <!--ja-->
-合成は次に、四条件を自分の力で満たさねばならない。環境は合成のグラフと最初の定義域を対にする。まず一価性である。
+合成は、合成のグラフを先に、最初の定義域を後に並べた環境で、符号の四つの条件を満たさなければならない。
+
+**定義** (`γK`{.Agda}) 環境 `γK`{.Agda} は、合成のグラフと最初の定義域を組にする。
 <!--/-->
 
 ```agda
   γK : Vec S 2
   γK = K ∷ D ∷ []
-
-  svK : ⟨ γK ⊨ svAt zero ⟩
 ```
 
 <!--en-->
-Suppose the composite pairs `x` with two values `y` and `y'`. Unwrapping both truncated linkings gives intermediates `w` and `w'`, with `(x, w)` and `(x, w')` in the first graph.
+**Lemma** (`svK`{.Agda}) The composite is single-valued.
 <!--zh-->
-设复合把 `x` 与两个值 `y`、`y'` 配对。拆开两个截断的连接得中间值 `w` 与 `w'`，`(x, w)` 与 `(x, w')` 在第一个图中。
+**引理** (`svK`{.Agda}) 复合是单值的。
 <!--ja-->
-合成が `x` を二つの値 `y` と `y'` に対にするとする。切り詰められた二つの結びを解くと中間の `w` と `w'` が現れ、`(x, w)` と `(x, w')` が最初のグラフにある。
+**補題** (`svK`{.Agda}) 合成は一価である。
+<!--/-->
+
+```agda
+  svK : ⟨ γK ⊨ svAt zero ⟩♯
+```
+
+<!--en-->
+**Proof** Suppose the composite pairs `x`{.Agda} with two values `y`{.Agda} and `y'`{.Agda}. The goal is an equality in `V♯`{.Agda}, a null proposition, so both truncated linkings can be unwrapped. By `K-out`{.Agda} they give intermediates `w`{.Agda} and `w'`{.Agda}, with the pairs of `x`{.Agda} and `w`{.Agda}, and of `x`{.Agda} and `w'`{.Agda}, in the first graph.
+<!--zh-->
+**证明** 设复合把 `x`{.Agda} 与两个值 `y`{.Agda}、`y'`{.Agda} 配对。目标是 `V♯`{.Agda} 中的等式，是零化命题，所以两个被截断的连接都可以拆开。由 `K-out`{.Agda} 得到中间值 `w`{.Agda} 与 `w'`{.Agda}，`x`{.Agda} 与 `w`{.Agda} 的对、`x`{.Agda} 与 `w'`{.Agda} 的对都在第一张图中。
+<!--ja-->
+**証明** 合成が `x`{.Agda} を二つの値 `y`{.Agda} と `y'`{.Agda} と組にするとする。目標は `V♯`{.Agda} の等式であり零化命題なので、層化された二つの結びを開ける。`K-out`{.Agda} により、中間の値 `w`{.Agda} と `w'`{.Agda} が得られ、`x`{.Agda} と `w`{.Agda} の対、`x`{.Agda} と `w'`{.Agda} の対が最初のグラフにある。
 <!--/-->
 
 ```agda
   svK = svAt-in zero γK (λ x y y' p q →
-    rec₁ (setIsSet (y .fst) (y' .fst))
-      (λ { (w , (hf , hh)) → rec₁ (setIsSet (y .fst) (y' .fst))
-        (λ { (w' , (hf' , hh')) →
-          svAt-out zero γH svH w y y' hh
+    rec♯ (pathV (y .fst) (y' .fst)) (λ P d f → sep P d _ _ f)
+      (λ w → rec♯ (pathV (y .fst) (y' .fst)) (λ P d f → sep P d _ _ f)
 ```
 
 <!--en-->
-Single-valuedness of the first graph identifies `w` and `w'`; the identification is transported into the second graph's pair, whose single-valuedness then identifies `y` and `y'`. The goal is a path in an h-set, hence a proposition, so both eliminations of truncations are legitimate.
+Single-valuedness of the first graph identifies `w`{.Agda} and `w'`{.Agda}. That identification is transported into the second graph's pair, whose single-valuedness then identifies `y`{.Agda} and `y'`{.Agda}.
 <!--zh-->
-第一个图的单值性等同 `w` 与 `w'`；该同一视被搬入第二个图的对子，其单值性随即等同 `y` 与 `y'`。目标是 h-集合中的路径，因而是命题，故两次截断消去都合法。
+第一张图的单值性使 `w`{.Agda} 与 `w'`{.Agda} 相等。这个等同被传输到第二张图的对中，再由第二张图的单值性使 `y`{.Agda} 与 `y'`{.Agda} 相等。
 <!--ja-->
-最初のグラフの一価性が `w` と `w'` を同一視し、その同一視は第二のグラフの対へ輸送され、第二の一価性が `y` と `y'` を同一視する。目標は h-集合の中のパス、すなわち命題なので、二度の切り詰めの消去は正当である。
+最初のグラフの一価性が `w`{.Agda} と `w'`{.Agda} を同一視する。この同一視は二番目のグラフの対へ輸送され、その一価性が `y`{.Agda} と `y'`{.Agda} を同一視する。
 <!--/-->
 
 ```agda
-            (subst (λ t → ⟨ pr t (y' .fst) ∈ H .fst ⟩)
-              (sym (svAt-out zero γF svF x w w' hf hf')) hh') })
-        (K-out x y' q) })
+        (λ w' → svAt-out zero γH svH (w .fst) y y' (w .snd .snd)
+            (subst (λ t → pr t (y' .fst) ∈ᵗ H .fst)
+              (sym (svAt-out zero γF svF x (w .fst) (w' .fst) (w .snd .fst) (w' .snd .fst)))
+              (w' .snd .snd)))
+```
+
+<!--en-->
+The two scrutinees are the readings of the two composite pairs.
+<!--zh-->
+被检视的是两个复合有序对的读取。
+<!--ja-->
+検査される項は、二つの合成の対の読みである。
+<!--/-->
+
+```agda
+        (K-out x y' q))
       (K-out x y p))
 ```
 
 <!--en-->
-Injectivity is verified next, and the order of the two graphs matters: the second graph's injectivity is used first, the first graph's second.
+**Lemma** (`ijK`{.Agda}) The composite is injective. The order of the two graphs matters: the injectivity of the second graph is used first, and that of the first graph second.
 <!--zh-->
-接着验证单射性，且两个图的使用次序重要：先用第二个图的单射性，再用第一个图的。
+**引理** (`ijK`{.Agda}) 复合是单射。两张图的次序很重要：先用第二张图的单射性，后用第一张图的单射性。
 <!--ja-->
-次に単射性を検証する。ここで二つのグラフの使う順序が重要である。第二のグラフの単射性を先に使い、最初のグラフの単射性を後に使う。
+**補題** (`ijK`{.Agda}) 合成は単射である。二つのグラフの順序が重要であり、二番目のグラフの単射性を先に、最初のグラフの単射性を後に使う。
 <!--/-->
 
 ```agda
-  ijK : ⟨ γK ⊨ injAt zero ⟩
+  ijK : ⟨ γK ⊨ injAt zero ⟩♯
 ```
 
 <!--en-->
-Suppose `y` receives both `x` and `x'` under the composite. The two truncated linkings yield intermediates `w` and `w'`, with `(x, w)` and `(x', w')` in the first graph and both `(w, y)` and `(w', y)` in the second.
+**Proof** Suppose `y`{.Agda} receives both `x`{.Agda} and `x'`{.Agda} under the composite. The goal is again an equality in `V♯`{.Agda}, so both truncated linkings can be unwrapped. They give intermediates `w`{.Agda} and `w'`{.Agda}, with the pairs of `x`{.Agda} and `w`{.Agda}, and of `x'`{.Agda} and `w'`{.Agda}, in the first graph, and both pairs of `w`{.Agda} and `y`{.Agda}, and of `w'`{.Agda} and `y`{.Agda}, in the second.
 <!--zh-->
-设复合把 `x` 与 `x'` 都映到 `y`。两个截断的连接给出中间值 `w` 与 `w'`：`(x, w)` 与 `(x', w')` 在第一个图中，而 `(w, y)` 与 `(w', y)` 都在第二个图中。
+**证明** 设在复合之下 `y`{.Agda} 同时接收 `x`{.Agda} 与 `x'`{.Agda}。目标仍是 `V♯`{.Agda} 中的等式，所以两个被截断的连接都可以拆开。它们给出中间值 `w`{.Agda} 与 `w'`{.Agda}：`x`{.Agda} 与 `w`{.Agda} 的对、`x'`{.Agda} 与 `w'`{.Agda} 的对在第一张图中，`w`{.Agda} 与 `y`{.Agda} 的对、`w'`{.Agda} 与 `y`{.Agda} 的对在第二张图中。
 <!--ja-->
-合成が `y` に `x` と `x'` の両方を送るとする。切り詰められた二つの結びが中間の `w` と `w'` を与える。`(x, w)` と `(x', w')` は最初のグラフにあり、`(w, y)` と `(w', y)` は第二のグラフにある。
+**証明** 合成のもとで `y`{.Agda} が `x`{.Agda} と `x'`{.Agda} の両方を受け取るとする。目標はやはり `V♯`{.Agda} の等式なので、層化された二つの結びを開ける。それらは中間の値 `w`{.Agda} と `w'`{.Agda} を与え、`x`{.Agda} と `w`{.Agda} の対、`x'`{.Agda} と `w'`{.Agda} の対が最初のグラフに、`w`{.Agda} と `y`{.Agda} の対、`w'`{.Agda} と `y`{.Agda} の対が二番目のグラフにある。
 <!--/-->
 
 ```agda
   ijK = injAt-in zero γK (λ y x x' p q →
-    rec₁ (setIsSet (x .fst) (x' .fst))
-      (λ { (w , (hf , hh)) → rec₁ (setIsSet (x .fst) (x' .fst))
-        (λ { (w' , (hf' , hh')) →
-          injAt-out zero γF ijF w x x' hf
+    rec♯ (pathV (x .fst) (x' .fst)) (λ P d f → sep P d _ _ f)
+      (λ w → rec♯ (pathV (x .fst) (x' .fst)) (λ P d f → sep P d _ _ f)
 ```
 
 <!--en-->
-Injectivity of the second graph at the common value `y` identifies `w` and `w'`; injectivity of the first graph at the now-common intermediate identifies `x` and `x'`.
+Injectivity of the second graph at the common value `y`{.Agda} identifies `w`{.Agda} and `w'`{.Agda}. Injectivity of the first graph at the now common intermediate then identifies `x`{.Agda} and `x'`{.Agda}.
 <!--zh-->
-第二个图在公共值 `y` 处的单射性等同 `w` 与 `w'`；第一个图在此时公共的中间值处的单射性等同 `x` 与 `x'`。
+第二张图的单射性在共同的值 `y`{.Agda} 处使 `w`{.Agda} 与 `w'`{.Agda} 相等。第一张图的单射性在此时共同的中间值处使 `x`{.Agda} 与 `x'`{.Agda} 相等。
 <!--ja-->
-共通の値 `y` における第二のグラフの単射性が `w` と `w'` を同一視し、今や共通の中間における最初のグラフの単射性が `x` と `x'` を同一視する。
+二番目のグラフの単射性が、共通の値 `y`{.Agda} で `w`{.Agda} と `w'`{.Agda} を同一視する。最初のグラフの単射性が、いまや共通になった中間の値で `x`{.Agda} と `x'`{.Agda} を同一視する。
 <!--/-->
 
 ```agda
-            (subst (λ t → ⟨ pr (x' .fst) t ∈ F .fst ⟩)
-              (sym (injAt-out zero γH ijH y w w' hh hh')) hf') })
-        (K-out x' y q) })
+        (λ w' → injAt-out zero γF ijF (w .fst) x x' (w .snd .fst)
+            (subst (λ t → pr (x' .fst) t ∈ᵗ F .fst)
+              (sym (injAt-out zero γH ijH y (w .fst) (w' .fst) (w .snd .snd) (w' .snd .snd)))
+              (w' .snd .fst)))
+```
+
+<!--en-->
+The scrutinees are again the readings of the two composite pairs.
+<!--zh-->
+被检视的仍是两个复合有序对的读取。
+<!--ja-->
+検査される項は、ここでも二つの合成の対の読みである。
+<!--/-->
+
+```agda
+        (K-out x' y q))
       (K-out x y p))
 ```
 
 <!--en-->
-Domain totality for the composite is an equivalence: `x` belongs to the first domain precisely when it has a composite value. Both directions are supplied to the introduction form.
+**Lemma** (`dmK`{.Agda}) The domain of the composite is exactly `D`{.Agda}. Exactness is an equivalence: `x`{.Agda} belongs to the first domain precisely when it has a composite value. Both directions are supplied to the introduction form `domAt-intro`{.Agda}.
 <!--zh-->
-复合在定义域上的全域性是一条等价：`x` 属于第一个定义域，当且仅当它有复合取值。两个方向一并交给引入形式。
+**引理** (`dmK`{.Agda}) 复合的定义域恰为 `D`{.Agda}。恰当性是一个等价：`x`{.Agda} 属于第一个定义域，当且仅当它有复合的取值。两个方向都交给引入形式 `domAt-intro`{.Agda}。
 <!--ja-->
-合成の定義域における全域性は同値である。`x` が最初の定義域に属するのは、合成の値をもつとき、そのときに限る。二つの向きが導入の形に渡される。
+**補題** (`dmK`{.Agda}) 合成の定義域はちょうど `D`{.Agda} である。正確さは同値である。`x`{.Agda} が最初の定義域に属するのは、合成の値をもつときに限る。両方の向きを導入の形式 `domAt-intro`{.Agda} に与える。
 <!--/-->
 
 ```agda
-  dmK : ⟨ γK ⊨ domAt zero (suc zero) ⟩
+  dmK : ⟨ γK ⊨ domAt zero (suc zero) ⟩♯
+```
+
+<!--en-->
+**Proof** The introduction form takes a pair of implications for each `x`{.Agda}, the forward one named `fwd`{.Agda} and the backward one `bwd`{.Agda}.
+<!--zh-->
+**证明** 引入形式对每个 `x`{.Agda} 取一对蕴含，正向的记作 `fwd`{.Agda}，反向的记作 `bwd`{.Agda}。
+<!--ja-->
+**証明** 導入の形式は、各 `x`{.Agda} について一対の含意を取る。順方向を `fwd`{.Agda}、逆方向を `bwd`{.Agda} と呼ぶ。
+<!--/-->
+
+```agda
   dmK = domAt-intro zero (suc zero) γK (λ x → fwd x , bwd x)
-```
-
-<!--en-->
-One direction eliminates the first graph's domain condition directly.
-<!--zh-->
-一个方向直接消去第一个图的定义域条件。
-<!--ja-->
-一つの向きは、最初のグラフの定義域の条件をそのまま消去する。
-<!--/-->
-
-```agda
     where
-    fwd : (x : S) → ⟨ ∃[ y ∶ S ] (pr (x .fst) (y .fst) ∈ K .fst) ⟩
-        → ⟨ x .fst ∈ D .fst ⟩
-    fwd x = rec₁ ((x .fst ∈ D .fst) .snd)
-      (λ { (y , p) → rec₁ ((x .fst ∈ D .fst) .snd)
 ```
 
 <!--en-->
-If `x` has a composite value, the linking witness exhibits an intermediate `w` with `(x, w)` in the first graph; the domain atom's own elimination, applied to that pair, places `x` in `D`. The second graph plays no role in this direction.
+In the forward direction, a composite value of `x`{.Agda} gives, by `K-out`{.Agda}, an intermediate `w`{.Agda} with the pair of `x`{.Agda} and `w`{.Agda} in the first graph. The domain atom's own elimination, `domAt-out`{.Agda}, places `x`{.Agda} in `D`{.Agda}. The second graph plays no role in this direction.
 <!--zh-->
-若 `x` 有复合取值，连接见证给出中间值 `w`，使 `(x, w)` 在第一个图中；把定义域原子自身的消去施于该对，即将 `x` 放入 `D`。这个方向用不到第二个图。
+在正向，`x`{.Agda} 的复合取值由 `K-out`{.Agda} 给出中间值 `w`{.Agda}，使 `x`{.Agda} 与 `w`{.Agda} 的对在第一张图中。定义域原子自己的消去 `domAt-out`{.Agda} 把 `x`{.Agda} 放入 `D`{.Agda}。这个方向不涉及第二张图。
 <!--ja-->
-`x` が合成の値をもつなら、結びの証人が中間の `w` を示し、`(x, w)` が最初のグラフにある。定義域のアトム自身の消去をその対に施せば、`x` が `D` の中に置かれる。この向きで第二のグラフは役に立たない。
+順方向では、`x`{.Agda} の合成の値が `K-out`{.Agda} により中間の値 `w`{.Agda} を与え、`x`{.Agda} と `w`{.Agda} の対は最初のグラフにある。定義域の原子自身の除去 `domAt-out`{.Agda} が、`x`{.Agda} を `D`{.Agda} に入れる。この向きでは二番目のグラフは働かない。
 <!--/-->
 
 ```agda
-        (λ { (w , (hf , _)) → domAt-out zero (suc zero) γF dmF x w hf })
-        (K-out x y p) })
+    fwd : (x : S) → ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯[ ℓ ] → x .fst ∈ᵗ D .fst
+    fwd x = rec♯ ((x .fst ∈ D .fst) .fst) ((x .fst ∈ D .fst) .snd)
+      (λ t → rec♯ ((x .fst ∈ D .fst) .fst) ((x .fst ∈ D .fst) .snd)
+        (λ w → domAt-out zero (suc zero) γF dmF x (w .fst) (w .snd .fst))
+        (K-out x (t .fst) (t .snd)))
 ```
 
 <!--en-->
-The other direction chains the two introductions. Given `x` in `D`, the first graph's domain introduction yields an intermediate `w` with `(x, w)` in the first graph, and its range clause puts `w` in the middle set.
+The backward direction chains the two introductions. Given `x`{.Agda} in `D`{.Agda}, the domain of the first graph yields an intermediate `w`{.Agda} with the pair of `x`{.Agda} and `w`{.Agda} in the first graph, and the range clause `ranF`{.Agda} puts `w`{.Agda} in the middle set `E`{.Agda}.
 <!--zh-->
-另一方向串起两条引入。给定 `D` 中的 `x`，第一个图的定义域引入给出中间值 `w`，使 `(x, w)` 在第一个图中，其值域条款把 `w` 放入中间集。
+反向的蕴含把两个引入相接。给定 `D`{.Agda} 中的 `x`{.Agda}，第一张图的定义域给出中间值 `w`{.Agda}，使 `x`{.Agda} 与 `w`{.Agda} 的对在第一张图中，而值域条款 `ranF`{.Agda} 把 `w`{.Agda} 放进中间集合 `E`{.Agda}。
 <!--ja-->
-もう一つの向きは、二つの導入をつなぐ。`D` の `x` が与えられると、最初のグラフの定義域の導入が中間の `w` を与え、`(x, w)` が最初のグラフにあり、その値域の条項が `w` を中間の集合に置く。
+逆方向は二つの導入を連ねる。`D`{.Agda} の `x`{.Agda} が与えられると、最初のグラフの定義域が中間の値 `w`{.Agda} を与え、`x`{.Agda} と `w`{.Agda} の対が最初のグラフにあり、値域の条項 `ranF`{.Agda} が `w`{.Agda} を中間の集合 `E`{.Agda} に入れる。
 <!--/-->
 
 ```agda
-    bwd : (x : S) → ⟨ x .fst ∈ D .fst ⟩
-        → ⟨ ∃[ y ∶ S ] (pr (x .fst) (y .fst) ∈ K .fst) ⟩
-    bwd x mx = rec₁ squash₁
-      (λ { (w , hf) → rec₁ squash₁
-        (λ { (z , hh) → ∣ z , K-in x w z mx (ranH w z hh) hf hh ∣₁ })
+    bwd : (x : S) → x .fst ∈ᵗ D .fst → ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The second graph's domain introduction, applied at `w`, produces `z` with `(w, z)` in the second graph; the range clause of the second graph places `z` in `C`; and the composition law pairs `x` with `z` inside the composite. Both steps are truncated, and so is the conclusion.
+The domain of the second graph, applied at `w`{.Agda}, produces `z`{.Agda} with the pair of `w`{.Agda} and `z`{.Agda} in the second graph. The range clause `ranH`{.Agda} places `z`{.Agda} in `C`{.Agda}, and the composition law `K-in`{.Agda} pairs `x`{.Agda} with `z`{.Agda} inside the composite. Both steps are sheaf existentials, and so is the conclusion.
 <!--zh-->
-第二个图的定义域引入在 `w` 处产出 `z`，使 `(w, z)` 在第二个图中；第二个图的值域条款把 `z` 放入 `C`；复合律把 `x` 与 `z` 的对放进复合物。两步都是截断的，结论亦然。
+第二张图的定义域作用于 `w`{.Agda}，产生 `z`{.Agda}，使 `w`{.Agda} 与 `z`{.Agda} 的对在第二张图中。值域条款 `ranH`{.Agda} 把 `z`{.Agda} 放进 `C`{.Agda}，复合律 `K-in`{.Agda} 把 `x`{.Agda} 与 `z`{.Agda} 在复合之中配成对。两步都是层化存在量化，结论也是。
 <!--ja-->
-第二のグラフの定義域の導入は `w` で `(w, z)` をもつ `z` を産み、第二のグラフの値域の条項が `z` を `C` に置く。そして合成の法則が `x` と `z` の対を合成の中に置く。どちらの段階も切り詰められ、結論もそうである。
+二番目のグラフの定義域を `w`{.Agda} に適用すると、`w`{.Agda} と `z`{.Agda} の対が二番目のグラフにある `z`{.Agda} が得られる。値域の条項 `ranH`{.Agda} が `z`{.Agda} を `C`{.Agda} に入れ、合成の法則 `K-in`{.Agda} が `x`{.Agda} と `z`{.Agda} を合成の中で組にする。二つの段階はどちらも層化存在量化であり、結論もそうである。
 <!--/-->
 
 ```agda
-        (domAt-in zero (suc zero) γH dmH w (ranF x w hf)) })
+    bwd x mx = rec♯ ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ K .fst) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+      (λ w → map♯
+        (λ z → z .fst , K-in x (w .fst) (z .fst) mx (ranH (w .fst) (z .fst) (z .snd)) (w .snd) (z .snd))
+        (domAt-in zero (suc zero) γH dmH (w .fst) (ranF x (w .fst) (w .snd))))
+```
+
+<!--en-->
+The scrutinee is the domain atom of the first graph at `x`{.Agda}.
+<!--zh-->
+被检视的是第一张图的定义域原子在 `x`{.Agda} 处的实例。
+<!--ja-->
+検査される項は、最初のグラフの定義域の原子の `x`{.Agda} での実例である。
+<!--/-->
+
+```agda
       (domAt-in zero (suc zero) γF dmF x mx)
 ```
 
 <!--en-->
-The range condition is the second graph's range clause applied at the intermediate. Unwrapping the composite pair yields the linking witness; its second component pairs the intermediate with `z` inside the second graph, and the clause places `z` in `C`.
+**Lemma** (`ranK`{.Agda}) The range clause of the composite is the range clause of the second graph, applied at the intermediate.
 <!--zh-->
-值域条件是第二个图的值域条款在中间值处的应用。拆开复合对得到连接见证；其第二分量在第二个图内把中间值与 `z` 配对，条款随即将 `z` 放入 `C`。
+**引理** (`ranK`{.Agda}) 复合的值域条款就是第二张图的值域条款在中间值处的应用。
 <!--ja-->
-値域の条件は、第二のグラフの値域の条項を中間の値に適用したものである。合成の対を解けば結びの証人が現れ、その第二成分が第二のグラフの中で中間と `z` を対にするので、条項が `z` を `C` の中に置く。
+**補題** (`ranK`{.Agda}) 合成の値域の条項は、二番目のグラフの値域の条項を中間の値に適用したものである。
 <!--/-->
 
 ```agda
-  ranK : (x z : S) → ⟨ pr (x .fst) (z .fst) ∈ K .fst ⟩ → ⟨ z .fst ∈ C .fst ⟩
-  ranK x z h = rec₁ ((z .fst ∈ C .fst) .snd)
-    (λ { (w , (_ , hh)) → ranH w z hh }) (K-out x z h)
+  ranK : (x z : S) → pr (x .fst) (z .fst) ∈ᵗ K .fst → z .fst ∈ᵗ C .fst
 ```
 
 <!--en-->
-The three reading conditions together with the range clause are exactly what lets a coded injection be read back as a function between presentations. The composite therefore admits that reading, and this module carries it privately: what is passed on publicly are the graph and its four conditions, so the reading needs nothing beyond them.
+**Proof** Unwrapping the composite pair gives the linking witness. Its second component pairs the intermediate with `z`{.Agda} in the second graph, and the clause `ranH`{.Agda} places `z`{.Agda} in `C`{.Agda}.
 <!--zh-->
-三条读取条件连同值域条款，恰是「编码单射可读回为呈现之间的函数」所需。因此复合物也承认这一读取；该模块私下承载它：公开传递出去的只是图与其四项条件，这一读取所需不外乎此。
+**证明** 拆开复合的有序对，得到连接的见证。它的第二分量把中间值与 `z`{.Agda} 在第二张图中配对，条款 `ranH`{.Agda} 把 `z`{.Agda} 放进 `C`{.Agda}。
 <!--ja-->
-三つの読みの条件と値域の条項が揃うのは、符号化された単射を提示の間の関数として読み戻すための条件にちょうど合う。したがって合成もこの読みを認める。このモジュールがそれを非公開で担う。公開されて渡るのはグラフと四条件だけなので、この読みにそれ以外は要らない。
+**証明** 合成の対を開くと、結びの証人が得られる。その第二成分は中間の値と `z`{.Agda} を二番目のグラフで組にし、条項 `ranH`{.Agda} が `z`{.Agda} を `C`{.Agda} に入れる。
+<!--/-->
+
+```agda
+  ranK x z h = rec♯ ((z .fst ∈ C .fst) .fst) ((z .fst ∈ C .fst) .snd)
+    (λ w → ranH (w .fst) z (w .snd .snd)) (K-out x z h)
+```
+
+<!--en-->
+The three formula conditions together with the range clause are exactly what lets a coded injection be read back as a function between presentations, by the module `Small`{.Agda}. The composite admits this reading, which this module carries privately. What it passes on publicly are the graph `K`{.Agda} and its four conditions, and the reading needs nothing beyond them.
+<!--zh-->
+三个公式条件连同值域条款，恰好使编码单射能被模块 `Small`{.Agda} 读回为呈现之间的函数。复合允许这种读法，本模块私有地承载它。它公开传出的是图 `K`{.Agda} 及其四个条件，读法不需要这之外的任何东西。
+<!--ja-->
+三つの論理式の条件と値域の条項は、モジュール `Small`{.Agda} によって、符号化された単射を提示の間の関数として読み戻すために必要十分なものである。合成はこの読みを許し、このモジュールはそれを非公開で担う。公開で渡すのはグラフ `K`{.Agda} とその四つの条件であり、読みはそれ以上のものを必要としない。
 <!--/-->
 
 ```agda
   private module Sm = Small K D C svK dmK ijK ranK
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Coding inclusions
 
-An inclusion needs no new construction: when `D` is contained in `C`, the identity map on `D` already maps into `C`. What is coded is that map's graph, written in the object language as equality between the value slot and the index slot. The module receives the two sets and the pointwise inclusion.
+An inclusion needs no new construction: when `D`{.Agda} is contained in `C`{.Agda}, the identity map on `D`{.Agda} already maps into `C`{.Agda}. What is coded is the graph of that map, written in the object language as equality between the value slot and the index slot. The module receives the two sets and the pointwise inclusion `sub`{.Agda}.
 <!--zh-->
-## 符号化包含
+## 编码包含
 
-包含不需要新的构造：当 `D` 包含于 `C` 时，`D` 上的恒等映射本来就是到 `C` 的映射。被编码的是这个映射的图，它在对象语言中写作取值空位与索引空位之间的相等。模块收取两个集合与逐点的包含。
+包含不需要新的构造：当 `D`{.Agda} 包含于 `C`{.Agda} 时，`D`{.Agda} 上的恒等映射已经映射到 `C`{.Agda} 中。被编码的是这个映射的图，在对象语言中写成取值位置与索引位置之间的等式。模块接收两个集合和逐点的包含 `sub`{.Agda}。
 <!--ja-->
 ## 包含の符号化
 
-包含には新しい構成は要らない。`D` が `C` に含まれるなら、`D` 上の恒等写像はもともと `C` への写像である。符号化されるのはその写像のグラフであり、対象言語では値の枠と添字の枠の間の等号として書かれる。モジュールは二つの集合と点ごとの包含を受け取る。
+包含には新しい構成は要らない。`D`{.Agda} が `C`{.Agda} に含まれるなら、`D`{.Agda} 上の恒等写像はすでに `C`{.Agda} への写像である。符号化されるのはその写像のグラフであり、対象言語では値の位置と添字の位置の間の等式として書かれる。モジュールは二つの集合と各点での包含 `sub`{.Agda} を受け取る。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module InclGraph (D C : S)
-                 (sub : (z : V ℓ) → ⟨ z ∈ D .fst ⟩ → ⟨ z ∈ C .fst ⟩) where
+module InclGraph (D C : S) (sub : (z : V♯) → z ∈ᵗ D .fst → z ∈ᵗ C .fst) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The definable-map record is filled with the identity on the domain: the function sends each
+**Construction** (`M`{.Agda}) The record `DefinableMap`{.Agda} is filled with the identity on the domain. The function sends each element to itself, and the pointwise inclusion certifies that every value lands in `C`{.Agda}.
 <!--zh-->
-可定义映射记录由定义域上的恒等填成：函数把每个元素送到自身，逐点包含证明每个取值落入
+**构造** (`M`{.Agda}) 记录 `DefinableMap`{.Agda} 用定义域上的恒等映射填充。函数把每个元素送到它自己，逐点的包含保证每个取值都落在 `C`{.Agda} 中。
 <!--ja-->
-定義可能な写像のレコードは、定義域上の恒等で満たされる。
+**構成** (`M`{.Agda}) レコード `DefinableMap`{.Agda} を、定義域上の恒等写像で埋める。関数は各要素をそれ自身へ送り、各点での包含が、すべての値が `C`{.Agda} に入ることを保証する。
 <!--/-->
 
 ```agda
@@ -1084,11 +1207,11 @@ The definable-map record is filled with the identity on the domain: the function
 ```
 
 <!--en-->
-element to itself, and the pointwise inclusion certifies that every value lands in `C`.
+The field `into`{.Agda} is the pointwise inclusion itself.
 <!--zh-->
-`C`。
+字段 `into`{.Agda} 就是逐点的包含本身。
 <!--ja-->
-関数は各要素を自分自身へ送り、点ごとの包含がすべての値が `C` に着地することを証明する。
+フィールド `into`{.Agda} は、各点での包含そのものである。
 <!--/-->
 
 ```agda
@@ -1096,42 +1219,62 @@ element to itself, and the pointwise inclusion certifies that every value lands 
 ```
 
 <!--en-->
-The graph formula is equality between the two slots, and that it holds of the function's own value is definitional. Uniqueness of solutions uses the equation's underlying equality: any solution satisfies the equation, which is an equality of underlying elements, and since constructibility is a proposition, this underlying equality lifts to an equality of carrier elements. This is how unrelatedness to the function's value is excluded.
+The graph formula is equality between the two slots, and that it holds of the function's own value is definitional. Uniqueness of solutions uses the underlying equation: any solution satisfies the equation, which is an equality of underlying sets, and since constructibility is a proposition, `Σ≡Prop`{.Agda} lifts it to an equality of carrier elements.
 <!--zh-->
-图公式是两个空位之间的相等，它对函数自身取值成立是定义性的。解的唯一性用的是等式的底层等式：任何解都满足该等式，而那是底层元素之间的相等；又因可构造性是命题，这个底层等式提升为载体元素的等式。排除「与函数取值无关的解」靠的正是这一点。
+图的公式是两个位置之间的等式，它对函数自己的取值成立是按定义的。解的唯一性用到[底层]{.gloss}等式：任何解都满足这个等式，它是[底层]{.gloss}集合的等式，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 把它提升为载体元素的等式。
 <!--ja-->
-グラフの論理式は二つの枠の間の等号であり、それが関数自身の値について成り立つことは定義的である。解の一意性には、等号の底の等しさを使う。どんな解も等式を満たすが、それは底の要素の間の等しさであり、構成可能性が命題なので、この底の等しさは台の要素の等しさへ持ち上がる。関数の値と無関係な解が除かれるのは、このためである。
+グラフの論理式は二つの位置の間の等式であり、それが関数自身の値について成り立つことは定義による。解の一意性は基礎となる等式を使う。どの解もこの等式を満たし、それは基礎となる集合の等式であり、構成可能性は命題なので、`Σ≡Prop`{.Agda} がそれを台の要素の等式へ持ち上げる。
 <!--/-->
 
 ```agda
       ; graph = var zero ≐ var (suc zero)
       ; defines = λ _ _ → refl
+```
+
+<!--en-->
+The field `only`{.Agda} is that uniqueness of solutions.
+<!--zh-->
+字段 `only`{.Agda} 就是解的这个唯一性。
+<!--ja-->
+フィールド `only`{.Agda} は、この解の一意性である。
+<!--/-->
+
+```agda
       ; only = λ _ _ _ h → Σ≡Prop (λ w → (isL w) .snd) h }
 ```
 
 <!--en-->
-The shared construction turns the map into a graph with its three reading conditions, but it demands from outside a proof that the underlying function is injective. For the identity map this is immediate: the hypothesis equates the images of two inputs, and under the identity map equality of images is equality of inputs, so the supplied continuation, which returns the equation itself, is exactly the required proof.
+The construction from a definable map to a graph demands one more thing from outside, a proof that the underlying function is injective. For the identity map this is immediate: the hypothesis equates the images of two inputs, and under the identity map equality of images is equality of inputs. The continuation that returns the equation itself is exactly the required proof.
 <!--zh-->
-共享构造把该映射变成带三条读取条件的图，但它要从外部收取底层函数为单射的证明。对恒等映射而言这是直接的：该假设等同两个输入的像，而在恒等映射下像的相等就是输入的相等，故所提供的、把等式原样返回的延续恰是所需的证明。
+从可定义映射到图的构造，还要求从外部给出一份证明：底层函数是单射。对恒等映射这是显然的：假设使两个输入的像相等，而在恒等映射之下，像相等就是输入相等。直接返回该等式的延续恰好就是所需的证明。
 <!--ja-->
-共有の構成はこの写像を三つの読みの条件をもつグラフへ変えるが、底の関数が単射であることの証明を外部から要求する。恒等写像の場合これは直接である。仮定は二つの入力の像を等しくするが、恒等写像のもとで像の等しさは入力の等しさである。したがって、等式をそのまま返す渡された継続が、求める証明にちょうどなる。
+可定義な写像からグラフを作る構成は、さらに外側から、基礎となる関数が単射であることの証明を求める。恒等写像ではこれは自明である。仮定が二つの入力の像を等しくし、恒等写像のもとでは像の等しさが入力の等しさだからである。等式そのものを返す継続が、求められる証明にちょうどなる。
 <!--/-->
 
 ```agda
-    module I = DefinableInj M (λ _ _ _ _ e → e)
-      using ( F; code )
+    module I = DefinableInj M (λ _ _ _ _ e → e) using ( F; code )
+```
 
+<!--en-->
+**Construction** (`G`{.Agda}) The graph of the inclusion is the graph that the definable-map construction produces. It is opaque, since consumers need its four conditions and not its construction.
+<!--zh-->
+**构造** (`G`{.Agda}) 包含的图，就是可定义映射的构造所产生的图。它是 opaque 的，因为使用者需要的是它的四个条件，而不是它的构造。
+<!--ja-->
+**構成** (`G`{.Agda}) 包含のグラフは、可定義な写像の構成が作るグラフである。これは opaque である。使用者が必要とするのはその四つの条件であり、構成ではないからである。
+<!--/-->
+
+```agda
   opaque
     G : S
     G = I.F
 ```
 
 <!--en-->
-The graph with all four conditions is delivered together as the code of an injection from `D` to `C`; consumers receive the package as a unit and never need to open it.
+**Construction** (`code`{.Agda}) The graph with all four conditions is delivered together as the code of an injection from `D`{.Agda} to `C`{.Agda}. Consumers receive the package as a unit and never need to open it.
 <!--zh-->
-图连同全部四项条件一并作为从 `D` 到 `C` 的单射之码交付；使用者把整个包当作一个单元接收，无需打开。
+**构造** (`code`{.Agda}) 带有全部四个条件的图，作为从 `D`{.Agda} 到 `C`{.Agda} 的单射的编码，整体交付。使用者把它当作一个整体接收，从不需要打开它。
 <!--ja-->
-グラフと四条件のすべてが、`D` から `C` への単射の符号として一緒に渡される。利用者は包みを一つの単位として受け取り、開く必要はない。
+**構成** (`code`{.Agda}) 四つの条件をすべて備えたグラフは、`D`{.Agda} から `C`{.Agda} への単射の符号として一括して渡される。使用者はこの一式を一つの単位として受け取り、開く必要がない。
 <!--/-->
 
 ```agda
@@ -1142,132 +1285,151 @@ The graph with all four conditions is delivered together as the code of an injec
 ```
 
 <!--en-->
-The same graph is read back through the shared reading as a function between the presentations of `D` and `C`. This reading is carried in a private module, because the results that pass on publicly are the graph and its four conditions, and those are all the reading needs.
+The same graph is read back, by the module `Small`{.Agda}, as a function between the presentations of `D`{.Agda} and `C`{.Agda}. The reading is carried privately, because the results passed on publicly are the graph and its four conditions, which are all the reading needs.
 <!--zh-->
-同一个图经共享读取被读回为 `D` 与 `C` 的呈现之间的函数。这一读取由一个私有的模块承载：公开传递出去的结果只是图与其四项条件，而这正是该读取所需的全部。
+同一张图由模块 `Small`{.Agda} 读回为 `D`{.Agda} 与 `C`{.Agda} 的呈现之间的函数。这个读法是私有承载的，因为公开传出的是图及其四个条件，读法所需的也就是这些。
 <!--ja-->
-同じグラフが、共有の読みを通して、`D` と `C` の提示の間の関数として読み戻される。この読みは非公開のモジュールが担う。公開されて渡る結果はグラフとその四条件であり、この読みに必要なのはそれだけである。
+同じグラフは、モジュール `Small`{.Agda} によって、`D`{.Agda} と `C`{.Agda} の提示の間の関数として読み戻される。この読みは非公開で担われる。公開で渡す結果はグラフとその四つの条件であり、読みが必要とするのもそれだけだからである。
 <!--/-->
 
 ```agda
-  private module Sm = Small G D C (code .fst) (code .snd .fst)
-            (code .snd .snd .fst) (code .snd .snd .snd)
+  private module Sm = Small G D C (code .fst) (code .snd .fst) (code .snd .snd .fst) (code .snd .snd .snd)
 ```
 
-<!--en-->
-The induced function is named `incl`, and its route matters. An index of `D`'s presentation names an underlying element, which belongs to `D` and therefore, by the inclusion, to `C`. The function then takes the fiber of `C`'s own presentation at that element: the index of `C` presenting it. The index is not transported directly; it is recovered through the element and the fiber.
-<!--zh-->
-导出的函数名为 `incl`，其路线值得注意。`D` 呈现的一个索引指名一个底层元素，该元素属于 `D`，因而由包含属于 `C`。函数随后取 `C` 自身呈现在该元素处的纤维：即呈现它的那个 `C` 索引。索引不是被直接搬运的，而是经由元素与纤维找回。
-<!--ja-->
-導かれた関数は `incl` と名付けられ、その道すじが重要である。`D` の提示の索引は底の要素を名指し、その要素は `D` に属し、したがって包含によって `C` に属する。関数は次に、`C` 自身の提示のその要素での繊維を取る。すなわち、その要素を提示する `C` の索引である。索引を直接輸送するのではなく、要素と繊維を通して取り戻す。
-<!--/-->
-
-```agda
-  opaque
-    incl : ⟪ D .fst ⟫ → ⟪ C .fst ⟫
-    incl = Sm.small
-```
 </div>
 </details>
 
 <!--en-->
-## Inclusion and composition at the internal-existence level
+## Inclusion and composition as internal existence
 
-The constructions so far produce graphs; the internal injection relation asks only that a graph exist. The lift is immediate: an inclusion yields the identity graph as witness, and the assertion is truncated around it. This is the form in which inclusions reach the cardinal arguments.
+The constructions so far produce graphs, while the internal injection relation `InjL`{.Agda} asks only that a graph exist. The lift is immediate for an inclusion: the identity graph is the witness, placed under the sheaf existential.
+
+**Theorem** (`inclusion-coded`{.Agda}) If every element of `a`{.Agda} belongs to `b`{.Agda}, then `InjL a b`{.Agda} holds.
 <!--zh-->
-## 内部存在层面的包含与复合
+## 作为内部存在的包含与复合
 
-至此的构造产出图；而内部单射关系只要求某个图存在。提升是直接的：包含给出恒等图作为见证，断言在其外围截断。包含进入基数论证所用的正是这一形式。
+目前的构造产生的是图，而内部单射关系 `InjL`{.Agda} 只要求存在一张图。对包含，提升是直接的：恒等图是见证，把它放到层化存在量化之下。
+
+**定理** (`inclusion-coded`{.Agda}) 若 `a`{.Agda} 的每个元素都属于 `b`{.Agda}，则 `InjL a b`{.Agda} 成立。
 <!--ja-->
-## 内部存在の水準における包含と合成
+## 内部存在としての包含と合成
 
-これまでの構成はグラフを産む。内部の単射関係が要求するのは、グラフが存在することだけである。持ち上げは直接である。包含は恒等グラフを証人として与え、主張はその周りで切り詰められる。基数の議論が包含を受け取るのは、この形である。
+ここまでの構成はグラフを作るが、内部の単射の関係 `InjL`{.Agda} が求めるのはグラフが存在することだけである。包含については持ち上げは直接的で、恒等グラフが証人であり、それを層化存在量化の下に置く。
+
+**定理** (`inclusion-coded`{.Agda}) `a`{.Agda} のすべての要素が `b`{.Agda} に属するなら、`InjL a b`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
-inclusion-coded : (a b : S)
-                → ((z : V ℓ) → ⟨ z ∈ a .fst ⟩ → ⟨ z ∈ b .fst ⟩)
-                → InjL a b
-inclusion-coded a b sub = ∣ I.G , I.code ∣₁
+inclusion-coded : (a b : S) → ((z : V♯) → z ∈ᵗ a .fst → z ∈ᵗ b .fst) → InjL a b
+```
+
+<!--en-->
+**Proof** The witness is the pair of the identity graph `I.G`{.Agda} and its code `I.code`{.Agda}, from the module `InclGraph`{.Agda}.
+<!--zh-->
+**证明** 见证是恒等图 `I.G`{.Agda} 与它的编码 `I.code`{.Agda} 构成的序对，二者来自模块 `InclGraph`{.Agda}。
+<!--ja-->
+**証明** 証人は、恒等グラフ `I.G`{.Agda} とその符号 `I.code`{.Agda} の対であり、どちらもモジュール `InclGraph`{.Agda} から来る。
+<!--/-->
+
+```agda
+inclusion-coded a b sub = ∣ I.G , I.code ∣♯
   where module I = InclGraph a b sub
 ```
 
 <!--en-->
-Composition lifts in the same way: `rec2` exposes both witnesses locally, builds their composite, and truncates the result again, without making a global choice of representatives.
+**Theorem** (`injl-trans`{.Agda}) Coded injections compose: from `InjL a b`{.Agda} and `InjL b c`{.Agda} we obtain `InjL a c`{.Agda}.
 <!--zh-->
-复合同样提升：`rec2` 在局部分支中展开两个见证，构造其复合，再次截断结果，而不作代表的全局选择。
+**定理** (`injl-trans`{.Agda}) 编码单射可以复合：由 `InjL a b`{.Agda} 与 `InjL b c`{.Agda} 得到 `InjL a c`{.Agda}。
 <!--ja-->
-合成も同様に持ち上がる。`rec2` は二つの証人を局所的に取り出して合成を作り、結果を再び切り詰めるので、代表を大域的に選ぶ必要はない。
+**定理** (`injl-trans`{.Agda}) 符号化された単射は合成できる。`InjL a b`{.Agda} と `InjL b c`{.Agda} から `InjL a c`{.Agda} が得られる。
 <!--/-->
 
 ```agda
 injl-trans : (a b c : S) → InjL a b → InjL b c → InjL a c
-injl-trans a b c = rec2 squash₁ step
+```
+
+<!--en-->
+**Proof** The goal is a null proposition, so `rec♯`{.Agda} exposes the two witnesses locally, one after the other. The composite is assembled from them by the verified construction, and the result is placed under the sheaf existential again. No global choice of representatives is made, because the witnesses exist only as hypotheses of the local construction and are never retained.
+<!--zh-->
+**证明** 目标是零化命题，所以 `rec♯`{.Agda} 依次在局部暴露出两个见证。由它们按已验证的构造装配出复合，再把结果放回层化存在量化之下。这里没有对代表元作全局选择，因为见证只作为局部构造的假设存在，从不被保留。
+<!--ja-->
+**証明** ゴールは零化命題なので、`rec♯`{.Agda} が二つの証人を局所的に順に取り出す。そこから検証済みの構成によって合成を組み立て、結果をふたたび層化存在量化の下に置く。代表元の大域的な選択は行われない。証人は局所的な構成の仮定としてだけ存在し、保持されないからである。
+<!--/-->
+
+```agda
+injl-trans a b c u v = rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  (λ s → rec♯ ∥ Σ[ F ∶ S ] InjCode F a c ∥♯ₚ[ ℓ ] (null∥∥♯ _) (step s) v) u
   where
 ```
 
 <!--en-->
-The two-fold elimination locally unwraps the two witnesses, assembles the composite by the verified construction, and truncates the result again. It performs no global choice of representatives: the witnesses exist only as hypotheses of the construction and are never retained.
+The step receives a code for each of the two graphs, and the composite module carries the whole verification.
 <!--zh-->
-双重消去局部地拆开两个见证，用已验证的构造组装复合物，再把结果重新截断。它不作任何全局的代表选择：两个见证只作为构造的假设存在，从不被保留。
+这一步为两张图各接收一个编码，整个验证由复合模块承担。
 <!--ja-->
-二重の消去は、二つの証人を局所的に解きほぐし、検証済みの構成で合成を組み立て、結果を改めて切り詰める。代表の大域的な選択は行わない。二つの証人は、構成の仮定として存在するだけで、保持されることはない。
+この段階は二つのグラフそれぞれの符号を受け取り、全体の検証は合成のモジュールが担う。
 <!--/-->
 
 ```agda
-  step : Σ[ F ∶ S ] InjCode F a b
-       → Σ[ H ∶ S ] InjCode H b c
-       → InjL a c
-  step (F , svF , dmF , ijF , ranF) (H , svH , dmH , ijH , ranH) =
-    ∣ K.K , (K.svK , K.dmK , K.ijK , K.ranK) ∣₁
+  step : Σ[ F ∶ S ] InjCode F a b → Σ[ H ∶ S ] InjCode H b c → InjL a c
 ```
 
 <!--en-->
-The composite module carries the whole verification, so at this level the composition law is a single line.
+The composite graph `K.K`{.Agda} and its four conditions `K.svK`{.Agda}, `K.dmK`{.Agda}, `K.ijK`{.Agda}, `K.ranK`{.Agda} make a code, so at this level the composition law is a single line.
 <!--zh-->
-复合模块承载全部验证，因此在这个层面，复合律只有一行。
+复合图 `K.K`{.Agda} 与它的四个条件 `K.svK`{.Agda}、`K.dmK`{.Agda}、`K.ijK`{.Agda}、`K.ranK`{.Agda} 组成一个编码，所以在这一层，复合律只需要一行。
 <!--ja-->
-合成のモジュールが検証のすべてを担うので、この水準では合成の法則は一行である。
+合成のグラフ `K.K`{.Agda} とその四つの条件 `K.svK`{.Agda}、`K.dmK`{.Agda}、`K.ijK`{.Agda}、`K.ranK`{.Agda} が符号をなすので、この水準では合成の法則は一行になる。
 <!--/-->
 
 ```agda
+  step (F , svF , dmF , ijF , ranF) (H , svH , dmH , ijH , ranH) =
+    ∣ K.K , (K.svK , K.dmK , K.ijK , K.ranK) ∣♯
     where
     module K = Comp a b c F H svF dmF ijF ranF svH dmH ijH ranH
 ```
 
 <!--en-->
-The principal instance starts from a member `D` of an ordinal `C`. The only assumption is that `D` belongs to the ordinal `C`; transitivity of `C` then says that every member of `D` is a member of `C`, which is exactly the pointwise inclusion the coding requires. The module opens the inclusion construction for this pair, so its graph, code, and induced map are all available under one name.
+The principal instance of an inclusion starts from a member `D`{.Agda} of an ordinal `C`{.Agda}. Transitivity of `C`{.Agda} says that every member of `D`{.Agda} is a member of `C`{.Agda}, which is exactly the pointwise inclusion the coding requires. The module below opens the inclusion construction for this pair, so that its graph, code and induced function are available under one name.
 <!--zh-->
-主要实例从序数 `C` 的元素 `D` 出发。唯一的假设是 `D` 属于序数 `C`；`C` 的传递性随即断言 `D` 的每个元素都是 `C` 的元素，而这正是编码所需的逐点包含。模块对这一对打开包含构造，于是其图、码与导出映射都在同一个名字下可用。
+包含的主要实例从序数 `C`{.Agda} 的一个成员 `D`{.Agda} 出发。`C`{.Agda} 的传递性说 `D`{.Agda} 的每个成员都是 `C`{.Agda} 的成员，这恰好就是编码所要求的逐点包含。下面的模块为这一对打开包含的构造，使它的图、编码和诱导的函数都能在同一个名字下使用。
 <!--ja-->
-主要な実例は、順序数 `C` の要素 `D` から始まる。仮定は `D` が順序数 `C` に属することだけである。`C` の推移性により、`D` の各要素が `C` の要素であることが従い、これが符号化の必要とする点ごとの包含にほかならない。モジュールはこの対に対して包含の構成を開くので、そのグラフ・符号・導かれた写像が一つの名のもとで使える。
+包含の主要な具体例は、順序数 `C`{.Agda} の要素 `D`{.Agda} から始まる。`C`{.Agda} の推移性により、`D`{.Agda} のすべての要素は `C`{.Agda} の要素であり、これは符号化が要求する各点での包含そのものである。次のモジュールはこの組について包含の構成を開き、そのグラフ、符号、誘導される関数を一つの名前の下で使えるようにする。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module OrdIncl (C : S) (oC : IsOrd (C .fst))
-               (D : S) (D∈C : ⟨ D .fst ∈ C .fst ⟩) where
+module OrdIncl (C : S) (oC : IsOrd (C .fst)) (D : S) (D∈C : D .fst ∈ᵗ C .fst) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Construction** (`OrdIncl`{.Agda}) The pointwise inclusion is supplied by the transitivity `oC .fst`{.Agda} of the ordinal, applied to a member of `D`{.Agda} and the membership of `D`{.Agda} in `C`{.Agda}.
+<!--zh-->
+**构造** (`OrdIncl`{.Agda}) 逐点的包含由序数的传递性 `oC .fst`{.Agda} 提供，作用于 `D`{.Agda} 的一个成员和 `D`{.Agda} 属于 `C`{.Agda} 的事实。
+<!--ja-->
+**構成** (`OrdIncl`{.Agda}) 各点での包含は、順序数の推移性 `oC .fst`{.Agda} を、`D`{.Agda} の要素と `D`{.Agda} が `C`{.Agda} に属することに適用して得られる。
+<!--/-->
+
 ```agda
   open InclGraph D C (λ _ z∈D → oC .fst z∈D D∈C) public
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-Three results serve the internal cardinal arguments. The finite exclusion shows that no injection exists from `ω` into the square of a finite ordinal: a member of `ω` is, merely, a numeral, the presentation types `⟪ # n ⟫` and the finite sets `Fin n` admit injections in each direction, and the abstract chase derives, from any assumed injection into a finite square, an injection from a larger finite set into a smaller one. The composition turns two coded injections into one, verifying single-valuedness, domain totality, injectivity, and the range clause through the linking relation. The inclusion codes pointwise containment by the identity graph. At the existence level, both operations lift to the truncated internal relation, so cardinal bounds can be built and compared entirely through graphs living inside `L`.
+The chapter builds coded injections inside `L` and proves a finite exclusion. A graph is carved by separation from a common bound: `StageBound`{.Agda} bounds any small family by one stage, `PairBound`{.Agda} applies it to the pairs of two presentations, and `Relation`{.Agda} separates a relation from that bound for a predicate and a formula that read each other, with separation for an arbitrary formula consuming null resizing. Composition `Comp`{.Agda} builds the composite graph `K`{.Agda} through the linking relation `Chain`{.Agda}, verifies single-valuedness, exact domain, injectivity and the range clause, and `injl-trans`{.Agda} lifts it to `InjL`{.Agda}. An inclusion is coded by the identity graph `InclGraph`{.Agda}, which `inclusion-coded`{.Agda} and `OrdIncl`{.Agda} lift and specialize. The finite exclusion shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}, `finite-excl-ω`{.Agda}): a member of `ω`{.Agda} is a numeral in the weak sense, and the abstract chase reduces any such injection to a forbidden injection from a larger finite set into a smaller one. Thus cardinal bounds can be built and compared entirely through graphs living inside `L`.
 <!--zh-->
 ## 小结
 
-三项结果服务于内部基数论证。有限排除表明从 `ω` 到任何有限序数平方的单射不存在：`ω` 的元素仅仅地是数码，呈现类型 `⟪ # n ⟫` 与有限集 `Fin n` 在两个方向上各有一个单射，若假设存在到某个有限平方的单射，抽象追逐便导出从较大有限集到较小有限集的单射。复合把两个编码单射变成一个，经连接关系核验单值性、定义域上的全域性、单射性与值域条款。包含由恒等图把逐点包含编码为单射。在存在层面，两种操作都提升到截断的内部关系，因此基数界限的构造与比较完全可以经由居于 `L` 内部的图进行。
+本章在 `L` 内部构造编码单射，并证明一个有限排除结论。图是从共同的界中用分离雕出的：`StageBound`{.Agda} 用一个[层]{.term-ref #stage}界住任意小族，`PairBound`{.Agda} 把它用于两个呈现的有序对，`Relation`{.Agda} 为互相对读的谓词和公式，从这个界中分离出一个关系，对任意公式的分离要用到零化命题降级。复合 `Comp`{.Agda} 通过连接关系 `Chain`{.Agda} 构造复合图 `K`{.Agda}，验证单值性、定义域恰当、单射性和值域条款，`injl-trans`{.Agda} 再把它提升到 `InjL`{.Agda}。包含由恒等图 `InclGraph`{.Agda} 编码，`inclusion-coded`{.Agda} 与 `OrdIncl`{.Agda} 对它作提升与特化。有限排除结论说明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda})：`ω`{.Agda} 的成员在弱的意义下是数码，抽象的追逐把任何这样的单射化为一个从较大有限集到较小有限集的被禁止的单射。因此基数的界可以完全通过存在于 `L` 内部的图来构造和比较。
 <!--ja-->
 ## まとめ
 
-三つの結果が内部の基数の議論に仕える。有限の排除は、`ω` から任意の有限順序数の平方への単射が存在しないことを示す。`ω` の要素は単に数項であり、提示の型 `⟪ # n ⟫` と有限集合 `Fin n` の間には両方向それぞれに単射があり、抽象的な追跡は、有限の平方への単射の存在を仮定すると、大きい有限集合から小さい有限集合への単射を導く。合成は二つの符号化された単射を一つにし、結びの関係を通して一価性・定義域における全域性・単射性・値域の条項を検証する。包含は恒等グラフによって点ごとの包含を符号化された単射へ変える。存在の水準では、どちらの操作も切り詰められた内部の関係へ持ち上がるので、基数の上界の構成と比較を、`L` の中に住むグラフだけを通して行える。
+本章は `L` の内部で符号化された単射を作り、有限の排除を証明する。グラフは共通の上界から分出で切り出される。`StageBound`{.Agda} は小さな族を一つの[段階]{.term-ref #stage}で抑え、`PairBound`{.Agda} はそれを二つの提示の対に適用し、`Relation`{.Agda} は互いに読み合う述語と論理式について、その上界から関係を分出する。任意の論理式についての分出は零化命題リサイズを使う。合成 `Comp`{.Agda} は結びの関係 `Chain`{.Agda} を通して合成のグラフ `K`{.Agda} を作り、一価性、定義域が正確であること、単射性、値域の条項を検証し、`injl-trans`{.Agda} がそれを `InjL`{.Agda} へ持ち上げる。包含は恒等グラフ `InclGraph`{.Agda} で符号化され、`inclusion-coded`{.Agda} と `OrdIncl`{.Agda} がそれを持ち上げ、特化する。有限の排除は、`ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda}) を示す。`ω`{.Agda} の要素は弱い意味で数項であり、抽象的な追跡は、そのような単射を、より大きな有限集合からより小さな有限集合への禁じられた単射に帰着させる。こうして基数の上界は、`L` の内部にあるグラフだけを通して作り、比べられる。
 <!--/-->

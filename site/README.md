@@ -37,7 +37,8 @@ Framework references:
 | `glossary.toml`, `GLOSSARY.md` | Canonical terminology and its maintenance contract |
 | `STYLE-agda.md`, `STYLE-i18n.md` | Formal-code and trilingual authoring rules |
 | `agda-libraries.json`, `AGDA-ENVIRONMENT.md` | Dependency lock and compiler/build policy |
-| `host-lem-inventory.json`, `inline-agda-legacy.json` | Proof classification and narrowly scoped lint allowances |
+| `inline-agda-legacy.json` | Narrowly scoped lint allowances |
+| `assumption-policy.json` | Assumption gate policy: excluded-middle and choice names, and the chapters that may study excluded middle as a hypothesis |
 | `inline-latex-approvals.json` | Explicit occurrence approvals and temporary allowances ending at human review; no automatic legacy exemptions |
 | `ARCHITECTURE.md` | Instance boundaries, gate mapping and verification requirements |
 | `ci-docs.json` | Conservative CI documentation-only allowlist; unknown changes retain full checks |
@@ -47,8 +48,9 @@ Directory ownership does not make configuration dependent on running a renderer.
 
 Inline LaTeX is otherwise restricted to standalone displays, figures and
 figure-explanation paragraphs using `图中的` / `in the figure` / `図中の`.
-This mechanical allowance is local to the paragraph, not a human approval. The
-active inventory is [dev/INLINE-LATEX-REVIEW.md](../dev/INLINE-LATEX-REVIEW.md);
+This mechanical allowance is local to the paragraph, not a human approval. An
+inventory for review can be generated with
+`.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-math-inventory markdown`;
 unreviewed occurrences fail lint unless an explicit temporary allowance is active
 while the chapter's catalog flag is `human_reviewed: false`. Text edits and bulk
 replacements are allowed; changing that flag to true ends the allowance. The
@@ -151,12 +153,22 @@ controls; scrolling never toggles the search field. A code-block touch commits
 AST highlighting and its help only on a completed tap or stationary hold, not
 at touch-down when the gesture might become native scrolling.
 
+`inline_agda_scope` runs Outcrop's inline-Agda scope rule in `report` mode:
+names in prose `{.Agda}` spans that are outside their chapter's compiler scope
+appear as lint warnings and do not fail `make check`. Placeholders are ignored.
+Only chapters whose code matches the existing `_build/html` and
+`_build/types.json` evidence are checked; otherwise lint prints one summary
+warning. Lint never runs Agda for this rule. For the complete list, including
+chapters with stale evidence, run
+`.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-agda-scope-inventory markdown`.
+Changing the mode to `error` is an editorial decision for the coordinator.
+
 `policies.level_name_convention: true` records the book-wide convention that `ℓ`
 with its supported suffixes denotes a universe-level parameter. Outcrop defaults
 this policy to false. Primitive shortening still needs semantic evidence; the
 convention does not authorize guessed AST nodes or change the original code.
 
-`vector_notation` identifies `Cubical.Data.Vec.Base.Vec` and its
+`notation.code.vectors` identifies `Cubical.Data.Vec.Base.Vec` and its
 `Base.Prelude.Vec` reexport for the shared superscript lens: `Vec A n` is displayed
 as a power with a single-letter base and a single-letter or compact natural
 index. Resolved builtin natural constructors retain their compact notation in
@@ -187,7 +199,11 @@ See the shared recipes rather than adding chapter-specific layout fixes.
 ## Verification
 
 `make check` includes pure Agda typechecking, reusable and instance lint, and both test suites, but does
-not browser-test the website. `make milestone-lint` remains the additional Origin
+not browser-test the website. Its assumption gate (`make assumption-gate`,
+`scripts/gate/check-assumptions.py`) reads `assumption-policy.json`: no module
+takes an excluded-middle or choice principle as a parameter, and excluded
+middle is mentioned only as a lemma hypothesis in `Base.InternalLEM` and
+`Base.ResizedLEM`. `make milestone-lint` remains the additional Origin
 closure gate. A website change also needs fresh rendering, link/search validation
 and actual browser interaction against that output.
 

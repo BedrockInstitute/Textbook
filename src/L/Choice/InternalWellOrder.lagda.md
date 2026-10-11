@@ -12,218 +12,107 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-The construction is carried out at an arbitrary universe level and assumes excluded middle only at the displayed successor level. All later relation sets inherit precisely this standing hypothesis.
+This chapter combines the preceding descriptions into a formula for one step of the stage orders (`Stp`{.Agda}), proves it correct, and obtains for every constructible set a bounding ordinal together with a set of the constructible universe that represents the canonical well-ordering of its stage (`orderL`{.Agda}). The canonical well-ordering is thereby available to formulas interpreted in the constructible universe. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-构造在任意宇宙层级上进行，只假设所标明后继层级上的排中律。后文所得的关系集恰好继承这一常设假设。
+本章把前面各章的描述合并为描述[层]{.term-ref #stage}序单步的公式 (`Stp`{.Agda})，证明它正确，并对每个可构造集合得到一个上界序数，以及可构造宇宙中表示该序数所对应[层]{.term-ref #stage}的典范良序的集合 (`orderL`{.Agda})。这样，在可构造宇宙中解释的公式便可使用这条典范良序。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成は任意の宇宙レベルで行い、表示された後続レベルでの排中律だけを仮定する。後で得られる関係集合が引き継ぐのは、ちょうどこの仮定である。
+本章は、これまでの章の記述を、段階順序の一段階を表す論理式 (`Stp`{.Agda}) にまとめ、その正しさを証明し、各構成可能集合に対して、上界順序数と、その順序数に対応する段階の正準整列順序を表す構成可能宇宙の集合 (`orderL`{.Agda}) を得る。これにより、構成可能宇宙で解釈される論理式が、この正準整列順序を使えるようになる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.InternalWellOrder {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Choice.InternalWellOrder {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; 𝒟ₒ )
-open import L.Ordinal {ℓ} using ( suc-ord )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset-suc )
-open import L.Axioms.Basic {ℓ} using ( LsetS; ∅ʟ; Lset-suc )
-open import L.Choice.FirstIntersectionStage {ℓ} lem using ( stageBound )
-open import L.Choice.StageOrders {ℓ} lem
-  using ( Mem; New; relOf; carry; orderAt; Under
-        ; stepAt-fill; stepAt-read; IsLeastName; leastNameOf )
-open import L.Choice.CanonicalNames {ℓ} lem using ( module Naming )
-open import L.Choice.NameComparison {ℓ} lem using ( StepAt )
-open import L.Choice.OrderTable {ℓ} lem using ( IsRel; ixRel-fill; ixRel-rep )
-open import L.Choice.StageOrderAdequacy {ℓ} lem
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
+open import V.Constructions {ℓ} Ω♯r using ( sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; 𝒟ₒ; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; Lset-suc )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( stageBound )
+open import L.Choice.StageOrders {ℓ} Ω♯r
+  using ( Mem; New; relOf; carry; orderAt; Under; stepAt-fill; stepAt-read; IsLeastName; leastNameOf )
+open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( module Naming )
+open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( StepAt )
+open import L.Choice.OrderTable {ℓ} nr Ω♯r using ( IsRel; ixRel-fill; ixRel-rep )
+open import L.Choice.StageOrderAdequacy {ℓ} nr Ω♯r
   using ( CodesAt; CodesAt-in; CodesAt-out; stepOrder; module Ordered
-        ; towerS; towerS-fst; powS; powS-fst; sh2; sh3; StpOut; StpIn )
-open import L.Choice.NameComparisonAdequacy {ℓ} lem using ( module At )
-open import L.Choice.EarliestDisagreement {ℓ} lem
-  using ( codeOrder; codeOrder-fill; codeOrder-rep )
-open import L.Coding.HierarchySequence {ℓ} lem using ( LsetGraphAt )
-open import L.Coding.DefinablePowerSet {ℓ} lem using ( DefAt; DefAt-stage )
-open import L.Coding.Model {ℓ} using ( appAt; appAt-adequate )
-open import L.Coding.CodeSet {ℓ} lem using ( AllCodes )
-open import L.Hierarchy {ℓ} lem using ( Lset-only; Lset-defines )
-open import L.WellOrder.Base {ℓ-suc ℓ} using ( SWO )
-import FOL.Absoluteness
+        ; towerS; towerS-fst; powS; powS-fst; StpOut; StpIn )
+open import L.Choice.NameComparisonAdequacy {ℓ} nr Ω♯r using ( module At )
+open import L.Choice.EarliestDisagreement {ℓ} nr Ω♯r using ( codeOrder; codeOrder-fill; codeOrder-rep )
+open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt )
+open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-stage )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
+open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.WellOrder.Base {ℓ} using ( SWO♯ )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2; sh3; sh6 )
 ```
 
 <!--en-->
+## The setting
 
-At each constructible stage, `orderAt`{.Agda} already gives a host-level strict well-order of its members. The task here is to make the underlying comparison available to formulas interpreted in `L`: for each ordinal stage, we obtain a relation set whose ordered-pair members correspond in both directions to `relOf (orderAt α oα)`{.Agda}. This constructs no new well-order and proves no object-language formula saying that the relation is a well-order.
+Everything here takes place in the constructible universe. We read formulas in the structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and whose membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}. The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
+## 设定
 
-在每个可构造层，`orderAt`{.Agda} 已经给出其元素上的宿主层严格良序。本章的任务是让解释于 `L` 中的公式也能使用其底层比较：对每个序数层，得到一个关系集，使其中的有序对元素与 `relOf (orderAt α oα)`{.Agda} 逐对双向对应。这里既不构造新的良序，也不证明断言该关系为良序的对象语言公式。
+本章的一切都发生在可构造宇宙之中。公式在结构 `𝒮ʟ`{.Agda} 中解释，其载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「其可构造」的证明组成，其成员关系 `_∈ˢ_`{.Agda} 的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，是从 `L.Constructible`{.Agda} 导入的、各章共用的可构造宇宙的满足关系。
 <!--ja-->
+## 設定
 
-各構成可能段階では、`orderAt`{.Agda} がその要素上のホスト側の狭義整列順序をすでに与えている。この章の課題は、その基礎となる比較を `L` で解釈される論理式からも使えるようにすることである。各順序数段階について、順序対の所属が `relOf (orderAt α oα)`{.Agda} と対ごとに両方向で対応する関係集合を得る。ここで新しい整列順序を構成することも、この関係が整列順序であると述べる対象言語の論理式を証明することもない。
-<!--/-->
-
-<!--en-->
-The distinction between the two levels will guide the chapter. The well-order is a mathematical structure in the host theory, whereas its representative inside `L` must be a set that the first-order language can mention.
-<!--zh-->
-本章始终区分两个层面。良序是宿主理论中的数学结构，而它在 `L` 内的表示必须是第一阶语言能够指称的集合。
-<!--ja-->
-この章では二つの水準を一貫して区別する。整列順序はホスト理論の数学的構造であるが、`L` の内部でそれを表すものは、一階言語から指すことのできる集合でなければならない。
-<!--/-->
-
-
-
-<!--en-->
-To describe one comparison step internally, it suffices to combine variables and constants with membership, equality, conjunction, and existential quantification. The six existential binders introduced below are repeated uses of this one logical constructor.
-<!--zh-->
-要在内部描述一次比较步，只须用成员关系、等词、合取与存在量化连接变元和常元。下文的六个存在绑定，是对同一个逻辑构造器的反复使用。
-<!--ja-->
-一回の比較ステップを内部で記述するには、変数と定数を、所属・等号・連言・存在量化で結べば十分である。以下の六つの存在束縛は、同じ論理構成子を繰り返し用いたものである。
-<!--/-->
-
-<!--en-->
-The relation will be indexed by an ordinal stage. Its witnesses must therefore be recognized as constructible sets, and successor-stage membership must be related to definability over the preceding stage.
-<!--zh-->
-这个关系以序数层为指标。因此，它的见证必须被辨认为可构造集合，而后继层中的成员关系必须与前一层上的可定义性联系起来。
-<!--ja-->
-この関係は順序数段階を添字とする。そのため、証人は構成可能集合として同定され、後続段階への所属は直前の段階上での定義可能性と結び付けられなければならない。
-<!--/-->
-
-<!--en-->
-The semantic target has two distinct levels. `orderAt δ od`{.Agda} is the host-level strict well-order on the members of `Lset δ`{.Agda}. For the equal-birth step used in its recursive description, `Under δ (stepOrder δ od) u v`{.Agda} records that `u` and `v` belong to `Lset (sucV δ)`{.Agda} and that the resulting members are related by `stepOrder δ od`{.Agda}. Least names over `Lset δ`{.Agda} connect this host-level step to the formula constructed below.
-<!--zh-->
-语义目标分属两个层面。`orderAt δ od`{.Agda} 是 `Lset δ`{.Agda} 的元素上的宿主层严格良序。为了描述其递归构造中的同生步进，`Under δ (stepOrder δ od) u v`{.Agda} 记录 `u`、`v` 属于 `Lset (sucV δ)`{.Agda}，并记录由此得到的两个元素满足 `stepOrder δ od`{.Agda}。`Lset δ`{.Agda} 上的最小名字把这项宿主层步进连接到下文构造的公式。
-<!--ja-->
-意味論的な目標には二つの水準がある。`orderAt δ od`{.Agda} は、`Lset δ`{.Agda} の要素上のホスト側の狭義整列順序である。その再帰的記述で用いる同じ誕生段階のステップについて、`Under δ (stepOrder δ od) u v`{.Agda} は、`u` と `v` が `Lset (sucV δ)`{.Agda} に属することと、そこから得られる二要素が `stepOrder δ od`{.Agda} で関係づけられることを記録する。`Lset δ`{.Agda} 上の最小名が、このホスト側のステップを以下で構成する論理式へ結び付ける。
-<!--/-->
-
-<!--en-->
-The recursive order table already knows how to turn an adequate step description into a relation set. What remains is to give one concrete formula and prove its two semantic directions, so that the table no longer depends on an abstract step parameter.
-<!--zh-->
-递归序表已经知道怎样把一条充分的步进描述变成关系集。剩下的工作是给出一条具体公式，并证明它的两个语义方向，从而消去序表对抽象步进参数的依赖。
-<!--ja-->
-再帰的な順序表には、妥当なステップ記述から関係集合を作る仕組みがすでにある。残る仕事は、具体的な論理式を一つ与えてその意味論的な二方向を証明し、抽象的なステップ引数への順序表の依存を取り除くことである。
-<!--/-->
-
-<!--en-->
-That formula must recognize four moving objects: the stage tower, its definable subsets, the table value at the stage, and the codes over the tower. These recognition clauses let an arbitrary satisfying assignment be converted back into the intended mathematical data.
-<!--zh-->
-该公式必须辨认四个随层变化的对象：层塔、它的可定义子集、表在该层的取值，以及塔上的码。借助这些辨认子句，任意满足赋值都能被还原为预期的数学资料。
-<!--ja-->
-この論理式は、段階の塔、その定義可能部分集合、段階における表の値、塔上のコードという四つの変動する対象を同定しなければならない。これらの同定条件により、任意の充足する割り当てを意図した数学的データへ戻せる。
-<!--/-->
-
-<!--en-->
-Two further witnesses are fixed constants: the comparison relation on codes and the code set for the empty alphabet. Together with the moving relation value from the table, they supply the auxiliary relations and domains used when least names are compared.
-<!--zh-->
-另有两个见证被固定为常元：码上的比较关系与空字母表的码集。它们与序表给出的可变关系值一道，提供比较最小名字时所需的辅助关系与定义域。
-<!--ja-->
-さらに二つの証人は固定された定数である。コード上の比較関係と、空のアルファベットに対するコード集合である。これらは順序表から得る変動する関係値とともに、最小名を比較するための補助関係と領域を与える。
-<!--/-->
-
-<!--en-->
-Satisfaction is interpreted in the propositional structure of constructible sets. Consequently, each existential clause yields a propositionally truncated dependent pair: a witness may support the proof while remaining unavailable as chosen data outside the proposition.
-<!--zh-->
-满足关系解释在可构造集合的命题结构中。因此，每个存在子句都产生一个经过命题截断的依值对：见证可以支撑证明，却不能作为已选资料从命题之外取出。
-<!--ja-->
-充足関係は構成可能集合の命題的構造で解釈される。したがって、各存在節は命題的に切り詰められた依存対を生む。証人は証明を支えるが、命題の外で選択済みのデータとして取り出すことはできない。
+本章のすべては構成可能宇宙の中で行われる。論理式は構造 `𝒮ʟ`{.Agda} で解釈する。その台 `S`{.Agda} は `V♯`{.Agda} の集合に「構成可能である」という証明を添えたものからなり、その帰属 `_∈ˢ_`{.Agda} の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
+open ZFStructure 𝒮ʟ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The comparison takes place among members of a successor stage. Presenting a stage by a small type lets the host well-order act on its members, while `sucV`{.Agda} records the successor ordinal used to locate the two compared objects.
+## One step of the stage order as a formula
+
+The order `orderAt`{.Agda} of a stage belongs to the metatheory. It is a relation on the type of members of `Lset α`{.Agda}, not a set of the constructible universe, so a formula interpreted there cannot quantify over it. To make the canonical well-ordering available, the earlier chapters represent it by a set whose members are the ordered pairs of related elements, and they reduce the construction of that set to one missing ingredient: a formula `Stp d f u v`{.Agda} saying, inside the constructible universe, that `u`{.Agda} precedes `v`{.Agda} among the sets born at the stage `d`{.Agda}. Here `f`{.Agda} holds the table of the orders of the earlier stages. Two sets born at the same stage are compared by their least names over it, so the formula must unfold this comparison. We write it down and then prove it adequate for the two conditions `StpOut`{.Agda} and `StpIn`{.Agda}.
+
+The formula binds six witnesses one after the other, so its innermost part sees an environment of the shape `c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ`{.Agda}. The final name comparison refers to five of the six positions, and we name them by their roles. The first three are the tower `iTow`{.Agda}, which will be the stage itself, the relation `iRel`{.Agda} recorded in the table, and the set `iCod`{.Agda} of codes over the tower.
 <!--zh-->
-比较发生在某个后继层的元素之间。把层呈现为小类型，使宿主良序能够作用于其元素；`sucV`{.Agda} 则记录定位两个被比较对象所用的后继序数。
+## 作为公式的[层]{.term-ref #stage}序一步
+
+[层]{.term-ref #stage}的序 `orderAt`{.Agda} 属于元理论。它是 `Lset α`{.Agda} 的成员类型上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式不能量化它。为了让典范良序可以使用，前面各章用一个集合来表示它，该集合的元素是相关元素的有序对，并把这个集合的构造归结为一个尚缺的环节：一条公式 `Stp d f u v`{.Agda}，它在可构造宇宙内部说，在 `d`{.Agda} 处的[层]{.term-ref #stage}诞生的集合中，`u`{.Agda} 先于 `v`{.Agda}。这里 `f`{.Agda} 持有较早各[层]{.term-ref #stage}的序所成的表。在同一[层]{.term-ref #stage}诞生的两个集合，按它们在该[层]{.term-ref #stage}上的最小名字比较，所以公式必须把这一比较展开。我们先写出这条公式，再证明它对 `StpOut`{.Agda} 与 `StpIn`{.Agda} 这两个条件是充分的。
+
+公式依次约束六个见证，因此它最内层看到的环境形如 `c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ`{.Agda}。最后的名字比较要用到六个位置中的五个，我们按角色给它们命名。前三个是塔 `iTow`{.Agda}，它将是[层]{.term-ref #stage}本身；表中记录的关系 `iRel`{.Agda}；以及塔上全体码的集合 `iCod`{.Agda}。
 <!--ja-->
-比較は後続段階の要素の間で行われる。段階を小さい型で表示することで、ホスト側の整列順序をその要素に作用させられる。`sucV`{.Agda} は、比較される二対象を位置付ける後続順序数を記録する。
-<!--/-->
+## 論理式としての段階順序の一歩
 
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties using ( ⟪_⟫ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-open InfinitySet using ( sucV )
-```
+段階の順序 `orderAt`{.Agda} はメタ理論に属する。それは `Lset α`{.Agda} の成員の型上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はそれを量化できない。正準整列順序を使えるようにするために、前の諸章はそれを、関係にある要素の順序対を要素とする集合で表し、その集合の構成を一つの欠けた材料に帰着させた。それは論理式 `Stp d f u v`{.Agda} であり、構成可能宇宙の内部で、`d`{.Agda} の段階で誕生する集合のうち `u`{.Agda} が `v`{.Agda} に先行することを述べる。ここで `f`{.Agda} は、より早い段階の順序の表を保持する。同じ段階で誕生した二つの集合は、その段階の上での最小の名前で比較されるので、論理式はこの比較を展開しなければならない。まずそれを書き下し、次に `StpOut`{.Agda} と `StpIn`{.Agda} の二つの条件に対して妥当であることを証明する。
 
-<!--en-->
-From this point on, formulas are evaluated in the first-order structure carried by `L`. Thus an element used in a slot contains both its underlying set and the proposition that the set is constructible.
-<!--zh-->
-从这里起，公式都解释在 `L` 所携带的第一阶结构中。因此，放入槽位的元素既包含底层集合，也包含该集合可构造这一命题。
-<!--ja-->
-ここから先、論理式は `L` が備える一階構造で解釈される。したがって、スロットに置く要素は、その基礎集合と、その集合が構成可能であるという命題の両方を含む。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ
-```
-
-<!--en-->
-We write `γ ⊨ φ`{.Agda} for this interpretation. Absoluteness permits the recognition formulas to be read as concrete facts about the underlying sets, which is what makes the later unpacking possible.
-<!--zh-->
-以下用 `γ ⊨ φ`{.Agda} 表示这种解释。绝对性使各条辨认公式能够被读成关于底层集合的具体事实，这正是后文能够拆出见证的原因。
-<!--ja-->
-以下では、この解釈を `γ ⊨ φ`{.Agda} と書く。絶対性によって、同定論理式を基礎集合についての具体的事実として読めるため、後で証人を読み解くことができる。
-<!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-## The elements the description binds
-<!--zh-->
-## 描述所绑定的诸元素
-<!--ja-->
-## 記述が束縛する要素
-<!--/-->
-
-<!--en-->
-The six-slot shift moves every variable past the six existential witnesses of the step formula.
-<!--zh-->
-六槽移位把每个变元移过步进公式的六个存在见证。
-<!--ja-->
-六つの枠のずらしは、すべての変数を、ステップの論理式の六つの証人の向こう側へ運ぶ。
+論理式は六つの証人を順に束縛するので、その最も内側は `c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ`{.Agda} の形の環境を見ている。最後の名前の比較は六つの位置のうち五つを参照するので、それらを役割によって名づける。最初の三つは、段階そのものとなる塔 `iTow`{.Agda}、表に記録された関係 `iRel`{.Agda}、塔の上の符号全体の集合 `iCod`{.Agda} である。
 <!--/-->
 
 ```agda
 private
-  sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
-  sh6 i = suc (suc (suc (suc (suc (suc i)))))
-```
 
-<!--en-->
-After all six witnesses have been bound, `StepAt`{.Agda} directly refers to five of them: the tower `tw`, the table relation `rl`, the code set `cs`, the code order `ro`, and the empty-alphabet code set `c0`. The definable-power-set witness `pw` is used by the surrounding membership clauses rather than passed to `StepAt`{.Agda}.
-<!--zh-->
-六个见证全部绑定后，`StepAt`{.Agda} 直接引用其中五个：塔 `tw`、表关系 `rl`、码集 `cs`、码序 `ro` 与空字母表码集 `c0`。可定义幂集见证 `pw` 用于外围的成员关系子句，并不传给 `StepAt`{.Agda}。
-<!--ja-->
-六つの証人をすべて束縛した後、`StepAt`{.Agda} はそのうち五つを直接参照する。塔 `tw`、表の関係 `rl`、コード集合 `cs`、コード順序 `ro`、空のアルファベットのコード集合 `c0` である。定義可能冪集合の証人 `pw` は周囲の所属条件で使われ、`StepAt`{.Agda} には渡されない。
-<!--/-->
-
-```agda
-  iTow iRel iCod iOrd iNil
-    : ∀ {n} → Fin (suc (suc (suc (suc (suc (suc n))))))
+  iTow iRel iCod iOrd iNil : ∀ {n} → Fin (suc (suc (suc (suc (suc (suc n))))))
   iTow = suc (suc (suc (suc (suc zero))))
   iRel = suc (suc (suc zero))
   iCod = suc (suc zero)
 ```
 
 <!--en-->
-The two nearest indices select `ro` and `c0`. They do not introduce further binders; they only record where these already bound witnesses occur in the fully extended environment.
+The remaining two are the nearest positions. The position `iOrd`{.Agda} holds the order of codes, and `iNil`{.Agda}, the innermost witness, holds the set of codes over the empty set, which is where the codes of parameter-free formulas live. The definable power set `pw`{.Agda} is not passed on, because only the membership clauses around the comparison use it.
 <!--zh-->
-最内侧的两个指标选取 `ro` 与 `c0`。它们不引入新的绑定，只记录这两个已绑定见证在完全扩张的环境中所处的位置。
+其余两个是最靠内的位置。位置 `iOrd`{.Agda} 持有码的序，最内层的见证 `iNil`{.Agda} 持有空集上全体码的集合，无参公式的码就在其中。可定义幂集 `pw`{.Agda} 不往后传，因为只有比较两侧的成员关系子句用到它。
 <!--ja-->
-最も内側の二つの添字は `ro` と `c0` を選ぶ。新たな束縛を導入するのではなく、すでに束縛された二つの証人が、完全に拡張された環境のどこにあるかを記録するだけである。
+残りの二つは最も近い位置である。位置 `iOrd`{.Agda} は符号の順序を保持し、最も内側の証人 `iNil`{.Agda} は空集合の上の符号全体の集合を保持する。パラメータをもたない論理式の符号はそこにある。定義可能冪集合 `pw`{.Agda} は先に渡さない。比較の前後の帰属の節だけがそれを使うからである。
 <!--/-->
 
 ```agda
@@ -232,19 +121,11 @@ The two nearest indices select `ro` and `c0`. They do not introduce further bind
 ```
 
 <!--en-->
-## The description
+**Definition** (`Stp`{.Agda}) The comparison has six existential witnesses followed by the name comparison `StepAt`{.Agda}. The definition is `opaque`{.Agda}, so only proofs that name it in `unfolding`{.Agda} look inside. The first witness `tw`{.Agda} is the stage `Lset δ`{.Agda} of the ordinal `δ`{.Agda} at position `d`{.Agda}: the formula `LsetGraphAt zero (suc d)`{.Agda} says that the set at the new binder is the stage of the ordinal at `d`{.Agda}, moved under that binder.
 <!--zh-->
-## 那条描述
+**定义** (`Stp`{.Agda}) 这个比较有六个存在见证，其后是名字比较 `StepAt`{.Agda}。定义是 `opaque`{.Agda} 的，只有在 `unfolding`{.Agda} 中点名它的证明才能看到内部。第一个见证 `tw`{.Agda} 是 `d`{.Agda} 处序数 `δ`{.Agda} 的[层]{.term-ref #stage} `Lset δ`{.Agda}：公式 `LsetGraphAt zero (suc d)`{.Agda} 说，新约束处的集合是 `d`{.Agda} 处序数的[层]{.term-ref #stage}，而 `d`{.Agda} 已移到该约束之下。
 <!--ja-->
-## ステップの論理式
-<!--/-->
-
-<!--en-->
-The six witnesses of `Stp d f u v`{.Agda} are introduced in dependency order. First comes a tower recognized at stage `d`; next comes its definable power set, whose membership clauses will certify that the objects at `u` and `v` are available for the successor-stage comparison.
-<!--zh-->
-`Stp d f u v`{.Agda} 的六个见证按依赖顺序引入。首先是被辨认为 `d` 所指层的塔；其次是它的可定义幂集，其中的成员关系子句将证明 `u` 与 `v` 所指对象可以参加后继层比较。
-<!--ja-->
-`Stp d f u v`{.Agda} の六つの証人は、依存関係に従う順序で導入される。最初は `d` が指す段階の塔であり、次はその定義可能冪集合である。後者への所属条件が、`u` と `v` の指す対象を後続段階で比較できることを保証する。
+**定義** (`Stp`{.Agda}) この比較は六つの存在の証人と、それに続く名前の比較 `StepAt`{.Agda} からなる。定義は `opaque`{.Agda} であり、`unfolding`{.Agda} で名指しする証明だけが中身を見られる。最初の証人 `tw`{.Agda} は、位置 `d`{.Agda} にある順序数 `δ`{.Agda} の段階 `Lset δ`{.Agda} である。論理式 `LsetGraphAt zero (suc d)`{.Agda} は、新しい束縛の集合が、その束縛の下に移した `d`{.Agda} の順序数の段階であることを述べる。
 <!--/-->
 
 ```agda
@@ -252,240 +133,247 @@ opaque
   Stp : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
   Stp d f u v =
     ∃̇ ( LsetGraphAt zero (suc d)
-      ∧̇ ∃̇ ( DefAt zero (suc zero)
 ```
 
 <!--en-->
-The third witness is a value `rl` recorded by the table at the stage, and the fourth is the code set over the tower. The last two witnesses are variables constrained by object equality to be the canonical code order and the code set for the empty alphabet.
+The second witness `pw`{.Agda} is the definable power set of the stage, as `DefAt zero (suc zero)`{.Agda} says. A set belongs to it exactly when it belongs to the next stage, which is how both compared sets, moved under two binders by `sh2`{.Agda}, are placed in `Lset (sucV δ)`{.Agda}.
 <!--zh-->
-第三个见证是序表在该层记录的取值 `rl`，第四个是塔上的码集。最后两个见证是由对象等词约束的变元，分别被固定为典范码序与空字母表的码集。
+第二个见证 `pw`{.Agda} 是这一[层]{.term-ref #stage}的可定义幂集，正如 `DefAt zero (suc zero)`{.Agda} 所说。集合属于它，当且仅当它属于下一[层]{.term-ref #stage}；两个被比较的集合用 `sh2`{.Agda} 移到两个约束之下，就这样被放进 `Lset (sucV δ)`{.Agda}。
 <!--ja-->
-第三の証人は、その段階で順序表に記録された値 `rl` であり、第四の証人は塔上のコード集合である。最後の二証人は対象言語の等号で制約される変数で、それぞれ正準なコード順序と空のアルファベットに対するコード集合に固定される。
+第二の証人 `pw`{.Agda} は、`DefAt zero (suc zero)`{.Agda} が述べるとおり、この段階の定義可能冪集合である。集合がそれに属するのは、次の段階に属するときに限る。比較される二つの集合は `sh2`{.Agda} で二つの束縛の下に移され、こうして `Lset (sucV δ)`{.Agda} に置かれる。
 <!--/-->
 
 ```agda
+      ∧̇ ∃̇ ( DefAt zero (suc zero)
            ∧̇ ( (var (sh2 u) ∈̇ var zero)
              ∧̇ ( (var (sh2 v) ∈̇ var zero)
-               ∧̇ ∃̇ ( appAt (sh3 f) (sh3 d) zero
-                    ∧̇ ∃̇ ( CodesAt zero (sh3 zero)
-                         ∧̇ ∃̇ ( (var zero ≐ con codeOrder)
 ```
 
 <!--en-->
-At the innermost point, `StepAt`{.Agda} sees seven semantic slots: the five auxiliary witnesses selected above and the two original objects shifted past all six binders. It asserts the comparison of their least names; it does not assert that the represented relation satisfies a well-order formula inside `L`.
+The third witness `rl`{.Agda} is the entry of the table `f`{.Agda} at `δ`{.Agda}: the formula `appAt (sh3 f) (sh3 d) zero`{.Agda} says that the pair of `δ`{.Agda} and `rl`{.Agda} is recorded in the table. When the table is correct, this set is the representation, by ordered pairs, of the order of the stage `Lset δ`{.Agda}.
 <!--zh-->
-到达最内层时，`StepAt`{.Agda} 看见七个语义槽位：上面选出的五个辅助见证，以及越过全部六个绑定后的两个原有对象。它断言二者最小名字之间的比较，并不在 `L` 内断言所表示的关系满足良序公式。
+第三个见证 `rl`{.Agda} 是表 `f`{.Agda} 在 `δ`{.Agda} 处的项：公式 `appAt (sh3 f) (sh3 d) zero`{.Agda} 说，`δ`{.Agda} 与 `rl`{.Agda} 的有序对记录在表中。表正确时，这个集合就是用有序对对[层]{.term-ref #stage} `Lset δ`{.Agda} 的序所作的表示。
 <!--ja-->
-最内部では、`StepAt`{.Agda} は七つの意味論的スロットを見る。上で選んだ五つの補助証人と、六つの束縛を越えてずらされた二つの元の対象である。そこで述べるのは両者の最小名の比較であり、表現された関係が `L` の内部で整列順序の論理式を満たすという主張ではない。
+第三の証人 `rl`{.Agda} は表 `f`{.Agda} の `δ`{.Agda} における項である。論理式 `appAt (sh3 f) (sh3 d) zero`{.Agda} は、`δ`{.Agda} と `rl`{.Agda} の順序対が表に記録されていることを述べる。表が正しいとき、この集合は段階 `Lset δ`{.Agda} の順序を順序対で表したものである。
 <!--/-->
 
 ```agda
-                              ∧̇ ∃̇ ( (var zero ≐ con (AllCodes ∅ʟ))
-                                   ∧̇ StepAt iOrd iRel iTow iCod iNil
-                                       (sh6 u) (sh6 v) ) ) ) ) ) ) ) )
+               ∧̇ ∃̇ ( appAt (sh3 f) (sh3 d) zero
 ```
 
 <!--en-->
-## The six binders, layer by layer
+The fourth witness `cs`{.Agda} is the set of codes over the tower, described by `CodesAt zero (sh3 zero)`{.Agda}, where `sh3 zero`{.Agda} points back at `tw`{.Agda}. These are the codes of the formulas that may use parameters from the stage.
 <!--zh-->
-## 六个绑定，逐层展开
+第四个见证 `cs`{.Agda} 是塔上全体码的集合，由 `CodesAt zero (sh3 zero)`{.Agda} 描述，其中 `sh3 zero`{.Agda} 指回 `tw`{.Agda}。它们是可以使用该[层]{.term-ref #stage}中参数的公式的码。
 <!--ja-->
-## 六つの束縛を層ごとに扱う
+第四の証人 `cs`{.Agda} は塔の上の符号全体の集合で、`CodesAt zero (sh3 zero)`{.Agda} が記述する。ここで `sh3 zero`{.Agda} は `tw`{.Agda} を指す。これは、その段階のパラメータを使ってよい論理式の符号である。
 <!--/-->
 
+```agda
+                    ∧̇ ∃̇ ( CodesAt zero (sh3 zero)
+```
+
 <!--en-->
-The reading module fixes the four slots, the environment, and the ordinalness of the decoded stage, since the host order needs that ordinalness.
+The last two witnesses are pinned down to constants by equations of the form `var zero ≐ con c`{.Agda}. The witness `ro`{.Agda} is the order `codeOrder`{.Agda} of codes, and `c0`{.Agda} is the set `AllCodes ∅ʟ`{.Agda} of codes over the empty set. The code set over the stage varies with the ordinal, whereas these two do not.
 <!--zh-->
-读取模块固定四个槽位、环境，以及被解码层的序数性，因为宿主序需要该序数性。
+最后两个见证由形如 `var zero ≐ con c`{.Agda} 的等式固定为常元。见证 `ro`{.Agda} 是码的序 `codeOrder`{.Agda}，`c0`{.Agda} 是空集上全体码的集合 `AllCodes ∅ʟ`{.Agda}。[层]{.term-ref #stage}上的码集随序数而变，这两个则不变。
 <!--ja-->
-読みのモジュールは、四つの枠・環境・そして解読された段階の順序数性を固定する。ホストの順序がその順序数性を必要とするからである。
+最後の二つの証人は、`var zero ≐ con c`{.Agda} の形の等式によって定数に固定される。証人 `ro`{.Agda} は符号の順序 `codeOrder`{.Agda}、`c0`{.Agda} は空集合の上の符号全体の集合 `AllCodes ∅ʟ`{.Agda} である。段階の上の符号の集合は順序数とともに変わるが、この二つは変わらない。
+<!--/-->
+
+```agda
+                         ∧̇ ∃̇ ( (var zero ≐ con codeOrder)
+                              ∧̇ ∃̇ ( (var zero ≐ con (AllCodes ∅ʟ))
+```
+
+<!--en-->
+Inside all six binders the formula `StepAt`{.Agda} compares the two sets. A name of a set consists of the code of a formula, its arity and parameters from the tower. Names are compared first by code through `ro`{.Agda}, then by arity, and finally by their parameters through `rl`{.Agda}. The formula `StepAt iOrd iRel iTow iCod iNil u v`{.Agda} says that some least name of `u`{.Agda} is below some least name of `v`{.Agda}, where `sh6`{.Agda} moves `u`{.Agda} and `v`{.Agda} under the six binders.
+<!--zh-->
+在六个约束之内，公式 `StepAt`{.Agda} 比较这两个集合。集合的名字由公式的码、元数和塔中的参数组成。名字先按码经 `ro`{.Agda} 比较，再按元数比较，最后按参数经 `rl`{.Agda} 比较。公式 `StepAt iOrd iRel iTow iCod iNil u v`{.Agda} 说，`u`{.Agda} 的某个最小名字低于 `v`{.Agda} 的某个最小名字，其中 `sh6`{.Agda} 把 `u`{.Agda} 与 `v`{.Agda} 移到六个约束之下。
+<!--ja-->
+六つの束縛の内側で、論理式 `StepAt`{.Agda} が二つの集合を比較する。集合の名前は、論理式の符号、アリティ、塔のパラメータからなる。名前はまず符号を `ro`{.Agda} によって、次にアリティによって、最後にパラメータを `rl`{.Agda} によって比較する。論理式 `StepAt iOrd iRel iTow iCod iNil u v`{.Agda} は、`u`{.Agda} のある最小の名前が `v`{.Agda} のある最小の名前より下にあることを述べる。ここで `sh6`{.Agda} は `u`{.Agda} と `v`{.Agda} を六つの束縛の下に移す。
+<!--/-->
+
+```agda
+                                   ∧̇ StepAt iOrd iRel iTow iCod iNil (sh6 u) (sh6 v) ) ) ) ) ) ) ) )
+```
+
+<!--en-->
+## Reading and filling the formula
+
+The formula `Stp`{.Agda} is adequate when satisfying it and being related in the step order imply each other. The two directions are not symmetric. A satisfied formula is a nested statement with six sheaf existentials, so its witnesses are only merely present, and reading it can conclude only a sheaf existential of the comparison. In the other direction we start from an actual comparison, supply the canonical witnesses ourselves, and obtain satisfaction outright. The module `Reading`{.Agda} proves both directions, because they use the same abbreviations.
+<!--zh-->
+## 读出与填入
+
+当满足这条公式与在一步序中相关能互相推出时，公式 `Stp`{.Agda} 就是充分的。两个方向并不对称。被满足的公式是带有六个层化存在量化的嵌套陈述，所以它的见证只是「仅仅存在」，读出它只能得到比较的层化存在量化。反方向则从一个实际的比较出发，由我们自己给出典范的见证，直接得到满足。两个方向用到相同的缩写，所以模块 `Reading`{.Agda} 一并证明它们。
+<!--ja-->
+## 読み出しと埋め込み
+
+論理式 `Stp`{.Agda} が妥当であるとは、それを満たすことと一歩の順序で関係することが互いに導き合うことである。二つの方向は対称ではない。満たされた論理式は六つの層化存在量化をもつ入れ子の主張なので、その証人は単に存在するだけであり、読み出して得られるのは比較の層化存在量化にとどまる。逆の方向では、実際の比較から出発して、典型的な証人を自分で与え、満たすことをそのまま得る。二つの方向は同じ略記を使うので、モジュール `Reading`{.Agda} がまとめて証明する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Reading {n : ℕ} (d f u v : Fin n) (γ : Vec S n)
-               (od : IsOrd ((lookup d γ) .fst)) where
+module Reading {n : ℕ} (d f u v : Fin n) (γ : Vec S n) (od : IsOrd ((lookup d γ) .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  private
-    δ : V ℓ
-    δ = (lookup d γ) .fst
-```
-
 <!--en-->
-The host order is carried onto the presentation of the stage: the strict order of the members is available on the small index type.
+Fix positions `d`{.Agda}, `f`{.Agda}, `u`{.Agda} and `v`{.Agda} in an environment `γ`{.Agda} whose entry at `d`{.Agda} is an ordinal, with certificate `od`{.Agda}. Write `δ`{.Agda} for that ordinal, and `ordW`{.Agda} for the order of the stage `Lset δ`{.Agda} carried to its small presentation, which is the form in which names compare their parameters.
 <!--zh-->
-宿主序被搬运到层的呈现上：元素的严格序可在小索引类型上取用。
+在环境 `γ`{.Agda} 中固定位置 `d`{.Agda}、`f`{.Agda}、`u`{.Agda}、`v`{.Agda}，设 `d`{.Agda} 处的元素是序数，其证书为 `od`{.Agda}。记该序数为 `δ`{.Agda}，并记[层]{.term-ref #stage} `Lset δ`{.Agda} 的序搬到其小呈现上的结果为 `ordW`{.Agda}；名字就是以这种形式比较各自的参数的。
 <!--ja-->
-ホストの順序は、段階の提示の上に運ばれる。要素の狭義の順序が、小さな索引型の上で使えるのである。
+環境 `γ`{.Agda} の中で位置 `d`{.Agda}、`f`{.Agda}、`u`{.Agda}、`v`{.Agda} を固定し、`d`{.Agda} の要素は順序数で、その証明書を `od`{.Agda} とする。その順序数を `δ`{.Agda} と書き、段階 `Lset δ`{.Agda} の順序を小さな提示へ運んだものを `ordW`{.Agda} と書く。名前がパラメータを比較するのは、この形においてである。
 <!--/-->
 
 ```agda
-    ordW : SWO ⟪ Lset δ ⟫
+  private
+    δ : V♯
+    δ = (lookup d γ) .fst
+
+    ordW : SWO♯ ⟪ Lset δ ⟫
     ordW = carry (Lset δ) (orderAt δ od)
 ```
 
 <!--en-->
-A name for a set in `Lset (sucV δ)`{.Agda} is formed over `Lset δ`{.Agda} and becomes distinguished as least only relative to the carried order `ordW`{.Agda} on that preceding stage. The predicate `IsLeastName`{.Agda} records both that the name denotes the given set and that no competing name is smaller. This is the precise bridge between sets in the successor stage and the name comparison used by `StepAt`{.Agda}.
+The module `NM`{.Agda} collects the names over the stage with this order. The goal of the reading direction is the comparison in the step order, `Under δ (stepOrder δ od) u v`{.Agda}, under a sheaf existential, because a satisfied formula provides it only in that weak sense.
 <!--zh-->
-`Lset (sucV δ)`{.Agda} 中集合的名字在 `Lset δ`{.Agda} 上形成，并且只有相对于前一层上搬运后的序 `ordW`{.Agda} 才能被选定为最小名字。谓词 `IsLeastName`{.Agda} 同时记录该名字解释为给定集合，以及没有更小的竞争名字。这正是后继层中的集合与 `StepAt`{.Agda} 所用名字比较之间的精确桥梁。
+模块 `NM`{.Agda} 汇集这一[层]{.term-ref #stage}上带此序的名字。读出方向的目标是一步序中的比较 `Under δ (stepOrder δ od) u v`{.Agda}，并且位于层化存在量化之下，因为被满足的公式只在这种弱的意义上提供它。
 <!--ja-->
-`Lset (sucV δ)`{.Agda} にある集合の名前は `Lset δ`{.Agda} 上で作られ、その直前の段階に移された順序 `ordW`{.Agda} に関してのみ最小名として区別される。述語 `IsLeastName`{.Agda} は、その名前が与えられた集合を表すことと、それより小さい別の名前がないことの両方を記録する。これが、後続段階の集合と `StepAt`{.Agda} が用いる名前比較との正確な橋渡しである。
+モジュール `NM`{.Agda} は、この順序をもつ段階の上の名前を集める。読み出しの方向の目標は、一歩の順序での比較 `Under δ (stepOrder δ od) u v`{.Agda} であり、それは層化存在量化の下にある。満たされた論理式がそれを与えるのは、その弱い意味においてだからである。
 <!--/-->
 
 ```agda
     module NM = Naming (Lset δ) ordW
-```
 
-<!--en-->
-The semantic goal is the propositionally truncated `Under`{.Agda} statement. It contains both successor-stage memberships and the step comparison, but reading the existential formula establishes only that such evidence exists; it does not choose names or any of the six bound objects as data.
-<!--zh-->
-语义目标是经过命题截断的 `Under`{.Agda} 陈述。它同时包含两个后继层成员关系事实与步进比较，但读取存在公式只会证明这类证据存在，并不会把名字或六个绑定对象中的任何一个选作资料。
-<!--ja-->
-意味論的な目標は、命題的に切り詰められた `Under`{.Agda} の主張である。そこには二つの後続段階への所属とステップ比較が含まれるが、存在論理式を読むことで分かるのは、そのような証拠が存在することだけである。名前や六つの束縛対象をデータとして選ぶことはない。
-<!--/-->
-
-```agda
     Goal : Type (ℓ-suc ℓ)
-    Goal = ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥₁
+    Goal = ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-After all six witnesses have extended the environment, `StepHolds tw pw rl cs ro c0`{.Agda} is exactly the satisfaction of the innermost `StepAt`{.Agda} formula. It is the final semantic condition inside the six existential layers. The surrounding binders, rather than `StepHolds`{.Agda} itself, place the successive witnesses under propositional truncation.
+Once all six witnesses are bound, the final comparison is the satisfaction `StepHolds`{.Agda} of `StepAt`{.Agda} in the extended environment. It is `opaque`{.Agda}, so that the type checker does not unfold the formula when it only needs the name.
 <!--zh-->
-六个见证全部扩张环境后，`StepHolds tw pw rl cs ro c0`{.Agda} 恰好表示最内层 `StepAt`{.Agda} 公式的满足。它是六层存在结构内部的最终语义条件。把各层见证置于命题截断之下的是外围绑定，而不是 `StepHolds`{.Agda} 本身。
+六个见证全部约束之后，最后的比较就是 `StepAt`{.Agda} 在扩张后的环境中的满足 `StepHolds`{.Agda}。它是 `opaque`{.Agda} 的，这样类型检查器在只需要它的名字时就不会展开这条公式。
 <!--ja-->
-六つの証人で環境をすべて拡張した後、`StepHolds tw pw rl cs ro c0`{.Agda} は、最内部の `StepAt`{.Agda} 論理式が充足されることそのものである。これは六つの存在の層の内側にある最後の意味論的条件である。各層の証人を命題的切り詰めの下に置くのは周囲の束縛子であり、`StepHolds`{.Agda} 自体ではない。
+六つの証人がすべて束縛されると、最後の比較は、拡張された環境での `StepAt`{.Agda} の充足 `StepHolds`{.Agda} である。それは `opaque`{.Agda} であり、型検査器が名前だけを必要とするときに論理式を展開しないようにしている。
 <!--/-->
 
 ```agda
     opaque
       StepHolds : (tw pw rl cs ro c0 : S) → Type (ℓ-suc ℓ)
       StepHolds tw pw rl cs ro c0 =
-        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ)
-          ⊨ StepAt iOrd iRel iTow iCod iNil (sh6 u) (sh6 v) ⟩
+        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ StepAt iOrd iRel iTow iCod iNil (sh6 u) (sh6 v) ⟩♯
 ```
 
 <!--en-->
-The innermost payload contains the equation fixing `c0` and the step satisfaction itself. These are ordinary conjunctive evidence inside the payload; the propositional truncation is introduced by the surrounding existential layer.
+Satisfying an existential quantifier in the constructible universe is a sheaf existential, and satisfying a conjunction is a product. Unfolding `Stp`{.Agda} clause by clause therefore gives a nested statement, and we name its layers from the inside. The innermost layer `Six`{.Agda} says that the last witness `c0`{.Agda} equals the constant `AllCodes ∅ʟ`{.Agda} and that the final comparison holds.
 <!--zh-->
-最内层载荷包含固定 `c0` 的等式与步进满足本身。二者在载荷内部是普通的合取证据；命题截断由外围存在层引入。
+在可构造宇宙中，满足存在量词是层化存在量化，满足合取是积。因此逐个子句展开 `Stp`{.Agda} 得到一个嵌套的陈述，我们从内向外给它的各层命名。最内层 `Six`{.Agda} 说，最后一个见证 `c0`{.Agda} 等于常元 `AllCodes ∅ʟ`{.Agda}，并且最后的比较成立。
 <!--ja-->
-最内部のペイロードは、`c0` を固定する等式とステップの充足そのものを含む。これらはペイロード内では通常の連言の証拠であり、命題的切り詰めは外側の存在層によって導入される。
+構成可能宇宙で存在量化子を満たすことは層化存在量化であり、連言を満たすことは積である。したがって `Stp`{.Agda} を節ごとに展開すると入れ子の主張が得られる。その層に内側から名前をつける。最も内側の層 `Six`{.Agda} は、最後の証人 `c0`{.Agda} が定数 `AllCodes ∅ʟ`{.Agda} に等しく、最後の比較が成り立つことを述べる。
 <!--/-->
 
 ```agda
     Six : (tw pw rl cs ro c0 : S) → Type (ℓ-suc ℓ)
     Six tw pw rl cs ro c0 =
-        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con (AllCodes ∅ʟ)) ⟩
+        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con (AllCodes ∅ʟ)) ⟩♯
       × StepHolds tw pw rl cs ro c0
 ```
 
 <!--en-->
-One layer outward, `ro` is fixed to the canonical code order, while the existence of a suitable `c0` is propositionally truncated. Equality determines the intended underlying set, but the proof does not expose a selected existential witness.
+The layer `Five`{.Agda} adds the equation that fixes `ro`{.Agda} to `codeOrder`{.Agda}, and a sheaf existential over the witness `c0`{.Agda} of the layer inside.
 <!--zh-->
-向外一层，`ro` 被固定为典范码序，而合适的 `c0` 的存在经过命题截断。等式确定了预期的底层集合，但证明不会暴露一个已选的存在见证。
+`Five`{.Agda} 层添加固定 `ro`{.Agda} 为 `codeOrder`{.Agda} 的等式，以及对内一层的见证 `c0`{.Agda} 的层化存在量化。
 <!--ja-->
-一層外では、`ro` が正準なコード順序に固定され、適切な `c0` の存在は命題的に切り詰められる。等式は意図した基礎集合を定めるが、証明が選択済みの存在証人を公開することはない。
+層 `Five`{.Agda} は、`ro`{.Agda} を `codeOrder`{.Agda} に固定する等式と、内側の層の証人 `c0`{.Agda} に対する層化存在量化を加える。
 <!--/-->
 
 ```agda
     Five : (tw pw rl cs ro : S) → Type (ℓ-suc ℓ)
     Five tw pw rl cs ro =
-        ⟨ (ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con codeOrder) ⟩
-      × ∥ (Σ[ c0 ∶ S ] Six tw pw rl cs ro c0) ∥₁
+        ⟨ (ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con codeOrder) ⟩♯
+      × ∥ Σ[ c0 ∶ S ] Six tw pw rl cs ro c0 ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The code-set clause characterizes `cs` over the bound tower. When the formula is read, its adequacy and the earlier identification of the tower determine the underlying set of `cs`; the remaining inner witnesses still stay under propositional truncation.
+The layer `Four`{.Agda} adds the clause `CodesAt`{.Agda} for the set of codes `cs`{.Agda} and quantifies over `ro`{.Agda}.
 <!--zh-->
-码集子句刻画绑定塔上的 `cs`。读取公式时，它的充分性与先前对塔的辨认共同确定 `cs` 的底层集合；其余内层见证仍留在命题截断之下。
+`Four`{.Agda} 层添加码集 `cs`{.Agda} 的子句 `CodesAt`{.Agda}，并对 `ro`{.Agda} 量化。
 <!--ja-->
-コード集合の条件は、束縛された塔上の `cs` を特徴付ける。論理式を読むとき、その妥当性と先に得た塔の同定から `cs` の基礎集合が定まる。残る内側の証人は、なお命題的切り詰めの下にある。
+層 `Four`{.Agda} は、符号の集合 `cs`{.Agda} についての節 `CodesAt`{.Agda} を加え、`ro`{.Agda} について量化する。
 <!--/-->
 
 ```agda
     Four : (tw pw rl cs : S) → Type (ℓ-suc ℓ)
     Four tw pw rl cs =
-        ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩
-      × ∥ (Σ[ ro ∶ S ] Five tw pw rl cs ro) ∥₁
+        ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
+      × ∥ Σ[ ro ∶ S ] Five tw pw rl cs ro ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The table-application clause says that `rl` is some value recorded at the decoded stage. In the reading direction `rl` is arbitrary among such recorded values, a fact that later forces the relation hypothesis to quantify over every value there; in the filling direction a particular supplied `rl` is used.
+The layer `Three`{.Agda} adds the table clause `appAt`{.Agda} for the entry `rl`{.Agda} and quantifies over `cs`{.Agda}.
 <!--zh-->
-序表应用子句说明 `rl` 是被解码层处记录的某个取值。在读取方向，`rl` 可以是该处任意一个被记录值，因此后面的关系假设必须对该处每个取值作全称陈述；在填充方向，则使用调用方给出的某个特定 `rl`。
+`Three`{.Agda} 层添加针对表项 `rl`{.Agda} 的表子句 `appAt`{.Agda}，并对 `cs`{.Agda} 量化。
 <!--ja-->
-順序表の適用条件は、`rl` が復号された段階で記録された何らかの値であることを述べる。読み出す向きでは、`rl` はそこで記録された任意の値であり得るため、後の関係仮定はそのすべての値を全称的に扱う必要がある。埋める向きでは、与えられた特定の `rl` を使う。
+層 `Three`{.Agda} は、表の項 `rl`{.Agda} についての節 `appAt`{.Agda} を加え、`cs`{.Agda} について量化する。
 <!--/-->
 
 ```agda
     Three : (tw pw rl : S) → Type (ℓ-suc ℓ)
     Three tw pw rl =
-        ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩
-      × ∥ (Σ[ cs ∶ S ] Four tw pw rl cs) ∥₁
+        ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
+      × ∥ Σ[ cs ∶ S ] Four tw pw rl cs ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The definable-power-set clause identifies `pw`, and the next two conjuncts place both compared objects in it. Once `tw` and `pw` have been identified, these memberships become membership in `Lset (sucV δ)`{.Agda}, supplying the two domain components required by `Under`{.Agda}.
+The layer `Two`{.Agda} concerns the definable power set `pw`{.Agda}. It begins with the clause `DefAt`{.Agda} for `pw`{.Agda}.
 <!--zh-->
-可定义幂集子句辨认 `pw`，随后的两个合取项把两个被比较对象都放入其中。一旦 `tw` 与 `pw` 被确定，这两条成员关系便转化为对 `Lset (sucV δ)`{.Agda} 的成员关系，给出 `Under`{.Agda} 所需的两个定义域分量。
+`Two`{.Agda} 层涉及可定义幂集 `pw`{.Agda}。它以 `pw`{.Agda} 的子句 `DefAt`{.Agda} 开头。
 <!--ja-->
-定義可能冪集合の条件が `pw` を同定し、続く二つの連言が比較対象をともにそこへ置く。`tw` と `pw` が同定されれば、これらの所属は `Lset (sucV δ)`{.Agda} への所属となり、`Under`{.Agda} が必要とする二つの領域成分を与える。
+層 `Two`{.Agda} は定義可能冪集合 `pw`{.Agda} に関わる。それは `pw`{.Agda} についての節 `DefAt`{.Agda} から始まる。
 <!--/-->
 
 ```agda
     Two : (tw pw : S) → Type (ℓ-suc ℓ)
     Two tw pw =
-        ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩
-      × ( ⟨ (lookup u γ) .fst ∈ pw .fst ⟩
-        × ( ⟨ (lookup v γ) .fst ∈ pw .fst ⟩
+        ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
-After those memberships, the remaining payload begins with the truncated existence of the table value `rl`. The eventual target `Goal`{.Agda} is itself a proposition, so the proof may eliminate each truncation into that target without extracting a reusable choice of witness.
+It continues with the memberships of the two compared sets in `pw`{.Agda}, and quantifies over `rl`{.Agda}.
 <!--zh-->
-在两条成员关系之后，剩余载荷从表值 `rl` 的截断存在开始。最终目标 `Goal`{.Agda} 本身是命题，因此证明可以把每层截断消去到这个目标中，而不会抽取出可重复使用的见证选择。
+接着是两个被比较的集合属于 `pw`{.Agda} 的成员关系，并对 `rl`{.Agda} 量化。
 <!--ja-->
-二つの所属の後、残るペイロードは表の値 `rl` の切り詰められた存在から始まる。最終目標 `Goal`{.Agda} 自体が命題なので、再利用できる証人の選択を取り出すことなく、各切り詰めをこの目標へ消去できる。
+続いて、比較される二つの集合が `pw`{.Agda} に属することを述べ、`rl`{.Agda} について量化する。
 <!--/-->
 
 ```agda
-          × ∥ (Σ[ rl ∶ S ] Three tw pw rl) ∥₁ ) )
+      × ( ((lookup u γ) .fst ∈ᵗ pw .fst)
+        × ( ((lookup v γ) .fst ∈ᵗ pw .fst)
+          × ∥ Σ[ rl ∶ S ] Three tw pw rl ∥♯[ ℓ ] ) )
 ```
 
 <!--en-->
-The outermost payload starts with a witness `tw` satisfying the stage graph. Ordinality makes that description unique at the level of underlying sets, so an arbitrary satisfying `tw` can be identified with `Lset δ`{.Agda}; the nested existence of all later witnesses remains propositionally truncated.
+The outermost layer `One`{.Agda} is the clause `LsetGraphAt`{.Agda} for the tower `tw`{.Agda}, together with a sheaf existential over `pw`{.Agda}. A satisfied `Stp`{.Agda} is then a sheaf existential over `tw`{.Agda} of `One tw`{.Agda}.
 <!--zh-->
-最外层载荷从满足层图的见证 `tw` 开始。序数性使这条描述在底层集合层面唯一，因此任意满足它的 `tw` 都能与 `Lset δ`{.Agda} 同一视；后续所有见证的嵌套存在仍经过命题截断。
+最外层 `One`{.Agda} 是塔 `tw`{.Agda} 的子句 `LsetGraphAt`{.Agda}，连同对 `pw`{.Agda} 的层化存在量化。被满足的 `Stp`{.Agda} 就是对 `tw`{.Agda} 的、`One tw`{.Agda} 的层化存在量化。
 <!--ja-->
-最外部のペイロードは、段階グラフを満たす証人 `tw` から始まる。順序数性により、この記述は基礎集合の水準で一意なので、任意の充足する `tw` を `Lset δ`{.Agda} と同定できる。後続するすべての証人の入れ子の存在は、命題的に切り詰められたままである。
+最も外側の層 `One`{.Agda} は、塔 `tw`{.Agda} についての節 `LsetGraphAt`{.Agda} と、`pw`{.Agda} に対する層化存在量化からなる。満たされた `Stp`{.Agda} は、`tw`{.Agda} についての `One tw`{.Agda} の層化存在量化である。
 <!--/-->
 
 ```agda
     One : (tw : S) → Type (ℓ-suc ℓ)
-    One tw = ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩
-           × ∥ (Σ[ pw ∶ S ] Two tw pw) ∥₁
+    One tw = ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯ × ∥ Σ[ pw ∶ S ] Two tw pw ∥♯[ ℓ ]
 ```
 
 <!--en-->
-## The step adequacy at a stage
+The central step identifies the six witnesses of a satisfied formula with the intended sets and reads the final comparison in the host. This is the content of the submodule `Slots`{.Agda}, whose five hypotheses say that the witnesses are the intended ones.
 <!--zh-->
-## 层处的那一步之充分性
+核心的一步是把被满足的公式的六个见证与预期的集合等同起来，并在宿主中读出最后的比较。这就是子模块 `Slots`{.Agda} 的内容，它的五个假设说明见证就是预期的那些集合。
 <!--ja-->
-## 段階におけるステップの妥当性
-<!--/-->
-
-<!--en-->
-Only five of the six bound elements enter `StepAt`{.Agda}; `pw` serves the two surrounding membership clauses. Accordingly, `Slots`{.Agda} identifies the tower and code set with their intended values, assumes that `rl` has the pairwise representation property `IsRel δ rl`{.Agda}, and fixes `ro` and `c0` to the two required constants. These facts are exactly what the earlier name-comparison adequacy theorem needs.
-<!--zh-->
-六个绑定元素中只有五个进入 `StepAt`{.Agda}；`pw` 用于外围的两项成员关系子句。因此，`Slots`{.Agda} 把塔与码集认同为预期对象，假设 `rl` 具有逐对表示性质 `IsRel δ rl`{.Agda}，并把 `ro` 与 `c0` 固定为所需的两个常元。这些事实恰是先前名字比较充分性定理所需的条件。
-<!--ja-->
-六つの束縛要素のうち `StepAt`{.Agda} に入るのは五つだけであり、`pw` はその外側にある二つの所属条件で使われる。そこで `Slots`{.Agda} は、塔と符号集合を意図した対象と同一視し、`rl` が対ごとの表現性 `IsRel δ rl`{.Agda} をもつと仮定し、`ro` と `c0` を必要な二つの定数に固定する。これらは、先に証明した名前比較の妥当性定理が必要とする条件そのものである。
+中心となる段階は、満たされた論理式の六つの証人を意図した集合と同一視し、最後の比較をホストで読むことである。これが部分モジュール `Slots`{.Agda} の内容であり、その五つの仮定は、証人が意図したものであることを述べる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -502,221 +390,160 @@ Only five of the six bound elements enter `StepAt`{.Agda}; `pw` serves the two s
 <div class="submodule-fold-content">
 
 <!--en-->
-Inside the alignment, the naming adequacy is instantiated at the stage, and its local step comparison is opened with the code order and the relation value, both directions of whose representation are supplied.
+The tower `tw`{.Agda} is the stage `Lset δ`{.Agda}, the entry `rl`{.Agda} realizes the order of that stage (`IsRel δ rl`{.Agda}), and the set `cs`{.Agda} is the set of codes over the stage. The last two hypotheses fix `ro`{.Agda} and `c0`{.Agda} to the two constants. Under them, the adequacy of name comparison from the preceding chapter applies. The first line below fixes the stage and its order, the second supplies the two relations that the comparison consumes, the code order `codeOrder`{.Agda} and the relation `rl`{.Agda}, each with its two readings, and the third instantiates the step formula in the extended environment.
 <!--zh-->
-在对齐内部，命名充分性在该层处实例化；其局部步进比较以码序与关系值打开，而关系表示的两个方向一并供给。
+塔 `tw`{.Agda} 是[层]{.term-ref #stage} `Lset δ`{.Agda}，表项 `rl`{.Agda} 实现这一[层]{.term-ref #stage}的序 (`IsRel δ rl`{.Agda})，集合 `cs`{.Agda} 是这一[层]{.term-ref #stage}上全体码的集合。最后两个假设把 `ro`{.Agda} 与 `c0`{.Agda} 固定为那两个常元。在这些假设之下，上一章名字比较的充分性便可应用。下面第一行固定[层]{.term-ref #stage}及其序，第二行给出比较所消耗的两个关系，即码的序 `codeOrder`{.Agda} 与关系 `rl`{.Agda}，各自带着它的两个读法，第三行在扩张后的环境中实例化一步公式。
 <!--ja-->
-整合の内部では、名前づけの妥当性が段階のもとで具体化され、その局所の一歩の比較が、コードの順序と関係の値のもとで開かれる。関係の表現の両方向が供給される。
+塔 `tw`{.Agda} は段階 `Lset δ`{.Agda} であり、項 `rl`{.Agda} はこの段階の順序を実現し (`IsRel δ rl`{.Agda})、集合 `cs`{.Agda} はこの段階の上の符号全体の集合である。最後の二つの仮定は `ro`{.Agda} と `c0`{.Agda} を二つの定数に固定する。これらのもとで、前の章の名前の比較の妥当性が適用できる。次の一行目は段階とその順序を固定し、二行目は比較が使う二つの関係、すなわち符号の順序 `codeOrder`{.Agda} と関係 `rl`{.Agda} を、それぞれの二つの読み方とともに与え、三行目は一歩の論理式を拡張された環境で具体化する。
 <!--/-->
 
 ```agda
     private module A6 = At (Lset δ) ((LsetS δ od) .snd) ordW
     private module L6 = A6.Least codeOrder rl codeOrder-rep codeOrder-fill
                           (ixRel-rep δ od rl hrel) (ixRel-fill δ od rl hrel)
-```
-
-<!--en-->
-With those certifications, the name-comparison theorem is instantiated in the fully extended environment. Its seven semantic slots are the two compared objects together with the five auxiliary witnesses selected by `iTow`{.Agda}, `iRel`{.Agda}, `iCod`{.Agda}, `iOrd`{.Agda}, and `iNil`{.Agda}.
-<!--zh-->
-有了这些证明，名字比较定理便可在完全扩张的环境中实例化。它的七个语义槽位由两个被比较对象与五个辅助见证组成，后者分别由 `iTow`{.Agda}、`iRel`{.Agda}、`iCod`{.Agda}、`iOrd`{.Agda}、`iNil`{.Agda} 选出。
-<!--ja-->
-これらの保証により、名前比較の定理を完全に拡張された環境で具体化できる。その七つの意味論的スロットは、比較される二対象と、`iTow`{.Agda}、`iRel`{.Agda}、`iCod`{.Agda}、`iOrd`{.Agda}、`iNil`{.Agda} が選ぶ五つの補助証人からなる。
-<!--/-->
-
-```agda
     private module St = L6.Step iOrd iRel iTow iCod iNil (sh6 u) (sh6 v)
-              (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ)
-              qro refl (Σ≡Prop (λ x → (isL x) .snd) qtw) qcs qc0
+              (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) qro refl (Σ≡Prop (λ x → (isL x) .snd) qtw) qcs qc0
 ```
 
 <!--en-->
-For the first object, `LeastFst t`{.Agda} is the local form of the assertion that `t` is its least name. Its denotation equation is oriented oppositely from the corresponding equation in `IsLeastName`{.Agda}; the conversion lemmas below reverse that equation while preserving the same minimality claim.
+For each of the two compared sets, the instance provides `LeastOf`{.Agda}, the statement in the language of the formula that a name is least. The host states leastness by `IsLeastName`{.Agda}. The two statements agree except that they read the equation between the set and the denotation of the name in opposite directions.
 <!--zh-->
-对第一个对象，`LeastFst t`{.Agda} 是「`t` 是它的最小名字」这一断言的局部形式。其中的解释等式与 `IsLeastName`{.Agda} 中相应等式方向相反；下文的转换引理反转该等式，同时保留同一项极小性断言。
+对两个被比较的集合各自，这个实例提供 `LeastOf`{.Agda}，即用公式的语言陈述「某个名字是最小的」。宿主则用 `IsLeastName`{.Agda} 陈述最小性。两种陈述一致，只是对集合与名字指称之间的等式，读取的方向相反。
 <!--ja-->
-第一の対象について、`LeastFst t`{.Agda} は「`t` がその最小名である」という主張の局所的な形である。そこに含まれる表示の等式は、`IsLeastName`{.Agda} の対応する等式とは逆向きである。以下の変換補題は、その等式を反転しながら同じ最小性の主張を保つ。
+比較される二つの集合のそれぞれについて、この具体化は `LeastOf`{.Agda} を与える。これは、名前が最小であることを論理式の言葉で述べたものである。ホストは最小性を `IsLeastName`{.Agda} で述べる。二つの主張は、集合と名前の表示の間の等式を逆向きに読む点を除いて一致する。
 <!--/-->
 
 ```agda
     LeastFst : NM.Name → Type (ℓ-suc ℓ)
     LeastFst = St.LeastOf (sh6 u)
-```
 
-<!--en-->
-`LeastSnd`{.Agda} gives the same bridge for the second object. Keeping the two predicates parallel matters because `StepAt`{.Agda} compares one least name with the other rather than merely asserting that least names exist.
-<!--zh-->
-`LeastSnd`{.Agda} 为第二个对象给出同样的桥梁。保持两个谓词平行很重要，因为 `StepAt`{.Agda} 比较的是两个最小名字，而不只是断言最小名字存在。
-<!--ja-->
-`LeastSnd`{.Agda} は第二の対象について同じ橋渡しを与える。`StepAt`{.Agda} は最小名の存在だけを述べるのではなく、一方の最小名を他方と比較するので、二つの述語を並行に保つことが必要である。
-<!--/-->
-
-```agda
     LeastSnd : NM.Name → Type (ℓ-suc ℓ)
     LeastSnd = St.LeastOf (sh6 v)
 ```
 
 <!--en-->
-The exported predicate `IsLeastName`{.Agda} and the adequacy theorem state the interpreting equation in opposite directions. Path symmetry converts the first object's equation, and the minimality clause is transported by reversing each competing equation in the same way.
+Reversing the equation converts the host statement into the formula statement, and the minimality clause is converted by reversing each competing equation in the same way. The conversion does not depend on the position of the set, so it is stated once, as `least-in`{.Agda} at an arbitrary position `k`{.Agda}, and used at `u`{.Agda} and at `v`{.Agda}.
 <!--zh-->
-导出的谓词 `IsLeastName`{.Agda} 与充分性定理以相反方向陈述解释等式。路径对称性转换第一个对象的等式，而极小性子句则用同样方式反转每条竞争等式来搬运。
+把等式反过来，就把宿主的陈述转换成公式的陈述；最小性子句则同样地把每个竞争者的等式反过来来转换。这一转换与集合所在的位置无关，所以只陈述一次，即任意位置 `k`{.Agda} 处的 `least-in`{.Agda}，再在 `u`{.Agda} 与 `v`{.Agda} 处使用。
 <!--ja-->
-公開された述語 `IsLeastName`{.Agda} と妥当性定理は、解釈の等式を互いに逆向きに述べる。パスの対称性で第一の対象の等式を変換し、極小性条件も各競合名の等式を同様に反転して移す。
+等式を反転すると、ホストの主張が論理式の主張に変わる。最小性の節も、競合する各等式を同じように反転して変換する。この変換は集合の位置によらないので、任意の位置 `k`{.Agda} での `least-in`{.Agda} として一度だけ述べ、`u`{.Agda} と `v`{.Agda} で使う。
 <!--/-->
 
 ```agda
-    leastFst-in : (t : NM.Name)
-                → IsLeastName δ ordW t ((lookup u γ) .fst) → LeastFst t
-    leastFst-in t (q , mn) = sym q , λ t' q' → mn t' (sym q')
+    least-in : (k : Fin n) (t : NM.Name) → IsLeastName δ ordW t ((lookup k γ) .fst) → St.LeastOf (sh6 k) t
+    least-in k t (q , mn) = sym q , λ t' q' → mn t' (sym q')
 ```
 
 <!--en-->
-The second object's conversion is identical in form. It changes only the orientation of equality and preserves the mathematical content of leastness.
+The same reversal gives the converse conversion `least-out`{.Agda}. Since reversing a path twice returns the original path, no information is lost.
 <!--zh-->
-第二个对象的转换形式完全相同。它只改变等式方向，并保留极小性的数学内容。
+同样的反转给出反向的转换 `least-out`{.Agda}。路径反转两次得回原来的路径，所以不丢失任何信息。
 <!--ja-->
-第二の対象の変換も同じ形である。変わるのは等式の向きだけであり、最小性の数学的内容は保たれる。
+同じ反転が逆向きの変換 `least-out`{.Agda} を与える。パスを二度反転すれば元のパスに戻るので、情報は失われない。
 <!--/-->
 
 ```agda
-    leastSnd-in : (t : NM.Name)
-                → IsLeastName δ ordW t ((lookup v γ) .fst) → LeastSnd t
-    leastSnd-in t (q , mn) = sym q , λ t' q' → mn t' (sym q')
+    least-out : (k : Fin n) (t : NM.Name) → St.LeastOf (sh6 k) t → IsLeastName δ ordW t ((lookup k γ) .fst)
+    least-out k t (q , mn) = sym q , λ t' q' → mn t' (sym q')
 ```
 
 <!--en-->
-In the reading direction, the same symmetry recovers `IsLeastName`{.Agda} for the first object. Since reversing a path twice restores its original orientation, this conversion loses no information.
+Two least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets with `t₁ ≺ₙ t₂`{.Agda} suffice for the final comparison (`holds-in`{.Agda}). This is the filling theorem of name comparison. Both directions sit in an `opaque`{.Agda} block that unfolds `StepHolds`{.Agda}.
 <!--zh-->
-在读取方向，同一个对称性操作恢复第一个对象的 `IsLeastName`{.Agda}。由于路径反转两次会恢复原方向，这一转换不损失信息。
+两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda}，只要 `t₁ ≺ₙ t₂`{.Agda}，就足以推出最后的比较 (`holds-in`{.Agda})。这就是名字比较的填入定理。两个方向都在一个展开 `StepHolds`{.Agda} 的 `opaque`{.Agda} 块中。
 <!--ja-->
-読み出す向きでは、同じ対称性によって第一の対象の `IsLeastName`{.Agda} を回復する。パスを二度反転すれば元の向きに戻るので、この変換で情報は失われない。
-<!--/-->
-
-```agda
-    leastFst-out : (t : NM.Name)
-                 → LeastFst t → IsLeastName δ ordW t ((lookup u γ) .fst)
-    leastFst-out t (q , mn) = sym q , λ t' q' → mn t' (sym q')
-```
-
-<!--en-->
-The second least-name predicate is read back in the same way, leaving two ordinary least-name facts ready for the host-level step lemma.
-<!--zh-->
-第二个最小名字谓词以同样方式读回，于是得到两条普通的最小名字事实，可供宿主层步进引理使用。
-<!--ja-->
-第二の最小名述語も同じ方法で読み戻され、ホスト側のステップ補題に渡せる二つの通常の最小名の事実が得られる。
-<!--/-->
-
-```agda
-    leastSnd-out : (t : NM.Name)
-                 → LeastSnd t → IsLeastName δ ordW t ((lookup v γ) .fst)
-    leastSnd-out t (q , mn) = sym q , λ t' q' → mn t' (sym q')
-```
-
-<!--en-->
-The two semantic directions for the innermost formula are deliberately asymmetric. Given two particular least names and their comparison, `holds-in`{.Agda} proves `StepHolds`{.Agda}. From `StepHolds`{.Agda}, `holds-out`{.Agda} returns only the propositionally truncated existence of two suitable least names and their comparison, so no chosen pair escapes the formula.
-<!--zh-->
-最内层公式的两个语义方向有意保持不对称。给定两条具体的最小名字及其比较，`holds-in`{.Agda} 证明 `StepHolds`{.Agda}。反过来，`holds-out`{.Agda} 从 `StepHolds`{.Agda} 只得到命题截断下的存在性，即存在两条合适的最小名字及其比较，因此没有一对已选名字逸出公式。
-<!--ja-->
-最内部の論理式に対する二つの意味論的な向きは、意図的に非対称である。二つの具体的な最小名とその比較が与えられると、`holds-in`{.Agda} は `StepHolds`{.Agda} を証明する。逆に `holds-out`{.Agda} が `StepHolds`{.Agda} から返すのは、適切な二つの最小名とその比較が存在することの命題的切り詰めだけであり、選ばれた名前の組が論理式の外へ出ることはない。
+二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} を満たせば、最後の比較が従う (`holds-in`{.Agda})。これは名前の比較の埋め込み定理である。どちらの方向も、`StepHolds`{.Agda} を展開する `opaque`{.Agda} のブロックの中にある。
 <!--/-->
 
 ```agda
     opaque
       unfolding StepHolds
-```
-
-<!--en-->
-In the inward direction, the local least-name facts for `t₁` and `t₂`, together with `t₁ ≺ₙ t₂`, supply all the semantic content of the innermost formula. The name-comparison adequacy theorem turns precisely these three facts into `StepHolds`{.Agda}.
-<!--zh-->
-在向内方向，`t₁`、`t₂` 的局部最小名字事实连同 `t₁ ≺ₙ t₂`，给出最内层公式所需的全部语义内容。名字比较充分性定理恰把这三项事实转成 `StepHolds`{.Agda}。
-<!--ja-->
-内向きでは、`t₁` と `t₂` についての局所的な最小名の事実と `t₁ ≺ₙ t₂` を合わせると、最内部の論理式に必要な意味論的内容がすべて揃う。名前比較の妥当性定理は、まさにこの三つの事実を `StepHolds`{.Agda} へ移す。
-<!--/-->
-
-```agda
       holds-in : (t₁ t₂ : NM.Name) → LeastFst t₁ → LeastSnd t₂ → t₁ NM.≺ₙ t₂
                → StepHolds tw pw rl cs ro c0
       holds-in = St.StepAt-fill
 ```
 
 <!--en-->
-Conversely, reading the innermost satisfaction yields, under propositional truncation, two least names and their name comparison. The truncation is essential: the result asserts the existence of suitable names without exporting a chosen pair.
+Conversely, the final comparison yields two least names and their comparison, but only as a sheaf existential (`holds-out`{.Agda}). This is the reading theorem of name comparison. The result stays under the sheaf existential, so no pair of names is chosen outside of it.
 <!--zh-->
-反过来，读取最内层满足会在命题截断之下得到两个最小名字及其名字比较。这个截断不可省略：结果断言合适名字存在，却不导出一对已选名字。
+反过来，最后的比较给出两个最小名字及其比较，但只是作为层化存在量化 (`holds-out`{.Agda})。这就是名字比较的读出定理。结果保留在层化存在量化之下，因此没有在它之外选定任何名字对。
 <!--ja-->
-逆に、最内部の充足を読むと、命題的切り詰めの下で二つの最小名とその名前比較が得られる。この切り詰めは本質的である。結果は適切な名前の存在を述べるが、選択済みの一対を公開しない。
+逆に、最後の比較は二つの最小の名前とその比較を与えるが、それは層化存在量化としてだけである (`holds-out`{.Agda})。これが名前の比較の読み出し定理である。結果は層化存在量化の下にとどまるので、その外側で名前の対が選ばれることはない。
 <!--/-->
 
 ```agda
       holds-out : StepHolds tw pw rl cs ro c0
-                → ∥ Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ]
-                      (LeastFst t₁ × (LeastSnd t₂ × (t₁ NM.≺ₙ t₂))) ∥₁
+                → ∥ Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ] (LeastFst t₁ × (LeastSnd t₂ × (t₁ NM.≺ₙ t₂))) ∥♯[ ℓ ]
       holds-out = St.StepAt-read
 ```
+
 </div>
 </details>
 
 <!--en-->
-## Unpacking
+With the identifications packaged, we can read a complete tuple of witnesses. The lemma `atAll`{.Agda} takes the six witnesses together with the clauses they satisfy, in the order of the layers. The first two clauses identify the tower and the definable power set.
 <!--zh-->
-## 拆开
+把这些等同打包之后，就可以读出一整组见证。引理 `atAll`{.Agda} 取六个见证，连同它们按各层的顺序所满足的子句。前两条子句等同出塔与可定义幂集。
 <!--ja-->
-## 束縛を読み解く
-<!--/-->
-
-<!--en-->
-The total reading must work for whatever six witnesses a satisfying assignment provides. Its first hypotheses say that `tw` satisfies the graph description of the decoded stage, that `pw` satisfies the definable-power-set description over it, and that the first compared object belongs to `pw`; later uniqueness and adequacy results will turn these into facts about the concrete stage.
-<!--zh-->
-总体读取必须适用于满足赋值所给出的任意六个见证。最先的假设说明：`tw` 满足被解码层的图描述，`pw` 满足其上的可定义幂集描述，并且第一个被比较对象属于 `pw`；随后将用唯一性与充分性结果，把这些条件转成关于具体层的事实。
-<!--ja-->
-全体の読み出しは、充足する割り当てが与えるどの六証人に対しても働かなければならない。最初の仮定は、`tw` が復号された段階のグラフ記述を満たし、`pw` がその上の定義可能冪集合の記述を満たし、第一の比較対象が `pw` に属することを述べる。後で一意性と妥当性を使い、これらを具体的な段階についての事実へ変換する。
+この同一視をまとめたので、証人の組全体を読み出せる。補題 `atAll`{.Agda} は六つの証人と、それらが各層の順に満たす節を引数にとる。最初の二つの節が、塔と定義可能冪集合を同定する。
 <!--/-->
 
 ```agda
   private
     atAll : (tw pw rl cs ro c0 : S)
-          → ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩
-          → ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩
-          → ⟨ (lookup u γ) .fst ∈ pw .fst ⟩
+          → ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯
+          → ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
-The next hypotheses supply the second membership, the table application, and the code-set description. Crucially, the relation premise ranges over every `r` recorded by the table at `δ`, because in the reading direction the existential formula may have bound any such `rl`; the final equation shown here fixes `ro` to the canonical code order.
+Next come the memberships of the two compared sets in `pw`{.Agda}, the table clause `appAt`{.Agda} and the clause `CodesAt`{.Agda}.
 <!--zh-->
-接下来的假设给出第二条成员关系、序表应用与码集描述。关键在于，关系前提遍历序表在 `δ` 处记录的每个 `r`，因为在读取方向，存在公式可能绑定其中任意一个 `rl`；这里最后显示的等式把 `ro` 固定为典范码序。
+接着是两个被比较的集合属于 `pw`{.Agda}、表的子句 `appAt`{.Agda} 和子句 `CodesAt`{.Agda}。
 <!--ja-->
-続く仮定は、第二の所属、順序表の適用、コード集合の記述を与える。特に、関係についての前提は、順序表が `δ` で記録するすべての `r` に及ぶ。読み出す向きでは、存在論理式がそのどの `rl` を束縛していてもよいからである。ここで最後に現れる等式は、`ro` を正準なコード順序に固定する。
+次に、比較される二つの集合が `pw`{.Agda} に属すること、表の節 `appAt`{.Agda}、節 `CodesAt`{.Agda} が来る。
 <!--/-->
 
 ```agda
-          → ⟨ (lookup v γ) .fst ∈ pw .fst ⟩
-          → ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩
-          → ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩
-          → ((r : S) → ⟨ pr δ (r .fst) ∈ (lookup f γ) .fst ⟩ → IsRel δ r)
+          → (lookup u γ) .fst ∈ᵗ pw .fst
+          → (lookup v γ) .fst ∈ᵗ pw .fst
+          → ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
+          → ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
+```
+
+<!--en-->
+The table is assumed correct in the sense that every set recorded at `δ`{.Agda} realizes the order. The hypothesis ranges over all recorded sets, because a satisfied formula binds some recorded `rl`{.Agda} without saying which. The last hypotheses are the two equations for the constants, and the final comparison. The conclusion is the goal of the reading direction.
+<!--zh-->
+假定表是正确的，即凡是记录在 `δ`{.Agda} 处的集合都实现这一[层]{.term-ref #stage}的序。这个假设要遍历所有被记录的集合，因为被满足的公式约束了某个被记录的 `rl`{.Agda}，却没有说是哪一个。最后的假设是两个常元的等式以及最后的比较，结论则是读出方向的目标。
+<!--ja-->
+表は正しいと仮定する。すなわち、`δ`{.Agda} に記録されたどの集合もこの段階の順序を実現する。満たされた論理式は、記録されたある `rl`{.Agda} を束縛するが、どれかは述べないので、この仮定は記録されたすべての集合にわたる。最後の仮定は二つの定数についての等式と最後の比較であり、結論は読み出しの方向の目標である。
+<!--/-->
+
+```agda
+          → ((r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r)
           → ro .fst ≡ codeOrder .fst
-```
-
-<!--en-->
-The outward argument has now reached the innermost condition. Once the six existential witnesses have been identified, `atAll` reads satisfaction of `StepAt` into the merely existing data of two least names and their name comparison. Mapping the next argument over that propositional truncation will turn the name comparison into the required host-side `Under` comparison without choosing names outside the truncation.
-<!--zh-->
-向外论证现在到达最内层条件。六个存在见证辨认完毕后，`atAll` 从 `StepAt` 的满足读出两条最小名字及其名字比较的仅仅存在。下一步在这项命题截断上作映射，把名字比较转成所需的宿主层 `Under` 比较，而不会从截断之外选出名字。
-<!--ja-->
-外向きの議論は、ここで最内側の条件に到達する。六つの存在証人を同定すると、`atAll` は `StepAt` の充足から、二つの最小の名前とその名前比較が単に存在することを読み出す。次の議論をこの命題的切り詰めの上で写すことで、切り詰めの外へ名前を選び出すことなく、名前比較を必要なホスト側の `Under` 比較へ変換する。
-<!--/-->
-
-```agda
           → c0 .fst ≡ (AllCodes ∅ʟ) .fst
           → StepHolds tw pw rl cs ro c0 → Goal
-    atAll tw pw rl cs ro c0 hg hdef hu hv happ hcs vals qro qc0 hstep =
-      map₁ atNames (K.holds-out hstep)
+```
+
+<!--en-->
+Once the witnesses are identified, the final comparison is read by `holds-out`{.Agda} of the module `K`{.Agda} defined below, and the resulting least names are turned into the goal by `map♯`{.Agda}.
+<!--zh-->
+见证被等同之后，最后的比较由下面定义的模块 `K`{.Agda} 中的 `holds-out`{.Agda} 读出，所得的最小名字再由 `map♯`{.Agda} 变成目标。
+<!--ja-->
+証人が同定されたので、最後の比較は下で定義するモジュール `K`{.Agda} の `holds-out`{.Agda} によって読み出され、得られた最小の名前は `map♯`{.Agda} によって目標に変えられる。
+<!--/-->
+
+```agda
+    atAll tw pw rl cs ro c0 hg hdef hu hv happ hcs vals qro qc0 hstep = map♯ atNames (K.holds-out hstep)
       where
 ```
 
 <!--en-->
-The tower identification equation says the tower bound in the formula equals the constructible stage at the argument ordinal, read out through the layer-adequacy lemma.
+The graph clause determines the tower. Since `δ`{.Agda} is an ordinal, `Lset-only`{.Agda} gives `tw .fst ≡ Lset δ`{.Agda}.
 <!--zh-->
-塔认同等式说公式中绑定的塔等于实参序数处的可构造层，由层充分性引理读取。
+图子句决定了塔。由于 `δ`{.Agda} 是序数，`Lset-only`{.Agda} 给出 `tw .fst ≡ Lset δ`{.Agda}。
 <!--ja-->
-塔の同定の等式が、論理式で束縛された塔が、入力の順序数での構成可能な段階に等しいことを、層の妥当性の補題で読み出す。
+グラフの節が塔を決定する。`δ`{.Agda} は順序数なので、`Lset-only`{.Agda} が `tw .fst ≡ Lset δ`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -725,92 +552,78 @@ The tower identification equation says the tower bound in the formula equals the
 ```
 
 <!--en-->
-The definable-subset identification says the bound set is the definable power set of the stage, transported along the tower equation.
+The clause `DefAt`{.Agda} then says that `pw`{.Agda} is the definable power set of that stage, by `DefAt-stage`{.Agda} transported along the equation for the tower.
 <!--zh-->
-可定义子集认同说被绑定的集合是该层的可定义幂集，沿塔等式运输。
+子句 `DefAt`{.Agda} 于是说明 `pw`{.Agda} 是该[层]{.term-ref #stage}的可定义幂集，这由 `DefAt-stage`{.Agda} 沿塔的等式传输而得。
 <!--ja-->
-定義可能な部分集合の同定が、束縛された集合がその段階の定義可能冪集合であることを、塔の等式に沿って述べる。
+節 `DefAt`{.Agda} は、塔の等式に沿って輸送した `DefAt-stage`{.Agda} により、`pw`{.Agda} がその段階の定義可能冪集合であることを述べる。
 <!--/-->
 
 ```agda
       qpw : pw .fst ≡ 𝒟ₒ (Lset δ)
-      qpw = subst ⟨_⟩ (DefAt-stage δ od zero (suc zero) (pw ∷ tw ∷ γ) qtw) hdef
+      qpw = subst ⟨_⟩♯ (DefAt-stage δ od zero (suc zero) (pw ∷ tw ∷ γ) qtw) hdef
 ```
 
 <!--en-->
-Membership in the successor stage is recovered by two transports: the first identifies the definable power set with the successor stage via the successor identity of the constructible layer, and the second rewrites along the identification of the bound set with that definable power set. Together they place the compared object inside `Lset (sucV δ)`.
+The definable power set of a stage is the next stage (`Lset-suc`{.Agda}), so every element of `pw`{.Agda} belongs to `Lset (sucV δ)`{.Agda}.
 <!--zh-->
-后继层成员关系由两次运输恢复：第一次沿可构造层后继恒等式认同可定义幂集与后继层，第二次沿被绑定集合认同为该可定义幂集的等式改写。二者共同把被比较对象放进后继层 `Lset (sucV δ)` 中。
+一个[层]{.term-ref #stage}的可定义幂集就是下一[层]{.term-ref #stage} (`Lset-suc`{.Agda})，所以 `pw`{.Agda} 的每个元素都属于 `Lset (sucV δ)`{.Agda}。
 <!--ja-->
-後続の段階への所属は、二度の輸送によって復元される。最初の輸送が、構成可能な層の後続の恒等式を使って、定義可能冪集合と後続の段階を同一視する。二つ目の輸送が、束縛された集合がその定義可能冪集合と等しいという等式に沿って書き換える。二つ合わせて、比較される対象を後続の段階 `Lset (sucV δ)` の中に置く。
+段階の定義可能冪集合は次の段階である (`Lset-suc`{.Agda})。したがって `pw`{.Agda} のどの要素も `Lset (sucV δ)`{.Agda} に属する。
 <!--/-->
 
 ```agda
-      inSuc : (x : V ℓ) → ⟨ x ∈ pw .fst ⟩ → ⟨ x ∈ Lset (sucV δ) ⟩
-      inSuc x h = subst (λ z → ⟨ x ∈ z ⟩) (sym (Lset-suc δ))
-        (subst (λ z → ⟨ x ∈ z ⟩) qpw h)
+      inSuc : (x : V♯) → x ∈ᵗ pw .fst → x ∈ᵗ Lset (sucV δ)
+      inSuc x h = subst (x ∈ᵗ_) (sym (Lset-suc δ)) (subst (x ∈ᵗ_) qpw h)
 ```
 
 <!--en-->
-The first comparison candidate is the underlying set at slot `u`, presented as a member of the successor stage by the recovery lemma.
+The two compared sets are therefore new members `a`{.Agda} and `b`{.Agda} of the stage `Lset (sucV δ)`{.Agda}, the type `New δ`{.Agda}.
 <!--zh-->
-第一个比较候选是槽位 `u` 处的底层集合，经恢复引理呈现为后继段的元素。
+于是两个被比较的集合就是[层]{.term-ref #stage} `Lset (sucV δ)`{.Agda} 的新成员 `a`{.Agda} 与 `b`{.Agda}，属于类型 `New δ`{.Agda}。
 <!--ja-->
-最初の比較の候補は、枠 `u` の基礎の集合であり、復元の補題によって後続の段階の要素として提示される。
+したがって、比較される二つの集合は段階 `Lset (sucV δ)`{.Agda} の新しい成員 `a`{.Agda} と `b`{.Agda}、すなわち型 `New δ`{.Agda} の要素である。
 <!--/-->
 
 ```agda
       a : New δ
       a = (lookup u γ) .fst , inSuc ((lookup u γ) .fst) hu
-```
-
-<!--en-->
-The second comparison candidate is the underlying set at slot `v`, similarly presented.
-<!--zh-->
-第二个比较候选是槽位 `v` 处的底层集合，同样呈现。
-<!--ja-->
-二つ目の比較の候補は、枠 `v` の基礎の集合で、同様に提示される。
-<!--/-->
-
-```agda
       b : New δ
       b = (lookup v γ) .fst , inSuc ((lookup v γ) .fst) hv
 ```
 
 <!--en-->
-Satisfaction of the application formula says that `rl` is a value recorded by the table at `δ`. The outward hypothesis `vals` deliberately applies to every such recorded value, so it supplies `IsRel δ rl` for the particular witness chosen inside `Stp`. This is a soundness condition on all possible table witnesses, not a uniqueness claim about the table value.
+The table clause says, by `appAt-adequate`{.Agda}, that the pair of `δ`{.Agda} and `rl`{.Agda} is recorded in the table. The correctness hypothesis `vals`{.Agda} then gives `IsRel δ rl`{.Agda}.
 <!--zh-->
-应用公式的满足说明 `rl` 是表在 `δ` 处记录的一个取值。向外假设 `vals` 特意覆盖每个这样的记录值，所以也为 `Stp` 内部选出的这个见证提供 `IsRel δ rl`。这是对所有可能表见证的可靠性条件，并非表取值的唯一性断言。
+表的子句由 `appAt-adequate`{.Agda} 说明 `δ`{.Agda} 与 `rl`{.Agda} 的有序对记录在表中。正确性假设 `vals`{.Agda} 随即给出 `IsRel δ rl`{.Agda}。
 <!--ja-->
-適用論理式の充足は、`rl` が表の `δ` に記録された値であることを述べる。外向きの仮定 `vals` は、そのように記録されたすべての値を意図的に対象とするため、`Stp` の内部で選ばれたこの証人についても `IsRel δ rl` を与える。これは可能な表の証人すべてに対する健全性の条件であり、表の値の一意性を主張するものではない。
+表の節は、`appAt-adequate`{.Agda} により、`δ`{.Agda} と `rl`{.Agda} の順序対が表に記録されていることを述べる。すると正しさの仮定 `vals`{.Agda} が `IsRel δ rl`{.Agda} を与える。
 <!--/-->
 
 ```agda
       hrel : IsRel δ rl
-      hrel = vals rl
-        (subst ⟨_⟩ (appAt-adequate (sh3 f) (sh3 d) zero (rl ∷ pw ∷ tw ∷ γ)) happ)
+      hrel = vals rl (subst ⟨_⟩♯ (appAt-adequate (sh3 f) (sh3 d) zero (rl ∷ pw ∷ tw ∷ γ)) happ)
 ```
 
 <!--en-->
-The outward reading of the code-set description identifies `cs` with `AllCodes (LsetS δ od)`{.Agda}, the code set over the current stage `Lset δ`{.Agda}. The compared objects live in the successor stage, but their names are formed relative to the preceding stage, so this code set is indexed by `δ`, not by `sucV δ`{.Agda}.
+The clause `CodesAt`{.Agda} identifies `cs`{.Agda} with the set of codes over the stage `Lset δ`{.Agda}, by `CodesAt-out`{.Agda}. The two compared sets live in the next stage, but their names are written over the stage `Lset δ`{.Agda}, so this set of codes is indexed by `δ`{.Agda} and not by `sucV δ`{.Agda}.
 <!--zh-->
-码集描述的向外读式把 `cs` 认同为 `AllCodes (LsetS δ od)`{.Agda}，即当前层 `Lset δ`{.Agda} 上的码集。被比较对象属于后继层，但其名字相对于前一层形成，所以这里的码集以 `δ` 为指标，而不是以 `sucV δ`{.Agda} 为指标。
+子句 `CodesAt`{.Agda} 由 `CodesAt-out`{.Agda} 把 `cs`{.Agda} 等同于[层]{.term-ref #stage} `Lset δ`{.Agda} 上全体码的集合。两个被比较的集合住在下一[层]{.term-ref #stage}，但它们的名字写在[层]{.term-ref #stage} `Lset δ`{.Agda} 之上，所以这个码集的下标是 `δ`{.Agda} 而不是 `sucV δ`{.Agda}。
 <!--ja-->
-符号集合の記述を外向きに読むと、`cs` は `AllCodes (LsetS δ od)`{.Agda}、すなわち現在の段階 `Lset δ`{.Agda} 上の符号集合と同一視される。比較される対象は後続段階に属するが、その名前は直前の段階に関して作られるので、ここでの符号集合は `sucV δ`{.Agda} ではなく `δ` で添字づけられる。
+節 `CodesAt`{.Agda} は、`CodesAt-out`{.Agda} により、`cs`{.Agda} を段階 `Lset δ`{.Agda} の上の符号全体の集合と同一視する。比較される二つの集合は次の段階に住むが、それらの名前は段階 `Lset δ`{.Agda} の上に書かれるので、この符号の集合の添字は `sucV δ`{.Agda} ではなく `δ`{.Agda} である。
 <!--/-->
 
 ```agda
       qcs : cs .fst ≡ (AllCodes (LsetS δ od)) .fst
-      qcs = cong (λ p → p .fst) (CodesAt-out (LsetS δ od) zero (sh3 zero)
-              (cs ∷ rl ∷ pw ∷ tw ∷ γ) qtw hcs)
+      qcs = cong (λ p → p .fst) (CodesAt-out (LsetS δ od) zero (sh3 zero) (cs ∷ rl ∷ pw ∷ tw ∷ γ) qtw hcs)
 ```
 
 <!--en-->
-With the tower, stage relation, code set, and two fixed code objects now identified, `Slots` connects the six witnesses to the previously proved adequacy theorem for name comparison. This shared instance lets the remaining argument speak interchangeably about the innermost formula and the corresponding least-name data.
+All five hypotheses of `Slots`{.Agda} now hold, and we apply the module.
 <!--zh-->
-塔、层关系、码集以及两个固定码对象现在都已辨认，`Slots` 因而把六个见证接到先前证明的名字比较充分性定理上。借助这一共同实例，余下论证可以在最内层公式与相应最小名字资料之间往返。
+`Slots`{.Agda} 的五个假设现在都成立，于是我们应用这个模块。
 <!--ja-->
-塔、段階関係、符号集合、二つの固定された符号対象がすべて同定されたので、`Slots` は六つの証人を、すでに証明された名前比較の妥当性定理へ接続する。この共通の具体化により、残りの議論では最内側の論理式と対応する最小名のデータを相互に読み替えられる。
+`Slots`{.Agda} の五つの仮定がすべて成り立つので、このモジュールを適用する。
 <!--/-->
 
 ```agda
@@ -818,69 +631,45 @@ With the tower, stage relation, code set, and two fixed code objects now identif
 ```
 
 <!--en-->
-Inside the propositional truncation returned by the name adequacy theorem, suppose `t₁` and `t₂` are least names for the two compared sets and `t₁ ≺ₙ t₂`. The target `Under` contains more than the final comparison: it also records that both sets belong to `Lset (sucV δ)`. Those two membership components have already been established by `a` and `b`.
+Suppose the least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets are in the relation `t₁ ≺ₙ t₂`{.Agda}. Converting their leastness to `IsLeastName`{.Agda} and applying `stepAt-fill`{.Agda} puts `a`{.Agda} below `b`{.Agda} in the step order. The two memberships in the next stage complete the comparison `Under`{.Agda}.
 <!--zh-->
-在名字充分性定理返回的命题截断内部，设 `t₁`、`t₂` 分别是两个被比较集合的最小名字，且 `t₁ ≺ₙ t₂`。目标 `Under` 不只含最终比较，还记录两个集合都属于 `Lset (sucV δ)`；这两项成员关系已经由 `a` 与 `b` 建立。
+设两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda} 满足 `t₁ ≺ₙ t₂`{.Agda}。把它们的最小性转换为 `IsLeastName`{.Agda}，再应用 `stepAt-fill`{.Agda}，就得到在一步序中 `a`{.Agda} 低于 `b`{.Agda}。再加上两个属于下一[层]{.term-ref #stage}的成员关系，比较 `Under`{.Agda} 便完成了。
 <!--ja-->
-名前の妥当性定理が返す命題的切り詰めの内部で、`t₁` と `t₂` を比較される二つの集合の最小名とし、`t₁ ≺ₙ t₂` とする。目標の `Under` は最後の比較だけでなく、二つの集合がともに `Lset (sucV δ)` に属することも記録する。この二つの所属成分は、すでに `a` と `b` によって得られている。
+二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} の関係にあるとする。それらの最小性を `IsLeastName`{.Agda} に変換して `stepAt-fill`{.Agda} を適用すれば、一歩の順序で `a`{.Agda} が `b`{.Agda} より下にある。次の段階への二つの帰属を加えると、比較 `Under`{.Agda} が完成する。
 <!--/-->
 
 ```agda
-      atNames : Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ]
-                  ( K.LeastFst t₁ × ( K.LeastSnd t₂ × (t₁ NM.≺ₙ t₂) ) )
+      atNames : Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ] (K.LeastFst t₁ × (K.LeastSnd t₂ × (t₁ NM.≺ₙ t₂)))
               → Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst)
       atNames (t₁ , (t₂ , (l₁ , (l₂ , lt)))) =
-          a .snd
+        a .snd , (b .snd , stepAt-fill δ ordW a b t₁ t₂ (K.least-out u t₁ l₁) (K.least-out v t₂ l₂) lt)
 ```
 
 <!--en-->
-The two outward least-name readings translate the local predicates back to `IsLeastName`. The theorem `stepAt-fill` then says that comparison of these least names entails the relation of `stepOrder δ od` between the represented new elements. Together with the memberships from the preceding group, this completes `Under`.
+For the converse direction we fix an actual entry `rl`{.Agda} that the table records at `δ`{.Agda} and that realizes the order of the stage, together with the memberships of the two compared sets in the next stage. We supply the six witnesses ourselves, and none of them is merely present.
 <!--zh-->
-两条最小名字的向外读式把局部谓词还原为 `IsLeastName`。随后 `stepAt-fill` 说明，这两条最小名字之间的比较蕴含其所表示新元素之间的 `stepOrder δ od` 关系。再合并上一组的两项成员关系，即得到完整的 `Under`。
+反方向则固定一个实际的表项 `rl`{.Agda}，它由表记录在 `δ`{.Agda} 处并且实现这一[层]{.term-ref #stage}的序，同时固定两个被比较的集合属于下一[层]{.term-ref #stage}的成员关系。六个见证由我们自己给出，其中没有一个只是「仅仅存在」。
 <!--ja-->
-二つの最小名についての外向きの読みは、局所的な述語を `IsLeastName` へ戻す。続いて `stepAt-fill` は、これらの最小名の比較から、それらが表す新しい要素の間の `stepOrder δ od` 関係が従うことを示す。直前に得た二つの所属と合わせて、`Under` が完成する。
-<!--/-->
-
-```agda
-        , ( b .snd
-          , stepAt-fill δ ordW a b t₁ t₂
-              (K.leastFst-out t₁ l₁) (K.leastSnd-out t₂ l₂) lt )
-```
-
-<!--en-->
-## Packing
-<!--zh-->
-## 装回
-<!--ja-->
-## 束縛を組み立てる
-<!--/-->
-
-<!--en-->
-For the converse direction, fix one actual table value `rl`, evidence that the table records it at `δ`, and evidence that it represents the required stage relation. Also fix the two successor-stage memberships carried by an `Under` comparison. Unlike the outward direction, this construction has a particular local table value available and can use it as the third existential witness of `Stp`.
-<!--zh-->
-反向论证固定一个实际表取值 `rl`，以及表在 `δ` 处记录它和它表示所需层关系的证据；同时固定一项 `Under` 比较携带的两条后继层成员关系。与向外方向不同，这个构造手中已有一个具体的局部表取值，可以把它用作 `Stp` 的第三个存在见证。
-<!--ja-->
-逆向きの議論では、実際の表の値 `rl` と、それが表の `δ` に記録され、必要な段階関係を表すことの証拠を固定する。さらに、`Under` 比較が含む二つの後続段階への所属も固定する。外向きの場合と異なり、この構成では具体的な局所表の値が手元にあるため、それを `Stp` の三番目の存在証人として使える。
+逆の方向では、表が `δ`{.Agda} に記録しており段階の順序を実現する実際の項 `rl`{.Agda} と、比較される二つの集合が次の段階に属することを固定する。六つの証人は自分で与え、そのどれも単に存在するだけのものではない。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Pack (rl : S) (hpr : ⟨ pr δ (rl .fst) ∈ (lookup f γ) .fst ⟩)
+  module Pack (rl : S) (hpr : pr δ (rl .fst) ∈ᵗ (lookup f γ) .fst)
               (hrel : IsRel δ rl)
-              (hx : ⟨ (lookup u γ) .fst ∈ Lset (sucV δ) ⟩)
-              (hy : ⟨ (lookup v γ) .fst ∈ Lset (sucV δ) ⟩)
-              where
+              (hx : (lookup u γ) .fst ∈ᵗ Lset (sucV δ))
+              (hy : (lookup v γ) .fst ∈ᵗ Lset (sucV δ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The packing argument uses the six witnesses in the order prescribed by `Stp`{.Agda}: `towerS δ od`{.Agda}, `powS δ od`{.Agda}, the supplied table value `rl`, `AllCodes (LsetS δ od)`{.Agda}, `codeOrder`{.Agda}, and `AllCodes ∅ʟ`{.Agda}. In particular, the fourth witness is the code set over the current stage `Lset δ`{.Agda}; only the two objects being compared belong to its successor stage.
+The witnesses are the tower `towerS δ od`{.Agda}, the definable power set `powS δ od`{.Agda}, the entry `rl`{.Agda}, the set `AllCodes (LsetS δ od)`{.Agda} of codes over the stage, and the two constants. With them, `Slots`{.Agda} applies in the same way as before.
 <!--zh-->
-装回论证按 `Stp`{.Agda} 规定的次序使用六个见证：`towerS δ od`{.Agda}、`powS δ od`{.Agda}、给定的表取值 `rl`、`AllCodes (LsetS δ od)`{.Agda}、`codeOrder`{.Agda} 与 `AllCodes ∅ʟ`{.Agda}。特别地，第四个见证是当前层 `Lset δ`{.Agda} 上的码集；只有被比较的两个对象属于其后继层。
+这些见证是塔 `towerS δ od`{.Agda}、可定义幂集 `powS δ od`{.Agda}、表项 `rl`{.Agda}、[层]{.term-ref #stage}上全体码的集合 `AllCodes (LsetS δ od)`{.Agda}，以及两个常元。有了它们，`Slots`{.Agda} 的应用方式与前面相同。
 <!--ja-->
-組み立てる議論では、`Stp`{.Agda} が定める順序で六つの証人を使う。すなわち `towerS δ od`{.Agda}、`powS δ od`{.Agda}、与えられた表の値 `rl`、`AllCodes (LsetS δ od)`{.Agda}、`codeOrder`{.Agda}、`AllCodes ∅ʟ`{.Agda} である。特に第四の証人は現在の段階 `Lset δ`{.Agda} 上の符号集合であり、その後続段階に属するのは比較される二つの対象である。
+証人は、塔 `towerS δ od`{.Agda}、定義可能冪集合 `powS δ od`{.Agda}、項 `rl`{.Agda}、段階の上の符号全体の集合 `AllCodes (LsetS δ od)`{.Agda}、そして二つの定数である。これらがあれば、`Slots`{.Agda} は先と同じように適用できる。
 <!--/-->
 
 ```agda
@@ -889,345 +678,440 @@ The packing argument uses the six witnesses in the order prescribed by `Stp`{.Ag
 ```
 
 <!--en-->
-The first comparison candidate is presented by its membership in the successor stage.
+The two compared sets are new members of the next stage.
 <!--zh-->
-第一个比较候选由其在后继段中的成员关系呈现。
+两个被比较的集合是下一[层]{.term-ref #stage}的新成员。
 <!--ja-->
-最初の比較の候補は、後続の段階での所属によって提示される。
+比較される二つの集合は次の段階の新しい成員である。
 <!--/-->
 
 ```agda
     private
       a : New δ
       a = (lookup u γ) .fst , hx
-```
-
-<!--en-->
-The second comparison candidate is similarly presented.
-<!--zh-->
-第二个比较候选同样呈现。
-<!--ja-->
-二つ目の比較の候補も同じように提示される。
-<!--/-->
-
-```agda
       b : New δ
       b = (lookup v γ) .fst , hy
 ```
 
 <!--en-->
-Every new element has a least name relative to the fixed host-side well-order `ordW`, so the first candidate supplies a pair consisting of a name and its `IsLeastName` proof. This is an explicit local witness used to fill the formula; it does not assert that `Stp` uniquely determines a name.
+The first clause says that the tower satisfies the graph of the stage, which is `Lset-defines`{.Agda} at the equation `towerS-fst`{.Agda}.
 <!--zh-->
-相对于固定的宿主层良序 `ordW`，每个新元素都有最小名字，因此第一个候选给出一条名字及其 `IsLeastName` 证明所成的对。这是填入公式时使用的显式局部见证，并不声称 `Stp` 唯一确定某条名字。
+第一条子句说塔满足这一[层]{.term-ref #stage}的图，这是 `Lset-defines`{.Agda} 在等式 `towerS-fst`{.Agda} 处的实例。
 <!--ja-->
-固定されたホスト側の整列順序 `ordW` に関して、各新要素には最小名があるので、最初の候補から名前とその `IsLeastName` の証明の組が得られる。これは論理式を満たすための明示的で局所的な証人であり、`Stp` が名前を一意に定めると主張するものではない。
+最初の節は、塔が段階のグラフを満たすことを述べる。これは等式 `towerS-fst`{.Agda} における `Lset-defines`{.Agda} である。
 <!--/-->
 
 ```agda
-      n₁ : Σ[ t ∶ NM.Name ] IsLeastName δ ordW t ((lookup u γ) .fst)
-      n₁ = leastNameOf δ ordW a
-```
-
-<!--en-->
-The same theorem supplies a least name for the second candidate. These two locally chosen names are compared and then passed to the inward adequacy theorem for `StepAt`{.Agda}. Its existential semantics, followed by the six outer existential binders of `Stp`{.Agda}, hides the names again; this construction exports no chosen pair of names.
-<!--zh-->
-同一条定理为第二个候选提供一条最小名字。论证在局部比较这两条选出的名字，再把它们交给 `StepAt`{.Agda} 的向内充分性定理。该公式的存在语义以及 `Stp`{.Agda} 外围的六个存在绑定随后重新隐藏这些名字；此构造不会导出一对已选名字。
-<!--ja-->
-同じ定理から、二つ目の候補についても最小名が得られる。局所的に選んだ二つの名前を比較し、`StepAt`{.Agda} の内向きの妥当性定理へ渡す。その論理式の存在の意味論と、それを囲む `Stp`{.Agda} の六つの存在束縛子によって、名前は再び隠される。この構成が選ばれた名前の組を外へ出すことはない。
-<!--/-->
-
-```agda
-      n₂ : Σ[ t ∶ NM.Name ] IsLeastName δ ordW t ((lookup v γ) .fst)
-      n₂ = leastNameOf δ ordW b
-```
-
-<!--en-->
-The first witness is `towerS δ od`{.Agda}. Its defining theorem proves that it satisfies `LsetGraphAt`{.Agda} in the extended environment and therefore has underlying set `Lset δ`{.Agda}, as required by the first binder.
-<!--zh-->
-第一个见证取 `towerS δ od`{.Agda}。其定义定理证明它在扩展环境中满足 `LsetGraphAt`{.Agda}，因而底层集合是第一个绑定所要求的 `Lset δ`{.Agda}。
-<!--ja-->
-最初の証人には `towerS δ od`{.Agda} を取る。その定義定理は、これが拡張された環境で `LsetGraphAt`{.Agda} を満たし、したがって第一の束縛子が要求する `Lset δ`{.Agda} を基礎集合にもつことを示す。
-<!--/-->
-
-```agda
-      hg : ⟨ (towerS δ od ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩
+      hg : ⟨ (towerS δ od ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯
       hg = Lset-defines zero (suc d) (towerS δ od ∷ γ) od (towerS-fst δ od)
 ```
 
 <!--en-->
-The second witness is `powS δ od`{.Agda}, whose underlying set is the definable-subset set `𝒟ₒ (Lset δ)`{.Agda}. The equation supplied by `DefAt-stage`{.Agda} characterizes satisfaction of `DefAt`{.Agda}; transporting `powS-fst`{.Agda} across that characterization proves the required satisfaction statement. This is the definable-subset set of the stage, not its full power set.
+The second says that the power set satisfies `DefAt`{.Agda}. The adequacy `DefAt-stage`{.Agda} turns the satisfaction into an equation with the definable power set of the stage, and that equation is `powS-fst`{.Agda}.
 <!--zh-->
-第二个见证取 `powS δ od`{.Agda}，其底层集合是可定义子集集 `𝒟ₒ (Lset δ)`{.Agda}。`DefAt-stage`{.Agda} 给出的等式刻画 `DefAt`{.Agda} 的满足；沿这一刻画运输 `powS-fst`{.Agda}，便得到所需的满足陈述。这里使用的是该层的可定义子集集，而不是它的完整幂集。
+第二条说幂集满足 `DefAt`{.Agda}。充分性 `DefAt-stage`{.Agda} 把满足关系变成与该[层]{.term-ref #stage}可定义幂集的等式，而这个等式就是 `powS-fst`{.Agda}。
 <!--ja-->
-二つ目の証人は `powS δ od`{.Agda} であり、その基礎集合は定義可能部分集合の集合 `𝒟ₒ (Lset δ)`{.Agda} である。`DefAt-stage`{.Agda} が与える等式は `DefAt`{.Agda} の充足を特徴づける。この特徴づけに沿って `powS-fst`{.Agda} を輸送すると、必要な充足の主張が得られる。ここで使うのはこの段階の定義可能部分集合の集合であり、完全な冪集合ではない。
+二つ目は、冪集合が `DefAt`{.Agda} を満たすことを述べる。妥当性 `DefAt-stage`{.Agda} は充足を段階の定義可能冪集合との等式に変え、その等式が `powS-fst`{.Agda} である。
 <!--/-->
 
 ```agda
-      hdef : ⟨ (powS δ od ∷ towerS δ od ∷ γ) ⊨ DefAt zero (suc zero) ⟩
-      hdef = subst ⟨_⟩
-        (sym (DefAt-stage δ od zero (suc zero)
-                (powS δ od ∷ towerS δ od ∷ γ) (towerS-fst δ od)))
+      hdef : ⟨ (powS δ od ∷ towerS δ od ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+      hdef = subst ⟨_⟩♯ (sym (DefAt-stage δ od zero (suc zero) (powS δ od ∷ towerS δ od ∷ γ) (towerS-fst δ od)))
         (powS-fst δ od)
 ```
 
 <!--en-->
-To fill the two membership conjuncts of `Stp`, the direction needed here is from the successor stage into the chosen definable-subset object. The identity `Lset-suc δ` rewrites membership in `Lset (sucV δ)` as membership in `𝒟ₒ (Lset δ)`, and `powS-fst` then rewrites that set as the underlying set of `powS δ od`.
+Since the definable power set is the next stage, a member of the next stage is a member of `powS δ od`{.Agda}.
 <!--zh-->
-为了填入 `Stp` 的两项成员关系合取，这里需要的方向是从后继层进入选定的可定义子集对象。恒等式 `Lset-suc δ` 把 `Lset (sucV δ)` 中的成员关系改写为 `𝒟ₒ (Lset δ)` 中的成员关系，`powS-fst` 再把后者改写为 `powS δ od` 的底层集合。
+由于可定义幂集就是下一[层]{.term-ref #stage}，下一[层]{.term-ref #stage}的成员也是 `powS δ od`{.Agda} 的成员。
 <!--ja-->
-`Stp` の二つの所属の連言を満たすため、ここで必要なのは後続段階から選ばれた定義可能部分集合の対象へ向かう向きである。等式 `Lset-suc δ` により、`Lset (sucV δ)` への所属を `𝒟ₒ (Lset δ)` への所属へ書き換え、さらに `powS-fst` により、それを `powS δ od` の基礎となる集合への所属へ書き換える。
+定義可能冪集合は次の段階なので、次の段階の成員は `powS δ od`{.Agda} の成員である。
 <!--/-->
 
 ```agda
-      inPow : (x : V ℓ) → ⟨ x ∈ Lset (sucV δ) ⟩ → ⟨ x ∈ (powS δ od) .fst ⟩
-      inPow x h = subst (λ z → ⟨ x ∈ z ⟩) (sym (powS-fst δ od))
-        (subst (λ z → ⟨ x ∈ z ⟩) (Lset-suc δ) h)
+      inPow : (x : V♯) → x ∈ᵗ Lset (sucV δ) → x ∈ᵗ (powS δ od) .fst
+      inPow x h = subst (x ∈ᵗ_) (sym (powS-fst δ od)) (subst (x ∈ᵗ_) (Lset-suc δ) h)
 ```
 
 <!--en-->
-The application satisfaction is transported from the table-entry proof along the adequacy of the application coding.
+The table clause is the membership of the pair of `δ`{.Agda} and `rl`{.Agda} in the table, moved into satisfaction by `appAt-adequate`{.Agda}.
 <!--zh-->
-应用满足由表条目证明沿应用编码的充分性运输。
+表的子句是 `δ`{.Agda} 与 `rl`{.Agda} 的有序对属于表，它由 `appAt-adequate`{.Agda} 移入满足关系。
 <!--ja-->
-適用の充足は、表の項目の証明から、適用の符号化の妥当性に沿って運ばれる。
+表の節は、`δ`{.Agda} と `rl`{.Agda} の順序対が表に属することであり、`appAt-adequate`{.Agda} により充足へ移される。
 <!--/-->
 
 ```agda
-      happ : ⟨ (rl ∷ powS δ od ∷ towerS δ od ∷ γ)
-              ⊨ appAt (sh3 f) (sh3 d) zero ⟩
-      happ = subst ⟨_⟩
-        (sym (appAt-adequate (sh3 f) (sh3 d) zero
-                (rl ∷ powS δ od ∷ towerS δ od ∷ γ))) hpr
+      happ : ⟨ (rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
+      happ = subst ⟨_⟩♯ (sym (appAt-adequate (sh3 f) (sh3 d) zero (rl ∷ powS δ od ∷ towerS δ od ∷ γ))) hpr
 ```
 
 <!--en-->
-For the fourth witness, the inward reading of `CodesAt`{.Agda} proves that `AllCodes (LsetS δ od)`{.Agda} satisfies the code-set description over the tower `Lset δ`{.Agda}. No code set at the successor stage is needed.
+The clause for the codes is `CodesAt-in`{.Agda} at the code set of the stage.
 <!--zh-->
-对第四个见证，`CodesAt`{.Agda} 的向内读式证明 `AllCodes (LsetS δ od)`{.Agda} 满足塔 `Lset δ`{.Agda} 上的码集描述。这里不需要后继层上的码集。
+码的子句是 `CodesAt-in`{.Agda} 在该[层]{.term-ref #stage}的码集处的实例。
 <!--ja-->
-第四の証人について、`CodesAt`{.Agda} の内向きの読みは、`AllCodes (LsetS δ od)`{.Agda} が塔 `Lset δ`{.Agda} 上の符号集合の記述を満たすことを示す。後続段階上の符号集合は必要ない。
+符号の節は、段階の符号の集合における `CodesAt-in`{.Agda} である。
 <!--/-->
 
 ```agda
-      hcs : ⟨ (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ)
-             ⊨ CodesAt zero (sh3 zero) ⟩
+      hcs : ⟨ (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
       hcs = CodesAt-in (LsetS δ od) zero (sh3 zero)
-        (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ)
-        (towerS-fst δ od) refl
+        (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ) (towerS-fst δ od) refl
 ```
 
 <!--en-->
-Assume the host-side `stepOrder` comparison. The two least names already chosen satisfy the local least-name predicates after the inward equality adjustments. It remains only to turn the host comparison into the name comparison required by the innermost `StepAt` formula.
+We abbreviate by `Holds`{.Agda} the final comparison at these witnesses. A comparison in the step order must now produce it, but only under a sheaf existential: the least names of the two sets are merely present.
 <!--zh-->
-现假设宿主层的 `stepOrder` 比较成立。经向内的等式方向调整，先前选出的两条最小名字满足局部最小名字谓词；余下只需把宿主比较转成最内层 `StepAt` 公式所需的名字比较。
+我们把这些见证处的最后比较缩写为 `Holds`{.Agda}。一步序中的比较现在必须产出它，但只能在层化存在量化之下，因为两个集合的最小名字只是「仅仅存在」。
 <!--ja-->
-ホスト側の `stepOrder` 比較を仮定する。すでに選んだ二つの最小名は、内向きの等式の向きを調整すると、局所的な最小名述語を満たす。残るのは、ホスト側の比較を最内側の `StepAt` 論理式が要求する名前比較へ変換することだけである。
+これらの証人での最後の比較を `Holds`{.Agda} と略記する。一歩の順序での比較は今これを作らなければならないが、層化存在量化の下でだけである。二つの集合の最小の名前は単に存在するだけだからである。
 <!--/-->
 
 ```agda
-      hstep : relOf (stepOrder δ od) a b
-            → StepHolds (towerS δ od) (powS δ od) rl (AllCodes (LsetS δ od))
-                codeOrder (AllCodes ∅ʟ)
-      hstep cmp = K.holds-in (n₁ .fst) (n₂ .fst)
-        (K.leastFst-in (n₁ .fst) (n₁ .snd)) (K.leastSnd-in (n₂ .fst) (n₂ .snd))
+      Holds : Type (ℓ-suc ℓ)
+      Holds = StepHolds (towerS δ od) (powS δ od) rl (AllCodes (LsetS δ od)) codeOrder (AllCodes ∅ʟ)
+
+      hstep : ⟨ stepOrder δ od .fst a b ⟩♯ → ∥ Holds ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The theorem `stepAt-read` performs exactly that conversion, using the leastness proofs for `n₁` and `n₂`. Feeding the resulting name comparison to `holds-in` proves the innermost satisfaction statement. The argument uses the already existing host-side `stepOrder`; it does not construct a new well-order.
+The goal `∥ Holds ∥♯[ ℓ ]`{.Agda} is a null proposition, so `rec♯`{.Agda} opens the sheaf existentials of the least names of `b`{.Agda} and of `a`{.Agda}, which `leastNameOf`{.Agda} supplies.
 <!--zh-->
-定理 `stepAt-read` 正好完成这一转换，并使用 `n₁` 与 `n₂` 的最小性证明。把所得名字比较交给 `holds-in`，便证明最内层满足陈述。论证使用已经存在的宿主层 `stepOrder`，并未构造新的良序。
+目标 `∥ Holds ∥♯[ ℓ ]`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 可以打开 `b`{.Agda} 与 `a`{.Agda} 的最小名字的层化存在量化，它们由 `leastNameOf`{.Agda} 提供。
 <!--ja-->
-定理 `stepAt-read` は、`n₁` と `n₂` の最小性の証明を使って、ちょうどこの変換を行う。得られた名前比較を `holds-in` に渡すと、最内側の充足が証明される。この議論は既存のホスト側の `stepOrder` を用いるのであり、新しい整列順序を構成するものではない。
+目標 `∥ Holds ∥♯[ ℓ ]`{.Agda} は零化命題なので、`rec♯`{.Agda} は `b`{.Agda} と `a`{.Agda} の最小の名前の層化存在量化を開ける。それらは `leastNameOf`{.Agda} が与える。
 <!--/-->
 
 ```agda
-        (stepAt-read δ ordW a b (n₁ .fst) (n₂ .fst) (n₁ .snd) (n₂ .snd) cmp)
+      hstep cmp =
+        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ n₁ →
+        rec♯ ∥ Holds ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ n₂ →
 ```
 
 <!--en-->
-The six object-language existentials are interpreted as six nested propositionally truncated dependent pairs. `packAll`{.Agda} starts the nesting with `towerS δ od`{.Agda} and its `LsetGraphAt`{.Agda} proof. Although this proof constructs a concrete witness locally, the outermost existential boundary immediately retains only its propositional truncation.
+Inside, `stepAt-read`{.Agda} turns the comparison in the step order into the comparison `lt`{.Agda} of the two chosen least names, again under a sheaf existential, and `holds-in`{.Agda} concludes after converting the leastness.
 <!--zh-->
-对象语言的六个存在量词被解释为六层嵌套的命题截断依值对。`packAll`{.Agda} 先装入 `towerS δ od`{.Agda} 及其 `LsetGraphAt`{.Agda} 证明。尽管证明在局部构造了具体见证，最外层存在边界立即只保留它的命题截断。
+在其内部，`stepAt-read`{.Agda} 把一步序中的比较变成所选两个最小名字的比较 `lt`{.Agda}，同样在层化存在量化之下，随后 `holds-in`{.Agda} 在转换最小性之后得出结论。
 <!--ja-->
-対象言語の六つの存在量化は、依存対の命題的切り詰めが六重に入れ子になったものとして解釈される。`packAll`{.Agda} は `towerS δ od`{.Agda} とその `LsetGraphAt`{.Agda} の証明から、この入れ子を組み始める。証明の内部では具体的な証人を構成するが、最も外側の存在の境界では、その命題的切り詰めだけが直ちに残る。
+その内側で、`stepAt-read`{.Agda} は一歩の順序での比較を、選んだ二つの最小の名前の比較 `lt`{.Agda} に変える。これも層化存在量化の下にある。最小性を変換したあと `holds-in`{.Agda} が結論を出す。
 <!--/-->
 
 ```agda
-    packAll : relOf (stepOrder δ od) a b → ∥ (Σ[ tw ∶ S ] One tw) ∥₁
-    packAll cmp =
-      ∣ towerS δ od
+          map♯ (λ lt → K.holds-in (n₁ .fst) (n₂ .fst) (K.least-in u (n₁ .fst) (n₁ .snd))
+                                    (K.least-in v (n₂ .fst) (n₂ .snd)) lt)
+               (stepAt-read δ ordW a b (n₁ .fst) (n₂ .fst) (n₁ .snd) (n₂ .snd) cmp))
+```
+
+<!--en-->
+The two remaining lines are the arguments of the eliminations, the least names of `b`{.Agda} and `a`{.Agda}.
+<!--zh-->
+其余两行是两次消去的参数，即 `b`{.Agda} 与 `a`{.Agda} 的最小名字。
+<!--ja-->
+残りの二行は二つの除去の引数、すなわち `b`{.Agda} と `a`{.Agda} の最小の名前である。
+<!--/-->
+
+```agda
+        (leastNameOf δ ordW b))
+        (leastNameOf δ ordW a)
+```
+
+<!--en-->
+Packing assembles the nested tuple of the six layers. The first components are the tower with the graph clause.
+<!--zh-->
+打包把六层的嵌套元组装配起来。最先的分量是塔及其图子句。
+<!--ja-->
+パッキングは六つの層の入れ子の組を組み立てる。最初の成分は塔とそのグラフの節である。
+<!--/-->
+
+```agda
+    packAll : ⟨ stepOrder δ od .fst a b ⟩♯ → ∥ Σ[ tw ∶ S ] One tw ∥♯[ ℓ ]
+    packAll cmp = map♯ (λ h →
+        towerS δ od
       , ( hg
-        , ∣ powS δ od
 ```
 
 <!--en-->
-The second witness is `powS δ od`{.Agda}, accompanied by its `DefAt`{.Agda} satisfaction and by the two memberships transported from the successor stage. The third witness is the supplied table value `rl`; its recorded-pair proof yields the required satisfaction of `appAt`{.Agda}. Thus the filling direction uses a particular relation value already provided by the caller rather than choosing one from the table.
+Next come the power set, its clause, and the memberships of the two compared sets.
 <!--zh-->
-第二个见证是 `powS δ od`{.Agda}，并附有它对 `DefAt`{.Agda} 的满足，以及从后继层运输来的两条成员关系。第三个见证是给定的表取值 `rl`；它的有序对成员关系证明给出所需的 `appAt`{.Agda} 满足。因此，填充方向使用调用方已经给出的特定关系值，而不是从表中选取一个值。
+接着是幂集、它的子句，以及两个被比较的集合的成员关系。
 <!--ja-->
-第二の証人は `powS δ od`{.Agda} であり、`DefAt`{.Agda} の充足と、後続段階から輸送した二つの所属が付随する。第三の証人は与えられた表の値 `rl` であり、その順序対の所属証明から必要な `appAt`{.Agda} の充足が得られる。したがって、埋める向きでは、表から値を選ぶのではなく、呼び出し側がすでに与えた特定の関係値を使う。
+次に冪集合、その節、比較される二つの集合の帰属が来る。
 <!--/-->
 
 ```agda
+        , ∣ powS δ od
           , ( hdef
             , ( inPow ((lookup u γ) .fst) hx
               , ( inPow ((lookup v γ) .fst) hy
-                , ∣ rl
-                  , ( happ
 ```
 
 <!--en-->
-The code set satisfaction is followed by the code-order element and its identification equation, then by the empty-alphabet code set.
+Then the entry `rl`{.Agda} with the table clause, and the set of codes over the stage.
 <!--zh-->
-码集满足之后是码序元素及其认同等式，再后是空字母表码集。
+然后是表项 `rl`{.Agda} 及表的子句，以及[层]{.term-ref #stage}上的码集。
 <!--ja-->
-符号の集合の充足のあとに、符号の順序の要素とその同定の等式が続き、さらに空のアルファベットの符号の集合が続く。
+続いて、項 `rl`{.Agda} と表の節、段階の上の符号の集合が来る。
 <!--/-->
 
 ```agda
+                , ∣ rl
+                  , ( happ
                     , ∣ AllCodes (LsetS δ od)
+```
+
+<!--en-->
+The code order and the code set over the empty set are constants, so their equations are `refl`{.Agda}.
+<!--zh-->
+码的序与空集上的码集都是常元，所以它们的等式是 `refl`{.Agda}。
+<!--ja-->
+符号の順序と空集合の上の符号の集合は定数なので、その等式は `refl`{.Agda} である。
+<!--/-->
+
+```agda
                       , ( hcs
                         , ∣ codeOrder
                           , ( refl
-                            , ∣ AllCodes ∅ʟ
 ```
 
 <!--en-->
-The final wrappers insert the empty-alphabet code set, its identifying equality, and the satisfaction of the innermost step formula. Closing all six truncations proves `Stp` while exposing none of the chosen tower, relation, code, or name witnesses to later users.
+The innermost component is the final comparison `h`{.Agda}, which `hstep`{.Agda} provides under the sheaf existential that `map♯`{.Agda} passes over.
 <!--zh-->
-最后几层包装装入空字母表码集、辨认它的等式以及最内层步进公式的满足。封闭全部六层截断后即证明 `Stp`，同时不会向后续使用者暴露所选的塔、关系、码或名字见证。
+最内层的分量是最后的比较 `h`{.Agda}，它由 `hstep`{.Agda} 在层化存在量化之下提供，`map♯`{.Agda} 把它传了进来。
 <!--ja-->
-最後の包み込みでは、空のアルファベットの符号集合、それを同定する等式、最内側のステップ論理式の充足を挿入する。六つの切り詰めをすべて閉じることで `Stp` が証明されるが、選んだ塔、関係、符号、名前の証人は後の利用者へ公開されない。
+最も内側の成分は最後の比較 `h`{.Agda} であり、`hstep`{.Agda} が層化存在量化の下で与え、`map♯`{.Agda} がそれを受け渡す。
 <!--/-->
 
 ```agda
-                              , ( refl , hstep cmp ) ∣₁ ) ∣₁ ) ∣₁ ) ∣₁ ) ) ) ∣₁ ) ∣₁
+                            , ∣ AllCodes ∅ʟ , ( refl , h ) ∣♯ ) ∣♯ ) ∣♯ ) ∣♯ ) ) ) ∣♯ ))
+      (hstep cmp)
 ```
+
 </div>
 </details>
 
 <!--en-->
-## The two readings
+`-- perf:` `read`{.Agda} eliminates the six binders through named continuations `k₁`{.Agda} to `k₆`{.Agda} typed by `One`{.Agda} to `Six`{.Agda}; with inferred payloads it took 4.05 s, named it takes under 0.1 s.
 <!--zh-->
-## 两条读式
+`-- perf:` `read`{.Agda} 通过带名字的续延 `k₁`{.Agda} 到 `k₆`{.Agda} 消去六个约束，续延的类型由 `One`{.Agda} 到 `Six`{.Agda} 给出；让载荷由推断得出时耗时 4.05 秒，给它们命名后不到 0.1 秒。
 <!--ja-->
-## 二つの読み
+`-- perf:` `read`{.Agda} は六つの束縛を名前つきの継続 `k₁`{.Agda} から `k₆`{.Agda} で除去し、継続の型は `One`{.Agda} から `Six`{.Agda} で与える。載荷を推論に任せると 4.05 秒かかったが、名前をつけると 0.1 秒未満である。
 <!--/-->
 
 <!--en-->
-The two readings now give the exact interface required by the recursive table, and their types record the essential asymmetry. The outward direction must accept every relation value recorded at the stage and returns only `∥ Under ... ∥₁`{.Agda}. The inward direction receives one specified recorded value with its `IsRel`{.Agda} proof and an untruncated `Under`{.Agda} comparison, from which it constructs satisfaction of `Stp`{.Agda}.
+**Lemma** (`read`{.Agda}) Given the correctness of the table at `δ`{.Agda}, a satisfied `Stp d f u v`{.Agda} yields the comparison of `u`{.Agda} and `v`{.Agda} in the step order, under a sheaf existential. The definition unfolds `Stp`{.Agda} and `StepHolds`{.Agda}. The goal is a null proposition, so `rec♯`{.Agda} opens the outermost sheaf existential, and the continuation `k₁`{.Agda} handles the witness it provides.
 <!--zh-->
-两条读式现在给出递归序表所需的精确接口，而其类型记录了关键的不对称性。向外方向必须接受该层所记录的每个关系值，并且只返回 `∥ Under ... ∥₁`{.Agda}。向内方向则接收一个指定的已记录取值及其 `IsRel`{.Agda} 证明，再接收一项未经截断的 `Under`{.Agda} 比较，由此构造 `Stp`{.Agda} 的满足。
+**引理** (`read`{.Agda}) 给定表在 `δ`{.Agda} 处的正确性，被满足的 `Stp d f u v`{.Agda} 在层化存在量化之下给出 `u`{.Agda} 与 `v`{.Agda} 在一步序中的比较。定义展开 `Stp`{.Agda} 与 `StepHolds`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 打开最外层的层化存在量化，续延 `k₁`{.Agda} 处理它所给出的见证。
 <!--ja-->
-二つの読みは、再帰的な表が必要とする正確なインターフェースを与え、その型が本質的な非対称性を記録する。外向きは、その段階で記録されたすべての関係値を扱わなければならず、返すのは `∥ Under ... ∥₁`{.Agda} だけである。内向きは、指定された一つの記録済みの値とその `IsRel`{.Agda} の証明、さらに切り詰められていない `Under`{.Agda} の比較を受け取り、そこから `Stp`{.Agda} の充足を構成する。
+**補題** (`read`{.Agda}) 表が `δ`{.Agda} で正しいとき、満たされた `Stp d f u v`{.Agda} は、`u`{.Agda} と `v`{.Agda} の一歩の順序での比較を層化存在量化の下で与える。定義は `Stp`{.Agda} と `StepHolds`{.Agda} を展開する。目標は零化命題なので、`rec♯`{.Agda} が最も外側の層化存在量化を開き、継続 `k₁`{.Agda} がそれが与える証人を扱う。
 <!--/-->
 
 ```agda
   opaque
     unfolding Stp StepHolds
+    read : ((r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r) → ⟨ γ ⊨ Stp d f u v ⟩♯ → Goal
+    read vals h = rec♯ GoalP nGoal k₁ h
+      where
 ```
 
 <!--en-->
-For the outward reading, assume every value recorded by the table at `δ` represents the required stage relation. Satisfaction of `Stp` supplies only propositionally truncated existential witnesses, so `read` eliminates the six truncations one at a time into `Goal`, which is itself propositionally truncated.
+The goal and its nullness are named once. The statement `nGoal`{.Agda} is the fact that `∥ Under … ∥♯[ ℓ ]`{.Agda} is a null proposition.
 <!--zh-->
-向外读取时，假设表在 `δ` 处记录的每个取值都表示所需层关系。`Stp` 的满足只给出命题截断下的存在见证，因此 `read` 逐层消去六项截断，目标则是本身经过命题截断的 `Goal`。
+目标及其零化性各命名一次。陈述 `nGoal`{.Agda} 说明 `∥ Under … ∥♯[ ℓ ]`{.Agda} 是零化命题。
 <!--ja-->
-外向きの読みでは、表の `δ` に記録されたすべての値が必要な段階関係を表すと仮定する。`Stp` の充足が与える存在証人は命題的に切り詰められているため、`read` は六つの切り詰めを一つずつ、同じく命題的に切り詰められた `Goal` へ除去する。
+目標とその零化性にそれぞれ一度だけ名前をつける。主張 `nGoal`{.Agda} は、`∥ Under … ∥♯[ ℓ ]`{.Agda} が零化命題であることである。
 <!--/-->
 
 ```agda
-    read : ((r : S) → ⟨ pr δ (r .fst) ∈ (lookup f γ) .fst ⟩ → IsRel δ r)
-         → ⟨ γ ⊨ Stp d f u v ⟩ → Goal
-    read vals = rec₁ squash₁
-      (λ { (tw , (hg , hpw)) → rec₁ squash₁
-        (λ { (pw , (hdef , (hu , (hv , hrl)))) → rec₁ squash₁
+      GoalP : hProp (ℓ-suc ℓ)
+      GoalP = ∥ Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯ₚ[ ℓ ]
+
+      nGoal : isNull ℓ GoalP
+      nGoal = null∥∥♯ _
 ```
 
 <!--en-->
-The eliminations follow the binder order: tower, definable-subset set, table value, code set, code order, and empty-alphabet code set. At each level the witness remains available only inside the continuation for the next truncation; the construction never returns a selected six-tuple.
+The type `T₁`{.Agda} is a witness `tw`{.Agda} with a proof of `One tw`{.Agda}, and each next type extends the tuple of earlier witnesses by one more layer.
 <!--zh-->
-消去遵循绑定次序：塔、可定义子集集、表取值、码集、码序以及空字母表码集。每一层的见证只在下一层截断的续体内部可用；整个构造从不返回一个选定的六元组。
+类型 `T₁`{.Agda} 是见证 `tw`{.Agda} 连同 `One tw`{.Agda} 的证明，之后每个类型都把前面各见证的元组再延长一层。
 <!--ja-->
-除去は束縛子の順、すなわち塔、定義可能部分集合の集合、表の値、符号集合、符号順序、空のアルファベットの符号集合の順に進む。各段階の証人は次の切り詰めを扱う継続の内部でだけ利用でき、選択された六つ組が返されることはない。
+型 `T₁`{.Agda} は証人 `tw`{.Agda} と `One tw`{.Agda} の証明であり、以後の各型は、それまでの証人の組をもう一層延ばす。
 <!--/-->
 
 ```agda
-          (λ { (rl , (happ , hcs)) → rec₁ squash₁
-            (λ { (cs , (hcs , hro)) → rec₁ squash₁
-              (λ { (ro , (qro , hc0)) → rec₁ squash₁
-                (λ { (c0 , (qc0 , hstep)) →
-                  atAll tw pw rl cs ro c0 hg hdef hu hv happ hcs vals qro qc0 hstep })
+      T₁ : Type (ℓ-suc ℓ)
+      T₁ = Σ[ tw ∶ S ] One tw
+
+      T₂ : T₁ → Type (ℓ-suc ℓ)
+      T₂ s₁ = Σ[ pw ∶ S ] Two (s₁ .fst) pw
 ```
 
 <!--en-->
-Once all six witnesses and their conditions are locally available, `atAll` produces the propositionally truncated `Under` comparison. The nested eliminators then close in the reverse syntactic order, preserving the truncation boundary required by the object-language existentials.
+The types `T₃`{.Agda} and `T₄`{.Agda} add the entry `rl`{.Agda} with its layer, and the set of codes `cs`{.Agda} with its layer.
 <!--zh-->
-六个见证及其条件在局部全部可用后，`atAll` 产出命题截断的 `Under` 比较。嵌套消去器随后按相反的语法次序闭合，从而保留对象语言存在量词所要求的截断边界。
+类型 `T₃`{.Agda} 与 `T₄`{.Agda} 分别添加表项 `rl`{.Agda} 及其层，以及码集 `cs`{.Agda} 及其层。
 <!--ja-->
-六つの証人とその条件が局所的にすべて揃うと、`atAll` は命題的に切り詰められた `Under` 比較を返す。その後、入れ子の除去子が構文とは逆の順で閉じられ、対象言語の存在量化が要求する切り詰めの境界が保たれる。
+型 `T₃`{.Agda} と `T₄`{.Agda} は、項 `rl`{.Agda} とその層、符号の集合 `cs`{.Agda} とその層を加える。
 <!--/-->
 
 ```agda
-                hc0 }) hro }) hcs }) hrl }) hpw })
+      T₃ : (s₁ : T₁) → T₂ s₁ → Type (ℓ-suc ℓ)
+      T₃ s₁ s₂ = Σ[ rl ∶ S ] Three (s₁ .fst) (s₂ .fst) rl
+
+      T₄ : (s₁ : T₁) (s₂ : T₂ s₁) → T₃ s₁ s₂ → Type (ℓ-suc ℓ)
+      T₄ s₁ s₂ s₃ = Σ[ cs ∶ S ] Four (s₁ .fst) (s₂ .fst) (s₃ .fst) cs
 ```
 
 <!--en-->
-The inward reading consumes a specific table value with its membership and relation proof, together with the two membership proofs and the host-side comparison, and packs everything into the six-layer existential.
+The types `T₅`{.Agda} and `T₆`{.Agda} add the constants `ro`{.Agda} and `c0`{.Agda}.
 <!--zh-->
-向内读法消耗特定表取值连同其成员关系与关系证明，连同两条成员关系证明与宿主侧比较，并把一切打包进六层存在量词。
+类型 `T₅`{.Agda} 与 `T₆`{.Agda} 添加常元 `ro`{.Agda} 与 `c0`{.Agda}。
 <!--ja-->
-内向きの読み出しは、特定の表の値と、その所属と関係の証明と、二つの所属の証明とホスト側の比較を消費して、すべてを六重の存在量化の中にまとめる。
+型 `T₅`{.Agda} と `T₆`{.Agda} は定数 `ro`{.Agda} と `c0`{.Agda} を加える。
 <!--/-->
 
 ```agda
-    fill : (r : S) → ⟨ pr δ (r .fst) ∈ (lookup f γ) .fst ⟩ → IsRel δ r
+      T₅ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) → T₄ s₁ s₂ s₃ → Type (ℓ-suc ℓ)
+      T₅ s₁ s₂ s₃ s₄ = Σ[ ro ∶ S ] Five (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) ro
+
+      T₆ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) → T₅ s₁ s₂ s₃ s₄ → Type (ℓ-suc ℓ)
+      T₆ s₁ s₂ s₃ s₄ s₅ = Σ[ c0 ∶ S ] Six (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) (s₅ .fst) c0
+```
+
+<!--en-->
+The innermost continuation `k₆`{.Agda} receives all six witnesses, each with the clauses of its layer, and its goal is the goal of the reading direction.
+<!--zh-->
+最内层的续延 `k₆`{.Agda} 接收全部六个见证，每个都带着它那一层的子句，它的目标就是读出方向的目标。
+<!--ja-->
+最も内側の継続 `k₆`{.Agda} は六つの証人を、それぞれの層の節とともに受け取り、その目標は読み出しの方向の目標である。
+<!--/-->
+
+```agda
+      k₆ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) (s₅ : T₅ s₁ s₂ s₃ s₄)
+         → T₆ s₁ s₂ s₃ s₄ s₅ → Goal
+```
+
+<!--en-->
+It hands the witnesses to `atAll`{.Agda}, and the projections select, in order, the clauses of the layers.
+<!--zh-->
+它把这些见证交给 `atAll`{.Agda}，各投影依次选出各层的子句。
+<!--ja-->
+それは証人を `atAll`{.Agda} に渡し、射影が各層の節を順に選び出す。
+<!--/-->
+
+```agda
+      k₆ s₁ s₂ s₃ s₄ s₅ s₆ =
+        atAll (s₁ .fst) (s₂ .fst) (s₃ .fst) (s₄ .fst) (s₅ .fst) (s₆ .fst)
+          (s₁ .snd .fst) (s₂ .snd .fst) (s₂ .snd .snd .fst) (s₂ .snd .snd .snd .fst)
+          (s₃ .snd .fst) (s₄ .snd .fst) vals (s₅ .snd .fst) (s₆ .snd .fst) (s₆ .snd .snd)
+```
+
+<!--en-->
+Each of the other continuations opens one more sheaf existential, with `rec♯`{.Agda}, and passes the new witness inward. The continuation `k₅`{.Agda} opens the layer for `c0`{.Agda}, and `k₄`{.Agda} opens the layer for `ro`{.Agda}.
+<!--zh-->
+其余每个续延都用 `rec♯`{.Agda} 再打开一层层化存在量化，并把新的见证向内传递。续延 `k₅`{.Agda} 打开 `c0`{.Agda} 的层，`k₄`{.Agda} 打开 `ro`{.Agda} 的层。
+<!--ja-->
+他の各継続は `rec♯`{.Agda} でもう一つの層化存在量化を開き、新しい証人を内側へ渡す。継続 `k₅`{.Agda} は `c0`{.Agda} の層を、`k₄`{.Agda} は `ro`{.Agda} の層を開く。
+<!--/-->
+
+```agda
+      k₅ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) (s₄ : T₄ s₁ s₂ s₃) → T₅ s₁ s₂ s₃ s₄ → Goal
+      k₅ s₁ s₂ s₃ s₄ s₅ = rec♯ GoalP nGoal (k₆ s₁ s₂ s₃ s₄ s₅) (s₅ .snd .snd)
+
+      k₄ : (s₁ : T₁) (s₂ : T₂ s₁) (s₃ : T₃ s₁ s₂) → T₄ s₁ s₂ s₃ → Goal
+      k₄ s₁ s₂ s₃ s₄ = rec♯ GoalP nGoal (k₅ s₁ s₂ s₃ s₄) (s₄ .snd .snd)
+```
+
+<!--en-->
+The continuations `k₃`{.Agda} and `k₂`{.Agda} open the layers for `cs`{.Agda} and `rl`{.Agda}.
+<!--zh-->
+续延 `k₃`{.Agda} 与 `k₂`{.Agda} 打开 `cs`{.Agda} 与 `rl`{.Agda} 的层。
+<!--ja-->
+継続 `k₃`{.Agda} と `k₂`{.Agda} は `cs`{.Agda} と `rl`{.Agda} の層を開く。
+<!--/-->
+
+```agda
+      k₃ : (s₁ : T₁) (s₂ : T₂ s₁) → T₃ s₁ s₂ → Goal
+      k₃ s₁ s₂ s₃ = rec♯ GoalP nGoal (k₄ s₁ s₂ s₃) (s₃ .snd .snd)
+
+      k₂ : (s₁ : T₁) → T₂ s₁ → Goal
+      k₂ s₁ s₂ = rec♯ GoalP nGoal (k₃ s₁ s₂) (s₂ .snd .snd .snd .snd)
+```
+
+<!--en-->
+The continuation `k₁`{.Agda} opens the layer for `pw`{.Agda}, which completes the reading direction.
+<!--zh-->
+续延 `k₁`{.Agda} 打开 `pw`{.Agda} 的层，读出方向到此完成。
+<!--ja-->
+継続 `k₁`{.Agda} は `pw`{.Agda} の層を開き、読み出しの方向が完成する。
+<!--/-->
+
+```agda
+      k₁ : T₁ → Goal
+      k₁ s₁ = rec♯ GoalP nGoal (k₂ s₁) (s₁ .snd .snd)
+```
+
+<!--en-->
+**Lemma** (`fill`{.Agda}) Conversely, let an entry `rl`{.Agda} be recorded at `δ`{.Agda} and realize the order of the stage. A comparison of `u`{.Agda} and `v`{.Agda} in the step order, which carries the memberships in the next stage, yields a satisfied `Stp d f u v`{.Agda}. The proof is `packAll`{.Agda}.
+<!--zh-->
+**引理** (`fill`{.Agda}) 反过来，设表项 `rl`{.Agda} 记录在 `δ`{.Agda} 处并实现这一[层]{.term-ref #stage}的序。`u`{.Agda} 与 `v`{.Agda} 在一步序中的比较带着它们属于下一[层]{.term-ref #stage}的成员关系，它给出被满足的 `Stp d f u v`{.Agda}。证明就是 `packAll`{.Agda}。
+<!--ja-->
+**補題** (`fill`{.Agda}) 逆に、項 `rl`{.Agda} が `δ`{.Agda} に記録され、段階の順序を実現するとする。`u`{.Agda} と `v`{.Agda} の一歩の順序での比較は、次の段階への帰属を伴っており、満たされた `Stp d f u v`{.Agda} を与える。証明は `packAll`{.Agda} である。
+<!--/-->
+
+```agda
+    fill : (r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r
          → Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst)
-         → ⟨ γ ⊨ Stp d f u v ⟩
+         → ⟨ γ ⊨ Stp d f u v ⟩♯
     fill r hpr hrel (hx , (hy , cmp)) = Pack.packAll r hpr hrel hx hy cmp
 ```
+
 </div>
 </details>
 
 <!--en-->
-The outward reading of the step formula is exported as the first adequacy direction: satisfaction implies a truncated step comparison.
+## The relation set of an ordinal
+
+The two directions are exactly the two conditions that the parameter `Stp`{.Agda} of `Ordered`{.Agda} must satisfy, and the module `Reading`{.Agda} proves them for our formula.
+
+**Construction** (`stp-out`{.Agda} `stp-in`{.Agda})
+
+- `stp-out`{.Agda} A satisfied `Stp d f u v`{.Agda} yields the comparison in the step order, under a sheaf existential, for every correct table.
+- `stp-in`{.Agda} A comparison in the step order yields a satisfied `Stp d f u v`{.Agda}.
 <!--zh-->
-步进公式的向外读法作为第一条充分性方向导出：满足蕴含截断的步进比较。
+## 序数的关系集合
+
+这两个方向恰好是 `Ordered`{.Agda} 的参数 `Stp`{.Agda} 必须满足的两个条件，而模块 `Reading`{.Agda} 对我们的公式证明了它们。
+
+**构造** (`stp-out`{.Agda} `stp-in`{.Agda})
+
+- `stp-out`{.Agda} 对每个正确的表，被满足的 `Stp d f u v`{.Agda} 在层化存在量化之下给出一步序中的比较。
+- `stp-in`{.Agda} 一步序中的比较给出被满足的 `Stp d f u v`{.Agda}。
 <!--ja-->
-ステップの論理式の外向きの読み出しが、最初の妥当性の方向として書き出される。充足が、切り詰められたステップの比較を含意する、というものである。
+## 順序数の関係集合
+
+この二つの方向は、`Ordered`{.Agda} の引数 `Stp`{.Agda} が満たすべき二つの条件にほかならず、モジュール `Reading`{.Agda} が私たちの論理式についてそれらを証明した。
+
+**構成** (`stp-out`{.Agda} `stp-in`{.Agda})
+
+- `stp-out`{.Agda} 正しい表に対して、満たされた `Stp d f u v`{.Agda} は、一歩の順序での比較を層化存在量化の下で与える。
+- `stp-in`{.Agda} 一歩の順序での比較は、満たされた `Stp d f u v`{.Agda} を与える。
 <!--/-->
 
 ```agda
 stp-out : StpOut Stp
 stp-out = Reading.read
-```
 
-<!--en-->
-## The frame opened
-<!--zh-->
-## 框架被打开
-<!--ja-->
-## フレームを具体化する
-<!--/-->
-
-<!--en-->
-The inward reading of the step formula is exported as the second adequacy direction: a specific table entry with the correct relation and a host-side comparison together imply the formula satisfaction.
-<!--zh-->
-步进公式的向内读法作为第二条充分性方向导出：特定表条目连同正确关系与宿主侧比较共同蕴含公式满足。
-<!--ja-->
-ステップの論理式の内向きの読み出しが、二つ目の妥当性の方向として書き出される。正しい関係をもつ特定の表の値とホスト側の比較が合わせて、論理式の充足を含意する、というものである。
-<!--/-->
-
-```agda
 stp-in : StpIn Stp
 stp-in = Reading.fill
 ```
 
 <!--en-->
-Supplying `Stp` and these two readings completes the abstract construction of the stage-order table. In particular, it yields for every ordinal stage an internal set `relL` together with `relL-fill` and `relL-rep`, which convert pairwise between the host relation of `orderAt` and membership of the corresponding ordered pair in `relL`. This is a representation of the relation graph; no object-language assertion that `relL` satisfies a well-order formula is proved here.
+Applying `Ordered`{.Agda} to the formula and its two conditions yields everything that the preceding chapters prove for an adequate comparison, in particular the relation set `relL`{.Agda} of an ordinal `α`{.Agda}, with its two readings `relL-fill`{.Agda} and `relL-rep`{.Agda}. The set `relL`{.Agda} contains the ordered pair of two members of `Lset α`{.Agda} exactly when the order `orderAt`{.Agda} of the stage compares them. We re-export these.
 <!--zh-->
-把 `Stp` 及其两条读式交给抽象构造，层序表便完整实例化。特别地，对每个序数层都会得到一个内部集合 `relL`，以及 `relL-fill` 与 `relL-rep`；二者逐对在 `orderAt` 的宿主关系和相应有序对属于 `relL` 之间转换。这里得到的是关系图的表示，并未证明一条对象语言陈述，声称 `relL` 满足某个良序公式。
+把 `Ordered`{.Agda} 应用于这条公式及其两个条件，就得到前面各章对充分的比较所证明的一切，特别是序数 `α`{.Agda} 的关系集合 `relL`{.Agda}，以及它的两个读法 `relL-fill`{.Agda} 与 `relL-rep`{.Agda}。集合 `relL`{.Agda} 含有 `Lset α`{.Agda} 的两个成员的有序对，当且仅当[层]{.term-ref #stage}的序 `orderAt`{.Agda} 比较它们。我们把这些再导出。
 <!--ja-->
-`Stp` とこの二つの読みを抽象的な構成へ与えることで、段階順序の表が完全に具体化される。とくに各順序数段階について内部集合 `relL` と `relL-fill`、`relL-rep` が得られ、`orderAt` のホスト側の関係と、対応する順序対が `relL` に属することを要素ごとに相互変換できる。ここで得られるのは関係グラフの表現であり、`relL` が整列順序の論理式を満たすという対象言語の主張は証明されていない。
+`Ordered`{.Agda} をこの論理式とその二つの条件に適用すると、前の諸章が妥当な比較について証明したことがすべて得られる。特に、順序数 `α`{.Agda} の関係集合 `relL`{.Agda} と、その二つの読み方 `relL-fill`{.Agda} および `relL-rep`{.Agda} が得られる。集合 `relL`{.Agda} が `Lset α`{.Agda} の二つの成員の順序対を含むのは、段階の順序 `orderAt`{.Agda} がそれらを比較するときに限る。これらを再エクスポートする。
 <!--/-->
 
 ```agda
@@ -1235,80 +1119,84 @@ open Ordered Stp stp-out stp-in public
 ```
 
 <!--en-->
-## The order at the bounding ordinal
-<!--zh-->
-## 上界序数处的序
-<!--ja-->
-## 上界順序数における順序
-<!--/-->
+## A bounding stage for a set
 
-<!--en-->
-For a constructible set `a`, `stageBound`{.Agda} chooses an ordinal above both `ω` and the first stage at which `a` appears. Consequently `Lset boundOrd`{.Agda} is high enough to contain the members of `a` and the members of those members, which is the local domain needed by the later transversal argument. The chosen bound is sufficient for that use; it is not asserted to be the least or a uniquely determined bound for `a`.
+The canonical well-ordering of a single stage is not yet what a set of the constructible universe needs. Given a constructible set `a`{.Agda}, we choose one ordinal whose stage contains `a`{.Agda}, its members and their members, so that every element that matters for `a`{.Agda} is compared in one common order. The module `Bound`{.Agda} fixes `a`{.Agda} and a proof that it is constructible.
 <!--zh-->
-对可构造集合 `a`，`stageBound`{.Agda} 选取一个同时高于 `ω` 与 `a` 首次出现之层的序数。因此，`Lset boundOrd`{.Agda} 足以容纳 `a` 的元素以及这些元素的元素，这正是后续横截论证所需的局部论域。所选界足以完成这项工作；本章不声称它是 `a` 的最小界或唯一确定的界。
+## 集合的上界[层]{.term-ref #stage}
+
+单个[层]{.term-ref #stage}的典范良序，还不是可构造宇宙中的集合所需要的。对于可构造集合 `a`{.Agda}，我们选取一个序数，使它的[层]{.term-ref #stage}含有 `a`{.Agda}、`a`{.Agda} 的元素以及这些元素的元素，这样与 `a`{.Agda} 有关的所有元素就都在同一个序中比较。模块 `Bound`{.Agda} 固定 `a`{.Agda} 及其可构造性的证明。
 <!--ja-->
-構成可能集合 `a` に対し、`stageBound`{.Agda} は `ω` と `a` が最初に現れる段階の両方より上にある順序数を選ぶ。したがって `Lset boundOrd`{.Agda} は、`a` の要素と、さらにそれらの要素を含むのに十分高く、後の横断集合の議論に必要な局所的な論域となる。選ばれた上界はこの目的には十分であるが、`a` に対する最小の上界または一意に定まる上界だとは主張しない。
+## 集合の上界となる段階
+
+一つの段階の正準整列順序は、構成可能宇宙の集合が必要とするものとしてはまだ十分でない。構成可能集合 `a`{.Agda} に対して、`a`{.Agda}、その要素、その要素の要素を含む段階をもつ順序数を一つ選び、`a`{.Agda} に関わるすべての要素が一つの共通の順序で比較されるようにする。モジュール `Bound`{.Agda} は `a`{.Agda} とその構成可能性の証明を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Bound (a : V ℓ) (p : ⟨ isL a ⟩) where
+module Bound (a : V♯) (p : ⟨ isL a ⟩) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  boundOrd : V ℓ
-  boundOrd = stageBound a p .fst
-```
-
 <!--en-->
-The same bounding result also certifies that `boundOrd` is an ordinal. This proof is what permits the already constructed host-side family `orderAt` to be specialized to the stage `Lset boundOrd`.
+**Construction** (`boundOrd`{.Agda} `boundOrd-ord`{.Agda})
+
+- `boundOrd`{.Agda} The bounding ordinal given by `stageBound`{.Agda}. It lies above `ω`{.Agda} and above the stage index of `a`{.Agda}.
+- `boundOrd-ord`{.Agda} It is an ordinal.
 <!--zh-->
-同一项界结果还证明 `boundOrd` 是序数。凭这项证明，先前已经构造的宿主层良序族 `orderAt` 才能专用于层 `Lset boundOrd`。
+**构造** (`boundOrd`{.Agda} `boundOrd-ord`{.Agda})
+
+- `boundOrd`{.Agda} 由 `stageBound`{.Agda} 给出的上界序数，它大于 `ω`{.Agda}，也大于 `a`{.Agda} 的[层]{.term-ref #stage}索引。
+- `boundOrd-ord`{.Agda} 它是序数。
 <!--ja-->
-同じ上界の結果は、`boundOrd` が順序数であることも証明する。この証明により、すでに構成されているホスト側の族 `orderAt` を段階 `Lset boundOrd` に特殊化できる。
+**構成** (`boundOrd`{.Agda} `boundOrd-ord`{.Agda})
+
+- `boundOrd`{.Agda} `stageBound`{.Agda} が与える上界順序数で、`ω`{.Agda} と `a`{.Agda} の段階の添字の上にある。
+- `boundOrd-ord`{.Agda} それは順序数である。
 <!--/-->
 
 ```agda
+  boundOrd : V♯
+  boundOrd = stageBound a p .fst
+
   boundOrd-ord : IsOrd boundOrd
   boundOrd-ord = stageBound a p .snd .fst
 ```
 
 <!--en-->
-To obtain an internal relation object at this index, the table construction also needs the index itself to be constructible. An ordinal belongs to its own successor stage, so `boundOrd ∈ Lset (sucV boundOrd)` gives precisely the witness from which `Lset→isL` proves `isL boundOrd`.
+**Lemma** (`boundOrd-isL`{.Agda}) The bounding ordinal is constructible. It is a member of the stage of its successor, which is an ordinal by `suc-ord`{.Agda}, and a member of a stage of an ordinal is constructible by `Lset→isL`{.Agda}.
 <!--zh-->
-为了在这个指标处取得内部关系对象，序表构造还需要指标本身可构造。序数属于它自身的后继层，因此 `boundOrd ∈ Lset (sucV boundOrd)` 正好给出见证，使 `Lset→isL` 能证明 `isL boundOrd`。
+**引理** (`boundOrd-isL`{.Agda}) 上界序数是可构造的。它是其后继的[层]{.term-ref #stage}的成员，该后继由 `suc-ord`{.Agda} 是序数，而序数的[层]{.term-ref #stage}的成员由 `Lset→isL`{.Agda} 是可构造的。
 <!--ja-->
-この添字で内部の関係対象を得るには、表の構成は添字自身が構成可能であることも必要とする。順序数は自分自身の後続段階に属するので、`boundOrd ∈ Lset (sucV boundOrd)` が、`Lset→isL` によって `isL boundOrd` を示すための証人になる。
+**補題** (`boundOrd-isL`{.Agda}) 上界順序数は構成可能である。それは後者の段階の成員であり、その後者は `suc-ord`{.Agda} により順序数であり、順序数の段階の成員は `Lset→isL`{.Agda} により構成可能である。
 <!--/-->
 
 ```agda
   boundOrd-isL : ⟨ isL boundOrd ⟩
-  boundOrd-isL = Lset→isL (sucV boundOrd) (suc-ord boundOrd-ord) boundOrd
-    (ord∈Lset-suc boundOrd boundOrd-ord)
+  boundOrd-isL = Lset→isL (sucV boundOrd) (suc-ord boundOrd-ord) boundOrd (ord∈Lset-suc boundOrd boundOrd-ord)
 ```
 
 <!--en-->
-The relation to be represented is the pre-existing host-side strict well-order `orderAt boundOrd boundOrd-ord` on `Mem (Lset boundOrd)`. Its well-order structure belongs to this `SWO` value; the following lines only realize its binary relation as a set inside `L`.
+**Construction** (`boundOrder`{.Agda}) The order of the stage `Lset boundOrd`{.Agda} is the order `orderAt`{.Agda} of the stage at the bounding ordinal.
 <!--zh-->
-待表示的关系是已经存在的宿主层严格良序 `orderAt boundOrd boundOrd-ord`，其载体为 `Mem (Lset boundOrd)`。良序结构由这个 `SWO` 值携带；以下各行只把它的二元关系实现为 `L` 内的集合。
+**构造** (`boundOrder`{.Agda}) [层]{.term-ref #stage} `Lset boundOrd`{.Agda} 的序，就是上界序数处的[层]{.term-ref #stage}的序 `orderAt`{.Agda}。
 <!--ja-->
-表現する関係は、すでに存在するホスト側の狭義整列順序 `orderAt boundOrd boundOrd-ord` であり、その台は `Mem (Lset boundOrd)` である。整列順序の構造はこの `SWO` 値が持っており、以下の行はその二項関係を `L` の内部の集合として実現するだけである。
+**構成** (`boundOrder`{.Agda}) 段階 `Lset boundOrd`{.Agda} の順序は、上界順序数における段階の順序 `orderAt`{.Agda} である。
 <!--/-->
 
 ```agda
-  boundOrder : SWO (Mem (Lset boundOrd))
+  boundOrder : SWO♯ (Mem (Lset boundOrd))
   boundOrder = orderAt boundOrd boundOrd-ord
 ```
 
 <!--en-->
-The table supplies that internal set as `relL` at the chosen ordinal. Thus `orderL` is an element of the model whose members are intended to be ordered pairs from the relation graph. It is not a new well-order construction and is not itself accompanied here by an internal satisfaction proof of the well-order axioms.
+**Construction** (`orderL`{.Agda}) Its representation inside the constructible universe is the relation set `relL`{.Agda} of the bounding ordinal. The constructibility of the ordinal and its certificate, which `relL`{.Agda} requires, are the two lemmas above.
 <!--zh-->
-序表在所选序数处给出这个内部集合 `relL`。因此 `orderL` 是模型中的一个元素，其元素用来表示关系图中的有序对。它不是一项新的良序构造，本章也没有为它附上一份对象理论内部对良序公理的满足证明。
+**构造** (`orderL`{.Agda}) 它在可构造宇宙内部的表示，是上界序数的关系集合 `relL`{.Agda}。`relL`{.Agda} 所要求的序数的可构造性及其证书，就是上面的两条引理。
 <!--ja-->
-表は、選ばれた順序数におけるこの内部集合を `relL` として与える。したがって `orderL` はモデルの要素であり、その要素は関係グラフの順序対を表す。これは新しい整列順序の構成ではなく、整列順序の公理を対象理論の内部で満たすという証明も、ここでは付与されない。
+**構成** (`orderL`{.Agda}) 構成可能宇宙の内部でのその表現は、上界順序数の関係集合 `relL`{.Agda} である。`relL`{.Agda} が要求する順序数の構成可能性とその証明書は、上の二つの補題である。
 <!--/-->
 
 ```agda
@@ -1317,45 +1205,44 @@ The table supplies that internal set as `relL` at the chosen ordinal. Thus `orde
 ```
 
 <!--en-->
-The forward representation lemma takes a host-side comparison `relOf boundOrder x y` and inserts the encoded ordered pair `pr (x .fst) (y .fst)` into `orderL`. It establishes one direction of the pairwise correspondence between the existing `SWO` relation and its internal graph.
+**Lemma** (`orderL-fill`{.Agda}) If the order of the stage compares two of its members, then the set `orderL`{.Agda} contains their ordered pair. This is `relL-fill`{.Agda} at the bounding ordinal.
 <!--zh-->
-正向表示引理从宿主层比较 `relOf boundOrder x y` 出发，把编码有序对 `pr (x .fst) (y .fst)` 放入 `orderL`。这建立已有 `SWO` 关系与其内部关系图之间逐对对应的一个方向。
+**引理** (`orderL-fill`{.Agda}) 若[层]{.term-ref #stage}的序比较了它的两个成员，则集合 `orderL`{.Agda} 含有它们的有序对。这是 `relL-fill`{.Agda} 在上界序数处的实例。
 <!--ja-->
-順方向の表現補題は、ホスト側の比較 `relOf boundOrder x y` から、符号化された順序対 `pr (x .fst) (y .fst)` を `orderL` に入れる。これにより、既存の `SWO` の関係とその内部グラフとの要素ごとの対応の一方向が得られる。
+**補題** (`orderL-fill`{.Agda}) 段階の順序がその二つの成員を比較するなら、集合 `orderL`{.Agda} はそれらの順序対を含む。これは上界順序数での `relL-fill`{.Agda} である。
 <!--/-->
 
 ```agda
-  orderL-fill : (x y : Mem (Lset boundOrd)) → relOf boundOrder x y
-              → ⟨ pr (x .fst) (y .fst) ∈ orderL .fst ⟩
+  orderL-fill : (x y : Mem (Lset boundOrd)) → relOf boundOrder x y → pr (x .fst) (y .fst) ∈ᵗ orderL .fst
   orderL-fill = relL-fill boundOrd boundOrd-isL boundOrd-ord
 ```
 
 <!--en-->
-Conversely, membership of the encoded pair in `orderL` recovers the host-side comparison. Together, `orderL-fill` and `orderL-rep` say exactly which ordered pairs occur in the internal relation graph. They neither assert uniqueness of the set representing that graph nor prove within the object language that it is a well-order.
+**Lemma** (`orderL-rep`{.Agda}) Conversely, if the ordered pair of two members belongs to `orderL`{.Agda}, then the order of the stage compares them. This is `relL-rep`{.Agda}.
 <!--zh-->
-反过来，编码有序对属于 `orderL` 可恢复宿主层比较。`orderL-fill` 与 `orderL-rep` 合起来，逐对刻画哪些有序对出现在内部关系图中；它们既不声称表示该图的集合具有唯一性，也不在对象语言内部证明它是良序。
+**引理** (`orderL-rep`{.Agda}) 反过来，若两个成员的有序对属于 `orderL`{.Agda}，则[层]{.term-ref #stage}的序比较了它们。这是 `relL-rep`{.Agda}。
 <!--ja-->
-逆に、符号化された順序対が `orderL` に属することから、ホスト側の比較を復元できる。`orderL-fill` と `orderL-rep` を合わせると、どの順序対が内部の関係グラフに現れるかが要素ごとに正確に特徴づけられる。これらは、そのグラフを表す集合の一意性を主張せず、それが整列順序であることを対象言語の内部で証明するものでもない。
+**補題** (`orderL-rep`{.Agda}) 逆に、二つの成員の順序対が `orderL`{.Agda} に属するなら、段階の順序がそれらを比較する。これは `relL-rep`{.Agda} である。
 <!--/-->
 
 ```agda
-  orderL-rep : (x y : Mem (Lset boundOrd))
-             → ⟨ pr (x .fst) (y .fst) ∈ orderL .fst ⟩ → relOf boundOrder x y
+  orderL-rep : (x y : Mem (Lset boundOrd)) → pr (x .fst) (y .fst) ∈ᵗ orderL .fst → relOf boundOrder x y
   orderL-rep = relL-rep boundOrd boundOrd-isL boundOrd-ord
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-The strict well-order remains the host-level structure `orderAt α oα`{.Agda} on `Mem (Lset α)`{.Agda}. The set `relL α hα oα`{.Agda} is an element of `L` that represents its binary relation as a graph, and `relL-fill`{.Agda} and `relL-rep`{.Agda} prove the two directions of that representation for each pair. The six-binder formula and its adequacy readings make this graph available to later object-language formulas, while proving neither a new well-order nor an object-language well-order assertion.
+The order `orderAt`{.Agda} of a stage compares members by their birth stages and, for equal births, by least names. To let formulas of the constructible universe use it, we wrote the step comparison as the formula `Stp`{.Agda} with six witnesses, namely the tower, the definable power set, the table entry, the codes over the stage, the order of codes and the codes over the empty set, followed by the name comparison `StepAt`{.Agda}. The module `Reading`{.Agda} proved it adequate in both directions (`stp-out`{.Agda}, `stp-in`{.Agda}). A satisfied formula yields the comparison only under a sheaf existential, since the witnesses are merely present, whereas a comparison fills the formula with canonical witnesses. Instantiating `Ordered`{.Agda} then gave the relation set `relL`{.Agda}. For a constructible set `a`{.Agda}, the module `Bound`{.Agda} chose a bounding ordinal whose stage contains the set, its members and their members, and the set `orderL`{.Agda} represents the well-ordering of that stage inside the constructible universe. Thus the canonical well-ordering is available to formulas, as the question at the opening of the chapter asked. The next chapter uses `orderL`{.Agda} to pick one element from each member of a family.
 <!--zh-->
 ## 小结
 
-严格良序仍是 `Mem (Lset α)`{.Agda} 上的宿主层结构 `orderAt α oα`{.Agda}。集合 `relL α hα oα`{.Agda} 是 `L` 的一个元素，它把该二元关系表示为关系图；`relL-fill`{.Agda} 与 `relL-rep`{.Agda} 对每一对元素证明这项表示的两个方向。六重绑定公式及其充分性读式使后续对象语言公式能够使用这个关系图，但既不证明新的良序，也不证明对象语言中的良序断言。
+[层]{.term-ref #stage}的序 `orderAt`{.Agda} 先按诞生层比较成员，诞生层相同时按最小名字比较。为了让可构造宇宙的公式使用它，我们把一步比较写成公式 `Stp`{.Agda}：六个见证分别是塔、可定义幂集、表项、[层]{.term-ref #stage}上的码、码的序和空集上的码，其后是名字比较 `StepAt`{.Agda}。模块 `Reading`{.Agda} 证明了它在两个方向上都是充分的 (`stp-out`{.Agda}，`stp-in`{.Agda})。被满足的公式只在层化存在量化之下给出比较，因为见证只是「仅仅存在」；而一个比较则用典范的见证填满公式。实例化 `Ordered`{.Agda} 随后给出关系集合 `relL`{.Agda}。对于可构造集合 `a`{.Agda}，模块 `Bound`{.Agda} 选取了一个上界序数，它的[层]{.term-ref #stage}含有该集合、它的元素及元素的元素，而集合 `orderL`{.Agda} 在可构造宇宙内部表示这一[层]{.term-ref #stage}的良序。于是典范良序可供公式使用，这正是本章开头所问的。下一章用 `orderL`{.Agda} 从一族集合的每个元素中各取出一个元素。
 <!--ja-->
 ## まとめ
 
-狭義整列順序そのものは、`Mem (Lset α)`{.Agda} 上のホスト側の構造 `orderAt α oα`{.Agda} である。集合 `relL α hα oα`{.Agda} は、その二項関係を関係グラフとして表す `L` の要素であり、`relL-fill`{.Agda} と `relL-rep`{.Agda} は、各要素対についてその表現の二方向を証明する。六つの束縛子をもつ論理式とその妥当性の読みは、この関係グラフを後の対象言語の論理式から利用できるようにするが、新しい整列順序も、対象言語における整列順序の主張も証明しない。
+段階の順序 `orderAt`{.Agda} は、成員をまず誕生段階で、誕生段階が等しいときは最小の名前で比較する。構成可能宇宙の論理式がそれを使えるように、一歩の比較を論理式 `Stp`{.Agda} として書いた。六つの証人は塔、定義可能冪集合、表の項、段階の上の符号、符号の順序、空集合の上の符号であり、その後に名前の比較 `StepAt`{.Agda} が続く。モジュール `Reading`{.Agda} は、それが二つの方向で妥当であることを証明した (`stp-out`{.Agda}、`stp-in`{.Agda})。満たされた論理式が比較を与えるのは層化存在量化の下でだけである。証人が単に存在するだけだからである。一方、比較は論理式を典型的な証人で満たす。続いて `Ordered`{.Agda} を具体化して関係集合 `relL`{.Agda} が得られた。構成可能集合 `a`{.Agda} に対して、モジュール `Bound`{.Agda} は、その集合、その要素、その要素の要素を段階に含む上界順序数を選び、集合 `orderL`{.Agda} が構成可能宇宙の内部でこの段階の整列順序を表す。こうして正準整列順序が論理式に使えるようになった。これが本章の冒頭の問いであった。次の章は `orderL`{.Agda} を使い、集合の族の各要素から一つの要素を選ぶ。
 <!--/-->

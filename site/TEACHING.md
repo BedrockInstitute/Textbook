@@ -37,9 +37,6 @@ properties; chapter count and source line count are not objectives.
   constructibility-specific. Moving the whole prefix to a general set chapter
   would misclassify it; extracting only the short predicates would fragment
   the introduction to layers.
-- **V.Smallness** retains separation and formula-smallness induction as one
-  account of which predicates produce sets. Its consumers need different
-  endpoints, but the underlying explanation is shared and the chapter is small.
 - **NumeralBound, Descent and Injection** remain narrow, named mathematical interfaces,
   rather than being absorbed into whichever application first imports them.
 

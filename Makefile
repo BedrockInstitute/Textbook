@@ -65,10 +65,10 @@ BASE_URL   :=
 PORT       := 8000
 CF_PROJECT := bedrock
 AGDA_SOURCES := $(shell find src -type f -name '*.lagda.md' | sort)
-DIAGNOSTIC_GATES := lint-prose-gate lint-agda-gate host-lem-gate glossary-gate \
+DIAGNOSTIC_GATES := lint-prose-gate lint-agda-gate assumption-gate glossary-gate \
 	term-gate fences-gate diagrams-gate reading-order-gate routes-gate \
 	chapters-gate i18n-gate site-lint-gate
-LINT_GATES := site-lint-gate docs-prose-gate glossary-extras-gate spdx-gate host-lem-gate
+LINT_GATES := site-lint-gate docs-prose-gate glossary-extras-gate spdx-gate assumption-gate
 # Extraction has at most one Agda loader; the expression normalizer is Python.
 # Do not start two compiler workflows against the same cache concurrently.
 EXTRACT_JOBS = $(if $(filter 1,$(LOCAL_PARALLEL)),$(if $(filter 1,$(LOCAL_JOBS)),1,2),1)
@@ -118,13 +118,19 @@ endif
 
 outcrop-agda: $(OUTCROP_AGDA)
 
+# The builder's identity covers exactly these inputs. The checksummed archive
+# extractor is not one of them, so its changes reach only the library lock.
 OUTCROP_AGDA_INPUTS := outcrop/src/outcrop/adapters/agda/build.py \
-	outcrop/src/outcrop/adapters/agda/archive.py \
 	$(shell find outcrop/src/outcrop/adapters/agda/resources -type f \
 	\( -name '*.py' -o -name '*.json' -o -name '*.patch' -o -name '*.hs' \))
 
+# Empty selects ghc on PATH. Set a supported host compiler when PATH has a newer
+# release, for example OUTCROP_AGDA_GHC=/opt/homebrew/opt/ghc@9.12/bin/ghc.
+OUTCROP_AGDA_GHC ?=
+
 $(OUTCROP_AGDA): $(OUTCROP_AGDA_INPUTS)
-	$(PY) -m outcrop agda-build --build-dir _build/outcrop-agda
+	$(PY) -m outcrop agda-build --build-dir _build/outcrop-agda \
+		$(if $(OUTCROP_AGDA_GHC),--with-compiler=$(OUTCROP_AGDA_GHC))
 
 # Keep pure-check interfaces in an isolated project root. A pure check therefore
 # cannot make a later HTML traversal skip the elaboration events needed by the
@@ -211,8 +217,10 @@ lint-prose-gate:
 lint-agda-gate:
 	$(PY) scripts/gate/lint-agda.py --check
 
-host-lem-gate:
-	$(PY) scripts/gate/check-host-lem.py
+# Assumption policy (site/assumption-policy.json): no module parameter or
+# chapter outside the allowlist mentions excluded middle; no choice or postulate.
+assumption-gate:
+	$(PY) scripts/gate/check-assumptions.py
 
 glossary-gate:
 	$(PY) scripts/gate/check-glossary.py --check
@@ -349,7 +357,7 @@ site-backend:
 	$(SITE_CACHE) --backend-only
 
 serve:
-	$(PY) -m http.server $(PORT) --directory $(SITE_OUT)
+	$(PY) -m http.server $(PORT) --bind 127.0.0.1 --directory $(SITE_OUT)
 
 deploy: site
 	npx wrangler pages deploy $(SITE_OUT) --project-name=$(CF_PROJECT)

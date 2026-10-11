@@ -1,0 +1,17 @@
+{
+  "description": "Policy of scripts/gate/check-assumptions.py. The metatheory assumes no excluded-middle or choice principle. Excluded-middle principles are studied only as explicit hypotheses of lemmas, and only in the chapters listed under excluded_middle.allowed_modules; no module anywhere takes one as a module parameter. A name that abbreviates or derives from an excluded-middle principle carries LEM in its name (LEM→WLEM, LEM♯⁺↔NullResizing), so the name pattern finds it. The names of the chapters that study excluded middle (chapter_names) contain LEM themselves; a reference to such a module name is not a mention of a principle.",
+  "excluded_middle": {
+    "principles": ["LEM", "WLEM", "LEM♯", "LEM♯⁺"],
+    "pattern": "(?<![A-Z])W?LEM(?![A-Za-z])",
+    "allowed_modules": ["Base.InternalLEM", "Base.ResizedLEM"],
+    "chapter_names": ["Base.InternalLEM", "Base.ResizedLEM"]
+  },
+  "choice": {
+    "pattern": "(?<![A-Za-z])(?:SetChoice|AxiomOfChoice|CountableChoice|DependentChoice|ACω|AC|DC)(?![a-z])"
+  },
+  "forbidden_everywhere": {
+    "keywords": ["postulate"],
+    "modules": ["Base.Classical"],
+    "identifiers": ["lem", "lemℓ"]
+  }
+}

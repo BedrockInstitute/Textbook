@@ -12,138 +12,69 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The universe level and this instance of excluded middle are therefore displayed as parameters of the whole chapter. Every construction below is relative to the same `lem`; no additional axiom is introduced along the way. The goal here is to prepare the precise notions and bounded order needed for later cardinal arguments, rather than to assert the existence of a cardinal representative or a successor cardinal already.
+This chapter defines cardinals inside the constructible universe through injections. An internal injection `InjL`{.Agda} is witnessed by a constructible graph (`InjCode`{.Agda}); a set is a cardinal, `IsCardinalL`{.Agda}, when it injects into none of its own members, and `SuccCardL`{.Agda} relates a cardinal to the least cardinal above it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-因此，宇宙层级和这份排中律实例都明列为整章的参数。下面每项构造都相对于同一个 `lem`，途中不再加入其他公理。本章的目标是为后续基数论证准备精确的概念与有界次序，而不是已经断言基数代表或后继基数的存在。
+本章借助单射在可构造宇宙内部定义基数。内部单射 `InjL`{.Agda} 由一个可构造的图作见证 (`InjCode`{.Agda})；一个集合是基数 `IsCardinalL`{.Agda}，当且仅当它不单射到自己的任何成员中；`SuccCardL`{.Agda} 把一个基数与其上方最小的基数联系起来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-そこで、宇宙レベルとこの排中律の実例を章全体のパラメータとして明示する。以下の構成はすべて同じ `lem` に相対しており、途中で別の公理を加えることはない。ここでの目的は、後の基数論に必要な正確な概念と有界な順序を準備することである。基数代表や後続基数の存在を、この時点で主張するわけではない。
+本章は単射を通じて構成可能宇宙の内部で基数を定義する。内部の単射 `InjL`{.Agda} は構成可能なグラフを証拠とし (`InjCode`{.Agda})、集合が基数 `IsCardinalL`{.Agda} であるとは、自分自身のどの成員への単射ももたないことである。`SuccCardL`{.Agda} は基数と、その上にある最小の基数を結びつける。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Cardinal {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Cardinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-import FOL.Absoluteness
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Model {ℓ} using ( self∈sucV )
-open import V.Presentation {ℓ} using ( member; fiber )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL )
-open import L.Ordinal {ℓ} using ( suc-ord )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset-suc )
-open import L.Ordinal.SquareLaw {ℓ} lem using ( ordSWO )
-open import L.WellOrder.Base {ℓₚ = ℓ-suc ℓ} using ( SWO; module SWO )
-open import L.Coding.Model {ℓ} using ( svAt; domAt )
-open import L.Coding.Injection {ℓ} lem using ( injAt )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
+open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( ordSWO )
+open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
+open import L.Coding.Model {ℓ} Ω♯r using ( svAt; domAt )
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt )
 ```
 
 <!--en-->
-Cardinality in `L` requires two related kinds of comparison. The host can compare the small types that present sets by actual functions, while a statement made inside `L` must be witnessed by a graph that is itself constructible. This chapter develops both notions and keeps their logical strength visible: concrete functions and graph codes carry data, whereas the cardinal comparisons used later retain only existence.
+## Constructible sets and two kinds of injection
+
+Cardinality inside `L` needs two comparisons. A function between the small types that present two sets compares them from outside, and it is concrete data. A statement made inside `L` has to be witnessed by a graph that is itself constructible, since only such graphs are visible to the formulas of the model. This chapter defines both notions and keeps their strength visible: functions and graph codes carry data, while the internal comparison that defines cardinals retains only a sheaf existential.
+
+Two settings are in view. The cumulative hierarchy `V♯`{.Agda} supplies raw sets, and the constructible universe supplies the sets that belong to `L`. Opening the structure `𝒮ʟ`{.Agda} gives its carrier `S`{.Agda}. An element `a : S`{.Agda} has an underlying set `a .fst`{.Agda} of the hierarchy together with a certificate that it is constructible. Membership between underlying sets has the underlying type `x .fst ∈ᵗ a .fst`{.Agda}, while a quantifier over `S`{.Agda} ranges only over constructible sets.
 <!--zh-->
-讨论 `L` 内部的基数，需要区分两种相互关联的比较。宿主可以用实际函数比较集合的小呈现类型；在 `L` 内部作出的陈述，则必须由本身可构造的图来见证。本章同时发展这两种概念，并明确保留它们的逻辑强度：具体函数与图码携带数据，后文所用的基数比较则只保留存在性。
+## 可构造集合与两种单射
+
+在 `L` 内部谈基数需要两种比较。呈现两个集合的小类型之间的函数，从外部比较这两个集合，它是具体的数据。而在 `L` 内部作出的陈述，必须由一个本身可构造的图来见证，因为只有这样的图才能被模型的公式看到。本章定义这两个概念，并让它们的强度保持可见：函数与图的编码携带数据，而定义基数的内部比较只保留一个层化存在量化。
+
+这里有两个场景。累积层级 `V♯`{.Agda} 提供裸的集合，可构造宇宙提供属于 `L` 的集合。打开结构 `𝒮ʟ`{.Agda} 就得到它的载体 `S`{.Agda}。元素 `a : S`{.Agda} 有[层级]{.term-ref #hierarchy}的[底层]{.gloss}集合 `a .fst`{.Agda}，并带有它可构造的证书。[底层]{.gloss}集合之间的成员关系有底层类型 `x .fst ∈ᵗ a .fst`{.Agda}，而对 `S`{.Agda} 的量词只取遍可构造集合。
 <!--ja-->
-`L` の内部で基数を論じるには、互いに関係する二種類の比較を区別する必要がある。ホストでは集合を提示する小さな型を実際の関数で比較できるが、`L` の内部で述べる主張は、それ自身が構成可能なグラフによって証されなければならない。本章では両方の概念を展開し、それぞれの論理的な強さを明確に保つ。具体的な関数とグラフの符号はデータを持ち、後で使う基数の比較は存在だけを保持する。
-<!--/-->
+## 構成可能集合と二種類の単射
 
-<!--en-->
-The argument is carried out in the host language described in the prelude. Its one classical resource is excluded middle for propositions in `Type (ℓ-suc ℓ)`. This is a level-bounded assumption, not an unrestricted excluded-middle or choice principle. The definitions of injections and graph codes do not themselves select witnesses; classical reasoning becomes relevant to the ordinal well-order and to the least-element arguments that use it later.
-<!--zh-->
-论证在基础词汇章所介绍的宿主语言中进行。它唯一的经典资源，是对 `Type (ℓ-suc ℓ)` 中命题的排中律。这是一条受宇宙层级限制的假设，并非不受限制的排中律或选择原理。单射与图码的定义本身并不选取见证；经典推理在构造序数良序，以及后文利用该良序寻找最小元时才发挥作用。
-<!--ja-->
-議論は基礎語彙の章で説明したホスト言語の中で行う。用いる古典的な原理は、`Type (ℓ-suc ℓ)` にある命題に対する排中律だけである。これは宇宙レベルで制限された仮定であり、無制限の排中律や選択原理ではない。単射やグラフの符号の定義自体は証人を選ばない。古典的な推論が働くのは、順序数の整列順序を構成するときと、後でその順序から最小元を得るときである。
-<!--/-->
+`L` の内部で基数を語るには、二つの比較が要る。二つの集合を提示する小さな型の間の関数は、外側から二つの集合を比べるもので、具体的なデータである。`L` の内部で述べる主張は、それ自身が構成可能なグラフによって証拠づけられなければならない。モデルの論理式が見えるのは、そのようなグラフだけだからである。本章は両方の概念を定義し、その強さが見えるようにしておく。関数とグラフの符号はデータを運ぶが、基数を定義する内部の比較が保つのは層化存在量化だけである。
 
-
-
-<!--en-->
-Two mathematical settings will remain in view. The cumulative hierarchy supplies ambient sets and proposition-valued membership. The constructible model will supply the sets that belong to `L` and the relations interpreted over them. The elementary fact `a ∈ sucV a`, saying that every set belongs to its set-theoretic successor `a ∪ {a}`, will later provide a distinguished point in a bounded search.
-<!--zh-->
-后文始终同时涉及两种数学环境。累积层级提供外围集合以及取命题值的成员关系；可构造模型则提供属于 `L` 的集合，以及在这些集合上解释的关系。基本事实 `a ∈ sucV a` 表明每个集合都属于其集合论后继 `a ∪ {a}`，它稍后会为一次有界搜索提供一个特定点。
-<!--ja-->
-以下では二つの数学的な場を同時に扱う。累積階層は周囲の集合と命題値の所属を与え、構成可能モデルは `L` に属する集合と、その上で解釈される関係を与える。基本的な事実 `a ∈ sucV a` は、すべての集合が集合論的後続 `a ∪ {a}` に属すことを表し、後で有界な探索のための特定の点を与える。
-<!--/-->
-
-<!--en-->
-An ambient set also has a canonical small presentation. Its indices name all of its members, `member` turns an index into membership, and `fiber` recovers an index from membership. Ordered pairs let a set represent a relation. On the constructible side, an element of the model pairs an ambient set with a certificate that it belongs to `L`; transitivity of `L` then carries constructibility from a set to each of its members. These facts will connect small presentations with constructible graph codes.
-<!--zh-->
-每个外围集合还有一个典范的小呈现。呈现中的索引指名该集合的全部元素，`member` 把索引化为成员关系证明，`fiber` 则从成员关系恢复索引。有序对使一个集合能够表示关系。在可构造一侧，模型元素把外围集合与其属于 `L` 的证书配成一对；`L` 的传递性又把可构造性从集合传给它的每个元素。这些事实将把小呈现与可构造的图码联系起来。
-<!--ja-->
-周囲の各集合には標準的な小さな提示もある。そのインデックスは集合のすべての要素を名指し、`member` はインデックスを所属証明へ変え、`fiber` は所属からインデックスを復元する。順序対を使えば、集合で関係を表せる。構成可能な側では、モデルの要素は周囲の集合と、それが `L` に属すことの証明を組にしたものである。さらに `L` の推移性により、集合の構成可能性はその各要素へ受け継がれる。これらの事実が、小さな提示と構成可能なグラフの符号を結び付ける。
-<!--/-->
-
-<!--en-->
-The bounded search will use the strict well-order induced by ordinal membership on a presentation. Its trichotomy ultimately uses `lem`, while its well-foundedness comes from regularity of ambient membership. The other ingredients describe graphs inside the object language: single-valuedness, exact domain, and injectivity. Keeping these order-theoretic and logical ingredients distinct will matter when a concrete graph code is later hidden by propositional truncation.
-<!--zh-->
-有界搜索将使用序数成员关系在呈现上诱导的严格良序。它的三歧性最终使用 `lem`，良基性则来自外围成员关系满足正则公理。另一些材料在对象语言中描述图的性质：单值性、恰当定义域与单射性。稍后用命题截断隐藏具体图码时，区分这些序论材料与逻辑材料十分重要。
-<!--ja-->
-有界な探索には、順序数の所属が提示上に誘導する狭義の整列順序を使う。その三分性は最終的に `lem` を用い、整礎性は周囲の所属の正則性から得られる。ほかの材料は、一価性、正確な定義域、単射性というグラフの性質を対象言語で記述する。後で具体的なグラフの符号を命題的切り詰めによって隠すとき、順序に関する材料と論理式に関する材料を区別することが重要になる。
-<!--/-->
-
-<!--en-->
-For a set `a`, write `⟪ a ⟫` for the small type indexing its members and `⟪ a ⟫↪` for the map sending an index to the member it names. The set-theoretic successor `sucV a` contains every member of `a` and also `a` itself. Thus `⟪ sucV a ⟫` is a small search space containing indices for all smaller ordinals when `a` is an ordinal, together with an index naming `a`.
-<!--zh-->
-对集合 `a`，以 `⟪ a ⟫` 表示索引其元素的小类型，以 `⟪ a ⟫↪` 表示把索引送到其所指元素的映射。集合论后继 `sucV a` 包含 `a` 的每个元素，也包含 `a` 本身。因此，当 `a` 是序数时，`⟪ sucV a ⟫` 是一个小搜索空间，其中既有指名所有更小序数的索引，也有指名 `a` 的索引。
-<!--ja-->
-集合 `a` に対し、その要素を添字付ける小さな型を `⟪ a ⟫`、インデックスをそれが名指す要素へ送る写像を `⟪ a ⟫↪` と書く。集合論的後続 `sucV a` は `a` のすべての要素と `a` 自身を含む。したがって `a` が順序数なら、`⟪ sucV a ⟫` は、すべてのより小さい順序数を名指すインデックスと `a` を名指すインデックスを含む、小さな探索空間である。
+二つの場面を考える。累積階層 `V♯`{.Agda} は裸の集合を供給し、構成可能宇宙は `L` に属する集合を供給する。構造 `𝒮ʟ`{.Agda} を開くと、その台 `S`{.Agda} が使える。要素 `a : S`{.Agda} は、階層の基礎となる集合 `a .fst`{.Agda} と、それが構成可能であることの証明書をもつ。基礎となる集合の間の帰属は基礎型 `x .fst ∈ᵗ a .fst`{.Agda} をもち、`S`{.Agda} に対する量化子は構成可能集合だけを走る。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Properties using ( ⟪_⟫; ⟪_⟫↪ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-open InfinitySet {ℓ} using ( sucV )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Existence inside this development is often deliberately weakened by propositional truncation. A term of `∥ X ∥₁` states that `X` is inhabited but does not reveal an inhabitant. It may be eliminated into a proposition, such as the empty type used for a refutation, but not into arbitrary data. This rule will separate the concrete graph information in `InjCode` from the mere existence asserted by `InjL`.
+The constructible structure also has an internal subset relation. For `a`{.Agda} and `b`{.Agda} in `S`{.Agda}, the truth value `a ⊆ˢ b`{.Agda} says that every `x : S`{.Agda} that belongs to `a`{.Agda} also belongs to `b`{.Agda}. Its quantifier ranges over the constructible carrier, and transitivity of `L` gives it the expected reading for underlying sets. For ordinals it is the non-strict order. This is why the minimality clause of a successor cardinal concludes by containment, while strict comparison is expressed by membership.
 <!--zh-->
-本书常用命题截断有意减弱存在性。`∥ X ∥₁` 的元素断言 `X` 有元素，却不透露具体元素。它可以消去到命题，例如用来表达反驳的空类型，却不能消去到任意数据。这条规则稍后会把 `InjCode` 中的具体图信息与 `InjL` 所断言的单纯存在严格区分开来。
+可构造结构还有一个内部的子集关系。对 `S`{.Agda} 中的 `a`{.Agda} 与 `b`{.Agda}，真值 `a ⊆ˢ b`{.Agda} 说：属于 `a`{.Agda} 的每个 `x : S`{.Agda} 也属于 `b`{.Agda}。它的量词取遍可构造的载体，而 `L` 的传递性使它对[底层]{.gloss}集合有预期的读法。对序数而言，它就是非严格序。所以后继基数的极小性条款以包含收尾，而严格的比较用成员关系表达。
 <!--ja-->
-本書では、存在を命題的切り詰めによって意図的に弱めることがよくある。`∥ X ∥₁` の要素は `X` に要素があることを主張するが、具体的な要素は明らかにしない。反証を表す空型のような命題へは消去できるが、任意のデータへは消去できない。この規則により、後で `InjCode` に含まれる具体的なグラフの情報と、`InjL` が述べる単なる存在が厳密に区別される。
-<!--/-->
-
-<!--en-->
-The notation now records which setting a statement belongs to. For the ambient
-structure, `_∈ˢ_` is proposition-valued membership between raw hierarchy sets.
-By contrast, `S` is the carrier of the constructible structure: an element
-`a : S` has an underlying ambient set `a .fst` and a proposition-valued
-certificate of its constructibility. Thus `⟨ x .fst ∈ˢ a .fst ⟩` is a host-level
-proposition about underlying ambient sets, while a quantifier over `x : S`
-ranges only over constructible sets. Object-language syntax enters separately
-through the satisfaction relation introduced below.
-<!--zh-->
-下面的记号标明一条陈述属于哪种环境。对外围结构，`_∈ˢ_` 是层级中裸集合之间取命题值的成员关系。与此相对，`S` 是可构造结构的载体；元素 `a : S` 由底层外围集合 `a .fst` 与其可构造性的命题值证书组成。因此，`⟨ x .fst ∈ˢ a .fst ⟩` 是关于底层外围集合的宿主层命题，而对 `x : S` 的量化只遍历可构造集合。对象语言的语法则通过下面引入的满足关系另行进入。
-<!--ja-->
-以下の記法は、主張がどちらの場に属すかを示す。周囲の構造では、`_∈ˢ_` は階層の生の集合どうしの命題値をもつ所属関係である。これに対して `S` は構成可能な構造の台であり、要素 `a : S` は、底にある周囲の集合 `a .fst` と、その構成可能性を示す命題値の証明からなる。したがって `⟨ x .fst ∈ˢ a .fst ⟩` は底の周囲の集合に関するホスト側の命題であり、`x : S` 上の量化は構成可能集合だけにわたる。対象言語の構文は、以下で導入する充足関係を通して別に現れる。
-<!--/-->
-
-```agda
-open hPropView 𝒮ᵥ using ( _∈ˢ_ )
-open hPropView 𝒮ʟ using ( S )
-```
-
-<!--en-->
-The constructible structure also has a proposition-valued pointwise subset
-relation. A proof of `⟨ a ⊆ˢ b ⟩` takes each `x : S` and sends membership in
-`a` to membership in `b`; its quantifier therefore ranges over the
-constructible carrier. Transitivity of `L` ensures that this has the expected
-subset reading for the underlying sets. When `a` and `b` are ordinals, it is
-their non-strict order. That is why the minimality clause for a successor
-cardinal concludes by containment, while strict comparison is expressed by
-membership.
-<!--zh-->
-可构造结构还带有取命题值的逐点包含关系。`⟨ a ⊆ˢ b ⟩` 的证明对每个 `x : S`，把 `x` 属于 `a` 的证明送到 `x` 属于 `b` 的证明；其中的量化因此遍历可构造载体。`L` 的传递性保证这与底层集合通常的包含读法一致。当 `a` 与 `b` 都是序数时，这正是它们的非严格次序。因此，后继基数的最小性条款以包含为结论，而严格比较则用成员关系表达。
-<!--ja-->
-構成可能な構造には、命題値をもつ点ごとの部分集合関係もある。`⟨ a ⊆ˢ b ⟩` の証明は、各 `x : S` について、`x` が `a` に属するという証明を `x` が `b` に属するという証明へ送る。したがって、その量化は構成可能な台にわたる。`L` の推移性により、これは底にある集合について通常の部分集合関係として読める。`a` と `b` が順序数なら、これは両者の非狭義の順序である。そのため、後続基数の最小性は包含を結論とし、狭義の比較は所属で表す。
+構成可能構造には内部の部分集合関係もある。`S`{.Agda} の `a`{.Agda} と `b`{.Agda} について、真理値 `a ⊆ˢ b`{.Agda} は、`a`{.Agda} に属する各 `x : S`{.Agda} が `b`{.Agda} にも属することを述べる。その量化子は構成可能な台を走り、`L` の推移性によって、基礎となる集合について期待どおりの読みが得られる。順序数については非狭義の順序である。後続基数の極小性の条項が包含で結ばれ、狭義の比較が帰属で表されるのはこのためである。
 <!--/-->
 
 ```agda
@@ -152,24 +83,25 @@ open ModelL using ( _⊆ˢ_ )
 ```
 
 <!--en-->
-The satisfaction symbol `_⊨_` is fixed to the interpretation in the constructible structure. In a judgment `γ ⊨ φ`, the environment `γ` lists elements of `S`, so the unbounded quantifiers in `φ` range over constructible sets. This is the semantic content of the first three conditions in `InjCode`; they are object-language statements true inside `L`, even though their proofs are handled in the host.
+The satisfaction symbol `_⊨_`{.Agda} is fixed to the interpretation in the constructible structure. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. In a judgment `γ ⊨ φ`{.Agda}, the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. This is the semantic content of the first three conditions of `InjCode`{.Agda} below: they are statements of the object language that hold inside `L`, even though they are proved in the ambient type theory.
 <!--zh-->
-满足记号 `_⊨_` 固定表示可构造结构中的解释。在判断 `γ ⊨ φ` 中，环境 `γ` 列出 `S` 的元素，所以 `φ` 中的无界量词遍历可构造集合。这正是 `InjCode` 前三个条件的语义内容；它们是在 `L` 内部成立的对象语言陈述，尽管其证明由宿主处理。
+满足关系符号 `_⊨_`{.Agda} 固定为可构造结构中的解释。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。在判断 `γ ⊨ φ`{.Agda} 中，环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。这就是下面 `InjCode`{.Agda} 前三个条件的语义内容：它们是在 `L` 内部成立的对象语言陈述，尽管证明是在外围的类型论中进行的。
 <!--ja-->
-充足の記号 `_⊨_` は、構成可能な構造における解釈を表すものとして固定する。判断 `γ ⊨ φ` では、環境 `γ` は `S` の要素を並べるため、`φ` の非有界量化子は構成可能集合にわたる。これが `InjCode` の最初の三条件の意味である。それらは `L` の内部で成り立つ対象言語の主張であり、その証明自体はホストで扱われる。
+充足の記号 `_⊨_`{.Agda} は、構成可能構造での解釈に固定される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。判断 `γ ⊨ φ`{.Agda} では、環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。これが以下の `InjCode`{.Agda} の最初の三つの条件の意味内容である。これらは `L` の内部で成り立つ対象言語の主張であり、その証明は外側の型理論で行われる。
 <!--/-->
 
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
 <!--en-->
-We first define an injection entirely at the host level. An element of `X ↪ Y` consists of a function `f : X → Y` together with a proof that equality of `f x` and `f y` implies equality of `x` and `y`. The function is concrete data and can be projected from the pair. No surjectivity or inverse is included, and no set, constructibility certificate, satisfaction judgment, or truncation occurs in this definition. Later its typical endpoints are the small presentation types of two ambient sets.
+We first define an injection between types. An element of `X ↪ Y`{.Agda} is a function `f : X → Y`{.Agda} together with a proof that `f x ≡ f y`{.Agda} implies `x ≡ y`{.Agda}. The function is concrete data and can be projected from the pair. Neither surjectivity nor an inverse is included, and no set, certificate of constructibility, satisfaction judgment or sheaf existential occurs. The typical endpoints are the canonical presentations of two sets, which are types at level `ℓ`{.Agda}.
+
+**Definition** (`_↪_`{.Agda}) The type `X ↪ Y`{.Agda} collects the functions from `X`{.Agda} to `Y`{.Agda} that are injective.
 <!--zh-->
-首先在宿主层定义单射。`X ↪ Y` 的元素由函数 `f : X → Y` 及其单射性证明组成；该证明表明，`f x` 与 `f y` 相等便推出 `x` 与 `y` 相等。函数是可以从这对数据中投影出的具体数据。定义不包含满射性或逆函数，也不涉及集合、可构造性证书、满足判断或截断。稍后，它的典型两端是两个外围集合的小呈现类型。
+我们先定义类型之间的单射。`X ↪ Y`{.Agda} 的元素是一个函数 `f : X → Y`{.Agda}，连同「由 `f x ≡ f y`{.Agda} 得 `x ≡ y`{.Agda}」的证明。函数是具体的数据，可以从序对中投影出来。这里既不含满射性也不含逆，不出现集合、可构造性的证书、满足关系的判断或层化存在量化。典型的端点是两个集合的典范呈现，它们是等级 `ℓ`{.Agda} 的类型。
+
+**定义** (`_↪_`{.Agda}) 类型 `X ↪ Y`{.Agda} 收集从 `X`{.Agda} 到 `Y`{.Agda} 的单射函数。
 <!--ja-->
-まず、ホストレベルだけで単射を定義する。`X ↪ Y` の要素は関数 `f : X → Y` とその単射性の証明からなり、その証明は `f x` と `f y` の等しさから `x` と `y` の等しさが従うことを述べる。関数は具体的なデータなので、この対から射影できる。全射性や逆関数は含まれず、集合、構成可能性の証明、充足の判断、切り詰めもこの定義には現れない。後では、二つの周囲の集合を表す小さな提示型が典型的な始域と終域になる。
+まず型の間の単射を定義する。`X ↪ Y`{.Agda} の要素は、関数 `f : X → Y`{.Agda} と、`f x ≡ f y`{.Agda} から `x ≡ y`{.Agda} が従うことの証明との対である。関数は具体的なデータであり、対から射影して取り出せる。全射性も逆も含まれず、集合、構成可能性の証明書、充足の判断、層化存在量化は現れない。典型的な端点は二つの集合の正準な提示であり、それらはレベル `ℓ`{.Agda} の型である。
+
+**定義** (`_↪_`{.Agda}) 型 `X ↪ Y`{.Agda} は、`X`{.Agda} から `Y`{.Agda} への単射な関数を集める。
 <!--/-->
 
 ```agda
@@ -178,11 +110,17 @@ X ↪ Y = Σ[ f ∶ (X → Y) ] ((x y : X) → f x ≡ f y → x ≡ y)
 ```
 
 <!--en-->
-Now fix a constructible set `α` whose underlying set is an ordinal. To look later for a suitable ordinal no larger than necessary, it suffices to work in the canonical presentation of `sucV (α .fst)`. This set contains every member of `α` and `α` itself, so the search is both small and equipped with a natural starting point. The definitions here build this ordered search space; later arguments provide a candidate predicate and perform the least-element selection.
+## A bounded search space for ordinals
+
+A search for a least ordinal with a given property has to run over a set that can be indexed at level `ℓ`{.Agda}. For an ordinal `α`{.Agda}, the set `sucV (α .fst)`{.Agda}, the set-theoretic successor of its underlying set, contains every member of `α`{.Agda} and also `α`{.Agda} itself. Its canonical presentation `⟪ sucV (α .fst) ⟫`{.Agda} is therefore a small type of indices that names every smaller ordinal together with `α`{.Agda}. The module below fixes a constructible set `α`{.Agda} whose underlying set is an ordinal, and builds this search space together with its order.
 <!--zh-->
-现在固定一个可构造集合 `α`，并假设其底层集合是序数。为了稍后寻找大小合适的序数，只需在 `sucV (α .fst)` 的典范呈现中搜索。这个集合包含 `α` 的每个元素及 `α` 本身，所以搜索空间既是小类型，又带有一个自然起点。此处的定义只建立这个带序的搜索空间；后续论证才会给出候选谓词并执行最小元选择。
+## 序数的有界搜索空间
+
+搜索具有给定性质的最小序数，必须在一个可以用等级 `ℓ`{.Agda} 的类型作指标的集合上进行。对序数 `α`{.Agda}，集合 `sucV (α .fst)`{.Agda}，即其[底层]{.gloss}集合的集合论后继，含有 `α`{.Agda} 的每个成员，也含有 `α`{.Agda} 自身。因此它的典范呈现 `⟪ sucV (α .fst) ⟫`{.Agda} 是一个小的指标类型，命名了每个更小的序数以及 `α`{.Agda}。下面的模块固定一个可构造集合 `α`{.Agda}，其[底层]{.gloss}集合是序数，并构造这个搜索空间及其上的序。
 <!--ja-->
-ここで、底にある集合が順序数である構成可能集合 `α` を固定する。後で必要な大きさの順序数を探すには、`sucV (α .fst)` の標準的な提示の中で探索すれば十分である。この集合は `α` のすべての要素と `α` 自身を含むので、探索空間は小さな型であると同時に自然な始点を持つ。ここでの定義が作るのは、この順序付けられた探索空間である。候補の述語を与えて最小元を選ぶのは後の議論である。
+## 順序数の有界な探索空間
+
+与えられた性質をもつ最小の順序数を探すには、レベル `ℓ`{.Agda} の型で添字づけられる集合の上で探索しなければならない。順序数 `α`{.Agda} について、集合 `sucV (α .fst)`{.Agda}、すなわち基礎となる集合の集合論的な後者は、`α`{.Agda} のすべての要素と `α`{.Agda} 自身を含む。したがってその正準な提示 `⟪ sucV (α .fst) ⟫`{.Agda} は、より小さいすべての順序数と `α`{.Agda} を名指す小さな添字の型である。次のモジュールは、基礎となる集合が順序数である構成可能集合 `α`{.Agda} を固定し、この探索空間とその順序を構成する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -194,11 +132,11 @@ module LeastCardInjL (α : S) (oα : IsOrd (α .fst)) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The first obligation is to show that this set-theoretic successor itself belongs to `L`. From `oα`, two applications of ordinal successor show that `sucV (sucV (α .fst))` is an ordinal. The theorem that an ordinal belongs to the next constructible stage places `sucV (α .fst)` in that named stage, and membership in a stage yields its constructibility. Thus the proof identifies a specific stage containing the successor; it does not appeal to a general closure of constructibility under `sucV`.
+**Lemma** (`hSucα`{.Agda}) The set `sucV (α .fst)`{.Agda} is constructible. From `oα`{.Agda}, two applications of `suc-ord`{.Agda} show that `sucV (sucV (α .fst))`{.Agda} is an ordinal. The theorem `ord∈Lset-suc`{.Agda} places `sucV (α .fst)`{.Agda} in the [stage]{.term-ref #stage} indexed by that ordinal, and `Lset→isL`{.Agda} turns membership in a stage with an ordinal index into constructibility. The proof thus names one [stage]{.term-ref #stage} that contains the successor. It does not rely on a general closure of constructibility under `sucV`{.Agda}.
 <!--zh-->
-第一项任务是证明这个集合论后继本身属于 `L`。由 `oα` 两次应用序数后继，可知 `sucV (sucV (α .fst))` 是序数。序数属于下一可构造层的定理把 `sucV (α .fst)` 放入这个明确给出的层，而属于某一层便给出其可构造性。因此，证明指明了一个包含该后继的具体层，并未诉诸「可构造性一般地对 `sucV` 封闭」这样的结论。
+**引理** (`hSucα`{.Agda}) 集合 `sucV (α .fst)`{.Agda} 是可构造的。由 `oα`{.Agda}，两次应用 `suc-ord`{.Agda} 说明 `sucV (sucV (α .fst))`{.Agda} 是序数。定理 `ord∈Lset-suc`{.Agda} 把 `sucV (α .fst)`{.Agda} 放进以该序数为索引的[层]{.term-ref #stage}中，而 `Lset→isL`{.Agda} 把「属于序数索引的某一[层]{.term-ref #stage}」变成可构造性。所以证明指出了一个含有该后继的[层]{.term-ref #stage}，并不依赖可构造性对 `sucV`{.Agda} 封闭这一般性质。
 <!--ja-->
-最初に、この集合論的後続自身が `L` に属すことを示す。`oα` に順序数の後続を二度適用すると、`sucV (sucV (α .fst))` が順序数だと分かる。順序数が次の構成可能な段階に属すという定理により、`sucV (α .fst)` はこの明示された段階に入り、ある段階への所属からその構成可能性が得られる。したがって、この証明は後続を含む具体的な段階を示しており、構成可能性が一般に `sucV` について閉じているという性質を仮定してはいない。
+**補題** (`hSucα`{.Agda}) 集合 `sucV (α .fst)`{.Agda} は構成可能である。`oα`{.Agda} から、`suc-ord`{.Agda} を二度適用して `sucV (sucV (α .fst))`{.Agda} が順序数であることが分かる。定理 `ord∈Lset-suc`{.Agda} は `sucV (α .fst)`{.Agda} をその順序数で添字づけられた[段階]{.term-ref #stage}に置き、`Lset→isL`{.Agda} は、順序数の添字をもつ段階への帰属を構成可能性に変える。こうして証明は、後者を含む一つの段階を名指すのであり、構成可能性が `sucV`{.Agda} について閉じているという一般的な性質には頼らない。
 <!--/-->
 
 ```agda
@@ -208,157 +146,174 @@ The first obligation is to show that this set-theoretic successor itself belongs
 ```
 
 <!--en-->
-Every index `m` in the presentation names a member of `sucV (α .fst)`. Since that successor is constructible and `L` is transitive, the named member is constructible as well. The map `up` therefore keeps the underlying set named by `m` and adds precisely this certificate, producing an element of `S`. It is defined only on this bounded presentation and does not turn arbitrary ambient sets into constructible ones.
+**Construction** (`up`{.Agda}) Every index `m`{.Agda} of the presentation names a member of `sucV (α .fst)`{.Agda}. Since that set is constructible and `L` is transitive, the named member is constructible too. The map `up`{.Agda} keeps the set named by `m`{.Agda} and adds this certificate, which gives an element of `S`{.Agda}. It is defined only on this presentation and does not make arbitrary sets constructible.
 <!--zh-->
-呈现中的每个索引 `m` 都指名 `sucV (α .fst)` 的一个元素。这个后继已经证明可构造，而 `L` 具有传递性，所以被指名的元素也可构造。于是 `up` 保留 `m` 所指名的底层集合，并附上恰好由此得到的证书，从而产生 `S` 的元素。它只定义在这个有界呈现上，并不会把任意外围集合变成可构造集合。
+**构造** (`up`{.Agda}) 呈现的每个指标 `m`{.Agda} 命名 `sucV (α .fst)`{.Agda} 的一个成员。该集合可构造，且 `L` 是传递的，所以被命名的成员也是可构造的。映射 `up`{.Agda} 保留 `m`{.Agda} 所命名的集合，并添上这份证书，得到 `S`{.Agda} 的元素。它只在这个呈现上定义，并不使任意集合成为可构造的。
 <!--ja-->
-提示の各インデックス `m` は `sucV (α .fst)` の要素を名指す。この後続は構成可能であり、`L` は推移的なので、名指された要素も構成可能である。そこで `up` は、`m` が名指す底の集合を保ち、この事実から得た証明を添えて `S` の要素を作る。この写像はこの有界な提示上だけで定義され、任意の周囲の集合を構成可能集合へ変えるものではない。
+**構成** (`up`{.Agda}) 提示の各添字 `m`{.Agda} は `sucV (α .fst)`{.Agda} の要素を名指す。この集合は構成可能であり、`L` は推移的なので、名指された要素も構成可能である。写像 `up`{.Agda} は `m`{.Agda} が名指す集合を保ち、この証明書を加えて `S`{.Agda} の要素を作る。この提示の上でだけ定義され、任意の集合を構成可能にするわけではない。
 <!--/-->
 
 ```agda
   up : ⟪ sucV (α .fst) ⟫ → S
-  up m = ⟪ sucV (α .fst) ⟫↪ m
-       , isL-trans (member (sucV (α .fst)) m) hSucα
+  up m = ⟪ sucV (α .fst) ⟫↪ m , isL-trans (member (sucV (α .fst)) m) hSucα
 ```
 
 <!--en-->
-Ordinal membership orders these indices. Applying `ordSWO` to the ordinal `sucV (α .fst)` gives a strict well-order `w` on `⟪ sucV (α .fst) ⟫`: its comparison follows membership between the named sets, its trichotomy depends on `lem`, and its well-foundedness follows from regularity. Declaring the value opaque controls later unfolding without changing the relation, its laws, or the assumptions on which they rest.
+**Construction** (`w`{.Agda}) Ordinal membership orders the indices. Applying `ordSWO`{.Agda} to the ordinal `sucV (α .fst)`{.Agda} gives a strict well-order `w`{.Agda} on `⟪ sucV (α .fst) ⟫`{.Agda}. Its comparison follows membership between the named sets, its trichotomy is a sheaf existential, and its well-foundedness is sheafified accessibility. The value is declared `opaque`{.Agda}, so later proofs see the order only through its laws and the lemma below, not through the way it was built.
 <!--zh-->
-序数的成员关系为这些索引排序。把 `ordSWO` 应用于序数 `sucV (α .fst)`，便在 `⟪ sucV (α .fst) ⟫` 上得到严格良序 `w`：它依照所指集合之间的成员关系作比较，三歧性依赖 `lem`，良基性则来自正则公理。把这个值声明为不透明，只控制它在后续证明中是否展开，并不改变该关系、它的定律或这些定律所依赖的假设。
+**构造** (`w`{.Agda}) 序数的成员关系给指标定序。把 `ordSWO`{.Agda} 应用于序数 `sucV (α .fst)`{.Agda}，得到 `⟪ sucV (α .fst) ⟫`{.Agda} 上的严格良序 `w`{.Agda}。它的比较沿所命名集合之间的成员关系，三分律是层化存在量化，良基性是层化可及性。这个值声明为 `opaque`{.Agda}，所以之后的证明只通过它的定律和下面的引理来看这个序，而不通过它的构造方式。
 <!--ja-->
-順序数の所属によって、これらのインデックスを順序付ける。順序数 `sucV (α .fst)` に `ordSWO` を適用すると、`⟪ sucV (α .fst) ⟫` 上の狭義の整列順序 `w` が得られる。この比較は名指された集合どうしの所属に従い、三分性は `lem` に依存し、整礎性は正則性から従う。この値を不透明にする指定は、後の証明での展開を制御するだけであり、関係、その法則、あるいは法則が依存する仮定を変えない。
+**構成** (`w`{.Agda}) 順序数の帰属が添字を整列する。順序数 `sucV (α .fst)`{.Agda} に `ordSWO`{.Agda} を適用すると、`⟪ sucV (α .fst) ⟫`{.Agda} の上の狭義整列順序 `w`{.Agda} が得られる。その比較は名指された集合の間の帰属に従い、三分律は層化存在量化であり、整礎性は層化された到達可能性である。この値は `opaque`{.Agda} と宣言されるので、以後の証明はこの順序を、作られ方ではなくその法則と次の補題を通してだけ見る。
 <!--/-->
 
 ```agda
   opaque
-    w : SWO (⟪ sucV (α .fst) ⟫)
+    w : SWO♯ (⟪ sucV (α .fst) ⟫)
     w = ordSWO (sucV (α .fst)) (suc-ord oα)
 ```
 
 <!--en-->
-The usable description of this order is the path `w-lt`. For indices `m` and `n`, the proposition that `m` precedes `n` under `w` is identified with the proposition that the set named by `m` belongs to the set named by `n`. This is an equality of proposition types, not an equality of sets. It lets later proofs transport evidence in either direction between an index comparison and ordinal membership without unfolding the construction of the well-order.
+**Lemma** (`w-lt`{.Agda}) For indices `m`{.Agda} and `n`{.Agda}, the type saying that `m`{.Agda} precedes `n`{.Agda} in `w`{.Agda} equals the type saying that the set named by `m`{.Agda} belongs to the set named by `n`{.Agda}. This is an equality of types, not of sets. It lets a proof move evidence in either direction between a comparison of indices and ordinal membership, without unfolding the construction of the order.
 <!--zh-->
-路径 `w-lt` 给出这个次序的可用描述。对索引 `m` 与 `n`，「`m` 在 `w` 下先于 `n`」这一命题，与「`m` 所指集合属于 `n` 所指集合」这一命题相等。这是命题类型之间的相等，并非集合之间的相等。后续证明可沿这条路径双向传输证据，在索引比较与序数成员关系之间往返，同时无需展开良序的构造。
+**引理** (`w-lt`{.Agda}) 对指标 `m`{.Agda} 与 `n`{.Agda}，「在 `w`{.Agda} 中 `m`{.Agda} 先于 `n`{.Agda}」这个类型，等于「`m`{.Agda} 所命名的集合属于 `n`{.Agda} 所命名的集合」这个类型。这是类型之间的等式，而不是集合之间的等式。它使证明可以在指标的比较与序数的成员关系之间朝任一方向移动证据，而无需展开序的构造。
 <!--ja-->
-パス `w-lt` が、この順序の利用可能な記述を与える。インデックス `m` と `n` に対し、`w` のもとで `m` が `n` に先行するという命題は、`m` が名指す集合が `n` の名指す集合に属すという命題と同一視される。これは命題型どうしの等しさであり、集合どうしの等しさではない。後の証明はこのパスに沿って、インデックスの比較と順序数の所属の間で証拠を両方向に移せる。その際、整列順序を展開する必要はない。
+**補題** (`w-lt`{.Agda}) 添字 `m`{.Agda} と `n`{.Agda} について、`w`{.Agda} で `m`{.Agda} が `n`{.Agda} に先行するという型は、`m`{.Agda} が名指す集合が `n`{.Agda} が名指す集合に属するという型に等しい。これは型の等式であり、集合の等式ではない。これにより証明は、順序の構成を展開することなく、添字の比較と順序数の帰属の間で、どちらの向きにも証拠を移せる。
 <!--/-->
 
 ```agda
   opaque
     unfolding w
     w-lt : (m n : ⟪ sucV (α .fst) ⟫)
-         → let module W = SWO w in (m W.<∙ n) ≡ ⟨ ⟪ sucV (α .fst) ⟫↪ m ∈ˢ ⟪ sucV (α .fst) ⟫↪ n ⟩
+         → let module W = SWO♯ w in (m W.<∙ n) ≡ (⟪ sucV (α .fst) ⟫↪ m ∈ᵗ ⟪ sucV (α .fst) ⟫↪ n)
+```
+
+<!--en-->
+**Proof** The block unfolds `w`{.Agda}, so the two types agree by `refl`{.Agda}.
+<!--zh-->
+**证明** 这个块展开了 `w`{.Agda}，所以两个类型由 `refl`{.Agda} 相等。
+<!--ja-->
+**証明** このブロックは `w`{.Agda} を展開するので、二つの型は `refl`{.Agda} によって等しい。
+<!--/-->
+
+```agda
     w-lt m n = refl
 ```
 
 <!--en-->
-The search space has a distinguished index naming `α .fst`. The proof `self∈sucV (α .fst)` supplies membership of the ordinal in its set-theoretic successor, and `fiber` turns that membership into an index together with an equation describing its image. Although hierarchy membership is proposition-valued, the fiber of the presentation map is itself a proposition because the map is an embedding; truncation can therefore be eliminated into that unique fiber without invoking a choice principle. The term `self` is the recovered index, not the ordinal.
+The search space has a distinguished index naming `α`{.Agda}. The lemma `self∈sucV`{.Agda} gives the membership of `α .fst`{.Agda} in its successor, and `∈-asFiber`{.Agda} turns that membership into an actual index together with an equation describing what it names.
+
+**Construction** (`self`{.Agda} `self-eq`{.Agda})
+
+- `self`{.Agda} is the index. It is an index, not the ordinal.
+- `self-eq`{.Agda} says that the image of `self`{.Agda} under the presentation embedding is `α .fst`{.Agda}. The equation is between underlying sets. No equality of elements of `S`{.Agda} is claimed, since that would also have to identify their certificates of constructibility.
 <!--zh-->
-这个搜索空间有一个指名 `α .fst` 的特定索引。证明 `self∈sucV (α .fst)` 给出该序数属于其集合论后继，而 `fiber` 把这条成员关系化为一个索引以及描述其像的等式。层级中的成员关系虽然取命题值，但呈现映射是嵌入，所以它的纤维本身是命题；因此可以把截断消去到这个唯一纤维，而无须调用选择原理。`self` 是由此恢复的索引，并不是该序数。
+搜索空间有一个命名 `α`{.Agda} 的特殊指标。引理 `self∈sucV`{.Agda} 给出 `α .fst`{.Agda} 属于它的后继，`∈-asFiber`{.Agda} 把这个成员关系变成一个实际的指标，并附带一个等式描述它所命名的东西。
+
+**构造** (`self`{.Agda} `self-eq`{.Agda})
+
+- `self`{.Agda} 是这个指标。它是指标，而不是序数。
+- `self-eq`{.Agda} 说 `self`{.Agda} 在呈现嵌入下的像是 `α .fst`{.Agda}。该等式是[底层]{.gloss}集合之间的等式。这里没有断言 `S`{.Agda} 的元素相等，因为那还要求等同它们可构造性的证书。
 <!--ja-->
-この探索空間には、`α .fst` を名指す特定のインデックスがある。証明 `self∈sucV (α .fst)` は順序数がその集合論的後続に属すことを与え、`fiber` はその所属を、インデックスとその像を記述する等式の組へ変える。階層の所属は命題値であるが、提示写像は埋め込みなので、そのファイバー自体が命題である。したがって選択原理を用いずに、切り詰めをこの一意なファイバーへ消去できる。`self` はこうして復元されたインデックスであり、順序数そのものではない。
+探索空間には、`α`{.Agda} を名指す特別な添字がある。補題 `self∈sucV`{.Agda} は `α .fst`{.Agda} がその後者に属することを与え、`∈-asFiber`{.Agda} はその帰属を、それが名指すものを述べる等式とともに、実際の添字に変える。
+
+**構成** (`self`{.Agda} `self-eq`{.Agda})
+
+- `self`{.Agda} はその添字である。それは添字であって、順序数ではない。
+- `self-eq`{.Agda} は、`self`{.Agda} の提示の埋め込みによる像が `α .fst`{.Agda} であることを述べる。等式は基礎となる集合の間のものである。`S`{.Agda} の要素の等式は主張しない。それには構成可能性の証明書の同一視も要るからである。
 <!--/-->
 
 ```agda
   self : ⟪ sucV (α .fst) ⟫
-  self = fiber (sucV (α .fst)) (self∈sucV (α .fst)) .fst
-```
+  self = ∈-asFiber (self∈sucV (α .fst)) .fst
 
-<!--en-->
-The companion equation states exactly what `self` names: its image under the presentation map is `α .fst`. The equality is between underlying ambient sets. No equality of the corresponding elements of `S` is asserted here, since that would also have to identify their constructibility certificates. Together, `self` and `self-eq` give later searches a concrete index at which a property of `α` can be checked.
-<!--zh-->
-伴随等式准确说明 `self` 指名什么：它在呈现映射下的像等于 `α .fst`。这条相等发生在底层外围集合之间；此处没有断言相应 `S` 元素相等，因为那还需要处理两边的可构造性证书。`self` 与 `self-eq` 合在一起，为后续搜索提供一个可以检验 `α` 之性质的具体索引。
-<!--ja-->
-付随する等式は、`self` が何を名指すかを正確に述べる。提示写像によるその像は `α .fst` に等しくなる。この等式は底にある周囲の集合どうしのものであり、対応する `S` の要素どうしの等しさまでは主張しない。後者には構成可能性の証明も同一視する必要があるからである。`self` と `self-eq` を合わせると、後の探索で `α` の性質を調べるための具体的なインデックスが得られる。
-<!--/-->
-
-```agda
   self-eq : ⟪ sucV (α .fst) ⟫↪ self ≡ α .fst
-  self-eq = fiber (sucV (α .fst)) (self∈sucV (α .fst)) .snd
+  self-eq = ∈-asFiber (self∈sucV (α .fst)) .snd
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Internal injections and successor cardinals
+
+A constructible set `F`{.Agda} codes an injection from `a`{.Agda} to `b`{.Agda} through four conditions. Three of them are satisfaction judgments inside `L`, and in all three the environment lists `F`{.Agda} first and `a`{.Agda} second, so the graph sits at position zero and the domain at position one.
+
+- The graph is single-valued, by `svAt`{.Agda}: one input cannot have two unequal outputs.
+- The domain is exactly `a`{.Agda}, by `domAt`{.Agda}: the first coordinate of every pair-shaped entry belongs to `a`{.Agda}, and every member of `a`{.Agda} has an output.
+
+**Definition** (`InjCode`{.Agda}) The type `InjCode F a b`{.Agda} is a conjunction of four conditions. It retains the particular code `F`{.Agda}, so it carries data. The first two conditions are the judgments above.
 <!--zh-->
 ## 内部单射与后继基数
+
+可构造集合 `F`{.Agda} 通过四个条件编码一个从 `a`{.Agda} 到 `b`{.Agda} 的单射。其中三个是 `L` 内部的满足关系判断，在这三个判断中，环境都先列出 `F`{.Agda}，再列出 `a`{.Agda}，所以图在位置零，定义域在位置一。
+
+- 图是单值的，由 `svAt`{.Agda} 表达：一个输入不能有两个不相等的输出。
+- 定义域恰好是 `a`{.Agda}，由 `domAt`{.Agda} 表达：每个形如对的项的第一坐标都属于 `a`{.Agda}，而 `a`{.Agda} 的每个成员都有输出。
+
+**定义** (`InjCode`{.Agda}) 类型 `InjCode F a b`{.Agda} 是四个条件的合取。它保留了具体的编码 `F`{.Agda}，所以携带数据。前两个条件就是上面的判断。
 <!--ja-->
 ## 内部の単射と後続基数
-<!--/-->
 
-<!--en-->
-A concrete constructible set `F` begins to code an injection from `a` to `b` through three satisfaction conditions inside `L`. The first says that pair-shaped entries are single-valued: one input cannot have two unequal outputs. The second says that the domain is exactly `a`, in both directions: the first coordinate of every pair-shaped entry belongs to `a`, and every member of `a` merely has an output. The third says that the graph is injective: two entries with the same output have equal inputs. In all three judgments, the environment places `F` first and `a` second, and every unbounded quantifier ranges over `S`.
-<!--zh-->
-一个具体的可构造集合 `F`，首先通过 `L` 内部的三条满足条件来编码从 `a` 到 `b` 的单射。第一条说成对形状的条目具有单值性：同一输入不能有两个不相等的输出。第二条说定义域恰为 `a`，而且包含两个方向：每个成对形状条目的第一分量属于 `a`，`a` 的每个元素则仅仅存在某个输出。第三条说图具有单射性：输出相同的两个条目必有相等的输入。在三条判断中，环境都把 `F` 放在第一项、`a` 放在第二项，所有无界量词都遍历 `S`。
-<!--ja-->
-具体的な構成可能集合 `F` は、まず `L` の内部での三つの充足条件によって、`a` から `b` への単射を符号化する。第一の条件は、対の形をした項目が一価であること、つまり同じ入力が異なる二つの出力を持たないことを述べる。第二の条件は、定義域が正確に `a` であることを両方向に述べる。対の形をした各項目の第一成分は `a` に属し、`a` の各要素には出力が単に存在する。第三の条件はグラフの単射性、つまり出力が同じ二つの項目の入力が等しいことを述べる。三つの判断では、環境の第一項が `F`、第二項が `a` であり、すべての非有界量化子は `S` にわたる。
+構成可能集合 `F`{.Agda} は、四つの条件によって `a`{.Agda} から `b`{.Agda} への単射を符号化する。そのうち三つは `L` の内部での充足の判断であり、三つとも環境は `F`{.Agda} を先に、`a`{.Agda} を後に並べるので、グラフは位置零、定義域は位置一にある。
+
+- グラフは `svAt`{.Agda} により一価である。一つの入力が二つの異なる出力をもつことはない。
+- 定義域はちょうど `a`{.Agda} であり、`domAt`{.Agda} で表される。対の形をした各項目の第一座標は `a`{.Agda} に属し、`a`{.Agda} の各要素は出力をもつ。
+
+**定義** (`InjCode`{.Agda}) 型 `InjCode F a b`{.Agda} は四つの条件の連言である。具体的な符号 `F`{.Agda} を保つので、データを運ぶ。最初の二つの条件は上の判断である。
 <!--/-->
 
 ```agda
 InjCode : S → S → S → Type (ℓ-suc ℓ)
 InjCode F a b =
-    ⟨ (F ∷ a ∷ []) ⊨ svAt zero ⟩
-  × ⟨ (F ∷ a ∷ []) ⊨ domAt zero (suc zero) ⟩
-  × ⟨ (F ∷ a ∷ []) ⊨ injAt zero ⟩
+    ⟨ (F ∷ a ∷ []) ⊨ svAt zero ⟩♯
+  × ⟨ (F ∷ a ∷ []) ⊨ domAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
-The fourth condition is stated directly in the host. For any `x,y : S`, if the ordered pair of their underlying sets belongs to the underlying graph, then the underlying output belongs to `b`. Thus `b` is a codomain bound for the values; the condition does not say that every member of `b` is attained. Nor does `InjCode` assert that every member of `F` is an ordered pair. Its conditions inspect pair-shaped members, so additional members of another shape do not affect the function read from the code. This host-level range condition must therefore be distinguished from the preceding three object-language satisfaction judgments.
+The third condition is injectivity, by `injAt`{.Agda}: two entries with the same output have equal inputs. The fourth is stated directly in the ambient type theory. For any `x`{.Agda} and `y`{.Agda} in `S`{.Agda}, if the pair of their underlying sets belongs to the graph, then the underlying set of `y`{.Agda} belongs to `b`{.Agda}. Thus `b`{.Agda} bounds the values, and the condition does not say that every member of `b`{.Agda} is attained. Nor does `InjCode`{.Agda} assert that every member of `F`{.Agda} is an ordered pair. The conditions inspect only pair-shaped members, so other members of `F`{.Agda} do not affect the function that the code gives.
 <!--zh-->
-第四条条件直接在宿主中陈述。对任意 `x,y : S`，若它们的底层集合组成的有序对属于底层图，则底层输出属于 `b`。因此，`b` 是所有取值的陪域上界；条件并不说 `b` 的每个元素都被取到。`InjCode` 也没有断言 `F` 的每个元素都是有序对。它的条件只检查成对形状的元素，所以其他形状的附加元素不会影响从图码读出的函数。这个宿主层的值域约束必须与前三条对象语言满足判断区分开来。
+第三个条件是单射性，由 `injAt`{.Agda} 表达：输出相同的两项，输入也相等。第四个条件直接在外围的类型论中陈述。对 `S`{.Agda} 中任意的 `x`{.Agda} 与 `y`{.Agda}，若它们的[底层]{.gloss}集合所成的对属于该图，则 `y`{.Agda} 的[底层]{.gloss}集合属于 `b`{.Agda}。因此 `b`{.Agda} 是取值的界，这个条件并不说 `b`{.Agda} 的每个成员都被取到。`InjCode`{.Agda} 也不断言 `F`{.Agda} 的每个成员都是有序对。这些条件只检查形如对的成员，所以 `F`{.Agda} 的其他成员不影响编码所给出的函数。
 <!--ja-->
-第四の条件はホストで直接述べられる。任意の `x,y : S` に対し、底にある集合の順序対が底のグラフに属すなら、底にある出力は `b` に属する。したがって `b` は値の終域となる上界であり、`b` のすべての要素が値として取られるとは述べない。また `InjCode` は、`F` のすべての要素が順序対であるとも主張しない。その条件が調べるのは対の形をした要素だけなので、別の形をした余分な要素は符号から読み出される関数に影響しない。このホストレベルの値域条件は、先の三つの対象言語における充足の判断と区別する必要がある。
+第三の条件は `injAt`{.Agda} による単射性であり、出力が同じ二つの項目は入力も等しい。第四の条件は外側の型理論で直接述べられる。`S`{.Agda} の任意の `x`{.Agda} と `y`{.Agda} について、それらの基礎となる集合の対がグラフに属するなら、`y`{.Agda} の基礎となる集合は `b`{.Agda} に属する。したがって `b`{.Agda} は値の上界であり、この条件は `b`{.Agda} のすべての要素が値として取られることを述べない。また `InjCode`{.Agda} は、`F`{.Agda} のすべての要素が順序対であるとも主張しない。条件は対の形をした要素だけを調べるので、`F`{.Agda} の他の要素は、符号が与える関数に影響しない。
 <!--/-->
 
 ```agda
-  × ((x y : S) → ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩ → ⟨ y .fst ∈ b .fst ⟩)
+  × ⟨ (F ∷ a ∷ []) ⊨ injAt zero ⟩♯
+  × ((x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ b .fst)
 ```
 
 <!--en-->
-`InjL a b` forgets which concrete graph supplies these four conditions. It is the propositional truncation of the dependent pair consisting of `F` and `InjCode F a b`, so it states merely that a coded injection from `a` to `b` exists inside `L`. A particular graph or host-level function cannot be projected from it. It may be opened locally only when the target is a proposition; later constructions that compose or transform injections work with the graph inside such a branch and place the resulting graph back under truncation. The direction is part of the statement: `InjL a b` says nothing by itself about `InjL b a`.
+**Definition** (`InjL`{.Agda}) The type `InjL a b`{.Agda} forgets which graph supplies the four conditions. It is the sheaf existential of a pair of a set `F`{.Agda} and a proof of `InjCode F a b`{.Agda}. It states that a coded injection from `a`{.Agda} to `b`{.Agda} exists inside `L`, and no particular graph or function can be projected from it. It can be opened locally when the goal is a null proposition, and a construction that composes or transforms injections works with the graph inside such a branch and places the resulting graph back under the sheaf existential. The direction is part of the statement: `InjL a b`{.Agda} says nothing about `InjL b a`{.Agda}.
 <!--zh-->
-`InjL a b` 忘去是哪一个具体图满足这四条条件。它是依值对「`F` 与 `InjCode F a b`」的命题截断，所以只断言在 `L` 内部存在从 `a` 到 `b` 的编码单射。无法从中投影出特定图或宿主层函数。只有当目标是命题时，才能在局部分支中打开它；后续对单射作复合或变换的构造，会在这样的分支内使用图，再把所得图放回命题截断。方向也是陈述的一部分：`InjL a b` 本身并不蕴含 `InjL b a`。
+**定义** (`InjL`{.Agda}) 类型 `InjL a b`{.Agda} 忘掉是哪个图提供这四个条件。它是由集合 `F`{.Agda} 与 `InjCode F a b`{.Agda} 的证明构成的序对的层化存在量化。它陈述 `L` 内部存在一个从 `a`{.Agda} 到 `b`{.Agda} 的编码单射，却不能从中投影出任何具体的图或函数。当目标是零化命题时，可以局部地打开它；复合或变换单射的构造在这样的分支内部使用图，再把得到的图放回层化存在量化之下。方向是陈述的一部分：`InjL a b`{.Agda} 对 `InjL b a`{.Agda} 什么也没说。
 <!--ja-->
-`InjL a b` は、四つの条件をどの具体的なグラフが満たすかを忘れる。これは `F` と `InjCode F a b` からなる依存対の命題的切り詰めなので、`L` の内部に `a` から `b` への符号化された単射が単に存在することだけを述べる。特定のグラフやホストレベルの関数を射影することはできない。これを局所的に開けるのは目標が命題である場合だけである。後で単射を合成したり変換したりする構成は、そのような枝の中でグラフを使い、得られたグラフを再び命題的切り詰めに入れる。向きも主張の一部であり、`InjL a b` だけから `InjL b a` は何も分からない。
+**定義** (`InjL`{.Agda}) 型 `InjL a b`{.Agda} は、どのグラフが四つの条件を供給するかを忘れる。それは集合 `F`{.Agda} と `InjCode F a b`{.Agda} の証明との対の層化存在量化である。これは `L` の内部に `a`{.Agda} から `b`{.Agda} への符号化された単射が存在することを述べるが、そこから特定のグラフや関数を射影することはできない。ゴールが零化命題のときには局所的に開くことができ、単射を合成したり変換したりする構成は、そのような分岐の内部でグラフを扱い、得られたグラフを層化存在量化の下に戻す。向きは主張の一部であり、`InjL a b`{.Agda} は `InjL b a`{.Agda} について何も述べない。
 <!--/-->
 
 ```agda
 InjL : S → S → Type (ℓ-suc ℓ)
-InjL a b = ∥ Σ[ F ∶ S ] InjCode F a b ∥₁
+InjL a b = ∥ Σ[ F ∶ S ] InjCode F a b ∥♯[ ℓ ]
 ```
 
 <!--en-->
-For an ordinal `κ`, cardinality is expressed by initiality. Every member `δ`
-of a von Neumann ordinal is a smaller ordinal, and `IsCardinalL κ` refutes the
-propositionally truncated existence of a constructible graph satisfying
-`InjCode F κ δ`. In the notation just defined, it rules out `InjL κ δ`; it
-does not rule out `InjL δ κ`. These are internal coded-injection propositions,
-not instances of the host-level type `_↪_`, and the latter cannot in general be
-extracted from their truncations. The definition can also be formed for a
-general constructible set and contains no proof that `κ` is an ordinal; later
-uses supply `IsOrd (κ .fst)` separately before giving it the initial-ordinal
-interpretation. Since a refutation has the empty type as its target, any needed
-elimination of the propositional truncation is legitimate.
+**Definition** (`IsCardinalL`{.Agda}) A cardinal is an initial ordinal, an ordinal that admits no injection into a smaller one. For an ordinal `κ`{.Agda}, every member `δ`{.Agda} is a smaller ordinal, and `IsCardinalL κ`{.Agda} refutes `InjL κ δ`{.Agda} for each such `δ`{.Agda}. It does not refute `InjL δ κ`{.Agda}. These are internal statements about coded injections, not instances of the type `_↪_`{.Agda}, and the latter cannot in general be extracted from the former. The definition makes sense for any constructible set and does not contain a proof that `κ`{.Agda} is an ordinal, so later uses supply `IsOrd (κ .fst)`{.Agda} separately. The target of the refutation is the empty type, which is a null proposition, so the sheaf existential in `InjL κ δ`{.Agda} can always be eliminated.
 <!--zh-->
-当 `κ` 是序数时，基数性由初始性表达。冯·诺伊曼序数的每个元素 `δ` 都是更小的序数，而 `IsCardinalL κ` 反驳「存在满足 `InjCode F κ δ` 的可构造图」这一命题截断。用刚定义的记号说，它排除 `InjL κ δ`，并不排除 `InjL δ κ`。这两个都是内部编码单射的命题，不是宿主层类型 `_↪_` 的实例；一般也不能从它们的截断中抽取后一种宿主层单射。这一定义也可对一般可构造集合形成，其中没有 `κ` 为序数的证明；后续使用处会另行提供 `IsOrd (κ .fst)`，然后才作初始序数的解释。由于反驳以空类型为目标，所需的命题截断消去是正当的。
+**定义** (`IsCardinalL`{.Agda}) 基数是初始序数，即不能单射到更小序数中的序数。对序数 `κ`{.Agda}，它的每个成员 `δ`{.Agda} 都是更小的序数，而 `IsCardinalL κ`{.Agda} 对每个这样的 `δ`{.Agda} 反驳 `InjL κ δ`{.Agda}。它并不反驳 `InjL δ κ`{.Agda}。这些是关于编码单射的内部陈述，不是类型 `_↪_`{.Agda} 的实例，后者一般不能从前者提取出来。这个定义对任意可构造集合都有意义，其中不含「`κ`{.Agda} 是序数」的证明，所以之后的使用需要另外提供 `IsOrd (κ .fst)`{.Agda}。反驳的目标是空类型，它是零化命题，所以 `InjL κ δ`{.Agda} 中的层化存在量化总可以消去。
 <!--ja-->
-`κ` が順序数であるとき、基数性は始順序数であることによって表される。von Neumann 順序数の各要素 `δ` はより小さい順序数であり、`IsCardinalL κ` は、`InjCode F κ δ` を満たす構成可能なグラフが存在するという命題的切り詰めを反証する。直前の記法で言えば、排除されるのは `InjL κ δ` であり、`InjL δ κ` ではない。これらは内部の符号化された単射を表す命題であって、ホストレベルの型 `_↪_` の実例ではなく、その切り詰めから後者のホストレベルの単射を一般に取り出すこともできない。この定義は一般の構成可能集合についても形成でき、`κ` が順序数であるという証明を含まない。後の使用箇所では `IsOrd (κ .fst)` を別に与えてから、始順序数として解釈する。反証の行き先は空型なので、必要となる命題的切り詰めの消去は正当である。
+**定義** (`IsCardinalL`{.Agda}) 基数は始順序数、すなわちより小さい順序数への単射をもたない順序数である。順序数 `κ`{.Agda} について、その各要素 `δ`{.Agda} はより小さい順序数であり、`IsCardinalL κ`{.Agda} はそのような `δ`{.Agda} のそれぞれについて `InjL κ δ`{.Agda} を反駁する。`InjL δ κ`{.Agda} は反駁しない。これらは符号化された単射についての内部の主張であり、型 `_↪_`{.Agda} の実例ではなく、後者を前者から取り出すことは一般にはできない。この定義は任意の構成可能集合に対して意味をもち、`κ`{.Agda} が順序数であることの証明を含まないので、以後の使用では `IsOrd (κ .fst)`{.Agda} を別に供給する。反駁の対象は空型であり、それは零化命題なので、`InjL κ δ`{.Agda} の層化存在量化は常に除去できる。
 <!--/-->
 
 ```agda
 IsCardinalL : S → Type (ℓ-suc ℓ)
-IsCardinalL κ =
-  (δ : S) → ⟨ δ .fst ∈ κ .fst ⟩
-          → (∥ Σ[ F ∶ S ] InjCode F κ δ ∥₁ → ⊥₀)
+IsCardinalL κ = (δ : S) → δ .fst ∈ᵗ κ .fst → (InjL κ δ → ⊥₀)
 ```
 
 <!--en-->
-The arguments of `SuccCardL δ κ` are ordered so that `δ` is the proposed successor cardinal and `κ` is the object it lies above. The first three clauses say that the underlying set of `δ` is an ordinal, that `δ` satisfies the initiality predicate, and that `κ ∈ δ`, hence that `δ` lies strictly above `κ` in the ordinal setting. These clauses describe a property of a given pair and do not produce such a `δ`; they also do not require `κ` itself to be an ordinal or a cardinal. The continuation adds the remaining global minimality clause. No `sucV` occurs here: a successor cardinal is not the set-theoretic successor `κ ∪ {κ}`.
+**Definition** (`SuccCardL`{.Agda}) The arguments of `SuccCardL δ κ`{.Agda} are ordered so that `δ`{.Agda} is the proposed successor cardinal and `κ`{.Agda} is the set below it. The first three clauses say that the underlying set of `δ`{.Agda} is an ordinal, that `δ`{.Agda} is a cardinal, and that `κ`{.Agda} belongs to `δ`{.Agda}, so that `δ`{.Agda} lies strictly above `κ`{.Agda}. They do not require `κ`{.Agda} itself to be an ordinal or a cardinal.
 <!--zh-->
-`SuccCardL δ κ` 的参数次序规定，`δ` 是候选后继基数，`κ` 是它所超越的对象。前三个条款分别说：`δ` 的底层集合是序数，`δ` 满足初始性谓词，并且 `κ ∈ δ`；在序数语境中，最后一点表示 `δ` 严格大于 `κ`。这些条款只描述给定一对对象的性质，并不产生这样的 `δ`，也不要求 `κ` 本身是序数或基数。定义的最后一个条款还会加入全局最小性。这里没有出现 `sucV`：后继基数不是集合论后继 `κ ∪ {κ}`。
+**定义** (`SuccCardL`{.Agda}) `SuccCardL δ κ`{.Agda} 的参数次序是：`δ`{.Agda} 是被提议的后继基数，`κ`{.Agda} 是它下面的集合。前三个条款说：`δ`{.Agda} 的[底层]{.gloss}集合是序数，`δ`{.Agda} 是基数，`κ`{.Agda} 属于 `δ`{.Agda}，从而 `δ`{.Agda} 严格高于 `κ`{.Agda}。它们并不要求 `κ`{.Agda} 本身是序数或基数。
 <!--ja-->
-`SuccCardL δ κ` の引数の順序では、`δ` が候補となる後続基数であり、`κ` がそれより下にある対象である。最初の三条件は、`δ` の底にある集合が順序数であること、`δ` が始順序数を表す述語を満たすこと、そして `κ ∈ δ`、すなわち順序数の文脈で `δ` が `κ` より真に大きいことを述べる。これらは与えられた対の性質を記述するだけで、そのような `δ` を作るものではなく、`κ` 自身が順序数や基数であることも要求しない。定義の最後の条件が、さらに大域的な最小性を加える。ここに `sucV` は現れない。後続基数は集合論的後続 `κ ∪ {κ}` ではない。
+**定義** (`SuccCardL`{.Agda}) `SuccCardL δ κ`{.Agda} の引数は、`δ`{.Agda} が提案される後続基数で、`κ`{.Agda} がその下にある集合となるように並べる。最初の三つの条項は、`δ`{.Agda} の基礎となる集合が順序数であること、`δ`{.Agda} が基数であること、`κ`{.Agda} が `δ`{.Agda} に属することを述べ、したがって `δ`{.Agda} は `κ`{.Agda} より真に上にある。これらは `κ`{.Agda} 自身が順序数や基数であることは要求しない。
 <!--/-->
 
 ```agda
@@ -366,24 +321,37 @@ SuccCardL : S → S → Type (ℓ-suc ℓ)
 SuccCardL δ κ =
     IsOrd (δ .fst)
   × IsCardinalL δ
-  × ⟨ κ .fst ∈ δ .fst ⟩
+  × (κ .fst ∈ᵗ δ .fst)
 ```
 
 <!--en-->
-The final field expresses minimality among all internal ordinal cardinals above `κ`. Given any `c : S` whose underlying set is an ordinal, which satisfies `IsCardinalL c`, and which contains `κ`, it returns the internal inclusion `δ ⊆ˢ c`. The first field has already established that `δ` is an ordinal, so inclusion is the non-strict ordinal comparison: `δ` lies at or below every such `c`. Inclusion rather than membership is essential here, since the conclusion must also hold when `c` is `δ` itself. Both the quantifier over `S` and `_⊆ˢ_` belong to the constructible carrier, so this is minimality among the candidates visible in `L`. The field assumes only `κ ∈ c`; hypotheses saying that `κ` is itself an ordinal and an internal cardinal are supplied at the theorems that use this predicate.
+The last clause is minimality among the internal cardinals above `κ`{.Agda}. For any `c : S`{.Agda} whose underlying set is an ordinal, which satisfies `IsCardinalL c`{.Agda} and contains `κ`{.Agda}, it returns the internal inclusion `δ ⊆ˢ c`{.Agda}. Since `δ`{.Agda} is an ordinal, inclusion is the non-strict order, so `δ`{.Agda} lies at or below every such `c`{.Agda}. Inclusion rather than membership is essential, because the conclusion must hold when `c`{.Agda} is `δ`{.Agda} itself. The quantifier over `S`{.Agda} and the relation `_⊆ˢ_`{.Agda} both belong to the constructible carrier, so this is minimality among the candidates visible in `L`.
 
-No injection graph is constructed by this field. `InjCode F a b` retains a particular constructible code `F` together with its four injection conditions, whereas `InjL a b` is the propositional truncation `∥ Σ[ F ∶ S ] InjCode F a b ∥₁`. Thus the hypothesis `IsCardinalL c`, when combined with the ordinal hypothesis on `c`, says that `c` cannot merely admit such a coded injection into any smaller ordinal belonging to it. `SuccCardL δ κ` is itself an untruncated property of the fixed pair `δ, κ`: it neither proves that a suitable `δ` exists nor chooses one. Later, `succCardExists` proves the propositionally truncated existence of such a `δ` when `κ` is an ordinal internal cardinal and is not finite, using only the module's assumption `LEM (ℓ-suc ℓ)`. The set-theoretic successor `sucV` does not occur in this definition.
+The predicate `SuccCardL δ κ`{.Agda} is a property of the fixed pair. It neither proves that a suitable `δ`{.Agda} exists nor chooses one. The set-theoretic successor `sucV`{.Agda} does not occur: a successor cardinal is not the set κ ∪ {κ}.
 <!--zh-->
-最后一个字段表达 `κ` 之上所有内部序数基数中的最小性。给定任意 `c : S`，若其底层集合是序数，满足 `IsCardinalL c`，且包含 `κ`，该字段就给出内部包含 `δ ⊆ˢ c`。第一个字段已经说明 `δ` 是序数，因此包含关系在此就是序数的非严格比较：`δ` 不大于每个这样的 `c`。结论使用包含而非成员关系，因为它还必须适用于 `c` 就是 `δ` 的情形。对 `S` 的量化与 `_⊆ˢ_` 都作用于可构造载体，所以这是 `L` 中可见候选者之间的最小性。该字段对 `κ` 只假设 `κ ∈ c`；断言 `κ` 本身是序数和内部基数的假设，由使用这个谓词的各定理提供。
+最后一个条款是在 `κ`{.Agda} 之上的内部基数中的极小性。对任意 `c : S`{.Agda}，若其[底层]{.gloss}集合是序数，满足 `IsCardinalL c`{.Agda} 且包含 `κ`{.Agda}，它就返回内部的包含 `δ ⊆ˢ c`{.Agda}。由于 `δ`{.Agda} 是序数，包含就是非严格序，所以 `δ`{.Agda} 位于每个这样的 `c`{.Agda} 之下或与之相等。这里必须用包含而不是成员关系，因为当 `c`{.Agda} 就是 `δ`{.Agda} 自身时结论也必须成立。对 `S`{.Agda} 的量词和关系 `_⊆ˢ_`{.Agda} 都属于可构造的载体，所以这是在 `L` 中可见的候选者里的极小性。
 
-这个字段不构造任何单射图。`InjCode F a b` 保留一个特定的可构造码 `F` 及其四项单射条件，而 `InjL a b` 是 `∥ Σ[ F ∶ S ] InjCode F a b ∥₁` 的命题截断。因此，把假设 `IsCardinalL c` 与 `c` 的序数性合在一起，它说的是：不存在从 `c` 到其任一较小序数元素的 `InjL` 单射。`SuccCardL δ κ` 本身是固定之对 `δ, κ` 的未截断性质：它既不证明合适的 `δ` 存在，也不选定一个 `δ`。后文的 `succCardExists` 在 `κ` 是序数内部基数且不是有限序数时，证明这种 `δ` 的命题截断存在性；所用的经典假设仍只是模块参数 `LEM (ℓ-suc ℓ)`。集合论后继 `sucV` 并未出现在这个定义中。
+谓词 `SuccCardL δ κ`{.Agda} 是固定的一对对象的性质。它既不证明合适的 `δ`{.Agda} 存在，也不选取一个。集合论后继 `sucV`{.Agda} 并不出现：后继基数不是集合 κ ∪ {κ}。
 <!--ja-->
-最後のフィールドは、`κ` より大きい内部順序数基数全体の中での最小性を表す。基礎集合が順序数で、`IsCardinalL c` を満たし、`κ` を含む任意の `c : S` を与えると、このフィールドは内部の包含 `δ ⊆ˢ c` を返す。第一のフィールドによって `δ` も順序数であることが分かっているので、ここで包含は順序数の非狭義の比較である。すなわち、`δ` はそのようなすべての `c` 以下である。結論が所属ではなく包含になっているのは、`c` が `δ` 自身である場合も扱う必要があるからである。`S` 上の量化と `_⊆ˢ_` はどちらも構成可能な台に対するものなので、これは `L` に見える候補の中での最小性である。このフィールドが `κ` について仮定するのは `κ ∈ c` だけである。`κ` 自身の順序数性と内部基数性は、この述語を用いる各定理で仮定される。
+最後の条項は、`κ`{.Agda} より上にある内部の基数の中での極小性である。基礎となる集合が順序数で、`IsCardinalL c`{.Agda} を満たし、`κ`{.Agda} を含む任意の `c : S`{.Agda} について、内部の包含 `δ ⊆ˢ c`{.Agda} を返す。`δ`{.Agda} は順序数なので包含は非狭義の順序であり、`δ`{.Agda} はそのような `c`{.Agda} のどれよりも下にあるか、それに等しい。帰属ではなく包含が本質的なのは、`c`{.Agda} が `δ`{.Agda} 自身のときにも結論が成り立たなければならないからである。`S`{.Agda} に対する量化子と関係 `_⊆ˢ_`{.Agda} はともに構成可能な台に属するので、これは `L` の中で見える候補の中での極小性である。
 
-このフィールドは単射のグラフを構成しない。`InjCode F a b` は特定の構成可能な符号 `F` と単射の四条件を保持するが、`InjL a b` は `∥ Σ[ F ∶ S ] InjCode F a b ∥₁` という命題的切り詰めである。したがって、`IsCardinalL c` と `c` の順序数性を合わせた仮定は、`c` からその要素であるより小さな順序数への `InjL` 単射が存在しないことを述べる。`SuccCardL δ κ` 自体は、固定された対 `δ, κ` に関する切り詰められていない性質である。適切な `δ` の存在を証明せず、特定の `δ` も選ばない。後の `succCardExists` は、`κ` が順序数である内部基数であり、有限順序数ではないとき、そのような `δ` の存在を命題的切り詰めの下で証明する。そこで用いる古典的仮定は、このモジュールのパラメータ `LEM (ℓ-suc ℓ)` だけである。集合論的後続 `sucV` はこの定義に現れない。
+述語 `SuccCardL δ κ`{.Agda} は、固定された対の性質である。適切な `δ`{.Agda} が存在することを証明するものでも、一つを選ぶものでもない。集合論的な後者 `sucV`{.Agda} は現れない。後続基数は集合 κ ∪ {κ} ではない。
 <!--/-->
 
 ```agda
-  × ((c : S) → IsOrd (c .fst) → IsCardinalL c → ⟨ κ .fst ∈ c .fst ⟩
-             → ⟨ δ ⊆ˢ c ⟩)
+  × ((c : S) → IsOrd (c .fst) → IsCardinalL c → κ .fst ∈ᵗ c .fst → ⟨ δ ⊆ˢ c ⟩♯)
 ```
+
+<!--en-->
+## Recap
+
+The chapter compares sets in two ways. The type `X ↪ Y`{.Agda} compares small types by concrete injective functions. Inside `L`, the code `InjCode`{.Agda} of a constructible graph carries three satisfaction judgments, `svAt`{.Agda}, `domAt`{.Agda} and `injAt`{.Agda}, and a range bound, and `InjL`{.Agda} keeps only the sheaf existential of such a code. A cardinal `IsCardinalL`{.Agda} is a set that admits no coded injection into any of its members, and `SuccCardL`{.Agda} singles out the least cardinal above a given set by inclusion. The module `LeastCardInjL`{.Agda} provides the bounded search space for ordinals, the canonical presentation of the successor of `α`{.Agda}, with the elements `up`{.Agda}, the order `w`{.Agda} and its description `w-lt`{.Agda}, and the index `self`{.Agda}. Thus both the notion of cardinal and the room to search for it are in place inside `L`.
+<!--zh-->
+## 小结
+
+本章用两种方式比较集合。类型 `X ↪ Y`{.Agda} 用具体的单射函数比较小类型。在 `L` 内部，可构造图的编码 `InjCode`{.Agda} 携带三个满足关系判断 `svAt`{.Agda}、`domAt`{.Agda}、`injAt`{.Agda} 以及一个值域的界，而 `InjL`{.Agda} 只保留这种编码的层化存在量化。基数 `IsCardinalL`{.Agda} 是不能编码单射到自己任何成员中的集合，`SuccCardL`{.Agda} 用包含挑出给定集合之上最小的基数。模块 `LeastCardInjL`{.Agda} 提供序数的有界搜索空间，即 `α`{.Agda} 的后继的典范呈现，连同元素 `up`{.Agda}、序 `w`{.Agda} 及其描述 `w-lt`{.Agda} 和指标 `self`{.Agda}。因此基数的概念，以及搜索它的空间，都已在 `L` 内部就位。
+<!--ja-->
+## まとめ
+
+本章は集合を二通りに比べる。型 `X ↪ Y`{.Agda} は、具体的な単射関数によって小さな型を比べる。`L` の内部では、構成可能グラフの符号 `InjCode`{.Agda} が三つの充足の判断 `svAt`{.Agda}、`domAt`{.Agda}、`injAt`{.Agda} と値域の上界を運び、`InjL`{.Agda} はそのような符号の層化存在量化だけを保つ。基数 `IsCardinalL`{.Agda} は、自分のどの要素への符号化された単射ももたない集合であり、`SuccCardL`{.Agda} は包含によって、与えられた集合の上にある最小の基数を取り出す。モジュール `LeastCardInjL`{.Agda} は順序数の有界な探索空間、すなわち `α`{.Agda} の後者の正準な提示を、要素 `up`{.Agda}、順序 `w`{.Agda} とその記述 `w-lt`{.Agda}、添字 `self`{.Agda} とともに与える。こうして基数の概念と、それを探す余地の両方が `L` の内部に備わった。
+<!--/-->

@@ -417,7 +417,7 @@ compound; no Japanese source found, kept tentative.
 zh 诞生层 / ja 誕生段階. The ordinal a constructible set is carved over.
 The compound is project-specific, not a claimed standard term. Updated after
 owner approval on 2026-09-10: Chinese stage is 层，with direct evidence for L_α
-from Yang Ruizhi; universe level remains 宇宙层级 and the whole hierarchy 层级.
+from Yang Ruizhi; universe level remains 宇宙层级 and the whole hierarchy 层级. (Superseded 2026-10-08: universe level is now 宇宙等级.)
 See [stage-level-hierarchy.md](stage-level-hierarchy.md) for the evidence and
 index/object distinction. Japanese 誕生段階 is unchanged.
 
@@ -639,7 +639,7 @@ LITERATURE** (project vocabulary, internally consistent).
 
 #### propositional resizing
 
-zh 命题换级 / ja 命題リサイズ. The note marks this tentative (owner review).
+zh 命题换级 / ja 命題リサイズ. The note marks this tentative (owner review). (Superseded 2026-10-08: zh 命题降级.)
 No established Chinese rendering found for propositional resizing (Chinese
 HoTT materials leave it in English；命题分阶 in Russell's ramified type theory
 is a different concept, order not universe level). **IDIOM, NO LITERATURE** , 

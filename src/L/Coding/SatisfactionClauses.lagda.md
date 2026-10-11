@@ -12,96 +12,83 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-There are two levels in this description. Agda supplies the metatheory in which the construction is checked, while the formulas constructed below belong to the first-order language of the constructible structure. The chapter assumes no excluded middle: it only assembles formulas from intuitionistically valid operations and proves a syntactic boundedness statement.
+This chapter writes `tableAt`{.Agda}, a bounded formula stating that a candidate table of keys and values obeys the ten constructor clauses of satisfaction together with conditions on its domain, and shows with `Δ₀-tableAt`{.Agda} that it is bounded. The formula says only what a table must satisfy; it asserts neither that such a table exists nor that it is unique. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-这项描述涉及两个层次。Agda 提供检查构造的元理论，而下文构造的公式属于可构造结构的一阶对象语言。本章不假设排中律：它只用直觉主义有效的运算组合公式，并证明一项句法有界性陈述。
+本章写出 `tableAt`{.Agda}，这是一条有界公式，说由键与取值构成的候选表服从满足关系的十条构造子子句以及关于其定义域的条件，并用 `Δ₀-tableAt`{.Agda} 证明它是有界的。该公式只陈述表必须满足的条件，既不断言这样的表存在，也不断言它唯一。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-この記述には二つの水準がある。Agda は構成を検査するメタ理論を与え、以下で組み立てる論理式は構成可能な構造の一階対象言語に属する。本章は排中律を仮定しない。直観主義的に妥当な演算から論理式を組み立て、構文上の有界性を示すだけだからである。
+本章は有界な論理式 `tableAt`{.Agda} を書き下す。これは、鍵と値からなる候補の表が、充足関係の十個の構成子の節と、その定義域についての条件に従うことを述べるものであり、`Δ₀-tableAt`{.Agda} によってそれが有界であることを示す。この式は表が満たすべき条件を述べるだけであり、そのような表が存在することも、一意であることも主張しない。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionClauses {ℓ : Level} where
+module L.Coding.SatisfactionClauses {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import L.Constructible {ℓ} using ( 𝒮ʟ )
-open import L.Coding.Model {ℓ} using ( prAtL )
-open import L.Coding.Expressions {ℓ} using ( sucAtL; consAtL )
-open import L.Coding.Quantification {ℓ} using
-  ( f0; f1; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; i12; i14; i16; i17; i19; sh
-  ; sndEx; sndAll; bothEx; bothAll; bigAnd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL )
+open import L.Coding.Expressions {ℓ} Ω♯r using
+  ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
+open import L.Coding.Quantification {ℓ} Ω♯r using
+  ( f0; f1; i12; i14; i16; i17; i19; sndEx; sndAll; bothEx; bothAll; bigAnd )
 ```
 
 <!--en-->
+## A table of keys and values
 
-The object language cannot invoke the host language's recursion on formulas. It therefore needs a bounded description of the graph that recursion should produce. This chapter treats `T` as a candidate relation of formula keys and environment sets, and asks which local equations each matching entry must obey. The answer consists of ten constructor clauses and two conditions on the first projection of `T`; semantic correctness, uniqueness, closure of the code domain, and existence of canonical data require further arguments.
+The recursion that defines satisfaction runs over formulas, and a formula of the object language cannot call it. What a formula can do is describe the graph of that recursion: a set `T`{.Agda} whose entries pair a key, which stands for a formula with its arity, with a value, which should be the set of environments of that arity satisfying the formula. This chapter writes the formula that says a set has the properties of such a graph. The sets involved are members of the constructible universe, so the formula is over its carrier `S`{.Agda}, with one variable position for each set it mentions: the table `T`{.Agda}, a bounding set `w`{.Agda} for the unbounded quantifiers of the coded formulas, the set `C`{.Agda} of keys, the tower `E`{.Agda} of environment sets, and ten positions `N`{.Agda} that hold the numerals tagging the ten constructors.
+
+Everything is built from ordered pairs, which a bounded formula recognizes with `prAtL`{.Agda}. An entry of the tower `E`{.Agda} pairs an arity `ar`{.Agda} with a set `F`{.Agda} of environments of that arity. A key `c`{.Agda} pairs an arity with the code `p`{.Agda} of a formula, and the code `p`{.Agda} pairs the tag of a constructor with the payload `r`{.Agda}, the data that depends on the constructor. An entry of the table `T`{.Agda} pairs a key `c`{.Agda} with its value `yc`{.Agda}. The formula reads these entries as given; it does not check that `E`{.Agda} contains the right environment sets.
+
+Variable positions are de Bruijn indices in `Fin j`{.Agda}. The names `i0`{.Agda}, `i1`{.Agda} and so on denote the innermost positions, and `sh k`{.Agda} moves an outer position past `k`{.Agda} new binders, so every formula below has to point its shifts at the intended sets. We first open the carrier `S`{.Agda}.
 <!--zh-->
+## 键与值的表
 
-对象语言不能直接调用宿主语言中关于公式的递归，因此需要用有界方式描述该递归应产生的图。本章把 `T` 视为由公式键与环境集组成的候选关系，并追问每个匹配条目应服从哪些局部方程。答案由十条构造子子句和关于 `T` 第一投影的两项条件组成；语义正确性、唯一性、码域闭包以及典范数据的存在都还需要后续论证。
+定义满足关系的递归以公式为对象，而对象语言的公式不能调用它。公式能做的，是描述这个递归的图：一个集合 `T`{.Agda}，其条目把键与值配成对，键代表一条公式及其元数，值应当是该元数下满足这条公式的环境所成的集合。本章写出的公式，说的就是一个集合具有这样的图所应有的性质。涉及的集合都是可构造宇宙的元素，所以这条公式是该宇宙载体 `S`{.Agda} 上的公式，并为它提到的每个集合各设一个变元位置：表 `T`{.Agda}、为被编码公式的无界量词设定界限的集合 `w`{.Agda}、键的集合 `C`{.Agda}、环境集合之塔 `E`{.Agda}，以及十个位置 `N`{.Agda}，它们存放给十种构造子加标签的数码。
+
+一切都由有序对构成，有界公式用 `prAtL`{.Agda} 识别有序对。塔 `E`{.Agda} 的一个条目把元数 `ar`{.Agda} 与该元数下的环境集合 `F`{.Agda} 配成对。键 `c`{.Agda} 把元数与公式的码 `p`{.Agda} 配成对，码 `p`{.Agda} 又把构造子的标签与载荷 `r`{.Agda} 配成对，载荷是随构造子而定的数据。表 `T`{.Agda} 的一个条目把键 `c`{.Agda} 与它的值 `yc`{.Agda} 配成对。公式把这些条目当作已给的东西来读，并不检查 `E`{.Agda} 是否含有正确的环境集合。
+
+变元位置是 `Fin j`{.Agda} 中的 de Bruijn 索引。名字 `i0`{.Agda}、`i1`{.Agda} 等表示最内层的位置，`sh k`{.Agda} 把外层位置移过 `k`{.Agda} 个新的约束，所以下面每条公式都要让它的移位指向预期的集合。我们先打开载体 `S`{.Agda}。
 <!--ja-->
+## 鍵と値の表
 
-対象言語から、メタ言語にある論理式上の再帰を直接呼び出すことはできない。そこで、その再帰が作るべきグラフを有界な仕方で記述する必要がある。本章では `T` を、論理式の鍵と環境集合からなる候補関係とみなし、一致する各要素が従うべき局所方程式を調べる。その答えは十個の構成子の節と、`T` の第一射影に関する二条件である。意味論的な正しさ、一意性、符号領域の閉性、正準なデータの存在には、さらに後の議論が必要である。
-<!--/-->
+充足関係を定義する再帰は論理式の上を走るが、対象言語の論理式はそれを呼び出せない。論理式にできるのは、この再帰のグラフを記述することである。すなわち、鍵と値を対にした項目をもつ集合 `T`{.Agda} であり、鍵は論理式とそのアリティを表し、値はそのアリティの環境のうちその論理式を充足するものの集合であるべきものである。本章は、集合がそのようなグラフの性質をもつことを述べる論理式を書く。関わる集合はすべて構成可能宇宙の要素なので、論理式はその台 `S`{.Agda} 上のものであり、言及する各集合に一つずつ変数位置をもつ。表 `T`{.Agda}、符号化された論理式の非有界量化子のための上限の集合 `w`{.Agda}、鍵の集合 `C`{.Agda}、環境集合の塔 `E`{.Agda}、そして十個の構成子に付けるタグの数項を保持する十個の位置 `N`{.Agda} である。
 
+すべては順序対から作られ、有界な論理式は `prAtL`{.Agda} で順序対を認識する。塔 `E`{.Agda} の項目は、アリティ `ar`{.Agda} とそのアリティの環境の集合 `F`{.Agda} を対にする。鍵 `c`{.Agda} はアリティと論理式の符号 `p`{.Agda} を対にし、符号 `p`{.Agda} は構成子のタグとペイロード `r`{.Agda} を対にする。ペイロードは構成子に応じて決まるデータである。表 `T`{.Agda} の項目は、鍵 `c`{.Agda} とその値 `yc`{.Agda} を対にする。論理式はこれらの項目を与えられたものとして読み、`E`{.Agda} が正しい環境集合を含むかどうかは検査しない。
 
-
-<!--en-->
-A formula with `j` free slots is interpreted after those slots receive elements of the constructible carrier. Membership, equality, the propositional connectives, and bounded quantifiers are enough to state every clause below. The final Δ₀ witness will concern this object-language syntax; it will not by itself interpret the clauses or provide any of their witnesses.
-<!--zh-->
-带有 `j` 个自由槽的公式，要在这些槽取得可构造载体中的元素后才得到解释。成员关系、相等、命题联结词与有界量词足以表述下文全部子句。末尾的 Δ₀ 见证只涉及这种对象语言构文；它本身既不解释子句，也不给出子句中的任何见证。
-<!--ja-->
-`j` 個の自由な枠をもつ論理式は、それらの枠に構成可能な台の元を入れてから解釈される。所属、等号、命題結合子、有界量化子だけで、以下のすべての節を述べられる。最後の Δ₀ の証人が扱うのは、この対象言語の構文である。それだけで節を解釈したり、節に現れる証人を与えたりするものではない。
-<!--/-->
-
-<!--en-->
-The candidate relation is expressed through coded ordered pairs. Three shapes organize the chapter: an environment-tower entry pairs an arity `ar` with an environment set `F`; a formula key pairs the same arity with a tagged payload; and a member of `T` pairs that key with a candidate value set. Bounded pair readers expose these components, while the successor and cons predicates describe the arity increase and the extension of an encoded environment.
-<!--zh-->
-候选关系借助编码有序对来表达。全章由三种形状组织：环境塔条目把元数 `ar` 与环境集 `F` 配对；公式键把同一元数与带标签的载荷配对；`T` 的元素再把该键与候选值集配对。有界配对读式暴露这些分量，而后继谓词与 cons 谓词分别描述元数提升和编码环境的延拓。
-<!--ja-->
-候補関係は符号化された順序対によって表される。本章を組織する形は三つある。環境の塔の要素はアリティ `ar` と環境集合 `F` を対にし、論理式の鍵は同じアリティとタグ付きペイロードを対にし、`T` の要素はその鍵と候補値集合をさらに対にする。有界な対の読みがこれらの成分を取り出し、後続と cons の述語がそれぞれアリティの増加と符号化環境の拡張を記述する。
-<!--/-->
-
-<!--en-->
-There are exactly ten formula-constructor positions, indexed by `Fin 10`. Converting such an index to a natural number lets one common family dispatch to the appropriate clause. The value stored in a tag slot is still an arbitrary parameter here; a later `Tags` hypothesis will identify each slot with its intended standard numeral.
-<!--zh-->
-公式构造子恰有十个位置，由 `Fin 10` 索引。把这样的索引转换为自然数，就能让同一个族分派到相应子句。此处标签槽中存放的值仍只是任意参数；后续的 `Tags` 假设才会把每个槽与预期的标准数码同一视。
-<!--ja-->
-論理式の構成子にはちょうど十個の位置があり、`Fin 10` で添字付けられる。その添字を自然数へ移すことで、一つの族から対応する節を選べる。ただし、ここでタグの枠に入る値はまだ任意のパラメータである。各枠を意図された標準数項と同定するのは、後の `Tags` 仮定である。
-<!--/-->
-
-<!--en-->
-All object-language variables range over `S`, the carrier of the constructible structure. A slot such as `T`, `C`, or `w` names a position in an assignment; only after evaluation does that position denote a constructible set. Keeping this distinction prevents a syntactic clause from being mistaken for a metatheoretic construction of a table or a code set.
-<!--zh-->
-对象语言的所有变元都在可构造结构的载体 `S` 上取值。`T`、`C` 或 `w` 这样的槽只命名赋值中的位置；经过求值后，该位置才指称一个可构造集。区分这两层，可以避免把句法子句误当成在元理论中构造满足关系表或码集。
-<!--ja-->
-対象言語の変数はすべて、構成可能な構造の台 `S` 上を動く。`T`、`C`、`w` のような枠は付値内の位置を名指すだけで、評価された後に初めて構成可能集合を表す。この区別により、構文上の節を、メタ理論における充足関係表や符号集合の構成と取り違えずに済む。
+変数位置は `Fin j`{.Agda} の de Bruijn 添字である。名前 `i0`{.Agda}、`i1`{.Agda} などは最も内側の位置を表し、`sh k`{.Agda} は外側の位置を `k`{.Agda} 個の新しい束縛の分だけ移すので、以下の各論理式は、その移動が意図した集合を指すように書かなければならない。まず台 `S`{.Agda} を開く。
 <!--/-->
 
 ```agda
-open hPropView 𝒮ʟ using ( S )
+open ZFStructure 𝒮ʟ using ( S )
 ```
 
 <!--en-->
-## The table frame and its ten clauses
-<!--zh-->
-## 表框架及其十条子句
-<!--ja-->
-## 表の枠組みと十個の節
-<!--/-->
+## Describing a set by extension
 
-<!--en-->
-The first reusable idea is an exact extension condition. For a proposed set `y`, a reference set `F`, and a property `φ`, the first half of `extB` says that every member of `y` lies in `F` and satisfies `φ`; hence it gives one inclusion. The second half says that every member of `F` satisfying `φ` lies in `y`, giving the reverse inclusion. Thus `extB` characterizes `y` as the subset of `F` cut out by `φ`, but it neither constructs such a set nor asserts that one exists.
+A bounded formula cannot construct a set, but it can say which members a set has. The first formula does this for the sets that carry the values of the table. For positions `y`{.Agda} and `F`{.Agda} and a formula `φ`{.Agda} with one more free variable, `extB y F φ`{.Agda} says that `y`{.Agda} is exactly the part of `F`{.Agda} cut out by `φ`{.Agda}.
+
+**Definition** (`extB`{.Agda}) The first conjunct says that every member of `y`{.Agda} lies in `F`{.Agda} and satisfies `φ`{.Agda}, which gives one inclusion. The second says that every member of `F`{.Agda} that satisfies `φ`{.Agda} lies in `y`{.Agda}, which gives the other. The new variable of `φ`{.Agda} is the candidate member, so the positions of the outer context appear in `φ`{.Agda} shifted by one. The formula restricts `y`{.Agda}; it does not build it.
 <!--zh-->
-第一个可复用思想是精确的外延条件。给定候选集 `y`、参照集 `F` 与性质 `φ`，`extB` 的前半部说 `y` 的每个元素都属于 `F` 且满足 `φ`，因而给出一个包含方向；后半部说 `F` 中每个满足 `φ` 的元素都属于 `y`，给出反向包含。因此，`extB` 把 `y` 外延刻画为 `F` 中由 `φ` 截出的子集，但既不构造这个集合，也不断言它存在。
+## 按外延描述集合
+
+有界公式不能构造集合，但能说出集合有哪些元素。第一条公式对承载表中值的集合做这件事。对位置 `y`{.Agda} 与 `F`{.Agda}，以及多含一个自由变元的公式 `φ`{.Agda}，`extB y F φ`{.Agda} 说 `y`{.Agda} 恰是 `F`{.Agda} 中由 `φ`{.Agda} 截出的部分。
+
+**定义** (`extB`{.Agda}) 第一个合取项说 `y`{.Agda} 的每个元素都属于 `F`{.Agda} 且满足 `φ`{.Agda}，这给出一个包含关系；第二个合取项说 `F`{.Agda} 中每个满足 `φ`{.Agda} 的元素都属于 `y`{.Agda}，这给出另一个。`φ`{.Agda} 的新变元是候选元素，所以外层语境的位置在 `φ`{.Agda} 中要后移一位。这条公式只是限制 `y`{.Agda}，并不构造它。
 <!--ja-->
-最初の再利用可能な考えは、正確な外延条件である。候補集合 `y`、基準集合 `F`、性質 `φ` に対し、`extB` の前半は `y` の各要素が `F` に属して `φ` を満たすと述べ、一方の包含を与える。後半は、`F` のうち `φ` を満たすすべての要素が `y` に属すと述べ、逆の包含を与える。したがって `extB` は `y` を、`F` の中で `φ` が切り出す部分集合として外延的に特徴づけるが、その集合を構成せず、存在も主張しない。
+## 外延による集合の記述
+
+有界な論理式は集合を構成できないが、集合がどんな要素をもつかを述べることはできる。最初の論理式は、表の値を担う集合についてそれを行う。位置 `y`{.Agda} と `F`{.Agda}、および自由変数をもう一つ多くもつ論理式 `φ`{.Agda} に対し、`extB y F φ`{.Agda} は `y`{.Agda} がちょうど `F`{.Agda} のうち `φ`{.Agda} で切り出される部分であることを述べる。
+
+**定義** (`extB`{.Agda}) 第一の連言肢は、`y`{.Agda} のすべての要素が `F`{.Agda} に属して `φ`{.Agda} を満たすと述べ、これが一方の包含を与える。第二の連言肢は、`F`{.Agda} の要素で `φ`{.Agda} を満たすものがすべて `y`{.Agda} に属すると述べ、これがもう一方を与える。`φ`{.Agda} の新しい変数が候補の要素なので、外側の文脈の位置は `φ`{.Agda} の中で一つずれる。この論理式は `y`{.Agda} を制限するだけで、構成はしない。
 <!--/-->
 
 ```agda
@@ -111,11 +98,23 @@ extB y F φ = ∀̇∈ (var y) ((var i0 ∈̇ var (sh 1 F)) ∧̇ φ)
 ```
 
 <!--en-->
-To inspect a coded pair when its second component `v` is already known, `fstAll` ranges universally through the bounded containers used by the pair coding. Whenever the pair predicate identifies a candidate first component, the body must hold with that component added to the assignment. The two bounded universals serve the set-theoretic representation of an ordered pair; mathematically this is one guarded reading of its first component, applied to every possible decomposition.
+## Looking up values in the table
+
+The value of a compound formula is computed from the values of its immediate subformulas, and these are entries of the table, found through pairs. A bounded quantifier ranges over the members of a set, whereas the two components of a Kuratowski pair are members of its members, so a reader of pairs has to quantify twice.
+
+**Definition** (`fstAll`{.Agda}) The reader `fstAll x v body`{.Agda} quantifies over a member `s`{.Agda} of `x`{.Agda} and a member `u`{.Agda} of `s`{.Agda}, and under the hypothesis, recognized by `prAtL`{.Agda}, that `x`{.Agda} is the pair of `u`{.Agda} and the given `v`{.Agda}, it demands `body`{.Agda}. In `body`{.Agda}, position 0 is the first component `u`{.Agda} and position 1 is the container `s`{.Agda}. The formula therefore demands `body`{.Agda} for every way of taking `x`{.Agda} apart with second component `v`{.Agda}.
 <!--zh-->
-当编码对的第二分量 `v` 已知时，`fstAll` 在配对编码所用的容纳集合中作全称遍历。只要配对谓词识别出一个候选第一分量，主体就必须在把该分量加入赋值后成立。两层有界全称服务于有序对的集合论表示；数学上，这只是对第一分量的一次带守卫读取，并作用于每一种可能分解。
+## 在表中查找值
+
+复合公式的值由它的直接子公式的值算出，这些值是表的条目，要通过有序对去找。有界量词只取遍一个集合的元素，而 Kuratowski 有序对的两个分量却是它的元素的元素，所以读取有序对的公式要量化两次。
+
+**定义** (`fstAll`{.Agda}) 读取式 `fstAll x v body`{.Agda} 对 `x`{.Agda} 的一个元素 `s`{.Agda} 和 `s`{.Agda} 的一个元素 `u`{.Agda} 量化，并在由 `prAtL`{.Agda} 识别的假设「`x`{.Agda} 是 `u`{.Agda} 与给定的 `v`{.Agda} 的有序对」之下，要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是第一分量 `u`{.Agda}，位置 1 是容器 `s`{.Agda}。因此公式对 `x`{.Agda} 以 `v`{.Agda} 为第二分量的每一种拆法，都要求 `body`{.Agda}。
 <!--ja-->
-符号化された対の第二成分 `v` が既知のとき、`fstAll` は対の符号化に使われる容器を有界かつ全称的にたどる。対の述語が第一成分の候補を同定するたびに、その成分を付値へ加えたところで本体が成り立たなければならない。二段の有界全称は順序対の集合論的表現のためにあり、数学的には、可能なすべての分解に対して第一成分を一度だけ条件付きで読む操作である。
+## 表の中の値を参照する
+
+複合論理式の値は直接の部分論理式の値から計算され、それらは表の項目であり、対を通して見つかる。有界量化子は集合の要素の上を走るが、Kuratowski 対の二つの成分はその要素の要素なので、対を読む論理式は二重に量化しなければならない。
+
+**定義** (`fstAll`{.Agda}) 読み取り式 `fstAll x v body`{.Agda} は、`x`{.Agda} の要素 `s`{.Agda} と `s`{.Agda} の要素 `u`{.Agda} について量化し、`prAtL`{.Agda} が認識する「`x`{.Agda} は `u`{.Agda} と与えられた `v`{.Agda} の対である」という仮定の下で `body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が第一成分 `u`{.Agda}、位置 1 が容器 `s`{.Agda} である。したがってこの論理式は、`x`{.Agda} を第二成分 `v`{.Agda} で分解するあらゆる仕方について `body`{.Agda} を要求する。
 <!--/-->
 
 ```agda
@@ -124,11 +123,11 @@ fstAll x v body = ∀̇∈ (var x) (∀̇∈ (var i0) (prAtL (sh 2 x) i0 (sh 2 v
 ```
 
 <!--en-->
-Formula recursion first needs a same-arity lookup. `subAt T ar a body` requires `body` for every entry of `T` whose key is the pair `(ar,a)`. It is a universal implication over matching entries, so it selects no entry and proves no value unique. If the key has no entry, the condition may hold vacuously; obtaining an entry later requires both totality and a separate proof that the child key belongs to the code domain.
+**Definition** (`subAt`{.Agda}) For positions `T`{.Agda}, `ar`{.Agda} and `a`{.Agda}, the lookup `subAt T ar a body`{.Agda} quantifies over every entry `e`{.Agda} of `T`{.Agda} that is a pair `(c₁, ya)`{.Agda} whose key `c₁`{.Agda} is the pair of `ar`{.Agda} and `a`{.Agda}, and demands `body`{.Agda}. In `body`{.Agda}, position 0 is the value `ya`{.Agda}, position 1 the key `c₁`{.Agda}, position 2 the container of the pair, and position 3 the entry `e`{.Agda}. The lookup is universal: it selects no entry, and when no entry has the key it holds vacuously.
 <!--zh-->
-公式递归首先需要同元数读取。`subAt T ar a body` 要求：对于 `T` 中键为配对 `(ar,a)` 的每个条目，`body` 都成立。它是关于全部匹配条目的全称蕴涵，因此既不选取条目，也不证明取值唯一。若该键没有条目，条件可能真空成立；后续要取得条目，还需同时使用全定义性以及子键属于码域的独立证明。
+**定义** (`subAt`{.Agda}) 对位置 `T`{.Agda}、`ar`{.Agda} 与 `a`{.Agda}，查找 `subAt T ar a body`{.Agda} 对 `T`{.Agda} 中每个形如 `(c₁, ya)`{.Agda} 的条目 `e`{.Agda} 量化，其键 `c₁`{.Agda} 是 `ar`{.Agda} 与 `a`{.Agda} 的有序对，并要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是值 `ya`{.Agda}，位置 1 是键 `c₁`{.Agda}，位置 2 是这个有序对的容器，位置 3 是条目 `e`{.Agda}。这种查找是全称的：它不挑选任何条目，没有条目具有该键时，它平凡地成立。
 <!--ja-->
-論理式上の再帰では、まず同じアリティでの読み取りが必要である。`subAt T ar a body` は、鍵が対 `(ar,a)` である `T` のすべての要素について `body` を要求する。これは一致する要素すべてに対する全称的な含意なので、要素を選ばず、値の一意性も示さない。その鍵に要素がなければ条件は空虚に成り立ちえる。後で要素を得るには、全域性に加え、子の鍵が符号領域に属するという別の証明が必要である。
+**定義** (`subAt`{.Agda}) 位置 `T`{.Agda}、`ar`{.Agda}、`a`{.Agda} に対し、参照 `subAt T ar a body`{.Agda} は `T`{.Agda} の項目 `e`{.Agda} で `(c₁, ya)`{.Agda} の形をもち、鍵 `c₁`{.Agda} が `ar`{.Agda} と `a`{.Agda} の対であるもののすべてについて量化し、`body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が値 `ya`{.Agda}、位置 1 が鍵 `c₁`{.Agda}、位置 2 がその対の容器、位置 3 が項目 `e`{.Agda} である。この参照は全称的であり、どの項目も選ばず、その鍵をもつ項目がなければ空虚に成り立つ。
 <!--/-->
 
 ```agda
@@ -137,11 +136,11 @@ subAt T ar a body = ∀̇∈ (var T) (bothAll i0 (prAtL i1 (sh 4 ar) (sh 4 a) �
 ```
 
 <!--en-->
-A quantified formula has one more available variable in its body, so its recursive lookup must change the arity. `subSucAt T ar a body` considers every table entry whose key is `(ar',a)` and uses the additional guard `ar' = suc ar`; only then is `body` required. As with the same-arity reader, both the entry and the decomposition are universally quantified. The formula neither chooses `ar'` or a value nor guarantees that the raised child key occurs in `T`.
+**Definition** (`subSucAt`{.Agda}) The body of a quantified formula has one more free variable, so its value stands in the table at the next arity. The lookup `subSucAt T ar a body`{.Agda} makes the same universal statement for entries `(c₁, ya)`{.Agda} whose key `c₁`{.Agda} is a pair `(ar', a)`{.Agda}, and adds the requirement, written with `sucAtL`{.Agda}, that `ar'`{.Agda} is the successor of `ar`{.Agda}. Six new positions are available in `body`{.Agda}: the successor arity `ar'`{.Agda} and its container, then `ya`{.Agda}, `c₁`{.Agda}, the container and `e`{.Agda} as before. Here too nothing is selected, and no entry is required to exist.
 <!--zh-->
-量化公式的主体多出一个可用变元，因此递归读取必须改变元数。`subSucAt T ar a body` 考察键为 `(ar',a)` 的每个表条目，并加入守卫 `ar' = suc ar`；只有满足该守卫时才要求 `body`。与同元数读式一样，条目及其分解都受全称量化。该公式既不选择 `ar'` 或某个取值，也不保证提升后的子键出现在 `T` 中。
+**定义** (`subSucAt`{.Agda}) 量化公式的主体多含一个自由变元，所以主体的值在表中位于下一个元数处。查找 `subSucAt T ar a body`{.Agda} 对键 `c₁`{.Agda} 是有序对 `(ar', a)`{.Agda} 的条目 `(c₁, ya)`{.Agda} 作同样的全称陈述，另加一条用 `sucAtL`{.Agda} 写出的要求：`ar'`{.Agda} 是 `ar`{.Agda} 的后继。`body`{.Agda} 里有六个新位置：后继元数 `ar'`{.Agda} 与它的容器，然后是和前面一样的 `ya`{.Agda}、`c₁`{.Agda}、容器与 `e`{.Agda}。这里同样不挑选任何条目，也不要求条目存在。
 <!--ja-->
-量化された論理式の本体では利用できる変数が一つ増えるため、再帰的な読み取りはアリティを変えなければならない。`subSucAt T ar a body` は、鍵が `(ar',a)` であるすべての表要素を調べ、さらに `ar' = suc ar` という条件を課してから `body` を要求する。同じアリティの読みと同様に、要素もその分解も全称的に量化されている。この論理式は `ar'` や値を選ばず、持ち上げられた子の鍵が `T` に現れることも保証しない。
+**定義** (`subSucAt`{.Agda}) 量化された論理式の本体は自由変数が一つ多いので、本体の値は表の中で次のアリティの所にある。参照 `subSucAt T ar a body`{.Agda} は、鍵 `c₁`{.Agda} が対 `(ar', a)`{.Agda} である項目 `(c₁, ya)`{.Agda} について同じ全称的な主張を行い、さらに `sucAtL`{.Agda} で書かれた、`ar'`{.Agda} が `ar`{.Agda} の後者であるという要求を加える。`body`{.Agda} には六つの新しい位置がある。後者のアリティ `ar'`{.Agda} とその容器、続いて先と同じ `ya`{.Agda}、`c₁`{.Agda}、容器、`e`{.Agda} である。ここでも何も選ばれず、項目の存在も要求されない。
 <!--/-->
 
 ```agda
@@ -151,11 +150,23 @@ subSucAt T ar a body =
 ```
 
 <!--en-->
-Term evaluation has two code shapes. `tmIs t z v N0 N1` says that `t` is either the constant code carrying `v`, or a variable code carrying an index `i` for which the graph entry `(i,v)` belongs to the encoded environment `z`. The disjunction and the variable-index witness are interpreted under propositional truncation. Moreover, `N0` and `N1` are only tag slots until a later `Tags` hypothesis identifies them with zero and one; for an arbitrary multivalued `z`, the same variable code may validate several candidate values.
+## The value of a term
+
+Terms are not subformulas, so their values are not looked up in the table. A term is coded by a tag and its data: a constant by the pair of the tag 0 and the constant, and a variable by the pair of the tag 1 and its index.
+
+**Definition** (`tmIs`{.Agda}) The formula `tmIs t z v N0 N1`{.Agda} says that the term coded by `t`{.Agda} has the value `v`{.Agda} in the environment whose graph is `z`{.Agda}. Either `t`{.Agda} is the pair of the tag at `N0`{.Agda} and `v`{.Agda}, a constant whose value is its own datum, or `t`{.Agda} is the pair of the tag at `N1`{.Agda} and some index `i`{.Agda}, and the pair `(i, v)`{.Agda} belongs to `z`{.Agda}. The positions `N0`{.Agda} and `N1`{.Agda} stand for the numerals 0 and 1. As long as they are only positions, the formula speaks of tagged pairs without fixing which numerals tag them, and for an arbitrary set `z`{.Agda} the same variable code may be satisfied by several values `v`{.Agda}.
 <!--zh-->
-词项求值有两种码形状。`tmIs t z v N0 N1` 说：`t` 或是携带 `v` 的常元码，或是携带索引 `i` 的变元码，并且编码环境 `z` 含有图条目 `(i,v)`。析取和变元索引见证都在命题截断下解释。此外，在后续 `Tags` 假设把 `N0`、`N1` 与零号、一号数码同一视之前，它们只是标签槽；对于任意多值关系 `z`，同一个变元码可能验证多个候选值。
+## 词项的值
+
+词项不是子公式，所以词项的值不在表中查找。词项由标签与数据编码：常元编码为标签 0 与该常元的有序对，变元编码为标签 1 与它的下标的有序对。
+
+**定义** (`tmIs`{.Agda}) 公式 `tmIs t z v N0 N1`{.Agda} 说，由 `t`{.Agda} 编码的词项在图为 `z`{.Agda} 的环境中取值 `v`{.Agda}。或者 `t`{.Agda} 是 `N0`{.Agda} 处的标签与 `v`{.Agda} 的有序对，即常元，其值就是它自己的数据；或者 `t`{.Agda} 是 `N1`{.Agda} 处的标签与某个下标 `i`{.Agda} 的有序对，并且有序对 `(i, v)`{.Agda} 属于 `z`{.Agda}。位置 `N0`{.Agda} 与 `N1`{.Agda} 代表数码 0 与 1。只要它们还只是位置，这条公式谈论的就只是带标签的有序对，而不固定用哪些数码作标签；对任意的集合 `z`{.Agda}，同一个变元码也可能被多个值 `v`{.Agda} 满足。
 <!--ja-->
-項の評価には二つの符号形がある。`tmIs t z v N0 N1` は、`t` が `v` を収めた定数の符号であるか、添字 `i` を収めた変数の符号であり、グラフ要素 `(i,v)` が符号化環境 `z` に属することを述べる。選言と変数添字の証人は、命題的切り詰めの下で解釈される。また、後の `Tags` 仮定が `N0` と `N1` をゼロと一の数項に同定するまでは、これらはタグの枠にすぎない。任意の多値関係 `z` では、同じ変数符号が複数の候補値を検証しえる。
+## 項の値
+
+項は部分論理式ではないので、その値は表の中では参照されない。項はタグとデータで符号化される。定数はタグ 0 とその定数の対で、変数はタグ 1 とその添字の対で符号化される。
+
+**定義** (`tmIs`{.Agda}) 論理式 `tmIs t z v N0 N1`{.Agda} は、`t`{.Agda} が符号化する項が、グラフが `z`{.Agda} である環境で値 `v`{.Agda} をもつことを述べる。すなわち、`t`{.Agda} が `N0`{.Agda} のタグと `v`{.Agda} の対であって定数であり、その値が自身のデータであるか、あるいは `t`{.Agda} が `N1`{.Agda} のタグとある添字 `i`{.Agda} の対であり、対 `(i, v)`{.Agda} が `z`{.Agda} に属する。位置 `N0`{.Agda} と `N1`{.Agda} は数項 0 と 1 を表す。それらが単なる位置である間は、この論理式はタグ付きの対について語るだけで、どの数項がタグになるかを固定せず、任意の集合 `z`{.Agda} に対しては、同じ変数の符号が複数の値 `v`{.Agda} で満たされることもある。
 <!--/-->
 
 ```agda
@@ -165,11 +176,71 @@ tmIs t z v N0 N1 =
 ```
 
 <!--en-->
-The five constructor relations below share three parameters: the candidate relation `T`, the carrier bound `w`, and the family of ten tag slots `N`. Their local names `N0` and `N1` merely shift the first two tag slots past newly bound variables. This bookkeeping preserves which slots are referenced; it adds no equation identifying those slots with standard numerals.
+## One relation for each constructor
+
+A formula is built by one of ten constructors, and each has a relation that says how the value `yc`{.Agda} of a coded formula is determined by the values of its subformulas. The module `Rel`{.Agda} collects them, for a table `T`{.Agda}, a bounding set `w`{.Agda} and the ten tag positions `N`{.Agda}. Every relation is read in the same frame of twelve positions added in front of the `m`{.Agda} outer ones, which the clauses of the last section build one decomposition at a time.
+
+| Position | Content |
+|---|---|
+| 0 | the value `yc`{.Agda} |
+| 1 | the container of the entry `(c, yc)`{.Agda} |
+| 2 | the entry of `T`{.Agda} |
+| 3 | the payload `r`{.Agda} |
+| 4 | the container of the code `p`{.Agda} |
+| 5 | the code `p`{.Agda} of the formula |
+| 6 | the container of the key |
+| 7 | the key `c`{.Agda} |
+| 8 | the environment set `F`{.Agda} |
+| 9 | the arity `ar`{.Agda} |
+| 10 | the container of the tower entry |
+| 11 | the entry of the tower `E`{.Agda} |
+: The twelve positions of the frame in which every relation is read
+
+The relations use the value at position 0, the payload at position 3, the set `F`{.Agda} at position 8 and the arity at position 9. The other positions are the containers and codes through which the clause reached them. A relation never constructs `yc`{.Agda}. It describes the members of `yc`{.Agda} by `extB`{.Agda}, in terms of the values of the subformulas, which it looks up with `subAt`{.Agda} and `subSucAt`{.Agda}.
 <!--zh-->
-下文五种构造子关系共享三个参数：候选关系 `T`、载体界限 `w` 与十个标签槽组成的族 `N`。局部名称 `N0`、`N1` 只把前两个标签槽移过新绑定的变元。这项簿记保持槽位指称不变，并不添加把它们识别为标准数码的等式。
+## 每种构造子一条关系
+
+公式由十种构造子之一构成，每种构造子都有一条关系，说明被编码公式的值 `yc`{.Agda} 如何由其子公式的值决定。模块 `Rel`{.Agda} 为一个表 `T`{.Agda}、一个界集 `w`{.Agda} 和十个标签位置 `N`{.Agda} 收集这些关系。每条关系都在同一个框架中读取：在 `m`{.Agda} 个外层位置之前添上十二个位置，最后一节的各条子句会一重一重地拆开有序对来搭起这个框架。
+
+| 位置 | 内容 |
+|---|---|
+| 0 | 值 `yc`{.Agda} |
+| 1 | 条目 `(c, yc)`{.Agda} 的容器 |
+| 2 | `T`{.Agda} 的条目 |
+| 3 | 载荷 `r`{.Agda} |
+| 4 | 码 `p`{.Agda} 的容器 |
+| 5 | 公式的码 `p`{.Agda} |
+| 6 | 键的容器 |
+| 7 | 键 `c`{.Agda} |
+| 8 | 环境集合 `F`{.Agda} |
+| 9 | 元数 `ar`{.Agda} |
+| 10 | 塔的条目的容器 |
+| 11 | 塔 `E`{.Agda} 的条目 |
+: 每条关系所在框架的十二个位置
+
+关系用到位置 0 的值、位置 3 的载荷、位置 8 的集合 `F`{.Agda} 和位置 9 的元数。其余位置是子句到达这些对象时所经过的容器与码。关系从不构造 `yc`{.Agda}，它按外延用 `extB`{.Agda} 描述 `yc`{.Agda} 的元素，依据的是子公式的值，这些值用 `subAt`{.Agda} 与 `subSucAt`{.Agda} 查找。
 <!--ja-->
-以下の五つの構成子関係は、候補関係 `T`、台を与える境界 `w`、十個のタグ枠からなる族 `N` という三つのパラメータを共有する。局所名 `N0` と `N1` は、最初の二つのタグ枠を、新たに束縛された変数の先まで移すだけである。この添字の調整は参照先を保つが、枠を標準数項と同定する等式は加えない。
+## 構成子ごとの関係
+
+論理式は十個の構成子のどれかで作られ、各構成子には、符号化された論理式の値 `yc`{.Agda} が部分論理式の値からどう決まるかを述べる関係がある。モジュール `Rel`{.Agda} は、表 `T`{.Agda}、上限の集合 `w`{.Agda}、十個のタグ位置 `N`{.Agda} に対してそれらを集める。どの関係も、`m`{.Agda} 個の外側の位置の前に十二個の位置を加えた同じ枠の中で読まれ、この枠は最後の節の各節が、分解を一段ずつ重ねて作る。
+
+| 位置 | 内容 |
+|---|---|
+| 0 | 値 `yc`{.Agda} |
+| 1 | 項目 `(c, yc)`{.Agda} の容器 |
+| 2 | `T`{.Agda} の項目 |
+| 3 | ペイロード `r`{.Agda} |
+| 4 | 符号 `p`{.Agda} の容器 |
+| 5 | 論理式の符号 `p`{.Agda} |
+| 6 | 鍵の容器 |
+| 7 | 鍵 `c`{.Agda} |
+| 8 | 環境集合 `F`{.Agda} |
+| 9 | アリティ `ar`{.Agda} |
+| 10 | 塔の項目の容器 |
+| 11 | 塔 `E`{.Agda} の項目 |
+: 各関係が読まれる枠の十二個の位置
+
+関係が使うのは、位置 0 の値、位置 3 のペイロード、位置 8 の集合 `F`{.Agda}、位置 9 のアリティである。他の位置は、節がそれらに到達するときに通った容器と符号である。関係は `yc`{.Agda} を構成せず、`extB`{.Agda} によって `yc`{.Agda} の要素を記述する。その根拠は部分論理式の値であり、それらは `subAt`{.Agda} と `subSucAt`{.Agda} で参照される。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -180,6 +251,14 @@ module Rel {m : ℕ} (T w : Fin m) (N : Fin 10 → Fin m) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Terms are tagged by the numerals 0 and 1, which are the first two of the ten tag positions. A body sits under some number `j`{.Agda} of binders, so the positions `N0`{.Agda} and `N1`{.Agda} that it uses are the tag positions shifted past `j`{.Agda} binders, whatever `j`{.Agda} is. The two names are private to the module.
+<!--zh-->
+词项用数码 0 与 1 作标签，它们是十个标签位置中的前两个。主体位于 `j`{.Agda} 个约束之下，`j`{.Agda} 可以是任意的数，所以它用到的位置 `N0`{.Agda} 与 `N1`{.Agda}，是移过 `j`{.Agda} 个约束之后的标签位置。这两个名字是模块的私有名字。
+<!--ja-->
+項は数項 0 と 1 でタグ付けされ、これらは十個のタグ位置の最初の二つである。本体はある数 `j`{.Agda} の束縛の下にあるので、それが使う位置 `N0`{.Agda} と `N1`{.Agda} は、`j`{.Agda} 個の束縛の分だけ移したタグ位置であり、`j`{.Agda} が何であっても成り立つ。この二つの名前はモジュールの内部のものである。
+<!--/-->
+
 ```agda
   private
     N0 N1 : ∀ {j} → Fin (j + m)
@@ -188,11 +267,17 @@ module Rel {m : ℕ} (T w : Fin m) (N : Fin 10 → Fin m) where
 ```
 
 <!--en-->
-Once the two child values `ya` and `yb` have been read, a binary clause asks how one encoded environment `z` relates to them. The two propositions are simply `z ∈ ya` and `z ∈ yb`; the parameter `op` combines them. Instantiating `op` by conjunction, disjunction, or implication preserves the corresponding polarity without collapsing all three connectives into the same condition.
+We begin with the bodies of the extensional descriptions, since the relations only wrap them in lookups.
+
+**Definition** (`binBody`{.Agda}) For a binary connective, the body at a candidate member `z`{.Agda} compares `z`{.Agda} with the two values already looked up. It joins the statements `var i0 ∈̇ var i5`{.Agda} and `var i0 ∈̇ var i1`{.Agda} by the connective `op`{.Agda}, which is later instantiated with conjunction, disjunction or implication. In terms of positions, `z`{.Agda} is position 0, `yb`{.Agda} is position 1 and `ya`{.Agda} is position 5, because the second lookup has opened four positions after the first.
 <!--zh-->
-读出两个子公式取值 `ya`、`yb` 后，二元子句要判断同一个编码环境 `z` 与它们的关系。两个命题就是 `z ∈ ya` 与 `z ∈ yb`，参数 `op` 再把它们组合起来。把 `op` 分别实例化为合取、析取或蕴涵，就会保留相应极性，而不会把三种联结词压成同一种条件。
+先看外延描述的主体，因为这些关系只是把它们包进查找里。
+
+**定义** (`binBody`{.Agda}) 对二元联结词，主体在候选元素 `z`{.Agda} 处把 `z`{.Agda} 与前面已查到的两个值作比较：它用联结词 `op`{.Agda} 连接陈述 `var i0 ∈̇ var i5`{.Agda} 与 `var i0 ∈̇ var i1`{.Agda}，`op`{.Agda} 之后会取合取、析取或蕴涵。按位置说，`z`{.Agda} 是位置 0，`yb`{.Agda} 是位置 1，`ya`{.Agda} 是位置 5，因为第二次查找在第一次之后又打开了四个位置。
 <!--ja-->
-二つの子の値 `ya` と `yb` を読んだ後、二項の節は、一つの符号化環境 `z` がそれらとどう関わるかを調べる。二つの命題は単に `z ∈ ya` と `z ∈ yb` であり、パラメータ `op` がそれらを結ぶ。`op` を連言、選言、含意でそれぞれ具体化することで、三つを同じ条件へ押し込めず、対応する極性を保てる。
+外延的記述の本体から始める。関係はそれらを参照で包むだけだからである。
+
+**定義** (`binBody`{.Agda}) 二項結合子の場合、本体は候補の要素 `z`{.Agda} において、`z`{.Agda} を既に参照した二つの値と比べる。結合子 `op`{.Agda} で二つの主張 `var i0 ∈̇ var i5`{.Agda} と `var i0 ∈̇ var i1`{.Agda} を結び、`op`{.Agda} は後で連言、選言、含意で具体化される。位置で言えば、`z`{.Agda} が位置 0、`yb`{.Agda} が位置 1、`ya`{.Agda} が位置 5 である。二回目の参照が、一回目の後にさらに四つの位置を開いているからである。
 <!--/-->
 
 ```agda
@@ -201,11 +286,11 @@ Once the two child values `ya` and `yb` have been read, a binary clause asks how
 ```
 
 <!--en-->
-For an unbounded quantifier of the encoded formula, the describing formula uses `w` as an explicit bound. With `q` instantiated by `∃[]-syntax`, it merely asserts under propositional truncation that some `x ∈ w` works; with `q` instantiated by `∀[]-syntax`, every `x ∈ w` must work. In either case the inner condition merely asks for an encoded extension `e'` in the body-value set such that `e'` is obtained by consing `x` onto `z`. This inner existence is propositionally truncated and supplies no globally chosen extension function.
+**Definition** (`quBody`{.Agda}) An unbounded quantifier is described through the value `ya`{.Agda} of its body, whose members are environments one entry longer. At a candidate environment `z`{.Agda}, the body applies the quantifier `q`{.Agda}, later instantiated with `∃̇∈`{.Agda} or `∀̇∈`{.Agda}, to the bounding set `w`{.Agda}. For the element `x`{.Agda} it binds, some member `e'`{.Agda} of `ya`{.Agda} must be the extension of `z`{.Agda} by `x`{.Agda}, which is what `consAtL`{.Agda} says: its first position holds the graph of the environment obtained by adding the value at its second position to the environment whose graph is at its third. The bound `w`{.Agda} replaces a quantifier over the whole universe, and it is what keeps the description bounded.
 <!--zh-->
-对于被编码公式中的非有界量词，描述公式用 `w` 作为显式界限。当 `q` 实例化为 `∃[]-syntax` 时，它只在命题截断下断言某个 `x ∈ w` 可行；当 `q` 实例化为 `∀[]-syntax` 时，每个 `x ∈ w` 都必须可行。无论哪种情形，内层条件都只要求命题截断地存在主体取值集中的编码延拓 `e'`，使 `e'` 由把 `x` cons 到 `z` 前端得到；这里不会给出全局选定的延拓函数。
+**定义** (`quBody`{.Agda}) 无界量词通过其主体的值 `ya`{.Agda} 来描述，`ya`{.Agda} 的元素是长一项的环境。在候选环境 `z`{.Agda} 处，主体把量词 `q`{.Agda} 作用于界集 `w`{.Agda}，`q`{.Agda} 之后取 `∃̇∈`{.Agda} 或 `∀̇∈`{.Agda}。对于它所约束的元素 `x`{.Agda}，`ya`{.Agda} 的某个元素 `e'`{.Agda} 必须是 `z`{.Agda} 加上 `x`{.Agda} 所得的扩展，这正是 `consAtL`{.Agda} 的内容：它的第一个位置存放的图所对应的环境，是把第二个位置的值加到第三个位置的图所对应的环境上得到的。界集 `w`{.Agda} 代替了对整个宇宙的量化，描述因此保持有界。
 <!--ja-->
-符号化された論理式の非有界量化子を記述するとき、記述側の論理式は `w` を明示的な境界として使う。`q` を `∃[]-syntax` とすれば、ある `x ∈ w` が条件を満たすことを命題的切り詰めの下で主張するだけである。`∀[]-syntax` とすれば、すべての `x ∈ w` が条件を満たさなければならない。どちらの場合も内側の条件は、`x` を `z` の先頭へ cons して得られる符号化拡張 `e'` が本体の値集合に命題的に切り詰められて存在することだけを求める。大域的に選ばれた拡張関数は得られない。
+**定義** (`quBody`{.Agda}) 非有界量化子は、その本体の値 `ya`{.Agda} を通して記述される。`ya`{.Agda} の要素は一項長い環境である。候補の環境 `z`{.Agda} において、本体は量化子 `q`{.Agda} を上限の集合 `w`{.Agda} に適用し、`q`{.Agda} は後で `∃̇∈`{.Agda} または `∀̇∈`{.Agda} で具体化される。束縛される要素 `x`{.Agda} について、`ya`{.Agda} のある要素 `e'`{.Agda} が `z`{.Agda} を `x`{.Agda} で拡張したものでなければならず、これが `consAtL`{.Agda} の述べることである。その第一の位置のグラフは、第三の位置のグラフの環境に、第二の位置の値を加えて得られる環境のグラフである。上限 `w`{.Agda} が宇宙全体にわたる量化の代わりとなり、これが記述を有界に保つ。
 <!--/-->
 
 ```agda
@@ -214,11 +299,11 @@ For an unbounded quantifier of the encoded formula, the describing formula uses 
 ```
 
 <!--en-->
-A bounded quantifier must also evaluate its bound term. For the universal case, `∀[]-syntax` together with implication requires every candidate `v` validated by `tmIs`, and then every `x ∈ w` belonging to `v`, to admit a merely existing encoded extension in the body-value set. For the existential case, `∃[]-syntax` together with conjunction asks merely for such a validated `v`, such an `x`, and such an extension. If the encoded environment relation is multivalued, these polarities remain significant; this clause does not repair it or prove term values unique.
+**Definition** (`bqBody`{.Agda}) A bounded quantifier evaluates its bounding term before it quantifies. The body first quantifies, with `q`{.Agda}, over a candidate value `v`{.Agda} in `w`{.Agda}, and combines with `c`{.Agda} the statement `tmIs`{.Agda} that `v`{.Agda} is the value in `z`{.Agda} of the term coded at position 9 with a second quantification over an element `x`{.Agda} of `w`{.Agda} that belongs to `v`{.Agda}. For such an `x`{.Agda}, a member `e'`{.Agda} of `ya`{.Agda} must again be the extension of `z`{.Agda} by `x`{.Agda}. With `∀̇∈`{.Agda} and implication this says that every element of the bounding set extends to a member of `ya`{.Agda}, and with `∃̇∈`{.Agda} and conjunction that some element does.
 <!--zh-->
-有界量词还必须求出界词项的值。全称情形以 `∀[]-syntax` 配合蕴涵，要求 `tmIs` 验证的每个候选值 `v`，以及 `w` 中属于 `v` 的每个 `x`，都有一个命题截断地存在于主体取值集中的编码延拓。存在情形则以 `∃[]-syntax` 配合合取，只要求命题截断地存在这样的 `v`、`x` 与延拓。若编码环境关系是多值的，这两种极性仍有实质差别；本子句不会修复该关系，也不证明词项值唯一。
+**定义** (`bqBody`{.Agda}) 有界量词在量化之前先对它的界词项求值。主体先用 `q`{.Agda} 对 `w`{.Agda} 中的候选值 `v`{.Agda} 量化，并用 `c`{.Agda} 把陈述 `tmIs`{.Agda} 与对属于 `v`{.Agda} 的 `w`{.Agda} 中元素 `x`{.Agda} 的第二次量化连接起来，该陈述说 `v`{.Agda} 是位置 9 处编码的词项在 `z`{.Agda} 中的值。对这样的 `x`{.Agda}，`ya`{.Agda} 的某个元素 `e'`{.Agda} 同样必须是 `z`{.Agda} 加上 `x`{.Agda} 所得的扩展。取 `∀̇∈`{.Agda} 与蕴涵时，这说界集的每个元素的扩展都是 `ya`{.Agda} 的元素；取 `∃̇∈`{.Agda} 与合取时，这说某个元素的扩展是 `ya`{.Agda} 的元素。
 <!--ja-->
-有界量化子では、境界となる項の値も求めなければならない。全称の場合は `∀[]-syntax` と含意を組み合わせ、`tmIs` が検証するすべての候補値 `v`、さらに `v` に属するすべての `x ∈ w` について、本体の値集合に符号化拡張が命題的に切り詰められて存在することを要求する。存在の場合は `∃[]-syntax` と連言を組み合わせ、そのような `v`、`x`、拡張が命題的に切り詰められて存在すれば十分である。符号化環境の関係が多値なら、この極性の違いは実質的である。この節は関係を修復せず、項の値の一意性も示さない。
+**定義** (`bqBody`{.Agda}) 有界量化子は量化の前に上限の項を評価する。本体はまず `q`{.Agda} で `w`{.Agda} の候補の値 `v`{.Agda} について量化し、`c`{.Agda} によって、`v`{.Agda} が位置 9 で符号化された項の `z`{.Agda} での値であるという主張 `tmIs`{.Agda} と、`v`{.Agda} に属する `w`{.Agda} の要素 `x`{.Agda} についての二度目の量化とを結ぶ。そのような `x`{.Agda} について、`ya`{.Agda} のある要素 `e'`{.Agda} がやはり `z`{.Agda} を `x`{.Agda} で拡張したものでなければならない。`∀̇∈`{.Agda} と含意の場合は、上限の集合のすべての要素の拡張が `ya`{.Agda} の要素であることを、`∃̇∈`{.Agda} と連言の場合は、ある要素の拡張が `ya`{.Agda} の要素であることを述べる。
 <!--/-->
 
 ```agda
@@ -230,11 +315,11 @@ A bounded quantifier must also evaluate its bound term. For the universal case, 
 ```
 
 <!--en-->
-Atomic formulas do not recurse through formula children. Their payload consists of two term codes, so the atomic body merely asks, under propositional truncation, for two values `v,x ∈ w` validated by `tmIs`, and then tests the chosen atomic relation on them. Membership uses `v ∈ x`, while equality compares `v` and `x`; the term values come directly from the constant or variable shape rather than from entries of `T`.
+**Definition** (`atomBody`{.Agda}) An atomic formula has two terms and no subformula, so nothing is looked up in the table. The body chooses candidate values `v`{.Agda} and `x`{.Agda} in `w`{.Agda}, requires by `tmIs`{.Agda} that they are the values in `z`{.Agda} of the two terms coded at positions 4 and 3, and then requires the given relation `rel`{.Agda}, which will be instantiated with membership or with equality of `v`{.Agda} and `x`{.Agda}.
 <!--zh-->
-原子公式不对子公式作递归。它的载荷由两个词项码组成，因此原子主体只在命题截断下要求存在两个由 `tmIs` 验证的值 `v,x ∈ w`，再在其上检验指定的原子关系。成员关系情形使用 `v ∈ x`，相等情形比较 `v` 与 `x`；词项值直接来自常元或变元码形状，而不是来自 `T` 的条目。
+**定义** (`atomBody`{.Agda}) 原子公式含两个词项而没有子公式，所以不需要在表中查找任何东西。主体在 `w`{.Agda} 中选取候选值 `v`{.Agda} 与 `x`{.Agda}，用 `tmIs`{.Agda} 要求它们是位置 4 与位置 3 处编码的两个词项在 `z`{.Agda} 中的值，然后要求给定的关系 `rel`{.Agda}，它之后会取 `v`{.Agda} 与 `x`{.Agda} 的成员关系或相等。
 <!--ja-->
-原子論理式は子論理式を再帰的に参照しない。そのペイロードは二つの項の符号からなるので、原子の本体は、`tmIs` で検証される二つの値 `v,x ∈ w` が命題的に切り詰められて存在することを求め、その上で指定された原子関係を検査する。所属の場合は `v ∈ x` を使い、等号の場合は `v` と `x` を比較する。項の値は `T` の要素からではなく、定数または変数の符号形から直接得られる。
+**定義** (`atomBody`{.Agda}) 原子論理式は二つの項をもち、部分論理式をもたないので、表の中では何も参照されない。本体は `w`{.Agda} の中の候補の値 `v`{.Agda} と `x`{.Agda} を選び、`tmIs`{.Agda} によってそれらが位置 4 と位置 3 で符号化された二つの項の `z`{.Agda} での値であることを要求し、そのうえで与えられた関係 `rel`{.Agda} を要求する。`rel`{.Agda} は後で、`v`{.Agda} と `x`{.Agda} の帰属関係または等号で具体化される。
 <!--/-->
 
 ```agda
@@ -245,11 +330,11 @@ Atomic formulas do not recurse through formula children. Their payload consists 
 ```
 
 <!--en-->
-Falsity gives the simplest extension equation. Its property is impossible, so the forward inclusion says that the candidate value `yc` has no members. The reverse inclusion is immediate because no member of `F` can satisfy falsity. Thus the clause characterizes `yc` as empty without constructing an empty value or a table entry.
+**Definition** (`botRel`{.Agda}) Falsity has no subformula either. Its relation applies `extB`{.Agda} to the property of being false: the members of `yc`{.Agda} are the members of `F`{.Agda} that satisfy falsity, so there are none, and `yc`{.Agda} is described as empty.
 <!--zh-->
-假命题给出最简单的外延方程。它的性质不可能成立，所以正向包含说明候选值 `yc` 没有元素；反向包含则因 `F` 中没有元素能满足假命题而立即成立。因此，这条子句把 `yc` 刻画为空，却不构造空值或表条目。
+**定义** (`botRel`{.Agda}) 假也没有子公式。它的关系把 `extB`{.Agda} 用于「为假」这一性质：`yc`{.Agda} 的元素是 `F`{.Agda} 中满足假的元素，也就是没有元素，于是 `yc`{.Agda} 被描述为空集。
 <!--ja-->
-偽は最も単純な外延方程式を与える。その性質は成り立ちえないので、順方向の包含は候補値 `yc` に要素がないことを述べる。逆方向の包含は、`F` の要素が偽を満たすことはないため直ちに成り立つ。こうしてこの節は `yc` を空集合として特徴づけるが、空の値や表要素を構成しない。
+**定義** (`botRel`{.Agda}) 偽にも部分論理式はない。その関係は `extB`{.Agda} を「偽である」という性質に適用する。`yc`{.Agda} の要素は `F`{.Agda} の要素のうち偽を満たすものであり、そのようなものはないので、`yc`{.Agda} は空として記述される。
 <!--/-->
 
 ```agda
@@ -258,11 +343,11 @@ Falsity gives the simplest extension equation. Its property is impossible, so th
 ```
 
 <!--en-->
-For a binary connective, the payload is decomposed into two formula codes `a` and `b`. The two same-arity readers then range over every value of `T` matching the child keys `(ar,a)` and `(ar,b)`. For every resulting pair of child values, `extB` characterizes `yc` by the binary body. A multivalued candidate relation therefore imposes the equation for every combination; this relation constructor assumes neither existence nor uniqueness of either child value.
+**Definition** (`binRel`{.Agda}) The payload of a binary connective is the pair `(a, b)`{.Agda} of the codes of its two subformulas. The relation opens this pair with `bothAll`{.Agda}, looks up the value of the key `(ar, a)`{.Agda} with `subAt`{.Agda}, then the value of `(ar, b)`{.Agda} with a second `subAt`{.Agda}, and describes `yc`{.Agda} by `extB`{.Agda} with the body `binBody op`{.Agda}.
 <!--zh-->
-对于二元联结词，载荷先分解为两个公式码 `a`、`b`。随后，两次同元数读取遍历 `T` 中与子键 `(ar,a)`、`(ar,b)` 匹配的每个取值。对于所得子值的每一种组合，`extB` 都借助二元主体刻画 `yc`。因此，多值候选关系会对所有组合施加方程；这个关系构造子既不假设子值存在，也不假设它们唯一。
+**定义** (`binRel`{.Agda}) 二元联结词的载荷是两个子公式的码的有序对 `(a, b)`{.Agda}。这条关系用 `bothAll`{.Agda} 拆开这个有序对，用 `subAt`{.Agda} 查找键 `(ar, a)`{.Agda} 的值，再用第二个 `subAt`{.Agda} 查找 `(ar, b)`{.Agda} 的值，最后用 `extB`{.Agda} 与主体 `binBody op`{.Agda} 描述 `yc`{.Agda}。
 <!--ja-->
-二項結合子では、ペイロードを二つの論理式符号 `a` と `b` に分解する。続く二回の同アリティ読み取りは、子の鍵 `(ar,a)` と `(ar,b)` に一致する `T` のすべての値をたどる。得られる子の値の組合せごとに、`extB` が二項の本体によって `yc` を特徴づける。したがって候補関係が多値なら、すべての組合せに方程式が課される。この関係構成子は、どちらの子の値についても存在や一意性を仮定しない。
+**定義** (`binRel`{.Agda}) 二項結合子のペイロードは、二つの部分論理式の符号の対 `(a, b)`{.Agda} である。この関係は `bothAll`{.Agda} でこの対を開き、`subAt`{.Agda} で鍵 `(ar, a)`{.Agda} の値を参照し、二つ目の `subAt`{.Agda} で `(ar, b)`{.Agda} の値を参照して、`extB`{.Agda} と本体 `binBody op`{.Agda} で `yc`{.Agda} を記述する。
 <!--/-->
 
 ```agda
@@ -272,11 +357,11 @@ For a binary connective, the payload is decomposed into two formula codes `a` an
 ```
 
 <!--en-->
-The payload of an unbounded quantified formula is its body code. The relation reads that code only at successor arity and then uses `extB` to compare the candidate value with the environments satisfying the quantifier body. Although the encoded quantifier ranges semantically over the whole intended carrier, the describing formula ranges over the explicit set `w`; this is what keeps the description bounded.
+**Definition** (`quRel`{.Agda}) An unbounded quantifier has the code of its body as payload, so no pair needs to be opened. The payload at position 3 is itself the second component of the key looked up by `subSucAt`{.Agda} at the successor arity, and `extB`{.Agda} describes `yc`{.Agda} with the body `quBody q`{.Agda}.
 <!--zh-->
-非有界量化公式的载荷就是其主体码。该关系只在后继元数处读取这个码，再用 `extB` 比较候选值与满足量词主体的环境。被编码量词在语义上遍历整个预期载体，而描述公式则以显式集合 `w` 为界遍历；正因如此，描述仍保持有界。
+**定义** (`quRel`{.Agda}) 无界量词的载荷就是其主体的码，所以无需拆开有序对。位置 3 的载荷本身就是 `subSucAt`{.Agda} 在后继元数处所查键的第二分量，`extB`{.Agda} 用主体 `quBody q`{.Agda} 描述 `yc`{.Agda}。
 <!--ja-->
-非有界量化論理式のペイロードは、その本体の符号である。この関係はその符号を後続アリティでだけ読み、`extB` によって、候補値と量化子本体を満たす環境とを比較する。符号化された量化子は意味論的には意図された台全体を動くが、記述側の論理式は明示された集合 `w` の上を動く。このため記述は有界に保たれる。
+**定義** (`quRel`{.Agda}) 非有界量化子のペイロードはその本体の符号なので、対を開く必要はない。位置 3 のペイロードそのものが、`subSucAt`{.Agda} が後者のアリティで参照する鍵の第二成分であり、`extB`{.Agda} が本体 `quBody q`{.Agda} で `yc`{.Agda} を記述する。
 <!--/-->
 
 ```agda
@@ -285,11 +370,11 @@ The payload of an unbounded quantified formula is its body code. The relation re
 ```
 
 <!--en-->
-The payload of a bounded quantifier is a pair `(t,a)` of a bound-term code and a body code. Only `a` is looked up recursively, again at successor arity; `t` is evaluated locally by `tmIs`. The two parameters will later give the exact polarities: the bounded universal uses `∀[]-syntax` with implication, and the bounded existential uses `∃[]-syntax` with conjunction.
+**Definition** (`bqRel`{.Agda}) The payload of a bounded quantifier is a pair `(t, a)`{.Agda} of the code of the bounding term and the code of the body. The relation opens the pair, looks up only the body `a`{.Agda}, at the successor arity, and leaves the term `t`{.Agda} to be evaluated by `tmIs`{.Agda} inside the description.
 <!--zh-->
-有界量词的载荷是由界词项码与主体码组成的配对 `(t,a)`。只有 `a` 会在后继元数处接受递归读取；`t` 则由 `tmIs` 在局部求值。两个参数随后给出精确极性：有界全称使用 `∀[]-syntax` 配合蕴涵，有界存在使用 `∃[]-syntax` 配合合取。
+**定义** (`bqRel`{.Agda}) 有界量词的载荷是界词项的码与主体的码的有序对 `(t, a)`{.Agda}。这条关系拆开该有序对，只在后继元数处查找主体 `a`{.Agda}，而把词项 `t`{.Agda} 留给描述内部的 `tmIs`{.Agda} 去求值。
 <!--ja-->
-有界量化子のペイロードは、境界となる項の符号と本体の符号からなる対 `(t,a)` である。再帰的に読み取られるのは `a` だけで、ここでも後続アリティが使われる。`t` は `tmIs` によって局所的に評価される。二つのパラメータが後で正確な極性を与える。有界全称は `∀[]-syntax` と含意を使い、有界存在は `∃[]-syntax` と連言を使う。
+**定義** (`bqRel`{.Agda}) 有界量化子のペイロードは、上限の項の符号と本体の符号の対 `(t, a)`{.Agda} である。この関係は対を開き、後者のアリティで本体 `a`{.Agda} だけを参照し、項 `t`{.Agda} は記述の内部で `tmIs`{.Agda} によって評価されるようにしておく。
 <!--/-->
 
 ```agda
@@ -299,11 +384,11 @@ The payload of a bounded quantifier is a pair `(t,a)` of a bound-term code and a
 ```
 
 <!--en-->
-For an atomic payload, the pair reader exposes the two term codes and `extB` applies the atomic body to every candidate encoded environment in `F`. No child key is read from `T`. This separation reflects the syntax tree: formulas recurse through immediate subformulas, whereas the very small term language is interpreted directly by its two code shapes.
+**Definition** (`atomRel`{.Agda}) The payload of an atomic formula is the pair `(t, u)`{.Agda} of the codes of its two terms. The relation opens it and describes `yc`{.Agda} directly by `extB`{.Agda} with the body `atomBody rel`{.Agda}, since there is nothing to look up.
 <!--zh-->
-对于原子载荷，配对读式暴露两个词项码，`extB` 再把原子主体用于 `F` 中每个候选编码环境。这里不会从 `T` 读取任何子键。这一区分反映了语法树：公式沿直接子公式递归，而这个很小的词项语言则直接按两种码形状解释。
+**定义** (`atomRel`{.Agda}) 原子公式的载荷是它的两个词项的码的有序对 `(t, u)`{.Agda}。这条关系拆开它，由于无物可查，直接用 `extB`{.Agda} 与主体 `atomBody rel`{.Agda} 描述 `yc`{.Agda}。
 <!--ja-->
-原子のペイロードでは、対の読みが二つの項符号を取り出し、`extB` が `F` 内の候補となる各符号化環境に原子の本体を適用する。`T` から子の鍵を読むことはない。この区別は構文木を反映している。論理式は直下の部分論理式を再帰的にたどるが、この小さな項言語は二つの符号形から直接解釈される。
+**定義** (`atomRel`{.Agda}) 原子論理式のペイロードは、二つの項の符号の対 `(t, u)`{.Agda} である。この関係はそれを開き、参照するものがないので、`extB`{.Agda} と本体 `atomBody rel`{.Agda} で直接 `yc`{.Agda} を記述する。
 <!--/-->
 
 ```agda
@@ -312,58 +397,87 @@ For an atomic payload, the pair reader exposes the two term codes and `extB` app
 ```
 
 <!--en-->
-The first four tags state four exact truth conditions. Once the tag slots have been calibrated by `Tags`, tag 0 is the membership atom: if `v` and `x` are the respective values of the first and second terms, it requires `v ∈ x`. Tag 1 is the equality atom and requires `v = x`. Tags 2 and 3 combine the same-arity child assertions `z ∈ ya` and `z ∈ yb` by conjunction and disjunction, respectively. Before that calibration, these are clauses selected by the corresponding tag slots, not claims that the slots already contain the standard numerals.
+**Definition** (`relN`{.Agda}) The ten relations are indexed by the tag, a natural number, and the clause of constructor `k`{.Agda} uses `relN`{.Agda} at `toℕ k`{.Agda}. The first two tags are the atomic formulas, whose relation requires membership or equality between the value `v`{.Agda} of the first term and the value `x`{.Agda} of the second.
 <!--zh-->
-前四个标签给出四种精确真值条件。在 `Tags` 校准标签槽之后，标签 0 是成员关系原子：若 `v` 与 `x` 分别是第一、第二个词项的值，则要求 `v ∈ x`。标签 1 是相等原子，要求 `v = x`。标签 2、3 分别用合取与析取组合两个同元数子公式的断言 `z ∈ ya` 与 `z ∈ yb`。在校准之前，这些只是由相应标签槽选出的子句，不能据此断言槽中已经放置标准数码。
+**定义** (`relN`{.Agda}) 这十条关系由标签这个自然数编号，构造子 `k`{.Agda} 的子句在 `toℕ k`{.Agda} 处使用 `relN`{.Agda}。前两个标签是原子公式，它们的关系要求第一个词项的值 `v`{.Agda} 与第二个词项的值 `x`{.Agda} 之间成员关系或相等。
 <!--ja-->
-最初の四つのタグは、四つの正確な真理条件を述べる。タグの枠が `Tags` によって校正されると、タグ 0 は所属原子になる。`v` と `x` がそれぞれ第一、第二の項の値なら、必要な条件は `v ∈ x` である。タグ 1 は等号原子で、`v = x` を要求する。タグ 2 と 3 は、同じアリティの子に関する二つの主張 `z ∈ ya` と `z ∈ yb` を、それぞれ連言と選言で結ぶ。校正より前には、これらは対応するタグの枠によって選ばれる節にすぎず、その枠に標準の数項がすでに入っているとはいえない。
+**定義** (`relN`{.Agda}) 十個の関係はタグという自然数で添字づけられ、構成子 `k`{.Agda} の節は `toℕ k`{.Agda} における `relN`{.Agda} を使う。最初の二つのタグは原子論理式で、その関係は、第一の項の値 `v`{.Agda} と第二の項の値 `x`{.Agda} の間の帰属関係または等号を要求する。
 <!--/-->
 
 ```agda
   relN : ℕ → Formula S (12 + m)
   relN 0 = atomRel (var i1 ∈̇ var i0)
   relN 1 = atomRel (var i1 ≐ var i0)
+```
+
+<!--en-->
+The connectives come next, in the order of their tags: conjunction, disjunction and implication all use `binRel`{.Agda}, each with its own connective as `op`{.Agda}, and falsity uses `botRel`{.Agda}.
+<!--zh-->
+接着是联结词，按标签的顺序：合取、析取与蕴涵都用 `binRel`{.Agda}，各以自己的联结词作 `op`{.Agda}，假则用 `botRel`{.Agda}。
+<!--ja-->
+次は結合子で、タグの順に並ぶ。連言、選言、含意はいずれも `binRel`{.Agda} を使い、それぞれ自分の結合子を `op`{.Agda} とし、偽は `botRel`{.Agda} を使う。
+<!--/-->
+
+```agda
   relN 2 = binRel _∧̇_
   relN 3 = binRel _∨̇_
-```
-
-<!--en-->
-Tag 4 has the remaining binary polarity: `z ∈ ya` implies `z ∈ yb`, from the left child to the right child. Tag 5 gives falsity its empty extension. Tags 6 and 7 read one body at successor arity; tag 6 uses `∃[]-syntax` over `w`, while tag 7 uses `∀[]-syntax`. Tag 8 is the bounded universal. For every `v ∈ w`, `tmIs` is the antecedent that verifies `v` as a value of the bound term; for every `x ∈ w`, membership `x ∈ v` is then the antecedent to the propositionally truncated existence of an encoded extension in the body-value set.
-<!--zh-->
-标签 4 给出余下的二元极性：`z ∈ ya` 从左子公式向右子公式蕴涵 `z ∈ yb`。标签 5 使假命题具有空外延。标签 6、7 都在后继元数处读取一个主体；标签 6 在 `w` 上使用 `∃[]-syntax`，标签 7 使用 `∀[]-syntax`。标签 8 是有界全称。对每个 `v ∈ w`，`tmIs` 作为前件验证 `v` 是界词项的值；随后对每个 `x ∈ w`，成员关系 `x ∈ v` 又作为前件，要求命题截断地存在主体取值集中的编码延拓。
-<!--ja-->
-タグ 4 は、残る二項の極性を与える。左の子から右の子へ、`z ∈ ya` が `z ∈ yb` を含意する。タグ 5 は、偽の外延を空にする。タグ 6 と 7 は一つの本体を後続アリティで読み、タグ 6 は `w` 上の `∃[]-syntax`、タグ 7 は `∀[]-syntax` を使う。タグ 8 は有界全称である。各 `v ∈ w` について、`tmIs` は `v` が境界となる項の値であることを検証する前件である。続いて各 `x ∈ w` について、所属 `x ∈ v` が前件となり、本体の値集合に符号化拡張が命題的に切り詰められて存在することを要求する。
-<!--/-->
-
-```agda
   relN 4 = binRel _⇒̇_
   relN 5 = botRel
-  relN 6 = quRel ∃̇∈
-  relN 7 = quRel ∀̇∈
-  relN 8 = bqRel ∀̇∈ _⇒̇_
 ```
 
 <!--en-->
-Tag 9 has the existential polarity. Using `∃[]-syntax` with conjunction, it merely requires some `v ∈ w` validated by `tmIs`, some `x ∈ w` with `x ∈ v`, and a merely existing encoded extension in the body-value set. This completes the ten cases numbered 0 through 9. For natural numbers at least 10, `relN` returns truth, but this last equation contributes no case to the table specification: if `k : Fin 10`, then `toℕ k` is always between 0 and 9.
+The unbounded quantifiers use `quRel`{.Agda}: tag 6 is the existential quantifier, instantiated with `∃̇∈`{.Agda}, and tag 7 the universal one, instantiated with `∀̇∈`{.Agda}.
 <!--zh-->
-标签 9 具有存在极性。它用 `∃[]-syntax` 配合合取，只要求命题截断地存在由 `tmIs` 验证的某个 `v ∈ w`、满足 `x ∈ v` 的某个 `x ∈ w`，以及主体取值集中的某个编码延拓。至此得到编号 0 至 9 的十种情形。对不小于 10 的自然数，`relN` 返回真；但最后这条方程不会给表规格增加任何情形，因为当 `k : Fin 10` 时，`toℕ k` 必在 0 至 9 之间。
+无界量词用 `quRel`{.Agda}：标签 6 是存在量词，取 `∃̇∈`{.Agda}；标签 7 是全称量词，取 `∀̇∈`{.Agda}。
 <!--ja-->
-タグ 9 は存在の極性をもつ。`∃[]-syntax` と連言を使い、`tmIs` で検証されるある `v ∈ w`、`x ∈ v` を満たすある `x ∈ w`、および本体の値集合にある符号化拡張が、命題的に切り詰められて存在することだけを要求する。これで 0 から 9 までの十個の場合がそろう。10 以上の自然数に対して `relN` は真を返すが、この最後の方程式が表の仕様に場合を加えることはない。`k : Fin 10` ならば、`toℕ k` は必ず 0 から 9 までの間にあるからである。
+非有界量化子は `quRel`{.Agda} を使う。タグ 6 は存在量化子で `∃̇∈`{.Agda} で具体化され、タグ 7 は全称量化子で `∀̇∈`{.Agda} で具体化される。
 <!--/-->
 
 ```agda
+  relN 6 = quRel ∃̇∈
+  relN 7 = quRel ∀̇∈
+```
+
+<!--en-->
+The bounded quantifiers use `bqRel`{.Agda}: tag 8 is the bounded universal quantifier, with `∀̇∈`{.Agda} and implication, and tag 9 the bounded existential one, with `∃̇∈`{.Agda} and conjunction.
+<!--zh-->
+有界量词用 `bqRel`{.Agda}：标签 8 是有界全称量词，取 `∀̇∈`{.Agda} 与蕴涵；标签 9 是有界存在量词，取 `∃̇∈`{.Agda} 与合取。
+<!--ja-->
+有界量化子は `bqRel`{.Agda} を使う。タグ 8 は有界全称量化子で、`∀̇∈`{.Agda} と含意をとり、タグ 9 は有界存在量化子で、`∃̇∈`{.Agda} と連言をとる。
+<!--/-->
+
+```agda
+  relN 8 = bqRel ∀̇∈ _⇒̇_
   relN 9 = bqRel ∃̇∈ _∧̇_
+```
+
+<!--en-->
+A tag of 10 or more falls under the last equation, which returns truth. No clause reaches it, because a clause is indexed by `k : Fin 10`{.Agda}, and `toℕ k`{.Agda} is below 10.
+<!--zh-->
+不小于 10 的标签落在最后一个等式上，它返回真。没有哪条子句会到达这里，因为子句由 `k : Fin 10`{.Agda} 编号，而 `toℕ k`{.Agda} 小于 10。
+<!--ja-->
+10 以上のタグは最後の等式に当たり、それは真を返す。節は `k : Fin 10`{.Agda} で添字づけられ、`toℕ k`{.Agda} は 10 未満なので、どの節もここには到達しない。
+<!--/-->
+
+```agda
   relN (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc _)))))))))) = ⊤̇
 ```
+
 </div>
 </details>
 
 <!--en-->
-We can now place a constructor relation into the common frame. The data to be connected are an environment-tower pair, a formula code of the same arity with a tagged payload, and a candidate entry of `T` at that code. The local relation module is reused so that every tag is judged with the same meanings of `T`, `w`, and the two term-code tags.
+## The clauses and the table formula
+
+The relations say what a value must be once its key and the surrounding frame are known. The clauses say that this is required of every entry of the table. The module `Clause`{.Agda} fixes the table `T`{.Agda}, the bounding set `w`{.Agda}, the key set `C`{.Agda}, the tower `E`{.Agda} and the tags `N`{.Agda}. For a constructor `k`{.Agda}, the clause peels the frame one layer at a time. It takes each entry `(ar, F)`{.Agda} of the tower, each key `(ar, p)`{.Agda} in `C`{.Agda} over the same arity, each code `p`{.Agda} that is a pair of the tag at `N k`{.Agda} and a payload `r`{.Agda}, and each entry `(c, yc)`{.Agda} of the table at that key, and demands the relation of `k`{.Agda} at the resulting frame of twelve positions. All four steps are universal, so a clause constrains the entries that exist and produces none.
 <!--zh-->
-现在可以把构造子关系放入共同框架。需要连接的数据包括一个环境塔配对、一个具有相同元数与带标签载荷的公式码，以及 `T` 在该码处的候选条目。这里复用同一个局部关系模块，使每个标签都在相同的 `T`、`w` 与两个词项码标签解释下接受判断。
+## 子句与表公式
+
+关系说明：一旦键和周围的框架已知，值必须是什么。子句则说明：表的每个条目都被要求如此。模块 `Clause`{.Agda} 固定表 `T`{.Agda}、界集 `w`{.Agda}、键的集合 `C`{.Agda}、塔 `E`{.Agda} 与标签 `N`{.Agda}。对构造子 `k`{.Agda}，子句一重一重地拆开框架：取塔的每个条目 `(ar, F)`{.Agda}，取 `C`{.Agda} 中同一元数上的每个键 `(ar, p)`{.Agda}，取是 `N k`{.Agda} 处标签与载荷 `r`{.Agda} 的有序对的每个码 `p`{.Agda}，再取该键下表的每个条目 `(c, yc)`{.Agda}，并在所得的十二个位置的框架处要求 `k`{.Agda} 的关系。四个步骤都是全称的，所以子句只约束已有的条目，并不产生任何条目。
 <!--ja-->
-これで構成子関係を共通の枠へ置ける。結び付けるデータは、環境の塔の対、同じアリティとタグ付きペイロードをもつ論理式符号、そしてその符号における `T` の候補要素である。同じ局所関係モジュールを再利用することで、どのタグも同じ `T`、`w`、二つの項符号タグの解釈の下で判定される。
+## 節と表の論理式
+
+関係は、鍵と周囲の枠が分かったとき値が何でなければならないかを述べる。節は、それが表のすべての項目に要求されることを述べる。モジュール `Clause`{.Agda} は、表 `T`{.Agda}、上限の集合 `w`{.Agda}、鍵の集合 `C`{.Agda}、塔 `E`{.Agda}、タグ `N`{.Agda} を固定する。構成子 `k`{.Agda} の節は、枠を一段ずつ剥がす。塔の各項目 `(ar, F)`{.Agda}、`C`{.Agda} の中で同じアリティの各鍵 `(ar, p)`{.Agda}、`N k`{.Agda} のタグとペイロード `r`{.Agda} の対である各符号 `p`{.Agda}、その鍵における表の各項目 `(c, yc)`{.Agda} を取り、得られる十二個の位置の枠で `k`{.Agda} の関係を要求する。四つの段階はすべて全称的なので、節は存在する項目を制約するだけで、項目を生み出すことはない。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -374,16 +488,24 @@ module Clause {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The private module `R`{.Agda} instantiates the relations at the table and the bounding set, so that `R.relN`{.Agda} is the relation of a tag.
+<!--zh-->
+私有模块 `R`{.Agda} 在表和界集处实例化这些关系，于是 `R.relN`{.Agda} 就是一个标签的关系。
+<!--ja-->
+内部モジュール `R`{.Agda} は表と上限の集合で関係を具体化するので、`R.relN`{.Agda} はタグの関係になる。
+<!--/-->
+
 ```agda
   private module R = Rel T w N
 ```
 
 <!--en-->
-For a fixed `k`, the clause follows a precise chain. It considers every `q ∈ E` and every decomposition `q=(ar,F)`; every `c ∈ C` with `c=(ar,p)`; every decomposition `p=(N k,r)`; and every `e ∈ T` with `e=(c,yc)`. At each complete matching frame, `yc` must satisfy `relN (toℕ k)`. Every decomposition is guarded by a universal implication, so the clause does not assert that any of this frame data exists. It also treats `F` and `N k` only as supplied values, without identifying them with a genuine environment set or the numeral for `k`.
+**Definition** (`clause`{.Agda}) The clause of a constructor `k`{.Agda} is the nested universal statement just described. Each of its four steps opens a pair with `bothAll`{.Agda} or `sndAll`{.Agda}, and the innermost one demands `R.relN (toℕ k)`{.Agda}.
 <!--zh-->
-固定 `k` 后，子句沿一条精确链条展开。它考察每个 `q ∈ E` 及其每种分解 `q=(ar,F)`；每个满足 `c=(ar,p)` 的 `c ∈ C`；每种分解 `p=(N k,r)`；以及每个满足 `e=(c,yc)` 的 `e ∈ T`。在每个完整匹配的框架上，`yc` 都必须满足 `relN (toℕ k)`。每次分解都由全称蕴涵守卫，因此该子句并不断言这些框架数据存在。它也只把 `F` 与 `N k` 当作给定值，并不把它们认同为真实环境集或 `k` 对应的数码。
+**定义** (`clause`{.Agda}) 构造子 `k`{.Agda} 的子句就是刚才描述的嵌套的全称陈述。它的四个步骤各用 `bothAll`{.Agda} 或 `sndAll`{.Agda} 拆开一个有序对，最内层要求 `R.relN (toℕ k)`{.Agda}。
 <!--ja-->
-`k` を固定すると、節は正確な連鎖をたどる。すべての `q ∈ E` と各分解 `q=(ar,F)`、`c=(ar,p)` を満たすすべての `c ∈ C`、各分解 `p=(N k,r)`、さらに `e=(c,yc)` を満たすすべての `e ∈ T` を考える。完全に一致する各枠において、`yc` は `relN (toℕ k)` を満たさなければならない。各分解は全称的な含意で条件付けられているため、この節はこれらの枠のデータが存在するとは主張しない。また、`F` と `N k` を与えられた値として扱うだけで、真の環境集合や `k` に対応する数項とは同定しない。
+**定義** (`clause`{.Agda}) 構成子 `k`{.Agda} の節は、いま述べた入れ子の全称的な主張である。四つの段階はそれぞれ `bothAll`{.Agda} または `sndAll`{.Agda} で対を開き、最も内側で `R.relN (toℕ k)`{.Agda} を要求する。
 <!--/-->
 
 ```agda
@@ -394,11 +516,26 @@ For a fixed `k`, the clause follows a precise chain. It considers every `q ∈ E
 ```
 
 <!--en-->
-The two domain conditions supply the existence that the universal local clauses lack. `total` says that for every `c ∈ C`, there merely exists a `yc` with `(c,yc) ∈ T`; both the table member and its pair decomposition remain under propositional truncation. Conversely, `onC` says that every `e ∈ T` merely decomposes as `(c,yc)` with `c ∈ C`. Together they identify the first-projection domain of `T` with `C`, but they provide no choice function and do not make `T` single-valued.
+**Construction** (`total`{.Agda} `onC`{.Agda}) The clauses constrain the entries that are present, and two conditions on the domain of `T`{.Agda} say which keys are present.
+
+- `total`{.Agda} Every key `c`{.Agda} in `C`{.Agda} has an entry `(c, yc)`{.Agda} in `T`{.Agda} for some `yc`{.Agda}.
+- `onC`{.Agda} Every entry of `T`{.Agda} has the form `(c, yc)`{.Agda} with `c`{.Agda} in `C`{.Agda}.
+
+Together they say that the keys of `T`{.Agda} are exactly the members of `C`{.Agda}. The existential quantifiers are bounded by `T`{.Agda}, and a key may still have more than one value.
 <!--zh-->
-两条定义域条件补充全称局部子句本身没有给出的存在性。`total` 说：对于每个 `c ∈ C`，命题截断地存在 `yc`，使 `(c,yc) ∈ T`；表元素及其配对分解都留在命题截断内。反过来，`onC` 说每个 `e ∈ T` 都命题截断地分解为 `(c,yc)`，且 `c ∈ C`。二者合起来把 `T` 的第一投影定义域确定为 `C`，但不给出选择函数，也不使 `T` 成为单值关系。
+**构造** (`total`{.Agda} `onC`{.Agda}) 子句约束已有的条目，而关于 `T`{.Agda} 的定义域的两个条件说明哪些键已有条目。
+
+- `total`{.Agda} `C`{.Agda} 中每个键 `c`{.Agda} 在 `T`{.Agda} 中都有条目 `(c, yc)`{.Agda}，其中 `yc`{.Agda} 为某个集合。
+- `onC`{.Agda} `T`{.Agda} 的每个条目都形如 `(c, yc)`{.Agda}，其中 `c`{.Agda} 属于 `C`{.Agda}。
+
+两者合起来说，`T`{.Agda} 的键恰是 `C`{.Agda} 的元素。存在量词由 `T`{.Agda} 限定，而一个键仍可以有多个值。
 <!--ja-->
-二つの領域条件は、全称的な局所節だけでは得られない存在を補う。`total` は、各 `c ∈ C` について、`(c,yc) ∈ T` となる `yc` が命題的に切り詰められて存在すると述べる。表要素もその対分解も切り詰めの内部に残る。逆に `onC` は、すべての `e ∈ T` が、`c ∈ C` である `(c,yc)` として命題的に切り詰められて分解されると述べる。二条件を合わせると `T` の第一射影の領域は `C` になるが、選択関数は得られず、`T` が単値になることもない。
+**構成** (`total`{.Agda} `onC`{.Agda}) 節は存在する項目を制約し、`T`{.Agda} の定義域についての二つの条件は、どの鍵に項目があるかを述べる。
+
+- `total`{.Agda} `C`{.Agda} のすべての鍵 `c`{.Agda} について、`T`{.Agda} にある `yc`{.Agda} を用いた項目 `(c, yc)`{.Agda} がある。
+- `onC`{.Agda} `T`{.Agda} のすべての項目は `(c, yc)`{.Agda} の形で、`c`{.Agda} は `C`{.Agda} に属する。
+
+両者を合わせると、`T`{.Agda} の鍵はちょうど `C`{.Agda} の要素である。存在量化子は `T`{.Agda} で有界であり、一つの鍵が複数の値をもつことは依然としてありうる。
 <!--/-->
 
 ```agda
@@ -408,62 +545,127 @@ The two domain conditions supply the existence that the universal local clauses 
 ```
 
 <!--en-->
-The ten local clauses are gathered by one finite conjunction. The argument `9` means that the indexing type is `Fin (suc 9)`, hence `Fin 10`; it does not omit a case. Ordinary conjunction and this finite conjunction introduce no new propositional truncation beyond any truncation already present inside the individual clauses.
+**Definition** (`ten`{.Agda}) The ten clauses are collected by one finite conjunction. In `bigAnd 9 clause`{.Agda}, the number 9 is the largest index, so the conjunction runs over all ten values of `Fin 10`{.Agda}.
 <!--zh-->
-十条局部子句由一个有限合取收集。参数 `9` 意味着索引类型是 `Fin (suc 9)`，也就是 `Fin 10`，并没有漏掉一种情形。普通合取与这个有限合取都不会在各子句已有的命题截断之外引入新的命题截断。
+**定义** (`ten`{.Agda}) 十条子句由一个有限合取收集。在 `bigAnd 9 clause`{.Agda} 中，数 9 是最大的下标，所以这个合取遍历 `Fin 10`{.Agda} 的全部十个值。
 <!--ja-->
-十個の局所節は、一つの有限連言にまとめられる。引数 `9` が意味する添字型は `Fin (suc 9)`、すなわち `Fin 10` であり、一つのケースが欠けているわけではない。通常の連言もこの有限連言も、個々の節の内部にすでにある命題的切り詰めに加えて、新たな切り詰めを導入しない。
+**定義** (`ten`{.Agda}) 十個の節は一つの有限連言で集められる。`bigAnd 9 clause`{.Agda} では、数 9 が最大の添字なので、この連言は `Fin 10`{.Agda} のすべての十個の値にわたる。
 <!--/-->
 
 ```agda
   ten : Formula S m
   ten = bigAnd 9 clause
 ```
+
 </div>
 </details>
 
 <!--en-->
-The formula `tableAt` now conjoins three demands: truncated totality over `C`, the restriction of every table member to a key in `C`, and all ten constructor clauses. This is a local bounded specification for a candidate relation. It does not prove that `C` is closed under child codes, that `E` is the intended environment tower, that the tags are standard, that values are unique, or that the candidate is a canonical satisfaction table. Later chapters separately supply the tower and code descriptions, tag calibration, semantic bridges, and pinning arguments needed to relate suitable candidates to canonical data.
+**Definition** (`tableAt`{.Agda}) The table formula conjoins the two domain conditions with the ten clauses: every key of `C`{.Agda} has an entry, every entry has its key in `C`{.Agda}, and every entry obeys the clause of its constructor. These are conditions on the table alone. The key set, the tower and the tags are parameters, and the formula uses them as given. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
-公式 `tableAt` 现在合取三项要求：在 `C` 上经过命题截断的全定义性、每个表元素的键都属于 `C` 的限制，以及全部十条构造子子句。这是一条关于候选关系的局部有界规格。它不证明 `C` 对子公式码封闭，不证明 `E` 是预期的环境塔，不校准标签，不证明取值唯一，也不把候选关系认同为典范满足关系表。后续章节会分别给出环境塔与码域描述、标签校准、语义桥接和钉扎论证，从而把适当候选对象与典范数据联系起来。
+**定义** (`tableAt`{.Agda}) 表公式把两个定义域条件与十条子句合取起来：`C`{.Agda} 的每个键都有条目，每个条目的键都在 `C`{.Agda} 中，每个条目都服从其构造子的子句。这些只是关于表本身的条件。键的集合、塔与标签是参数，公式把它们当作已给的东西来用。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
-論理式 `tableAt` は三つの要求を連言する。`C` 上の命題的に切り詰められた全域性、各表要素の鍵が `C` に属するという制限、そして十個すべての構成子の節である。これは候補関係に対する局所的で有界な仕様である。`C` が子の符号について閉じていること、`E` が意図された環境の塔であること、タグが標準的であること、値が一意であること、候補が正準な充足関係表であることは証明しない。後の章が、環境の塔と符号領域の記述、タグの校正、意味論的な橋渡し、固定の議論をそれぞれ与え、適切な候補を正準なデータへ結び付ける。
+**定義** (`tableAt`{.Agda}) 表の論理式は、二つの定義域の条件と十個の節を連言で結ぶ。すなわち、`C`{.Agda} のすべての鍵に項目があり、すべての項目の鍵は `C`{.Agda} にあり、すべての項目はその構成子の節に従う。これらは表だけについての条件である。鍵の集合、塔、タグは引数であり、論理式はそれらを与えられたものとして用いる。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-tableAt : ∀ {m} → Fin m → Fin m → Fin m → Fin m → (Fin 10 → Fin m) → Formula S m
-tableAt T w C E N = Clause.total T w C E N ∧̇ (Clause.onC T w C E N ∧̇ Clause.ten T w C E N)
+opaque
+  tableAt : ∀ {m} → Fin m → Fin m → Fin m → Fin m → (Fin 10 → Fin m) → Formula S m
+  tableAt T w C E N = Clause.total T w C E N ∧̇ (Clause.onC T w C E N ∧̇ Clause.ten T w C E N)
 ```
 
 <!--en-->
-Finally, the structural checker yields a witness that `tableAt` is Δ₀. Every apparent search is bounded by `T`, `C`, `E`, `w`, a pair container, or a candidate value set, so no unbounded quantifier enters the describing formula. This conclusion classifies the syntax only: it proves neither that a suitable table exists nor that any candidate satisfies the clauses, and it establishes no semantic correctness, absoluteness, or completeness theorem.
+The readings below unfold the opaque definition of `tableAt`{.Agda}. They pass between a satisfaction of the table formula in an environment `γ`{.Agda} and the satisfactions of its three parts in `γ`{.Agda}: the totality `Clause.total`{.Agda}, the condition `Clause.onC`{.Agda} and the ten clauses `Clause.ten`{.Agda}. Here `_⊨_`{.Agda} is the satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-最后，结构检查器给出 `tableAt` 属于 Δ₀ 的见证。每一处看似搜索的量化都受 `T`、`C`、`E`、`w`、某个配对容纳集合或候选值集限制，因此描述公式没有引入非有界量词。这个结论只分类句法：它既不证明合适的表存在，也不证明任何候选对象满足这些子句，更不建立语义正确性、绝对性或完备性定理。
+下面的读法展开 `tableAt`{.Agda} 的不透明定义。它们在环境 `γ`{.Agda} 中表公式的满足与它的三部分在 `γ`{.Agda} 中的满足之间来回：全定义性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda} 与十条子句 `Clause.ten`{.Agda}。这里的 `_⊨_`{.Agda} 是可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-最後に、構造検査は `tableAt` が Δ₀ であることの証人を与える。探索に見える量化はすべて、`T`、`C`、`E`、`w`、対の容器、または候補値集合のいずれかで制限されるため、記述する論理式に非有界量化子は入らない。この結論は構文を分類するだけである。適切な表の存在も、候補が各節を満たすことも示さず、意味論的な正しさ、絶対性、完全性のいずれも確立しない。
+以下の読み方は `tableAt`{.Agda} の不透明な定義を展開する。それらは、環境 `γ`{.Agda} での表の論理式の充足と、`γ`{.Agda} でのその三つの部分の充足の間を行き来する。三つの部分とは、全域性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda}、十個の節 `Clause.ten`{.Agda} である。ここで `_⊨_`{.Agda} は構成可能宇宙の充足関係で、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
-Δ₀-tableAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (tableAt T w C E N)
-Δ₀-tableAt T w C E N = checkΔ₀ (tableAt T w C E N) tt
+opaque
+  unfolding tableAt
 ```
+
+<!--en-->
+**Theorem** (`tableAt-out`{.Agda}) A satisfaction of `tableAt T w C E N`{.Agda} in an environment `γ`{.Agda} gives the satisfactions of its three parts in `γ`{.Agda}.
+<!--zh-->
+**定理** (`tableAt-out`{.Agda}) 环境 `γ`{.Agda} 中 `tableAt T w C E N`{.Agda} 的满足给出它的三部分在 `γ`{.Agda} 中的满足。
+<!--ja-->
+**定理** (`tableAt-out`{.Agda}) 環境 `γ`{.Agda} での `tableAt T w C E N`{.Agda} の充足は、`γ`{.Agda} でのその三つの部分の充足を与える。
+<!--/-->
+
+```agda
+  tableAt-out : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
+              → ⟨ γ ⊨ tableAt T w C E N ⟩♯
+              → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
+              × (⟨ γ ⊨ Clause.onC T w C E N ⟩♯ × ⟨ γ ⊨ Clause.ten T w C E N ⟩♯)
+```
+
+<!--en-->
+**Proof** Satisfaction of a conjunction is the product of the satisfactions of its conjuncts, so the hypothesis already is the triple.
+<!--zh-->
+**证明** 合取的满足就是各合取项的满足之积，所以假设本身就是这个三元组。
+<!--ja-->
+**証明** 連言の充足は各連言項の充足の積なので、仮定がそのままこの三つ組である。
+<!--/-->
+
+```agda
+  tableAt-out T w C E N γ h = h
+```
+
+<!--en-->
+**Theorem** (`tableAt-in`{.Agda}) Conversely, satisfactions of the three parts in `γ`{.Agda} give a satisfaction of `tableAt T w C E N`{.Agda} in `γ`{.Agda}.
+<!--zh-->
+**定理** (`tableAt-in`{.Agda}) 反过来，三部分在 `γ`{.Agda} 中的满足给出 `γ`{.Agda} 中 `tableAt T w C E N`{.Agda} 的满足。
+<!--ja-->
+**定理** (`tableAt-in`{.Agda}) 逆に、`γ`{.Agda} での三つの部分の充足は、`γ`{.Agda} での `tableAt T w C E N`{.Agda} の充足を与える。
+<!--/-->
+
+```agda
+  tableAt-in : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
+             → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
+             → ⟨ γ ⊨ Clause.onC T w C E N ⟩♯
+             → ⟨ γ ⊨ Clause.ten T w C E N ⟩♯
+             → ⟨ γ ⊨ tableAt T w C E N ⟩♯
+```
+
+<!--en-->
+**Proof** The triple of the three satisfactions is the satisfaction of the conjunction.
+<!--zh-->
+**证明** 三个满足组成的三元组就是合取的满足。
+<!--ja-->
+**証明** 三つの充足の三つ組が、そのまま連言の充足である。
+<!--/-->
+
+```agda
+  tableAt-in T w C E N γ ht ho hc = ht , (ho , hc)
+```
+
+<!--en-->
+**Theorem** (`Δ₀-tableAt`{.Agda}) The table formula is bounded: every quantifier in it ranges over a member of `T`{.Agda}, `C`{.Agda}, `E`{.Agda}, an entry or a container. **Proof** The checker `checkΔ₀`{.Agda} walks through the syntax and succeeds exactly when no unbounded quantifier occurs. Here its Boolean answer computes to `true`{.Agda}, so the trivial evidence `tt`{.Agda} is accepted, because the quantifiers of `extB`{.Agda}, of the lookups, of `tmIs`{.Agda} and of the relations, including those inside `prAtL`{.Agda}, are all bounded.
+<!--zh-->
+**定理** (`Δ₀-tableAt`{.Agda}) 表公式是有界的：其中每个量词都取遍 `T`{.Agda}、`C`{.Agda}、`E`{.Agda} 的某个元素、某个条目或某个容器。**证明** 检查器 `checkΔ₀`{.Agda} 遍历句法，恰在没有无界量词出现时成功。这里它的布尔值答案计算为 `true`{.Agda}，所以平凡的证据 `tt`{.Agda} 被接受，因为 `extB`{.Agda}、各个查找、`tmIs`{.Agda} 与各条关系的量词，包括 `prAtL`{.Agda} 内部的量词，都是有界的。
+<!--ja-->
+**定理** (`Δ₀-tableAt`{.Agda}) 表の論理式は有界である。その中のすべての量化子は、`T`{.Agda}、`C`{.Agda}、`E`{.Agda} の要素、項目、容器のどれかを走る。**証明** 検査器 `checkΔ₀`{.Agda} は構文をたどり、非有界量化子が現れないときにちょうど成功する。ここではその真偽値の答えが `true`{.Agda} に計算されるので、自明な証拠 `tt`{.Agda} が受理される。`extB`{.Agda}、各参照、`tmIs`{.Agda}、各関係の量化子は、`prAtL`{.Agda} の内部のものも含めて、すべて有界だからである。
+<!--/-->
+
+```agda
+  Δ₀-tableAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (tableAt T w C E N)
+  Δ₀-tableAt T w C E N = checkΔ₀ (tableAt T w C E N) tt
+```
+
 
 <!--en-->
 ## Recap
 
-The formula `tableAt` is the conjunction of `total`, `onC`, and the ten local constructor clauses collected by `ten`. Here `total` gives only propositionally truncated existence of a table value for each code in `C`; `onC` restricts the first-projection domain to `C`; and the ten clauses impose universal local extension equations. The theorem `Δ₀-tableAt` certifies only that this description is syntactically bounded.
-
-Further arguments must still identify `E` as the intended environment tower, prove that `C` contains the required child codes, calibrate the tag slots through `Tags`, and establish the two-way semantic readings, pinning, and completeness needed for the canonical graph and the global predicate `satAt`. None of those results, and no table or globally chosen value, is constructed in this chapter.
+The table formula `tableAt`{.Agda} conjoins the conditions `total`{.Agda} and `onC`{.Agda} on the domain of `T`{.Agda} with the ten clauses collected by `ten`{.Agda}. Each clause quantifies over the tower, the keys, the tagged codes and the table entries, and demands the relation of its constructor. These relations are built from the extensional description `extB`{.Agda}, the lookups `subAt`{.Agda} and `subSucAt`{.Agda} for subformulas, and `tmIs`{.Agda} for terms. The theorem `Δ₀-tableAt`{.Agda} shows that the whole description is bounded. The formula is opaque, and `tableAt-out`{.Agda} and `tableAt-in`{.Agda} read its satisfaction as the satisfactions of its three parts.
 <!--zh-->
 ## 小结
 
-公式 `tableAt` 是 `total`、`onC` 与由 `ten` 收集的十条局部构造子子句之合取。其中，`total` 只给出 `C` 中每个码的表取值在命题截断下的存在性；`onC` 把第一投影定义域限制为 `C`；十条子句则施加全称的局部外延方程。定理 `Δ₀-tableAt` 只证明这份描述在句法上有界。
-
-后续论证仍需把 `E` 认同为预期环境塔，证明 `C` 含有所需的子公式码，通过 `Tags` 校准标签槽，并建立双向语义读式、钉扎与完备性，才能得到典范图与总体谓词 `satAt`。这些结论以及满足关系表或全局选定的取值都不是本章构造的对象。
+表公式 `tableAt`{.Agda} 把关于 `T`{.Agda} 的定义域的条件 `total`{.Agda} 与 `onC`{.Agda}，同由 `ten`{.Agda} 收集的十条子句合取起来。每条子句对塔、键、带标签的码和表的条目量化，并要求其构造子的关系。这些关系由外延描述 `extB`{.Agda}、对子公式的查找 `subAt`{.Agda} 与 `subSucAt`{.Agda}，以及对词项的 `tmIs`{.Agda} 搭成。定理 `Δ₀-tableAt`{.Agda} 说明整个描述是有界的。这条公式是不透明的，`tableAt-out`{.Agda} 与 `tableAt-in`{.Agda} 把它的满足读作三部分的满足。
 <!--ja-->
 ## まとめ
 
-論理式 `tableAt` は、`total`、`onC`、および `ten` が集める十個の局所的な構成子の節の連言である。ここで `total` が与えるのは、`C` の各符号に対する表の値の命題的に切り詰められた存在だけである。`onC` は第一射影の領域を `C` に制限し、十個の節は全称的な局所外延方程式を課す。定理 `Δ₀-tableAt` が保証するのは、この記述が構文上有界であることだけである。
-
-さらに後の議論で、`E` を意図された環境の塔と同定し、`C` が必要な子の符号を含むことを証明し、`Tags` によってタグの枠を校正し、正準なグラフと全体の述語 `satAt` に必要な双方向の意味論的な読み、固定、および完全性を確立しなければならない。それらの結果も、充足関係表や大域的に選ばれた値も、この章では構成されない。
+表の論理式 `tableAt`{.Agda} は、`T`{.Agda} の定義域についての条件 `total`{.Agda} と `onC`{.Agda} を、`ten`{.Agda} が集める十個の節と連言で結ぶ。各節は塔、鍵、タグ付きの符号、表の項目について量化し、その構成子の関係を要求する。これらの関係は、外延的記述 `extB`{.Agda}、部分論理式のための参照 `subAt`{.Agda} と `subSucAt`{.Agda}、項のための `tmIs`{.Agda} から組み立てられる。定理 `Δ₀-tableAt`{.Agda} は、記述全体が有界であることを示す。この論理式は不透明であり、`tableAt-out`{.Agda} と `tableAt-in`{.Agda} がその充足を三つの部分の充足として読む。
 <!--/-->

@@ -7,11 +7,13 @@ website task merely because a historical report names a restart point.
 ## Project and sources of truth
 
 Bedrock is a trilingual mathematics textbook and a machine-checked development
-of set theory in Cubical Agda. The constructible universe satisfies ZFC and GCH:
-`L⊨ZFC` in `src/L/Model.lagda.md` and `L⊨GCH` in
-`src/L/GCH/Theorem.lagda.md` each require only `LEM (ℓ-suc ℓ)`, besides
-their universe parameter. Both are re-exported by `src/Origin.lagda.md`.
-Preserve their statements, assumptions, safety and opacity boundaries.
+of set theory in Cubical Agda. On this branch the milestones are stated under
+two resizing atoms, `NullResizing` and `Ω♯Resizing`, with no excluded middle and no choice principle in the metatheory:
+`V⊨ZF` in `src/V/Model.lagda.md`, `L⊨ZFC` in `src/L/Model.lagda.md` and
+`L⊨GCH` in `src/L/GCH/Theorem.lagda.md`, re-exported with internal excluded
+middle by `src/Origin.lagda.md`. (`main` still states `L⊨ZFC` and `L⊨GCH` under
+`LEM (ℓ-suc ℓ)`.) Preserve their statements, assumption ledgers, safety and
+opacity boundaries.
 
 The interactive website uses Outcrop, pinned in the `outcrop/` Git submodule.
 Outcrop Core is the reusable document engine; Outcrop Site is the complete
@@ -20,9 +22,12 @@ not implicit defaults for either layer.
 
 `site/` owns durable instance configuration, authoring specifications and editorial
 metadata, including the policies used by non-website proof/prose checks. `dev/`
-is a working area for research and active investigations, not a permanent config
-store. Promote lasting decisions into `site/` or the source book, then remove
-completed one-off scripts and reports. Preserve referenced research evidence.
+is the long-lived development workspace, not a config store. It holds two
+continuously maintained handbooks (the Cubical Agda performance handbook and the
+owner's prose-craft guide), research evidence and active investigations; see
+`dev/README.md`. Promote lasting decisions into `site/` or the source book,
+remove one-off scripts and reports when their task ends, and preserve
+referenced research evidence.
 
 Read the relevant specifications before changing an area:
 
@@ -31,6 +36,8 @@ Read the relevant specifications before changing an area:
 | Mathematical modules and dependencies | Actual definitions and imports under `src/`; `site/TEACHING.md` for the parallel teaching architecture |
 | Agda conventions and notation | `site/STYLE-agda.md`, `src/README.md` |
 | Trilingual literary exposition | `site/STYLE-i18n.md` |
+| The owner's prose-craft preferences | `dev/craft-base-classical-choice.md` |
+| Cubical Agda typechecking time and memory | `dev/cubical-agda-performance.md` |
 | Terminology and reader introductions | `site/glossary.toml`, `site/GLOSSARY.md` |
 | Chapter order, routes, titles and review status | `site/reading-catalog.json` |
 | Markdown contract and reusable markup | `outcrop/docs/RENDERER-MARKDOWN.md`, `outcrop/docs/RENDERER-RECIPES.md` |
@@ -39,6 +46,44 @@ Read the relevant specifications before changing an area:
 | Compiler instrumentation and environment | `outcrop/docs/AGDA.md`, `site/AGDA-ENVIRONMENT.md`, `site/agda-libraries.json` |
 | Checks, caches and deployment | `Makefile`, `.github/workflows/ci.yml`, `.github/workflows/README.md` |
 | Licensing | `REUSE.toml`, `NOTICE`, `LICENSES/` |
+
+## Branches and worktrees
+
+Several lines of work run in separate Git worktrees. Each has its own `_build/`
+(compiler install, interfaces and logs) and needs `git submodule update --init
+--recursive`. Hooks and the two-Agda-process cap are shared by the whole
+machine. `.worktrees/` is excluded locally, not ignored by the repository.
+
+- `main`: the published book.
+- `research/resizing` (`.worktrees/resizing`): the LEM-free categorical
+  refactor.
+  - **Target.** The metatheory assumes at most the two resizing atoms
+    `NullResizing ℓ` and `Ω♯Resizing ℓ`, with no LEM and no choice, and each
+    part of the development takes only the atoms it consumes (see "Account for every use of an assumption"). Classical logic holds inside the universe of
+    ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
+    interface.
+  - **Staging.** Human-reviewed foundation chapters came first. Old and new
+    chapters coexisted until the single W7 cutover, which removed
+    `Base.Classical` and `V.Smallness`. On this branch, `V⊨ZF`, `L⊨ZFC` and
+    `L⊨GCH` take `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, with the proved
+    ledgers described below.
+  - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
+  - **New code.** It adds no LEM or choice.
+  - **Records.** The prototype, probes, research notes and the working task
+    list (`dev/resizing/stage3/TASKS.md`) are under `dev/resizing/`. Lasting
+    decisions are promoted to this file, `site/` or the book when adopted;
+    `dev/resizing/` is deleted after the merge into `main`.
+- `research/forcing` (`.worktrees/forcing-k10-k11-review-20261003`): the
+  forcing development. Its own instructions are `research/forcing/AGENTS.md`
+  on that branch. It builds on `LEM (ℓ-suc ℓ)`, and hundreds of its modules
+  import `Base.Classical`. This does not block `research/resizing`: once the
+  new foundation is in place and the forcing branch is stable, forcing is
+  migrated onto the new foundation in the same way `main` is migrated now.
+- `internal-logic-milestones`: a one-off research archive of earlier
+  double-negation and internal-classicality investigations
+  (`dev/INTERNAL-CLASSICALITY.md`, `dev/double-negation/`). Consult it as
+  reference only. It is intentionally left as is, with no merge or retirement
+  planned.
 
 Developer documentation is English. Reader-facing exposition and interface copy
 are English, Chinese and Japanese. Do not infer present progress from dated
@@ -92,10 +137,24 @@ make serve
 ```
 
 - `make check` runs pure typechecking, source/prose/terminology/figure/route/
-  chapter/i18n gates, reusable site lint and unit tests. It does not build or
-  browser-test the website.
-- `make milestone-lint` additionally verifies the Origin import closure. It runs
-  in pre-push/CI, not as part of the ordinary pre-commit gate.
+  chapter/i18n gates, the assumption gate, reusable site lint and unit
+  tests. It does not build or browser-test the website.
+  - The assumption gate is `scripts/gate/check-assumptions.py`
+    (`make assumption-gate`), with its policy in `site/assumption-policy.json`.
+    The metatheory assumes no excluded-middle or choice principle. Excluded
+    middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and names derived from
+    them) is studied only as an explicit hypothesis of lemmas, in the
+    allowlisted chapters `Base.InternalLEM` and `Base.ResizedLEM`. Their module
+    names contain `LEM`; the policy lists them as `chapter_names`, and a
+    reference to such a module name is not a mention. The gate
+    fails on a module parameter that is such a principle or a choice principle,
+    in any chapter; on any mention of excluded middle outside the allowlist,
+    in code or inline `{.Agda}` prose; and on any `postulate`, `Base.Classical`,
+    choice principle or `lem` identifier.
+- `make milestone-lint` additionally verifies the Origin import closure. Every
+  definition must reach Origin, so a newly added chapter must be consumed by
+  Origin's closure in the same change. It runs in pre-push/CI, not as part of
+  the ordinary pre-commit gate.
 - `make site` produces compiler highlighting and semantic data, then the full
   trilingual site. `make site-render SITE_OUT=...` only rerenders from existing
   backend data; it is insufficient after a change that invalidates that data.
@@ -134,6 +193,11 @@ Core integration tools, not a third product layer or mandatory render dependency
 Bedrock supplies its library lock, entry, flags, resource/cache choices and proof
 gates; do not bring generic mechanism copies back into `tools/` or `scripts/`.
 
+Read `dev/cubical-agda-performance.md` (the Cubical Agda performance handbook,
+with rule IDs) before any Agda performance work or large refactor. Budget every
+check from the cold-check rate and treat an overrun as a defect, not a reason to
+wait longer.
+
 For comparable performance use `make typecheck-cold`: one process, pure Agda,
 Cubical interfaces retained. `typecheck-cold-parallel` is an operational measure,
 not that baseline. `html-cold` also produces highlighting and expression traces.
@@ -146,8 +210,54 @@ local pure-check baseline or clear another agent's active cache.
 Read the actual definition whenever an explanation depends on it, and inspect
 real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
-unsolved metas or holes into work reported as complete. Preserve classical
-assumptions as explicit parameters, never new ambient axioms.
+unsolved metas or holes into work reported as complete. Keep every metatheoretic
+assumption (`LEM` on `main`; only the resizing atoms in `research/resizing` code) an
+explicit module parameter, never an ambient axiom. On this branch an
+excluded-middle principle is never a module parameter; it appears only as a
+hypothesis of a lemma in the chapters allowed by the assumption gate.
+
+Account for every use of an assumption (owner decision, 2026-10-08):
+
+1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
+2. **Atomic assumptions** (owner decision, 2026-10-10). Only irreducible principles are concepts with Agda definitions: `NullResizing`, `StableResizing`, `Ω♯Resizing`, `CoveredResizing` and `Ω♭Resizing`, all in `Base.Resizing`. The book assumes two of them, null resizing and Ω♯-resizing, as separate parameters. Composite principles (propositional resizing, Ω-resizing, Ω⁺-resizing, Ω♯⁺-resizing and the like) are not defined; their equivalence with conjunctions of atoms is stated in prose only.
+3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
+   - none;
+   - Ω♯-resizing;
+   - null resizing.
+
+   The ledger is proved in code:
+   - a weak model record holds the assumption-free axioms;
+   - a lift record holds the rest;
+   - an `assemble` step joins them, so the full theorem is the record join.
+
+4. **Minimal assumptions throughout** (owner decision, 2026-10-08). Every module, lemma and theorem takes exactly the part of the assumption it transitively consumes, and nothing more:
+   - nothing;
+   - `Ω♯r : Ω♯Resizing ℓ` (Ω♯-resizing);
+   - `nr : NullResizing ℓ` (null resizing);
+   - both, `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, only when both are consumed.
+
+   Never pass both atoms where one suffices, and never add a parameter "for uniformity". Prefer, in this order:
+   1. reasoning at a single level, which is free;
+   2. small copies (`hasSize ℓ`, `byCasesˢ`, `null→stableˢ`), which turn bounded statements about sets into same-level ones;
+   3. null resizing, which is needed only where a proposition quantifies over the whole universe.
+
+   Importers pass exactly the atoms that the imported module takes.
+
+- Milestones and Origin state the full results.
+- This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development, the geology goals and every future target.
+
+The proved ledgers (2026-10-08) are the reference for later work. Their tables are in the recaps of `V.Model` and `L.Model`.
+
+- **V♯.**
+  - `V⊨ZF₀` needs nothing: extensionality, foundation, empty set, pairing, separation by small conditions and by `Δ₀` formulas, replacement and infinity.
+  - Union and power set consume Ω♯-resizing.
+  - Separation for every formula consumes null resizing.
+- **L.**
+  - The construction of `L` consumes Ω♯-resizing (small types of members), and with it alone `L⊨Basic` holds: extensionality, foundation, empty set, pairing, union, `Δ₀`-separation and infinity.
+  - Separation and replacement for every formula (through reflection), power set, choice and GCH consume null resizing, because their arguments quantify over the whole constructible universe.
+- **Records.** `FOL.ZFModel` provides two ledger splits:
+  - `isZF₀Model`, `ZFLift` and `assemble` for an assumption-free core;
+  - `isBasicModel`, `BasicLift` and `assembleBasic` for an inner model whose construction already consumes part of the assumption.
 
 A prose-only edit preserves the concatenated Agda code lines, including
 indentation. Split fences only at valid boundaries. A specifically authorized
@@ -189,7 +299,9 @@ The established conventions include:
   this wording for unrelated prose to bypass lint. Other inline LaTeX requires
   explicit human approval recorded in `site/inline-latex-approvals.json` against
   its exact source-context fingerprint. Do not automatically approve old usage.
-  The first four chapters remain strict. Explicit `temporary` records for later
+  The strict chapters are those listed in `site/STYLE-i18n.md` (at present
+  the opening six). Update that list together with the catalog when chapters
+  are retired or replaced. Explicit `temporary` records for later
   chapters apply only while the catalog's `human_reviewed` flag is false. Text
   edits and bulk replacements remain allowed; changing the flag to true ends
   the allowance. Resolve the inline LaTeX or obtain explicit approvals before
@@ -206,7 +318,12 @@ The established conventions include:
 
 Preserve the parallel reading routes. Do not rename or restructure mathematical
 modules merely to simplify website implementation. Human-review badges are
-changed only on explicit human editorial approval, not after automated checks.
+set to true only on explicit human editorial approval, not after automated
+checks.
+- When an approved plan substantively rewrites a reviewed chapter, the change
+  sets its `human_reviewed` to false, and only the user sets it back to true.
+- Retiring or replacing a chapter also updates its routes, tests, glossary
+  introductions and term anchors.
 
 The detailed literary audit is supplemental, not a declaration that the book is
 finished. Recompute it when resuming literary work:
@@ -297,8 +414,9 @@ interaction rather than applying a new design indiscriminately.
   in its body also navigates. Preserve dark/light loading and cancellation,
   including Safari layout.
 - Preserve automatic syntax help, glossary links, boilerplate source popups,
-  universe notation and selective dotted-operator fonts without changing copied
-  code. Share palettes across every code surface. Code spans the full containing
+  universe notation and the marked-operator face (exact clusters of a base with
+  a combining tilde, macron or dot) without changing copied code. Share palettes
+  across every code surface. Code spans the full containing
   column without an outdent or external QED gutter. The exact rectangular `∎`
   is an absolute, noninteractive overlay at each compiler-certified definition's
   final line, at fixed opacity `.25`, even over code. Functions need an explicit

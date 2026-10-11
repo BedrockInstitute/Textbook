@@ -12,97 +12,68 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The chapter fixes a universe level ℓ and takes excluded middle at level ℓ-suc ℓ as an explicit parameter `lem`. The elementary induction putting numerals inside an ordinal will not use it; the assumption is carried here because one ingredient of the constructible specialization, the theorem that an ordinal appears at the stage indexed by its successor, comes from the classical ordinal-stage development.
+This chapter proves that, for an ordinal that contains the empty set and is closed under successors, every finite von Neumann numeral lies in the stage of the constructible hierarchy indexed by that ordinal. The argument is first carried out for any monotone family of stages (`BoundOver`{.Agda}) and then specialized to the constructible hierarchy, where `numeralL`{.Agda} gives the numerals of the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章固定一个宇宙层级 ℓ，并把层级 ℓ-suc ℓ 上的排中律作为显式参数 `lem`。把数码放进序数的初等归纳并不使用它；这里之所以携带这个假设，是因为可构造特化的一项原料，即序数出现在以其后继为指标的层这一定理，来自经典的序数层章节。
+本章证明：对于包含空集且对后继封闭的序数，每个有穷冯·诺伊曼数码都属于可构造层级中以该序数为索引的[层]{.term-ref #stage}。论证先对任意单调的[层]{.term-ref #stage}族进行 (`BoundOver`{.Agda})，再特化到可构造层级，其中 `numeralL`{.Agda} 给出模型中的数码。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は宇宙レベル ℓ を固定し、レベル ℓ-suc ℓ の排中律を明示的なパラメータ `lem` として受け取る。数項を順序数の内部へ入れる初等的な帰納法はこれを用いない。この仮定を持ち回るのは、構成可能な場合への特化に必要な素材、すなわち順序数がその後者を添字とする段階に現れるという定理が、古典的な順序数段階の章に由来するからである。
+本章は、空集合を含み後者演算について閉じた順序数に対して、すべての有限なフォン・ノイマン数項が、その順序数で添字づけられた構成可能階層の段階に属することを証明する。議論はまず任意の単調な段階の族について行い (`BoundOver`{.Agda})、その後に構成可能階層へ特殊化する。そこでは `numeralL`{.Agda} がモデルの数項を与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.NumeralBound {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Coding.NumeralBound {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import L.Constructible {ℓ} using ( IsOrd; Lset; Lset-mono )
-open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} using ( numeral-ord )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset-suc )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; #_; sucV )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; Lset; Lset-mono )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 ```
 
 <!--en-->
+## Membership in the hierarchy
 
-Finite ordinals supply the numerals used in formula codes. This chapter shows that every numeral belongs to a stage indexed by an ordinal that contains zero and is closed under successors. The argument first treats any monotone stage family containing each ordinal at its successor stage, then applies it to the constructible hierarchy.
+The bounds proved here are memberships of numerals in stages, so we first fix how membership is written. The structure `𝒮ᵥ`{.Agda} gives the hierarchy `V♯`{.Agda} a membership relation whose truth values are null propositions. Opening the structure names its carrier `S`{.Agda}. Viewing its truth values through `sheafTruth V♯`{.Agda} gives the relation `_∈ᵗ_`{.Agda}, where `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x`{.Agda} belongs to `y`{.Agda}.
 <!--zh-->
+## [层级]{.term-ref #hierarchy}中的成员关系
 
-有限序数提供公式码所用的数码。本章证明，当层的序数指标包含零且对后继封闭时，每个数码都属于该层。我们先处理任意单调且在后继层包含原序数的层族，再将结论应用于可构造层级。
+本章证明的界都是数码属于某一[层]{.term-ref #stage}，所以先固定成员关系的写法。结构 `𝒮ᵥ`{.Agda} 为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 提供取值于零化命题的成员关系。打开该结构就得到它的载体 `S`{.Agda}。经 `sheafTruth V♯`{.Agda} 来看它的真值，就得到关系 `_∈ᵗ_`{.Agda}，其中 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值的底层类型。
 <!--ja-->
+## 階層における帰属関係
 
-有限順序数は論理式コードに用いる数項を与える。本章では、段階の順序数添字が零を含み、後者演算について閉じていれば、すべての数項がその段階に属することを示す。まず各順序数をその後者の段階に含む単調な段階族を扱い、その結果を構成可能階層に適用する。
-<!--/-->
-
-
-
-<!--en-->
-Two presentations of a numeral must be kept apart. The ambient numeral `# k` is the finite von Neumann ordinal in `V ℓ`; the model numeral `numeralL k` is an element of `L` whose underlying set is `# k`. The first part proves the bound for the ambient ordinal. Only after that does the projection equation `numeralL-fst` transfer the result to the model presentation.
-<!--zh-->
-必须区分数码的两种呈现。周遭数码 `# k` 是 `V ℓ` 中的有穷 von Neumann 序数；模型数码 `numeralL k` 是 `L` 的元素，其底层集合为 `# k`。论证先为周遭序数证明界，随后才用投影等式 `numeralL-fst` 把结论转到模型呈现。
-<!--ja-->
-数項の二つの表現を区別する。周囲の数項 `# k` は `V ℓ` の有限 von Neumann 順序数であり、模型の数項 `numeralL k` は底集合が `# k` である `L` の要素である。まず周囲の順序数について上界を証明し、その後で射影等式 `numeralL-fst` により模型での表現へ結果を移す。
-<!--/-->
-
-<!--en-->
-The ambient numerals live in the cumulative hierarchy itself: `∅` is its empty set, `# k` is the finite von Neumann ordinal with k members, and `sucV` is the successor step a ↦ a ∪ {a}. Note that `# (suc k)` is definitionally `sucV (# k)`, so closing λ under `sucV` automatically covers every numeral after zero. The truth values here are propositions at level ℓ-suc ℓ, packaged directly in `hProp`, so each membership claim is a proposition.
-<!--zh-->
-周遭数码就生活在累积层级自身之中：`∅` 是其中的空集，`# k` 是有 k 个元素的有限冯·诺伊曼序数，`sucV` 是后继步骤 `λ a → a ∪ ⁅ a ⁆`{.Agda}。注意 `# (suc k)` 定义地就是 `sucV (# k)`，因此 λ 对 `sucV` 封闭就自动覆盖零之后的每个数码。这里的真值是层级 ℓ-suc ℓ 上的命题，直接打包在 `hProp` 中，所以每条成员关系断言都是命题。
-<!--ja-->
-周囲の数項は累積階層そのものの中に住んでいる。`∅` はその空集合、`# k` は要素を k 個持つ有限のフォン・ノイマン順序数、`sucV` は a ↦ a ∪ {a} という後者の操作である。`# (suc k)` は定義上 `sucV (# k)` に等しいので、λ が `sucV` について閉じていれば零以降のすべての数項が自動的に覆われる。ここでの真理値は `hProp` に直接まとめられたレベル ℓ-suc ℓ の命題であり、各所属の主張は命題である。
+本章で示す上界はどれも数項がある段階に属するという主張なので、まず帰属関係の書き方を定める。構造 `𝒮ᵥ`{.Agda} は階層 `V♯`{.Agda} に、零化命題に値をとる帰属関係を与える。この構造を開くと台 `S`{.Agda} が得られる。その真理値を `sheafTruth V♯`{.Agda} を通して見ると関係 `_∈ᵗ_`{.Agda} が得られ、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} は `y`{.Agda} に属する」という真理値の基礎型である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ∅; module InfinitySet )
-open InfinitySet using ( #_; sucV )
+open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-All three memberships in the argument have different roles: `# k ∈ λ` places a finite ordinal below the index; `# k ∈ T (sucV (# k))` places it in its canonical successor stage; and `# k ∈ T λ` is the desired bound. Writing each as a proposition makes the induction and the later transport proof-irrelevant, but the implication between them still comes from the stated closure, ordinal-stage, and monotonicity hypotheses.
+## A bound for monotone families of stages
+
+Let `lam`{.Agda} be an ordinal that contains `∅`{.Agda} and is closed under successors. For a family of stages `T`{.Agda} with two properties, every finite von Neumann numeral `# k`{.Agda} lies in `T lam`{.Agda}. The proof has two halves. Induction on `k`{.Agda} puts `# k`{.Agda} in `lam`{.Agda}, using only the two closure facts. To pass from the index to the stage, note that a numeral is an ordinal, so it lies in the stage indexed by its own successor; monotonicity of `T`{.Agda} then carries that membership up to `T lam`{.Agda}, because the successor of `# k`{.Agda} lies in `lam`{.Agda}.
+
+The module below fixes the family `T`{.Agda} and the two properties. The first, `T-mono`{.Agda}, says that if `β ∈ᵗ α`{.Agda}, every member of `T β`{.Agda} is a member of `T α`{.Agda}. The second, `T-ord`{.Agda}, says that an ordinal `δ`{.Agda} belongs to `T (sucV δ)`{.Agda}. The remaining parameters describe the index: a set `lam`{.Agda}, a certificate `ordλ`{.Agda} that it is an ordinal, its closure `succλ`{.Agda} under `sucV`{.Agda}, and the membership `∅∈λ`{.Agda}. The two lemmas below do not consume `ordλ`{.Agda}; it is carried for the instances that need it.
 <!--zh-->
-论证中的三种成员关系各有作用：`# k ∈ λ` 把有穷序数置于指标之下；`# k ∈ T (sucV (# k))` 把它置于自身的后继层；`# k ∈ T λ` 才是所求的界。它们都作为命题陈述，因而归纳与后续搬运不依赖证明的选择；三者之间的推导仍分别依靠后继封闭、序数层性质与单调性假设。
+## 单调[层]{.term-ref #stage}族的界
+
+设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的[层]{.term-ref #stage}族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从指标走到[层]{.term-ref #stage}：数码是序数，所以它属于以自身后继为指标的[层]{.term-ref #stage}；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
+
+下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它是序数的证书 `ordλ`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理并不消耗 `ordλ`{.Agda}；保留它是为了需要它的实例。
 <!--ja-->
-議論に現れる三つの所属は役割が異なる。`# k ∈ λ` は有限順序数を添字の下に置き、`# k ∈ T (sucV (# k))` はそれを自身の後者段階に置き、`# k ∈ T λ` が求める上界である。いずれも命題として述べられるため、帰納と後の輸送は証明の選び方に依存しないが、それらを結ぶ推論には後者閉包、順序数段階の性質、単調性の各仮定が必要である。
-<!--/-->
+## 単調な段階の族に対する上界
 
-```agda
-open hPropView 𝒮ᵥ
-```
+`lam`{.Agda} を `∅`{.Agda} を含み後者演算について閉じた順序数とする。二つの性質をもつ段階の族 `T`{.Agda} に対して、有限のフォン・ノイマン数項 `# k`{.Agda} はすべて `T lam`{.Agda} に属する。証明は二つの半分からなる。`k`{.Agda} についての帰納法により、二つの閉包の事実だけを用いて `# k`{.Agda} を `lam`{.Agda} に入れる。添字から段階へ移るには、数項が順序数であることから、それが自身の後者を添字とする段階に属することを使う。`# k`{.Agda} の後者は `lam`{.Agda} に属するので、`T`{.Agda} の単調性がその所属を `T lam`{.Agda} まで引き上げる。
 
-<!--en-->
-## A bound for monotone stage families
-
-Let λ contain zero and be closed under successors. Induction puts every numeral `# k` in λ. To place that same numeral in `T λ`, use `numeral-ord k` with the successor-stage hypothesis to obtain `# k ∈ T (sucV (# k))`; successor closure gives the index relation `sucV (# k) ∈ λ`, and monotonicity then yields `# k ∈ T λ`.
-<!--zh-->
-## 单调层族的界
-
-设 λ 包含零且对后继封闭。归纳法先把每个数码 `# k` 放入 λ。要把同一个数码放入 `T λ`，先以 `numeral-ord k` 和后继层假设得到 `# k ∈ T (sucV (# k))`；后继封闭给出指标关系 `sucV (# k) ∈ λ`，单调性随即推出 `# k ∈ T λ`。
-<!--ja-->
-## 単調な段階族に対する上界
-
-λ が零を含み後者演算について閉じているとする。帰納法で各数項 `# k` を λ に入れる。同じ数項を `T λ` に入れるには、`numeral-ord k` と後者段階の仮定から `# k ∈ T (sucV (# k))` を得る。後者閉包が添字の関係 `sucV (# k) ∈ λ` を与え、単調性から `# k ∈ T λ` が従う。
-<!--/-->
-
-<!--en-->
-The section works over the fixed carrier S with membership `⟨_∈ˢ_⟩`, an arbitrary map T on it, and two hypotheses about T. The first, `T-mono`, converts a membership of stage indices β ∈ α together with x ∈ T β into x ∈ T α. The second, `T-ord`, is the anchor: an ordinal δ belongs to T (sucV δ), the stage indexed by its own successor.
-<!--zh-->
-本节在固定载体 `S`{.Agda} 及其成员关系 `⟨_∈ˢ_⟩` 上、其上的任意映射 `T`{.Agda} 以及关于 `T`{.Agda} 的两条假设来陈述。第一条 `T-mono` 把层指标的成员关系 β ∈ α 连同 `x ∈ T β`{.Agda} 转换为 `x ∈ T α`{.Agda}。第二条 `T-ord` 是锚点：序数 δ 属于以其自身后继为指标的层 `T (sucV δ)`{.Agda}。
-<!--ja-->
-本節は、所属 `⟨_∈ˢ_⟩` を備えた固定された台 S、その上の任意の写像 T、および T に関する二つの仮定に対して述べられる。第一の `T-mono` は、段階添字の所属 β ∈ α と x ∈ T β とから x ∈ T α を導く。第二の `T-ord` が錨である。順序数 δ は、その自身の後者を添字とする段階 T (sucV δ) に属する。
+次のモジュールは族 `T`{.Agda} と二つの性質を固定する。第一の `T-mono`{.Agda} は、`β ∈ᵗ α`{.Agda} ならば `T β`{.Agda} の各成員が `T α`{.Agda} の成員であることを述べる。第二の `T-ord`{.Agda} は、順序数 `δ`{.Agda} が `T (sucV δ)`{.Agda} に属することを述べる。残りのパラメータは添字を記述する。集合 `lam`{.Agda}、それが順序数であることの証明書 `ordλ`{.Agda}、`sucV`{.Agda} についての閉包 `succλ`{.Agda}、所属 `∅∈λ`{.Agda} である。以下の二つの補題は `ordλ`{.Agda} を消費しない。これはそれを必要とする実例のために持ち回られる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -110,124 +81,128 @@ The section works over the fixed carrier S with membership `⟨_∈ˢ_⟩`, an a
 ```agda
 module BoundOver
   (T : S → S)
-  (T-mono : {α β : S} → ⟨ β ∈ˢ α ⟩ → {x : S} → ⟨ x ∈ˢ T β ⟩ → ⟨ x ∈ˢ T α ⟩)
-  (T-ord : (δ : S) → IsOrd δ → ⟨ δ ∈ˢ T (sucV δ) ⟩)
+  (T-mono : {α β : S} → β ∈ᵗ α → {x : S} → x ∈ᵗ T β → x ∈ᵗ T α)
+  (T-ord : (δ : S) → IsOrd δ → δ ∈ᵗ T (sucV δ))
   (lam : S) (ordλ : IsOrd lam)
-  (succλ : (d : S) → ⟨ d ∈ˢ lam ⟩ → ⟨ sucV d ∈ˢ lam ⟩)
-  (∅∈λ : ⟨ ∅ ∈ˢ lam ⟩) where
+  (succλ : (d : S) → d ∈ᵗ lam → sucV d ∈ᵗ lam)
+  (∅∈λ : ∅ ∈ᵗ lam) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The remaining parameters describe the index λ: it is a set, certified to be an ordinal, containing ∅, and closed under `sucV`. The certification `ordλ` records that λ itself is a legitimate ordinal stage index; the two closure facts are the only ones the induction will consume.
+**Lemma** (`#∈λ`{.Agda}) Every numeral belongs to `lam`{.Agda}.
 <!--zh-->
-其余参数刻画指标 λ：它是一个集合，被证明为序数，包含 ∅，且对 `sucV` 封闭。证书 `ordλ` 记录 λ 自身是合法的序数层指标；两条封闭事实则是归纳法将要消耗的全部。
+**引理** (`#∈λ`{.Agda}) 每个数码都属于 `lam`{.Agda}。
 <!--ja-->
-残りのパラメータは添字 λ を記述する。λ は集合であり、順序数であることの証明を持ち、∅ を含み、`sucV` について閉じている。証明 `ordλ` は λ 自身が正当な順序数段階の添字であることを記録する。帰納法が消費するのは二つの閉包の事実だけである。
-<!--/-->
-
-<!--en-->
-Every ambient numeral lands in λ, and the proof uses only the two closure facts just assumed. This is the purely inductive half of the argument: no excluded middle, no property of T, and not even the ordinal certificate of λ enter it.
-<!--zh-->
-每个周遭数码都落入 λ，其证明只使用刚才假设的两条封闭事实。这是论证中纯粹归纳的一半：不用排中律，不用 T 的任何性质，甚至连 λ 的序数证书也不参与。
-<!--ja-->
-周囲の数項はすべて λ に入る。その証明は直前に仮定した二つの閉包の事実だけを用いる。これが議論の純粋に帰納的な半分である。排中律も、T の性質も、さらには λ の順序数であることの証明さえも入らない。
-<!--/-->
-
-<!--en-->
-Induction on k. The base case is exactly the hypothesis ∅∈λ, since `# 0` is ∅. For the step, `# (suc k)` is definitionally `sucV (# k)`, so succλ applied to the induction hypothesis `# k ∈ λ` yields `# (suc k) ∈ λ`. The small cases show the shape: 0 = ∅ ∈ λ, then {∅} = sucV ∅ ∈ λ, then the numeral 2 = sucV (sucV ∅) ∈ λ, each step consuming one use of successor closure.
-<!--zh-->
-对 k 归纳。基例恰是假设 ∅∈λ，因为 `# 0` 就是 ∅。归纳步中，`# (suc k)` 定义地就是 `sucV (# k)`，故把归纳假设 `# k ∈ λ` 交给 succλ 即得 `# (suc k) ∈ λ`。小情形显出形状：0 = ∅ ∈ λ，接着 {∅} = sucV ∅ ∈ λ，再接着数码 2 = sucV (sucV ∅) ∈ λ，每一步消耗一次后继封闭。
-<!--ja-->
-k についての帰納法である。基底の場合は、`# 0` が ∅ そのものなので仮定 ∅∈λ がそのまま答える。帰納の段では、`# (suc k)` は定義上 `sucV (# k)` に等しいので、帰納仮説 `# k ∈ λ` に succλ を適用して `# (suc k) ∈ λ` が得られる。小さい場合は形を示す。0 = ∅ ∈ λ、次に {∅} = sucV ∅ ∈ λ、さらに数項 2 = sucV (sucV ∅) ∈ λ と、各段階で後者についての閉包を一度ずつ使う。
+**補題** (`#∈λ`{.Agda}) どの数項も `lam`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  #∈λ : (k : ℕ) → ⟨ (# k) ∈ˢ lam ⟩
+  #∈λ : (k : ℕ) → (# k) ∈ᵗ lam
+```
+
+<!--en-->
+**Proof** Induct on `k`{.Agda}. At zero, `# 0`{.Agda} is `∅`{.Agda}, so the hypothesis `∅∈λ`{.Agda} is the answer. At `suc k`{.Agda}, the numeral `# (suc k)`{.Agda} is `sucV (# k)`{.Agda} by definition, so `succλ`{.Agda} applied to `# k`{.Agda} and the induction hypothesis `#∈λ k`{.Agda} gives the goal. Each numeral costs one use of the closure of `lam`{.Agda}.
+<!--zh-->
+**证明** 对 `k`{.Agda} 归纳。在零处，`# 0`{.Agda} 就是 `∅`{.Agda}，所以假设 `∅∈λ`{.Agda} 即是答案。在 `suc k`{.Agda} 处，数码 `# (suc k)`{.Agda} 按定义就是 `sucV (# k)`{.Agda}，所以把 `succλ`{.Agda} 作用于 `# k`{.Agda} 和归纳假设 `#∈λ k`{.Agda} 即得目标。每个数码恰好用一次 `lam`{.Agda} 的封闭性。
+<!--ja-->
+**証明** `k`{.Agda} についての帰納法による。零では、`# 0`{.Agda} が `∅`{.Agda} そのものなので、仮定 `∅∈λ`{.Agda} が答えである。`suc k`{.Agda} では、数項 `# (suc k)`{.Agda} は定義により `sucV (# k)`{.Agda} であるから、`succλ`{.Agda} を `# k`{.Agda} と帰納法の仮定 `#∈λ k`{.Agda} に適用すれば目標が得られる。各数項は `lam`{.Agda} の閉包を一度だけ使う。
+<!--/-->
+
+```agda
   #∈λ 0    = ∅∈λ
   #∈λ (suc k) = succλ (# k) (#∈λ k)
 ```
 
 <!--en-->
-Membership in λ is an index-level statement; membership in the stage T λ is a different statement, and it needs the two properties of T rather than only the closure of λ. The route runs through the successor stage of the numeral itself.
+**Lemma** (`#∈Tλ`{.Agda}) Every numeral belongs to the stage `T lam`{.Agda}.
 <!--zh-->
-属于 λ 是指标层面的陈述；属于层 T λ 是另一条不同的陈述，它需要 T 的两条性质，而不仅是 λ 的封闭性。路径要经过数码自身的后继层。
+**引理** (`#∈Tλ`{.Agda}) 每个数码都属于[层]{.term-ref #stage} `T lam`{.Agda}。
 <!--ja-->
-λ への所属は添字のレベルでの主張であるが、段階 T λ への所属は別の主張であり、λ の閉包だけでなく T の二つの性質を必要とする。道は数項自身の後者の段階を経由する。
-<!--/-->
-
-<!--en-->
-Two steps compose. First, T-ord at δ = # k, together with `numeral-ord k` certifying the numeral is an ordinal, places # k in T (sucV (# k)). Second, T-mono moves the membership from the index sucV (# k) up to the index λ: the needed premise # (suc k) ∈ λ is exactly #∈λ (suc k), and #∈λ (suc k) unfolds to sucV (# k) ∈ λ, precisely the membership of indices T-mono asks for. So the element # k ends in T λ, with the ordinal certificate doing real work in the first step.
-<!--zh-->
-两步复合而成。第一步，在 δ = # k 处使用 `T-ord`{.Agda}，并以 `numeral-ord k` 证明该数码是序数，把 # k 放进 `T (sucV (# k))`{.Agda}。第二步，`T-mono`{.Agda} 把成员关系从指标 sucV (# k) 提升到指标 λ：所需前提 # (suc k) ∈ λ 正是 #∈λ (suc k)，而它展开后就是 sucV (# k) ∈ λ，恰好是 `T-mono`{.Agda} 要求的指标间成员关系。于是元素 # k 落入 `T λ`{.Agda}，序数证书在第一步中发挥了实际作用。
-<!--ja-->
-二つの段階が合成される。まず δ = # k に対して T-ord を用い、数項が順序数であることを `numeral-ord k` が証明していれば、# k は T (sucV (# k)) に入る。次に T-mono が所属を添字 sucV (# k) から添字 λ へ引き上げる。必要な前提 # (suc k) ∈ λ はまさに #∈λ (suc k) であり、それは sucV (# k) ∈ λ に展開され、T-mono が要求する添字間の所属に一致する。こうして要素 # k は T λ に収まり、最初の段階では順序数であることの証明が実質的な仕事を果たす。
+**補題** (`#∈Tλ`{.Agda}) どの数項も段階 `T lam`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  #∈Tλ : (k : ℕ) → ⟨ (# k) ∈ˢ T lam ⟩
+  #∈Tλ : (k : ℕ) → (# k) ∈ᵗ T lam
+```
+
+<!--en-->
+**Proof** Let `k`{.Agda} be given. The numeral `# k`{.Agda} is an ordinal by `numeral-ord k`{.Agda}, so `T-ord`{.Agda} places it in `T (sucV (# k))`{.Agda}. The index `sucV (# k)`{.Agda} is `# (suc k)`{.Agda}, which belongs to `lam`{.Agda} by `#∈λ (suc k)`{.Agda}. This is the premise of `T-mono`{.Agda} for `β`{.Agda} equal to `sucV (# k)`{.Agda} and `α`{.Agda} equal to `lam`{.Agda}, and `T-mono`{.Agda} moves `# k`{.Agda} from `T (sucV (# k))`{.Agda} to `T lam`{.Agda}.
+<!--zh-->
+**证明** 给定 `k`{.Agda}。由 `numeral-ord k`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `T-ord`{.Agda} 把它放进 `T (sucV (# k))`{.Agda}。指标 `sucV (# k)`{.Agda} 就是 `# (suc k)`{.Agda}，由 `#∈λ (suc k)`{.Agda} 它属于 `lam`{.Agda}。这正是 `T-mono`{.Agda} 在 `β`{.Agda} 取 `sucV (# k)`{.Agda}、`α`{.Agda} 取 `lam`{.Agda} 时的前提，于是 `T-mono`{.Agda} 把 `# k`{.Agda} 从 `T (sucV (# k))`{.Agda} 移到 `T lam`{.Agda}。
+<!--ja-->
+**証明** `k`{.Agda} が与えられたとする。`numeral-ord k`{.Agda} により数項 `# k`{.Agda} は順序数なので、`T-ord`{.Agda} がそれを `T (sucV (# k))`{.Agda} に入れる。添字 `sucV (# k)`{.Agda} は `# (suc k)`{.Agda} であり、`#∈λ (suc k)`{.Agda} により `lam`{.Agda} に属する。これは `β`{.Agda} を `sucV (# k)`{.Agda}、`α`{.Agda} を `lam`{.Agda} としたときの `T-mono`{.Agda} の前提であり、`T-mono`{.Agda} が `# k`{.Agda} を `T (sucV (# k))`{.Agda} から `T lam`{.Agda} へ移す。
+<!--/-->
+
+```agda
   #∈Tλ k = T-mono {α = lam} {β = sucV (# k)} (#∈λ (suc k))
     {x = # k} (T-ord (# k) (numeral-ord k))
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Numerals in the constructible hierarchy
 
-Constructible stages are monotone, and each ordinal belongs to the stage indexed by its successor. The general bound therefore applies to L. We also express this membership using the numerals already regarded as elements of the model.
+The constructible stages `Lset`{.Agda} are monotone along membership of indices (`Lset-mono`{.Agda}), and every ordinal belongs to the stage indexed by its successor (`ord∈Lset-suc`{.Agda}). These are exactly the two properties required of `T`{.Agda}, so the general bound applies to the constructible hierarchy. The module below takes the same hypotheses on the index as `BoundOver`{.Agda} and instantiates the family by `Lset`{.Agda}. It then states the result for the numerals `numeralL k`{.Agda} that the model itself provides.
 <!--zh-->
 ## 可构造层级中的数码
 
-可构造层具有单调性，每个序数也属于以后继为指标的层，因此一般的界适用于 `L`{.Agda}。我们还用模型内部的数码来表述这一成员关系。
+可构造[层]{.term-ref #stage} `Lset`{.Agda} 沿指标的成员关系单调 (`Lset-mono`{.Agda})，并且每个序数都属于以其后继为指标的[层]{.term-ref #stage} (`ord∈Lset-suc`{.Agda})。这恰是对 `T`{.Agda} 所要求的两条性质，所以一般的界适用于可构造层级。下面的模块对指标取与 `BoundOver`{.Agda} 相同的假设，并把[层]{.term-ref #stage}族实例化为 `Lset`{.Agda}。随后它对模型自身提供的数码 `numeralL k`{.Agda} 陈述结论。
 <!--ja-->
 ## 構成可能階層における数項
 
-構成可能な段階は単調であり、各順序数はその後者を添字とする段階に属する。したがって一般の上界の議論を L に適用できる。この所属関係を、モデルの要素として与えた数項についても述べる。
-<!--/-->
-
-<!--en-->
-Instantiating the abstraction only requires naming the witnesses. The family T becomes `Lset`, `Lset-mono` supplies monotonicity along membership of ordinal indices, and `ord∈Lset-suc` supplies the anchor that each ordinal sits in `Lset (sucV α)`. The theorem `ord∈Lset-suc` carries the classical assumption required for this specialization; the induction on numerals itself remains the elementary closure argument already given. The hypotheses about λ are passed through unchanged, so everything proved inside `BoundOver` about T λ becomes available about `Lset lam`.
-<!--zh-->
-把抽象实例化只需指名见证。层族 `T`{.Agda} 取为 `Lset`，`Lset-mono` 提供沿序数指标成员关系的单调性，`ord∈Lset-suc` 提供锚点：每个序数属于 `Lset (sucV α)`。定理 `ord∈Lset-suc` 携带这一特化所需的经典假设；数码归纳本身仍是前面给出的初等封闭论证。关于 λ 的假设原样传入，因此 `BoundOver` 内部关于 `T λ`{.Agda} 证明的一切，对 `Lset lam` 都同样可用。
-<!--ja-->
-抽象の実体化は、証人を指名するだけで済む。段階族 T には `Lset` を与え、`Lset-mono` が順序数添字の所属に沿う単調性を供給し、`ord∈Lset-suc` が「各順序数は `Lset (sucV α)` に属する」という錨を供給する。定理 `ord∈Lset-suc` がこの特殊化に必要な古典的仮定を担う。数項についての帰納そのものは、先に示した初等的な閉包の議論のままである。λ に関する仮定はそのまま渡されるので、`BoundOver` の内部で T λ について証明されたことはすべて `Lset lam` についても使える。
+構成可能な段階 `Lset`{.Agda} は添字の所属に沿って単調であり (`Lset-mono`{.Agda})、各順序数はその後者を添字とする段階に属する (`ord∈Lset-suc`{.Agda})。これらはまさに `T`{.Agda} に要求した二つの性質なので、一般の上界は構成可能階層に適用できる。次のモジュールは添字について `BoundOver`{.Agda} と同じ仮定をおき、族を `Lset`{.Agda} で実体化する。そのうえで、モデル自身が与える数項 `numeralL k`{.Agda} についての結論を述べる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Bound (lam : S) (ordλ : IsOrd lam)
-             (succλ : (d : S) → ⟨ d ∈ˢ lam ⟩ → ⟨ sucV d ∈ˢ lam ⟩)
-             (∅∈λ : ⟨ ∅ ∈ˢ lam ⟩) where
+             (succλ : (d : S) → d ∈ᵗ lam → sucV d ∈ᵗ lam)
+             (∅∈λ : ∅ ∈ᵗ lam) where
 ```
 </summary>
 <div class="submodule-fold-content">
+
+<!--en-->
+Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-suc`{.Agda}, with the index data passed through unchanged, makes `#∈λ`{.Agda} and `#∈Tλ`{.Agda} available for the stage `Lset lam`{.Agda}. The opening is public, so the bound is exported with the module.
+<!--zh-->
+在 `Lset`{.Agda}、`Lset-mono`{.Agda} 和 `ord∈Lset-suc`{.Agda} 处打开 `BoundOver`{.Agda}，并把指标数据原样传入，就得到 `#∈λ`{.Agda} 与 `#∈Tλ`{.Agda} 在[层]{.term-ref #stage} `Lset lam`{.Agda} 上的版本。这个打开是公开的，所以界随模块一并导出。
+<!--ja-->
+`BoundOver`{.Agda} を `Lset`{.Agda}、`Lset-mono`{.Agda}、`ord∈Lset-suc`{.Agda} で開き、添字のデータをそのまま渡すと、`#∈λ`{.Agda} と `#∈Tλ`{.Agda} が段階 `Lset lam`{.Agda} について使えるようになる。この開き方は公開なので、上界はモジュールとともに公開される。
+<!--/-->
 
 ```agda
   open BoundOver Lset Lset-mono ord∈Lset-suc lam ordλ succλ ∅∈λ public
 ```
 
 <!--en-->
-Inside the model, a numeral is not the ambient ordinal itself but a pair `numeralL k` whose first component denotes it. The bound transfers to that presentation by one transport, not by repeating the induction.
+**Lemma** (`num∈λ`{.Agda}) The underlying set of every model numeral `numeralL k`{.Agda} belongs to the stage `Lset lam`{.Agda}.
 <!--zh-->
-在模型内部，数码不是环境序数本身，而是一个序对 `numeralL k`，其第一分量指称该序数。这条界通过一次搬运转移到该呈现上，而不必重做归纳。
+**引理** (`num∈λ`{.Agda}) 每个模型数码 `numeralL k`{.Agda} 的[底层]{.gloss}集合都属于[层]{.term-ref #stage} `Lset lam`{.Agda}。
 <!--ja-->
-モデルの内部では、数項は周囲の順序数そのものではなく、その順序数を指し示す第一成分を持つ対 `numeralL k` である。この上界は、帰納法を繰り返すのではなく、一度の輸送でこの提示へ移る。
-<!--/-->
-
-<!--en-->
-The equation `numeralL-fst k` is a path `(numeralL k) .fst ≡ # k` in the host theory. Transporting the membership family along this path turns the proof for # k into a proof for fst (numeralL k). Using `sym` orients the path from the established membership of `# k` to the desired membership of `(numeralL k) .fst`, so `#∈Tλ k` becomes the required statement about the model numeral.
-<!--zh-->
-等式 `numeralL-fst k` 是宿主理论中的一条路径 `(numeralL k) .fst ≡ # k`。沿这条路径搬运成员关系类型族，即可把关于 # k 的成员关系证明变为关于 fst (numeralL k) 的证明。使用 `sym` 把路径定向为：从已经证明的 `# k` 的成员关系，得到所求的 `(numeralL k) .fst` 的成员关系；于是 `#∈Tλ k` 化为关于模型数码的陈述。
-<!--ja-->
-等式 `numeralL-fst k` はホスト理論における経路 `(numeralL k) .fst ≡ # k` である。この経路に沿って所属の型族を輸送すると、# k に関する証明が fst (numeralL k) に関する証明へ移る。`sym` は、既に得た `# k` の所属から、求める `(numeralL k) .fst` の所属へ向かうようにパスを整える。これにより `#∈Tλ k` が模型の数項についての主張に変わる。
+**補題** (`num∈λ`{.Agda}) モデルの数項 `numeralL k`{.Agda} の基礎となる集合はすべて段階 `Lset lam`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  num∈λ : (k : ℕ) → ⟨ (numeralL k) .fst ∈ˢ Lset lam ⟩
-  num∈λ k = subst (λ w → ⟨ w ∈ˢ Lset lam ⟩) (sym (numeralL-fst k)) (#∈Tλ k)
+  num∈λ : (k : ℕ) → (numeralL k) .fst ∈ᵗ Lset lam
 ```
+
+<!--en-->
+**Proof** Inside the model, a numeral is not the ambient ordinal itself but an element `numeralL k`{.Agda} whose first component is that ordinal. The path `numeralL-fst k`{.Agda} identifies the first component with `# k`{.Agda}. Transporting `#∈Tλ k`{.Agda} along its inverse, with the predicate `_∈ᵗ Lset lam`{.Agda}, gives the claim. The bound is transferred by one transport, and the induction is not repeated.
+<!--zh-->
+**证明** 在模型内部，数码不是周遭序数本身，而是一个元素 `numeralL k`{.Agda}，它的第一分量才是那个序数。路径 `numeralL-fst k`{.Agda} 把第一分量与 `# k`{.Agda} 等同。取谓词 `_∈ᵗ Lset lam`{.Agda}，沿它的逆路径传输 `#∈Tλ k`{.Agda}，即得所求。这条界经一次传输转移过来，不必重做归纳。
+<!--ja-->
+**証明** モデルの内部では、数項は周囲の順序数そのものではなく、第一成分がその順序数である要素 `numeralL k`{.Agda} である。パス `numeralL-fst k`{.Agda} が第一成分を `# k`{.Agda} と同一視する。述語 `_∈ᵗ Lset lam`{.Agda} をとり、その逆パスに沿って `#∈Tλ k`{.Agda} を輸送すれば主張が得られる。上界は一度の輸送で移され、帰納法は繰り返されない。
+<!--/-->
+
+```agda
+  num∈λ k = subst (_∈ᵗ Lset lam) (sym (numeralL-fst k)) (#∈Tλ k)
+```
+
 </div>
 </details>
+

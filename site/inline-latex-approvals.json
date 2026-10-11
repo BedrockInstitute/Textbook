@@ -74,18 +74,6 @@
       "reviewer": "Project owner, explicit instruction on 2026-09-25",
       "reason": "Explicitly defer inline LaTeX while this chapter is not human-reviewed; content edits and bulk replacements are allowed. Marking it human-reviewed ends this temporary allowance.",
       "until": "human_reviewed"
-    },
-    {
-      "chapter": "L/Choice/FiniteStageOrders.lagda.md",
-      "reviewer": "Project owner, explicit instruction on 2026-09-25",
-      "reason": "Explicitly defer inline LaTeX while this chapter is not human-reviewed; content edits and bulk replacements are allowed. Marking it human-reviewed ends this temporary allowance.",
-      "until": "human_reviewed"
-    },
-    {
-      "chapter": "V/CantorBernstein.lagda.md",
-      "reviewer": "Project owner, explicit instruction on 2026-09-25",
-      "reason": "Explicitly defer inline LaTeX while this chapter is not human-reviewed; content edits and bulk replacements are allowed. Marking it human-reviewed ends this temporary allowance.",
-      "until": "human_reviewed"
     }
   ]
 }

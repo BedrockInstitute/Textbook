@@ -12,176 +12,129 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix the universe level and this classical parameter. All sets below belong to the ambient cumulative hierarchy at level `ℓ`; the constructible stages, the hull, and the collapse image are sets in that same hierarchy. Full elementarity transports the formulas with unbounded existential quantifiers. The bounded interfaces, built from stage absoluteness, elementarity, and the collapse isomorphism, expose Δ₀ transport through the collapse. Keeping these two uses separate is essential to the condensation proof.
+This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-现在固定宇宙层级与这一个经典参数。下文所有集合都属于层级 `ℓ` 上的外围累积层级；可构造层、Skolem 壳与塌缩像也是同一累积层级中的集合。完整初等性负责搬运带无界存在量词的公式。由层绝对性、初等性与塌缩同构构成的有界接口，则对外提供沿塌缩的 Δ₀ 搬运。区分这两种用法，是凝聚证明的关键。
+本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-ここで宇宙レベルとこの古典的パラメータを固定する。以下の集合はすべて、レベル `ℓ` の周囲の累積階層に属する。構成可能段階、Skolem 包、崩壊像も同じ累積階層の集合である。完全な初等性は、非有界な存在量化を含む論理式を移す。段階の絶対性、初等性、崩壊同型から作られた有界なインターフェースは、崩壊を通る Δ₀ の移送を外に示す。この二つの使い方を分けることが、凝縮の証明では欠かせない。
+本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CondensationTransfer {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.GCH.CondensationTransfer {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
-import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import L.Constructible {ℓ} using
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; sucV )
+open import L.Constructible {ℓ} Ω♯r using
   ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} using ( mem-ord; suc-ord )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset-suc; ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} using ( Lset-suc )
-open import L.GCH.SkolemHull {ℓ} lem using
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc; ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
+open import L.GCH.SkolemHull {ℓ} Ω♯r using
   ( module HullStage; Δ₀-isOrdAt; module Amb
   ; module Frame; _⊨ₚ_; embed-map; isOrd-at-p )
-open import L.GCH.HierarchyDescription {ℓ} lem using ( levelFo; Δ₀-levelFo; level-sound; level-complete )
-open import L.GCH.AdequateStages {ℓ} lem using ( Superadequate; Adequate; Lset∈suc )
+open import L.GCH.HierarchyDescription {ℓ} nr Ω♯r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
+open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate; Adequate; Lset∈suc )
 ```
 
 <!--en-->
-This chapter asks what becomes of an elementary Skolem hull after its Mostowski collapse. Under the stated hypotheses at an ordinal index `lam`, the collapse image is identified with `Lset β` for some ordinal `β`. No comparison between `β` and `lam`, no least such index, and no cardinal estimate is part of this conclusion. The proof begins by giving the constructible-stage relation a bounded first-order description that can be read before and after the collapse.
+## From the collapse to the stages
+
+Condensation says that collapsing an elementary substructure of a stage produces a stage. The chapter on Skolem hulls builds, for a set `X`{.Agda} inside a stage `Lset lam`{.Agda}, an elementary Skolem hull `M`{.Agda}, collapses it by the Mostowski collapse `π`{.Agda} onto a transitive set `πX`{.Agda}, and proves that `πX`{.Agda} is a stage `Lset β`{.Agda} as soon as two hypotheses hold. The first, `stageIn`{.Agda}, says that the stage of every ordinal in `πX`{.Agda} is itself in `πX`{.Agda}. The second, `cover`{.Agda}, says that the collapse sends each element of the hull into a stage whose index is an ordinal of `πX`{.Agda}. This chapter proves both. Elementarity alone is not enough. It transports formulas between the hull and the stage, but `Lset`{.Agda} is an operation and not a formula, so elementarity cannot say that the collapse commutes with it. The bounded description `stageFo`{.Agda} of the preceding chapter closes the gap: bounded formulas are absolute for the transitive sets involved and are carried by the collapse isomorphism, while soundness reads the stage back out of the formula.
+
+In this chapter `S`{.Agda} is the carrier of the structure of the cumulative hierarchy, so its elements are sets of `V♯`{.Agda} without a certificate of constructibility. Constructibility enters as a separate hypothesis wherever the soundness theorem asks for it. The connective `_∧̃_`{.Agda} is the conjunction of null propositions.
 <!--zh-->
-本章研究初等 Skolem 壳经过 Mostowski 塌缩后会变成什么。在序数索引 `lam` 处给定所需假设后，塌缩像将被认同为某个序数 `β` 所索引的 `Lset β`。这个结论不比较 `β` 与 `lam`，不选取最小的此类索引，也不给出基数估计。证明首先用一条有界一阶公式描述可构造层关系，使这项关系能在塌缩前后读取。
+## 从塌缩到各层
+
+凝聚说，塌缩某个[层]{.term-ref #stage}的初等子结构，得到的仍是一个[层]{.term-ref #stage}。Skolem 壳那一章对 `Lset lam`{.Agda} 中的集合 `X`{.Agda} 构造了初等的 Skolem 壳 `M`{.Agda}，用 Mostowski 塌缩 `π`{.Agda} 把它塌缩到传递集 `πX`{.Agda} 上，并证明只要两个假设成立，`πX`{.Agda} 就是某个[层]{.term-ref #stage} `Lset β`{.Agda}。第一个假设 `stageIn`{.Agda} 说，`πX`{.Agda} 中每个序数的[层]{.term-ref #stage}本身也在 `πX`{.Agda} 中。第二个假设 `cover`{.Agda} 说，塌缩把壳的每个元素送进某个[层]{.term-ref #stage}，其索引是 `πX`{.Agda} 的序数。本章证明这两个假设。只有初等性是不够的。它在壳与[层]{.term-ref #stage}之间搬运的是公式，而 `Lset`{.Agda} 是运算，不是公式，所以初等性无法说塌缩与它可交换。上一章的有界描述 `stageFo`{.Agda} 填补了这一缺口：有界公式对相关的传递集是绝对的，并且被塌缩同构所搬运，而可靠性则从公式中把[层]{.term-ref #stage}读回来。
+
+本章中的 `S`{.Agda} 是累积层级的结构的载体，所以它的元素是 `V♯`{.Agda} 中不带可构造性证书的集合。每当可靠性定理要求可构造性时，它都作为单独的假设出现。联结词 `_∧̃_`{.Agda} 是零化命题的合取。
 <!--ja-->
-本章では、初等的な Skolem 包が Mostowski 崩壊の後にどのような集合になるかを調べる。順序数の添字 `lam` において必要な仮定を与えると、崩壊像はある順序数 `β` が添字づける `Lset β` と同一視される。この結論は `β` と `lam` を比較せず、そのような添字の最小のものを選ばず、基数評価も与えない。証明はまず、構成可能段階の関係を有界な一階論理式で記述し、崩壊の前後で読めるようにする。
-<!--/-->
+## 崩壊から段階へ
 
-<!--en-->
-The theorem is parameterized by excluded middle at `ℓ-suc ℓ`. That single classical hypothesis is passed to the preceding results about ordinal stages, hulls, hierarchy descriptions, and adequate stages. The present argument introduces no choice principle: existential satisfaction and the local stage witnesses supplied by superadequacy remain propositionally truncated, so they may be used only when the target is again a proposition.
-<!--zh-->
-定理以 `ℓ-suc ℓ` 层级上的排中律为参数。这一条经典假设被传给前文关于序数层、Skolem 壳、层级描述与充分层的结果。本章的论证不引入选择原理：存在公式的满足以及超充分性给出的局部层见证都保持为命题截断，因此只能在目标仍是命题时使用。
-<!--ja-->
-定理は `ℓ-suc ℓ` における排中律をパラメータとする。この一つの古典的仮定は、順序数段階、Skolem 包、階層の記述、十分な段階について先に得られた結果へ渡される。ここでの議論は選択原理を導入しない。存在論理式の充足と、強化された十分さが与える局所的な段階の証人は命題的切り詰めのままなので、行き先が再び命題である場合にだけ使われる。
-<!--/-->
+凝縮とは、段階の初等部分構造を崩壊させると段階が得られる、という主張である。Skolem 包の章は、段階 `Lset lam`{.Agda} の中の集合 `X`{.Agda} に対して初等的な Skolem 包 `M`{.Agda} を作り、Mostowski 崩壊 `π`{.Agda} によって推移的集合 `πX`{.Agda} へ崩壊させ、二つの仮定が成り立てば `πX`{.Agda} が段階 `Lset β`{.Agda} であることを証明した。第一の仮定 `stageIn`{.Agda} は、`πX`{.Agda} の各順序数の段階がそれ自身 `πX`{.Agda} に属することを述べる。第二の仮定 `cover`{.Agda} は、崩壊が包の各要素を、添字が `πX`{.Agda} の順序数であるような段階へ送ることを述べる。本章はこの二つを証明する。初等性だけでは足りない。初等性が包と段階の間で移すのは論理式であり、`Lset`{.Agda} は論理式ではなく演算なので、崩壊がそれと可換であることは初等性からは言えない。前の章の有界な記述 `stageFo`{.Agda} がこの隙間を埋める。有界論理式は関係する推移的集合に対して絶対的であり、崩壊の同型で運ばれ、健全性が論理式から段階を読み戻す。
 
-
-
-<!--en-->
-The object language needs only membership, equality, conjunction, and unbounded existence for the two queries built below. Its constant alphabet changes as a formula moves between the ambient hierarchy, the stage, and the hull. The operation `mapFo` relabels existing constants, while `embed` regards a constant-free formula as a formula over a new constant alphabet. Neither operation changes the variable positions or logical structure of the formula.
-<!--zh-->
-下文两条查询只需对象语言中的成员关系、相等、合取与无界存在量词。公式在外围层级、层与 Skolem 壳之间移动时，其常元字母表会随之改变。运算 `mapFo` 重标已有常元，而 `embed` 把一条无常元公式视为新常元字母表上的公式；两者都不改变公式的变元位置与逻辑结构。
-<!--ja-->
-以下で作る二つの問い合わせに必要なのは、対象言語の所属、等号、連言、非有界な存在量化だけである。論理式を周囲の階層、段階、Skolem 包の間で移すとき、その定数のアルファベットは変わる。`mapFo` は既存の定数を付け替え、`embed` は定数を含まない論理式を新しい定数アルファベット上の論理式とみなす。どちらも変数の位置や論理構造を変えない。
-<!--/-->
-
-<!--en-->
-The constructible hierarchy requires a persistent distinction between an ordinal index `d` and the stage `Lset d` that it indexes. A member of `Lset lam` is constructible when `lam` is ordinal. Conversely, if an ordinal `d` is a member of `Lset lam`, rank comparison places `d` in `lam`. The downward description `Lset-out` says only that a member of a stage merely comes from `𝒟ₒ (Lset c)` for some `c` in its index; it retains no chosen birth stage. Monotonicity then transports membership from `Lset β` to `Lset α` when the strict index relation `β ∈ α` is available.
-<!--zh-->
-可构造层级要求始终区分序数索引 `d` 与它所索引的层 `Lset d`。当 `lam` 是序数时，`Lset lam` 的元素都是可构造的。反过来，若序数 `d` 属于 `Lset lam`，则秩比较把 `d` 放入 `lam`。向下刻画 `Lset-out` 只说一层的元素仅仅来自某个 `c ∈ lam` 处的 `𝒟ₒ (Lset c)`，并不保留选定的出生层。若有严格的索引关系 `β ∈ α`，单调性再把 `Lset β` 中的元素搬到 `Lset α`。
-<!--ja-->
-構成可能階層では、順序数の添字 `d` と、それが添字づける段階 `Lset d` を常に区別しなければならない。`lam` が順序数なら、`Lset lam` の要素は構成可能である。逆に、順序数 `d` が `Lset lam` に属するなら、階数の比較によって `d ∈ lam` が得られる。下向きの特徴づけ `Lset-out` が述べるのは、段階の要素が、ある `c ∈ lam` に対する `𝒟ₒ (Lset c)` から単に来るということだけであり、誕生段階を一つ選んで保持するわけではない。さらに、厳密な添字関係 `β ∈ α` があれば、単調性によって `Lset β` の要素を `Lset α` へ移せる。
-<!--/-->
-
-<!--en-->
-The central formula is `levelFo(a,p,z)`. Its Δ₀ certificate allows bounded absoluteness and transport through the collapse. Soundness says that, when `a`, `p`, and `z` are constructible, satisfaction implies `a ≡ Lset p`; the auxiliary bound `z` need not be uniquely determined. Completeness supplies satisfaction at the particular triple `(Lset p,p,Lset γ)` when `γ` is adequate, `p` is ordinal, and `p ∈ γ`. The surrounding theory provides the hull transfer and the local adequate indices required to construct such triples.
-<!--zh-->
-这里的核心公式是 `levelFo(a,p,z)`。它的 Δ₀ 证书允许使用有界绝对性，并可沿塌缩搬运。可靠性说明：当 `a`、`p`、`z` 都可构造时，满足该公式可推出 `a ≡ Lset p`；辅助界 `z` 不必唯一。完备性则在 `γ` 充分、`p` 是序数且 `p ∈ γ` 时，给出特定三元组 `(Lset p,p,Lset γ)` 对公式的满足。周围理论提供 Skolem 壳上的搬运，以及构造这类三元组所需的局部充分索引。
-<!--ja-->
-中心となる論理式は `levelFo(a,p,z)` である。その Δ₀ の証拠により、有界絶対性を使い、崩壊に沿って移送できる。健全性は、`a`、`p`、`z` が構成可能であるとき、充足から `a ≡ Lset p` が従うことを述べる。補助的な上界 `z` は一意である必要がない。完全性は、`γ` が十分で、`p` が順序数であり、`p ∈ γ` であるとき、特定の三つ組 `(Lset p,p,Lset γ)` が論理式を満たすことを与える。周囲の理論は、Skolem 包上の移送と、そのような三つ組を作るための局所的な十分な添字を供給する。
-<!--/-->
-
-<!--en-->
-Finite vectors record the environments in which formulas are evaluated, while products combine the membership and equality facts used in the proof. Several existences in this chapter are propositionally truncated. The constructor `∣_∣₁` places an explicit local witness under truncation; `rec₁` and `map₁` may then use it only to produce another proposition. In particular, the local adequate indices supplied by superadequacy never become a globally chosen family.
-<!--zh-->
-有穷向量记录公式求值所用的环境，乘积则组合证明中需要的成员关系事实与相等事实。本章有若干存在性处于命题截断之下。构造子 `∣_∣₁` 把一份显式的局部见证放入截断；`rec₁` 与 `map₁` 随后只能用它产生另一个命题。特别地，超充分性给出的局部充分索引不会变成一族全局选定的数据。
-<!--ja-->
-有限ベクトルは論理式を評価する環境を記録し、積は証明で必要となる所属と等しさの事実を組み合わせる。この章に現れるいくつかの存在は、命題的切り詰めのもとにある。構成子 `∣_∣₁` は明示的な局所証人を切り詰めの中へ入れ、`rec₁` と `map₁` はそれを別の命題を得るためにだけ使う。とくに、強化された十分さが与える局所的な十分な添字が、大域的に選ばれた族になることはない。
-<!--/-->
-
-<!--en-->
-The set-theoretic successor `sucV d` is the next ordinal index when `d` is ordinal, and it is also the index used by the successor-stage equation `Lset (sucV d) ≡ 𝒟ₒ (Lset d)`. These are related facts, but the successor index and the stage at that index remain different sets. The empty set appears separately because the hull construction requires a fallback member already present in the ambient index.
-<!--zh-->
-当 `d` 是序数时，集合论后继 `sucV d` 是下一个序数索引；后继层等式 `Lset (sucV d) ≡ 𝒟ₒ (Lset d)` 也使用这个索引。这两项事实彼此相关，但后继索引与该索引处的层仍是不同的集合。空集另行出现，是因为 Skolem 壳构造需要一个已经属于外围索引的回退元素。
-<!--ja-->
-`d` が順序数なら、集合論的後続 `sucV d` は次の順序数添字である。また、後続段階の等式 `Lset (sucV d) ≡ 𝒟ₒ (Lset d)` もこの添字を使う。この二つの事実は関係しているが、後続の添字と、その添字における段階は別の集合である。空集合が別に現れるのは、Skolem 包の構成が、周囲の添字にすでに属する予備の要素を必要とするためである。
+本章での `S`{.Agda} は累積階層の構造の台であり、その要素は構成可能性の証明書を伴わない `V♯`{.Agda} の集合である。構成可能性は、健全性の定理がそれを求めるところで、別の仮定として現れる。結合子 `_∧̃_`{.Agda} は零化命題の連言である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ∅; module InfinitySet )
-open InfinitySet {ℓ} using ( sucV )
+open ZFStructure 𝒮ᵥ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Opening the proposition-valued hierarchy structure fixes the carrier `S` and the ambient membership notation `_∈ˢ_`. Brackets `⟨_⟩` expose the type of proofs carried by one of its truth values. Thus `d ∈ˢ lam`, membership in a constructible stage, and membership in the collapse image are ambient set-theoretic statements, distinct from the object-language atom `_∈̇_` used inside a formula.
+## Reading an ordinal off the description
+
+The first conjunct of the stage description, `isOrd-at-p`{.Agda}, says in bounded form that its middle variable `p`{.Agda} is an ordinal, that is, a transitive set whose members are transitive. Its satisfaction therefore yields the ordinal property directly.
+
+**Lemma** (`isOrd-at-p-out`{.Agda}) If `a`{.Agda}, `p`{.Agda} and `z`{.Agda} satisfy `isOrd-at-p`{.Agda}, then `p`{.Agda} is an ordinal.
 <!--zh-->
-打开取值为命题的层级结构后，载体 `S` 与外围成员关系记号 `_∈ˢ_` 得到固定。尖括号 `⟨_⟩` 取出一个真值所承载的证明类型。因此，`d ∈ˢ lam`、可构造层中的成员关系以及塌缩像中的成员关系，都是外围集合论陈述，应与公式内部的对象语言原子 `_∈̇_` 区分。
+## 从描述中读出序数
+
+[层]{.term-ref #stage}描述的第一个合取项 `isOrd-at-p`{.Agda} 以有界形式说，它的中间变元 `p`{.Agda} 是序数，即成员都传递的传递集。因此它的满足关系直接给出序数性质。
+
+**引理** (`isOrd-at-p-out`{.Agda}) 若 `a`{.Agda}、`p`{.Agda}、`z`{.Agda} 满足 `isOrd-at-p`{.Agda}，则 `p`{.Agda} 是序数。
 <!--ja-->
-命題値の階層構造を開くと、台 `S` と周囲の所属の記法 `_∈ˢ_` が定まる。山括弧 `⟨_⟩` は、その真理値が運ぶ証明の型を取り出す。したがって、`d ∈ˢ lam`、構成可能段階への所属、崩壊像への所属は周囲の集合論における主張であり、論理式の内部で使う対象言語の原子 `_∈̇_` とは区別される。
+## 記述から順序数を読み取る
+
+段階の記述の第一の連言項 `isOrd-at-p`{.Agda} は、有界な形で、その中央の変数 `p`{.Agda} が順序数であること、すなわち要素がすべて推移的であるような推移的集合であることを述べる。したがって、その充足関係から順序数の性質が直接得られる。
+
+**補題** (`isOrd-at-p-out`{.Agda}) `a`{.Agda}、`p`{.Agda}、`z`{.Agda} が `isOrd-at-p`{.Agda} を満たすなら、`p`{.Agda} は順序数である。
 <!--/-->
 
 ```agda
-open hPropView 𝒮ᵥ
+isOrd-at-p-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ₚ isOrd-at-p ⟩♯ → IsOrd p
 ```
 
 <!--en-->
-The ambient semantics supplies the notation `Vec S n`{.Agda} for environments of length `n`{.Agda}. Formula slots are read from such vectors; each newly bound existential witness is placed at the front, shifting the older slots outward. This convention explains why the three nested witnesses used later are finally read in the order `(a,p,z)`{.Agda}, even though they are introduced from the outside as `z`{.Agda}, then `p`{.Agda}, then `a`{.Agda}.
+**Proof** After unfolding the bounded quantifiers, the two conjuncts are the two components of `IsOrd`{.Agda}. The first says that `p`{.Agda} is transitive, and the second says that each member of `p`{.Agda} is transitive.
 <!--zh-->
-外围语义给出长度为 `n`{.Agda} 的环境记号 `Vec S n`{.Agda}。公式的槽位从这种向量中读取；每个新绑定的存在见证都放在向量前端，把旧槽位向外推移。因此，后文三层嵌套的见证虽然从外到内依次引入 `z`{.Agda}、`p`{.Agda}、`a`{.Agda}，最终却按 `(a,p,z)`{.Agda} 的顺序读取。
+**证明** 展开有界量词之后，两个合取项恰是 `IsOrd`{.Agda} 的两个分量。第一个说 `p`{.Agda} 是传递的，第二个说 `p`{.Agda} 的每个成员是传递的。
 <!--ja-->
-周囲の意味論は、長さ `n`{.Agda} の環境を表す記法 `Vec S n`{.Agda} を与える。論理式のスロットはこのようなベクトルから読まれ、新しく束縛された存在の証人は先頭に置かれて、以前のスロットを外側へずらす。そのため、後で三重に入れ子になった証人は、外側から `z`{.Agda}、`p`{.Agda}、`a`{.Agda} の順に導入されても、最終的には `(a,p,z)`{.Agda} の順に読まれる。
+**証明** 有界量化子を展開すると、二つの連言項はちょうど `IsOrd`{.Agda} の二つの成分になる。第一は `p`{.Agda} が推移的であること、第二は `p`{.Agda} の各要素が推移的であることを述べる。
 <!--/-->
 
 ```agda
-module SemVᵃ = FOL.Semantics 𝒮ᵥ
-```
-
-<!--en-->
-## Formulas that identify the level witnesses
-<!--zh-->
-## 识别层见证的公式
-<!--ja-->
-## 階層の証人を特定する論理式
-<!--/-->
-
-<!--en-->
-The formula `isOrd-at-p` uses only the middle slot of a three-entry environment. Its first conjunct says that `p` is transitive, and its second says that every member of `p` is transitive. The two functions displayed here unpack those bounded clauses into the two fields of `IsOrd p`. The neighbouring values `a` and `z` play no role in this lemma, and the lemma does not read the rest of `levelFo` or identify `a` with a constructible stage.
-<!--zh-->
-公式 `isOrd-at-p` 只使用三项环境的中间槽位。它的第一个合取支说明 `p` 传递，第二个合取支说明 `p` 的每个元素都传递。这里的两个函数把这两条有界子句拆成 `IsOrd p` 的两个字段。相邻的 `a` 与 `z` 在这条引理中不起作用；该引理既不读取 `levelFo` 的其余部分，也不把 `a` 认同为某个可构造层。
-<!--ja-->
-論理式 `isOrd-at-p` は、三項環境の中央のスロットだけを使う。第一の連言支は `p` が推移的であることを述べ、第二の連言支は `p` の各要素が推移的であることを述べる。ここに示す二つの関数は、その二つの有界な節を `IsOrd p` の二つの成分へ展開する。隣の値 `a` と `z` はこの補題では何の役割も果たさない。また、この補題は `levelFo` の残りを読み取らず、`a` を構成可能段階と同一視することもない。
-<!--/-->
-
-```agda
-isOrd-at-p-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ₚ isOrd-at-p ⟩ → IsOrd p
 isOrd-at-p-out a p z h =
     ( λ {x₁} {y} y∈x₁ x₁∈p → h .fst x₁ x₁∈p y y∈x₁ )
   , ( λ b b∈p {x₁} {y} y∈x₁ x₁∈b → h .snd b b∈p x₁ x₁∈b y y∈x₁ )
 ```
 
 <!--en-->
-## Transferring hierarchy information through the collapse
-<!--zh-->
-## 沿塌缩搬运层级信息
-<!--ja-->
-## 崩壊を通して階層の情報を移す
-<!--/-->
+## The hypotheses of condensation
 
-<!--en-->
-Fix an ordinal `lam` and the ambient constructible stage `Lset lam` that contains the hull. The index is closed under set-theoretic successor, every generator in `X` belongs to this stage, and `∅ ∈ lam` supplies the default element needed in the hull construction. The last hypothesis in this first group is full elementarity: every formula, including formulas with unbounded quantifiers, has the same truth value in the hull and in the surrounding stage when its parameters come from the hull.
+The module `Condense`{.Agda} fixes the data of the hull and proves the two hypotheses `stageIn`{.Agda} and `cover`{.Agda}. Its parameters are an ordinal `lam`{.Agda} closed under successor that has `∅`{.Agda} as a member; a set `X`{.Agda} contained in the stage `Lset lam`{.Agda}, whose hull is taken; the elementarity `elem`{.Agda} of the hull in that stage; a proof `sup`{.Agda} that `lam`{.Agda} is a superadequate stage; and `pixL`{.Agda}, which says that every element of the collapse is constructible. The last hypothesis is what lets us apply the soundness theorem to collapsed sets, since that theorem speaks of constructible sets only. Superadequacy is what provides, for each ordinal in `lam`{.Agda}, an adequate stage `γ`{.Agda} in `lam`{.Agda} above it. The stage `Lset γ`{.Agda} then contains the witnesses of the stage description, and it can serve as the bounding set `z`{.Agda}.
 <!--zh-->
-固定序数 `lam`，以及容纳 Skolem 壳的外围可构造层 `Lset lam`。该索引对集合论后继封闭，生成集 `X` 的每个元素都属于这一层，而 `∅ ∈ lam` 提供构造 Skolem 壳时所需的默认元素。这组假设的最后一项是完整初等性：只要参数来自 Skolem 壳，每条公式在壳中与外围层中便有相同真值，其中也包括带无界量词的公式。
+## 凝聚的假设
+
+模块 `Condense`{.Agda} 固定壳的数据，并证明两个假设 `stageIn`{.Agda} 与 `cover`{.Agda}。它的参数是：对后继封闭且以 `∅`{.Agda} 为成员的序数 `lam`{.Agda}；包含于[层]{.term-ref #stage} `Lset lam`{.Agda} 的集合 `X`{.Agda}，我们取它的壳；壳在该[层]{.term-ref #stage}中的初等性 `elem`{.Agda}；`lam`{.Agda} 是超充分层的证明 `sup`{.Agda}；以及 `pixL`{.Agda}，它说塌缩的每个元素都是可构造的。最后这个假设使我们能把可靠性定理用于塌缩后的集合，因为该定理只谈可构造集合。超充分性提供的是：对 `lam`{.Agda} 中每个序数，在 `lam`{.Agda} 中有一个高于它的充分层 `γ`{.Agda}。[层]{.term-ref #stage} `Lset γ`{.Agda} 于是含有[层]{.term-ref #stage}描述的见证，可以充当界集 `z`{.Agda}。
 <!--ja-->
-順序数 `lam` と、Skolem 包を含む周囲の構成可能段階 `Lset lam` を固定する。この添字は集合論的後続について閉じ、生成集合 `X` の各要素はこの段階に属する。また `∅ ∈ lam` は、Skolem 包の構成に必要な既定の要素を与える。この最初の仮定群の最後は完全な初等性である。パラメータが包から取られるなら、非有界量化子を含む論理式も含め、すべての論理式は包と周囲の段階で同じ真理値をもつ。
+## 凝縮の仮定
+
+モジュール `Condense`{.Agda} は包のデータを固定し、二つの仮定 `stageIn`{.Agda} と `cover`{.Agda} を証明する。その引数は次のとおりである。後者について閉じ、`∅`{.Agda} を要素にもつ順序数 `lam`{.Agda}。段階 `Lset lam`{.Agda} に含まれ、その包をとる集合 `X`{.Agda}。包がその段階の中で初等的であること `elem`{.Agda}。`lam`{.Agda} が強化された十分な段階であることの証明 `sup`{.Agda}。そして、崩壊のすべての要素が構成可能であることを述べる `pixL`{.Agda}。最後の仮定のおかげで、健全性の定理を崩壊した集合に適用できる。その定理は構成可能集合しか扱わないからである。強化された十分性が与えるのは、`lam`{.Agda} のどの順序数にも、その上にある `lam`{.Agda} の中の十分な段階 `γ`{.Agda} があることである。段階 `Lset γ`{.Agda} は段階の記述の証人を含み、界集合 `z`{.Agda} の役を果たせる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Condense (lam : S) (ordλ : IsOrd lam)
-  (succλ : (d : S) → ⟨ d ∈ˢ lam ⟩ → ⟨ sucV d ∈ˢ lam ⟩)
-  (X : S) (X⊆L : (x : S) → ⟨ x ∈ˢ X ⟩ → ⟨ x ∈ˢ Lset lam ⟩)
-  (∅∈λ : ⟨ ∅ ∈ˢ lam ⟩)
+  (succλ : (d : S) → d ∈ᵗ lam → sucV d ∈ᵗ lam)
+  (X : S) (X⊆L : (x : S) → x ∈ᵗ X → x ∈ᵗ Lset lam)
+  (∅∈λ : ∅ ∈ᵗ lam)
   (elem : Frame.A.Elementary lam ordλ succλ X X⊆L ∅∈λ)
   (sup : Superadequate lam)
-  (pixL : (x : S) → ⟨ x ∈ˢ HullStage.C.πX lam ordλ succλ X X⊆L ∅∈λ ⟩
+  (pixL : (x : S) → x ∈ᵗ HullStage.C.πX lam ordλ succλ X X⊆L ∅∈λ
         → ⟨ isL x ⟩)
   where
 ```
@@ -189,19 +142,17 @@ module Condense (lam : S) (ordλ : IsOrd lam)
 <div class="submodule-fold-content">
 
 <!--en-->
-Two further hypotheses provide local stages and constructible collapse values. `Superadequate lam` says that every `d ∈ lam` is merely contained in some adequate ordinal index `γ` with `γ ∈ lam`; propositional truncation retains neither a selected `γ` nor a least one. The hypothesis `pixL` is pointwise: each member of the collapse image is constructible. It does not yet say that the collapse image itself is a constructible set, much less identify that image with a particular stage.
-<!--zh-->
-另外两项假设分别提供局部层与可构造的塌缩值。`Superadequate lam` 说明：每个 `d ∈ lam` 仅仅包含于某个满足 `γ ∈ lam` 的充分序数索引 `γ`；命题截断既不保留选定的 `γ`，也不保留最小者。假设 `pixL` 是逐点的：塌缩像的每个元素都可构造。它尚未说明塌缩像本身是可构造集，更没有把该像认同为某个特定的层。
-<!--ja-->
-さらに二つの仮定が、局所的な段階と構成可能な崩壊値を与える。`Superadequate lam` は、各 `d ∈ lam` が、`γ ∈ lam` を満たすある十分な順序数添字 `γ` に単に含まれることを述べる。命題的切り詰めは、特定の `γ` も最小のものも保持しない。仮定 `pixL` は各点についての主張である。崩壊像の各要素が構成可能であると言うだけで、崩壊像そのものが構成可能な集合であることも、それを特定の段階と同一視することも、まだ述べていない。
-<!--/-->
+## The hull and its collapse
 
-<!--en-->
-Three structures are now used together: the ambient structure on `Lset lam`, the structure whose carrier consists of hull members, and the transitive collapse image. A hull element carries both an underlying set and its proof of membership in `M`. Bounded formulas can be read between the first two structures and can be transported in either direction through the collapse; individual membership facts can also be pushed through the collapse. These Δ₀ interfaces will be used only after the unbounded existential queries have been handled by full elementarity.
+The module begins by opening the machinery of the hull chapter. The frame `F`{.Agda} packages the hull of `X`{.Agda}, its collapse and the elementarity data. The module `A`{.Agda} presents the hull as a structure, with the type `SM`{.Agda} of its elements and the inclusion `inL`{.Agda} of these elements into the stage, and `Mse`{.Agda} is satisfaction in the hull. The module `HS`{.Agda} is the hull stage, with the collapse and the final theorem of the hull chapter. Finally `Cy`{.Agda} carries bounded formulas across, given `elem`{.Agda}: `atL`{.Agda} and `atM`{.Agda} identify satisfaction of a bounded formula in the stage and in the hull with its truth in the hierarchy, `member-push`{.Agda} sends a membership between hull elements to a membership between their collapses, and `push`{.Agda} and `pull`{.Agda} carry the truth of a bounded formula across the collapse in the two directions.
 <!--zh-->
-下面同时使用三个结构：`Lset lam` 上的外围结构、以 Skolem 壳元素为载体的结构，以及传递的塌缩像。一个壳元素同时携带底层集合及其属于 `M` 的证明。有界公式可以在前两个结构之间读取，也可以沿塌缩双向搬运；单条成员关系同样可以推过塌缩。这些 Δ₀ 接口只在完整初等性处理完无界存在查询以后使用。
+## 壳及其塌缩
+
+模块一开始就打开壳那一章的工具。框架 `F`{.Agda} 封装 `X`{.Agda} 的壳、它的塌缩与初等性数据。模块 `A`{.Agda} 把壳呈现为结构，带有其元素的类型 `SM`{.Agda} 和这些元素到[层]{.term-ref #stage}中的包含 `inL`{.Agda}，而 `Mse`{.Agda} 是壳中的满足关系。模块 `HS`{.Agda} 是壳所在的层，带有塌缩和壳那一章的最终定理。最后，`Cy`{.Agda} 在给定 `elem`{.Agda} 的条件下搬运有界公式：`atL`{.Agda} 与 `atM`{.Agda} 把有界公式在[层]{.term-ref #stage}中与在壳中的满足关系，等同于它在层级中的真值，`member-push`{.Agda} 把壳的元素之间的成员关系送到它们的塌缩之间的成员关系，`push`{.Agda} 与 `pull`{.Agda} 则在两个方向上把有界公式的真值搬过塌缩。
 <!--ja-->
-ここからは三つの構造を同時に使う。`Lset lam` 上の周囲の構造、Skolem 包の要素を台とする構造、そして推移的な崩壊像である。包の要素は、基礎となる集合と、それが `M` に属するという証明をともに携える。有界な論理式は最初の二つの構造の間で読め、崩壊を通して双方向に移せる。個々の所属の事実も崩壊の向こうへ送れる。これらの Δ₀ インターフェースを使うのは、完全な初等性によって非有界な存在問い合わせを処理した後だけである。
+## 包とその崩壊
+
+モジュールは、包の章の道具を開くことから始まる。フレーム `F`{.Agda} は `X`{.Agda} の包、その崩壊、初等性のデータをまとめる。モジュール `A`{.Agda} は包を構造として提示し、その要素の型 `SM`{.Agda} と、これらの要素の段階への包含 `inL`{.Agda} をもち、`Mse`{.Agda} は包の中の充足関係である。モジュール `HS`{.Agda} は包の属する段階であり、崩壊と包の章の最終定理をもつ。最後に `Cy`{.Agda} は、`elem`{.Agda} のもとで有界論理式を運ぶ。`atL`{.Agda} と `atM`{.Agda} は、有界論理式の段階での充足関係と包での充足関係を、階層での真理に等置する。`member-push`{.Agda} は包の要素の間の帰属を、それらの崩壊の間の帰属へ送り、`push`{.Agda} と `pull`{.Agda} は有界論理式の真理を崩壊の両方向に運ぶ。
 <!--/-->
 
 ```agda
@@ -213,11 +164,11 @@ Three structures are now used together: the ambient structure on `Lset lam`, the
 ```
 
 <!--en-->
-The inclusion `Hull⊆L` is the basic bridge from a hull member to the ambient stage: if `x ∈ M`, then `x ∈ Lset lam`. This fact supplies the stage-membership evidence used by `A.inL`, and it will also turn each returned hull witness into a constructible set through `isLλ`. It is a pointwise inclusion of the hull in the stage, not a statement that the hull itself is an element of that stage.
+Every element of the hull lies in the stage (`Hull⊆L`{.Agda}). This inclusion comes from the construction of the hull in the hull chapter.
 <!--zh-->
-包含 `Hull⊆L` 是从 Skolem 壳元素通往外围层的基本桥梁：若 `x ∈ M`，则 `x ∈ Lset lam`。这条事实提供 `A.inL` 所需的层成员关系证据，稍后还会经由 `isLλ` 把壳中返回的每个见证转为可构造集。它是 Skolem 壳逐点包含于该层的陈述，并不说明壳本身是该层的元素。
+壳的每个元素都在[层]{.term-ref #stage}中 (`Hull⊆L`{.Agda})。这个包含关系来自壳那一章对壳的构造。
 <!--ja-->
-包含 `Hull⊆L` は、Skolem 包の要素から周囲の段階へ渡る基本的な橋である。`x ∈ M` ならば `x ∈ Lset lam` が成り立つ。この事実は `A.inL` が必要とする段階への所属の証拠を与え、後では `isLλ` を通して、包から返された各証人を構成可能な集合にする。これは包が段階に各点で含まれるという主張であり、包そのものが段階の要素であるという主張ではない。
+包のすべての要素は段階に属する (`Hull⊆L`{.Agda})。この包含は、包の章での包の構成から来る。
 <!--/-->
 
 ```agda
@@ -225,414 +176,387 @@ The inclusion `Hull⊆L` is the basic bridge from a hull member to the ambient s
 ```
 
 <!--en-->
-Let `M` denote the Skolem hull determined by the preceding data. Its members lie in `Lset lam` by `Hull⊆L`, but neither the constructibility of `M` as a whole nor any additional closure property follows from this notation. Every later use of the collapse will therefore keep the premise that its argument belongs to `M`.
+We write `M`{.Agda} for the set presenting the hull and `π`{.Agda} for the Mostowski collapse. The map `π`{.Agda} is defined on all sets by recursion on membership, and only its values at elements of `M`{.Agda} matter below.
 <!--zh-->
-以 `M` 表示由前述数据确定的 Skolem 壳。由 `Hull⊆L`，它的每个元素都属于 `Lset lam`；但这项记号本身既不说明整个 `M` 可构造，也不增添任何封闭性质。因此，后文每次使用塌缩时都会保留「其自变量属于 `M`」这一前提。
+我们用 `M`{.Agda} 表示呈现壳的集合，用 `π`{.Agda} 表示 Mostowski 塌缩。映射 `π`{.Agda} 对所有集合沿成员关系递归地定义，下文只用到它在 `M`{.Agda} 的元素处的取值。
 <!--ja-->
-以上のデータから定まる Skolem 包を `M` と書く。`Hull⊆L` により、その各要素は `Lset lam` に属する。しかし、この記法だけから `M` 全体の構成可能性や新たな閉性が従うわけではない。したがって、以下で崩壊を使うたびに、その引数が `M` に属するという前提を保つ。
+包を提示する集合を `M`{.Agda} と書き、Mostowski 崩壊を `π`{.Agda} と書く。写像 `π`{.Agda} は帰属に沿った再帰ですべての集合の上に定義され、以下で重要なのは `M`{.Agda} の要素での値だけである。
 <!--/-->
 
 ```agda
   M : S
   M = HS.M
-```
 
-<!--en-->
-Let `π` be the Mostowski collapse map and let `πX` be its transitive image. On hull members, `π` preserves the membership relation and identifies bounded truths with their readings in the image. The problem is now to prove enough closure and covering for `πX` to show that this transitive set is exactly one stage `Lset β`.
-<!--zh-->
-以 `π` 表示 Mostowski 塌缩映射，以 `πX` 表示它的传递像。在 Skolem 壳元素上，`π` 保持成员关系，并把有界真值认同为它们在像中的读法。接下来的问题是为 `πX` 证明足够的层闭合性质与覆盖性质，从而说明这个传递集恰好是某一层 `Lset β`。
-<!--ja-->
-Mostowski 崩壊写像を `π`、その推移的な像を `πX` と書く。Skolem 包の要素上で、`π` は所属関係を保存し、有界な真理を像における読みに移す。ここからの課題は、`πX` に十分な段階の閉性と被覆の性質を示し、この推移的集合がちょうど一つの段階 `Lset β` であることを導くことである。
-<!--/-->
-
-```agda
   π : S → S
   π = HS.C.π
 ```
 
 <!--en-->
-Because `lam` is ordinal, membership in `Lset lam` supplies constructibility. The helper `isLλ` packages exactly this implication. It will be applied to all three entries returned by a hull query before `level-sound` is invoked, since satisfaction of `levelFo` alone does not provide the constructibility assumptions required by its soundness theorem.
+Every set in the stage `Lset lam`{.Agda} is constructible (`Lset→isL`{.Agda}). This is the form in which the soundness theorem will ask for constructibility.
 <!--zh-->
-由于 `lam` 是序数，属于 `Lset lam` 足以推出可构造性。辅助函数 `isLλ` 恰好封装这条蕴涵。Skolem 壳查询返回三个分量后，证明会在调用 `level-sound` 之前分别对三者应用它，因为仅仅满足 `levelFo` 并不会给出可靠性定理所要求的可构造性假设。
+[层]{.term-ref #stage} `Lset lam`{.Agda} 中的每个集合都是可构造的 (`Lset→isL`{.Agda})。可靠性定理将以这种形式要求可构造性。
 <!--ja-->
-`lam` が順序数なので、`Lset lam` への所属から構成可能性が得られる。補助関数 `isLλ` は、まさにこの含意をまとめたものである。Skolem 包の問い合わせから返された三つの成分すべてにこれを適用してから `level-sound` を使う。`levelFo` の充足だけでは、その健全性定理が要求する構成可能性の仮定は得られないからである。
+段階 `Lset lam`{.Agda} のすべての集合は構成可能である (`Lset→isL`{.Agda})。健全性の定理が構成可能性を求めるのは、この形である。
 <!--/-->
 
 ```agda
-  isLλ : (x : S) → ⟨ x ∈ˢ Lset lam ⟩ → ⟨ isL x ⟩
+  isLλ : (x : S) → x ∈ᵗ Lset lam → ⟨ isL x ⟩
   isLλ = Lset→isL lam ordλ
 ```
 
 <!--en-->
-Two elementary membership lemmas now prepare witnesses for the ambient stage. First suppose `d ∈ lam`. Successor closure gives `sucV d ∈ lam`; the entire stage `Lset d` is an element of `Lset (sucV d)`; and `Lset-mono` transports that single element into `Lset lam`. The conclusion `Lset d ∈ Lset lam` is membership between sets, not the pointwise inclusion of one stage in another.
+Two facts place stages and ordinals below `lam`{.Agda} inside the stage `Lset lam`{.Agda}. If `d`{.Agda} is a member of `lam`{.Agda}, then `Lset d`{.Agda} belongs to `Lset (sucV d)`{.Agda} by `Lset∈suc`{.Agda}, and since `lam`{.Agda} is closed under successor, `Lset-mono`{.Agda} moves it into `Lset lam`{.Agda}. The same argument places an ordinal `d`{.Agda} of `lam`{.Agda} itself in `Lset lam`{.Agda}, because an ordinal belongs to the next stage (`ord∈Lset-suc`{.Agda}).
 <!--zh-->
-下面两条基本成员关系引理为外围层准备见证。先设 `d ∈ lam`。后继封闭给出 `sucV d ∈ lam`；整个层 `Lset d` 作为一个元素属于 `Lset (sucV d)`；`Lset-mono` 再把这个元素搬入 `Lset lam`。结论 `Lset d ∈ Lset lam` 是集合之间的成员关系，并非一层逐点包含于另一层。
+两个事实把 `lam`{.Agda} 之下的[层]{.term-ref #stage}与序数放进[层]{.term-ref #stage} `Lset lam`{.Agda} 之中。若 `d`{.Agda} 是 `lam`{.Agda} 的成员，则由 `Lset∈suc`{.Agda}，`Lset d`{.Agda} 属于 `Lset (sucV d)`{.Agda}，而 `lam`{.Agda} 对后继封闭，所以 `Lset-mono`{.Agda} 把它移进 `Lset lam`{.Agda}。同样的论证把 `lam`{.Agda} 的序数 `d`{.Agda} 本身放进 `Lset lam`{.Agda}，因为序数属于下一[层]{.term-ref #stage} (`ord∈Lset-suc`{.Agda})。
 <!--ja-->
-次の二つの基本的な所属の補題が、周囲の段階に置く証人を準備する。まず `d ∈ lam` とする。後続についての閉性から `sucV d ∈ lam` が得られ、段階全体 `Lset d` は `Lset (sucV d)` の一つの要素であり、`Lset-mono` がその要素を `Lset lam` へ移す。結論 `Lset d ∈ Lset lam` は集合の間の所属であり、一つの段階が別の段階に各点で含まれるという意味ではない。
+二つの事実が、`lam`{.Agda} の下の段階と順序数を段階 `Lset lam`{.Agda} の中に置く。`d`{.Agda} が `lam`{.Agda} の要素なら、`Lset∈suc`{.Agda} により `Lset d`{.Agda} は `Lset (sucV d)`{.Agda} に属し、`lam`{.Agda} は後者について閉じているので、`Lset-mono`{.Agda} がそれを `Lset lam`{.Agda} へ移す。同じ論証が、`lam`{.Agda} の順序数 `d`{.Agda} 自身を `Lset lam`{.Agda} に置く。順序数は次の段階に属するからである (`ord∈Lset-suc`{.Agda})。
 <!--/-->
 
 ```agda
-  Lset∈Lλ : (d : S) → ⟨ d ∈ˢ lam ⟩ → ⟨ Lset d ∈ˢ Lset lam ⟩
+  Lset∈Lλ : (d : S) → d ∈ᵗ lam → Lset d ∈ᵗ Lset lam
   Lset∈Lλ d d∈λ = Lset-mono {α = lam} {β = sucV d} (succλ d d∈λ) (Lset∈suc d)
-```
 
-<!--en-->
-If `d` is also ordinal, then `ord∈Lset-suc` places the index `d` itself in `Lset (sucV d)`, and the same monotonicity step carries it into `Lset lam`. Together, the two lemmas provide two distinct stage elements, `d` and `Lset d`. Both are needed when the level formula is witnessed inside the ambient stage, and neither membership should be confused with the index relation `d ∈ lam` from which it was derived.
-<!--zh-->
-若 `d` 还是序数，则 `ord∈Lset-suc` 把索引 `d` 本身放入 `Lset (sucV d)`，再由同一次单调性搬运进入 `Lset lam`。两条引理合起来给出两个不同的层元素，即 `d` 与 `Lset d`。在外围层中见证层公式时，二者都要使用；它们的成员关系都不能与推导起点的索引关系 `d ∈ lam` 混同。
-<!--ja-->
-さらに `d` が順序数なら、`ord∈Lset-suc` は添字 `d` 自身を `Lset (sucV d)` に入れ、同じ単調性の一歩がそれを `Lset lam` へ移す。二つの補題を合わせると、`d` と `Lset d` という別々の段階要素が得られる。周囲の段階の内部で階層の論理式を証明するときには両方が必要であり、どちらの所属も、その出発点となった添字関係 `d ∈ lam` と混同してはならない。
-<!--/-->
-
-```agda
-  ord∈Lλ : (d : S) → IsOrd d → ⟨ d ∈ˢ lam ⟩ → ⟨ d ∈ˢ Lset lam ⟩
+  ord∈Lλ : (d : S) → IsOrd d → d ∈ᵗ lam → d ∈ᵗ Lset lam
   ord∈Lλ d od d∈λ =
     Lset-mono {α = lam} {β = sucV d} (succλ d d∈λ) (ord∈Lset-suc d od)
 ```
 
 <!--en-->
-For a hull member `d`, ordinality can be sent through the collapse. `Amb.isOrdAt-in` expresses `IsOrd d` by the constant-free bounded formula `isOrdAt`; `Cy.push` transports that Δ₀ truth from the hull environment to the environment containing `π d`; and `Amb.isOrdAt-out` reads the result as `IsOrd (π d)`. The boundedness certificate controls this transfer, while the comparison embodied in `Cy.push` ultimately rests on the elementary hull inclusion and the collapse isomorphism.
+**Lemma** (`ord-push`{.Agda}) The collapse sends ordinals of the hull to ordinals. Being an ordinal is a bounded property, given by the one-variable formula behind `Δ₀-isOrdAt`{.Agda}. The ordinal `d`{.Agda} satisfies it (`Amb.isOrdAt-in`{.Agda}), `push`{.Agda} carries the satisfaction to `π d`{.Agda}, and `Amb.isOrdAt-out`{.Agda} reads the ordinal property back.
 <!--zh-->
-对 Skolem 壳元素 `d`，序数性可以正向穿过塌缩。`Amb.isOrdAt-in` 用无常元有界公式 `isOrdAt` 表达 `IsOrd d`；`Cy.push` 把这个 Δ₀ 真值从壳环境搬到含有 `π d` 的环境；`Amb.isOrdAt-out` 再把结果读成 `IsOrd (π d)`。有界性证书控制这次搬运，而 `Cy.push` 所封装的比较最终依赖 Skolem 壳的初等包含与塌缩同构。
+**引理** (`ord-push`{.Agda}) 塌缩把壳的序数送到序数。成为序数是有界性质，由 `Δ₀-isOrdAt`{.Agda} 背后的单变元公式给出。序数 `d`{.Agda} 满足它 (`Amb.isOrdAt-in`{.Agda})，`push`{.Agda} 把满足关系搬到 `π d`{.Agda}，`Amb.isOrdAt-out`{.Agda} 再把序数性质读回来。
 <!--ja-->
-Skolem 包の要素 `d` について、順序数性を崩壊の向こうへ送れる。`Amb.isOrdAt-in` は、定数を含まない有界な論理式 `isOrdAt` によって `IsOrd d` を表す。`Cy.push` はこの Δ₀ の真理を包の環境から `π d` を含む環境へ移し、`Amb.isOrdAt-out` が結果を `IsOrd (π d)` として読み取る。有界性の証拠がこの移送を制御し、`Cy.push` がまとめている比較は、最終的には Skolem 包の初等的な包含と崩壊同型に基づく。
+**補題** (`ord-push`{.Agda}) 崩壊は包の順序数を順序数へ送る。順序数であることは有界な性質であり、`Δ₀-isOrdAt`{.Agda} の背後にある一変数の論理式で与えられる。順序数 `d`{.Agda} はそれを満たし (`Amb.isOrdAt-in`{.Agda})、`push`{.Agda} が充足関係を `π d`{.Agda} へ運び、`Amb.isOrdAt-out`{.Agda} が順序数の性質を読み戻す。
 <!--/-->
 
 ```agda
-  ord-push : (d : S) (d∈M : ⟨ d ∈ˢ M ⟩) → IsOrd d → IsOrd (π d)
+  ord-push : (d : S) (d∈M : d ∈ᵗ M) → IsOrd d → IsOrd (π d)
   ord-push d d∈M od =
     Amb.isOrdAt-out (π d)
       (Cy.push Δ₀-isOrdAt ((d , d∈M) ∷ []) (Amb.isOrdAt-in d od))
 ```
 
 <!--en-->
-The same bounded description also travels backward. Starting from `IsOrd (π d)`, `Cy.pull` returns truth of `isOrdAt` at the original hull member, which is then read as `IsOrd d`. Hence the collapse preserves and reflects ordinality on members of `M`. This is a local equivalence with the hypothesis `d ∈ M`; it says nothing about the behaviour of `π` on arbitrary ambient sets.
+**Lemma** (`ord-pull`{.Agda}) Conversely, if `π d`{.Agda} is an ordinal, so is `d`{.Agda}. The argument is the same with `pull`{.Agda} in place of `push`{.Agda}.
 <!--zh-->
-同一条有界描述也能反向搬运。从 `IsOrd (π d)` 出发，`Cy.pull` 把 `isOrdAt` 的真值带回原来的 Skolem 壳元素，再读成 `IsOrd d`。因此，塌缩在 `M` 的元素上保持并反映序数性。这是带有假设 `d ∈ M` 的局部等价，并不说明 `π` 对任意外围集合如何作用。
+**引理** (`ord-pull`{.Agda}) 反过来，若 `π d`{.Agda} 是序数，则 `d`{.Agda} 也是序数。论证相同，只是用 `pull`{.Agda} 代替 `push`{.Agda}。
 <!--ja-->
-同じ有界な記述は逆向きにも移せる。`IsOrd (π d)` から出発すると、`Cy.pull` が `isOrdAt` の真理をもとの Skolem 包の要素へ戻し、それを `IsOrd d` として読み取れる。したがって、崩壊は `M` の要素について順序数性を保存し、反映する。これは仮定 `d ∈ M` のもとでの局所的な同値であり、任意の周囲の集合に対する `π` の振る舞いを述べるものではない。
+**補題** (`ord-pull`{.Agda}) 逆に、`π d`{.Agda} が順序数なら `d`{.Agda} も順序数である。論証は同じで、`push`{.Agda} の代わりに `pull`{.Agda} を用いる。
 <!--/-->
 
 ```agda
-  ord-pull : (d : S) (d∈M : ⟨ d ∈ˢ M ⟩) → IsOrd (π d) → IsOrd d
+  ord-pull : (d : S) (d∈M : d ∈ᵗ M) → IsOrd (π d) → IsOrd d
   ord-pull d d∈M oπd =
     Amb.isOrdAt-out d
       (Cy.pull Δ₀-isOrdAt ((d , d∈M) ∷ []) (Amb.isOrdAt-in (π d) oπd))
 ```
 
 <!--en-->
-The first existential query is designed to recover the particular stage `Lset d` inside the hull. Its three unbounded existential quantifiers produce an environment `(a,d′,z)`. The embedded core requires `levelFo(a,d′,z)`, while the equation in the second conjunct fixes the returned middle coordinate by `d′ ≡ dM`. Only `levelFo` is Δ₀. The surrounding query `findA` is not bounded, so full elementarity, rather than Δ₀ absoluteness alone, will be used to bring its witnesses from the ambient stage into the hull. This equality is the feature that distinguishes `findA` from the later query `findP`, whose returned index `p′` need not equal the externally prepared `p`.
+## Finding the stage in the hull
+
+Elementarity gives the hull a stage for each of its ordinals, once the phrase "the stage of `d`{.Agda}" can be said by a formula. The description of the stage does this. The sentence `findA dM`{.Agda}, with a hull element `dM`{.Agda} as its constant, says that there are `a`{.Agda}, `p`{.Agda} and a bounding set `z`{.Agda} satisfying the description, with `p`{.Agda} equal to `dM`{.Agda}. The description `stageFo`{.Agda} has no constants of its own, so it is embedded (`embed`{.Agda}) into the formulas over the hull.
 <!--zh-->
-第一条存在查询用于在 Skolem 壳中找回指定的层 `Lset d`。它的三个无界存在量词产生环境 `(a,d′,z)`。嵌入的核心要求 `levelFo(a,d′,z)`，第二个合取支中的等式则把返回的中间坐标固定为 `d′ ≡ dM`。只有 `levelFo` 是 Δ₀；外围查询 `findA` 并非有界公式，因此要把见证从外围层带入 Skolem 壳，必须使用完整初等性，不能仅靠 Δ₀ 绝对性。正是这条等式把 `findA` 与稍后的查询 `findP` 区分开来；后者返回的索引 `p′` 不必等于外围预备的 `p`。
+## 在壳中找到层
+
+只要「`d`{.Agda} 的[层]{.term-ref #stage}」能用公式说出来，初等性就为壳的每个序数提供一个[层]{.term-ref #stage}。[层]{.term-ref #stage}的描述正是这样做的。句子 `findA dM`{.Agda} 以壳的元素 `dM`{.Agda} 为常元，说存在 `a`{.Agda}、`p`{.Agda} 和界集 `z`{.Agda} 满足该描述，且 `p`{.Agda} 等于 `dM`{.Agda}。描述 `stageFo`{.Agda} 本身没有常元，所以它被嵌入 (`embed`{.Agda}) 为壳上的公式。
 <!--ja-->
-最初の存在問い合わせは、指定された段階 `Lset d` を Skolem 包の内部で取り戻すためのものである。三つの非有界な存在量化によって環境 `(a,d′,z)` が得られる。埋め込まれた核は `levelFo(a,d′,z)` を要求し、第二の連言支の等式が、返された中央の座標を `d′ ≡ dM` として固定する。Δ₀ なのは `levelFo` だけである。その外側の問い合わせ `findA` は有界ではないので、証人を周囲の段階から Skolem 包へ移すには、Δ₀ 絶対性だけでなく完全な初等性を使う。この等式が `findA` と後の問い合わせ `findP` を分ける。後者が返す添字 `p′` は、外側で準備した `p` と等しい必要がない。
+## 包の中で段階を見つける
+
+「`d`{.Agda} の段階」を論理式で言い表せさえすれば、初等性は包のどの順序数にも段階を与える。段階の記述はまさにそれを行う。文 `findA dM`{.Agda} は、包の要素 `dM`{.Agda} を定数とし、記述を満たす `a`{.Agda}、`p`{.Agda}、界集合 `z`{.Agda} が存在して、`p`{.Agda} が `dM`{.Agda} に等しいことを述べる。記述 `stageFo`{.Agda} 自身は定数をもたないので、包の上の論理式へ埋め込まれる (`embed`{.Agda})。
 <!--/-->
 
 ```agda
   findA : A.SM → Formula A.SM 0
-  findA dM = ∃̇ (∃̇ (∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM))))
+  findA dM = ∃̇ (∃̇ (∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM))))
 ```
 
 <!--en-->
-The lemma `stageA` builds the ambient witness that elementarity will later pull into the hull. It takes an adequate index `γ` containing the ordinal `d`, a hull representative `dM` whose underlying set is `d`, and separate evidence that `d`, `Lset d`, and `Lset γ` are elements of `Lset lam`. Completeness supplies `levelFo(Lset d,d,Lset γ)`. Bounded absoluteness reads this core in the stage structure, and the object-language equality uses the path from `dM` to `d`. The three unbounded existential clauses are then witnessed, under propositional truncation, by `Lset γ`, `d`, and `Lset d`; no claim that `γ` is least is made.
+**Lemma** (`stageA`{.Agda}) The sentence `findA dM`{.Agda} holds in the stage `Lset lam`{.Agda}, with its constants mapped in by `inL`{.Agda}, whenever `dM`{.Agda} is an ordinal `d`{.Agda} that belongs to an adequate `γ`{.Agda}. The remaining hypotheses put the witnesses in the stage: `d`{.Agda}, `Lset d`{.Agda} and `Lset γ`{.Agda} belong to `Lset lam`{.Agda}.
 <!--zh-->
-引理 `stageA` 构造一个外围见证，稍后由初等性把它拉回 Skolem 壳。它接收一个包含序数 `d` 的充分索引 `γ`、一个底层集合等于 `d` 的壳代表 `dM`，以及 `d`、`Lset d`、`Lset γ` 分别属于 `Lset lam` 的证据。完备性给出 `levelFo(Lset d,d,Lset γ)`；有界绝对性在层结构中读取这个核心，对象语言中的等式则使用从 `dM` 底层集合到 `d` 的路径。随后，三个无界存在子句在命题截断下分别由 `Lset γ`、`d`、`Lset d` 见证；这里没有声称 `γ` 是最小者。
+**引理** (`stageA`{.Agda}) 每当 `dM`{.Agda} 是属于某个充分层 `γ`{.Agda} 的序数 `d`{.Agda}，句子 `findA dM`{.Agda} 就在[层]{.term-ref #stage} `Lset lam`{.Agda} 中成立，其常元由 `inL`{.Agda} 映入。其余假设把见证放进[层]{.term-ref #stage}中：`d`{.Agda}、`Lset d`{.Agda} 与 `Lset γ`{.Agda} 都属于 `Lset lam`{.Agda}。
 <!--ja-->
-補題 `stageA` は、後で初等性によって Skolem 包へ引き戻す周囲の証人を作る。順序数 `d` を含む十分な添字 `γ`、基礎にある集合が `d` に等しい包の代表 `dM`、そして `d`、`Lset d`、`Lset γ` がそれぞれ `Lset lam` の要素であるという証拠を受け取る。完全性が `levelFo(Lset d,d,Lset γ)` を与え、有界絶対性がこの核を段階の構造で読み、対象言語の等式には `dM` の基礎にある集合から `d` へのパスを使う。その後、三つの非有界な存在の節は、命題的切り詰めのもとで `Lset γ`、`d`、`Lset d` によって順に証明される。ここでは `γ` が最小であるとは主張しない。
+**補題** (`stageA`{.Agda}) `dM`{.Agda} が、十分な段階 `γ`{.Agda} に属する順序数 `d`{.Agda} であるときはいつでも、文 `findA dM`{.Agda} は段階 `Lset lam`{.Agda} で成り立つ。その定数は `inL`{.Agda} で写される。残りの仮定は証人を段階の中に置く。`d`{.Agda}、`Lset d`{.Agda}、`Lset γ`{.Agda} が `Lset lam`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  stageA : (d γ : S) (od : IsOrd d) (adγ : Adequate γ) (d∈γ : ⟨ d ∈ˢ γ ⟩)
+  stageA : (d γ : S) (od : IsOrd d) (adγ : Adequate γ) (d∈γ : d ∈ᵗ γ)
          → (dM : A.SM) → dM .fst ≡ d
-         → ⟨ d ∈ˢ Lset lam ⟩ → ⟨ Lset d ∈ˢ Lset lam ⟩ → ⟨ Lset γ ∈ˢ Lset lam ⟩
-         → ⟨ [] HS.ASt.AbsL.⊨ᵐ mapFo A.inL (findA dM) ⟩
-  stageA d γ od adγ d∈γ dM ed d∈ Ld∈ Lγ∈ =
+         → d ∈ᵗ Lset lam → Lset d ∈ᵗ Lset lam → Lset γ ∈ᵗ Lset lam
+         → ⟨ [] HS.ASt.AbsL.⊨ᵐ mapFo A.inL (findA dM) ⟩♯
 ```
 
 <!--en-->
-The external witnesses are the adequate bound `Lset γ`, the prescribed index `d`, and its stage `Lset d`. Their final environment is `(Lset d,d,Lset γ)`, so completeness supplies the level-description conjunct. The equality conjunct needs `sym ed`: the query asks for the returned index to equal the interpretation of `dM`, whereas `ed` identifies that interpretation with `d`. Each existential witness is placed under propositional truncation, preserving existence without designating this triple as a canonical choice.
+**Proof** The three witnesses, outermost first, are the bounding set `Lset γ`{.Agda}, the ordinal `d`{.Agda} and the stage `Lset d`{.Agda}. Each quantifier is a sheaf existential, introduced by `∣_∣♯`{.Agda}. The last component pairs the satisfaction `sat`{.Agda} of the embedded description with the equation of `d`{.Agda} and `dM`{.Agda}.
 <!--zh-->
-外围见证分别是充分界 `Lset γ`、指定索引 `d` 及其所索引的层 `Lset d`。它们最终组成环境 `(Lset d,d,Lset γ)`，因此完备性给出层描述这一合取支。等式合取支需要 `sym ed`：查询要求返回索引等于 `dM` 的解释，而 `ed` 把该解释认同为 `d`。每个存在见证都被放在命题截断之下，所以这里只保留三元组的存在性，并未把这一个三元组选作典范数据。
+**证明** 三个见证由外向内依次是界集 `Lset γ`{.Agda}、序数 `d`{.Agda} 和[层]{.term-ref #stage} `Lset d`{.Agda}。每个量词都是层化存在量化，由 `∣_∣♯`{.Agda} 引入。最后一个分量把嵌入后的描述的满足关系 `sat`{.Agda} 同 `d`{.Agda} 与 `dM`{.Agda} 的等式配成对。
 <!--ja-->
-周囲で用いる証人は、十分な上界 `Lset γ`、指定された添字 `d`、そしてその段階 `Lset d` である。最終的な環境は `(Lset d,d,Lset γ)` となるので、完全性が段階の記述の連言支を与える。等式の連言支には `sym ed` が必要である。問い合わせは返された添字が `dM` の解釈に等しいことを求めるが、`ed` はその解釈を `d` と同一視する逆向きのパスだからである。各存在証人は命題的切り詰めのもとに置かれ、この三つ組を正準的に選ぶことなく、その存在だけを保つ。
+**証明** 三つの証人は、外側から順に、界集合 `Lset γ`{.Agda}、順序数 `d`{.Agda}、段階 `Lset d`{.Agda} である。各量化子は層化存在量化であり、`∣_∣♯`{.Agda} で導入される。最後の成分は、埋め込まれた記述の充足関係 `sat`{.Agda} と、`d`{.Agda} と `dM`{.Agda} の等式を対にする。
 <!--/-->
 
 ```agda
-    ∣ (Lset γ , Lγ∈) , ∣ (d , d∈) , ∣ (Lset d , Ld∈) , (sat , sym ed) ∣₁ ∣₁ ∣₁
+  stageA d γ od adγ d∈γ dM ed d∈ Ld∈ Lγ∈ =
+    ∣ (Lset γ , Lγ∈) , ∣ (d , d∈) , ∣ (Lset d , Ld∈) , (sat , sym ed) ∣♯ ∣♯ ∣♯
+```
+
+<!--en-->
+The environment `δ`{.Agda} lists the three witnesses as elements of the stage, innermost first.
+<!--zh-->
+环境 `δ`{.Agda} 把三个见证作为[层]{.term-ref #stage}的元素列出，最内层的在最前。
+<!--ja-->
+環境 `δ`{.Agda} は三つの証人を段階の要素として、内側のものを先頭にして並べる。
+<!--/-->
+
+```agda
     where
     δ : Vec HS.ASt.SL 3
     δ = (Lset d , Ld∈) ∷ (d , d∈) ∷ (Lset γ , Lγ∈) ∷ []
 ```
 
 <!--en-->
-Completeness of the level description supplies the mathematical core. Since `γ` is adequate, `d` is ordinal, and `d ∈ γ`, the triple `(Lset d,d,Lset γ)` satisfies `levelFo` in the ambient hierarchy. The adequate-stage hypothesis places the tables used by the description inside the common bound, ordinality makes `d` a legitimate stage index, and `d ∈ γ` places that index below the bound. The remaining task is to read this same Δ₀ fact in the structure on `Lset lam`.
+In the hierarchy, the description holds of these values by the completeness theorem `stage-complete`{.Agda}. It applies because `γ`{.Agda} is adequate and `d`{.Agda} is an ordinal in `γ`{.Agda}.
 <!--zh-->
-层描述的完备性给出这里的数学核心。由于 `γ` 充分、`d` 是序数且 `d ∈ γ`，三元组 `(Lset d,d,Lset γ)` 在外围层级中满足 `levelFo`。充分性把描述所用的各张表放进共同的界，序数性使 `d` 成为合法的层索引，而 `d ∈ γ` 则把该索引置于界下。余下的问题，是在 `Lset lam` 上的结构中读取同一条 Δ₀ 事实。
+在层级中，描述对这些值成立，这是完备性定理 `stage-complete`{.Agda}。它适用，因为 `γ`{.Agda} 是充分层，且 `d`{.Agda} 是 `γ`{.Agda} 中的序数。
 <!--ja-->
-段階の記述に関する完全性が、ここでの数学的な核を与える。`γ` が十分であり、`d` が順序数で、`d ∈ γ` なので、三つ組 `(Lset d,d,Lset γ)` は周囲の階層で `levelFo` を満たす。十分さは記述に使う表を共通の上界に入れ、順序数性は `d` を正当な段階の添字にし、`d ∈ γ` はその添字を上界の下に置く。残る課題は、この同じ Δ₀ の事実を `Lset lam` 上の構造で読むことである。
+階層では、記述はこれらの値に対して成り立つ。これは完全性の定理 `stage-complete`{.Agda} による。`γ`{.Agda} が十分な段階であり、`d`{.Agda} が `γ`{.Agda} の順序数だから、定理が適用できる。
 <!--/-->
 
 ```agda
-    amb : ⟨ (Lset d ∷ d ∷ Lset γ ∷ []) ⊨ₚ levelFo ⟩
-    amb = level-complete γ adγ d od d∈γ
+    amb : ⟨ (Lset d ∷ d ∷ Lset γ ∷ []) ⊨ₚ stageFo ⟩♯
+    amb = stage-complete γ adγ d od d∈γ
 ```
 
 <!--en-->
-The ambient truth must next be expressed in the stage structure on
-`Lset lam`, not yet in the hull. Used backward, `Cy.atL` reads the Δ₀ formula
-`levelFo` at the three displayed members of that stage. The path `embed-map`
-then identifies its vacuous constant relabelling with `embed levelFo`:
-`levelFo` has an empty constant domain, although the surrounding query uses
-hull elements as constants. Thus `sat` supplies exactly the embedded core
-needed by `stageA`; full elementarity will act only after the complete
-unbounded query has been assembled.
+To obtain satisfaction in the stage we use that bounded formulas are absolute. The equation `Cy.atL`{.Agda} identifies the satisfaction of the embedded formula at `δ`{.Agda} with the truth of the description at the underlying sets, which is `amb`{.Agda}. Mapping constants into the stage leaves an embedded formula unchanged (`embed-map`{.Agda}), so this is satisfaction of the mapped formula.
 <!--zh-->
-接下来必须把外围真值改写成 `Lset lam` 上的层结构中的真值，此时还没有进入 Skolem 壳。反向使用 `Cy.atL`，可在该层的三个已给元素处读取 Δ₀ 公式 `levelFo`。随后，路径 `embed-map` 把无内容的常元改名认同为 `embed levelFo`：`levelFo` 的常元域为空，尽管外围查询以 Skolem 壳元素为常元。这样，`sat` 恰好给出 `stageA` 所需的嵌入核心；完整初等性要等整个无界查询装配完毕后才会使用。
+为了在[层]{.term-ref #stage}中得到满足关系，我们使用有界公式的绝对性。等式 `Cy.atL`{.Agda} 把嵌入公式在 `δ`{.Agda} 处的满足关系等同于描述在底层集合处的真值，即 `amb`{.Agda}。把常元映入[层]{.term-ref #stage}不改变嵌入公式 (`embed-map`{.Agda})，所以这就是映射后公式的满足关系。
 <!--ja-->
-次に、周囲での真理を `Lset lam` 上の段階構造での真理として表す。この時点ではまだ Skolem 包へ移していない。`Cy.atL` を逆向きに使うと、Δ₀ 論理式 `levelFo` を、その段階の三つの要素のもとで読める。続いてパス `embed-map` が、内容を持たない定数の改名を `embed levelFo` と同一視する。周囲の問い合わせは Skolem 包の要素を定数として使うが、`levelFo` 自身の定数域は空だからである。したがって `sat` は `stageA` が必要とする埋め込まれた核をちょうど与える。完全な初等性を使うのは、非有界な問い合わせ全体を組み立てた後である。
+段階での充足関係を得るために、有界論理式が絶対的であることを用いる。等式 `Cy.atL`{.Agda} は、埋め込まれた論理式の `δ`{.Agda} での充足関係を、基礎となる集合での記述の真理、すなわち `amb`{.Agda} に等置する。定数を段階へ写しても埋め込まれた論理式は変わらない (`embed-map`{.Agda}) ので、これは写された論理式の充足関係である。
 <!--/-->
 
 ```agda
-    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed levelFo) ⟩
-    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩) (sym (embed-map A.inL levelFo))
-            (subst ⟨_⟩ (sym (Cy.atL Δ₀-levelFo δ)) amb)
+    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed stageFo) ⟩♯
+    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL stageFo))
+            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-stageFo δ)) amb)
 ```
 
 <!--en-->
-The second query also asks for a triple `(u,a,z)` satisfying the level description, but it imposes a different additional condition. Instead of identifying the middle coordinate with a prescribed index, it requires the named hull element `yM` to belong to the first coordinate `u`. Thus it asks for some correctly described constructible stage containing `y`. Its index remains free, which is exactly what the covering argument needs.
+The second sentence asks for membership instead of identity. The sentence `findP yM`{.Agda} says that there are `a`{.Agda}, `p`{.Agda} and a bounding set `z`{.Agda} satisfying the description, such that the hull element `yM`{.Agda} belongs to the stage `a`{.Agda}. It will locate a stage in which a given element of the hull appears.
 <!--zh-->
-第二条查询同样寻找满足层描述的三元组 `(u,a,z)`，但附加条件不同。它不把中间坐标认同为指定索引，而是要求名为 `yM` 的 Skolem 壳元素属于第一坐标 `u`。因此，它寻找的是某个包含 `y` 且得到正确描述的可构造层，而该层的索引保持未定。这正是覆盖论证所需的条件。
+第二个句子要求的是成员关系，而不是等同。句子 `findP yM`{.Agda} 说存在 `a`{.Agda}、`p`{.Agda} 和界集 `z`{.Agda} 满足描述，使壳的元素 `yM`{.Agda} 属于[层]{.term-ref #stage} `a`{.Agda}。它将用来定位壳的某个给定元素出现于其中的[层]{.term-ref #stage}。
 <!--ja-->
-第二の問い合わせも段階の記述を満たす三つ組 `(u,a,z)` を求めるが、付加条件が異なる。中央の座標を指定された添字と同一視する代わりに、`yM` と名づけられた Skolem 包の要素が第一座標 `u` に属することを要求する。したがって求めるのは、`y` を含む正しく記述された構成可能段階であり、その添字は固定されない。被覆の議論に必要なのは、まさにこの条件である。
+第二の文が求めるのは、同一性ではなく帰属である。文 `findP yM`{.Agda} は、記述を満たす `a`{.Agda}、`p`{.Agda}、界集合 `z`{.Agda} が存在して、包の要素 `yM`{.Agda} が段階 `a`{.Agda} に属することを述べる。この文は、包の与えられた要素が現れる段階を見つけるために使う。
 <!--/-->
 
 ```agda
   findP : A.SM → Formula A.SM 0
-  findP yM = ∃̇ (∃̇ (∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero))))
+  findP yM = ∃̇ (∃̇ (∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero))))
 ```
 
 <!--en-->
-The lemma `stageP` prepares an ambient witness to this membership query. It
-starts with an ordinal `p`, an adequate `γ` containing `p`, a hull element
-`yM` naming `y`, and the fact `y ∈ Lset p`. Separate membership hypotheses
-place `p`, `Lset p`, and `Lset γ` inside `Lset lam`, so all three existential
-witnesses are available in the stage structure. Here `p` serves only to
-construct one external witness. Because `findP` contains no equation fixing
-its middle coordinate, the internal index later returned by elementarity may
-be a different `p′`.
+**Lemma** (`stageP`{.Agda}) The sentence `findP yM`{.Agda} holds in the stage `Lset lam`{.Agda} whenever `yM`{.Agda} is an element `y`{.Agda} of `Lset p`{.Agda}, for an ordinal `p`{.Agda} that belongs to an adequate `γ`{.Agda}. As for `stageA`{.Agda}, the remaining hypotheses put the witnesses `p`{.Agda}, `Lset p`{.Agda} and `Lset γ`{.Agda} in `Lset lam`{.Agda}.
 <!--zh-->
-引理 `stageP` 为这条元素查询准备外围见证。它从序数 `p`、包含 `p` 的充分层 `γ`、命名 `y` 的 Skolem 壳元素 `yM`，以及 `y ∈ Lset p` 出发。另有三条成员关系分别把 `p`、`Lset p` 与 `Lset γ` 放进 `Lset lam`，从而使三个存在见证都能在层结构中使用。这里的 `p` 只用于构造一份外围见证。由于 `findP` 没有用等式固定中间坐标，初等性稍后返回的内部索引可以是另一个 `p′`。
+**引理** (`stageP`{.Agda}) 每当 `yM`{.Agda} 是 `Lset p`{.Agda} 的元素 `y`{.Agda}，其中序数 `p`{.Agda} 属于某个充分层 `γ`{.Agda}，句子 `findP yM`{.Agda} 就在[层]{.term-ref #stage} `Lset lam`{.Agda} 中成立。与 `stageA`{.Agda} 相同，其余假设把见证 `p`{.Agda}、`Lset p`{.Agda} 与 `Lset γ`{.Agda} 放进 `Lset lam`{.Agda}。
 <!--ja-->
-補題 `stageP` は、この所属の問い合わせに対する周囲の証人を準備する。順序数 `p`、`p` を含む十分な段階 `γ`、`y` を名づける Skolem 包の要素 `yM`、および `y ∈ Lset p` から始める。さらに三つの所属の仮定が `p`、`Lset p`、`Lset γ` をそれぞれ `Lset lam` に入れるので、三つの存在証人をすべて段階構造で使える。ここで `p` は、一つの外部証人を作るためだけに使われる。`findP` には中央の座標を固定する等式がないため、後で初等性が返す内部の添字は別の `p′` でもかまわない。
+**補題** (`stageP`{.Agda}) `yM`{.Agda} が `Lset p`{.Agda} の要素 `y`{.Agda} であり、順序数 `p`{.Agda} が十分な段階 `γ`{.Agda} に属するときはいつでも、文 `findP yM`{.Agda} は段階 `Lset lam`{.Agda} で成り立つ。`stageA`{.Agda} と同様に、残りの仮定は証人 `p`{.Agda}、`Lset p`{.Agda}、`Lset γ`{.Agda} を `Lset lam`{.Agda} に置く。
 <!--/-->
 
 ```agda
-  stageP : (y p γ : S) (op : IsOrd p) (adγ : Adequate γ) (p∈γ : ⟨ p ∈ˢ γ ⟩)
-         → (yM : A.SM) → yM .fst ≡ y → ⟨ y ∈ˢ Lset p ⟩
-         → ⟨ p ∈ˢ Lset lam ⟩ → ⟨ Lset p ∈ˢ Lset lam ⟩ → ⟨ Lset γ ∈ˢ Lset lam ⟩
-         → ⟨ [] HS.ASt.AbsL.⊨ᵐ mapFo A.inL (findP yM) ⟩
+  stageP : (y p γ : S) (op : IsOrd p) (adγ : Adequate γ) (p∈γ : p ∈ᵗ γ)
+         → (yM : A.SM) → yM .fst ≡ y → y ∈ᵗ Lset p
+         → p ∈ᵗ Lset lam → Lset p ∈ᵗ Lset lam → Lset γ ∈ᵗ Lset lam
+         → ⟨ [] HS.ASt.AbsL.⊨ᵐ mapFo A.inL (findP yM) ⟩♯
+```
+
+<!--en-->
+**Proof** The witnesses are again the bounding set `Lset γ`{.Agda}, the ordinal `p`{.Agda} and the stage `Lset p`{.Agda}. The last component now pairs the satisfaction `sat`{.Agda} of the embedded description with the membership `mem`{.Agda} of the element in the stage.
+<!--zh-->
+**证明** 见证仍是界集 `Lset γ`{.Agda}、序数 `p`{.Agda} 和[层]{.term-ref #stage} `Lset p`{.Agda}。最后一个分量现在把嵌入后的描述的满足关系 `sat`{.Agda} 同该元素属于该[层]{.term-ref #stage}的成员关系 `mem`{.Agda} 配成对。
+<!--ja-->
+**証明** 証人は今度も界集合 `Lset γ`{.Agda}、順序数 `p`{.Agda}、段階 `Lset p`{.Agda} である。最後の成分は、埋め込まれた記述の充足関係 `sat`{.Agda} と、要素がその段階に属すること `mem`{.Agda} を対にする。
+<!--/-->
+
+```agda
   stageP y p γ op adγ p∈γ yM ey y∈Lp p∈ Lp∈ Lγ∈ =
+    ∣ (Lset γ , Lγ∈) , ∣ (p , p∈) , ∣ (Lset p , Lp∈) , (sat , mem) ∣♯ ∣♯ ∣♯
 ```
 
 <!--en-->
-The same external triple `(Lset p,p,Lset γ)` witnesses the level description, but the final conjunct now records that `yM` is interpreted by an element of `Lset p`. This parallel construction isolates the mathematical difference between the queries: `findA` preserves a prescribed index, whereas `findP` preserves the membership of a prescribed point. Full elementarity may therefore return a different internal index in the second case.
+The environment `δ`{.Agda} lists the witnesses, as before.
 <!--zh-->
-同一个外围三元组 `(Lset p,p,Lset γ)` 见证层描述，但最后的合取支现在记录 `yM` 的解释属于 `Lset p`。这种平行构造凸显两条查询的数学差别：`findA` 保留指定索引，`findP` 则保留指定点的成员关系。因此，在第二种情形中，完整初等性可以返回另一个内部索引。
+环境 `δ`{.Agda} 同前面一样列出见证。
 <!--ja-->
-同じ周囲の三つ組 `(Lset p,p,Lset γ)` が段階の記述を証明するが、最後の連言支は今度は `yM` の解釈が `Lset p` に属することを記録する。この平行な構成により、二つの問い合わせの数学的な違いが明確になる。`findA` は指定された添字を保ち、`findP` は指定された点の所属を保つ。したがって第二の場合、完全な初等性は別の内部添字を返してもかまわない。
+環境 `δ`{.Agda} は、前と同様に証人を並べる。
 <!--/-->
 
 ```agda
-    ∣ (Lset γ , Lγ∈) , ∣ (p , p∈) , ∣ (Lset p , Lp∈) , (sat , mem) ∣₁ ∣₁ ∣₁
     where
     δ : Vec HS.ASt.SL 3
     δ = (Lset p , Lp∈) ∷ (p , p∈) ∷ (Lset γ , Lγ∈) ∷ []
 ```
 
 <!--en-->
-Completeness supplies the common core. Since `γ` is adequate, `p` is ordinal,
-and `p ∈ γ`, completeness proves that `(Lset p,p,Lset γ)` satisfies `levelFo` in
-the ambient hierarchy. Notice what completeness does and does not establish:
-it validates this particular externally prepared triple, but it neither says
-that every satisfying triple uses `p` nor makes the later internal index
-unique.
+The description holds in the hierarchy by `stage-complete`{.Agda}, now at the ordinal `p`{.Agda}.
 <!--zh-->
-完备性给出两条查询共用的核心。由 `γ` 的充分性、`p` 的序数性与 `p ∈ γ`，它证明 `(Lset p,p,Lset γ)` 在外围层级中满足 `levelFo`。这里应区分完备性给出什么与不给出什么：它验证这一个在外围备好的三元组，却不声称每个满足公式的三元组都使用 `p`，也不使稍后得到的内部索引唯一。
+描述在层级中成立，由 `stage-complete`{.Agda} 给出，这次在序数 `p`{.Agda} 处。
 <!--ja-->
-完全性が、二つの問い合わせに共通する核を与える。`γ` の十分さ、`p` の順序数性、および `p ∈ γ` から、三つ組 `(Lset p,p,Lset γ)` が周囲の階層で `levelFo` を満たすことを示す。完全性が何を示し、何を示さないかを区別する必要がある。この外側で準備した特定の三つ組を検証するが、公式を満たすすべての三つ組が `p` を使うとは述べず、後で得る内部の添字を一意にもしない。
+記述は階層で成り立つ。これは `stage-complete`{.Agda} による。今度は順序数 `p`{.Agda} での適用である。
 <!--/-->
 
 ```agda
-    amb : ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ levelFo ⟩
-    amb = level-complete γ adγ p op p∈γ
+    amb : ⟨ (Lset p ∷ p ∷ Lset γ ∷ []) ⊨ₚ stageFo ⟩♯
+    amb = stage-complete γ adγ p op p∈γ
 ```
 
 <!--en-->
-As before, the transfer at this point is only between the ambient hierarchy
-and the structure on `Lset lam`. The backward direction of `Cy.atL` uses the
-Δ₀ certificate for `levelFo` to read ambient satisfaction at the three
-underlying sets as satisfaction at their stage representatives. The
-`embed-map` path then puts the constant-free core into the constant domain of
-the surrounding hull query. The result is the first conjunct required by
-`stageP`; no unbounded quantifier has been transported by this bounded step.
+Absoluteness transfers the description to the stage exactly as in `stageA`{.Agda}.
 <!--zh-->
-与前一条查询相同，此处的搬运只发生在外围层级与 `Lset lam` 上的层结构之间。反向使用 `Cy.atL`，凭 `levelFo` 的 Δ₀ 证书，把三个底层集合处的外围满足读成它们的层代表处的满足。路径 `embed-map` 再把无常元核心放进外围 Skolem 壳查询的常元域。所得正是 `stageP` 所需的第一个合取支；这次有界搬运并未搬运任何无界量词。
+绝对性把描述搬到[层]{.term-ref #stage}中，方式与 `stageA`{.Agda} 完全相同。
 <!--ja-->
-前の問い合わせと同じく、この時点での移送は周囲の階層と `Lset lam` 上の段階構造との間だけで行われる。`Cy.atL` の逆向きは、`levelFo` の Δ₀ の証拠を使い、三つの基礎集合での周囲の充足を、それらの段階内の表示での充足として読む。続いて `embed-map` のパスが、定数を持たない核を、周囲の Skolem 包の問い合わせが使う定数域へ移す。これは `stageP` が必要とする第一の連言支である。この有界な一歩では、非有界な量化子を一つも移していない。
+絶対性は、`stageA`{.Agda} とまったく同じ方法で、記述を段階へ移す。
 <!--/-->
 
 ```agda
-    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed levelFo) ⟩
-    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩) (sym (embed-map A.inL levelFo))
-            (subst ⟨_⟩ (sym (Cy.atL Δ₀-levelFo δ)) amb)
+    sat : ⟨ δ HS.ASt.AbsL.⊨ᵐ mapFo A.inL (embed stageFo) ⟩♯
+    sat = subst (λ ψ → ⟨ δ HS.ASt.AbsL.⊨ᵐ ψ ⟩♯) (sym (embed-map A.inL stageFo))
+            (subst ⟨_⟩♯ (sym (Cy.atL Δ₀-stageFo δ)) amb)
 ```
 
 <!--en-->
-The remaining conjunct says that the interpretation of `yM` belongs to
-`Lset p`. Its underlying set is `yM .fst`, and the path `ey : yM .fst ≡ y`
-allows the given membership `y ∈ Lset p` to be transported backward to that
-interpretation. This small rewrite is what places the fixed point into the
-query while leaving the index unfixed. When elementarity later returns a
-triple `(u,p′,z)`, the retained conclusion will be `y ∈ u`, with no equation
-between `p′` and the present `p`.
+The underlying set of `yM`{.Agda} is `y`{.Agda}, by the hypothesis `ey`{.Agda}, and `y`{.Agda} belongs to `Lset p`{.Agda}.
 <!--zh-->
-余下的合取支断言 `yM` 的解释属于 `Lset p`。它的底层集合是 `yM .fst`，而路径 `ey : yM .fst ≡ y` 可把给定的成员关系 `y ∈ Lset p` 反向搬到这个解释上。正是这次小改写把指定的点放进查询，同时不固定索引。初等性稍后返回三元组 `(u,p′,z)` 时，保留下来的结论将是 `y ∈ u`，并没有 `p′` 与此处 `p` 之间的等式。
+由假设 `ey`{.Agda}，`yM`{.Agda} 的底层集合是 `y`{.Agda}，而 `y`{.Agda} 属于 `Lset p`{.Agda}。
 <!--ja-->
-残る連言支は、`yM` の解釈が `Lset p` に属することを述べる。その基礎集合は `yM .fst` であり、パス `ey : yM .fst ≡ y` によって、与えられた所属 `y ∈ Lset p` を逆向きにその解釈へ移せる。この小さな書き換えが、添字を固定せずに指定された点を問い合わせへ入れる。後で初等性が三つ組 `(u,p′,z)` を返すとき、保持される結論は `y ∈ u` であり、`p′` と現在の `p` の間の等式はない。
+仮定 `ey`{.Agda} により、`yM`{.Agda} の基礎となる集合は `y`{.Agda} であり、`y`{.Agda} は `Lset p`{.Agda} に属する。
 <!--/-->
 
 ```agda
-    mem : ⟨ (A.inL yM) .fst ∈ˢ Lset p ⟩
-    mem = subst (λ w → ⟨ w ∈ˢ Lset p ⟩) (sym ey) y∈Lp
+    mem : (A.inL yM) .fst ∈ᵗ Lset p
+    mem = subst (λ w → w ∈ᵗ Lset p) (sym ey) y∈Lp
 ```
 
 <!--en-->
-For a set `d`, `Witness d` records under propositional truncation three
-facts: some bound `z` belongs to the hull, the prescribed stage `Lset d`
-belongs to the hull, and `(Lset d,d,z)` satisfies `levelFo` in the ambient
-hierarchy. The type itself can be formed for any `d`; the construction below
-requires both `IsOrd d` and `d ∈ M`. Keeping the package truncated is enough
-for the later proposition-valued closure and equality conclusions, and it
-prevents the proof from treating the adequate bound as chosen data.
+To push the description through the collapse, all three of its arguments must lie in the hull. The type `Witness d`{.Agda} collects what the hull has to provide for an ordinal `d`{.Agda}: merely a set `z`{.Agda} of the hull such that the stage `Lset d`{.Agda} is in the hull as well and the description holds of `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda}. The existence is a sheaf existential, since the hull supplies `z`{.Agda} by elementarity and does not choose it.
 <!--zh-->
-对集合 `d`，`Witness d` 在命题截断下记录三项事实：某个界 `z` 属于 Skolem 壳，指定的层 `Lset d` 属于 Skolem 壳，并且 `(Lset d,d,z)` 在外围层级中满足 `levelFo`。这个类型可对任意 `d` 写下，但下文的构造同时需要 `IsOrd d` 与 `d ∈ M`。保留命题截断已经足以支持后面取命题值的闭合与等式结论，也避免把充分界误当作选定的数据。
+为了把描述推过塌缩，它的三个参数都必须在壳中。类型 `Witness d`{.Agda} 汇集壳必须为序数 `d`{.Agda} 提供的东西：仅仅存在壳的一个集合 `z`{.Agda}，使[层]{.term-ref #stage} `Lset d`{.Agda} 也在壳中，且描述对 `Lset d`{.Agda}、`d`{.Agda} 与 `z`{.Agda} 成立。这里的存在是层化存在量化，因为壳通过初等性提供 `z`{.Agda}，并不选取它。
 <!--ja-->
-集合 `d` に対して、`Witness d` は命題的切り詰めのもとで三つの事実を記録する。ある上界 `z` が Skolem 包に属し、指定された段階 `Lset d` が Skolem 包に属し、さらに `(Lset d,d,z)` が周囲の階層で `levelFo` を満たすことである。この型自体は任意の `d` に対して作れるが、以下の構成には `IsOrd d` と `d ∈ M` の両方が必要である。包みを切り詰めたままにしても、後で必要となる命題値の閉性と等式の結論には十分であり、十分な上界を選択済みのデータとして扱うこともない。
+記述を崩壊の向こうへ押し出すには、その三つの引数がすべて包に属していなければならない。型 `Witness d`{.Agda} は、包が順序数 `d`{.Agda} のために与えなければならないものを集める。包の集合 `z`{.Agda} で、段階 `Lset d`{.Agda} も包に属し、記述が `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} について成り立つようなものが、単に存在する。この存在は層化存在量化である。包は初等性によって `z`{.Agda} を与えるのであって、それを選ぶのではないからである。
 <!--/-->
 
 ```agda
   Witness : S → Type (ℓ-suc ℓ)
-  Witness d = ∥ Σ[ z ∶ S ] ( ⟨ z ∈ˢ M ⟩ × ⟨ Lset d ∈ˢ M ⟩
-                           × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ levelFo ⟩ ) ∥₁
+  Witness d = ∥ Σ[ z ∶ S ] ( z ∈ᵗ M × Lset d ∈ᵗ M
+                           × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ stageFo ⟩♯ ) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The construction first places the hull member `d` in the ambient stage:
-`Hull⊆L` gives `d ∈ Lset lam`. Superadequacy, however, is indexed by members
-of the ordinal `lam`, rather than by arbitrary members of its constructible
-stage. The local fact `d∈λ` established next bridges precisely this gap.
-Once it is available, `sup d d∈λ` merely supplies an adequate stage above `d`;
-the outer `rec₁` may use that truncated supply because its target
-`Witness d` is itself a proposition.
+**Lemma** (`witness`{.Agda}) Every ordinal `d`{.Agda} of the hull has a `Witness d`{.Agda}. The idea is to find the stage of `d`{.Agda} inside `Lset lam`{.Agda}, which is `stageA`{.Agda}, and then to use elementarity to bring the witnesses into the hull.
 <!--zh-->
-构造首先把 Skolem 壳元素 `d` 放进外围层：`Hull⊆L` 给出 `d ∈ Lset lam`。然而，超充分性接收的是序数 `lam` 的元素，而不是其可构造层的任意元素。下一步建立的局部事实 `d∈λ` 恰好跨过这道差别。得到它以后，`sup d d∈λ` 只在 `d` 之上给出一个充分层；由于目标 `Witness d` 本身是命题，外层 `rec₁` 可以使用这份被命题截断的供给。
+**引理** (`witness`{.Agda}) 壳的每个序数 `d`{.Agda} 都有 `Witness d`{.Agda}。想法是先在 `Lset lam`{.Agda} 中找到 `d`{.Agda} 的[层]{.term-ref #stage}，这就是 `stageA`{.Agda}，再用初等性把见证带进壳里。
 <!--ja-->
-構成はまず、Skolem 包の要素 `d` を周囲の段階へ入れる。`Hull⊆L` から `d ∈ Lset lam` が得られる。しかし強化された十分さが受け取るのは、構成可能段階の任意の要素ではなく、順序数 `lam` の要素である。次に示す局所的な事実 `d∈λ` が、まさにこの隔たりを埋める。それが得られると、`sup d d∈λ` は `d` より上の十分な段階を供給するだけである。行き先の `Witness d` 自体が命題なので、外側の `rec₁` はこの命題的に切り詰められた供給を利用できる。
+**補題** (`witness`{.Agda}) 包のどの順序数 `d`{.Agda} にも `Witness d`{.Agda} がある。着想は、まず `Lset lam`{.Agda} の中で `d`{.Agda} の段階を見つけること、これが `stageA`{.Agda} であり、次に初等性で証人を包に持ち込むことである。
 <!--/-->
 
 ```agda
-  witness : (d : S) → IsOrd d → ⟨ d ∈ˢ M ⟩ → Witness d
-  witness d od d∈M = rec₁ squash₁ step1 (sup d d∈λ)
+  witness : (d : S) → IsOrd d → d ∈ᵗ M → Witness d
+```
+
+<!--en-->
+**Proof** Superadequacy of `lam`{.Agda} (`sup`{.Agda}) applied to `d`{.Agda} gives merely an adequate `γ`{.Agda} in `lam`{.Agda} with `d`{.Agda} in `γ`{.Agda}. The goal is a sheaf existential, so `bind♯`{.Agda} lets us continue with such a `γ`{.Agda}. The local definitions prepare the hypotheses of `stageA`{.Agda}.
+<!--zh-->
+**证明** 对 `d`{.Agda} 应用 `lam`{.Agda} 的超充分性 (`sup`{.Agda})，得到仅仅存在 `lam`{.Agda} 中的充分层 `γ`{.Agda}，使 `d`{.Agda} 属于 `γ`{.Agda}。目标是层化存在量化，所以 `bind♯`{.Agda} 让我们可以用这样一个 `γ`{.Agda} 继续。局部定义为 `stageA`{.Agda} 的假设做准备。
+<!--ja-->
+**証明** `d`{.Agda} に `lam`{.Agda} の強化された十分性 (`sup`{.Agda}) を適用すると、`lam`{.Agda} の中の十分な段階 `γ`{.Agda} で `d`{.Agda} が `γ`{.Agda} に属するものが単に存在することが分かる。ゴールは層化存在量化なので、`bind♯`{.Agda} によってそのような `γ`{.Agda} を使って続けられる。局所的な定義が `stageA`{.Agda} の仮定を準備する。
+<!--/-->
+
+```agda
+  witness d od d∈M = bind♯ (sup d d∈λ) step1
     where
-    d∈Lλ : ⟨ d ∈ˢ Lset lam ⟩
+```
+
+<!--en-->
+The ordinal `d`{.Agda} belongs to the hull, hence to the stage `Lset lam`{.Agda}.
+<!--zh-->
+序数 `d`{.Agda} 属于壳，因而属于[层]{.term-ref #stage} `Lset lam`{.Agda}。
+<!--ja-->
+順序数 `d`{.Agda} は包に属するので、段階 `Lset lam`{.Agda} に属する。
+<!--/-->
+
+```agda
+    d∈Lλ : d ∈ᵗ Lset lam
     d∈Lλ = Hull⊆L d d∈M
 ```
 
 <!--en-->
-To recover index membership, apply the stage reflection lemma to
-`d ∈ Lset lam`. Its hypotheses expose the exact reason the step works:
-`lam` is ordinal by the module parameter and `d` is ordinal by the caller.
-Only under those ordinal hypotheses does membership of `d` in the stage at
-`lam` imply `d ∈ lam`. This is a comparison of ordinal indices, not a general
-rank principle for arbitrary sets.
+An ordinal in `Lset lam`{.Agda} belongs to `lam`{.Agda} itself (`ord∈Lset→∈`{.Agda}), which is where superadequacy applies.
 <!--zh-->
-为了恢复索引成员关系，对 `d ∈ Lset lam` 应用层反映引理。它的前提准确揭示这一步为何成立：模块参数说明 `lam` 是序数，调用方则说明 `d` 是序数。只有在这两项序数性前提下，`d` 属于 `lam` 处之层才能推出 `d ∈ lam`。这是序数索引之间的比较，并非任意集合都适用的一般秩原理。
+`Lset lam`{.Agda} 中的序数属于 `lam`{.Agda} 本身 (`ord∈Lset→∈`{.Agda})，超充分性正是在那里适用。
 <!--ja-->
-添字への所属を取り戻すため、`d ∈ Lset lam` に段階の反映補題を適用する。その仮定を見ると、この一歩が成り立つ理由が明確である。モジュールのパラメータにより `lam` は順序数であり、呼び出し側の仮定により `d` も順序数である。この二つの順序数性のもとでのみ、`lam` での段階への `d` の所属から `d ∈ lam` が従う。これは順序数の添字どうしの比較であり、任意の集合に対する一般的な階数原理ではない。
+`Lset lam`{.Agda} の順序数は `lam`{.Agda} 自身に属する (`ord∈Lset→∈`{.Agda})。強化された十分性が適用できるのは、そこである。
 <!--/-->
 
 ```agda
-    d∈λ : ⟨ d ∈ˢ lam ⟩
+    d∈λ : d ∈ᵗ lam
     d∈λ = ord∈Lset→∈ lam ordλ d od d∈Lλ
 ```
 
 <!--en-->
-Now successor closure converts the index relation into the second stage
-membership needed by `stageA`. From `d ∈ lam`, the earlier lemma
-`Lset∈Lλ` yields `Lset d ∈ Lset lam`, with the whole stage occurring as one
-element of the outer stage. Together with `d∈Lλ`, this prepares the two
-coordinates tied to `d`. Membership of the eventual bound `Lset γ` will be
-derived separately after superadequacy supplies `γ`.
+The stage `Lset d`{.Agda} belongs to `Lset lam`{.Agda}, by `Lset∈Lλ`{.Agda}.
 <!--zh-->
-现在，后继封闭把索引关系转成 `stageA` 所需的第二条层成员关系。由 `d ∈ lam`，前面的引理 `Lset∈Lλ` 给出 `Lset d ∈ Lset lam`，这里整个 `Lset d` 是外层的一个元素。它与 `d∈Lλ` 合起来备好与 `d` 有关的两个坐标。最终的界 `Lset γ` 的成员关系事实要等超充分性给出 `γ` 后另行推出。
+[层]{.term-ref #stage} `Lset d`{.Agda} 属于 `Lset lam`{.Agda}，由 `Lset∈Lλ`{.Agda} 给出。
 <!--ja-->
-ここで後続についての閉性により、添字の関係を `stageA` が必要とする第二の段階所属へ変える。`d ∈ lam` から、先の補題 `Lset∈Lλ` は `Lset d ∈ Lset lam` を与える。このとき段階 `Lset d` 全体が、外側の段階の一つの要素として現れる。これと `d∈Lλ` を合わせると、`d` に関係する二つの座標が準備できる。最後の上界 `Lset γ` の所属は、強化された十分さが `γ` を供給した後で別に導く。
+段階 `Lset d`{.Agda} は `Lset lam`{.Agda} に属する。これは `Lset∈Lλ`{.Agda} による。
 <!--/-->
 
 ```agda
-    Ld∈Lλ : ⟨ Lset d ∈ˢ Lset lam ⟩
+    Ld∈Lλ : Lset d ∈ᵗ Lset lam
     Ld∈Lλ = Lset∈Lλ d d∈λ
 ```
 
 <!--en-->
-Superadequacy returns, under propositional truncation, an index `γ` with
-`γ ∈ lam`, `d ∈ γ`, and `Adequate γ`. For any such triple, `step1` will build
-`Witness d`: it first constructs the full query in the ambient stage, uses
-elementarity to obtain its truncated existential answer in the hull, and
-eliminates that answer only into the truncated witness goal. Thus the proof
-may reason with a temporary `γ` inside the eliminator, but no choice of `γ`
-escapes into the theorem's data.
+The main step receives the adequate `γ`{.Agda} that superadequacy provides, together with its memberships.
 <!--zh-->
-超充分性在命题截断下返回一个索引 `γ`，满足 `γ ∈ lam`、`d ∈ γ` 与 `Adequate γ`。对任意这样的三元组，`step1` 都会构造 `Witness d`：先在外围层中建立整条查询，再用初等性取得该查询在 Skolem 壳中的被截断存在回答，最后只把这个回答消去到被截断的见证目标。因此，证明可以在消去器内部临时使用 `γ`，却不会让某个 `γ` 的选择逸出成为定理数据。
+主要步骤接收超充分性提供的充分层 `γ`{.Agda}，连同它的各个成员关系。
 <!--ja-->
-強化された十分さは、命題的切り詰めのもとで、`γ ∈ lam`、`d ∈ γ`、`Adequate γ` を満たす添字 `γ` を返す。そのような三つ組ごとに `step1` は `Witness d` を構成する。まず周囲の段階で問い合わせ全体を立て、初等性によってその切り詰められた存在の答えを Skolem 包の中で得て、その答えを切り詰められた証人の目標へだけ除去する。したがって、除去子の内部では一時的な `γ` を使えるが、`γ` の選択が定理のデータとして外へ出ることはない。
+主要なステップは、強化された十分性が与える十分な段階 `γ`{.Agda} とそれに関する帰属を受け取る。
 <!--/-->
 
 ```agda
-    step1 : Σ[ γ ∶ S ] (⟨ γ ∈ˢ lam ⟩ × ⟨ d ∈ˢ γ ⟩ × Adequate γ) → Witness d
-    step1 (γ , γ∈λ , d∈γ , adγ) =
-      rec₁ squash₁ takeZ hullSat
-      where
-      Lγ∈Lλ : ⟨ Lset γ ∈ˢ Lset lam ⟩
+    step1 : Σ[ γ ∶ S ] (γ ∈ᵗ lam × d ∈ᵗ γ × Adequate γ) → Witness d
 ```
 
 <!--en-->
-The supplied relation `γ ∈ lam` gives the last ambient-stage membership.
-Applying `Lset∈Lλ` at `γ` yields `Lset γ ∈ Lset lam`. The three entries
-`Lset d`, `d`, and `Lset γ` are now all legitimate elements of the stage
-structure, so the completeness witness from `stageA` can be stated there.
-This use of `γ` needs no claim that it is least or uniquely determined.
+It binds `hullSat`{.Agda}, the satisfaction of `findA dM`{.Agda} in the hull, and then takes apart the witnesses it contains with `takeZ`{.Agda}.
 <!--zh-->
-给定的关系 `γ ∈ lam` 产生最后一条外围层成员关系。在 `γ` 处应用 `Lset∈Lλ`，得到 `Lset γ ∈ Lset lam`。至此，`Lset d`、`d` 与 `Lset γ` 都是层结构中的合法元素，因而可在该结构中陈述 `stageA` 的完备性见证。这里既不需要 `γ` 最小，也不需要它唯一确定。
+它绑定 `hullSat`{.Agda}，即 `findA dM`{.Agda} 在壳中的满足关系，再用 `takeZ`{.Agda} 拆开其中含有的见证。
 <!--ja-->
-与えられた関係 `γ ∈ lam` から、最後の周囲の段階への所属が得られる。`γ` に `Lset∈Lλ` を適用すると `Lset γ ∈ Lset lam` となる。これで `Lset d`、`d`、`Lset γ` はすべて段階構造の正当な要素となり、`stageA` の完全性の証人をそこで述べられる。この `γ` の使用には、最小性も一意性も必要ない。
+包の中での `findA dM`{.Agda} の充足関係 `hullSat`{.Agda} を束縛し、そこに含まれる証人を `takeZ`{.Agda} で分解する。
 <!--/-->
 
 ```agda
+    step1 (γ , γ∈λ , d∈γ , adγ) =
+      bind♯ hullSat takeZ
+      where
+```
+
+<!--en-->
+Likewise the stage `Lset γ`{.Agda} belongs to `Lset lam`{.Agda}.
+<!--zh-->
+同样，[层]{.term-ref #stage} `Lset γ`{.Agda} 属于 `Lset lam`{.Agda}。
+<!--ja-->
+同様に、段階 `Lset γ`{.Agda} は `Lset lam`{.Agda} に属する。
+<!--/-->
+
+```agda
+      Lγ∈Lλ : Lset γ ∈ᵗ Lset lam
       Lγ∈Lλ = Lset∈Lλ γ γ∈λ
 ```
 
 <!--en-->
-The constant named by the fixed-index query must be an element of the hull's
-carrier, not merely an ambient set. Pairing `d` with the given proof
-`d ∈ M` produces `dM : A.SM`. Its underlying set is definitionally `d`, so
-the equality argument passed to `stageA` is reflexivity. This packaging does
-not create a new representative or invoke the collapse; it presents the
-existing hull member in the language in which elementarity is stated.
+The hull element `dM`{.Agda} is `d`{.Agda} together with its membership in the hull.
 <!--zh-->
-固定索引查询所命名的常元必须是 Skolem 壳载体的元素，不能只是一个外围集合。把 `d` 与给定的 `d ∈ M` 证明配对，得到 `dM : A.SM`。它的底层集合依定义就是 `d`，所以传给 `stageA` 的等式证明是自反性。这次打包既不产生新的代表，也不调用塌缩；它只是把已有的 Skolem 壳元素呈现在初等性所使用的语言中。
+壳的元素 `dM`{.Agda} 是 `d`{.Agda} 连同它属于壳的证明。
 <!--ja-->
-固定添字の問い合わせが名づける定数は、単なる周囲の集合ではなく、Skolem 包の台の要素でなければならない。`d` と、与えられた `d ∈ M` の証明を組にすると `dM : A.SM` が得られる。その基礎集合は定義により `d` そのものなので、`stageA` に渡す等式の証明は反射律である。この包装は新しい代表を作らず、崩壊も使わない。既存の Skolem 包の要素を、初等性が述べられている言語で提示するだけである。
+包の要素 `dM`{.Agda} は、`d`{.Agda} とそれが包に属することの証明の組である。
 <!--/-->
 
 ```agda
@@ -641,104 +565,84 @@ existing hull member in the language in which elementarity is stated.
 ```
 
 <!--en-->
-Full elementarity now acts on `findA`. The preceding call to `stageA` proves
-the relabelled query in the stage structure on `Lset lam`; the symmetric
-direction of `elem` transports that satisfaction to the hull structure.
-This step may carry the three unbounded existential quantifiers because
-`elem` applies to arbitrary formulas. It must therefore be distinguished
-from `Cy.atL`, which was used only on the Δ₀ core `levelFo`. The result
-`hullSat` says merely that a suitable triple exists in the hull.
+Elementarity (`elem`{.Agda}, at the empty environment) turns the satisfaction of `findA dM`{.Agda} in the stage, which `stageA`{.Agda} proved, into satisfaction in the hull. This is where the hull is made to contain the witnesses.
 <!--zh-->
-现在对 `findA` 使用完整初等性。前面对 `stageA` 的调用证明了改名后的查询在 `Lset lam` 上的层结构中成立；`elem` 的对称方向把这份满足搬到 Skolem 壳结构。因为 `elem` 适用于任意公式，这一步可以连同三个无界存在量词一起搬运。因此必须把它与 `Cy.atL` 区分开，后者只用于 Δ₀ 核心 `levelFo`。所得 `hullSat` 只说明 Skolem 壳中存在合适的三元组。
+初等性 (`elem`{.Agda}，在空环境处) 把 `stageA`{.Agda} 所证明的 `findA dM`{.Agda} 在[层]{.term-ref #stage}中的满足关系，变成它在壳中的满足关系。壳正是在这里被迫含有这些见证。
 <!--ja-->
-ここで `findA` に完全な初等性を使う。先の `stageA` の呼び出しは、改名された問い合わせが `Lset lam` 上の段階構造で成り立つことを示した。`elem` の対称方向は、その充足を Skolem 包の構造へ移す。`elem` は任意の論理式に適用できるため、この一歩では三つの非有界な存在量化子も一緒に移せる。したがって、Δ₀ の核 `levelFo` にだけ用いた `Cy.atL` とは区別しなければならない。得られる `hullSat` は、適切な三つ組が Skolem 包に存在することだけを述べる。
+初等性 (`elem`{.Agda}、空の環境での) は、`stageA`{.Agda} が証明した `findA dM`{.Agda} の段階での充足関係を、包での充足関係に変える。包が証人を含むことになるのは、ここである。
 <!--/-->
 
 ```agda
-      hullSat : ⟨ [] Mse.⊨ findA dM ⟩
-      hullSat = subst ⟨_⟩ (sym (elem 0 (findA dM) []))
+      hullSat : ⟨ [] Mse.⊨ findA dM ⟩♯
+      hullSat = subst ⟨_⟩♯ (sym (elem 0 (findA dM) []))
         (stageA d γ od adγ d∈γ dM refl d∈Lλ Ld∈Lλ Lγ∈Lλ)
 ```
 
 <!--en-->
-To turn an answer to `findA` into the desired witness, suppose its outer two
-coordinates `z` and `d′` have been exposed. The innermost existential then
-provides a hull element `a`, satisfaction of the embedded core at
-`(a,d′,z)`, and the equation `d′ .fst ≡ d`. The helper `finishA` converts this
-untruncated branch into a bound in `M`, membership of the prescribed
-`Lset d` in `M`, and ambient satisfaction at `(Lset d,d,fst z)`. The
-conversion will rely on soundness, not on uniqueness of the existential
-witnesses.
+Three steps unpack that satisfaction, one for each existential quantifier of `findA dM`{.Agda}, from the innermost outwards. The step `finishA`{.Agda} handles the innermost. Its hypothesis is a hull element `a`{.Agda} that satisfies the embedded description at `a`{.Agda}, `d'`{.Agda} and `z`{.Agda}, with `d'`{.Agda} equal to `d`{.Agda}.
 <!--zh-->
-为了把 `findA` 的回答转成所需见证，先设它外面的两个坐标 `z` 与 `d′` 已在消去器中展开。最内层存在量词于是给出 Skolem 壳元素 `a`、嵌入核心在 `(a,d′,z)` 处的满足，以及等式 `d′ .fst ≡ d`。辅助函数 `finishA` 把这个未截断的分支转换成三项数据：`M` 中的一个界、指定的 `Lset d` 对 `M` 的成员关系事实，以及 `(Lset d,d,fst z)` 处的外围满足。这次转换依赖可靠性，并不依赖存在见证的唯一性。
+三个步骤拆开这个满足关系，分别对应 `findA dM`{.Agda} 的每个存在量词，由内向外。步骤 `finishA`{.Agda} 处理最内层的量词。它的假设是壳的一个元素 `a`{.Agda}，它在 `a`{.Agda}、`d'`{.Agda} 与 `z`{.Agda} 处满足嵌入后的描述，且 `d'`{.Agda} 等于 `d`{.Agda}。
 <!--ja-->
-`findA` の答えを必要な証人へ変えるため、外側の二つの座標 `z` と `d′` が除去子の中ですでに展開されたとする。すると最も内側の存在量化子は、Skolem 包の要素 `a`、`(a,d′,z)` での埋め込まれた核の充足、および等式 `d′ .fst ≡ d` を与える。補助関数 `finishA` は、この切り詰められていない分岐を、`M` 内の上界、指定された `Lset d` の `M` への所属、および `(Lset d,d,fst z)` での周囲の充足へ変換する。この変換が使うのは健全性であり、存在証人の一意性ではない。
+三つのステップがこの充足関係を分解する。`findA dM`{.Agda} の各存在量化子に一つずつ対応し、内側から外側へ進む。ステップ `finishA`{.Agda} は最も内側を扱う。その仮定は、`a`{.Agda}、`d'`{.Agda}、`z`{.Agda} で埋め込まれた記述を満たす包の要素 `a`{.Agda} であり、`d'`{.Agda} は `d`{.Agda} に等しい。
 <!--/-->
 
 ```agda
       finishA : (z d' : A.SM)
               → Σ[ a ∶ A.SM ]
-                  ( ⟨ (a ∷ d' ∷ z ∷ []) Mse.⊨ embed levelFo ⟩
+                  ( ⟨ (a ∷ d' ∷ z ∷ []) Mse.⊨ embed stageFo ⟩♯
                   × (d' .fst ≡ d) )
-              → Σ[ w ∶ S ] ( ⟨ w ∈ˢ M ⟩ × ⟨ Lset d ∈ˢ M ⟩
 ```
 
 <!--en-->
-The embedded core is first read back in the ambient hierarchy. Because
-`levelFo` is Δ₀, the bounded comparison `Cy.atM` identifies its satisfaction in the hull structure
-at `(a,d′,z)` with ambient satisfaction at the underlying sets
-`(a,fst .fst d′,fst z)`. This bounded step acts only on the core
-already obtained after the existential witnesses were exposed. It does not
-eliminate the unbounded query or by itself identify the first coordinate as
-a constructible stage.
+Its conclusion is the unwrapped `Witness d`{.Agda}. The bounding set is `z`{.Agda} itself, which is in the hull. The stage `Lset d`{.Agda} is shown below to be in the hull (`Ld∈M`{.Agda}), and the description `amb'`{.Agda} holds of it.
 <!--zh-->
-首先把嵌入核心读回外围层级。由于 `levelFo` 是 Δ₀，有界比较 `Cy.atM` 把它在 Skolem 壳结构中于 `(a,d′,z)` 处的满足，认同为它在底层集合 `(a,fst .fst d′,fst z)` 处的外围满足。这次有界步骤只作用于存在见证已经展开后取得的核心；它既不消去无界查询，也不会独自把第一坐标认同为可构造层。
+它的结论是拆开后的 `Witness d`{.Agda}。界集就是 `z`{.Agda} 本身，它在壳中。下面将证明[层]{.term-ref #stage} `Lset d`{.Agda} 在壳中 (`Ld∈M`{.Agda})，且描述 `amb'`{.Agda} 对它成立。
 <!--ja-->
-まず、埋め込まれた核を周囲の階層で読み直す。`levelFo` は Δ₀ なので、有界な比較 `Cy.atM` は Skolem 包の構造における `(a,d′,z)` での充足を、基礎集合 `(a,fst .fst d′,fst z)` での周囲の充足と同一視する。この有界な一歩は、存在証人を展開した後に得られた核だけに作用する。非有界な問い合わせを除去するものでも、それだけで第一の座標を構成可能段階と同一視するものでもない。
+その結論は、開いた形の `Witness d`{.Agda} である。界集合は `z`{.Agda} 自身であり、これは包に属する。段階 `Lset d`{.Agda} が包に属すること (`Ld∈M`{.Agda}) は以下で示され、記述 `amb'`{.Agda} がそれについて成り立つ。
 <!--/-->
 
 ```agda
-                           × ⟨ (Lset d ∷ d ∷ w ∷ []) ⊨ₚ levelFo ⟩ )
+              → Σ[ w ∶ S ] ( w ∈ᵗ M × Lset d ∈ᵗ M
+                           × ⟨ (Lset d ∷ d ∷ w ∷ []) ⊨ₚ stageFo ⟩♯ )
       finishA z d' (a , sat , ed) = z .fst , z .snd , Ld∈M , amb'
-        where
-        amb : ⟨ (a .fst ∷ d' .fst ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩
-        amb = subst ⟨_⟩ (Cy.atM Δ₀-levelFo (a ∷ d' ∷ z ∷ [])) sat
 ```
 
 <!--en-->
-The soundness theorem for `levelFo` requires all three underlying sets to be
-constructible. Each is a member of the hull, hence belongs to `Lset lam` by
-`Hull⊆L`; since `lam` is ordinal, `isLλ` turns those three memberships into
-the required constructibility proofs. With these separate hypotheses and
-the ambient satisfaction `amb`, `level-sound` identifies
-`a .fst` with `Lset (d′ .fst)`. Satisfaction alone would not justify this
-identification.
+The satisfaction in the hull is a truth of the description in the hierarchy: `Cy.atM`{.Agda} identifies the satisfaction of a bounded formula in the hull with its truth at the underlying sets.
 <!--zh-->
-`levelFo` 的可靠性定理要求三个底层集合分别可构造。三者都是 Skolem 壳的元素，所以由 `Hull⊆L` 分别属于 `Lset lam`；又因为 `lam` 是序数，`isLλ` 把这三条成员关系转成所需的可构造性证明。将这些独立前提与外围满足 `amb` 一同交给 `level-sound`，便得到 `a .fst` 与 `Lset (d′ .fst)` 的认同。仅有公式满足并不足以推出这项认同。
+壳中的满足关系就是描述在层级中的真值：`Cy.atM`{.Agda} 把有界公式在壳中的满足关系等同于它在底层集合处的真值。
 <!--ja-->
-`levelFo` の健全性定理は、三つの基礎集合がそれぞれ構成可能であることを要求する。三つとも Skolem 包の要素なので、`Hull⊆L` によりそれぞれ `Lset lam` に属する。さらに `lam` が順序数であるため、`isLλ` がこれら三つの所属を必要な構成可能性の証明へ変える。この別々の仮定と周囲での充足 `amb` を `level-sound` に渡すと、`a .fst` は `Lset (d′ .fst)` と同一視される。公式の充足だけでは、この同一視を正当化できない。
+包での充足関係は、記述の階層での真理である。`Cy.atM`{.Agda} は、有界論理式の包での充足関係を、基礎となる集合での真理に等置する。
+<!--/-->
+
+```agda
+        where
+        amb : ⟨ (a .fst ∷ d' .fst ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
+        amb = subst ⟨_⟩♯ (Cy.atM Δ₀-stageFo (a ∷ d' ∷ z ∷ [])) sat
+```
+
+<!--en-->
+Soundness identifies `a`{.Agda}. The theorem `stage-sound`{.Agda} applies to the three sets, which are constructible by `isLλ`{.Agda} and `Hull⊆L`{.Agda}, and shows that `a`{.Agda} is the stage `Lset d'`{.Agda}.
+<!--zh-->
+可靠性确定了 `a`{.Agda}。定理 `stage-sound`{.Agda} 作用于这三个集合，它们由 `isLλ`{.Agda} 与 `Hull⊆L`{.Agda} 是可构造的，并证明 `a`{.Agda} 就是[层]{.term-ref #stage} `Lset d'`{.Agda}。
+<!--ja-->
+健全性が `a`{.Agda} を同定する。定理 `stage-sound`{.Agda} は三つの集合に適用される。それらは `isLλ`{.Agda} と `Hull⊆L`{.Agda} により構成可能であり、定理は `a`{.Agda} が段階 `Lset d'`{.Agda} であることを示す。
 <!--/-->
 
 ```agda
         ea : a .fst ≡ Lset d
-        ea = level-sound (a .fst) (d' .fst) (z .fst)
+        ea = stage-sound (a .fst) (d' .fst) (z .fst)
                (isLλ (a .fst) (Hull⊆L (a .fst) (a .snd)))
                (isLλ (d' .fst) (Hull⊆L (d' .fst) (d' .snd)))
                (isLλ (z .fst) (Hull⊆L (z .fst) (z .snd))) amb
 ```
 
 <!--en-->
-The equality conjunct of `findA` now does the work for which it was designed.
-Soundness gave `a .fst ≡ Lset (d′ .fst)`, and applying `Lset` to
-`ed : d′ .fst ≡ d` gives `Lset (d′ .fst) ≡ Lset d`. Composing the two paths
-yields `ea : a .fst ≡ Lset d`. Thus the returned first coordinate is the
-stage at the original prescribed index. Without the equality conjunct, the
-same soundness argument would identify it only as the stage at some returned
-index.
+The equation `ed`{.Agda} between `d'`{.Agda} and `d`{.Agda} then replaces `d'`{.Agda} by `d`{.Agda}.
 <!--zh-->
-现在，`findA` 的等式合取支兑现了它的用途。可靠性已经给出 `a .fst ≡ Lset (d′ .fst)`；把 `Lset` 作用于 `ed : d′ .fst ≡ d`，又得到 `Lset (d′ .fst) ≡ Lset d`。复合两条路径便得 `ea : a .fst ≡ Lset d`。因此，返回的第一坐标正是原先指定索引处的层。若没有这个等式合取支，同样的可靠性论证只能把它认同为某个返回索引处的层。
+`d'`{.Agda} 与 `d`{.Agda} 的等式 `ed`{.Agda} 再把 `d'`{.Agda} 换成 `d`{.Agda}。
 <!--ja-->
-ここで `findA` の等式の連言支が、意図された役割を果たす。健全性から `a .fst ≡ Lset (d′ .fst)` が得られ、`ed : d′ .fst ≡ d` に `Lset` を作用させると `Lset (d′ .fst) ≡ Lset d` が得られる。二つのパスを合成すれば `ea : a .fst ≡ Lset d` である。したがって、返された第一の座標は、もともと指定した添字での段階である。この等式の連言支がなければ、同じ健全性の議論から分かるのは、返された何らかの添字での段階だということだけである。
+続いて、`d'`{.Agda} と `d`{.Agda} の等式 `ed`{.Agda} が `d'`{.Agda} を `d`{.Agda} に置き換える。
 <!--/-->
 
 ```agda
@@ -746,512 +650,541 @@ index.
 ```
 
 <!--en-->
-The returned coordinate `a` already carries `a .snd`, its membership in the
-hull. Transporting that proposition along `ea` yields
-`Lset d ∈ M`. This is the closure fact sought for the prescribed hull
-ordinal `d`. It is derived from the hypothesis `sup`, full elementarity, bounded
-absoluteness, and soundness of the level description; no additional closure
-axiom for `M` is assumed, and the Mostowski collapse has not yet entered this
-part of the argument.
+Consequently the stage `Lset d`{.Agda} is in the hull, since `a`{.Agda} is, and we transport along `ea`{.Agda}.
 <!--zh-->
-返回的坐标 `a` 已经带有 `a .snd`，即它属于 Skolem 壳的证明。沿 `ea` 搬运这个命题，得到 `Lset d ∈ M`。这就是对指定 Skolem 壳序数 `d` 所需的闭合事实。它由超充分性、完整初等性、有界绝对性与层描述的可靠性共同推出，并未为 `M` 另设闭合公理；这部分论证也尚未使用 Mostowski 塌缩。
+于是[层]{.term-ref #stage} `Lset d`{.Agda} 在壳中，因为 `a`{.Agda} 在壳中，我们沿 `ea`{.Agda} 传输。
 <!--ja-->
-返された座標 `a` は、Skolem 包への所属 `a .snd` をすでに伴っている。この命題を `ea` に沿って移すと `Lset d ∈ M` が得られる。これが、指定された Skolem 包の順序数 `d` に対して求めていた閉性である。これは、強化された十分さ、完全な初等性、有界絶対性、および段階の記述の健全性から導かれる。`M` に対する別の閉性公理を仮定しておらず、この部分の議論では Mostowski 崩壊もまだ使っていない。
+したがって、`a`{.Agda} が包に属するので、段階 `Lset d`{.Agda} も包に属する。`ea`{.Agda} に沿って輸送すればよい。
 <!--/-->
 
 ```agda
-        Ld∈M : ⟨ Lset d ∈ˢ M ⟩
-        Ld∈M = subst (λ w → ⟨ w ∈ˢ M ⟩) ea (a .snd)
+        Ld∈M : Lset d ∈ᵗ M
+        Ld∈M = subst (λ w → w ∈ᵗ M) ea (a .snd)
 ```
 
 <!--en-->
-The witness package also retains a correctly oriented copy of the level
-description. Starting with ambient satisfaction at
-`(a,fst .fst d′,fst z)`, transport the middle coordinate along `ed` and the
-first coordinate along `ea`. The result is satisfaction at
-`(Lset d,d,fst z)`, exactly the third field of `Witness d`. Together with
-`z .snd` and the newly obtained `Lset d ∈ M`, it forms the untruncated branch
-that will be placed back under propositional truncation.
+The description holds of `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda}, by substituting `ea`{.Agda} and `ed`{.Agda} into `amb`{.Agda}.
 <!--zh-->
-见证包还要保留一份方向正确的层描述。从 `(a,fst .fst d′,fst z)` 处的外围满足出发，先沿 `ed` 搬运中间坐标，再沿 `ea` 搬运第一坐标，得到 `(Lset d,d,fst z)` 处的满足，恰是 `Witness d` 的第三个字段。它与 `z .snd` 以及刚得到的 `Lset d ∈ M` 合在一起，形成一个未截断分支，随后再放回命题截断之下。
+把 `ea`{.Agda} 与 `ed`{.Agda} 代入 `amb`{.Agda}，描述对 `Lset d`{.Agda}、`d`{.Agda} 与 `z`{.Agda} 成立。
 <!--ja-->
-証人の包みには、向きの整った段階の記述も残す必要がある。`(a,fst .fst d′,fst z)` での周囲の充足から始め、中央の座標を `ed` に沿って移し、第一の座標を `ea` に沿って移す。すると `(Lset d,d,fst z)` での充足が得られ、これはちょうど `Witness d` の第三のフィールドである。これを `z .snd` および新しく得た `Lset d ∈ M` と合わせると、切り詰められていない一つの分岐ができ、後で命題的切り詰めの中へ戻される。
+`amb`{.Agda} に `ea`{.Agda} と `ed`{.Agda} を代入すると、記述は `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} について成り立つ。
 <!--/-->
 
 ```agda
-        amb' : ⟨ (Lset d ∷ d ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩
-        amb' = subst (λ v → ⟨ (v ∷ d ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩) ea
-          (subst (λ p → ⟨ (a .fst ∷ p ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩) ed amb)
+        amb' : ⟨ (Lset d ∷ d ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
+        amb' = subst (λ v → ⟨ (v ∷ d ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯) ea
+          (subst (λ p → ⟨ (a .fst ∷ p ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯) ed amb)
 ```
 
 <!--en-->
-After `z` and `d′` are fixed, the innermost existential asserts only the mere existence of a suitable `a`. Every explicit `a` determines, through `finishA`, the desired truncated witness for `d`; mapping under the truncation therefore preserves exactly the existence needed. The construction never exposes a selected `a`, and the remaining coordinates will be treated with the same propositional restriction.
+The middle step opens the existential quantifier for `d'`{.Agda}. The remaining existential, for the stage `a`{.Agda}, is a sheaf existential, and `map♯`{.Agda} hands it to `finishA`{.Agda}.
 <!--zh-->
-固定 `z` 与 `d′` 后，最内层存在量词只保留某个合适的 `a` 仅仅存在。每个显式的 `a` 都可经 `finishA` 产生所需的 `d` 的截断见证，因此在截断内部作映射恰好保留了所需的存在性。构造不会暴露一个选定的 `a`，其余坐标也将服从同样的命题性限制。
+中间一步打开 `d'`{.Agda} 的存在量词。其余的存在量词，即对[层]{.term-ref #stage} `a`{.Agda} 的量词，是层化存在量化，`map♯`{.Agda} 把它交给 `finishA`{.Agda}。
 <!--ja-->
-`z` と `d′` を固定すると、最も内側の存在量化子が保つのは、適切な `a` が単に存在することだけである。明示的な各 `a` から `finishA` によって `d` に対する必要な切り詰められた証人が得られるので、切り詰めの内部で写すことで必要な存在性だけを保てる。選ばれた `a` が外へ現れることはなく、残る座標も同じ命題的な制限のもとで扱われる。
+中間のステップは `d'`{.Agda} についての存在量化子を開く。残る存在量化子、すなわち段階 `a`{.Agda} についてのものは層化存在量化であり、`map♯`{.Agda} がそれを `finishA`{.Agda} に渡す。
 <!--/-->
 
 ```agda
       takeD : (z : A.SM)
             → Σ[ d' ∶ A.SM ]
-                ⟨ (d' ∷ z ∷ []) Mse.⊨ ∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM)) ⟩
+                ⟨ (d' ∷ z ∷ []) Mse.⊨ ∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM)) ⟩♯
             → Witness d
-      takeD z (d' , hd) = map₁ (finishA z d') hd
+      takeD z (d' , hd) = map♯ (finishA z d') hd
 ```
 
 <!--en-->
-With the outer witness `z` already fixed, the next truncation hides the middle coordinate `d′`. Eliminating it into the proposition `Witness d` passes each local `d′` to the preceding construction. The enclosing elimination, already used in `step1`, handles the outer witness `z`. Consequently the witnesses from superadequacy and all three existential quantifiers remain local to propositional conclusions; neither an adequate bound nor a triple of hull witnesses is selected as global data.
+The outermost step opens the quantifier for the bounding set `z`{.Agda} with `bind♯`{.Agda} and continues with `takeD`{.Agda}.
 <!--zh-->
-最外层见证 `z` 已经固定以后，下一层截断隐藏的是中间坐标 `d′`。把它消去到命题 `Witness d`，就是把每个局部的 `d′` 交给前面的构造。`step1` 中已经出现的外层消去则处理见证 `z`。因此，超充分性以及三个存在量词给出的见证都只局限于命题结论；充分界与壳中三元组都没有被选成全局数据。
+最外层的一步用 `bind♯`{.Agda} 打开界集 `z`{.Agda} 的量词，并继续用 `takeD`{.Agda}。
 <!--ja-->
-最も外側の証人 `z` がすでに固定された後、次の切り詰めが隠しているのは中央の座標 `d′` である。これを命題 `Witness d` へ除去し、局所的な各 `d′` を先の構成へ渡す。`step1` ですでに用いた外側の除去が、証人 `z` を処理する。したがって、強化された十分さと三つの存在量化子から得られる証人は、すべて命題である結論の内部にとどまる。十分な上界も包内の三つ組も、大域的なデータとして選ばれない。
+最も外側のステップは、`bind♯`{.Agda} で界集合 `z`{.Agda} についての量化子を開き、`takeD`{.Agda} で続ける。
 <!--/-->
 
 ```agda
       takeZ : Σ[ z ∶ A.SM ]
-                ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed levelFo ∧̇ (var (suc zero) ≐ con dM))) ⟩
+                ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed stageFo ∧̇ (var (suc zero) ≐ con dM))) ⟩♯
             → Witness d
-      takeZ (z , hz) = rec₁ squash₁ (takeD z) hz
+      takeZ (z , hz) = bind♯ hz (takeD z)
 ```
 
 <!--en-->
-We can now state the local compatibility between the collapse and constructible stages. If `d` is an ordinal in the hull, `commute` proves both that `Lset d` is again in the hull and that collapsing this stage gives `Lset (π d)`. The proof eliminates `Witness d` into a product of propositions. Hull membership is proposition-valued, and equality between the two ambient sets is a proposition because the ambient cumulative hierarchy is an h-set. Their product is therefore a valid target for eliminating propositional truncation.
+## The collapse commutes with the stages
+
+We now come to the point that elementarity alone cannot reach. **Lemma** (`commute`{.Agda}) For an ordinal `d`{.Agda} of the hull, the stage `Lset d`{.Agda} is in the hull, and the collapse of this stage is the stage of the collapse: `π (Lset d) ≡ Lset (π d)`{.Agda}.
 <!--zh-->
-现在可以陈述塌缩与可构造层之间的局部相容性。若 `d` 是 Skolem 壳中的序数，则 `commute` 同时证明 `Lset d` 仍在壳中，并且塌缩这一层得到 `Lset (π d)`。证明把 `Witness d` 消去到两个命题的乘积中。壳成员关系取值于命题，而两个外围集合之间的等式也是命题，因为外围累积层级是 h-集合。因此，两者的乘积是消去命题截断的合法目标。
+## 塌缩与各层可交换
+
+现在来到仅凭初等性无法到达的地方。**引理** (`commute`{.Agda}) 对壳的序数 `d`{.Agda}，[层]{.term-ref #stage} `Lset d`{.Agda} 在壳中，并且这个[层]{.term-ref #stage}的塌缩就是塌缩的[层]{.term-ref #stage}：`π (Lset d) ≡ Lset (π d)`{.Agda}。
 <!--ja-->
-ここで、崩壊と構成可能段階の局所的な整合性を述べられる。`d` が Skolem 包の順序数なら、`commute` は `Lset d` が再び包に属することと、この段階を崩壊すると `Lset (π d)` が得られることを同時に証明する。証明は `Witness d` を命題の積へ除去する。包への所属は命題を値にとり、周囲の二つの集合の等しさも、周囲の累積階層が h-集合であるため命題である。したがって、その積は命題的切り詰めを除去できる正当な目標である。
+## 崩壊は段階と可換である
+
+ここで、初等性だけでは届かないところに来る。**補題** (`commute`{.Agda}) 包の順序数 `d`{.Agda} について、段階 `Lset d`{.Agda} は包に属し、この段階の崩壊は崩壊の段階である。すなわち `π (Lset d) ≡ Lset (π d)`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
-  commute : (d : S) → IsOrd d → (d∈M : ⟨ d ∈ˢ M ⟩)
-          → ⟨ Lset d ∈ˢ M ⟩ × (π (Lset d) ≡ Lset (π d))
+  commute : (d : S) → IsOrd d → (d∈M : d ∈ᵗ M)
+          → Lset d ∈ᵗ M × (π (Lset d) ≡ Lset (π d))
+```
+
+<!--en-->
+**Proof** By `witness`{.Agda}, there merely is a set `z`{.Agda} of the hull such that the description holds of `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda}, with `Lset d`{.Agda} in the hull. The goal is a conjunction of a membership and an equation between sets of `V♯`{.Agda}. The membership is a null proposition, and the path between sets is null (`nullPath`{.Agda}), so the conjunction is null (`_∧̃_`{.Agda}) and `rec♯`{.Agda} eliminates the sheaf existential into it.
+<!--zh-->
+**证明** 由 `witness`{.Agda}，仅仅存在壳的一个集合 `z`{.Agda}，使描述对 `Lset d`{.Agda}、`d`{.Agda} 与 `z`{.Agda} 成立，且 `Lset d`{.Agda} 在壳中。目标是一个成员关系与一个 `V♯`{.Agda} 中集合之间的等式的合取。成员关系是零化命题，集合之间的路径是零化的 (`nullPath`{.Agda})，所以合取是零化的 (`_∧̃_`{.Agda})，`rec♯`{.Agda} 把层化存在量化消去到其中。
+<!--ja-->
+**証明** `witness`{.Agda} により、包の集合 `z`{.Agda} で、記述が `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} について成り立ち、`Lset d`{.Agda} が包に属するものが単に存在する。ゴールは、帰属と `V♯`{.Agda} の集合の間の等式の連言である。帰属は零化命題であり、集合の間のパスは零化的 (`nullPath`{.Agda}) なので、連言は零化命題 (`_∧̃_`{.Agda}) であり、`rec♯`{.Agda} が層化存在量化をその中へ除去する。
+<!--/-->
+
+```agda
   commute d od d∈M =
-    rec₁ (isProp× ((Lset d ∈ˢ M) .snd) (isSetS (π (Lset d)) (Lset (π d))))
+    rec♯ (((Lset d ∈ M) ∧̃ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .fst)
+         (((Lset d ∈ M) ∧̃ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .snd)
            go (witness d od d∈M)
 ```
 
 <!--en-->
-After opening the witness locally, its hull-membership component for `Lset d` supplies the first conclusion unchanged. The other two pieces, a hull member `z` and satisfaction of `levelFo(Lset d,d,z)`, are retained for the equality. This division mirrors the two conclusions of `commute`: closure of the hull at the stage indexed by `d` comes directly from `Witness d`, whereas compatibility with the collapse still has to be proved from the bounded description of that stage.
+For a witness `z`{.Agda} in the hull, the first component of the result is the membership `Ld∈M`{.Agda} that the witness already contains. The second is the equation `eq`{.Agda}, obtained in two steps from the description.
 <!--zh-->
-在局部打开见证后，其中关于 `Lset d` 的壳成员关系事实原样给出第一个结论。其余两项数据，即壳元素 `z` 与 `levelFo(Lset d,d,z)` 的满足关系，则留给等式证明使用。这一区分正好对应 `commute` 的两个结论：Skolem 壳在由 `d` 索引的层处闭合，直接来自 `Witness d`；而该层与塌缩的相容性，仍须由这层的有界描述推出。
+对壳中的见证 `z`{.Agda}，结果的第一个分量是见证已经含有的成员关系 `Ld∈M`{.Agda}。第二个分量是等式 `eq`{.Agda}，由描述分两步得到。
 <!--ja-->
-証人を局所的に開くと、`Lset d` が包に属するという成分が、最初の結論をそのまま与える。残る二つのデータ、包の要素 `z` と `levelFo(Lset d,d,z)` の充足は、等式の証明に使うために残す。この分担は `commute` の二つの結論に対応している。`d` が添字づける段階について Skolem 包が閉じていることは `Witness d` から直接得られるが、その段階と崩壊との整合性は、段階の有界な記述からさらに証明する必要がある。
+包の中の証人 `z`{.Agda} に対し、結果の第一成分は、証人がすでに含んでいる帰属 `Ld∈M`{.Agda} である。第二成分は等式 `eq`{.Agda} であり、記述から二段階で得られる。
 <!--/-->
 
 ```agda
     where
-    go : Σ[ z ∶ S ] ( ⟨ z ∈ˢ M ⟩ × ⟨ Lset d ∈ˢ M ⟩
-                    × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ levelFo ⟩ )
-       → ⟨ Lset d ∈ˢ M ⟩ × (π (Lset d) ≡ Lset (π d))
+    go : Σ[ z ∶ S ] ( z ∈ᵗ M × Lset d ∈ᵗ M
+                    × ⟨ (Lset d ∷ d ∷ z ∷ []) ⊨ₚ stageFo ⟩♯ )
+       → Lset d ∈ᵗ M × (π (Lset d) ≡ Lset (π d))
     go (z , z∈M , Ld∈M , amb) = Ld∈M , eq
 ```
 
 <!--en-->
-The equality proof first transports the bounded description through the collapse. The environment consists of the three hull members `Lset d`, `d`, and `z`, together with their membership proofs. Since `levelFo` is Δ₀ and has no constants, `Cy.push` replaces every coordinate by its collapsed value and yields satisfaction of `levelFo(π (Lset d),π d,π z)`. This is the same local Δ₀ transport used earlier for ordinality, now applied to the three-variable description of a constructible stage.
+The description is bounded, so the collapse carries it: `push`{.Agda} sends its truth at `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda} to its truth at their collapses.
 <!--zh-->
-等式证明首先把有界描述沿塌缩搬运。环境由三个 Skolem 壳元素 `Lset d`、`d`、`z` 及其成员关系事实证明组成。由于 `levelFo` 是无常元的 Δ₀ 公式，`Cy.push` 可把每个坐标换成其塌缩值，得到 `levelFo(π (Lset d),π d,π z)` 的满足关系。这与前文搬运序数性时使用的是同一种局部 Δ₀ 搬运，只是此处施用于描述可构造层的三变元公式。
+描述是有界的，所以塌缩搬运它：`push`{.Agda} 把它在 `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} 处的真值送到它在这三者的塌缩处的真值。
 <!--ja-->
-等式の証明では、まず有界な記述を崩壊の向こうへ移す。環境は、Skolem 包の三つの要素 `Lset d`、`d`、`z` と、それぞれの所属の証明からなる。`levelFo` は定数を含まない Δ₀ 論理式なので、`Cy.push` は各座標をその崩壊値で置き換え、`levelFo(π (Lset d),π d,π z)` の充足を与える。これは先に順序数性へ使ったのと同じ局所的な Δ₀ 移送を、今度は構成可能段階を記述する三変数の論理式へ適用したものである。
+記述は有界なので、崩壊がそれを運ぶ。`push`{.Agda} は、`Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} での真理を、それらの崩壊での真理へ送る。
 <!--/-->
 
 ```agda
       where
-      pushed : ⟨ (π (Lset d) ∷ π d ∷ π z ∷ []) ⊨ₚ levelFo ⟩
-      pushed = Cy.push Δ₀-levelFo ((Lset d , Ld∈M) ∷ (d , d∈M) ∷ (z , z∈M) ∷ []) amb
+      pushed : ⟨ (π (Lset d) ∷ π d ∷ π z ∷ []) ⊨ₚ stageFo ⟩♯
+      pushed = Cy.push Δ₀-stageFo ((Lset d , Ld∈M) ∷ (d , d∈M) ∷ (z , z∈M) ∷ []) amb
 ```
 
 <!--en-->
-To read this transported formula by soundness, all three collapsed coordinates must be constructible. Each coordinate belongs to the collapse image by `πX-intro`, since it is the collapse of a hull member; the pointwise hypothesis `pixL` then supplies the required constructibility proofs. Soundness can therefore identify the first collapsed coordinate with the constructible stage indexed by the second:
-
-`π (Lset d) ≡ Lset (π d)`.
-
-The auxiliary value `π z` is needed to validate the description, but it does not occur in the resulting equality.
+Soundness now applies to the collapsed triple. It says that the first collapsed set is the stage of the second, so the equation `eq`{.Agda} is obtained by `stage-sound`{.Agda}, with `π z`{.Agda} as the bounding set.
 <!--zh-->
-要用可靠性读取搬运后的公式，三个塌缩坐标都必须可构造。每个坐标都是某个 Skolem 壳元素的塌缩，故由 `πX-intro` 属于塌缩像；逐点假设 `pixL` 随即给出所需的可构造性证明。因此，可靠性可把第一个塌缩坐标认同为由第二个坐标索引的可构造层：
-
-`π (Lset d) ≡ Lset (π d)`。
-
-辅助值 `π z` 用于验证这项描述，但不出现在所得等式中。
+可靠性现在作用于塌缩后的三元组。它说第一个塌缩后的集合是第二个的[层]{.term-ref #stage}，所以等式 `eq`{.Agda} 由 `stage-sound`{.Agda} 得到，以 `π z`{.Agda} 为界集。
 <!--ja-->
-移送された論理式を健全性によって読むには、崩壊された三つの座標がすべて構成可能でなければならない。各座標は Skolem 包の要素の崩壊なので、`πX-intro` によって崩壊像に属し、点ごとの仮定 `pixL` が必要な構成可能性の証明を与える。これにより健全性は、崩壊された第一座標を、第二座標が添字づける構成可能段階と同一視できる。
-
-`π (Lset d) ≡ Lset (π d)`。
-
-補助的な値 `π z` はこの記述を検証するために必要であるが、得られる等式には現れない。
+健全性が崩壊した三つ組に適用される。それは、一つ目の崩壊した集合が二つ目の段階であることを述べるので、等式 `eq`{.Agda} は `π z`{.Agda} を界集合として `stage-sound`{.Agda} から得られる。
 <!--/-->
 
 ```agda
       eq : π (Lset d) ≡ Lset (π d)
-      eq = level-sound (π (Lset d)) (π d) (π z)
-             (pixL (π (Lset d)) (HS.C.πX-intro (Lset d) Ld∈M))
-             (pixL (π d) (HS.C.πX-intro d d∈M))
-             (pixL (π z) (HS.C.πX-intro z z∈M))
+      eq = stage-sound (π (Lset d)) (π d) (π z)
 ```
 
 <!--en-->
-The transported satisfaction is the final premise of that soundness argument. Its conclusion must be read with the hypotheses of `commute`: the equation holds for an ordinal `d` that belongs to the hull. It is not a global equation between the two operations `π` and `Lset`. This precise locality is sufficient, because the two applications below first recover a relevant hull ordinal and only then invoke the compatibility equation.
+The theorem asks that the three collapsed sets be constructible. Each is the collapse of an element of the hull (`πX-intro`{.Agda}), and `pixL`{.Agda} says that all such sets are constructible. The last argument is the pushed description.
 <!--zh-->
-搬运后的满足关系是上述可靠性论证的最后一个前提。读取其结论时必须保留 `commute` 的假设：该等式只对属于 Skolem 壳的序数 `d` 成立。它不是运算 `π` 与 `Lset` 之间的全局等式。这样的局部性已经足够，因为下面两处应用都会先找回一个相关的壳中序数，然后才调用这条相容等式。
+该定理要求这三个塌缩后的集合都是可构造的。每一个都是壳的某个元素的塌缩 (`πX-intro`{.Agda})，而 `pixL`{.Agda} 说所有这样的集合都是可构造的。最后一个参数是推过去的描述。
 <!--ja-->
-移送された充足は、以上の健全性の議論における最後の前提である。その結論は `commute` の仮定とともに読む必要がある。この等式が成り立つのは、Skolem 包に属する順序数 `d` についてである。これは演算 `π` と `Lset` の間の大域的な等式ではない。この局所性で十分なのは、以下の二つの適用では、まず関係する包内の順序数を取り戻し、その後で整合性の等式を使うからである。
+この定理は、崩壊した三つの集合が構成可能であることを求める。それぞれは包の要素の崩壊であり (`πX-intro`{.Agda})、`pixL`{.Agda} はそのような集合がすべて構成可能であることを述べる。最後の引数は、押し出された記述である。
 <!--/-->
 
 ```agda
+             (pixL (π (Lset d)) (HS.C.πX-intro (Lset d) Ld∈M))
+             (pixL (π d) (HS.C.πX-intro d d∈M))
+             (pixL (π z) (HS.C.πX-intro z z∈M))
              pushed
 ```
 
 <!--en-->
-The first property required by the abstract condensation argument is closure at the image's own ordinals. Given an ordinal `δ` in the collapse image, `levelIn` must show that `Lset δ` also belongs to that image. The membership description `πX-member` provides, under propositional truncation, a hull member `d` with `π d ≡ δ`. Since the target is itself the membership proposition `Lset δ ∈ πX`, this truncated preimage may be opened locally.
+**Lemma** (`stageIn`{.Agda}) This is the first hypothesis of condensation: if an ordinal `δ`{.Agda} is in the collapse of the hull, then so is its stage `Lset δ`{.Agda}.
 <!--zh-->
-抽象凝聚论证要求的第一项性质，是塌缩像在自身序数处的层闭合。给定塌缩像中的序数 `δ`，`levelIn` 必须证明 `Lset δ` 也属于该像。成员关系刻画 `πX-member` 在命题截断下给出一个 Skolem 壳元素 `d`，满足 `π d ≡ δ`。目标本身是成员关系命题 `Lset δ ∈ πX`，所以可以在局部打开这个带命题截断的原像。
+**引理** (`stageIn`{.Agda}) 这是凝聚的第一个假设：若序数 `δ`{.Agda} 在壳的塌缩中，则它的[层]{.term-ref #stage} `Lset δ`{.Agda} 也在其中。
 <!--ja-->
-抽象的な凝縮の議論が要求する第一の性質は、崩壊像が自身の順序数に対応する段階について閉じていることである。崩壊像の順序数 `δ` が与えられたとき、`levelIn` は `Lset δ` もその像に属することを示さなければならない。要素の特徴づけ `πX-member` は、命題的切り詰めのもとで、`π d ≡ δ` を満たす Skolem 包の要素 `d` を与える。目標そのものが所属命題 `Lset δ ∈ πX` なので、この命題的に切り詰められた原像を局所的に開ける。
+**補題** (`stageIn`{.Agda}) これは凝縮の第一の仮定である。順序数 `δ`{.Agda} が包の崩壊に属するなら、その段階 `Lset δ`{.Agda} も属する。
 <!--/-->
 
 ```agda
-  levelIn : (δ : S) → IsOrd δ → ⟨ δ ∈ˢ HS.C.πX ⟩ → ⟨ Lset δ ∈ˢ HS.C.πX ⟩
-  levelIn δ oδ δ∈πX =
-    rec₁ ((Lset δ ∈ˢ HS.C.πX) .snd) go (HS.C.πX-member δ δ∈πX)
-    where
-    go : Σ[ d ∶ S ] (⟨ d ∈ˢ M ⟩ × (π d ≡ δ)) → ⟨ Lset δ ∈ˢ HS.C.πX ⟩
+  stageIn : (δ : S) → IsOrd δ → δ ∈ᵗ HS.C.πX → Lset δ ∈ᵗ HS.C.πX
 ```
 
 <!--en-->
-Once such a preimage `d` is available, the desired image membership will come from `Lset d`. Indeed, `πX-intro` sends a proof that `Lset d` lies in the hull to a proof that `π (Lset d)` lies in the image. The final transport follows the compatibility equation `π (Lset d) ≡ Lset (π d)` and then applies `Lset` to the preimage equation `π d ≡ δ`. What remains is to justify that `d` is an ordinal and that `Lset d` lies in the hull.
+**Proof** That `δ`{.Agda} belongs to the collapse of the hull says that it is the image `π d`{.Agda} of a member `d`{.Agda} of the hull, merely (`πX-member`{.Agda}). The goal is a membership proposition, so `recΩ`{.Agda} unpacks this into `go`{.Agda}.
 <!--zh-->
-取得这样的原像 `d` 后，所求的像成员关系事实将来自 `Lset d`。确实，若有 `Lset d` 属于 Skolem 壳的证明，`πX-intro` 就给出 `π (Lset d)` 属于塌缩像的证明。最后依次沿相容等式 `π (Lset d) ≡ Lset (π d)`，以及把 `Lset` 施于原像等式 `π d ≡ δ` 所得的等式作传输。余下要说明的是 `d` 为序数，并且 `Lset d` 属于壳。
+**证明** `δ`{.Agda} 属于壳的塌缩，意味着它仅仅是壳的某个成员 `d`{.Agda} 的像 `π d`{.Agda} (`πX-member`{.Agda})。目标是成员关系命题，所以 `recΩ`{.Agda} 把这一点拆开交给 `go`{.Agda}。
 <!--ja-->
-このような原像 `d` が得られれば、求める像への所属は `Lset d` から導ける。実際、`Lset d` が Skolem 包に属するという証明を `πX-intro` に渡すと、`π (Lset d)` が崩壊像に属するという証明が得られる。最後の輸送では、整合性の等式 `π (Lset d) ≡ Lset (π d)` に続いて、原像の等式 `π d ≡ δ` に `Lset` を施した等式を使う。残る課題は、`d` が順序数であり、`Lset d` が包に属することを示すことである。
+**証明** `δ`{.Agda} が包の崩壊に属することは、それが包の要素 `d`{.Agda} の像 `π d`{.Agda} であることを、単に意味する (`πX-member`{.Agda})。ゴールは帰属の命題なので、`recΩ`{.Agda} がこれを分解して `go`{.Agda} に渡す。
+<!--/-->
+
+```agda
+  stageIn δ oδ δ∈πX =
+    recΩ (Lset δ ∈ HS.C.πX) go (HS.C.πX-member δ δ∈πX)
+    where
+    go : Σ[ d ∶ S ] (d ∈ᵗ M × (π d ≡ δ)) → Lset δ ∈ᵗ HS.C.πX
+```
+
+<!--en-->
+Given `d`{.Agda}, its membership in the hull and the equation `e`{.Agda} between `π d`{.Agda} and `δ`{.Agda}, the lemma `commute`{.Agda} says that the collapse of `Lset d`{.Agda} is `Lset (π d)`{.Agda}, and hence `Lset δ`{.Agda} along `e`{.Agda}. The set `Lset d`{.Agda} is in the hull, so its collapse is in the collapse of the hull (`πX-intro`{.Agda}). Transporting along the resulting equation gives the goal.
+<!--zh-->
+给定 `d`{.Agda}、它属于壳的证明，以及 `π d`{.Agda} 与 `δ`{.Agda} 之间的等式 `e`{.Agda}，引理 `commute`{.Agda} 说 `Lset d`{.Agda} 的塌缩是 `Lset (π d)`{.Agda}，沿 `e`{.Agda} 也就是 `Lset δ`{.Agda}。集合 `Lset d`{.Agda} 在壳中，所以它的塌缩在壳的塌缩中 (`πX-intro`{.Agda})。沿所得的等式传输即得目标。
+<!--ja-->
+`d`{.Agda}、それが包に属すること、`π d`{.Agda} と `δ`{.Agda} の間の等式 `e`{.Agda} が与えられると、補題 `commute`{.Agda} により `Lset d`{.Agda} の崩壊は `Lset (π d)`{.Agda} であり、`e`{.Agda} に沿って `Lset δ`{.Agda} でもある。集合 `Lset d`{.Agda} は包に属するので、その崩壊は包の崩壊に属する (`πX-intro`{.Agda})。得られた等式に沿って輸送すればゴールが得られる。
 <!--/-->
 
 ```agda
     go (d , d∈M , e) =
-      subst (λ w → ⟨ w ∈ˢ HS.C.πX ⟩) (cm .snd ∙ cong Lset e)
+      subst (λ w → w ∈ᵗ HS.C.πX) (cm .snd ∙ cong Lset e)
             (HS.C.πX-intro (Lset d) (cm .fst))
-      where
-      od : IsOrd d
 ```
 
 <!--en-->
-Ordinality is recovered before the compatibility lemma is used. Transporting the assumed `IsOrd δ` backward along `π d ≡ δ` gives `IsOrd (π d)`, and `ord-pull` reflects this fact through the collapse to `IsOrd d`. Notice the order of the argument: the preimage description alone says only that `d` is a hull member. Its ordinality comes from the ordinality of `δ` together with reflection for the bounded ordinal formula.
+To apply `commute`{.Agda} we need `d`{.Agda} to be an ordinal. It is, because `π d`{.Agda} equals the ordinal `δ`{.Agda}, and `ord-pull`{.Agda} reflects ordinals along the collapse.
 <!--zh-->
-调用相容引理之前，先恢复原像的序数性。沿 `π d ≡ δ` 反向传输假设 `IsOrd δ`，得到 `IsOrd (π d)`；`ord-pull` 再把这项事实穿过塌缩反映为 `IsOrd d`。这里的论证次序不可省略：原像刻画本身只说明 `d` 是 Skolem 壳元素；它的序数性来自 `δ` 的序数性与有界序数公式的反映性。
+要应用 `commute`{.Agda}，需要 `d`{.Agda} 是序数。它确是序数，因为 `π d`{.Agda} 等于序数 `δ`{.Agda}，而 `ord-pull`{.Agda} 沿塌缩反映序数。
 <!--ja-->
-整合性の補題を使う前に、原像の順序数性を復元する。仮定 `IsOrd δ` を `π d ≡ δ` に沿って逆向きに輸送すると `IsOrd (π d)` が得られ、`ord-pull` がこの事実を崩壊の手前へ反映して `IsOrd d` を与える。議論の順序に注意してほしい。原像の記述だけから分かるのは、`d` が Skolem 包の要素だということである。その順序数性は、`δ` の順序数性と、有界な順序数論理式に対する反映から得られる。
+`commute`{.Agda} を適用するには、`d`{.Agda} が順序数である必要がある。実際そうである。`π d`{.Agda} が順序数 `δ`{.Agda} に等しく、`ord-pull`{.Agda} が崩壊に沿って順序数を反映するからである。
 <!--/-->
 
 ```agda
+      where
+      od : IsOrd d
       od = ord-pull d d∈M (subst IsOrd (sym e) oδ)
 ```
 
 <!--en-->
-The hypotheses for `commute` are now complete. Its first component places `Lset d` in the hull, and its second gives `π (Lset d) ≡ Lset (π d)`. Composing the latter with `cong Lset e`, where `e : π d ≡ δ`, identifies this collapsed stage with `Lset δ`; transport then gives the required image membership. Hence the collapse image contains `Lset δ` for every ordinal `δ` that it contains. No closure claim is made for nonordinals or for ordinals outside the image.
+This is the output of `commute`{.Agda} at `d`{.Agda}.
 <!--zh-->
-此时 `commute` 的各项前提已经齐备。它的第一分量把 `Lset d` 放入 Skolem 壳，第二分量给出 `π (Lset d) ≡ Lset (π d)`。把后一个等式与 `cong Lset e` 复合，其中 `e : π d ≡ δ`，便把这个塌缩层认同为 `Lset δ`；再作传输即得所求的像成员关系事实。因此，塌缩像对其所含的每个序数 `δ` 都包含 `Lset δ`。这里没有对非序数或像外序数作闭合断言。
+这是 `commute`{.Agda} 在 `d`{.Agda} 处的输出。
 <!--ja-->
-これで `commute` の仮定がすべて揃った。その第一成分は `Lset d` を Skolem 包に入れ、第二成分は `π (Lset d) ≡ Lset (π d)` を与える。後者を、`e : π d ≡ δ` に `Lset` を施した `cong Lset e` と合成すると、この崩壊された段階は `Lset δ` と同一視され、輸送によって求める像への所属が得られる。したがって、崩壊像が順序数 `δ` を含むなら `Lset δ` も含む。順序数でない集合や像の外の順序数について、閉性を主張しているわけではない。
+これは `d`{.Agda} における `commute`{.Agda} の出力である。
 <!--/-->
 
 ```agda
-      cm : ⟨ Lset d ∈ˢ M ⟩ × (π (Lset d) ≡ Lset (π d))
+      cm : Lset d ∈ᵗ M × (π (Lset d) ≡ Lset (π d))
       cm = commute d od d∈M
 ```
 
 <!--en-->
-The second property is covering. For every hull member `y`, it asks merely for an ordinal `γ` in the collapse image such that `π y ∈ Lset γ`. The ordinal, its membership in the image, and this level membership remain under one propositional truncation. Thus a covering stage exists for each `y`, but the theorem chooses no family of such stages and asserts neither minimality nor any comparison of their indices with `lam`.
+## Covering the hull by stages
+
+The second hypothesis asks that the collapse place each element of the hull in a stage whose index is an ordinal of the collapse. **Lemma** (`cover`{.Agda}) For every element `y`{.Agda} of the hull, there merely is an ordinal `γ`{.Agda} in the collapse of the hull with `π y`{.Agda} in `Lset γ`{.Agda}. The conclusion is a sheaf existential, because the argument only finds some such `γ`{.Agda} and chooses none.
 <!--zh-->
-第二项性质是覆盖。对每个 Skolem 壳元素 `y`，它只要求塌缩像中仅仅存在一个序数 `γ`，使 `π y ∈ Lset γ`。该序数、它属于塌缩像的证明以及这条层成员关系，都保留在同一个命题截断之下。因此，每个 `y` 都有覆盖层，但定理没有选出这样的一族层，也不断言其索引最小或与 `lam` 有任何大小关系。
+## 用各层覆盖壳
+
+第二个假设要求塌缩把壳的每个元素放进某个[层]{.term-ref #stage}，其索引是塌缩中的序数。**引理** (`cover`{.Agda}) 对壳的每个元素 `y`{.Agda}，仅仅存在壳的塌缩中的序数 `γ`{.Agda}，使 `π y`{.Agda} 属于 `Lset γ`{.Agda}。结论是层化存在量化，因为论证只是找到某个这样的 `γ`{.Agda}，并不选取其中任何一个。
 <!--ja-->
-第二の性質は被覆である。Skolem 包の各要素 `y` に対して、`π y ∈ Lset γ` を満たす順序数 `γ` が崩壊像の中に単に存在することを求める。その順序数、像への所属、そしてこの段階への所属は、一つの命題的切り詰めのもとに保たれる。したがって各 `y` には被覆する段階が存在するが、そのような段階の族を選ぶことも、添字の最小性や `lam` との大小関係を主張することもない。
+## 段階による包の被覆
+
+第二の仮定は、崩壊が包の各要素を、添字が崩壊の順序数であるような段階の中に置くことを求める。**補題** (`cover`{.Agda}) 包の各要素 `y`{.Agda} に対し、包の崩壊に属する順序数 `γ`{.Agda} で `π y`{.Agda} が `Lset γ`{.Agda} に属するものが単に存在する。結論は層化存在量化である。論証はそのような `γ`{.Agda} を見つけるだけで、どれも選ばないからである。
 <!--/-->
 
 ```agda
-  cover : (y : S) → ⟨ y ∈ˢ M ⟩
-        → ∥ Σ[ γ ∶ S ] (IsOrd γ × ⟨ γ ∈ˢ HS.C.πX ⟩ × ⟨ π y ∈ˢ Lset γ ⟩) ∥₁
-  cover y y∈M = rec₁ squash₁ go (Lset-out lam y (Hull⊆L y y∈M))
+  cover : (y : S) → y ∈ᵗ M
+        → ∥ Σ[ γ ∶ S ] (IsOrd γ × γ ∈ᵗ HS.C.πX × π y ∈ᵗ Lset γ) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** An element of the hull lies in `Lset lam`{.Agda}, so by `Lset-out`{.Agda} it lies in `𝒟ₒ (Lset c)`{.Agda} for some `c`{.Agda} in `lam`{.Agda}. We continue with such a `c`{.Agda}.
+<!--zh-->
+**证明** 壳的元素属于 `Lset lam`{.Agda}，所以由 `Lset-out`{.Agda}，它属于某个 `lam`{.Agda} 中的 `c`{.Agda} 的 `𝒟ₒ (Lset c)`{.Agda}。我们用这样一个 `c`{.Agda} 继续。
+<!--ja-->
+**証明** 包の要素は `Lset lam`{.Agda} に属するので、`Lset-out`{.Agda} により、`lam`{.Agda} のある `c`{.Agda} について `𝒟ₒ (Lset c)`{.Agda} に属する。そのような `c`{.Agda} を使って続ける。
+<!--/-->
+
+```agda
+  cover y y∈M = bind♯ (Lset-out lam y (Hull⊆L y y∈M)) go
     where
+```
+
+<!--en-->
+We name the goal `Goal`{.Agda}, which is the conclusion of the lemma.
+<!--zh-->
+我们把目标命名为 `Goal`{.Agda}，它就是引理的结论。
+<!--ja-->
+ゴールに `Goal`{.Agda} と名前を付ける。これは補題の結論である。
+<!--/-->
+
+```agda
     Goal : Type (ℓ-suc ℓ)
+    Goal = ∥ Σ[ γ ∶ S ] (IsOrd γ × γ ∈ᵗ HS.C.πX × π y ∈ᵗ Lset γ) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The target `Goal` is itself a propositional truncation. This matters twice: the decomposition of `y` supplied by `Lset-out` and the adequate index supplied by superadequacy can both be used locally because their common destination is a proposition. Neither step fixes the final covering index. That index will instead come from the internal answer to the membership query `findP`.
+The element `y`{.Agda} lies in the next stage after `Lset c`{.Agda}, the stage at the successor `p`{.Agda} of `c`{.Agda}. Superadequacy of `lam`{.Agda}, applied to `p`{.Agda}, gives an adequate `γ`{.Agda} above `p`{.Agda}, and we continue with `go₂`{.Agda}.
 <!--zh-->
-目标 `Goal` 本身就是命题截断。这一点会使用两次：`Lset-out` 给出的 `y` 的分解，以及超充分性给出的充分索引，都能在局部使用，因为它们共同到达一个命题。两步都不固定最终的覆盖索引；该索引将来自元素查询 `findP` 的内部回答。
+元素 `y`{.Agda} 属于 `Lset c`{.Agda} 之后的下一[层]{.term-ref #stage}，即 `c`{.Agda} 的后继 `p`{.Agda} 处的[层]{.term-ref #stage}。对 `p`{.Agda} 应用 `lam`{.Agda} 的超充分性，得到高于 `p`{.Agda} 的充分层 `γ`{.Agda}，我们用 `go₂`{.Agda} 继续。
 <!--ja-->
-目標 `Goal` 自体が命題的切り詰めである。この点は二度使われる。`Lset-out` が与える `y` の分解と、強化された十分さが与える十分な添字は、共通の行き先が命題なので、ともに局所的に利用できる。どちらの段階でも最終的な被覆の添字は固定されない。その添字は、所属の問い合わせ `findP` に対する内部の答えから得られる。
+要素 `y`{.Agda} は `Lset c`{.Agda} の次の段階、すなわち `c`{.Agda} の後者 `p`{.Agda} における段階に属する。`p`{.Agda} に `lam`{.Agda} の強化された十分性を適用すると、`p`{.Agda} より上の十分な段階 `γ`{.Agda} が得られ、`go₂`{.Agda} で続ける。
 <!--/-->
 
 ```agda
-    Goal = ∥ Σ[ γ ∶ S ] (IsOrd γ × ⟨ γ ∈ˢ HS.C.πX ⟩ × ⟨ π y ∈ˢ Lset γ ⟩) ∥₁
-```
-
-<!--en-->
-The construction starts by locating `y` in the constructible hierarchy. Since every hull member lies in `Lset lam`, `Lset-out` yields, under propositional truncation, an index `c ∈ lam` such that `y` is a definable subset of `Lset c`. Set `p = sucV c`. After successor closure puts `p` back in `lam`, superadequacy supplies, again only under truncation, an adequate `γ ∈ lam` containing `p`. The prepared index `p` provides an external stage that contains `y`; it is not yet the index that the hull will return.
-<!--zh-->
-构造先在可构造层级中定位 `y`。每个 Skolem 壳元素都属于 `Lset lam`，所以 `Lset-out` 在命题截断下给出一个索引 `c ∈ lam`，使 `y` 是 `Lset c` 的可定义子集。令 `p = sucV c`。后继闭合把 `p` 放回 `lam` 后，超充分性再次仅在命题截断下给出一个包含 `p` 的充分索引 `γ ∈ lam`。预备的索引 `p` 提供一个含有 `y` 的外围层；它尚不是 Skolem 壳随后返回的索引。
-<!--ja-->
-構成は、まず構成可能階層の中で `y` の位置を定めることから始まる。Skolem 包の各要素は `Lset lam` に属するので、`Lset-out` は命題的切り詰めのもとで、`y` が `Lset c` の定義可能部分集合となる添字 `c ∈ lam` を与える。`p = sucV c` と置く。後続に関する閉性によって `p` を `lam` に戻すと、強化された十分さは、`p` を含む十分な添字 `γ ∈ lam` を、やはり切り詰めのもとで与える。準備した添字 `p` は `y` を含む外側の段階を用意するが、Skolem 包が後で返す添字そのものではない。
-<!--/-->
-
-```agda
-    go : Σ[ c ∶ S ] (⟨ c ∈ˢ lam ⟩ × ⟨ y ∈ˢ 𝒟ₒ (Lset c) ⟩) → Goal
-    go (c , c∈λ , y∈D) = rec₁ squash₁ go₂ (sup p p∈λ)
+    go : Σ[ c ∶ S ] (c ∈ᵗ lam × y ∈ᵗ 𝒟ₒ (Lset c)) → Goal
+    go (c , c∈λ , y∈D) = bind♯ (sup p p∈λ) go₂
       where
+```
+
+<!--en-->
+We write `p`{.Agda} for the successor `sucV c`{.Agda}.
+<!--zh-->
+我们把后继 `sucV c`{.Agda} 记作 `p`{.Agda}。
+<!--ja-->
+後者 `sucV c`{.Agda} を `p`{.Agda} と書く。
+<!--/-->
+
+```agda
       p : S
       p = sucV c
 ```
 
 <!--en-->
-The first auxiliary fact applies the assumed successor closure of `lam` to `c ∈ lam`. It yields `p ∈ lam` for `p = sucV c`. This relation is needed twice: superadequacy is invoked at `p`, and the later ambient witness must place both the ordinal `p` and the stage `Lset p` inside `Lset lam`. The one closure hypothesis on indices supports all of these uses.
+The ordinal `p`{.Agda} belongs to `lam`{.Agda}, because `lam`{.Agda} is closed under successor. It is an ordinal as the successor of `c`{.Agda}, a member of the ordinal `lam`{.Agda}.
 <!--zh-->
-第一项辅助事实把 `lam` 的后继闭合假设施于 `c ∈ lam`，从而对 `p = sucV c` 得到 `p ∈ lam`。这项关系有两类用途：一方面要在 `p` 处调用超充分性，另一方面，稍后的外围见证必须把序数 `p` 与层 `Lset p` 都放入 `Lset lam`。关于索引的这一条闭合假设支撑了所有这些步骤。
+序数 `p`{.Agda} 属于 `lam`{.Agda}，因为 `lam`{.Agda} 对后继封闭。它是序数，因为它是 `c`{.Agda} 的后继，而 `c`{.Agda} 是序数 `lam`{.Agda} 的成员。
 <!--ja-->
-最初の補助事実は、`lam` の後続に関する閉性の仮定を `c ∈ lam` に適用し、`p = sucV c` に対する `p ∈ lam` を得る。この関係には二つの用途がある。一方では `p` に強化された十分さを適用し、他方では、後で作る周囲の証人において、順序数 `p` と段階 `Lset p` の両方を `Lset lam` の中へ置く。添字に関するこの一つの閉性の仮定が、これらすべてを支えている。
+順序数 `p`{.Agda} は `lam`{.Agda} に属する。`lam`{.Agda} が後者について閉じているからである。`p`{.Agda} が順序数であるのは、順序数 `lam`{.Agda} の要素 `c`{.Agda} の後者だからである。
 <!--/-->
 
 ```agda
-      p∈λ : ⟨ p ∈ˢ lam ⟩
+      p∈λ : p ∈ᵗ lam
       p∈λ = succλ c c∈λ
-```
 
-<!--en-->
-The prepared index must also be ordinal. Because `lam` is ordinal and `c ∈ lam`, `mem-ord` gives `IsOrd c`; closure of ordinals under von Neumann successor then gives `IsOrd (sucV c)`, hence `IsOrd p`. This proof keeps two uses of successor distinct: `succλ` places the successor inside the outer index, while `suc-ord` proves that the successor is itself an ordinal.
-<!--zh-->
-预备的索引还必须是序数。由于 `lam` 是序数且 `c ∈ lam`，`mem-ord` 给出 `IsOrd c`；序数对 von Neumann 后继的闭合再给出 `IsOrd (sucV c)`，也就是 `IsOrd p`。这里区分了后继的两种用途：`succλ` 把后继放入外围索引，`suc-ord` 则证明该后继本身是序数。
-<!--ja-->
-準備した添字は順序数でもなければならない。`lam` は順序数で `c ∈ lam` なので、`mem-ord` から `IsOrd c` が得られ、フォン・ノイマン後続についての順序数の閉性から `IsOrd (sucV c)`、すなわち `IsOrd p` が従う。ここでは後続の二つの役割を区別している。`succλ` は後続を外側の添字に入れ、`suc-ord` はその後続自体が順序数であることを示す。
-<!--/-->
-
-```agda
       op : IsOrd p
       op = suc-ord (mem-ord {A = lam} ordλ c c∈λ)
 ```
 
 <!--en-->
-The birth-stage information says `y ∈ 𝒟ₒ (Lset c)`. The successor-stage equation identifies this definable-power-set stage with `Lset (sucV c)`, so transport gives `y ∈ Lset p`. This is the reason for passing from `c` to its successor: the decomposition locates `y` as a definable subset over the stage at `c`, while `findP` needs ordinary membership in a constructible stage.
+The element `y`{.Agda} lies in `Lset p`{.Agda}, because the next stage is the definable power set (`Lset-suc`{.Agda}) and `y`{.Agda} lies in `𝒟ₒ (Lset c)`{.Agda}.
 <!--zh-->
-诞生层信息给出 `y ∈ 𝒟ₒ (Lset c)`。后继层等式把这个可定义幂集层认同为 `Lset (sucV c)`，因此传输得到 `y ∈ Lset p`。这正是从 `c` 转到其后继的原因：分解把 `y` 定位为 `c` 处之层上的可定义子集，而 `findP` 需要的是对某个可构造层的普通成员关系。
+元素 `y`{.Agda} 属于 `Lset p`{.Agda}，因为下一[层]{.term-ref #stage}是可定义幂集 (`Lset-suc`{.Agda})，而 `y`{.Agda} 属于 `𝒟ₒ (Lset c)`{.Agda}。
 <!--ja-->
-誕生段階の情報は `y ∈ 𝒟ₒ (Lset c)` を与える。後続段階の等式は、この定義可能冪集合の段階を `Lset (sucV c)` と同一視するので、輸送によって `y ∈ Lset p` が得られる。これが `c` からその後続へ進む理由である。分解によって `y` は `c` の段階上の定義可能部分集合として位置づけられるが、`findP` が必要とするのは構成可能段階への通常の所属である。
+要素 `y`{.Agda} は `Lset p`{.Agda} に属する。次の段階は定義可能冪集合であり (`Lset-suc`{.Agda})、`y`{.Agda} は `𝒟ₒ (Lset c)`{.Agda} に属するからである。
 <!--/-->
 
 ```agda
-      y∈Lp : ⟨ y ∈ˢ Lset p ⟩
-      y∈Lp = subst (λ w → ⟨ y ∈ˢ w ⟩) (sym (Lset-suc c)) y∈D
+      y∈Lp : y ∈ᵗ Lset p
+      y∈Lp = subst (λ w → y ∈ᵗ w) (sym (Lset-suc c)) y∈D
 ```
 
 <!--en-->
-Opening the superadequacy witness locally gives an index `γ ∈ lam` with `p ∈ γ` and `Adequate γ`. These are precisely the hypotheses needed for completeness at the externally prepared index `p`. The pair `yM = (y,y∈M)` now regards `y` as an element of the hull's carrier, so it can occur as the constant parameter of `findP`. From this point onward the construction uses the query that fixes membership of `y`, rather than the earlier query that fixed a prescribed index.
+Given the adequate `γ`{.Agda} above `p`{.Agda}, we use elementarity again. The sentence `findP yM`{.Agda} is true in the stage and therefore in the hull, and this provides a bounding set, an ordinal and a stage of the hull.
 <!--zh-->
-在局部打开超充分性见证，得到索引 `γ ∈ lam`、关系 `p ∈ γ` 与性质 `Adequate γ`。这些正是对外围预备索引 `p` 使用完备性所需的前提。二元组 `yM = (y,y∈M)` 此时把 `y` 视为壳载体的元素，使其能作为常元参数出现在 `findP` 中。从这里起，构造使用的是固定 `y` 之成员关系的查询，而不是前面固定指定索引的查询。
+给定高于 `p`{.Agda} 的充分层 `γ`{.Agda}，我们再次使用初等性。句子 `findP yM`{.Agda} 在[层]{.term-ref #stage}中为真，因而在壳中为真，这提供了壳的一个界集、一个序数和一个[层]{.term-ref #stage}。
 <!--ja-->
-強化された十分さの証人を局所的に開くと、添字 `γ ∈ lam`、関係 `p ∈ γ`、性質 `Adequate γ` が得られる。これらは、外側で準備した添字 `p` に完全性を適用するために必要な仮定そのものである。組 `yM = (y,y∈M)` はここで `y` を包の台の要素とみなし、`findP` の定数パラメータとして使えるようにする。ここからの構成では、先のように指定された添字を固定する問い合わせではなく、`y` の所属を固定する問い合わせを使う。
+`p`{.Agda} より上の十分な段階 `γ`{.Agda} が与えられたので、再び初等性を用いる。文 `findP yM`{.Agda} は段階で真であり、したがって包でも真であり、これが包の界集合、順序数、段階を与える。
 <!--/-->
 
 ```agda
-      go₂ : Σ[ γ ∶ S ] (⟨ γ ∈ˢ lam ⟩ × ⟨ p ∈ˢ γ ⟩ × Adequate γ) → Goal
-      go₂ (γ , γ∈λ , p∈γ , adγ) = rec₁ squash₁ takeZ hullSat
+      go₂ : Σ[ γ ∶ S ] (γ ∈ᵗ lam × p ∈ᵗ γ × Adequate γ) → Goal
+      go₂ (γ , γ∈λ , p∈γ , adγ) = bind♯ hullSat takeZ
         where
+```
+
+<!--en-->
+The hull element `yM`{.Agda} is `y`{.Agda} together with its membership in the hull.
+<!--zh-->
+壳的元素 `yM`{.Agda} 是 `y`{.Agda} 连同它属于壳的证明。
+<!--ja-->
+包の要素 `yM`{.Agda} は、`y`{.Agda} とそれが包に属することの証明の組である。
+<!--/-->
+
+```agda
         yM : A.SM
         yM = y , y∈M
 ```
 
 <!--en-->
-Completeness at the adequate `γ` constructs an ambient answer to `findP` using the triple `(Lset p,p,Lset γ)`, and the previously proved membership places `y` in its first coordinate. The three required carrier memberships are supplied by `ord∈Lλ p`, `Lset∈Lλ p`, and `Lset∈Lλ γ`. Since `findP` contains unbounded existential quantifiers, the passage of this whole answer into the hull uses full elementarity. The result is an internal existential assertion that `yM` belongs to some correctly described stage.
+The sentence is satisfied in the stage by `stageP`{.Agda}, with the memberships supplied by `ord∈Lλ`{.Agda} and `Lset∈Lλ`{.Agda}, and in the hull by elementarity.
 <!--zh-->
-在充分索引 `γ` 处，完备性以三元组 `(Lset p,p,Lset γ)` 构造 `findP` 的外围回答，而前一步所得的成员关系把 `y` 放入其第一坐标。所需的三项载体成员关系事实分别由 `ord∈Lλ p`、`Lset∈Lλ p` 与 `Lset∈Lλ γ` 给出。由于 `findP` 含有无界存在量词，把整个回答送入 Skolem 壳必须使用完整初等性。所得结论是一条内部存在断言：`yM` 属于某个被正确描述的层。
+句子在[层]{.term-ref #stage}中被满足，由 `stageP`{.Agda} 给出，所需的成员关系由 `ord∈Lλ`{.Agda} 与 `Lset∈Lλ`{.Agda} 提供；再由初等性，它在壳中也被满足。
 <!--ja-->
-十分な添字 `γ` における完全性は、三つ組 `(Lset p,p,Lset γ)` を使って `findP` の周囲での答えを作り、先に得た所属が `y` をその第一座標に入れる。必要な三つの台への所属は、`ord∈Lλ p`、`Lset∈Lλ p`、`Lset∈Lλ γ` がそれぞれ与える。`findP` は非有界な存在量化を含むので、この答え全体を Skolem 包へ移すには完全な初等性を使う。その結果、`yM` が正しく記述されたある段階に属するという、包内部の存在主張が得られる。
+文は段階で `stageP`{.Agda} により充足され、必要な帰属は `ord∈Lλ`{.Agda} と `Lset∈Lλ`{.Agda} が供給する。初等性により、包でも充足される。
 <!--/-->
 
 ```agda
-        hullSat : ⟨ [] Mse.⊨ findP yM ⟩
-        hullSat = subst ⟨_⟩ (sym (elem 0 (findP yM) []))
+        hullSat : ⟨ [] Mse.⊨ findP yM ⟩♯
+        hullSat = subst ⟨_⟩♯ (sym (elem 0 (findP yM) []))
           (stageP y p γ op adγ p∈γ yM refl y∈Lp
             (ord∈Lλ p op p∈λ) (Lset∈Lλ p p∈λ) (Lset∈Lλ γ γ∈λ))
 ```
 
 <!--en-->
-Opening the internal assertion locally gives three hull elements `u`, `a`, and `z`. Their underlying sets satisfy `levelFo(u,fst .fst a,fst z)`, and the same answer records `y ∈ u .fst`. From these facts one must obtain an ordinal in the collapse image whose level contains `π y`. The construction may form an explicit dependent sum for each local answer, but that sum is immediately returned beneath propositional truncation, so no covering index escapes as chosen data.
+The innermost step has the shape of `finishA`{.Agda}. Its hypothesis is a stage `u`{.Agda} of the hull, with ordinal slot `a`{.Agda} and bounding set `z`{.Agda}, that satisfies the embedded description and contains `y`{.Agda}.
 <!--zh-->
-在局部打开内部断言，得到三个 Skolem 壳元素 `u`、`a`、`z`。它们的底层集合满足 `levelFo(u,fst .fst a,fst z)`，同一回答还记录 `y ∈ u .fst`。现在要由这些事实取得塌缩像中的一个序数，使其所索引的层包含 `π y`。构造可以为每份局部回答形成显式依值和，但这份依值和立即被送回命题截断之下，所以覆盖索引不会作为选定数据逸出。
+最内层的一步与 `finishA`{.Agda} 的形状相同。它的假设是壳的一个[层]{.term-ref #stage} `u`{.Agda}，其序数位置为 `a`{.Agda}，界集为 `z`{.Agda}，它满足嵌入后的描述并且含有 `y`{.Agda}。
 <!--ja-->
-内部の主張を局所的に開くと、Skolem 包の三つの要素 `u`、`a`、`z` が得られる。それらの基礎集合は `levelFo(u,fst .fst a,fst z)` を満たし、同じ答えは `y ∈ u .fst` も記録している。ここから、崩壊像に属し、その段階が `π y` を含む順序数を得なければならない。局所的な各答えから明示的な依存和を作れるが、その和はただちに命題的切り詰めのもとへ戻されるので、被覆の添字が選択済みのデータとして外へ出ることはない。
+最も内側のステップは `finishA`{.Agda} と同じ形をしている。その仮定は、序数の位置が `a`{.Agda}、界集合が `z`{.Agda} である包の段階 `u`{.Agda} で、埋め込まれた記述を満たし、`y`{.Agda} を含むものである。
 <!--/-->
 
 ```agda
         finishP : (z a : A.SM)
                 → Σ[ u ∶ A.SM ]
-                    ( ⟨ (u ∷ a ∷ z ∷ []) Mse.⊨ embed levelFo ⟩
-                    × ⟨ y ∈ˢ u .fst ⟩ )
-                → Σ[ β ∶ S ] (IsOrd β × ⟨ β ∈ˢ HS.C.πX ⟩
+                    ( ⟨ (u ∷ a ∷ z ∷ []) Mse.⊨ embed stageFo ⟩♯
+                    × y ∈ᵗ u .fst )
 ```
 
 <!--en-->
-The output witness is chosen locally as `β = π p′`, where `p′` is the underlying set of the middle hull coordinate `a`. Once `p′` is shown ordinal, `ord-push` proves that `π p′` is ordinal, and `πX-intro` places it in the collapse image because `a` certifies `p′ ∈ M`. The remaining component is `π y ∈ Lset (π p′)`. Establishing it requires first reading the formula answer in the ambient hierarchy and then relating membership to the local compatibility equation.
+Its conclusion is the ordinal we are after. Write `p′`{.Agda} for the ordinal given by `a`{.Agda}. The collapse `π p′`{.Agda} is an ordinal (`ord-push`{.Agda}) in the collapse of the hull (`πX-intro`{.Agda}), and `π y`{.Agda} lies in the stage `Lset (π p′)`{.Agda}, as `πy∈`{.Agda} will show.
 <!--zh-->
-输出见证在局部取为 `β = π p′`，其中 `p′` 是中间壳坐标 `a` 的底层集合。一旦证明 `p′` 为序数，`ord-push` 就证明 `π p′` 为序数，而 `a` 所带的证明给出 `p′ ∈ M`，故 `πX-intro` 把 `π p′` 放入塌缩像。余下的分量是 `π y ∈ Lset (π p′)`。要得到它，必须先在外围层级中读取公式回答，再把成员关系与局部相容等式结合起来。
+它的结论就是我们要找的序数。把 `a`{.Agda} 给出的序数记作 `p′`{.Agda}。塌缩 `π p′`{.Agda} 是序数 (`ord-push`{.Agda})，且在壳的塌缩中 (`πX-intro`{.Agda})，而 `π y`{.Agda} 属于[层]{.term-ref #stage} `Lset (π p′)`{.Agda}，这由 `πy∈`{.Agda} 给出。
 <!--ja-->
-出力の証人は、局所的に `β = π p′` とする。ここで `p′` は、包の中央の座標 `a` の基礎にある集合である。`p′` が順序数だと分かれば、`ord-push` により `π p′` も順序数となり、`a` が持つ `p′ ∈ M` の証明から、`πX-intro` によって `π p′` が崩壊像に入る。残る成分は `π y ∈ Lset (π p′)` である。これを得るには、まず論理式への答えを周囲の階層で読み、その後で所属を局所的な整合性の等式と結びつける。
+その結論が、求める順序数である。`a`{.Agda} が与える順序数を `p′`{.Agda} と書く。崩壊 `π p′`{.Agda} は順序数であり (`ord-push`{.Agda})、包の崩壊に属し (`πX-intro`{.Agda})、`π y`{.Agda} は段階 `Lset (π p′)`{.Agda} に属する。これは `πy∈`{.Agda} が示す。
 <!--/-->
 
 ```agda
-                              × ⟨ π y ∈ˢ Lset β ⟩)
+                → Σ[ β ∶ S ] (IsOrd β × β ∈ᵗ HS.C.πX
+                              × π y ∈ᵗ Lset β)
         finishP z a (u , sat , y∈u) =
           π p′ , ord-push p′ (a .snd) op′ , HS.C.πX-intro p′ (a .snd) , πy∈
-          where
-          amb : ⟨ (u .fst ∷ a .fst ∷ z .fst ∷ []) ⊨ₚ levelFo ⟩
 ```
 
 <!--en-->
-The internal satisfaction proof concerns `embed levelFo` in the hull structure. Because its core `levelFo` is Δ₀, `Cy.atM` reads that proof as ambient satisfaction of `levelFo` at the same three underlying sets `(u,fst .fst a,fst z)`. No coordinate is collapsed in this step. Its role is to leave the internal semantics of the hull and recover an ambient statement to which `isOrd-at-p-out` and `level-sound` can be applied.
+As before, `Cy.atM`{.Agda} turns the satisfaction in the hull into the truth of the description in the hierarchy.
 <!--zh-->
-内部满足关系证明讨论的是壳结构中的 `embed levelFo`。由于其核心 `levelFo` 是 Δ₀ 公式，`Cy.atM` 把这项证明读成 `levelFo` 在同三个底层集合 `(u,fst .fst a,fst z)` 处的外围满足关系。此步没有塌缩任何坐标；它的作用是离开 Skolem 壳的内部语义，恢复一条可供 `isOrd-at-p-out` 与 `level-sound` 使用的外围陈述。
+同前，`Cy.atM`{.Agda} 把壳中的满足关系变成描述在层级中的真值。
 <!--ja-->
-内部の充足の証明が扱うのは、包の構造における `embed levelFo` である。その核 `levelFo` は Δ₀ 論理式なので、`Cy.atM` はこの証明を、同じ三つの基礎集合 `(u,fst .fst a,fst z)` における `levelFo` の周囲での充足として読む。この段階では、どの座標も崩壊されない。その役割は、Skolem 包の内部意味論を離れ、`isOrd-at-p-out` と `level-sound` を適用できる周囲での主張を取り戻すことである。
+前と同様に、`Cy.atM`{.Agda} は包での充足関係を、記述の階層での真理に変える。
 <!--/-->
 
 ```agda
-          amb = subst ⟨_⟩ (Cy.atM Δ₀-levelFo (u ∷ a ∷ z ∷ [])) sat
+          where
+          amb : ⟨ (u .fst ∷ a .fst ∷ z .fst ∷ []) ⊨ₚ stageFo ⟩♯
+          amb = subst ⟨_⟩♯ (Cy.atM Δ₀-stageFo (u ∷ a ∷ z ∷ [])) sat
 ```
 
 <!--en-->
-Let `p′ = a .fst` be the middle coordinate returned inside the hull. It need not equal the externally prepared successor `p = sucV c`. The external triple established that `findP yM` was satisfiable, but `findP` fixes only the membership of `yM` in its first coordinate; it contains no equation fixing the middle coordinate. Full elementarity therefore supplies merely some internal index `p′` under propositional truncation, and the remainder of the proof uses this returned index.
+The ordinal slot of the description is `p′`{.Agda}. It is an ordinal because the first conjunct `isOrd-at-p`{.Agda} of the description says so (`isOrd-at-p-out`{.Agda}).
 <!--zh-->
-令 `p′ = a .fst` 为 Skolem 壳内部返回的中间坐标。它不必等于外围预备的后继 `p = sucV c`。外围三元组证明 `findP yM` 可满足，但 `findP` 只固定 `yM` 对第一坐标的成员关系，其中没有固定中间坐标的等式。因此，完整初等性只在命题截断下给出某个内部索引 `p′`，余下证明使用的是这个返回的索引。
+描述的序数位置是 `p′`{.Agda}。它是序数，因为描述的第一个合取项 `isOrd-at-p`{.Agda} 这样说 (`isOrd-at-p-out`{.Agda})。
 <!--ja-->
-Skolem 包の内部で返された中央の座標を `p′ = a .fst` とする。これは、周囲で準備した後続 `p = sucV c` と等しい必要がない。周囲の三つ組は `findP yM` が充足可能であることを示したが、`findP` が固定するのは `yM` の第一座標への所属だけであり、中央の座標を固定する等式は含まない。したがって完全な初等性が命題的切り詰めのもとで与えるのは、ある内部添字 `p′` にすぎず、残りの証明はこの返された添字を使う。
+記述の順序数の位置は `p′`{.Agda} である。それが順序数であるのは、記述の第一の連言項 `isOrd-at-p`{.Agda} がそう述べるからである (`isOrd-at-p-out`{.Agda})。
 <!--/-->
 
 ```agda
           p′ : S
           p′ = a .fst
-```
 
-<!--en-->
-The returned index is nevertheless known to be ordinal. The ambient satisfaction `amb` contains, as the first conjunct of `levelFo`, the three-slot ordinal description at its middle coordinate. Applying the reading lemma `isOrd-at-p-out` to that conjunct gives `IsOrd p′`. This conclusion concerns the internal preimage index `p′`; the ordinal used in `Goal` is its collapse `π p′`, whose ordinality is obtained separately by `ord-push`.
-<!--zh-->
-不过，仍可证明返回的索引是序数。外围满足关系 `amb` 的第一个合取支，是在中间坐标处读取的三槽序数描述。把读式引理 `isOrd-at-p-out` 施于该合取支，便得到 `IsOrd p′`。这一结论讨论的是内部原像索引 `p′`；`Goal` 中使用的序数是它的塌缩 `π p′`，后者的序数性另由 `ord-push` 得到。
-<!--ja-->
-ただし、返された添字が順序数であることは分かる。周囲での充足 `amb` の第一の連言支は、中央の座標について読む三つの枠を持つ順序数の記述である。その連言支に読みの補題 `isOrd-at-p-out` を適用すると、`IsOrd p′` が得られる。この結論が述べるのは内部の原像の添字 `p′` である。`Goal` で使う順序数はその崩壊 `π p′` であり、こちらの順序数性は別に `ord-push` から得る。
-<!--/-->
-
-```agda
           op′ : IsOrd p′
           op′ = isOrd-at-p-out (u .fst) p′ (z .fst) (amb .fst)
 ```
 
 <!--en-->
-Soundness now identifies the first coordinate of the internal answer. Since `u`, `a`, and `z` are hull elements, `Hull⊆L` places their underlying sets in `Lset lam`, and `isLλ` proves each one constructible. Together with `amb`, these three premises give `u .fst ≡ Lset p′`. Thus the recorded fact `y ∈ u .fst` can be transported to `y ∈ Lset p′`. The auxiliary bound `z .fst` need not be unique, and no equality between `p′` and the prepared `p` is used; soundness determines the stage value solely from the returned ordinal index.
+Soundness identifies `u`{.Agda}, as it did in `witness`{.Agda}: it is the stage `Lset p′`{.Agda}.
 <!--zh-->
-现在由可靠性识别内部回答的第一坐标。由于 `u`、`a`、`z` 都是 Skolem 壳元素，`Hull⊆L` 把它们的底层集合放入 `Lset lam`，`isLλ` 再分别证明三者可构造。结合 `amb`，这三个前提给出 `u .fst ≡ Lset p′`。因此，回答中记录的 `y ∈ u .fst` 可以传输为 `y ∈ Lset p′`。辅助界 `z .fst` 不必唯一，证明也没有使用 `p′` 与预备索引 `p` 之间的等式；可靠性只凭返回的序数索引确定层的取值。
+可靠性确定了 `u`{.Agda}，同在 `witness`{.Agda} 中一样：它是[层]{.term-ref #stage} `Lset p′`{.Agda}。
 <!--ja-->
-ここで健全性により、内部の答えの第一座標を特定する。`u`、`a`、`z` はいずれも Skolem 包の要素なので、`Hull⊆L` はそれらの基礎にある集合を `Lset lam` に入れ、`isLλ` がそれぞれの構成可能性を証明する。これら三つの前提を `amb` と合わせると、`u .fst ≡ Lset p′` が得られる。したがって、答えに記録された `y ∈ u .fst` を `y ∈ Lset p′` へ輸送できる。補助的な上界 `z .fst` は一意である必要がなく、`p′` と準備した `p` の間の等式も使わない。健全性は、返された順序数の添字だけから段階の値を定める。
+`witness`{.Agda} のときと同様に、健全性が `u`{.Agda} を同定する。それは段階 `Lset p′`{.Agda} である。
 <!--/-->
 
 ```agda
           u≡ : u .fst ≡ Lset p′
-          u≡ = level-sound (u .fst) p′ (z .fst)
+          u≡ = stage-sound (u .fst) p′ (z .fst)
                  (isLλ (u .fst) (Hull⊆L (u .fst) (u .snd)))
                  (isLλ p′ (Hull⊆L p′ (a .snd)))
                  (isLλ (z .fst) (Hull⊆L (z .fst) (z .snd))) amb
 ```
 
 <!--en-->
-The returned level value `u .fst` is identified with `Lset p′` by `u≡`. Transporting the recorded membership `y∈u` along this equality therefore gives `y ∈ Lset p′`. This step uses only substitution in the set being joined; it does not impose any relation between the returned index `p′` and the previously prepared index `p`.
+Hence `y`{.Agda} lies in `Lset p′`{.Agda}.
 <!--zh-->
-可靠性等式 `u≡` 把返回的层值 `u .fst` 认同为 `Lset p′`。沿这条等式搬运已取得的成员关系 `y∈u`，便得到 `y ∈ Lset p′`。这里仅替换成员关系右侧的集合，并未在返回指标 `p′` 与先前预备的指标 `p` 之间建立任何关系。
+于是 `y`{.Agda} 属于 `Lset p′`{.Agda}。
 <!--ja-->
-健全性から得た等式 `u≡` は、返された段階の値 `u .fst` を `Lset p′` と同一視する。この等式に沿って、すでに得られた所属 `y∈u` を移せば、`y ∈ Lset p′` が従う。ここで行うのは所属の右辺にある集合の置換だけであり、返された添字 `p′` と先に用意した添字 `p` の間には何の関係も課していない。
+したがって `y`{.Agda} は `Lset p′`{.Agda} に属する。
 <!--/-->
 
 ```agda
-          y∈Lp′ : ⟨ y ∈ˢ Lset p′ ⟩
-          y∈Lp′ = subst (λ v → ⟨ y ∈ˢ v ⟩) u≡ y∈u
+          y∈Lp′ : y ∈ᵗ Lset p′
+          y∈Lp′ = subst (λ v → y ∈ᵗ v) u≡ y∈u
 ```
 
 <!--en-->
-The returned middle coordinate supplies exactly the data needed by the local commutation theorem. Its underlying set is `p′`; `op′` proves that this set is an ordinal, and `a .snd` proves that it belongs to the hull. Hence `commute p′ op′ (a .snd)` yields both `Lset p′ ∈ M` and the equation `π (Lset p′) ≡ Lset (π p′)`. The theorem is local to ordinals in the hull, which is precisely the situation established here.
+Now `commute`{.Agda} applies to `p′`{.Agda}: the stage `Lset p′`{.Agda} is in the hull and collapses to `Lset (π p′)`{.Agda}. Since `y`{.Agda} belongs to `Lset p′`{.Agda} and both lie in the hull, the collapse preserves the membership (`member-push`{.Agda}), so `π y`{.Agda} belongs to `π (Lset p′)`{.Agda}, which is `Lset (π p′)`{.Agda}.
 <!--zh-->
-返回的中间坐标恰好给出局部交换定理所需的数据。它的底层集合是 `p′`，`op′` 证明该集合是序数，`a .snd` 证明它属于壳。因此，`commute p′ op′ (a .snd)` 同时给出 `Lset p′ ∈ M` 与等式 `π (Lset p′) ≡ Lset (π p′)`。该定理只针对壳中的序数，而这里已经满足这一适用条件。
+现在 `commute`{.Agda} 适用于 `p′`{.Agda}：[层]{.term-ref #stage} `Lset p′`{.Agda} 在壳中，并塌缩为 `Lset (π p′)`{.Agda}。因为 `y`{.Agda} 属于 `Lset p′`{.Agda} 且两者都在壳中，塌缩保持这一成员关系 (`member-push`{.Agda})，所以 `π y`{.Agda} 属于 `π (Lset p′)`{.Agda}，即 `Lset (π p′)`{.Agda}。
 <!--ja-->
-返された中央の座標は、局所的な交換定理に必要なデータをちょうど与える。その基礎集合が `p′` であり、`op′` はそれが順序数であることを、`a .snd` はそれが包に属することを示す。したがって `commute p′ op′ (a .snd)` から、`Lset p′ ∈ M` と等式 `π (Lset p′) ≡ Lset (π p′)` の両方が得られる。この定理は包の中の順序数に対する局所的な主張であり、ここではその条件が満たされている。
+ここで `commute`{.Agda} が `p′`{.Agda} に適用できる。段階 `Lset p′`{.Agda} は包に属し、`Lset (π p′)`{.Agda} へ崩壊する。`y`{.Agda} が `Lset p′`{.Agda} に属し、両者が包にあるので、崩壊は帰属を保ち (`member-push`{.Agda})、`π y`{.Agda} は `π (Lset p′)`{.Agda} に属する。これは `Lset (π p′)`{.Agda} である。
 <!--/-->
 
 ```agda
-          cm : ⟨ Lset p′ ∈ˢ M ⟩ × (π (Lset p′) ≡ Lset (π p′))
+          cm : Lset p′ ∈ᵗ M × (π (Lset p′) ≡ Lset (π p′))
           cm = commute p′ op′ (a .snd)
-```
 
-<!--en-->
-Both endpoints of `y∈Lp′` are hull members: `y∈M` gives the first, while `cm .fst` gives the second for `Lset p′`. The collapse therefore preserves this membership, producing `π y ∈ π (Lset p′)` through `member-push`. Substitution along `cm .snd` then changes the containing set to `Lset (π p′)`. Together with the preceding ordinal and image-membership proofs for `π p′`, this is the covering witness required by `finishP`.
-<!--zh-->
-关系 `y∈Lp′` 的两端都是壳元素：`y∈M` 给出 `y` 的壳成员关系事实，`cm .fst` 给出 `Lset p′` 的壳成员关系事实。于是 `member-push` 保持这条成员关系，得到 `π y ∈ π (Lset p′)`；再沿 `cm .snd` 替换右侧集合，便得到 `π y ∈ Lset (π p′)`。结合前面关于 `π p′` 的序数性与像中成员关系事实，这正是 `finishP` 所需的覆盖见证。
-<!--ja-->
-`y∈Lp′` の両端は包の要素である。`y` については `y∈M` が、`Lset p′` については `cm .fst` がその所属を与える。そこで `member-push` によりこの所属を崩壊の後へ移し、`π y ∈ π (Lset p′)` を得る。さらに `cm .snd` に沿って右辺の集合を置換すると、`π y ∈ Lset (π p′)` となる。先に示した `π p′` の順序数性と像への所属と合わせれば、これは `finishP` が求める覆いの証人である。
-<!--/-->
-
-```agda
-          πy∈ : ⟨ π y ∈ˢ Lset (π p′) ⟩
-          πy∈ = subst (λ w → ⟨ π y ∈ˢ w ⟩) (cm .snd)
+          πy∈ : π y ∈ᵗ Lset (π p′)
+          πy∈ = subst (λ w → π y ∈ᵗ w) (cm .snd)
                   (Cy.member-push (Lset p′) y (cm .fst) y∈M y∈Lp′)
 ```
 
 <!--en-->
-For fixed `z` and `a`, the last existential states merely that a suitable `u` exists. Every explicit answer determines the ordinal `π p′`, its membership in the collapse image, and the proof `π y ∈ Lset (π p′)` constructed above. Mapping this construction under propositional truncation preserves the existence of a covering ordinal without selecting a particular answer to the query.
+Unpacking mirrors `witness`{.Agda}. The step `takeA`{.Agda} opens the existential quantifier for the ordinal slot `a`{.Agda}, and `map♯`{.Agda} hands the innermost one, for the stage `u`{.Agda}, to `finishP`{.Agda}.
 <!--zh-->
-固定 `z` 与 `a` 后，最后一个存在量词只断言某个合适的 `u` 仅仅存在。每份显式回答都确定上面构造出的序数 `π p′`、它对塌缩像的成员关系事实，以及证明 `π y ∈ Lset (π p′)`。在命题截断内部作这项映射，便保留覆盖序数的存在性，而不选定查询的某份特定回答。
+拆解的方式与 `witness`{.Agda} 相同。步骤 `takeA`{.Agda} 打开序数位置 `a`{.Agda} 的存在量词，`map♯`{.Agda} 把最内层的、对[层]{.term-ref #stage} `u`{.Agda} 的量词交给 `finishP`{.Agda}。
 <!--ja-->
-`z` と `a` を固定すると、最後の存在量化子は適切な `u` が単に存在することだけを述べる。明示的な各答えから、上で構成した順序数 `π p′`、その崩壊像への所属、および `π y ∈ Lset (π p′)` の証明が定まる。この構成を命題的切り詰めの内部で写すことにより、問い合わせへの特定の答えを選ぶことなく、被覆する順序数の存在を保てる。
+分解の仕方は `witness`{.Agda} と同じである。ステップ `takeA`{.Agda} は順序数の位置 `a`{.Agda} についての存在量化子を開き、`map♯`{.Agda} が最も内側の、段階 `u`{.Agda} についてのものを `finishP`{.Agda} に渡す。
 <!--/-->
 
 ```agda
         takeA : (z : A.SM)
               → Σ[ a ∶ A.SM ]
-                  ⟨ (a ∷ z ∷ []) Mse.⊨ ∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero)) ⟩
+                  ⟨ (a ∷ z ∷ []) Mse.⊨ ∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero)) ⟩♯
               → Goal
-        takeA z (a , ha) = map₁ (finishP z a) ha
+        takeA z (a , ha) = map♯ (finishP z a) ha
 ```
 
 <!--en-->
-The two remaining existential layers obey the same restriction. After `z` is fixed, the middle witness `a` may be used because the destination `Goal` is a proposition; the enclosing elimination treats `z` in the same way. All three coordinates of the internal answer are therefore available only locally. The result proves a covering ordinal exists for each hull member, without producing a choice function of such ordinals.
+The outermost step opens the quantifier for the bounding set `z`{.Agda} with `bind♯`{.Agda} and continues with `takeA`{.Agda}.
 <!--zh-->
-余下两层存在量词服从同一限制。固定 `z` 后，可以使用中间见证 `a`，因为目标 `Goal` 是命题；外层消去以同样方式处理 `z`。因此，内部回答的三个坐标都只能在局部使用。所得结论证明每个 Skolem 壳元素都有覆盖序数，却不产生选择这类序数的函数。
+最外层的一步用 `bind♯`{.Agda} 打开界集 `z`{.Agda} 的量词，并继续用 `takeA`{.Agda}。
 <!--ja-->
-残る二つの存在の層も同じ制限に従う。`z` を固定した後、行き先 `Goal` が命題なので中央の証人 `a` を使える。外側の除去も同様に `z` を扱う。したがって内部の答えの三つの座標は、すべて局所的にだけ利用できる。結果は各 Skolem 包の要素に被覆する順序数が存在することを示すが、そのような順序数を選ぶ関数は作らない。
+最も外側のステップは、`bind♯`{.Agda} で界集合 `z`{.Agda} についての量化子を開き、`takeA`{.Agda} で続ける。
 <!--/-->
 
 ```agda
         takeZ : Σ[ z ∶ A.SM ]
-                  ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed levelFo ∧̇ (con yM ∈̇ var zero))) ⟩
+                  ⟨ (z ∷ []) Mse.⊨ ∃̇ (∃̇ (embed stageFo ∧̇ (con yM ∈̇ var zero))) ⟩♯
               → Goal
-        takeZ (z , hz) = rec₁ squash₁ (takeA z) hz
+        takeZ (z , hz) = bind♯ hz (takeA z)
 ```
 
 <!--en-->
-The two established properties now determine the collapse image. Let `β` be the set of its ordinal members. Transitivity of the image, together with the fact that members of ordinals are ordinal, makes `β` an ordinal. If `x ∈ πX`, covering places `x` in some `Lset γ` with the ordinal `γ ∈ πX`; hence `γ ∈ β`, and monotonicity gives `x ∈ Lset β`. Conversely, decompose `x ∈ Lset β` at some `δ ∈ β`. Applying covering to the image member `δ` yields an ordinal `γ ∈ β` with `δ ∈ γ`. Then `x ∈ Lset γ`, while `levelIn` places `Lset γ` in the transitive image, so `x ∈ πX`. Extensionality gives `πX ≡ Lset β`.
+With both hypotheses proved, the final module of the hull chapter applies. The module `HS.Condense`{.Agda} takes `stageIn`{.Agda} and `cover`{.Agda} and proves the condensation statement.
 <!--zh-->
-已经证明的两项性质现在确定塌缩像。令 `β` 为该像的序数元素所成的集合。像的传递性，加上序数元素的元素仍为序数这一事实，使 `β` 成为序数。若 `x ∈ πX`，覆盖性质把 `x` 放入某个 `Lset γ`，其中序数 `γ ∈ πX`；于是 `γ ∈ β`，单调性给出 `x ∈ Lset β`。反过来，把 `x ∈ Lset β` 分解到某个 `δ ∈ β` 处。对像中元素 `δ` 使用覆盖性质，得到序数 `γ ∈ β` 且 `δ ∈ γ`。于是 `x ∈ Lset γ`，而 `levelIn` 把 `Lset γ` 放进传递的塌缩像，故 `x ∈ πX`。外延性最终给出 `πX ≡ Lset β`。
+两个假设都已证明，壳那一章的最后一个模块便适用。模块 `HS.Condense`{.Agda} 接收 `stageIn`{.Agda} 与 `cover`{.Agda}，并证明凝聚的陈述。
 <!--ja-->
-ここまでで示した二つの性質が、崩壊像を決定する。その順序数要素全体の集合を `β` とする。像の推移性と、順序数の要素も順序数であることから、`β` は順序数である。`x ∈ πX` なら、被覆によって、順序数 `γ ∈ πX` を添字とするある `Lset γ` に `x` が属する。したがって `γ ∈ β` であり、単調性から `x ∈ Lset β` が従う。逆に `x ∈ Lset β` をある `δ ∈ β` のところで分解する。像の要素 `δ` に被覆を適用すると、`δ ∈ γ` を満たす順序数 `γ ∈ β` が得られる。すると `x ∈ Lset γ` であり、`levelIn` は `Lset γ` を推移的な崩壊像に入れるので、`x ∈ πX` である。外延性から `πX ≡ Lset β` が得られる。
+二つの仮定が証明されたので、包の章の最後のモジュールが適用できる。モジュール `HS.Condense`{.Agda} は `stageIn`{.Agda} と `cover`{.Agda} を受け取り、凝縮の主張を証明する。
 <!--/-->
 
 ```agda
-  module Cn = HS.Condense levelIn cover using (condenses)
+  module Cn = HS.Condense stageIn cover using (condenses)
 ```
 
 <!--en-->
-Thus there is an explicit set `β` with `IsOrd β` and `HS.C.πX ≡ Lset β`. The witness is not propositionally truncated: it is the set of ordinal members of the collapse image. This conclusion uses all the structural hypotheses of `Condense`, while its only classical parameter is `LEM (ℓ-suc ℓ)`. It makes no comparison between `β` and the outer index `lam`, and gives no cardinal estimate or injection; those require the additional constructions of later chapters.
+**Theorem** (`condenses`{.Agda}) The collapse of the hull is a stage: there is an ordinal `β`{.Agda} such that `πX`{.Agda} equals `Lset β`{.Agda}.
 <!--zh-->
-于是得到显式集合 `β`，并有 `IsOrd β` 与 `HS.C.πX ≡ Lset β`。这个见证不在命题截断之下，因为它就是塌缩像的所有序数元素所成的集合。该结论使用 `Condense` 的全部结构性假设，而其唯一的经典参数是 `LEM (ℓ-suc ℓ)`。它不比较 `β` 与外层索引 `lam`，也不给出基数估计或单射；这些结论还需要后续章节中的附加构造。
+**定理** (`condenses`{.Agda}) 壳的塌缩是一个[层]{.term-ref #stage}：存在序数 `β`{.Agda}，使 `πX`{.Agda} 等于 `Lset β`{.Agda}。
 <!--ja-->
-こうして、`IsOrd β` と `HS.C.πX ≡ Lset β` を満たす明示的な集合 `β` が得られる。この証人は命題的切り詰めの中にはない。崩壊像の順序数要素全体からなる集合そのものだからである。この結論は `Condense` の構造的な仮定をすべて使い、その古典的なパラメータは `LEM (ℓ-suc ℓ)` だけである。`β` と外側の添字 `lam` の比較、基数評価、単射は与えない。それらには後の章で導入する追加の構成が必要である。
+**定理** (`condenses`{.Agda}) 包の崩壊は段階である。順序数 `β`{.Agda} で、`πX`{.Agda} が `Lset β`{.Agda} に等しいものが存在する。
 <!--/-->
 
 ```agda
   condenses : Σ[ β ∶ S ] (IsOrd β × (HS.C.πX ≡ Lset β))
   condenses = Cn.condenses
 ```
+
 </div>
 </details>
+
+<!--en-->
+## Recap
+
+Condensation (`condenses`{.Agda}) says that the Mostowski collapse of an elementary Skolem hull inside a superadequate stage is a stage. The chapter reduces it to two statements about the collapse. The statement `stageIn`{.Agda} follows from `commute`{.Agda}, which says that the collapse of the stage of an ordinal of the hull is the stage of its collapse. The statement `cover`{.Agda} follows from the same lemma and from the sentence `findP`{.Agda}, which locates, for each element of the hull, a stage of the hull that contains it. Elementarity alone could not give `commute`{.Agda}, because `Lset`{.Agda} is an operation. The bounded description of the stage relation does give it: the description is carried through the stage, the hull and the collapse as a bounded formula, superadequacy supplies the bounding sets, and soundness reads the stage back out of the collapsed description.
+<!--zh-->
+## 小结
+
+凝聚 (`condenses`{.Agda}) 说，超充分层内的初等 Skolem 壳的 Mostowski 塌缩是一个[层]{.term-ref #stage}。本章把它归结为关于塌缩的两个陈述。陈述 `stageIn`{.Agda} 由 `commute`{.Agda} 推出，后者说壳的序数的[层]{.term-ref #stage}的塌缩，就是它的塌缩的[层]{.term-ref #stage}。陈述 `cover`{.Agda} 由同一个引理，以及句子 `findP`{.Agda} 推出，后者为壳的每个元素找到壳中含有它的一个[层]{.term-ref #stage}。仅凭初等性得不到 `commute`{.Agda}，因为 `Lset`{.Agda} 是运算。[层]{.term-ref #stage}关系的有界描述则给出它：描述作为有界公式穿过[层]{.term-ref #stage}、壳与塌缩，超充分性提供界集，可靠性再从塌缩后的描述中把[层]{.term-ref #stage}读回来。
+<!--ja-->
+## まとめ
+
+凝縮 (`condenses`{.Agda}) は、強化された十分な段階の内部にある初等的な Skolem 包の Mostowski 崩壊が段階であることを述べる。本章はそれを崩壊についての二つの主張に帰着させた。主張 `stageIn`{.Agda} は `commute`{.Agda} から従う。`commute`{.Agda} は、包の順序数の段階の崩壊が、その崩壊の段階であることを述べる。主張 `cover`{.Agda} は、同じ補題と、包の各要素について、それを含む包の段階を見つける文 `findP`{.Agda} から従う。初等性だけでは `commute`{.Agda} は得られない。`Lset`{.Agda} が演算だからである。段階関係の有界な記述はそれを与える。記述は有界論理式として段階、包、崩壊を通り抜け、強化された十分性が界集合を供給し、健全性が崩壊した記述から段階を読み戻す。
+<!--/-->

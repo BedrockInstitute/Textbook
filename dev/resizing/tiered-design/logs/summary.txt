@@ -1,0 +1,8 @@
+# final sequential run, 2026-10-08 15:07, src HEAD e78d6066
+ZF0Model exit=0 seconds=1
+V0Model exit=0 seconds=1
+MerePresentation exit=0 seconds=1
+Delta0Small exit=0 seconds=1
+NRSeparation exit=0 seconds=0
+V1Lift exit=0 seconds=1
+TreeL exit=0 seconds=1

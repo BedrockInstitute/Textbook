@@ -49,7 +49,7 @@ One special choice of domain will deserve its own attention: the empty type `⊥
 
 The syntax is functorial in its constant domain: a map `K → K'` pushes through a term or formula, relabelling constants while preserving de Bruijn variables and logical structure. This section defines that action; the composition law is proved in the next section.
 <!--zh-->
-## 语法层
+## 语法层面
 
 语法对其常元域是函子式的：映射 `K → K'` 逐点穿过词项或公式，对常元改名，同时保持 de Bruijn 变元与逻辑结构不变。本节定义这个作用；复合法则在下一节证明。
 <!--ja-->
@@ -122,7 +122,7 @@ mapFo f (∃̇∈ t φ) = ∃̇∈ (mapTm f t) (mapFo f φ)
 <!--en-->
 Two such maps in a row are one map: mapping by `f` and then by `g` agrees, as a path, with mapping once by `λ k → g (f k)`. This functoriality of the constant-domain action is what later chapters use to collapse an intermediate constant domain, and it belongs to the syntax level rather than to any one application.
 <!--zh-->
-连着两次这样的映射就是一次映射：先按 `f` 再按 `g` 映射，与按 `λ k → g (f k)` 一次映射，作为路径相等。常元域作用的这条函子性正是后续各章用来消去中间常元域的依据，它属于语法层，而不专属于任何一个应用。
+连着两次这样的映射就是一次映射：先按 `f` 再按 `g` 映射，与按 `λ k → g (f k)` 一次映射，作为路径相等。常元域作用的这条函子性正是后续各章用来消去中间常元域的依据，它属于语法层面，而不专属于任何一个应用。
 <!--ja-->
 二つの写像を続けて施すことは一つの写像と同じである。`f` で写してから `g` で写すことは、`λ k → g (f k)` による一度の写像とパスとして一致する。定数域への作用のこの関手性は、後の章が中間の定数域を消去するのに使うものであり、構文の水準に属する法則である。
 <!--/-->
@@ -194,7 +194,7 @@ The most frequently used instance of the map enters a constant domain from **no*
 <!--zh-->
 这个映射最常用的实例从**没有**常元的域进入常元域。语法章介绍过**无参公式**，其常元域是空类型；类型 `Formula (⊥* {ℓ}) n` 已把定义说尽：这种类型的公式根本不含常元节点，但仍可使用其 `n` 个自由变元槽位中的任意一些。要改名进入类型 `K`，需要一个函数 `⊥* → K`，而空型正是这种函数唯一存在、且无需定义任何分支的类型：没有任何常元需要送往别处。这正是消去子 `⊥*-rec` 所提供的；沿它改名，就把无参公式映入任意常元域上的公式。
 <!--ja-->
-この写像のよく使われる例は、定数を**一切持たない**定数域から任意の定数域への移行である。**無パラメータ論理式**の定数域は空型であり、型 `Formula (⊥* {ℓ}) n` がその条件を表す。この型の論理式には定数の節がまったく現れないが、`n` 個の自由変数のスロットはどれでも使える。型 `K` への改名には関数 `⊥* → K` が必要であるが、空型はまさにそのような関数が唯一つ、定義すべき場合分けもなく存在する型である。どこにも送るべき定数がないからである。これを提供するのが消去子 `⊥*-rec` であり、これに沿って定数を改名すると、無パラメータ論理式を任意の定数域上の論理式へ写せる。
+この写像のよく使われる例は、定数を**一切持たない**定数域から任意の定数域への移行である。**無パラメータ論理式**の定数域は空型であり、型 `Formula (⊥* {ℓ}) n` がその条件を表す。この型の論理式には定数の節がまったく現れないが、`n` 個の自由変数のスロットはどれでも使える。型 `K` への改名には関数 `⊥* → K` が必要であるが、空型はまさにそのような関数が唯一つ、定義すべき場合分けもなく存在する型である。どこにも送るべき定数がないからである。これを提供するのが除去子 `⊥*-rec` であり、これに沿って定数を改名すると、無パラメータ論理式を任意の定数域上の論理式へ写せる。
 <!--/-->
 
 <!--en-->
@@ -217,7 +217,7 @@ embed = mapFo ⊥*-rec
 <!--zh-->
 ## 小结
 
-`mapTm` 与 `mapFo` 表达常元域映射在语法层的作用：常元被改名，变元、约束词与个数均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
+`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束词与个数均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
 <!--ja-->
 ## まとめ
 

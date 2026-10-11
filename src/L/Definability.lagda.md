@@ -12,124 +12,71 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
+open import Base.InternalLEM using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
 ```
 
 <!--en-->
-The question of this chapter: for a set `A`, which subsets of `A` can be singled out by a first-order formula interpreted inside `(A, ∈)`? The answer will be collected into a single operator `Def A`{.Agda}, itself a set of the ambient hierarchy. Everything takes place at one fixed universe level ℓ, so that `Def A` is small enough to exist as a set at the same level as `A`.
+This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章的问题是：对一个集合 `A`，哪些子集能被一阶公式在 `(A, ∈)` 内部解释时挑选出来？答案将被收集进一个算子 `Def A`{.Agda}，它本身是外围层级中的一个集合。一切都在一个固定的宇宙层级 ℓ 上进行，使 `Def A` 足够小，能与 `A` 在同一层级上作为集合存在。
+本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-この章の問いは次のものである。集合 `A` に対して、一階の論理式を `(A, ∈)` の中で解釈したとき、どの部分集合が取り出せるであろうか。答えは一つの演算子 `Def A`{.Agda} に集められ、それ自体が周囲の階層の集合になる。すべては一つの宇宙レベル ℓ を固定して行われ、これにより `Def A` は `A` と同じレベルの集合として存在できる大きさを保つ。
+本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Definability {ℓ : Level} where
+module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( ZFStructure; module hPropView )
-open import FOL.Syntax using ( Formula; var; con; _∈̇_; ⊤̇ )
+open import Base.DoubleNegationSheaf
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
+open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.Syntax
+  using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈; ⊤̇ )
 open import FOL.LevyHierarchy using ( Δ₀ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( mapΔ₀; ⊨-map )
+import FOL.Semantics
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Smallness {ℓ} using ( module InnerSmall )
+open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; extensionality; ∈-small; locallySmall )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 ```
 
 <!--en-->
+## Satisfaction inside a set
 
-For a set `A`, the operator `Def A`{.Agda} collects exactly the subsets of `A` defined by a first-order formula over the restricted structure on `A`, with finitely many parameters from `A`. Its membership theorem exposes the formula, environment, and satisfaction relation used by later constructibility arguments.
-
-Two design points carry the chapter. The formulas take `A`'s small member type `⟪ A ⟫` as their constant domain, so "parameters from `A`" is enforced by the type. And satisfaction is the **inner** semantics, on the restricted structure `𝒮ᵥ ↾ (∈ A)`: quantifiers range over members of `A` only, which is what "definable *in* `(A, ∈)`" means in the textbook, and which lets the essential smallness of the previous chapters apply here: every formula evaluates small, so `Def A` is a set, with no resizing needed at all.
+Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
 <!--zh-->
+## 集合内部的满足关系
 
-对集合 `A`，算子 `Def A`{.Agda} 恰好收集由 `A` 上限制结构中的一阶公式，并使用 `A` 中有限多个参数所定义的 `A` 的子集。其成员关系定理给出后续可构造性论证所需的公式、环境与满足关系。
-
-本章依赖两个设计点。公式以 `A` 的小元素类型 `⟪ A ⟫` 为常元域，因此类型本身保证参数来自 `A`。满足采用限制结构 `𝒮ᵥ ↾ (∈ A)` 上的**内层**语义，量词的范围只包括 `A` 的元素。这正是教科书中「在 `(A, ∈)` **中**可定义」的含义，也使前几章的本质小性在此适用：任何公式的求值都是小类型，因此 `Def A` 是集合，降层无需额外代价。
+集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
 <!--ja-->
+## 集合の内部での充足関係
 
-集合 `A` に対して、演算子 `Def A`{.Agda} は、`A` 上の制限構造における一階論理式と `A` の有限個のパラメータで定義される `A` の部分集合をちょうど集める。その所属定理は、後の構成可能性の議論で使う論理式、環境、充足関係を取り出す。
-
-本章を支える設計上の要点が二つある。第一に、論理式は `A` の小さな要素型 `⟪ A ⟫` を定数域として取るので、「`A` からのパラメータ」が型そのものによって強制される。第二に、充足は制限構造 `𝒮ᵥ ↾ (∈ A)` 上の**内側**の意味論で読まれ、量化子の範囲は `A` の要素だけに限られる。これが教科書で「`(A, ∈)` **の中で**定義可能」と言う意味であり、前の章々の本質的小ささがここで効く。すべての論理式の評価は小さな型になるので、`Def A` は集合であり、レベルの引き下げは一切不要である。
-<!--/-->
-
-
-
-```agda
-open import Cubical.Data.Sigma using ( Σ-cong-equiv-snd )
-```
-
-<!--en-->
-The formulas come from an inductive object language: `Formula K n` has constants indexed by a type `K` and `n` slots indexing free variables, with atoms built from a structure's membership and equality relations. Choosing `K = ⟪ A ⟫`, the small member type of `A`, makes "parameters from `A`" true by construction: every constant names a member of `A`. The bounded fragment `Δ₀` will matter later, when the inner and outer readings of satisfaction are compared; constant mapping and relabelling are the operations that move a formula between constant domains and transport satisfaction along such a move.
-<!--zh-->
-公式来自归纳的对象语言：`Formula K n` 的常元由类型 `K` 索引，`n` 个槽位索引自由变元，原子公式由结构的成员关系与相等关系构成。取 `K = ⟪ A ⟫`，即 `A` 的小元素类型，「参数来自 `A`」便由构造自动成立：每个常元指称 `A` 的一个元素。有界片段 `Δ₀` 稍后比较满足的内层与外层读法时才会用到；常元映射与改名则是把公式在常元域之间移动并沿此移动搬运满足关系的操作。
-<!--ja-->
-論理式は帰納的な対象言語から来る。`Formula K n` は、定数が型 `K` で添字づけられ、自由変数の `n` 個のスロットを持ち、原子論理式は構造の所属と等号の関係から組み立てられる。`K = ⟪ A ⟫`、つまり `A` の小さな要素型を選べば、「`A` からのパラメータ」は構成そのものによって成り立つ。すべての定数は `A` の要素を名指すからである。有界断片 `Δ₀` は、充足の内側と外側の読みを比べる際に後で効く。定数の対応付けと改名は、論理式を定数域の間で移し、その移動に沿って充足を輸送する操作である。
-<!--/-->
-
-<!--en-->
-"Definable *in* `(A, ∈)`" means quantifiers may only range over members of `A`. So satisfaction must be taken in the structure restricted to the class `x ↦ x ∈ˢ A`, not in the ambient hierarchy. The chapter works over the ambient structure `𝒮ᵥ` carried by the level-ℓ hierarchy, with carrier `S` and membership `∈ₛ`; the restriction to `A` and the smallness of the restricted world come from the smallness chapter: given a class, a small type with an equivalence to the restricted carrier, and a constant interpretation, it rebuilds the restricted structure and proves every formula evaluates to a small proposition there. The restriction class here is simply membership in `A`.
-<!--zh-->
-「在 `(A, ∈)` **中**可定义」意味着量词只能在 `A` 的元素上取值。因此满足关系必须取在限制到类 `x ↦ x ∈ˢ A` 的结构上，而不是外围层级上。本章在层级 ℓ 上的外围结构 `𝒮ᵥ` 中工作，其载体为 `S`、成员关系为 `∈ₛ`；向 `A` 的限制以及限制世界的小性来自小性章：给定一个类、一个与限制载体等价的小类型、以及常元解释，它重建限制结构并证明其中每个公式都求值为小命题。本章的限制类就是「属于 `A`」。
-<!--ja-->
-「`(A, ∈)` **の中で**定義可能」とは、量化子が `A` の要素の上だけで動くことを意味する。したがって充足は、クラス `x ↦ x ∈ˢ A` に制限した構造で取られなければならず、周囲の階層で取るのではない。この章はレベル ℓ の階層が担う周囲の構造 `𝒮ᵥ` の上で作業する。台は `S`、所属は `∈ₛ` である。`A` への制限と制限された世界の小ささは小ささの章から来る。クラス、制限された台と同値な小さな型、定数の解釈を与えると、制限された構造を組み立て直し、そこではすべての論理式が小さな命題に評価されることを証明する。ここでの制限のクラスは「`A` への所属」そのものである。
+集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.Equiv
-  using ( invEquiv; compEquiv; propBiimpl→Equiv )
-open import Cubical.Functions.Embedding using ( isEmbedding→Inj )
-```
-
-<!--en-->
-Essential smallness is what lets satisfaction become an index for a set. Since each formula evaluates to a *small* proposition inside `(A, ∈)`, the members of `A` satisfying a formula can be indexed by a small type, and the hierarchy constructor `sett` turns a small index type and an indexing map into a set. Both the subset defined by one formula and `Def` itself will be built this way. Membership in a `sett` is then only a truncated existence statement, and propositions-valued targets force truncation to be eliminated into propositions rather than yielding chosen witnesses. The shape of the constructions produces the chapter's path-based specifications.
-<!--zh-->
-本质小性正是让满足关系能够为集合充当索引的关键。既然每个公式在 `(A, ∈)` 内都求值为**小**命题，满足公式的 `A` 的元素便可由一个小类型索引，而层级构造子 `sett` 把小索引类型和索引映射变成一个集合。一个公式定义出的子集与 `Def` 本身都将以这种方式构造。`sett` 的成员关系于是只是截断的存在性陈述，而以命题为目标时截断只能消入命题，不会给出被选取的见证。这些构造的形状产生了本章基于路径的规格。
-<!--ja-->
-本質的小ささこそが、充足を集合の添字にできる根拠である。各論理式は `(A, ∈)` の中で**小さな**命題に評価されるので、式を満たす `A` の要素は小さな型で添字づけられ、階層の構成子 `sett` が小さな索引型と索引写像から集合を作る。一つの論理式が定義する部分集合も `Def` 自身も、この方法で構成される。すると `sett` の所属は切断された存在の命題にすぎず、命題値の目標に向かうとき切断は命題へ消去されるだけで、選ばれた証人は得られない。構成のこの形が、本章の経路に基づく仕様を生む。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( sett )
-```
-
-<!--en-->
-Finally, the vocabulary of truth values. The connectives and quantifiers act directly on propositions in `hProp (ℓ-suc ℓ)`, so satisfaction takes values in `hProp (ℓ-suc ℓ)`, with `⟨ p ⟩` projecting the underlying proposition of an `hProp`. Equality of such propositions is a path, so specifications about membership will be stated as paths of propositions and proved by chains of them. With this setup, the next section fixes one set `A` and defines its definable subsets.
-<!--zh-->
-最后是真值的词汇。联结词与量词直接作用于 `hProp (ℓ-suc ℓ)` 中的命题，因此满足关系取值于 `hProp (ℓ-suc ℓ)`，其中 `⟨ p ⟩` 取出 `hProp` 的底层命题。这类命题的相等是路径，因此关于成员关系的规格将陈述为命题之间的路径，并用路径链来证明。就位之后，下一节固定一个集合 `A` 并定义其可定义子集。
-<!--ja-->
-最後に、真理値の語彙である。結合子と量化子は `hProp (ℓ-suc ℓ)` の命題に直接作用するので、充足は `hProp (ℓ-suc ℓ)` に値を取る。`⟨ p ⟩` は `hProp` の根底にある命題を取り出す。この種の命題の相等は経路なので、所属についての仕様は命題としての経路で述べられ、経路の連結によって証明される。これが整えば、次の節は一つの集合 `A` を固定し、その定義可能部分集合を定義する。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( _∈ₛ_; ∈∈ₛ; ⟪_⟫; ⟪_⟫↪; ∈ₛ⟪_⟫↪_; ∈-asFiber; presentation
-        ; isEmb⟪_⟫↪; _⊆_; extensionality )
-
 open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open Connectives {ℓ}
 ```
 
 <!--en-->
-## The operator
+## The definable subsets of a set
 
-Everything below is relative to one set `A`, so the section works in a module `DefOf A`. The restriction class is membership in `A`, and the essential smallness witness `e` is the library's `presentation`{.Agda}: the small member type `⟪ A ⟫` *is* the restricted carrier, up to equivalence (with the small membership converted pointwise to the large one). The constant interpretation `ι` sends a constant, an index in `⟪ A ⟫`, to the corresponding member of the restricted carrier; its first component is the member itself, definitionally.
+Everything below is relative to one set `A`{.Agda}, so it lives in the module `DefOf`{.Agda}. The class `M`{.Agda} selects the members of `A`{.Agda}, and the structure `𝒮M`{.Agda} is the one that `𝒮ᵥ`{.Agda} induces on them. A formula with constants from the presentation `⟪ A ⟫`{.Agda} is read in this structure, and the constant `m`{.Agda} denotes the member `ι m`{.Agda}. The truth value of such a formula lives at level `ℓ-suc ℓ`{.Agda}, one level above the index types of sets. Null resizing gives each truth value a small copy, and a small copy can index a set. This is how the subset that a formula defines becomes a set of the hierarchy.
 <!--zh-->
-## 算子
+## 集合的可定义子集
 
-以下一切都相对于一个集合 `A`，故本节在模块 `DefOf A` 中工作。限制类取「属于 `A`」，而本质小见证 `e` 就是库的 `presentation`{.Agda}：小元素类型 `⟪ A ⟫` 与限制载体等价 (小成员关系逐点换成大的即可)。常元解释 `ι` 把常元，即 `⟪ A ⟫` 的索引，送到限制载体的对应元素；其第一分量按定义就是该元素本身。
+以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。零化命题降级为每个真值提供小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
 <!--ja-->
-## 演算子
+## 集合の定義可能部分集合
 
-以下のすべては一つの集合 `A` に相対的 so、本節はモジュール `DefOf A` の中で進む。制限のクラスは「`A` への所属」であり、本質的小ささの証人 `e` はライブラリの `presentation`{.Agda} である。小さな要素型 `⟪ A ⟫` は、同値の違いを除いて、制限された台そのものである (小さい方の所属を点ごとに大きい方へ置き換えるだけである)。定数の解釈 `ι` は、定数つまり `⟪ A ⟫` の添字を、制限された台の対応する要素へ送る。その第一成分は定義上、その要素そのものである。
-<!--/-->
-
-<!--en-->
-The class `M` assigns to each set `x` the proposition `x ∈ˢ A`, so the restricted carrier `Σ[ x ∶ S ] (x ∈ᶜ M)` is, elementwise, a member of `A` together with the proof that it is one. The equivalence `e` exhibits this carrier as essentially small. Its first factor is the inverse of `presentation A`, which identifies a member of `A` merely lying in the fiber of the indexing map with an index in `⟪ A ⟫`; its second factor converts, for each `v`, the small membership statement `v ∈ₛ A` into the large one `v ∈ˢ A` and back. These are propositions, so the pointwise conversion is legitimate.
-<!--zh-->
-类 `M` 给每个集合 `x` 指派命题 `x ∈ˢ A`，因此限制载体 `Σ[ x ∶ S ] (x ∈ᶜ M)` 逐元素地就是 `A` 的一个元素连同「它是元素」的证明。等价 `e` 把这个载体表现为本质小。它的第一个因子是 `presentation A` 的逆，把仅仅落在索引映射纤维中的 `A` 的元素等同于 `⟪ A ⟫` 中的索引；第二个因子对每个 `v` 把小成员关系陈述 `v ∈ₛ A` 双向换成大成员关系陈述 `v ∈ˢ A`。由于这些是命题，逐点转换是合法的。
-<!--ja-->
-クラス `M` は各集合 `x` に命題 `x ∈ˢ A` を割り当てるので、制限された台 `Σ[ x ∶ S ] (x ∈ᶜ M)` は要素ごとに、`A` の要素と「それが要素である証拠」の対である。同値 `e` はこの台が本質的に小さいことを示す。第一因子は `presentation A` の逆で、索引写像のファイバーに「だけ」落ちている `A` の要素を `⟪ A ⟫` の添字と同一視する。第二因子は各 `v` について、小さい方の所属 `v ∈ₛ A` と大きい方の所属 `v ∈ˢ A` を両方向に変換する。これらは命題なので、点ごとの変換は正当である。
+以下はすべて一つの集合 `A`{.Agda} に相対的なので、モジュール `DefOf`{.Agda} の中にある。クラス `M`{.Agda} は `A`{.Agda} の成員を選び、構造 `𝒮M`{.Agda} は `𝒮ᵥ`{.Agda} がそれらの上に誘導する構造である。提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式はこの構造の中で読まれ、定数 `m`{.Agda} は成員 `ι m`{.Agda} を指す。そのような論理式の真理値はレベル `ℓ-suc ℓ`{.Agda}、すなわち集合の添字型より一つ上にある。零化命題リサイズが各真理値に小さな複製を与え、小さな複製は集合の添字になれる。こうして論理式が定義する部分集合は階層の集合になる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -140,418 +87,650 @@ module DefOf (A : S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`M`{.Agda}) The class of members of `A`{.Agda} assigns to each set `x`{.Agda} the proposition that `x`{.Agda} belongs to `A`{.Agda}.
+<!--zh-->
+**定义** (`M`{.Agda}) `A`{.Agda} 的成员类给每个集合 `x`{.Agda} 指派命题「`x`{.Agda} 属于 `A`{.Agda}」。
+<!--ja-->
+**定義** (`M`{.Agda}) `A`{.Agda} の成員のクラスは、各集合 `x`{.Agda} に、`x`{.Agda} が `A`{.Agda} に属するという命題を割り当てる。
+<!--/-->
+
 ```agda
   M : S → hProp (ℓ-suc ℓ)
-  M x = x ∈ˢ A
-
-  e : ⟪ A ⟫ ≃ (Σ[ x ∶ S ] (x ∈ᶜ M))
-  e = compEquiv (invEquiv (presentation A))
+  M x = (x ∈ˢ A) .fst
 ```
 
 <!--en-->
-The constant interpretation `ι` is then just the equivalence `e` read as a function. Because the domain type of formulas will be `⟪ A ⟫` itself, a constant of the language is an index for a member of `A`, and `ι` decodes it into the restricted carrier. The first projection of `ι m` is definitionally the underlying set `⟪ A ⟫↪ m`, a fact the membership proofs will use without ceremony.
+**Definition** (`SM`{.Agda}) The carrier of the induced structure consists of the sets of the class `M`{.Agda}, that is, the sets together with a proof that they belong to `A`{.Agda}.
 <!--zh-->
-于是常元解释 `ι` 就是把等价 `e` 当作函数来读。由于公式的常元域将取 `⟪ A ⟫` 本身，语言中的一个常元就是 `A` 的某个元素的索引，`ι` 把它解码到限制载体中。`ι m` 的第一投影按定义就是底层集合 `⟪ A ⟫↪ m`，成员关系证明会不加修饰地使用这一事实。
+**定义** (`SM`{.Agda}) 诱导结构的载体由类 `M`{.Agda} 的集合构成，也就是集合连同它属于 `A`{.Agda} 的证明。
 <!--ja-->
-定数の解釈 `ι` は、同値 `e` を関数として読んだものにすぎない。論理式の定数域は `⟪ A ⟫` 自身になるので、言語の定数とは `A` の要素への添字であり、`ι` はそれを制限された台へ復号する。`ι m` の第一射影は定義上、基礎となる集合 `⟪ A ⟫↪ m` であり、所属の証明はこの事実をそのまま使う。
+**定義** (`SM`{.Agda}) 誘導された構造の台は、クラス `M`{.Agda} の集合、すなわち集合とそれが `A`{.Agda} に属する証明の組からなる。
 <!--/-->
 
 ```agda
-        (Σ-cong-equiv-snd (λ v →
-          propBiimpl→Equiv ((v ∈ₛ A) .snd) ((v ∈ˢ A) .snd)
-            (∈∈ₛ {a = v} {b = A} .snd) (∈∈ₛ {a = v} {b = A} .fst)))
-
-  ι : ⟪ A ⟫ → Σ[ x ∶ S ] (x ∈ᶜ M)
-  ι = equivFun e
+  SM : Type (ℓ-suc ℓ)
+  SM = Σ[ x ∶ S ] (x ∈ᶜ M)
 ```
 
 <!--en-->
-Opening `InnerSmall` at this data rebuilds the world: the structure `𝒮M` restricted to membership in `A`, its satisfaction relation `⊨ᵐ`, and the theorem `⊨ᵐ-small` that every formula over `⟪ A ⟫` evaluates to a small proposition. Making the opening public means later chapters read inner satisfaction under exactly these names. From here on, "satisfies" always means this inner relation, with quantifiers confined to members of `A`.
+**Definition** (`𝒮M`{.Agda}) The induced structure is the restriction `𝒮ᵥ ↾ M`{.Agda}. Its equality and membership are those of the hierarchy, read on first components.
 <!--zh-->
-在这些数据上开启 `InnerSmall` 便重建了世界：限制到「属于 `A`」的结构 `𝒮M`、其满足关系 `⊨ᵐ`，以及定理 `⊨ᵐ-small`，即 `⟪ A ⟫` 上的每个公式都求值为小命题。以 public 开启意味着后续章节恰在这些名字下读取内层满足。从这里起，「满足」一律指这个内层关系，量词只限于 `A` 的元素。
+**定义** (`𝒮M`{.Agda}) 诱导结构是限制 `𝒮ᵥ ↾ M`{.Agda}。它的等词与成员关系就是累积层级的，作用于第一分量。
 <!--ja-->
-このデータに対して `InnerSmall` を開くと、世界が組み立て直される。「`A` への所属」に制限した構造 `𝒮M`、その充足関係 `⊨ᵐ`、そして `⟪ A ⟫` 上のすべての論理式が小さな命題に評価されるという定理 `⊨ᵐ-small` である。public に開くことで、後の章は内側の充足をまさにこれらの名前で読む。以降、「充足する」とは常にこの内側の関係を指し、量化子は `A` の要素に限られる。
+**定義** (`𝒮M`{.Agda}) 誘導された構造は制限 `𝒮ᵥ ↾ M`{.Agda} である。その等号と帰属関係は階層のものであり、第一成分の上で読む。
 <!--/-->
 
 ```agda
-  open InnerSmall M ⟪ A ⟫ e {K = ⟪ A ⟫} ι public
+  𝒮M : ZFStructure (ℓ-suc ℓ) _
+  𝒮M = 𝒮ᵥ ↾ M
 ```
 
 <!--en-->
-With the inner satisfaction `⊨ᵐ` and its smallness in scope, the operator can be defined directly. `smallSat φ m` is the truth value of `φ` at the member `m`, living one universe down; `defSet φ` is the subset `φ` defines out of `A`, a `sett` over the members `φ` selects; and `Def A` is the collection of all of them, indexed by the formulas themselves. A formula is a piece of inductive data in `Type ℓ`, hence a legitimate small index: this is precisely **syntax as index set**.
+**Construction** (`ι`{.Agda}) The constants are the members of the presentation `⟪ A ⟫`{.Agda}. The constant `m`{.Agda} denotes the member `⟪ A ⟫↪ m`{.Agda}, together with the proof `member A m`{.Agda} that it belongs to `A`{.Agda}.
 <!--zh-->
-内层满足 `⊨ᵐ` 与其小性就位后，算子可直接定义。`smallSat φ m` 是 `φ` 在元素 `m` 处的真值，位于低一层宇宙；`defSet φ` 是 `φ` 从 `A` 中定出的子集，在 `φ` 选中的元素上应用 `sett`；`Def A` 则是这些子集的全体，以公式自身为索引。公式是 `Type ℓ` 中的归纳数据，恰好构成合法的小索引；这里使用的正是**语法当索引集**。
+**构造** (`ι`{.Agda}) 常元是呈现 `⟪ A ⟫`{.Agda} 的成员。常元 `m`{.Agda} 指称成员 `⟪ A ⟫↪ m`{.Agda}，连同它属于 `A`{.Agda} 的证明 `member A m`{.Agda}。
 <!--ja-->
-内側の充足 `⊨ᵐ` とその小ささが手に入れば、演算子は直接定義できる。`smallSat φ m` はメンバー `m` における `φ` の真理値で、一つ下の宇宙に住む。`defSet φ` は `φ` が `A` から定義する部分集合で、`φ` が選ぶ要素たちの上の `sett` である。そして `Def A` はそれら全体の集まりで、論理式そのものを添字とする。論理式は `Type ℓ` の帰納的データなので、正当な小さな添字である。これこそ**構文を索引集合として使う**という発想である。
-<!--/-->
-
-<!--en-->
-The compression `smallSat` packages the two-step evaluation: `⊨ᵐ-small φ (ι m ∷ [])` is a pair whose first component is a small proposition equivalent to the inner satisfaction statement, and whose second component is that equivalence. The environment `ι m ∷ []` has a single entry because `φ` has one free-variable slot, filled by the member `m` through `ι`. Independently of this, any constants occurring in `φ` are interpreted through the constant interpretation `ι`, so they may name arbitrary members of `A`: parameters enter through constants, and the variable entry only fixes where the single free slot is evaluated. The underlying proposition `⟨ smallSat φ m ⟩` says that `φ` holds at `m` inside `(A, ∈)`, in the small form suitable for indexing a `sett`.
-<!--zh-->
-压缩 `smallSat` 打包了两步求值：`⊨ᵐ-small φ (ι m ∷ [])` 是一个对子，第一分量是与内层满足陈述等价的小命题，第二分量是那个等价本身。环境 `ι m ∷ []` 只有一项，因为 `φ` 只有一个自由变元槽位，由元素 `m` 经 `ι` 填入。与此独立地，`φ` 中出现的任何常元都经常元解释 `ι` 解释，因此可以指称 `A` 的任意元素：参数经由常元进入，而变元那一项只是固定单个自由槽位的求值位置。底层命题 `⟨ smallSat φ m ⟩` 表示 `φ` 在 `(A, ∈)` 内于 `m` 处成立，且已是适合为 `sett` 充当索引的小形式。
-<!--ja-->
-圧縮 `smallSat` は二段階の評価をまとめる。`⊨ᵐ-small φ (ι m ∷ [])` は対で、第一成分は内側の充足の命題と同値な小さな命題、第二成分がその同値である。環境 `ι m ∷ []` の項目が一つなのは、`φ` の自由変数のスロットが一つで、それを要素 `m` が `ι` を通じて埋めるからである。それとは独立に、`φ` に現れる任意の定数は定数の解釈 `ι` を通して解釈されるので、`A` のどんな要素でも名指せる。パラメータは定数を通じて入り、変数の項は単一の自由スロットをどこで評価するかを固定するだけである。根底の命題 `⟨ smallSat φ m ⟩` は、`φ` が `(A, ∈)` の中で `m` において成り立つことを、`sett` の添字に適した小さな形で言う。
+**構成** (`ι`{.Agda}) 定数は提示 `⟪ A ⟫`{.Agda} の成員である。定数 `m`{.Agda} は成員 `⟪ A ⟫↪ m`{.Agda} を、それが `A`{.Agda} に属する証明 `member A m`{.Agda} とともに指す。
 <!--/-->
 
 ```agda
-  smallSat : Formula ⟪ A ⟫ 1 → ⟪ A ⟫ → hProp ℓ
-  smallSat φ m = ⊨ᵐ-small φ (ι m ∷ []) .fst
-
-  defSet : Formula ⟪ A ⟫ 1 → S
-  defSet φ = sett (Σ[ m ∶ ⟪ A ⟫ ] ⟨ smallSat φ m ⟩) (λ p → ⟪ A ⟫↪ (p .fst))
-
-  Def : S
+  ι : ⟪ A ⟫ → SM
+  ι m = ⟪ A ⟫↪ m , member A m
 ```
 
 <!--en-->
-The definable subset `defSet φ` is presented by the index type `Σ[ m ∶ ⟪ A ⟫ ] ⟨ smallSat φ m ⟩`: an index is a member `m` together with a proof that `φ` holds at it, and the indexing map sends such a pair to the set `⟪ A ⟫↪ m`. Note the truncation discipline: the proof component is a proof, not chosen data, and membership in `defSet φ` only asks for a proof to *merely* exist. Finally `Def` applies the same construction one level up, with the formulas themselves as the index family: each formula merely hits some `defSet φ`. Because formulas live in `Type ℓ`, the index type is small and the result is again a set of the hierarchy.
+We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structure `𝒮M`{.Agda}, with the truth values `sheafTruth SM`{.Agda}. The module `At`{.Agda} fixes the constant interpretation `ι`{.Agda}. We rename its satisfaction relation to `_⊨ᵐ_`{.Agda} and its evaluation of terms to `⟦_⟧ᵐ`{.Agda}, and we export them. From here on, satisfaction means this relation, with the quantifiers confined to the members of `A`{.Agda}.
 <!--zh-->
-可定义子集 `defSet φ` 由索引类型 `Σ[ m ∶ ⟪ A ⟫ ] ⟨ smallSat φ m ⟩` 呈现：一个索引是元素 `m` 连同「`φ` 在 `m` 处成立」的证明，索引映射把这个对子送到集合 `⟪ A ⟫↪ m`。注意截断纪律：证明分量是证明而非被选取的数据，`defSet φ` 的元素只要求这样的证明**仅仅**存在。最后，`Def` 在上一层重复同一构造，以公式本身为索引族：每个索引仅仅命中某个 `defSet φ`。由于公式住在 `Type ℓ` 中，索引类型是小的，结果仍是层级中的集合。
+我们在结构 `𝒮M`{.Agda} 中解释以 `⟪ A ⟫`{.Agda} 的成员为常元的公式，真值取 `sheafTruth SM`{.Agda}。模块 `At`{.Agda} 固定常元解释 `ι`{.Agda}。我们把它的满足关系改名为 `_⊨ᵐ_`{.Agda}，把词项求值改名为 `⟦_⟧ᵐ`{.Agda}，并将它们导出。从这里起，满足关系一律指这个关系，量词只限于 `A`{.Agda} 的成员。
 <!--ja-->
-定義可能部分集合 `defSet φ` は、索引型 `Σ[ m ∶ ⟪ A ⟫ ] ⟨ smallSat φ m ⟩` で提示される。索引とはメンバー `m` と「`φ` が `m` で成り立つ」ことの証明の対であり、索引写像はその対を集合 `⟪ A ⟫↪ m` へ送る。切断の規律に注意してほしい。証明の成分は証明であって選ばれたデータではなく、`defSet φ` の所属はそのような証明が「だけ」存在することを要求する。最後に `Def` は同じ構成を一段上で繰り返し、論理式そのものを索引族とする。各索引はある `defSet φ` に「だけ」ヒットする。論理式は `Type ℓ` に住むので索引型は小さく、結果は再び階層の集合になる。
+`⟪ A ⟫`{.Agda} の成員を定数とする論理式を、構造 `𝒮M`{.Agda} の中で、真理値 `sheafTruth SM`{.Agda} によって解釈する。モジュール `At`{.Agda} は定数解釈 `ι`{.Agda} を固定する。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と改名して公開する。以降、充足とはこの関係を指し、量化子は `A`{.Agda} の成員に限られる。
 <!--/-->
 
 ```agda
-  Def = sett (Formula ⟪ A ⟫ 1) defSet
+  module SemanticsM = FOL.Semantics 𝒮M (sheafTruth SM)
+  open SemanticsM.At ⟪ A ⟫ ι renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ ) public
 ```
 
 <!--en-->
-## Membership, specified
+The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its quantifiers range over the members of `A`{.Agda} as elements of the hierarchy. Every quantifier is nevertheless bounded by `A`{.Agda}, and `A`{.Agda} has the small type of members `⟪ A ⟫`{.Agda}. So a small copy can be built by induction on the formula, with no resizing of null propositions. The atoms have small copies because the hierarchy is locally small (`∈-small`{.Agda}, `locallySmall`{.Agda}). The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, and `sizeBy`{.Agda} builds a small copy from implications in both directions. A quantifier over the members of `A`{.Agda} becomes a quantifier over `⟪ A ⟫`{.Agda}. The helpers are sealed, so that later chapters see only the copies.
 
-Both `Def` and each `defSet φ` are `sett`s, so their membership is *definitionally* "merely hit by the index family". For `Def` this needs no proof at all: a member of `Def` is merely a `defSet φ`. For the definable subsets there are two specifications: their members stay inside `A`, and a member `⟪ A ⟫↪ m` belongs to `defSet φ` **exactly when the inner world satisfies `φ` at `m`**; this is literally what "definable subset" means (the compression `smallSat` was only an encoding, and the equivalence preserves it).
+**Lemma** (`from`{.Agda}) Every member of `A`{.Agda} has a name in `⟪ A ⟫`{.Agda}: `∈-asFiber`{.Agda} gives the name and the path, and the path between the sets lifts to `SM`{.Agda} because membership in `A`{.Agda} is a proposition.
 <!--zh-->
-## 成员关系，给出规格
+公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，`sizeBy`{.Agda} 则由两个方向的蕴涵构造小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词。这些辅助引理都被封装，后面各章只看到副本。
 
-`Def` 与每个 `defSet φ` 都由 `sett` 构造，因此其成员关系**按定义**表示相应索引的仅仅存在性。对 `Def` 无须另作证明：`Def` 的元素仅仅就是某个 `defSet φ`。可定义子集有两条规格：它的元素都属于 `A`；元素 `⟪ A ⟫↪ m` 属于 `defSet φ`，**当且仅当内层世界在 `m` 处满足 `φ`**。这两条规格直接给出「可定义子集」的含义；`smallSat` 的压缩只是编码，并不改变这个等价关系。
+**引理** (`from`{.Agda}) `A`{.Agda} 的每个成员在 `⟪ A ⟫`{.Agda} 中都有名字：`∈-asFiber`{.Agda} 给出名字与路径，由于属于 `A`{.Agda} 是命题，集合之间的路径可以提升到 `SM`{.Agda}。
 <!--ja-->
-## 所属の特徴付け
+論理式の真理値はレベル `ℓ-suc ℓ`{.Agda} にある。その量化子は、階層の要素としての `A`{.Agda} の成員を動くからである。しかし量化子はどれも `A`{.Agda} で有界であり、`A`{.Agda} は小さな成員の型 `⟪ A ⟫`{.Agda} をもつ。したがって小さな複製は、零化命題リサイズなしに論理式についての帰納で構成できる。原子論理式は、階層が局所的に小さいので小さな複製をもつ (`∈-small`{.Agda}、`locallySmall`{.Agda})。結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保ち、`sizeBy`{.Agda} は両方向の含意から小さな複製を作る。`A`{.Agda} の成員についての量化子は `⟪ A ⟫`{.Agda} についての量化子になる。補助の定義は不透明にされ、後の章は複製だけを見る。
 
-`Def` も各 `defSet φ` も `sett` で構成されるので、その所属は**定義上**「索引族にだけヒットすること」を意味する。`Def` については証明はまったく不要である。`Def` の要素はある `defSet φ` である「だけ」だからである。定義可能部分集合には二つの仕様がある。その要素は `A` の中にとどまること、そして要素 `⟪ A ⟫↪ m` が `defSet φ` に属するのは**内側の世界が `m` で `φ` を充足するときちょうどそのときに限る**ことである。これが文字どおり「定義可能部分集合」の意味であり、圧縮 `smallSat` は符号化にすぎず、同値がそれを保つ。
-<!--/-->
-
-<!--en-->
-The first specification says each `defSet φ` is contained in `A`. A member of `defSet φ` merely comes from an index `(m , _)` with some proof, together with a path `q` identifying the indexed set with `y`. Since membership in `A` is a proposition, truncation can be eliminated into it: the proof transports the known fact `⟪ A ⟫↪ m ∈ˢ A` along `q` to obtain `y ∈ˢ A`. The known fact itself is exactly the small membership `⟪ A ⟫↪ m ∈ₛ A`, converted through `∈∈ₛ`.
-<!--zh-->
-第一条规格说每个 `defSet φ` 都包含于 `A`。`defSet φ` 的元素仅仅来自带某个证明的索引 `(m , _)`，连同把索引集合等同于 `y` 的路径 `q`。由于 `A` 中的成员关系是命题，截断可消入命题：该证明沿 `q` 把已知事实 `⟪ A ⟫↪ m ∈ˢ A` 搬运过去，得到 `y ∈ˢ A`。这个已知事实正是小成员关系 `⟪ A ⟫↪ m ∈ₛ A` 经 `∈∈ₛ` 转换而来。
-<!--ja-->
-第一の仕様は、各 `defSet φ` が `A` に含まれると言う。`defSet φ` の要素は、ある証明付きの索引 `(m , _)` から「だけ」来ており、索引付けされた集合を `y` と同一視する経路 `q` を伴う。`A` への所属は命題なので、切断は命題へ消去できる。その証明が既知の事実 `⟪ A ⟫↪ m ∈ˢ A` を `q` に沿って輸送し、`y ∈ˢ A` を得る。既知の事実そのものは、小さい方の所属 `⟪ A ⟫↪ m ∈ₛ A` を `∈∈ₛ` を通して変換したものである。
+**補題** (`from`{.Agda}) `A`{.Agda} の各成員は `⟪ A ⟫`{.Agda} の中に名前をもつ。`∈-asFiber`{.Agda} が名前とパスを与え、`A`{.Agda} への所属は命題なので、集合の間のパスは `SM`{.Agda} へ持ち上がる。
 <!--/-->
 
 ```agda
-  defSet⊆A : (φ : Formula ⟪ A ⟫ 1) (y : S) → ⟨ y ∈ˢ defSet φ ⟩ → ⟨ y ∈ˢ A ⟩
-  defSet⊆A φ y = rec₁ ((y ∈ˢ A) .snd) λ { ((m , _) , q) →
-    subst (λ v → ⟨ v ∈ˢ A ⟩) q
-          (∈∈ₛ {a = ⟪ A ⟫↪ m} {b = A} .snd (∈ₛ⟪ A ⟫↪ m)) }
-
-  private
+  opaque
+    from : (x : SM) → Σ[ m ∶ ⟪ A ⟫ ] (ι m ≡ x)
+    from x = ∈-asFiber (x .snd) .fst , Σ≡Prop (λ y → M y .snd) (∈-asFiber (x .snd) .snd)
 ```
 
 <!--en-->
-The second specification is the heart of the chapter, and it is stated as a path of propositions, not a pair of implications: membership of `⟪ A ⟫↪ m` in `defSet φ` equals the inner satisfaction statement `(ι m ∷ []) ⊨ᵐ φ`. The auxiliary `decode` re-expands `smallSat` into the full pair, so the equivalence in its second component is available to both directions. Note also the private injectivity lemma: `⟪ A ⟫↪` is an embedding of `⟪ A ⟫` into the carrier, so paths between its values come from paths between indices; this will recover `m' ≡ m` from a path of sets.
+**Lemma** (`allS`{.Agda}) A universal quantifier over the members of `A`{.Agda} has a small copy when its body has small copies `sB`{.Agda}: the copy quantifies over the names `m`{.Agda} of `⟪ A ⟫`{.Agda}. Forward, a proof for all members is read at `ι m`{.Agda}. Backward, a member `x`{.Agda} is reached through its name `from x`{.Agda}.
 <!--zh-->
-第二条规格是本章的核心，它被陈述为命题之间的路径，而不是一对蕴含：`⟪ A ⟫↪ m` 属于 `defSet φ` 这一命题等于内层满足陈述 `(ι m ∷ []) ⊨ᵐ φ`。辅助定义 `decode` 把 `smallSat` 重新展开成完整的对子，于是其第二分量中的等价对两个方向都可用。另请注意私有的单射性引理：`⟪ A ⟫↪` 是从 `⟪ A ⟫` 到载体的嵌入，其值之间的路径来自索引之间的路径；这将从集合的路径恢复出 `m' ≡ m`。
+**引理** (`allS`{.Agda}) 当主体有小副本 `sB`{.Agda} 时，对 `A`{.Agda} 的成员的全称量词有小副本：副本对 `⟪ A ⟫`{.Agda} 中的名字 `m`{.Agda} 作量化。正向，对所有成员的证明在 `ι m`{.Agda} 处读取。反向，成员 `x`{.Agda} 经由它的名字 `from x`{.Agda} 达到。
 <!--ja-->
-第二の仕様は本章の核心で、含意の対ではなく命題としての経路で述べられる。`⟪ A ⟫↪ m` が `defSet φ` に属するという命題は、内側の充足の命題 `(ι m ∷ []) ⊨ᵐ φ` と等しいのである。補助定義 `decode` は `smallSat` を完全な対に展開し直し、第二成分の同値を両方向から使えるようにする。また private の単射性補題に注意してほしい。`⟪ A ⟫↪` は `⟪ A ⟫` から台への埋め込みなので、その値の間の経路は添字の間の経路から来る。これにより集合の経路から `m' ≡ m` を復元する。
+**補題** (`allS`{.Agda}) 本体が小さな複製 `sB`{.Agda} をもつとき、`A`{.Agda} の成員についての全称量化子は小さな複製をもつ。複製は `⟪ A ⟫`{.Agda} の名前 `m`{.Agda} について量化する。順方向では、すべての成員についての証明を `ι m`{.Agda} で読む。逆方向では、成員 `x`{.Agda} にその名前 `from x`{.Agda} を通って到達する。
 <!--/-->
 
 ```agda
-    ⟪⟫↪-inj : {m' m : ⟪ A ⟫} → ⟪ A ⟫↪ m' ≡ ⟪ A ⟫↪ m → m' ≡ m
-    ⟪⟫↪-inj {m'} {m} = isEmbedding→Inj isEmb⟪ A ⟫↪ m' m
-
-  defSet-mem : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫)
-             → (⟪ A ⟫↪ m ∈ˢ defSet φ) ≡ ((ι m ∷ []) ⊨ᵐ φ)
-  defSet-mem φ m = ⇔toPath fwd bwd
+    allS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+         → hasSize ℓ ((∀̃[ x ∶ SM ] B x) .fst)
 ```
 
 <!--en-->
-The forward direction unpacks what membership merely gives: an index `(m' , h)`, where `h` proves `smallSat φ m'`, and a path `q` with `⟪ A ⟫↪ m' ≡ ⟪ A ⟫↪ m`. Injectivity turns `q` into `m' ≡ m`, and transporting `h` along it yields a proof of `smallSat φ m`. The second component of `decode`, the equivalence between the small proposition and inner satisfaction, then converts this proof into the target statement. Every ingredient is used: truncation gives the index, embedding gives the path between indices, transport moves the proof, equivalence decodes it.
+**Proof** `sizeBy`{.Agda} takes the copy and the two directions.
 <!--zh-->
-正向展开成员关系仅仅给出的内容：索引 `(m' , h)`，其中 `h` 证明 `smallSat φ m'`，以及满足 `⟪ A ⟫↪ m' ≡ ⟪ A ⟫↪ m` 的路径 `q`。单射性把 `q` 变成 `m' ≡ m`，沿它搬运 `h` 得到 `smallSat φ m` 的证明。然后 `decode` 的第二分量，即小命题与内层满足之间的等价，把这个证明转换为目标陈述。每个部件都派上用场：截断给出索引，嵌入给出索引间的路径，移送搬运证明，等价将其解码。
+**证明** `sizeBy`{.Agda} 接受这个副本与两个方向。
 <!--ja-->
-順方向は、所属が「だけ」与えるものを展開する。証明 `h` が `smallSat φ m'` を示す索引 `(m' , h)` と、`⟪ A ⟫↪ m' ≡ ⟪ A ⟫↪ m` となる経路 `q` である。単射性が `q` を `m' ≡ m` に変え、それに沿って `h` を輸送すれば `smallSat φ m` の証明が得られる。次に `decode` の第二成分、つまり小さな命題と内側の充足との同値が、この証明を目標の命題へ変換する。部品はすべて使われる。切断が索引を、埋め込みが添字の間の経路を、輸送が証明の移動を、同値が復号を担う。
+**証明** `sizeBy`{.Agda} が複製と二つの向きを受け取る。
 <!--/-->
 
 ```agda
-    where
-    decode = ⊨ᵐ-small φ (ι m ∷ [])
-    fwd : ⟨ ⟪ A ⟫↪ m ∈ˢ defSet φ ⟩ → ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩
-    fwd = rec₁ (((ι m ∷ []) ⊨ᵐ φ) .snd) λ { ((m' , h) , q) →
-      invEq (decode .snd) (subst (λ k → ⟨ smallSat φ k ⟩) (⟪⟫↪-inj q) h) }
+    allS B sB = sizeBy (∀̃[ x ∶ SM ] B x) (∀[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst)
+      (λ H m → equivFun (sB (ι m) .snd) (H (ι m)))
+      (λ K x → subst (λ y → ⟨ B y ⟩♯) (from x .snd)
+                 (invEq (sB (ι (from x .fst)) .snd) (K (from x .fst))))
 ```
 
 <!--en-->
-The reverse direction is short because the equivalence also runs that way: given `hφ : (ι m ∷ []) ⊨ᵐ φ`, apply the equivalence to get a proof of `smallSat φ m`, and take the index `(m , proof)` with the trivial path `refl`. The result is truncated with `∣_∣₁`, which is all that membership demands. Together the two directions give the promised exact correspondence between inner satisfaction and membership in the definable subset.
+**Lemma** (`someS`{.Agda}) An existential quantifier over the members of `A`{.Agda} has a small copy: the double negation of the small mere existence `W`{.Agda} of a name. Forward, the sheaf existential is eliminated into the null negation `¬ ¬ W`{.Agda}. Backward, `¬¬→∥∥♯₀`{.Agda} turns the double negation of a small existence into the sheaf existential at the same level, and `map♯`{.Agda} reads each name back as a member.
 <!--zh-->
-反向很短，因为等价同样可以反向运行：给定 `hφ : (ι m ∷ []) ⊨ᵐ φ`，应用该等价得到 `smallSat φ m` 的证明，取索引 `(m , 证明)` 与平凡路径 `refl`。结果用 `∣_∣₁` 截断，这正是成员关系所要求的。两个方向合起来给出内层满足与可定义子集成员关系之间的精确对应。
+**引理** (`someS`{.Agda}) 对 `A`{.Agda} 的成员的存在量词有小副本：名字的小的单纯存在 `W`{.Agda} 的双重否定。正向，层化存在量化被消去到零化的否定 `¬ ¬ W`{.Agda} 中。反向，`¬¬→∥∥♯₀`{.Agda} 把小的存在的双重否定变成同一等级上的层化存在量化，`map♯`{.Agda} 把每个名字读回为成员。
 <!--ja-->
-逆方向は短くて済む。同値は逆にも走るからである。`hφ : (ι m ∷ []) ⊨ᵐ φ` が与えられれば、同値を適用して `smallSat φ m` の証明を得て、自明な経路 `refl` とともに索引 `(m , 証明)` を取る。結果は `∣_∣₁` で切断されるが、所属が要求するのはそれだけである。両方向を合わせて、内側の充足と定義可能部分集合への所属との、約束された正確な対応が得られる。
+**補題** (`someS`{.Agda}) `A`{.Agda} の成員についての存在量化子は小さな複製をもつ。それは名前の小さな単なる存在 `W`{.Agda} の二重否定である。順方向では、層化存在量化を零化命題である否定 `¬ ¬ W`{.Agda} へ除去する。逆方向では、`¬¬→∥∥♯₀`{.Agda} が小さな存在の二重否定を同じレベルの層化存在量化に変え、`map♯`{.Agda} が各名前を成員として読み戻す。
 <!--/-->
 
 ```agda
-    bwd : ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩ → ⟨ ⟪ A ⟫↪ m ∈ˢ defSet φ ⟩
-    bwd hφ = ∣ (m , equivFun (decode .snd) hφ) , refl ∣₁
+    someS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+          → hasSize ℓ ((∃̃[ x ∶ SM ] B x) .fst)
 ```
 
 <!--en-->
-## Def refines, never shrinks
-
-Two facts locate `Def A` before any transitivity assumption is made. The always-true formula defines all of `A`, so `A` itself is an element of `Def A`; and every element of `Def A` is a subset of `A`. This does not yet assert `A ⊆ Def A`. That stronger inclusion is proved in the next section from transitivity, by defining each member of `A` separately.
+**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions; the forward direction gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness.
 <!--zh-->
-## Def 只精化，不缩水
-
-在不假设传递性时，两条事实已经确定 `Def A` 的位置。恒真公式定义出整个 `A`，所以 `A` 本身是 `Def A` 的一个元素；而 `Def A` 的每个元素都是 `A` 的子集。这里尚未断言 `A ⊆ Def A`。下一节将在传递性前提下逐一可定义 `A` 的元素，从而证明这条更强的包含。
+**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向；正向把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}。
 <!--ja-->
-## Def は細分するが要素を失わない
-
-推移性を仮定する前でも、二つの事実が `Def A` の位置を定める。恒真論理式は `A` 全体を定義するので、`A` 自身が `Def A` の要素である。また、`Def A` の各要素は `A` の部分集合である。この段階ではまだ `A ⊆ Def A` を主張していない。次節では推移性のもとで `A` の各要素を個別に定義し、このより強い包含を証明する。
-<!--/-->
-
-<!--en-->
-The private helper `A-mem` converts a large membership proof into its fiber form: a member `y` of `A` merely comes from some index `m` with `⟪ A ⟫↪ m ≡ y`, and since `∈-asFiber` returns the fiber as data (the truncation lives inside the membership proof it consumes), the pair can be taken apart with `let`. Equality of the two sets is then proved by `extensionality`, so it suffices to establish inclusion in both directions.
-<!--zh-->
-私有辅助 `A-mem` 把大的成员关系证明转成纤维形式：`A` 的元素 `y` 仅仅来自某个索引 `m`，满足 `⟪ A ⟫↪ m ≡ y`；由于 `∈-asFiber` 以数据形式返回纤维 (截断位于它消费的成员关系证明之内)，可以用 `let` 把对子拆开。两个集合的相等由 `extensionality` 证明，因此只需给出两个方向的包含。
-<!--ja-->
-private の補助 `A-mem` は大きい方の所属の証明をファイバーの形に変換する。`A` の要素 `y` は、`⟪ A ⟫↪ m ≡ y` を満たすある添字 `m` から「だけ」来ており、`∈-asFiber` がファイバーをデータとして返す (切断はそれが消費する所属の証明の中にある) ので、`let` で対を分解できる。二つの集合の等しさは `extensionality` で示すので、両方向の包含を確立すれば十分である。
+**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。
 <!--/-->
 
 ```agda
-  private
-    A-mem : (y : S) → ⟨ y ∈ˢ A ⟩ → Σ[ m ∶ ⟪ A ⟫ ] (⟪ A ⟫↪ m ≡ y)
-    A-mem y y∈ = ∈-asFiber {a = y} {b = A} y∈
-
-  defSet⊤≡A : defSet ⊤̇ ≡ A
-  defSet⊤≡A = extensionality (defSet ⊤̇) A (sub₁ , sub₂)
+    someS B sB = sizeBy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
+      (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
+         k ∣ from (u .fst) .fst
+           , equivFun (sB (ι (from (u .fst) .fst)) .snd)
+               (subst (λ y → ⟨ B y ⟩♯) (sym (from (u .fst) .snd)) (u .snd)) ∣₁)
+      (λ nn → map♯ (λ w → ι (w .fst) , invEq (sB (ι (w .fst)) .snd) (w .snd)) (¬¬→∥∥♯₀ nn))
+      where
 ```
 
 <!--en-->
-The easy direction reuses the containment just proved. A set-theoretic member `y` of `defSet ⊤̇` gives, via the definition of `sett` membership, a truncated index; `defSet⊆A` then places `y` inside `A`, and the conversion `∈∈ₛ` repackages the statement in the form the inclusion `⊆` expects. Nothing here uses what `⊤̇` means: this half holds for every `defSet φ`.
+The proposition `W`{.Agda} is the small mere existence of a name whose member satisfies the small copy of the body.
 <!--zh-->
-容易的方向复用刚证得的包含。`defSet ⊤̇` 的集合论元素 `y` 经 `sett` 成员关系的定义给出截断的索引；`defSet⊆A` 随即把 `y` 放进 `A`，转换 `∈∈ₛ` 再把陈述包装成包含 `⊆` 所期望的形式。这一半完全不用 `⊤̇` 的含义：它对每个 `defSet φ` 都成立。
+命题 `W`{.Agda} 是「存在一个名字，其成员满足主体的小副本」这一小的单纯存在。
 <!--ja-->
-容易な方向は、今証明した包含を再利用する。`defSet ⊤̇` の集合論的な要素 `y` は、`sett` の所属の定義を通して切断された索引を与え、`defSet⊆A` が `y` を `A` の中に置き、変換 `∈∈ₛ` が命題を包含 `⊆` が期待する形に整える。ここでは `⊤̇` の意味は一切使わず、この半分はすべての `defSet φ` で成り立つ。
+命題 `W`{.Agda} は、成員が本体の小さな複製を満たす名前が存在するという、小さな単なる存在である。
 <!--/-->
 
 ```agda
-    where
-    sub₁ : ⟨ defSet ⊤̇ ⊆ A ⟩
-    sub₁ y y∈ₛ = ∈∈ₛ {a = y} {b = A} .fst
-      (defSet⊆A ⊤̇ y (∈∈ₛ {a = y} {b = defSet ⊤̇} .snd y∈ₛ))
-    sub₂ : ⟨ A ⊆ defSet ⊤̇ ⟩
+      W : hProp ℓ
+      W = ∃[ m ∶ ⟪ A ⟫ ] sB (ι m) .fst
 ```
 
 <!--en-->
-The converse uses what "true" means: since `⊤̇` holds at every member, `defSet-mem ⊤̇ m` identifies `⟪ A ⟫↪ m ∈ˢ defSet ⊤̇` with a proposition that any inhabitant proves, here supplied as the identity function. So each member `y` of `A`, being merely `⟪ A ⟫↪ m`, is transported along the fiber path into `defSet ⊤̇`. Note the use of `sym (defSet-mem ⊤̇ m)` inside `subst ⟨_⟩`: the theorem is a path of propositions, so it transports proofs in whichever direction the goal needs.
+Satisfaction has small copies also for formulas whose constants are interpreted by any map `κ : K → SM`{.Agda} into the members of `A`{.Agda}, not only by `ι`{.Agda}. The submodule below fixes `κ`{.Agda}; `Z`{.Agda} is the semantics at that interpretation.
 <!--zh-->
-反向用到「真」的含义：由于 `⊤̇` 在每个元素处成立，`defSet-mem ⊤̇ m` 把 `⟪ A ⟫↪ m ∈ˢ defSet ⊤̇` 等同于一个任何元素都能证明的命题，这里以恒等函数给出。于是 `A` 的每个元素 `y`，既然仅仅是 `⟪ A ⟫↪ m`，就沿纤维路径被搬运进 `defSet ⊤̇`。注意 `subst ⟨_⟩` 中 `sym (defSet-mem ⊤̇ m)` 的用法：该定理是命题之间的路径，因此可以按目标需要的方向搬运证明。
+不只是由 `ι`{.Agda} 解释的公式，常元由任意映射 `κ : K → SM`{.Agda} 解释到 `A`{.Agda} 的成员中的公式，其满足关系也有小副本。下面的子模块固定 `κ`{.Agda}；`Z`{.Agda} 是该解释下的语义。
 <!--ja-->
-逆方向は「真」の意味を使う。`⊤̇` はすべてのメンバーで成り立つので、`defSet-mem ⊤̇ m` は `⟪ A ⟫↪ m ∈ˢ defSet ⊤̇` を、どんな要素でも証明できる命題と同一視する。ここではそれを恒等関数として与える。したがって `A` の各要素 `y` は、`⟪ A ⟫↪ m` である「だけ」なので、ファイバーの経路に沿って `defSet ⊤̇` の中へ輸送される。`subst ⟨_⟩` の中の `sym (defSet-mem ⊤̇ m)` に注意してほしい。この定理は命題としての経路なので、目標が必要とするどちらの方向にも証明を輸送できる。
-<!--/-->
-
-```agda
-    sub₂ y y∈ₛ =
-      let (m , q) = A-mem y (∈∈ₛ {a = y} {b = A} .snd y∈ₛ)
-      in subst (λ v → ⟨ v ∈ₛ defSet ⊤̇ ⟩) q
-           (∈∈ₛ {a = ⟪ A ⟫↪ m} {b = defSet ⊤̇} .fst
-             (subst ⟨_⟩ (sym (defSet-mem ⊤̇ m)) (λ z → z)))
-```
-
-<!--en-->
-The dual containment `Def∋⊆A` says every element of `Def A` is a subset of `A`. Its hypothesis is itself a truncation: `x` merely is some `defSet φ`. The target is a proposition, being built from propositions by products, so `rec₁` may eliminate the truncation; the case then transports `y ∈ˢ x` backwards along the path identifying `x` with `defSet φ` and applies the containment of `defSet φ`. Combined with `defSet⊤≡A`, which yields `A ∈ Def`, the picture is complete: `Def` contains `A` as an element and contains only subsets of `A`.
-<!--zh-->
-对偶的包含 `Def∋⊆A` 说 `Def A` 的每个元素都是 `A` 的子集。它的前提本身就是截断：`x` 仅仅是某个 `defSet φ`。目标是由命题经乘积构成的命题，因此 `rec₁` 可以消去截断；随后沿把 `x` 等同于 `defSet φ` 的路径反向搬运 `y ∈ˢ x`，并应用 `defSet φ` 的包含。与给出 `A ∈ Def` 的 `defSet⊤≡A` 合观，图景完整：`Def` 把 `A` 作为元素包含在内，且只包含 `A` 的子集。
-<!--ja-->
-双対の包含 `Def∋⊆A` は、`Def A` の各要素が `A` の部分集合であると言う。その前提はそれ自体が切断である。`x` はある `defSet φ` である「だけ」である。目標は命題から積を作った命題なので、`rec₁` が切断を消去できる。そして、`x` を `defSet φ` と同一視する経路に沿って `y ∈ˢ x` を逆方向に輸送し、`defSet φ` の包含を適用する。`A ∈ Def` を与える `defSet⊤≡A` と合わせて状況は完結する。`Def` は `A` を要素として含み、含むのは `A` の部分集合だけである。
-<!--/-->
-
-```agda
-  Def∋⊆A : (x : S) → ⟨ x ∈ˢ Def ⟩ → (y : S) → ⟨ y ∈ˢ x ⟩ → ⟨ y ∈ˢ A ⟩
-  Def∋⊆A x = rec₁ (isPropΠ λ y → isPropΠ λ _ → (y ∈ˢ A) .snd)
-    (λ { (φ , q) y y∈x → defSet⊆A φ y (subst (λ s → ⟨ y ∈ˢ s ⟩) (sym q) y∈x) })
-```
-
-<!--en-->
-## Under transitivity, A ⊆ Def A
-
-When `A` is transitive, each **member** `a` of `A` is itself definable, by the same two-symbol construction that built intersection in the model chapter: the atomic formula "the variable is a member of `a`". Separation's implicit "∈ A" clause is what transitivity discharges: members of `a` are already members of `A`, so the atom carves out exactly `a`. Hence `A ⊆ Def A`: no element is omitted. Combined with the previous section, iterating `Def` can only accumulate, which is exactly what the constructible tower requires.
-<!--zh-->
-## 传递性之下，A ⊆ Def A
-
-当 `A` 传递时，`A` 的每个**元素** `a` 自身也可定义：仍用模型章构造交集的那条两符号途径，即原子公式「该变元属于 `a`」。分离暗含的「属于 `A`」条件恰好由传递性保证：`a` 的元素已是 `A` 的元素，于是原子公式刻出的正是 `a`。故 `A ⊆ Def A`：没有任何元素被遗漏。与上一节合观，迭代 `Def` 只增不减，正合可构造塔的需要。
-<!--ja-->
-## 推移性の下で A ⊆ Def A
-
-`A` が推移的なら、`A` の各**要素** `a` 自身も定義可能である。モデルの章で交わりを作ったのと同じ二つの記号による構成、すなわち原子論理式「その変数は `a` の要素である」を使う。分離が暗黙に課す「∈ A」の条件を埋めるのがまさに推移性である。`a` の要素はすでに `A` の要素なので、原子式が切り出すのはちょうど `a` である。よって `A ⊆ Def A` であり、落とされる要素はない。前節と合わせると、`Def` の反復は蓄積するだけであり、これは構成可能階層がまさに要求する性質である。
-<!--/-->
-
-<!--en-->
-The submodule takes transitivity of `A` as an explicit hypothesis. The atomic formula `atom mₐ` is `var zero ∈̇ con mₐ`: one free-variable slot, and a single constant naming the element `mₐ`. This is where the design choice of using `⟪ A ⟫` as the constant domain pays off again: every member of `A` is available as a constant, with `ι` decoding it into the restricted carrier.
-<!--zh-->
-子模块以 `A` 的传递性为显式前提。原子公式 `atom mₐ` 是 `var zero ∈̇ con mₐ`：一个自由变元槽位，加上命名元素 `mₐ` 的单个常元。这里再次体现了以 `⟪ A ⟫` 为常元域这一设计选择的好处：`A` 的每个元素都可充作常元，由 `ι` 解码到限制载体。
-<!--ja-->
-この議論は `A` の推移性を明示的な仮定として取る。原子論理式 `atom mₐ` は `var zero ∈̇ con mₐ` で、自由変数のスロットが一つと、要素 `mₐ` を名指す単一の定数からなる。`⟪ A ⟫` を定数域として使うという設計判断がここでも効く。`A` のすべての要素が定数として使え、`ι` がそれを制限された台へ復号するからである。
+`ι`{.Agda} で解釈される論理式に限らず、定数を `A`{.Agda} の成員への任意の写像 `κ : K → SM`{.Agda} で解釈する論理式でも、充足は小さな複製をもつ。以下の部分モジュールは `κ`{.Agda} を固定し、`Z`{.Agda} はその解釈での意味論である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Refine (Atrans : hPropView.Transitive 𝒮ᵥ M) where
+  module _ {ℓk : Level} {K : Type ℓk} (κ : K → SM) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Lemma** (`sat-small`{.Agda}) The truth value of a formula in an environment has a small copy. The proof is by induction on the formula: atoms by local smallness, the connectives by the kit, falsity by `sizeBy`{.Agda}, and the quantifiers, bounded or not, by `allS`{.Agda} and `someS`{.Agda}. The generality in `κ`{.Agda} lets a later chapter read formulas with other constants in the same structure.
+<!--zh-->
+**引理** (`sat-small`{.Agda}) 公式在环境中的真值有小副本。证明对公式归纳：原子公式用局部小性，联结词用上面的工具，假用 `sizeBy`{.Agda}，量词 (无论有界与否) 用 `allS`{.Agda} 与 `someS`{.Agda}。对 `κ`{.Agda} 的一般性让后面的一章能在同一结构中读带其他常元的公式。
+<!--ja-->
+**補題** (`sat-small`{.Agda}) 環境における論理式の真理値は小さな複製をもつ。証明は論理式についての帰納法による。原子論理式は局所的な小ささで、結合子は上の道具で、偽は `sizeBy`{.Agda} で、量化子は有界かどうかによらず `allS`{.Agda} と `someS`{.Agda} で扱う。`κ`{.Agda} についての一般性により、後の章は別の定数をもつ論理式を同じ構造の中で読める。
+<!--/-->
+
+```agda
+    private module Z = SemanticsM.At K κ using ( _⊨_; ⟦_⟧ )
+    opaque
+      sat-small : ∀ {n} (φ : Formula K n) (δ : Vec SM n) → hasSize ℓ ((δ Z.⊨ φ) .fst)
+```
+
+<!--en-->
+Atomic formulas have small copies because the hierarchy is locally small.
+<!--zh-->
+原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的。
+<!--ja-->
+原子論理式は、階層が局所的に小さいので小さな複製をもつ。
+<!--/-->
+
+```agda
+      sat-small (t ∈̇ u)  δ = ∈-small (Z.⟦ t ⟧ δ .fst) (Z.⟦ u ⟧ δ .fst)
+      sat-small (t ≐ u)  δ = locallySmall (Z.⟦ t ⟧ δ .fst) (Z.⟦ u ⟧ δ .fst)
+```
+
+<!--en-->
+The connectives combine the copies of their parts, and falsity is its own copy.
+<!--zh-->
+联结词组合其各部分的副本，假则以自身为副本。
+<!--ja-->
+結合子は部分の複製を組み合わせ、偽はそれ自身が複製である。
+<!--/-->
+
+```agda
+      sat-small (φ ∧̇ ψ)  δ = ∧̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small (φ ∨̇ ψ)  δ = ∨̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small (φ ⇒̇ ψ)  δ = ⇒̃-small (δ Z.⊨ φ) (δ Z.⊨ ψ) (sat-small φ δ) (sat-small ψ δ)
+      sat-small ⊥̇        δ = sizeBy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
+```
+
+<!--en-->
+The quantifiers range over the members of `A`{.Agda}, so `someS`{.Agda} and `allS`{.Agda} apply to the copies of the body given by the induction.
+<!--zh-->
+量词在 `A`{.Agda} 的成员上取值，所以 `someS`{.Agda} 与 `allS`{.Agda} 作用于归纳给出的主体副本。
+<!--ja-->
+量化子は `A`{.Agda} の成員を動くので、帰納法が与える本体の複製に `someS`{.Agda} と `allS`{.Agda} を適用する。
+<!--/-->
+
+```agda
+      sat-small (∃̇ φ)    δ = someS (λ x → (x ∷ δ) Z.⊨ φ) (λ x → sat-small φ (x ∷ δ))
+      sat-small (∀̇ φ)    δ = allS (λ x → (x ∷ δ) Z.⊨ φ) (λ x → sat-small φ (x ∷ δ))
+```
+
+<!--en-->
+A bounded universal quantifier is a universal quantifier of an implication, whose copy combines the copy of membership with that of the body.
+<!--zh-->
+有界全称量词是对一个蕴涵的全称量化，这个蕴涵的副本由成员关系的副本与主体的副本组合而成。
+<!--ja-->
+有界な全称量化子は含意の全称量化であり、その含意の複製は所属の複製と本体の複製を組み合わせたものである。
+<!--/-->
+
+```agda
+      sat-small (∀̇∈ t φ) δ =
+        allS (λ x → (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ⇒̃ ((x ∷ δ) Z.⊨ φ))
+          (λ x → ⇒̃-small (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ((x ∷ δ) Z.⊨ φ)
+                   (∈-small (x .fst) (Z.⟦ t ⟧ δ .fst)) (sat-small φ (x ∷ δ)))
+```
+
+<!--en-->
+Dually, a bounded existential quantifier is an existential quantifier of a conjunction.
+<!--zh-->
+对偶地，有界存在量词是对一个合取的存在量化。
+<!--ja-->
+双対的に、有界な存在量化子は連言の存在量化である。
+<!--/-->
+
+```agda
+      sat-small (∃̇∈ t φ) δ =
+        someS (λ x → (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ∧̃ ((x ∷ δ) Z.⊨ φ))
+          (λ x → ∧̃-small (x .fst ∈ˢ Z.⟦ t ⟧ δ .fst) ((x ∷ δ) Z.⊨ φ)
+                   (∈-small (x .fst) (Z.⟦ t ⟧ δ .fst)) (sat-small φ (x ∷ δ)))
+```
+
+</div>
+</details>
+
+<!--en-->
+**Corollary** (`⊨ᵐ-small`{.Agda}) In particular, satisfaction with the constants of `⟪ A ⟫`{.Agda}, interpreted by `ι`{.Agda}, has small copies.
+<!--zh-->
+**推论** (`⊨ᵐ-small`{.Agda}) 特别地，以 `⟪ A ⟫`{.Agda} 的成员为常元、由 `ι`{.Agda} 解释的满足关系有小副本。
+<!--ja-->
+**系** (`⊨ᵐ-small`{.Agda}) 特に、`⟪ A ⟫`{.Agda} の成員を定数とし `ι`{.Agda} で解釈する充足は小さな複製をもつ。
+<!--/-->
+
+```agda
+  ⊨ᵐ-small : ∀ {n} (φ : Formula ⟪ A ⟫ n) (δ : Vec SM n) → hasSize ℓ ((δ ⊨ᵐ φ) .fst)
+  ⊨ᵐ-small = sat-small ι
+```
+
+<!--en-->
+**Construction** (`smallSat`{.Agda}) For a formula `φ`{.Agda} with one free variable and a member `m`{.Agda} of the presentation, `smallSat φ m`{.Agda} is the small copy of satisfaction in the environment whose single entry is `ι m`{.Agda}. Any constants in `φ`{.Agda} are interpreted by `ι`{.Agda}, so the parameters of `φ`{.Agda} enter through constants and the entry of the environment only fixes where the free variable is evaluated.
+<!--zh-->
+**构造** (`smallSat`{.Agda}) 对只有一个自由变元的公式 `φ`{.Agda} 与呈现的成员 `m`{.Agda}，`smallSat φ m`{.Agda} 是在唯一一项为 `ι m`{.Agda} 的环境中满足关系的小副本。`φ`{.Agda} 中出现的常元都由 `ι`{.Agda} 解释，所以 `φ`{.Agda} 的参数经由常元进入，环境中的那一项只是固定自由变元在何处求值。
+<!--ja-->
+**構成** (`smallSat`{.Agda}) 自由変数が一つの論理式 `φ`{.Agda} と提示の成員 `m`{.Agda} に対し、`smallSat φ m`{.Agda} は、唯一の項が `ι m`{.Agda} である環境での充足の小さな複製である。`φ`{.Agda} の定数は `ι`{.Agda} で解釈されるので、`φ`{.Agda} のパラメータは定数を通して入り、環境の項は自由変数をどこで評価するかを固定するだけである。
+<!--/-->
+
+```agda
+  smallSat : Formula ⟪ A ⟫ 1 → ⟪ A ⟫ → hProp ℓ
+  smallSat φ m = ⊨ᵐ-small φ (ι m ∷ []) .fst
+```
+
+<!--en-->
+**Lemma** (`sat→`{.Agda}) The small copy implies satisfaction, by the inverse of the equivalence that `⊨ᵐ-small`{.Agda} provides.
+<!--zh-->
+**引理** (`sat→`{.Agda}) 小副本蕴涵满足关系，这用 `⊨ᵐ-small`{.Agda} 所提供的等价的逆映射。
+<!--ja-->
+**補題** (`sat→`{.Agda}) 小さな複製は充足を含意する。`⊨ᵐ-small`{.Agda} の与える同値の逆写像による。
+<!--/-->
+
+```agda
+  sat→ : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫) → ⟨ smallSat φ m ⟩ → ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩♯
+  sat→ φ m = invEq (⊨ᵐ-small φ (ι m ∷ []) .snd)
+```
+
+<!--en-->
+**Lemma** (`sat←`{.Agda}) Satisfaction implies the small copy, by the forward map of the same equivalence.
+<!--zh-->
+**引理** (`sat←`{.Agda}) 满足关系蕴涵小副本，这用同一个等价的正向映射。
+<!--ja-->
+**補題** (`sat←`{.Agda}) 充足は小さな複製を含意する。同じ同値の順方向の写像による。
+<!--/-->
+
+```agda
+  sat← : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫) → ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩♯ → ⟨ smallSat φ m ⟩
+  sat← φ m = equivFun (⊨ᵐ-small φ (ι m ∷ []) .snd)
+```
+
+<!--en-->
+**Construction** (`defSet`{.Agda}) The subset defined by `φ`{.Agda} is indexed by the members `m`{.Agda} of the presentation at which the small copy of `φ`{.Agda} holds, and embeds them by `⟪ A ⟫↪`{.Agda}.
+<!--zh-->
+**构造** (`defSet`{.Agda}) `φ`{.Agda} 所定义的子集，以呈现中使 `φ`{.Agda} 的小副本成立的成员 `m`{.Agda} 为索引，并由 `⟪ A ⟫↪`{.Agda} 嵌入它们。
+<!--ja-->
+**構成** (`defSet`{.Agda}) `φ`{.Agda} が定義する部分集合は、提示の成員のうち `φ`{.Agda} の小さな複製が成り立つ `m`{.Agda} で添字づけられ、それらを `⟪ A ⟫↪`{.Agda} で埋め込む。
+<!--/-->
+
+```agda
+  defSet : Formula ⟪ A ⟫ 1 → S
+  defSet φ = sett (Σ[ m ∶ ⟪ A ⟫ ] ⟨ smallSat φ m ⟩) (λ p → ⟪ A ⟫↪ (p .fst))
+```
+
+<!--en-->
+**Construction** (`Def`{.Agda}) The set `Def`{.Agda} collects the subsets defined by all formulas, and is indexed by the formulas themselves. A formula is an element of an inductive type at level `ℓ`{.Agda}, so it is a legitimate small index: the syntax serves as the index set.
+<!--zh-->
+**构造** (`Def`{.Agda}) 集合 `Def`{.Agda} 收集所有公式所定义的子集，以公式本身为索引。公式是等级 `ℓ`{.Agda} 的归纳类型的元素，所以是合法的小索引：语法充当索引集。
+<!--ja-->
+**構成** (`Def`{.Agda}) 集合 `Def`{.Agda} はすべての論理式が定義する部分集合を集め、論理式そのものを添字とする。論理式はレベル `ℓ`{.Agda} の帰納型の要素なので、正当な小さな添字である。構文が添字集合として働く。
+<!--/-->
+
+```agda
+  Def : S
+  Def = sett (Formula ⟪ A ⟫ 1) defSet
+```
+
+<!--en-->
+**Lemma** (`defSet⊆A`{.Agda}) A subset defined by a formula is a subset of `A`{.Agda}. A member of `defSet φ`{.Agda} is the image of an index, which belongs to `A`{.Agda} by `member`{.Agda}. The target is null, so `sett-out`{.Agda} applies.
+<!--zh-->
+**引理** (`defSet⊆A`{.Agda}) 由公式定义的子集是 `A`{.Agda} 的子集。`defSet φ`{.Agda} 的成员是某个索引的像，它由 `member`{.Agda} 属于 `A`{.Agda}。目标是零化命题，所以 `sett-out`{.Agda} 可用。
+<!--ja-->
+**補題** (`defSet⊆A`{.Agda}) 論理式が定義する部分集合は `A`{.Agda} の部分集合である。`defSet φ`{.Agda} の成員はある添字の像であり、`member`{.Agda} により `A`{.Agda} に属する。目標は零化命題なので `sett-out`{.Agda} が使える。
+<!--/-->
+
+```agda
+  defSet⊆A : (φ : Formula ⟪ A ⟫ 1) (y : S) → y ∈ᵗ defSet φ → y ∈ᵗ A
+  defSet⊆A φ y = sett-out (M y) ((y ∈ˢ A) .snd) λ t q → subst (_∈ᵗ A) q (member A (t .fst))
+```
+
+<!--en-->
+**Lemma** (`defSet-mem`{.Agda}) This is the membership theorem. A member `⟪ A ⟫↪ m`{.Agda} of `A`{.Agda} belongs to `defSet φ`{.Agda} exactly when `φ`{.Agda} is satisfied in the induced structure at `m`{.Agda}. By `Ω♯⁺≡`{.Agda}, the equality of the two truth values follows from an implication in each direction.
+<!--zh-->
+**引理** (`defSet-mem`{.Agda}) 这是成员关系定理。`A`{.Agda} 的成员 `⟪ A ⟫↪ m`{.Agda} 属于 `defSet φ`{.Agda}，当且仅当 `φ`{.Agda} 在诱导结构中于 `m`{.Agda} 处被满足。由 `Ω♯⁺≡`{.Agda}，两个真值的相等由两个方向的蕴涵得到。
+<!--ja-->
+**補題** (`defSet-mem`{.Agda}) これが帰属関係の定理である。`A`{.Agda} の成員 `⟪ A ⟫↪ m`{.Agda} が `defSet φ`{.Agda} に属するのは、`φ`{.Agda} が誘導された構造の `m`{.Agda} で充足されるとき、かつそのときに限る。`Ω♯⁺≡`{.Agda} により、二つの真理値の等式は各向きの含意から従う。
+<!--/-->
+
+```agda
+  defSet-mem : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫)
+             → (⟪ A ⟫↪ m ∈ˢ defSet φ) ≡ ((ι m ∷ []) ⊨ᵐ φ)
+  defSet-mem φ m = Ω♯⁺≡ fwd bwd
+    where
+```
+
+<!--en-->
+A membership in `defSet φ`{.Agda} is a point of the fibre, an index `t`{.Agda} whose image is the member. By `↪-inj`{.Agda}, the first component of `t`{.Agda} is `m`{.Agda}, and `sat→`{.Agda} converts the small copy at `t`{.Agda} into satisfaction. The target is null, so `sett-out`{.Agda} applies.
+<!--zh-->
+`defSet φ`{.Agda} 中的成员关系是纤维中的一点，也就是像为该成员的索引 `t`{.Agda}。由 `↪-inj`{.Agda}，`t`{.Agda} 的第一分量就是 `m`{.Agda}，`sat→`{.Agda} 把 `t`{.Agda} 处的小副本转换成满足关系。目标是零化命题，所以 `sett-out`{.Agda} 可用。
+<!--ja-->
+`defSet φ`{.Agda} への帰属関係はファイバーの点、すなわち像がその成員である添字 `t`{.Agda} である。`↪-inj`{.Agda} により `t`{.Agda} の第一成分は `m`{.Agda} であり、`sat→`{.Agda} が `t`{.Agda} での小さな複製を充足に変換する。目標は零化命題なので `sett-out`{.Agda} が使える。
+<!--/-->
+
+```agda
+    fwd : ⟪ A ⟫↪ m ∈ᵗ defSet φ → ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩♯
+    fwd = sett-out (((ι m ∷ []) ⊨ᵐ φ) .fst) (((ι m ∷ []) ⊨ᵐ φ) .snd) λ t q →
+      sat→ φ m (subst (λ k → ⟨ smallSat φ k ⟩) (↪-inj q) (t .snd))
+```
+
+<!--en-->
+Conversely, satisfaction gives the small copy by `sat←`{.Agda}, and the pair of `m`{.Agda} with that copy is an index of the member, with the trivial path.
+<!--zh-->
+反过来，满足关系由 `sat←`{.Agda} 给出小副本，`m`{.Agda} 与该副本的序对就是该成员的索引，路径取平凡路径。
+<!--ja-->
+逆に、充足は `sat←`{.Agda} により小さな複製を与え、`m`{.Agda} とその複製の対が、自明なパスをもつその成員の添字である。
+<!--/-->
+
+```agda
+    bwd : ⟨ (ι m ∷ []) ⊨ᵐ φ ⟩♯ → ⟪ A ⟫↪ m ∈ᵗ defSet φ
+    bwd hφ = ∣ (m , s) , refl ∣♯
+      where
+```
+
+<!--en-->
+Here `s`{.Agda} is the small copy obtained from the hypothesis `hφ`{.Agda}.
+<!--zh-->
+这里 `s`{.Agda} 是由假设 `hφ`{.Agda} 得到的小副本。
+<!--ja-->
+ここで `s`{.Agda} は仮定 `hφ`{.Agda} から得られる小さな複製である。
+<!--/-->
+
+```agda
+      s : ⟨ smallSat φ m ⟩
+      s = sat← φ m hφ
+```
+
+<!--en-->
+**Lemma** (`defSet⊤≡A`{.Agda}) The true formula `⊤̇`{.Agda} defines `A`{.Agda} itself. By `extensionality`{.Agda} it suffices to compare members. A member of `defSet ⊤̇`{.Agda} is a member of `A`{.Agda} by `defSet⊆A`{.Agda}.
+<!--zh-->
+**引理** (`defSet⊤≡A`{.Agda}) 真公式 `⊤̇`{.Agda} 定义的正是 `A`{.Agda} 本身。由 `extensionality`{.Agda}，只需比较成员。`defSet ⊤̇`{.Agda} 的成员由 `defSet⊆A`{.Agda} 是 `A`{.Agda} 的成员。
+<!--ja-->
+**補題** (`defSet⊤≡A`{.Agda}) 真の論理式 `⊤̇`{.Agda} が定義するのは `A`{.Agda} 自身である。`extensionality`{.Agda} により成員を比べれば十分である。`defSet ⊤̇`{.Agda} の成員は `defSet⊆A`{.Agda} により `A`{.Agda} の成員である。
+<!--/-->
+
+```agda
+  defSet⊤≡A : defSet ⊤̇ ≡ A
+  defSet⊤≡A = extensionality (defSet ⊤̇) A (defSet⊆A ⊤̇) sub
+    where
+    sub : (y : S) → y ∈ᵗ A → y ∈ᵗ defSet ⊤̇
+```
+
+<!--en-->
+Conversely, let `y`{.Agda} belong to `A`{.Agda}. We find an index of `y`{.Agda} in `defSet ⊤̇`{.Agda}.
+<!--zh-->
+反过来，设 `y`{.Agda} 属于 `A`{.Agda}。我们要在 `defSet ⊤̇`{.Agda} 中找到 `y`{.Agda} 的索引。
+<!--ja-->
+逆に、`y`{.Agda} が `A`{.Agda} に属するとする。`defSet ⊤̇`{.Agda} における `y`{.Agda} の添字を見つける。
+<!--/-->
+
+```agda
+    sub y y∈A = ∣ (m , s) , q ∣♯
+      where
+```
+
+<!--en-->
+The function `∈-asFiber`{.Agda} converts the membership of `y`{.Agda} in `A`{.Agda} into a member `m`{.Agda} of the presentation and a path `q`{.Agda} from its image to `y`{.Agda}.
+<!--zh-->
+函数 `∈-asFiber`{.Agda} 把 `y`{.Agda} 属于 `A`{.Agda} 的成员关系转换成呈现的成员 `m`{.Agda}，以及从它的像到 `y`{.Agda} 的路径 `q`{.Agda}。
+<!--ja-->
+関数 `∈-asFiber`{.Agda} は、`y`{.Agda} が `A`{.Agda} に属する帰属関係を、提示の成員 `m`{.Agda} と、その像から `y`{.Agda} へのパス `q`{.Agda} に変換する。
+<!--/-->
+
+```agda
+      m : ⟪ A ⟫
+      m = ∈-asFiber y∈A .fst
+      q : ⟪ A ⟫↪ m ≡ y
+      q = ∈-asFiber y∈A .snd
+```
+
+<!--en-->
+The true formula holds at every environment, so `sat←`{.Agda} gives the small copy.
+<!--zh-->
+真公式在每个环境中都成立，所以 `sat←`{.Agda} 给出小副本。
+<!--ja-->
+真の論理式はどの環境でも成り立つので、`sat←`{.Agda} が小さな複製を与える。
+<!--/-->
+
+```agda
+      s : ⟨ smallSat ⊤̇ m ⟩
+      s = sat← ⊤̇ m (λ z → z)
+```
+
+<!--en-->
+**Lemma** (`Def∋⊆A`{.Agda}) A member of a member of `Def`{.Agda} belongs to `A`{.Agda}. The member of `Def`{.Agda} is defined by some formula, which `sett-out`{.Agda} reads off, and `defSet⊆A`{.Agda} applies to it.
+<!--zh-->
+**引理** (`Def∋⊆A`{.Agda}) `Def`{.Agda} 的成员的成员属于 `A`{.Agda}。`Def`{.Agda} 的成员由某个公式定义，`sett-out`{.Agda} 读出这个公式，再对它用 `defSet⊆A`{.Agda}。
+<!--ja-->
+**補題** (`Def∋⊆A`{.Agda}) `Def`{.Agda} の成員の成員は `A`{.Agda} に属する。`Def`{.Agda} の成員はある論理式で定義され、`sett-out`{.Agda} がその論理式を読み取り、それに `defSet⊆A`{.Agda} を適用する。
+<!--/-->
+
+```agda
+  Def∋⊆A : (x : S) → x ∈ᵗ Def → (y : S) → y ∈ᵗ x → y ∈ᵗ A
+  Def∋⊆A x x∈ y y∈x = sett-out (M y) ((y ∈ˢ A) .snd)
+    (λ φ q → defSet⊆A φ y (subst (y ∈ᵗ_) (sym q) y∈x)) x∈
+```
+
+<!--en-->
+If `A`{.Agda} is transitive, then `A`{.Agda} is included in `Def`{.Agda}, because each member of `A`{.Agda} is defined by an atomic formula. On the formulas of class `Δ₀`{.Agda}, the reading in the induced structure agrees with the reading in the hierarchy. The module `Refine`{.Agda} fixes the transitivity `Atrans`{.Agda} of `M`{.Agda}.
+<!--zh-->
+若 `A`{.Agda} 是传递的，则 `A`{.Agda} 包含于 `Def`{.Agda}，因为 `A`{.Agda} 的每个成员都由一个原子公式定义。对 `Δ₀`{.Agda} 类的公式，诱导结构中的读法与累积层级中的读法一致。模块 `Refine`{.Agda} 固定 `M`{.Agda} 的传递性 `Atrans`{.Agda}。
+<!--ja-->
+`A`{.Agda} が推移的なら、`A`{.Agda} の各成員は原子論理式で定義されるので、`A`{.Agda} は `Def`{.Agda} に含まれる。`Δ₀`{.Agda} の論理式については、誘導された構造での読みは階層での読みと一致する。モジュール `Refine`{.Agda} は `M`{.Agda} の推移性 `Atrans`{.Agda} を固定する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+  module Refine (Atrans : Transitive M) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Construction** (`atom`{.Agda}) For a member `mₐ`{.Agda} of the presentation, the atomic formula `atom mₐ`{.Agda} says that the free variable belongs to the constant `mₐ`{.Agda}.
+<!--zh-->
+**构造** (`atom`{.Agda}) 对呈现的成员 `mₐ`{.Agda}，原子公式 `atom mₐ`{.Agda} 说自由变元属于常元 `mₐ`{.Agda}。
+<!--ja-->
+**構成** (`atom`{.Agda}) 提示の成員 `mₐ`{.Agda} に対し、原子論理式 `atom mₐ`{.Agda} は、自由変数が定数 `mₐ`{.Agda} に属することを述べる。
+<!--/-->
+
 ```agda
     atom : ⟪ A ⟫ → Formula ⟪ A ⟫ 1
     atom mₐ = var zero ∈̇ con mₐ
-
-    atom-mem : (mₐ m : ⟪ A ⟫)
-             → (⟪ A ⟫↪ m ∈ˢ defSet (atom mₐ)) ≡ (⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ)
 ```
 
 <!--en-->
-The specialization of the membership theorem to this atom is immediate, because the environment is fixed to the single parameter `m` and the inner truth of `var zero ∈̇ con mₐ` is, by the semantics of atoms, precisely membership `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ` inside the restricted world. Since restricted membership is defined by the ambient membership of the underlying sets, the atom really selects the elements of `⟪ A ⟫↪ mₐ`; the remaining work is only to show the presented set `defSet (atom mₐ)` equals that element.
+**Lemma** (`defSet-atom≡`{.Agda}) The atomic formula defines the member itself: `defSet (atom mₐ)`{.Agda} equals `⟪ A ⟫↪ mₐ`{.Agda}. By `extensionality`{.Agda} we compare members in both directions.
 <!--zh-->
-把成员关系定理特化到这个原子是直接的：环境固定为单个参数 `m`，而由原子公式的语义，`var zero ∈̇ con mₐ` 的内层真值恰是限制世界内的成员关系 `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ`。由于限制成员关系由底层集合的外围成员关系定义，这个原子确实选中 `⟪ A ⟫↪ mₐ` 的元素；剩下的工作只是证明呈现出的集合 `defSet (atom mₐ)` 等于那个元素。
+**引理** (`defSet-atom≡`{.Agda}) 原子公式定义的就是这个成员本身：`defSet (atom mₐ)`{.Agda} 等于 `⟪ A ⟫↪ mₐ`{.Agda}。由 `extensionality`{.Agda}，我们在两个方向上比较成员。
 <!--ja-->
-この原子式への所属定理の特殊化は直接である。環境は単一のパラメータ `m` に固定されており、原子式の意味論により `var zero ∈̇ con mₐ` の内側の真理値は、制限された世界の中の所属 `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ` にほかならない。制限された所属は基礎となる集合の周囲の所属で定義されるので、この原子式は実際に `⟪ A ⟫↪ mₐ` の要素を選ぶ。残る仕事は、提示された集合 `defSet (atom mₐ)` がその要素と等しいことを示すことだけである。
+**補題** (`defSet-atom≡`{.Agda}) 原子論理式が定義するのはその成員自身である。すなわち `defSet (atom mₐ)`{.Agda} は `⟪ A ⟫↪ mₐ`{.Agda} に等しい。`extensionality`{.Agda} により、両方向で成員を比べる。
 <!--/-->
 
 ```agda
-    atom-mem mₐ m = defSet-mem (atom mₐ) m
-
     defSet-atom≡ : (mₐ : ⟪ A ⟫) → defSet (atom mₐ) ≡ ⟪ A ⟫↪ mₐ
-    defSet-atom≡ mₐ = extensionality (defSet (atom mₐ)) (⟪ A ⟫↪ mₐ) (sub₁ , sub₂)
+    defSet-atom≡ mₐ = extensionality (defSet (atom mₐ)) (⟪ A ⟫↪ mₐ) sub₁ sub₂
       where
-      sub₁ : ⟨ defSet (atom mₐ) ⊆ ⟪ A ⟫↪ mₐ ⟩
 ```
 
 <!--en-->
-The forward inclusion eliminates the truncated index of `y ∈ˢ defSet (atom mₐ)`: an index is a pair `(m , h)` of a member and a proof that the atom holds at it, plus the path `q` from the indexing map. By `atom-mem`, the proof `h` becomes membership `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ` in the ambient sense, and `∈∈ₛ` converts it to a set-theoretic member of `⟪ A ⟫↪ mₐ`; transporting along `q` finishes. This mirrors the proof of `defSet⊆A` with the atom's meaning in place of the trivial containment in `A`.
+A member of `defSet (atom mₐ)`{.Agda} is the image of an index at which the atom is satisfied, and `sat→`{.Agda} turns the small copy into the membership of that image in `⟪ A ⟫↪ mₐ`{.Agda}. The target is null, so `sett-out`{.Agda} applies, and the membership is transported to the member.
 <!--zh-->
-正向包含消去 `y ∈ˢ defSet (atom mₐ)` 的截断索引：索引是一个对子 `(m , h)`，其中 `h` 证明原子在 `m` 处成立，再加上来自索引映射的路径 `q`。经 `atom-mem`，证明 `h` 变成环境意义下的成员关系 `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ`，`∈∈ₛ` 把它转换为 `⟪ A ⟫↪ mₐ` 的集合论元素；沿 `q` 搬运即完成。这与 `defSet⊆A` 的证明互为镜像，只是用原子的含义替代了平凡的「属于 `A`」。
+`defSet (atom mₐ)`{.Agda} 的成员是某个使该原子被满足的索引的像，`sat→`{.Agda} 把小副本变成这个像属于 `⟪ A ⟫↪ mₐ`{.Agda} 的成员关系。目标是零化命题，所以 `sett-out`{.Agda} 可用，再把成员关系传输到该成员。
 <!--ja-->
-順方向の包含は、`y ∈ˢ defSet (atom mₐ)` の切断された索引を消去する。索引は、メンバーと「原子式がそこで成り立つ」ことの証明 `h` の対 `(m , h)` であり、さらに索引写像からの経路 `q` を伴う。`atom-mem` により証明 `h` は周囲の意味での所属 `⟪ A ⟫↪ m ∈ˢ ⟪ A ⟫↪ mₐ` に変わり、`∈∈ₛ` がそれを `⟪ A ⟫↪ mₐ` の集合論的な要素へ変換する。`q` に沿った輸送で完成である。これは、平凡な「`A` への所属」の代わりに原子式の意味を置いた、`defSet⊆A` の証明の鏡像である。
+`defSet (atom mₐ)`{.Agda} の成員は、原子が充足される添字の像であり、`sat→`{.Agda} が小さな複製をその像が `⟪ A ⟫↪ mₐ`{.Agda} に属する帰属関係に変える。目標は零化命題なので `sett-out`{.Agda} が使え、帰属関係をその成員へ輸送する。
 <!--/-->
 
 ```agda
-      sub₁ y y∈ₛ = rec₁ ((y ∈ₛ ⟪ A ⟫↪ mₐ) .snd)
-        (λ { ((m , h) , q) →
-          subst (λ v → ⟨ v ∈ₛ ⟪ A ⟫↪ mₐ ⟩) q
-            (∈∈ₛ {a = ⟪ A ⟫↪ m} {b = ⟪ A ⟫↪ mₐ} .fst
-              (subst ⟨_⟩ (atom-mem mₐ m) ∣ (m , h) , refl ∣₁)) })
+      sub₁ : (y : S) → y ∈ᵗ defSet (atom mₐ) → y ∈ᵗ ⟪ A ⟫↪ mₐ
+      sub₁ y = sett-out ((y ∈ˢ ⟪ A ⟫↪ mₐ) .fst) ((y ∈ˢ ⟪ A ⟫↪ mₐ) .snd) λ t q →
+        subst (_∈ᵗ ⟪ A ⟫↪ mₐ) q (sat→ (atom mₐ) (t .fst) (t .snd))
 ```
 
 <!--en-->
-The reverse inclusion is where transitivity enters. Given `y ∈ˢ ⟪ A ⟫↪ mₐ`, unfold it to the ambient membership `y∈a`; transitivity of `A` states that a member of a member of `A` is again a member of `A`, applied here with the witness `mₐ-as` that `⟪ A ⟫↪ mₐ ∈ˢ A`. So `y ∈ˢ A`, and the fiber decomposition hands over an index `m` with `⟪ A ⟫↪ m ≡ y`, ready to be presented as an inhabitant of `defSet (atom mₐ)`.
+Conversely, let `y`{.Agda} belong to `⟪ A ⟫↪ mₐ`{.Agda}. Here the transitivity of `A`{.Agda} is used.
 <!--zh-->
-反向包含是传递性登场之处。给定 `y ∈ˢ ⟪ A ⟫↪ mₐ`，展开为外围成员关系 `y∈a`；`A` 的传递性说「`A` 的元素的元素仍是 `A` 的元素」，这里以见证 `mₐ-as` (即 `⟪ A ⟫↪ mₐ ∈ˢ A`) 施用。于是 `y ∈ˢ A`，纤维分解交出一个索引 `m`，满足 `⟪ A ⟫↪ m ≡ y`，随时可呈现为 `defSet (atom mₐ)` 的元素。
+反过来，设 `y`{.Agda} 属于 `⟪ A ⟫↪ mₐ`{.Agda}。这里用到 `A`{.Agda} 的传递性。
 <!--ja-->
-逆方向の包含は、推移性が登場する場所である。`y ∈ˢ ⟪ A ⟫↪ mₐ` が与えられれば、それを周囲の所属 `y∈a` に展開する。`A` の推移性は「`A` の要素の要素は再び `A` の要素」と言うもので、ここでは `⟪ A ⟫↪ mₐ ∈ˢ A` という証人 `mₐ-as` とともに適用される。よって `y ∈ˢ A` となり、ファイバー分解は `⟪ A ⟫↪ m ≡ y` を満たす添字 `m` を渡し、`defSet (atom mₐ)` の要素として提示できる。
+逆に、`y`{.Agda} が `⟪ A ⟫↪ mₐ`{.Agda} に属するとする。ここで `A`{.Agda} の推移性を使う。
 <!--/-->
 
 ```agda
-        (∈∈ₛ {a = y} {b = defSet (atom mₐ)} .snd y∈ₛ)
-      sub₂ : ⟨ ⟪ A ⟫↪ mₐ ⊆ defSet (atom mₐ) ⟩
-      sub₂ y y∈ₛ =
-        let y∈a     = ∈∈ₛ {a = y} {b = ⟪ A ⟫↪ mₐ} .snd y∈ₛ
-            y∈A     = Atrans {x = ⟪ A ⟫↪ mₐ} {y = y} y∈a mₐ-as
-```
-
-<!--en-->
-To conclude, the index `m` just obtained must actually satisfy the atom at itself. Transporting `y∈a` backwards along the fiber path puts membership inside `⟪ A ⟫↪ mₐ`, and `atom-mem`, read in the reverse direction via `sym`, converts that into a proof of `smallSat (atom mₐ) m`. The final transport along `q` lands in `defSet (atom mₐ)`. Both inclusions together give the equality of sets. Note how every transport here moves a *proof* along a path of sets or of propositions, never building new data.
-<!--zh-->
-收尾时，刚得到的索引 `m` 必须确实在自身处满足该原子。沿纤维路径反向搬运 `y∈a` 把成员关系放进 `⟪ A ⟫↪ mₐ` 之内，`atom-mem` 经 `sym` 反向读出，把它转换为 `smallSat (atom mₐ) m` 的证明。最后沿 `q` 的搬运落在 `defSet (atom mₐ)` 中。两个包含合起来给出集合的相等。注意这里的每个移送都在沿集合或命题的路径搬运**证明**，从不制造新数据。
-<!--ja-->
-締めくくりに、得られた添字 `m` が実際に自身で原子式を満たすことを示す。ファイバーの経路に沿って `y∈a` を逆向きに輸送すると所属が `⟪ A ⟫↪ mₐ` の内側に入り、`atom-mem` を `sym` で逆向きに読んで、それが `smallSat (atom mₐ) m` の証明に変わる。最後の `q` に沿った輸送が `defSet (atom mₐ)` に着地する。両方の包含で、集合の等しさが得られる。ここでの輸送はどれも、集合や命題の経路に沿って**証明**を運ぶもので、新しいデータを作ることはない。
-<!--/-->
-
-```agda
-            (m , q) = ∈-asFiber {a = y} {b = A} y∈A
-        in subst (λ v → ⟨ v ∈ₛ defSet (atom mₐ) ⟩) q
-             (∈∈ₛ {a = ⟪ A ⟫↪ m} {b = defSet (atom mₐ)} .fst
-               (subst ⟨_⟩ (sym (atom-mem mₐ m))
-                 (subst (λ v → ⟨ v ∈ˢ ⟪ A ⟫↪ mₐ ⟩) (sym q) y∈a)))
-```
-
-<!--en-->
-With the equality in hand, membership in `Def` is one truncation away. Given `a ∈ˢ A`, the fiber decomposition of that membership provides an index `mₐ` with `⟪ A ⟫↪ mₐ ≡ a`; since the fiber is data here, the pair can be opened with `let` and `mₐ` named.
-<!--zh-->
-有了这个等式，距 `Def` 的成员关系只剩一次截断。给定 `a ∈ˢ A`，该成员关系的纤维分解提供索引 `mₐ`，满足 `⟪ A ⟫↪ mₐ ≡ a`；由于此处纤维是数据，可以用 `let` 打开对子并命名 `mₐ`。
-<!--ja-->
-この等式が手に入れば、`Def` への所属まであと切断一つである。`a ∈ˢ A` が与えられれば、その所属のファイバー分解は `⟪ A ⟫↪ mₐ ≡ a` を満たす添字 `mₐ` を与える。ここではファイバーがデータなので、`let` で対を開き `mₐ` に名前を付けられる。
-<!--/-->
-
-```agda
+      sub₂ : (y : S) → y ∈ᵗ ⟪ A ⟫↪ mₐ → y ∈ᵗ defSet (atom mₐ)
+      sub₂ y y∈a = ∣ (m , s) , q ∣♯
         where
-        mₐ-as : ⟨ ⟪ A ⟫↪ mₐ ∈ˢ A ⟩
-        mₐ-as = ∈∈ₛ {a = ⟪ A ⟫↪ mₐ} {b = A} .snd (∈ₛ⟪ A ⟫↪ mₐ)
-
-    A⊆Def : (a : S) → ⟨ a ∈ˢ A ⟩ → ⟨ a ∈ˢ Def ⟩
-    A⊆Def a a∈ =
 ```
 
 <!--en-->
-The element `defSet (atom mₐ)` of `Def` equals `⟪ A ⟫↪ mₐ`, and composing that equality with the fiber path `q` gives `defSet (atom mₐ) ≡ a`. Wrapping the pair of a formula and this equality in the truncation `∣_∣₁` produces exactly what membership in `Def` demands: a formula whose defined subset is `a`, merely. Thus every element of `A` survives into `Def`, and with the previous section the operator only refines.
+Since `⟪ A ⟫↪ mₐ`{.Agda} belongs to `A`{.Agda}, its member `y`{.Agda} belongs to `A`{.Agda}.
 <!--zh-->
-`Def` 的元素 `defSet (atom mₐ)` 等于 `⟪ A ⟫↪ mₐ`，与纤维路径 `q` 复合得 `defSet (atom mₐ) ≡ a`。把「一个公式加上这条等式」用截断 `∣_∣₁` 包装，恰好给出 `Def` 的成员关系所要求的：一个其定义出的子集为 `a` 的公式，仅仅存在。于是 `A` 的每个元素都进入 `Def`，结合上一节，该算子只作精化。
+由于 `⟪ A ⟫↪ mₐ`{.Agda} 属于 `A`{.Agda}，它的成员 `y`{.Agda} 属于 `A`{.Agda}。
 <!--ja-->
-`Def` の要素 `defSet (atom mₐ)` は `⟪ A ⟫↪ mₐ` と等しく、その等しさとファイバーの経路 `q` を合成すれば `defSet (atom mₐ) ≡ a` が得られる。論理式とこの等式の対を切断 `∣_∣₁` で包むと、`Def` への所属が要求するもの、つまり定義した部分集合が `a` であるような論理式が「だけ」存在することが、ちょうど得られる。こうして `A` のすべての要素は `Def` に残り、前節と合わせて、この演算子は精化だけを行う。
+`⟪ A ⟫↪ mₐ`{.Agda} は `A`{.Agda} に属するので、その成員 `y`{.Agda} は `A`{.Agda} に属する。
 <!--/-->
 
 ```agda
-      let (mₐ , q) = ∈-asFiber {a = a} {b = A} a∈
-      in ∣ atom mₐ , defSet-atom≡ mₐ ∙ q ∣₁
+        y∈A : y ∈ᵗ A
+        y∈A = Atrans {x = ⟪ A ⟫↪ mₐ} {y = y} y∈a (member A mₐ)
 ```
 
 <!--en-->
-### Definability read from outside
-
-One consequence deserves its own name, because the constructible-stage proofs lean on it repeatedly. Membership in `defSet φ` is a statement of the *inner* world `(A, ∈)`, and the arguments to come are conducted in the ambient hierarchy. For a Δ₀ formula the two readings agree, which is the absoluteness theorem; what remains is bookkeeping, since absoluteness is stated over the members of the class while `defSet` is stated over the small index type. Relabelling closes that gap, and the whole proof is a three-step path: the specification of `defSet`, then the relabelling of the formula, then absoluteness.
-
-`A` must be transitive for this, which is why the lemma lives in this submodule; every stage of the tower is.
+As before, `∈-asFiber`{.Agda} gives the index `m`{.Agda} of `y`{.Agda} and the path `q`{.Agda}.
 <!--zh-->
-### 从外部读可定义性
-
-有一条推论值得单独命名，因为可构造层的证明要反复倚重它。属于 `defSet φ` 是**内层**世界 `(A, ∈)` 中的陈述，而接下来的论证都在外围层级进行。对 Δ₀ 公式，两种读法一致，这就是绝对性定理；其余的只是层级核对，因为绝对性对类的成员关系陈述，而 `defSet` 对小索引类型陈述。重标正是为了消除这道层级差异，整个证明分三步：`defSet` 的规格、公式的重标、然后绝对性。
-
-这需要 `A` 传递，故本引理归入这个子模块；塔的每层都传递。
+和之前一样，`∈-asFiber`{.Agda} 给出 `y`{.Agda} 的索引 `m`{.Agda} 与路径 `q`{.Agda}。
 <!--ja-->
-### 外部から読む定義可能性
-
-名前を与える価値のある帰結が一つある。構成可能性の段階の証明はこれに繰り返し依拠するからである。`defSet φ` への所属は**内側**の世界 `(A, ∈)` での命題であるが、これからの議論は周囲の階層で行われる。Δ₀ 論理式については二つの読みが一致する。これが絶対性定理である。絶対性はクラスの要素について述べられる一方、`defSet` は小さな索引型について述べられるので、残るのはそのずれの処理だけである。定数の改名がこのずれを埋め、証明全体は三段階の経路になる。`defSet` の仕様、論理式の改名、そして絶対性である。
-
-このためには `A` が推移的でなければならず、だからこそこの補題はこのこの議論に置かれている。階層のどの段階も推移的である。
+先と同様に、`∈-asFiber`{.Agda} が `y`{.Agda} の添字 `m`{.Agda} とパス `q`{.Agda} を与える。
 <!--/-->
 
+```agda
+        m : ⟪ A ⟫
+        m = ∈-asFiber y∈A .fst
+        q : ⟪ A ⟫↪ m ≡ y
+        q = ∈-asFiber y∈A .snd
+```
+
 <!--en-->
-The absoluteness module is instantiated at the ambient structure, the class `M`, and the transitivity hypothesis, yielding the restricted structure `Abs.𝒮M`, the outer satisfaction `Abs.⊨ᵛ`, and the Δ₀ absoluteness `Abs.abs₀`. The statement takes a witness `d` certifying that `φ` is Δ₀, and asserts a path of propositions: membership of `⟪ A ⟫↪ m` in `defSet φ` equals the satisfaction of `mapFo ι φ` in the *ambient* structure at the environment `⟪ A ⟫↪ m ∷ []`. The formula on the right has its constants mapped through `ι`, so it is a formula over the ambient carrier naming members of `A`.
+The atom is satisfied at `m`{.Agda}, because `y`{.Agda} belongs to `⟪ A ⟫↪ mₐ`{.Agda}, and `sat←`{.Agda} gives the small copy.
 <!--zh-->
-绝对性模块在外围结构、类 `M` 与传递性前提上实例化，得到限制结构 `Abs.𝒮M`、外层满足 `Abs.⊨ᵛ` 与 Δ₀ 绝对性 `Abs.abs₀`。该陈述取一条证明 `φ` 是 Δ₀ 的见证 `d`，并断言命题之间的路径：`⟪ A ⟫↪ m` 属于 `defSet φ` 这一命题，等于公式 `mapFo ι φ` 在**外围**结构中于环境 `⟪ A ⟫↪ m ∷ []` 处的满足。右边的公式把常元经 `ι` 映射，因而是外围载体上的、指称 `A` 元素的公式。
+原子公式在 `m`{.Agda} 处被满足，因为 `y`{.Agda} 属于 `⟪ A ⟫↪ mₐ`{.Agda}，`sat←`{.Agda} 给出小副本。
 <!--ja-->
-絶対性のモジュールは、周囲の構造、クラス `M`、推移性の仮定の上で具体化され、制限された構造 `Abs.𝒮M`、外側の充足 `Abs.⊨ᵛ`、そして Δ₀ 絶対性 `Abs.abs₀` を与える。この命題は、`φ` が Δ₀ であることを証明する証拠 `d` を取り、命題としての経路を主張する。`⟪ A ⟫↪ m` が `defSet φ` に属するという命題は、論理式 `mapFo ι φ` が**周囲**の構造で環境 `⟪ A ⟫↪ m ∷ []` のもとで充足されることと等しいのである。右辺の論理式は定数を `ι` を通して写すので、`A` の要素を名指す、周囲の台の上の論理式になる。
+`y`{.Agda} が `⟪ A ⟫↪ mₐ`{.Agda} に属するので原子は `m`{.Agda} で充足され、`sat←`{.Agda} が小さな複製を与える。
+<!--/-->
+
+```agda
+        s : ⟨ smallSat (atom mₐ) m ⟩
+        s = sat← (atom mₐ) m (subst (_∈ᵗ ⟪ A ⟫↪ mₐ) (sym q) y∈a)
+```
+
+<!--en-->
+**Lemma** (`A⊆Def`{.Agda}) If `A`{.Agda} is transitive, every member of `A`{.Agda} belongs to `Def`{.Agda}. A member `a`{.Agda} of `A`{.Agda} has an index `mₐ`{.Agda} in the presentation, and the atom `atom mₐ`{.Agda} defines `a`{.Agda} by `defSet-atom≡`{.Agda}.
+<!--zh-->
+**引理** (`A⊆Def`{.Agda}) 若 `A`{.Agda} 传递，则 `A`{.Agda} 的每个成员都属于 `Def`{.Agda}。`A`{.Agda} 的成员 `a`{.Agda} 在呈现中有索引 `mₐ`{.Agda}，原子公式 `atom mₐ`{.Agda} 由 `defSet-atom≡`{.Agda} 定义 `a`{.Agda}。
+<!--ja-->
+**補題** (`A⊆Def`{.Agda}) `A`{.Agda} が推移的なら、`A`{.Agda} の各成員は `Def`{.Agda} に属する。`A`{.Agda} の成員 `a`{.Agda} は提示に添字 `mₐ`{.Agda} をもち、原子論理式 `atom mₐ`{.Agda} が `defSet-atom≡`{.Agda} により `a`{.Agda} を定義する。
+<!--/-->
+
+```agda
+    A⊆Def : (a : S) → a ∈ᵗ A → a ∈ᵗ Def
+    A⊆Def a a∈ = ∣ atom (∈-asFiber a∈ .fst) , defSet-atom≡ (∈-asFiber a∈ .fst) ∙ ∈-asFiber a∈ .snd ∣♯
+```
+
+<!--en-->
+The reading in the induced structure and the reading in the hierarchy agree on `Δ₀`{.Agda} formulas, because `A`{.Agda} is transitive. This is the absoluteness of `Δ₀`{.Agda} formulas for the class `M`{.Agda}, which the module `FOL.Absoluteness.Single`{.Agda} proves. We name its instance `Abs`{.Agda}.
+<!--zh-->
+由于 `A`{.Agda} 传递，诱导结构中的读法与累积层级中的读法在 `Δ₀`{.Agda} 公式上一致。这是 `Δ₀`{.Agda} 公式对类 `M`{.Agda} 的绝对性，由模块 `FOL.Absoluteness.Single`{.Agda} 证明。我们把它的实例命名为 `Abs`{.Agda}。
+<!--ja-->
+`A`{.Agda} が推移的なので、誘導された構造での読みと階層での読みは `Δ₀`{.Agda} の論理式で一致する。これはクラス `M`{.Agda} についての `Δ₀`{.Agda} 論理式の絶対性であり、モジュール `FOL.Absoluteness.Single`{.Agda} が証明する。その実例を `Abs`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
     module Abs = FOL.Absoluteness.Single 𝒮ᵥ M Atrans
-
-    abs-defSet : (φ : Formula ⟪ A ⟫ 1) → Δ₀ φ → (m : ⟪ A ⟫)
-               → (⟪ A ⟫↪ m ∈ˢ defSet φ)
-                 ≡ ((⟪ A ⟫↪ m ∷ []) Abs.⊨ᵛ (mapFo ι φ))
-    abs-defSet φ d m =
 ```
 
 <!--en-->
-The proof concatenates three paths. First, `defSet-mem` reads membership in the definable subset as inner satisfaction of `φ` at `ι m`. Second, `⊨-map` (in the symmetric direction, hence `sym`) says that relabelling the constants through `ι` does not change the truth value, because `ι` is precisely the constant interpretation of the inner world; what remains is inner satisfaction of the relabelled formula `mapFo ι φ`. Third, `abs₀` transports inner satisfaction of that Δ₀ formula to outer satisfaction in the ambient structure, this being the only step that uses transitivity. The result lets later chapters treat membership in a definable subset as an ambient, not merely inner, statement.
+**Lemma** (`abs-defSet`{.Agda}) For a `Δ₀`{.Agda} formula `φ`{.Agda}, membership in the defined subset agrees with satisfaction in the hierarchy, after the constants of `φ`{.Agda} are replaced by the sets that they denote (`mapFo ι φ`{.Agda}).
 <!--zh-->
-证明复合三条路径。第一，`defSet-mem` 把可定义子集中的成员关系读作 `φ` 在 `ι m` 处的内层满足。第二，`⊨-map` (取对称方向，故有 `sym`) 说经 `ι` 改名常元不改变真值，因为 `ι` 恰是内层世界的常元解释；剩下的是改名后公式 `mapFo ι φ` 的内层满足。第三，`abs₀` 把这条 Δ₀ 公式的内层满足搬运为外围结构中的外层满足，这也是唯一用到传递性的一步。此结果让后续章节可以把可定义子集中的成员关系当作环境层面的陈述，而不只是内层陈述。
+**引理** (`abs-defSet`{.Agda}) 对 `Δ₀`{.Agda} 公式 `φ`{.Agda}，属于所定义的子集，与在累积层级中的满足关系一致，只需把 `φ`{.Agda} 的常元换成它们所指称的集合 (`mapFo ι φ`{.Agda})。
 <!--ja-->
-証明は三つの経路を連結する。第一に、`defSet-mem` は定義可能部分集合への所属を、`ι m` における `φ` の内側の充足として読む。第二に、`⊨-map` (対称の方向なので `sym`) は、定数を `ι` を通して改名しても真理値が変わらないと言う。`ι` が内側の世界の定数の解釈にほかならないからである。残るのは、改名された論理式 `mapFo ι φ` の内側の充足である。第三に、`abs₀` がその Δ₀ 論理式の内側の充足を、周囲の構造での外側の充足へ輸送する。推移性を使うのはこの一段階だけである。この結果により、後の章は定義可能部分集合への所属を、内側だけではなく周囲の命題として扱える。
+**補題** (`abs-defSet`{.Agda}) `Δ₀`{.Agda} の論理式 `φ`{.Agda} について、定義された部分集合への帰属は、`φ`{.Agda} の定数をそれが指す集合に置き換えた (`mapFo ι φ`{.Agda}) 上での階層での充足と一致する。
 <!--/-->
 
 ```agda
+    abs-defSet : (φ : Formula ⟪ A ⟫ 1) → Δ₀ φ → (m : ⟪ A ⟫)
+               → (⟪ A ⟫↪ m ∈ˢ defSet φ)
+                 ≡ ((⟪ A ⟫↪ m ∷ []) Abs.⊨ᵛ (mapFo ι φ))
+```
+
+<!--en-->
+**Proof** The equality is a chain of three. First, `defSet-mem`{.Agda} identifies membership with satisfaction in the induced structure. Second, `⊨-map`{.Agda} identifies satisfaction of `φ`{.Agda} with satisfaction of `mapFo ι φ`{.Agda}, whose constants are the members themselves. Third, `Abs.abs₀`{.Agda} transfers the satisfaction of the `Δ₀`{.Agda} formula `mapΔ₀ ι d`{.Agda} from the induced structure to the hierarchy.
+<!--zh-->
+**证明** 这个等式是三步的链。第一步，`defSet-mem`{.Agda} 把属于关系等同于诱导结构中的满足关系。第二步，`⊨-map`{.Agda} 把 `φ`{.Agda} 的满足关系等同于 `mapFo ι φ`{.Agda} 的满足关系，后者的常元就是这些成员本身。第三步，`Abs.abs₀`{.Agda} 把 `Δ₀`{.Agda} 公式 `mapΔ₀ ι d`{.Agda} 的满足关系从诱导结构传到累积层级。
+<!--ja-->
+**証明** 等式は三段の連鎖である。第一に、`defSet-mem`{.Agda} が帰属を誘導された構造での充足と同一視する。第二に、`⊨-map`{.Agda} が `φ`{.Agda} の充足を、定数が成員そのものである `mapFo ι φ`{.Agda} の充足と同一視する。第三に、`Abs.abs₀`{.Agda} が `Δ₀`{.Agda} 論理式 `mapΔ₀ ι d`{.Agda} の充足を、誘導された構造から階層へ移す。
+<!--/-->
+
+```agda
+    abs-defSet φ d m =
         defSet-mem φ m
       ∙ sym (⊨-map Abs.𝒮M ι id φ (ι m ∷ []))
       ∙ Abs.abs₀ (mapΔ₀ ι d) (ι m ∷ [])
 ```
+
 </div>
 </details>
 
@@ -561,13 +740,13 @@ The proof concatenates three paths. First, `defSet-mem` reads membership in the 
 <!--en-->
 ## Recap
 
-`Def A` is the set of subsets of `A` definable in the inner world `(A, ∈)` with parameters from `A`: syntax as index set, inner satisfaction for meaning, and essential smallness supplying the required universe level. The specification `defSet-mem`{.Agda} states directly what "definable" means, and the operator only refines: `A ⊆ Def A` under transitivity (`A⊆Def`{.Agda}), and members of `Def A` are subsets of `A` (`Def∋⊆A`{.Agda}). The next chapter iterates this step into a universe.
+For a set `A`{.Agda}, the formulas with constants from the presentation `⟪ A ⟫`{.Agda} are read in the structure that membership induces on `A`{.Agda} (`𝒮M`{.Agda}). Null resizing gives their truth values small copies (`⊨ᵐ-small`{.Agda}), so each formula defines a subset (`defSet`{.Agda}) and the subsets form a set (`Def`{.Agda}). The membership theorem `defSet-mem`{.Agda} identifies membership in a defined subset with satisfaction, every defined subset lies in `A`{.Agda} (`defSet⊆A`{.Agda}, `Def∋⊆A`{.Agda}), and `A`{.Agda} is defined by the true formula (`defSet⊤≡A`{.Agda}). When `A`{.Agda} is transitive, `A`{.Agda} is included in `Def`{.Agda} (`A⊆Def`{.Agda}), and for `Δ₀`{.Agda} formulas the induced reading agrees with the reading in the hierarchy (`abs-defSet`{.Agda}). The next chapter applies `Def`{.Agda} stage by stage to build the [constructible hierarchy]{.term-ref #constructible-hierarchy}.
 <!--zh-->
 ## 小结
 
-`Def A` 是内层世界 `(A, ∈)` 中由带 `A` 中参数的公式定义出的 `A` 的子集之集：语法充作索引集，内层满足给出含义，本质小性保证所需的宇宙层级。规格 `defSet-mem`{.Agda} 直接陈述「可定义」的含义，而算子只作精化：传递性下 `A ⊆ Def A` (`A⊆Def`{.Agda})，且 `Def A` 的元素都是 `A` 的子集 (`Def∋⊆A`{.Agda})。下一章把这一步迭代成一个宇宙。
+对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题降级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐[层]{.term-ref #stage}应用 `Def`{.Agda} 来构造[可构造层级]{.term-ref #constructible-hierarchy}。
 <!--ja-->
 ## まとめ
 
-`Def A` は、内側の世界 `(A, ∈)` で `A` からのパラメータ付きの論理式によって定義される `A` の部分集合の集合である。構文が索引集合として働き、内側の充足が意味を与え、本質的小ささが必要な宇宙レベルを賄う。仕様 `defSet-mem`{.Agda} は「定義可能」の意味を直接述べ、この演算子は精化だけを行う。推移性の下では `A ⊆ Def A` (`A⊆Def`{.Agda}) であり、`Def A` の要素は `A` の部分集合である (`Def∋⊆A`{.Agda})。次の章はこの一歩を宇宙へと反復する。
+集合 `A`{.Agda} について、提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式は、帰属関係が `A`{.Agda} の上に誘導する構造 (`𝒮M`{.Agda}) の中で読まれる。零化命題リサイズがそれらの真理値に小さな複製を与える (`⊨ᵐ-small`{.Agda}) ので、各論理式は部分集合を定義し (`defSet`{.Agda})、それらの部分集合は集合をなす (`Def`{.Agda})。帰属関係の定理 `defSet-mem`{.Agda} は、定義された部分集合への帰属を充足と同一視し、定義された部分集合はどれも `A`{.Agda} に含まれ (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})、`A`{.Agda} は真の論理式で定義される (`defSet⊤≡A`{.Agda})。`A`{.Agda} が推移的なら `A`{.Agda} は `Def`{.Agda} に含まれ (`A⊆Def`{.Agda})、`Δ₀`{.Agda} の論理式については誘導された構造での読みが階層での読みと一致する (`abs-defSet`{.Agda})。次章は `Def`{.Agda} を段階ごとに適用して[構成可能階層]{.term-ref #constructible-hierarchy}を作る。
 <!--/-->

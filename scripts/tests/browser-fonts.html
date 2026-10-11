@@ -9,10 +9,10 @@ body{padding:2rem}table{width:auto}td,th{padding:1rem}.large{font-size:64px}
 <h1 id="test-status">RUNNING</h1>
 <button id="theme-toggle">Theme</button>
 <table><tr><th>Original JuliaMono</th><th>Two-cluster font correction</th></tr>
-<tr class="large"><td class="compare-original" contenteditable="false">⇒̇ ¬̇</td><td class="sample">⇒̇ ¬̇</td></tr>
+<tr class="large"><td class="compare-original" contenteditable="false">⇒̇ ¬̇ ⇒̃ ¬̃</td><td class="sample">⇒̇ ¬̇ ⇒̃ ¬̃</td></tr>
 <tr><td class="compare-original" contenteditable="false">φ ⇒̇ ¬̇ ψ</td><td class="sample">φ ⇒̇ ¬̇ ψ</td></tr></table>
 <article>
-<p id="inline"><code class="Agda">φ ⇒̇ ¬̇ ψ ∧̇ ∨̇ ∈̇ ∀̇ ⇒ ¬ _⇒̇_ ¬̇_</code></p>
+<p id="inline"><code class="Agda">φ ⇒̇ ¬̇ ψ ∧̇ ∨̇ ∈̇ ∀̇ ⇒ ¬ _⇒̇_ ¬̇_ ⇒̃ ¬̃ ∧̃ ∀̃</code></p>
 <pre class="Agda" id="code"><a class="Function" href="#definition" data-name="_⇒̇_">_⇒̇_</a> <a class="Module" href="#module">FOL.Syntax</a> : Type</pre>
 <p><a id="internal" href="#inline">Internal navigation</a> · <a id="external" href="https://github.com/BedrockInstitute/Bedrock">External navigation</a></p>
 <div id="dynamic"></div><pre id="report"></pre>
@@ -23,10 +23,10 @@ window.addEventListener('load', async()=>{
   const settle=()=>new Promise(r=>setTimeout(r,30));
   try{
     await document.fonts.ready;
-    check('dedicated font loaded',document.fonts.check('16px "Bedrock Dotted Operators"','⇒̇ ¬̇'));
+    check('dedicated font loaded',document.fonts.check('16px "Bedrock Dotted Operators"','⇒̇ ¬̇ ⇒̃ ¬̃'));
     const code=document.querySelector('#inline');
-    check('source text unchanged',code.textContent==='φ ⇒̇ ¬̇ ψ ∧̇ ∨̇ ∈̇ ∀̇ ⇒ ¬ _⇒̇_ ¬̇_');
-    check('only exact two clusters styled',code.querySelectorAll('.dotted-operator').length===4&&[...document.querySelectorAll('.dotted-operator')].every(e=>['⇒̇','¬̇'].includes(e.textContent)));
+    check('source text unchanged',code.textContent==='φ ⇒̇ ¬̇ ψ ∧̇ ∨̇ ∈̇ ∀̇ ⇒ ¬ _⇒̇_ ¬̇_ ⇒̃ ¬̃ ∧̃ ∀̃');
+    check('only exact marked clusters styled',code.querySelectorAll('.dotted-operator').length===6&&[...document.querySelectorAll('.dotted-operator')].every(e=>['⇒̇','¬̇','⇒̃','¬̃'].includes(e.textContent)));
     check('one wrapper per cluster',!document.querySelector('.dotted-operator .dotted-operator'));
     const link=document.querySelector('#code a');
     check('definition target unchanged',link.getAttribute('href')==='#definition'&&link.dataset.name==='_⇒̇_'&&link.textContent==='_⇒̇_');
@@ -45,7 +45,7 @@ window.addEventListener('load', async()=>{
       document.documentElement.className='theme-'+theme;
       const internal=getComputedStyle(document.querySelector('#internal')).color;
       const external=getComputedStyle(document.querySelector('#external')).color;
-      check(theme+' ordinary links share rose',internal===external&&internal===(theme==='light'?'rgb(165, 50, 104)':'rgb(237, 159, 189)'));
+      check(theme+' ordinary links share violet',internal===external&&internal===(theme==='light'?'rgb(114, 68, 183)':'rgb(186, 139, 234)'));
       check(theme+' code colours remain distinct',internal!==getComputedStyle(link).color&&internal!==getComputedStyle(document.querySelector('.Module')).color);
       const l=luminance(internal),b=luminance(getComputedStyle(document.body).backgroundColor);
       check(theme+' link text contrast >= 4.5', (Math.max(l,b)+.05)/(Math.min(l,b)+.05)>=4.5);

@@ -12,264 +12,179 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+This chapter defines, by recursion on a formula, the set `Sat`{.Agda} of environments over a constructible set that satisfy the formula, cutting it by separation from the set of all environments of the right length. It states the membership condition of `Sat`{.Agda} for each of the ten formula constructors, with the atoms and falsity handled directly and each compound formula determined by the sets of its immediate subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+本章沿公式递归地定义 `Sat`{.Agda}，即某个可构造集合上满足该公式的环境之集，它由分离公理从相应长度的全体环境之集中截出。本章对公式的十种构造子分别陈述 `Sat`{.Agda} 的成员条件：原子公式与假直接处理，复合公式则由其直接子公式的集合决定。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+本章は論理式に関する再帰で、構成可能集合上でその論理式を充足する環境の集合 `Sat`{.Agda} を定義する。この集合は、適切な長さの全環境の集合から分出公理によって切り出される。論理式の十種の構成子のそれぞれについて `Sat`{.Agda} の所属条件を述べる。原子論理式と矛盾は直接扱い、複合論理式はその直接の部分式の集合によって定まる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Satisfaction {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Coding.Satisfaction {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
         ; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Axioms.Full {ℓ} lem using ( hasSeparationL )
-open import L.Coding.Model {ℓ} using ( appAt; appAt-adequate )
-open import L.Coding.Expressions {ℓ} using ( consAtL; numL )
-open import L.Coding.EnvironmentSet {ℓ} lem using ( envSet )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Constructions {ℓ} Ω♯r using ( #_ )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
+open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; nn )
+open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 ```
 
 <!--en-->
+## Describing satisfaction inside the model
 
-Given a set `B` in `L` and a formula, we construct the set of environments over `B` that satisfy that formula. The construction proceeds by recursion on the formula: for a compound formula the set is determined by the sets of its immediate subformulas, while the atoms and falsity are handled directly. In every case the set is obtained by separation, from the set of all length-`n` environments over `B`, of those whose entries meet a describing condition. The membership equations of the resulting sets describe the ten formula constructors.
-
-The recursion being on a meta-language formula shapes every step. Agda can inspect the formula, so each step may name the sets produced at the subformulas as constants of the describing condition, and the object language never has to quantify over a code. The atoms are correspondingly short: a meta-language term is visibly a variable or a constant, so reading its value has one case rather than the two that a coded clause must distinguish.
+The set of environments that satisfy a formula must be an element of the constructible universe, so it is obtained by separation, and separation needs a formula of the object language that describes the environments to keep. For each formula `φ`{.Agda} of the metatheory we write such a description, a formula with one free variable standing for the environment. The recursion is on `φ`{.Agda} itself, a formula of the metatheory. Agda can inspect it, so the description of a compound formula may name the sets produced for its immediate subformulas as constants, and the object language never quantifies over codes of formulas. For the same reason a term is visibly a variable or a constant, and reading its value is a matter of these two cases.
 <!--zh-->
+## 在模型内部描述满足关系
 
-给定 `L` 中的集合 `B` 和一条公式，我们构造 `B` 上满足该公式的环境所组成的集合。构造沿公式递归进行：复合公式的集合由其直接子公式的集合确定，而原子与假则被直接处理。无论哪种情形，集合都由分离得到：从「`B` 上长度 `n` 的全部环境」这个集合中，保留条目满足描述条件的那些。所得集合的成员关系等式逐一描述十个公式构造子。
-
-递归沿元语言的公式进行，这一点决定了每个步骤的形状。Agda 可以检查这条公式，因此每一步都能把子公式处已产出的集合作为描述条件的常元点名，而对象语言始终不必对码作量化；于是每一步都只是一次分离。原子情形也相应简短：元语言的词项一眼可辨是变元还是常元，读取其取值只需一种情形，而非码化子句必须区分的两种。
+满足某条公式的环境之集必须是可构造宇宙的元素，所以它由分离公理得到，而分离需要一条对象语言的公式来描述要保留哪些环境。对元理论中的每条公式 `φ`{.Agda}，我们写出这样的描述，它是带一个自由变元的公式，该变元代表环境。递归作用于 `φ`{.Agda} 本身，它是元理论中的公式。Agda 可以检查它的结构，所以复合公式的描述可以把其直接子公式所产生的集合当作常元来命名，对象语言无需对公式的码量化。同样的原因使一个项显然要么是变元，要么是常元，读取它的值就只需处理这两种情形。
 <!--ja-->
+## モデルの内部で充足を記述する
 
-`L` の集合 `B` と論理式を与え、その論理式を充足する `B` 上の環境の集合を構成する。構成は論理式の上の再帰として進む。複合の論理式の集合は直接の部分式の集合によって定まり、原子と偽はそれぞれ直接に扱われる。いずれの場合も、集合は分出によって得られる。すなわち、「`B` 上の長さ `n` のすべての環境」という集合から、記述の条件を満たすものを残すのである。得られる集合の所属の等式は十の論理式構成子を記述する。
-
-再帰がメタ言語の論理式の上にあることが、すべての段階の形を決める。Agda は論理式を検査できるので、各段階は部分式で作られた集合を記述の条件の定数として名指せる。対象言語が符号を量化する必要は一度も生じない。したがって各段階は一度の分出であり、原子の場合が短いのも同じ理由からである。メタ言語の項は変数か定数かが目に見えているため、値の読み取りは場合を一つしか持たない。符号化された節が区別しなければならない二場合と比べてのことである。
+論理式を充足する環境の集合は構成可能宇宙の要素でなければならないので、分出によって得られ、分出には残す環境を記述する対象言語の論理式が要る。メタ理論の各論理式 `φ`{.Agda} に対して、そのような記述を書く。それは自由変数を一つもつ論理式で、その変数が環境を表す。再帰は `φ`{.Agda} 自身に関するもので、`φ`{.Agda} はメタ理論の論理式である。Agda はそれを検査できるので、複合論理式の記述は、直接の部分式に対して作った集合を定数として名指してよく、対象言語が論理式の符号を量化することはない。同じ理由で、項は明らかに変数か定数であり、その値を読むにはこの二つの場合を扱えばよい。
 <!--/-->
 
 <!--en-->
-The construction is carried out under excluded middle at the successor of the model level. Its formulas belong to the language of set theory, with equality, membership, the three binary connectives, falsity, and bounded and unbounded quantifiers.
+Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨_`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-构造假设模型层级的后继处成立排中律。所处理的是集合论语言的公式，包含相等、成员关系、三个二元联结词、假，以及有界与无界量词。
+描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨_`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-構成は、モデルのレベルの後続での排中律を仮定する。扱うのは集合論の言語の論理式で、相等、所属、三つの二項結合子、偽、有界および非有界の量化子を含む。
-<!--/-->
-
-<!--en-->
-Satisfaction will be read in the constructible substructure of the cumulative hierarchy. Formula absoluteness supplies that restricted reading, while ordered pairs encode the graphs used as environments.
-<!--zh-->
-满足关系将在累积层级的可构造子结构中读取。公式绝对性提供这种限制结构中的读法，有序对则编码充当环境的图。
-<!--ja-->
-充足は、累積階層の構成可能部分構造で読み取る。論理式の絶対性がその制限された読み方を与え、順序対が環境として用いるグラフを符号化する。
-<!--/-->
-
-<!--en-->
-For each formula, separation cuts its satisfaction set out of the set of coded environments. The formulas `appAt`{.Agda} and `consAtL`{.Agda} describe lookup in an environment graph and extension by one value; `envSet`{.Agda} supplies all environments of the required length.
-<!--zh-->
-对每条公式，分离从编码环境集里截出其满足集合。公式 `appAt`{.Agda} 与 `consAtL`{.Agda} 分别描述环境图中的查找和添入一个值后的扩展；`envSet`{.Agda} 给出所需长度的全部环境。
-<!--ja-->
-各論理式について、分出によって符号化環境の集合から充足集合を切り出す。`appAt`{.Agda} と `consAtL`{.Agda} は、環境グラフでの参照と一つの値による拡張を記述し、`envSet`{.Agda} は必要な長さのすべての環境を与える。
-<!--/-->
-
-<!--en-->
-Existential clauses produce propositionally truncated witnesses. Finite indices are converted to natural numbers and then represented by von Neumann numerals inside the hierarchy.
-<!--zh-->
-存在子句给出命题截断下的见证。有限指标先化为自然数，再由层级内部的冯·诺伊曼数码表示。
-<!--ja-->
-存在の節は、命題的に切り詰められた証人を与える。有限添字は自然数へ変換され、階層内部のフォン・ノイマン数項で表される。
+記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨_`{.Agda} と書き、これは `L.Constructible`{.Agda} から取り込む共有の充足関係である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
+open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ}
 ```
 
 <!--en-->
-The hierarchy's numeral construction names those indices as sets. Opening the constructible truth-valued structure fixes the meaning of membership and satisfaction throughout the chapter.
+## Reading a term in an environment
+
+A description must say that a term has a given value in an environment. The environment is a set, the graph of pairs of an index with its value, sitting at a position of the context. A constant has itself as its value. A variable `var i`{.Agda} has the value `v`{.Agda} when the pair of the numeral of `i`{.Agda} and `v`{.Agda} belongs to the graph. The numeral of `i`{.Agda} as an element of the constructible structure is `nn (toℕ i)`{.Agda}, where `nn`{.Agda}, from the chapter on formula expressions, pairs the numeral `# k`{.Agda} with the proof that it is constructible.
 <!--zh-->
-层级的数码构造把这些指标命名为集合。打开可构造的真值结构后，本章中的成员关系与满足便有了固定含义。
+## 在环境中读取项
+
+描述必须说明一个项在某个环境中取给定的值。环境是一个集合，即「下标与其取值」之对的图，位于语境的某个位置。常元的值就是它自己。变元 `var i`{.Agda} 取值 `v`{.Agda}，当且仅当 `i`{.Agda} 的数码与 `v`{.Agda} 所成的对属于这个图。`i`{.Agda} 的数码作为可构造结构的元素，是 `nn (toℕ i)`{.Agda}；这里公式表达式那一章的 `nn`{.Agda} 把数码 `# k`{.Agda} 与它可构造的证明配成对。
 <!--ja-->
-階層の数項構成は、それらの添字を集合として名指す。構成可能な真理値構造を開くことで、本章を通じた所属と充足の意味が定まる。
+## 環境で項を読む
+
+記述は、項が環境で与えられた値をとることを述べなければならない。環境は集合であり、添字とその値の対のグラフで、文脈のある位置にある。定数の値はそれ自身である。変数 `var i`{.Agda} が値 `v`{.Agda} をとるのは、`i`{.Agda} の数項と `v`{.Agda} の対がグラフに属するときである。`i`{.Agda} の数項を構成可能構造の要素として表したものが `nn (toℕ i)`{.Agda} である。ここで論理式表現の章の `nn`{.Agda} は、数項 `# k`{.Agda} とその構成可能性の証明を組にする。
 <!--/-->
 
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-open InfinitySet using ( #_ )
-```
-
 <!--en-->
-The notation `_⊨_`{.Agda} below is satisfaction in the restricted constructible structure, evaluated under a finite environment vector.
+**Definition** (`tmIs`{.Agda}) The formula `tmIs t v e`{.Agda} says that the term `t`{.Agda} has, in the environment at position `e`{.Agda}, the value at position `v`{.Agda}. For a variable it is an existential: some `x`{.Agda} equals the numeral of the index, and the pair of `x`{.Agda} and the value belongs to the graph, as `appAt`{.Agda} reads it. The numeral enters through a bound variable because `appAt`{.Agda} takes positions of the context, not terms. For a constant the value position is identified with the constant.
 <!--zh-->
-下文的 `_⊨_`{.Agda} 表示限制可构造结构中的满足关系，并在有限环境向量下求值。
+**定义** (`tmIs`{.Agda}) 公式 `tmIs t v e`{.Agda} 说，项 `t`{.Agda} 在位置 `e`{.Agda} 处的环境中，取位置 `v`{.Agda} 处的值。对变元，它是一个存在命题：某个 `x`{.Agda} 等于下标的数码，并且 `x`{.Agda} 与该值所成的对属于这个图，对的读法由 `appAt`{.Agda} 给出。数码经由一个约束变元进入，因为 `appAt`{.Agda} 接受的是语境中的位置，而不是项。对常元，值的位置就与该常元等同。
 <!--ja-->
-以下の `_⊨_`{.Agda} は、有限環境ベクトルのもとで評価される、制限された構成可能構造の充足関係である。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-## Evaluating variables and constants
-
-A variable obtains its value from the environment at its index; a constant already names its value. Both facts are said inside the object language, because the describing conditions are formulas. The term reader `tmIs` says, of a value slot and an environment slot, that the environment assigns to the term the value at the value slot. For a constant this is the bare equation between the value slot and the constant. For a variable it is an existence statement: some carrier element equals the numeral of the index, and the application clause says that the pair of that index and the recorded value belongs to the graph of the environment recorded at the environment slot. Satisfaction judgments throughout are read in `L`.
-<!--zh-->
-## 变元与常元的求值
-
-变元从环境中取得其索引处的值；常元则直接指称自己的值。这两件事实必须在对象语言内部说出，因为描述条件本身是公式。词项读式 `tmIs` 说的是：在取值槽位与环境槽位之间，环境把该词项对应到取值槽位中的那个值。对常元，这就是取值槽位与常元之间的等式本身。对变元，这是一条存在陈述：载体的某个元素等于该索引的数码，而应用子句说，这个索引与所记录取值组成的对属于环境槽位处所记录环境的图。全章的满足判断都在 `L` 中读出。
-<!--ja-->
-## 変数と定数の評価
-
-変数の値はその添字に対応する環境の成分であり、定数は自らの値を指定している。この二つの事実は対象言語の内部で言われなければならない。記述の条件そのものが論理式だからである。項の読み `tmIs` は、値のスロットと環境のスロットについて、環境がその項を値のスロットの値に対応させることを述べる。定数なら、それは値のスロットと定数の間の等式そのものである。変数の場合は存在の主張になる。台のある要素が添字の数項に等しく、適用の節は、その添字と記録された値の対が、環境のスロットに記録された環境のグラフに属することを言う。充足の判断はすべて `L` の中で読まれる。
-<!--/-->
-
-```agda
-private
-  nn : ℕ → S
-  nn k = # k , numL k
-```
-
-<!--en-->
-The internal numerals pair the ambient von Neumann numerals with their constructibility proofs, so an index can be named inside `L` wherever it is needed.
-<!--zh-->
-内部数码把外围的冯·诺伊曼数码连同其可构造性证明配成对，于是索引在需要之处总能在 `L` 内部被点名。
-<!--ja-->
-内部の数項は、周囲のフォン・ノイマン数項にその構成可能性の証明を対にしたもので、添字は必要な場所でいつでも `L` の内部で名指せる。
+**定義** (`tmIs`{.Agda}) 論理式 `tmIs t v e`{.Agda} は、項 `t`{.Agda} が、位置 `e`{.Agda} の環境で、位置 `v`{.Agda} の値をとることを述べる。変数の場合は存在命題であり、ある `x`{.Agda} が添字の数項に等しく、`x`{.Agda} とその値の対がグラフに属する。その読み方は `appAt`{.Agda} が与える。数項が束縛変数を通して入るのは、`appAt`{.Agda} が項ではなく文脈の位置を受け取るからである。定数の場合は、値の位置がその定数と同一視される。
 <!--/-->
 
 ```agda
 tmIs : ∀ {n m} → Term S n → Fin m → Fin m → Formula S m
-```
-
-<!--en-->
-The reader takes a term, the slot holding the value of the term, and the slot holding the environment in which the term is read, and it returns a formula over environments of that length.
-<!--zh-->
-读式取一个词项、持有该词项取值的槽位、以及读取词项时所处环境的槽位，返回该长度环境上的一条公式。
-<!--ja-->
-読みは、項と、その項の値を収めるスロットと、項を読む環境を収めるスロットを受け取り、その長さの環境の上の論理式を返す。
-<!--/-->
-
-```agda
 tmIs (var i) v e =
   ∃̇ ((var zero ≐ con (nn (toℕ i))) ∧̇ appAt (suc e) zero (suc v))
-```
-
-<!--en-->
-For a variable, the clause says that some carrier element `x` equals the numeral of the index, and that the pair of that index and the value at the value slot belongs to the graph of the environment recorded at the environment slot. The equation only pins the index witness; the application clause carries the content.
-<!--zh-->
-对变元，子句说：载体的某个元素 `x` 等于该索引的数码，且「这个索引与取值槽位处的取值组成的对属于环境槽位处所记录环境的图」。等式只是钉住索引见证；携带内容的是应用子句。
-<!--ja-->
-変数の場合、この節は次のように述べる。台のある要素 `x` が添字の数項に等しく、その添字と値のスロットの値の対が、環境のスロットに記録された環境のグラフに属する、と。等式は添字の証人を釘付けにするだけで、内容を運ぶのは適用の節である。
-<!--/-->
-
-```agda
 tmIs (con c) v e = var v ≐ con c
 ```
 
 <!--en-->
-For a constant, no environment is consulted: the value slot is simply identified with the constant.
+The formula is faithful to the membership it expresses, in both directions.
+
+**Lemma** (`tmIs-var-in`{.Agda}) If the pair of the numeral of `i`{.Agda} and the set at position `v`{.Agda} belongs to the set at position `e`{.Agda}, then the environment `γ`{.Agda} satisfies `tmIs (var i) v e`{.Agda}.
 <!--zh-->
-对常元，无须考察环境：取值槽位就等同于该常元。
+这条公式在两个方向上都忠实于它所表达的成员关系。
+
+**引理** (`tmIs-var-in`{.Agda}) 若 `i`{.Agda} 的数码与位置 `v`{.Agda} 处的集合所成的对属于位置 `e`{.Agda} 处的集合，则环境 `γ`{.Agda} 满足 `tmIs (var i) v e`{.Agda}。
 <!--ja-->
-定数の場合、環境を調べる必要はない。値のスロットはその定数と同一視されるだけである。
+この論理式は、表現する所属に両方向で忠実である。
+
+**補題** (`tmIs-var-in`{.Agda}) `i`{.Agda} の数項と位置 `v`{.Agda} の集合の対が位置 `e`{.Agda} の集合に属するなら、環境 `γ`{.Agda} は `tmIs (var i) v e`{.Agda} を満たす。
 <!--/-->
 
 ```agda
 tmIs-var-in : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
-            → ⟨ pr (# (toℕ i)) ((lookup v γ) .fst) ∈ (lookup e γ) .fst ⟩
-            → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩
+            → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
+            → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
 ```
 
 <!--en-->
-The adequacy lemmas connect the formula with the ambient membership it encodes. Inward: if the environment at slot `e` contains the pair of the numeral `i` and the value at slot `v`, then `γ` satisfies the reader.
+**Proof** The witness is the numeral itself, and the equation with the numeral is `refl`{.Agda}. The membership of the pair is carried to the clause of `appAt`{.Agda} over the extended environment by the adequacy theorem `appAt-adequate`{.Agda}, read in reverse.
 <!--zh-->
-充分性的两条引理把公式与它所编码的外围成员关系连接起来。向内：若槽位 `e` 处的环境包含数码 `i` 与槽位 `v` 处取值组成的对，则 `γ` 满足这条读式。
+**证明** 见证就是数码本身，与数码的等式是 `refl`{.Agda}。该对的成员关系由充分性定理 `appAt-adequate`{.Agda} 反向读取，被送到扩张后环境上 `appAt`{.Agda} 的子句。
 <!--ja-->
-妥当性の二つの補題が、論理式とそれが符号化する周囲の所属とを結ぶ。内向きには、スロット `e` の環境が、数項 `i` とスロット `v` の値の対を含むなら、`γ` はこの読みを満たす。
+**証明** 証人は数項そのものであり、数項との等式は `refl`{.Agda} である。対の所属は、妥当性定理 `appAt-adequate`{.Agda} を逆向きに読むことで、拡張した環境上の `appAt`{.Agda} の節へ運ばれる。
 <!--/-->
 
 ```agda
 tmIs-var-in i γ v e h = ∣ nn (toℕ i)
   , ( refl
-    , subst ⟨_⟩ (sym (appAt-adequate (suc e) zero (suc v) (nn (toℕ i) ∷ γ))) h ) ∣₁
+    , subst ⟨_⟩♯ (sym (appAt-adequate (suc e) zero (suc v) (nn (toℕ i) ∷ γ))) h ) ∣♯
 ```
 
 <!--en-->
-The witness is the numeral itself; its defining equation is definitional, and the membership travels along the adequacy path, read in reverse, from the ambient statement to the internal clause over the extended environment.
+**Lemma** (`tmIs-var-out`{.Agda}) Conversely, if `γ`{.Agda} satisfies `tmIs (var i) v e`{.Agda}, then the pair of the numeral of `i`{.Agda} and the set at position `v`{.Agda} belongs to the set at position `e`{.Agda}.
 <!--zh-->
-见证就是数码本身；其定义等式是定义性的，而那份成员关系沿充分性路径反方向传输，从外围陈述变为扩展环境上的内部子句。
+**引理** (`tmIs-var-out`{.Agda}) 反过来，若 `γ`{.Agda} 满足 `tmIs (var i) v e`{.Agda}，则 `i`{.Agda} 的数码与位置 `v`{.Agda} 处的集合所成的对属于位置 `e`{.Agda} 处的集合。
 <!--ja-->
-証人は数項そのものであり、その定義の等式は定義的である。所属は妥当性のパスに沿って逆向きに輸送され、周囲の主張から拡張された環境の上の内部の節へ変わる。
+**補題** (`tmIs-var-out`{.Agda}) 逆に、`γ`{.Agda} が `tmIs (var i) v e`{.Agda} を満たすなら、`i`{.Agda} の数項と位置 `v`{.Agda} の集合の対は位置 `e`{.Agda} の集合に属する。
 <!--/-->
 
 ```agda
 tmIs-var-out : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
-             → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩
-             → ⟨ pr (# (toℕ i)) ((lookup v γ) .fst) ∈ (lookup e γ) .fst ⟩
+             → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
+             → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
 ```
 
 <!--en-->
-Outward, satisfaction of the reader yields the ambient membership. Here a general principle of the chapter appears for the first time: a truncated witness may be consumed whenever the goal is a proposition or a truncation, and nothing below violates this.
+**Proof** The goal is a membership, a null proposition, so `recΩ`{.Agda} opens the sheaf existential. The witness `x`{.Agda} equals the numeral by the equation `qx`{.Agda}, and `appAt-adequate`{.Agda} turns the clause over the extended environment into the membership of the pair of `x`{.Agda}. Rewriting `x`{.Agda} to the numeral along `qx`{.Agda} gives the claim.
 <!--zh-->
-向外，读式的满足给出外围成员关系。这里首次出现本章的一条一般原则：只要目标是命题或截断，截断见证即可消耗；下文任何地方都不违反这一点。
+**证明** 目标是一个成员关系，它是零化命题，所以 `recΩ`{.Agda} 可以打开层化存在量化。见证 `x`{.Agda} 由等式 `qx`{.Agda} 等于数码，`appAt-adequate`{.Agda} 把扩张后环境上的子句变成 `x`{.Agda} 所成的对的成员关系。沿 `qx`{.Agda} 把 `x`{.Agda} 改写成数码，即得结论。
 <!--ja-->
-外向きには、読みの充足から周囲の所属が得られる。ここで本章の一般原則が初めて現れる。目標が命題か切り詰めである限り、切り詰められた証人は消費できる。以下のどこでもこの原則は破られない。
+**証明** ゴールは所属で零化命題なので、`recΩ`{.Agda} が層化存在量化を開く。証人 `x`{.Agda} は等式 `qx`{.Agda} により数項に等しく、`appAt-adequate`{.Agda} が拡張した環境上の節を `x`{.Agda} の対の所属に変える。`qx`{.Agda} に沿って `x`{.Agda} を数項に書き換えれば主張が得られる。
 <!--/-->
 
 ```agda
-tmIs-var-out i γ v e = rec₁
-  ((pr (# (toℕ i)) ((lookup v γ) .fst) ∈ (lookup e γ) .fst) .snd)
-```
-
-<!--en-->
-The truncated witness pairs an entry `x` with the proof that `x` is the numeral of the index and that the clause over the extended environment holds.
-<!--zh-->
-截断的见证由条目 `x` 与两份证明组成：`x` 是该索引的数码，且扩展环境上的子句成立。
-<!--ja-->
-切り詰められた証人は、項目 `x` と、`x` が添字の数項であること、そして拡張された環境の上で節が成り立つことの証明の組である。
-<!--/-->
-
-```agda
+tmIs-var-out i γ v e = recΩ
+  (pr (# (toℕ i)) ((lookup v γ) .fst) ∈ (lookup e γ) .fst)
   (λ { (x , (qx , m)) →
-    subst (λ w → ⟨ pr w ((lookup v γ) .fst) ∈ (lookup e γ) .fst ⟩) qx
-      (subst ⟨_⟩ (appAt-adequate (suc e) zero (suc v) (x ∷ γ)) m) })
+    subst (λ w → pr w ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst) qx
+      (subst ⟨_⟩♯ (appAt-adequate (suc e) zero (suc v) (x ∷ γ)) m) })
 ```
 
 <!--en-->
-The adequacy path identifies the clause with the membership of the pair of `x` and the value; rewriting `x` back to the numeral along its equation leaves exactly the membership that the outward direction owes.
+## Separation as a tool
+
+Every satisfaction set is the separation of the set of environments by a description. We record separation once, as an opaque operation `sep`{.Agda} that produces the subset from a set and a one-variable formula, together with its specification. Both are private, since the sets built below are the only users of separation here.
 <!--zh-->
-充分性路径把该子句等同于 `x` 与取值组成的对的成员关系；沿其等式把 `x` 改写回数码，剩下的恰是向外方向所应交付的那份成员关系。
+## 作为工具的分离
+
+每个满足集都是用一个描述，对环境之集作分离而得。我们把分离一次性记录下来：不透明的运算 `sep`{.Agda} 由一个集合和一条单变元公式产生子集，并附上它的规约。两者都是私有的，因为这里只有下面构造的集合用到分离。
 <!--ja-->
-妥当性のパスは、この節を `x` と値の対の所属と同一視する。`x` をその等式に沿って数項へ書き戻せば、外向きの方向が負う所属がちょうど残る。
+## 道具としての分出
+
+充足を表す集合はどれも、環境の集合を記述で分出したものである。分出を一度だけ記録する。集合と一変数の論理式から部分集合を作る不透明な操作 `sep`{.Agda} と、その規定である。どちらも非公開で、ここで分出を用いるのは以下で作る集合だけである。
 <!--/-->
 
 <!--en-->
-## The set of satisfying environments
-
-For each constructor, a formula describes which environments to retain by separation, and every describing condition is a one-variable formula over environments of the formula's own arity. The connectives refer to the sets already built for the subformulas, naming them as constants. An unbounded quantifier conses a member of the carrier onto the environment and asks whether the extension belongs to the set one arity up; the bounded quantifiers add the second guard that the new entry lies in the bounding term's value. Every step of the construction is thus one separation.
+**Construction** (`sep`{.Agda}) The separation of `a`{.Agda} by `φ`{.Agda} is the set given by `hasSeparationL`{.Agda} for the formula `φ`{.Agda}, which has one free variable.
 <!--zh-->
-## 满足公式的环境集
-
-对每个构造子，一条公式描述分离时应保留哪些环境，而每条描述条件都是定义在该公式自身元数的环境上的一条单变元公式。联结词引用为子公式已构造的集合，把它们作为常元点名。无界量词把载体的一个元素添加到环境之前，再检验扩展是否属于元数多一的那个集合；有界量词再加一道约束：新条目须落在界项的取值之中。于是构造的每一步都只是一次分离。
+**构造** (`sep`{.Agda}) `a`{.Agda} 被 `φ`{.Agda} 分离所得，是 `hasSeparationL`{.Agda} 对带一个自由变元的公式 `φ`{.Agda} 给出的集合。
 <!--ja-->
-## 論理式を充足する環境の集合
-
-各構成子について、分出で残す環境を論理式が指定し、どの記述の条件も、その論理式自身のアリティの環境の上の一変数の論理式である。結合子は部分式のためにすでに作られた集合を定数として名指して参照する。非有界の量化子は、台の要素を環境の先頭に加え、その拡張が一つアリティの大きい集合に属するかを調べる。有界の量化子はさらに、新しい項目が界の項の値に属するという守りを加える。こうして構成の各段階はすべて一度の分出である。
+**構成** (`sep`{.Agda}) `a`{.Agda} を `φ`{.Agda} で分出したものは、自由変数を一つもつ論理式 `φ`{.Agda} に対して `hasSeparationL`{.Agda} が与える集合である。
 <!--/-->
 
 ```agda
@@ -280,25 +195,31 @@ private
 ```
 
 <!--en-->
-Separation is recorded once, in its opaque wrapper: from a set and a one-variable formula it produces the subset.
+**Lemma** (`sep-mem`{.Agda}) An element belongs to the separation exactly when it belongs to `a`{.Agda} and satisfies `φ`{.Agda}. This is the whole content of separation.
 <!--zh-->
-分离被一次性记录在不透明的包装之中：从一个集合与一条单变元公式产出子集。
+**引理** (`sep-mem`{.Agda}) 一个元素属于这个分离，当且仅当它属于 `a`{.Agda} 并且满足 `φ`{.Agda}。这就是分离的全部内容。
 <!--ja-->
-分出は不透明な包装の中に一度記録される。集合と一変数の論理式から部分集合を作る。
+**補題** (`sep-mem`{.Agda}) 要素が分出に属するのは、それが `a`{.Agda} に属し、かつ `φ`{.Agda} を満たすときであり、そのときに限る。これが分出のすべての内容である。
 <!--/-->
 
 ```agda
     sep-mem : (a : S) (φ : Formula S 1) (x : S)
-            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ))
+            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
     sep-mem a φ = hasSeparationL a φ .fst .snd
 ```
 
 <!--en-->
-The membership specification is the whole content of separation: membership in the subset is membership in the ambient set together with satisfaction of the condition.
+## The satisfaction set of a formula
+
+Fix a constructible set `B`{.Agda}, the base of the structure in which satisfaction is read. For a formula `φ`{.Agda} with `n`{.Agda} free variables we define the description `cond φ`{.Agda}, a formula with one free variable, and the satisfaction set `Sat φ`{.Agda} as the separation of the environments of length `n`{.Agda} over `B`{.Agda} by this description. The two are defined together: the description of a compound formula names the sets `Sat`{.Agda} of its subformulas, so the signature of `cond`{.Agda} is given first and its clauses follow `Sat`{.Agda}.
 <!--zh-->
-成员关系规格就是分离的全部内容：属于子集，等于属于外围集合并且满足条件。
+## 公式的满足集
+
+固定可构造集合 `B`{.Agda}，它是读取满足关系的结构的基集。对含 `n`{.Agda} 个自由变元的公式 `φ`{.Agda}，我们定义描述 `cond φ`{.Agda}，它是带一个自由变元的公式；再定义满足集 `Sat φ`{.Agda}，它是用这个描述去分离取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境之集所得。两者一起定义：复合公式的描述要命名其子公式的集合 `Sat`{.Agda}，所以先给出 `cond`{.Agda} 的签名，其子句跟在 `Sat`{.Agda} 之后。
 <!--ja-->
-所属の仕様が分出の内容のすべてである。部分集合への所属は、周囲の集合への所属と条件の充足を合わせたものである。
+## 論理式の充足集合
+
+構成可能集合 `B`{.Agda} を固定する。これは充足を読む構造の基底集合である。自由変数を `n`{.Agda} 個もつ論理式 `φ`{.Agda} に対して、記述 `cond φ`{.Agda} と充足集合 `Sat φ`{.Agda} を定義する。記述は自由変数を一つもつ論理式で、充足集合は、`B`{.Agda} 上の長さ `n`{.Agda} の環境の集合をこの記述で分出したものである。二つは一緒に定義される。複合論理式の記述はその部分式の集合 `Sat`{.Agda} を名指すので、`cond`{.Agda} の型を先に与え、その節は `Sat`{.Agda} の後に続ける。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -309,16 +230,24 @@ module _ (B : S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Construction** (`cond`{.Agda}) The description of a formula `φ`{.Agda} is a formula of the object language with one free variable, the candidate environment. Its clauses follow the definition of `Sat`{.Agda}.
+<!--zh-->
+**构造** (`cond`{.Agda}) 公式 `φ`{.Agda} 的描述是对象语言的一条公式，带一个自由变元，即候选环境。它的子句跟在 `Sat`{.Agda} 的定义之后。
+<!--ja-->
+**構成** (`cond`{.Agda}) 論理式 `φ`{.Agda} の記述は、対象言語の論理式で、自由変数を一つ、すなわち候補の環境をもつ。その節は `Sat`{.Agda} の定義の後に続く。
+<!--/-->
+
 ```agda
   cond : ∀ {n} → Formula S n → Formula S 1
 ```
 
 <!--en-->
-Fix a base set `B`. Every formula will determine a unary condition on a coded environment over `B`; separating the environments that satisfy this condition produces its satisfaction set.
+**Definition** (`Sat`{.Agda}) The satisfaction set of `φ`{.Agda} is the separation of `envSet B n`{.Agda}, the set of environments of length `n`{.Agda} over `B`{.Agda}, by the description `cond φ`{.Agda}.
 <!--zh-->
-固定基集合 `B`。每条公式都确定一个关于 `B` 上编码环境的一元条件；从全部环境中分离出满足该条件者，便得到这条公式的满足集合。
+**定义** (`Sat`{.Agda}) `φ`{.Agda} 的满足集，是用描述 `cond φ`{.Agda} 分离 `envSet B n`{.Agda} (取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境之集) 所得。
 <!--ja-->
-基礎集合 `B` を固定する。各論理式は、`B` 上の符号化された環境について一項の条件を定める。その条件を満たす環境を分出すると、その論理式の充足集合が得られる。
+**定義** (`Sat`{.Agda}) `φ`{.Agda} の充足集合は、`B`{.Agda} 上の長さ `n`{.Agda} の環境の集合 `envSet B n`{.Agda} を記述 `cond φ`{.Agda} で分出したものである。
 <!--/-->
 
 ```agda
@@ -327,25 +256,25 @@ Fix a base set `B`. Every formula will determine a unary condition on a coded en
 ```
 
 <!--en-->
-The set of satisfying environments is the separation, from the full environment set at the formula's arity, of the environments meeting the condition.
+**Lemma** (`Sat-mem`{.Agda}) An environment belongs to `Sat φ`{.Agda} exactly when it belongs to `envSet B n`{.Agda}, so that it has the right length and values, and satisfies `cond φ`{.Agda}. This is `sep-mem`{.Agda} at the two arguments of the definition.
 <!--zh-->
-满足公式的环境集，就是从该公式元数的完整环境集中分离出满足条件的环境所得。
+**引理** (`Sat-mem`{.Agda}) 一个环境属于 `Sat φ`{.Agda}，当且仅当它属于 `envSet B n`{.Agda}，即长度与取值合乎要求，并且满足 `cond φ`{.Agda}。这是 `sep-mem`{.Agda} 在定义的两个参数处的情形。
 <!--ja-->
-論理式を充足する環境の集合は、その論理式のアリティの環境の集合全体から、条件を満たす環境を分出したものである。
+**補題** (`Sat-mem`{.Agda}) 環境が `Sat φ`{.Agda} に属するのは、それが `envSet B n`{.Agda} に属して長さと値が適切であり、かつ `cond φ`{.Agda} を満たすときであり、そのときに限る。これは定義の二つの引数での `sep-mem`{.Agda} である。
 <!--/-->
 
 ```agda
   Sat-mem : ∀ {n} (φ : Formula S n) (x : S)
-          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ⊓ ((x ∷ []) ⊨ cond φ))
+          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨ cond φ))
   Sat-mem {n} φ = sep-mem (envSet B n) (cond φ)
 ```
 
 <!--en-->
-Its membership equation records exactly the two requirements: the environment has the right arity and values, and it meets the condition specific to the formula.
+In the clauses below the single free variable is `var zero`{.Agda}, the candidate environment. The membership atom introduces two existentials for the values of its terms. The condition says that, in the environment, `t`{.Agda} has the value `v`{.Agda}, `u`{.Agda} has the value `w`{.Agda}, and `v`{.Agda} belongs to `w`{.Agda}. Both values are read by `tmIs`{.Agda} against the environment, which sits at the third position of the context.
 <!--zh-->
-它的成员关系等式恰记录了两项要求：该环境有正确的元数与取值，并且满足这条公式特有的条件。
+在下面的子句中，唯一的自由变元是 `var zero`{.Agda}，即候选环境。成员关系原子公式引入两个存在量词，分别对应两个项的值。条件说：在这个环境中，`t`{.Agda} 取值 `v`{.Agda}，`u`{.Agda} 取值 `w`{.Agda}，并且 `v`{.Agda} 属于 `w`{.Agda}。两个值都由 `tmIs`{.Agda} 对照环境读取，环境位于语境的第三个位置。
 <!--ja-->
-その所属の等式が記録するのは二つの要件である。環境が正しいアリティと値をもち、かつその論理式固有の条件を満たすことである。
+以下の節で、唯一の自由変数は `var zero`{.Agda}、すなわち候補の環境である。所属の原子論理式は、二つの項の値に対応する二つの存在量化子を導入する。条件は、その環境で `t`{.Agda} が値 `v`{.Agda} を、`u`{.Agda} が値 `w`{.Agda} をとり、かつ `v`{.Agda} が `w`{.Agda} に属することを述べる。両方の値は `tmIs`{.Agda} が環境と照らして読み、環境は文脈の三番目の位置にある。
 <!--/-->
 
 ```agda
@@ -356,11 +285,11 @@ Its membership equation records exactly the two requirements: the environment ha
 ```
 
 <!--en-->
-The membership atom binds two entries and asserts the object-language membership of the value of `t`, read at slot `suc zero`, in the value of `u`, read at slot `zero`. Both values are read against the environment slot.
+The equality atom has the same shape, with the equality of `v`{.Agda} and `w`{.Agda} in place of membership.
 <!--zh-->
-成员关系原子绑定两个条目，并断言对象语言的成员关系：在槽位 `suc zero` 处读取的 `t` 的取值，属于在槽位 `zero` 处读取的 `u` 的取值。两个取值都对照环境槽位读取。
+等式原子公式形状相同，只是把成员关系换成 `v`{.Agda} 与 `w`{.Agda} 的等式。
 <!--ja-->
-所属の原子式は二つの項目を束縛し、対象言語の所属を主張する。スロット `suc zero` で読まれる `t` の値が、スロット `zero` で読まれる `u` の値に属するというものである。どちらの値も環境のスロットに対して読まれる。
+等式の原子論理式も同じ形で、所属の代わりに `v`{.Agda} と `w`{.Agda} の等しさを置く。
 <!--/-->
 
 ```agda
@@ -371,62 +300,42 @@ The membership atom binds two entries and asserts the object-language membership
 ```
 
 <!--en-->
-The equality atom has the same shape with equality in place of membership.
+A conjunction asks that the environment belong to the satisfaction sets of both operands, and a disjunction that it belong to at least one. The sets are named as constants `con (Sat a)`{.Agda} and `con (Sat b)`{.Agda}.
 <!--zh-->
-相等原子形状相同，只是把成员关系换成了相等。
+合取要求环境属于两个运算对象的满足集，析取要求它至少属于其中一个。这些集合以常元 `con (Sat a)`{.Agda} 与 `con (Sat b)`{.Agda} 的形式命名。
 <!--ja-->
-相等の原子式は同じ形をし、所属の代わりに相等が置かれる。
+連言は環境が両方のオペランドの充足集合に属することを、選言は少なくとも一方に属することを求める。これらの集合は定数 `con (Sat a)`{.Agda} と `con (Sat b)`{.Agda} として名指される。
 <!--/-->
 
 ```agda
   cond (a ∧̇ b) =
     ((var zero ∈̇ con (Sat a)) ∧̇ (var zero ∈̇ con (Sat b)))
-```
 
-<!--en-->
-A conjunction's condition asks of the environment that it belong to both subformula sets, each named as a constant.
-<!--zh-->
-合取的条件要求该环境同时属于两个子公式集合，二者都以常元点名。
-<!--ja-->
-連言の条件は、その環境が二つの部分式の集合のどちらにも属すことを求める。どちらの集合も定数として名指される。
-<!--/-->
-
-```agda
   cond (a ∨̇ b) =
     ((var zero ∈̇ con (Sat a)) ∨̇ (var zero ∈̇ con (Sat b)))
 ```
 
 <!--en-->
-A disjunction's condition asks for membership in at least one of the two.
+An implication asks that membership in the satisfaction set of the antecedent imply membership in that of the consequent. Falsity is its own description, since no environment satisfies it.
 <!--zh-->
-析取的条件要求至少属于二者之一。
+蕴涵要求属于前件的满足集蕴涵属于后件的满足集。假的描述就是假本身，因为没有环境满足它。
 <!--ja-->
-選言の条件は、二つのうち少なくとも一方への所属を求める。
+含意は、前件の充足集合への所属が後件の充足集合への所属を含意することを求める。矛盾の記述は矛盾そのものである。どの環境もそれを充足しないからである。
 <!--/-->
 
 ```agda
   cond (a ⇒̇ b) =
     ((var zero ∈̇ con (Sat a)) ⇒̇ (var zero ∈̇ con (Sat b)))
-```
 
-<!--en-->
-An implication's condition says that membership in the antecedent's set implies membership in the consequent's set.
-<!--zh-->
-蕴涵的条件说：属于前件集合蕴含属于后件集合。
-<!--ja-->
-含意の条件は、前件の集合への所属が後件の集合への所属を導くと言う。
-<!--/-->
-
-```agda
   cond ⊥̇ = ⊥̇
 ```
 
 <!--en-->
-Falsity is its own condition: no environment satisfies it.
+The existential quantifier ranges over the base: some element `x`{.Agda} of `B`{.Agda} and some set `e'`{.Agda} such that `e'`{.Agda} is the environment extended by `x`{.Agda}, as `consAtL`{.Agda} reads it, and `e'`{.Agda} belongs to the satisfaction set of the body. The environment of the body is `e'`{.Agda}, which has one more entry than the candidate.
 <!--zh-->
-假的条件就是假本身：没有环境满足它。
+存在量词的范围是基集：存在 `B`{.Agda} 的某个元素 `x`{.Agda} 和某个集合 `e'`{.Agda}，使 `e'`{.Agda} 是环境添加 `x`{.Agda} 之后的扩张 (由 `consAtL`{.Agda} 读取)，并且 `e'`{.Agda} 属于量词体的满足集。量词体所用的环境是 `e'`{.Agda}，它比候选环境多一个分量。
 <!--ja-->
-偽の条件は偽そのものである。これを満たす環境はない。
+存在量化子は基底集合を範囲とする。`B`{.Agda} のある要素 `x`{.Agda} と、ある集合 `e'`{.Agda} があって、`e'`{.Agda} が環境を `x`{.Agda} で拡張したもの (`consAtL`{.Agda} が読む) であり、かつ `e'`{.Agda} が本体の充足集合に属する。本体の環境は `e'`{.Agda} であり、候補の環境より成分が一つ多い。
 <!--/-->
 
 ```agda
@@ -436,11 +345,11 @@ Falsity is its own condition: no environment satisfies it.
 ```
 
 <!--en-->
-An unbounded existential ranges over the carrier: some member `x` of `B` extends the environment, the extension clause certifies that the new list is an environment, and the extended environment belongs to the subformula's set.
+The universal quantifier is its dual: for every element `x`{.Agda} of `B`{.Agda} and every set `e'`{.Agda} that is the environment extended by `x`{.Agda}, the set `e'`{.Agda} belongs to the satisfaction set of the body.
 <!--zh-->
-无界存在量词在载体上取值：`B` 的某个元素 `x` 扩展环境，扩展子句证明新的列表确是环境，而扩展后的环境属于子公式的集合。
+全称量词是它的对偶：对 `B`{.Agda} 的每个元素 `x`{.Agda}，以及每个作为环境添加 `x`{.Agda} 之后的扩张的集合 `e'`{.Agda}，集合 `e'`{.Agda} 都属于量词体的满足集。
 <!--ja-->
-非有界の存在量化子は台の上を動く。`B` のある要素 `x` が環境を拡張し、拡張の節が新しい列が環境であることを証明し、拡張された環境が部分式の集合に属する。
+全称量化子はその双対である。`B`{.Agda} のすべての要素 `x`{.Agda} と、環境を `x`{.Agda} で拡張したものであるすべての集合 `e'`{.Agda} について、`e'`{.Agda} は本体の充足集合に属する。
 <!--/-->
 
 ```agda
@@ -450,11 +359,11 @@ An unbounded existential ranges over the carrier: some member `x` of `B` extends
 ```
 
 <!--en-->
-The unbounded universal is its dual: every member of the carrier, once consed, lands the extended environment in the subformula's set.
+A bounded universal quantifier has three layers. First `w`{.Agda} ranges over the values of the bounding term `t`{.Agda}, read by `tmIs`{.Agda}. Then `x`{.Agda} ranges over the elements of `B`{.Agda} that belong to `w`{.Agda}. Finally `e'`{.Agda} ranges over the extensions of the environment by `x`{.Agda}, which must belong to the satisfaction set of the body. The set `w`{.Agda} only carries the bound; the environment of the body is `e'`{.Agda}.
 <!--zh-->
-无界全称是它的对偶：载体的每个元素一经添加，扩展后的环境就落入子公式的集合。
+有界全称量词有三重嵌套。首先 `w`{.Agda} 取遍界项 `t`{.Agda} 的值 (由 `tmIs`{.Agda} 读取)。然后 `x`{.Agda} 取遍 `B`{.Agda} 中属于 `w`{.Agda} 的元素。最后 `e'`{.Agda} 取遍环境添加 `x`{.Agda} 之后的扩张，它们必须属于量词体的满足集。集合 `w`{.Agda} 只承载界；量词体所用的环境是 `e'`{.Agda}。
 <!--ja-->
-非有界の全称はその双対である。台の各要素は、加えられさえすれば、拡張された環境を部分式の集合の中へ落とし入れる。
+有界全称量化子は三つの段をもつ。まず `w`{.Agda} が上界の項 `t`{.Agda} の値 (`tmIs`{.Agda} が読む) を動く。次に `x`{.Agda} が `B`{.Agda} の要素のうち `w`{.Agda} に属するものを動く。最後に `e'`{.Agda} が環境を `x`{.Agda} で拡張したものを動き、それらは本体の充足集合に属さなければならない。集合 `w`{.Agda} は上界を担うだけで、本体の環境は `e'`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -466,11 +375,11 @@ The unbounded universal is its dual: every member of the carrier, once consed, l
 ```
 
 <!--en-->
-A bounded universal runs in three quantified layers. The outermost reads the value `w` of the bounding term from its slot; over each such `w`, the carrier member `x` is quantified with the two guards `x ∈ B` and `x ∈ w`; and for each `x`, the extension `e'` of the environment by `x`, certified by the extension clause, is required to belong to the subformula's set. Here `w` is only the auxiliary slot of the bound; the environment of the subformula `a` is `e'`, which adds exactly one entry to the environment.
+The bounded existential quantifier composes the same three layers as an existence statement: some value `w`{.Agda} of the bounding term, some element `x`{.Agda} of `B`{.Agda} belonging to `w`{.Agda}, and some extension `e'`{.Agda} that belongs to the satisfaction set of the body. Both guards, membership in `B`{.Agda} and in `w`{.Agda}, are kept.
 <!--zh-->
-有界全称分三层量化。最外层从自己的槽位读出界项的取值 `w`；对每个这样的 `w`，量化载体元素 `x`，并加上 `x ∈ B` 与 `x ∈ w` 两道约束；再对每个 `x`，要求由 `x` 扩展环境所得的 `e'` 经扩展子句认证后属于子公式的集合。这里 `w` 只是界的辅助槽位；子公式 `a` 的环境是 `e'`，它恰好给环境增加一个条目。
+有界存在量词把同样的三重组合成存在命题：界项的某个值 `w`{.Agda}，`B`{.Agda} 中属于 `w`{.Agda} 的某个元素 `x`{.Agda}，以及属于量词体满足集的某个扩张 `e'`{.Agda}。两道限制，即属于 `B`{.Agda} 与属于 `w`{.Agda}，都保留。
 <!--ja-->
-有界の全称は三層にわたって量化する。最も外側で、界の項の値 `w` をみずからのスロットから読み、そのような各 `w` の上で、台の要素 `x` が `x ∈ B` と `x ∈ w` の二つの守りつきで量化され、さらに各 `x` について、`x` で環境を拡張した `e'` が拡張の節の証明のもとで部分式の集合に属すことが要求される。ここで `w` は境界の補助のスロットにすぎず、部分式 `a` の環境は `e'` であり、環境にちょうど一つの項目を加えたものである。
+有界存在量化子は同じ三つの段を存在命題として組み合わせる。上界の項のある値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} のある要素 `x`{.Agda}、本体の充足集合に属するある拡張 `e'`{.Agda} である。`B`{.Agda} への所属と `w`{.Agda} への所属の二つの制限はどちらも保たれる。
 <!--/-->
 
 ```agda
@@ -482,340 +391,346 @@ A bounded universal runs in three quantified layers. The outermost reads the val
 ```
 
 <!--en-->
-The bounded existential composes the same three layers as an existence statement: the bounding term's value is read first, and the witness is a member of the carrier lying in that value, whose extension belongs to the subformula's set. Both guards, the base and the bound, are kept.
+## Reading the conditions
+
+The description of an atom or a quantifier nests existential quantifiers, and satisfying it is a sheaf existential whose body is again a sheaf existential. The witnesses are easier to use when they are flat. For each such clause we state the flat record of witnesses as a type, and the two maps between the record and the satisfaction of the description. A map named with `-in`{.Agda} passes from the record to satisfaction, and one named with `-out`{.Agda} passes back. The clauses of conjunction, disjunction, implication and falsity have no quantifier and need no such reading.
 <!--zh-->
-有界存在把同样的三层写成存在陈述：先读出界项的取值，见证是载体中落在该取值之内的元素，且其扩展环境属于子公式的集合。基与界两道约束都得到保留。
+## 读取描述
+
+原子公式或量词的描述嵌套着存在量词，满足它就是一个层化存在量化，其内部又是层化存在量化。见证摊平之后更便于使用。对每个这样的子句，我们把见证摊平后的记录陈述为一个类型，并给出记录与描述的满足之间的两个映射。名字带 `-in`{.Agda} 的映射由记录通向满足，带 `-out`{.Agda} 的映射则通回来。合取、析取、蕴涵与假的子句不含量词，不需要这样的读取。
 <!--ja-->
-有界の存在量化は、同じ三層を存在の主張として組み合わせる。まず界の項の値が読まれ、証人は台のうちその値に属する要素であり、その拡張された環境が部分式の集合に属することまで要求される。基礎と境界の二つの守りがともに保たれる。
+## 記述を読む
+
+原子論理式や量化子の記述は存在量化子を入れ子にしており、それを充足することは、本体がまた層化存在量化である層化存在量化である。証人は平らな形のほうが扱いやすい。そのような各節について、平らな証人の記録を型として述べ、記録と記述の充足の間の二つの写像を与える。名前に `-in`{.Agda} を付けた写像は記録から充足へ、`-out`{.Agda} を付けた写像は充足から記録へ戻る。連言、選言、含意、矛盾の節には量化子がなく、このような読みは要らない。
 <!--/-->
 
 <!--en-->
-## Reading the conditions
-
-The general equation `Sat-mem` separates membership in the environment set from satisfaction of the condition. Conjunction, disjunction, implication, and falsity reduce directly by the definition of `cond`{.Agda}; no auxiliary equivalence is needed for them. The remaining helpers expose the witnesses hidden by the two atomic existentials and by the existential quantifiers, or read the functions supplied by universal quantifiers. They concern only satisfaction of `cond φ`{.Agda}; the environment-set conjunct remains in `Sat-mem`{.Agda}.
+**Definition** (`CondAtom`{.Agda}) For terms `t`{.Agda} and `u`{.Agda}, a relation `R`{.Agda} between constructible sets and an environment `z`{.Agda}, the record consists of a value `v`{.Agda} of `t`{.Agda}, a value `w`{.Agda} of `u`{.Agda}, both read by `tmIs`{.Agda} against `z`{.Agda}, and a proof of `R v w`{.Agda}. The record has no truncation of its own. The truncation appears in the maps below.
 <!--zh-->
-## 条件的读取
-
-一般等式 `Sat-mem` 把「属于环境集」与「满足条件」分开。合取、析取、蕴涵与假可直接按 `cond`{.Agda} 的定义归约，无须辅助等价。下面的引理只处理其余情形：展开两个原子存在式与存在量词所隐藏的见证，或读出全称量词提供的函数。它们只讨论 `cond φ`{.Agda} 的满足；环境集合取项仍留在 `Sat-mem`{.Agda} 中。
+**定义** (`CondAtom`{.Agda}) 对项 `t`{.Agda} 与 `u`{.Agda}、可构造集合之间的关系 `R`{.Agda} 以及环境 `z`{.Agda}，该记录由 `t`{.Agda} 的值 `v`{.Agda}、`u`{.Agda} 的值 `w`{.Agda} (二者都由 `tmIs`{.Agda} 对照 `z`{.Agda} 读取) 以及 `R v w`{.Agda} 的证明组成。记录本身不带截断，截断出现在下面的映射中。
 <!--ja-->
-## 条件の読み取り
-
-一般の等式 `Sat-mem` は、環境集合への所属と条件の充足を分ける。連言、選言、含意、偽は `cond`{.Agda} の定義によって直接簡約され、補助的な同値は要らない。以下の補題が扱うのは残りの場合である。二つの原子の存在式と存在量化子に隠れた証人を展開し、あるいは全称量化子が与える関数を読み取る。これらは `cond φ`{.Agda} の充足だけを扱い、環境集合の連言は `Sat-mem`{.Agda} に残る。
+**定義** (`CondAtom`{.Agda}) 項 `t`{.Agda} と `u`{.Agda}、構成可能集合の間の関係 `R`{.Agda}、環境 `z`{.Agda} に対して、記録は `t`{.Agda} の値 `v`{.Agda}、`u`{.Agda} の値 `w`{.Agda} (どちらも `tmIs`{.Agda} が `z`{.Agda} と照らして読む)、および `R v w`{.Agda} の証明からなる。記録自体には切り詰めがなく、切り詰めは以下の写像に現れる。
 <!--/-->
 
 ```agda
   CondAtom : ∀ {n} → Term S n → Term S n
            → (S → S → Type (ℓ-suc ℓ)) → S → Type (ℓ-suc ℓ)
   CondAtom t u R z = Σ[ v ∶ S ] (Σ[ w ∶ S ]
-    (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs t (suc zero) (suc (suc zero)) ⟩
-     × (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs u zero (suc (suc zero)) ⟩ × R v w)))
+    (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs t (suc zero) (suc (suc zero)) ⟩♯
+     × (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs u zero (suc (suc zero)) ⟩♯ × R v w)))
 ```
 
 <!--en-->
-For the two atoms, the condition is an existence statement, and its unpacked shape is the Σ-type `CondAtom`: a value `v` for `t` and a value `w` for `u`, each read through the term reader against the environment at `z`, together with the relation `R` between the two underlying sets. The type itself carries no truncation; the truncated form appears at the helpers below.
+**Lemma** (`cond∈-in`{.Agda}) A sheaf existential of a membership record gives satisfaction of the description of `t ∈̇ u`{.Agda}. The map `map♯`{.Agda} regroups the flat witnesses into the nested ones that the two quantifiers expect.
 <!--zh-->
-对两条原子，条件是一条存在陈述，其展开形状就是 Σ 类型 `CondAtom`：`t` 的取值 `v`、`u` 的取值 `w`，二者都经词项读式对照 `z` 处的环境读取，外加两个底层集合之间的关系 `R`。该类型本身不带截断；截断的形式出现在下面的各条辅助引理处。
+**引理** (`cond∈-in`{.Agda}) 成员关系记录的层化存在量化，给出 `t ∈̇ u`{.Agda} 的描述的满足。映射 `map♯`{.Agda} 把摊平的见证重新分组成两个量词所期望的嵌套见证。
 <!--ja-->
-二つの原子式では、条件は存在の主張であり、その展開された形が Σ 型の `CondAtom` である。`t` の値 `v` と `u` の値 `w` が、それぞれ項の読みを通して `z` の環境に対して読まれ、さらに二つの基底集合の間の関係 `R` が伴う。この型そのものは切り詰めを帯びず、切り詰められた形は後の補題に現れる。
+**補題** (`cond∈-in`{.Agda}) 所属の記録の層化存在量化は、`t ∈̇ u`{.Agda} の記述の充足を与える。写像 `map♯`{.Agda} が、平らな証人を二つの量化子が期待する入れ子の証人へ組み替える。
 <!--/-->
 
 ```agda
   cond∈-in : ∀ {n} (t u : Term S n) (z : S)
-           → ∥ CondAtom t u (λ v w → ⟨ v .fst ∈ w .fst ⟩) z ∥₁
-           → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩
-  cond∈-in t u z = map₁ (λ { (v , (w , r)) → v , ∣ w , r ∣₁ })
+           → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
+           → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+  cond∈-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
 <!--en-->
-The inward mapping for membership repackages the truncated triple as the nested witnesses the two quantifiers expect. The elimination is legitimate because the goal, an outer truncation, is itself a proposition, not because of any property of the relation inside.
+**Lemma** (`cond∈-out`{.Agda}) Conversely, satisfying the description of `t ∈̇ u`{.Agda} gives a sheaf existential of a membership record. The outer existential is opened by `bind♯`{.Agda}, the inner one by `map♯`{.Agda}, and the result stays inside a sheaf existential throughout.
 <!--zh-->
-成员关系的向内映射把截断的三元组重新包装成两个量词所期待的嵌套见证。消去之所以合法，是因为目标本身作为外层截断就是命题，而与内部关系具有何种性质无关。
+**引理** (`cond∈-out`{.Agda}) 反过来，满足 `t ∈̇ u`{.Agda} 的描述，给出成员关系记录的层化存在量化。外层存在量化由 `bind♯`{.Agda} 打开，内层由 `map♯`{.Agda} 打开，结果始终留在层化存在量化之内。
 <!--ja-->
-所属の内向きの写しは、切り詰められた三つ組を、二つの量化子が期待する入れ子の証人の形に組み直す。消去が正当なのは、目標である外側の切り詰めそれ自体が命題だからで、内側の関係の性質のためではない。
+**補題** (`cond∈-out`{.Agda}) 逆に、`t ∈̇ u`{.Agda} の記述を充足することは、所属の記録の層化存在量化を与える。外側の存在量化は `bind♯`{.Agda} が、内側は `map♯`{.Agda} が開き、結果は終始層化存在量化の中にとどまる。
 <!--/-->
 
 ```agda
   cond∈-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩
-            → ∥ CondAtom t u (λ v w → ⟨ v .fst ∈ w .fst ⟩) z ∥₁
-  cond∈-out t u z = rec₁ squash₁
-    (λ { (v , hv) → map₁ (λ { (w , r) → v , (w , r) }) hv })
+            → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+            → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
+  cond∈-out t u z h = bind♯ h
+    (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
 ```
 
 <!--en-->
-The outward mapping flattens the nested witnesses back into the triple, the whole argument remaining inside truncation.
+**Lemma** (`cond≐-in`{.Agda}) For the equality atom the record carries the equality of the underlying sets of `v`{.Agda} and `w`{.Agda}. The map into satisfaction is the one for membership.
 <!--zh-->
-向外映射把嵌套的见证摊平回三元组，整个论证都留在截断之内。
+**引理** (`cond≐-in`{.Agda}) 对等式原子公式，记录带有 `v`{.Agda} 与 `w`{.Agda} 的[底层]{.gloss}集合的等式。通向满足的映射与成员关系情形相同。
 <!--ja-->
-外向きの写しは、入れ子の証人を三つ組へと平らに戻す。議論の全体が切り詰めの内側にとどまる。
+**補題** (`cond≐-in`{.Agda}) 等式の原子論理式では、記録は `v`{.Agda} と `w`{.Agda} の基礎の集合の等式を担う。充足への写像は所属の場合と同じである。
 <!--/-->
 
 ```agda
   cond≐-in : ∀ {n} (t u : Term S n) (z : S)
-           → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥₁
-           → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩
-  cond≐-in t u z = map₁ (λ { (v , (w , r)) → v , ∣ w , r ∣₁ })
+           → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
+           → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+  cond≐-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
 <!--en-->
-The equality atom carries the relation `v .fst ≡ w .fst`, equality of underlying sets, and its inward mapping is word for word the membership one.
+**Lemma** (`cond≐-out`{.Agda}) The map back is likewise the one for membership, with the relation exchanged.
 <!--zh-->
-相等原子携带的关系是 `v .fst ≡ w .fst`，即底层集合的相等；其向内映射与成员关系情形逐字相同。
+**引理** (`cond≐-out`{.Agda}) 通回来的映射同样是成员关系情形的映射，只是换了关系。
 <!--ja-->
-相等の原子式が運ぶ関係は `v .fst ≡ w .fst`、すなわち基底集合の相等であり、その内向きの写しは所属の場合と一言一句変わらない。
+**補題** (`cond≐-out`{.Agda}) 戻る写像も所属の場合と同じで、関係だけが入れ替わる。
 <!--/-->
 
 ```agda
   cond≐-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩
-            → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥₁
-  cond≐-out t u z = rec₁ squash₁
-    (λ { (v , hv) → map₁ (λ { (w , r) → v , (w , r) }) hv })
+            → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+            → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
+  cond≐-out t u z h = bind♯ h
+    (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
 ```
 
 <!--en-->
-Its outward mapping is likewise the membership one with the relation exchanged.
+**Definition** (`CondQuant`{.Agda}) For a body `a`{.Agda} and an environment `z`{.Agda}, the record of the quantifiers consists of an element `x`{.Agda} of `B`{.Agda}, a set `e'`{.Agda} that `consAtL`{.Agda} reads as `z`{.Agda} extended by `x`{.Agda}, and the membership of `e'`{.Agda} in the satisfaction set of `a`{.Agda}.
 <!--zh-->
-其向外映射也与成员关系情形相同，只是交换了关系。
+**定义** (`CondQuant`{.Agda}) 对量词体 `a`{.Agda} 和环境 `z`{.Agda}，量词的记录由 `B`{.Agda} 的元素 `x`{.Agda}、被 `consAtL`{.Agda} 读作 `z`{.Agda} 添加 `x`{.Agda} 之后的扩张的集合 `e'`{.Agda}，以及 `e'`{.Agda} 属于 `a`{.Agda} 的满足集组成。
 <!--ja-->
-その外向きの写しも所属の場合と同じで、関係を取り替えただけである。
+**定義** (`CondQuant`{.Agda}) 本体 `a`{.Agda} と環境 `z`{.Agda} に対して、量化子の記録は、`B`{.Agda} の要素 `x`{.Agda}、`consAtL`{.Agda} が `z`{.Agda} を `x`{.Agda} で拡張したものと読む集合 `e'`{.Agda}、および `e'`{.Agda} の `a`{.Agda} の充足集合への所属からなる。
 <!--/-->
 
 ```agda
   CondQuant : ∀ {n} → Formula S (suc n) → S → Type (ℓ-suc ℓ)
-  CondQuant a z = Σ[ x ∶ S ] (⟨ x .fst ∈ B .fst ⟩
-    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩
-                    × ⟨ e' .fst ∈ (Sat a) .fst ⟩)))
+  CondQuant a z = Σ[ x ∶ S ] (x .fst ∈ᵗ B .fst
+    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+                    × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
 <!--en-->
-For the unbounded existential, the unpacked condition is the Σ-type `CondQuant`: a member `x` of the base, an entry `e'` certified by the extension clause to be the environment `z` extended by `x`, and membership of `e'` in the subformula's set. Again the type is untruncated, and the truncation is added at the helpers.
+**Lemma** (`cond∃-in`{.Agda}) A sheaf existential of a record gives satisfaction of the description of `∃̇ a`{.Agda}. The map `map♯`{.Agda} folds the extension into the witness of the inner existential.
 <!--zh-->
-对无界存在量词，展开后的条件是 Σ 类型 `CondQuant`：基的一个元素 `x`、经扩展子句认证为「环境 `z` 添加 `x` 后的扩展」的条目 `e'`、以及 `e'` 属于子公式集合的成员关系。该类型同样不带截断，截断在辅助引理处添加。
+**引理** (`cond∃-in`{.Agda}) 记录的层化存在量化，给出 `∃̇ a`{.Agda} 的描述的满足。映射 `map♯`{.Agda} 把扩张折进内层存在量化的见证中。
 <!--ja-->
-非有界の存在量化子では、展開された条件は Σ 型の `CondQuant` である。基礎の要素 `x`、拡張の節によって環境 `z` に `x` を加えた拡張であると証明される項目 `e'`、そして `e'` の部分式の集合への所属である。ここでも型は切り詰めを帯びず、切り詰めは補題で加えられる。
+**補題** (`cond∃-in`{.Agda}) 記録の層化存在量化は、`∃̇ a`{.Agda} の記述の充足を与える。写像 `map♯`{.Agda} が拡張を内側の存在量化の証人に畳み込む。
 <!--/-->
 
 ```agda
   cond∃-in : ∀ {n} (a : Formula S (suc n)) (z : S)
-           → ∥ CondQuant a z ∥₁ → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩
-  cond∃-in a z = map₁ (λ { (x , (x∈ , (e' , r))) → x , (x∈ , ∣ e' , r ∣₁) })
+           → ∥ CondQuant a z ∥♯[ ℓ ] → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯
+  cond∃-in a z = map♯ (λ { (x , (x∈ , (e' , r))) → x , (x∈ , ∣ e' , r ∣♯) })
 ```
 
 <!--en-->
-Inward folds the extension data into the single truncated witness that the existential's own quantifier provides.
+**Lemma** (`cond∃-out`{.Agda}) Conversely, satisfying the description of `∃̇ a`{.Agda} gives a sheaf existential of a record, by opening the two nested existentials in turn. Both goals are sheaf existentials, so the openings are allowed.
 <!--zh-->
-向内映射把扩展数据折进存在量词自身提供的那一个截断见证之中。
+**引理** (`cond∃-out`{.Agda}) 反过来，满足 `∃̇ a`{.Agda} 的描述，依次打开两个嵌套的存在量化，便得到记录的层化存在量化。两个目标都是层化存在量化，所以这样打开是允许的。
 <!--ja-->
-内向きの写しは、拡張のデータを、存在量化子自身が与える一つの切り詰められた証人へ折りたたむ。
+**補題** (`cond∃-out`{.Agda}) 逆に、`∃̇ a`{.Agda} の記述を充足することは、入れ子の二つの存在量化を順に開くことで、記録の層化存在量化を与える。ゴールはどちらも層化存在量化なので、開くことは許される。
 <!--/-->
 
 ```agda
   cond∃-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩ → ∥ CondQuant a z ∥₁
-  cond∃-out a z = rec₁ squash₁
-    (λ { (x , (x∈ , hv)) → map₁ (λ { (e' , r) → x , (x∈ , (e' , r)) }) hv })
+            → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯ → ∥ CondQuant a z ∥♯[ ℓ ]
+  cond∃-out a z h = bind♯ h
+    (λ { (x , (x∈ , hv)) → map♯ (λ { (e' , r) → x , (x∈ , (e' , r)) }) hv })
 ```
 
 <!--en-->
-Outward unfolds the two nested truncated witnesses in turn; both goals are truncations and therefore propositions, so the unfolding is legitimate.
+**Lemma** (`cond∀-in`{.Agda}) For the universal quantifier no existential occurs, and satisfaction of the description is a function. Given a function that sends each element `x`{.Agda} of `B`{.Agda} and each extension `e'`{.Agda} of `z`{.Agda} by `x`{.Agda} to the membership of `e'`{.Agda} in the satisfaction set of `a`{.Agda}, the environment `z`{.Agda} satisfies the description of `∀̇ a`{.Agda}.
 <!--zh-->
-向外依次展开两层嵌套的截断见证；两个目标都是截断、因而是命题，展开因此合法。
+**引理** (`cond∀-in`{.Agda}) 对全称量词，没有存在量词出现，描述的满足就是一个函数。给定一个函数，把 `B`{.Agda} 的每个元素 `x`{.Agda} 以及 `z`{.Agda} 添加 `x`{.Agda} 之后的每个扩张 `e'`{.Agda}，送到 `e'`{.Agda} 属于 `a`{.Agda} 的满足集这一成员关系，环境 `z`{.Agda} 就满足 `∀̇ a`{.Agda} 的描述。
 <!--ja-->
-外向きには、入れ子になった二つの切り詰められた証人を順に展開する。どちらの目標も切り詰め、したがって命題なので、展開は正当である。
+**補題** (`cond∀-in`{.Agda}) 全称量化子には存在量化子が現れず、記述の充足は関数である。`B`{.Agda} の各要素 `x`{.Agda} と、`z`{.Agda} を `x`{.Agda} で拡張した各 `e'`{.Agda} を、`e'`{.Agda} の `a`{.Agda} の充足集合への所属へ送る関数が与えられると、環境 `z`{.Agda} は `∀̇ a`{.Agda} の記述を充足する。
 <!--/-->
 
 ```agda
   cond∀-in : ∀ {n} (a : Formula S (suc n)) (z : S)
-           → ((x e' : S) → ⟨ x .fst ∈ B .fst ⟩
-              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩
+           → ((x e' : S) → x .fst ∈ᵗ B .fst
+              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+              → e' .fst ∈ᵗ (Sat a) .fst)
+           → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
 ```
 
 <!--en-->
-For every permitted value and its certified extension, the premise supplies membership in the subformula's satisfaction set.
+**Proof** The function is the description itself with its arguments in the order the quantifiers expect.
 <!--zh-->
-对每个允许的取值及其经过认证的扩展，前提给出该扩展属于子公式的满足集合。
+**证明** 这个函数就是描述本身，只是参数按量词所期望的次序排列。
 <!--ja-->
-許された各値と証明された拡張について、前提はその拡張が部分式の充足集合に属すことを与える。
+**証明** この関数は記述そのものであり、引数を量化子が期待する順に並べるだけである。
 <!--/-->
 
 ```agda
-              → ⟨ e' .fst ∈ (Sat a) .fst ⟩)
-           → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩
   cond∀-in a z k x x∈ e' hc = k x e' x∈ hc
 ```
 
 <!--en-->
-For the unbounded universal, the unpacked condition is a function assigning to every base member and its extension the subformula's truth at that extension. Inward and outward are that one function read in the two directions of the quantifier.
+**Lemma** (`cond∀-out`{.Agda}) Conversely, satisfying the description of `∀̇ a`{.Agda} gives that function.
 <!--zh-->
-对无界全称，展开后的条件是一个函数：给基的每个元素连同其扩展，指派子公式在该扩展处的真值。向内与向外是同一个函数沿量词两个方向的读法。
+**引理** (`cond∀-out`{.Agda}) 反过来，满足 `∀̇ a`{.Agda} 的描述，给出这个函数。
 <!--ja-->
-非有界の全称では、展開された条件は関数である。基礎の各要素とその拡張に対して、その拡張での部分式の真理値を割り当てる。内向きと外向きは、量化子の二つの向きで読んだ同じ関数である。
+**補題** (`cond∀-out`{.Agda}) 逆に、`∀̇ a`{.Agda} の記述を充足することは、その関数を与える。
 <!--/-->
 
 ```agda
   cond∀-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩
-            → ((x e' : S) → ⟨ x .fst ∈ B .fst ⟩
+            → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
+            → ((x e' : S) → x .fst ∈ᵗ B .fst
+               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+               → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 
 <!--en-->
-Reading the condition outward retains the value from `B` and the environment obtained by adjoining it.
+**Proof** No truncation occurs in either direction. A universal statement is verified by supplying its verifier, and both maps only reorder the arguments.
 <!--zh-->
-向外读取条件时，保留取自 `B` 的值，以及把该值添入后得到的环境。
+**证明** 两个方向都不出现截断。全称命题通过提供它的验证者来验证，两个映射都只是重排参数。
 <!--ja-->
-条件を外向きに読むとき、`B` から取った値と、それを付け加えて得た環境を保つ。
+**証明** どちらの方向にも切り詰めは現れない。全称命題はその検証者を与えることで検証され、二つの写像は引数を並べ替えるだけである。
 <!--/-->
 
 ```agda
-               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩
-               → ⟨ e' .fst ∈ (Sat a) .fst ⟩)
   cond∀-out a z h x e' x∈ hc = h x x∈ e' hc
 ```
 
 <!--en-->
-No truncation appears, because satisfaction of a universal is verified by supplying its verifier, which is exactly what both directions do.
+**Definition** (`CondBnd`{.Agda}) For the bounded quantifiers, the inner record belongs to a value `w`{.Agda} of the bounding term. It consists of an element `x`{.Agda} of `B`{.Agda} that also belongs to `w`{.Agda}, a set `e'`{.Agda} that `consAtL`{.Agda} reads as `z`{.Agda} extended by `x`{.Agda}, and the membership of `e'`{.Agda} in the satisfaction set of `a`{.Agda}.
 <!--zh-->
-这里不出现截断，因为全称的满足靠给出验证者来完成，而两个方向做的恰是这件事。
+**定义** (`CondBnd`{.Agda}) 对有界量词，内层记录属于界项的一个值 `w`{.Agda}。它由 `B`{.Agda} 中也属于 `w`{.Agda} 的元素 `x`{.Agda}、被 `consAtL`{.Agda} 读作 `z`{.Agda} 添加 `x`{.Agda} 之后的扩张的集合 `e'`{.Agda}，以及 `e'`{.Agda} 属于 `a`{.Agda} 的满足集组成。
 <!--ja-->
-ここに切り詰めは現れない。全称の充足は検証者を与えることで確かめられ、二つの方向はともにまさにそれを行うからである。
+**定義** (`CondBnd`{.Agda}) 有界量化子では、内側の記録は上界の項の値 `w`{.Agda} に属する。それは、`w`{.Agda} にも属する `B`{.Agda} の要素 `x`{.Agda}、`consAtL`{.Agda} が `z`{.Agda} を `x`{.Agda} で拡張したものと読む集合 `e'`{.Agda}、および `e'`{.Agda} の `a`{.Agda} の充足集合への所属からなる。
 <!--/-->
 
 ```agda
   CondBnd : ∀ {n} → Formula S (suc n) → S → S → Type (ℓ-suc ℓ)
-  CondBnd a z w = Σ[ x ∶ S ] ((⟨ x .fst ∈ B .fst ⟩ × ⟨ x .fst ∈ w .fst ⟩)
+  CondBnd a z w = Σ[ x ∶ S ] ((x .fst ∈ᵗ B .fst × x .fst ∈ᵗ w .fst)
     × (Σ[ e' ∶ S ]
-        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩
-         × ⟨ e' .fst ∈ (Sat a) .fst ⟩)))
+        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+         × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
 <!--en-->
-The bounded quantifiers add one layer. The condition quantifies, in order, the value `w` of the bounding term, a member `x` of the base lying in `w`, and the extension `e'` of the environment `z` by `x`, certified by the extension clause and required to belong to the subformula's set. The role of `w` is auxiliary: it carries the bound's value, while the environment of the subformula is `e'`, which adds exactly one entry, the member `x`, to the environment `z`.
+**Lemma** (`cond∃∈-in`{.Agda}) A sheaf existential over a value `w`{.Agda} of the bounding term, read by `tmIs`{.Agda} and paired with a sheaf existential of `CondBnd a z w`{.Agda}, gives satisfaction of the description of `∃̇∈ t a`{.Agda}.
 <!--zh-->
-有界量词多出一层。条件依次量化：界项的取值 `w`、落在 `w` 中的基元素 `x`、以及环境 `z` 添加 `x` 后的扩展 `e'`，后者由扩展子句认证，并要求属于子公式的集合。`w` 的角色是辅助性的：它承载界的取值，而子公式 `a` 的环境是 `e'`，后者恰给环境 `z` 增加一个条目，即元素 `x`。
+**引理** (`cond∃∈-in`{.Agda}) 对界项的值 `w`{.Agda} (由 `tmIs`{.Agda} 读取) 的层化存在量化，连同 `CondBnd a z w`{.Agda} 的层化存在量化，给出 `∃̇∈ t a`{.Agda} 的描述的满足。
 <!--ja-->
-有界の量化子は一層加わる。条件が順に量化するのは、界の項の値 `w`、`w` の内側にある基礎の要素 `x`、そして環境 `z` に `x` を加えた拡張 `e'` である。`e'` は拡張の節が証明し、部分式の集合に属することが要求される。`w` の役割は補助である。境界の値を運ぶのは `w` であり、部分式の環境は `e'`、すなわち環境 `z` に要素 `x` をちょうど一つ加えたものである。
+**補題** (`cond∃∈-in`{.Agda}) 上界の項の値 `w`{.Agda} (`tmIs`{.Agda} が読む) についての層化存在量化と、`CondBnd a z w`{.Agda} の層化存在量化から、`∃̇∈ t a`{.Agda} の記述の充足が得られる。
 <!--/-->
 
 ```agda
   cond∃∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩
-                             × ∥ CondBnd a z w ∥₁)) ∥₁
-            → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩
+            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+                             × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
+            → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
 ```
 
 <!--en-->
-The bounded existential stacks its witnesses: the outer truncation is over the value `w` of the bounding term, and inside it sits the inner truncation of `CondBnd a z w`, holding the carrier member and its extension.
+**Proof** The outer `map♯`{.Agda} eliminates the existential over `w`{.Agda}, and the nested `map♯`{.Agda} eliminates the one over `CondBnd`{.Agda}, folding the element and the extension into the existential quantifier of the description. Both goals are sheaf existentials, so both eliminations are allowed.
 <!--zh-->
-有界存在把见证叠放起来：外层截断针对界项的取值 `w`，其内是 `CondBnd a z w` 的内层截断，装着载体元素及其扩展。
+**证明** 外层的 `map♯`{.Agda} 消去关于 `w`{.Agda} 的存在量化，嵌套的 `map♯`{.Agda} 消去关于 `CondBnd`{.Agda} 的存在量化，把元素和扩张折进描述的存在量词中。两个目标都是层化存在量化，所以两次消去都是允许的。
 <!--ja-->
-有界の存在量化は証人を重ねる。外側の切り詰めは界の項の値 `w` の上にあり、その内側に `CondBnd a z w` の内側の切り詰め、すなわち台の要素とその拡張が収まる。
+**証明** 外側の `map♯`{.Agda} が `w`{.Agda} についての存在量化を除去し、入れ子の `map♯`{.Agda} が `CondBnd`{.Agda} についてのものを除去して、要素と拡張を記述の存在量化子に畳み込む。ゴールはどちらも層化存在量化なので、二つの除去は許される。
 <!--/-->
 
 ```agda
-  cond∃∈-in t a z = map₁
-    (λ { (w , (hw , hx)) → w , (hw , map₁
-      (λ { (x , ((x∈B , x∈w) , (e' , r))) → x , (x∈B , (x∈w , ∣ e' , r ∣₁)) })
+  cond∃∈-in t a z = map♯
+    (λ { (w , (hw , hx)) → w , (hw , map♯
+      (λ { (x , ((x∈B , x∈w) , (e' , r))) → x , (x∈B , (x∈w , ∣ e' , r ∣♯)) })
       hx) })
 ```
 
 <!--en-->
-The first `map₁` eliminates the outer truncation over `w`, and the nested `map₁` eliminates the inner truncation of `CondBnd`, folding the member and the extension into the existential's own quantifier. Both goals are truncations and hence propositions, so the two eliminations are legitimate for the same reason.
+**Lemma** (`cond∃∈-out`{.Agda}) Conversely, satisfying the description of `∃̇∈ t a`{.Agda} gives the same two-layer sheaf existential: the value `w`{.Agda} of the bound on the outside, and inside it the sheaf existential of the record `CondBnd a z w`{.Agda}.
 <!--zh-->
-第一个 `map₁` 消去 `w` 上的外层截断，嵌套的 `map₁` 消去 `CondBnd` 的内层截断，把元素与扩展折进存在量词自身的量词之中。两个目标都是截断、因而都是命题，两次消去的合法性同出一源。
+**引理** (`cond∃∈-out`{.Agda}) 反过来，满足 `∃̇∈ t a`{.Agda} 的描述，给出同样的双重层化存在量化：外层是界的值 `w`{.Agda}，其内是记录 `CondBnd a z w`{.Agda} 的层化存在量化。
 <!--ja-->
-最初の `map₁` が `w` の上の外側の切り詰めを消去し、入れ子の `map₁` が `CondBnd` の内側の切り詰めを消去して、要素と拡張を存在量化子自身の量化の中へ折りたたむ。どちらの目標も切り詰め、したがって命題なので、二つの消去が正当な理由は同じである。
+**補題** (`cond∃∈-out`{.Agda}) 逆に、`∃̇∈ t a`{.Agda} の記述を充足することは、同じ二重の層化存在量化を与える。外側が上界の値 `w`{.Agda}、その内側が記録 `CondBnd a z w`{.Agda} の層化存在量化である。
 <!--/-->
 
 ```agda
   cond∃∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩
-             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩
-                              × ∥ CondBnd a z w ∥₁)) ∥₁
+             → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
+             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+                              × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The outward statement exposes the same two-layer shape: the value of the bound on the outside, and within it the truncated record of the carrier member and its extension.
+**Proof** The two layers are unfolded in turn with `bind♯`{.Agda}, and the result is repacked as a sheaf existential. The goal is a sheaf existential, so the unfolding is allowed.
 <!--zh-->
-向外陈述暴露出同样的两层形状：外层是界项的取值，其内是截断的「载体元素及其扩展」之记录。
+**证明** 依次用 `bind♯`{.Agda} 展开两重，再把结果重新包装成层化存在量化。目标是层化存在量化，所以这样展开是允许的。
 <!--ja-->
-外向きの主張は、同じ二層の形をそのまま見せる。外側に境界の値、その内側に切り詰められた、台の要素とその拡張の記録である。
+**証明** 二つの段を `bind♯`{.Agda} で順に展開し、結果を層化存在量化として包み直す。ゴールは層化存在量化なので、展開は許される。
 <!--/-->
 
 ```agda
-  cond∃∈-out t a z = map₁
-    (λ { (w , (hw , hx)) → w , (hw , rec₁ squash₁
-      (λ { (x , (x∈B , (x∈w , hv))) → map₁
-        (λ { (e' , r) → x , ((x∈B , x∈w) , (e' , r)) }) hv })
-      hx) })
+  cond∃∈-out t a z h = bind♯ h
+    (λ { (w , (hw , hx)) → ∣ w , (hw , bind♯ hx
+      (λ { (x , (x∈B , (x∈w , hv))) → map♯
+        (λ { (e' , r) → x , ((x∈B , x∈w) , (e' , r)) }) hv })) ∣♯ })
 ```
 
 <!--en-->
-Its proof unfolds the two layers in turn, the whole journey remaining inside truncation.
+**Lemma** (`cond∀∈-in`{.Agda}) The bounded universal quantifier has a function as its description, over the three layers. Given a function that sends each value `w`{.Agda} of the bounding term, each element `x`{.Agda} of `B`{.Agda} belonging to `w`{.Agda}, and each extension `e'`{.Agda} of the environment by `x`{.Agda} to the membership of `e'`{.Agda} in the satisfaction set of the body, the environment `z`{.Agda} satisfies the description of `∀̇∈ t a`{.Agda}.
 <!--zh-->
-其证明依次展开这两层，整个过程都留在截断之内。
+**引理** (`cond∀∈-in`{.Agda}) 有界全称量词的描述是一个跨三重的函数。给定一个函数，把界项的每个值 `w`{.Agda}、`B`{.Agda} 中属于 `w`{.Agda} 的每个元素 `x`{.Agda}，以及环境添加 `x`{.Agda} 之后的每个扩张 `e'`{.Agda}，送到 `e'`{.Agda} 属于量词体满足集这一成员关系，环境 `z`{.Agda} 就满足 `∀̇∈ t a`{.Agda} 的描述。
 <!--ja-->
-その証明はこの二層を順に展開する。行程のすべてが切り詰めの内側にとどまる。
+**補題** (`cond∀∈-in`{.Agda}) 有界全称量化子の記述は、三つの段にわたる関数である。上界の項の各値 `w`{.Agda}、`w`{.Agda} に属する `B`{.Agda} の各要素 `x`{.Agda}、環境を `x`{.Agda} で拡張した各 `e'`{.Agda} を、`e'`{.Agda} の本体の充足集合への所属へ送る関数が与えられると、環境 `z`{.Agda} は `∀̇∈ t a`{.Agda} の記述を充足する。
 <!--/-->
 
 ```agda
   cond∀∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩
-               → (x e' : S) → ⟨ x .fst ∈ B .fst ⟩ → ⟨ x .fst ∈ w .fst ⟩
+            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+               → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
+               → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
+                    ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+               → e' .fst ∈ᵗ (Sat a) .fst)
+            → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
 ```
 
 <!--en-->
-The two guards require `x` to belong both to the base `B` and to the value `w` of the bounding term.
+**Proof** The function is supplied layer by layer, for the value, for the element and for the extension, and the description takes the same arguments in the order the quantifiers expect.
 <!--zh-->
-两道约束要求 `x` 同时属于基集合 `B` 与界项的取值 `w`。
+**证明** 这个函数一重一重地给出：先给值，再给元素，最后给扩张；描述按量词所期望的次序取同样的参数。
 <!--ja-->
-二つの条件は、`x` が基礎集合 `B` と境界項の値 `w` の両方に属すことを要求する。
+**証明** 関数は段ごとに、値、要素、拡張の順に与えられ、記述は量化子が期待する順序で同じ引数を取る。
 <!--/-->
 
 ```agda
-               → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                    ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩
-               → ⟨ e' .fst ∈ (Sat a) .fst ⟩)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩
   cond∀∈-in t a z k w hw x x∈B x∈w e' hc = k w hw x e' x∈B x∈w hc
 ```
 
 <!--en-->
-The bounded universal's condition is a function over the three quantified layers: to every value `w` of the bounding term it assigns, for every base member `x` inside `w` and every extension `e'` certified as the environment `z` extended by `x`, the subformula's truth at `e'`. The inward mapping is that function, applied.
+**Lemma** (`cond∀∈-out`{.Agda}) Conversely, satisfying the description of `∀̇∈ t a`{.Agda} gives that function.
 <!--zh-->
-有界全称的条件是量化三层的函数：对界项的每个取值 `w`，对 `w` 内的每个基元素 `x` 与每份认证为「环境 `z` 添加 `x` 后的扩展」的 `e'`，指派子公式在 `e'` 处的真值。向内映射就是这个函数被应用的样子。
+**引理** (`cond∀∈-out`{.Agda}) 反过来，满足 `∀̇∈ t a`{.Agda} 的描述，给出这个函数。
 <!--ja-->
-有界の全称の条件は、三層に量化された関数である。界の項の値 `w` のそれぞれに対して、`w` の内側の基礎の各要素 `x` と、環境 `z` に `x` を加えた拡張であると証明された各 `e'` について、`e'` での部分式の真理値を割り当てる。内向きの写しは、その関数を適用した姿である。
+**補題** (`cond∀∈-out`{.Agda}) 逆に、`∀̇∈ t a`{.Agda} の記述を充足することは、その関数を与える。
 <!--/-->
 
 ```agda
   cond∀∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩
-             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩
+             → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
+             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+                → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
+                → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
+                     ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+                → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 
 <!--en-->
-The result ranges over the same bound value, base member, and certified one-entry extension.
+**Proof** As for the unbounded quantifier, no truncation occurs. The description is read back through the three quantifiers, supplying the value, the element and the extension in turn.
 <!--zh-->
-结论量化同一个界值、基集合元素，以及经过认证的单条目扩展。
+**证明** 与无界量词一样，不出现截断。把描述穿过三个量词读回，依次供给值、元素和扩张。
 <!--ja-->
-結論は、同じ境界の値、基礎集合の要素、証明された一項の拡張にわたって量化する。
+**証明** 非有界の量化子と同様に、切り詰めは現れない。記述を三つの量化子を通して読み戻し、値、要素、拡張を順に与える。
 <!--/-->
 
 ```agda
-                → (x e' : S) → ⟨ x .fst ∈ B .fst ⟩ → ⟨ x .fst ∈ w .fst ⟩
-                → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                     ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩
-                → ⟨ e' .fst ∈ (Sat a) .fst ⟩)
   cond∀∈-out t a z h w hw x e' x∈B x∈w hc = h w hw x x∈B x∈w e' hc
 ```
+
 </div>
 </details>
 
 <!--en-->
-The outward mapping is the same function, read back through the three quantifiers. No truncation appears in either direction, since a universal is verified by supplying its verifier, and here the verifier is supplied layer by layer, for the value, for the member, and for the extension.
+## Recap
+
+The satisfaction set `Sat φ`{.Agda} of a formula is the separation of the set of environments of the right length by the description `cond φ`{.Agda}, and `Sat-mem`{.Agda} records the two requirements. The description has one clause for each of the ten constructors. The atoms read their terms with `tmIs`{.Agda}, the connectives name the sets of their operands as constants, and the quantifiers range over the base with extensions read by `consAtL`{.Agda}. For the atoms and quantifiers, the pairs `cond∈-in`{.Agda} and `cond∈-out`{.Agda}, `cond∃-in`{.Agda} and `cond∃-out`{.Agda}, and their analogues give the witnesses of the description in flat form. Thus for every formula the membership of an environment in `Sat φ`{.Agda} unfolds, constructor by constructor, into a statement about the sets of its subformulas. The next chapter proves by induction on the formula that this membership is satisfaction in the structure whose elements are those of the base set.
 <!--zh-->
-向外映射是同一个函数，沿三个量词反向读出。两个方向都不出现截断：全称的验证靠供给其验证者完成，而这里验证者是一层一层供给的，为取值、为元素、也为扩展。
+## 小结
+
+公式的满足集 `Sat φ`{.Agda} 是用描述 `cond φ`{.Agda} 去分离相应长度的环境之集所得，`Sat-mem`{.Agda} 记录了其中的两项要求。描述对十个构造子各有一条子句。原子公式用 `tmIs`{.Agda} 读取它们的项，联结词把运算对象的集合当作常元来命名，量词则在基集上取值，扩张由 `consAtL`{.Agda} 读取。对原子公式与量词，成对的 `cond∈-in`{.Agda} 与 `cond∈-out`{.Agda}、`cond∃-in`{.Agda} 与 `cond∃-out`{.Agda}，以及它们的类似物，把描述的见证以摊平的形式给出。因此对每条公式，环境属于 `Sat φ`{.Agda} 这件事，逐个构造子地展开为关于其子公式的集合的陈述。下一章对公式归纳，证明这种成员关系就是在以基集的元素为元素的结构中的满足关系。
 <!--ja-->
-外向きの写しは同じ関数を、三つの量化子を通して逆向きに読んだものである。どちらの方向にも切り詰めは現れない。全称の検証は検証者を与えることで完了し、ここでは値に対して、要素に対して、そして拡張に対して、層ごとに検証者が与えられるのである。
+## まとめ
+
+論理式の充足集合 `Sat φ`{.Agda} は、適切な長さの環境の集合を記述 `cond φ`{.Agda} で分出したものであり、`Sat-mem`{.Agda} はその二つの要求を記録する。記述には十の構成子のそれぞれに一つの節がある。原子論理式は `tmIs`{.Agda} で項を読み、結合子はオペランドの集合を定数として名指し、量化子は基底集合を動いて、拡張は `consAtL`{.Agda} が読む。原子論理式と量化子については、対 `cond∈-in`{.Agda} と `cond∈-out`{.Agda}、`cond∃-in`{.Agda} と `cond∃-out`{.Agda}、およびそれらに類するものが、記述の証人を平らな形で与える。したがって、どの論理式についても、環境が `Sat φ`{.Agda} に属することは、構成子ごとに、その部分式の集合についての主張に展開される。次の章は論理式に関する帰納法で、この所属が基底集合の要素を要素とする構造での充足であることを証明する。
 <!--/-->

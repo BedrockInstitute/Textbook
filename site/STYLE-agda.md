@@ -70,20 +70,28 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `L⊨ZFC` and `L⊨GCH` each take only `LEM (ℓ-suc ℓ)`. Refactoring
-  must not add an unresolved hypothesis to either theorem.
-- **Classical principles are module parameters, never axioms**. The canonical packaging:
-
-  ```agda
-  LEM : ∀ ℓ → Type (ℓ-suc ℓ)
-  LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥)
-  ```
-
-  defined once in `Base.Classical`; a module in the classical cone takes
-  `(lem : ∀ {ℓ} → LEM ℓ)` in its telescope, after the level parameters, and applies
-  it when importing other classical-cone modules
-  (`open import L.Stage {ℓ} lem using (...)`). The same pattern governs any future
-  assumption interface (set choice, resizing).
+  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `NullResizing ℓ` and
+  `Ω♯Resizing ℓ`. Refactoring
+  must not add an unresolved hypothesis to any of them.
+- **Assumptions are module parameters, never axioms**. The development assumes
+  only two resizing atoms, null resizing `NullResizing ℓ` and Ω♯-resizing
+  `Ω♯Resizing ℓ`. They are defined in `Base.Resizing` together with the other
+  atoms; composite principles such as Ω⁺-resizing are not defined. A module takes
+  the atoms it consumes in its telescope, after the level parameters, as
+  `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, and applies them when importing
+  other such modules (`open import L.Stage {ℓ} Ω♯r using (...)`).
+  - A module that needs only one atom takes that atom: `(Ω♯r : Ω♯Resizing ℓ)`
+    (Ω♯-resizing, for presentations) or `(nr : NullResizing ℓ)` (null resizing). A module
+    that needs neither takes no assumption parameter.
+  - Model theorems carry an assumption ledger: a weak model record without
+    assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
+  The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
+  assumed; classical reasoning lives inside the double-negation sheaves. The
+  excluded-middle principles `LEM`, `WLEM`, `LEM♯` and `LEM♯⁺` are
+  studied only as explicit hypotheses of lemmas in `Base.InternalLEM` and
+  `Base.ResizedLEM`; `make assumption-gate` (policy in
+  `site/assumption-policy.json`) rejects them as module parameters anywhere and
+  as mentions in any other chapter, and rejects any choice principle.
 
 ## 2. Modules and files
 
@@ -93,7 +101,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   **Never** iteration numbers, primes, or provenance flavor (`Foo2`, `FooFinal`,
   `isL'`).
 - Telescope order: levels first, then assumption parameters, then subject
-  parameters (`module L.Choice.Transversal {ℓ : Level} (lem : LEM (ℓ-suc ℓ))`).
+  parameters (`module L.Choice.Transversal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`).
 - Imports needed by the telescope go **before** the module declaration, after
   the title-only trilingual group. Preserve module parameters and their interfaces.
   These imports are direct prerequisites too. All other project imports form one
@@ -182,7 +190,7 @@ Decision tree (in order):
 
 ```
 Type / record / module / chapter?
-  → full English word, PascalCase (Formula, ZFStructure, Impredicativity).
+  → full English word, PascalCase (Formula, ZFStructure, Resizing).
 Theorem / axiom / lemma / property name?
   → kebab phrase, topic symbols allowed (encode-inj, Δ₀-absolute, ∩-spec).
 Operation or relation (returns data / Ω / Type)?
@@ -194,16 +202,14 @@ High-frequency concept too long for signatures?
   → only entries in the registered abbreviation list.
 ```
 
-`ZFStructureₕ` is the named hProp specialization of the sole `ZFStructure`
-record: its subscript means `Ω = hProp ℓ`. Keep both names in
-`FOL.ZFStructure`; use `ZFStructure` for record fields and `ZFStructureₕ`
-for proposition-valued type signatures. Do not duplicate the record or its
-projection namespace for this specialization.
-
-`hPropView 𝒮` fixes an existing `ZFStructureₕ` value, re-exports its
-`ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_`
-and the proposition-valued class predicate `Transitive`.
-Keep the type alias outside this instance-dependent view.
+`ZFStructure ℓ Ω` is the sole structure record in `FOL.ZFStructure`; its
+relations take values in an arbitrary truth-value type `Ω`. A
+`TruthValues S Ω ℓT` record supplies the truth-value object over the carrier.
+`TruthView 𝒮 𝒯` fixes a structure and its truth-value object, re-exports the
+`ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_` and the
+class predicate `Transitive`. The book's instance is `sheafTruth`, over the
+null propositions `Ω♯⁺ ℓ`; consumers open `TruthView 𝒮 (sheafTruth _)`.
+Do not duplicate the record or its projection namespace for a particular `Ω`.
 Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
 for arbitrary truth-value types. Their class-selection predicate remains
 proposition-valued at the carrier level; it is distinct from the truth-value
@@ -266,16 +272,18 @@ mirroring the mathematical object (`𝒮ᵥ`, `𝒮ʟ`).
 
 ## 4. The layer-marking system
 
-Three semantic layers, one marking each:
+Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 
 | Layer | Marking | Examples |
 |---|---|---|
-| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `⊓ ⊔ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
+| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
+| interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
-  `⊓ ⊔ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
+  `∧ ∨ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
   `∀[ x ] …` / `∃[ x ] …`, so each logic symbol has one meaning throughout the book.
 - `Base.Prelude` defines `Σ[]-syntax` and `Σ[∶]-syntax`: write
   `Σ[ x ] B x` when the type of `x` is inferable, otherwise
@@ -287,14 +295,24 @@ Three semantic layers, one marking each:
   `.snd` remains available for ordinary dependent pairs.
 - Object-language constructors always carry exactly one dot; the dot marks the
   token, not its components (`∀̇∈`, not `∀̇∈̇`).
-- Superscript = layer marker (`ˢ ᶜ ᵗ`); subscript = variant or index (`∈ₛ`, `Δ₀`,
+- Sheaf-layer logical symbols carry exactly one combining tilde (U+0303) above
+  the symbol, never a trailing `♯` (`∧̃`, not `∧♯`): the superscript suits names
+  (`Ω♯`, `rec♯`, `Acc♯`) but crowds a symbol. `≈̃` is accepted as is.
+- Interface records declare unmarked fields and are used qualified (a private
+  module alias such as `module T = TruthValues 𝒯`). A record field cannot share
+  a name already in scope, so the defining module hides the Prelude's
+  connectives (`FOL.Hyperdoctrine`). The bare name `∀` is an Agda keyword;
+  interface quantifiers use the closed forms `∀[ φ ]` and `∃[ φ ]`.
+- Superscript = layer marker (`ˢ ᶜ ᵗ`, and `♯` for the sheaf layer); subscript = variant or index (`∈ₛ`, `Δ₀`,
   `𝒮ᵥ`). Prefer precomposed characters (`≐`, not `=` plus combining dot).
 - Orientation families, quoted in the syntax chapter's prose: membership
   `∈` (① V) / `∈ₛ` (① small) / `∈ˢ` (③) / `∈̇` (④) / `∈ᶜ` (class) / `∈ᵗ`
   (Type-valued); equality `≡` (①) / `≈ˢ` (③) / `≐` (④); implication `→` (①) /
   `⇒` (① hProp) / `⇒̇` (④).
 
-Reserved symbols (future milestones; do not occupy): `_[_]` substitution, `⊢` proof
+Reindexing along a substitution is `a [ σ ]` (`FOL.Hyperdoctrine`); substitution
+into terms and formulas is `t ⟨ σ ⟩ₜ` and `φ ⟪ σ ⟫`.
+Reserved symbols (future milestones; do not occupy): `⊢` proof
 systems, `⊩` forcing, `∈ᴮ ≈ᴮ` and the `ᴮ` family for Boolean-valued structures,
 postfix `↑` weakening. `⌜_⌝` belongs to the coding chapters.
 
@@ -306,14 +324,18 @@ It need not be adjacent: explanatory prose and other declarations may intervene.
 The `fixity-order` lint checks the concatenated formal code across fences, with
 separate module/record and local scopes. The record exception does not relax
 the rule for ordinary functions outside that namespace.
-Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20.
-Corresponding operations across layers share a level (`∧̇` with `⊓`, `⇒̇` with `⇒`).
+Baseline: ④ atoms `≐ ∈̇` = 18, `∧̇ ∨̇` = 12, `⇒̇` = 10, `¬̇` = 13; ③ `∈ˢ ≈ˢ` = 20;
+① `∧ ∨` = 12, `⇒` = 10, `¬` = 13, fixed by the Prelude's renaming directives;
+the ♯ layer and the interfaces use the same levels; reindexing `_[_]` = 20 and
+the fibre order `_≤_` = 4.
+Corresponding operations across layers share a level (`∧̇` with `∧`, `∨̇` with `∨`,
+`⇒̇` with `⇒`, `¬̇` with `¬`).
 Satisfaction `_⊨_` and its restricted counterpart `_⊨ᴬ_` have precedence 4,
 below both vector cons (5) and the object-language connectives.
 Write `γ ⊨ t ∈̇ u` and `γ ⊨ φ ∧̇ ψ` without redundant grouping around the
 formula operand; likewise write `x ∷ γ ⊨ φ` without grouping the environment.
 Retain grouping between separate satisfaction propositions,
-as in `(γ ⊨ φ) ⊓ (γ ⊨ ψ)`.
+as in `(γ ⊨ φ) ∧ (γ ⊨ ψ)`.
 
 ## 5. Symbol introduction discipline
 
@@ -360,7 +382,7 @@ code stream, including declarations separated by literary text.
   instances must coexist in one scope, open both with `renaming` under marked
   names (`_⊨ᵛ_`/`_⊨ᵐ_`, `_⊨∘_`), or hold one behind a module alias and pass it
   qualified as a value (`Acc Vmem._∈ᵗ_ u`). Passing an operator **as a value**
-  (`WellFounded _∈ᵗ_`, `cong₂ _⊓_ p q`), sections (`(x ∈ˢ_)`), and the
+  (`WellFounded _∈ᵗ_`, `cong₂ _∧_ p q`), sections (`(x ∈ˢ_)`), and the
   left-hand side of the operator's own defining clause (`_↾_ {ℓ} 𝒮 M = …`) are
   all fine: the ban is on application. The opt-in `infix-application` source lint
   checks application-head positions in formal fences and complete `{.Agda}`

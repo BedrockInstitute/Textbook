@@ -215,7 +215,7 @@ Two placements do the index arithmetic, and each is three lines. `padRight b` re
 <!--en-->
 A numeric example shows what the embeddings must do: with `a = 2` and `b = 3`, an environment of five slots splits into the first two slots, holding the original variables, and the last three, holding the parameters. `padRight` embeds `Fin a` into `Fin (a + b)` by leaving the index where it is, since the first `a` slots of the concatenation are the original `a`: an index of the first half stays at the same position among five. The bound `b` is implicit and fixed throughout, so each recursive step just wraps the index in one more `suc`: zero stays zero, and `suc i` becomes `suc (padRight b i)`.
 <!--zh-->
-一个数值例子说明嵌入必须做什么：取 `a = 2`、`b = 3`，五元环境分成前两元 (存放原有变元) 与后三元 (存放参数)。`padRight` 把 `Fin a` 嵌入 `Fin (a + b)`，方式是让序号保持原位，因为拼接的前 `a` 个位正是原来的 `a` 个位：前一半的序号在五个位置中位置不变。界 `b` 是隐式的且全程固定，故每个递归步骤只是给序号再包一层 `suc`：零仍是零，`suc i` 变为 `suc (padRight b i)`。
+一个数值例子说明嵌入必须做什么：取 `a = 2`、`b = 3`，五元环境分成前两元 (存放原有变元) 与后三元 (存放参数)。`padRight` 把 `Fin a` 嵌入 `Fin (a + b)`，方式是让序号保持原位，因为拼接的前 `a` 个位正是原来的 `a` 个位：前一半的序号在五个位置中位置不变。界 `b` 是隐式的且全程固定，故每个递归步骤只是给序号再包一重 `suc`：零仍是零，`suc i` 变为 `suc (padRight b i)`。
 <!--ja-->
 数値の例で、埋め込みが何をすべきかを示す。`a = 2`、`b = 3` のとき、五つの位置からなる環境は、元の変数を格納する先頭二つと、パラメータを格納する末尾三つに分かれる。`padRight` は `Fin a` を `Fin (a + b)` に埋め込む。連結の先頭 `a` 個の位置が元の `a` 個であるため、添字はその場に留まる。前半の添字は五つの位置の中で同じ場所にある。界 `b` は暗黙で全体を通じて固定されるので、各再帰段階は添字をもう一重の `suc` で包むだけである。零は零のままで、`suc i` は `suc (padRight b i)` になる。
 <!--/-->
@@ -232,7 +232,7 @@ padLeft 0    j = j
 <!--en-->
 `padLeft` embeds `Fin b` into `Fin (a + b)` by shifting the index past the first `a` slots, so here the bound `a` is explicit and the recursion runs on it. In the example, `padLeft 2` sends the parameter index `0` to position `2`, the first slot after the original variables. When `a` is zero the concatenation is the second half and `j` already points correctly; each additional slot prepended adds one `suc`, placing the second half after the first.
 <!--zh-->
-`padLeft` 把 `Fin b` 嵌入 `Fin (a + b)`，方式是把序号移过前 `a` 个位，因此这里显式的界是 `a`，递归也在它上进行。在例子中，`padLeft 2` 把参数序号 `0` 送到位置 `2`，即原有变元之后的第一个位置。当 `a` 为零时，拼接就是后半段，`j` 已指向正确位置；每多前缀一个位，就多包一层 `suc`，从而把后半段放在前半段之后。
+`padLeft` 把 `Fin b` 嵌入 `Fin (a + b)`，方式是把序号移过前 `a` 个位，因此这里显式的界是 `a`，递归也在它上进行。在例子中，`padLeft 2` 把参数序号 `0` 送到位置 `2`，即原有变元之后的第一个位置。当 `a` 为零时，拼接就是后半段，`j` 已指向正确位置；每多前缀一个位，就多包一重 `suc`，从而把后半段放在前半段之后。
 <!--ja-->
 `padLeft` は `Fin b` を `Fin (a + b)` に埋め込む。添字を先頭の `a` 個の位置の先へ移すので、ここでは界 `a` が明示的で、再帰もそれについて回る。例では、`padLeft 2` はパラメータの添字 `0` を位置 `2`、すなわち元の変数の直後の最初の位置へ送る。`a` が零のとき連結は後半そのものであり、`j` はすでに正しい位置を指す。前の位置が一つ増えるごとに `suc` が一つ加わり、後半が前半の後ろに置かれる。
 <!--/-->
@@ -268,7 +268,7 @@ lookup-padRight (x ∷ p) q (suc i) = lookup-padRight p q i
 <!--en-->
 The second law covers a parameter with natural index `j : Fin b` into the second half: `lookup (padLeft a j) (p ++ q) ≡ lookup j q`, that is, the shifted index reads exactly the value `lookup j q` reads in `q`. Together the two laws say what an environment must say: each half of a concatenated environment keeps the value it had on its own. Both proofs descend through the vector and the index together, each step stripping one entry and one constructor until the base case is reached.
 <!--zh-->
-第二条定律处理带有指向后一半的自然序号 `j : Fin b` 的参数：`lookup (padLeft a j) (p ++ q) ≡ lookup j q`，即被移动后的序号读到的，恰是 `lookup j q` 在 `q` 中读到的值。两条定律合起来说的正是环境必须说的：拼接环境的每一半都保持自己单独存在时的值。两个证明都沿向量与序号一同下降，每步剥去一个条目和一层构造子，直到抵达基例。
+第二条定律处理带有指向后一半的自然序号 `j : Fin b` 的参数：`lookup (padLeft a j) (p ++ q) ≡ lookup j q`，即被移动后的序号读到的，恰是 `lookup j q` 在 `q` 中读到的值。两条定律合起来说的正是环境必须说的：拼接环境的每一半都保持自己单独存在时的值。两个证明都沿向量与序号一同下降，每步剥去一个条目和一重构造子，直到抵达基例。
 <!--ja-->
 第二の法則は、後半への自然な添字 `j : Fin b` を持つパラメータを扱う。`lookup (padLeft a j) (p ++ q) ≡ lookup j q`、すなわち移された添字が読む値は、`lookup j q` が `q` の中で読む値にちょうど一致する。二つの法則を合わせると、環境が満たすべきことが述べられる。連結された環境の各半分は、単独であったときの値を保つ、ということである。どちらの証明もベクトルと添字を共にたどり、各段階で一つの項目と一つの構成子を剥がしながら基底の場合まで降りる。
 <!--/-->
@@ -315,7 +315,7 @@ The counting and collecting machinery attaches a finite occurrence data to every
 <!--en-->
 The boundary question of the occurrence interface is: what does a count of zero force about the syntax? The section answers it for an arbitrary constant type `K`, given a formula `φ` and a proof that its occurrence count is zero. Since nothing in the answer may depend on which type `K` is, and in particular nothing may use a decidable equality on `K`, the argument is developed once, uniformly for every such `K` at the level `ℓ`.
 <!--zh-->
-出现接口的边界问题是：计数为零对语法强制了什么？本节对任意常元类型 `K` 回答这一问题，输入是一条公式 `φ` 连同其出现计数为零的证明。由于答案不得依赖 `K` 究竟是哪个类型，尤其不得使用 `K` 上的可判定相等，这一论证只发展一次，对层级 `ℓ` 上所有这样的 `K` 一致成立。
+出现接口的边界问题是：计数为零对语法强制了什么？本节对任意常元类型 `K` 回答这一问题，输入是一条公式 `φ` 连同其出现计数为零的证明。由于答案不得依赖 `K` 究竟是哪个类型，尤其不得使用 `K` 上的可判定相等，这一论证只发展一次，对等级 `ℓ` 上所有这样的 `K` 一致成立。
 <!--ja-->
 出現というインターフェースの境界の問いは、数が零であることは構文に対して何を強制するのか、というものである。この節は、任意の定数型 `K` に対してこの問いに答える。入力は論理式 `φ` と、その出現数が零である証明である。答えが `K` がどの型であるかに依存してはならず、とりわけ `K` 上の判定可能な等号を用いてはならないので、議論は一度だけ展開され、レベル `ℓ` のすべてのそのような `K` に対して一様に成り立つ。
 <!--/-->
@@ -333,7 +333,7 @@ The section formalises the boundary case. Its input is a formula `φ` together w
 <!--zh-->
 本节把边界情形形式化。输入是一条公式 `φ` 连同证明 `p : countFo φ ≡ 0`；构造先从 `p` 为每个子词项、子公式提取其自身计数为零的证明，并在此基础上在空常元字母表上重建同一语法。映射 `eraseTm`{.Agda} 与 `erase`{.Agda} 从 `K` 走向 `⊥*`{.Agda}；映射 `eraseTm-inv`{.Agda} 与 `erase-inv`{.Agda} 则证明，沿 `⊥*-rec`{.Agda}(从空类型读出一个定元的消去子) 改名后，作为路径返回原来的词项或公式。二者合起来说：在 `K` 上，无常元出现的公式恰是无参公式的像，且对 `K` 无任何可判定性假设。
 <!--ja-->
-この節は境界場合を形式化する。入力は論理式 `φ` と証明 `p : countFo φ ≡ 0` の対であり、構成はまず `p` から各部分項・部分論理式に対してその個数が零である証明を取り出し、その上で空の定数アルファベットの上に同じ構文を組み立て直す。写像 `eraseTm`{.Agda} と `erase`{.Agda} は `K` から `⊥*`{.Agda} へ進み、写像 `eraseTm-inv`{.Agda} と `erase-inv`{.Agda} は、空型から定数を読み出す消去子 `⊥*-rec`{.Agda} に沿って改名すると、元の項や論理式がパスとして返ることを示す。両者を合わせて、`K` の上では定数が出現しない論理式が無パラメータ論理式の像とちょうど一致し、`K` に対する判定可能性の仮定が一切不要であることが分かる。
+この節は境界場合を形式化する。入力は論理式 `φ` と証明 `p : countFo φ ≡ 0` の対であり、構成はまず `p` から各部分項・部分論理式に対してその個数が零である証明を取り出し、その上で空の定数アルファベットの上に同じ構文を組み立て直す。写像 `eraseTm`{.Agda} と `erase`{.Agda} は `K` から `⊥*`{.Agda} へ進み、写像 `eraseTm-inv`{.Agda} と `erase-inv`{.Agda} は、空型から定数を読み出す除去子 `⊥*-rec`{.Agda} に沿って改名すると、元の項や論理式がパスとして返ることを示す。両者を合わせて、`K` の上では定数が出現しない論理式が無パラメータ論理式の像とちょうど一致し、`K` に対する判定可能性の仮定が一切不要であることが分かる。
 <!--/-->
 
 <!--en-->
@@ -408,7 +408,7 @@ The round trip is what makes the construction more than a translation: mapping b
 <!--zh-->
 往返才是这一构造超出翻译之处：映回 `K` 必须返回原公式。词项层面的陈述 `eraseTm-inv` 先行。若 `t` 计数为零，则沿 `⊥*-rec` 改名 `eraseTm t p` 便按路径返回 `t` 本身，即 `K` 上词项之间的一条路径。改名函数 `⊥*-rec : ⊥* → K` 是空类型的消去子：要它给出一个 `K` 的常元，它就索要 `⊥*` 的一个元素；而由 `eraseTm` 建出的词项不含常元节点，该函数实际上从未被调用。于是归纳只剩一个矛盾情形和一个变元情形，后者由 `mapTm` 的计算规则关闭，它从 `var i` 重建出 `var i`。
 <!--ja-->
-この構成を単なる翻訳以上のものにするのは往復である。`K` へ写し戻せば元の論理式が返らなければならない。まず項レベルの主張 `eraseTm-inv` である。`t` の数が零なら、`⊥*-rec` に沿って `eraseTm t p` の名前を替えると、`K` 上の項の間のパスとして `t` 自身が返る。名前替えの関数 `⊥*-rec : ⊥* → K` は空の型の消去子であり、`K` の定数を一つ作るよう求められると `⊥*` の元を要求する。しかし `eraseTm` が組み立てた項には定数の節点が含まれないので、この関数が実際に適用されることはない。したがって帰納には矛盾の場合と変数の場合しか残らず、後者は `mapTm` の計算規則、すなわち `var i` から `var i` を再構成する規則で閉じる。
+この構成を単なる翻訳以上のものにするのは往復である。`K` へ写し戻せば元の論理式が返らなければならない。まず項レベルの主張 `eraseTm-inv` である。`t` の数が零なら、`⊥*-rec` に沿って `eraseTm t p` の名前を替えると、`K` 上の項の間のパスとして `t` 自身が返る。名前替えの関数 `⊥*-rec : ⊥* → K` は空の型の除去子であり、`K` の定数を一つ作るよう求められると `⊥*` の元を要求する。しかし `eraseTm` が組み立てた項には定数の節点が含まれないので、この関数が実際に適用されることはない。したがって帰納には矛盾の場合と変数の場合しか残らず、後者は `mapTm` の計算規則、すなわち `var i` から `var i` を再構成する規則で閉じる。
 <!--/-->
 
 ```agda

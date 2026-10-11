@@ -1,0 +1,609 @@
+{
+  "totals": {
+    "nonblank_code": 25912,
+    "code": 26833,
+    "physical": 121513
+  },
+  "files": {
+    "Base/Choice.lagda.md": {
+      "nonblank_code": 76,
+      "code": 78,
+      "physical": 887
+    },
+    "Base/Classical.lagda.md": {
+      "nonblank_code": 39,
+      "code": 39,
+      "physical": 491
+    },
+    "Base/Impredicativity.lagda.md": {
+      "nonblank_code": 24,
+      "code": 24,
+      "physical": 531
+    },
+    "Base/Prelude.lagda.md": {
+      "nonblank_code": 76,
+      "code": 81,
+      "physical": 2602
+    },
+    "FOL/Absoluteness.lagda.md": {
+      "nonblank_code": 79,
+      "code": 83,
+      "physical": 386
+    },
+    "FOL/Coding.lagda.md": {
+      "nonblank_code": 132,
+      "code": 142,
+      "physical": 582
+    },
+    "FOL/LevyHierarchy.lagda.md": {
+      "nonblank_code": 63,
+      "code": 66,
+      "physical": 322
+    },
+    "FOL/Manipulation/ConstantBounding.lagda.md": {
+      "nonblank_code": 96,
+      "code": 100,
+      "physical": 443
+    },
+    "FOL/Manipulation/ConstantMapping.lagda.md": {
+      "nonblank_code": 41,
+      "code": 42,
+      "physical": 225
+    },
+    "FOL/Manipulation/ConstantOccurrences.lagda.md": {
+      "nonblank_code": 101,
+      "code": 109,
+      "physical": 499
+    },
+    "FOL/Manipulation/ParameterAbstraction.lagda.md": {
+      "nonblank_code": 116,
+      "code": 119,
+      "physical": 608
+    },
+    "FOL/Manipulation/Relabelling.lagda.md": {
+      "nonblank_code": 62,
+      "code": 66,
+      "physical": 343
+    },
+    "FOL/Manipulation/Relativization.lagda.md": {
+      "nonblank_code": 66,
+      "code": 68,
+      "physical": 329
+    },
+    "FOL/Manipulation/Renaming.lagda.md": {
+      "nonblank_code": 60,
+      "code": 64,
+      "physical": 323
+    },
+    "FOL/Semantics.lagda.md": {
+      "nonblank_code": 47,
+      "code": 47,
+      "physical": 421
+    },
+    "FOL/Syntax.lagda.md": {
+      "nonblank_code": 20,
+      "code": 20,
+      "physical": 328
+    },
+    "FOL/ZFModel.lagda.md": {
+      "nonblank_code": 83,
+      "code": 95,
+      "physical": 586
+    },
+    "FOL/ZFStructure.lagda.md": {
+      "nonblank_code": 33,
+      "code": 34,
+      "physical": 338
+    },
+    "L/Absoluteness.lagda.md": {
+      "nonblank_code": 30,
+      "code": 31,
+      "physical": 244
+    },
+    "L/Axioms/Basic.lagda.md": {
+      "nonblank_code": 321,
+      "code": 347,
+      "physical": 1446
+    },
+    "L/Axioms/Full.lagda.md": {
+      "nonblank_code": 91,
+      "code": 91,
+      "physical": 709
+    },
+    "L/Axioms/Infinity.lagda.md": {
+      "nonblank_code": 31,
+      "code": 35,
+      "physical": 182
+    },
+    "L/Axioms/Numerals.lagda.md": {
+      "nonblank_code": 55,
+      "code": 61,
+      "physical": 408
+    },
+    "L/Axioms/Power.lagda.md": {
+      "nonblank_code": 72,
+      "code": 72,
+      "physical": 630
+    },
+    "L/Axioms/Separation.lagda.md": {
+      "nonblank_code": 242,
+      "code": 242,
+      "physical": 1514
+    },
+    "L/CantorBernstein.lagda.md": {
+      "nonblank_code": 27,
+      "code": 29,
+      "physical": 125
+    },
+    "L/Cardinal.lagda.md": {
+      "nonblank_code": 70,
+      "code": 70,
+      "physical": 389
+    },
+    "L/CardinalAbove.lagda.md": {
+      "nonblank_code": 336,
+      "code": 336,
+      "physical": 1609
+    },
+    "L/Choice/CanonicalNames.lagda.md": {
+      "nonblank_code": 378,
+      "code": 407,
+      "physical": 1639
+    },
+    "L/Choice/EarliestDisagreement.lagda.md": {
+      "nonblank_code": 844,
+      "code": 844,
+      "physical": 3638
+    },
+    "L/Choice/FiniteStageOrders.lagda.md": {
+      "nonblank_code": 606,
+      "code": 658,
+      "physical": 2483
+    },
+    "L/Choice/FirstIntersectionStage.lagda.md": {
+      "nonblank_code": 88,
+      "code": 88,
+      "physical": 621
+    },
+    "L/Choice/InternalWellOrder.lagda.md": {
+      "nonblank_code": 280,
+      "code": 280,
+      "physical": 1361
+    },
+    "L/Choice/LimitStageOrder.lagda.md": {
+      "nonblank_code": 452,
+      "code": 452,
+      "physical": 2330
+    },
+    "L/Choice/NameComparison.lagda.md": {
+      "nonblank_code": 696,
+      "code": 696,
+      "physical": 3937
+    },
+    "L/Choice/NameComparisonAdequacy.lagda.md": {
+      "nonblank_code": 473,
+      "code": 473,
+      "physical": 2766
+    },
+    "L/Choice/OrderTable.lagda.md": {
+      "nonblank_code": 394,
+      "code": 394,
+      "physical": 1832
+    },
+    "L/Choice/StageOrderAdequacy.lagda.md": {
+      "nonblank_code": 485,
+      "code": 485,
+      "physical": 2201
+    },
+    "L/Choice/StageOrders.lagda.md": {
+      "nonblank_code": 296,
+      "code": 296,
+      "physical": 1380
+    },
+    "L/Choice/Transversal.lagda.md": {
+      "nonblank_code": 181,
+      "code": 217,
+      "physical": 551
+    },
+    "L/Coding/Closure.lagda.md": {
+      "nonblank_code": 208,
+      "code": 219,
+      "physical": 896
+    },
+    "L/Coding/CodeAlphabet.lagda.md": {
+      "nonblank_code": 27,
+      "code": 32,
+      "physical": 170
+    },
+    "L/Coding/CodeConstructibility.lagda.md": {
+      "nonblank_code": 317,
+      "code": 360,
+      "physical": 792
+    },
+    "L/Coding/CodeDomain.lagda.md": {
+      "nonblank_code": 119,
+      "code": 119,
+      "physical": 644
+    },
+    "L/Coding/CodeDomainAdequacy.lagda.md": {
+      "nonblank_code": 796,
+      "code": 796,
+      "physical": 3385
+    },
+    "L/Coding/CodeSet.lagda.md": {
+      "nonblank_code": 165,
+      "code": 189,
+      "physical": 497
+    },
+    "L/Coding/CodeShape.lagda.md": {
+      "nonblank_code": 293,
+      "code": 327,
+      "physical": 724
+    },
+    "L/Coding/DefinablePowerSet.lagda.md": {
+      "nonblank_code": 350,
+      "code": 397,
+      "physical": 882
+    },
+    "L/Coding/Descent.lagda.md": {
+      "nonblank_code": 25,
+      "code": 28,
+      "physical": 171
+    },
+    "L/Coding/Environment.lagda.md": {
+      "nonblank_code": 360,
+      "code": 392,
+      "physical": 1406
+    },
+    "L/Coding/EnvironmentAgreement.lagda.md": {
+      "nonblank_code": 62,
+      "code": 62,
+      "physical": 430
+    },
+    "L/Coding/EnvironmentSet.lagda.md": {
+      "nonblank_code": 221,
+      "code": 257,
+      "physical": 534
+    },
+    "L/Coding/EnvironmentTower.lagda.md": {
+      "nonblank_code": 393,
+      "code": 393,
+      "physical": 1722
+    },
+    "L/Coding/Expressions.lagda.md": {
+      "nonblank_code": 211,
+      "code": 232,
+      "physical": 1015
+    },
+    "L/Coding/FormulaRecovery.lagda.md": {
+      "nonblank_code": 174,
+      "code": 190,
+      "physical": 347
+    },
+    "L/Coding/HierarchySequence.lagda.md": {
+      "nonblank_code": 148,
+      "code": 175,
+      "physical": 590
+    },
+    "L/Coding/Injection.lagda.md": {
+      "nonblank_code": 95,
+      "code": 110,
+      "physical": 473
+    },
+    "L/Coding/Model.lagda.md": {
+      "nonblank_code": 272,
+      "code": 300,
+      "physical": 1225
+    },
+    "L/Coding/NumeralBound.lagda.md": {
+      "nonblank_code": 33,
+      "code": 33,
+      "physical": 233
+    },
+    "L/Coding/PairFormulas.lagda.md": {
+      "nonblank_code": 114,
+      "code": 129,
+      "physical": 571
+    },
+    "L/Coding/PinnedRecursion.lagda.md": {
+      "nonblank_code": 531,
+      "code": 531,
+      "physical": 2184
+    },
+    "L/Coding/Quantification.lagda.md": {
+      "nonblank_code": 209,
+      "code": 238,
+      "physical": 518
+    },
+    "L/Coding/Satisfaction.lagda.md": {
+      "nonblank_code": 173,
+      "code": 174,
+      "physical": 821
+    },
+    "L/Coding/SatisfactionBridge.lagda.md": {
+      "nonblank_code": 291,
+      "code": 291,
+      "physical": 1690
+    },
+    "L/Coding/SatisfactionClauseSemantics.lagda.md": {
+      "nonblank_code": 558,
+      "code": 558,
+      "physical": 2349
+    },
+    "L/Coding/SatisfactionClauses.lagda.md": {
+      "nonblank_code": 84,
+      "code": 84,
+      "physical": 469
+    },
+    "L/Coding/SatisfactionGraph.lagda.md": {
+      "nonblank_code": 182,
+      "code": 182,
+      "physical": 893
+    },
+    "L/Coding/SatisfactionGraphSet.lagda.md": {
+      "nonblank_code": 50,
+      "code": 54,
+      "physical": 243
+    },
+    "L/Coding/SatisfactionTable.lagda.md": {
+      "nonblank_code": 111,
+      "code": 126,
+      "physical": 339
+    },
+    "L/Coding/SlotClosure.lagda.md": {
+      "nonblank_code": 178,
+      "code": 178,
+      "physical": 763
+    },
+    "L/Coding/SubformulaClosure.lagda.md": {
+      "nonblank_code": 85,
+      "code": 93,
+      "physical": 308
+    },
+    "L/Coding/UniformSatisfaction.lagda.md": {
+      "nonblank_code": 118,
+      "code": 129,
+      "physical": 554
+    },
+    "L/Constructible.lagda.md": {
+      "nonblank_code": 136,
+      "code": 155,
+      "physical": 686
+    },
+    "L/Definability.lagda.md": {
+      "nonblank_code": 112,
+      "code": 124,
+      "physical": 573
+    },
+    "L/DefinableInjection.lagda.md": {
+      "nonblank_code": 116,
+      "code": 122,
+      "physical": 480
+    },
+    "L/ExistentialReflection.lagda.md": {
+      "nonblank_code": 181,
+      "code": 209,
+      "physical": 562
+    },
+    "L/FormulaReflection.lagda.md": {
+      "nonblank_code": 252,
+      "code": 275,
+      "physical": 609
+    },
+    "L/GCH/AdequateStages.lagda.md": {
+      "nonblank_code": 250,
+      "code": 250,
+      "physical": 1317
+    },
+    "L/GCH/Assembly.lagda.md": {
+      "nonblank_code": 209,
+      "code": 210,
+      "physical": 965
+    },
+    "L/GCH/BelowSuccessorCardinal.lagda.md": {
+      "nonblank_code": 71,
+      "code": 78,
+      "physical": 300
+    },
+    "L/GCH/BoundedSubset.lagda.md": {
+      "nonblank_code": 130,
+      "code": 130,
+      "physical": 702
+    },
+    "L/GCH/CardinalRepresentative.lagda.md": {
+      "nonblank_code": 93,
+      "code": 98,
+      "physical": 399
+    },
+    "L/GCH/CardinalSquareLaw.lagda.md": {
+      "nonblank_code": 847,
+      "code": 847,
+      "physical": 3424
+    },
+    "L/GCH/CondensationTransfer.lagda.md": {
+      "nonblank_code": 246,
+      "code": 246,
+      "physical": 1257
+    },
+    "L/GCH/ConstructibleHull.lagda.md": {
+      "nonblank_code": 1111,
+      "code": 1111,
+      "physical": 4720
+    },
+    "L/GCH/DefinablePowerSetDescription.lagda.md": {
+      "nonblank_code": 290,
+      "code": 290,
+      "physical": 1216
+    },
+    "L/GCH/FiniteSequenceCoding.lagda.md": {
+      "nonblank_code": 546,
+      "code": 546,
+      "physical": 2229
+    },
+    "L/GCH/HierarchyDescription.lagda.md": {
+      "nonblank_code": 497,
+      "code": 497,
+      "physical": 2188
+    },
+    "L/GCH/HullCounting.lagda.md": {
+      "nonblank_code": 707,
+      "code": 707,
+      "physical": 3182
+    },
+    "L/GCH/LeastWitnessMap.lagda.md": {
+      "nonblank_code": 149,
+      "code": 149,
+      "physical": 791
+    },
+    "L/GCH/OmegaRecursion.lagda.md": {
+      "nonblank_code": 284,
+      "code": 284,
+      "physical": 1326
+    },
+    "L/GCH/OrderType.lagda.md": {
+      "nonblank_code": 491,
+      "code": 491,
+      "physical": 2392
+    },
+    "L/GCH/SatisfactionDescription.lagda.md": {
+      "nonblank_code": 154,
+      "code": 154,
+      "physical": 700
+    },
+    "L/GCH/SkolemHull.lagda.md": {
+      "nonblank_code": 797,
+      "code": 798,
+      "physical": 3467
+    },
+    "L/GCH/StageCountingTools.lagda.md": {
+      "nonblank_code": 525,
+      "code": 525,
+      "physical": 2320
+    },
+    "L/GCH/StageInjection.lagda.md": {
+      "nonblank_code": 208,
+      "code": 208,
+      "physical": 1096
+    },
+    "L/GCH/SuccessorIntoPowerSet.lagda.md": {
+      "nonblank_code": 263,
+      "code": 263,
+      "physical": 1348
+    },
+    "L/GCH/Theorem.lagda.md": {
+      "nonblank_code": 13,
+      "code": 13,
+      "physical": 70
+    },
+    "L/GCH.lagda.md": {
+      "nonblank_code": 26,
+      "code": 27,
+      "physical": 117
+    },
+    "L/Hierarchy.lagda.md": {
+      "nonblank_code": 313,
+      "code": 318,
+      "physical": 1985
+    },
+    "L/InjectionComposition.lagda.md": {
+      "nonblank_code": 273,
+      "code": 281,
+      "physical": 1273
+    },
+    "L/Model.lagda.md": {
+      "nonblank_code": 34,
+      "code": 35,
+      "physical": 156
+    },
+    "L/Mostowski.lagda.md": {
+      "nonblank_code": 50,
+      "code": 56,
+      "physical": 247
+    },
+    "L/Ordinal/Linear.lagda.md": {
+      "nonblank_code": 71,
+      "code": 76,
+      "physical": 371
+    },
+    "L/Ordinal/SquareLaw.lagda.md": {
+      "nonblank_code": 272,
+      "code": 307,
+      "physical": 1084
+    },
+    "L/Ordinal/Stages.lagda.md": {
+      "nonblank_code": 182,
+      "code": 197,
+      "physical": 863
+    },
+    "L/Ordinal.lagda.md": {
+      "nonblank_code": 98,
+      "code": 100,
+      "physical": 555
+    },
+    "L/Rank.lagda.md": {
+      "nonblank_code": 71,
+      "code": 74,
+      "physical": 366
+    },
+    "L/Recursion/Graph.lagda.md": {
+      "nonblank_code": 117,
+      "code": 131,
+      "physical": 491
+    },
+    "L/Recursion.lagda.md": {
+      "nonblank_code": 88,
+      "code": 93,
+      "physical": 460
+    },
+    "L/Stage.lagda.md": {
+      "nonblank_code": 61,
+      "code": 66,
+      "physical": 349
+    },
+    "L/WellOrder/Base.lagda.md": {
+      "nonblank_code": 76,
+      "code": 80,
+      "physical": 424
+    },
+    "Origin.lagda.md": {
+      "nonblank_code": 8,
+      "code": 8,
+      "physical": 120
+    },
+    "V/CantorBernstein.lagda.md": {
+      "nonblank_code": 111,
+      "code": 116,
+      "physical": 539
+    },
+    "V/Coding.lagda.md": {
+      "nonblank_code": 86,
+      "code": 99,
+      "physical": 443
+    },
+    "V/Collapse.lagda.md": {
+      "nonblank_code": 154,
+      "code": 162,
+      "physical": 795
+    },
+    "V/Hierarchy.lagda.md": {
+      "nonblank_code": 41,
+      "code": 43,
+      "physical": 292
+    },
+    "V/Model.lagda.md": {
+      "nonblank_code": 310,
+      "code": 334,
+      "physical": 1313
+    },
+    "V/Presentation.lagda.md": {
+      "nonblank_code": 17,
+      "code": 21,
+      "physical": 94
+    },
+    "V/Smallness.lagda.md": {
+      "nonblank_code": 160,
+      "code": 170,
+      "physical": 780
+    }
+  }
+}

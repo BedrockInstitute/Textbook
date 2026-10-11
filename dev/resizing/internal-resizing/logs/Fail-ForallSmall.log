@@ -1,0 +1,5 @@
+Checking Fail-ForallSmall (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-ForallSmall.agda).
+/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-ForallSmall.agda:13.9-29: error: [UnequalLevel]
+ℓ-suc (ℓ-suc ℓ) != ℓ-zero
+when checking that the expression
+∀[∶]-syntax {A = V♯} λ x → F x .fst has type hProp (ℓ-max ℓ ℓ)

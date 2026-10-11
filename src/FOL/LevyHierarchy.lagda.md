@@ -6,7 +6,7 @@ module FOL.LevyHierarchy where
 <!--en-->
 # The Lévy hierarchy
 <!--zh-->
-# Lévy 层级
+# Lévy 层谱
 <!--ja-->
 # Lévy 階層
 <!--/-->
@@ -14,18 +14,18 @@ module FOL.LevyHierarchy where
 ```agda
 open import Base.Prelude
 open import FOL.Syntax using
-  ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
+  ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 ```
 
 <!--en-->
 
-A first-order formula can quantify in two ways: boundedly, as in "for all $x$ in $t$", or unboundedly, over the whole universe. The Lévy hierarchy measures a formula's syntactic complexity by its unbounded quantifiers: **Δ₀** formulas use only bounded quantifiers, Σ₁ formulas prefix a block of unbounded existentials to a Δ₀ core, and Π₁ formulas prefix a block of unbounded universals. Membership in these classes matters because later chapters prove Δ₀-absoluteness and run definability arguments over the constructible universe by structural induction on quantifier shape. Rather than inspect formulas over and over, this chapter turns the classification itself into data: a **witness** is an inductive datum indexed by a formula, available for any constant domain `K`, so a formula can carry proof of its own complexity class alongside its syntax. The chapter builds the Δ₀ witness, a Boolean checker that recognizes bounded formulas, and the extension to every finite level Σₙ/Πₙ.
+A first-order formula can quantify in two ways: boundedly, as in "for all $x$ in $t$", or unboundedly, over the whole universe. The [Lévy hierarchy]{.term-intro #levy-hierarchy} measures a formula's syntactic complexity by its unbounded quantifiers: **Δ₀** formulas use only bounded quantifiers, Σ₁ formulas prefix a block of unbounded existentials to a Δ₀ core, and Π₁ formulas prefix a block of unbounded universals. Membership in these classes matters because later chapters prove Δ₀-absoluteness and run definability arguments over the constructible universe by structural induction on quantifier shape. Rather than inspect formulas over and over, this chapter turns the classification itself into data: a **witness** is an inductive datum indexed by a formula, available for any constant domain `K`, so a formula can carry proof of its own complexity class alongside its syntax. The chapter builds the Δ₀ witness, a Boolean checker that recognizes bounded formulas, and the extension to every finite level Σₙ/Πₙ.
 <!--zh-->
 
-一阶公式有两种量化方式：有界的，如「对所有 $x$ 属于 $t$」；以及在整个宇宙上取量的无界量化。Lévy 层级按无界量词衡量公式的语法复杂度：**Δ₀** 公式只用有界量词，Σ₁ 公式在 Δ₀ 核心之前加一段无界存在量词，Π₁ 公式则加一段无界全称量词。这些类的归属之所以重要，是因为后面的章节要证明 Δ₀ 绝对性，并在可构造宇宙上按量词形状做结构归纳的可定义性论证。与其反复去检查公式，本章干脆把分类本身做成数据：**见证**是以公式为下标的归纳数据，对任意常元域 `K` 都可用，于是一个公式可以在语法之外同时携带其复杂度类的证明。本章构造 Δ₀ 见证、一个识别有界公式的布尔检查器，以及推广到每个有限层级 Σₙ/Πₙ 的分类。
+一阶公式有两种量化方式：有界的，如「对所有 $x$ 属于 $t$」；以及在整个宇宙上取量的无界量化。[Lévy 层谱]{.term-intro #levy-hierarchy}按无界量词衡量公式的语法复杂度：**Δ₀** 公式只用有界量词，Σ₁ 公式在 Δ₀ 核心之前加一段无界存在量词，Π₁ 公式则加一段无界全称量词。这些类的归属之所以重要，是因为后面的章节要证明 Δ₀ 绝对性，并在可构造宇宙上按量词形状做结构归纳的可定义性论证。与其反复去检查公式，本章干脆把分类本身做成数据：**见证**是以公式为下标的归纳数据，对任意常元域 `K` 都可用，于是一个公式可以在语法之外同时携带其复杂度类的证明。本章构造 Δ₀ 见证、一个识别有界公式的布尔检查器，以及推广到每个有限级别 Σₙ/Πₙ 的分类。
 <!--ja-->
 
-一階論理式には二つの量化の仕方がある。「$t$ に属するすべての $x$ について」という有界な量化と、宇宙全体にわたる非有界な量化である。Lévy 階層は、論理式の構文的な複雑さを非有界量化子で測る。**Δ₀** 論理式は有界量化子しか使わず、Σ₁ 論理式は Δ₀ の核の前に非有界な存在量化子の列を、Π₁ 論理式は非有界な全称量化子の列を前置する。これらのクラスへの所属が重要なのは、後の章で Δ₀ 絶対性を証明し、構成可能宇宙上で量化子の形に関する構造的帰納による定義可能性の議論を進めるからである。論理式をそのたびに調べる代わりに、本章では分類そのものをデータにする。**証拠**とは論理式で添字付けられた帰納的なデータであり、任意の定数域 `K` に対して使えるので、論理式は自分の構文とともに複雑さのクラスの証明を帯同できる。本章は Δ₀ の証拠、有界論理式を認識するブール判定器、そしてすべての有限レベル Σₙ/Πₙ への拡張を構成する。
+一階論理式には二つの量化の仕方がある。「$t$ に属するすべての $x$ について」という有界な量化と、宇宙全体にわたる非有界な量化である。[Lévy 階層]{.term-intro #levy-hierarchy}は、論理式の構文的な複雑さを非有界量化子で測る。**Δ₀** 論理式は有界量化子しか使わず、Σ₁ 論理式は Δ₀ の核の前に非有界な存在量化子の列を、Π₁ 論理式は非有界な全称量化子の列を前置する。これらのクラスへの所属が重要なのは、後の章で Δ₀ 絶対性を証明し、構成可能宇宙上で量化子の形に関する構造的帰納による定義可能性の議論を進めるからである。論理式をそのたびに調べる代わりに、本章では分類そのものをデータにする。**証拠**とは論理式で添字付けられた帰納的なデータであり、任意の定数域 `K` に対して使えるので、論理式は自分の構文とともに複雑さのクラスの証明を帯同できる。本章は Δ₀ の証拠、有界論理式を認識するブール判定器、そしてすべての有限レベル Σₙ/Πₙ への拡張を構成する。
 <!--/-->
 
 <!--en-->
@@ -43,7 +43,7 @@ open import Cubical.Data.Bool using ( _and_; Bool→Type )
 <!--en-->
 The formulas being classified come from the object language of `FOL.Syntax`: terms, the atomic relations `_∈̇_` and `_≐_`, the connectives, and two distinct pairs of quantifier forms. The bounded quantifiers `∀̇∈` and `∃̇∈` name their bound as a term of the language, while `∀̇_` and `∃̇_` quantify without one. Keeping the two kinds syntactically separate is what makes the whole classification possible: every family defined below is indexed by a `Formula K n`, so the Lévy hierarchy here is a predicate on syntax itself, never on semantic values.
 <!--zh-->
-被分类的公式来自 `FOL.Syntax` 的对象语言：词项、原子关系 `_∈̇_` 与 `_≐_`、联结词，以及两对不同的量词形式。有界量词 `∀̇∈` 与 `∃̇∈` 把界限写成语言中的词项，而 `∀̇_` 与 `∃̇_` 则不带界限地量化。两种量词在语法上分离，正是整个分类得以进行的前提：下面定义的每个族都以 `Formula K n` 为下标，所以这里的Lévy 层级是语法本身的谓词，而不是语义值的谓词。
+被分类的公式来自 `FOL.Syntax` 的对象语言：词项、原子关系 `_∈̇_` 与 `_≐_`、联结词，以及两对不同的量词形式。有界量词 `∀̇∈` 与 `∃̇∈` 把界限写成语言中的词项，而 `∀̇_` 与 `∃̇_` 则不带界限地量化。两种量词在语法上分离，正是整个分类得以进行的前提：下面定义的每个族都以 `Formula K n` 为下标，所以这里的Lévy 层谱是语法本身的谓词，而不是语义值的谓词。
 <!--ja-->
 分類の対象となる論理式は、`FOL.Syntax` の対象言語に由来する。項、原子関係 `_∈̇_` と `_≐_`、結合子、そして二組の異なる量化子の形式である。有界量化子 `∀̇∈` と `∃̇∈` は界限を言語内の項として名指しするが、`∀̇_` と `∃̇_` は界限なしに量化する。二種の量化子が構文上区別されていることこそ、この分類全体を可能にする前提である。以下で定義される各族はいずれも `Formula K n` で添字付けられるため、ここでのLévy 階層は意味論的な値ではなく構文そのもの上の述語である。
 <!--/-->
@@ -55,7 +55,7 @@ The formulas being classified come from the object language of `FOL.Syntax`: ter
 <!--zh-->
 ## Δ₀ 见证
 
-`Δ₀` 是以公式为下标的归纳族：`Δ₀ φ` 的一个元素就是一份显式数据的见证，证明 `φ` 中出现的每个量词都有界。定义对每个获准的公式形状给一个构造子，而不给 `∃̇` 与 `∀̇` 任何构造子；**缺席即分类**。该族除在某个宇宙层级 `ℓc` 上以常元域 `K` 为参数外，只由语法决定，所以同一见证类型对任意常元域都可用。
+`Δ₀` 是以公式为下标的归纳族：`Δ₀ φ` 的一个元素就是一份显式数据的见证，证明 `φ` 中出现的每个量词都有界。定义对每个获准的公式形状给一个构造子，而不给 `∃̇` 与 `∀̇` 任何构造子；**缺席即分类**。该族除在某个宇宙等级 `ℓc` 上以常元域 `K` 为参数外，只由语法决定，所以同一见证类型对任意常元域都可用。
 <!--ja-->
 ## Δ₀ の証拠
 
@@ -65,7 +65,7 @@ The formulas being classified come from the object language of `FOL.Syntax`: ter
 <!--en-->
 The guiding invariant of the Δ₀ family is: bounded quantifiers preserve boundedness, and unbounded quantifiers break it. The declaration realizes this as an inductive family `Δ₀` indexed by formulas of every arity `n`, living at the same universe level as `K`, so a witness is small data. An atomic formula such as `t ∈̇ u` is accepted outright: it contains no quantifier at all, so `δ-∈` (and its equality companion `δ-≐`) takes no argument. The class is then closed under the binary connectives, with `δ-∧` and `δ-∨` each demanding a witness for both components of the compound.
 <!--zh-->
-Δ₀ 族的指引性不变量是：有界量词保持有界性，无界量词破坏它。声明把它实现为以每个元数 `n` 的公式为下标的归纳族 `Δ₀`，与 `K` 同处一个宇宙层级，故见证是小数据。像 `t ∈̇ u` 这样的原子公式被直接接受：它根本不含量词，所以 `δ-∈` (以及等式的同伴 `δ-≐`) 不带参数。该类随后对二元联结词封闭，`δ-∧` 与 `δ-∨` 各自要求复合公式两个成分都有见证。
+Δ₀ 族的指引性不变量是：有界量词保持有界性，无界量词破坏它。声明把它实现为以每个元数 `n` 的公式为下标的归纳族 `Δ₀`，与 `K` 同处一个宇宙等级，故见证是小数据。像 `t ∈̇ u` 这样的原子公式被直接接受：它根本不含量词，所以 `δ-∈` (以及等式的同伴 `δ-≐`) 不带参数。该类随后对二元联结词封闭，`δ-∧` 与 `δ-∨` 各自要求复合公式两个成分都有见证。
 <!--ja-->
 Δ₀ の族を導く不変量は次のとおりである。有界量化子は有界性を保ち、非有界量化子はこれを壊す。宣言はこれを、任意のアリティ `n` の論理式で添字付けられた帰納的族 `Δ₀` として実現する。`K` と同じ宇宙レベルに住むので、証拠は小さなデータである。`t ∈̇ u` のような原子論理式はそのまま受け入れられる。量化子をまったく含まないため、`δ-∈` (および等式版の `δ-≐`) は引数を取らない。次にこのクラスは二項結合子の下で閉じ、`δ-∧` と `δ-∨` はそれぞれ複合論理式の両成分に対する証拠を要求する。
 <!--/-->
@@ -91,24 +91,15 @@ Implication `δ-⇒` and falsity `δ-⊥`, which carries no quantifier, complete
   δ-⊥  : ∀ {n} → Δ₀ {n = n} ⊥̇
   δ-∀∈ : ∀ {n} {t : Term K n} {φ : Formula K (suc n)} → Δ₀ φ → Δ₀ (∀̇∈ t φ)
   δ-∃∈ : ∀ {n} {t : Term K n} {φ : Formula K (suc n)} → Δ₀ φ → Δ₀ (∃̇∈ t φ)
-
-δ-¬ : ∀ {ℓc} {K : Type ℓc} {n} {φ : Formula K n} → Δ₀ φ → Δ₀ (¬̇ φ)
 ```
 
 <!--en-->
-Negation and truth need no special treatment because they are not primitive: in this syntax `¬̇ φ` is defined as `φ ⇒̇ ⊥̇` and `⊤̇` as `⊥̇ ⇒̇ ⊥̇`. Since implication and falsity already carry witnesses, boundedness of the defined formulas follows by the `δ-⇒` constructor. The derived witness `δ-¬ d` packages the witness `d` with `δ-⊥`, and `δ-⊤` places `δ-⊥` on both sides of an implication. These are lemmas about the existing family, not new constructors, and they let later code certify negated and trivial formulas without new case analysis.
+Negation and truth need no special treatment because they are not primitive: in this syntax `¬̇ φ` is defined as `φ ⇒̇ ⊥̇` and `⊤̇` as `⊥̇ ⇒̇ ⊥̇`. Since implication and falsity already carry witnesses, boundedness of the defined formulas follows by the `δ-⇒` constructor.
 <!--zh-->
-否定与真无需特殊处理，因为它们不是原始的：在这套语法中，`¬̇ φ` 定义为 `φ ⇒̇ ⊥̇`，`⊤̇` 定义为 `⊥̇ ⇒̇ ⊥̇`。既然蕴涵与伪式已有见证，被定义公式的有界性便由 `δ-⇒` 构造子推出。派生见证 `δ-¬ d` 把见证 `d` 与 `δ-⊥` 打包，`δ-⊤` 则把 `δ-⊥` 放在蕴涵两端。它们是关于既有族的引理而非新构造子，使后面的代码无需新的分情形即可证明否定式与平凡式。
+否定与真无需特殊处理，因为它们不是原始的：在这套语法中，`¬̇ φ` 定义为 `φ ⇒̇ ⊥̇`，`⊤̇` 定义为 `⊥̇ ⇒̇ ⊥̇`。既然蕴涵与伪式已有见证，被定义公式的有界性便由 `δ-⇒` 构造子推出。
 <!--ja-->
-否定と真理に特別な扱いは要らない。それらは原始的ではないからである。この構文では `¬̇ φ` は `φ ⇒̇ ⊥̇` として、`⊤̇` は `⊥̇ ⇒̇ ⊥̇` として定義されている。含意と偽がすでに証拠を持つため、定義された論理式の有界性は `δ-⇒` 構成子から従う。派生証拠 `δ-¬ d` は証拠 `d` を `δ-⊥` とまとめ、`δ-⊤` は含意の両辺に `δ-⊥` を置く。これらは既存の族についての補題であって新しい構成子ではなく、後のコードが新たな場合分けなしに否定された論理式や自明な論理式を証明できるようにする。
+否定と真理に特別な扱いは要らない。それらは原始的ではないからである。この構文では `¬̇ φ` は `φ ⇒̇ ⊥̇` として、`⊤̇` は `⊥̇ ⇒̇ ⊥̇` として定義されている。含意と偽がすでに証拠を持つため、定義された論理式の有界性は `δ-⇒` 構成子から従う。
 <!--/-->
-
-```agda
-δ-¬ d = δ-⇒ d δ-⊥
-
-δ-⊤ : ∀ {ℓc} {K : Type ℓc} {n} → Δ₀ {K = K} {n = n} ⊤̇
-δ-⊤ = δ-⇒ δ-⊥ δ-⊥
-```
 
 <!--en-->
 ## Checking concrete formulas
@@ -227,11 +218,11 @@ Once formulas can be unboundedly quantified, the natural next question is how ma
 <!--zh-->
 ## Σ₁ 与 Π₁
 
-公式既然可以无界量化，下一个自然的问题是：公式可以含多少个无界量词、是哪种。Σ₁ 与 Π₁ 恰好对一段量词作出回答：Σ₁ 见证要么是 Δ₀ 见证，要么是对某个 Σ₁ 见证 (其体公式) 再多施加一个无界存在量词。因此 Σ₁ 见证构成一个套在自己之上的类型，记录 Δ₀ 核心之上任意有限段存在量词；Π₁ 则是同一构造、极性翻转。两类都不允许两种量词交替，且每个约束词消耗元数 `suc n` 的体、产出元数 `n` 的公式。这里的两族是独立定义的；下一节把同一想法重组成按层级下标的统一层级。
+公式既然可以无界量化，下一个自然的问题是：公式可以含多少个无界量词、是哪种。Σ₁ 与 Π₁ 恰好对一段量词作出回答：Σ₁ 见证要么是 Δ₀ 见证，要么是对某个 Σ₁ 见证 (其体公式) 再多施加一个无界存在量词。因此 Σ₁ 见证构成一个套在自己之上的类型，记录 Δ₀ 核心之上任意有限段存在量词；Π₁ 则是同一构造、极性翻转。两类都不允许两种量词交替，且每个约束词消耗元数 `suc n` 的体、产出元数 `n` 的公式。这里的两族是独立定义的；下一节把同一想法重组成按级别下标的统一的 Lévy 层谱。
 <!--ja-->
 ## Σ₁ と Π₁
 
-論理式が非有界に量化できるなら、次の自然な問いは、いくつの、どの種の非有界量化子を含んでよいかである。Σ₁ と Π₁ はちょうど一つの列について答える。Σ₁ の証拠は、Δ₀ の証拠であるか、本体に対する Σ₁ の証拠に非有界な存在量化子をもう一つ施したものである。つまり Σ₁ の証拠は自分自身の上に重なる型をなし、Δ₀ の核の上の任意に有限な存在量化子の列を記録する。Π₁ は同じ構成で極性を逆にしたものである。どちらのクラスも二種の量化子の交替を許さず、各束縛子はアリティ `suc n` の本体を消費してアリティ `n` の論理式を生む。ここでの二つの族は独立に定義されており、次の節が同じ考えをレベルで添字付けられた一様な階層へ組み替える。
+論理式が非有界に量化できるなら、次の自然な問いは、いくつの、どの種の非有界量化子を含んでよいかである。Σ₁ と Π₁ はちょうど一つの列について答える。Σ₁ の証拠は、Δ₀ の証拠であるか、本体に対する Σ₁ の証拠に非有界な存在量化子をもう一つ施したものである。つまり Σ₁ の証拠は自分自身の上に重なる型をなし、Δ₀ の核の上の任意に有限な存在量化子の列を記録する。Π₁ は同じ構成で極性を逆にしたものである。どちらのクラスも二種の量化子の交替を許さず、各束縛子はアリティ `suc n` の本体を消費してアリティ `n` の論理式を生む。ここでの二つの族は独立に定義されており、次の節が同じ考えをレベルで添字付けられた一様な Lévy 階層へ組み替える。
 <!--/-->
 
 <!--en-->
@@ -267,9 +258,9 @@ data Π₁ {ℓc} {K : Type ℓc} : ∀ {n} → Formula K n → Type ℓc where
 
 One fixed block of unbounded quantifiers is only the first rung. The general Lévy hierarchy grades formulas by how often the polarity of their unbounded quantifiers alternates, and this chapter encodes the grading with two mutually defined inductive families, `Σₙ` and `Πₙ`, each carrying a natural number level `k`. The index `k` is a bound supplied by the witness itself: a witness at level `k` may use up to `k` alternations, but need not use exactly `k`, because Δ₀ formulas embed at every level. The implicit `n` remains the formula's arity, a separate bookkeeping that must not be confused with `k`. Each family closes under its own unbounded quantifier at a fixed level, while `σ-Π` and `π-Σ` are the two alternation steps that raise the index by crossing between the families.
 <!--zh-->
-## 一般层级
+## 一般的 Lévy 层谱
 
-一段固定的无界量词只是第一级。一般Lévy 层级按无界量词极性交替的次数为公式分级，本章用两个互定义的归纳族 `Σₙ` 与 `Πₙ` 来编码这种分级，各带自然数层级 `k`。下标 `k` 是由见证自身提供的一个界：层级 `k` 的见证至多可用 `k` 次交替，但不必恰好用 `k` 次，因为 Δ₀ 公式在每个层级都有嵌入。隐含的 `n` 仍是公式的元数，是另一回事，不可与 `k` 混淆。每个族在固定层级上对自己那种无界量词封闭，而 `σ-Π` 与 `π-Σ` 则是跨越两族、抬升下标的两个交替步骤。
+一段固定的无界量词只是第一级。一般 Lévy 层谱按无界量词极性交替的次数为公式分级，本章用两个互定义的归纳族 `Σₙ` 与 `Πₙ` 来编码这种分级，各带自然数级别 `k`。下标 `k` 是由见证自身提供的一个界：级别 `k` 的见证至多可用 `k` 次交替，但不必恰好用 `k` 次，因为 Δ₀ 公式在每个级别都有嵌入。隐含的 `n` 仍是公式的元数，是另一回事，不可与 `k` 混淆。每个族在固定级别上对自己那种无界量词封闭，而 `σ-Π` 与 `π-Σ` 则是跨越两族、抬升下标的两个交替步骤。
 <!--ja-->
 ## 一般の Lévy 階層
 
@@ -279,7 +270,7 @@ One fixed block of unbounded quantifiers is only the first rung. The general Lé
 <!--en-->
 The two families must refer to each other, since an alternation is precisely a change of family, so they are declared in one `mutual` block. `Σₙ` carries the level index `k` before the formula index. The base `σ-Δ₀` lets a Δ₀ formula sit at any level `k`, which is why the level records an upper bound rather than an exact count. The alternation step `σ-Π` promotes a `Πₙ k` witness to `Σₙ (suc k)`, paying one increment of level for crossing polarity. Finally `σ-∃` extends a witness at level `suc k` by one more existential at that same level, the body's arity `suc n` shrinking back to `n`.
 <!--zh-->
-两族必须互相引用，因为交替恰恰就是换族，所以它们在一个 `mutual` 块中声明。`Σₙ` 在公式下标之前带上层级下标 `k`。基座 `σ-Δ₀` 允许 Δ₀ 公式处于任何层级 `k`，这正是层级记录上界而非确切次数的原因。交替台阶 `σ-Π` 把 `Πₙ k` 的见证提升为 `Σₙ (suc k)`，为跨越极性付出一级层。最后，`σ-∃` 在同一层级 `suc k` 上用多一个存在量词扩展见证，体的元数 `suc n` 缩回到 `n`。
+两族必须互相引用，因为交替恰恰就是换族，所以它们在一个 `mutual` 块中声明。`Σₙ` 在公式下标之前带上级别下标 `k`。基座 `σ-Δ₀` 允许 Δ₀ 公式处于任何级别 `k`，这正是级别记录上界而非确切次数的原因。交替台阶 `σ-Π` 把 `Πₙ k` 的见证提升为 `Σₙ (suc k)`，为跨越极性付出一个级别。最后，`σ-∃` 在同一级别 `suc k` 上用多一个存在量词扩展见证，体的元数 `suc n` 缩回到 `n`。
 <!--ja-->
 交替とはまさに族の乗り換えであるから、二つの族は互いを参照せねばならず、一つの `mutual` ブロックで宣言される。`Σₙ` は論理式の添字の前にレベルの添字 `k` を帯ぶ。基底 `σ-Δ₀` は Δ₀ 論理式をどのレベル `k` にも置けるので、レベルが正確な回数ではなく上界を記録する理由がここにある。交互ステップ `σ-Π` は `Πₙ k` の証拠を `Σₙ (suc k)` へ引き上げ、極性を越える代償としてレベルを一段支払う。最後に `σ-∃` はレベル `suc k` の証拠に同じレベルで存在量化子をもう一つ施して延ばし、本体のアリティ `suc n` は `n` に縮む。
 <!--/-->
@@ -295,7 +286,7 @@ mutual
 <!--en-->
 `Πₙ` is declared in the same mutual block with the dual shape: `π-Δ₀` embeds Δ₀ at every level, `π-Σ` lifts a `Σₙ k` witness to `Πₙ (suc k)`, and `π-∀` closes level `suc k` under unbounded universals. Together the two families record finite quantifier blocks whose cores alternate as often as the level permits. The separately defined Σ₁/Π₁ families of the previous section correspond in shape to `Σₙ 1` and `Πₙ 1`, that is `suc zero`: at level zero only the Δ₀ constructor is available, while the quantifier constructors require `suc k`.
 <!--zh-->
-`Πₙ` 在同一互定义块中以对偶形状声明：`π-Δ₀` 在每个层级嵌入 Δ₀，`π-Σ` 把 `Σₙ k` 的见证提升为 `Πₙ (suc k)`，`π-∀` 使层级 `suc k` 对无界全称量词封闭。两族合起来记录了核心按层级所允许的次数交替的有限量词段。上一节独立定义的 Σ₁/Π₁ 两族在形状上对应 `Σₙ 1` 与 `Πₙ 1`，即 `suc zero`：零层级只有 Δ₀ 构造子可用，而量词构造子都要求 `suc k`。
+`Πₙ` 在同一互定义块中以对偶形状声明：`π-Δ₀` 在每个级别嵌入 Δ₀，`π-Σ` 把 `Σₙ k` 的见证提升为 `Πₙ (suc k)`，`π-∀` 使级别 `suc k` 对无界全称量词封闭。两族合起来记录了核心按级别所允许的次数交替的有限量词段。上一节独立定义的 Σ₁/Π₁ 两族在形状上对应 `Σₙ 1` 与 `Πₙ 1`，即 `suc zero`：零级别只有 Δ₀ 构造子可用，而量词构造子都要求 `suc k`。
 <!--ja-->
 `Πₙ` は同じ相互定義ブロックで双対の形で宣言される。`π-Δ₀` はすべてのレベルで Δ₀ を埋め込み、`π-Σ` は `Σₙ k` の証拠を `Πₙ (suc k)` へ引き上げ、`π-∀` はレベル `suc k` を非有界な全称量化子の下で閉じる。二つの族を合わせると、核がレベルの許す回数だけ交替する有限個の量化子の列が記録される。前節で独立に定義された Σ₁/Π₁ の族は、形の上で `Σₙ 1` と `Πₙ 1`、すなわち `suc zero` に対応する。レベル 0 では Δ₀ の構成子しか使えず、量化子の構成子はいずれも `suc k` を要求するからである。
 <!--/-->
@@ -314,7 +305,7 @@ The Lévy hierarchy is now represented by inductive witnesses. A Δ₀ witness e
 <!--zh-->
 ## 小结
 
-Lévy 层级现在由归纳见证表示。Δ₀ 见证从构造上排除无界量词；Σ₁ 与 Π₁ 各加入一段有限的单一极性量词；互定义的 Σₙ 与 Πₙ 族则把更高的交替层级同公式元数分开控制。每个见证都显露获准的外层形状，因此后续归纳论证可以分别处理有界、存在与全称情形。
+Lévy 层谱现在由归纳见证表示。Δ₀ 见证从构造上排除无界量词；Σ₁ 与 Π₁ 各加入一段有限的单一极性量词；互定义的 Σₙ 与 Πₙ 族则把更高的交替级别同公式元数分开控制。每个见证都显露获准的外层形状，因此后续归纳论证可以分别处理有界、存在与全称情形。
 <!--ja-->
 ## まとめ
 

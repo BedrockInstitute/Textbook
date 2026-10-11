@@ -1,6 +1,6 @@
 <p align="center"><img src="site/static/assets/banner.png" alt="" width="800"></p>
 
-<h1><img src="site/static/assets/brand.svg" alt="" height="56" align="middle"> Bedrock</h1>
+<h1><img src="site/static/assets/brand.svg" alt="" height="56" align="middle"> Bedrock Textbook</h1>
 
 **English** · [中文](docs/zh/README.md) · [日本語](docs/ja/README.md)
 
@@ -23,12 +23,18 @@ forcing, inner models, and the structure of V.
 The first, self-contained target was a full mechanization of
 
 > **`L` ⊨ GCH**, where `L` is the constructible hierarchy built over the
-> cumulative hierarchy `V` realised as a higher inductive type. This is a semantic
-> theorem internal to the host.
+> cumulative hierarchy `V♯`, a higher inductive type of double-negation sheaves.
+> This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
-[src/Origin.lagda.md](src/Origin.lagda.md), each on `LEM (ℓ-suc ℓ)` and
-nothing else: internal cardinals, internal injections, the model's own power set.
+[src/Origin.lagda.md](src/Origin.lagda.md), each on two resizing atoms and
+nothing else: the metatheory assumes no excluded middle and no choice principle.
+Null resizing `NullResizing ℓ` gives every null proposition one level up a copy
+at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the truth values of the
+logic of null propositions form a small type. Both follow from the familiar
+Ω⁺-resizing.
+GCH itself is stated internally: internal cardinals, internal injections, the
+model's own power set.
 The proof term is `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`.
 
 The content is Gödel's 1938 result, but the route is not the textbook one, and not
@@ -38,9 +44,9 @@ language, the cumulative hierarchy, `L`, and the dual-semantics machinery. And i
 commits from line one to the host-language-maximalist approach described below.
 Getting it right calibrated the infrastructure everything else will stand on.
 
-As of 2026-09-22: **25,931 nonblank Agda code lines · 203.17 s fresh project typecheck (Cubical cache retained) · 1.57 GiB peak RSS.**
+As of 2026-10-11: **26,975 nonblank Agda code lines · 123.35 s fresh project typecheck (Cubical cache retained) · 1.68 GiB peak RSS.**
 
-As of 2026-09-24, the source dependency graph has 120 chapters, 1,511 unique direct imports, 227 transitively reduced edges and a longest chain of 31 modules, before website hub/preview filtering.
+As of 2026-10-11, the source dependency graph has 123 chapters, 1,693 unique direct imports, 231 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
 
 These are dated measurements, not a benchmark or verification result for the
 current checkout. Use `make typecheck-cold` and the source metrics command in the

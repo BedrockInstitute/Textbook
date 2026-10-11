@@ -29,6 +29,7 @@ FIXTURES = {
 OUTCROP_FIXTURES = {
     '/projection-regression': ROOT / 'outcrop/tests/browser-projections.html',
     '/ask-ai-regression': ROOT / 'outcrop/tests/browser-ask-ai.html',
+    '/marked-operators-regression': ROOT / 'outcrop/tests/browser-marked-operators.html',
 }
 
 
@@ -45,7 +46,7 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.modal_delay <= 10:
         parser.error('--modal-delay must be between 0 and 10 seconds')
-    if not (args.site / 'zh/Base.Choice.html').is_file():
+    if not (args.site / 'zh/Base.ResizedLEM.html').is_file():
         parser.error('build the trilingual site first')
 
     class Handler(http.server.SimpleHTTPRequestHandler):
@@ -121,7 +122,13 @@ def main():
             self.end_headers()
 
     print(f'Open http://127.0.0.1:{args.port}/regression', flush=True)
-    http.server.ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()
+    class Server(http.server.ThreadingHTTPServer):
+        # A page's module graph and the fixtures' result posts arrive together;
+        # the default backlog of 5 refused some of them, so a module failed to
+        # load and the reader never started.
+        request_queue_size = 128
+
+    Server(('127.0.0.1', args.port), Handler).serve_forever()
 
 
 if __name__ == '__main__':

@@ -1,0 +1,3 @@
+# final sequential run, 2026-10-08 16:29, src = git archive of 3e38e49a, interfaces cleared
+UnionJP exit=0 seconds=4
+Fail-PiCommute exit=42 seconds=1

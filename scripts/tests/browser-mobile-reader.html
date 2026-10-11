@@ -5,7 +5,7 @@
 <p>390px, simulated coarse pointer. This is not evidence from an iPhone.</p>
 <button id="origin">Load Origin, cold hover data</button>
 <button id="chapter">Load code chapter</button>
-<button id="tap">Tap first V</button>
+<button id="tap">Tap first L</button>
 <button id="run" disabled>Run mobile acceptance</button>
 <pre id="checks"></pre>
 <pre id="report">Loading…</pre><iframe title="Reader" id="reader"></iframe>
@@ -18,9 +18,9 @@ async function load(url){
  const loaded=new Promise(resolve=>frame.onload=resolve);frame.src=target.href;await loaded;
 }
 document.querySelector('#origin').onclick=()=>load('/zh/index.html#milestones');
-document.querySelector('#chapter').onclick=()=>load('/zh/Base.Impredicativity.html');
+document.querySelector('#chapter').onclick=()=>load('/zh/Base.Resizing.html');
 document.querySelector('#tap').onclick=()=>{
- const w=frame.contentWindow,a=w.document.querySelector('#milestones a[data-type^="V.Hierarchy#"][data-name="𝒮ᵥ"]');
+ const w=frame.contentWindow,a=w.document.querySelector('#milestones a[data-type^="L.Constructible#"][data-name="𝒮ʟ"]');
  if(!a)return;
  a.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));a.click();
 };
@@ -38,13 +38,13 @@ document.querySelector('#run').onclick=async()=>{
   await load('/zh/index.html#milestones');
   await until(()=>readerReady(frame.contentWindow));
   let w=frame.contentWindow,d=w.document;
-  const v=d.querySelector('#milestones a[data-type^="V.Hierarchy#"][data-name="𝒮ᵥ"]');
+  const v=d.querySelector('#milestones a[data-type^="L.Constructible#"][data-name="𝒮ʟ"]');
   tap(w,v);
-  check(d.querySelector('.name-hover-popup')&&!d.querySelector('.definition-modal'),'first V tap immediately shows a hover, not a modal');
+  check(d.querySelector('.name-hover-popup')&&!d.querySelector('.definition-modal'),'first L tap immediately shows a hover, not a modal');
   tap(w,d.body);await pause(700);
   check(!d.querySelector('.name-hover-popup'),'outside touch cancels a pending type request');
   tap(w,v);await until(()=>d.querySelector('.name-hover-popup:not([aria-busy])'));
-  check(d.querySelector('.name-hover-popup').textContent.includes('ZFStructure'),'Origin milestone V still resolves the real type');
+  check(d.querySelector('.name-hover-popup').textContent.includes('ZFStructure'),'Origin milestone L still resolves the real type');
   const preface=[...d.querySelectorAll('article p')].filter(p=>/形而上学|越过首个目标/.test(p.textContent));
   check(preface.length===2&&preface.every(p=>!p.querySelector('a[data-type]')),'broad preface V is ordinary prose, not the formal model');
   const originParagraph=[...d.querySelectorAll('#milestones p')].find(p=>p.textContent.startsWith('Bedrock 在'));
@@ -63,17 +63,20 @@ document.querySelector('#run').onclick=async()=>{
   check(!!readerTerm,'body text retains its reader-term affordance');
   readerTerm.dispatchEvent(new w.MouseEvent('mouseenter'));
   tap(w,readerTerm);
-  await until(()=>!d.querySelector('#term-popup').hidden);
+  await until(()=>d.querySelector('#term-popup:not([aria-busy])'));
   check(d.querySelector('#term-popup-name').textContent==='对象语言'&&
     !d.querySelector('.definition-modal'),
     'touch hover followed by click keeps the prose term explanation open');
   tap(w,d.body);
-  check(d.querySelector('#term-popup').hidden,'outside touch closes the term explanation');
-  await load('/zh/Base.Choice.html');
-  await until(()=>readerReady(frame.contentWindow));
-  w=frame.contentWindow;d=w.document;
-  for(const expression of ['g [ true ] .snd','g [ false ] .snd','λ x → g x .fst']) {
-    const inline=[...d.querySelectorAll('li code.Agda')].find(code=>code.textContent===expression);
+  check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
+  // Applied projections in prose: both .fst and .snd fields after an application.
+  for(const [chapter,expression] of [['Base.Resizing','nr A nA .fst'],['Base.Resizing','sr A nA .fst'],['Base.DoubleNegationSheaf','F p .fst'],['V.Model','sm x .snd']]) {
+    if(!frame.contentWindow.location.pathname.endsWith('/'+chapter+'.html')) {
+      await load('/zh/'+chapter+'.html');
+      await until(()=>readerReady(frame.contentWindow));
+    }
+    w=frame.contentWindow;d=w.document;
+    const inline=[...d.querySelectorAll('code.Agda')].find(code=>code.textContent===expression);
     check(!!inline,'projection expression retains its inline code frame: '+expression);
     const field=[...inline.querySelectorAll('a[data-type]')].find(a=>a.textContent===expression.split('.').at(-1));
     check(!!field&&field.textContent!==expression,'only the field token links to its definition: '+expression);
@@ -98,7 +101,7 @@ document.querySelector('#run').onclick=async()=>{
   check(syntaxHeading&&Math.abs(syntaxHeading.getBoundingClientRect().top-syntaxTop.bottom)<3,
     'mobile syntax inspection begins at its introductory subsection');
   d.querySelector('.definition-modal-close').click();
-  await load('/zh/Base.Impredicativity.html');
+  await load('/zh/Base.ResizedLEM.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
   const leaf=d.querySelector('pre.Agda .expr-node a[data-type]'),block=leaf.closest('pre'),originalParent=block.parentElement;
@@ -178,7 +181,8 @@ document.querySelector('#run').onclick=async()=>{
   check(plane.contains(d.querySelector('.name-hover-popup')),'nested hover stays in the same rotated coordinate surface');
   // Inspect the actual local definition, so its final proof is also a real
   // AST-enabled block near the bottom of the mirrored chapter.
-  tap(w,block.querySelector('a[id="6001"]'));
+  // The defining occurrence of the block's own definition (its anchor links to itself).
+  tap(w,[...block.querySelectorAll('a.Function[id][href]')].find(a=>a.getAttribute('href').endsWith('#'+a.id)));
   await until(()=>plane.querySelector('.name-hover-popup:not([aria-busy]) .type-definition-link'));
   const action=plane.querySelector('.name-hover-popup .type-definition-link');
   const inspectedURL=new URL(action.href);inspectedURL.searchParams.set('reader-test','touch');action.href=inspectedURL;
@@ -208,9 +212,9 @@ document.querySelector('#run').onclick=async()=>{
   check(!!d.querySelector('.definition-modal')&&!md.querySelector('.code-fullscreen'),'Escape exits only the code surface, not its containing modal');
   d.querySelector('.definition-modal-close').click();
   check(!d.querySelector('.definition-modal'),'normal modal close remains functional');
-  const theorem=d.querySelector('pre.Agda a[id][data-name="ΩResizing→Resizing"]');
-  check(!!theorem,'reported ΩResizing→Resizing definition is included');
-  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="ΩResizing→Resizing"]').closest('pre');
+  const theorem=d.querySelector('pre.Agda a[id][data-name="WLEM♯⁺→StableResizing"]');
+  check(!!theorem,'QED theorem WLEM♯⁺→StableResizing definition is included');
+  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="WLEM♯⁺→StableResizing"]').closest('pre');
   const visibleToken=pre=>[...pre.querySelectorAll('.expr-node a[data-type]')].find(a=>a.getClientRects().length&&!a.closest('.universe-source'));
   const ordinaryBlock=[...d.querySelectorAll('pre.Agda')].find(pre=>!pre.closest('summary')&&!pre.querySelector('.agda-definition-end')&&visibleToken(pre));
   check(ordinaryBlock&&theoremBlock.querySelector('.agda-definition-end'),'font comparison covers both ordinary and QED frames');

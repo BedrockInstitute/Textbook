@@ -32,7 +32,7 @@ SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
 
 # Preserve CC licenses when durable editorial material moves out of dev/.
 [[annotations]]
-path = ["site/ARCHITECTURE.md", "site/STYLE-agda.md", "site/STYLE-i18n.md", "site/GLOSSARY.md", "site/TEACHING.md", "site/reading-catalog.json", "site/glossary.toml", "site/agda-libraries.json", "site/host-lem-inventory.json", "site/inline-agda-legacy.json"]
+path = ["site/ARCHITECTURE.md", "site/STYLE-agda.md", "site/STYLE-i18n.md", "site/GLOSSARY.md", "site/TEACHING.md", "site/reading-catalog.json", "site/glossary.toml", "site/agda-libraries.json", "site/inline-agda-legacy.json"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Bedrock Institute"
 SPDX-License-Identifier = "CC-BY-NC-SA-4.0"

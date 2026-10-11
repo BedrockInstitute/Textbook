@@ -1,32 +1,39 @@
 # Development workspace
 
-This directory holds working research notes, active investigations and temporary
-plans. It is not a configuration or permanent-specification directory.
+This directory is the project's long-lived development workspace. Its contents
+are working material rather than specifications, but the project is developed
+over a long period, so the workspace is long-lived too. Much of it is
+maintained and updated continuously rather than used once and discarded.
 
 Long-lived book/site configuration and authoring contracts live under
 [site/](../site/README.md): the reading catalog, glossary, styles, teaching
 architecture, toolchain policy and lint inventories. Shared implementation and
-renderer contracts belong to Outcrop.
+renderer contracts belong to Outcrop. Reusable commands and tests belong in
+[scripts/](../scripts/README.md) or Outcrop, not in permanent copies of one-off
+scripts here. This directory is not a build input or a record that a past test
+still certifies the current revision.
 
-Reusable commands and tests belong in [scripts/](../scripts/README.md) or
-Outcrop, not in permanent copies of one-off scripts here. This directory is not
-a build input or a record that a past test still certifies the current revision.
+## Living handbooks
 
-## Active editorial review
+Two handbooks are maintained here for as long as the project is developed. They
+are not one-off task records. Read them before the work they cover, cite their
+rules, and update them when new evidence or new owner decisions arrive.
 
-[INLINE-LATEX-REVIEW.md](INLINE-LATEX-REVIEW.md) lists existing inline LaTeX for
-human decisions grouped by source paragraph; all formulas in a paragraph share
-one review ID, while translations and separate list items remain separate.
-No formula is implicitly approved. Figure-reference paragraphs conforming to
-the fixed-wording rule are mechanically allowed and labeled separately.
-Regenerate it with
-`.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-math-inventory markdown`.
-Approved decisions belong in `site/inline-latex-approvals.json`; rejected cases
-are revised in the source book. Explicit temporary allowances for later chapters
-are displayed separately and end when `human_reviewed` becomes true, not when
-chapter text changes. Regenerating this report changes neither approvals nor
-review flags. Once review is complete, delete this temporary
-inventory and its README references, retaining the durable policy and decisions.
+- [cubical-agda-performance.md](cubical-agda-performance.md) is the Cubical Agda
+  performance handbook. It covers typechecking time and memory, with measured
+  rules identified by stable IDs (for example S-1 or A-5).
+  - **Read it** before any Agda performance work, large refactor or new heavy
+    module. Cite rule IDs in performance decisions and in delegation briefs.
+  - **Update it** when a measurement confirms, refutes or refines a rule, and
+    record the new evidence with the rule.
+- [craft-base-classical-choice.md](craft-base-classical-choice.md) is the
+  owner's prose-craft guide. Its Do and Don't lessons are distilled from the
+  owner's own revisions of human-reviewed chapters.
+  - **Read it** before writing or revising the book's exposition, and include
+    it in every prose-drafting brief. Where it differs from an agent's habits,
+    it takes precedence; the rules in `site/STYLE-i18n.md` remain binding.
+  - **Update it** when the owner's revisions or explicit rulings teach a new
+    lesson.
 
 ## Active research plans
 
@@ -41,18 +48,31 @@ functions, and what is deferred.
 the book's editorial work. Start with [BIBLIOGRAPHY.md](literature/BIBLIOGRAPHY.md)
 and [primary-sources.md](literature/primary-sources.md). These are research notes,
 not additional authoring rules or proof certificates. Check their citations and
-current consumers before promoting or removing material; the directory's
-temporary role does not make referenced evidence disposable.
+current consumers before promoting or removing material. Notes cited by the
+glossary or an active investigation must not be removed until their necessary
+evidence is preserved in the consuming document or an authoritative source
+reference.
+
+## Active investigations
+
+A subdirectory holds the working material of one line of work while it is
+active: prototypes, probes, reports, task lists and delegation briefs. At
+present this is [resizing/](resizing/), for the `research/resizing` refactor.
+When the line of work ends, promote its lasting decisions to `AGENTS.md`,
+`site/` or the book, and then delete the subdirectory.
 
 ## Lifecycle
 
 - Give new working material a clear purpose and current status.
-- On completion, promote lasting decisions into the relevant site specification
-  or source exposition, then delete the one-off plan, migration or report.
+- Keep the living handbooks current instead of starting parallel notes on the
+  same subject.
+- When a task ends, promote its lasting decisions into the relevant site
+  specification, handbook or source exposition, then delete the one-off plan,
+  migration or report.
+- Regenerate inventories, such as the inline-LaTeX review inventory, on demand
+  instead of keeping stale copies here. The inline-LaTeX command is in
+  `site/README.md`.
 - Keep generated experiments, logs, downloads and screenshots under ignored
   `_build/` or a task-specific temporary directory, not in Git.
-- Review `literature/` as research working material. Notes cited by the glossary
-  or an active investigation must not be removed until their necessary evidence
-  is preserved in the consuming document or an authoritative source reference.
 - Git history retains deleted task records; do not create a second archive of
   finished tasks inside this directory.

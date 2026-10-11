@@ -152,10 +152,11 @@ notes = "also \"infinity axiom\""
 
 [[term]]
 category = "Set theory"
-en = "regularity"
-zh = "正则公理"
-ja = "正則性公理"
-notes = "Always 正则公理 when regularity names the set-theoretic axiom; distinguish regularity of an ordinal or cardinal. Also called foundation in some books, a name this book does not use; ZF field name regularity ([L1.4])"
+en = "foundation"
+zh = "基础公理"
+ja = "基礎の公理"
+avoid = ["zh:正则公理", "ja:正則性公理"]
+notes = "The axiom of well-founded membership (owner decision, 2026-10-08). The ZF field is foundation : WellFounded♯, sheafified well-foundedness of membership. zh Wikipedia: 正则公理（也叫做基础公理）, https://zh.wikipedia.org/wiki/正则性公理 ; ja Wikipedia: 正則性公理…または基礎の公理, https://ja.wikipedia.org/wiki/正則性公理 . Bare 基础 / 基礎 have many other senses (数学基础, 基礎型), so only the full names are canonical; the ledger tables in V.Model abbreviate them. Distinguish regularity of a cardinal, which keeps its own name."
 
 [[term]]
 category = "Set theory"
@@ -172,9 +173,17 @@ ja = "無限降下"
 
 [[term]]
 category = "Set theory"
+id = "constructible-hierarchy"
+audience = "reader"
 en = "constructible hierarchy"
 zh = "可构造层级"
 ja = "構成可能階層"
+introduced_in = "L.Constructible"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "The family of stages `Lset α`{.Agda}, indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. The sets lying in some stage with an ordinal index form the constructible universe."
+recap_zh = "各[层]{.term-ref #stage} `Lset α`{.Agda} 所成的族：以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集更早各[层]{.term-ref #stage}的可定义子集。落在某个以序数为索引的[层]{.term-ref #stage}中的集合构成可构造宇宙。"
+recap_ja = "段階 `Lset α`{.Agda} の族。集合を添字とし、帰属関係に沿った再帰で定義され、各段階はそれより前の段階の定義可能部分集合を集める。順序数を添字とするある段階に属する集合が構成可能宇宙をなす。"
 presence = true
 notes = "The whole ordinal-indexed family {L_α | α ∈ On}, not an individual L_α or its ordinal index. Japanese L-階層 is directly attested in a Kobe-hosted set-theory lecture, which defines L_0, L_{α+1}, and L_λ: https://www2.kobe-u.ac.jp/~tk/jp/workshop/slides/wakate2021_yasuda.pdf . Chinese 可构造层级 is a pattern-based compound from the established mathematical use of 层级 for a transfinite hierarchy; no claim of a direct L_α source is made here."
 
@@ -188,11 +197,38 @@ notes = "the class L; 可构造/構成可能 matches the constructible hierarchy
 
 [[term]]
 category = "Set theory"
+id = "cumulative-hierarchy"
+audience = "reader"
 en = "cumulative hierarchy"
 zh = "累积层级"
 ja = "累積階層"
+introduced_in = "V.Hierarchy"
+matching = "auto"
+show_original = ["zh"]
+forms_en = ["cumulative hierarchies"]
+recap_en = "The higher inductive type `V♯`{.Agda} of sets: each set is given by a small family of sets, the type is closed under gluing along irrefutable propositions, and membership `_∈_`{.Agda} takes values in null propositions. It is the carrier of the ambient model."
+recap_zh = "集合的高阶归纳类型 `V♯`{.Agda}：每个集合由一个小的集合族给出，类型在沿不可反驳命题的粘合下封闭，成员关系 `_∈_`{.Agda} 取值于零化命题。它是环境模型的载体。"
+recap_ja = "集合の高階帰納型 `V♯`{.Agda}。各集合は小さな集合の族で与えられ、型は反論不能な命題に沿った貼り合わせで閉じており、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。周囲のモデルの台である。"
 presence = true
 notes = "V; the zh rendering is already in use in site/reading-catalog.json"
+
+[[term]]
+category = "Set theory"
+id = "hierarchy"
+audience = "reader"
+en = "hierarchy"
+forms_en = ["hierarchies"]
+zh = "层级"
+ja = "階層"
+introduced_in = "V.Hierarchy"
+matching = "auto"
+auto_languages = ["ja"]
+auto_exclude_ja = ["Lévy 階層"]
+show_original = ["zh"]
+recap_en = "Short for a set-theoretic hierarchy named by the context: the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}, or the [constructible hierarchy]{.term-ref #constructible-hierarchy} of the constructible stages."
+recap_zh = "按上下文所指的集合论层级的简称：[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}，或由各个可构造[层]{.term-ref #stage}组成的[可构造层级]{.term-ref #constructible-hierarchy}。"
+recap_ja = "文脈が指す集合論の階層の略称。[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda}、または構成可能な段階からなる[構成可能階層]{.term-ref #constructible-hierarchy}である。"
+notes = "Generic shorthand, 2026-10-08 (层/層 disambiguation, step 2): bare zh 层级 and ja 階層 in prose stand for one of the two named hierarchies. Japanese 階層 is unambiguous in this book, so it links automatically; the compounds 累積階層, 構成可能階層 and Lévy 階層 are longer forms and win the match. Chinese 层级 stays explicit, so that a reader sees that 层级 here is not a 层 (stage or sheaf)."
 
 [[term]]
 category = "Set theory"
@@ -281,9 +317,9 @@ ja = "直和型"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["sum types", "coproduct", "coproducts", "coproduct type", "coproduct types"]
-recap_en = "An inductive type A ⊎ B whose values retain whether they came from A or B and the value from that side."
-recap_zh = "归纳类型 A ⊎ B；其元素保留来自 A 或 B 的哪一侧，以及该侧给出的元素。"
-recap_ja = "A と B のどちら側から来たかと、その側の元を保持する帰納型 A ⊎ B。"
+recap_en = "An inductive type `A ⊎ B`{.Agda} whose values retain whether they came from `A`{.Agda} or `B`{.Agda} and the value from that side."
+recap_zh = "归纳类型 `A ⊎ B`{.Agda}；其元素保留来自 `A`{.Agda} 或 `B`{.Agda} 的哪一侧，以及该侧给出的元素。"
+recap_ja = "`A`{.Agda} と `B`{.Agda} のどちら側から来たかと、その側の元を保持する帰納型 `A ⊎ B`{.Agda}。"
 notes = "Owner ruling 2026-09-20: reader-facing zh 和类型; English sum type; Japanese 直和型."
 
 [[term]]
@@ -291,26 +327,27 @@ category = "Type theory"
 id = "universe-level"
 audience = "reader"
 en = "universe level"
-zh = "宇宙层级"
+zh = "宇宙等级"
 ja = "宇宙レベル"
 presence = true
+avoid = ["zh:宇宙层级"]
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["universe levels", "universe-level"]
-recap_en = "The size index ℓ of a type universe Type ℓ; it is distinct from a homotopy level and from a layer of the constructible hierarchy."
-recap_zh = "类型宇宙 Type ℓ 的大小指标 ℓ；它不同于同伦层级，也不同于可构造层级中的一层。"
-recap_ja = "型宇宙 Type ℓ の大きさを表す添字 ℓ。ホモトピーレベルや構成可能階層の一つの層とは異なる。"
-notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy."
+recap_en = "The size index `ℓ`{.Agda} of a type universe `Type ℓ`{.Agda}; it is distinct from a homotopy level and from a [stage]{.term-ref #stage} of the constructible hierarchy."
+recap_zh = "类型宇宙 `Type ℓ`{.Agda} 的大小指标 `ℓ`{.Agda}；它不同于同伦等级，也不同于可构造层级中的一[层]{.term-ref #stage}。"
+recap_ja = "型宇宙 `Type ℓ`{.Agda} の大きさを表す添字 `ℓ`{.Agda}。ホモトピーレベルや構成可能階層の一つの[段階]{.term-ref #stage}とは異なる。"
+notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy. Owner ruling 2026-10-08: zh 宇宙层级 is renamed 宇宙等级 so that 层 keeps one meaning (sheaf) and 层级 is reserved for hierarchies (累积层级, 可构造层级, Lévy 层谱); 宇宙层级 is an avoid item, and a bare 层级 meaning a universe level (层级 ℓ, 位于层级, 同一层级) becomes 等级. Bare 层级 is not avoided because hierarchies keep it. 同伦等级 is unchanged and open for the owner. English and Japanese are unchanged."
 
 [[term]]
 category = "Type theory"
 id = "homotopy-level"
 audience = "reader"
 en = "homotopy level"
-zh = "同伦层级"
+zh = "同伦等级"
 ja = "ホモトピーレベル"
 presence = true
-avoid = ["zh:h-层级", "ja:h-レベル"]
+avoid = ["zh:h-层级", "zh:同伦层级", "ja:h-レベル"]
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["homotopy levels", "homotopy-level"]
@@ -372,9 +409,9 @@ ja = "依存関数"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["dependent functions"]
-recap_en = "An element of a Π type: it assigns to every input an element of the type corresponding to that input."
-recap_zh = "Π 类型的元素：它为每个输入给出相应类型中的一个元素。"
-recap_ja = "Π 型の元。各入力に対し、その入力に対応する型の元を与える。"
+recap_en = "An element of a `Π`{.Agda} type: it assigns to every input an element of the type corresponding to that input."
+recap_zh = "`Π`{.Agda} 类型的元素：它为每个输入给出相应类型中的一个元素。"
+recap_ja = "`Π`{.Agda} 型の元。各入力に対し、その入力に対応する型の元を与える。"
 notes = "The element of a Π type, named in Base.Prelude. Owner ruling 2026-09-12."
 
 [[term]]
@@ -387,9 +424,9 @@ ja = "依存対"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["dependent pairs"]
-recap_en = "An element of a Σ type: a chosen first component together with data belonging to the corresponding type."
-recap_zh = "Σ 类型的元素：选定的第一分量，连同属于相应类型的数据。"
-recap_ja = "Σ 型の元。選ばれた第一成分と、対応する型に属するデータの組。"
+recap_en = "An element of a `Σ`{.Agda} type: a chosen first component together with data belonging to the corresponding type."
+recap_zh = "`Σ`{.Agda} 类型的元素：选定的第一分量，连同属于相应类型的数据。"
+recap_ja = "`Σ`{.Agda} 型の元。選ばれた第一成分と、対応する型に属するデータの組。"
 notes = "The element of a Σ type, named in Base.Prelude. Owner ruling 2026-09-12."
 
 [[term]]
@@ -402,9 +439,9 @@ ja = "第一成分"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["first components"]
-recap_en = "The element chosen first in a dependent pair, extracted by fst."
-recap_zh = "依值对中先给出的那个元素，用 fst 取出。"
-recap_ja = "依存対で先に選ばれる元であり、fst で取り出す。"
+recap_en = "The element chosen first in a dependent pair, extracted by `fst`{.Agda}."
+recap_zh = "依值对中先给出的那个元素，用 `fst`{.Agda} 取出。"
+recap_ja = "依存対で先に選ばれる元であり、`fst`{.Agda} で取り出す。"
 notes = "Owner ruling 2026-09-12. Paired with second component; both are named together in Base.Prelude."
 
 [[term]]
@@ -417,9 +454,9 @@ ja = "第二成分"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["second components"]
-recap_en = "The element of a dependent pair whose type may depend on the first component, extracted by snd."
-recap_zh = "依值对中类型可以依赖第一分量的那个元素，用 snd 取出。"
-recap_ja = "型が第一成分に依存しうる依存対のもう一方の元であり、snd で取り出す。"
+recap_en = "The element of a dependent pair whose type may depend on the first component, extracted by `snd`{.Agda}."
+recap_zh = "依值对中类型可以依赖第一分量的那个元素，用 `snd`{.Agda} 取出。"
+recap_ja = "型が第一成分に依存しうる依存対のもう一方の元であり、`snd`{.Agda} で取り出す。"
 notes = "Owner ruling 2026-09-12. Paired with first component."
 
 [[term]]
@@ -508,9 +545,9 @@ ja = "判断的等しさ"
 presence = true
 introduced_in = "Base.Prelude"
 matching = "auto"
-recap_en = "Equality recognized by the type system's definition and computation rules, written = here; it is a judgment, not a path type."
-recap_zh = "类型系统依据定义与计算规则认定的相等，本书写作 =；它是一个判断，而不是路径类型。"
-recap_ja = "型システムが定義と計算の規則によって認める等しさ。本書では = と書く。これは判断であって、パス型ではない。"
+recap_en = "Equality recognized by the type system's definition and computation rules, written `=`{.Agda} here; it is a judgment, not a path type."
+recap_zh = "类型系统依据定义与计算规则认定的相等，本书写作 `=`{.Agda}；它是一个判断，而不是路径类型。"
+recap_ja = "型システムが定義と計算の規則によって認める等しさ。本書では `=`{.Agda} と書く。これは判断であって、パス型ではない。"
 notes = "Owner notation ruling 2026-09-22: = denotes judgmental equality, including defining equations often written :=; ≡ denotes path equality. Do not identify judgmental equality solely with definition assignment. English concept: HoTT Book section 1.1, https://people.csail.mit.edu/jgross/tmp/hott-book-html/hott-html.html ; Cubical Agda computation/path examples: https://agda.readthedocs.io/en/v2.8.0/language/cubical.html . Chinese 判断相等 directly attested in https://ice1000.org/typst-workbench/cubicalmethods.pdf , notation section. These sources may use the opposite symbol convention. Japanese 判断的等しさ is a descriptive composition; searches for 型理論 判断的等しさ 定義的等しさ, judgmental equality 等しさ 型理論 pdf, and 型理論 定義的等しさ 命題的 found no suitable primary-source direct attestation. This is not a claim of absence from the literature."
 
 [[term]]
@@ -558,7 +595,7 @@ forms_en = ["propositions"]
 recap_en = "A type any two of whose elements are equal, so that it retains only whether a proof exists."
 recap_zh = "任意两个元素都相等的类型，因此只保留是否存在证明这一信息。"
 recap_ja = "任意の二つの元が等しい型であり、証明が存在するかどうかだけを保つ。"
-notes = "The isProp notion. Explicit matching, measured 2026-09-12: in Chinese 246 of 950 occurrences (26%) and in Japanese 291 of 973 (30%) sit inside a different term, chiefly 命题截断 / 命題的切り詰め, 命题值 / 命題値, 命题性 / 命題性 and 命题换级. English is unaffected because the word boundary excludes propositional, but matching is one decision for all three languages."
+notes = "The isProp notion. Explicit matching, measured 2026-09-12: in Chinese 246 of 950 occurrences (26%) and in Japanese 291 of 973 (30%) sit inside a different term, chiefly 命题截断 / 命題的切り詰め, 命题值 / 命題値, 命题性 / 命題性 and 命题降级. English is unaffected because the word boundary excludes propositional, but matching is one decision for all three languages."
 
 [[term]]
 category = "Type theory"
@@ -720,9 +757,9 @@ ja = "基礎型"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["underlying types"]
-recap_en = "The type obtained by forgetting the additional property or structure packaged with it; for P : hProp ℓ, this is the first component ⟨ P ⟩."
-recap_zh = "忘掉与一个类型一同打包的性质或结构后所得的类型；对于 P : hProp ℓ，它就是第一分量 ⟨ P ⟩。"
-recap_ja = "型とともに収められた性質や構造を忘れて得られる型。P : hProp ℓ については第一成分 ⟨ P ⟩ である。"
+recap_en = "The type obtained by forgetting the additional property or structure packaged with it; for `P : hProp ℓ`{.Agda}, this is the first component `⟨ P ⟩`{.Agda}."
+recap_zh = "忘掉与一个类型一同打包的性质或结构后所得的类型；对于 `P : hProp ℓ`{.Agda}，它就是第一分量 `⟨ P ⟩`{.Agda}。"
+recap_ja = "型とともに収められた性質や構造を忘れて得られる型。`P : hProp ℓ`{.Agda} については第一成分 `⟨ P ⟩`{.Agda} である。"
 notes = "Cubical Agda defines hProp ℓ as TypeOfHLevel ℓ 1, a dependent pair whose first projection is the type: https://github.com/agda/cubical/blob/master/Cubical/Foundations/HLevels.agda ."
 
 [[term]]
@@ -741,9 +778,9 @@ zh = "类型等价"
 ja = "型同値"
 introduced_in = "Base.Prelude"
 matching = "auto"
-recap_en = "An equivalence A ≃ B is a map with contractible fibres; an inverse and both round-trip paths follow from this condition."
-recap_zh = "类型等价 A ≃ B 是每束纤维可缩的映射；逆向映射与两条往返路径可由这个条件导出。"
-recap_ja = "型同値 A ≃ B は、各ファイバーが可縮である写像であり、逆写像と二つの往復パスはこの条件から導かれる。"
+recap_en = "An equivalence `A ≃ B`{.Agda} is a map with contractible fibres; an inverse and both round-trip paths follow from this condition."
+recap_zh = "类型等价 `A ≃ B`{.Agda} 是每束纤维可缩的映射；逆向映射与两条往返路径可由这个条件导出。"
+recap_ja = "型同値 `A ≃ B`{.Agda} は、各ファイバーが可縮である写像であり、逆写像と二つの往復パスはこの条件から導かれる。"
 notes = "Cubical Agda's _≃_ is Σ of a map and isEquiv, where isEquiv means contractible fibres: https://github.com/agda/cubical/blob/master/Cubical/Foundations/Equiv/Base.agda . Automatic matching covers the full trilingual term; generic English equivalence is omitted because it can refer to other notions."
 
 [[term]]
@@ -756,9 +793,9 @@ ja = "ファイバー"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["fiber", "fibres", "fibers"]
-recap_en = "The fibre of f : A → B over b : B is the dependent pair type Σ (a : A) (f a ≡ b), whose elements are preimages together with paths witnessing their images."
-recap_zh = "映射 f : A → B 在 b : B 上的纤维是依值对类型 Σ (a : A) (f a ≡ b)；它的元素由原像及其确实映到 b 的路径组成。"
-recap_ja = "写像 f : A → B の b : B 上のファイバーは依存対型 Σ (a : A) (f a ≡ b) であり、その要素は原像と、それが b へ写ることを示すパスからなる。"
+recap_en = "The fibre of `f : A → B`{.Agda} over `b : B`{.Agda} is the dependent pair type `Σ[ a ∶ A ] f a ≡ b`{.Agda}, whose elements are preimages together with paths witnessing their images."
+recap_zh = "映射 `f : A → B`{.Agda} 在 `b : B`{.Agda} 上的纤维是依值对类型 `Σ[ a ∶ A ] f a ≡ b`{.Agda}；它的元素由原像及其确实映到 `b`{.Agda} 的路径组成。"
+recap_ja = "写像 `f : A → B`{.Agda} の `b : B`{.Agda} 上のファイバーは依存対型 `Σ[ a ∶ A ] f a ≡ b`{.Agda} であり、その要素は原像と、それが `b`{.Agda} へ写ることを示すパスからなる。"
 notes = "Cubical Agda defines the fibre of f at y as Σ[ x ∈ A ] f x ≡ y (Bedrock writes Σ[ x ∶ A ] after importing its own syntax) and defines isEquiv by contractibility of every fibre: https://github.com/agda/cubical/blob/master/Cubical/Foundations/Equiv/Base.agda . Chinese classifier: use 一束纤维 / 每束纤维, not 一条纤维 / 每条纤维; this does not introduce the distinct technical term fibre bundle. Scope decision 2026-09-22: in the introductory chapters, reserve fibre / 纤维 / ファイバー for this explicitly defined fibre of a map over a target point. Refer to a family value directly as B x or P x instead of calling it a fibre. The broader terminology is standard, not an error: HoTT Book section 2.3 views a type family as a fibration, and Lemma 4.8.1 proves fiber(fst, x) ≃ B x for fst : Σ A B → A. This is an equivalence, not the defining expression for the fibre. Evidence: https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf (section 2.3 and Lemma 4.8.1). Base.Prelude uses direct family-value wording; the first fibre definition, moved with the type-equivalence subsection by owner request, is introduced in Base.Prelude. The narrower wording keeps the introductory definition and automatic glossary explanations consistent."
 
 [[term]]
@@ -785,41 +822,129 @@ ja = "論理的同値"
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["logically equivalent"]
-recap_en = "Logical equivalence gives implications in both directions; for propositions, isProp promotes these maps to a type equivalence."
-recap_zh = "逻辑等价给出两个方向的蕴含；对于命题，isProp 可将这两个映射提升为类型等价。"
-recap_ja = "論理的同値は両方向の含意を与え、命題については isProp によってそれらの写像を型同値へ高められる。"
+recap_en = "Logical equivalence gives implications in both directions; for propositions, `isProp`{.Agda} promotes these maps to a type equivalence."
+recap_zh = "逻辑等价给出两个方向的蕴含；对于命题，`isProp`{.Agda} 可将这两个映射提升为类型等价。"
+recap_ja = "論理的同値は両方向の含意を与え、命題については `isProp`{.Agda} によってそれらの写像を型同値へ高められる。"
 notes = "The HoTT Book distinguishes equivalence of types from mere maps in both directions and proves that logically equivalent mere propositions are equivalent: https://homotopytypetheory.org/book/ ."
 
 [[term]]
 category = "Type theory"
 id = "propositional-resizing"
+auto_exclude_zh = ["零化命题降级", "稳定命题降级", "覆盖命题降级"]
+auto_exclude_ja = ["零化命題リサイズ", "安定命題リサイズ", "被覆命題リサイズ"]
 audience = "reader"
 en = "propositional resizing"
-zh = "命题换级"
+zh = "命题降级"
 ja = "命題リサイズ"
-introduced_in = "Base.Impredicativity"
+introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative at a chosen universe level."
-recap_zh = "命题换级为每个命题在指定宇宙层级选取一个类型等价的代表。"
-recap_ja = "命題リサイズは、各命題を指定した宇宙レベルにある型同値な代表で置き換える。"
-avoid = ["zh:命题降级", "zh:命题降层", "zh:命题降成"]
-notes = "Owner ruling 2026-09-16: zh 命题换级 reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration."
+recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative one universe level down. It is equivalent to null resizing together with covered resizing."
+recap_zh = "命题降级为每个命题在低一个宇宙等级中选取一个类型等价的代表。它等价于零化命题降级与覆盖命题降级之合取。"
+recap_ja = "命題リサイズは、各命題を一つ下の宇宙レベルにある型同値な代表で置き換える。零化命題リサイズと被覆命題リサイズを合わせたものと同値である。"
+avoid = ["zh:换级", "zh:命题降层", "zh:命题降成"]
+notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级). 2026-10-10 atoms restructure: PropResizing is no longer an Agda definition; prose only (Base.Resizing, composite principles)."
 
 [[term]]
 category = "Type theory"
 id = "proposition-universe-resizing"
 audience = "reader"
-en = "Ω-resizing"
-zh = "命题宇宙换级"
-ja = "命題宇宙リサイズ"
-introduced_in = "Base.Impredicativity"
+en = "Ω⁺-resizing"
+zh = "Ω⁺ 降级"
+ja = "Ω⁺ リサイズ"
+introduced_in = "Base.Resizing"
 matching = "auto"
-forms_en = ["proposition-universe resizing"]
-recap_en = "Ω-resizing presents an entire proposition universe by a type in a chosen universe level."
-recap_zh = "命题宇宙换级用指定宇宙层级中的一个类型呈现整个命题宇宙。"
-recap_ja = "命題宇宙リサイズは、命題宇宙全体を指定した宇宙レベルの型で提示する。"
-avoid = ["zh:命题宇宙降级"]
-notes = "Owner ruling 2026-09-16: this is the reader-facing name of ΩResizing."
+recap_en = "Ω⁺-resizing says that the proposition universe `hProp (ℓ-suc ℓ)`{.Agda} is equivalent to a type at level `ℓ`{.Agda}. It is equivalent to null resizing, covered resizing, Ω♯-resizing and Ω♭-resizing together."
+recap_zh = "Ω⁺ 降级说命题宇宙 `hProp (ℓ-suc ℓ)`{.Agda} 等价于等级 `ℓ`{.Agda} 上的一个类型。它等价于零化命题降级、覆盖命题降级、Ω♯ 降级与 Ω♭ 降级之合取。"
+recap_ja = "Ω⁺ リサイズは、命題宇宙 `hProp (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} の型と同値であることを述べる。零化命題リサイズ、被覆命題リサイズ、Ω♯ リサイズ、Ω♭ リサイズを合わせたものと同値である。"
+avoid = ["zh:命题宇宙换级", "zh:命题宇宙降级", "ja:命題宇宙リサイズ"]
+notes = "Owner ruling 2026-09-16: this was the reader-facing name of the two-level ΩResizing. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the id is kept and its renderings are retargeted to Ω⁺-resizing, the code name Ω⁺Resizing ℓ (hProp (ℓ-suc ℓ) is small at ℓ); this is de Jong and Escardó's Ω-Resizing (https://arxiv.org/abs/2111.00482 , Definition 2.4). The same-level principle is the separate entry omega-resizing. The retired zh/ja renderings 命题宇宙降级 / 命題宇宙リサイズ and the en form proposition-universe resizing are historical; zh and ja now use the symbol, Ω⁺ 降级 / Ω⁺ リサイズ. 2026-10-10 atoms restructure: Ω⁺Resizing is no longer an Agda definition; prose only (Base.Resizing, composite principles; Origin preface, as the familiar principle from which both assumptions follow)."
+
+[[term]]
+category = "Type theory"
+id = "omega-resizing"
+audience = "reader"
+en = "Ω-resizing"
+zh = "Ω 降级"
+ja = "Ω リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω-resizing says that the proposition universe `hProp ℓ`{.Agda} is equivalent to a type at its own level `ℓ`{.Agda}. It is equivalent to Ω♯-resizing together with Ω♭-resizing."
+recap_zh = "Ω 降级说命题宇宙 `hProp ℓ`{.Agda} 等价于其自身等级 `ℓ`{.Agda} 上的一个类型。它等价于 Ω♯ 降级与 Ω♭ 降级之合取。"
+recap_ja = "Ω リサイズは、命題宇宙 `hProp ℓ`{.Agda} がそれ自身のレベル `ℓ`{.Agda} の型と同値であることを述べる。Ω♯ リサイズと Ω♭ リサイズを合わせたものと同値である。"
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles. 2026-10-10 atoms restructure: ΩResizing and Ω⁺Resizing↔PropResizing×ΩResizing are no longer Agda definitions; prose only (Base.Resizing, composite principles)."
+
+[[term]]
+category = "Type theory"
+id = "sheaf-omega-resizing"
+show_original = ["zh"]
+audience = "reader"
+en = "Ω♯⁺-resizing"
+zh = "Ω♯⁺ 降级"
+ja = "Ω♯⁺ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω♯⁺-resizing says that the truth values `Ω♯⁺ ℓ`{.Agda} of the logic of null propositions form an essentially small type. It is equivalent to null resizing together with Ω♯-resizing, the two atoms that the book assumes as separate parameters; the book states it only as that conjunction."
+recap_zh = "Ω♯⁺ 降级说零化命题逻辑的真值 `Ω♯⁺ ℓ`{.Agda} 构成本质上小的类型。它等价于零化命题降级与 Ω♯ 降级之合取，本书把这两个原子作为分开的参数假设，只把 Ω♯⁺ 降级陈述为这一合取。"
+recap_ja = "Ω♯⁺ リサイズは、零化命題の論理の真理値 `Ω♯⁺ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。零化命題リサイズと Ω♯ リサイズを合わせたものと同値であり、本書はこの二つの原子を別々の引数として仮定し、Ω♯⁺ リサイズはその連言としてだけ述べる。"
+avoid = ["zh:层化命题宇宙降级", "ja:層化命題宇宙リサイズ"]
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯⁺Resizing (formerly ΩResizing♯, en Ω♯-resizing); the id is kept, en becomes Ω♯⁺-resizing and zh/ja use the symbol, Ω♯⁺ 降级 / Ω♯⁺ リサイズ; the earlier 层化命题宇宙降级 / 層化命題宇宙リサイズ are avoid items. Earlier record: Name of ΩResizing♯ (resizing refactor, 2026-10-08). Composed: the shape is de Jong and Escardó's Ω-Resizing (On Small Types in Univalent Foundations, LMCS 19(2), https://arxiv.org/abs/2111.00482 , Definition 2.4) applied to the sheaf truth-value object Ω♯; en keeps the book's symbol, as the owner's Ω-resizing does. zh and ja prefix the owner-ruled 命题宇宙降级 / 命題宇宙リサイズ with 层化 / 層化, the glossary's rendering of the sheafification mark ♯ (compare 层化存在量化 / 層化存在量化). Searches 2026-10-08 for 命题降级 / 命題リサイズ with propositional resizing found only English sources, so no CJK attestation exists for the combined notion. The alternative en name sheaf resizing was rejected because it reads as resizing of sheaves in general. P2 2026-10-10 (assumption split, owner decision): Ω♯⁺Resizing is no longer an Agda definition and no longer the book's assumption; the book assumes the pair (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ). The entry is kept as a prose-only composite name because Base.Resizing introduces it (term-intro) in the paragraph on composite principles; chapters outside Base no longer mention it."
+
+[[term]]
+category = "Type theory"
+id = "null-resizing"
+audience = "reader"
+en = "null resizing"
+zh = "零化命题降级"
+ja = "零化命題リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Null resizing gives every null proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is equivalent to internal excluded middle one level above the irrefutable hypotheses."
+recap_zh = "零化命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题提供等级 `ℓ`{.Agda} 上的等价命题。它等价于比不可反驳的假设高一级的内部排中律。"
+recap_ja = "零化命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定より一つ上のレベルでの内部排中律と同値である。"
+notes = "Name of NullResizing, formerly NR (renamed 2026-10-08, dev/resizing/stage3/RENAME.md). Resizing refactor, 2026-10-08. Composed from the glossary's null proposition and propositional resizing: it is propositional resizing restricted to null propositions, the weaker variation for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). The zh and ja forms name the propositions resized, 零化命题 / 零化命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching. P2 2026-10-10: one of the two atoms the book assumes, taken as the separate parameter nr : NullResizing ℓ."
+
+[[term]]
+category = "Type theory"
+id = "omega-not-not-resizing"
+audience = "reader"
+en = "Ω♯-resizing"
+zh = "Ω♯ 降级"
+ja = "Ω♯ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω♯-resizing says that the small truth values `Ω♯ ℓ`{.Agda} form an essentially small type. In the cumulative hierarchy it is exactly the statement that every set has a small type of members."
+recap_zh = "Ω♯ 降级说小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
+recap_ja = "Ω♯ リサイズは、小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
+avoid = ["zh:稳定命题宇宙降级", "ja:安定命題宇宙リサイズ"]
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08. P2 2026-10-10: one of the two atoms the book assumes, taken as the separate parameter Ω♯r : Ω♯Resizing ℓ."
+
+[[term]]
+category = "Type theory"
+id = "stable-resizing"
+audience = "reader"
+en = "stable resizing"
+zh = "稳定命题降级"
+ja = "安定命題リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Stable resizing gives every stable proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is null resizing with the irrefutable hypotheses at the level of the propositions they test, and it follows from null resizing."
+recap_zh = "稳定命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个稳定命题提供等级 `ℓ`{.Agda} 上的等价命题。它是把不可反驳的假设放到所检验命题的等级上的零化命题降级，并由零化命题降级推出。"
+recap_ja = "安定命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての安定な命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定を検査される命題のレベルに置いた零化命題リサイズであり、零化命題リサイズから従う。"
+notes = "Owner-approved final form 2026-10-09: code name StableResizing ℓ = (A : hProp (ℓ-suc ℓ)) → isNull (ℓ-suc ℓ) A → hasSize ℓ A, the exact parallel of NullResizing (at a single level null is the same as stable). Pointwise half of Ω⁺♯-resizing (Ω⁺♯Resizing↔StableResizing×Ω♯Resizing). The weaker variation of propositional resizing for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). zh and ja name the propositions resized, 稳定命题 / 安定命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching, as for null resizing."
+
+[[term]]
+category = "Type theory"
+id = "omega-plus-sharp-resizing"
+audience = "reader"
+en = "Ω⁺♯-resizing"
+zh = "Ω⁺♯ 降级"
+ja = "Ω⁺♯ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω⁺♯-resizing presents the stable propositions at level `ℓ-suc ℓ`{.Agda}, the type `Ω♯ (ℓ-suc ℓ)`{.Agda}, by a type at level `ℓ`{.Agda}. It is equivalent to stable resizing together with Ω♯-resizing, follows from Ω♯⁺-resizing and from weak excluded middle one level up."
+recap_zh = "Ω⁺♯ 降级用等级 `ℓ`{.Agda} 中的一个类型呈现等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题，即类型 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它等价于稳定命题降级与 Ω♯ 降级之合取，并由 Ω♯⁺ 降级以及高一级的弱排中律推出。"
+recap_ja = "Ω⁺♯ リサイズは、レベル `ℓ-suc ℓ`{.Agda} の安定な命題、すなわち型 `Ω♯ (ℓ-suc ℓ)`{.Agda} をレベル `ℓ`{.Agda} の型で提示する。安定命題リサイズと Ω♯ リサイズを合わせたものと同値であり、Ω♯⁺ リサイズからも、一つ上のレベルの弱排中律からも従う。"
+notes = "Owner-approved final form 2026-10-09: code name Ω⁺♯Resizing ℓ = Σ[ Ω ∶ Type ℓ ] (Ω♯ (ℓ-suc ℓ) ≃ Ω). The reader name Ω⁺♯ records the order: first one level up (⁺), then sheafified (♯), against Ω♯⁺ (sheafified at ℓ, then one level up); in code Ω⁺♯ is written Ω♯ (ℓ-suc ℓ), with no separate definition. This is de Jong and Escardó's Ω¬¬-Resizing one level down (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja use the symbol, following the owner's rule for universe-smallness principles."
 
 # ---- Logic and philosophy ----------------------------------------------------
 
@@ -846,11 +971,20 @@ notes = "the map sending each constant occurrence to the variable slot that will
 
 [[term]]
 category = "Logic and philosophy"
+id = "levy-hierarchy"
+audience = "reader"
 en = "Lévy hierarchy"
-zh = "Lévy 层级"
+zh = "Lévy 层谱"
 ja = "Lévy 階層"
-avoid = ["en:Levy hierarchy", "zh:列维层级", "zh:分级证书", "zh:Levy 层级"]
-notes = "Δ₀/Σₙ/Πₙ, as inductive witnesses (见证; the word certificate/证书 is reserved for adequacy); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
+introduced_in = "FOL.LevyHierarchy"
+matching = "auto"
+show_original = ["zh"]
+forms_en = ["Levy hierarchy"]
+recap_en = "The classification of formulas by their unbounded quantifiers: Δ₀ formulas use only bounded quantifiers, and the classes Σₙ and Πₙ count alternating blocks of unbounded quantifiers. The book records membership in a class by inductive witnesses rather than by a check on the formula."
+recap_zh = "按无界量词给公式分类：Δ₀ 公式只用有界量词，Σₙ 与 Πₙ 类计算无界量词交替成段的次数。本书用归纳见证记录公式属于哪一类，而不是对公式作检查。"
+recap_ja = "無界量化子による論理式の分類。Δ₀ 論理式は有界量化子だけを使い、Σₙ と Πₙ の類は無界量化子の交替するまとまりを数える。本書は類への所属を、論理式の検査ではなく帰納的な証拠で記録する。"
+avoid = ["en:Levy hierarchy", "zh:列维层级", "zh:分级证书", "zh:Levy 层级", "zh:Lévy 层级"]
+notes = "Owner ruling 2026-10-08: zh 层谱 (not 层级, which clashes with 层 = sheaf); a level index inside the hierarchy is 级别 in zh prose. Δ₀/Σₙ/Πₙ, as inductive witnesses (见证; the word certificate/证书 is reserved for adequacy); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
 
 [[term]]
 category = "Logic and philosophy"
@@ -867,10 +1001,10 @@ id = "formula-satisfaction"
 audience = "reader"
 introduced_in = "FOL.Semantics"
 matching = "auto"
-recap_en = "With a structure and constant interpretation fixed, γ ⊨ φ is the proposition that φ holds under the variable assignment γ; its interpretation is not itself a decision of truth."
-recap_zh = "固定结构与常元解释后，γ ⊨ φ 是公式 φ 在环境 γ 下成立的命题；赋予这一含义本身并不判定真假。"
-recap_ja = "構造と定数解釈を固定したとき、γ ⊨ φ は環境 γ のもとで φ が成り立つという命題。意味を与えること自体は真偽の判定ではない。"
-notes = "zh 满足 vs ja 充足 (deliberate). Attested in https://www.math.pku.edu.cn/teachers/linzq/teaching/ml/list.html and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html . Assignment-dependent satisfaction: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html . The constructive hProp-valued specialization follows the actual FOL.Semantics definition."
+recap_en = "With a structure, a truth-value object and a constant interpretation fixed, `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} under the variable assignment `γ`{.Agda}, whose underlying proposition says that `φ`{.Agda} holds; giving this meaning is not itself a decision of truth."
+recap_zh = "固定结构、真值对象与常元解释后，`γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在环境 `γ`{.Agda} 下的真值，其[底层]{.gloss}命题表示 `φ`{.Agda} 成立；赋予这一含义本身并不判定真假。"
+recap_ja = "構造、真理値対象と定数解釈を固定したとき、`γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} のもとでの `φ`{.Agda} の真理値であり、その基礎の命題は `φ`{.Agda} が成り立つことを表す。意味を与えること自体は真偽の判定ではない。"
+notes = "zh 满足 vs ja 充足 (deliberate). Attested in https://www.math.pku.edu.cn/teachers/linzq/teaching/ml/list.html and https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html . Assignment-dependent satisfaction: https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html . Satisfaction is valued in a truth-value object, following the actual FOL.Semantics definition (hProp and the null propositions Ω♯⁺ are instances)."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1110,9 +1244,9 @@ ja = "定数域"
 avoid = ["zh:常量域"]
 introduced_in = "FOL.Syntax"
 matching = "auto"
-recap_en = "The type K of constant names available when building a term or formula; it need not be a model's carrier."
-recap_zh = "构造词项或公式时可用的常元名所组成的类型 K；它不必是模型的载体。"
-recap_ja = "項や論理式を作るときに使える定数名の型 K。モデルの台である必要はない。"
+recap_en = "The type `K`{.Agda} of constant names available when building a term or formula; it need not be a model's carrier."
+recap_zh = "构造词项或公式时可用的常元名所组成的类型 `K`{.Agda}；它不必是模型的载体。"
+recap_ja = "項や論理式を作るときに使える定数名の型 `K`{.Agda}。モデルの台である必要はない。"
 notes = "The K parameter indexing constant symbols in syntax. Chinese 常元 follows Wang Wei, first-order languages and expansion by parameters: https://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0727.pdf . Japanese 定数 is attested in https://www.jaist.ac.jp/~y-keita/I211-2020/I211-lecnote.pdf ; the domain compounds are descriptive, not claimed as fixed literature headwords."
 
 [[term]]
@@ -1139,9 +1273,9 @@ ja = "定数名"
 introduced_in = "FOL.Syntax"
 matching = "auto"
 forms_en = ["constant names"]
-recap_en = "A symbol selected from K for a term; its denoted object is not fixed by the syntax alone."
-recap_zh = "从 K 中选取、用来构造词项的符号；语法本身并未指定它所指的对象。"
-recap_ja = "K から選んで項を作る記号。構文だけでは、それが指す対象は決まらない。"
+recap_en = "A symbol selected from `K`{.Agda} for a term; its denoted object is not fixed by the syntax alone."
+recap_zh = "从 `K`{.Agda} 中选取、用来构造词项的符号；语法本身并未指定它所指的对象。"
+recap_ja = "`K`{.Agda} から選んで項を作る記号。構文だけでは、それが指す対象は決まらない。"
 notes = "The name, not its eventual denotation. Chinese 常元 follows Wang Wei's first-order language notes and Japanese 定数名 follows standard 定数記号 usage; see constant-domain entry."
 
 [[term]]
@@ -1154,9 +1288,9 @@ ja = "文脈"
 introduced_in = "FOL.Syntax"
 matching = "auto"
 forms_en = ["contexts"]
-recap_en = "The finite list of variable positions currently available to an expression; n is its length."
-recap_zh = "表达式当前可用的变元位置的有限序列，其长度为 n。"
-recap_ja = "式で現在使える変数位置の有限列。その長さが n である。"
+recap_en = "The finite list of variable positions currently available to an expression; `n`{.Agda} is its length."
+recap_zh = "表达式当前可用的变元位置的有限序列，其长度为 `n`{.Agda}。"
+recap_ja = "式で現在使える変数位置の有限列。その長さが `n`{.Agda} である。"
 avoid = ["zh:变量语境"]
 notes = "In this syntax chapter, context is a de Bruijn variable context, not a general rhetorical context."
 
@@ -1171,9 +1305,9 @@ avoid = ["zh:变量位置"]
 introduced_in = "FOL.Syntax"
 matching = "auto"
 forms_en = ["variable positions"]
-recap_en = "A numbered slot available in the current context, represented by an element of Fin n."
-recap_zh = "当前语境中一个可用的编号槽位，由 Fin n 的元素表示。"
-recap_ja = "現在の文脈で使える番号付きの場所。Fin n の元で表す。"
+recap_en = "A numbered slot available in the current context, represented by an element of `Fin n`{.Agda}."
+recap_zh = "当前语境中一个可用的编号槽位，由 `Fin n`{.Agda} 的元素表示。"
+recap_ja = "現在の文脈で使える番号付きの場所。`Fin n`{.Agda} の元で表す。"
 notes = "Chinese 变元 pairs with 常元 for first-order syntactic symbols; Peking University's discrete mathematics syllabus explicitly uses 个体变元 and 个体常元 together: https://courseweb.pku.edu.cn/course/CourseAction.do?course_id=47&dispatch=toIndex&longa=1&view=%2Fopencourse2%2Fcourse.jsp . Generic mathematical 变量 is a separate sense."
 
 [[term]]
@@ -1247,7 +1381,7 @@ ja = "de Bruijn 添字"
 introduced_in = "FOL.Syntax"
 matching = "auto"
 recap_en = "Representing variables by the number of binders between their occurrence and the binder they refer to, instead of storing names."
-recap_zh = "用变元出现处到其约束者之间的层数来表示变元，而不保存变元名。"
+recap_zh = "用变元出现处与其约束者之间相隔的约束子个数来表示变元，而不保存变元名。"
 recap_ja = "変数名を保存せず、出現位置から対応する束縛子までの距離を番号で表す方法。"
 notes = "Agda 2.8.0 documentation uses de Bruijn indices in a typed syntax example: https://agda.readthedocs.io/en/v2.8.0/language/syntactic-sugar.html ."
 
@@ -1275,9 +1409,9 @@ audience = "reader"
 introduced_in = "FOL.Semantics"
 matching = "auto"
 forms_en = ["constant interpretations"]
-recap_en = "A function ι : K → S assigning a carrier element to each constant name. It remains fixed when quantifiers extend the variable environment."
-recap_zh = "函数 ι : K → S 为每个常元名指定载体元素；量词扩展变元环境时，这些取值保持不变。"
-recap_ja = "各定数名に台の要素を割り当てる関数 ι : K → S。量化子が変数の環境を拡張しても、この割当は変わらない。"
+recap_en = "A function `ι : K → S`{.Agda} assigning a carrier element to each constant name. It remains fixed when quantifiers extend the variable environment."
+recap_zh = "函数 `ι : K → S`{.Agda} 为每个常元名指定载体元素；量词扩展变元环境时，这些取值保持不变。"
+recap_ja = "各定数名に台の要素を割り当てる関数 `ι : K → S`{.Agda}。量化子が変数の環境を拡張しても、この割当は変わらない。"
 notes = "Descriptive compound of the established constant-name terminology and interpretation, not a new mathematical object. Interpretation of constants is attested in https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html and https://feihe.github.io/teaching/ProgramVerification/s23/lectures/3-first-order-logic.handout.pdf . Bedrock separates this function from the structure's relation fields."
 
 [[term]]
@@ -1289,9 +1423,9 @@ id = "term-evaluation"
 audience = "reader"
 introduced_in = "FOL.Semantics"
 matching = "auto"
-recap_en = "The carrier value ⟦ t ⟧ γ of a term: a constant is read through ι, and a variable through its position in γ."
-recap_zh = "求出词项的载体值 ⟦ t ⟧ γ：常元通过 ι 取值，变元通过 γ 中的位置取值。"
-recap_ja = "項の台における値 ⟦ t ⟧ γ を求めること。定数の値は ι から、変数の値は γ の対応する位置から得る。"
+recap_en = "The carrier value `⟦ t ⟧ γ`{.Agda} of a term: a constant is read through `ι`{.Agda}, and a variable through its position in `γ`{.Agda}."
+recap_zh = "求出词项的载体值 `⟦ t ⟧ γ`{.Agda}：常元通过 `ι`{.Agda} 取值，变元通过 `γ`{.Agda} 中的位置取值。"
+recap_ja = "項の台における値 `⟦ t ⟧ γ`{.Agda} を求めること。定数の値は `ι`{.Agda} から、変数の値は `γ`{.Agda} の対応する位置から得る。"
 notes = "Descriptive name for the existing ⟦_⟧ function, retaining the chapter's evaluation / 求值 / 評価 vocabulary. Recursive interpretation of terms and formulas: https://www2.yukawa.kyoto-u.ac.jp/~kanehisa.takasaki/edu/logic/logic5.html and https://www.emse.fr/~zimmermann/Teaching/KRR/fol.html ."
 
 [[term]]
@@ -1459,7 +1593,7 @@ category = "Set theory"
 en = "numeral"
 zh = "数码"
 ja = "数項"
-notes = "The von Neumann naturals inside a model; ZF field numeral, class isNumeral. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral."
+notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral."
 
 [[term]]
 category = "Set theory"
@@ -1512,20 +1646,6 @@ notes = "Smallness remains appropriate for types known equivalent to types in a 
 
 [[term]]
 category = "Set theory"
-id = "set-valued-choice"
-audience = "reader"
-en = "choice for set-valued families"
-zh = "集合值族的选择"
-ja = "集合値族に対する選択"
-introduced_in = "Base.Choice"
-matching = "auto"
-recap_en = "For an h-set X and a family B of h-sets, pointwise mere inhabitation implies the mere existence of a dependent function choosing in every B x. SetChoice requires both X and each B x to be h-sets."
-recap_zh = "对 h-集合 X 和取值于 h-集合的族 B，逐点的仅仅有元蕴含一个在每个 B x 中选取元素的依值函数的仅仅存在。SetChoice 同时要求 X 和每个 B x 是 h-集合。"
-recap_ja = "h-集合 X と h-集合値の族 B に対し、添字ごとの単なる存在から、各 B x で要素を選ぶ依存関数の単なる存在が従う。SetChoice は X と各 B x の両方に h-集合性を要求する。"
-notes = "Revised in 2026-09-23 to the conservative set-valued form requested for the book. HoTT Book section 3.8 requires both X and each B x to be h-sets: https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-323-g28e4374.pdf . The agda-unimath axiom-of-choice module distinguishes AC-Set (set-valued families) from AC0 (set-indexed arbitrary families): https://unimath.github.io/agda-unimath/foundation.axiom-of-choice.html . Buchholtz Lecture 9 Theorem 2 proves that arbitrary-fiber choice is equivalent to set-valued choice plus sets cover (every type merely admits a surjection from a set): https://ulrikbuchholtz.dk/hott1920/lecture9.pdf . A formal Agda proof of both implications is in https://agda.monade.li/SetsCover . Christensen Theorem 5.12 proves the stronger choice in the simplicial model: https://jdc.math.uwo.ca/papers/non-accessible.pdf . Caution: Buchholtz and 1Lab call arbitrary-fiber choice AC-infinity, while the HoTT Book uses AC-infinity for the limiting truncation-indexed choice schema, which is a different meaning: https://github.com/HoTT/book/blob/master/logic.tex . The local SetChoice is the diagonal-universe instance of set-valued choice. Its two direct uses involve h-set-valued families; no sets-cover assumption is needed."
-
-[[term]]
-category = "Set theory"
 en = "transitive set"
 zh = "传递集"
 ja = "推移的集合"
@@ -1555,9 +1675,18 @@ notes = "the Def operator's output; V.Definability"
 
 [[term]]
 category = "Set theory"
+id = "birth-stage"
+audience = "reader"
 en = "birth stage"
 zh = "诞生层"
 ja = "誕生段階"
+forms_en = ["birth stages"]
+introduced_in = "L.Choice.StageOrders"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "The ordinal `birth x p`{.Agda} over which a constructible set `x`{.Agda} is carved: the predecessor of the least stage index of `x`{.Agda}, so that `x`{.Agda} is a definable subset of the stage at its birth stage."
+recap_zh = "可构造集合 `x`{.Agda} 在其上被截出的序数 `birth x p`{.Agda}：`x`{.Agda} 的最早层索引的前驱，使 `x`{.Agda} 是其诞生层处那一[层]{.term-ref #stage}的可定义子集。"
+recap_ja = "構成可能集合 `x`{.Agda} が切り出される順序数 `birth x p`{.Agda}。`x`{.Agda} の最小の段階の添字の直前の順序数であり、`x`{.Agda} は誕生段階での段階の定義可能部分集合である。"
 notes = "L.Choice.StageOrders: the ordinal over which a constructible set is carved, one below the least stage containing it. This is a stage index rather than the set L_α itself. Chinese 诞生层 follows the owner-approved stage = 层 convention (2026-09-10); it denotes an ordinal index here, not the set L_α. Japanese 段階 is descriptive; 階層 is reserved for the whole hierarchy."
 
 [[term]]
@@ -1587,29 +1716,14 @@ category = "Logic and philosophy"
 en = "Diaconescu's theorem"
 zh = "Diaconescu 定理"
 ja = "ディアコネスクの定理"
-notes = "choice implies excluded middle (Goodman-Myhill form); zh keeps the surname in Latin, matching the book's practice for untransliterated names; SetChoice→LEM in Base.Choice"
-
-[[term]]
-category = "Type theory"
-id = "set-quotient"
-audience = "reader"
-en = "set quotient"
-zh = "集合商"
-ja = "集合商"
-introduced_in = "Base.Choice"
-matching = "auto"
-forms_en = ["set quotients"]
-recap_en = "A / R has points [ a ], paths induced by R a b, and a constructor making it an h-set. For a proposition-valued equivalence relation, a path between classes also yields the relation."
-recap_zh = "A / R 具有点 [ a ]、由 R a b 诱导的路径，以及保证其为 h-集合的构造子。若 R 是命题值等价关系，商类间的路径也能反向给出原关系。"
-recap_ja = "A / R は点 [ a ]、R a b から得られるパス、および h-集合性を保証する構成子をもつ。R が命題値の同値関係なら、商類の間のパスから元の関係も得られる。"
-notes = "Existing translations retained; quotient by a relation = 按关系取商. Reader introduction promoted in Base.Choice on 2026-09-22. Verified against installed Cubical 0.9: Cubical/HITs/SetQuotients/Base.agda (_/_, [_], eq/, squash/) and Properties.agda ([]surjective, effective). Primary source: https://github.com/agda/cubical/tree/v0.9/Cubical/HITs/SetQuotients . No equivalence-relation assumption is needed to form the HIT; effective needs proposition-valuedness and all three equivalence laws."
+notes = "choice implies excluded middle (Goodman-Myhill form); zh keeps the surname in Latin, matching the book's practice for untransliterated names"
 
 [[term]]
 category = "Type theory"
 en = "impredicativity"
 zh = "非直谓性"
 ja = "非可述性"
-notes = "Ω-resizing is the main principle; propositional resizing follows from it"
+notes = "Ω⁺-resizing is the main principle; propositional resizing follows from it"
 
 [[term]]
 category = "Logic and philosophy"
@@ -1842,17 +1956,35 @@ notes = "Japanese theorem name directly attested: https://math.cs.kitami-it.ac.j
 
 [[term]]
 category = "Teaching terminology"
+id = "adequate-stage"
+audience = "reader"
 en = "adequate stage"
 zh = "充分层"
 ja = "十分な段階"
+forms_en = ["adequate stages"]
+introduced_in = "L.GCH.AdequateStages"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "An ordinal index `γ`{.Agda} satisfying `Adequate γ`{.Agda}: it is closed under successor, contains `ω`{.Agda}, and its stage contains, for each member, the four witness sets of the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments)."
+recap_zh = "满足 `Adequate γ`{.Agda} 的序数索引 `γ`{.Agda}：它对后继封闭、包含 `ω`{.Agda}，且对其每个元素，它的[层]{.term-ref #stage}都含有内部描述所用的四个见证集合 ([层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔)。"
+recap_ja = "`Adequate γ`{.Agda} を満たす順序数の添字 `γ`{.Agda}。後者について閉じ、`ω`{.Agda} を含み、各要素について内部記述の四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ。"
 avoid = ["zh:适足阶段", "zh:適足階段", "zh:适足层"]
 notes = "Local predicate collecting the closure conditions in L.GCH.AdequateStages, not an admissible ordinal. Queries constructibility adequate Devlin and superadequate set theory did not establish this predicate as a standard named notion. Translations are descriptive compounds; distinguish semantic adequacy (充分性/妥当性). Concept context: https://onlinelibrary.wiley.com/doi/abs/10.1002/malq.201500072 ."
 
 [[term]]
 category = "Teaching terminology"
+id = "superadequate-stage"
+audience = "reader"
 en = "superadequate stage"
 zh = "超充分层"
 ja = "強化された十分な段階"
+forms_en = ["superadequate stages"]
+introduced_in = "L.GCH.AdequateStages"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "An ordinal index `lam`{.Agda} satisfying `Superadequate lam`{.Agda}: every member of `lam`{.Agda} lies, in the sheaf existential, in a smaller adequate stage below `lam`{.Agda}."
+recap_zh = "满足 `Superadequate lam`{.Agda} 的序数索引 `lam`{.Agda}：`lam`{.Agda} 的每个元素都在层化存在量化的意义下属于 `lam`{.Agda} 之下某个更小的充分层。"
+recap_ja = "`Superadequate lam`{.Agda} を満たす順序数の添字 `lam`{.Agda}。`lam`{.Agda} の各要素は、層化存在量化の意味で、`lam`{.Agda} より下のより小さい十分な段階に属する。"
 avoid = ["zh:超适足阶段", "zh:超适足层", "ja:超十分"]
 notes = "Project-local strengthening of adequate stage. Japanese deliberately describes the strengthening rather than inventing 超十分. Same search and mathematical context as adequate stage; this phrase does not claim a literature theorem."
 
@@ -1917,9 +2049,9 @@ zh = "仅仅存在"
 ja = "単なる存在"
 introduced_in = "Base.Prelude"
 matching = "explicit"
-recap_en = "Existence expressed by propositional truncation: ∥ A ∥₁ says that A has an element without specifying one; for a predicate P, ∥ Σ[ x ∶ A ] P x ∥₁ says that a witness merely exists."
-recap_zh = "用命题截断表达的存在：∥ A ∥₁ 只说 A 有元素而不指定哪一个；对谓词 P，∥ Σ[ x ∶ A ] P x ∥₁ 说满足 P 的见证仅仅存在。"
-recap_ja = "命題的切り詰めで表す存在。∥ A ∥₁ は要素を指定せずに A に要素があることを述べ、∥ Σ[ x ∶ A ] P x ∥₁ は P を満たす証人の単なる存在を述べる。"
+recap_en = "Existence expressed by propositional truncation: `∥ A ∥₁`{.Agda} says that `A`{.Agda} has an element without specifying one; for a predicate `P`{.Agda}, `∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} says that a witness merely exists."
+recap_zh = "用命题截断表达的存在：`∥ A ∥₁`{.Agda} 只说 `A`{.Agda} 有元素而不指定哪一个；对谓词 `P`{.Agda}，`∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} 说满足 `P`{.Agda} 的见证仅仅存在。"
+recap_ja = "命題的切り詰めで表す存在。`∥ A ∥₁`{.Agda} は要素を指定せずに `A`{.Agda} に要素があることを述べ、`∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} は `P`{.Agda} を満たす証人の単なる存在を述べる。"
 notes = "HoTT Book section 3.10 explicitly defines the adverb merely as a signal of propositional truncation, including mere inhabitation and truncated dependent sums: https://homotopytypetheory.org/book/ . Cubical.Data.Sigma.Base labels ∃ A B = ∥ Σ A B ∥₁ as Mere existence: https://agda.github.io/cubical/Cubical.Data.Sigma.Base.html . The Chinese and Japanese expressions are project reading conventions for that precise sense, not claims of separately attested fixed translations. Explicit matching avoids linking ordinary rhetorical uses such as 仅仅存在两个方向的函数. A truncated witness can be recovered with additional hypotheses, for example when its witness type is a proposition."
 
 [[term]]
@@ -1939,17 +2071,101 @@ notes = "First-order syntax, not an arbitrary fixed quantity. Wang Wei uses 常�
 
 [[term]]
 category = "Set theory"
+id = "stage"
+audience = "reader"
 en = "stage"
 zh = "层"
 ja = "段階"
-notes = "An individual step L_α in the construction, distinguished from the whole constructible hierarchy and from its ordinal index α. Chinese 层 approved by the owner on 2026-09-10: Yang Ruizhi calls L_α 每一层结构 in 多宇宙观幻觉, PDF p. 2, https://logic.fudan.edu.cn/doc/_yrz/multi.pdf . Use 第 α 层, 后继层, 极限层; keep universe level as 宇宙层级. 阶段 remains appropriate when describing a phase of the construction rather than naming L_α, so it is not globally banned. Japanese 段階 is unchanged; Japanese literature often writes L_α within the directly attested L-階層. See dev/literature/stage-level-hierarchy.md."
+forms_en = ["stages"]
+introduced_in = "L.Constructible"
+matching = "explicit"
+show_original = ["zh"]
+recap_en = "One step `Lset α`{.Agda} of the constructible hierarchy, indexed by a set `α`{.Agda}: the union of the definable power sets of the stages at the members of `α`{.Agda}. It is neither the whole hierarchy nor its index `α`{.Agda}."
+recap_zh = "可构造层级中的一步 `Lset α`{.Agda}，以集合 `α`{.Agda} 为索引：它是 `α`{.Agda} 的各元素处的层的可定义幂集之并。它既不是整个[层级]{.term-ref #hierarchy}，也不是其索引 `α`{.Agda}。"
+recap_ja = "構成可能階層の一つの段階 `Lset α`{.Agda}。集合 `α`{.Agda} を添字とし、`α`{.Agda} の各要素での段階の定義可能冪集合の和である。階層全体でも、その添字 `α`{.Agda} でもない。"
+notes = "An individual step L_α in the construction, distinguished from the whole constructible hierarchy and from its ordinal index α. Chinese 层 approved by the owner on 2026-09-10: Yang Ruizhi calls L_α 每一层结构 in 多宇宙观幻觉, PDF p. 2, https://logic.fudan.edu.cn/doc/_yrz/multi.pdf . Use 第 α 层, 后继层, 极限层; keep universe level as 宇宙等级. 阶段 remains appropriate when describing a phase of the construction rather than naming L_α, so it is not globally banned. Japanese 段階 is unchanged; Japanese literature often writes L_α within the directly attested L-階層. See dev/literature/stage-level-hierarchy.md."
 
 [[term]]
 category = "Set theory"
+id = "stage-index"
+audience = "reader"
 en = "stage index"
 zh = "层索引"
 ja = "段階の添字"
+forms_en = ["stage indices"]
+introduced_in = "L.Stage"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "The ordinal `α`{.Agda} that indexes a stage `Lset α`{.Agda}. For a constructible set `x`{.Agda}, `stage x hx`{.Agda} is the index of the least stage containing it."
+recap_zh = "为[层]{.term-ref #stage} `Lset α`{.Agda} 编号的序数 `α`{.Agda}。对可构造集合 `x`{.Agda}，`stage x hx`{.Agda} 是包含它的最早的[层]{.term-ref #stage}的索引。"
+recap_ja = "段階 `Lset α`{.Agda} の添字となる順序数 `α`{.Agda}。構成可能集合 `x`{.Agda} について、`stage x hx`{.Agda} はそれを含む最小の段階の添字である。"
 notes = "The ordinal α indexing the stage L_α, not the set L_α and not the entire hierarchy. In L.Stage, stage x hx returns this ordinal, while stage-mem places x in Lset (stage x hx). The compound translations are descriptive and pattern-based; Chinese 层索引 follows stage = 层 (owner approval, 2026-09-10). They are not claimed as fixed literature terms. See dev/literature/stage-level-hierarchy.md."
+
+[[term]]
+category = "Set theory"
+id = "limit-stage"
+audience = "reader"
+en = "limit stage"
+forms_en = ["limit stages"]
+zh = "极限层"
+ja = "極限段階"
+introduced_in = "L.Choice.FiniteStageOrders"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "A stage at a limit index. In the choice chapters it is `Lset ω`{.Agda}, the union of the finite stages, which carries the well-order `limitOrder`{.Agda}."
+recap_zh = "极限索引处的[层]{.term-ref #stage}。在选择公理各章中它是 `Lset ω`{.Agda}，即各有限层之并，其上有良序 `limitOrder`{.Agda}。"
+recap_ja = "極限の添字での段階。選択公理の各章では `Lset ω`{.Agda}、すなわち有限段階の和であり、整列順序 `limitOrder`{.Agda} をもつ。"
+notes = "Composed, following stage = 层 / 段階 (owner approval 2026-09-10) with the standard limit = 极限 / 極限; the stage-entry note already lists 极限层. Not claimed as a fixed literature term."
+
+[[term]]
+category = "Set theory"
+id = "finite-stage"
+audience = "reader"
+en = "finite stage"
+forms_en = ["finite stages"]
+zh = "有限层"
+ja = "有限段階"
+introduced_in = "L.Choice.FiniteStageOrders"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "A stage indexed by a numeral. Each comes with a finite list containing all its members and carries the earliest-disagreement order `stageOrder`{.Agda}."
+recap_zh = "以数码为索引的[层]{.term-ref #stage}。每个有限层都附带一个包含其全部元素的有限列表，其上有最早分歧序 `stageOrder`{.Agda}。"
+recap_ja = "数項を添字とする段階。それぞれが全要素を含む有限な一覧をもち、最初の相違による順序 `stageOrder`{.Agda} をもつ。"
+notes = "Composed from stage = 层 / 段階 and finite = 有限; the finiteness is the listed-members sense of L.Choice.FiniteStageOrders."
+
+[[term]]
+category = "Set theory"
+id = "first-appearance-stage"
+audience = "reader"
+en = "first-appearance stage"
+forms_en = ["first-appearance stages"]
+zh = "首现层"
+ja = "水準"
+introduced_in = "L.Choice.FiniteStageOrders"
+matching = "auto"
+auto_languages = ["zh"]
+show_original = ["zh"]
+recap_en = "For a member `a`{.Agda} of the limit stage `Lset ω`{.Agda}, the numeral `k`{.Agda} of the first finite stage that contains it: `IsFirstStage a k`{.Agda} says that `a`{.Agda} belongs to `finiteStage k`{.Agda} and to no earlier finite stage. The order `limitOrder`{.Agda} compares first-appearance stages first."
+recap_zh = "对极限层 `Lset ω`{.Agda} 的元素 `a`{.Agda}，包含它的第一个有限层的数码 `k`{.Agda}：`IsFirstStage a k`{.Agda} 说 `a`{.Agda} 属于 `finiteStage k`{.Agda}，而不属于任何更早的有限层。序 `limitOrder`{.Agda} 先比较首现层。"
+recap_ja = "極限段階 `Lset ω`{.Agda} の要素 `a`{.Agda} について、それを含む最初の有限段階の数項 `k`{.Agda}。`IsFirstStage a k`{.Agda} は、`a`{.Agda} が `finiteStage k`{.Agda} に属し、それより前のどの有限段階にも属さないことを述べる。順序 `limitOrder`{.Agda} はまず水準を比べる。"
+notes = "The IsFirstStage notion (formerly IsLevel) of L.Choice.FiniteStageOrders. Owner ruling 2026-10-08: zh 首现层 (replacing 层次), and en first-appearance stage instead of level, which clashes with universe level; the Agda names were later renamed (2026-10-08, dev/resizing/stage3/RENAME.md) from IsLevel, level-unique, levelExists and accByLevel to IsFirstStage, firstStage-unique, firstStageExists and accByFirstStage. Japanese 水準 is kept. The term denotes the index numeral, following the stage = 层 convention for composed stage terms."
+
+[[term]]
+category = "Set theory"
+id = "successor-stage"
+audience = "reader"
+en = "successor stage"
+forms_en = ["successor stages"]
+zh = "后继层"
+ja = "後者段階"
+forms_ja = ["後者の段階"]
+introduced_in = "L.Ordinal.Stages"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "The stage `Lset (sucV α)`{.Agda} at the successor of an index `α`{.Agda}. It consists of the definable subsets of the stage `Lset α`{.Agda}, and every ordinal appears at its successor stage."
+recap_zh = "索引 `α`{.Agda} 的后继处的[层]{.term-ref #stage} `Lset (sucV α)`{.Agda}。它由[层]{.term-ref #stage} `Lset α`{.Agda} 的可定义子集组成，每个序数都出现在其后继层中。"
+recap_ja = "添字 `α`{.Agda} の後者での段階 `Lset (sucV α)`{.Agda}。段階 `Lset α`{.Agda} の定義可能部分集合からなり、すべての順序数はその後者段階に現れる。"
+notes = "Composed from stage = 层 / 段階 (the stage-entry note lists 后继层) and successor = 后继 / 後者 (ja 後者 as in 後者順序数). Japanese chapters write both 後者段階 and 後者の段階; the latter is an audited form."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1969,9 +2185,9 @@ introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["round-trip laws"]
 avoid = ["en:inverse law", "en:inverse laws", "zh:逆律", "zh:逆定律", "ja:逆法則"]
-recap_en = "A law stating that going there and back recovers the input up to a path. For f : A → B and g : B → A, the two laws are g (f a) ≡ a and f (g b) ≡ b, for every input."
-recap_zh = "表达先去再回后在路径意义下恢复输入的规律。对 f : A → B 与 g : B → A，两条往返律分别为对所有输入成立的 g (f a) ≡ a 与 f (g b) ≡ b。"
-recap_ja = "往復するとパスの意味で入力に戻ることを表す法則。f : A → B と g : B → A の二つの往復則は、すべての入力についての g (f a) ≡ a と f (g b) ≡ b である。"
+recap_en = "A law stating that going there and back recovers the input up to a path. For `f : A → B`{.Agda} and `g : B → A`{.Agda}, the two laws are `g (f a) ≡ a`{.Agda} and `f (g b) ≡ b`{.Agda}, for every input."
+recap_zh = "表达先去再回后在路径意义下恢复输入的规律。对 `f : A → B`{.Agda} 与 `g : B → A`{.Agda}，两条往返律分别为对所有输入成立的 `g (f a) ≡ a`{.Agda} 与 `f (g b) ≡ b`{.Agda}。"
+recap_ja = "往復するとパスの意味で入力に戻ることを表す法則。`f : A → B`{.Agda} と `g : B → A`{.Agda} の二つの往復則は、すべての入力についての `g (f a) ≡ a`{.Agda} と `f (g b) ≡ b`{.Agda} である。"
 notes = "Owner ruling 2026-09-22: standardize Chinese to 往返律, register as an automatic reader term, and retire 逆律 for this sense. English round-trip law and Japanese 往復則 align the existing descriptive terminology. Primary evidence: HoTT Book section 2.15 uses round-trip composite for recovering the original function/pair, https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf ; Cubical Iso has section/retract and rightInv/leftInv fields, https://github.com/agda/cubical/blob/master/Cubical/Foundations/Isomorphism.agda . Verified against local Cubical 0.9. Searches: round-trip homotopy type theory inverse; 同伦类型论 逆律; 型理論 往復 同値. No primary-source attestation for the exact Chinese/Japanese labels was found in these searches; they are the owner's descriptive naming and its parallel Japanese expression, not claimed as universally standard terminology."
 
 [[term]]
@@ -1990,3 +2206,484 @@ recap_en = "A bijection between the carriers that preserves and reflects the str
 recap_zh = "载体之间保持并反映结构关系的双射；此处的关系是成员关系。"
 recap_ja = "構造の関係を保存し反映する台の間の全単射。ここでの関係は所属である。"
 notes = "Release audit 2026-09-22 distinguishes relational Mostowski isomorphism from Cubical Agda's Iso record. Primary mathematical evidence: https://isa-afp.org/entries/Mostowski_Collapse.html and https://www.math.uni-bonn.de/people/koepke/Preprints/Simplified_constructibility_theory_minicourse_Helsinki.pdf . Japanese 同型 in the Mostowski context: https://www.forcing.nagoya/book_C92.pdf . Queries Mostowski collapse theorem isomorphism structures Hamkins, Mostowski 崩壊 同型 集合論 pdf, and Mostowski 塌缩 同构 关系 结构 pdf were checked. The qualified Chinese and Japanese labels compose the established structure/isomorphism terms rather than claiming a separately attested fixed phrase. Explicit matching disambiguates short forms from type-isomorphism; the chapter proves injectivity and preservation/reflection of membership, not a packaged Cubical Iso record."
+
+[[term]]
+category = "Logic"
+id = "irrefutable-proposition"
+audience = "reader"
+en = "irrefutable proposition"
+forms_en = ["irrefutable propositions", "Irrefutable propositions"]
+zh = "不可反驳命题"
+ja = "反論不能な命題"
+avoid = ["zh:稠密命题", "ja:稠密命題"]
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+recap_en = "A proposition `P`{.Agda} whose double negation `¬ ¬ P`{.Agda} holds: it need not be provable, but it cannot be refuted."
+recap_zh = "双重否定 `¬ ¬ P`{.Agda} 成立的命题 `P`{.Agda}：它不一定可证，但无法被反驳。"
+recap_ja = "二重否定 `¬ ¬ P`{.Agda} が成り立つ命題 `P`{.Agda}。証明可能とは限らないが、反駁できない。"
+notes = "Owner decision 2026-10-08: adopt the agda-unimath vocabulary (irrefutable, null, stable, sheaf); the former rendering dense proposition / 稠密命题 / 稠密命題 is now in avoid, and the Agda names follow (isIrrefutable, irrefutableDec, irrefutable♯). Attested: agda-unimath Irrefutable-Prop, 'irrefutable propositions, or double negation dense propositions' (https://unimath.github.io/agda-unimath/foundation.irrefutable-propositions.html ); double negation sheaves are the types null at irrefutable propositions (https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.double-negation-sheaves.html ). zh 不可反驳命题 and ja 反論不能な命題 are composed renderings of irrefutable (owner's choice for ja: 反論不能, not 反駁不可能). Earlier research 2026-10-06, kept for the topos-theoretic name: RSS (Rijke–Shulman–Spitters, Modalities in HoTT, Thm 3.37, Ex. 3.41: https://arxiv.org/pdf/1706.07526) calls the j-connected propositions j-dense; P is ¬¬-dense iff P → 1 is a dense subobject (https://ncatlab.org/nlab/show/dense+monomorphism). 稠密/稠密 is attested for dense sets in zh/ja (Wikipedia; Aratake, LWS 2023 slides on forcing, https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ); no CJK source names a dense proposition. Prose keeps dense / 稠密 only in topos-theoretic remarks, written ¬¬-dense / ¬¬-稠密."
+
+[[term]]
+category = "Logic"
+id = "null-proposition"
+audience = "reader"
+en = "null proposition"
+forms_en = ["null propositions", "Null propositions"]
+zh = "零化命题"
+ja = "零化命題"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+recap_en = "A proposition `Q`{.Agda}, for a level `ℓ₀`{.Agda}, such that for every irrefutable `P : hProp ℓ₀`{.Agda} any function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}; equivalently `Q`{.Agda} is null for the irrefutable propositions. The name says that, from the point of view of a null proposition `Q`{.Agda}, every irrefutable proposition is nullified to the true one: deriving `Q`{.Agda} from an irrefutable proposition is as good as proving `Q`{.Agda} outright."
+recap_zh = "相对于等级 `ℓ₀`{.Agda} 的命题 `Q`{.Agda}：对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，任何函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明；等价地说，`Q`{.Agda} 相对于不可反驳命题是零化的。顾名思义，在零化命题 `Q`{.Agda} 看来，每个不可反驳命题都被「零化」成了真命题：从不可反驳命题推出 `Q`{.Agda}，就等于直接证明了 `Q`{.Agda}。"
+recap_ja = "レベル `ℓ₀`{.Agda} に関する命題 `Q`{.Agda} で、各反論不能な `P : hProp ℓ₀`{.Agda} について任意の関数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} が `Q`{.Agda} の証明を与えるもの。すなわち `Q`{.Agda} は反論不能な命題に関して零化的である。名前のとおり、零化命題 `Q`{.Agda} から見ると、反論不能な命題はどれも真な命題へと「零化」されている。反論不能な命題から `Q`{.Agda} を導くことは、`Q`{.Agda} をそのまま証明することと同じである。"
+notes = "English after nullification in HoTT (RSS Def. 2.2, B-null types: https://arxiv.org/pdf/1706.07526 ; https://ncatlab.org/nlab/show/null+type ). The cubical library calls the property isNull. No zh/ja rendering of null type was found; 零化 is a composed rendering of nullification, chosen 2026-10-06. Pitfalls: not 零空间/零空間 (kernel) and not 零化子 (annihilator)."
+
+[[term]]
+category = "Logic"
+id = "stable-proposition"
+audience = "reader"
+en = "stable proposition"
+zh = "稳定命题"
+ja = "安定な命題"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+recap_en = "A proposition `Q`{.Agda} with `¬ ¬ Q → Q`{.Agda}, that is, one satisfying double-negation elimination."
+recap_zh = "满足 `¬ ¬ Q → Q`{.Agda} 的命题 `Q`{.Agda}，即可以消去双重否定的命题。"
+recap_ja = "`¬ ¬ Q → Q`{.Agda} を満たす命題 `Q`{.Agda}、すなわち二重否定を除去できる命題。"
+notes = "https://ncatlab.org/nlab/show/stable+proposition ; the cubical library's Stable. zh/ja composed (稳定 + 命题; 安定な命題); double-negation elimination is attested as 双重否定消除 / 二重否定除去. Not the pullback-stability of modality papers. Research 2026-10-06."
+
+[[term]]
+category = "Logic"
+id = "sheaf"
+audience = "reader"
+en = "sheaf"
+zh = "层"
+ja = "層"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+auto_languages = ["ja"]
+auto_exclude_ja = ["階層", "前層"]
+show_original = ["zh"]
+recap_en = "A type `Y`{.Agda}, for a level `ℓ₀`{.Agda}, such that for every irrefutable `P : hProp ℓ₀`{.Agda} the constant map `Y → (⟨ P ⟩ → Y)`{.Agda} is an equivalence: every family over an irrefutable proposition glues to exactly one element. These are the sheaves for the double-negation topology."
+recap_zh = "相对于等级 `ℓ₀`{.Agda} 的类型 `Y`{.Agda}：对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，常值映射 `Y → (⟨ P ⟩ → Y)`{.Agda} 是等价，即不可反驳命题上的每个族都恰好粘合为一个元素。它们就是双重否定拓扑的层。"
+recap_ja = "レベル `ℓ₀`{.Agda} に関する型 `Y`{.Agda} で、各反論不能な `P : hProp ℓ₀`{.Agda} について定値写像 `Y → (⟨ P ⟩ → Y)`{.Agda} が同値であるもの。反論不能な命題上のどの族もちょうど一つの元に貼り合わされる。二重否定位相に関する層である。"
+notes = "Attested: zh 层 (https://zh.wikipedia.org/wiki/层_(数学)), ja 層 (https://ja.wikipedia.org/wiki/層_(数学); Aratake, Sh(P,¬¬), https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). Owner ruling 2026-10-06: keep 层/層 with explicit matching, because zh 层 also renders stage and layer and ja 層 renders layer. 2026-10-08: the Japanese layer and stage uses of 層 were rewritten (段, 重, 段階, 側面), so ja is automatic, with 階層 (hierarchy) excluded; zh and en stay explicit. Write ¬¬-层 / ¬¬-層 where the topology must be named."
+
+[[term]]
+category = "Logic"
+id = "sheaf-existential"
+show_original = ["zh"]
+audience = "reader"
+en = "sheaf existential"
+zh = "层化存在量化"
+ja = "層化存在量化"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+recap_en = "The higher inductive type `∥ X ∥♯[ ℓ₀ ]`{.Agda}: the propositional truncation of `X`{.Agda} enlarged by a constructor that glues along irrefutable propositions, so that it is a null proposition."
+recap_zh = "高阶归纳类型 `∥ X ∥♯[ ℓ₀ ]`{.Agda}：在 `X`{.Agda} 的命题截断上增加一个沿不可反驳命题粘合的构造子，使其成为零化命题。"
+recap_ja = "高階帰納型 `∥ X ∥♯[ ℓ₀ ]`{.Agda}。`X`{.Agda} の命題的切り詰めに、反論不能な命題に沿って貼り合わせる構成子を加え、零化命題にしたもの。"
+notes = "Composed. It is the existential quantifier of the logic of ¬¬-sheaves, the ¬¬-sheafification of propositional truncation (RSS, https://arxiv.org/pdf/1706.07526 ). The renderings follow the Prelude's 存在量化 / 存在量化 (existential quantification) with 层化 / 層化 (sheafification, attested: https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). 层存在量词 was rejected because it collides with counting phrases such as 三层存在量词 in L chapters, and 量词 / 量化子 is the object-language quantifier introduced in FOL.Syntax. Research 2026-10-06 found no CJK name for the combined notion."
+
+[[term]]
+category = "Logic"
+id = "sheafified"
+audience = "reader"
+en = "sheafified"
+zh = "层化"
+ja = "層化"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "Marked by the superscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
+recap_zh = "以上标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
+recap_ja = "上付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
+notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (as in the sheafified Booleans Bool♯, Base.Resizing) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename to Ω♯⁺ 降级) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
+
+[[term]]
+category = "Logic"
+id = "sheafified-accessibility"
+audience = "reader"
+en = "sheafified accessibility"
+zh = "层化可及性"
+ja = "層化された到達可能性"
+forms_ja = ["層化した到達可能性"]
+introduced_in = "Base.SheafAccessibility"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "The accessibility predicate `Acc♯`{.Agda} whose evidence also glues along irrefutable propositions. It is a proposition, supports recursion into sheaf families and induction into null propositions, and well-foundedness in its sense, `WellFounded♯`{.Agda}, still excludes infinite descending sequences."
+recap_zh = "证据还能沿不可反驳命题粘合的可及性谓词 `Acc♯`{.Agda}。它是命题，支持到[层]{.term-ref #sheaf}族的递归与到零化命题的归纳；按它定义的良基性 `WellFounded♯`{.Agda} 仍然排除无穷下降序列。"
+recap_ja = "証拠が反論不能な命題に沿っても貼り合わされる到達可能性の述語 `Acc♯`{.Agda}。命題であり、層の族への再帰と零化命題への帰納を支える。この意味での整礎性 `WellFounded♯`{.Agda} は、依然として無限降下列を排除する。"
+notes = "Composed from 层化 / 層化 (sheafified) and the glossary's accessibility = 可及性 / 到達可能性; the chapter title Base.SheafAccessibility uses these renderings. Japanese prose also writes 層化した到達可能性, an audited form."
+
+[[term]]
+category = "Logic"
+id = "universe-of-sheaves"
+show_original = ["zh"]
+audience = "reader"
+en = "universe of sheaves"
+zh = "层宇宙"
+ja = "層の宇宙"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "explicit"
+recap_en = "The type `𝔅 ℓ₀ ℓ`{.Agda} of types that are sheaves for `ℓ₀`{.Agda}, each paired with its sheaf proof; it is itself a sheaf, so types can be defined by cases."
+recap_zh = "类型 `𝔅 ℓ₀ ℓ`{.Agda}：相对于 `ℓ₀`{.Agda} 是[层]{.term-ref #sheaf}的类型，各自配上其[层]{.term-ref #sheaf}性证明；它本身是[层]{.term-ref #sheaf}，所以类型也可以按情形定义。"
+recap_ja = "型 `𝔅 ℓ₀ ℓ`{.Agda}。`ℓ₀`{.Agda} に関して層である型を、その層であることの証明と対にしたもの。それ自身が層なので、型も場合分けで定義できる。"
+notes = "Composed from attested 层/層 and the glossary's 宇宙 (Aratake uses a topos as a universe of sets: https://researchmap.jp/hisashi-aratake/presentations/41535371/attachment_file.pdf ). Research 2026-10-06."
+
+[[term]]
+category = "Logic"
+id = "definite-description"
+audience = "reader"
+en = "definite description"
+zh = "限定摹状词"
+ja = "確定記述"
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "explicit"
+recap_en = "Obtaining, as data, the unique element that satisfies a property; here from a sheaf existential of a unique element of a sheaf."
+recap_zh = "把满足某一性质的唯一元素作为数据取出；这里由[层]{.term-ref #sheaf}中唯一元素的层化存在量化得到。"
+recap_ja = "性質を満たす一意な元をデータとして取り出すこと。ここでは層の一意な元の層化存在量化から得る。"
+notes = "Attested: zh 限定摹状词 (https://zh.wikipedia.org/wiki/摹状词理论), ja 確定記述 (https://ja.wikipedia.org/wiki/確定記述). Research 2026-10-06."
+
+[[term]]
+category = "Logic"
+id = "internal-excluded-middle"
+audience = "reader"
+en = "internal excluded middle"
+zh = "内部排中律"
+ja = "内部排中律"
+introduced_in = "Base.InternalLEM"
+matching = "auto"
+recap_en = "Excluded middle inside the logic of null propositions: every `Q : Ω♯⁺ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}, which gives proofs by cases of null goals but no external decision."
+recap_zh = "零化命题逻辑内部的排中律：每个 `Q : Ω♯⁺ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}；它可用来对零化目标分情形证明，但不给出外部判定。"
+recap_ja = "零化命題の論理の内部での排中律。各 `Q : Ω♯⁺ ℓ`{.Agda} は `Q ∨̃ ¬̃ Q`{.Agda} を満たす。零化命題のゴールを場合分けで証明できるが、外部の判定は与えない。"
+notes = "ja attested for topoi (Aratake, トポスにおける排中律: https://researchmap.jp/hisashi-aratake/presentations/41535386/attachment_file.pdf ); zh composed from 内部 + 排中律. Research 2026-10-06. Code names (owner-approved 2026-10-09): LEM♯ ℓ is the same-level form (P : hProp ℓ) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ], free (excluded-middle₀); LEM♯⁺ ℓ is the form one level up, over hProp (ℓ-suc ℓ), equivalent to null resizing (LEM♯⁺↔NullResizing; formerly IEM). Theorem 0 (internal-excluded-middle) is the truth-value form (Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯ under NullResizing ℓ, with the converse internal-excluded-middle⁻¹ (the separate type for this form, formerly IEM♯, was removed 2026-10-09). The external principles are LEM (excluded middle) and WLEM (weak excluded middle, formerly WEM). The reader name internal excluded middle stays."
+
+[[term]]
+category = "Logic"
+id = "substitution"
+audience = "reader"
+en = "substitution"
+forms_en = ["substitutions", "Substitutions"]
+zh = "代入"
+ja = "代入"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "explicit"
+recap_en = "An assignment `σ : Fin n → Term K m`{.Agda} of terms to the variables of a context; applying it to a term or formula replaces each variable `var i`{.Agda} by `σ i`{.Agda}."
+recap_zh = "把项指派给语境中变元的映射 `σ : Fin n → Term K m`{.Agda}；把它作用于项或公式，就把每个变元 `var i`{.Agda} 换成 `σ i`{.Agda}。"
+recap_ja = "文脈の変数に項を割り当てる写像 `σ : Fin n → Term K m`{.Agda}。項や論理式に適用すると、各変数 `var i`{.Agda} が `σ i`{.Agda} に置き換わる。"
+notes = "Owner ruling 2026-10-06: 代入 in both languages; avoid 替换/置換, which render the Replacement axiom. Attested: Fudan logic notes (杨睿之, https://logic.fudan.edu.cn/doc/Course/2020/mathlogic/Lecture10h.pdf ; 王玮, http://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0804.pdf ); ja https://ja.wikipedia.org/wiki/代入_(論理学) . Renaming (改名) is the special case along var ∘ ρ."
+
+[[term]]
+category = "Logic"
+id = "weakening"
+audience = "reader"
+en = "weakening"
+zh = "弱化"
+ja = "弱化"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "explicit"
+recap_en = "Moving a term, formula or predicate into a context with one more variable, without using the new variable; on predicates it is reindexing along `wk`{.Agda}."
+recap_zh = "把项、公式或谓词移到多一个变元的语境中，而不使用这个新变元；对谓词而言，它就是沿 `wk`{.Agda} 的重新索引。"
+recap_ja = "項、論理式または述語を、新しい変数を使わずに変数が一つ多い文脈へ移すこと。述語については `wk`{.Agda} に沿った再添字付けである。"
+notes = "Attested structural-rule name: https://zh.wikipedia.org/wiki/结构规则 ; ja 弱化規則, https://ja.wikipedia.org/wiki/シークエント計算 . Research 2026-10-06."
+
+[[term]]
+category = "Logic"
+id = "reindexing"
+audience = "reader"
+en = "reindexing"
+zh = "重新索引"
+ja = "再添字付け"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "explicit"
+recap_en = "The operation `a [ σ ]`{.Agda} of a hyperdoctrine that moves a predicate in context `n`{.Agda} to context `m`{.Agda} along a substitution `σ : Subst n m`{.Agda}; for formulas it corresponds to substitution."
+recap_zh = "语境谓词预层中的运算 `a [ σ ]`{.Agda}：沿代入 `σ : Subst n m`{.Agda} 把语境 `n`{.Agda} 中的谓词移到语境 `m`{.Agda}；对公式而言，它对应于代入。"
+recap_ja = "ハイパードクトリンの演算 `a [ σ ]`{.Agda}。代入 `σ : Subst n m`{.Agda} に沿って、文脈 `n`{.Agda} の述語を文脈 `m`{.Agda} へ移す。論理式については代入に対応する。"
+notes = "Composed; no CJK rendering of reindexing functor was found (research 2026-10-06). Keep 拉回 / 引き戻し for categorical pullback."
+
+[[term]]
+category = "Logic"
+id = "truth-value-object"
+audience = "reader"
+en = "truth-value object"
+forms_en = ["truth-value objects", "Truth-value objects"]
+zh = "真值对象"
+ja = "真理値対象"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "A set `Ω`{.Agda} of truth values with an underlying proposition `⟨ a ⟩`{.Agda} for each `a`{.Agda}, the connectives `⊤ ⊥ ∧ ∨ ⇒`{.Agda} and the quantifiers `∃[_] ∀[_]`{.Agda} over a carrier, each with its introduction and elimination laws; the propositions `hProp`{.Agda} of the type theory and the null propositions `Ω♯⁺`{.Agda} are examples."
+recap_zh = "真值集合 `Ω`{.Agda}：每个 `a`{.Agda} 有[底层]{.gloss}命题 `⟨ a ⟩`{.Agda}，并有联结词 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} 及载体上的量化 `∃[_] ∀[_]`{.Agda}，各带引入与消去规律；类型论自身的命题 `hProp`{.Agda} 与零化命题 `Ω♯⁺`{.Agda} 都是例子。"
+recap_ja = "真理値の集合 `Ω`{.Agda}。各 `a`{.Agda} に基礎命題 `⟨ a ⟩`{.Agda} があり、結合子 `⊤ ⊥ ∧ ∨ ⇒`{.Agda} と台の上の量化 `∃[_] ∀[_]`{.Agda} を、それぞれ導入則と除去則とともにもつ。型理論そのものの命題 `hProp`{.Agda} と零化命題 `Ω♯⁺`{.Agda} が例である。"
+notes = "In topos theory the subobject classifier Ω is called the truth-value object: ja attested (Fukayama thesis, https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/60484/1/Yohei_Fukayama.pdf ); zh composed from the glossary's 真值. Here it is an interface record, not a categorical object."
+
+[[term]]
+category = "Logic"
+id = "heyting-algebra"
+audience = "reader"
+en = "Heyting algebra"
+zh = "海廷代数"
+ja = "ハイティング代数"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "A lattice with a least and a greatest element and an implication `⇒`{.Agda} characterized by `c ∧ a ≤ b`{.Agda} exactly when `c ≤ a ⇒ b`{.Agda}; the algebra of intuitionistic propositional logic."
+recap_zh = "有最小元与最大元的格，并带蕴涵 `⇒`{.Agda}，满足 `c ∧ a ≤ b`{.Agda} 当且仅当 `c ≤ a ⇒ b`{.Agda}；它是直觉主义命题逻辑的代数。"
+recap_ja = "最小元と最大元をもつ束で、`c ∧ a ≤ b`{.Agda} と `c ≤ a ⇒ b`{.Agda} が同値になる含意 `⇒`{.Agda} をもつもの。直観主義命題論理の代数である。"
+notes = "Attested: https://zh.wikipedia.org/wiki/海廷代数 , https://ja.wikipedia.org/wiki/ハイティング代数 ."
+
+[[term]]
+category = "Logic"
+id = "boolean-algebra"
+audience = "reader"
+en = "Boolean algebra"
+zh = "布尔代数"
+ja = "ブール代数"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "A Heyting algebra in which `a ∨ ¬ a`{.Agda} is the greatest element for every `a`{.Agda}; the algebra of classical propositional logic."
+recap_zh = "对每个 `a`{.Agda} 都有 `a ∨ ¬ a`{.Agda} 为最大元的海廷代数；它是经典命题逻辑的代数。"
+recap_ja = "すべての `a`{.Agda} について `a ∨ ¬ a`{.Agda} が最大元であるハイティング代数。古典命題論理の代数である。"
+notes = "Attested: https://zh.wikipedia.org/wiki/布尔代数 , https://ja.wikipedia.org/wiki/ブール代数 ."
+
+[[term]]
+category = "Logic"
+id = "hyperdoctrine"
+audience = "reader"
+en = "hyperdoctrine"
+forms_en = ["hyperdoctrines"]
+zh = "语境谓词预层"
+ja = "ハイパードクトリン"
+coined_zh = true
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "Lawvere's algebraic semantics of first-order logic: for each context a Heyting algebra of predicates, reindexing along substitutions, and quantifiers along projections as adjoints to weakening, subject to the Beck–Chevalley condition."
+recap_zh = "Lawvere 提出的一阶逻辑代数语义 (原名 hyperdoctrine)：每个语境上有谓词构成的海廷代数，沿代入有重新索引，沿投影有量化 (作为弱化的伴随)，并满足 Beck–Chevalley 条件。"
+recap_ja = "Lawvere による一階論理の代数的意味論。各文脈に述語のハイティング代数があり、代入に沿った再添字付けと、射影に沿った量化 (弱化の随伴) をもち、Beck–Chevalley 条件を満たす。"
+notes = "Owner ruling 2026-10-06: the coined Chinese rendering 语境谓词预层 (contextual predicate presheaf, after the shape P : Cᵒᵖ → HeytAlg; 预层 rather than 层 because there is no gluing condition; no literature attestation), with the etymology hyperdoctrine given once in the prose; the katakana ハイパードクトリン in Japanese (attested: Hiyama, https://m-hiyama.hatenablog.com/entry/2023/05/03/121954 ). No Chinese rendering was found in the literature."
+
+[[term]]
+category = "Logic"
+id = "presheaf"
+audience = "reader"
+en = "presheaf"
+forms_en = ["presheaves"]
+zh = "预层"
+ja = "前層"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+show_original = ["zh"]
+auto_exclude_zh = ["语境谓词预层"]
+recap_en = "A contravariant functor on a category: an object over each object of the category, with restriction maps along its morphisms and no gluing condition. A hyperdoctrine is a presheaf of Heyting algebras over contexts."
+recap_zh = "范畴上的反变函子：范畴的每个对象上有一个对象，沿其态射有限制映射，但没有粘合条件。语境谓词预层就是语境上的海廷代数的预层。"
+recap_ja = "圏上の反変関手。圏の各対象の上に対象があり、射に沿った制限写像をもつが、貼り合わせの条件はない。ハイパードクトリンは文脈の上のハイティング代数の前層である。"
+notes = "Attested: zh 预层 (https://zh.wikipedia.org/wiki/预层), ja 前層 (https://ja.wikipedia.org/wiki/前層). The coined hyperdoctrine rendering 语境谓词预层 ends in 预层; it is an auto_exclude_zh phrase, so the longer term keeps its own link."
+
+[[term]]
+category = "Logic"
+id = "beck-chevalley-condition"
+audience = "reader"
+en = "Beck–Chevalley condition"
+zh = "Beck–Chevalley 条件"
+ja = "Beck–Chevalley 条件"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "Quantification commutes with reindexing: `∃[ a ] [ σ ] ≡ ∃[ a [ ⇑ σ ] ]`{.Agda}, and likewise for `∀`{.Agda}; logically, substituting into a quantified formula substitutes under the quantifier."
+recap_zh = "量化与重新索引交换：`∃[ a ] [ σ ] ≡ ∃[ a [ ⇑ σ ] ]`{.Agda}，`∀`{.Agda} 亦然；在逻辑上，对量化公式代入就是在量词之下代入。"
+recap_ja = "量化と再添字付けが可換であること。`∃[ a ] [ σ ] ≡ ∃[ a [ ⇑ σ ] ]`{.Agda} であり、`∀`{.Agda} も同様である。論理的には、量化された論理式への代入は量化子の下での代入である。"
+notes = "Names kept in Latin (owner, 2026-10-06); ja blog attestation ベック／シュバレー条件 (https://m-hiyama.hatenablog.com/entry/2023/04/17/163943 ) varies in transliteration."
+
+[[term]]
+category = "Logic"
+id = "frobenius-reciprocity"
+audience = "reader"
+en = "Frobenius reciprocity"
+zh = "Frobenius 互反律"
+ja = "Frobenius 相互律"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "In a hyperdoctrine, `b ∧ ∃[ c ] ≤ ∃[ b [ wk ] ∧ c ]`{.Agda}: a conjunct that does not mention the bound variable may be moved under the existential quantifier."
+recap_zh = "语境谓词预层中的 `b ∧ ∃[ c ] ≤ ∃[ b [ wk ] ∧ c ]`{.Agda}：不涉及约束变元的合取项可以移到存在量化之下。"
+recap_ja = "ハイパードクトリンにおける `b ∧ ∃[ c ] ≤ ∃[ b [ wk ] ∧ c ]`{.Agda}。束縛変数に言及しない連言肢は、存在量化の下へ移せる。"
+notes = "Name in Latin; 互反律 / 相互律 follow the representation-theoretic Frobenius reciprocity (弗罗贝尼乌斯互反定理, フロベニウス相互律). The logical sense is composed; research 2026-10-06."
+
+[[term]]
+category = "Model theory"
+id = "tarski-vaught-test"
+audience = "reader"
+en = "Tarski–Vaught test"
+zh = "塔斯基-沃特判别准则"
+ja = "タルスキ-ヴォート判定法"
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "A substructure is elementary as soon as existential formulas are preserved; here, a morphism of Boolean hyperdoctrines that commutes with `∃`{.Agda} on all interpretations preserves every formula."
+recap_zh = "只要存在公式被保持，子结构就是初等子结构；这里的形式是：对所有解释都与 `∃`{.Agda} 交换的布尔语境谓词预层态射保持每个公式。"
+recap_ja = "存在論理式が保たれれば部分構造は初等的である、という判定法。ここでは、すべての解釈で `∃`{.Agda} と可換なブール的ハイパードクトリンの射がすべての論理式を保つ、という形をとる。"
+notes = "zh composed from 塔斯基 (glossary Tarski universe) and Fudan's 判别准则 (http://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0804.pdf ; zh wiki 塔斯基-沃特测试); ja https://ja.wikipedia.org/wiki/初等同値性 (タルスキ-ヴォートテスト, 判定法)."
+
+# Terms settled by the coordinator on 2026-10-08 from literature evidence
+# (scratchpad report, summarized in each note). Advisory translation entries.
+
+[[term]]
+category = "Logic"
+en = "accessibility"
+zh = "可及性"
+ja = "到達可能性"
+avoid = ["zh:可访问", "ja:アクセス可能"]
+notes = "The accessibility predicate Acc and its sheafified form Acc♯ (Base.SheafAccessibility); accessible = 可及 / 到達可能. Attested for the accessibility relation: zh 可及关系 (zh Wikipedia 克里普克语义), ja 到達可能性関係 (ja Wikipedia). Its use for Acc is composed. TPIL translations use 可访问 / アクセス可能; avoided for consistency. Pitfall: ja 到達可能性 is also graph reachability."
+
+[[term]]
+category = "Set theory"
+en = "bisimulation"
+zh = "互模拟"
+ja = "双模倣"
+avoid = ["zh:双模拟", "ja:双模擬"]
+notes = "Extensional identification of sets in V♯ (V.Hierarchy). zh Wikipedia (Π演算, 进程演算): 互模拟（英语：Bisimulation）; ja Wikipedia title 双模倣性."
+
+[[term]]
+category = "Type theory"
+en = "gluing"
+zh = "粘合"
+ja = "貼り合わせ"
+avoid = ["zh:黏合"]
+notes = "The sheaf glue constructor and its gluing of local data. zh Wikipedia 层 (数学): 截面 s_i 的粘合（gluing）; ja Wikipedia 層 (数学): 局所的なデータの貼り合わせ."
+
+[[term]]
+category = "Type theory"
+en = "eliminator"
+zh = "消去子"
+ja = "除去子"
+avoid = ["ja:消去子", "ja:エリミネータ"]
+notes = "Composed from the elimination-rule stems (zh 消去规则, ja 除去規則, ja Wikipedia 自然演繹) and the book's 构造子 / 構成子 pattern. TPIL uses zh 消去器 and ja エリミネータ; not adopted. Match only the compound with 子; the verb eliminate stays 消去 / 除去."
+
+[[term]]
+category = "Set theory"
+en = "ordered pair"
+zh = "有序对"
+ja = "順序対"
+notes = "Kuratowski pairs are written with the Latin name in all three languages (Kuratowski 对 / Kuratowski の順序対 are not used). zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this."
+
+[[term]]
+category = "Set theory"
+en = "singleton"
+zh = "单元素集"
+ja = "一元集合"
+avoid = ["zh:单点集", "ja:単集合", "ja:単元集合"]
+notes = "zh Wikipedia 单元素集合; ja Wikipedia 単集合 lists 単元集合、単項集合、一元集合 as synonyms. The book's majority forms are kept (2026-10-08). zh 单点集 is topological usage. ja 単項 means unary; avoid it here."
+
+[[term]]
+category = "Set theory"
+en = "realizer"
+zh = "实现者"
+ja = "実現者"
+avoid = ["zh:实现子", "ja:実現子"]
+notes = "A set realizing a class (FOL.ZFModel). Composed and deliberately distinct from realizability's realizer, 实现子 / 実現子 (ja Wikipedia 実現可能性 (論理学))."
+
+[[term]]
+category = "Set theory"
+en = "trichotomy"
+zh = "三分律"
+ja = "三分律"
+avoid = ["zh:三歧性", "ja:三分性"]
+notes = "zh Wikipedia 三分律 (Trichotomy (mathematics)); ja Wikipedia 全順序: 三分律. Unified 2026-10-08."
+
+[[term]]
+category = "Set theory"
+en = "predecessor"
+zh = "前驱"
+ja = "前者"
+avoid = ["ja:先行元"]
+notes = "Both the relational sense (y < x, accessibility) and the ordinal sense (σ = δ⁺). zh Wikipedia 良序关系 (前驱元), TPIL-zh (它的所有前驱); ja Wikipedia 原始再帰関数 (前者関数), TPIL-ja (x の全ての前者). Pitfall: ja 前者 also means the former; write so the context is unambiguous. Opposite of successor 后继 / 後者."
+
+[[term]]
+category = "Logic"
+en = "witness"
+zh = "见证"
+ja = "証人"
+notes = "Existential witness. TPIL-zh 断言主体的见证; Keio notes 証人 (witness), http://web.sfc.keio.ac.jp/~mukai/modular/completeness.pdf . Distinct from evidence, 证据 / 証拠."
+
+[[term]]
+category = "Logic"
+en = "closed under"
+zh = "封闭"
+ja = "閉じている"
+notes = "The closure property (closedness): zh 对…封闭 / 封闭性, ja …について閉じている / 閉性 (ja Wikipedia 閉性). Not the closure set; see closure."
+
+[[term]]
+category = "Logic"
+en = "closure"
+zh = "闭包"
+ja = "閉包"
+avoid = ["ja:閉包性"]
+notes = "The smallest closed superset, e.g. subformula closure (zh Wikipedia 闭包 (数学); ja 閉包作用素, 推移閉包). The property is closed under, 封闭性 / 閉性."
+
+[[term]]
+category = "Set theory"
+en = "single-valued"
+zh = "单值"
+ja = "一価"
+avoid = ["ja:単値"]
+notes = "Relations and functional graphs: zh 单值函数 (zh Wikipedia 多值函数), ja 一価関数 (ja Wikipedia 関数 (数学)). zh 单值性 here means single-valuedness, not univalence (泛等性)."
+
+[[term]]
+category = "Type theory"
+en = "univalence"
+zh = "泛等性"
+ja = "一価性"
+notes = "zh 泛等 follows the HoTT literature (zh Wikipedia 同伦类型论: 泛等基础, 泛等公理); ja 一価性公理 (ja Wikipedia Lean (証明アシスタント)). Not zh 单值性, which is single-valuedness and also monodromy."
+
+[[term]]
+category = "Set theory"
+en = "lexicographic order"
+zh = "字典序"
+ja = "辞書式順序"
+notes = "Standard (zh Wikipedia 字典序, ja Wikipedia 辞書式順序). Used for name orders in L.Choice."
+
+[[term]]
+category = "Logic"
+en = "denotation"
+zh = "指称"
+ja = "表示"
+notes = "What a name or term denotes. ja follows 表示的意味論 (denotational semantics). ja 指示対象 is kept only for referent in the ordinary sense."
+
+[[term]]
+category = "Set theory"
+en = "earliest disagreement"
+zh = "最早分歧"
+ja = "最初の相違"
+avoid = ["zh:最早分歧点", "ja:最初の相違点"]
+notes = "Local name in L.Choice: the first stage at which two sets differ, used to compare names. Composed; unified 2026-10-08."
+
+[[term]]
+category = "Set theory"
+en = "container"
+zh = "容器"
+ja = "容器"
+avoid = ["ja:容れ物"]
+notes = "Local name in L.Coding and L.Choice: a set bounding a class so that separation yields its realizer (smallDom, bound). Composed."
+
+[[term]]
+category = "Type theory"
+id = "covered-resizing"
+audience = "reader"
+en = "covered resizing"
+zh = "覆盖命题降级"
+ja = "被覆命題リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Covered resizing gives every proposition at level `ℓ-suc ℓ`{.Agda} that holds in the sheaf existential at level `ℓ`{.Agda}, that is, every proposition covered by irrefutable propositions at level `ℓ`{.Agda}, an equivalent proposition at level `ℓ`{.Agda}. It is free for null propositions, so its content lies outside the sheaf; with null resizing it gives propositional resizing."
+recap_zh = "覆盖命题降级为等级 `ℓ-suc ℓ`{.Agda} 上在等级 `ℓ`{.Agda} 的层化存在量化中成立的每个命题，即被等级 `ℓ`{.Agda} 上的不可反驳命题覆盖的每个命题，提供等级 `ℓ`{.Agda} 上的等价命题。它对零化命题是免费的，所以内容都在层外；与零化命题降级合起来就是命题降级。"
+recap_ja = "被覆命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} の命題のうちレベル `ℓ`{.Agda} の層化存在量化の中で成り立つもの、すなわちレベル `ℓ`{.Agda} の反論不能な命題で被覆されるものすべてに、レベル `ℓ`{.Agda} の同値な命題を与える。零化命題については無償なので、その内容は層の外にある。零化命題リサイズと合わせると命題リサイズになる。"
+notes = "New 2026-10-10 (atoms restructure, owner-approved name CoveredResizing). Composed. 'Covered' follows the Grothendieck-topology reading of the sheaf existential: a proposition holds in ∥ ⟨ P ⟩ ∥♯[ ℓ ] when it is covered by irrefutable propositions (covering sieve / covering family; 'what counts is what gets covered', https://en.wikipedia.org/wiki/Grothendieck_topology , https://ncatlab.org/nlab/show/Grothendieck+topology , https://ncatlab.org/nlab/show/dense+topology ). zh 覆盖 is the standard rendering of cover (开覆盖, 覆盖筛); ja 被覆 likewise (開被覆, 被覆篩). The zh/ja forms name the propositions resized, like 零化命题降级 / 零化命題リサイズ and 稳定命题降级 / 安定命題リサイズ, so the longer form wins over 命题降级 / 命題リサイズ in automatic matching. No source names this exact principle; a probe outside the book (2026-10-10) checked CoveredResizing ↔ DecidedResizing and PropResizing ↔ NullResizing × CoveredResizing. Never write 'dense' for it (owner decision 2026-10-08)."
+
+[[term]]
+category = "Type theory"
+id = "omega-flat-resizing"
+audience = "reader"
+en = "Ω♭-resizing"
+zh = "Ω♭ 降级"
+ja = "Ω♭ リサイズ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "Ω♭-resizing says that the outer parts `Ω♭ ℓ`{.Agda} at level `ℓ`{.Agda}, the irrefutable propositions, form an essentially small type. Together with Ω♯-resizing it gives Ω-resizing."
+recap_zh = "Ω♭ 降级说等级 `ℓ`{.Agda} 上的层外部分 `Ω♭ ℓ`{.Agda}，即不可反驳命题，构成本质上小的类型。它与 Ω♯ 降级合起来就是 Ω 降级。"
+recap_ja = "Ω♭ リサイズは、レベル `ℓ`{.Agda} の層外部分 `Ω♭ ℓ`{.Agda}、すなわち反論不能な命題が本質的に小さな型をなすことを述べる。Ω♯ リサイズと合わせると Ω リサイズになる。"
+notes = "New 2026-10-10 (atoms restructure; code Ω♭Resizing ℓ = isEssSmall (Ω♭ ℓ), Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q, defined in Base.Resizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles (Ω 降级, Ω♯ 降级). Owner decision 2026-10-10: the superscript is ♭, renamed from ⁱʳʳ (Ωⁱʳʳ, Ωⁱʳʳ-resizing, id omega-irr-resizing), because the abbreviation of irrefutable read as a notion inside the sheaf. Ω♭ ℓ is the fibre over truth of the inner part hProp ℓ → Ω♯ ℓ, so ♭ pairs with the sheaf's ♯; the chapter states that it is not the flat modality of cohesive type theory. The equivalence ΩResizing ↔ Ω♯Resizing × Ω♭Resizing was proved in a probe outside the book (under a retired name; never 'dense')."

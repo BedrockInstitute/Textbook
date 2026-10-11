@@ -12,164 +12,80 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-The excluded-middle assumption is indexed at `ℓ-suc ℓ`, the level at which the relevant propositions about sets and coded graphs live. Every classical comparison used below is consequently traceable to this one parameter.
+This chapter proves inside the constructible universe that, given a set `κ`{.Agda}, a successor cardinal `δ`{.Agda} of `κ`{.Agda} and a coded injection of the power set of `κ`{.Agda} into `δ`{.Agda}, there is a coded injection of `δ`{.Agda} into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+
+Cantor's theorem, proved first inside the constructible universe, says that the power set of `κ`{.Agda} does not inject into `κ`{.Agda}. Suppose now that a graph `G`{.Agda} codes an injection of the power set into `δ`{.Agda}. The membership order of `δ`{.Agda} pulled back along `G`{.Agda} well-orders the power set, and its Mostowski collapse is an ordinal. If this ordinal belonged to `δ`{.Agda}, minimality of the successor cardinal would inject it into `κ`{.Agda}, and composing the injections would contradict Cantor's theorem. So `δ`{.Agda} is contained in the ordinal, and the inverse of the collapse carries `δ`{.Agda} into the power set.
 <!--zh-->
-排中律假设取在 `ℓ-suc ℓ`，相关的集合命题与编码图命题正位于这一层级。因此，下文每次经典比较都可追溯到这个参数。
+本章在可构造宇宙内部证明：给定一个集合 `κ`{.Agda}、`κ`{.Agda} 的后继基数 `δ`{.Agda}，以及 `κ`{.Agda} 的幂集到 `δ`{.Agda} 的编码单射，就有 `δ`{.Agda} 到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+
+Cantor 定理先在可构造宇宙内部证明，它说 `κ`{.Agda} 的幂集不能单射到 `κ`{.Agda}。现在设图 `G`{.Agda} 编码了幂集到 `δ`{.Agda} 的一个单射。`δ`{.Agda} 的成员关系序沿 `G`{.Agda} 拉回，就给幂集一个良序，它的 Mostowski 塌缩是一个序数。若这个序数属于 `δ`{.Agda}，后继基数的极小性就把它单射到 `κ`{.Agda}，复合两个单射便与 Cantor 定理矛盾。所以 `δ`{.Agda} 包含于这个序数，塌缩的逆把 `δ`{.Agda} 送入幂集。
 <!--ja-->
-排中律の仮定は `ℓ-suc ℓ` のレベルに置かれる。集合と符号化されたグラフに関する必要な命題が、このレベルに属するためである。したがって、以下の古典的な比較はすべて、この一つのパラメータに遡れる。
+本章は、構成可能宇宙の内部で次を証明する。集合 `κ`{.Agda}、`κ`{.Agda} の後続基数 `δ`{.Agda}、`κ`{.Agda} の冪集合から `δ`{.Agda} への符号化された単射が与えられたとき、`δ`{.Agda} から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+
+Cantor の定理は構成可能宇宙の内部でまず証明され、`κ`{.Agda} の冪集合が `κ`{.Agda} へ単射に入らないことを述べる。いま、グラフ `G`{.Agda} が冪集合から `δ`{.Agda} への単射を符号化しているとする。`δ`{.Agda} の帰属順序を `G`{.Agda} に沿って引き戻すと冪集合の整列順序が得られ、その Mostowski 崩壊は順序数である。この順序数が `δ`{.Agda} に属すなら、後続基数の極小性によってそれは `κ`{.Agda} へ単射に入り、二つの単射を合成すると Cantor の定理に反する。したがって `δ`{.Agda} はその順序数に含まれ、崩壊の逆写像が `δ`{.Agda} を冪集合へ運ぶ。
 <!--/-->
 
 ```agda
-module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
+        ; absurd♯; extract )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_; ∃̇∈ )
 import FOL.ZFModel
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; regularityV )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; isPropIsTransV )
-open import L.Ordinal {ℓ} using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} lem using ( Tri; ord-tri )
-open import L.Axioms.Full {ℓ} lem using ( hasSeparationL )
-open import L.Cardinal {ℓ} lem using ( InjCode; InjL; SuccCardL )
-open import L.InjectionComposition {ℓ} lem using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
-open import L.Coding.Model {ℓ} using ( svAt-out; domAt-in )
-open import L.Coding.Injection {ℓ} lem using ( injAt-out )
-open import L.GCH.BelowSuccessorCardinal {ℓ} lem using ( below-succ-injects )
-open import L.GCH.Assembly {ℓ} lem using ( SuccIntoPower )
-open import L.DefinableInjection {ℓ} lem using ( module Inj )
-open import L.GCH.OrderType {ℓ} lem using ( Holds; module Code )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
+open import V.Presentation {ℓ} Ω♯r using ( extract⟪⟫ )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r
+  using ( 𝒮ʟ; IsOrd; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
+open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in )
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt-out )
+open import L.GCH.BelowSuccessorCardinal {ℓ} nr Ω♯r using ( below-succ-injects )
+open import L.GCH.Assembly {ℓ} nr Ω♯r using ( SuccIntoPower )
+open import L.DefinableInjection {ℓ} nr Ω♯r using ( module Inj )
+open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
 ```
 
 <!--en-->
+## The model and its power set
 
-Cantor's theorem inside `L` rules out an internally coded injection from `𝒫 κ` into `κ`. Starting from a successor cardinal `δ` of `κ` and a separately supplied comparison `InjL (𝒫 κ) δ`, this chapter constructs the reverse comparison `InjL δ (𝒫 κ)`. Here `InjL a b` is the propositional truncation of the existence of a graph in `L` coding an injection from `a` to `b`. The proof transfers the ordinal order on `δ` back to `𝒫 κ`, collapses that order to an ordinal `μ`, and uses Cantor's obstruction to show that `μ` cannot lie below `δ`.
+Formulas are read in the structure `𝒮ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
 <!--zh-->
+## 模型与它的幂集
 
-`L` 内部的 Cantor 定理排除了从 `𝒫 κ` 到 `κ` 的内部编码单射。本章从 `κ` 的后继基数 `δ` 以及另行给出的比较 `InjL (𝒫 κ) δ` 出发，构造反方向的比较 `InjL δ (𝒫 κ)`。这里，`InjL a b` 是「存在一张 `L` 中的图，编码从 `a` 到 `b` 的单射」的命题截断。证明先把 `δ` 上的序数次序沿给定单射拉回到 `𝒫 κ`，再把所得次序塌缩为序数 `μ`，最后用 Cantor 障碍证明 `μ` 不可能属于 `δ`。
+公式在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
 <!--ja-->
+## モデルとその冪集合
 
-`L` の内部での Cantor の定理は、`𝒫 κ` から `κ` への内部的に符号化された単射を排除する。この章では、`κ` の後続基数 `δ` と、別に与えられた比較 `InjL (𝒫 κ) δ` から、逆向きの比較 `InjL δ (𝒫 κ)` を構成する。ここで `InjL a b` は、`a` から `b` への単射を符号化する `L` のグラフが存在することの命題的切り詰めである。証明では、`δ` 上の順序数の順序を与えられた単射に沿って `𝒫 κ` へ引き戻し、その順序を順序数 `μ` へ崩壊して、Cantor の障害から `μ` が `δ` に属しえないことを示す。
-<!--/-->
-
-<!--en-->
-Classical reasoning enters through the explicit parameter `lem`. Ordinal trichotomy supplies the visible case splits, while the separation and coded-injection results used in the argument are also instantiated with the same assumption. Thus the chapter records its classical dependence in one place.
-<!--zh-->
-经典推理通过显式参数 `lem` 引入。序数三歧性给出证明中可见的分类讨论，而这里使用的分离定理与编码单射结果也以同一个假设实例化。因此，本章把经典依赖统一记录在一处。
-<!--ja-->
-古典的推論は、明示的なパラメータ `lem` を通して導入される。順序数の三分法が証明中の目に見える場合分けを与え、ここで用いる分出定理と符号化された単射に関する結果も、同じ仮定のもとで具体化されている。したがって、この章の古典的な依存は一箇所に明記されている。
-<!--/-->
-
-
-
-<!--en-->
-The diagonal subset and the later pullback order must be sets of `L`, so both are described by first-order formulas interpreted in the constructible model. The available syntax expresses membership, conjunction, negation, and the bounded or unbounded existential witnesses needed to describe those relations.
-<!--zh-->
-对角子集与稍后的拉回序都必须是 `L` 中的集合，因此二者都由在可构造模型中解释的一阶公式描述。这里的语法可表达成员关系、合取、否定，以及描述这些关系所需的有界或无界存在见证。
-<!--ja-->
-対角部分集合と後で用いる引き戻し順序は、ともに `L` の集合でなければならない。そこで、構成可能モデルで解釈される一階の論理式によって両者を記述する。ここで用意される構文は、所属・連言・否定と、これらの関係を表すために必要な有界または非有界の存在証人を表現できる。
-<!--/-->
-
-<!--en-->
-The pullback order will be proved well-founded by sending every descending step to a membership step in the ambient cumulative hierarchy and applying regularity there. Facts about constructible ordinals then turn membership below an ordinal into the ordinal structure needed for comparison.
-<!--zh-->
-为证明拉回序良基，证明把它的每个下降步骤送到外围累积层级中的一个成员关系步骤，再在那里应用正则公理。关于可构造序数的事实随后把序数以下的成员关系转化为比较所需的序数结构。
-<!--ja-->
-引き戻し順序の整礎性は、その下降の各段階を周囲の累積階層における所属の一段階へ移し、そこで正則性を適用して証明する。続いて、構成可能な順序数についての事実により、順序数の下への所属から比較に必要な順序数構造を得る。
-<!--/-->
-
-<!--en-->
-An internal size comparison has two levels. `InjCode F a b` retains a particular constructible graph and its injection laws, whereas `InjL a b` retains only the propositionally truncated existence of such a code. Successor-cardinal minimality, coded inclusions, and composition will let the proof combine these comparisons without exposing a global graph.
-<!--zh-->
-内部大小比较分为两个层次。`InjCode F a b` 保留一张特定的可构造图及其单射律，而 `InjL a b` 只保留这种码存在的命题截断。后继基数的最小性、编码包含与单射复合使证明能够组合这些比较，而不暴露一张全局选定的图。
-<!--ja-->
-内部の大きさの比較には二つの層がある。`InjCode F a b` は特定の構成可能なグラフとその単射の法則を保持するが、`InjL a b` はそのような符号が存在するという命題的切り詰めだけを保持する。後続基数の最小性、符号化された包含、単射の合成により、大域的なグラフを取り出さずにこれらの比較を組み合わせられる。
-<!--/-->
-
-<!--en-->
-Two earlier results control the final comparison. Every ordinal strictly below the successor cardinal `δ` injects into its base `κ`, and a coded well-order can be collapsed to a constructible ordinal together with coded maps to and from its collapse image. The third ingredient, `InjL (𝒫 κ) δ`, is an assumption of this chapter's conditional theorem; it is not a consequence of the successor-cardinal record alone.
-<!--zh-->
-前面的两项结果控制最终比较。每个严格低于后继基数 `δ` 的序数都可单射到其基数 `κ`；另一方面，编码良序可以塌缩为可构造序数，并得到通往塌缩像及从塌缩像返回的编码映射。第三项材料 `InjL (𝒫 κ) δ` 是本章条件定理的假设，不能仅由后继基数记录推出。
-<!--ja-->
-先の二つの結果が最終的な比較を支える。後続基数 `δ` より真に小さい順序数はすべて、その基数 `κ` へ単射する。また、符号化された整列順序は構成可能な順序数へ崩壊でき、崩壊像への符号化写像と、そこから戻る符号化写像が得られる。第三の材料 `InjL (𝒫 κ) δ` は、この章の条件付き定理の仮定であり、後続基数の記録だけからは従わない。
-<!--/-->
-
-<!--en-->
-Several equalities below identify dependent pairs whose second components are proofs. Since those proof components are propositions, equality of the underlying sets suffices; transport then moves membership and graph facts along the resulting identifications.
-<!--zh-->
-下文若干等式要认同第二分量为证明的依值对。由于这些证明分量都是命题，只需证明底层集合相等；随后便可沿所得同一视搬运成员关系与图成立的事实。
-<!--ja-->
-以下では、第二成分が証明である依存対をいくつか同一視する。その証明成分は命題なので、底の集合の等しさだけで十分である。得られた同一視に沿って、所属やグラフについての事実を輸送できる。
+論理式は構成可能宇宙の構造 `𝒮ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_; setIsSet )
+open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Accessibility records express the well-founded recursion used for the pulled-back order. Propositional truncation expresses mere existence throughout the chapter, and its eliminations will always have a proposition, such as the empty type or another `InjL` statement, as their target.
+The power set is an operation of a model of ZF on this structure. The chapter works relative to such a model: `ModelL.isZFModel`{.Agda} is the record of the ZF axioms for `𝒮ʟ`{.Agda}, in which each axiom of unique existence becomes an operation, and its specification is `℩-spec`{.Agda}. In particular the field `hasPower`{.Agda} provides the power set operation `𝒫`{.Agda}.
 <!--zh-->
-可达性记录表达拉回序所需的良基递归。命题截断在全章中表达仅仅存在；每次从中消去时，目标始终是命题，例如空类型或另一个 `InjL` 陈述。
+幂集是这个结构上 ZF 模型的一个运算。本章相对于这样一个模型工作：`ModelL.isZFModel`{.Agda} 是 `𝒮ʟ`{.Agda} 上 ZF 公理的记录，其中每条唯一存在的公理都成为一个运算，规格由 `℩-spec`{.Agda} 给出。特别地，字段 `hasPower`{.Agda} 提供幂集运算 `𝒫`{.Agda}。
 <!--ja-->
-到達可能性の記録は、引き戻した順序に対する整礎再帰を表す。命題的切り詰めは、この章全体で単なる存在を表し、そこからの消去先は常に、空の型や別の `InjL` の主張のような命題である。
-<!--/-->
-
-```agda
-import Cubical.Induction.WellFounded as WF
-open WF using ( Acc; acc; WellFounded )
-```
-
-<!--en-->
-Membership of underlying sets is read in the ambient hierarchy when regularity and transitivity are applied. This ambient relation must be distinguished from membership between elements packaged with their constructibility proofs.
-<!--zh-->
-应用正则公理与传递性时，底层集合的成员关系在外围层级中读取。这个外围关系必须与「连同可构造性证明打包的元素」之间的成员关系相区分。
-<!--ja-->
-正則性と推移性を適用するとき、底の集合の所属は周囲の階層で読む。この周囲の関係は、構成可能性の証明と組にされた要素どうしの所属とは区別しなければならない。
-<!--/-->
-
-```agda
-open hPropView 𝒮ᵥ using ( _∈ˢ_ )
-```
-
-<!--en-->
-Write `SV.S` for an ambient set. It is used when a claim, such as pointwise containment between underlying ordinals, ranges over the cumulative hierarchy itself.
-<!--zh-->
-以 `SV.S` 表示外围集合。当逐点包含等陈述直接量化累积层级中的底层对象时，就使用这个论域。
-<!--ja-->
-周囲の集合を `SV.S` と書く。順序数の底の集合どうしの逐点包含のように、累積階層そのものの対象を動く主張で、この台を用いる。
-<!--/-->
-
-```agda
-module SV = hPropView 𝒮ᵥ using ( S )
-```
-
-<!--en-->
-Write `SL.S` for a set together with its certificate of constructibility. The internal power set, successor-cardinal predicate, and coded-injection relation all take their arguments in this carrier.
-<!--zh-->
-以 `SL.S` 表示集合连同其可构造性证书。内部幂集、后继基数谓词与编码单射关系都以这个论域中的元素为参数。
-<!--ja-->
-集合とその構成可能性の証明との組を `SL.S` と書く。内部の冪集合、後続基数の述語、符号化された単射の関係は、いずれもこの台の要素を引数に取る。
-<!--/-->
-
-```agda
-module SL = hPropView 𝒮ʟ using ( S; _∈ˢ_ )
-```
-
-<!--en-->
-The ZF structure on `L` determines its internal power set. Its specification identifies membership in `𝒫 κ` with the internal subset relation, where the quantification ranges over constructible model elements.
-<!--zh-->
-`L` 上的 ZF 结构确定其内部幂集。相应规格把 `𝒫 κ` 中的成员关系与内部子集关系等同起来，其中量化范围是可构造模型的元素。
-<!--ja-->
-`L` 上の ZF 構造が、その内部の冪集合を定める。その仕様は、`𝒫 κ` への所属を内部の部分集合関係と同一視し、そこでの量化は構成可能モデルの要素を動く。
+冪集合は、この構造の上の ZF のモデルの演算である。本章はそのようなモデルに相対的に進む。`ModelL.isZFModel`{.Agda} は `𝒮ʟ`{.Agda} の上の ZF の公理のレコードであり、一意存在の各公理が演算になり、その仕様は `℩-spec`{.Agda} が与える。とくにフィールド `hasPower`{.Agda} が冪集合の演算 `𝒫`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -177,98 +93,82 @@ module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFModel; module isZFModel; ℩-spec
 ```
 
 <!--en-->
-Object-language formulas will be evaluated in environments of constructible sets. Absoluteness supplies the semantic reading that connects those satisfaction statements to the host-level predicates used in the proof.
+The satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}.
 <!--zh-->
-对象语言公式将在可构造集合组成的环境中求值。绝对性给出语义读法，把这些满足陈述与证明所用的宿主层谓词连接起来。
+公式在可构造集合环境中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。
 <!--ja-->
-対象言語の論理式は、構成可能な集合からなる環境で評価される。絶対性が、その充足の主張と証明で用いる台の水準の述語とを結ぶ意味論的な読みを与える。
-<!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-An element of `SL.S` consists of an underlying set and a proof of constructibility. Because constructibility is a proposition, equality of the underlying sets lifts to equality in `SL.S`; no additional choice of equality between certificates is required.
-<!--zh-->
-`SL.S` 的元素由底层集合与可构造性证明组成。由于可构造性是命题，底层集合的相等可提升为 `SL.S` 中的相等，无须另行选择证书之间的相等。
-<!--ja-->
-`SL.S` の要素は、底の集合と構成可能性の証明からなる。構成可能性は命題なので、底の集合の等しさを `SL.S` における等しさへ持ち上げられ、証明どうしの等しさを別に選ぶ必要はない。
-<!--/-->
-
-```agda
-S≡ : {x y : SL.S} → x .fst ≡ y .fst → x ≡ y
-S≡ = Σ≡Prop (λ v → (isL v) .snd)
-```
-
-<!--en-->
-## Internal subsets belong to the model's power set
-<!--zh-->
-## 内部子集属于模型的幂集
-<!--ja-->
-## 内部部分集合はモデルの冪集合に属する
+論理式の、構成可能集合の環境における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。
 <!--/-->
 
 <!--en-->
-The first construction converts pointwise internal containment into membership in the model's power set. It applies to arbitrary constructible sets `κ` and `y`: if every constructible element of `y` belongs to `κ`, then `y` is an internal subset of `κ` and hence a member of `𝒫 κ`.
+## Subsets belong to the power set
+
+The power set of `κ`{.Agda} is characterized by its specification: a set belongs to it exactly when it is a subset of `κ`{.Agda}. For a constructible set `y`{.Agda}, being a subset is the pointwise condition that every constructible element of `y`{.Agda} belongs to `κ`{.Agda}.
+
+**Lemma** (`into-power`{.Agda}) If every constructible element of `y`{.Agda} belongs to `κ`{.Agda}, then `y`{.Agda} belongs to the power set `𝒫 κ`{.Agda}.
 <!--zh-->
-第一个构造把逐点的内部包含转化为模型幂集中的成员关系。它适用于任意可构造集合 `κ` 与 `y`：若 `y` 的每个可构造元素都属于 `κ`，则 `y` 是 `κ` 的内部子集，因而属于 `𝒫 κ`。
+## 子集属于幂集
+
+`κ`{.Agda} 的幂集由它的规格刻画：一个集合属于它，当且仅当它是 `κ`{.Agda} 的子集。对可构造集合 `y`{.Agda}，成为子集就是逐点的条件：`y`{.Agda} 的每个可构造元素都属于 `κ`{.Agda}。
+
+**引理** (`into-power`{.Agda}) 若 `y`{.Agda} 的每个可构造元素都属于 `κ`{.Agda}，则 `y`{.Agda} 属于幂集 `𝒫 κ`{.Agda}。
 <!--ja-->
-最初の構成は、点ごとの内部包含をモデルの冪集合への所属へ変える。これは任意の構成可能集合 `κ` と `y` に適用できる。`y` の構成可能な要素がすべて `κ` に属するなら、`y` は `κ` の内部部分集合であり、したがって `𝒫 κ` に属する。
+## 部分集合は冪集合に属する
+
+`κ`{.Agda} の冪集合は、その仕様によって特徴づけられる。集合がそれに属するのは、`κ`{.Agda} の部分集合であるとき、ちょうどそのときである。構成可能集合 `y`{.Agda} については、部分集合であるとは、`y`{.Agda} の構成可能な要素がすべて `κ`{.Agda} に属するという各点での条件である。
+
+**補題** (`into-power`{.Agda}) `y`{.Agda} の構成可能な要素がすべて `κ`{.Agda} に属するなら、`y`{.Agda} は冪集合 `𝒫 κ`{.Agda} に属する。
 <!--/-->
 
 ```agda
 into-power :
-    (zf : ModelL.isZFModel) (κ y : SL.S)
-  → ((z : SL.S) → ⟨ z .fst ∈ˢ y .fst ⟩ → ⟨ z .fst ∈ˢ κ .fst ⟩)
-  → ⟨ y .fst ∈ˢ (ModelL.isZFModel.𝒫 zf κ) .fst ⟩
-into-power zf κ y sub =
+    (zf : ModelL.isZFModel) (κ y : S)
+  → ((z : S) → z .fst ∈ᵗ y .fst → z .fst ∈ᵗ κ .fst)
+  → y .fst ∈ᵗ (ModelL.isZFModel.𝒫 zf κ) .fst
 ```
 
 <!--en-->
-The power-set specification states that membership of `y` in `𝒫 κ` is equivalent to the pointwise internal subset condition. Rewriting by this equivalence leaves exactly the supplied containment proof.
+**Proof** The specification of the power set identifies membership of `y`{.Agda} in `𝒫 κ`{.Agda} with the truth value that `y`{.Agda} is a subset of `κ`{.Agda}, whose underlying type is the pointwise condition. Rewriting along this identification leaves exactly the hypothesis `sub`{.Agda}.
 <!--zh-->
-幂集规格断言：`y` 属于 `𝒫 κ`，当且仅当逐点的内部子集条件成立。沿这一等价改写后，目标恰好就是已经给出的包含证明。
+**证明** 幂集的规格把 `y`{.Agda} 属于 `𝒫 κ`{.Agda} 认同为「`y`{.Agda} 是 `κ`{.Agda} 的子集」这个真值，其底层类型就是逐点的条件。沿这一认同改写，恰好剩下假设 `sub`{.Agda}。
 <!--ja-->
-冪集合の仕様は、`y` が `𝒫 κ` に属することと、点ごとの内部部分集合条件とが同値であると述べる。この同値性に沿って書き換えると、目標はちょうど与えられた包含の証明になる。
+**証明** 冪集合の仕様は、`y`{.Agda} が `𝒫 κ`{.Agda} に属することを、`y`{.Agda} が `κ`{.Agda} の部分集合であるという真理値と同一視し、その基礎型が各点での条件である。この同一視に沿って書き換えると、仮定 `sub`{.Agda} がそのまま残る。
 <!--/-->
 
 ```agda
-  subst ⟨_⟩ (sym (ModelL.℩-spec (hasPower κ) y)) sub
+into-power zf κ y sub =
+  subst ⟨_⟩♯ (sym (ModelL.℩-spec (hasPower κ) y)) sub
   where open ModelL.isZFModel zf using ( hasPower )
 ```
 
 <!--en-->
-## Cantor's diagonal argument inside L
-<!--zh-->
-## L 内部的 Cantor 对角论证
-<!--ja-->
-## L の内部での Cantor の対角線論法
-<!--/-->
+## Cantor's diagonal argument
 
-<!--en-->
-We now fix an arbitrary constructible set `κ` and prove the internal Cantor obstruction for its model power set. No cardinality or infinitude hypothesis on `κ` is needed for this part.
+A coded injection of the power set of `κ`{.Agda} into `κ`{.Agda} cannot exist. The proof is the diagonal argument, carried out inside the constructible universe. Given a graph `F`{.Agda} that codes an injection, the diagonal set consists of those `ξ`{.Agda} in `κ`{.Agda} that are the value of some subset `A`{.Agda} of `κ`{.Agda} not containing `ξ`{.Agda}. It is itself a subset of `κ`{.Agda}, so it has a value `ξ`{.Agda}, and then `ξ`{.Agda} belongs to the diagonal set exactly when it does not. No hypothesis on `κ`{.Agda} is needed, neither infinity nor being a cardinal.
 <!--zh-->
-现在固定任意可构造集合 `κ`，并对它的模型幂集证明内部 Cantor 障碍。这一部分不需要假设 `κ` 是基数或无穷集。
+## Cantor 对角线论证
+
+`κ`{.Agda} 的幂集到 `κ`{.Agda} 的编码单射不可能存在。证明是在可构造宇宙内部进行的对角线论证。给定编码单射的图 `F`{.Agda}，对角线集合由这样的 `κ`{.Agda} 中的 `ξ`{.Agda} 组成：它是 `κ`{.Agda} 的某个不含 `ξ`{.Agda} 的子集 `A`{.Agda} 的取值。它自己也是 `κ`{.Agda} 的子集，所以有一个取值 `ξ`{.Agda}；于是 `ξ`{.Agda} 属于对角线集合，当且仅当它不属于。对 `κ`{.Agda} 不需要任何假设，既不要求无穷，也不要求是基数。
 <!--ja-->
-ここで任意の構成可能集合 `κ` を固定し、そのモデル内の冪集合について内部の Cantor の障害を証明する。この部分では、`κ` が基数であることも無限であることも仮定しない。
+## Cantor の対角線論法
+
+`κ`{.Agda} の冪集合から `κ`{.Agda} への符号化された単射は存在しない。証明は、構成可能宇宙の内部で行う対角線論法である。単射を符号化するグラフ `F`{.Agda} が与えられたとき、対角線集合は、`ξ`{.Agda} を含まない `κ`{.Agda} の部分集合 `A`{.Agda} の値となる `κ`{.Agda} の要素 `ξ`{.Agda} からなる。これ自身も `κ`{.Agda} の部分集合なので値 `ξ`{.Agda} をもち、すると `ξ`{.Agda} が対角線集合に属するのは、属さないとき、ちょうどそのときである。`κ`{.Agda} には無限であることも基数であることも仮定しない。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Cantor (zf : ModelL.isZFModel) (κ : SL.S) where
+module Cantor (zf : ModelL.isZFModel) (κ : S) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-Throughout the diagonal argument, `𝒫 κ` means the power set supplied by the fixed ZF model on `L`. Thus its elements are precisely the subsets recognized inside that model.
+We fix the model `zf`{.Agda} and the set `κ`{.Agda}, and write `𝒫`{.Agda} for the power set operation of `zf`{.Agda}.
 <!--zh-->
-在整个对角论证中，`𝒫 κ` 指固定的 `L` 上 ZF 模型所给出的幂集。因此，它的元素恰是该模型内部所识别的子集。
+我们固定模型 `zf`{.Agda} 与集合 `κ`{.Agda}，并把 `zf`{.Agda} 的幂集运算写作 `𝒫`{.Agda}。
 <!--ja-->
-対角線論法を通して、`𝒫 κ` は固定した `L` 上の ZF モデルが与える冪集合を意味する。したがって、その要素は、まさにこのモデルの内部で認識される部分集合である。
+モデル `zf`{.Agda} と集合 `κ`{.Agda} を固定し、`zf`{.Agda} の冪集合の演算を `𝒫`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -276,294 +176,311 @@ Throughout the diagonal argument, `𝒫 κ` means the power set supplied by the 
 ```
 
 <!--en-->
-The diagonal argument is carried out for one explicitly given graph `F` together with its coding. All later statements concern this fixed graph.
+The diagonal construction works with one graph `F`{.Agda} at a time, together with the proof `code`{.Agda} that `F`{.Agda} codes an injection of `𝒫 κ`{.Agda} into `κ`{.Agda}. The code has four components: single-valuedness, the domain, injectivity and the range. The submodule `Diag`{.Agda} reads each of them in the form the argument needs.
 <!--zh-->
-对角论证针对一条显式给定的图 `F` 及其编码展开。后文一切陈述都只关于这条固定的图。
+对角线构造每次处理一个图 `F`{.Agda}，连同证明 `F`{.Agda} 编码了 `𝒫 κ`{.Agda} 到 `κ`{.Agda} 的单射的 `code`{.Agda}。编码有四个分量：单值性、定义域、单射性和值域。子模块 `Diag`{.Agda} 把它们各读成论证所需的形式。
 <!--ja-->
-対角の議論は、明示的に与えられた一つのグラフ `F` とその符号について展開される。後の主張はすべて、この固定されたグラフに関するものである。
+対角線の構成は、一度に一つのグラフ `F`{.Agda} と、`F`{.Agda} が `𝒫 κ`{.Agda} から `κ`{.Agda} への単射を符号化するという証明 `code`{.Agda} を扱う。符号には四つの成分がある。一価性、定義域、単射性、値域である。部分モジュール `Diag`{.Agda} は、それぞれを論証に必要な形で読む。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Diag (F : SL.S) (code : InjCode F (𝒫 κ) κ) where
+  module Diag (F : S) (code : InjCode F (𝒫 κ) κ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The environment of the graph pairs the graph with the power set over which it is total.
+**Construction** (`γF`{.Agda}) The first three components of the code are satisfaction judgments in the environment that lists the graph first and the domain second.
 <!--zh-->
-图的环境把图与其全域所及的幂集配对。
+**构造** (`γF`{.Agda}) 编码的前三个分量是环境中的满足关系判断，这个环境先列出图，再列出定义域。
 <!--ja-->
-グラフの環境は、グラフと、それが全域的である冪集合とを対にする。
+**構成** (`γF`{.Agda}) 符号の最初の三つの成分は、グラフを先に、定義域を後に並べた環境での充足の判断である。
 <!--/-->
 
 ```agda
-    γF : Vec SL.S 2
+    γF : Vec S 2
     γF = F ∷ 𝒫 κ ∷ []
 ```
 
 <!--en-->
-The range clause of the coding says that every value recorded by the graph belongs to `κ`.
+**Lemma** (`ranF`{.Agda}) The fourth component is the range condition. We read it through `Holds F x y`{.Agda}, which says that the ordered pair of `x`{.Agda} and `y`{.Agda} belongs to the graph `F`{.Agda}: whenever `F`{.Agda} sends `x`{.Agda} to `y`{.Agda}, the element `y`{.Agda} belongs to `κ`{.Agda}.
 <!--zh-->
-编码的值域条款说：图记录的每个值都属于 `κ`。
+**引理** (`ranF`{.Agda}) 第四个分量是值域条件。我们通过 `Holds F x y`{.Agda} 来读它，后者说 `x`{.Agda} 与 `y`{.Agda} 的有序对属于图 `F`{.Agda}：只要 `F`{.Agda} 把 `x`{.Agda} 送到 `y`{.Agda}，元素 `y`{.Agda} 就属于 `κ`{.Agda}。
 <!--ja-->
-符号の値域の条項は、グラフに記録されたすべての値が `κ` に属することを言う。
+**補題** (`ranF`{.Agda}) 第四の成分は値域の条件である。これを `Holds F x y`{.Agda} を通して読む。`Holds F x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の順序対がグラフ `F`{.Agda} に属することを述べる。`F`{.Agda} が `x`{.Agda} を `y`{.Agda} に送るなら、要素 `y`{.Agda} は `κ`{.Agda} に属する。
 <!--/-->
 
 ```agda
-    ranF : (x y : SL.S) → Holds F x y → ⟨ y .fst ∈ κ .fst ⟩
+    ranF : (x y : S) → Holds F x y → y .fst ∈ᵗ κ .fst
     ranF = code .snd .snd .snd
 ```
 
 <!--en-->
-The totality clause says that every member of `𝒫 κ` has some value under `F`. The value witness remains under propositional truncation, so this statement supplies existence without choosing a value globally.
+**Lemma** (`valF`{.Agda}) The domain component, read by `domAt-in`{.Agda}, says that every element of `𝒫 κ`{.Agda} has a value under `F`{.Agda}. The value exists as a sheaf existential and is not chosen.
 <!--zh-->
-全域性条款断言：`𝒫 κ` 的每个元素在 `F` 下都有某个值。值的见证仍处于命题截断之下，因此这里只给出存在性，而不全局选定一个值。
+**引理** (`valF`{.Agda}) 定义域分量经 `domAt-in`{.Agda} 读出，说 `𝒫 κ`{.Agda} 的每个元素在 `F`{.Agda} 下都有取值。取值以层化存在量化的方式存在，并没有被选定。
 <!--ja-->
-全域性の条項は、`𝒫 κ` の各要素が `F` による何らかの値をもつことを述べる。値の証人は命題的切り詰めの内側に留まるので、ここでは存在だけが得られ、大域的に値を選ぶことはない。
+**補題** (`valF`{.Agda}) 定義域の成分は `domAt-in`{.Agda} で読まれ、`𝒫 κ`{.Agda} の各要素が `F`{.Agda} のもとで値をもつことを述べる。値は層化存在量化として存在し、選ばれてはいない。
 <!--/-->
 
 ```agda
-    valF : (x : SL.S) → ⟨ x .fst ∈ (𝒫 κ) .fst ⟩
-         → ∥ Σ[ y ∶ SL.S ] Holds F x y ∥₁
+    valF : (x : S) → x .fst ∈ᵗ (𝒫 κ) .fst
+         → ∥ Σ[ y ∶ S ] Holds F x y ∥♯[ ℓ ]
     valF = domAt-in zero (suc zero) γF (code .snd .fst)
 ```
 
 <!--en-->
-The injectivity clause recovers the input from the value: two members with the same recorded value have equal underlying sets.
+**Lemma** (`injF`{.Agda}) Injectivity, read by `injAt-out`{.Agda}, says that if `F`{.Agda} sends `x`{.Agda} and `x'`{.Agda} to the same `y`{.Agda}, then `x`{.Agda} and `x'`{.Agda} have the same underlying set.
 <!--zh-->
-单射性条款由值恢复输入：记录值相同的两个元素，其底层集合相等。
+**引理** (`injF`{.Agda}) 单射性经 `injAt-out`{.Agda} 读出，说若 `F`{.Agda} 把 `x`{.Agda} 与 `x'`{.Agda} 送到同一个 `y`{.Agda}，则 `x`{.Agda} 与 `x'`{.Agda} 有相同的底层集合。
 <!--ja-->
-単射性の条項は、値から入力を復元する。同じ記録された値をもつ二つの要素は、底の集合が等しくなる。
+**補題** (`injF`{.Agda}) 単射性は `injAt-out`{.Agda} で読まれ、`F`{.Agda} が `x`{.Agda} と `x'`{.Agda} を同じ `y`{.Agda} に送るなら、`x`{.Agda} と `x'`{.Agda} は基礎となる集合が等しいことを述べる。
 <!--/-->
 
 ```agda
-    injF : (y x x' : SL.S) → Holds F x y → Holds F x' y → x .fst ≡ x' .fst
+    injF : (y x x' : S) → Holds F x y → Holds F x' y → x .fst ≡ x' .fst
     injF = injAt-out zero γF (code .snd .snd .fst)
 ```
 
 <!--en-->
-The diagonal predicate says, merely, that some member `A` of the power set has its recorded value equal to `ξ`, while `ξ` does not belong to `A`. Existence is truncated; no such set is chosen.
+**Definition** (`Diagonal`{.Agda}) An element `ξ`{.Agda} is diagonal when some subset `A`{.Agda} in `𝒫 κ`{.Agda} has value `ξ`{.Agda} under `F`{.Agda} and does not contain `ξ`{.Agda}. The existential is a sheaf existential, so no such `A`{.Agda} is chosen.
 <!--zh-->
-对角谓词说：仅仅地存在幂集的某个元素 `A`，其被记录的值等于 `ξ`，而 `ξ` 不属于 `A`。存在是截断的；并不选定这样的集合。
+**定义** (`Diagonal`{.Agda}) 元素 `ξ`{.Agda} 是对角线的，当且仅当 `𝒫 κ`{.Agda} 中某个子集 `A`{.Agda} 在 `F`{.Agda} 下的取值是 `ξ`{.Agda}，且 `A`{.Agda} 不含 `ξ`{.Agda}。这里的存在是层化存在量化，所以没有选定这样的 `A`{.Agda}。
 <!--ja-->
-対角の述語は、単に、冪集合のある要素 `A` で、記録された値が `ξ` に等しく、しかも `ξ` が `A` に属さないものが存在する、と言う。存在は切り詰められており、そのような集合は選ばれない。
+**定義** (`Diagonal`{.Agda}) 要素 `ξ`{.Agda} が対角線的であるとは、`𝒫 κ`{.Agda} のある部分集合 `A`{.Agda} が `F`{.Agda} のもとで値 `ξ`{.Agda} をもち、`A`{.Agda} が `ξ`{.Agda} を含まないことである。存在は層化存在量化なので、そのような `A`{.Agda} は選ばれない。
 <!--/-->
 
 ```agda
-    Diagonal : SL.S → Type (ℓ-suc ℓ)
-    Diagonal ξ = ∥ Σ[ A ∶ SL.S ] ( ⟨ A .fst ∈ (𝒫 κ) .fst ⟩ × Holds F A ξ
-                                 × (⟨ ξ .fst ∈ A .fst ⟩ → ⊥₀) ) ∥₁
+    Diagonal : S → Type (ℓ-suc ℓ)
+    Diagonal ξ = ∥ Σ[ A ∶ S ] ( A .fst ∈ᵗ (𝒫 κ) .fst × Holds F A ξ
+                              × (ξ .fst ∈ᵗ A .fst → ⊥₀) ) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-Satisfaction of the application atom is literally the host-level graph holding, by the adequacy of the application coding.
+To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to be expressed by a formula with one free variable `ξ`{.Agda}. The formula contains the application atom `appC F`{.Agda}, which says that `F`{.Agda} contains the pair of two variables, and the adequacy `appC-adequate`{.Agda} identifies its satisfaction with `Holds F A ξ`{.Agda}.
+
+**Lemma** (`a1`{.Agda}) In the environment that lists `A`{.Agda} and then `ξ`{.Agda}, satisfaction of the application atom is the statement `Holds F A ξ`{.Agda}.
 <!--zh-->
-应用原子的满足，依应用编码的充分性，字面上就是宿主层图成立。
+要用分离形成对角线集合，条件 `Diagonal`{.Agda} 就必须用带一个自由变元 `ξ`{.Agda} 的公式表达。这条公式含有应用原子 `appC F`{.Agda}，它说 `F`{.Agda} 含有两个变元的有序对，而充分性 `appC-adequate`{.Agda} 把它的满足关系认同为 `Holds F A ξ`{.Agda}。
+
+**引理** (`a1`{.Agda}) 在先列出 `A`{.Agda} 再列出 `ξ`{.Agda} 的环境中，应用原子的满足关系就是陈述 `Holds F A ξ`{.Agda}。
 <!--ja-->
-適用のアトムの充足は、適用の符号化の妥当性により、文字どおり、台の水準でのグラフの成立である。
+対角線集合を分出で作るには、条件 `Diagonal`{.Agda} を自由変数 `ξ`{.Agda} を一つもつ論理式で表さなければならない。この論理式は適用原子 `appC F`{.Agda} を含み、それは `F`{.Agda} が二つの変数の順序対を含むことを述べる。その妥当性 `appC-adequate`{.Agda} が、充足を `Holds F A ξ`{.Agda} と同一視する。
+
+**補題** (`a1`{.Agda}) `A`{.Agda}、`ξ`{.Agda} の順に並べた環境で、適用原子の充足は主張 `Holds F A ξ`{.Agda} である。
 <!--/-->
 
 ```agda
     private
-      a1 : (ξ A : SL.S)
-         → ⟨ (A ∷ ξ ∷ []) ⊨ appC F zero (suc zero) ⟩ ≡ Holds F A ξ
-      a1 ξ A = cong ⟨_⟩ (appC-adequate F zero (suc zero) (A ∷ ξ ∷ []))
+      a1 : (ξ A : S)
+         → ⟨ (A ∷ ξ ∷ []) ⊨ appC F zero (suc zero) ⟩♯ ≡ Holds F A ξ
+      a1 ξ A = cong ⟨_⟩♯ (appC-adequate F zero (suc zero) (A ∷ ξ ∷ []))
 ```
 
 <!--en-->
-The formula defining the diagonal condition searches within `𝒫 κ` for a set `A` such that `F` records the pair `(A, ξ)` and `ξ` does not belong to `A`. The bounded quantifier records exactly that the witness is an internal subset of `κ`; separation over `κ` then forms the set of all `ξ∈κ` satisfying this condition.
+**Construction** (`φD`{.Agda}) The formula is a bounded existential quantifier over the constant `𝒫 κ`{.Agda}. It binds `A`{.Agda}, so that inside it position 0 is `A`{.Agda} and position 1 is `ξ`{.Agda}. It says that `F`{.Agda} contains the pair of `A`{.Agda} and `ξ`{.Agda}, and that `ξ`{.Agda} is not in `A`{.Agda}. The definition is sealed, so the formula is used only through the two readings below.
 <!--zh-->
-定义对角条件的公式在 `𝒫 κ` 内寻找集合 `A`，使 `F` 记录配对 `(A, ξ)`，且 `ξ` 不属于 `A`。有界量词准确记录见证是 `κ` 的内部子集；随后在 `κ` 上应用分离，得到所有满足这一条件的 `ξ∈κ` 所组成的集合。
+**构造** (`φD`{.Agda}) 这条公式是对常元 `𝒫 κ`{.Agda} 的有界存在量词。它约束 `A`{.Agda}，所以在其内部，位置 0 是 `A`{.Agda}，位置 1 是 `ξ`{.Agda}。它说 `F`{.Agda} 含有 `A`{.Agda} 与 `ξ`{.Agda} 的有序对，并且 `ξ`{.Agda} 不属于 `A`{.Agda}。该定义被封装，所以这条公式只通过下面的两个读法使用。
 <!--ja-->
-対角条件を定める論理式は、`𝒫 κ` の中から、`F` が対 `(A, ξ)` を記録し、かつ `ξ` が `A` に属さないような集合 `A` を探する。有界量化は、その証人が `κ` の内部部分集合であることを正確に記録する。続いて `κ` 上で分出を適用し、この条件を満たす `ξ∈κ` 全体の集合を作る。
+**構成** (`φD`{.Agda}) この論理式は定数 `𝒫 κ`{.Agda} 上の有界な存在量化子である。それは `A`{.Agda} を束縛するので、その内側では位置 0 が `A`{.Agda}、位置 1 が `ξ`{.Agda} である。論理式は、`F`{.Agda} が `A`{.Agda} と `ξ`{.Agda} の順序対を含むこと、そして `ξ`{.Agda} が `A`{.Agda} に属さないことを述べる。定義は封じられているので、この論理式は次の二つの読みを通してだけ使われる。
 <!--/-->
 
 ```agda
     opaque
-      φD : Formula SL.S 1
+      φD : Formula S 1
       φD = ∃̇∈ (con (𝒫 κ))
              (appC F zero (suc zero) ∧̇ ¬̇ (var (suc zero) ∈̇ var zero))
 ```
 
 <!--en-->
-Adequacy of the application coding identifies the formula atom for applying `F` to `A` with the semantic statement `Holds F A ξ`. This equality is what allows the diagonal formula and the coded graph to be used interchangeably in the two directions below.
+**Lemma** (`φD-out`{.Agda}) A satisfied `φD`{.Agda} yields a diagonal element. The satisfaction of the existential is a sheaf existential, so `map♯`{.Agda} acts under it: it turns the witness `A`{.Agda}, its membership in `𝒫 κ`{.Agda}, the satisfaction of the application atom and the refutation of the membership of `ξ`{.Agda} in `A`{.Agda} into the data of `Diagonal`{.Agda}. The application atom becomes `Holds F A ξ`{.Agda} by `a1`{.Agda}, and `lower`{.Agda} turns the refutation into a function into `⊥₀`{.Agda}.
 <!--zh-->
-应用编码的充分性把「将 `F` 应用于 `A`」这一公式原子与语义陈述 `Holds F A ξ` 认同起来。正是这条等式使下文能够在两个方向上互换使用对角公式与编码图。
+**引理** (`φD-out`{.Agda}) 被满足的 `φD`{.Agda} 给出一个对角线元素。存在量词的满足关系是层化存在量化，所以 `map♯`{.Agda} 在它之下作用：它把见证 `A`{.Agda}、`A`{.Agda} 属于 `𝒫 κ`{.Agda}、应用原子的满足关系，以及对「`ξ`{.Agda} 属于 `A`{.Agda}」的反驳，转成 `Diagonal`{.Agda} 的数据。应用原子由 `a1`{.Agda} 变成 `Holds F A ξ`{.Agda}，`lower`{.Agda} 把反驳变成到 `⊥₀`{.Agda} 的函数。
 <!--ja-->
-適用の符号化の妥当性により、`F` を `A` に適用する論理式のアトムは、意味論的な主張 `Holds F A ξ` と同一視される。この等式によって、以下の二方向で対角論理式と符号化されたグラフを相互に読み替えられる。
+**補題** (`φD-out`{.Agda}) 満たされた `φD`{.Agda} は対角線的な要素を与える。存在量化子の充足は層化存在量化なので、`map♯`{.Agda} がその下で作用する。それは証人 `A`{.Agda}、`A`{.Agda} が `𝒫 κ`{.Agda} に属すること、適用原子の充足、そして `ξ`{.Agda} が `A`{.Agda} に属するという主張の反駁を、`Diagonal`{.Agda} のデータに変える。適用原子は `a1`{.Agda} によって `Holds F A ξ`{.Agda} になり、`lower`{.Agda} が反駁を `⊥₀`{.Agda} への関数に変える。
 <!--/-->
 
 ```agda
-      φD-out : (ξ : SL.S) → ⟨ (ξ ∷ []) ⊨ φD ⟩ → Diagonal ξ
-      φD-out ξ = map₁ (λ { (A , (mA , (h , n))) →
+      φD-out : (ξ : S) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯ → Diagonal ξ
+      φD-out ξ = map♯ (λ { (A , (mA , (h , n))) →
         A , mA , transport (a1 ξ A) h , (λ k → lower (n k)) })
 ```
 
 <!--en-->
-Conversely, a chosen `A ∈ 𝒫 κ`, a graph fact `Holds F A ξ`, and a proof that `ξ ∉ A` satisfy the diagonal formula. These data are packaged under the formula's truncated bounded existential.
+**Lemma** (`φD-in`{.Agda}) Conversely, a subset `A`{.Agda} in `𝒫 κ`{.Agda} that has value `ξ`{.Agda} and does not contain `ξ`{.Agda} makes `ξ`{.Agda} satisfy `φD`{.Agda}. The witness `A`{.Agda} is packaged as a sheaf existential by `∣_∣♯`{.Agda}, the application atom comes from `Holds F A ξ`{.Agda} by `a1`{.Agda} in the other direction, and `lift`{.Agda} turns the refutation into falsity in the structure.
 <!--zh-->
-反过来，给定 `A ∈ 𝒫 κ`、图事实 `Holds F A ξ` 与 `ξ ∉ A` 的证明，就可满足对角公式。这些数据被封装在公式的有界存在量化所带的命题截断中。
+**引理** (`φD-in`{.Agda}) 反过来，`𝒫 κ`{.Agda} 中取值为 `ξ`{.Agda} 且不含 `ξ`{.Agda} 的子集 `A`{.Agda} 使 `ξ`{.Agda} 满足 `φD`{.Agda}。见证 `A`{.Agda} 由 `∣_∣♯`{.Agda} 打包成层化存在量化，应用原子沿相反方向由 `a1`{.Agda} 从 `Holds F A ξ`{.Agda} 得到，`lift`{.Agda} 把反驳变成结构中的假。
 <!--ja-->
-逆に、`A ∈ 𝒫 κ`、グラフについての事実 `Holds F A ξ`、および `ξ ∉ A` の証明が与えられれば、対角論理式を充足できる。これらのデータは、論理式の有界存在量化に伴う命題的切り詰めの中にまとめられる。
+**補題** (`φD-in`{.Agda}) 逆に、`𝒫 κ`{.Agda} の部分集合 `A`{.Agda} が値 `ξ`{.Agda} をもち `ξ`{.Agda} を含まないなら、`ξ`{.Agda} は `φD`{.Agda} を満たす。証人 `A`{.Agda} は `∣_∣♯`{.Agda} で層化存在量化としてまとめられ、適用原子は `a1`{.Agda} を逆向きに使って `Holds F A ξ`{.Agda} から得られ、`lift`{.Agda} が反駁を構造の中の偽に変える。
 <!--/-->
 
 ```agda
-      φD-in : (ξ A : SL.S) → ⟨ A .fst ∈ (𝒫 κ) .fst ⟩ → Holds F A ξ
-            → (⟨ ξ .fst ∈ A .fst ⟩ → ⊥₀) → ⟨ (ξ ∷ []) ⊨ φD ⟩
+      φD-in : (ξ A : S) → A .fst ∈ᵗ (𝒫 κ) .fst → Holds F A ξ
+            → (ξ .fst ∈ᵗ A .fst → ⊥₀) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯
       φD-in ξ A mA h n =
-        ∣ A , (mA , (transport (sym (a1 ξ A)) h , (λ k → lift (n k)))) ∣₁
+        ∣ A , (mA , (transport (sym (a1 ξ A)) h , (λ k → lift (n k)))) ∣♯
 ```
 
 <!--en-->
-The diagonal set is separated out of `κ` by the bounded formula.
+**Construction** (`D₀`{.Agda}) Separation of `κ`{.Agda} by `φD`{.Agda} (`hasSeparationL`{.Agda}) gives the diagonal set `D₀`{.Agda}. This is separation for an arbitrary formula, whose quantifiers range over the whole constructible universe, and so it consumes null resizing.
 <!--zh-->
-对角集合由该有界公式从 `κ` 中分离而出。
+**构造** (`D₀`{.Agda}) 用 `φD`{.Agda} 对 `κ`{.Agda} 作分离 (`hasSeparationL`{.Agda})，得到对角线集合 `D₀`{.Agda}。这是对任意公式的分离，其量词取遍整个可构造宇宙，因此用到零化命题降级。
 <!--ja-->
-対角の集合は、この有界の論理式によって `κ` から分出される。
+**構成** (`D₀`{.Agda}) `κ`{.Agda} を `φD`{.Agda} で分出する (`hasSeparationL`{.Agda}) と、対角線集合 `D₀`{.Agda} が得られる。これは任意の論理式に対する分出であり、その量化子は構成可能宇宙全体を動くので、零化命題リサイズを使う。
 <!--/-->
 
 ```agda
-    D₀ : SL.S
+    D₀ : S
     D₀ = ((hasSeparationL κ φD) .fst) .fst
 ```
 
 <!--en-->
-Its membership specification is the separation's own reading: membership in the diagonal set is membership in `κ` conjoined with satisfaction of the diagonal formula.
+**Lemma** (`D₀-spec`{.Agda}) The membership of `D₀`{.Agda} is the specification of separation: an element `ξ`{.Agda} belongs to `D₀`{.Agda} exactly when it belongs to `κ`{.Agda} and satisfies `φD`{.Agda}.
 <!--zh-->
-其成员关系规格即分离自身的读法：属于对角集合，当且仅当属于 `κ` 且满足对角公式。
+**引理** (`D₀-spec`{.Agda}) `D₀`{.Agda} 的成员关系就是分离的规格：元素 `ξ`{.Agda} 属于 `D₀`{.Agda}，当且仅当它属于 `κ`{.Agda} 并满足 `φD`{.Agda}。
 <!--ja-->
-その所属の仕様は、分出自身の読みである。対角の集合に属するとは、`κ` に属し、かつ対角の論理式を充足することの連言である。
+**補題** (`D₀-spec`{.Agda}) `D₀`{.Agda} の帰属は分出の仕様である。要素 `ξ`{.Agda} が `D₀`{.Agda} に属するのは、`κ`{.Agda} に属し `φD`{.Agda} を満たすとき、ちょうどそのときである。
 <!--/-->
 
 ```agda
-    D₀-spec : (ξ : SL.S) → (ξ SL.∈ˢ D₀) ≡ ((ξ SL.∈ˢ κ) ⊓ ((ξ ∷ []) ⊨ φD))
+    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨ φD))
     D₀-spec = ((hasSeparationL κ φD) .fst) .snd
 ```
 
 <!--en-->
-The diagonal set is a member of the internal power set: the pointwise reading proves that every model element of it belongs to `κ`.
+**Lemma** (`D₀∈𝒫κ`{.Agda}) The diagonal set is a subset of `κ`{.Agda}, because by `D₀-spec`{.Agda} each of its elements belongs to `κ`{.Agda}. Hence `into-power`{.Agda} places it in `𝒫 κ`{.Agda}.
 <!--zh-->
-对角集合是内部幂集的元素：逐点读取证明其每个模型元素都属于 `κ`。
+**引理** (`D₀∈𝒫κ`{.Agda}) 对角线集合是 `κ`{.Agda} 的子集，因为由 `D₀-spec`{.Agda}，它的每个元素都属于 `κ`{.Agda}。于是 `into-power`{.Agda} 把它放入 `𝒫 κ`{.Agda}。
 <!--ja-->
-対角の集合は内部の冪集合の要素である。逐点の読みが、そのすべてのモデルの要素が `κ` に属することを証明する。
+**補題** (`D₀∈𝒫κ`{.Agda}) 対角線集合は `κ`{.Agda} の部分集合である。`D₀-spec`{.Agda} により、その各要素が `κ`{.Agda} に属するからである。したがって `into-power`{.Agda} がそれを `𝒫 κ`{.Agda} に入れる。
 <!--/-->
 
 ```agda
-    D₀∈𝒫κ : ⟨ D₀ .fst ∈ (𝒫 κ) .fst ⟩
-    D₀∈𝒫κ = into-power zf κ D₀ (λ z h → (subst ⟨_⟩ (D₀-spec z) h) .fst)
+    D₀∈𝒫κ : D₀ .fst ∈ᵗ (𝒫 κ) .fst
+    D₀∈𝒫κ = into-power zf κ D₀ (λ z h → (subst ⟨_⟩♯ (D₀-spec z) h) .fst)
 ```
 
 <!--en-->
-To derive the contradiction, suppose the graph assigns the diagonal set `D₀` some value `ξ`. The range clause will show `ξ ∈ κ`, while the definition of `D₀` will force both `ξ ∈ D₀` and `ξ ∉ D₀`.
+**Lemma** (`absurd`{.Agda}) The graph `F`{.Agda} gives no value to `D₀`{.Agda}. Suppose that `F`{.Agda} sends `D₀`{.Agda} to `ξ`{.Agda}. We show that `ξ`{.Agda} does not belong to `D₀`{.Agda} (`out`{.Agda}) and that it does (`inside`{.Agda}), and the contradiction is `out inside`{.Agda}.
 <!--zh-->
-为导出矛盾，假设图把对角集合 `D₀` 映到某个值 `ξ`。值域条款将给出 `ξ ∈ κ`，而 `D₀` 的定义将同时迫使 `ξ ∈ D₀` 与 `ξ ∉ D₀`。
+**引理** (`absurd`{.Agda}) 图 `F`{.Agda} 不给 `D₀`{.Agda} 任何取值。设 `F`{.Agda} 把 `D₀`{.Agda} 送到 `ξ`{.Agda}。我们证明 `ξ`{.Agda} 不属于 `D₀`{.Agda} (`out`{.Agda})，又证明它属于 `D₀`{.Agda} (`inside`{.Agda})，矛盾就是 `out inside`{.Agda}。
 <!--ja-->
-矛盾を導くため、グラフが対角集合 `D₀` にある値 `ξ` を割り当てると仮定する。値域の条項から `ξ ∈ κ` が得られ、`D₀` の定義から `ξ ∈ D₀` と `ξ ∉ D₀` の両方が強制される。
+**補題** (`absurd`{.Agda}) グラフ `F`{.Agda} は `D₀`{.Agda} にどんな値も与えない。`F`{.Agda} が `D₀`{.Agda} を `ξ`{.Agda} に送るとする。`ξ`{.Agda} が `D₀`{.Agda} に属さないこと (`out`{.Agda}) と、属すること (`inside`{.Agda}) を示し、矛盾は `out inside`{.Agda} である。
 <!--/-->
 
 ```agda
-    absurd : Σ[ ξ ∶ SL.S ] Holds F D₀ ξ → ⊥₀
+    absurd : Σ[ ξ ∶ S ] Holds F D₀ ξ → ⊥₀
     absurd (ξ , h₀) = out inside
       where
 ```
 
 <!--en-->
-Assume `ξ ∈ D₀`. The diagonal formula then supplies, under truncation, a set `A ∈ 𝒫 κ` such that `F` sends `A` to `ξ` and `ξ ∉ A`. Since `F` also sends `D₀` to `ξ`, injectivity identifies the underlying sets of `A` and `D₀`; transporting the assumed membership into `A` contradicts `ξ ∉ A`.
+**Proof** Suppose that `ξ`{.Agda} belongs to `D₀`{.Agda}. Then it satisfies `φD`{.Agda}, and `φD-out`{.Agda} gives a sheaf existential of subsets `A`{.Agda} in `𝒫 κ`{.Agda} with `Holds F A ξ`{.Agda} and `ξ`{.Agda} not in `A`{.Agda}. The goal is `⊥₀`{.Agda}, so `absurd♯`{.Agda} lets us refute each witness separately. Because `F`{.Agda} also sends `D₀`{.Agda} to `ξ`{.Agda}, injectivity `injF`{.Agda} identifies the underlying sets of `A`{.Agda} and `D₀`{.Agda}. Transporting the assumed membership of `ξ`{.Agda} along this identification contradicts `ξ`{.Agda} not being in `A`{.Agda}.
 <!--zh-->
-假设 `ξ ∈ D₀`。对角公式便在命题截断下给出集合 `A ∈ 𝒫 κ`，使 `F` 把 `A` 映到 `ξ`，且 `ξ ∉ A`。由于 `F` 也把 `D₀` 映到 `ξ`，单射性认同 `A` 与 `D₀` 的底层集合；把所假设的成员关系搬运到 `A` 中，便与 `ξ ∉ A` 矛盾。
+**证明** 设 `ξ`{.Agda} 属于 `D₀`{.Agda}。则它满足 `φD`{.Agda}，`φD-out`{.Agda} 给出 `𝒫 κ`{.Agda} 中满足 `Holds F A ξ`{.Agda} 且 `ξ`{.Agda} 不属于 `A`{.Agda} 的子集 `A`{.Agda} 的层化存在量化。目标是 `⊥₀`{.Agda}，所以 `absurd♯`{.Agda} 让我们分别反驳每个见证。由于 `F`{.Agda} 也把 `D₀`{.Agda} 送到 `ξ`{.Agda}，单射性 `injF`{.Agda} 认同 `A`{.Agda} 与 `D₀`{.Agda} 的底层集合。沿这一认同搬运所设的 `ξ`{.Agda} 的成员关系，便与「`ξ`{.Agda} 不属于 `A`{.Agda}」矛盾。
 <!--ja-->
-`ξ ∈ D₀` と仮定する。対角論理式は、命題的切り詰めのもとで、`F` が `A` を `ξ` へ送り、かつ `ξ ∉ A` となる集合 `A ∈ 𝒫 κ` を与える。`F` は `D₀` も `ξ` へ送るので、単射性により `A` と `D₀` の底の集合が同一視される。仮定した所属を `A` へ輸送すると、`ξ ∉ A` と矛盾する。
+**証明** `ξ`{.Agda} が `D₀`{.Agda} に属すると仮定する。すると `ξ`{.Agda} は `φD`{.Agda} を満たし、`φD-out`{.Agda} が、`Holds F A ξ`{.Agda} を満たし `ξ`{.Agda} を含まない `𝒫 κ`{.Agda} の部分集合 `A`{.Agda} の層化存在量化を与える。ゴールは `⊥₀`{.Agda} なので、`absurd♯`{.Agda} により各証人を別々に反駁すればよい。`F`{.Agda} は `D₀`{.Agda} も `ξ`{.Agda} に送るので、単射性 `injF`{.Agda} が `A`{.Agda} と `D₀`{.Agda} の基礎となる集合を同一視する。仮定した `ξ`{.Agda} の帰属をこの同一視に沿って輸送すると、`ξ`{.Agda} が `A`{.Agda} に属さないことと矛盾する。
 <!--/-->
 
 ```agda
-      out : ⟨ ξ .fst ∈ D₀ .fst ⟩ → ⊥₀
-      out hm = rec₁ isProp⊥
+      out : ξ .fst ∈ᵗ D₀ .fst → ⊥₀
+      out hm = absurd♯
         (λ { (A , _ , hA , n) →
-          n (subst (λ w → ⟨ ξ .fst ∈ w ⟩) (injF ξ D₀ A h₀ hA) hm) })
-        (φD-out ξ ((subst ⟨_⟩ (D₀-spec ξ) hm) .snd))
+          n (subst (λ w → ξ .fst ∈ᵗ w) (injF ξ D₀ A h₀ hA) hm) })
+        (φD-out ξ ((subst ⟨_⟩♯ (D₀-spec ξ) hm) .snd))
 ```
 
 <!--en-->
-The converse direction uses that refutation as data. The range clause gives `ξ ∈ κ`, and choosing `A = D₀` witnesses the diagonal formula because `F` sends `D₀` to `ξ` and the preceding function proves `ξ ∉ D₀`. Separation therefore yields `ξ ∈ D₀`, to which the refutation is applied.
+Conversely, the range condition `ranF`{.Agda} gives `ξ`{.Agda} in `κ`{.Agda}. By `φD-in`{.Agda} at `A = D₀`{.Agda}, with `Holds F D₀ ξ`{.Agda} and the refutation `out`{.Agda}, the element `ξ`{.Agda} satisfies `φD`{.Agda}, and `D₀-spec`{.Agda} then puts it in `D₀`{.Agda}.
 <!--zh-->
-反方向把刚才的反驳作为数据使用。值域条款给出 `ξ ∈ κ`；取 `A = D₀`，再用 `F` 把 `D₀` 映到 `ξ` 以及前一步证明的 `ξ ∉ D₀`，即可见证对角公式。分离规格于是给出 `ξ ∈ D₀`，再把反驳应用于它便得到矛盾。
+反过来，值域条件 `ranF`{.Agda} 给出 `ξ`{.Agda} 属于 `κ`{.Agda}。取 `A = D₀`{.Agda} 用 `φD-in`{.Agda}，配上 `Holds F D₀ ξ`{.Agda} 和反驳 `out`{.Agda}，元素 `ξ`{.Agda} 就满足 `φD`{.Agda}，于是 `D₀-spec`{.Agda} 把它放入 `D₀`{.Agda}。
 <!--ja-->
-逆向きでは、先ほどの反証をデータとして用いる。値域の条項から `ξ ∈ κ` が得られる。`A = D₀` と取り、`F` が `D₀` を `ξ` へ送ることと、前段で証明した `ξ ∉ D₀` を使えば、対角論理式を証せる。したがって分出の仕様から `ξ ∈ D₀` が得られ、これにその反証を適用して矛盾を得る。
+逆に、値域の条件 `ranF`{.Agda} が `ξ`{.Agda} が `κ`{.Agda} に属することを与える。`A = D₀`{.Agda} で `φD-in`{.Agda} を、`Holds F D₀ ξ`{.Agda} と反駁 `out`{.Agda} とともに使うと、要素 `ξ`{.Agda} は `φD`{.Agda} を満たし、`D₀-spec`{.Agda} がそれを `D₀`{.Agda} に入れる。
 <!--/-->
 
 ```agda
-      inside : ⟨ ξ .fst ∈ D₀ .fst ⟩
-      inside = subst ⟨_⟩ (sym (D₀-spec ξ))
+      inside : ξ .fst ∈ᵗ D₀ .fst
+      inside = subst ⟨_⟩♯ (sym (D₀-spec ξ))
         (ranF D₀ ξ h₀ , φD-in ξ D₀ D₀∈𝒫κ h₀ out)
 ```
+
 </div>
 </details>
 
 <!--en-->
-The two halves refute any internal coded injection from the power set into `κ`: the injection is eliminated into a graph, and the graph's value at the diagonal set is eliminated into the contradiction. The target is the empty type, so both eliminations are legitimate.
+**Theorem** (`no-inj`{.Agda}) There is no coded injection of the power set `𝒫 κ`{.Agda} into `κ`{.Agda}.
 <!--zh-->
-两半反驳任何从幂集到 `κ` 的内部编码单射：该单射被消去为图，而图在对角集处的值被消去为矛盾。目标是空类型，故两次消去都合法。
+**定理** (`no-inj`{.Agda}) 幂集 `𝒫 κ`{.Agda} 到 `κ`{.Agda} 不存在编码单射。
 <!--ja-->
-この二つの半分が、冪集合から `κ` への内部の符号化された単射をすべて反証する。単射はグラフへ消去され、グラフの対角の集合における値が矛盾へ消去される。目標が空の型なので、どちらの消去も正当である。
+**定理** (`no-inj`{.Agda}) 冪集合 `𝒫 κ`{.Agda} から `κ`{.Agda} への符号化された単射は存在しない。
 <!--/-->
 
 ```agda
   no-inj : InjL (𝒫 κ) κ → ⊥₀
-  no-inj = rec₁ isProp⊥ step
-    where
-    step : Σ[ F ∶ SL.S ] InjCode F (𝒫 κ) κ → ⊥₀
-    step (F , code) = rec₁ isProp⊥ D.absurd (D.valF D.D₀ D.D₀∈𝒫κ)
 ```
 
 <!--en-->
-For the chosen graph `F`, the diagonal construction supplies both the internal subset `D₀` and the proof that no value can be assigned to it. Totality assigns such a value nevertheless, completing the contradiction for this graph.
+**Proof** The hypothesis `InjL`{.Agda} is a sheaf existential and the goal `⊥₀`{.Agda} is a null proposition, so `absurd♯`{.Agda} reduces the goal to the case of an actual graph `F`{.Agda} with its code. For that graph, `valF`{.Agda} at `D₀`{.Agda}, which lies in `𝒫 κ`{.Agda} by `D₀∈𝒫κ`{.Agda}, gives a sheaf existential of values. By `absurd`{.Agda} no value is possible, so `absurd♯`{.Agda} closes the proof.
 <!--zh-->
-对所选图 `F`，对角构造同时给出内部子集 `D₀`，并证明图不可能为它指派任何值。然而全域性仍为它指派一个值，于是这张图导致矛盾。
+**证明** 假设 `InjL`{.Agda} 是层化存在量化，而目标 `⊥₀`{.Agda} 是零化命题，所以 `absurd♯`{.Agda} 把目标化为一个实际的图 `F`{.Agda} 连同它的编码的情形。对这个图，在 `D₀`{.Agda} 处用 `valF`{.Agda}，其中 `D₀`{.Agda} 由 `D₀∈𝒫κ`{.Agda} 属于 `𝒫 κ`{.Agda}，得到取值的层化存在量化。由 `absurd`{.Agda}，任何取值都不可能，所以 `absurd♯`{.Agda} 完成证明。
 <!--ja-->
-選んだグラフ `F` に対して、対角構成は内部部分集合 `D₀` と、そこに値を割り当てることが不可能であるという証明を与える。それでも全域性は値を割り当てるので、このグラフについて矛盾が完成する。
+**証明** 仮定 `InjL`{.Agda} は層化存在量化であり、ゴール `⊥₀`{.Agda} は零化命題なので、`absurd♯`{.Agda} がゴールを実際のグラフ `F`{.Agda} とその符号の場合に帰着させる。そのグラフについて、`D₀∈𝒫κ`{.Agda} によって `𝒫 κ`{.Agda} に属する `D₀`{.Agda} で `valF`{.Agda} を使うと、値の層化存在量化が得られる。`absurd`{.Agda} により値はどれも不可能なので、`absurd♯`{.Agda} が証明を閉じる。
+<!--/-->
+
+```agda
+  no-inj = absurd♯ step
+    where
+    step : Σ[ F ∶ S ] InjCode F (𝒫 κ) κ → ⊥₀
+    step (F , code) = absurd♯ D.absurd (D.valF D.D₀ D.D₀∈𝒫κ)
+```
+
+<!--en-->
+The module `D`{.Agda} is the submodule `Diag`{.Agda} instantiated at the graph `F`{.Agda} and its code.
+<!--zh-->
+模块 `D`{.Agda} 是在图 `F`{.Agda} 及其编码处实例化的子模块 `Diag`{.Agda}。
+<!--ja-->
+モジュール `D`{.Agda} は、グラフ `F`{.Agda} とその符号で具体化した部分モジュール `Diag`{.Agda} である。
 <!--/-->
 
 ```agda
       where module D = Diag F code
 ```
+
 </div>
 </details>
 
 <!--en-->
-## Ordering the power set and comparing its order type
-<!--zh-->
-## 良序化幂集并比较其序型
-<!--ja-->
-## 冪集合を整列してその順序型を比較する
-<!--/-->
+## The order type of the power set
 
-<!--en-->
-For the reverse comparison, fix a successor cardinal `δ` of `κ` and one particular graph `G` coding the assumed injection `𝒫 κ ↪ δ`. This graph is available only inside a local branch obtained from the propositional truncation; the final result will again be an `InjL` statement.
+Let `δ`{.Agda} be a successor cardinal of `κ`{.Agda}, and let `G`{.Agda} be a graph coding an injection of the power set into `δ`{.Agda}. The membership order of `δ`{.Agda} is a well-order, and `G`{.Agda} pulls it back to the power set: one subset precedes another when the image of the first is an element of the image of the second. Collapsing this order gives its order type, an ordinal that is a set of `L`. The module `Build`{.Agda} constructs the pullback and the collapse, shows that the order type is an ordinal and compares it with `δ`{.Agda}.
 <!--zh-->
-为构造反方向比较，固定 `κ` 的后继基数 `δ`，并固定一张编码所假设单射 `𝒫 κ ↪ δ` 的具体图 `G`。这张图只在从命题截断取得的局部分支内可用；最终结果仍将是一个 `InjL` 陈述。
+## 幂集的序型
+
+设 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`G`{.Agda} 是编码幂集到 `δ`{.Agda} 的单射的图。`δ`{.Agda} 的成员关系序是良序，`G`{.Agda} 把它拉回到幂集：当第一个子集的像是第二个子集的像的元素时，前者先于后者。塌缩这个序，得到它的序型，这是一个属于可构造宇宙的序数集合。模块 `Build`{.Agda} 构造拉回与塌缩，证明序型是序数，并把它与 `δ`{.Agda} 比较。
 <!--ja-->
-逆向きの比較を構成するため、`κ` の後続基数 `δ` と、仮定された単射 `𝒫 κ ↪ δ` を符号化する特定のグラフ `G` を固定する。このグラフは命題的切り詰めから得られる局所的な分岐の中でだけ利用でき、最終結果は再び `InjL` の主張になる。
+## 冪集合の順序型
+
+`δ`{.Agda} を `κ`{.Agda} の後続基数とし、`G`{.Agda} を冪集合から `δ`{.Agda} への単射を符号化するグラフとする。`δ`{.Agda} の帰属順序は整列順序であり、`G`{.Agda} はそれを冪集合へ引き戻す。最初の部分集合の像が二番目の部分集合の像の要素であるとき、前者は後者に先行する。この順序を崩壊させると順序型が得られ、それは構成可能宇宙の集合である順序数である。モジュール `Build`{.Agda} は引き戻しと崩壊を構成し、順序型が順序数であることを示し、それを `δ`{.Agda} と比較する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Build (zf : ModelL.isZFModel) (κ δ : SL.S) (sc : SuccCardL δ κ)
-             (G : SL.S)
+module Build (zf : ModelL.isZFModel) (κ δ : S) (sc : SuccCardL δ κ)
+             (G : S)
              (code : InjCode G (ModelL.isZFModel.𝒫 zf κ) δ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The source `𝒫 κ` is again the internal power set determined by the fixed ZF model. The construction never replaces it by the ambient power set of the underlying set.
+As in the diagonal argument, `𝒫`{.Agda} is the power set operation of `zf`{.Agda}.
 <!--zh-->
-这里的源 `𝒫 κ` 仍是固定 ZF 模型所确定的内部幂集。构造始终不会把它换成底层集合的外围幂集。
+与对角线论证中一样，`𝒫`{.Agda} 是 `zf`{.Agda} 的幂集运算。
 <!--ja-->
-ここで始域となる `𝒫 κ` も、固定した ZF モデルが定める内部の冪集合である。この構成で、それを底の集合の周囲の冪集合に置き換えることはない。
+対角線論法と同じく、`𝒫`{.Agda} は `zf`{.Agda} の冪集合の演算である。
 <!--/-->
 
 ```agda
@@ -571,11 +488,11 @@ The source `𝒫 κ` is again the internal power set determined by the fixed ZF 
 ```
 
 <!--en-->
-The ordinality of the successor is the first component of its record.
+**Lemma** (`ordδ`{.Agda}) The successor cardinal is an ordinal. This is the first component of the record `sc`{.Agda}.
 <!--zh-->
-后继的序数性是其记录的第一分量。
+**引理** (`ordδ`{.Agda}) 后继基数是序数。这是记录 `sc`{.Agda} 的第一分量。
 <!--ja-->
-後続の順序数性は、その記録の最初の成分である。
+**補題** (`ordδ`{.Agda}) 後続基数は順序数である。これはレコード `sc`{.Agda} の第一成分である。
 <!--/-->
 
 ```agda
@@ -584,303 +501,302 @@ The ordinality of the successor is the first component of its record.
 ```
 
 <!--en-->
-The power set is named as the source of the comparison.
+**Construction** (`P`{.Agda} `γG`{.Agda})
+
+- `P`{.Agda} abbreviates `𝒫 κ`{.Agda}, the source of the comparison.
+- `γG`{.Agda} is the environment that lists the graph `G`{.Agda} first and the source second, in which the first three components of the code are read.
 <!--zh-->
-幂集被命名为比较的源。
+**构造** (`P`{.Agda} `γG`{.Agda})
+
+- `P`{.Agda} 是 `𝒫 κ`{.Agda} 的缩写，即比较的源。
+- `γG`{.Agda} 是先列出图 `G`{.Agda}、再列出源的环境，编码的前三个分量在其中读出。
 <!--ja-->
-冪集合が、比較の源として名付けられる。
+**構成** (`P`{.Agda} `γG`{.Agda})
+
+- `P`{.Agda} は `𝒫 κ`{.Agda} の略記であり、比較の源である。
+- `γG`{.Agda} はグラフ `G`{.Agda} を先に、源を後に並べた環境であり、符号の最初の三つの成分はその中で読まれる。
 <!--/-->
 
 ```agda
-  P : SL.S
+  P : S
   P = 𝒫 κ
-```
-
-<!--en-->
-The environment of the graph pairs the graph with the power set.
-<!--zh-->
-图的环境把图与幂集配对。
-<!--ja-->
-グラフの環境は、グラフと冪集合を対にする。
-<!--/-->
-
-```agda
-  γG : Vec SL.S 2
+  γG : Vec S 2
   γG = G ∷ P ∷ []
 ```
 
 <!--en-->
-The range clause of the coding says every value lands in the successor.
+**Construction** (`ranG`{.Agda} `svG`{.Agda})
+
+- `ranG`{.Agda} is the range condition: every value of `G`{.Agda} belongs to `δ`{.Agda}.
+- `svG`{.Agda} is single-valuedness, read by `svAt-out`{.Agda}: if `G`{.Agda} sends `x`{.Agda} to both `y`{.Agda} and `y'`{.Agda}, then `y`{.Agda} and `y'`{.Agda} have the same underlying set.
 <!--zh-->
-编码的值域条款说：每个值都落在后继中。
+**构造** (`ranG`{.Agda} `svG`{.Agda})
+
+- `ranG`{.Agda} 是值域条件：`G`{.Agda} 的每个取值都属于 `δ`{.Agda}。
+- `svG`{.Agda} 是单值性，经 `svAt-out`{.Agda} 读出：若 `G`{.Agda} 把 `x`{.Agda} 同时送到 `y`{.Agda} 与 `y'`{.Agda}，则 `y`{.Agda} 与 `y'`{.Agda} 有相同的底层集合。
 <!--ja-->
-符号の値域の条項は、すべての値が後続の中に着地することを言う。
+**構成** (`ranG`{.Agda} `svG`{.Agda})
+
+- `ranG`{.Agda} は値域の条件であり、`G`{.Agda} のすべての値は `δ`{.Agda} に属する。
+- `svG`{.Agda} は一価性であり、`svAt-out`{.Agda} で読まれる。`G`{.Agda} が `x`{.Agda} を `y`{.Agda} と `y'`{.Agda} の両方に送るなら、`y`{.Agda} と `y'`{.Agda} は基礎となる集合が等しい。
 <!--/-->
 
 ```agda
-  ranG : (x y : SL.S) → Holds G x y → ⟨ y .fst ∈ δ .fst ⟩
+  ranG : (x y : S) → Holds G x y → y .fst ∈ᵗ δ .fst
   ranG = code .snd .snd .snd
-```
-
-<!--en-->
-Single-valuedness concerns one fixed input: if `G` records both `G(x)=y` and `G(x)=y'`, then the underlying sets of `y` and `y'` are equal. This uniqueness will make the type of possible values of `x` a proposition.
-<!--zh-->
-单值性针对同一个固定输入：若 `G` 同时记录 `G(x)=y` 与 `G(x)=y'`，则 `y` 与 `y'` 的底层集合相等。这一唯一性将使 `x` 的可能值所组成的类型成为命题。
-<!--ja-->
-一価性は一つの固定した入力についての性質である。`G` が `G(x)=y` と `G(x)=y'` の両方を記録するなら、`y` と `y'` の底の集合は等しくなる。この一意性により、`x` の可能な値からなる型が命題になる。
-<!--/-->
-
-```agda
-  svG : (x y y' : SL.S) → Holds G x y → Holds G x y' → y .fst ≡ y' .fst
+  svG : (x y y' : S) → Holds G x y → Holds G x y' → y .fst ≡ y' .fst
   svG = svAt-out zero γG (code .fst)
 ```
 
 <!--en-->
-Totality gives a propositionally truncated value witness for every `x ∈ P`. It does not yet choose a value. Shortly, single-valuedness will show that the fibre of possible values is a proposition, which permits elimination of this truncation and yields a locally readable value.
+**Construction** (`valG`{.Agda} `injG`{.Agda})
+
+- `valG`{.Agda} is totality, read by `domAt-in`{.Agda}: every element of the source has a value, as a sheaf existential.
+- `injG`{.Agda} is injectivity, read by `injAt-out`{.Agda}: elements with the same value have the same underlying set.
 <!--zh-->
-全域性为每个 `x ∈ P` 给出经过命题截断的值见证，此时尚未选定一个值。稍后，单值性将证明可能值组成的纤维是命题，从而可以从这层命题截断消去并在局部读出值。
+**构造** (`valG`{.Agda} `injG`{.Agda})
+
+- `valG`{.Agda} 是全域性，经 `domAt-in`{.Agda} 读出：源的每个元素都有取值，以层化存在量化的形式。
+- `injG`{.Agda} 是单射性，经 `injAt-out`{.Agda} 读出：取值相同的元素有相同的底层集合。
 <!--ja-->
-全域性は、各 `x ∈ P` に対して命題的に切り詰められた値の証人を与える。この時点では、値はまだ選ばれていない。すぐ後で一価性から可能な値のファイバーが命題であることを示し、この切り詰めから消去して局所的に値を読み出す。
+**構成** (`valG`{.Agda} `injG`{.Agda})
+
+- `valG`{.Agda} は全域性であり、`domAt-in`{.Agda} で読まれる。源の各要素は、層化存在量化の形で値をもつ。
+- `injG`{.Agda} は単射性であり、`injAt-out`{.Agda} で読まれる。値が等しい要素は、基礎となる集合が等しい。
 <!--/-->
 
 ```agda
-  valG : (x : SL.S) → ⟨ x .fst ∈ P .fst ⟩ → ∥ Σ[ y ∶ SL.S ] Holds G x y ∥₁
+  valG : (x : S) → x .fst ∈ᵗ P .fst → ∥ Σ[ y ∶ S ] Holds G x y ∥♯[ ℓ ]
   valG = domAt-in zero (suc zero) γG (code .snd .fst)
-```
-
-<!--en-->
-The injectivity clause for the coded injection `G` recovers a source member from its value: if two source members have the same recorded value, then their underlying sets are equal.
-<!--zh-->
-编码单射 `G` 的单射性子句由值恢复源端元素：若两个源端元素具有相同的记录值，则它们的底层集合相等。
-<!--ja-->
-符号化された単射 `G` の単射性の条項は、値から始域の要素を復元する。二つの始域の要素が同じ記録値をもつなら、それらの底の集合は等しくなる。
-<!--/-->
-
-```agda
-  injG : (y x x' : SL.S) → Holds G x y → Holds G x' y → x .fst ≡ x' .fst
+  injG : (y x x' : S) → Holds G x y → Holds G x' y → x .fst ≡ x' .fst
   injG = injAt-out zero γG (code .snd .snd .fst)
 ```
 
 <!--en-->
-For a fixed input `x`, any two graph values of `G` must coincide by single-valuedness. Since constructibility proofs are propositions, equality of the underlying values lifts to equality of the complete witnesses. Thus the fibre of possible values is itself a proposition.
+## The pullback order
+
+Two elements of the source are related when both lie in `P`{.Agda}, `G`{.Agda} sends them to some `x`{.Agda} and `y`{.Agda}, and `x`{.Agda} belongs to `y`{.Agda}. The values `x`{.Agda} and `y`{.Agda} are known only as a sheaf existential, so the relation takes values in the null propositions.
+
+**Definition** (`Readₚ`{.Agda}) For `a`{.Agda} and `b`{.Agda}, the truth value `Readₚ a b`{.Agda} is the sheaf existential of two values `x`{.Agda} and `y`{.Agda} with `a`{.Agda} and `b`{.Agda} in `P`{.Agda}, `Holds G a x`{.Agda}, `Holds G b y`{.Agda} and `x`{.Agda} belonging to `y`{.Agda}. It is null by `null∥∥♯`{.Agda}.
 <!--zh-->
-固定输入 `x` 后，`G` 的任意两个图取值都因单值性而相等。由于可构造性证明是命题，底层取值的相等可提升为完整见证的相等。因此，所有可能取值组成的纤维本身也是命题。
+## 拉回的序
+
+源的两个元素相关，当且仅当二者都属于 `P`{.Agda}，`G`{.Agda} 把它们送到某个 `x`{.Agda} 与 `y`{.Agda}，且 `x`{.Agda} 属于 `y`{.Agda}。取值 `x`{.Agda} 与 `y`{.Agda} 只以层化存在量化的方式已知，所以这个关系取值于零化命题。
+
+**定义** (`Readₚ`{.Agda}) 对 `a`{.Agda} 与 `b`{.Agda}，真值 `Readₚ a b`{.Agda} 是两个取值 `x`{.Agda}、`y`{.Agda} 的层化存在量化，其中 `a`{.Agda} 与 `b`{.Agda} 属于 `P`{.Agda}，`Holds G a x`{.Agda}，`Holds G b y`{.Agda}，且 `x`{.Agda} 属于 `y`{.Agda}。由 `null∥∥♯`{.Agda}，它是零化的。
 <!--ja-->
-入力 `x` を固定すると、`G` のグラフが与える任意の二つの値は、一価性によって等しくなる。構成可能性の証明は命題なので、基礎にある値の等しさは証人全体の等しさへ持ち上がる。したがって、可能な値からなるファイバー自身が命題である。
+## 引き戻しの順序
+
+源の二つの要素が関係するのは、両方が `P`{.Agda} に属し、`G`{.Agda} がそれらをある `x`{.Agda} と `y`{.Agda} に送り、`x`{.Agda} が `y`{.Agda} に属するときである。値 `x`{.Agda} と `y`{.Agda} は層化存在量化の形でしか知られていないので、この関係は零化命題に値をとる。
+
+**定義** (`Readₚ`{.Agda}) `a`{.Agda} と `b`{.Agda} について、真理値 `Readₚ a b`{.Agda} は、二つの値 `x`{.Agda}、`y`{.Agda} の層化存在量化であり、`a`{.Agda} と `b`{.Agda} が `P`{.Agda} に属し、`Holds G a x`{.Agda}、`Holds G b y`{.Agda} が成り立ち、`x`{.Agda} が `y`{.Agda} に属する。`null∥∥♯`{.Agda} により、それは零化的である。
 <!--/-->
 
 ```agda
-  isPropVal : (x : SL.S) → isProp (Σ[ y ∶ SL.S ] Holds G x y)
-  isPropVal x (y , h) (y' , h') =
-    Σ≡Prop (λ w → (pr (x .fst) (w .fst) ∈ G .fst) .snd) (S≡ (svG x y y' h h'))
+  Readₚ : S → S → Ω♯⁺ ℓ
+  Readₚ a b = ∥ Σ[ x ∶ S ] Σ[ y ∶ S ]
+                ( a .fst ∈ᵗ P .fst × b .fst ∈ᵗ P .fst
+                × Holds G a x × Holds G b y × x .fst ∈ᵗ y .fst ) ∥♯ₚ[ ℓ ]
+            , null∥∥♯ _
 ```
 
 <!--en-->
-The domain clause initially supplies a value of `G` only under propositional truncation. The preceding uniqueness result makes the target fibre proposition-valued, so the truncation may be eliminated and the unique value used in the rest of the construction. This step uses uniqueness, not a general choice principle.
+**Definition** (`Read`{.Agda}) The type `Read a b`{.Agda} is the underlying type of this truth value.
 <!--zh-->
-定义域子句起初只在命题截断下给出 `G` 的取值。上一步的唯一性使目标纤维取值于命题，因此可以消去截断，并在后续构造中使用这个唯一取值。这一步依赖唯一性，而不是一般的选择原理。
+**定义** (`Read`{.Agda}) 类型 `Read a b`{.Agda} 是这个真值的底层类型。
 <!--ja-->
-定義域の条項が最初に与える `G` の値は、命題的切り詰めの内側にある。直前に示した一意性によって行き先のファイバーは命題値になるので、切り詰めを除去し、その一意な値を以後の構成で使える。この段階で用いるのは一意性であり、一般の選択原理ではない。
+**定義** (`Read`{.Agda}) 型 `Read a b`{.Agda} は、この真理値の基礎型である。
 <!--/-->
 
 ```agda
-  val : (x : SL.S) → ⟨ x .fst ∈ P .fst ⟩ → Σ[ y ∶ SL.S ] Holds G x y
-  val x m = rec₁ (isPropVal x) (λ z → z) (valG x m)
+  Read : S → S → Type (ℓ-suc ℓ)
+  Read a b = ⟨ Readₚ a b ⟩♯
 ```
 
 <!--en-->
-Define `a` to precede `b` when they both belong to `P` and there merely exist graph values `x` and `y` with `G(a)=x`, `G(b)=y` and `x∈y`. Propositional truncation records that suitable images exist without retaining a choice of witnesses.
-<!--zh-->
-定义 `a` 先于 `b`，意思是二者都属于 `P`，并且在命题截断下存在图取值 `x` 与 `y`，满足 `G(a)=x`、`G(b)=y` 及 `x∈y`。命题截断只记录合适的像存在，而不保留对见证的选取。
-<!--ja-->
-`a` が `b` に先行するとは、両者が `P` に属し、`G(a)=x`、`G(b)=y`、`x∈y` を満たすグラフの値 `x` と `y` が命題的切り詰めのもとで存在することだと定める。命題的切り詰めは、適切な像が存在することだけを記録し、証人の選択は保持しない。
-<!--/-->
+To make the relation a set of the constructible universe, we write it as a formula and prove that the formula reads as `Read`{.Agda} in both directions. The formula is evaluated in an environment with five entries. The two existential binders put the images `x`{.Agda} and `y`{.Agda} in front, and behind them come the entries of the environment of the free variables: the second point `B`{.Agda}, the first point `A`{.Agda} and an unused slot `p`{.Agda}.
 
-```agda
-  Read : SL.S → SL.S → Type (ℓ-suc ℓ)
-  Read a b = ∥ Σ[ x ∶ SL.S ] Σ[ y ∶ SL.S ]
-               ( ⟨ a .fst ∈ P .fst ⟩ × ⟨ b .fst ∈ P .fst ⟩
-               × Holds G a x × Holds G b y × ⟨ x .fst ∈ y .fst ⟩ ) ∥₁
-```
-
-<!--en-->
-To express this relation in the object language, the environment places `A`, `B` and their candidate images `x`, `y` where the two applications of `G` can read them. This lets one formula speak simultaneously about `G(A)=x`, `G(B)=y` and `x∈y`.
+**Construction** (`env5`{.Agda}) The environment lists `y`{.Agda}, `x`{.Agda}, `B`{.Agda}, `A`{.Agda} and `p`{.Agda} in this order.
 <!--zh-->
-为了在对象语言中表达这条关系，环境把 `A`、`B` 及其候选像 `x`、`y` 放在两次应用 `G` 都能读取的位置。这样，同一条公式便能同时陈述 `G(A)=x`、`G(B)=y` 与 `x∈y`。
+为了使这个关系成为可构造宇宙的集合，我们把它写成公式，并证明公式在两个方向上都读作 `Read`{.Agda}。公式在带五项的环境中求值。两个存在量词的约束把像 `x`{.Agda} 与 `y`{.Agda} 放在最前面，其后是自由变元环境的各项：第二个点 `B`{.Agda}、第一个点 `A`{.Agda} 和一个不用的槽位 `p`{.Agda}。
+
+**构造** (`env5`{.Agda}) 这个环境依次列出 `y`{.Agda}、`x`{.Agda}、`B`{.Agda}、`A`{.Agda} 与 `p`{.Agda}。
 <!--ja-->
-この関係を対象言語で表すため、環境は `A`、`B` と、その像の候補 `x`、`y` を、`G` の二つの適用から読める位置に置く。これにより、一つの論理式で `G(A)=x`、`G(B)=y`、`x∈y` を同時に述べられる。
+この関係を構成可能宇宙の集合にするために、論理式として書き、その論理式が両方向で `Read`{.Agda} と読めることを証明する。論理式は五つの項目をもつ環境で評価される。二つの存在量化子の束縛が像 `x`{.Agda} と `y`{.Agda} を先頭に置き、その後ろに自由変数の環境の項目が続く。二番目の点 `B`{.Agda}、一番目の点 `A`{.Agda}、使わない枠 `p`{.Agda} である。
+
+**構成** (`env5`{.Agda}) 環境は `y`{.Agda}、`x`{.Agda}、`B`{.Agda}、`A`{.Agda}、`p`{.Agda} をこの順に並べる。
 <!--/-->
 
 ```agda
   private
-    env5 : SL.S → SL.S → SL.S → SL.S → SL.S → Vec SL.S 5
+    env5 : S → S → S → S → S → Vec S 5
     env5 p A B x y = y ∷ x ∷ B ∷ A ∷ p ∷ []
 ```
 
 <!--en-->
-The first adequacy equality identifies the encoded application with the graph statement `Holds G A x`. It is the bridge between the object-language formula and the assertion that `x` is the value assigned to `A` by the coded graph.
+**Lemma** (`b1`{.Agda}) In this environment, satisfaction of the application atom at the positions of `A`{.Agda} and `x`{.Agda} is the statement `Holds G A x`{.Agda}. This is the adequacy `appC-adequate`{.Agda}.
 <!--zh-->
-第一条充分性等式把编码后的应用认同为图陈述 `Holds G A x`。它在对象语言公式与「编码图把 `A` 送到 `x`」这一断言之间建立桥梁。
+**引理** (`b1`{.Agda}) 在这个环境中，位置 `A`{.Agda} 与 `x`{.Agda} 处应用原子的满足关系就是陈述 `Holds G A x`{.Agda}。这是充分性 `appC-adequate`{.Agda}。
 <!--ja-->
-最初の妥当性の等式は、符号化された適用をグラフの主張 `Holds G A x` と同一視する。これは、対象言語の論理式と、符号化されたグラフが `A` を `x` へ送るという主張を結ぶ橋である。
+**補題** (`b1`{.Agda}) この環境で、`A`{.Agda} と `x`{.Agda} の位置での適用原子の充足は、主張 `Holds G A x`{.Agda} である。これは妥当性 `appC-adequate`{.Agda} である。
 <!--/-->
 
 ```agda
-    b1 : (p A B x y : SL.S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc (suc zero))) (suc zero) ⟩
+    b1 : (p A B x y : S)
+       → ⟨ env5 p A B x y ⊨ appC G (suc (suc (suc zero))) (suc zero) ⟩♯
        ≡ Holds G A x
-    b1 p A B x y = cong ⟨_⟩
+    b1 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc (suc zero))) (suc zero) (env5 p A B x y))
 ```
 
 <!--en-->
-The second adequacy equality performs the same translation for `B` and `y`. Together the two equalities allow the pullback relation to be proved either through formula satisfaction or through ordinary statements about the graph of `G`.
+**Lemma** (`b2`{.Agda}) In the same way, satisfaction of the application atom at the positions of `B`{.Agda} and `y`{.Agda} is the statement `Holds G B y`{.Agda}.
 <!--zh-->
-第二条充分性等式对 `B` 与 `y` 作同样的转换。两条等式合在一起，使拉回关系既可通过公式满足来证明，也可通过关于 `G` 的图的通常陈述来证明。
+**引理** (`b2`{.Agda}) 同样，位置 `B`{.Agda} 与 `y`{.Agda} 处应用原子的满足关系就是陈述 `Holds G B y`{.Agda}。
 <!--ja-->
-二つ目の妥当性の等式は、`B` と `y` について同じ変換を行う。二つの等式を合わせることで、引き戻した関係を、論理式の充足からも、`G` のグラフについての通常の主張からも証明できる。
+**補題** (`b2`{.Agda}) 同様に、`B`{.Agda} と `y`{.Agda} の位置での適用原子の充足は、主張 `Holds G B y`{.Agda} である。
 <!--/-->
 
 ```agda
-    b2 : (p A B x y : SL.S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc zero)) zero ⟩ ≡ Holds G B y
-    b2 p A B x y = cong ⟨_⟩
+    b2 : (p A B x y : S)
+       → ⟨ env5 p A B x y ⊨ appC G (suc (suc zero)) zero ⟩♯ ≡ Holds G B y
+    b2 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc zero)) zero (env5 p A B x y))
 ```
 
 <!--en-->
-The defining formula first restricts both endpoints to the internal power set, then quantifies over two model elements that serve as their images. Together with the two application atoms and the membership comparison between the images, this gives a first-order description of a relation on `P`; the relation construction represents that description by a set in `L`.
+**Construction** (`φR`{.Agda}) The formula has three free variables: the second point, the first point and the unused slot, in the order in which `Relation`{.Agda} reads a formula. It first says that both points lie in `P`{.Agda}. The definition is sealed, so the formula is used only through the readings below.
 <!--zh-->
-定义公式先把两个端点限制在内部幂集内，再量化两个模型元素作为它们的像。两条应用原子与两个像之间的成员关系比较合在一起，给出 `P` 上一条关系的一阶描述；关系构造随后把这一描述表示为 `L` 中的集合。
+**构造** (`φR`{.Agda}) 这条公式有三个自由变元：第二个点、第一个点和不用的槽位，次序与 `Relation`{.Agda} 读取公式的次序相同。它先说两个点都属于 `P`{.Agda}。该定义被封装，所以这条公式只通过下面的读法使用。
 <!--ja-->
-定義する論理式は、まず二つの端点を内部冪集合に制限し、続いてそれらの像となる二つのモデル要素を量化する。二つの適用のアトムと、像の間の所属比較を合わせることで、`P` 上の関係の一階的な記述が得られ、関係の構成はその記述を `L` の集合として表す。
+**構成** (`φR`{.Agda}) この論理式は三つの自由変数をもつ。二番目の点、一番目の点、使わない枠であり、`Relation`{.Agda} が論理式を読む順序と同じである。論理式はまず、両方の点が `P`{.Agda} に属することを述べる。定義は封じられているので、この論理式は以下の読みを通してだけ使われる。
 <!--/-->
 
 ```agda
   private
     opaque
-      φR : Formula SL.S 3
+      φR : Formula S 3
       φR = (var (suc zero) ∈̇ con P) ∧̇ ((var zero ∈̇ con P) ∧̇ ∃̇ (∃̇
-        (appC G (suc (suc (suc zero))) (suc zero)
 ```
 
 <!--en-->
-Inside the two existential binders, the remaining clauses say that the witnesses are respectively the `G`-images of the endpoints and that the first image belongs to the second. This is precisely the membership order on `δ` pulled back along `G`.
+It then binds the two images by existential quantifiers and says that `G`{.Agda} sends the first point to the first image and the second point to the second image, and that the first image belongs to the second.
 <!--zh-->
-在两层存在绑定之内，其余子句分别断言两个见证是两端点的 `G` 像，并且第一像属于第二像。这正是沿 `G` 拉回的 `δ` 上的成员关系次序。
+然后它用存在量词约束两个像，并说 `G`{.Agda} 把第一个点送到第一个像，把第二个点送到第二个像，且第一个像属于第二个像。
 <!--ja-->
-二つの存在束縛の内側で、残りの条項は、二つの証人がそれぞれ端点の `G` による像であり、最初の像が二つ目の像に属することを述べる。これはまさに、`δ` 上の所属順序を `G` に沿って引き戻したものである。
+次に、二つの像を存在量化子で束縛し、`G`{.Agda} が一番目の点を一番目の像に、二番目の点を二番目の像に送ること、そして一番目の像が二番目の像に属することを述べる。
 <!--/-->
 
 ```agda
+        (appC G (suc (suc (suc zero))) (suc zero)
           ∧̇ (appC G (suc (suc zero)) zero ∧̇ (var (suc zero) ∈̇ var zero)))))
 ```
 
 <!--en-->
-Reading the formula outward first retains the two image witnesses under propositional truncation. The two adequacy equalities then turn the encoded applications into graph facts, yielding exactly the semantic data in `Read`: endpoint membership, the two values and their membership comparison.
+**Lemma** (`read`{.Agda}) A satisfied `φR`{.Agda} yields `Read a b`{.Agda}. The two existential quantifiers are sheaf existentials, so `bind♯`{.Agda} and `map♯`{.Agda} continue under them. The two application atoms are converted into `Holds G a x`{.Agda} and `Holds G b y`{.Agda} by `b1`{.Agda} and `b2`{.Agda}.
 <!--zh-->
-向外读取公式时，首先把两个像的见证保留在命题截断之下。随后，两条充分性等式把编码应用转换成图事实，恰好得到 `Read` 中的语义数据：端点成员关系、两个取值及二者的成员关系比较。
+**引理** (`read`{.Agda}) 被满足的 `φR`{.Agda} 给出 `Read a b`{.Agda}。两个存在量词是层化存在量化，所以 `bind♯`{.Agda} 与 `map♯`{.Agda} 在它们之下继续。两个应用原子由 `b1`{.Agda} 与 `b2`{.Agda} 转成 `Holds G a x`{.Agda} 与 `Holds G b y`{.Agda}。
 <!--ja-->
-論理式を外向きに読むと、まず二つの像の証人が命題的切り詰めのもとに保たれる。次に、二つの妥当性の等式が符号化された適用をグラフの事実へ変え、`Read` の意味論的データ、すなわち端点の所属、二つの値、その間の所属比較をちょうど与える。
+**補題** (`read`{.Agda}) 満たされた `φR`{.Agda} は `Read a b`{.Agda} を与える。二つの存在量化子は層化存在量化なので、`bind♯`{.Agda} と `map♯`{.Agda} がその下で続ける。二つの適用原子は、`b1`{.Agda} と `b2`{.Agda} によって `Holds G a x`{.Agda} と `Holds G b y`{.Agda} に変わる。
 <!--/-->
 
 ```agda
-      read : (a b p : SL.S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩ → Read a b
-      read a b p (ma , mb , h) = rec₁ squash₁
-        (λ { (x , hx) → map₁ (λ { (y , ha , hb , hxy) → x , y , ma , mb
-          , transport (b1 p a b x y) ha , transport (b2 p a b x y) hb , hxy }) hx }) h
+      read : (a b p : S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯ → Read a b
+      read a b p (ma , mb , h) = bind♯ h
+        (λ { (x , hx) → map♯ (λ { (y , ha , hb , hxy) → x , y , ma , mb
+          , transport (b1 p a b x y) ha , transport (b2 p a b x y) hb , hxy }) hx })
 ```
 
 <!--en-->
-The inward reading transports each host-side fact back through the reversed adequacy equations, filling the existential and application slots to reconstruct the formula satisfaction.
+**Lemma** (`fill`{.Agda}) Conversely, `Read a b`{.Agda} fills the formula. The target is a satisfaction, which is a null proposition, so `rec♯`{.Agda} unwraps the sheaf existential in `Read`{.Agda}. The witnesses `x`{.Agda} and `y`{.Agda} are then repackaged with `∣_∣♯`{.Agda}, and the application atoms are recovered from `b1`{.Agda} and `b2`{.Agda} in the other direction.
 <!--zh-->
-向内读法沿反向的充分性等式把每条宿主侧事实运回，填充存在与应用槽位以重建公式满足。
+**引理** (`fill`{.Agda}) 反过来，`Read a b`{.Agda} 填满这条公式。目标是满足关系，它是零化命题，所以 `rec♯`{.Agda} 拆开 `Read`{.Agda} 中的层化存在量化。见证 `x`{.Agda} 与 `y`{.Agda} 随后由 `∣_∣♯`{.Agda} 重新打包，应用原子沿相反方向由 `b1`{.Agda} 与 `b2`{.Agda} 恢复。
 <!--ja-->
-内向きの読み出しは、逆向きの妥当性の等式に沿って、それぞれのホスト側の事実を運び戻し、存在量化子と適用の枠を満たして、論理式の充足を再構築する。
+**補題** (`fill`{.Agda}) 逆に、`Read a b`{.Agda} は論理式を満たす。ゴールは充足であり、零化命題なので、`rec♯`{.Agda} が `Read`{.Agda} の層化存在量化を開く。証人 `x`{.Agda} と `y`{.Agda} は `∣_∣♯`{.Agda} で包み直され、適用原子は `b1`{.Agda} と `b2`{.Agda} を逆向きに使って回復される。
 <!--/-->
 
 ```agda
-      fill : (a b p : SL.S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩
-      fill a b p = rec₁ (((b ∷ a ∷ p ∷ []) ⊨ φR) .snd)
+      fill : (a b p : S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯
+      fill a b p = rec♯ (((b ∷ a ∷ p ∷ []) ⊨ φR) .fst) (((b ∷ a ∷ p ∷ []) ⊨ φR) .snd)
         (λ { (x , y , ma , mb , ha , hb , hxy) → ma , mb , ∣ x , ∣ y
           , transport (sym (b1 p a b x y)) ha
-          , transport (sym (b2 p a b x y)) hb , hxy ∣₁ ∣₁ })
+          , transport (sym (b2 p a b x y)) hb , hxy ∣♯ ∣♯ })
 ```
 
 <!--en-->
-The bounded-relation construction now turns this definable predicate into an actual relation set in `L`. The two readings proved above ensure that membership in the coded relation has exactly the intended truncated content `Read`.
+**Construction** (`Pullback`{.Agda}) The module `Relation`{.Agda} carves a relation set from the pair bound of `P`{.Agda} and `P`{.Agda}, given the formula `φR`{.Agda}, the predicate `Readₚ`{.Agda} and the two readings. This is separation for an arbitrary formula, so it consumes null resizing.
 <!--zh-->
-有界关系构造现在把这个可定义谓词化为 `L` 中实际的关系集合。上面证明的两个方向保证，编码关系中的成员关系恰好具有 `Read` 所表达的命题截断内容。
+**构造** (`Pullback`{.Agda}) 模块 `Relation`{.Agda} 在 `P`{.Agda} 与 `P`{.Agda} 的有序对界中雕出一个关系集合，所用的数据是公式 `φR`{.Agda}、谓词 `Readₚ`{.Agda} 与两个读法。这是对任意公式的分离，因此用到零化命题降级。
 <!--ja-->
-有界関係の構成は、この定義可能な述語を `L` にある実際の関係集合へ変える。上で示した二方向の読み替えにより、符号化された関係への所属は、`Read` が表す命題的に切り詰められた内容とちょうど一致する。
+**構成** (`Pullback`{.Agda}) モジュール `Relation`{.Agda} は、公式 `φR`{.Agda}、述語 `Readₚ`{.Agda}、二つの読みを与えて、`P`{.Agda} と `P`{.Agda} の順序対の上界から関係の集合を切り出す。これは任意の論理式に対する分出なので、零化命題リサイズを使う。
 <!--/-->
 
 ```agda
-    module Pullback = Relation P P φR (λ a b → Read a b , squash₁) read fill
+    module Pullback = Relation P P φR Readₚ read fill
 ```
 
 <!--en-->
-For the converse reading, the two adequacy equalities turn the graph facts `Holds G A x` and `Holds G B y` back into application atoms. Packaging `x` and `y` as the two existential witnesses then reconstructs satisfaction of the defining formula.
+**Definition** (`R`{.Agda}) The pulled-back relation, as an element of `S`{.Agda}, is the relation set `Pullback.rel`{.Agda}.
 <!--zh-->
-在反方向读取中，两条充分性等式把图事实 `Holds G A x` 与 `Holds G B y` 转回应用原子。再把 `x` 与 `y` 封装为两层存在量词的见证，便重建定义公式的满足。
+**定义** (`R`{.Agda}) 拉回的关系，作为 `S`{.Agda} 的元素，就是关系集合 `Pullback.rel`{.Agda}。
 <!--ja-->
-逆向きに読むときは、二つの妥当性の等式によって、グラフの事実 `Holds G A x` と `Holds G B y` を適用のアトムへ戻す。続いて `x` と `y` を二つの存在量化の証人としてまとめると、定義論理式の充足が再構成される。
+**定義** (`R`{.Agda}) 引き戻した関係は、`S`{.Agda} の要素として、関係の集合 `Pullback.rel`{.Agda} である。
 <!--/-->
 
 ```agda
-  R : SL.S
+  R : S
   R = Pullback.rel
 ```
 
 <!--en-->
-An entry of `R` can be read back as the truncated data defining the pullback: the two endpoints lie in the power set, they have `G`-images, and the first image belongs to the second.
+**Lemma** (`R-out`{.Agda}) An entry of `R`{.Agda} reads as `Read a b`{.Agda}. This is the reading `pair-out`{.Agda} of the relation module.
 <!--zh-->
-从 `R` 的一条关系项可以读回定义拉回关系的命题截断数据：两个端点属于幂集，它们具有 `G` 像，并且第一像属于第二像。
+**引理** (`R-out`{.Agda}) `R`{.Agda} 的一个条目读作 `Read a b`{.Agda}。这是关系模块的读法 `pair-out`{.Agda}。
 <!--ja-->
-`R` の一つの関係項から、引き戻しを定義する命題的に切り詰められたデータを読み戻せる。すなわち、二つの端点は冪集合に属し、それぞれ `G` による像をもち、最初の像は二つ目の像に属する。
+**補題** (`R-out`{.Agda}) `R`{.Agda} の項目は `Read a b`{.Agda} と読める。これは関係のモジュールの読み `pair-out`{.Agda} である。
 <!--/-->
 
 ```agda
-  R-out : (a b : SL.S) → Holds R a b → Read a b
+  R-out : (a b : S) → Holds R a b → Read a b
   R-out = Pullback.pair-out
 ```
 
 <!--en-->
-The inward reading constructs the relation entry from the two endpoint memberships, the two `G`-image facts and the membership between the images.
+**Lemma** (`R-in`{.Agda}) Conversely, if `a`{.Agda} and `b`{.Agda} lie in `P`{.Agda}, `G`{.Agda} sends them to `x`{.Agda} and `y`{.Agda}, and `x`{.Agda} belongs to `y`{.Agda}, then `a`{.Agda} and `b`{.Agda} are related by `R`{.Agda}. The data are packaged into `Read a b`{.Agda} and passed to `Pullback.into`{.Agda}.
 <!--zh-->
-向内读式由两个端点成员关系、两条 `G` 像事实及二像间的成员关系构造关系条目。
+**引理** (`R-in`{.Agda}) 反过来，若 `a`{.Agda} 与 `b`{.Agda} 属于 `P`{.Agda}，`G`{.Agda} 把它们送到 `x`{.Agda} 与 `y`{.Agda}，且 `x`{.Agda} 属于 `y`{.Agda}，则 `a`{.Agda} 与 `b`{.Agda} 由 `R`{.Agda} 相关。这些数据被打包成 `Read a b`{.Agda}，交给 `Pullback.into`{.Agda}。
 <!--ja-->
-内向きの読み出しは、二つの端点の所属、`G` の像の二つの事実、そして像の間の所属から、関係の項目を作る。
+**補題** (`R-in`{.Agda}) 逆に、`a`{.Agda} と `b`{.Agda} が `P`{.Agda} に属し、`G`{.Agda} がそれらを `x`{.Agda} と `y`{.Agda} に送り、`x`{.Agda} が `y`{.Agda} に属するなら、`a`{.Agda} と `b`{.Agda} は `R`{.Agda} で関係する。データは `Read a b`{.Agda} にまとめられ、`Pullback.into`{.Agda} に渡される。
 <!--/-->
 
 ```agda
-  R-in : (a b x y : SL.S) → ⟨ a .fst ∈ P .fst ⟩ → ⟨ b .fst ∈ P .fst ⟩
-       → Holds G a x → Holds G b y → ⟨ x .fst ∈ y .fst ⟩ → Holds R a b
-  R-in a b x y ma mb ha hb hxy = Pullback.into a b ma mb ∣ x , y , ma , mb , ha , hb , hxy ∣₁
+  R-in : (a b x y : S) → a .fst ∈ᵗ P .fst → b .fst ∈ᵗ P .fst
+       → Holds G a x → Holds G b y → x .fst ∈ᵗ y .fst → Holds R a b
+  R-in a b x y ma mb ha hb hxy = Pullback.into a b ma mb ∣ x , y , ma , mb , ha , hb , hxy ∣♯
 ```
 
 <!--en-->
-Every entry of the coded relation has endpoints in `P`. The proof reads its truncated witnesses and discards the image data, retaining only the two endpoint-membership facts; this elimination is allowed because their product is a proposition.
+**Lemma** (`Rsub`{.Agda}) Both endpoints of an entry of `R`{.Agda} lie in `P`{.Agda}. The conclusion is a null proposition, so the sheaf existential in `Read`{.Agda} can be opened, and only the two memberships in `P`{.Agda} are kept.
 <!--zh-->
-编码关系的每条关系项，其两个端点都属于 `P`。证明读取命题截断下的见证，舍去像的数据，只保留两条端点成员关系事实；由于二者的积是命题，这样消去命题截断是允许的。
+**引理** (`Rsub`{.Agda}) `R`{.Agda} 的每个条目的两个端点都属于 `P`{.Agda}。结论是零化命题，所以可以拆开 `Read`{.Agda} 中的层化存在量化，只保留两个属于 `P`{.Agda} 的证明。
 <!--ja-->
-符号化された関係の各項目では、二つの端点がとも `P` に属する。証明は命題的切り詰めのもとにある証人を読み、像のデータを捨てて、二つの端点の所属だけを残す。その積は命題なので、この切り詰めの除去が許される。
+**補題** (`Rsub`{.Agda}) `R`{.Agda} の項目の両端点は `P`{.Agda} に属する。結論は零化命題なので、`Read`{.Agda} の層化存在量化を開くことができ、`P`{.Agda} への二つの帰属だけが残る。
 <!--/-->
 
 ```agda
-  Rsub : (a b : SL.S) → Holds R a b
-       → ⟨ a .fst ∈ P .fst ⟩ × ⟨ b .fst ∈ P .fst ⟩
-  Rsub a b h = rec₁
-    (isProp× ((a .fst ∈ P .fst) .snd) ((b .fst ∈ P .fst) .snd))
+  Rsub : (a b : S) → Holds R a b
+       → (a .fst ∈ᵗ P .fst) × (b .fst ∈ᵗ P .fst)
+  Rsub a b h = rec♯ (((a .fst ∈ P .fst) ∧̃ (b .fst ∈ P .fst)) .fst)
+    (((a .fst ∈ P .fst) ∧̃ (b .fst ∈ P .fst)) .snd)
     (λ { (_ , _ , ma , mb , _) → ma , mb })
 ```
 
 <!--en-->
-Applying the outward reading supplies the witnesses needed by the extraction. Eliminating their truncation is legitimate because the conclusion, the pair of endpoint-membership propositions, is itself a proposition.
+The reading `R-out a b h`{.Agda} of the given entry is the last argument.
 <!--zh-->
-应用向外读法即可取得提取所需的见证。由于结论是两个端点成员关系命题组成的命题，对这些见证的命题截断作消去是合法的。
+最后一个参数是给定条目的读法 `R-out a b h`{.Agda}。
 <!--ja-->
-外向きの読み出しを適用すると、抽出に必要な証人が得られる。その切り詰めを除去できるのは、結論である二つの端点の所属命題の組もまた命題だからである。
+最後の引数は、与えられた項目の読み `R-out a b h`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -888,64 +804,89 @@ Applying the outward reading supplies the witnesses needed by the extraction. El
 ```
 
 <!--en-->
-The order-type construction replaces members of `P` by a small presented domain `Dom`. Its relation `a ≺ b` records exactly the coded fact that the represented members are related by `R`; the following proof can therefore study the pullback order on indices and later collapse it.
+## Collapsing the pulled-back order
+
+The module `Code`{.Agda} of the order-type construction collapses a relation set of the constructible universe that lives on a set. Here the set is `P`{.Agda} and the relation set is `R`{.Agda}, with `Rsub`{.Agda} certifying that `R`{.Agda} lives on `P`{.Agda}. The module presents `P`{.Agda} by its small domain `Dom`{.Agda} with the embedding `up`{.Agda} into `S`{.Agda}. It defines the order `a ≺ b`{.Agda} on `Dom`{.Agda}, which holds when `R`{.Agda} relates `up a`{.Agda} and `up b`{.Agda}. From a well-founded transitive order it constructs the Mostowski collapse `col`{.Agda}, the ordinal `col b`{.Agda} for every index `b`{.Agda}, and the set `otL`{.Agda} of all collapse values. The graph of the collapse is a coded injection of `P`{.Agda} into `otL`{.Agda} when the order is trichotomous. We have to show that the pulled-back order has the three properties.
+
+**Construction** (`OT`{.Agda}) We open the order-type construction at `P`{.Agda}, `R`{.Agda} and `Rsub`{.Agda}.
 <!--zh-->
-序型构造用一个小的呈现域 `Dom` 表示 `P` 的元素。关系 `a ≺ b` 恰好记录相应元素被 `R` 关联这一编码事实；因此，后续证明可以在索引上研究拉回序，并最终将其塌缩。
+## 塌缩拉回的序
+
+序型构造的模块 `Code`{.Agda} 塌缩一个定义在某集合上的、可构造宇宙中的关系集合。这里集合是 `P`{.Agda}，关系集合是 `R`{.Agda}，`Rsub`{.Agda} 保证 `R`{.Agda} 定义在 `P`{.Agda} 上。该模块用它的小定义域 `Dom`{.Agda} 来呈现 `P`{.Agda}，嵌入 `up`{.Agda} 把它送入 `S`{.Agda}。它在 `Dom`{.Agda} 上定义序 `a ≺ b`{.Agda}，当 `R`{.Agda} 把 `up a`{.Agda} 与 `up b`{.Agda} 相联时它成立。由良基而传递的序，它构造 Mostowski 塌缩 `col`{.Agda}，即每个指标 `b`{.Agda} 对应的序数 `col b`{.Agda}，以及全体塌缩值的集合 `otL`{.Agda}。当序满足三分律时，塌缩的图是 `P`{.Agda} 到 `otL`{.Agda} 的编码单射。我们要证明拉回的序具有这三条性质。
+
+**构造** (`OT`{.Agda}) 我们在 `P`{.Agda}、`R`{.Agda} 与 `Rsub`{.Agda} 处打开序型构造。
 <!--ja-->
-順序型の構成は、`P` の要素を小さい提示領域 `Dom` で表す。関係 `a ≺ b` は、表された要素どうしが `R` で関係づけられるという符号化された事実をちょうど記録する。そこで以下では、添字上の引き戻し順序を調べ、のちにそれを崩壊できる。
+## 引き戻した順序の崩壊
+
+順序型の構成のモジュール `Code`{.Agda} は、ある集合の上にある構成可能宇宙の関係の集合を崩壊させる。ここで集合は `P`{.Agda}、関係の集合は `R`{.Agda} であり、`Rsub`{.Agda} が `R`{.Agda} が `P`{.Agda} の上にあることを保証する。このモジュールは `P`{.Agda} を小さな定義域 `Dom`{.Agda} で提示し、埋め込み `up`{.Agda} が `S`{.Agda} へ送る。`Dom`{.Agda} の上に順序 `a ≺ b`{.Agda} を定め、これは `R`{.Agda} が `up a`{.Agda} と `up b`{.Agda} を関係づけるときに成り立つ。整礎で推移的な順序から、各添字 `b`{.Agda} に順序数 `col b`{.Agda} を与える Mostowski 崩壊 `col`{.Agda} と、崩壊の値すべての集合 `otL`{.Agda} を構成する。順序が三分律を満たすとき、崩壊のグラフは `P`{.Agda} から `otL`{.Agda} への符号化された単射になる。引き戻した順序がこの三つの性質をもつことを示さなければならない。
+
+**構成** (`OT`{.Agda}) 順序型の構成を `P`{.Agda}、`R`{.Agda}、`Rsub`{.Agda} で開く。
 <!--/-->
 
 ```agda
   module OT = Code P R Rsub
-    using ( Dom; Dom≡; toDom; up; up-mem; up-toDom; ↪; _≺_; ≺-in; ≺-out
-          ; module Conjuncts )
+    using ( Dom; Dom≡; toDom; up; up-mem; up-toDom; ↪; _≺_; ≺-in; ≺-out; module Conjuncts )
 ```
 
 <!--en-->
-For an index `b` in this domain, let `v b` be the unique value that `G` assigns to the represented member of `P`. The next steps show that these representatives are ordinals below `δ`.
+**Construction** (`val`{.Agda}) Every element of `P`{.Agda} has an actual value under `G`{.Agda}, not only a sheaf existential of values. By `svG`{.Agda}, at most one value satisfies `Holds G x y`{.Agda}, and the condition is a null proposition. The carrier `S`{.Agda} is a sheaf (`isSheafL`{.Agda}), so `extract`{.Agda} turns the sheaf existential `valG x m`{.Agda} into a value. The definition is sealed.
 <!--zh-->
-对这个域中的索引 `b`，令 `v b` 为 `G` 赋给其所表示的 `P` 元素的唯一取值。接下来将证明这些代表都是 `δ` 以下的序数。
+**构造** (`val`{.Agda}) `P`{.Agda} 的每个元素在 `G`{.Agda} 下都有一个实际的取值，而不只是取值的层化存在量化。由 `svG`{.Agda}，至多一个取值满足 `Holds G x y`{.Agda}，且这个条件是零化命题。载体 `S`{.Agda} 是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})，所以 `extract`{.Agda} 把层化存在量化 `valG x m`{.Agda} 变成一个取值。该定义被封装。
 <!--ja-->
-この領域の添字 `b` に対し、`v b` を、`b` が表す `P` の要素へ `G` が割り当てる一意な値とする。次に、これらの代表が `δ` より下の順序数であることを示す。
+**構成** (`val`{.Agda}) `P`{.Agda} の各要素は、値の層化存在量化だけでなく、`G`{.Agda} のもとで実際の値をもつ。`svG`{.Agda} により、`Holds G x y`{.Agda} を満たす値は高々一つであり、この条件は零化命題である。台 `S`{.Agda} は層 (`isSheafL`{.Agda}) なので、`extract`{.Agda} が層化存在量化 `valG x m`{.Agda} を一つの値に変える。定義は封じられている。
 <!--/-->
 
 ```agda
-  v : OT.Dom → SL.S
-  v b = (val (OT.up b) (OT.up-mem b)) .fst
+  opaque
+    val : (x : S) → x .fst ∈ᵗ P .fst → Σ[ y ∶ S ] Holds G x y
+    val x m = extract isSheafL (λ y → ((pr (x .fst) (y .fst)) ∈ G .fst) .fst)
+      (λ y → ((pr (x .fst) (y .fst)) ∈ G .fst) .snd)
+      (λ y y' h h' → L≡ (svG x y y' h h')) (valG x m)
 ```
 
 <!--en-->
-The second component of the chosen value records the corresponding graph fact `Holds G (up b) (v b)`. It will connect comparisons among the representatives with entries of the pulled-back relation.
+**Construction** (`v`{.Agda} `v-holds`{.Agda})
+
+- `v`{.Agda} sends an index `b`{.Agda} of `Dom`{.Agda} to the value of `G`{.Agda} at the element `up b`{.Agda}.
+- `v-holds`{.Agda} records that `G`{.Agda} sends `up b`{.Agda} to `v b`{.Agda}.
 <!--zh-->
-所取值的第二分量记录相应的图事实 `Holds G (up b) (v b)`。它将把代表之间的比较与拉回关系中的关系项连接起来。
+**构造** (`v`{.Agda} `v-holds`{.Agda})
+
+- `v`{.Agda} 把 `Dom`{.Agda} 的指标 `b`{.Agda} 送到 `G`{.Agda} 在元素 `up b`{.Agda} 处的取值。
+- `v-holds`{.Agda} 记录 `G`{.Agda} 把 `up b`{.Agda} 送到 `v b`{.Agda}。
 <!--ja-->
-選んだ値の第二成分は、対応するグラフの事実 `Holds G (up b) (v b)` を記録する。これは、代表どうしの比較を引き戻した関係の項目へ結びつける。
+**構成** (`v`{.Agda} `v-holds`{.Agda})
+
+- `v`{.Agda} は `Dom`{.Agda} の添字 `b`{.Agda} を、要素 `up b`{.Agda} での `G`{.Agda} の値に送る。
+- `v-holds`{.Agda} は、`G`{.Agda} が `up b`{.Agda} を `v b`{.Agda} に送ることを記録する。
 <!--/-->
 
 ```agda
-  v-holds : (b : OT.Dom) → Holds G (OT.up b) (v b)
-  v-holds b = (val (OT.up b) (OT.up-mem b)) .snd
+    v : OT.Dom → S
+    v b = (val (OT.up b) (OT.up-mem b)) .fst
+    v-holds : (b : OT.Dom) → Holds G (OT.up b) (v b)
+    v-holds b = (val (OT.up b) (OT.up-mem b)) .snd
 ```
 
 <!--en-->
-Every value of `G` belongs to the successor cardinal `δ`, by the range clause of the injection code. This places all representatives inside one ordinal, where membership comparisons and ordinal trichotomy are available.
+**Lemma** (`v∈δ`{.Agda}) Every value `v b`{.Agda} belongs to the successor cardinal `δ`{.Agda}, by the range condition `ranG`{.Agda}.
 <!--zh-->
-由单射码的值域子句，`G` 的每个取值都属于后继基数 `δ`。因此，所有代表都位于同一个序数内，可以在其中使用成员关系比较与序数三歧性。
+**引理** (`v∈δ`{.Agda}) 由值域条件 `ranG`{.Agda}，每个取值 `v b`{.Agda} 都属于后继基数 `δ`{.Agda}。
 <!--ja-->
-単射の符号の値域の条項により、`G` の各値は後続基数 `δ` に属する。したがって、すべての代表が一つの順序数の中にあり、そこで所属による比較と順序数の三分法を用いられる。
+**補題** (`v∈δ`{.Agda}) 値域の条件 `ranG`{.Agda} により、各値 `v b`{.Agda} は後続基数 `δ`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  v∈δ : (b : OT.Dom) → ⟨ (v b) .fst ∈ δ .fst ⟩
+  v∈δ : (b : OT.Dom) → (v b) .fst ∈ᵗ δ .fst
   v∈δ b = ranG (OT.up b) (v b) (v-holds b)
 ```
 
 <!--en-->
-Each `G`-value is an ordinal, inherited from the ordinality of `δ`.
+**Lemma** (`ord-v`{.Agda}) Every value `v b`{.Agda} is an ordinal, because it is an element of the ordinal `δ`{.Agda} (`mem-ord`{.Agda}). Ordinals are compared by membership, which is what turns `v`{.Agda} into a transfer of the order from `δ`{.Agda} to `Dom`{.Agda}.
 <!--zh-->
-每个 `G` 取值是序数，承继自 `δ` 的序数性。
+**引理** (`ord-v`{.Agda}) 每个取值 `v b`{.Agda} 都是序数，因为它是序数 `δ`{.Agda} 的元素 (`mem-ord`{.Agda})。序数之间按成员关系比较，这使 `v`{.Agda} 成为把序从 `δ`{.Agda} 转移到 `Dom`{.Agda} 的映射。
 <!--ja-->
-それぞれの `G` の値は順序数である。`δ` の順序数性から受け継がれる。
+**補題** (`ord-v`{.Agda}) 各値 `v b`{.Agda} は順序数である。順序数 `δ`{.Agda} の要素だからである (`mem-ord`{.Agda})。順序数は帰属で比較され、これが `v`{.Agda} を `δ`{.Agda} から `Dom`{.Agda} への順序の移送にする。
 <!--/-->
 
 ```agda
@@ -954,27 +895,38 @@ Each `G`-value is an ordinal, inherited from the ordinality of `δ`.
 ```
 
 <!--en-->
-The forward comparison turns a predecessor step in the pulled-back relation into membership between the two representative ordinals. Reading the relation entry gives two possible image witnesses; single-valuedness of `G` identifies them with the fixed values `v a` and `v b`.
+**Lemma** (`≺-fwd`{.Agda}) If `a ≺ b`{.Agda}, then `v a`{.Agda} belongs to `v b`{.Agda}.
 <!--zh-->
-向前比较把拉回关系中的一步前驱关系转化为两个代表序数之间的成员关系。读取关系条目会得到两个像见证；`G` 的单值性把它们分别认同为固定取值 `v a` 与 `v b`。
+**引理** (`≺-fwd`{.Agda}) 若 `a ≺ b`{.Agda}，则 `v a`{.Agda} 属于 `v b`{.Agda}。
 <!--ja-->
-前向きの比較は、引き戻された関係の一つの先行段階を、二つの代表順序数の間の所属へ移す。関係の項目を読むと二つの像の証人が得られ、`G` の一価性によって、それぞれが固定した値 `v a` と `v b` に同一視される。
+**補題** (`≺-fwd`{.Agda}) `a ≺ b`{.Agda} なら、`v a`{.Agda} は `v b`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  ≺-fwd : (a b : OT.Dom) → a OT.≺ b → ⟨ (v a) .fst ∈ (v b) .fst ⟩
-  ≺-fwd a b k = rec₁ (((v a) .fst ∈ (v b) .fst) .snd)
+  ≺-fwd : (a b : OT.Dom) → a OT.≺ b → (v a) .fst ∈ᵗ (v b) .fst
+```
+
+<!--en-->
+**Proof** The relation `a ≺ b`{.Agda} gives an entry of `R`{.Agda}, and `R-out`{.Agda} reads it as images `x`{.Agda} and `y`{.Agda} of `up a`{.Agda} and `up b`{.Agda} with `x`{.Agda} belonging to `y`{.Agda}. The goal is a membership, a null proposition, so `rec♯`{.Agda} unwraps the sheaf existential. By single-valuedness `svG`{.Agda}, the image `x`{.Agda} is `v a`{.Agda}.
+<!--zh-->
+**证明** 关系 `a ≺ b`{.Agda} 给出 `R`{.Agda} 的一个条目，`R-out`{.Agda} 把它读作 `up a`{.Agda} 与 `up b`{.Agda} 的像 `x`{.Agda} 与 `y`{.Agda}，且 `x`{.Agda} 属于 `y`{.Agda}。目标是成员关系，它是零化命题，所以 `rec♯`{.Agda} 拆开层化存在量化。由单值性 `svG`{.Agda}，像 `x`{.Agda} 就是 `v a`{.Agda}。
+<!--ja-->
+**証明** 関係 `a ≺ b`{.Agda} は `R`{.Agda} の項目を与え、`R-out`{.Agda} がそれを `up a`{.Agda} と `up b`{.Agda} の像 `x`{.Agda} と `y`{.Agda} で `x`{.Agda} が `y`{.Agda} に属するものと読む。ゴールは帰属であり、零化命題なので、`rec♯`{.Agda} が層化存在量化を開く。一価性 `svG`{.Agda} により、像 `x`{.Agda} は `v a`{.Agda} である。
+<!--/-->
+
+```agda
+  ≺-fwd a b k = rec♯ (((v a) .fst ∈ (v b) .fst) .fst) (((v a) .fst ∈ (v b) .fst) .snd)
     (λ { (x , y , _ , _ , ha , hb , hxy) →
-      subst2 (λ s t → ⟨ s ∈ t ⟩)
+      subst2 (λ s t → s ∈ᵗ t)
         (svG (OT.up a) x (v a) ha (v-holds a))
 ```
 
 <!--en-->
-The two single-valuedness equalities replace the image witnesses read from `R` by the fixed representatives `v a` and `v b`. Transporting `x∈y` along both equalities yields the required comparison `v a ∈ v b`.
+Likewise the image `y`{.Agda} is `v b`{.Agda}, and transporting the membership of `x`{.Agda} in `y`{.Agda} along the two equations gives the claim. The last argument is the reading of the entry given by `≺-out`{.Agda}.
 <!--zh-->
-两条单值性等式把从 `R` 读出的像见证分别换成固定代表 `v a` 与 `v b`。沿这两条等式搬运 `x∈y`，便得到所需比较 `v a ∈ v b`。
+同样，像 `y`{.Agda} 就是 `v b`{.Agda}，沿这两个等式搬运 `x`{.Agda} 属于 `y`{.Agda}，即得所证。最后一个参数是 `≺-out`{.Agda} 给出的条目的读法。
 <!--ja-->
-二つの一価性の等式により、`R` から読み出した像の証人を、固定した代表 `v a` と `v b` にそれぞれ置き換える。`x∈y` を両方の等式に沿って輸送すると、必要な比較 `v a ∈ v b` が得られる。
+同様に像 `y`{.Agda} は `v b`{.Agda} であり、`x`{.Agda} が `y`{.Agda} に属することを二つの等式に沿って輸送すれば主張が得られる。最後の引数は、`≺-out`{.Agda} が与える項目の読みである。
 <!--/-->
 
 ```agda
@@ -983,171 +935,266 @@ The two single-valuedness equalities replace the image witnesses read from `R` b
 ```
 
 <!--en-->
-The backward comparison constructs the pulled-back relation from the membership of the two representative ordinals, by reintroducing the two graph facts and the membership between their images.
+**Lemma** (`≺-bwd`{.Agda}) Conversely, if `v a`{.Agda} belongs to `v b`{.Agda}, then `a ≺ b`{.Agda}.
 <!--zh-->
-向后比较由两个代表序数的成员关系重新引入两条图事实及二像间的成员关系，构造拉回关系。
+**引理** (`≺-bwd`{.Agda}) 反过来，若 `v a`{.Agda} 属于 `v b`{.Agda}，则 `a ≺ b`{.Agda}。
 <!--ja-->
-後ろ向きの比較は、二つの代表の順序数の所属から、引き戻された関係を構成する。二つのグラフの事実と、像の間の所属を、改めて導入することによるものである。
+**補題** (`≺-bwd`{.Agda}) 逆に、`v a`{.Agda} が `v b`{.Agda} に属するなら、`a ≺ b`{.Agda} である。
 <!--/-->
 
 ```agda
-  ≺-bwd : (a b : OT.Dom) → ⟨ (v a) .fst ∈ (v b) .fst ⟩ → a OT.≺ b
+  ≺-bwd : (a b : OT.Dom) → (v a) .fst ∈ᵗ (v b) .fst → a OT.≺ b
+```
+
+<!--en-->
+**Proof** The lemma `R-in`{.Agda}, applied with the images `v a`{.Agda} and `v b`{.Agda}, the memberships `up-mem`{.Agda} and the facts `v-holds`{.Agda}, relates `up a`{.Agda} and `up b`{.Agda} in `R`{.Agda}. Then `≺-in`{.Agda} turns this into `a ≺ b`{.Agda}.
+<!--zh-->
+**证明** 引理 `R-in`{.Agda} 取像 `v a`{.Agda} 与 `v b`{.Agda}、成员关系 `up-mem`{.Agda} 以及事实 `v-holds`{.Agda}，使 `up a`{.Agda} 与 `up b`{.Agda} 在 `R`{.Agda} 中相关。然后 `≺-in`{.Agda} 把它变成 `a ≺ b`{.Agda}。
+<!--ja-->
+**証明** 補題 `R-in`{.Agda} を、像 `v a`{.Agda} と `v b`{.Agda}、帰属 `up-mem`{.Agda}、事実 `v-holds`{.Agda} に適用すると、`up a`{.Agda} と `up b`{.Agda} は `R`{.Agda} で関係する。続いて `≺-in`{.Agda} がこれを `a ≺ b`{.Agda} に変える。
+<!--/-->
+
+```agda
   ≺-bwd a b h = OT.≺-in a b
     (R-in (OT.up a) (OT.up b) (v a) (v b)
       (OT.up-mem a) (OT.up-mem b) (v-holds a) (v-holds b) h)
 ```
 
 <!--en-->
-To prove well-foundedness, fix a hierarchy element `u` and consider every domain index whose representative value is `u`. The predicate `Pacc u` asks that each such index be accessible in the pullback order, setting up induction on ambient membership.
+## The collapse is an ordinal
+
+Transferring the order from `δ`{.Agda} to `Dom`{.Agda} gives the three properties that the collapse needs. Well-foundedness comes from the foundation of the cumulative hierarchy, transitivity from the transitivity of `δ`{.Agda}, and trichotomy from the trichotomy of ordinals.
+
+**Lemma** (`wf`{.Agda}) The order `≺`{.Agda} is well founded in the sheafified sense: every index is accessible. We use the module `WD`{.Agda} of sheafified accessibility for `≺`{.Agda}. An index is accessible when all its predecessors are, and accessibility can be glued along irrefutable propositions.
 <!--zh-->
-为证明良基性，固定一个层级元素 `u`，并考察代表值为 `u` 的所有域索引。谓词 `Pacc u` 要求每个这样的索引在拉回序中可达，从而为对外围成员关系作归纳做好准备。
+## 塌缩是序数
+
+把序从 `δ`{.Agda} 转移到 `Dom`{.Agda}，得到塌缩所需的三条性质。良基性来自累积层级的基础公理，传递性来自 `δ`{.Agda} 的传递性，三分律来自序数的三分律。
+
+**引理** (`wf`{.Agda}) 序 `≺`{.Agda} 在层化的意义下是良基的：每个指标都是可及的。我们使用 `≺`{.Agda} 的层化可及性模块 `WD`{.Agda}。一个指标是可及的，当且仅当它的所有前驱都是可及的；可及性可以沿不可反驳命题粘合。
 <!--ja-->
-整礎性を示すため、階層の要素 `u` を固定し、代表の値が `u` であるすべての領域の添字を考える。述語 `Pacc u` は、その各添字が引き戻し順序でアクセス可能であることを要求し、周囲の所属関係に関する帰納を準備する。
+## 崩壊は順序数である
+
+順序を `δ`{.Agda} から `Dom`{.Agda} へ移すと、崩壊が必要とする三つの性質が得られる。整礎性は累積階層の基礎の公理から、推移性は `δ`{.Agda} の推移性から、三分律は順序数の三分律から従う。
+
+**補題** (`wf`{.Agda}) 順序 `≺`{.Agda} は層化の意味で整礎である。すべての添字は到達可能である。`≺`{.Agda} の層化された到達可能性のモジュール `WD`{.Agda} を使う。添字が到達可能であるのは、その前者がすべて到達可能なときであり、到達可能性は反論不能な命題に沿って貼り合わせられる。
+<!--/-->
+
+<!--en-->
+`-- perf:` `wf`{.Agda}, `≺-trans`{.Agda} and `tri`{.Agda} are sealed, as in the module `Coll` of the cardinal square law, so that no consumer unfolds the well-founded transfer along `v`{.Agda}.
+<!--zh-->
+`-- perf:` `wf`{.Agda}、`≺-trans`{.Agda} 与 `tri`{.Agda} 被封装，与平方律一章中的模块 `Coll` 相同，这样使用者就不会展开沿 `v`{.Agda} 的良基转移。
+<!--ja-->
+`-- perf:` `wf`{.Agda}、`≺-trans`{.Agda}、`tri`{.Agda} は、平方律の章のモジュール `Coll` と同じく封じられており、利用者が `v`{.Agda} に沿った整礎性の移送を展開しないようにしている。
 <!--/-->
 
 ```agda
-  private
-    Pacc : V ℓ → Type (ℓ-suc ℓ)
-    Pacc u = (b : OT.Dom) → (v b) .fst ≡ u → Acc OT._≺_ b
+  private module WD = Sheafified OT._≺_ ℓ
+  opaque
+    wf : WD.WellFounded♯
 ```
 
 <!--en-->
-The induction step constructs accessibility for a predecessor whose representative ordinal lies strictly below `u`: the forward comparison carries the membership to the representative, and the induction hypothesis supplies accessibility there.
+**Proof** By the foundation of the cumulative hierarchy (`foundationV`{.Agda}), membership is well founded, and we induct along it on the value `v b`{.Agda}. The induction runs through the sheafified accessibility of membership, whose elimination principle `Sheafified.induction`{.Agda} takes a null predicate.
 <!--zh-->
-归纳步为代表序数严格低于 `u` 的前驱构造可达性：向前比较把成员关系运到代表，归纳假设在该处供给可达性。
+**证明** 由累积层级的基础公理 (`foundationV`{.Agda})，成员关系是良基的，我们沿它对取值 `v b`{.Agda} 归纳。归纳通过成员关系的层化可及性进行，其消去原理 `Sheafified.induction`{.Agda} 接收一个零化的谓词。
 <!--ja-->
-帰納のステップは、代表の順序数が `u` より厳密に下にある先行者のアクセス可能性を構成する。前向きの比較が所属を代表へ運び、帰納の仮定がそこでアクセス可能性を供給する。
+**証明** 累積階層の基礎の公理 (`foundationV`{.Agda}) により、帰属は整礎であり、これに沿って値 `v b`{.Agda} について帰納する。帰納は帰属の層化された到達可能性を通して行われ、その除去原理 `Sheafified.induction`{.Agda} は零化的な述語を受け取る。
 <!--/-->
 
 ```agda
-    accStep : (u : V ℓ) → (∀ u' → ⟨ u' ∈ˢ u ⟩ → Pacc u') → Pacc u
-    accStep u IH b e = acc (λ a k →
-      IH ((v a) .fst) (subst (λ w → ⟨ (v a) .fst ∈ˢ w ⟩) e (≺-fwd a b k))
-         a refl)
+    wf b = Sheafified.induction _∈ᵗ_ ℓ foundationV Z nZ step ((v b) .fst) b refl
+      where
 ```
 
 <!--en-->
-Accessibility at every hierarchy element is proved by the regularity induction of the ambient hierarchy, which is the well-foundedness of its membership.
+The predicate `Z u`{.Agda} says that every index whose value is `u`{.Agda} is accessible. It is a proposition, since accessibility is one.
 <!--zh-->
-每个层级元素处的可达性由环境层级中正则公理所给的良基归纳证明，后者即其成员关系的良基性。
+谓词 `Z u`{.Agda} 说，取值为 `u`{.Agda} 的每个指标都是可及的。它是命题，因为可及性是命题。
 <!--ja-->
-すべての階層の要素でのアクセス可能性は、周囲の階層の正則性の帰納で証明される。それは、所属の整礎性である。
+述語 `Z u`{.Agda} は、値が `u`{.Agda} であるすべての添字が到達可能であることを述べる。到達可能性が命題なので、これは命題である。
 <!--/-->
 
 ```agda
-    accAt : (u : V ℓ) → Pacc u
-    accAt = WF.WFI.induction regularityV {P = Pacc} accStep
+      Z : V♯ → hProp (ℓ-suc ℓ)
+      Z u = ((b' : OT.Dom) → (v b') .fst ≡ u → WD.Acc♯ b')
+          , isPropΠ λ _ → isPropΠ λ _ → WD.isPropAcc♯
 ```
 
 <!--en-->
-Well-foundedness of the pulled-back order is assembled from the accessibility at each representative ordinal.
+It is also null, because accessibility is null (`WD.nullAcc♯`{.Agda}), as the induction requires.
 <!--zh-->
-拉回序的良基性由每个代表序数处的可达性装配而成。
+它也是零化的，因为可及性是零化的 (`WD.nullAcc♯`{.Agda})，这正是归纳所要求的。
 <!--ja-->
-引き戻された順序の整礎性は、代表の順序数ごとのアクセス可能性から組み立てられる。
+これは零化的でもある。到達可能性が零化的であり (`WD.nullAcc♯`{.Agda})、帰納がそれを要求するからである。
 <!--/-->
 
 ```agda
-  wf : WellFounded OT._≺_
-  wf b = accAt ((v b) .fst) b refl
+      nZ : (u : V♯) → isNull ℓ (Z u)
+      nZ u Q d g b' e = WD.nullAcc♯ b' Q d λ p → g p b' e
 ```
 
 <!--en-->
-Transitivity of the pulled-back order composes the two forward comparisons through the transitivity of the ordinal `δ` applied to the two representative memberships.
+For the induction step, let the hypothesis hold at every element `w`{.Agda} of `u`{.Agda}, and let `b'`{.Agda} be an index with value `u`{.Agda}. The index `b'`{.Agda} is accessible once every predecessor `a`{.Agda} with `a ≺ b'`{.Agda} is. For such an `a`{.Agda}, the lemma `≺-fwd`{.Agda} gives `v a`{.Agda} belonging to `u`{.Agda}, and the hypothesis at `v a`{.Agda} applies to `a`{.Agda}.
 <!--zh-->
-拉回序的传递性复合两条向前比较，经由序数 `δ` 的传递性施于两条代表成员关系。
+对于归纳步骤，设假设在 `u`{.Agda} 的每个元素 `w`{.Agda} 处成立，并设 `b'`{.Agda} 是取值为 `u`{.Agda} 的指标。只要每个满足 `a ≺ b'`{.Agda} 的前驱 `a`{.Agda} 都可及，`b'`{.Agda} 就可及。对这样的 `a`{.Agda}，引理 `≺-fwd`{.Agda} 给出 `v a`{.Agda} 属于 `u`{.Agda}，于是 `v a`{.Agda} 处的假设适用于 `a`{.Agda}。
 <!--ja-->
-引き戻された順序の推移性は、二つの前向きの比較を、順序数 `δ` の推移性を二つの代表の所属に適用して合成する。
+帰納段階では、仮定が `u`{.Agda} の各要素 `w`{.Agda} で成り立つとし、`b'`{.Agda} を値が `u`{.Agda} である添字とする。`a ≺ b'`{.Agda} を満たす前者 `a`{.Agda} がすべて到達可能なら、`b'`{.Agda} は到達可能である。そのような `a`{.Agda} について、補題 `≺-fwd`{.Agda} が `v a`{.Agda} が `u`{.Agda} に属することを与え、`v a`{.Agda} での仮定が `a`{.Agda} に適用できる。
 <!--/-->
 
 ```agda
-  ≺-trans : {a b c : OT.Dom} → a OT.≺ b → b OT.≺ c → a OT.≺ c
-  ≺-trans {a} {b} {c} k k' = ≺-bwd a c
-    (ordδ .snd ((v c) .fst) (v∈δ c) (≺-fwd a b k) (≺-fwd b c k'))
+      step : (u : V♯) → ((w : V♯) → w ∈ᵗ u → ⟨ Z w ⟩) → ⟨ Z u ⟩
+      step u ih b' e = WD.acc λ a k →
+        ih ((v a) .fst) (subst (λ w → (v a) .fst ∈ᵗ w) e (≺-fwd a b' k)) a refl
 ```
 
 <!--en-->
-Trichotomy of the pulled-back order is transported from ordinal trichotomy for the representative values in `δ`: for any `a` and `b`, either `v a ∈ v b`, the two values are equal, or `v b ∈ v a`.
+**Lemma** (`≺-trans`{.Agda}) The order `≺`{.Agda} is transitive.
 <!--zh-->
-拉回序的三歧性来自 `δ` 中代表取值的序数三歧性：对任意 `a` 与 `b`，或者 `v a ∈ v b`，或者两个取值相等，或者 `v b ∈ v a`。
+**引理** (`≺-trans`{.Agda}) 序 `≺`{.Agda} 是传递的。
 <!--ja-->
-引き戻された順序の三分法は、`δ` にある代表値についての順序数の三分法から移される。任意の `a` と `b` に対して、`v a ∈ v b`、二つの値が等しい、`v b ∈ v a` のいずれかが成り立つ。
+**補題** (`≺-trans`{.Agda}) 順序 `≺`{.Agda} は推移的である。
 <!--/-->
 
 ```agda
-  tri : (a b : OT.Dom) → (a OT.≺ b) ⊎ ((a ≡ b) ⊎ (b OT.≺ a))
-  tri a b = go (ord-tri ((v a) .fst) (ord-v a) ((v b) .fst) (ord-v b))
-    where
-    go : Tri ((v a) .fst) ((v b) .fst)
-       → (a OT.≺ b) ⊎ ((a ≡ b) ⊎ (b OT.≺ a))
+  opaque
+    ≺-trans : {a b c : OT.Dom} → a OT.≺ b → b OT.≺ c → a OT.≺ c
 ```
 
 <!--en-->
-The strict-below case produces the pulled-back comparison directly. The equal case identifies the two domain members through the injectivity of `G` applied to the equal representative values. The strictly-above case reverses the comparison.
+**Proof** From `a ≺ b`{.Agda} and `b ≺ c`{.Agda}, the lemma `≺-fwd`{.Agda} gives `v a`{.Agda} in `v b`{.Agda} and `v b`{.Agda} in `v c`{.Agda}. Since `v c`{.Agda} is an element of the ordinal `δ`{.Agda}, it is transitive (the second component of `ordδ`{.Agda}), so `v a`{.Agda} belongs to `v c`{.Agda}. Then `≺-bwd`{.Agda} gives `a ≺ c`{.Agda}.
 <!--zh-->
-严格低于情形直接产出拉回比较。相等情形通过 `G` 的单射性施于相等的代表取值认同两个域元素。严格高于情形反转比较。
+**证明** 由 `a ≺ b`{.Agda} 与 `b ≺ c`{.Agda}，引理 `≺-fwd`{.Agda} 给出 `v a`{.Agda} 属于 `v b`{.Agda}，`v b`{.Agda} 属于 `v c`{.Agda}。`v c`{.Agda} 是序数 `δ`{.Agda} 的元素，所以它是传递的 (`ordδ`{.Agda} 的第二分量)，于是 `v a`{.Agda} 属于 `v c`{.Agda}。再由 `≺-bwd`{.Agda} 得 `a ≺ c`{.Agda}。
 <!--ja-->
-厳密に下の場合は、引き戻された比較を直接作る。等しい場合は、等しい代表の値に `G` の単射性を適用して、二つの定義域の要素を同一視する。厳密に上の場合は比較を逆向きにする。
+**証明** `a ≺ b`{.Agda} と `b ≺ c`{.Agda} から、補題 `≺-fwd`{.Agda} は `v a`{.Agda} が `v b`{.Agda} に、`v b`{.Agda} が `v c`{.Agda} に属することを与える。`v c`{.Agda} は順序数 `δ`{.Agda} の要素なので推移的であり (`ordδ`{.Agda} の第二成分)、`v a`{.Agda} は `v c`{.Agda} に属する。続いて `≺-bwd`{.Agda} が `a ≺ c`{.Agda} を与える。
 <!--/-->
 
 ```agda
-    go (inl h)       = inl (≺-bwd a b h)
-    go (inr (inl e)) = inr (inl (OT.Dom≡
-      (injG (v a) (OT.up a) (OT.up b) (v-holds a)
-        (subst (λ w → ⟨ pr (OT.↪ b) w ∈ G .fst ⟩) (sym e) (v-holds b)))))
-    go (inr (inr h)) = inr (inr (≺-bwd b a h))
+    ≺-trans {a} {b} {c} k k' = ≺-bwd a c
+      (ordδ .snd ((v c) .fst) (v∈δ c) (≺-fwd a b k) (≺-fwd b c k'))
 ```
 
 <!--en-->
-Well-foundedness and transitivity now support the collapse map `col` and its image `otL`. Trichotomy adds injectivity of the collapse: distinct domain indices cannot have the same collapse value. These facts provide both the collapse table and the data needed to reverse it later.
+**Lemma** (`tri`{.Agda}) Any two indices are comparable, as a sheaf existential: `a ≺ b`{.Agda}, or `a ≡ b`{.Agda}, or `b ≺ a`{.Agda}.
 <!--zh-->
-良基性与传递性现在支持构造塌缩映射 `col` 及其像 `otL`。三歧性进一步给出塌缩的单射性：不同的域索引不可能具有相同的塌缩值。这些事实既给出塌缩表，也提供稍后反转它所需的数据。
+**引理** (`tri`{.Agda}) 任意两个指标都可比较，这以层化存在量化陈述：`a ≺ b`{.Agda}、`a ≡ b`{.Agda} 或 `b ≺ a`{.Agda}。
 <!--ja-->
-整礎性と推移性から、崩壊写像 `col` とその像 `otL` が得られる。三分法を加えると崩壊の単射性も従い、異なる領域の添字が同じ崩壊値をもつことはない。これらの事実は、崩壊の表と、あとでそれを逆向きに読むためのデータの両方を与える。
+**補題** (`tri`{.Agda}) 任意の二つの添字は、層化存在量化の形で比較できる。`a ≺ b`{.Agda}、`a ≡ b`{.Agda}、`b ≺ a`{.Agda} のいずれかである。
+<!--/-->
+
+```agda
+    tri : (a b : OT.Dom) → ∥ (a OT.≺ b) ⊎ ((a ≡ b) ⊎ (b OT.≺ a)) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** The values `v a`{.Agda} and `v b`{.Agda} are ordinals (`ord-v`{.Agda}), so the trichotomy of ordinals (`ord-tri`{.Agda}) compares them, again as a sheaf existential. The function `go`{.Agda} converts the outcome into the comparison of the indices, and `map♯`{.Agda} applies it under the sheaf existential.
+<!--zh-->
+**证明** 取值 `v a`{.Agda} 与 `v b`{.Agda} 是序数 (`ord-v`{.Agda})，所以序数的三分律 (`ord-tri`{.Agda}) 比较它们，结论同样是层化存在量化。函数 `go`{.Agda} 把结果转成指标的比较，`map♯`{.Agda} 在层化存在量化之下应用它。
+<!--ja-->
+**証明** 値 `v a`{.Agda} と `v b`{.Agda} は順序数 (`ord-v`{.Agda}) なので、順序数の三分律 (`ord-tri`{.Agda}) がそれらを、やはり層化存在量化の形で比較する。関数 `go`{.Agda} がその結果を添字の比較に変換し、`map♯`{.Agda} が層化存在量化の下でそれを適用する。
+<!--/-->
+
+```agda
+    tri a b = map♯ go (ord-tri ((v a) .fst) (ord-v a) ((v b) .fst) (ord-v b))
+      where
+      go : Tri ((v a) .fst) ((v b) .fst)
+         → (a OT.≺ b) ⊎ ((a ≡ b) ⊎ (b OT.≺ a))
+```
+
+<!--en-->
+If `v a`{.Agda} belongs to `v b`{.Agda}, then `≺-bwd`{.Agda} gives `a ≺ b`{.Agda}. If `v a`{.Agda} equals `v b`{.Agda}, then the injectivity `injG`{.Agda} of `G`{.Agda} identifies the elements `up a`{.Agda} and `up b`{.Agda}, and `Dom≡`{.Agda} identifies the indices.
+<!--zh-->
+若 `v a`{.Agda} 属于 `v b`{.Agda}，则 `≺-bwd`{.Agda} 给出 `a ≺ b`{.Agda}。若 `v a`{.Agda} 等于 `v b`{.Agda}，则 `G`{.Agda} 的单射性 `injG`{.Agda} 认同元素 `up a`{.Agda} 与 `up b`{.Agda}，而 `Dom≡`{.Agda} 认同这两个指标。
+<!--ja-->
+`v a`{.Agda} が `v b`{.Agda} に属するなら、`≺-bwd`{.Agda} が `a ≺ b`{.Agda} を与える。`v a`{.Agda} が `v b`{.Agda} に等しいなら、`G`{.Agda} の単射性 `injG`{.Agda} が要素 `up a`{.Agda} と `up b`{.Agda} を同一視し、`Dom≡`{.Agda} が添字を同一視する。
+<!--/-->
+
+```agda
+      go (inl h)       = inl (≺-bwd a b h)
+      go (inr (inl e)) = inr (inl (OT.Dom≡
+        (injG (v a) (OT.up a) (OT.up b) (v-holds a)
+          (subst (λ w → pr (OT.↪ b) w ∈ᵗ G .fst) (sym e) (v-holds b)))))
+```
+
+<!--en-->
+The remaining case is `v b`{.Agda} belonging to `v a`{.Agda}, for which `≺-bwd`{.Agda} gives `b ≺ a`{.Agda}.
+<!--zh-->
+剩下的情形是 `v b`{.Agda} 属于 `v a`{.Agda}，此时 `≺-bwd`{.Agda} 给出 `b ≺ a`{.Agda}。
+<!--ja-->
+残る場合は `v b`{.Agda} が `v a`{.Agda} に属するときで、`≺-bwd`{.Agda} が `b ≺ a`{.Agda} を与える。
+<!--/-->
+
+```agda
+      go (inr (inr h)) = inr (inr (≺-bwd b a h))
+```
+
+<!--en-->
+With well-foundedness and transitivity, the module `OT.Conjuncts`{.Agda} of the order-type construction provides the collapse `col`{.Agda} with its ordinal values (`col-ord`{.Agda}) and its membership description (`col-out`{.Agda}), the set `otL`{.Agda} of collapse values with its two readings (`otL-in`{.Agda}, `otL-out`{.Agda}), and the graph `colTable`{.Agda} of the collapse as a set of the constructible universe.
+<!--zh-->
+有了良基性与传递性，序型构造的模块 `OT.Conjuncts`{.Agda} 就提供塌缩 `col`{.Agda}，连同它的序数值 (`col-ord`{.Agda}) 与成员关系描述 (`col-out`{.Agda})；提供塌缩值的集合 `otL`{.Agda} 及其两个读法 (`otL-in`{.Agda}、`otL-out`{.Agda})；还提供塌缩的图 `colTable`{.Agda}，它是可构造宇宙的集合。
+<!--ja-->
+整礎性と推移性があれば、順序型の構成のモジュール `OT.Conjuncts`{.Agda} が、順序数の値 (`col-ord`{.Agda}) と帰属の記述 (`col-out`{.Agda}) をもつ崩壊 `col`{.Agda}、二つの読み (`otL-in`{.Agda}、`otL-out`{.Agda}) をもつ崩壊の値の集合 `otL`{.Agda}、そして構成可能宇宙の集合としての崩壊のグラフ `colTable`{.Agda} を与える。
 <!--/-->
 
 ```agda
   module C = OT.Conjuncts wf ≺-trans
     using ( module Inj; col; col-ord; col-out; colTable; colTable-in
           ; colTable-pair; otL; otL-in; otL-out )
+```
+
+<!--en-->
+Trichotomy `tri`{.Agda} adds injectivity of the collapse (`col-inj`{.Agda}), because two indices with the same collapse value cannot be comparable by `≺`{.Agda}. It then assembles the code `code`{.Agda}, which says that `colTable`{.Agda} codes an injection of `P`{.Agda} into `otL`{.Agda}, and provides the module `I.Inverse`{.Agda}, used below to turn the collapse around.
+<!--zh-->
+三分律 `tri`{.Agda} 添上塌缩的单射性 (`col-inj`{.Agda})，因为塌缩值相同的两个指标不可能由 `≺`{.Agda} 比较。随后它装配出编码 `code`{.Agda}，说明 `colTable`{.Agda} 编码了 `P`{.Agda} 到 `otL`{.Agda} 的单射，并提供模块 `I.Inverse`{.Agda}，下面用它把塌缩倒转。
+<!--ja-->
+三分律 `tri`{.Agda} は崩壊の単射性 (`col-inj`{.Agda}) を加える。崩壊の値が等しい二つの添字は `≺`{.Agda} で比較できないからである。続いて符号 `code`{.Agda} を組み立て、`colTable`{.Agda} が `P`{.Agda} から `otL`{.Agda} への単射を符号化することを述べ、崩壊を逆向きにするために後で使うモジュール `I.Inverse`{.Agda} を与える。
+<!--/-->
+
+```agda
   module I = C.Inj tri using ( code; col-inj; module Inverse )
 ```
 
 <!--en-->
-The collapse table is a coded injection from the internal power set `P` into its collapse image `otL`. Wrapping that particular table and its injection proof in propositional truncation gives the internal statement `InjL P otL`.
+**Lemma** (`power-into-ot`{.Agda}) Forgetting the graph, the power set injects into the order type: `InjL P C.otL`{.Agda}.
 <!--zh-->
-塌缩表是从内部幂集 `P` 到其塌缩像 `otL` 的编码单射。把这张特定的表及其单射性证明放入命题截断，便得到内部陈述 `InjL P otL`。
+**引理** (`power-into-ot`{.Agda}) 忘掉具体的图，幂集单射到序型中：`InjL P C.otL`{.Agda}。
 <!--ja-->
-崩壊の表は、内部の冪集合 `P` からその崩壊像 `otL` への符号化された単射である。その特定の表と単射性の証明を命題的に切り詰めることで、内部の主張 `InjL P otL` が得られる。
+**補題** (`power-into-ot`{.Agda}) グラフを忘れれば、冪集合は順序型へ単射に入る。`InjL P C.otL`{.Agda} である。
 <!--/-->
 
 ```agda
   power-into-ot : InjL P C.otL
-  power-into-ot = ∣ C.colTable , I.code ∣₁
+  power-into-ot = ∣ C.colTable , I.code ∣♯
 ```
 
 <!--en-->
-To prove that the collapse image is an ordinal, one must show both that the image is transitive and that each of its members is transitive. For the second condition, membership in `otL` gives, under propositional truncation, an index `b` whose collapse value presents the given member.
+**Lemma** (`ot-ord`{.Agda}) The order type `otL`{.Agda} is an ordinal.
+
+**Proof** An ordinal is a transitive set whose elements are transitive. The proof provides the two components as `tr`{.Agda} and `mem`{.Agda}. For the elements, let `x`{.Agda} belong to `otL`{.Agda}. By `otL-out`{.Agda}, the set `x`{.Agda} is a collapse value `col b`{.Agda} in the sense of a sheaf existential. The goal that `x`{.Agda} is transitive is a null proposition (`nullIsTransV`{.Agda}), so `rec♯`{.Agda} unwraps the existential.
 <!--zh-->
-要证明塌缩像是序数，需要同时证明该像传递，并且它的每个元素都是传递集。对于第二项条件，属于 `otL` 的事实会在命题截断下给出一个索引 `b`，其塌缩值呈现给定元素。
+**引理** (`ot-ord`{.Agda}) 序型 `otL`{.Agda} 是序数。
+
+**证明** 序数是元素都传递的传递集。证明把这两个分量写作 `tr`{.Agda} 与 `mem`{.Agda}。对于元素，设 `x`{.Agda} 属于 `otL`{.Agda}。由 `otL-out`{.Agda}，集合 `x`{.Agda} 是某个塌缩值 `col b`{.Agda}，这是在层化存在量化的意义下说的。目标「`x`{.Agda} 是传递的」是零化命题 (`nullIsTransV`{.Agda})，所以 `rec♯`{.Agda} 拆开这个存在量化。
 <!--ja-->
-崩壊像が順序数であることを示すには、像自身の推移性と、その各要素が推移的集合であることの両方が必要である。後者について、`otL` への所属から、命題的切り詰めのもとで、与えられた要素を崩壊値として提示する添字 `b` が得られる。
+**補題** (`ot-ord`{.Agda}) 順序型 `otL`{.Agda} は順序数である。
+
+**証明** 順序数は、要素がすべて推移的である推移的集合である。証明は二つの成分を `tr`{.Agda} と `mem`{.Agda} として与える。要素については、`x`{.Agda} が `otL`{.Agda} に属するとする。`otL-out`{.Agda} により、集合 `x`{.Agda} は、層化存在量化の意味で、ある崩壊の値 `col b`{.Agda} である。ゴール「`x`{.Agda} は推移的である」は零化命題 (`nullIsTransV`{.Agda}) なので、`rec♯`{.Agda} がこの存在量化を開く。
 <!--/-->
 
 ```agda
   ot-ord : IsOrd (C.otL .fst)
   ot-ord = tr , mem
     where
-    mem : (x : V ℓ) → ⟨ x ∈ˢ C.otL .fst ⟩ → isTransV x
-    mem x h = rec₁ (isPropIsTransV x)
+    mem : (x : V♯) → x ∈ᵗ C.otL .fst → isTransV x
+    mem x h = rec♯ (isTransVₚ x) (nullIsTransV x)
 ```
 
 <!--en-->
-Every collapse value `col b` is already known to be an ordinal, hence transitive. Transporting this transitivity along the equation `col b = x` proves that the arbitrary member `x` of the image is transitive.
+Each collapse value `col b`{.Agda} is an ordinal (`col-ord`{.Agda}), hence transitive, and the equation `col b ≡ x`{.Agda} transports this to `x`{.Agda}.
 <!--zh-->
-每个塌缩值 `col b` 已知都是序数，因而是传递集。沿等式 `col b = x` 搬运这一传递性，便证明像的任意元素 `x` 都传递。
+每个塌缩值 `col b`{.Agda} 都是序数 (`col-ord`{.Agda})，因而传递，等式 `col b ≡ x`{.Agda} 把这一点搬运到 `x`{.Agda}。
 <!--ja-->
-各崩壊値 `col b` はすでに順序数だと分かっているので、推移的である。この推移性を等式 `col b = x` に沿って輸送すれば、像の任意の要素 `x` が推移的であることが従う。
+各崩壊の値 `col b`{.Agda} は順序数 (`col-ord`{.Agda}) なので推移的であり、等式 `col b ≡ x`{.Agda} がこれを `x`{.Agda} に輸送する。
 <!--/-->
 
 ```agda
@@ -1156,96 +1203,129 @@ Every collapse value `col b` is already known to be an ordinal, hence transitive
 ```
 
 <!--en-->
-It remains to show that the image itself is transitive. Given `y∈x` and `x∈otL`, the outward description of `otL` presents `x`, under propositional truncation, as a collapse value `col b`; the target membership `y∈otL` is a proposition, so this witness may be used locally.
+It remains to show that `otL`{.Agda} itself is transitive. Let `y`{.Agda} belong to `x`{.Agda}, and `x`{.Agda} to `otL`{.Agda}. The goal `y ∈ otL`{.Agda} is a null proposition, so we may open the existential given by `otL-out`{.Agda} and present `x`{.Agda} as `col b`{.Agda}.
 <!--zh-->
-还需证明像本身是传递集。给定 `y∈x` 与 `x∈otL`，`otL` 的向外描述会在命题截断下把 `x` 呈现为某个塌缩值 `col b`；目标成员关系 `y∈otL` 是命题，因此可以局部使用这个见证。
+还要证明 `otL`{.Agda} 本身是传递的。设 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `otL`{.Agda}。目标「`y`{.Agda} 属于 `otL`{.Agda}」是零化命题，所以可以拆开 `otL-out`{.Agda} 给出的存在量化，把 `x`{.Agda} 呈现为 `col b`{.Agda}。
 <!--ja-->
-残るのは、像自身が推移的であることである。`y∈x` と `x∈otL` が与えられると、`otL` の外向きの記述は、命題的切り詰めのもとで `x` をある崩壊値 `col b` として提示する。目標の所属 `y∈otL` は命題なので、この証人を局所的に使える。
+残るのは `otL`{.Agda} 自身が推移的であることの証明である。`y`{.Agda} が `x`{.Agda} に、`x`{.Agda} が `otL`{.Agda} に属するとする。ゴール「`y`{.Agda} が `otL`{.Agda} に属する」は零化命題なので、`otL-out`{.Agda} が与える存在量化を開いて、`x`{.Agda} を `col b`{.Agda} として提示できる。
 <!--/-->
 
 ```agda
     tr : isTransV (C.otL .fst)
     tr {x} {y} y∈x x∈ot =
-      rec₁ ((y ∈ˢ C.otL .fst) .snd) outer (C.otL-out x x∈ot)
+      rec♯ ((y ∈ C.otL .fst) .fst) ((y ∈ C.otL .fst) .snd) outer (C.otL-out x x∈ot)
       where
-      outer : Σ[ b ∶ OT.Dom ] (C.col b ≡ x) → ⟨ y ∈ˢ C.otL .fst ⟩
+      outer : Σ[ b ∶ OT.Dom ] (C.col b ≡ x) → y ∈ᵗ C.otL .fst
 ```
 
 <!--en-->
-After replacing `x` by `col b`, the collapse equation for membership in `col b` yields, again under propositional truncation, a predecessor `r≺b` whose collapse value is `y`. This is the smaller collapse value needed to place `y` back in the image.
+After replacing `x`{.Agda} by `col b`{.Agda}, the description `col-out`{.Agda} of membership in a collapse value gives, again as a sheaf existential, a predecessor `r ≺ b`{.Agda} whose collapse value is `y`{.Agda}.
 <!--zh-->
-把 `x` 换成 `col b` 后，关于 `col b` 中成员关系的塌缩等式再次在命题截断下给出一个前驱 `r≺b`，其塌缩值为 `y`。这个更小的塌缩值正是把 `y` 放回像中所需的见证。
+把 `x`{.Agda} 换成 `col b`{.Agda} 之后，塌缩值的成员关系描述 `col-out`{.Agda} 同样以层化存在量化给出一个前驱 `r ≺ b`{.Agda}，它的塌缩值是 `y`{.Agda}。
 <!--ja-->
-`x` を `col b` に置き換えると、`col b` への所属を述べる崩壊の等式から、再び命題的切り詰めのもとで、崩壊値が `y` である先行者 `r≺b` が得られる。この小さい崩壊値が、`y` を像へ戻すために必要な証人である。
+`x`{.Agda} を `col b`{.Agda} に置き換えると、崩壊の値への帰属の記述 `col-out`{.Agda} が、やはり層化存在量化の形で、崩壊の値が `y`{.Agda} である前者 `r ≺ b`{.Agda} を与える。
 <!--/-->
 
 ```agda
-      outer (b , e) = rec₁ ((y ∈ˢ C.otL .fst) .snd) inner
-        (C.col-out b y (subst (λ w → ⟨ y ∈ˢ w ⟩) (sym e) y∈x))
+      outer (b , e) = rec♯ ((y ∈ C.otL .fst) .fst) ((y ∈ C.otL .fst) .snd) inner
+        (C.col-out b y (subst (λ w → y ∈ᵗ w) (sym e) y∈x))
         where
         inner : Σ[ r ∶ OT.Dom ] ((r OT.≺ b) × (C.col r ≡ y))
-              → ⟨ y ∈ˢ C.otL .fst ⟩
+              → y ∈ᵗ C.otL .fst
 ```
 
 <!--en-->
-The predecessor's collapse is transported to `y` along its equation, completing the transitivity proof by placing `y` inside the image.
+The collapse value of the predecessor `r`{.Agda} lies in `otL`{.Agda} (`otL-in`{.Agda}), and the equation `col r ≡ y`{.Agda} transports it to `y`{.Agda}.
 <!--zh-->
-前驱的塌缩沿其等式运到 `y`，把 `y` 放进像内，完成传递性证明。
+前驱 `r`{.Agda} 的塌缩值属于 `otL`{.Agda} (`otL-in`{.Agda})，等式 `col r ≡ y`{.Agda} 把它搬运到 `y`{.Agda}。
 <!--ja-->
-先行者の崩壊がその等式に沿って `y` へ運ばれ、`y` を像の中に置くことで、推移性の証明が完成する。
+前者 `r`{.Agda} の崩壊の値は `otL`{.Agda} に属し (`otL-in`{.Agda})、等式 `col r ≡ y`{.Agda} がそれを `y`{.Agda} に輸送する。
 <!--/-->
 
 ```agda
         inner (r , _ , e2) =
-          subst (λ w → ⟨ w ∈ˢ C.otL .fst ⟩) e2 (C.otL-in r)
+          subst (λ w → w ∈ᵗ C.otL .fst) e2 (C.otL-in r)
 ```
 
 <!--en-->
-For a hierarchy element `w`, the fibre `Fib w` consists of an index `b` together with an equality `col b = w`. Thus an inhabitant of this fibre is precisely a preimage of `w` under the collapse.
+## Turning the collapse around
+
+The collapse injects the power set into `otL`{.Agda}. To go back we need, for every element of `otL`{.Agda}, the index that it collapses from. Membership in `otL`{.Agda} gives such an index only as a sheaf existential, but the index is unique, because the collapse is injective, and the extraction of unique witnesses applies.
+
+**Lemma** (`fib`{.Agda}) Every element `w`{.Agda} of `otL`{.Agda} has an actual index `b`{.Agda} with `col b ≡ w`{.Agda}. The extraction `extract⟪⟫`{.Agda} takes the sheaf existential `otL-out`{.Agda} to the index, for the following family `Φ`{.Agda} of conditions on the indices.
 <!--zh-->
-对层级元素 `w`，纤维 `Fib w` 由一个索引 `b` 与等式 `col b = w` 组成。因此，这个纤维的元素恰是 `w` 在塌缩映射下的原像。
+## 把塌缩倒转
+
+塌缩把幂集单射到 `otL`{.Agda} 中。要回去，对 `otL`{.Agda} 的每个元素，我们需要它由之塌缩而来的指标。属于 `otL`{.Agda} 只以层化存在量化的形式给出这样的指标，但这个指标是唯一的，因为塌缩是单射，于是可以使用唯一见证的提取。
+
+**引理** (`fib`{.Agda}) `otL`{.Agda} 的每个元素 `w`{.Agda} 都有一个实际的指标 `b`{.Agda} 使 `col b ≡ w`{.Agda}。提取 `extract⟪⟫`{.Agda} 把层化存在量化 `otL-out`{.Agda} 带到指标，所用的是下面关于指标的条件族 `Φ`{.Agda}。
 <!--ja-->
-階層の要素 `w` に対し、ファイバー `Fib w` は添字 `b` と等式 `col b = w` からなる。したがって、このファイバーの要素は、崩壊写像による `w` の原像そのものである。
+## 崩壊を逆向きにする
+
+崩壊は冪集合を `otL`{.Agda} へ単射に入れる。戻るには、`otL`{.Agda} の各要素について、それが崩壊してできた添字が必要である。`otL`{.Agda} への帰属はそのような添字を層化存在量化の形でしか与えないが、崩壊が単射なので添字は一意であり、一意な証人の取り出しが使える。
+
+**補題** (`fib`{.Agda}) `otL`{.Agda} の各要素 `w`{.Agda} には、`col b ≡ w`{.Agda} を満たす実際の添字 `b`{.Agda} がある。取り出し `extract⟪⟫`{.Agda} が層化存在量化 `otL-out`{.Agda} を添字へ運ぶ。用いるのは、添字についての次の条件の族 `Φ`{.Agda} である。
+<!--/-->
+
+<!--en-->
+`-- perf:` `fib`{.Agda} extracts the preimage through `extract⟪⟫`{.Agda}, which is sealed, so the inverse never meets the glued element.
+<!--zh-->
+`-- perf:` `fib`{.Agda} 通过被封装的 `extract⟪⟫`{.Agda} 提取原像，所以逆映射永远不会碰到被粘合的元素。
+<!--ja-->
+`-- perf:` `fib`{.Agda} は、封じられた `extract⟪⟫`{.Agda} を通して原像を取り出すので、逆写像が貼り合わせられた要素に出会うことはない。
 <!--/-->
 
 ```agda
-  Fib : V ℓ → Type (ℓ-suc ℓ)
-  Fib w = Σ[ b ∶ OT.Dom ] (C.col b ≡ w)
+  fib : (w : S) → w .fst ∈ᵗ C.otL .fst → Σ[ b ∶ OT.Dom ] (C.col b ≡ w .fst)
+  fib w h = extract⟪⟫ (P .fst) Φ nΦ uΦ (C.otL-out (w .fst) h)
+    where
 ```
 
 <!--en-->
-Injectivity of `col` makes each fibre a proposition. If `b` and `b'` both collapse to `w`, their equations identify `col b` with `col b'`, so injectivity identifies the indices. The ambient hierarchy `V ℓ` is a set, hence each equality type `col b = w` is a proposition and its proofs add no further distinction.
+The condition `Φ b`{.Agda} says that the collapse value of `b`{.Agda} equals `w`{.Agda}. It is a proposition, because the hierarchy `V♯`{.Agda} is a set (`trunc`{.Agda}).
 <!--zh-->
-`col` 的单射性使每个纤维成为命题。若 `b` 与 `b'` 都塌缩到 `w`，两条等式就把 `col b` 与 `col b'` 认同，单射性继而认同两个索引。外围层级 `V ℓ` 是集合，因此每个等式类型 `col b = w` 都是命题，其中的证明不会造成进一步区别。
+条件 `Φ b`{.Agda} 说 `b`{.Agda} 的塌缩值等于 `w`{.Agda}。它是命题，因为层级 `V♯`{.Agda} 是集合 (`trunc`{.Agda})。
 <!--ja-->
-`col` の単射性により、各ファイバーは命題になる。`b` と `b'` がともに `w` へ崩壊するなら、それらの等式から `col b` と `col b'` が等しくなり、単射性によって添字も等しくなる。周囲の階層 `V ℓ` は集合なので、各等式型 `col b = w` は命題であり、その証明が新たな違いを生むこともない。
+条件 `Φ b`{.Agda} は、`b`{.Agda} の崩壊の値が `w`{.Agda} に等しいことを述べる。階層 `V♯`{.Agda} は集合 (`trunc`{.Agda}) なので、これは命題である。
 <!--/-->
 
 ```agda
-  isPropFib : (w : V ℓ) → isProp (Fib w)
-  isPropFib w (b , e) (b' , e') =
-    Σ≡Prop (λ _ → setIsSet _ _) (I.col-inj b b' (e ∙ sym e'))
+    Φ : OT.Dom → hProp (ℓ-suc ℓ)
+    Φ b = (C.col b ≡ w .fst) , trunc (C.col b) (w .fst)
 ```
 
 <!--en-->
-Membership `w∈otL` supplies a preimage index only under propositional truncation. Since `Fib w` has just been shown to be a proposition, the truncation can be eliminated to recover the unique index whose collapse value is `w`.
+It is null: by the separation constructor `sep`{.Agda} of `V♯`{.Agda}, an equality of two sets that holds under every proof of an irrefutable proposition holds outright.
 <!--zh-->
-成员关系 `w∈otL` 起初只在命题截断下给出一个原像索引。由于刚刚证明了 `Fib w` 是命题，可以消去这一截断，恢复塌缩值为 `w` 的唯一索引。
+它是零化的：由 `V♯`{.Agda} 的分离构造子 `sep`{.Agda}，两个集合的相等只要在不可反驳命题的每个证明之下成立，就直接成立。
 <!--ja-->
-所属 `w∈otL` が最初に与える原像の添字は、命題的切り詰めの内側にある。`Fib w` が命題であることを直前に示したので、この切り詰めを除去し、崩壊値が `w` である一意な添字を取り出せる。
+これは零化的である。`V♯`{.Agda} の分出の構成子 `sep`{.Agda} により、反論不能な命題の各証明のもとで成り立つ二つの集合の等しさは、無条件に成り立つ。
 <!--/-->
 
 ```agda
-  fib : (w : V ℓ) → ⟨ w ∈ˢ C.otL .fst ⟩ → Fib w
-  fib w h = rec₁ (isPropFib w) (λ z → z) (C.otL-out w h)
+    nΦ : (b : OT.Dom) → isNull ℓ (Φ b)
+    nΦ b Q d g = sep Q d (C.col b) (w .fst) g
 ```
 
 <!--en-->
-The unique preimage just obtained lets the collapse table be read in reverse on all of `otL`. The represented source member lies in `P`, so the inverse construction produces a graph in `L` and, in particular, the internal coded injection `Back.injL : InjL otL P` used below.
+At most one index satisfies it: two indices with the same collapse value are equal by the injectivity `col-inj`{.Agda}.
 <!--zh-->
-刚得到的唯一原像使塌缩表可以在整个 `otL` 上反向读取。该索引所表示的原元素属于 `P`，因此逆向构造会产生 `L` 中的一张图，尤其给出下文所用的内部编码单射 `Back.injL : InjL otL P`。
+至多一个指标满足它：塌缩值相同的两个指标由单射性 `col-inj`{.Agda} 相等。
 <!--ja-->
-いま得た一意な原像により、崩壊の表を `otL` 全体で逆向きに読める。その添字が表すもとの要素は `P` に属するので、逆向きの構成は `L` にあるグラフを作り、とくに以下で用いる内部の符号化された単射 `Back.injL : InjL otL P` を与える。
+これを満たす添字は高々一つである。崩壊の値が等しい二つの添字は、単射性 `col-inj`{.Agda} により等しい。
+<!--/-->
+
+```agda
+    uΦ : (b b' : OT.Dom) → ⟨ Φ b ⟩ → ⟨ Φ b' ⟩ → b ≡ b'
+    uΦ b b' e e' = I.col-inj b b' (e ∙ sym e')
+```
+
+<!--en-->
+**Construction** (`Back`{.Agda}) Applying the inverse construction `I.Inverse`{.Agda} of the collapse table to the preimage function `fib`{.Agda}, and to the bound that each preimage lies in `P`{.Agda} as an element of `S`{.Agda} (`up-mem`{.Agda}), gives a coded injection of `otL`{.Agda} into `P`{.Agda}. The submodule `Back`{.Agda} exports it.
+<!--zh-->
+**构造** (`Back`{.Agda}) 把塌缩表的逆构造 `I.Inverse`{.Agda} 用于原像函数 `fib`{.Agda}，以及「每个原像作为 `S`{.Agda} 的元素都属于 `P`{.Agda}」这一界 (`up-mem`{.Agda})，就得到 `otL`{.Agda} 到 `P`{.Agda} 的编码单射。子模块 `Back`{.Agda} 把它导出。
+<!--ja-->
+**構成** (`Back`{.Agda}) 崩壊の表の逆の構成 `I.Inverse`{.Agda} を、原像の関数 `fib`{.Agda} と、各原像が `S`{.Agda} の要素として `P`{.Agda} に属するという境界 (`up-mem`{.Agda}) に適用すると、`otL`{.Agda} から `P`{.Agda} への符号化された単射が得られる。部分モジュール `Back`{.Agda} がそれを書き出す。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1256,49 +1336,69 @@ The unique preimage just obtained lets the collapse table be read in reverse on 
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The result we need is the injection `injL`{.Agda}, of type `InjL otL P`{.Agda}.
+<!--zh-->
+我们需要的结果是单射 `injL`{.Agda}，其类型为 `InjL otL P`{.Agda}。
+<!--ja-->
+必要な結果は単射 `injL`{.Agda} であり、その型は `InjL otL P`{.Agda} である。
+<!--/-->
+
 ```agda
-    open I.Inverse C.otL P (λ w mw → fib (w .fst) mw)
-      (λ w mw → OT.up-mem (fib (w .fst) mw .fst)) public
+    open I.Inverse C.otL P fib (λ w mw → OT.up-mem (fib w mw .fst)) public
       using ( fn; graph; at; only; M; inj; injL ) renaming ( SourceMem to Mem )
 ```
+
 </div>
 </details>
 
 <!--en-->
-Let `μ` denote the collapse ordinal `otL`. Ordinal trichotomy compares `μ` with the successor cardinal `δ`. The helper `from-sub` isolates the common construction for the equality and `δ∈μ` branches: whenever every member of `δ` is also a member of `μ`, it will produce the desired `InjL δ P`.
+## Comparing the order type with the successor cardinal
+
+The ordinal `otL`{.Agda} and the successor cardinal `δ`{.Agda} are comparable (`ord-tri`{.Agda}): `otL`{.Agda} belongs to `δ`{.Agda}, or they are equal, or `δ`{.Agda} belongs to `otL`{.Agda}. The goal `InjL δ P`{.Agda} is a sheaf existential, so `bind♯`{.Agda} continues under the comparison. We prove one lemma used in two of the cases.
+
+**Lemma** (`result`{.Agda}) There is a coded injection of the successor cardinal `δ`{.Agda} into the power set.
 <!--zh-->
-把塌缩序数 `otL` 记作 `μ`。序数三歧性比较 `μ` 与后继基数 `δ`。辅助函数 `from-sub` 提取出相等分支与 `δ∈μ` 分支共有的构造：只要 `δ` 的每个元素也属于 `μ`，它就会产生所需的 `InjL δ P`。
+## 比较序型与后继基数
+
+序数 `otL`{.Agda} 与后继基数 `δ`{.Agda} 可以比较 (`ord-tri`{.Agda})：`otL`{.Agda} 属于 `δ`{.Agda}，或二者相等，或 `δ`{.Agda} 属于 `otL`{.Agda}。目标 `InjL δ P`{.Agda} 是层化存在量化，所以 `bind♯`{.Agda} 在这一比较之下继续。我们证明一条在两种情形中使用的引理。
+
+**引理** (`result`{.Agda}) 存在后继基数 `δ`{.Agda} 到幂集的编码单射。
 <!--ja-->
-崩壊順序数 `otL` を `μ` と書く。順序数の三分法によって `μ` と後続基数 `δ` を比較する。補助関数 `from-sub` は、等しい場合と `δ∈μ` の場合に共通する構成を取り出す。`δ` のすべての要素が `μ` にも属するなら、必要な `InjL δ P` を作る。
+## 順序型と後続基数の比較
+
+順序数 `otL`{.Agda} と後続基数 `δ`{.Agda} は比較できる (`ord-tri`{.Agda})。`otL`{.Agda} が `δ`{.Agda} に属するか、二つが等しいか、`δ`{.Agda} が `otL`{.Agda} に属するかである。ゴール `InjL δ P`{.Agda} は層化存在量化なので、`bind♯`{.Agda} がこの比較の下で続ける。二つの場合で使う補題を一つ証明する。
+
+**補題** (`result`{.Agda}) 後続基数 `δ`{.Agda} から冪集合への符号化された単射が存在する。
 <!--/-->
 
 ```agda
   result : InjL δ P
-  result = go (ord-tri (C.otL .fst) ot-ord (δ .fst) ordδ)
+  result = bind♯ (ord-tri (C.otL .fst) ot-ord (δ .fst) ordδ) go
     where
-    from-sub : ((z : SV.S) → ⟨ z ∈ˢ δ .fst ⟩ → ⟨ z ∈ˢ C.otL .fst ⟩)
-             → InjL δ P
 ```
 
 <!--en-->
-The inclusion coding packages the subset fact into a coded injection from `δ` into the collapse image, and the reverse-collapse injection composes it into the power set.
+**Construction** (`from-sub`{.Agda}) If every element of `δ`{.Agda} belongs to `otL`{.Agda}, then `δ`{.Agda} injects into `P`{.Agda}. The inclusion of `δ`{.Agda} in `otL`{.Agda} is coded by `inclusion-coded`{.Agda}, and composing it (`injl-trans`{.Agda}) with the inverse injection `Back.injL`{.Agda} gives the injection into `P`{.Agda}.
 <!--zh-->
-包含编码把子集事实打包为从 `δ` 到塌缩像的编码单射，逆塌缩单射再把它复合入幂集。
+**构造** (`from-sub`{.Agda}) 若 `δ`{.Agda} 的每个元素都属于 `otL`{.Agda}，则 `δ`{.Agda} 单射到 `P`{.Agda}。`δ`{.Agda} 到 `otL`{.Agda} 的包含由 `inclusion-coded`{.Agda} 编码，把它与逆单射 `Back.injL`{.Agda} 复合 (`injl-trans`{.Agda})，就得到到 `P`{.Agda} 的单射。
 <!--ja-->
-包含の符号が、部分集合の事実を、`δ` から崩壊の像への符号化された単射としてまとめ、逆崩壊の単射がそれを冪集合の中へ合成する。
+**構成** (`from-sub`{.Agda}) `δ`{.Agda} のすべての要素が `otL`{.Agda} に属するなら、`δ`{.Agda} は `P`{.Agda} へ単射に入る。`δ`{.Agda} の `otL`{.Agda} への包含は `inclusion-coded`{.Agda} で符号化され、これを逆の単射 `Back.injL`{.Agda} と合成する (`injl-trans`{.Agda}) と、`P`{.Agda} への単射が得られる。
 <!--/-->
 
 ```agda
+    from-sub : ((z : V♯) → z ∈ᵗ δ .fst → z ∈ᵗ C.otL .fst)
+             → InjL δ P
     from-sub sub =
       injl-trans δ C.otL P (inclusion-coded δ C.otL sub) Back.injL
 ```
 
 <!--en-->
-Trichotomy first considers `μ∈δ`. In this branch, `below-succ-injects` applies the successor-cardinal facts to obtain `InjL μ κ`. Composing it with `InjL P μ` gives `InjL P κ`, contradicting the internal Cantor theorem. This rules out exactly the case in which the collapse ordinal is strictly below `δ`.
+If `otL`{.Agda} belongs to `δ`{.Agda}, the minimality of the successor cardinal makes `otL`{.Agda} inject into `κ`{.Agda} (`below-succ-injects`{.Agda}). Composing this with `power-into-ot`{.Agda} injects `P`{.Agda}, which is `𝒫 κ`{.Agda}, into `κ`{.Agda}, and `no-inj`{.Agda} refutes it. So this case is impossible, and `⊥₀-rec`{.Agda} proves anything from it.
 <!--zh-->
-三歧性首先考察 `μ∈δ`。在这一分支中，`below-succ-injects` 利用后继基数事实得到 `InjL μ κ`。将它与 `InjL P μ` 复合便得到 `InjL P κ`，这与内部 Cantor 定理矛盾。因此，被排除的恰好是塌缩序数严格低于 `δ` 的情形。
+若 `otL`{.Agda} 属于 `δ`{.Agda}，后继基数的极小性使 `otL`{.Agda} 单射到 `κ`{.Agda} 中 (`below-succ-injects`{.Agda})。把它与 `power-into-ot`{.Agda} 复合，就把 `P`{.Agda}，即 `𝒫 κ`{.Agda}，单射到 `κ`{.Agda} 中，而 `no-inj`{.Agda} 反驳了这一点。所以这种情形不可能，`⊥₀-rec`{.Agda} 由它推出任何结论。
 <!--ja-->
-三分法では、まず `μ∈δ` の場合を考える。この場合、`below-succ-injects` は後続基数の事実を用いて `InjL μ κ` を与える。これを `InjL P μ` と合成すると `InjL P κ` が得られ、内部の Cantor の定理に反する。したがって排除されるのは、崩壊順序数が `δ` より真に小さい場合だけである。
+`otL`{.Agda} が `δ`{.Agda} に属するなら、後続基数の極小性により `otL`{.Agda} は `κ`{.Agda} へ単射に入る (`below-succ-injects`{.Agda})。これを `power-into-ot`{.Agda} と合成すると、`P`{.Agda}、すなわち `𝒫 κ`{.Agda} が `κ`{.Agda} へ単射に入り、`no-inj`{.Agda} がこれを反駁する。したがってこの場合は不可能であり、`⊥₀-rec`{.Agda} が任意の結論を導く。
 <!--/-->
 
 ```agda
@@ -1306,43 +1406,78 @@ Trichotomy first considers `μ∈δ`. In this branch, `below-succ-injects` appli
     go (inl ot∈δ)       = ⊥₀-rec (Cantor.no-inj zf κ
       (injl-trans P C.otL κ power-into-ot
         (below-succ-injects κ δ sc C.otL ot-ord ot∈δ)))
-    go (inr (inl e))    =
 ```
 
 <!--en-->
-Both remaining cases give the containment needed by `from-sub`. If `μ=δ`, transport sends every membership in `δ` to membership in `μ`. If `δ∈μ`, transitivity of the ordinal `μ` gives the same containment `δ⊆μ`. Coding this inclusion and composing it with the reverse-collapse injection yields `InjL δ P` in either case.
+If `otL`{.Agda} equals `δ`{.Agda}, then transport along the equation sends each element of `δ`{.Agda} to an element of `otL`{.Agda}, and `from-sub`{.Agda} applies.
 <!--zh-->
-余下两种情形都给出 `from-sub` 所需的包含。若 `μ=δ`，沿等式搬运便把 `δ` 中的每个成员关系变为 `μ` 中的成员关系。若 `δ∈μ`，序数 `μ` 的传递性同样给出 `δ⊆μ`。在任一情形中，把这个包含编码为单射并与逆塌缩单射复合，便得到 `InjL δ P`。
+若 `otL`{.Agda} 等于 `δ`{.Agda}，沿等式搬运，就把 `δ`{.Agda} 的每个元素送成 `otL`{.Agda} 的元素，于是 `from-sub`{.Agda} 适用。
 <!--ja-->
-残る二つの場合は、どちらも `from-sub` に必要な包含を与える。`μ=δ` なら、等式に沿う輸送によって、`δ` への各所属が `μ` への所属になる。`δ∈μ` なら、順序数 `μ` の推移性から同じ包含 `δ⊆μ` が得られる。いずれの場合も、この包含を単射として符号化し、逆崩壊の単射と合成することで `InjL δ P` を得る。
+`otL`{.Agda} が `δ`{.Agda} に等しいなら、等式に沿った輸送が `δ`{.Agda} の各要素を `otL`{.Agda} の要素に送り、`from-sub`{.Agda} が適用できる。
 <!--/-->
 
 ```agda
-      from-sub (λ z h → subst (λ w → ⟨ z ∈ˢ w ⟩) (sym e) h)
+    go (inr (inl e))    =
+      from-sub (λ z h → subst (λ w → z ∈ᵗ w) (sym e) h)
+```
+
+<!--en-->
+If `δ`{.Agda} belongs to `otL`{.Agda}, then the transitivity of the ordinal `otL`{.Agda} (`ot-ord`{.Agda}) puts every element of `δ`{.Agda} in `otL`{.Agda}, and again `from-sub`{.Agda} applies. In both of the last two cases the successor cardinal injects into the power set.
+<!--zh-->
+若 `δ`{.Agda} 属于 `otL`{.Agda}，则序数 `otL`{.Agda} 的传递性 (`ot-ord`{.Agda}) 把 `δ`{.Agda} 的每个元素放入 `otL`{.Agda}，于是 `from-sub`{.Agda} 再次适用。在后两种情形中，后继基数都单射到幂集。
+<!--ja-->
+`δ`{.Agda} が `otL`{.Agda} に属するなら、順序数 `otL`{.Agda} の推移性 (`ot-ord`{.Agda}) が `δ`{.Agda} のすべての要素を `otL`{.Agda} に入れ、再び `from-sub`{.Agda} が適用できる。後の二つの場合のどちらでも、後続基数は冪集合へ単射に入る。
+<!--/-->
+
+```agda
     go (inr (inr δ∈ot)) =
       from-sub (λ z h → ot-ord .fst h δ∈ot)
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## The successor cardinal reaches the power set
+
+**Theorem** (`succ-into-power`{.Agda}) For every model `zf`{.Agda} of ZF on the constructible structure, the statement `SuccIntoPower zf`{.Agda} holds: if `δ`{.Agda} is a successor cardinal of `κ`{.Agda} and `pis`{.Agda} is an injection of `𝒫 κ`{.Agda} into `δ`{.Agda}, then `δ`{.Agda} injects into `𝒫 κ`{.Agda}. The hypothesis `κ∉ω`{.Agda}, which the statement `SuccIntoPower`{.Agda} carries, is not used.
 <!--zh-->
 ## 后继基数到达幂集
-<!--ja-->
-## 後続基数から冪集合へ到達する
-<!--/-->
 
-<!--en-->
-The theorem receives a successor-cardinal witness `sc` and a propositionally truncated injection `InjL (𝒫 κ) δ`. It may inspect a particular graph `G` only within a local branch, because the target `InjL δ (𝒫 κ)` is itself a proposition. The additional hypothesis `κ∉ω` occurs in the statement of `SuccIntoPower` but is not used by this proof. In the GCH assembly, `succCardExists` supplies only a truncated choice of `δ` together with `sc`; `power-into-succ` separately constructs `pis : InjL (𝒫 κ) δ`, which is then passed to `succ-into-power`. The result records two truncated coded-injection existences. It does not select either graph or produce a bijection, a set equality, or a cardinal equation.
-<!--zh-->
-该定理接收后继基数见证 `sc` 与命题截断下的单射 `InjL (𝒫 κ) δ`。由于目标 `InjL δ (𝒫 κ)` 本身是命题，证明只能在局部分支中考察一张具体图 `G`。附加假设 `κ∉ω` 出现在 `SuccIntoPower` 的陈述中，但本证明没有使用它。在 GCH 的装配中，`succCardExists` 只在命题截断下给出 `δ` 及其见证 `sc`；`power-into-succ` 另行构造 `pis : InjL (𝒫 κ) δ`，再把它交给 `succ-into-power`。所得结论只记录两个方向的编码单射在命题截断下存在，并未选定任何一张图，也未产生双射、集合相等或基数等式。
+**定理** (`succ-into-power`{.Agda}) 对可构造结构上 ZF 的每个模型 `zf`{.Agda}，陈述 `SuccIntoPower zf`{.Agda} 成立：若 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`pis`{.Agda} 是 `𝒫 κ`{.Agda} 到 `δ`{.Agda} 的单射，则 `δ`{.Agda} 单射到 `𝒫 κ`{.Agda}。陈述 `SuccIntoPower`{.Agda} 带有的假设 `κ∉ω`{.Agda} 没有被用到。
 <!--ja-->
-この定理は、後続基数の証人 `sc` と、命題的に切り詰められた単射 `InjL (𝒫 κ) δ` を受け取る。目標 `InjL δ (𝒫 κ)` 自身が命題なので、特定のグラフ `G` を調べられるのは局所的な分岐の中だけである。追加の仮定 `κ∉ω` は `SuccIntoPower` の主張に現れるが、この証明では使われない。GCH の組み立てでは、`succCardExists` は命題的切り詰めのもとで `δ` とその証人 `sc` だけを与える。`power-into-succ` が別に `pis : InjL (𝒫 κ) δ` を構成し、それを `succ-into-power` に渡す。得られる結論が記録するのは、二方向の符号化された単射が命題的切り詰めのもとで存在することだけである。どちらのグラフも選ばず、全単射、集合の等しさ、基数の等式も与えない。
+## 後続基数は冪集合に届く
+
+**定理** (`succ-into-power`{.Agda}) 構成可能構造の上の ZF の任意のモデル `zf`{.Agda} について、主張 `SuccIntoPower zf`{.Agda} が成り立つ。`δ`{.Agda} が `κ`{.Agda} の後続基数であり、`pis`{.Agda} が `𝒫 κ`{.Agda} から `δ`{.Agda} への単射なら、`δ`{.Agda} は `𝒫 κ`{.Agda} へ単射に入る。主張 `SuccIntoPower`{.Agda} がもつ仮定 `κ∉ω`{.Agda} は使われない。
 <!--/-->
 
 ```agda
 succ-into-power : (zf : ModelL.isZFModel) → SuccIntoPower zf
-succ-into-power zf κ δ κ∉ω sc =
-  rec₁ squash₁ (λ { (G , code) → Build.result zf κ δ sc G code })
 ```
+
+<!--en-->
+**Proof** The hypothesis `pis`{.Agda} is a sheaf existential and the goal `InjL δ (𝒫 κ)`{.Agda} is itself a sheaf existential, so `bind♯`{.Agda} exposes the graph `G`{.Agda} and its code, and `Build.result`{.Agda} finishes. The conclusion does not select the graph or give a bijection.
+<!--zh-->
+**证明** 假设 `pis`{.Agda} 是层化存在量化，目标 `InjL δ (𝒫 κ)`{.Agda} 本身也是层化存在量化，所以 `bind♯`{.Agda} 暴露出图 `G`{.Agda} 及其编码，再由 `Build.result`{.Agda} 完成。结论并不选定图，也不给出双射。
+<!--ja-->
+**証明** 仮定 `pis`{.Agda} は層化存在量化であり、ゴール `InjL δ (𝒫 κ)`{.Agda} 自身も層化存在量化なので、`bind♯`{.Agda} がグラフ `G`{.Agda} とその符号を取り出し、`Build.result`{.Agda} が仕上げる。結論はグラフを選ばず、全単射も与えない。
+<!--/-->
+
+```agda
+succ-into-power zf κ δ κ∉ω sc pis =
+  bind♯ pis (λ { (G , code) → Build.result zf κ δ sc G code })
+```
+
+<!--en-->
+## Recap
+
+The chapter first proved Cantor's theorem for coded injections inside the constructible universe (`no-inj`{.Agda}), by the diagonal set `D₀`{.Agda} that separation cuts out of `κ`{.Agda}. It then pulled the membership order of the successor cardinal back along a coded injection of the power set (`R`{.Agda}, `≺`{.Agda}). The pulled-back order is well founded by the foundation of the hierarchy (`wf`{.Agda}), transitive (`≺-trans`{.Agda}) and trichotomous (`tri`{.Agda}), so its collapse `otL`{.Agda} is an ordinal (`ot-ord`{.Agda}), into which the power set injects (`power-into-ot`{.Agda}) and from which it is recovered (`Back.injL`{.Agda}). Comparing `otL`{.Agda} with `δ`{.Agda}, the case of `otL`{.Agda} in `δ`{.Agda} contradicts Cantor's theorem, and the other two cases inject `δ`{.Agda} into the power set (`result`{.Agda}, `succ-into-power`{.Agda}). Null resizing is consumed by separation for arbitrary formulas, in the diagonal set `D₀`{.Agda} and in the carving of the relation `R`{.Agda}.
+<!--zh-->
+## 回顾
+
+本章先在可构造宇宙内部证明了编码单射的 Cantor 定理 (`no-inj`{.Agda})，所用的是分离从 `κ`{.Agda} 中截出的对角线集合 `D₀`{.Agda}。随后把后继基数的成员关系序沿幂集的编码单射拉回 (`R`{.Agda}、`≺`{.Agda})。拉回的序由层级的基础公理是良基的 (`wf`{.Agda})，是传递的 (`≺-trans`{.Agda}) 且满足三分律 (`tri`{.Agda})，所以它的塌缩 `otL`{.Agda} 是序数 (`ot-ord`{.Agda})，幂集单射到其中 (`power-into-ot`{.Agda})，并且可以从中恢复 (`Back.injL`{.Agda})。把 `otL`{.Agda} 与 `δ`{.Agda} 比较，`otL`{.Agda} 属于 `δ`{.Agda} 的情形与 Cantor 定理矛盾，另外两种情形把 `δ`{.Agda} 单射到幂集 (`result`{.Agda}、`succ-into-power`{.Agda})。零化命题降级被对任意公式的分离所用，出现在对角线集合 `D₀`{.Agda} 以及关系 `R`{.Agda} 的雕出中。
+<!--ja-->
+## まとめ
+
+本章はまず、構成可能宇宙の内部で符号化された単射についての Cantor の定理を証明した (`no-inj`{.Agda})。用いたのは、分出が `κ`{.Agda} から切り出す対角線集合 `D₀`{.Agda} である。次に、後続基数の帰属順序を冪集合の符号化された単射に沿って引き戻した (`R`{.Agda}、`≺`{.Agda})。引き戻した順序は、階層の基礎の公理により整礎であり (`wf`{.Agda})、推移的 (`≺-trans`{.Agda}) で、三分律を満たす (`tri`{.Agda})。したがってその崩壊 `otL`{.Agda} は順序数であり (`ot-ord`{.Agda})、冪集合はそこへ単射に入り (`power-into-ot`{.Agda})、そこから回復される (`Back.injL`{.Agda})。`otL`{.Agda} と `δ`{.Agda} を比較すると、`otL`{.Agda} が `δ`{.Agda} に属する場合は Cantor の定理に反し、残る二つの場合は `δ`{.Agda} を冪集合へ単射に入れる (`result`{.Agda}、`succ-into-power`{.Agda})。零化命題リサイズは任意の論理式に対する分出に使われ、対角線集合 `D₀`{.Agda} と関係 `R`{.Agda} の切り出しに現れる。
+<!--/-->

@@ -3,140 +3,91 @@
 ```
 
 <!--en-->
-# An internal family of earliest-disagreement relations
+# The earliest disagreement, as an order on codes
 <!--zh-->
-# 最早分歧关系的内部族
+# 最早分歧，作为码上的序
 <!--ja-->
-# 最初の相違の関係からなる内部の族
+# 最初の相違を符号上の順序として扱う
 <!--/-->
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ` and assume `LEM (ℓ-suc ℓ)`. All sets, formulas, and proposition-valued relations below live at the levels determined by this choice.
+The relation `before n`{.Agda} of the finite stage `finiteStage n`{.Agda} compares two sets at their earliest disagreement. It is a relation of the metatheory, defined by recursion on `n`{.Agda}, so no formula of the constructible universe can mention it. This chapter makes it a set of the constructible universe. It represents the earliest-disagreement order of each finite stage by a set (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes, which are the elements of the limit stage. The relations are defined by recursion, so a formula can describe them only through an approximation, a finite table that records the relation of every smaller index; most of the chapter proves that such a table can only record the intended values. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设 `LEM (ℓ-suc ℓ)`。下文的集合、公式与命题值关系都处在这一选择所确定的层级上。
+有限层 `finiteStage n`{.Agda} 上的关系 `before n`{.Agda} 按两个集合的最早分歧比较它们。它是元理论中的关系，对 `n`{.Agda} 递归定义，所以可构造宇宙的公式无法提到它。本章把它变成可构造宇宙中的集合：用集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即码的比较关系，这里的码就是极限层的元素。这些关系是递归定义的，所以公式只能通过逼近来描述它们，逼近是一张有限的表，记录每个更小下标处的关系；本章的大部分内容是在证明，这样的表只能记录预期的取值。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ` を固定し、`LEM (ℓ-suc ℓ)` を仮定する。以下の集合、論理式、命題値関係はすべて、この選択で定まるレベルに属する。
+有限段階 `finiteStage n`{.Agda} 上の関係 `before n`{.Agda} は、二つの集合を最初の相違で比べる。それはメタ理論の関係であり、`n`{.Agda} についての再帰で定義されるので、構成可能宇宙の論理式はそれに言及できない。本章はこれを構成可能宇宙の集合にする。各有限段階上の最初の相違による順序を集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは符号の比較関係である。ここでの符号とは極限段階の要素のことである。関係は再帰で定義されるので、論理式はそれを近似を通してしか記述できない。近似とは、各小さな添字での関係を記録する有限の表であり、本章の大部分は、そのような表が意図した値しか記録できないことの証明に当てられる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.EarliestDisagreement {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Choice.EarliestDisagreement {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
-open import L.Ordinal {ℓ} using
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
+open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; Lset-mono; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using
   ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
-open import L.Stage {ℓ} lem using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Basic {ℓ}
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Basic {ℓ} Ω♯r
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )
-open import L.Axioms.Full {ℓ} lem using ( hasSeparationL; hasReplacementL )
-open import L.Recursion {ℓ} lem using ( smallDom; mereFunct )
-open import L.Axioms.Infinity {ℓ} lem using ( ωʟ )
-open import L.Choice.FiniteStageOrders {ℓ} lem
-  using ( before; precedes; Agrees; Witness; finiteStage )
-open import L.Choice.LimitStageOrder {ℓ} lem
-  using ( PrecedesAt; module Precedes; module Described )
-open import L.Coding.HierarchySequence {ℓ} lem using ( LsetGraphAt; module RecShape )
-open import L.Hierarchy {ℓ} lem using ( Lset-only; Lset-defines )
-open import L.Coding.Model {ℓ} using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
-open import L.Coding.Expressions {ℓ} using ( numL; extAt; extAt-out; extAt-in; extAt-in-both )
-import FOL.Absoluteness
+open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL; hasReplacementL )
+open import L.Recursion {ℓ} nr Ω♯r using ( smallDom; mereFunct )
+open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
+  using ( before; nullBefore; precedes; Agrees; Witness; finiteStage )
+open import L.Choice.LimitStageOrder {ℓ} nr Ω♯r
+  using ( PrecedesAt; module Precedes; module Described; numS; numS-fst; memS; memS-fst; prS; prS-fst )
+open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt; module RecShape )
+open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
+open import L.Coding.Expressions {ℓ} Ω♯r
+  using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6 )
 import FOL.ZFModel
 ```
 
 <!--en-->
+## Sets of the constructible universe
 
-At each finite stage, `before n` compares two sets at their earliest disagreement. This chapter represents that relation by a set `relAt n` inside `L`, assembles these sets into a numeral-indexed family, and expresses lookup in that family by the object-language formula `BeforeAt`. Instantiating `Described` with this formula yields `codeOrder`, which later supplies the comparison of codes used in name comparison. The chapter itself neither compares names nor proves that comparison well-founded.
+The formulas of this chapter are read in the structure of the constructible universe. Its carrier `S`{.Agda} consists of the sets of the hierarchy that come with a proof of constructibility. For two elements, `x ∈ˢ y`{.Agda} is the truth value that `x`{.Agda} belongs to `y`{.Agda}. For two sets of the hierarchy, `x ∈ᵗ y`{.Agda} is the underlying type of their membership, a [null proposition]{.term-ref #null-proposition}, so it speaks about sets without their proofs of constructibility. The opened module `Connectives`{.Agda} supplies the connectives of null propositions, of which the specification of a set below uses conjunction and the existential quantifier.
 <!--zh-->
+## 可构造宇宙的集合
 
-在每个有穷层，`before n` 按两个集合的最早分歧来比较它们。本章在 `L` 内用集合 `relAt n` 表示这条关系，再把这些集合组成以数码为索引的族，并用对象语言公式 `BeforeAt` 表达对该族的查找。以此公式实例化 `Described` 后得到 `codeOrder`，它将在后续名字比较中供应码的比较关系。本章本身既不比较名字，也不证明名字比较的良基性。
+本章的公式在可构造宇宙的结构中读取。它的载体 `S`{.Agda} 由[层级]{.term-ref #hierarchy}中带有可构造性证明的集合组成。对两个元素，`x ∈ˢ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值。对[层级]{.term-ref #hierarchy}中的两个集合，`x ∈ᵗ y`{.Agda} 是它们的成员关系所对应的底层类型，是一个[零化命题]{.term-ref #null-proposition}，所以它只谈集合，不涉及它们的可构造性证明。打开的模块 `Connectives`{.Agda} 提供零化命题的联结词，下面描述集合时用到其中的合取与存在量词。
 <!--ja-->
+## 構成可能宇宙の集合
 
-各有限段階で、`before n` は二つの集合を最初に相違する要素によって比較する。本章では、この関係を `L` 内の集合 `relAt n` で表し、それらを数項で添字づけられた族にまとめ、その族での参照を対象言語の論理式 `BeforeAt` で表す。この論理式によって `Described` を具体化すると `codeOrder` が得られ、後の名前比較でコードの比較関係として使われる。本章自身は名前を比較せず、その比較の整礎性も証明しない。
+本章の論理式は、構成可能宇宙の構造で読まれる。その台 `S`{.Agda} は、構成可能性の証明を伴う階層の集合からなる。二つの要素について、`x ∈ˢ y`{.Agda} は「`x`{.Agda} が `y`{.Agda} に属する」という真理値である。階層の二つの集合について、`x ∈ᵗ y`{.Agda} はそれらの所属の基礎型であり、[零化命題]{.term-ref #null-proposition}である。したがってそれは、構成可能性の証明に触れずに集合について述べる。開いたモジュール `Connectives`{.Agda} は零化命題の結合子を与え、以下で集合を特徴づけるときに、そのうちの論理積と存在量化子を使う。
 <!--/-->
 
-<!--en-->
-The construction uses excluded middle only through the explicit hypothesis that will be attached to the module. Thus the classical assumption remains visible in every result exported from this development.
-<!--zh-->
-本构造只通过稍后附在模块上的显式假设使用排中律。因此，这一经典假设在本章导出的每项结果中都保持可见。
-<!--ja-->
-この構成で排中律を使うのは、直後にモジュールへ与える明示的な仮定を通してだけである。したがって、この章から公開される各結果には古典的仮定が明示されたままになる。
-<!--/-->
-
-
+```agda
+open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ}
+```
 
 <!--en-->
-We shall describe relations by first-order formulas over the cumulative hierarchy. Ordered pairs serve as relation entries, and their injectivity will later let us recover the two compared sets from a coded entry.
+The finite stages are indexed by natural numbers, and the relations of this chapter are compared and identified by recursion and induction on them. The strict order `_<_`{.Agda} is transitive (`<-trans`{.Agda}), asymmetric (`<-asym`{.Agda}) and well-founded (`<-wellfounded`{.Agda}), and `_≟_`{.Agda} compares two numbers; `pred-≤-pred`{.Agda} removes a successor from both sides of an inequality. The module `WFI`{.Agda} turns well-foundedness into an induction principle, and the qualified import `NatOrder`{.Agda} names the three outcomes of the comparison and the reflexivity of the non-strict order. A finite table over the first `k`{.Agda} indices is a finite set indexed by `Fin k`{.Agda}. The function `enum`{.Agda} sends `j < k`{.Agda} to the position of `Fin k`{.Agda} that holds `j`{.Agda}, as `toℕ∘enum`{.Agda} confirms, and `toℕ<n`{.Agda} says that every position holds a number below `k`{.Agda}.
 <!--zh-->
-我们将在累积层级上用一阶公式描述关系。有序对充当关系条目，稍后再借助其单射性从编码条目恢复两个被比较的集合。
+有限层以自然数为索引，本章的关系沿自然数递归地比较与等同，并用归纳法证明。严格序 `_<_`{.Agda} 是传递的 (`<-trans`{.Agda})、非对称的 (`<-asym`{.Agda}) 和良基的 (`<-wellfounded`{.Agda})，`_≟_`{.Agda} 比较两个数；`pred-≤-pred`{.Agda} 从不等式两边各去掉一个后继。模块 `WFI`{.Agda} 把良基性变成归纳原理，带限定名的导入 `NatOrder`{.Agda} 给比较的三种结果命名，并提供非严格序的自反性。前 `k`{.Agda} 个下标上的有限表，是以 `Fin k`{.Agda} 为索引的有限集。函数 `enum`{.Agda} 把 `j < k`{.Agda} 送到 `Fin k`{.Agda} 中存放 `j`{.Agda} 的位置，`toℕ∘enum`{.Agda} 确认了这一点，而 `toℕ<n`{.Agda} 说每个位置存放的数都小于 `k`{.Agda}。
 <!--ja-->
-累積階層上の一階論理式によって関係を記述する。関係の要素には順序対を用い、後にはその単射性によって、符号化された要素から比較される二集合を復元する。
-<!--/-->
-
-<!--en-->
-The finite stage at `n` is `Lset (# n)`, where `# n` is the von Neumann numeral inside the hierarchy. Its ordinal and constructibility proofs let us treat both the stage and each of its members as objects of the model of `L`.
-<!--zh-->
-第 `n` 个有穷层是 `Lset (# n)`，其中 `# n` 是层级内的冯·诺伊曼数码。关于它的序数性与可构造性的证明，使我们能把该层及其每个元素都视为 `L` 模型中的对象。
-<!--ja-->
-第 `n` 有限段階は `Lset (# n)` であり、`# n` は階層内のフォン・ノイマン数項である。その順序数性と構成可能性により、この段階とその各要素を `L` のモデルの対象として扱える。
-<!--/-->
-
-<!--en-->
-Two set-forming operations play different roles. Separation cuts each single-stage relation out of a bound, while replacement will later collect the relations along the internal `ω`. Finite approximations themselves will instead be built by `finSet` and `finSetL`.
-<!--zh-->
-两种集合构造承担不同任务。分离从一个界中切出单层关系；替换要到后面才用于沿内部 `ω` 收集这些关系。有穷逼近本身则由 `finSet` 与 `finSetL` 构造。
-<!--ja-->
-二つの集合構成は異なる役割を担う。分出は一つの段階の関係を上界から切り出し、置換は後で内部の `ω` に沿ってそれらの関係を集める。有限近似そのものは `finSet` と `finSetL` によって構成する。
-<!--/-->
-
-<!--en-->
-The mathematical recurrence is already fixed: `before zero` is empty, and `before (suc n)` compares members of the next finite stage by their earliest disagreement over `finiteStage n`, using `before n` for earlier points. `PrecedesAt` expresses that successor step in the object language, while `RecShape` will organize its finite approximations.
-<!--zh-->
-数学递归已经确定：`before zero` 为空；`before (suc n)` 用 `before n` 排列较早的点，并在 `finiteStage n` 上按最早分歧比较下一有穷层的元素。`PrecedesAt` 在对象语言中表达这个后继步，`RecShape` 则组织它的有穷逼近。
-<!--ja-->
-数学的な再帰はすでに定まっている。`before zero` は空であり、`before (suc n)` は `before n` で先行する点を順序づけ、`finiteStage n` 上の最初の相違によって次の有限段階の要素を比較する。`PrecedesAt` はこの後続段階を対象言語で表し、`RecShape` はその有限近似を組織する。
-<!--/-->
-
-<!--en-->
-Object-language application and extensionality let a formula say that a set is the value of a relation-valued table. They will be used first to describe one recursive step and later to read the completed family at a numeral.
-<!--zh-->
-对象语言中的应用与外延性，使公式能够断言某个集合是关系值表的一项取值。我们先用它们描述一个递归步，之后再用它们读取完整族在某个数码处的值。
-<!--ja-->
-対象言語の適用と外延性によって、ある集合が関係値を並べた表の値であることを論理式で述べられる。まず一回の再帰段階を記述するために使い、後には完成した族を数項の位置で読み取るために使う。
-<!--/-->
-
-<!--en-->
-The proofs repeatedly transport equalities of sets and ordered pairs. They also require induction over the strict order on natural numbers, which will establish uniqueness of every value recorded by an approximation.
-<!--zh-->
-证明中会反复沿集合与有序对的等式作运输，还会对自然数严格序作归纳，以证明逼近所记录的每个取值都是唯一确定的。
-<!--ja-->
-証明では集合と順序対の等式に沿う移送を繰り返し用いる。また、自然数の狭義順序に関する帰納によって、近似に記録された各値が一意に定まることを示す。
+有限段階は自然数で添字づけられ、本章の関係は自然数についての再帰で比較・同定され、帰納法で証明される。狭義順序 `_<_`{.Agda} は推移的 (`<-trans`{.Agda})、非対称 (`<-asym`{.Agda})、整礎 (`<-wellfounded`{.Agda}) であり、`_≟_`{.Agda} は二つの数を比べる。`pred-≤-pred`{.Agda} は不等式の両辺から後者を一つ外す。モジュール `WFI`{.Agda} は整礎性を帰納法の原理に変え、修飾つきのインポート `NatOrder`{.Agda} は比較の三つの結果に名前を与え、非狭義順序の反射性を供給する。最初の `k`{.Agda} 個の添字についての有限の表は、`Fin k`{.Agda} で添字づけられた有限集合である。関数 `enum`{.Agda} は `j < k`{.Agda} を、`j`{.Agda} を保持する `Fin k`{.Agda} の位置へ送り、`toℕ∘enum`{.Agda} がそれを確かめる。また `toℕ<n`{.Agda} は、各位置の数が `k`{.Agda} より小さいことを述べる。
 <!--/-->
 
 ```agda
 open import Cubical.Data.Nat.Order using
-```
-
-<!--en-->
-This induction uses the well-foundedness of natural-number `<`: the value at `k` is determined after all values at smaller indices have been identified. This is separate from any well-foundedness property of `before`.
-<!--zh-->
-这项归纳使用自然数 `<` 的良基性：先认定所有更小索引处的值，才能确定 `k` 处的值。这与 `before` 本身的任何良基性质是两回事。
-<!--ja-->
-この帰納で使うのは自然数の `<` の整礎性である。すべての小さい添字で値を同定してから、`k` における値を決定する。これは `before` 自身の整礎性とは別の事柄である。
-<!--/-->
-
-```agda
   ( _<_; <-trans; <-asym; pred-≤-pred; <-wellfounded; _≟_ )
 import Cubical.Data.Nat.Order as NatOrder
 open import Cubical.Induction.WellFounded using ( module WFI )
@@ -144,51 +95,11 @@ open import Cubical.Data.FinData.Properties using ( toℕ<n; enum; toℕ∘enum 
 ```
 
 <!--en-->
-Several witnesses below are available only under propositional truncation. Such a witness certifies existence without selecting canonical data; it may be eliminated when the target is a proposition, such as membership, `before`, or equality of sets in `V`.
+The specification of a set by its members is the type `SetOf`{.Agda}: for a predicate `Q`{.Agda} on elements, `SetOf Q`{.Agda} collects the sets whose members are exactly the elements with the truth value `Q x`{.Agda}. Separation and replacement of the constructible universe are stated with it, and they produce the sets of this chapter.
 <!--zh-->
-下文若干见证只能在命题截断下取得。这种见证只保证存在，并不选出规范资料；只有当目标是命题时才能消去，例如成员关系、`before`，或 `V` 中集合的等式。
+按元素描述集合的类型是 `SetOf`{.Agda}：对元素上的谓词 `Q`{.Agda}，`SetOf Q`{.Agda} 收集这样的集合，其元素恰是真值为 `Q x`{.Agda} 的那些元素。可构造宇宙的分离与替换都用它来陈述，本章的集合正是由它们产生的。
 <!--ja-->
-以下では、いくつかの証人は命題的切り詰めの下でだけ得られる。この証人は存在を保証するが、標準的なデータを選び出さない。所属、`before`、または `V` における集合の等式のように、目標が命題である場合に消去できる。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_; setIsSet )
-```
-
-<!--en-->
-A set is accessed through a presentation of its members. This presentation lets us range over all members of a finite stage and construct their ordered pairs, while the internal `ω` supplies the eventual domain of the whole family.
-<!--zh-->
-集合通过其元素的呈现来访问。借助这种呈现，我们可以遍历有穷层的所有元素并构造它们的有序对；内部 `ω` 则提供整个族最终的定义域。
-<!--ja-->
-集合には、その要素の表示を通してアクセスする。この表示により、有限段階の全要素を走って順序対を構成でき、内部の `ω` は最終的な族全体の定義域を与える。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; ∈∈ₛ; ∈ₛ⟪_⟫↪_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ∅; ∅-empty; module InfinitySet )
-open InfinitySet using ( #_; ω )
-```
-
-<!--en-->
-From now on formulas are interpreted in the proposition-valued structure carried by the constructible sets.
-<!--zh-->
-从现在起，公式都在可构造集合所承载的命题值结构中解释。
-<!--ja-->
-以下では、論理式を構成可能集合がもつ命題値構造で解釈する。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ
-```
-
-<!--en-->
-The carrier `S` consists of a set together with evidence that it belongs to `L`. Thus constructing an internal relation requires both the underlying set and its constructibility evidence.
-<!--zh-->
-载体 `S` 由一个集合及其属于 `L` 的证明组成。因此，构造内部关系既要给出底层集合，也要给出它的可构造性证明。
-<!--ja-->
-台 `S` は、集合と、それが `L` に属するという証明からなる。したがって内部関係を構成するには、基礎となる集合とその構成可能性の証明の両方が必要である。
+集合をその要素で特徴づける型が `SetOf`{.Agda} である。要素上の述語 `Q`{.Agda} について、`SetOf Q`{.Agda} は、要素がちょうど真理値 `Q x`{.Agda} をもつ要素であるような集合を集める。構成可能宇宙の分出と置換はこれで述べられ、本章の集合はそれらから生まれる。
 <!--/-->
 
 ```agda
@@ -197,311 +108,213 @@ open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Absoluteness connects satisfaction in this structure with the corresponding assertions about the underlying sets. The notation `γ ⊨ φ` will express that a valuation `γ` satisfies an object-language formula `φ`.
+Satisfaction of a formula in the constructible universe is the satisfaction of the hierarchy restricted to the class `isL`{.Agda}, which is closed under membership. It is the relation shared by every chapter, imported from `L.Constructible`{.Agda}. We write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda}.
 <!--zh-->
-绝对性把这一结构中的满足关系与底层集合上的相应断言联系起来。记号 `γ ⊨ φ` 表示赋值 `γ` 满足对象语言公式 `φ`。
+可构造宇宙中公式的满足关系，就是[层级]{.term-ref #hierarchy}的满足关系限制在类 `isL`{.Agda} 上，而这个类对成员关系封闭。它是各章共用的关系，从 `L.Constructible`{.Agda} 导入。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ`{.Agda} 满足公式 `φ`{.Agda} 这一真值。
 <!--ja-->
-絶対性は、この構造での充足を基礎となる集合についての対応する主張に結びつける。記法 `γ ⊨ φ` は、付値 `γ` が対象言語の論理式 `φ` を満たすことを表す。
+構成可能宇宙での論理式の充足関係は、階層の充足関係をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。これは各章が共有する関係であり、`L.Constructible`{.Agda} から取り込む。環境 `γ`{.Agda} が論理式 `φ`{.Agda} を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。
 <!--/-->
 
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
 <!--en-->
-Binding two new variables shifts every previous de Bruijn position by two. The map `sh2` records this shift so that each free variable still denotes the same object beneath the new binders.
+A formula is read over `S`{.Agda}, while the statements about stages and numerals concern sets of the hierarchy. Four packages connect the two by attaching to a set the proof that it is constructible. They are opaque, so later arguments cannot depend on the form of the proof component, and each comes with an equation that reveals the underlying set. Three of them come from the chapter on the order of the limit stage: `numS k`{.Agda} is the numeral `# k`{.Agda} (`numS-fst`{.Agda}), `memS A z h`{.Agda} is a member `z`{.Agda} of an element `A`{.Agda} (`memS-fst`{.Agda}), and `prS a b`{.Agda} is the ordered pair `pr (a .fst) (b .fst)`{.Agda} of two elements (`prS-fst`{.Agda}). The fourth packages the finite stages and is defined here.
 <!--zh-->
-绑定两个新变元会使原有的每个 de Bruijn 位置后移两位。映射 `sh2` 记录这一变化，使每个自由变元在新增绑定之下仍指称原来的对象。
+公式在 `S`{.Agda} 上读取，而关于[层]{.term-ref #stage}与数码的陈述涉及[层级]{.term-ref #hierarchy}中的集合。四个封装通过给集合附上可构造性证明，把两者联系起来。它们是不透明的，所以后面的论证不会依赖证明部分的具体形式，并且每个封装都附带一条揭示底层集合的等式。其中三个来自讲极限层之序的那一章：`numS k`{.Agda} 是数码 `# k`{.Agda} (`numS-fst`{.Agda})，`memS A z h`{.Agda} 是元素 `A`{.Agda} 的成员 `z`{.Agda} (`memS-fst`{.Agda})，`prS a b`{.Agda} 是两个元素的有序对 `pr (a .fst) (b .fst)`{.Agda} (`prS-fst`{.Agda})。第四个封装有限层，在这里定义。
 <!--ja-->
-二つの新しい変数を束縛すると、既存の各 de Bruijn 位置は二つ後ろへ移る。写像 `sh2` はこの移動を記録し、新しい束縛子の下でも各自由変数が同じ対象を指すようにする。
+論理式は `S`{.Agda} の上で読まれるが、段階と数項についての主張は階層の集合に関わる。四つの包みは、集合に構成可能性の証明を添えることで両者を結ぶ。包みは不透明であり、後の議論は証明成分の具体的な形に依存しない。各包みには、基礎となる集合を明らかにする等式が付く。そのうち三つは極限段階の順序の章から来る。`numS k`{.Agda} は数項 `# k`{.Agda} であり (`numS-fst`{.Agda})、`memS A z h`{.Agda} は要素 `A`{.Agda} の成員 `z`{.Agda} であり (`memS-fst`{.Agda})、`prS a b`{.Agda} は二つの要素の順序対 `pr (a .fst) (b .fst)`{.Agda} である (`prS-fst`{.Agda})。四つ目は有限段階を包むもので、ここで定義する。
 <!--/-->
 
-```agda
-private
-  sh2 : ∀ {n} → Fin n → Fin (suc (suc n))
-  sh2 i = suc (suc i)
-```
-
 <!--en-->
-Applying the two-place shift twice gives `sh4`, the adjustment needed under four additional binders.
+**Definition** (`stageS`{.Agda}) The element `stageS n`{.Agda} is the stage at the numeral `# n`{.Agda}, which is an ordinal by `numeral-ord`{.Agda}, and `stageS-fst`{.Agda} says that its underlying set is `finiteStage n`{.Agda}.
 <!--zh-->
-把二位移位应用两次得到 `sh4`，它用于穿过四个新增绑定。
+**定义** (`stageS`{.Agda}) 元素 `stageS n`{.Agda} 是数码 `# n`{.Agda} 处的[层]{.term-ref #stage}，这个数码由 `numeral-ord`{.Agda} 知是序数，而 `stageS-fst`{.Agda} 说它的底层集合是 `finiteStage n`{.Agda}。
 <!--ja-->
-二つ分の移動を二度適用して `sh4` を得る。これは四つの束縛子の下で必要な調整である。
-<!--/-->
-
-```agda
-  sh4 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
-  sh4 i = sh2 (sh2 i)
-```
-
-<!--en-->
-Similarly, `sh6` preserves references under six additional binders. These shifts change only de Bruijn positions, not the mathematical content of the formulas.
-<!--zh-->
-同样，`sh6` 在新增六个绑定时保持原有引用。这些移位只改变 de Bruijn 位置，不改变公式的数学内容。
-<!--ja-->
-同様に、`sh6` は六つの束縛子の下で元の参照を保つ。これらの移動が変えるのは de Bruijn 位置だけであり、論理式の数学的内容ではない。
-<!--/-->
-
-```agda
-  sh6 : ∀ {n} → Fin n → Fin (suc (suc (suc (suc (suc (suc n))))))
-  sh6 i = sh2 (sh4 i)
-```
-
-<!--en-->
-The object `stageS n` packages the finite stage `Lset (# n)` as an element of the constructible carrier. Keeping this package opaque prevents later reasoning from depending on its particular proof component.
-<!--zh-->
-对象 `stageS n` 把有穷层 `Lset (# n)` 封装为可构造载体的一个元素。保持这一封装不透明，可使后续论证不依赖其中可构造性证明的具体写法。
-<!--ja-->
-対象 `stageS n` は有限段階 `Lset (# n)` を構成可能な台の要素としてまとめる。この包みを不透明にしておけば、後の議論は構成可能性証明の具体的な形に依存しない。
+**定義** (`stageS`{.Agda}) 要素 `stageS n`{.Agda} は数項 `# n`{.Agda} での段階であり、この数項は `numeral-ord`{.Agda} により順序数である。`stageS-fst`{.Agda} は、その基礎となる集合が `finiteStage n`{.Agda} であることを述べる。
 <!--/-->
 
 ```agda
 opaque
   stageS : ℕ → S
   stageS n = LsetS (# n) (numeral-ord n)
-```
 
-<!--en-->
-The equation `stageS-fst` reveals exactly the mathematical set carried by that package: its first component is `finiteStage n`.
-<!--zh-->
-等式 `stageS-fst` 恰好揭示该封装所携带的数学集合：它的第一分量是 `finiteStage n`。
-<!--ja-->
-等式 `stageS-fst` は、この包みが担う数学的集合だけを明らかにする。その第一成分は `finiteStage n` である。
-<!--/-->
-
-```agda
   stageS-fst : (n : ℕ) → (stageS n) .fst ≡ finiteStage n
   stageS-fst n = refl
 ```
 
 <!--en-->
-The object `numS k` similarly packages the von Neumann numeral `# k` together with the proof that it is constructible.
+**Definition** (`stageEl`{.Agda}) A member `x`{.Agda} of a finite stage is constructible, because the stage at a numeral is (`Lset→isL`{.Agda}). So `stageEl n x h`{.Agda} lifts the member to an element of `S`{.Agda}.
 <!--zh-->
-对象 `numS k` 类似地把冯·诺伊曼数码 `# k` 与其可构造性证明封装在一起。
+**定义** (`stageEl`{.Agda}) 有限层的元素 `x`{.Agda} 是可构造的，因为数码处的[层]{.term-ref #stage}是可构造的 (`Lset→isL`{.Agda})。所以 `stageEl n x h`{.Agda} 把这个元素提升为 `S`{.Agda} 的元素。
 <!--ja-->
-対象 `numS k` も同様に、フォン・ノイマン数項 `# k` とその構成可能性の証明をまとめる。
+**定義** (`stageEl`{.Agda}) 有限段階の要素 `x`{.Agda} は構成可能である。数項での段階が構成可能だからである (`Lset→isL`{.Agda})。したがって `stageEl n x h`{.Agda} は、この要素を `S`{.Agda} の要素に持ち上げる。
 <!--/-->
 
 ```agda
-  numS : ℕ → S
-  numS k = # k , numL k
-```
-
-<!--en-->
-The equation `numS-fst` lets later formulas read the underlying numeral without exposing the proof stored beside it.
-<!--zh-->
-等式 `numS-fst` 让后面的公式读取底层数码，而无须展开与它一同保存的证明。
-<!--ja-->
-等式 `numS-fst` により、後の論理式は隣に保存された証明を展開せずに、基礎となる数項を読み取れる。
-<!--/-->
-
-```agda
-  numS-fst : (k : ℕ) → (numS k) .fst ≡ # k
-  numS-fst k = refl
-```
-
-<!--en-->
-If `z` belongs to a constructible set `A`, transitivity of `L` shows that `z` is constructible as well. The wrapper `memS A z h` records this consequence so that `z` may be used as a model element.
-<!--zh-->
-若 `z` 属于可构造集合 `A`，则 `L` 的传递性说明 `z` 也可构造。封装 `memS A z h` 记录这一结论，使 `z` 能作为模型元素使用。
-<!--ja-->
-`z` が構成可能集合 `A` に属するなら、`L` の推移性によって `z` も構成可能である。包み `memS A z h` はこの帰結を記録し、`z` をモデルの要素として使えるようにする。
-<!--/-->
-
-```agda
-  memS : (A : S) (z : V ℓ) → ⟨ z ∈ A .fst ⟩ → S
-  memS A z h = z , isL-trans {x = A .fst} {y = z} h (A .snd)
-```
-
-<!--en-->
-The first component of `memS A z h` is still the original set `z`; the additional component supplies only its membership in `L`.
-<!--zh-->
-`memS A z h` 的第一分量仍是原集合 `z`；新增分量只提供它属于 `L` 的证明。
-<!--ja-->
-`memS A z h` の第一成分は元の集合 `z` のままであり、追加された成分は `L` への所属証明だけを与える。
-<!--/-->
-
-```agda
-  memS-fst : (A : S) (z : V ℓ) (h : ⟨ z ∈ A .fst ⟩) → (memS A z h) .fst ≡ z
-  memS-fst A z h = refl
-```
-
-<!--en-->
-For model elements `a` and `b`, `prS a b` forms their ordered pair inside `L`. Relation sets below will contain objects of precisely this form.
-<!--zh-->
-对模型元素 `a` 与 `b`，`prS a b` 在 `L` 内构造它们的有序对。下文的关系集合正以这种对象为元素。
-<!--ja-->
-モデル要素 `a` と `b` に対し、`prS a b` はそれらの順序対を `L` の内部で作る。以下の関係集合は、まさにこの形の対象を要素にもつ。
-<!--/-->
-
-```agda
-  prS : S → S → S
-  prS a b = prʟ a b
-```
-
-<!--en-->
-Forgetting the constructibility evidence recovers the ordinary ordered pair `pr (a .fst) (b .fst)`. This equation connects internal membership statements with the relation `before` on underlying sets.
-<!--zh-->
-忘掉可构造性证明后，就恢复普通有序对 `pr (a .fst) (b .fst)`。这条等式把内部成员关系断言与底层集合上的关系 `before` 联系起来。
-<!--ja-->
-構成可能性の証明を忘れると、通常の順序対 `pr (a .fst) (b .fst)` が得られる。この等式が、内部の所属命題を基礎となる集合上の関係 `before` に結びつける。
-<!--/-->
-
-```agda
-  prS-fst : (a b : S) → (prS a b) .fst ≡ pr (a .fst) (b .fst)
-  prS-fst a b = prʟ-fst a b
-```
-
-<!--en-->
-In particular, every member `x` of `finiteStage n` can be lifted to the carrier `S`. The stage itself supplies the constructibility proof required for this lift.
-<!--zh-->
-特别地，`finiteStage n` 的每个元素 `x` 都能提升到载体 `S`；该层本身提供这项提升所需的可构造性证明。
-<!--ja-->
-特に、`finiteStage n` の各要素 `x` は台 `S` に持ち上げられる。その段階自身が、この持ち上げに必要な構成可能性の証明を与える。
-<!--/-->
-
-```agda
-stageEl : (n : ℕ) (x : V ℓ) → ⟨ x ∈ finiteStage n ⟩ → S
+stageEl : (n : ℕ) (x : V♯) → x ∈ᵗ finiteStage n → S
 stageEl n x h = x , Lset→isL (# n) (numeral-ord n) x h
 ```
 
 <!--en-->
-## Each stage's relation, as an element of `L`
+## The relation of a finite stage, as a set
+
+The relation `before zero`{.Agda} is false, and `before (suc n)`{.Agda} holds between two sets when the earliest point of `finiteStage n`{.Agda} at which they disagree, in the order `before n`{.Agda}, belongs to the second. The set `relAt n`{.Agda} follows the same recursion. It is empty at zero. At a successor it is cut out by separation from the ordered pairs of members of the new stage, by a formula, `RelCond`{.Agda}, that says that the pair is `(x , y)`{.Agda} with `x`{.Agda} preceding `y`{.Agda} over the previous stage, where the previous relation is the set `relAt n`{.Agda} itself. Separation needs a set to cut from, so we first collect the ordered pairs of members of a finite stage in one container.
 <!--zh-->
-## 每层的关系，作为 `L` 的一个元素
+## 有限层上的关系，作为集合
+
+关系 `before zero`{.Agda} 为假，而 `before (suc n)`{.Agda} 在两个集合之间成立，当且仅当 `finiteStage n`{.Agda} 中两者分歧的最早点 (按 `before n`{.Agda} 衡量) 属于第二个集合。集合 `relAt n`{.Agda} 遵循同样的递归。在零处它是空集。在后继处，它由分离从新[层]{.term-ref #stage}元素的有序对中截出，所用的公式 `RelCond`{.Agda} 说：这个有序对是 `(x , y)`{.Agda}，且 `x`{.Agda} 在上一[层]{.term-ref #stage}上先于 `y`{.Agda}，其中上一个关系就是集合 `relAt n`{.Agda} 本身。分离需要一个被截取的集合，所以我们先把有限层元素的全部有序对收进一个容器。
 <!--ja-->
-## 各段階の関係を `L` の要素にする
+## 有限段階上の関係を集合にする
+
+関係 `before zero`{.Agda} は偽であり、`before (suc n)`{.Agda} は、`finiteStage n`{.Agda} の中で二つの集合が相違する最初の点 (`before n`{.Agda} で測る) が後者に属するとき、それらの間で成り立つ。集合 `relAt n`{.Agda} も同じ再帰に従う。ゼロでは空集合である。後者では、新しい段階の要素の順序対の中から、論理式 `RelCond`{.Agda} による分出で切り出される。この論理式は、その順序対が `(x , y)`{.Agda} であり、`x`{.Agda} が前の段階の上で `y`{.Agda} に先行すると述べる。このとき前の関係は集合 `relAt n`{.Agda} 自身である。分出には切り出す元の集合が要るので、まず有限段階の要素の順序対をすべて一つの容器に集める。
 <!--/-->
 
 <!--en-->
-To represent a relation by separation, we first need one set containing every possible entry. The object `pairsAt n` therefore supplies a constructible bound `D` containing `pr u v` whenever both `u` and `v` belong to `finiteStage n`.
+**Construction** (`pairsAt`{.Agda}) For every `n`{.Agda}, `pairsAt n`{.Agda} is a constructible set `D`{.Agda} that contains `pr u v`{.Agda} whenever `u`{.Agda} and `v`{.Agda} belong to `finiteStage n`{.Agda}. This is a container of the pairs, not the set of exactly these pairs: separation will cut the right relation out of it.
 <!--zh-->
-要用分离表示一条关系，首先需要一个包含所有可能条目的集合。因此，`pairsAt n` 给出可构造界 `D`：只要 `u,v` 都属于 `finiteStage n`，`D` 就包含 `pr u v`。
+**构造** (`pairsAt`{.Agda}) 对每个 `n`{.Agda}，`pairsAt n`{.Agda} 是一个可构造集合 `D`{.Agda}，只要 `u`{.Agda} 与 `v`{.Agda} 都属于 `finiteStage n`{.Agda}，`D`{.Agda} 就包含 `pr u v`{.Agda}。这是这些有序对的容器，而不是恰由这些有序对组成的集合：分离将从中截出正确的关系。
 <!--ja-->
-分出によって関係を表すには、まず可能な要素をすべて含む一つの集合が必要である。そこで `pairsAt n` は構成可能な上界 `D` を与え、`u` と `v` がともに `finiteStage n` に属するとき `pr u v` を含むようにする。
+**構成** (`pairsAt`{.Agda}) 各 `n`{.Agda} について、`pairsAt n`{.Agda} は構成可能集合 `D`{.Agda} であり、`u`{.Agda} と `v`{.Agda} がともに `finiteStage n`{.Agda} に属するとき `pr u v`{.Agda} を含む。これはそれらの順序対の容器であり、ちょうどそれらの順序対からなる集合ではない。分出がここから正しい関係を切り出す。
 <!--/-->
 
 ```agda
 pairsAt : (n : ℕ)
-        → Σ[ D ∶ S ] ((u v : V ℓ) → ⟨ u ∈ finiteStage n ⟩ → ⟨ v ∈ finiteStage n ⟩
-                     → ⟨ pr u v ∈ D .fst ⟩)
+        → Σ[ D ∶ S ] ((u v : V♯) → u ∈ᵗ finiteStage n → v ∈ᵗ finiteStage n
+                     → pr u v ∈ᵗ D .fst)
+```
+
+<!--en-->
+**Proof** The container is the first component of `d`{.Agda}, and the guarantee is `onPair`{.Agda}, which are defined below. The members of the stage are listed by its presentation `⟪ finiteStage n ⟫`{.Agda}: the map `⟪ finiteStage n ⟫↪`{.Agda} sends an index to the member it names, and `member`{.Agda} says that this member belongs to the stage.
+<!--zh-->
+**证明** 容器是 `d`{.Agda} 的第一分量，保证由 `onPair`{.Agda} 给出，二者在下面定义。该[层]{.term-ref #stage}的元素由它的呈现 `⟪ finiteStage n ⟫`{.Agda} 列出：映射 `⟪ finiteStage n ⟫↪`{.Agda} 把下标送到它所指名的元素，`member`{.Agda} 说这个元素属于该[层]{.term-ref #stage}。
+<!--ja-->
+**証明** 容器は `d`{.Agda} の第一成分であり、保証は `onPair`{.Agda} である。両者は以下で定義する。段階の要素は、その提示 `⟪ finiteStage n ⟫`{.Agda} によって列挙される。写像 `⟪ finiteStage n ⟫↪`{.Agda} は添字をそれが指す要素へ送り、`member`{.Agda} はこの要素が段階に属することを述べる。
+<!--/-->
+
+```agda
 pairsAt n = d .fst , onPair
   where
 ```
 
 <!--en-->
-A presented member of the finite stage already comes with its membership proof. The map `ixL` attaches the resulting constructibility proof, turning each presented member into an element of `S`.
+The map `ixL`{.Agda} attaches to each index the proof that the member it names is constructible, so that it becomes an element of `S`{.Agda}.
 <!--zh-->
-有穷层中被呈现的元素已经携带自己的成员关系证明。映射 `ixL` 再附上由此得到的可构造性证明，把每个被呈现元素变成 `S` 的元素。
+映射 `ixL`{.Agda} 给每个下标附上它所指名的元素是可构造的证明，使它成为 `S`{.Agda} 的元素。
 <!--ja-->
-有限段階の表示された要素には、その所属証明がすでに付いている。写像 `ixL` は、そこから得られる構成可能性証明を添え、各要素を `S` の要素にする。
+写像 `ixL`{.Agda} は各添字に、それが指す要素が構成可能であるという証明を添え、`S`{.Agda} の要素にする。
 <!--/-->
 
 ```agda
   ixL : ⟪ finiteStage n ⟫ → S
   ixL m = ⟪ finiteStage n ⟫↪ m
         , Lset→isL (# n) (numeral-ord n) (⟪ finiteStage n ⟫↪ m)
-            (∈∈ₛ {a = ⟪ finiteStage n ⟫↪ m} {b = finiteStage n} .snd
-              (∈ₛ⟪ finiteStage n ⟫↪ m))
+            (member (finiteStage n) m)
 ```
 
 <!--en-->
-The product of the two presentations indexes every pair of stage members. Applying `smallDom` to their internal ordered pairs places this entire indexed family inside one constructible set `D`.
+The pairs of two indices form a small type, the product of the presentation with itself. Applying `smallDom`{.Agda} to the family of their ordered pairs in the constructible universe puts all of them into one constructible set, the container `D`{.Agda}.
 <!--zh-->
-两个呈现的乘积索引了该层元素的每一对。对这些内部有序对应用 `smallDom`，便把整个索引族放入同一个可构造集合 `D` 中。
+两个下标构成的对形成一个小类型，即呈现与自身的乘积。对这个族在可构造宇宙中的有序对应用 `smallDom`{.Agda}，就把它们全部放进一个可构造集合，即容器 `D`{.Agda}。
 <!--ja-->
-二つの表示の積は、段階の要素からなるすべての対を添字づける。それらの内部順序対に `smallDom` を適用すると、この添字族全体が一つの構成可能集合 `D` に収まる。
+二つの添字の組は小さな型、すなわち提示とその自身との積をなす。この族の構成可能宇宙での順序対に `smallDom`{.Agda} を適用すると、それらすべてが一つの構成可能集合、すなわち容器 `D`{.Agda} に収まる。
 <!--/-->
 
 ```agda
   d : Σ[ D ∶ S ] ((p : ⟪ finiteStage n ⟫ × ⟪ finiteStage n ⟫)
-                  → ⟨ prʟ (ixL (p .fst)) (ixL (p .snd)) ∈ˢ D ⟩)
+                  → ⟨ prʟ (ixL (p .fst)) (ixL (p .snd)) ∈ˢ D ⟩♯)
   d = smallDom (⟪ finiteStage n ⟫ × ⟪ finiteStage n ⟫)
         (λ p → prʟ (ixL (p .fst)) (ixL (p .snd)))
 ```
 
 <!--en-->
-Given arbitrary `u,v ∈ finiteStage n`, their membership proofs locate presentation indices `fu` and `fv`. The bound contains the pair at those indices, and transport along the recovered component equalities yields membership of `pr u v` itself.
+Let `u`{.Agda} and `v`{.Agda} belong to the stage. Their presentations give indices `fu`{.Agda} and `fv`{.Agda}, with equations saying that the members they name are `u`{.Agda} and `v`{.Agda}. The container holds the pair at these indices, and transport along the two equations and `prʟ-fst`{.Agda} turns this into the membership of `pr u v`{.Agda}.
 <!--zh-->
-给定任意 `u,v ∈ finiteStage n`，它们的成员关系证明给出呈现索引 `fu` 与 `fv`。该界包含这两个索引处的有序对，再沿恢复出的分量等式运输，便得到 `pr u v` 本身属于该界。
+设 `u`{.Agda} 与 `v`{.Agda} 属于该[层]{.term-ref #stage}。由呈现得到下标 `fu`{.Agda} 与 `fv`{.Agda}，以及说明它们所指名的元素是 `u`{.Agda} 与 `v`{.Agda} 的等式。容器含有这两个下标处的有序对，沿这两条等式和 `prʟ-fst`{.Agda} 传输，便得到 `pr u v`{.Agda} 的成员关系。
 <!--ja-->
-任意の `u,v ∈ finiteStage n` に対し、その所属証明から表示の添字 `fu` と `fv` が得られる。上界はその添字位置の順序対を含み、復元した成分の等式に沿って移送すれば、`pr u v` 自身の所属が得られる。
+`u`{.Agda} と `v`{.Agda} が段階に属するとする。提示から添字 `fu`{.Agda} と `fv`{.Agda} が得られ、それらが指す要素が `u`{.Agda} と `v`{.Agda} であるという等式が付く。容器はこれらの添字での順序対を含み、二つの等式と `prʟ-fst`{.Agda} に沿って輸送すると、`pr u v`{.Agda} の所属が得られる。
 <!--/-->
 
 ```agda
-  onPair : (u v : V ℓ) → ⟨ u ∈ finiteStage n ⟩ → ⟨ v ∈ finiteStage n ⟩
-         → ⟨ pr u v ∈ (d .fst) .fst ⟩
-  onPair u v hu hv = subst (λ t → ⟨ t ∈ (d .fst) .fst ⟩)
+  onPair : (u v : V♯) → u ∈ᵗ finiteStage n → v ∈ᵗ finiteStage n
+         → pr u v ∈ᵗ (d .fst) .fst
+  onPair u v hu hv = subst (λ t → t ∈ᵗ (d .fst) .fst)
     (prʟ-fst (ixL (fu .fst)) (ixL (fv .fst)) ∙ cong₂ pr (fu .snd) (fv .snd))
     (d .snd (fu .fst , fv .fst))
 ```
 
 <!--en-->
-The two fibers `fu` and `fv` record exactly the presentation indices and the equalities identifying their represented members with `u` and `v`.
+The indices come from `∈-asFiber`{.Agda}, which finds for each member of a set the index of its presentation that names it.
 <!--zh-->
-两个纤维 `fu` 与 `fv` 恰好记录呈现索引，以及把相应被呈现元素认同为 `u`、`v` 的等式。
+下标来自 `∈-asFiber`{.Agda}，它为集合的每个元素找到呈现中指名它的下标。
 <!--ja-->
-二つのファイバー `fu` と `fv` は、表示の添字と、そこで表された要素をそれぞれ `u`、`v` と同定する等式を正確に記録する。
+添字は `∈-asFiber`{.Agda} から来る。これは集合の各要素について、それを指す提示の添字を見つける。
 <!--/-->
 
 ```agda
     where
-    fu = ∈-asFiber {a = u} {b = finiteStage n} hu
-    fv = ∈-asFiber {a = v} {b = finiteStage n} hv
+    fu = ∈-asFiber {z = u} {v = finiteStage n} hu
+    fv = ∈-asFiber {z = v} {v = finiteStage n} hv
 ```
 
 <!--en-->
-Suppose that, on the same carrier `A`, every instance of `R' w z` implies `R w z`. Then an earliest-disagreement witness for `R` also gives one for `R'`. The direction reverses because the earlier-point relation occurs as an assumption in the agreement clause.
+**Lemma** (`precedes-map`{.Agda}) The recursion consults the base order `before n`{.Agda} in the premise of the agreement clause of `precedes`{.Agda}, and the set `relAt n`{.Agda} will stand in for it. The comparison is contravariant in this order. If, at the points of `A`{.Agda}, every instance of `R'`{.Agda} implies the same instance of `R`{.Agda}, then `x`{.Agda} preceding `y`{.Agda} for `R`{.Agda} implies the same for `R'`{.Agda}, because the agreement demanded for `R'`{.Agda} ranges over fewer points.
 <!--zh-->
-设在同一载体 `A` 上，每个 `R' w z` 都蕴含 `R w z`。那么，关于 `R` 的最早分歧见证也给出关于 `R'` 的见证。方向发生反转，是因为较早点上的关系出现在一致性子句的前件中。
+**引理** (`precedes-map`{.Agda}) 递归在 `precedes`{.Agda} 的一致性子句的前提中查阅基序 `before n`{.Agda}，而集合 `relAt n`{.Agda} 将取代它。这个比较对这条序是反变的。若在 `A`{.Agda} 的点上，`R'`{.Agda} 的每个实例都蕴含 `R`{.Agda} 的同一实例，则 `x`{.Agda} 对 `R`{.Agda} 先于 `y`{.Agda} 蕴含 `x`{.Agda} 对 `R'`{.Agda} 先于 `y`{.Agda}，因为对 `R'`{.Agda} 所要求的一致性涉及的点更少。
 <!--ja-->
-同じ台 `A` 上で、各 `R' w z` から `R w z` が従うとする。このとき `R` に関する最初の相違の証人から `R'` に関する証人も得られる。向きが反転するのは、先行点での関係が一致条件の仮定として現れるためである。
+**補題** (`precedes-map`{.Agda}) 再帰は `precedes`{.Agda} の一致条件の仮定で基底の順序 `before n`{.Agda} を参照し、集合 `relAt n`{.Agda} がそれに代わる。この比較はこの順序について反変である。`A`{.Agda} の点で `R'`{.Agda} の各事例が `R`{.Agda} の同じ事例を含意するなら、`R`{.Agda} について `x`{.Agda} が `y`{.Agda} に先行することは、`R'`{.Agda} について先行することを含意する。`R'`{.Agda} に要求される一致は、より少ない点にわたるからである。
 <!--/-->
 
 ```agda
-precedes-map : (R R' : V ℓ → V ℓ → hProp (ℓ-suc ℓ)) (A x y : V ℓ)
-             → ((w z : V ℓ) → ⟨ w ∈ A ⟩ → ⟨ z ∈ A ⟩ → ⟨ R' w z ⟩ → ⟨ R w z ⟩)
+precedes-map : (R R' : V♯ → V♯ → hProp (ℓ-suc ℓ)) (A x y : V♯)
+             → ((w z : V♯) → w ∈ᵗ A → z ∈ᵗ A → ⟨ R' w z ⟩ → ⟨ R w z ⟩)
              → ⟨ precedes R A x y ⟩ → ⟨ precedes R' A x y ⟩
-precedes-map R R' A x y f = map₁ step
-  where
 ```
 
 <!--en-->
-The disagreement point `z`, its membership in `A` and `y`, and its absence from `x` remain unchanged. Only the proof that `x` and `y` agree before `z` must be converted.
+**Proof** The witness for `R`{.Agda} is mapped to a witness for `R'`{.Agda} under the sheaf existential, by `map♯`{.Agda}.
 <!--zh-->
-分歧点 `z`、它属于 `A` 与 `y` 的证明，以及它不属于 `x` 的证明都保持不变。需要转换的只有 `x` 与 `y` 在 `z` 之前一致的证明。
+**证明** `R`{.Agda} 的见证在层化存在量化之下，由 `map♯`{.Agda} 映为 `R'`{.Agda} 的见证。
 <!--ja-->
-相違点 `z`、その `A` と `y` への所属、および `x` に属さないことは変わらない。変換が必要なのは、`z` より前で `x` と `y` が一致するという証明だけである。
+**証明** `R`{.Agda} の証人は、層化存在量化の下で `map♯`{.Agda} により `R'`{.Agda} の証人に写される。
 <!--/-->
 
 ```agda
-  step : Σ[ z ∶ V ℓ ] Witness R A x y z → Σ[ z ∶ V ℓ ] Witness R' A x y z
+precedes-map R R' A x y f = map♯ step
+  where
+  step : Σ[ z ∶ V♯ ] Witness R A x y z → Σ[ z ∶ V♯ ] Witness R' A x y z
+```
+
+<!--en-->
+The deciding point `z`{.Agda}, its membership in `A`{.Agda} and in `y`{.Agda}, and its absence from `x`{.Agda} stay as they are.
+<!--zh-->
+分歧点 `z`{.Agda}、它属于 `A`{.Agda} 与 `y`{.Agda} 的证明，以及它不属于 `x`{.Agda} 的证明都保持不变。
+<!--ja-->
+相違点 `z`{.Agda}、それが `A`{.Agda} と `y`{.Agda} に属すること、`x`{.Agda} に属さないことは変わらない。
+<!--/-->
+
+```agda
   step (z , (z∈A , (z∈y , (z∉x , ag)))) =
     z , (z∈A , (z∈y , (z∉x , ag')))
-    where
-    ag' : Agrees R' A x y z
 ```
 
 <!--en-->
-At an earlier point `w`, an assumption `R' w z` is first mapped to `R w z` and then passed to the original agreement proof. This establishes the required agreement relative to `R'`.
+Only the agreement below `z`{.Agda} is converted. At an earlier point `w`{.Agda} with `R' w z`{.Agda}, the hypothesis `f`{.Agda} gives `R w z`{.Agda}, and the original agreement applies.
 <!--zh-->
-在较早点 `w`，先把假设 `R' w z` 映到 `R w z`，再交给原有的一致性证明，由此得到相对于 `R'` 的一致性。
+需要转换的只有 `z`{.Agda} 之下的一致性。在较早的点 `w`{.Agda} 处，若 `R' w z`{.Agda} 成立，则假设 `f`{.Agda} 给出 `R w z`{.Agda}，原来的一致性便可使用。
 <!--ja-->
-先行点 `w` では、仮定 `R' w z` をまず `R w z` に写し、それを元の一致証明に渡す。これにより `R'` に関する必要な一致が得られる。
+変換が必要なのは `z`{.Agda} より前の一致だけである。先行する点 `w`{.Agda} で `R' w z`{.Agda} が成り立つなら、仮定 `f`{.Agda} が `R w z`{.Agda} を与え、元の一致が適用できる。
 <!--/-->
 
 ```agda
+    where
+    ag' : Agrees R' A x y z
     ag' w w∈A hR' = ag w w∈A (f w z w∈A z∈A hR')
 ```
 
 <!--en-->
-The separation condition receives a candidate relation entry as its only free variable. It existentially binds the previous relation and previous stage, pins them to the supplied constants by equality, and ranges the two endpoints over the current stage.
+**Definition** (`RelCond`{.Agda}) The formula `RelCond R A A'`{.Agda} has one free variable, the candidate entry. `PrecedesAt`{.Agda} reads its relation and its set of points from positions of the environment, so the formula first binds two variables and equates them with the constants `con R`{.Agda} and `con A`{.Agda}, which name the sets `R`{.Agda} and `A`{.Agda}.
 <!--zh-->
-分离条件只把候选关系条目作为自由变元。它用存在量词绑定前一关系与前一层，以等式把它们固定为给定常元，并让两个端点在当前层中取值。
+**定义** (`RelCond`{.Agda}) 公式 `RelCond R A A'`{.Agda} 有一个自由变元，即候选条目。`PrecedesAt`{.Agda} 从环境的位置读取它的关系和点集，所以公式先约束两个变元，并把它们与常元 `con R`{.Agda} 和 `con A`{.Agda} 等同，这两个常元分别命名集合 `R`{.Agda} 与 `A`{.Agda}。
 <!--ja-->
-分出条件は、候補となる関係要素だけを自由変数として受け取る。前の関係と前の段階を存在量化し、等式によって与えられた定数に固定し、二つの端点を現在の段階の中で動かす。
+**定義** (`RelCond`{.Agda}) 論理式 `RelCond R A A'`{.Agda} は自由変数を一つもち、それが候補の項目である。`PrecedesAt`{.Agda} は関係と点の集合を環境の位置から読むので、論理式はまず二つの変数を束縛し、それらを定数 `con R`{.Agda} と `con A`{.Agda} に等しいとする。この二つの定数は集合 `R`{.Agda} と `A`{.Agda} を名指す。
 <!--/-->
 
 ```agda
@@ -509,56 +322,56 @@ RelCond : (R A A' : S) → Formula S 1
 RelCond R A A' =
   ∃̇ ( (var zero ≐ con R)
     ∧̇ ∃̇ ( (var zero ≐ con A)
-         ∧̇ ∃̇∈ (con A') ( ∃̇∈ (con A')
 ```
 
 <!--en-->
-The remaining conjunct identifies the candidate with the ordered pair of the two endpoints and asserts `PrecedesAt` over the supplied earlier stage and relation. This is the successor comparison later used in the recursive step; here `RelCond` fixes the earlier stage and relation by constants, whereas the recursive formula obtains the relation from an approximation and identifies the stage through the hierarchy graph.
+Two bounded existential quantifiers then choose the endpoints `x`{.Agda} and `y`{.Agda} among the members of `A'`{.Agda}. The formula says that the candidate is the ordered pair of `x`{.Agda} and `y`{.Agda}, by `prAtL`{.Agda}, and that `x`{.Agda} precedes `y`{.Agda} over the points of `A`{.Agda} for the relation stored at `R`{.Agda}, by `PrecedesAt`{.Agda}. Counted from the innermost binder, the environment holds `y`{.Agda}, `x`{.Agda}, the variable for `A`{.Agda}, the variable for `R`{.Agda} and the candidate.
 <!--zh-->
-余下的合取把候选条目认同为两个端点的有序对，并断言它们相对于给定的前一层与前一关系满足 `PrecedesAt`。这正是递归步骤稍后采用的后继比较；区别在于，此处的 `RelCond` 用常元固定前一层与前一关系，而递归公式从逼近中取得关系，并通过层级图识别相应的层。
+接着两个有界存在量词在 `A'`{.Agda} 的元素中选出端点 `x`{.Agda} 与 `y`{.Agda}。公式说，候选条目是 `x`{.Agda} 与 `y`{.Agda} 的有序对 (由 `prAtL`{.Agda} 表达)，并且 `x`{.Agda} 在 `A`{.Agda} 的点上按存放在 `R`{.Agda} 处的关系先于 `y`{.Agda} (由 `PrecedesAt`{.Agda} 表达)。从最内侧的约束子数起，环境依次存放 `y`{.Agda}、`x`{.Agda}、`A`{.Agda} 对应的变元、`R`{.Agda} 对应的变元和候选条目。
 <!--ja-->
-残る連言は、候補を二端点の順序対と同定し、与えられた直前の段階と関係に関して `PrecedesAt` が成り立つことを述べる。これは後で再帰ステップに使う後続段階の比較である。ただし、ここでの `RelCond` は直前の段階と関係を定数で固定するのに対し、再帰の論理式は関係を近似から取得し、対応する段階を階層グラフによって同定する。
+続いて二つの有界存在量化子が、`A'`{.Agda} の要素の中から端点 `x`{.Agda} と `y`{.Agda} を選ぶ。論理式は、候補が `x`{.Agda} と `y`{.Agda} の順序対であること (`prAtL`{.Agda})、そして `x`{.Agda} が `A`{.Agda} の点の上で `R`{.Agda} に保存された関係に関して `y`{.Agda} に先行すること (`PrecedesAt`{.Agda}) を述べる。最も内側の束縛子から数えて、環境は `y`{.Agda}、`x`{.Agda}、`A`{.Agda} に対応する変数、`R`{.Agda} に対応する変数、候補の順に保持する。
 <!--/-->
 
 ```agda
+         ∧̇ ∃̇∈ (con A') ( ∃̇∈ (con A')
               ( prAtL (sh2 (sh2 zero)) (suc zero) zero
               ∧̇ PrecedesAt (sh2 (suc zero)) (sh2 zero) (suc zero) zero ) ) ) )
 ```
 
 <!--en-->
-Now define the representing sets recursively. At zero the relation is empty; at a successor, separation begins with the bound containing all pairs from the larger finite stage.
+**Definition** (`relAt`{.Agda}) The set `relAt n`{.Agda} is defined by recursion on `n`{.Agda}, and the definition is opaque. At zero it is the empty set `∅ʟ`{.Agda}, matching `before zero`{.Agda}.
 <!--zh-->
-现在递归定义表示关系的集合。零处关系为空；在后继处，分离从包含较大有穷层全部元素对的界开始。
+**定义** (`relAt`{.Agda}) 集合 `relAt n`{.Agda} 对 `n`{.Agda} 递归定义，定义是不透明的。在零处它是空集 `∅ʟ`{.Agda}，对应于 `before zero`{.Agda}。
 <!--ja-->
-ここで表現集合を再帰的に定義する。ゼロでは関係は空であり、後続では大きい方の有限段階の全要素対を含む上界から分出を始める。
+**定義** (`relAt`{.Agda}) 集合 `relAt n`{.Agda} は `n`{.Agda} についての再帰で定義され、定義は不透明である。ゼロでは空集合 `∅ʟ`{.Agda} であり、`before zero`{.Agda} に対応する。
 <!--/-->
 
 ```agda
 opaque
   relAt : ℕ → S
   relAt 0    = ∅ʟ
-  relAt (suc n) =
-    hasSeparationL (pairsAt (suc n) .fst)
 ```
 
 <!--en-->
-From that bound, `RelCond (relAt n) (stageS n) (stageS (suc n))` selects exactly the pairs whose endpoints are compared by the successor clause based on the preceding relation.
+At a successor, `hasSeparationL`{.Agda} separates from the container `pairsAt (suc n)`{.Agda} those pairs that satisfy `RelCond`{.Agda}, with the previous relation `relAt n`{.Agda}, the previous stage `stageS n`{.Agda} and the new stage `stageS (suc n)`{.Agda} as constants. The separated set is the first component of the unique solution.
 <!--zh-->
-在这个界中，`RelCond (relAt n) (stageS n) (stageS (suc n))` 恰好选出那些按以前一关系为基础的后继子句进行比较的端点对。
+在后继处，`hasSeparationL`{.Agda} 从容器 `pairsAt (suc n)`{.Agda} 中分离出满足 `RelCond`{.Agda} 的有序对，其中上一个关系 `relAt n`{.Agda}、上一[层]{.term-ref #stage} `stageS n`{.Agda} 和新[层]{.term-ref #stage} `stageS (suc n)`{.Agda} 作为常元。被分离出的集合是唯一解的第一分量。
 <!--ja-->
-この上界から、`RelCond (relAt n) (stageS n) (stageS (suc n))` は、前の関係に基づく後続節によって比較される端点の対だけを選び出す。
+後者では、`hasSeparationL`{.Agda} が容器 `pairsAt (suc n)`{.Agda} から、`RelCond`{.Agda} を満たす順序対を分出する。このとき前の関係 `relAt n`{.Agda}、前の段階 `stageS n`{.Agda}、新しい段階 `stageS (suc n)`{.Agda} が定数として入る。分出された集合は、一意な解の第一成分である。
 <!--/-->
 
 ```agda
+  relAt (suc n) =
+    hasSeparationL (pairsAt (suc n) .fst)
       (RelCond (relAt n) (stageS n) (stageS (suc n))) .fst .fst
 ```
 
 <!--en-->
-The equation `relAt-zero` records the base case explicitly, so a purported member of the zero-stage relation can later be reduced to membership in the empty set.
+**Fact** (`relAt-zero`{.Agda}) The base case is recorded as an equation, so that a supposed member of `relAt zero`{.Agda} can later be reduced to a member of the empty set.
 <!--zh-->
-等式 `relAt-zero` 显式记录基例，使得以后能把所谓零层关系元素化为对空集的成员关系，从而排除它。
+**事实** (`relAt-zero`{.Agda}) 基础情形记为一条等式，这样以后就能把 `relAt zero`{.Agda} 的所谓元素化归为空集的元素。
 <!--ja-->
-等式 `relAt-zero` は基底の場合を明示する。これにより、ゼロ段階の関係に属するとされる要素を、後で空集合への所属へ帰着できる。
+**事実** (`relAt-zero`{.Agda}) 基底の場合は等式として記録する。これにより後で、`relAt zero`{.Agda} の要素とされるものを空集合の要素に帰着できる。
 <!--/-->
 
 ```agda
@@ -567,53 +380,53 @@ The equation `relAt-zero` records the base case explicitly, so a purported membe
 ```
 
 <!--en-->
-For a successor stage, membership in `relAt (suc n)` has two parts: the candidate lies in the pair bound, and it satisfies the separating formula determined by `relAt n`, the preceding stage, and the current stage.
+**Fact** (`relAt-mem`{.Agda}) Membership in `relAt (suc n)`{.Agda} has two parts: the candidate lies in the container of pairs, and it satisfies the separating formula. This equation of truth values is the specification supplied by separation, and the proofs below use it in both directions.
 <!--zh-->
-在后继层，属于 `relAt (suc n)` 包含两部分：候选条目属于有序对之界，并且满足由 `relAt n`、前一层与当前层确定的分离公式。
+**事实** (`relAt-mem`{.Agda}) 属于 `relAt (suc n)`{.Agda} 有两部分：候选条目属于有序对的容器，并且满足分离所用的公式。这条真值的等式就是分离提供的规格，下面的证明在两个方向上使用它。
 <!--ja-->
-後続段階で `relAt (suc n)` に属することは二つの部分からなる。候補が順序対の上界に属し、さらに `relAt n`、前の段階、現在の段階で定まる分出論理式を満たすことである。
+**事実** (`relAt-mem`{.Agda}) `relAt (suc n)`{.Agda} への所属は二つの部分からなる。候補が順序対の容器に属し、かつ分出に使った論理式を満たすことである。この真理値の等式が分出の与える仕様であり、以下の証明はそれを両方向に使う。
 <!--/-->
 
 ```agda
   relAt-mem : (n : ℕ) (z : S)
             → (z ∈ˢ relAt (suc n))
             ≡ ( (z ∈ˢ pairsAt (suc n) .fst)
-              ⊓ ((z ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n))) )
-  relAt-mem n =
+              ∧̃ ((z ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n))) )
 ```
 
 <!--en-->
-This equivalence is the exact specification supplied by separation. Later proofs use it in both directions, either extracting the formula from membership or assembling membership from a bound proof and a formula proof.
+**Proof** It is the second component of the solution that `hasSeparationL`{.Agda} returns.
 <!--zh-->
-这条等价正是分离所给出的精确刻画。后续证明会双向使用它：或从成员关系中取出公式，或由界证明与公式证明合成成员关系。
+**证明** 它就是 `hasSeparationL`{.Agda} 所返回的解的第二分量。
 <!--ja-->
-この同値は分出が与える正確な仕様である。後の証明では、所属から論理式を取り出す向きと、上界の証明と論理式の証明から所属を組み立てる向きの両方で用いる。
+**証明** これは `hasSeparationL`{.Agda} が返す解の第二成分である。
 <!--/-->
 
 ```agda
+  relAt-mem n =
     hasSeparationL (pairsAt (suc n) .fst)
       (RelCond (relAt n) (stageS n) (stageS (suc n))) .fst .snd
 ```
 
 <!--en-->
-The predicate `Rel n a b` abbreviates membership of the ordered pair `pr a b` in the representing set `relAt n`. The next representation lemmas will show, for stage members, that this predicate is equivalent to `before n a b`.
+**Definition** (`Rel`{.Agda}) The proposition `Rel n a b`{.Agda} says that the ordered pair of `a`{.Agda} and `b`{.Agda} belongs to `relAt n`{.Agda}. The lemmas below show, for members of the stage, that it is equivalent to `before n a b`{.Agda}.
 <!--zh-->
-谓词 `Rel n a b` 是有序对 `pr a b` 属于表示集合 `relAt n` 的缩写。接下来的表示引理将证明，对该层元素而言，这一谓词等价于 `before n a b`。
+**定义** (`Rel`{.Agda}) 命题 `Rel n a b`{.Agda} 说 `a`{.Agda} 与 `b`{.Agda} 的有序对属于 `relAt n`{.Agda}。下面的引理将对该[层]{.term-ref #stage}的元素证明，它等价于 `before n a b`{.Agda}。
 <!--ja-->
-述語 `Rel n a b` は、順序対 `pr a b` が表現集合 `relAt n` に属することの略記である。続く表現補題は、段階の要素について、この述語が `before n a b` と同値であることを示す。
+**定義** (`Rel`{.Agda}) 命題 `Rel n a b`{.Agda} は、`a`{.Agda} と `b`{.Agda} の順序対が `relAt n`{.Agda} に属することを述べる。以下の補題は、段階の要素について、これが `before n a b`{.Agda} と同値であることを示す。
 <!--/-->
 
 ```agda
-Rel : ℕ → V ℓ → V ℓ → hProp (ℓ-suc ℓ)
-Rel n a b = pr a b ∈ (relAt n) .fst
+Rel : ℕ → V♯ → V♯ → hProp (ℓ-suc ℓ)
+Rel n a b = (pr a b ∈ (relAt n) .fst) .fst
 ```
 
 <!--en-->
-The proofs of those lemmas interpret `PrecedesAt` in an environment of five entries. The names `s1` and `s2` identify the two endpoint and stage positions after the surrounding binders have shifted them.
+The proofs interpret `PrecedesAt`{.Agda} in environments of five entries, from the innermost `y`{.Agda}, `x`{.Agda}, a stage, a relation and the candidate pair. The names `s1`{.Agda} and `s2`{.Agda} are the positions of `x`{.Agda} and of the stage, so `zero`{.Agda} is the position of `y`{.Agda}.
 <!--zh-->
-这些引理的证明会在含五个条目的环境中解释 `PrecedesAt`。在外围绑定造成移位后，`s1` 与 `s2` 标出端点槽与层槽的位置。
+下面的证明在含五项的环境中解释 `PrecedesAt`{.Agda}，这些项从最内侧数起依次是 `y`{.Agda}、`x`{.Agda}、一个[层]{.term-ref #stage}、一个关系和候选的有序对。名字 `s1`{.Agda} 与 `s2`{.Agda} 是 `x`{.Agda} 与该[层]{.term-ref #stage}的位置，`y`{.Agda} 的位置则是 `zero`{.Agda}。
 <!--ja-->
-これらの補題の証明では、五つの要素からなる環境で `PrecedesAt` を解釈する。外側の束縛による移動の後で、`s1` と `s2` が端点と段階の位置を指定する。
+以下の証明は、`PrecedesAt`{.Agda} を五つの項目をもつ環境で解釈する。項目は最も内側から順に、`y`{.Agda}、`x`{.Agda}、段階、関係、候補の順序対である。名前 `s1`{.Agda} と `s2`{.Agda} は `x`{.Agda} と段階の位置であり、`y`{.Agda} の位置は `zero`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -625,11 +438,11 @@ private
 ```
 
 <!--en-->
-The remaining positions `s3` and `s4` locate the previous relation and the coded ordered pair. Naming them once keeps the semantic argument aligned with the four roles in `RelCond`.
+The names `s3`{.Agda} and `s4`{.Agda} are the positions of the relation and of the candidate pair. With the four names, each use of `PrecedesAt`{.Agda} and `prAtL`{.Agda} below reads off the role of its arguments.
 <!--zh-->
-其余位置 `s3` 与 `s4` 分别指向前一关系和编码后的有序对。统一命名这些位置，使语义论证始终与 `RelCond` 中的四种角色对齐。
+名字 `s3`{.Agda} 与 `s4`{.Agda} 是关系和候选有序对的位置。有了这四个名字，下面每次使用 `PrecedesAt`{.Agda} 与 `prAtL`{.Agda} 时，都能直接读出各个参数的角色。
 <!--ja-->
-残る位置 `s3` と `s4` は、それぞれ前の関係と符号化された順序対を指す。これらに一度名前を付けることで、意味論的な議論を `RelCond` の四つの役割に対応させたままにできる。
+名前 `s3`{.Agda} と `s4`{.Agda} は関係と候補の順序対の位置である。この四つの名前により、以下の `PrecedesAt`{.Agda} と `prAtL`{.Agda} の各使用で、引数の役割が読み取れる。
 <!--/-->
 
 ```agda
@@ -640,173 +453,195 @@ The remaining positions `s3` and `s4` locate the previous relation and the coded
 ```
 
 <!--en-->
-To recognize an arbitrary member of the relation set, we must recover its two components. `RelOf k zv` therefore asks for `x,y` in `finiteStage k`, an equation identifying `zv` with their ordered pair, and a proof that `before k x y` holds. This witness type contains chosen components, so it is not itself a proposition.
+**Definition** (`RelOf`{.Agda}) To recognize a member of `relAt k`{.Agda}, we recover its two endpoints. The type `RelOf k zv`{.Agda} consists of two elements `x`{.Agda} and `y`{.Agda}, their membership in `finiteStage k`{.Agda}, an equation identifying `zv`{.Agda} with their ordered pair, and a proof of `before k x y`{.Agda}. It carries chosen endpoints, so it is not a proposition.
 <!--zh-->
-要辨认关系集的任意元素，必须恢复它的两个分量。因此，`RelOf k zv` 要求给出 `finiteStage k` 中的 `x,y`、把 `zv` 认同为其有序对的等式，以及 `before k x y` 成立的证明。这个见证类型包含选定的分量，故其本身不一定是命题。
+**定义** (`RelOf`{.Agda}) 为了识别 `relAt k`{.Agda} 的一个元素，我们要恢复它的两个端点。类型 `RelOf k zv`{.Agda} 由两个元素 `x`{.Agda} 与 `y`{.Agda}、它们属于 `finiteStage k`{.Agda} 的证明、把 `zv`{.Agda} 与它们的有序对等同起来的等式，以及 `before k x y`{.Agda} 的证明组成。它带着选定的端点，所以不是命题。
 <!--ja-->
-関係集合の任意の要素を同定するには、その二つの成分を復元する必要がある。そこで `RelOf k zv` は、`finiteStage k` に属する `x,y`、`zv` をその順序対と同定する等式、そして `before k x y` の証明を要求する。この証人型は選ばれた成分を含むので、それ自体は命題とは限らない。
+**定義** (`RelOf`{.Agda}) `relAt k`{.Agda} の要素を認識するために、その二つの端点を復元する。型 `RelOf k zv`{.Agda} は、二つの要素 `x`{.Agda} と `y`{.Agda}、それらが `finiteStage k`{.Agda} に属すること、`zv`{.Agda} をそれらの順序対と同定する等式、`before k x y`{.Agda} の証明からなる。選ばれた端点を運ぶので、命題ではない。
 <!--/-->
 
 ```agda
-RelOf : (k : ℕ) → V ℓ → Type (ℓ-suc ℓ)
+RelOf : (k : ℕ) → V♯ → Type (ℓ-suc ℓ)
 RelOf k zv = Σ[ x ∶ S ] Σ[ y ∶ S ]
-  ( ⟨ x .fst ∈ finiteStage k ⟩
-  × ( ⟨ y .fst ∈ finiteStage k ⟩
+  ( x .fst ∈ᵗ finiteStage k
+  × ( y .fst ∈ᵗ finiteStage k
     × ( (zv ≡ pr (x .fst) (y .fst)) × ⟨ before k (x .fst) (y .fst) ⟩ ) ) )
 ```
 
 <!--en-->
-Membership in `relAt k` determines such components only under propositional truncation: the relation records that a suitable presentation exists, without choosing one canonically. In the reverse direction, explicit components and their comparison suffice to insert the pair into the relation.
+**Lemma** (`relAt-out`{.Agda}) Every member of `relAt k`{.Agda} has two endpoints, but they are recovered only as a sheaf existential: the formula that cut the set out quantifies existentially, and no endpoints are chosen. So if `zv`{.Agda} belongs to `relAt k`{.Agda}, then `∥ RelOf k zv ∥♯[ ℓ ]`{.Agda} holds.
 <!--zh-->
-从 `relAt k` 的成员关系只能在命题截断下得到这样的分量：关系只记录合适的呈现存在，并不规范地选定一份呈现。反过来，显式给出的分量及其比较足以把该有序对写入关系。
+**引理** (`relAt-out`{.Agda}) `relAt k`{.Agda} 的每个元素都有两个端点，但只能在层化存在量化之下恢复它们：截出这个集合的公式含存在量词，并没有选定端点。所以 `zv`{.Agda} 属于 `relAt k`{.Agda} 蕴含 `∥ RelOf k zv ∥♯[ ℓ ]`{.Agda}。
 <!--ja-->
-`relAt k` への所属からこのような成分が得られるのは命題的切り詰めの下だけである。関係は適切な表示の存在を記録するが、その一つを標準的に選ばない。逆向きには、明示された成分とその比較から順序対を関係へ書き込める。
+**補題** (`relAt-out`{.Agda}) `relAt k`{.Agda} の各要素には二つの端点があるが、それを復元できるのは層化存在量化の下でだけである。集合を切り出した論理式が存在量化を含み、端点は選ばれていないからである。したがって `zv`{.Agda} が `relAt k`{.Agda} に属するなら、`∥ RelOf k zv ∥♯[ ℓ ]`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
-relAt-out : (k : ℕ) (zv : V ℓ) → ⟨ zv ∈ (relAt k) .fst ⟩ → ∥ RelOf k zv ∥₁
-relAt-in  : (k : ℕ) (zv : V ℓ) → RelOf k zv → ⟨ zv ∈ (relAt k) .fst ⟩
+relAt-out : (k : ℕ) (zv : V♯) → zv ∈ᵗ (relAt k) .fst → ∥ RelOf k zv ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The base case reflects `before zero`: since `relAt zero` is empty, a supposed member yields a contradiction. At a successor, membership first exposes the separated condition, whose existential witnesses are available only through propositional truncation.
+**Lemma** (`relAt-in`{.Agda}) Conversely, endpoints in the finite stage with a proof of `before k x y`{.Agda} put the pair into `relAt k`{.Agda}.
 <!--zh-->
-基例反映 `before zero`：`relAt zero` 为空，所以假定的元素会导出矛盾。在后继情形，成员关系首先给出分离条件，而其中的存在见证只能经命题截断使用。
+**引理** (`relAt-in`{.Agda}) 反过来，有限层中的两个端点连同 `before k x y`{.Agda} 的证明，把这个有序对放进 `relAt k`{.Agda}。
 <!--ja-->
-基底の場合は `before zero` を反映する。`relAt zero` は空なので、要素があると仮定すれば矛盾が得られる。後続の場合、所属からまず分出条件が得られ、その存在証人は命題的切り詰めを通してのみ利用できる。
+**補題** (`relAt-in`{.Agda}) 逆に、有限段階の二つの端点と `before k x y`{.Agda} の証明は、その順序対を `relAt k`{.Agda} に入れる。
+<!--/-->
+
+```agda
+relAt-in  : (k : ℕ) (zv : V♯) → RelOf k zv → zv ∈ᵗ (relAt k) .fst
+```
+
+<!--en-->
+**Proof** The two directions are proved together by recursion on `k`{.Agda}, because the successor case of each uses the other one step down. We begin with `relAt-out`{.Agda}. At zero the set `relAt zero`{.Agda} is empty by `relAt-zero`{.Agda}, so a member contradicts `∅-empty`{.Agda}.
+<!--zh-->
+**证明** 两个方向对 `k`{.Agda} 一起递归证明，因为各自的后继情形都要用到低一步的另一个方向。先证 `relAt-out`{.Agda}。在零处，`relAt zero`{.Agda} 由 `relAt-zero`{.Agda} 知是空集，所以它的元素与 `∅-empty`{.Agda} 矛盾。
+<!--ja-->
+**証明** 二つの方向は `k`{.Agda} についての再帰で一緒に証明される。各々の後者の場合が、一つ下のもう一方の方向を使うからである。まず `relAt-out`{.Agda} から始める。ゼロでは `relAt zero`{.Agda} は `relAt-zero`{.Agda} により空集合なので、その要素は `∅-empty`{.Agda} に矛盾する。
 <!--/-->
 
 ```agda
 relAt-out 0 zv h = ⊥₀-rec
-  (∅-empty zv (∈∈ₛ {a = zv} {b = ∅} .fst
-    (subst (λ t → ⟨ zv ∈ t .fst ⟩) relAt-zero h)))
-relAt-out (suc n) zv h = rec₁ squash₁
-  (λ { (r , (qr , ha)) → rec₁ squash₁
+  (∅-empty zv (subst (λ t → zv ∈ᵗ t .fst) relAt-zero h))
 ```
 
 <!--en-->
-Opening the truncated witnesses reveals a candidate predecessor relation, its finite stage, and the two components of the pair. The proof keeps the result truncated while it passes these data to the final reconstruction, so no particular presentation escapes as chosen data.
+At a successor, the member satisfies `RelCond`{.Agda}, a formula whose nested existentials are sheaf existentials. The goal is again a sheaf existential, so `bind♯`{.Agda} opens them one after another and `map♯`{.Agda} closes the last one. They give a variable `r`{.Agda} equal to `relAt n`{.Agda}, a variable `a`{.Agda} equal to `stageS n`{.Agda}, and the endpoints `x`{.Agda} and `y`{.Agda}. The helpers below prepare this.
 <!--zh-->
-逐层打开被截断的见证后，可以看到候选的前一关系、相应有穷层及有序对的两个分量。证明在把这些资料交给最后的重构时始终保留命题截断，因此不会把某份特定呈现作为选定资料带出。
+在后继处，这个元素满足 `RelCond`{.Agda}，它的嵌套存在量词都是层化存在量化。目标也是层化存在量化，所以 `bind♯`{.Agda} 依次打开它们，`map♯`{.Agda} 处理最后一个。它们给出等于 `relAt n`{.Agda} 的变元 `r`{.Agda}、等于 `stageS n`{.Agda} 的变元 `a`{.Agda}，以及端点 `x`{.Agda} 与 `y`{.Agda}。为此所需的准备由下面的辅助定义完成。
 <!--ja-->
-切り詰められた証人を順に開くと、候補となる直前の関係、その有限段階、そして順序対の二成分が現れる。最後の再構成へこれらを渡す間も結果を切り詰めたままにするため、特定の表示が選択済みデータとして外へ出ることはない。
+後者では、この要素は `RelCond`{.Agda} を満たす。この論理式の入れ子の存在量化はどれも層化存在量化である。ゴールも層化存在量化なので、`bind♯`{.Agda} がそれらを順に開き、`map♯`{.Agda} が最後の一つを処理する。得られるのは、`relAt n`{.Agda} に等しい変数 `r`{.Agda}、`stageS n`{.Agda} に等しい変数 `a`{.Agda}、そして端点 `x`{.Agda} と `y`{.Agda} である。そのための準備は以下の補助定義が行う。
 <!--/-->
 
 ```agda
-    (λ { (a , (qa , hx)) → rec₁ squash₁
-      (λ { (x , (x∈ , hy)) → map₁ (atY r a x qr qa x∈) hy }) hx }) ha }) cond
+relAt-out (suc n) zv h = bind♯ cond
+  (λ { (r , (qr , ha)) → bind♯ ha
+    (λ { (a , (qa , hx)) → bind♯ hx
+      (λ { (x , (x∈ , hy)) → map♯ (atY r a x qr qa x∈) hy }) }) })
+```
+
+<!--en-->
+The member `zv`{.Agda} is first packaged as the element `zS`{.Agda} of `S`{.Agda}, so that the formula can be evaluated at it, and `qz`{.Agda} records that its underlying set is `zv`{.Agda}.
+<!--zh-->
+先把元素 `zv`{.Agda} 封装为 `S`{.Agda} 的元素 `zS`{.Agda}，这样就能在它处求值公式，而 `qz`{.Agda} 记录它的底层集合是 `zv`{.Agda}。
+<!--ja-->
+まず要素 `zv`{.Agda} を `S`{.Agda} の要素 `zS`{.Agda} として包み、論理式をそこで評価できるようにする。`qz`{.Agda} は、その基礎となる集合が `zv`{.Agda} であることを記録する。
+<!--/-->
+
+```agda
   where
   zS : S
   zS = memS (relAt (suc n)) zv h
-```
 
-<!--en-->
-The underlying set `zv` is packaged as an element of `L` using its membership in `relAt (suc n)`. This permits the object-language separation condition to be evaluated at the very member being analyzed.
-<!--zh-->
-由 `zv ∈ relAt (suc n)` 及 `L` 的传递性，可以把底层集合 `zv` 封装成 `L` 的元素。这样便能在当前分析的这个元素上解释对象语言的分离条件。
-<!--ja-->
-`zv ∈ relAt (suc n)` と `L` の推移性により、基礎集合 `zv` を `L` の要素として包める。これによって、いま調べている要素そのものにおいて対象言語の分出条件を解釈できる。
-<!--/-->
-
-```agda
   qz : zS .fst ≡ zv
   qz = memS-fst (relAt (suc n)) zv h
 ```
 
 <!--en-->
-The defining property of separation turns the assumed membership into satisfaction of `RelCond`. Thus the rest of the argument may reason from the mathematical content of the condition rather than merely from membership in the bounded set of pairs.
+By `relAt-mem`{.Agda}, membership in `relAt (suc n)`{.Agda} contains the satisfaction of `RelCond`{.Agda} at `zS`{.Agda}. This is the second component of the specification; the first, membership in the container, is not needed.
 <!--zh-->
-分离的定义性质把所假定的成员关系转成 `RelCond` 的满足关系。因此，后续论证可以使用该条件的数学内容，而不只停留在属于有界对集这一事实上。
+由 `relAt-mem`{.Agda}，属于 `relAt (suc n)`{.Agda} 包含 `RelCond`{.Agda} 在 `zS`{.Agda} 处的满足。这是规格的第二分量；第一分量即属于容器，这里用不到。
 <!--ja-->
-分出の定義的性質により、仮定した所属は `RelCond` の充足へ変わる。したがって以後は、有界な順序対集合への所属だけでなく、その条件の数学的内容を用いて議論できる。
+`relAt-mem`{.Agda} により、`relAt (suc n)`{.Agda} への所属は `zS`{.Agda} での `RelCond`{.Agda} の充足を含む。これは仕様の第二成分であり、第一成分である容器への所属は必要ない。
 <!--/-->
 
 ```agda
-  cond : ⟨ (zS ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩
-  cond = subst ⟨_⟩ (relAt-mem n zS)
-    (subst (λ t → ⟨ t ∈ (relAt (suc n)) .fst ⟩) (sym qz) h) .snd
+  cond : ⟨ (zS ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
+  cond = subst ⟨_⟩♯ (relAt-mem n zS)
+    (subst (λ t → t ∈ᵗ (relAt (suc n)) .fst) (sym qz) h) .snd
 ```
 
 <!--en-->
-For proposed components `x,y`, the remaining body says two things: the analyzed member is their ordered pair, and `x` precedes `y` by earliest disagreement over the preceding stage. The second statement still uses the relation represented by `r`, since the surrounding witness must identify that relation with `relAt n`.
+Once the endpoints are chosen, what remains of the formula is a conjunction of two clauses: the candidate is the ordered pair of `x`{.Agda} and `y`{.Agda}, and `PrecedesAt`{.Agda} holds. The type `Body r a x y`{.Agda} states both in the environment of five entries described above.
 <!--zh-->
-对候选分量 `x,y`，剩余公式体陈述两件事：当前分析的元素是它们的有序对，并且 `x` 在前一层上按最早分歧先于 `y`。第二项仍使用 `r` 所表示的关系，因为外围见证还须把该关系认同为 `relAt n`。
+选定端点之后，公式剩下两个子句的合取：候选条目是 `x`{.Agda} 与 `y`{.Agda} 的有序对，并且 `PrecedesAt`{.Agda} 成立。类型 `Body r a x y`{.Agda} 在上面描述的含五项的环境中陈述这两者。
 <!--ja-->
-候補の成分 `x,y` について、残る本体は二つのことを述べる。調べている要素がその順序対であることと、直前の段階上の最初の相違によって `x` が `y` に先行することである。後者はまだ `r` が表す関係を使う。その関係を `relAt n` と同定することは、外側の証人が担う。
+端点が選ばれた後、論理式に残るのは二つの節の連言である。候補が `x`{.Agda} と `y`{.Agda} の順序対であること、そして `PrecedesAt`{.Agda} が成り立つことである。型 `Body r a x y`{.Agda} は、上で述べた五つの項目をもつ環境でこの両方を述べる。
 <!--/-->
 
 ```agda
   Body : (r a x y : S) → Type (ℓ-suc ℓ)
   Body r a x y =
-      ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ prAtL s4 s1 zero ⟩
-    × ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ PrecedesAt s3 s2 s1 zero ⟩
+      ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
+    × ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ PrecedesAt s3 s2 s1 zero ⟩♯
 ```
 
 <!--en-->
-After `x` has been chosen from the successor stage, `AtY` records the remaining choice of `y` from that same stage together with the pair and comparison facts. This separation of the two choices matches the nested existential structure of `RelCond`.
+The last existential chooses `y`{.Agda} in the new stage. The type `AtY r a x`{.Agda} records this choice together with `Body`{.Agda}.
 <!--zh-->
-从后继层选定 `x` 后，`AtY` 记录从同一层选择 `y`，并附上配对与比较事实。把两个选择分开，正好对应 `RelCond` 中嵌套的存在结构。
+最后一个存在量词在新[层]{.term-ref #stage}中选出 `y`{.Agda}。类型 `AtY r a x`{.Agda} 把这个选择与 `Body`{.Agda} 一起记录下来。
 <!--ja-->
-後続段階から `x` を選んだ後、`AtY` は同じ段階からの `y` の選択と、順序対および比較の事実を記録する。二つの選択を分けることで、`RelCond` の入れ子になった存在構造に対応する。
+最後の存在量化子は、新しい段階の中から `y`{.Agda} を選ぶ。型 `AtY r a x`{.Agda} は、この選択を `Body`{.Agda} とともに記録する。
 <!--/-->
 
 ```agda
   AtY : (r a x : S) → Type (ℓ-suc ℓ)
-  AtY r a x = Σ[ y ∶ S ] (⟨ y .fst ∈ (stageS (suc n)) .fst ⟩ × Body r a x y)
+  AtY r a x = Σ[ y ∶ S ] ((y .fst ∈ᵗ (stageS (suc n)) .fst) × Body r a x y)
 ```
 
 <!--en-->
-Once all witnesses are present, the stage equations place both components in `finiteStage (suc n)`. It remains to identify the analyzed member with their ordered pair and to translate the comparison based on the represented relation into `before (suc n)`; the next lemmas perform these two translations.
+The helper `atY`{.Agda} takes the identifications `qr`{.Agda} of `r`{.Agda} with `relAt n`{.Agda} and `qa`{.Agda} of `a`{.Agda} with `stageS n`{.Agda}, the membership of `x`{.Agda} in the new stage, and a witness of `AtY`{.Agda}, and returns the record `RelOf (suc n) zv`{.Agda}.
 <!--zh-->
-所有见证齐备后，层等式把两个分量都放入 `finiteStage (suc n)`。余下工作是把当前元素认同为其有序对，并把依据所表示关系作出的比较转成 `before (suc n)`；随后两部分分别完成这两种转换。
+辅助函数 `atY`{.Agda} 接收 `r`{.Agda} 等于 `relAt n`{.Agda} 的等同 `qr`{.Agda}、`a`{.Agda} 等于 `stageS n`{.Agda} 的等同 `qa`{.Agda}、`x`{.Agda} 属于新[层]{.term-ref #stage}的证明，以及 `AtY`{.Agda} 的一个见证，返回记录 `RelOf (suc n) zv`{.Agda}。
 <!--ja-->
-すべての証人がそろうと、段階の等式によって二成分はいずれも `finiteStage (suc n)` に属する。残るのは、調べている要素をその順序対と同定し、表された関係による比較を `before (suc n)` へ移すことである。続く補題がこの二つの変換を行う。
+補助関数 `atY`{.Agda} は、`r`{.Agda} が `relAt n`{.Agda} に等しいという同定 `qr`{.Agda}、`a`{.Agda} が `stageS n`{.Agda} に等しいという同定 `qa`{.Agda}、`x`{.Agda} が新しい段階に属すること、そして `AtY`{.Agda} の証人を受け取り、記録 `RelOf (suc n) zv`{.Agda} を返す。
 <!--/-->
 
 ```agda
   atY : (r a x : S) → r .fst ≡ (relAt n) .fst → a .fst ≡ (stageS n) .fst
-      → ⟨ x .fst ∈ (stageS (suc n)) .fst ⟩ → AtY r a x → RelOf (suc n) zv
-  atY r a x qr qa x∈ (y , (y∈ , (hpr , hprec))) =
-    x , (y , ( subst (λ t → ⟨ x .fst ∈ t ⟩) (stageS-fst (suc n)) x∈
-             , ( subst (λ t → ⟨ y .fst ∈ t ⟩) (stageS-fst (suc n)) y∈
+      → x .fst ∈ᵗ (stageS (suc n)) .fst → AtY r a x → RelOf (suc n) zv
 ```
 
 <!--en-->
-The equation identifying the supplied relation with `relAt n` lets any recorded predecessor pair be read as `Rel n`. This is one direction needed to interpret the generic `PrecedesAt` statement with the concrete relation constructed here.
+The endpoints lie in `finiteStage (suc n)`{.Agda}, by `stageS-fst`{.Agda}. The equation for the pair is `qz`{.Agda} reversed, followed by `qpair`{.Agda}. The comparison is `below`{.Agda}. The last two are defined at the end of this proof.
 <!--zh-->
-供应关系与 `relAt n` 的等式，使其中记录的任意前驱对都能读成 `Rel n`。这是用本章构造的具体关系解释通用 `PrecedesAt` 陈述所需的一个方向。
+由 `stageS-fst`{.Agda}，两个端点属于 `finiteStage (suc n)`{.Agda}。有序对的等式是 `qz`{.Agda} 的反向再接上 `qpair`{.Agda}。比较是 `below`{.Agda}。后两者在本证明的末尾定义。
 <!--ja-->
-与えられた関係を `relAt n` と同定する等式により、そこに記録された任意の先行する対を `Rel n` として読める。これは、一般的な `PrecedesAt` の主張をここで構成した具体的な関係で解釈するために必要な一方向である。
+`stageS-fst`{.Agda} により、二つの端点は `finiteStage (suc n)`{.Agda} に属する。順序対の等式は `qz`{.Agda} の逆に `qpair`{.Agda} を続けたものである。比較は `below`{.Agda} である。後の二つはこの証明の末尾で定義する。
 <!--/-->
 
 ```agda
+  atY r a x qr qa x∈ (y , (y∈ , (hpr , hprec))) =
+    x , (y , ( subst (λ t → x .fst ∈ᵗ t) (stageS-fst (suc n)) x∈
+             , ( subst (λ t → y .fst ∈ᵗ t) (stageS-fst (suc n)) y∈
                , (sym qz ∙ qpair , below) ) ) )
     where
-    Rrep : (s t : S) → ⟨ pr (s .fst) (t .fst) ∈ (lookup s3 (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) .fst ⟩
-         → ⟨ Rel n (s .fst) (t .fst) ⟩
-    Rrep s t p = subst (λ w → ⟨ pr (s .fst) (t .fst) ∈ w ⟩) qr p
 ```
 
 <!--en-->
-The converse transport writes a proof of `Rel n` back into the supplied relation. Having both directions allows the adequacy theorem for `PrecedesAt` to treat the two presentations as the same base relation.
+To read `PrecedesAt`{.Agda} in this environment, the module `Precedes`{.Agda} needs the two laws saying that the entry at `r`{.Agda} represents the relation `Rel n`{.Agda}. Since that entry is `relAt n`{.Agda} by `qr`{.Agda}, membership of a pair in it is `Rel n`{.Agda}.
 <!--zh-->
-反向搬运把 `Rel n` 的证明写回所供应的关系。有了这两个方向，`PrecedesAt` 的充分性定理便能把两种呈现当作同一个基底关系处理。
+要在这个环境中读取 `PrecedesAt`{.Agda}，模块 `Precedes`{.Agda} 需要两条定律，说明 `r`{.Agda} 处的项代表关系 `Rel n`{.Agda}。该项由 `qr`{.Agda} 等于 `relAt n`{.Agda}，所以有序对属于它就是 `Rel n`{.Agda}。
 <!--ja-->
-逆向きの輸送は `Rel n` の証明を与えられた関係へ書き戻す。両方向がそろうことで、`PrecedesAt` の妥当性定理は二つの表示を同じ基底関係として扱える。
+この環境で `PrecedesAt`{.Agda} を読むために、モジュール `Precedes`{.Agda} は、`r`{.Agda} の項目が関係 `Rel n`{.Agda} を表すことを述べる二つの法則を必要とする。その項目は `qr`{.Agda} により `relAt n`{.Agda} なので、順序対がそれに属することは `Rel n`{.Agda} である。
+<!--/-->
+
+```agda
+    Rrep : (s t : S) → pr (s .fst) (t .fst) ∈ᵗ (lookup s3 (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) .fst
+         → ⟨ Rel n (s .fst) (t .fst) ⟩
+    Rrep s t p = subst (λ w → pr (s .fst) (t .fst) ∈ᵗ w) qr p
+```
+
+<!--en-->
+The converse law writes a fact about `Rel n`{.Agda} back as membership in the entry at `r`{.Agda}, by the same transport reversed.
+<!--zh-->
+反方向的定律把关于 `Rel n`{.Agda} 的事实写回成属于 `r`{.Agda} 处的项的成员关系，用的是同一传输的逆。
+<!--ja-->
+逆向きの法則は、`Rel n`{.Agda} についての事実を、同じ輸送の逆によって、`r`{.Agda} の項目への所属として書き戻す。
 <!--/-->
 
 ```agda
     Rfill : (s t : S) → ⟨ Rel n (s .fst) (t .fst) ⟩
-          → ⟨ pr (s .fst) (t .fst) ∈ (lookup s3 (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) .fst ⟩
-    Rfill s t p = subst (λ w → ⟨ pr (s .fst) (t .fst) ∈ w ⟩) (sym qr) p
+          → pr (s .fst) (t .fst) ∈ᵗ (lookup s3 (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) .fst
+    Rfill s t p = subst (λ w → pr (s .fst) (t .fst) ∈ᵗ w) (sym qr) p
 ```
 
 <!--en-->
-With these representation maps fixed, the `Precedes` module supplies the semantic bridge between the object-language formula and the host predicate `precedes`. The bridge concerns one comparison step; it does not establish any order laws here.
+With these laws the module `Precedes`{.Agda} is instantiated at the environment, with the relation `Rel n`{.Agda}.
 <!--zh-->
-固定这两条表示映射后，`Precedes` 模块提供对象语言公式与宿主谓词 `precedes` 之间的语义桥梁。这座桥只处理一次比较步骤，并不在这里证明任何序性质。
+有了这两条定律，就在这个环境中取关系 `Rel n`{.Agda} 来实例化模块 `Precedes`{.Agda}。
 <!--ja-->
-これら二つの表示写像を固定すると、`Precedes` モジュールが対象言語の論理式とホスト側の述語 `precedes` を結ぶ意味論的な橋を与える。この橋が扱うのは一回の比較だけであり、ここで順序の性質を証明するものではない。
+この二つの法則により、モジュール `Precedes`{.Agda} をこの環境で関係 `Rel n`{.Agda} について具体化する。
 <!--/-->
 
 ```agda
@@ -815,11 +650,11 @@ With these representation maps fixed, the `Precedes` module supplies the semanti
 ```
 
 <!--en-->
-Reading `PrecedesAt` yields a `precedes` comparison over the stage supplied by the formula. The stage equation then identifies that carrier with `finiteStage n`, which is the carrier used in the recursive definition of `before (suc n)`.
+By `PrecedesAt-out`{.Agda}, the satisfaction of `PrecedesAt`{.Agda} is `precedes (Rel n)`{.Agda} over the set at `a`{.Agda}, and `qa`{.Agda} with `stageS-fst`{.Agda} identifies this set with `finiteStage n`{.Agda}.
 <!--zh-->
-读出 `PrecedesAt` 得到在公式所供应之层上的 `precedes` 比较。层等式再把该载体认同为 `finiteStage n`，也就是 `before (suc n)` 的递归定义所使用的载体。
+由 `PrecedesAt-out`{.Agda}，`PrecedesAt`{.Agda} 的满足就是在 `a`{.Agda} 处的集合上的 `precedes (Rel n)`{.Agda}，而 `qa`{.Agda} 与 `stageS-fst`{.Agda} 把这个集合等同于 `finiteStage n`{.Agda}。
 <!--ja-->
-`PrecedesAt` を読み出すと、論理式から与えられた段階上の `precedes` 比較が得られる。段階の等式はその台を `finiteStage n` と同定する。これは `before (suc n)` の再帰的定義が用いる台である。
+`PrecedesAt-out`{.Agda} により、`PrecedesAt`{.Agda} の充足は `a`{.Agda} の集合の上の `precedes (Rel n)`{.Agda} であり、`qa`{.Agda} と `stageS-fst`{.Agda} がこの集合を `finiteStage n`{.Agda} と同定する。
 <!--/-->
 
 ```agda
@@ -829,11 +664,11 @@ Reading `PrecedesAt` yields a `precedes` comparison over the stage supplied by t
 ```
 
 <!--en-->
-Inside the agreement clause, every use of the base relation must be converted from `before n` to membership in `relAt n`. The inductive inward lemma performs that conversion, and `precedes-map` then yields exactly the successor relation `before (suc n)`.
+The definition of `before (suc n)`{.Agda} asks for `precedes`{.Agda} over `before n`{.Agda}, not over `Rel n`{.Agda}. The lemma `precedes-map`{.Agda} replaces the base order. Its hypothesis runs from `before n`{.Agda} to `Rel n`{.Agda}, which is `relAt-in`{.Agda} at `n`{.Agda}, the induction hypothesis, applied to the pair of the two points.
 <!--zh-->
-在一致性子句内部，每次使用基底关系时，都必须把 `before n` 转为 `relAt n` 中的成员关系。归纳得到的写入引理完成这一转换，随后 `precedes-map` 恰好给出后继关系 `before (suc n)`。
+`before (suc n)`{.Agda} 的定义要求的是 `before n`{.Agda} 之上的 `precedes`{.Agda}，而不是 `Rel n`{.Agda} 之上的。引理 `precedes-map`{.Agda} 替换基序。它的假设从 `before n`{.Agda} 到 `Rel n`{.Agda}，这就是 `n`{.Agda} 处的 `relAt-in`{.Agda}，即归纳假设，作用于两个点的有序对。
 <!--ja-->
-一致の節の内部では、基底関係を使うたびに `before n` から `relAt n` への所属へ変換する必要がある。帰納的に得た書き込み補題がこの変換を行い、`precedes-map` からちょうど後続の関係 `before (suc n)` が得られる。
+`before (suc n)`{.Agda} の定義が要求するのは `before n`{.Agda} の上の `precedes`{.Agda} であり、`Rel n`{.Agda} の上のそれではない。補題 `precedes-map`{.Agda} が基底の順序を置き換える。その仮定は `before n`{.Agda} から `Rel n`{.Agda} への向きであり、それは `n`{.Agda} での `relAt-in`{.Agda}、すなわち帰納法の仮定を、二つの点の順序対に適用したものである。
 <!--/-->
 
 ```agda
@@ -845,54 +680,65 @@ Inside the agreement clause, every use of the base relation must be converted fr
 ```
 
 <!--en-->
-The adequacy of the pair formula identifies the packaged member with `pr (x .fst) (y .fst)`. Composing this equation with the packaging equation returns the required equality for the original `zv`.
+The equation `qpair`{.Agda} is the adequacy of `prAtL`{.Agda} applied to the pair clause of `Body`{.Agda}.
 <!--zh-->
-配对公式的充分性把封装后的元素认同为 `pr (x .fst) (y .fst)`。再与封装等式复合，便得到原始 `zv` 所需的等式。
+等式 `qpair`{.Agda} 是 `prAtL`{.Agda} 的充分性作用于 `Body`{.Agda} 的有序对子句。
 <!--ja-->
-順序対の論理式の妥当性により、包まれた要素は `pr (x .fst) (y .fst)` と同定される。この等式を包装の等式と合成すると、元の `zv` に必要な等式が得られる。
+等式 `qpair`{.Agda} は、`Body`{.Agda} の順序対の節に `prAtL`{.Agda} の妥当性を適用したものである。
 <!--/-->
 
 ```agda
     qpair : zS .fst ≡ pr (x .fst) (y .fst)
-    qpair = subst ⟨_⟩ (prAtL-adequate s4 s1 zero (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) hpr
+    qpair = subst ⟨_⟩♯ (prAtL-adequate s4 s1 zero (y ∷ x ∷ a ∷ r ∷ zS ∷ [])) hpr
 ```
 
 <!--en-->
-For `k = 0`, a `RelOf` witness already contains an impossible proof of `before zero`, so the inward direction follows by contradiction. At a successor, the intended pair is inserted into the bounded set and shown to satisfy the separation condition.
+Now `relAt-in`{.Agda}. At zero the component of type `before zero`{.Agda} is falsity, and `⊥*-rec`{.Agda} finishes.
 <!--zh-->
-当 `k = 0` 时，`RelOf` 见证已经包含不可能的 `before zero` 证明，所以写入方向由矛盾得出。在后继情形，目标有序对先被放入有界对集，再证明它满足分离条件。
+现在证 `relAt-in`{.Agda}。在零处，类型为 `before zero`{.Agda} 的分量是假，`⊥*-rec`{.Agda} 完成证明。
 <!--ja-->
-`k = 0` のとき、`RelOf` の証人はすでに不可能な `before zero` の証明を含むため、書き込み方向は矛盾から従う。後続の場合、目的の順序対を有界な順序対集合へ入れ、それが分出条件を満たすことを示す。
+次に `relAt-in`{.Agda}。ゼロでは、型が `before zero`{.Agda} の成分は偽であり、`⊥*-rec`{.Agda} が終わらせる。
 <!--/-->
 
 ```agda
 relAt-in 0 zv (x , (y , (x∈ , (y∈ , (qq , hb))))) = ⊥*-rec hb
-relAt-in (suc n) zv (x , (y , (x∈ , (y∈ , (qq , hb))))) =
-  subst (λ t → ⟨ t ∈ (relAt (suc n)) .fst ⟩) (prS-fst x y ∙ sym qq)
-    (subst ⟨_⟩ (sym (relAt-mem n (prS x y))) (inBound , cond))
-  where
 ```
 
 <!--en-->
-The two stage-membership assumptions place the ordered pair inside `pairsAt (suc n)`. This is the bounding half of separation: only pairs of members of the finite stage can enter `relAt (suc n)`.
+At a successor we show that the pair `prS x y`{.Agda} meets both parts of the specification `relAt-mem`{.Agda}, the membership in the container and the formula `RelCond`{.Agda}. Transport along the equations `prS-fst`{.Agda} and `qq`{.Agda} then moves the membership to `zv`{.Agda}.
 <!--zh-->
-两个层成员关系假设把该有序对放入 `pairsAt (suc n)`。这是分离所需的界：只有有穷层元素组成的对才可能进入 `relAt (suc n)`。
+在后继处，我们证明有序对 `prS x y`{.Agda} 满足规格 `relAt-mem`{.Agda} 的两部分，即属于容器和满足公式 `RelCond`{.Agda}。再沿等式 `prS-fst`{.Agda} 与 `qq`{.Agda} 传输，把这个成员关系移到 `zv`{.Agda} 上。
 <!--ja-->
-二つの段階所属の仮定から、その順序対は `pairsAt (suc n)` に入る。これは分出に必要な境界であり、有限段階の要素からなる対だけが `relAt (suc n)` に入り得る。
+後者では、順序対 `prS x y`{.Agda} が仕様 `relAt-mem`{.Agda} の二つの部分、すなわち容器への所属と論理式 `RelCond`{.Agda} をともに満たすことを示す。その後、等式 `prS-fst`{.Agda} と `qq`{.Agda} に沿った輸送で、所属を `zv`{.Agda} に移す。
 <!--/-->
 
 ```agda
-  inBound : ⟨ prS x y ∈ˢ pairsAt (suc n) .fst ⟩
-  inBound = subst (λ t → ⟨ t ∈ (pairsAt (suc n) .fst) .fst ⟩) (sym (prS-fst x y))
+relAt-in (suc n) zv (x , (y , (x∈ , (y∈ , (qq , hb))))) =
+  subst (λ t → t ∈ᵗ (relAt (suc n)) .fst) (prS-fst x y ∙ sym qq)
+    (subst ⟨_⟩♯ (sym (relAt-mem n (prS x y))) (inBound , cond))
+```
+
+<!--en-->
+The pair lies in the container because both endpoints lie in the stage `finiteStage (suc n)`{.Agda}, which is what `pairsAt`{.Agda} guarantees.
+<!--zh-->
+这个有序对属于容器，因为两个端点都属于 `finiteStage (suc n)`{.Agda}，这正是 `pairsAt`{.Agda} 的保证。
+<!--ja-->
+この順序対が容器に属するのは、両方の端点が `finiteStage (suc n)`{.Agda} に属するからであり、これは `pairsAt`{.Agda} の保証そのものである。
+<!--/-->
+
+```agda
+  where
+  inBound : ⟨ prS x y ∈ˢ pairsAt (suc n) .fst ⟩♯
+  inBound = subst (λ t → t ∈ᵗ (pairsAt (suc n) .fst) .fst) (sym (prS-fst x y))
     (pairsAt (suc n) .snd (x .fst) (y .fst) x∈ y∈)
 ```
 
 <!--en-->
-For the reverse construction the environment contains the actual predecessor relation `relAt n`, so its interpretation as `Rel n` needs only identity maps. The same semantic bridge can therefore be used to build `PrecedesAt` from a host comparison.
+For the formula, the module `Precedes`{.Agda} is instantiated at the environment that holds `relAt n`{.Agda} at the position of the relation. The relation is read straight from that entry, so both laws are the identity.
 <!--zh-->
-在反向构造中，环境含有实际的前一关系 `relAt n`，故把它解释为 `Rel n` 只需恒等映射。于是可以使用同一座语义桥，从宿主层比较构造 `PrecedesAt`。
+对于公式，在把 `relAt n`{.Agda} 放在关系位置的环境中实例化模块 `Precedes`{.Agda}。关系直接从这一项读取，所以两条定律都是恒等映射。
 <!--ja-->
-逆向きの構成では、環境に実際の直前の関係 `relAt n` が入っているため、それを `Rel n` と解釈する写像は恒等写像で足りる。したがって同じ意味論的な橋を使い、ホスト側の比較から `PrecedesAt` を構成できる。
+論理式については、関係の位置に `relAt n`{.Agda} を置いた環境で、モジュール `Precedes`{.Agda} を具体化する。関係はその項目から直接読まれるので、二つの法則は恒等である。
 <!--/-->
 
 ```agda
@@ -902,120 +748,132 @@ For the reverse construction the environment contains the actual predecessor rel
 ```
 
 <!--en-->
-The hypothesis `before (suc n) x y` unfolds to earliest disagreement using `before n`. To express the same agreement with the internal relation, each recorded preceding pair is read out through `relAt-out`; propositional truncation may be eliminated because the target `before n w t` is a proposition.
+The hypothesis `hb`{.Agda} is `before (suc n)`{.Agda}, that is, `precedes`{.Agda} over `before n`{.Agda}. The lemma `precedes-map`{.Agda} converts it to `precedes`{.Agda} over `Rel n`{.Agda}, and this time its hypothesis runs from `Rel n`{.Agda} to `before n`{.Agda}: the membership of a pair in `relAt n`{.Agda} is `relAt-out`{.Agda} at `n`{.Agda}, the induction hypothesis again. The target `before n w t`{.Agda} is null, by `nullBefore`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential in `relAt-out`{.Agda}.
 <!--zh-->
-假设 `before (suc n) x y` 展开为以 `before n` 为基底的最早分歧。为了用内部关系表达同一份一致性，每个已记录的前置有序对都经 `relAt-out` 读出；由于目标 `before n w t` 是命题，可以消去命题截断。
+假设 `hb`{.Agda} 是 `before (suc n)`{.Agda}，即 `before n`{.Agda} 之上的 `precedes`{.Agda}。引理 `precedes-map`{.Agda} 把它转换为 `Rel n`{.Agda} 之上的 `precedes`{.Agda}，这一次它的假设从 `Rel n`{.Agda} 到 `before n`{.Agda}：有序对属于 `relAt n`{.Agda} 的情形由 `n`{.Agda} 处的 `relAt-out`{.Agda} 处理，也就是归纳假设。目标 `before n w t`{.Agda} 由 `nullBefore`{.Agda} 知是零化的，所以 `rec♯`{.Agda} 可以消去 `relAt-out`{.Agda} 中的层化存在量化。
 <!--ja-->
-仮定 `before (suc n) x y` は、`before n` を基底とする最初の相違へ展開される。同じ一致条件を内部の関係で表すため、記録された各先行対を `relAt-out` で読み出す。目標の `before n w t` は命題なので、命題的切り詰めを除去できる。
+仮定 `hb`{.Agda} は `before (suc n)`{.Agda}、すなわち `before n`{.Agda} の上の `precedes`{.Agda} である。補題 `precedes-map`{.Agda} はこれを `Rel n`{.Agda} の上の `precedes`{.Agda} に変換する。今回はその仮定が `Rel n`{.Agda} から `before n`{.Agda} への向きになる。順序対が `relAt n`{.Agda} に属する場合は `n`{.Agda} での `relAt-out`{.Agda}、すなわち帰納法の仮定が扱う。目標 `before n w t`{.Agda} は `nullBefore`{.Agda} により零化命題なので、`rec♯`{.Agda} が `relAt-out`{.Agda} の層化存在量化を除去できる。
 <!--/-->
 
 ```agda
   held : ⟨ precedes (Rel n) (finiteStage n) (x .fst) (y .fst) ⟩
   held = precedes-map (before n) (Rel n) (finiteStage n) (x .fst) (y .fst)
-    (λ w t hw ht hR → rec₁ ((before n w t) .snd) (readBack w t)
+    (λ w t hw ht hR → rec♯ (before n w t) (nullBefore n w t) (readBack w t)
       (relAt-out n (pr w t) hR))
     hb
 ```
 
 <!--en-->
-A recovered `RelOf` witness may name components different from `w,t`, but its pair equation says their ordered pair equals `pr w t`. Injectivity of ordered pairing identifies both components, after which the recorded `before n` proof has the required endpoints.
+The recovered record may name endpoints different from `w`{.Agda} and `t`{.Agda}, but its equation says that their ordered pair is `pr w t`{.Agda}. Injectivity of pairing (`pr-inj`{.Agda}) identifies the endpoints, and `subst2`{.Agda} moves the recorded comparison to them.
 <!--zh-->
-读回的 `RelOf` 见证可能使用不同于 `w,t` 的分量，但其中的配对等式说明其有序对等于 `pr w t`。有序配对的单射性分别认同两个分量，随后所记录的 `before n` 证明便具有所需端点。
+恢复出的记录所用的端点可能不同于 `w`{.Agda} 与 `t`{.Agda}，但它的等式说它们的有序对是 `pr w t`{.Agda}。有序对的单射性 (`pr-inj`{.Agda}) 把端点等同起来，`subst2`{.Agda} 再把记录下的比较移到它们上。
 <!--ja-->
-復元された `RelOf` の証人は `w,t` とは別の成分を名指すかもしれないが、その順序対の等式は `pr w t` と等しいことを述べる。順序対の単射性が二成分をそれぞれ同定し、記録された `before n` の証明を必要な端点へ移せる。
+復元された記録が `w`{.Agda} と `t`{.Agda} と異なる端点を挙げていても、その等式は、それらの順序対が `pr w t`{.Agda} であると述べる。順序対の単射性 (`pr-inj`{.Agda}) が端点を同定し、`subst2`{.Agda} が記録された比較をそれらに移す。
 <!--/-->
 
 ```agda
     where
-    readBack : (w t : V ℓ) → RelOf n (pr w t) → ⟨ before n w t ⟩
+    readBack : (w t : V♯) → RelOf n (pr w t) → ⟨ before n w t ⟩
     readBack w t (p , (q , (p∈ , (q∈ , (qq' , hbf))))) =
       subst2 (λ s u → ⟨ before n s u ⟩)
         (sym (pr-inj qq' .fst)) (sym (pr-inj qq' .snd)) hbf
 ```
 
 <!--en-->
-The converted host comparison now satisfies the hypotheses of `PrecedesAt-in`. It supplies the comparison clause needed for the separation formula, with the predecessor stage and relation placed in their designated variables.
+The converted comparison is the input of `PrecedesAt-in`{.Agda}, which produces the satisfaction of `PrecedesAt`{.Agda} after `stageS-fst`{.Agda} turns the stage `finiteStage n`{.Agda} into the entry `stageS n`{.Agda}.
 <!--zh-->
-转换后的宿主层比较已满足 `PrecedesAt-in` 的假设。它给出分离公式所需的比较子句，其中前一层与前一关系位于相应变元中。
+转换后的比较是 `PrecedesAt-in`{.Agda} 的输入；在 `stageS-fst`{.Agda} 把 `finiteStage n`{.Agda} 换成 `stageS n`{.Agda} 这一项之后，它就产生 `PrecedesAt`{.Agda} 的满足。
 <!--ja-->
-変換されたホスト側の比較は `PrecedesAt-in` の仮定を満たす。これにより、直前の段階と関係を所定の変数に置いた分出論理式の比較節が得られる。
+変換された比較は `PrecedesAt-in`{.Agda} の入力であり、`stageS-fst`{.Agda} が段階 `finiteStage n`{.Agda} を項目 `stageS n`{.Agda} に換えた後で、`PrecedesAt`{.Agda} の充足を生む。
 <!--/-->
 
 ```agda
   hprec : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ [])
-          ⊨ PrecedesAt s3 s2 s1 zero ⟩
+          ⊨ PrecedesAt s3 s2 s1 zero ⟩♯
   hprec = P.PrecedesAt-in
     (subst (λ w → ⟨ precedes (Rel n) w (x .fst) (y .fst) ⟩) (sym (stageS-fst n))
       held)
 ```
 
 <!--en-->
-The pair-recognition formula is satisfied because the candidate member was built as `prS x y`. Its adequacy equation connects the internal construction with the underlying ordered pair required by the formula.
+The clause for the pair is the adequacy of `prAtL`{.Agda} read backwards, applied to the equation `prS-fst`{.Agda}.
 <!--zh-->
-候选元素本就是 `prS x y`，因此满足配对识别公式。其充分性等式把这一内部构造连接到公式所要求的底层有序对。
+有序对的子句是 `prAtL`{.Agda} 的充分性的逆向使用，作用于等式 `prS-fst`{.Agda}。
 <!--ja-->
-候補の要素は `prS x y` として構成されているため、順序対を認識する論理式を満たす。その妥当性の等式が、内部の構成を論理式の要求する基礎の順序対へ結び付ける。
+順序対の節は、`prAtL`{.Agda} の妥当性を逆向きに使い、等式 `prS-fst`{.Agda} に適用したものである。
 <!--/-->
 
 ```agda
-  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []) ⊨ prAtL s4 s1 zero ⟩
-  hpr = subst ⟨_⟩
+  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
+  hpr = subst ⟨_⟩♯
     (sym (prAtL-adequate s4 s1 zero
       (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []))) (prS-fst x y)
 ```
 
 <!--en-->
-The presentation equation for `stageS (suc n)` transports each known member of `finiteStage (suc n)` into the stage object used by the formula. No additional closure property is required.
+Members of `finiteStage (suc n)`{.Agda} are members of the underlying set of `stageS (suc n)`{.Agda}, by `stageS-fst`{.Agda}.
 <!--zh-->
-`stageS (suc n)` 的呈现等式把 `finiteStage (suc n)` 的每个已知元素搬运到公式使用的层对象中。这里不需要额外的闭包性质。
+由 `stageS-fst`{.Agda}，`finiteStage (suc n)`{.Agda} 的元素就是 `stageS (suc n)`{.Agda} 的底层集合的元素。
 <!--ja-->
-`stageS (suc n)` の表示等式により、`finiteStage (suc n)` の既知の各要素を論理式が用いる段階対象へ輸送できる。追加の閉包性は必要ない。
+`stageS-fst`{.Agda} により、`finiteStage (suc n)`{.Agda} の要素は `stageS (suc n)`{.Agda} の基礎となる集合の要素である。
 <!--/-->
 
 ```agda
-  onStage : (w : V ℓ) → ⟨ w ∈ finiteStage (suc n) ⟩
-          → ⟨ w ∈ (stageS (suc n)) .fst ⟩
-  onStage w hw = subst (λ t → ⟨ w ∈ t ⟩) (sym (stageS-fst (suc n))) hw
+  onStage : (w : V♯) → w ∈ᵗ finiteStage (suc n)
+          → w ∈ᵗ (stageS (suc n)) .fst
+  onStage w hw = subst (λ t → w ∈ᵗ t) (sym (stageS-fst (suc n))) hw
 ```
 
 <!--en-->
-The witnesses just constructed satisfy the complete separation condition: they identify the preceding relation and stage, place `x,y` in the successor stage, and establish both pairing and earliest disagreement. The nested existentials are introduced under propositional truncation, asserting existence without selecting canonical witnesses.
+The satisfaction of `RelCond`{.Agda} is assembled from the witnesses `relAt n`{.Agda}, `stageS n`{.Agda}, `x`{.Agda} and `y`{.Agda}, each introduced by `∣_∣♯`{.Agda}. The equations for the first two are `refl`{.Agda}, and the innermost conjunction is the pair clause and the comparison.
 <!--zh-->
-刚构造的见证满足完整的分离条件：它们认同前一关系与前一层，把 `x,y` 放入后继层，并建立配对与最早分歧。嵌套存在量词在命题截断下引入，只断言存在，并不选取规范见证。
+`RelCond`{.Agda} 的满足由见证 `relAt n`{.Agda}、`stageS n`{.Agda}、`x`{.Agda} 与 `y`{.Agda} 组装而成，每个都由 `∣_∣♯`{.Agda} 引入。前两个的等式是 `refl`{.Agda}，最内侧的合取是有序对子句与比较。
 <!--ja-->
-ここまでに構成した証人は分出条件全体を満たす。直前の関係と段階を同定し、`x,y` を後続段階に置き、順序対と最初の相違の両方を確立する。入れ子の存在量化は命題的切り詰めの下で導入され、存在を主張するだけで標準的な証人を選ばない。
+`RelCond`{.Agda} の充足は、証人 `relAt n`{.Agda}、`stageS n`{.Agda}、`x`{.Agda}、`y`{.Agda} から組み立てられ、それぞれ `∣_∣♯`{.Agda} で導入される。最初の二つの等式は `refl`{.Agda} であり、最も内側の連言が順序対の節と比較である。
 <!--/-->
 
 ```agda
-  cond : ⟨ (prS x y ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩
+  cond : ⟨ (prS x y ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
   cond = ∣ relAt n , (refl
        , ∣ stageS n , (refl
        , ∣ x , (onStage (x .fst) x∈
-       , ∣ y , (onStage (y .fst) y∈ , (hpr , hprec)) ∣₁) ∣₁) ∣₁) ∣₁
+       , ∣ y , (onStage (y .fst) y∈ , (hpr , hprec)) ∣♯) ∣♯) ∣♯) ∣♯
 ```
 
 <!--en-->
-The useful outward interface starts with a known pair `pr u v`, where both endpoints already lie in `finiteStage n`. It eliminates the truncated presentation only into the proposition `before n u v`, so the absence of a canonical presentation causes no loss.
+**Lemma** (`relAt-rep`{.Agda}) For members of the stage, the pair `pr u v`{.Agda} lies in `relAt n`{.Agda} only if `before n u v`{.Agda} holds.
 <!--zh-->
-实用的读出接口从已知有序对 `pr u v` 出发，并预先假设两个端点都属于 `finiteStage n`。它只把截断呈现消去到命题 `before n u v`，因此没有规范呈现并不会造成损失。
+**引理** (`relAt-rep`{.Agda}) 对于该[层]{.term-ref #stage}的元素，只有当 `before n u v`{.Agda} 成立时，有序对 `pr u v`{.Agda} 才属于 `relAt n`{.Agda}。
 <!--ja-->
-実用的な読み出しのインターフェースは、両端点が `finiteStage n` に属すると分かっている順序対 `pr u v` から始まる。切り詰められた表示を除去する先は命題 `before n u v` だけなので、標準的な表示がなくても問題はない。
+**補題** (`relAt-rep`{.Agda}) 段階の要素について、順序対 `pr u v`{.Agda} が `relAt n`{.Agda} に属するのは `before n u v`{.Agda} が成り立つときだけである。
 <!--/-->
 
 ```agda
-relAt-rep : (n : ℕ) (u v : V ℓ)
-          → ⟨ u ∈ finiteStage n ⟩ → ⟨ v ∈ finiteStage n ⟩
-          → ⟨ pr u v ∈ (relAt n) .fst ⟩ → ⟨ before n u v ⟩
-relAt-rep n u v hu hv h = rec₁ ((before n u v) .snd) read (relAt-out n (pr u v) h)
+relAt-rep : (n : ℕ) (u v : V♯)
+          → u ∈ᵗ finiteStage n → v ∈ᵗ finiteStage n
+          → pr u v ∈ᵗ (relAt n) .fst → ⟨ before n u v ⟩
+```
+
+<!--en-->
+**Proof** Since the goal is null, `rec♯`{.Agda} opens the decomposition that `relAt-out`{.Agda} provides.
+<!--zh-->
+**证明** 因为目标是零化的，`rec♯`{.Agda} 打开 `relAt-out`{.Agda} 所提供的分解。
+<!--ja-->
+**証明** ゴールは零化命題なので、`rec♯`{.Agda} が `relAt-out`{.Agda} の与える分解を開く。
+<!--/-->
+
+```agda
+relAt-rep n u v hu hv h =
+  rec♯ (before n u v) (nullBefore n u v) read (relAt-out n (pr u v) h)
   where
 ```
 
 <!--en-->
-If the recovered presentation uses components `p,q`, equality of its ordered pair with `pr u v` forces `p=u` and `q=v`. Transporting along these two equalities turns the stored comparison into the desired one.
+The endpoints of the decomposition are identified with `u`{.Agda} and `v`{.Agda} by injectivity of pairing, as in `readBack`{.Agda} above.
 <!--zh-->
-若读回的呈现使用分量 `p,q`，其有序对与 `pr u v` 相等便迫使 `p=u` 且 `q=v`。沿这两条等式搬运，就把所存比较转成目标比较。
+分解的端点由有序对的单射性与 `u`{.Agda}、`v`{.Agda} 等同，这与上面的 `readBack`{.Agda} 相同。
 <!--ja-->
-復元した表示が成分 `p,q` を用いていても、その順序対が `pr u v` と等しいことから `p=u` と `q=v` が従う。この二つの等式に沿って輸送すれば、記録された比較が目的の比較になる。
+分解の端点は、上の `readBack`{.Agda} と同様に、順序対の単射性で `u`{.Agda} と `v`{.Agda} に同定される。
 <!--/-->
 
 ```agda
@@ -1026,127 +884,188 @@ If the recovered presentation uses components `p,q`, equality of its ordered pai
 ```
 
 <!--en-->
-Conversely, stage membership of `u,v` and a proof of `before n u v` form an explicit `RelOf` witness for `pr u v`. The inward lemma then records that pair in `relAt n`, completing the pointwise representation in the other direction.
+**Lemma** (`relAt-fill`{.Agda}) Conversely, `before n u v`{.Agda} for members of the stage puts `pr u v`{.Agda} into `relAt n`{.Agda}.
 <!--zh-->
-反过来，`u,v` 的层成员关系与 `before n u v` 的证明组成 `pr u v` 的显式 `RelOf` 见证。写入引理随后把该对记录进 `relAt n`，完成逐对表示的另一个方向。
+**引理** (`relAt-fill`{.Agda}) 反过来，对该[层]{.term-ref #stage}的元素，`before n u v`{.Agda} 把 `pr u v`{.Agda} 放进 `relAt n`{.Agda}。
 <!--ja-->
-逆に、`u,v` の段階所属と `before n u v` の証明から、`pr u v` に対する明示的な `RelOf` の証人が得られる。書き込み補題がその対を `relAt n` に記録し、対ごとの表示の逆方向が完成する。
+**補題** (`relAt-fill`{.Agda}) 逆に、段階の要素について、`before n u v`{.Agda} は `pr u v`{.Agda} を `relAt n`{.Agda} に入れる。
 <!--/-->
 
 ```agda
-relAt-fill : (n : ℕ) (u v : V ℓ)
-           → ⟨ u ∈ finiteStage n ⟩ → ⟨ v ∈ finiteStage n ⟩
-           → ⟨ before n u v ⟩ → ⟨ pr u v ∈ (relAt n) .fst ⟩
+relAt-fill : (n : ℕ) (u v : V♯)
+           → u ∈ᵗ finiteStage n → v ∈ᵗ finiteStage n
+           → ⟨ before n u v ⟩ → pr u v ∈ᵗ (relAt n) .fst
+```
+
+<!--en-->
+**Proof** The record `RelOf n (pr u v)`{.Agda} has the endpoints `u`{.Agda} and `v`{.Agda} and the equation `refl`{.Agda}, and `relAt-in`{.Agda} does the rest.
+<!--zh-->
+**证明** 记录 `RelOf n (pr u v)`{.Agda} 以 `u`{.Agda} 与 `v`{.Agda} 为端点，等式为 `refl`{.Agda}，其余由 `relAt-in`{.Agda} 完成。
+<!--ja-->
+**証明** 記録 `RelOf n (pr u v)`{.Agda} は端点を `u`{.Agda} と `v`{.Agda} とし、等式を `refl`{.Agda} とする。残りは `relAt-in`{.Agda} が行う。
+<!--/-->
+
+```agda
 relAt-fill n u v hu hv h = relAt-in n (pr u v)
   (stageEl n u hu , (stageEl n v hv , (hu , (hv , (refl , h)))))
 ```
 
 <!--en-->
-## The step, generic in everything it consults
+## One step of the recursion, read from a table
+
+The formula `RelCond`{.Agda} names the previous relation by a constant. That works for each fixed `n`{.Agda}, but it cannot define the whole family at once, because the family would have to be named before it exists. Instead the formula reads the previous relation from an approximation, a set of ordered pairs that associates a relation with each smaller index. A step has three positions: `z`{.Agda}, the candidate entry, `b`{.Agda}, the current index, and `f`{.Agda}, the approximation. It says that the entry is the ordered pair of two members `x`{.Agda} and `y`{.Agda} of the stage at the index, and that `x`{.Agda} precedes `y`{.Agda} by earliest disagreement over the stage at the greatest member `c`{.Agda} of the index, for the relation `r`{.Agda} that the approximation records at `c`{.Agda}. If the index is the numeral `# (suc m)`{.Agda}, the greatest member is `# m`{.Agda}. If it is zero, there is none and the step defines the empty relation, so no separate base clause is needed.
 <!--zh-->
-## 那一步，对它所查阅的一切保持通用
+## 递归的一步，从表中读取
+
+公式 `RelCond`{.Agda} 用常元命名上一个关系。对每个固定的 `n`{.Agda} 这样做可行，但无法一次定义整个族，因为族在存在之前就得被命名。于是公式改为从逼近中读取上一个关系，逼近是一个有序对的集合，它给每个更小的下标指定一个关系。一步有三个位置：`z`{.Agda} 是候选条目，`b`{.Agda} 是当前下标，`f`{.Agda} 是逼近。它说，这个条目是下标处[层]{.term-ref #stage}的两个元素 `x`{.Agda} 与 `y`{.Agda} 的有序对，并且 `x`{.Agda} 先于 `y`{.Agda}，先后按最早分歧在下标的最大元素 `c`{.Agda} 处的[层]{.term-ref #stage}上比较，所用的关系 `r`{.Agda} 是逼近在 `c`{.Agda} 处记录的。若下标是数码 `# (suc m)`{.Agda}，最大元素就是 `# m`{.Agda}。若下标为零，则没有最大元素，这一步定义的是空关系，因此不需要单独的基础子句。
 <!--ja-->
-## 参照対象すべてに一般的なステップ
+## 再帰の一段階を表から読む
+
+論理式 `RelCond`{.Agda} は前の関係を定数で名指す。これは各固定の `n`{.Agda} についてはうまくいくが、族全体を一度に定義することはできない。族は存在する前に名指されなければならなくなるからである。そこで論理式は、前の関係を近似から読む。近似とは、各小さな添字に関係を割り当てる順序対の集合である。一段階は三つの位置をもつ。候補の項目 `z`{.Agda}、現在の添字 `b`{.Agda}、近似 `f`{.Agda} である。それは、項目が添字での段階の二つの要素 `x`{.Agda} と `y`{.Agda} の順序対であり、`x`{.Agda} が `y`{.Agda} に先行することを述べる。先行は、添字の最大の要素 `c`{.Agda} での段階の上で最初の相違により、近似が `c`{.Agda} で記録する関係 `r`{.Agda} に関して比べる。添字が数項 `# (suc m)`{.Agda} なら最大の要素は `# m`{.Agda} であり、ゼロなら最大の要素はなく、この段階は空の関係を定義する。したがって別個の基底の節は要らない。
 <!--/-->
 
 <!--en-->
-The recursive description must accept a relation as data rather than refer directly to `relAt`. `Held r a b` gives the needed interpretation: `r` relates `a` to `b` exactly when it contains their ordered pair.
+**Definition** (`Held`{.Agda}) A relation of the metatheory is read off a set `r`{.Agda}: `Held r a b`{.Agda} says that `r`{.Agda} contains the ordered pair of `a`{.Agda} and `b`{.Agda}. The step is generic in this reading.
 <!--zh-->
-递归描述必须把关系当作资料接收，而不能直接指称 `relAt`。`Held r a b` 给出所需解释：当且仅当 `r` 含有 `a,b` 的有序对时，`r` 才把 `a` 关联到 `b`。
+**定义** (`Held`{.Agda}) 元理论中的关系由集合 `r`{.Agda} 读出：`Held r a b`{.Agda} 说 `r`{.Agda} 含有 `a`{.Agda} 与 `b`{.Agda} 的有序对。这一步对这种读法是通用的。
 <!--ja-->
-再帰的な記述は関係をデータとして受け取る必要があり、`relAt` を直接参照できない。`Held r a b` が必要な解釈を与える。すなわち、`r` が `a,b` の順序対を含むとき、かつそのときに限り、`r` は `a` を `b` に関係付ける。
+**定義** (`Held`{.Agda}) メタ理論の関係は集合 `r`{.Agda} から読まれる。`Held r a b`{.Agda} は、`r`{.Agda} が `a`{.Agda} と `b`{.Agda} の順序対を含むことを述べる。この一段階は、この読み方について一般的である。
 <!--/-->
 
 ```agda
-Held : S → V ℓ → V ℓ → hProp (ℓ-suc ℓ)
-Held r a b = pr a b ∈ r .fst
+Held : S → V♯ → V♯ → hProp (ℓ-suc ℓ)
+Held r a b = (pr a b ∈ r .fst) .fst
 ```
 
 <!--en-->
-One recursive step first seeks an `∈`-maximal member `c` of the current index. When that index is the successor numeral `# (suc n)`, this member is its predecessor `# n`; at zero no such member exists. Consequently the relation defined by the step has no members at zero, without requiring a separate base formula.
+**Definition** (`RelBodyAt`{.Agda}) The formula `RelBodyAt z b f`{.Agda} describes the candidate at `z`{.Agda} from the index at `b`{.Agda} and the approximation at `f`{.Agda}, and its definition is opaque. The outer existential chooses `c`{.Agda}, which must belong to the index.
 <!--zh-->
-一次递归步骤先寻找当前索引的一个 `∈`-极大元素 `c`。当该索引是后继数码 `# (suc n)` 时，这个元素就是其前驱 `# n`；在零处则不存在这样的元素。因此，该步骤所定义的关系在零处没有元素，而无须另写基例公式。
+**定义** (`RelBodyAt`{.Agda}) 公式 `RelBodyAt z b f`{.Agda} 由 `b`{.Agda} 处的下标和 `f`{.Agda} 处的逼近描述 `z`{.Agda} 处的候选条目，它的定义是不透明的。最外侧的存在量词选出 `c`{.Agda}，它必须属于下标。
 <!--ja-->
-一回の再帰ステップでは、まず現在の添字の `∈` に関する最大要素 `c` を探する。その添字が後続数項 `# (suc n)` なら、この要素は直前の数項 `# n` である。零ではそのような要素が存在しないため、別の基底論理式を置かなくても、ステップが定める関係には要素がない。
+**定義** (`RelBodyAt`{.Agda}) 論理式 `RelBodyAt z b f`{.Agda} は、`b`{.Agda} の添字と `f`{.Agda} の近似から `z`{.Agda} の候補を記述し、その定義は不透明である。最も外側の存在量化子が `c`{.Agda} を選び、これは添字に属さなければならない。
 <!--/-->
 
 ```agda
 opaque
- RelBodyAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
- RelBodyAt z b f =
-   ∃̇ ( (var zero ∈̇ var (suc b))
-     ∧̇ ( ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero))
+  RelBodyAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
+  RelBodyAt z b f =
+    ∃̇ ( (var zero ∈̇ var (suc b))
 ```
 
 <!--en-->
-Having found `c`, the formula reads from the approximation the relation stored at `c`. The hierarchy graph identifies the stages `Lset (c .fst)` and `Lset` of the current index, and the two candidate endpoints range over the latter. These stages become finite stages only when the current index is identified with a numeral.
+It must also be maximal: no member `d`{.Agda} of the index has `c`{.Agda} as a member. The bounded universal quantifier ranges over the index at `suc b`{.Agda}, and `c`{.Agda} sits at `suc zero`{.Agda} under it.
 <!--zh-->
-找到 `c` 后，公式从逼近中读取在 `c` 处记录的关系。层级图识别出 `Lset (c .fst)` 以及当前索引所确定的 `Lset` 层，两个候选端点都在后一层中取值。只有当当前索引被认同为数码时，这些层才是有穷层。
+它还必须是极大的：下标的任何元素 `d`{.Agda} 都不以 `c`{.Agda} 为元素。有界全称量词遍历位于 `suc b`{.Agda} 的下标，在它之下 `c`{.Agda} 位于 `suc zero`{.Agda}。
 <!--ja-->
-`c` が得られると、論理式は近似から `c` に記録された関係を読み取る。階層のグラフは `Lset (c .fst)` と現在の添字における `Lset` を同定し、二つの候補となる端点は後者の中を動く。現在の添字が数項と同定されたときに限って、これらは有限段階になる。
+さらに、それは極大でなければならない。添字のどの要素 `d`{.Agda} も `c`{.Agda} を要素にもたない。有界全称量化子は `suc b`{.Agda} にある添字の上を動き、その下で `c`{.Agda} は `suc zero`{.Agda} にある。
 <!--/-->
 
 ```agda
-       ∧̇ ∃̇ ( appAt (sh2 f) (suc zero) zero
-            ∧̇ ∃̇ ( LsetGraphAt zero (suc (suc zero))
-                 ∧̇ ∃̇ ( LsetGraphAt zero (sh4 b)
-                      ∧̇ ∃̇∈ (var zero)
-                           ( ∃̇∈ (var (suc zero))
+      ∧̇ ( ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero))
 ```
 
 <!--en-->
-The innermost clauses require the candidate entry to be the ordered pair of those endpoints and compare them by `PrecedesAt` over the predecessor stage, using the relation recovered from the approximation. Thus the formula describes the recursive successor step without naming any particular `relAt n`.
+A second existential reads the relation `r`{.Agda} that the approximation records at `c`{.Agda}: the pair of `c`{.Agda} and `r`{.Agda} belongs to the set at `f`{.Agda}, which has moved to `sh2 f`{.Agda}, by `appAt`{.Agda}.
 <!--zh-->
-最内层子句要求候选条目是两个端点的有序对，并使用从逼近读出的关系，在前一层上以 `PrecedesAt` 比较它们。因此，该公式无需指称任何特定的 `relAt n`，便描述了递归的后继步骤。
+第二个存在量词读取逼近在 `c`{.Agda} 处记录的关系 `r`{.Agda}：`c`{.Agda} 与 `r`{.Agda} 的有序对属于 `f`{.Agda} 处的集合，这个集合已移到 `sh2 f`{.Agda}，由 `appAt`{.Agda} 表达。
 <!--ja-->
-最も内側の節は、候補の項目が二端点の順序対であることを要求し、近似から読み出した関係を使って、直前の段階上で `PrecedesAt` により両者を比較する。こうして、特定の `relAt n` を名指すことなく再帰の後続ステップを記述する。
+第二の存在量化子は、近似が `c`{.Agda} で記録する関係 `r`{.Agda} を読む。`c`{.Agda} と `r`{.Agda} の順序対が、`sh2 f`{.Agda} に移った `f`{.Agda} の集合に属することを、`appAt`{.Agda} で述べる。
 <!--/-->
 
 ```agda
-                               ( prAtL (sh6 z) (suc zero) zero
-                               ∧̇ PrecedesAt (suc (suc (suc (suc zero))))
-                                             (suc (suc (suc zero)))
-                                             (suc zero) zero ) ) ) ) ) ) )
+        ∧̇ ∃̇ ( appAt (sh2 f) (suc zero) zero
 ```
 
 <!--en-->
-`StepOf` is the meta-level meaning of this formula. It chooses four model elements: a candidate maximal member `c` of the current index, the relation value `r` recorded there, and the endpoints `x,y`; the candidate entry `zv` is already an argument of the predicate. Only after the current index is identified with a numeral will `c` be identified with its predecessor numeral.
+Two more existentials name the stages involved, through the graph formula `LsetGraphAt`{.Agda} of the constructible hierarchy: `A`{.Agda} is the stage at `c`{.Agda}, and `A'`{.Agda} is the stage at the index, which has moved to `sh4 b`{.Agda} under four binders.
 <!--zh-->
-`StepOf` 是该公式在元层面的含义。它选择四个模型元素：当前索引的候选极大元素 `c`、在那里记录的关系值 `r`，以及端点 `x,y`；候选条目 `zv` 已经是谓词的参数。只有在当前索引被认同为数码后，`c` 才会被认同为它的前驱数码。
+再有两个存在量词通过可构造层级的图公式 `LsetGraphAt`{.Agda} 命名所涉及的两个[层]{.term-ref #stage}：`A`{.Agda} 是 `c`{.Agda} 处的[层]{.term-ref #stage}，`A'`{.Agda} 是下标处的[层]{.term-ref #stage}，下标在四重约束之下移到了 `sh4 b`{.Agda}。
 <!--ja-->
-`StepOf` はこの論理式のメタレベルでの意味である。現在の添字の最大要素となる候補 `c`、そこで記録された関係値 `r`、端点 `x,y` という四つのモデル要素を選ぶ。候補となる項目 `zv` は、すでに述語の引数である。現在の添字が数項と同定されて初めて、`c` はその直前の数項と同定される。
+さらに二つの存在量化子が、構成可能階層のグラフ論理式 `LsetGraphAt`{.Agda} を通して、関わる二つの段階を名指す。`A`{.Agda} は `c`{.Agda} での段階であり、`A'`{.Agda} は添字での段階である。添字は四つの束縛子の下で `sh4 b`{.Agda} に移っている。
 <!--/-->
 
 ```agda
-StepOf : ∀ {n} → Fin n → Fin n → Vec S n → V ℓ → Type (ℓ-suc ℓ)
+             ∧̇ ∃̇ ( LsetGraphAt zero (suc (suc zero))
+                  ∧̇ ∃̇ ( LsetGraphAt zero (sh4 b)
+```
+
+<!--en-->
+Two bounded existentials choose the endpoints `x`{.Agda} and `y`{.Agda} among the members of `A'`{.Agda}, and the candidate at `z`{.Agda}, moved to `sh6 z`{.Agda}, is their ordered pair.
+<!--zh-->
+两个有界存在量词在 `A'`{.Agda} 的元素中选出端点 `x`{.Agda} 与 `y`{.Agda}，位于 `z`{.Agda} 的候选条目 (已移到 `sh6 z`{.Agda}) 是它们的有序对。
+<!--ja-->
+二つの有界存在量化子が、`A'`{.Agda} の要素の中から端点 `x`{.Agda} と `y`{.Agda} を選ぶ。`z`{.Agda} にある候補は `sh6 z`{.Agda} に移っており、それがこの二つの順序対である。
+<!--/-->
+
+```agda
+                       ∧̇ ∃̇∈ (var zero)
+                            ( ∃̇∈ (var (suc zero))
+                                ( prAtL (sh6 z) (suc zero) zero
+```
+
+<!--en-->
+The last clause is `PrecedesAt`{.Agda}: `x`{.Agda} precedes `y`{.Agda} over `A`{.Agda}, the stage at `c`{.Agda}, for the relation stored at `r`{.Agda}.
+<!--zh-->
+最后一个子句是 `PrecedesAt`{.Agda}：`x`{.Agda} 在 `A`{.Agda}，即 `c`{.Agda} 处的[层]{.term-ref #stage}上，按存放在 `r`{.Agda} 处的关系先于 `y`{.Agda}。
+<!--ja-->
+最後の節は `PrecedesAt`{.Agda} である。`x`{.Agda} は、`c`{.Agda} での段階である `A`{.Agda} の上で、`r`{.Agda} に保存された関係に関して `y`{.Agda} に先行する。
+<!--/-->
+
+```agda
+                                ∧̇ PrecedesAt (suc (suc (suc (suc zero))))
+                                              (suc (suc (suc zero)))
+                                              (suc zero) zero ) ) ) ) ) ) )
+```
+
+<!--en-->
+**Definition** (`StepOf`{.Agda}) The type `StepOf b f γ x`{.Agda} is the meaning of the formula in the metatheory, for a candidate `x`{.Agda}. It chooses `c`{.Agda}, `r`{.Agda}, `x`{.Agda} and `y`{.Agda} as elements of `S`{.Agda}, with `c`{.Agda} in the index.
+<!--zh-->
+**定义** (`StepOf`{.Agda}) 类型 `StepOf b f γ x`{.Agda} 是这条公式对候选条目 `x`{.Agda} 在元理论中的含义。它选出 `S`{.Agda} 的元素 `c`{.Agda}、`r`{.Agda}、`x`{.Agda} 与 `y`{.Agda}，其中 `c`{.Agda} 属于下标。
+<!--ja-->
+**定義** (`StepOf`{.Agda}) 型 `StepOf b f γ x`{.Agda} は、候補 `x`{.Agda} について、この論理式のメタ理論での意味である。`S`{.Agda} の要素 `c`{.Agda}、`r`{.Agda}、`x`{.Agda}、`y`{.Agda} を選び、`c`{.Agda} は添字に属する。
+<!--/-->
+
+```agda
+StepOf : ∀ {n} → Fin n → Fin n → Vec S n → V♯ → Type (ℓ-suc ℓ)
 StepOf b f γ zv =
   Σ[ c ∶ S ] Σ[ r ∶ S ] Σ[ x ∶ S ] Σ[ y ∶ S ]
-    ( ⟨ c .fst ∈ (lookup b γ) .fst ⟩
-    × ( ((d : S) → ⟨ d .fst ∈ (lookup b γ) .fst ⟩ → ⟨ c .fst ∈ d .fst ⟩ → ⊥₀)
+    ( c .fst ∈ᵗ (lookup b γ) .fst
 ```
 
 <!--en-->
-The accompanying conditions say that `c` belongs to the current index and is `∈`-maximal there, the approximation records `r` at `c`, both endpoints lie in the hierarchy stage indexed by the current value, `zv` is their ordered pair, and `precedes (Held r)` compares them over `Lset (c .fst)`. These are the mathematical data needed for one step; finiteness enters later from the numeral equation.
+The element `c`{.Agda} is maximal in the index, the pair of `c`{.Agda} and `r`{.Agda} belongs to the approximation, and both endpoints lie in the stage at the index.
 <!--zh-->
-附带条件断言：`c` 属于当前索引并且在其中为 `∈`-极大元；逼近在 `c` 处记录 `r`；两个端点都属于当前取值所索引的层级阶段；`zv` 是它们的有序对；并且 `precedes (Held r)` 在 `Lset (c .fst)` 上比较它们。这些正是一次递归步骤所需的数学数据；有穷性要到后面才由数码等式给出。
+元素 `c`{.Agda} 在下标中是极大的，`c`{.Agda} 与 `r`{.Agda} 的有序对属于逼近，两个端点都属于下标处的[层]{.term-ref #stage}。
 <!--ja-->
-付随する条件は、`c` が現在の添字に属してそこで `∈` に関する最大要素であること、近似が `c` で `r` を記録すること、二端点が現在の値で添字づけられた階層の段階に属すること、`zv` がその順序対であること、そして `precedes (Held r)` が `Lset (c .fst)` 上で二端点を比較することを述べる。これは一回の再帰ステップに必要な数学的データであり、有限性は後で数項の等式から得られる。
+要素 `c`{.Agda} は添字の中で極大であり、`c`{.Agda} と `r`{.Agda} の順序対は近似に属し、両方の端点は添字での段階に属する。
 <!--/-->
 
 ```agda
-      × ( ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
-        × ( ⟨ x .fst ∈ Lset ((lookup b γ) .fst) ⟩
-          × ( ⟨ y .fst ∈ Lset ((lookup b γ) .fst) ⟩
+    × ( ((d : S) → d .fst ∈ᵗ (lookup b γ) .fst → c .fst ∈ᵗ d .fst → ⊥₀)
+      × ( pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
+        × ( x .fst ∈ᵗ Lset ((lookup b γ) .fst)
+          × ( y .fst ∈ᵗ Lset ((lookup b γ) .fst)
+```
+
+<!--en-->
+Finally the candidate is the ordered pair of the endpoints, and they compare by `precedes`{.Agda} over the stage at `c`{.Agda}, for the relation that `r`{.Agda} holds.
+<!--zh-->
+最后，候选条目是两个端点的有序对，它们在 `c`{.Agda} 处的[层]{.term-ref #stage}上按 `r`{.Agda} 所持有的关系用 `precedes`{.Agda} 比较。
+<!--ja-->
+最後に、候補は端点の順序対であり、端点は `c`{.Agda} での段階の上で、`r`{.Agda} が保持する関係に関する `precedes`{.Agda} によって比べられる。
+<!--/-->
+
+```agda
             × ( (zv ≡ pr (x .fst) (y .fst))
               × ⟨ precedes (Held r) (Lset (c .fst)) (x .fst) (y .fst) ⟩ ) ) ) ) ) )
 ```
 
 <!--en-->
-The semantic correspondence is now proved for arbitrary variables `z,b,f` and an arbitrary environment. The assumption that `lookup b γ` carries an ordinal is used to identify the stages described by the hierarchy graph with the corresponding `Lset` values.
+The next lemmas show that `RelBodyAt`{.Agda} means `StepOf`{.Agda}, in both directions. The formula has six nested existentials, so the reading has six layers, and the module fixes the positions `z`{.Agda}, `b`{.Agda}, `f`{.Agda}, an environment `γ`{.Agda} and the hypothesis `ob`{.Agda} that the entry at `b`{.Agda} is an ordinal. The hypothesis is needed to identify the stages that the graph formulas describe with the stages `Lset c`{.Agda} and `Lset b`{.Agda}.
 <!--zh-->
-下面对任意变元 `z,b,f` 与任意环境证明语义对应。关于 `lookup b γ` 的底层集合为序数这一假设，用于把层级图描述的各阶段认同为相应的 `Lset` 值。
+下面的引理在两个方向上证明 `RelBodyAt`{.Agda} 的含义就是 `StepOf`{.Agda}。公式有六个嵌套的存在量词，所以读取分六重进行；模块固定位置 `z`{.Agda}、`b`{.Agda}、`f`{.Agda}、环境 `γ`{.Agda} 和假设 `ob`{.Agda}，后者说 `b`{.Agda} 处的项是序数。这个假设用来把图公式所描述的[层]{.term-ref #stage}与 `Lset c`{.Agda} 和 `Lset b`{.Agda} 等同起来。
 <!--ja-->
-ここから、任意の変数 `z,b,f` と任意の環境について意味論的な対応を示す。`lookup b γ` の台となる集合が順序数であるという仮定は、階層グラフが記述する段階を対応する `Lset` の値と同定するために使われる。
+次の補題は、`RelBodyAt`{.Agda} の意味が `StepOf`{.Agda} であることを両方向で示す。論理式には六つの入れ子の存在量化子があるので、読解も六つの段に分かれる。モジュールは位置 `z`{.Agda}、`b`{.Agda}、`f`{.Agda}、環境 `γ`{.Agda}、そして `b`{.Agda} の項目が順序数であるという仮定 `ob`{.Agda} を固定する。この仮定は、グラフ論理式が記述する段階を `Lset c`{.Agda} と `Lset b`{.Agda} と同定するのに必要である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1158,92 +1077,100 @@ module _ {n : ℕ} (z b f : Fin n) (γ : Vec S n)
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Reading the formula goes from the inside out, and each quantifier gets a type that collects the data it provides together with a sheaf existential of the data of the quantifiers inside it. The innermost clauses are the pair and the comparison. The type `Body c r A A' x y`{.Agda} states both in the environment `y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ`{.Agda}.
+<!--zh-->
+公式的读取从内向外进行，每个量词得到一个类型，它收集该量词提供的数据，以及其内各量词的数据所构成的层化存在量化。最内侧的子句是有序对与比较。类型 `Body c r A A' x y`{.Agda} 在环境 `y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ`{.Agda} 中陈述这两者。
+<!--ja-->
+論理式の読解は内側から外側へ進み、各量化子に、それが与えるデータと、その内側の量化子の層化存在量化の下にあるデータを集める型が与えられる。最も内側の節は順序対と比較である。型 `Body c r A A' x y`{.Agda} は、環境 `y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ`{.Agda} でその両方を述べる。
+<!--/-->
+
 ```agda
   private
     Body : (c r A A' x y : S) → Type (ℓ-suc ℓ)
     Body c r A A' x y =
+        ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
-After the six existential witnesses have extended the environment, the innermost body retains the two decisive facts: the value denoted by `z` is the ordered pair of `x,y`, and those endpoints satisfy `PrecedesAt` for the recovered stage and relation.
+The comparison is `PrecedesAt`{.Agda} at the positions of `r`{.Agda}, `A`{.Agda}, `x`{.Agda} and `y`{.Agda}.
 <!--zh-->
-六个存在见证扩展环境后，最内层公式体保留两项决定性事实：`z` 所指的值是 `x,y` 的有序对，并且这两个端点相对于已恢复的层与关系满足 `PrecedesAt`。
+比较是 `PrecedesAt`{.Agda} 在 `r`{.Agda}、`A`{.Agda}、`x`{.Agda} 与 `y`{.Agda} 的位置上的实例。
 <!--ja-->
-六つの存在証人が環境を拡張した後、最も内側の本体には二つの決定的な事実が残る。`z` が指す値が `x,y` の順序対であることと、復元された段階と関係について二端点が `PrecedesAt` を満たすことである。
+比較は、`r`{.Agda}、`A`{.Agda}、`x`{.Agda}、`y`{.Agda} の位置での `PrecedesAt`{.Agda} である。
 <!--/-->
 
 ```agda
-        ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩
       × ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
           ⊨ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
-                       (suc zero) zero ⟩
+                       (suc zero) zero ⟩♯
 ```
 
 <!--en-->
-For a fixed first endpoint `x`, `AtY` packages the remaining endpoint `y`, its membership in the current stage, and the two innermost facts. This type mirrors one layer of the formula's nested existential reading.
+The quantifier for `y`{.Agda} adds the membership of `y`{.Agda} in `A'`{.Agda}.
 <!--zh-->
-固定第一个端点 `x` 后，`AtY` 封装余下端点 `y`、它属于当前层的证明，以及最内层的两项事实。这个类型对应公式嵌套存在读法中的一层。
+`y`{.Agda} 的量词再加上 `y`{.Agda} 属于 `A'`{.Agda}。
 <!--ja-->
-第一の端点 `x` を固定すると、`AtY` は残る端点 `y`、その現在の段階への所属、そして最も内側の二つの事実をまとめる。この型は、論理式の入れ子になった存在の読みの一層に対応する。
+`y`{.Agda} の量化子は、`y`{.Agda} が `A'`{.Agda} に属することを加える。
 <!--/-->
 
 ```agda
     AtY : (c r A A' x : S) → Type (ℓ-suc ℓ)
-    AtY c r A A' x = Σ[ y ∶ S ] (⟨ y .fst ∈ A' .fst ⟩ × Body c r A A' x y)
+    AtY c r A A' x = Σ[ y ∶ S ] ((y .fst ∈ᵗ A' .fst) × Body c r A A' x y)
 ```
 
 <!--en-->
-`MaxOf c` expresses maximality in the membership order: if `d` also belongs to the current index, then `c ∈ d` is impossible. Together with `c` belonging to the index, this makes `c` membership-maximal. For a successor numeral it is the predecessor, while at zero the membership premise for `c` already has no witness.
+Maximality is a function into falsity: no `d`{.Agda} in the index contains `c`{.Agda}.
 <!--zh-->
-`MaxOf c` 用成员关系序表达极大性：若 `d` 也属于当前索引，则 `c ∈ d` 不可能成立。再结合 `c` 属于该索引，便知 `c` 是成员关系序下的极大元。对后继数码而言，它就是前驱；在零处，`c` 的成员关系前提本身已经没有见证。
+极大性是一个指向假的函数：下标中没有 `d`{.Agda} 含有 `c`{.Agda}。
 <!--ja-->
-`MaxOf c` は所属順序での最大性を表す。`d` も現在の添字に属するなら、`c ∈ d` は不可能である。`c` 自身が添字に属することと合わせると、`c` は所属順序で最大になる。後続数項では直前の数項であり、零では `c` の所属という前提の時点ですでに証人がない。
+極大性は偽への関数である。添字の中に `c`{.Agda} を含む `d`{.Agda} はない。
 <!--/-->
 
 ```agda
     MaxOf : (c : S) → Type (ℓ-suc ℓ)
-    MaxOf c = (d : S) → ⟨ d .fst ∈ (lookup b γ) .fst ⟩ → ⟨ c .fst ∈ d .fst ⟩
+    MaxOf c = (d : S) → d .fst ∈ᵗ (lookup b γ) .fst → c .fst ∈ᵗ d .fst
             → ⊥₀
 ```
 
 <!--en-->
-To turn the formula's witnesses into `StepOf`, the conversion assumes the membership and maximality of `c`, the approximation entry `(c,r)`, equations identifying the predecessor and current stages, and membership of `x` in the current stage. A final `AtY` witness supplies `y` and the two inner facts.
+Given the data from the outer quantifiers, namely the membership of `c`{.Agda} in the index, its maximality, the entry of `c`{.Agda} and `r`{.Agda} in the approximation and the identifications of `A`{.Agda} and `A'`{.Agda} with the stages `Lset c`{.Agda} and `Lset b`{.Agda}, the helper `atY`{.Agda} turns a witness of `AtY`{.Agda} into the type `StepOf`{.Agda}.
 <!--zh-->
-为了把公式见证转成 `StepOf`，该转换假设 `c` 的成员关系与极大性、逼近条目 `(c,r)`、认同前一层与当前层的等式，以及 `x` 属于当前层。最后一份 `AtY` 见证供应 `y` 与两项内层事实。
+给定外侧量词提供的数据，即 `c`{.Agda} 属于下标、它的极大性、`c`{.Agda} 与 `r`{.Agda} 在逼近中的表项，以及 `A`{.Agda} 与 `A'`{.Agda} 与[层]{.term-ref #stage} `Lset c`{.Agda} 和 `Lset b`{.Agda} 的等同，辅助函数 `atY`{.Agda} 把 `AtY`{.Agda} 的一个见证变成类型 `StepOf`{.Agda}。
 <!--ja-->
-論理式の証人を `StepOf` へ変換するため、`c` の所属と最大性、近似の項目 `(c,r)`、直前および現在の段階を同定する等式、そして `x` の現在の段階への所属を仮定する。最後の `AtY` の証人が `y` と二つの内側の事実を与える。
+外側の量化子から与えられるデータ、すなわち `c`{.Agda} が添字に属すること、その極大性、近似の中の `c`{.Agda} と `r`{.Agda} の項目、そして `A`{.Agda} と `A'`{.Agda} が段階 `Lset c`{.Agda} と `Lset b`{.Agda} に等しいという同定が与えられたとき、補助関数 `atY`{.Agda} は `AtY`{.Agda} の証人を型 `StepOf`{.Agda} に変える。
 <!--/-->
 
 ```agda
-    atY : (c r A A' x : S) → ⟨ c .fst ∈ (lookup b γ) .fst ⟩ → MaxOf c
-        → ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
+    atY : (c r A A' x : S) → c .fst ∈ᵗ (lookup b γ) .fst → MaxOf c
+        → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
         → A .fst ≡ Lset (c .fst) → A' .fst ≡ Lset ((lookup b γ) .fst)
-        → ⟨ x .fst ∈ A' .fst ⟩
+        → x .fst ∈ᵗ A' .fst
         → AtY c r A A' x → StepOf b f γ ((lookup z γ) .fst)
 ```
 
 <!--en-->
-The stage equation converts the formula's memberships of `x,y` into memberships in `Lset (lookup b γ)`, as required by `StepOf`. The pair equation and the host-level `precedes` comparison are then supplied by the two adequacy arguments below.
+The stage equation `qA'`{.Agda} turns the memberships of `x`{.Agda} and `y`{.Agda} in `A'`{.Agda} into memberships in `Lset b`{.Agda}, as `StepOf`{.Agda} requires. The pair equation and the comparison come from the two helpers below.
 <!--zh-->
-层等式把公式中 `x,y` 的成员关系转换成 `Lset (lookup b γ)` 中的成员关系，正好符合 `StepOf` 的要求。配对等式与宿主层 `precedes` 比较随后由下面两项充分性论证给出。
+[层]{.term-ref #stage}的等式 `qA'`{.Agda} 把 `x`{.Agda} 与 `y`{.Agda} 属于 `A'`{.Agda} 化为属于 `Lset b`{.Agda}，这正是 `StepOf`{.Agda} 所要求的。有序对的等式和比较来自下面的两个辅助定义。
 <!--ja-->
-段階の等式は、論理式における `x,y` の所属を `Lset (lookup b γ)` への所属へ変換し、`StepOf` の要求に合わせる。順序対の等式とホスト側の `precedes` 比較は、続く二つの妥当性の議論から得られる。
+段階の等式 `qA'`{.Agda} は、`x`{.Agda} と `y`{.Agda} が `A'`{.Agda} に属することを `Lset b`{.Agda} への所属に変え、これは `StepOf`{.Agda} の要求どおりである。順序対の等式と比較は、以下の二つの補助定義から来る。
 <!--/-->
 
 ```agda
     atY c r A A' x c∈ cmax hf qA qA' x∈ (y , (y∈ , (hpr , hprec))) =
       c , (r , (x , (y , (c∈ , (cmax , (hf
-        , ( subst (λ t → ⟨ x .fst ∈ t ⟩) qA' x∈
-          , ( subst (λ t → ⟨ y .fst ∈ t ⟩) qA' y∈
+        , ( subst (λ t → x .fst ∈ᵗ t) qA' x∈
+          , ( subst (λ t → y .fst ∈ᵗ t) qA' y∈
             , (qpair , hprec') ) ) ) ) ) ) ) )
 ```
 
 <!--en-->
-Here the relation variable is interpreted directly as `Held r`, so the representation maps are identities. The `Precedes` bridge can therefore read the object-language comparison without any appeal to the already constructed `relAt` family.
+In `StepOf`{.Agda} the relation is read by `Held r`{.Agda}, which is membership of the pair in `r`{.Agda}. So `Precedes`{.Agda} is instantiated with `Held r`{.Agda}, and both of its laws are the identity.
 <!--zh-->
-这里直接把关系变元解释为 `Held r`，所以两条表示映射都是恒等映射。于是 `Precedes` 桥梁可以读出对象语言比较，而无需诉诸已经构造的 `relAt` 族。
+在 `StepOf`{.Agda} 中，关系由 `Held r`{.Agda} 读出，也就是有序对属于 `r`{.Agda}。所以用 `Held r`{.Agda} 实例化 `Precedes`{.Agda}，它的两条定律都是恒等映射。
 <!--ja-->
-ここでは関係変数を直接 `Held r` と解釈するため、二つの表示写像は恒等写像である。したがって `Precedes` の橋は、すでに構成した `relAt` の族に頼らずに対象言語の比較を読み出せる。
+`StepOf`{.Agda} では関係が `Held r`{.Agda}、すなわち順序対の `r`{.Agda} への所属として読まれる。そこで `Precedes`{.Agda} を `Held r`{.Agda} で具体化すると、その二つの法則は恒等になる。
 <!--/-->
 
 ```agda
@@ -1254,11 +1181,11 @@ Here the relation variable is interpreted directly as `Held r`, so the represent
 ```
 
 <!--en-->
-Reading `PrecedesAt` gives a comparison over the stage object bound in the formula. Its identifying equation transports that carrier to `Lset (c .fst)`, yielding exactly the comparison required in `StepOf`.
+`PrecedesAt-out`{.Agda} reads the comparison over `A`{.Agda}, and `qA`{.Agda} identifies `A`{.Agda} with `Lset c`{.Agda}.
 <!--zh-->
-读出 `PrecedesAt` 得到在公式所绑定层对象上的比较。该层的认同等式把载体搬运到 `Lset (c .fst)`，从而得到 `StepOf` 所要求的比较。
+`PrecedesAt-out`{.Agda} 读出 `A`{.Agda} 上的比较，`qA`{.Agda} 把 `A`{.Agda} 与 `Lset c`{.Agda} 等同起来。
 <!--ja-->
-`PrecedesAt` を読み出すと、論理式で束縛された段階対象上の比較が得られる。その段階を同定する等式によって台を `Lset (c .fst)` へ輸送すると、ちょうど `StepOf` が要求する比較になる。
+`PrecedesAt-out`{.Agda} が `A`{.Agda} の上の比較を読み、`qA`{.Agda} が `A`{.Agda} を `Lset c`{.Agda} と同定する。
 <!--/-->
 
 ```agda
@@ -1268,431 +1195,450 @@ Reading `PrecedesAt` gives a comparison over the stage object bound in the formu
 ```
 
 <!--en-->
-Adequacy of `prAtL` identifies the value denoted by `z` with the ordered pair of the recovered endpoints. This supplies the pair equation in the meta-level step witness.
+The pair equation is the adequacy of `prAtL`{.Agda} applied to the pair clause.
 <!--zh-->
-`prAtL` 的充分性把 `z` 所指的值认同为所恢复两端点的有序对。这便给出元层面步骤见证中的配对等式。
+有序对的等式是 `prAtL`{.Agda} 的充分性作用于有序对子句。
 <!--ja-->
-`prAtL` の妥当性により、`z` が指す値は復元された二端点の順序対と同定される。これがメタレベルのステップ証人に必要な順序対の等式である。
+順序対の等式は、順序対の節に `prAtL`{.Agda} の妥当性を適用したものである。
 <!--/-->
 
 ```agda
       qpair : (lookup z γ) .fst ≡ pr (x .fst) (y .fst)
-      qpair = subst ⟨_⟩
+      qpair = subst ⟨_⟩♯
         (prAtL-adequate (sh6 z) (suc zero) zero
           (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)) hpr
 ```
 
 <!--en-->
-After the first endpoint `x` is exposed, the remaining endpoint is still known only to exist propositionally. `AtX` records exactly this intermediate state: stage membership of `x` together with a propositionally truncated `AtY` witness.
+The quantifier for `x`{.Agda} adds the membership of `x`{.Agda} in `A'`{.Agda} and a sheaf existential of the data for `y`{.Agda}.
 <!--zh-->
-第一个端点 `x` 已经显露后，余下端点仍只在命题意义下存在。`AtX` 正好记录这一中间状态：`x` 的层成员关系，以及经过命题截断的 `AtY` 见证。
+`x`{.Agda} 的量词加上 `x`{.Agda} 属于 `A'`{.Agda}，以及 `y`{.Agda} 的数据所构成的层化存在量化。
 <!--ja-->
-第一の端点 `x` を取り出した後も、残る端点は命題的に存在することしか分からない。`AtX` はこの中間状態、すなわち `x` の段階所属と命題的に切り詰められた `AtY` の証人を記録する。
+`x`{.Agda} の量化子は、`x`{.Agda} が `A'`{.Agda} に属することと、`y`{.Agda} のデータの層化存在量化を加える。
 <!--/-->
 
 ```agda
     AtX : (c r A A' : S) → Type (ℓ-suc ℓ)
-    AtX c r A A' = Σ[ x ∶ S ] (⟨ x .fst ∈ A' .fst ⟩ × ∥ AtY c r A A' x ∥₁)
+    AtX c r A A' = Σ[ x ∶ S ] ((x .fst ∈ᵗ A' .fst) × ∥ AtY c r A A' x ∥♯[ ℓ ])
 ```
 
 <!--en-->
-Because the desired conclusion is itself propositionally truncated, the hidden `y` witness may be used without choosing it outside the proposition. Mapping the pointwise conversion over that truncation preserves precisely the amount of existence supplied by the formula.
+The helper `atX`{.Agda} reads this quantifier. It takes the same data as `atY`{.Agda} and a witness of `AtX`{.Agda}.
 <!--zh-->
-由于目标结论本身也经过命题截断，可以使用隐藏的 `y` 见证，而不把它作为选定资料带出命题。把逐点转换映射过该截断，恰好保留公式所供应的存在强度。
+辅助函数 `atX`{.Agda} 读取这个量词。它接收与 `atY`{.Agda} 相同的数据和 `AtX`{.Agda} 的一个见证。
 <!--ja-->
-目的の結論自体も命題的に切り詰められているため、隠された `y` の証人を命題の外で選ぶことなく利用できる。その切り詰めの上で各点の変換を写すことで、論理式が与える存在の強さをそのまま保つ。
+補助関数 `atX`{.Agda} はこの量化子を読む。`atY`{.Agda} と同じデータと `AtX`{.Agda} の証人を受け取る。
 <!--/-->
 
 ```agda
-    atX : (c r A A' : S) → ⟨ c .fst ∈ (lookup b γ) .fst ⟩ → MaxOf c
-        → ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
+    atX : (c r A A' : S) → c .fst ∈ᵗ (lookup b γ) .fst → MaxOf c
+        → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
         → A .fst ≡ Lset (c .fst) → A' .fst ≡ Lset ((lookup b γ) .fst)
-        → AtX c r A A' → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
-    atX c r A A' c∈ cmax hf qA qA' (x , (x∈ , hy)) =
+        → AtX c r A A' → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The inner conversion assembles one explicit `StepOf` witness from the recovered data, and `map₁` places it back under propositional truncation. This finishes the outward semantic reading without producing a canonical predecessor or endpoint witness.
+Because the target is itself a sheaf existential, the hidden `y`{.Agda} is used without being chosen: `map♯`{.Agda} applies `atY`{.Agda} under it.
 <!--zh-->
-内层转换由恢复出的资料装配一份显式 `StepOf` 见证，`map₁` 再把它放回命题截断之下。由此完成向外的语义读法，同时不产生规范的前驱或端点见证。
+因为目标本身是层化存在量化，隐藏的 `y`{.Agda} 无须被选定就可使用：`map♯`{.Agda} 在其下应用 `atY`{.Agda}。
 <!--ja-->
-内側の変換は復元したデータから明示的な `StepOf` の証人を一つ組み立て、`map₁` がそれを命題的切り詰めの下へ戻す。これで、標準的な直前要素や端点の証人を作ることなく、外向きの意味論的な読みが完了する。
+目標自身が層化存在量化なので、隠れた `y`{.Agda} は選ばれずに使える。`map♯`{.Agda} がその下で `atY`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-      map₁ (atY c r A A' x c∈ cmax hf qA qA' x∈) hy
+    atX c r A A' c∈ cmax hf qA qA' (x , (x∈ , hy)) =
+      map♯ (atY c r A A' x c∈ cmax hf qA qA' x∈) hy
 ```
 
 <!--en-->
-After the stage at `c` has been recovered, the remaining inner quantifiers identify the stage at the current index. `AtA'` packages a constructible set `A'`, evidence that it satisfies the stage graph there, and the propositionally truncated existence of the still deeper witnesses `x` and `y`. The truncation retains their existence without selecting a distinguished pair of witnesses.
+The quantifier for `A'`{.Agda} adds the graph clause saying that `A'`{.Agda} is the stage at the index, and a sheaf existential of the data for `x`{.Agda}.
 <!--zh-->
-找回 `c` 所索引的层之后，余下的内层量词要识别当前索引所索引的层。`AtA'` 打包一个可构造集合 `A'`、它在该处满足层图的证据，以及更内层见证 `x` 与 `y` 的命题截断存在。命题截断保留见证存在这一事实，却不选出一对规范见证。
+`A'`{.Agda} 的量词加上图子句，说 `A'`{.Agda} 是下标处的[层]{.term-ref #stage}，以及 `x`{.Agda} 的数据所构成的层化存在量化。
 <!--ja-->
-`c` が添字づける段階を復元した後、残る内側の量化は現在の添字が指す段階を同定する。`AtA'` は、構成可能集合 `A'`、それがそこで段階のグラフを満たす証拠、さらに内側にある証人 `x` と `y` の命題的に切り詰められた存在をまとめる。この切り詰めは証人の存在を保つが、特定の証人の対を選ばない。
+`A'`{.Agda} の量化子は、`A'`{.Agda} が添字での段階であると述べるグラフの節と、`x`{.Agda} のデータの層化存在量化を加える。
 <!--/-->
 
 ```agda
     AtA' : (c r A : S) → Type (ℓ-suc ℓ)
     AtA' c r A = Σ[ A' ∶ S ]
-      ( ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩
-      × ∥ AtX c r A A' ∥₁ )
+      ( ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩♯
+      × ∥ AtX c r A A' ∥♯[ ℓ ] )
 ```
 
 <!--en-->
-To continue from `A'`, the argument keeps the information already obtained about `c`, the table entry `(c,r)`, and the identification of `A` with the stage at `c`. It remains to identify `A'` with the stage at the current ordinal index before the witnesses hidden in `AtX` can be interpreted as a semantic step.
+The helper `atA'`{.Agda} reads this quantifier. It takes the data of the outer quantifiers and a witness of `AtA'`{.Agda}, and returns the step under a sheaf existential.
 <!--zh-->
-要从 `A'` 继续，论证保留已经得到的关于 `c` 的信息、表中的条目 `(c,r)`，以及 `A` 与 `c` 所索引之层的同一视。在把 `AtX` 中隐藏的见证解释为语义步进之前，还须把 `A'` 识别为当前序数索引所索引的层。
+辅助函数 `atA'`{.Agda} 读取这个量词。它接收外侧量词的数据和 `AtA'`{.Agda} 的一个见证，在层化存在量化之下返回这一步。
 <!--ja-->
-`A'` から先へ進むため、論証はすでに得られた `c` の情報、表の項目 `(c,r)`、そして `A` と `c` が添字づける段階との同一視を保つ。`AtX` に隠された証人を意味論的な一ステップとして解釈するには、その前に `A'` を現在の順序数添字が指す段階と同定しなければならない。
+補助関数 `atA'`{.Agda} はこの量化子を読む。外側の量化子のデータと `AtA'`{.Agda} の証人を受け取り、層化存在量化の下で一段階を返す。
 <!--/-->
 
 ```agda
-    atA' : (c r A : S) → ⟨ c .fst ∈ (lookup b γ) .fst ⟩ → MaxOf c
-         → ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
+    atA' : (c r A : S) → c .fst ∈ᵗ (lookup b γ) .fst → MaxOf c
+         → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
          → A .fst ≡ Lset (c .fst)
-         → AtA' c r A → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
-    atA' c r A c∈ cmax hf qA (A' , (hg , hx)) =
+         → AtA' c r A → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The stage graph supplies exactly that identification. Its functionality theorem `Lset-only`, applied with the assumed ordinalness of the index, yields `A' .fst ≡ Lset ((lookup b γ) .fst)`; the propositionally truncated `AtX` can then be eliminated into the propositionally truncated step result.
+Once `A'`{.Agda} is identified with the stage at the index, `bind♯`{.Agda} passes to the data for `x`{.Agda}, which `atX`{.Agda} reads.
 <!--zh-->
-层图恰好给出这一同一视。把它的函数性定理 `Lset-only` 用于索引的序数性假设，便得到 `A' .fst ≡ Lset ((lookup b γ) .fst)`；于是可以把命题截断的 `AtX` 消去到命题截断的步进结论中。
+一旦 `A'`{.Agda} 与下标处的[层]{.term-ref #stage}等同，`bind♯`{.Agda} 就转入 `x`{.Agda} 的数据，由 `atX`{.Agda} 读取。
 <!--ja-->
-段階のグラフが、まさにこの同一視を与える。その関数性定理 `Lset-only` に添字の順序数性を適用すると、`A' .fst ≡ Lset ((lookup b γ) .fst)` が得られる。そこで、命題的に切り詰められた `AtX` を、命題的に切り詰められたステップの結論へ除去できる。
+`A'`{.Agda} が添字での段階と同定されれば、`bind♯`{.Agda} が `x`{.Agda} のデータへ進み、それを `atX`{.Agda} が読む。
 <!--/-->
 
 ```agda
-      rec₁ squash₁ (atX c r A A' c∈ cmax hf qA qA') hx
+    atA' c r A c∈ cmax hf qA (A' , (hg , hx)) =
+      bind♯ hx (atX c r A A' c∈ cmax hf qA qA')
       where
+```
+
+<!--en-->
+This step is where the hypothesis `ob`{.Agda} is used. The graph clause for `A'`{.Agda} is single-valued by `Lset-only`{.Agda} when the index is an ordinal, so `A'`{.Agda} is the stage at the index.
+<!--zh-->
+这一步用到假设 `ob`{.Agda}。当下标是序数时，`A'`{.Agda} 的图子句由 `Lset-only`{.Agda} 是单值的，所以 `A'`{.Agda} 就是下标处的[层]{.term-ref #stage}。
+<!--ja-->
+この段階で仮定 `ob`{.Agda} が使われる。添字が順序数のとき、`A'`{.Agda} のグラフの節は `Lset-only`{.Agda} により一価なので、`A'`{.Agda} は添字での段階である。
+<!--/-->
+
+```agda
       qA' : A' .fst ≡ Lset ((lookup b γ) .fst)
       qA' = Lset-only zero (sh4 b) (A' ∷ A ∷ r ∷ c ∷ γ) hg ob
 ```
 
 <!--en-->
-One quantifier farther out, `AtA` performs the analogous task for the stage indexed by `c`. It consists of a constructible set `A` satisfying the appropriate stage graph and the propositionally truncated existence of an `AtA'` continuation.
+The quantifier for `A`{.Agda} adds the graph clause saying that `A`{.Agda} is the stage at `c`{.Agda}, and a sheaf existential of the data for `A'`{.Agda}.
 <!--zh-->
-再向外一层量词，`AtA` 对 `c` 所索引的层完成同样的工作。它由一个满足相应层图的可构造集合 `A`，以及 `AtA'` 后续数据的命题截断存在组成。
+`A`{.Agda} 的量词加上图子句，说 `A`{.Agda} 是 `c`{.Agda} 处的[层]{.term-ref #stage}，以及 `A'`{.Agda} 的数据所构成的层化存在量化。
 <!--ja-->
-量化を一つ外へ戻ると、`AtA` は `c` が添字づける段階について同じ役割を果たす。これは、対応する段階のグラフを満たす構成可能集合 `A` と、続きとなる `AtA'` の命題的に切り詰められた存在からなる。
+`A`{.Agda} の量化子は、`A`{.Agda} が `c`{.Agda} での段階であると述べるグラフの節と、`A'`{.Agda} のデータの層化存在量化を加える。
 <!--/-->
 
 ```agda
     AtA : (c r : S) → Type (ℓ-suc ℓ)
     AtA c r = Σ[ A ∶ S ]
-      ( ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩
-      × ∥ AtA' c r A ∥₁ )
+      ( ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩♯
+      × ∥ AtA' c r A ∥♯[ ℓ ] )
 ```
 
 <!--en-->
-Interpreting this layer first requires the equality that tells us which stage `A` is. Once that equality is available, the truncated continuation can be eliminated into the truncated step, just as at the inner layer.
+The helper `atA`{.Agda} reads this quantifier in the same way.
 <!--zh-->
-解释这一层时，首先需要一个等式来说明 `A` 究竟是哪一层。得到该等式后，便可像处理内层时一样，把命题截断的后续数据消去到命题截断的步进中。
+辅助函数 `atA`{.Agda} 以同样的方式读取这个量词。
 <!--ja-->
-この層を解釈するには、まず `A` がどの段階であるかを示す等式が必要である。その等式が得られれば、内側の層と同様に、切り詰められた続きから切り詰められたステップへ除去できる。
+補助関数 `atA`{.Agda} は、この量化子を同じ方法で読む。
 <!--/-->
 
 ```agda
-    atA : (c r : S) → ⟨ c .fst ∈ (lookup b γ) .fst ⟩ → MaxOf c
-        → ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
-        → AtA c r → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
+    atA : (c r : S) → c .fst ∈ᵗ (lookup b γ) .fst → MaxOf c
+        → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
+        → AtA c r → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
+```
+
+<!--en-->
+After the graph clause identifies `A`{.Agda}, `bind♯`{.Agda} passes to the data for `A'`{.Agda}.
+<!--zh-->
+图子句确定 `A`{.Agda} 之后，`bind♯`{.Agda} 转入 `A'`{.Agda} 的数据。
+<!--ja-->
+グラフの節が `A`{.Agda} を確定した後、`bind♯`{.Agda} が `A'`{.Agda} のデータへ進む。
+<!--/-->
+
+```agda
     atA c r c∈ cmax hf (A , (hg , hA')) =
-      rec₁ squash₁ (atA' c r A c∈ cmax hf qA) hA'
+      bind♯ hA' (atA' c r A c∈ cmax hf qA)
+      where
 ```
 
 <!--en-->
-Because `c` belongs to the ordinal denoted by `b`, `mem-ord` shows that `c` is itself an ordinal. Functionality of the stage graph at this ordinal then gives `A .fst ≡ Lset (c .fst)`. No monotonicity of stages is used in this identification.
+Since `c`{.Agda} belongs to the index, which is an ordinal, `c`{.Agda} is an ordinal by `mem-ord`{.Agda}, and `Lset-only`{.Agda} identifies `A`{.Agda} with `Lset c`{.Agda}.
 <!--zh-->
-由于 `c` 属于 `b` 所指的序数，`mem-ord` 表明 `c` 本身也是序数。层图在这个序数处的函数性随即给出 `A .fst ≡ Lset (c .fst)`。这一识别不使用层的单调性。
+由于 `c`{.Agda} 属于下标，而下标是序数，由 `mem-ord`{.Agda} 知 `c`{.Agda} 是序数，`Lset-only`{.Agda} 把 `A`{.Agda} 与 `Lset c`{.Agda} 等同起来。
 <!--ja-->
-`c` は `b` が指す順序数に属するので、`mem-ord` により `c` 自身も順序数である。この順序数における段階のグラフの関数性から、`A .fst ≡ Lset (c .fst)` が得られる。この同定に段階の単調性は使わない。
+`c`{.Agda} は順序数である添字に属するので、`mem-ord`{.Agda} により `c`{.Agda} は順序数であり、`Lset-only`{.Agda} が `A`{.Agda} を `Lset c`{.Agda} と同定する。
 <!--/-->
 
 ```agda
-      where
       qA : A .fst ≡ Lset (c .fst)
       qA = Lset-only zero (suc (suc zero)) (A ∷ r ∷ c ∷ γ) hg
         (mem-ord {A = (lookup b γ) .fst} ob (c .fst) c∈)
 ```
 
 <!--en-->
-The next outer witness is the relation stored by the approximation at `c`. `AtR` records a constructible set `r`, satisfaction of the application formula that says the table contains the entry `(c,r)`, and the propositionally truncated continuation that reconstructs the two required stages.
+The quantifier for `r`{.Agda} adds the application clause saying that the pair of `c`{.Agda} and `r`{.Agda} belongs to the approximation, and a sheaf existential of the data for `A`{.Agda}.
 <!--zh-->
-再外一层的见证是逼近表在 `c` 处记录的关系。`AtR` 记录一个可构造集合 `r`、应用公式的满足证据，此公式表示表中含有条目 `(c,r)`，以及用于重建所需两层的后续数据之命题截断。
+`r`{.Agda} 的量词加上应用子句，说 `c`{.Agda} 与 `r`{.Agda} 的有序对属于逼近，以及 `A`{.Agda} 的数据所构成的层化存在量化。
 <!--ja-->
-さらに外側の証人は、近似表が `c` に記録する関係である。`AtR` は、構成可能集合 `r`、表が項目 `(c,r)` を含むことを述べる適用論理式の充足、そして必要な二つの段階を復元する続きの命題的切り詰めを記録する。
+`r`{.Agda} の量化子は、`c`{.Agda} と `r`{.Agda} の順序対が近似に属すると述べる適用の節と、`A`{.Agda} のデータの層化存在量化を加える。
 <!--/-->
 
 ```agda
     AtR : (c : S) → Type (ℓ-suc ℓ)
     AtR c = Σ[ r ∶ S ]
-      ( ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩ × ∥ AtA c r ∥₁ )
+      ( ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩♯ × ∥ AtA c r ∥♯[ ℓ ] )
 ```
 
 <!--en-->
-The adequacy of `appAt` converts its satisfaction judgment into the ambient membership statement for the ordered pair `(c,r)`. With this table entry available, the truncated `AtA` continuation may be eliminated into the truncated semantic step.
+The helper `atR`{.Agda} reads this quantifier, and `bind♯`{.Agda} passes to the data for `A`{.Agda}.
 <!--zh-->
-`appAt` 的充分性把它的满足判断转换成有序对 `(c,r)` 的周遭成员关系陈述。有了这个表中条目，就可以把命题截断的 `AtA` 后续数据消去到命题截断的语义步进中。
+辅助函数 `atR`{.Agda} 读取这个量词，`bind♯`{.Agda} 转入 `A`{.Agda} 的数据。
 <!--ja-->
-`appAt` の妥当性は、その充足判断を順序対 `(c,r)` についての周囲の所属命題へ変換する。この表の項目が得られると、命題的に切り詰められた `AtA` の続きから、命題的に切り詰められた意味論的ステップへ除去できる。
+補助関数 `atR`{.Agda} はこの量化子を読み、`bind♯`{.Agda} が `A`{.Agda} のデータへ進む。
 <!--/-->
 
 ```agda
-    atR : (c : S) → ⟨ c .fst ∈ (lookup b γ) .fst ⟩ → MaxOf c
-        → AtR c → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
-    atR c c∈ cmax (r , (happ , hA)) = rec₁ squash₁ (atA c r c∈ cmax hf) hA
+    atR : (c : S) → c .fst ∈ᵗ (lookup b γ) .fst → MaxOf c
+        → AtR c → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
+    atR c c∈ cmax (r , (happ , hA)) = bind♯ hA (atA c r c∈ cmax hf)
+```
+
+<!--en-->
+The adequacy of `appAt`{.Agda} turns the application clause into the membership `hf`{.Agda} of the pair in the approximation, which is the form `StepOf`{.Agda} uses.
+<!--zh-->
+`appAt`{.Agda} 的充分性把应用子句化为有序对属于逼近的成员关系 `hf`{.Agda}，这正是 `StepOf`{.Agda} 所用的形式。
+<!--ja-->
+`appAt`{.Agda} の妥当性は、適用の節を、順序対が近似に属するという所属 `hf`{.Agda} に変える。これは `StepOf`{.Agda} が使う形である。
+<!--/-->
+
+```agda
       where
-      hf : ⟨ pr (c .fst) (r .fst) ∈ (lookup f γ) .fst ⟩
+      hf : pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
+      hf = subst ⟨_⟩♯ (appAt-adequate (sh2 f) (suc zero) zero (r ∷ c ∷ γ)) happ
 ```
 
 <!--en-->
-Concretely, the recovered fact is `pr (c .fst) (r .fst) ∈ (lookup f γ) .fst`. This is the meta-level form needed by `StepOf`: the approximation denoted by `f` assigns relation `r` to index `c`.
+The outermost quantifier chooses `c`{.Agda} with its membership in the index, its maximality, and a sheaf existential of the data for `r`{.Agda}.
 <!--zh-->
-具体而言，恢复出的事实是 `pr (c .fst) (r .fst) ∈ (lookup f γ) .fst`。这正是 `StepOf` 所需的元层面形式：`f` 所指的逼近把关系 `r` 赋给索引 `c`。
+最外侧的量词选出 `c`{.Agda}，连同它属于下标的证明、它的极大性，以及 `r`{.Agda} 的数据所构成的层化存在量化。
 <!--ja-->
-具体的に復元される事実は、`pr (c .fst) (r .fst) ∈ (lookup f γ) .fst` である。これは `StepOf` が必要とするメタレベルの形であり、`f` が指す近似が添字 `c` に関係 `r` を割り当てることを表す。
-<!--/-->
-
-```agda
-      hf = subst ⟨_⟩ (appAt-adequate (sh2 f) (suc zero) zero (r ∷ c ∷ γ)) happ
-```
-
-<!--en-->
-At the outermost layer, `AtC` chooses a member `c` of the ordinal index and asserts that no member `d` of that index lies strictly above it, in the sense `c ∈ d`. Thus `c` is a membership-maximal element of the index. When the index is later identified with a nonzero von Neumann numeral, this condition identifies its predecessor; the remaining truncated component supplies the relation and stage data.
-<!--zh-->
-在最外层，`AtC` 选取序数索引的一个元素 `c`，并断言该索引中不存在满足 `c ∈ d` 的元素 `d`。因此 `c` 是该索引在成员关系下的极大元。当后文把索引识别为一个非零冯·诺伊曼数码时，这个条件将识别出它的前驱；余下的命题截断分量则提供关系与层的数据。
-<!--ja-->
-最も外側で、`AtC` は順序数添字の要素 `c` を選び、その添字には `c ∈ d` を満たす要素 `d` がないと主張する。したがって `c` は所属関係に関する添字の極大要素である。後で添字が非零のフォン・ノイマン数項と同定されると、この条件がその直前の数項を同定する。残る命題的に切り詰められた成分は、関係と段階のデータを供給する。
+最も外側の量化子は `c`{.Agda} を選び、それが添字に属すること、その極大性、そして `r`{.Agda} のデータの層化存在量化を伴う。
 <!--/-->
 
 ```agda
     AtC : Type (ℓ-suc ℓ)
     AtC = Σ[ c ∶ S ]
-      ( ⟨ c .fst ∈ (lookup b γ) .fst ⟩
-      × ( ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩
-        × ∥ AtR c ∥₁ ) )
+      ( c .fst ∈ᵗ (lookup b γ) .fst
+      × ( ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
+        × ∥ AtR c ∥♯[ ℓ ] ) )
 ```
 
 <!--en-->
-The bounded negation in the formula is interpreted in a lifted universe. Lowering it yields the ordinary function `MaxOf c`, which turns any alleged `d` with `d` in the index and `c ∈ d` into a contradiction. The truncated relation witness can then be eliminated through the preceding layers.
+The maximality clause is interpreted at a lifted universe level, and `lower`{.Agda} turns it into the function `MaxOf c`{.Agda}.
 <!--zh-->
-公式中的有界否定在提升后的宇宙中解释。把它降下便得到普通函数 `MaxOf c`：任何声称既属于该索引又满足 `c ∈ d` 的 `d` 都会导出矛盾。随后可经由前述各层消去命题截断的关系见证。
+极大性子句在被提升的宇宙等级中解释，`lower`{.Agda} 把它化为函数 `MaxOf c`{.Agda}。
 <!--ja-->
-論理式の有界否定は持ち上げられた宇宙で解釈される。それを降ろすと通常の関数 `MaxOf c` が得られ、添字に属しかつ `c ∈ d` を満たすとされる任意の `d` から矛盾を導ける。すると、切り詰められた関係の証人を先ほどの各層を通して除去できる。
+極大性の節は持ち上げた宇宙レベルで解釈され、`lower`{.Agda} がそれを関数 `MaxOf c`{.Agda} に変える。
 <!--/-->
 
 ```agda
-    atC : AtC → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
-    atC (c , (c∈ , (hmax , hr))) = rec₁ squash₁ (atR c c∈ cmax) hr
+    atC : AtC → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
+    atC (c , (c∈ , (hmax , hr))) = bind♯ hr (atR c c∈ cmax)
       where
       cmax : MaxOf c
       cmax d hd hc = lower (hmax d hd hc)
 ```
 
 <!--en-->
-These nested interpretations provide the reading direction of the step body. For the converse direction, the same body formula is exposed locally so that an explicit `StepOf` witness can be placed back into its existential and bounded clauses.
+The two readings look inside the opaque definition of `RelBodyAt`{.Agda}, so they unfold it.
 <!--zh-->
-这些逐层解释给出了步进主体的读出方向。为了建立反向结论，同一个主体公式在局部展开，使一个显式的 `StepOf` 见证能够重新填入其中的存在子句与有界子句。
+两个读取引理要看进 `RelBodyAt`{.Agda} 的不透明定义，所以展开它。
 <!--ja-->
-これらの入れ子になった解釈により、ステップ本体を読み出す向きが得られる。逆向きには、同じ本体の論理式を局所的に展開し、明示的な `StepOf` の証人を存在節と有界節へ戻す。
+二つの読解は `RelBodyAt`{.Agda} の不透明な定義の中を見るので、それを展開する。
 <!--/-->
 
 ```agda
   opaque
-   unfolding RelBodyAt
+    unfolding RelBodyAt
 ```
 
 <!--en-->
-Starting from satisfaction of `RelBodyAt`, the outer existential yields only the propositionally truncated existence of `c`. The successive readers recover the remaining data under the same restriction and finally produce `∥ StepOf b f γ ((lookup z γ) .fst) ∥₁`. They establish that a step exists without choosing canonical witnesses for its nested quantifiers.
+**Lemma** (`RelBody-out`{.Agda}) If `γ`{.Agda} satisfies `RelBodyAt z b f`{.Agda}, then `StepOf`{.Agda} holds for the entry at `z`{.Agda} under a sheaf existential. The reading does not choose the data of the quantifiers.
 <!--zh-->
-从 `RelBodyAt` 的满足证据出发，最外层存在量词只给出 `c` 的命题截断存在。逐层读式在同一限制下恢复余下数据，最终得到 `∥ StepOf b f γ ((lookup z γ) .fst) ∥₁`。它们证明某个步进存在，却不为嵌套量词选择规范见证。
+**引理** (`RelBody-out`{.Agda}) 若 `γ`{.Agda} 满足 `RelBodyAt z b f`{.Agda}，则对 `z`{.Agda} 处的项，在层化存在量化之下 `StepOf`{.Agda} 成立。读取并不选定各个量词的数据。
 <!--ja-->
-`RelBodyAt` の充足から始めると、最外側の存在量化が与えるのは `c` の命題的に切り詰められた存在だけである。各層の読みは同じ制限のもとで残りのデータを復元し、最後に `∥ StepOf b f γ ((lookup z γ) .fst) ∥₁` を得る。これはステップの存在を示すが、入れ子の量化に対する標準的な証人を選ばない。
+**補題** (`RelBody-out`{.Agda}) `γ`{.Agda} が `RelBodyAt z b f`{.Agda} を満たすなら、`z`{.Agda} の項目について、層化存在量化の下で `StepOf`{.Agda} が成り立つ。読解は各量化子のデータを選ばない。
 <!--/-->
 
 ```agda
-   RelBody-out : ⟨ γ ⊨ RelBodyAt z b f ⟩
-               → ∥ StepOf b f γ ((lookup z γ) .fst) ∥₁
-   RelBody-out = rec₁ squash₁ atC
+    RelBody-out : ⟨ γ ⊨ RelBodyAt z b f ⟩♯
+                → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-Conversely, an explicit `StepOf` witness already contains `c`, the relation `r`, the compared objects `x,y`, their stage memberships, the ordered-pair equality, and the predecessor comparison. `RelBody-in` rebuilds the two intermediate stages and places all of this data into the nested formula. Its existential clauses are propositionally truncated, so the result asserts satisfaction rather than preserving a canonical tuple of internal witnesses.
+**Proof** The satisfaction is a sheaf existential for the outermost quantifier, and `atC`{.Agda} is the reading of that quantifier.
 <!--zh-->
-反过来，一个显式的 `StepOf` 见证已经包含 `c`、关系 `r`、被比较的对象 `x,y`、它们的层成员关系、有序对等式与前驱层比较。`RelBody-in` 重建两个中间层，并把这些数据逐一填入嵌套公式。公式的存在子句经过命题截断，因此结论断言公式得到满足，而不保留一组规范的内部见证。
+**证明** 这个满足是最外侧量词的层化存在量化，而 `atC`{.Agda} 就是对这个量词的读取。
 <!--ja-->
-逆に、明示的な `StepOf` の証人は、`c`、関係 `r`、比較される対象 `x,y`、それらの段階への所属、順序対の等式、直前の段階での比較をすでに含む。`RelBody-in` は二つの中間段階を再構成し、このデータを入れ子の論理式へ入れる。存在節は命題的に切り詰められるため、結論は充足を主張するが、内部の証人からなる標準的な組を保存しない。
+**証明** この充足は最も外側の量化子についての層化存在量化であり、`atC`{.Agda} がその量化子の読解である。
 <!--/-->
 
 ```agda
-   RelBody-in : StepOf b f γ ((lookup z γ) .fst) → ⟨ γ ⊨ RelBodyAt z b f ⟩
-   RelBody-in (c , (r , (x , (y , (c∈ , (cmax , (hf , (x∈ , (y∈
-              , (qpair , hprec))))))))))
-     = ∣ c , (c∈ , (hmax , ∣ r , (happ , ∣ A , (hgA , ∣ A' , (hgA'
-       , ∣ x , (x∈ , ∣ y , (y∈ , (hpr , hprec')) ∣₁) ∣₁) ∣₁) ∣₁) ∣₁)) ∣₁
+    RelBody-out h = bind♯ h atC
 ```
 
 <!--en-->
-The first reconstructed fact is that `c` is an ordinal. Every member of an ordinal is an ordinal, so this follows from `c ∈ (lookup b γ) .fst` and the ordinalness assumption on that set. It is precisely what is needed to form the constructible stage indexed by `c`.
+**Lemma** (`RelBody-in`{.Agda}) Conversely, an explicit witness of `StepOf`{.Agda} for the entry at `z`{.Agda} gives the satisfaction of `RelBodyAt z b f`{.Agda}.
 <!--zh-->
-首先要重建的事实是 `c` 为序数。序数的每个元素仍是序数，因此，这由 `c ∈ (lookup b γ) .fst` 以及该集合的序数性假设得出；它也正是构造由 `c` 索引的可构造层所需的条件。
+**引理** (`RelBody-in`{.Agda}) 反过来，`z`{.Agda} 处的项的 `StepOf`{.Agda} 的显式见证，给出 `RelBodyAt z b f`{.Agda} 的满足。
 <!--ja-->
-最初に再構成する事実は、`c` が順序数だということである。順序数の各要素は順序数なので、これは `c ∈ (lookup b γ) .fst` とその集合の順序数性から従う。また、`c` を添字とする構成可能段階を作るためにちょうど必要な条件でもある。
+**補題** (`RelBody-in`{.Agda}) 逆に、`z`{.Agda} の項目についての `StepOf`{.Agda} の明示的な証人は、`RelBodyAt z b f`{.Agda} の充足を与える。
 <!--/-->
 
 ```agda
-     where
-     oc : IsOrd (c .fst)
-     oc = mem-ord {A = (lookup b γ) .fst} ob (c .fst) c∈
+    RelBody-in : StepOf b f γ ((lookup z γ) .fst) → ⟨ γ ⊨ RelBodyAt z b f ⟩♯
 ```
 
 <!--en-->
-Using this ordinalness, `LsetS` packages `Lset (c .fst)` as an element `A` of the model. This is the predecessor-indexed stage on which the earliest-disagreement comparison is evaluated.
+**Proof** The witness supplies `c`{.Agda}, `r`{.Agda}, `x`{.Agda}, `y`{.Agda} and the facts about them. Each existential of the formula is introduced by `∣_∣♯`{.Agda} with these witnesses and the two stages `A`{.Agda} and `A'`{.Agda}, which the proof constructs. The conjuncts are then proved by the helpers below.
 <!--zh-->
-利用这一序数性，`LsetS` 把 `Lset (c .fst)` 打包为模型元素 `A`。最早分歧比较正是在这个由前驱索引的层上求值。
+**证明** 见证给出 `c`{.Agda}、`r`{.Agda}、`x`{.Agda}、`y`{.Agda} 以及关于它们的事实。公式的每个存在量词都由 `∣_∣♯`{.Agda} 引入，所用的见证是这些元素，以及证明中构造的两个[层]{.term-ref #stage} `A`{.Agda} 与 `A'`{.Agda}。各个合取支再由下面的辅助定义证明。
 <!--ja-->
-この順序数性を用いて、`LsetS` は `Lset (c .fst)` を模型の要素 `A` としてまとめる。最初の相違による比較は、この直前の添字が指す段階で評価される。
+**証明** 証人は `c`{.Agda}、`r`{.Agda}、`x`{.Agda}、`y`{.Agda} とそれらについての事実を与える。論理式の各存在量化子は、これらの証人と、証明の中で構成する二つの段階 `A`{.Agda}、`A'`{.Agda} を用いて `∣_∣♯`{.Agda} で導入される。各連言の項は、以下の補助定義で証明される。
 <!--/-->
 
 ```agda
-     A : S
-     A = LsetS (c .fst) oc
+    RelBody-in (c , (r , (x , (y , (c∈ , (cmax , (hf , (x∈ , (y∈
+               , (qpair , hprec))))))))))
+      = ∣ c , (c∈ , (hmax , ∣ r , (happ , ∣ A , (hgA , ∣ A' , (hgA'
+        , ∣ x , (x∈ , ∣ y , (y∈ , (hpr , hprec')) ∣♯) ∣♯) ∣♯) ∣♯) ∣♯)) ∣♯
 ```
 
 <!--en-->
-The assumed ordinalness of the current index similarly packages `Lset ((lookup b γ) .fst)` as `A'`. This second stage supplies the bound containing both objects whose ordered pair is to become a member of the current relation.
+Since `c`{.Agda} belongs to the index, which is an ordinal, `c`{.Agda} is an ordinal.
 <!--zh-->
-当前索引的序数性假设同样把 `Lset ((lookup b γ) .fst)` 打包为 `A'`。第二个层提供集合界，容纳有序对将要成为当前关系元素的两个对象。
+由于 `c`{.Agda} 属于下标，而下标是序数，`c`{.Agda} 是序数。
 <!--ja-->
-現在の添字について仮定した順序数性から、同様に `Lset ((lookup b γ) .fst)` を `A'` としてまとめる。この二つ目の段階が、順序対として現在の関係の要素になる二対象を含む集合の上界を与える。
+`c`{.Agda} は順序数である添字に属するので、順序数である。
 <!--/-->
 
 ```agda
-     A' : S
-     A' = LsetS ((lookup b γ) .fst) ob
+      where
+      oc : IsOrd (c .fst)
+      oc = mem-ord {A = (lookup b γ) .fst} ob (c .fst) c∈
 ```
 
 <!--en-->
-The semantic maximality function must next be expressed by the bounded universal negation in the object language. For each `d` in the index, any proof of `c ∈ d` is sent by `cmax` to contradiction and then lifted to the universe in which formula satisfaction lives.
+The stage at `c`{.Agda} is packaged as the element `A`{.Agda} of `S`{.Agda}, and the stage at the index as `A'`{.Agda}.
 <!--zh-->
-接下来须用对象语言中的有界全称否定表达语义上的极大性函数。对索引中的每个 `d`，任何 `c ∈ d` 的证明都会被 `cmax` 送到矛盾，再提升到公式满足关系所在的宇宙。
+`c`{.Agda} 处的[层]{.term-ref #stage}被封装为 `S`{.Agda} 的元素 `A`{.Agda}，下标处的[层]{.term-ref #stage}被封装为 `A'`{.Agda}。
 <!--ja-->
-次に、意味論的な極大性の関数を対象言語の有界全称否定で表す。添字に属する各 `d` について、`c ∈ d` の証明は `cmax` によって矛盾へ送られ、さらに論理式の充足が属する宇宙へ持ち上げられる。
+`c`{.Agda} での段階は `S`{.Agda} の要素 `A`{.Agda} として、添字での段階は `A'`{.Agda} として包まれる。
 <!--/-->
 
 ```agda
-     hmax : ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩
-     hmax d hd hc = lift (cmax d hd hc)
+      A : S
+      A = LsetS (c .fst) oc
+
+      A' : S
+      A' = LsetS ((lookup b γ) .fst) ob
 ```
 
 <!--en-->
-The table entry in `StepOf` has the ambient form `pr (c .fst) (r .fst) ∈ (lookup f γ) .fst`. Transport along the inverse of the adequacy path for `appAt` turns this fact into satisfaction of the application atom, which is the form required by the body formula.
+Maximality is the function `cmax`{.Agda} of `StepOf`{.Agda}, lifted to the universe level of the formula by `lift`{.Agda}.
 <!--zh-->
-`StepOf` 中的表条目采用周遭形式 `pr (c .fst) (r .fst) ∈ (lookup f γ) .fst`。沿 `appAt` 充分性路径的逆向搬运，便把这个事实转换为应用原子的满足证据，也就是主体公式所需的形式。
+极大性是 `StepOf`{.Agda} 的函数 `cmax`{.Agda}，由 `lift`{.Agda} 提升到公式所在的宇宙等级。
 <!--ja-->
-`StepOf` の表の項目は、`pr (c .fst) (r .fst) ∈ (lookup f γ) .fst` という周囲の形をしている。`appAt` の妥当性を与える経路の逆向きに沿ってこの事実を輸送すると、本体の論理式が必要とする適用原子の充足になる。
+極大性は `StepOf`{.Agda} の関数 `cmax`{.Agda} であり、`lift`{.Agda} で論理式の宇宙レベルに持ち上げられる。
 <!--/-->
 
 ```agda
-     happ : ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩
-     happ = subst ⟨_⟩
-       (sym (appAt-adequate (sh2 f) (suc zero) zero (r ∷ c ∷ γ))) hf
+      hmax : ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
+      hmax d hd hc = lift (cmax d hd hc)
 ```
 
 <!--en-->
-The chosen `A` is definitionally the stage at `c`. The presentation theorem for the hierarchy therefore proves the corresponding stage-graph clause from the ordinalness of `c` and reflexivity of the represented value.
+The membership of the pair in the approximation becomes the application clause by the adequacy of `appAt`{.Agda}, read backwards.
 <!--zh-->
-所选的 `A` 按定义就是 `c` 所索引的层。因此，层级的呈现定理由 `c` 的序数性与被表示取值的自反等式证明相应的层图子句。
+有序对属于逼近的成员关系，经 `appAt`{.Agda} 的充分性的逆向使用，变成应用子句。
 <!--ja-->
-選んだ `A` は定義により `c` が添字づける段階である。したがって階層の表示定理は、`c` の順序数性と表される値の反射律から、対応する段階グラフの節を証明する。
+順序対が近似に属するという所属は、`appAt`{.Agda} の妥当性を逆向きに使って、適用の節になる。
 <!--/-->
 
 ```agda
-     hgA : ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩
-     hgA = Lset-defines zero (suc (suc zero)) (A ∷ r ∷ c ∷ γ) oc refl
+      happ : ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩♯
+      happ = subst ⟨_⟩♯
+        (sym (appAt-adequate (sh2 f) (suc zero) zero (r ∷ c ∷ γ))) hf
 ```
 
 <!--en-->
-The same presentation theorem proves the graph clause for `A'`, now at the current index. Here the required ordinalness is the standing assumption `ob`, so the formula recognizes `A'` as exactly the stage that bounds `x` and `y`.
+The stage graph clauses for `A`{.Agda} and `A'`{.Agda} hold because the graph formula describes `Lset`{.Agda} at an ordinal, by `Lset-defines`{.Agda}. The ordinal for `A`{.Agda} is `c`{.Agda}, and for `A'`{.Agda} it is the index, by the hypothesis `ob`{.Agda}.
 <!--zh-->
-同一个呈现定理在当前索引处证明 `A'` 的图子句。这里所需的序数性就是既定假设 `ob`，故公式把 `A'` 精确识别为容纳 `x` 与 `y` 的那一层。
+`A`{.Agda} 与 `A'`{.Agda} 的[层]{.term-ref #stage}图子句成立，因为图公式在序数处描述 `Lset`{.Agda}，这由 `Lset-defines`{.Agda} 给出。`A`{.Agda} 所用的序数是 `c`{.Agda}，`A'`{.Agda} 所用的是下标，后者由假设 `ob`{.Agda} 得到。
 <!--ja-->
-同じ表示定理が、今度は現在の添字で `A'` のグラフ節を証明する。必要な順序数性は仮定 `ob` そのものなので、論理式は `A'` を `x` と `y` を含む段階として正確に認識する。
+`A`{.Agda} と `A'`{.Agda} の段階のグラフの節が成り立つのは、グラフ論理式が順序数での `Lset`{.Agda} を記述するからであり、これは `Lset-defines`{.Agda} による。`A`{.Agda} では順序数は `c`{.Agda}、`A'`{.Agda} では添字であり、後者は仮定 `ob`{.Agda} による。
 <!--/-->
 
 ```agda
-     hgA' : ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩
-     hgA' = Lset-defines zero (sh4 b) (A' ∷ A ∷ r ∷ c ∷ γ) ob refl
+      hgA : ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩♯
+      hgA = Lset-defines zero (suc (suc zero)) (A ∷ r ∷ c ∷ γ) oc refl
 ```
 
 <!--en-->
-The equality in `StepOf` identifies the candidate value denoted by `z` with the Kuratowski pair of `x` and `y`. Transport along the inverse adequacy path for `prAtL` converts this equality into satisfaction of the object-language pairing clause.
+The clause for `A'`{.Agda} is the same, with the index in place of `c`{.Agda} and the hypothesis `ob`{.Agda} in place of the ordinality of `c`{.Agda}.
 <!--zh-->
-`StepOf` 中的等式把 `z` 所指的候选取值认同为 `x` 与 `y` 的 Kuratowski 对。沿 `prAtL` 充分性路径的逆向搬运，把这个等式转换为对象语言配对子句的满足证据。
+`A'`{.Agda} 的子句相同，只是用下标代替 `c`{.Agda}，用假设 `ob`{.Agda} 代替 `c`{.Agda} 是序数这一事实。
 <!--ja-->
-`StepOf` の等式は、`z` が指す候補値を `x` と `y` の Kuratowski 対と同定する。`prAtL` の妥当性を与える経路の逆向きに沿う輸送により、この等式を対象言語の対形成節の充足へ変換する。
+`A'`{.Agda} の節も同じで、`c`{.Agda} の代わりに添字を、`c`{.Agda} が順序数であることの代わりに仮定 `ob`{.Agda} を用いる。
 <!--/-->
 
 ```agda
-     hpr : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩
-     hpr = subst ⟨_⟩
-       (sym (prAtL-adequate (sh6 z) (suc zero) zero
-         (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ))) qpair
+      hgA' : ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩♯
+      hgA' = Lset-defines zero (sh4 b) (A' ∷ A ∷ r ∷ c ∷ γ) ob refl
 ```
 
 <!--en-->
-It remains to translate the predecessor-stage comparison. The instance of `Precedes` interprets the base relation as `Held r`, namely membership of the ordered pair in `r`. Both representation maps are identities because this interpretation is already exactly the membership proposition expected by the object-language application formula.
+The pair equation of `StepOf`{.Agda} becomes the pair clause by the adequacy of `prAtL`{.Agda}, read backwards.
 <!--zh-->
-最后还须翻译前驱层上的比较。这里的 `Precedes` 实例把基底关系解释为 `Held r`，也就是有序对属于 `r`。由于这一解释已经与对象语言应用公式所要求的成员关系命题完全相同，两个表示映射都取恒等函数。
+`StepOf`{.Agda} 中的有序对等式，经 `prAtL`{.Agda} 的充分性的逆向使用，变成有序对子句。
 <!--ja-->
-残るのは、直前の段階における比較の翻訳である。ここでの `Precedes` のインスタンスは基底関係を `Held r`、すなわち順序対が `r` に属するという命題として解釈する。この解釈は対象言語の適用論理式が求める所属命題とすでに同じなので、二つの表現写像はいずれも恒等関数である。
+`StepOf`{.Agda} の順序対の等式は、`prAtL`{.Agda} の妥当性を逆向きに使って、順序対の節になる。
 <!--/-->
 
 ```agda
-     module P = Precedes (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
-                         (suc zero) zero (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
-                         (Held r) (λ _ _ p → p) (λ _ _ p → p)
+      hpr : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩♯
+      hpr = subst ⟨_⟩♯
+        (sym (prAtL-adequate (sh6 z) (suc zero) zero
+          (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ))) qpair
 ```
 
 <!--en-->
-With that interpretation fixed, `PrecedesAt-in` converts the semantic earliest-disagreement comparison carried by `StepOf` into satisfaction of `PrecedesAt`. This completes every clause of `RelBodyAt` and hence the converse bridge from semantic steps to the object-language formula.
+The comparison is converted by the same instance of `Precedes`{.Agda} with `Held r`{.Agda} as in the reading.
 <!--zh-->
-固定这一解释后，`PrecedesAt-in` 把 `StepOf` 携带的语义最早分歧比较转换为 `PrecedesAt` 的满足证据。至此 `RelBodyAt` 的每个子句都已完成，从语义步进返回对象语言公式的桥梁也随之建立。
+比较由与读取时相同的、取 `Held r`{.Agda} 的 `Precedes`{.Agda} 实例转换。
 <!--ja-->
-この解釈を固定すると、`PrecedesAt-in` は `StepOf` がもつ意味論的な最初の相違による比較を `PrecedesAt` の充足へ変換する。これで `RelBodyAt` のすべての節が満たされ、意味論的ステップから対象言語の論理式へ戻る橋が完成する。
+比較は、読解のときと同じ、`Held r`{.Agda} をとる `Precedes`{.Agda} の具体化で変換される。
 <!--/-->
 
 ```agda
-     hprec' : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
-              ⊨ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
-                           (suc zero) zero ⟩
-     hprec' = P.PrecedesAt-in hprec
+      module P = Precedes (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
+                          (suc zero) zero (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
+                          (Held r) (λ _ _ p → p) (λ _ _ p → p)
 ```
+
+<!--en-->
+Now `PrecedesAt-in`{.Agda} turns the comparison of `StepOf`{.Agda} into the satisfaction of `PrecedesAt`{.Agda}, which completes the last clause of the formula.
+<!--zh-->
+`PrecedesAt-in`{.Agda} 把 `StepOf`{.Agda} 中的比较变成 `PrecedesAt`{.Agda} 的满足，这就完成了公式的最后一个子句。
+<!--ja-->
+`PrecedesAt-in`{.Agda} は、`StepOf`{.Agda} の比較を `PrecedesAt`{.Agda} の充足に変え、論理式の最後の節を完成させる。
+<!--/-->
+
+```agda
+      hprec' : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
+               ⊨ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
+                            (suc zero) zero ⟩♯
+      hprec' = P.PrecedesAt-in hprec
+```
+
 </div>
 </details>
 
 <!--en-->
-The body classifies a single candidate ordered pair. A relation value must collect exactly all such candidates, so the next construction takes the extensional closure of this one-step condition over an entire set.
+**Definition** (`RelStepAt`{.Agda}) The body classifies one candidate pair. A relation collects all of them, so the next formula describes a set by its members, with `extAt`{.Agda}: `RelStepAt v b f`{.Agda} says that the set at `v`{.Agda} has exactly the members that satisfy `RelBodyAt`{.Agda}, with the candidate as the new variable. The positions `b`{.Agda} and `f`{.Agda} move under that binder.
 <!--zh-->
-上述主体只判定一个候选有序对。一个关系取值必须恰好收集所有这样的候选者，因此下一构造把这个单步条件外延地扩展到整个集合。
+**定义** (`RelStepAt`{.Agda}) 主体对一个候选有序对分类。一个关系收集所有这样的有序对，所以下一条公式用 `extAt`{.Agda} 按元素描述一个集合：`RelStepAt v b f`{.Agda} 说 `v`{.Agda} 处的集合恰以满足 `RelBodyAt`{.Agda} 的元素为元素，候选条目是新的变元。位置 `b`{.Agda} 与 `f`{.Agda} 在这个约束子之下后移。
 <!--ja-->
-ここまでの本体は一つの候補となる順序対を分類するだけである。一つの関係値はそのような候補をちょうどすべて集めなければならないため、次の構成ではこの一ステップの条件を集合全体へ外延的に拡張する。
-<!--/-->
-
-<!--en-->
-## The approximation and the graph
-<!--zh-->
-## 逼近与那个图
-<!--ja-->
-## 近似とグラフ
-<!--/-->
-
-<!--en-->
-`RelStepAt v b f` says that the set denoted by `v` has exactly the elements satisfying `RelBodyAt`, with the candidate bound as the new variable at position zero and the indices `b,f` shifted beneath that binder. Thus it gives both inclusions: every member of the candidate relation realizes a semantic step, and every object realizing such a step belongs to the relation.
-<!--zh-->
-`RelStepAt v b f` 断言 `v` 所指集合的元素恰好是满足 `RelBodyAt` 的对象，其中候选者绑定为新引入的零号变元，索引 `b,f` 则在该绑定之下相应移位。因此它同时给出两个包含方向：候选关系的每个元素都实现一个语义步骤，而每个实现这种步骤的对象都属于该关系。
-<!--ja-->
-`RelStepAt v b f` は、`v` が指す集合の要素が `RelBodyAt` を満たす対象とちょうど一致することを述べる。候補は新しい零番の変数に束縛され、添字 `b,f` はその束縛子の下で移動する。したがって二つの包含が得られる。候補関係の各要素は意味論的ステップを実現し、そのようなステップを実現する各対象は候補関係に属する。
+**定義** (`RelStepAt`{.Agda}) 本体は一つの候補の順序対を分類する。関係はそれらすべてを集めるので、次の論理式は `extAt`{.Agda} で集合をその要素によって記述する。`RelStepAt v b f`{.Agda} は、`v`{.Agda} の集合が `RelBodyAt`{.Agda} を満たす要素をちょうど要素とすることを述べ、候補は新しい変数である。位置 `b`{.Agda} と `f`{.Agda} はその束縛子の下で移る。
 <!--/-->
 
 ```agda
@@ -1702,11 +1648,11 @@ opaque
 ```
 
 <!--en-->
-The reading lemmas for this extensional description are valid whenever `(lookup b γ) .fst` is an ordinal. The body formula needs this hypothesis to identify the two hierarchy stages appearing in a step witness.
+The readings of `RelStepAt`{.Agda} translate the two inclusions of the description into statements about `StepOf`{.Agda}. They use the same positions, environment and hypothesis `ob`{.Agda} as before.
 <!--zh-->
-只要 `(lookup b γ) .fst` 是序数，这一外延描述的读式就成立。主体公式需要该假设来识别步骤见证中出现的两个可构造层。
+`RelStepAt`{.Agda} 的读取引理把描述中的两个包含关系翻译成关于 `StepOf`{.Agda} 的陈述。它们使用与前面相同的位置、环境和假设 `ob`{.Agda}。
 <!--ja-->
-`(lookup b γ) .fst` が順序数であれば、この外延的記述の読みが成り立つ。本体の論理式は、ステップの証人に現れる二つの構成可能段階を同定するためにこの仮定を使う。
+`RelStepAt`{.Agda} の読解は、記述の二つの包含を `StepOf`{.Agda} についての主張に翻訳する。それらは前と同じ位置、環境、仮定 `ob`{.Agda} を使う。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1718,167 +1664,221 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n)
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Both directions unfold the opaque definition of `RelStepAt`{.Agda}.
+<!--zh-->
+两个方向都展开 `RelStepAt`{.Agda} 的不透明定义。
+<!--ja-->
+どちらの方向も `RelStepAt`{.Agda} の不透明な定義を展開する。
+<!--/-->
+
 ```agda
   opaque
-   unfolding RelStepAt
+    unfolding RelStepAt
 ```
 
 <!--en-->
-The forward inclusion takes a member `w` of the set denoted by `v`, reads the body formula at `w`, and obtains `∥ StepOf b f γ (w .fst) ∥₁`. The result is truncated because the body discovers its predecessor, stored relation, and compared components through existential quantifiers.
+**Lemma** (`RelStep-out`{.Agda}) A member `w`{.Agda} of the set at `v`{.Agda} satisfies the body, so `RelBody-out`{.Agda} gives `StepOf`{.Agda} under a sheaf existential.
 <!--zh-->
-正向包含从 `v` 所指集合的一个元素 `w` 出发，在 `w` 处读出主体公式，并得到 `∥ StepOf b f γ (w .fst) ∥₁`。结果经过命题截断，因为主体通过存在量词找出前驱、所记录的关系与被比较的分量。
+**引理** (`RelStep-out`{.Agda}) `v`{.Agda} 处集合的元素 `w`{.Agda} 满足主体，所以 `RelBody-out`{.Agda} 在层化存在量化之下给出 `StepOf`{.Agda}。
 <!--ja-->
-順向きの包含は、`v` が指す集合の要素 `w` から出発し、`w` における本体の論理式を読み、`∥ StepOf b f γ (w .fst) ∥₁` を得る。本体は存在量化によって直前の添字、記録された関係、比較される成分を見つけるため、結果は命題的に切り詰められている。
+**補題** (`RelStep-out`{.Agda}) `v`{.Agda} の集合の要素 `w`{.Agda} は本体を満たすので、`RelBody-out`{.Agda} が層化存在量化の下で `StepOf`{.Agda} を与える。
 <!--/-->
 
 ```agda
-   RelStep-out : ⟨ γ ⊨ RelStepAt v b f ⟩ → (w : S)
-               → ⟨ w .fst ∈ (lookup v γ) .fst ⟩ → ∥ StepOf b f γ (w .fst) ∥₁
-   RelStep-out h w hw = RelBody-out zero (suc b) (suc f) (w ∷ γ) ob
-     (extAt-out v (RelBodyAt zero (suc b) (suc f)) γ h w hw)
+    RelStep-out : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (w : S)
+                → w .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ (w .fst) ∥♯[ ℓ ]
+    RelStep-out h w hw = RelBody-out zero (suc b) (suc f) (w ∷ γ) ob
+      (extAt-out v (RelBodyAt zero (suc b) (suc f)) γ h w hw)
 ```
 
 <!--en-->
-The reverse inclusion starts with an explicit semantic step for `w`. `RelBody-in` turns it into satisfaction of the body, and the reverse direction of the extensional description concludes that `w` belongs to the set denoted by `v`.
+**Lemma** (`RelStep-back`{.Agda}) Conversely, an explicit witness of `StepOf`{.Agda} for `w`{.Agda} satisfies the body by `RelBody-in`{.Agda}, so `w`{.Agda} is a member of the set at `v`{.Agda}.
 <!--zh-->
-反向包含从 `w` 的一个显式语义步骤出发。`RelBody-in` 把它转换为主体的满足证据，外延描述的反向蕴涵随即推出 `w` 属于 `v` 所指的集合。
+**引理** (`RelStep-back`{.Agda}) 反过来，`w`{.Agda} 的 `StepOf`{.Agda} 的显式见证由 `RelBody-in`{.Agda} 满足主体，所以 `w`{.Agda} 是 `v`{.Agda} 处集合的元素。
 <!--ja-->
-逆向きの包含は、`w` に対する明示的な意味論的ステップから始める。`RelBody-in` がそれを本体の充足へ変換し、外延的記述の逆向きの含意から `w` が `v` の指す集合に属することが従う。
+**補題** (`RelStep-back`{.Agda}) 逆に、`w`{.Agda} についての `StepOf`{.Agda} の明示的な証人は、`RelBody-in`{.Agda} により本体を満たすので、`w`{.Agda} は `v`{.Agda} の集合の要素である。
 <!--/-->
 
 ```agda
-   RelStep-back : ⟨ γ ⊨ RelStepAt v b f ⟩ → (w : S) → StepOf b f γ (w .fst)
-                → ⟨ w .fst ∈ (lookup v γ) .fst ⟩
-   RelStep-back h w s = extAt-in v (RelBodyAt zero (suc b) (suc f)) γ h w
-     (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob s)
+    RelStep-back : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (w : S) → StepOf b f γ (w .fst)
+                 → w .fst ∈ᵗ (lookup v γ) .fst
+    RelStep-back h w s = extAt-in v (RelBodyAt zero (suc b) (suc f)) γ h w
+      (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob s)
 ```
 
 <!--en-->
-The introduction principle states the exact converse. To prove `RelStepAt`, it suffices to provide a truncated step for every member of the proposed relation and a membership proof for every explicit step witness. These two functions are the two extensional inclusions.
+**Lemma** (`RelStep-in`{.Agda}) To prove `RelStepAt`{.Agda}, it suffices to give a sheaf existential of a step for every member of the proposed set, and a membership proof for every explicit step.
 <!--zh-->
-引入原理陈述了精确的逆命题。要证明 `RelStepAt`，只须对拟议关系的每个元素给出一个命题截断的步进，并对每个显式步进见证给出一个成员关系证明。这两个函数正是外延性的两个包含方向。
+**引理** (`RelStep-in`{.Agda}) 要证明 `RelStepAt`{.Agda}，只需对所设集合的每个元素给出步的层化存在量化，并对每个显式的步给出成员关系的证明。
 <!--ja-->
-導入原理はその正確な逆を述べる。`RelStepAt` を証明するには、候補関係の各要素に対して命題的に切り詰められたステップを与え、各明示的ステップ証人に対して所属を証明すれば十分である。この二つの関数が外延性の二つの包含である。
+**補題** (`RelStep-in`{.Agda}) `RelStepAt`{.Agda} を証明するには、想定する集合の各要素について一段階の層化存在量化を与え、各明示的な一段階について所属の証明を与えれば足りる。
 <!--/-->
 
 ```agda
-   RelStep-in : ((w : S) → ⟨ w .fst ∈ (lookup v γ) .fst ⟩
-                 → ∥ StepOf b f γ (w .fst) ∥₁)
-              → ((w : S) → StepOf b f γ (w .fst)
-                 → ⟨ w .fst ∈ (lookup v γ) .fst ⟩)
-              → ⟨ γ ⊨ RelStepAt v b f ⟩
+    RelStep-in : ((w : S) → w .fst ∈ᵗ (lookup v γ) .fst
+                  → ∥ StepOf b f γ (w .fst) ∥♯[ ℓ ])
+               → ((w : S) → StepOf b f γ (w .fst)
+                  → w .fst ∈ᵗ (lookup v γ) .fst)
+               → ⟨ γ ⊨ RelStepAt v b f ⟩♯
 ```
 
 <!--en-->
-For the first inclusion, each truncated step is mapped through `RelBody-in` and eliminated into the propositional satisfaction judgment. For the second, `RelBody-out` produces a truncated step, which is eliminated into the propositional membership judgment before applying the supplied reverse function. Truncation is removed only because both targets are propositions.
+**Proof** These are the two inclusions of the description, passed to `extAt-in-both`{.Agda}. In the first, the goal is null, so `recΩ`{.Agda} opens the given sheaf existential and `RelBody-in`{.Agda} converts each step.
 <!--zh-->
-对第一个包含方向，每个命题截断的步进先经 `RelBody-in` 映射，再消去到作为命题的满足判断中。对第二个方向，`RelBody-out` 产生一个命题截断的步进；在应用给定的反向函数之前，它被消去到作为命题的成员关系判断中。这里能够消去命题截断，仅仅因为两个目标都是命题。
+**证明** 这就是描述的两个包含关系，交给 `extAt-in-both`{.Agda}。在第一个中，目标是零化的，所以 `recΩ`{.Agda} 打开所给的层化存在量化，`RelBody-in`{.Agda} 转换每一个步。
 <!--ja-->
-第一の包含では、命題的に切り詰められた各ステップを `RelBody-in` で写し、命題である充足判断へ除去する。第二の包含では、`RelBody-out` が命題的に切り詰められたステップを生み、それを与えられた逆向きの関数に渡して、命題である所属判断へ除去する。命題的切り詰めを除去できるのは、どちらの目標も命題だからである。
+**証明** これは記述の二つの包含であり、`extAt-in-both`{.Agda} に渡される。第一の包含では、ゴールが零化命題なので、`recΩ`{.Agda} が与えられた層化存在量化を開き、`RelBody-in`{.Agda} が各段階を変換する。
 <!--/-->
 
 ```agda
-   RelStep-in into back = extAt-in-both v (RelBodyAt zero (suc b) (suc f)) γ
-     (λ w hw → rec₁ (((w ∷ γ) ⊨ RelBodyAt zero (suc b) (suc f)) .snd)
-       (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob) (into w hw))
-     (λ w h → rec₁ ((w .fst ∈ (lookup v γ) .fst) .snd) (back w)
-       (RelBody-out zero (suc b) (suc f) (w ∷ γ) ob h))
+    RelStep-in into back = extAt-in-both v (RelBodyAt zero (suc b) (suc f)) γ
+      (λ w hw → recΩ ((w ∷ γ) ⊨ RelBodyAt zero (suc b) (suc f))
+        (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob) (into w hw))
 ```
+
+<!--en-->
+In the second, `RelBody-out`{.Agda} gives a sheaf existential of a step, which `recΩ`{.Agda} opens into the membership, and the hypothesis on explicit steps finishes.
+<!--zh-->
+在第二个中，`RelBody-out`{.Agda} 给出步的层化存在量化，`recΩ`{.Agda} 把它打开成成员关系，关于显式步的假设完成证明。
+<!--ja-->
+第二の包含では、`RelBody-out`{.Agda} が一段階の層化存在量化を与え、`recΩ`{.Agda} がそれを所属へと開き、明示的な一段階についての仮定が終わらせる。
+<!--/-->
+
+```agda
+      (λ w h → recΩ (w .fst ∈ (lookup v γ) .fst) (back w)
+        (RelBody-out zero (suc b) (suc f) (w ∷ γ) ob h))
+```
+
 </div>
 </details>
 
 <!--en-->
-This extensional step now instantiates the general recursion-shape construction. The resulting `ApproxAt` describes an initial-segment table whose domain and step clauses agree with `RelStepAt`, while `RelGraphAt` describes a value at the current index supported by such an approximation below it. The table becomes finite when that index is later identified with a numeral.
+## The approximation and its graph
+
+The module `RecShape`{.Agda} describes a recursion for an arbitrary step formula, and we instantiate it with `RelStepAt`{.Agda}. An approximation on a set `a`{.Agda} is a set of ordered pairs that is defined exactly on the members of `a`{.Agda}, such that every value `z`{.Agda} it records at an argument `c`{.Agda} is the step at `c`{.Agda} computed from the approximation itself (`ApproxAt`{.Agda}). The graph says that a set is the step at an index `b`{.Agda} computed from some approximation on `b`{.Agda} (`GraphAt`{.Agda}), and the pair graph says the same of an ordered pair of an argument with its value (`PairGraphAt`{.Agda}). The formulas so far describe the shape of the recursion without identifying its values. The rest of the chapter proves that a table of this shape records exactly the sets `relAt m`{.Agda}.
 <!--zh-->
-这个外延步进现在实例化通用的递归形状构造。所得 `ApproxAt` 描述一张初始段表，其定义域与逐点步进子句符合 `RelStepAt`；`RelGraphAt` 则描述当前索引处由此前这种逼近支撑的一个取值。后文把该索引识别为数码时，这张表才成为有穷表。
+## 逼近及其图
+
+模块 `RecShape`{.Agda} 对任意的步公式描述一个递归，我们用 `RelStepAt`{.Agda} 实例化它。集合 `a`{.Agda} 上的逼近是这样一个有序对的集合：它恰好在 `a`{.Agda} 的元素上有定义，并且它在参数 `c`{.Agda} 处记录的每个取值 `z`{.Agda}，都是由逼近自身算出的 `c`{.Agda} 处的步 (`ApproxAt`{.Agda})。图说的是：一个集合是下标 `b`{.Agda} 处的步，它由 `b`{.Agda} 上的某个逼近算出 (`GraphAt`{.Agda})；对子图说的是参数与取值的有序对满足同样的条件 (`PairGraphAt`{.Agda})。到目前为止的公式只描述了递归的形状，还没有确定它的取值。本章其余部分证明，这种形状的表恰好记录集合 `relAt m`{.Agda}。
 <!--ja-->
-この外延的ステップによって、一般的な再帰形状の構成を具体化する。得られる `ApproxAt` は、添字より前の部分を定義域とし、各点でのステップ節が `RelStepAt` に従う表を記述する。`RelGraphAt` は、その近似に支えられた現在の添字での値を記述する。後で添字を数項と同定したとき、この表は有限になる。
+## 近似とそのグラフ
+
+モジュール `RecShape`{.Agda} は任意の一段階の論理式について再帰を記述し、これを `RelStepAt`{.Agda} で具体化する。集合 `a`{.Agda} 上の近似とは、`a`{.Agda} の要素でちょうど定義された順序対の集合で、引数 `c`{.Agda} で記録する各値 `z`{.Agda} が、近似自身から計算される `c`{.Agda} での一段階であるものである (`ApproxAt`{.Agda})。グラフは、集合が添字 `b`{.Agda} での一段階であり、それが `b`{.Agda} 上のある近似から計算されることを述べる (`GraphAt`{.Agda})。対のグラフは、引数とその値の順序対について同じことを述べる (`PairGraphAt`{.Agda})。ここまでの論理式は再帰の形を記述しただけで、その値を同定してはいない。本章の残りは、この形の表がちょうど集合 `relAt m`{.Agda} を記録することの証明に当てられる。
+<!--/-->
+
+<!--en-->
+We name the instance `A`{.Agda}.
+<!--zh-->
+我们把这个实例命名为 `A`{.Agda}。
+<!--ja-->
+この具体化を `A`{.Agda} と名づける。
 <!--/-->
 
 ```agda
 module A = RecShape RelStepAt
-open A using ( ApproxAt; ApproxAt-value; ApproxAt-step
-             ; ApproxAt-in; GraphOf; PairOf )
-     renaming ( GraphAt to RelGraphAt; Graph-in to RelGraph-in
-              ; Graph-out to RelGraph-out; PairGraphAt to PairRelGraphAt
 ```
 
 <!--en-->
-The same construction also provides introduction and elimination principles for the approximation graph and its paired form. The local names `RelGraphAt` and `PairRelGraphAt` record that this generic machinery is being used specifically for the recursively defined relation values.
+From the instance we use the approximation formula `ApproxAt`{.Agda} with its readings. A value is recorded for every member of the domain (`ApproxAt-value`{.Agda}), under a sheaf existential. A recorded entry satisfies the step (`ApproxAt-step`{.Agda}), and the converse (`ApproxAt-in`{.Agda}) builds the approximation formula. The host-level data of a graph and of a pair graph are `GraphOf`{.Agda} and `PairOf`{.Agda}.
 <!--zh-->
-同一构造还为逼近图及其成对形式提供引入与消去原理。局部名称 `RelGraphAt` 与 `PairRelGraphAt` 表明，这套通用机制在此专用于递归定义的关系取值。
+从这个实例中我们用到逼近公式 `ApproxAt`{.Agda} 及其读取引理。定义域的每个元素都有一个被记录的取值 (`ApproxAt-value`{.Agda})，它处于层化存在量化之下。被记录的表项满足步 (`ApproxAt-step`{.Agda})，反过来 `ApproxAt-in`{.Agda} 构造逼近公式。图与对子图在元理论一侧的数据是 `GraphOf`{.Agda} 与 `PairOf`{.Agda}。
 <!--ja-->
-同じ構成は、近似のグラフとその対にした形についての導入原理と除去原理も与える。局所名 `RelGraphAt` と `PairRelGraphAt` は、この一般的な仕組みがここでは再帰的に定義された関係値に用いられることを示す。
+この具体化から、近似の論理式 `ApproxAt`{.Agda} とその読解を使う。定義域の各要素には記録された値があり (`ApproxAt-value`{.Agda})、それは層化存在量化の下にある。記録された項目は一段階を満たし (`ApproxAt-step`{.Agda})、逆に `ApproxAt-in`{.Agda} は近似の論理式を構成する。グラフと対のグラフのメタ理論側のデータは `GraphOf`{.Agda} と `PairOf`{.Agda} である。
 <!--/-->
 
 ```agda
+open A using ( ApproxAt; ApproxAt-value; ApproxAt-step
+             ; ApproxAt-in; GraphOf; PairOf )
+```
+
+<!--en-->
+The graph, its two readings and the pair graph are renamed with the prefix *Rel*, because they describe the family of relations of this chapter.
+<!--zh-->
+图、它的两个读取引理和对子图都加上前缀 *Rel* 改名，因为它们描述的是本章的关系族。
+<!--ja-->
+グラフ、その二つの読解、対のグラフは、本章の関係の族を記述するので、名前に接頭辞 *Rel* を付けて改名する。
+<!--/-->
+
+```agda
+     renaming ( GraphAt to RelGraphAt; Graph-in to RelGraph-in
+              ; Graph-out to RelGraph-out; PairGraphAt to PairRelGraphAt
               ; PairGraph-in to PairRelGraph-in
               ; PairGraph-out to PairRelGraph-out )
 ```
 
 <!--en-->
-The formulas so far describe the shape of a recursion without yet identifying its values. The next task is to prove that any table satisfying this shape records exactly the previously constructed sets `relAt m`; correctness of recorded values and presence of the standard entries are separated for that purpose.
+## The step computes the relation
+
+The formula of a step is correct when the table it reads is correct. A table `g`{.Agda} is correct below `k`{.Agda} when, for every `m < k`{.Agda}, every value recorded at the numeral `# m`{.Agda} is the set `relAt m`{.Agda} (`Values`{.Agda}), and it is complete below `k`{.Agda} when it contains the pair of `# m`{.Agda} and `relAt m`{.Agda} for every `m < k`{.Agda} (`Entries`{.Agda}). Under these two hypotheses we show that a set satisfies the step at the numeral `# k`{.Agda} exactly when it is `relAt k`{.Agda}. The greatest member of `# k`{.Agda} is the predecessor `# m`{.Agda}, the stage at it is `finiteStage m`{.Agda}, and the relation recorded at it is `relAt m`{.Agda}, so the step is the recursive clause of `relAt`{.Agda}.
 <!--zh-->
-到目前为止，这些公式只描述递归的形状，尚未识别其取值。下一步要证明，任何满足这一形状的表所记录的恰是先前构造的集合 `relAt m`；为此，证明把已记录取值的正确性与标准条目的存在性分开处理。
+## 这一步算出的就是关系
+
+一步的公式在它所读取的表正确时是正确的。表 `g`{.Agda} 在 `k`{.Agda} 之下是正确的，指对每个 `m < k`{.Agda}，在数码 `# m`{.Agda} 处记录的每个取值都是集合 `relAt m`{.Agda} (`Values`{.Agda})；它在 `k`{.Agda} 之下是完全的，指对每个 `m < k`{.Agda}，它都含有 `# m`{.Agda} 与 `relAt m`{.Agda} 的有序对 (`Entries`{.Agda})。在这两个假设下我们证明，一个集合在数码 `# k`{.Agda} 处满足这一步，当且仅当它就是 `relAt k`{.Agda}。`# k`{.Agda} 的最大元素是前驱 `# m`{.Agda}，那里的[层]{.term-ref #stage}是 `finiteStage m`{.Agda}，那里记录的关系是 `relAt m`{.Agda}，所以这一步就是 `relAt`{.Agda} 的递归子句。
 <!--ja-->
-ここまでの論理式は再帰の形を記述するだけで、その値をまだ同定していない。次の課題は、この形を満たす任意の表が、先に構成した集合 `relAt m` を正確に記録することを示すことである。そのため、記録された値の正しさと標準的な項目の存在を分けて扱う。
+## 一段階が関係を計算する
+
+一段階の論理式は、それが読む表が正しいときに正しい。表 `g`{.Agda} が `k`{.Agda} の下で正しいとは、各 `m < k`{.Agda} について、数項 `# m`{.Agda} で記録された値がすべて集合 `relAt m`{.Agda} であることをいう (`Values`{.Agda})。`k`{.Agda} の下で完全であるとは、各 `m < k`{.Agda} について `# m`{.Agda} と `relAt m`{.Agda} の順序対を含むことをいう (`Entries`{.Agda})。この二つの仮定の下で、集合が数項 `# k`{.Agda} での一段階を満たすのは、それがちょうど `relAt k`{.Agda} であるときであることを示す。`# k`{.Agda} の最大の要素は前者 `# m`{.Agda} であり、そこでの段階は `finiteStage m`{.Agda}、そこで記録される関係は `relAt m`{.Agda} なので、この一段階は `relAt`{.Agda} の再帰的な節である。
 <!--/-->
 
 <!--en-->
-## The step, against the recursion
+**Definition** (`Values`{.Agda}) The predicate `Values g k`{.Agda} states that the table is correct below `k`{.Agda}. It quantifies over every value `w`{.Agda} recorded at `# m`{.Agda}, so it says what is recorded without choosing a value.
 <!--zh-->
-## 那一步，对着这场递归
+**定义** (`Values`{.Agda}) 谓词 `Values g k`{.Agda} 陈述表在 `k`{.Agda} 之下是正确的。它对 `# m`{.Agda} 处记录的每个取值 `w`{.Agda} 量化，所以说明了所记录的是什么，而没有选定某个取值。
 <!--ja-->
-## 再帰に対するステップ
-<!--/-->
-
-<!--en-->
-`Values g k` is the correctness condition. For every `m < k`, if `g` contains an entry pairing `# m` with any model element `w`, then the underlying set of `w` equals the underlying set of `relAt m`. This states uniqueness of the set value at an already recorded index; it does not choose a unique proof or witness package.
-<!--zh-->
-`Values g k` 是正确性条件。对每个 `m < k`，若 `g` 含有把 `# m` 与任意模型元素 `w` 配成的条目，则 `w` 的底层集合等于 `relAt m` 的底层集合。这说明一个已记录索引处的集合值唯一，却不选择唯一的证明或见证包。
-<!--ja-->
-`Values g k` は正しさの条件である。各 `m < k` について、`g` が `# m` と任意の模型要素 `w` を組にした項目を含むなら、`w` の台集合は `relAt m` の台集合に等しくなる。これは、すでに記録された添字における集合値の一意性を述べるが、一意な証明や証人の組を選ぶものではない。
+**定義** (`Values`{.Agda}) 述語 `Values g k`{.Agda} は、表が `k`{.Agda} の下で正しいことを述べる。それは `# m`{.Agda} で記録された各値 `w`{.Agda} について量化するので、値を選ぶことなく、記録されたものが何かを述べる。
 <!--/-->
 
 ```agda
 Values : S → ℕ → Type (ℓ-suc ℓ)
 Values g k = (m : ℕ) → m < k → (w : S)
-           → ⟨ pr (# m) (w .fst) ∈ g .fst ⟩ → w .fst ≡ (relAt m) .fst
+           → pr (# m) (w .fst) ∈ᵗ g .fst → w .fst ≡ (relAt m) .fst
 ```
 
 <!--en-->
-`Entries g k` is the complementary completeness condition. It requires the standard entry `(# m, relAt m)` to occur in `g` for every `m < k`. Together, `Values` and `Entries` say that the table has all earlier indices and only the intended set value at each of them.
+**Definition** (`Entries`{.Agda}) The predicate `Entries g k`{.Agda} states that the table is complete below `k`{.Agda}: it contains the standard pair of `# m`{.Agda} and `relAt m`{.Agda}.
 <!--zh-->
-`Entries g k` 是与之配合的完备性条件。它要求每个 `m < k` 的标准条目 `(# m, relAt m)` 都出现在 `g` 中。`Values` 与 `Entries` 合起来表明：表含有所有更小索引，并且每个索引处只记录预期的集合值。
+**定义** (`Entries`{.Agda}) 谓词 `Entries g k`{.Agda} 陈述表在 `k`{.Agda} 之下是完全的：它含有 `# m`{.Agda} 与 `relAt m`{.Agda} 的标准有序对。
 <!--ja-->
-`Entries g k` はそれを補う完全性の条件である。各 `m < k` について、標準的な項目 `(# m, relAt m)` が `g` に現れることを要求する。`Values` と `Entries` を合わせると、表がすべての小さい添字をもち、その各添字で意図した集合値だけを記録することが分かる。
+**定義** (`Entries`{.Agda}) 述語 `Entries g k`{.Agda} は、表が `k`{.Agda} の下で完全であることを述べる。表は `# m`{.Agda} と `relAt m`{.Agda} の標準的な順序対を含む。
 <!--/-->
 
 ```agda
 Entries : S → ℕ → Type (ℓ-suc ℓ)
-Entries g k = (m : ℕ) → m < k → ⟨ pr (# m) ((relAt m) .fst) ∈ g .fst ⟩
+Entries g k = (m : ℕ) → m < k → pr (# m) ((relAt m) .fst) ∈ᵗ g .fst
 ```
 
 <!--en-->
-Any comparison `before k x y` forces `k` to be a successor. At zero the relation is empty, so a comparison gives a contradiction; at `suc m` the predecessor `m` and the required equality are immediate. This small lemma will let an element of `relAt k` be turned back into the predecessor data required by `StepOf`.
+**Lemma** (`before-suc`{.Agda}) A comparison `before k x y`{.Agda} forces `k`{.Agda} to be a successor. At zero the relation is false, and at `suc m`{.Agda} the predecessor is `m`{.Agda}.
 <!--zh-->
-任何比较 `before k x y` 都迫使 `k` 为后继数。在零处该关系为空，因此比较会导出矛盾；在 `suc m` 处，前驱 `m` 与所需等式立即可得。这个小引理稍后把 `relAt k` 的元素转换回 `StepOf` 所需的前驱数据。
+**引理** (`before-suc`{.Agda}) 比较 `before k x y`{.Agda} 迫使 `k`{.Agda} 是后继。在零处这个关系为假，在 `suc m`{.Agda} 处前驱是 `m`{.Agda}。
 <!--ja-->
-比較 `before k x y` が成り立つなら、`k` は後続数である。零では関係が空なので比較から矛盾が従い、`suc m` では直前の数 `m` と必要な等式がただちに得られる。この補題により、後で `relAt k` の要素を `StepOf` が必要とする直前の数のデータへ戻せる。
+**補題** (`before-suc`{.Agda}) 比較 `before k x y`{.Agda} は `k`{.Agda} が後者であることを強いる。ゼロでは関係は偽であり、`suc m`{.Agda} では前者は `m`{.Agda} である。
 <!--/-->
 
 ```agda
-before-suc : (k : ℕ) (x y : V ℓ) → ⟨ before k x y ⟩ → Σ[ m ∶ ℕ ] (k ≡ suc m)
+before-suc : (k : ℕ) (x y : V♯) → ⟨ before k x y ⟩ → Σ[ m ∶ ℕ ] (k ≡ suc m)
+```
+
+<!--en-->
+**Proof** At zero the hypothesis is falsity, and `⊥*-rec`{.Agda} finishes. At `suc m`{.Agda} the answer is `m`{.Agda} with `refl`{.Agda}.
+<!--zh-->
+**证明** 在零处，假设是假，`⊥*-rec`{.Agda} 完成证明。在 `suc m`{.Agda} 处，答案是 `m`{.Agda} 和 `refl`{.Agda}。
+<!--ja-->
+**証明** ゼロでは仮定が偽であり、`⊥*-rec`{.Agda} が終わらせる。`suc m`{.Agda} では答えは `m`{.Agda} と `refl`{.Agda} である。
+<!--/-->
+
+```agda
 before-suc 0    x y h = ⊥*-rec h
 before-suc (suc m) x y h = m , refl
 ```
 
 <!--en-->
-Fix a candidate relation denoted by `v`, an index denoted by `b`, and a table denoted by `f`. The equation `qb` identifies the index with the numeral `# k`, while `vals` and `ents` assert that the table is correct and complete below `k`. Under these hypotheses the semantic step at the index can be compared exactly with membership in `relAt k`.
+The next lemmas compare the step with `relAt k`{.Agda}. We fix the positions `v`{.Agda}, `b`{.Agda} and `f`{.Agda}, an environment `γ`{.Agda}, and an index `k`{.Agda} with an equation `qb`{.Agda} saying that the entry at `b`{.Agda} is the numeral `# k`{.Agda}. The entry at `f`{.Agda} is a table that is correct and complete below `k`{.Agda}.
 <!--zh-->
-固定 `v` 所指的候选关系、`b` 所指的索引与 `f` 所指的表。等式 `qb` 把索引认同为数码 `# k`，而 `vals` 与 `ents` 断言该表在 `k` 以下正确且完备。在这些假设下，索引处的语义步骤可以与 `relAt k` 中的成员关系精确比较。
+下面的引理把这一步与 `relAt k`{.Agda} 比较。我们固定位置 `v`{.Agda}、`b`{.Agda} 与 `f`{.Agda}，一个环境 `γ`{.Agda}，以及一个下标 `k`{.Agda}，并用等式 `qb`{.Agda} 说明 `b`{.Agda} 处的项是数码 `# k`{.Agda}。`f`{.Agda} 处的项是在 `k`{.Agda} 之下既正确又完全的表。
 <!--ja-->
-`v` が指す候補関係、`b` が指す添字、`f` が指す表を固定する。等式 `qb` は添字を数項 `# k` と同定し、`vals` と `ents` は表が `k` より下で正しく完全であることを主張する。これらの仮定のもとで、添字における意味論的ステップを `relAt k` への所属と正確に比較できる。
+次の補題は、一段階を `relAt k`{.Agda} と比べる。位置 `v`{.Agda}、`b`{.Agda}、`f`{.Agda}、環境 `γ`{.Agda}、添字 `k`{.Agda} を固定し、`b`{.Agda} の項目が数項 `# k`{.Agda} であることを等式 `qb`{.Agda} で述べる。`f`{.Agda} の項目は、`k`{.Agda} の下で正しくかつ完全な表である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1891,61 +1891,69 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) (k : ℕ)
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  private
-    ob : IsOrd ((lookup b γ) .fst)
-```
-
 <!--en-->
-The numeral `# k` is an ordinal. Transporting this fact against `qb : (lookup b γ) .fst ≡ # k` proves that `(lookup b γ) .fst` is an ordinal, which makes the earlier reading and filling lemmas for the step body available.
+The numeral `# k`{.Agda} is an ordinal, so by `qb`{.Agda} the entry at `b`{.Agda} is, and the readings of the step apply.
 <!--zh-->
-数码 `# k` 是序数。沿 `qb : (lookup b γ) .fst ≡ # k` 的反向搬运这一事实，便证明 `(lookup b γ) .fst` 为序数，从而可以使用先前关于步骤主体的读式与填入引理。
+数码 `# k`{.Agda} 是序数，所以由 `qb`{.Agda}，`b`{.Agda} 处的项也是序数，步的读取引理便可使用。
 <!--ja-->
-数項 `# k` は順序数である。この事実を `qb : (lookup b γ) .fst ≡ # k` に沿って逆向きに輸送すると、`(lookup b γ) .fst` が順序数であることが分かり、先に得たステップ本体の読みと書き入れの補題を使えるようになる。
+数項 `# k`{.Agda} は順序数なので、`qb`{.Agda} により `b`{.Agda} の項目も順序数であり、一段階の読解が使える。
 <!--/-->
 
 ```agda
+  private
+    ob : IsOrd ((lookup b γ) .fst)
     ob = subst IsOrd (sym qb) (numeral-ord k)
 ```
 
 <!--en-->
-Consider an explicit `StepOf` witness for a candidate value `x`. Its maximal element `c` belongs to the index, and `qb` turns this into `c .fst ∈ # k`. Numeral membership elimination recovers, under propositional truncation, a natural number `m < k` together with `c .fst ≡ # m`; elimination is valid here because the desired membership `x ∈ relAt k` is a proposition.
+**Lemma** (`into`{.Agda}) An explicit step for `x`{.Agda} puts `x`{.Agda} into `relAt k`{.Agda}.
 <!--zh-->
-考虑候选取值 `x` 的一个显式 `StepOf` 见证。其中的极大元 `c` 属于该索引，`qb` 把这一点转化为 `c .fst ∈ # k`。数码成员关系的消去在命题截断下恢复一个自然数 `m < k` 与等式 `c .fst ≡ # m`；这里可以消去命题截断，因为目标成员关系 `x ∈ relAt k` 是命题。
+**引理** (`into`{.Agda}) `x`{.Agda} 的显式步把 `x`{.Agda} 放进 `relAt k`{.Agda}。
 <!--ja-->
-候補値 `x` に対する明示的な `StepOf` の証人を考える。その極大要素 `c` は添字に属し、`qb` によって `c .fst ∈ # k` と読み替えられる。数項への所属を除去すると、命題的切り詰めのもとで自然数 `m < k` と等式 `c .fst ≡ # m` が復元される。ここで切り詰めを除去できるのは、目標の所属 `x ∈ relAt k` が命題だからである。
+**補題** (`into`{.Agda}) `x`{.Agda} についての明示的な一段階は、`x`{.Agda} を `relAt k`{.Agda} に入れる。
 <!--/-->
 
 ```agda
-    into : (x : V ℓ) → StepOf b f γ x → ⟨ x ∈ (relAt k) .fst ⟩
-    into x (c , (r , (xx , (yy , (c∈ , (cmax , (hf , (xx∈ , (yy∈
-           , (qx , hprec)))))))))) =
-      rec₁ ((x ∈ (relAt k) .fst) .snd) atC
-        (∈#-elim k (c .fst) (subst (λ t → ⟨ c .fst ∈ t ⟩) qb c∈))
+    into : (x : V♯) → StepOf b f γ x → x ∈ᵗ (relAt k) .fst
 ```
 
 <!--en-->
-For such an `m`, membership in `relAt k` is proved by its introduction lemma. The required `RelOf k x` witness uses the same components `xx` and `yy`, their memberships in `finiteStage k`, the equality identifying `x` with their ordered pair, and a comparison `before k xx yy`. The remaining work is therefore to show that the maximal `c` really corresponds to the immediate predecessor of `k` and to translate the recorded comparison accordingly.
+**Proof** The step provides a maximal member `c`{.Agda} of the index, which by `qb`{.Agda} belongs to `# k`{.Agda}. Elimination of numeral membership (`∈#-elim`{.Agda}) gives, under a sheaf existential, a number `m < k`{.Agda} with `c`{.Agda} equal to `# m`{.Agda}. The goal is a membership, hence null, so `recΩ`{.Agda} opens it.
 <!--zh-->
-对这样一个 `m`，可用 `relAt k` 的引入引理证明所需成员关系。相应的 `RelOf k x` 见证沿用分量 `xx` 与 `yy`，并需要它们属于 `finiteStage k`、`x` 与其有序对的等式，以及比较 `before k xx yy`。余下工作因而是证明极大元 `c` 确实对应 `k` 的直接前驱，并据此翻译表中记录的比较。
+**证明** 这一步提供下标的一个极大元素 `c`{.Agda}，由 `qb`{.Agda} 它属于 `# k`{.Agda}。数码成员关系的消去 (`∈#-elim`{.Agda}) 在层化存在量化之下给出数 `m < k`{.Agda}，使 `c`{.Agda} 等于 `# m`{.Agda}。目标是一个成员关系，因而是零化的，所以 `recΩ`{.Agda} 可以打开它。
 <!--ja-->
-このような `m` に対しては、`relAt k` の導入補題により必要な所属を証明する。対応する `RelOf k x` の証人は、同じ成分 `xx` と `yy`、それらの `finiteStage k` への所属、`x` をその順序対と同定する等式、そして比較 `before k xx yy` を用いる。したがって残る仕事は、極大要素 `c` が実際に `k` の直前の数に対応することを示し、それに従って表に記録された比較を翻訳することである。
+**証明** この一段階は添字の極大要素 `c`{.Agda} を与え、`qb`{.Agda} によりそれは `# k`{.Agda} に属する。数項の所属の除去 (`∈#-elim`{.Agda}) が、層化存在量化の下で、`c`{.Agda} が `# m`{.Agda} に等しいような数 `m < k`{.Agda} を与える。ゴールは所属であり零化命題なので、`recΩ`{.Agda} がそれを開く。
 <!--/-->
 
 ```agda
+    into x (c , (r , (xx , (yy , (c∈ , (cmax , (hf , (xx∈ , (yy∈
+           , (qx , hprec)))))))))) =
+      recΩ (x ∈ (relAt k) .fst) atC
+        (∈#-elim k (c .fst) (subst (λ t → c .fst ∈ᵗ t) qb c∈))
       where
-      atC : Σ[ m ∶ ℕ ] ((m < k) × (c .fst ≡ # m)) → ⟨ x ∈ (relAt k) .fst ⟩
+```
+
+<!--en-->
+For such an `m`{.Agda}, membership in `relAt k`{.Agda} is proved by `relAt-in`{.Agda}. It needs the endpoints in `finiteStage k`{.Agda}, the equation for the pair, which the step supplies, and the comparison `before k`{.Agda}. For the last, we first show that `k`{.Agda} is `suc m`{.Agda}.
+<!--zh-->
+对这样的 `m`{.Agda}，属于 `relAt k`{.Agda} 由 `relAt-in`{.Agda} 证明。它需要属于 `finiteStage k`{.Agda} 的端点、有序对的等式 (由这一步提供)，以及比较 `before k`{.Agda}。为了得到最后一项，我们先证明 `k`{.Agda} 是 `suc m`{.Agda}。
+<!--ja-->
+このような `m`{.Agda} について、`relAt k`{.Agda} への所属は `relAt-in`{.Agda} で証明される。それには、`finiteStage k`{.Agda} に属する端点、順序対の等式 (一段階が与える)、そして比較 `before k`{.Agda} が必要である。最後のものを得るために、まず `k`{.Agda} が `suc m`{.Agda} であることを示す。
+<!--/-->
+
+```agda
+      atC : Σ[ m ∶ ℕ ] ((m < k) × (c .fst ≡ # m)) → x ∈ᵗ (relAt k) .fst
       atC (m , (hm , qc)) = relAt-in k x
         (xx , (yy , (xxk , (yyk , (qx , below)))))
         where
 ```
 
 <!--en-->
-Since `c` is coded by `# m`, its being maximal among the members of `# k` should force `k = suc m`. Trichotomy compares `suc m` with `k`: the equality case gives the desired equation, while each strict case contradicts information already available about `m`, `k`, and maximality.
+The member `c = # m`{.Agda} is maximal in `# k`{.Agda}, so `k`{.Agda} is `suc m`{.Agda}. The trichotomy compares `suc m`{.Agda} with `k`{.Agda}, and two of the three outcomes are contradictory.
 <!--zh-->
-由于 `c` 由 `# m` 编码，而它又是 `# k` 的元素中的极大元，应有 `k = suc m`。三歧性比较 `suc m` 与 `k`：相等情形给出所需等式，两个严格不等情形则分别与已有的 `m`、`k` 关系或极大性矛盾。
+元素 `c = # m`{.Agda} 在 `# k`{.Agda} 中是极大的，所以 `k`{.Agda} 是 `suc m`{.Agda}。三分律比较 `suc m`{.Agda} 与 `k`{.Agda}，三种结果中有两种导致矛盾。
 <!--ja-->
-`c` は `# m` によって符号化され、しかも `# k` の要素の中で極大なので、`k = suc m` でなければならない。三分律で `suc m` と `k` を比較すると、等しい場合には求める等式が得られ、二つの狭義不等号の場合は、それぞれ既知の `m` と `k` の関係または極大性に矛盾する。
+要素 `c = # m`{.Agda} は `# k`{.Agda} の中で極大なので、`k`{.Agda} は `suc m`{.Agda} である。三分律が `suc m`{.Agda} と `k`{.Agda} を比べ、三つの結果のうち二つは矛盾する。
 <!--/-->
 
 ```agda
@@ -1953,102 +1961,125 @@ Since `c` is coded by `# m`, its being maximal among the members of `# k` should
         ksuc = decide (suc m ≟ k)
           where
           decide : NatOrder.Trichotomy (suc m) k → k ≡ suc m
+```
+
+<!--en-->
+If `suc m < k`{.Agda}, then `# (suc m)`{.Agda} belongs to `# k`{.Agda}, by monotonicity of numerals (`#mono`{.Agda}), and `c = # m`{.Agda} belongs to `# (suc m)`{.Agda}. This gives a member of the index above `c`{.Agda}, which contradicts the maximality `cmax`{.Agda}. The argument has two memberships to supply.
+<!--zh-->
+若 `suc m < k`{.Agda}，则由数码的单调性 (`#mono`{.Agda})，`# (suc m)`{.Agda} 属于 `# k`{.Agda}，而 `c = # m`{.Agda} 属于 `# (suc m)`{.Agda}。这给出下标中高于 `c`{.Agda} 的一个元素，与极大性 `cmax`{.Agda} 矛盾。论证需要提供两个成员关系。
+<!--ja-->
+`suc m < k`{.Agda} なら、数項の単調性 (`#mono`{.Agda}) により `# (suc m)`{.Agda} は `# k`{.Agda} に属し、`c = # m`{.Agda} は `# (suc m)`{.Agda} に属する。これは添字の中に `c`{.Agda} より上の要素があることを意味し、極大性 `cmax`{.Agda} に矛盾する。議論には二つの所属を与える必要がある。
+<!--/-->
+
+```agda
           decide (NatOrder.lt hlt) = ⊥₀-rec
-```
-
-<!--en-->
-If `suc m < k`, then the numeral `#(suc m)` is itself a member of `# k`. Since `c = # m`, we also have `c ∈ #(suc m)`. These two membership facts exhibit a member of the index strictly above `c`, contradicting the maximality clause.
-<!--zh-->
-若 `suc m < k`，则数码 `#(suc m)` 本身属于 `# k`。又因 `c = # m`，还有 `c ∈ #(suc m)`。这两个成员关系事实在索引中给出了一个严格位于 `c` 之上的元素，与极大性子句矛盾。
-<!--ja-->
-もし `suc m < k` なら、数項 `#(suc m)` 自身が `# k` に属する。また `c = # m` なので、`c ∈ #(suc m)` でもある。この二つの所属は、添字の中に `c` より真に大きい要素があることを示し、極大性の節に矛盾する。
-<!--/-->
-
-```agda
             (cmax (numS (suc m))
-              (subst (λ t → ⟨ (numS (suc m)) .fst ∈ t ⟩) (sym qb)
-                (subst (λ t → ⟨ t ∈ # k ⟩) (sym (numS-fst (suc m)))
-                  (#mono (suc m) k hlt)))
-              (subst (λ t → ⟨ c .fst ∈ t ⟩) (sym (numS-fst (suc m)))
 ```
 
 <!--en-->
-If instead `k < suc m`, removing the successors yields `k ≤ m`, which is incompatible with the already known `m < k`. Hence only equality remains, and reversing the trichotomy equality gives `k ≡ suc m` in the orientation needed below.
+First, `# (suc m)`{.Agda} belongs to the index.
 <!--zh-->
-反之，若 `k < suc m`，去掉后继便得到 `k ≤ m`，这与已知的 `m < k` 不相容。因此只余相等情形；把三歧性给出的等式反向，即得下文所需方向的 `k ≡ suc m`。
+首先，`# (suc m)`{.Agda} 属于下标。
 <!--ja-->
-反対に `k < suc m` なら、後続を外すことで `k ≤ m` が得られ、既知の `m < k` と両立しない。したがって等しい場合だけが残り、三分律から得た等式を反転すると、以下で必要な向きの `k ≡ suc m` が得られる。
+第一に、`# (suc m)`{.Agda} は添字に属する。
 <!--/-->
 
 ```agda
-                (subst (λ t → ⟨ t ∈ # (suc m) ⟩) (sym qc)
+              (subst (λ t → (numS (suc m)) .fst ∈ᵗ t) (sym qb)
+                (subst (λ t → t ∈ᵗ # k) (sym (numS-fst (suc m)))
+                  (#mono (suc m) k hlt)))
+```
+
+<!--en-->
+Second, `c`{.Agda} belongs to `# (suc m)`{.Agda}, because `c`{.Agda} is `# m`{.Agda}.
+<!--zh-->
+其次，`c`{.Agda} 属于 `# (suc m)`{.Agda}，因为 `c`{.Agda} 就是 `# m`{.Agda}。
+<!--ja-->
+第二に、`c`{.Agda} は `# (suc m)`{.Agda} に属する。`c`{.Agda} が `# m`{.Agda} だからである。
+<!--/-->
+
+```agda
+              (subst (λ t → c .fst ∈ᵗ t) (sym (numS-fst (suc m)))
+                (subst (λ t → t ∈ᵗ # (suc m)) (sym qc)
                   (#mono m (suc m) NatOrder.≤-refl))))
+```
+
+<!--en-->
+If the two are equal, then reversing the equation gives what we want.
+<!--zh-->
+若两者相等，把等式反过来就是所要的结果。
+<!--ja-->
+二つが等しければ、等式を逆にしたものが求めるものである。
+<!--/-->
+
+```agda
           decide (NatOrder.eq e) = sym e
+```
+
+<!--en-->
+If `k < suc m`{.Agda}, then removing the successor gives `k ≤ m`{.Agda}, which is impossible together with `m < k`{.Agda} by asymmetry.
+<!--zh-->
+若 `k < suc m`{.Agda}，去掉后继得 `k ≤ m`{.Agda}，它与 `m < k`{.Agda} 由非对称性不能并存。
+<!--ja-->
+`k < suc m`{.Agda} なら、後者を外して `k ≤ m`{.Agda} が得られ、これは非対称性により `m < k`{.Agda} と両立しない。
+<!--/-->
+
+```agda
           decide (NatOrder.gt hgt) = ⊥₀-rec (<-asym hm (pred-≤-pred hgt))
 ```
 
 <!--en-->
-The step witness already places `xx` in `Lset ((lookup b γ) .fst)`. Transport along `qb` identifies this set with `Lset (# k)`, which is `finiteStage k`, and therefore supplies the first stage-membership component required by `RelOf k x`.
+The endpoints lie in the stage at the index, which by `qb`{.Agda} is `Lset (# k)`{.Agda}, that is, `finiteStage k`{.Agda}.
 <!--zh-->
-步进见证已经给出 `xx` 属于 `Lset ((lookup b γ) .fst)`。沿 `qb` 搬运，把这个集合识别为 `Lset (# k)`，也就是 `finiteStage k`，从而得到 `RelOf k x` 所需的第一个层成员关系分量。
+端点属于下标处的[层]{.term-ref #stage}，由 `qb`{.Agda} 它是 `Lset (# k)`{.Agda}，即 `finiteStage k`{.Agda}。
 <!--ja-->
-ステップの証人はすでに、`xx` が `Lset ((lookup b γ) .fst)` に属することを与えている。`qb` に沿って輸送すると、この集合は `Lset (# k)`、すなわち `finiteStage k` と同定され、`RelOf k x` が必要とする第一の段階所属の成分が得られる。
+端点は添字での段階に属し、これは `qb`{.Agda} により `Lset (# k)`{.Agda}、すなわち `finiteStage k`{.Agda} である。
 <!--/-->
 
 ```agda
-        xxk : ⟨ xx .fst ∈ finiteStage k ⟩
-        xxk = subst (λ t → ⟨ xx .fst ∈ Lset t ⟩) qb xx∈
+        xxk : xx .fst ∈ᵗ finiteStage k
+        xxk = subst (λ t → xx .fst ∈ᵗ Lset t) qb xx∈
+
+        yyk : yy .fst ∈ᵗ finiteStage k
+        yyk = subst (λ t → yy .fst ∈ᵗ Lset t) qb yy∈
 ```
 
 <!--en-->
-Both endpoints of the pair must lie in the stage indexed by `k`. For the second endpoint, the equation identifying the bound with `# k` changes membership in `Lset ((lookup b γ) .fst)` into membership in `finiteStage k`.
+The relation `r`{.Agda} that the table records at `c = # m`{.Agda} is `relAt m`{.Agda}, by correctness of the table.
 <!--zh-->
-有序对的两个端点都必须属于由 `k` 索引的层。对于第二个端点，界等于 `# k` 的等式把 `Lset ((lookup b γ) .fst)` 中的成员关系化为 `finiteStage k` 中的成员关系。
+表在 `c = # m`{.Agda} 处记录的关系 `r`{.Agda} 是 `relAt m`{.Agda}，这由表的正确性得到。
 <!--ja-->
-順序対の二つの端点は、いずれも `k` で添字づけられた段階に属さなければならない。第二の端点については、上界を `# k` と同一視する等式により、`Lset ((lookup b γ) .fst)` への所属を `finiteStage k` への所属に移す。
-<!--/-->
-
-```agda
-        yyk : ⟨ yy .fst ∈ finiteStage k ⟩
-        yyk = subst (λ t → ⟨ yy .fst ∈ Lset t ⟩) qb yy∈
-```
-
-<!--en-->
-The table entry indexed by the predecessor numeral records a relation `r`. After the first coordinate is changed from `c .fst` to `# m`, the correctness hypothesis `vals` identifies the underlying set of `r` with `relAt m`.
-<!--zh-->
-以前驱数码为索引的表项记录了关系 `r`。把第一分量从 `c .fst` 化为 `# m` 后，正确性假设 `vals` 便把 `r` 的底层集合认同为 `relAt m`。
-<!--ja-->
-前者の数項で添字づけられた表の項目は、関係 `r` を記録している。第一成分を `c .fst` から `# m` に移すと、正しさの仮定 `vals` によって `r` の台集合が `relAt m` と同一視される。
+表が `c = # m`{.Agda} で記録する関係 `r`{.Agda} は、表の正しさにより `relAt m`{.Agda} である。
 <!--/-->
 
 ```agda
         rval : r .fst ≡ (relAt m) .fst
         rval = vals m hm r
-          (subst (λ t → ⟨ pr t (r .fst) ∈ (lookup f γ) .fst ⟩) qc hf)
+          (subst (λ t → pr t (r .fst) ∈ᵗ (lookup f γ) .fst) qc hf)
 ```
 
 <!--en-->
-The step witness initially compares the endpoints over `Lset (c .fst)` using the relation held by `r`. The equations `c .fst ≡ # m` and `r .fst ≡ (relAt m) .fst` rewrite this as `precedes (Rel m) (finiteStage m)`.
+So the comparison of the step, `precedes`{.Agda} over the stage at `c`{.Agda} for `Held r`{.Agda}, becomes `precedes`{.Agda} over `finiteStage m`{.Agda} for `Rel m`{.Agda}.
 <!--zh-->
-步进见证起初在 `Lset (c .fst)` 上用 `r` 所持的关系比较两个端点。等式 `c .fst ≡ # m` 与 `r .fst ≡ (relAt m) .fst` 把它改写为 `precedes (Rel m) (finiteStage m)`。
+于是这一步中的比较，即 `c`{.Agda} 处的[层]{.term-ref #stage}上关于 `Held r`{.Agda} 的 `precedes`{.Agda}，变成 `finiteStage m`{.Agda} 上关于 `Rel m`{.Agda} 的 `precedes`{.Agda}。
 <!--ja-->
-ステップの証人は初め、`Lset (c .fst)` 上で `r` が保持する関係を用いて二つの端点を比較する。等式 `c .fst ≡ # m` と `r .fst ≡ (relAt m) .fst` により、これは `precedes (Rel m) (finiteStage m)` に書き換えられる。
+したがって一段階の比較、すなわち `c`{.Agda} での段階の上で `Held r`{.Agda} に関する `precedes`{.Agda} は、`finiteStage m`{.Agda} の上で `Rel m`{.Agda} に関する `precedes`{.Agda} になる。
 <!--/-->
 
 ```agda
         atM : ⟨ precedes (Rel m) (finiteStage m) (xx .fst) (yy .fst) ⟩
-        atM = subst (λ t → ⟨ precedes (λ s u → pr s u ∈ t) (finiteStage m)
+        atM = subst (λ t → ⟨ precedes (λ s u → (pr s u ∈ t) .fst) (finiteStage m)
                               (xx .fst) (yy .fst) ⟩) rval
           (subst (λ t → ⟨ precedes (Held r) (Lset t) (xx .fst) (yy .fst) ⟩) qc
             hprec)
 ```
 
 <!--en-->
-To obtain the recursive comparison, `precedes-map` replaces the base relation `Rel m` by `before m`. Its hypothesis runs in the reverse direction, from `before m` to membership in `relAt m`, because the base relation occurs in the premise of the agreement condition. Thus the result is `before (suc m)`, and the equation `k ≡ suc m` finally yields `before k`.
+Finally `precedes-map`{.Agda} replaces `Rel m`{.Agda} by `before m`{.Agda}, using `relAt-fill`{.Agda} for the hypothesis, and `k = suc m`{.Agda} turns the result into `before k`{.Agda}.
 <!--zh-->
-为了得到递归比较，`precedes-map` 把基底关系 `Rel m` 换成 `before m`。由于基底关系出现在一致性条件的前件中，它所需的假设方向相反，即从 `before m` 走向 `relAt m` 中的成员关系。因此先得到 `before (suc m)`，再由等式 `k ≡ suc m` 得到 `before k`。
+最后 `precedes-map`{.Agda} 把 `Rel m`{.Agda} 换成 `before m`{.Agda}，其假设用 `relAt-fill`{.Agda} 提供，再由 `k = suc m`{.Agda} 把结果变成 `before k`{.Agda}。
 <!--ja-->
-再帰的な比較を得るため、`precedes-map` は基底関係 `Rel m` を `before m` に置き換える。基底関係は一致条件の前提に現れるため、必要な仮定の向きは逆であり、`before m` から `relAt m` への所属へ進む。こうしてまず `before (suc m)` が得られ、等式 `k ≡ suc m` から `before k` が従う。
+最後に `precedes-map`{.Agda} が `Rel m`{.Agda} を `before m`{.Agda} に置き換える。その仮定には `relAt-fill`{.Agda} を使い、`k = suc m`{.Agda} で結果を `before k`{.Agda} に変える。
 <!--/-->
 
 ```agda
@@ -2059,40 +2090,51 @@ To obtain the recursive comparison, `precedes-map` replaces the base relation `R
 ```
 
 <!--en-->
-For the converse direction, a member described by `RelOf k` must be turned into a semantic step witness. The two endpoints are already present; the remaining task is to recover the predecessor index, its relation entry, and the assertion that this predecessor is the maximal member of the bound.
+**Lemma** (`from`{.Agda}) Conversely, a decomposition of `x`{.Agda} in `RelOf k x`{.Agda} gives an explicit step.
 <!--zh-->
-在反方向上，要把由 `RelOf k` 描述的元素化为语义步进见证。两个端点已经给出；余下的任务是恢复前驱索引及其关系表项，并证明此前驱是界中的极大元素。
+**引理** (`from`{.Agda}) 反过来，`RelOf k x`{.Agda} 中 `x`{.Agda} 的分解给出一个显式的步。
 <!--ja-->
-逆方向では、`RelOf k` で記述された要素を意味論的なステップの証人へ変換する。二つの端点はすでに与えられており、残る仕事は前者の添字とその関係の項目を復元し、その前者が上界の最大要素であることを示すことである。
+**補題** (`from`{.Agda}) 逆に、`RelOf k x`{.Agda} における `x`{.Agda} の分解は、明示的な一段階を与える。
 <!--/-->
 
 ```agda
-    from : (x : V ℓ) → RelOf k x → StepOf b f γ x
-    from x (xx , (yy , (xx∈ , (yy∈ , (qx , hbf))))) =
-      numS m , (relAt m , (xx , (yy , (c∈ , (cmax , (hf , (xxb , (yyb
-        , (qx , hprec)))))))))
-      where
+    from : (x : V♯) → RelOf k x → StepOf b f γ x
 ```
 
 <!--en-->
-A proof of `before k` cannot exist when `k` is zero. The lemma `before-suc` therefore extracts a natural number `m` for which the comparison occurs at the successor stage.
+**Proof** The step consists of the predecessor numeral as the maximal member, the relation `relAt m`{.Agda} recorded there, the two endpoints with the facts about them, and the comparison.
 <!--zh-->
-当 `k` 为零时，`before k` 不可能有证明。因此，引理 `before-suc` 从现有比较中取出自然数 `m`，使该比较发生在后继层。
+**证明** 这一步由作为极大元素的前驱数码、在那里记录的关系 `relAt m`{.Agda}、两个端点及其相关事实，以及比较组成。
 <!--ja-->
-`k` が零なら `before k` の証明は存在しない。したがって補題 `before-suc` は、比較が後者段階で生じるような自然数 `m` を取り出す。
+**証明** この一段階は、極大要素としての前者の数項、そこで記録される関係 `relAt m`{.Agda}、二つの端点とそれらについての事実、そして比較からなる。
 <!--/-->
 
 ```agda
+    from x (xx , (yy , (xx∈ , (yy∈ , (qx , hbf))))) =
+      numS m , (relAt m , (xx , (yy , (c∈ , (cmax , (hf , (xxb , (yyb
+        , (qx , hprec)))))))))
+```
+
+<!--en-->
+The comparison `before k`{.Agda} is impossible at zero, so `before-suc`{.Agda} gives the predecessor `m`{.Agda} with `k = suc m`{.Agda}.
+<!--zh-->
+比较 `before k`{.Agda} 在零处不可能，所以 `before-suc`{.Agda} 给出前驱 `m`{.Agda}，并且 `k = suc m`{.Agda}。
+<!--ja-->
+比較 `before k`{.Agda} はゼロでは不可能なので、`before-suc`{.Agda} が前者 `m`{.Agda} と `k = suc m`{.Agda} を与える。
+<!--/-->
+
+```agda
+      where
       m : ℕ
       m = before-suc k (xx .fst) (yy .fst) hbf .fst
 ```
 
 <!--en-->
-The same successor analysis supplies the equation `k ≡ suc m`. This equation is the link between the comparison at level `k` and the recursive step whose base data live at level `m`.
+The equation `qk`{.Agda} is the second component of the same lemma.
 <!--zh-->
-同一次后继分析还给出等式 `k ≡ suc m`。该等式把第 `k` 层的比较与以第 `m` 层数据为基底的递归步联系起来。
+等式 `qk`{.Agda} 是同一引理的第二分量。
 <!--ja-->
-同じ後者の分析から等式 `k ≡ suc m` も得られる。この等式が、段階 `k` での比較と、段階 `m` のデータを基底とする再帰のステップを結びつける。
+等式 `qk`{.Agda} は同じ補題の第二成分である。
 <!--/-->
 
 ```agda
@@ -2101,11 +2143,11 @@ The same successor analysis supplies the equation `k ≡ suc m`. This equation i
 ```
 
 <!--en-->
-Since `k` is `suc m`, the predecessor satisfies `m < k`. This bound permits the proof to use both the correctness and the completeness assumptions for the approximation table at index `m`.
+Since `k`{.Agda} is `suc m`{.Agda}, we have `m < k`{.Agda}, which lets us use the correctness and completeness of the table at `m`{.Agda}.
 <!--zh-->
-由于 `k` 等于 `suc m`，前驱满足 `m < k`。这个界使证明能够在索引 `m` 处同时使用逼近表的正确性与完备性假设。
+由于 `k`{.Agda} 是 `suc m`{.Agda}，有 `m < k`{.Agda}，这使我们可以使用表在 `m`{.Agda} 处的正确性与完全性。
 <!--ja-->
-`k` は `suc m` なので、前者は `m < k` を満たす。この上界により、添字 `m` における近似表の正しさと完全性の仮定をともに利用できる。
+`k`{.Agda} は `suc m`{.Agda} なので `m < k`{.Agda} が成り立ち、表の `m`{.Agda} での正しさと完全性が使える。
 <!--/-->
 
 ```agda
@@ -2114,110 +2156,100 @@ Since `k` is `suc m`, the predecessor satisfies `m < k`. This bound permits the 
 ```
 
 <!--en-->
-The numeral representing the predecessor must be a member of the bound stored in `b`. The inequality `m < k` gives `# m ∈ # k`; the equations for `numS m` and the bound transport this membership to the required form.
+The numeral `# m`{.Agda} belongs to `# k`{.Agda} by monotonicity, hence to the index by `qb`{.Agda}.
 <!--zh-->
-表示前驱的数码必须属于 `b` 中保存的界。不等式 `m < k` 给出 `# m ∈ # k`；关于 `numS m` 与界的等式再把这项成员关系化为所需形式。
+由单调性，数码 `# m`{.Agda} 属于 `# k`{.Agda}，因而由 `qb`{.Agda} 属于下标。
 <!--ja-->
-前者を表す数項は、`b` に保存された上界の要素でなければならない。不等式 `m < k` から `# m ∈ # k` が得られ、`numS m` と上界についての等式がこの所属を必要な形へ移す。
+単調性により数項 `# m`{.Agda} は `# k`{.Agda} に属し、したがって `qb`{.Agda} により添字に属する。
 <!--/-->
 
 ```agda
-      c∈ : ⟨ (numS m) .fst ∈ (lookup b γ) .fst ⟩
-      c∈ = subst (λ t → ⟨ (numS m) .fst ∈ t ⟩) (sym qb)
-        (subst (λ t → ⟨ t ∈ # k ⟩) (sym (numS-fst m)) (#mono m k hm))
+      c∈ : (numS m) .fst ∈ᵗ (lookup b γ) .fst
+      c∈ = subst (λ t → (numS m) .fst ∈ᵗ t) (sym qb)
+        (subst (λ t → t ∈ᵗ # k) (sym (numS-fst m)) (#mono m k hm))
 ```
 
 <!--en-->
-It remains to show that `# m` is maximal among the members of `# k`. Given `d ∈ # k` and `# m ∈ d`, numeral elimination presents `d` merely as some `# j` with `j < k`; the two memberships would then force both `m < j` and `j ≤ m`.
+It is maximal in the index. Let `d`{.Agda} be a member of the index with `# m`{.Agda} among its members. Elimination of numeral membership presents `d`{.Agda} as some `# j`{.Agda} with `j < k`{.Agda}, under a sheaf existential, and the goal is falsity, so `absurd♯`{.Agda} eliminates it.
 <!--zh-->
-还需证明 `# m` 是 `# k` 的元素中的极大者。给定 `d ∈ # k` 与 `# m ∈ d`，数码消去只在命题截断中把 `d` 表成某个满足 `j < k` 的 `# j`；这两项成员关系将同时迫使 `m < j` 与 `j ≤ m`。
+它在下标中是极大的。设 `d`{.Agda} 是下标的元素，并且 `# m`{.Agda} 是 `d`{.Agda} 的元素。数码成员关系的消去在层化存在量化之下，把 `d`{.Agda} 呈现为某个 `# j`{.Agda}，其中 `j < k`{.Agda}；目标是假，所以 `absurd♯`{.Agda} 可以消去它。
 <!--ja-->
-さらに、`# m` が `# k` の要素のうち最大であることを示す必要がある。`d ∈ # k` と `# m ∈ d` が与えられると、数項の消去は命題的切り詰めの中で `d` を `j < k` を満たすある `# j` として表す。この二つの所属から `m < j` と `j ≤ m` が同時に従う。
+それは添字の中で極大である。`d`{.Agda} を添字の要素で、`# m`{.Agda} をその要素にもつものとする。数項の所属の除去が、層化存在量化の下で `d`{.Agda} をある `# j`{.Agda} (`j < k`{.Agda}) として提示する。ゴールは偽なので、`absurd♯`{.Agda} がそれを除去する。
 <!--/-->
 
 ```agda
-      cmax : (d : S) → ⟨ d .fst ∈ (lookup b γ) .fst ⟩
-           → ⟨ (numS m) .fst ∈ d .fst ⟩ → ⊥₀
-      cmax d hd hc = rec₁ isProp⊥ step
-        (∈#-elim k (d .fst) (subst (λ t → ⟨ d .fst ∈ t ⟩) qb hd))
+      cmax : (d : S) → d .fst ∈ᵗ (lookup b γ) .fst
+           → (numS m) .fst ∈ᵗ d .fst → ⊥₀
+      cmax d hd hc = absurd♯ step
+        (∈#-elim k (d .fst) (subst (λ t → d .fst ∈ᵗ t) qb hd))
+```
+
+<!--en-->
+In that case `j < k = suc m`{.Agda} gives `j ≤ m`{.Agda}, while `# m ∈ # j`{.Agda} gives `m < j`{.Agda}, and asymmetry closes the case.
+<!--zh-->
+这时 `j < k = suc m`{.Agda} 给出 `j ≤ m`{.Agda}，而 `# m ∈ # j`{.Agda} 给出 `m < j`{.Agda}，非对称性使这一情形矛盾。
+<!--ja-->
+この場合、`j < k = suc m`{.Agda} から `j ≤ m`{.Agda} が得られ、`# m ∈ # j`{.Agda} から `m < j`{.Agda} が得られ、非対称性がこの場合を閉じる。
+<!--/-->
+
+```agda
         where
-```
-
-<!--en-->
-In a branch where `d ≡ # j`, membership of `d` in `# k = # (suc m)` gives `j ≤ m`. Membership of `# m` in `d` gives the opposing strict inequality `m < j`, so asymmetry of the natural-number order closes the branch.
-<!--zh-->
-在 `d ≡ # j` 的分支中，`d` 属于 `# k = # (suc m)` 给出 `j ≤ m`。另一方面，`# m` 属于 `d` 给出严格不等式 `m < j`，自然数序的非对称性遂排除该分支。
-<!--ja-->
-`d ≡ # j` という分岐では、`d` が `# k = # (suc m)` に属することから `j ≤ m` が得られる。一方、`# m` が `d` に属することから狭義不等式 `m < j` が得られるので、自然数順序の非対称性がこの分岐を退ける。
-<!--/-->
-
-```agda
         step : Σ[ j ∶ ℕ ] ((j < k) × (d .fst ≡ # j)) → ⊥₀
         step (j , (hj , qd)) = <-asym mj (pred-≤-pred (subst (λ i → j < i) qk hj))
+```
+
+<!--en-->
+The inequality `m < j`{.Agda} comes from the correspondence between membership of numerals and the strict order (`#∈#-elim`{.Agda}), after the equations for `numS m`{.Agda} and `d`{.Agda} rewrite the membership.
+<!--zh-->
+不等式 `m < j`{.Agda} 来自数码的成员关系与严格序的对应 (`#∈#-elim`{.Agda})，在关于 `numS m`{.Agda} 与 `d`{.Agda} 的等式改写了成员关系之后得到。
+<!--ja-->
+不等式 `m < j`{.Agda} は、数項の所属と狭義順序の対応 (`#∈#-elim`{.Agda}) から得られる。その前に `numS m`{.Agda} と `d`{.Agda} についての等式で所属を書き換える。
+<!--/-->
+
+```agda
           where
           mj : m < j
           mj = #∈#-elim m j
+            (subst (λ t → t ∈ᵗ # j) (numS-fst m)
+              (subst (λ t → (numS m) .fst ∈ᵗ t) qd hc))
 ```
 
 <!--en-->
-The derivation of `m < j` uses the exact correspondence between membership of von Neumann numerals and strict order. The equalities for `numS m` and `d ≡ # j` first rewrite the assumed membership into `# m ∈ # j`, after which numeral membership can be decoded.
+Completeness of the table gives the entry of `# m`{.Agda} and `relAt m`{.Agda}, with `numS-fst`{.Agda} rewriting the first coordinate.
 <!--zh-->
-`m < j` 的推导使用冯·诺伊曼数码的成员关系与严格序之间的准确对应。关于 `numS m` 的等式和 `d ≡ # j` 先把假设的成员关系改写为 `# m ∈ # j`，随后即可解码数码成员关系。
+表的完全性给出 `# m`{.Agda} 与 `relAt m`{.Agda} 的表项，其第一坐标由 `numS-fst`{.Agda} 改写。
 <!--ja-->
-`m < j` の導出には、フォン・ノイマン数項の所属と狭義順序との正確な対応を用いる。`numS m` の等式と `d ≡ # j` により、仮定された所属をまず `# m ∈ # j` に書き換え、その後で数項の所属を復号する。
+表の完全性が `# m`{.Agda} と `relAt m`{.Agda} の項目を与え、第一座標は `numS-fst`{.Agda} で書き換えられる。
 <!--/-->
 
 ```agda
-            (subst (λ t → ⟨ t ∈ # j ⟩) (numS-fst m)
-              (subst (λ t → ⟨ (numS m) .fst ∈ t ⟩) qd hc))
-```
-
-<!--en-->
-Completeness `ents` supplies the standard table entry `(# m , relAt m)` because `m < k`. Rewriting `# m` as the underlying set of `numS m` gives exactly the entry required by the semantic step witness.
-<!--zh-->
-由于 `m < k`，完备性 `ents` 给出标准表项 `(# m , relAt m)`。把 `# m` 改写为 `numS m` 的底层集合，便得到语义步进见证所需的表项。
-<!--ja-->
-`m < k` であるため、完全性 `ents` は標準的な表の項目 `(# m , relAt m)` を与える。`# m` を `numS m` の台集合として書き換えると、意味論的なステップの証人が要求する項目が得られる。
-<!--/-->
-
-```agda
-      hf : ⟨ pr ((numS m) .fst) ((relAt m) .fst) ∈ (lookup f γ) .fst ⟩
-      hf = subst (λ t → ⟨ pr t ((relAt m) .fst) ∈ (lookup f γ) .fst ⟩)
+      hf : pr ((numS m) .fst) ((relAt m) .fst) ∈ᵗ (lookup f γ) .fst
+      hf = subst (λ t → pr t ((relAt m) .fst) ∈ᵗ (lookup f γ) .fst)
         (sym (numS-fst m)) (ents m hm)
 ```
 
 <!--en-->
-The `RelOf k` record places the first endpoint in `finiteStage k`, which is `Lset (# k)`. Rewriting `# k` by the bound equation places that endpoint in `Lset ((lookup b γ) .fst)`, as required by `StepOf`.
+The endpoints lie in the stage at the index by the same rewriting along `qb`{.Agda}, backwards.
 <!--zh-->
-`RelOf k` 记录把第一个端点置于 `finiteStage k`，也就是 `Lset (# k)`。用界等式改写 `# k` 后，该端点便属于 `Lset ((lookup b γ) .fst)`，正好满足 `StepOf` 的要求。
+端点属于下标处的[层]{.term-ref #stage}，这由沿 `qb`{.Agda} 的同一改写 (反向) 得到。
 <!--ja-->
-`RelOf k` の記録は第一の端点を `finiteStage k`、すなわち `Lset (# k)` に置く。上界の等式で `# k` を書き換えると、その端点は `Lset ((lookup b γ) .fst)` に属し、`StepOf` の要件を満たす。
+端点が添字での段階に属することは、`qb`{.Agda} に沿った同じ書き換えを逆向きに行って得られる。
 <!--/-->
 
 ```agda
-      xxb : ⟨ xx .fst ∈ Lset ((lookup b γ) .fst) ⟩
-      xxb = subst (λ t → ⟨ xx .fst ∈ Lset t ⟩) (sym qb) xx∈
+      xxb : xx .fst ∈ᵗ Lset ((lookup b γ) .fst)
+      xxb = subst (λ t → xx .fst ∈ᵗ Lset t) (sym qb) xx∈
+
+      yyb : yy .fst ∈ᵗ Lset ((lookup b γ) .fst)
+      yyb = subst (λ t → yy .fst ∈ᵗ Lset t) (sym qb) yy∈
 ```
 
 <!--en-->
-The same transport places the second endpoint in the stage determined by the bound. The two endpoint conditions ensure that the reconstructed step remains a bounded relation rather than a comparison over arbitrary sets.
+The comparison is first rewritten along `k = suc m`{.Agda}, which exposes `precedes`{.Agda} over `before m`{.Agda}, and the equation for `numS m`{.Agda} turns the stage into the stage at the maximal member.
 <!--zh-->
-同样的运输把第二个端点置于由界确定的层中。这两个端点条件保证重建出的步仍是有界关系，而不是任意集合上的比较。
+比较先沿 `k = suc m`{.Agda} 改写，露出 `before m`{.Agda} 之上的 `precedes`{.Agda}，而关于 `numS m`{.Agda} 的等式把[层]{.term-ref #stage}换成极大元素处的[层]{.term-ref #stage}。
 <!--ja-->
-同じ移送によって、第二の端点も上界が定める段階に置かれる。二つの端点条件により、復元されたステップは任意の集合上の比較ではなく、有界な関係にとどまる。
-<!--/-->
-
-```agda
-      yyb : ⟨ yy .fst ∈ Lset ((lookup b γ) .fst) ⟩
-      yyb = subst (λ t → ⟨ yy .fst ∈ Lset t ⟩) (sym qb) yy∈
-```
-
-<!--en-->
-The comparison stored in `RelOf k` is first rewritten along `k ≡ suc m`, exposing the recursive clause `precedes (before m) (finiteStage m)`. To express the semantic step, its base relation must then be changed from `before m` to membership in `relAt m`.
-<!--zh-->
-`RelOf k` 中保存的比较先沿 `k ≡ suc m` 改写，从而显出递归子句 `precedes (before m) (finiteStage m)`。为了得到语义步进，还须把其基底关系从 `before m` 换成 `relAt m` 中的成员关系。
-<!--ja-->
-`RelOf k` に保存された比較をまず `k ≡ suc m` に沿って書き換え、再帰節 `precedes (before m) (finiteStage m)` を現す。意味論的なステップを得るには、さらにその基底関係を `before m` から `relAt m` への所属へ置き換えなければならない。
+比較はまず `k = suc m`{.Agda} に沿って書き換えられ、`before m`{.Agda} の上の `precedes`{.Agda} が現れる。`numS m`{.Agda} についての等式が、段階を極大要素での段階に換える。
 <!--/-->
 
 ```agda
@@ -2225,233 +2257,292 @@ The comparison stored in `RelOf k` is first rewritten along `k ≡ suc m`, expos
                  (xx .fst) (yy .fst) ⟩
       hprec = subst (λ t → ⟨ precedes (Held (relAt m)) (Lset t)
                               (xx .fst) (yy .fst) ⟩) (sym (numS-fst m))
-        (precedes-map (before m) (Rel m) (finiteStage m) (xx .fst) (yy .fst)
 ```
 
 <!--en-->
-Here `precedes-map` uses `relAt-rep`, whose direction is from membership in `relAt m` back to `before m`; contravariance in the agreement premise then produces a comparison based on `Rel m`. Finally the numeral equation rewrites the stage as `Lset ((numS m) .fst)`, giving the last field of `StepOf`.
+Then `precedes-map`{.Agda} changes the base order to `Rel m`{.Agda}. Its hypothesis, from `before m`{.Agda} to `Rel m`{.Agda}, is `relAt-rep`{.Agda}.
 <!--zh-->
-这里，`precedes-map` 使用方向从 `relAt m` 中的成员关系回到 `before m` 的 `relAt-rep`；一致性前件中的反变性于是给出以 `Rel m` 为基底的比较。最后，数码等式把该层改写为 `Lset ((numS m) .fst)`，从而得到 `StepOf` 的最后一个字段。
+然后 `precedes-map`{.Agda} 把基序换成 `Rel m`{.Agda}。它的假设，即从 `before m`{.Agda} 到 `Rel m`{.Agda}，就是 `relAt-rep`{.Agda}。
 <!--ja-->
-ここで `precedes-map` は、`relAt m` への所属から `before m` へ戻る向きの `relAt-rep` を用いる。一致条件の前提における反変性により、`Rel m` を基底とする比較が得られる。最後に数項の等式で段階を `Lset ((numS m) .fst)` に書き換え、`StepOf` の最後の欄を得る。
+続いて `precedes-map`{.Agda} が基底の順序を `Rel m`{.Agda} に換える。その仮定、すなわち `before m`{.Agda} から `Rel m`{.Agda} への向きは、`relAt-rep`{.Agda} である。
 <!--/-->
 
 ```agda
+        (precedes-map (before m) (Rel m) (finiteStage m) (xx .fst) (yy .fst)
           (λ w t hw ht hR → relAt-rep m w t hw ht hR)
           (subst (λ j → ⟨ before j (xx .fst) (yy .fst) ⟩) qk hbf))
 ```
 
 <!--en-->
-The lemma `step-rel` proves that any set satisfying the step formula at index `k` equals `relAt k`. Extensionality reduces this set equality to two membership implications. In the forward implication, `RelStep-out` yields a propositionally truncated step witness, and `into` sends any such witness to membership in `relAt k`.
+**Lemma** (`step-rel`{.Agda}) If the set at `v`{.Agda} satisfies `RelStepAt v b f`{.Agda}, then it is `relAt k`{.Agda}.
 <!--zh-->
-引理 `step-rel` 证明：在索引 `k` 处满足步进公式的任意集合都等于 `relAt k`。外延性把这个集合等式化为两个成员关系蕴涵。在正向蕴涵中，`RelStep-out` 给出命题截断的步进见证，而 `into` 把其中任意见证送到 `relAt k` 的成员关系。
+**引理** (`step-rel`{.Agda}) 若 `v`{.Agda} 处的集合满足 `RelStepAt v b f`{.Agda}，则它就是 `relAt k`{.Agda}。
 <!--ja-->
-補題 `step-rel` は、添字 `k` でステップ論理式を満たす任意の集合が `relAt k` に等しいことを示す。外延性により、この集合の等式は二つの所属の含意に帰着する。順方向では、`RelStep-out` が命題的に切り詰められたステップの証人を与え、`into` がその任意の証人を `relAt k` への所属へ送る。
+**補題** (`step-rel`{.Agda}) `v`{.Agda} の集合が `RelStepAt v b f`{.Agda} を満たすなら、それは `relAt k`{.Agda} である。
 <!--/-->
 
 ```agda
-  step-rel : ⟨ γ ⊨ RelStepAt v b f ⟩ → (lookup v γ) .fst ≡ (relAt k) .fst
-  step-rel h = cong (λ p → p .fst) (extensionalL {a = lookup v γ} {b = relAt k} pt)
-    where
-    fwd : (x : S) → ⟨ x .fst ∈ (lookup v γ) .fst ⟩ → ⟨ x .fst ∈ (relAt k) .fst ⟩
-    fwd x hx = rec₁ ((x .fst ∈ (relAt k) .fst) .snd) (into (x .fst))
+  step-rel : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
 ```
 
 <!--en-->
-The truncation may be eliminated here because membership in `relAt k` is a proposition. No particular predecessor or pair witness is selected; only the fact that the original member belongs to the realized relation is retained.
+**Proof** By extensionality of the constructible universe, it suffices to show that the two sets have the same members, as an equality of truth values for every element, and the underlying sets are then equal.
 <!--zh-->
-这里可以消去命题截断，因为属于 `relAt k` 是一个命题。证明并不选择特定的前驱或有序对见证，只保留原元素属于已实现关系这一事实。
+**证明** 由可构造宇宙的外延性，只需证明两个集合有相同的元素，即对每个元素，两个成员关系的真值相等，由此底层集合相等。
 <!--ja-->
-ここでは `relAt k` への所属が命題なので、命題的切り詰めを除去できる。特定の前者や順序対の証人を選ぶことはなく、もとの要素が実現された関係に属するという事実だけを保つ。
+**証明** 構成可能宇宙の外延性により、二つの集合が同じ要素をもつこと、すなわち各要素について二つの所属の真理値が等しいことを示せば足り、基礎となる集合はそれから等しくなる。
 <!--/-->
 
 ```agda
+  step-rel h = cong (λ p → p .fst) (extensionalL {a = lookup v γ} {b = relAt k} pt)
+    where
+```
+
+<!--en-->
+A member of the set at `v`{.Agda} gives, by `RelStep-out`{.Agda}, a step under a sheaf existential, and `into`{.Agda} sends each step to membership in `relAt k`{.Agda}.
+<!--zh-->
+`v`{.Agda} 处集合的元素，由 `RelStep-out`{.Agda} 在层化存在量化之下给出一个步，`into`{.Agda} 把每个步送到 `relAt k`{.Agda} 的成员关系。
+<!--ja-->
+`v`{.Agda} の集合の要素は、`RelStep-out`{.Agda} により層化存在量化の下で一段階を与え、`into`{.Agda} が各一段階を `relAt k`{.Agda} への所属に送る。
+<!--/-->
+
+```agda
+    fwd : (x : S) → x .fst ∈ᵗ (lookup v γ) .fst → x .fst ∈ᵗ (relAt k) .fst
+    fwd x hx = recΩ (x .fst ∈ (relAt k) .fst) (into (x .fst))
       (RelStep-out v b f γ ob h x hx)
 ```
 
 <!--en-->
-For the reverse membership implication, `relAt-out` gives a propositionally truncated `RelOf k` description of the member. The map `from` reconstructs a `StepOf` witness, and `RelStep-back` then places the member in the set satisfying the step formula.
+A member of `relAt k`{.Agda} gives, by `relAt-out`{.Agda}, a decomposition under a sheaf existential, `from`{.Agda} turns it into a step, and `RelStep-back`{.Agda} places the member in the set at `v`{.Agda}.
 <!--zh-->
-对于反向的成员关系蕴涵，`relAt-out` 给出该元素的命题截断的 `RelOf k` 描述。映射 `from` 据此重建 `StepOf` 见证，随后 `RelStep-back` 把该元素放入满足步进公式的集合。
+`relAt k`{.Agda} 的元素，由 `relAt-out`{.Agda} 在层化存在量化之下给出一个分解，`from`{.Agda} 把它变成一个步，`RelStep-back`{.Agda} 再把这个元素放进 `v`{.Agda} 处的集合。
 <!--ja-->
-逆向きの所属の含意では、`relAt-out` がその要素について命題的に切り詰められた `RelOf k` の記述を与える。写像 `from` がそこから `StepOf` の証人を復元し、`RelStep-back` がその要素をステップ論理式を満たす集合へ入れる。
+`relAt k`{.Agda} の要素は、`relAt-out`{.Agda} により層化存在量化の下で分解を与え、`from`{.Agda} がそれを一段階に変え、`RelStep-back`{.Agda} がその要素を `v`{.Agda} の集合に置く。
 <!--/-->
 
 ```agda
-    bwd : (x : S) → ⟨ x .fst ∈ (relAt k) .fst ⟩ → ⟨ x .fst ∈ (lookup v γ) .fst ⟩
-    bwd x hx = rec₁ ((x .fst ∈ (lookup v γ) .fst) .snd)
+    bwd : (x : S) → x .fst ∈ᵗ (relAt k) .fst → x .fst ∈ᵗ (lookup v γ) .fst
+    bwd x hx = recΩ (x .fst ∈ (lookup v γ) .fst)
       (λ ro → RelStep-back v b f γ ob h x (from (x .fst) ro))
       (relAt-out k (x .fst) hx)
 ```
 
 <!--en-->
-For each constructible element, the two implications give an equivalence between its two membership propositions. Propositional extensionality turns that equivalence into a path, and set extensionality assembles the pointwise paths into the required equality of underlying sets.
+The two implications make the truth values equal, by `Ω♯⁺≡`{.Agda}.
 <!--zh-->
-对于每个可构造元素，两个蕴涵给出两项成员关系命题之间的等价。命题外延性把该等价化为路径，集合外延性再把这些逐点路径装配成所需的底层集合等式。
+两个蕴涵由 `Ω♯⁺≡`{.Agda} 使两个真值相等。
 <!--ja-->
-各構成可能な要素について、二つの含意は二つの所属命題の間の同値を与える。命題外延性がその同値をパスに変え、集合の外延性が各点のパスを必要な台集合の等式にまとめる。
+二つの含意は、`Ω♯⁺≡`{.Agda} により二つの真理値を等しくする。
 <!--/-->
 
 ```agda
-    pt : (x : S) → (x .fst ∈ (lookup v γ) .fst) ≡ (x .fst ∈ (relAt k) .fst)
-    pt x = ⇔toPath (fwd x) (bwd x)
+    pt : (x : S) → (x ∈ˢ lookup v γ) ≡ (x ∈ˢ relAt k)
+    pt x = Ω♯⁺≡ (fwd x) (bwd x)
 ```
 
 <!--en-->
-The converse lemma `rel-step` starts from an equality between the proposed value and `relAt k` and proves the step formula. The introduction rule asks for both membership directions. For the first, `toStep` will associate a propositionally truncated semantic step with every member of the proposed value.
+**Lemma** (`rel-step`{.Agda}) Conversely, if the set at `v`{.Agda} is `relAt k`{.Agda}, then it satisfies `RelStepAt v b f`{.Agda}.
 <!--zh-->
-反向引理 `rel-step` 从候选取值与 `relAt k` 的等式出发，证明步进公式。引入规则要求给出两个成员关系方向；在第一个方向中，`toStep` 要为候选取值的每个元素配上一个命题截断的语义步进。
+**引理** (`rel-step`{.Agda}) 反过来，若 `v`{.Agda} 处的集合是 `relAt k`{.Agda}，则它满足 `RelStepAt v b f`{.Agda}。
 <!--ja-->
-逆向きの補題 `rel-step` は、候補となる値と `relAt k` の等式から出発してステップ論理式を示す。導入規則には所属の二方向が必要である。第一の方向では、`toStep` が候補の値の各要素に、命題的に切り詰められた意味論的ステップを対応させる。
+**補題** (`rel-step`{.Agda}) 逆に、`v`{.Agda} の集合が `relAt k`{.Agda} なら、それは `RelStepAt v b f`{.Agda} を満たす。
 <!--/-->
 
 ```agda
-  rel-step : (lookup v γ) .fst ≡ (relAt k) .fst → ⟨ γ ⊨ RelStepAt v b f ⟩
+  rel-step : (lookup v γ) .fst ≡ (relAt k) .fst → ⟨ γ ⊨ RelStepAt v b f ⟩♯
+```
+
+<!--en-->
+**Proof** The introduction principle `RelStep-in`{.Agda} asks for the two inclusions.
+<!--zh-->
+**证明** 引入原理 `RelStep-in`{.Agda} 要求给出这两个包含关系。
+<!--ja-->
+**証明** 導入原理 `RelStep-in`{.Agda} は二つの包含を要求する。
+<!--/-->
+
+```agda
   rel-step q = RelStep-in v b f γ ob toStep backStep
     where
-    toStep : (w : S) → ⟨ w .fst ∈ (lookup v γ) .fst ⟩ → ∥ StepOf b f γ (w .fst) ∥₁
-    toStep w hw = map₁ (from (w .fst))
 ```
 
 <!--en-->
-The equality first transports a candidate member into `relAt k`. The outward representation of `relAt k` supplies only a propositionally truncated `RelOf k` record, and `map₁ from` preserves that truncation while converting its possible inhabitants into step witnesses.
+A member of the set at `v`{.Agda} is a member of `relAt k`{.Agda}, so `relAt-out`{.Agda} gives a decomposition under a sheaf existential, which `from`{.Agda} maps to a step.
 <!--zh-->
-该等式先把候选元素运入 `relAt k`。`relAt k` 的向外表示只给出命题截断的 `RelOf k` 记录，而 `map₁ from` 在把其中可能的元素化为步进见证时保留这层命题截断。
+`v`{.Agda} 处集合的元素也是 `relAt k`{.Agda} 的元素，所以 `relAt-out`{.Agda} 在层化存在量化之下给出一个分解，`from`{.Agda} 把它映为一个步。
 <!--ja-->
-この等式により、まず候補の要素を `relAt k` へ移す。`relAt k` の外向きの表現が与えるのは、命題的に切り詰められた `RelOf k` の記録だけであり、`map₁ from` はその切り詰めを保ったまま、あり得る要素をステップの証人へ変換する。
+`v`{.Agda} の集合の要素は `relAt k`{.Agda} の要素でもあるので、`relAt-out`{.Agda} が層化存在量化の下で分解を与え、`from`{.Agda} がそれを一段階に写す。
 <!--/-->
 
 ```agda
-      (relAt-out k (w .fst) (subst (λ t → ⟨ w .fst ∈ t ⟩) q hw))
+    toStep : (w : S) → w .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ (w .fst) ∥♯[ ℓ ]
+    toStep w hw = map♯ (from (w .fst))
+      (relAt-out k (w .fst) (subst (λ t → w .fst ∈ᵗ t) q hw))
 ```
 
 <!--en-->
-The second membership direction starts with an explicit `StepOf` witness. The map `into` proves membership in `relAt k`, and the inverse orientation of the assumed equality transports this membership back to the proposed value.
+An explicit step puts its element into `relAt k`{.Agda} by `into`{.Agda}, and the equation transports the membership back to the set at `v`{.Agda}.
 <!--zh-->
-第二个成员关系方向从显式的 `StepOf` 见证开始。映射 `into` 证明其属于 `relAt k`，再沿所设等式的反方向把这项成员关系运回候选取值。
+显式的步由 `into`{.Agda} 把它的元素放进 `relAt k`{.Agda}，再由这个等式把成员关系传输回 `v`{.Agda} 处的集合。
 <!--ja-->
-第二の所属の向きは、明示的な `StepOf` の証人から始まる。写像 `into` が `relAt k` への所属を示し、仮定した等式の逆向きに沿って、その所属を候補の値へ戻す。
+明示的な一段階は、`into`{.Agda} によりその要素を `relAt k`{.Agda} に入れ、等式が所属を `v`{.Agda} の集合へ輸送し戻す。
 <!--/-->
 
 ```agda
-    backStep : (w : S) → StepOf b f γ (w .fst) → ⟨ w .fst ∈ (lookup v γ) .fst ⟩
-    backStep w st = subst (λ t → ⟨ w .fst ∈ t ⟩) (sym q) (into (w .fst) st)
+    backStep : (w : S) → StepOf b f γ (w .fst) → w .fst ∈ᵗ (lookup v γ) .fst
+    backStep w st = subst (λ t → w .fst ∈ᵗ t) (sym q) (into (w .fst) st)
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Every value an approximation records
+
+The computation of a step needs a table that is correct and complete, but the graph formula provides only some approximation. We show that every approximation on a numeral records only the intended values. The argument is a well-founded induction on the strict order of the natural numbers: a value recorded at `m`{.Agda} is determined by the step, which reads only the values at smaller indices, and the induction hypothesis identifies those. It is the well-foundedness of `<`{.Agda} on numbers that is used, not any property of `before`{.Agda}. First, correctness of the values below an index gives completeness there, because the domain of the approximation provides a value at each smaller numeral.
 <!--zh-->
 ## 逼近所记录的每个取值
+
+一步的计算需要一张既正确又完全的表，但图公式只提供某个逼近。我们证明，数码上的每个逼近都只记录预期的取值。论证是对自然数严格序的良基归纳：在 `m`{.Agda} 处记录的取值由这一步决定，而这一步只读取更小下标处的取值，归纳假设把那些取值确定下来。用到的是数上 `<`{.Agda} 的良基性，而不是 `before`{.Agda} 的任何性质。首先，一个下标之下取值的正确性给出那里的完全性，因为逼近的定义域在每个更小的数码处都提供一个取值。
 <!--ja-->
 ## 近似が記録するすべての値
+
+一段階の計算には正しくかつ完全な表が必要だが、グラフ論理式が与えるのは何らかの近似だけである。数項上のどの近似も、意図した値だけを記録することを示す。議論は自然数の狭義順序についての整礎帰納法である。`m`{.Agda} で記録された値は、より小さな添字の値だけを読む一段階によって定まり、帰納法の仮定がそれらを同定する。使うのは数の上の `<`{.Agda} の整礎性であり、`before`{.Agda} の性質ではない。まず、ある添字より下で値が正しければ、そこで表が完全であることが従う。近似の定義域が、より小さな各数項に値を与えるからである。
 <!--/-->
 
 <!--en-->
-The lemma `entryOf` turns value correctness into entry completeness. If `j < k`, the approximation has some value at `# j`; if every value recorded there equals `relAt j`, then the standard pair `(# j , relAt j)` itself belongs to the approximation.
+**Lemma** (`entryOf`{.Agda}) Let the entry at `f`{.Agda} be an approximation on the numeral `# k`{.Agda}, and let `j < k`{.Agda}. If every value recorded at `# j`{.Agda} is `relAt j`{.Agda}, then the standard pair of `# j`{.Agda} and `relAt j`{.Agda} is recorded.
 <!--zh-->
-引理 `entryOf` 把取值正确性化为表项完备性。若 `j < k`，逼近就在 `# j` 处有某个取值；若那里记录的每个取值都等于 `relAt j`，则标准对 `(# j , relAt j)` 本身属于该逼近。
+**引理** (`entryOf`{.Agda}) 设 `f`{.Agda} 处的项是数码 `# k`{.Agda} 上的逼近，且 `j < k`{.Agda}。若在 `# j`{.Agda} 处记录的每个取值都是 `relAt j`{.Agda}，则 `# j`{.Agda} 与 `relAt j`{.Agda} 的标准有序对被记录。
 <!--ja-->
-補題 `entryOf` は、値の正しさを項目の完全性へ変える。`j < k` なら近似は `# j` で何らかの値をもち、そこに記録されたすべての値が `relAt j` に等しければ、標準的な対 `(# j , relAt j)` 自身が近似に属する。
+**補題** (`entryOf`{.Agda}) `f`{.Agda} の項目が数項 `# k`{.Agda} 上の近似であるとし、`j < k`{.Agda} とする。`# j`{.Agda} で記録された値がすべて `relAt j`{.Agda} なら、`# j`{.Agda} と `relAt j`{.Agda} の標準的な順序対が記録されている。
 <!--/-->
 
 ```agda
 entryOf : ∀ {n} (f a : Fin n) (γ : Vec S n) (k : ℕ)
-        → (lookup a γ) .fst ≡ # k → ⟨ γ ⊨ ApproxAt f a ⟩
+        → (lookup a γ) .fst ≡ # k → ⟨ γ ⊨ ApproxAt f a ⟩♯
         → (j : ℕ) → j < k
-        → ((u : S) → ⟨ pr (# j) (u .fst) ∈ (lookup f γ) .fst ⟩
+```
+
+<!--en-->
+The hypothesis on the recorded values is stated for every value, and the conclusion is the membership of the standard pair in the table.
+<!--zh-->
+关于被记录取值的假设对每个取值陈述，结论是标准有序对属于这张表。
+<!--ja-->
+記録された値についての仮定はすべての値について述べられ、結論は標準的な順序対が表に属することである。
+<!--/-->
+
+```agda
+        → ((u : S) → pr (# j) (u .fst) ∈ᵗ (lookup f γ) .fst
            → u .fst ≡ (relAt j) .fst)
+        → pr (# j) ((relAt j) .fst) ∈ᵗ (lookup f γ) .fst
 ```
 
 <!--en-->
-Domain completeness in `ApproxAt` supplies the existence of a value `u` at the numeral `# j`, under propositional truncation. Because the target is the proposition that the standard pair is a member, the proof may eliminate this truncation and use the assumed correctness of `u`.
+**Proof** The goal is a membership, hence null, so `recΩ`{.Agda} opens the sheaf existential that is provided next.
 <!--zh-->
-`ApproxAt` 中的定义域完备性在命题截断下给出数码 `# j` 处某个取值 `u` 的存在性。由于目标是标准对属于逼近这一命题，证明可以消去该命题截断，并使用所设的 `u` 的正确性。
+**证明** 目标是一个成员关系，因而是零化的，所以 `recΩ`{.Agda} 可以打开接下来提供的层化存在量化。
 <!--ja-->
-`ApproxAt` の定義域の完全性は、命題的切り詰めのもとで、数項 `# j` におけるある値 `u` の存在を与える。目標は標準的な対が近似に属するという命題なので、この切り詰めを除去して、仮定した `u` の正しさを利用できる。
+**証明** ゴールは所属であり零化命題なので、`recΩ`{.Agda} が次に与えられる層化存在量化を開く。
 <!--/-->
 
 ```agda
-        → ⟨ pr (# j) ((relAt j) .fst) ∈ (lookup f γ) .fst ⟩
 entryOf f a γ k qa h j hj vs =
-  rec₁ ((pr (# j) ((relAt j) .fst) ∈ (lookup f γ) .fst) .snd) named
+  recΩ (pr (# j) ((relAt j) .fst) ∈ (lookup f γ) .fst) named
+```
+
+<!--en-->
+The domain of the approximation provides a value at `# j`{.Agda} under a sheaf existential, since `# j`{.Agda} belongs to `# k`{.Agda} by monotonicity of numerals.
+<!--zh-->
+逼近的定义域在层化存在量化之下，在 `# j`{.Agda} 处提供一个取值，因为由数码的单调性，`# j`{.Agda} 属于 `# k`{.Agda}。
+<!--ja-->
+近似の定義域は、層化存在量化の下で `# j`{.Agda} での値を与える。数項の単調性により `# j`{.Agda} が `# k`{.Agda} に属するからである。
+<!--/-->
+
+```agda
     (ApproxAt-value f a γ h (numS j)
-      (subst (λ t → ⟨ (numS j) .fst ∈ t ⟩) (sym qa)
+      (subst (λ t → (numS j) .fst ∈ᵗ t) (sym qa)
+        (subst (λ t → t ∈ᵗ # k) (sym (numS-fst j)) (#mono j k hj))))
 ```
 
 <!--en-->
-The domain argument is justified by `j < k`: numeral monotonicity gives `# j ∈ # k`, and the equations for `numS j` and the bound put that membership into the form expected by `ApproxAt-value`. The result asserts that some recorded value exists under propositional truncation; it does not choose a particular value.
+The value is named `u`{.Agda}, and the helper `named`{.Agda} handles it.
 <!--zh-->
-定义域论证来自 `j < k`：数码的单调性给出 `# j ∈ # k`，关于 `numS j` 与界的等式再把这项成员关系化为 `ApproxAt-value` 所需的形式。所得结论只在命题截断下断言某个记录取值存在，并不选定一个具体取值。
+把这个取值记为 `u`{.Agda}，由辅助函数 `named`{.Agda} 处理。
 <!--ja-->
-定義域についての論証は `j < k` に基づく。数項の単調性から `# j ∈ # k` が得られ、`numS j` と上界の等式によって、その所属を `ApproxAt-value` が要求する形へ移す。結論は、命題的切り詰めのもとで何らかの記録値が存在すると述べるだけであり、特定の値を選ばない。
+その値を `u`{.Agda} と名づけ、補助関数 `named`{.Agda} がこれを扱う。
 <!--/-->
 
 ```agda
-        (subst (λ t → ⟨ t ∈ # k ⟩) (sym (numS-fst j)) (#mono j k hj))))
   where
-  named : Σ[ u ∶ S ] ⟨ pr ((numS j) .fst) (u .fst) ∈ (lookup f γ) .fst ⟩
-        → ⟨ pr (# j) ((relAt j) .fst) ∈ (lookup f γ) .fst ⟩
-  named (u , p) =
+  named : Σ[ u ∶ S ] (pr ((numS j) .fst) (u .fst) ∈ᵗ (lookup f γ) .fst)
+        → pr (# j) ((relAt j) .fst) ∈ᵗ (lookup f γ) .fst
 ```
 
 <!--en-->
-Within such a value branch, the numeral equation first normalizes the recorded pair to the form `(# j , u)`. The correctness hypothesis gives `u .fst ≡ (relAt j) .fst`, and substitution in the second coordinate converts the recorded membership into membership of the standard pair.
+By the hypothesis on recorded values, `u`{.Agda} is `relAt j`{.Agda}, and transport along this equation turns the recorded pair of `# j`{.Agda} and `u`{.Agda} into the standard pair.
 <!--zh-->
-在这样的取值分支中，数码等式先把记录的对规范为 `(# j , u)`。正确性假设给出 `u .fst ≡ (relAt j) .fst`，再在第二分量中作替换，就把原表项的成员关系化为标准对的成员关系。
+由关于被记录取值的假设，`u`{.Agda} 就是 `relAt j`{.Agda}，沿这条等式传输，便把所记录的 `# j`{.Agda} 与 `u`{.Agda} 的有序对变成标准有序对。
 <!--ja-->
-そのような値の分岐では、数項の等式により、記録された対をまず `(# j , u)` の形に整える。正しさの仮定から `u .fst ≡ (relAt j) .fst` が得られ、第二成分を置換することで、記録された所属を標準的な対の所属へ変換する。
+記録された値についての仮定により `u`{.Agda} は `relAt j`{.Agda} であり、この等式に沿って輸送すると、記録された `# j`{.Agda} と `u`{.Agda} の順序対が標準的な順序対になる。
 <!--/-->
 
 ```agda
-    subst (λ t → ⟨ pr (# j) t ∈ (lookup f γ) .fst ⟩) (vs u p') p'
+  named (u , p) =
+    subst (λ t → pr (# j) t ∈ᵗ (lookup f γ) .fst) (vs u p') p'
     where
-    p' : ⟨ pr (# j) (u .fst) ∈ (lookup f γ) .fst ⟩
-    p' = subst (λ t → ⟨ pr t (u .fst) ∈ (lookup f γ) .fst ⟩) (numS-fst j) p
 ```
 
 <!--en-->
-Fix an approximation whose bound is `# k`. The induction motive `Val m` says that, whenever `m < k`, every constructible value `w` recorded at the key `# m` has the same underlying set as `relAt m`.
+The recorded pair has the first coordinate `numS j`{.Agda}, which `numS-fst`{.Agda} identifies with `# j`{.Agda}.
 <!--zh-->
-固定一个界为 `# k` 的逼近。归纳动机 `Val m` 断言：只要 `m < k`，在键 `# m` 处记录的每个可构造取值 `w`，其底层集合都与 `relAt m` 相等。
+被记录的有序对的第一坐标是 `numS j`{.Agda}，由 `numS-fst`{.Agda} 它与 `# j`{.Agda} 等同。
 <!--ja-->
-上界が `# k` である近似を固定する。帰納の動機 `Val m` は、`m < k` なら、キー `# m` に記録されたすべての構成可能な値 `w` の台集合が `relAt m` に等しいと述べる。
+記録された順序対の第一座標は `numS j`{.Agda} であり、`numS-fst`{.Agda} がこれを `# j`{.Agda} と同定する。
+<!--/-->
+
+```agda
+    p' : pr (# j) (u .fst) ∈ᵗ (lookup f γ) .fst
+    p' = subst (λ t → pr t (u .fst) ∈ᵗ (lookup f γ) .fst) (numS-fst j) p
+```
+
+<!--en-->
+Now fix an approximation: the positions `f`{.Agda} and `a`{.Agda}, an environment `γ`{.Agda}, the equation `qa`{.Agda} saying that the entry at `a`{.Agda} is `# k`{.Agda}, and a proof `h`{.Agda} that the entry at `f`{.Agda} is an approximation on it.
+<!--zh-->
+现在固定一个逼近：位置 `f`{.Agda} 与 `a`{.Agda}，一个环境 `γ`{.Agda}，说明 `a`{.Agda} 处的项是 `# k`{.Agda} 的等式 `qa`{.Agda}，以及 `f`{.Agda} 处的项是其上的逼近的证明 `h`{.Agda}。
+<!--ja-->
+ここで近似を一つ固定する。位置 `f`{.Agda} と `a`{.Agda}、環境 `γ`{.Agda}、`a`{.Agda} の項目が `# k`{.Agda} であることを述べる等式 `qa`{.Agda}、そして `f`{.Agda} の項目がその上の近似であることの証明 `h`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module _ {n : ℕ} (f a : Fin n) (γ : Vec S n) (k : ℕ)
-         (qa : (lookup a γ) .fst ≡ # k) (h : ⟨ γ ⊨ ApproxAt f a ⟩) where
+         (qa : (lookup a γ) .fst ≡ # k) (h : ⟨ γ ⊨ ApproxAt f a ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  private
-    Val : ℕ → Type (ℓ-suc ℓ)
-    Val m = (m < k) → (w : S) → ⟨ pr (# m) (w .fst) ∈ (lookup f γ) .fst ⟩
-```
-
 <!--en-->
-The motive quantifies over every possible recorded value rather than choosing one. Its conclusion is equality of the two underlying sets, which is exactly the form needed both to rewrite table entries and to prove that the approximation is single-valued.
+The motive `Val m`{.Agda} says that, when `m < k`{.Agda}, every value `w`{.Agda} recorded at `# m`{.Agda} is `relAt m`{.Agda}. It quantifies over all possible recorded values, so it also gives uniqueness of the recorded value.
 <!--zh-->
-这个动机量化所有可能的记录取值，而不选择其中一个。其结论是两个底层集合相等；这种形式既能用来改写表项，也能推出逼近的取值唯一性。
+归纳的命题 `Val m`{.Agda} 说，当 `m < k`{.Agda} 时，在 `# m`{.Agda} 处记录的每个取值 `w`{.Agda} 都是 `relAt m`{.Agda}。它对所有可能被记录的取值量化，所以也给出被记录取值的唯一性。
 <!--ja-->
-この動機は一つの値を選ぶのではなく、記録され得るすべての値を量化する。その結論は二つの台集合の等式であり、表の項目を書き換えるためにも、近似の値の一意性を示すためにも、ちょうど必要な形である。
+帰納法の命題 `Val m`{.Agda} は、`m < k`{.Agda} のとき、`# m`{.Agda} で記録された各値 `w`{.Agda} が `relAt m`{.Agda} であることを述べる。これは記録されうるすべての値について量化するので、記録された値の一意性も与える。
 <!--/-->
 
 ```agda
+  private
+    Val : ℕ → Type (ℓ-suc ℓ)
+    Val m = (m < k) → (w : S) → pr (# m) (w .fst) ∈ᵗ (lookup f γ) .fst
           → w .fst ≡ (relAt m) .fst
 ```
 
 <!--en-->
-Correctness is proved by well-founded induction on the strict order of natural numbers. To identify a value at `m`, the induction hypothesis provides correctness at every `j < m`; the proof then applies `step-rel` to the proposed value `w` in an environment extended by `w` and the numeral for `m`. This is well-foundedness of natural-number `<`, not well-foundedness of `before`.
+**Lemma** (`approx-val`{.Agda}) Every value recorded by the approximation at `# m`{.Agda}, for `m < k`{.Agda}, is `relAt m`{.Agda}. The proof is a well-founded induction on `m`{.Agda}, by `WFI.induction`{.Agda}.
 <!--zh-->
-正确性通过自然数严格序上的良基归纳来证明。为了识别 `m` 处的取值，归纳假设先给出每个 `j < m` 处的正确性；随后，证明在加入 `w` 与表示 `m` 的数码所得的环境中，对候选取值 `w` 应用 `step-rel`。这里使用的是自然数 `<` 的良基性，而不是 `before` 的良基性。
+**引理** (`approx-val`{.Agda}) 逼近对 `m < k`{.Agda} 在 `# m`{.Agda} 处记录的每个取值都是 `relAt m`{.Agda}。证明是对 `m`{.Agda} 的良基归纳，用 `WFI.induction`{.Agda}。
 <!--ja-->
-正しさは、自然数の狭義順序に関する整礎帰納法で示す。`m` における値を同一視するため、帰納仮定からすべての `j < m` における正しさを得て、`w` と `m` を表す数項で拡張した環境において候補の値 `w` に `step-rel` を適用する。ここで使うのは自然数の `<` の整礎性であり、`before` の整礎性ではない。
+**補題** (`approx-val`{.Agda}) 近似が `m < k`{.Agda} について `# m`{.Agda} で記録する値はすべて `relAt m`{.Agda} である。証明は `m`{.Agda} についての整礎帰納法であり、`WFI.induction`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -2459,44 +2550,44 @@ Correctness is proved by well-founded induction on the strict order of natural n
   approx-val = WFI.induction <-wellfounded go
     where
     go : (m : ℕ) → ((j : ℕ) → j < m → Val j) → Val m
-    go m IH hm w hw = step-rel zero (suc zero) (sh2 f) (w ∷ numS m ∷ γ) m
 ```
 
 <!--en-->
-The hypothesis that `(# m , w)` is recorded lets `ApproxAt-step` expose the step formula satisfied by `w`. To identify that step with `relAt m`, `step-rel` also receives two facts about all smaller indices: recorded values are correct, and every standard entry is present.
+**Proof** Let `w`{.Agda} be a value recorded at `# m`{.Agda}. The approximation satisfies the step for `w`{.Agda} (`ApproxAt-step`{.Agda}), in the environment extended by `w`{.Agda} and `numS m`{.Agda}. The lemma `step-rel`{.Agda} then identifies `w`{.Agda} with `relAt m`{.Agda}, provided that the table is correct and complete below `m`{.Agda}.
 <!--zh-->
-`(# m , w)` 已被记录这一假设使 `ApproxAt-step` 给出 `w` 所满足的步进公式。为了用 `step-rel` 把这一步认同为 `relAt m`，还需提供关于所有更小索引的两项事实：记录的取值是正确的，并且每个标准表项都存在。
+**证明** 设 `w`{.Agda} 是在 `# m`{.Agda} 处记录的取值。逼近在由 `w`{.Agda} 与 `numS m`{.Agda} 扩张的环境中，对 `w`{.Agda} 满足这一步 (`ApproxAt-step`{.Agda})。于是只要表在 `m`{.Agda} 之下既正确又完全，引理 `step-rel`{.Agda} 就把 `w`{.Agda} 与 `relAt m`{.Agda} 等同起来。
 <!--ja-->
-`(# m , w)` が記録されているという仮定から、`ApproxAt-step` は `w` が満たすステップ論理式を与える。このステップを `step-rel` によって `relAt m` と同一視するには、さらに小さいすべての添字について、記録値が正しいことと、各標準項目が存在することの二つを渡す。
+**証明** `w`{.Agda} を `# m`{.Agda} で記録された値とする。近似は、`w`{.Agda} と `numS m`{.Agda} で拡張した環境で、`w`{.Agda} についての一段階を満たす (`ApproxAt-step`{.Agda})。このとき、表が `m`{.Agda} の下で正しくかつ完全であれば、補題 `step-rel`{.Agda} が `w`{.Agda} を `relAt m`{.Agda} と同定する。
 <!--/-->
 
 ```agda
+    go m IH hm w hw = step-rel zero (suc zero) (sh2 f) (w ∷ numS m ∷ γ) m
       (numS-fst m) vals ents
       (ApproxAt-step f a γ h (numS m) w
-        (subst (λ t → ⟨ pr t (w .fst) ∈ (lookup f γ) .fst ⟩)
+        (subst (λ t → pr t (w .fst) ∈ᵗ (lookup f γ) .fst)
           (sym (numS-fst m)) hw))
-      where
 ```
 
 <!--en-->
-For `j < m`, correctness is precisely the induction hypothesis at `j`. Its own bound requirement `j < k` follows by composing `j < m` with the standing assumption `m < k`.
+Correctness below `m`{.Agda} is the induction hypothesis at each `j < m`{.Agda}, and its bound `j < k`{.Agda} follows by transitivity from `m < k`{.Agda}.
 <!--zh-->
-对于 `j < m`，正确性正是索引 `j` 处的归纳假设。该假设自身所需的界 `j < k`，由 `j < m` 与当前的 `m < k` 传递得到。
+`m`{.Agda} 之下的正确性是每个 `j < m`{.Agda} 处的归纳假设，它的界 `j < k`{.Agda} 由 `m < k`{.Agda} 经传递性得到。
 <!--ja-->
-`j < m` に対する正しさは、ちょうど添字 `j` における帰納仮定である。その適用に必要な `j < k` は、`j < m` と現在の仮定 `m < k` の推移性から得られる。
+`m`{.Agda} の下での正しさは、各 `j < m`{.Agda} での帰納法の仮定であり、その `j < k`{.Agda} という上界は `m < k`{.Agda} から推移性で従う。
 <!--/-->
 
 ```agda
+      where
       vals : Values (lookup (sh2 f) (w ∷ numS m ∷ γ)) m
       vals j hj u hu = IH j hj (<-trans hj hm) u hu
 ```
 
 <!--en-->
-Completeness below `m` follows from `entryOf`. For each `j < m`, transitivity again gives `j < k`, while the induction hypothesis supplies the premise that every value recorded at `j` equals `relAt j`; hence the standard entry at `j` is present.
+Completeness below `m`{.Agda} is `entryOf`{.Agda}, whose hypothesis is again the induction hypothesis.
 <!--zh-->
-`m` 以下的完备性由 `entryOf` 得到。对于每个 `j < m`，传递性再次给出 `j < k`，归纳假设则提供「在 `j` 处记录的每个取值都等于 `relAt j`」这一前提；因此索引 `j` 处的标准表项确实存在。
+`m`{.Agda} 之下的完全性是 `entryOf`{.Agda}，它的假设同样是归纳假设。
 <!--ja-->
-`m` より下での完全性は `entryOf` から得られる。各 `j < m` について、推移性から再び `j < k` が得られ、帰納仮定は `j` に記録されたすべての値が `relAt j` に等しいという前提を与える。したがって添字 `j` の標準項目が存在する。
+`m`{.Agda} の下での完全性は `entryOf`{.Agda} であり、その仮定もまた帰納法の仮定である。
 <!--/-->
 
 ```agda
@@ -2506,27 +2597,28 @@ Completeness below `m` follows from `entryOf`. For each `j < m`, transitivity ag
 ```
 
 <!--en-->
-Once correctness has been proved at every bounded index, `entryOf` immediately yields completeness of the approximation. Thus `approx-ent` states that each `m < k` contributes the standard pair `(# m , relAt m)` to the recorded table.
+**Lemma** (`approx-ent`{.Agda}) Consequently every standard pair below `k`{.Agda} is recorded. This is `entryOf`{.Agda} together with the correctness just proved.
 <!--zh-->
-一旦证明了每个有界索引处的正确性，`entryOf` 就立即给出逼近的完备性。因此，`approx-ent` 断言每个 `m < k` 都使标准对 `(# m , relAt m)` 出现在记录表中。
+**引理** (`approx-ent`{.Agda}) 因此，`k`{.Agda} 之下的每个标准有序对都被记录。这是 `entryOf`{.Agda} 加上刚证明的正确性。
 <!--ja-->
-上界内のすべての添字で正しさが示されれば、`entryOf` から直ちに近似の完全性が得られる。したがって `approx-ent` は、各 `m < k` について標準的な対 `(# m , relAt m)` が記録表に含まれることを述べる。
+**補題** (`approx-ent`{.Agda}) したがって、`k`{.Agda} より下のすべての標準的な順序対が記録されている。これは `entryOf`{.Agda} と、いま証明した正しさである。
 <!--/-->
 
 ```agda
   approx-ent : (m : ℕ) → m < k
-             → ⟨ pr (# m) ((relAt m) .fst) ∈ (lookup f γ) .fst ⟩
+             → pr (# m) ((relAt m) .fst) ∈ᵗ (lookup f γ) .fst
   approx-ent m hm = entryOf f a γ k qa h m hm (approx-val m hm)
 ```
+
 </div>
 </details>
 
 <!--en-->
-The graph formula hides, under propositional truncation, an approximation up to `k` together with a final step. The lemma `rel-only` eliminates that truncation into an equality of sets, which is a proposition, and asserts that the value stored in `v` must be `relAt k`.
+It follows that the graph formula determines its value. If the graph formula holds for `v`{.Agda} at the numeral `# k`{.Agda}, the set at `v`{.Agda} is `relAt k`{.Agda}.
 <!--zh-->
-图公式在命题截断下隐藏了一个截至 `k` 的逼近及其最后一步。引理 `rel-only` 把该命题截断消去到集合等式这一命题中，并断言 `v` 中保存的取值必为 `relAt k`。
+由此，图公式决定了它的取值。若图公式在数码 `# k`{.Agda} 处对 `v`{.Agda} 成立，则 `v`{.Agda} 处的集合是 `relAt k`{.Agda}。
 <!--ja-->
-グラフ論理式は、`k` までの近似と最後のステップを命題的切り詰めのもとに隠している。補題 `rel-only` は、その切り詰めを命題である集合の等式へ除去し、`v` に保存された値が `relAt k` でなければならないことを述べる。
+これから、グラフ論理式がその値を決定することが従う。グラフ論理式が数項 `# k`{.Agda} で `v`{.Agda} について成り立つなら、`v`{.Agda} の集合は `relAt k`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -2538,88 +2630,125 @@ module _ {n : ℕ} (v b : Fin n) (γ : Vec S n) (k : ℕ)
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  rel-only : ⟨ γ ⊨ RelGraphAt v b ⟩ → (lookup v γ) .fst ≡ (relAt k) .fst
-  rel-only h = rec₁ (setIsSet ((lookup v γ) .fst) ((relAt k) .fst)) read
-    (RelGraph-out v b γ h)
-```
-
 <!--en-->
-In any represented branch, the graph supplies an approximation `g`, a proof that `g` satisfies `ApproxAt`, and a proof of the step at `k`. The preceding well-founded induction identifies every value recorded by `g` below `k`; `step-rel` then identifies the final value with `relAt k`.
+**Lemma** (`rel-only`{.Agda}) If `γ`{.Agda} satisfies `RelGraphAt v b`{.Agda}, the set at `v`{.Agda} is `relAt k`{.Agda}.
 <!--zh-->
-在任一被表示的分支中，图给出逼近 `g`、`g` 满足 `ApproxAt` 的证明，以及索引 `k` 处步进成立的证明。前述良基归纳识别 `g` 在 `k` 以下记录的每个取值；`step-rel` 随即把最后的取值认同为 `relAt k`。
+**引理** (`rel-only`{.Agda}) 若 `γ`{.Agda} 满足 `RelGraphAt v b`{.Agda}，则 `v`{.Agda} 处的集合是 `relAt k`{.Agda}。
 <!--ja-->
-表された各分岐で、グラフは近似 `g`、`g` が `ApproxAt` を満たす証明、そして添字 `k` におけるステップの証明を与える。先の整礎帰納法が `g` によって `k` より下に記録されたすべての値を同一視し、続いて `step-rel` が最後の値を `relAt k` と同一視する。
+**補題** (`rel-only`{.Agda}) `γ`{.Agda} が `RelGraphAt v b`{.Agda} を満たすなら、`v`{.Agda} の集合は `relAt k`{.Agda} である。
 <!--/-->
 
 ```agda
+  rel-only : ⟨ γ ⊨ RelGraphAt v b ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
+```
+
+<!--en-->
+**Proof** The goal is an equality of sets, which is null, so `recPath`{.Agda} opens the reading `RelGraph-out`{.Agda} of the graph. It provides an approximation `g`{.Agda} with the formula `ApproxAt`{.Agda} and the step for the value.
+<!--zh-->
+**证明** 目标是集合的等式，它是零化的，所以 `recPath`{.Agda} 打开图的读取引理 `RelGraph-out`{.Agda}。它提供一个逼近 `g`{.Agda}，连同公式 `ApproxAt`{.Agda} 与取值处的这一步。
+<!--ja-->
+**証明** ゴールは集合の等式で零化命題なので、`recPath`{.Agda} がグラフの読解 `RelGraph-out`{.Agda} を開く。それは近似 `g`{.Agda} と、論理式 `ApproxAt`{.Agda}、そして値についての一段階を与える。
+<!--/-->
+
+```agda
+  rel-only h = recPath ((lookup v γ) .fst) ((relAt k) .fst) read
+    (RelGraph-out v b γ h)
     where
+```
+
+<!--en-->
+The reading of the graph is a function from the host-level data `GraphOf`{.Agda} to the equation.
+<!--zh-->
+对图的读取是一个函数，从元理论一侧的数据 `GraphOf`{.Agda} 到所要的等式。
+<!--ja-->
+グラフの読解は、メタ理論側のデータ `GraphOf`{.Agda} から等式への関数である。
+<!--/-->
+
+```agda
     read : GraphOf v b γ → (lookup v γ) .fst ≡ (relAt k) .fst
     read (g , (ha , hs)) =
-      step-rel (suc v) (suc b) zero (g ∷ γ) k qb
-        (λ m hm w hw → approx-val zero (suc b) (g ∷ γ) k qb ha m hm w hw)
 ```
 
 <!--en-->
-The other input to `step-rel` is completeness of that same approximation below `k`. It is supplied by `approx-ent`, which uses the value theorem to replace each merely existing entry by the corresponding standard entry.
+The lemma `step-rel`{.Agda} identifies the value, with the correctness and completeness of `g`{.Agda} below `k`{.Agda} supplied by `approx-val`{.Agda} and `approx-ent`{.Agda}.
 <!--zh-->
-`step-rel` 的另一个输入是同一个逼近在 `k` 以下的完备性。该输入由 `approx-ent` 提供；后者使用取值定理，把每个仅知存在的表项替换为相应的标准表项。
+引理 `step-rel`{.Agda} 确定这个取值，其中 `g`{.Agda} 在 `k`{.Agda} 之下的正确性与完全性分别由 `approx-val`{.Agda} 与 `approx-ent`{.Agda} 提供。
 <!--ja-->
-`step-rel` へのもう一つの入力は、同じ近似が `k` より下で完全であることである。これは `approx-ent` から得られ、値についての定理を用いて、存在だけが知られている各項目を対応する標準項目へ置き換える。
+補題 `step-rel`{.Agda} が値を同定する。`g`{.Agda} の `k`{.Agda} の下での正しさと完全性は、それぞれ `approx-val`{.Agda} と `approx-ent`{.Agda} が与える。
 <!--/-->
 
 ```agda
+      step-rel (suc v) (suc b) zero (g ∷ γ) k qb
+        (λ m hm w hw → approx-val zero (suc b) (g ∷ γ) k qb ha m hm w hw)
         (λ m hm → approx-ent zero (suc b) (g ∷ γ) k qb ha m hm)
         hs
 ```
+
 </div>
 </details>
 
 <!--en-->
-## The approximation, exhibited
+## An approximation, exhibited
+
+The graph formula is satisfied only if some approximation exists. We exhibit one for each `k`{.Agda}: the finite set of the standard pairs of `# j`{.Agda} and `relAt j`{.Agda} for `j < k`{.Agda}. It is listed by the finite type `Fin k`{.Agda}, so only the construction of finite sets is needed, and no instance of replacement. To see that this finite set is constructible, its members must lie in a common stage, and we first prove that every small family of constructible sets does.
 <!--zh-->
-## 那个逼近的显式构造
+## 显式的逼近
+
+只有存在某个逼近时，图公式才会被满足。我们对每个 `k`{.Agda} 给出一个：由 `j < k`{.Agda} 的 `# j`{.Agda} 与 `relAt j`{.Agda} 的标准有序对组成的有限集。它由有限类型 `Fin k`{.Agda} 列出，所以只需要有限集的构造，不需要任何替换的实例。要说明这个有限集是可构造的，它的元素必须落在一个共同的[层]{.term-ref #stage}中，我们先证明每个由可构造集合组成的小族都满足这一点。
 <!--ja-->
 ## 近似を具体的に構成する
+
+グラフ論理式が満たされるのは、何らかの近似が存在するときだけである。各 `k`{.Agda} について一つを具体的に構成する。それは、`j < k`{.Agda} についての `# j`{.Agda} と `relAt j`{.Agda} の標準的な順序対からなる有限集合である。それは有限型 `Fin k`{.Agda} で列挙されるので、有限集合の構成だけが必要で、置換の事例は要らない。この有限集合が構成可能であることを示すには、その要素が共通の段階に入る必要があり、まず、構成可能集合の小さな族がどれもそうなることを証明する。
 <!--/-->
 
 <!--en-->
-To prepare the finite family used below for collection by `finSet`, first place all its members in a common constructible stage. More generally, `smallStage` applies ordinal bounding to the individual stages of any small family `g : X → S` and returns an ordinal `σ` such that every `(g x) .fst` belongs to `Lset σ`.
+**Construction** (`smallStage`{.Agda}) For a small family `g`{.Agda} of constructible sets, `smallStage X g`{.Agda} is an ordinal `σ`{.Agda} such that every member of the family belongs to the stage `Lset σ`{.Agda}.
 <!--zh-->
-为了用 `finSet` 收集下文的有限族，先要把它的所有元素放入同一个可构造层。更一般地，`smallStage` 对任意小族 `g : X → S` 的各个所在层作序数界定，得到序数 `σ`，使每个 `(g x) .fst` 都属于 `Lset σ`。
+**构造** (`smallStage`{.Agda}) 对由可构造集合组成的小族 `g`{.Agda}，`smallStage X g`{.Agda} 是一个序数 `σ`{.Agda}，使族的每个元素都属于[层]{.term-ref #stage} `Lset σ`{.Agda}。
 <!--ja-->
-以下で使う有限族を `finSet` で集めるには、まずその全要素を共通の構成可能段階に置く。より一般に、`smallStage` は任意の小さな族 `g : X → S` の各要素が属する段階に順序数の上界を取り、すべての `(g x) .fst` が `Lset σ` に属するような順序数 `σ` を返す。
+**構成** (`smallStage`{.Agda}) 構成可能集合の小さな族 `g`{.Agda} について、`smallStage X g`{.Agda} は順序数 `σ`{.Agda} であり、族の各要素は段階 `Lset σ`{.Agda} に属する。
 <!--/-->
 
 ```agda
 smallStage : (X : Type ℓ) (g : X → S)
-           → Σ[ σ ∶ V ℓ ] (IsOrd σ × ((x : X) → ⟨ (g x) .fst ∈ Lset σ ⟩))
-smallStage X g = bd .fst , (bd .snd .fst , mem)
-  where
-  bd = boundingOrd X (λ x → stage ((g x) .fst) (g x .snd))
+           → Σ[ σ ∶ V♯ ] (IsOrd σ × ((x : X) → (g x) .fst ∈ᵗ Lset σ))
 ```
 
 <!--en-->
-Each `g x` already belongs to the constructible stage at which it is born. The bounding ordinal lies above every such birth stage, so monotonicity of `Lset` transports each membership into the common stage `Lset σ`.
+**Proof** Each member `g x`{.Agda} appears at some stage, and the indices of these stages form a small family of ordinals. The bounding principle `boundingOrd`{.Agda} provides an ordinal above all of them.
 <!--zh-->
-每个 `g x` 已经属于其诞生层。所取的界序数位于每个诞生层之上，因此 `Lset` 的单调性把每项成员关系运入公共层 `Lset σ`。
+**证明** 每个元素 `g x`{.Agda} 都出现在某个[层]{.term-ref #stage}，这些[层]{.term-ref #stage}的索引构成序数的一个小族。上界原理 `boundingOrd`{.Agda} 给出高于它们全体的一个序数。
 <!--ja-->
-各 `g x` はすでに自身の生成段階に属している。上界となる順序数はそれらすべての生成段階より上にあるので、`Lset` の単調性によって各所属を共通の段階 `Lset σ` へ移せる。
+**証明** 各要素 `g x`{.Agda} はある段階に現れ、それらの段階の添字は順序数の小さな族をなす。上界の原理 `boundingOrd`{.Agda} が、それら全体より上にある順序数を与える。
 <!--/-->
 
 ```agda
+smallStage X g = bd .fst , (bd .snd .fst , mem)
+  where
+  bd = boundingOrd X (λ x → stage ((g x) .fst) (g x .snd))
          (λ x → stage-ord ((g x) .fst) (g x .snd))
-  mem : (x : X) → ⟨ (g x) .fst ∈ Lset (bd .fst) ⟩
+```
+
+<!--en-->
+Monotonicity of stages (`Lset-mono`{.Agda}) carries the membership of `g x`{.Agda} in its own stage up to the common stage.
+<!--zh-->
+[层]{.term-ref #stage}的单调性 (`Lset-mono`{.Agda}) 把 `g x`{.Agda} 属于自己所在[层]{.term-ref #stage}的事实提升到共同的[层]{.term-ref #stage}。
+<!--ja-->
+段階の単調性 (`Lset-mono`{.Agda}) が、`g x`{.Agda} が自身の段階に属することを共通の段階へ持ち上げる。
+<!--/-->
+
+```agda
+  mem : (x : X) → (g x) .fst ∈ᵗ Lset (bd .fst)
   mem x = Lset-mono {α = bd .fst} {β = stage ((g x) .fst) (g x .snd)}
     (bd .snd .snd x) (stage-mem ((g x) .fst) (g x .snd))
 ```
 
 <!--en-->
-For a fixed bound `k`, the finite index type `Fin k` enumerates exactly the smaller natural numbers. The family `famOf k` assigns to `i` the constructible ordered pair whose coordinates are the numeral `# (toℕ i)` and the realized relation `relAt (toℕ i)`.
+The family of the standard pairs, listed by `Fin k`{.Agda}, is `famOf k`{.Agda}. Its member at the position `i`{.Agda} is the ordered pair of the numeral `toℕ i`{.Agda} and the relation at that number, as an element of `S`{.Agda}.
 <!--zh-->
-固定界 `k` 后，有限索引类型 `Fin k` 恰好枚举比 `k` 小的自然数。族 `famOf k` 把索引 `i` 映到一个可构造有序对，其两分量分别是数码 `# (toℕ i)` 与已实现关系 `relAt (toℕ i)`。
+由 `Fin k`{.Agda} 列出的标准有序对的族是 `famOf k`{.Agda}。它在位置 `i`{.Agda} 处的元素，是数码 `toℕ i`{.Agda} 与该数处的关系所成的有序对，作为 `S`{.Agda} 的元素。
 <!--ja-->
-上界 `k` を固定すると、有限添字型 `Fin k` は `k` より小さい自然数をちょうど列挙する。族 `famOf k` は添字 `i` に、数項 `# (toℕ i)` と実現された関係 `relAt (toℕ i)` を二成分とする構成可能な順序対を対応させる。
+`Fin k`{.Agda} で列挙される標準的な順序対の族が `famOf k`{.Agda} である。位置 `i`{.Agda} での要素は、数項 `toℕ i`{.Agda} とその数での関係の順序対であり、`S`{.Agda} の要素として与えられる。
 <!--/-->
 
 ```agda
@@ -2629,25 +2758,25 @@ private
 ```
 
 <!--en-->
-The lifted copy of `Fin k` places this finite index type in the universe expected by `smallStage`. Applying the common-stage lemma to `famOf k` gives one ordinal stage containing every pair, which supplies the constructibility premise later required by `finSetL`.
+The lifted copy of `Fin k`{.Agda} is a small type at level `ℓ`{.Agda}, so `smallStage`{.Agda} gives a common stage `famBnd k`{.Agda} for the family.
 <!--zh-->
-提升后的 `Fin k` 把这个有限索引类型置于 `smallStage` 所需的宇宙中。对 `famOf k` 应用公共层引理，得到包含所有有序对的单个序数层；这正提供了稍后 `finSetL` 所需的可构造性前提。
+`Fin k`{.Agda} 的提升副本是等级 `ℓ`{.Agda} 的小类型，所以 `smallStage`{.Agda} 为这个族给出共同的[层]{.term-ref #stage} `famBnd k`{.Agda}。
 <!--ja-->
-持ち上げた `Fin k` により、この有限添字型を `smallStage` が要求する宇宙に置く。`famOf k` に共通段階の補題を適用すると、すべての順序対を含む一つの順序数段階が得られ、後で `finSetL` が必要とする構成可能性の前提が満たされる。
+`Fin k`{.Agda} の持ち上げた複製はレベル `ℓ`{.Agda} の小さな型なので、`smallStage`{.Agda} がこの族に共通の段階 `famBnd k`{.Agda} を与える。
 <!--/-->
 
 ```agda
-  famBnd : (k : ℕ) → Σ[ σ ∶ V ℓ ] (IsOrd σ
-         × ((i : Lift {ℓ-zero} {ℓ} (Fin k)) → ⟨ (famOf k (lower i)) .fst ∈ Lset σ ⟩))
+  famBnd : (k : ℕ) → Σ[ σ ∶ V♯ ] (IsOrd σ
+         × ((i : Lift {ℓ-zero} {ℓ} (Fin k)) → (famOf k (lower i)) .fst ∈ᵗ Lset σ))
   famBnd k = smallStage (Lift {ℓ-zero} {ℓ} (Fin k)) (λ i → famOf k (lower i))
 ```
 
 <!--en-->
-The underlying set of `famOf k i` is the whole ordered pair, not merely its first coordinate. The equation `famEq` unfolds the constructible pairing and the numeral representation to identify it with `pr (# (toℕ i)) ((relAt (toℕ i)) .fst)`.
+The underlying set of the member at `i`{.Agda} is the whole ordered pair of `# (toℕ i)`{.Agda} and the underlying set of the relation. The equation `famEq`{.Agda} combines `prS-fst`{.Agda} and `numS-fst`{.Agda}.
 <!--zh-->
-`famOf k i` 的底层集合是整个有序对，而不只是它的第一分量。等式 `famEq` 展开可构造配对与数码表示，把它认同为 `pr (# (toℕ i)) ((relAt (toℕ i)) .fst)`。
+位置 `i`{.Agda} 处元素的底层集合，是 `# (toℕ i)`{.Agda} 与关系的底层集合所成的整个有序对。等式 `famEq`{.Agda} 把 `prS-fst`{.Agda} 与 `numS-fst`{.Agda} 合起来。
 <!--ja-->
-`famOf k i` の台集合は順序対全体であり、その第一成分だけではない。等式 `famEq` は構成可能な対と数項の表現を展開し、それを `pr (# (toℕ i)) ((relAt (toℕ i)) .fst)` と同一視する。
+位置 `i`{.Agda} の要素の基礎となる集合は、`# (toℕ i)`{.Agda} と関係の基礎となる集合の順序対全体である。等式 `famEq`{.Agda} は `prS-fst`{.Agda} と `numS-fst`{.Agda} を合わせる。
 <!--/-->
 
 ```agda
@@ -2658,11 +2787,11 @@ The underlying set of `famOf k i` is the whole ordered pair, not merely its firs
 ```
 
 <!--en-->
-The approximation `approxSet k` is built by `finSet`, which collects the `Fin k` indexed family of underlying pairs into a finite set. The proof `finSetL` uses their common stage to show that this finite set is an element of `L`. No instance of Replacement is used in this construction.
+**Definition** (`approxSet`{.Agda}) The table `approxSet k`{.Agda} is the finite set of the underlying pairs, collected by `finSet`{.Agda}. It is opaque. Its constructibility comes from `finSetL`{.Agda}, with the common stage `famBnd k`{.Agda}.
 <!--zh-->
-逼近 `approxSet k` 由 `finSet` 构造，它把以 `Fin k` 为索引的底层有序对族收成一个有限集。证明 `finSetL` 利用这些有序对所在的公共层，说明该有限集是 `L` 的元素。这个构造不使用替换公理。
+**定义** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} 是由 `finSet`{.Agda} 收集的底层有序对所成的有限集，它是不透明的。它的可构造性来自 `finSetL`{.Agda}，所用的共同[层]{.term-ref #stage}是 `famBnd k`{.Agda}。
 <!--ja-->
-近似 `approxSet k` は `finSet` によって構成され、`Fin k` で添字づけられた台の順序対の族を有限集合に集める。証明 `finSetL` はそれらの共通段階を用いて、この有限集合が `L` の要素であることを示す。この構成では置換公理を用いない。
+**定義** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} は、基礎となる順序対を `finSet`{.Agda} で集めた有限集合であり、不透明である。その構成可能性は、共通の段階 `famBnd k`{.Agda} を用いた `finSetL`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -2674,11 +2803,11 @@ opaque
 ```
 
 <!--en-->
-The projection equation exposes the underlying set of `approxSet k` as exactly that `finSet`. Subsequent membership lemmas can therefore use the introduction and elimination rules for finite sets to show that its entries are precisely the pairs `(# j , relAt j)` with `j < k`.
+The equation `approxSet-fst`{.Agda} exposes the underlying set as that finite set, so that the membership rules of `finSet`{.Agda} apply to it.
 <!--zh-->
-投影等式表明，`approxSet k` 的底层集合恰好就是这个 `finSet`。因此，后续成员关系引理可以使用有限集的引入与消去规则，证明其表项恰为满足 `j < k` 的各对 `(# j , relAt j)`。
+等式 `approxSet-fst`{.Agda} 把底层集合显示为这个有限集，这样 `finSet`{.Agda} 的成员关系规则便可用于它。
 <!--ja-->
-射影の等式により、`approxSet k` の台集合がまさにこの `finSet` であることが分かる。したがって後続の所属補題では、有限集合の導入規則と除去規則を用いて、その項目がちょうど `j < k` を満たす対 `(# j , relAt j)` であることを示せる。
+等式 `approxSet-fst`{.Agda} は、基礎となる集合をこの有限集合として見せ、`finSet`{.Agda} の所属の規則がそれに使えるようにする。
 <!--/-->
 
 ```agda
@@ -2687,59 +2816,92 @@ The projection equation exposes the underlying set of `approxSet k` as exactly t
 ```
 
 <!--en-->
-The finite approximation contains every intended entry: if `j < k`, then the ordered pair of `# j` and `relAt j` belongs to `approxSet k`. This is a property of the finite-set construction of `approxSet`, not an application of replacement.
+**Lemma** (`approx-mem-in`{.Agda}) For `j < k`{.Agda}, the standard pair of `# j`{.Agda} and `relAt j`{.Agda} belongs to `approxSet k`{.Agda}.
 <!--zh-->
-有限逼近包含每个预期条目：若 `j < k`，则 `# j` 与 `relAt j` 的有序对属于 `approxSet k`。这是 `approxSet` 的有限集构造所具有的性质，并未使用替换。
+**引理** (`approx-mem-in`{.Agda}) 对 `j < k`{.Agda}，`# j`{.Agda} 与 `relAt j`{.Agda} 的标准有序对属于 `approxSet k`{.Agda}。
 <!--ja-->
-有限近似は意図された各項目を含む。`j < k` ならば、`# j` と `relAt j` の順序対は `approxSet k` に属する。これは `approxSet` の有限集合構成がもつ性質であり、置換を用いたものではない。
+**補題** (`approx-mem-in`{.Agda}) `j < k`{.Agda} について、`# j`{.Agda} と `relAt j`{.Agda} の標準的な順序対は `approxSet k`{.Agda} に属する。
 <!--/-->
 
 ```agda
 approx-mem-in : (k j : ℕ) → j < k
-              → ⟨ pr (# j) ((relAt j) .fst) ∈ (approxSet k) .fst ⟩
+              → pr (# j) ((relAt j) .fst) ∈ᵗ (approxSet k) .fst
+```
+
+<!--en-->
+**Proof** The position `enum j hj`{.Agda} of `Fin k`{.Agda} holds the number `j`{.Agda}, and `toℕ∘enum`{.Agda} lets us rewrite the pair at that position into the pair at `j`{.Agda}.
+<!--zh-->
+**证明** `Fin k`{.Agda} 的位置 `enum j hj`{.Agda} 存放数 `j`{.Agda}，`toℕ∘enum`{.Agda} 使我们能把该位置的有序对改写为 `j`{.Agda} 处的有序对。
+<!--ja-->
+**証明** `Fin k`{.Agda} の位置 `enum j hj`{.Agda} は数 `j`{.Agda} を保持し、`toℕ∘enum`{.Agda} により、その位置の順序対を `j`{.Agda} での順序対に書き換えられる。
+<!--/-->
+
+```agda
 approx-mem-in k j hj =
-  subst (λ t → ⟨ t ∈ (approxSet k) .fst ⟩)
+  subst (λ t → t ∈ᵗ (approxSet k) .fst)
     (cong (λ i → pr (# i) ((relAt i) .fst)) (toℕ∘enum j hj))
 ```
 
 <!--en-->
-The inequality supplies `enum j hj : Fin k`. The equation `famEq` identifies the corresponding member of the finite family with the desired ordered pair, and `finSet-in` inserts it into the set built by `finSet` and certified in `L` by `finSetL`.
+The underlying set of `approxSet k`{.Agda} is the finite set, by `approxSet-fst`{.Agda}.
 <!--zh-->
-不等式给出 `enum j hj : Fin k`。等式 `famEq` 把有限族中相应的元素认同为所需的有序对，`finSet-in` 再把它写入由 `finSet` 构造并由 `finSetL` 证明属于 `L` 的集合。
+由 `approxSet-fst`{.Agda}，`approxSet k`{.Agda} 的底层集合就是这个有限集。
 <!--ja-->
-不等式から `enum j hj : Fin k` が得られる。等式 `famEq` は有限族の対応する要素を求める順序対と同一視し、`finSet-in` はそれを `finSet` で構成され `finSetL` により `L` に属すると保証された集合へ書き込む。
+`approxSet-fst`{.Agda} により、`approxSet k`{.Agda} の基礎となる集合はこの有限集合である。
 <!--/-->
 
 ```agda
-    (subst (λ t → ⟨ pr (# (toℕ (enum j hj))) ((relAt (toℕ (enum j hj))) .fst) ∈ t ⟩)
+    (subst (λ t → pr (# (toℕ (enum j hj))) ((relAt (toℕ (enum j hj))) .fst) ∈ᵗ t)
       (sym (approxSet-fst k))
+```
+
+<!--en-->
+The pair is a member of the finite set by `finSet-in`{.Agda}, with the position `enum j hj`{.Agda} as the witness and `famEq`{.Agda} as its equation.
+<!--zh-->
+由 `finSet-in`{.Agda}，这个有序对是有限集的元素，见证是位置 `enum j hj`{.Agda}，其等式是 `famEq`{.Agda}。
+<!--ja-->
+この順序対は `finSet-in`{.Agda} により有限集合の要素である。証人は位置 `enum j hj`{.Agda} で、その等式は `famEq`{.Agda} である。
+<!--/-->
+
+```agda
       (finSet-in k (λ i → (famOf k i) .fst)
         (pr (# (toℕ (enum j hj))) ((relAt (toℕ (enum j hj))) .fst))
-        ∣ enum j hj , famEq k (enum j hj) ∣₁))
+        ∣ enum j hj , famEq k (enum j hj) ∣♯))
 ```
 
 <!--en-->
-Conversely, membership in `approxSet k` yields only a propositionally truncated assertion that the member is an intended entry indexed by some `j < k`. Thus the lemma describes exactly which pairs occur without choosing a canonical index witness.
+**Lemma** (`approx-mem-out`{.Agda}) Conversely, a member `y`{.Agda} of `approxSet k`{.Agda} is, under a sheaf existential, the standard pair at some `j < k`{.Agda}. The description does not choose the index.
 <!--zh-->
-反过来，属于 `approxSet k` 只给出一个经过命题截断的断言：该元素是由某个 `j < k` 索引的预期条目。因此，这条引理精确刻画了其中出现的有序对，却不选择规范的索引见证。
+**引理** (`approx-mem-out`{.Agda}) 反过来，`approxSet k`{.Agda} 的元素 `y`{.Agda} 在层化存在量化之下，是某个 `j < k`{.Agda} 处的标准有序对。这个描述并不选定下标。
 <!--ja-->
-逆に、`approxSet k` への所属から得られるのは、その要素がある `j < k` で添字付けられた意図どおりの項目であるという命題的切り詰めだけである。したがって、この補題は現れる順序対を正確に記述するが、標準的な添字の証人を選ぶものではない。
+**補題** (`approx-mem-out`{.Agda}) 逆に、`approxSet k`{.Agda} の要素 `y`{.Agda} は、層化存在量化の下で、ある `j < k`{.Agda} での標準的な順序対である。この記述は添字を選ばない。
 <!--/-->
 
 ```agda
-approx-mem-out : (k : ℕ) (y : V ℓ) → ⟨ y ∈ (approxSet k) .fst ⟩
-               → ∥ Σ[ j ∶ ℕ ] ((j < k) × (y ≡ pr (# j) ((relAt j) .fst))) ∥₁
-approx-mem-out k y h = map₁ named
-  (finSet-out k (λ i → (famOf k i) .fst) y
-    (subst (λ t → ⟨ y ∈ t ⟩) (approxSet-fst k) h))
+approx-mem-out : (k : ℕ) (y : V♯) → y ∈ᵗ (approxSet k) .fst
+               → ∥ Σ[ j ∶ ℕ ] ((j < k) × (y ≡ pr (# j) ((relAt j) .fst))) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-An enumerated index `i : Fin k` is sent to the natural number `toℕ i`, together with `toℕ<n i`. Reversing the membership equation and composing it with `famEq` gives the required equality from the original member to the standard pair.
+**Proof** By `finSet-out`{.Agda}, the member is equal to a listed pair under a sheaf existential, and `map♯`{.Agda} translates the position into a number.
 <!--zh-->
-枚举索引 `i : Fin k` 被送到自然数 `toℕ i`，并同时带有 `toℕ<n i`。把成员关系等式反向后与 `famEq` 复合，便得到从原元素到标准有序对的所需等式。
+**证明** 由 `finSet-out`{.Agda}，这个元素在层化存在量化之下等于某个所列的有序对，`map♯`{.Agda} 把位置翻译成数。
 <!--ja-->
-列挙された添字 `i : Fin k` を自然数 `toℕ i` に移し、同時に `toℕ<n i` を得る。所属から得た等式を逆向きにして `famEq` と合成すると、元の要素から標準的な順序対への必要な等式が得られる。
+**証明** `finSet-out`{.Agda} により、この要素は層化存在量化の下で列挙された順序対のどれかに等しく、`map♯`{.Agda} が位置を数に翻訳する。
+<!--/-->
+
+```agda
+approx-mem-out k y h = map♯ named
+  (finSet-out k (λ i → (famOf k i) .fst) y
+    (subst (λ t → y ∈ᵗ t) (approxSet-fst k) h))
+```
+
+<!--en-->
+The position `i`{.Agda} gives the number `toℕ i`{.Agda}, which is below `k`{.Agda} by `toℕ<n`{.Agda}, and the equation `famEq`{.Agda} describes the pair.
+<!--zh-->
+位置 `i`{.Agda} 给出数 `toℕ i`{.Agda}，由 `toℕ<n`{.Agda} 它小于 `k`{.Agda}，等式 `famEq`{.Agda} 描述这个有序对。
+<!--ja-->
+位置 `i`{.Agda} は数 `toℕ i`{.Agda} を与え、これは `toℕ<n`{.Agda} により `k`{.Agda} より小さい。等式 `famEq`{.Agda} がその順序対を記述する。
 <!--/-->
 
 ```agda
@@ -2747,44 +2909,55 @@ An enumerated index `i : Fin k` is sent to the natural number `toℕ i`, togethe
   named : Σ[ i ∶ Fin k ] ((famOf k i) .fst ≡ y)
         → Σ[ j ∶ ℕ ] ((j < k) × (y ≡ pr (# j) ((relAt j) .fst)))
   named (i , q) = toℕ i , (toℕ<n i , (sym q ∙ famEq k i))
+```
+
+<!--en-->
+**Lemma** (`approxVals`{.Agda}) The finite table is correct below `k`{.Agda}. If it records a value `u`{.Agda} at `# m`{.Agda}, then `u`{.Agda} is `relAt m`{.Agda}.
+<!--zh-->
+**引理** (`approxVals`{.Agda}) 有限表在 `k`{.Agda} 之下是正确的。若它在 `# m`{.Agda} 处记录取值 `u`{.Agda}，则 `u`{.Agda} 就是 `relAt m`{.Agda}。
+<!--ja-->
+**補題** (`approxVals`{.Agda}) 有限の表は `k`{.Agda} の下で正しい。それが `# m`{.Agda} で値 `u`{.Agda} を記録するなら、`u`{.Agda} は `relAt m`{.Agda} である。
+<!--/-->
+
+```agda
 approxVals : (k : ℕ) → Values (approxSet k) k
 ```
 
 <!--en-->
-This membership description proves value correctness. If an entry with first component `# m` occurs below `k`, then its second component is the underlying set of `relAt m`; the propositionally truncated index may be eliminated because equality between sets in `V` is itself a proposition.
+**Proof** The goal is an equality of sets, which is null. By `approx-mem-out`{.Agda}, the recorded pair is the standard pair at some `j`{.Agda}, under a sheaf existential, and `recPath`{.Agda} opens it.
 <!--zh-->
-上述成员关系刻画给出取值正确性。若首分量为 `# m` 的条目出现在 `k` 以下，则其第二分量就是 `relAt m` 的底层集合；由于 `V` 中集合之间的相等本身是命题，可以消去索引外层的命题截断。
+**证明** 目标是集合的等式，它是零化的。由 `approx-mem-out`{.Agda}，被记录的有序对在层化存在量化之下是某个 `j`{.Agda} 处的标准有序对，`recPath`{.Agda} 打开它。
 <!--ja-->
-この所属の記述から値の正しさが従う。第一成分が `# m` の項目が `k` より下に現れるなら、その第二成分は `relAt m` の台となる集合である。`V` の集合どうしの等しさは命題なので、添字を包む命題的切り詰めを除去できる。
+**証明** ゴールは集合の等式で零化命題である。`approx-mem-out`{.Agda} により、記録された順序対は層化存在量化の下である `j`{.Agda} での標準的な順序対であり、`recPath`{.Agda} がそれを開く。
 <!--/-->
 
 ```agda
-approxVals k m hm u hu = rec₁ (setIsSet (u .fst) ((relAt m) .fst)) named
+approxVals k m hm u hu = recPath (u .fst) ((relAt m) .fst) named
   (approx-mem-out k (pr (# m) (u .fst)) hu)
   where
-  named : Σ[ j ∶ ℕ ] ((j < k) × (pr (# m) (u .fst) ≡ pr (# j) ((relAt j) .fst)))
-        → u .fst ≡ (relAt m) .fst
 ```
 
 <!--en-->
-Injectivity of ordered pairing separates the equality into its two components. Injectivity of numerals then identifies the recovered index with `m`, so the second-component equality can be transported from `relAt j` to `relAt m`.
+Injectivity of pairing splits the equation of the two pairs into equations of the coordinates, and injectivity of numerals (`#-inj′`{.Agda}) identifies `m`{.Agda} with `j`{.Agda}. So `u`{.Agda} equals `relAt j`{.Agda}, which is `relAt m`{.Agda}.
 <!--zh-->
-有序对的单射性把等式分成两个分量。数码的单射性继而把恢复出的索引认同为 `m`，于是第二分量的等式可从 `relAt j` 搬运到 `relAt m`。
+有序对的单射性把两个有序对的等式拆成坐标的等式，数码的单射性 (`#-inj′`{.Agda}) 把 `m`{.Agda} 与 `j`{.Agda} 等同起来。于是 `u`{.Agda} 等于 `relAt j`{.Agda}，即 `relAt m`{.Agda}。
 <!--ja-->
-順序対の単射性は等式を二つの成分に分ける。さらに数項の単射性が復元された添字を `m` と同一視するので、第二成分の等式を `relAt j` から `relAt m` へ移せる。
+順序対の単射性が二つの順序対の等式を座標の等式に分け、数項の単射性 (`#-inj′`{.Agda}) が `m`{.Agda} と `j`{.Agda} を同定する。したがって `u`{.Agda} は `relAt j`{.Agda}、すなわち `relAt m`{.Agda} に等しい。
 <!--/-->
 
 ```agda
+  named : Σ[ j ∶ ℕ ] ((j < k) × (pr (# m) (u .fst) ≡ pr (# j) ((relAt j) .fst)))
+        → u .fst ≡ (relAt m) .fst
   named (j , (hj , q)) = pr-inj q .snd
     ∙ cong (λ i → (relAt i) .fst) (sym (#-inj′ (pr-inj q .fst)))
 ```
 
 <!--en-->
-The complementary property is entry completeness: for every `m < k`, the standard pair `(# m, relAt m)` is present. It follows immediately from the finite-set membership lemma above.
+**Lemma** (`approxEnts`{.Agda}) The finite table is complete below `k`{.Agda}, which is `approx-mem-in`{.Agda}.
 <!--zh-->
-与取值正确性相配的是条目完备性：对每个 `m < k`，标准有序对 `(# m, relAt m)` 都在表中。这直接来自上面的有限集成员关系引理。
+**引理** (`approxEnts`{.Agda}) 有限表在 `k`{.Agda} 之下是完全的，这就是 `approx-mem-in`{.Agda}。
 <!--ja-->
-値の正しさと対になるのが項目の完全性である。各 `m < k` について、標準的な順序対 `(# m, relAt m)` が表に含まれる。これは上の有限集合の所属補題から直ちに従う。
+**補題** (`approxEnts`{.Agda}) 有限の表は `k`{.Agda} の下で完全であり、これは `approx-mem-in`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2793,11 +2966,11 @@ approxEnts k m hm = approx-mem-in k m hm
 ```
 
 <!--en-->
-Fix an environment in which `f` denotes `approxSet k` and `a` denotes the numeral `# k`. The remaining task is to verify that this concrete finite table satisfies the abstract approximation formula.
+The finite table satisfies the approximation formula. We fix the positions `f`{.Agda} and `a`{.Agda}, an environment `γ`{.Agda} in which the entry at `f`{.Agda} is `approxSet k`{.Agda} and the entry at `a`{.Agda} is `# k`{.Agda}. The formula has two parts: the domain is exactly `# k`{.Agda}, and every recorded pair satisfies the step.
 <!--zh-->
-固定一个环境，其中 `f` 表示 `approxSet k`，`a` 表示数码 `# k`。余下的任务是验证这张具体的有限表满足抽象的逼近公式。
+有限表满足逼近公式。我们固定位置 `f`{.Agda} 与 `a`{.Agda}，以及一个环境 `γ`{.Agda}，其中 `f`{.Agda} 处的项是 `approxSet k`{.Agda}，`a`{.Agda} 处的项是 `# k`{.Agda}。公式有两部分：定义域恰是 `# k`{.Agda}，每个被记录的有序对都满足这一步。
 <!--ja-->
-`f` が `approxSet k` を、`a` が数項 `# k` を表す環境を固定する。残る課題は、この具体的な有限表が抽象的な近似の論理式を満たすことの確認である。
+有限の表は近似の論理式を満たす。位置 `f`{.Agda} と `a`{.Agda}、そして `f`{.Agda} の項目が `approxSet k`{.Agda}、`a`{.Agda} の項目が `# k`{.Agda} である環境 `γ`{.Agda} を固定する。論理式は二つの部分をもつ。定義域がちょうど `# k`{.Agda} であること、そして記録された各順序対が一段階を満たすことである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -2810,229 +2983,282 @@ module _ (k : ℕ) {n : ℕ} (f a : Fin n) (γ : Vec S n)
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The domain condition has two directions. The first says that a first coordinate that occurs in the table lies in `# k`{.Agda}, under a sheaf existential of its second coordinate.
+<!--zh-->
+定义域条件有两个方向。第一个说，表中出现的第一坐标属于 `# k`{.Agda}，其第二坐标处于层化存在量化之下。
+<!--ja-->
+定義域の条件には二つの方向がある。第一は、表に現れる第一座標が `# k`{.Agda} に属することで、このとき第二座標は層化存在量化の下にある。
+<!--/-->
+
 ```agda
   private
     onDom : (x : S)
+          → (∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ]
+             → x .fst ∈ᵗ (lookup a γ) .fst)
 ```
 
 <!--en-->
-The domain condition has two directions. A first component occurring in the table must belong to `# k`, and every member of `# k` must occur as the first component of some table entry. The existential assertion about a second component is interpreted with propositional truncation.
+The second says that every member of `# k`{.Agda} occurs as a first coordinate.
 <!--zh-->
-定义域条件包含两个方向。表中出现的首分量必须属于 `# k`，而 `# k` 的每个元素都必须作为某个表条目的首分量出现。关于第二分量的存在断言按命题截断解释。
+第二个说，`# k`{.Agda} 的每个元素都作为第一坐标出现。
 <!--ja-->
-定義域の条件には二つの向きがある。表に現れる第一成分は `# k` に属さなければならず、`# k` の各要素は何らかの表項目の第一成分として現れなければならない。第二成分についての存在主張は命題的切り詰めとして解釈される。
+第二は、`# k`{.Agda} の各要素が第一座標として現れることである。
 <!--/-->
 
 ```agda
-          → (⟨ ∃[ y ∶ S ] pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-             → ⟨ x .fst ∈ (lookup a γ) .fst ⟩)
-          × (⟨ x .fst ∈ (lookup a γ) .fst ⟩
-             → ⟨ ∃[ y ∶ S ] pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩)
+          × (x .fst ∈ᵗ (lookup a γ) .fst
+             → ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ])
+```
+
+<!--en-->
+The two directions are the components of one pair.
+<!--zh-->
+两个方向是一个有序对的两个分量。
+<!--ja-->
+二つの方向は一つの対の二つの成分である。
+<!--/-->
+
+```agda
     onDom x = fwd , bwd
+      where
 ```
 
 <!--en-->
-For the first direction, assume merely that some second component forms an entry with `x`. Since the target membership `x ∈ # k` is a proposition, the existential witness may be eliminated before the pair is analyzed through `approx-mem-out`.
+In the first direction, the goal is a membership, hence null, so `recΩ`{.Agda} opens the sheaf existential of the second coordinate.
 <!--zh-->
-先看第一个方向，只假设某个第二分量与 `x` 组成了表中条目。目标 `x ∈ # k` 是命题，因此可以先消去存在见证的命题截断，再用 `approx-mem-out` 分析该有序对。
+在第一个方向中，目标是成员关系，因而是零化的，所以 `recΩ`{.Agda} 打开第二坐标的层化存在量化。
 <!--ja-->
-第一の向きでは、ある第二成分が `x` とともに表の項目をなすことだけを仮定する。目標の `x ∈ # k` は命題なので、存在証人の命題的切り詰めを除去してから、`approx-mem-out` でその順序対を調べられる。
+第一の方向では、ゴールが所属であり零化命題なので、`recΩ`{.Agda} が第二座標の層化存在量化を開く。
 <!--/-->
 
 ```agda
-      where
-      fwd : ⟨ ∃[ y ∶ S ] pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-          → ⟨ x .fst ∈ (lookup a γ) .fst ⟩
-      fwd = rec₁ ((x .fst ∈ (lookup a γ) .fst) .snd) atY
+      fwd : ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ]
+          → x .fst ∈ᵗ (lookup a γ) .fst
+      fwd = recΩ (x .fst ∈ (lookup a γ) .fst) atY
         where
 ```
 
 <!--en-->
-After transporting the entry into `approxSet k`, `approx-mem-out` produces a propositionally truncated `j < k` and an equality with the standard pair at `j`. Elimination is again valid because the desired membership in the index is a proposition.
+The helper `atY`{.Agda} takes a recorded pair with first coordinate `x`{.Agda} and a second coordinate `y`{.Agda}.
 <!--zh-->
-把该条目搬运到 `approxSet k` 后，`approx-mem-out` 给出经过命题截断的 `j < k`，以及该条目与第 `j` 个标准有序对的等式。所求的索引成员关系是命题，故这里同样可以消去命题截断。
+辅助函数 `atY`{.Agda} 接收一个被记录的有序对，其第一坐标是 `x`{.Agda}，第二坐标是 `y`{.Agda}。
 <!--ja-->
-その項目を `approxSet k` へ移すと、`approx-mem-out` から命題的切り詰められた `j < k` と、第 `j` の標準的な順序対との等式が得られる。求める添字への所属は命題なので、ここでも命題的切り詰めを除去できる。
+補助関数 `atY`{.Agda} は、第一座標が `x`{.Agda}、第二座標が `y`{.Agda} である記録された順序対を受け取る。
 <!--/-->
 
 ```agda
-        atY : Σ[ y ∶ S ] ⟨ pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-            → ⟨ x .fst ∈ (lookup a γ) .fst ⟩
-        atY (y , p) = rec₁ ((x .fst ∈ (lookup a γ) .fst) .snd) named
-          (approx-mem-out k (pr (x .fst) (y .fst))
-            (subst (λ t → ⟨ pr (x .fst) (y .fst) ∈ t ⟩) qf p))
+        atY : Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst)
+            → x .fst ∈ᵗ (lookup a γ) .fst
 ```
 
 <!--en-->
-The first-component equality says that the underlying set of `x` is `# j`. The equality interpreting `a` as `# k` reduces the goal to proving that this set belongs to `# k`.
+The pair of `x`{.Agda} and `y`{.Agda} is recorded in the table, so `approx-mem-out`{.Agda} presents it, under a sheaf existential, as the standard pair at some `j < k`{.Agda}, which `recΩ`{.Agda} opens again.
 <!--zh-->
-首分量等式表明 `x` 的底层集合是 `# j`。再用把 `a` 解释为 `# k` 的等式，目标便化为证明这个集合属于 `# k`。
+`x`{.Agda} 与 `y`{.Agda} 的有序对被记录在表中，所以 `approx-mem-out`{.Agda} 在层化存在量化之下，把它呈现为某个 `j < k`{.Agda} 处的标准有序对，`recΩ`{.Agda} 再次打开它。
 <!--ja-->
-第一成分の等式は、`x` の台となる集合が `# j` であることを述べる。`a` を `# k` と解釈する等式を用いると、目標はこの集合が `# k` に属することへ帰着する。
+`x`{.Agda} と `y`{.Agda} の順序対は表に記録されているので、`approx-mem-out`{.Agda} がそれを層化存在量化の下である `j < k`{.Agda} での標準的な順序対として提示し、`recΩ`{.Agda} が再びそれを開く。
 <!--/-->
 
 ```agda
+        atY (y , p) = recΩ (x .fst ∈ (lookup a γ) .fst) named
+          (approx-mem-out k (pr (x .fst) (y .fst))
+            (subst (λ t → pr (x .fst) (y .fst) ∈ᵗ t) qf p))
           where
+```
+
+<!--en-->
+Injectivity of pairing gives `x = # j`{.Agda}. Monotonicity of numerals gives `# j`{.Agda} in `# k`{.Agda}, and `qa`{.Agda} identifies `# k`{.Agda} with the entry at `a`{.Agda}.
+<!--zh-->
+有序对的单射性给出 `x = # j`{.Agda}。数码的单调性给出 `# j`{.Agda} 属于 `# k`{.Agda}，`qa`{.Agda} 把 `# k`{.Agda} 与 `a`{.Agda} 处的项等同起来。
+<!--ja-->
+順序対の単射性が `x = # j`{.Agda} を与える。数項の単調性が `# j`{.Agda} が `# k`{.Agda} に属することを与え、`qa`{.Agda} が `# k`{.Agda} を `a`{.Agda} の項目と同定する。
+<!--/-->
+
+```agda
           named : Σ[ j ∶ ℕ ]
                     ((j < k) × (pr (x .fst) (y .fst) ≡ pr (# j) ((relAt j) .fst)))
-                → ⟨ x .fst ∈ (lookup a γ) .fst ⟩
-          named (j , (hj , q)) = subst (λ t → ⟨ x .fst ∈ t ⟩) (sym qa)
+                → x .fst ∈ᵗ (lookup a γ) .fst
+          named (j , (hj , q)) = subst (λ t → x .fst ∈ᵗ t) (sym qa)
+            (subst (λ t → t ∈ᵗ # k) (sym (pr-inj q .fst)) (#mono j k hj))
 ```
 
 <!--en-->
-Numeral monotonicity turns `j < k` into `# j ∈ # k`. Transport along the first-component equality then proves that the original `x` lies in the required domain.
+In the other direction, a member `x`{.Agda} of the entry at `a`{.Agda} is `# j`{.Agda} for some `j < k`{.Agda}, under a sheaf existential, by elimination of numeral membership, and `map♯`{.Agda} translates each case.
 <!--zh-->
-数码单调性把 `j < k` 化为 `# j ∈ # k`。随后沿首分量等式搬运，即可证明原来的 `x` 属于所需定义域。
+在另一个方向中，`a`{.Agda} 处的项的元素 `x`{.Agda}，由数码成员关系的消去，在层化存在量化之下是某个 `j < k`{.Agda} 的 `# j`{.Agda}，`map♯`{.Agda} 翻译每一种情形。
 <!--ja-->
-数項の単調性により `j < k` から `# j ∈ # k` が得られる。第一成分の等式に沿って移せば、元の `x` が求める定義域に属することが従う。
+もう一方の方向では、`a`{.Agda} の項目の要素 `x`{.Agda} は、数項の所属の除去により、層化存在量化の下である `j < k`{.Agda} の `# j`{.Agda} であり、`map♯`{.Agda} が各場合を翻訳する。
 <!--/-->
 
 ```agda
-            (subst (λ t → ⟨ t ∈ # k ⟩) (sym (pr-inj q .fst)) (#mono j k hj))
-```
-
-<!--en-->
-For the converse direction, membership in `# k` is decoded as a propositionally truncated natural number `j < k` whose numeral is the given element. Mapping this truncated datum will produce the required truncated table entry.
-<!--zh-->
-反向证明把 `# k` 中的成员关系解码为经过命题截断的自然数 `j < k`，其数码就是给定元素。对这份截断数据作映射，便会得到所需的截断表条目。
-<!--ja-->
-逆向きでは、`# k` への所属を、与えられた要素が数項となるような自然数 `j < k` の命題的切り詰めとして読み出す。この切り詰められたデータを写せば、必要な表項目の命題的切り詰めが得られる。
-<!--/-->
-
-```agda
-      bwd : ⟨ x .fst ∈ (lookup a γ) .fst ⟩
-          → ⟨ ∃[ y ∶ S ] pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-      bwd hx = map₁ named
-        (∈#-elim k (x .fst) (subst (λ t → ⟨ x .fst ∈ t ⟩) qa hx))
+      bwd : x .fst ∈ᵗ (lookup a γ) .fst
+          → ∥ Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ]
+      bwd hx = map♯ named
+        (∈#-elim k (x .fst) (subst (λ t → x .fst ∈ᵗ t) qa hx))
         where
 ```
 
 <!--en-->
-For an explicit decoded `j`, choose `relAt j` as the second component. Entry completeness places `(# j, relAt j)` in `approxSet k`, and the equations for the table and for the given first component transport this membership back to the original environment.
+The helper `named`{.Agda} translates each decoded number into a second coordinate.
 <!--zh-->
-对一个显式解码出的 `j`，取 `relAt j` 为第二分量。条目完备性把 `(# j, relAt j)` 放入 `approxSet k`，再沿有限表的解释等式和给定首分量的等式搬运，即得到原环境中的成员关系。
+辅助函数 `named`{.Agda} 把每个被解码的数翻译成一个第二坐标。
 <!--ja-->
-明示的に得られた `j` に対し、第二成分として `relAt j` を選ぶ。項目の完全性により `(# j, relAt j)` は `approxSet k` に入り、有限表の解釈を与える等式と第一成分の等式に沿って移すことで、元の環境での所属が得られる。
+補助関数 `named`{.Agda} は、復号された各数を第二座標に翻訳する。
 <!--/-->
 
 ```agda
         named : Σ[ j ∶ ℕ ] ((j < k) × (x .fst ≡ # j))
-              → Σ[ y ∶ S ] ⟨ pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-        named (j , (hj , q)) = relAt j
-          , subst (λ t → ⟨ pr (x .fst) ((relAt j) .fst) ∈ t ⟩) (sym qf)
-              (subst (λ t → ⟨ pr t ((relAt j) .fst) ∈ (approxSet k) .fst ⟩)
+              → Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst)
 ```
 
 <!--en-->
-The final transport replaces the decoded numeral `# j` by the original first component. Hence every element of the intended domain has an entry, completing the second half of the domain condition.
+For such a `j`{.Agda}, the second coordinate is `relAt j`{.Agda}, and the pair of `# j`{.Agda} and `relAt j`{.Agda} belongs to the table by `approx-mem-in`{.Agda}, after rewriting along the equations `q`{.Agda} and `qf`{.Agda}.
 <!--zh-->
-最后一次搬运把解码得到的数码 `# j` 换回原来的首分量。因此，预期定义域中的每个元素都有相应条目，定义域条件的后一半由此完成。
+对这样的 `j`{.Agda}，第二坐标是 `relAt j`{.Agda}，`# j`{.Agda} 与 `relAt j`{.Agda} 的有序对由 `approx-mem-in`{.Agda} 属于这张表，其间要沿等式 `q`{.Agda} 与 `qf`{.Agda} 改写。
 <!--ja-->
-最後の移送で、読み出された数項 `# j` を元の第一成分へ戻す。これにより、意図された定義域の各要素に対応する項目が存在し、定義域条件の後半が完成する。
+このような `j`{.Agda} について、第二座標は `relAt j`{.Agda} であり、`# j`{.Agda} と `relAt j`{.Agda} の順序対は、等式 `q`{.Agda} と `qf`{.Agda} に沿って書き換えた後、`approx-mem-in`{.Agda} により表に属する。
 <!--/-->
 
 ```agda
+        named (j , (hj , q)) = relAt j
+          , subst (λ t → pr (x .fst) ((relAt j) .fst) ∈ᵗ t) (sym qf)
+              (subst (λ t → pr t ((relAt j) .fst) ∈ᵗ (approxSet k) .fst)
                 (sym q) (approx-mem-in k j hj))
 ```
 
 <!--en-->
-It remains to verify the pointwise recursion condition. Every pair occurring in the finite table must satisfy `RelStepAt`, so the second component is justified as the recursively determined relation value at the first component.
+For the step, let the pair of `x`{.Agda} and `y`{.Agda} belong to the table. We must show that the step holds for it.
 <!--zh-->
-还需验证逐点递归条件。有限表中出现的每个有序对都必须满足 `RelStepAt`，从而说明其第二分量确实是由首分量处的递归所确定的关系值。
+对于这一步，设 `x`{.Agda} 与 `y`{.Agda} 的有序对属于这张表。我们必须证明这一步对它成立。
 <!--ja-->
-残るのは各点での再帰条件の確認である。有限表に現れる各順序対が `RelStepAt` を満たすことを示し、第二成分が第一成分における再帰で定まる関係の値であることを保証する。
+一段階については、`x`{.Agda} と `y`{.Agda} の順序対が表に属するとする。この順序対について一段階が成り立つことを示さなければならない。
 <!--/-->
 
 ```agda
-    onStep : (x y : S) → ⟨ pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-           → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩
-    onStep x y p = rec₁ (((y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f)) .snd)
+    onStep : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
+           → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩♯
+```
+
+<!--en-->
+The goal is the satisfaction of a formula, which is null, so `recΩ`{.Agda} opens the presentation of the pair as a standard pair, given by `approx-mem-out`{.Agda}.
+<!--zh-->
+目标是一个公式的满足，它是零化的，所以 `recΩ`{.Agda} 打开 `approx-mem-out`{.Agda} 给出的、把这个有序对呈现为标准有序对的层化存在量化。
+<!--ja-->
+ゴールは論理式の充足で零化命題なので、`recΩ`{.Agda} が、`approx-mem-out`{.Agda} の与える、この順序対を標準的な順序対として提示する層化存在量化を開く。
+<!--/-->
+
+```agda
+    onStep x y p = recΩ ((y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f))
       named
       (approx-mem-out k (pr (x .fst) (y .fst))
+        (subst (λ t → pr (x .fst) (y .fst) ∈ᵗ t) qf p))
+      where
 ```
 
 <!--en-->
-Membership in the table is first transported to `approxSet k` and read by `approx-mem-out`. Its propositionally truncated standard form can be eliminated because satisfaction of `RelStepAt` is a proposition.
+For a standard pair at `j`{.Agda}, the lemma `rel-step`{.Agda} proves the step. The coordinates give the numeral `# j`{.Agda} and the value `relAt j`{.Agda}.
 <!--zh-->
-先把表中的成员关系搬运到 `approxSet k`，再由 `approx-mem-out` 读取。所得标准形式带有命题截断；由于满足 `RelStepAt` 是命题，可以消去这层截断。
+对 `j`{.Agda} 处的标准有序对，引理 `rel-step`{.Agda} 证明这一步。坐标给出数码 `# j`{.Agda} 与取值 `relAt j`{.Agda}。
 <!--ja-->
-まず表への所属を `approxSet k` へ移し、`approx-mem-out` で読み取る。得られる標準形は命題的切り詰められているが、`RelStepAt` の充足は命題なので、この切り詰めを除去できる。
+`j`{.Agda} での標準的な順序対について、補題 `rel-step`{.Agda} が一段階を証明する。座標が数項 `# j`{.Agda} と値 `relAt j`{.Agda} を与える。
 <!--/-->
 
 ```agda
-        (subst (λ t → ⟨ pr (x .fst) (y .fst) ∈ t ⟩) qf p))
-      where
       named : Σ[ j ∶ ℕ ]
                 ((j < k) × (pr (x .fst) (y .fst) ≡ pr (# j) ((relAt j) .fst)))
-            → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩
-```
-
-<!--en-->
-For a recovered entry at `j`, `rel-step` reconstructs the recursion step. Its hypotheses for every `i < j` come from value correctness and entry completeness for `approxSet k`; transitivity of `<` turns `i < j < k` into the bounds those lemmas require.
-<!--zh-->
-对恢复出的第 `j` 个条目，`rel-step` 重建递归步。它对每个 `i < j` 所需的假设来自 `approxSet k` 的取值正确性与条目完备性；`<` 的传递性把 `i < j < k` 化为这些引理所需的界。
-<!--ja-->
-復元された第 `j` の項目について、`rel-step` が再帰の一歩を再構成する。各 `i < j` に必要な仮定は `approxSet k` の値の正しさと項目の完全性から得られ、`<` の推移性が `i < j < k` をそれらの補題に必要な境界へ変える。
-<!--/-->
-
-```agda
+            → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩♯
       named (j , (hj , q)) =
         rel-step zero (suc zero) (sh2 f) (y ∷ x ∷ γ) j (pr-inj q .fst)
-          (λ i hi u hu → approxVals k i (<-trans hi hj) u
-            (subst (λ t → ⟨ pr (# i) (u .fst) ∈ t ⟩) qf hu))
-          (λ i hi → subst (λ t → ⟨ pr (# i) ((relAt i) .fst) ∈ t ⟩) (sym qf)
 ```
 
 <!--en-->
-The first component of the pair equality identifies the argument with `# j`, while its second component identifies the recorded value with `relAt j`. These are precisely the endpoint equalities required by `rel-step`.
+Correctness of the table below `j`{.Agda} is `approxVals`{.Agda}, applied at each `i < j`{.Agda}, whose bound `i < k`{.Agda} follows by transitivity.
 <!--zh-->
-有序对等式的首分量把实参认同为 `# j`，第二分量则把表中取值认同为 `relAt j`。这正是 `rel-step` 所需的两个端点等式。
+表在 `j`{.Agda} 之下的正确性是在每个 `i < j`{.Agda} 处应用的 `approxVals`{.Agda}，它的界 `i < k`{.Agda} 由传递性得到。
 <!--ja-->
-順序対の等式の第一成分は引数を `# j` と同一視し、第二成分は表の値を `relAt j` と同一視する。これらがちょうど `rel-step` に必要な両端の等式である。
+`j`{.Agda} の下での表の正しさは、各 `i < j`{.Agda} に適用した `approxVals`{.Agda} であり、その上界 `i < k`{.Agda} は推移性から従う。
 <!--/-->
 
 ```agda
+          (λ i hi u hu → approxVals k i (<-trans hi hj) u
+            (subst (λ t → pr (# i) (u .fst) ∈ᵗ t) qf hu))
+```
+
+<!--en-->
+Completeness below `j`{.Agda} is `approxEnts`{.Agda}, in the same way.
+<!--zh-->
+`j`{.Agda} 之下的完全性同样是 `approxEnts`{.Agda}。
+<!--ja-->
+`j`{.Agda} の下での完全性も、同様に `approxEnts`{.Agda} である。
+<!--/-->
+
+```agda
+          (λ i hi → subst (λ t → pr (# i) ((relAt i) .fst) ∈ᵗ t) (sym qf)
             (approxEnts k i (<-trans hi hj)))
+```
+
+<!--en-->
+The equation of the second coordinate completes the hypotheses of `rel-step`{.Agda}.
+<!--zh-->
+第二坐标的等式补全了 `rel-step`{.Agda} 的假设。
+<!--ja-->
+第二座標の等式が `rel-step`{.Agda} の仮定を完成させる。
+<!--/-->
+
+```agda
           (pr-inj q .snd)
 ```
 
 <!--en-->
-The concrete finite table now satisfies `ApproxAt`: `onDom` proves that its domain is exactly `# k`, and `onStep` proves the recursion condition at every recorded argument. This establishes an approximation without invoking replacement.
+**Lemma** (`approxSet-approx`{.Agda}) The finite table satisfies the approximation formula: the domain is exactly `# k`{.Agda}, by `domAt-intro`{.Agda} applied to `onDom`{.Agda}, and every recorded pair satisfies the step, by `onStep`{.Agda}.
 <!--zh-->
-这张具体的有限表现已满足 `ApproxAt`：`onDom` 证明其定义域恰为 `# k`，`onStep` 证明每个已记录实参都满足递归条件。由此得到的逼近没有使用替换。
+**引理** (`approxSet-approx`{.Agda}) 有限表满足逼近公式：定义域恰是 `# k`{.Agda}，这由 `domAt-intro`{.Agda} 作用于 `onDom`{.Agda} 得到；每个被记录的有序对满足这一步，这由 `onStep`{.Agda} 得到。
 <!--ja-->
-この具体的な有限表が `ApproxAt` を満たすことが分かった。`onDom` は定義域がちょうど `# k` であることを示し、`onStep` は記録された各引数で再帰条件を示す。この近似の構成には置換を用いていない。
+**補題** (`approxSet-approx`{.Agda}) 有限の表は近似の論理式を満たす。定義域がちょうど `# k`{.Agda} であることは `onDom`{.Agda} に `domAt-intro`{.Agda} を適用して得られ、記録された各順序対が一段階を満たすことは `onStep`{.Agda} による。
 <!--/-->
 
 ```agda
-  approxSet-approx : ⟨ γ ⊨ ApproxAt f a ⟩
+  approxSet-approx : ⟨ γ ⊨ ApproxAt f a ⟩♯
   approxSet-approx = ApproxAt-in f a γ (domAt-intro f a γ onDom) onStep
 ```
+
 </div>
 </details>
 
 <!--en-->
-Consequently, `relAt k` satisfies the recursion graph at the numeral `# k`, provided the environment components denoting the index and candidate value are identified with `# k` and `relAt k`. The finite witness for the existential approximation is `approxSet k`.
+**Lemma** (`relAt-graph`{.Agda}) The graph formula holds for `relAt k`{.Agda} at `# k`{.Agda}: if the entry at `b`{.Agda} is `# k`{.Agda} and the entry at `v`{.Agda} is `relAt k`{.Agda}, then `γ`{.Agda} satisfies `RelGraphAt v b`{.Agda}.
 <!--zh-->
-因此，只要环境中表示索引与候选值的分量分别被认同为 `# k` 与 `relAt k`，`relAt k` 就在数码 `# k` 处满足递归图。存在量化的逼近由有限集合 `approxSet k` 见证。
+**引理** (`relAt-graph`{.Agda}) 图公式对 `# k`{.Agda} 处的 `relAt k`{.Agda} 成立：若 `b`{.Agda} 处的项是 `# k`{.Agda}，`v`{.Agda} 处的项是 `relAt k`{.Agda}，则 `γ`{.Agda} 满足 `RelGraphAt v b`{.Agda}。
 <!--ja-->
-したがって、環境内で添字と候補値を表す成分がそれぞれ `# k` と `relAt k` に同一視されるなら、`relAt k` は数項 `# k` における再帰グラフを満たす。存在量化された近似の証人は有限集合 `approxSet k` である。
+**補題** (`relAt-graph`{.Agda}) グラフ論理式は `# k`{.Agda} での `relAt k`{.Agda} について成り立つ。`b`{.Agda} の項目が `# k`{.Agda}、`v`{.Agda} の項目が `relAt k`{.Agda} なら、`γ`{.Agda} は `RelGraphAt v b`{.Agda} を満たす。
 <!--/-->
 
 ```agda
 relAt-graph : ∀ {n} (v b : Fin n) (γ : Vec S n) (k : ℕ)
             → (lookup b γ) .fst ≡ # k → (lookup v γ) .fst ≡ (relAt k) .fst
-            → ⟨ γ ⊨ RelGraphAt v b ⟩
+            → ⟨ γ ⊨ RelGraphAt v b ⟩♯
+```
+
+<!--en-->
+**Proof** The witness of the graph is the finite table `approxSet k`{.Agda}, introduced by `RelGraph-in`{.Agda}. It is an approximation on `# k`{.Agda} by `approxSet-approx`{.Agda}.
+<!--zh-->
+**证明** 图的见证是有限表 `approxSet k`{.Agda}，由 `RelGraph-in`{.Agda} 引入。由 `approxSet-approx`{.Agda}，它是 `# k`{.Agda} 上的逼近。
+<!--ja-->
+**証明** グラフの証人は有限の表 `approxSet k`{.Agda} であり、`RelGraph-in`{.Agda} で導入される。`approxSet-approx`{.Agda} により、それは `# k`{.Agda} 上の近似である。
+<!--/-->
+
+```agda
 relAt-graph v b γ k qb qv = RelGraph-in v b γ (approxSet k)
   (approxSet-approx k zero (suc b) (approxSet k ∷ γ) refl qb)
 ```
 
 <!--en-->
-The graph introduction combines two facts: `approxSet-approx` verifies all earlier arguments, and `rel-step` verifies the current value at `k` using `approxVals` and `approxEnts`. Thus the same finite table supplies exactly the prior information needed to certify `relAt k`.
+The step for the value at `v`{.Agda} is `rel-step`{.Agda}, whose hypotheses on the table are `approxVals`{.Agda} and `approxEnts`{.Agda}.
 <!--zh-->
-图的引入合并了两个事实：`approxSet-approx` 验证所有较小实参，`rel-step` 则借助 `approxVals` 与 `approxEnts` 验证 `k` 处的当前取值。因此，同一张有限表恰好提供了认证 `relAt k` 所需的全部先前信息。
+`v`{.Agda} 处取值的这一步是 `rel-step`{.Agda}，它关于表的假设由 `approxVals`{.Agda} 与 `approxEnts`{.Agda} 提供。
 <!--ja-->
-グラフの導入は二つの事実を組み合わせる。`approxSet-approx` がすべての小さい引数を検証し、`rel-step` が `approxVals` と `approxEnts` を用いて `k` における現在の値を検証する。このように、同じ有限表が `relAt k` の保証に必要な先行情報をちょうど与える。
+`v`{.Agda} の値についての一段階は `rel-step`{.Agda} であり、表についてのその仮定は `approxVals`{.Agda} と `approxEnts`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -3041,327 +3267,387 @@ The graph introduction combines two facts: `approxSet-approx` verifies all earli
 ```
 
 <!--en-->
-## The family, as an element of `L`
+## The family of relations, as one set
+
+The relations `relAt k`{.Agda} form a family indexed by the numerals, and the formula `BeforeAt`{.Agda} will look up a relation in it. The family is the set of the pairs of `# k`{.Agda} and `relAt k`{.Agda} for all `k`{.Agda}. It is not a finite table, since the index ranges over all numerals, so we obtain it by replacement over the internal `ω`{.Agda}. Replacement needs a formula whose values on `ω`{.Agda} are unique and exist, in the sense that the type of values at each argument is contractible, and the pair graph is such a formula: its value at the numeral `# k`{.Agda} is the pair of `# k`{.Agda} and `relAt k`{.Agda}. The result is a set `h`{.Agda} with two properties. Every standard pair belongs to `h`{.Agda}, and any pair in `h`{.Agda} whose first coordinate is `# k`{.Agda} has second coordinate `relAt k`{.Agda}.
 <!--zh-->
-## 那一族，作为 `L` 的一个元素
+## 关系族，作为一个集合
+
+关系 `relAt k`{.Agda} 构成一个以数码为索引的族，公式 `BeforeAt`{.Agda} 将在其中查找关系。这个族是所有 `k`{.Agda} 的 `# k`{.Agda} 与 `relAt k`{.Agda} 的有序对所成的集合。它不是有限表，因为下标遍历所有数码，所以我们对内部的 `ω`{.Agda} 用替换来得到它。替换需要这样一条公式：它在 `ω`{.Agda} 上的取值唯一且存在，即每个参数处的取值类型是可缩的；对子图就是这样的公式，它在数码 `# k`{.Agda} 处的取值是 `# k`{.Agda} 与 `relAt k`{.Agda} 的有序对。结果是一个集合 `h`{.Agda}，它有两条性质。每个标准有序对都属于 `h`{.Agda}；`h`{.Agda} 中第一坐标为 `# k`{.Agda} 的有序对，其第二坐标是 `relAt k`{.Agda}。
 <!--ja-->
-## 順序族を `L` の要素にする
+## 関係の族を一つの集合にする
+
+関係 `relAt k`{.Agda} は数項で添字づけられた族をなし、論理式 `BeforeAt`{.Agda} はその中から関係を調べる。この族は、すべての `k`{.Agda} についての `# k`{.Agda} と `relAt k`{.Agda} の順序対の集合である。添字がすべての数項を動くので有限の表ではなく、内部の `ω`{.Agda} 上の置換で得る。置換には、`ω`{.Agda} 上での値が一意に存在する論理式、すなわち各引数での値の型が可縮であるような論理式が必要であり、対のグラフがそれである。数項 `# k`{.Agda} での値は、`# k`{.Agda} と `relAt k`{.Agda} の順序対である。結果は集合 `h`{.Agda} で、二つの性質をもつ。標準的な順序対はすべて `h`{.Agda} に属する。そして `h`{.Agda} の順序対で第一座標が `# k`{.Agda} のものは、第二座標が `relAt k`{.Agda} である。
 <!--/-->
 
 <!--en-->
-The finite relations have now been verified one stage at a time. The preceding uniqueness argument used well-founded induction on the natural-number order `<`; it neither establishes nor uses well-foundedness of `before`. The next construction uses replacement over the internal natural numbers to collect all pairs `(# k, relAt k)` into one constructible set graph.
+**Construction** (`famBuild`{.Agda}) For a formula `φ`{.Agda} identified with the pair graph, `famBuild`{.Agda} returns a constructible set `h`{.Agda} with the two properties. The formula is passed as a variable together with an equation identifying it with the pair graph.
 <!--zh-->
-至此，各个有限层关系已逐层得到验证。此前的唯一性论证使用自然数次序 `<` 上的良基归纳，既不建立也不使用 `before` 的良基性。下一项构造沿内部自然数使用替换，把所有 `(# k, relAt k)` 收集成一个属于 `L` 的集合图。
+**构造** (`famBuild`{.Agda}) 对与对子图等同的公式 `φ`{.Agda}，`famBuild`{.Agda} 返回具有这两条性质的可构造集合 `h`{.Agda}。公式作为变量，连同把它与对子图等同起来的等式，一起传入。
 <!--ja-->
-ここまでで、各有限段階の関係は段階ごとに検証された。先の一意性の議論で用いたのは自然数の順序 `<` に関する整礎帰納であり、`before` の整礎性を示したり用いたりしたわけではない。次は内部自然数上で置換を用い、すべての `(# k, relAt k)` を一つの `L` に属する集合グラフへ集める。
+**構成** (`famBuild`{.Agda}) 対のグラフと同定された論理式 `φ`{.Agda} について、`famBuild`{.Agda} はこの二つの性質をもつ構成可能集合 `h`{.Agda} を返す。論理式は変数として、それを対のグラフと同定する等式とともに渡される。
 <!--/-->
 
 ```agda
 private
+  famBuild : (φ : Formula S 2) → φ ≡ PairRelGraphAt zero (suc zero)
+           → Σ[ h ∶ S ]
 ```
 
 <!--en-->
-For any formula `φ` proved equal to the paired recursion graph, `famBuild` returns a constructible set `h` with two precise properties. Every standard pair belongs to `h`, and any member of `h` whose first component is known to be `# k` has second component equal to `relAt k`.
+The first property: every standard pair belongs to `h`{.Agda}.
 <!--zh-->
-对任何已证明等于成对递归图的公式 `φ`，`famBuild` 都返回一个可构造集合 `h`，并带有两条精确性质。每个标准有序对都属于 `h`；而 `h` 中任何首分量已知为 `# k` 的元素，其第二分量都等于 `relAt k`。
+第一条性质：每个标准有序对都属于 `h`{.Agda}。
 <!--ja-->
-対にした再帰グラフと等しいことが証明された任意の論理式 `φ` に対し、`famBuild` は二つの正確な性質をもつ構成可能集合 `h` を返す。各標準的な順序対は `h` に属し、第一成分が `# k` と分かっている `h` の任意の要素の第二成分は `relAt k` に等しい。
+第一の性質。標準的な順序対はすべて `h`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  famBuild : (φ : Formula S 2) → φ ≡ PairRelGraphAt zero (suc zero)
-           → Σ[ h ∶ S ]
-               ( ((k : ℕ) → ⟨ pr (# k) ((relAt k) .fst) ∈ h .fst ⟩)
-               × ((cS rS : S) (k : ℕ) → cS .fst ≡ # k
-                  → ⟨ pr (cS .fst) (rS .fst) ∈ h .fst ⟩ → rS .fst ≡ (relAt k) .fst) )
+               ( ((k : ℕ) → pr (# k) ((relAt k) .fst) ∈ᵗ h .fst)
 ```
 
 <!--en-->
-Replacement requires the fiber of satisfying outputs over each `c ∈ ωʟ` to be contractible. Membership in `ωʟ` provides only a propositionally truncated numeral representation; `map₁` handles each explicit numeral case, and `mereFunct` combines the truncated existence with value uniqueness.
+The second property: if the first coordinate of a pair in `h`{.Agda} is `# k`{.Agda}, the second coordinate is `relAt k`{.Agda}.
 <!--zh-->
-替换要求每个 `c ∈ ωʟ` 上满足公式的输出纤维都是收缩类型。属于 `ωʟ` 只提供经过命题截断的数码表示；`map₁` 逐个处理显式数码情形，`mereFunct` 再把截断存在性与取值唯一性合成为收缩性。
+第二条性质：若 `h`{.Agda} 中某个有序对的第一坐标是 `# k`{.Agda}，则第二坐标是 `relAt k`{.Agda}。
 <!--ja-->
-置換を使うには、各 `c ∈ ωʟ` 上で論理式を満たす出力のファイバーが可縮でなければならない。`ωʟ` への所属から得られる数項表示は命題的切り詰めだけである。`map₁` が明示的な各数項の場合を処理し、`mereFunct` が切り詰められた存在と値の一意性を可縮性へまとめる。
+第二の性質。`h`{.Agda} の順序対の第一座標が `# k`{.Agda} なら、第二座標は `relAt k`{.Agda} である。
+<!--/-->
+
+```agda
+               × ((cS rS : S) (k : ℕ) → cS .fst ≡ # k
+                  → pr (cS .fst) (rS .fst) ∈ᵗ h .fst → rS .fst ≡ (relAt k) .fst) )
+```
+
+<!--en-->
+**Proof** The set is the replacement set `r`{.Agda} defined below, and the two properties are `inFam`{.Agda} and `outFam`{.Agda}.
+<!--zh-->
+**证明** 这个集合是下面定义的替换集合 `r`{.Agda}，两条性质是 `inFam`{.Agda} 与 `outFam`{.Agda}。
+<!--ja-->
+**証明** この集合は、以下で定義する置換の集合 `r`{.Agda} であり、二つの性質は `inFam`{.Agda} と `outFam`{.Agda} である。
 <!--/-->
 
 ```agda
   famBuild φ qφ = r .fst .fst , (inFam , outFam)
     where
-    fc : (c : S) → ⟨ c ∈ˢ ωʟ ⟩
-       → isContr (Σ[ y ∶ S ] ⟨ (y ∷ c ∷ []) ⊨ φ ⟩)
-    fc c c∈ = mereFunct φ c (map₁ atK c∈)
 ```
 
 <!--en-->
-In an explicit numeral case `c .fst = # j`, the chosen center of the fiber is the constructible ordered pair of `c` and `relAt j`. The proof supplies both its satisfaction of `φ` and equality of every competing satisfying output with this center; it does not choose a canonical `j` outside the truncation.
+Replacement over `ωʟ`{.Agda} asks, for each argument `c`{.Agda} in `ωʟ`{.Agda}, that the type of the values `y`{.Agda} satisfying `φ`{.Agda} be contractible. This is `fc`{.Agda}.
 <!--zh-->
-在显式的数码情形 `c .fst = # j` 中，纤维的中心取为 `c` 与 `relAt j` 的可构造有序对。证明既给出它对 `φ` 的满足，也证明每个满足 `φ` 的其他输出都等于该中心；它并未从命题截断之外选择规范的 `j`。
+对 `ωʟ`{.Agda} 的替换要求：对 `ωʟ`{.Agda} 中的每个参数 `c`{.Agda}，满足 `φ`{.Agda} 的取值 `y`{.Agda} 所成的类型是可缩的。这就是 `fc`{.Agda}。
 <!--ja-->
-明示的な数項の場合 `c .fst = # j` では、ファイバーの中心として `c` と `relAt j` の構成可能な順序対を取る。その `φ` の充足と、`φ` を満たすほかのすべての出力がこの中心に等しいことを示すが、命題的切り詰めの外で標準的な `j` を選ぶわけではない。
+`ωʟ`{.Agda} 上の置換は、`ωʟ`{.Agda} の各引数 `c`{.Agda} について、`φ`{.Agda} を満たす値 `y`{.Agda} の型が可縮であることを要求する。これが `fc`{.Agda} である。
 <!--/-->
 
 ```agda
+    fc : (c : S) → ⟨ c ∈ˢ ωʟ ⟩♯
+       → isContr (Σ[ y ∶ S ] ⟨ (y ∷ c ∷ []) ⊨ φ ⟩♯)
+```
+
+<!--en-->
+The lemma `mereFunct`{.Agda} reduces contractibility to the existence of a unique value under a sheaf existential. The membership of `c`{.Agda} in `ωʟ`{.Agda} presents `c`{.Agda} as a numeral `# j`{.Agda}, again under a sheaf existential (`ω→`{.Agda}), and `map♯`{.Agda} treats each case.
+<!--zh-->
+引理 `mereFunct`{.Agda} 把可缩性化归为层化存在量化之下存在唯一的取值。`c`{.Agda} 属于 `ωʟ`{.Agda} 把 `c`{.Agda} 呈现为数码 `# j`{.Agda}，仍在层化存在量化之下 (`ω→`{.Agda})，`map♯`{.Agda} 处理每种情形。
+<!--ja-->
+補題 `mereFunct`{.Agda} は、可縮性を、層化存在量化の下での一意な値の存在に帰着させる。`c`{.Agda} が `ωʟ`{.Agda} に属することは、`c`{.Agda} をやはり層化存在量化の下で数項 `# j`{.Agda} として提示し (`ω→`{.Agda})、`map♯`{.Agda} が各場合を扱う。
+<!--/-->
+
+```agda
+    fc c c∈ = mereFunct φ c (map♯ atK (ω→ c∈))
       where
-      atK : Σ[ j ∶ Lift ℕ ] (# (lower j) ≡ c .fst)
-          → Σ[ y ∶ S ] ( ⟨ (y ∷ c ∷ []) ⊨ φ ⟩
-                       × ((y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩ → y' ≡ y) )
-      atK (j , qj) = prS c (relAt (lower j)) , (holds , only)
 ```
 
 <!--en-->
-The numeral decoder gives its equality in the opposite orientation. Reversing it yields `c .fst = # j`, the form required to apply the recursion graph theorem at `j`.
+For a numeral `c = # j`{.Agda}, the type states that some value satisfies `φ`{.Agda} and that every value satisfying `φ`{.Agda} equals it.
 <!--zh-->
-数码解码器给出的等式方向相反。将其反向便得到 `c .fst = # j`，这正是把递归图定理应用于 `j` 所需的形式。
+对数码 `c = # j`{.Agda}，这个类型说：某个取值满足 `φ`{.Agda}，并且每个满足 `φ`{.Agda} 的取值都等于它。
 <!--ja-->
-数項の読み出しから得られる等式は向きが逆である。それを反転すると `c .fst = # j` となり、`j` に再帰グラフの定理を適用するために必要な形が得られる。
+数項 `c = # j`{.Agda} について、この型は、ある値が `φ`{.Agda} を満たし、`φ`{.Agda} を満たすすべての値がそれに等しいと述べる。
 <!--/-->
 
 ```agda
+      atK : Σ[ j ∶ ℕ ] (c .fst ≡ # j)
+          → Σ[ y ∶ S ] ( ⟨ (y ∷ c ∷ []) ⊨ φ ⟩♯
+                       × ((y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ y) )
+```
+
+<!--en-->
+The value is the pair `prS c (relAt j)`{.Agda}. We have to show that it satisfies `φ`{.Agda} and that it is unique.
+<!--zh-->
+这个取值是有序对 `prS c (relAt j)`{.Agda}。我们要证明它满足 `φ`{.Agda}，并且是唯一的。
+<!--ja-->
+値は順序対 `prS c (relAt j)`{.Agda} である。それが `φ`{.Agda} を満たし、一意であることを示さなければならない。
+<!--/-->
+
+```agda
+      atK (j , qc) = prS c (relAt j) , (holds , only)
         where
-        qc : c .fst ≡ # (lower j)
-        qc = sym qj
 ```
 
 <!--en-->
-To prove that the chosen pair satisfies `φ`, the equality identifying `φ` with the paired graph reduces the claim to `PairRelGraphAt`. Pair formation supplies the outer ordered-pair equation, while `relAt-graph` supplies the graph assertion for `relAt j`.
+The pair satisfies `φ`{.Agda} by `PairRelGraph-in`{.Agda}. It needs the equation of the pair, which is `prS-fst`{.Agda}.
 <!--zh-->
-为证明选定的有序对满足 `φ`，先用 `φ` 与成对图的等式把目标化为 `PairRelGraphAt`。有序对构造给出外层配对等式，`relAt-graph` 则给出 `relAt j` 的图断言。
+由 `PairRelGraph-in`{.Agda}，这个有序对满足 `φ`{.Agda}。它需要有序对的等式，即 `prS-fst`{.Agda}。
 <!--ja-->
-選んだ順序対が `φ` を満たすことを示すには、`φ` と対にしたグラフとの等式で主張を `PairRelGraphAt` に帰着する。順序対の構成が外側の対の等式を与え、`relAt-graph` が `relAt j` に対するグラフの主張を与える。
+この順序対は `PairRelGraph-in`{.Agda} により `φ`{.Agda} を満たす。それには順序対の等式、すなわち `prS-fst`{.Agda} が必要である。
 <!--/-->
 
 ```agda
-        holds : ⟨ (prS c (relAt (lower j)) ∷ c ∷ []) ⊨ φ ⟩
+        holds : ⟨ (prS c (relAt j) ∷ c ∷ []) ⊨ φ ⟩♯
         holds = PairRelGraph-in zero (suc zero)
-          (prS c (relAt (lower j)) ∷ c ∷ []) φ qφ (relAt (lower j))
-          (prS-fst c (relAt (lower j)))
+          (prS c (relAt j) ∷ c ∷ []) φ qφ (relAt j)
+          (prS-fst c (relAt j))
+```
+
+<!--en-->
+It also needs the graph formula for `relAt j`{.Agda} at `c = # j`{.Agda}, in the environment extended by `relAt j`{.Agda}, which is `relAt-graph`{.Agda}.
+<!--zh-->
+它还需要 `relAt j`{.Agda} 在 `c = # j`{.Agda} 处的图公式，在由 `relAt j`{.Agda} 扩张的环境中，这就是 `relAt-graph`{.Agda}。
+<!--ja-->
+さらに、`relAt j`{.Agda} で拡張した環境での、`c = # j`{.Agda} における `relAt j`{.Agda} についてのグラフ論理式、すなわち `relAt-graph`{.Agda} が必要である。
+<!--/-->
+
+```agda
           (relAt-graph zero (sh2 zero)
+            (relAt j ∷ prS c (relAt j) ∷ c ∷ [])
+            j qc refl)
 ```
 
 <!--en-->
-The graph assertion is instantiated at index `j`: the component representing the index is identified with `# j` by the reversed decoder equation, and the candidate relation is definitionally `relAt j`. This completes the existence half of the fiber proof.
+For uniqueness, let `y'`{.Agda} satisfy `φ`{.Agda}. The goal is an equality in `S`{.Agda}, which is null, and elements of `S`{.Agda} are equal when their underlying sets are, because constructibility is a proposition. The reading `PairRelGraph-out`{.Agda} presents `y'`{.Agda} as a pair of `c`{.Agda} with a value `z`{.Agda} of the graph, under a sheaf existential, which `recPath`{.Agda} opens.
 <!--zh-->
-图断言在索引 `j` 处实例化：表示索引的分量由反向后的解码等式认同为 `# j`，候选关系按定义就是 `relAt j`。纤维证明的存在性部分由此完成。
+关于唯一性，设 `y'`{.Agda} 满足 `φ`{.Agda}。目标是 `S`{.Agda} 中的等式，它是零化的；由于可构造性是命题，`S`{.Agda} 的元素在底层集合相等时就相等。读取引理 `PairRelGraph-out`{.Agda} 在层化存在量化之下，把 `y'`{.Agda} 呈现为 `c`{.Agda} 与图的一个取值 `z`{.Agda} 所成的有序对，`recPath`{.Agda} 打开它。
 <!--ja-->
-グラフの主張を添字 `j` で具体化する。添字を表す成分は反転した読み出しの等式により `# j` と同一視され、候補の関係は定義により `relAt j` である。これでファイバーの存在部分が完成する。
+一意性については、`y'`{.Agda} が `φ`{.Agda} を満たすとする。ゴールは `S`{.Agda} の等式で零化命題であり、構成可能性は命題なので、`S`{.Agda} の要素は基礎となる集合が等しければ等しい。読解 `PairRelGraph-out`{.Agda} が、層化存在量化の下で `y'`{.Agda} を `c`{.Agda} とグラフの値 `z`{.Agda} の順序対として提示し、`recPath`{.Agda} がそれを開く。
 <!--/-->
 
 ```agda
-            (relAt (lower j) ∷ prS c (relAt (lower j)) ∷ c ∷ [])
-            (lower j) qc refl)
+        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ prS c (relAt j)
+        only y' h = Σ≡Prop (λ t → (isL t) .snd)
+          (recPath (y' .fst) ((prS c (relAt j)) .fst) read
+            (PairRelGraph-out zero (suc zero) (y' ∷ c ∷ []) φ qφ h))
 ```
 
 <!--en-->
-For uniqueness, let `y'` be any other output satisfying `φ`. Reading the paired graph gives a propositionally truncated decomposition of `y'`; it may be eliminated into `y' = prS c (relAt j)` because equality in `S` is a proposition.
+The reading is a function from the host-level data `PairOf`{.Agda} to the equation.
 <!--zh-->
-为证明唯一性，设 `y'` 是另一个满足 `φ` 的输出。读取成对图得到 `y'` 的一个经过命题截断的分解；由于 `S` 中的相等是命题，可以把该截断消去到目标 `y' = prS c (relAt j)` 中。
+这个读取是一个函数，从元理论一侧的数据 `PairOf`{.Agda} 到所要的等式。
 <!--ja-->
-一意性のため、`φ` を満たす別の出力 `y'` を取る。対にしたグラフを読むと `y'` の命題的切り詰められた分解が得られる。`S` における等しさは命題なので、これを目標 `y' = prS c (relAt j)` へ除去できる。
+この読解は、メタ理論側のデータ `PairOf`{.Agda} から等式への関数である。
 <!--/-->
 
 ```agda
-        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩ → y' ≡ prS c (relAt (lower j))
-        only y' h = rec₁ (isSetS y' (prS c (relAt (lower j)))) read
-          (PairRelGraph-out zero (suc zero) (y' ∷ c ∷ []) φ qφ h)
           where
           read : PairOf zero (suc zero) (y' ∷ c ∷ []) φ qφ
+               → y' .fst ≡ (prS c (relAt j)) .fst
 ```
 
 <!--en-->
-An explicit decomposition writes `y'` as the pair of `c` with some graph value `z`. The theorem `rel-only` identifies the underlying set of `z` with `relAt j`, and extensional equality of the proof-bearing elements lifts the resulting equality of ordered pairs to `S`.
+The value `z`{.Agda} is `relAt j`{.Agda} by `rel-only`{.Agda}, since the graph formula holds for `z`{.Agda} at `c = # j`{.Agda}. So `y'`{.Agda} is the pair of `c`{.Agda} and `relAt j`{.Agda}, which is the underlying set of `prS c (relAt j)`{.Agda}.
 <!--zh-->
-一个显式分解把 `y'` 写成 `c` 与某个图取值 `z` 的有序对。定理 `rel-only` 把 `z` 的底层集合认同为 `relAt j`，而带有属于 `L` 之证明的元素的外延相等，把所得有序对等式提升到 `S` 中。
+由 `rel-only`{.Agda}，取值 `z`{.Agda} 就是 `relAt j`{.Agda}，因为图公式在 `c = # j`{.Agda} 处对 `z`{.Agda} 成立。所以 `y'`{.Agda} 是 `c`{.Agda} 与 `relAt j`{.Agda} 的有序对，也就是 `prS c (relAt j)`{.Agda} 的底层集合。
 <!--ja-->
-明示的な分解は `y'` を `c` とあるグラフ値 `z` の順序対として表す。定理 `rel-only` は `z` の台となる集合を `relAt j` と同一視し、`L` への所属証明を伴う要素の外延的等しさが、得られた順序対の等式を `S` へ持ち上げる。
+`rel-only`{.Agda} により、値 `z`{.Agda} は `relAt j`{.Agda} である。グラフ論理式が `c = # j`{.Agda} で `z`{.Agda} について成り立つからである。したがって `y'`{.Agda} は `c`{.Agda} と `relAt j`{.Agda} の順序対であり、これは `prS c (relAt j)`{.Agda} の基礎となる集合である。
 <!--/-->
 
 ```agda
-               → y' ≡ prS c (relAt (lower j))
-          read (z , (q , hg)) = Σ≡Prop (λ t → (isL t) .snd)
-            ( q
+          read (z , (q , hg)) =
+              q
             ∙ cong (pr (c .fst))
-                (rel-only zero (sh2 zero) (z ∷ y' ∷ c ∷ []) (lower j) qc hg)
+                (rel-only zero (sh2 zero) (z ∷ y' ∷ c ∷ []) j qc hg)
+            ∙ sym (prS-fst c (relAt j))
 ```
 
 <!--en-->
-The final equality compares the underlying ordered pair with the packaged constructible pair `prS c (relAt j)`. This proves uniqueness of the set-valued output at the decoded numeral, without asserting uniqueness of the graph witness itself.
+The replacement lemma `hasReplacementL`{.Agda} applied to `fc`{.Agda} gives the set `r`{.Agda}, whose members are exactly the values `y`{.Agda} for which some `c`{.Agda} in `ωʟ`{.Agda} satisfies `φ`{.Agda} with `y`{.Agda}.
 <!--zh-->
-最后的等式把底层有序对与封装后的可构造有序对 `prS c (relAt j)` 比较。由此得到解码数码处集合取值的唯一性，并不声称图见证本身唯一。
+把替换引理 `hasReplacementL`{.Agda} 应用于 `fc`{.Agda}，得到集合 `r`{.Agda}，它的元素恰是这样的取值 `y`{.Agda}：`ωʟ`{.Agda} 中某个 `c`{.Agda} 使 `y`{.Agda} 满足 `φ`{.Agda}。
 <!--ja-->
-最後の等式は、台となる順序対を構成可能な順序対 `prS c (relAt j)` と比較する。これにより、読み出した数項における集合値の一意性が示されるが、グラフの証人そのものの一意性を主張するものではない。
+置換の補題 `hasReplacementL`{.Agda} を `fc`{.Agda} に適用すると集合 `r`{.Agda} が得られる。その要素はちょうど、`ωʟ`{.Agda} のある `c`{.Agda} について `y`{.Agda} が `φ`{.Agda} を満たすような値 `y`{.Agda} である。
 <!--/-->
 
 ```agda
-            ∙ sym (prS-fst c (relAt (lower j))) )
-```
-
-<!--en-->
-Replacement over `ωʟ` now yields a contractible type of constructible sets whose members are exactly the outputs `y` for which there merely exists `c ∈ ωʟ` satisfying `φ`. Contractibility makes the resulting set unique; the existential numeral data remains propositionally truncated.
-<!--zh-->
-现在沿 `ωʟ` 使用替换，得到一个收缩类型，其中的可构造集合恰好以这些 `y` 为元素：只需经过命题截断地存在 `c ∈ ωʟ`，使 `φ` 成立。收缩性保证所得集合唯一，而存在的数码数据仍处于命题截断之中。
-<!--ja-->
-ここで `ωʟ` 上の置換により、ある `c ∈ ωʟ` が存在して `φ` を満たすという命題的切り詰めが成り立つ出力 `y` を、ちょうど要素とする構成可能集合の可縮な型を得る。可縮性は得られる集合を一意にするが、存在する数項のデータは命題的切り詰めのままである。
-<!--/-->
-
-```agda
-    r : isContr (SetOf (λ y → ∃[ c ∶ S ] (c ∈ˢ ωʟ) ⊓ ((y ∷ c ∷ []) ⊨ φ)))
+    r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧̃ ((y ∷ c ∷ []) ⊨ φ)))
     r = hasReplacementL ωʟ φ fc
 ```
 
 <!--en-->
-Each standard pair belongs to the replacement set. The replacement specification is used with witness `numS k`, together with its membership in `ωʟ` and the paired-graph proof for `relAt k`; the packaged pair is then transported to its underlying pair in `V`.
+Every standard pair belongs to `r`{.Agda}. The specification of replacement is used with the witness `numS k`{.Agda}, its membership in `ωʟ`{.Agda} and the satisfaction of `φ`{.Agda}, and the packaged pair is then moved to its underlying pair.
 <!--zh-->
-每个标准有序对都属于替换所得的集合。对替换的规格取见证 `numS k`，并给出它属于 `ωʟ` 以及 `relAt k` 满足成对图的证明；随后把封装的有序对搬运为它在 `V` 中的底层有序对。
+每个标准有序对都属于 `r`{.Agda}。使用替换的规格时，见证取 `numS k`{.Agda}，连同它属于 `ωʟ`{.Agda} 和 `φ`{.Agda} 的满足，再把封装后的有序对移到它的底层有序对。
 <!--ja-->
-各標準的な順序対は置換で得た集合に属する。置換の仕様に証人 `numS k` を与え、その `ωʟ` への所属と `relAt k` に対する対グラフの証明を添える。その後、包装された順序対を `V` における台の順序対へ移す。
+標準的な順序対はすべて `r`{.Agda} に属する。置換の仕様を、証人 `numS k`{.Agda}、それが `ωʟ`{.Agda} に属すること、`φ`{.Agda} の充足とともに使い、包んだ順序対を基礎となる順序対へ移す。
 <!--/-->
 
 ```agda
-    inFam : (k : ℕ) → ⟨ pr (# k) ((relAt k) .fst) ∈ (r .fst .fst) .fst ⟩
-    inFam k = subst (λ t → ⟨ t ∈ (r .fst .fst) .fst ⟩) qe
-      (subst ⟨_⟩ (sym (r .fst .snd (prS (numS k) (relAt k))))
-        ∣ numS k , (inω , holds) ∣₁)
-      where
+    inFam : (k : ℕ) → pr (# k) ((relAt k) .fst) ∈ᵗ (r .fst .fst) .fst
+    inFam k = subst (λ t → t ∈ᵗ (r .fst .fst) .fst) qe
+      (subst ⟨_⟩♯ (sym (r .fst .snd (prS (numS k) (relAt k))))
+        ∣ numS k , (inω , holds) ∣♯)
 ```
 
 <!--en-->
-The required transport equation unfolds only the packaging: the underlying set of `prS (numS k) (relAt k)` is the ordered pair of `# k` and the underlying set of `relAt k`. The equation for `numS k` supplies the first component.
+Moving the pair to its underlying pair is the equation `qe`{.Agda}, which combines `prS-fst`{.Agda} and `numS-fst`{.Agda}.
 <!--zh-->
-所需搬运等式只展开封装：`prS (numS k) (relAt k)` 的底层集合就是 `# k` 与 `relAt k` 的底层集合所成的有序对。`numS k` 的等式给出其中的首分量。
+把有序对移到它的底层有序对，用的是等式 `qe`{.Agda}，它把 `prS-fst`{.Agda} 与 `numS-fst`{.Agda} 合起来。
 <!--ja-->
-必要な移送の等式は包装だけを展開する。`prS (numS k) (relAt k)` の台となる集合は、`# k` と `relAt k` の台となる集合との順序対である。`numS k` の等式がその第一成分を与える。
+順序対を基礎となる順序対へ移すのは等式 `qe`{.Agda} であり、これは `prS-fst`{.Agda} と `numS-fst`{.Agda} を合わせたものである。
 <!--/-->
 
 ```agda
+      where
       qe : (prS (numS k) (relAt k)) .fst ≡ pr (# k) ((relAt k) .fst)
       qe = prS-fst (numS k) (relAt k)
          ∙ cong (λ t → pr t ((relAt k) .fst)) (numS-fst k)
 ```
 
 <!--en-->
-The witness `numS k` lies in the internal natural numbers because its underlying set is `# k`, and every numeral belongs to `ω`. Transporting `#∈ω k` along `numS-fst` supplies the required membership.
+The numeral `numS k`{.Agda} belongs to `ωʟ`{.Agda}, because `# k`{.Agda} belongs to `ω`{.Agda}.
 <!--zh-->
-见证 `numS k` 属于内部自然数，因为它的底层集合是 `# k`，而每个数码都属于 `ω`。沿 `numS-fst` 搬运 `#∈ω k`，即可得到所需成员关系。
+数码 `numS k`{.Agda} 属于 `ωʟ`{.Agda}，因为 `# k`{.Agda} 属于 `ω`{.Agda}。
 <!--ja-->
-証人 `numS k` の台となる集合は `# k` であり、各数項は `ω` に属するので、`numS k` は内部自然数に属する。`#∈ω k` を `numS-fst` に沿って移せば、必要な所属が得られる。
+数項 `numS k`{.Agda} は `ωʟ`{.Agda} に属する。`# k`{.Agda} が `ω`{.Agda} に属するからである。
 <!--/-->
 
 ```agda
-      inω : ⟨ numS k ∈ˢ ωʟ ⟩
-      inω = subst (λ t → ⟨ t ∈ ω ⟩) (sym (numS-fst k)) (#∈ω k)
+      inω : ⟨ numS k ∈ˢ ωʟ ⟩♯
+      inω = subst (λ t → t ∈ᵗ ω) (sym (numS-fst k)) (#∈ω k)
 ```
 
 <!--en-->
-The remaining witness shows that the packaged standard pair satisfies `φ`. Pair-graph introduction reduces this to the ordered-pair equation and to the fact that `relAt k` satisfies the recursion graph at `# k`.
+The pair satisfies `φ`{.Agda} for the same reason as in `fc`{.Agda}, by `PairRelGraph-in`{.Agda} and `relAt-graph`{.Agda}.
 <!--zh-->
-余下的见证证明封装后的标准有序对满足 `φ`。成对图的引入把目标化为有序对等式，以及 `relAt k` 在 `# k` 处满足递归图这一事实。
+这个有序对满足 `φ`{.Agda}，理由与 `fc`{.Agda} 中相同，即 `PairRelGraph-in`{.Agda} 与 `relAt-graph`{.Agda}。
 <!--ja-->
-残る証人は、包装された標準的な順序対が `φ` を満たすことを示す。対グラフの導入により、目標は順序対の等式と、`relAt k` が `# k` における再帰グラフを満たすという事実へ帰着する。
+この順序対が `φ`{.Agda} を満たすのは `fc`{.Agda} と同じ理由、すなわち `PairRelGraph-in`{.Agda} と `relAt-graph`{.Agda} による。
 <!--/-->
 
 ```agda
-      holds : ⟨ (prS (numS k) (relAt k) ∷ numS k ∷ []) ⊨ φ ⟩
+      holds : ⟨ (prS (numS k) (relAt k) ∷ numS k ∷ []) ⊨ φ ⟩♯
       holds = PairRelGraph-in zero (suc zero)
         (prS (numS k) (relAt k) ∷ numS k ∷ []) φ qφ (relAt k)
         (prS-fst (numS k) (relAt k))
-        (relAt-graph zero (sh2 zero)
 ```
 
 <!--en-->
-The graph theorem is instantiated directly at `k`. The equation `numS-fst k` identifies the input with `# k`, and reflexivity identifies the candidate output with `relAt k`, completing the standard-entry proof.
+The graph formula for `relAt k`{.Agda} at `# k`{.Agda} is again `relAt-graph`{.Agda}.
 <!--zh-->
-递归图定理直接在 `k` 处实例化。等式 `numS-fst k` 把输入认同为 `# k`，自反性把候选输出认同为 `relAt k`，从而完成标准条目的证明。
+`relAt k`{.Agda} 在 `# k`{.Agda} 处的图公式同样是 `relAt-graph`{.Agda}。
 <!--ja-->
-再帰グラフの定理を `k` で直接具体化する。等式 `numS-fst k` が入力を `# k` と同一視し、反射律が候補の出力を `relAt k` と同一視することで、標準項目の証明が完成する。
+`# k`{.Agda} での `relAt k`{.Agda} についてのグラフ論理式も、やはり `relAt-graph`{.Agda} である。
 <!--/-->
 
 ```agda
+        (relAt-graph zero (sh2 zero)
           (relAt k ∷ prS (numS k) (relAt k) ∷ numS k ∷ []) k (numS-fst k) refl)
 ```
 
 <!--en-->
-For the converse specification, suppose an ordered pair belongs to the replacement set and its first component is known to be `# k`. The goal is only equality of its second component with `relAt k`, a proposition-valued conclusion into which the truncated replacement membership may be eliminated.
+For the second property, let a pair of `cS`{.Agda} and `rS`{.Agda}, with `cS`{.Agda} equal to `# k`{.Agda}, belong to `r`{.Agda}. We must show that `rS`{.Agda} is `relAt k`{.Agda}.
 <!--zh-->
-对于反向规格，设一个有序对属于替换所得的集合，并且已知其首分量是 `# k`。目标只是证明其第二分量等于 `relAt k`；这是命题值结论，因此可以向其中消去替换成员关系所含的命题截断。
+关于第二条性质，设 `cS`{.Agda} 与 `rS`{.Agda} 的有序对属于 `r`{.Agda}，其中 `cS`{.Agda} 等于 `# k`{.Agda}。我们要证明 `rS`{.Agda} 是 `relAt k`{.Agda}。
 <!--ja-->
-逆向きの仕様では、ある順序対が置換で得た集合に属し、その第一成分が `# k` と分かっていると仮定する。目標は第二成分が `relAt k` に等しいことだけであり、これは命題値の結論なので、置換の所属に含まれる命題的切り詰めをそこへ除去できる。
+第二の性質については、`cS`{.Agda} が `# k`{.Agda} に等しく、`cS`{.Agda} と `rS`{.Agda} の順序対が `r`{.Agda} に属するとする。`rS`{.Agda} が `relAt k`{.Agda} であることを示さなければならない。
 <!--/-->
 
 ```agda
     outFam : (cS rS : S) (k : ℕ) → cS .fst ≡ # k
-           → ⟨ pr (cS .fst) (rS .fst) ∈ (r .fst .fst) .fst ⟩
+           → pr (cS .fst) (rS .fst) ∈ᵗ (r .fst .fst) .fst
            → rS .fst ≡ (relAt k) .fst
-    outFam cS rS k qc h =
-      rec₁ (setIsSet (rS .fst) ((relAt k) .fst)) atD
 ```
 
 <!--en-->
-The replacement specification yields, propositionally truncated, an internal natural `d` such that the packaged input pair satisfies `φ` over `d`. No numeral is selected here; the later pair equality will identify the underlying set of `d` with the already specified `# k`.
+The goal is an equality of sets, which is null. The specification of replacement presents the pair as a satisfaction of `φ`{.Agda} for some `d`{.Agda} in `ωʟ`{.Agda}, under a sheaf existential, and `recPath`{.Agda} opens it.
 <!--zh-->
-替换规格给出一个经过命题截断的内部自然数 `d`，使封装后的输入有序对在 `d` 上满足 `φ`。这里没有选择某个数码；稍后的有序对等式会把 `d` 的底层集合与已经指定的 `# k` 认同。
+目标是集合的等式，它是零化的。替换的规格在层化存在量化之下，把这个有序对呈现为对 `ωʟ`{.Agda} 中某个 `d`{.Agda} 满足 `φ`{.Agda}，`recPath`{.Agda} 打开它。
 <!--ja-->
-置換の仕様から、包装された入力の順序対が `d` 上で `φ` を満たすような内部自然数 `d` が、命題的切り詰められた形で得られる。ここでは数項を選ばない。後の順序対の等式が、`d` の台となる集合を、すでに指定された `# k` と同一視する。
+ゴールは集合の等式で零化命題である。置換の仕様が、層化存在量化の下でこの順序対を、`ωʟ`{.Agda} のある `d`{.Agda} についての `φ`{.Agda} の充足として提示し、`recPath`{.Agda} がそれを開く。
 <!--/-->
 
 ```agda
-        (subst ⟨_⟩ (r .fst .snd (prS cS rS))
-          (subst (λ t → ⟨ t ∈ (r .fst .fst) .fst ⟩) (sym (prS-fst cS rS)) h))
+    outFam cS rS k qc h =
+      recPath (rS .fst) ((relAt k) .fst) atD
+        (subst ⟨_⟩♯ (r .fst .snd (prS cS rS))
+          (subst (λ t → t ∈ᵗ (r .fst .fst) .fst) (sym (prS-fst cS rS)) h))
+```
+
+<!--en-->
+The helper `atD`{.Agda} treats such a `d`{.Agda}.
+<!--zh-->
+辅助函数 `atD`{.Agda} 处理这样的 `d`{.Agda}。
+<!--ja-->
+補助関数 `atD`{.Agda} はこのような `d`{.Agda} を扱う。
+<!--/-->
+
+```agda
       where
-      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩ × ⟨ (prS cS rS ∷ d ∷ []) ⊨ φ ⟩ )
+      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩♯ × ⟨ (prS cS rS ∷ d ∷ []) ⊨ φ ⟩♯ )
           → rS .fst ≡ (relAt k) .fst
 ```
 
 <!--en-->
-Reading the paired graph yields, again under propositional truncation, a relation value `z`, an equation identifying the packaged member with the pair `(d,z)`, and a proof that `z` satisfies the recursion graph at `d`. Equality of sets is propositional, so this truncation can also be eliminated.
+Satisfaction of `φ`{.Agda} is read by `PairRelGraph-out`{.Agda} as the pair of `d`{.Agda} with a value `z`{.Agda} of the graph, under a sheaf existential, which `recPath`{.Agda} opens again.
 <!--zh-->
-读取成对图再次在命题截断下给出一个关系取值 `z`、把封装元素认同为有序对 `(d,z)` 的等式，以及 `z` 在 `d` 处满足递归图的证明。集合相等是命题，因此这层截断同样可以消去。
+对 `φ`{.Agda} 的满足，由 `PairRelGraph-out`{.Agda} 在层化存在量化之下读作 `d`{.Agda} 与图的一个取值 `z`{.Agda} 的有序对，`recPath`{.Agda} 再次打开它。
 <!--ja-->
-対にしたグラフを読むと、再び命題的切り詰めの下で、関係の値 `z`、包装された要素を順序対 `(d,z)` と同一視する等式、そして `z` が `d` における再帰グラフを満たす証明が得られる。集合の等しさは命題なので、この切り詰めも除去できる。
+`φ`{.Agda} の充足は、`PairRelGraph-out`{.Agda} により、層化存在量化の下で `d`{.Agda} とグラフの値 `z`{.Agda} の順序対として読まれ、`recPath`{.Agda} が再びそれを開く。
 <!--/-->
 
 ```agda
-      atD (d , (d∈ , hp)) = rec₁ (setIsSet (rS .fst) ((relAt k) .fst)) read
+      atD (d , (d∈ , hp)) = recPath (rS .fst) ((relAt k) .fst) read
         (PairRelGraph-out zero (suc zero) (prS cS rS ∷ d ∷ []) φ qφ hp)
         where
+```
+
+<!--en-->
+Again the reading is a function from the host-level data.
+<!--zh-->
+这里读取同样是一个函数，从元理论一侧的数据出发。
+<!--ja-->
+ここでも読解は、メタ理論側のデータからの関数である。
+<!--/-->
+
+```agda
         read : PairOf zero (suc zero) (prS cS rS ∷ d ∷ []) φ qφ
              → rS .fst ≡ (relAt k) .fst
 ```
 
 <!--en-->
-After removing the packaging equation, injectivity of ordered pairs identifies the proposed second component with `z`. The theorem `rel-only` then identifies `z` with `relAt k`, once the first-component equation has shown that the graph index is `# k`.
+Injectivity of pairing identifies the second coordinate `rS`{.Agda} with `z`{.Agda}, and `rel-only`{.Agda} identifies `z`{.Agda} with `relAt k`{.Agda}, at the index `d`{.Agda} equal to `# k`{.Agda}.
 <!--zh-->
-去除封装等式后，有序对的单射性把所给第二分量认同为 `z`。一旦首分量等式表明图的索引是 `# k`，定理 `rel-only` 就进一步把 `z` 认同为 `relAt k`。
+有序对的单射性把第二坐标 `rS`{.Agda} 与 `z`{.Agda} 等同起来，`rel-only`{.Agda} 再把 `z`{.Agda} 与 `relAt k`{.Agda} 等同起来，此时下标 `d`{.Agda} 等于 `# k`{.Agda}。
 <!--ja-->
-包装の等式を取り除くと、順序対の単射性により、与えられた第二成分が `z` と同一視される。第一成分の等式からグラフの添字が `# k` と分かれば、定理 `rel-only` がさらに `z` を `relAt k` と同一視する。
+順序対の単射性が第二座標 `rS`{.Agda} を `z`{.Agda} と同定し、`rel-only`{.Agda} が `z`{.Agda} を `relAt k`{.Agda} と同定する。このとき添字 `d`{.Agda} は `# k`{.Agda} に等しい。
 <!--/-->
 
 ```agda
         read (z , (q , hg)) = pr-inj q' .snd
           ∙ rel-only zero (sh2 zero) (z ∷ prS cS rS ∷ d ∷ []) k qd hg
           where
-          q' : pr (cS .fst) (rS .fst) ≡ pr (d .fst) (z .fst)
-          q' = sym (prS-fst cS rS) ∙ q
 ```
 
 <!--en-->
-The needed index equation follows from the first component of the same pair equality. Reversing that component identifies `d` with the original first component, and composing with the hypothesis about that component yields `d .fst = # k`.
+The equation of the pairs gives the equation of the coordinates, and the first coordinate identifies `d`{.Agda} with `# k`{.Agda}.
 <!--zh-->
-所需的索引等式来自同一个有序对等式的首分量。将该分量反向后，`d` 被认同为原来的首分量；再与关于该首分量的假设复合，便得到 `d .fst = # k`。
+有序对的等式给出坐标的等式，第一坐标把 `d`{.Agda} 与 `# k`{.Agda} 等同起来。
 <!--ja-->
-必要な添字の等式は、同じ順序対の等式の第一成分から従う。その成分を反転すると `d` が元の第一成分と同一視され、さらにその第一成分についての仮定と合成して `d .fst = # k` を得る。
+順序対の等式が座標の等式を与え、第一座標が `d`{.Agda} を `# k`{.Agda} と同定する。
 <!--/-->
 
 ```agda
+          q' : pr (cS .fst) (rS .fst) ≡ pr (d .fst) (z .fst)
+          q' = sym (prS-fst cS rS) ∙ q
           qd : d .fst ≡ # k
           qd = sym (pr-inj q' .fst) ∙ qc
 ```
 
 <!--en-->
-The constructible set selected by `famBuild` for the actual paired recursion graph is named `beforeFam` and kept opaque. Its following specification lemmas expose the standard entries and uniqueness of the set value at every known numeral; this construction supplies an internal relation family, without yet comparing names or proving a final well-order.
+**Definition** (`beforeFam`{.Agda}) The family is the set that `famBuild`{.Agda} returns for the pair graph, and its definition is opaque.
 <!--zh-->
-把实际的成对递归图交给 `famBuild` 后，所得可构造集合被命名为 `beforeFam` 并保持不透明。紧随其后的规格引理将给出所有标准条目，以及每个已知数码处集合取值的唯一性；这一步提供的是内部关系族，尚未比较名字，也未证明最终良序。
+**定义** (`beforeFam`{.Agda}) 这个族是 `famBuild`{.Agda} 对对子图返回的集合，它的定义是不透明的。
 <!--ja-->
-実際の対にした再帰グラフを `famBuild` に与えて得る構成可能集合を `beforeFam` と名付け、不透明に保つ。直後の仕様補題が、すべての標準項目と、既知の各数項における集合値の一意性を公開する。この構成が与えるのは内部の関係族であり、まだ名前の比較も最終的な整列順序の証明も行っていない。
+**定義** (`beforeFam`{.Agda}) この族は、`famBuild`{.Agda} が対のグラフについて返す集合であり、その定義は不透明である。
 <!--/-->
 
 ```agda
@@ -3371,47 +3657,53 @@ opaque
 ```
 
 <!--en-->
-For each natural number `k`, the internal graph `beforeFam` contains the ordered pair of the numeral `# k` with the realized relation `relAt k`. This is the forward membership law for the family: it inserts the already known numeral and relation directly, without choosing a numeral decoder from a propositional truncation.
+**Lemma** (`beforeFam-in`{.Agda}) Every standard pair of `# k`{.Agda} and `relAt k`{.Agda} belongs to the family. This is the first property of `famBuild`{.Agda}.
 <!--zh-->
-对每个自然数 `k`，内部图 `beforeFam` 都包含数码 `# k` 与已实现关系 `relAt k` 组成的有序对。这是该族的正向成员关系律：它直接写入已经给定的数码与关系，并不从命题截断中选择数码解码见证。
+**引理** (`beforeFam-in`{.Agda}) `# k`{.Agda} 与 `relAt k`{.Agda} 的每个标准有序对都属于这个族。这是 `famBuild`{.Agda} 的第一条性质。
 <!--ja-->
-各自然数 `k` について、内部グラフ `beforeFam` は、数項 `# k` と実現された関係 `relAt k` の順序対を含む。これはこの族への正向きの所属則である。すでに与えられた数項と関係を直接書き込むので、命題的切り詰めから数項の復号の証人を選ぶ必要はない。
+**補題** (`beforeFam-in`{.Agda}) `# k`{.Agda} と `relAt k`{.Agda} の標準的な順序対はすべてこの族に属する。これは `famBuild`{.Agda} の第一の性質である。
 <!--/-->
 
 ```agda
-  beforeFam-in : (k : ℕ) → ⟨ pr (# k) ((relAt k) .fst) ∈ beforeFam .fst ⟩
+  beforeFam-in : (k : ℕ) → pr (# k) ((relAt k) .fst) ∈ᵗ beforeFam .fst
   beforeFam-in = famBuild (PairRelGraphAt zero (suc zero)) refl .snd .fst
 ```
 
 <!--en-->
-Conversely, suppose an entry of `beforeFam` has first component equal to `# k`. Its second component then has the same underlying set as `relAt k`. Thus the graph has a unique set value at a specified numeral; this does not provide a canonical decoding witness or assert uniqueness of every proof carried by the construction.
+**Lemma** (`beforeFam-out`{.Agda}) Conversely, a pair in the family whose first coordinate is `# k`{.Agda} has second coordinate `relAt k`{.Agda}. This is the second property of `famBuild`{.Agda}.
 <!--zh-->
-反过来，设 `beforeFam` 的一个条目的第一分量等于 `# k`，则其第二分量的底层集合等于 `relAt k` 的底层集合。因此，该图在指定数码处具有唯一的集合值；这既不提供规范的解码见证，也不声称构造所携带的每份证明都唯一。
+**引理** (`beforeFam-out`{.Agda}) 反过来，族中第一坐标为 `# k`{.Agda} 的有序对，其第二坐标是 `relAt k`{.Agda}。这是 `famBuild`{.Agda} 的第二条性质。
 <!--ja-->
-逆に、`beforeFam` のある項の第一成分が `# k` に等しいとする。このとき、その第二成分の台となる集合は `relAt k` の台となる集合に等しくなる。したがって、指定された数項でのグラフの集合値は一意である。しかし、これは標準的な復号の証人を与えるものでも、構成に含まれるすべての証明の一意性を主張するものでもない。
+**補題** (`beforeFam-out`{.Agda}) 逆に、族の順序対で第一座標が `# k`{.Agda} のものは、第二座標が `relAt k`{.Agda} である。これは `famBuild`{.Agda} の第二の性質である。
 <!--/-->
 
 ```agda
   beforeFam-out : (cS rS : S) (k : ℕ) → cS .fst ≡ # k
-                → ⟨ pr (cS .fst) (rS .fst) ∈ beforeFam .fst ⟩
+                → pr (cS .fst) (rS .fst) ∈ᵗ beforeFam .fst
                 → rS .fst ≡ (relAt k) .fst
   beforeFam-out = famBuild (PairRelGraphAt zero (suc zero)) refl .snd .snd
 ```
 
 <!--en-->
-## The order at a numeral held in a slot
+## The formula for lookup, and the order on codes
+
+With the family as one set, looking up the relation of a numeral is a formula. The formula `BeforeAt b x y`{.Agda} says that there is a relation `r`{.Agda} such that the pair of the entry at `b`{.Agda} with `r`{.Agda} belongs to the family, which is the constant `beforeFam`{.Agda}, and the pair of the entries at `x`{.Agda} and `y`{.Agda} belongs to `r`{.Agda}. It is correct in the following sense: if the entry at `b`{.Agda} is `# m`{.Agda} and the entries at `x`{.Agda} and `y`{.Agda} belong to `finiteStage m`{.Agda}, then `γ`{.Agda} satisfies `BeforeAt b x y`{.Agda} exactly when `before m`{.Agda} holds between them.
 <!--zh-->
-## 某个槽位所持数码处的那个序
+## 查找的公式与码上的序
+
+有了作为一个集合的族，查找某个数码处的关系就是一条公式。公式 `BeforeAt b x y`{.Agda} 说：存在一个关系 `r`{.Agda}，使 `b`{.Agda} 处的项与 `r`{.Agda} 的有序对属于这个族 (族是常元 `beforeFam`{.Agda})，并且 `x`{.Agda} 与 `y`{.Agda} 处的项的有序对属于 `r`{.Agda}。它在如下意义下是正确的：若 `b`{.Agda} 处的项是 `# m`{.Agda}，`x`{.Agda} 与 `y`{.Agda} 处的项属于 `finiteStage m`{.Agda}，则 `γ`{.Agda} 满足 `BeforeAt b x y`{.Agda}，当且仅当它们之间有 `before m`{.Agda}。
 <!--ja-->
-## スロット内の数項における順序
+## 参照の論理式と符号上の順序
+
+族が一つの集合になったので、数項での関係を調べることは論理式で表せる。論理式 `BeforeAt b x y`{.Agda} は、関係 `r`{.Agda} があって、`b`{.Agda} の項目と `r`{.Agda} の順序対が族 (定数 `beforeFam`{.Agda}) に属し、`x`{.Agda} と `y`{.Agda} の項目の順序対が `r`{.Agda} に属することを述べる。それは次の意味で正しい。`b`{.Agda} の項目が `# m`{.Agda} で、`x`{.Agda} と `y`{.Agda} の項目が `finiteStage m`{.Agda} に属するとき、`γ`{.Agda} が `BeforeAt b x y`{.Agda} を満たすのは、それらの間で `before m`{.Agda} が成り立つときであり、そのときに限る。
 <!--/-->
 
 <!--en-->
-The formula `BeforeAt b x y` asks for a relation `r` in two steps. First, `appC` says that the constant family `beforeFam` assigns `r` to the value denoted by `b`. Then `appAt` says that `r` contains the ordered pair of the objects denoted by `x` and `y`. The next theorem assumes that the value at `b` is the numeral `# m` and identifies this internal statement with `before m` under the precise stage hypotheses stated below.
+**Definition** (`BeforeAt`{.Agda}) The formula applies the family to the entry at `b`{.Agda} with `appC`{.Agda} and the relation to the entries at `x`{.Agda} and `y`{.Agda} with `appAt`{.Agda}. The relation is a bound variable, and its definition is opaque.
 <!--zh-->
-公式 `BeforeAt b x y` 分两步寻找关系 `r`。首先，`appC` 断言常元族 `beforeFam` 在 `b` 所指的值处取值为 `r`；随后，`appAt` 断言 `r` 包含 `x` 与 `y` 所指对象组成的有序对。下一条定理假设 `b` 所指的值为数码 `# m`，并在下文明确列出的层成员关系条件下，把这一内部陈述认同为 `before m`。
+**定义** (`BeforeAt`{.Agda}) 公式用 `appC`{.Agda} 把族作用于 `b`{.Agda} 处的项，再用 `appAt`{.Agda} 把关系作用于 `x`{.Agda} 与 `y`{.Agda} 处的项。关系是一个约束变元，公式的定义是不透明的。
 <!--ja-->
-論理式 `BeforeAt b x y` は、二段の主張によって関係 `r` を求める。まず `appC` が、定数である族 `beforeFam` は `b` が指す値に `r` を割り当てると述べる。次に `appAt` が、`r` は `x` と `y` の指す対象の順序対を含むと述べる。続く定理では、`b` における値が数項 `# m` であると仮定し、以下に明記する段階所属の仮定のもとで、この内部の主張を `before m` と同定する。
+**定義** (`BeforeAt`{.Agda}) 論理式は、族を `b`{.Agda} の項目に `appC`{.Agda} で、関係を `x`{.Agda} と `y`{.Agda} の項目に `appAt`{.Agda} で適用する。関係は束縛変数であり、定義は不透明である。
 <!--/-->
 
 ```agda
@@ -3422,11 +3714,11 @@ opaque
 ```
 
 <!--en-->
-Fix an environment and a natural number `m`. The equation for `b` says that its value is the numeral `# m`, while the two membership hypotheses place the values denoted by `x` and `y` in `finiteStage m`. These assumptions connect the three variables to one finite-stage comparison; the adequacy theorem is stated only in this restricted context.
+The correctness is proved for positions `b`{.Agda}, `x`{.Agda} and `y`{.Agda}, an environment `γ`{.Agda}, an index `m`{.Agda} with the equation `qb`{.Agda} saying that the entry at `b`{.Agda} is `# m`{.Agda}, and the memberships `hx`{.Agda} and `hy`{.Agda} of the other two entries in `finiteStage m`{.Agda}.
 <!--zh-->
-固定一个环境与自然数 `m`。关于 `b` 的等式说明其值是数码 `# m`，另两条成员关系假设则把 `x` 与 `y` 所指的值放入 `finiteStage m`。这些假设把三个变元联系到同一个有限层比较；充分性定理只在这一受限语境中陈述。
+正确性对位置 `b`{.Agda}、`x`{.Agda} 与 `y`{.Agda}、一个环境 `γ`{.Agda}、一个下标 `m`{.Agda}、说明 `b`{.Agda} 处的项是 `# m`{.Agda} 的等式 `qb`{.Agda}，以及另外两项属于 `finiteStage m`{.Agda} 的证明 `hx`{.Agda} 与 `hy`{.Agda} 来证明。
 <!--ja-->
-環境と自然数 `m` を固定する。`b` についての等式は、その値が数項 `# m` であることを述べ、二つの所属の仮定は `x` と `y` が指す値を `finiteStage m` に置く。これらの仮定によって三つの変数が一つの有限段階での比較に結びつき、妥当性定理はこの制限された文脈でのみ述べられる。
+正しさは、位置 `b`{.Agda}、`x`{.Agda}、`y`{.Agda}、環境 `γ`{.Agda}、添字 `m`{.Agda}、`b`{.Agda} の項目が `# m`{.Agda} であることを述べる等式 `qb`{.Agda}、そして他の二つの項目が `finiteStage m`{.Agda} に属するという `hx`{.Agda} と `hy`{.Agda} について証明される。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -3434,80 +3726,88 @@ Fix an environment and a natural number `m`. The equation for `b` says that its 
 ```agda
 module _ {n : ℕ} (b x y : Fin n) (γ : Vec S n) (m : ℕ)
          (qb : (lookup b γ) .fst ≡ # m)
-         (hx : ⟨ (lookup x γ) .fst ∈ finiteStage m ⟩)
-         (hy : ⟨ (lookup y γ) .fst ∈ finiteStage m ⟩) where
+         (hx : (lookup x γ) .fst ∈ᵗ finiteStage m)
+         (hy : (lookup y γ) .fst ∈ᵗ finiteStage m) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  private
-```
-
 <!--en-->
-The semantic target is the meta-level proposition that the value denoted by `x` precedes the value denoted by `y` according to `before m`. At this point the argument establishes representation of one finite-stage comparison; it makes no new claim about well-foundedness.
+The goal is the proposition `before m`{.Agda} between the entries at `x`{.Agda} and `y`{.Agda}.
 <!--zh-->
-语义目标是一个元层面命题：按照 `before m`，`x` 所指的值先于 `y` 所指的值。此处的论证只建立一次有限层比较的表示，并不提出新的良基性结论。
+目标是 `x`{.Agda} 与 `y`{.Agda} 处的项之间的命题 `before m`{.Agda}。
 <!--ja-->
-意味論的な目標は、`before m` によって `x` の指す値が `y` の指す値に先行するという、メタレベルの命題である。ここで示すのは一つの有限段階での比較の表現であり、整礎性について新たな主張をするものではない。
+ゴールは、`x`{.Agda} と `y`{.Agda} の項目の間の命題 `before m`{.Agda} である。
 <!--/-->
 
 ```agda
+  private
     Goal : Type (ℓ-suc ℓ)
     Goal = ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
 ```
 
 <!--en-->
-To read a satisfying assignment, temporarily expose the data hidden by the existential: a relation `r`, evidence that the family assigns `r` at `b`, and evidence that `r` contains the pair at `x,y`. This type describes an explicit package, but the semantics of the existential supplies it only under propositional truncation, so no persistent or canonical witness is obtained.
+The data of the existential quantifier is a relation `r`{.Agda} together with the two applications: of the family to the entry at `b`{.Agda}, and of `r`{.Agda} to the entries at `x`{.Agda} and `y`{.Agda}.
 <!--zh-->
-为了读出一个满足赋值，先暂时展开存在量词所隐藏的数据：一个关系 `r`、该族在 `b` 处取值为 `r` 的证据，以及 `r` 包含 `x,y` 处有序对的证据。这个类型描述的是一份显式数据包，但存在量词的语义只在命题截断下提供它，因而不会得到可保留或规范的见证。
+存在量词的数据是一个关系 `r`{.Agda}，连同两个作用：族作用于 `b`{.Agda} 处的项，以及 `r`{.Agda} 作用于 `x`{.Agda} 与 `y`{.Agda} 处的项。
 <!--ja-->
-充足する付値を読み出すため、存在量化が隠しているデータを一時的に明示する。それは、関係 `r`、族が `b` で `r` を値に取ることの証拠、そして `r` が `x,y` での順序対を含むことの証拠である。この型は明示的な組を記述するが、存在量化の意味論がそれを与えるのは命題的切り詰めのもとだけなので、保持可能な証人や標準的な証人は得られない。
+存在量化子のデータは関係 `r`{.Agda} と二つの適用、すなわち族の `b`{.Agda} の項目への適用と、`r`{.Agda} の `x`{.Agda} と `y`{.Agda} の項目への適用である。
 <!--/-->
 
 ```agda
     AtR : Type (ℓ-suc ℓ)
     AtR = Σ[ r ∶ S ]
-      ( ⟨ (r ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩
-      × ⟨ (r ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩ )
+      ( ⟨ (r ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩♯
+      × ⟨ (r ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩♯ )
 ```
 
 <!--en-->
-From any explicit package of this form, the two application adequacy laws recover ordinary set membership. The family law identifies the underlying set of `r` with that of `relAt m`; after transporting the pair membership along this equality, `relAt-rep` reads it back as `before m`. The two finite-stage membership hypotheses are exactly what permits this final representation step.
+The helper `atR`{.Agda} reads this data. The relation is `relAt m`{.Agda} (shown below), and `relAt-rep`{.Agda} turns the membership of the pair of the two entries in `relAt m`{.Agda} into `before m`{.Agda}.
 <!--zh-->
-从任意一份这样的显式数据包出发，两条应用充分性律把公式满足读成通常的集合成员关系。族的规律把 `r` 的底层集合识别为 `relAt m` 的底层集合；沿此等式运输有序对的成员关系后，`relAt-rep` 再把它读回 `before m`。最后这一步恰好需要前述两条有限层成员关系假设。
+辅助函数 `atR`{.Agda} 读取这些数据。关系是 `relAt m`{.Agda} (见下)，`relAt-rep`{.Agda} 把两项的有序对属于 `relAt m`{.Agda} 化为 `before m`{.Agda}。
 <!--ja-->
-この形の明示的な組から、二つの適用の妥当性則によって、論理式の充足を通常の集合所属へ読み替える。族についての法則は `r` の台となる集合を `relAt m` の台となる集合と同一視する。この等式に沿って順序対の所属を移送すると、`relAt-rep` がそれを `before m` へ読み戻す。最後の表現の段階で、先の二つの有限段階への所属の仮定がちょうど必要になる。
+補助関数 `atR`{.Agda} はこのデータを読む。関係は `relAt m`{.Agda} であり (以下に示す)、`relAt-rep`{.Agda} が、二つの項目の順序対が `relAt m`{.Agda} に属することを `before m`{.Agda} に変える。
 <!--/-->
 
 ```agda
     atR : AtR → Goal
     atR (r , (happ , hmem)) =
-      relAt-rep m ((lookup x γ) .fst) ((lookup y γ) .fst) hx hy
-        (subst (λ t → ⟨ pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ t ⟩) qr
-          (subst ⟨_⟩ (appAt-adequate zero (suc x) (suc y) (r ∷ γ)) hmem))
 ```
 
 <!--en-->
-The first application fact says internally that `beforeFam` takes the value `r` at the entry stored in `b`. Its adequacy law turns this into the external membership statement that the pair consisting of that entry and `r` belongs to `beforeFam`.
+The membership of the pair in `r`{.Agda} comes from the adequacy of `appAt`{.Agda}, and `r`{.Agda} is rewritten to `relAt m`{.Agda} by the equation `qr`{.Agda}.
 <!--zh-->
-第一条应用事实在内部断言：`beforeFam` 在 `b` 所存条目处取值为 `r`。它的充分性律把这条陈述化为外部成员关系事实，即该条目与 `r` 组成的有序对属于 `beforeFam`。
+有序对属于 `r`{.Agda}，由 `appAt`{.Agda} 的充分性得到，而 `r`{.Agda} 由等式 `qr`{.Agda} 改写为 `relAt m`{.Agda}。
 <!--ja-->
-第一の適用の事実は、`beforeFam` が `b` に格納された項で値 `r` を取ることを内部的に述べている。その妥当性則により、当該の項と `r` の順序対が `beforeFam` に属するという外部の所属命題へ移る。
+順序対が `r`{.Agda} に属することは `appAt`{.Agda} の妥当性から得られ、`r`{.Agda} は等式 `qr`{.Agda} により `relAt m`{.Agda} に書き換えられる。
+<!--/-->
+
+```agda
+      relAt-rep m ((lookup x γ) .fst) ((lookup y γ) .fst) hx hy
+        (subst (λ t → pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ᵗ t) qr
+          (subst ⟨_⟩♯ (appAt-adequate zero (suc x) (suc y) (r ∷ γ)) hmem))
+```
+
+<!--en-->
+The application of the family gives the membership `hf`{.Agda} of the pair of `# m`{.Agda} and `r`{.Agda} in `beforeFam`{.Agda}, by the adequacy of `appC`{.Agda}.
+<!--zh-->
+族的作用，由 `appC`{.Agda} 的充分性，给出 `# m`{.Agda} 与 `r`{.Agda} 的有序对属于 `beforeFam`{.Agda} 的成员关系 `hf`{.Agda}。
+<!--ja-->
+族の適用は、`appC`{.Agda} の妥当性により、`# m`{.Agda} と `r`{.Agda} の順序対が `beforeFam`{.Agda} に属するという所属 `hf`{.Agda} を与える。
 <!--/-->
 
 ```agda
       where
-      hf : ⟨ pr ((lookup b γ) .fst) (r .fst) ∈ beforeFam .fst ⟩
-      hf = subst ⟨_⟩ (appC-adequate beforeFam (suc b) zero (r ∷ γ)) happ
+      hf : pr ((lookup b γ) .fst) (r .fst) ∈ᵗ beforeFam .fst
+      hf = subst ⟨_⟩♯ (appC-adequate beforeFam (suc b) zero (r ∷ γ)) happ
 ```
 
 <!--en-->
-Because the entry at `b` is known to equal `# m`, the backward family law now identifies the underlying set of `r` with the underlying set of `relAt m`. This uses uniqueness of the set value at a specified numeral, rather than a global choice of numeral decodings.
+Then `beforeFam-out`{.Agda} identifies `r`{.Agda} with `relAt m`{.Agda}.
 <!--zh-->
-由于已经知道 `b` 处的条目等于 `# m`，族的反向规律便把 `r` 的底层集合识别为 `relAt m` 的底层集合。这里使用的是指定数码处集合值的唯一性，而不是对数码解码作全局选择。
+于是 `beforeFam-out`{.Agda} 把 `r`{.Agda} 与 `relAt m`{.Agda} 等同起来。
 <!--ja-->
-`b` での項が `# m` に等しいと分かっているので、族の逆向きの法則は `r` の台となる集合を `relAt m` の台となる集合と同一視する。ここで使うのは、指定された数項での集合値の一意性であって、数項の復号を大域的に選択することではない。
+すると `beforeFam-out`{.Agda} が `r`{.Agda} を `relAt m`{.Agda} と同定する。
 <!--/-->
 
 ```agda
@@ -3516,11 +3816,11 @@ Because the entry at `b` is known to equal `# m`, the backward family law now id
 ```
 
 <!--en-->
-We can now prove the two directions of the exact semantic correspondence. Unfolding `BeforeAt` locally exposes its single existential and the two application facts, while the hypotheses on `b`, `x`, and `y` remain part of both statements.
+The two directions look inside the opaque definition of `BeforeAt`{.Agda}, so they unfold it.
 <!--zh-->
-现在可以证明精确语义对应的两个方向。局部展开 `BeforeAt` 会显露它的单个存在量词与两条应用事实，而关于 `b`、`x`、`y` 的假设始终保留在两个陈述中。
+两个方向都要看进 `BeforeAt`{.Agda} 的不透明定义，所以展开它。
 <!--ja-->
-これで、正確な意味論的対応の二方向を証明できる。`BeforeAt` を局所的に展開すると、一つの存在量化と二つの適用の事実が現れるが、`b`、`x`、`y` についての仮定は両方の主張に引き続き含まれている。
+二つの方向は `BeforeAt`{.Agda} の不透明な定義の中を見るので、それを展開する。
 <!--/-->
 
 ```agda
@@ -3529,110 +3829,116 @@ We can now prove the two directions of the exact semantic correspondence. Unfold
 ```
 
 <!--en-->
-For the outward direction, satisfaction of the existential gives only a propositionally truncated relation package. The proof eliminates that truncation directly into `Goal`, which is a proposition, by applying the conversion above to each hypothetical explicit package. It never extracts an inhabitant of the intermediate type as retained data.
+**Lemma** (`BeforeAt-out`{.Agda}) If `γ`{.Agda} satisfies `BeforeAt b x y`{.Agda}, then `before m`{.Agda} holds between the entries at `x`{.Agda} and `y`{.Agda}.
 <!--zh-->
-在向外方向中，存在量词的满足只给出经过命题截断的关系数据包。证明把该命题截断直接消去到作为命题的 `Goal`：对每份假设中的显式数据包应用上面的转换即可。它并不会抽取并保留中间类型的元素。
+**引理** (`BeforeAt-out`{.Agda}) 若 `γ`{.Agda} 满足 `BeforeAt b x y`{.Agda}，则 `x`{.Agda} 与 `y`{.Agda} 处的项之间有 `before m`{.Agda}。
 <!--ja-->
-外向きの方向では、存在量化の充足から得られるのは、命題的切り詰めを受けた関係の組だけである。証明は、仮に明示された各組へ上の変換を適用することで、その切り詰めを命題である `Goal` へ直接消去する。中間の型の要素をデータとして取り出して保持することはない。
+**補題** (`BeforeAt-out`{.Agda}) `γ`{.Agda} が `BeforeAt b x y`{.Agda} を満たすなら、`x`{.Agda} と `y`{.Agda} の項目の間で `before m`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
-    BeforeAt-out : ⟨ γ ⊨ BeforeAt b x y ⟩
+    BeforeAt-out : ⟨ γ ⊨ BeforeAt b x y ⟩♯
                  → ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
-    BeforeAt-out h =
-      rec₁ ((before m ((lookup x γ) .fst) ((lookup y γ) .fst)) .snd) atR h
 ```
 
 <!--en-->
-For the inward direction, a proof of `before m` supplies the relation membership needed for the formula. We exhibit `relAt m` as a suitable relation, prove the two application facts, and then place the whole package under propositional truncation, as required by the existential semantics. This is a constructed witness for this direction, not a canonical witness recovered from a truncation.
+**Proof** The target is null by `nullBefore`{.Agda}, so `rec♯`{.Agda} opens the sheaf existential of the satisfaction with the reading `atR`{.Agda}.
 <!--zh-->
-在向内方向中，`before m` 的证明提供公式所需的关系成员关系。我们取 `relAt m` 作为合适的关系，证明两条应用事实，再按存在量词的语义把整份数据包置于命题截断之下。这是为该方向构造的见证，并非从某个命题截断中恢复出的规范见证。
+**证明** 目标由 `nullBefore`{.Agda} 知是零化的，所以 `rec♯`{.Agda} 用读取函数 `atR`{.Agda} 打开这个满足的层化存在量化。
 <!--ja-->
-内向きの方向では、`before m` の証明から論理式に必要な関係所属が得られる。適切な関係として `relAt m` を提示し、二つの適用の事実を証明した後、存在量化の意味論に従って組全体を命題的切り詰めの中に入れる。これはこの方向のために構成した証人であり、切り詰めから復元した標準的な証人ではない。
+**証明** 目標は `nullBefore`{.Agda} により零化命題なので、`rec♯`{.Agda} が読解 `atR`{.Agda} によってこの充足の層化存在量化を開く。
+<!--/-->
+
+```agda
+    BeforeAt-out h =
+      rec♯ (before m ((lookup x γ) .fst) ((lookup y γ) .fst))
+        (nullBefore m ((lookup x γ) .fst) ((lookup y γ) .fst)) atR h
+```
+
+<!--en-->
+**Lemma** (`BeforeAt-in`{.Agda}) Conversely, `before m`{.Agda} between the entries at `x`{.Agda} and `y`{.Agda} gives the satisfaction of `BeforeAt b x y`{.Agda}.
+<!--zh-->
+**引理** (`BeforeAt-in`{.Agda}) 反过来，`x`{.Agda} 与 `y`{.Agda} 处的项之间的 `before m`{.Agda} 给出 `BeforeAt b x y`{.Agda} 的满足。
+<!--ja-->
+**補題** (`BeforeAt-in`{.Agda}) 逆に、`x`{.Agda} と `y`{.Agda} の項目の間の `before m`{.Agda} は、`BeforeAt b x y`{.Agda} の充足を与える。
 <!--/-->
 
 ```agda
     BeforeAt-in : ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
-                → ⟨ γ ⊨ BeforeAt b x y ⟩
-    BeforeAt-in h = ∣ relAt m , (happ , hmem) ∣₁
-      where
-      happ : ⟨ (relAt m ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩
+                → ⟨ γ ⊨ BeforeAt b x y ⟩♯
 ```
 
 <!--en-->
-The family application follows from the known entry `(# m, relAt m)` in `beforeFam`. Transporting its first component along the equation for `b`, and then using application adequacy in the reverse direction, yields the required internal application fact.
+**Proof** The witness of the existential quantifier is the relation `relAt m`{.Agda}, introduced by `∣_∣♯`{.Agda} together with the two applications.
 <!--zh-->
-族的应用来自 `beforeFam` 中已知的条目 `(# m, relAt m)`。先沿关于 `b` 的等式运输其第一分量，再反向使用应用的充分性，就得到所需的内部应用事实。
+**证明** 存在量词的见证是关系 `relAt m`{.Agda}，由 `∣_∣♯`{.Agda} 连同两个作用一起引入。
 <!--ja-->
-族への適用は、`beforeFam` に既知の項 `(# m, relAt m)` があることから従う。その第一成分を `b` についての等式に沿って移送し、適用の妥当性を逆向きに使うと、必要な内部の適用事実が得られる。
+**証明** 存在量化子の証人は関係 `relAt m`{.Agda} であり、`∣_∣♯`{.Agda} で二つの適用とともに導入される。
 <!--/-->
 
 ```agda
-      happ = subst ⟨_⟩
+    BeforeAt-in h = ∣ relAt m , (happ , hmem) ∣♯
+      where
+```
+
+<!--en-->
+The application of the family is the adequacy of `appC`{.Agda} read backwards, applied to `beforeFam-in`{.Agda} at `m`{.Agda}, after rewriting the entry at `b`{.Agda} along `qb`{.Agda}.
+<!--zh-->
+族的作用，是 `appC`{.Agda} 的充分性的逆向使用，作用于 `m`{.Agda} 处的 `beforeFam-in`{.Agda}，其间要沿 `qb`{.Agda} 改写 `b`{.Agda} 处的项。
+<!--ja-->
+族の適用は、`appC`{.Agda} の妥当性を逆向きに使い、`m`{.Agda} での `beforeFam-in`{.Agda} に適用したものである。その間に `b`{.Agda} の項目を `qb`{.Agda} に沿って書き換える。
+<!--/-->
+
+```agda
+      happ : ⟨ (relAt m ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩♯
+      happ = subst ⟨_⟩♯
         (sym (appC-adequate beforeFam (suc b) zero (relAt m ∷ γ)))
-        (subst (λ t → ⟨ pr t ((relAt m) .fst) ∈ beforeFam .fst ⟩) (sym qb)
+        (subst (λ t → pr t ((relAt m) .fst) ∈ᵗ beforeFam .fst) (sym qb)
           (beforeFam-in m))
 ```
 
 <!--en-->
-The second application fact comes from `relAt-fill`: the two stage-membership hypotheses and the assumed `before m` comparison place the pair of the values at `x,y` in `relAt m`. Reading application adequacy in the reverse direction turns that membership into satisfaction of `appAt`.
+The application of the relation is the adequacy of `appAt`{.Agda} read backwards, applied to the membership that `relAt-fill`{.Agda} provides from `before m`{.Agda}.
 <!--zh-->
-第二条应用事实来自 `relAt-fill`：两条有限层成员关系假设与给定的 `before m` 比较共同说明，`x,y` 处两个值组成的有序对属于 `relAt m`。反向读取应用的充分性，便把这条成员关系转成 `appAt` 的满足。
+关系的作用，是 `appAt`{.Agda} 的充分性的逆向使用，作用于 `relAt-fill`{.Agda} 由 `before m`{.Agda} 提供的成员关系。
 <!--ja-->
-第二の適用の事実は `relAt-fill` から得られる。二つの有限段階への所属の仮定と、仮定された `before m` の比較により、`x,y` での値の順序対が `relAt m` に属する。適用の妥当性を逆向きに読むことで、この所属を `appAt` の充足へ変える。
+関係の適用は、`appAt`{.Agda} の妥当性を逆向きに使い、`relAt-fill`{.Agda} が `before m`{.Agda} から与える所属に適用したものである。
 <!--/-->
 
 ```agda
-      hmem : ⟨ (relAt m ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩
-      hmem = subst ⟨_⟩
+      hmem : ⟨ (relAt m ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩♯
+      hmem = subst ⟨_⟩♯
         (sym (appAt-adequate zero (suc x) (suc y) (relAt m ∷ γ)))
         (relAt-fill m ((lookup x γ) .fst) ((lookup y γ) .fst) hx hy h)
 ```
+
 </div>
 </details>
 
 <!--en-->
-## The frame, discharged
+The formula and its two laws are exactly the data that the module `Described`{.Agda} expects. Instantiating the module with them gives the set `codeOrder`{.Agda}, whose members are the ordered pairs of related codes, with the two laws `codeOrder-fill`{.Agda} and `codeOrder-rep`{.Agda} that insert a related pair and read one back.
 <!--zh-->
-## 那个框架，兑现
+这条公式及其两条定律，正是模块 `Described`{.Agda} 所期待的数据。用它们实例化该模块，得到集合 `codeOrder`{.Agda}，它的元素是相关的码的有序对；还得到两条定律 `codeOrder-fill`{.Agda} 与 `codeOrder-rep`{.Agda}，分别用来放入一个相关的有序对和读回一个有序对。
 <!--ja-->
-## フレームの仮定を解消する
-<!--/-->
-
-<!--en-->
-The two adequacy directions make `BeforeAt` an admissible input to the earlier `Described` framework. That framework first compares the finite levels of two limit-stage codes and, when the levels agree, uses the represented `before` relation within that level; separation then realizes this comparison as the internal relation `codeOrder`. This instantiation supplies the code-order component and does not yet compare names or prove a final internal well-order.
-<!--zh-->
-这两条充分性方向使 `BeforeAt` 满足先前 `Described` 框架的输入要求。该框架先比较两个极限层编码所在的有限层号；层号相同时，再使用本章所表示的层内 `before` 关系；随后由分离把这种比较实现为内部关系 `codeOrder`。这个实例只供应码序部分，尚未比较名字，也未证明最终的内部良序。
-<!--ja-->
-二つの妥当性の方向により、`BeforeAt` は先の `Described` の枠組みへの入力になる。その枠組みは、まず二つの極限段階のコードが属する有限段階の番号を比較し、番号が等しいときには、この章で表現した段階内の `before` 関係を用いる。さらに分出公理によって、この比較を内部関係 `codeOrder` として実現する。この具体化が与えるのはコード順序の部分であり、まだ名前を比較せず、最終的な内部整列順序も証明しない。
+この論理式とその二つの法則は、モジュール `Described`{.Agda} が期待するデータそのものである。これでモジュールを具体化すると、集合 `codeOrder`{.Agda} が得られる。その要素は関係にある符号の順序対であり、関係にある対を入れる法則 `codeOrder-fill`{.Agda} と、対を読み戻す法則 `codeOrder-rep`{.Agda} が付く。
 <!--/-->
 
 ```agda
 private module CodeOrder = Described BeforeAt BeforeAt-in BeforeAt-out
-```
 
-<!--en-->
-The outcome is the relation set `codeOrder` together with two representation laws. `codeOrder-fill` turns a meta-level `limitOrder` comparison into membership in this set, and `codeOrder-rep` reads such membership back. Later name comparison uses these three results for comparing codes; the comparison of parameters is supplied separately.
-<!--zh-->
-所得结论是关系集 `codeOrder` 及其两条表示律。`codeOrder-fill` 把元层面的 `limitOrder` 比较转成这个集合中的成员关系，`codeOrder-rep` 则把这种成员关系读回。后续的名字比较用这三项结果比较码，而参数的比较关系另行提供。
-<!--ja-->
-ここで得られるのは、関係集合 `codeOrder` と二つの表現則である。`codeOrder-fill` はメタレベルの `limitOrder` の比較をこの集合への所属に変え、`codeOrder-rep` はその所属を読み戻す。後の名前比較では、この三つの結果をコードの比較に使い、パラメータの比較関係は別に与える。
-<!--/-->
-
-```agda
 open CodeOrder public using ( codeOrder; codeOrder-fill; codeOrder-rep )
 ```
 
 <!--en-->
 ## Recap
 
-For every natural number `n`, the set `relAt n` in `L` represents `before n` on members of `finiteStage n`. The recursion graph verifies these values, and Replacement is used only at the end to collect the whole family along `ωʟ` into `beforeFam`; the finite approximations use `finSet` and `finSetL`. If `b` denotes `# m` and the values denoted by `x,y` belong to `finiteStage m`, then `BeforeAt b x y` is equivalent to applying `before m` to those two values. Instantiating `Described` yields `codeOrder`, `codeOrder-fill`, and `codeOrder-rep`, which later provide the comparison of codes without yet comparing names or proving a final internal well-order.
+The earliest-disagreement order of each finite stage is now a set of the constructible universe, `relAt n`{.Agda}, built by separation from the pairs of members of the stage with the condition `RelCond`{.Agda}, and it represents `before n`{.Agda} in both directions (`relAt-rep`{.Agda}, `relAt-fill`{.Agda}). A formula describes the recursion that defines these sets from an approximation that records the relation of each smaller index (`RelStepAt`{.Agda}). A step with a correct and complete table computes `relAt k`{.Agda} (`step-rel`{.Agda}, `rel-step`{.Agda}), every approximation on a numeral records only the intended values by well-founded induction on `<`{.Agda} (`approx-val`{.Agda}, `approx-ent`{.Agda}), and the finite sets `approxSet k`{.Agda} are approximations, so that the graph formula holds for `relAt k`{.Agda} at `# k`{.Agda} (`relAt-graph`{.Agda}). Replacement over the internal `ω`{.Agda} collects the pairs of `# k`{.Agda} and `relAt k`{.Agda} into the family `beforeFam`{.Agda}, the formula `BeforeAt`{.Agda} looks up the relation of a numeral in the family and is correct in both directions (`BeforeAt-in`{.Agda}, `BeforeAt-out`{.Agda}), and instantiating `Described`{.Agda} yields `codeOrder`{.Agda}. Thus the order of the finite stages is available to formulas of the constructible universe, and with it the order of the limit stage. The next chapter combines the preceding descriptions into a formula for one step of the stage orders.
 <!--zh-->
 ## 小结
 
-对每个自然数 `n`，`L` 中的集合 `relAt n` 都在 `finiteStage n` 的元素上表示 `before n`。递归图验证这些取值，只有最后沿 `ωʟ` 把整族收集为 `beforeFam` 时才使用替换；有限逼近使用的是 `finSet` 与 `finSetL`。若 `b` 所指的值是 `# m`，且 `x,y` 所指的值属于 `finiteStage m`，则 `BeforeAt b x y` 等价于用 `before m` 比较这两个值。实例化 `Described` 后得到 `codeOrder`、`codeOrder-fill` 与 `codeOrder-rep`，它们将在后续供应码的比较关系，而本章尚不比较名字，也不证明最终的内部良序。
+每个有限层上的最早分歧序现在是可构造宇宙中的集合 `relAt n`{.Agda}，由分离从该[层]{.term-ref #stage}元素的有序对中按条件 `RelCond`{.Agda} 构成，它在两个方向上都代表 `before n`{.Agda} (`relAt-rep`{.Agda}、`relAt-fill`{.Agda})。一条公式描述了定义这些集合的递归，所依据的是记录每个更小下标处关系的逼近 (`RelStepAt`{.Agda})。有了既正确又完全的表，一步就算出 `relAt k`{.Agda} (`step-rel`{.Agda}、`rel-step`{.Agda})；数码上的每个逼近经由对 `<`{.Agda} 的良基归纳，只记录预期的取值 (`approx-val`{.Agda}、`approx-ent`{.Agda})；有限集 `approxSet k`{.Agda} 是逼近，所以图公式在 `# k`{.Agda} 处对 `relAt k`{.Agda} 成立 (`relAt-graph`{.Agda})。对内部 `ω`{.Agda} 的替换把 `# k`{.Agda} 与 `relAt k`{.Agda} 的有序对收集成族 `beforeFam`{.Agda}，公式 `BeforeAt`{.Agda} 在族中查找数码处的关系，并在两个方向上都正确 (`BeforeAt-in`{.Agda}、`BeforeAt-out`{.Agda})，实例化 `Described`{.Agda} 得到 `codeOrder`{.Agda}。于是有限层之序可供可构造宇宙的公式使用，极限层之序也随之可用。下一章把前面各章的描述合并为描述[层]{.term-ref #stage}序单步的公式。
 <!--ja-->
 ## まとめ
 
-各自然数 `n` について、`L` 内の集合 `relAt n` は `finiteStage n` の要素上で `before n` を表す。再帰グラフがこれらの値を検証し、置換公理を使うのは最後に `ωʟ` に沿って族全体を `beforeFam` へ集めるときだけである。有限近似には `finSet` と `finSetL` を使う。`b` が `# m` を指し、`x,y` の指す値が `finiteStage m` に属するなら、`BeforeAt b x y` はそれら二つの値を `before m` で比較することと同値である。`Described` を具体化して得られる `codeOrder`、`codeOrder-fill`、`codeOrder-rep` は後でコードの比較を与えるが、本章はまだ名前を比較せず、最終的な内部整列順序も証明しない。
+各有限段階上の最初の相違による順序は、いまや構成可能宇宙の集合 `relAt n`{.Agda} である。これは段階の要素の順序対から、条件 `RelCond`{.Agda} による分出で作られ、両方向で `before n`{.Agda} を表す (`relAt-rep`{.Agda}、`relAt-fill`{.Agda})。論理式は、これらの集合を定義する再帰を、各小さな添字の関係を記録する近似から記述する (`RelStepAt`{.Agda})。正しくかつ完全な表があれば一段階は `relAt k`{.Agda} を計算し (`step-rel`{.Agda}、`rel-step`{.Agda})、数項上のどの近似も、`<`{.Agda} についての整礎帰納法により意図した値だけを記録し (`approx-val`{.Agda}、`approx-ent`{.Agda})、有限集合 `approxSet k`{.Agda} は近似なので、グラフ論理式は `# k`{.Agda} で `relAt k`{.Agda} について成り立つ (`relAt-graph`{.Agda})。内部の `ω`{.Agda} 上の置換が `# k`{.Agda} と `relAt k`{.Agda} の順序対を族 `beforeFam`{.Agda} に集め、論理式 `BeforeAt`{.Agda} が族から数項の関係を調べ、両方向で正しい (`BeforeAt-in`{.Agda}、`BeforeAt-out`{.Agda})。`Described`{.Agda} を具体化すると `codeOrder`{.Agda} が得られる。こうして有限段階の順序は構成可能宇宙の論理式から使え、それとともに極限段階の順序も使える。次章は、これまでの記述を段階順序の一段階を表す論理式にまとめる。
 <!--/-->

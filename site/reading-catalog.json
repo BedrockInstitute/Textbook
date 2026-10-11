@@ -15,10 +15,13 @@
       },
       "chapters": [
         "Base.Prelude",
-        "Base.Impredicativity",
-        "Base.Classical",
-        "Base.Choice",
+        "Base.DoubleNegationSheaf",
+        "Base.InternalLEM",
+        "Base.Resizing",
+        "Base.ResizedLEM",
+        "Base.SheafAccessibility",
         "FOL.Syntax",
+        "FOL.Hyperdoctrine",
         "FOL.ZFStructure",
         "FOL.Semantics",
         "FOL.LevyHierarchy",
@@ -57,13 +60,14 @@
         "ja": "周囲のモデル"
       },
       "description": {
-        "en": "The cumulative hierarchy, small truth values, model, and concrete codes.",
-        "zh": "累积层级、小真值、模型与具体编码。",
-        "ja": "累積階層，真理値の大きさ，モデル，具体的な符号を学びます。"
+        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, the model, and concrete codes.",
+        "zh": "累积层级、小呈现、集合构造、模型与具体编码。",
+        "ja": "累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
       },
       "chapters": [
         "V.Hierarchy",
-        "V.Smallness",
+        "V.Presentation",
+        "V.Constructions",
         "V.Model",
         "V.Coding"
       ]
@@ -203,7 +207,6 @@
         "ja": "集合の提示，平方律，符号化された単射と基数を学び，GCH の証明を組み立てます。"
       },
       "chapters": [
-        "V.Presentation",
         "L.Ordinal.SquareLaw",
         "L.Coding.Injection",
         "L.Cardinal",
@@ -292,7 +295,7 @@
         "zh": "全书已经证明的最终成果，以及通往各项定理的阅读路线。",
         "ja": "本書で証明された到達点と、各定理へ至る読書ルート。"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
       "id": "Base.Prelude",
@@ -311,14 +314,14 @@
         "zh": "基础词汇",
         "ja": "基礎語彙"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
-      "id": "Base.Impredicativity",
+      "id": "Base.DoubleNegationSheaf",
       "title": {
-        "en": "Impredicativity",
-        "zh": "非直谓性",
-        "ja": "非可述性"
+        "en": "Double-negation sheaves",
+        "zh": "双重否定层",
+        "ja": "二重否定層"
       },
       "stage": {
         "en": "Foundations",
@@ -326,18 +329,18 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Impredicativity",
-        "zh": "非直谓性",
-        "ja": "非可述性"
+        "en": "Irrefutable and null propositions, sheaves, the sheaf existential, case distinction into sheaves, the universe of sheaves, definite description, and the connectives of null propositions at any pair of levels",
+        "zh": "不可反驳命题、零化命题、层、层化存在量化、分情形落到层上、层宇宙、限定摹状词，以及任意一对等级上零化命题的联结词",
+        "ja": "反論不能な命題、零化命題、層、層化存在量化、層への場合分け、層の宇宙、確定記述、任意の二つのレベルでの零化命題の結合子"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
-      "id": "Base.Classical",
+      "id": "Base.InternalLEM",
       "title": {
-        "en": "The classical boundary",
-        "zh": "经典逻辑的边界",
-        "ja": "古典論理との境界"
+        "en": "Internal excluded middle",
+        "zh": "内部排中律",
+        "ja": "内部排中律"
       },
       "stage": {
         "en": "Foundations",
@@ -345,18 +348,18 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "The classical boundary",
-        "zh": "经典逻辑的边界",
-        "ja": "古典論理との境界"
+        "en": "Free classical reasoning: irrefutable existence and internal excluded middle at a single level, proof by cases, the sheafified Booleans, the size of propositions and types, and reasoning with small copies",
+        "zh": "免费的经典推理：同一等级上的不可反驳存在与内部排中律、分情形证明、层化的布尔值、命题与类型的尺寸，以及借助小副本推理",
+        "ja": "無償の古典的推論。同じレベルでの反論不能な存在と内部排中律、場合分けによる証明、層化したブール値、命題と型の大きさ、小さな複製による推論"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
-      "id": "Base.Choice",
+      "id": "Base.Resizing",
       "title": {
-        "en": "Choice",
-        "zh": "选择原理",
-        "ja": "選択原理"
+        "en": "Resizing",
+        "zh": "降级",
+        "ja": "リサイズ"
       },
       "stage": {
         "en": "Foundations",
@@ -364,11 +367,49 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Choice",
-        "zh": "选择原理",
-        "ja": "選択原理"
+        "en": "When small copies exist: the atoms null, stable and Ω♯ resizing and their characterizations, small codes, the inner part and outer part of a proposition, the atoms covered and Ω♭ resizing, the map of the atoms, and the book's assumption",
+        "zh": "小副本何时存在：零化命题降级、稳定命题降级与 Ω♯ 降级这些原子及其刻画、小编码、命题的层内部分与层外部分、覆盖命题降级与 Ω♭ 降级这两个原子、原子全图，以及本书的假设",
+        "ja": "小さな複製はいつ存在するか。零化命題、安定命題、Ω♯ のリサイズという原子とその特徴づけ、小さな符号、命題の層内部分と層外部分、被覆命題と Ω♭ のリサイズという原子、原子の全体図、本書の仮定"
       },
-      "human_reviewed": true
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.ResizedLEM",
+      "title": {
+        "en": "Excluded middle one level up",
+        "zh": "高一级的排中律",
+        "ja": "一つ上のレベルの排中律"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Internal excluded middle one level up as null resizing (Theorem 0 and its converse), its weak form as stable resizing, external excluded middle and the atoms, and the atoms on the chain of truth values",
+        "zh": "高一级的内部排中律即零化命题降级 (定理 0 及其逆)、其弱形式即稳定命题降级、外部排中律与原子，以及真值链上的原子",
+        "ja": "零化命題リサイズとしての一つ上のレベルの内部排中律 (定理 0 とその逆)、安定命題リサイズとしての弱い形、外部の排中律と原子、真理値の鎖の上の原子"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "Base.SheafAccessibility",
+      "title": {
+        "en": "Sheafified accessibility",
+        "zh": "层化可及性",
+        "ja": "層化された到達可能性"
+      },
+      "stage": {
+        "en": "Foundations",
+        "zh": "基础",
+        "ja": "基礎"
+      },
+      "description": {
+        "en": "Accessibility that glues along irrefutable propositions, recursion into sheaves, and induction into null propositions",
+        "zh": "沿不可反驳命题粘合的可及性、到层的递归与到零化命题的归纳",
+        "ja": "反論不能な命題に沿って貼り合わされる到達可能性、層への再帰、零化命題への帰納"
+      },
+      "human_reviewed": false
     },
     {
       "id": "FOL.Syntax",
@@ -390,6 +431,25 @@
       "human_reviewed": true
     },
     {
+      "id": "FOL.Hyperdoctrine",
+      "title": {
+        "en": "First-order hyperdoctrines",
+        "zh": "一阶语境谓词预层",
+        "ja": "一階ハイパードクトリン"
+      },
+      "stage": {
+        "en": "First-order logic",
+        "zh": "一阶逻辑",
+        "ja": "一階論理"
+      },
+      "description": {
+        "en": "Substitutions, truth-value objects, hyperdoctrines, the substitution lemma and preservation along morphisms",
+        "zh": "代入、真值对象、语境谓词预层、代入引理与沿态射的保持",
+        "ja": "代入、真理値対象、ハイパードクトリン、代入補題と射に沿った保存"
+      },
+      "human_reviewed": false
+    },
+    {
       "id": "FOL.ZFStructure",
       "title": {
         "en": "Structures",
@@ -406,7 +466,7 @@
         "zh": "结构",
         "ja": "構造"
       },
-      "human_reviewed": true
+      "human_reviewed": false
     },
     {
       "id": "FOL.Semantics",
@@ -431,7 +491,7 @@
       "id": "FOL.LevyHierarchy",
       "title": {
         "en": "The Lévy hierarchy",
-        "zh": "Lévy 层级",
+        "zh": "Lévy 层谱",
         "ja": "Lévy 階層"
       },
       "stage": {
@@ -441,7 +501,7 @@
       },
       "description": {
         "en": "The Lévy hierarchy",
-        "zh": "Lévy 层级",
+        "zh": "Lévy 层谱",
         "ja": "Lévy 階層"
       },
       "human_reviewed": false
@@ -656,11 +716,11 @@
       "human_reviewed": false
     },
     {
-      "id": "V.Smallness",
+      "id": "V.Presentation",
       "title": {
-        "en": "Small truth values in the cumulative hierarchy",
-        "zh": "累积层级中的小真值",
-        "ja": "累積階層における小さな真理値"
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
       },
       "stage": {
         "en": "The ambient hierarchy",
@@ -668,18 +728,37 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Small truth values in the cumulative hierarchy",
-        "zh": "累积层级中的小真值",
-        "ja": "累積階層における小さな真理値"
+        "en": "Small presentations of sets",
+        "zh": "集合的小呈现",
+        "ja": "集合の小さな提示"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Constructions",
+      "title": {
+        "en": "Set constructions in the cumulative hierarchy",
+        "zh": "累积层级中的集合构造",
+        "ja": "累積階層における集合の構成"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The empty set, pairs, unions, separation, power sets, successors and ω",
+        "zh": "空集、配对、并、分离、幂集、后继与 ω",
+        "ja": "空集合、対、和集合、分出、冪集合、後者と ω"
       },
       "human_reviewed": false
     },
     {
       "id": "V.Model",
       "title": {
-        "en": "The cumulative hierarchy models ZF and ZFC",
-        "zh": "累积层级是 ZF 与 ZFC 的模型",
-        "ja": "累積階層は ZF と ZFC のモデル"
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "stage": {
         "en": "The ambient hierarchy",
@@ -687,9 +766,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The cumulative hierarchy models ZF and ZFC",
-        "zh": "累积层级是 ZF 与 ZFC 的模型",
-        "ja": "累積階層は ZF と ZFC のモデル"
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "human_reviewed": false
     },
@@ -1887,25 +1966,6 @@
         "en": "The constructible universe models ZFC",
         "zh": "可构造宇宙是 ZFC 的模型",
         "ja": "構成可能宇宙は ZFC のモデル"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "V.Presentation",
-      "title": {
-        "en": "Small presentations of sets",
-        "zh": "集合的小呈现",
-        "ja": "集合の小さな提示"
-      },
-      "stage": {
-        "en": "Ordinals, injections and cardinals",
-        "zh": "序数、单射与基数",
-        "ja": "順序数，単射，基数"
-      },
-      "description": {
-        "en": "Small presentations of sets",
-        "zh": "集合的小呈现",
-        "ja": "集合の小さな提示"
       },
       "human_reviewed": false
     },

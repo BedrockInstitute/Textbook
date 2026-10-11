@@ -12,114 +12,70 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The construction is valid constructively. Although the ambient development carries `LEM (ℓ-suc ℓ)`, the proofs below never invoke it: existence of a graph value is truncated, but single-valuedness makes the entire image fiber a proposition, so truncation elimination recovers its unique inhabitant without a choice principle.
+This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-这一构造本身是构造性的。周遭论证虽带有 `LEM (ℓ-suc ℓ)`，下面的证明却不调用它：图的取值只以截断存在给出，但单值性使整个像原像成为命题，因此可以消去截断并取得其唯一元素，而无须选择原理。
+本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-この構成自体は構成的である。周囲の議論は `LEM (ℓ-suc ℓ)` を仮定しているが、以下の証明はそれを使わない。グラフの値の存在は切り詰められているが、一価性により像のファイバー全体が命題になるため、選択原理なしに切り詰めを消去してその一意な要素を得られる。
+本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.Injection {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Coding.Injection {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; extract )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇_ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Model {ℓ} using ( appAt; appAt-adequate; svAt; svAt-out; domAt; domAt-in )
-open import V.Presentation {ℓ} using ( member; fiber; ↪-inj )
-```
-
-<!--en-->
-
-Later cardinal arguments repeatedly move between two representations of an injection: a graph that a formula can quantify over, and an actual function between the small member types of sets. The gap between them is filled in three layers. The object language first needs a formula saying that the graph is injective, the mirror of the single-valuedness clause already available. Then, assuming single-valuedness and an exact domain, the graph can be read as a genuine function whose values remain elements of the constructible model. Finally that function transfers to the canonical small presentations of a stated domain and range. This chapter adds the injectivity formula and carries out both readback layers used by the Cantor-Bernstein and GCH constructions.
-<!--zh-->
-
-后续的基数论证反复在单射的两种表示之间往返：一种是公式可以量化的图，另一种是集合的小元素类型之间的实际函数。两者之间的缝隙分三层填补。对象语言首先需要一条表达图是单射的公式，它是已有单值性条款的对偶。其次，在单值性与恰当定义域的假设下，图可以读成一个真正的函数，取值仍是可构造模型的元素。最后，该函数可转移到指定定义域与值域的典范小呈现上。本章补上单射性公式，并完成 Cantor-Bernstein 与 GCH 构造所用的两层读回。
-<!--ja-->
-
-後の基数論では、対象言語が量化できるグラフと、集合の小さな要素型の間の実際の単射という二つの表現を往復する。この溝は三層で埋める。まず対象言語には、グラフが単射であることを言う論理式、すでにある一価性の条項の鏡像が必要になる。次に、一価性とちょうどの定義域を仮定すれば、グラフは値が構成可能モデルの要素にとどまる本物の関数として読める。最後にその関数は、指定された定義域と値域の標準的な小さな提示へ移る。本章は単射性の論理式を加え、Cantor-Bernstein と GCH の構成が使う二段階の読み戻しを実行する。
-<!--/-->
-
-
-
-<!--en-->
-Let `S` be the carrier of the constructible model. An element of `S` consists of an ambient set in `V ℓ` together with evidence that it is constructible. Consequently graph assertions are statements about the first projections. The formulas for application, single-valuedness, and exact domain connect internal satisfaction with precisely these projected graph facts.
-<!--zh-->
-设 `S` 为可构造模型的载体。`S` 的元素由 `V ℓ` 中的周遭集合及其可构造性证明组成，因此图的断言都针对第一投影陈述。表示图取值、单值性与恰当定义域的公式，恰好把内部满足关系与这些投影后的图事实联系起来。
-<!--ja-->
-`S` を構成可能モデルの台とする。`S` の要素は `V ℓ` の周囲の集合と、その構成可能性の証明からなるため、グラフについての主張は第一射影について述べられる。適用、一価性、正確な定義域を表す論理式は、内部の充足をこれらの射影されたグラフの事実と結び付ける。
-<!--/-->
-
-<!--en-->
-The second readback layer needs the canonical presentation machinery: a set presented by an index type and an indexing map, with `member` turning an index into an explicit membership proof and `fiber` doing the converse by returning an actual index, not a truncated one. `Σ≡Prop` will reduce equality of dependent pairs to equality of first components when the second components are propositions, which is exactly how the fiber of images and the pairs of the model carrier are handled.
-<!--zh-->
-第二层读回需要典范呈现的工具：集合由索引类型与索引映射呈现，`member` 把索引变成显式的成员关系证明，`fiber` 做相反的事，返回一个实际的索引而非截断的存在。`Σ≡Prop` 会在第二分量是命题时把依赖对的相等化归为第一分量的相等，像的原像与模型载体的对正是这样处理的。
-<!--ja-->
-第二の読み戻しには標準的な提示の道具が必要である。集合はインデックス型とインデックス付けの写しで提示され、`member` はインデックスを明示的な所属証明に変え、`fiber` は逆に実際のインデックスを返す。切り詰められた存在ではない。`Σ≡Prop` は第二成分が命題のとき、依存対の等しさを第一成分の等しさへ帰着させる。像のファイバーも模型の台の対もこの仕方で扱われる。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties using ( ⟪_⟫; ⟪_⟫↪ )
-```
-
-<!--en-->
-Truth values here are propositions with their proofs of propositionhood, and the satisfaction relation uses the logical connectives directly on `hProp`. The satisfaction judgment `_⊨_` is then stated for the constructible structure `𝒮ʟ`, so a judgment such as `γ ⊨ svAt zero` is a claim about the projected sets via the adequacy identifications, not about bare satisfaction in an ambient structure.
-<!--zh-->
-这里的真值是带着「其为命题」证明的命题，满足关系直接使用 `hProp` 上的逻辑联结词。满足判断 `_⊨_` 是对可构造结构 `𝒮ʟ` 陈述的，因此像 `γ ⊨ svAt zero` 这样的判断经充分性等同化后谈的是投影后的集合，而非对某个周遭结构的裸满足。
-<!--ja-->
-ここでの真理値は、命題であることの証明を添えた命題であり、充足関係は `hProp` 上の論理結合子を直接使う。充足の判断 `_⊨_` は構成可能な構造 `𝒮ʟ` に対して述べられるので、`γ ⊨ svAt zero` のような判断は、妥当性の同一視を通して射影された集合についての主張になる。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
-
-open hPropView 𝒮ʟ using ( S )
-```
-
-<!--en-->
-Bounded absoluteness relates satisfaction in the constructible model to satisfaction after projecting an assignment with `fst`. This bridge is used only where an adequacy theorem is applied. It does not turn `Extract.toFun` into an injection by itself: injectivity enters later as the separate hypothesis `ij`.
-<!--zh-->
-有界绝对性把可构造模型中的满足与赋值经 `fst` 投影后的满足联系起来。这座桥只在应用充分性定理时使用，并不会自行使 `Extract.toFun` 成为单射；单射性稍后以独立假设 `ij` 加入。
-<!--ja-->
-有界絶対性は、構成可能モデルでの充足を、割り当てを `fst` で射影した後の充足と結び付ける。この橋は妥当性定理を適用する箇所で用いられるが、それだけで `Extract.toFun` が単射になるわけではない。単射性は後で独立な仮定 `ij` として加わる。
-<!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
+open import L.Coding.Model {ℓ} Ω♯r
+  using ( appAt; appAt-adequate; svAt; svAt-out; domAt; domAt-in )
 ```
 
 <!--en-->
 ## Injectivity in the object language
 
-A single-valued graph fixes one input and compares outputs: if two entries share the same first component, their second components agree. Injectivity is the mirror image: it fixes one output and compares inputs. Concretely, if both `(x, y)` and `(x', y)` belong to the graph, then the first components of `x` and `x'` must be equal. Stating this as a formula of the object language is what lets a cardinal argument quantify over injective graphs inside the model, so this section defines `injAt` and proves that, under the adequacy identifications for application, the formula holds exactly when the projected graph has the injectivity property.
+A graph that a formula can quantify over and a function between the member types of two sets are two representations of an injection, and this chapter relates them in three steps. First, injectivity gets a formula of the object language. Second, a single-valued graph with exact domain is read as a function into the model. Third, that function is restricted to the canonical presentations of its domain and range, which are types at level `ℓ`{.Agda}.
+
+An element of the constructible universe is a set of `V♯`{.Agda} together with a certificate that it is constructible, so an assertion about a graph in the model is a statement about the first projections of its entries. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. Satisfaction `γ ⊨ φ`{.Agda} is the truth value of the formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda}. It comes from the absoluteness machinery instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter.
 <!--zh-->
 ## 对象语言中的单射性
 
-单值性的图固定一个输入、比较输出：若两条目有相同的第一分量，其第二分量一致。单射性是它的镜像：固定一个输出、比较输入。具体地，若 `(x, y)` 与 `(x', y)` 都属于图，则 `x` 与 `x'` 的第一分量必须相等。把它写成对象语言的公式，基数论证才能在模型内部对单射图作量化。本节定义 `injAt`，并证明：在应用的充分性等同下，该公式成立当且仅当投影后的图具有单射性质。
+公式可以对之量化的图，与两个集合的元素类型之间的函数，是单射的两种表示，本章分三步把它们联系起来。第一步，为单射性写出对象语言的公式。第二步，把单值且定义域恰当的图读成进入模型的函数。第三步，把这个函数限制到其定义域与值域的典范呈现上，它们是等级 `ℓ`{.Agda} 的类型。
+
+可构造宇宙的元素是 `V♯`{.Agda} 的一个集合连同它可构造的证书，所以关于模型中图的断言，是关于其各项的第一投影的陈述。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。满足关系 `γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，它来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。
 <!--ja-->
 ## 対象言語における単射性
 
-妥当性の観点では、## 対象言語における単射性
+論理式が量化できるグラフと、二つの集合の要素の型の間の関数は、単射の二つの表現であり、本章は三段階でそれらを結びつける。第一に、単射性に対象言語の論理式を与える。第二に、一価で定義域が正確なグラフを、モデルへの関数として読む。第三に、その関数を定義域と値域の正準な提示へ制限する。それらはレベル `ℓ`{.Agda} の型である。
 
-一価的なグラフは引数を固定して値を比較する。同じ第一成分を持つ二つの項目の第二成分は一致する、というものである。単射性はその鏡像で、値を固定して引数を比較する。具体的には、`(x, y)` と `(x', y)` がともにグラフに属するなら、`x` と `x'` の第一成分は等しくなければならない。これを対象言語の論理式として述べることで、基数論はモデルの内部で単射なグラフを量化できるようになる。
+構成可能宇宙の要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明書の対であるから、モデルの中のグラフについての主張は、その項目の第一射影についての陳述になる。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。充足 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値であり、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。
 <!--/-->
 
+```agda
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
+
 <!--en-->
-The formula binds the assignment `x′ ∷ x ∷ y ∷ γ`: slot 0 is `x′`, slot 1 is `x`, and slot 2 is `y`, while the old graph slot `f` becomes `f + 3`. Its two premises say that `(x,y)` and `(x′,y)` belong to that graph, and its conclusion equates `x` and `x′`. Thus it fixes the output and compares the inputs, exactly the mirror of single-valuedness.
+A single-valued graph fixes an input and compares outputs: two pairs with the same first component have the same second component. Injectivity is the mirror image. It fixes an output and compares inputs: if the pair of `x`{.Agda} and `y`{.Agda} and the pair of `x'`{.Agda} and `y`{.Agda} both belong to the graph, then `x`{.Agda} and `x'`{.Agda} are equal. Stating this in the object language lets a cardinal argument quantify over injective graphs inside the model.
+
+**Definition** (`injAt`{.Agda}) The formula `injAt f`{.Agda} states that the graph at position `f`{.Agda} is injective. It has three unbounded universal quantifiers, so in the innermost environment `x'`{.Agda} is at position zero, `x`{.Agda} at position one and `y`{.Agda} at position two, and the position of the graph is shifted by three. The two premises are applications `appAt`{.Agda} of that graph, and the conclusion equates `x`{.Agda} and `x'`{.Agda}.
 <!--zh-->
-公式绑定赋值 `x′ ∷ x ∷ y ∷ γ`：槽位 0 是 `x′`，槽位 1 是 `x`，槽位 2 是 `y`，原来的图槽位 `f` 则变为 `f + 3`。两个前提分别说 `(x,y)` 与 `(x′,y)` 属于该图，结论把 `x` 与 `x′` 等同。因此它固定输出并比较输入，恰是单值性的对偶。
+单值的图固定一个输入而比较输出：第一分量相同的两个对，其第二分量也相同。单射性是它的镜像：固定一个输出而比较输入，即若 `x`{.Agda} 与 `y`{.Agda} 的对、`x'`{.Agda} 与 `y`{.Agda} 的对都属于该图，则 `x`{.Agda} 与 `x'`{.Agda} 相等。把这一条写成对象语言的公式，基数论证就能在模型内部对单射的图量化。
+
+**定义** (`injAt`{.Agda}) 公式 `injAt f`{.Agda} 说 `f`{.Agda} 处的图是单射。它有三个无界全称量词，所以在最内层的环境中，`x'`{.Agda} 在位置零，`x`{.Agda} 在位置一，`y`{.Agda} 在位置二，图的位置移了三格。两个前提是对该图的作用 `appAt`{.Agda}，结论说 `x`{.Agda} 与 `x'`{.Agda} 相等。
 <!--ja-->
-論理式は割り当て `x′ ∷ x ∷ y ∷ γ` を束縛する。スロット 0 は `x′`、1 は `x`、2 は `y` で、もとのグラフのスロット `f` は `f + 3` になる。二つの前提は `(x,y)` と `(x′,y)` がそのグラフに属すことを述べ、結論は `x` と `x′` を等置する。したがって出力を固定して入力を比較し、一価性とちょうど対をなす。
+一価なグラフは入力を固定して出力を比べる。第一成分が同じ二つの対は、第二成分も同じである。単射性はその鏡像であり、出力を固定して入力を比べる。すなわち、`x`{.Agda} と `y`{.Agda} の対と `x'`{.Agda} と `y`{.Agda} の対がともにグラフに属するなら、`x`{.Agda} と `x'`{.Agda} は等しい。これを対象言語の論理式として述べることで、基数の議論はモデルの内部で単射なグラフに量化できる。
+
+**定義** (`injAt`{.Agda}) 論理式 `injAt f`{.Agda} は、位置 `f`{.Agda} のグラフが単射であることを述べる。三つの非有界の全称量化子をもつので、最も内側の環境では `x'`{.Agda} は位置零、`x`{.Agda} は位置一、`y`{.Agda} は位置二にあり、グラフの位置は三つずれる。二つの前提はそのグラフの適用 `appAt`{.Agda} であり、結論は `x`{.Agda} と `x'`{.Agda} が等しいことである。
 <!--/-->
 
 ```agda
@@ -131,11 +87,11 @@ injAt f = ∀̇ (∀̇ (∀̇ (
 ```
 
 <!--en-->
-For the readback, fix a variable index `f` and an environment `γ` of model elements. `Holds₀ x y` is the projected fact that the ordered pair of the underlying sets of `x` and `y` belongs to the underlying graph, the graph being the entry that variable `f` selects from `γ`. Both directions below compare a satisfaction judgment of an application clause with this `Holds₀`, so the adequacy paths are the pivot of the whole argument.
+For the readback, fix a position `f`{.Agda} and an environment `γ`{.Agda} of elements of `S`{.Agda}. The two directions below compare satisfaction of `injAt f`{.Agda} at `γ`{.Agda} with a statement about underlying sets. The adequacy of the application formula is the pivot of both.
 <!--zh-->
-读回时固定变元索引 `f` 与模型元素组成的赋值 `γ`。`Holds₀ x y` 是投影后的事实：`x` 与 `y` 的底层集合组成的有序对属于底层图，即变元 `f` 在 `γ` 中选出的那一项。下面的两个方向都是把某条应用条款的满足判断与这个 `Holds₀` 相比较，充分性路径是整个论证的枢纽。
+为了把公式读回外围，固定位置 `f`{.Agda} 和 `S`{.Agda} 的元素所成环境 `γ`{.Agda}。下面的两个方向，把 `injAt f`{.Agda} 在 `γ`{.Agda} 处的满足关系与一个关于[底层]{.gloss}集合的陈述相比较，二者都以作用公式的充分性为支点。
 <!--ja-->
-読み戻しでは変数の添字 `f` と模型要素からなる割り当て `γ` を固定する。`Holds₀ x y` は射影された事実で、`x` と `y` の底の集合の順序対が底のグラフ、すなわち変数 `f` が `γ` から選ぶ項目に属すということである。以下の両方向は、適用の条項の充足の判断をこの `Holds₀` と比べるもので、妥当性のパスが議論の要になる。
+公式を外側へ読み戻すために、位置 `f`{.Agda} と `S`{.Agda} の要素からなる環境 `γ`{.Agda} を固定する。以下の二つの向きは、`γ`{.Agda} における `injAt f`{.Agda} の充足を、基礎となる集合についての陳述と比べるもので、どちらも適用の論理式の妥当性を支点とする。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -146,111 +102,142 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`Holds₀`{.Agda}) The proposition `Holds₀ x y`{.Agda} says that the Kuratowski pair of the projections of `x`{.Agda} and `y`{.Agda} belongs to the underlying set of the graph at `f`{.Agda}, the entry that position `f`{.Agda} selects from `γ`{.Agda}. This is the shape that one application of `appAt-adequate`{.Agda} produces.
+<!--zh-->
+**定义** (`Holds₀`{.Agda}) 命题 `Holds₀ x y`{.Agda} 说 `x`{.Agda}、`y`{.Agda} 的投影所成的 Kuratowski 有序对属于 `f`{.Agda} 处的图的[底层]{.gloss}集合，这个图就是位置 `f`{.Agda} 从 `γ`{.Agda} 中选出的项。这正是一次 `appAt-adequate`{.Agda} 所产生的形状。
+<!--ja-->
+**定義** (`Holds₀`{.Agda}) 命題 `Holds₀ x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の射影の Kuratowski 順序対が、位置 `f`{.Agda} が `γ`{.Agda} から選ぶ項目である `f`{.Agda} のグラフの基礎となる集合に属することを述べる。これは `appAt-adequate`{.Agda} を一度適用して得られる形そのものである。
+<!--/-->
+
 ```agda
   private
     Holds₀ : S → S → Type (ℓ-suc ℓ)
-    Holds₀ x y = ⟨ pr (x .fst) (y .fst) ∈ (lookup f γ) .fst ⟩
-
-    at₁ : (y x x' : S)
+    Holds₀ x y = pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
 ```
 
 <!--en-->
-The path `at₁` records the adequacy of the first application clause in the extended environment `x' ∷ x ∷ y ∷ γ`: satisfaction there is identified with the projected membership of the pair `(x, y)` in the graph. The identification is an equality of propositions, given by `appAt-adequate` at the stated variable indices, so it can be transported along in either direction.
+**Lemma** (`at₁`{.Agda}) In the environment extended by `y`{.Agda}, `x`{.Agda} and `x'`{.Agda}, the first premise is satisfied exactly when the pair of `x`{.Agda} and `y`{.Agda} belongs to the graph. It is `appAt-adequate`{.Agda} at the shifted positions, an equality of truth values.
 <!--zh-->
-路径 `at₁` 记录第一条应用条款在扩张赋值 `x' ∷ x ∷ y ∷ γ` 处的充分性：那里的满足被等同于对 `(x, y)` 属于图的投影事实。这一等同是命题之间的相等，由 `appAt-adequate` 在所给变元索引处给出，因此可以向两个方向运输。
+**引理** (`at₁`{.Agda}) 在被 `y`{.Agda}、`x`{.Agda}、`x'`{.Agda} 扩张后的环境中，第一个前提被满足，当且仅当 `x`{.Agda} 与 `y`{.Agda} 的对属于该图。这是 `appAt-adequate`{.Agda} 在位移后的位置处的实例，是真值之间的等式。
 <!--ja-->
-パス `at₁` は、拡張された割り当て `x' ∷ x ∷ y ∷ γ` での最初の適用条項の妥当性を記録する。そこでの充足は、対 `(x, y)` のグラフへの所属という射影された事実と同一視される。この同一視は命題どうしの等しさであり、所定の変数の添字での `appAt-adequate` によって与えられるので、どちらの方向へも輸送できる。
+**補題** (`at₁`{.Agda}) `y`{.Agda}、`x`{.Agda}、`x'`{.Agda} で拡張された環境で、第一の前提が充足されるのは、`x`{.Agda} と `y`{.Agda} の対がグラフに属するときに限る。これはずらされた位置での `appAt-adequate`{.Agda} であり、真理値の間の等式である。
 <!--/-->
 
 ```agda
+    at₁ : (y x x' : S)
         → ((x' ∷ x ∷ y ∷ γ) ⊨ appAt (suc (suc (suc f))) (suc zero) (suc (suc zero)))
         ≡ (pr (x .fst) (y .fst) ∈ (lookup f γ) .fst)
-    at₁ y x x' = appAt-adequate (suc (suc (suc f))) (suc zero) (suc (suc zero))
-                   (x' ∷ x ∷ y ∷ γ)
-
-    at₂ : (y x x' : S)
+    at₁ y x x' = appAt-adequate (suc (suc (suc f))) (suc zero) (suc (suc zero)) (x' ∷ x ∷ y ∷ γ)
 ```
 
 <!--en-->
-The path `at₂` is the same statement for the other clause: satisfaction of the application at variables `0` and `2` equals the projected membership of `(x', y)`. The two paths differ only in which first component is fed into the pair code, which is precisely the asymmetry that injectivity exploits.
+**Lemma** (`at₂`{.Agda}) The second premise is the same statement for the pair of `x'`{.Agda} and `y`{.Agda}. The two equalities differ only in which first component enters the pair, and this is the asymmetry that injectivity exploits.
 <!--zh-->
-路径 `at₂` 是另一条条款的同样陈述：变元 `0` 与 `2` 处的应用的满足等同于 `(x', y)` 属于图的投影事实。两条路径只在对码中输入哪个第一分量上不同，而这正是单射性所利用的不对称。
+**引理** (`at₂`{.Agda}) 第二个前提对 `x'`{.Agda} 与 `y`{.Agda} 的对给出同样的陈述。两个等式只在进入对的第一分量上不同，单射性利用的正是这种不对称。
 <!--ja-->
-パス `at₂` はもう一つの条項についての同じ主張である。変数 `0` と `2` での適用の充足は、対 `(x', y)` のグラフへの所属という射影された事実と等しくなる。二つのパスの違いは、対の符号にどちらの第一成分を入れるかだけで、これこそ単射性が利用する非対称である。
+**補題** (`at₂`{.Agda}) 第二の前提は、`x'`{.Agda} と `y`{.Agda} の対について同じ主張である。二つの等式は対に入る第一成分だけが異なり、単射性が利用するのはこの非対称性である。
 <!--/-->
 
 ```agda
+    at₂ : (y x x' : S)
         → ((x' ∷ x ∷ y ∷ γ) ⊨ appAt (suc (suc (suc f))) zero (suc (suc zero)))
         ≡ (pr (x' .fst) (y .fst) ∈ (lookup f γ) .fst)
-    at₂ y x x' = appAt-adequate (suc (suc (suc f))) zero (suc (suc zero))
-                   (x' ∷ x ∷ y ∷ γ)
-
-  injAt-out : ⟨ γ ⊨ injAt f ⟩
+    at₂ y x x' = appAt-adequate (suc (suc (suc f))) zero (suc (suc zero)) (x' ∷ x ∷ y ∷ γ)
 ```
 
 <!--en-->
-The outward direction `injAt-out` starts from a proof that the formula holds at `γ` and two membership facts `Holds₀ x y` and `Holds₀ x' y`. Instantiating the three quantifiers yields a satisfaction proof of the implication body at the extended environment; the membership facts are then transported along the reverses of `at₁` and `at₂`, turning them into satisfaction proofs of the two antecedent clauses. The final `x .fst ≡ x' .fst` is read off inside the model's equality.
+**Lemma** (`injAt-out`{.Agda}) If `injAt f`{.Agda} is satisfied and the pairs of `x`{.Agda} with `y`{.Agda} and of `x'`{.Agda} with `y`{.Agda} both belong to the graph, then the underlying sets of `x`{.Agda} and `x'`{.Agda} are equal.
 <!--zh-->
-向外的方向 `injAt-out` 从公式在 `γ` 处成立的证明与两个成员关系事实 `Holds₀ x y`、`Holds₀ x' y` 出发。把三个量词实例化，得到含取式体在扩张赋值处的满足证明；再把成员关系事实沿 `at₁`、`at₂` 的反向运输，变成两条前件条款的满足证明。最后的 `x .fst ≡ x' .fst` 在模型的相等中读出。
+**引理** (`injAt-out`{.Agda}) 若 `injAt f`{.Agda} 被满足，且 `x`{.Agda} 与 `y`{.Agda} 的对、`x'`{.Agda} 与 `y`{.Agda} 的对都属于该图，则 `x`{.Agda} 与 `x'`{.Agda} 的[底层]{.gloss}集合相等。
 <!--ja-->
-外向きの `injAt-out` は、論理式が `γ` で成り立つ証明と二つの所属の事実 `Holds₀ x y`、`Holds₀ x' y` から出発する。三つの量化子を具体化すると、拡張された割り当てでの含意の本体の充足証明が得られ、所属の事実を `at₁` と `at₂` の逆向きに輸送して、二つの前件の条項の充足証明に変える。最後の `x .fst ≡ x' .fst` はモデルの等しさの中で読み取る。
+**補題** (`injAt-out`{.Agda}) `injAt f`{.Agda} が充足され、`x`{.Agda} と `y`{.Agda} の対、`x'`{.Agda} と `y`{.Agda} の対がともにグラフに属するなら、`x`{.Agda} と `x'`{.Agda} の基礎となる集合は等しい。
 <!--/-->
 
 ```agda
+  injAt-out : ⟨ γ ⊨ injAt f ⟩♯
             → (y x x' : S) → Holds₀ x y → Holds₀ x' y → x .fst ≡ x' .fst
-  injAt-out h y x x' p q = h y x x'
-    (subst ⟨_⟩ (sym (at₁ y x x')) p) (subst ⟨_⟩ (sym (at₂ y x x')) q)
-
-  injAt-in : ((y x x' : S) → Holds₀ x y → Holds₀ x' y → x .fst ≡ x' .fst)
-           → ⟨ γ ⊨ injAt f ⟩
 ```
 
 <!--en-->
-The inward direction `injAt-in` runs the same transports forward: given the projected injectivity property as a hypothesis on `Holds₀`, it transports the two membership facts along `at₁` and `at₂` themselves to obtain satisfaction of the two antecedents, and the hypothesis then produces the equality the formula's conclusion asks for. Together the two directions say the formula is adequate for injectivity, not stronger and not weaker.
+**Proof** Satisfaction of the three quantifiers is a function, which we apply at `y`{.Agda}, `x`{.Agda} and `x'`{.Agda}. The two memberships are first transported backwards along `at₁`{.Agda} and `at₂`{.Agda} into satisfactions of the two premises. The conclusion is an equation of underlying sets, not of elements of the model.
 <!--zh-->
-向内的方向 `injAt-in` 沿同样的路径正向运输：把投影的单射性质作为关于 `Holds₀` 的假设，沿 `at₁`、`at₂` 本身运输两个成员关系事实，得到两条前件的满足，假设随后给出公式结论所需的等式。两个方向合起来说明：该公式对单射性是充分的，既不强也不弱。
+**证明** 三个量词的满足关系是一个函数，我们把它作用于 `y`{.Agda}、`x`{.Agda}、`x'`{.Agda}。两个成员关系先沿 `at₁`{.Agda} 与 `at₂`{.Agda} 反向传输，变成两个前提的满足关系。结论是[底层]{.gloss}集合的等式，而不是模型元素的等式。
 <!--ja-->
-内向きの `injAt-in` は同じ輸送を順方向に行う。`Holds₀` についての射影された単射性を仮定として与えると、二つの所属の事実を `at₁` と `at₂` そのものに沿って輸送して二つの前件の充足を得、仮定が論理式の結論の求める等しさを出す。二つの方向を合わせて、この論理式が単射性に対して過不足なく妥当であることが分かる。
+**証明** 三つの量化子の充足は関数であり、これを `y`{.Agda}、`x`{.Agda}、`x'`{.Agda} に適用する。二つの帰属関係は、まず `at₁`{.Agda} と `at₂`{.Agda} に沿って逆向きに輸送され、二つの前提の充足になる。結論は基礎となる集合の等式であり、モデルの要素の等式ではない。
+<!--/-->
+
+```agda
+  injAt-out h y x x' p q = h y x x'
+    (subst ⟨_⟩♯ (sym (at₁ y x x')) p) (subst ⟨_⟩♯ (sym (at₂ y x x')) q)
+```
+
+<!--en-->
+**Lemma** (`injAt-in`{.Agda}) Conversely, a function that sends any two memberships with the same output to the equality of the underlying sets of the inputs gives the satisfaction of `injAt f`{.Agda}. Together the two directions say that the formula is adequate for injectivity, neither stronger nor weaker.
+<!--zh-->
+**引理** (`injAt-in`{.Agda}) 反过来，把任何两个输出相同的成员关系送到输入的[底层]{.gloss}集合之等式的函数，给出 `injAt f`{.Agda} 的满足关系。两个方向合起来说明，这条公式对单射性是充分的，既不更强，也不更弱。
+<!--ja-->
+**補題** (`injAt-in`{.Agda}) 逆に、出力が同じ二つの帰属関係を、入力の基礎となる集合の等式に送る関数は、`injAt f`{.Agda} の充足を与える。二つの向きを合わせると、この論理式は単射性に対して妥当であり、強すぎも弱すぎもしないことが分かる。
+<!--/-->
+
+```agda
+  injAt-in : ((y x x' : S) → Holds₀ x y → Holds₀ x' y → x .fst ≡ x' .fst)
+           → ⟨ γ ⊨ injAt f ⟩♯
+```
+
+<!--en-->
+**Proof** This runs the same transports forward. The function `h`{.Agda} is applied to the data, with each external membership carried along `at₁`{.Agda} or `at₂`{.Agda} into the satisfaction that the quantifiers expect.
+<!--zh-->
+**证明** 这是同样的传输向前进行。函数 `h`{.Agda} 作用于这些数据，每个外部成员关系沿 `at₁`{.Agda} 或 `at₂`{.Agda} 传输，变成量词所期待的满足关系。
+<!--ja-->
+**証明** これは同じ輸送を前向きに行うものである。関数 `h`{.Agda} をこれらのデータに適用し、各外側の帰属関係を `at₁`{.Agda} または `at₂`{.Agda} に沿って輸送して、量化子が期待する充足にする。
 <!--/-->
 
 ```agda
   injAt-in h y x x' p q = h y x x'
-    (subst ⟨_⟩ (at₁ y x x') p) (subst ⟨_⟩ (at₂ y x x') q)
+    (subst ⟨_⟩♯ (at₁ y x x') p) (subst ⟨_⟩♯ (at₂ y x x') q)
 ```
+
 </div>
 </details>
 
 <!--en-->
-## Extracting an injection into the model
+## Extracting a function into the model
 
-Assuming a graph is single-valued and has an exact domain, every element of the domain has some image in the graph, but only a merely existing one: domain membership yields a propositional truncation, not a chosen witness. Single-valuedness upgrades the situation. It shows that for a fixed input, the type of pairs consisting of an output and a proof that the pair belongs to the graph is a proposition, and a truncated value can always be eliminated into a proposition. Thus the graph yields a genuine function into the model. Only after the additional injectivity hypothesis is supplied does `toFun-inj` show that this function is injective. This first readback layer keeps values as elements of the carrier, the form used when later proofs still reason about the coded graph.
+Take a graph that is single-valued and has an exact domain. Every element of the domain has a value in the graph, but only as a sheaf existential: membership in the domain does not choose a value. Single-valuedness repairs this. For a fixed input, the type of pairs of an output and a proof that the pair belongs to the graph is a proposition, and a sheaf existential of the unique element of a sheaf is eliminated by [definite description]{.term-ref #definite-description}. The graph thus yields a genuine function into the model, and no value is chosen. Only after injectivity of the graph is also assumed does `toFun-inj`{.Agda} show that this function is injective. This layer keeps the values as elements of the carrier `S`{.Agda}.
+
+The module below takes the graph `F`{.Agda} and the domain `D`{.Agda} as elements of the model, together with two satisfaction hypotheses. The hypothesis `sv`{.Agda} says that the graph at position zero is single-valued, and `dm`{.Agda} says that its domain is the set at position one. Both are judged in the environment `F ∷ D ∷ []`{.Agda}, which lists the graph and the domain in the order the formulas expect.
 <!--zh-->
-## 提取一个取值于模型的单射
+## 提取进入模型的函数
 
-假设图是单值的且有恰当定义域，定义域的每个元素在图中都有某个像，但那只是仅仅存在的像：定义域成员关系给出的是命题截断，而非选定的见证。单值性改变了局面。它表明对一个固定的输入，「一个输出连同该对属于图的证明」构成的类型是命题，而截断的值总能消去到命题中。于是图给出一个真正的、取值在模型中的函数；再假设单射性，便得到真正的单射。这第一层读回把取值保留为载体的元素，是后续证明仍需对编码图作推理时使用的形式。
+取一张单值且定义域恰当的图。定义域的每个元素在图中都有取值，但只是层化存在量化意义下的取值：属于定义域并不挑出一个值。单值性补上了这一点。对固定的输入，由输出和「该对属于图」的证明构成的序对类型是命题，而[层]{.term-ref #sheaf}中唯一元素的层化存在量化，可由[限定摹状词]{.term-ref #definite-description}消去。于是这张图给出一个进入模型的真正的函数，而无需挑选任何值。只有再假设图是单射，`toFun-inj`{.Agda} 才说明这个函数是单射。这一层把取值保留为载体 `S`{.Agda} 的元素。
+
+下面的模块以模型的元素 `F`{.Agda} 为图、`D`{.Agda} 为定义域，并带有两个满足关系的假设。假设 `sv`{.Agda} 说位置零处的图是单值的，`dm`{.Agda} 说它的定义域是位置一处的集合。两者都在环境 `F ∷ D ∷ []`{.Agda} 中判断，该环境按公式期待的次序列出图和定义域。
 <!--ja-->
-## モデルに値を取る単射を取り出す
+## モデルへの関数の取り出し
 
-グラフが一価でちょうどの定義域を持つと仮定すると、定義域の各要素はグラフの中に何らかの像を持つが、それはもっぱら存在するだけの像である。定義域への所属が与えるのは命題の切り詰めであって、選ばれた証人ではない。一価性がこの状況を変える。入力を固定すると、「出力と、その対がグラフに属する証明」の組の型が命題であることが示され、切り詰められた値はいつでも命題へ消去できる。したがってグラフはモデルに値を取る本物の関数を与え、単射性まで仮定すれば本物の単射になる。この第一の読み戻しは値を台の要素のまま保つ形で、後の証明がコード化されたグラフを参照し続けるときに使われる。
-<!--/-->
+一価で定義域が正確なグラフをとる。定義域の各要素はグラフに値をもつが、それは層化存在量化としてにすぎない。定義域に属することは値を選ぶわけではない。一価性がこれを補う。固定した入力について、出力と「その対がグラフに属する」ことの証明との対の型は命題であり、[層]{.term-ref #sheaf}の一意な元の層化存在量化は[確定記述]{.term-ref #definite-description}によって除去できる。こうしてグラフはモデルへの真の関数を与え、どの値も選ばれない。グラフがさらに単射であると仮定して初めて、`toFun-inj`{.Agda} がこの関数の単射性を示す。この段階では、値を台 `S`{.Agda} の要素として保つ。
 
-<!--en-->
-The section takes the graph `F` and the domain `D` as model elements, together with the two satisfaction hypotheses: single-valuedness of the graph at variable zero, and the exact-domain clause saying that every element of `D` has a value under `F`. The environment `γ` packages them in the fixed order the satisfaction judgments expect.
-<!--zh-->
-本节把图 `F` 与定义域 `D` 作为模型元素，连同两个满足假设：变元零处图的单值性，以及断言 `D` 的每个元素在 `F` 下有取值的恰当定义域条款。环境 `γ` 按满足判断所期望的固定顺序把它们打包。
-<!--ja-->
-この節は、グラフ `F` と定義域 `D` を模型の要素として、二つの充足の仮定とともに取る。変数ゼロでのグラフの一価性と、`D` のすべての要素が `F` の下で値を持つと言うちょうどの定義域の条項である。環境 `γ` はそれらを、充足の判断が期待する固定の順序でまとめる。
+次のモジュールは、モデルの要素 `F`{.Agda} をグラフ、`D`{.Agda} を定義域としてとり、二つの充足の仮定を伴う。仮定 `sv`{.Agda} は位置零のグラフが一価であることを述べ、`dm`{.Agda} はその定義域が位置一の集合であることを述べる。どちらも環境 `F ∷ D ∷ []`{.Agda} で判断される。この環境は、論理式が期待する順にグラフと定義域を並べる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Extract (F D : S)
-               (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩)
-               (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩) where
+               (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
+               (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
+
+<!--en-->
+**Definition** (`γ`{.Agda}) The environment `γ`{.Agda} lists the graph and the domain, so that position zero is `F`{.Agda} and position one is `D`{.Agda}.
+<!--zh-->
+**定义** (`γ`{.Agda}) 环境 `γ`{.Agda} 依次列出图和定义域，所以位置零是 `F`{.Agda}，位置一是 `D`{.Agda}。
+<!--ja-->
+**定義** (`γ`{.Agda}) 環境 `γ`{.Agda} はグラフと定義域をこの順に並べるので、位置零は `F`{.Agda}、位置一は `D`{.Agda} である。
+<!--/-->
 
 ```agda
   γ : Vec S 2
@@ -258,99 +245,174 @@ module Extract (F D : S)
 ```
 
 <!--en-->
-`Holds x y` is the projected membership of the pair of underlying sets in the underlying graph. The fiber `Fib x` pairs an output `y` with such a proof; it is the type whose elements are candidate values of the graph at `x`, each carrying its own certificate that it really is a value.
+**Construction** (`Holds`{.Agda} `Fib`{.Agda})
+
+- `Holds`{.Agda} is the projected fact: `Holds x y`{.Agda} says that the Kuratowski pair of the underlying sets of `x`{.Agda} and `y`{.Agda} belongs to the underlying set of the graph `F`{.Agda}.
+- `Fib`{.Agda} is the type of candidate values: `Fib x`{.Agda} consists of pairs of an output `y`{.Agda} and a proof of `Holds x y`{.Agda}, each carrying a certificate that it really is a value of the graph at `x`{.Agda}.
 <!--zh-->
-`Holds x y` 是底层对属于底层图的投影成员关系。原像 `Fib x` 把一个输出 `y` 与这样的证明配成一对；它的元素就是图在 `x` 处的候选值，每个候选都带着「它确实是取值」的证书。
+**构造** (`Holds`{.Agda} `Fib`{.Agda})
+
+- `Holds`{.Agda} 是投影后的事实：`Holds x y`{.Agda} 说 `x`{.Agda} 与 `y`{.Agda} 的[底层]{.gloss}集合所成的 Kuratowski 有序对属于图 `F`{.Agda} 的[底层]{.gloss}集合。
+- `Fib`{.Agda} 是候选取值的类型：`Fib x`{.Agda} 由输出 `y`{.Agda} 和 `Holds x y`{.Agda} 的证明构成的序对组成，每个都带有「它确实是图在 `x`{.Agda} 处的取值」的证书。
 <!--ja-->
-`Holds x y` は、底の対が底のグラフに属すという射影された所属である。ファイバー `Fib x` は出力 `y` にこの証明を添えた組で、その要素はグラフが `x` で取る候補の値であり、それぞれが本当に値であることの証明書を伴う。
+**構成** (`Holds`{.Agda} `Fib`{.Agda})
+
+- `Holds`{.Agda} は射影された事実であり、`Holds x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の基礎となる集合の Kuratowski 順序対がグラフ `F`{.Agda} の基礎となる集合に属することを述べる。
+- `Fib`{.Agda} は値の候補の型であり、`Fib x`{.Agda} は出力 `y`{.Agda} と `Holds x y`{.Agda} の証明との対からなる。各対は、それが `x`{.Agda} でのグラフの値であることの証明書を伴う。
 <!--/-->
 
 ```agda
   Holds : S → S → Type (ℓ-suc ℓ)
-  Holds x y = ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
+  Holds x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
 
   Fib : S → Type (ℓ-suc ℓ)
   Fib x = Σ[ y ∶ S ] Holds x y
-
-  isPropFib : (x : S) → isProp (Fib x)
 ```
 
 <!--en-->
-To prove `Fib x` proposition-valued, compare `(y,p)` and `(y′,q)`. Single-valuedness supplies the path `y .fst ≡ y′ .fst`. The inner `Σ≡Prop` lifts this path to `y ≡ y′` because the second component of an element of `S`, its `isL` certificate, is a proposition. The outer `Σ≡Prop` then lifts that equality to the two elements of `Fib x` because graph-membership proofs are propositions. These are two distinct proof-irrelevance steps; neither says that equality of ambient sets follows merely from constructibility.
+**Lemma** (`unique`{.Agda}) Two values of the graph at the same input are equal as elements of `S`{.Agda}.
 <!--zh-->
-要证明 `Fib x` 是命题，比较 `(y,p)` 与 `(y′,q)`。单值性先给出路径 `y .fst ≡ y′ .fst`。内层 `Σ≡Prop` 利用 `S` 元素的第二分量即 `isL` 证书为命题，把该路径提升为 `y ≡ y′`；外层 `Σ≡Prop` 再利用图成员关系证明为命题，把这一相等提升为 `Fib x` 的两个元素相等。这是两个不同的证明无关性步骤，并不是说周遭集合的相等仅由可构造性推出。
+**引理** (`unique`{.Agda}) 图在同一输入处的两个取值，作为 `S`{.Agda} 的元素相等。
 <!--ja-->
-`Fib x` が命題であることを示すには、`(y,p)` と `(y′,q)` を比較する。一価性からまずパス `y .fst ≡ y′ .fst` が得られる。内側の `Σ≡Prop` は、`S` の要素の第二成分である `isL` の証明が命題であることを使い、このパスを `y ≡ y′` へ持ち上げる。外側の `Σ≡Prop` は、グラフ所属の証明が命題であることを使い、その等しさを `Fib x` の二要素の等しさへ持ち上げる。これは別々の二つの証明無関係性の段階であり、周囲の集合の等しさが構成可能性だけから従うという意味ではない。
+**補題** (`unique`{.Agda}) 同じ入力でのグラフの二つの値は、`S`{.Agda} の要素として等しい。
 <!--/-->
 
 ```agda
-  isPropFib x (y , p) (y' , q) =
-    Σ≡Prop (λ w → (pr (x .fst) (w .fst) ∈ F .fst) .snd)
-      (Σ≡Prop (λ z → (isL z) .snd) (svAt-out zero γ sv x y y' p q))
-
-  toVal : (x : S) → ∥ Fib x ∥₁ → Fib x
-  toVal x = rec₁ (isPropFib x) (λ z → z)
+  private
+    unique : (x y y' : S) → Holds x y → Holds x y' → y ≡ y'
 ```
 
 <!--en-->
-Because `Fib x` is a proposition, `toVal` can eliminate the truncated existence of a value, `∥ Fib x ∥₁`, into an actual fiber. This is the one place where a choice could seem to be hiding, and it is not: propositional truncation eliminates into any proposition-valued target, so no law of excluded middle and no selection of a canonical representative is needed. The domain `Dom` then packages an input with the projected proof that it belongs to `D`, and `fib` feeds each input's truncated image, obtained from `domAt-in`, through `toVal`.
+**Proof** Single-valuedness, through `svAt-out`{.Agda}, equates the underlying sets of the two values. An element of `S`{.Agda} is a set together with its certificate `isL`{.Agda}, which is a proposition, so `Σ≡Prop`{.Agda} lifts this equation to an equation of elements. Constructibility adds nothing to an element beyond its underlying set.
 <!--zh-->
-由于 `Fib x` 是命题，`toVal` 能把取值的截断存在 `∥ Fib x ∥₁` 消去为实际的原像。选择似乎藏在这里，其实没有：命题截断可以消去到任何命题值的目标，既不需要排中律也不需要选典范代表。定义域 `Dom` 把输入与其属于 `D` 的投影证明打包，`fib` 把由 `domAt-in` 得到的每个输入的截断像送入 `toVal`。
+**证明** 单值性经 `svAt-out`{.Agda} 使两个取值的[底层]{.gloss}集合相等。`S`{.Agda} 的元素是一个集合连同它的证书 `isL`{.Agda}，而证书是命题，所以 `Σ≡Prop`{.Agda} 把这个等式提升为元素的等式。可构造性并不在元素的[底层]{.gloss}集合之外添加任何东西。
 <!--ja-->
-`Fib x` が命題なので、`toVal` は値の切り詰められた存在 `∥ Fib x ∥₁` を実際のファイバーへ消去できる。選択がここに隠れていそうで、そうではない。命題の切り詰めは命題値の任意の対象へ消去できるので、排中律も代表的な元の選出も要らない。定義域 `Dom` は入力に `D` への所属の射影された証明を添えてまとめ、`fib` は `domAt-in` から得た各入力の切り詰められた像を `toVal` に通す。
+**証明** 一価性が `svAt-out`{.Agda} を通して二つの値の基礎となる集合を等しくする。`S`{.Agda} の要素は集合とその証明書 `isL`{.Agda} の対であり、証明書は命題なので、`Σ≡Prop`{.Agda} がこの等式を要素の等式へ持ち上げる。構成可能性は、要素に基礎となる集合以上のものを加えない。
+<!--/-->
+
+```agda
+    unique x y y' p q = Σ≡Prop (λ z → (isL z) .snd) (svAt-out zero γ sv x y y' p q)
+```
+
+<!--en-->
+**Lemma** (`toVal`{.Agda}) A sheaf existential of a candidate value yields a candidate value.
+<!--zh-->
+**引理** (`toVal`{.Agda}) 候选取值的层化存在量化，给出一个候选取值。
+<!--ja-->
+**補題** (`toVal`{.Agda}) 値の候補の層化存在量化は、値の候補を与える。
+<!--/-->
+
+```agda
+  toVal : (x : S) → ∥ Fib x ∥♯[ ℓ ] → Fib x
+```
+
+<!--en-->
+**Proof** This is the extraction `extract`{.Agda}, applied to the carrier of the constructible universe, which is a sheaf by `isSheafL`{.Agda}. The property is membership of the pair in the graph. Its values are null propositions, because membership is a truth value, and the uniqueness is `unique x`{.Agda}. No value is chosen: the sheaf existential is eliminated by the uniqueness itself.
+<!--zh-->
+**证明** 这是对可构造宇宙的载体应用提取 `extract`{.Agda}，由 `isSheafL`{.Agda} 知该载体是[层]{.term-ref #sheaf}。所用性质是「该对属于图」，它的值是零化命题，因为成员关系是真值，而唯一性就是 `unique x`{.Agda}。这里没有挑选任何值：层化存在量化靠唯一性本身消去。
+<!--ja-->
+**証明** これは、構成可能宇宙の台に取り出し `extract`{.Agda} を適用したものであり、台は `isSheafL`{.Agda} によって層である。用いる性質は「対がグラフに属する」ことである。帰属は真理値なので、その値は零化命題であり、一意性は `unique x`{.Agda} である。どの値も選ばれない。層化存在量化は一意性そのものによって除去される。
+<!--/-->
+
+```agda
+  toVal x = extract isSheafL (λ y → (pr (x .fst) (y .fst) ∈ F .fst) .fst)
+    (λ y → (pr (x .fst) (y .fst) ∈ F .fst) .snd) (unique x)
+```
+
+<!--en-->
+**Definition** (`Dom`{.Agda}) The domain entries are the pairs of an element `x`{.Agda} of `S`{.Agda} and a proof that the underlying set of `x`{.Agda} belongs to `D`{.Agda}.
+<!--zh-->
+**定义** (`Dom`{.Agda}) 定义域的项是这样的序对：`S`{.Agda} 的元素 `x`{.Agda}，以及 `x`{.Agda} 的[底层]{.gloss}集合属于 `D`{.Agda} 的证明。
+<!--ja-->
+**定義** (`Dom`{.Agda}) 定義域の項目は、`S`{.Agda} の要素 `x`{.Agda} と、`x`{.Agda} の基礎となる集合が `D`{.Agda} に属することの証明との対である。
 <!--/-->
 
 ```agda
   Dom : Type (ℓ-suc ℓ)
-  Dom = Σ[ x ∶ S ] ⟨ x .fst ∈ D .fst ⟩
-
-  fib : (u : Dom) → Fib (u .fst)
-  fib (x , m) = toVal x (domAt-in zero (suc zero) γ dm x m)
-
-  toFun : Dom → S
+  Dom = Σ[ x ∶ S ] (x .fst ∈ᵗ D .fst)
 ```
 
 <!--en-->
-The function `toFun` sends a domain entry to the output `y : S` in its unique fiber. It discards only the accompanying graph-membership proof; the output remains a model element and therefore retains its constructibility certificate. The theorem `toFun-graph` recovers exactly that discarded membership evidence as the second component of the fiber.
+**Lemma** (`fib`{.Agda}) Every domain entry `u`{.Agda} has a value. The exact-domain hypothesis, through `domAt-in`{.Agda}, turns the membership of `u`{.Agda} in `D`{.Agda} into a sheaf existential of a value, and `toVal`{.Agda} removes the existential.
 <!--zh-->
-函数 `toFun` 把定义域元素送到其唯一原像中的输出 `y : S`。它只舍去随附的图成员关系证明；输出仍是模型元素，因此保留其可构造性证书。定理 `toFun-graph` 恰把这份被舍去的成员关系证据作为原像的第二分量取回。
+**引理** (`fib`{.Agda}) 定义域的每一项 `u`{.Agda} 都有取值。定义域恰当的假设经 `domAt-in`{.Agda}，把 `u`{.Agda} 属于 `D`{.Agda} 变成取值的层化存在量化，再由 `toVal`{.Agda} 消去这个存在量化。
 <!--ja-->
-関数 `toFun` は定義域の要素を、その一意なファイバーに含まれる出力 `y : S` へ送る。捨てるのは付随するグラフ所属の証明だけで、出力はモデルの要素のままなので構成可能性の証明書を保持する。定理 `toFun-graph` は、捨てた所属の証拠をファイバーの第二成分として取り出す。
+**補題** (`fib`{.Agda}) 定義域の各項目 `u`{.Agda} は値をもつ。定義域が正確であるという仮定が `domAt-in`{.Agda} を通して、`u`{.Agda} が `D`{.Agda} に属することを値の層化存在量化に変え、`toVal`{.Agda} がその存在量化を除去する。
 <!--/-->
 
 ```agda
+  fib : (u : Dom) → Fib (u .fst)
+  fib u = toVal (u .fst) (domAt-in zero (suc zero) γ dm (u .fst) (u .snd))
+```
+
+<!--en-->
+**Construction** (`toFun`{.Agda} `toFun-graph`{.Agda})
+
+- `toFun`{.Agda} sends a domain entry to the output in its fiber. It discards only the accompanying proof of graph membership, so the output remains an element of `S`{.Agda} and keeps its certificate of constructibility.
+- `toFun-graph`{.Agda} recovers exactly the discarded evidence: the entry and its image are related by `Holds`{.Agda}.
+<!--zh-->
+**构造** (`toFun`{.Agda} `toFun-graph`{.Agda})
+
+- `toFun`{.Agda} 把定义域的一项送到它的纤维中的输出。它只丢掉随附的图成员关系证明，所以输出仍是 `S`{.Agda} 的元素，并保有可构造性的证书。
+- `toFun-graph`{.Agda} 恰好找回被丢掉的证据：这一项与它的像由 `Holds`{.Agda} 相联系。
+<!--ja-->
+**構成** (`toFun`{.Agda} `toFun-graph`{.Agda})
+
+- `toFun`{.Agda} は定義域の項目を、そのファイバーの出力へ送る。捨てるのはグラフへの帰属に付随する証明だけであり、出力は `S`{.Agda} の要素のままで、構成可能性の証明書を保つ。
+- `toFun-graph`{.Agda} は捨てられた証拠をそのまま取り戻す。項目とその像は `Holds`{.Agda} で結ばれる。
+<!--/-->
+
+```agda
+  toFun : Dom → S
   toFun u = (fib u) .fst
 
   toFun-graph : (u : Dom) → Holds (u .fst) (toFun u)
   toFun-graph u = (fib u) .snd
 ```
 
+<!--en-->
+With injectivity of the graph also assumed, equal images force equal inputs. The module below fixes the hypothesis `ij`{.Agda} that the graph at position zero is injective in the environment `γ`{.Agda}.
+<!--zh-->
+再假设图是单射，则相等的像迫使输入相等。下面的模块固定假设 `ij`{.Agda}：位置零处的图在环境 `γ`{.Agda} 中是单射。
+<!--ja-->
+グラフが単射であることをさらに仮定すると、像が等しければ入力も等しい。次のモジュールは、位置零のグラフが環境 `γ`{.Agda} で単射であるという仮定 `ij`{.Agda} を固定する。
+<!--/-->
+
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module _ (ij : ⟨ γ ⊨ injAt zero ⟩) where
+  module _ (ij : ⟨ γ ⊨ injAt zero ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Lemma** (`toFun-inj`{.Agda}) If the underlying sets of `toFun u`{.Agda} and `toFun v`{.Agda} agree, then so do the underlying sets of the two inputs. The statement is on the first projections of the entries of `Dom`{.Agda}, the form in which one compares elements of the domain.
+<!--zh-->
+**引理** (`toFun-inj`{.Agda}) 若 `toFun u`{.Agda} 与 `toFun v`{.Agda} 的[底层]{.gloss}集合一致，则两个输入的[底层]{.gloss}集合也一致。该陈述针对 `Dom`{.Agda} 各项的第一投影，这是比较定义域元素时用的形式。
+<!--ja-->
+**補題** (`toFun-inj`{.Agda}) `toFun u`{.Agda} と `toFun v`{.Agda} の基礎となる集合が一致するなら、二つの入力の基礎となる集合も一致する。主張は `Dom`{.Agda} の項目の第一射影についてのもので、定義域の要素を比べるときの形である。
+<!--/-->
+
 ```agda
     toFun-inj : (u v : Dom) → (toFun u) .fst ≡ (toFun v) .fst
+              → (u .fst) .fst ≡ (v .fst) .fst
 ```
 
 <!--en-->
-With injectivity of the graph also assumed, `toFun-inj` turns equality of outputs into equality of inputs. If the underlying sets of `toFun u` and `toFun v` agree, the graph equation of `u` is transported along that path so that both entries speak about the same output, namely `toFun v`; `injAt-out` then compares the two inputs and returns the equality of the first components of `u .fst` and `v .fst`. The result is stated on projected first components, the form in which downstream cardinal arguments compare elements of `Dom`.
+**Proof** Let `e`{.Agda} be the given equation of outputs. Transport the graph membership `toFun-graph u`{.Agda} along `e`{.Agda}, so that both entries speak about the same output `toFun v`{.Agda}. Then `injAt-out`{.Agda}, applied at that output and at the two inputs, compares the inputs and returns the equation of their underlying sets.
 <!--zh-->
-再假设图的单射性，`toFun-inj` 把输出的相等变成输入的相等。若 `toFun u` 与 `toFun v` 的底层集合相等，就把 `u` 的图等式沿该路径运输，使两条目都谈及同一个输出即 `toFun v`；`injAt-out` 随后比较两个输入，给出 `u .fst` 与 `v .fst` 的第一分量之相等。结论是对投影后的第一分量陈述的，下游基数论证比较 `Dom` 的元素时用的正是这一形式。
+**证明** 设 `e`{.Agda} 是给定的输出之间的等式。把图成员关系 `toFun-graph u`{.Agda} 沿 `e`{.Agda} 传输，这样两项谈论的是同一个输出 `toFun v`{.Agda}。然后在该输出和两个输入处应用 `injAt-out`{.Agda}，比较输入，得到它们[底层]{.gloss}集合的等式。
 <!--ja-->
-グラフの単射性まで仮定すると、`toFun-inj` は値の等しさを引数の等しさに変える。`toFun u` と `toFun v` の底の集合が等しければ、`u` のグラフの等式をそのパスに沿って輸送して、両方の項目が同じ値、すなわち `toFun v` について語るようにし、`injAt-out` が二つの引数を比較して `u .fst` と `v .fst` の第一成分の等しさを返す。結果は射影された第一成分について述べられ、後続の基数論が `Dom` の要素を比較するときの形である。
+**証明** `e`{.Agda} を与えられた出力の等式とする。グラフへの帰属 `toFun-graph u`{.Agda} を `e`{.Agda} に沿って輸送すると、二つの項目は同じ出力 `toFun v`{.Agda} について述べることになる。そのうえで、その出力と二つの入力に `injAt-out`{.Agda} を適用して入力を比べ、基礎となる集合の等式を得る。
 <!--/-->
 
 ```agda
-              → (u .fst) .fst ≡ (v .fst) .fst
     toFun-inj u v e = injAt-out zero γ ij (toFun v) (u .fst) (v .fst)
-      (subst (λ w → ⟨ pr ((u .fst) .fst) w ∈ F .fst ⟩) e (toFun-graph u))
+      (subst (λ w → pr ((u .fst) .fst) w ∈ᵗ F .fst) e (toFun-graph u))
       (toFun-graph v)
 ```
+
 </div>
 </details>
 
@@ -358,116 +420,141 @@ With injectivity of the graph also assumed, `toFun-inj` turns equality of output
 </details>
 
 <!--en-->
-## Restricting to the small carriers
+## Restricting to the small presentations
 
-The injection `toFun` acts on pairs of a model element and a membership proof, a carrier that cardinal arguments cannot count. The final step replaces both endpoints by the canonical small presentations: the domain becomes the index type of `D`, and the range becomes the index type of a set `C` supplied by the caller, which need only prove that every value of the graph lies in `C`. The graph clauses, single-valuedness, exact domain and injectivity, are all assumed here at once. What the presentation layer contributes is explicitness: membership in `D` and in `C` can be read off from indices and back, because the canonical embedding has proposition-valued fibers.
+The function `toFun`{.Agda} acts on domain entries, which are pairs of an element of the model and a membership proof, and lives at level `ℓ-suc ℓ`{.Agda}. A counting argument needs a map between types at level `ℓ`{.Agda}. The final step therefore replaces both endpoints by canonical presentations: the domain becomes the index type `⟪ D .fst ⟫`{.Agda} of `D`{.Agda}, and the range becomes the index type `⟪ C .fst ⟫`{.Agda} of a set `C`{.Agda} supplied by the caller. These presentations are the small types of sets, and they are where Ω♯-resizing enters, through the parameter `Ω♯r`{.Agda} of the imported chapters.
+
+The parameters name three constructible sets: the graph `F`{.Agda}, the domain `D`{.Agda} and the range `C`{.Agda}. The hypotheses `sv`{.Agda}, `dm`{.Agda} and `ij`{.Agda} are the satisfaction statements that `Extract`{.Agda} and `toFun-inj`{.Agda} consumed. The last hypothesis `ran`{.Agda} is new: whenever the pair of `x`{.Agda} and `y`{.Agda} belongs to the graph, the underlying set of `y`{.Agda} belongs to `C`{.Agda}. This is a range restriction stated on the caller's side, so the module never assumes that the graph was built with a particular range.
 <!--zh-->
-## 限制到小载体
+## 限制到小的呈现
 
-函数 `toFun` 作用在「模型元素连同成员关系证明」的对上，这样的载体无法用于基数计数。最后一步把两端都换成典范的小呈现：定义域换成 `D` 的索引类型，值域换成调用方提供的集合 `C` 的索引类型，调用方只需证明图的每个取值都落在 `C` 中。图的三个条款，单值性、恰当定义域与单射性，在此一并假设。呈现层的贡献在于显式性：因为典范嵌入有命题值的原像，属于 `D` 或 `C` 都能从索引读出，也能读回索引。
+函数 `toFun`{.Agda} 作用在定义域的项上，这些项是模型的元素与成员关系证明的序对，处于等级 `ℓ-suc ℓ`{.Agda}。计数论证需要的是等级 `ℓ`{.Agda} 的类型之间的映射。所以最后一步把两个端点都换成典范呈现：定义域换成 `D`{.Agda} 的指标类型 `⟪ D .fst ⟫`{.Agda}，值域换成调用者给出的集合 `C`{.Agda} 的指标类型 `⟪ C .fst ⟫`{.Agda}。这些呈现是集合的小类型，Ω♯ 降级正是通过被导入各章的参数 `Ω♯r`{.Agda} 在此起作用。
+
+参数命名了三个可构造集合：图 `F`{.Agda}、定义域 `D`{.Agda} 和值域 `C`{.Agda}。假设 `sv`{.Agda}、`dm`{.Agda}、`ij`{.Agda} 就是 `Extract`{.Agda} 与 `toFun-inj`{.Agda} 所用的满足关系陈述。最后的假设 `ran`{.Agda} 是新的：只要 `x`{.Agda} 与 `y`{.Agda} 的对属于该图，`y`{.Agda} 的[底层]{.gloss}集合就属于 `C`{.Agda}。这是在调用者一侧陈述的值域限制，所以本模块从不假设图是按某个特定值域构造的。
 <!--ja-->
-## 小さな台に制限する
+## 小さな提示への制限
 
-関数 `toFun` は「模型の要素と所属の証明」の対に作用するが、この台は基数の議論で数えることができない。最後の段階では両端を標準的な小さな提示に置き換える。定義域は `D` のインデックス型に、値域は呼び出し側が指定する集合 `C` のインデックス型になり、呼び出し側はグラフのどの値も `C` に属すことを証明するだけで済む。グラフの三つの条項、一価性、ちょうどの定義域、単射性は、ここでまとめて仮定する。提示の層がもたらすのは明示性である。標準的な埋め込みのファイバーが命題値であるため、`D` や `C` への所属はインデックスから読み出せ、インデックスへ読み戻せる。
-<!--/-->
+関数 `toFun`{.Agda} は定義域の項目に作用する。項目はモデルの要素と帰属の証明の対であり、レベル `ℓ-suc ℓ`{.Agda} にある。数え上げの議論が必要とするのは、レベル `ℓ`{.Agda} の型の間の写像である。そこで最後の段階は、両端を正準な提示に置き換える。定義域は `D`{.Agda} の添字の型 `⟪ D .fst ⟫`{.Agda} になり、値域は呼び出す側が与える集合 `C`{.Agda} の添字の型 `⟪ C .fst ⟫`{.Agda} になる。これらの提示は集合の小さな型であり、Ω♯ リサイズはインポートされる各章の引数 `Ω♯r`{.Agda} を通してここで働く。
 
-<!--en-->
-The parameters name the three constructible sets at play: the graph `F`, the domain `D`, and the range `C`. The first three hypotheses are exactly the satisfaction statements that Extract and toFun-inj consumed. The last, `ran`, is new: for any input `x` and value `y` with the pair `(x, y)` in the graph, it certifies that the underlying set of `y` belongs to the underlying set of `C`. This is a range restriction stated as a hypothesis on the caller's side, so the section itself never assumes that the graph was built with a particular range.
-<!--zh-->
-参数点名了起作用的三个可构造集合：图 `F`、定义域 `D` 与值域 `C`。前三个假设正是 Extract 与 toFun-inj 所用的满足陈述。最后一条 `ran` 是新的：对任意输入 `x` 与使 `(x, y)` 属于图的取值 `y`，它证书化 `y` 的底层集合属于 `C` 的底层集合。这是作为调用方假设陈述的取值限制，因此本节本身从不假设图是以某个特定值域造出的。
-<!--ja-->
-パラメータは、ここで働く三つの構成可能集合、グラフ `F`、定義域 `D`、値域 `C` を名指す。最初の三つの仮定は、Extract と toFun-inj が使った充足の主張そのものである。最後の `ran` が新しいもので、入力 `x` と、対 `(x, y)` がグラフに属すような値 `y` に対して、`y` の底の集合が `C` の底の集合に属すことを証明書として与える。これは値域の制限を呼び出し側の仮定として述べたもので、この節自身はグラフが特定の値域を持って作られたと仮定しない。
+引数は三つの構成可能集合に名前を与える。グラフ `F`{.Agda}、定義域 `D`{.Agda}、値域 `C`{.Agda} である。仮定 `sv`{.Agda}、`dm`{.Agda}、`ij`{.Agda} は、`Extract`{.Agda} と `toFun-inj`{.Agda} が使った充足の主張である。最後の仮定 `ran`{.Agda} は新しい。`x`{.Agda} と `y`{.Agda} の対がグラフに属するなら、`y`{.Agda} の基礎となる集合は `C`{.Agda} に属する。これは呼び出す側で述べる値域の制限であり、グラフが特定の値域で作られたことをこのモジュールは仮定しない。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Small (F D C : S)
-             (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩)
-             (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩)
-             (ij : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩)
-             (ran : (x y : S) → ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩
-                  → ⟨ y .fst ∈ C .fst ⟩) where
+             (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
+             (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
+             (ij : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩♯)
+             (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ C .fst) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-Under the single-valuedness and exact-domain hypotheses, `Extract` supplies the unique graph value for each domain member. To compare this construction with the small presentation, `toS` turns an index `m` of the canonical presentation of `D` into a model element. The first component is the presented set itself; the second is its constructibility certificate, obtained by `isL-trans` from the explicit membership `member (D .fst) m` and the certificate that `D` itself is constructible. Transitivity is exactly the principle needed: a member of a constructible set is constructible.
+Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} supplies the unique value at each domain entry. The module `E`{.Agda} is that instance, with its `Dom`{.Agda}, `toFun`{.Agda}, `toFun-graph`{.Agda} and `toFun-inj`{.Agda}.
 <!--zh-->
-内层模块以 `F`、`D` 与前两个满足证明重新打开 Extract，于是上一节的所有构造都以带前缀的名字可用。接着 `toS` 把 `D` 的典范呈现的一个索引 `m` 变成模型元素。第一分量就是被呈现的集合本身；第二分量是其可构造性证书，由 `isL-trans` 从显式成员关系 `member (D .fst) m` 与 `D` 自身可构造的证书得出。传递性正是所需的原理：可构造集合的元素是可构造的。
+在单值性与定义域恰当的假设下，`Extract`{.Agda} 给出定义域每一项处的唯一取值。模块 `E`{.Agda} 就是这个实例，带有它的 `Dom`{.Agda}、`toFun`{.Agda}、`toFun-graph`{.Agda} 与 `toFun-inj`{.Agda}。
 <!--ja-->
-内側のモジュールは、`F` と `D` と先の二つの充足の証明で Extract を改めて開くので、前節の構成はすべて接頭辞付きの名前で使える。そして `toS` は `D` の標準的な提示のインデックス `m` を模型の要素に変える。第一成分は提示された集合そのものであり、第二成分はその構成可能性の証明書で、`isL-trans` により、明示的な所属 `member (D .fst) m` と `D` 自身が構成可能である証明書から得られる。推移性はまさに必要な原理である。構成可能集合の要素は構成可能である。
+一価性と定義域が正確であるという仮定のもとで、`Extract`{.Agda} は定義域の各項目での唯一の値を与える。モジュール `E`{.Agda} はその具体化であり、`Dom`{.Agda}、`toFun`{.Agda}、`toFun-graph`{.Agda}、`toFun-inj`{.Agda} を備える。
 <!--/-->
 
 ```agda
   module E = Extract F D sv dm
+```
 
+<!--en-->
+**Construction** (`toS`{.Agda}) An index `m`{.Agda} of the presentation of `D`{.Agda} names the set `⟪ D .fst ⟫↪ m`{.Agda} of the hierarchy. To make it an element of `S`{.Agda}, we need its certificate of constructibility. It comes from `isL-trans`{.Agda}, applied to the explicit membership `member (D .fst) m`{.Agda} and the certificate of `D`{.Agda} itself, because a member of a constructible set is constructible.
+<!--zh-->
+**构造** (`toS`{.Agda}) `D`{.Agda} 的呈现的指标 `m`{.Agda} 命名[层级]{.term-ref #hierarchy}的集合 `⟪ D .fst ⟫↪ m`{.Agda}。要使它成为 `S`{.Agda} 的元素，还需要它可构造的证书。证书来自 `isL-trans`{.Agda}，作用于明确的成员关系 `member (D .fst) m`{.Agda} 和 `D`{.Agda} 自身的证书，因为可构造集合的成员仍是可构造的。
+<!--ja-->
+**構成** (`toS`{.Agda}) `D`{.Agda} の提示の添字 `m`{.Agda} は、階層の集合 `⟪ D .fst ⟫↪ m`{.Agda} を名指す。これを `S`{.Agda} の要素にするには、構成可能性の証明書が必要である。それは、明示的な帰属 `member (D .fst) m`{.Agda} と `D`{.Agda} 自身の証明書に `isL-trans`{.Agda} を適用して得られる。構成可能集合の要素は構成可能だからである。
+<!--/-->
+
+```agda
   toS : ⟪ D .fst ⟫ → S
   toS m = ⟪ D .fst ⟫↪ m
         , isL-trans {x = D .fst} {y = ⟪ D .fst ⟫↪ m} (member (D .fst) m) (D .snd)
 ```
 
 <!--en-->
-Each small index must also be seen as a member of the domain in Extract's sense, and `at` supplies that pair: the model element `toS m` together with the explicit membership proof `member (D .fst) m`. Feeding `at m` to the graph through `E.toFun` produces a value, and the range hypothesis certifies that this value belongs to `C`. Because the membership `⟪ C .fst ⟫↪ k ≡ (E.toFun (at m)) .fst` in the canonical presentation is a fiber of an embedding with proposition-valued fibers, `fiber` returns an actual index `k` together with a path, not merely the truncated existence of one.
+**Construction** (`at`{.Agda}) Each index is also a domain entry in the sense of `Extract`{.Agda}: the element `toS m`{.Agda} of the model together with the membership proof `member (D .fst) m`{.Agda}.
 <!--zh-->
-每个小索引还须被看作 Extract 意义下定义域的元素，`at` 提供这一对：模型元素 `toS m` 连同显式成员关系证明 `member (D .fst) m`。把 `at m` 经 `E.toFun` 喂给图得到一个取值，取值假设证书化该值属于 `C`。由于典范呈现中的成员关系 `⟪ C .fst ⟫↪ k ≡ (E.toFun (at m)) .fst` 是具有命题值原像的嵌入的原像，`fiber` 返回的是实际的索引 `k` 连同一条路径，而非仅仅是截断的存在。
+**构造** (`at`{.Agda}) 每个指标同时也是 `Extract`{.Agda} 意义下定义域的一项：模型的元素 `toS m`{.Agda} 连同成员关系证明 `member (D .fst) m`{.Agda}。
 <!--ja-->
-各小さなインデックスは、Extract の意味でも定義域の要素と見なされねばならず、`at` がその組を与える。模型の要素 `toS m` と明示的な所属の証明 `member (D .fst) m` である。`at m` を `E.toFun` でグラフに通すと値が得られ、値域の仮定がこの値が `C` に属すことを証明する。標準的な提示での所属 `⟪ C .fst ⟫↪ k ≡ (E.toFun (at m)) .fst` は、命題値のファイバーを持つ埋め込みのファイバーなので、`fiber` は切り詰められた存在ではなく、実際のインデックス `k` とパスの組を返す。
+**構成** (`at`{.Agda}) 各添字は、`Extract`{.Agda} の意味での定義域の項目でもある。モデルの要素 `toS m`{.Agda} と帰属の証明 `member (D .fst) m`{.Agda} の対である。
 <!--/-->
 
 ```agda
   at : ⟪ D .fst ⟫ → E.Dom
   at m = toS m , member (D .fst) m
-
-  fib : (m : ⟪ D .fst ⟫)
-      → Σ[ k ∶ ⟪ C .fst ⟫ ] (⟪ C .fst ⟫↪ k ≡ (E.toFun (at m)) .fst)
-  fib m = fiber (C .fst)
 ```
 
 <!--en-->
-Discarding the path leaves `small`, a function from the index type of `D` to the index type of `C`. Each domain index is sent to the index naming its image under the graph. At this point the two representations meet: `small` is a map between types at the fixed universe level, exactly the shape a counting argument requires, and its behavior is tied to the graph through the retained paths.
+**Lemma** (`fib`{.Agda}) The graph assigns to `at m`{.Agda} the value `E.toFun (at m)`{.Agda}, and `ran`{.Agda} certifies that this value belongs to `C`{.Agda}. The lemma `∈-asFiber`{.Agda} turns that membership into an actual index `k`{.Agda} of the presentation of `C`{.Agda}, with an equation saying that `k`{.Agda} names the value. No truncated index is involved.
 <!--zh-->
-舍去路径便得到 `small`：从 `D` 的索引类型到 `C` 的索引类型的函数。每个定义域索引被送到「在图下的像」所对应的索引。至此两种表示会合：`small` 是固定宇宙层级上类型之间的映射，正是计数论证所需的形状，而它经由保留的路径与图联系在一起。
+**引理** (`fib`{.Agda}) 图赋予 `at m`{.Agda} 的取值是 `E.toFun (at m)`{.Agda}，而 `ran`{.Agda} 保证这个取值属于 `C`{.Agda}。引理 `∈-asFiber`{.Agda} 把这个成员关系变成 `C`{.Agda} 的呈现的一个实际指标 `k`{.Agda}，并附带一个等式，说 `k`{.Agda} 命名的正是该取值。这里不涉及被截断的指标。
 <!--ja-->
-パスを捨てると `small` が得られる。`D` のインデックス型から `C` のインデックス型への関数で、各定義域のインデックスは、グラフの下での像に対応するインデックスへ送られる。ここで二つの表現が合流する。`small` は固定された宇宙レベルの型の間の写しであり、数え上げの議論が求める形そのものであり、保持されたパスを通してグラフと結び付いている。
+**補題** (`fib`{.Agda}) グラフが `at m`{.Agda} に割り当てる値は `E.toFun (at m)`{.Agda} であり、`ran`{.Agda} がこの値が `C`{.Agda} に属することを保証する。補題 `∈-asFiber`{.Agda} は、この帰属を `C`{.Agda} の提示の実際の添字 `k`{.Agda} に変え、`k`{.Agda} がその値を名指すという等式を添える。切り詰められた添字は現れない。
 <!--/-->
 
 ```agda
-    (ran (toS m) (E.toFun (at m)) (E.toFun-graph (at m)))
+  fib : (m : ⟪ D .fst ⟫) → Σ[ k ∶ ⟪ C .fst ⟫ ] (⟪ C .fst ⟫↪ k ≡ (E.toFun (at m)) .fst)
+  fib m = ∈-asFiber (ran (toS m) (E.toFun (at m)) (E.toFun-graph (at m)))
+```
 
+<!--en-->
+**Definition** (`small`{.Agda}) Discarding the equation leaves a map from the index type of `D`{.Agda} to the index type of `C`{.Agda}. Each index of the domain is sent to the index that names its image under the graph. This is a map between types at level `ℓ`{.Agda}, the shape a counting argument needs.
+<!--zh-->
+**定义** (`small`{.Agda}) 丢掉等式后，剩下 `D`{.Agda} 的指标类型到 `C`{.Agda} 的指标类型的映射。定义域的每个指标被送到命名它在图下的像的那个指标。这是等级 `ℓ`{.Agda} 的类型之间的映射，正是计数论证需要的形状。
+<!--ja-->
+**定義** (`small`{.Agda}) 等式を捨てると、`D`{.Agda} の添字の型から `C`{.Agda} の添字の型への写像が残る。定義域の各添字は、グラフによるその像を名指す添字へ送られる。これはレベル `ℓ`{.Agda} の型の間の写像であり、数え上げの議論が必要とする形である。
+<!--/-->
+
+```agda
   small : ⟪ D .fst ⟫ → ⟪ C .fst ⟫
   small m = (fib m) .fst
-
-  small-inj : (m n : ⟪ D .fst ⟫) → small m ≡ small n → m ≡ n
-  small-inj m n e = ↪-inj {a = D .fst} {m = m} {n = n}
 ```
 
 <!--en-->
-Injectivity of `small` is proved by routing an equality of indices back through the presentations. From `small m ≡ small n`, the path `(fib m) .snd` is reversed to see the presented value at `m`, congruence under the embedding carries the equality across, and `(fib n) .snd` lands at the presented value at `n`; the concatenation of the three paths, taken in exactly this direction, equates the underlying sets of the two outputs. Extract's injectivity then equates the underlying sets of the two inputs, and `↪-inj`, the injectivity of the domain presentation embedding on indices, concludes `m ≡ n`. Two distinct injectivity facts are at work, one for the graph and one for the canonical embedding, and neither substitutes for the other.
+**Lemma** (`small-inj`{.Agda}) The map `small`{.Agda} is injective.
 <!--zh-->
-`small` 的单射性由索引的相等沿呈现往返证得。由 `small m ≡ small n`，反向取 `(fib m) .snd` 得到 `m` 处的呈现值，嵌入下的同余把相等传过去，`(fib n) .snd` 落到 `n` 处的呈现值；三条路径按这个确切方向拼接，使两个输出的底层集合相等。Extract 的单射性随之给出两个输入的底层集合相等，而 `↪-inj`，即定义域呈现嵌入在索引上的单射性，最终给出 `m ≡ n`。这里有两个不同的单射性事实在起作用，一个关于图，一个关于典范嵌入，二者不可互相替代。
+**引理** (`small-inj`{.Agda}) 映射 `small`{.Agda} 是单射。
 <!--ja-->
-`small` の単射性は、インデックスの等しさを提示の中を通して辿ることで証明される。`small m ≡ small n` から、`(fib m) .snd` を逆向きにたどって `m` での提示された値を得、埋め込みの下での合同が等しさを運び、`(fib n) .snd` が `n` での提示された値に着く。三つのパスを正にこの方向でつなぐことで、二つの値の底の集合が等しくなる。続いて Extract の単射性が二つの入力の底の集合の等しさを与え、`↪-inj`、すなわち定義域の提示の埋め込みのインデックス上の単射性が `m ≡ n` を結論する。ここでは二つの異なる単射性の事実が働いており、一つはグラフについて、もう一つは標準的な埋め込みについてで、どちらも他方で代用できない。
+**補題** (`small-inj`{.Agda}) 写像 `small`{.Agda} は単射である。
 <!--/-->
 
 ```agda
+  small-inj : (m n : ⟪ D .fst ⟫) → small m ≡ small n → m ≡ n
+```
+
+<!--en-->
+**Proof** Let `e`{.Agda} be an equation `small m ≡ small n`{.Agda}. Reverse the equation of `fib m`{.Agda}, apply the embedding `⟪ C .fst ⟫↪`{.Agda} to `e`{.Agda}, and follow the equation of `fib n`{.Agda}. The concatenation equates the underlying sets of the two images under the graph. Then `E.toFun-inj`{.Agda} equates the underlying sets of the two inputs, which are `⟪ D .fst ⟫↪ m`{.Agda} and `⟪ D .fst ⟫↪ n`{.Agda}, and `↪-inj`{.Agda} concludes `m ≡ n`{.Agda}. Two injectivity facts are at work: that of the graph, supplied by `ij`{.Agda}, and that of the presentation of `D`{.Agda}, and neither replaces the other.
+<!--zh-->
+**证明** 设 `e`{.Agda} 是等式 `small m ≡ small n`{.Agda}。把 `fib m`{.Agda} 的等式反转，对 `e`{.Agda} 应用嵌入 `⟪ C .fst ⟫↪`{.Agda}，再接上 `fib n`{.Agda} 的等式。这个拼接使两个像在图下的[底层]{.gloss}集合相等。然后 `E.toFun-inj`{.Agda} 使两个输入的[底层]{.gloss}集合相等，它们就是 `⟪ D .fst ⟫↪ m`{.Agda} 与 `⟪ D .fst ⟫↪ n`{.Agda}，最后由 `↪-inj`{.Agda} 得到 `m ≡ n`{.Agda}。这里有两个单射性事实在起作用：图的单射性，由 `ij`{.Agda} 提供；`D`{.Agda} 的呈现的单射性。二者不能互相代替。
+<!--ja-->
+**証明** `e`{.Agda} を等式 `small m ≡ small n`{.Agda} とする。`fib m`{.Agda} の等式を逆にし、`e`{.Agda} に埋め込み `⟪ C .fst ⟫↪`{.Agda} を適用し、`fib n`{.Agda} の等式をたどる。この連結が、グラフによる二つの像の基礎となる集合を等しくする。次に `E.toFun-inj`{.Agda} が二つの入力、すなわち `⟪ D .fst ⟫↪ m`{.Agda} と `⟪ D .fst ⟫↪ n`{.Agda} の基礎となる集合を等しくし、`↪-inj`{.Agda} が `m ≡ n`{.Agda} を結論する。ここでは二つの単射性が働いている。`ij`{.Agda} が与えるグラフの単射性と、`D`{.Agda} の提示の単射性であり、一方が他方の代わりになることはない。
+<!--/-->
+
+```agda
+  small-inj m n e = ↪-inj {v = D .fst} {m = m} {n = n}
     (E.toFun-inj ij (at m) (at n)
       (sym ((fib m) .snd) ∙ cong ⟪ C .fst ⟫↪ e ∙ (fib n) .snd))
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-`injAt` expresses injectivity of a coded graph inside the model. Single-valuedness and an exact domain let `Extract.toFun` read the graph as a function into `L`; the separate hypothesis `ij` makes `Extract.toFun-inj` available. With the stated range condition, `Small.small` transfers that injection to the canonical small member types of the domain and range. The truncation step uses uniqueness of the image fiber, and the presentation step uses proposition-valued embedding fibers.
+The formula `injAt`{.Agda} expresses injectivity of a graph inside the model, and `injAt-out`{.Agda} and `injAt-in`{.Agda} show that it is adequate for the projected statement. Single-valuedness and an exact domain let `Extract.toVal`{.Agda} eliminate the sheaf existential of a value by definite description, so `Extract.toFun`{.Agda} reads the graph as a function into the model, and the separate hypothesis `ij`{.Agda} makes `Extract.toFun-inj`{.Agda} available. Under a range condition, `Small.small`{.Agda} transfers that injection to the canonical presentations of the domain and the range, and `Small.small-inj`{.Agda} shows that it stays injective. Thus an injective graph in the model gives an injection between types at level `ℓ`{.Agda}.
 <!--zh-->
 ## 小结
 
-`injAt` 在模型内部表达编码图的单射性。单值性与恰当定义域使 `Extract.toFun` 能把图读成取值于 `L` 的函数；独立假设 `ij` 才给出 `Extract.toFun-inj`。加上指定的值域条件后，`Small.small` 把该单射转移到定义域和值域的典范小元素类型上。截断步骤使用像原像的唯一性，呈现步骤则使用嵌入原像为命题这一性质。
+公式 `injAt`{.Agda} 在模型内部表达图的单射性，`injAt-out`{.Agda} 与 `injAt-in`{.Agda} 说明它对投影后的陈述是充分的。单值性与定义域恰当使 `Extract.toVal`{.Agda} 能由限定摹状词消去取值的层化存在量化，于是 `Extract.toFun`{.Agda} 把图读成进入模型的函数，而单独的假设 `ij`{.Agda} 使 `Extract.toFun-inj`{.Agda} 可用。在值域条件之下，`Small.small`{.Agda} 把这个单射转移到定义域与值域的典范呈现上，`Small.small-inj`{.Agda} 说明它仍是单射。因此模型中的单射图给出等级 `ℓ`{.Agda} 的类型之间的单射。
 <!--ja-->
 ## まとめ
 
-`injAt` は符号化グラフの単射性をモデル内部で表す。一価性と正確な定義域から `Extract.toFun` はグラフを `L` に値を取る関数として読み、独立な仮定 `ij` を加えて初めて `Extract.toFun-inj` が得られる。指定された値域条件の下で、`Small.small` はこの単射を定義域と値域の標準的な小さな要素型へ移す。切り詰めの段階では像のファイバーの一意性を、提示の段階では埋め込みのファイバーが命題であることを使う。
+論理式 `injAt`{.Agda} はモデルの内部でグラフの単射性を表し、`injAt-out`{.Agda} と `injAt-in`{.Agda} は、それが射影された主張に対して妥当であることを示す。一価性と定義域が正確であることにより、`Extract.toVal`{.Agda} は値の層化存在量化を確定記述で除去でき、`Extract.toFun`{.Agda} はグラフをモデルへの関数として読む。別個の仮定 `ij`{.Agda} が `Extract.toFun-inj`{.Agda} を使えるようにする。値域の条件のもとで、`Small.small`{.Agda} はその単射を定義域と値域の正準な提示へ移し、`Small.small-inj`{.Agda} はそれが単射のままであることを示す。こうして、モデルの中の単射なグラフは、レベル `ℓ`{.Agda} の型の間の単射を与える。
 <!--/-->

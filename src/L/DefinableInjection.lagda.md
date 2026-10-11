@@ -12,316 +12,131 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ` and this instance of excluded middle. The mathematical problem is to pass from a host-level rule to a set that `L` can quantify over. The rule itself is not inserted into `L`. Instead, a formula describes its values on a set of `L`, Replacement forms a constructible graph, and an injectivity proof equips that graph with the code used for internal cardinal comparisons.
+This chapter turns an injection that is definable in the metatheory into an injection coded inside the constructible universe. For a `DefinableMap`{.Agda}, replacement collects the graph as a constructible set and yields the coded injection `injL`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ` 与这一排中律实例。这里的数学问题，是怎样从宿主层的取值规则得到一个可由 `L` 量化的集合。取值规则本身不会被放入 `L`；一条公式在 `L` 的某个集合上描述它的值，替换据此形成可构造的函数图，再由单射性证明为该图配上内部基数比较所需的编码。
+本章把元理论中可定义的单射转化为在可构造宇宙内部编码的单射。对 `DefinableMap`{.Agda}，由替换把图收集为可构造集合，得到编码单射 `injL`{.Agda}。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ` と、この排中律のインスタンスを固定する。ここでの数学的な問題は、ホスト側の値を定める規則から、`L` が量化できる集合を得ることである。その規則自体が `L` に入るのではない。論理式が `L` のある集合上でその値を記述し、置換が構成可能な関数グラフを作り、単射性の証明がそのグラフに内部の基数比較で用いる符号を与える。
+本章はメタ理論で定義可能な単射を、構成可能宇宙の内部で符号化された単射に変える。`DefinableMap`{.Agda} に対して、置換によってグラフを構成可能集合として集め、符号化された単射 `injL`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.DefinableInjection {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.DefinableInjection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax
-  using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Recursion {ℓ} lem using ( Recursion )
-open import L.Recursion.Graph {ℓ} lem
-  using () renaming ( module Graph to RecursionGraph )
-open import L.Coding.Model {ℓ}
-  using ( svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out; domAt-intro
-        ; valuesInAt; valuesInAt-in; valuesInAt-out )
-open import L.Coding.Injection {ℓ} lem
-  using ( injAt; injAt-in; injAt-out )
-open import L.Cardinal {ℓ} lem using ( InjCode; InjL; IsCardinalL )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.Syntax using ( Formula )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Recursion {ℓ} nr Ω♯r using ( Recursion )
+open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
+open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
+open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
 ```
 
 <!--en-->
-A rule described outside `L` is not yet an object over which `L` can quantify. To compare cardinalities internally, we need a constructible set of ordered pairs recording the rule's values. The central question is therefore how definability and pointwise uniqueness let Replacement collect that graph.
+## From a rule to a set of pairs
+
+A rule described in the metatheory is not yet an object over which `L` can quantify. To compare cardinalities inside `L` we need a constructible set of ordered pairs that records the values of the rule, together with the four clauses of `InjCode`{.Agda} for it. This chapter shows how definability and pointwise uniqueness let Replacement collect such a set, and how an injectivity hypothesis then makes the set a coded injection.
+
+As before, `S`{.Agda} is the carrier of the constructible structure, `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy, and `γ ⊨ φ`{.Agda} is satisfaction in the structure `𝒮ʟ`{.Agda}. The environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. A formula, its satisfaction and the ambient code `pr`{.Agda} of an ordered pair of underlying sets are three different things, and the proofs below keep them apart.
 <!--zh-->
-在 `L` 外部描述一条取值规则，并不等于已经有了一个可供 `L` 量化的对象。要在模型内部比较基数，需要一个由有序对组成的可构造集合来记录这些取值。因此，本章的中心问题是：可定义性与逐点唯一性怎样使替换定理能够收集这张函数图。
+## 从规则到有序对的集合
+
+在元理论中描述的规则，还不是 `L` 可以对之量化的对象。要在 `L` 内部比较基数，需要一个由有序对组成的可构造集合来记录规则的取值，并为它给出 `InjCode`{.Agda} 的四个条款。本章说明，可定义性与逐点唯一性如何使替换把这样的集合收集起来，以及单射性的假设如何使该集合成为编码单射。
+
+如前，`S`{.Agda} 是可构造结构的载体，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，`γ ⊨ φ`{.Agda} 是结构 `𝒮ʟ`{.Agda} 中的满足关系。环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。公式、它的满足关系，以及[底层]{.gloss}集合之有序对的外围编码 `pr`{.Agda}，是三种不同的东西，下面的证明始终把它们区分开。
 <!--ja-->
-`L` の外側で値を定める規則を記述しても、それだけでは `L` が量化できる対象にはならない。モデルの内部で基数を比較するには、その値を順序対として記録する構成可能集合が必要である。そこで本章では、定義可能性と各点での一意性から、置換によってそのグラフを集める方法を考える。
-<!--/-->
+## 規則から順序対の集合へ
 
-<!--en-->
-The sole classical parameter is excluded middle at level `ℓ-suc ℓ`. The elementary steps in this chapter, such as proving uniqueness, transporting membership, and eliminating a propositional truncation into a proposition, are constructive. The parameter matters when the general Replacement theorem collects the graph as an element of `L`; no form of choice is used.
-<!--zh-->
-唯一的经典参数是层级 `ℓ-suc ℓ` 上的排中律。本章中的初等步骤，例如证明唯一性、运输成员关系，以及把命题截断消去到命题中，都是构造性的。这个参数在一般替换定理把函数图收集成 `L` 的元素时起作用；全程不使用任何形式的选择公理。
-<!--ja-->
-唯一の古典的パラメータは、水準 `ℓ-suc ℓ` における排中律である。本章の初等的な段階、たとえば一意性の証明、所属の輸送、命題的切り詰めを命題へ消去する操作は構成的である。このパラメータが必要になるのは、一般の置換定理によって関数グラフを `L` の要素として集めるときである。選択公理はどの形でも用いない。
-<!--/-->
+メタ理論で記述された規則は、まだ `L` が量化できる対象ではない。`L` の内部で基数を比べるには、規則の値を記録する順序対からなる構成可能集合と、それに対する `InjCode`{.Agda} の四つの条項が要る。本章は、定義可能性と各点での一意性によって、置換がそのような集合をどう集めるか、そして単射性の仮定がその集合をどう符号化された単射にするかを示す。
 
-
-
-<!--en-->
-Three kinds of object must be kept distinct. A formula belongs to the first-order language whose constants are elements of the constructible carrier; satisfaction interprets it in the structure on `L`; and `pr` is the ambient Kuratowski code for an ordered pair of underlying sets. Later the defining formula will be read with the value first and the input second, while an entry of the collected graph is `pr(input,value)`.
-<!--zh-->
-这里须区分三类对象。公式属于一阶语言，其常元是可构造论域的元素；满足关系在 `L` 上的结构中解释该公式；`pr` 则是在外围层级中编码底层集合有序对的柯拉托夫斯基对。稍后读取定义公式时，值在前、输入在后；收集所得函数图的条目则是 `pr(输入,值)`。
-<!--ja-->
-ここでは三種類の対象を区別する必要がある。論理式は、構成可能な台の要素を定数とする一階言語に属する。充足関係は、その論理式を `L` 上の構造で解釈する。そして `pr` は、基礎集合の順序対を周囲の階層で表すクラトフスキー符号である。後で定義の論理式を読むときは値が先、入力が後であるが、集められた関数グラフの項目は `pr(入力,値)` となる。
-<!--/-->
-
-<!--en-->
-The proof passes through three mathematical forms. A recursion consists of a domain, a value formula, and a proof that the satisfying-value fiber at each domain point is contractible. Its graph construction uses Replacement to collect ordered pairs and proves single-valuedness and the exact domain. Finally, `injAt` expresses the remaining injectivity condition: two entries with the same output have equal inputs.
-<!--zh-->
-证明依次经过三种数学形式。递归由定义域、取值公式，以及定义域每一点的满足值纤维可缩这一证明组成。函数图构造用替换收集有序对，并证明单值性与恰当定义域。最后，`injAt` 表达尚缺的单射条件：两个条目若有相同输出，其输入便相等。
-<!--ja-->
-証明は三つの数学的な形を順に通る。再帰は、定義域、値を定める論理式、そして定義域の各点で充足する値のファイバーが可縮であることの証明からなる。そのグラフ構成は置換によって順序対を集め、一価性と正確な定義域を証明する。最後に `injAt` が、残る単射性の条件、すなわち同じ出力をもつ二つの項目の入力が等しいことを表す。
-<!--/-->
-
-<!--en-->
-For sets `a` and `b`, `InjCode F a b` has exactly four components. The graph `F` is single-valued, has domain exactly `a`, is injective, and every value appearing in it belongs to `b`. The four conditions have matching object-language formulas, including the previously developed `valuesInAt` formula for the range condition. `InjL a b` propositionally truncates the existence of such an `F` and its code.
-<!--zh-->
-对集合 `a` 与 `b`，`InjCode F a b` 恰有四个分量：函数图 `F` 是单值的，其定义域恰为 `a`，它满足单射性，并且其中出现的每个值都属于 `b`。四个条件都有对应的对象语言公式，其中取值范围条件使用此前构造的 `valuesInAt` 公式。`InjL a b` 则把这样的 `F` 及其编码之存在作命题截断。
-<!--ja-->
-集合 `a` と `b` に対して、`InjCode F a b` はちょうど四つの成分をもつ。グラフ `F` が一価であること、その定義域が正確に `a` であること、単射的であること、そしてそこに現れるすべての値が `b` に属することである。四条件にはいずれも対応する対象言語の論理式があり、値域条件には先に構成した `valuesInAt` を用いる。`InjL a b` は、そのような `F` と符号の存在を命題的切り詰めに入れる。
+これまでどおり、`S`{.Agda} は構成可能構造の台であり、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型、`γ ⊨ φ`{.Agda} は構造 `𝒮ʟ`{.Agda} での充足である。環境 `γ`{.Agda} は `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。論理式、その充足、基礎となる集合の順序対の外側の符号 `pr`{.Agda} は互いに異なるものであり、以下の証明はこれらを区別し続ける。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( _∈_ )
-open hPropView 𝒮ʟ using ( S )
-open hPropView 𝒮ᵥ using ( _∈ˢ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-## Reading injection codes as one formula
+## What it means for a map to be definable
 
-The four clauses of `InjCode` can be presented by one object-language formula with three designated slots: the graph, its domain, and its codomain. The first three conjuncts reuse the formulas for single-valuedness, exact domain, and injectivity. The last conjunct quantifies over an input and output and says that whenever the graph relates them, the output belongs to the codomain slot. Thus the host-level range field is not assumed invisible; it is tied to a checked formula at this interface.
+A map is definable here when a rule in the metatheory, which assigns a constructible value to each element of a constructible domain, comes with a formula of the object language that describes the same values. The rule `fn`{.Agda} is defined only for a pair of an element `x : S`{.Agda} and a proof `m`{.Agda} that `x`{.Agda} belongs to the domain, and no value outside the domain is required. The type allows `fn x m`{.Agda} to depend on `m`{.Agda}. Since membership is a proposition, any two such proofs are equal, so the value does not depend on which proof was used.
+
+The domain `dom`{.Agda} and the codomain `cod`{.Agda} are arbitrary constructible sets. They need not be ordinals or cardinals. The field `into`{.Agda} proves that every selected value belongs to `cod`{.Agda}.
 <!--zh-->
-## 把单射码读作一条公式
+## 映射可定义意味着什么
 
-`InjCode` 的四个条款可以由一条带三个指定槽位的对象语言公式呈现：函数图、定义域和陪域。前三个合取支复用单值性、精确定义域与单射性的公式；最后一支量化实参和取值，并断言函数图一旦联系二者，取值就属于陪域槽。因此，宿主层的值域字段并未被假定为不可见，而是在此接口处与一条经过检查的公式绑定。
+这里，一个映射是可定义的，是指：元理论中的一条规则给可构造定义域的每个元素指派一个可构造的取值，并且附有一条对象语言的公式，描述同样的取值。规则 `fn`{.Agda} 只对 `x : S`{.Agda} 和「`x`{.Agda} 属于定义域」的证明 `m`{.Agda} 构成的序对有定义，不要求在定义域之外有取值。该类型允许 `fn x m`{.Agda} 依赖于 `m`{.Agda}。由于成员关系是命题，任意两个这样的证明相等，所以取值并不依赖于所用的证明。
+
+定义域 `dom`{.Agda} 与余域 `cod`{.Agda} 是任意的可构造集合，不必是序数或基数。字段 `into`{.Agda} 证明每个被选出的取值都属于 `cod`{.Agda}。
 <!--ja-->
-## 単射符号を一つの論理式として読む
+## 写像が定義可能であるということ
 
-`InjCode` の四条件は、グラフ、定義域、終域という三つの指定位置をもつ一つの対象論理式で表せる。最初の三つの連言は、一価性、正確な定義域、単射性の論理式を再利用する。最後の連言は入力と出力を量化し、グラフが両者を関係づけるなら出力が終域の位置に属すと述べる。したがってホスト層の値域フィールドを不可視と仮定するのではなく、このインターフェースで検査済みの論理式に結び付ける。
-<!--/-->
+ここで写像が定義可能であるとは、メタ理論の規則が構成可能な定義域の各要素に構成可能な値を割り当て、同じ値を記述する対象言語の論理式がそれに付随していることをいう。規則 `fn`{.Agda} は、要素 `x : S`{.Agda} と、`x`{.Agda} が定義域に属することの証明 `m`{.Agda} の対に対してだけ定義され、定義域の外での値は要求されない。この型は `fn x m`{.Agda} が `m`{.Agda} に依存することを許す。帰属は命題なので、そのような二つの証明は等しく、値はどの証明を使ったかに依存しない。
 
-```agda
-injCodeAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
-injCodeAt f A B = svAt f ∧̇ domAt f A ∧̇ injAt f
-                  ∧̇ valuesInAt f B
-```
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module InjCodeAt {n : ℕ} (f A B : Fin n) (γ : Vec S n) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-```agda
-  private
-    F D C : S
-    F = lookup f γ
-    D = lookup A γ
-    C = lookup B γ
-
-  read : ⟨ γ ⊨ injCodeAt f A B ⟩ → InjCode F D C
-  read (sv , dm , ij , ran) =
-      svAt-in zero (F ∷ D ∷ []) (λ x y y' p q → svAt-out f γ sv x y y' p q)
-    , domAt-intro zero (suc zero) (F ∷ D ∷ []) (λ x →
-          (λ h → rec₁ ((x .fst ∈ D .fst) .snd)
-                   (λ { (y , p) → domAt-out f A γ dm x y p }) h)
-        , (λ hx → domAt-in f A γ dm x hx))
-    , injAt-in zero (F ∷ D ∷ []) (λ y x x' p q → injAt-out f γ ij y x x' p q)
-    , valuesInAt-out f B γ ran
-
-  fill : InjCode F D C → ⟨ γ ⊨ injCodeAt f A B ⟩
-  fill (sv , dm , ij , ran) =
-      svAt-in f γ (λ x y y' p q → svAt-out zero (F ∷ D ∷ []) sv x y y' p q)
-    , domAt-intro f A γ (λ x →
-          (λ h → rec₁ ((x .fst ∈ D .fst) .snd)
-                   (λ { (y , p) → domAt-out zero (suc zero) (F ∷ D ∷ []) dm x y p }) h)
-        , (λ hx → domAt-in zero (suc zero) (F ∷ D ∷ []) dm x hx))
-    , injAt-in f γ (λ y x x' p q → injAt-out zero (F ∷ D ∷ []) ij y x x' p q)
-    , valuesInAt-in f B γ ran
-```
-</div>
-</details>
-
-<!--en-->
-Existentially binding the graph slot yields the formula for `InjL`: the remaining two slots name the domain and codomain. Its semantic existential is already propositionally truncated, exactly as `InjL` is. Mapping the preceding `read` and `fill` functions under that truncation gives both directions without choosing a graph.
-<!--zh-->
-对函数图槽作存在量化便得到 `InjL` 的公式，余下两个槽分别指名定义域与陪域。其语义存在量词本来就带命题截断，恰与 `InjL` 相同。把上面的 `read` 与 `fill` 函数映入该截断，就得到两个方向而无需选出函数图。
-<!--ja-->
-グラフの位置を存在量化すると `InjL` の論理式が得られ、残る二つの位置が定義域と終域を名指す。その意味論的な存在は初めから命題的に切り詰められており、`InjL` とちょうど一致する。先の `read` と `fill` をその切り詰めの内側で写せば、グラフを選ばずに両方向が得られる。
-<!--/-->
-
-```agda
-injLAt : ∀ {n} → Fin n → Fin n → Formula S n
-injLAt A B = ∃̇ (injCodeAt zero (suc A) (suc B))
-```
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module InjLAt {n : ℕ} (A B : Fin n) (γ : Vec S n) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-```agda
-  private
-    D C : S
-    D = lookup A γ
-    C = lookup B γ
-
-  read : ⟨ γ ⊨ injLAt A B ⟩ → InjL D C
-  read = map₁ (λ { (F , code) → F , InjCodeAt.read zero (suc A) (suc B) (F ∷ γ) code })
-
-  fill : InjL D C → ⟨ γ ⊨ injLAt A B ⟩
-  fill = map₁ (λ { (F , code) → F , InjCodeAt.fill zero (suc A) (suc B) (F ∷ γ) code })
-```
-</div>
-</details>
-
-<!--en-->
-Internal cardinality is the assertion that no member of a candidate receives an injection from the candidate. The formula below says exactly this: after binding a possible smaller member, membership in the candidate implies the negation of the `injLAt` formula. Its reading converts only the formula for the injection; the outer universal quantifier, implication, and negation compute to the function type already used by `IsCardinalL`.
-<!--zh-->
-内部基数性断言：候选者的任何元素都不能接受一条从候选者出发的单射。下式准确表达这一点：约束一个可能的较小元素后，「它属于候选者」蕴含 `injLAt` 公式的否定。其读取只需转换单射公式；外围的全称量词、蕴涵与否定会直接计算成 `IsCardinalL` 已使用的函数类型。
-<!--ja-->
-内部の基数性とは、候補のどの要素にも候補からの単射が存在しないという主張である。次の論理式はそれをそのまま述べる。より小さいかもしれない要素を束縛した後、その候補への所属から `injLAt` 論理式の否定を導く。読み取りで変換する必要があるのは単射の論理式だけであり、外側の全称量化、含意、否定は `IsCardinalL` がすでに使う関数型へ計算される。
-<!--/-->
-
-```agda
-cardinalAt : ∀ {n} → Fin n → Formula S n
-cardinalAt K = ∀̇ ((var zero ∈̇ var (suc K))
-                  ⇒̇ ¬̇ injLAt (suc K) zero)
-```
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module CardinalAt {n : ℕ} (K : Fin n) (γ : Vec S n) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-```agda
-  private
-    κ : S
-    κ = lookup K γ
-
-  read : ⟨ γ ⊨ cardinalAt K ⟩ → IsCardinalL κ
-  read h δ δ∈κ inj = lower
-    (h δ δ∈κ (InjLAt.fill (suc K) zero (δ ∷ γ) inj))
-
-  fill : IsCardinalL κ → ⟨ γ ⊨ cardinalAt K ⟩
-  fill c δ δ∈κ sat = lift
-    (c δ δ∈κ (InjLAt.read (suc K) zero (δ ∷ γ) sat))
-```
-</div>
-</details>
-
-<!--en-->
-Two type-theoretic facts govern the proof. When the second component of a dependent pair is proposition-valued, `Σ≡Prop` lifts a path between first components to a path between the pairs. A propositional truncation retains only inhabitedness. The graph reader `pair-out` may eliminate a truncated origin because its target fiber is a proposition, while the final step uses `∣_∣₁` to hide the particular graph and code. Neither operation selects a global family of witnesses.
-<!--zh-->
-两项类型论事实控制着这段证明。若依值对的第二分量取值于命题，`Σ≡Prop` 就能把第一分量之间的路径提升为整对之间的路径。命题截断只保留是否有元素。函数图的读回引理 `pair-out` 可以消去一个经命题截断的来源见证，因为它的目标纤维是命题；最后一步则用 `∣_∣₁` 隐去具体的函数图与编码。这两次操作都没有全局选出一族见证。
-<!--ja-->
-二つの型理論上の事実がこの証明を支える。依存対の第二成分が命題値なら、`Σ≡Prop` は第一成分の間のパスを対全体の間のパスへ持ち上げる。命題的切り詰めは、要素が存在するという事実だけを残す。グラフを読み戻す補題 `pair-out` は、行き先のファイバーが命題なので、命題的切り詰めに入った由来の証人をそこへ消去できる。最後の段階では `∣_∣₁` を用いて、具体的なグラフと符号を隠する。どちらの操作も、証人の族を大域的に選ばない。
-<!--/-->
-
-<!--en-->
-The carrier `S` comes from the structure on `L`: an element `x : S` consists of an ambient set `x .fst` together with a propositional certificate that it is constructible. Membership notation is taken from the ambient hierarchy, so expressions in the record explicitly compare underlying sets, such as `x .fst ∈ˢ dom .fst`. The certificates remain available in the second components whenever a construction must return an element of `L`.
-<!--zh-->
-论域 `S` 来自 `L` 上的结构：元素 `x : S` 由外围集合 `x .fst` 与它可构造的命题性证书组成。元素记号取自外围层级，所以记录中的表达式明确比较底层集合，例如 `x .fst ∈ˢ dom .fst`。当构造必须返回 `L` 的元素时，可构造性证书仍保留在第二分量中。
-<!--ja-->
-台 `S` は `L` 上の構造から来る。要素 `x : S` は、周囲の集合 `x .fst` と、それが構成可能であることを示す命題値の証明からなる。所属の記法は周囲の階層から取るため、レコード内の式は `x .fst ∈ˢ dom .fst` のように基礎集合を明示的に比較する。構成が `L` の要素を返す必要があるときには、構成可能性の証明が第二成分として残っている。
-<!--/-->
-
-<!--en-->
-The notation `_⊨_` is satisfaction in the structure obtained by restricting the ambient hierarchy to constructible sets. Thus `(y ∷ x ∷ []) ⊨ graph` evaluates `graph` with elements of `L` in its two free slots. The name `AbsL` does not assert that arbitrary formulas are absolute between `L` and the ambient hierarchy; this chapter uses the restricted semantics and the already proved Replacement theorem.
-<!--zh-->
-记号 `_⊨_` 表示外围层级限制到可构造集合所得结构中的满足关系。因此，`(y ∷ x ∷ []) ⊨ graph` 用 `L` 的元素填入 `graph` 的两个自由槽位来解释它。名称 `AbsL` 并不声称任意公式在 `L` 与外围层级之间绝对；本章使用的是限制结构的语义与已经证明的替换定理。
-<!--ja-->
-記法 `_⊨_` は、周囲の階層を構成可能集合に制限して得られる構造での充足関係を表す。したがって `(y ∷ x ∷ []) ⊨ graph` は、`L` の要素を `graph` の二つの自由な位置に入れて解釈する。`AbsL` という名前は、任意の論理式が `L` と周囲の階層との間で絶対的だと主張するものではない。本章で使うのは制限された構造の意味論と、すでに証明された置換定理である。
-<!--/-->
-
-<!--en-->
-## What it means for a function to be definable
-<!--zh-->
-## 函数可定义的含义
-<!--ja-->
-## 関数が定義可能であるとは何か
-<!--/-->
-
-<!--en-->
-A `DefinableMap` first specifies two elements `dom` and `cod` of `L`, with no assumption that they are ordinals or cardinals. Its host-level rule `fn` is defined only for a pair consisting of `x : S` and evidence `m` that `x` belongs to `dom`; no value outside the domain is required. The type permits `fn x m` to mention `m`. Since membership is a proposition, any two such proofs are equal, and congruence identifies the corresponding values. The field `into` proves that every selected value belongs to `cod`.
-<!--zh-->
-一项 `DefinableMap` 首先指定 `L` 的两个元素 `dom` 与 `cod`，并不假设它们是序数或基数。宿主层取值规则 `fn` 只对一对数据有定义：`x : S` 以及 `x` 属于 `dom` 的证据 `m`；定义域之外无需给出值。类型允许 `fn x m` 提及 `m`。由于成员关系是命题，任意两份此类证明都相等，再由合同性可知相应取值相等。字段 `into` 证明每个选定值都属于 `cod`。
-<!--ja-->
-`DefinableMap` はまず `L` の二つの要素 `dom` と `cod` を指定し、それらが順序数や基数であるとは仮定しない。ホスト側の値を定める規則 `fn` は、`x : S` と `x` が `dom` に属する証拠 `m` の組に対してだけ定義される。定義域の外で値を与える必要はない。この型では `fn x m` が `m` に言及してもかまわない。所属は命題なので、そのような二つの証明は等しく、合同性によって対応する値も等しくなる。フィールド `into` は、選ばれた各値が `cod` に属することを証明する。
+定義域 `dom`{.Agda} と余域 `cod`{.Agda} は任意の構成可能集合であり、順序数や基数である必要はない。フィールド `into`{.Agda} は、選ばれたすべての値が `cod`{.Agda} に属することを証明する。
 <!--/-->
 
 ```agda
 record DefinableMap : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     dom cod : S
-    fn      : (x : S) → ⟨ x .fst ∈ˢ dom .fst ⟩ → S
-    into    : (x : S) (m : ⟨ x .fst ∈ˢ dom .fst ⟩) → ⟨ (fn x m) .fst ∈ˢ cod .fst ⟩
+    fn      : (x : S) → x .fst ∈ᵗ dom .fst → S
+    into    : (x : S) (m : x .fst ∈ᵗ dom .fst) → (fn x m) .fst ∈ᵗ cod .fst
 ```
 
 <!--en-->
-The remaining fields connect the host-level values to an object-language formula. `graph` has two free slots and may contain constants from `S`; it need not be Δ₀. At every `x ∈ dom`, `defines` proves that the environment has the chosen value first and `x` second, while `only` proves that every satisfying `y` equals that chosen value in `S`. These conditions say nothing about inputs outside `dom`, and `only` does not assume that its candidate `y` belongs to `cod`. The separate field `into` supplies codomain containment for the selected values.
+The remaining fields connect the values of the rule to the formula. The formula `graph`{.Agda} has two free variables, the value in the first and the input in the second, and it may contain constants from `S`{.Agda}. It need not be bounded. At every input `x`{.Agda} in the domain, the field `defines`{.Agda} proves that the chosen value, placed first in the environment, satisfies `graph`{.Agda}.
 <!--zh-->
-其余字段把宿主层取值与对象语言公式联系起来。`graph` 有两个自由槽位，可以含有来自 `S` 的常元，并不要求是 Δ₀ 公式。对每个 `x ∈ dom`，`defines` 证明以所选值在前、`x` 在后的环境满足该公式；`only` 则证明任何满足公式的 `y` 都在 `S` 中等于该所选值。这些条件不约束 `dom` 之外的输入，`only` 也不假设候选 `y` 属于 `cod`。所选值落入陪域由独立的字段 `into` 给出。
+其余字段把规则的取值与公式联系起来。公式 `graph`{.Agda} 有两个自由变元，值在第一个，输入在第二个，它可以含有取自 `S`{.Agda} 的常元，也不必是有界的。在定义域的每个输入 `x`{.Agda} 处，字段 `defines`{.Agda} 证明被选出的取值放在环境最前面时满足 `graph`{.Agda}。
 <!--ja-->
-残るフィールドは、ホスト側の値を対象言語の論理式に結びつける。`graph` は二つの自由な位置をもち、`S` の要素を定数として含むことができ、Δ₀ 論理式である必要はない。各 `x ∈ dom` に対して、`defines` は選ばれた値を先、`x` を後に置いた環境で論理式が成り立つことを証明し、`only` は論理式を満たす任意の `y` がその選ばれた値と `S` の中で等しいことを証明する。これらの条件は `dom` の外の入力を制約せず、`only` は候補 `y` が `cod` に属するとも仮定しない。選ばれた値が終域に入ることは、別のフィールド `into` が与える。
+残りのフィールドは、規則の値を論理式に結びつける。論理式 `graph`{.Agda} は二つの自由変数をもち、値が第一、入力が第二であり、`S`{.Agda} から取った定数を含んでよい。有界である必要はない。定義域の各入力 `x`{.Agda} で、フィールド `defines`{.Agda} は、選ばれた値を環境の先頭に置いたとき `graph`{.Agda} を満たすことを証明する。
 <!--/-->
 
 ```agda
     graph   : Formula S 2
-    defines : (x : S) (m : ⟨ x .fst ∈ˢ dom .fst ⟩)
-            → ⟨ (fn x m ∷ x ∷ []) ⊨ graph ⟩
-    only    : (x : S) (m : ⟨ x .fst ∈ˢ dom .fst ⟩) (y : S)
-            → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩ → y ≡ fn x m
+    defines : (x : S) (m : x .fst ∈ᵗ dom .fst) → ⟨ (fn x m ∷ x ∷ []) ⊨ graph ⟩♯
 ```
 
 <!--en-->
-## Encoding graph entries as ordered pairs
+The field `only`{.Agda} proves the converse: every `y`{.Agda} satisfying `graph`{.Agda} at `x`{.Agda} equals the chosen value `fn x m`{.Agda} in `S`{.Agda}. These conditions say nothing about inputs outside the domain, and `only`{.Agda} does not assume that its candidate `y`{.Agda} belongs to `cod`{.Agda}. Containment in the codomain is supplied separately by `into`{.Agda} and concerns only the selected values.
 <!--zh-->
-## 把图的表项编码成有序对
+字段 `only`{.Agda} 证明其逆：在 `x`{.Agda} 处满足 `graph`{.Agda} 的每个 `y`{.Agda}，在 `S`{.Agda} 中等于被选出的取值 `fn x m`{.Agda}。这些条件对定义域之外的输入什么也没说，而且 `only`{.Agda} 并不假设它的候选者 `y`{.Agda} 属于 `cod`{.Agda}。余域的包含由 `into`{.Agda} 单独提供，只涉及被选出的取值。
 <!--ja-->
-## グラフの項目を順序対として符号化する
+フィールド `only`{.Agda} はその逆を証明する。`x`{.Agda} で `graph`{.Agda} を満たす各 `y`{.Agda} は、選ばれた値 `fn x m`{.Agda} に `S`{.Agda} の中で等しい。これらの条件は定義域の外の入力について何も述べず、`only`{.Agda} は候補 `y`{.Agda} が `cod`{.Agda} に属するとも仮定しない。余域への包含は `into`{.Agda} が別に供給し、選ばれた値だけに関わる。
 <!--/-->
 
-<!--en-->
-The graph is represented as a set, so each input-output entry must first be expressed as an ordered pair. The defining formula reads the value in its first semantic slot and the input in its second, whereas the set encoding stores the corresponding entry as `pr(input,value)`. Keeping these two orders distinct is essential when the graph is constructed and later read back.
-<!--zh-->
-函数图由一个集合表示，因此每个输入输出表项都要先表示为有序对。定义公式在第一个语义槽位中读取函数值，在第二个槽位中读取输入；集合编码则把相应表项存为 `pr(输入,函数值)`。构造函数图并在随后读回其内容时，必须始终区分这两种次序。
-<!--ja-->
-関数グラフは集合として表すため、各入出力項目をまず順序対として表す。定義論理式は第一の意味論的な位置で値を、第二の位置で入力を読むが、集合による符号化は対応する項目を `pr(入力,値)` として格納する。グラフを構成し、後でその内容を読み戻すには、この二つの順序を区別し続ける必要がある。
-<!--/-->
+```agda
+    only    : (x : S) (m : x .fst ∈ᵗ dom .fst) (y : S)
+            → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x m
+```
 
 <!--en-->
-## Constructing the graph inside L
-<!--zh-->
-## 在 L 内部构造函数图
-<!--ja-->
-## L の内部でグラフを構成する
-<!--/-->
+## Constructing the graph in the constructible universe
 
-<!--en-->
-The first construction assumes only definability and functionality. From `M` it will form the complete graph as an element of `L` and obtain precise ways to insert and read its ordered-pair entries. Injectivity is deliberately postponed: the same graph construction also applies to definable maps, such as a table of least witnesses, whose purpose does not require them to be injective.
+The first construction assumes only definability. From a definable map `M`{.Agda} it forms the complete graph as a constructible set, and it gives ways to insert and read its ordered-pair entries. Injectivity is postponed on purpose: the same construction applies to definable maps whose purpose does not require them to be injective.
+
+The defining formula reads the value in its first position and the input in its second, whereas the set stores the entry as the ordered pair `pr (x .fst) (y .fst)`{.Agda}, with the input first. Keeping these two orders apart is essential when the graph is built and read back. The module `Graph`{.Agda} below opens the fields of `M`{.Agda} and constructs the graph.
 <!--zh-->
-第一项构造只假设可定义性与函数性。它从 `M` 形成一个属于 `L` 的完整函数图，并给出准确写入与读取有序对条目的方法。单射性留到下一阶段：同一函数图构造也适用于无需单射的可定义映射，例如最小见证表。
+## 在可构造宇宙内部构造图
+
+第一个构造只假设可定义性。从可定义映射 `M`{.Agda} 出发，它把完整的图构造成可构造集合，并给出插入和读出其有序对条目的方法。单射性被有意推迟：同一个构造也适用于那些并不要求单射的可定义映射。
+
+定义公式把值读在第一个位置、输入读在第二个位置，而集合把条目存为有序对 `pr (x .fst) (y .fst)`{.Agda}，输入在前。构造图和读回图时，必须把这两种次序分清。下面的模块 `Graph`{.Agda} 展开 `M`{.Agda} 的字段并构造这张图。
 <!--ja-->
-最初の構成が仮定するのは、定義可能性と関数性だけである。`M` から `L` の要素である完全な関数グラフを作り、その順序対の項目を正確に入れ、読み取る方法を得る。単射性は次の段階まで保留する。同じグラフ構成は、最小証人の表のように、目的上単射である必要のない定義可能な写像にも適用できるからである。
+## 構成可能宇宙の内部でのグラフの構成
+
+最初の構成は定義可能性だけを仮定する。定義可能な写像 `M`{.Agda} から、完全なグラフを構成可能集合として作り、その順序対の項目を挿入し読み出す方法を与える。単射性は意図的に後回しにする。同じ構成は、単射である必要のない定義可能な写像にも適用できる。
+
+定義の論理式は値を第一の位置、入力を第二の位置に読むが、集合は項目を入力を先にした順序対 `pr (x .fst) (y .fst)`{.Agda} として保つ。グラフを作るときも読み戻すときも、この二つの順序を区別し続けることが本質的である。以下のモジュール `Graph`{.Agda} は `M`{.Agda} のフィールドを開き、グラフを構成する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -332,16 +147,24 @@ module Graph (M : DefinableMap) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The construction rests on a recursion in the sense of `Recursion`{.Agda}: a domain, a value formula, and a proof that at each point of the domain the type of satisfying values is contractible. Opening `DefinableMap M`{.Agda} publicly makes its fields available to every user of `Graph`{.Agda}.
+<!--zh-->
+这个构造依赖于 `Recursion`{.Agda} 意义下的一个递归：一个定义域、一条取值公式，以及在定义域每一点上满足该公式的取值构成的类型是可缩的证明。公开地展开 `DefinableMap M`{.Agda}，使 `Graph`{.Agda} 的每个使用者都能用到它的字段。
+<!--ja-->
+この構成は `Recursion`{.Agda} の意味での再帰、すなわち定義域、値の論理式、定義域の各点で論理式を満たす値の型が可縮であることの証明に基づく。`DefinableMap M`{.Agda} を公開で開くことで、`Graph`{.Agda} のすべての使用者がそのフィールドを使える。
+<!--/-->
+
 ```agda
   open DefinableMap M public
 ```
 
 <!--en-->
-To meet the recursion hypothesis, retain `dom` and `graph` and prove that the satisfying-value fiber at each domain point has a center. The center is the pair `(fn x m, defines x m)`: the given value together with its satisfaction proof. The membership evidence `m` is passed directly to `fn`, so this construction does not extend the rule beyond `dom`. Neither `into` nor injectivity is needed at this stage.
+**Construction** (`R`{.Agda}) To meet the hypothesis of a recursion, retain `dom`{.Agda} and `graph`{.Agda}, and prove that the type of satisfying values at each point of the domain has a centre. The centre is the pair `(fn x m , defines x m)`{.Agda}: the given value together with its proof of satisfaction. The membership proof `m`{.Agda} goes directly to `fn`{.Agda}, so the construction does not extend the rule beyond `dom`{.Agda}. Neither `into`{.Agda} nor injectivity is needed.
 <!--zh-->
-为满足递归所需的假设，保留 `dom` 与 `graph`，并证明定义域每一点的满足值纤维都有中心。该中心是 `(fn x m, defines x m)`，即给定取值及其满足证明。成员关系证据 `m` 直接传给 `fn`，所以这一步不会把取值规则扩张到 `dom` 之外。此处既不需要 `into`，也不需要单射性。
+**构造** (`R`{.Agda}) 为满足递归的假设，保留 `dom`{.Agda} 与 `graph`{.Agda}，并证明定义域每一点上满足公式的取值所成类型有一个中心。中心是序对 `(fn x m , defines x m)`{.Agda}：给定的取值连同它满足公式的证明。成员关系证明 `m`{.Agda} 直接交给 `fn`{.Agda}，所以这个构造并不把规则延伸到 `dom`{.Agda} 之外。这里既不需要 `into`{.Agda}，也不需要单射性。
 <!--ja-->
-再帰に必要な仮定を満たすため、`dom` と `graph` をそのまま用い、定義域の各点で充足する値のファイバーに中心があることを証明する。その中心は `(fn x m, defines x m)`、すなわち与えられた値とその充足の証明である。所属の証拠 `m` はそのまま `fn` に渡されるので、この構成は値を定める規則を `dom` の外へ拡張しない。この段階では `into` も単射性も必要ない。
+**構成** (`R`{.Agda}) 再帰の仮定を満たすために、`dom`{.Agda} と `graph`{.Agda} を保ち、定義域の各点で論理式を満たす値の型が中心をもつことを証明する。中心は対 `(fn x m , defines x m)`{.Agda}、すなわち与えられた値とその充足の証明である。帰属の証明 `m`{.Agda} は直接 `fn`{.Agda} に渡されるので、この構成は規則を `dom`{.Agda} の外へ延ばさない。`into`{.Agda} も単射性も必要ない。
 <!--/-->
 
 ```agda
@@ -353,23 +176,35 @@ To meet the recursion hypothesis, retain `dom` and `graph` and prove that the sa
 ```
 
 <!--en-->
-It remains to contract every candidate `(y,h)` to that center. The field `only` gives `y ≡ fn x m`, but contractibility asks for a path from the center to the candidate, hence the use of `sym`. The second component is a satisfaction proof and therefore a proposition. `Σ≡Prop` consequently lifts the reversed equality of values to equality of the whole dependent pairs. This establishes the required unique existence constructively.
+It remains to contract every candidate `(y , h)`{.Agda} to that centre. The field `only`{.Agda} gives `y ≡ fn x m`{.Agda}, but contractibility asks for a path from the centre to the candidate, so we reverse it with `sym`{.Agda}. The second component is a satisfaction proof, which is a proposition, and `Σ≡Prop`{.Agda} lifts the reversed equation of values to an equation of the whole pairs. This establishes the unique existence that a recursion requires, with no choice.
 <!--zh-->
-还须把每个候选 `(y,h)` 收缩到该中心。字段 `only` 给出 `y ≡ fn x m`，而可缩性要求一条从中心到候选的路径，因此代码使用 `sym`。第二分量是满足证明，因而为命题；所以 `Σ≡Prop` 能把反向后的取值相等提升为整个依值对的相等。这样便构造性地证明了所需的唯一存在。
+还需要把每个候选者 `(y , h)`{.Agda} 收缩到这个中心。字段 `only`{.Agda} 给出 `y ≡ fn x m`{.Agda}，但可缩性要求的是从中心到候选者的路径，所以用 `sym`{.Agda} 把它反转。第二分量是满足关系的证明，它是命题，于是 `Σ≡Prop`{.Agda} 把反转后的取值等式提升为整个序对的等式。这就无需任何选择地建立了递归所要求的唯一存在。
 <!--ja-->
-残る仕事は、各候補 `(y,h)` をその中心へ収縮することである。フィールド `only` は `y ≡ fn x m` を与えるが、可縮性には中心から候補へのパスが必要なので `sym` を用いる。第二成分は充足の証明であり、したがって命題である。そこで `Σ≡Prop` が、向きを反転した値の等しさを依存対全体の等しさへ持ち上げる。これにより、必要な一意存在が構成的に証明される。
+残るのは、各候補 `(y , h)`{.Agda} をこの中心へ収縮させることである。フィールド `only`{.Agda} は `y ≡ fn x m`{.Agda} を与えるが、可縮性が求めるのは中心から候補へのパスなので、`sym`{.Agda} で逆にする。第二成分は充足の証明であり命題なので、`Σ≡Prop`{.Agda} が逆にした値の等式を対全体の等式へ持ち上げる。これにより、再帰が要求する一意存在が、選択なしに確立される。
 <!--/-->
 
 ```agda
-          , λ { (y , h) → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ graph) .snd) (sym (only x m y h)) } }
+          , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ graph) .fst .snd) (sym (only x m (v .fst) (v .snd))) }
 ```
 
 <!--en-->
-Replacement now collects the ordered-pair values into a constructible set `F`. The auxiliary pairing formula reconciles the two conventions: the original relation is evaluated as `(value,input)`, while members of `F` are `pr(input,value)`. `F-in` inserts every prescribed entry, and `F-out` says under propositional truncation that every member has such an origin. For fixed `x` and `y`, `pair-out` strengthens membership of `pr(x,y)` to a domain proof and an equality `y = fn(x)`. This elimination is valid because `Fib x y` is a proposition, using proof irrelevance of membership and the fact that equality in `V` is proposition-valued. These readings prove `sv`, single-valuedness, and `dm`, that the domain is exactly `dom`. Forming `F` is the step that uses the Replacement theorem and hence the given excluded middle; the subsequent readings introduce no choice.
+Replacement applied to the recursion `R`{.Agda} collects the ordered pairs of an input and its value into a constructible set `F`{.Agda}. The imported module `RecursionGraph`{.Agda} does this, and it is instantiated at both `nr`{.Agda} and `Ω♯r`{.Agda}. This is the step that consumes null resizing, because replacement for an arbitrary formula quantifies over the whole constructible universe. The module provides the following.
+
+- `F-in`{.Agda} inserts every prescribed entry, and `F-out`{.Agda} says, in a sheaf existential, that every member has such an origin.
+- `pair-out`{.Agda} strengthens the membership of `pr (x .fst) (y .fst)`{.Agda} in `F`{.Agda} to a proof `m`{.Agda} that `x`{.Agda} is in the domain and an equation of `y`{.Agda} with `fn x m`{.Agda}. It can do so because the type `Fib`{.Agda} of such data is a proposition.
+- `sv`{.Agda} shows that `F`{.Agda} is single-valued, and `dm`{.Agda} shows that its domain is exactly `dom`{.Agda}, both in the environment `γ`{.Agda} that lists `F`{.Agda} and the domain.
 <!--zh-->
-现在由替换把有序对取值收集成可构造集合 `F`。辅助配对公式协调两种次序：原关系按 `(值,输入)` 解释，而 `F` 的元素是 `pr(输入,值)`。`F-in` 写入每个指定条目，`F-out` 则在命题截断下说明每个元素都来自这样的条目。固定 `x` 与 `y` 后，`pair-out` 把 `pr(x,y)` 属于 `F` 加强为一份定义域证明与等式 `y = fn(x)`。这次消去是合法的，因为 `Fib x y` 是命题，其中用到成员关系证明的证明无关性以及 `V` 中相等取值于命题。由这些读式可证明 `sv` 所表达的单值性，以及 `dm` 所表达的定义域恰为 `dom`。形成 `F` 的步骤使用替换定理，因而依赖给定的排中律；后续读取没有引入选择。
+替换作用于递归 `R`{.Agda}，把输入与其取值构成的有序对收集为可构造集合 `F`{.Agda}。这由被导入的模块 `RecursionGraph`{.Agda} 完成，它在 `nr`{.Agda} 和 `Ω♯r`{.Agda} 两处被实例化。零化命题降级正是在这一步被用到，因为对任意公式的替换要对整个可构造宇宙量化。该模块提供以下内容。
+
+- `F-in`{.Agda} 插入每个被规定的条目，`F-out`{.Agda} 以层化存在量化说明每个成员都有这样的来源。
+- `pair-out`{.Agda} 把 `pr (x .fst) (y .fst)`{.Agda} 属于 `F`{.Agda} 加强为：`x`{.Agda} 在定义域中的证明 `m`{.Agda}，以及 `y`{.Agda} 与 `fn x m`{.Agda} 的等式。它能这样做，是因为这类数据的类型 `Fib`{.Agda} 是命题。
+- `sv`{.Agda} 说明 `F`{.Agda} 是单值的，`dm`{.Agda} 说明它的定义域恰为 `dom`{.Agda}，二者都在列出 `F`{.Agda} 与定义域的环境 `γ`{.Agda} 中。
 <!--ja-->
-ここで置換により、順序対としての値を構成可能集合 `F` に集める。補助的な対の論理式が二つの順序を調整する。もとの関係は `(値,入力)` として解釈されるが、`F` の要素は `pr(入力,値)` である。`F-in` は指定された各項目を入れ、`F-out` は命題的切り詰めのもとで、すべての要素がそのような項目に由来することを述べる。`x` と `y` を固定すると、`pair-out` は `pr(x,y)` が `F` に属することから、定義域の証明と等式 `y = fn(x)` を得る。この除去が正当なのは、`Fib x y` が命題だからである。ここでは所属の証明無関係性と、`V` における等しさが命題値であることを用いる。これらの読み取りから、`sv` が表す一価性と、`dm` が表す定義域が正確に `dom` であることが従う。`F` の形成には置換定理が使われるため、与えられた排中律に依存する。その後の読み取りに選択は入らない。
+置換を再帰 `R`{.Agda} に適用すると、入力とその値の順序対が構成可能集合 `F`{.Agda} に集められる。これはインポートされるモジュール `RecursionGraph`{.Agda} が行い、`nr`{.Agda} と `Ω♯r`{.Agda} の両方で具体化される。零化命題リサイズが使われるのはこの段階である。任意の論理式に対する置換は、構成可能宇宙全体にわたって量化するからである。このモジュールは次のものを与える。
+
+- `F-in`{.Agda} は規定された各項目を挿入し、`F-out`{.Agda} は、各要素がそのような由来をもつことを層化存在量化で述べる。
+- `pair-out`{.Agda} は、`pr (x .fst) (y .fst)`{.Agda} が `F`{.Agda} に属することを、`x`{.Agda} が定義域にあることの証明 `m`{.Agda} と `y`{.Agda} が `fn x m`{.Agda} に等しいことの等式へ強める。そうできるのは、そのようなデータの型 `Fib`{.Agda} が命題だからである。
+- `sv`{.Agda} は `F`{.Agda} が一価であることを、`dm`{.Agda} はその定義域がちょうど `dom`{.Agda} であることを示す。どちらも `F`{.Agda} と定義域を並べた環境 `γ`{.Agda} での主張である。
 <!--/-->
 
 ```agda
@@ -378,45 +213,41 @@ Replacement now collects the ordered-pair values into a constructible set `F`. T
 ```
 
 <!--en-->
-The fourth condition for the eventual code is containment in the codomain. Given an actual graph entry `pr(x,fst .fst y) ∈ F .fst`, `pair-out` yields `m : x ∈ dom` and `e : y .fst ≡ (fn x m) .fst`. The field `into x m` proves membership of `(fn x m) .fst` in `cod .fst`. Transport must therefore follow `sym e`, from the chosen value back to `y`, to conclude `y ∈ cod`. This proves only that the image is contained in the codomain, not that every codomain element occurs.
+**Lemma** (`ran`{.Agda}) The fourth clause of the eventual code is containment in the codomain: every value that occurs in the graph belongs to `cod`{.Agda}. Given a graph entry `pr (x .fst) (y .fst)`{.Agda} in `F`{.Agda}, the lemma `pair-out`{.Agda} yields `m : x ∈ dom`{.Agda} and an equation of `y`{.Agda} with `fn x m`{.Agda}. The field `into x m`{.Agda} puts `fn x m`{.Agda} in `cod`{.Agda}, and the transport must follow the reversed equation, from the chosen value back to `y`{.Agda}. This proves only that the image lies in the codomain, not that every element of the codomain occurs.
 <!--zh-->
-最终编码的第四项条件是取值落入陪域。给定实际函数图条目 `pr(x,fst .fst y) ∈ F .fst`，`pair-out` 给出 `m : x ∈ dom` 与 `e : y .fst ≡ (fn x m) .fst`。字段 `into x m` 证明 `(fn x m) .fst` 属于 `cod .fst`。因此，成员关系必须沿 `sym e` 从所选值运输回 `y`，从而得到 `y ∈ cod`。这只证明像包含于陪域，并不证明陪域的每个元素都会出现。
+**引理** (`ran`{.Agda}) 最终编码的第四个条款是余域包含：图中出现的每个取值都属于 `cod`{.Agda}。给定 `F`{.Agda} 中的图条目 `pr (x .fst) (y .fst)`{.Agda}，引理 `pair-out`{.Agda} 给出 `m : x ∈ dom`{.Agda} 以及 `y`{.Agda} 与 `fn x m`{.Agda} 的等式。字段 `into x m`{.Agda} 把 `fn x m`{.Agda} 放入 `cod`{.Agda}，而传输必须沿反转后的等式，从被选出的取值回到 `y`{.Agda}。这只证明像落在余域之内，并不说余域的每个元素都出现。
 <!--ja-->
-最終的な符号の第四条件は、値が終域に入ることである。実際のグラフ項目 `pr(x,fst .fst y) ∈ F .fst` が与えられると、`pair-out` は `m : x ∈ dom` と `e : y .fst ≡ (fn x m) .fst` を返す。フィールド `into x m` は `(fn x m) .fst` が `cod .fst` に属することを証明する。したがって所属は `sym e` に沿って、選ばれた値から `y` へ輸送し、`y ∈ cod` を得る。これは像が終域に含まれることだけを示し、終域の各要素が現れるとは主張しない。
+**補題** (`ran`{.Agda}) 最終的な符号の第四の条項は余域への包含、すなわちグラフに現れるすべての値が `cod`{.Agda} に属することである。`F`{.Agda} のグラフの項目 `pr (x .fst) (y .fst)`{.Agda} が与えられたとき、補題 `pair-out`{.Agda} は `m : x ∈ dom`{.Agda} と、`y`{.Agda} が `fn x m`{.Agda} に等しいという等式を与える。フィールド `into x m`{.Agda} が `fn x m`{.Agda} を `cod`{.Agda} に入れ、輸送は逆にした等式に沿って、選ばれた値から `y`{.Agda} へ戻らなければならない。これが示すのは像が余域に含まれることだけであり、余域のすべての要素が現れるとは述べない。
 <!--/-->
 
 ```agda
-  ran : (x y : S) → ⟨ pr (x .fst) (y .fst) ∈ F .fst ⟩ → ⟨ y .fst ∈ cod .fst ⟩
-  ran x y h = subst (λ w → ⟨ w ∈ cod .fst ⟩) (sym e) (into x m)
-    where
-    m = (pair-out x y h) .fst
-    e = (pair-out x y h) .snd
+  ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ cod .fst
+  ran x y h = subst (_∈ᵗ cod .fst) (sym ((pair-out x y h) .snd)) (into x ((pair-out x y h) .fst))
 ```
+
 </div>
 </details>
 
 <!--en-->
-## From external injectivity to a coded injection
-<!--zh-->
-## 从外部单射性得到编码单射
-<!--ja-->
-## 外部の単射性から符号化された単射へ
-<!--/-->
+## From injectivity to a coded injection
 
-<!--en-->
-To turn this graph into an injection code, add the genuinely new hypothesis of injectivity. For two inputs equipped with proofs of membership in `dom`, it says that equality of the underlying sets of their selected values implies equality of the underlying input sets. The membership arguments remain explicit because `fn` is dependently typed in them. Their proof irrelevance guarantees coherence between different proofs, but the hypothesis is stated with the exact evidence supplied at the two inputs. Its conclusion has precisely the strength required by the equality clause of `injAt`.
+To turn the graph into an injection code, add the one new hypothesis, injectivity of the rule. For two inputs with proofs of membership in the domain, equality of the underlying sets of their selected values implies equality of the underlying sets of the inputs. The membership arguments stay explicit because `fn`{.Agda} depends on them. Their proof irrelevance guarantees coherence between different proofs, but the hypothesis is stated with the exact evidence supplied at the two inputs. Its conclusion has the strength that the equality clause of `injAt`{.Agda} requires.
 <!--zh-->
-要把这张函数图变成单射编码，还须加入真正新的单射性假设。对两个各自带有 `dom` 成员关系证明的输入，它断言：若所选取值的底层集合相等，则输入的底层集合相等。元素实参仍然显式出现，因为 `fn` 的类型依值地依赖于它们。证明无关性保证不同成员关系证明之间相容，但这条假设仍按两个输入处实际给出的证据陈述。其结论的强度恰好符合 `injAt` 的相等条款。
+## 从单射性到编码单射
+
+要把图变成单射编码，只需加上一个新假设，即规则的单射性。对属于定义域的两个输入 (连同各自的成员关系证明)，所选取值的[底层]{.gloss}集合相等，蕴含两个输入的[底层]{.gloss}集合相等。成员关系的参数保持显式，因为 `fn`{.Agda} 依赖于它们。证明无关性保证了不同证明之间的相容，但假设是用两个输入处所提供的确切证据来陈述的。它的结论恰好有 `injAt`{.Agda} 的等式条款所要求的强度。
 <!--ja-->
-このグラフを単射の符号にするには、実質的に新しい仮定として単射性を加える必要がある。`dom` への所属の証明を伴う二つの入力について、選ばれた値の基礎集合が等しければ、入力の基礎集合も等しいと仮定する。`fn` の型は所属の証明に依存しているので、その引数は明示されたままである。証明無関係性は異なる所属の証明の間の整合性を保証するが、仮定自体は二つの入力で実際に与えられた証拠について述べられる。その結論は `injAt` の等号の条項が要求する強さと正確に一致する。
+## 単射性から符号化された単射へ
+
+グラフを単射の符号にするには、新しい仮定を一つだけ加える。規則の単射性である。定義域への帰属の証明をもつ二つの入力について、選ばれた値の基礎となる集合が等しければ、入力の基礎となる集合も等しい。帰属の引数が明示的に残るのは、`fn`{.Agda} がそれらに依存するからである。それらの証明の無関係性が異なる証明の間の整合性を保証するが、仮定は二つの入力で与えられた正確な証拠を使って述べられる。その結論は、`injAt`{.Agda} の等式の条項が要求する強さをちょうど備えている。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Inj (M : DefinableMap)
-           (inj : (x : S) (m : ⟨ x .fst ∈ˢ (DefinableMap.dom M) .fst ⟩)
-                  (x' : S) (m' : ⟨ x' .fst ∈ˢ (DefinableMap.dom M) .fst ⟩)
+           (inj : (x : S) (m : x .fst ∈ᵗ (DefinableMap.dom M) .fst)
+                  (x' : S) (m' : x' .fst ∈ᵗ (DefinableMap.dom M) .fst)
                 → (DefinableMap.fn M x m) .fst ≡ (DefinableMap.fn M x' m') .fst
                 → x .fst ≡ x' .fst) where
 ```
@@ -424,11 +255,11 @@ module Inj (M : DefinableMap)
 <div class="submodule-fold-content">
 
 <!--en-->
-Opening `Graph M` makes the already constructed `F` and its proved properties available in the injective case. This keeps two mathematically useful conclusions at hand. One may retain the particular graph `F` together with its code when a later construction must name or combine graphs. One may instead use `injL`, which remembers only that some coded injection exists. The distinction is between concrete data and its propositional existence.
+Opening `Graph M`{.Agda} makes the graph `F`{.Agda} and its proved properties available in the injective case. Two conclusions are then at hand. One may keep the particular graph `F`{.Agda} together with its code, when a later construction has to name or combine graphs. One may instead use `injL`{.Agda}, which remembers only that some coded injection exists. The difference is between concrete data and its mere existence.
 <!--zh-->
-打开 `Graph M` 后，已经构造出的 `F` 及其性质可用于单射情形。于是同时保留两种数学上有用的结论：当后续构造必须指名或组合函数图时，可以保留这个具体的 `F` 及其编码；也可以使用 `injL`，只记住某个编码单射存在。两者的区别在于具体数据与其命题性存在。
+展开 `Graph M`{.Agda} 后，图 `F`{.Agda} 及其已证明的性质在单射的情形下都可使用。于是手边有两个结论。当后面的构造需要命名或组合各个图时，可以保留具体的图 `F`{.Agda} 及其编码。也可以改用 `injL`{.Agda}，它只记得存在某个编码单射。区别在于具体数据与它的仅仅存在。
 <!--ja-->
-`Graph M` を開くことで、すでに構成した `F` と証明済みの性質を単射の場合にも使えるようにする。これにより、数学的に有用な二種類の結論が同時に得られる。後の構成でグラフを名指したり組み合わせたりする必要があるなら、具体的な `F` とその符号を保てる。一方 `injL` を使えば、符号化された単射が何か存在することだけを残せる。この違いは、具体的なデータとその命題的な存在との違いである。
+`Graph M`{.Agda} を開くと、グラフ `F`{.Agda} とその証明された性質が単射の場合にも使える。すると二つの結論が手元にある。後の構成がグラフを名指したり組み合わせたりする必要があるときは、特定のグラフ `F`{.Agda} をその符号とともに保てる。そうでなければ、何らかの符号化された単射が存在することだけを覚えている `injL`{.Agda} を使える。違いは、具体的なデータとその単なる存在の間にある。
 <!--/-->
 
 ```agda
@@ -436,27 +267,37 @@ Opening `Graph M` makes the already constructed `F` and its proved properties av
 ```
 
 <!--en-->
-The formula `injAt zero` fixes an output `y` and compares two inputs `x` and `x'`: if both `pr(x,y)` and `pr(x',y)` lie in `F`, then the inputs are equal. Applying `pair-out` to the first entry gives `e : y = fn(x)`, and applying it to the second gives `e' : y = fn(x')`, together with the two required domain proofs. Hence `sym e ∙ e'` is the path `fn(x) = fn(x')`; the host-level hypothesis `inj` turns it into `x = x'`, and `injAt-in` translates this property into the satisfaction judgment `ij`. This argument uses injectivity, not merely `only`: `only` compares outputs at one fixed input and is what underlies single-valuedness.
+**Lemma** (`ij`{.Agda}) The graph is injective in the object language: `injAt zero`{.Agda} holds in the environment `γ`{.Agda}. By `injAt-in`{.Agda} it is enough to show that two entries `pr (x .fst) (y .fst)`{.Agda} and `pr (x' .fst) (y .fst)`{.Agda} with the same output have equal inputs.
 <!--zh-->
-公式 `injAt zero` 固定输出 `y`，比较两个输入 `x` 与 `x'`：若 `pr(x,y)` 和 `pr(x',y)` 都属于 `F`，则两个输入相等。对第一条目应用 `pair-out` 得到 `e : y = fn(x)`，对第二条目应用它则得到 `e' : y = fn(x')`，并同时得到所需的两份定义域证明。因此，`sym e ∙ e'` 正是路径 `fn(x) = fn(x')`；宿主层假设 `inj` 把它化为 `x = x'`，`injAt-in` 再把这一性质转成满足判断 `ij`。这段论证使用的是单射性，而不仅是 `only`；`only` 比较固定输入处的输出，它支持的是单值性。
+**引理** (`ij`{.Agda}) 图在对象语言中是单射：`injAt zero`{.Agda} 在环境 `γ`{.Agda} 中成立。由 `injAt-in`{.Agda}，只需证明输出相同的两个条目 `pr (x .fst) (y .fst)`{.Agda} 与 `pr (x' .fst) (y .fst)`{.Agda} 的输入相等。
 <!--ja-->
-論理式 `injAt zero` は出力 `y` を固定し、二つの入力 `x` と `x'` を比較する。`pr(x,y)` と `pr(x',y)` がともに `F` に属するなら、入力が等しいと述べる。最初の項目に `pair-out` を適用すると `e : y = fn(x)` が得られ、二番目からは `e' : y = fn(x')` が得られる。同時に、必要な二つの定義域の証明も得られる。したがって `sym e ∙ e'` はパス `fn(x) = fn(x')` であり、ホスト側の仮定 `inj` がこれを `x = x'` に変え、`injAt-in` がその性質を充足判断 `ij` に移す。この議論が使うのは単射性であって、`only` だけではない。`only` は一つの固定された入力で出力を比較し、一価性を支えるものである。
+**補題** (`ij`{.Agda}) グラフは対象言語で単射である。すなわち `injAt zero`{.Agda} が環境 `γ`{.Agda} で成り立つ。`injAt-in`{.Agda} により、出力が同じ二つの項目 `pr (x .fst) (y .fst)`{.Agda} と `pr (x' .fst) (y .fst)`{.Agda} の入力が等しいことを示せば足りる。
 <!--/-->
 
 ```agda
-  ij : ⟨ γ ⊨ injAt zero ⟩
+  ij : ⟨ γ ⊨ injAt zero ⟩♯
   ij = injAt-in zero γ (λ y x x' p q →
-    let (m , e)   = pair-out x y p
-        (m' , e') = pair-out x' y q
-    in inj x m x' m' (sym e ∙ e'))
 ```
 
 <!--en-->
-The tuple `sv , dm , ij , ran` fills the four fields of `InjCode F dom cod` in order. Here `sv` proves single-valuedness, `dm` proves that the graph domain is exactly `dom`, and `ij` proves object-language injectivity, all in the environment `F ∷ dom ∷ []`. The final field `ran` states at host level that values occurring in `F` belong to `cod`. Nothing in this code asserts surjectivity, so it describes an injection into `cod`, not a bijection.
+**Proof** Applying `pair-out`{.Agda} to the first entry gives a proof of membership of `x`{.Agda} and an equation of `y`{.Agda} with `fn x`{.Agda}. Applying it to the second entry gives the same for `x'`{.Agda}. Chaining the first equation reversed with the second gives an equation of the values `fn x`{.Agda} and `fn x'`{.Agda}, and the hypothesis `inj`{.Agda} turns it into an equation of the inputs. The argument uses injectivity, not merely `only`{.Agda}, which compares outputs at one fixed input and underlies single-valuedness.
 <!--zh-->
-四元组 `sv , dm , ij , ran` 依次填入 `InjCode F dom cod` 的四个字段。其中，`sv` 证明单值性，`dm` 证明函数图的定义域恰为 `dom`，`ij` 证明对象语言中的单射性；三者都在环境 `F ∷ dom ∷ []` 中陈述。最后的 `ran` 在宿主层断言 `F` 中出现的值属于 `cod`。这份编码没有断言满射性，所以它描述的是到 `cod` 的单射，而不是双射。
+**证明** 对第一个条目应用 `pair-out`{.Agda}，得到 `x`{.Agda} 的成员关系证明，以及 `y`{.Agda} 与 `fn x`{.Agda} 的等式。对第二个条目应用它，对 `x'`{.Agda} 得到同样的结果。把第一个等式反转后与第二个等式相接，得到取值 `fn x`{.Agda} 与 `fn x'`{.Agda} 的等式，再由假设 `inj`{.Agda} 化为输入的等式。这个论证用的是单射性，而不只是 `only`{.Agda}；后者在一个固定输入处比较输出，是单值性的基础。
 <!--ja-->
-四つ組 `sv , dm , ij , ran` は、`InjCode F dom cod` の四つのフィールドを順に満たす。`sv` は一価性を、`dm` はグラフの定義域が正確に `dom` であることを、`ij` は対象言語での単射性を証明し、三つとも環境 `F ∷ dom ∷ []` で述べられる。最後の `ran` は、`F` に現れる値が `cod` に属することをホスト側で述べる。この符号は全射性を主張しないので、`cod` への単射を表し、全単射を表すものではない。
+**証明** 最初の項目に `pair-out`{.Agda} を適用すると、`x`{.Agda} の帰属の証明と、`y`{.Agda} が `fn x`{.Agda} に等しいという等式が得られる。第二の項目に適用すると、`x'`{.Agda} について同じものが得られる。第一の等式を逆にして第二の等式と連結すると、値 `fn x`{.Agda} と `fn x'`{.Agda} の等式になり、仮定 `inj`{.Agda} がそれを入力の等式に変える。この議論が使うのは単射性であり、`only`{.Agda} だけではない。`only`{.Agda} は一つの固定された入力で出力を比べるもので、一価性の基礎となる。
+<!--/-->
+
+```agda
+    inj x ((pair-out x y p) .fst) x' ((pair-out x' y q) .fst)
+      (sym ((pair-out x y p) .snd) ∙ (pair-out x' y q) .snd))
+```
+
+<!--en-->
+**Construction** (`code`{.Agda}) The tuple `sv , dm , ij , ran`{.Agda} fills the four fields of `InjCode F dom cod`{.Agda} in order. Single-valuedness, the exact domain and injectivity are judged in the environment `F ∷ dom ∷ []`{.Agda}, and the range clause is the external statement of `ran`{.Agda}. Nothing in this code asserts surjectivity, so it describes an injection into `cod`{.Agda}, not a bijection onto it.
+<!--zh-->
+**构造** (`code`{.Agda}) 元组 `sv , dm , ij , ran`{.Agda} 依次填满 `InjCode F dom cod`{.Agda} 的四个字段。单值性、定义域恰当和单射性在环境 `F ∷ dom ∷ []`{.Agda} 中判断，值域条款则是 `ran`{.Agda} 的外部陈述。这个编码中没有任何东西断言满射性，所以它描述的是进入 `cod`{.Agda} 的单射，而不是到 `cod`{.Agda} 上的双射。
+<!--ja-->
+**構成** (`code`{.Agda}) 組 `sv , dm , ij , ran`{.Agda} が `InjCode F dom cod`{.Agda} の四つのフィールドを順に埋める。一価性、定義域が正確であること、単射性は環境 `F ∷ dom ∷ []`{.Agda} で判断され、値域の条項は `ran`{.Agda} の外側の主張である。この符号には全射性を主張するものがないので、これは `cod`{.Agda} への単射を記述するのであって、`cod`{.Agda} の上への全単射ではない。
 <!--/-->
 
 ```agda
@@ -465,16 +306,31 @@ The tuple `sv , dm , ij , ran` fills the four fields of `InjCode F dom cod` in o
 ```
 
 <!--en-->
-Finally, the concrete pair `(F,code)` is inserted into a propositional truncation. The resulting term `injL : InjL dom cod` states that a constructible graph carrying an injection code exists, while forgetting which graph was constructed. This is the proposition needed in cardinal comparisons and can be eliminated when the desired conclusion is again a proposition. The particular `F` and `code` remain separately available within the instantiated module when a construction needs them. Thus it is the coded graph, not the external rule itself, that has been internalized in `L`.
+**Construction** (`injL`{.Agda}) Finally, the pair of `F`{.Agda} and `code`{.Agda} is placed under the sheaf existential. The term `injL : InjL dom cod`{.Agda} states that a constructible graph carrying an injection code exists, and it forgets which graph was constructed. This is the proposition that comparisons of cardinals need, and it can be eliminated when the desired conclusion is a null proposition. The particular `F`{.Agda} and `code`{.Agda} remain available in the instantiated module when a construction needs them. Thus it is the coded graph, not the external rule itself, that has been internalized in `L`.
 <!--zh-->
-最后，把具体的对 `(F,code)` 放入命题截断。所得项 `injL : InjL dom cod` 断言存在一张带单射编码的可构造函数图，同时忘去所构造的是哪一张图。基数比较需要的正是这个命题，并可在目标仍为命题时对它作消去。若某项构造需要具体数据，实例化后的模块中仍可分别使用 `F` 与 `code`。因此，被内化到 `L` 中的是编码后的函数图，而不是外部取值规则本身。
+**构造** (`injL`{.Agda}) 最后，`F`{.Agda} 与 `code`{.Agda} 构成的序对被放到层化存在量化之下。项 `injL : InjL dom cod`{.Agda} 陈述存在一个带有单射编码的可构造图，同时忘掉具体构造的是哪个图。这是基数比较所需要的命题；当所需的结论是零化命题时，可以消去它。当某个构造需要时，具体的 `F`{.Agda} 与 `code`{.Agda} 仍可在实例化的模块中取用。因此被内部化到 `L` 中的是带编码的图，而不是外部的规则本身。
 <!--ja-->
-最後に、具体的な対 `(F,code)` を命題的切り詰めに入れる。得られる項 `injL : InjL dom cod` は、単射の符号をもつ構成可能な関数グラフが存在することを述べ、どのグラフを構成したかは忘れる。基数比較に必要なのはこの命題であり、求める結論が再び命題であるときに消去できる。具体的なデータが必要な構成では、具体化したモジュールの中で `F` と `code` をそれぞれ引き続き使える。したがって `L` に内部化されたのは符号化された関数グラフであり、外部の規則そのものではない。
+**構成** (`injL`{.Agda}) 最後に、`F`{.Agda} と `code`{.Agda} の対を層化存在量化の下に入れる。項 `injL : InjL dom cod`{.Agda} は、単射の符号を運ぶ構成可能グラフが存在することを述べ、どのグラフが構成されたかは忘れる。これは基数の比較が必要とする命題であり、望む結論が零化命題のときには除去できる。具体的な `F`{.Agda} と `code`{.Agda} は、構成が必要とするときには、具体化されたモジュールの中で使える。したがって `L` に内部化されたのは、外側の規則そのものではなく、符号化されたグラフである。
 <!--/-->
 
 ```agda
   injL : InjL dom cod
-  injL = ∣ F , code ∣₁
+  injL = ∣ F , code ∣♯
 ```
+
 </div>
 </details>
+
+<!--en-->
+## Recap
+
+For a `DefinableMap`{.Agda}, the module `Graph`{.Agda} turns the rule into a recursion and collects its graph `F`{.Agda} by Replacement, which is where null resizing is consumed, and it proves single-valuedness `sv`{.Agda}, the exact domain `dm`{.Agda} and the range clause `ran`{.Agda}. With injectivity of the rule, the module `Inj`{.Agda} adds `ij`{.Agda}, assembles `code`{.Agda}, and forgets the graph in `injL`{.Agda}. Thus a definable injection from `dom`{.Agda} to `cod`{.Agda} yields an internal coded injection inside `L`.
+<!--zh-->
+## 小结
+
+对 `DefinableMap`{.Agda}，模块 `Graph`{.Agda} 把规则变成递归，并用替换收集出它的图 `F`{.Agda}，零化命题降级正是在这里被用到，同时证明单值性 `sv`{.Agda}、定义域恰当 `dm`{.Agda} 和值域条款 `ran`{.Agda}。有了规则的单射性，模块 `Inj`{.Agda} 添上 `ij`{.Agda}，组装 `code`{.Agda}，并在 `injL`{.Agda} 中忘掉具体的图。因此从 `dom`{.Agda} 到 `cod`{.Agda} 的可定义单射，在 `L` 内部产生一个内部的编码单射。
+<!--ja-->
+## まとめ
+
+`DefinableMap`{.Agda} について、モジュール `Graph`{.Agda} は規則を再帰に変え、置換によってそのグラフ `F`{.Agda} を集める。零化命題リサイズが使われるのはここである。さらに一価性 `sv`{.Agda}、定義域が正確であること `dm`{.Agda}、値域の条項 `ran`{.Agda} を証明する。規則の単射性があれば、モジュール `Inj`{.Agda} は `ij`{.Agda} を加えて `code`{.Agda} を組み立て、`injL`{.Agda} で具体的なグラフを忘れる。こうして `dom`{.Agda} から `cod`{.Agda} への定義可能な単射は、`L` の内部で内部の符号化された単射を与える。
+<!--/-->

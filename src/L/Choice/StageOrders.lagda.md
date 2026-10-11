@@ -12,165 +12,116 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-All constructions are carried out at a fixed universe level under the single hypothesis `LEM (ℓ-suc ℓ)`. This same assumption is passed to the construction of the name order and to the least-name search; assembling the stage orders introduces no additional classical premise.
+For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different stages are ordered by their [birth stages]{.term-intro #birth-stage}, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+
+A constructible set is a definable subset of some earlier stage, and the stage over which it is first definable is its birth stage. Two sets with different birth stages are easy to compare: the earlier birth comes first. Two sets born over the same stage `δ`{.Agda} are subsets of `Lset δ`{.Agda} defined by formulas, and the preceding chapter compares them by their least names, once `Lset δ`{.Agda} carries a well-order. So the order on a stage uses the orders on the stages below it, and it is defined by recursion along membership. Recursion along membership produces values only in sheaves that are h-sets, which forces a particular form for an order. The chapter answers three questions:
+
+- How is the birth stage of a constructible set defined, and where does it lie?
+- How does a well-order of one stage induce an order on the sets born over it?
+- How do the orders of all smaller stages assemble into the order of a stage?
 <!--zh-->
-全部构造都在固定的宇宙层级与单一假设 `LEM (ℓ-suc ℓ)` 下进行。同一假设既传给名字序的构造，也传给最小名字的搜索；把各层的序装配成族时不再加入其他经典前提。
+对每个序数，本章在相应可构造[层]{.term-ref #stage}的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前[层]{.term-ref #stage}之上的最小名字排序。成员关系归纳同时给出各[层]{.term-ref #stage}的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+
+可构造集合是某个更早的[层]{.term-ref #stage}的可定义子集，它首次可定义所在的[层]{.term-ref #stage}就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一[层]{.term-ref #stage} `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个[层]{.term-ref #stage}上的序要用到它之下各[层]{.term-ref #stage}上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的[层]{.term-ref #sheaf}中取值，这就决定了序必须采取的形式。本章回答三个问题：
+
+- 可构造集合的诞生层如何定义，它位于何处？
+- 一个[层]{.term-ref #stage}上的良序如何诱导在它之上诞生的集合的序？
+- 所有更小[层]{.term-ref #stage}上的序如何装配成一个[层]{.term-ref #stage}的序？
 <!--ja-->
-すべての構成は、固定した宇宙レベルと一つの仮定 `LEM (ℓ-suc ℓ)` のもとで行われる。同じ仮定が名前順序の構成と最小名の探索に渡され、段階順序を族へ組み立てる際には新たな古典的前提を加えない。
+本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。[誕生段階]{.term-intro #birth-stage}が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+
+構成可能集合は、ある早い段階の定義可能部分集合であり、それが最初に定義可能になる段階が誕生段階である。誕生段階が異なる二つの集合は比較しやすい。誕生が早いほうが前に来る。同じ段階 `δ`{.Agda} の上で誕生した二つの集合は、論理式で定義された `Lset δ`{.Agda} の部分集合であり、`Lset δ`{.Agda} が整列順序をもつなら、前の章がそれらを最小の名前によって比較する。したがって一つの段階の上の順序は、その下の段階の上の順序を用い、帰属に沿った再帰で定義される。帰属に沿った再帰は、h-集合である層にしか値をとれないので、順序のとるべき形が定まる。本章は三つの問いに答える。
+
+- 構成可能集合の誕生段階はどう定義され、どこにあるか。
+- 一つの段階の整列順序は、その上で誕生した集合の上の順序をどう導くか。
+- より小さなすべての段階の上の順序は、どのように組み合わさって一つの段階の順序になるか。
 <!--/-->
 
 ```agda
-module L.Choice.StageOrders {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Choice.StageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-induction-compute )
-open import V.Model {ℓ} using ( self∈sucV )
-open import L.Constructible {ℓ}
-  using ( IsOrd; isL; Lset; Lset→isL )
-open import L.Ordinal {ℓ} using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} lem using ( ord-tri )
-open import L.Stage {ℓ} lem using ( stage; stage-ord; stage-mem; stage-earliest )
-open import L.Axioms.Basic {ℓ} using ( Lset-suc )
-open import L.Choice.FirstIntersectionStage {ℓ} lem using ( IsPredOf; predOf; carveAt )
-open import L.Choice.FiniteStageOrders {ℓ} lem using ( Tri-map )
-open import L.Choice.CanonicalNames {ℓ} lem using ( module Naming )
-open import L.WellOrder.Base {ℓ-suc ℓ}
-  using ( Tri; lt; eq; gt; SWO; IsLeast; isPropLeastOf )
+open import Base.DoubleNegationSheaf
+  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
+        ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ↪-inj )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; isL; Lset; Lset→isL )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri ) renaming ( Tri to Tri₃ )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stage-earliest )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
+open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( IsPredOf; predOf; carveAt )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( Tri-map )
+open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( module Naming )
+open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; module SWO♯; IsLeast )
 ```
 
 <!--en-->
+## The birth stage of a constructible set
 
-For each ordinal `γ`, this chapter constructs in the ambient type theory a strict well-order on the members of `Lset γ`. The construction has two nested parts. A set is first assigned the ordinal over which it is first definable; sets born at different ordinals are ordered by those ordinals, while sets born together are ordered by their least names over the common earlier stage. Membership induction then supplies these stage orders simultaneously. The result is a host-level order at each stage, not yet an internal relation of set theory and not a single well-order of all of `L`.
+A constructible set `x`{.Agda} belongs to some stage `Lset σ`{.Agda}, and `stage x p`{.Agda} is the earliest such `σ`{.Agda}, where `p : ⟨ isL x ⟩`{.Agda} is the proof that `x`{.Agda} is constructible. A stage is the union of the definable power sets of the earlier stages, so `x`{.Agda} is already definable over a stage below `stage x p`{.Agda}, and minimality forces `stage x p`{.Agda} to be a successor `sucV δ`{.Agda}. The ordinal `δ`{.Agda} is the birth stage of `x`{.Agda}: the stage over which `x`{.Agda} first appears as a definable subset.
+
+We read membership in the structure `𝒮ᵥ`{.Agda} of the hierarchy `V♯`{.Agda}, as in the preceding chapter: `x ∈ˢ y`{.Agda} is a [null proposition]{.term-ref #null-proposition} and `x ∈ᵗ y`{.Agda} is its underlying type.
 <!--zh-->
+## 可构造集合的诞生层
 
-对每个序数 `γ`，本章在宿主类型论中构造 `Lset γ` 的元素上的严格良序。构造分为相互嵌套的两层。先为每个集合指定它最初成为可定义子集时所依据的序数；诞生序数不同的集合按诞生序数排序，同生的集合则按共同前层之上的最小名字排序。随后借成员关系归纳同时得到各层的序。所得结果是每一层处的宿主层良序，还不是集合论内部的关系，也不是整个 `L` 上的单一良序。
+可构造集合 `x`{.Agda} 属于某个[层]{.term-ref #stage} `Lset σ`{.Agda}，`stage x p`{.Agda} 是这样的 `σ`{.Agda} 中最早的一个，其中 `p : ⟨ isL x ⟩`{.Agda} 是 `x`{.Agda} 可构造的证明。一个[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并，所以 `x`{.Agda} 在 `stage x p`{.Agda} 之下的某个[层]{.term-ref #stage}上已经可定义，而极小性迫使 `stage x p`{.Agda} 是后继 `sucV δ`{.Agda}。序数 `δ`{.Agda} 就是 `x`{.Agda} 的诞生层：`x`{.Agda} 首次作为可定义子集出现时所在的[层]{.term-ref #stage}。
+
+如同上一章，我们在累积层级 `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中读成员关系：`x ∈ˢ y`{.Agda} 是[零化命题]{.term-ref #null-proposition}，`x ∈ᵗ y`{.Agda} 是它的底层类型。
 <!--ja-->
+## 構成可能集合の誕生段階
 
-各順序数 `γ` に対して、この章では周囲の型理論において `Lset γ` の要素上の狭義整列順序を構成する。構成は二重になっている。まず各集合に、それが初めて定義可能な部分集合として現れるときの基礎となる順序数を割り当てる。誕生順序数が異なる集合はその順序数で比較し、同時に生まれた集合は共通の直前段階上の最小の名前で比較する。次に所属帰納法によって、各段階の順序を同時に得る。得られるのは各段階における周囲の型理論の整列順序であり、集合論内部の関係でも、`L` 全体の単一の整列順序でもない。
-<!--/-->
+構成可能集合 `x`{.Agda} はある段階 `Lset σ`{.Agda} に属し、`stage x p`{.Agda} はそのような `σ`{.Agda} のうち最も早いものである。ここで `p : ⟨ isL x ⟩`{.Agda} は `x`{.Agda} が構成可能であることの証明である。段階は、より早い段階の定義可能冪集合の和集合なので、`x`{.Agda} は `stage x p`{.Agda} より下のある段階の上ですでに定義可能であり、極小性により `stage x p`{.Agda} は後者 `sucV δ`{.Agda} でなければならない。順序数 `δ`{.Agda} が `x`{.Agda} の誕生段階であり、`x`{.Agda} が定義可能部分集合として最初に現れる段階である。
 
-<!--en-->
-The classical assumption is used at the point where a merely inhabited family of names is turned into its determined least member. For every index, `stepAt` is uniformly obtained from this least-name construction.
-<!--zh-->
-经典假设用于把仅仅非空的名字族变成其确定的最小元素。对每个指数，`stepAt` 都统一地由这个最小名字构造得到。
-<!--ja-->
-古典的仮定は、単に非空である名前の族を、その確定した最小要素へ変える箇所で用いられる。どの添字に対しても、`stepAt` はこの最小名の構成から一様に得られる。
-<!--/-->
-
-
-
-<!--en-->
-The objects ordered here are members of the cumulative hierarchy as seen by the ambient type theory. Their membership proofs travel with them, but those proofs are propositions, so they do not create extra copies of an element. This distinction will matter when the same order is later described and represented inside `L`.
-<!--zh-->
-此处被排序的对象，是宿主类型论所见的累积层级元素。成员关系证明随元素一同携带，但这些证明是命题，因而不会制造同一元素的额外副本。后文在 `L` 内描述并表示同一良序时，这一区分至关重要。
-<!--ja-->
-ここで順序づける対象は、周囲の型理論から見た累積階層の要素である。所属の証明も要素とともに運ばれるが、それらは命題なので、同じ要素の余分な複製を生じさせない。この区別は、のちに同じ順序を `L` の内部で記述し表現するときに重要になる。
-<!--/-->
-
-<!--en-->
-To locate a set's birth, begin with the earliest ordinal stage containing it. That stage is a successor, so it has a predecessor; this predecessor is the stage over which the set first appears as a definable subset. Ordinal trichotomy will later show that this birth lies strictly below every ordinal stage containing the set.
-<!--zh-->
-为确定集合的诞生序数，先取包含它的最早序数层。该层是后继层，因而有一个前驱；这个前驱就是该集合首次作为可定义子集出现时所依据的层。随后，序数三歧性将说明这个诞生序数严格低于每个包含该集合的序数层。
-<!--ja-->
-集合の誕生順序数を定めるには、まずそれを含む最も早い順序数段階を取る。その段階は後続段階なので先行者をもち、この先行者が、集合が初めて定義可能な部分集合として現れるときの基礎段階である。のちに順序数の三分性を用いて、この誕生順序数が集合を含むどの順序数段階よりも真に下にあることを示す。
-<!--/-->
-
-<!--en-->
-Once a stage is well-ordered, its formulas and parameter lists form well-ordered names for the next stage. A successor-stage member may have many such names, so the construction selects the least one and compares members through these selected representatives. The relevant uniqueness belongs to the least representative, not to names in general.
-<!--zh-->
-一旦某层已有良序，其公式与参数列便组成下一层的良序名字。一个后继层元素可能有许多这样的名字，因此构造选取其中最小者，并借这些选定代表比较元素。这里的唯一性属于最小代表，而不属于一般的名字。
-<!--ja-->
-ある段階が整列順序づけられると、その論理式とパラメータ列は次の段階の整列順序づけられた名前をなす。後続段階の一つの要素が多くの名前をもつこともあるので、構成はその最小のものを選び、選ばれた代表を通して要素を比較する。ここで一意なのは最小代表であり、名前一般ではない。
-<!--/-->
-
-<!--en-->
-Several changes of representation occur in this construction: from a presented index to the set it denotes, from a set to a member paired with its membership proof, and from a member to its least name. Each change is injective, so equality and strict comparison can be transported without identifying distinct elements.
-<!--zh-->
-本构造会数次改变表示：从呈现索引到它所表示的集合，从集合到集合与其成员关系证明组成的元素，以及从元素到其最小名字。每次改变都是单射的，因此可以搬运相等与严格比较，而不会认同不同的元素。
-<!--ja-->
-この構成では表現を何度か変える。表示の添字からそれが表す集合へ、集合から所属証明を伴う要素へ、さらに要素からその最小名へと移る。どの変更も単射なので、異なる要素を同一視することなく等しさと狭義比較を移せる。
+前の章と同じく、帰属は累積階層 `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} で読む。`x ∈ˢ y`{.Agda} は[零化命題]{.term-ref #null-proposition}であり、`x ∈ᵗ y`{.Agda} はその基礎型である。
 <!--/-->
 
 ```agda
-open import Cubical.Functions.Embedding using ( isEmbedding→Inj )
-open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded )
+open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Name completeness gives only propositional truncation of existence: it says that a denoting name merely exists, without exposing a chosen one. The later least-element argument may eliminate this truncation because the total type of least names is itself a proposition.
+Order data will be shown to form an h-set, and this uses that h-sets are closed under dependent functions (`isSetΠ`{.Agda}, `isSetΠ2`{.Agda}).
 <!--zh-->
-名字完备性只给出存在性的命题截断：它断言指称该集合的名字仅仅存在，并不展示某个选定名字。后面的极小元论证能够消去这一截断，因为最小名字的总类型本身是命题。
+下面要证明序的数据构成 h-集合，这用到 h-集合对依值函数封闭 (`isSetΠ`{.Agda}、`isSetΠ2`{.Agda})。
 <!--ja-->
-名前の完全性が与えるのは存在の命題的切り詰めだけである。すなわち、指示する名前が単に存在すると述べるだけで、選ばれた名前を示さない。後の最小要素の議論がこの切り詰めを除去できるのは、最小名の全体型そのものが命題だからである。
+順序のデータが h-集合をなすことを後で示すが、これは h-集合が依存関数について閉じていること (`isSetΠ`{.Agda}、`isSetΠ2`{.Agda}) を用いる。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( setIsSet )
-open import Cubical.HITs.CumulativeHierarchy.Properties
+open import Cubical.Foundations.HLevels using ( isSetΠ; isSetΠ2 )
 ```
 
 <!--en-->
-A hierarchy set has both a small presentation type and an ambient membership type. The presentation map embeds the former into the latter. This bridge lets the construction use small parameters when forming names while retaining an order stated directly on the members of `Lset γ`.
+**Construction** (`theCarve`{.Agda}) The earliest stage `stage x p`{.Agda} is an ordinal that carries the property of containing `x`{.Agda}, and no smaller ordinal does (`stage-ord`{.Agda}, `stage-earliest`{.Agda}). The general result `predOf`{.Agda} then gives its predecessor, provided that merely some `δ`{.Agda} below the stage has the property at `sucV δ`{.Agda}. That is `carveAt`{.Agda}: a member of `Lset σ`{.Agda} lies in the definable power set of an earlier stage, so the property holds at its successor, which is the identity `λ δ hz → hz`{.Agda}. The result is an ordinal `δ`{.Agda} with `IsPredOf (stage x p) δ`{.Agda}, that is, with `sucV δ ≡ stage x p`{.Agda}.
 <!--zh-->
-层级中的集合既有小呈现类型，也有宿主成员关系类型。呈现映射把前者嵌入后者。这座桥使构造能在形成名字时使用小参数，同时保留直接陈述在 `Lset γ` 元素上的序。
+**构造** (`theCarve`{.Agda}) 最早的[层]{.term-ref #stage} `stage x p`{.Agda} 是序数，具有「包含 `x`{.Agda}」这一性质，而更小的序数都不具有 (`stage-ord`{.Agda}、`stage-earliest`{.Agda})。一般结果 `predOf`{.Agda} 因此给出它的前驱，只要仅仅存在这[层]{.term-ref #stage}之下的某个 `δ`{.Agda} 使性质在 `sucV δ`{.Agda} 处成立。这正是 `carveAt`{.Agda}：`Lset σ`{.Agda} 的元素属于某个更早的[层]{.term-ref #stage}的可定义幂集，所以性质在它的后继处成立，这就是恒等函数 `λ δ hz → hz`{.Agda}。结果是一个序数 `δ`{.Agda} 连同 `IsPredOf (stage x p) δ`{.Agda}，即 `sucV δ ≡ stage x p`{.Agda}。
 <!--ja-->
-階層の集合には、小さな表示型と周囲の所属型の両方がある。表示写像は前者を後者へ埋め込む。この橋により、名前を作るときには小さなパラメータを使いながら、`Lset γ` の要素上に直接述べられた順序を保てる。
-<!--/-->
-
-```agda
-  using ( ⟪_⟫; ⟪_⟫↪; isEmb⟪_⟫↪; ∈∈ₛ; ∈ₛ⟪_⟫↪_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-open InfinitySet using ( sucV )
-```
-
-<!--en-->
-From this point on, `S` denotes the ambient carrier of sets. Statements such as `x ∈ˢ Lset γ` are therefore external types expressing membership in a constructible stage; they are not yet formulas evaluated in the object theory.
-<!--zh-->
-从此处起，`S` 表示集合的宿主载体。因此，`x ∈ˢ Lset γ` 一类陈述是表达可构造层成员关系的外部类型，还不是在对象理论中求值的公式。
-<!--ja-->
-ここから `S` は集合の周囲の台を表す。したがって `x ∈ˢ Lset γ` のような主張は、構成可能段階への所属を表す外部の型であり、まだ対象理論で評価される論理式ではない。
-<!--/-->
-
-```agda
-open hPropView 𝒮ᵥ
-```
-
-<!--en-->
-## The stage a set is carved at
-<!--zh-->
-## 一个集合被雕出的层
-<!--ja-->
-## 集合が切り出される段階
-<!--/-->
-
-<!--en-->
-Apply the general carving argument to the property that `x` belongs to a stage. Since `stage x p` is the earliest stage with this property, the result supplies an ordinal `δ` whose successor is exactly `stage x p`. Thus `δ` is the predecessor of the earliest containing stage, rather than another least stage chosen independently.
-<!--zh-->
-把一般切取论证用于「`x` 属于某层」这一性质。由于 `stage x p` 是满足该性质的最早层，结果给出序数 `δ`，其后继恰等于 `stage x p`。因此，`δ` 是最早包含层的前驱，并不是另行选出的另一个最早层。
-<!--ja-->
-一般の切り出しの議論を、「`x` がある段階に属する」という性質に適用する。`stage x p` はこの性質を満たす最も早い段階なので、その結果は、後続がちょうど `stage x p` となる順序数 `δ` を与える。したがって `δ` は最初の包含段階の先行者であり、独立に選ばれた別の最小段階ではない。
+**構成** (`theCarve`{.Agda}) 最も早い段階 `stage x p`{.Agda} は、`x`{.Agda} を含むという性質をもつ順序数であり、それより小さい順序数はこの性質をもたない (`stage-ord`{.Agda}、`stage-earliest`{.Agda})。したがって一般的な結果 `predOf`{.Agda} がその直前の順序数を与える。ただし、この段階より下のある `δ`{.Agda} について、性質が `sucV δ`{.Agda} で成り立つことが単に存在する必要がある。これが `carveAt`{.Agda} である。`Lset σ`{.Agda} の要素は早い段階の定義可能冪集合に属するので、性質はその後者で成り立ち、これは恒等関数 `λ δ hz → hz`{.Agda} である。結果は順序数 `δ`{.Agda} と `IsPredOf (stage x p) δ`{.Agda}、すなわち `sucV δ ≡ stage x p`{.Agda} である。
 <!--/-->
 
 ```agda
 theCarve : (x : S) (p : ⟨ isL x ⟩) → Σ[ δ ∶ S ] IsPredOf (stage x p) δ
-theCarve x p = predOf (λ σ → x ∈ˢ Lset σ) (stage x p) (stage-ord x p)
-  (stage-earliest x p)
+theCarve x p = predOf (λ σ → x ∈ˢ Lset σ) (stage x p) (stage-ord x p) (stage-earliest x p)
   (carveAt (λ σ → x ∈ˢ Lset σ) (stage x p) x (stage-mem x p) (λ δ hz → hz))
 ```
 
 <!--en-->
-The ordinal `birth x p` is this predecessor. Mathematically, it records the stage over which `x` first appears as a definable subset. It should not be read as the von Neumann rank of `x`; the only identification made here is between its successor and the earliest constructible stage containing `x`.
+**Definition** (`birth`{.Agda}) The birth stage of `x`{.Agda} is the first component of `theCarve x p`{.Agda}. The definition is sealed with `opaque`{.Agda}, so that later arguments use the properties proved below and not the construction.
 <!--zh-->
-序数 `birth x p` 就是这个前驱。从数学上说，它记录 `x` 首次作为可定义子集出现时所依据的层。不应把它理解为 `x` 的冯·诺伊曼秩；此处给出的等同仅是：它的后继就是最早包含 `x` 的可构造层。
+**定义** (`birth`{.Agda}) `x`{.Agda} 的诞生层是 `theCarve x p`{.Agda} 的第一分量。定义用 `opaque`{.Agda} 封装，使得后面的论证使用下面证明的性质，而不使用构造本身。
 <!--ja-->
-順序数 `birth x p` はこの先行者である。数学的には、`x` が初めて定義可能な部分集合として現れるときの基礎段階を記録する。これを `x` のフォン・ノイマン階数と読んではならない。ここで示される同一視は、その後続が `x` を含む最も早い構成可能段階であることだけである。
+**定義** (`birth`{.Agda}) `x`{.Agda} の誕生段階は `theCarve x p`{.Agda} の第一成分である。定義は `opaque`{.Agda} で封じてあり、後の議論は構成そのものではなく、以下で証明する性質を用いる。
 <!--/-->
 
 ```agda
@@ -180,11 +131,11 @@ opaque
 ```
 
 <!--en-->
-The predecessor data in `theCarve x p` contain both a proof that the chosen predecessor is an ordinal and the equation identifying its successor with `stage x p`. The theorem `birth-ord` reads the former component, so `birth x p` may later be compared with other ordinals and used as an index for membership induction.
+**Lemma** (`birth-ord`{.Agda}) The birth stage is an ordinal, by the first component of the second projection of `theCarve x p`{.Agda}. Hence it can be compared with other ordinals and used as an index for membership induction.
 <!--zh-->
-`theCarve x p` 给出的前驱数据同时包含两项：所取前驱是序数，以及它的后继等于 `stage x p`。定理 `birth-ord` 读出前一项，使 `birth x p` 随后可以与其他序数比较，也可以作为成员关系归纳的指标。
+**引理** (`birth-ord`{.Agda}) 诞生层是序数，这是 `theCarve x p`{.Agda} 的第二投影的第一分量。因此它可以和其他序数比较，也可以用作成员关系归纳的索引。
 <!--ja-->
-`theCarve x p` の先行者データには、選ばれた先行者が順序数であることの証明と、その後続を `stage x p` と同一視する等式の両方が含まれる。`birth-ord` は前者を読み出すので、後で `birth x p` を他の順序数と比較し、所属帰納法の添字として用いることができる。
+**補題** (`birth-ord`{.Agda}) 誕生段階は順序数である。これは `theCarve x p`{.Agda} の第二射影の第一成分である。したがって他の順序数と比較でき、帰属に関する帰納法の添字として使える。
 <!--/-->
 
 ```agda
@@ -195,11 +146,11 @@ opaque
 ```
 
 <!--en-->
-The second projection gives the defining equation `sucV (birth x p) ≡ stage x p`. This equation connects the two useful viewpoints: `stage` tells where `x` first belongs, while `birth` tells the earlier stage over which `x` was formed.
+**Lemma** (`birth-suc`{.Agda}) The second component gives the defining equation `sucV (birth x p) ≡ stage x p`{.Agda}. It connects two viewpoints: `stage`{.Agda} says where `x`{.Agda} first belongs, and `birth`{.Agda} says over which stage `x`{.Agda} was formed.
 <!--zh-->
-第二个投影给出定义性等式 `sucV (birth x p) ≡ stage x p`。这条等式连接两种有用观点：`stage` 指出 `x` 首次属于哪一层，而 `birth` 指出 `x` 据哪一前层形成。
+**引理** (`birth-suc`{.Agda}) 第二分量给出定义等式 `sucV (birth x p) ≡ stage x p`{.Agda}。它联系起两种观点：`stage`{.Agda} 说明 `x`{.Agda} 首次属于哪一[层]{.term-ref #stage}，`birth`{.Agda} 说明 `x`{.Agda} 是在哪一[层]{.term-ref #stage}之上形成的。
 <!--ja-->
-第二の射影は定義的な等式 `sucV (birth x p) ≡ stage x p` を与える。この等式は二つの有用な見方を結ぶ。`stage` は `x` が初めて属する段階を示し、`birth` は `x` がどの直前段階を基礎として作られたかを示す。
+**補題** (`birth-suc`{.Agda}) 第二成分が定義の等式 `sucV (birth x p) ≡ stage x p`{.Agda} を与える。これは二つの見方を結ぶ。`stage`{.Agda} は `x`{.Agda} が最初にどこに属するかを、`birth`{.Agda} は `x`{.Agda} がどの段階の上で作られたかを述べる。
 <!--/-->
 
 ```agda
@@ -208,39 +159,37 @@ The second projection gives the defining equation `sucV (birth x p) ≡ stage x 
 ```
 
 <!--en-->
-Because `x` belongs to its earliest stage and that stage is `sucV (birth x p)`, it belongs to the successor stage over its birth. This is precisely the membership needed to treat `x` as a definable subset of `Lset (birth x p)` and hence to assign it a name there.
+**Lemma** (`birth-mem`{.Agda}) The set `x`{.Agda} belongs to the successor of its birth stage, because it belongs to its earliest stage and that stage is `sucV (birth x p)`{.Agda}. This is the membership that lets us treat `x`{.Agda} as a definable subset of `Lset (birth x p)`{.Agda} and name it there.
 <!--zh-->
-因为 `x` 属于其最早层，而该层就是 `sucV (birth x p)`，所以 `x` 属于其诞生序数的后继层。正是这条成员关系，使我们能把 `x` 看作 `Lset (birth x p)` 的可定义子集，并在那里为它指定名字。
+**引理** (`birth-mem`{.Agda}) 集合 `x`{.Agda} 属于它的诞生层的后继，因为它属于自己最早的[层]{.term-ref #stage}，而这一[层]{.term-ref #stage}就是 `sucV (birth x p)`{.Agda}。这个成员关系使我们能把 `x`{.Agda} 看作 `Lset (birth x p)`{.Agda} 的可定义子集，并在那里给它命名。
 <!--ja-->
-`x` はその最も早い段階に属し、その段階は `sucV (birth x p)` なので、`x` は誕生順序数の後続段階に属する。この所属こそ、`x` を `Lset (birth x p)` の定義可能な部分集合と見なし、そこで名前を与えるために必要なものである。
+**補題** (`birth-mem`{.Agda}) 集合 `x`{.Agda} は誕生段階の後者に属する。`x`{.Agda} は最も早い段階に属し、その段階が `sucV (birth x p)`{.Agda} だからである。この帰属により、`x`{.Agda} を `Lset (birth x p)`{.Agda} の定義可能部分集合として扱い、そこで名前を付けることができる。
 <!--/-->
 
 ```agda
-birth-mem : (x : S) (p : ⟨ isL x ⟩) → ⟨ x ∈ˢ Lset (sucV (birth x p)) ⟩
-birth-mem x p =
-  subst (λ w → ⟨ x ∈ˢ Lset w ⟩) (sym (birth-suc x p)) (stage-mem x p)
+birth-mem : (x : S) (p : ⟨ isL x ⟩) → x ∈ᵗ Lset (sucV (birth x p))
+birth-mem x p = subst (λ w → x ∈ᵗ Lset w) (sym (birth-suc x p)) (stage-mem x p)
 ```
 
 <!--en-->
-The birth ordinal itself lies in its successor ordinal, and the predecessor equation transports this membership to `stage x p`. Consequently the earliest stage containing `x` also contains the ordinal over which `x` was formed.
+**Lemma** (`birth-stage`{.Agda}) The birth stage belongs to the earliest stage containing `x`{.Agda}: it lies in its own successor (`self∈sucV`{.Agda}), and the successor is `stage x p`{.Agda} by `birth-suc`{.Agda}.
 <!--zh-->
-诞生序数自身属于它的后继序数，前驱等式把这条成员关系搬运到 `stage x p`。因此，最早包含 `x` 的层也包含 `x` 形成时所依据的序数。
+**引理** (`birth-stage`{.Agda}) 诞生层属于包含 `x`{.Agda} 的最早的[层]{.term-ref #stage}：它属于自己的后继 (`self∈sucV`{.Agda})，而由 `birth-suc`{.Agda} 这个后继就是 `stage x p`{.Agda}。
 <!--ja-->
-誕生順序数自身はその後続順序数に属し、先行者の等式がこの所属を `stage x p` へ移す。したがって `x` を含む最も早い段階は、`x` が作られるときの基礎となった順序数も含む。
+**補題** (`birth-stage`{.Agda}) 誕生段階は、`x`{.Agda} を含む最も早い段階に属する。それは自分自身の後者に属し (`self∈sucV`{.Agda})、`birth-suc`{.Agda} によりその後者は `stage x p`{.Agda} だからである。
 <!--/-->
 
 ```agda
-birth-stage : (x : S) (p : ⟨ isL x ⟩) → ⟨ birth x p ∈ˢ stage x p ⟩
-birth-stage x p =
-  subst (λ w → ⟨ birth x p ∈ˢ w ⟩) (birth-suc x p) (self∈sucV (birth x p))
+birth-stage : (x : S) (p : ⟨ isL x ⟩) → birth x p ∈ᵗ stage x p
+birth-stage x p = subst (birth x p ∈ᵗ_) (birth-suc x p) (self∈sucV (birth x p))
 ```
 
 <!--en-->
-Although `birth` receives a proof `p` that `x` is constructible, its value contains no mathematical choice of such a proof. Constructibility is a proposition, so any two proofs `p` and `q` are equal; applying `birth x` to that equality shows that both inputs yield the same ordinal.
+**Lemma** (`birth-proof`{.Agda}) The birth stage does not depend on the proof of constructibility. Constructibility is a proposition, so any two proofs `p`{.Agda} and `q`{.Agda} are equal, and applying `birth x`{.Agda} to that equality gives `birth x p ≡ birth x q`{.Agda}.
 <!--zh-->
-虽然 `birth` 接收 `x` 可构造的一份证明 `p`，其值并不包含对这类证明的数学选择。可构造性是命题，所以任意两份证明 `p` 与 `q` 都相等；把函数 `birth x` 作用于该等式，即得两种输入产生同一序数。
+**引理** (`birth-proof`{.Agda}) 诞生层不依赖可构造性的证明。可构造性是命题，所以任意两个证明 `p`{.Agda} 与 `q`{.Agda} 相等，把 `birth x`{.Agda} 作用于这个相等，得到 `birth x p ≡ birth x q`{.Agda}。
 <!--ja-->
-`birth` は `x` が構成可能であることの証明 `p` を受け取るが、その値はそのような証明の数学的な選択を含まない。構成可能性は命題なので、任意の二つの証明 `p` と `q` は等しい。その等式に関数 `birth x` を作用させれば、どちらの入力からも同じ順序数が得られる。
+**補題** (`birth-proof`{.Agda}) 誕生段階は構成可能性の証明に依存しない。構成可能性は命題なので、任意の二つの証明 `p`{.Agda} と `q`{.Agda} は等しく、この等式に `birth x`{.Agda} を適用すると `birth x p ≡ birth x q`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -249,257 +198,484 @@ birth-proof x p q = cong (birth x) ((isL x) .snd p q)
 ```
 
 <!--en-->
-Suppose `x ∈ Lset γ`, with `γ` an ordinal. Trichotomy compares `γ` with the earliest stage `stage x p`. The case `γ ∈ stage x p` is impossible: it would exhibit an earlier ordinal stage that already contains `x`, contradicting the defining minimality of `stage x p`.
+**Lemma** (`birth-in`{.Agda}) If `x`{.Agda} lies in `Lset γ`{.Agda} for an ordinal `γ`{.Agda}, the birth stage of `x`{.Agda} belongs to `γ`{.Agda}. This is what places every member of a stage among the smaller ordinals, for which the induction hypothesis will already supply an order. The comparison of the ordinals `γ`{.Agda} and `stage x p`{.Agda} (`ord-tri`{.Agda}) is a sheaf existential, and the goal is a null proposition, so `rec♯`{.Agda} eliminates it into the helper `decideIn`{.Agda}.
 <!--zh-->
-设 `x ∈ Lset γ`，且 `γ` 是序数。用三歧性比较 `γ` 与最早层 `stage x p`。情形 `γ ∈ stage x p` 不可能成立：它会给出一个更早且已包含 `x` 的序数层，违背 `stage x p` 的定义性最早性。
+**引理** (`birth-in`{.Agda}) 若 `x`{.Agda} 属于某个序数 `γ`{.Agda} 的 `Lset γ`{.Agda}，则 `x`{.Agda} 的诞生层属于 `γ`{.Agda}。正是这一点把一个[层]{.term-ref #stage}的每个元素的诞生层放在更小的序数之中，归纳假设已经为这些序数提供了序。序数 `γ`{.Agda} 与 `stage x p`{.Agda} 的比较 (`ord-tri`{.Agda}) 是层化存在量化，而目标是零化命题，所以 `rec♯`{.Agda} 把它消去到辅助函数 `decideIn`{.Agda} 中。
 <!--ja-->
-`x ∈ Lset γ` であり、`γ` が順序数であるとする。三分性により `γ` と最初の段階 `stage x p` を比較する。`γ ∈ stage x p` の場合は不可能である。すでに `x` を含む、より早い順序数段階が得られ、`stage x p` の定義上の最小性に反するからである。
+**補題** (`birth-in`{.Agda}) `x`{.Agda} が順序数 `γ`{.Agda} について `Lset γ`{.Agda} に属するなら、`x`{.Agda} の誕生段階は `γ`{.Agda} に属する。これによって、段階のすべての要素の誕生段階が、帰納法の仮定がすでに順序を与えているより小さな順序数の中に置かれる。順序数 `γ`{.Agda} と `stage x p`{.Agda} の比較 (`ord-tri`{.Agda}) は層化存在量化であり、目標は零化命題なので、`rec♯`{.Agda} がそれを補助関数 `decideIn`{.Agda} へ除去する。
 <!--/-->
 
 ```agda
-private
-  decideIn : (γ x : S) → IsOrd γ → (p : ⟨ isL x ⟩) → ⟨ x ∈ˢ Lset γ ⟩
-           → ⟨ γ ∈ˢ stage x p ⟩ ⊎ ((γ ≡ stage x p) ⊎ ⟨ stage x p ∈ˢ γ ⟩)
-           → ⟨ birth x p ∈ˢ γ ⟩
-  decideIn γ x ordγ p h (inl γ∈) = ⊥₀-rec (stage-earliest x p γ ordγ h γ∈)
+birth-in : (γ : S) → IsOrd γ → (x : S) (p : ⟨ isL x ⟩) → x ∈ᵗ Lset γ → birth x p ∈ᵗ γ
+birth-in γ ordγ x p h = rec♯ ((birth x p ∈ γ) .fst) ((birth x p ∈ γ) .snd) decideIn
+  (ord-tri γ ordγ (stage x p) (stage-ord x p))
+  where
 ```
 
 <!--en-->
-If `γ` equals the earliest stage, `birth-stage` gives the desired membership directly after transport. If the earliest stage belongs to `γ`, transitivity of the ordinal `γ` combines `birth x p ∈ stage x p` with `stage x p ∈ γ`. These are the two possible noncontradictory cases.
+**Proof** There are three cases. The case `γ ∈ stage x p`{.Agda} is impossible: it would be an earlier stage containing `x`{.Agda}, against `stage-earliest`{.Agda}. If `γ`{.Agda} equals the earliest stage, `birth-stage`{.Agda} gives the membership after transport. If the earliest stage belongs to `γ`{.Agda}, the transitivity of the ordinal `γ`{.Agda} combines `birth x p ∈ stage x p`{.Agda} with `stage x p ∈ γ`{.Agda}.
 <!--zh-->
-若 `γ` 等于最早层，搬运 `birth-stage` 即直接得到所需成员关系。若最早层属于 `γ`，则序数 `γ` 的传递性把 `birth x p ∈ stage x p` 与 `stage x p ∈ γ` 合成。它们是两个不导致矛盾的可能情形。
+**证明** 有三种情形。`γ ∈ stage x p`{.Agda} 的情形不可能：那会是包含 `x`{.Agda} 的更早的[层]{.term-ref #stage}，与 `stage-earliest`{.Agda} 矛盾。若 `γ`{.Agda} 等于最早的[层]{.term-ref #stage}，则 `birth-stage`{.Agda} 经传输给出成员关系。若最早的[层]{.term-ref #stage}属于 `γ`{.Agda}，则序数 `γ`{.Agda} 的传递性把 `birth x p ∈ stage x p`{.Agda} 与 `stage x p ∈ γ`{.Agda} 合起来。
 <!--ja-->
-`γ` が最初の段階に等しければ、`birth-stage` を移すことで求める所属が直ちに得られる。最初の段階が `γ` に属するなら、順序数 `γ` の推移性が `birth x p ∈ stage x p` と `stage x p ∈ γ` を合成する。これらが矛盾しない二つの可能な場合である。
+**証明** 三つの場合がある。`γ ∈ stage x p`{.Agda} の場合は起こらない。それは `x`{.Agda} を含むより早い段階であり、`stage-earliest`{.Agda} に反する。`γ`{.Agda} が最も早い段階に等しければ、`birth-stage`{.Agda} が輸送の後に帰属を与える。最も早い段階が `γ`{.Agda} に属するなら、順序数 `γ`{.Agda} の推移性が `birth x p ∈ stage x p`{.Agda} と `stage x p ∈ γ`{.Agda} を結びつける。
 <!--/-->
 
 ```agda
-  decideIn γ x ordγ p h (inr (inl e)) =
-    subst (λ w → ⟨ birth x p ∈ˢ w ⟩) (sym e) (birth-stage x p)
-  decideIn γ x ordγ p h (inr (inr s∈)) = ordγ .fst (birth-stage x p) s∈
+  decideIn : Tri₃ γ (stage x p) → birth x p ∈ᵗ γ
+  decideIn (inl γ∈)       = ⊥₀-rec (stage-earliest x p γ ordγ h γ∈)
+  decideIn (inr (inl e))  = subst (birth x p ∈ᵗ_) (sym e) (birth-stage x p)
+  decideIn (inr (inr s∈)) = ordγ .fst (birth-stage x p) s∈
 ```
 
 <!--en-->
-It follows that whenever `x` is a member of an ordinal stage `Lset γ`, its birth ordinal is a member of `γ`. The conclusion is strict. Later, when constructing the order at `γ`, this fact places every member's birth among the smaller ordinals for which the induction hypothesis has already supplied an order.
+## Orders as sheaf-valued data
+
+The order of a stage will be defined by recursion along membership, and the recursor of `V♯`{.Agda} (`∈-rec`{.Agda}) produces values only in a type that is an h-set and a [sheaf]{.term-ref #sheaf}. A strict well-order in the sense of `SWO♯`{.Agda} has a relation with values in arbitrary types of `Type (ℓ-suc ℓ)`{.Agda}, which is neither. We therefore take the relation to be valued in the null propositions `Ω♯⁺ ℓ`{.Agda} and collect the four laws into one proposition `IsSWO`{.Agda}. That proposition is null, so the pairs of a relation and a proof of `IsSWO`{.Agda}, the order data, form an h-set and a sheaf, and `toSWO`{.Agda} turns order data back into a record `SWO♯`{.Agda}.
+
+The module below fixes a type `A`{.Agda} and a relation `R`{.Agda} valued in `Ω♯⁺ ℓ`{.Agda}; inside it, `a < b`{.Agda} abbreviates the type underlying `R a b`{.Agda}.
 <!--zh-->
-由此，只要 `x` 是序数层 `Lset γ` 的元素，它的诞生序数就属于 `γ`。这个结论是严格的。随后构造 `γ` 处的序时，该事实把每个元素的诞生序数置于更小的序数之中，而归纳假设已经为这些序数提供了层序。
+## 取值于[层]{.term-ref #sheaf}的序数据
+
+[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把序数据变回记录 `SWO♯`{.Agda}。
+
+下面的模块固定一个类型 `A`{.Agda} 和一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系 `R`{.Agda}；在其中，`a < b`{.Agda} 是 `R a b`{.Agda} 的底层类型的缩写。
 <!--ja-->
-したがって `x` が順序数段階 `Lset γ` の要素であれば、その誕生順序数は `γ` に属する。この結論は狭義である。のちに `γ` における順序を構成するとき、この事実によって各要素の誕生順序数は、帰納法の仮定がすでに順序を与えている小さい順序数の中に置かれる。
-<!--/-->
+## 層に値をとる順序のデータ
 
-```agda
-birth-in : (γ : S) → IsOrd γ → (x : S) (p : ⟨ isL x ⟩) → ⟨ x ∈ˢ Lset γ ⟩
-         → ⟨ birth x p ∈ˢ γ ⟩
-birth-in γ ordγ x p h =
-  decideIn γ x ordγ p h (ord-tri γ ordγ (stage x p) (stage-ord x p))
-```
+段階の順序は帰属に沿った再帰で定義され、`V♯`{.Agda} の再帰子 (`∈-rec`{.Agda}) は、h-集合であり[層]{.term-ref #sheaf}でもある型にしか値をとらない。`SWO♯`{.Agda} の意味での狭義整列順序は、`Type (ℓ-suc ℓ)`{.Agda} の任意の型に値をとる関係をもち、そのどちらでもない。そこで関係を零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとるものとし、四つの法則を一つの命題 `IsSWO`{.Agda} にまとめる。この命題は零化的なので、関係と `IsSWO`{.Agda} の証明の対、すなわち順序のデータは h-集合かつ層をなし、`toSWO`{.Agda} は順序のデータをレコード `SWO♯`{.Agda} に戻す。
 
-<!--en-->
-## Moving a well-order along an injection
-<!--zh-->
-## 沿一个单射搬运良序
-<!--ja-->
-## 単射に沿って整列順序を移す
-<!--/-->
-
-<!--en-->
-For an ambient set `A`, the type `Mem A` consists of a set together with evidence that it belongs to `A`. Carrying the evidence makes later order relations well-typed. Since membership is proposition-valued, two inhabitants with the same underlying set cannot differ merely because their membership evidence was obtained in different ways.
-<!--zh-->
-对宿主集合 `A`，类型 `Mem A` 的元素由一个集合及其属于 `A` 的证据组成。携带这份证据，使后面的序关系具有正确类型。由于成员关系取值于命题，两个元素只要底层集合相同，就不会仅因成员关系证据的取得方式不同而有所区别。
-<!--ja-->
-周囲の集合 `A` に対し、型 `Mem A` の要素は、集合とそれが `A` に属することの証拠との対である。この証拠を伴わせることで、後の順序関係が正しく型づけられる。所属は命題値なので、基礎となる集合が同じ二つの要素が、所属の証拠の得方だけによって異なることはない。
-<!--/-->
-
-```agda
-Mem : S → Type (ℓ-suc ℓ)
-Mem A = Σ[ x ∶ S ] ⟨ x ∈ˢ A ⟩
-```
-
-<!--en-->
-Fix a strict well-order `w` on a type `A`. The next construction uses only the relation and laws contained in this structure, so it applies equally to name orders, stage-member orders, and their changes of representation.
-<!--zh-->
-固定类型 `A` 上的严格良序 `w`。接下来的构造只使用该结构所含的关系与定律，因此同样适用于名字序、层元素序及其不同表示之间的转换。
-<!--ja-->
-型 `A` 上の狭義整列順序 `w` を固定する。次の構成はこの構造に含まれる関係と法則だけを使うので、名前の順序、段階要素の順序、およびそれらの表現の変更に同じように適用できる。
+以下のモジュールは型 `A`{.Agda} と、`Ω♯⁺ ℓ`{.Agda} に値をとる関係 `R`{.Agda} を固定する。その中で `a < b`{.Agda} は `R a b`{.Agda} の基礎型の略記である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓc : Level} {A : Type ℓc} (w : SWO A) where
+module _ {A : Type (ℓ-suc ℓ)} (R : A → A → Ω♯⁺ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  open SWO w using () renaming ( _<∙_ to _<ʷ_ )
-```
-
 <!--en-->
-Writing `relOf w a b` for the strict comparison contained in `w` lets later statements discuss the relation without exposing how the well-order was assembled. In particular, this notation does not turn the relation into an object of the internal set theory; it remains a type-valued relation in the host theory.
+The type underlying the truth value of `R a b`{.Agda}.
 <!--zh-->
-用 `relOf w a b` 表示 `w` 中所含的严格比较，使后文能讨论该关系而无须展开良序的构造。特别地，这一记法不会把该关系变成对象集合论中的对象；它仍是宿主类型论中的类型值关系。
+`R a b`{.Agda} 的真值的底层类型。
 <!--ja-->
-`w` に含まれる狭義比較を `relOf w a b` と書くことで、整列順序の組み立て方を展開せずに関係を論じられる。とくに、この記法によって関係が内部集合論の対象になるわけではない。それは依然として周囲の型理論における型値の関係である。
+`R a b`{.Agda} の真理値の基礎型である。
 <!--/-->
 
 ```agda
-  relOf : A → A → Type (ℓ-suc ℓ)
-  relOf a b = a <ʷ b
+  private
+    _<_ : A → A → Type (ℓ-suc ℓ)
+    a < b = ⟨ R a b ⟩♯
 ```
+
+<!--en-->
+**Definition** (`IsSWO`{.Agda}) The four laws of a strict well-order, as in `SWO♯`{.Agda}: the trichotomy of any two elements as a sheaf existential, irreflexivity, transitivity, and well-foundedness in the sheafified sense `Sheafified.WellFounded♯`{.Agda}.
+<!--zh-->
+**定义** (`IsSWO`{.Agda}) 严格良序的四条定律，与 `SWO♯`{.Agda} 中相同：任意两个元素的三分律 (作为层化存在量化)、非自反性、传递性，以及层化意义下的良基性 `Sheafified.WellFounded♯`{.Agda}。
+<!--ja-->
+**定義** (`IsSWO`{.Agda}) 狭義整列順序の四つの法則であり、`SWO♯`{.Agda} と同じものである。任意の二要素の三分律 (層化存在量化として)、非反射性、推移性、層化された意味での整礎性 `Sheafified.WellFounded♯`{.Agda}。
+<!--/-->
+
+```agda
+  IsSWO : Type (ℓ-suc ℓ)
+  IsSWO = ((a b : A) → ∥ Tri (a < b) (a ≡ b) (b < a) ∥♯[ ℓ ])
+        × ((a : A) → a < a → ⊥₀)
+        × ((a b c : A) → a < b → b < c → a < c)
+        × Sheafified.WellFounded♯ _<_ ℓ
+```
+
+<!--en-->
+**Lemma** (`isPropIsSWO`{.Agda}) The laws form a proposition.
+<!--zh-->
+**引理** (`isPropIsSWO`{.Agda}) 这些定律构成命题。
+<!--ja-->
+**補題** (`isPropIsSWO`{.Agda}) これらの法則は命題をなす。
+<!--/-->
+
+```agda
+  isPropIsSWO : isProp IsSWO
+```
+
+<!--en-->
+**Proof** Each conjunct is a proposition. A function into a proposition is a proposition (`isPropΠ`{.Agda}). The sheaf existential is a proposition by its constructor `squash♯`{.Agda}, abbreviated `squash♯′`{.Agda}. The empty type is a proposition. Transitivity ends in `R a c`{.Agda}, which is a proposition because it is a null proposition. Accessibility is a proposition (`isPropAcc♯`{.Agda}).
+<!--zh-->
+**证明** 每个合取项都是命题。以命题为值的函数是命题 (`isPropΠ`{.Agda})。层化存在量化由其构造子 `squash♯`{.Agda} 是命题，缩写为 `squash♯′`{.Agda}。空类型是命题。传递性以 `R a c`{.Agda} 结尾，它是零化命题，因而是命题。可及性是命题 (`isPropAcc♯`{.Agda})。
+<!--ja-->
+**証明** 各連言肢は命題である。命題に値をとる関数は命題である (`isPropΠ`{.Agda})。層化存在量化は構成子 `squash♯`{.Agda} により命題であり、これを `squash♯′`{.Agda} と略記する。空型は命題である。推移性は `R a c`{.Agda} で終わり、これは零化命題なので命題である。到達可能性は命題である (`isPropAcc♯`{.Agda})。
+<!--/-->
+
+```agda
+  isPropIsSWO = isProp× (isPropΠ λ _ → isPropΠ λ _ → squash♯′)
+    (isProp× (isPropΠ λ _ → isPropΠ λ _ → isProp⊥)
+      (isProp× (isPropΠ λ a → isPropΠ λ _ → isPropΠ λ c → isPropΠ λ _ → isPropΠ λ _ → R a c .fst .snd)
+        (isPropΠ λ _ → Sheafified.isPropAcc♯ _<_ ℓ)))
+    where
+```
+
+<!--en-->
+The abbreviation `squash♯′`{.Agda}, for any type `X`{.Agda}.
+<!--zh-->
+缩写 `squash♯′`{.Agda}，对任意类型 `X`{.Agda}。
+<!--ja-->
+略記 `squash♯′`{.Agda} であり、任意の型 `X`{.Agda} について定める。
+<!--/-->
+
+```agda
+    squash♯′ : ∀ {ℓx} {X : Type ℓx} → isProp ∥ X ∥♯[ ℓ ]
+    squash♯′ = ∥ _ ∥♯ₚ[ ℓ ] .snd
+```
+
+<!--en-->
+**Lemma** (`nullIsSWO`{.Agda}) The laws form a null proposition.
+<!--zh-->
+**引理** (`nullIsSWO`{.Agda}) 这些定律构成零化命题。
+<!--ja-->
+**補題** (`nullIsSWO`{.Agda}) これらの法則は零化命題をなす。
+<!--/-->
+
+```agda
+  nullIsSWO : isNull ℓ (IsSWO , isPropIsSWO)
+```
+
+<!--en-->
+**Proof** Let `P`{.Agda} be irrefutable and let `f p`{.Agda} prove the laws for each `p`{.Agda} in `P`{.Agda}. Each law is proved by the nullness of its conclusion. Trichotomy is a sheaf existential, which is null (`null∥∥♯`{.Agda}). Irreflexivity concludes `⊥₀`{.Agda}: if every `p`{.Agda} in `P`{.Agda} led to a contradiction, `P`{.Agda} would be refuted, which its irrefutability `d`{.Agda} excludes. Transitivity concludes `R a c`{.Agda}, which is null as a truth value. Well-foundedness concludes accessibility, which is null by `Sheafified.nullAcc♯`{.Agda}.
+<!--zh-->
+**证明** 设 `P`{.Agda} 不可反驳，且对 `P`{.Agda} 中的每个 `p`{.Agda}，`f p`{.Agda} 证明这些定律。每条定律都由其结论的零化性证明。三分律是层化存在量化，它是零化的 (`null∥∥♯`{.Agda})。非自反性的结论是 `⊥₀`{.Agda}：若 `P`{.Agda} 中的每个 `p`{.Agda} 都导出矛盾，则 `P`{.Agda} 被反驳，而它的不可反驳性 `d`{.Agda} 排除了这一点。传递性的结论是 `R a c`{.Agda}，作为真值它是零化的。良基性的结论是可及性，由 `Sheafified.nullAcc♯`{.Agda} 它是零化的。
+<!--ja-->
+**証明** `P`{.Agda} を反論不能とし、`P`{.Agda} の各 `p`{.Agda} について `f p`{.Agda} が法則を証明するとする。各法則は、その結論の零化性によって証明される。三分律は層化存在量化であり、零化的である (`null∥∥♯`{.Agda})。非反射性の結論は `⊥₀`{.Agda} である。`P`{.Agda} の各 `p`{.Agda} が矛盾を導くなら `P`{.Agda} は反駁されるが、その反論不能性 `d`{.Agda} がこれを排除する。推移性の結論は `R a c`{.Agda} であり、真理値として零化的である。整礎性の結論は到達可能性であり、`Sheafified.nullAcc♯`{.Agda} により零化的である。
+<!--/-->
+
+```agda
+  nullIsSWO P d f =
+      (λ a b → null∥∥♯ _ P d λ p → f p .fst a b)
+    , (λ a h → d λ p → f p .snd .fst a h)
+    , (λ a b c h k → R a c .snd P d λ p → f p .snd .snd .fst a b c h k)
+    , (λ a → Sheafified.nullAcc♯ _<_ ℓ a P d λ p → f p .snd .snd .snd a)
+```
+
+<!--en-->
+**Construction** (`toSWO`{.Agda}) Order data satisfying `IsSWO`{.Agda} is a record `SWO♯`{.Agda}: the relation is `_<_`{.Agda} and the four fields are the four components of the proof.
+<!--zh-->
+**构造** (`toSWO`{.Agda}) 满足 `IsSWO`{.Agda} 的序数据就是一个记录 `SWO♯`{.Agda}：关系是 `_<_`{.Agda}，四个字段是证明的四个分量。
+<!--ja-->
+**構成** (`toSWO`{.Agda}) `IsSWO`{.Agda} を満たす順序のデータはレコード `SWO♯`{.Agda} である。関係は `_<_`{.Agda} であり、四つのフィールドは証明の四つの成分である。
+<!--/-->
+
+```agda
+  toSWO : IsSWO → SWO♯ A
+```
+
+<!--en-->
+The record has the relation `_<_`{.Agda} and one field for each component of the proof `o`{.Agda}.
+<!--zh-->
+这个记录以关系 `_<_`{.Agda} 为关系字段，证明 `o`{.Agda} 的每个分量对应一个字段。
+<!--ja-->
+このレコードは関係 `_<_`{.Agda} と、証明 `o`{.Agda} の各成分に対応するフィールドをもつ。
+<!--/-->
+
+```agda
+  toSWO o = record
+    { _<∙_   = _<_
+    ; tri∙   = o .fst
+    ; irr∙   = o .snd .fst
+    ; trans∙ = o .snd .snd .fst
+    ; wf∙    = o .snd .snd .snd }
+```
+
 </div>
 </details>
 
 <!--en-->
-Let `f : B → C` be injective and suppose `C` is strictly well-ordered. Comparing `u` and `v` in `B` by comparing `f u` and `f v` should then inherit a strict well-order. Injectivity is essential only for reflecting the equality case back from `C` to `B`.
+**Definition** (`OrderData`{.Agda}) Order data on a type `A`{.Agda} is a relation valued in `Ω♯⁺ ℓ`{.Agda} together with a proof of `IsSWO`{.Agda}.
 <!--zh-->
-设 `f : B → C` 为单射，且 `C` 已带严格良序。若通过比较 `f u` 与 `f v` 来比较 `B` 中的 `u` 与 `v`，所得关系应继承一个严格良序。单射性不可缺少之处，正是把 `C` 中的相等情形反映回 `B`。
+**定义** (`OrderData`{.Agda}) 类型 `A`{.Agda} 上的序数据，是一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系，连同 `IsSWO`{.Agda} 的证明。
 <!--ja-->
-`f : B → C` が単射であり、`C` が狭義整列順序づけられているとする。`B` の `u` と `v` を `f u` と `f v` の比較によって比べれば、その関係は狭義整列順序を受け継ぐはずである。単射性が本質的に必要なのは、`C` における等しい場合を `B` へ反映するときである。
+**定義** (`OrderData`{.Agda}) 型 `A`{.Agda} 上の順序のデータは、`Ω♯⁺ ℓ`{.Agda} に値をとる関係と、`IsSWO`{.Agda} の証明の組である。
+<!--/-->
+
+```agda
+OrderData : Type (ℓ-suc ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
+OrderData A = Σ[ R ∶ (A → A → Ω♯⁺ ℓ) ] IsSWO R
+```
+
+<!--en-->
+**Construction** (`order`{.Agda}) Order data yields the strict well-order of the record `SWO♯`{.Agda}, by `toSWO`{.Agda} applied to its two components.
+<!--zh-->
+**构造** (`order`{.Agda}) 序数据给出记录 `SWO♯`{.Agda} 的严格良序，办法是把 `toSWO`{.Agda} 作用于它的两个分量。
+<!--ja-->
+**構成** (`order`{.Agda}) 順序のデータは、その二つの成分に `toSWO`{.Agda} を適用して、レコード `SWO♯`{.Agda} の狭義整列順序を与える。
+<!--/-->
+
+```agda
+order : {A : Type (ℓ-suc ℓ)} → OrderData A → SWO♯ A
+order o = toSWO (o .fst) (o .snd)
+```
+
+<!--en-->
+**Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `Ω♯⁺ ℓ`{.Agda} (`isSetHProp♯`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
+<!--zh-->
+**引理** (`isSetOrderData`{.Agda}) 序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
+<!--ja-->
+**補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `Ω♯⁺ ℓ`{.Agda} への関数であり (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
+<!--/-->
+
+```agda
+isSetOrderData : {A : Type (ℓ-suc ℓ)} → isSet (OrderData A)
+isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetHProp♯ ℓ (ℓ-suc ℓ)) (λ R → isProp→isSet (isPropIsSWO R))
+```
+
+<!--en-->
+**Lemma** (`isSheafOrderData`{.Agda}) Order data is a sheaf. The relations form a sheaf, as functions into the sheaf of null propositions (`isSheafΠ`{.Agda}, `isSheafHProp♯`{.Agda}), and a null family of propositions over a sheaf has a sheaf of pairs (`isSheafΣnull`{.Agda}); the family `IsSWO`{.Agda} is null by `nullIsSWO`{.Agda}.
+<!--zh-->
+**引理** (`isSheafOrderData`{.Agda}) 序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
+<!--ja-->
+**補題** (`isSheafOrderData`{.Agda}) 順序のデータは層である。関係は零化命題の層への関数として層をなし (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})、層の上の零化的な命題の族の対の型は層である (`isSheafΣnull`{.Agda})。族 `IsSWO`{.Agda} は `nullIsSWO`{.Agda} により零化的である。
+<!--/-->
+
+```agda
+isSheafOrderData : {A : Type (ℓ-suc ℓ)} → isSheaf ℓ (OrderData A)
+isSheafOrderData = isSheafΣnull (isSheafΠ λ _ → isSheafΠ λ _ → isSheafHProp♯ {ℓ} {ℓ-suc ℓ})
+  (λ R → IsSWO R , isPropIsSWO R) nullIsSWO
+```
+
+<!--en-->
+## Moving an order along an injection
+
+Orders have to be carried between three carriers: the canonical presentation `⟪ A ⟫`{.Agda} of a set, which the names use for their parameters; the type of members of `A`{.Agda} with their membership certificates, on which the stage orders live; and the new members of a successor stage. In each case the carrier is mapped injectively into a type with a known order, and the order is pulled back along the map.
+<!--zh-->
+## 沿单射搬运序
+
+序要在三个载体之间搬运：集合的典范呈现 `⟪ A ⟫`{.Agda}，名字用它来放参数；`A`{.Agda} 的带有成员关系证明的元素所成的类型，各[层]{.term-ref #stage}的序定义在它上面；以及后继层的新元素。在每种情形里，载体被单射地映入一个已有序的类型，序再沿这个映射拉回。
+<!--ja-->
+## 単射に沿った順序の移送
+
+順序は三つの台の間で移送しなければならない。名前がパラメータに用いる集合の正準な提示 `⟪ A ⟫`{.Agda}、段階の順序が定義される、帰属の証明つきの `A`{.Agda} の要素の型、後者段階の新しい要素である。いずれの場合も、台は順序の知られた型へ単射で写され、順序はその写像に沿って引き戻される。
+<!--/-->
+
+<!--en-->
+**Definition** (`Mem`{.Agda}) A member of `A`{.Agda} is a set together with a proof that it belongs to `A`{.Agda}. The certificate is a proposition, since membership is a null proposition, so two members with the same underlying set are equal. We use this repeatedly, through `Σ≡Prop`{.Agda}.
+<!--zh-->
+**定义** (`Mem`{.Agda}) `A`{.Agda} 的元素是一个集合，连同它属于 `A`{.Agda} 的证明。证明是命题，因为成员关系是零化命题，所以[底层]{.gloss}集合相同的两个元素相等。我们反复借助 `Σ≡Prop`{.Agda} 使用这一点。
+<!--ja-->
+**定義** (`Mem`{.Agda}) `A`{.Agda} の要素とは、集合と、それが `A`{.Agda} に属することの証明の組である。帰属は零化命題なので証明は命題であり、基礎となる集合が同じ二つの要素は等しい。これを `Σ≡Prop`{.Agda} を通して繰り返し用いる。
+<!--/-->
+
+```agda
+Mem : S → Type (ℓ-suc ℓ)
+Mem A = Σ[ x ∶ S ] (x ∈ᵗ A)
+```
+
+<!--en-->
+For a strict well-order `w`{.Agda} on a type `A`{.Agda}, we need its relation as a plain function.
+<!--zh-->
+对类型 `A`{.Agda} 上的严格良序 `w`{.Agda}，我们需要把它的关系当作一个普通函数。
+<!--ja-->
+型 `A`{.Agda} 上の狭義整列順序 `w`{.Agda} について、その関係を普通の関数として使いたい。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓb ℓc : Level} (B : Type ℓb) (C : Type ℓc) (w : SWO C)
+module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ A) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+**Construction** (`relOf`{.Agda}) The relation of `w`{.Agda} as a function, so that statements about an order can name it without opening the record.
+<!--zh-->
+**构造** (`relOf`{.Agda}) 把 `w`{.Agda} 的关系当作函数，这样关于序的陈述可以直接提到它，而不必打开记录。
+<!--ja-->
+**構成** (`relOf`{.Agda}) `w`{.Agda} の関係を関数として取り出す。順序についての主張が、レコードを開かずにそれを名指しできる。
+<!--/-->
+
+```agda
+  open SWO♯ w using () renaming ( _<∙_ to _<ʷ_ )
+  relOf : A → A → Type (ℓ-suc ℓ)
+  relOf a b = a <ʷ b
+```
+
+</div>
+</details>
+
+<!--en-->
+Now let `f : B → C`{.Agda} be injective and `w`{.Agda} a strict well-order of `C`{.Agda}. Comparing `u`{.Agda} and `v`{.Agda} in `B`{.Agda} by comparing `f u`{.Agda} and `f v`{.Agda} should again give a strict well-order. Injectivity is needed only to reflect the equality case from `C`{.Agda} back to `B`{.Agda}; no surjectivity is claimed.
+<!--zh-->
+现在设 `f : B → C`{.Agda} 是单射，`w`{.Agda} 是 `C`{.Agda} 的严格良序。通过比较 `f u`{.Agda} 与 `f v`{.Agda} 来比较 `B`{.Agda} 中的 `u`{.Agda} 与 `v`{.Agda}，应当仍给出严格良序。单射性只用于把相等的情形从 `C`{.Agda} 反映回 `B`{.Agda}；不需要满射。
+<!--ja-->
+次に `f : B → C`{.Agda} を単射、`w`{.Agda} を `C`{.Agda} の狭義整列順序とする。`B`{.Agda} の `u`{.Agda} と `v`{.Agda} を `f u`{.Agda} と `f v`{.Agda} の比較で比べれば、ふたたび狭義整列順序が得られるはずである。単射性が必要なのは、等しい場合を `C`{.Agda} から `B`{.Agda} へ反映させるためだけであり、全射性は要らない。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module _ {ℓb ℓc : Level} (B : Type ℓb) (C : Type ℓc) (w : SWO♯ C)
          (f : B → C) (finj : (u v : B) → f u ≡ f v → u ≡ v) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The laws of `w`{.Agda} are renamed, and the pulled-back relation declares `u`{.Agda} smaller than `v`{.Agda} exactly when `f u`{.Agda} is smaller than `f v`{.Agda}.
+<!--zh-->
+对 `w`{.Agda} 的定律改名，拉回的关系声明 `u`{.Agda} 小于 `v`{.Agda}，当且仅当 `f u`{.Agda} 小于 `f v`{.Agda}。
+<!--ja-->
+`w`{.Agda} の法則の名前を付け替える。引き戻した関係は、`f u`{.Agda} が `f v`{.Agda} より小さいときちょうど、`u`{.Agda} が `v`{.Agda} より小さいと宣言する。
+<!--/-->
+
 ```agda
-  open SWO w using () renaming
-    ( _<∙_ to _<ᶜ_ ; tri∙ to triᶜ ; irr∙ to irrᶜ
-    ; trans∙ to transᶜ ; wf∙ to wfᶜ )
+  open SWO♯ w using () renaming
+    ( _<∙_ to _<ᶜ_ ; tri∙ to triᶜ ; irr∙ to irrᶜ ; trans∙ to transᶜ ; wf∙ to wfᶜ )
 ```
 
 <!--en-->
-The pulled-back relation declares `u` smaller than `v` exactly when the image `f u` is smaller than `f v`. Thus it orders `B` as the ordered subcollection represented by its image in `C`; no surjectivity or order isomorphism is claimed.
+The pulled-back relation `_<ᵇ_`{.Agda}, and the sheafified accessibility `WB`{.Agda} for it.
 <!--zh-->
-拉回关系规定：`u` 小于 `v`，当且仅当像 `f u` 小于 `f v`。因此，它把 `B` 排成由其在 `C` 中的像所表示的有序子集；这里既不要求满射，也不声称存在序同构。
+拉回的关系 `_<ᵇ_`{.Agda}，以及它的层化可及性 `WB`{.Agda}。
 <!--ja-->
-引き戻された関係では、像 `f u` が `f v` より小さいとき、かつそのときに限って `u` が `v` より小さいと定める。したがって `B` は `C` 内の像が表す順序づけられた部分として並べられるのであり、全射性も順序同型も主張しない。
+引き戻した関係 `_<ᵇ_`{.Agda} と、それについての層化された到達可能性 `WB`{.Agda}。
 <!--/-->
 
 ```agda
   private
     _<ᵇ_ : B → B → Type (ℓ-suc ℓ)
     u <ᵇ v = f u <ᶜ f v
+
+    module WB = Sheafified _<ᵇ_ ℓ
 ```
 
 <!--en-->
-Trichotomy in `C` gives three cases for the two images. The two strict cases are already comparisons in the pulled-back relation, while equality of the images gives equality of the original points by injectivity. Hence the relation on `B` is trichotomous.
+**Lemma** (`pullAcc`{.Agda}) Every element `u`{.Agda} of `B`{.Agda} is accessible. Well-foundedness pulls back because accessibility is carried by the image: a predecessor `v`{.Agda} of `u`{.Agda} has `f v`{.Agda} below `f u`{.Agda}, so the accessibility of `f u`{.Agda} in `C`{.Agda} supplies that of `f v`{.Agda}, and recursion makes `v`{.Agda} accessible. The proof is a sheafified induction on the accessibility of `f u`{.Agda}.
 <!--zh-->
-`C` 中的三歧性为两个像给出三种情形。两个严格情形已经是拉回关系中的比较，而像相等时由单射性得到原点相等。因此，`B` 上的关系满足三歧性。
+**引理** (`pullAcc`{.Agda}) `B`{.Agda} 的每个元素 `u`{.Agda} 都可及。良基性可以拉回，因为可及性由像承载：`u`{.Agda} 的前驱 `v`{.Agda} 满足 `f v`{.Agda} 在 `f u`{.Agda} 之下，所以 `f u`{.Agda} 在 `C`{.Agda} 中的可及性给出 `f v`{.Agda} 的可及性，递归使 `v`{.Agda} 可及。证明是对 `f u`{.Agda} 的可及性做的层化归纳。
 <!--ja-->
-`C` の三分性は二つの像について三つの場合を与える。二つの狭義の場合はそのまま引き戻された関係の比較であり、像が等しい場合には単射性からもとの点の等しさが得られる。したがって `B` 上の関係も三分的である。
+**補題** (`pullAcc`{.Agda}) `B`{.Agda} のすべての要素 `u`{.Agda} は到達可能である。整礎性は引き戻せる。到達可能性は像が担うからである。`u`{.Agda} の前者 `v`{.Agda} については `f v`{.Agda} が `f u`{.Agda} の下にあり、`C`{.Agda} での `f u`{.Agda} の到達可能性が `f v`{.Agda} のそれを与え、再帰が `v`{.Agda} を到達可能にする。証明は `f u`{.Agda} の到達可能性についての層化された帰納法である。
 <!--/-->
 
 ```agda
-    pullTri : (u v : B) → Tri (u <ᵇ v) (u ≡ v) (v <ᵇ u)
-    pullTri u v = Tri-map id (finj u v) id (triᶜ (f u) (f v))
+    pullAcc : (u : B) → WB.Acc♯ u
+    pullAcc u = Sheafified.induction _<ᶜ_ ℓ wfᶜ Z nZ step (f u) u refl
+      where
 ```
 
 <!--en-->
-Well-foundedness also pulls back. If `f u` is accessible in `C`, its accessibility tree contains a subtree for every `f v` below it. A predecessor `v` of `u` supplies exactly such a comparison, and recursively pulling back the corresponding subtree makes `v` accessible in `B`. Thus accessibility, rather than merely the absence of a displayed descending sequence, is transported along `f`.
+The motive `Z c`{.Agda} says that every `v`{.Agda} with `f v ≡ c`{.Agda} is accessible. It is stated for a point `c`{.Agda} of `C`{.Agda} and an equation, because the induction runs over `C`{.Agda}.
 <!--zh-->
-良基性也能拉回。若 `f u` 在 `C` 中可及，它的可及树就为每个低于它的 `f v` 含有一棵子树。`u` 的前驱 `v` 恰好给出这样的比较，递归地拉回相应子树便证明 `v` 在 `B` 中可及。因此沿 `f` 搬运的是可及性本身，而不只是「没有展示出下降序列」这一较弱陈述。
+动机 `Z c`{.Agda} 说：满足 `f v ≡ c`{.Agda} 的每个 `v`{.Agda} 都可及。它针对 `C`{.Agda} 的点 `c`{.Agda} 和一个等式来陈述，因为归纳是在 `C`{.Agda} 上进行的。
 <!--ja-->
-整礎性も引き戻せる。`f u` が `C` で到達可能なら、その到達可能性の木は、下にある各 `f v` に対する部分木を含む。`u` の先行元 `v` はまさにその比較を与え、対応する部分木を再帰的に引き戻すことで、`v` が `B` で到達可能だと分かる。したがって `f` に沿って移されるのは、単に下降列が提示されていないという弱い主張ではなく、到達可能性そのものである。
+動機 `Z c`{.Agda} は、`f v ≡ c`{.Agda} を満たすすべての `v`{.Agda} が到達可能であることを述べる。帰納法は `C`{.Agda} の上で進むので、`C`{.Agda} の点 `c`{.Agda} と等式について述べてある。
 <!--/-->
 
 ```agda
-    pullAcc : (u : B) → Acc _<ᶜ_ (f u) → Acc _<ᵇ_ u
-    pullAcc u (acc r) = acc (λ v h → pullAcc v (r (f v) h))
+      Z : C → hProp _
+      Z c = ((v : B) → f v ≡ c → WB.Acc♯ v) , isPropΠ λ _ → isPropΠ λ _ → WB.isPropAcc♯
 ```
 
 <!--en-->
-Irreflexivity transfers immediately: a point below itself in the pulled-back relation would make its image below itself in `C`. Together with the trichotomy just proved, this supplies the first order laws on the source.
+The motive is null, because `WB.nullAcc♯`{.Agda} glues accessibility pointwise.
 <!--zh-->
-非自反性直接转移：若某点在拉回关系中小于自身，它的像就会在 `C` 中小于自身。结合刚证明的三歧性，这给出了源类型上的前两条序定律。
+动机是零化的，因为 `WB.nullAcc♯`{.Agda} 逐点粘合可及性。
 <!--ja-->
-非反射性は直ちに移る。引き戻された関係で点が自分自身より小さければ、その像も `C` で自分自身より小さくなってしまう。先に示した三分性と合わせて、これで源の上の最初の順序法則が得られる。
+動機は零化的である。`WB.nullAcc♯`{.Agda} が到達可能性を各点で貼り合わせるからである。
 <!--/-->
 
 ```agda
-  pullOrder : SWO B
+      nZ : (c : C) → isNull ℓ (Z c)
+      nZ c P d g v e = WB.nullAcc♯ v P d λ p → g p v e
+```
+
+<!--en-->
+At the induction step, `WB.acc`{.Agda} asks for the accessibility of every predecessor `v'`{.Agda} of `v`{.Agda}. The comparison `v' <ᵇ v`{.Agda} is `f v' <ᶜ f v`{.Agda}; transported along `f v ≡ c`{.Agda} it becomes a comparison with `c`{.Agda}, and the induction hypothesis at `f v'`{.Agda} applies to `v'`{.Agda}.
+<!--zh-->
+在归纳步骤中，`WB.acc`{.Agda} 要求 `v`{.Agda} 的每个前驱 `v'`{.Agda} 可及。比较 `v' <ᵇ v`{.Agda} 就是 `f v' <ᶜ f v`{.Agda}；沿 `f v ≡ c`{.Agda} 传输后它成为与 `c`{.Agda} 的比较，于是 `f v'`{.Agda} 处的归纳假设可用于 `v'`{.Agda}。
+<!--ja-->
+帰納段階では、`WB.acc`{.Agda} は `v`{.Agda} のすべての前者 `v'`{.Agda} の到達可能性を求める。比較 `v' <ᵇ v`{.Agda} は `f v' <ᶜ f v`{.Agda} であり、`f v ≡ c`{.Agda} に沿って輸送すると `c`{.Agda} との比較になるので、`f v'`{.Agda} での帰納法の仮定が `v'`{.Agda} に使える。
+<!--/-->
+
+```agda
+      step : (c : C) → ((c' : C) → c' <ᶜ c → ⟨ Z c' ⟩) → ⟨ Z c ⟩
+      step c ih v e = WB.acc λ v' h → ih (f v') (subst (f v' <ᶜ_) e h) v' refl
+```
+
+<!--en-->
+**Construction** (`pullOrder`{.Agda}) The strict well-order on `B`{.Agda} obtained by viewing its elements through the injection `f`{.Agda}.
+<!--zh-->
+**构造** (`pullOrder`{.Agda}) 通过单射 `f`{.Agda} 来看 `B`{.Agda} 的元素，得到 `B`{.Agda} 上的严格良序。
+<!--ja-->
+**構成** (`pullOrder`{.Agda}) 単射 `f`{.Agda} を通して要素を見ることで得られる、`B`{.Agda} 上の狭義整列順序である。
+<!--/-->
+
+```agda
+  pullOrder : SWO♯ B
+```
+
+<!--en-->
+The comparison is `_<ᵇ_`{.Agda}. Trichotomy in `C`{.Agda} gives three outcomes for `f u`{.Agda} and `f v`{.Agda}; the strict outcomes are comparisons in `B`{.Agda}, and an equality of images is an equality in `B`{.Agda} by injectivity, which `Tri-map`{.Agda} applies to the middle outcome. Irreflexivity and transitivity are those of `C`{.Agda} at the images, and well-foundedness is `pullAcc`{.Agda}.
+<!--zh-->
+比较就是 `_<ᵇ_`{.Agda}。`C`{.Agda} 中的三分律给出 `f u`{.Agda} 与 `f v`{.Agda} 的三种结果；严格的结果就是 `B`{.Agda} 中的比较，像的相等由单射性成为 `B`{.Agda} 中的相等，`Tri-map`{.Agda} 把这一点作用于中间的结果。非自反性与传递性就是 `C`{.Agda} 在像处的非自反性与传递性，良基性则是 `pullAcc`{.Agda}。
+<!--ja-->
+比較は `_<ᵇ_`{.Agda} である。`C`{.Agda} の三分律が `f u`{.Agda} と `f v`{.Agda} について三つの結果を与える。狭義の結果は `B`{.Agda} での比較であり、像の等しさは単射性により `B`{.Agda} での等しさになる。これを `Tri-map`{.Agda} が中央の結果に適用する。非反射性と推移性は `C`{.Agda} の像での非反射性と推移性であり、整礎性は `pullAcc`{.Agda} である。
+<!--/-->
+
+```agda
   pullOrder = record
     { _<∙_   = _<ᵇ_
-    ; tri∙   = pullTri
+    ; tri∙   = λ u v → map♯ (Tri-map (λ h → h) (finj u v) (λ h → h)) (triᶜ (f u) (f v))
     ; irr∙   = λ u h → irrᶜ (f u) h
-```
-
-<!--en-->
-Transitivity follows by composing comparisons of the three images in `C`, and the accessibility argument supplies well-foundedness. These laws complete `pullOrder`, the strict well-order on `B` obtained by viewing its elements through the injection `f`.
-<!--zh-->
-传递性来自在 `C` 中合成三个像之间的比较，而可及性论证给出良基性。这些定律补全 `pullOrder`，即通过单射 `f` 观察 `B` 的元素而得到的严格良序。
-<!--ja-->
-推移性は `C` における三つの像の比較を合成することで従い、到達可能性の議論が整礎性を与える。これらの法則によって `pullOrder`、すなわち単射 `f` を通して `B` の要素を見ることで得られる狭義整列順序が完成する。
-<!--/-->
-
-```agda
     ; trans∙ = λ u v z → transᶜ (f u) (f v) (f z)
-    ; wf∙    = λ u → pullAcc u (wfᶜ (f u)) }
+    ; wf∙    = pullAcc }
 ```
+
 </div>
 </details>
 
 <!--en-->
-Every index in the small presentation `⟪ A ⟫` denotes an actual member of `A`. Pairing its image with this membership evidence gives a map from presentation indices into `Mem A`, the form on which stage orders are constructed.
+**Construction** (`carry`{.Agda}) Every index of the presentation `⟪ A ⟫`{.Agda} denotes a member of `A`{.Agda}, so pairing its image with the certificate `member A m`{.Agda} gives a map `toMem`{.Agda} from the presentation into `Mem A`{.Agda}. The function `carry`{.Agda} pulls an order on the certified members back along it, to the small presentation on which the names compare parameters.
 <!--zh-->
-小呈现 `⟪ A ⟫` 中的每个索引都表示 `A` 的一个实际元素。把其像与这份成员关系证据配对，便得到从呈现索引到 `Mem A` 的映射，而层序正是在后一形式上构造的。
+**构造** (`carry`{.Agda}) 呈现 `⟪ A ⟫`{.Agda} 的每个索引都指称 `A`{.Agda} 的一个元素，所以把它的像与证明 `member A m`{.Agda} 配成对，就得到从呈现到 `Mem A`{.Agda} 的映射 `toMem`{.Agda}。函数 `carry`{.Agda} 沿它把带证明元素上的序拉回到小呈现上，名字就在这个小呈现上比较参数。
 <!--ja-->
-小さな表示 `⟪ A ⟫` の各添字は `A` の実際の要素を指す。その像をこの所属の証拠と対にすることで、表示の添字から、段階順序が構成される形 `Mem A` への写像が得られる。
+**構成** (`carry`{.Agda}) 提示 `⟪ A ⟫`{.Agda} のどの添字も `A`{.Agda} の要素を指すので、その像を証明 `member A m`{.Agda} と対にすると、提示から `Mem A`{.Agda} への写像 `toMem`{.Agda} が得られる。関数 `carry`{.Agda} は、証明つきの要素の上の順序をこの写像に沿って、名前がパラメータを比較する小さな提示へ引き戻す。
 <!--/-->
 
 ```agda
-memOf : (A : S) (m : ⟪ A ⟫) → ⟨ ⟪ A ⟫↪ m ∈ˢ A ⟩
-memOf A m = ∈∈ₛ {a = ⟪ A ⟫↪ m} {b = A} .snd (∈ₛ⟪ A ⟫↪ m)
-```
-
-<!--en-->
-The function `carry` uses this map to pull an order on ambient member pairs back to the small presentation type. This is the direction required by the naming construction, whose parameter vectors range over `⟪ A ⟫`, while the family constructed later naturally orders `Mem A`.
-<!--zh-->
-函数 `carry` 沿这条映射，把宿主元素对上的序拉回到小呈现类型。这正是命名构造所需的方向：它的参数向量取自 `⟪ A ⟫`，而后文构造的层序自然作用于 `Mem A`。
-<!--ja-->
-関数 `carry` はこの写像に沿って、周囲の要素対上の順序を小さな表示型へ引き戻す。これは名前の構成が必要とする向きである。そのパラメータ列は `⟪ A ⟫` から取られる一方、のちに構成する段階順序は自然に `Mem A` を順序づけるからである。
-<!--/-->
-
-```agda
-carry : (A : S) → SWO (Mem A) → SWO ⟪ A ⟫
-carry A w = pullOrder ⟪ A ⟫ (Mem A) w member inj
+carry : (A : S) → SWO♯ (Mem A) → SWO♯ ⟪ A ⟫
+carry A w = pullOrder ⟪ A ⟫ (Mem A) w toMem inj
   where
-  member : ⟪ A ⟫ → Mem A
-  member m = ⟪ A ⟫↪ m , memOf A m
-  inj : (u v : ⟪ A ⟫)
-      → member u ≡ member v → u ≡ v
 ```
 
 <!--en-->
-The presentation map is an embedding, so equality of the resulting member pairs forces equality of their underlying presented elements and hence of the original indices. This verifies the injectivity needed by `pullOrder`; it does not assert that every arbitrary presentation of a member has been chosen.
+The map from presentation indices to certified members.
 <!--zh-->
-呈现映射是嵌入，因此所得元素对相等会迫使其底层呈现元素相等，进而迫使原索引相等。这验证了 `pullOrder` 所需的单射性；它并未声称为每个元素选取了任意一种呈现。
+从呈现的索引到带证明元素的映射。
 <!--ja-->
-表示写像は埋め込みなので、得られた要素対が等しければ、その基礎となる表示要素が等しくなり、したがってもとの添字も等しくなる。これで `pullOrder` に必要な単射性が確認されるが、各要素について任意の表示を選んだと主張するものではない。
+提示の添字から証明つきの要素への写像である。
 <!--/-->
 
 ```agda
-  inj u v q = isEmbedding→Inj isEmb⟪ A ⟫↪ u v (cong (λ p → p .fst) q)
+  toMem : ⟪ A ⟫ → Mem A
+  toMem m = ⟪ A ⟫↪ m , member A m
 ```
 
 <!--en-->
-## The step
+The map is injective. Equal certified members have equal underlying sets, and the embedding `⟪ A ⟫↪`{.Agda} is injective (`↪-inj`{.Agda}), so the indices are equal.
 <!--zh-->
-## 步进
+这个映射是单射。相等的带证明元素有相等的[底层]{.gloss}集合，而嵌入 `⟪ A ⟫↪`{.Agda} 是单射 (`↪-inj`{.Agda})，所以索引相等。
 <!--ja-->
-## ステップ
+この写像は単射である。等しい証明つきの要素は基礎となる集合が等しく、埋め込み `⟪ A ⟫↪`{.Agda} は単射 (`↪-inj`{.Agda}) なので、添字も等しい。
 <!--/-->
 
+```agda
+  inj : (u v : ⟪ A ⟫) → toMem u ≡ toMem v → u ≡ v
+  inj u v q = ↪-inj {v = A} (cong (λ p → p .fst) q)
+```
+
 <!--en-->
-For a stage index `δ`, `New δ` is the type of all members of `Lset (sucV δ)`, each paired with its membership evidence. The name is convenient for the one-step construction, but it does not mean that every such member is born exactly at `δ`; older members may also persist into this successor stage.
+**Definition** (`New`{.Agda}) For a stage index `δ`{.Agda}, `New δ`{.Agda} is the type of members of `Lset (sucV δ)`{.Agda}, each with its certificate. The name is a convenience: members of `Lset (sucV δ)`{.Agda} need not be born exactly at `δ`{.Agda}, since older members persist into later stages.
 <!--zh-->
-对层指数 `δ`，`New δ` 是 `Lset (sucV δ)` 的全部元素所成的类型，每个元素都与其成员关系证据配对。这个名字便于表述单步构造，但并不意味着每个这样的元素都恰好诞生于 `δ`；较早的元素也可能继续属于这个后继层。
+**定义** (`New`{.Agda}) 对层索引 `δ`{.Agda}，`New δ`{.Agda} 是 `Lset (sucV δ)`{.Agda} 的元素所成的类型，每个元素带着它的证明。这个名字只是方便：`Lset (sucV δ)`{.Agda} 的元素未必恰好诞生于 `δ`{.Agda}，较老的元素会延续到后面的[层]{.term-ref #stage}。
 <!--ja-->
-段階の添字 `δ` に対し、`New δ` は `Lset (sucV δ)` のすべての要素を、それぞれ所属の証拠と対にした型である。この名前は一段階の構成を述べるのに便利だが、各要素がちょうど `δ` で生まれたという意味ではない。より早く生まれた要素もこの後続段階に残りうる。
+**定義** (`New`{.Agda}) 段階の添字 `δ`{.Agda} について、`New δ`{.Agda} は `Lset (sucV δ)`{.Agda} の要素の型であり、各要素は証明をともなう。この名前は便宜的なものである。`Lset (sucV δ)`{.Agda} の要素が `δ`{.Agda} でちょうど誕生したとは限らず、古い要素は後の段階にも残るからである。
 <!--/-->
 
 ```agda
@@ -508,139 +684,58 @@ New δ = Mem (Lset (sucV δ))
 ```
 
 <!--en-->
-Fix an index `δ` and a strict well-order on the small members of `Lset δ`. The naming construction can now compare names over this stage, because its parameter component is compared using precisely that supplied order. This gives the uniform local construction used at every index.
+## The order on the new members of a stage
+
+Fix an ordinal `δ`{.Agda} and a strict well-order `w`{.Agda} of the presentation `⟪ Lset δ ⟫`{.Agda}. The members of `Lset (sucV δ)`{.Agda} are the subsets of `Lset δ`{.Agda} definable with parameters, and the preceding chapter gives them names, relative to `w`{.Agda}, together with a strict well-order of the names. A subset may have many names, but among the names that denote it there is a least one. We compare two members by comparing their least names. Since the order must take values in null propositions, the relation says that merely there are least names of the two members, and the first is below the second. The result is the order data `stepAt`{.Agda}.
 <!--zh-->
-固定指数 `δ`，并固定 `Lset δ` 的小元素上的严格良序。此时命名构造可以比较这一层之上的名字，因为名字的参数部分恰按所给的序比较。这就给出用于每个指数处的统一局部构造。
+## 一个[层]{.term-ref #stage}上新元素的序
+
+固定序数 `δ`{.Agda} 和呈现 `⟪ Lset δ ⟫`{.Agda} 上的严格良序 `w`{.Agda}。`Lset (sucV δ)`{.Agda} 的元素是 `Lset δ`{.Agda} 的带参数可定义子集，上一章相对于 `w`{.Agda} 给它们命名，并给出名字上的严格良序。一个子集可以有许多名字，但指称它的名字之中有一个最小的。我们通过比较最小名字来比较两个元素。由于序必须取值于零化命题，这个关系说的是：仅仅存在这两个元素的最小名字，且前者在后者之下。结果是序数据 `stepAt`{.Agda}。
 <!--ja-->
-添字 `δ` と `Lset δ` の小さな要素上の狭義整列順序を固定する。これで、この段階上の名前を比較できる。名前のパラメータ部分が、まさに与えられた順序によって比較されるからである。これが、どの添字でも用いられる一様な局所構成を与える。
+## 段階の新しい要素の上の順序
+
+順序数 `δ`{.Agda} と、提示 `⟪ Lset δ ⟫`{.Agda} 上の狭義整列順序 `w`{.Agda} を固定する。`Lset (sucV δ)`{.Agda} の要素は、パラメータ付きで定義可能な `Lset δ`{.Agda} の部分集合であり、前の章が `w`{.Agda} に相対的にそれらに名前を与え、名前の上の狭義整列順序も与える。部分集合には多くの名前があってもよいが、それを指す名前の中には最小のものがある。二つの要素は、最小の名前を比較することで比較する。順序は零化命題に値をとらなければならないので、この関係は、二つの要素の最小の名前が単に存在し、前者が後者の下にあることを述べる。結果は順序のデータ `stepAt`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (δ : S) (w : SWO ⟪ Lset δ ⟫) where
+module _ (δ : S) (w : SWO♯ ⟪ Lset δ ⟫) where
 ```
 </summary>
 <div class="submodule-fold-content">
+
+<!--en-->
+The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, applied to the stage and to `w`{.Agda}.
+<!--zh-->
+`Lset δ`{.Agda} 之上的名字及其序来自 `Naming`{.Agda}，作用于这个[层]{.term-ref #stage}和 `w`{.Agda}。
+<!--ja-->
+`Lset δ`{.Agda} の上の名前とその順序は、この段階と `w`{.Agda} に `Naming`{.Agda} を適用して得られる。
+<!--/-->
 
 ```agda
   private module NM = Naming (Lset δ) w
 ```
 
 <!--en-->
-A name denotes a set `x` when its semantic value is equal to `x`. Equality of hierarchy sets is a proposition, so denotation forms an `hProp`-valued family. This proposition-valued form is what the general least-element construction requires.
+**Construction** (`denotesAt`{.Agda}) A name denotes a set `x`{.Agda} when its denotation equals `x`{.Agda}; as a family of null propositions this is the predicate whose least element the search of the preceding chapter finds.
 <!--zh-->
-若一个名字的语义值等于集合 `x`，就说该名字指称 `x`。层级集合的相等是命题，因此指称构成一个取值于 `hProp` 的族。这一命题值形式正是一般极小元构造所要求的。
+**构造** (`denotesAt`{.Agda}) 名字指称集合 `x`{.Agda}，当且仅当它的指称等于 `x`{.Agda}；作为零化命题的族，这就是上一章的搜索要求最小元的那个谓词。
 <!--ja-->
-名前の意味値が集合 `x` に等しいとき、その名前は `x` を指示するという。階層の集合の等しさは命題なので、指示は `hProp` 値の族をなす。この命題値の形が、一般の最小要素構成に必要である。
+**構成** (`denotesAt`{.Agda}) 名前が集合 `x`{.Agda} を指すとは、その指すものが `x`{.Agda} に等しいことである。零化命題の族として、これは前の章の探索が最小要素を求める述語である。
 <!--/-->
 
 ```agda
-  denotesAt : S → NM.Name → hProp (ℓ-suc ℓ)
-  denotesAt x n = (NM.denote n ≡ x) , setIsSet (NM.denote n) x
+  denotesAt : S → NM.Name → Ω♯⁺ ℓ
+  denotesAt x = NM.Denotes x
 ```
 
 <!--en-->
-For `a : New δ`, only the underlying set `a.fst` is named. Its membership evidence establishes that the set lies in the successor stage, but it is not part of the denotation equation and therefore cannot affect which name is least.
+**Definition** (`IsLeastName`{.Agda}) `IsLeastName t x`{.Agda} says two things: `t`{.Agda} denotes `x`{.Agda}, and no name that denotes `x`{.Agda} is strictly below `t`{.Agda}. Only names denoting `x`{.Agda} matter; names of other sets play no role.
 <!--zh-->
-对 `a : New δ`，被命名的只有底层集合 `a.fst`。它的成员关系证据证明该集合位于后继层，却不是指称等式的一部分，因而不会影响哪个名字最小。
+**定义** (`IsLeastName`{.Agda}) `IsLeastName t x`{.Agda} 说了两件事：`t`{.Agda} 指称 `x`{.Agda}，并且指称 `x`{.Agda} 的名字中没有一个严格地在 `t`{.Agda} 之下。只有指称 `x`{.Agda} 的名字起作用，指称其他集合的名字不起作用。
 <!--ja-->
-`a : New δ` に対して名前が付けられるのは、基礎となる集合 `a.fst` だけである。その所属の証拠は集合が後続段階にあることを示すが、指示の等式の一部ではなく、どの名前が最小であるかには影響しない。
-<!--/-->
-
-```agda
-  private
-    denotes : New δ → NM.Name → hProp (ℓ-suc ℓ)
-    denotes a = denotesAt (a .fst)
-```
-
-<!--en-->
-Membership in `Lset (sucV δ)` is rewritten by the successor-stage equation as membership in the definable powerset over `Lset δ`. Name completeness then gives the propositional truncation of a pair consisting of a name and evidence that it denotes `a.fst`. At this point there is still no chosen name.
-<!--zh-->
-借后继层等式，把 `Lset (sucV δ)` 中的成员关系改写为 `Lset δ` 上可定义幂集中的成员关系。随后名字完备性给出一个二元组的命题截断，其中包含名字及其指称 `a.fst` 的证据。此时仍没有选定任何名字。
-<!--ja-->
-`Lset (sucV δ)` への所属を、後続段階の等式によって `Lset δ` 上の定義可能冪集合への所属へ書き換える。すると名前の完全性から、名前とそれが `a.fst` を指示する証拠との対の命題的切り詰めが得られる。この時点では、まだ名前は一つも選ばれていない。
-<!--/-->
-
-```agda
-    hasName : (a : New δ) → ∥ Σ[ n ∶ NM.Name ] ⟨ denotes a n ⟩ ∥₁
-    hasName a = NM.names-complete (a .fst)
-      (subst (λ v → ⟨ a .fst ∈ˢ v ⟩) (Lset-suc δ) (a .snd))
-```
-
-<!--en-->
-The name order is a strict well-order, so a merely inhabited family of denoting names has a least member. The least-element construction uses the classical hypothesis for its descent. Eliminating the propositional truncation is legitimate because the total type of a name together with proof that it is least is a proposition: any two such names are equal by trichotomy.
-<!--zh-->
-名字序是严格良序，因此仅仅非空的指称名字族有极小元。极小元构造在其下降过程中使用经典假设。消去命题截断是正当的，因为由名字及其最小性证明组成的总类型是命题：任意两个这样的名字都由三歧性得到相等。
-<!--ja-->
-名前の順序は狭義整列順序なので、単に非空である指示名の族には最小要素がある。最小要素の構成は、その降下に古典的仮定を用いる。命題的切り詰めを除去してよいのは、名前とそれが最小であることの証明との全体型が命題だからである。そのような二つの名前は三分性によって等しくなる。
-<!--/-->
-
-```agda
-    leastOfNew : (a : New δ)
-               → Σ[ n ∶ NM.Name ] IsLeast NM.nameOrder (denotes a) n
-    leastOfNew a = NM.leastName (a .fst) (hasName a)
-```
-
-<!--en-->
-Define `theName a` to be the name component of this least witness. The construction is canonical in the precise sense supplied by the well-order: although completeness exposed no arbitrary representative, the least representative is uniquely determined.
-<!--zh-->
-定义 `theName a` 为这个最小见证中的名字分量。该构造在良序所赋予的精确意义下是典范的：完备性虽然没有展示任意代表，但最小代表却被唯一确定。
-<!--ja-->
-`theName a` を、この最小証人の名前成分として定める。この構成は、整列順序が与える正確な意味で標準的である。完全性は任意の代表を示さなかったが、最小代表は一意に定まる。
-<!--/-->
-
-```agda
-    theName : New δ → NM.Name
-    theName a = leastOfNew a .fst
-```
-
-<!--en-->
-Leastness includes membership in the family being minimized. Hence the selected name really denotes `a.fst`; minimality alone would not suffice, since a name outside the denoting family could lie anywhere in the ambient name order.
-<!--zh-->
-最小性包含「属于正在取极小元的族」这一条件。因此，所选名字确实指称 `a.fst`；只有极小性约束还不够，因为不属于指称名字族的名字可以位于外围名字序中的任意位置。
-<!--ja-->
-最小性には、最小化している族に属するという条件も含まれる。したがって選ばれた名前は実際に `a.fst` を指示する。最小性の制約だけでは足りない。指示名の族に属さない名前は、周囲の名前順序のどこにあってもよいからである。
-<!--/-->
-
-```agda
-    theName-denote : (a : New δ) → NM.denote (theName a) ≡ a .fst
-    theName-denote a = leastOfNew a .snd .fst
-```
-
-<!--en-->
-If two successor-stage members have the same selected least name, applying denotation shows that their underlying sets are equal. Their membership components are propositions, so this equality lifts to equality of the member pairs. Thus selecting the least name defines an injection, even though denotation on all names need not be injective.
-<!--zh-->
-若两个后继层元素具有同一个选定的最小名字，对名字取指称便说明它们的底层集合相等。其成员关系分量都是命题，所以该等式提升为元素对的相等。因此，选取最小名字定义了一个单射，尽管所有名字上的指称映射不必是单射。
-<!--ja-->
-二つの後続段階の要素が同じ選ばれた最小名をもつなら、指示を適用することで基礎となる集合が等しいと分かる。所属成分は命題なので、この等しさは要素対の等しさへ持ち上がる。したがって最小名を選ぶ写像は単射であるが、すべての名前上の指示写像が単射である必要はない。
-<!--/-->
-
-```agda
-    nameInj : (u v : New δ) → theName u ≡ theName v → u ≡ v
-    nameInj u v q = Σ≡Prop (λ x → (x ∈ˢ Lset (sucV δ)) .snd)
-      (sym (theName-denote u) ∙ cong NM.denote q ∙ theName-denote v)
-```
-
-<!--en-->
-Pull the strict well-order of names back along this injection. Two members of `Lset (sucV δ)` are then compared by their selected least names. This is the sole construction used by the later `stepAt`: every `δ` follows this same least-name route.
-<!--zh-->
-沿这条单射拉回名字上的严格良序。于是，`Lset (sucV δ)` 的两个元素按各自选定的最小名字比较。后面的 `stepAt` 只使用这一种构造：每个 `δ` 都遵循同一条最小名字路线。
-<!--ja-->
-この単射に沿って名前の狭義整列順序を引き戻す。すると `Lset (sucV δ)` の二つの要素は、それぞれ選ばれた最小名によって比較される。後の `stepAt` が用いる構成はこれ一つだけであり、どの `δ` も同じ最小名による道をたどる。
-<!--/-->
-
-```agda
-  byName : SWO (New δ)
-  byName = pullOrder (New δ) NM.Name NM.nameOrder theName nameInj
-```
-
-<!--en-->
-`IsLeastName t x` says two things: `t` denotes `x`, and no other name that denotes `x` lies strictly below `t` in the name order. The restriction to names that denote `x` matters; names denoting other sets play no role in this leastness assertion.
-<!--zh-->
-`IsLeastName t x` 包含两项内容：`t` 指称 `x`，并且在名字序中，没有另一个指称 `x` 的名字严格位于 `t` 之下。把范围限制在指称 `x` 的名字上很重要；指称其他集合的名字与这条最小性断言无关。
-<!--ja-->
-`IsLeastName t x` は二つのことを述べる。`t` が `x` を指示することと、名前の順序において `x` を指示する別の名前が `t` より真に下にはないことである。範囲を `x` を指示する名前に限ることが重要であり、他の集合を指示する名前はこの最小性の主張に関係しない。
+**定義** (`IsLeastName`{.Agda}) `IsLeastName t x`{.Agda} は二つのことを述べる。`t`{.Agda} が `x`{.Agda} を指すこと、そして `x`{.Agda} を指す名前のうち `t`{.Agda} より真に小さいものがないことである。意味をもつのは `x`{.Agda} を指す名前だけで、他の集合の名前は関係しない。
 <!--/-->
 
 ```agda
@@ -649,201 +744,438 @@ Pull the strict well-order of names back along this injection. Two members of `L
 ```
 
 <!--en-->
-For each member `a : New δ`, the construction supplies a name together with `IsLeastName` evidence for its underlying set. Subsequent proofs can therefore reason with a least name without unfolding how the search found it or replacing propositional truncation by an arbitrary choice.
+**Construction** (`leastNameOf`{.Agda}) Every member `a`{.Agda} of `New δ`{.Agda} merely has a least name. By `Lset-suc`{.Agda}, membership in `Lset (sucV δ)`{.Agda} is membership in the definable power set of `Lset δ`{.Agda}; `names-complete`{.Agda} then gives merely a name that denotes the set, and `leastName`{.Agda} gives merely a least one. No name has been chosen.
 <!--zh-->
-对每个元素 `a : New δ`，该构造给出一个名字，以及它对底层集合满足 `IsLeastName` 的证据。因此，后续证明可以直接使用最小名字推理，而无须展开搜索如何找到它，也无须把命题截断替换成任意选择。
+**构造** (`leastNameOf`{.Agda}) `New δ`{.Agda} 的每个元素 `a`{.Agda} 仅仅有一个最小名字。由 `Lset-suc`{.Agda}，属于 `Lset (sucV δ)`{.Agda} 就是属于 `Lset δ`{.Agda} 的可定义幂集；`names-complete`{.Agda} 于是给出仅仅存在一个指称该集合的名字，`leastName`{.Agda} 给出仅仅存在一个最小名字。没有选取任何名字。
 <!--ja-->
-各要素 `a : New δ` に対し、この構成は名前と、それが基礎となる集合について `IsLeastName` を満たす証拠を与える。したがって後続の証明は、探索がそれを見つけた方法を展開せず、命題的切り詰めを任意の選択に置き換えることもなく、最小名を用いて推論できる。
+**構成** (`leastNameOf`{.Agda}) `New δ`{.Agda} のどの要素 `a`{.Agda} も、単に最小の名前をもつ。`Lset-suc`{.Agda} により、`Lset (sucV δ)`{.Agda} への帰属は `Lset δ`{.Agda} の定義可能冪集合への帰属であり、`names-complete`{.Agda} がその集合を指す名前が単に存在することを、`leastName`{.Agda} が最小の名前が単に存在することを与える。名前は何も選ばれていない。
 <!--/-->
 
 ```agda
-  leastNameOf : (a : New δ) → Σ[ t ∶ NM.Name ] IsLeastName t (a .fst)
-  leastNameOf a = leastOfNew a
+  leastNameOf : (a : New δ) → ∥ Σ[ t ∶ NM.Name ] IsLeastName t (a .fst) ∥♯[ ℓ ]
+  leastNameOf a = NM.leastName (a .fst)
+    (NM.names-complete (a .fst) (subst (a .fst ∈ᵗ_) (Lset-suc δ) (a .snd)))
 ```
 
 <!--en-->
-Suppose `t` is any name satisfying `IsLeastName t (c .fst)`. Both `(theName c, leastOfNew c .snd)` and `(t,h)` are least witnesses for the same denotation predicate. The total type of such least witnesses is a proposition: trichotomy rules out either name being strictly below the other and forces the names to be equal. Projecting that equality yields `theName c ≡ t`. Thus the least name is unique, while the set may still have many nonleast names.
+**Lemma** (`uniq`{.Agda}) The least name of a set is unique, in a form that can be used under any null goal `G`{.Agda}: if `t`{.Agda} and `t'`{.Agda} are least names of `x`{.Agda}, it suffices to prove `G`{.Agda} assuming `t ≡ t'`{.Agda}. The trichotomy of names is a sheaf existential, and `G`{.Agda} is null, so `rec♯`{.Agda} eliminates it into the helper `decide`{.Agda}.
 <!--zh-->
-设 `t` 是满足 `IsLeastName t (c .fst)` 的任意名字。`(theName c, leastOfNew c .snd)` 与 `(t,h)` 都是同一指称谓词的最小见证。这类最小见证的总类型是命题：三歧性排除任一名字严格小于另一个的两种情形，并迫使两个名字相等。投影该等式便得到 `theName c ≡ t`。因此唯一的是最小名字，而该集合仍可能有许多非最小名字。
+**引理** (`uniq`{.Agda}) 集合的最小名字是唯一的，其形式可用于任何零化目标 `G`{.Agda}：若 `t`{.Agda} 与 `t'`{.Agda} 是 `x`{.Agda} 的最小名字，则只需在假设 `t ≡ t'`{.Agda} 之下证明 `G`{.Agda}。名字的三分律是层化存在量化，而 `G`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把它消去到辅助函数 `decide`{.Agda} 中。
 <!--ja-->
-`t` が `IsLeastName t (c .fst)` を満たす任意の名前であるとする。`(theName c, leastOfNew c .snd)` と `(t,h)` は、同じ指示述語に対する最小証人である。このような最小証人の全体型は命題である。三分性が、一方の名前が他方より真に小さい二つの場合を排除し、二つの名前の等しさを強制する。その等しさを射影すれば `theName c ≡ t` を得る。したがって一意なのは最小名であり、その集合はなお多くの最小でない名前をもちうる。
+**補題** (`uniq`{.Agda}) 集合の最小の名前は一意であり、その形は任意の零化的な目標 `G`{.Agda} の下で使える。`t`{.Agda} と `t'`{.Agda} が `x`{.Agda} の最小の名前なら、`t ≡ t'`{.Agda} を仮定して `G`{.Agda} を証明すれば足りる。名前の三分律は層化存在量化であり、`G`{.Agda} は零化的なので、`rec♯`{.Agda} がそれを補助関数 `decide`{.Agda} へ除去する。
 <!--/-->
 
 ```agda
   private
-    pin : (c : New δ) (t : NM.Name) → IsLeastName t (c .fst) → theName c ≡ t
-    pin c t h = cong (λ p → p .fst)
-      (isPropLeastOf NM.nameOrder (denotes c) (leastOfNew c) (t , h))
+    uniq : ∀ {ℓg} (G : hProp ℓg) → isNull ℓ G → (x : S) (t t' : NM.Name)
+         → IsLeastName t x → IsLeastName t' x → (t ≡ t' → ⟨ G ⟩) → ⟨ G ⟩
+    uniq G nG x t t' h h' k = rec♯ G nG decide (NM.≺ₙ-tri t t')
+      where
 ```
 
 <!--en-->
-The comparison fact pins each candidate's least name: if `t₁` is a least name for `a` and `t₂` is a least name for `b`, then the order relation computed by the pullback agrees with the order of the two least names themselves. This follows because each pinned name equals the computed minimum, so the pullback order transports through those equalities.
+**Proof** If `t`{.Agda} is below `t'`{.Agda}, then `t'`{.Agda} is not least, because `t`{.Agda} also denotes `x`{.Agda}; symmetrically if `t'`{.Agda} is below `t`{.Agda}. In both cases the contradiction concludes the goal. If `t ≡ t'`{.Agda}, the assumed implication applies. Thus the least name is unique, while the set may still have many other names.
 <!--zh-->
-比较事实把每个候选的最小名字钉住：若 `t₁` 是 `a` 的最小名字、`t₂` 是 `b` 的最小名字，则拉回序所算出的关系与两条最小名字自身的序一致。原因在于每个被钉住的名字等于算出的最小值，拉回序沿这些等式搬运。
+**证明** 若 `t`{.Agda} 在 `t'`{.Agda} 之下，则 `t'`{.Agda} 不是最小的，因为 `t`{.Agda} 也指称 `x`{.Agda}；`t'`{.Agda} 在 `t`{.Agda} 之下时对称。两种情形里，矛盾都得出目标。若 `t ≡ t'`{.Agda}，就用假设的蕴涵。于是最小名字是唯一的，尽管这个集合仍可有许多别的名字。
 <!--ja-->
-比較の事実が、それぞれの候補の最小の名前を固定する。`t₁` が `a` の最小の名前であり、`t₂` が `b` の最小の名前であるならば、引き戻された順序が計算する関係は、二つの最小の名前の順序そのものである。ピン止めされた名前が、それぞれ計算された最小値に等しいので、引き戻された順序がそれらの等式に沿って運ばれるからである。
+**証明** `t`{.Agda} が `t'`{.Agda} の下にあるなら、`t`{.Agda} も `x`{.Agda} を指すので `t'`{.Agda} は最小ではない。`t'`{.Agda} が `t`{.Agda} の下にあるときも対称である。どちらの場合も矛盾から目標が従う。`t ≡ t'`{.Agda} なら仮定した含意が使える。こうして最小の名前は一意であるが、その集合は他に多くの名前をもちうる。
 <!--/-->
 
 ```agda
-    byName-least : (a b : New δ) (t₁ t₂ : NM.Name)
-                 → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
-                 → relOf byName a b ≡ (t₁ NM.≺ₙ t₂)
-    byName-least a b t₁ t₂ h₁ h₂ = cong₂ NM._≺ₙ_ (pin a t₁ h₁) (pin b t₂ h₂)
+      decide : Tri (t NM.≺ₙ t') (t ≡ t') (t' NM.≺ₙ t) → ⟨ G ⟩
+      decide (lt l) = ⊥₀-rec (h' .snd t (h .fst) l)
+      decide (eq e) = k e
+      decide (gt g) = ⊥₀-rec (h .snd t' (h' .fst) g)
 ```
 
 <!--en-->
-For every ordinal `δ`, the step order is the single order `byName`: members of `Lset (sucV δ)` are compared through their uniquely determined least names over `Lset δ`. There is no separate finite-stage or limit-stage branch in this construction.
+**Definition** (`ByName`{.Agda}) For two members `a`{.Agda} and `b`{.Agda}, a witness that `a`{.Agda} is below `b`{.Agda} by their names consists of a least name `t₁`{.Agda} of `a`{.Agda}, a least name `t₂`{.Agda} of `b`{.Agda}, and a proof that `t₁`{.Agda} is below `t₂`{.Agda} in the order of names.
 <!--zh-->
-对每个序数 `δ`，步进序都是同一个 `byName`：`Lset (sucV δ)` 的元素通过它们在 `Lset δ` 上唯一确定的最小名字来比较。这个构造不另设有穷层支或极限层支。
+**定义** (`ByName`{.Agda}) 对两个元素 `a`{.Agda} 与 `b`{.Agda}，「按名字 `a`{.Agda} 在 `b`{.Agda} 之下」的见证由三部分构成：`a`{.Agda} 的一个最小名字 `t₁`{.Agda}，`b`{.Agda} 的一个最小名字 `t₂`{.Agda}，以及 `t₁`{.Agda} 在名字的序中位于 `t₂`{.Agda} 之下的证明。
 <!--ja-->
-どの順序数 `δ` に対しても、ステップ順序は一つの `byName` である。`Lset (sucV δ)` の要素は、`Lset δ` 上で一意に定まる最小の名前を通して比較される。この構成には、有限段階用や極限段階用の別の分岐はない。
+**定義** (`ByName`{.Agda}) 二つの要素 `a`{.Agda} と `b`{.Agda} について、名前による `a`{.Agda} が `b`{.Agda} の下にあることの証人は、`a`{.Agda} の最小の名前 `t₁`{.Agda}、`b`{.Agda} の最小の名前 `t₂`{.Agda}、名前の順序で `t₁`{.Agda} が `t₂`{.Agda} の下にあることの証明からなる。
+<!--/-->
+
+```agda
+    ByName : New δ → New δ → Type (ℓ-suc ℓ)
+    ByName a b = Σ[ t₁ ∶ NM.Name ] Σ[ t₂ ∶ NM.Name ]
+                   (IsLeastName t₁ (a .fst) × IsLeastName t₂ (b .fst) × (t₁ NM.≺ₙ t₂))
+```
+
+<!--en-->
+**Construction** (`R`{.Agda}) The relation is the sheaf existential of `ByName a b`{.Agda}, a null proposition by `null∥∥♯`{.Agda}. The relation holds only merely, because the least names themselves were only merely found.
+<!--zh-->
+**构造** (`R`{.Agda}) 关系是 `ByName a b`{.Agda} 的层化存在量化，由 `null∥∥♯`{.Agda} 它是零化命题。这个关系只是仅仅成立，因为最小名字本身也只是仅仅找到的。
+<!--ja-->
+**構成** (`R`{.Agda}) 関係は `ByName a b`{.Agda} の層化存在量化であり、`null∥∥♯`{.Agda} により零化命題である。最小の名前自体が単に見つかるだけなので、この関係も単に成り立つだけである。
+<!--/-->
+
+```agda
+    R : New δ → New δ → Ω♯⁺ ℓ
+    R a b = ∥ ByName a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
+```
+
+<!--en-->
+**Lemma** (`sameNew`{.Agda}) If two members have the same least name, they are equal. The underlying sets are the denotation of that name, so they agree, and the certificates are propositions. Thus assigning to a member its least name is injective, although a set can have many names.
+<!--zh-->
+**引理** (`sameNew`{.Agda}) 若两个元素有相同的最小名字，则二者相等。它们的[底层]{.gloss}集合都是该名字的指称，因而一致，而证明是命题。于是给元素指派它的最小名字是单射，尽管一个集合可以有许多名字。
+<!--ja-->
+**補題** (`sameNew`{.Agda}) 二つの要素が同じ最小の名前をもつなら、両者は等しい。基礎となる集合はどちらもその名前の指すものなので一致し、証明は命題である。したがって要素に最小の名前を割り当てる対応は単射であるが、一つの集合は多くの名前をもちうる。
+<!--/-->
+
+```agda
+    sameNew : (a b : New δ) (t₁ t₂ : NM.Name) → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
+            → t₁ ≡ t₂ → a ≡ b
+    sameNew a b t₁ t₂ h₁ h₂ e = Σ≡Prop (λ x → (x ∈ Lset (sucV δ)) .fst .snd)
+      (sym (h₁ .fst) ∙ cong NM.denote e ∙ h₂ .fst)
+```
+
+<!--en-->
+**Lemma** (`tri`{.Agda}) The relation is trichotomous. For members `a`{.Agda} and `b`{.Agda}, we obtain their least names `s`{.Agda} and `u`{.Agda}, merely, with two applications of `bind♯`{.Agda}, and then the trichotomy of the names of `s`{.Agda} and `u`{.Agda}, which is again a sheaf existential. The helper `pick`{.Agda} converts its verdict into a verdict on the members.
+<!--zh-->
+**引理** (`tri`{.Agda}) 这个关系满足三分律。对元素 `a`{.Agda} 与 `b`{.Agda}，先用两次 `bind♯`{.Agda} 仅仅得到它们的最小名字 `s`{.Agda} 与 `u`{.Agda}，再取 `s`{.Agda} 与 `u`{.Agda} 的名字的三分律，它仍是层化存在量化。辅助函数 `pick`{.Agda} 把它的判决变成元素上的判决。
+<!--ja-->
+**補題** (`tri`{.Agda}) この関係は三分律をもつ。要素 `a`{.Agda} と `b`{.Agda} について、`bind♯`{.Agda} を二度用いて、それらの最小の名前 `s`{.Agda} と `u`{.Agda} を単に得て、次に `s`{.Agda} と `u`{.Agda} の名前の三分律を用いる。これもまた層化存在量化である。補助関数 `pick`{.Agda} がその判定を要素についての判定に変える。
+<!--/-->
+
+```agda
+    tri : (a b : New δ) → ∥ Tri ⟨ R a b ⟩♯ (a ≡ b) ⟨ R b a ⟩♯ ∥♯[ ℓ ]
+    tri a b = bind♯ (leastNameOf a) λ s → bind♯ (leastNameOf b) λ u →
+      map♯ (pick s u) (NM.≺ₙ-tri (s .fst) (u .fst))
+      where
+```
+
+<!--en-->
+The helper receives the least names and a verdict on them, and returns a verdict on the members.
+<!--zh-->
+辅助函数接收两个最小名字和关于它们的判决，返回关于元素的判决。
+<!--ja-->
+補助関数は、二つの最小の名前とそれらについての判定を受け取り、要素についての判定を返す。
+<!--/-->
+
+```agda
+      pick : (s : Σ[ t ∶ NM.Name ] IsLeastName t (a .fst)) (u : Σ[ t ∶ NM.Name ] IsLeastName t (b .fst))
+           → Tri (s .fst NM.≺ₙ u .fst) (s .fst ≡ u .fst) (u .fst NM.≺ₙ s .fst)
+           → Tri ⟨ R a b ⟩♯ (a ≡ b) ⟨ R b a ⟩♯
+```
+
+<!--en-->
+If the first name is below the second, the pair of least names is a witness for `R a b`{.Agda}. If they are equal, `sameNew`{.Agda} gives `a ≡ b`{.Agda}. If the second is below the first, the witness is for `R b a`{.Agda}.
+<!--zh-->
+若第一个名字在第二个之下，这对最小名字就是 `R a b`{.Agda} 的见证。若二者相等，`sameNew`{.Agda} 给出 `a ≡ b`{.Agda}。若第二个在第一个之下，见证属于 `R b a`{.Agda}。
+<!--ja-->
+第一の名前が第二の名前の下にあれば、この最小の名前の対が `R a b`{.Agda} の証人になる。両者が等しければ、`sameNew`{.Agda} が `a ≡ b`{.Agda} を与える。第二の名前が第一の名前の下にあれば、証人は `R b a`{.Agda} のものである。
+<!--/-->
+
+```agda
+      pick s u (lt l) = lt ∣ s .fst , u .fst , s .snd , u .snd , l ∣♯
+      pick s u (eq e) = eq (sameNew a b (s .fst) (u .fst) (s .snd) (u .snd) e)
+      pick s u (gt g) = gt ∣ u .fst , s .fst , u .snd , s .snd , g ∣♯
+```
+
+<!--en-->
+**Lemma** (`irr`{.Agda}) No member is below itself. The hypothesis `R a a`{.Agda} is a sheaf existential, and the goal `⊥₀`{.Agda} is null, so `rec♯`{.Agda} yields two least names of `a`{.Agda} with the first below the second. By `uniq`{.Agda} they are equal, and then the first would be below itself, against the irreflexivity of the order of names.
+<!--zh-->
+**引理** (`irr`{.Agda}) 没有元素在自身之下。假设 `R a a`{.Agda} 是层化存在量化，而目标 `⊥₀`{.Agda} 是零化的，所以 `rec♯`{.Agda} 给出 `a`{.Agda} 的两个最小名字，且第一个在第二个之下。由 `uniq`{.Agda} 二者相等，这时第一个就在自身之下，与名字的序的非自反性矛盾。
+<!--ja-->
+**補題** (`irr`{.Agda}) どの要素も自分自身の下にはない。仮定 `R a a`{.Agda} は層化存在量化であり、目標 `⊥₀`{.Agda} は零化的なので、`rec♯`{.Agda} は `a`{.Agda} の二つの最小の名前を、第一が第二の下にある形で与える。`uniq`{.Agda} によりそれらは等しく、すると第一の名前が自分自身の下にあることになり、名前の順序の非反射性に反する。
+<!--/-->
+
+```agda
+    irr : (a : New δ) → ⟨ R a a ⟩♯ → ⊥₀
+    irr a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ)
+      (λ t → uniq (⊥ {ℓ-zero}) (null⊥ ℓ) (a .fst) (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd .fst)
+               λ e → lift (NM.≺ₙ-irr (t .fst) (subst (t .fst NM.≺ₙ_) (sym e) (t .snd .snd .snd .snd))))
+      h .lower
+```
+
+<!--en-->
+**Lemma** (`trans`{.Agda}) The relation is transitive. Given `R a b`{.Agda} and `R b c`{.Agda}, `rec♯`{.Agda} unpacks both witnesses, and the helper `join`{.Agda} combines them.
+<!--zh-->
+**引理** (`trans`{.Agda}) 这个关系是传递的。给定 `R a b`{.Agda} 与 `R b c`{.Agda}，`rec♯`{.Agda} 打开两个见证，辅助函数 `join`{.Agda} 把它们合起来。
+<!--ja-->
+**補題** (`trans`{.Agda}) この関係は推移的である。`R a b`{.Agda} と `R b c`{.Agda} が与えられたとき、`rec♯`{.Agda} が二つの証人を開き、補助関数 `join`{.Agda} がそれらを結びつける。
+<!--/-->
+
+```agda
+    trans : (a b c : New δ) → ⟨ R a b ⟩♯ → ⟨ R b c ⟩♯ → ⟨ R a c ⟩♯
+    trans a b c h k = rec♯ (R a c .fst) (R a c .snd) (λ s → rec♯ (R a c .fst) (R a c .snd) (join s) k) h
+      where
+```
+
+<!--en-->
+The two witnesses carry two least names `t₂`{.Agda} and `t₂'`{.Agda} of the middle member `b`{.Agda}. By `uniq`{.Agda} they are equal, so `l'`{.Agda} can be transported to start at `t₂`{.Agda}, and the transitivity `≺ₙ-trans`{.Agda} of names composes `t₁ ≺ₙ t₂`{.Agda} with `t₂ ≺ₙ t₃`{.Agda}.
+<!--zh-->
+两个见证带有中间元素 `b`{.Agda} 的两个最小名字 `t₂`{.Agda} 与 `t₂'`{.Agda}。由 `uniq`{.Agda} 二者相等，所以 `l'`{.Agda} 可以被传输为从 `t₂`{.Agda} 出发，名字的传递性 `≺ₙ-trans`{.Agda} 再把 `t₁ ≺ₙ t₂`{.Agda} 与 `t₂ ≺ₙ t₃`{.Agda} 复合。
+<!--ja-->
+二つの証人は、中間の要素 `b`{.Agda} の二つの最小の名前 `t₂`{.Agda} と `t₂'`{.Agda} を運ぶ。`uniq`{.Agda} によりそれらは等しいので、`l'`{.Agda} を `t₂`{.Agda} から始まるように輸送でき、名前の推移性 `≺ₙ-trans`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} と `t₂ ≺ₙ t₃`{.Agda} を合成する。
+<!--/-->
+
+```agda
+      join : ByName a b → ByName b c → ⟨ R a c ⟩♯
+      join (t₁ , t₂ , h₁ , h₂ , l) (t₂' , t₃ , h₂' , h₃ , l') =
+        uniq (R a c .fst) (R a c .snd) (b .fst) t₂ t₂' h₂ h₂'
+          λ e → ∣ t₁ , t₃ , h₁ , h₃ , NM.≺ₙ-trans t₁ t₂ t₃ l (subst (NM._≺ₙ t₃) (sym e) l') ∣♯
+```
+
+<!--en-->
+The sheafified accessibility predicate of `R`{.Agda}, for the proof of well-foundedness.
+<!--zh-->
+`R`{.Agda} 的层化可及性谓词，用于良基性的证明。
+<!--ja-->
+整礎性の証明のための、`R`{.Agda} の層化された到達可能性述語である。
+<!--/-->
+
+```agda
+    module WR = Sheafified (λ a b → ⟨ R a b ⟩♯) ℓ
+```
+
+<!--en-->
+**Lemma** (`wf`{.Agda}) The relation is well-founded. Every member merely has a least name `s`{.Agda}, and accessibility is a null proposition, so `rec♯`{.Agda} yields `s`{.Agda}. We then induct on the accessibility of `s`{.Agda} in the order of names, using the well-foundedness `NM.≺ₙ-wf`{.Agda} of names.
+<!--zh-->
+**引理** (`wf`{.Agda}) 这个关系是良基的。每个元素仅仅有一个最小名字 `s`{.Agda}，而可及性是零化命题，所以 `rec♯`{.Agda} 给出 `s`{.Agda}。然后对 `s`{.Agda} 在名字的序中的可及性做归纳，用的是名字的良基性 `NM.≺ₙ-wf`{.Agda}。
+<!--ja-->
+**補題** (`wf`{.Agda}) この関係は整礎である。どの要素も単に最小の名前 `s`{.Agda} をもち、到達可能性は零化命題なので、`rec♯`{.Agda} が `s`{.Agda} を与える。次に、名前の整礎性 `NM.≺ₙ-wf`{.Agda} を用いて、名前の順序での `s`{.Agda} の到達可能性についての帰納法を行う。
+<!--/-->
+
+```agda
+    wf : WR.WellFounded♯
+    wf a = rec♯ (WR.Acc♯ a , WR.isPropAcc♯) (WR.nullAcc♯ a)
+      (λ s → Sheafified.induction NM._≺ₙ_ ℓ NM.≺ₙ-wf Z nZ step (s .fst) a (s .snd)) (leastNameOf a)
+      where
+```
+
+<!--en-->
+The motive `Z t`{.Agda} says that every member whose least name is `t`{.Agda} is accessible.
+<!--zh-->
+动机 `Z t`{.Agda} 说：最小名字为 `t`{.Agda} 的每个元素都可及。
+<!--ja-->
+動機 `Z t`{.Agda} は、最小の名前が `t`{.Agda} であるすべての要素が到達可能であることを述べる。
+<!--/-->
+
+```agda
+      Z : NM.Name → hProp (ℓ-suc ℓ)
+      Z t = ((c : New δ) → IsLeastName t (c .fst) → WR.Acc♯ c)
+          , isPropΠ λ _ → isPropΠ λ _ → WR.isPropAcc♯
+```
+
+<!--en-->
+The motive is null, by `WR.nullAcc♯`{.Agda} applied pointwise.
+<!--zh-->
+动机是零化的，逐点应用 `WR.nullAcc♯`{.Agda} 即得。
+<!--ja-->
+動機は零化的であり、`WR.nullAcc♯`{.Agda} を各点に適用して得られる。
+<!--/-->
+
+```agda
+      nZ : (t : NM.Name) → isNull ℓ (Z t)
+      nZ t P d f c h = WR.nullAcc♯ c P d λ p → f p c h
+```
+
+<!--en-->
+At the induction step, let `c`{.Agda} have least name `t`{.Agda}. Accessibility of `c`{.Agda} asks for the accessibility of every `b`{.Agda} with `R b c`{.Agda}. This relation holds merely by a witness `u`{.Agda}, and the goal is null, so `rec♯`{.Agda} unpacks `u`{.Agda}. The second least name in `u`{.Agda} and `t`{.Agda} are both least names of `c`{.Agda}, so `uniq`{.Agda} identifies them. Then the first least name of `u`{.Agda}, a least name of `b`{.Agda}, is below `t`{.Agda}, and the induction hypothesis makes `b`{.Agda} accessible.
+<!--zh-->
+在归纳步骤中，设 `c`{.Agda} 的最小名字为 `t`{.Agda}。`c`{.Agda} 的可及性要求每个满足 `R b c`{.Agda} 的 `b`{.Agda} 都可及。这个关系仅仅由一个见证 `u`{.Agda} 成立，而目标是零化的，所以 `rec♯`{.Agda} 打开 `u`{.Agda}。`u`{.Agda} 中的第二个最小名字与 `t`{.Agda} 都是 `c`{.Agda} 的最小名字，所以 `uniq`{.Agda} 把它们等同起来。于是 `u`{.Agda} 中的第一个最小名字，作为 `b`{.Agda} 的最小名字，在 `t`{.Agda} 之下，归纳假设使 `b`{.Agda} 可及。
+<!--ja-->
+帰納段階では、`c`{.Agda} の最小の名前を `t`{.Agda} とする。`c`{.Agda} の到達可能性は、`R b c`{.Agda} を満たすすべての `b`{.Agda} の到達可能性を求める。この関係は証人 `u`{.Agda} によって単に成り立ち、目標は零化的なので、`rec♯`{.Agda} が `u`{.Agda} を開く。`u`{.Agda} の中の第二の最小の名前と `t`{.Agda} はどちらも `c`{.Agda} の最小の名前なので、`uniq`{.Agda} がそれらを同一視する。すると `u`{.Agda} の中の第一の最小の名前は `b`{.Agda} の最小の名前であって `t`{.Agda} の下にあり、帰納法の仮定が `b`{.Agda} を到達可能にする。
+<!--/-->
+
+```agda
+      step : (t : NM.Name) → ((t' : NM.Name) → t' NM.≺ₙ t → ⟨ Z t' ⟩) → ⟨ Z t ⟩
+      step t ih c hc = WR.acc λ b r → rec♯ (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b)
+        (λ u → uniq (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b) (c .fst) (u .snd .fst) t (u .snd .snd .snd .fst) hc
+                 λ e → ih (u .fst) (subst (u .fst NM.≺ₙ_) e (u .snd .snd .snd .snd)) b (u .snd .snd .fst))
+        r
+```
+
+<!--en-->
+**Definition** (`stepAt`{.Agda}) The order data of the new members of `Lset (sucV δ)`{.Agda}: the relation `R`{.Agda} with the four laws `tri`{.Agda}, `irr`{.Agda}, `trans`{.Agda} and `wf`{.Agda}. It has the same least-name form at every `δ`{.Agda}. The definition is sealed with `opaque`{.Agda}, so later arguments see it through the two lemmas below and not through the search that produced the names.
+<!--zh-->
+**定义** (`stepAt`{.Agda}) `Lset (sucV δ)`{.Agda} 的新元素的序数据：关系 `R`{.Agda} 加上四条定律 `tri`{.Agda}、`irr`{.Agda}、`trans`{.Agda} 与 `wf`{.Agda}。它在每个 `δ`{.Agda} 处都是同一种按最小名字比较的形式。定义用 `opaque`{.Agda} 封装，使得后面的论证通过下面两个引理来使用它，而不通过产生名字的那个搜索。
+<!--ja-->
+**定義** (`stepAt`{.Agda}) `Lset (sucV δ)`{.Agda} の新しい要素の順序のデータであり、関係 `R`{.Agda} と四つの法則 `tri`{.Agda}、`irr`{.Agda}、`trans`{.Agda}、`wf`{.Agda} からなる。これはどの `δ`{.Agda} でも同じ、最小の名前による比較の形をしている。定義は `opaque`{.Agda} で封じてあり、後の議論は、名前を生み出した探索ではなく、以下の二つの補題を通してこれを使う。
 <!--/-->
 
 ```agda
   opaque
-    stepAt : SWO (New δ)
-    stepAt = byName
+    stepAt : OrderData (New δ)
+    stepAt = R , (tri , irr , trans , wf)
 ```
 
 <!--en-->
-The two bridge lemmas let us reason about `stepAt` through any representatives already proved least. For least names `t₁` and `t₂` of two members, comparison in `stepAt` and comparison of `t₁` with `t₂` determine one another. Hence later arguments need the specification of the selected names, not the particular search that produced them.
+**Lemma** (`stepAt-fill`{.Agda}) If `t₁`{.Agda} and `t₂`{.Agda} are least names of `a`{.Agda} and `b`{.Agda} and `t₁`{.Agda} is below `t₂`{.Agda}, then `a`{.Agda} is below `b`{.Agda} in `stepAt`{.Agda}. The witness is the quadruple of the two names and the two proofs of leastness, packed by `∣_∣♯`{.Agda}.
 <!--zh-->
-接下来的两条桥接引理使我们能借任意已证为最小的代表来推理 `stepAt`。若 `t₁` 与 `t₂` 分别是两个元素的最小名字，则 `stepAt` 中的元素比较与 `t₁`、`t₂` 的名字比较可以相互推出。因此，后文只需使用所选名字的规格，而不依赖产生它们的具体搜索过程。
+**引理** (`stepAt-fill`{.Agda}) 若 `t₁`{.Agda} 与 `t₂`{.Agda} 分别是 `a`{.Agda} 与 `b`{.Agda} 的最小名字，且 `t₁`{.Agda} 在 `t₂`{.Agda} 之下，则在 `stepAt`{.Agda} 中 `a`{.Agda} 在 `b`{.Agda} 之下。见证是两个名字与两个最小性证明所成的组，由 `∣_∣♯`{.Agda} 封装。
 <!--ja-->
-次の二つの橋渡し補題により、すでに最小だと証明された任意の代表を通して `stepAt` を扱える。二つの要素の最小名をそれぞれ `t₁`、`t₂` とすれば、`stepAt` による要素の比較と `t₁`、`t₂` の名前としての比較は互いを決定する。したがって後の議論に必要なのは選ばれた名前の仕様であり、それを得た探索の具体的な過程ではない。
+**補題** (`stepAt-fill`{.Agda}) `t₁`{.Agda} と `t₂`{.Agda} がそれぞれ `a`{.Agda} と `b`{.Agda} の最小の名前で、`t₁`{.Agda} が `t₂`{.Agda} の下にあるなら、`stepAt`{.Agda} で `a`{.Agda} は `b`{.Agda} の下にある。証人は、二つの名前と二つの最小性の証明の組であり、`∣_∣♯`{.Agda} で包む。
 <!--/-->
 
 ```agda
   opaque
     unfolding stepAt
+    stepAt-fill : (a b : New δ) (t₁ t₂ : NM.Name)
+                → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
+                → t₁ NM.≺ₙ t₂ → ⟨ stepAt .fst a b ⟩♯
 ```
 
 <!--en-->
-The filling reading says: if two names are least for their respective members, then the order of the names determines the order of the members. The proof transports the name comparison through the agreement between each pinned name and the computed minimum.
+The witness is a sheaf existential of the quadruple.
 <!--zh-->
-填充读法说：若两个名字分别是各自元素的最小名字，则名字的序决定元素的序。证明把名字比较沿每个被钉住的名字与算出最小值之间的相合运输。
+见证是这个组的层化存在量化。
 <!--ja-->
-充填の読み出しはこう言う。二つの名前がそれぞれの要素の最小の名前であれば、名前の順序が要素の順序を決める。証明は、ピン止めされた名前と計算された最小値の間の一致に沿って、名前の比較を運ぶ。
+証人はこの組の層化存在量化である。
 <!--/-->
 
 ```agda
-    stepAt-fill : (a b : New δ) (t₁ t₂ : NM.Name)
-                → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
-                → t₁ NM.≺ₙ t₂ → relOf stepAt a b
-    stepAt-fill a b t₁ t₂ h₁ h₂ =
-      transport (sym (byName-least a b t₁ t₂ h₁ h₂))
+    stepAt-fill a b t₁ t₂ h₁ h₂ l = ∣ t₁ , t₂ , h₁ , h₂ , l ∣♯
 ```
 
 <!--en-->
-The reading lemma says the converse: if the step order holds between two members, the least names of those members are ordered the same way.
+**Lemma** (`stepAt-read`{.Agda}) Conversely, if `a`{.Agda} is below `b`{.Agda} in `stepAt`{.Agda} and `t₁`{.Agda} and `t₂`{.Agda} are any least names of `a`{.Agda} and `b`{.Agda}, then merely `t₁`{.Agda} is below `t₂`{.Agda}. The conclusion is again a sheaf existential, so the hypothesis can be opened.
 <!--zh-->
-读取引理说其反向：若步进序在两个元素间成立，则这些元素的最小名字也以同样方式排序。
+**引理** (`stepAt-read`{.Agda}) 反过来，若在 `stepAt`{.Agda} 中 `a`{.Agda} 在 `b`{.Agda} 之下，且 `t₁`{.Agda} 与 `t₂`{.Agda} 是 `a`{.Agda} 与 `b`{.Agda} 的任意最小名字，则仅仅有 `t₁`{.Agda} 在 `t₂`{.Agda} 之下。结论仍是层化存在量化，所以假设可以被打开。
 <!--ja-->
-読み出しの補題はその逆を言う。ステップの順序が二つの要素の間で成立するならば、それらの要素の最小の名前も同じように順序づけられる。
+**補題** (`stepAt-read`{.Agda}) 逆に、`stepAt`{.Agda} で `a`{.Agda} が `b`{.Agda} の下にあり、`t₁`{.Agda} と `t₂`{.Agda} が `a`{.Agda} と `b`{.Agda} の任意の最小の名前なら、単に `t₁`{.Agda} は `t₂`{.Agda} の下にある。結論はやはり層化存在量化なので、仮定を開くことができる。
 <!--/-->
 
 ```agda
     stepAt-read : (a b : New δ) (t₁ t₂ : NM.Name)
                 → IsLeastName t₁ (a .fst) → IsLeastName t₂ (b .fst)
-                → relOf stepAt a b → t₁ NM.≺ₙ t₂
-    stepAt-read a b t₁ t₂ h₁ h₂ =
-      transport (byName-least a b t₁ t₂ h₁ h₂)
+                → ⟨ stepAt .fst a b ⟩♯ → ∥ t₁ NM.≺ₙ t₂ ∥♯[ ℓ ]
 ```
+
+<!--en-->
+**Proof** The hypothesis gives a witness with least names `u`{.Agda} of `a`{.Agda} and `b`{.Agda}. Two applications of `uniq`{.Agda} identify them with the given `t₁`{.Agda} and `t₂`{.Agda}, and the order of the witness transports to them. Hence later arguments need the specification of the selected names, not the search that selected them.
+<!--zh-->
+**证明** 假设给出一个见证，其中有 `a`{.Agda} 与 `b`{.Agda} 的最小名字 `u`{.Agda}。两次应用 `uniq`{.Agda} 把它们等同于给定的 `t₁`{.Agda} 与 `t₂`{.Agda}，见证中的序随之传输过去。因此后面的论证需要的是所选名字的规格，而不是选出它们的那个搜索。
+<!--ja-->
+**証明** 仮定は、`a`{.Agda} と `b`{.Agda} の最小の名前 `u`{.Agda} をもつ証人を与える。`uniq`{.Agda} を二度適用してそれらを与えられた `t₁`{.Agda} と `t₂`{.Agda} と同一視すると、証人の中の順序がそれらへ輸送される。したがって後の議論が必要とするのは、選ばれた名前の仕様であり、それを選んだ探索ではない。
+<!--/-->
+
+```agda
+    stepAt-read a b t₁ t₂ h₁ h₂ = rec♯ ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ u →
+      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (a .fst) (u .fst) t₁ (u .snd .snd .fst) h₁ λ e₁ →
+      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (b .fst) (u .snd .fst) t₂ (u .snd .snd .snd .fst) h₂ λ e₂ →
+      ∣ subst2 NM._≺ₙ_ e₁ e₂ (u .snd .snd .snd .snd) ∣♯
+```
+
 </div>
 </details>
 
 <!--en-->
-## The family
+## Comparing certified members
+
+In the recursion below, the same set will appear with membership certificates obtained in different ways, for instance one from the birth of a member and one transported along an equality of births. The order data `stepAt`{.Agda} compares pairs of a set and a certificate. To compare sets without fixing certificates in advance, `Under`{.Agda} records the comparison together with the certificates.
 <!--zh-->
-## 族
+## 比较带证明的元素
+
+在下面的递归中，同一个集合会带着用不同方式得到的成员关系证明出现，例如一个来自某个元素的诞生，另一个是沿诞生层的相等传输而来。序数据 `stepAt`{.Agda} 比较的是「集合与证明」的对。为了比较集合而不预先固定证明，`Under`{.Agda} 把比较连同证明一起记录下来。
 <!--ja-->
-## 順序の族
+## 証明つきの要素の比較
+
+以下の再帰では、同じ集合が、異なる仕方で得られた帰属の証明とともに現れる。たとえば、ある要素の誕生から得られた証明と、誕生段階の等式に沿って輸送された証明である。順序のデータ `stepAt`{.Agda} は、集合と証明の対を比較する。証明をあらかじめ固定せずに集合を比較するために、`Under`{.Agda} は比較を証明とともに記録する。
 <!--/-->
 
 <!--en-->
-The relation `Under δ v x y` records a comparison of the underlying sets `x` and `y` without fixing particular membership proofs in advance. It consists of two certificates placing them in `Lset (sucV δ)`, together with the comparison of the resulting members by `v`. This is an ordinary Sigma type, not a propositional truncation; only the membership certificates themselves are propositionally unique.
+**Definition** (`Under`{.Agda}) `Under δ v x y`{.Agda} consists of two certificates placing `x`{.Agda} and `y`{.Agda} in `Lset (sucV δ)`{.Agda}, together with the comparison of the resulting members by the order data `v`{.Agda}. It is an ordinary Σ-type and not a truncation; only the certificates themselves are unique.
 <!--zh-->
-关系 `Under δ v x y` 记录底层集合 `x` 与 `y` 的比较，而不预先固定具体的成员关系证明。它由两份把二者放入 `Lset (sucV δ)` 的证书，以及 `v` 对所得两个元素的比较组成。这是普通的 Sigma 类型，并非命题截断；只有其中的成员关系证书因命题性而唯一。
+**定义** (`Under`{.Agda}) `Under δ v x y`{.Agda} 由两个证明和比较组成，证明把 `x`{.Agda} 与 `y`{.Agda} 放进 `Lset (sucV δ)`{.Agda}，比较则是序数据 `v`{.Agda} 对所得两个元素的比较。它是普通的 Σ 类型，不是截断；唯一的只是证明本身。
 <!--ja-->
-関係 `Under δ v x y` は、特定の所属証明をあらかじめ固定せずに、基礎の集合 `x` と `y` の比較を記録する。二つを `Lset (sucV δ)` に置く証明と、それによって得られる要素を `v` で比較した証拠から成る。これは通常の Sigma 型であって命題的切り詰めではなく、命題的に一意なのは所属証明の部分である。
-<!--/-->
-
-```agda
-Under : (δ : S) → SWO (New δ) → S → S → Type (ℓ-suc ℓ)
-Under δ v x y = Σ[ hx ∶ ⟨ x ∈ˢ Lset (sucV δ) ⟩ ]
-                Σ[ hy ∶ ⟨ y ∈ˢ Lset (sucV δ) ⟩ ]
-                relOf v (x , hx) (y , hy)
-```
-
-<!--en-->
-Given any chosen membership certificates `hx` and `hy`, `under-at` reads an `Under` comparison at those presentations. The certificates stored by `Under` need not be the same terms as `hx` and `hy`; their equality follows from the propositionality of membership.
-<!--zh-->
-给定任意选定的成员关系证书 `hx` 与 `hy`，`under-at` 在这两个呈现上读出一条 `Under` 比较。`Under` 所携带的证书不必与 `hx`、`hy` 是同一证明项；它们的相等来自成员关系的命题性。
-<!--ja-->
-任意に選んだ所属証明 `hx` と `hy` に対し、`under-at` はその提示で `Under` の比較を読み出す。`Under` が保持する証明は `hx` や `hy` と同じ項である必要はなく、それらの等しさは所属が命題であることから従う。
+**定義** (`Under`{.Agda}) `Under δ v x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} を `Lset (sucV δ)`{.Agda} に置く二つの証明と、得られた二つの要素の順序のデータ `v`{.Agda} による比較からなる。これは通常の Σ 型であり、切り詰めではない。一意なのは証明そのものだけである。
 <!--/-->
 
 ```agda
-under-at : (δ : S) (v : SWO (New δ)) (x y : S)
-           (hx : ⟨ x ∈ˢ Lset (sucV δ) ⟩) (hy : ⟨ y ∈ˢ Lset (sucV δ) ⟩)
-         → Under δ v x y → relOf v (x , hx) (y , hy)
-under-at δ v x y hx hy (kx , ky , h) =
-  subst2 (λ p q → relOf v (x , p) (y , q))
+Under : (δ : S) → OrderData (New δ) → S → S → Type (ℓ-suc ℓ)
+Under δ v x y = Σ[ hx ∶ x ∈ᵗ Lset (sucV δ) ] Σ[ hy ∶ y ∈ᵗ Lset (sucV δ) ] ⟨ v .fst (x , hx) (y , hy) ⟩♯
 ```
 
 <!--en-->
-This certificate alignment is what makes `Under` useful in the recursive family. Equal birth ordinals often place the same set in the same successor stage by different proofs; `under-at` lets the local comparison survive those changes of evidence without requiring the comparison type itself to be a proposition.
+**Lemma** (`under-at`{.Agda}) An `Under`{.Agda} comparison can be read at any chosen certificates `hx`{.Agda} and `hy`{.Agda}. The certificates stored in it need not be the given ones, but membership is a proposition, so they are equal, and `subst2`{.Agda} moves the comparison from the stored certificates to the given ones.
 <!--zh-->
-这种证书对齐正是 `Under` 能用于递归序族的原因。诞生序数相等时，同一集合往往由不同证明被放入同一个后继层；`under-at` 使局部比较在更换这些证据后仍可使用，而无须假定比较类型本身是命题。
+**引理** (`under-at`{.Agda}) `Under`{.Agda} 的比较可以在任意选定的证明 `hx`{.Agda} 与 `hy`{.Agda} 处读出。它内部存储的证明未必就是给定的这两个，但成员关系是命题，所以它们相等，`subst2`{.Agda} 把比较从存储的证明搬到给定的证明上。
 <!--ja-->
-この証明の整合があるからこそ、`Under` を再帰的な順序の族で用いられる。誕生順序数が等しいとき、同じ集合が異なる証明によって同じ後続段階に置かれることがある。`under-at` は、比較の型そのものが命題だと仮定せずに、証拠を取り替えた後も局所比較を使えるようにする。
+**補題** (`under-at`{.Agda}) `Under`{.Agda} の比較は、任意に選んだ証明 `hx`{.Agda} と `hy`{.Agda} で読み出せる。そこに格納された証明は与えられたものと同じとは限らないが、帰属は命題なのでそれらは等しく、`subst2`{.Agda} が比較を格納された証明から与えられた証明へ移す。
 <!--/-->
 
 ```agda
-    ((x ∈ˢ Lset (sucV δ)) .snd kx hx) ((y ∈ˢ Lset (sucV δ)) .snd ky hy) h
+under-at : (δ : S) (v : OrderData (New δ)) (x y : S)
+           (hx : x ∈ᵗ Lset (sucV δ)) (hy : y ∈ᵗ Lset (sucV δ))
+         → Under δ v x y → ⟨ v .fst (x , hx) (y , hy) ⟩♯
 ```
 
 <!--en-->
-Fix an ordinal `γ`. To construct its stage order, assume recursively that every ordinal `δ ∈ γ` already carries a strict well-order on `Mem (Lset δ)`. The module `Family` turns precisely these smaller-stage orders into an order on the members of `Lset γ`.
+**Proof** The two equalities of certificates come from the propositionhood of membership, `(x ∈ Lset (sucV δ)) .fst .snd`{.Agda}, and `subst2`{.Agda} applies them to the stored comparison.
 <!--zh-->
-固定一个序数 `γ`。为了构造这一层的序，递归地假定每个 `δ ∈ γ` 都已在 `Mem (Lset δ)` 上带有严格良序。模块 `Family` 恰用这些较小层的序构造 `Lset γ` 诸元素上的序。
+**证明** 两个证明的相等来自成员关系是命题，即 `(x ∈ Lset (sucV δ)) .fst .snd`{.Agda}，`subst2`{.Agda} 把它们作用于存储的比较。
 <!--ja-->
-順序数 `γ` を固定する。この段階の順序を構成するため、各順序数 `δ ∈ γ` について `Mem (Lset δ)` 上の狭義整列順序がすでに得られていると再帰的に仮定する。モジュール `Family` は、まさにこれらの小さい段階の順序から `Lset γ` の要素上の順序を構成する。
+**証明** 二つの証明の等式は帰属が命題であること、すなわち `(x ∈ Lset (sucV δ)) .fst .snd`{.Agda} から得られ、`subst2`{.Agda} がそれらを格納された比較に適用する。
+<!--/-->
+
+```agda
+under-at δ v x y hx hy u =
+  subst2 (λ p q → ⟨ v .fst (x , p) (y , q) ⟩♯)
+    ((x ∈ Lset (sucV δ)) .fst .snd (u .fst) hx) ((y ∈ Lset (sucV δ)) .fst .snd (u .snd .fst) hy)
+    (u .snd .snd)
+```
+
+<!--en-->
+## The order at an ordinal
+
+Fix an ordinal `γ`{.Agda}, and suppose that every ordinal `δ`{.Agda} in `γ`{.Agda} already carries order data on the certified members of `Lset δ`{.Agda}; call this hypothesis `IH`{.Agda}. The module `Family`{.Agda} turns these smaller orders into order data on the certified members of `Lset γ`{.Agda}. A member `a`{.Agda} is smaller than `b`{.Agda} when the birth stage of `a`{.Agda} belongs to the birth stage of `b`{.Agda}, or when the birth stages are equal and `a`{.Agda} is below `b`{.Agda} in the local order of the new members over that common stage. The local order is `stepAt`{.Agda}, applied to the order that `IH`{.Agda} provides at the birth stage.
+<!--zh-->
+## 一个序数处的序
+
+固定序数 `γ`{.Agda}，并假设 `γ`{.Agda} 中的每个序数 `δ`{.Agda} 已经在 `Lset δ`{.Agda} 的带证明元素上带有序数据；把这个假设记作 `IH`{.Agda}。模块 `Family`{.Agda} 把这些更小的序变成 `Lset γ`{.Agda} 的带证明元素上的序数据。元素 `a`{.Agda} 小于 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在这个共同的[层]{.term-ref #stage}之上新元素的局部序中位于 `b`{.Agda} 之下。局部序是 `stepAt`{.Agda}，作用于 `IH`{.Agda} 在诞生层处提供的序。
+<!--ja-->
+## 順序数での順序
+
+順序数 `γ`{.Agda} を固定し、`γ`{.Agda} に属するすべての順序数 `δ`{.Agda} が、すでに `Lset δ`{.Agda} の証明つきの要素の上の順序のデータをもつと仮定する。この仮定を `IH`{.Agda} と呼ぶ。モジュール `Family`{.Agda} は、これらのより小さな順序を `Lset γ`{.Agda} の証明つきの要素の上の順序のデータに変える。要素 `a`{.Agda} が `b`{.Agda} より小さいとは、`a`{.Agda} の誕生段階が `b`{.Agda} の誕生段階に属するか、二つの誕生段階が等しく、`a`{.Agda} がその共通の段階の上の新しい要素の局所的な順序で `b`{.Agda} の下にあることである。局所的な順序は `stepAt`{.Agda} であり、誕生段階で `IH`{.Agda} が与える順序に適用する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Family (γ : S)
-              (IH : (δ : S) → ⟨ δ ∈ˢ γ ⟩ → IsOrd δ → SWO (Mem (Lset δ)))
+              (IH : (δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ)))
               (ordγ : IsOrd γ) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  private
-    Member : Type (ℓ-suc ℓ)
-```
+<!--en-->
+### Birth and the local order
+
+Each member of `Lset γ`{.Agda} has a birth stage, and the birth stage is packaged so that the hypothesis `IH`{.Agda} can be applied to it. At a birth stage, `IH`{.Agda} supplies the order from which the local order of the new members is built.
+<!--zh-->
+### 诞生层与局部序
+
+`Lset γ`{.Agda} 的每个元素都有诞生层，诞生层被包装起来，使假设 `IH`{.Agda} 可以作用于它。在一个诞生层处，`IH`{.Agda} 提供用来构造新元素局部序的那个序。
+<!--ja-->
+### 誕生段階と局所的な順序
+
+`Lset γ`{.Agda} の各要素は誕生段階をもち、誕生段階は、仮定 `IH`{.Agda} を適用できるように包まれる。誕生段階で `IH`{.Agda} が与える順序から、新しい要素の局所的な順序が作られる。
+<!--/-->
 
 <!--en-->
-The carrier at this stage is `Member = Mem (Lset γ)`: an element of the hierarchy together with evidence that it belongs to the stage `Lset γ`.
+**Definition** (`Member`{.Agda}) The carrier is the certified members of `Lset γ`{.Agda}.
 <!--zh-->
-这一层的载体是 `Member = Mem (Lset γ)`：一个层级中的集合，连同它属于 `Lset γ` 的证据。
+**定义** (`Member`{.Agda}) 载体是 `Lset γ`{.Agda} 的带证明元素。
 <!--ja-->
-この段階での台は `Member = Mem (Lset γ)` である。累積階層の集合と、それが段階 `Lset γ` に属するという証拠の組である。
+**定義** (`Member`{.Agda}) 台は `Lset γ`{.Agda} の証明つきの要素である。
 <!--/-->
 
 ```agda
+  private
+    Member : Type (ℓ-suc ℓ)
     Member = Mem (Lset γ)
 ```
 
 <!--en-->
-Because `γ` is an ordinal, membership in `Lset γ` implies constructibility. Thus every `a : Member` has the constructibility proof required to form its birth ordinal.
+**Construction** (`memberL`{.Agda}) Because `γ`{.Agda} is an ordinal, a member of `Lset γ`{.Agda} is constructible (`Lset→isL`{.Agda}), so its birth stage is defined.
 <!--zh-->
-由于 `γ` 是序数，属于 `Lset γ` 蕴含可构造性。因此每个 `a : Member` 都有定义其诞生序数所需的可构造性证明。
+**构造** (`memberL`{.Agda}) 因为 `γ`{.Agda} 是序数，`Lset γ`{.Agda} 的元素是可构造的 (`Lset→isL`{.Agda})，所以它的诞生层有定义。
 <!--ja-->
-`γ` は順序数なので、`Lset γ` に属する集合は構成可能である。したがって各 `a : Member` には、その誕生順序数を作るために必要な構成可能性の証明がある。
+**構成** (`memberL`{.Agda}) `γ`{.Agda} は順序数なので、`Lset γ`{.Agda} の要素は構成可能であり (`Lset→isL`{.Agda})、その誕生段階が定義される。
 <!--/-->
 
 ```agda
@@ -852,52 +1184,51 @@ Because `γ` is an ordinal, membership in `Lset γ` implies constructibility. Th
 ```
 
 <!--en-->
-Each layer member belongs to the successor of its own birth ordinal, by the membership reading of the birth construction.
+**Construction** (`newIn`{.Agda}) A member lies in the successor of its own birth stage, by `birth-mem`{.Agda}.
 <!--zh-->
-每个层元素属于其自身诞生序数的后继，由诞生构造的成员关系读式而来。
+**构造** (`newIn`{.Agda}) 元素属于它自己的诞生层的后继，这由 `birth-mem`{.Agda} 得出。
 <!--ja-->
-層のそれぞれの要素は、自分自身の誕生の順序数の後続に属する。誕生の構成の所属の読み出しによるものである。
+**構成** (`newIn`{.Agda}) 要素は自分自身の誕生段階の後者に属する。これは `birth-mem`{.Agda} による。
 <!--/-->
 
 ```agda
-    newIn : (a : Member) → ⟨ a .fst ∈ˢ Lset (sucV (birth (a .fst) (memberL a))) ⟩
+    newIn : (a : Member) → a .fst ∈ᵗ Lset (sucV (birth (a .fst) (memberL a)))
     newIn a = birth-mem (a .fst) (memberL a)
 ```
 
 <!--en-->
-The birth of a member is packaged as a member of the ordinal index `γ`: the birth ordinal together with the proof that it lies below `γ`, which follows from the member being in the layer at `γ`.
+**Construction** (`bornAt`{.Agda}) The birth stage of a member is packaged as a member of the index ordinal `γ`{.Agda}: the birth stage together with the proof `birth-in`{.Agda} that it lies in `γ`{.Agda}. Packaged this way, it is a legal argument for the hypothesis `IH`{.Agda}.
 <!--zh-->
-元素的诞生被打包为序数索引 `γ` 的元素：诞生序数连同「它低于 `γ`」的证明，后者由元素属于 `γ` 处的层而来。
+**构造** (`bornAt`{.Agda}) 元素的诞生层被包装成索引序数 `γ`{.Agda} 的元素：诞生层连同它属于 `γ`{.Agda} 的证明 `birth-in`{.Agda}。这样包装之后，它就是假设 `IH`{.Agda} 的合法参数。
 <!--ja-->
-要素の誕生は、順序数の添字 `γ` の要素としてまとめられる。誕生の順序数と、それが `γ` より下にあるという証明である。後者は、要素が `γ` での層に属することから従う。
+**構成** (`bornAt`{.Agda}) 要素の誕生段階は、添字の順序数 `γ`{.Agda} の要素として包まれる。すなわち、誕生段階と、それが `γ`{.Agda} に属することの証明 `birth-in`{.Agda} の組である。こう包むと、仮定 `IH`{.Agda} の正当な引数になる。
 <!--/-->
 
 ```agda
   bornAt : Member → Mem γ
-  bornAt a = birth (a .fst) (memberL a)
-           , birth-in γ ordγ (a .fst) (memberL a) (a .snd)
+  bornAt a = birth (a .fst) (memberL a) , birth-in γ ordγ (a .fst) (memberL a) (a .snd)
 ```
 
 <!--en-->
-For `d : Mem γ`, the induction hypothesis supplies an order on the certified members of `Lset (d .fst)`. The operation `carry` moves it to the small presentation used by names, and `stepAt` then well-orders the certified members of `Lset (sucV (d .fst))` by their least names. This is the local order used for sets born over `d .fst`.
+**Construction** (`stepIn`{.Agda}) For a packaged birth stage `d`{.Agda}, the hypothesis `IH`{.Agda} supplies order data on the certified members of `Lset (d .fst)`{.Agda}. The function `order`{.Agda} turns it into a strict well-order, `carry`{.Agda} moves that to the small presentation on which names are written, and `stepAt`{.Agda} orders by least names the new members of `Lset (sucV (d .fst))`{.Agda}. This is the local order for the sets born over `d .fst`{.Agda}.
 <!--zh-->
-对 `d : Mem γ`，归纳假设给出 `Lset (d .fst)` 的带证书元素上的序。`carry` 把它搬到名字所用的小表示类型上，随后 `stepAt` 按最小名字良序化 `Lset (sucV (d .fst))` 的带证书元素。这就是比较诞生于 `d .fst` 之上的集合时所用的局部序。
+**构造** (`stepIn`{.Agda}) 对包装后的诞生层 `d`{.Agda}，假设 `IH`{.Agda} 在 `Lset (d .fst)`{.Agda} 的带证明元素上给出序数据。函数 `order`{.Agda} 把它变成严格良序，`carry`{.Agda} 把它搬到写名字所用的小呈现上，`stepAt`{.Agda} 再按最小名字给 `Lset (sucV (d .fst))`{.Agda} 的新元素排序。这就是在 `d .fst`{.Agda} 之上诞生的集合的局部序。
 <!--ja-->
-`d : Mem γ` に対し、帰納の仮定は `Lset (d .fst)` の証明つき要素上の順序を与える。`carry` はそれを名前が用いる小さい表示型へ移し、続いて `stepAt` が最小の名前によって `Lset (sucV (d .fst))` の証明つき要素を整列する。これが `d .fst` 上で誕生した集合を比較する局所順序である。
+**構成** (`stepIn`{.Agda}) 包まれた誕生段階 `d`{.Agda} について、仮定 `IH`{.Agda} は `Lset (d .fst)`{.Agda} の証明つきの要素の上の順序のデータを与える。関数 `order`{.Agda} がそれを狭義整列順序にし、`carry`{.Agda} が名前を書く小さな提示へ移し、`stepAt`{.Agda} が `Lset (sucV (d .fst))`{.Agda} の新しい要素を最小の名前で順序づける。これが `d .fst`{.Agda} の上で誕生した集合の局所的な順序である。
 <!--/-->
 
 ```agda
-  stepIn : (d : Mem γ) → SWO (New (d .fst))
+  stepIn : (d : Mem γ) → OrderData (New (d .fst))
   stepIn d = stepAt (d .fst) (carry (Lset (d .fst))
-    (IH (d .fst) (d .snd) (mem-ord {A = γ} ordγ (d .fst) (d .snd))))
+    (order (IH (d .fst) (d .snd) (mem-ord {A = γ} ordγ (d .fst) (d .snd)))))
 ```
 
 <!--en-->
-For a packaged ordinal `d : Mem γ`, `UnderAt d a b` applies the certificate-independent relation `Under` to the local step order at `d`. In the equal-birth branch below, `d` will be the common birth of `a` and `b`.
+**Construction** (`UnderAt`{.Agda}) For a packaged birth stage `d`{.Agda}, `UnderAt d a b`{.Agda} applies the certificate-independent comparison `Under`{.Agda} to the local order at `d`{.Agda}. In the equal-birth case below, `d`{.Agda} will be the common birth stage of `a`{.Agda} and `b`{.Agda}.
 <!--zh-->
-对打包的序数 `d : Mem γ`，`UnderAt d a b` 把不依赖具体证书的关系 `Under` 用于 `d` 处的局部步进序。在下文的同生支中，`d` 将是 `a` 与 `b` 的共同诞生序数。
+**构造** (`UnderAt`{.Agda}) 对包装后的诞生层 `d`{.Agda}，`UnderAt d a b`{.Agda} 把不依赖证明的比较 `Under`{.Agda} 作用于 `d`{.Agda} 处的局部序。在下面的诞生层相等的情形里，`d`{.Agda} 将是 `a`{.Agda} 与 `b`{.Agda} 的共同诞生层。
 <!--ja-->
-組にされた順序数 `d : Mem γ` に対し、`UnderAt d a b` は、証明の選び方に依存しない関係 `Under` を `d` での局所ステップ順序に適用する。以下の同じ誕生の場合には、`d` は `a` と `b` の共通の誕生順序数になる。
+**構成** (`UnderAt`{.Agda}) 包まれた誕生段階 `d`{.Agda} について、`UnderAt d a b`{.Agda} は、証明に依存しない比較 `Under`{.Agda} を `d`{.Agda} での局所的な順序に適用する。以下の誕生段階が等しい場合では、`d`{.Agda} は `a`{.Agda} と `b`{.Agda} の共通の誕生段階になる。
 <!--/-->
 
 ```agda
@@ -906,475 +1237,702 @@ For a packaged ordinal `d : Mem γ`, `UnderAt d a b` applies the certificate-ind
 ```
 
 <!--en-->
-The main relation is lexicographic. If the birth ordinal of `a` belongs to the birth ordinal of `b`, then `a ≺ b`. When the two birth ordinals are equal, their underlying sets are compared by the local step order at `a`'s birth. The equality is oriented from `b`'s birth to `a`'s so that the second set can be placed directly in that same local order.
+**Definition** (`Before`{.Agda}) The comparison is lexicographic. Either the birth stage of `a`{.Agda} belongs to the birth stage of `b`{.Agda}, or the birth stages are equal and `a`{.Agda} is below `b`{.Agda} in the local order at the birth stage of `a`{.Agda}. The equality is oriented from `b`{.Agda} to `a`{.Agda} so that `b`{.Agda} can be placed in the same local order.
 <!--zh-->
-主关系是字典序。若 `a` 的诞生序数属于 `b` 的诞生序数，则 `a ≺ b`。两条诞生序数相等时，则在 `a` 的诞生序数处用局部步进序比较它们的底层集合。等式从 `b` 的诞生序数指向 `a` 的诞生序数，从而可把第二个集合直接放入同一个局部序。
+**定义** (`Before`{.Agda}) 比较是字典序的。或者 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在 `a`{.Agda} 的诞生层处的局部序中位于 `b`{.Agda} 之下。相等的朝向是从 `b`{.Agda} 到 `a`{.Agda}，这样 `b`{.Agda} 就可以被放进同一个局部序。
 <!--ja-->
-主関係は辞書式である。`a` の誕生順序数が `b` の誕生順序数に属するなら `a ≺ b` である。二つの誕生順序数が等しいときは、`a` の誕生順序数での局所ステップ順序によって基礎の集合を比較する。等式は `b` の誕生から `a` の誕生へ向けてあり、第二の集合を同じ局所順序へ直接置けるようになっている。
+**定義** (`Before`{.Agda}) 比較は辞書式である。`a`{.Agda} の誕生段階が `b`{.Agda} の誕生段階に属するか、誕生段階が等しく、`a`{.Agda} が `a`{.Agda} の誕生段階での局所的な順序で `b`{.Agda} の下にあるかである。等式の向きは `b`{.Agda} から `a`{.Agda} へとり、`b`{.Agda} を同じ局所的な順序に置けるようにする。
 <!--/-->
 
 ```agda
-  _≺_ : Member → Member → Type (ℓ-suc ℓ)
-  a ≺ b = ⟨ bornAt a .fst ∈ˢ bornAt b .fst ⟩
-        ⊎ ((bornAt b .fst ≡ bornAt a .fst) × UnderAt (bornAt a) a b)
+  Before : Member → Member → Type (ℓ-suc ℓ)
+  Before a b = (bornAt a .fst ∈ᵗ bornAt b .fst) ⊎ ((bornAt b .fst ≡ bornAt a .fst) × UnderAt (bornAt a) a b)
 ```
 
 <!--en-->
-The packaging helper says that two members of the ordinal index with the same underlying ordinal are equal, using the propositionality of membership in the ordinal.
+**Construction** (`famRel`{.Agda}) The relation of the order data is the sheaf existential of `Before a b`{.Agda}, a null proposition.
 <!--zh-->
-打包辅助说：底层序数相同的序数索引的两个元素相等，依据是序数中成员关系的命题性。
+**构造** (`famRel`{.Agda}) 序数据的关系是 `Before a b`{.Agda} 的层化存在量化，是零化命题。
 <!--ja-->
-まとめの補助は、同じ基礎の順序数をもつ順序数の添字の二つの要素が等しいと言う。順序数の中の所属が命題だからである。
+**構成** (`famRel`{.Agda}) 順序のデータの関係は `Before a b`{.Agda} の層化存在量化であり、零化命題である。
+<!--/-->
+
+```agda
+  famRel : Member → Member → Ω♯⁺ ℓ
+  famRel a b = ∥ Before a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
+```
+
+<!--en-->
+### Irreflexivity and transitivity
+
+The laws are proved for the relation `_≺_`{.Agda}, the type underlying `famRel`{.Agda}. Each proof opens a sheaf existential into a goal that is null, so that the case analysis on `Before`{.Agda} is available.
+<!--zh-->
+### 非自反性与传递性
+
+这些定律对关系 `_≺_`{.Agda} 证明，它是 `famRel`{.Agda} 的底层类型。每个证明都把层化存在量化打开到零化目标中，这样才能对 `Before`{.Agda} 分情形。
+<!--ja-->
+### 非反射性と推移性
+
+法則は関係 `_≺_`{.Agda}、すなわち `famRel`{.Agda} の基礎型について証明する。各証明は、層化存在量化を零化的な目標へ開くので、`Before`{.Agda} についての場合分けが使える。
+<!--/-->
+
+<!--en-->
+We write `a ≺ b`{.Agda} for the type underlying `famRel a b`{.Agda}. It is private, like the helpers below, which serve only the proofs of the laws.
+<!--zh-->
+我们用 `a ≺ b`{.Agda} 表示 `famRel a b`{.Agda} 的底层类型。它和下面的辅助定义一样是私有的，辅助定义只服务于这些定律的证明。
+<!--ja-->
+`famRel a b`{.Agda} の基礎型を `a ≺ b`{.Agda} と書く。これは以下の補助定義と同じく非公開であり、補助定義は法則の証明にだけ使われる。
 <!--/-->
 
 ```agda
   private
+    _≺_ : Member → Member → Type (ℓ-suc ℓ)
+    a ≺ b = ⟨ famRel a b ⟩♯
+```
+
+<!--en-->
+**Lemma** (`packBirth`{.Agda}) Two members of the index ordinal `γ`{.Agda} with the same underlying ordinal are equal, because membership in `γ`{.Agda} is a proposition.
+<!--zh-->
+**引理** (`packBirth`{.Agda}) 索引序数 `γ`{.Agda} 的两个元素，若[底层]{.gloss}序数相同，则相等，因为属于 `γ`{.Agda} 是命题。
+<!--ja-->
+**補題** (`packBirth`{.Agda}) 添字の順序数 `γ`{.Agda} の二つの要素は、基礎となる順序数が同じなら等しい。`γ`{.Agda} への帰属が命題だからである。
+<!--/-->
+
+```agda
     packBirth : (d z : Mem γ) → d .fst ≡ z .fst → d ≡ z
-    packBirth d z = Σ≡Prop (λ v → (v ∈ˢ γ) .snd)
+    packBirth d z = Σ≡Prop (λ v → (v ∈ γ) .fst .snd)
 ```
 
 <!--en-->
-Irreflexivity follows from the two meanings of the lexicographic relation. An early-birth witness for `a ≺ a` would make the ordinal `birth(a)` a member of itself. An equal-birth witness instead gives a local comparison of `a` with itself; its stored membership certificates may differ from `newIn a`, but `under-at` reads the comparison at the latter certificates so that local irreflexivity applies.
+**Construction** (`stepTrans`{.Agda}) The transitivity field of the local order at `d`{.Agda}, selected from the order data.
 <!--zh-->
-主序的非自反性分别来自字典序两支的含义。若 `a ≺ a` 由早生见证给出，就会使序数 `birth(a)` 属于自身。若它由同生见证给出，则得到 `a` 与自身的局部比较；其中保存的成员关系证书可能不同于 `newIn a`，但 `under-at` 会在后一组证书处读出同一比较，于是可以应用局部序的非自反性。
+**构造** (`stepTrans`{.Agda}) 局部序在 `d`{.Agda} 处的传递性字段，从序数据中取出。
 <!--ja-->
-主順序の非反射性は、辞書式関係の二つの意味から従う。`a ≺ a` が早い誕生の証拠から得られたなら、順序数 `birth(a)` が自分自身に属することになる。同じ誕生の証拠から得られたなら、`a` とそれ自身との局所比較になる。そこに保存された所属証明は `newIn a` と異なりうるが、`under-at` が後者の証明で同じ比較を読み出すので、局所順序の非反射性を適用できる。
+**構成** (`stepTrans`{.Agda}) `d`{.Agda} での局所的な順序の推移性のフィールドであり、順序のデータから取り出す。
 <!--/-->
 
 ```agda
-  private
+    stepTrans : (d : Mem γ) → _
+    stepTrans d = stepIn d .snd .snd .snd .fst
+```
+
+<!--en-->
+**Lemma** (`≺-irr`{.Agda}) No member is below itself. The hypothesis is a sheaf existential and the goal `⊥₀`{.Agda} is null, so `rec♯`{.Agda} opens it, and the helper `go`{.Agda} treats the two summands of `Before a a`{.Agda}.
+<!--zh-->
+**引理** (`≺-irr`{.Agda}) 没有元素在自身之下。假设是层化存在量化，目标 `⊥₀`{.Agda} 是零化的，所以 `rec♯`{.Agda} 打开它，辅助函数 `go`{.Agda} 处理 `Before a a`{.Agda} 的两个加项。
+<!--ja-->
+**補題** (`≺-irr`{.Agda}) どの要素も自分自身の下にはない。仮定は層化存在量化で、目標 `⊥₀`{.Agda} は零化的なので、`rec♯`{.Agda} がそれを開き、補助関数 `go`{.Agda} が `Before a a`{.Agda} の二つの直和成分を扱う。
+<!--/-->
+
+```agda
     ≺-irr : (a : Member) → a ≺ a → ⊥₀
-    ≺-irr a (inl h) = ∈-irrefl (bornAt a .fst) h
-    ≺-irr a (inr (_ , u)) =
-      SWO.irr∙ (stepIn (bornAt a)) (a .fst , newIn a)
+    ≺-irr a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ b → lift (go b)) h .lower
+      where
 ```
 
 <!--en-->
-Only the membership certificates are replaced in this passage. Their propositionhood identifies the two presentations of `a`, while the local comparison proof is transported unchanged to the presentation at which the strict well-order forbids self-comparison.
+An early-birth witness would make the birth stage of `a`{.Agda} a member of itself, which `∈-irrefl`{.Agda} refutes. An equal-birth witness is a local comparison of `a`{.Agda} with itself. Its stored certificates may differ from `newIn a`{.Agda}, so `under-at`{.Agda} reads it at `newIn a`{.Agda}, and the irreflexivity of the local order refutes it.
 <!--zh-->
-这里更换的只有成员关系证书。证书的命题性认同 `a` 的两种呈现，而局部比较证明则原样搬运到严格良序禁止自比较的那种呈现上。
+诞生较早的见证会使 `a`{.Agda} 的诞生层属于它自己，这被 `∈-irrefl`{.Agda} 反驳。诞生层相等的见证是 `a`{.Agda} 与自身的局部比较。它存储的证明可能不同于 `newIn a`{.Agda}，所以 `under-at`{.Agda} 在 `newIn a`{.Agda} 处读出它，再由局部序的非自反性反驳。
 <!--ja-->
-ここで取り替えるのは所属証明だけである。その命題性によって `a` の二つの表示が同一視され、局所比較の証明は、狭義整列順序が自己比較を禁じる表示へそのまま輸送される。
+誕生が早いという証人は `a`{.Agda} の誕生段階を自分自身の要素にしてしまい、`∈-irrefl`{.Agda} がこれを反駁する。誕生段階が等しいという証人は `a`{.Agda} 自身との局所的な比較である。そこに格納された証明は `newIn a`{.Agda} と異なるかもしれないので、`under-at`{.Agda} が `newIn a`{.Agda} で読み出し、局所的な順序の非反射性がこれを反駁する。
 <!--/-->
 
 ```agda
-        (under-at (bornAt a .fst) (stepIn (bornAt a)) (a .fst) (a .fst)
-          (newIn a) (newIn a) u)
+      go : Before a a → ⊥₀
+      go (inl h) = ∈-irrefl (bornAt a .fst) h
+      go (inr (_ , u)) = stepIn (bornAt a) .snd .snd .fst (a .fst , newIn a)
+        (under-at (bornAt a .fst) (stepIn (bornAt a)) (a .fst) (a .fst) (newIn a) (newIn a) u)
 ```
 
 <!--en-->
-Transitivity has four cases. In the early-early case, transitivity of the birth ordinals composes the two strict memberships. In the early-equal case, the equality transports the birth membership past the common birth ordinal.
+**Lemma** (`≺-trans`{.Agda}) The relation is transitive. Both hypotheses are opened by `rec♯`{.Agda}, and the helper `go`{.Agda} composes two `Before`{.Agda} witnesses; the result is packed again by `∣_∣♯`{.Agda}.
 <!--zh-->
-传递性有四种情形。早早情形由诞生序数的传递性复合两条严格成员关系；早等情形由等式把诞生成员关系搬运过共同诞生序数。
+**引理** (`≺-trans`{.Agda}) 这个关系是传递的。两个假设都由 `rec♯`{.Agda} 打开，辅助函数 `go`{.Agda} 复合两个 `Before`{.Agda} 见证；结果再由 `∣_∣♯`{.Agda} 封装。
 <!--ja-->
-推移性には四つの場合がある。早い・早いの場合は、誕生の順序数の推移性が二つの厳密な所属を合成する。早い・等しいの場合は、等式が誕生の所属を共通の誕生の順序数の先へ運ぶ。
+**補題** (`≺-trans`{.Agda}) この関係は推移的である。二つの仮定は `rec♯`{.Agda} で開かれ、補助関数 `go`{.Agda} が二つの `Before`{.Agda} の証人を合成し、結果はふたたび `∣_∣♯`{.Agda} で包まれる。
 <!--/-->
 
 ```agda
     ≺-trans : (a b c : Member) → a ≺ b → b ≺ c → a ≺ c
-    ≺-trans a b c (inl h) (inl k) =
-      inl (birth-ord (c .fst) (memberL c) .fst h k)
-    ≺-trans a b c (inl h) (inr (e , _)) =
-      inl (subst (λ v → ⟨ bornAt a .fst ∈ˢ v ⟩) (sym e) h)
-```
-
-<!--en-->
-The remaining mixed case transports the strict inequality between birth ordinals across their equality. When both comparisons use the equal-birth branch, the two equalities identify a single birth ordinal, and transitivity reduces to composing the two comparisons in its local step order.
-<!--zh-->
-余下的混合情形沿诞生序数的等式搬运它们之间的严格不等关系。当两条比较都走同生支时，两条等式把诞生序数认作同一个，传递性便归结为在该处的局部步进序中复合两条比较。
-<!--ja-->
-残る混合の場合では、誕生順序数の間の真の大小関係を、それらの等式に沿って移す。二つの比較がともに同じ誕生の場合なら、二つの等式が誕生順序数を一つに同定し、推移性はその局所ステップ順序で二つの比較を合成することに帰着する。
-<!--/-->
-
-```agda
-    ≺-trans a b c (inr (e , _)) (inl k) =
-      inl (subst (λ v → ⟨ v ∈ˢ bornAt c .fst ⟩) e k)
-    ≺-trans a b c (inr (e , u)) (inr (eb , v)) = inr (eb ∙ e , joined)
+    ≺-trans a b c h k = rec♯ (famRel a c .fst) (famRel a c .snd)
+      (λ s → rec♯ (famRel a c .fst) (famRel a c .snd) (λ t → ∣ go s t ∣♯) k) h
       where
-      d : Mem γ
 ```
 
 <!--en-->
-In the equal-equal case, take `d = bornAt a` as the common packaged birth. The first comparison already lives in the local order `stepIn d`. Equality of the packaged births transports the second comparison from the local order indexed by `bornAt b` to that same `stepIn d`; this alignment is necessary because the local order depends on its packaged index.
+There are four cases. If both witnesses are early-birth, the transitivity of the ordinal that is the birth stage of `c`{.Agda} composes the two memberships. If the first is early-birth and the second has equal births, the equality transports the membership past the common birth stage; the case of the first with equal births and the second early-birth is symmetric.
 <!--zh-->
-在同生与同生的情形，取 `d = bornAt a` 为共同的打包诞生。第一条比较已经位于局部序 `stepIn d` 中。打包诞生的相等把第二条比较从以 `bornAt b` 为指标的局部序搬到同一个 `stepIn d`；这一步不可省略，因为局部序依赖其打包指标。
+有四种情形。若两个见证都是诞生较早，则由作为 `c`{.Agda} 的诞生层的那个序数的传递性复合两个成员关系。若第一个是诞生较早而第二个诞生层相等，则相等把成员关系传输过共同的诞生层；第一个诞生层相等而第二个诞生较早的情形是对称的。
 <!--ja-->
-同じ誕生どうしの場合には、`d = bornAt a` を共通の、証明と組にされた誕生とする。第一の比較はすでに局所順序 `stepIn d` の中にある。組にされた誕生の等しさに沿って、第二の比較を `bornAt b` を添字とする局所順序から同じ `stepIn d` へ移す必要がある。局所順序が組にされた添字に依存するためである。
+四つの場合がある。二つの証人がともに誕生が早いものなら、`c`{.Agda} の誕生段階である順序数の推移性が二つの帰属を合成する。第一が誕生が早いもので第二が誕生段階の等しいものなら、等式が帰属を共通の誕生段階の向こうへ輸送する。第一が誕生段階の等しいもので第二が誕生が早いものである場合は対称である。
 <!--/-->
 
 ```agda
-      d = bornAt a
-      moved : UnderAt d b c
-      moved = subst (λ z → UnderAt z b c) (packBirth (bornAt b) d e) v
-      joined : UnderAt d a c
-      joined = u .fst , (moved .snd .fst
+      go : Before a b → Before b c → Before a c
+      go (inl h) (inl k) = inl (birth-ord (c .fst) (memberL c) .fst h k)
+      go (inl h) (inr (e , _)) = inl (subst (bornAt a .fst ∈ᵗ_) (sym e) h)
+      go (inr (e , _)) (inl k) = inl (subst (_∈ᵗ bornAt c .fst) e k)
 ```
 
 <!--en-->
-Both premises can now be read inside one strict well-order. The certificates carried by the two `UnderAt` witnesses are aligned at the middle set `b`, and transitivity of `stepIn d` composes the local comparisons from `a` to `b` and from `b` to `c`.
+When both witnesses have equal births, the two equalities identify one birth stage, and the transitivity reduces to composing two comparisons in a single local order. The helper definitions follow in the `where` block.
 <!--zh-->
-此时两条前提都能在同一严格良序中读取。两份 `UnderAt` 见证所携带的证书在中间集合 `b` 处对齐，`stepIn d` 的传递性便把从 `a` 到 `b` 与从 `b` 到 `c` 的局部比较复合起来。
+当两个见证的诞生层都相等时，两个相等把诞生层等同为同一个，传递性就化为在同一个局部序里复合两个比较。辅助定义在 `where` 块中给出。
 <!--ja-->
-これで二つの前提を一つの狭義整列順序の中で読める。二つの `UnderAt` の証拠が運ぶ所属証明を中間の集合 `b` でそろえ、`stepIn d` の推移性によって `a` から `b`、`b` から `c` への局所比較を合成する。
+二つの証人がともに誕生段階が等しいものなら、二つの等式が一つの誕生段階を同一視し、推移性は一つの局所的な順序の中で二つの比較を合成することに帰着する。補助的な定義は `where` ブロックに続く。
 <!--/-->
 
 ```agda
-        , SWO.trans∙ (stepIn d) (a .fst , u .fst) (b .fst , moved .fst)
-            (c .fst , moved .snd .fst)
-            (under-at (d .fst) (stepIn d) (a .fst) (b .fst)
-              (u .fst) (moved .fst) u)
-            (under-at (d .fst) (stepIn d) (b .fst) (c .fst)
-```
-
-<!--en-->
-The composite local comparison, together with the endpoint certificates already obtained at the common birth, is an `UnderAt d a c` witness. Thus the equal-birth branch is transitive for the same mathematical reason as the name order beneath it: all three sets are compared in one fixed local order.
-<!--zh-->
-复合后的局部比较连同共同诞生处已有的两个端点证书，组成一份 `UnderAt d a c` 见证。因此同生支具有传递性，理由与其下的名字序相同：三个集合都在同一个固定局部序中比较。
-<!--ja-->
-合成した局所比較と、共通の誕生においてすでに得られた両端の所属証明を合わせると、`UnderAt d a c` の証拠になる。したがって同じ誕生の場合が推移的なのは、その下にある名前順序と同じ理由による。三つの集合が一つの固定した局所順序で比較されているからである。
-<!--/-->
-
-```agda
-              (moved .fst) (moved .snd .fst) moved))
-```
-
-<!--en-->
-For trichotomy, first compare the two birth ordinals. Their ordinality proofs make ordinal trichotomy applicable, producing exactly the alternatives「the first birth is earlier」，「the births are equal」，and“the second birth is earlier”. Only the middle alternative requires a comparison in a local step order.
-<!--zh-->
-为证明三歧性，先比较两条诞生序数。它们的序数性证明使序数三歧性可用，从而恰好得到「第一条诞生更早」「两条诞生相等」「第二条诞生更早」三种情形。只有中间情形需要诉诸局部步进序。
-<!--ja-->
-三分性を示すには、まず二つの誕生順序数を比較する。それぞれの順序数性の証明によって順序数の三分性を適用でき、「第一の誕生が早い」「誕生が等しい」「第二の誕生が早い」という三つの場合が得られる。局所的なステップ順序で比較する必要があるのは、中央の場合だけである。
-<!--/-->
-
-```agda
-    ≺-tri : (a b : Member) → Tri (a ≺ b) (a ≡ b) (b ≺ a)
-    ≺-tri a b = byBirth (ord-tri (bornAt a .fst) (birth-ord (a .fst) (memberL a))
-                                 (bornAt b .fst) (birth-ord (b .fst) (memberL b)))
-      where
-      byBirth : ⟨ bornAt a .fst ∈ˢ bornAt b .fst ⟩
-```
-
-<!--en-->
-When the births differ, their strict ordinal comparison already decides the main order. No name of either set is inspected in these two cases; the least-name order is reserved for sets with a common birth ordinal.
-<!--zh-->
-诞生序数不同时，它们之间的严格序数比较已经决定主序。这两种情形都不查看任一集合的名字；最小名字序只用于诞生序数相同的集合。
-<!--ja-->
-誕生が異なる場合、その順序数としての狭義比較だけで主順序が決まる。この二つの場合には、どちらの集合の名前も調べない。最小名の順序を使うのは、共通の誕生順序数をもつ集合に限られる。
-<!--/-->
-
-```agda
-              ⊎ ((bornAt a .fst ≡ bornAt b .fst) ⊎ ⟨ bornAt b .fst ∈ˢ bornAt a .fst ⟩)
-              → Tri (a ≺ b) (a ≡ b) (b ≺ a)
-      byBirth (inl h)       = lt (inl h)
-      byBirth (inr (inr h)) = gt (inl h)
-      byBirth (inr (inl e)) =
-```
-
-<!--en-->
-In the equal-birth case, the local step order at the common birth ordinal decides the comparison. The two members' certificates are realigned to the common birth ordinal.
-
-The alignment of the first certificate is the member's own successor membership.
-<!--zh-->
-等诞生情形中，共同诞生序数处的局部步进序决定比较。两个元素的证书被重新对齐到共同诞生序数。
-
-第一条证书的对齐即该元素自身的后继成员关系。
-<!--ja-->
-等しい誕生の場合は、共通の誕生の順序数での局所のステップの順序が比較を決める。二つの要素の証明は、共通の誕生の順序数へと揃え直される。
-
-最初の証明の揃えは、その要素自身の後続の所属である。
-<!--/-->
-
-```agda
-        bySteps (SWO.tri∙ (stepIn (bornAt a)) (a .fst , ha) (b .fst , hb))
+      go (inr (e , u)) (inr (eb , v)) = inr (eb ∙ e , joined)
         where
-        same : bornAt b .fst ≡ bornAt a .fst
-        same = sym e
-        ha : ⟨ a .fst ∈ˢ Lset (sucV (bornAt a .fst)) ⟩
 ```
 
 <!--en-->
-The first set already belongs to the successor of its birth. Equality of births transports the corresponding certificate for the second set to that same successor layer, so the local trichotomy can compare both members in one carrier.
+Take `d = bornAt a`{.Agda} as the common packaged birth stage. The first comparison already lives in the local order at `d`{.Agda}. The second lives in the local order at `bornAt b`{.Agda}, and `packBirth`{.Agda} identifies `bornAt b`{.Agda} with `d`{.Agda} through the equality of births, which moves it to the local order at `d`{.Agda}. This alignment is necessary because the local order depends on its packaged index.
 <!--zh-->
-第一个集合本来就属于其诞生序数的后继层。诞生序数的相等把第二个集合的相应证书搬到同一个后继层，于是局部三歧可以在同一载体中比较两个元素。
+取 `d = bornAt a`{.Agda} 作为共同的包装后诞生层。第一个比较本来就在 `d`{.Agda} 处的局部序中。第二个在 `bornAt b`{.Agda} 处的局部序中，`packBirth`{.Agda} 通过诞生层的相等把 `bornAt b`{.Agda} 与 `d`{.Agda} 等同，从而把它搬到 `d`{.Agda} 处的局部序。这一对齐是必要的，因为局部序依赖于它的包装后的索引。
 <!--ja-->
-第一の集合はもともと自分の誕生順序数の後続段階に属する。誕生順序数の等しさによって、第二の集合の対応する証明も同じ後続段階へ移されるので、局所的な三分性は一つの台の中で両者を比較できる。
+共通の包まれた誕生段階として `d = bornAt a`{.Agda} をとる。第一の比較はすでに `d`{.Agda} での局所的な順序の中にある。第二の比較は `bornAt b`{.Agda} での局所的な順序の中にあり、`packBirth`{.Agda} が誕生段階の等式を通して `bornAt b`{.Agda} を `d`{.Agda} と同一視し、それを `d`{.Agda} での局所的な順序へ移す。局所的な順序は包まれた添字に依存するので、この整合は必要である。
 <!--/-->
 
 ```agda
+        d : Mem γ
+        d = bornAt a
+        moved : UnderAt d b c
+        moved = subst (λ z → UnderAt z b c) (packBirth (bornAt b) d e) v
+```
+
+<!--en-->
+Both premises can now be read inside one strict well-order. The certificates carried by the two witnesses are aligned at the middle set `b`{.Agda} by `under-at`{.Agda}, and `stepTrans`{.Agda} composes the comparison from `a`{.Agda} to `b`{.Agda} with the one from `b`{.Agda} to `c`{.Agda}. Together with the endpoint certificates already in hand, this is an `UnderAt d a c`{.Agda} witness. Thus the equal-birth branch is transitive for the same reason as the order of names beneath it: all three sets are compared in one fixed local order.
+<!--zh-->
+现在两个前提可以在同一个严格良序里读出。两个见证携带的证明由 `under-at`{.Agda} 在中间的集合 `b`{.Agda} 处对齐，`stepTrans`{.Agda} 把从 `a`{.Agda} 到 `b`{.Agda} 的比较与从 `b`{.Agda} 到 `c`{.Agda} 的比较复合。再配上已有的端点证明，这就是一个 `UnderAt d a c`{.Agda} 的见证。于是诞生层相等的分支之所以传递，原因与它之下的名字序相同：三个集合都在同一个固定的局部序里比较。
+<!--ja-->
+二つの前提は、一つの狭義整列順序の中で読める。二つの証人が運ぶ証明は、中間の集合 `b`{.Agda} で `under-at`{.Agda} により整合させられ、`stepTrans`{.Agda} が `a`{.Agda} から `b`{.Agda} への比較と `b`{.Agda} から `c`{.Agda} への比較を合成する。すでに得ている端点の証明を添えると、これは `UnderAt d a c`{.Agda} の証人である。こうして、誕生段階が等しい分岐が推移的なのは、その下の名前の順序と同じ理由による。三つの集合がすべて一つの固定された局所的な順序で比較されるからである。
+<!--/-->
+
+```agda
+        joined : UnderAt d a c
+        joined = u .fst , (moved .snd .fst
+          , stepTrans d (a .fst , u .fst) (b .fst , moved .fst) (c .fst , moved .snd .fst)
+              (under-at (d .fst) (stepIn d) (a .fst) (b .fst) (u .fst) (moved .fst) u)
+              (under-at (d .fst) (stepIn d) (b .fst) (c .fst) (moved .fst) (moved .snd .fst) moved))
+```
+
+<!--en-->
+### Trichotomy
+
+For two members, first compare their birth stages. Their ordinality makes the trichotomy of ordinals (`ord-tri`{.Agda}) applicable, and it gives a sheaf existential with three alternatives: the first birth is earlier, the births are equal, or the second birth is earlier. Only the middle alternative needs a comparison in a local order.
+<!--zh-->
+### 三分律
+
+对两个元素，先比较它们的诞生层。它们是序数，所以序数的三分律 (`ord-tri`{.Agda}) 适用，给出一个有三种可能的层化存在量化：第一个诞生较早、诞生层相等、或第二个诞生较早。只有中间一种情形需要在局部序中比较。
+<!--ja-->
+### 三分律
+
+二つの要素について、まず誕生段階を比較する。それらは順序数なので、順序数の三分律 (`ord-tri`{.Agda}) が使え、三つの可能性をもつ層化存在量化が得られる。第一の誕生が早い、誕生段階が等しい、第二の誕生が早い、のいずれかである。局所的な順序での比較が必要なのは、中間の場合だけである。
+<!--/-->
+
+<!--en-->
+**Lemma** (`≺-tri`{.Agda}) Any two members are comparable: sheaf-existentially, one is below the other or they are equal. The comparison of births is eliminated by `bind♯`{.Agda}, and the helper `byBirth`{.Agda} turns its verdict into a verdict on the members.
+<!--zh-->
+**引理** (`≺-tri`{.Agda}) 任意两个元素可以比较：层化存在地，一个在另一个之下，或二者相等。诞生层的比较由 `bind♯`{.Agda} 消去，辅助函数 `byBirth`{.Agda} 把它的判决变成元素上的判决。
+<!--ja-->
+**補題** (`≺-tri`{.Agda}) 任意の二つの要素は比較できる。層化存在的に、一方が他方の下にあるか、両者が等しい。誕生段階の比較は `bind♯`{.Agda} で除去され、補助関数 `byBirth`{.Agda} がその判定を要素についての判定に変える。
+<!--/-->
+
+```agda
+    ≺-tri : (a b : Member) → ∥ Tri (a ≺ b) (a ≡ b) (b ≺ a) ∥♯[ ℓ ]
+    ≺-tri a b = bind♯ (ord-tri (bornAt a .fst) (birth-ord (a .fst) (memberL a))
+                               (bornAt b .fst) (birth-ord (b .fst) (memberL b))) byBirth
+      where
+```
+
+<!--en-->
+The abbreviation `T`{.Agda} for the type of the verdict on members.
+<!--zh-->
+缩写 `T`{.Agda}，表示元素上的判决的类型。
+<!--ja-->
+略記 `T`{.Agda} であり、要素についての判定の型を表す。
+<!--/-->
+
+```agda
+      T : Type (ℓ-suc ℓ)
+      T = Tri (a ≺ b) (a ≡ b) (b ≺ a)
+```
+
+<!--en-->
+When the births differ, the comparison of births already decides, by the left summand of `Before`{.Agda}; no name of either set is consulted, and the least-name order is kept for sets with a common birth stage. When the births are equal by `e`{.Agda}, the local order decides, and `map♯`{.Agda} converts its verdict by the helper `bySteps`{.Agda}.
+<!--zh-->
+诞生层不同时，诞生层的比较就已经由 `Before`{.Agda} 的左加项决定；没有查看任何一个集合的名字，最小名字的序只留给诞生层相同的集合。诞生层由 `e`{.Agda} 相等时，由局部序决定，`map♯`{.Agda} 通过辅助函数 `bySteps`{.Agda} 转换它的判决。
+<!--ja-->
+誕生段階が異なるときは、誕生段階の比較が `Before`{.Agda} の左の直和成分によってすでに決める。どちらの集合の名前も調べず、最小の名前による順序は誕生段階が共通の集合のためにとっておく。誕生段階が `e`{.Agda} により等しいときは局所的な順序が決め、`map♯`{.Agda} が補助関数 `bySteps`{.Agda} でその判定を変換する。
+<!--/-->
+
+```agda
+      byBirth : Tri₃ (bornAt a .fst) (bornAt b .fst) → ∥ T ∥♯[ ℓ ]
+      byBirth (inl h)       = ∣ lt ∣ inl h ∣♯ ∣♯
+      byBirth (inr (inr h)) = ∣ gt ∣ inl h ∣♯ ∣♯
+      byBirth (inr (inl e)) = map♯ bySteps (stepIn (bornAt a) .snd .fst (a .fst , ha) (b .fst , hb))
+        where
+```
+
+<!--en-->
+To compare the two members in one carrier, the certificates must be aligned. The first set belongs to the successor of its own birth stage by `newIn`{.Agda}.
+<!--zh-->
+为了在同一个载体中比较这两个元素，必须对齐它们的证明。第一个集合由 `newIn`{.Agda} 属于它自己的诞生层的后继。
+<!--ja-->
+二つの要素を一つの台で比較するには、証明を整合させなければならない。第一の集合は `newIn`{.Agda} により、自分自身の誕生段階の後者に属する。
+<!--/-->
+
+```agda
+        ha : a .fst ∈ᵗ Lset (sucV (bornAt a .fst))
         ha = newIn a
-        hb : ⟨ b .fst ∈ˢ Lset (sucV (bornAt a .fst)) ⟩
-        hb = subst (λ v → ⟨ b .fst ∈ˢ Lset (sucV v) ⟩) (sym e) (newIn b)
-        bySteps : Tri (relOf (stepIn (bornAt a)) (a .fst , ha) (b .fst , hb))
+```
+
+<!--en-->
+The second set belongs to the successor of its own birth stage, and the equality `e`{.Agda} of births transports this to the successor of the birth stage of the first.
+<!--zh-->
+第二个集合属于它自己的诞生层的后继，诞生层的相等 `e`{.Agda} 把这一点传输到第一个集合的诞生层的后继。
+<!--ja-->
+第二の集合は自分自身の誕生段階の後者に属し、誕生段階の等式 `e`{.Agda} がこれを第一の集合の誕生段階の後者へ輸送する。
+<!--/-->
+
+```agda
+        hb : b .fst ∈ᵗ Lset (sucV (bornAt a .fst))
+        hb = subst (λ v → b .fst ∈ᵗ Lset (sucV v)) (sym e) (newIn b)
+```
+
+<!--en-->
+The verdict of the local trichotomy compares the certified members `(a .fst , ha)`{.Agda} and `(b .fst , hb)`{.Agda}, and the helper converts it. The signature records the three outcomes.
+<!--zh-->
+局部三分律的判决比较带证明的元素 `(a .fst , ha)`{.Agda} 与 `(b .fst , hb)`{.Agda}，辅助函数转换它。签名记录了三种结果。
+<!--ja-->
+局所的な三分律の判定は、証明つきの要素 `(a .fst , ha)`{.Agda} と `(b .fst , hb)`{.Agda} を比較し、補助関数がそれを変換する。型は三つの結果を記録している。
+<!--/-->
+
+```agda
+        bySteps : Tri ⟨ stepIn (bornAt a) .fst (a .fst , ha) (b .fst , hb) ⟩♯
                       ((a .fst , ha) ≡ (b .fst , hb))
+                      ⟨ stepIn (bornAt a) .fst (b .fst , hb) (a .fst , ha) ⟩♯
+                → T
 ```
 
 <!--en-->
-Local trichotomy supplies comparison in either direction or equality of the two certified successor-stage members. In the equality case, equality of the underlying sets follows immediately; since membership in `Lset γ` is a proposition, that equality lifts to equality of the original members `a` and `b` of the stage.
+If the first is below the second locally, the left alternative holds with the second summand of `Before`{.Agda}, using `sym e`{.Agda} for the orientation. If the certified members are equal, their underlying sets are equal, and since membership in `Lset γ`{.Agda} is a proposition the members `a`{.Agda} and `b`{.Agda} are equal. If the second is below the first, the right alternative holds, with the packaged birth index realigned by `packBirth`{.Agda}.
 <!--zh-->
-局部三歧性给出两个带证书后继层元素的一个比较方向，或给出二者相等。相等情形立即推出底层集合相等；又因属于 `Lset γ` 是命题，这条等式提升为原层元素 `a` 与 `b` 的相等。
+若局部地第一个在第二个之下，则左边的可能性成立，用 `Before`{.Agda} 的第二个加项，朝向由 `sym e`{.Agda} 给出。若带证明的元素相等，则它们的[底层]{.gloss}集合相等，又因为属于 `Lset γ`{.Agda} 是命题，元素 `a`{.Agda} 与 `b`{.Agda} 相等。若第二个在第一个之下，则右边的可能性成立，包装后的诞生层索引由 `packBirth`{.Agda} 重新对齐。
 <!--ja-->
-局所順序の三分性から、証明つきの二つの後続段階要素について、いずれかの向きの比較または等しさが得られる。等しい場合には基礎の集合の等しさが直ちに従い、`Lset γ` への所属は命題なので、その等しさは元の段階要素 `a` と `b` の等しさへ持ち上がる。
+局所的に第一が第二の下にあれば、`Before`{.Agda} の第二の直和成分を用いて左の可能性が成り立ち、向きは `sym e`{.Agda} で与えられる。証明つきの要素が等しければ基礎となる集合が等しく、`Lset γ`{.Agda} への帰属は命題なので、要素 `a`{.Agda} と `b`{.Agda} は等しい。第二が第一の下にあれば右の可能性が成り立ち、包まれた誕生段階の添字は `packBirth`{.Agda} で整合させ直す。
 <!--/-->
 
 ```agda
-                      (relOf (stepIn (bornAt a)) (b .fst , hb) (a .fst , ha))
-                → Tri (a ≺ b) (a ≡ b) (b ≺ a)
-        bySteps (lt h) = lt (inr (same , (ha , hb , h)))
-        bySteps (eq q) = eq (Σ≡Prop (λ v → (v ∈ˢ Lset γ) .snd) (cong (λ p → p .fst) q))
-        bySteps (gt h) = gt (inr (sym same
+        bySteps (lt h) = lt ∣ inr (sym e , (ha , hb , h)) ∣♯
+        bySteps (eq q) = eq (Σ≡Prop (λ v → (v ∈ Lset γ) .fst .snd) (cong (λ p → p .fst) q))
+        bySteps (gt h) = gt ∣ inr (e , subst (λ z → UnderAt z b a) (packBirth (bornAt a) (bornAt b) e) (hb , ha , h)) ∣♯
 ```
 
 <!--en-->
-If the local trichotomy places `b` below `a`, the common-birth equality is reoriented and the packaged birth index is transported accordingly. This produces the right-hand alternative `b ≺ a` of the main trichotomy.
+### Well-foundedness
+
+Well-foundedness needs two coordinated descents. A predecessor of a member is either born earlier, and then the outer induction on the birth stage covers it, or born together with it and below it in the local order, and then the accessibility of the local order covers it. Neither descent alone is enough. The outer descent is a membership induction on the birth stage `δ`{.Agda}. At each `δ`{.Agda} the inner descent is a sheafified induction on the local order. Both inductions eliminate into null motives, and each motive comes with its null proof.
 <!--zh-->
-若局部三歧把 `b` 排在 `a` 之前，就反向使用共同诞生序数的等式，并相应搬运打包的诞生索引。这样便得到主三歧的右侧选项 `b ≺ a`。
+### 良基性
+
+良基性需要两个相互配合的下降。一个元素的前驱，或者诞生较早，这时关于诞生层的外层归纳覆盖它；或者与它同时诞生且在局部序中位于其下，这时局部序的可及性覆盖它。单独哪一个下降都不够。外层下降是对诞生层 `δ`{.Agda} 的成员关系归纳。在每个 `δ`{.Agda} 处，内层下降是对局部序的层化归纳。两个归纳都消去到零化动机中，每个动机都附带它是零化的证明。
 <!--ja-->
-局所的な三分性が `b` を `a` より下に置く場合、共通の誕生順序数の等式の向きを変え、それに合わせて組にされた誕生の添字を移す。これにより、主な三分性の右側の選択肢 `b ≺ a` が得られる。
+### 整礎性
+
+整礎性には、協調する二つの下降が必要である。要素の前者は、誕生が早く、その場合は誕生段階についての外側の帰納法が覆うか、同時に誕生して局所的な順序でその下にあり、その場合は局所的な順序の到達可能性が覆うかのどちらかである。どちらの下降も単独では足りない。外側の下降は誕生段階 `δ`{.Agda} についての帰属に関する帰納法である。各 `δ`{.Agda} で内側の下降は局所的な順序についての層化された帰納法である。二つの帰納法はどちらも零化的な動機へ除去し、各動機は零化的であることの証明をともなう。
+<!--/-->
+
+<!--en-->
+The sheafified accessibility predicate of `_≺_`{.Agda}.
+<!--zh-->
+`_≺_`{.Agda} 的层化可及性谓词。
+<!--ja-->
+`_≺_`{.Agda} の層化された到達可能性述語である。
 <!--/-->
 
 ```agda
-          , subst (λ z → UnderAt z b a)
-              (packBirth (bornAt a) (bornAt b) (sym same)) (hb , ha , h)))
+    module WF = Sheafified _≺_ ℓ
 ```
 
 <!--en-->
-Well-foundedness requires two coordinated descents. Fix a packaged birth ordinal `d`. The outer hypothesis supplies accessibility for members whose births are strictly below `d`, while an accessibility tree for `stepIn d` supplies the inner descent among members born at `d`. The role of `accInside` is to lift this inner tree to accessibility for the full lexicographic relation while retaining access to the outer hypothesis.
+**Lemma** (`accByBirth`{.Agda}) Every member whose packaged birth stage is `(δ , i)`{.Agda} is accessible. The proof is a membership induction on `δ`{.Agda}, with `∈-induction`{.Agda}.
 <!--zh-->
-良基性需要两种相互配合的下降。固定一条打包诞生序数 `d`。外层假设为诞生严格低于 `d` 的元素提供可及性，而 `stepIn d` 的可及树处理同在 `d` 处诞生的元素之间的内层下降。`accInside` 的作用，是在保留外层假设可用的同时，把这棵内层树提升为主字典序下的可及性。
+**引理** (`accByBirth`{.Agda}) 包装后的诞生层为 `(δ , i)`{.Agda} 的每个元素都可及。证明是用 `∈-induction`{.Agda} 对 `δ`{.Agda} 做的成员关系归纳。
 <!--ja-->
-整礎性には、連携する二つの降下が必要である。証明と組にされた誕生順序数 `d` を固定する。外側の仮定は、誕生が `d` より真に下にある要素の到達可能性を与え、`stepIn d` の到達可能性の木は、`d` で生まれた要素間の内側の降下を扱う。`accInside` の役割は、外側の仮定を使えるまま、この内側の木を主辞書式関係についての到達可能性へ持ち上げることである。
+**補題** (`accByBirth`{.Agda}) 包まれた誕生段階が `(δ , i)`{.Agda} であるすべての要素は到達可能である。証明は `∈-induction`{.Agda} による `δ`{.Agda} についての帰属に関する帰納法である。
 <!--/-->
 
 ```agda
-  private
-    accInside : (d : Mem γ)
-              → ((z : Mem γ) → ⟨ z .fst ∈ˢ d .fst ⟩
-                 → (b : Member) → bornAt b ≡ z → Acc _≺_ b)
-              → (u : New (d .fst)) → Acc (relOf (stepIn d)) u
-```
-
-<!--en-->
-Assume that a local element `u` is accessible in `stepIn d`, and that a stage member `b` has birth `d` and the same underlying set as `u`. To prove `b` accessible for the main relation, consider an arbitrary predecessor `c ≺ b`. The definition of the main relation tells us which of the two descent resources applies to `c`.
-<!--zh-->
-设局部元素 `u` 在 `stepIn d` 中可及，并且层元素 `b` 的诞生为 `d`，其底层集合与 `u` 相同。要证明 `b` 对主关系可及，就考察任意前驱 `c ≺ b`。主关系的定义会指出应当对 `c` 使用两种下降资源中的哪一种。
-<!--ja-->
-局所要素 `u` が `stepIn d` で到達可能であり、段階要素 `b` の誕生が `d` で、その基礎の集合が `u` と等しいとする。主関係について `b` が到達可能だと示すには、任意の先行元 `c ≺ b` を考える。主関係の定義から、`c` に二つの降下資源のどちらを使うべきかが分かる。
-<!--/-->
-
-```agda
-              → (b : Member) → bornAt b ≡ d → b .fst ≡ u .fst → Acc _≺_ b
-    accInside d ih u (acc r) b q qu = acc step
+    accByBirth : (δ : S) (i : δ ∈ᵗ γ) (b : Member) → bornAt b ≡ (δ , i) → WF.Acc♯ b
+    accByBirth = ∈-induction Motive nMotive outer
       where
-      step : (c : Member) → c ≺ b → Acc _≺_ c
-      step c (inl h) = ih (bornAt c)
 ```
 
 <!--en-->
-If `c` was compared with `b` by an earlier birth, its birth is strictly below `d`, so the outer induction hypothesis makes `c` accessible. If their births agree, `c` is a predecessor of `u` in the fixed local order, and the accessibility tree of `u` supplies the smaller inner subtree. These are precisely the two clauses of the lexicographic relation.
+The motive says that all members with this packaged birth stage are accessible. At the induction step for `δ`{.Agda}, the hypothesis covers exactly the members born at ordinals that belong to `δ`{.Agda}.
 <!--zh-->
-若 `c` 因诞生更早而排在 `b` 之前，则它的诞生严格低于 `d`，外层归纳假设由此证明 `c` 可及。若二者同生，则 `c` 是固定局部序中 `u` 的前驱，`u` 的可及树便给出相应的较小内层子树。这恰好对应字典序关系的两项子句。
+动机说，具有这个包装后诞生层的所有元素都可及。在对 `δ`{.Agda} 的归纳步骤中，假设恰好覆盖在属于 `δ`{.Agda} 的序数处诞生的那些元素。
 <!--ja-->
-`c` がより早い誕生によって `b` より前に置かれたなら、その誕生は `d` より真に下にあり、外側の帰納仮定から `c` の到達可能性が得られる。誕生が等しいなら、`c` は固定した局所順序における `u` の先行元であり、`u` の到達可能性の木が対応する小さい内側の部分木を与える。これは辞書式関係の二つの条項にちょうど対応する。
+動機は、この包まれた誕生段階をもつすべての要素が到達可能であることを述べる。`δ`{.Agda} についての帰納段階では、仮定は、`δ`{.Agda} に属する順序数で誕生した要素をちょうど覆う。
 <!--/-->
 
 ```agda
-        (subst (λ v → ⟨ bornAt c .fst ∈ˢ v ⟩) (cong (λ p → p .fst) q) h) c refl
-      step c (inr (eb , v)) =
-        accInside d ih (c .fst , hc) (r (c .fst , hc) below) c qc refl
-        where
-        qc : bornAt c ≡ d
+      Motive : S → hProp (ℓ-suc ℓ)
+      Motive δ = ((i : δ ∈ᵗ γ) (b : Member) → bornAt b ≡ (δ , i) → WF.Acc♯ b)
+               , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WF.isPropAcc♯
 ```
 
 <!--en-->
-In the equal-birth clause, equality of the underlying birth ordinals is first lifted to equality of their packaged members of `γ`. This permits the `UnderAt` comparison to be transported to the fixed index `d`; its first component then certifies that `c` belongs to the successor stage on which `stepIn d` is defined.
+The motive is null, by `WF.nullAcc♯`{.Agda} applied pointwise.
 <!--zh-->
-在同生子句中，先把底层诞生序数的相等提升为它们作为 `γ` 元素的打包相等。于是可以把 `UnderAt` 比较搬到固定指标 `d`；其第一分量随即证明 `c` 属于 `stepIn d` 所定义在的后继层。
+动机是零化的，逐点应用 `WF.nullAcc♯`{.Agda} 即得。
 <!--ja-->
-同じ誕生の条項では、まず基礎となる誕生順序数の等しさを、それらを `γ` の要素として証明と組にしたものの等しさへ持ち上げる。これにより `UnderAt` の比較を固定した添字 `d` へ輸送でき、その第一成分から、`c` が `stepIn d` の定義域である後続段階に属することが分かる。
+動機は零化的であり、`WF.nullAcc♯`{.Agda} を各点に適用して得られる。
 <!--/-->
 
 ```agda
-        qc = packBirth (bornAt c) d (sym eb ∙ cong (λ p → p .fst) q)
-        moved : UnderAt d c b
-        moved = subst (λ z → UnderAt z c b) qc v
-        hc : ⟨ c .fst ∈ˢ Lset (sucV (d .fst)) ⟩
-        hc = moved .fst
+      nMotive : (δ : S) → isNull ℓ (Motive δ)
+      nMotive δ P d f i b q = WF.nullAcc♯ b P d λ p → f p i b q
 ```
 
 <!--en-->
-Reading the transported `UnderAt` witness with the aligned certificates gives a comparison from the local representative of `c` to that of `b`. The assumed equality between the underlying sets of `b` and `u` changes the right endpoint to `u`. The resulting local predecessor proof selects the subtree below `u`, and recursion lifts that subtree back to accessibility for `c` in the main order.
+At a fixed birth stage `δ`{.Agda}, the local order is well-founded, so the inner descent starts from the certified member of `b`{.Agda} in `New δ`{.Agda}. The equality `q`{.Agda} of the packaged birth stage of `b`{.Agda} with `(δ , i)`{.Agda} lets `birth-mem`{.Agda} be transported to a certificate `hb`{.Agda} that `b`{.Agda} lies in `Lset (sucV δ)`{.Agda}. The helper `inside`{.Agda} then runs the inner induction.
 <!--zh-->
-用对齐后的证书读取经搬运的 `UnderAt` 见证，便得到从 `c` 的局部代表到 `b` 的局部代表的比较。由 `b` 与 `u` 底层集合相等，可把右端点改为 `u`。所得局部前驱证明从 `u` 下方选出相应子树，递归再把这棵子树提升为 `c` 对主序的可及性。
+在固定的诞生层 `δ`{.Agda} 处，局部序是良基的，所以内层下降从 `b`{.Agda} 在 `New δ`{.Agda} 中的带证明元素出发。`b`{.Agda} 的包装后诞生层与 `(δ , i)`{.Agda} 的相等 `q`{.Agda}，使 `birth-mem`{.Agda} 能被传输为 `b`{.Agda} 属于 `Lset (sucV δ)`{.Agda} 的证明 `hb`{.Agda}。辅助函数 `inside`{.Agda} 随后进行内层归纳。
 <!--ja-->
-輸送した `UnderAt` の証拠を、そろえた所属証明で読むと、`c` の局所代表から `b` の局所代表への比較が得られる。`b` と `u` の基礎の集合が等しいという仮定によって右端を `u` に替えると、得られた局所的な先行元の証明が `u` の下の部分木を選ぶ。再帰によって、その部分木が主順序についての `c` の到達可能性へ持ち上げられる。
+固定した誕生段階 `δ`{.Agda} では局所的な順序は整礎なので、内側の下降は `b`{.Agda} の `New δ`{.Agda} における証明つきの要素から始まる。`b`{.Agda} の包まれた誕生段階と `(δ , i)`{.Agda} の等式 `q`{.Agda} により、`birth-mem`{.Agda} は `b`{.Agda} が `Lset (sucV δ)`{.Agda} に属する証明 `hb`{.Agda} へ輸送できる。補助関数 `inside`{.Agda} がその後に内側の帰納法を行う。
 <!--/-->
 
 ```agda
-        below : relOf (stepIn d) (c .fst , hc) u
-        below = subst (λ z → relOf (stepIn d) (c .fst , hc) z)
-          (Σ≡Prop (λ x → (x ∈ˢ Lset (sucV (d .fst))) .snd) qu)
-          (under-at (d .fst) (stepIn d) (c .fst) (b .fst)
-            hc (moved .snd .fst) moved)
-```
-
-<!--en-->
-The outer descent is membership induction on the birth ordinal. Its motive says that every stage member whose packaged birth is `(δ , i)` is accessible for the main relation. Consequently, at the induction step for `δ`, the hypothesis covers exactly the members whose births are packaged over ordinals strictly belonging to `δ`.
-<!--zh-->
-外层下降是对诞生序数作成员关系归纳。其动机断言：每个打包诞生为 `(δ , i)` 的层元素都对主关系可及。因此在 `δ` 处的归纳步中，归纳假设恰好覆盖那些诞生序数严格属于 `δ` 的元素。
-<!--ja-->
-外側の降下は誕生順序数についての所属帰納法である。その動機は、証明と組にされた誕生が `(δ , i)` であるすべての段階要素が、主関係について到達可能だと述べる。したがって `δ` における帰納段階の仮定は、誕生順序数が真に `δ` に属する要素をちょうど覆う。
-<!--/-->
-
-```agda
-    accByBirth : (δ : S) (i : ⟨ δ ∈ˢ γ ⟩)
-               → (b : Member) → bornAt b ≡ (δ , i) → Acc _≺_ b
-    accByBirth = ∈-induction {P = Motive} outer
-      where
-      Motive : S → Type (ℓ-suc ℓ)
-```
-
-<!--en-->
-At a fixed birth `δ`, the local strict well-order already makes the corresponding representative of `b` accessible. The outer step feeds this local accessibility and the hypotheses for all smaller births into `accInside`. This is where the inner descent is started inside the outer membership induction.
-<!--zh-->
-固定诞生序数 `δ` 后，局部严格良序已经保证 `b` 的相应代表可及。外层归纳步把这份局部可及性与所有更早诞生处的归纳假设一同交给 `accInside`。内层下降正是在外层成员关系归纳的这一位置启动。
-<!--ja-->
-誕生順序数 `δ` を固定すると、局所的な狭義整列順序によって、対応する `b` の代表はすでに到達可能である。外側の帰納段階は、この局所的な到達可能性と、より早いすべての誕生に対する帰納仮定とを `accInside` に渡す。ここで外側の所属帰納法の内部に内側の降下が始まる。
-<!--/-->
-
-```agda
-      Motive δ = (i : ⟨ δ ∈ˢ γ ⟩) (b : Member) → bornAt b ≡ (δ , i) → Acc _≺_ b
-      outer : (δ : S) → ((z : S) → ⟨ z ∈ˢ δ ⟩ → Motive z) → Motive δ
-      outer δ ih i b q = accInside (δ , i) inner (b .fst , hb)
-        (SWO.wf∙ (stepIn (δ , i)) (b .fst , hb)) b q refl
+      outer : (δ : S) → ((z : S) → z ∈ᵗ δ → ⟨ Motive z ⟩) → ⟨ Motive δ ⟩
+      outer δ ih i b q = inside (b .fst , hb) b q refl
         where
 ```
 
 <!--en-->
-The equality `q` identifies the packaged birth of `b` with `(δ , i)`, so `birth-mem` can be transported to a certificate `hb` placing `b` in `Lset (sucV δ)`. For a smaller packaged birth `z`, its first component lies in `δ`; the outer induction hypothesis at that ordinal, together with `z`'s membership in `γ`, supplies accessibility for every member born at `z`.
+The fixed packaged birth stage `d`{.Agda} and the certificate `hb`{.Agda}.
 <!--zh-->
-等式 `q` 把 `b` 的打包诞生认同为 `(δ , i)`，因而可以搬运 `birth-mem`，得到把 `b` 放入 `Lset (sucV δ)` 的证书 `hb`。对更小的打包诞生 `z`，其第一分量属于 `δ`；在该序数处的外层归纳假设，连同 `z` 属于 `γ` 的证明，为每个诞生于 `z` 的元素给出可及性。
+固定的包装后诞生层 `d`{.Agda} 与证明 `hb`{.Agda}。
 <!--ja-->
-等式 `q` は、証明と組にされた `b` の誕生を `(δ , i)` と同一視する。そのため `birth-mem` を輸送して、`b` を `Lset (sucV δ)` に置く証明 `hb` を得られる。より小さい、証明と組にされた誕生 `z` については、その第一成分が `δ` に属する。その順序数における外側の帰納仮定と、`z` が `γ` に属することの証明から、`z` で生まれたすべての要素の到達可能性が得られる。
+固定した包まれた誕生段階 `d`{.Agda} と証明 `hb`{.Agda} である。
 <!--/-->
 
 ```agda
-        hb : ⟨ b .fst ∈ˢ Lset (sucV δ) ⟩
-        hb = subst (λ z → ⟨ b .fst ∈ˢ Lset (sucV (z .fst)) ⟩) q (newIn b)
-        inner : (z : Mem γ) → ⟨ z .fst ∈ˢ δ ⟩
-              → (c : Member) → bornAt c ≡ z → Acc _≺_ c
-        inner z h c qz = ih (z .fst) h (z .snd) c qz
+        d : Mem γ
+        d = δ , i
+        hb : b .fst ∈ᵗ Lset (sucV δ)
+        hb = subst (λ z → b .fst ∈ᵗ Lset (sucV (z .fst))) q (newIn b)
 ```
 
 <!--en-->
-Every member is therefore accessible for the main relation. The conclusion uses both layers: the outer membership induction handles a predecessor with an earlier birth, and at each fixed birth the accessibility tree of the local step order handles a predecessor with the same birth. Neither layer alone proves well-foundedness of the lexicographic order.
+The inner motive `Z u`{.Agda} says that every member `c`{.Agda} born at `d`{.Agda} whose underlying set is the set of `u`{.Agda} is accessible for the main relation.
 <!--zh-->
-因此每个元素都对主关系可及。这个结论同时使用两层论证：外层成员关系归纳处理诞生更早的前驱，而在每个固定诞生序数处，局部步进序的可及树处理同生前驱。缺少其中任何一层，都不足以证明该字典序良基。
+内层动机 `Z u`{.Agda} 说：在 `d`{.Agda} 处诞生、[底层]{.gloss}集合就是 `u`{.Agda} 的集合的每个元素 `c`{.Agda}，对主关系都可及。
 <!--ja-->
-したがって、すべての要素は主関係について到達可能である。この結論には二つの層がともに必要である。外側の所属帰納法は誕生がより早い先行元を扱い、各誕生順序数を固定したところでは、局所ステップ順序の到達可能性の木が同じ誕生の先行元を扱う。どちらか一方だけでは、この辞書式順序の整礎性は示せない。
+内側の動機 `Z u`{.Agda} は、`d`{.Agda} で誕生し、基礎となる集合が `u`{.Agda} の集合であるすべての要素 `c`{.Agda} が、主関係について到達可能であることを述べる。
 <!--/-->
 
 ```agda
-    ≺-wf : WellFounded _≺_
+        Z : New δ → hProp (ℓ-suc ℓ)
+        Z u = ((c : Member) → bornAt c ≡ d → c .fst ≡ u .fst → WF.Acc♯ c)
+            , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → WF.isPropAcc♯
+```
+
+<!--en-->
+The inner motive is null, by `WF.nullAcc♯`{.Agda}.
+<!--zh-->
+内层动机是零化的，由 `WF.nullAcc♯`{.Agda} 得出。
+<!--ja-->
+内側の動機は零化的であり、`WF.nullAcc♯`{.Agda} から従う。
+<!--/-->
+
+```agda
+        nZ : (u : New δ) → isNull ℓ (Z u)
+        nZ u P dn f c qc e = WF.nullAcc♯ c P dn λ p → f p c qc e
+```
+
+<!--en-->
+At the inner induction step we are given a new member `u`{.Agda} with the hypothesis `ihu`{.Agda} for the members below it in the local order, and a member `c`{.Agda} of `Lset γ`{.Agda} born at `d`{.Agda} whose underlying set is that of `u`{.Agda}. To prove `c`{.Agda} accessible for the main relation, consider any predecessor `c'`{.Agda}. The helper `go`{.Agda} uses the definition of `Before`{.Agda} to see which of the two descent resources applies.
+<!--zh-->
+在内层归纳步骤中，给定一个新元素 `u`{.Agda} 及关于它在局部序中的前驱的假设 `ihu`{.Agda}，以及 `Lset γ`{.Agda} 中在 `d`{.Agda} 处诞生、[底层]{.gloss}集合就是 `u`{.Agda} 的集合的元素 `c`{.Agda}。要证明 `c`{.Agda} 对主关系可及，考虑它的任意前驱 `c'`{.Agda}。辅助函数 `go`{.Agda} 利用 `Before`{.Agda} 的定义判断两种下降资源中哪一种适用。
+<!--ja-->
+内側の帰納段階では、新しい要素 `u`{.Agda} と、局所的な順序でその下にある要素についての仮定 `ihu`{.Agda}、および `Lset γ`{.Agda} の要素で `d`{.Agda} で誕生し基礎となる集合が `u`{.Agda} のものである `c`{.Agda} が与えられる。`c`{.Agda} が主関係について到達可能であることを示すために、任意の前者 `c'`{.Agda} を考える。補助関数 `go`{.Agda} は `Before`{.Agda} の定義を用いて、二つの下降の資源のどちらが使えるかを調べる。
+<!--/-->
+
+```agda
+        step : (u : New δ) → ((v : New δ) → ⟨ stepIn d .fst v u ⟩♯ → ⟨ Z v ⟩) → ⟨ Z u ⟩
+        step u ihu c qc eu = WF.acc λ c' r → rec♯ (WF.Acc♯ c' , WF.isPropAcc♯) (WF.nullAcc♯ c') (go c') r
+          where
+```
+
+<!--en-->
+If `c'`{.Agda} was compared with `c`{.Agda} by an earlier birth, its birth stage lies strictly below that of `c`{.Agda}, so the outer induction hypothesis `ih`{.Agda}, at the birth stage of `c'`{.Agda}, makes `c'`{.Agda} accessible.
+<!--zh-->
+若 `c'`{.Agda} 与 `c`{.Agda} 是按较早的诞生比较的，则它的诞生层严格低于 `c`{.Agda} 的诞生层，于是外层归纳假设 `ih`{.Agda} 在 `c'`{.Agda} 的诞生层处使 `c'`{.Agda} 可及。
+<!--ja-->
+`c'`{.Agda} が `c`{.Agda} と、より早い誕生によって比較されたなら、その誕生段階は `c`{.Agda} の誕生段階より真に下にあるので、`c'`{.Agda} の誕生段階での外側の帰納法の仮定 `ih`{.Agda} が `c'`{.Agda} を到達可能にする。
+<!--/-->
+
+```agda
+          go : (c' : Member) → Before c' c → WF.Acc♯ c'
+          go c' (inl h) = ih (bornAt c' .fst) (subst (λ v → bornAt c' .fst ∈ᵗ v) (cong (λ p → p .fst) qc) h)
+                            (bornAt c' .snd) c' refl
+```
+
+<!--en-->
+If the births agree, `c'`{.Agda} is a predecessor in the fixed local order, and the accessibility of `u`{.Agda} supplies the subtree below it. The recursion `ihu`{.Agda} lifts that subtree back to accessibility of `c'`{.Agda} for the main relation. These are the two clauses of the lexicographic relation.
+<!--zh-->
+若诞生层一致，则 `c'`{.Agda} 是固定的局部序中的前驱，`u`{.Agda} 的可及性提供它之下的子树。递归 `ihu`{.Agda} 把这棵子树提升回 `c'`{.Agda} 对主关系的可及性。这正是字典序关系的两个子句。
+<!--ja-->
+誕生段階が一致するなら、`c'`{.Agda} は固定した局所的な順序での前者であり、`u`{.Agda} の到達可能性がその下の部分木を与える。再帰 `ihu`{.Agda} がこの部分木を、`c'`{.Agda} の主関係についての到達可能性へ持ち上げる。これが辞書式関係の二つの節である。
+<!--/-->
+
+```agda
+          go c' (inr (eb , v)) = ihu (c' .fst , hc) below c' qc' refl
+            where
+```
+
+<!--en-->
+The equality of birth stages is first lifted to an equality of packaged members of `γ`{.Agda}, by `packBirth`{.Agda}.
+<!--zh-->
+诞生层的相等先由 `packBirth`{.Agda} 提升为 `γ`{.Agda} 的包装后元素之间的相等。
+<!--ja-->
+誕生段階の等式は、まず `packBirth`{.Agda} によって `γ`{.Agda} の包まれた要素の間の等式に持ち上げられる。
+<!--/-->
+
+```agda
+            qc' : bornAt c' ≡ d
+            qc' = packBirth (bornAt c') d (sym eb ∙ cong (λ p → p .fst) qc)
+```
+
+<!--en-->
+This allows the `UnderAt`{.Agda} comparison to be transported to the fixed index `d`{.Agda}.
+<!--zh-->
+这样 `UnderAt`{.Agda} 的比较就可以被传输到固定的索引 `d`{.Agda}。
+<!--ja-->
+これにより `UnderAt`{.Agda} の比較を、固定した添字 `d`{.Agda} へ輸送できる。
+<!--/-->
+
+```agda
+            moved : UnderAt d c' c
+            moved = subst (λ z → UnderAt z c' c) qc' v
+```
+
+<!--en-->
+The first component of the transported witness certifies that `c'`{.Agda} lies in the successor stage on which the local order is defined.
+<!--zh-->
+被传输的见证的第一分量证明 `c'`{.Agda} 属于定义局部序的后继层。
+<!--ja-->
+輸送された証人の第一成分は、`c'`{.Agda} が局所的な順序の定義される後者段階に属することを証明する。
+<!--/-->
+
+```agda
+            hc : c' .fst ∈ᵗ Lset (sucV δ)
+            hc = moved .fst
+```
+
+<!--en-->
+Reading the transported witness at the aligned certificates gives a comparison from `c'`{.Agda} to `c`{.Agda}. The assumed equality of the underlying sets of `c`{.Agda} and `u`{.Agda} changes the right endpoint to `u`{.Agda}, so the result is a local predecessor of `u`{.Agda}, as the induction hypothesis requires.
+<!--zh-->
+在对齐的证明处读出被传输的见证，得到从 `c'`{.Agda} 到 `c`{.Agda} 的比较。已假设的 `c`{.Agda} 与 `u`{.Agda} [底层]{.gloss}集合的相等把右端点换成 `u`{.Agda}，于是结果是 `u`{.Agda} 的一个局部前驱，正如归纳假设所要求。
+<!--ja-->
+輸送された証人を整合させた証明で読み出すと、`c'`{.Agda} から `c`{.Agda} への比較が得られる。仮定した `c`{.Agda} と `u`{.Agda} の基礎となる集合の等式が右端を `u`{.Agda} に変えるので、結果は帰納法の仮定が求めるとおり `u`{.Agda} の局所的な前者である。
+<!--/-->
+
+```agda
+            below : ⟨ stepIn d .fst (c' .fst , hc) u ⟩♯
+            below = subst (λ z → ⟨ stepIn d .fst (c' .fst , hc) z ⟩♯)
+              (Σ≡Prop (λ x → (x ∈ Lset (sucV δ)) .fst .snd) eu)
+              (under-at δ (stepIn d) (c' .fst) (c .fst) hc (moved .snd .fst) moved)
+```
+
+<!--en-->
+The inner induction itself is the sheafified induction on the local order at `d`{.Agda}, using its well-foundedness, with the motive `Z`{.Agda} and its nullness `nZ`{.Agda}.
+<!--zh-->
+内层归纳本身是对 `d`{.Agda} 处局部序的层化归纳，用它的良基性，动机为 `Z`{.Agda}，零化性为 `nZ`{.Agda}。
+<!--ja-->
+内側の帰納法そのものは `d`{.Agda} での局所的な順序についての層化された帰納法であり、その整礎性を用い、動機は `Z`{.Agda}、その零化性は `nZ`{.Agda} である。
+<!--/-->
+
+```agda
+        inside : (u : New δ) → ⟨ Z u ⟩
+        inside = Sheafified.induction (λ u v → ⟨ stepIn d .fst u v ⟩♯) ℓ (stepIn d .snd .snd .snd .snd) Z nZ step
+```
+
+<!--en-->
+**Theorem** (`≺-wf`{.Agda}) The relation is well-founded. Every member is accessible by `accByBirth`{.Agda} at its own packaged birth stage.
+<!--zh-->
+**定理** (`≺-wf`{.Agda}) 这个关系是良基的。每个元素在它自己的包装后诞生层处，由 `accByBirth`{.Agda} 可及。
+<!--ja-->
+**定理** (`≺-wf`{.Agda}) この関係は整礎である。どの要素も、自分自身の包まれた誕生段階で `accByBirth`{.Agda} により到達可能である。
+<!--/-->
+
+```agda
+    ≺-wf : WF.WellFounded♯
     ≺-wf a = accByBirth (bornAt a .fst) (bornAt a .snd) a refl
 ```
 
 <!--en-->
-The lexicographic relation and the proofs just established now form a strict well-order on `Mem (Lset γ)`: birth ordinals give the primary comparison, and the least-name step order resolves equal births.
+**Construction** (`famOrder`{.Agda}) The relation `famRel`{.Agda} and the four laws proved above are order data on the certified members of `Lset γ`{.Agda}. Birth stages give the primary comparison, and the least-name order of the new members resolves equal births.
 <!--zh-->
-刚才建立的字典序关系及其证明现在组成 `Mem (Lset γ)` 上的严格良序：诞生序数给出第一层比较，最小名字的步进序处理诞生序数相等的情形。
+**构造** (`famOrder`{.Agda}) 关系 `famRel`{.Agda} 与上面证明的四条定律，构成 `Lset γ`{.Agda} 的带证明元素上的序数据。诞生层给出主要的比较，新元素的最小名字序解决诞生层相等的情形。
 <!--ja-->
-ここまでに得た辞書式関係とその証明から、`Mem (Lset γ)` 上の狭義整列順序ができる。誕生順序数が第一の比較を与え、誕生が等しい場合を最小の名前によるステップ順序が決める。
+**構成** (`famOrder`{.Agda}) 関係 `famRel`{.Agda} と、上で証明した四つの法則は、`Lset γ`{.Agda} の証明つきの要素の上の順序のデータをなす。誕生段階が主な比較を与え、新しい要素の最小の名前による順序が、誕生段階の等しい場合を解決する。
 <!--/-->
 
 ```agda
-  famOrder : SWO (Mem (Lset γ))
-  famOrder = record
-    { _<∙_   = _≺_
-    ; tri∙   = ≺-tri
-    ; irr∙   = ≺-irr
+  famOrder : OrderData (Mem (Lset γ))
+  famOrder = famRel , (≺-tri , ≺-irr , ≺-trans , ≺-wf)
 ```
 
-<!--en-->
-Transitivity and the two-level well-foundedness argument complete the order laws, so `famOrder` is available from the assumed orders at all smaller ordinal stages.
-<!--zh-->
-传递性与双层良基性论证补齐序定律，因此从所有较小序数层处的已知序即可得到 `famOrder`。
-<!--ja-->
-推移性と二段階の整礎性の議論によって順序法則が揃い、すべての小さい順序数段階で仮定した順序から `famOrder` が得られる。
-<!--/-->
-
-```agda
-    ; trans∙ = ≺-trans
-    ; wf∙    = ≺-wf }
-```
 </div>
 </details>
 
 <!--en-->
-The function `famStep` packages this recursive step: at `γ`, it takes the orders already constructed at every member ordinal `δ ∈ γ` and returns the strict well-order of `Mem (Lset γ)` proved above. The same construction applies uniformly to every ordinal; it has no separate zero, successor, or limit clause.
+## Recursion along membership
+
+The module `Family`{.Agda} is a single recursion step: from the orders at all smaller ordinals, it produces the order at `γ`{.Agda}. Membership induction applies this step at every ordinal at once. The step has no separate zero, successor or limit clause; it is the same least-name construction everywhere.
 <!--zh-->
-函数 `famStep` 封装这次递归步：在 `γ` 处，它接收每个元素序数 `δ ∈ γ` 上已经构造的序，返回上文证明的 `Mem (Lset γ)` 上的严格良序。同一个构造统一适用于每个序数，并无另设的零、后继或极限分支。
+## 沿成员关系的递归
+
+模块 `Family`{.Agda} 是单独的一步递归：由所有更小序数处的序，产生 `γ`{.Agda} 处的序。成员关系归纳把这一步同时施加在每个序数上。这一步没有单独的零、后继或极限子句，处处都是同一种按最小名字的构造。
 <!--ja-->
-関数 `famStep` はこの再帰の一段をまとめる。`γ` において、各要素順序数 `δ ∈ γ` ですでに構成された順序を受け取り、上で証明した `Mem (Lset γ)` 上の狭義整列順序を返す。同じ構成がどの順序数にも一様に適用され、零、後続、極限の別々の節はない。
+## 帰属に沿った再帰
+
+モジュール `Family`{.Agda} は一回の再帰の段階である。より小さなすべての順序数での順序から、`γ`{.Agda} での順序を作る。帰属に関する帰納法は、この段階をすべての順序数に一度に適用する。この段階には零、後者、極限の別々の節はなく、どこでも同じ最小の名前による構成である。
 <!--/-->
 
-```agda
-famStep : (γ : S) → ((δ : S) → ⟨ δ ∈ˢ γ ⟩ → IsOrd δ → SWO (Mem (Lset δ)))
-        → IsOrd γ → SWO (Mem (Lset γ))
-famStep = Family.famOrder
-```
-
 <!--en-->
-Membership induction applies `famStep` simultaneously at all ordinal indices. The result `orderAt γ` is a host-level strict well-order on the certified members of the single stage `Lset γ`; it is neither an object-language relation nor one relation on all of `L`.
+**Definition** (`famStep`{.Agda}) At `γ`{.Agda}, `famStep`{.Agda} takes the orders already constructed at every ordinal `δ`{.Agda} in `γ`{.Agda} and returns the order data of `Family.famOrder`{.Agda}. The definition is sealed with `opaque`{.Agda}.
 <!--zh-->
-成员关系归纳在所有序数索引处同时施用 `famStep`。所得 `orderAt γ` 是宿主层中单个层 `Lset γ` 的带证书元素上的严格良序；它既不是对象语言中的关系，也不是整个 `L` 上的一条关系。
+**定义** (`famStep`{.Agda}) 在 `γ`{.Agda} 处，`famStep`{.Agda} 接收 `γ`{.Agda} 中每个序数 `δ`{.Agda} 处已构造的序，返回 `Family.famOrder`{.Agda} 的序数据。定义用 `opaque`{.Agda} 封装。
 <!--ja-->
-所属帰納法によって、すべての順序数添字で `famStep` を同時に適用する。得られる `orderAt γ` は、単一の段階 `Lset γ` の証明つき要素上にあるホスト側の狭義整列順序である。対象言語内の関係でも、`L` 全体の上の一つの関係でもない。
+**定義** (`famStep`{.Agda}) `γ`{.Agda} で、`famStep`{.Agda} は `γ`{.Agda} に属するすべての順序数 `δ`{.Agda} ですでに構成された順序を受け取り、`Family.famOrder`{.Agda} の順序のデータを返す。定義は `opaque`{.Agda} で封じてある。
 <!--/-->
 
 ```agda
 opaque
-  orderAt : (γ : S) → IsOrd γ → SWO (Mem (Lset γ))
-  orderAt = ∈-induction famStep
+  famStep : (γ : S) → ((δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ)))
+          → IsOrd γ → OrderData (Mem (Lset γ))
+  famStep = Family.famOrder
 ```
 
 <!--en-->
-The equation `orderAt-step` exposes one recursive layer: the order at `γ` is `famStep γ` applied to the previously constructed orders `orderAt δ` for `δ ∈ γ`. It permits later arguments to use the birth-first description without unfolding the entire membership recursion.
+**Lemma** (`famStep-rel`{.Agda}) The relation of `famStep`{.Agda} is `Family.famRel`{.Agda}, by `refl`{.Agda}. The sealed definition exposes this equation as a lemma, so that consumers can read the relation without unfolding the family order.
 <!--zh-->
-等式 `orderAt-step` 展开一层递归：`γ` 处的序就是把 `famStep γ` 施用于每个 `δ ∈ γ` 处先前构造的 `orderAt δ`。后文由此可以使用诞生优先的描述，而无须展开整个成员关系递归。
+**引理** (`famStep-rel`{.Agda}) `famStep`{.Agda} 的关系是 `Family.famRel`{.Agda}，由 `refl`{.Agda} 得出。封装的定义把这个等式作为引理公开，使使用者不必展开族的序就能读出关系。
 <!--ja-->
-等式 `orderAt-step` は再帰を一段だけ開く。`γ` での順序は、各 `δ ∈ γ` ですでに構成された `orderAt δ` に `famStep γ` を適用したものである。これにより後の議論は、所属再帰全体を展開せずに誕生を先に比較する記述を使える。
+**補題** (`famStep-rel`{.Agda}) `famStep`{.Agda} の関係は `Family.famRel`{.Agda} であり、`refl`{.Agda} による。封じた定義はこの等式を補題として公開するので、使う側は族の順序を展開せずに関係を読み取れる。
+<!--/-->
+
+```agda
+  famStep-rel : (γ : S) (rec : (δ : S) → δ ∈ᵗ γ → IsOrd δ → OrderData (Mem (Lset δ))) (oγ : IsOrd γ)
+              → famStep γ rec oγ .fst ≡ Family.famRel γ rec oγ
+  famStep-rel γ rec oγ = refl
+```
+
+<!--en-->
+The recursion produces, at each ordinal `γ`{.Agda}, a function from the proof that `γ`{.Agda} is an ordinal to order data on the certified members of `Lset γ`{.Agda}; the family of these types is `Y`{.Agda}. Order data is an h-set and a sheaf, hence so is `Y γ`{.Agda}, which `∈-rec`{.Agda} requires, by `isSetΠ`{.Agda} and `isSheafΠ`{.Agda}.
+
+`-- perf:` `famStep`{.Agda} is sealed with its read lemma `famStep-rel`{.Agda}, and `Y`{.Agda} is passed explicitly: otherwise comparing the two sides of `orderData-step`{.Agda} unfolds the whole family order (3.7 s).
+<!--zh-->
+递归在每个序数 `γ`{.Agda} 处产生一个函数：从「`γ`{.Agda} 是序数」的证明到 `Lset γ`{.Agda} 的带证明元素上的序数据；这些类型构成的族是 `Y`{.Agda}。序数据是 h-集合，也是[层]{.term-ref #sheaf}，所以 `Y γ`{.Agda} 也是，这是 `∈-rec`{.Agda} 所要求的，由 `isSetΠ`{.Agda} 与 `isSheafΠ`{.Agda} 得出。
+
+`-- perf:` `famStep`{.Agda} 连同它的读取引理 `famStep-rel`{.Agda} 一起封装，`Y`{.Agda} 显式传入：否则比较 `orderData-step`{.Agda} 的两边会展开整个族的序 (3.7 秒)。
+<!--ja-->
+再帰は各順序数 `γ`{.Agda} で、`γ`{.Agda} が順序数であることの証明から `Lset γ`{.Agda} の証明つきの要素の上の順序のデータへの関数を作る。これらの型の族が `Y`{.Agda} である。順序のデータは h-集合であり層でもあるので、`Y γ`{.Agda} もそうであり、これは `∈-rec`{.Agda} が要求することで、`isSetΠ`{.Agda} と `isSheafΠ`{.Agda} による。
+
+`-- perf:` `famStep`{.Agda} は読み出し補題 `famStep-rel`{.Agda} とともに封じてあり、`Y`{.Agda} は明示的に渡す。そうしないと `orderData-step`{.Agda} の両辺の比較が族の順序全体を展開してしまう (3.7 秒)。
+<!--/-->
+
+```agda
+private
+  Y : S → Type (ℓ-suc (ℓ-suc ℓ))
+  Y γ = IsOrd γ → OrderData (Mem (Lset γ))
+```
+
+<!--en-->
+Order data is an h-set, so the type of functions into it is.
+<!--zh-->
+序数据是 h-集合，所以指向它的函数类型也是。
+<!--ja-->
+順序のデータは h-集合なので、それへの関数の型も h-集合である。
+<!--/-->
+
+```agda
+  setY : (γ : S) → isSet (Y γ)
+  setY γ = isSetΠ λ _ → isSetOrderData
+```
+
+<!--en-->
+Order data is a sheaf, so the type of functions into it is.
+<!--zh-->
+序数据是[层]{.term-ref #sheaf}，所以指向它的函数类型也是。
+<!--ja-->
+順序のデータは層なので、それへの関数の型も層である。
+<!--/-->
+
+```agda
+  sheafY : (γ : S) → isSheaf ℓ (Y γ)
+  sheafY γ = isSheafΠ λ _ → isSheafOrderData
+```
+
+<!--en-->
+**Construction** (`orderData`{.Agda}) The order data at every ordinal, by membership recursion with the step `famStep`{.Agda}.
+<!--zh-->
+**构造** (`orderData`{.Agda}) 每个序数处的序数据，由以 `famStep`{.Agda} 为步的成员关系递归给出。
+<!--ja-->
+**構成** (`orderData`{.Agda}) すべての順序数での順序のデータであり、段 `famStep`{.Agda} による帰属に沿った再帰で与えられる。
 <!--/-->
 
 ```agda
 opaque
-  unfolding orderAt
-  orderAt-step : (γ : S) → orderAt γ ≡ famStep γ (λ δ _ → orderAt δ)
-  orderAt-step = ∈-induction-compute famStep
+  orderData : (γ : S) → IsOrd γ → OrderData (Mem (Lset γ))
+  orderData = ∈-rec {Y = Y} setY sheafY famStep
 ```
 
 <!--en-->
-Finally, `stageOrder γ` presents the same stagewise order on the small index type `⟪ Lset γ ⟫`. The canonical embedding sends each index to its represented member with a membership certificate, and `carry` pulls `orderAt γ` back along this injection. This changes only the representation of the carrier, not the comparison being constructed.
+**Lemma** (`orderData-step`{.Agda}) The recursion equation: the order data at `γ`{.Agda} is `famStep`{.Agda} applied to the order data at the members of `γ`{.Agda}. It lets later arguments use the birth-first description of the order without unfolding the whole recursion.
 <!--zh-->
-最后，`stageOrder γ` 把同一条逐层序呈现在小索引类型 `⟪ Lset γ ⟫` 上。典范嵌入把每个索引送到它所表示的元素及其成员关系证书，`carry` 再沿这条单射拉回 `orderAt γ`。这里改变的只是载体的表示，并未另造一种比较。
+**引理** (`orderData-step`{.Agda}) 递归方程：`γ`{.Agda} 处的序数据是 `famStep`{.Agda} 作用于 `γ`{.Agda} 的元素处的序数据。它使后面的论证可以使用「诞生层优先」的描述，而不必展开整个递归。
 <!--ja-->
-最後に `stageOrder γ` は、同じ段階ごとの順序を小さい添字型 `⟪ Lset γ ⟫` 上に提示する。標準的な埋め込みは各添字を、それが表す要素と所属証明の組へ送り、`carry` はこの単射に沿って `orderAt γ` を引き戻す。変わるのは台の表示だけで、別の比較を構成するわけではない。
+**補題** (`orderData-step`{.Agda}) 再帰の等式。`γ`{.Agda} での順序のデータは、`γ`{.Agda} の要素での順序のデータに `famStep`{.Agda} を適用したものである。これにより後の議論は、再帰全体を展開せずに、誕生段階を先にする順序の記述を使える。
 <!--/-->
 
 ```agda
-stageOrder : (γ : S) → IsOrd γ → SWO ⟪ Lset γ ⟫
-stageOrder γ oγ = carry (Lset γ) (orderAt γ oγ)
+opaque
+  unfolding orderData
+  orderData-step : (γ : S) → orderData γ ≡ famStep γ (λ δ _ → orderData δ)
+  orderData-step = ∈-rec-eq {Y = Y} setY sheafY famStep
+```
+
+<!--en-->
+**Theorem** (`orderAt`{.Agda}) For every ordinal `γ`{.Agda}, the certified members of `Lset γ`{.Agda} carry a strict well-order. It is the strict well-order of the order data `orderData γ oγ`{.Agda}. It compares birth stages first and, only for equal births, the least names over the common earlier stage. It is a relation on the members of the single stage `Lset γ`{.Agda} in the metatheory, neither a formula of the object language nor one relation on all of `L`{.Agda}.
+<!--zh-->
+**定理** (`orderAt`{.Agda}) 对每个序数 `γ`{.Agda}，`Lset γ`{.Agda} 的带证明元素带有严格良序。它是序数据 `orderData γ oγ`{.Agda} 的严格良序。它先比较诞生层，只在诞生层相等时才比较共同前[层]{.term-ref #stage}之上的最小名字。它是元理论中单个[层]{.term-ref #stage} `Lset γ`{.Agda} 的元素上的关系，既不是对象语言的公式，也不是 `L`{.Agda} 整体上的一个关系。
+<!--ja-->
+**定理** (`orderAt`{.Agda}) すべての順序数 `γ`{.Agda} について、`Lset γ`{.Agda} の証明つきの要素は狭義整列順序をもつ。それは順序のデータ `orderData γ oγ`{.Agda} の狭義整列順序である。まず誕生段階を比較し、誕生段階が等しいときにだけ、共通の前の段階の上での最小の名前を比較する。これはメタ理論における一つの段階 `Lset γ`{.Agda} の要素の上の関係であり、対象言語の論理式でも、`L`{.Agda} 全体の上の一つの関係でもない。
+<!--/-->
+
+```agda
+orderAt : (γ : S) → IsOrd γ → SWO♯ (Mem (Lset γ))
+orderAt γ oγ = order (orderData γ oγ)
 ```
 
 <!--en-->
 ## Recap
 
-For every ordinal `γ`, `orderAt γ` is a host-level strict well-order on the certified members of `Lset γ`. It first compares the predecessors of the members' earliest containing stages, and only for equal births compares their uniquely determined least names over the common earlier stage. The local `stepAt` construction has this one least-name form at every index, while the global well-foundedness proof combines descent of birth ordinals with descent in the local name order. The relation has not yet been turned into an object-language formula or a set belonging to `L`; later chapters perform those internalization steps.
+For every ordinal `γ`{.Agda}, `orderAt γ`{.Agda} is a strict well-order of the certified members of `Lset γ`{.Agda}. The birth stage of a constructible set is the predecessor of the earliest stage containing it (`birth`{.Agda}), and it lies below every ordinal stage containing the set (`birth-in`{.Agda}). Order data, a relation valued in null propositions together with the null proposition `IsSWO`{.Agda}, is an h-set and a sheaf, so membership recursion can define it. An injection pulls an order back (`pullOrder`{.Agda}), and `stepAt`{.Agda} orders the new members of a stage by their least names. The family order of `Family`{.Agda} compares birth stages first and equal births by `stepAt`{.Agda}, and its well-foundedness combines the descent of birth stages with the descent of the local order. Thus the first question is answered by `birth`{.Agda}, the second by `pullOrder`{.Agda} and `stepAt`{.Agda}, and the third by `famStep`{.Agda} and the recursion `orderData`{.Agda}.
 <!--zh-->
 ## 小结
 
-对每个序数 `γ`，`orderAt γ` 是宿主层中 `Lset γ` 的带证书元素上的严格良序。它先比较各元素最早包含层的前驱；只有诞生序数相等时，才比较它们在共同前层之上唯一确定的最小名字。局部构造 `stepAt` 在每个指标处都只有这一种最小名字形式，而全局良基性证明把诞生序数的下降与局部名字序中的下降结合起来。此处尚未把该关系写成对象语言公式，也未把它构造成 `L` 中的集合；这些内部化步骤留给后续章节。
+对每个序数 `γ`{.Agda}，`orderAt γ`{.Agda} 是 `Lset γ`{.Agda} 的带证明元素上的严格良序。可构造集合的诞生层是包含它的最早的[层]{.term-ref #stage}的前驱 (`birth`{.Agda})，并且低于每个包含该集合的序数[层]{.term-ref #stage} (`birth-in`{.Agda})。序数据，即取值于零化命题的关系连同零化命题 `IsSWO`{.Agda}，是 h-集合，也是[层]{.term-ref #sheaf}，所以可以由成员关系递归定义。单射把序拉回 (`pullOrder`{.Agda})，`stepAt`{.Agda} 按最小名字给一个[层]{.term-ref #stage}的新元素排序。`Family`{.Agda} 的族序先比较诞生层，诞生层相等时按 `stepAt`{.Agda} 比较，它的良基性把诞生层的下降与局部序的下降结合起来。于是第一个问题由 `birth`{.Agda} 回答，第二个由 `pullOrder`{.Agda} 与 `stepAt`{.Agda} 回答，第三个由 `famStep`{.Agda} 与递归 `orderData`{.Agda} 回答。
 <!--ja-->
 ## まとめ
 
-各順序数 `γ` に対し、`orderAt γ` は `Lset γ` の証明つき要素上にある、周囲の型理論での狭義整列順序である。まず各要素を最初に含む段階の先行者を比較し、誕生順序数が等しい場合に限って、共通の前段階上で一意に定まる最小名を比較する。局所構成 `stepAt` はどの添字でもこの一つの最小名による形をとり、大域的な整礎性の証明は、誕生順序数の降下と局所的な名前順序の降下を組み合わせる。この関係はまだ対象言語の論理式にも、`L` に属する集合にもなっていない。それらの内部化は後の章で行う。
+すべての順序数 `γ`{.Agda} について、`orderAt γ`{.Agda} は `Lset γ`{.Agda} の証明つきの要素の上の狭義整列順序である。構成可能集合の誕生段階は、それを含む最も早い段階の直前であり (`birth`{.Agda})、その集合を含むどの順序数の段階よりも下にある (`birth-in`{.Agda})。順序のデータ、すなわち零化命題に値をとる関係と零化命題 `IsSWO`{.Agda} の対は h-集合かつ層であり、したがって帰属に沿った再帰で定義できる。単射は順序を引き戻し (`pullOrder`{.Agda})、`stepAt`{.Agda} は段階の新しい要素を最小の名前で順序づける。`Family`{.Agda} の族の順序は、まず誕生段階を比較し、誕生段階が等しければ `stepAt`{.Agda} で比較する。その整礎性は、誕生段階の下降と局所的な順序の下降を組み合わせる。こうして第一の問いには `birth`{.Agda} が、第二の問いには `pullOrder`{.Agda} と `stepAt`{.Agda} が、第三の問いには `famStep`{.Agda} と再帰 `orderData`{.Agda} が答える。
 <!--/-->

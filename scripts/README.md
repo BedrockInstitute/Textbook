@@ -44,8 +44,8 @@ The gate adapters are grouped by responsibility:
   header check visits Bedrock-owned files only, excluding independent Git
   workspaces/submodules, generated products and third-party dependencies. Full
   and staged scans share the boundary in [STYLE-agda](../site/STYLE-agda.md).
-- `check-host-lem.py`, `check-milestone-consumption.py`: Bedrock's mathematical
-  assumption inventory and Origin reachability.
+- `check-assumptions.py`, `check-milestone-consumption.py`: Bedrock's mathematical
+  assumption policy (`site/assumption-policy.json`) and Origin reachability.
 - `check-glossary.py`, `check-term-introductions.py`: canonical translations,
   reader introductions and explicit forward references.
 - `check-fences.py`, `check-diagrams.py`, `check-chapter-framework.py`,
@@ -59,7 +59,7 @@ The gate adapters are grouped by responsibility:
 For a focused audit or metrics report:
 
 ```sh
-.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/Choice.lagda.md
+.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/ResizedLEM.lagda.md
 .venv/bin/python scripts/gate/count-agda.py
 ```
 

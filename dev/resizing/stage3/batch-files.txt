@@ -1,0 +1,38 @@
+B01 src/Base/Prelude.lagda.md src/Base/InternalClassical.lagda.md src/Base/SheafAccessibility.lagda.md src/FOL/ZFStructure.lagda.md src/FOL/Semantics.lagda.md
+B02 src/FOL/Absoluteness.lagda.md src/FOL/ZFModel.lagda.md src/FOL/Manipulation/Renaming.lagda.md src/FOL/Manipulation/Relabelling.lagda.md src/V/Hierarchy.lagda.md src/V/Presentation.lagda.md
+B03 src/V/Constructions.lagda.md src/V/Model.lagda.md src/V/Coding.lagda.md src/L/Definability.lagda.md src/L/Constructible.lagda.md src/L/Ordinal.lagda.md
+B04 src/L/Rank.lagda.md src/L/Ordinal/Linear.lagda.md src/L/Ordinal/Stages.lagda.md src/L/Stage.lagda.md src/L/Axioms/Basic.lagda.md
+B05 src/L/Axioms/Separation.lagda.md src/L/ExistentialReflection.lagda.md src/L/FormulaReflection.lagda.md src/L/Axioms/Full.lagda.md src/L/Axioms/Power.lagda.md
+B06 src/L/Absoluteness.lagda.md src/L/Axioms/Numerals.lagda.md src/L/Axioms/Infinity.lagda.md src/L/Coding/PairFormulas.lagda.md src/L/Coding/Environment.lagda.md
+B07 src/L/Coding/Model.lagda.md src/L/Coding/Expressions.lagda.md src/L/Coding/Closure.lagda.md src/L/Coding/Descent.lagda.md
+B08 src/L/Coding/CodeConstructibility.lagda.md src/L/Coding/SubformulaClosure.lagda.md src/L/Coding/EnvironmentSet.lagda.md src/L/Coding/Satisfaction.lagda.md
+B09 src/L/Coding/SatisfactionBridge.lagda.md src/L/Coding/SatisfactionTable.lagda.md src/L/Coding/EnvironmentAgreement.lagda.md src/L/Coding/SlotClosure.lagda.md
+B10 src/L/Coding/CodeShape.lagda.md src/L/Coding/FormulaRecovery.lagda.md src/L/Coding/NumeralBound.lagda.md src/L/Coding/Quantification.lagda.md src/L/Recursion.lagda.md
+B11 src/L/Recursion/Graph.lagda.md src/L/Coding/EnvironmentTower.lagda.md src/L/Coding/CodeSet.lagda.md src/L/Coding/CodeDomain.lagda.md
+B12 src/L/Coding/SatisfactionClauses.lagda.md src/L/Coding/CodeAlphabet.lagda.md src/L/Coding/SatisfactionClauseSemantics.lagda.md
+B13 src/L/Coding/PinnedRecursion.lagda.md
+B14 src/L/Coding/SatisfactionGraph.lagda.md src/L/Coding/UniformSatisfaction.lagda.md src/L/Coding/DefinablePowerSet.lagda.md src/L/Coding/HierarchySequence.lagda.md
+B15 src/L/Hierarchy.lagda.md src/L/Choice/FirstIntersectionStage.lagda.md src/L/WellOrder/Base.lagda.md
+B16 src/L/Choice/FiniteStageOrders.lagda.md
+B17 src/L/Choice/CanonicalNames.lagda.md src/L/Choice/StageOrders.lagda.md
+B18 src/L/Choice/NameComparison.lagda.md
+B19 src/L/Choice/OrderTable.lagda.md src/L/Choice/StageOrderAdequacy.lagda.md
+B20 src/L/Choice/NameComparisonAdequacy.lagda.md
+B21 src/L/Choice/LimitStageOrder.lagda.md
+B22 src/L/Choice/EarliestDisagreement.lagda.md
+B23 src/L/Choice/InternalWellOrder.lagda.md src/L/Choice/Transversal.lagda.md src/L/Model.lagda.md src/L/Ordinal/SquareLaw.lagda.md
+B24 src/L/Coding/Injection.lagda.md src/L/Cardinal.lagda.md src/L/DefinableInjection.lagda.md src/L/InjectionComposition.lagda.md src/L/GCH.lagda.md src/V/CantorBernstein.lagda.md src/L/CantorBernstein.lagda.md src/L/Mostowski.lagda.md
+B25 src/L/CardinalAbove.lagda.md src/L/GCH/Assembly.lagda.md src/L/Coding/SatisfactionGraphSet.lagda.md
+B26 src/L/Coding/CodeDomainAdequacy.lagda.md
+B27 src/L/GCH/SatisfactionDescription.lagda.md src/L/GCH/DefinablePowerSetDescription.lagda.md src/L/GCH/AdequateStages.lagda.md
+B28 src/L/GCH/OmegaRecursion.lagda.md src/V/Collapse.lagda.md
+B29 src/L/GCH/SkolemHull.lagda.md
+B30 src/L/GCH/HierarchyDescription.lagda.md src/L/GCH/CondensationTransfer.lagda.md src/L/GCH/BelowSuccessorCardinal.lagda.md
+B31 src/L/GCH/OrderType.lagda.md src/L/GCH/CardinalRepresentative.lagda.md
+B32 src/L/GCH/CardinalSquareLaw.lagda.md
+B33 src/L/GCH/LeastWitnessMap.lagda.md src/L/GCH/SuccessorIntoPowerSet.lagda.md
+B34 src/L/GCH/FiniteSequenceCoding.lagda.md
+B35 src/L/GCH/StageCountingTools.lagda.md
+B36 src/L/GCH/ConstructibleHull.lagda.md
+B37 src/L/GCH/HullCounting.lagda.md
+B38 src/L/GCH/StageInjection.lagda.md src/L/GCH/BoundedSubset.lagda.md src/L/GCH/Theorem.lagda.md

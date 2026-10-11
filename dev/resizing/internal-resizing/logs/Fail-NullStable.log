@@ -1,0 +1,4 @@
+Checking Fail-NullStable (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-NullStable.agda).
+/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-NullStable.agda:10.28-29: error: [UnequalLevel]
+(ℓ-suc (ℓ-suc ℓ)) != ℓ-zero
+when checking that the expression A has type hProp ℓ

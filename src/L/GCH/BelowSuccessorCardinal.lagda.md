@@ -12,249 +12,232 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+This chapter proves that every ordinal below the successor cardinal of a cardinal admits an internal coded injection into that cardinal (`below-succ-injects`{.Agda}). The proof combines well-founded induction with the trichotomy of ordinals, and its one case distinction, on whether an ordinal injects into one of its members, is where null resizing is used. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+本章证明：低于某个基数的后继基数的每个序数，都有到该基数的内部编码单射 (`below-succ-injects`{.Agda})。证明结合良基归纳与序数三分法，其中唯一的分情形，即某个序数是否单射到自己的某个成员中，正是使用零化命题降级之处。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+本章は、ある基数の後続基数より小さい各順序数から、その基数への内部の符号化された単射があることを証明する (`below-succ-injects`{.Agda})。証明は整礎帰納法と順序数の三分法を組み合わせ、その唯一の場合分け、すなわちある順序数が自分の要素のどれかへ単射するかどうかが、零化命題リサイズを使うところである。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.BelowSuccessorCardinal {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.GCH.BelowSuccessorCardinal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
-import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; regularityV; ∈-irrefl )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; IsOrd; isL )
-open import L.Ordinal {ℓ} using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} lem using ( Tri; ord-tri )
-open import L.Cardinal {ℓ} lem using ( InjL; SuccCardL; IsCardinalL )
-open import L.DefinableInjection {ℓ} lem using ( injLAt; module InjLAt )
-open import L.InjectionComposition {ℓ} lem using ( inclusion-coded; injl-trans )
+open import Base.DoubleNegationSheaf
+  using ( isNull; null∥∥♯; ∥_∥♯ₚ[_]; squash♯; ∣_∣♯; rec♯ )
+open import Base.ResizedLEM using ( module Classical )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isL )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Cardinal {ℓ} Ω♯r using ( InjL; SuccCardL; IsCardinalL )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 <!--en-->
+## The statement
 
-A successor cardinal is the first cardinal strictly beyond its base. Suppose `δ` is the successor cardinal of `κ` inside `L`. This chapter proves that every ordinal `α ∈ δ` admits an internal injection into `κ`. The proof combines well-founded induction with ordinal trichotomy. Excluded middle has two precise roles: it supplies the trichotomy of ordinals, and in the case `κ ∈ α` it turns the failure of cardinality into the mere existence of a smaller target.
+In `L`, the successor cardinal of a set `κ`{.Agda} is the least cardinal above it (`SuccCardL δ κ`{.Agda}). Such a `δ`{.Agda} is an ordinal that injects into none of its members, has `κ`{.Agda} as a member, and is included in every constructible cardinal that has `κ`{.Agda} as a member. The expected consequence is that every ordinal `α`{.Agda} below `δ`{.Agda} is no larger than `κ`{.Agda}. Inside `L` this means that a coded injection from `α`{.Agda} to `κ`{.Agda} exists (`InjL α κ`{.Agda}). The idea is to compare `α`{.Agda} with `κ`{.Agda} by trichotomy. If `α`{.Agda} is a member of `κ`{.Agda} or equal to it, inclusion already gives an injection. If `κ`{.Agda} is a member of `α`{.Agda}, then `α`{.Agda} cannot be a cardinal: otherwise `δ`{.Agda} would be included in it, and `α`{.Agda} would be a member of itself. So `α`{.Agda} injects into one of its members `γ`{.Agda}, and the induction hypothesis for `γ`{.Agda} finishes the argument.
+
+Elements of the constructible universe are sets of the cumulative hierarchy `V♯`{.Agda} together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}. The third line opens `byCases`{.Agda}, the case analysis of Theorem 0 in the chapter on excluded middle one level up, at the null resizing instance `nr`{.Agda}. Where this tool is used, and why the proof needs it, is explained at the end of the argument.
 <!--zh-->
+## 陈述
 
-后继基数是严格超过其基数的第一个基数。假设 `δ` 是 `L` 内 `κ` 的后继基数，本章证明每个序数 `α ∈ δ` 都有到 `κ` 的内部单射。证明把良基归纳与序数三分法结合起来。排中律有两项明确作用：给出序数三分法；并在 `κ ∈ α` 的情形，把「`α` 不是基数」转化为「仅仅存在一个更小的目标」。
+在 `L` 中，集合 `κ`{.Agda} 的后继基数是它上方最小的基数 (`SuccCardL δ κ`{.Agda})。这样的 `δ`{.Agda} 是一个序数，它不单射到自己的任何成员中，以 `κ`{.Agda} 为成员，并且包含于每个以 `κ`{.Agda} 为成员的可构造基数。预期的后果是：`δ`{.Agda} 之下的每个序数 `α`{.Agda} 都不大于 `κ`{.Agda}。在 `L` 内部，这是说存在从 `α`{.Agda} 到 `κ`{.Agda} 的编码单射 (`InjL α κ`{.Agda})。证明的想法是用三分律比较 `α`{.Agda} 与 `κ`{.Agda}。若 `α`{.Agda} 属于 `κ`{.Agda} 或与 `κ`{.Agda} 相等，则包含关系已经给出单射。若 `κ`{.Agda} 属于 `α`{.Agda}，则 `α`{.Agda} 不能是基数：否则 `δ`{.Agda} 包含于 `α`{.Agda}，`α`{.Agda} 就会属于它自己。于是 `α`{.Agda} 单射到它的某个成员 `γ`{.Agda} 中，对 `γ`{.Agda} 的归纳假设完成论证。
+
+可构造宇宙的元素是[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}。第三行打开 `byCases`{.Agda}，即关于高一级排中律的那一章中定理 0 的分情形工具，并把它取在零化命题降级的实例 `nr`{.Agda} 上。这个工具用在哪里，以及证明为什么需要它，将在论证的末尾说明。
 <!--ja-->
+## 主張
 
-後続基数は、もとの基数を真に上回る最初の基数である。`δ` が `L` の中で `κ` の後続基数であると仮定する。本章では、任意の順序数 `α ∈ δ` から `κ` への内部単射があることを証明する。証明は整礎帰納法と順序数の三分法を組み合わせる。排中律には二つの明確な役割がある。順序数の三分法を与えることと、`κ ∈ α` の場合に、`α` が基数でないことを、より小さい行き先が単に存在するという形へ変えることである。
-<!--/-->
+`L` の中で、集合 `κ`{.Agda} の後続基数とは、その上にある最小の基数である (`SuccCardL δ κ`{.Agda})。そのような `δ`{.Agda} は、自分のどの要素への単射ももたない順序数であり、`κ`{.Agda} を要素にもち、`κ`{.Agda} を要素にもつすべての構成可能な基数に含まれる。期待される帰結は、`δ`{.Agda} より小さいどの順序数 `α`{.Agda} も `κ`{.Agda} より大きくないことである。`L` の内部では、これは `α`{.Agda} から `κ`{.Agda} への符号化された単射が存在するという主張になる (`InjL α κ`{.Agda})。証明の着想は、`α`{.Agda} と `κ`{.Agda} を三分律で比べることである。`α`{.Agda} が `κ`{.Agda} に属するか `κ`{.Agda} に等しいなら、包含がすでに単射を与える。`κ`{.Agda} が `α`{.Agda} に属するなら、`α`{.Agda} は基数ではありえない。基数だとすると `δ`{.Agda} が `α`{.Agda} に含まれ、`α`{.Agda} が自分自身に属してしまうからである。したがって `α`{.Agda} はその要素のある `γ`{.Agda} へ単射し、`γ`{.Agda} についての帰納法の仮定が議論を完成させる。
 
-<!--en-->
-Fix one universe level and an instance of excluded middle at the level of the propositions used by the hierarchy. The classical hypothesis is explicit and precisely leveled. It is used first through ordinal trichotomy and later to decide the formula presenting `Ex`; the remaining ingredients are structural facts about `V`, `L`, ordinals and internal injections.
-<!--zh-->
-固定一个宇宙层级，并假设在层级所用的命题层上成立排中律。这个经典假设是显式的，其层级也有精确规定。证明先通过序数三分法使用它，随后又用它判定呈现 `Ex` 的公式；其余材料都是关于 `V`、`L`、序数和内部单射的结构性事实。
-<!--ja-->
-宇宙レベルを一つ固定し、階層で使われる命題のレベルにおける排中律を仮定する。この古典的仮定は明示され、そのレベルも正確に定められている。証明では、まず順序数の三分法を通して使い、後に `Ex` を表す論理式を判定するためにもう一度使う。残りの材料は `V`、`L`、順序数、内部単射についての構造的事実である。
-<!--/-->
-
-<!--en-->
-The argument moves between two structures. The ambient hierarchy supplies well-founded membership and its irreflexivity. The constructible universe supplies the ordinal and cardinal predicates. Ordinal trichotomy compares the current ordinal with `κ`, while inclusion coding and transitivity compose the resulting internal injections.
-<!--zh-->
-论证在两个结构之间往返。外围层级提供良基的成员关系及其不可反性；可构造宇宙提供序数与基数谓词。序数三分法比较当前序数与 `κ`，包含关系的编码和单射的传递性则构造并复合所得的内部单射。
-<!--ja-->
-議論は二つの構造の間を行き来する。周囲の階層は整礎的な所属関係とその非反射性を与え、構成可能宇宙は順序数と基数の述語を与える。順序数の三分法が現在の順序数と `κ` を比較し、包含の符号化と単射の推移性が内部単射を構成して合成する。
-<!--/-->
-
-<!--en-->
-The exceptional branch produces only a truncated witness. Accordingly, the proof uses sums and the empty type to analyze a decision, propositional truncation to state mere existence, and well-founded induction to descend through membership. These logical forms match the conclusion `InjL`, which is itself propositionally truncated.
-<!--zh-->
-特殊分支只产生一个截断的见证。因此，证明用和类型与空类型分析判定，用命题截断表达仅仅存在，并用良基归纳沿成员关系下降。这些逻辑形式与结论 `InjL` 相配，因为 `InjL` 本身也是命题截断。
-<!--ja-->
-例外となる分岐が与えるのは、切り詰められた証人だけである。そのため、証明は和型と空型で判定を場合分けし、命題的切り詰めで単なる存在を表し、整礎帰納法で所属関係を降りる。これらの論理形式は、命題的に切り詰められた結論 `InjL` と一致する。
+構成可能宇宙の要素は、[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。三行目は、一つ上のレベルの排中律の章にある定理 0 の場合分けの道具 `byCases`{.Agda} を、零化命題リサイズの実例 `nr`{.Agda} で開く。この道具がどこで使われ、なぜ証明がそれを必要とするかは、議論の最後で説明する。
 <!--/-->
 
 ```agda
-import Cubical.Induction.WellFounded as WF
-
-open hPropView 𝒮ᵥ using ( _∈ˢ_ )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Classical nr using ( byCases )
 ```
 
 <!--en-->
-Write `SV.S` for the carrier of the ambient hierarchy. Membership induction takes place on this type: an element is a set of `V`, without yet carrying evidence that it belongs to `L`.
+**Theorem** (`below-succ-injects`{.Agda}) Let `δ`{.Agda} be a successor cardinal of `κ`{.Agda}, and let `α`{.Agda} be a constructible set whose underlying set is an ordinal belonging to `δ`{.Agda}. Then there is a coded injection from `α`{.Agda} to `κ`{.Agda}.
 <!--zh-->
-以 `SV.S` 表示外围层级的论域。成员关系归纳在这个类型上进行：它的元素是 `V` 中的集合，此时还没有附带该集合属于 `L` 的证书。
+**定理** (`below-succ-injects`{.Agda}) 设 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`α`{.Agda} 是底层集合为序数且属于 `δ`{.Agda} 的可构造集合。则存在从 `α`{.Agda} 到 `κ`{.Agda} 的编码单射。
 <!--ja-->
-周囲の階層の論域を `SV.S` と書く。所属に関する帰納法はこの型の上で行われる。その要素は `V` の集合であり、この時点では `L` に属する証明をまだ伴わない。
-<!--/-->
-
-```agda
-module SV = hPropView 𝒮ᵥ using ( S )
-```
-
-<!--en-->
-Write `SL.S` for the carrier of the constructible universe. Its elements are pairs consisting of an ambient set and a certificate of constructibility. The predicates `SuccCardL`, `IsCardinalL` and `InjL` concern elements of this carrier.
-<!--zh-->
-以 `SL.S` 表示可构造宇宙的论域。它的元素是由外围集合及其可构造性证书组成的依值对；`SuccCardL`、`IsCardinalL` 与 `InjL` 都以这个论域的元素为对象。
-<!--ja-->
-構成可能宇宙の論域を `SL.S` と書く。その要素は、周囲の集合とその構成可能性の証明からなる依存対である。`SuccCardL`、`IsCardinalL`、`InjL` はいずれもこの論域の要素について述べる。
-<!--/-->
-
-```agda
-module SL = hPropView 𝒮ʟ using ( S )
-module Sem = FOL.Semantics 𝒮ʟ
-module At = Sem.At SL.S id
-```
-
-<!--en-->
-Assume that `δ` is the successor cardinal of `κ`, and let `α` be an ordinal belonging to `δ`. The goal `InjL α κ` says merely that an internal injection from `α` to `κ` exists. This is the precise form of the familiar statement that every ordinal below the successor of `κ` has cardinality at most `κ`.
-<!--zh-->
-假设 `δ` 是 `κ` 的后继基数，并设序数 `α` 属于 `δ`。目标 `InjL α κ` 仅仅断言存在一个从 `α` 到 `κ` 的内部单射；这正是「`κ` 的后继基数以下每个序数的基数都不超过 `κ`」的形式化表述。
-<!--ja-->
-`δ` が `κ` の後続基数であり、順序数 `α` が `δ` に属すると仮定する。目標 `InjL α κ` は、`α` から `κ` への内部単射が単に存在することを述べる。これは、`κ` の後続基数より小さい順序数の濃度はすべて `κ` 以下である、という主張の正確な形である。
+**定理** (`below-succ-injects`{.Agda}) `δ`{.Agda} を `κ`{.Agda} の後続基数とし、`α`{.Agda} を、基礎となる集合が `δ`{.Agda} に属する順序数であるような構成可能集合とする。このとき `α`{.Agda} から `κ`{.Agda} への符号化された単射が存在する。
 <!--/-->
 
 ```agda
 below-succ-injects :
-    (κ δ : SL.S) → SuccCardL δ κ
-  → (α : SL.S) → IsOrd (α .fst) → ⟨ α .fst ∈ˢ δ .fst ⟩
+    (κ δ : S) → SuccCardL δ κ
+  → (α : S) → IsOrd (α .fst) → α .fst ∈ᵗ δ .fst
   → InjL α κ
 ```
 
 <!--en-->
-Well-founded induction is performed on the underlying set of `α`. The predicate `P a` restores exactly the data needed to regard an ambient set `a` as the ordinal under consideration: a constructibility certificate, ordinalhood, and membership in `δ`. Under those assumptions it asks for an internal injection from `(a , la)` to `κ`.
+## Induction on membership
+
+The proof is a well-founded induction along membership on the underlying set of `α`{.Agda}. The hypothesis on the successor cardinal is unpacked in the pattern: `ordδ`{.Agda} says that `δ`{.Agda} is an ordinal, `κ∈δ`{.Agda} that `κ`{.Agda} belongs to it, and `least`{.Agda} is the minimality clause. The second component, that `δ`{.Agda} is a cardinal, is not needed.
+
+**Proof** The induction runs on sets of `V♯`{.Agda}, because membership induction is available there. We therefore start from the underlying set `α .fst`{.Agda}, and pass its certificate of constructibility `α .snd`{.Agda} on to the predicate.
 <!--zh-->
-良基归纳作用于 `α` 的底层集合。谓词 `P a` 恰好补回把外围集合 `a` 视为当前序数所需的数据：可构造性证书、序数性以及属于 `δ` 的证明。在这些假设下，它要求从 `(a , la)` 到 `κ` 的内部单射。
+## 沿成员关系归纳
+
+证明是对 `α`{.Agda} 的底层集合沿成员关系作良基归纳。关于后继基数的假设在模式中拆开：`ordδ`{.Agda} 说 `δ`{.Agda} 是序数，`κ∈δ`{.Agda} 说 `κ`{.Agda} 属于 `δ`{.Agda}，`least`{.Agda} 是极小性条款。第二个分量，即 `δ`{.Agda} 是基数，这里用不到。
+
+**证明** 归纳在 `V♯`{.Agda} 的集合上进行，因为成员关系归纳在那里可用。所以我们从底层集合 `α .fst`{.Agda} 出发，并把它的可构造性证书 `α .snd`{.Agda} 交给谓词。
 <!--ja-->
-整礎帰納法は `α` の基礎となる集合に施される。述語 `P a` は、周囲の集合 `a` を考察中の順序数とみなすために必要なデータ、すなわち構成可能性の証明、順序数であること、`δ` に属することをちょうど補う。これらの仮定のもとで、`(a , la)` から `κ` への内部単射を要求する。
+## 帰属に沿った帰納法
+
+証明は、`α`{.Agda} の基礎となる集合についての、帰属に沿った整礎帰納法である。後続基数についての仮定はパターンの中で分解される。`ordδ`{.Agda} は `δ`{.Agda} が順序数であること、`κ∈δ`{.Agda} は `κ`{.Agda} が `δ`{.Agda} に属すること、`least`{.Agda} は極小性の条項である。第二成分、すなわち `δ`{.Agda} が基数であることは使わない。
+
+**証明** 帰納法は `V♯`{.Agda} の集合の上で行う。帰属に関する帰納法がそこで使えるからである。そこで基礎となる集合 `α .fst`{.Agda} から始め、その構成可能性の証明書 `α .snd`{.Agda} を述語に渡す。
 <!--/-->
 
 ```agda
 below-succ-injects κ δ (ordδ , _ , κ∈δ , least) α =
-  WF.WFI.induction regularityV {P = P} step (α .fst) (α .snd)
+  ∈-induction Z nullZ step (α .fst) (α .snd)
   where
-  P : SV.S → Type (ℓ-suc ℓ)
-  P a = (la : ⟨ isL a ⟩) → IsOrd a → ⟨ a ∈ˢ δ .fst ⟩ → InjL (a , la) κ
 ```
 
 <!--en-->
-Because `κ ∈ δ` and `δ` is an ordinal, `κ` is itself an ordinal. The induction step may therefore apply ordinal trichotomy to `a` and the underlying set of `κ`. Its induction hypothesis is available at every member of `a`, which is exactly what the third trichotomy branch will require.
+The induction predicate `P a`{.Agda} collects what the argument needs about a set `a`{.Agda}: a certificate `la`{.Agda} of constructibility, the fact that `a`{.Agda} is an ordinal, and its membership in `δ`{.Agda}. Under these assumptions it asserts a coded injection from `(a , la)`{.Agda} to `κ`{.Agda}. Taking the certificate as an argument keeps the induction on the type `V♯`{.Agda}, while the statement about injections is made for elements of `S`{.Agda}.
 <!--zh-->
-由于 `κ ∈ δ` 且 `δ` 是序数，`κ` 本身也是序数。因此归纳步骤可以对 `a` 与 `κ` 的底层集合应用序数三分法。归纳假设在 `a` 的每个元素处都可用，这恰好是三分法第三个分支所需的条件。
+归纳谓词 `P a`{.Agda} 汇集论证对集合 `a`{.Agda} 所需要的一切：可构造性证书 `la`{.Agda}、`a`{.Agda} 是序数这一事实，以及它属于 `δ`{.Agda}。在这些假设下，它断言存在从 `(a , la)`{.Agda} 到 `κ`{.Agda} 的编码单射。把证书取作参数，使归纳保持在类型 `V♯`{.Agda} 上，而关于单射的陈述则针对 `S`{.Agda} 的元素。
 <!--ja-->
-`κ ∈ δ` であり `δ` が順序数なので、`κ` 自身も順序数である。したがって帰納段階では、`a` と `κ` の基礎となる集合に順序数の三分法を適用できる。帰納仮定は `a` の各要素で利用でき、これは三分法の第三の分岐が必要とするものである。
+帰納法の述語 `P a`{.Agda} は、集合 `a`{.Agda} について議論が必要とするものを集める。構成可能性の証明書 `la`{.Agda}、`a`{.Agda} が順序数であること、そして `δ`{.Agda} に属することである。これらの仮定のもとで、`(a , la)`{.Agda} から `κ`{.Agda} への符号化された単射を主張する。証明書を引数にとることで、帰納法は型 `V♯`{.Agda} の上に保たれ、単射についての主張は `S`{.Agda} の要素について行われる。
+<!--/-->
+
+```agda
+  P : V♯ → Type (ℓ-suc ℓ)
+  P a = (la : ⟨ isL a ⟩) → IsOrd a → a ∈ᵗ δ .fst → InjL (a , la) κ
+```
+
+<!--en-->
+The principle `∈-induction`{.Agda} asks for a family of propositions, so we pair `P a`{.Agda} with a proof that it is a proposition. Its final value `InjL (a , la) κ`{.Agda} is a sheaf existential, hence a proposition by `squash♯`{.Agda}, and `isPropΠ`{.Agda} carries this through the three arguments.
+<!--zh-->
+原理 `∈-induction`{.Agda} 要求一族命题，所以我们给 `P a`{.Agda} 配上它是命题的证明。它的最终取值 `InjL (a , la) κ`{.Agda} 是层化存在量化，因而由 `squash♯`{.Agda} 是命题，`isPropΠ`{.Agda} 再把这一点穿过三个参数。
+<!--ja-->
+原理 `∈-induction`{.Agda} は命題の族を要求するので、`P a`{.Agda} にそれが命題であることの証明を添える。最終的な値 `InjL (a , la) κ`{.Agda} は層化存在量化であり、したがって `squash♯`{.Agda} により命題である。`isPropΠ`{.Agda} がこれを三つの引数を通して運ぶ。
+<!--/-->
+
+```agda
+  Z : V♯ → hProp (ℓ-suc ℓ)
+  Z a = P a , isPropΠ λ _ → isPropΠ λ _ → isPropΠ λ _ → squash♯
+```
+
+<!--en-->
+Induction on membership is available only for families of null propositions. The proposition `Z a`{.Agda} is null, because its values are sheaf existentials, which are null (`null∥∥♯`{.Agda}). Given a test `Q`{.Agda}, a proof `d`{.Agda} of its irrefutability and a function `f`{.Agda} from `Q`{.Agda} to `Z a`{.Agda}, we supply the three arguments `la`{.Agda}, `orda`{.Agda} and `a∈δ`{.Agda} to every value of `f`{.Agda} and apply the nullness of the sheaf existential.
+<!--zh-->
+成员关系归纳只对零化命题的族可用。命题 `Z a`{.Agda} 是零化的，因为它的取值是层化存在量化，而层化存在量化是零化命题 (`null∥∥♯`{.Agda})。给定检验 `Q`{.Agda}、它不可反驳的证明 `d`{.Agda} 和从 `Q`{.Agda} 到 `Z a`{.Agda} 的函数 `f`{.Agda}，我们把三个参数 `la`{.Agda}、`orda`{.Agda} 与 `a∈δ`{.Agda} 交给 `f`{.Agda} 的每个取值，再用层化存在量化的零化性。
+<!--ja-->
+帰属に関する帰納法が使えるのは、零化命題の族に対してだけである。命題 `Z a`{.Agda} は零化命題である。その値が層化存在量化であり、層化存在量化は零化命題だからである (`null∥∥♯`{.Agda})。検査 `Q`{.Agda}、その反論不能性の証明 `d`{.Agda}、`Q`{.Agda} から `Z a`{.Agda} への関数 `f`{.Agda} が与えられたとき、三つの引数 `la`{.Agda}、`orda`{.Agda}、`a∈δ`{.Agda} を `f`{.Agda} の各値に渡し、層化存在量化の零化性を適用する。
+<!--/-->
+
+```agda
+  nullZ : (a : V♯) → isNull ℓ (Z a)
+  nullZ a Q d f la orda a∈δ = null∥∥♯ _ Q d λ p → f p la orda a∈δ
+```
+
+<!--en-->
+The set `κ`{.Agda} is itself an ordinal, as a member of the ordinal `δ`{.Agda}, since members of ordinals are ordinals (`mem-ord`{.Agda}). We need this to compare `κ`{.Agda} with other ordinals.
+<!--zh-->
+集合 `κ`{.Agda} 本身是序数，因为它是序数 `δ`{.Agda} 的成员，而序数的成员是序数 (`mem-ord`{.Agda})。我们需要这一点，才能把 `κ`{.Agda} 同其他序数比较。
+<!--ja-->
+集合 `κ`{.Agda} 自身も順序数である。順序数 `δ`{.Agda} の要素であり、順序数の要素は順序数だからである (`mem-ord`{.Agda})。`κ`{.Agda} を他の順序数と比べるために、これが必要である。
 <!--/-->
 
 ```agda
   ordκ : IsOrd (κ .fst)
   ordκ = mem-ord {A = δ .fst} ordδ (κ .fst) κ∈δ
+```
 
-  step : (a : SV.S) → (∀ a' → ⟨ a' ∈ˢ a ⟩ → P a') → P a
-  step a ih la orda a∈δ = go (ord-tri a orda (κ .fst) ordκ)
+<!--en-->
+The induction step receives a set `a`{.Agda}, the induction hypothesis `ih`{.Agda} for its members, and the three assumptions about `a`{.Agda}. It compares `a`{.Agda} with `κ`{.Agda} by the trichotomy of ordinals (`ord-tri`{.Agda}), whose result is a sheaf existential. The goal `Goal`{.Agda}, defined below, is again a sheaf existential and hence null, so `rec♯`{.Agda} eliminates the trichotomy into it. The continuation `go`{.Agda} treats the three cases.
+<!--zh-->
+归纳步骤接收集合 `a`{.Agda}、对其成员的归纳假设 `ih`{.Agda}，以及关于 `a`{.Agda} 的三个假设。它用序数的三分律 (`ord-tri`{.Agda}) 比较 `a`{.Agda} 与 `κ`{.Agda}，三分律的结果是层化存在量化。下面定义的目标 `Goal`{.Agda} 同样是层化存在量化，因而是零化的，所以 `rec♯`{.Agda} 把三分律消去到其中。后续 `go`{.Agda} 处理三种情形。
+<!--ja-->
+帰納法のステップは、集合 `a`{.Agda}、その要素についての帰納法の仮定 `ih`{.Agda}、`a`{.Agda} についての三つの仮定を受け取る。順序数の三分律 (`ord-tri`{.Agda}) で `a`{.Agda} と `κ`{.Agda} を比べるが、その結果は層化存在量化である。以下で定義するゴール `Goal`{.Agda} もまた層化存在量化であり、したがって零化命題なので、`rec♯`{.Agda} が三分律をその中へ除去する。続きの `go`{.Agda} が三つの場合を扱う。
+<!--/-->
+
+```agda
+  step : (a : V♯) → (∀ a' → a' ∈ᵗ a → ⟨ Z a' ⟩) → ⟨ Z a ⟩
+  step a ih la orda a∈δ = rec♯ Goal (null∥∥♯ _) go (ord-tri a orda (κ .fst) ordκ)
     where
 ```
 
 <!--en-->
-Pair the ambient set `a` with its certificate `la` to obtain the corresponding element `α'` of `L`. This keeps the well-founded induction on the simple carrier `SV.S`, while cardinality statements are made in their proper domain `SL.S`.
+## The three cases
+
+Only the case in which `κ`{.Agda} belongs to `a`{.Agda} needs the induction hypothesis, and we prepare it with local definitions. First, the set `a`{.Agda} and its certificate `la`{.Agda} form an element `α'`{.Agda} of `S`{.Agda}. This is the object about which the notions of cardinal and injection speak.
 <!--zh-->
-把外围集合 `a` 与证书 `la` 配成依值对，便得到 `L` 中对应的元素 `α'`。这样，良基归纳仍在较简单的论域 `SV.S` 上进行，而基数陈述则位于其应属的论域 `SL.S` 中。
+## 三种情形
+
+只有 `κ`{.Agda} 属于 `a`{.Agda} 的情形需要归纳假设，我们用局部定义为它做准备。首先，集合 `a`{.Agda} 与它的证书 `la`{.Agda} 构成 `S`{.Agda} 的元素 `α'`{.Agda}。基数与单射这些概念所谈论的，正是这个对象。
 <!--ja-->
-周囲の集合 `a` と証明 `la` を対にして、`L` の対応する要素 `α'` を得る。これにより、整礎帰納法は単純な論域 `SV.S` 上で行いながら、濃度に関する主張は本来の論域 `SL.S` で述べられる。
+## 三つの場合
+
+帰納法の仮定が必要なのは、`κ`{.Agda} が `a`{.Agda} に属する場合だけである。それを局所的な定義で準備する。まず、集合 `a`{.Agda} とその証明書 `la`{.Agda} は `S`{.Agda} の要素 `α'`{.Agda} をなす。基数や単射という概念が語るのは、この対象である。
 <!--/-->
 
 ```agda
-    α' : SL.S
+    α' : S
     α' = a , la
 ```
 
 <!--en-->
-Consider the branch `κ ∈ a`. If `α'` were an `L`-cardinal, the leastness clause of `SuccCardL δ κ` would place `δ` inside `α'`. Since `a ∈ δ`, this would give `a ∈ a`, contradicting the irreflexivity of membership. Thus `α'` cannot be a cardinal in this branch.
-
-The type `Ex` states the relevant negation of cardinality positively: merely, there is some `γ ∈ α'` into which `α'` internally injects.
+Suppose `κ`{.Agda} is a member of `a`{.Agda}. Then `α'`{.Agda} is not a cardinal. If it were, the minimality clause `least`{.Agda} of the successor cardinal, applied to `α'`{.Agda}, would give that `δ`{.Agda} is included in `α'`{.Agda}. Applied to the member `a`{.Agda} of `δ`{.Agda}, this would put `a`{.Agda} inside itself, which `∈-irrefl`{.Agda} refutes.
 <!--zh-->
-考虑 `κ ∈ a` 的分支。如果 `α'` 是 `L`-基数，那么 `SuccCardL δ κ` 的最小性条款会使 `δ` 包含于 `α'`。又因 `a ∈ δ`，便得到 `a ∈ a`，与成员关系的不可反性矛盾。因此在这个分支中，`α'` 不可能是基数。
-
-类型 `Ex` 以肯定形式表达这里所需的非基数性：仅仅存在某个 `γ ∈ α'`，使 `α'` 内部单射到 `γ`。
+设 `κ`{.Agda} 是 `a`{.Agda} 的成员。那么 `α'`{.Agda} 不是基数。若它是基数，则后继基数的极小性条款 `least`{.Agda} 作用于 `α'`{.Agda}，会给出 `δ`{.Agda} 包含于 `α'`{.Agda}。再作用于 `δ`{.Agda} 的成员 `a`{.Agda}，就把 `a`{.Agda} 放进了它自己之中，而 `∈-irrefl`{.Agda} 否定了这一点。
 <!--ja-->
-`κ ∈ a` の分岐を考える。もし `α'` が `L`-基数なら、`SuccCardL δ κ` の最小性により `δ` は `α'` に含まれる。`a ∈ δ` なので `a ∈ a` が従い、所属の非反射性に反する。したがってこの分岐では `α'` は基数ではありえない。
-
-型 `Ex` は、ここで必要な非基数性を肯定的に表す。すなわち、`α'` が内部単射するような `γ ∈ α'` が単に存在する、という主張である。
+`κ`{.Agda} が `a`{.Agda} の要素であるとする。このとき `α'`{.Agda} は基数ではない。もし基数なら、後続基数の極小性の条項 `least`{.Agda} を `α'`{.Agda} に適用して、`δ`{.Agda} が `α'`{.Agda} に含まれることが得られる。これを `δ`{.Agda} の要素 `a`{.Agda} に適用すると、`a`{.Agda} が自分自身の中に入ってしまうが、`∈-irrefl`{.Agda} がこれを否定する。
 <!--/-->
 
 ```agda
-    not-card : ⟨ κ .fst ∈ˢ a ⟩ → IsCardinalL α' → ⊥₀
+    not-card : κ .fst ∈ᵗ a → IsCardinalL α' → ⊥₀
     not-card κ∈a c = ∈-irrefl a (least α' orda c κ∈a α' a∈δ)
-
-    Ex : Type (ℓ-suc ℓ)
-    Ex = ∥ Σ[ γ ∶ SL.S ] (⟨ γ .fst ∈ˢ a ⟩ × InjL α' γ) ∥₁
-
-    exFo : Formula SL.S 1
-    exFo = ∃̇ ((var zero ∈̇ var (suc zero))
-             ∧̇ injLAt (suc zero) zero)
-
-    exFill : Ex → ⟨ (α' ∷ []) At.⊨ exFo ⟩
-    exFill = map₁ (λ { (γ , γ∈a , inj) → γ , γ∈a
-      , InjLAt.fill (suc zero) zero (γ ∷ α' ∷ []) inj })
-
-    exRead : ⟨ (α' ∷ []) At.⊨ exFo ⟩ → Ex
-    exRead = map₁ (λ { (γ , γ∈a , sat) → γ , γ∈a
-      , InjLAt.read (suc zero) zero (γ ∷ α' ∷ []) sat })
-
-    exDecision : Dec Ex
-    exDecision = mapDec exRead (λ ns e → ns (exFill e))
-      (FOL.Semantics.decideSatisfaction 𝒮ʟ id lem (α' ∷ []) exFo)
 ```
 
 <!--en-->
-The formula `exFo` binds the possible `γ`, conjoins `γ ∈ α'` with the formula `injLAt α' γ`, and therefore presents exactly `Ex`. The maps `exFill` and `exRead` prove the two directions under propositional truncation. Excluded middle is then applied through `decideSatisfaction` to this formula. If satisfaction holds, the required mere witness is present; if it is refuted, every proposed member and injection yields a contradiction, precisely the condition saying that `α'` is a cardinal.
+Not being a cardinal is only the negation of an injection, so we state its positive form. The proposition `Ex`{.Agda} says that there merely exists a member `γ`{.Agda} of `a`{.Agda} into which `α'`{.Agda} injects. It quantifies over the whole carrier `S`{.Agda}, a type of level `ℓ-suc ℓ`{.Agda}, so it is a proposition one level up and not a proposition of level `ℓ`{.Agda}.
 <!--zh-->
-公式 `exFo` 约束可能的 `γ`，把 `γ ∈ α'` 与公式 `injLAt α' γ` 合取起来，因而恰好呈现 `Ex`。映射 `exFill` 与 `exRead` 在命题截断下证明两个方向。随后经 `decideSatisfaction` 对这条公式应用排中律。若满足成立，所需的仅仅见证已经得到；若满足被反驳，那么任取元素与单射都会导出矛盾，这恰好是说 `α'` 为基数的条件。
+不是基数只是某个单射的否定，所以我们陈述它的正面形式。命题 `Ex`{.Agda} 说，仅仅存在 `a`{.Agda} 的某个成员 `γ`{.Agda}，使 `α'`{.Agda} 单射到 `γ`{.Agda} 中。它对整个载体 `S`{.Agda} 量化，而 `S`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 的类型，所以它是高一级的命题，而不是等级 `ℓ`{.Agda} 的命题。
 <!--ja-->
-論理式 `exFo` は候補 `γ` を束縛し、`γ ∈ α'` と論理式 `injLAt α' γ` を連言して、ちょうど `Ex` を表す。写像 `exFill` と `exRead` が命題的切り詰めのもとで両方向を証明する。その後、`decideSatisfaction` を通してこの論理式に排中律を適用する。充足するなら必要な単なる証人があり、反証されるなら任意の要素と単射が矛盾を導く。これは `α'` が基数であるという条件にほかならない。
+基数でないことは単射の否定にすぎないので、その肯定形を述べる。命題 `Ex`{.Agda} は、`a`{.Agda} のある要素 `γ`{.Agda} で `α'`{.Agda} が `γ`{.Agda} へ単射するものが単に存在する、と述べる。これは台全体 `S`{.Agda} について量化し、`S`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の型なので、レベル `ℓ`{.Agda} の命題ではなく、一つ上のレベルの命題である。
 <!--/-->
 
 ```agda
-    some-γ : ⟨ κ .fst ∈ˢ a ⟩ → Ex
-    some-γ κ∈a = decide exDecision
-      where
-      decide : Dec Ex → Ex
+    Ex : hProp (ℓ-suc ℓ)
+    Ex = ∥ Σ[ γ ∶ S ] ((γ .fst ∈ᵗ a) × InjL α' γ) ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
-The refutation branch is impossible by `not-card`, so both outcomes produce `Ex`. At this step excluded middle provides the case distinction; it does not remove the truncation or choose a particular `γ`.
+A witness of `Ex`{.Agda} gives the injection into `κ`{.Agda} by composition. Take `γ`{.Agda} in `a`{.Agda} and a coded injection `α↪γ`{.Agda} from `α'`{.Agda} to `γ`{.Agda}. Coded injections compose (`injl-trans`{.Agda}), so it remains to give an injection from `γ`{.Agda} to `κ`{.Agda}, and this is what the induction hypothesis provides.
 <!--zh-->
-反驳分支与 `not-card` 矛盾，所以两种结果都给出 `Ex`。在这一步，排中律给出分支分析；它没有消去截断，也没有选出某个特定的 `γ`。
+`Ex`{.Agda} 的见证通过复合给出到 `κ`{.Agda} 的单射。取 `a`{.Agda} 中的 `γ`{.Agda} 和从 `α'`{.Agda} 到 `γ`{.Agda} 的编码单射 `α↪γ`{.Agda}。编码单射可以复合 (`injl-trans`{.Agda})，所以只需再给出从 `γ`{.Agda} 到 `κ`{.Agda} 的单射，这正是归纳假设所提供的。
 <!--ja-->
-反証の分岐は `not-card` と矛盾するため、どちらの結果からも `Ex` が得られる。この段階で排中律が与えるのは場合分けである。切り詰めを取り除くことも、特定の `γ` を選ぶこともない。
+`Ex`{.Agda} の証人は、合成によって `κ`{.Agda} への単射を与える。`a`{.Agda} の中の `γ`{.Agda} と、`α'`{.Agda} から `γ`{.Agda} への符号化された単射 `α↪γ`{.Agda} をとる。符号化された単射は合成できる (`injl-trans`{.Agda}) ので、あとは `γ`{.Agda} から `κ`{.Agda} への単射を与えればよい。これが帰納法の仮定の与えるものである。
 <!--/-->
 
 ```agda
-      decide (yes e) = e
-      decide (no ¬e) =
-        ⊥₀-rec (not-card κ∈a (λ γ γ∈a inj → ¬e ∣ γ , γ∈a , inj ∣₁))
-```
-
-<!--en-->
-A witness of the untruncated content of `Ex` consists of `γ ∈ a` and an internal injection from `α'` to `γ`. Since members of an ordinal are ordinals and `δ` is transitive, `γ` again satisfies the induction predicate. The induction hypothesis supplies an injection from `γ` to `κ`, and transitivity of internal injection composes the two.
-<!--zh-->
-`Ex` 的未截断内容给出 `γ ∈ a` 以及从 `α'` 到 `γ` 的内部单射。序数的元素仍是序数，并且 `δ` 具有传递性，所以 `γ` 再次满足归纳谓词。归纳假设给出从 `γ` 到 `κ` 的单射，再由内部单射的传递性把两者复合。
-<!--ja-->
-`Ex` の切り詰め前の内容は、`γ ∈ a` と `α'` から `γ` への内部単射からなる。順序数の要素は順序数であり、`δ` は推移的なので、`γ` は再び帰納述語を満たす。帰納仮定が `γ` から `κ` への単射を与え、内部単射の推移性が二つを合成する。
-<!--/-->
-
-```agda
-    from-γ : Σ[ γ ∶ SL.S ] (⟨ γ .fst ∈ˢ a ⟩ × InjL α' γ) → InjL α' κ
+    from-γ : Σ[ γ ∶ S ] ((γ .fst ∈ᵗ a) × InjL α' γ) → InjL α' κ
     from-γ (γ , γ∈a , α↪γ) =
       injl-trans α' γ κ α↪γ
 ```
 
 <!--en-->
-To invoke the induction hypothesis at `γ`, the proof supplies all three components of `P`: constructibility is the second component of `γ`; ordinalhood follows from `γ ∈ a` and the ordinalhood of `a`; membership in `δ` follows from `γ ∈ a ∈ δ` and the transitivity of the ordinal `δ`.
+The induction hypothesis `ih`{.Agda} is applied at the underlying set of `γ`{.Agda}, a member of `a`{.Agda}, and asks for the three assumptions of the predicate. The certificate is the second component of `γ`{.Agda}. The set `γ`{.Agda} is an ordinal, because members of the ordinal `a`{.Agda} are ordinals. It belongs to `δ`{.Agda}, because it belongs to `a`{.Agda}, which belongs to `δ`{.Agda}, and the ordinal `δ`{.Agda} is transitive.
 <!--zh-->
-在 `γ` 处调用归纳假设，需要依次提供 `P` 的三个条件：`γ` 的第二分量给出可构造性；由 `γ ∈ a` 及 `a` 的序数性得到 `γ` 的序数性；再由 `γ ∈ a ∈ δ` 及序数 `δ` 的传递性得到 `γ ∈ δ`。
+归纳假设 `ih`{.Agda} 作用在 `γ`{.Agda} 的底层集合上，它是 `a`{.Agda} 的成员，并要求谓词的三个假设。证书是 `γ`{.Agda} 的第二分量。`γ`{.Agda} 是序数，因为序数 `a`{.Agda} 的成员是序数。它属于 `δ`{.Agda}，因为它属于 `a`{.Agda}，而 `a`{.Agda} 属于 `δ`{.Agda}，序数 `δ`{.Agda} 又是传递的。
 <!--ja-->
-`γ` で帰納仮定を使うには、`P` の三つの条件をすべて与える。構成可能性は `γ` の第二成分であり、順序数であることは `γ ∈ a` と `a` の順序数性から従い、`δ` への所属は `γ ∈ a ∈ δ` と順序数 `δ` の推移性から従う。
+帰納法の仮定 `ih`{.Agda} は、`a`{.Agda} の要素である `γ`{.Agda} の基礎となる集合に適用され、述語の三つの仮定を要求する。証明書は `γ`{.Agda} の第二成分である。`γ`{.Agda} が順序数であるのは、順序数 `a`{.Agda} の要素が順序数だからである。`γ`{.Agda} が `δ`{.Agda} に属するのは、`γ`{.Agda} が `a`{.Agda} に属し、`a`{.Agda} が `δ`{.Agda} に属し、順序数 `δ`{.Agda} が推移的だからである。
 <!--/-->
 
 ```agda
@@ -264,11 +247,45 @@ To invoke the induction hypothesis at `γ`, the proof supplies all three compone
 ```
 
 <!--en-->
-The first trichotomy branch has `a ∈ κ`. Because an ordinal is transitive, every member of `a` is then a member of `κ`; this inclusion is coded as an internal injection from `α'` to `κ`.
+## The use of null resizing
+
+In the case `κ ∈ a`{.Agda}, the argument needs a case distinction exactly once: either there merely is a member `γ`{.Agda} of `a`{.Agda} into which `α'`{.Agda} injects, or there is none. The proposition `Ex`{.Agda} lives one level above the null propositions of level `ℓ`{.Agda}, so the tools of a single level cannot decide it. Deciding a proposition one level up is Theorem 0 of the chapter on excluded middle one level up, and that theorem rests on null resizing. This is the chapter's direct use of `nr`{.Agda}, through `byCases`{.Agda}. First we name the goal: `Goal`{.Agda} is the proposition `InjL α' κ`{.Agda}, which is a proposition because a sheaf existential is one (`squash♯`{.Agda}).
 <!--zh-->
-三分法的第一个分支是 `a ∈ κ`。序数具有传递性，所以 `a` 的每个元素也都是 `κ` 的元素；把这个包含关系编码起来，就得到从 `α'` 到 `κ` 的内部单射。
+## 零化命题降级的用处
+
+在 `κ ∈ a`{.Agda} 的情形，论证恰好需要一次分情形：要么仅仅存在 `a`{.Agda} 的某个成员 `γ`{.Agda}，使 `α'`{.Agda} 单射到 `γ`{.Agda} 中，要么不存在。命题 `Ex`{.Agda} 位于等级 `ℓ`{.Agda} 的零化命题之上一级，所以单一等级的工具无法判定它。对高一级的命题作判定，正是高一级排中律那一章中的定理 0，而该定理依赖零化命题降级。这就是本章对 `nr`{.Agda} 的直接使用，经由 `byCases`{.Agda}。先给目标命名：`Goal`{.Agda} 是命题 `InjL α' κ`{.Agda}，它是命题，因为层化存在量化是命题 (`squash♯`{.Agda})。
 <!--ja-->
-三分法の第一の分岐は `a ∈ κ` である。順序数は推移的なので、`a` の各要素は `κ` の要素でもある。この包含を符号化すれば、`α'` から `κ` への内部単射が得られる。
+## 零化命題リサイズの使いどころ
+
+`κ ∈ a`{.Agda} の場合、議論は場合分けをちょうど一度だけ必要とする。`a`{.Agda} の要素 `γ`{.Agda} で `α'`{.Agda} が `γ`{.Agda} へ単射するものが単に存在するか、存在しないかである。命題 `Ex`{.Agda} はレベル `ℓ`{.Agda} の零化命題より一つ上にあるので、単一のレベルの道具ではこれを判定できない。一つ上のレベルの命題を判定することは、一つ上のレベルの排中律の章の定理 0 であり、その定理は零化命題リサイズに依る。これが本章での `nr`{.Agda} の直接の使用であり、`byCases`{.Agda} を通して行われる。まずゴールに名前を付ける。`Goal`{.Agda} は命題 `InjL α' κ`{.Agda} であり、層化存在量化は命題なので (`squash♯`{.Agda})、これは命題である。
+<!--/-->
+
+```agda
+    Goal : hProp (ℓ-suc ℓ)
+    Goal = InjL α' κ , squash♯
+```
+
+<!--en-->
+The function `some-γ`{.Agda} proves `InjL α' κ`{.Agda} in the case `κ ∈ a`{.Agda} by cases on `Ex`{.Agda}. The tool `byCases`{.Agda} takes any proposition at level `ℓ-suc ℓ`{.Agda}, here `Ex`{.Agda}, and any null goal, here `Goal`{.Agda}, null by `null∥∥♯`{.Agda}. In the positive branch, `rec♯`{.Agda} eliminates the sheaf existential `Ex`{.Agda} into `Goal`{.Agda} with `from-γ`{.Agda}. In the negative branch, a refutation `¬e`{.Agda} of `Ex`{.Agda} says that no member of `a`{.Agda} receives an injection from `α'`{.Agda}, which is exactly the statement that `α'`{.Agda} is a cardinal. With `not-card`{.Agda} this is absurd, and `⊥₀-rec`{.Agda} gives the goal. The case distinction stays under the sheaf existential, so no particular `γ`{.Agda} is ever chosen.
+<!--zh-->
+函数 `some-γ`{.Agda} 在 `κ ∈ a`{.Agda} 的情形对 `Ex`{.Agda} 分情形来证明 `InjL α' κ`{.Agda}。工具 `byCases`{.Agda} 接受等级 `ℓ-suc ℓ`{.Agda} 的任意命题，这里是 `Ex`{.Agda}，以及任意零化的目标，这里是 `Goal`{.Agda}，它由 `null∥∥♯`{.Agda} 是零化的。在肯定分支中，`rec♯`{.Agda} 借助 `from-γ`{.Agda} 把层化存在量化 `Ex`{.Agda} 消去到 `Goal`{.Agda} 中。在否定分支中，`Ex`{.Agda} 的反驳 `¬e`{.Agda} 说，`a`{.Agda} 的任何成员都不接受来自 `α'`{.Agda} 的单射，这恰好是说 `α'`{.Agda} 是基数。与 `not-card`{.Agda} 合起来这是荒谬的，`⊥₀-rec`{.Agda} 给出目标。分情形始终留在层化存在量化之下，所以从未选取某个具体的 `γ`{.Agda}。
+<!--ja-->
+関数 `some-γ`{.Agda} は、`κ ∈ a`{.Agda} の場合に `Ex`{.Agda} についての場合分けで `InjL α' κ`{.Agda} を証明する。道具 `byCases`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の任意の命題、ここでは `Ex`{.Agda} と、任意の零化命題のゴール、ここでは `null∥∥♯`{.Agda} により零化命題である `Goal`{.Agda} をとる。肯定の分岐では、`rec♯`{.Agda} が `from-γ`{.Agda} によって層化存在量化 `Ex`{.Agda} を `Goal`{.Agda} へ除去する。否定の分岐では、`Ex`{.Agda} の反駁 `¬e`{.Agda} は、`a`{.Agda} のどの要素にも `α'`{.Agda} からの単射がないことを述べ、これはまさに `α'`{.Agda} が基数であるという主張である。`not-card`{.Agda} とあわせるとこれは矛盾であり、`⊥₀-rec`{.Agda} がゴールを与える。場合分けは層化存在量化の下にとどまるので、特定の `γ`{.Agda} が選ばれることはない。
+<!--/-->
+
+```agda
+    some-γ : κ .fst ∈ᵗ a → InjL α' κ
+    some-γ κ∈a = byCases Ex Goal (null∥∥♯ _)
+      (rec♯ Goal (null∥∥♯ _) from-γ)
+      (λ ¬e → ⊥₀-rec (not-card κ∈a (λ γ γ∈a inj → ¬e ∣ γ , γ∈a , inj ∣♯)))
+```
+
+<!--en-->
+The three cases of the trichotomy now finish the proof. If `a`{.Agda} belongs to `κ`{.Agda}, then every member `z`{.Agda} of `a`{.Agda} belongs to `κ`{.Agda}, by the transitivity of the ordinal `κ`{.Agda}. The inclusion of `a`{.Agda} in `κ`{.Agda} is coded as an injection by `inclusion-coded`{.Agda}.
+<!--zh-->
+三分律的三种情形现在完成证明。若 `a`{.Agda} 属于 `κ`{.Agda}，则 `a`{.Agda} 的每个成员 `z`{.Agda} 都属于 `κ`{.Agda}，这是序数 `κ`{.Agda} 的传递性。`a`{.Agda} 包含于 `κ`{.Agda} 的事实由 `inclusion-coded`{.Agda} 编码成单射。
+<!--ja-->
+三分律の三つの場合で証明が完成する。`a`{.Agda} が `κ`{.Agda} に属するなら、順序数 `κ`{.Agda} の推移性により、`a`{.Agda} のすべての要素 `z`{.Agda} は `κ`{.Agda} に属する。`a`{.Agda} が `κ`{.Agda} に含まれることは、`inclusion-coded`{.Agda} によって単射として符号化される。
 <!--/-->
 
 ```agda
@@ -278,23 +295,40 @@ The first trichotomy branch has `a ∈ κ`. Because an ordinal is transitive, ev
 ```
 
 <!--en-->
-In the equality branch, transport along `a ≡ κ .fst` turns the same inclusion into the required injection. In the remaining branch `κ ∈ a`, the truncated witness supplied above is eliminated into `InjL α' κ`; this elimination is valid because `InjL` is itself a proposition.
+If `a`{.Agda} equals `κ`{.Agda}, transporting along the equation `e`{.Agda} gives the same inclusion, and `inclusion-coded`{.Agda} applies again.
 <!--zh-->
-在相等分支中，沿 `a ≡ κ .fst` 搬运同一个包含关系即可得到所需单射。在余下的 `κ ∈ a` 分支中，把上面得到的截断见证消去到 `InjL α' κ`；由于 `InjL` 本身是命题，这个消去是合法的。
+若 `a`{.Agda} 等于 `κ`{.Agda}，沿等式 `e`{.Agda} 传输给出同样的包含关系，`inclusion-coded`{.Agda} 再次适用。
 <!--ja-->
-等しい場合には、`a ≡ κ .fst` に沿って同じ包含を移送すれば、必要な単射が得られる。残る `κ ∈ a` の場合には、先に得た切り詰められた証人を `InjL α' κ` へ消去する。`InjL` 自身が命題なので、この消去は正当である。
+`a`{.Agda} が `κ`{.Agda} に等しいなら、等式 `e`{.Agda} に沿って輸送すると同じ包含が得られ、再び `inclusion-coded`{.Agda} が適用できる。
 <!--/-->
 
 ```agda
     go (inr (inl e))   =
-      inclusion-coded α' κ (λ z z∈a → subst (λ w → ⟨ z ∈ˢ w ⟩) e z∈a)
-    go (inr (inr κ∈a)) = rec₁ squash₁ from-γ (some-γ κ∈a)
+      inclusion-coded α' κ (λ z z∈a → subst (λ w → z ∈ᵗ w) e z∈a)
 ```
 
 <!--en-->
-The three branches exhaust ordinal trichotomy. Hence every ordinal below the successor cardinal `δ` internally injects into its base `κ`. Well-founded membership permits the descent to `γ`. Excluded middle is used in two places: `ord-tri` obtains the trichotomy, and the branch above `κ` obtains the truncated smaller target.
+If `κ`{.Agda} belongs to `a`{.Agda}, we are in the case that `some-γ`{.Agda} handles.
 <!--zh-->
-序数三分法的三个分支至此全部闭合。因此，后继基数 `δ` 以下的每个序数都在内部单射到其基数 `κ`。成员关系的良基性使证明能够下降到 `γ`。排中律用在两处：`ord-tri` 用它取得三分法；高于 `κ` 的分支用它取得截断的小目标。
+若 `κ`{.Agda} 属于 `a`{.Agda}，我们就处在 `some-γ`{.Agda} 处理的情形。
 <!--ja-->
-これで順序数の三分法の三つの分岐がすべて閉じる。したがって、後続基数 `δ` より小さい任意の順序数は、その基数 `κ` へ内部単射する。所属の整礎性により、証明は `γ` へ降りられる。排中律は二箇所で使われる。`ord-tri` が三分法を得る箇所と、`κ` より上の分岐が切り詰められた小さい行き先を得る箇所である。
+`κ`{.Agda} が `a`{.Agda} に属するなら、`some-γ`{.Agda} が扱う場合になる。
+<!--/-->
+
+```agda
+    go (inr (inr κ∈a)) = some-γ κ∈a
+```
+
+<!--en-->
+## Recap
+
+Every ordinal below the successor cardinal of `κ`{.Agda} injects into `κ`{.Agda} (`below-succ-injects`{.Agda}). The proof is a membership induction in which the trichotomy of ordinals splits the step. When `α`{.Agda} belongs to `κ`{.Agda} or equals it, an inclusion is coded as an injection. When `κ`{.Agda} belongs to `α`{.Agda}, the minimality of the successor cardinal shows that `α'`{.Agda} is not a cardinal, a case distinction on `Ex`{.Agda} gives a smaller target, and composition of coded injections finishes. Null resizing is used twice. Directly, it supplies the case distinction on `Ex`{.Agda} through `byCases`{.Agda}. Indirectly, it is passed to the chapter on the composition of injections, whose constructions separate new graphs from a bounding set, a step for which `L` needs it.
+<!--zh-->
+## 小结
+
+后继基数之下的每个序数都单射到 `κ`{.Agda} 中 (`below-succ-injects`{.Agda})。证明是一次成员关系归纳，其步骤由序数的三分律拆开。当 `α`{.Agda} 属于 `κ`{.Agda} 或与之相等时，一个包含关系被编码成单射。当 `κ`{.Agda} 属于 `α`{.Agda} 时，后继基数的极小性说明 `α'`{.Agda} 不是基数，对 `Ex`{.Agda} 的分情形给出更小的目标，再用编码单射的复合收尾。零化命题降级被使用了两次。直接使用时，它经由 `byCases`{.Agda} 提供对 `Ex`{.Agda} 的分情形。间接使用时，它被传给关于单射复合的那一章，那里的构造从一个界集中分离出新的图，而 `L` 中的这一步需要它。
+<!--ja-->
+## まとめ
+
+後続基数より小さいどの順序数も `κ`{.Agda} へ単射する (`below-succ-injects`{.Agda})。証明は帰属に関する帰納法であり、順序数の三分律がそのステップを分ける。`α`{.Agda} が `κ`{.Agda} に属するか等しいときは、包含が単射として符号化される。`κ`{.Agda} が `α`{.Agda} に属するときは、後続基数の極小性により `α'`{.Agda} が基数でないことが分かり、`Ex`{.Agda} についての場合分けがより小さな行き先を与え、符号化された単射の合成が仕上げる。零化命題リサイズは二度使われる。直接には、`byCases`{.Agda} を通して `Ex`{.Agda} についての場合分けを与える。間接には、単射の合成の章に渡される。その章の構成は有界な集合から新しいグラフを分出するが、`L` でのこの手順にそれが必要だからである。
 <!--/-->

@@ -12,52 +12,54 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The chapter is stated at a fixed universe level `ℓ`{.Agda}: the hierarchy's own structure `𝒮ᵥ`{.Agda} is the carrier that the codes will live over, and its membership relation is the one being analyzed. The eventual coding instance uses truth values in `hProp (ℓ-suc ℓ)`, one level up.
+This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the numerals `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski ordered pair `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在固定的宇宙层级 `ℓ`{.Agda} 上陈述：层级的结构 `𝒮ᵥ`{.Agda} 是码所寄居的载体，其成员关系正是被分析的对象。最终的编码实例使用高一层级 `hProp (ℓ-suc ℓ)` 中的真值。
+本章在累积层级的载体上提供通用语法编码所需的两个单射运算：数码 `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski 有序对 `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-この章は固定された宇宙レベル `ℓ`{.Agda} で述べられる。階層の構造 `𝒮ᵥ`{.Agda} が符号の載る台であり、その所属関係こそ分析の対象である。最終的な符号化インスタンスは、一つ上のレベル `hProp (ℓ-suc ℓ)` の真理値を使う。
+本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される数項 `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の順序対 `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module V.Coding {ℓ : Level} where
+module V.Coding {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( ∣_∣♯; rec♯ )
+open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-irrefl )
-open import V.Model {ℓ} using ( self∈sucV; ∈sucV-inl )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl; Path♯; nullPath )
+open import V.Constructions {ℓ} Ω♯r
+  using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; #_; self∈sucV; ∈sucV-inl )
 ```
 
 <!--en-->
+## Numerals are injective
 
-The generic coding construction of FOL.Coding needs exactly two injective operations on some carrier: an injective pairing, and an injective map from natural numbers. To code syntax over the cumulative hierarchy, both must be found among sets, and the hierarchy supplies them. For the naturals, its own von Neumann numerals serve. A smaller numeral belongs to a larger one, since each numeral sits inside its successor, and no set belongs to itself; so distinct indices, compared by the trichotomy on natural numbers, give distinct sets. For pairing, the Kuratowski encoding serves: the pair of `a`{.Agda} and `b`{.Agda} is the set whose members are the singleton `⁅ a ⁆s`{.Agda} and the unordered pair `⁅ a , b ⁆`{.Agda}, so the first component is recoverable as the common element and the second as the one that may differ.
-
-Both arguments face one constraint from the type theory. Small membership in a hierarchy set is propositionally truncated, so a case analysis on it may eliminate only into propositions. Equality in `V`{.Agda} is propositional because `V`{.Agda} is an h-set, and the path propositions built from such equalities are exactly the targets the reasoning below needs. Working at that level of discipline, every step stays proposition-valued and no witness is ever extracted from a truncation.
+The generic coding of `FOL.Coding`{.Agda} needs two operations on the carrier. One is an injective pairing, and the other is an injective map from the natural numbers. If two pieces of syntax received the same set, the coding could not be inverted. The hierarchy supplies the numerals `#_`{.Agda} for the second operation. A smaller numeral belongs to a larger one and no set belongs to itself, so distinct numerals are distinct sets. We write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
 <!--zh-->
+## 数码是单射的
 
-FOL.Coding 中的通用编码构造只需要载体上的两个单射操作：单射的配对，以及从自然数出发的单射映射。要为累积层级上的语法编码，二者都必须在集合中找到，而层级本身提供了它们。自然数方面，层级自身的 von Neumann 数码即可胜任。较小的数码属于较大的，因为每个数码都在自己的后继之内，而没有集合属于自身；于是经自然数三歧性比较的相异序号给出相异的集合。配对方面，Kuratowski 编码即可胜任：`a`{.Agda} 与 `b`{.Agda} 的对，是以单点集 `⁅ a ⁆s`{.Agda} 与无序对 `⁅ a , b ⁆`{.Agda} 为元素的那个集合。于是第一分量可作为公共元素还原，第二分量则作为另一个 (可能相等的) 元素还原。
-
-两个论证都受类型论的一条约束。层级集合中的小成员关系是命题截断的，所以对它的分情形只能消去到命题。由于 `V`{.Agda} 是 h-集合，`V`{.Agda} 中的等式是命题性的，而由这些等式构成的路径命题恰好是下文推理所需的目标。在这一消去限制下，每一步都取值于命题，从不从截断中提取任何见证。
+`FOL.Coding`{.Agda} 的通用编码需要载体上的两个操作：一个是单射的配对，另一个是从自然数出发的单射映射。若两段语法得到同一个集合，编码就无法还原。第二个操作由数码 `#_`{.Agda} 提供：较小的数码属于较大的数码，而没有集合属于自身，所以相异的数码是相异的集合。我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
+## 数項は単射である
 
-FOL.Coding の一般的な符号化構成が要求するのは、台の上の 2 つの単射操作、すなわち単射な対の操作と自然数からの単射写像だけである。累積階層の上の構文を符号化するには、この 2 つを集合のうちに見つけなければならず、階層自身がそれを供給する。自然数には von Neumann 数項がそのまま使える。各数項は自分の後続の内にあるので、小さい数項は大きい数項に属し、どの集合も自分自身には属しない。したがって、自然数の三分律で比較した異なる添字は異なる集合に写る。対には Kuratowski 符号化が使える。`a`{.Agda} と `b`{.Agda} の対とは、一元集合 `⁅ a ⁆s`{.Agda} と非順序対 `⁅ a , b ⁆`{.Agda} を元として持つ集合であり、第 1 成分は共通の元として、第 2 成分は (一致しうる) もう一方の元として復元できる。
-
-どちらの議論にも、型理論からの 1 つの制約が関わる。階層の集合における小さい所属は命題の切り詰めを持つので、それに関する場合分けは命題へしか消去できない。`V`{.Agda} は h-集合なので `V`{.Agda} の等式は命題的であり、その等式から作られるパス命題が、以下の推論がまさに必要とするターゲットである。この規律のもとでは、すべてのステップが命題に値を取り、切り詰めから証拠を取り出すことは一度もない。
+`FOL.Coding`{.Agda} の一般的な符号化は台の上の二つの操作を必要とする。一つは単射な対の操作、もう一つは自然数からの単射な写像である。二つの構文が同じ集合に対応してしまうと、符号化は逆にたどれない。後者には数項 `#_`{.Agda} を用いる。小さい数項は大きい数項に属し、どの集合も自分自身には属さないので、異なる数項は異なる集合である。`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
 <!--/-->
 
-
+```agda
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
 
 <!--en-->
-The numeral argument rests on two membership facts about successors in the hierarchy: a set always belongs to its own successor, and a member of a set belongs to that set's successor. Applied to the numerals, the first says `# n ∈ # (suc n)`{.Agda}, and the second says a member of `# n`{.Agda} survives into `# (suc n)`{.Agda}. The order on natural numbers then decides which numeral is smaller, with the trichotomy `m ≟ n`{.Agda} supplying the three cases the injectivity proof will separate.
+Comparing two numerals compares their indices in the order of the natural numbers. The function `<-split`{.Agda} splits `m < suc n`{.Agda} into `m < n`{.Agda} or `m ≡ n`{.Agda}, `¬-<-zero`{.Agda} refutes `m < 0`{.Agda}, and the trichotomy `m ≟ n`{.Agda} yields one of `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
 <!--zh-->
-数码的论证依赖层级中关于后继的两条成员关系事实：一个集合总属于它自己的后继，而一个集合的元素属于该集合的后继。施于数码，第一条说 `# n ∈ # (suc n)`{.Agda}，第二条说 `# n`{.Agda} 的元素在 `# (suc n)`{.Agda} 中得以保留。自然数上的序随之判定哪个数码更小，三歧比较 `m ≟ n`{.Agda} 给出单射性证明将要分离的三种情形。
+比较两个数码，就是在自然数的序上比较它们的序号。函数 `<-split`{.Agda} 把 `m < suc n`{.Agda} 分成 `m < n`{.Agda} 或 `m ≡ n`{.Agda}，`¬-<-zero`{.Agda} 反驳 `m < 0`{.Agda}，三歧比较 `m ≟ n`{.Agda} 给出 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 之一。
 <!--ja-->
-数項の議論は、階層の後続に関する 2 つの所属事実に依存する。任意の集合は自分自身の後続に属し、集合の元はその後続にも属するというものである。数項に適用すると、第 1 の事実は `# n ∈ # (suc n)`{.Agda} を、第 2 の事実は `# n`{.Agda} の元が `# (suc n)`{.Agda} にも残ることを述べる。自然数の順序がどちらの数項が小さいかを決め、三分律の比較 `m ≟ n`{.Agda} が単射性証明が分ける 3 つの場合を与える。
+二つの数項を比べることは、自然数の順序で添字を比べることである。関数 `<-split`{.Agda} は `m < suc n`{.Agda} を `m < n`{.Agda} または `m ≡ n`{.Agda} に分け、`¬-<-zero`{.Agda} は `m < 0`{.Agda} を反駁し、三分律 `m ≟ n`{.Agda} は `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} のいずれかを与える。
 <!--/-->
 
 ```agda
@@ -65,379 +67,260 @@ open import Cubical.Data.Nat.Order using ( _<_; <-split; ¬-<-zero; _≟_; lt; e
 ```
 
 <!--en-->
-Here is the elimination restriction in its precise form. The small membership statement `⟨ x ∈ₛ s ⟩`{.Agda} is a proposition by truncation, so when a hypothesis gives a truncated disjunction of memberships, the eliminator must target a proposition. Because `V`{.Agda} is an h-set, certified by `setIsSet`{.Agda}, the path type `x ≡ y`{.Agda} between hierarchy sets is propositional; every case split below may therefore eliminate into such an equality path.
+**Lemma** (`#mono`{.Agda}) A smaller numeral belongs to a larger one.
+
+**Proof** By induction on the larger index `n`{.Agda}, so that every step is a successor and no arithmetic on indices is needed. If `n`{.Agda} is zero, the hypothesis `m < 0`{.Agda} is refuted by `¬-<-zero`{.Agda}.
 <!--zh-->
-这一消去限制的精确形式如下。小成员关系陈述 `⟨ x ∈ₛ s ⟩`{.Agda} 经截断后是命题，因此当假设给出成员关系的截断析取时，消去的目标必须是命题。由于 `V`{.Agda} 是 h-集合 (`setIsSet`{.Agda} 所证)，层级集合之间的路径类型 `x ≡ y`{.Agda} 是命题性的，所以下文每个分情形都可以消去到这种等式路径。
+**引理** (`#mono`{.Agda}) 较小的数码属于较大的数码。
+
+**证明** 沿较大的序号 `n`{.Agda} 归纳，这样每一步都是后继，序号上不需要任何算术。若 `n`{.Agda} 为零，假设 `m < 0`{.Agda} 被 `¬-<-zero`{.Agda} 反驳。
 <!--ja-->
-この消去制限を正確に述べる。小さい所属の主張 `⟨ x ∈ₛ s ⟩`{.Agda} は切り詰めによって命題なので、仮定が所属の切り詰められた選言を与えるとき、消去の行き先は命題でなければならない。`V`{.Agda} は h-集合であり (`setIsSet`{.Agda} が証明する)、階層の集合の間のパス型 `x ≡ y`{.Agda} は命題的である。したがって以下のすべての場合分けはそのような等式パスへ消去できる。
+**補題** (`#mono`{.Agda}) 小さい数項は大きい数項に属する。
+
+**証明** 大きいほうの添字 `n`{.Agda} についての帰納法による。各ステップが後者になるので、添字の算術は要らない。`n`{.Agda} が零のとき、仮定 `m < 0`{.Agda} は `¬-<-zero`{.Agda} によって反駁される。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( setIsSet )
+#mono : (m n : ℕ) → m < n → # m ∈ᵗ # n
+#mono m zero    m<0    = ⊥₀-rec (¬-<-zero m<0)
 ```
 
 <!--en-->
-The two set constructions the Kuratowski code needs come with their membership classifications attached. For an unordered pair `⁅ a , b ⁆`{.Agda}, the classification `pairing-ax`{.Agda} says that `x`{.Agda} belongs to it merely when `x ≡ a`{.Agda} or `x ≡ b`{.Agda}, in the truncated sense. The singleton `⁅ a ⁆s`{.Agda} carries the analogous classification through the singleton package, and `SetPackage.classification`{.Agda} extracts these records. Every argument about the codes below is therefore stated as membership reasoning rather than as unfolding of nested braces.
+If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`{.Agda} into `m < n`{.Agda} and `m ≡ n`{.Agda}. In the first case the induction hypothesis puts `# m`{.Agda} in `# n`{.Agda}, and `∈sucV-inl`{.Agda} keeps it in the successor. In the second case `# m`{.Agda} is `# n`{.Agda} after transport, and `# n`{.Agda} belongs to its own successor by `self∈sucV`{.Agda}. The target is an ordinary type, so `⊎-rec`{.Agda} suffices.
 <!--zh-->
-Kuratowski 码所需的两个集合构造都自带成员关系分类。对无序对 `⁅ a , b ⁆`{.Agda}，分类 `pairing-ax`{.Agda} 说：在截断的意义下，`x`{.Agda} 属于它仅仅当 `x ≡ a`{.Agda} 或 `x ≡ b`{.Agda}。单点集 `⁅ a ⁆s`{.Agda} 经单点集包带有类似的分类，`SetPackage.classification`{.Agda} 负责提取这些记录。于是下文关于码的每个论证都表述为成员关系推理，而非展开嵌套花括号。
+若 `n`{.Agda} 是后继，`<-split`{.Agda} 把假设 `m < suc n`{.Agda} 分成 `m < n`{.Agda} 与 `m ≡ n`{.Agda}。第一种情形，归纳假设把 `# m`{.Agda} 放进 `# n`{.Agda}，`∈sucV-inl`{.Agda} 再把它保留在后继之中。第二种情形，经传输后 `# m`{.Agda} 就是 `# n`{.Agda}，而 `# n`{.Agda} 由 `self∈sucV`{.Agda} 属于它自己的后继。目标是普通类型，所以 `⊎-rec`{.Agda} 就够了。
 <!--ja-->
-Kuratowski 符号が必要とする 2 つの集合の構成には、所属の分類が付いている。非順序対 `⁅ a , b ⁆`{.Agda} については、分類 `pairing-ax`{.Agda} は、切り詰められた意味で `x ≡ a`{.Agda} または `x ≡ b`{.Agda} のときに限り `x`{.Agda} が属することを述べる。一元集合 `⁅ a ⁆s`{.Agda} は一元集合パッケージを通して同様の分類を持ち、`SetPackage.classification`{.Agda} がこれらのレコードを取り出す。したがって、以下の符号に関するすべての議論は、入れ子の中括弧を展開するのではなく、所属の推論として述べられる。
+`n`{.Agda} が後者のときは、`<-split`{.Agda} が仮定 `m < suc n`{.Agda} を `m < n`{.Agda} と `m ≡ n`{.Agda} に分ける。前者の場合、帰納法の仮定が `# m`{.Agda} を `# n`{.Agda} に属させ、`∈sucV-inl`{.Agda} がそれを後者の中に保つ。後者の場合、輸送によって `# m`{.Agda} は `# n`{.Agda} となり、`# n`{.Agda} は `self∈sucV`{.Agda} により自身の後者に属する。目標は普通の型なので `⊎-rec`{.Agda} で足りる。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties using ( _∈ₛ_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ⁅_,_⁆; pairing-ax; ⁅_⁆s; SingletonPackage; module InfinitySet )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( SetPackage )  -- lint-agda: keep (used qualified: SetPackage.classification)
-```
-
-<!--en-->
-The numeral `# n`{.Agda}, written using `#_`{.Agda}, is the von Neumann ordinal representing the natural number `n`{.Agda} inside the hierarchy. With the two alphabets in hand, the direct operations on `hProp (ℓ-suc ℓ)`{.Agda} and the structure `𝒮ᵥ`{.Agda} are what the coding instance at the end will interpret the encoded syntax in; the injectivity proofs of this chapter use only the successor facts and the classifications just described.
-<!--zh-->
-数码 `# n`{.Agda} 以 `#_`{.Agda} 记之，是在层级中表示自然数 `n`{.Agda} 的 von Neumann 序数。两个字母表在手之后，`hProp (ℓ-suc ℓ)`{.Agda} 上的直接运算与结构 `𝒮ᵥ`{.Agda} 就是章末编码实例解释被编码语法之处；本章的单射性证明只使用前述的后继事实与分类。
-<!--ja-->
-数項 `# n`{.Agda} は `#_`{.Agda} と書かれ、階層の中で自然数 `n`{.Agda} を表す von Neumann 順序数である。2 つの字母が揃えば、`hProp (ℓ-suc ℓ)`{.Agda} 上の直接の演算と構造 `𝒮ᵥ`{.Agda} が、章末の符号化インスタンスが符号化された構文を解釈する場になる。この章の単射性証明は、前述の後続の事実と分類だけを使う。
-<!--/-->
-
-```agda
-open InfinitySet using ( #_ )
-
-open hPropView 𝒮ᵥ
-```
-
-<!--en-->
-## Numerals are distinct
-
-The first alphabet is the numeral map, and its injectivity splits into two statements. Monotonicity says a smaller numeral belongs to a larger one. The induction is on the *larger* index, so that each inductive step is the syntactic successor and no arithmetic on indices appears. The step case divides by the trichotomy on natural numbers into a strictly smaller index and an equal one, each settled by a successor membership fact; the base case is vacuous. Injectivity then follows: if the codes of two distinct indices agreed, monotonicity would place a numeral inside itself, which membership irreflexivity forbids.
-<!--zh-->
-## 数码两两相异
-
-第一个字母表是数码映射，其单射性分成两个命题。单调性说较小的数码属于较大的。归纳沿**较大的**那个序号进行，使每个归纳步都是句法上的后继，索引上不出现任何算术。后继一步按自然数三歧性分成严格更小的序号与相等的序号，各由一条关于后继的成员关系事实解决；基例则是空洞的。单射性随之得出：若两个相异序号的码相同，单调性会把某个数码放进它自身，而成员关系的无自环性禁止这一点。
-<!--ja-->
-## 数項は互いに異なる
-
-最初の字母は数項写像であり、その単射性は 2 つの主張に分かれる。単調性は、小さい数項が大きい数項に属すと言う。帰納は**大きい**ほうの添字に対して行い、各ステップが構文的な後続になるようにして、添字の算術を一切現れさせない。ステップの場合は自然数の三分律によって「真に小さい添字か等しい添字か」に分かれ、それぞれ後続の所属事実が解決する。基底の場合は空虚である。すると単射性が従う。異なる添字の符号が一致すれば、単調性がある数項をそれ自身の内に置くことになり、所属の反射なし性がこれを禁じる。
-<!--/-->
-
-<!--en-->
-The stepping stone `#⊆suc`{.Agda} says that any member of `# n`{.Agda} is also a member of the next numeral; it is exactly the successor fact that a member of a set belongs to that set's successor. In the base case of `#mono`{.Agda} there is nothing to prove, since no index is strictly below zero and the hypothesis `m < 0`{.Agda} is refuted outright.
-<!--zh-->
-垫脚石 `#⊆suc`{.Agda} 说：`# n`{.Agda} 的任何元素也是下一个数码的元素；这正是「集合的元素属于该集合的后继」这条后继事实。`#mono`{.Agda} 的基例无事可证，因为没有序号严格小于零，假设 `m < 0`{.Agda} 被直接驳倒。
-<!--ja-->
-足場となる `#⊆suc`{.Agda} は、`# n`{.Agda} の任意の元が次の数項の元でもあることを述べる。これは「集合の元はその後続に属する」という後続の事実そのものである。`#mono`{.Agda} の基底の場合は証明すべきことがない。ゼロより真に小さい添字は存在せず、仮定 `m < 0`{.Agda} はそのまま反証される。
-<!--/-->
-
-```agda
-#⊆suc : (n : ℕ) {x : S} → ⟨ x ∈ˢ (# n) ⟩ → ⟨ x ∈ˢ (# (suc n)) ⟩
-#⊆suc n {x} = ∈sucV-inl {A = # n} {x = x}
-
-#mono : (m n : ℕ) → m < n → ⟨ (# m) ∈ˢ (# n) ⟩
-#mono m 0    m<0    = ⊥₀-rec (¬-<-zero m<0)
 #mono m (suc n) m<sucn = ⊎-rec
-```
-
-<!--en-->
-In the successor step, `<-split`{.Agda} merely says `m < suc n`{.Agda} splits into `m < n`{.Agda} or `m ≡ n`{.Agda}. In the first branch the induction hypothesis gives `# m ∈ # n`{.Agda}, and `#⊆suc`{.Agda} promotes it into the successor. In the second branch the two numerals coincide, and a set belongs to its own successor, so transporting along the reversal of `m ≡ n`{.Agda} turns the membership `# n ∈ # (suc n)`{.Agda} into the one wanted.
-<!--zh-->
-在后继一步，`<-split`{.Agda} 只是说 `m < suc n`{.Agda} 分裂为 `m < n`{.Agda} 或 `m ≡ n`{.Agda}。第一支中归纳假设给出 `# m ∈ # n`{.Agda}，再由 `#⊆suc`{.Agda} 提升到后继。第二支中两个数码重合，而一个集合属于它自己的后继，于是沿 `m ≡ n`{.Agda} 的逆向传输把成员关系 `# n ∈ # (suc n)`{.Agda} 变成所要的那一个。
-<!--ja-->
-後続のステップでは、`<-split`{.Agda} は `m < suc n`{.Agda} が `m < n`{.Agda} か `m ≡ n`{.Agda} に分かれると言うだけである。第 1 の枝では帰納仮定が `# m ∈ # n`{.Agda} を与え、`#⊆suc`{.Agda} がそれを後続へ持ち上げる。第 2 の枝では 2 つの数項が一致しており、集合は自分自身の後続に属するので、`m ≡ n`{.Agda} の逆向きの輸送によって所属 `# n ∈ # (suc n)`{.Agda} が求めるものに変わる。
-<!--/-->
-
-```agda
-  (λ m<n → #⊆suc n (#mono m n m<n))
-  (λ m≡n → subst (λ M → ⟨ (# M) ∈ˢ (# (suc n)) ⟩) (sym m≡n) (self∈sucV (# n)))
+  (λ m<n → ∈sucV-inl (#mono m n m<n))
+  (λ m≡n → subst (λ M → # M ∈ᵗ # suc n) (sym m≡n) (self∈sucV (# n)))
   (<-split m<sucn)
 ```
 
 <!--en-->
-Injectivity follows by trichotomy on the indices. Equal indices are the conclusion. If `m < n`{.Agda}, monotonicity gives `# m ∈ # n`{.Agda}, and the assumed equation `# m ≡ # n`{.Agda} transports this membership into `# n ∈ # n`{.Agda}, which membership irreflexivity forbids. The remaining case `n < m`{.Agda} is the mirror image, with the transport run in the other direction.
-<!--zh-->
-单射性由序号上的三歧得出。序号相等即是结论。若 `m < n`{.Agda}，单调性给出 `# m ∈ # n`{.Agda}，而假设的等式 `# m ≡ # n`{.Agda} 把这个成员关系传输为 `# n ∈ # n`{.Agda}，这与成员关系的无自环性矛盾。剩下的情形 `n < m`{.Agda} 是镜像，传输沿另一方向进行。
-<!--ja-->
-単射性は添字の三分律から従う。添字が等しければそれが結論である。`m < n`{.Agda} なら単調性から `# m ∈ # n`{.Agda} が得られ、仮定の等式 `# m ≡ # n`{.Agda} がこの所属を `# n ∈ # n`{.Agda} へ輸送するが、所属の反射なし性がこれを禁じる。残りの `n < m`{.Agda} の場合は鏡像で、輸送は逆向きに行われる。
-<!--/-->
+**Lemma** (`#-inj`{.Agda}) The numerals of distinct indices are distinct sets.
 
-<!--en-->
-The strictly-smaller case is the instructive one. The membership `# m ∈ # n`{.Agda} speaks about the numeral `# m`{.Agda}; rewriting its type along `# m ≡ # n`{.Agda} replaces that set by `# n`{.Agda} everywhere, producing an inhabitant of `# n ∈ # n`{.Agda}. Irreflexivity of membership consumes this inhabitant into an element of the empty type, so the case cannot arise.
+**Proof** Compare `m`{.Agda} and `n`{.Agda} by trichotomy. If they are equal, there is nothing to prove. If `m < n`{.Agda}, monotonicity gives `# m ∈ᵗ # n`{.Agda}, and transporting along `#m≡#n`{.Agda} gives `# n ∈ᵗ # n`{.Agda}, which `∈-irrefl`{.Agda} refutes. The case `n < m`{.Agda} is symmetric. Thus in every case that is not an equality we reach a contradiction.
 <!--zh-->
-严格更小的情形最具启发性。成员关系 `# m ∈ # n`{.Agda} 说的是数码 `# m`{.Agda}；沿 `# m ≡ # n`{.Agda} 对其类型作重写后，那个集合处处被替换为 `# n`{.Agda}，得到 `# n ∈ # n`{.Agda} 的一个元素。成员关系的无自环性把这个元素消去为空类型的元素，所以这种情形不可能出现。
+**引理** (`#-inj`{.Agda}) 序号相异的数码是相异的集合。
+
+**证明** 用三分律比较 `m`{.Agda} 与 `n`{.Agda}。若二者相等，无需证明。若 `m < n`{.Agda}，单调性给出 `# m ∈ᵗ # n`{.Agda}，沿 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}，这被 `∈-irrefl`{.Agda} 反驳。情形 `n < m`{.Agda} 对称。因此凡不是相等的情形都导出矛盾。
 <!--ja-->
-真に小さい場合が示唆的である。所属 `# m ∈ # n`{.Agda} は数項 `# m`{.Agda} について述べているが、`# m ≡ # n`{.Agda} に沿ってその型を書き換えると、その集合は至る所 `# n`{.Agda} に置き換えられ、`# n ∈ # n`{.Agda} の要素が得られる。所属の反射なし性はこの要素を空型の元へと送るので、この場合は生じえない。
+**補題** (`#-inj`{.Agda}) 添字の異なる数項は異なる集合である。
+
+**証明** `m`{.Agda} と `n`{.Agda} を三分律で比べる。等しければ示すことはない。`m < n`{.Agda} なら、単調性が `# m ∈ᵗ # n`{.Agda} を与え、`#m≡#n`{.Agda} に沿って輸送すると `# n ∈ᵗ # n`{.Agda} となり、`∈-irrefl`{.Agda} がこれを反駁する。`n < m`{.Agda} の場合も対称である。したがって等しくないどの場合も矛盾に至る。
 <!--/-->
 
 ```agda
 #-inj : (m n : ℕ) → # m ≡ # n → m ≡ n
 #-inj m n #m≡#n with m ≟ n
 ... | eq m≡n = m≡n
-... | lt m<n = ⊥₀-rec (∈-irrefl (# n)
-      (subst (λ z → ⟨ z ∈ˢ (# n) ⟩) #m≡#n (#mono m n m<n)))
+... | lt m<n = ⊥₀-rec (∈-irrefl (# n) (subst (_∈ᵗ # n) #m≡#n (#mono m n m<n)))
+... | gt n<m = ⊥₀-rec (∈-irrefl (# m) (subst (_∈ᵗ # m) (sym #m≡#n) (#mono n m n<m)))
 ```
 
 <!--en-->
-The greater case is identical with the roles of `m` and `n` exchanged: monotonicity puts `# n`{.Agda} inside `# m`{.Agda}, the equation transports in the opposite direction, and irreflexivity of `# m`{.Agda} refutes it. The variant `#-inj′`{.Agda} packages the same statement with the indices implicit, which is the shape the coding interface consumes.
+**Lemma** (`#-inj′`{.Agda}) The generic coding takes the injectivity of the numerals with implicit arguments, so we restate `#-inj`{.Agda} in that form.
 <!--zh-->
-更大的情形完全相同，只是交换 `m` 与 `n` 的角色：单调性把 `# n`{.Agda} 放进 `# m`{.Agda}，等式沿反方向传输，而 `# m`{.Agda} 的无自环性将它驳倒。变体 `#-inj′`{.Agda} 把同一个命题包装成序号隐式的形式，这正是编码接口所消耗的形状。
+**引理** (`#-inj′`{.Agda}) 通用编码以隐式参数的形式接收数码的单射性，所以我们把 `#-inj`{.Agda} 改写成这种形式。
 <!--ja-->
-大きい場合は `m` と `n` の役割を入れ替えただけでまったく同じである。単調性が `# n`{.Agda} を `# m`{.Agda} の内に置き、等式が逆向きに輸送し、`# m`{.Agda} の反射なし性がこれを反証する。変種 `#-inj′`{.Agda} は同じ主張を添字を暗黙にした形でまとめたもので、符号化インターフェースが消費するのはこの形である。
+**補題** (`#-inj′`{.Agda}) 一般的な符号化は数項の単射性を暗黙引数の形で受け取るので、`#-inj`{.Agda} をその形に言い換える。
 <!--/-->
 
 ```agda
-... | gt n<m = ⊥₀-rec (∈-irrefl (# m)
-      (subst (λ z → ⟨ z ∈ˢ (# m) ⟩) (sym #m≡#n) (#mono n m n<m)))
-
 #-inj′ : ∀ {m n} → # m ≡ # n → m ≡ n
 #-inj′ {m} {n} = #-inj m n
 ```
 
 <!--en-->
-## Kuratowski pairing
+## Kuratowski pairs
 
-The second injective alphabet is the Kuratowski pair: the code of `a` and `b` is the set whose members are the singleton `⁅ a ⁆s`{.Agda} and the unordered pair `⁅ a , b ⁆`{.Agda}. Note the distinction between the outer ordered pair, which records order, and its inner unordered pair, which does not. Injectivity means both components are recoverable from the code, and this recovery is driven entirely by the classification specifications: membership in a singleton is equality to its element, and membership in an unordered pair merely means equality to one of the two.
+The injective pairing is Kuratowski's: the pair of `a`{.Agda} and `b`{.Agda} is the set whose members are the singleton of `a`{.Agda} and the unordered pair of `a`{.Agda} and `b`{.Agda}. The first component is read off the singleton, and the second component off the unordered pair. We prepare four facts about singletons and unordered pairs in a private block.
+
+**Lemma** (`inl∈⁅,⁆`{.Agda}) An element equal to the first entry belongs to the pair, by `pair←`{.Agda} at the left alternative.
 <!--zh-->
-## Kuratowski 配对
+## Kuratowski 对
 
-第二个单射字母表是 Kuratowski 对：`a` 与 `b` 的码是以单点集 `⁅ a ⁆s`{.Agda} 与无序对 `⁅ a , b ⁆`{.Agda} 为元素的那个集合。注意区分记录了次序的外层有序对与不记录次序的内层无序对。单射性意为两个分量都能从码中还原，而这种还原完全由分类规格驱动：属于单点集等于等于其唯一的元素，属于无序对仅仅意味着等于两个分量之一。
+单射的配对采用 Kuratowski 的做法：`a`{.Agda} 与 `b`{.Agda} 的对，是以 `a`{.Agda} 的单元素集和 `a`{.Agda}、`b`{.Agda} 的无序对为成员的那个集合。第一分量从单元素集读出，第二分量从无序对读出。我们在一个私有块中准备关于单元素集与无序对的四个事实。
+
+**引理** (`inl∈⁅,⁆`{.Agda}) 等于第一项的元素属于这个对：对左选项用 `pair←`{.Agda}。
 <!--ja-->
-## Kuratowski 対
+## Kuratowski の順序対
 
-2 番目の単射な字母は Kuratowski 対である。`a` と `b` の符号は、一元集合 `⁅ a ⁆s`{.Agda} と非順序対 `⁅ a , b ⁆`{.Agda} を元として持つ集合である。順序を記録する外側の順序対と、順序を記録しない内側の非順序対を区別してほしい。単射性とは両成分が符号から復元できることであり、この復元は完全に分類仕様によって進められる。一元集合への所属はその唯一の元に等しいことであり、非順序対への所属は切り詰められた意味で 2 つの成分のどちらかに等しいことにすぎない。
-<!--/-->
+単射な対は Kuratowski による。`a`{.Agda} と `b`{.Agda} の対とは、`a`{.Agda} の一元集合と `a`{.Agda}、`b`{.Agda} の非順序対とを成員とする集合である。第一成分は一元集合から、第二成分は非順序対から読み取る。一元集合と非順序対についての四つの事実を、private ブロックで用意する。
 
-<!--en-->
-The singleton classification is named once in both directions. `∈singl`{.Agda} says a member of `⁅ a ⁆s`{.Agda} must equal `a`{.Agda}, and `singl∈`{.Agda} says equality suffices to belong. Both are projections of the same classification record for the singleton package.
-<!--zh-->
-单点集分类在两个方向上各命名一次。`∈singl`{.Agda} 说 `⁅ a ⁆s`{.Agda} 的元素必等于 `a`{.Agda}，`singl∈`{.Agda} 说等式足以保证属于。二者都是单点集包同一分类记录的投影。
-<!--ja-->
-一元集合の分類は両方向に一度だけ名前を与えられる。`∈singl`{.Agda} は `⁅ a ⁆s`{.Agda} の元が `a`{.Agda} と等しいことを、`singl∈`{.Agda} は等しければ属することを述べる。どちらも一元集合パッケージの同じ分類レコードの射影である。
+**補題** (`inl∈⁅,⁆`{.Agda}) 第一項に等しい要素は対に属する。左の選択肢に `pair←`{.Agda} を使えばよい。
 <!--/-->
 
 ```agda
 private
-  ∈singl : {a x : S} → ⟨ x ∈ₛ ⁅ a ⁆s ⟩ → x ≡ a
-  ∈singl {a} {x} = SetPackage.classification (SingletonPackage a) x .fst
-
-  singl∈ : {a x : S} → x ≡ a → ⟨ x ∈ₛ ⁅ a ⁆s ⟩
-  singl∈ {a} {x} = SetPackage.classification (SingletonPackage a) x .snd
+  inl∈⁅,⁆ : {a b x : V♯} → x ≡ a → x ∈ᵗ ⁅ a , b ⁆
+  inl∈⁅,⁆ e = pair← ∣ inl e ∣♯
 ```
 
 <!--en-->
-For unordered pairs, the classification has the shape of a truncated disjunction: a member of `⁅ a , b ⁆`{.Agda} is, merely, equal to `a` or to `b`. The two introduction lemmas supply the left and right disjuncts as truncated witnesses, so membership can be produced from either equality without choosing anything.
+**Lemma** (`inr∈⁅,⁆`{.Agda}) An element equal to the second entry belongs to the pair, by `pair←`{.Agda} at the right alternative.
 <!--zh-->
-对无序对，分类呈截断析取的形状：`⁅ a , b ⁆`{.Agda} 的元素仅仅等于 `a` 或等于 `b`。两条引入引理分别以截断的见证提供左右析取支，于是任一等式都能产生元素，而无需选择任何东西。
+**引理** (`inr∈⁅,⁆`{.Agda}) 等于第二项的元素属于这个对：对右选项用 `pair←`{.Agda}。
 <!--ja-->
-非順序対については、分類は切り詰められた選言の形を持つ。`⁅ a , b ⁆`{.Agda} の元は、切り詰められた意味で `a` に等しいか `b` に等しい。2 つの導入補題は左右の選言支を切り詰められた証拠として供給するので、いずれかの等式から何も選ばずに所属を作れる。
+**補題** (`inr∈⁅,⁆`{.Agda}) 第二項に等しい要素は対に属する。右の選択肢に `pair←`{.Agda} を使えばよい。
 <!--/-->
 
 ```agda
-  self∈singl : (a : S) → ⟨ a ∈ₛ ⁅ a ⁆s ⟩
-  self∈singl a = singl∈ refl
-
-  inl∈⁅,⁆ : {a b x : S} → x ≡ a → ⟨ x ∈ₛ ⁅ a , b ⁆ ⟩
-  inl∈⁅,⁆ {a} {b} {x} e = pairing-ax a b x .snd ∣ inl e ∣₁
-
-  inr∈⁅,⁆ : {a b x : S} → x ≡ b → ⟨ x ∈ₛ ⁅ a , b ⁆ ⟩
+  inr∈⁅,⁆ : {a b x : V♯} → x ≡ b → x ∈ᵗ ⁅ a , b ⁆
+  inr∈⁅,⁆ e = pair← ∣ inr e ∣♯
 ```
 
 <!--en-->
-A singleton determines its element: if `⁅ a ⁆s ≡ ⁅ c ⁆s`{.Agda}, transport the membership `a ∈ ⁅ a ⁆s`{.Agda} along this path and classify the result; it must equal `c`{.Agda}. The elimination is into the path proposition `a ≡ c`{.Agda}, which is allowed since `V`{.Agda} is an h-set.
+**Lemma** (`singl-inj`{.Agda}) Singletons determine their element. The set `a`{.Agda} belongs to `⁅ a ⁆s`{.Agda} by `singl←`{.Agda}, hence to `⁅ c ⁆s`{.Agda} after transport along `q`{.Agda}, and `singl→`{.Agda} turns this membership into `a ≡ c`{.Agda}.
 <!--zh-->
-单点集决定其元素：若 `⁅ a ⁆s ≡ ⁅ c ⁆s`{.Agda}，沿这条路径传输成员关系 `a ∈ ⁅ a ⁆s`{.Agda} 并对结果分类，结果必等于 `c`{.Agda}。消去指向路径命题 `a ≡ c`{.Agda}，由于 `V`{.Agda} 是 h-集合，这是允许的。
+**引理** (`singl-inj`{.Agda}) 单元素集确定它的元素。集合 `a`{.Agda} 由 `singl←`{.Agda} 属于 `⁅ a ⁆s`{.Agda}，沿 `q`{.Agda} 传输后属于 `⁅ c ⁆s`{.Agda}，再由 `singl→`{.Agda} 把这个成员关系变成 `a ≡ c`{.Agda}。
 <!--ja-->
-一元集合はその元を決定する。`⁅ a ⁆s ≡ ⁅ c ⁆s`{.Agda} なら、所属 `a ∈ ⁅ a ⁆s`{.Agda} をこのパスに沿って輸送し、結果を分類すれば、それは `c`{.Agda} と等しくなければならない。消去はパス命題 `a ≡ c`{.Agda} へ向かい、`V`{.Agda} が h-集合なのでこれは許される。
+**補題** (`singl-inj`{.Agda}) 一元集合はその要素を決定する。集合 `a`{.Agda} は `singl←`{.Agda} により `⁅ a ⁆s`{.Agda} に属し、`q`{.Agda} に沿った輸送の後は `⁅ c ⁆s`{.Agda} に属する。`singl→`{.Agda} がこの帰属関係を `a ≡ c`{.Agda} に変える。
 <!--/-->
 
 ```agda
-  inr∈⁅,⁆ {a} {b} {x} e = pairing-ax a b x .snd ∣ inr e ∣₁
-
-  mem⁅,⁆ : {a b x : S} → ⟨ x ∈ₛ ⁅ a , b ⁆ ⟩ → ∥ (x ≡ a) ⊎ (x ≡ b) ∥₁
-  mem⁅,⁆ {a} {b} {x} = pairing-ax a b x .fst
-
-  singl-inj : {a c : S} → ⁅ a ⁆s ≡ ⁅ c ⁆s → a ≡ c
-  singl-inj {a} {c} q = ∈singl (subst (λ s → ⟨ a ∈ₛ s ⟩) q (self∈singl a))
+  singl-inj : {a c : V♯} → ⁅ a ⁆s ≡ ⁅ c ⁆s → a ≡ c
+  singl-inj {a} q = singl→ (subst (a ∈ᵗ_) q (singl← refl))
 ```
 
 <!--en-->
-A singleton that happens to equal an unordered pair forces both components down to its element. Each component belongs to the unordered pair merely, so transporting the membership across `sym q` and classifying yields a path from that component to `a`{.Agda}; both eliminations target the pair of path propositions `(c ≡ a) × (d ≡ a)`{.Agda}. This degenerate comparison is exactly the hard case of pair injectivity below.
+**Lemma** (`singl≡pair`{.Agda}) If a singleton `⁅ a ⁆s`{.Agda} equals a pair `⁅ c , d ⁆`{.Agda}, then both entries equal `a`{.Agda}. Indeed `c`{.Agda} and `d`{.Agda} belong to `⁅ c , d ⁆`{.Agda}, hence to `⁅ a ⁆s`{.Agda} after transport along the reversed equation, and `singl→`{.Agda} identifies each with `a`{.Agda}.
 <!--zh-->
-若一个单点集恰好等于某个无序对，则无序对的两个分量都被压到该单点集的元素。每个分量仅仅属于该无序对，于是沿 `sym q` 传输其成员关系再分类，得到从该分量到 `a`{.Agda} 的路径；两个消去都指向路径命题的对 `(c ≡ a) × (d ≡ a)`{.Agda}。这个退化比较正是下文配对单射性的难处所在。
+**引理** (`singl≡pair`{.Agda}) 若单元素集 `⁅ a ⁆s`{.Agda} 等于对 `⁅ c , d ⁆`{.Agda}，则两项都等于 `a`{.Agda}。事实上，`c`{.Agda} 与 `d`{.Agda} 属于 `⁅ c , d ⁆`{.Agda}，沿反转的等式传输后属于 `⁅ a ⁆s`{.Agda}，`singl→`{.Agda} 再把它们各自等同于 `a`{.Agda}。
 <!--ja-->
-一元集合がたまたま非順序対と等しいときは、非順序対の両成分がその一元集合の元へ押し下げられる。各成分は切り詰められた意味でその非順序対に属するので、所属を `sym q` の向きに輸送して分類すると、その成分から `a`{.Agda} へのパスが得られる。どちらの消去もパス命題の組 `(c ≡ a) × (d ≡ a)`{.Agda} をターゲットにする。この退化的な比較こそ、後の対の単射性の難所である。
+**補題** (`singl≡pair`{.Agda}) 一元集合 `⁅ a ⁆s`{.Agda} が対 `⁅ c , d ⁆`{.Agda} に等しければ、両方の項が `a`{.Agda} に等しい。実際、`c`{.Agda} と `d`{.Agda} は `⁅ c , d ⁆`{.Agda} に属し、反転した等式に沿って輸送すると `⁅ a ⁆s`{.Agda} に属し、`singl→`{.Agda} がそれぞれを `a`{.Agda} と同一視する。
 <!--/-->
 
 ```agda
-  singl≡pair : {a c d : S} → ⁅ a ⁆s ≡ ⁅ c , d ⁆ → (c ≡ a) × (d ≡ a)
+  singl≡pair : {a c d : V♯} → ⁅ a ⁆s ≡ ⁅ c , d ⁆ → (c ≡ a) × (d ≡ a)
   singl≡pair {a} {c} {d} q =
-      ∈singl (subst (λ s → ⟨ c ∈ₛ s ⟩) (sym q) (inl∈⁅,⁆ {a = c} {b = d} refl))
-    , ∈singl (subst (λ s → ⟨ d ∈ₛ s ⟩) (sym q) (inr∈⁅,⁆ {a = c} {b = d} refl))
+      singl→ (subst (c ∈ᵗ_) (sym q) (inl∈⁅,⁆ {a = c} {b = d} refl))
+    , singl→ (subst (d ∈ᵗ_) (sym q) (inr∈⁅,⁆ {a = c} {b = d} refl))
 ```
 
 <!--en-->
-The injectivity proof of the pair is now assembled from the four comparison lemmas. Given `p : pr a b ≡ pr c d`{.Agda}, the singleton part of the code is a member of both sides, so transporting its membership forward along `p` and classifying yields, merely, `⁅ a ⁆s ≡ ⁅ c ⁆s` or `⁅ a ⁆s ≡ ⁅ c , d ⁆`; the first disjunct gives `a ≡ c` immediately and the second through the reversal of `singl≡pair`. The unordered-pair part is harder because its membership alone may not determine the second component: when the code collapses, `⁅ a , b ⁆`{.Agda} has matched a singleton on the left or the right, and knowing which side it matched is not enough. So two truncated records are kept, one transported forward along `p` from membership of `⁅ a , b ⁆`{.Agda} in `pr a b`{.Agda}, and one transported backward along the reversal of `p` from membership of `⁅ c , d ⁆`{.Agda} in `pr c d`{.Agda}. The backward record supplies exactly the information the degenerate branches lack, and under the temporary hypothesis `a ≡ b`{.Agda}, the case where the whole code collapses to a singleton of singletons, it converts a recovered `a ≡ b`{.Agda} into `d ≡ b`{.Agda}. Every elimination of a truncated disjunction in this proof targets a proposition built from paths in the h-set `V`{.Agda}, so no witness is ever chosen.
+**Construction** (`pr`{.Agda}) The Kuratowski pair of `a`{.Agda} and `b`{.Agda} is `⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}.
 <!--zh-->
-配对的单射性证明现在由四条比较引理组装而成。给定 `p : pr a b ≡ pr c d`{.Agda}，码的单点集部分同时属于两侧，于是沿 `p` 向前传输其成员关系再分类，仅仅得到 `⁅ a ⁆s ≡ ⁅ c ⁆s` 或 `⁅ a ⁆s ≡ ⁅ c , d ⁆`；第一支立即给出 `a ≡ c`，第二支经 `singl≡pair` 的逆向给出。无序对部分更难，因为仅凭其成员关系未必能确定第二分量：当码退化时，`⁅ a , b ⁆`{.Agda} 在左或右与一个单点集相配，而知道它配的是哪一侧并不够。于是保留两条截断记录：一条是 `⁅ a , b ⁆`{.Agda} 在 `pr a b`{.Agda} 中的成员关系沿 `p` 向前传输所得，另一条是 `⁅ c , d ⁆`{.Agda} 在 `pr c d`{.Agda} 中的成员关系沿 `p` 的逆向传输所得。向后那条记录恰好补上退化分支所缺的信息；在临时假设 `a ≡ b`{.Agda} 之下，即整个码退化为「单点集的单点集」的情形，它把还原出的 `a ≡ b`{.Agda} 转换为 `d ≡ b`{.Agda}。本证明中对截断析取的每次消去都指向由 h-集合 `V`{.Agda} 中路径构成的命题，因此从不选出任何见证。
+**构造** (`pr`{.Agda}) `a`{.Agda} 与 `b`{.Agda} 的 Kuratowski 对是 `⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}。
 <!--ja-->
-対の単射性の証明は、4 つの比較補題から組み上げられる。`p : pr a b ≡ pr c d`{.Agda} が与えられると、符号の一元集合の部分は両側に属するので、その所属を `p` に沿って前向きに輸送して分類すれば、切り詰められた意味で `⁅ a ⁆s ≡ ⁅ c ⁆s` か `⁅ a ⁆s ≡ ⁅ c , d ⁆` が得られる。第 1 の選言支は直ちに `a ≡ c` を与え、第 2 の選言支は `singl≡pair` の逆向きを通して与える。非順序対の部分はより難しく、所属だけでは第 2 成分が決まらないことがある。符号が潰れるとき、`⁅ a , b ⁆`{.Agda} は左か右で一元集合と一致するが、どちら側と一致したかを知るだけでは足りない。そこで 2 つの切り詰められた記録を取っておく。1 つは `⁅ a , b ⁆`{.Agda} が `pr a b`{.Agda} に属することから `p` に沿って前向きに輸送したもの、もう 1 つは `⁅ c , d ⁆`{.Agda} が `pr c d`{.Agda} に属することから `p` の逆向きに輸送したものである。後ろ向きの記録が、退化した枝に欠ける情報をまさに補う。一時的な仮定 `a ≡ b`{.Agda} のもと、すなわち符号全体が一元集合の一元集合に潰れる場合には、復元した `a ≡ b`{.Agda} を `d ≡ b`{.Agda} に変換する。この証明での切り詰められた選言の消去はすべて、h-集合 `V`{.Agda} のパスからできる命題をターゲットにするので、証拠が選び出されることはない。
-<!--/-->
-
-<!--en-->
-The code `pr a b`{.Agda} is the unordered pair whose two members are the singleton `⁅ a ⁆s`{.Agda} and the unordered pair `⁅ a , b ⁆`{.Agda}. The outer expression is the ordered Kuratowski code, and it should not be confused with its second ingredient: the inner `⁅ a , b ⁆`{.Agda} records no order, the whole code does. Injectivity is the claim that an equality of codes `pr a b ≡ pr c d` determines both inputs, that is, it yields paths `a ≡ c` and `b ≡ d`.
-<!--zh-->
-码 `pr a b`{.Agda} 是以单点集 `⁅ a ⁆s`{.Agda} 与无序对 `⁅ a , b ⁆`{.Agda} 为两个元素的无序对。外层表达式是有序的 Kuratowski 码，不要与它的第二个原料混淆：内层的 `⁅ a , b ⁆`{.Agda} 不记录次序，记录次序的是整个码。单射性是说码的等式 `pr a b ≡ pr c d` 决定两个输入，即给出路径 `a ≡ c` 与 `b ≡ d`。
-<!--ja-->
-符号 `pr a b`{.Agda} は、一元集合 `⁅ a ⁆s`{.Agda} と非順序対 `⁅ a , b ⁆`{.Agda} を 2 つの元として持つ非順序対である。外側の式が順序を記録する Kuratowski 符号であり、その 2 番目の材料である内側の `⁅ a , b ⁆`{.Agda} と混同しないでほしい。内側は順序を記録せず、順序を記録するのは符号全体である。単射性とは、符号の等式 `pr a b ≡ pr c d` が両方の入力を決定する、つまりパス `a ≡ c` と `b ≡ d` を与えるという主張である。
+**構成** (`pr`{.Agda}) `a`{.Agda} と `b`{.Agda} の Kuratowski 対は `⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda} である。
 <!--/-->
 
 ```agda
-pr : S → S → S
+pr : V♯ → V♯ → V♯
 pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆
+```
 
+<!--en-->
+**Lemma** (`pr-inj`{.Agda}) Equal pairs have equal components.
+
+**Proof** Both components are paths of the hierarchy, whose type `Path♯`{.Agda} is a null proposition by `nullPath`{.Agda}. We may therefore eliminate the sheaf existentials of `pair→`{.Agda} with `rec♯`{.Agda}, and every case analysis below is such an elimination. We prove `a ≡ c`{.Agda} first.
+<!--zh-->
+**引理** (`pr-inj`{.Agda}) 相等的对有相等的分量。
+
+**证明** 两个分量都是累积层级中的路径，其类型 `Path♯`{.Agda} 由 `nullPath`{.Agda} 是零化命题。因此我们可以用 `rec♯`{.Agda} 消去 `pair→`{.Agda} 给出的层化存在量化，下面的每个分情形都是这样的消去。我们先证 `a ≡ c`{.Agda}。
+<!--ja-->
+**補題** (`pr-inj`{.Agda}) 等しい対は等しい成分をもつ。
+
+**証明** 二つの成分はどちらも階層のパスであり、その型 `Path♯`{.Agda} は `nullPath`{.Agda} により零化命題である。したがって `pair→`{.Agda} が与える層化存在量化は `rec♯`{.Agda} で除去でき、以下の場合分けはすべてその除去である。まず `a ≡ c`{.Agda} を示す。
+<!--/-->
+
+```agda
 pr-inj : ∀ {a b c d} → pr a b ≡ pr c d → (a ≡ c) × (b ≡ d)
 pr-inj {a} {b} {c} {d} p = a≡c , b≡d
   where
-```
-
-<!--en-->
-First component. The singleton part `⁅ a ⁆s`{.Agda} belongs to `pr a b`{.Agda} by its right disjunct. Transporting this membership along `p` and classifying gives, merely, `⁅ a ⁆s ≡ ⁅ c ⁆s` or `⁅ a ⁆s ≡ ⁅ c , d ⁆` (this is `H₁`). In the first disjunct `singl-inj` yields `a ≡ c` directly. In the second, the comparison `singl≡pair` forces `c ≡ a`, and its reversal is what is wanted. The truncated disjunction is eliminated into the path proposition `a ≡ c`{.Agda}, which is permitted since `V`{.Agda} is an h-set.
-<!--zh-->
-第一分量。单点集部分 `⁅ a ⁆s` 经其右析取支属于 `pr a b`{.Agda}。把这个成员关系沿 `p` 传输再分类，仅仅得到 `⁅ a ⁆s ≡ ⁅ c ⁆s` 或 `⁅ a ⁆s ≡ ⁅ c , d ⁆` (这就是 `H₁`)。第一支由 `singl-inj` 直接给出 `a ≡ c`。第二支中比较 `singl≡pair` 迫使 `c ≡ a`，取其逆向即所求。截断析取消去到路径命题 `a ≡ c`{.Agda}，由于 `V`{.Agda} 是 h-集合，这是允许的。
-<!--ja-->
-第 1 成分。一元集合の部分 `⁅ a ⁆s` は右の選言支によって `pr a b`{.Agda} に属するので、この所属を `p` に沿って輸送して分類すると、切り詰められた意味で `⁅ a ⁆s ≡ ⁅ c ⁆s` か `⁅ a ⁆s ≡ ⁅ c , d ⁆` が得られる (これが `H₁` である)。第 1 の選言支では `singl-inj` が直接 `a ≡ c` を与える。第 2 の選言支では比較 `singl≡pair` が `c ≡ a` を強制し、その逆向きが求めるものである。切り詰められた選言はパス命題 `a ≡ c`{.Agda} へ消去され、`V`{.Agda} が h-集合なのでこれは許される。
-<!--/-->
-
-```agda
-  H₁ : ∥ (⁅ a ⁆s ≡ ⁅ c ⁆s) ⊎ (⁅ a ⁆s ≡ ⁅ c , d ⁆) ∥₁
-  H₁ = mem⁅,⁆ (subst (λ s → ⟨ ⁅ a ⁆s ∈ₛ s ⟩) p (inl∈⁅,⁆ {b = ⁅ a , b ⁆} refl))
-
   a≡c : a ≡ c
-  a≡c = rec₁ (setIsSet a c)
-    (⊎-rec singl-inj (λ e → sym (singl≡pair e .fst))) H₁
 ```
 
 <!--en-->
-Second component. Two truncated records are gathered. `H₂` comes from membership of the unordered-pair part in `pr a b`{.Agda}, transported forward along `p`: merely, `⁅ a , b ⁆`{.Agda} equals `⁅ c ⁆s` or `⁅ c , d ⁆`. `K` runs the same argument backwards, from membership of `⁅ c , d ⁆`{.Agda} in `pr c d`{.Agda} transported along `sym p`: merely, `⁅ c , d ⁆`{.Agda} equals `⁅ a ⁆s` or `⁅ a , b ⁆`. Both are needed because in the degenerate cases below each single record leaves a gap that only the other fills.
+The singleton `⁅ a ⁆s`{.Agda} belongs to `pr a b`{.Agda}, hence by `p`{.Agda} to `pr c d`{.Agda}. So it equals `⁅ c ⁆s`{.Agda} or `⁅ c , d ⁆`{.Agda}. The first case is `singl-inj`{.Agda}. In the second case `singl≡pair`{.Agda} gives `c ≡ a`{.Agda}, which we reverse.
 <!--zh-->
-第二分量。这里收集两条截断的记录。`H₂` 来自无序对部分在 `pr a b`{.Agda} 中的元素，沿 `p` 向前传输：仅仅有 `⁅ a , b ⁆`{.Agda} 等于 `⁅ c ⁆s` 或 `⁅ c , d ⁆`。`K` 把同一论证反向运行，从 `⁅ c , d ⁆`{.Agda} 在 `pr c d`{.Agda} 中的元素沿 `sym p` 传输得到：仅仅有 `⁅ c , d ⁆`{.Agda} 等于 `⁅ a ⁆s` 或 `⁅ a , b ⁆`。两者都需要：在下文的退化情形中，每条单独的记录都留有缺口，只有另一条能补上。
+单元素集 `⁅ a ⁆s`{.Agda} 属于 `pr a b`{.Agda}，因而由 `p`{.Agda} 属于 `pr c d`{.Agda}。所以它等于 `⁅ c ⁆s`{.Agda} 或 `⁅ c , d ⁆`{.Agda}。第一种情形是 `singl-inj`{.Agda}。第二种情形由 `singl≡pair`{.Agda} 得到 `c ≡ a`{.Agda}，再把它反转。
 <!--ja-->
-第 2 成分。ここでは切り詰められた 2 つの記録を集める。`H₂` は非順序対の部分が `pr a b`{.Agda} に属することから来ており、`p` に沿って前向きに輸送すると、切り詰められた意味で `⁅ a , b ⁆`{.Agda} が `⁅ c ⁆s` か `⁅ c , d ⁆` に等しいことが分かる。`K` は同じ議論を逆向きに実行し、`⁅ c , d ⁆`{.Agda} が `pr c d`{.Agda} に属することから `sym p` に沿って輸送して、切り詰められた意味で `⁅ c , d ⁆`{.Agda} が `⁅ a ⁆s` か `⁅ a , b ⁆` に等しいことを得る。両方が必要なのは、後述の退化した場合では、1 つの記録だけでは残る隙間をもう 1 つの記録しか埋められないからである。
+一元集合 `⁅ a ⁆s`{.Agda} は `pr a b`{.Agda} に属し、したがって `p`{.Agda} により `pr c d`{.Agda} に属する。よってそれは `⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。前者の場合は `singl-inj`{.Agda} である。後者の場合は `singl≡pair`{.Agda} が `c ≡ a`{.Agda} を与え、それを反転する。
 <!--/-->
 
 ```agda
-  H₂ : ∥ (⁅ a , b ⁆ ≡ ⁅ c ⁆s) ⊎ (⁅ a , b ⁆ ≡ ⁅ c , d ⁆) ∥₁
-  H₂ = mem⁅,⁆ (subst (λ s → ⟨ ⁅ a , b ⁆ ∈ₛ s ⟩) p (inr∈⁅,⁆ {a = ⁅ a ⁆s} refl))
+  a≡c = rec♯ (Path♯ a c) (nullPath a c) (⊎-rec singl-inj (λ e → sym (singl≡pair e .fst)))
+    (pair→ (subst (⁅ a ⁆s ∈ᵗ_) p (inl∈⁅,⁆ {b = ⁅ a , b ⁆} refl)))
+```
 
-  K : ∥ (⁅ c , d ⁆ ≡ ⁅ a ⁆s) ⊎ (⁅ c , d ⁆ ≡ ⁅ a , b ⁆) ∥₁
-  K = mem⁅,⁆ (subst (λ s → ⟨ ⁅ c , d ⁆ ∈ₛ s ⟩) (sym p) (inr∈⁅,⁆ {a = ⁅ c ⁆s} refl))
+<!--en-->
+The second components are harder, because a pair `⁅ a , a ⁆`{.Agda} collapses to a singleton. We first treat the degenerate case: if `a ≡ b`{.Agda}, then `d ≡ b`{.Agda}. The unordered pair `⁅ c , d ⁆`{.Agda} belongs to `pr c d`{.Agda}, hence to `pr a b`{.Agda}, so it equals `⁅ a ⁆s`{.Agda} or `⁅ a , b ⁆`{.Agda}. If it equals `⁅ a ⁆s`{.Agda}, then `d ≡ a`{.Agda} by `singl≡pair`{.Agda}, and `a ≡ b`{.Agda} finishes. If it equals `⁅ a , b ⁆`{.Agda}, then `d`{.Agda} belongs to `⁅ a , b ⁆`{.Agda}, so `d ≡ a`{.Agda} or `d ≡ b`{.Agda}, and the first alternative again uses `a ≡ b`{.Agda}.
+<!--zh-->
+第二分量更难，因为对 `⁅ a , a ⁆`{.Agda} 会坍缩成单元素集。我们先处理退化情形：若 `a ≡ b`{.Agda}，则 `d ≡ b`{.Agda}。无序对 `⁅ c , d ⁆`{.Agda} 属于 `pr c d`{.Agda}，因而属于 `pr a b`{.Agda}，所以它等于 `⁅ a ⁆s`{.Agda} 或 `⁅ a , b ⁆`{.Agda}。若它等于 `⁅ a ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `d ≡ a`{.Agda}，再由 `a ≡ b`{.Agda} 即得结论。若它等于 `⁅ a , b ⁆`{.Agda}，则 `d`{.Agda} 属于 `⁅ a , b ⁆`{.Agda}，于是 `d ≡ a`{.Agda} 或 `d ≡ b`{.Agda}，前一个选项同样用到 `a ≡ b`{.Agda}。
+<!--ja-->
+第二成分はより難しい。対 `⁅ a , a ⁆`{.Agda} は一元集合に潰れるからである。まず退化した場合を扱う。`a ≡ b`{.Agda} ならば `d ≡ b`{.Agda} である。非順序対 `⁅ c , d ⁆`{.Agda} は `pr c d`{.Agda} に属し、したがって `pr a b`{.Agda} に属するので、`⁅ a ⁆s`{.Agda} または `⁅ a , b ⁆`{.Agda} に等しい。`⁅ a ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `d ≡ a`{.Agda} となり、`a ≡ b`{.Agda} で結論が出る。`⁅ a , b ⁆`{.Agda} に等しければ、`d`{.Agda} は `⁅ a , b ⁆`{.Agda} に属し、`d ≡ a`{.Agda} または `d ≡ b`{.Agda} となる。前者の選択肢でも `a ≡ b`{.Agda} を使う。
+<!--/-->
 
+```agda
   d≡b-from-K : a ≡ b → d ≡ b
-```
-
-<!--en-->
-The helper `d≡b-from-K` handles the degenerate situation under the temporary hypothesis `a ≡ b`{.Agda}, where the two ingredients of the code coincide and `pr a b`{.Agda} collapses to the unordered pair `⁅ ⁅ a ⁆s , ⁅ a ⁆s ⁆`{.Agda}. Reading `K`: either `⁅ c , d ⁆`{.Agda} equals the singleton `⁅ a ⁆s`{.Agda}, whose classification forces `d ≡ a`, hence `d ≡ b`; or it equals `⁅ a , b ⁆`{.Agda}, in which case `d`{.Agda} is, merely, equal to `a` or to `b`, and both alternatives compose to `d ≡ b`. All eliminations land in the path proposition `d ≡ b`{.Agda}.
-<!--zh-->
-辅助引理 `d≡b-from-K` 在临时假设 `a ≡ b`{.Agda} 之下处理退化情形：码的两个原料重合，`pr a b`{.Agda} 退化为无序对 `⁅ ⁅ a ⁆s , ⁅ a ⁆s ⁆`{.Agda}。读 `K`：要么 `⁅ c , d ⁆`{.Agda} 等于单点集 `⁅ a ⁆s`{.Agda}，其分类迫使 `d ≡ a`，从而 `d ≡ b`；要么它等于 `⁅ a , b ⁆`{.Agda}，此时 `d`{.Agda} 仅仅等于 `a` 或 `b`，两种选择都能复合成 `d ≡ b`。所有消去都落入路径命题 `d ≡ b`{.Agda}。
-<!--ja-->
-補助補題 `d≡b-from-K` は、一時的な仮定 `a ≡ b`{.Agda} のもとで退化した状況を処理する。すなわち符号の 2 つの材料が一致し、`pr a b`{.Agda} が非順序対 `⁅ ⁅ a ⁆s , ⁅ a ⁆s ⁆`{.Agda} に退化する場合である。`K` を読むと、`⁅ c , d ⁆`{.Agda} が一元集合 `⁅ a ⁆s`{.Agda} と等しいなら、その分類から `d ≡ a`、したがって `d ≡ b` が得られる。`⁅ a , b ⁆`{.Agda} と等しいなら、`d`{.Agda} は切り詰められた意味で `a` か `b` に等しく、どちらの選択肢も合成して `d ≡ b` になる。すべての消去はパス命題 `d ≡ b`{.Agda} に着地する。
-<!--/-->
-
-```agda
-  d≡b-from-K a≡b = rec₁ (setIsSet d b)
+  d≡b-from-K a≡b = rec♯ (Path♯ d b) (nullPath d b)
     (⊎-rec
       (λ e → singl≡pair (sym e) .snd ∙ a≡b)
-      (λ e → rec₁ (setIsSet d b)
+      (λ e → rec♯ (Path♯ d b) (nullPath d b)
         (⊎-rec (λ d≡a → d≡a ∙ a≡b) (λ d≡b → d≡b))
+        (pair→ (subst (d ∈ᵗ_) e (inr∈⁅,⁆ {a = c} refl)))))
+    (pair→ (subst (⁅ c , d ⁆ ∈ᵗ_) (sym p) (inr∈⁅,⁆ {a = ⁅ c ⁆s} refl)))
 ```
 
 <!--en-->
-The main argument for `b ≡ d` runs through `H₂`. In its first disjunct, the inner unordered pair `⁅ a , b ⁆`{.Agda} equals the singleton `⁅ c ⁆s`{.Agda}; the comparison `singl≡pair` read backwards gives `b ≡ c`, and from `a ≡ c` and the reversal of `b ≡ c` the path `a ≡ b` follows, exactly the hypothesis the helper consumes. The helper then yields `d ≡ b`, whose reversal is the goal. This is where the backward record `K` enters: the helper is stated from `K`, so the forward classification alone does not reach this case.
+For the general case, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a b`{.Agda}, hence to `pr c d`{.Agda}, so it equals `⁅ c ⁆s`{.Agda} or `⁅ c , d ⁆`{.Agda}. If it equals `⁅ c ⁆s`{.Agda}, then `b ≡ c`{.Agda} by `singl≡pair`{.Agda}, so `a ≡ b`{.Agda} follows from `a ≡ c`{.Agda}, and the degenerate case gives `d ≡ b`{.Agda}. If it equals `⁅ c , d ⁆`{.Agda}, then `b`{.Agda} belongs to `⁅ c , d ⁆`{.Agda}, so `b ≡ c`{.Agda} or `b ≡ d`{.Agda}. The first alternative reduces to the degenerate case as before, and the second is the goal. Thus `b ≡ d`{.Agda} in every case.
 <!--zh-->
-`b ≡ d` 的主论证沿 `H₂` 进行。在其第一支中，内层无序对 `⁅ a , b ⁆`{.Agda} 等于单点集 `⁅ c ⁆s`{.Agda}；反向读取比较 `singl≡pair` 给出 `b ≡ c`，而由 `a ≡ c` 与 `b ≡ c` 的逆向复合得到路径 `a ≡ b`，恰好是辅助引理所消耗的假设。辅助引理随即给出 `d ≡ b`，取其逆向即目标。这正是反向记录 `K` 的用武之地：辅助引理以 `K` 为出发点，所以仅靠向前的分类到不了这个情形。
+一般情形：无序对 `⁅ a , b ⁆`{.Agda} 属于 `pr a b`{.Agda}，因而属于 `pr c d`{.Agda}，所以它等于 `⁅ c ⁆s`{.Agda} 或 `⁅ c , d ⁆`{.Agda}。若它等于 `⁅ c ⁆s`{.Agda}，则由 `singl≡pair`{.Agda} 得 `b ≡ c`{.Agda}，于是由 `a ≡ c`{.Agda} 得 `a ≡ b`{.Agda}，退化情形给出 `d ≡ b`{.Agda}。若它等于 `⁅ c , d ⁆`{.Agda}，则 `b`{.Agda} 属于 `⁅ c , d ⁆`{.Agda}，于是 `b ≡ c`{.Agda} 或 `b ≡ d`{.Agda}。前一个选项和之前一样化归为退化情形，后一个选项就是目标。因此在每种情形下都有 `b ≡ d`{.Agda}。
 <!--ja-->
-`b ≡ d` の主議論は `H₂` を通って進む。第 1 の選言支では、内側の非順序対 `⁅ a , b ⁆`{.Agda} が一元集合 `⁅ c ⁆s`{.Agda} と等しく、比較 `singl≡pair` を逆向きに読むと `b ≡ c` が得られる。`a ≡ c` と `b ≡ c` の逆向きの合成からパス `a ≡ b` が従い、これは補助補題が消費する仮定そのものである。補助補題は次に `d ≡ b` を与え、その逆向きが目標である。ここで後ろ向きの記録 `K` が効く。補助補題は `K` から述べられているので、前向きの分類だけではこの場合に届かない。
+一般の場合を扱う。非順序対 `⁅ a , b ⁆`{.Agda} は `pr a b`{.Agda} に属し、したがって `pr c d`{.Agda} に属するので、`⁅ c ⁆s`{.Agda} または `⁅ c , d ⁆`{.Agda} に等しい。`⁅ c ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} から `b ≡ c`{.Agda} となり、`a ≡ c`{.Agda} から `a ≡ b`{.Agda} が従い、退化した場合が `d ≡ b`{.Agda} を与える。`⁅ c , d ⁆`{.Agda} に等しければ、`b`{.Agda} は `⁅ c , d ⁆`{.Agda} に属し、`b ≡ c`{.Agda} または `b ≡ d`{.Agda} となる。前者の選択肢は先と同じく退化した場合に帰着し、後者が目標である。したがってどの場合も `b ≡ d`{.Agda} である。
 <!--/-->
 
 ```agda
-        (mem⁅,⁆ (subst (λ s → ⟨ d ∈ₛ s ⟩) e (inr∈⁅,⁆ {a = c} refl)))))
-    K
-
   b≡d : b ≡ d
-  b≡d = rec₁ (setIsSet b d)
+  b≡d = rec♯ (Path♯ b d) (nullPath b d)
     (⊎-rec
+      (λ e → sym (d≡b-from-K (a≡c ∙ sym (singl≡pair (sym e) .snd))))
+      (λ e → rec♯ (Path♯ b d) (nullPath b d)
+        (⊎-rec (λ b≡c → sym (d≡b-from-K (a≡c ∙ sym b≡c))) (λ b≡d → b≡d))
+        (pair→ (subst (b ∈ᵗ_) e (inr∈⁅,⁆ {a = a} refl)))))
+    (pair→ (subst (⁅ a , b ⁆ ∈ᵗ_) p (inr∈⁅,⁆ {a = ⁅ a ⁆s} refl)))
 ```
 
 <!--en-->
-In the second disjunct of `H₂`, the two inner unordered pairs coincide, `⁅ a , b ⁆ ≡ ⁅ c , d ⁆`{.Agda}. Then `b`{.Agda} belongs to `⁅ c , d ⁆`{.Agda} merely, so classifying the membership of `b` gives `b ≡ c` or `b ≡ d`. The second alternative is already the goal; the first reduces to it through the same composition and helper as before.
+## The coding
+
+The generic construction takes the structure `𝒮ᵥ`{.Agda}, the Kuratowski pair `pr`{.Agda} with its injectivity `pr-inj`{.Agda}, and the numerals `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas of the object language as elements of `V♯`{.Agda} and proves that the codes are injective.
+
+**Construction** (`VCode`{.Agda}) The coding of the cumulative hierarchy is the instance of `FOL.Coding`{.Agda} at these data.
 <!--zh-->
-在 `H₂` 的第二支中，两个内层无序对重合：`⁅ a , b ⁆ ≡ ⁅ c , d ⁆`{.Agda}。于是 `b`{.Agda} 仅仅属于 `⁅ c , d ⁆`{.Agda}，对 `b` 的元素作分类给出 `b ≡ c` 或 `b ≡ d`。第二种选择已是目标；第一种经与之前相同的复合和辅助引理也归结为它。
+## 编码
+
+通用构造接收结构 `𝒮ᵥ`{.Agda}、Kuratowski 对 `pr`{.Agda} 及其单射性 `pr-inj`{.Agda}，以及数码 `#_`{.Agda} 及其单射性 `#-inj′`{.Agda}。它把对象语言的词项与公式编码为 `V♯`{.Agda} 的元素，并证明编码是单射的。
+
+**构造** (`VCode`{.Agda}) 累积层级的编码，就是 `FOL.Coding`{.Agda} 在这些数据上的实例。
 <!--ja-->
-`H₂` の第 2 の選言支では、内側の 2 つの非順序対が一致する。`⁅ a , b ⁆ ≡ ⁅ c , d ⁆`{.Agda}。すると `b`{.Agda} は切り詰められた意味で `⁅ c , d ⁆`{.Agda} に属するので、`b` の所属を分類して `b ≡ c` か `b ≡ d` が得られる。後者はそのまま目標で、前者は前に示したのと同じ合成と補助補題を経て後者に帰着する。
+## 符号化
+
+一般的な構成は、構造 `𝒮ᵥ`{.Agda}、Kuratowski 対 `pr`{.Agda} とその単射性 `pr-inj`{.Agda}、数項 `#_`{.Agda} とその単射性 `#-inj′`{.Agda} を受け取る。それは対象言語の項と論理式を `V♯`{.Agda} の元として符号化し、符号が単射であることを証明する。
+
+**構成** (`VCode`{.Agda}) 累積階層の符号化は、これらのデータでの `FOL.Coding`{.Agda} の実例である。
 <!--/-->
 
 ```agda
-      (λ e → let b≡c = singl≡pair (sym e) .snd
-             in sym (d≡b-from-K (a≡c ∙ sym b≡c)))
-      (λ e → rec₁ (setIsSet b d)
-        (⊎-rec
-          (λ b≡c → sym (d≡b-from-K (a≡c ∙ sym b≡c)))
-```
-
-<!--en-->
-The two branches combine into `b ≡ d`, completing `pr-inj`: both components of the Kuratowski code are recoverable from an equality of codes. Every branch eliminated a truncated disjunction into a proposition built from paths in the h-set `V`{.Agda}; no witness was ever chosen from a truncation.
-<!--zh-->
-两个分支合成为 `b ≡ d`，完成 `pr-inj`：Kuratowski 码的两个分量都可从码的等式中还原。每个分支都把一个截断析取消去到由 h-集合 `V`{.Agda} 中路径构成的命题；从未从截断中选出任何见证。
-<!--ja-->
-2 つの枝が合わさって `b ≡ d` となり、`pr-inj` が完結する。Kuratowski 符号の両成分は符号の等式から復元できるということである。どの枝も、切り詰められた選言を h-集合 `V`{.Agda} のパスからできる命題へ消去したものであり、切り詰めから証拠を選び出した箇所はない。
-<!--/-->
-
-```agda
-          (λ b≡d → b≡d))
-        (mem⁅,⁆ (subst (λ s → ⟨ b ∈ₛ s ⟩) e (inr∈⁅,⁆ {a = a} refl)))))
-    H₂
-```
-
-<!--en-->
-## The instance
-
-With both injective alphabets in hand, the generic coding construction of FOL.Coding can be applied to the hierarchy: an injective pairing and an injective numeral map are its two parameters. The resulting `VCode`{.Agda} assigns to terms and formulas over the hierarchy's carrier codes that are themselves sets of the hierarchy. It does not make every set a code; it gives set-valued codes for the coded syntax.
-
-Note the level: `VCode`{.Agda} is taken at `ℓ-suc ℓ`{.Agda}, the level at which the relations of the `ZFStructureₕ`{.Agda} `𝒮ᵥ`{.Agda} take values. This universe index is a type-theoretic level, not a stage of the hierarchy.
-<!--zh-->
-## 实例
-
-有了两个单射字母表，FOL.Coding 的通用编码构造即可施于层级：单射的配对与单射的数码映射是它的两个参数。得到的 `VCode`{.Agda} 给层级载体上的词项与公式指派本身仍是层级集合的码。它并不把每个集合都变成码；它为被编码的语法提供取值为集合的码。
-
-注意层级：`VCode`{.Agda} 取在 `ℓ-suc ℓ`{.Agda} 上，即`ZFStructureₕ`{.Agda} `𝒮ᵥ`{.Agda} 的关系取值所在的层级。这个宇宙指标是类型论意义上的层级，不是层级的层。
-<!--ja-->
-## 具体化
-
-2 つの単射な字母がそろったので、FOL.Coding の一般的な符号化構成を階層に適用できる。単射な対の操作と単射な数項写像がその 2 つのパラメータである。得られる `VCode`{.Agda} は、階層の台の上の項と論理式に対して、それ自身が階層の集合である符号を割り当てる。すべての集合を符号にするのではなく、符号化された構文に対して集合値の符号を与えるものである。
-
-レベルに注意してほしい。`VCode`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} で取られる。これは、`ZFStructureₕ`{.Agda} `𝒮ᵥ`{.Agda} の関係が値を取るレベルである。この宇宙の指標は型理論のレベルであって、階層の段階ではない。
-<!--/-->
-
-<!--en-->
-The instantiation passes the level `ℓ-suc ℓ`{.Agda}, the structure `𝒮ᵥ`{.Agda}, and the four pieces established above: `pr`{.Agda} with `pr-inj`, and the numeral map `#_`{.Agda} with `#-inj′`. No classical axiom, resizing, or choice hypothesis enters; the instance rests on the classification specifications and the two injectivity proofs alone.
-<!--zh-->
-实例化传入层级 `ℓ-suc ℓ`{.Agda}、结构 `𝒮ᵥ`{.Agda}，以及上文确立的四份数据：`pr`{.Agda} 与 `pr-inj`，数码映射 `#_`{.Agda} 与 `#-inj′`。没有任何经典公理、resizing 或选择假设进入；该实例只依赖分类规格与两条单射性证明。
-<!--ja-->
-インスタンス化では、レベル `ℓ-suc ℓ`{.Agda}、構造 `𝒮ᵥ`{.Agda}、そして上で確立した 4 つのデータ、すなわち `pr-inj` を伴う `pr`{.Agda} と、`#-inj′` を伴う数項写像 `#_`{.Agda} を渡す。古典的公理・リサイズ・選択の仮定は一切使われず、このインスタンスは分類仕様と 2 つの単射性証明だけに依存する。
-<!--/-->
-
-```agda
-module VCode = FOL.Coding {ℓ-suc ℓ} 𝒮ᵥ pr pr-inj #_ #-inj′
+module VCode = FOL.Coding {ℓ} 𝒮ᵥ pr pr-inj #_ #-inj′
 ```
 
 <!--en-->
 ## Recap
 
-The two injective operations the generic coding needs were already available in the hierarchy. Numerals are injective: `#-inj`{.Agda} follows from monotonicity and membership irreflexivity under the natural-number trichotomy. Kuratowski pairs are injective: `pr-inj`{.Agda} recovers both components through the classification specifications for singletons and unordered pairs. The instantiation `VCode`{.Agda} therefore supplies the FOL.Coding construction over the hierarchy, at level `ℓ-suc ℓ`{.Agda} and without any classical hypothesis. Terms and formulas over the hierarchy's sets now have codes that are sets of `V`{.Agda}, and the `Codes`{.Agda} relation is available to reason about them.
+The numerals are injective (`#-inj`{.Agda}), by monotonicity (`#mono`{.Agda}) and the irreflexivity of membership. The Kuratowski pair is injective (`pr-inj`{.Agda}), by the membership facts about singletons and unordered pairs and a separate treatment of the case `a ≡ b`{.Agda}. Both proofs eliminate the sheaf existentials of `pair→`{.Agda} with `rec♯`{.Agda}, into null propositions only. Thus the generic coding applies to the cumulative hierarchy (`VCode`{.Agda}), and the terms and formulas of the object language become sets of `V♯`{.Agda} with injective codes.
 <!--zh-->
 ## 小结
 
-通用编码所需的两个单射操作原本就在层级之中。数码单射：`#-inj`{.Agda} 由单调性与成员关系的无自环性、在自然数三歧性之下得出。Kuratowski 对单射：`pr-inj`{.Agda} 经单点集与无序对的分类规格还原两个分量。于是实例 `VCode`{.Agda} 在层级 `ℓ-suc ℓ`{.Agda} 上、且不带任何经典假设地供给了 FOL.Coding 的构造。层级集合上的词项与公式如今拥有本身是 `V`{.Agda} 中集合的码，`Codes`{.Agda} 关系可用于对它们推理。
+数码是单射的 (`#-inj`{.Agda})，这由单调性 (`#mono`{.Agda}) 与成员关系的无自环性得到。Kuratowski 对是单射的 (`pr-inj`{.Agda})，这由关于单元素集与无序对的成员关系事实，以及对 `a ≡ b`{.Agda} 这一情形的单独处理得到。两个证明都用 `rec♯`{.Agda} 消去 `pair→`{.Agda} 给出的层化存在量化，目标始终是零化命题。因此通用编码适用于累积层级 (`VCode`{.Agda})，对象语言的词项与公式成为 `V♯`{.Agda} 中带单射编码的集合。
 <!--ja-->
 ## まとめ
 
-一般的な符号化が必要とする 2 つの単射な操作は、もとから階層の中にあった。数項は単射である。`#-inj`{.Agda} は単調性と所属の反射なし性から、自然数の三分律のもとで従う。Kuratowski 対も単射である。`pr-inj`{.Agda} は一元集合と非順序対の分類仕様を通して両成分を復元する。したがってインスタンス `VCode`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} で、しかもいかなる古典的仮定もなしに、階層の上への FOL.Coding の構成を供給する。階層の集合上の項と論理式は今や `V`{.Agda} の集合である符号を持ち、`Codes`{.Agda} 関係でそれらについて推論できる。
+数項は単射であり (`#-inj`{.Agda})、それは単調性 (`#mono`{.Agda}) と帰属関係の反射なし性による。Kuratowski 対は単射であり (`pr-inj`{.Agda})、それは一元集合と非順序対についての帰属関係の事実と、`a ≡ b`{.Agda} の場合の別扱いによる。どちらの証明も、`pair→`{.Agda} が与える層化存在量化を `rec♯`{.Agda} で、零化命題へだけ除去する。したがって一般的な符号化は累積階層に適用でき (`VCode`{.Agda})、対象言語の項と論理式は、単射な符号をもつ `V♯`{.Agda} の集合になる。
 <!--/-->

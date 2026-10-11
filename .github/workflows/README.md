@@ -17,7 +17,7 @@ For non-documentation pushes to `main`, or any manual dispatch, it subsequently
 builds and deploys the multilingual site. Its full job graph is:
 
 ```text
-typecheck -> site-backend -> pages
+typecheck -> site-backend -> pages -> pages-deploy
                            -> cloudflare
 ```
 
@@ -71,7 +71,8 @@ The optional compiler producer also comes from Outcrop; it is not a Bedrock-owne
 fork. Its source/build resources participate in cache keys, while the Cubical
 version is explicitly selected by `site/agda-libraries.json`. Do not switch Python
 interpreters after installing Outcrop: that leaves later gates unable to import
-the package. A repository integration test pins this ordering in all four jobs.
+the package. A repository integration test pins this ordering in the four jobs that install Outcrop
+(`pages-deploy` checks out nothing).
 
 The `typecheck` job restores and validates the patched-Agda cache before Haskell setup,
 then refreshes the verified wrapper timestamp so checkout times cannot trigger a false
@@ -142,7 +143,9 @@ Logs distinguish archive restoration from actual compiler, extraction and render
 reuse. Do not infer a fully warm build solely from an Actions cache step succeeding.
 
 The `pages` and `cloudflare` jobs consume that artifact independently and may run in
-parallel. Each has a separate rendered-site cache keyed by source and renderer inputs.
+parallel. `pages` renders, link-checks and uploads the GitHub Pages artifact;
+`pages-deploy` publishes it in a separate job, because `actions/deploy-pages` does not
+find an artifact uploaded earlier in its own job. Each has a separate rendered-site cache keyed by source and renderer inputs.
 On a prose-only change, a restored site updates the affected chapters, the overview,
 and global search, while reusing the compiler-derived code context. A cold cache or
 code/renderer change triggers a complete render, without forcing a compatible
@@ -152,7 +155,10 @@ Agda check. Each job checks its own links and
 deploys its own output.
 Neither job depends on the other, so a rendering, link-check, deployment or concurrency
 failure in one host does not prevent the other. GitHub Pages is the mirror; Cloudflare
-Pages at [bedrock.institute](https://bedrock.institute) is the canonical deployment.
+Pages at [textbook.bedrock.institute](https://textbook.bedrock.institute) is the canonical
+deployment. The site previously served the apex `bedrock.institute`; after the cutover the
+apex is not a custom domain of this project, and owner-managed Cloudflare redirect rules
+send its root to the Papers site and every other path to the same path on this host.
 The Cloudflare job pins Wrangler and caches npm's content-addressed download store; the
 repository has no Node dependency tree, so it deliberately does not cache
 `node_modules`.
@@ -183,6 +189,7 @@ has completed; inspect the workflow and each host's result separately.
 The Cloudflare deploy uses organization secrets `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID`. They are owner-configured encrypted secrets inherited from the
 BedrockInstitute organization and are never committed or printed. The owner creates a
-Cloudflare Pages project named `bedrock` and points `bedrock.institute` at it. GitHub
+Cloudflare Pages project named `bedrock` (`CF_PROJECT` in the Makefile; the name is
+internal) and adds `textbook.bedrock.institute` as its custom domain. GitHub
 Pages must use GitHub Actions as its source; `actions/configure-pages` enables it when
 needed.

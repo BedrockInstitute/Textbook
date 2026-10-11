@@ -8,9 +8,16 @@ links here for the complete treatment, preserved below in three parts.
 
 ## Approach
 
-The host is Cubical Agda; classical principles (LEM, AC) are explicit module
-parameters, not global assumptions, so the constructive/classical boundary stays
-visible.
+The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
+choice principle; its one principle beyond Cubical Agda is Ω♯⁺-resizing, the
+smallness of the truth values of the logic of ¬¬-sheaves. Classical logic holds
+inside: under resizing, excluded middle is a
+theorem of the logic of ¬¬-sheaves, whose truth values are the null propositions,
+and case distinction produces data in every sheaf. No result needs more: ZF for
+the cumulative hierarchy, and ZFC and GCH for `L`, are proved from resizing alone, and
+each model theorem records which half of the assumption every axiom consumes. The
+constructive/classical boundary is enforced by types, since classical reasoning
+applies exactly to null propositions, rather than tracked by module parameters.
 
 The one choice everything else follows from is **host-language maximalism**. We
 do **not** transcribe the textbook ZF axioms verbatim and then bend the proof
@@ -24,14 +31,20 @@ hobbling the development for "formal purity":
   *projection* rather than an axiom, and the description axiom dissolves;
 - extensional characterisations are path equalities, so propositional
   extensionality is a *theorem* and structure transport is guaranteed by the SIP;
-- Regularity is the meta-level `WellFounded`, and Infinity makes a ZF-set
-  *reflect* the meta-level inductive `Nat`, so that the ZF axiomatised in the host
-  admits only **standard models** (no non-standard ω, no infinite descent);
+- Foundation is sheafified well-foundedness `WellFounded♯`, which supports
+  ∈-recursion into sheaves and rules out every host-level descending ∈-chain, and
+  Infinity makes a ZF-set *reflect* the meta-level inductive `ℕ`, so that the ZF
+  axiomatised in the host has a **standard ω** and **no infinite descent**;
 - satisfaction is structural recursion on the host inductive `Formula`, so the
   Tarski equations hold **by computation (`refl`)**, with no arithmetised syntax
-  (Gödel numbering, β-function coding) and nothing further to prove;
+  (Gödel numbering, β-function coding) and nothing further to prove; a
+  hyperdoctrine interface states once what any notion of truth must provide, so
+  the substitution lemma and the preservation of formulas along translations are
+  proved once for every such notion;
 - the constructible hierarchy is not arithmetised into Δ₀ formulas (the hardest
-  point, treated at Jech §13); instead `L` is an **inductive predicate**.
+  point, treated at Jech §13); instead the stages `L_α` are defined by
+  **structural ∈-recursion** into the cumulative hierarchy, and `L` is the class of
+  members of its stages.
 
 This is why the deeply embedded `Formula` is *not* an expressive device: the host
 language is strictly more expressive, and `Formula` appears only where first-order

@@ -1,0 +1,417 @@
+# Remaining tasks of the categorical refactor (as of 2026-10-08)
+
+This is the working task list for `research/resizing`, kept so that work can
+resume in a new session. The current user request always takes precedence.
+The approved plan is in the owner's plan file. The decisions behind it are in
+`dev/resizing/open-problems.md`, `dev/resizing/concept-interfaces-2026-10-08.md`
+and the AGENTS.md rule "Account for every use of an assumption".
+
+## Standing constraints
+
+- **Git.**
+  - Make local commits only on `research/resizing`. Never push or deploy.
+  - Subagents never change Git state.
+  - Commit Outcrop before recording its pointer here.
+- **Agda.**
+  - Run at most 2 Agda processes on the machine (`pgrep -x agda`).
+  - Use `GHCRTS="-A64m -I0 -M8g"`. Do not raise the jobs or heap settings.
+  - Read Agda's own exit code.
+  - Consult `dev/cubical-agda-performance.md` and cite its rule IDs.
+- **Review.** `human_reviewed` changes only on the owner's explicit approval.
+- **Gates.** Never weaken gates or bypass hooks.
+- **Delegation.** Mechanical work goes to Sonnet subagents with full briefs. The coordinator verifies the results.
+- **Communication.** Talk with the owner in Chinese. Show the owner a mapping before any book-wide rename.
+- **Deletion guard.** In `rm`, guard both path components: `"${IF:?}/${b:?}"`.
+
+## 0. Minimal-assumption audit (owner rule, 2026-10-08; precedes further work)
+
+AGENTS.md now requires every module, lemma and theorem to take exactly the part of the assumption it consumes: nothing, `Ω₀r`, `nr`, or `Ωr` only when it consumes both halves.
+
+**Current state.**
+- 81 modules take the full `Ωr`.
+- Each reaches a direct null-resizing user through its imports.
+- The hubs are:
+  - `L.Axioms.Full` (`hasSeparationL`, `hasReplacementL`), imported by about 15 Coding, Choice and GCH modules, by `L.Hierarchy` and by `L.Recursion`;
+  - `L.WellOrder.Base` (`leastExists` with internal excluded middle);
+  - the two reflection chapters.
+
+**Plan.**
+1. For each import of `hasSeparationL`, check whether the formula is `Δ₀`. If it is, use `separateΔ₀`, which needs `Ω₀r` only.
+2. For each use of `leastExists` or `byCases`, check whether the property has a small copy. If it does, use `byCasesˢ` and `leastOrd` with `sP`.
+3. Re-run the closure analysis (the script is in the session notes; it recomputes which `Ωr` modules reach a null-resizing user). Shrink each module whose closure no longer needs NR to `Ω₀r`.
+4. For each remaining use of NR, record why it quantifies over the whole universe.
+
+Do this before Origin's theorem prose is finalized, since it can change the ledger rows for choice and GCH.
+
+## 1. Origin refinement (current focus, started 2026-10-08)
+
+The owner is to choose the direction. Points raised by the coordinator:
+
+1. **Rename.** Change English "Ω♯-resizing" to "sheafified Ω-resizing" (4 places in Origin). This comes with item 4.
+2. **The two halves.** Name both halves of the assumption with term-refs: `null-resizing` and `omega-not-not-resizing`. Origin currently says "the two halves" without naming them.
+3. **Paragraph split.** Split the dense third preface paragraph in two:
+   - classical logic is found: null propositions, sheaves, V♯, and choice in L;
+   - the single assumption, why it is stated weakly, its two halves, and the ledger.
+4. **Ledger in the milestones.** Mention in Theorem 1's sentence that `V⊨ZF₀` needs no assumption. The theorem statements and code do not change.
+5. **Milestone lead sentence.** Theorem 0 uses only the null-resizing half. Reword "proved from Ω♯-resizing alone" to say "within", or annotate Theorem 0.
+
+These fixes outside Origin are also pending; apply them once the owner confirms:
+
+- `src/V/Model.lagda.md` zh opening has a typo：「添加并与幂集」should read「添加并集与幂集」.
+- The worktree `AGENTS.md` project paragraph is stale. It still says that L⊨ZFC needs `LEM (ℓ-suc ℓ)` and that Origin re-exports Theorems 0–4.
+
+## 2. Prose batches B22–B38 (done 2026-10-10)
+
+The owner resumed the batches on 2026-10-10, after the atomic restructure (§17) landed. Batch briefs must use the two atoms `nr`/`Ω♯r`, the chapter names `Base.InternalLEM`/`Base.ResizedLEM` and the part names of §17; `Ω♯⁺Resizing` and `Base.InternalClassical` no longer exist.
+
+**Files.**
+- `batch-files.txt` lists the batches.
+- `batch-status.txt` records their status: B01–B21 are done; B22–B38 are pending.
+
+**Brief.** `brief-prose.md` is the standing brief. It already contains:
+- the relaxed fence-split rule (meaningful steps, as `site/STYLE-i18n.md` allows);
+- the owner-decided terminology.
+
+**Launch.** Run about 6 batches at a time as background agents with `model: sonnet`. Each launch prompt includes:
+- the brief path and the batch's file list;
+- "keep existing substantial prose";
+- no state-changing Git commands, with `git checkout` named explicitly;
+- no Agda;
+- scratch files go to the session scratchpad;
+- a grep for corrupted inline spans after any scripted generation;
+- one term across languages.
+
+**Per batch.**
+1. Read the report.
+2. Spot-check the prose.
+3. Write `reports/Bnn.md`, a summary covering exceptions, terms and code observations.
+4. Run `dev/resizing/stage3/batch-commit.sh Bnn "description"`. It checks code identity and lint-prose, then commits.
+
+**After all batches.** Repeat the cross-batch term-drift scan with `langscan.py` and `apply.py`, as done on 2026-10-08.
+
+## 3. Prose cleanup after the batches
+
+1. **Recompute the literary audit.** Run `scripts/gate/check-literary-exposition.py --json`.
+   - Many recorded "indivisible" fence-size exceptions came from batches written before the split rule was relaxed. Split them at meaningful steps: path-chain `∙` steps, record fields, clause groups, tuple conjuncts.
+   - Known cases:
+     - L.Hierarchy `tableBuild`;
+     - SatisfactionClauseSemantics (13);
+     - SatisfactionGraph (NN, numTags, nums-out, ν′);
+     - UniformSatisfaction;
+     - DefinablePowerSet;
+     - CanonicalNames (`accAtParam`, `nameOrder`);
+     - StageOrders (`toSWO`, `pullOrder`);
+     - CodeShape (6) and FormulaRecovery (5);
+     - B09 SlotClosure, SatisfactionBridge;
+     - B11 EnvironmentTower (13);
+     - B06 Environment (12).
+2. **Check inline Agda scope.** Run the Outcrop `inline-agda-scope` lint with fresh compiler evidence (after `make site`), then decide whether to make it an error.
+3. **Prelude optimization round.** The plan's Prelude round is done (2026-10-07). Re-run `dev/resizing/prelude_usage.py` only if usage changed.
+
+## 4. Book-wide rename (owner-approved; run after all prose batches)
+
+Status (2026-10-09): superseded by `RENAME.md` and executed from it in the working tree, pending the coordinator's commit. The `Ω♯[ ℓ₀ ] ℓ` family name and its `Ω♯[]` lemma root were reverted to `hProp♯ ℓ₀ ℓ`, `hProp♯≡`, `isSetHProp♯`, `isSheafHProp♯`, `glueHProp♯`, `glueHProp♯-β` and `sepHProp♯` by the final form of section 13.
+
+Do the steps in this order, so that the two renames of `Ω♯` do not collide:
+
+1. Rename the old `Ω♯` to `Ω♯⁺`.
+2. Rename `Ω₀` to `Ω♯`.
+
+Apply the rename to code, to inline code in prose, to the glossary, and to the `dev/` docs that are still current.
+
+**Types.**
+
+| Old | New |
+| --- | --- |
+| `hProp♯ ℓ₀ ℓ` | `Ω♯[ ℓ₀ ] ℓ` |
+| old `Ω♯ ℓ` (= `hProp♯ ℓ (ℓ-suc ℓ)`) | `Ω♯⁺ ℓ` |
+| `Ω₀ ℓ` (= `hProp♯ ℓ ℓ`) | `Ω♯ ℓ` |
+
+**Lemmas of the general family** (root `Ω♯[]`):
+
+| Old | New |
+| --- | --- |
+| `isSetHProp♯` | `isSetΩ♯[]` |
+| `isSheafHProp♯` | `isSheafΩ♯[]` |
+| `glueHProp♯` | `glueΩ♯[]` |
+| `glueHProp♯-β` | `glueΩ♯[]-β` |
+| `sepHProp♯` | `sepΩ♯[]` |
+
+The owner did not object to the `Ω♯[]` root (2026-10-08).
+
+**Equality lemmas** (owner, 2026-10-08: name a lemma by the type it is about):
+
+| Old | New |
+| --- | --- |
+| `Ω₀≡` | `Ω♯≡` (same level) |
+| `hProp♯≡` at ℓ+1 | `Ω♯⁺≡` |
+| `hProp♯≡` at a generic level | `Ω♯[]≡` |
+
+Sort the `hProp♯≡` sites in two passes:
+1. Rename every site to `Ω♯⁺≡`.
+2. Let the typechecker flag the same-level sites, then change those to `Ω♯≡`.
+
+**Other renames.**
+
+| Old | New |
+| --- | --- |
+| `↑₀` | `↑⁺` |
+| `Ω♯≃Ω₀` | `Ω♯⁺≃Ω♯` |
+| `sΩ₀` | `sΩ♯` |
+| `toΩ₀` | `toΩ♯` |
+| `fromΩ₀` | `fromΩ♯` |
+| `Bool♯≃Ω₀` | `Bool♯≃Ω♯` |
+| `Mem-two≃Ω₀` | `Mem-two≃Ω♯` |
+
+**Assumption names.**
+
+| Old | New |
+| --- | --- |
+| parameter `Ω₀r` | `Ω¬¬r` |
+| `Ω♯r→Ω₀r` | `Ω♯r→Ω¬¬r` |
+| `NR×Ω₀r→Ω♯r` | `NR×Ω¬¬r→Ω♯r` |
+| `Ω♯r↔NR×Ω₀r` | `Ω♯r↔NR×Ω¬¬r` |
+| `nullΩ₀r` | `nullΩ¬¬r` |
+| `WEM→Ω₀r` | `WEM→Ω¬¬r` |
+
+`ΩResizing♯`, `Ωr`, `Ω♯r`, `Ωr→Ω♯r`, `Ω♯r→NR` and `NR` keep their names. `ΩResizing♯ ℓ` becomes `Σ[ Ω ∶ Type ℓ ] (Ω♯⁺ ℓ ≃ Ω)`.
+
+**Glossary.** In the `sheaf-omega-resizing` entry, en becomes "sheafified Ω-resizing" (about 128 prose uses). zh and ja stay unchanged.
+
+**Collision check.** On 2026-10-08, none of the new names occurred in `src`. Repeat the check before executing.
+
+**Verification.** Run a full `make typecheck AGDA_JOBS=1`, all gates, `milestone-lint` and the tests. Then profile with `--profile=modules` to confirm that no module slowed down.
+
+## 5. Terminology follow-ups
+
+The glossary entries were settled on 2026-10-08; the evidence is in `reports/term-evidence-2026-10-08.md`. Remaining items:
+
+- **ja 前者.** It now renders predecessor and also means "the former". Re-read Base.SheafAccessibility and L.Mostowski sentences for ambiguity.
+- **ja closure vs closedness.** Some ja titles use 閉包 for closedness: L.Coding.Closure (body 閉包データ) and SubformulaClosure (部分式についての閉包). Consider 閉性 or 閉じている. Update `site/reading-catalog.json` together with the files.
+- **V.Model ledger tables.** They use bare 基础 / 基礎. Decide whether to write the full names.
+- **Undecided local names.**
+  - entry: zh 表项 in PinnedRecursion vs 条目 elsewhere;
+  - bundle: ja 束，which also means lattice, in L.Hierarchy;
+  - "numeral" in FOL.Coding (zh 数字，ja 数)：a different object;
+  - presentation: ja 表示 in FOL.Semantics;
+  - witness: ja 証拠 vs 証人 in FOL.LevyHierarchy and FOL.Absoluteness.
+- **Reader-term upgrades.** Decide which advisory entries become reader terms, with `id`, recaps, `introduced_in` and a `term-intro`. Candidates: accessibility, bisimulation, gluing, eliminator, singleton, ordered pair, realizer, trichotomy, predecessor, witness, closure, univalence; also `id` for presentation, numeral and arity.
+- **More candidate terms from the batch reports.**
+  - hereditarily finite set：遗传有限集 / 遺伝的有限集合；
+  - name：名字 / 名前；
+  - level of a limit member：层次 / 水準，which clashes with universe level;
+  - tally 清单，mask 掩码 / マスク，binder 约束子 / 束縛子，order data, step order.
+
+## 6. Code observations from the batch reports
+
+These are for the concept-interface round, not urgent. None is a correctness problem; all are unused or duplicated items.
+
+- `NumeralBound.BoundOver` has an unused `ordλ`.
+- `Quantification` has an unused alias `E`.
+- `CodeShape.Peel` defines `UnSame`, which nothing uses.
+- `payN` has an unreachable fallback.
+- PinnedRecursion: the helper `at` takes an unused `refl` argument, and `Connectives` is opened but unused.
+- SatisfactionClauseSemantics has an unused alias `E`.
+- `tableBuild` takes an equation that its only caller fills with `refl`.
+- `IsLevelₚ` is unused, and so is the module `WP` in `accByLevel`.
+- `StepAt` is defined both in `OrderTable.Described` and in `NameComparison`.
+- `codeOrder-fill` and `codeOrder-rep` each recompute `qz`.
+- `isProp∈` duplicates `isProp∈ᵗ`.
+- `record ZFLift` takes `zf₀` and never uses it.
+- `Answers`, `Below` and `Below′` each have different meanings in different chapters.
+- The catalog title of PinnedRecursion differs from its H1.
+
+## 7. The assumption ledger for L (done 2026-10-08)
+
+- **Result.** The construction of L and its basic axioms consume only Ω¬¬-resizing. The basic axioms are extensionality, foundation, empty set, pairing, union, Δ₀-separation and infinity; `L⊨Basic` proves them. Null resizing is spent only on separation and replacement (through reflection), power set, choice and GCH.
+- **Code.**
+  - `FOL.ZFModel`: `isBasicModel`, `BasicLift` and `assembleBasic`.
+  - `L.Model`: `L⊨Basic (Ω₀r)`, `liftL`, `L⊨ZF` and `L⊨ZFC (Ωr)`.
+  - Eleven tier modules take `Ω₀r` only.
+  - Three NR uses were replaced through small copies: `⊨ᵐ-small`, `ord-tri` and `leastOrd`, which now takes `sP`. `Base.InternalClassical` gained `byCasesˢ` and `null→stableˢ`.
+- **Follow-up.** Literary-audit fence sizes in the changed chapters:
+  - L.Definability, the 53-line opaque block: split it per helper;
+  - L.Model;
+  - L.Stage `smallSmaller`;
+  - L.Ordinal.Linear;
+  - FOL.ZFModel, the new records and `assembleBasic`;
+  - Base.InternalClassical.
+- **Origin.** Theorems 2 and 3 can now present this ledger.
+
+## 7a. Earlier note on the L ledger
+
+- L modules take `Ωr : ΩResizing♯ ℓ` uniformly.
+- A ledger for `L ⊨ ZFC` and `L ⊨ GCH` would need these, following V.Model:
+  - a weak record;
+  - a lift record;
+  - an `assemble` step.
+- It would also require auditing which L modules really consume `Ωr`. For example, the Recursion and NumeralBound modules only inherit `Ωr` through imports.
+
+## 8. Website part of the stage-3 full gates
+
+Do these after the prose and the renames:
+
+1. `make check` and `make milestone-lint`.
+2. `make site`, then `.venv/bin/python -m outcrop check-links <output>`.
+3. Validate the search targets.
+4. Run the browser fixtures from `scripts/tests/serve-boilerplate-regression.py` sequentially against the fresh runtime.
+5. Do real browser checks of Origin and the batch-1 chapters: desktop and narrow widths, both themes, language switch, term hovers, definition modal.
+6. State the coverage limits honestly: narrow Chrome is not iPhone Safari.
+
+## 9. Wrap-up
+
+- Update the README numbers: code lines, cold build time, peak RSS and dependency statistics. Also update the Groundwork summary and the charter's final text in all three languages.
+- Update the memory notes, and write the final report to the owner in Chinese. It should include:
+  - the incidents (the B09 agent ran `git checkout` on its own file);
+  - the indivisible exceptions;
+  - the term decisions.
+- Stage 4, merging into `main`, needs separate authorization. Rehearse it in a temporary checkout first.
+
+## 10. Deletions after the merge into `main` (stage 4)
+
+These items are working material for this refactor. Delete them once their lasting content has been promoted to `AGENTS.md`, `site/` or the book.
+
+- **`dev/resizing/`, the whole directory.** It holds the prototypes, probes and research reports, `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements and the open-problems note.
+  - Before deleting, decide whether `open-problems.md` and `literature/REPORT.md` (the gap analysis and references) should go into a durable research note or the book's bibliography.
+  - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
+- **Session scratchpad.** It is not in Git and needs no action.
+
+These items are not temporary and stay:
+
+- `dev/README.md`, the workspace guide, which is referenced by `README.md` and `docs/*/README.md`;
+- `dev/cubical-agda-performance.md` and `dev/craft-base-classical-choice.md`, the two living handbooks (owner decision, 2026-10-08), which stay in the root of `dev/`.
+
+For each file in `dev/literature/`, the owner decides; see the coordinator's list from 2026-10-08.
+
+## 11. Origin refinement round 1 (owner, 2026-10-08)
+
+**Done.**
+- Universe level is 宇宙等级 and resizing is 降级 (zh, whole worktree).
+- The Lévy hierarchy is Lévy 层谱，with 级别 for its level index; h-level is 同伦等级；累积层级 and 可构造层级 are unchanged.
+- Origin's preface was revised.
+- Nested term hovers and recap code rendering landed in Outcrop (87ee7bc).
+
+**Running.**
+- dense becomes irrefutable (不可反驳 / 反論不能) in prose, glossary and code, together with a sentence that explains the name "null".
+- Outcrop: a show-original flag and a lightweight gloss (hover scheme B).
+
+**Next：层/層 disambiguation, after the rename lands.**
+- Scheme A covers zh and ja:
+  - reader entries for the stage family (诞生层，极限层，有限层，后继层，充分层，超充分层，层索引，stage), the hierarchies (累积层级，可构造层级，Lévy 层谱)，presheaf, sheafified and sheafified accessibility;
+  - explicit `[层]{.term-ref #stage}` / `#sheaf` markers on bare zh 层 (about 780);
+  - ja bare 層 auto-matched to sheaf with `auto_exclude_ja`, and the 階層 family as entries.
+- Rewrite instead of gloss:
+  - zh 一层/两层/三层 (nesting) becomes 单重/双重/三重；
+  - ja 二層/三層/何層/一層 becomes 二重/三重/何重/一段；
+  - ja 最下層の宇宙 becomes 最低レベルの宇宙；
+  - ja 層面 and 構文層 become 側面 and 構文の側；
+  - ja 各層 means 段階 where it is a stage.
+- Scheme B (the Outcrop flag and gloss) covers the remaining ordinary words：底层，外层，层面 and others.
+- Add `{.Agda}` markup to the 36 glossary recaps that contain Agda notation, and fix the auto-link collisions in recaps that the hover agent found (高次帰納型，連言の項，宿主/ホスト).
+
+**Outcrop plugin decisions (owner, 2026-10-08).** The design is the session scratchpad `o1/plugin-design.md`; copy it into Outcrop docs when work starts.
+1. Plugins: deep notation, dotted operators, Cubical/HoTT lint and figures. ∎ stays in the base. So do theorem and proof labels and numbering, CJK typography and the inline-math review.
+2. Config: `"plugins": {id: {"version": 1, ...}}`, a hard cutover with no aliases.
+3. The typed constructor families (ℕ/Nat/Fin/Vec/List) stay in the base.
+4. The Cubical dialect becomes a `cubical-conventions` plugin. The Cubical defaults are dropped from `AgdaPolicy.options`, so each project declares its options.
+5. Plugins are in-tree (`outcrop.plugins.*`). No third-party registration API yet.
+6. Deep notation is split into four plugins: universe-levels, numerals, projections and vectors, with `requires`/`after` edges.
+7. Syntax help uses neutral Outcrop wording, with a Bedrock instance overlay that keeps "this book".
+8. The figures, scene CSS and animations, become one plugin.
+9. The font family names are kept.
+10. Lantern has zero plugins and keeps ∎; Prism enables all plugins; a same-process leak test covers both.
+11. Start after the two running tasks finish, with steps 1–2 (the skeleton).
+
+## 12. Owner decisions, 2026-10-09
+
+- Keep all of `dev/literature/`; none of it is temporary.
+- The en avoid item "dense proposition" is added when `dev/resizing/` is deleted after the merge.
+- The V.Constructions en title becomes "…in the cumulative hierarchy", and the zh charter follows the 层 conventions; the rename pass handles both.
+- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `open-problems.md` and not pursued now.
+
+## 13. Final naming, assumption gate and the resizing map (owner, 2026-10-09; done in the working tree)
+
+- **Objects.** `hProp♯ ℓ₀ ℓ` is the general family again; `Ω♯ ℓ = hProp♯ ℓ ℓ`, `Ω♯⁺ ℓ = hProp♯ ℓ (ℓ-suc ℓ)`. The stable propositions one level up are called Ω⁺♯ in prose and written `Ω♯ (ℓ-suc ℓ)` in code.
+- **Principles.** New `StableResizing` (`sr`) and `Ω⁺♯Resizing` (`Ω⁺♯r`) in `Base.Resizing`, with glossary entries `stable-resizing` and `omega-plus-sharp-resizing`.
+- **Excluded middle.** `LEM`, `WLEM` (was `WEM`), `LEM♯` (same level, free: `excluded-middle₀ : LEM♯ ℓ`), `LEM♯⁺` (was `IEM`) and `LEMΩ♯⁺` (was `IEM♯`, the type of Theorem 0); derived names follow.
+- **Gate.** `scripts/gate/check-assumptions.py` (`make assumption-gate`) replaces `check-host-lem.py`; its policy is `site/assumption-policy.json`, with the allowlist `Base.Resizing`, `Base.InternalClassical`. Tests: `scripts/tests/test_assumption_gate.py`.
+- **Formalized map.** `Base.Resizing`: `codedTruth♯`, `lowerNull`, `Ω⁺♯→Ω♯⁺`, `isEmbeddingΩ⁺♯→Ω♯⁺`, `Ω⁺♯≃Ω♯`, the stable decomposition, `NullResizing→StableResizing`, `Ω♯⁺Resizing→Ω⁺♯Resizing`, `bit`, `bit♯`, `LEM↔isEquivBit`, `WLEM↔isEquivBit♯`, `LEM→Ω⁺Resizing`, `LEM→WLEM`, `WLEM→Ω⁺♯Resizing`, `WLEM→StableResizing`. `Base.InternalClassical`: `NullResizing↔NS`, `LEMΩ♯⁺↔NullResizing`, `isEquivΩ⁺♯→Ω♯⁺↔NullResizing`, `Ω♯⁺Resizing↔isEquivΩ⁺♯→Ω♯⁺×Ω⁺♯Resizing`. The non-implications of the map (its Q1 to Q7) stay unformalized remarks.
+
+## 14. The null-resizing equivalence zoo, simplified (owner, 2026-10-09; done in the working tree)
+
+- **Renames.** `NS` → `NullStable⁺`, `IR` → `NullResizing♯` (owner's name), `IRₚ` → `NullResizing♯ₚ`, `nullIR` → `nullNullResizing♯`; derived names follow (`LEM♯⁺→NullResizing♯`, `NullResizing♯→NullResizing`, `NullResizing→NullStable⁺`, `NullStable⁺→LEM♯⁺`, `NullStable⁺→NullResizing`, `NullResizing↔NullStable⁺`, `NullStable⁺→isEquivΩ⁺♯→Ω♯⁺`, `isEquivΩ⁺♯→Ω♯⁺→NullStable⁺`). This supersedes the `NS` and `LEMΩ♯⁺` names in §13.
+- **Same-level twin.** New `NullStable ℓ`; `null→stable₀ : ∀ {ℓ} → NullStable ℓ`. `NullStable⁺ ℓ` moved to the first section of `Base.InternalClassical`, so that `Classical.null→stable : NullStable⁺ ℓ` (its three L consumers apply it fully and are unchanged).
+- **Removed.** The type `LEMΩ♯⁺` and `LEM♯⁺→LEMΩ♯⁺`, `LEMΩ♯⁺→NS`, `LEMΩ♯⁺↔NullResizing`; `LEMΩ♯⁺` left the principle list of `site/assumption-policy.json`. Replaced by the converse of Theorem 0, `internal-excluded-middle⁻¹ : ((Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯) → NullResizing ℓ`, through `NullStable⁺`.
+- **Presentation.** Three faces (size, stability, excluded middle), each with a free same-level twin; main cycle `LEM♯⁺ → NullResizing♯ → NullResizing → NullStable⁺ → LEM♯⁺`; two readings (Theorem 0 with its converse on truth values, the commutation `isEquiv (Ω⁺♯→Ω♯⁺)` on objects); the bridge `NullResizing♯→NullResizing`.
+- **Use.** `L.GCH.SkolemHull.classical` is now Theorem 0 (`internal-excluded-middle` at the module's null resizing), with no inline re-proof.
+- **Left.** `site/STYLE-agda.md`, `AGENTS.md`, the docstring of `scripts/gate/check-assumptions.py` and a synthetic case in `scripts/tests/test_assumption_gate.py` still list `LEMΩ♯⁺` among the principles; they were outside this task's writable paths.
+
+## 15. `Sh♯` specialized to `Bool♯` (owner, 2026-10-09; done in the working tree)
+
+- **Type.** The general HIT `Sh♯ ℓ X` (constructors `η`, `glue`, `glue-β`, `sep`, `trunc`) was used only at `X = Bool`. It is replaced by the top-level `data Bool♯ (ℓ : Level) : Type (ℓ-suc ℓ)` with point constructors `true♯ false♯` and the same `glue`, `glue-β`, `sep`, `trunc`.
+- **Eliminators.** `Bool♯-rec` and `Bool♯-rec-glue` (module parameters `setY sY (t f : Y)`), `Bool♯-elimProp pZ t f g`. The `η` clause became two point clauses; `ℓx` and `X` are gone.
+- **Theorem.** `Bool♯≃Ω♯ : ∀ {ℓ} → Bool♯ ℓ ≃ Ω♯ ℓ`. The local `bit` was dropped (`toΩ♯` passes `(⊤ , null⊤ ℓ)` and `(⊥ , null⊥ ℓ)` to `Bool♯-rec`), and `ηCase` split into `trueCase` and `falseCase`. The proof structure is otherwise unchanged.
+- **Prose.** The section "What Ω♯-resizing says" introduces the sheafified Booleans directly; the topos remark and the recap use `Bool♯ ℓ`. The `sheafified` glossary note now cites `Bool♯`.
+- **Cost.** `Base.Resizing` cold with warm dependencies, `--profile=modules`, three runs each in the same staged tree: old 391/382/383 ms, new 389/376/376 ms (no change beyond noise).
+
+## 16. Composite arrows removed from the resizing map (owner, 2026-10-09; done in the working tree)
+
+- **Principle.** A relation that follows by chaining existing arrows gets no lemma of its own. Pairing lemmas `A↔B` stay.
+- **Removed.** `WLEM→Ω♯Resizing` (unused), `WLEM→StableResizing` (= `Ω⁺♯Resizing→StableResizing ∘ WLEM→Ω⁺♯Resizing`), `Classical.stable↔null` (unused), `NullResizing→NullStable⁺` (= `Classical.null→stable`), `NullStable⁺→NullResizing` (the cycle composite, now written inline in `NullResizing↔NullStable⁺`, `internal-excluded-middle⁻¹` and `isEquivΩ⁺♯→Ω♯⁺↔NullResizing`).
+- **Added.** `lowerLEM : ∀ {ℓ} → LEM (ℓ-suc ℓ) → LEM ℓ` and `lowerWLEM : ∀ {ℓ} → WLEM (ℓ-suc ℓ) → WLEM ℓ` in `Base.Resizing`, by deciding the `Lift` of the proposition.
+- **Moved.** `LEM♯⁺` (now a top-level definition) and `NullStable⁺→LEM♯⁺` moved to the first section of `Base.InternalClassical`, next to `NullStable⁺`. `NullResizing♯` became a top-level definition (same type). `Classical.excluded-middle = NullStable⁺→LEM♯⁺ null→stable`, with its type unchanged; the backward half of `LEM♯⁺↔NullResizing` is `Classical.excluded-middle`.
+- **Composites kept.** `Ω♯⁺Resizing→Ω⁺♯Resizing` is a pure chain (`StableResizing×Ω♯Resizing→Ω⁺♯Resizing` applied to `NullResizing→StableResizing ∘ Ω♯⁺Resizing→NullResizing` and `Ω♯⁺Resizing→Ω♯Resizing`); `NullResizing→StableResizing` is `nr` precomposed with `lowerNull`. Both are left for an owner decision. `Classical.¬¬→∥∥♯` no longer has a consumer.
+- **Cost.** Cold with warm dependencies, `--profile=modules`, three runs: `Base.Resizing` 385/380/380 ms, `Base.InternalClassical` 118/110/110 ms.
+
+## 17. Atomic restructure (owner, 2026-10-10; committed)
+
+- **Concepts.** Only atoms are Agda definitions, all in `Base.Resizing`: `NullResizing`, `StableResizing` (NR → SR), `Ω♯Resizing`, `CoveredResizing` and `Ω♭Resizing`. Composites (`PropResizing`, `ΩResizing`, `Ω⁺Resizing`, `Ω♯⁺Resizing`, `Ω⁺♯Resizing`, `NullLEM`, `LEM⁺♯`) are not defined; their equivalence with conjunctions of atoms is prose only. The word "dense" is not used.
+- **Assumption.** Two parameters `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`; each module takes only the atoms it consumes. Theorems 1–3 take both; Theorem 0 is `Classical.excluded-middle` from `Base.ResizedLEM`.
+- **Chapters.** `Base.DoubleNegationSheaf` (connective generalization only); `Base.InternalLEM` (new; free reasoning: `LEM♯`, `Bool♯`, `hasSize`/`isEssSmall` and the small-copy tools); `Base.Resizing` (atoms; the decomposition `split`/`irrefutableOuter`/`Ω♭`/`hProp≃ΣΩ♭` sits in the section on the two atoms outside the sheaf); `Base.ResizedLEM` (renamed from `Base.InternalClassical`; the meaning). All six opening chapters are strict.
+- **Part names.** A proposition splits into its *inner part* `¬¬A` and its *outer part* `¬¬A → A`. They are italic, not glossary terms, and are rendered 层内部分 / 层外部分 in Chinese and 層内部分 / 層外部分 in Japanese. "Irrefutable" stays only as the property word.
+- **Gate.** `site/assumption-policy.json` lists the two chapters under `chapter_names`, so importing them is not a mention of a principle.
+- **Measurement.** `make typecheck-cold`: 197.05 s, peak 1.60 GB, one Agda process, against 197.29 s / 1.68 GB at 6064fbac. Non-blank staged code lines 27,574 against 27,589; 123 modules against 122.
+- **Open.** 34 sites `open Connectives {ℓ}` leave the second level to unification (I-4); a candidate for small-module slowdowns seen in the P2 profile, not yet measured.
+
+## 18. Prose batches B22–B38 finished (2026-10-10)
+
+- All 17 batches are committed (75926b85 … 851c9c6c); summaries are in `reports/B22.md` … `reports/B38.md`. Every batch kept its code lines identical to the previous commit.
+- `check-glossary.py --check` was added to the batch acceptance list after B26/B27 showed that the pre-commit gate scans the whole tree.
+- Cross-batch term-drift scan (langscan). Unified renderings:
+  - ja 最小証人 → 最小の証人
+  - zh 一步闭包 → 闭包步骤
+  - ja 閉包の操作 → 閉包の一ステップ
+  - zh 抽屉原理 → 鸽笼原理
+
+  Kept: ja 逆像 (inverse image of a set) and 原像 (a preimage element) are distinct senses. The ¬¬-dense remark in `Base.DoubleNegationSheaf` is the owner-approved literature note from ad741417.
+- **For the owner (terminology).**
+  - Both *stage* and *sheaf* have the zh rendering 层 in the glossary. Chapters disambiguate with explicit `term-ref #stage`. A distinct zh rendering for stage would remove the collision.
+  - Unregistered renderings now used consistently across chapters are candidates for glossary entries. Each line gives en, zh and ja:
+    - small copy / 小副本 / 小さな複製
+    - least witness / 最小见证 / 最小の証人
+    - payload / 载荷 / ペイロード
+    - tag / 标签 / タグ
+    - environment tower / 环境塔 / 環境の塔
+    - approximation / 逼近 / 近似
+    - closure step / 闭包步骤 / 閉包の一ステップ
+    - start set / 起始集合 / 始集合
+    - default element / 默认元素 / 既定の要素
+    - pigeonhole principle / 鸽笼原理 / 鳩の巣原理
+    - diagonal set / 对角线集合 / 対角線集合
+    - transversal / 横截集 / 横断集合
+    - generator / 生成元 / 生成元
+    - Hartogs ordinal / Hartogs 序数 / Hartogs 順序数
+  - The chapters write "domain of a function" as 定义域 / 定義域. The glossary term *domain* (of a structure) is 论域 / 論域.
+- **Code observations from the batches (candidates, unchecked):** `HullExt.refute` is redundant (extensionality gives the path directly); `decode-num` duplicates `ω-num` in `ConstructibleHull`; unused imports or aliases (`SemV` in ConstructibleHull, `module SV` in CardinalAbove, several in `Condense′` and `HullStage`); unused hypotheses (`κ∉ω` in `succ-into-power`, `oβ` in `finite-excl-ω`, two hypotheses of `CardAboveLᵀ`, `Z⊆` in `OneStep`); the Gödel order lacks irreflexivity, so it is not an `SWO♯`; several "Δ₀ description" titles have no Δ₀ certificate in the current code.
+- **Superscript (owner, 2026-10-10).** `Ωⁱʳʳ` became `Ω♭` (`Ω♭Resizing`, glossary id `omega-flat-resizing`): the abbreviation of irrefutable read as a notion inside the sheaf, while `Ω♭ ℓ` is where the outer parts live, the fibre over truth of the inner part. The chapter notes that this ♭ is not the flat modality of cohesive type theory.
+- **Ω♭ named as the outer parts (owner, 2026-10-10).** "Irrefutable" stays the property word book-wide (a book-wide rename to "covering" was considered and rejected). `Ω♭ ℓ` is described as the type of outer parts, as `Ω♯ ℓ` is the type of inner parts; the pointwise outer atom keeps the name covered resizing, so the size dimension never says "covered".
+
+## 19. Site build and browser acceptance (2026-10-10, at 95b1356a)
+
+- `make site` exit 0; a fresh render (`make site-render SITE_OUT=_build/site-accept3`) has 265 modules × 3 languages, and `outcrop check-links` finds 0 broken links in 803 pages. The default `_build/site` still holds stale pages of deleted chapters (Base.Classical, Base.InternalClassical, V.Smallness), because rendering does not remove old outputs.
+- Fixtures (Playwright 1.60, Chromium 148 and desktop WebKit 26.4): all 13 pass in Chromium; WebKit passes 12, and mobile-reader stops at text-size-adjust, which desktop WebKit does not implement. Real iPhone Safari is not covered.
+- Affected chapters (Origin, the six Base chapters, L.Model, L.GCH.Theorem, L.GCH.SkolemHull) in both engines, three languages, 1280 and 390 px, light and dark: no page errors, no HTTP errors, no horizontal overflow, no figure overflow. ♭, ♯ and ⁺ render in code and figures.
+- **Open.**
+  - Outcrop: `deep-notation/universe.js` (`markCertifiedLevels`) throws on a detached `span.universe-parameter` whose parent is null (Chromium, universe fixture; no assertion fails). It belongs to the Outcrop repository.
+  - Bare ♭ and ♯ in prose (outside code spans) render small through a fallback font.
+

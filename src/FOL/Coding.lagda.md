@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import FOL.ZFStructure using ( ZFStructure )
 ```
 
 <!--en-->
-To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructureₕ`{.Agda}, whose equality and membership take values in `hProp ℓ`, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the cumulative hierarchy will supply an instance in a later chapter.
+To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda}, whose equality and membership take values in the null propositions `Ω♯⁺ ℓ`{.Agda}, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} will supply an instance in a later chapter.
 <!--zh-->
-要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个 `ZFStructureₕ`{.Agda} 结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于 `hProp ℓ`，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；累积层级会在后面的章节中给出实例。
+要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个类型为 `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；[累积层级]{.term-ref #cumulative-hierarchy}会在后面的章节中给出实例。
 <!--ja-->
-構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が `hProp ℓ` に値を取る `ZFStructureₕ`{.Agda}、すなわち構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、累積階層が後の章で実例を供給する。
+構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が零化命題 `Ω♯⁺ ℓ`{.Agda} に値を取る `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 型の構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、[累積階層]{.term-ref #cumulative-hierarchy}が後の章で実例を供給する。
 <!--/-->
 
 ```agda
-module FOL.Coding {ℓ} (𝒮 : ZFStructureₕ ℓ)
+module FOL.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
   (pr       : ZFStructure.S 𝒮 → ZFStructure.S 𝒮 → ZFStructure.S 𝒮)
   (pr-inj   : ∀ {a b c d} → pr a b ≡ pr c d → (a ≡ c) × (b ≡ d))
   (encℕ     : ℕ → ZFStructure.S 𝒮)
@@ -42,17 +43,17 @@ open import FOL.Syntax
 
 A model can quantify only over elements of its carrier, whereas terms and formulas initially live in the surrounding type theory. To make syntax available inside the model, this chapter assigns each term and formula an element of the carrier. A code is a tagged pair: the numeric tag identifies the outer constructor, and the payload contains the codes of its immediate parts. Set constants can appear directly as payloads because they already belong to the carrier.
 
-The construction assumes an injective pairing operation and an injective map from natural numbers. These hypotheses make both components recoverable from a tagged pair. The chapter first proves that term codes are injective, then defines formula codes for all ten constructors. It also gives the constant and membership cases of relational coding through `CodesT`{.Agda} and `Codes`{.Agda}. Finally, a tag-indexed description of constructor shapes supports the proof that equal codes determine equal formulas of the same arity.
+The construction assumes an injective pairing operation and an injective map from natural numbers. These hypotheses make both components recoverable from a tagged pair. The chapter first proves that term codes are injective, then defines formula codes for all ten constructors. Finally, a tag-indexed description of constructor shapes supports the proof that equal codes determine equal formulas of the same arity.
 <!--zh-->
 
 模型只能对其载体中的元素量化，而词项与公式起初存在于外部的类型论中。为了让模型内部能够使用语法，本章给每个词项和公式指派一个载体元素。一个码是带标签的对：数字标签识别最外层构造子，载荷保存各直接组成部分的码。集合常元已经属于载体，因此可以直接充当载荷。
 
-构造假设有一个单射配对运算和一个从自然数出发的单射；这两个条件保证带标签对的两部分都能恢复。本章先证明词项编码为单射，再为公式的十个构造子定义编码。它还通过 `CodesT`{.Agda} 与 `Codes`{.Agda} 给出关系式编码的常元与成员关系情形。最后，由标签索引的构造子形状描述支撑如下证明：同一元数的公式若码相等，则公式相等。
+构造假设有一个单射配对运算和一个从自然数出发的单射；这两个条件保证带标签对的两部分都能恢复。本章先证明词项编码为单射，再为公式的十个构造子定义编码。最后，由标签索引的构造子形状描述支撑如下证明：同一元数的公式若码相等，则公式相等。
 <!--ja-->
 
 モデルが量化できるのは台の元だけであるが、項と論理式は初め、外側の型理論にある。構文をモデルの内部で利用できるように、本章では各項と論理式に台の元を割り当てる。符号はタグ付きの対であり、数のタグが最外側の構成子を識別し、ペイロードが直下の部分の符号を保持する。集合定数はすでに台に属するので、そのままペイロードにできる。
 
-構成では、単射な対の操作と自然数からの単射を仮定する。この二つの仮定により、タグ付き対の両成分を復元できる。まず項の符号化が単射であることを証明し、次に論理式の十個の構成子すべてに符号を定める。また `CodesT`{.Agda} と `Codes`{.Agda} によって、関係としての符号化のうち定数と所属の場合を与える。最後に、タグで添字付けた構成子形状の記述を用いて、同じアリティの論理式は符号が等しければ等しいことを証明する。
+構成では、単射な対の操作と自然数からの単射を仮定する。この二つの仮定により、タグ付き対の両成分を復元できる。まず項の符号化が単射であることを証明し、次に論理式の十個の構成子すべてに符号を定める。最後に、タグで添字付けた構成子形状の記述を用いて、同じアリティの論理式は符号が等しければ等しいことを証明する。
 <!--/-->
 
 
@@ -73,9 +74,9 @@ The two pieces of data are an injective pairing and an injective numeral map. `p
 <!--en-->
 The objects being coded come from the syntax layer: the inductive types `Term`{.Agda} and `Formula`{.Agda}, built from two term constructors (`con` for a set constant, `var` for a variable) and ten formula constructors, from the atoms `_∈̇_` and `_≐_` through the connectives and the bounded and unbounded quantifiers. From the structure itself, only the carrier `S` is used, since coding attaches no set-theoretic operation to syntax. The empty type appears only as the codomain of impossible equations, in proofs that certain codes cannot coincide.
 <!--zh-->
-被编码的对象来自句法层：归纳类型 `Term`{.Agda} 与 `Formula`{.Agda}，由两个词项构造子 (集合常元 `con` 与变元 `var`) 和十个公式构造子组成，从原子式 `_∈̇_` 与 `_≐_` 一直到联结词以及有界与无界量词。结构本身只用到载体 `S`，因为编码不给语法附加任何集合论运算。空类型只作为不可能等式的值域出现，用于证明某些码不可能重合。
+被编码的对象来自句法一侧：归纳类型 `Term`{.Agda} 与 `Formula`{.Agda}，由两个词项构造子 (集合常元 `con` 与变元 `var`) 和十个公式构造子组成，从原子式 `_∈̇_` 与 `_≐_` 一直到联结词以及有界与无界量词。结构本身只用到载体 `S`，因为编码不给语法附加任何集合论运算。空类型只作为不可能等式的值域出现，用于证明某些码不可能重合。
 <!--ja-->
-符号化される対象は構文層から来る。すなわち帰納型 `Term`{.Agda} と `Formula`{.Agda} で、項の構成子は 2 つ (集合定数 `con` と変数 `var`)、論理式の構成子は 10 個あり、原子式 `_∈̇_` と `_≐_` から結合子、有界・無界量化子に至る。構造そのものから使うのは台 `S` だけで、符号化が構文に集合論の演算を付加することはないからである。空型は、特定の符号が一致しえないことを証明するときの、ありえない等式の値域としてだけ現れる。
+符号化される対象は構文の側から来る。すなわち帰納型 `Term`{.Agda} と `Formula`{.Agda} で、項の構成子は 2 つ (集合定数 `con` と変数 `var`)、論理式の構成子は 10 個あり、原子式 `_∈̇_` と `_≐_` から結合子、有界・無界量化子に至る。構造そのものから使うのは台 `S` だけで、符号化が構文に集合論の演算を付加することはないからである。空型は、特定の符号が一致しえないことを証明するときの、ありえない等式の値域としてだけ現れる。
 <!--/-->
 
 ```agda
@@ -107,7 +108,7 @@ The one construction: a constructor index paired with a payload. Injectivity com
 <!--en-->
 The building block is `mkTag k x = pr (encℕ k) x`: the tag is the numeral of `k` and the payload is `x`, both elements of `S` since `pr` returns one. A small example shows how the tag separates shapes: the code of a constant will be `mkTag 0 x`, while the code of a variable with index `i` will be `mkTag 1 (encℕ (toℕ i))`. If two tagged pairs were equal, the tags would have to agree; `mkTag-inj` makes this precise, composing `pr-inj` and `encℕ-inj` to return `(j ≡ k) × (x ≡ y)`. Its dual, `clash`, handles the negative case: given a proof that the tags `j` and `k` cannot be equal, it extracts the tag equation from an equality of tagged pairs and contradicts that proof, concluding in any type `A` of the ambient level.
 <!--zh-->
-基本构件是 `mkTag k x = pr (encℕ k) x`：标签是 `k` 的数字，载荷是 `x`，由于 `pr` 返回 `S` 的元素，二者都在 `S` 中。一个小例子可见标签如何区分形状：常元的码将是 `mkTag 0 x`，而序号为 `i` 的变元的码将是 `mkTag 1 (encℕ (toℕ i))`。若两个带标签对相等，标签必须一致；`mkTag-inj` 把这一点写清楚，复合 `pr-inj` 与 `encℕ-inj` 而返回 `(j ≡ k) × (x ≡ y)`。它的对偶 `clash` 处理否定情形：给定「标签 `j` 与 `k` 不可能相等」的证明，它从带标签对的等式中抽出标签等式，与该证明矛盾，从而在环境层级的任意类型 `A` 中得出结论。
+基本构件是 `mkTag k x = pr (encℕ k) x`：标签是 `k` 的数字，载荷是 `x`，由于 `pr` 返回 `S` 的元素，二者都在 `S` 中。一个小例子可见标签如何区分形状：常元的码将是 `mkTag 0 x`，而序号为 `i` 的变元的码将是 `mkTag 1 (encℕ (toℕ i))`。若两个带标签对相等，标签必须一致；`mkTag-inj` 把这一点写清楚，复合 `pr-inj` 与 `encℕ-inj` 而返回 `(j ≡ k) × (x ≡ y)`。它的对偶 `clash` 处理否定情形：给定「标签 `j` 与 `k` 不可能相等」的证明，它从带标签对的等式中抽出标签等式，与该证明矛盾，从而在环境等级的任意类型 `A` 中得出结论。
 <!--ja-->
 基本の部品は `mkTag k x = pr (encℕ k) x` である。タグは `k` の数であり、ペイロードは `x` である。`pr` が `S` の元を返すため、両者とも `S` にある。小さな例で、タグが形をどう区別するかが分かる。定数の符号は `mkTag 0 x` になり、添字 `i` の変数の符号は `mkTag 1 (encℕ (toℕ i))` になる予定である。2 つのタグ付き対が等しければタグは一致しなければならず、`mkTag-inj` がこれを正確に述べる。`pr-inj` と `encℕ-inj` を合成して `(j ≡ k) × (x ≡ y)` を返す。その双対である `clash` は否定の場合を扱う。タグ `j` と `k` が等しくなりえないことの証明が与えられると、タグ付き対の等式からタグの等式を取り出してその証明と矛盾させ、周囲のレベルの任意の型 `A` で結論する。
 <!--/-->
@@ -119,7 +120,7 @@ mkTag k x = pr (encℕ k) x
 mkTag-inj : ∀ {j k x y} → mkTag j x ≡ mkTag k y → (j ≡ k) × (x ≡ y)
 mkTag-inj p = encℕ-inj (pr-inj p .fst) , pr-inj p .snd
 
-clash : ∀ {j k x y} {A : Type ℓ} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
+clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
 ```
 
 <!--en-->
@@ -229,37 +230,6 @@ The bounded quantifiers close the list with tags `8` and `9`. Each pairs the cod
 
 ```agda
 ⌜ ∃̇∈ t φ ⌝  = mkTag 9 (pr ⌜ t ⌝ᵗ ⌜ φ ⌝)
-```
-
-<!--en-->
-## The coding relation
-
-The module next records the first cases of a relational presentation of coding. `CodesT s t` relates a set to a term, and `Codes s φ` relates a set to a formula. In this file the former contains the constant case and the latter the membership case.
-<!--zh-->
-## 编码关系
-
-模块接着记录编码的关系式表述的首批情形。`CodesT s t` 把集合与词项关联，`Codes s φ` 把集合与公式关联。本文件中，前者包含常元情形，后者包含成员关系情形。
-<!--ja-->
-## 符号化関係
-
-次に、符号化を関係として表す最初のケースを記録する。`CodesT s t` は集合と項を、`Codes s φ` は集合と論理式を関係づける。このファイルで前者が持つのは定数の場合、後者が持つのは所属の場合である。
-<!--/-->
-
-<!--en-->
-`CodesT`{.Agda} has the constructor `c-con`, which relates the code `mkTag 0 x` to the constant `con x`. The constructor `c-∈` of `Codes`{.Agda} takes derivations for the two term codes and relates their paired payload under tag `0` to the membership formula. These declarations cover exactly the cases shown here; the formula-code injectivity proof below proceeds directly from `⌜_⌝`.
-<!--zh-->
-`CodesT`{.Agda} 的构造子 `c-con` 把码 `mkTag 0 x` 与常元 `con x` 关联起来。`Codes`{.Agda} 的构造子 `c-∈` 接受两个词项码的推导，把标签 `0` 下由二者组成的载荷与成员关系公式关联起来。这些声明只覆盖此处列出的情形；下文的公式码单射性证明直接从 `⌜_⌝` 出发。
-<!--ja-->
-`CodesT`{.Agda} の構成子 `c-con` は、符号 `mkTag 0 x` を定数 `con x` に関係づける。`Codes`{.Agda} の構成子 `c-∈` は二つの項の符号についての導出を受け取り、タグ `0` のもとで対にしたペイロードを所属論理式に関係づける。これらの宣言が扱うのは、ここに示された場合だけである。後の論理式符号の単射性は `⌜_⌝` から直接証明される。
-<!--/-->
-
-```agda
-data CodesT {n : ℕ} : S → Term S n → Type ℓ where
-  c-con : (x : S)     → CodesT (mkTag 0 x) (con x)
-
-data Codes : {n : ℕ} → S → Formula S n → Type ℓ where
-  c-∈  : ∀ {n s s'} {t u : Term S n}
-       → CodesT s t → CodesT s' u → Codes (mkTag 0 (pr s s')) (t ∈̇ u)
 ```
 
 <!--en-->
@@ -377,7 +347,7 @@ shape (∃̇ a)    = refl
 <!--en-->
 The last `shape` clauses close the bounded cases, and the construction now turns around: given a tag, describe what a formula with that tag looks like. The type family `Match` does this. For tag `k`, `Match k φ` is the type of ways `φ` can arise from a constructor of index `k`: one dependent-pair layer per subformula slot, ending in a path `φ ≡` the constructor applied to those slots. For tags `0` and `1` the slots are two terms, closing with the constructors `_∈̇_` and `_≐_`.
 <!--zh-->
-最后几条 `shape` 子句了结有界情形，构造到此转了一个方向：给定标签，描述带该标签的公式长什么样。类型族 `Match` 承担这个任务。对标签 `k`，`Match k φ` 是「`φ` 能由序号为 `k` 的构造子产生」的方式所成的类型：每个子公式槽位一层依值序对，末端是一条路径 `φ ≡` 加上构造子作用于这些槽位的结果。对标签 `0` 与 `1`，槽位是两个词项，分别以构造子 `_∈̇_` 与 `_≐_` 收尾。
+最后几条 `shape` 子句了结有界情形，构造到此转了一个方向：给定标签，描述带该标签的公式长什么样。类型族 `Match` 承担这个任务。对标签 `k`，`Match k φ` 是「`φ` 能由序号为 `k` 的构造子产生」的方式所成的类型：每个子公式槽位一重依值序对，末端是一条路径 `φ ≡` 加上构造子作用于这些槽位的结果。对标签 `0` 与 `1`，槽位是两个词项，分别以构造子 `_∈̇_` 与 `_≐_` 收尾。
 <!--ja-->
 最後の `shape` の節が有界の場合を閉じ、構成はここで逆向きに転じる。タグが与えられたとき、そのタグを持つ論理式がどのような形かを記述する。これを担うのが型族 `Match` である。タグ `k` に対し `Match k φ` は、`φ` が番号 `k` の構成子から生じる仕方の型である。部分論理式のスロットごとに従属対の 1 段があり、最後はそれらのスロットに構成子を適用した結果への道 `φ ≡` で終わる。タグ `0` と `1` ではスロットは 2 つの項で、構成子 `_∈̇_` と `_≐_` で閉じる。
 <!--/-->
@@ -387,7 +357,7 @@ shape (∀̇ a)    = refl
 shape (∀̇∈ t a) = refl
 shape (∃̇∈ t a) = refl
 
-Match : ∀ {n} → ℕ → Formula S n → Type ℓ
+Match : ∀ {n} → ℕ → Formula S n → Type (ℓ-suc ℓ)
 Match {n} 0  φ = Σ[ t ∶ Term S n ] (Σ[ u ∶ Term S n ] (φ ≡ (t ∈̇ u)))
 ```
 
@@ -524,7 +494,7 @@ The disjunction and implication clauses instantiate the recipe with their own co
 <!--en-->
 The unbounded quantifiers simplify the recipe: the payload is a single sub-code, so the transported equation is directly `⌜ a ⌝ ≡ ⌜ a' ⌝`, and one recursive call wrapped in `cong ∃̇_` or `cong ∀̇_`, closed with `sym q`, suffices. The bounded quantifier `∀̇∈` is where the two levels of coding meet in one constructor: after the `pr-inj` split, the term component is resolved by `⌜⌝ᵗ-inj` and the formula component by the recursive `⌜⌝-inj`, and `cong₂ ∀̇∈` reassembles both, with `sym q` finishing as always.
 <!--zh-->
-无界量词让配方更简单：载荷是单个子码，转移后的等式直接就是 `⌜ a ⌝ ≡ ⌜ a' ⌝`，一次递归调用包上 `cong ∃̇_` 或 `cong ∀̇_`，再以 `sym q` 收尾即可。有界量词 `∀̇∈` 则是两层编码在一个构造子中相遇之处：经 `pr-inj` 拆分后，项分量由 `⌜⌝ᵗ-inj` 解决，公式分量由递归的 `⌜⌝-inj` 解决，`cong₂ ∀̇∈` 把两者重组，最后照例以 `sym q` 收束。
+无界量词让配方更简单：载荷是单个子码，转移后的等式直接就是 `⌜ a ⌝ ≡ ⌜ a' ⌝`，一次递归调用包上 `cong ∃̇_` 或 `cong ∀̇_`，再以 `sym q` 收尾即可。有界量词 `∀̇∈` 则是两套编码在一个构造子中相遇之处：经 `pr-inj` 拆分后，项分量由 `⌜⌝ᵗ-inj` 解决，公式分量由递归的 `⌜⌝-inj` 解决，`cong₂ ∀̇∈` 把两者重组，最后照例以 `sym q` 收束。
 <!--ja-->
 無界量化子では処方が単純になる。ペイロードは単一の部分符号なので、輸送された等式は直接 `⌜ a ⌝ ≡ ⌜ a' ⌝` であり、`cong ∃̇_` か `cong ∀̇_` で包んだ再帰呼び出し 1 回と、最後の `sym q` で足りる。有界量化子 `∀̇∈` は、2 つのレベルの符号化が 1 つの構成子の中で出会う場所である。`pr-inj` で分解した後、項の成分は `⌜⌝ᵗ-inj` が、論理式の成分は再帰的な `⌜⌝-inj` が解決し、`cong₂ ∀̇∈` が両者を組み立て直し、最後はいつものように `sym q` で締める。
 <!--/-->
@@ -540,7 +510,7 @@ The unbounded quantifiers simplify the recipe: the payload is a single sub-code,
 <!--en-->
 The bounded existential mirrors the bounded universal, completing the ten cases. The top level then assembles the theorem. Given `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`, `go` needs a match of `ψ` against the tag of `φ`, but `matches ψ` lives at the tag of `ψ`. These may differ as numbers, so the match is transported: `tp .fst` is a path `tagOf φ ≡ tagOf ψ`, and `subst` along its symmetry re-indexes `matches ψ` to the type `Match (tagOf φ) ψ`, which is exactly what `go` expects.
 <!--zh-->
-有界存在量词与有界全称平行，十个情形到此齐备。顶层随后组装定理。给定 `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`，`go` 需要一个以 `φ` 之标签索引的 `ψ` 的匹配，而 `matches ψ` 位于 `ψ` 的标签处。作为数二者可能不同，因此匹配要被转移：`tp .fst` 是一条路径 `tagOf φ ≡ tagOf ψ`，沿其对称作 `subst` 便把 `matches ψ` 重定索引到类型 `Match (tagOf φ) ψ`，这正是 `go` 所期望的。
+有界存在量词与有界全称平行，十个情形到此齐备。随后组装整个定理。给定 `e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝`，`go` 需要一个以 `φ` 之标签索引的 `ψ` 的匹配，而 `matches ψ` 位于 `ψ` 的标签处。作为数二者可能不同，因此匹配要被转移：`tp .fst` 是一条路径 `tagOf φ ≡ tagOf ψ`，沿其对称作 `subst` 便把 `matches ψ` 重定索引到类型 `Match (tagOf φ) ψ`，这正是 `go` 所期望的。
 <!--ja-->
 有界存在量化子は有界全称量化子と対応しており、これで 10 の場合がそろう。そのうえで大域的な定理が組み立てられる。`e : ⌜ φ ⌝ ≡ ⌜ ψ ⌝` が与えられると、`go` には `φ` のタグで添字づけられた `ψ` の適合が必要であるが、`matches ψ` は `ψ` のタグのところに住んでいる。数として両者は異なり得るので、適合を輸送する。`tp .fst` は道 `tagOf φ ≡ tagOf ψ` であり、その対称に沿って `subst` すると `matches ψ` は型 `Match (tagOf φ) ψ` に添字づけ直され、これは `go` が期待するものとちょうど一致する。
 <!--/-->
@@ -574,7 +544,7 @@ Terms and formulas now have codes in `S`: `⌜_⌝`{.Agda} attaches a constructo
 <!--zh-->
 ## 小结
 
-词项与公式如今都有 `S` 中的码：`⌜_⌝`{.Agda} 把构造子标签附到各部分的码上，常元则以其底层集合作为载荷。本文件记录关系式编码的常元情形与成员关系情形，随后证明在固定元数下一个码至多决定一条公式。整个构造只以单射配对和自然数的单射为参数。
+词项与公式如今都有 `S` 中的码：`⌜_⌝`{.Agda} 把构造子标签附到各部分的码上，常元则以其[底层]{.gloss}集合作为载荷。本文件记录关系式编码的常元情形与成员关系情形，随后证明在固定元数下一个码至多决定一条公式。整个构造只以单射配对和自然数的单射为参数。
 <!--ja-->
 ## まとめ
 

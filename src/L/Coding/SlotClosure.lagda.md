@@ -3,162 +3,79 @@
 ```
 
 <!--en-->
-# Closing a code slot under its seven constructors
+# Closure of the satisfaction slot
 <!--zh-->
-# 使编码槽位对七种构造闭合
+# 满足关系槽位的封闭性
 <!--ja-->
-# コードスロットを七つの構成子について閉じる
+# 充足関係スロットの閉性
 <!--/-->
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+This chapter proves that the slot of a formula, the set of keys of the formula and of all its subformulas, satisfies `closedAt`{.Agda}, with one clause for each of the seven constructors that carry subformulas. This is the closure premise needed to define a recursion over those keys. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉包の前提である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SlotClosure {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Coding.SlotClosure {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives; recΩ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr; pr-inj )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Model {ℓ} using ( module LCode; prʟ; prʟ-fst )
-open import L.Coding.Closure {ℓ} using ( closedAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt )
-open import L.Axioms.Numerals {ℓ} using ( numeralL; numeralL-fst )
-open import L.Coding.SatisfactionTable {ℓ} lem
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
+open import L.Coding.Closure {ℓ} Ω♯r
+  using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
+open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
 ```
 
 <!--en-->
-Inside `L`, every formula is coded as an element of the carrier, and every formula has a key: the ordered pair of its arity numeral first and its code second. A slot at a bound collects the keys of a formula together with the keys of all its subformulas, so the slot is a tree of keys, and the bound is only an interface parameter of the lemmas about it. This chapter proves that the slot is closed: whenever the key of a compound formula lies in the slot, the keys of its immediate subformulas lie there as well, and this for the seven constructors that carry subformulas.
+## The closure demand on the slot
+
+The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of all its subformulas. The formula `closedAt`{.Agda} says of a set of keys that it contains, for each key of a compound formula, the keys of the immediate subformulas that the constructor demands. The slot is expected to satisfy it, since it contains the keys of all subformulas. We prove this, so that the slot can serve as the domain of a recursion over keys. The statement `slotClosed`{.Agda} is a satisfaction in the constructible universe, in an environment whose entries are the base set `B`{.Agda}, the table, the slot and an ambient environment `γ`{.Agda}. As in the preceding chapters, `S`{.Agda} is the carrier of that universe, `x ∈ᵗ y`{.Agda} is membership in the hierarchy, and `_⊨_`{.Agda} is satisfaction in the constructible universe. The connectives `_∧̃_`{.Agda} on truth values come from `Connectives`{.Agda}.
 <!--zh-->
-在 `L` 内部，每条公式都被编码为载体的元素，且每条公式都有一个键：以元数数码居前、公式编码居后的有序对。某个界处的槽位收集一条公式及其全部子公式的键，因此槽位是一棵键树，而界只是相关引理的接口参数。本章证明槽位是闭合的：凡复合公式的键位于槽位中，其直接子公式的键也位于其中；这对带子公式的七种构造子逐一成立。
+## 槽位上的封闭性要求
+
+公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧̃_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
-`L` の内部では、すべての論理式が台の要素として符号化され、すべての論理式が鍵をもつ。それは、アリティの数項を先に、コードを後に置く順序対である。ある上界のスロットは、一つの論理式とそのすべての部分論理式の鍵を集めるので、スロットは鍵の木であり、上界はそれに関する補題のインターフェースの引数にすぎない。本章は、スロットが閉じていることを証明する。複合論理式の鍵がスロットにあれば、その直接の部分論理式の鍵もそこにある。これは、部分論理式をもつ七つの構成子のそれぞれについて成り立つ。
-<!--/-->
+## スロットへの閉包の要求
 
-<!--en-->
-The abstract closure principles become concrete here: the keys generated by a formula's syntax tree satisfy `closedAt`{.Agda}. This is the exact closure premise needed to define a graph recursively over those keys.
-
-Seven of the language's constructors carry subformulas; the other three do not, and for them there is nothing to close. Each of the seven clauses is four moves: invert a member of the slot back to the formula whose key it is, compute that formula's constructor from the clause's tag, put the parts' keys back into the compound's own slot, and carry them up to the slot of the whole.
-<!--zh-->
-抽象的闭合原理在这里落实到具体对象：由公式语法树生成的诸键满足 `closedAt`{.Agda}。这正是沿这些键递归定义图时所需的闭合前提。
-
-语言的构造子中有七个带子公式，其余三个不带，对后者无可闭合。七条子句各是四个动作：把槽位的元素求逆回「它是谁的键」的那条公式、从子句的标签算出那条公式的构造子、把部件的键放回复合公式自己的槽位、再把它们提升到整体的槽位。
-<!--ja-->
-抽象的な閉包原理を、ここでは具体的な対象に適用する。論理式の構文木が生成する鍵の集合が `closedAt`{.Agda} を満たすことを示す。これは、それらの鍵に沿ってグラフを再帰的に定義するために必要な閉包条件そのものである。
-
-言語の構成子のうち七つは部分論理式をもち、残りの三つはもたない。後者については閉じるべきものがない。七つの場合はそれぞれ四つの動きからなる。スロットの要素を、それが鍵である論理式へ逆にたどり、場合の標識からその論理式の構成子を割り出し、部分の鍵を複合論理式自身のスロットへ戻し、そして全体のスロットへ持ち上げる、という四つである。
-<!--/-->
-
-<!--en-->
-Three mathematical objects organize the chapter. The key `keyʟ χ`{.Agda} of a formula `χ` of arity `j` is the ordered pair of the numeral `j` and the code of `χ`, where the code itself is the coding module's encoding `LCode.⌜ χ ⌝`{.Agda}. The slot `slot B φ`{.Agda} is a set of such keys, namely the keys of `φ` and of its whole subformula tree. And `closedAt`{.Agda} is the statement that a slot is closed under the seven constructors, conjunction, disjunction, implication, the two quantifiers, and the two bounded quantifiers.
-<!--zh-->
-本章围绕三个数学对象展开。元数为 `j` 的公式 `χ` 的键 `keyʟ χ`{.Agda} 是数码 `j` 与 `χ` 的编码构成的有序对，而编码本身是编码模块的编码 `LCode.⌜ χ ⌝`{.Agda}。槽位 `slot B φ`{.Agda} 是由这类键组成的集合，即 `φ` 及其整棵子公式树的键。`closedAt`{.Agda} 则陈述：一个槽位对七个构造子闭合，即合取、析取、蕴含、两个量词与两个有界量词。
-<!--ja-->
-本章は三つの数学的対象を軸に進む。アリティ `j` の論理式 `χ` の鍵 `keyʟ χ`{.Agda} は、数項 `j` と `χ` のコードの順序対であり、コードそのものは符号化のモジュールのエンコーディング `LCode.⌜ χ ⌝`{.Agda} である。スロット `slot B φ`{.Agda} は、そのような鍵の集合、すなわち `φ` とその部分論理式の木全体の鍵の集合である。そして `closedAt`{.Agda} は、スロットが七つの構成子、合取・選言・含意・二つの量化子・二つの有界量化子について閉じているという主張である。
-<!--/-->
-
-<!--en-->
-Formulas are those of the object language, and their satisfaction is read in the constructible structure: the satisfaction symbol below always means satisfaction there. The ambient hierarchy supplies the underlying elements of which keys and slots are made.
-<!--zh-->
-公式即对象语言的公式，其满足在可构造结构中读取：下文的满足符号一律指那里的满足。外围层级提供键与槽位所由构成的底层元素。
-<!--ja-->
-論理式は対象言語の論理式であり、その充足は構成可能な構造の中で読まれる。以下の充足の記号は、つねにそこの充足を意味する。周囲の階層は、鍵とスロットを作る底の要素を供給する。
-<!--/-->
-
-<!--en-->
-Ordered pairs code the keys, with recoverable components, so a key can be taken apart into its arity component and its code component. The constructible structure carries the codes; the coding module defines the encoding `⌜_⌝`{.Agda} of formulas and the pair operation on codes; and the closure module states the seven closure clauses and their introduction forms, shape by shape.
-<!--zh-->
-有序对编码键，且分量可恢复，因此一个键可以拆开为元数分量与编码分量。可构造结构承载诸编码；编码模块定义公式的编码 `⌜_⌝`{.Agda} 与码上的配对运算；闭包模块则逐形状陈述七条闭合子句及其引入形式。
-<!--ja-->
-順序対は鍵を符号化し、成分は復元できるので、一つの鍵はアリティの成分とコードの成分に分解できる。構成可能な構造がコードを担い、符号化のモジュールは論理式のエンコーディング `⌜_⌝`{.Agda} とコード上の対の演算を定義する。そして閉包のモジュールは、七つの閉包の場合とその導入の形を、形ごとに述べる。
-<!--/-->
-
-<!--en-->
-The satisfaction table chapter is the source of the three central objects. It defines the key `keyʟ`{.Agda} of a formula, the shape lemma `keyʟ-shape`{.Agda} that decomposes a formula by its constructor tag, the slot `slot`{.Agda} attached to a formula at a bound, the inversion `slot-inv`{.Agda} that returns a slot member to the formula it is a key of, and the parts lemmas `Parts`{.Agda} on the key tree.
-<!--zh-->
-满足表一章是三个核心对象的出处。它定义了公式的键 `keyʟ`{.Agda}、按构造子标签分解公式的形状引理 `keyʟ-shape`{.Agda}、挂在公式与某个界上的槽位 `slot`{.Agda}、把槽位元素求逆回其键所属公式的 `slot-inv`{.Agda}，以及关于键树的部件引理 `Parts`{.Agda}。
-<!--ja-->
-充足表の章は、三つの中心の対象の出所である。そこでは、論理式の鍵 `keyʟ`{.Agda}、構成子の標識で論理式を分解する形状の補題 `keyʟ-shape`{.Agda}、論理式と上界に付けられたスロット `slot`{.Agda}、スロットの要素をその鍵である論理式へ戻す `slot-inv`{.Agda}、そして鍵の木についての部品の補題 `Parts`{.Agda} が定義される。
-<!--/-->
-
-<!--en-->
-A slot member can be inverted only under propositional truncation, so every clause eliminates that truncation into a proposition. The binary same-arity case has a conjunction of two membership propositions; each unary or bounded case has one membership proposition.
-<!--zh-->
-槽位元素只能在命题截断下求逆，因此每条子句都把该截断消去到一个命题。保持元数的二元情形以两个成员关系命题的合取为目标；一元情形与有界情形的目标则各是一个成员关系命题。
-<!--ja-->
-スロットの要素は命題的切り詰めのもとでのみ逆にたどれるので、各場合はその切り詰めを命題へ消去する。アリティを保つ二項の場合の目標は二つの所属命題の連言であり、一項の場合と有界の場合の目標はそれぞれ一つの所属命題である。
+論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ}
 ```
 
 <!--en-->
-Arity is recorded by numerals, and the constructors that raise the arity record the successor of a numeral; both come from the ambient infinity set.
+## Rebuilding keys from codes
+
+From here on a base set `B : S`{.Agda} is fixed. The closure demand speaks of keys of the form `pr ar p`{.Agda}, where `p`{.Agda} is a code taken apart from a key, whereas the slot is built from keys `keyʟ χ`{.Agda}. Two small equations connect them. The slot of a formula is abbreviated `Sl`{.Agda}.
 <!--zh-->
-元数以数码记录，而抬升元数的构造子记录的是数码的后继；二者都取自外围的无穷集合。
+## 由码重建键
+
+从这里起固定基集 `B : S`{.Agda}。封闭性要求谈论的是形如 `pr ar p`{.Agda} 的键，其中 `p`{.Agda} 是从键中拆出的码；而槽位是由键 `keyʟ χ`{.Agda} 构成的。两条小等式把二者联系起来。公式的槽位简记为 `Sl`{.Agda}。
 <!--ja-->
-アリティは数項で記録され、アリティを上げる構成子は数項の後続を記録する。どちらも周囲の無限集合から来る。
-<!--/-->
+## 符号から鍵を組み直す
 
-```agda
-open InfinitySet using ( #_; sucV )
-```
-
-<!--en-->
-The carrier of the constructible structure is the type on which every code, key, and slot of the chapter lives.
-<!--zh-->
-可构造结构的载体是本章一切码、键与槽位所居的类型。
-<!--ja-->
-構成可能な構造の台は、本章のすべてのコード・鍵・スロットの住む型である。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ
-```
-
-<!--en-->
-Here `Vec S n`{.Agda} denotes a length-`n`{.Agda} environment vector. The relation renamed to `_⊨_`{.Agda} is satisfaction in the restricted constructible structure, evaluated under such an environment.
-<!--zh-->
-这里的 `Vec S n`{.Agda} 表示长度为 `n`{.Agda} 的环境向量；重命名为 `_⊨_`{.Agda} 的关系，则是在这种环境下读取限制可构造结构中的满足。
-<!--ja-->
-ここで `Vec S n`{.Agda} は長さ `n`{.Agda} の環境ベクトルを表す。`_⊨_`{.Agda} と改名された関係は、その環境のもとで制限された構成可能構造の充足を読むものである。
-<!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-## Putting a part's key back
-
-The key tree is governed by the parts lemmas. `Parts.self`{.Agda} says that a formula's own key lies in its own slot, and `Parts.left`{.Agda}, `Parts.right`{.Agda}, and `Parts.only`{.Agda} say that the slot of a compound contains the keys from the slots of its immediate parts: this is subtree inclusion along the constructor tree, supplied by the parts lemmas and the inversion, never by an ordering of the bound. The bound `B` travels through them only as an interface parameter. What a closure clause needs, therefore, is to recognize the pair it reads as a part's key; the two lemmas below do exactly that.
-<!--zh-->
-## 把部件的键放回去
-
-键树由部件引理支配。`Parts.self`{.Agda} 说公式自己的键在自己的槽位中；`Parts.left`{.Agda}、`Parts.right`{.Agda} 与 `Parts.only`{.Agda} 说复合公式的槽位包含其直接部件槽位中的键：这是沿构造子树的子树包含，由部件引理与求逆给出，从不来自界的任何序或向下的闭合。界 `B` 在其中只是作为接口参数传递。于是闭合子句所需做的，是把子句所读的对认作某个部件的键；下面两条引理恰完成此事。
-<!--ja-->
-## 成分の鍵をスロットへ戻す
-
-鍵の木は部品の補題に支配される。`Parts.self`{.Agda} は、論理式自身の鍵が自分のスロットにあることを言い、`Parts.left`{.Agda}、`Parts.right`{.Agda}、`Parts.only`{.Agda} は、複合論理式のスロットが直接の部分のスロットの鍵を含むことを言う。これは構成子の木に沿った部分木の包含であり、部品の補題と逆にたどる操作によって与えられ、上界の順序や下方の閉じ方から来るものではない。上界 `B` は、これらの補題のインターフェースの引数として渡されるだけである。したがって閉包の場合に必要なのは、読まれた対を部分の鍵として認めることである。以下の二つの補題がちょうどそれを行う。
+ここから基底集合 `B : S`{.Agda} を固定する。閉包の要求は `pr ar p`{.Agda} の形の鍵について語る。ここで `p`{.Agda} は鍵から取り出した符号である。一方、スロットは鍵 `keyʟ χ`{.Agda} から作られる。二つの小さな等式がこれらを結ぶ。論理式のスロットを `Sl`{.Agda} と略記する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -169,6 +86,14 @@ module _ (B : S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`Sl`{.Agda}) The slot of a formula over the base `B`{.Agda}, abbreviated for use in the lemmas below. It is private.
+<!--zh-->
+**定义** (`Sl`{.Agda}) 基 `B`{.Agda} 之上公式的槽位，为下面的引理而简记。它是私有的。
+<!--ja-->
+**定義** (`Sl`{.Agda}) 基底 `B`{.Agda} の上の論理式のスロットで、以下の補題のために略記する。非公開である。
+<!--/-->
+
 ```agda
   private
     Sl : ∀ {n} → Formula S n → S
@@ -176,24 +101,24 @@ module _ (B : S) where
 ```
 
 <!--en-->
-The key computation, stated for a formula `χ` of arity `j`: any pair whose first component is the arity numeral `# j` and whose second component is the code component of `⌜ χ ⌝`{.Agda} equals the key `(keyʟ χ) .fst`. Note the three quantities are distinct: `⌜ χ ⌝`{.Agda} is the code of the formula, its first component is what enters the key, and the key is the ordered pair with the numeral in front.
+**Lemma** (`key≡`{.Agda}) If the arity `ar`{.Agda} is the numeral of the arity `j`{.Agda} of a formula `χ`{.Agda}, and `p`{.Agda} is the underlying set of the code of `χ`{.Agda}, then the pair `pr ar p`{.Agda} is the underlying set of the key of `χ`{.Agda}.
 <!--zh-->
-键的计算，就元数为 `j` 的公式 `χ` 陈述：凡第一分量为元数数码 `# j`、第二分量为 `⌜ χ ⌝`{.Agda} 的编码分量的对，都等于键 `(keyʟ χ) .fst`。注意三个量互不相同：`⌜ χ ⌝`{.Agda} 是公式的编码，其第一分量才是进入键的那个量，而键是数码居前的有序对。
+**引理** (`key≡`{.Agda}) 若元数 `ar`{.Agda} 是公式 `χ`{.Agda} 的元数 `j`{.Agda} 的数码，且 `p`{.Agda} 是 `χ`{.Agda} 的码的[底层]{.gloss}集合，则对 `pr ar p`{.Agda} 是 `χ`{.Agda} 的键的[底层]{.gloss}集合。
 <!--ja-->
-鍵の計算は、アリティ `j` の論理式 `χ` について次のように述べる。第一成分がアリティの数項 `# j`、第二成分が `⌜ χ ⌝`{.Agda} のコードの成分であるような対は、すべて鍵 `(keyʟ χ) .fst` と等しくなる。三つの量は互いに別物である。`⌜ χ ⌝`{.Agda} は論理式のコードであり、その第一成分が鍵に入る量であり、鍵は数項を先頭に置く順序対である。
+**補題** (`key≡`{.Agda}) 元数 `ar`{.Agda} が論理式 `χ`{.Agda} のアリティ `j`{.Agda} の数項であり、`p`{.Agda} が `χ`{.Agda} の符号の基礎となる集合なら、対 `pr ar p`{.Agda} は `χ`{.Agda} の鍵の基礎となる集合である。
 <!--/-->
 
 ```agda
-  key≡ : ∀ {j} (χ : Formula S j) (ar p : V ℓ) → # j ≡ ar
+  key≡ : ∀ {j} (χ : Formula S j) (ar p : V♯) → # j ≡ ar
        → p ≡ (LCode.⌜ χ ⌝) .fst → pr ar p ≡ (keyʟ χ) .fst
 ```
 
 <!--en-->
-Both hypotheses are needed, the arity equation and the code-component equation, and the proof is a short chain through the two computation laws: the first component of the numeral of `j` is `# j`, and the first component of the coded pair is the pair of first components.
+**Proof** The two equations `qa`{.Agda} and `qp`{.Agda} rewrite the pair into the pair of the numeral of `j`{.Agda} and the code of `χ`{.Agda}, by `numeralL-fst`{.Agda}. The equation `prʟ-fst`{.Agda} then identifies it with the underlying set of `keyʟ χ`{.Agda}.
 <!--zh-->
-两条假设都必须用到：元数等式与编码分量等式。证明是穿过两条计算法则的短链：`j` 的数码的第一分量是 `# j`，而编码对的第一分量是第一分量的对。
+**证明** 两条等式 `qa`{.Agda} 与 `qp`{.Agda} 把这个对改写为 `j`{.Agda} 的数码与 `χ`{.Agda} 的码的对，其中用到 `numeralL-fst`{.Agda}。再由 `prʟ-fst`{.Agda} 把它等同于 `keyʟ χ`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
-仮定は二つとも必要である。アリティの等式と、コードの成分の等式である。証明は、二つの計算法則を通る短い連鎖である。`j` の数項の第一成分は `# j` であり、符号化された対の第一成分は第一成分どうしの対である。
+**証明** 二つの等式 `qa`{.Agda} と `qp`{.Agda} が対を、`numeralL-fst`{.Agda} を使って `j`{.Agda} の数項と `χ`{.Agda} の符号の対に書き換える。次に `prʟ-fst`{.Agda} がそれを `keyʟ χ`{.Agda} の基礎となる集合と同一視する。
 <!--/-->
 
 ```agda
@@ -204,24 +129,24 @@ Both hypotheses are needed, the arity equation and the code-component equation, 
 ```
 
 <!--en-->
-The raised form states the same for a formula `χ` of arity `suc j`: the key's first component is then the successor of the arity numeral, which is exactly what a clause reads when the constructor raises the arity.
+**Lemma** (`keyS≡`{.Agda}) The body of a quantifier has arity `suc j`{.Agda} when the quantifier has arity `j`{.Agda}. The same equation therefore holds with the successor numeral: if `ar`{.Agda} is the numeral of `j`{.Agda} and `p`{.Agda} is the underlying set of the code of a formula `χ`{.Agda} of arity `suc j`{.Agda}, then `pr (sucV ar) p`{.Agda} is the underlying set of the key of `χ`{.Agda}.
 <!--zh-->
-抬升形式对元数为 `suc j` 的公式 `χ` 陈述同一事实：此时键的第一分量是元数数码的后继，而这恰是构造子抬升元数时子句所读取的量。
+**引理** (`keyS≡`{.Agda}) 量词的元数为 `j`{.Agda} 时，它的主体元数为 `suc j`{.Agda}。因此同一个等式在后继数码下也成立：若 `ar`{.Agda} 是 `j`{.Agda} 的数码，`p`{.Agda} 是元数为 `suc j`{.Agda} 的公式 `χ`{.Agda} 的码的[底层]{.gloss}集合，则 `pr (sucV ar) p`{.Agda} 是 `χ`{.Agda} 的键的[底层]{.gloss}集合。
 <!--ja-->
-持ち上げられた形は、アリティが `suc j` である論理式 `χ` に対して同じことを述べる。このとき鍵の第一成分はアリティの数項の後続であり、これが構成子がアリティを上げるときに場合が読む量である。
+**補題** (`keyS≡`{.Agda}) 量化子のアリティが `j`{.Agda} のとき、その本体のアリティは `suc j`{.Agda} である。したがって同じ等式が後者の数項についても成り立つ。`ar`{.Agda} が `j`{.Agda} の数項で、`p`{.Agda} がアリティ `suc j`{.Agda} の論理式 `χ`{.Agda} の符号の基礎となる集合なら、`pr (sucV ar) p`{.Agda} は `χ`{.Agda} の鍵の基礎となる集合である。
 <!--/-->
 
 ```agda
-  keyS≡ : ∀ {j} (χ : Formula S (suc j)) (ar p : V ℓ) → # j ≡ ar
+  keyS≡ : ∀ {j} (χ : Formula S (suc j)) (ar p : V♯) → # j ≡ ar
         → p ≡ (LCode.⌜ χ ⌝) .fst → pr (sucV ar) p ≡ (keyʟ χ) .fst
 ```
 
 <!--en-->
-The chain is the same, with the successor pushed through the arity equation: the numeral of `suc j` has first component `suc (# j)`, and the clause's raised reading matches it.
+**Proof** The argument is the same, with `cong sucV`{.Agda} taking the equation of arities to the successor and `numeralL-fst (suc j)`{.Agda} giving the numeral of the successor arity.
 <!--zh-->
-链是同一条，只是把后继沿元数等式推过去：`suc j` 的数码的第一分量是 `suc (# j)`，而子句的抬升读法与之相合。
+**证明** 论证相同，只是用 `cong sucV`{.Agda} 把元数的等式送到后继，用 `numeralL-fst (suc j)`{.Agda} 给出后继元数的数码。
 <!--ja-->
-連鎖は同じで、後続をアリティの等式に沿って押し進めるだけである。`suc j` の数項の第一成分は `suc (# j)` であり、場合の持ち上げられた読みと一致する。
+**証明** 議論は同じで、`cong sucV`{.Agda} がアリティの等式を後者へ送り、`numeralL-fst (suc j)`{.Agda} が後者のアリティの数項を与える。
 <!--/-->
 
 ```agda
@@ -232,17 +157,17 @@ The chain is the same, with the successor pushed through the arity equation: the
 ```
 
 <!--en-->
-## The seven clauses
+## Closure for each shape of constructor
 
-The clauses are organized by the shape of the closure each constructor demands. Four bodies are proved, one per shape: a binary constructor keeping the arity, a unary constructor keeping it, a unary constructor raising it, and a binary constructor pairing a term with a raised-arity formula. What changes between two clauses of the same body is the constructor's tag and which parts it hands back, and both are arguments. Each clause runs in four moves: invert the slot member into a formula, read off its constructor by the tag, put the parts' keys back into that formula's own slot, and carry them up to the slot of the whole.
+Now fix a formula `φ`{.Agda} and an ambient environment `γ`{.Agda}. The seven constructors with subformulas fall into three shapes, according to the shape of the payload of their codes, and each shape gets one general lemma. The binary connectives carry two subformulas of the same arity. The unbounded quantifiers carry one subformula of the successor arity. The bounded quantifiers carry a term and a subformula of the successor arity, and only the subformula is demanded. Each lemma takes the constructor, the way a formula with its tag is taken apart, the payload equation and the inclusion of the slot of the subformula in the slot of the compound formula. The seven clauses are then instances of these three lemmas.
 <!--zh-->
-## 七条子句
+## 各种形状的构造子的封闭性
 
-子句按各构造子所要求的闭合形状组织。共证明四个主体，每种形状一个：保持元数的二元构造子、保持元数的一元构造子、抬升元数的一元构造子、把项与抬升元数公式配对的二元构造子。同一主体下两条子句的不同只在构造子的标签与其交还的部件，而两者都是参数。每条子句经四个动作运行：把槽位元素求逆成一条公式、按标签读出其构造子、把部件的键放回该公式自己的槽位、再提升到整体的槽位。
+现在固定一条公式 `φ`{.Agda} 和一个外围环境 `γ`{.Agda}。带有子公式的七个构造子按它们的码的载荷形状分成三类，每一类有一条一般的引理。二元联结词带两个同元数的子公式。无界量词带一个后继元数的子公式。有界量词带一个词项和一个后继元数的子公式，其中只有子公式被要求。每条引理取构造子、带该标签的公式被拆开的方式、载荷等式，以及子公式的槽位包含于复合公式的槽位这一事实。七条子句就是这三条引理的实例。
 <!--ja-->
-## 七つの場合
+## 構成子の形ごとの閉包
 
-場合の構成は、構成子ごとに要求される閉包の形に従う。証明される本体は四つで、形ごとに一つである。アリティを保つ二項の構成子、アリティを保つ一項の構成子、アリティを上げる一項の構成子、そして項とアリティが一段上がった論理式の対を取る二項の構成子である。同じ本体の中で二つの場合が違うのは、構成子の標識と、どの部分を手渡すかだけであり、どちらも引数である。それぞれの場合は四つの動きで進む。スロットの要素を論理式へ逆にたどり、標識でその構成子を読み、部分の鍵をその論理式自身のスロットへ戻し、全体のスロットへ持ち上げる。
+ここで論理式 `φ`{.Agda} と周囲の環境 `γ`{.Agda} を固定する。部分式をもつ七つの構成子は、符号のペイロードの形によって三つの型に分かれ、各型に一般の補題が一つある。二項結合子は同じアリティの二つの部分式をもつ。非有界の量化子は後者のアリティの部分式を一つもつ。有界量化子は項と後者のアリティの部分式をもち、要求されるのは部分式だけである。各補題は、構成子、そのタグをもつ論理式の分解の仕方、ペイロードの等式、部分式のスロットが複合論理式のスロットに含まれることを引数にとる。七つの節はこれら三つの補題の具体例である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -253,31 +178,43 @@ The clauses are organized by the shape of the closure each constructor demands. 
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Construction** (`δ`{.Agda} `Ci`{.Agda})
+
+- `δ`{.Agda} The environment whose first three entries are the base `B`{.Agda}, the table of `φ`{.Agda} and the slot of `φ`{.Agda}, followed by `γ`{.Agda}.
+- `Ci`{.Agda} The position of the slot in `δ`{.Agda}, the third entry.
+
+Both are private.
+<!--zh-->
+**构造** (`δ`{.Agda} `Ci`{.Agda})
+
+- `δ`{.Agda} 环境，其前三项是基 `B`{.Agda}、`φ`{.Agda} 的表和 `φ`{.Agda} 的槽位，其后是 `γ`{.Agda}。
+- `Ci`{.Agda} 槽位在 `δ`{.Agda} 中的位置，即第三项。
+
+两者都是私有的。
+<!--ja-->
+**構成** (`δ`{.Agda} `Ci`{.Agda})
+
+- `δ`{.Agda} 最初の三つの項が基底 `B`{.Agda}、`φ`{.Agda} の表、`φ`{.Agda} のスロットで、その後に `γ`{.Agda} が続く環境。
+- `Ci`{.Agda} `δ`{.Agda} の中でのスロットの位置、すなわち三番目の項。
+
+どちらも非公開である。
+<!--/-->
+
 ```agda
     private
       δ : Vec S (suc (suc (suc k)))
       δ = B ∷ satTable B φ ∷ Sl φ ∷ γ
-```
-
-<!--en-->
-The recursion whose closure is being proved is indexed by the slot of the fixed formula `φ`, and its environment carries three named entries: the bound, the satisfaction table at `φ`, and that slot. The remaining slots of the environment are left to the instance.
-<!--zh-->
-被证明闭合的递归以固定公式 `φ` 的槽位为索引，其环境携带三个具名条目：界、`φ` 处的满足表，以及该槽位。环境的其余槽位留给具体实例。
-<!--ja-->
-閉包が証明される再帰は、固定された論理式 `φ` のスロットを索引とし、その環境は三つの名前付きの項目を運ぶ。上界、`φ` での充足表、そしてそのスロットである。環境の残りの枠は実例に委ねられる。
-<!--/-->
-
-```agda
       Ci : Fin (suc (suc (suc k)))
       Ci = suc (suc zero)
 ```
 
 <!--en-->
-The position `Ci` is the index of the slot inside this environment, and every clause reads the slot at exactly this position.
+**Lemma** (`binSame`{.Agda}) For a binary connective `op`{.Agda} with tag `k'`{.Agda}, the slot of `φ`{.Agda} satisfies the closure demand of that tag, namely that a key of arity `ar`{.Agda}, tag `k'`{.Agda} and payload `a`{.Agda}, `b`{.Agda} brings with it the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}. The hypotheses are that every formula matching the tag `k'`{.Agda} is `op a' b'`{.Agda}, that the payload of `op a' b'`{.Agda} is the pair of the codes of `a'`{.Agda} and `b'`{.Agda}, and that the slots of `a'`{.Agda} and of `b'`{.Agda} are included in the slot of `op a' b'`{.Agda}.
 <!--zh-->
-位置 `Ci` 是槽位在此环境中的索引；每条子句都恰在这个位置读取槽位。
+**引理** (`binSame`{.Agda}) 对标签为 `k'`{.Agda} 的二元联结词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda}、`b`{.Agda} 的键，带来键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。假设是：每个与标签 `k'`{.Agda} 匹配的公式都是 `op a' b'`{.Agda}；`op a' b'`{.Agda} 的载荷是 `a'`{.Agda} 与 `b'`{.Agda} 的码所成的对；`a'`{.Agda} 的槽位与 `b'`{.Agda} 的槽位都包含于 `op a' b'`{.Agda} 的槽位。
 <!--ja-->
-位置 `Ci` は、この環境の中でスロットの占める索引である。どの場合も、スロットはちょうどこの位置で読まれる。
+**補題** (`binSame`{.Agda}) タグ `k'`{.Agda} の二項結合子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を伴う。仮定は、タグ `k'`{.Agda} に適合する論理式はすべて `op a' b'`{.Agda} であること、`op a' b'`{.Agda} のペイロードが `a'`{.Agda} と `b'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットと `b'`{.Agda} のスロットが `op a' b'`{.Agda} のスロットに含まれることである。
 <!--/-->
 
 ```agda
@@ -286,243 +223,117 @@ The position `Ci` is the index of the slot inside this environment, and every cl
                → Σ[ a' ∶ Formula S m ] (Σ[ b' ∶ Formula S m ] (ψ ≡ op a' b')))
             → (∀ {m} (a' b' : Formula S m)
                → LCode.payOf (op a' b') ≡ prʟ LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
+            → (∀ {m} (a' b' : Formula S m) (z : V♯)
+               → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a' b')) .fst)
+            → (∀ {m} (a' b' : Formula S m) (z : V♯)
+               → z ∈ᵗ (Sl b') .fst → z ∈ᵗ (Sl (op a' b')) .fst)
+            → ⟨ δ ⊨ binShapeAt Ci k' (bothSameAt Ci) ⟩♯
 ```
 
 <!--en-->
-The first body covers a binary constructor that keeps the arity, the shape of conjunction, disjunction, and implication. Its hypotheses describe the tag `k'`: a formula matches the tag exactly when it is `op a' b'` for two formulas of the same arity, and the payload of such a compound is the ordered pair of the two parts' codes.
+**Proof** The introduction lemma `binSameClosed-in`{.Agda} reduces the demand to a statement about a key `c`{.Agda} of the slot of `φ`{.Agda} with the given shape `sh`{.Agda}. By `slot-inv`{.Agda}, under a sheaf existential, `c`{.Agda} is the key of a formula `ψ`{.Agda} whose slot is included in that of `φ`{.Agda}. The goal is a conjunction of truth values, so `recΩ`{.Agda} opens the existential. The reading `keyʟ-shape`{.Agda} shows that `ψ`{.Agda} has the tag `k'`{.Agda} and arity `ar`{.Agda}, so `get`{.Agda} writes it as `op a' b'`{.Agda}, and the payload equations give that `a`{.Agda} and `b`{.Agda} are the codes of `a'`{.Agda} and `b'`{.Agda}. By `key≡`{.Agda}, the keys `pr ar a`{.Agda} and `pr ar b`{.Agda} are the keys of `a'`{.Agda} and `b'`{.Agda}. Each lies in the slot of `ψ`{.Agda}, from the slot of the subformula by the inclusions `inL`{.Agda} and `inR`{.Agda} and `Parts.self`{.Agda}, and so in the slot of `φ`{.Agda} by the inclusion for `ψ`{.Agda}.
 <!--zh-->
-第一个主体覆盖保持元数的二元构造子，即合取、析取、蕴含的形状。其假设描述标签 `k'`：一条公式与该标签匹配，当且仅当它由同元数的两条公式 `op a' b'` 构成，且这种复合的载荷是两个部件编码构成的有序对。
+**证明** 引入引理 `binSameClosed-in`{.Agda} 把要求化归为关于槽位中具有给定形状 `sh`{.Agda} 的键 `c`{.Agda} 的命题。由 `slot-inv`{.Agda}，在层化存在量化之下，`c`{.Agda} 是公式 `ψ`{.Agda} 的键，`ψ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。目标是真值的合取，所以 `recΩ`{.Agda} 打开这个存在量化。读取 `keyʟ-shape`{.Agda} 表明 `ψ`{.Agda} 的标签是 `k'`{.Agda}、元数是 `ar`{.Agda}，于是 `get`{.Agda} 把它写成 `op a' b'`{.Agda}，载荷等式给出 `a`{.Agda} 与 `b`{.Agda} 是 `a'`{.Agda} 与 `b'`{.Agda} 的码。由 `key≡`{.Agda}，键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda} 是 `a'`{.Agda} 与 `b'`{.Agda} 的键。每个键都由子公式的槽位经包含关系 `inL`{.Agda}、`inR`{.Agda} 与 `Parts.self`{.Agda} 属于 `ψ`{.Agda} 的槽位，再由 `ψ`{.Agda} 的包含关系属于 `φ`{.Agda} 的槽位。
 <!--ja-->
-最初の本体は、アリティを保つ二項の構成子、すなわち合取・選言・含意の形を扱う。仮定は標識 `k'` を記述する。論理式がこの標識に対応するのは、同じアリティの二つの論理式による `op a' b'` であるとき、そのときに限り、またそのような複合のペイロードは二つの部分のコードの順序対である。
-<!--/-->
-
-```agda
-            → (∀ {m} (a' b' : Formula S m) (z : V ℓ)
-               → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a' b')) .fst ⟩)
-            → (∀ {m} (a' b' : Formula S m) (z : V ℓ)
-               → ⟨ z ∈ (Sl b') .fst ⟩ → ⟨ z ∈ (Sl (op a' b')) .fst ⟩)
-            → ⟨ δ ⊨ binShapeAt Ci k' (bothSameAt Ci) ⟩
-```
-
-<!--en-->
-The two closure directions are the subtree inclusions from the parts lemmas, for the left and the right part respectively, and the conclusion is the clause itself: the slot is closed under the tag `k'` in the shape that returns both parts' keys.
-<!--zh-->
-两条闭合方向分别是部件引理给出的左、右子树包含；结论即子句自身：槽位对标签 `k'` 以「交还两个部件的键」的形状闭合。
-<!--ja-->
-二つの閉包の向きは、部品の補題が与える左と右の部分木の包含であり、結論は場合そのものである。スロットは、標識 `k'` について、両方の部分の鍵を返す形で閉じている。
+**証明** 導入の補題 `binSameClosed-in`{.Agda} が要求を、与えられた形 `sh`{.Agda} をもつ `φ`{.Agda} のスロットの鍵 `c`{.Agda} についての主張に帰着させる。`slot-inv`{.Agda} により、層化存在量化の下で、`c`{.Agda} はあるスロットが `φ`{.Agda} のスロットに含まれる論理式 `ψ`{.Agda} の鍵である。目標は真理値の連言なので、`recΩ`{.Agda} が存在量化を開ける。読み取り `keyʟ-shape`{.Agda} は `ψ`{.Agda} のタグが `k'`{.Agda}、アリティが `ar`{.Agda} であることを示すので、`get`{.Agda} がそれを `op a' b'`{.Agda} と書き、ペイロードの等式から `a`{.Agda} と `b`{.Agda} が `a'`{.Agda} と `b'`{.Agda} の符号だと分かる。`key≡`{.Agda} により、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} は `a'`{.Agda} と `b'`{.Agda} の鍵である。それぞれは部分式のスロットから、包含 `inL`{.Agda}、`inR`{.Agda} と `Parts.self`{.Agda} によって `ψ`{.Agda} のスロットに入り、`ψ`{.Agda} についての包含により `φ`{.Agda} のスロットに入る。
 <!--/-->
 
 ```agda
     binSame k' op get payOp inL inR = binSameClosed-in Ci k' δ
-      (λ c ar a b c∈ sh → rec₁
-        (isProp× ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) .snd)
-                 ((pr (ar .fst) (b .fst) ∈ (Sl φ) .fst) .snd))
+      (λ c ar a b c∈ sh → recΩ
+        ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) ∧̃ (pr (ar .fst) (b .fst) ∈ (Sl φ) .fst))
         (λ { (m , ψ , (q , incl)) →
-```
-
-<!--en-->
-The first move inverts a member `c` of the slot. It is, merely, the key of some formula `ψ` of arity `m`, and the inversion returns that key's membership in the slot of `φ`. The goal is a conjunction of two memberships, a proposition by `isProp×`, which is what licenses eliminating the truncation.
-<!--zh-->
-第一步对槽位元素 `c` 求逆。它仅仅地是某条元数为 `m` 的公式 `ψ` 的键，求逆同时返回该键属于 `φ` 的槽位。目标是两个成员关系的合取，由 `isProp×` 是命题，这使截断消去合法。
-<!--ja-->
-最初の動きは、スロットの要素 `c` を逆にたどることである。それは、単に、あるアリティ `m` の論理式 `ψ` の鍵であり、逆にたどる操作は、その鍵が `φ` のスロットに属することを返す。目標は二つの所属の連言で、`isProp×` により命題である。これが切り詰めの消去を正当にする。
-<!--/-->
-
-```agda
           let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
               a' = g .fst
               b' = g .snd .fst
               eψ = g .snd .snd
-```
-
-<!--en-->
-The second move computes the constructor. The shape lemma matches `ψ` against the tag `k'`, returning the arity equation and the payload equation along with the match, and the decomposition hypothesis then writes `ψ` as `op a' b'` for two immediate subformulas.
-<!--zh-->
-第二步计算构造子。形状引理以子句的形状证明把 `ψ` 对上标签 `k'`，随同匹配返回元数等式与载荷等式；分解假设进而把 `ψ` 写成两个直接子公式的 `op a' b'`。
-<!--ja-->
-第二の動きは構成子を計算する。形状の補題は、場合の形状の証明を使って `ψ` を標識 `k'` と照合し、対応とともにアリティの等式とペイロードの等式を返す。そして分解の仮定が、`ψ` を二つの直接の部分論理式による `op a' b'` と書く。
-<!--/-->
-
-```agda
               pay = sym (prʟ-fst LCode.⌜ a' ⌝ LCode.⌜ b' ⌝)
                   ∙ cong (λ p → p .fst) (sym (payOp a' b'))
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
-```
-
-<!--en-->
-The third move is the shared computation on the payload. The member `c` is a key-shaped pair whose payload component records the two parts' code components, and the chain proves that those recorded components are, componentwise, the codes `⌜ a' ⌝`{.Agda} and `⌜ b' ⌝`{.Agda}: the payload of `ψ` is the pair of the two parts' codes by the constructor's own payload law, and the shape lemma's payload equation connects it to the pair read from `c`. Do not conflate the three quantities at play: the code `⌜ ψ ⌝`{.Agda} of the whole formula, the payload component inside it, and the final key, which carries the arity in its first slot.
-<!--zh-->
-第三步是关于载荷的共享计算。元素 `c` 是键形的对，其载荷分量记录着两个部件的编码分量；链条证明这些被记录的分量按分量分别是编码 `⌜ a' ⌝`{.Agda} 与 `⌜ b' ⌝`{.Agda}：由构造子自身的载荷法则，`ψ` 的载荷是两个部件编码构成的对，而形状引理的载荷等式把它与从 `c` 读出的对连接起来。此处切莫混淆三个量：整条公式的编码 `⌜ ψ ⌝`{.Agda}、位于其中的载荷分量，以及第一槽携带元数的最终的键。
-<!--ja-->
-第三の動きは、ペイロードについての共有の計算である。要素 `c` は鍵の形の対であり、そのペイロードの成分は二つの部分のコードの成分を記録している。連鎖は、記録された成分が、成分ごとにコード `⌜ a' ⌝`{.Agda} と `⌜ b' ⌝`{.Agda} であることを証明する。構成子自身のペイロードの法則により `ψ` のペイロードは二つの部分のコードの対であり、形状の補題のペイロードの等式がそれを、`c` から読んだ対と結ぶのである。ここで三つの量を混同してはいけない。論理式全体のコード `⌜ ψ ⌝`{.Agda}、その中のペイロードの成分、そして第一の枠にアリティを運ぶ最終の鍵である。
-<!--/-->
-
-```agda
-              inψ : (χ : Formula S m) → ⟨ (keyʟ χ) .fst ∈ (Sl ψ) .fst ⟩
-                  → ⟨ (keyʟ χ) .fst ∈ (Sl φ) .fst ⟩
+              inψ : (χ : Formula S m) → (keyʟ χ) .fst ∈ᵗ (Sl ψ) .fst
+                  → (keyʟ χ) .fst ∈ᵗ (Sl φ) .fst
               inψ χ h = incl ((keyʟ χ) .fst) h
-          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+          in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym (pr-inj pay .fst))))
-```
-
-<!--en-->
-The fourth move carries keys back. A helper first lifts a key from the slot of any formula of arity `m` to the slot of `φ`, using the inclusion returned by the inversion. The arity equation from the shape lemma and the first component equality supplied by injectivity of the coding feed `key≡`, which rewrites the membership of the pair the clause reads into the membership of the key of `a'`.
-<!--zh-->
-第四个动作把键送回。先由辅助函数借求逆返回的包含，把任一同元数公式的键从其槽位提升到 `φ` 的槽位；再由形状引理的元数等式与编码单射性供给的第一分量等式喂给 `key≡`，把子句所读对的成员关系改写为 `a'` 的键的成员关系。
-<!--ja-->
-第四の動きは鍵を戻す。まず補助が、逆にたどる操作が返す包含を使って、アリティ `m` の任意の論理式の鍵をそのスロットから `φ` のスロットへ持ち上げる。そして形状の補題のアリティの等式と、符号化の単射性が供給する第一成分の等式が `key≡` に渡り、場合の読む対の所属が `a'` の鍵の所属へ書き換わる。
-<!--/-->
-
-```agda
-               (inψ a' (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
+               (inψ a' (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                  (inL a' b' _ (Parts.self B keyʟ a'))))
-           , subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+           , subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (key≡ b' (ar .fst) (b .fst) (r .snd .fst) (sym (pr-inj pay .snd))))
-```
-
-<!--en-->
-The right component repeats the assembly with the right closure direction and the second component equality supplied by the injectivity, rewriting to the membership of the pair with `b'`. The two halves close the clause.
-<!--zh-->
-右分量以右侧闭合方向与单射性供给的第二分量等式重复同一组装，改写为含 `b'` 那个对的成员关系。两半合拢，子句证毕。
-<!--ja-->
-右の成分は、右の閉包の向きと、単射性が供給する第二成分の等式で同じ組み立てを繰り返し、`b'` を含む対の所属へ書き換える。二つの半分が揃って、場合は証明される。
-<!--/-->
-
-```agda
-               (inψ b' (subst (λ w → ⟨ (keyʟ b') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
+               (inψ b' (subst (λ w → (keyʟ b') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                  (inR a' b' _ (Parts.self B keyʟ b')))) })
         (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
-The elimination is fed by the inversion, which is where the inclusion came from. With both components assembled, the clause is proved.
+**Construction** (`andC`{.Agda} `orC`{.Agda} `impC`{.Agda})
+
+- `andC`{.Agda} The closure clause for conjunction, with tag 2.
+- `orC`{.Agda} The closure clause for disjunction, with tag 3.
+- `impC`{.Agda} The closure clause for implication, with tag 4.
+
+Each is `binSame`{.Agda} at the constructor with its tag. The matching data is the identity, since the match of the tag already is the equation `ψ ≡ a' ∧̇ b'`{.Agda}, and the payload equation holds by `refl`{.Agda}. The slot inclusions are `Parts.left`{.Agda} and `Parts.right`{.Agda}.
 <!--zh-->
-消去由求逆供给，那条包含正是从那里来的。两侧分量组装完毕，子句即告证成。
+**构造** (`andC`{.Agda} `orC`{.Agda} `impC`{.Agda})
+
+- `andC`{.Agda} 合取的封闭性子句，标签为 2。
+- `orC`{.Agda} 析取的封闭性子句，标签为 3。
+- `impC`{.Agda} 蕴涵的封闭性子句，标签为 4。
+
+每一个都是在对应构造子及其标签处取 `binSame`{.Agda}。匹配数据取恒等映射，因为标签的匹配本来就是等式 `ψ ≡ a' ∧̇ b'`{.Agda}，载荷等式由 `refl`{.Agda} 成立。槽位的包含关系是 `Parts.left`{.Agda} 与 `Parts.right`{.Agda}。
 <!--ja-->
-消去は逆にたどる操作から供給され、包含はまさにそこから来ている。両成分が揃えば、場合は証明される。
+**構成** (`andC`{.Agda} `orC`{.Agda} `impC`{.Agda})
+
+- `andC`{.Agda} 連言についての閉包の節で、タグは 2。
+- `orC`{.Agda} 選言についての閉包の節で、タグは 3。
+- `impC`{.Agda} 含意についての閉包の節で、タグは 4。
+
+それぞれ、構成子とそのタグでの `binSame`{.Agda} である。タグの適合は初めから等式 `ψ ≡ a' ∧̇ b'`{.Agda} なので、分解のデータは恒等写像であり、ペイロードの等式は `refl`{.Agda} で成り立つ。スロットの包含は `Parts.left`{.Agda} と `Parts.right`{.Agda} である。
 <!--/-->
 
 ```agda
-    andC : ⟨ δ ⊨ binShapeAt Ci 2 (bothSameAt Ci) ⟩
+    andC : ⟨ δ ⊨ binShapeAt Ci 2 (bothSameAt Ci) ⟩♯
     andC = binSame 2 _∧̇_ (λ _ m → m) (λ _ _ → refl)
              (λ a' b' → Parts.left B keyʟ (a' ∧̇ b') a' b')
              (λ a' b' → Parts.right B keyʟ (a' ∧̇ b') a' b')
 ```
 
 <!--en-->
-Conjunction is the first instance: the slot of `a' ∧̇ b'` contains the slots' keys of both conjuncts.
+The clause for disjunction is the same instance with the constructor `_∨̇_`{.Agda}.
 <!--zh-->
-合取是第一个实例：`a' ∧̇ b'` 的槽位包含两个合取支槽位的键。
+析取的子句是同一个实例，构造子取 `_∨̇_`{.Agda}。
 <!--ja-->
-合取は最初の実例である。`a' ∧̇ b'` のスロットは両方の連言支のスロットの鍵を含む。
+選言の節は、構成子を `_∨̇_`{.Agda} とした同じ具体例である。
 <!--/-->
 
 ```agda
-    orC : ⟨ δ ⊨ binShapeAt Ci 3 (bothSameAt Ci) ⟩
+    orC : ⟨ δ ⊨ binShapeAt Ci 3 (bothSameAt Ci) ⟩♯
     orC = binSame 3 _∨̇_ (λ _ m → m) (λ _ _ → refl)
             (λ a' b' → Parts.left B keyʟ (a' ∨̇ b') a' b')
             (λ a' b' → Parts.right B keyʟ (a' ∨̇ b') a' b')
 ```
 
 <!--en-->
-Disjunction is the second instance with the same shape, its own tag and its own parts lemmas.
+The clause for implication uses the constructor `_⇒̇_`{.Agda}.
 <!--zh-->
-析取是形状相同的第二个实例，带自己的标签与自己的部件引理。
+蕴涵的子句使用构造子 `_⇒̇_`{.Agda}。
 <!--ja-->
-選言は同じ形の二つ目の実例で、固有の標識と固有の部品の補題を供給する。
+含意の節は構成子 `_⇒̇_`{.Agda} を用いる。
 <!--/-->
 
 ```agda
-    impC : ⟨ δ ⊨ binShapeAt Ci 4 (bothSameAt Ci) ⟩
+    impC : ⟨ δ ⊨ binShapeAt Ci 4 (bothSameAt Ci) ⟩♯
     impC = binSame 4 _⇒̇_ (λ _ m → m) (λ _ _ → refl)
              (λ a' b' → Parts.left B keyʟ (a' ⇒̇ b') a' b')
              (λ a' b' → Parts.right B keyʟ (a' ⇒̇ b') a' b')
 ```
 
 <!--en-->
-Implication is the third: the slot of `a' ⇒̇ b'` contains the slots' keys of the antecedent and of the consequent, and the clause is proved by the same four moves.
+**Lemma** (`unSucc`{.Agda}) For an unbounded quantifier `op`{.Agda} with tag `k'`{.Agda}, the slot of `φ`{.Agda} satisfies the closure demand of that tag, namely that a key of arity `ar`{.Agda}, tag `k'`{.Agda} and payload `a`{.Agda} brings with it the key `pr (sucV ar) a`{.Agda} of its body. The hypotheses are the same as for `binSame`{.Agda}, adapted to one subformula of the successor arity: every formula matching `k'`{.Agda} is `op a'`{.Agda}, the payload of `op a'`{.Agda} is the code of `a'`{.Agda}, and the slot of `a'`{.Agda} is included in that of `op a'`{.Agda}.
 <!--zh-->
-蕴含是第三个：`a' ⇒̇ b'` 的槽位包含前件槽位的键与后件槽位的键，子句由同样四个动作证得。
+**引理** (`unSucc`{.Agda}) 对标签为 `k'`{.Agda} 的无界量词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda} 的键，带来其主体的键 `pr (sucV ar) a`{.Agda}。假设与 `binSame`{.Agda} 相同，只是改成一个后继元数的子公式：每个与 `k'`{.Agda} 匹配的公式都是 `op a'`{.Agda}；`op a'`{.Agda} 的载荷是 `a'`{.Agda} 的码；`a'`{.Agda} 的槽位包含于 `op a'`{.Agda} 的槽位。
 <!--ja-->
-含意は三つ目である。`a' ⇒̇ b'` のスロットは前件のスロットの鍵と後件のスロットの鍵を含み、場合は同じ四つの動きで証明される。
-<!--/-->
-
-```agda
-    unSame : (k' : ℕ) (op : ∀ {m} → Formula S m → Formula S m)
-           → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
-              → Σ[ a' ∶ Formula S m ] (ψ ≡ op a'))
-           → (∀ {m} (a' : Formula S m) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
-```
-
-<!--en-->
-The helper `unSame`{.Agda} proves the analogous closure principle for a hypothetical unary operation that preserves arity. None of the ten constructors in this language has that shape, so `closedAt`{.Agda} does not use this helper.
-<!--zh-->
-辅助引理 `unSame`{.Agda} 证明了一个假想的、保持元数的一元运算所满足的相应闭合原理。本语言的十个构造子都不具有这种形状，因此 `closedAt`{.Agda} 不使用这一辅助引理。
-<!--ja-->
-補助定理 `unSame`{.Agda} は、アリティを保つ仮想的な一項演算について、同様の閉包原理を証明する。この言語の十個の構成子にはこの形がないため、`closedAt`{.Agda} はこの補助定理を使わない。
-<!--/-->
-
-```agda
-           → (∀ {m} (a' : Formula S m) (z : V ℓ)
-              → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a')) .fst ⟩)
-           → ⟨ δ ⊨ unShapeAt Ci k' (oneSameAt Ci) ⟩
-```
-
-<!--en-->
-The closure direction and the conclusion are the one-component shape: only the single subformula's key is demanded back.
-<!--zh-->
-闭合方向与结论都是单部件形状：被要求交还的只有那唯一子公式的键。
-<!--ja-->
-閉包の向きと結論は、一成分の形である。返すことを求められるのは、ただ一つの部分論理式の鍵だけである。
-<!--/-->
-
-```agda
-    unSame k' op get payOp inA = unSameClosed-in Ci k' δ
-      (λ c ar a c∈ sh → rec₁ ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) .snd)
-        (λ { (m , ψ , (q , incl)) →
-          let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
-              g  = get ψ (r .fst)
-```
-
-<!--en-->
-The proof runs the same four moves with one component. The inversion produces `ψ` with its inclusion into the slot of `φ`, the shape lemma decomposes it by the tag, and the reading now involves only the arity and the single code.
-<!--zh-->
-证明以一个分量运行同样的四个动作。求逆产出 `ψ` 及其到 `φ` 槽位的包含，形状引理按标签分解它，而此处的读取只涉及元数与那唯一的编码。
-<!--ja-->
-証明は、一つの成分で同じ四つの動きを走らせる。逆にたどる操作が `ψ` とその `φ` のスロットへの包含を産み、形状の補題が標識で分解し、読みはアリティとただ一つのコードだけに関わる。
-<!--/-->
-
-```agda
-              a' = g .fst
-              eψ = g .snd
-              pay = cong (λ p → p .fst) (sym (payOp a'))
-                  ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
-```
-
-<!--en-->
-The shared computation is shorter here: the payload of `op a'` is the code of `a'` alone, so the chain identifies the code component recorded in the member `c` with the code component of `a'`, with no pair to split.
-<!--zh-->
-这里的共享计算更短：`op a'` 的载荷就是 `a'` 自己的编码，故链条把元素 `c` 中记录的编码分量直接认同为 `a'` 的编码分量，无须拆分任何对。
-<!--ja-->
-ここでの共有の計算はより短い。`op a'` のペイロードは `a'` 自身のコードなので、連鎖は、要素 `c` に記録されたコードの成分を `a'` のコードの成分と同一視する。対を分解する必要はない。
-<!--/-->
-
-```agda
-               (sym (key≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
-               (incl ((keyʟ a') .fst)
-                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
-                   (inA a' _ (Parts.self B keyʟ a')))) })
-        (slot-inv B φ (c .fst) c∈))
-```
-
-<!--en-->
-The fourth move assembles the case at once: the key of `a'` lies in its own slot, `inA` moves it into the slot of `op a'`, `incl` lifts it to the slot of `φ`, and `key≡` rewrites the membership the clause reads, the arity equation included.
-<!--zh-->
-第四个动作一次性组装该情形：`a'` 的键在自己的槽位中，`inA` 把它移入 `op a'` 的槽位，`incl` 提升到 `φ` 的槽位，`key≡` 完成改写，元数等式包含在内。
-<!--ja-->
-第四の動きが場合を一度に組み立てる。`a'` の鍵は自分のスロットにあり、`inA` がそれを `op a'` のスロットへ移し、`incl` が `φ` のスロットへ持ち上げ、`key≡` が書き換える。アリティの等式もそこに含まれる。
+**補題** (`unSucc`{.Agda}) タグ `k'`{.Agda} の非有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) a`{.Agda} を伴う。仮定は `binSame`{.Agda} と同様だが、後者のアリティの部分式一つに合わせてある。`k'`{.Agda} に適合する論理式はすべて `op a'`{.Agda} であり、`op a'`{.Agda} のペイロードは `a'`{.Agda} の符号であり、`a'`{.Agda} のスロットは `op a'`{.Agda} のスロットに含まれる。
 <!--/-->
 
 ```agda
@@ -530,76 +341,43 @@ The fourth move assembles the case at once: the key of `a'` lies in its own slot
            → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
               → Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op a'))
            → (∀ {m} (a' : Formula S (suc m)) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
-           → (∀ {m} (a' : Formula S (suc m)) (z : V ℓ)
+           → (∀ {m} (a' : Formula S (suc m)) (z : V♯)
+              → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a')) .fst)
+           → ⟨ δ ⊨ unShapeAt Ci k' (oneSuccAt Ci) ⟩♯
 ```
 
 <!--en-->
-The third body covers a unary constructor that raises the arity, the shape of the two quantifiers. The hypotheses are the raised counterparts: the tag matches exactly the formulas `op a'` built from a formula of the raised arity, the payload is that formula's code alone, and one closure direction passes its key into the compound's slot.
+**Proof** The argument of `binSame`{.Agda} is followed with the introduction lemma `unSuccClosed-in`{.Agda}. The key `c`{.Agda} is the key of some `ψ`{.Agda} by `slot-inv`{.Agda}, `keyʟ-shape`{.Agda} and `get`{.Agda} write `ψ`{.Agda} as `op a'`{.Agda}, and the payload equation gives that the code of `a'`{.Agda} is `a`{.Agda}. The body key `pr (sucV ar) a`{.Agda} is the key of `a'`{.Agda} by `keyS≡`{.Agda}, in the slot of `ψ`{.Agda} by `inA`{.Agda} and `Parts.self`{.Agda}, and so in the slot of `φ`{.Agda}. The goal is a single membership, a truth value, so `recΩ`{.Agda} again opens the existential.
 <!--zh-->
-第三个主体覆盖抬升元数的一元构造子，即两个量词的形状。其假设是抬升版本：标签恰与由抬升元数公式经 `op` 构成的公式匹配，载荷就是该公式自己的编码，且唯一一条闭合方向把它的键送入复合槽位。
+**证明** 论证沿用 `binSame`{.Agda}，使用引入引理 `unSuccClosed-in`{.Agda}。由 `slot-inv`{.Agda}，键 `c`{.Agda} 是某个 `ψ`{.Agda} 的键；`keyʟ-shape`{.Agda} 与 `get`{.Agda} 把 `ψ`{.Agda} 写成 `op a'`{.Agda}，载荷等式给出 `a'`{.Agda} 的码就是 `a`{.Agda}。由 `keyS≡`{.Agda}，主体的键 `pr (sucV ar) a`{.Agda} 是 `a'`{.Agda} 的键，由 `inA`{.Agda} 与 `Parts.self`{.Agda} 属于 `ψ`{.Agda} 的槽位，从而属于 `φ`{.Agda} 的槽位。目标是单个成员关系，即真值，所以 `recΩ`{.Agda} 再次打开这个存在量化。
 <!--ja-->
-第三の本体は、アリティを上げる一項の構成子、二つの量化子の形を扱う。仮定は持ち上げられた版である。標識 `k'` は、アリティの上がった論理式から `op` で作られる論理式ちょうどに対応し、ペイロードはその論理式のコードそのもの、そして一つの閉包の向きがその鍵を複合のスロットへ送る。
-<!--/-->
-
-```agda
-              → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op a')) .fst ⟩)
-           → ⟨ δ ⊨ unShapeAt Ci k' (oneSuccAt Ci) ⟩
-```
-
-<!--en-->
-The reading and the conclusion use the raised form: the clause reads the pair whose first component is the successor of the arity numeral, and demands the subformula's key back in the one-component shape.
-<!--zh-->
-读取与结论使用抬升形式：子句读取的对以元数数码的后继居首，并要求子公式的键以单部件形状交还。
-<!--ja-->
-読みと結論は持ち上げられた形を使う。場合が読む対は、アリティの数項の後続を先頭に置き、部分論理式の鍵が一成分の形で返ることを求める。
+**証明** `binSame`{.Agda} の議論を、導入の補題 `unSuccClosed-in`{.Agda} を用いてたどる。`slot-inv`{.Agda} により鍵 `c`{.Agda} はある `ψ`{.Agda} の鍵であり、`keyʟ-shape`{.Agda} と `get`{.Agda} が `ψ`{.Agda} を `op a'`{.Agda} と書き、ペイロードの等式から `a'`{.Agda} の符号が `a`{.Agda} だと分かる。本体の鍵 `pr (sucV ar) a`{.Agda} は `keyS≡`{.Agda} により `a'`{.Agda} の鍵であり、`inA`{.Agda} と `Parts.self`{.Agda} によって `ψ`{.Agda} のスロットに入り、したがって `φ`{.Agda} のスロットに入る。目標は単一の帰属、すなわち真理値なので、`recΩ`{.Agda} が再び存在量化を開ける。
 <!--/-->
 
 ```agda
     unSucc k' op get payOp inA = unSuccClosed-in Ci k' δ
-      (λ c ar a c∈ sh → rec₁ ((pr (sucV (ar .fst)) (a .fst) ∈ (Sl φ) .fst) .snd)
+      (λ c ar a c∈ sh → recΩ (pr (sucV (ar .fst)) (a .fst) ∈ (Sl φ) .fst)
         (λ { (m , ψ , (q , incl)) →
           let r  = keyʟ-shape ψ k' (ar .fst) (a .fst) (sym q ∙ sh)
               g  = get ψ (r .fst)
-```
-
-<!--en-->
-The first two moves are as before: invert the member into a formula, and decompose it by the tag into the single subformula of raised arity.
-<!--zh-->
-前两个动作照旧：把元素求逆成公式，再按标签分解出唯一的、元数抬升的子公式。
-<!--ja-->
-最初の二つの動きは同様である。要素を論理式へ逆にたどり、標識で、アリティの上がったただ一つの部分論理式へ分解する。
-<!--/-->
-
-```agda
               a' = g .fst
               eψ = g .snd
               pay = cong (λ p → p .fst) (sym (payOp a'))
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
-```
-
-<!--en-->
-The payload computation identifies the recorded code component with the subformula's code. Separately, the shape equation gives `# m ≡ ar .fst`; the successor is introduced only when `keyS≡`{.Agda} applies `sucV` to that equality.
-<!--zh-->
-载荷计算把被记录的编码分量认同为子公式的编码。另一方面，形状等式给出 `# m ≡ ar .fst`；只有 `keyS≡`{.Agda} 对该等式施加 `sucV` 时，后继才被引入。
-<!--ja-->
-ペイロードの計算は、記録されたコード成分を部分論理式のコードと同一視する。一方、形の等式が与えるのは `# m ≡ ar .fst` である。後者が現れるのは、`keyS≡`{.Agda} がこの等式に `sucV` を作用させるときだけである。
-<!--/-->
-
-```agda
+          in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (keyS≡ a' (ar .fst) (a .fst) (r .snd .fst) (sym pay)))
                (incl ((keyʟ a') .fst)
-                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
+                 (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                    (inA a' _ (Parts.self B keyʟ a')))) })
         (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
-The rewriting goes through `keyS≡`{.Agda}: it applies `sucV` to `# m ≡ ar .fst`, combines the result with the code-component equality, and thereby identifies the pair read by the clause with the key of `a'`.
+**Lemma** (`binSucc`{.Agda}) For a bounded quantifier `op`{.Agda} with tag `k'`{.Agda}, the slot of `φ`{.Agda} satisfies the closure demand of that tag, namely that a key of arity `ar`{.Agda}, tag `k'`{.Agda} and payload `a`{.Agda}, `b`{.Agda} brings with it the key `pr (sucV ar) b`{.Agda} of its body. Only the second component of the payload is demanded, since the first component is a term and not a subformula. The hypotheses are that every formula matching `k'`{.Agda} is `op t a'`{.Agda}, that the payload of `op t a'`{.Agda} is the pair of the codes of `t`{.Agda} and `a'`{.Agda}, and that the slot of `a'`{.Agda} is included in that of `op t a'`{.Agda}.
 <!--zh-->
-改写经由 `keyS≡`{.Agda} 完成：它对 `# m ≡ ar .fst` 施加 `sucV`，再与编码分量等式合并，从而把子句所读的对认同为 `a'` 的键。
+**引理** (`binSucc`{.Agda}) 对标签为 `k'`{.Agda} 的有界量词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda}、`b`{.Agda} 的键，带来其主体的键 `pr (sucV ar) b`{.Agda}。只有载荷的第二分量被要求，因为第一分量是词项而不是子公式。假设是：每个与 `k'`{.Agda} 匹配的公式都是 `op t a'`{.Agda}；`op t a'`{.Agda} 的载荷是 `t`{.Agda} 与 `a'`{.Agda} 的码所成的对；`a'`{.Agda} 的槽位包含于 `op t a'`{.Agda} 的槽位。
 <!--ja-->
-書き換えは `keyS≡`{.Agda} を通る。これは `# m ≡ ar .fst` に `sucV` を作用させ、その結果をコード成分の等式と合わせて、場合が読む対を `a'` の鍵と同一視する。
+**補題** (`binSucc`{.Agda}) タグ `k'`{.Agda} の有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) b`{.Agda} を伴う。要求されるのはペイロードの第二成分だけである。第一成分は項であって部分式ではないからである。仮定は、`k'`{.Agda} に適合する論理式はすべて `op t a'`{.Agda} であること、`op t a'`{.Agda} のペイロードが `t`{.Agda} と `a'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットが `op t a'`{.Agda} のスロットに含まれることである。
 <!--/-->
 
 ```agda
@@ -608,156 +386,135 @@ The rewriting goes through `keyS≡`{.Agda}: it applies `sucV` to `# m ≡ ar .f
             → (∀ {m} (ψ : Formula S m) → LCode.Match k' ψ
                → Σ[ t ∶ Term S m ] (Σ[ a' ∶ Formula S (suc m) ] (ψ ≡ op t a')))
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m))
-```
-
-<!--en-->
-The fourth body covers the bounded quantifiers, whose constructors pair a term with a formula of raised arity. The payload of such a compound codes the term and the subformula in order, and only the subformula is itself a formula, so only its key is demanded back.
-<!--zh-->
-第四个主体覆盖有界量词，其构造子把一个项与一个元数抬升的公式配对。这种复合的载荷按次序编码项与子公式，而只有子公式本身是公式，故被要求交回的只有它的键。
-<!--ja-->
-第四の本体は有界量化子を扱う。その構成子は、項と、アリティの上がった論理式とを対にする。そのような複合のペイロードは項と部分論理式を順に符号化するが、論理式であるのは部分論理式だけなので、返すことを求められるのはその鍵だけである。
-<!--/-->
-
-```agda
                → LCode.payOf (op t a') ≡ prʟ LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
-            → (∀ {m} (t : Term S m) (a' : Formula S (suc m)) (z : V ℓ)
-               → ⟨ z ∈ (Sl a') .fst ⟩ → ⟨ z ∈ (Sl (op t a')) .fst ⟩)
-            → ⟨ δ ⊨ binShapeAt Ci k' (succSndAt Ci) ⟩
+            → (∀ {m} (t : Term S m) (a' : Formula S (suc m)) (z : V♯)
+               → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op t a')) .fst)
+            → ⟨ δ ⊨ binShapeAt Ci k' (succSndAt Ci) ⟩♯
 ```
 
 <!--en-->
-The conclusion is the second-component shape: the clause reads the pair with the raised arity in front and the formula's code component behind, and asks for the subformula's key back.
+**Proof** The argument is that of `unSucc`{.Agda}, with the introduction lemma `binSuccClosed-in`{.Agda} and the pair of payload components. The payload equation of the pair, split by `pr-inj`{.Agda}, gives that the second component `b`{.Agda} is the code of the body `a'`{.Agda}, and `keyS≡`{.Agda} identifies the key `pr (sucV ar) b`{.Agda} with the key of `a'`{.Agda}. The term `t`{.Agda} plays no role beyond being carried along.
 <!--zh-->
-结论是第二分量形状：子句读取的对以抬升的元数居前、公式的编码分量居后，并要求交回子公式的键。
+**证明** 论证同 `unSucc`{.Agda}，使用引入引理 `binSuccClosed-in`{.Agda} 和载荷分量之对。载荷的对等式经 `pr-inj`{.Agda} 拆开，给出第二分量 `b`{.Agda} 是主体 `a'`{.Agda} 的码，`keyS≡`{.Agda} 再把键 `pr (sucV ar) b`{.Agda} 等同于 `a'`{.Agda} 的键。词项 `t`{.Agda} 除了被带着走，不起任何作用。
 <!--ja-->
-結論は第二成分の形である。場合が読む対は、持ち上げられたアリティを先に、論理式のコードの成分を後に置くものであり、部分論理式の鍵を返すことを求める。
+**証明** 議論は `unSucc`{.Agda} のものと同じで、導入の補題 `binSuccClosed-in`{.Agda} とペイロード成分の対を用いる。ペイロードの対の等式を `pr-inj`{.Agda} で分けると、第二成分 `b`{.Agda} が本体 `a'`{.Agda} の符号だと分かり、`keyS≡`{.Agda} が鍵 `pr (sucV ar) b`{.Agda} を `a'`{.Agda} の鍵と同一視する。項 `t`{.Agda} は持ち回られるだけで、他の役割はもたない。
 <!--/-->
 
 ```agda
     binSucc k' op get payOp inA = binSuccClosed-in Ci k' δ
-      (λ c ar a b c∈ sh → rec₁ ((pr (sucV (ar .fst)) (b .fst) ∈ (Sl φ) .fst) .snd)
+      (λ c ar a b c∈ sh → recΩ (pr (sucV (ar .fst)) (b .fst) ∈ (Sl φ) .fst)
         (λ { (m , ψ , (q , incl)) →
           let r  = keyʟ-shape ψ k' (ar .fst) (pr (a .fst) (b .fst)) (sym q ∙ sh)
               g  = get ψ (r .fst)
-```
-
-<!--en-->
-The member `c` is a key-shaped pair whose payload carries two components: the code component of the term `t` in front, and the code component of the subformula `a'` behind. The clause reads the raised arity together with the second component.
-<!--zh-->
-元素 `c` 是键形的对，其载荷携带两个分量：居前的项 `t` 的编码分量，与居后的子公式 `a'` 的编码分量。子句读取的是抬升元数连同第二分量。
-<!--ja-->
-要素 `c` は鍵の形の対であり、そのペイロードは二つの成分を運ぶ。前に項 `t` のコードの成分、後に部分論理式 `a'` のコードの成分である。場合が読むのは、持ち上げられたアリティと第二成分である。
-<!--/-->
-
-```agda
               t  = g .fst
               a' = g .snd .fst
               eψ = g .snd .snd
               pay = sym (prʟ-fst LCode.⌜ t ⌝ᵗ LCode.⌜ a' ⌝)
                   ∙ cong (λ p → p .fst) (sym (payOp t a'))
-```
-
-<!--en-->
-The shared computation identifies the payload recorded in the member, componentwise, with the coded pair of `⌜ t ⌝ᵗ`{.Agda} and `⌜ a' ⌝`{.Agda}. The second component equality, supplied by the injectivity of the coding, is what the rewriting consumes; the term rides in the first component and drops out.
-<!--zh-->
-共享计算把元素中记录的载荷按分量认同为 `⌜ t ⌝ᵗ`{.Agda} 与 `⌜ a' ⌝`{.Agda} 的编码对。改写所消耗的是由编码单射性供给的第二分量等式；项乘坐在第一分量里，随后退出。
-<!--ja-->
-共有の計算は、要素に記録されたペイロードを成分ごとに、`⌜ t ⌝ᵗ`{.Agda} と `⌜ a' ⌝`{.Agda} の符号化された対と同一視する。書き換えが消費するのは、符号化の単射性が供給する第二成分の等式である。項は第一成分に乗っていて、ここから外れる。
-<!--/-->
-
-```agda
                   ∙ cong (λ w → (LCode.payOf w) .fst) (sym eψ) ∙ r .snd .snd
-          in subst (λ w → ⟨ w ∈ (Sl φ) .fst ⟩)
+          in subst (λ w → w ∈ᵗ (Sl φ) .fst)
                (sym (keyS≡ a' (ar .fst) (b .fst) (r .snd .fst)
                  (sym (pr-inj pay .snd))))
                (incl ((keyʟ a') .fst)
-```
-
-<!--en-->
-The rewriting by `keyS≡` uses the arity equation and the second component equality, landing at the membership of the pair the clause reads. The fourth move then carries the key of `a'` up to the slot of `φ` through its own slot and the closure direction, and the inversion supplies the inclusion.
-<!--zh-->
-`keyS≡` 的改写使用元数等式与第二分量等式，落定为子句所读对的成员关系。第四个动作随后把 `a'` 的键经它自己的槽位与闭合方向提升到 `φ` 的槽位，而求逆供给那条包含。
-<!--ja-->
-`keyS≡` による書き換えは、アリティの等式と第二成分の等式を使い、場合の読む対の所属に着地する。第四の動きが、`a'` の鍵を自分のスロットと閉包の向きを通して `φ` のスロットへ持ち上げ、逆にたどる操作が包含を供給する。
-<!--/-->
-
-```agda
-                 (subst (λ w → ⟨ (keyʟ a') .fst ∈ (Sl w) .fst ⟩) (sym eψ)
+                 (subst (λ w → (keyʟ a') .fst ∈ᵗ (Sl w) .fst) (sym eψ)
                    (inA t a' _ (Parts.self B keyʟ a')))) })
         (slot-inv B φ (c .fst) c∈))
 ```
 
 <!--en-->
-The two quantifiers instantiate the third body. Each supplies its tag, its decomposition, the payload equation, which is definitional, and the single closure direction: the slot of `∃̇ a'` contains the slot's key of `a'`, and likewise for the universal.
+**Construction** (`exC`{.Agda} `allC`{.Agda} `allInC`{.Agda} `exInC`{.Agda})
+
+- `exC`{.Agda} The closure clause for the unbounded existential, with tag 6.
+- `allC`{.Agda} The closure clause for the unbounded universal, with tag 7.
+- `allInC`{.Agda} The closure clause for the bounded universal, with tag 8.
+- `exInC`{.Agda} The closure clause for the bounded existential, with tag 9.
+
+The unbounded quantifiers are instances of `unSucc`{.Agda}, with the slot inclusion `Parts.only`{.Agda}. The bounded quantifiers are instances of `binSucc`{.Agda}, with the same inclusion for the body.
 <!--zh-->
-两个量词例示第三个主体。各自供给标签、分解、定义性成立的载荷等式，以及唯一一条闭合方向：`∃̇ a'` 的槽位包含 `a'` 槽位的键，全称量词亦然。
+**构造** (`exC`{.Agda} `allC`{.Agda} `allInC`{.Agda} `exInC`{.Agda})
+
+- `exC`{.Agda} 无界存在量词的封闭性子句，标签为 6。
+- `allC`{.Agda} 无界全称量词的封闭性子句，标签为 7。
+- `allInC`{.Agda} 有界全称量词的封闭性子句，标签为 8。
+- `exInC`{.Agda} 有界存在量词的封闭性子句，标签为 9。
+
+无界量词是 `unSucc`{.Agda} 的实例，槽位的包含关系是 `Parts.only`{.Agda}。有界量词是 `binSucc`{.Agda} 的实例，对主体用同一个包含关系。
 <!--ja-->
-二つの量化子が第三の本体を具体化する。それぞれが標識と分解と、定義的に成り立つペイロードの等式と、ただ一つの閉包の向きを供給する。`∃̇ a'` のスロットは `a'` のスロットの鍵を含み、全称も同様である。
+**構成** (`exC`{.Agda} `allC`{.Agda} `allInC`{.Agda} `exInC`{.Agda})
+
+- `exC`{.Agda} 非有界存在量化子についての閉包の節で、タグは 6。
+- `allC`{.Agda} 非有界全称量化子についての閉包の節で、タグは 7。
+- `allInC`{.Agda} 有界全称量化子についての閉包の節で、タグは 8。
+- `exInC`{.Agda} 有界存在量化子についての閉包の節で、タグは 9。
+
+非有界の量化子は `unSucc`{.Agda} の具体例で、スロットの包含は `Parts.only`{.Agda} である。有界の量化子は `binSucc`{.Agda} の具体例で、本体について同じ包含を使う。
 <!--/-->
 
 ```agda
-    exC : ⟨ δ ⊨ unShapeAt Ci 6 (oneSuccAt Ci) ⟩
+    exC : ⟨ δ ⊨ unShapeAt Ci 6 (oneSuccAt Ci) ⟩♯
     exC = unSucc 6 ∃̇_ (λ _ m → m) (λ _ → refl)
             (λ a' → Parts.only B keyʟ (∃̇ a') a')
 ```
 
 <!--en-->
-The universal quantifier is the second instance of the same body, with tag seven and its own parts lemma.
+The universal quantifier is the same instance with the constructor `∀̇_`{.Agda}.
 <!--zh-->
-全称量词是同一主体的第二个实例，带标签七与自己的部件引理。
+全称量词是同一个实例，构造子取 `∀̇_`{.Agda}。
 <!--ja-->
-全称量化子は同じ本体の二つ目の実例で、標識七と固有の部品の補題を供給する。
+全称量化子は、構成子を `∀̇_`{.Agda} とした同じ具体例である。
 <!--/-->
 
 ```agda
-    allC : ⟨ δ ⊨ unShapeAt Ci 7 (oneSuccAt Ci) ⟩
+    allC : ⟨ δ ⊨ unShapeAt Ci 7 (oneSuccAt Ci) ⟩♯
     allC = unSucc 7 ∀̇_ (λ _ m → m) (λ _ → refl)
              (λ a' → Parts.only B keyʟ (∀̇ a') a')
 ```
 
 <!--en-->
-The two bounded quantifiers instantiate the fourth body with tags eight and nine: the slot of `∀̇∈ t a'` contains the slot's key of `a'`, and likewise for the existential bounded quantifier.
+The bounded universal is an instance of `binSucc`{.Agda} with the constructor `∀̇∈`{.Agda}.
 <!--zh-->
-两个有界量词以标签八与九例示第四个主体：`∀̇∈ t a'` 的槽位包含 `a'` 槽位的键，存在有界量词亦然。
+有界全称量词是 `binSucc`{.Agda} 在构造子 `∀̇∈`{.Agda} 处的实例。
 <!--ja-->
-二つの有界量化子は、標識八と九で第四の本体を具体化する。`∀̇∈ t a'` のスロットは `a'` のスロットの鍵を含み、存在の有界量化子も同様である。
+有界全称量化子は、構成子 `∀̇∈`{.Agda} での `binSucc`{.Agda} の具体例である。
 <!--/-->
 
 ```agda
-    allInC : ⟨ δ ⊨ binShapeAt Ci 8 (succSndAt Ci) ⟩
+    allInC : ⟨ δ ⊨ binShapeAt Ci 8 (succSndAt Ci) ⟩♯
     allInC = binSucc 8 ∀̇∈ (λ _ m → m) (λ _ _ → refl)
                (λ t a' → Parts.only B keyʟ (∀̇∈ t a') a')
 ```
 
 <!--en-->
-The existential bounded quantifier is the last of the seven clauses.
+The bounded existential is the instance with the constructor `∃̇∈`{.Agda}.
 <!--zh-->
-存在有界量词是七条子句中的最后一条。
+有界存在量词是构造子取 `∃̇∈`{.Agda} 的实例。
 <!--ja-->
-存在の有界量化子は、七つの場合の最後である。
+有界存在量化子は、構成子を `∃̇∈`{.Agda} とした具体例である。
 <!--/-->
 
 ```agda
-    exInC : ⟨ δ ⊨ binShapeAt Ci 9 (succSndAt Ci) ⟩
+    exInC : ⟨ δ ⊨ binShapeAt Ci 9 (succSndAt Ci) ⟩♯
     exInC = binSucc 9 ∃̇∈ (λ _ m → m) (λ _ _ → refl)
               (λ t a' → Parts.only B keyʟ (∃̇∈ t a') a')
 ```
 
 <!--en-->
-The seven clauses assemble into the closure statement `closedAt`: the slot of `φ` at the bound is closed under every constructor that carries subformulas. This discharges the hypothesis a recursion on codes states about its index set, and it is why such a recursion can appeal, at each compound code, to the values recorded at the keys of the immediate subformulas. The chapter's three objects have all played their parts: the key identified the pairs the clauses read, the slot tree supplied the closure directions, and `closedAt` gathered the results.
+**Theorem** (`slotClosed`{.Agda}) The slot of `φ`{.Agda} satisfies `closedAt`{.Agda}. The formula `closedAt`{.Agda} is the conjunction of its seven clauses, in the order of the tags, and the conjunction is proved by the seven instances above, which `closedAt-in`{.Agda} turns into a satisfaction of `closedAt`{.Agda}. Satisfying `closedAt`{.Agda} is equivalent to closure of the slot under the keys of immediate subformulas, which is the closure premise that a recursion over these keys needs.
 <!--zh-->
-七条子句组装成闭合陈述 `closedAt`：`φ` 在该界处的槽位对每个带子公式的构造子闭合。这就消解了对编码的递归对其索引集陈述的假设；也正因如此，这样的递归才能在每个复合码处求助于直接子公式键处记录的取值。本章的三个对象各尽其用：键识别了子句所读的对，槽位树供给了闭合方向，`closedAt` 汇集了结果。
+**定理** (`slotClosed`{.Agda}) `φ`{.Agda} 的槽位满足 `closedAt`{.Agda}。公式 `closedAt`{.Agda} 是它的七条子句按标签顺序的合取，这个合取由上面的七个实例证明，`closedAt-in`{.Agda} 再把它变成 `closedAt`{.Agda} 的满足。满足 `closedAt`{.Agda} 等价于槽位对直接子公式的键封闭，这正是在这些键上做递归所需的封闭性前提。
 <!--ja-->
-七つの場合が閉包の主張 `closedAt` へ組み上がる。上界のもとでの `φ` のスロットは、部分論理式をもつどの構成子についても閉じている。これが、コードの上の再帰がその索引集について述べる仮定の解消である。だからこそ、そのような再帰は、複合のコードの各所で、直接の部分論理式の鍵に記録された値に頼れるのである。本章の三つの対象はそれぞれの役割を果たした。鍵は場合の読む対を同一視し、スロットの木が閉包の向きを供給し、`closedAt` が結果を集めた。
+**定理** (`slotClosed`{.Agda}) `φ`{.Agda} のスロットは `closedAt`{.Agda} を満たす。論理式 `closedAt`{.Agda} は七つの節のタグの順の連言であり、その連言は上の七つの具体例で証明され、`closedAt-in`{.Agda} がそれを `closedAt`{.Agda} の充足に変える。`closedAt`{.Agda} を満たすことは、スロットが直接の部分式の鍵について閉じていることと同値であり、これはこれらの鍵の上の再帰が必要とする閉包の前提である。
 <!--/-->
 
 ```agda
-    slotClosed : ⟨ δ ⊨ closedAt Ci ⟩
-    slotClosed = andC , (orC , (impC
-               , (exC , (allC , (allInC , exInC)))))
+    slotClosed : ⟨ δ ⊨ closedAt Ci ⟩♯
+    slotClosed = closedAt-in Ci δ (andC , (orC , (impC
+               , (exC , (allC , (allInC , exInC))))))
 ```
+
 </div>
 </details>
 
 </div>
 </details>
+

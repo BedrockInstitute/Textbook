@@ -12,272 +12,301 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The chapter works at a fixed universe level ℓ, and it takes one classical assumption as a module parameter: a decision of every proposition at level ℓ-suc ℓ. The comparisons established later need this, because ordinal trichotomy and least-element search each settle a mere-existence question by excluded middle. Keeping the assumption as an explicit parameter records exactly which classical input each construction consumes.
+This chapter supplies the orders and conversions used by the later counting arguments. It makes the index type of an ordinal a well-order by membership (`ordSWO`{.Agda}), orders pairs of indices by the Gödel order, which compares the maximum coordinate first and then lexicographically, and proves it well-founded (`wf≺`{.Agda}). It also relates the finite ordinals to initial segments of the natural numbers (`fromFin`{.Agda}) and proves that pairs inject into a block of size `n · n`{.Agda} (`factor-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在固定的宇宙层级 ℓ 上工作，并取一个经典假设作为模块参数：层级 ℓ-suc ℓ 上每个命题的判定。后文建立的比较需要它，因为序数三歧与最小元搜索各自要用排中律判定一个单纯存在性问题。把这个假设保留为显式参数，恰好记录了每个构造消耗的是哪一份经典输入。
+本章提供后面计数论证所用的序与转换。它使序数的索引类型按成员关系成为良序 (`ordSWO`{.Agda})，按 Gödel 序对索引的有序对排序，即先比较较大的坐标，再按字典序比较，并证明该序良基 (`wf≺`{.Agda})。本章还把有限序数与自然数的初始段联系起来 (`fromFin`{.Agda})，并证明有序对可单射到大小为 `n · n`{.Agda} 的块中 (`factor-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は固定された宇宙レベル ℓ で働き、一つの古典的仮定をモジュールパラメータとして取る。それはレベル ℓ-suc ℓ のすべての命題に対する判定である。後に確立される比較にはこれが必要である。順序数の三分法も最小要素の探索も、単なる存在の問いを排中律で決着させるからである。この仮定を明示的なパラメータとして残すことで、各構成がどの古典的入力を消費するかが正確に記録される。
+本章は、後の数え上げの議論で用いる順序と変換を与える。順序数の添字の型を帰属関係による整列順序にし (`ordSWO`{.Agda})、添字の対を、最大の座標を先に比べ、次に辞書式で比べる Gödel の順序で並べて、それが整礎であることを示す (`wf≺`{.Agda})。また有限順序数を自然数の始切片と結びつけ (`fromFin`{.Agda})、対が大きさ `n · n`{.Agda} のブロックへ単射に入ることを示す (`factor-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Ordinal.SquareLaw {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Ordinal.SquareLaw {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; regularityV; ∈-irrefl )
-open import V.Model {ℓ} using ( ω-specV; numeralV; numeralV≡# )
-open import V.Presentation {ℓ} using ( member; fiber; ↪-inj )
-open import L.Constructible {ℓ} using ( IsOrd )
-open import L.Ordinal {ℓ} using ( mem-ord; ∈#-elim )
-open import V.Coding {ℓ} using ( #-inj′; #mono )
-open import L.Ordinal.Linear {ℓ} lem using ( ord-tri )
-open import L.WellOrder.Base {ℓₚ = ℓ-suc ℓ}
-  using ( SWO; Tri; lt; eq; gt; natOrder; module HostLeast; module SWO )
+open import Base.DoubleNegationSheaf
+  using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; irrefutableDec; caseSheaf
+        ; caseSheaf-yes; caseSheaf-no )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; foundationV; ∈-irrefl )
+open import V.Presentation {ℓ} Ω♯r
+  using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSheaf⟪⟫; isSet⟪⟫ )
+open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
+open import V.Coding {ℓ} Ω♯r using ( #-inj′; #mono )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; ∈#-elim )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+open import L.WellOrder.Base {ℓ} using ( SWO♯; Tri; lt; eq; gt; module SWO♯ )
 ```
 
 <!--en-->
+## The setting
 
-This chapter supplies three concrete orders and conversions used by later counting arguments: the membership well-order on an ordinal's index, the Gödel order on pairs of indices, and the correspondence between members of a finite ordinal and `Fin`.
-
-The first construction compares two indices of an ordinal by membership of the ordinal elements they name; ordinal trichotomy and regularity turn that comparison into a strict well-order on the index type. The second grades a pair of indices by the maximum of its coordinates under that order and orders pairs sharing a maximum coordinate lexicographically; trichotomy, irreflexivity and transitivity are proved directly, and well-foundedness comes from nesting the descent inside two levels of the lexicographic product. The third reads each member of the infinite ordinal ω as a numeral and converts indices of the finite ordinal # n to and from `Fin n`. It then reduces a precise obstruction to the finite pigeonhole principle: a type that contains injective images of finite types of every size cannot itself inject into the square of a fixed finite type.
+The chapter works in the structure `𝒮ᵥ`{.Agda} of the cumulative hierarchy `V♯`{.Agda}. Opening it brings in the carrier `S`{.Agda}, whose elements are the sets, and the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The type `x ∈ᵗ y`{.Agda} of proofs of membership is the underlying type of such a truth value.
 <!--zh-->
+## 设定
 
-本章为后续计数论证提供三项具体工具：序数指标上的成员关系良序、指标对上的 Gödel 序，以及有穷序数元素与 `Fin` 之间的对应。
-
-第一个构造通过指标所指名的序数元素之间的成员关系来比较两个指标；序数的三歧性与正则公理把这个比较变成指标类型上的严格良序。第二个构造用该序下坐标的最大值为指标对分级，并对共享最大坐标的对按字典序排列；三歧性、非自反性与传递性直接证明，而良基性则通过把下降嵌入两层字典序乘积得到。第三个构造把无穷序数 ω 的每个元素读作数码，并在有穷序数 `# n`{.Agda} 的指标与 `Fin n` 之间作双向转换。随后它把一个准确的不可能性归约为有穷鸽笼原理：若一个类型容纳任意大小的有穷类型的单射像，它就不能单射到某个固定有穷类型的平方中。
+本章在[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中工作。打开它，载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda} 便进入作用域：载体的元素就是集合，成员关系的真值是零化命题。成员关系证明的类型 `x ∈ᵗ y`{.Agda} 是这样一个真值的底层类型。
 <!--ja-->
+## 設定
 
-本章では後の計数に使う三つの具体的な道具を与える。順序数の添字上の所属整列順序、添字の対上の Gödel 順序、有限順序数の要素と `Fin` の対応である。
-
-第一の構成は、添字が指す順序数要素どうしの所属によって二つの添字を比較し、順序数の三分性と正則性によってその比較を添字型上の狭義整列順序にする。第二の構成は、その順序での座標の最大値によって添字の対を階級づけし、最大値を共有する対は辞書式に並べる。三分性・非反射性・推移性は直接に証明され、整礎性は降下を辞書式積の二段階に入れ子にすることで得られる。第三の構成は、無限順序数 ω の各要素を数項として読み、有限順序数 # n の添字と `Fin n` の間を双方向に変換する。次に、正確な不可能性を有限鳩の巣原理へ帰着する。任意の大きさの有限型の単射像を含む型は、ある固定された有限型の平方へ単射できない。
+本章は[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} の中で働く。これを開くと、台 `S`{.Agda} と帰属 `_∈ˢ_`{.Agda} が使えるようになる。台の要素は集合であり、帰属の真理値は零化命題である。帰属の証明の型 `x ∈ᵗ y`{.Agda} は、そのような真理値の基礎型である。
 <!--/-->
 
+```agda
+open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+```
 
+<!--en-->
+The finite counting at the end of the chapter needs only elementary combinatorics from the Cubical library. Multiplication `_·_`{.Agda} gives the size of a product of finite types, and the equivalence `factorEquiv`{.Agda} identifies `Fin n × Fin n`{.Agda} with `Fin (n · n)`{.Agda}. The pigeonhole principle `pigeonhole`{.Agda} says that no function from `Fin (suc n)`{.Agda} to `Fin n`{.Agda} is injective. The order on the natural numbers comes with the fact `isProp≤`{.Agda} that `≤`{.Agda} is a proposition, so that the inequalities which bound an index never matter, and `retEq`{.Agda} is the round-trip law of an equivalence.
+<!--zh-->
+本章末尾的有穷计数只需要 Cubical 库中的初等组合学。乘法 `_·_`{.Agda} 给出有穷类型之积的大小，等价 `factorEquiv`{.Agda} 把 `Fin n × Fin n`{.Agda} 与 `Fin (n · n)`{.Agda} 等同起来。鸽笼原理 `pigeonhole`{.Agda} 说，从 `Fin (suc n)`{.Agda} 到 `Fin n`{.Agda} 的函数都不是单射。自然数的序附带事实 `isProp≤`{.Agda}，即 `≤`{.Agda} 是命题，所以界定指标的不等式的证明无关紧要；`retEq`{.Agda} 是等价的[往返律]{.term-ref #round-trip-law}。
+<!--ja-->
+章末の有限の数え上げに必要なのは、Cubical ライブラリの初等的な組合せ論だけである。乗法 `_·_`{.Agda} は有限型の積の大きさを与え、同値 `factorEquiv`{.Agda} は `Fin n × Fin n`{.Agda} を `Fin (n · n)`{.Agda} と同一視する。鳩の巣原理 `pigeonhole`{.Agda} は、`Fin (suc n)`{.Agda} から `Fin n`{.Agda} への関数が単射でないことを述べる。自然数の順序には、`≤`{.Agda} が命題であるという事実 `isProp≤`{.Agda} が伴い、添字を抑える不等式の証明は問題にならない。`retEq`{.Agda} は同値の[往復則]{.term-ref #round-trip-law}である。
+<!--/-->
 
 ```agda
-open import Cubical.Data.Sigma using ( ΣPathP )
 open import Cubical.Data.Nat using ( _·_ )
-```
-
-<!--en-->
-The mathematical setting is the cumulative hierarchy V, whose sets form a type S and whose membership is truncated existence of an index. Each set a carries a chosen small presentation: an index type ⟪ a ⟫ and an embedding ⟪ a ⟫↪ whose image is a. Reasoning about members of a thus becomes reasoning about indices, and the injectivity of the embedding identifies indices naming the same element. The constructions below treat an arbitrary ordinal α with the certificate IsOrd α: a transitive set all of whose members are transitive, in the von Neumann sense.
-<!--zh-->
-数学背景是累积层级 `V`{.Agda}：其集合构成一个类型 `S`{.Agda}，成员关系是「存在某个指标」的截断陈述。每个集合 `a`{.Agda} 自带一份选定的小呈现：指标类型 `⟪ a ⟫`{.Agda} 与嵌入 `⟪ a ⟫↪`{.Agda}，后者的像正是 `a`{.Agda}。于是讨论 `a`{.Agda} 的元素就变成讨论指标，而嵌入的单射性把指名同一元素的指标等同起来。下面的构造处理带证书 IsOrd α 的任意序数 α：von Neumann 意义下传递集且元素皆传递的集合。
-<!--ja-->
-数学的な舞台は累積階層 V である。そこでは集合が型 S をなし、所属は「ある添字の存在」という切り詰められた言明として表される。各集合 a には選ばれた小さな提示が伴う。添字型 ⟪ a ⟫ と埋め込み ⟪ a ⟫↪ であり、その像こそが a である。したがって a の要素について論じることは添字について論じることになり、埋め込みの単射性が同じ要素を指す添字を同一視する。以下の構成は、IsOrd α の証明書をもつ任意の順序数 α を扱う。これは von Neumann の意味で、推移的であり、その要素もすべて推移的である集合のことである。
-<!--/-->
-
-<!--en-->
-A strict well-order combines four properties of one relation: any two points are trichotomically comparable, no point lies strictly below itself, strict comparison is transitive, and every descending chain is well founded. Natural numbers provide the model example. The explicitly host-level operation `HostLeast.leastOf` uses this structure and excluded middle to select a least witness from a merely inhabited proposition-valued family; later, ordinal trichotomy supplies the same three-way comparison for members of an ordinal.
-<!--zh-->
-严格良序把同一关系的四项性质结合起来：任意两点可作三歧比较，没有点严格小于自身，严格比较具有传递性，并且每条递降链都是良基的。自然数给出典型例子。明确属于宿主层的运算 `HostLeast.leastOf` 利用这一结构与排中律，从仅仅有元素的命题值族中选出最小见证；稍后，序数三歧为序数元素提供同样的三向比较。
-<!--ja-->
-狭義整列順序は、一つの関係について四つの性質をまとめる。任意の二点が三分法で比較でき、どの点も自分自身より真に小さくなく、狭義比較が推移的で、すべての降下が整礎である。自然数がその基本例である。明示的にホスト側の演算である `HostLeast.leastOf` はこの構造と排中律を使い、単に要素が存在する命題値族から最小の証人を選ぶ。後では、順序数の三分法が順序数の要素に同じ三方向の比較を与える。
-<!--/-->
-
-<!--en-->
-The logical vocabulary matches the shape of the statements to be proved. Refutations are functions into the empty type; membership proofs are inhabitants of truncated propositions; a three-way comparison is a sum of its cases, rendered by inl and inr. Paths between pairs and between records are handled by the standard lemmas Σ≡Prop and ΣPathP, which build a path into a dependent pair from paths of the components when the relevant component types are propositions.
-<!--zh-->
-逻辑词汇与待证陈述的形状相配。反驳是映到空类型的函数；成员关系证明是截断命题的居民；三路比较是其各情形的和，由 inl 与 inr 标注。序对之间与记录之间的路径由标准引理 Σ≡Prop 与 ΣPathP 处理：当相关分支类型是命题时，它们从分量的路径构造出进入依赖对的路径。
-<!--ja-->
-論理の語彙は、証明すべき言明の形に合わせて選ばれている。反証は空型への関数であり、所属の証明は切り詰められた命題の住人であり、三路の比較はその場合の直和で、inl と inr で印づけられる。対やレコードの間のパスは標準補題 Σ≡Prop と ΣPathP で扱う。関係する成分の型が命題であるとき、成分のパスから依存対へのパスを組み立てるものである。
-<!--/-->
-
-<!--en-->
-The finite counting part needs arithmetic and the standard finite types. Multiplication _·_ on natural numbers sizes the square of a finite type, and the library equivalence factorEquiv identifies `Fin n × Fin n` with `Fin (n · n)`. The functions `equivFun` and `invEq` move between these presentations, and `retEq` identifies an input with its return along the two maps. The pigeonhole theorem supplies the impossibility that anchors the chapter's last argument: no injection from `Fin (suc n)` to `Fin n` exists. Order on the natural numbers comes with the fact that ≤ is a proposition, which makes comparisons into `Fin` respect the proof-irrelevance of their bound.
-<!--zh-->
-有穷计数部分需要算术与标准有穷类型。自然数乘法 _·_ 度量有穷类型的平方，库中的等价 factorEquiv 把 `Fin n × Fin n` 与 `Fin (n · n)` 等同起来。`equivFun` 与 `invEq` 在这两种呈现之间搬移元素，`retEq` 则把往返后的元素与输入等同。鸽笼定理给出本章末尾论证的锚点：从 `Fin (suc n)` 到 `Fin n` 不存在单射。自然数上的序还附带「≤ 是命题」这一事实，这使得到 `Fin` 的比较与其界的证明无关性相容。
-<!--ja-->
-有限計数の部分には算術と標準的な有限型が必要である。自然数の乗法 _·_ は有限型の平方の大きさを定め、ライブラリの等価 factorEquiv は `Fin n × Fin n` を `Fin (n · n)` と同一視する。`equivFun` と `invEq` がこれらの提示の間で要素を移し、`retEq` が往復後の要素を入力と同一視する。鳩の巣定理は、本章の最後の議論の要となる不可能性を供給する。`Fin (suc n)` から `Fin n` への単射は存在しない、というものである。自然数上の順序には「≤ が命題である」という事実が伴い、これにより `Fin` への比較がその上限の証明非依存性と調和する。
-<!--/-->
-
-```agda
 import Cubical.Data.Fin.Base as FB
 open import Cubical.Data.Fin.Properties using ( factorEquiv; pigeonhole )
-open import Cubical.Data.Nat.Order using ( _<_; isProp≤; ≤-refl )
+open import Cubical.Data.Nat.Order using ( _<_; isProp≤; ≤-refl; ≤-suc; <-split; ¬-<-zero )
 open import Cubical.Foundations.Equiv using ( retEq )
 ```
 
 <!--en-->
-For each set a, the presentation map ⟪ a ⟫↪ turns an index into the member it names. Its fiber over # k therefore contains exactly the indices naming that numeral. When k < n, numeral monotonicity places # k inside # n, and choosing the corresponding fiber point defines the conversion from Fin n into the index type of the finite ordinal. The reverse conversion will use least search, because an arbitrary index does not arrive with its numeral label.
+## Connectedness
+
+A strict well-order compares any two elements by trichotomy, but only as a sheaf existential: the outcome is merely one of three. On a set that is also a sheaf, this is enough to conclude an equality from two refuted strict comparisons. The lexicographic order below needs this in one place, where it passes from the statement that neither of two first coordinates is smaller to their equality.
 <!--zh-->
-对每个集合 `a`{.Agda}，呈现映射 `⟪ a ⟫↪`{.Agda} 把指标送到它所指名的元素，因此它在 # k 上的原像恰由指名该数码的指标组成。当 `k < n`{.Agda} 时，数码的单调性把 # k 置于 `# n`{.Agda} 内，选取相应原像中的点便定义了从 `Fin n`{.Agda} 到有穷序数指标类型的转换。反向转换将使用最小元搜索，因为任意指标并不自带其数码标号。
+## 连通性
+
+严格良序通过三分律比较任意两个元素，但只是作为层化存在量化：结果仅仅是三种之一。在同时是[层]{.term-ref #sheaf}的集合上，这足以从两个被反驳的严格比较推出相等。下面的字典序在一处需要这一点：它从「两个第一坐标都不比对方小」过渡到它们相等。
 <!--ja-->
-各集合 a について、提示写像 ⟪ a ⟫↪ は添字を、それが指す要素へ送る。したがって # k 上の繊維は、まさにその数項を指す添字からなる。k < n なら数項の単調性により # k は # n の中に入り、対応する繊維の点を選ぶことで Fin n から有限順序数の添字型への変換が定まる。逆向きには最小要素の探索を使う。任意の添字には数項のラベルが初めから付いていないからである。
+## 連結性
+
+狭義整列順序は三分律で任意の二要素を比較するが、それは層化存在量化としてにすぎない。結果は三つのうちのどれかであると言えるだけである。層でもある集合の上では、これで二つの反駁された狭義比較から等式を結論できる。下の辞書式順序は一か所でこれを必要とし、二つの第一座標のどちらも他方より小さくないという主張から、それらの等しさへ移る。
 <!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ⟪_⟫; ⟪_⟫↪ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet )
-```
-
-<!--en-->
-Well-foundedness is carried by the accessibility predicate: Acc R x holds when every R-predecessor of x is again accessible, acc packages this data, and WellFounded R asks for accessibility of every element. Accessibility certificates are handed downward in the descent arguments of this chapter. Finally, the direct operations on `hProp (ℓ-suc ℓ)` are available, making conjunction and the other logical operations on propositions available to the structure machinery used in the ordinal section.
-<!--zh-->
-良基性由可及性谓词承载：当 x 的每个 R-前驱都可及时，Acc R x 成立；acc 打包这一数据；WellFounded R 要求每个元素都可及。本章的下降论证正是逐层向下传递这些可及性证书。最后，层级 `ℓ-suc ℓ` 的 `hProp` 直接运算在此可用，使命题上的合取等逻辑运算可供序数一节使用的结构机制调用。
-<!--ja-->
-整礎性は到達可能性の述語によって運ばれる。x のすべての R-先行者が再び到達可能なとき Acc R x が成り立ち、acc がこのデータを包み、WellFounded R はすべての要素の到達可能性を要求する。本章の降下の議論は、この到達可能性の証明書を下へ下へと受け渡してゆく。最後に、レベル `ℓ-suc ℓ` の `hProp` 上の直接の演算を利用し、命題上の連言などの論理演算を、順序数の節で使う構造の仕組みから利用できるようにする。
-<!--/-->
-
-```agda
-open InfinitySet using ( #_; ω )
-open import Cubical.Induction.WellFounded using ( Acc; acc; WellFounded )
-
-open hPropView 𝒮ᵥ
-```
-
-<!--en-->
-Later in this chapter, well-foundedness of the Gödel pair order is obtained by embedding its descent into nested lexicographic descents. The ingredient needed for that is a general construction: given a strict well-order on X and any well-founded relation on Y, the product X × Y carries a natural strict order, and that order is well founded. This section builds exactly that, and nothing more.
-
-Two small points shape the construction. First, the product order compares the first coordinates with the well-order, and only when neither direction of strict comparison holds, that is, when the first coordinates are equal, does it consult the second relation; recovering the equality from the two failed comparisons is what the connexity lemma does. Second, the proof carries an accessibility certificate for the first coordinate and one for the second coordinate simultaneously, mirroring the two-level priority of the order.
-<!--zh-->
-本章稍后，Gödel 对序的良基性将通过把其下降嵌入嵌套的字典序下降而得到。所需的一般构造是：给定 X 上的严格良序与 Y 上任意良基关系，乘积 X × Y 带有自然的严格序，且该序良基。本节恰好构造这一点，此外无他。
-
-两点塑造了这个构造。其一，乘积序先用良序比较第一坐标，只有当两个方向的严格比较都不成立，即第一坐标相等时，才查阅第二个关系；从两次失败的比较中恢复相等，正是联结性引理所做的。其二，证明同时携带第一坐标与第二坐标的可及性证书，与这个序的两级优先次序相对应。
-<!--ja-->
-本章の後半では、Gödel 対順序の整礎性を、その降下を入れ子になった辞書式降下に埋め込むことで得る。そのために必要な材料は一般的な構成である。X 上の狭義整列順序と Y 上の任意の整礎な関係が与えられれば、積 X × Y には自然な狭義順序が伴い、その順序は整礎である。この節はまさにそれだけを組み立てる。
-
-二つの小さな点がこの構成を形づくる。第一に、積の順序はまず整列順序で第一座標を比較し、両方向の狭義比較がともに成り立たないとき、すなわち第一座標が等しいときにのみ第二の関係を参照する。二つの失敗した比較から等式を復元するのが、connex (連結性) の補題の働きである。第二に、証明は第一座標と第二座標のそれぞれに対する到達可能性の証明書を同時に運び、この順序の二段階の優先順位に対応する。
-<!--/-->
-
-<!--en-->
-A strict well-order trichotomizes any two elements: the comparison data Tri returns either a proof that a is below b, a path a ≡ b, or a proof that b is below a. So if both strict directions have been refuted, only the middle case can remain, and it carries exactly the equality we want. This connexity lemma packages that case analysis; it is not a new order law but a reading of trichotomy data under two refutations.
-<!--zh-->
-严格良序使任意两个元素三歧：比较数据 Tri 返回「a 低于 b」的证明、路径 a ≡ b，或「b 低于 a」的证明。因此若两个严格方向都被反驳，只剩下中间情形，而它恰好携带我们要的相等。这个联结性引理把这一情形分析打包；它不是新的序定律，而是在两个反驳下对三歧数据的解读。
-<!--ja-->
-狭義整列順序は任意の二要素を三分する。比較データ Tri は「a が b より下」の証明、パス a ≡ b、あるいは「b が a より下」の証明のいずれかを返す。したがって両方向の狭義比較がともに反証されていれば、残るのは中間の場合だけであり、それがまさに求める等式を運んでいる。この connex の補題はその場合分けをまとめたもので、新しい順序の法則ではなく、二つの反証のもとでの三分法データの読み方である。
-<!--/-->
-
-```agda
-connex : {ℓc : Level} {A : Type ℓc} (w : SWO A) (a b : A)
-       → let module W = SWO w in (a W.<∙ b → ⊥₀) → (b W.<∙ a → ⊥₀) → a ≡ b
-connex w a b ¬ab ¬ba with SWO.tri∙ w a b
-... | lt h = ⊥₀-rec (¬ab h)
-... | eq p = p
-```
-
-<!--en-->
-The product is set up generically. The first factor carries a strict well-order u on X, giving access to its relation, its trichotomy and its well-foundedness. The second factor carries any relation _<ᵥ_ on Y that is well founded; no trichotomy or transitivity is demanded of it, since the product will only ever need to descend along it. Both relations are valued at level ℓ-suc ℓ, the level at which the later ordinal comparisons live.
-<!--zh-->
-乘积以一般方式建立。第一因子带 X 上的严格良序 u，从而可使用其关系、三歧性与良基性。第二因子带 Y 上任意良基的关系 _<ᵥ_；不要求它有三歧性或传递性，因为乘积只需沿它下降。两个关系都取值于层级 ℓ-suc ℓ，即后文序数比较所处的层级。
-<!--ja-->
-積は一般的に設定される。第一因子には X 上の狭義整列順序 u が伴い、その関係・三分法・整礎性が使える。第二因子には Y 上の任意の整礎な関係 _<ᵥ_ が伴う。三分割法や推移性は要求されない。積がこの関係に求めるのは降下だけだからである。両方の関係はレベル ℓ-suc ℓ で値をとる。これは後の順序数の比較が住むレベルである。
-<!--/-->
-
-```agda
-... | gt h = ⊥₀-rec (¬ba h)
-```
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Lexicographic {ℓx ℓy : Level} {X : Type ℓx} {Y : Type ℓy} (u : SWO X)
-         (_<ᵥ_ : Y → Y → Type (ℓ-suc ℓ)) (wfv : WellFounded _<ᵥ_) where
+module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ A) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Lemma** (`connex`{.Agda}) Let `w`{.Agda} be a strict well-order on a type `A`{.Agda} that is a set and a sheaf. If neither of two elements `a`{.Agda} and `b`{.Agda} is below the other, then `a ≡ b`{.Agda}. We open the fields of `w`{.Agda} to name its relation and trichotomy.
+<!--zh-->
+**引理** (`connex`{.Agda}) 设 `w`{.Agda} 是类型 `A`{.Agda} 上的严格良序，而 `A`{.Agda} 是集合，也是[层]{.term-ref #sheaf}。若两个元素 `a`{.Agda} 与 `b`{.Agda} 都不在对方之下，则 `a ≡ b`{.Agda}。我们打开 `w`{.Agda} 的字段，以便称呼它的关系与三分律。
+<!--ja-->
+**補題** (`connex`{.Agda}) `w`{.Agda} を、集合であり層でもある型 `A`{.Agda} 上の狭義整列順序とする。二つの要素 `a`{.Agda} と `b`{.Agda} のどちらも他方より下にないなら、`a ≡ b`{.Agda} である。`w`{.Agda} のフィールドを開き、その関係と三分律を名指しできるようにする。
+<!--/-->
+
 ```agda
-  private module U = SWO u
+  open SWO♯ w
+
+  connex : isSet A → isSheaf ℓ A → (a b : A) → (a <∙ b → ⊥₀) → (b <∙ a → ⊥₀) → a ≡ b
 ```
 
 <!--en-->
-The product order _≺×_ has two ways to compare (a , x) below (b , y). Either a is strictly below b in the well-order, or the first coordinates are equal, witnessed by the pair of refutations of both strict directions, and x is below y in the second relation. This is the lexicographic priority stated as a sum: the well-order is consulted first, the second relation only at ties. Alongside the order, the proof plans its data: accProd will build an accessibility certificate for a pair from one for each coordinate.
+**Proof** The goal `a ≡ b`{.Agda} is a proposition because `A`{.Agda} is a set, and it is null because `A`{.Agda} is a sheaf, by `sepSheaf`{.Agda}. So `rec♯`{.Agda} eliminates the trichotomy `tri∙ a b`{.Agda}, a sheaf existential, into a case analysis `decide`{.Agda}.
 <!--zh-->
-乘积序 _≺×_ 比较两个方式把 (a , x) 排在 (b , y) 之下：或者 a 在良序下严格低于 b；或者第一坐标相等，以对两个严格方向的反驳为证，且 x 在第二个关系下低于 y。这就是以和类型陈述的字典序优先级：先查良序，仅在平局时查第二个关系。与序并列，证明也计划好了其数据：accProd 将从每个坐标的可及性证书造出序对的可及性证书。
+**证明** 目标 `a ≡ b`{.Agda} 是命题，因为 `A`{.Agda} 是集合；它是零化命题，因为 `A`{.Agda} 是[层]{.term-ref #sheaf}，这是 `sepSheaf`{.Agda}。所以 `rec♯`{.Agda} 把三分律 `tri∙ a b`{.Agda} (一个层化存在量化) 消去到分情形 `decide`{.Agda} 中。
 <!--ja-->
-積の順序 _≺×_ が (a , x) を (b , y) より下に置く道は二つある。整列順序で a が b より真に下にあるか、あるいは第一座標が等しいこと (両方向の狭義比較への反証の組がそれを証明する) と、第二の関係で x が y より下にあることである。これは辞書式の優先順位を直和として述べたものである。整列順序をまず参照し、引き分けのときのみ第二の関係を見る。順序と並んで、証明はそのデータを計画する。accProd は各座標の到達可能性の証明書から対の証明書を組み立てる。
+**証明** 目標 `a ≡ b`{.Agda} は、`A`{.Agda} が集合なので命題であり、`A`{.Agda} が層なので、`sepSheaf`{.Agda} により零化命題である。したがって `rec♯`{.Agda} が三分律 `tri∙ a b`{.Agda} (層化存在量化) を場合分け `decide`{.Agda} へ除去する。
+<!--/-->
+
+```agda
+  connex setA sA a b ¬ab ¬ba =
+    rec♯ ((a ≡ b) , setA a b) (λ P d f → sepSheaf sA P d a b f) decide (tri∙ a b)
+    where
+```
+
+<!--en-->
+In the case `lt`{.Agda} the refutation `¬ab`{.Agda} applies to the proof, and in the case `gt`{.Agda} the refutation `¬ba`{.Agda} does. In the case `eq`{.Agda} the path is the wanted equality.
+<!--zh-->
+在 `lt`{.Agda} 情形，反驳 `¬ab`{.Agda} 作用于该证明；在 `gt`{.Agda} 情形，反驳 `¬ba`{.Agda} 作用于它。在 `eq`{.Agda} 情形，路径就是所要的相等。
+<!--ja-->
+`lt`{.Agda} の場合には反駁 `¬ab`{.Agda} がその証明に適用され、`gt`{.Agda} の場合には反駁 `¬ba`{.Agda} が適用される。`eq`{.Agda} の場合には、そのパスが求める等式である。
+<!--/-->
+
+```agda
+    decide : Tri (a <∙ b) (a ≡ b) (b <∙ a) → a ≡ b
+    decide (lt h) = ⊥₀-rec (¬ab h)
+    decide (eq p) = p
+    decide (gt h) = ⊥₀-rec (¬ba h)
+```
+
+</div>
+</details>
+
+<!--en-->
+## Lexicographic products
+
+The Gödel order on pairs compares coordinates in several steps, and its well-foundedness comes from that of lexicographic products. Given a strict well-order on `X`{.Agda} and a well-founded relation on `Y`{.Agda}, the product `X × Y`{.Agda} is ordered by comparing first coordinates in `X`{.Agda} and, only when neither of the two strict comparisons holds, comparing second coordinates in `Y`{.Agda}. Nothing is asked of `Y`{.Agda} beyond well-foundedness, neither trichotomy nor transitivity. We prove that the product order is well founded, with accessibility in the sheafified sense.
+<!--zh-->
+## 字典序的乘积
+
+对有序对的 Gödel 序分几步比较坐标，它的良基性来自字典序乘积的良基性。给定 `X`{.Agda} 上的严格良序和 `Y`{.Agda} 上的良基关系，乘积 `X × Y`{.Agda} 这样排序：先在 `X`{.Agda} 中比较第一坐标，只有当两个方向的严格比较都不成立时，才在 `Y`{.Agda} 中比较第二坐标。对 `Y`{.Agda} 除良基性外不作要求，既不要求三分律，也不要求传递性。我们证明乘积序是良基的，其可及性取层化的意义。
+<!--ja-->
+## 辞書式の積
+
+対に対する Gödel 順序は座標を何段階かで比較し、その整礎性は辞書式の積の整礎性から来る。`X`{.Agda} 上の狭義整列順序と `Y`{.Agda} 上の整礎な関係が与えられたとき、積 `X × Y`{.Agda} は、まず `X`{.Agda} で第一座標を比較し、二つの狭義比較がどちらも成り立たないときにだけ `Y`{.Agda} で第二座標を比較して順序づけられる。`Y`{.Agda} には整礎性のほか何も要求せず、三分律も推移性も要らない。積の順序が整礎であることを、層化された意味での到達可能性で証明する。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Lexicographic {ℓx ℓy : Level} {X : Type ℓx} {Y : Type ℓy} (u : SWO♯ X)
+         (setX : isSet X) (sX : isSheaf ℓ X)
+         (_<ᵥ_ : Y → Y → Type (ℓ-suc ℓ)) (wfv : Sheafified.WellFounded♯ _<ᵥ_ ℓ) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The module fixes a strict well-order `u`{.Agda} on a set `X`{.Agda} that is a sheaf, and a relation `_<ᵥ_`{.Agda} on `Y`{.Agda} with its well-foundedness `wfv`{.Agda}. Both relations take values at the level `ℓ-suc ℓ`{.Agda}. We name the fields of `u`{.Agda}.
+<!--zh-->
+模块固定集合 `X`{.Agda} (同时是[层]{.term-ref #sheaf}) 上的严格良序 `u`{.Agda}，以及 `Y`{.Agda} 上的关系 `_<ᵥ_`{.Agda} 及其良基性 `wfv`{.Agda}。两个关系都取值于等级 `ℓ-suc ℓ`{.Agda}。我们给 `u`{.Agda} 的字段命名。
+<!--ja-->
+このモジュールは、層でもある集合 `X`{.Agda} 上の狭義整列順序 `u`{.Agda} と、`Y`{.Agda} 上の関係 `_<ᵥ_`{.Agda} とその整礎性 `wfv`{.Agda} を固定する。どちらの関係もレベル `ℓ-suc ℓ`{.Agda} に値をとる。`u`{.Agda} のフィールドに名前をつける。
+<!--/-->
+
+```agda
+  private module U = SWO♯ u
+```
+
+<!--en-->
+**Definition** (`_≺×_`{.Agda}) A pair is smaller when its first coordinate is smaller, or when neither first coordinate is smaller than the other and its second coordinate is smaller. The middle clause is how equality of first coordinates enters. By `connex`{.Agda}, two refuted comparisons give a path.
+<!--zh-->
+**定义** (`_≺×_`{.Agda}) 一个有序对更小，当且仅当它的第一坐标更小，或者两个第一坐标都不比对方小而它的第二坐标更小。中间的子句就是第一坐标相等的表达方式：由 `connex`{.Agda}，两个被反驳的比较给出一条路径。
+<!--ja-->
+**定義** (`_≺×_`{.Agda}) 対が小さいのは、第一座標が小さいとき、または二つの第一座標のどちらも他方より小さくなく、第二座標が小さいときである。中央の節が第一座標が等しいことの表し方である。`connex`{.Agda} により、二つの反駁された比較からパスが得られる。
 <!--/-->
 
 ```agda
   _≺×_ : X × Y → X × Y → Type (ℓ-suc ℓ)
   (a , x) ≺× (b , y) =
     (a U.<∙ b) ⊎ (((a U.<∙ b) → ⊥₀) × ((b U.<∙ a) → ⊥₀) × (x <ᵥ y))
+```
 
+<!--en-->
+The module `W`{.Agda} collects the sheafified accessibility of this order, with the constructor `acc`{.Agda} and the fact `nullAcc♯`{.Agda} that accessibility is a null proposition.
+<!--zh-->
+模块 `W`{.Agda} 汇集这一序的层化可及性，包括构造子 `acc`{.Agda} 以及「可及性是零化命题」这一事实 `nullAcc♯`{.Agda}。
+<!--ja-->
+モジュール `W`{.Agda} は、この順序の層化された到達可能性を集めたもので、構成子 `acc`{.Agda} と、到達可能性が零化命題であるという事実 `nullAcc♯`{.Agda} を含む。
+<!--/-->
+
+```agda
+  private module W = Sheafified _≺×_ ℓ
+```
+
+<!--en-->
+For a first coordinate `a`{.Agda}, the proposition `Z a`{.Agda} says that all pairs with first coordinate `a`{.Agda} are accessible.
+<!--zh-->
+对第一坐标 `a`{.Agda}，命题 `Z a`{.Agda} 说，第一坐标为 `a`{.Agda} 的所有有序对都是可及的。
+<!--ja-->
+第一座標 `a`{.Agda} に対して、命題 `Z a`{.Agda} は、第一座標が `a`{.Agda} のすべての対が到達可能であることを述べる。
+<!--/-->
+
+```agda
   private
-    accProd : (a : X) → Acc U._<∙_ a → (x : Y) → Acc _<ᵥ_ x → Acc _≺×_ (a , x)
+    Z : X → hProp _
+    Z a = ((x : Y) → W.Acc♯ (a , x)) , isPropΠ λ _ → W.isPropAcc♯
 ```
 
 <!--en-->
-The descent follows the two-tier priority. Given that a is accessible in the well-order and x is accessible in the second relation, any ≺×-predecessor (b , y) falls into one of the two summands. If the first coordinate strictly dropped, then b is a well-order predecessor of a, so its accessibility certificate ru b h applies, and y contributes its own certificate wfv y; recursion on these two strictly smaller certificates builds the certificate for (b , y).
+**Lemma** (`stepA`{.Agda}) If `Z b`{.Agda} holds for every `b`{.Agda} below `a`{.Agda}, then `Z a`{.Agda} holds. We induct along `_<ᵥ_`{.Agda} on the second coordinate. The accessibility of `(a , x)`{.Agda} is a null proposition (`nullAcc♯`{.Agda}), so induction into it is available, and `stepX`{.Agda} is the induction step.
 <!--zh-->
-下降遵循两级优先次序。已知 a 在良序中可及且 x 在第二个关系中可及，任何 ≺×-前驱 (b , y) 落入和的两个分支之一。若第一坐标严格下降，则 b 是 a 在良序中的前驱，其可及性证书 ru b h 适用，而 y 贡献自己的证书 wfv y；对这两个严格更小的证书递归，就造出 (b , y) 的证书。
+**引理** (`stepA`{.Agda}) 若对每个低于 `a`{.Agda} 的 `b`{.Agda} 都有 `Z b`{.Agda}，则 `Z a`{.Agda} 成立。我们沿 `_<ᵥ_`{.Agda} 对第二坐标归纳。`(a , x)`{.Agda} 的可及性是零化命题 (`nullAcc♯`{.Agda})，所以可以向它归纳，`stepX`{.Agda} 是归纳步。
 <!--ja-->
-降下は二段階の優先順位に従う。a が整列順序で到達可能であり x が第二の関係で到達可能だとすると、任意の ≺×-先行者 (b , y) は直和の二つの枝のどちらかに落ちる。第一座標が真に下がっていた場合は、b は整列順序における a の先行者なので、その到達可能性の証明書 ru b h が使え、y は自前の証明書 wfv y を提供する。これらの真に小さい二つの証明書への再帰が (b , y) の証明書を組み立てる。
+**補題** (`stepA`{.Agda}) `a`{.Agda} より下のすべての `b`{.Agda} について `Z b`{.Agda} が成り立つなら、`Z a`{.Agda} が成り立つ。第二座標について `_<ᵥ_`{.Agda} に沿って帰納する。`(a , x)`{.Agda} の到達可能性は零化命題 (`nullAcc♯`{.Agda}) なので、それへの帰納が使え、`stepX`{.Agda} が帰納段階である。
 <!--/-->
 
 ```agda
-    accProd a (acc ru) = inner
+    stepA : (a : X) → ((b : X) → b U.<∙ a → ⟨ Z b ⟩) → ⟨ Z a ⟩
+    stepA a ihA = Sheafified.induction _<ᵥ_ ℓ wfv
+      (λ x → W.Acc♯ (a , x) , W.isPropAcc♯) (λ x → W.nullAcc♯ (a , x)) stepX
       where
-      inner : (x : Y) → Acc _<ᵥ_ x → Acc _≺×_ (a , x)
-      inner x (acc rv) = acc λ where
-        (b , y) (inl h) → accProd b (ru b h) y (wfv y)
 ```
 
 <!--en-->
-The tie case is where connex earns its place: the second summand asserts both strict comparisons fail, so connex produces a path b ≡ a and the pair may be transported to one with equal first coordinates, reducing descent to the second relation alone, where the certificate rv y h applies. Stacking these two clauses, every pair is accessible, since the well-order makes each first coordinate accessible and the hypothesis makes each second coordinate accessible; this is prodWF, the only statement about the product that the rest of the chapter consumes.
+**Proof** The function `below`{.Agda} shows that every pair `(b , y)`{.Agda} below `(a , x)`{.Agda} is accessible. If `b`{.Agda} is below `a`{.Agda}, the outer hypothesis `ihA`{.Agda} gives it at once.
 <!--zh-->
-平局情形正是联结性引理的用武之地：第二个分支断言两个严格比较都失败，于是 connex 产生路径 b ≡ a，可把该对沿此路径搬运到第一坐标相等的对上，把下降约化为只在第二个关系上进行，那里的证书 rv y h 适用。把这两个子句叠起来，每个序对都可及：良序使每个第一坐标可及，假设使每个第二坐标可及。这就是 prodWF，本章其余部分消耗的关于乘积的唯一陈述。
+**证明** 函数 `below`{.Agda} 证明每个低于 `(a , x)`{.Agda} 的有序对 `(b , y)`{.Agda} 都是可及的。若 `b`{.Agda} 低于 `a`{.Agda}，外层假设 `ihA`{.Agda} 立即给出结论。
 <!--ja-->
-引き分けの場合こそ connex の出番である。第二の枝は両方向の狭義比較が失敗したと主張するので、connex がパス b ≡ a を生み出し、その対はこのパスに沿って第一座標の等しい対へ輸送できる。降下は第二の関係だけの問題に帰着し、そこでは証明書 rv y h が適用される。この二つの節を重ねれば、すべての対が到達可能である。整列順序が各第一座標を到達可能にし、仮定が各第二座標を到達可能にするからである。これが prodWF であり、本章の残りの部分がこの積について消費する唯一の主張である。
+**証明** 関数 `below`{.Agda} は、`(a , x)`{.Agda} より下のすべての対 `(b , y)`{.Agda} が到達可能であることを示す。`b`{.Agda} が `a`{.Agda} より下なら、外側の仮定 `ihA`{.Agda} がすぐにそれを与える。
 <!--/-->
 
 ```agda
-        (b , y) (inr (¬ba , ¬ab , h)) →
-          subst (λ z → Acc _≺×_ (z , y)) (sym (connex u b a ¬ba ¬ab))
-            (inner y (rv y h))
-
-  prodWF : WellFounded _≺×_
-  prodWF (a , x) = accProd a (U.wf∙ a) x (wfv x)
+      below : (x : Y) → ((y : Y) → y <ᵥ x → W.Acc♯ (a , y))
+            → (q : X × Y) → q ≺× (a , x) → W.Acc♯ q
+      below x ihX (b , y) (inl h) = ihA b h y
 ```
+
+<!--en-->
+Otherwise neither of `b`{.Agda} and `a`{.Agda} is below the other, so they are equal by `connex`{.Agda}, and `y`{.Agda} is below `x`{.Agda}. The inner hypothesis `ihX`{.Agda} gives the accessibility of `(a , y)`{.Agda}, which we transport along the path to `(b , y)`{.Agda}.
+<!--zh-->
+否则 `b`{.Agda} 与 `a`{.Agda} 都不在对方之下，所以由 `connex`{.Agda} 它们相等，并且 `y`{.Agda} 低于 `x`{.Agda}。内层假设 `ihX`{.Agda} 给出 `(a , y)`{.Agda} 的可及性，我们把它沿路径传输到 `(b , y)`{.Agda}。
+<!--ja-->
+そうでなければ、`b`{.Agda} と `a`{.Agda} のどちらも他方より下にないので、`connex`{.Agda} により等しく、`y`{.Agda} は `x`{.Agda} より下にある。内側の仮定 `ihX`{.Agda} が `(a , y)`{.Agda} の到達可能性を与え、それをパスに沿って `(b , y)`{.Agda} へ輸送する。
+<!--/-->
+
+```agda
+      below x ihX (b , y) (inr (¬ba , ¬ab , h)) =
+        subst (λ z → W.Acc♯ (z , y)) (sym (connex u setX sX b a ¬ba ¬ab)) (ihX y h)
+```
+
+<!--en-->
+The step `stepX`{.Agda} assembles the accessibility of `(a , x)`{.Agda} from that of all pairs below it, by `acc`{.Agda}.
+<!--zh-->
+步骤 `stepX`{.Agda} 用 `acc`{.Agda}，由低于 `(a , x)`{.Agda} 的所有有序对的可及性，装配出 `(a , x)`{.Agda} 的可及性。
+<!--ja-->
+段階 `stepX`{.Agda} は、`acc`{.Agda} により、`(a , x)`{.Agda} より下のすべての対の到達可能性から `(a , x)`{.Agda} の到達可能性を組み立てる。
+<!--/-->
+
+```agda
+      stepX : (x : Y) → ((y : Y) → y <ᵥ x → W.Acc♯ (a , y)) → W.Acc♯ (a , x)
+      stepX x ihX = W.acc (below x ihX)
+```
+
+<!--en-->
+**Theorem** (`prodWF`{.Agda}) The product order is well founded. We induct on the first coordinate `a`{.Agda} along `U._<∙_`{.Agda}, by its well-foundedness `U.wf∙`{.Agda}, into the family `Z`{.Agda}. Every `Z a`{.Agda} is null, since accessibility is, and `stepA`{.Agda} is the induction step.
+<!--zh-->
+**定理** (`prodWF`{.Agda}) 乘积序是良基的。我们利用 `U.wf∙`{.Agda} 的良基性，沿 `U._<∙_`{.Agda} 对第一坐标 `a`{.Agda} 向族 `Z`{.Agda} 归纳。每个 `Z a`{.Agda} 都是零化命题，因为可及性是；`stepA`{.Agda} 是归纳步。
+<!--ja-->
+**定理** (`prodWF`{.Agda}) 積の順序は整礎である。第一座標 `a`{.Agda} について、`U.wf∙`{.Agda} の整礎性により `U._<∙_`{.Agda} に沿って、族 `Z`{.Agda} へ帰納する。到達可能性が零化命題なので、どの `Z a`{.Agda} も零化命題であり、`stepA`{.Agda} が帰納段階である。
+<!--/-->
+
+```agda
+  prodWF : W.WellFounded♯
+  prodWF (a , x) = Sheafified.induction U._<∙_ ℓ U.wf∙ Z
+    (λ a P d f x → W.nullAcc♯ (a , x) P d λ p → f p x) stepA a x
+```
+
 </div>
 </details>
 
 <!--en-->
-Opening `Lexicographic` exposes these constructions with their order parameters.
+## The order of an ordinal's indices
+
+An ordinal `α`{.Agda} is a set, so its members are named by the indices of its canonical presentation `⟪ α ⟫`{.Agda}, and the function `⟪ α ⟫↪`{.Agda} sends an index to the element it names. Comparing two indices by membership of the named elements gives a strict well-order on this type: trichotomy is that of ordinals, irreflexivity and well-foundedness are those of membership in `V♯`{.Agda}, and transitivity is the transitivity of an ordinal. The module `OnOrdinal`{.Agda} fixes an ordinal with its certificate and builds, in turn, this order on indices, the larger of two indices, the Gödel order on pairs, and the well-foundedness of that order by an embedding into lexicographic products.
 <!--zh-->
-打开 `Lexicographic`，便可使用这些以序为参数的构造。
+## 序数的指标上的序
+
+序数 `α`{.Agda} 是集合，所以它的元素由它的典范呈现 `⟪ α ⟫`{.Agda} 的指标来命名，函数 `⟪ α ⟫↪`{.Agda} 把指标送到它所命名的元素。按所命名元素的成员关系比较两个指标，就在这个类型上得到严格良序：三分律是序数的三分律，非自反性与良基性是 `V♯`{.Agda} 中成员关系的，传递性则是序数的传递性。模块 `OnOrdinal`{.Agda} 固定一个序数及其证书，依次构造：指标上的这个序、两个指标中较大者、有序对上的 Gödel 序，以及通过嵌入字典序乘积得到的该序的良基性。
 <!--ja-->
-`Lexicographic` を開き、これらの構成を順序を引数に取る形で利用する。
-<!--/-->
+## 順序数の添字の上の順序
 
-```agda
-open Lexicographic public
-```
-
-<!--en-->
-## The membership order on an ordinal's index
-
-An ordinal α is a transitive set whose members are all transitive, and its members are linearly ordered by membership; the classical input `ord-tri` makes that order trichotomic. But the counting arguments of later chapters need the order on the indices rather than on the members themselves of the fixed presentation of α: the small type ⟪ α ⟫ whose embedding ⟪ α ⟫↪ has image α. This section transports the membership order from members to indices.
-
-Two distinctions make the transport honest. First, an index m is not itself a set of the hierarchy; the element it names is ⟪ α ⟫↪ m, and all comparisons happen at the level of these named elements, with injectivity of the embedding recovering index equality from element equality. Second, each named element is itself an ordinal, a consequence of transitivity of α, and this is what licenses transitivity and the classical trichotomy at every index. The result is the strict well-order ordSWO on ⟪ α ⟫, the base instance on which the Gödel pair order of the next section is graded.
-<!--zh-->
-## 序数指标上的成员关系序
-
-序数 α 是传递集且元素皆传递，其元素按成员关系线性有序；经典输入 `ord-tri` 使这个序三歧。但后续章节的计数论证需要的不是元素本身上的序，而是 α 的固定呈现的指标上的序：小类型 ⟪ α ⟫，其嵌入 ⟪ α ⟫↪ 的像正是 α。本节把成员关系序从元素搬运到指标上。
-
-两个区分使这个搬运忠实。其一，指标 m 本身不是层级中的集合；它所指名的元素是 ⟪ α ⟫↪ m，一切比较都发生在这些被指名的元素层面，而嵌入的单射性从元素相等恢复指标相等。其二，每个被指名的元素本身也是序数，这是 α 的传递性的推论，正是它允许在每个指标处使用传递性与经典三歧。结果是 ⟪ α ⟫ 上的严格良序 ordSWO，即下一节 Gödel 对序据以分级的基底实例。
-<!--ja-->
-## 順序数の添字上の所属順序
-
-順序数 α は推移的であり、その要素もすべて推移的で、要素は所属によって線形に順序づけられる。古典的な入力 `ord-tri` がこの順序を三分的にする。しかし後の章の計数の議論に必要なのは、要素そのもの上の順序ではなく、α の固定された提示の添字上の順序である。小さな型 ⟪ α ⟫ と、その像が α である埋め込み ⟪ α ⟫↪ である。この節は所属順序を要素から添字へと運ぶ。
-
-二つの区別がこの移し替えを忠実にする。第一に、添字 m それ自体は階層の集合ではない。それが指す要素は ⟪ α ⟫↪ m であり、比較はすべてこの指名された要素のレベルで行われ、埋め込みの単射性が要素の等式から添字の等式を復元する。第二に、指名された各要素もまた順序数である。これは α の推移性からの帰結であり、各添字で推移性と古典的な三分法を使うことを許すものである。結果として得られるのは ⟪ α ⟫ 上の狭義整列順序 ordSWO で、次の節の Gödel 対順序が階級づけの基礎とする実例である。
-<!--/-->
-
-<!--en-->
-The relation ≺₁ on indices is defined by membership of the named elements: m ≺₁ n holds exactly when ⟪ α ⟫↪ m is a member of ⟪ α ⟫↪ n in the structure's membership proposition. Everything else in the section reads this definition. The first supporting fact is that each named element is itself an ordinal: since α is transitive and the index m names a member of α, the certificate mem-ord applied to the membership proof member α m yields IsOrd of the named element. This certificate ord-inord is used three more times below.
-<!--zh-->
-指标上的关系 ≺₁ 由被指名元素间的成员关系定义：`m ≺₁ n`{.Agda} 成立，当且仅当 `⟪ α ⟫↪ m`{.Agda} 按结构的成员关系命题是 `⟪ α ⟫↪ n`{.Agda} 的元素。本节其余内容都围绕这个定义展开。第一个支撑事实是：每个被指名元素本身也是序数。由于 α 传递而指标 `m`{.Agda} 指名 α 的一个元素，把证书 mem-ord 应用于成员关系证明 `member α m`{.Agda} 便得到被指名元素的 IsOrd。这个证书 ord-inord 在下文还要再用三次。
-<!--ja-->
-添字上の関係 ≺₁ は、指名された要素どうしの所属によって定義される。m ≺₁ n が成り立つのは、構造の所属命題において ⟪ α ⟫↪ m が ⟪ α ⟫↪ n の要素であるとき、そのときに限る。この節の残りはすべてこの定義を読む。最初の支えとなる事実は、指名された各要素もまた順序数であることである。α が推移的で添字 m が α の要素を指すので、所属の証明 member α m に証明書 mem-ord を適用すれば、指名された要素の IsOrd が得られる。この証明書 ord-inord はこの後さらに三回使われる。
+順序数 `α`{.Agda} は集合なので、その成員はその正準な提示 `⟪ α ⟫`{.Agda} の添字で名指しされ、関数 `⟪ α ⟫↪`{.Agda} が添字をそれが名指す要素へ送る。名指された要素の帰属で二つの添字を比べると、この型の上の狭義整列順序が得られる。三分律は順序数の三分律であり、非反射性と整礎性は `V♯`{.Agda} の帰属のものであり、推移性は順序数の推移性である。モジュール `OnOrdinal`{.Agda} は順序数とその証明書を固定し、順に、添字の上のこの順序、二つの添字のうち大きいほう、対の上の Gödel 順序、そして辞書式の積への埋め込みによるその順序の整礎性を構成する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -288,352 +317,489 @@ module OnOrdinal (α : S) (oα : IsOrd α) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`_≺₁_`{.Agda}) An index `m`{.Agda} is below an index `n`{.Agda} when the element named by `m`{.Agda} belongs to the element named by `n`{.Agda}.
+<!--zh-->
+**定义** (`_≺₁_`{.Agda}) 指标 `m`{.Agda} 低于指标 `n`{.Agda}，当且仅当 `m`{.Agda} 所命名的元素属于 `n`{.Agda} 所命名的元素。
+<!--ja-->
+**定義** (`_≺₁_`{.Agda}) 添字 `m`{.Agda} が添字 `n`{.Agda} より下にあるとは、`m`{.Agda} が名指す要素が `n`{.Agda} が名指す要素に属することである。
+<!--/-->
+
 ```agda
   _≺₁_ : ⟪ α ⟫ → ⟪ α ⟫ → Type (ℓ-suc ℓ)
   m ≺₁ n = ⟪ α ⟫↪ m ∈ᵗ ⟪ α ⟫↪ n
+```
 
+<!--en-->
+**Lemma** (`ord-inord`{.Agda}) Every named element is an ordinal, since the members of an ordinal are ordinals (`mem-ord`{.Agda}).
+<!--zh-->
+**引理** (`ord-inord`{.Agda}) 每个被命名的元素都是序数，因为序数的元素是序数 (`mem-ord`{.Agda})。
+<!--ja-->
+**補題** (`ord-inord`{.Agda}) 名指されたどの要素も順序数である。順序数の成員が順序数だからである (`mem-ord`{.Agda})。
+<!--/-->
+
+```agda
   ord-inord : (m : ⟪ α ⟫) → IsOrd (⟪ α ⟫↪ m)
   ord-inord m = mem-ord {A = α} oα (⟪ α ⟫↪ m) (member α m)
 ```
 
 <!--en-->
-Trichotomy on indices comes from trichotomy of the named elements. The classical theorem ord-tri compares two ordinal members, returning either a proof that the first is a member of the second, a path of element equality, or a proof in the other direction, packed as a sum. The auxiliary go matches these three cases: the two membership branches become lt and gt directly, since ≺₁ was defined as membership of named elements.
+**Lemma** (`tri₁`{.Agda}) Any two indices are comparable, as a sheaf existential. The trichotomy `ord-tri`{.Agda} of the two named ordinals is itself a sheaf existential, so `map♯`{.Agda} applies the translation `go`{.Agda} under it.
 <!--zh-->
-指标的三歧来自被指名元素的三歧。经典定理 ord-tri 比较两个序数元素，返回和类型：第一个是第二个的元素的证明、元素相等的路径，或相反方向的证明。辅助函数 go 匹配这三种情形：两个成员关系分支直接成为 lt 与 gt，因为 ≺₁ 正是定义为被指名元素间的成员关系。
+**引理** (`tri₁`{.Agda}) 任意两个指标都可比较，结论是层化存在量化。两个被命名的序数的三分律 `ord-tri`{.Agda} 本身就是层化存在量化，所以 `map♯`{.Agda} 在其下应用翻译 `go`{.Agda}。
 <!--ja-->
-添字の三分法は、指名された要素の三分法から来る。古典的な定理 ord-tri は二つの順序数要素を比較し、直和を返す。第一が第二の要素であることの証明、要素の等式のパス、あるいは逆方向の証明である。補助の go はこの三つの場合を対応づける。所属の二つの枝はそのまま lt と gt になる。≺₁ は指名された要素どうしの所属として定義されているからである。
+**補題** (`tri₁`{.Agda}) 任意の二つの添字は比較可能であり、結論は層化存在量化である。名指された二つの順序数の三分律 `ord-tri`{.Agda} は、それ自体が層化存在量化なので、`map♯`{.Agda} がその下で翻訳 `go`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-  tri₁ : (m n : ⟪ α ⟫) → Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m)
-  tri₁ m n = go (ord-tri (⟪ α ⟫↪ m) (ord-inord m) (⟪ α ⟫↪ n) (ord-inord n))
+  tri₁ : (m n : ⟪ α ⟫) → ∥ Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m) ∥♯[ ℓ ]
+  tri₁ m n = map♯ go (ord-tri (⟪ α ⟫↪ m) (ord-inord m) (⟪ α ⟫↪ n) (ord-inord n))
     where
-    go : (⟨ ⟪ α ⟫↪ m ∈ˢ ⟪ α ⟫↪ n ⟩
-          ⊎ ((⟪ α ⟫↪ m ≡ ⟪ α ⟫↪ n) ⊎ ⟨ ⟪ α ⟫↪ n ∈ˢ ⟪ α ⟫↪ m ⟩))
 ```
 
 <!--en-->
-The equality branch is the only place the presentation is used essentially. Ordinal trichotomy returns equality of the named elements, but the goal is equality of indices, and these are different types. Injectivity of the embedding, recorded as ↪-inj, reflects the element path to a path between indices. With that branch handled, tri₁ is the three-case comparison data Tri on ⟪ α ⟫.
+The function `go`{.Agda} translates the three outcomes. A membership is a comparison of the indices. An equation of the named elements gives an equation of the indices, because the naming function is injective (`↪-inj`{.Agda}).
 <!--zh-->
-相等的分支是唯一实质性使用呈现之处。序数三歧返回的是被指名元素的相等，而目标是指标的相等，两者是不同的类型。嵌入的单射性 ↪-inj 把元素路径反映为指标间的路径。处理好这个分支后，tri₁ 就是 ⟪ α ⟫ 上的三情形比较数据 Tri。
+函数 `go`{.Agda} 翻译三种结果。成员关系就是指标的比较。所命名元素的相等给出指标的相等，因为命名函数是单射 (`↪-inj`{.Agda})。
 <!--ja-->
-等号の枝だけが、提示を本質的に使う箇所である。順序数の三分法が返すのは指名された要素の等式であるが、目標は添字の等式であり、両者は異なる型である。埋め込みの単射性 ↪-inj が要素のパスを添字の間のパスへと反映する。この枝を処理すれば、tri₁ は ⟪ α ⟫ 上の三場合の比較データ Tri になる。
+関数 `go`{.Agda} は三つの結果を翻訳する。帰属は添字の比較である。名指された要素の等式は、名指しの関数が単射なので (`↪-inj`{.Agda})、添字の等式を与える。
 <!--/-->
 
 ```agda
-       → Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m)
+    go : (m ≺₁ n) ⊎ ((⟪ α ⟫↪ m ≡ ⟪ α ⟫↪ n) ⊎ (n ≺₁ m)) → Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m)
     go (inl h)       = lt h
-    go (inr (inl p)) = eq (↪-inj {a = α} p)
+    go (inr (inl p)) = eq (↪-inj {v = α} p)
     go (inr (inr h)) = gt h
-
-  irr₁ : (m : ⟪ α ⟫) → (m ≺₁ m → ⊥₀)
 ```
 
 <!--en-->
-Irreflexivity and transitivity are inherited from the named elements. No set is a member of itself, so m ≺₁ m refutes itself. For transitivity, m ≺₁ n and n ≺₁ k are both membership facts about ⟪ α ⟫↪ k, an ordinal by ord-inord, and the first component of the IsOrd certificate asserts transitivity of membership among the members of an ordinal, so it chains the two facts directly. Accessibility transfers the same way: if every member of the named element ⟪ α ⟫↪ m is accessible under membership, then every ≺₁-predecessor n of m names a member, so its certificate can be fed the membership fact for the index n, and acc₁ returns the accessibility of m under ≺₁.
+**Lemma** (`irr₁`{.Agda}) No index is below itself, by the irreflexivity `∈-irrefl`{.Agda} of membership.
 <!--zh-->
-非自反性与传递性从被指名元素继承。没有集合属于自身，故 `m ≺₁ m`{.Agda} 自我反驳。对传递性，`m ≺₁ n`{.Agda} 与 `n ≺₁ k`{.Agda} 都是关于 ⟪ α ⟫↪ k 的成员关系事实，而由 ord-inord 它是序数；IsOrd 证书的第一个分量断言序数元素间成员关系的传递性，因此直接把两个事实串联。可及性同样搬运：若被指名元素 `⟪ α ⟫↪ m`{.Agda} 的每个元素在成员关系下可及，则 `m`{.Agda} 的每个 ≺₁-前驱 `n`{.Agda} 指名一个元素，把指标 `n`{.Agda} 的成员关系事实喂给其证书，acc₁ 便返回 `m`{.Agda} 在 ≺₁ 下的可及性。
+**引理** (`irr₁`{.Agda}) 没有指标低于它自己，这是成员关系的非自反性 `∈-irrefl`{.Agda}。
 <!--ja-->
-非反射性と推移性は、指名された要素から引き継がれる。自分自身に属する集合はないので、m ≺₁ m は自己反証する。推移性については、m ≺₁ n と n ≺₁ k はどちらも ⟪ α ⟫↪ k についての所属の事実であり、ord-inord によりこれは順序数である。IsOrd の証明書の最初の成分は、順序数の要素どうしの所属の推移性を主張するので、二つの事実を直接つなぐ。到達可能性も同じように運ばれる。指名された要素 ⟪ α ⟫↪ m の各要素が所属のもとで到達可能なら、m の各 ≺×-ではなく ≺₁-先行者 n はある要素を指すので、添字 n に対する所属の事実をその証明書に渡せば、acc₁ が ≺₁ のもとでの m の到達可能性を返す。
+**補題** (`irr₁`{.Agda}) どの添字も自分自身より下にない。これは帰属の非反射性 `∈-irrefl`{.Agda} による。
 <!--/-->
 
 ```agda
+  irr₁ : (m : ⟪ α ⟫) → (m ≺₁ m → ⊥₀)
   irr₁ m h = ∈-irrefl (⟪ α ⟫↪ m) h
+```
 
+<!--en-->
+**Lemma** (`trans₁`{.Agda}) If `m`{.Agda} is below `n`{.Agda} and `n`{.Agda} is below `k`{.Agda}, then `m`{.Agda} is below `k`{.Agda}. The element named by `k`{.Agda} is an ordinal, so it is a transitive set, and its transitivity, the first component of `ord-inord k`{.Agda}, moves the element named by `m`{.Agda} into it.
+<!--zh-->
+**引理** (`trans₁`{.Agda}) 若 `m`{.Agda} 低于 `n`{.Agda} 且 `n`{.Agda} 低于 `k`{.Agda}，则 `m`{.Agda} 低于 `k`{.Agda}。`k`{.Agda} 所命名的元素是序数，因而是传递集，它的传递性，即 `ord-inord k`{.Agda} 的第一个分量，把 `m`{.Agda} 所命名的元素移入其中。
+<!--ja-->
+**補題** (`trans₁`{.Agda}) `m`{.Agda} が `n`{.Agda} より下にあり `n`{.Agda} が `k`{.Agda} より下にあるなら、`m`{.Agda} は `k`{.Agda} より下にある。`k`{.Agda} が名指す要素は順序数なので推移的集合であり、その推移性、すなわち `ord-inord k`{.Agda} の第一成分が、`m`{.Agda} が名指す要素をその中へ移す。
+<!--/-->
+
+```agda
   trans₁ : (m n k : ⟪ α ⟫) → m ≺₁ n → n ≺₁ k → m ≺₁ k
   trans₁ m n k h h' = ord-inord k .fst h h'
-
-  acc₁ : (m : ⟪ α ⟫) → Acc _∈ᵗ_ (⟪ α ⟫↪ m) → Acc _≺₁_ m
-  acc₁ m (acc r) = acc (λ n n≺m → acc₁ n (r (⟪ α ⟫↪ n) n≺m))
 ```
 
 <!--en-->
-Well-foundedness of ≺₁ is now one step away: regularity on the ambient hierarchy hands an accessibility certificate for membership to every set, so every named element ⟪ α ⟫↪ m is accessible, and acc₁ lifts that to accessibility of the index m. This is wf₁, the well-foundedness the search in the finite section will reuse. The record ordSWO then packages the relation with its four laws into the interface SWO, the same five fields the natural-number instance of the strict well-order chapter supplies.
+The module `W₁`{.Agda} collects the sheafified accessibility of the order `_≺₁_`{.Agda}.
 <!--zh-->
-≺₁ 的良基性只差一步：环境层级上的正则公理把成员关系下的可及性证书交给每个集合，故每个被指名元素 `⟪ α ⟫↪ m`{.Agda} 可及，而 acc₁ 把它提升为指标 `m`{.Agda} 的可及性。这就是 wf₁，有穷一节的搜索将复用的良基性。随后记录 ordSWO 把关系与其四条定律打包进接口 SWO，与严格良序一章的自然数实例供给的是同样的五个字段。
+模块 `W₁`{.Agda} 汇集序 `_≺₁_`{.Agda} 的层化可及性。
 <!--ja-->
-≺₁ の整礎性まであと一歩である。周囲の階層での正則性が、所属のもとでの到達可能性の証明書をすべての集合に渡すので、指名された要素 ⟪ α ⟫↪ m はそれぞれ到達可能であり、acc₁ がそれを添字 m の到達可能性へと持ち上げる。これが wf₁ であり、有限の節の探索が再利用する整礎性である。そしてレコード ordSWO が関係とその四つの法則をインターフェース SWO にまとめる。狭義整列順序の章の自然数の実例が供給するのと同じ五つのフィールドである。
+モジュール `W₁`{.Agda} は、順序 `_≺₁_`{.Agda} の層化された到達可能性を集める。
 <!--/-->
 
 ```agda
-  wf₁ : WellFounded _≺₁_
-  wf₁ m = acc₁ m (regularityV (⟪ α ⟫↪ m))
+  private module W₁ = Sheafified _≺₁_ ℓ
+```
 
-  ordSWO : SWO ⟪ α ⟫
+<!--en-->
+**Lemma** (`wf₁`{.Agda}) The order on indices is well founded. The foundation of the hierarchy, `foundationV`{.Agda}, is a sheafified accessibility for membership of `V♯`{.Agda}, and we pull it back along the naming function. We induct along membership on the element `v`{.Agda} that an index names.
+<!--zh-->
+**引理** (`wf₁`{.Agda}) 指标上的序是良基的。层级的基础公理 `foundationV`{.Agda} 是 `V♯`{.Agda} 的成员关系的层化可及性，我们沿命名函数把它拉回来。我们沿成员关系对指标所命名的元素 `v`{.Agda} 归纳。
+<!--ja-->
+**補題** (`wf₁`{.Agda}) 添字の上の順序は整礎である。階層の基礎の公理 `foundationV`{.Agda} は `V♯`{.Agda} の帰属に対する層化された到達可能性であり、それを名指しの関数に沿って引き戻す。添字が名指す要素 `v`{.Agda} について、帰属に沿って帰納する。
+<!--/-->
+
+```agda
+  wf₁ : W₁.WellFounded♯
+  wf₁ m = Sheafified.induction _∈ᵗ_ ℓ foundationV Z nZ step (⟪ α ⟫↪ m) m refl
+    where
+```
+
+<!--en-->
+The statement to prove for `v`{.Agda} is `Z v`{.Agda}: every index naming `v`{.Agda} is accessible. It is a null proposition (`nZ`{.Agda}), since accessibility is.
+<!--zh-->
+对 `v`{.Agda} 要证明的陈述是 `Z v`{.Agda}：命名 `v`{.Agda} 的每个指标都是可及的。它是零化命题 (`nZ`{.Agda})，因为可及性是。
+<!--ja-->
+`v`{.Agda} について証明する主張は `Z v`{.Agda}、すなわち `v`{.Agda} を名指すどの添字も到達可能であることである。到達可能性が零化命題なので、これは零化命題 (`nZ`{.Agda}) である。
+<!--/-->
+
+```agda
+    Z : V♯ → hProp _
+    Z v = ((n : ⟪ α ⟫) → ⟪ α ⟫↪ n ≡ v → W₁.Acc♯ n) , isPropΠ λ _ → isPropΠ λ _ → W₁.isPropAcc♯
+    nZ : (v : V♯) → _
+    nZ v P d f n e = W₁.nullAcc♯ n P d λ p → f p n e
+```
+
+<!--en-->
+In the induction step, let `n`{.Agda} name `v`{.Agda}, by an equation `e`{.Agda}. An index `k`{.Agda} below `n`{.Agda} names an element that belongs to `v`{.Agda}, after transport along `e`{.Agda}. The induction hypothesis at that element gives the accessibility of `k`{.Agda}, and `acc`{.Agda} concludes.
+<!--zh-->
+在归纳步中，设 `n`{.Agda} 通过等式 `e`{.Agda} 命名 `v`{.Agda}。低于 `n`{.Agda} 的指标 `k`{.Agda} 所命名的元素，沿 `e`{.Agda} 传输后属于 `v`{.Agda}。归纳假设在该元素处给出 `k`{.Agda} 的可及性，再由 `acc`{.Agda} 得出结论。
+<!--ja-->
+帰納段階では、`n`{.Agda} が等式 `e`{.Agda} によって `v`{.Agda} を名指すとする。`n`{.Agda} より下の添字 `k`{.Agda} が名指す要素は、`e`{.Agda} に沿って輸送すると `v`{.Agda} に属する。その要素での帰納法の仮定が `k`{.Agda} の到達可能性を与え、`acc`{.Agda} が結論を出す。
+<!--/-->
+
+```agda
+    step : (v : V♯) → ((w : V♯) → w ∈ᵗ v → ⟨ Z w ⟩) → ⟨ Z v ⟩
+    step v ih n e = W₁.acc λ k k≺n → ih (⟪ α ⟫↪ k) (subst (⟪ α ⟫↪ k ∈ᵗ_) e k≺n) k refl
+```
+
+<!--en-->
+**Theorem** (`ordSWO`{.Agda}) The membership order on the indices of an ordinal is a strict well-order in the sense of `SWO♯`{.Agda}. Its relation is `_≺₁_`{.Agda}, and its first law is the trichotomy `tri₁`{.Agda}.
+<!--zh-->
+**定理** (`ordSWO`{.Agda}) 序数的指标上的成员关系序是 `SWO♯`{.Agda} 意义下的严格良序。它的关系是 `_≺₁_`{.Agda}，第一条定律是三分律 `tri₁`{.Agda}。
+<!--ja-->
+**定理** (`ordSWO`{.Agda}) 順序数の添字の上の帰属による順序は、`SWO♯`{.Agda} の意味での狭義整列順序である。その関係は `_≺₁_`{.Agda} であり、最初の法則は三分律 `tri₁`{.Agda} である。
+<!--/-->
+
+```agda
+  ordSWO : SWO♯ ⟪ α ⟫
   ordSWO = record
     { _<∙_   = _≺₁_
+    ; tri∙   = tri₁
 ```
 
 <!--en-->
-Assembling ordSWO is the point of the section: an instance, not new mathematics. Every later construction that takes a SWO can now run on the index of any ordinal, and the pair order of the next section consumes exactly this instance. Nothing about ω or finite ordinals is special here; the argument used only transitivity of α, the embedding, classical trichotomy and regularity.
+The remaining laws are irreflexivity, transitivity and well-foundedness, which are the three lemmas above.
 <!--zh-->
-组装 ordSWO 正是本节的要点：这是一个实例，而非新的数学。此后任何以 SWO 为输入的构造都能运行在任意序数的指标上，下一节的对序消耗的正是这个实例。这里对 ω 或有穷序数没有任何特殊处理；论证只用到了 α 的传递性、嵌入、经典三歧与正则公理。
+其余的定律是非自反性、传递性与良基性，也就是上面的三条引理。
 <!--ja-->
-ordSWO の組み立てこそがこの節の要点である。これは実例であって新しい数学ではない。SWO を入力とする以後の構成はどれも、任意の順序数の添字の上で動くようになり、次の節の対順序が消費するのはまさにこの実例である。ここで ω や有限順序数が特別扱いされることはない。議論に使ったのは α の推移性、埋め込み、古典的な三分法、そして正則性だけである。
+残りの法則は非反射性、推移性、整礎性であり、上の三つの補題である。
 <!--/-->
 
 ```agda
-    ; tri∙   = tri₁
     ; irr∙   = irr₁
     ; trans∙ = trans₁
     ; wf∙    = wf₁ }
 ```
 
 <!--en-->
-The classical Gödel pairing idea orders pairs of indices so that descent on pairs can be analyzed coordinate by coordinate. The order used here is not the plain lexicographic order: it is graded first by the ≺₁-maximum of the two coordinates, so that pairs of small coordinates sink below pairs with a large coordinate regardless of arrangement, and only pairs sharing a maximum grade are compared by first coordinate and then by second coordinate. This section defines that order and proves trichotomy, irreflexivity and transitivity directly from the corresponding laws of ≺₁; its well-foundedness, which needs the lexicographic product of the earlier section, follows in the next block of code.
-
-The maximum requires one preliminary: a reflexive companion ≤₁ of ≺₁, defined as a sum of the strict relation and equality. Since trichotomy data is explicit three-case data, the maximum of two indices is computed by inspecting the comparison and returning one of the two inputs, and the certificate max-spec records the two ≤₁-facts that make the returned value a genuine maximum.
+The next construction picks the larger of two indices. Choosing requires deciding whether `m`{.Agda} is below `n`{.Agda}, and the membership of the named elements has a small copy `_∈ₛ_`{.Agda}, a proposition of level `ℓ`{.Agda}. Its decision is irrefutable, so a value can be defined on the two cases by `caseSheaf`{.Agda}, provided that the target is a sheaf. The presentation `⟪ α ⟫`{.Agda} is one (`isSheaf⟪⟫`{.Agda}). We write `m ≤₁ n`{.Agda} for the statement that `n`{.Agda} is not below `m`{.Agda}.
 <!--zh-->
-经典的 Gödel 配对想法是给指标对排一个序，使对上的下降能按坐标逐层分析。这里用的序不是普通的字典序：它先用两坐标的 ≺₁-最大值分级，使坐标都小的对无论怎样排列都沉到有大坐标的对之下，只有共享最大等级的对才按第一坐标、再按第二坐标比较。本节定义这个序，并从 ≺₁ 的相应定律直接证明三歧、非自反与传递；其良基性需要前文的字典序乘积，在下一段代码中给出。
-
-最大值需要一个预备：≺₁ 的自反伴随 ≤₁，定义为严格关系与相等之和。由于三歧数据是显式的三情形数据，两个指标的最大值通过检查比较、返回两个输入之一来计算，而证书 max-spec 记录使返回值成为真正最大值的两个 ≤₁-事实。
+下一个构造取两个指标中较大者。选取需要判定 `m`{.Agda} 是否低于 `n`{.Agda}，而所命名元素的成员关系有小副本 `_∈ₛ_`{.Agda}，是等级 `ℓ`{.Agda} 的命题。它的判定是不可反驳的，所以只要目标是[层]{.term-ref #sheaf}，就可以用 `caseSheaf`{.Agda} 在两种情形上定义一个值。呈现 `⟪ α ⟫`{.Agda} 就是这样的[层]{.term-ref #sheaf} (`isSheaf⟪⟫`{.Agda})。我们用 `m ≤₁ n`{.Agda} 表示「`n`{.Agda} 不低于 `m`{.Agda}」。
 <!--ja-->
-古典的な Gödel の対の考え方は、指字の対に順序を与え、対の上の降下を座標ごとに分析できるようにするものである。ここで使う順序は普通の辞書式順序ではない。まず二つの座標の ≺₁-最大値で階級づけを行うので、座標がどちらも小さい対は、並び方にかかわらず大きい座標をもつ対の下に沈み、最大の階級を共有する対だけが第一座標、次に第二座標で比較される。この節はその順序を定義し、≺₁ の対応する法則から三分法・非反射性・推移性を直接証明する。整礎性には前の節の辞書式積が必要で、次のコードのまとまりで与えられる。
-
-最大値には一つの準備が要る。≺₁ の反射的な伴い手 ≤₁ で、狭義の関係と等式の直和として定義する。三分法データは明示的な三場合のデータなので、二つの添字の最大値は比較を検査して二つの入力のどちらかを返すことで計算され、証明書 max-spec は返された値が真の最大値であることを支える二つの ≤₁ の事実を記録する。
-<!--/-->
-
-<!--en-->
-The non-strict companion ≤₁ collects the two ways one index can fail to be strictly above another: m ≤₁ n holds either because m ≺₁ n or because m equals n. With it, the maximum is defined from comparison data: maxGo takes the three-case comparison of m and n as an argument and returns the larger one, n when m is strictly below, and m in the two remaining cases.
-<!--zh-->
-非严格伴随 ≤₁ 收集了「一个指标不严格高于另一个」的两种方式：m ≤₁ n 成立，或者因为 m ≺₁ n，或者因为 m 与 n 相等。借助它，最大值由比较数据定义：maxGo 以 m 与 n 的三情形比较为参数，返回较大者，m 严格低于时返回 n，其余两种情形返回 m。
-<!--ja-->
-非狭義の伴い手 ≤₁ は、ある添字が別の添字より真には上にない二つの場合を集める。m ≤₁ n が成り立つのは、m ≺₁ n のときか、m が n と等しいときである。これを使って最大値は比較データから定義される。maxGo は m と n の三場合の比較を引数に取り、大きい方を返す。m が真に下のときは n を、残る二つの場合は m を返す。
+次の構成は二つの添字のうち大きいほうを選ぶ。選ぶには `m`{.Agda} が `n`{.Agda} より下にあるかを判定する必要があり、名指された要素の帰属には小さな複製 `_∈ₛ_`{.Agda}、すなわちレベル `ℓ`{.Agda} の命題がある。その判定は反論不能なので、目標が層であれば、`caseSheaf`{.Agda} により二つの場合に値を定義できる。提示 `⟪ α ⟫`{.Agda} はそのような層である (`isSheaf⟪⟫`{.Agda})。`m ≤₁ n`{.Agda} で「`n`{.Agda} が `m`{.Agda} より下にない」という主張を表す。
 <!--/-->
 
 ```agda
   _≤₁_ : ⟪ α ⟫ → ⟪ α ⟫ → Type (ℓ-suc ℓ)
-  m ≤₁ n = (m ≺₁ n) ⊎ (m ≡ n)
-
-  maxGo : (m n : ⟪ α ⟫) → Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m) → ⟪ α ⟫
-  maxGo m n (lt _) = n
-  maxGo m n (eq _) = m
+  m ≤₁ n = n ≺₁ m → ⊥₀
 ```
 
 <!--en-->
-The function maxOrd is the maximum made total: it first computes the comparison tri₁ m n and then applies maxGo to that data. Because tri₁ is classical input, maxOrd is a defined function whose values depend on that data, not on an independently proved totality claim. The specification max-spec states what makes the result a maximum: each input is ≤₁ the output, and it is proved by the same case analysis, which the following where block carries out.
+`-- perf:` `maxOrd`{.Agda} is sealed with `max-lt`{.Agda} and `max-nlt`{.Agda}: its `caseSheaf`{.Agda} body unfolds into the equivalence behind `isSheaf⟪⟫`{.Agda}, and a consumer comparing a maximum with `maxOrd`{.Agda} ran past 40 s per definition; sealed, it checks in under 0.2 s.
 <!--zh-->
-函数 maxOrd 是完全化的最大值：先计算比较 tri₁ m n，再把 maxGo 应用于该数据。由于 tri₁ 是经典输入，maxOrd 是一个取值依赖该数据的定义函数，而非单独证明的完全性断言。规格 max-spec 陈述使结果成为最大值的内容：每个输入都 ≤₁ 输出，其证明也走同一情形分析，接下来的 where 块执行之。
+`-- perf:` `maxOrd`{.Agda} 连同 `max-lt`{.Agda} 与 `max-nlt`{.Agda} 一起封装：它的 `caseSheaf`{.Agda} 体会展开成 `isSheaf⟪⟫`{.Agda} 背后的等价，而使用者把某个最大值与 `maxOrd`{.Agda} 比较时，每个定义都超过 40 秒；封装之后不到 0.2 秒即可检查完。
 <!--ja-->
-関数 maxOrd は最大値を全域化したものである。まず比較 tri₁ m n を計算し、そのデータに maxGo を適用する。tri₁ が古典的な入力であるため、maxOrd は値がそのデータに依存する定義された関数であり、独立に証明された全域性の主張ではない。仕様 max-spec は、結果を最大値たらしめるものを述べる。各入力が出力に対して ≤₁ であることであり、その証明も同じ場合分けによる。次の where ブロックがそれを実行する。
+`-- perf:` `maxOrd`{.Agda} は `max-lt`{.Agda} と `max-nlt`{.Agda} とともに封じてある。その `caseSheaf`{.Agda} の本体は `isSheaf⟪⟫`{.Agda} の背後の同値へ展開され、利用者が最大値を `maxOrd`{.Agda} と比較すると、定義ごとに 40 秒を超えた。封じると 0.2 秒未満で検査できる。
+<!--/-->
+
+<!--en-->
+**Definition** (`maxOrd`{.Agda}) The larger of `m`{.Agda} and `n`{.Agda} is `n`{.Agda} if the small membership holds and `m`{.Agda} if it fails. The definition is `opaque`{.Agda}.
+<!--zh-->
+**定义** (`maxOrd`{.Agda}) `m`{.Agda} 与 `n`{.Agda} 中较大者，在小成员关系成立时是 `n`{.Agda}，不成立时是 `m`{.Agda}。定义是 `opaque`{.Agda} 的。
+<!--ja-->
+**定義** (`maxOrd`{.Agda}) `m`{.Agda} と `n`{.Agda} のうち大きいほうは、小さな帰属が成り立つなら `n`{.Agda}、成り立たないなら `m`{.Agda} である。定義は `opaque`{.Agda} である。
 <!--/-->
 
 ```agda
-  maxGo m n (gt _) = m
+  opaque
+    maxOrd : ⟪ α ⟫ → ⟪ α ⟫ → ⟪ α ⟫
+    maxOrd m n = caseSheaf (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+```
 
-  maxOrd : ⟪ α ⟫ → ⟪ α ⟫ → ⟪ α ⟫
-  maxOrd m n = maxGo m n (tri₁ m n)
+<!--en-->
+**Lemma** (`max-lt`{.Agda}) If `m`{.Agda} is below `n`{.Agda}, the maximum is `n`{.Agda}. This is the gluing law `caseSheaf-yes`{.Agda} at the small membership, which `∈∈ₛ`{.Agda} supplies.
+<!--zh-->
+**引理** (`max-lt`{.Agda}) 若 `m`{.Agda} 低于 `n`{.Agda}，则最大者是 `n`{.Agda}。这是粘合律 `caseSheaf-yes`{.Agda} 在小成员关系处的实例，小成员关系由 `∈∈ₛ`{.Agda} 提供。
+<!--ja-->
+**補題** (`max-lt`{.Agda}) `m`{.Agda} が `n`{.Agda} より下にあれば、最大は `n`{.Agda} である。これは貼り合わせ則 `caseSheaf-yes`{.Agda} の、小さな帰属における場合で、小さな帰属は `∈∈ₛ`{.Agda} が与える。
+<!--/-->
 
+```agda
+    max-lt : (m n : ⟪ α ⟫) → m ≺₁ n → maxOrd m n ≡ n
+    max-lt m n h = caseSheaf-yes (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+      (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst h)
+```
+
+<!--en-->
+**Lemma** (`max-nlt`{.Agda}) If `m`{.Agda} is not below `n`{.Agda}, the maximum is `m`{.Agda}, by the gluing law `caseSheaf-no`{.Agda}.
+<!--zh-->
+**引理** (`max-nlt`{.Agda}) 若 `m`{.Agda} 不低于 `n`{.Agda}，则最大者是 `m`{.Agda}，由粘合律 `caseSheaf-no`{.Agda} 得出。
+<!--ja-->
+**補題** (`max-nlt`{.Agda}) `m`{.Agda} が `n`{.Agda} より下にないなら、最大は `m`{.Agda} である。貼り合わせ則 `caseSheaf-no`{.Agda} による。
+<!--/-->
+
+```agda
+    max-nlt : (m n : ⟪ α ⟫) → (m ≺₁ n → ⊥₀) → maxOrd m n ≡ m
+    max-nlt m n h = caseSheaf-no (⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n) (isSheaf⟪⟫ α) (λ _ → n) (λ _ → m)
+      (λ s → h (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .snd s))
+```
+
+<!--en-->
+**Lemma** (`max-spec`{.Agda}) The maximum is an upper bound: `m ≤₁ maxOrd m n`{.Agda} and `n ≤₁ maxOrd m n`{.Agda}. The proof uses the decision of the small membership, and we first name the pieces.
+<!--zh-->
+**引理** (`max-spec`{.Agda}) 最大者是上界：`m ≤₁ maxOrd m n`{.Agda} 且 `n ≤₁ maxOrd m n`{.Agda}。证明用到小成员关系的判定，我们先给各部分命名。
+<!--ja-->
+**補題** (`max-spec`{.Agda}) 最大は上界である。すなわち `m ≤₁ maxOrd m n`{.Agda} かつ `n ≤₁ maxOrd m n`{.Agda} である。証明は小さな帰属の判定を使うので、まず部品に名前をつける。
+<!--/-->
+
+```agda
   max-spec : (m n : ⟪ α ⟫) → (m ≤₁ maxOrd m n) × (n ≤₁ maxOrd m n)
-  max-spec m n = go (tri₁ m n)
-```
-
-<!--en-->
-The first two comparison cases certify both ≤₁-facts directly. If m ≺₁ n, then m ≤₁ n uses the strict branch and n ≤₁ n uses the equality branch; when m and n agree, symmetry of the path supplies the second equality.
-<!--zh-->
-前两个比较情形直接认证两条 ≤₁ 事实。若 m ≺₁ n，则 m ≤₁ n 使用严格分支，而 n ≤₁ n 使用相等分支；当 m 与 n 相等时，路径的对称性给出第二条等式。
-<!--ja-->
-最初の二つの比較の場合は、二つの ≤₁ の事実を直接に証明する。m ≺₁ n なら m ≤₁ n は狭義の枝を、n ≤₁ n は等号の枝を使う。m と n が一致する場合は、パスの対称性が二つ目の等式を与える。
-<!--/-->
-
-```agda
+  max-spec m n = left , right
     where
-    go : (t : Tri (m ≺₁ n) (m ≡ n) (n ≺₁ m))
-       → (m ≤₁ maxGo m n t) × (n ≤₁ maxGo m n t)
-    go (lt h) = inl h , inr refl
-    go (eq p) = inr refl , inr (sym p)
 ```
 
 <!--en-->
-The remaining case is symmetric: when n ≺₁ m, the chosen maximum is m. Thus max-spec says precisely that both inputs lie below the computed maximum in the reflexive order ≤₁.
+Write `Q`{.Agda} for the small membership of `m`{.Agda} in `n`{.Agda}, and `toLt`{.Agda} for its conversion into `m ≺₁ n`{.Agda}.
 <!--zh-->
-余下情形与之对称：若 n ≺₁ m，则选出的最大值是 m。因此 max-spec 恰好断言两个输入在自反序 ≤₁ 中都不超过计算所得的最大值。
+记 `Q`{.Agda} 为 `m`{.Agda} 属于 `n`{.Agda} 的小成员关系，`toLt`{.Agda} 为它到 `m ≺₁ n`{.Agda} 的转换。
 <!--ja-->
-残る場合は対称である。n ≺₁ m なら、選ばれる最大値は m である。したがって max-spec は、二つの入力がともに反射的な順序 ≤₁ で計算された最大値以下にあることを述べている。
+`Q`{.Agda} で `m`{.Agda} の `n`{.Agda} への小さな帰属を、`toLt`{.Agda} でその `m ≺₁ n`{.Agda} への変換を表す。
 <!--/-->
 
 ```agda
-    go (gt h) = inr refl , inl h
+    Q : hProp ℓ
+    Q = ⟪ α ⟫↪ m ∈ₛ ⟪ α ⟫↪ n
+    toLt : ⟨ Q ⟩ → m ≺₁ n
+    toLt = ∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .snd
 ```
 
 <!--en-->
-The type Pair collects the square of the index: an element is a pair (a , b) of indices of α. The order ≺ on Pair is defined by its three-tier priority as a nested sum. The first summand compares grades: maxOrd a b is strictly below maxOrd c d. If the grades tie, the second summand requires the grade equality and then compares coordinates: a strictly below c, or, if a equals c, b strictly below d.
+**Proof** Both statements are refutations. A refutation of the decision of `Q`{.Agda} is a contradiction by `irrefutableDec`{.Agda}, so it suffices to derive a contradiction in each of the two cases for `Q`{.Agda}. For the first statement, suppose the maximum is below `m`{.Agda}. If `Q`{.Agda} holds, the maximum is `n`{.Agda}, so `n`{.Agda} is below `m`{.Agda}; with `m`{.Agda} below `n`{.Agda} this puts `m`{.Agda} below itself by `trans₁`{.Agda}. If `Q`{.Agda} fails, the maximum is `m`{.Agda}, and `m`{.Agda} is below itself directly. Both contradict `irr₁`{.Agda}.
 <!--zh-->
-类型 Pair 收集指标的平方：一个元素是 α 的指标对 (a , b)。Pair 上的序 ≺ 以嵌套和定义出它的三级优先次序。第一个分支比较等级：maxOrd a b 严格低于 maxOrd c d。若等级持平，第二个分支要求等级相等，再比较坐标：a 严格低于 c，或在 a 等于 c 时 b 严格低于 d。
+**证明** 两个陈述都是反驳。对 `Q`{.Agda} 的判定的反驳是矛盾，这是 `irrefutableDec`{.Agda}，所以只需在 `Q`{.Agda} 的两种情形下各推出矛盾。对第一个陈述，设最大者低于 `m`{.Agda}。若 `Q`{.Agda} 成立，最大者是 `n`{.Agda}，所以 `n`{.Agda} 低于 `m`{.Agda}；再加上 `m`{.Agda} 低于 `n`{.Agda}，由 `trans₁`{.Agda} 得 `m`{.Agda} 低于它自己。若 `Q`{.Agda} 不成立，最大者是 `m`{.Agda}，`m`{.Agda} 直接低于它自己。两者都与 `irr₁`{.Agda} 矛盾。
 <!--ja-->
-型 Pair は添字の平方を集める。要素は α の添字の対 (a , b) である。Pair 上の順序 ≺ は、その三段階の優先順位を入れ子の直和として定義する。第一の枝は階級を比較する。maxOrd a b が maxOrd c d より真に下にあることである。階級が並んだときは、第二の枝が階級の等式を要求したうえで座標を比較する。a が c より真に下にあるか、a が c に等しければ b が d より真に下にあることである。
+**証明** どちらの主張も反駁である。`Q`{.Agda} の判定の反駁は矛盾であり (`irrefutableDec`{.Agda})、したがって `Q`{.Agda} の二つの場合のそれぞれで矛盾を導けばよい。最初の主張について、最大が `m`{.Agda} より下にあるとする。`Q`{.Agda} が成り立てば最大は `n`{.Agda} なので `n`{.Agda} は `m`{.Agda} より下にあり、`m`{.Agda} が `n`{.Agda} より下にあることと合わせて、`trans₁`{.Agda} により `m`{.Agda} が自分自身より下になる。`Q`{.Agda} が成り立たなければ最大は `m`{.Agda} であり、`m`{.Agda} は直接に自分自身より下になる。どちらも `irr₁`{.Agda} に反する。
+<!--/-->
+
+```agda
+    left : maxOrd m n ≺₁ m → ⊥₀
+    left h = irrefutableDec Q (⊎-rec
+      (λ q → irr₁ m (trans₁ m n m (toLt q) (subst (_≺₁ m) (max-lt m n (toLt q)) h)))
+      (λ nq → irr₁ m (subst (_≺₁ m) (max-nlt m n (λ l → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst l))) h)))
+```
+
+<!--en-->
+For the second statement, suppose the maximum is below `n`{.Agda}. If `Q`{.Agda} holds, the maximum is `n`{.Agda}, and `n`{.Agda} is below itself. If `Q`{.Agda} fails, the maximum is `m`{.Agda}, so `m`{.Agda} is below `n`{.Agda}, which makes `Q`{.Agda} hold and contradicts its failure.
+<!--zh-->
+对第二个陈述，设最大者低于 `n`{.Agda}。若 `Q`{.Agda} 成立，最大者是 `n`{.Agda}，`n`{.Agda} 低于它自己。若 `Q`{.Agda} 不成立，最大者是 `m`{.Agda}，所以 `m`{.Agda} 低于 `n`{.Agda}，这使 `Q`{.Agda} 成立，与它不成立矛盾。
+<!--ja-->
+二つ目の主張について、最大が `n`{.Agda} より下にあるとする。`Q`{.Agda} が成り立てば最大は `n`{.Agda} であり、`n`{.Agda} は自分自身より下になる。`Q`{.Agda} が成り立たなければ最大は `m`{.Agda} なので `m`{.Agda} は `n`{.Agda} より下にあり、これは `Q`{.Agda} を成り立たせて、その不成立に反する。
+<!--/-->
+
+```agda
+    right : maxOrd m n ≺₁ n → ⊥₀
+    right h = irrefutableDec Q (⊎-rec
+      (λ q → irr₁ n (subst (_≺₁ n) (max-lt m n (toLt q)) h))
+      (λ nq → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst
+         (subst (_≺₁ n) (max-nlt m n (λ l → nq (∈∈ₛ {a = ⟪ α ⟫↪ m} {b = ⟪ α ⟫↪ n} .fst l))) h))))
+```
+
+<!--en-->
+**Definition** (`Pair`{.Agda}) A pair of indices is an element of a type at level `ℓ`{.Agda}.
+<!--zh-->
+**定义** (`Pair`{.Agda}) 指标的有序对是等级 `ℓ`{.Agda} 的类型的元素。
+<!--ja-->
+**定義** (`Pair`{.Agda}) 添字の対は、レベル `ℓ`{.Agda} の型の要素である。
 <!--/-->
 
 ```agda
   Pair : Type ℓ
   Pair = ⟪ α ⟫ × ⟪ α ⟫
-
-  _≺_ : Pair → Pair → Type (ℓ-suc ℓ)
-  (a , b) ≺ (c , d) =
 ```
 
 <!--en-->
-The proof of trichotomy mirrors the definition's nesting from the outside in. The outer analysis M-case compares the two grades with tri₁; when the grades are strictly ordered, the whole pairs are strictly ordered by the first summand, in either direction. Only the tie case needs the inner tiers, and tri≺ is assembled as one function returning the three-case data for any two pairs.
+**Definition** (`_≺_`{.Agda}) The Gödel order compares the larger coordinate first, then the first coordinate, then the second: `(a , b)`{.Agda} is below `(c , d)`{.Agda} when the maximum of `a`{.Agda} and `b`{.Agda} is below that of `c`{.Agda} and `d`{.Agda}, or when the maxima are equal and either `a`{.Agda} is below `c`{.Agda}, or `a`{.Agda} equals `c`{.Agda} and `b`{.Agda} is below `d`{.Agda}.
 <!--zh-->
-三歧性的证明由外向内镜像定义的嵌套。外层分析 M-case 用 tri₁ 比较两个等级；当等级严格有序时，整对就在任一方向上被第一个分支严格排序。只有平局情形才需要内层，tri≺ 作为单个函数组装而成，对任意两对返回三情形数据。
+**定义** (`_≺_`{.Agda}) Gödel 序先比较较大的坐标，再比较第一坐标，最后比较第二坐标：`(a , b)`{.Agda} 低于 `(c , d)`{.Agda}，当且仅当 `a`{.Agda} 与 `b`{.Agda} 的最大者低于 `c`{.Agda} 与 `d`{.Agda} 的最大者，或者两个最大者相等，并且或 `a`{.Agda} 低于 `c`{.Agda}，或 `a`{.Agda} 等于 `c`{.Agda} 而 `b`{.Agda} 低于 `d`{.Agda}。
 <!--ja-->
-三分法の証明は、定義の入れ子を外から内へと写す。外側の分析 M-case は tri₁ で二つの階級を比較する。階級が真に順序づけられていれば、対全体がどちらの方向でも第一の枝により真に順序づけられる。引き分けの場合だけが内側の段を必要とし、tri≺ は任意の二つの対について三場合のデータを返す一つの関数として組み立てられる。
+**定義** (`_≺_`{.Agda}) Gödel 順序は、大きいほうの座標を先に、次に第一座標を、最後に第二座標を比べる。`(a , b)`{.Agda} が `(c , d)`{.Agda} より下にあるのは、`a`{.Agda} と `b`{.Agda} の最大が `c`{.Agda} と `d`{.Agda} の最大より下にあるとき、または二つの最大が等しく、`a`{.Agda} が `c`{.Agda} より下にあるか、`a`{.Agda} が `c`{.Agda} に等しく `b`{.Agda} が `d`{.Agda} より下にあるときである。
 <!--/-->
 
 ```agda
+  _≺_ : Pair → Pair → Type (ℓ-suc ℓ)
+  (a , b) ≺ (c , d) =
     (maxOrd a b ≺₁ maxOrd c d)
       ⊎ ((maxOrd a b ≡ maxOrd c d) × ((a ≺₁ c) ⊎ ((a ≡ c) × (b ≺₁ d))))
+```
 
-  tri≺ : (p q : Pair) → Tri (p ≺ q) (p ≡ q) (q ≺ p)
-  tri≺ (a , b) (c , d) = M-case (tri₁ (maxOrd a b) (maxOrd c d))
+<!--en-->
+**Lemma** (`tri≺`{.Agda}) Any two pairs are comparable in the Gödel order, as a sheaf existential. The comparison runs through three nested trichotomies of indices, first of the maxima, then of the first coordinates, then of the second coordinates. The goal `∥ T ∥♯[ ℓ ]`{.Agda} is a sheaf existential, so `bind♯`{.Agda} opens each trichotomy and continues in the next case function.
+<!--zh-->
+**引理** (`tri≺`{.Agda}) 任意两个有序对在 Gödel 序下都可比较，结论是层化存在量化。比较经过三层嵌套的指标三分律：先是最大者，再是第一坐标，最后是第二坐标。目标 `∥ T ∥♯[ ℓ ]`{.Agda} 是层化存在量化，所以 `bind♯`{.Agda} 打开每一个三分律，并在下一个情形函数中继续。
+<!--ja-->
+**補題** (`tri≺`{.Agda}) 任意の二つの対は Gödel 順序で比較可能であり、結論は層化存在量化である。比較は添字の三分律を三重に入れ子にして進む。最初は最大、次に第一座標、最後に第二座標である。目標 `∥ T ∥♯[ ℓ ]`{.Agda} は層化存在量化なので、`bind♯`{.Agda} が各三分律を開いて次の場合の関数へ続ける。
+<!--/-->
+
+```agda
+  tri≺ : (p q : Pair) → ∥ Tri (p ≺ q) (p ≡ q) (q ≺ p) ∥♯[ ℓ ]
+  tri≺ (a , b) (c , d) = bind♯ (tri₁ (maxOrd a b) (maxOrd c d)) M-case
     where
 ```
 
 <!--en-->
-The deepest case Y-case handles pairs whose grades and first coordinates both agree, comparing the second coordinates. A strict comparison of b and d puts the pairs strictly in order in the matching direction, with the two equalities carried along as witnesses that the outer tiers really tie; the reverse direction is symmetric.
+We abbreviate the three-way comparison of the two pairs by `T`{.Agda}.
 <!--zh-->
-最深的情形 Y-case 处理等级与第一坐标都一致的对，比较第二坐标。b 与 d 的严格比较按相应方向使两对严格有序，两个等式作为「外层确实持平」的见证一并携带；反方向对称。
+我们把两个有序对的三向比较缩写为 `T`{.Agda}。
 <!--ja-->
-最も深い場合 Y-case は、階級と第一座標がともに一致する対を扱い、第二座標を比較する。b と d の狭義比較があれば、対応する方向で対は真に順序づけられ、二つの等式は外の段が本当に並んでいることの証人として一緒に運ばれる。逆方向は対称である。
+二つの対の三方向の比較を `T`{.Agda} と略記する。
+<!--/-->
+
+```agda
+    T : Type (ℓ-suc ℓ)
+    T = Tri ((a , b) ≺ (c , d)) ((a , b) ≡ (c , d)) ((c , d) ≺ (a , b))
+```
+
+<!--en-->
+The innermost case function `Y-case`{.Agda} has the maxima and first coordinates equal and compares the second coordinates. If the second coordinate is smaller, the pair is below, and symmetrically if it is larger. If the second coordinates are equal, so are the pairs.
+<!--zh-->
+最内层的情形函数 `Y-case`{.Agda} 中最大者与第一坐标都相等，比较第二坐标。若第二坐标更小，则该有序对更低，更大则对称。若第二坐标相等，则两个有序对相等。
+<!--ja-->
+最も内側の場合の関数 `Y-case`{.Agda} では、最大と第一座標が等しく、第二座標を比べる。第二座標が小さければ対は下にあり、大きければ対称である。第二座標が等しければ、対も等しい。
 <!--/-->
 
 ```agda
     Y-case : (e : maxOrd a b ≡ maxOrd c d) (f : a ≡ c)
-           → Tri (b ≺₁ d) (b ≡ d) (d ≺₁ b)
-           → Tri ((a , b) ≺ (c , d)) ((a , b) ≡ (c , d)) ((c , d) ≺ (a , b))
+           → Tri (b ≺₁ d) (b ≡ d) (d ≺₁ b) → T
     Y-case e f (lt h) = lt (inr (e , inr (f , h)))
     Y-case e f (gt h) = gt (inr (sym e , inr (sym f , h)))
+    Y-case e f (eq g) = eq (λ i → f i , g i)
 ```
 
 <!--en-->
-When the second coordinates also agree, the two pairs are equal, and cong₂ on the pairing constructor turns the two coordinate paths into a path between pairs; this is why the equality branch of the comparison data carries actual paths rather than bare tags. One tier up, X-case compares the first coordinates: a strict comparison settles the order at that tier, and the tie case descends to Y-case with the comparison of b and d.
+The function `X-case`{.Agda} has equal maxima and compares the first coordinates. A strict comparison decides the pairs. If the first coordinates are equal, we continue with the second coordinates.
 <!--zh-->
-当第二坐标也一致时，两对相等，pairing 构造子上的 cong₂ 把两个坐标路径变成对之间的路径；这正是比较数据的相等分支携带实际路径而非裸标签的原因。向上一层，X-case 比较第一坐标：严格比较在该层决定次序，平局情形带着 b 与 d 的比较下降到 Y-case。
+函数 `X-case`{.Agda} 中最大者相等，比较第一坐标。严格的比较就决定了两个有序对；若第一坐标相等，则继续比较第二坐标。
 <!--ja-->
-第二座標まで一致するときは、二つの対は等しく、対の構成子への cong₂ が二つの座標のパスを対の間のパスに変える。比較データの等号の枝が裸のタグではなく実際のパスを運ぶのはこのためである。一段上では、X-case が第一座標を比較する。狭義の比較がその段で順序を決め、引き分けの場合は b と d の比較を連れて Y-case へ降りる。
+関数 `X-case`{.Agda} では最大が等しく、第一座標を比べる。狭義の比較が対を決める。第一座標が等しければ、第二座標へ進む。
 <!--/-->
 
 ```agda
-    Y-case e f (eq g) = eq (cong₂ _,_ f g)
-
-    X-case : (e : maxOrd a b ≡ maxOrd c d)
-           → Tri (a ≺₁ c) (a ≡ c) (c ≺₁ a)
-           → Tri ((a , b) ≺ (c , d)) ((a , b) ≡ (c , d)) ((c , d) ≺ (a , b))
-    X-case e (lt h) = lt (inr (e , inl h))
+    X-case : (e : maxOrd a b ≡ maxOrd c d) → Tri (a ≺₁ c) (a ≡ c) (c ≺₁ a) → ∥ T ∥♯[ ℓ ]
+    X-case e (lt h) = ∣ lt (inr (e , inl h)) ∣♯
+    X-case e (gt h) = ∣ gt (inr (sym e , inl h)) ∣♯
+    X-case e (eq f) = map♯ (Y-case e f) (tri₁ b d)
 ```
 
 <!--en-->
-Finally the top tier: M-case compares the grades themselves. The two strict cases are the first summand of ≺ applied directly. The signature of M-case spells out that its input is exactly the trichotomy data for the two grades, so the reader can see the whole proof of tri≺ as one three-fold case analysis, tier by tier, each tier consuming the comparison data of the one below.
+The function `M-case`{.Agda} compares the maxima. A strict comparison decides the pairs, and equal maxima lead to `X-case`{.Agda}.
 <!--zh-->
-最后是顶层：M-case 比较等级本身。两个严格情形直接应用 ≺ 的第一个分支。M-case 的签名明确其输入正是两个等级的三歧数据，于是 tri≺ 的整个证明可以读作逐层进行的一次三重情形分析，每一层消耗下一层的比较数据。
+函数 `M-case`{.Agda} 比较最大者。严格的比较决定两个有序对，最大者相等则转到 `X-case`{.Agda}。
 <!--ja-->
-最後に最上段である。M-case が階級そのものを比較する。二つの狭義の場合は ≺ の第一の枝をそのまま適用する。M-case のシグネチャは、入力がまさに二つの階級に対する三分法データであることを明示するので、tri≺ の証明全体を、一つ下の段の比較データを消費しながら段ごとに進む一つの三重の場合分けとして読める。
+関数 `M-case`{.Agda} は最大を比べる。狭義の比較が対を決め、最大が等しければ `X-case`{.Agda} へ進む。
 <!--/-->
 
 ```agda
-    X-case e (gt h) = gt (inr (sym e , inl h))
-    X-case e (eq f) = Y-case e f (tri₁ b d)
-
-    M-case : Tri (maxOrd a b ≺₁ maxOrd c d)
-                 (maxOrd a b ≡ maxOrd c d)
-                 (maxOrd c d ≺₁ maxOrd a b)
+    M-case : Tri (maxOrd a b ≺₁ maxOrd c d) (maxOrd a b ≡ maxOrd c d) (maxOrd c d ≺₁ maxOrd a b)
+           → ∥ T ∥♯[ ℓ ]
+    M-case (lt h) = ∣ lt (inl h) ∣♯
+    M-case (gt h) = ∣ gt (inl h) ∣♯
+    M-case (eq e) = bind♯ (tri₁ a c) (X-case e)
 ```
 
 <!--en-->
-The three cases of M-case close the analysis: strict in the grades, or a tie descending through the first and then the second coordinate. With tri≺ in hand, the order ≺ is trichotomic as data, which is what later uniqueness arguments will consume.
+**Lemma** (`trans≺`{.Agda}) The Gödel order is transitive. We prove the transitivity of the three stages from the inside out: second coordinates, then first coordinates, then maxima.
 <!--zh-->
-M-case 的三个情形结束分析：等级严格，或平局经第一坐标再到第二坐标下降。有了 tri≺，序 ≺ 作为数据是三歧的，这正是后续唯一性论证要消耗的性质。
+**引理** (`trans≺`{.Agda}) Gödel 序是传递的。我们由内向外证明三个阶段的传递性：先是第二坐标，再是第一坐标，最后是最大者。
 <!--ja-->
-M-case の三つの場合が分析を閉じる。階級で狭義に、あるいは引き分けから第一座標を経て第二座標へと降りる場合である。tri≺ が手に入れば、順序 ≺ はデータとして三分的であり、これが後の一意性の議論が消費する性質である。
+**補題** (`trans≺`{.Agda}) Gödel 順序は推移的である。三つの段階の推移性を内側から外側へ、第二座標、第一座標、最大の順に証明する。
 <!--/-->
 
 ```agda
-           → Tri ((a , b) ≺ (c , d)) ((a , b) ≡ (c , d)) ((c , d) ≺ (a , b))
-    M-case (lt h) = lt (inl h)
-    M-case (gt h) = gt (inl h)
-    M-case (eq e) = X-case e (tri₁ a c)
-
-  irr≺ : (p : Pair) → (p ≺ p → ⊥₀)
-```
-
-<!--en-->
-Irreflexivity of the pair order is short because each tier already knows how to refute its own strict comparison. If (a , b) ≺ (a , b), the witness falls into one of the three summands of the nested definition; each is a strict ≺₁-fact about a coordinate or a grade, and the corresponding irr₁ turns it into a contradiction. The grade case uses irr₁ at maxOrd a b, the first-coordinate case at a, the second-coordinate case at b.
-<!--zh-->
-对序的非自反性很简短，因为每一层已知道如何反驳自己的严格比较。若 (a , b) ≺ (a , b)，其见证落入嵌套定义的三个分支之一；每个都是关于某坐标或某等级的严格 ≺₁-事实，相应的 irr₁ 把它变成矛盾。等级情形在 maxOrd a b 处用 irr₁，第一坐标情形在 a 处，第二坐标情形在 b 处。
-<!--ja-->
-対の順序の非反射性は短く済む。それぞれの段がすでに自分の狭義比較の反証の仕方を知っているからである。(a , b) ≺ (a , b) なら、その証明は入れ子の定義の三つの枝のどれかに落ちる。いずれも座標か階級についての狭義の ≺₁ の事実であり、対応する irr₁ が矛盾に導く。階級の場合は maxOrd a b で、第一座標の場合は a で、第二座標の場合は b で irr₁ を使う。
-<!--/-->
-
-```agda
-  irr≺ (a , b) (inl h)              = irr₁ (maxOrd a b) h
-  irr≺ (a , b) (inr (e , inl h))    = irr₁ a h
-  irr≺ (a , b) (inr (e , inr (f , h))) = irr₁ b h
-
   trans≺ : (p q r : Pair) → p ≺ q → q ≺ r → p ≺ r
   trans≺ (a , b) (c , d) (e , f) = goM
+    where
 ```
 
 <!--en-->
-Transitivity is the substantial law, and its proof is organized around the three grades: M₁ the grade of (a , b), M₂ of (c , d), M₃ of (e , f). The lemmas goY and goX handle the inner tiers first. goY is nothing but transitivity of ≺₁ applied to the second coordinates; it is the composite argument of the innermost case below.
+For three pairs, let `M₁`{.Agda}, `M₂`{.Agda} and `M₃`{.Agda} be their maxima.
 <!--zh-->
-传递性是实质的定律，其证明围绕三个等级组织：M₁ 是 (a , b) 的等级，M₂ 是 (c , d) 的，M₃ 是 (e , f) 的。引理 goY 与 goX 先处理内层。goY 不过是把 ≺₁ 的传递性应用于第二坐标；它是下文最内层情形的复合论证。
+对三个有序对，设 `M₁`{.Agda}、`M₂`{.Agda}、`M₃`{.Agda} 是它们的最大者。
 <!--ja-->
-推移性が本質的な法則で、その証明は三つの階級を軸に組織される。M₁ は (a , b) の階級、M₂ は (c , d) の、M₃ は (e , f) の階級である。補題 goY と goX がまず内側の段を扱う。goY は第二座標に ≺₁ の推移性を適用したにすぎず、後の最も内側の場合の合成の議論になる。
+三つの対について、それらの最大を `M₁`{.Agda}、`M₂`{.Agda}、`M₃`{.Agda} とする。
 <!--/-->
 
 ```agda
-    where
+    M₁ M₂ M₃ : ⟪ α ⟫
     M₁ = maxOrd a b
     M₂ = maxOrd c d
     M₃ = maxOrd e f
-
-    goY : (b ≺₁ d) → (d ≺₁ f) → (b ≺₁ f)
 ```
 
 <!--en-->
-The lemma goX composes the coordinate-level verdicts of the two strict steps. When both steps are strict in the first coordinate, transitivity of ≺₁ composes them. When one step is strict and the other is a first-coordinate equality, the strict fact is transported along that path, since a ≺₁ c and c ≡ e give a ≺₁ e by substitution. Both equalities is the remaining case, deferred to the pair of second coordinates.
+For the second coordinates, transitivity is that of `_≺₁_`{.Agda}.
 <!--zh-->
-引理 goX 复合两个严格步骤在坐标层面的比较结果。当两步都在第一坐标严格时，≺₁ 的传递性复合它们。当一步严格而另一步是第一坐标相等时，严格事实沿该路径搬运，因为 a ≺₁ c 与 c ≡ e 经代入给出 a ≺₁ e。两者皆相等是剩余情形，交给第二坐标处理。
+对第二坐标，传递性就是 `_≺₁_`{.Agda} 的传递性。
 <!--ja-->
-補題 goX は、二つの狭義のステップの座標レベルでの判定を合成する。両ステップが第一座標で狭義のときは、≺₁ の推移性がそれらを合成する。片方が狭義でもう片方が第一座標の等式のときは、そのパスに沿って狭義の事実が輸送される。a ≺₁ c と c ≡ e から代入により a ≺₁ e が得られるからである。両方とも等式の場合が残り、第二座標の組に委ねられる。
+第二座標については、推移性は `_≺₁_`{.Agda} の推移性である。
 <!--/-->
 
 ```agda
+    goY : (b ≺₁ d) → (d ≺₁ f) → (b ≺₁ f)
     goY = trans₁ b d f
+```
 
+<!--en-->
+For the first coordinates, `goX`{.Agda} takes the two comparisons, each of which is a strict comparison of first coordinates or an equality of first coordinates with a comparison of the second.
+<!--zh-->
+对第一坐标，`goX`{.Agda} 接收两个比较，每个比较或者是第一坐标的严格比较，或者是第一坐标相等并带着第二坐标的比较。
+<!--ja-->
+第一座標については、`goX`{.Agda} は二つの比較を受け取る。各比較は、第一座標の狭義比較か、第一座標の等式に第二座標の比較が伴うものである。
+<!--/-->
+
+```agda
     goX : ((a ≺₁ c) ⊎ ((a ≡ c) × (b ≺₁ d)))
         → ((c ≺₁ e) ⊎ ((c ≡ e) × (d ≺₁ f)))
         → ((a ≺₁ e) ⊎ ((a ≡ e) × (b ≺₁ f)))
-    goX (inl h) (inl h') = inl (trans₁ a c e h h')
 ```
 
 <!--en-->
-The remaining case passes from goX to the pair of second coordinates, and their equality paths are concatenated to witness that the grades of the endpoints coincide. With these two lemmas prepared, the signature of goM states the composition problem at the top tier: from a strict step or tie between M₁ and M₂, and one between M₂ and M₃, produce the corresponding verdict between M₁ and M₃. The structure exactly mirrors goX, one level up.
+If both comparisons are strict, `trans₁`{.Agda} composes them. If one is strict and the other an equality, we transport the strict one along the equation. If both are equalities, the first coordinates are equal and the second coordinates compose by `goY`{.Agda}.
 <!--zh-->
-剩余情形从 goX 交给第二坐标的对，其相等路径拼接起来见证两端点的等级重合。这两个引理备好后，goM 的签名在顶层陈述复合问题：从 M₁ 与 M₂ 之间的严格步骤或平局，以及 M₂ 与 M₃ 之间的相应比较结果，产出 M₁ 与 M₃ 之间的相应比较结果。其结构恰好是 goX 向上一层的镜像。
+若两个比较都是严格的，由 `trans₁`{.Agda} 复合它们。若一个严格而另一个是相等，就沿等式传输那个严格的比较。若两个都是相等，则第一坐标相等，第二坐标由 `goY`{.Agda} 复合。
 <!--ja-->
-残った場合は goX から第二座標の組へ渡され、それらの等式のパスは連結されて、両端の階級が一致することの証人となる。この二つの補題をそろえて、goM のシグネチャは最上段での合成の問題を述べる。M₁ と M₂ の間の狭義のステップか引き分け、および M₂ と M₃ の間の対応する判定から、M₁ と M₃ の間の対応する判定を作ることである。その構造はちょうど一段上の goX の写しである。
+二つの比較がどちらも狭義なら、`trans₁`{.Agda} がそれらを合成する。一方が狭義で他方が等式なら、狭義のほうを等式に沿って輸送する。どちらも等式なら、第一座標は等しく、第二座標は `goY`{.Agda} で合成される。
 <!--/-->
 
 ```agda
+    goX (inl h) (inl h') = inl (trans₁ a c e h h')
     goX (inl h) (inr (e₂ , _)) = inl (subst (λ w → a ≺₁ w) e₂ h)
     goX (inr (e₁ , _)) (inl h') = inl (subst (λ w → w ≺₁ e) (sym e₁) h')
     goX (inr (e₁ , s₁)) (inr (e₂ , s₂)) = inr (e₁ ∙ e₂ , goY s₁ s₂)
-
-    goM : ((M₁ ≺₁ M₂) ⊎ ((M₁ ≡ M₂) × ((a ≺₁ c) ⊎ ((a ≡ c) × (b ≺₁ d)))))
-        → ((M₂ ≺₁ M₃) ⊎ ((M₂ ≡ M₃) × ((c ≺₁ e) ⊎ ((c ≡ e) × (d ≺₁ f)))))
 ```
 
 <!--en-->
-The four clauses of `goM` are `goX` shifted one tier up. If both steps are strict between the maxima, transitivity of ≺₁ composes `M₁ ≺₁ M₂` and `M₂ ≺₁ M₃`. If one step is strict and the other is a tie at the maximum, the strict fact is transported along the equality path: `M₁ ≺₁ M₂` together with `M₂ ≡ M₃` yields `M₁ ≺₁ M₃` by substitution, and symmetrically with `sym e₁` when the tie comes first. Only when both steps are ties at the maximum do we remain there, recording `e₁ ∙ e₂` as the concatenated path of grades and delegating the second coordinates to `goX`.
+The maxima are treated in the same way, with `goX`{.Agda} in place of `goY`{.Agda}. The function `goM`{.Agda} takes the two comparisons of the pairs.
 <!--zh-->
-goM 的四个分支正是 goX 上移一层之后的模样。若两个极大值之间的两步都是严格步骤，就用 ≺₁ 的传递性把 `M₁ ≺₁ M₂` 与 `M₂ ≺₁ M₃` 复合起来。若其中一步严格而另一步在极大值处是等值，则严格事实沿等值路径搬运：由 `M₁ ≺₁ M₂` 和 `M₂ ≡ M₃` 经替换得到 `M₁ ≺₁ M₃`；等值在前时对称地使用 `sym e₁`。只有当两步都是极大值处的等值时才留在本层：记 `e₁ ∙ e₂` 为级差等值的拼接路径，并把第二坐标交给 goX 处理。
+最大者以同样的方式处理，只是用 `goX`{.Agda} 取代 `goY`{.Agda}。函数 `goM`{.Agda} 接收两个有序对的比较。
 <!--ja-->
-goM の 4 つの節は、goX を一段上に移した形をしている。両方のステップが最大値の間で真に狭いなら、≺₁ の推移性で `M₁ ≺₁ M₂` と `M₂ ≺₁ M₃` を合成する。片方だけが狭く、他方が最大値での一致であるときは、等しいことを示す経路に沿って狭い事実を輸送する。すなわち `M₁ ≺₁ M₂` と `M₂ ≡ M₃` から置換により `M₁ ≺₁ M₃` が出て、一致が先に来る場合は対称に `sym e₁` を使う。両方とも最大値での一致のときだけ同じ段に留まり、級の一致を連結した経路 `e₁ ∙ e₂` を記録し、第二座標を goX に委ねる。
+最大も同じように扱い、`goY`{.Agda} の代わりに `goX`{.Agda} を使う。関数 `goM`{.Agda} は対の二つの比較を受け取る。
 <!--/-->
 
 ```agda
+    goM : ((M₁ ≺₁ M₂) ⊎ ((M₁ ≡ M₂) × ((a ≺₁ c) ⊎ ((a ≡ c) × (b ≺₁ d)))))
+        → ((M₂ ≺₁ M₃) ⊎ ((M₂ ≡ M₃) × ((c ≺₁ e) ⊎ ((c ≡ e) × (d ≺₁ f)))))
         → ((M₁ ≺₁ M₃) ⊎ ((M₁ ≡ M₃) × ((a ≺₁ e) ⊎ ((a ≡ e) × (b ≺₁ f)))))
+```
+
+<!--en-->
+Two strict comparisons of the maxima compose by `trans₁`{.Agda}. A strict comparison and an equality of maxima combine by transport. Two equalities of maxima leave the comparison of the first and second coordinates, which `goX`{.Agda} composes.
+<!--zh-->
+最大者的两个严格比较由 `trans₁`{.Agda} 复合。一个严格比较与一个最大者相等的情形，通过传输结合。两个最大者相等的情形，剩下第一、第二坐标的比较，由 `goX`{.Agda} 复合。
+<!--ja-->
+最大の二つの狭義比較は `trans₁`{.Agda} で合成される。狭義比較と最大の等式は、輸送で組み合わされる。最大の等式が二つなら、第一座標と第二座標の比較が残り、それを `goX`{.Agda} が合成する。
+<!--/-->
+
+```agda
     goM (inl h) (inl h') = inl (trans₁ M₁ M₂ M₃ h h')
     goM (inl h) (inr (e₂ , _)) = inl (subst (λ w → M₁ ≺₁ w) e₂ h)
     goM (inr (e₁ , _)) (inl h') = inl (subst (λ w → w ≺₁ M₃) (sym e₁) h')
@@ -641,115 +807,159 @@ goM の 4 つの節は、goX を一段上に移した形をしている。両方
 ```
 
 <!--en-->
-To borrow the well-foundedness of the lexicographic product, each pair is re-exposed as a triple: `f` stores the grade `maxOrd a b` in front of the pair `(a , b)`. This map is injective for a trivial reason: a path between the triples can be projected onto the pair stored in the second component, and that projection `cong (λ p → p .snd)` recovers the pair equality outright.
+The well-foundedness of the Gödel order is obtained by an embedding into lexicographic products. The function `f`{.Agda} sends a pair `(a , b)`{.Agda} to the triple of its maximum and its two coordinates.
 <!--zh-->
-为了借用字典序乘积的良基性，把每个序对重新呈现为三元组：`f`{.Agda} 把级差 `maxOrd a b` 记在序对 `(a , b)` 之前。这个映射的单射性几乎是显然的：三元组之间的路径可以投影到存放在第二分量中的序对上，投影 `cong (λ p → p .snd)` 直接还原出序对的相等。
+Gödel 序的良基性通过嵌入字典序乘积得到。函数 `f`{.Agda} 把有序对 `(a , b)`{.Agda} 送到由它的最大者及两个坐标组成的三元组。
 <!--ja-->
-辞書式積の整礎性を借りるために、各対を三つ組として改めて提示する。`f`{.Agda} は級である `maxOrd a b` を対 `(a , b)` の手前に記録する。この射の単射性はほとんど自明で、三つ組の間の経路を第二成分に格納された対へ射影すればよく、その射影 `cong (λ p → p .snd)` が対の一致をそのまま回復する。
+Gödel 順序の整礎性は、辞書式の積への埋め込みによって得られる。関数 `f`{.Agda} は対 `(a , b)`{.Agda} を、その最大と二つの座標の三つ組へ送る。
 <!--/-->
 
 ```agda
   f : Pair → ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)
   f (a , b) = maxOrd a b , (a , b)
+```
 
-  f-inj : {p q : Pair} → f p ≡ f q → p ≡ q
-  f-inj {a , b} {c , d} e = cong (λ p → p .snd) e
+<!--en-->
+The lexicographic product of the order on indices with itself orders pairs of indices, and it is well founded by `prodWF`{.Agda}.
+<!--zh-->
+指标上的序与它自身的字典序乘积给出指标有序对上的序，由 `prodWF`{.Agda} 它是良基的。
+<!--ja-->
+添字の上の順序とそれ自身の辞書式の積は添字の対を順序づけ、`prodWF`{.Agda} によりそれは整礎である。
+<!--/-->
+
+```agda
+  private module Lex² = Lexicographic ordSWO (isSet⟪⟫ α) (isSheaf⟪⟫ α) _≺₁_ wf₁
 
   _≺²_ : (⟪ α ⟫ × ⟪ α ⟫) → (⟪ α ⟫ × ⟪ α ⟫) → Type (ℓ-suc ℓ)
+  _≺²_ = Lex²._≺×_
+
+  wf² : Sheafified.WellFounded♯ _≺²_ ℓ
+  wf² = Lex².prodWF
 ```
 
 <!--en-->
-Two lexicographic products are now instantiated with the ordinal order as the outer component. The relation `_≺²_` compares pairs of indices: first by ≺₁ on the left coordinate, and, when neither direction holds there, by ≺₁ on the right coordinate; `prodWF` supplied well-foundedness for exactly this shape. Stacking once more, `_≺³_` compares the graded triples on which `f` lands, so descent under `_≺³_` is a three-tier lexicographic descent: grade, first coordinate, second coordinate.
+Taking the product of the order on indices with this order once more orders triples, and again `prodWF`{.Agda} gives well-foundedness.
 <!--zh-->
-现在以序数序为外层分量实例化两个字典序乘积。关系 `_≺²_` 比较指标的序对：先比较左坐标上的 ≺₁，当两个方向都不成立时再比较右坐标上的 ≺₁；prodWF 恰好为这种形状给出良基性。再堆叠一次得到 `_≺³_`，它比较 f 所落入的带级三元组，于是 `_≺³_` 下的递降是三级字典序递降：级差、第一坐标、第二坐标。
+再让指标上的序与这个序取一次乘积，就给出三元组上的序，`prodWF`{.Agda} 同样给出良基性。
 <!--ja-->
-ここで順序数順序を外側の成分として、辞書式積を二度具体化する。関係 `_≺²_` は添字の対を比較する。まず左座標の ≺₁ で比べ、どちらの向きも成り立たないときに右座標の ≺₁ で比べる。この形に対しては prodWF がちょうど整礎性を与える。もう一段重ねた `_≺³_` は f の着地点である級付き三つ組を比較するから、`_≺³_` の下での下降は級、第一座標、第二座標という三段の辞書式下降になる。
+添字の上の順序とこの順序の積をもう一度とると三つ組が順序づけられ、再び `prodWF`{.Agda} が整礎性を与える。
 <!--/-->
 
 ```agda
-  _≺²_ = PairOrder._≺×_
-    where module PairOrder = Lexicographic ordSWO _≺₁_ wf₁
-
-  wf² : WellFounded _≺²_
-  wf² = prodWF ordSWO _≺₁_ wf₁
+  private module Lex³ = Lexicographic ordSWO (isSet⟪⟫ α) (isSheaf⟪⟫ α) _≺²_ wf²
 
   _≺³_ : (⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → (⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → Type (ℓ-suc ℓ)
-  _≺³_ = TripleOrder._≺×_
-    where module TripleOrder = Lexicographic ordSWO _≺²_ wf²
+  _≺³_ = Lex³._≺×_
+
+  wf³ : Sheafified.WellFounded♯ _≺³_ ℓ
+  wf³ = Lex³.prodWF
 ```
 
 <!--en-->
-`wf³` is just the second application of `prodWF`, so `_≺³_` is well-founded without further work. The helper `¬<₁` records a small consequence of irreflexivity: if `m` and `n` are equal indices, no step `m ≺₁ n` can exist, since transporting the step backwards along the equality gives `m ≺₁ m`. This is exactly the bookkeeping the product relation needs, because `_≺×_` descends to its second tier only when neither outer direction holds. With that in place, `subrel` is typed to convert every step `p ≺ q` of the pair order into a step `f p ≺³ f q` between the graded triples.
+**Lemma** (`¬<₁`{.Agda}) Equal indices are not related by `_≺₁_`{.Agda}, by `irr₁`{.Agda}. The embedding below uses this to turn equality of coordinates into the refutations that the product order asks for.
 <!--zh-->
-wf³ 只是 prodWF 的第二次应用，因此 `_≺³_` 无需进一步工作便是良基的。辅助事实 ¬<₁ 记录了反自反性的一个小推论：若指标 m 与 n 相等，则步骤 `m ≺₁ n` 不可能存在，因为把该步骤沿等式向后搬运就得到 `m ≺₁ m`。这正是乘积关系所需的簿记，因为 `_≺×_` 只有在外层两个方向都不成立时才降到第二层。有了这一点，subrel 的类型便是把序对序的每个步骤 `p ≺ q` 转换成带级三元组之间的步骤 `f p ≺³ f q`。
+**引理** (`¬<₁`{.Agda}) 相等的指标不满足 `_≺₁_`{.Agda}，这是 `irr₁`{.Agda}。下面的嵌入用它把坐标的相等变成乘积序所要求的反驳。
 <!--ja-->
-wf³ は prodWF の二度目の適用にすぎず、`_≺³_` は追加の作業なしに整礎である。補助事実 ¬<₁ は反反射性の小さな帰結を記録する。添字 m と n が等しければ、ステップ `m ≺₁ n` は存在しえない。そのステップを等式に沿って後ろへ輸送すれば `m ≺₁ m` が得られるからである。これは積の関係が求めるまさにその準備である。`_≺×_` は外側のどちらの向きも成り立たないときに限って次の段へ降りるからだ。これを踏まえると、subrel は対の順序の各ステップ `p ≺ q` を級付き三つ組の間のステップ `f p ≺³ f q` へ変換するものとして型が与えられている。
+**補題** (`¬<₁`{.Agda}) 等しい添字は `_≺₁_`{.Agda} で関係しない。これは `irr₁`{.Agda} による。下の埋め込みは、これを使って座標の等式を、積の順序が要求する反駁に変える。
 <!--/-->
 
 ```agda
-  wf³ : WellFounded _≺³_
-  wf³ = prodWF ordSWO _≺²_ wf²
-
   ¬<₁ : (m : ⟪ α ⟫) {n : ⟪ α ⟫} → m ≡ n → (m ≺₁ n → ⊥₀)
   ¬<₁ m {n} q h = irr₁ m (subst (λ w → m ≺₁ w) (sym q) h)
-
-  subrel : {p q : Pair} → p ≺ q → f p ≺³ f q
 ```
 
 <!--en-->
-The first two cases of `subrel` are direct. When the grades are already strictly ordered, the step `inl h` is itself a top-tier step of `_≺³_`, since both relations share the outer component ≺₁. When the grades tie and the first coordinates are strictly ordered, the target relation requires proof that neither grade direction holds before descending a tier; `¬<₁` on each side, applied to the tie path and its symmetry, supplies exactly those two refutations, after which `inl h` places the strict first-coordinate step on the second tier.
+**Lemma** (`subrel`{.Agda}) The embedding `f`{.Agda} sends the Gödel order into the order `_≺³_`{.Agda}. If the maxima are strictly ordered, so are the triples. If the maxima are equal, the first coordinates of the triples are not strictly ordered, by `¬<₁`{.Agda}, and the comparison continues in the pairs.
 <!--zh-->
-subrel 的前两种情形是直接的。当级差已经严格有序时，步骤 `inl h` 本身就是 `_≺³_` 的顶层步骤，因为两个关系共用外层分量 ≺₁。当级差相等而第一坐标严格有序时，目标关系要求在降层之前证明级差的两个方向都不成立；对等值路径及其对称各用一次 ¬<₁ 恰好给出这两个反驳，随后 `inl h` 把严格的第一坐标步骤放到第二层。
+**引理** (`subrel`{.Agda}) 嵌入 `f`{.Agda} 把 Gödel 序送入序 `_≺³_`{.Agda}。若最大者严格有序，三元组也严格有序。若最大者相等，由 `¬<₁`{.Agda}，三元组的第一坐标并非严格有序，比较继续在有序对中进行。
 <!--ja-->
-subrel の最初の二つの場合は直接的である。級がすでに真に順序づけられているなら、ステップ `inl h` はそれ自体が `_≺³_` の最上段のステップである。両関係が外側の成分 ≺₁ を共有するからだ。級が一致し第一座標が真に狭い場合、目標の関係は一段降りる前に級のどちらの向きも成り立たないことの証明を要求する。一致の経路とその対称にそれぞれ ¬<₁ を適用すれば、まさにその二つの反駁が得られ、その後に `inl h` が第一座標の狭いステップを第二段に置く。
+**補題** (`subrel`{.Agda}) 埋め込み `f`{.Agda} は Gödel 順序を順序 `_≺³_`{.Agda} へ送る。最大が狭義に順序づけられていれば、三つ組もそうである。最大が等しければ、`¬<₁`{.Agda} により三つ組の第一座標は狭義に順序づけられず、比較は対の中で続く。
 <!--/-->
 
 ```agda
-  subrel {a , b} {c , d} (inl h) =
-    inl h
+  subrel : {p q : Pair} → p ≺ q → f p ≺³ f q
+  subrel {a , b} {c , d} (inl h) = inl h
   subrel {a , b} {c , d} (inr (e , inl h)) =
     inr (¬<₁ (maxOrd a b) e , ¬<₁ (maxOrd c d) (sym e) , inl h)
-  subrel {a , b} {c , d} (inr (e , inr (f , h))) =
 ```
 
 <!--en-->
-The fully tied case nests one level deeper: the grades tie, the first coordinates tie, and the second coordinates are strictly ordered, so `subrel` must refute both grade directions and then both first-coordinate directions before placing `h` on the innermost tier. Well-foundedness of the pair order then follows by pulling accessibility back along `f`: `wf≺ p` starts from accessibility of `f p` in `_≺³_`, which `wf³` provides. The private helper `go` is stated so that the index of the accessibility proof determines the pair it is about, letting the recursion below reenter itself.
+If the maxima and the first coordinates are equal, the refutations are needed at both levels, and the second coordinates are compared.
 <!--zh-->
-完全相等的情形更深一层嵌套：级差相等、第一坐标相等、第二坐标严格有序，因此 subrel 必须先反驳级差的两个方向、再反驳第一坐标的两个方向，才能把 h 放到最内层。序对序的良基性随后由沿 f 拉回可达性得到：wf≺ p 从 `f p` 在 `_≺³_` 中的可达性出发，而这正是 wf³ 所提供的。私有辅助函数 go 的陈述方式使得可达性证明的指标就确定了它所关心的序对，从而下方的递归得以重新进入自身。
+若最大者与第一坐标都相等，两个层次上都需要反驳，并比较第二坐标。
 <!--ja-->
-完全に一致する場合はさらに一段深く入れ子になる。級が一致し、第一座標も一致し、第二座標が真に狭い。そこで subrel は、h を最内段に置く前に、級の二つの向きと第一座標の二つの向きを反駁しなければならない。対の順序の整礎性は、f に沿って到達可能性を引き戻すことで従う。wf≺ p は `f p` の `_≺³_` における到達可能性から出発するが、それを wf³ が与える。非公開の補助関数 go は、到達可能性の証明の添字がその証明が対象とする対を定めるように述べられており、下の再帰が自分自身に再び入れるようになっている。
+最大と第一座標が等しければ、両方の段階で反駁が必要であり、第二座標を比べる。
 <!--/-->
 
 ```agda
+  subrel {a , b} {c , d} (inr (e , inr (f , h))) =
     inr (¬<₁ (maxOrd a b) e , ¬<₁ (maxOrd c d) (sym e)
        , inr (¬<₁ a f , ¬<₁ c (sym f) , h))
+```
 
-  wf≺ : WellFounded _≺_
-  wf≺ p = go (wf³ (f p))
+<!--en-->
+The module `W≺`{.Agda} collects the sheafified accessibility of the Gödel order.
+<!--zh-->
+模块 `W≺`{.Agda} 汇集 Gödel 序的层化可及性。
+<!--ja-->
+モジュール `W≺`{.Agda} は、Gödel 順序の層化された到達可能性を集める。
+<!--/-->
+
+```agda
+  private module W≺ = Sheafified _≺_ ℓ
+```
+
+<!--en-->
+**Theorem** (`wf≺`{.Agda}) The Gödel order is well founded. We pull back the accessibility of `_≺³_`{.Agda} along the embedding: induct on the triple `t`{.Agda} along `wf³`{.Agda}, proving that every pair with image `t`{.Agda} is accessible.
+<!--zh-->
+**定理** (`wf≺`{.Agda}) Gödel 序是良基的。我们沿嵌入把 `_≺³_`{.Agda} 的可及性拉回来：沿 `wf³`{.Agda} 对三元组 `t`{.Agda} 归纳，证明像为 `t`{.Agda} 的每个有序对都是可及的。
+<!--ja-->
+**定理** (`wf≺`{.Agda}) Gödel 順序は整礎である。埋め込みに沿って `_≺³_`{.Agda} の到達可能性を引き戻す。三つ組 `t`{.Agda} について `wf³`{.Agda} に沿って帰納し、像が `t`{.Agda} であるどの対も到達可能であることを証明する。
+<!--/-->
+
+```agda
+  wf≺ : W≺.WellFounded♯
+  wf≺ p = Sheafified.induction _≺³_ ℓ wf³ Z nZ step (f p) p refl
     where
 ```
 
 <!--en-->
-The computation rule of `go` unpacks the accessibility data: from `acc r`, where `r` maps every `_≺³_`-predecessor of `f q` to accessibility, it produces `acc` on the pair side. Given a predecessor `q'` with `q' ≺ q`, the step is pushed forward through `subrel` to a step `f q' ≺³ f q`, fed to `r`, and `go` is applied again. Hence every descending chain of pairs maps to a descending chain of graded triples, which well-foundedness of `_≺³_` forbids, so the pair order admits no infinite descent.
+The statement `Z t`{.Agda} is a null proposition, as before (`nZ`{.Agda}).
 <!--zh-->
-go 的计算规则展开可达性数据：由 `acc r` (其中 r 把 `f q` 的每个 `_≺³_` 前驱映到可达性) 在序对一侧产生 acc。给定带 `q' ≺ q` 的前驱 `q'`，先经 subrel 把该步骤推前为 `f q' ≺³ f q`，交给 r，再对结果应用 go。于是序对的每个递降链都映为带级三元组的递降链，而 `_≺³_` 的良基性禁止后者，故序对序不存在无穷递降。
+陈述 `Z t`{.Agda} 同前是零化命题 (`nZ`{.Agda})。
 <!--ja-->
-go の計算規則は到達可能性のデータを展開する。`acc r` から出発する。ここで r は `f q` の各 `_≺³_` 前駆を到達可能性へ写す。これにより対の側で acc が作られる。`q' ≺ q` を満たす前駆 `q'` が与えられると、ステップは subrel によって `f q' ≺³ f q` へと押し出され、r に渡され、そこへ再び go が適用される。したがって対の任意の降下列は級付き三つ組の降下列へ写されるが、`_≺³_` の整礎性は後者を禁じるから、対の順序に無限降下はない。
+主張 `Z t`{.Agda} は先と同様に零化命題 (`nZ`{.Agda}) である。
 <!--/-->
 
 ```agda
-    go : {q : Pair} → Acc _≺³_ (f q) → Acc _≺_ q
-    go {q} (acc r) = acc (λ q' q'≺q → go (r (f q') (subrel {q'} {q} q'≺q)))
+    Z : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫) → hProp _
+    Z t = ((q : Pair) → f q ≡ t → W≺.Acc♯ q) , isPropΠ λ _ → isPropΠ λ _ → W≺.isPropAcc♯
+    nZ : (t : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → _
+    nZ t P d g q e = W≺.nullAcc♯ q P d λ p → g p q e
 ```
+
+<!--en-->
+In the induction step, let `q`{.Agda} have image `t`{.Agda}. A pair `q'`{.Agda} below `q`{.Agda} has an image below that of `q`{.Agda} by `subrel`{.Agda}, so the induction hypothesis gives its accessibility, and `acc`{.Agda} concludes.
+<!--zh-->
+在归纳步中，设 `q`{.Agda} 的像为 `t`{.Agda}。低于 `q`{.Agda} 的有序对 `q'`{.Agda}，由 `subrel`{.Agda} 其像低于 `q`{.Agda} 的像，所以归纳假设给出它的可及性，再由 `acc`{.Agda} 得出结论。
+<!--ja-->
+帰納段階では、`q`{.Agda} の像が `t`{.Agda} であるとする。`q`{.Agda} より下の対 `q'`{.Agda} の像は、`subrel`{.Agda} により `q`{.Agda} の像より下にあるので、帰納法の仮定がその到達可能性を与え、`acc`{.Agda} が結論を出す。
+<!--/-->
+
+```agda
+    step : (t : ⟪ α ⟫ × (⟪ α ⟫ × ⟪ α ⟫)) → ((s : _) → s ≺³ t → ⟨ Z s ⟩) → ⟨ Z t ⟩
+    step t ih q e = W≺.acc λ q' r → ih (f q') (subst (f q' ≺³_) e (subrel {q'} {q} r)) q' refl
+```
+
 </div>
 </details>
 
 <!--en-->
-Opening `OnOrdinal` makes these constructions available with the ordinal and its ordinalhood proof as parameters.
+The definitions of the submodule are exported, so that later chapters use the order `ordSWO`{.Agda} of an ordinal and the Gödel order with its well-foundedness `wf≺`{.Agda} directly.
 <!--zh-->
-打开 `OnOrdinal` 后，这些构造都可通过传入序数及其序数性证明来使用。
+子模块的定义被导出，后面的章节可以直接使用序数的序 `ordSWO`{.Agda} 以及 Gödel 序及其良基性 `wf≺`{.Agda}。
 <!--ja-->
-`OnOrdinal` を開くと、順序数とその順序数性の証明を引数として、これらの構成を利用できる。
+部分モジュールの定義は再エクスポートされ、後の章は順序数の順序 `ordSWO`{.Agda} と Gödel 順序およびその整礎性 `wf≺`{.Agda} を直接使える。
 <!--/-->
 
 ```agda
@@ -757,25 +967,17 @@ open OnOrdinal public
 ```
 
 <!--en-->
-## Moving between finite ordinals and `Fin`
+## Finite indices
 
-Every member of `ω` is a numeral, but membership in `ω` is a truncated statement and yields only a mere existence of a numeral label. Inside the finite ordinal `# n` the situation is better: the proposition "this index represents `# k` with `k < n`" is an `hProp`, so excluded middle applies and least-element search returns a chosen least label. That label is the conversion `toFin : ⟪ # n ⟫ → Fin n`, and the fiber supplied by `#mono` gives the way back.
+The counting arguments that come later compare a set with the squares of finite numerals. For this the members of the numeral `# n`{.Agda} must be identified with the finite type `Fin n`{.Agda}. The module `FiniteBase`{.Agda} does that, packages a pair of elements of `Fin n`{.Agda} into a single element of `Fin (n · n)`{.Agda}, and proves a pigeonhole principle for types that contain images of finite types of every size.
 <!--zh-->
-## 在有穷序数与 `Fin` 之间转换
+## 有穷指标
 
-`ω` 的每个元素都是数码，但 `ω` 的成员关系事实是截断命题，只能给出数码标号「仅仅存在」。而在有穷序数 `# n` 内部情况更好：命题「该指标表示 `# k` 且 `k < n`」是一个 `hProp`，排中律因此适用，最小元搜索会返回一个被选出的最小标号。这个标号就是转换 `toFin : ⟪ # n ⟫ → Fin n`，而 `#mono` 提供的纤维给出返回之路。
+后面的计数论证把一个集合与有穷数码的平方作比较。为此必须把数码 `# n`{.Agda} 的元素与有穷类型 `Fin n`{.Agda} 等同起来。模块 `FiniteBase`{.Agda} 做这件事，把 `Fin n`{.Agda} 的一对元素打包成 `Fin (n · n)`{.Agda} 的单个元素，并对包含任意大小有穷类型的像的类型证明一个鸽笼原理。
 <!--ja-->
-## 有限順序数と `Fin` の間を移る
+## 有限の添字
 
-`ω` の各要素は数項であるが、`ω` の要素であることは切り捨てられた命題であり、数項のラベルが「単に存在する」ことしか与えない。有限順序数 `# n` の内部では事情が良くなる。「この添字が `k < n` なる `# k` を表す」という命題は `hProp` なので排中律が適用でき、最小要素の探索は選ばれた最小ラベルを返す。このラベルが変換 `toFin : ⟪ # n ⟫ → Fin n` であり、`#mono` の与える繊維が逆方向の道を与える。
-<!--/-->
-
-<!--en-->
-The search proposition `P` packages, for each index `m` of `# n` and each natural number `k`, the conjunction of `k < n` and the assertion that `m` represents the numeral `# k`. Its propositionhood is assembled from two facts: the order `k < n` is a proposition, and the equality of represented elements lives in a set, so its equality type is a proposition as well. Wrapping the conjunction into an `hProp` is what later licenses an application of excluded middle to it.
-<!--zh-->
-搜索命题 P 对 `# n` 的每个指标 m 和每个自然数 k，打包了 `k < n` 与「m 表示数码 `# k`」这两者的合取。它的命题性由两个事实组装而成：序关系 `k < n` 是命题，而所表示元素之间的等式生活在集合中，其等式类型因此也是命题。把这个合取包成 `hProp`，正是后面得以对它应用排中律的原因。
-<!--ja-->
-探索の命題 P は、`# n` の各添字 m と各自然数 k に対して、`k < n` と「m が数項 `# k` を表す」という主張の連言をまとめたものである。その命題性は二つの事実から組み立てられる。順序 `k < n` が命題であることと、表された要素の等式が集合の中に住んでおり、その等式型も命題であることである。この連言を `hProp` に包むことが、後で排中律を適用できる根拠になる。
+後の数え上げの議論は、集合を有限の数項の平方と比べる。そのためには、数項 `# n`{.Agda} の成員を有限型 `Fin n`{.Agda} と同一視しなければならない。モジュール `FiniteBase`{.Agda} はそれを行い、`Fin n`{.Agda} の要素の対を `Fin (n · n)`{.Agda} の一つの要素にまとめ、あらゆる大きさの有限型の像を含む型に対する鳩の巣原理を証明する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -786,128 +988,110 @@ module FiniteBase where
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  P : (n : ℕ) (m : ⟪ # n ⟫) → ℕ → hProp (ℓ-suc ℓ)
-  P n m k = ((k < n) × (⟪ # n ⟫↪ m ≡ # k))
-          , isProp× isProp≤ (isSetS (⟪ # n ⟫↪ m) (# k))
-
-  ω-mem→numeral : (β : S) → ⟨ β ∈ˢ ω ⟩ → ∥ Σ[ n ∶ ℕ ] (β ≡ # n) ∥₁
-```
-
 <!--en-->
-Membership of `β` in `ω` itself only says that β is a numeral in the truncated sense: the specification of `ω` delivers a truncated pair of a lifted natural number and an approximation certificate. The helper `hit` refines this data into a path: the approximation `β ≈ˢ numeralV n` composed with `numeralV≡# n` yields `β ≡ # n`. The result stays inside `∥_∥₁`, so this theorem gives a mere existence of a numeral label and not a chosen one; a witness would require eliminating the truncation into a non-propositional target.
+**Lemma** (`ω-mem→numeral`{.Agda}) A member of `ω`{.Agda} is merely a numeral. This is the elimination `ω→`{.Agda} of `ω`{.Agda}.
 <!--zh-->
-β 属于 `ω` 本身只以截断的方式说 β 是一个数码：`ω` 的刻画给出一个提升自然数与近似证书的截断序对。辅助函数 hit 把这份数据精化为一条路径：近似 `β ≈ˢ numeralV n` 与 `numeralV≡# n` 复合得到 `β ≡ # n`。结果保持在 `∥_∥₁` 之内，所以该定理给出数码标号的仅仅存在而非被选出的标号；要得到见证就需要把截断消入非命题性目标。
+**引理** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} 的元素仅仅是一个数码。这是 `ω`{.Agda} 的消去 `ω→`{.Agda}。
 <!--ja-->
-β が `ω` に属することそのものは、β が数項であることを切り捨てられた形でしか言わない。`ω` の仕様は、持ち上げられた自然数と近似の証明書の切り捨てられた対を与える。補助関数 hit はこのデータを経路へと精製し、近似 `β ≈ˢ numeralV n` と `numeralV≡# n` の合成から `β ≡ # n` を得る。結果は `∥_∥₁` の中に留まるので、この定理が与えるのは数項ラベルの単なる存在であり、選ばれたラベルではない。証人を得るには切り捨てを非命題的な対象へ消去する必要がある。
+**補題** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} の成員は単に数項である。これは `ω`{.Agda} の除去 `ω→`{.Agda} である。
 <!--/-->
 
 ```agda
-  ω-mem→numeral β β∈ω = map₁ hit (subst ⟨_⟩ (ω-specV β) β∈ω)
-    where
-    hit : Σ[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] ⟨ β ≈ˢ numeralV (lower n) ⟩
-        → Σ[ n ∶ ℕ ] (β ≡ # n)
-    hit (n , p) = lower n , p ∙ numeralV≡# (lower n)
+  ω-mem→numeral : (β : S) → β ∈ᵗ ω → ∥ Σ[ n ∶ ℕ ] (β ≡ # n) ∥♯[ ℓ ]
+  ω-mem→numeral β = ω→
 ```
 
 <!--en-->
-For an index of the finite ordinal `# n` there is a concrete inhabitant to start from: the membership of the represented element in `⟪ # n ⟫` implies, via `∈#-elim`, that some `k < n` satisfies `P`. This is an external identification of a small presentation with `Fin n`, so feeding the truncated witness to `HostLeast.leastOf natOrder lem` deliberately uses the host-only search. It turns mere existence into a chosen least pair `s`. Its first component is the label `k` and the first component of its certificate is the bound `k < n`, which is exactly the data `Fin n` packages.
+**Construction** (`fromFin`{.Agda}) The numeral `# n`{.Agda} has the members `# k`{.Agda} for `k < n`{.Agda}, by `#mono`{.Agda}. The membership of `# k`{.Agda} in `# n`{.Agda} gives an index of the presentation `⟪ # n ⟫`{.Agda} without any truncation (`∈-asFiber`{.Agda}). So an element of `Fin n`{.Agda} determines an index.
 <!--zh-->
-对有穷序数 `# n` 的指标，存在具体的出发点：所表示元素属于 `⟪ # n ⟫` 这一事实经 `∈#-elim` 蕴含某个 `k < n` 满足 P。这里构造的是小呈现与 `Fin n` 之间的外围同一，因此把截断见证交给 `HostLeast.leastOf natOrder lem` 是有意使用纯宿主搜索。它把仅仅存在转化为被选出的最小序对 s。其第一分量是标号 k，其证书的第一分量是界 `k < n`，而这正是 `Fin n` 打包的数据。
+**构造** (`fromFin`{.Agda}) 数码 `# n`{.Agda} 有成员 `# k`{.Agda} (`k < n`{.Agda})，这是 `#mono`{.Agda}。`# k`{.Agda} 属于 `# n`{.Agda} 的成员关系给出呈现 `⟪ # n ⟫`{.Agda} 的一个指标，而不需要任何截断 (`∈-asFiber`{.Agda})。于是 `Fin n`{.Agda} 的每个元素都决定一个指标。
 <!--ja-->
-有限順序数 `# n` の添字には具体的な出発点がある。表された要素が `⟪ # n ⟫` に属するという事実は、`∈#-elim` を通じて、`k < n` なる k が P を満たすことを含意する。ここで作るのは小さな表示と `Fin n` の外的な同一視なので、この切り捨てられた証人を `HostLeast.leastOf natOrder lem` に渡すことは、意図的にホスト専用探索を使うことである。単なる存在は選ばれた最小の対 s に変わる。その第一成分がラベル k であり、証明書の第一成分が上界 `k < n` で、これこそ `Fin n` がまとめたデータである。
-<!--/-->
-
-```agda
-  toFin : (n : ℕ) → ⟪ # n ⟫ → FB.Fin n
-  toFin n m = k , k<n
-    where
-    s = HostLeast.leastOf natOrder lem (P n m)
-      (∈#-elim n (⟪ # n ⟫↪ m) (member (# n) m))
-    k : ℕ
-```
-
-<!--en-->
-The specification of `toFin` says more than the type bound: the least label `k` satisfies the full second conjunct of `P`, namely that the index `m` represents `# k`. This is the second component of the certificate returned by the least-element search, and it is the path that the injectivity proof below will consume.
-<!--zh-->
-toFin 的刻画比类型上的界说得更多：最小标号 k 满足 P 的完整的第二个合取支，即指标 m 表示 `# k`。这是最小元搜索返回证书的第二个分量，也是下面单射性证明要消费的那条路径。
-<!--ja-->
-toFin の仕様は型の上界よりも多くを言う。最小ラベル k は P の第二の連言支、すなわち添字 m が `# k` を表すという部分を満たすのである。これは最小要素の探索が返す証明書の第二成分であり、下の単射性の証明が消費する経路そのものである。
-<!--/-->
-
-```agda
-    k = s .fst
-    k<n : k < n
-    k<n = ((s .snd) .fst) .fst
-
-  toFin-spec : (n : ℕ) (m : ⟪ # n ⟫) → ⟪ # n ⟫↪ m ≡ # ((toFin n m) .fst)
-  toFin-spec n m = ((s .snd) .fst) .snd
-```
-
-<!--en-->
-Injectivity of `toFin` follows by transporting the two specification paths along the assumed equality of labels. If `toFin n m₁` and `toFin n m₂` agree, their first components agree, so `# ((toFin n m₁) .fst)` and `# ((toFin n m₂) .fst)` are connected by a path; concatenating with the two specifications gives a path between the represented elements, and `↪-inj` reflects equality of represented elements back to equality of indices, as it did for the ordinal order.
-<!--zh-->
-toFin 的单射性沿标号相等的假设搬运两条刻画路径而得。若 `toFin n m₁` 与 `toFin n m₂` 相等，则其第一分量相等，于是 `# ((toFin n m₁) .fst)` 与 `# ((toFin n m₂) .fst)` 之间有路径；与两条刻画拼接便得到所表示元素之间的路径，而 `↪-inj` 把所表示元素的相等反射回指标的相等，正如序数序处那样。
-<!--ja-->
-toFin の単射性は、ラベルの一致という仮定に沿って二つの仕様の経路を輸送することで従う。`toFin n m₁` と `toFin n m₂` が一致すればその第一成分は一致し、したがって `# ((toFin n m₁) .fst)` と `# ((toFin n m₂) .fst)` の間に経路がある。二つの仕様と連結すれば表された要素の間の経路が得られ、`↪-inj` が順序数の順序のときと同様に、表された要素の一致を添字の一致へと反映する。
-<!--/-->
-
-```agda
-    where
-    s = HostLeast.leastOf natOrder lem (P n m)
-      (∈#-elim n (⟪ # n ⟫↪ m) (member (# n) m))
-
-  toFin-inj : (n : ℕ) (m₁ m₂ : ⟪ # n ⟫) → toFin n m₁ ≡ toFin n m₂ → m₁ ≡ m₂
-  toFin-inj n m₁ m₂ e = ↪-inj {a = # n}
-    (toFin-spec n m₁ ∙ cong (λ k → # k) (cong (λ p → p .fst) e) ∙ sym (toFin-spec n m₂))
-```
-
-<!--en-->
-The reverse direction starts from `#mono`, which witnesses that `# k` is a member of `# n` whenever `k < n`. Since the index type `⟪ # n ⟫` presents the members of `# n`, that membership comes with a fiber: an index whose represented element is `# k`, together with a certificate of exactly the shape that `fromFin-spec` records. So `fromFin n (k , k<n)` is the first component of this fiber, chosen by the presentation rather than by least search.
-<!--zh-->
-反方向从 `#mono` 出发：只要 `k < n`，它就见证 `# k` 是 `# n` 的元素。由于指标类型 `⟪ # n ⟫` 呈现 `# n` 的元素，这个成员关系事实附带一个纤维：一个所表示元素为 `# k` 的指标，连同恰为 fromFin-spec 所记录形状的证书。于是 `fromFin n (k , k<n)` 就是这个纤维的第一分量，由呈现方式选定，而非由最小元搜索选定。
-<!--ja-->
-逆方向は `#mono` から始まる。`k < n` ならば `# k` が `# n` の要素であることを `#mono` が証明する。添字型 `⟪ # n ⟫` は `# n` の要素を提示するので、この所属には繊維が付随する。すなわち、表された要素が `# k` である添字と、fromFin-spec が記録するのとまったく同じ形の証明書である。したがって `fromFin n (k , k<n)` はこの繊維の第一成分であり、最小探索ではなく提示の仕方によって選ばれる。
+**構成** (`fromFin`{.Agda}) 数項 `# n`{.Agda} は `k < n`{.Agda} となる `# k`{.Agda} を成員にもつ (`#mono`{.Agda})。`# k`{.Agda} が `# n`{.Agda} に属することから、切り詰めなしに提示 `⟪ # n ⟫`{.Agda} の添字が得られる (`∈-asFiber`{.Agda})。こうして `Fin n`{.Agda} の各要素が添字を一つ決める。
 <!--/-->
 
 ```agda
   fromFin : (n : ℕ) → FB.Fin n → ⟪ # n ⟫
-  fromFin n (k , k<n) = fiber (# n) (#mono k n k<n) .fst
-
-  fromFin-spec : (n : ℕ) (i : FB.Fin n) → ⟪ # n ⟫↪ (fromFin n i) ≡ # (i .fst)
-  fromFin-spec n (k , k<n) = fiber (# n) (#mono k n k<n) .snd
-
-  fromFin-inj : (n : ℕ) (i₁ i₂ : FB.Fin n) → fromFin n i₁ ≡ fromFin n i₂ → i₁ ≡ i₂
+  fromFin n (k , k<n) = ∈-asFiber (#mono k n k<n) .fst
 ```
 
 <!--en-->
-Injectivity of `fromFin` uses that `Fin n` is a subtype: its second components are bounded naturals, a proposition-valued family, so an equality of pairs reduces to an equality of first components. The path between represented elements obtained from the two specifications and `e` is converted by `#-inj′` into a path of natural numbers, and `Σ≡Prop` lifts that to a path in `Fin n`. The section then introduces `factor`, defined as the forward direction of the standard equivalence `factorEquiv : Fin n × Fin n ≃ Fin (n · n)`, which enumerates pairs of positions by a single position.
+**Lemma** (`fromFin-spec`{.Agda}) The index `fromFin n i`{.Agda} names the numeral `# k`{.Agda}, where `k`{.Agda} is the number of `i`{.Agda}. This is the second component of `∈-asFiber`{.Agda}.
 <!--zh-->
-fromFin 的单射性利用了 `Fin n` 是子类型这一事实：其第二分量是有界自然数，一个取命题值的族，于是序对的相等可归约为第一分量的相等。由两条刻画与 e 得到的所表示元素之间的路径经 `#-inj′` 转换为自然数之间的路径，`Σ≡Prop` 再把它提升为 `Fin n` 中的路径。本节随后引入 factor，定义为标准等价 `factorEquiv : Fin n × Fin n ≃ Fin (n · n)` 的正向部分，它用单个位置枚举位置对。
+**引理** (`fromFin-spec`{.Agda}) 指标 `fromFin n i`{.Agda} 命名数码 `# k`{.Agda}，其中 `k`{.Agda} 是 `i`{.Agda} 的数。这是 `∈-asFiber`{.Agda} 的第二个分量。
 <!--ja-->
-fromFin の単射性は、`Fin n` が部分型であることを用いる。その第二成分は有界な自然数、つまり命題値の族なので、対の一致は第一成分の一致に帰着する。二つの仕様と e から得た、表された要素の間の経路は `#-inj′` によって自然数の間の経路に変換され、`Σ≡Prop` がそれを `Fin n` の経路へ持ち上げる。続いてこの節は factor を導入する。これは標準的な同値 `factorEquiv : Fin n × Fin n ≃ Fin (n · n)` の順方向であり、位置の対を一つの位置で数え上げる。
+**補題** (`fromFin-spec`{.Agda}) 添字 `fromFin n i`{.Agda} は数項 `# k`{.Agda} を名指す。ここで `k`{.Agda} は `i`{.Agda} の数である。これは `∈-asFiber`{.Agda} の第二成分である。
 <!--/-->
 
 ```agda
+  fromFin-spec : (n : ℕ) (i : FB.Fin n) → ⟪ # n ⟫↪ (fromFin n i) ≡ # (i .fst)
+  fromFin-spec n (k , k<n) = ∈-asFiber (#mono k n k<n) .snd
+```
+
+<!--en-->
+**Lemma** (`fromFin-inj`{.Agda}) The map is injective. Equal indices name equal numerals, so by the injectivity of numerals `#-inj′`{.Agda} the numbers are equal. Two elements of `Fin n`{.Agda} with equal numbers are equal, since `≤`{.Agda} is a proposition (`Σ≡Prop`{.Agda} and `isProp≤`{.Agda}).
+<!--zh-->
+**引理** (`fromFin-inj`{.Agda}) 这个映射是单射。相等的指标命名相等的数码，所以由数码的单射性 `#-inj′`{.Agda}，两个数相等。`Fin n`{.Agda} 的两个元素，数相等则相等，因为 `≤`{.Agda} 是命题 (`Σ≡Prop`{.Agda} 与 `isProp≤`{.Agda})。
+<!--ja-->
+**補題** (`fromFin-inj`{.Agda}) この写像は単射である。等しい添字は等しい数項を名指すので、数項の単射性 `#-inj′`{.Agda} により数が等しい。`≤`{.Agda} は命題なので、数が等しい `Fin n`{.Agda} の二つの要素は等しい (`Σ≡Prop`{.Agda} と `isProp≤`{.Agda})。
+<!--/-->
+
+```agda
+  fromFin-inj : (n : ℕ) (i₁ i₂ : FB.Fin n) → fromFin n i₁ ≡ fromFin n i₂ → i₁ ≡ i₂
   fromFin-inj n i₁ i₂ e = Σ≡Prop (λ _ → isProp≤)
     (#-inj′ (sym (fromFin-spec n i₁) ∙ cong (⟪ # n ⟫↪) e ∙ fromFin-spec n i₂))
-
-  factor : (n : ℕ) → FB.Fin n × FB.Fin n → FB.Fin (n · n)
-  factor n = equivFun (factorEquiv {n = n} {m = n})
-
-  factor-inj : (n : ℕ) (x y : FB.Fin n × FB.Fin n)
 ```
 
 <!--en-->
-Because `factor` is an equivalence and not merely a function, its injectivity needs no new case analysis: if `factor n x` and `factor n y` agree, applying the inverse and using the round-trip law `retEq` on each side returns `x` and `y` themselves. The proof is the concatenation of `sym (retEq ...) x`, the transported equality, and `retEq ... y`. This is the pattern noted earlier: a map shaped like an inverse is not an inverse until the round-trip laws are supplied, and here the library's equivalence supplies them.
+**Lemma** (`fromFin-onto`{.Agda}) Every index is merely in the image. The element named by an index belongs to `# n`{.Agda}, and `∈#-elim`{.Agda} says that it is merely `# k`{.Agda} for some `k < n`{.Agda}. The goal is a sheaf existential, so `map♯`{.Agda} applies the function `hit`{.Agda} below.
 <!--zh-->
-由于 factor 是等价而不只是函数，其单射性无需新的情形分析：若 `factor n x` 与 `factor n y` 相等，对两侧应用逆映射并使用往返定律 retEq，便回到 x 与 y 自身。证明就是 `sym (retEq ...) x`、被搬运的等式与 `retEq ... y` 的拼接。这正是前面指出的模式：形如逆映射的映射在往返律补齐之前还不是逆映射，而这里由库中的等价提供了往返律。
+**引理** (`fromFin-onto`{.Agda}) 每个指标都仅仅在像中。指标所命名的元素属于 `# n`{.Agda}，由 `∈#-elim`{.Agda}，它仅仅是某个 `k < n`{.Agda} 的 `# k`{.Agda}。目标是层化存在量化，所以 `map♯`{.Agda} 应用下面的函数 `hit`{.Agda}。
 <!--ja-->
-factor は単なる関数ではなく同値であるため、その単射性に新しい場合分けは不要である。`factor n x` と `factor n y` が一致すれば、両側に逆写像を適用し往復則 retEq を使えば、x と y そのものに戻る。証明は `sym (retEq ...) x`、輸送された等式、`retEq ... y` の連結である。これは先に指摘したパターン、つまり逆の形をした写像は往復則が供給されるまでは逆ではない、ということの実例で、ここではライブラリの同値が往復則を供給する。
+**補題** (`fromFin-onto`{.Agda}) どの添字も単に像に入る。添字が名指す要素は `# n`{.Agda} に属し、`∈#-elim`{.Agda} により、それはある `k < n`{.Agda} について単に `# k`{.Agda} である。目標は層化存在量化なので、`map♯`{.Agda} が下の関数 `hit`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-             → factor n x ≡ factor n y → x ≡ y
+  fromFin-onto : (n : ℕ) (m : ⟪ # n ⟫) → ∥ Σ[ i ∶ FB.Fin n ] (fromFin n i ≡ m) ∥♯[ ℓ ]
+  fromFin-onto n m = map♯ hit (∈#-elim n (⟪ # n ⟫↪ m) (member (# n) m))
+    where
+```
+
+<!--en-->
+Given such a `k`{.Agda}, the index named by `fromFin n`{.Agda} at `k`{.Agda} and the original index name the same numeral, so they are equal by the injectivity `↪-inj`{.Agda} of the naming function.
+<!--zh-->
+给定这样的 `k`{.Agda}，`fromFin n`{.Agda} 在 `k`{.Agda} 处的指标与原来的指标命名同一个数码，所以由命名函数的单射性 `↪-inj`{.Agda} 它们相等。
+<!--ja-->
+そのような `k`{.Agda} が与えられたとき、`fromFin n`{.Agda} の `k`{.Agda} における添字と元の添字は同じ数項を名指すので、名指しの関数の単射性 `↪-inj`{.Agda} により等しい。
+<!--/-->
+
+```agda
+    hit : Σ[ k ∶ ℕ ] ((k < n) × (⟪ # n ⟫↪ m ≡ # k)) → Σ[ i ∶ FB.Fin n ] (fromFin n i ≡ m)
+    hit t = (t .fst , t .snd .fst)
+          , ↪-inj {v = # n} (fromFin-spec n (t .fst , t .snd .fst) ∙ sym (t .snd .snd))
+```
+
+<!--en-->
+**Construction** (`factor`{.Agda}) A pair of elements of `Fin n`{.Agda} is one element of `Fin (n · n)`{.Agda}, by the equivalence `factorEquiv`{.Agda} of the library.
+<!--zh-->
+**构造** (`factor`{.Agda}) `Fin n`{.Agda} 的一对元素就是 `Fin (n · n)`{.Agda} 的一个元素，这是库中的等价 `factorEquiv`{.Agda}。
+<!--ja-->
+**構成** (`factor`{.Agda}) `Fin n`{.Agda} の要素の対は `Fin (n · n)`{.Agda} の一つの要素であり、ライブラリの同値 `factorEquiv`{.Agda} による。
+<!--/-->
+
+```agda
+  factor : (n : ℕ) → FB.Fin n × FB.Fin n → FB.Fin (n · n)
+  factor n = equivFun (factorEquiv {n = n} {m = n})
+```
+
+<!--en-->
+**Lemma** (`factor-inj`{.Agda}) The map `factor`{.Agda} is injective. If `factor n x`{.Agda} equals `factor n y`{.Agda}, the round-trip law `retEq`{.Agda} of the equivalence returns `x`{.Agda} and `y`{.Agda} from their images, and the path composes through the equation of the images.
+<!--zh-->
+**引理** (`factor-inj`{.Agda}) 映射 `factor`{.Agda} 是单射。若 `factor n x`{.Agda} 等于 `factor n y`{.Agda}，则等价的[往返律]{.term-ref #round-trip-law} `retEq`{.Agda} 从它们的像得回 `x`{.Agda} 与 `y`{.Agda}，路径经由像的等式复合。
+<!--ja-->
+**補題** (`factor-inj`{.Agda}) 写像 `factor`{.Agda} は単射である。`factor n x`{.Agda} が `factor n y`{.Agda} に等しければ、同値の[往復則]{.term-ref #round-trip-law} `retEq`{.Agda} が像から `x`{.Agda} と `y`{.Agda} を取り戻し、パスは像の等式を経由して合成される。
+<!--/-->
+
+```agda
+  factor-inj : (n : ℕ) (x y : FB.Fin n × FB.Fin n) → factor n x ≡ factor n y → x ≡ y
   factor-inj n x y e =
     sym (retEq (factorEquiv {n = n} {m = n}) x)
       ∙ cong (invEq (factorEquiv {n = n} {m = n})) e
@@ -915,11 +1099,11 @@ factor は単なる関数ではなく同値であるため、その単射性に�
 ```
 
 <!--en-->
-The pigeonhole statement is the finite core of the later contradiction: no function `Fin (suc n) → Fin n` can be injective. The library result `pigeonhole`, applied with the reflexivity witness `≤-refl {m = suc n}`, produces two positions `i` and `j` together with a certificate that they are distinct yet `f i ≡ f j`; composing the injectivity hypothesis with that equality yields an element of the empty type.
+**Lemma** (`no-inj-Fin`{.Agda}) No function from `Fin (suc n)`{.Agda} to `Fin n`{.Agda} is injective. This is the pigeonhole principle. The proof applies an injective `f`{.Agda} to the two arguments that the library theorem `pigeonhole`{.Agda} provides.
 <!--zh-->
-鸽笼命题是后面矛盾的有限内核：不存在单射的函数 `Fin (suc n) → Fin n`。库中的结果 pigeonhole 以自反性见证 `≤-refl {m = suc n}` 应用于 f，产出两个位置 i 与 j，连同「它们不同而 `f i ≡ f j`」的证书；把单射性假设与该等式复合，便得到空类型的元素。
+**引理** (`no-inj-Fin`{.Agda}) 从 `Fin (suc n)`{.Agda} 到 `Fin n`{.Agda} 的函数都不是单射。这就是鸽笼原理。证明把单射 `f`{.Agda} 应用于库中的定理 `pigeonhole`{.Agda} 所提供的两个自变元。
 <!--ja-->
-鳩の巣の命題は、後の矛盾の有限の中核である。関数 `Fin (suc n) → Fin n` は単射になりえない。ライブラリの結果 pigeonhole を反射性の証明 `≤-refl {m = suc n}` とともに f に適用すると、相異なるのに `f i ≡ f j` を満たす二つの位置 i と j とその証明書が得られ、単射性の仮定をその等式と合成すれば空の型の要素が得られる。
+**補題** (`no-inj-Fin`{.Agda}) `Fin (suc n)`{.Agda} から `Fin n`{.Agda} への関数は単射でない。これが鳩の巣原理である。証明は、単射な `f`{.Agda} を、ライブラリの定理 `pigeonhole`{.Agda} が与える二つの引数に適用する。
 <!--/-->
 
 ```agda
@@ -927,158 +1111,256 @@ The pigeonhole statement is the finite core of the later contradiction: no funct
              → ((x y : FB.Fin (suc n)) → f x ≡ f y → x ≡ y) → ⊥₀
   no-inj-Fin n f finj = i#j (finj i j feq)
     where
-    i = (pigeonhole (≤-refl {m = suc n}) f) .fst
 ```
 
 <!--en-->
-The unpacking separates the pigeonhole certificate into the parts the final line needs: `i` and `j` are the two colliding positions, `i#j` is their distinctness, and `feq` is the equality of their images. The computation `i#j (finj i j feq)` then applies the injectivity hypothesis to obtain `i ≡ j` and feeds it to the distinctness, producing the contradiction.
+Applied to `f`{.Agda}, the theorem `pigeonhole`{.Agda} returns two arguments `i`{.Agda} and `j`{.Agda}, and a proof `prf`{.Agda} that they are different and have the same value.
 <!--zh-->
-这里的拆解把鸽笼证书分成末行所需的各部分：i 与 j 是两个碰撞位置，i#j 是它们的相异性，feq 是其像的等式。于是计算 `i#j (finj i j feq)` 把单射性假设应用于得到 `i ≡ j`，再交给相异性，产生矛盾。
+把定理 `pigeonhole`{.Agda} 应用于 `f`{.Agda}，得到两个自变元 `i`{.Agda} 与 `j`{.Agda}，以及证明 `prf`{.Agda}：它们不同，而值相同。
 <!--ja-->
-この展開は、鳩の巣の証明書を最終行で必要な部分に分ける。i と j は衝突する二つの位置、i#j はその相異性、feq は像の一致である。計算 `i#j (finj i j feq)` は単射性の仮定から `i ≡ j` を得て、それを相異性に渡して矛盾を生み出す。
+定理 `pigeonhole`{.Agda} を `f`{.Agda} に適用すると、二つの引数 `i`{.Agda} と `j`{.Agda}、そしてそれらが異なり同じ値をとるという証明 `prf`{.Agda} が得られる。
 <!--/-->
 
 ```agda
+    i = (pigeonhole (≤-refl {m = suc n}) f) .fst
     j = ((pigeonhole (≤-refl {m = suc n}) f) .snd) .fst
     prf = ((pigeonhole (≤-refl {m = suc n}) f) .snd) .snd
     i#j = prf .fst
+```
+
+<!--en-->
+The equality of the two values is the second component of `prf`{.Agda}. If `f`{.Agda} were injective, it would make `i`{.Agda} and `j`{.Agda} equal, contradicting their difference.
+<!--zh-->
+两个值相等是 `prf`{.Agda} 的第二个分量。若 `f`{.Agda} 是单射，它就会使 `i`{.Agda} 与 `j`{.Agda} 相等，与它们不同矛盾。
+<!--ja-->
+二つの値が等しいことは `prf`{.Agda} の第二成分である。`f`{.Agda} が単射なら、それは `i`{.Agda} と `j`{.Agda} を等しくし、それらが異なることに反する。
+<!--/-->
+
+```agda
     feq : f i ≡ f j
     feq = prf .snd
 ```
 
 <!--en-->
-The final block abstracts away from omega. It is parameterized by a family `E : ℕ → Type ℓ` together with an injective encoder `toFinE : E n → Fin n` and an injective decoder `fromFinE : Fin n → E n`. Note what is and is not assumed: each direction comes with its own injectivity proof, but the two are not required to be mutually inverse, and no equivalence between `E n` and `Fin n` is claimed. Only the two injectivities enter the argument.
+**Lemma** (`finChoice`{.Agda}) If every `k < N`{.Agda} has a merely inhabited type `B k p`{.Agda}, then merely there is a function that chooses an element of `B k p`{.Agda} for all `k < N`{.Agda} at once. No choice principle is assumed. The sheaf existential can be opened, one bound at a time, because the claim is again a sheaf existential. The proof is by induction on `N`{.Agda}. For `N`{.Agda} equal to zero there is nothing to choose, since no `k`{.Agda} is below zero.
 <!--zh-->
-最后的模块从 ω 中抽象出来。它由族 `E : ℕ → Type ℓ` 参数化，并带有单射的编码器 `toFinE : E n → Fin n` 与单射的解码器 `fromFinE : Fin n → E n`。注意假设了什么、没有假设什么：每个方向各自带有自己的单射性证明，但不要求两者互逆，也不声称 `E n` 与 `Fin n` 之间存在等价。进入论证的只有这两个单射性。
+**引理** (`finChoice`{.Agda}) 若每个 `k < N`{.Agda} 的类型 `B k p`{.Agda} 都仅仅有居民，则仅仅存在一个函数，对所有 `k < N`{.Agda} 同时选取 `B k p`{.Agda} 的一个元素。这里没有假设任何选择原理。层化存在量化可以一个界一个界地打开，因为结论仍是层化存在量化。证明对 `N`{.Agda} 归纳。`N`{.Agda} 为零时无需选取，因为没有 `k`{.Agda} 小于零。
 <!--ja-->
-最後のブロックは ω から抽象化する。これは族 `E : ℕ → Type ℓ` でパラメータ化され、単射な符号器 `toFinE : E n → Fin n` と単射な復号器 `fromFinE : Fin n → E n` を伴う。何が仮定され、何が仮定されないかに注意してほしい。各方向はそれぞれ自身の単射性の証明を伴うが、両者が互いに逆であることは要求されず、`E n` と `Fin n` の間の同値も主張されない。議論に入るのはこの二つの単射性だけである。
+**補題** (`finChoice`{.Agda}) すべての `k < N`{.Agda} について型 `B k p`{.Agda} が単に居住されているなら、すべての `k < N`{.Agda} について同時に `B k p`{.Agda} の要素を選ぶ関数が単に存在する。選択原理は仮定しない。主張もまた層化存在量化なので、層化存在量化は一つずつ開ける。証明は `N`{.Agda} に関する帰納法による。`N`{.Agda} が零のときは、零より小さい `k`{.Agda} がないので、選ぶものがない。
+<!--/-->
+
+```agda
+  finChoice : ∀ {ℓb} (N : ℕ) (B : (k : ℕ) → k < N → Type ℓb)
+            → ((k : ℕ) (p : k < N) → ∥ B k p ∥♯[ ℓ ])
+            → ∥ ((k : ℕ) (p : k < N) → B k p) ∥♯[ ℓ ]
+  finChoice zero    B h = ∣ (λ k p → ⊥₀-rec (¬-<-zero p)) ∣♯
+```
+
+<!--en-->
+For `suc N`{.Agda}, the induction hypothesis chooses for all `k < N`{.Agda}, and the hypothesis at `N`{.Agda} supplies an element for the top. Their combination `combine`{.Agda} is a choice for all `k < suc N`{.Agda}, under the sheaf existentials that `bind♯`{.Agda} and `map♯`{.Agda} pass over.
+<!--zh-->
+对 `suc N`{.Agda}，归纳假设对所有 `k < N`{.Agda} 选取，`N`{.Agda} 处的假设为最顶端提供一个元素。它们的组合 `combine`{.Agda} 就是对所有 `k < suc N`{.Agda} 的选取，位于 `bind♯`{.Agda} 与 `map♯`{.Agda} 所穿过的层化存在量化之下。
+<!--ja-->
+`suc N`{.Agda} については、帰納法の仮定がすべての `k < N`{.Agda} について選び、`N`{.Agda} での仮定が最上段の要素を与える。それらの組み合わせ `combine`{.Agda} が、`bind♯`{.Agda} と `map♯`{.Agda} が通す層化存在量化の下で、すべての `k < suc N`{.Agda} についての選択になる。
+<!--/-->
+
+```agda
+  finChoice (suc N) B h =
+    bind♯ (finChoice N (λ k p → B k (≤-suc p)) (λ k p → h k (≤-suc p))) λ g →
+      map♯ (combine g) (h N ≤-refl)
+    where
+```
+
+<!--en-->
+The function `combine`{.Agda} takes a choice below `N`{.Agda} and an element for the top. Its type quantifies over all `k < suc N`{.Agda}.
+<!--zh-->
+函数 `combine`{.Agda} 接收一个 `N`{.Agda} 以下的选取和最顶端的一个元素。它的类型对所有 `k < suc N`{.Agda} 量化。
+<!--ja-->
+関数 `combine`{.Agda} は、`N`{.Agda} 未満の選択と最上段の要素を受け取る。その型はすべての `k < suc N`{.Agda} にわたる。
+<!--/-->
+
+```agda
+    combine : ((k : ℕ) (p : k < N) → B k (≤-suc p)) → B N ≤-refl
+            → (k : ℕ) (p : k < suc N) → B k p
+```
+
+<!--en-->
+The definition splits `k < suc N`{.Agda} by `<-split`{.Agda}, into `k < N`{.Agda} and `k`{.Agda} equal to `N`{.Agda}. In the first case we use the choice below `N`{.Agda}, with the proof of the bound adjusted, which does not matter since `≤`{.Agda} is a proposition. In the second case we transport the element for the top along the equation.
+<!--zh-->
+定义由 `<-split`{.Agda} 把 `k < suc N`{.Agda} 分成 `k < N`{.Agda} 与 `k`{.Agda} 等于 `N`{.Agda}。第一种情形用 `N`{.Agda} 以下的选取，界的证明作相应调整，这无关紧要，因为 `≤`{.Agda} 是命题。第二种情形把最顶端的元素沿等式传输。
+<!--ja-->
+定義は `<-split`{.Agda} により `k < suc N`{.Agda} を `k < N`{.Agda} と `k`{.Agda} が `N`{.Agda} に等しい場合に分ける。前者では `N`{.Agda} 未満の選択を、上限の証明を調整して使う。`≤`{.Agda} は命題なのでこれは問題にならない。後者では最上段の要素を等式に沿って輸送する。
+<!--/-->
+
+```agda
+    combine g top k p = ⊎-rec
+      (λ q → subst (B k) (isProp≤ _ _) (g k q))
+      (λ e → subst (λ (kp : Σ[ k ∶ ℕ ] (k < suc N)) → B (kp .fst) (kp .snd))
+                   (Σ≡Prop (λ _ → isProp≤) (sym e)) top)
+      (<-split p)
+```
+
+<!--en-->
+The pigeonhole argument is abstract. It needs only a family of types `E n`{.Agda} with a numbering `fromFinE`{.Agda} by `Fin n`{.Agda} that is injective and merely surjective. The concrete case is the presentation `⟪ # n ⟫`{.Agda} with the numbering `fromFin`{.Agda}, and the abstraction lets later chapters use other families with the same properties.
+<!--zh-->
+鸽笼论证是抽象的。它只需要一族类型 `E n`{.Agda}，以及由 `Fin n`{.Agda} 到它的编号 `fromFinE`{.Agda}，这个编号是单射且仅仅是满射。具体的情形是呈现 `⟪ # n ⟫`{.Agda} 连同编号 `fromFin`{.Agda}；抽象使后面的章节可以用具有同样性质的其他族。
+<!--ja-->
+鳩の巣の議論は抽象的である。必要なのは、型の族 `E n`{.Agda} と、`Fin n`{.Agda} による番号づけ `fromFinE`{.Agda} で、それが単射であり単に全射であることだけである。具体的な場合は提示 `⟪ # n ⟫`{.Agda} と番号づけ `fromFin`{.Agda} であり、抽象化により、後の章は同じ性質をもつ他の族も使える。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
   module AbstractChase (E : ℕ → Type ℓ)
-                       (toFinE : (n : ℕ) → E n → FB.Fin n)
-                       (toFinE-inj : (n : ℕ) (m₁ m₂ : E n) → toFinE n m₁ ≡ toFinE n m₂ → m₁ ≡ m₂)
                        (fromFinE : (n : ℕ) → FB.Fin n → E n)
-                       (fromFinE-inj : (n : ℕ) (i₁ i₂ : FB.Fin n) → fromFinE n i₁ ≡ fromFinE n i₂ → i₁ ≡ i₂) where
+                       (fromFinE-inj : (n : ℕ) (i₁ i₂ : FB.Fin n) → fromFinE n i₁ ≡ fromFinE n i₂ → i₁ ≡ i₂)
+                       (fromFinE-onto : (n : ℕ) (m : E n) → ∥ Σ[ i ∶ FB.Fin n ] (fromFinE n i ≡ m) ∥♯[ ℓ ])
+                       where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-Inside this setup, the inner module `NoInj` fixes a type `A` that receives an injection `into m` from every `E m`, itself injective at each level. Its theorem `no-inj` says that no injection `A → E n × E n` can exist for any `n`: the reduction is immediate, because the displayed proof simply hands the constructed finite function `g` to `no-inj-Fin (n · n)` together with its injectivity. All the work lies in defining `g` and proving `g-inj`.
+The submodule `NoInj`{.Agda} takes a type `A`{.Agda} with an injection `into m`{.Agda} of `E m`{.Agda} into `A`{.Agda} for every size `m`{.Agda}.
 <!--zh-->
-在此设定内，内层模块 NoInj 固定一个类型 A，它从每个 `E m` 接收单射 `into m`，且该单射在每个层级上都是单的。其定理 no-inj 说：对任意 n，不存在单射 `A → E n × E n`。归约是直接的，因为所展示的证明只是把构造出的有限函数 g 连同其单射性交给 `no-inj-Fin (n · n)`。全部工作在于定义 g 并证明 g-inj。
+子模块 `NoInj`{.Agda} 取一个类型 `A`{.Agda}，对每个大小 `m`{.Agda}，有 `E m`{.Agda} 到 `A`{.Agda} 的单射 `into m`{.Agda}。
 <!--ja-->
-この設定のもとで、内側のモジュール NoInj は型 A を固定する。A はすべての `E m` から単射 `into m` を受け入れ、その単射は各レベルで単射である。その定理 no-inj は、任意の n に対して単射 `A → E n × E n` は存在しないと言う。帰結は直接的で、示された証明は構成した有限関数 g とその単射性を `no-inj-Fin (n · n)` に渡すだけだからである。すべての仕事は g の定義と g-inj の証明にある。
+部分モジュール `NoInj`{.Agda} は、型 `A`{.Agda} と、各大きさ `m`{.Agda} についての `E m`{.Agda} から `A`{.Agda} への単射 `into m`{.Agda} をとる。
 <!--/-->
 
 ```agda
     module NoInj (A : Type ℓ) (into : (m : ℕ) → E m → A)
                  (into-inj : (m : ℕ) (i₁ i₂ : E m) → into m i₁ ≡ into m i₂ → i₁ ≡ i₂) where
-
-      no-inj : (n : ℕ) → (f : A → E n × E n)
-             → ((x y : A) → f x ≡ f y → x ≡ y) → ⊥₀
-      no-inj n f finj = no-inj-Fin (n · n) g g-inj
 ```
 
 <!--en-->
-The map `g` is the forbidden injection `Fin (suc (n · n)) → Fin (n · n)`, built as a composition. Starting from a position `i` of a set one larger than `n · n`, the decoder `fromFinE` produces an element of `E (suc (n · n))`, the injection `into` lifts it into `A`, the assumed map `f` sends it to a pair of elements of `E n`, and the encoder `toFinE` turns each component into a position of `Fin n`. The pair of positions is finally compressed by `factor` into a single position of `Fin (n · n)`.
+**Theorem** (`no-inj`{.Agda}) No function from `A`{.Agda} to `E n × E n`{.Agda} is injective. The goal is the empty type, which is null, so `rec♯`{.Agda} opens the sheaf existential that the finite choice below provides.
 <!--zh-->
-映射 g 就是被禁止的单射 `Fin (suc (n · n)) → Fin (n · n)`，由复合构造而成。从比 `n · n` 大一的位置 i 出发，解码器 fromFinE 产生 `E (suc (n · n))` 的元素，单射 into 把它送入 A，假设的映射 f 把它送到 `E n` 的一对元素，编码器 toFinE 再把每个分量变成 `Fin n` 中的位置。最后由 factor 把这对位置压缩为 `Fin (n · n)` 中的单个位置。
+**定理** (`no-inj`{.Agda}) 从 `A`{.Agda} 到 `E n × E n`{.Agda} 的函数都不是单射。目标是空类型，它是零化命题，所以 `rec♯`{.Agda} 可以打开下面的有限选取所给出的层化存在量化。
 <!--ja-->
-写像 g は、禁じられている単射 `Fin (suc (n · n)) → Fin (n · n)` であり、合成として構成される。`n · n` より 1 大きい集合の位置 i から出発し、復号器 fromFinE が `E (suc (n · n))` の要素を作り、単射 into がそれを A へ持ち上げ、仮定された写像 f がそれを `E n` の要素の対へ送り、符号器 toFinE が各成分を `Fin n` の位置へ変える。最後に factor がこの位置の対を `Fin (n · n)` の一つの位置へ圧縮する。
+**定理** (`no-inj`{.Agda}) `A`{.Agda} から `E n × E n`{.Agda} への関数は単射でない。目標は空型で零化命題なので、`rec♯`{.Agda} は、下の有限の選択が与える層化存在量化を開ける。
 <!--/-->
 
 ```agda
+      no-inj : (n : ℕ) → (f : A → E n × E n) → ((x y : A) → f x ≡ f y → x ≡ y) → ⊥₀
+      no-inj n f finj = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ k → lift (no-inj-Fin (n · n) (g k) (g-inj k)))
+        (finChoice N B onto) .lower
         where
-        g : FB.Fin (suc (n · n)) → FB.Fin (n · n)
-        g i = factor n ( toFinE n ((f (into (suc (n · n)) (fromFinE (suc (n · n)) i))) .fst)
-                       , toFinE n ((f (into (suc (n · n)) (fromFinE (suc (n · n)) i))) .snd))
-        g-inj : (x y : FB.Fin (suc (n · n))) → g x ≡ g y → x ≡ y
 ```
 
 <!--en-->
-Injectivity of `g` propagates the contradiction backwards through each layer of its construction. Assume `g x ≡ g y`. Since `factor` is injective, the pair of encoded positions is equal; since `toFinE` is injective, the two components of the pair are equal as elements of `E n`; since `f` is injective, the two elements of `A` are equal; since `into` is injective, the two elements of `E (suc (n · n))` are equal; and since `fromFinE` is injective, `x ≡ y`. The displayed term reads inside out exactly along this chain.
+**Proof** Suppose `f`{.Agda} is injective. The block of size `N = n · n + 1`{.Agda} is one larger than the square, and its elements `i`{.Agda} give the elements `into N (fromFinE N i)`{.Agda} of `A`{.Agda}. Composing with `f`{.Agda} gives a function `h`{.Agda} from `Fin N`{.Agda} to `E n × E n`{.Agda}.
 <!--zh-->
-g 的单射性把矛盾沿其构造的每一层向后传播。设 `g x ≡ g y`。由于 factor 是单射，编码位置的序对相等；由于 toFinE 是单射，该序对的两个分量作为 `E n` 的元素相等；由于 f 是单射，A 中的两个元素相等；由于 into 是单射，`E (suc (n · n))` 中的两个元素相等；最后由于 fromFinE 是单射，得到 `x ≡ y`。所展示的项恰好沿这条链从内向外读。
+**证明** 设 `f`{.Agda} 是单射。大小为 `N = n · n + 1`{.Agda} 的块比平方大一，它的元素 `i`{.Agda} 给出 `A`{.Agda} 的元素 `into N (fromFinE N i)`{.Agda}。与 `f`{.Agda} 复合，得到从 `Fin N`{.Agda} 到 `E n × E n`{.Agda} 的函数 `h`{.Agda}。
 <!--ja-->
-g の単射性は、矛盾をその構成の各層を通って後ろへ伝播させる。`g x ≡ g y` と仮定する。factor が単射なので、符号化された位置の対は一致し、toFinE が単射なのでその対の二つの成分は `E n` の要素として一致し、f が単射なので A の二つの要素は一致し、into が単射なので `E (suc (n · n))` の二つの要素は一致し、最後に fromFinE が単射なので `x ≡ y` が得られる。示された項はまさにこの連鎖に沿って内側から外側へ読める。
+**証明** `f`{.Agda} が単射であるとする。大きさ `N = n · n + 1`{.Agda} のブロックは平方より一つ大きく、その要素 `i`{.Agda} は `A`{.Agda} の要素 `into N (fromFinE N i)`{.Agda} を与える。`f`{.Agda} と合成して、`Fin N`{.Agda} から `E n × E n`{.Agda} への関数 `h`{.Agda} を得る。
 <!--/-->
 
 ```agda
-        g-inj x y e = fromFinE-inj (suc (n · n)) x y
-          (into-inj (suc (n · n))
-            (fromFinE (suc (n · n)) x) (fromFinE (suc (n · n)) y)
-            (finj Xx Xy pair-eq))
+        N : ℕ
+        N = suc (n · n)
+        h : FB.Fin N → E n × E n
+        h i = f (into N (fromFinE N i))
+```
+
+<!--en-->
+For each `k < N`{.Agda}, the type `B k p`{.Agda} consists of a pair of indices in `Fin n`{.Agda} that number the two components of the value `h (k , p)`{.Agda}.
+<!--zh-->
+对每个 `k < N`{.Agda}，类型 `B k p`{.Agda} 由 `Fin n`{.Agda} 中的一对指标组成，它们给 `h (k , p)`{.Agda} 的两个分量编号。
+<!--ja-->
+各 `k < N`{.Agda} について、型 `B k p`{.Agda} は、値 `h (k , p)`{.Agda} の二つの成分に番号をつける `Fin n`{.Agda} の添字の対からなる。
+<!--/-->
+
+```agda
+        B : (k : ℕ) → k < N → Type ℓ
+        B k p = Σ[ j ∶ FB.Fin n × FB.Fin n ] ((fromFinE n (j .fst) , fromFinE n (j .snd)) ≡ h (k , p))
+```
+
+<!--en-->
+Each `B k p`{.Agda} is merely inhabited. Each of the two components of the value is merely numbered, by the surjectivity `fromFinE-onto`{.Agda}, and `bind♯`{.Agda} and `map♯`{.Agda} combine the two numberings into a pair.
+<!--zh-->
+每个 `B k p`{.Agda} 都仅仅有居民。值的两个分量各自仅仅被编号，这是满射性 `fromFinE-onto`{.Agda}，而 `bind♯`{.Agda} 与 `map♯`{.Agda} 把两个编号合成一对。
+<!--ja-->
+どの `B k p`{.Agda} も単に居住されている。値の二つの成分はそれぞれ単に番号づけられ (全射性 `fromFinE-onto`{.Agda})、`bind♯`{.Agda} と `map♯`{.Agda} が二つの番号づけを一つの対にまとめる。
+<!--/-->
+
+```agda
+        onto : (k : ℕ) (p : k < N) → ∥ B k p ∥♯[ ℓ ]
+        onto k p = bind♯ (fromFinE-onto n (h (k , p) .fst)) λ a →
+          map♯ (λ b → (a .fst , b .fst) , (λ i → a .snd i , b .snd i)) (fromFinE-onto n (h (k , p) .snd))
+```
+
+<!--en-->
+By `finChoice`{.Agda}, merely there is a function `c`{.Agda} that chooses such a pair of numberings for all `k < N`{.Agda}. Given `c`{.Agda}, the function `g c`{.Agda} sends an element `i`{.Agda} of `Fin N`{.Agda} to the packed form, by `factor`{.Agda}, of the numbering chosen for `i`{.Agda}. It goes from `Fin N`{.Agda} to `Fin (n · n)`{.Agda}.
+<!--zh-->
+由 `finChoice`{.Agda}，仅仅存在一个函数 `c`{.Agda}，对所有 `k < N`{.Agda} 选取这样一对编号。给定 `c`{.Agda}，函数 `g c`{.Agda} 把 `Fin N`{.Agda} 的元素 `i`{.Agda} 送到为 `i`{.Agda} 所选的编号经 `factor`{.Agda} 打包后的形式。它是从 `Fin N`{.Agda} 到 `Fin (n · n)`{.Agda} 的函数。
+<!--ja-->
+`finChoice`{.Agda} により、すべての `k < N`{.Agda} についてそのような番号づけの対を選ぶ関数 `c`{.Agda} が単に存在する。`c`{.Agda} が与えられたとき、関数 `g c`{.Agda} は `Fin N`{.Agda} の要素 `i`{.Agda} を、`i`{.Agda} について選ばれた番号づけを `factor`{.Agda} で詰めた形へ送る。それは `Fin N`{.Agda} から `Fin (n · n)`{.Agda} への関数である。
+<!--/-->
+
+```agda
+        g : ((k : ℕ) (p : k < N) → B k p) → FB.Fin N → FB.Fin (n · n)
+        g c i = factor n (c (i .fst) (i .snd) .fst)
+```
+
+<!--en-->
+The function `g c`{.Agda} is injective. If `g c x`{.Agda} equals `g c y`{.Agda}, then `factor-inj`{.Agda} gives equal chosen pairs of numberings `jeq`{.Agda}. The two values `h x`{.Agda} and `h y`{.Agda} are numbered by these pairs, so they are equal.
+<!--zh-->
+函数 `g c`{.Agda} 是单射。若 `g c x`{.Agda} 等于 `g c y`{.Agda}，则 `factor-inj`{.Agda} 给出所选编号对相等 `jeq`{.Agda}。值 `h x`{.Agda} 与 `h y`{.Agda} 由这些编号对给出，所以它们相等。
+<!--ja-->
+関数 `g c`{.Agda} は単射である。`g c x`{.Agda} が `g c y`{.Agda} に等しければ、`factor-inj`{.Agda} が選ばれた番号づけの対の等しさ `jeq`{.Agda} を与える。二つの値 `h x`{.Agda} と `h y`{.Agda} はこれらの対で番号づけられているので、等しい。
+<!--/-->
+
+```agda
+        g-inj : (c : (k : ℕ) (p : k < N) → B k p) (x y : FB.Fin N) → g c x ≡ g c y → x ≡ y
+        g-inj c x y e = fromFinE-inj N x y (into-inj N _ _ (finj _ _ hxy))
           where
 ```
 
 <!--en-->
-The `where` block names the intermediate values to keep the chain readable. `Xx` and `Xy` are the two elements of `A` obtained by decoding the positions `x` and `y` and then injecting them; they are the inputs whose images under `f` must be shown equal. The statement `p-eq` records the intermediate goal: the pairs of encoded positions agree.
+The chosen pairs of numberings are equal.
 <!--zh-->
-where 块为中间值命名以保持链条可读。Xx 与 Xy 是把位置 x 与 y 解码再注入而得的 A 的两个元素；它们正是需要证明其 f 之下像相等的输入。命题 p-eq 记录了中间目标：两组编码位置一致。
+所选的编号对相等。
 <!--ja-->
-where ブロックは中間値に名前を付け、連鎖を読みやすくする。Xx と Xy は、位置 x と y を復号してから注入して得られる A の二つの要素であり、f による像の一致を示すべき入力そのものである。命題 p-eq は中間目標、すなわち符号化された位置の対が一致することを記録する。
+選ばれた番号づけの対は等しい。
 <!--/-->
 
 ```agda
-          Xx : A
-          Xx = into (suc (n · n)) (fromFinE (suc (n · n)) x)
-          Xy : A
-          Xy = into (suc (n · n)) (fromFinE (suc (n · n)) y)
-          p-eq : (toFinE n ((f Xx) .fst) , toFinE n ((f Xx) .snd))
+          jeq : c (x .fst) (x .snd) .fst ≡ c (y .fst) (y .snd) .fst
+          jeq = factor-inj n _ _ e
 ```
 
 <!--en-->
-The intermediate goal `p-eq` is exactly what the injectivity of `factor` delivers: applying `factor-inj` to the assumed equality `e` between the compressed positions converts it back to an equality of the pairs of positions in `Fin n`, here the pairs of `toFinE`-images of the two components of `f Xx` and `f Xy`.
+The values are equal, because each equals the value numbered by the chosen pair. Since `f`{.Agda} is injective, `h x`{.Agda} equal to `h y`{.Agda} gives equal elements of `A`{.Agda}, and the injections `into N`{.Agda} and `fromFinE N`{.Agda} then give `x ≡ y`{.Agda}. Thus `g c`{.Agda} is an injection from `Fin N`{.Agda} to `Fin (n · n)`{.Agda}, which contradicts `no-inj-Fin`{.Agda}, as `N`{.Agda} is `suc (n · n)`{.Agda}. The contradiction is derived under the sheaf existential for `c`{.Agda}, and the empty type is the null goal.
 <!--zh-->
-中间目标 p-eq 恰好由 factor 的单射性给出：对压缩位置之间的假设等式 e 应用 factor-inj，便把它转换回 `Fin n` 中位置对的相等，这里是 `f Xx` 与 `f Xy` 的两个分量的 toFinE 像所成的位置对。
+这两个值相等，因为各自都等于由所选编号对给出的值。由于 `f`{.Agda} 是单射，`h x`{.Agda} 等于 `h y`{.Agda} 给出 `A`{.Agda} 的相等元素，单射 `into N`{.Agda} 与 `fromFinE N`{.Agda} 于是给出 `x ≡ y`{.Agda}。因此 `g c`{.Agda} 是从 `Fin N`{.Agda} 到 `Fin (n · n)`{.Agda} 的单射，而 `N`{.Agda} 是 `suc (n · n)`{.Agda}，这与 `no-inj-Fin`{.Agda} 矛盾。矛盾是在 `c`{.Agda} 的层化存在量化之下推出的，空类型是零化的目标。
 <!--ja-->
-中間目標 p-eq はまさに factor の単射性が与えるものである。圧縮された位置の間の仮定の等式 e に factor-inj を適用すれば、それを `Fin n` の位置の対の一致へと戻せる。ここでの対は、`f Xx` と `f Xy` の二つの成分の toFinE 像からなる対である。
+二つの値は等しい。それぞれが、選ばれた対で番号づけられた値に等しいからである。`f`{.Agda} は単射なので、`h x`{.Agda} が `h y`{.Agda} に等しければ `A`{.Agda} の要素が等しく、単射 `into N`{.Agda} と `fromFinE N`{.Agda} から `x ≡ y`{.Agda} が従う。したがって `g c`{.Agda} は `Fin N`{.Agda} から `Fin (n · n)`{.Agda} への単射であり、`N`{.Agda} が `suc (n · n)`{.Agda} なので `no-inj-Fin`{.Agda} に反する。矛盾は `c`{.Agda} の層化存在量化の下で導かれ、空型は零化命題の目標である。
 <!--/-->
 
 ```agda
-               ≡ (toFinE n ((f Xy) .fst) , toFinE n ((f Xy) .snd))
-          p-eq = factor-inj n
-                   (toFinE n ((f Xx) .fst) , toFinE n ((f Xx) .snd))
-                   (toFinE n ((f Xy) .fst) , toFinE n ((f Xy) .snd)) e
-          fst-eq : toFinE n ((f Xx) .fst) ≡ toFinE n ((f Xy) .fst)
+          hxy : h x ≡ h y
+          hxy = sym (c (x .fst) (x .snd) .snd)
+              ∙ cong (λ j → (fromFinE n (j .fst) , fromFinE n (j .snd))) jeq
+              ∙ c (y .fst) (y .snd) .snd
 ```
 
-<!--en-->
-Projecting the pair equality with `cong (λ p → p .fst)` and `cong (λ p → p .snd)` splits it into equalities of the first and second encoded positions. Each is then converted back into an equality of the corresponding components of `f Xx` and `f Xy` by the encoder's injectivity `toFinE-inj`, giving `fst-eq′` and, one line later, its second-coordinate counterpart.
-<!--zh-->
-用 `cong (λ p → p .fst)` 与 `cong (λ p → p .snd)` 投影序对的相等，把它拆成第一与第二编码位置各自的相等。随后由编码器的单射性 toFinE-inj 把每一个转换回 `f Xx` 与 `f Xy` 相应分量的相等，得到 fst-eq′，以及一行之后的第二坐标对应版本。
-<!--ja-->
-対の一致を `cong (λ p → p .fst)` と `cong (λ p → p .snd)` で射影すると、第一と第二の符号化位置のそれぞれの一致に分解される。その後、符号器の単射性 toFinE-inj によって、それぞれが `f Xx` と `f Xy` の対応する成分の一致へと変換され、fst-eq′ が、そして一行後に第二座標の対応物が得られる。
-<!--/-->
-
-```agda
-          fst-eq = cong (λ p → p .fst) p-eq
-          snd-eq : toFinE n ((f Xx) .snd) ≡ toFinE n ((f Xy) .snd)
-          snd-eq = cong (λ p → p .snd) p-eq
-          fst-eq′ : (f Xx) .fst ≡ (f Xy) .fst
-          fst-eq′ = toFinE-inj n ((f Xx) .fst) ((f Xy) .fst) fst-eq
-```
-
-<!--en-->
-The two component equalities are reassembled into an equality of pairs by `ΣPathP`, which packages a path of first components and a path of second components into a path between dependent pairs. This `pair-eq` is precisely what the outermost injectivity hypothesis `finj` consumes, completing the backward chain begun at `g-inj`.
-<!--zh-->
-两条分量相等由 ΣPathP 重新组装为序对的相等：它把第一分量的路径与第二分量的路径打包成依赖序对之间的路径。这个 pair-eq 恰好是最外层的单射性假设 finj 所消费的，从而完成了从 g-inj 开始的向后链条。
-<!--ja-->
-二つの成分の一致は ΣPathP によって対の一致へと再構成される。これは第一成分の経路と第二成分の経路を依存対の間の経路へとまとめるものである。この pair-eq こそ、最も外側の単射性の仮定 finj が消費するものであり、g-inj から始まった後ろ向きの連鎖を完了する。
-<!--/-->
-
-```agda
-          snd-eq′ : (f Xx) .snd ≡ (f Xy) .snd
-          snd-eq′ = toFinE-inj n ((f Xx) .snd) ((f Xy) .snd) snd-eq
-          pair-eq : f Xx ≡ f Xy
-          pair-eq = ΣPathP (fst-eq′ , snd-eq′)
-```
 </div>
 </details>
 
 </div>
 </details>
+
+<!--en-->
+## Recap
+
+The indices of an ordinal form a strict well-order under membership (`ordSWO`{.Agda}), proved well founded from the foundation of the hierarchy (`wf₁`{.Agda}). Pairs of indices carry the Gödel order, which compares the larger coordinate first (`maxOrd`{.Agda}, `max-spec`{.Agda}), is transitive (`trans≺`{.Agda}) and is well founded (`wf≺`{.Agda}). The proof of well-foundedness embeds the pairs into triples ordered lexicographically, and well-foundedness of a lexicographic product (`prodWF`{.Agda}) needs the connectedness lemma `connex`{.Agda} for the equality of first coordinates. Finite ordinals correspond to initial segments of the natural numbers (`fromFin`{.Agda}, `fromFin-inj`{.Agda}, `fromFin-onto`{.Agda}), a pair of finite indices packs into a block of size `n · n`{.Agda} (`factor-inj`{.Agda}), and a type that contains injective images of finite types of every size cannot inject into the square of a fixed finite type (`no-inj`{.Agda}). Thus the chapter supplies the orders and conversions that the later counting arguments use.
+<!--zh-->
+## 小结
+
+序数的指标在成员关系下构成严格良序 (`ordSWO`{.Agda})，其良基性由层级的基础公理证明 (`wf₁`{.Agda})。指标的有序对带有 Gödel 序：它先比较较大的坐标 (`maxOrd`{.Agda}，`max-spec`{.Agda})，是传递的 (`trans≺`{.Agda})，并且是良基的 (`wf≺`{.Agda})。良基性的证明把有序对嵌入按字典序排列的三元组，而字典序乘积的良基性 (`prodWF`{.Agda}) 为第一坐标的相等需要连通性引理 `connex`{.Agda}。有穷序数对应自然数的初始段 (`fromFin`{.Agda}，`fromFin-inj`{.Agda}，`fromFin-onto`{.Agda})，一对有穷指标可以打包进大小为 `n · n`{.Agda} 的块 (`factor-inj`{.Agda})，而包含任意大小有穷类型的单射像的类型，不能单射到某个固定有穷类型的平方中 (`no-inj`{.Agda})。于是本章提供了后面的计数论证所用的序与转换。
+<!--ja-->
+## まとめ
+
+順序数の添字は帰属の下で狭義整列順序をなし (`ordSWO`{.Agda})、その整礎性は階層の基礎の公理から証明される (`wf₁`{.Agda})。添字の対は Gödel 順序をもつ。この順序は大きいほうの座標を先に比べ (`maxOrd`{.Agda}、`max-spec`{.Agda})、推移的であり (`trans≺`{.Agda})、整礎である (`wf≺`{.Agda})。整礎性の証明は対を辞書式に順序づけた三つ組へ埋め込み、辞書式の積の整礎性 (`prodWF`{.Agda}) は、第一座標が等しいことのために連結性の補題 `connex`{.Agda} を必要とする。有限順序数は自然数の始切片に対応し (`fromFin`{.Agda}、`fromFin-inj`{.Agda}、`fromFin-onto`{.Agda})、有限の添字の対は大きさ `n · n`{.Agda} のブロックに詰められ (`factor-inj`{.Agda})、あらゆる大きさの有限型の単射像を含む型は、固定された有限型の平方へ単射できない (`no-inj`{.Agda})。こうして本章は、後の数え上げの議論が使う順序と変換を供給した。
+<!--/-->

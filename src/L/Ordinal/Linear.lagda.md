@@ -12,360 +12,408 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-The chapter runs under a single classical hypothesis, stated once as a module parameter: an instance of `LEM (ℓ-suc ℓ)`. Recall its shape from the foundations: for each proposition `P : hProp (ℓ-suc ℓ)`, it returns either a proof of `⟨ P ⟩` or a refutation, a map from `⟨ P ⟩` into the empty type. This level matches `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` and the membership propositions decided inside the counterexample argument. Keeping the assumption as an explicit module parameter records the classical input at each use of this module.
+This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-全章只在模块参数的形式下使用一条经典假设：`LEM (ℓ-suc ℓ)` 的一个实例。回顾基础层的形状：对每个命题 `P : hProp (ℓ-suc ℓ)`，它返回 `⟨ P ⟩` 的证明，或一个反驳，即从 `⟨ P ⟩` 映入空类型的映射。这个层级恰好匹配 `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` 以及反例论证中被判定的成员关系命题。把假设保留为显式模块参数，会在每次使用本模块时记录经典输入。
+本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章はただ一つの古典的仮定の下で進む。それはモジュールパラメータとして一度だけ宣言される `LEM (ℓ-suc ℓ)` の実例である。基礎の章で確めた形を思い出してほしい。各命題 `P : hProp (ℓ-suc ℓ)` に対し、`⟨ P ⟩` の証明か、あるいは `⟨ P ⟩` を空型へ写す反証を返す。このレベルは `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` と、反例の議論で判定する所属命題に一致する。仮定を明示的なモジュールパラメータとして保つことで、このモジュールを使うたびに古典的入力が記録される。
+本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Ordinal.Linear {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Ordinal.Linear {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; extensionalV; regularityV )
-open import L.Constructible {ℓ} using ( IsOrd )
-open import L.Ordinal {ℓ} using ( mem-ord )
+open import Base.DoubleNegationSheaf
+  using ( isNull; isIrrefutable; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.InternalLEM using ( hasSize; byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small; isProp∈ᵗ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 ```
 
-<!--en-->
-
-Of any two ordinals, one belongs to the other or the two are equal. This chapter isolates the classical step needed for that comparison and explains why it requires an explicit hypothesis.
-
-Everything about ordinals up to now has been closure: zero is one, successors are, unions are, bounds exist. Closure statements build; they never have to *decide* anything. Trichotomy decides. Given two ordinals with no relation assumed between them, it returns one of the three comparison cases, and this chapter obtains that decision from its explicit excluded-middle parameter. So the chapter takes the excluded middle as a module parameter, using the level-indexed packaging fixed in the foundations, and modules that use `ord-tri` receive that parameter explicitly.
-
-Two ingredients from the ambient hierarchy make the proof shorter than the textbook version. Regularity gives a well-founded induction, used twice over, once in each argument. Extensionality means that mutual inclusion *is* equality, so the equal case needs no separate work. Excluded middle decides the two inclusions and the membership propositions used to turn a failed inclusion into a truncated counterexample.
-<!--zh-->
-
-任两个序数，或一者属于另一者，或二者相等。本章把这种比较所需的经典步骤单独列出，并说明为何需要显式假设。
-
-迄今关于序数的一切都是闭包：零是序数，后继是，并也是，上界存在。闭包陈述关乎建造；它们从不需要**判定**任何东西。三歧要判定。给定两个彼此之间不假设任何关系的序数，它要回答三种互斥情形中的哪一种成立，本章从显式的排中律参数取得这一判定。所以本章把排中律取作模块参数，采用基础层定下的逐层级打包形式，使用 `ord-tri` 的模块都显式接收这个参数。
-
-来自环境层级的两样材料使证明比教科书版本更短。正则公理给出良基归纳，而且要用两次，两个自变量各一次。外延性意味着互相包含**就是**相等，故相等那一情形无须另行处理。排中律既判定两个方向的包含，也判定把包含失败转成截断反例时所需的成员关系命题。
-<!--ja-->
-
-任意の二つの順序数は、一方が他方に属するか、両者が等しいかのどちらかである。本章では、この比較に必要な古典的段階を切り分け、なぜ明示的な仮定が必要かを説明する。
-
-これまでの順序数に関する命題はすべて閉包性であった。零は順序数であり、後続も和も順序数であり、上限も存在する。閉包の主張は構築に関わるもので、何かを**判定**する必要はない。三分性は判定を要求する。互いに何の関係も仮定されていない二つの順序数を与えられ、三つの場合のどれが成り立つかを答えなければならず、本章では、この判定を明示的な排中律のパラメータから得る。そこで本章は排中律をモジュールパラメータとして取り、基礎の段階で固定されたレベルごとのパッケージングを用いる。`ord-tri` を使うモジュールは、このパラメータを明示的に受け取る。
-
-周囲の階層からの二つの材料が、証明を教科書の版より短くする。正則性公理は整礎帰納を与え、二つの引数に対して一度ずつ、計二回使われる。外延性により、相互包含**は**等号そのものなので、等しい場合を別途扱う必要はない。排中律は二方向の包含を判定し、さらに包含の失敗を切り詰められた反例へ変える際に必要な所属命題も判定する。
-<!--/-->
-
-
-
-```agda
-open import Cubical.HITs.PropositionalTruncation using ( isPropPropTrunc )
-```
 
 <!--en-->
-The proof works directly in the ambient hierarchy V rather than through the object language. The carrier and the structure membership `∈ˢ` come from the ZF structure packaged over `𝒮ᵥ`, so `⟨ x ∈ˢ A ⟩` is the underlying proposition of an `hProp` truth value. Two principles of V carry the mathematical weight: `extensionalV`, which converts a family of membership biconditionals into a path of equality, and `regularityV`, which makes membership well-founded and thus supports induction on it. The remaining import from the L-side, `mem-ord`, matters at every recursive call: it shows that any member of an ordinal is itself an ordinal, which is what lets the induction hypothesis apply below.
+## Inclusion and its failure
+
+Comparing two ordinals needs one classical step: if `A`{.Agda} is not included in `B`{.Agda}, then some element of `A`{.Agda} lies outside `B`{.Agda}. The metatheory has no excluded middle, so it gives this step only in the logic of null propositions, with the conclusion stated by the sheaf existential.
 <!--zh-->
-证明直接在环境层级 `V`{.Agda} 中进行，而不经由对象语言。载体与结构成员关系 `∈ˢ` 来自打包在 `𝒮ᵥ` 上的 ZF 结构，因此 `⟨ x ∈ˢ A ⟩` 是一个 `hProp` 真值的底层命题。`V`{.Agda} 的两条原理承担数学重任：`extensionalV` 把一族成员关系的双向蕴含转换为相等的路径；`regularityV` 使成员关系良基，从而支持其上的归纳。`L`{.Agda} 侧其余的导入 `mem-ord` 在每次递归调用处起作用：它表明序数的任何元素自身也是序数，这正是归纳假设能在下层使用的原因。
+## 包含及其失败
+
+比较两个序数需要一个经典的步骤：若 `A`{.Agda} 不包含于 `B`{.Agda}，则 `A`{.Agda} 中有元素在 `B`{.Agda} 之外。元理论没有排中律，所以这一步只在零化命题的逻辑中成立，结论要用层化存在量化陈述。
 <!--ja-->
-証明は対象言語を経由せず、周囲の階層 V の中で直接行われる。台と構造の所属 `∈ˢ` は `𝒮ᵥ` の上にパッケージされた ZF 構造から来るので、`⟨ x ∈ˢ A ⟩` は `hProp` 真理値の基礎命題である。V の二つの原理が数学的な重みを担う。`extensionalV` は所属関係の双条件の族を等号のパスへ変え、`regularityV` は所属関係を整礎にしてその上の帰納を可能にする。L 側のもう一つの輸入 `mem-ord` は再帰呼び出しのたびに効く。順序数の任意の要素がそれ自身順序数であることを示すもので、これが帰納仮説を下の層で使えるようにする理由である。
+## 包含とその否定
+
+二つの順序数を比べるには、古典的なステップが一つ必要である。`A`{.Agda} が `B`{.Agda} に含まれないなら、`A`{.Agda} のある要素が `B`{.Agda} の外にある。メタ理論には排中律がないので、このステップは零化命題の論理の中でだけ成り立ち、結論は層化存在量化で述べられる。
 <!--/-->
 
 <!--en-->
-The decision procedure returns which of three cases holds, so the return type is built from a three-way sum: membership on the left, equality in the middle, membership on the right. Also needed is the conversion from an iff to a path, which the extensionality argument will apply to each point of the carrier. The empty type plays the role of refutation throughout: to refute a proposition is to map it into something with no inhabitants.
+We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, but they have small copies: membership by the local smallness of the hierarchy (`∈-small`{.Agda}), and inclusion because a set has a small type of members `⟪ A ⟫`{.Agda}. Classical reasoning about them therefore needs no resizing of null propositions: `byCasesˢ`{.Agda} and `null→stableˢ`{.Agda} decide them through their copies. `propBiimpl→Equiv`{.Agda} builds the equivalence of a copy from two implications.
 <!--zh-->
-判定程序要回答三种情形中哪一种成立，因此返回类型由三向和构造：左边是成员关系，中间是相等，右边是成员关系。还需要从双向蕴含到路径的转换，外延性论证将对载体的每一点使用它。空类型全程扮演反驳的角色：反驳一个命题，就是把它映入一个没有元素的类型。
+我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是等级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自[层级]{.term-ref #hierarchy}的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理不需要零化命题降级：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
 <!--ja-->
-判定手続きは三つの場合のどれが成り立つかを返すので、返り値の型は三分岐の直和で組み立てる。左に所属、中央に等号、右に所属である。さらに必要なのは双条件からパスへの変換で、外延性の議論が台の各点に適用する。空型は全体を通して反証の役割を果たす。命題を反証するとは、それを元を持たない型へ写すことである。
+累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であるが、小さな複製をもつ。帰属は階層の局所的な小ささにより (`∈-small`{.Agda})、包含は集合が小さな成員の型 `⟪ A ⟫`{.Agda} をもつことによる。したがってそれらについての古典的な推論には零化命題リサイズは要らない。`byCasesˢ`{.Agda} と `null→stableˢ`{.Agda} が複製を通してそれらを判定する。`propBiimpl→Equiv`{.Agda} は二つの含意から複製の同値を作る。
 <!--/-->
 
 ```agda
-import Cubical.Induction.WellFounded as WF
+open ZFStructure 𝒮ᵥ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
 ```
 
 <!--en-->
-Two final conventions are opened for the whole file. The direct operations on `hProp` supply the propositional connectives used inside membership statements, and the structure vocabulary fixes `S` as the carrier and `∈ˢ` as its membership, so the code reads as set theory rather than as logic plumbing. These conventions let the proof track membership, equality, and well-founded recursion for ordinal elements directly.
+**Construction** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda})
+
+- `_⊆ᵇ_`{.Agda} The relation `A ⊆ᵇ B`{.Agda} says that every element of `A`{.Agda} is an element of `B`{.Agda}.
+- `⊆ᵇ-prop`{.Agda} This packages the inclusion as a proposition at level `ℓ-suc ℓ`{.Agda}, because each membership type is a proposition.
 <!--zh-->
-最后为整个文件打开两项约定。`hProp` 上的直接运算提供成员关系陈述所用的命题联结词，结构词汇把 `S` 固定为载体、`∈ˢ` 固定为其成员关系，于是代码读起来是集合论而非逻辑管道。这些约定让后面的论证能直接追踪序数元素的成员关系、相等与良基递归。
+**构造** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda})
+
+- `_⊆ᵇ_`{.Agda} 关系 `A ⊆ᵇ B`{.Agda} 说 `A`{.Agda} 的每个元素都是 `B`{.Agda} 的元素。
+- `⊆ᵇ-prop`{.Agda} 它把包含关系包装成等级 `ℓ-suc ℓ`{.Agda} 上的命题，因为每个成员关系类型都是命题。
 <!--ja-->
-最後に、ファイル全体に対して二つの約束を開く。`hProp` 上の直接の演算が所属の記述で使う命題結合子を供給し、構造の語彙は `S` を台、`∈ˢ` をその所属として固定する。これでコードは論理の配管ではなく集合論として読める。この設定に新しい数学はない。前の章々の順序数が階層 V と出会うインターフェースである。
-<!--/-->
+**構成** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda})
 
-```agda
-open hPropView 𝒮ᵥ
-```
-
-<!--en-->
-## Inclusion, and what fails it
-
-The proof pivots on one relation: pointwise inclusion. If it holds both ways, extensionality makes the two ordinals equal; if it fails in one direction, excluded middle supplies a truncated member witnessing the failure; well-founded induction and transitivity then turn that counterexample into a strict comparison. This subsection fixes the relation and its packaging. Note what the level arithmetic already says: inclusion lives at `Type (ℓ-suc ℓ)`, which is precisely where the supplied instance of excluded middle can decide it.
-<!--zh-->
-## 包含，及其失败的见证
-
-证明围绕一个关系展开：逐点包含。若它双向成立，外延性使两个序数相等；若它在某一方向失败，排中律给出一个截断的反例元素；良基归纳与传递性再把这个反例转成严格比较。本小节固定这个关系及其打包方式。注意层级运算已经说明的事：包含住在 `Type (ℓ-suc ℓ)`，这正是所给排中律实例能判定它的那一层。
-<!--ja-->
-## 包含と、その失敗を示す証人
-
-証明は一つの関係を軸に回る。点ごとの包含である。これが両方向に成り立てば外延性により二つの順序数は等しく、一方向で失敗すれば排中律が切り詰められた反例の要素を与え、整礎帰納と推移性がその反例を狭義の比較へ変える。この節ではその関係とそのパッケージングを固定する。レベルの計算がすでに語っていることに注意してほしい。包含は `Type (ℓ-suc ℓ)` に住み、これは与えられた排中律の実例がまさに判定できる場所である。
-<!--/-->
-
-<!--en-->
-Inclusion of `A` in `B` is not a primitive here but a defined notion: every member `x` of `A`, in the structure sense, must be a member of `B`. Each membership `x ∈ˢ A` is an `hProp` proposition, so the definition quantifies over the carrier `S` and over propositions at level `ℓ`, which places the whole relation in `Type (ℓ-suc ℓ)`. The matching hProp packaging attaches the propositionhood proof: a dependent function into a proposition is again a proposition, applied twice to the two nested function types. This matters because the excluded middle is decided per hProp, and it is exactly this packaged statement that the proof will hand to `lem`.
-<!--zh-->
-`A` 包含于 `B` 在这里不是初始概念而是定义出来的：`A` 的每个元素 `x`，在结构意义下，必须是 `B` 的元素。每个成员关系 `x ∈ˢ A` 是 `hProp` 中的命题，因此定义量化了载体 `S` 与 `ℓ` 层的命题，把整个关系放进 `Type (ℓ-suc ℓ)`。配套的 hProp 打包附上命题性的证明：到命题的依赖函数仍是命题，把这一点对两层嵌套的函数类型各用一次。这很重要，因为排中律是逐 hProp 判定的，而证明交给 `lem` 的正是这个打包后的陈述。
-<!--ja-->
-`A` が `B` に含まれることはここでは原始概念ではなく定義された概念である。`A` の各要素 `x` は、構造の意味で、`B` の要素でなければならない。各所属 `x ∈ˢ A` は `hProp` の命題なので、この定義は台 `S` とレベル `ℓ` の命題を量化し、関係全体を `Type (ℓ-suc ℓ)` に置く。対応する hProp のパッケージングは命題性の証明を添える。命題への依存関数は再び命題であり、これを入れ子になった二つの関数型にそれぞれ適用する。これが重要なのは、排中律が hProp ごとに判定されるからであり、証明が `lem` に渡すのはまさにこのパッケージされた命題である。
+- `_⊆ᵇ_`{.Agda} 関係 `A ⊆ᵇ B`{.Agda} は、`A`{.Agda} のすべての要素が `B`{.Agda} の要素であることを述べる。
+- `⊆ᵇ-prop`{.Agda} これは、各帰属の型が命題であることから、この包含をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
 <!--/-->
 
 ```agda
 _⊆ᵇ_ : S → S → Type (ℓ-suc ℓ)
-A ⊆ᵇ B = (x : S) → ⟨ x ∈ˢ A ⟩ → ⟨ x ∈ˢ B ⟩
+A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
 
 ⊆ᵇ-prop : (A B : S) → hProp (ℓ-suc ℓ)
-⊆ᵇ-prop A B = (A ⊆ᵇ B) , isPropΠ (λ x → isPropΠ (λ _ → (x ∈ˢ B) .snd))
-
-ext-⊆ᵇ : {A B : S} → A ⊆ᵇ B → B ⊆ᵇ A → A ≡ B
+⊆ᵇ-prop A B = (A ⊆ᵇ B) , isPropΠ (λ x → isPropΠ (λ _ → isProp∈ᵗ x B))
 ```
 
 <!--en-->
-The equal case of trichotomy comes for free from extensionality of the hierarchy. Given inclusions both ways, each point `x` of the carrier yields an iff between `⟨ x ∈ˢ A ⟩` and `⟨ x ∈ˢ B ⟩`; `⇔toPath` turns that iff into a path, and `extensionalV` assembles the family of paths into the equality `A ≡ B`. No classical input is used here at all: extensionality is a theorem of V itself.
+**Lemma** (`⊆ᵇ-small`{.Agda}) Inclusion has a small copy: it suffices to check the members of `A`{.Agda} named by `⟪ A ⟫`{.Agda}, each through the small copy of its membership in `B`{.Agda}. Conversely, every element of `A`{.Agda} has a name, by `∈-asFiber`{.Agda}.
 <!--zh-->
-三歧中的相等情形由层级的外延性免费给出。给定双向包含，载体的每一点 `x` 都给出 `⟨ x ∈ˢ A ⟩` 与 `⟨ x ∈ˢ B ⟩` 之间的双向蕴含；`⇔toPath` 把它变成路径，`extensionalV` 再把路径族组装成相等 `A ≡ B`。这里完全没有用到经典输入：外延性本身就是 V 的定理。
+**引理** (`⊆ᵇ-small`{.Agda}) 包含关系有小副本：只需检查由 `⟪ A ⟫`{.Agda} 命名的 `A`{.Agda} 的成员，每个都经由它属于 `B`{.Agda} 的小副本。反过来，`A`{.Agda} 的每个元素都有名字，这由 `∈-asFiber`{.Agda} 给出。
 <!--ja-->
-三分性の等号の場合は、階層の外延性からただで手に入る。両方向の包含が与えられれば、台の各点 `x` は `⟨ x ∈ˢ A ⟩` と `⟨ x ∈ˢ B ⟩` の間の双条件を与え、`⇔toPath` がそれをパスに変え、`extensionalV` がパスの族を等式 `A ≡ B` に組み立てる。ここには古典的な入力はまったく使われない。外延性は V 自身の定理だからである。
+**補題** (`⊆ᵇ-small`{.Agda}) 包含は小さな複製をもつ。`⟪ A ⟫`{.Agda} が名づける `A`{.Agda} の成員だけを、それぞれ `B`{.Agda} への帰属の小さな複製を通して調べればよい。逆に、`A`{.Agda} のすべての要素は `∈-asFiber`{.Agda} により名前をもつ。
 <!--/-->
 
 ```agda
-ext-⊆ᵇ {A} {B} s₁ s₂ = extensionalV (λ x → ⇔toPath (s₁ x) (s₂ x))
+⊆ᵇ-small : (A B : S) → hasSize ℓ (⊆ᵇ-prop A B)
+⊆ᵇ-small A B = (∀[ m ∶ ⟪ A ⟫ ] ∈-small (⟪ A ⟫↪ m) B .fst)
+  , propBiimpl→Equiv ⟨ ⊆ᵇ-prop A B ⟩isProp (isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
+      (λ h m → equivFun (∈-small (⟪ A ⟫↪ m) B .snd) (h (⟪ A ⟫↪ m) (member A m)))
+      (λ k x x∈A → subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
+         (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) (k (∈-asFiber x∈A .fst))))
 ```
 
 <!--en-->
-Here is the one genuinely classical step. From a *failure* of inclusion the proof needs a member witnessing it, and passing from "not every member of `B` lies in `A`" to "some member does not" is not constructive. Excluded middle decides the existence statement directly: were there no such witness, then each member of `B` could be shown to lie in `A`, one decided membership at a time, contradicting the assumed failure. The witness that comes out remains propositionally truncated, and that is enough, because the only thing the trichotomy proof will do with it is eliminate it into a membership proposition.
+**Lemma** (`ext-⊆ᵇ`{.Agda}) Mutual inclusion gives equality. This is the extensionality of the hierarchy, `extensionality`{.Agda}, read with the inclusions as hypotheses.
 <!--zh-->
-这里是真正经典的那一步。从包含**失败**出发，证明需要一个见证它的元素，而从「`B` 的元素并非都含于 `A`」过渡到「某个元素不含于 `A`」不是构造性的。排中律直接判定那个存在陈述：若没有这样的见证，则可以逐个判定成员关系，证明 `B` 的每个元素终究含于 `A`，与假设的失败矛盾。得出的见证仍是命题截断的，而这已经足够，因为三歧证明对它唯一要做的事就是把它消去成一个成员关系命题。
+**引理** (`ext-⊆ᵇ`{.Agda}) 相互包含给出相等。这就是累积层级的外延性 `extensionality`{.Agda}，只是把两个包含关系当作假设。
 <!--ja-->
-ここが本当に古典的な一段である。包含の**失敗**から出発して、証明はそれを証人する要素を必要とするが、「`B` の要素がすべて `A` に含まれるわけではない」から「ある要素は含まれない」への移行は構成的ではない。排中律がこの存在文を直接判定する。そのような証人が存在しないなら、所属を一つずつ判定しながら `B` の各要素がやはり `A` に含まれることを示せ、これは仮定された失敗に矛盾する。得られる証人は命題切り詰めされたままであるが、それで十分である。三分性の証明がこれにすることは、メンバーシップ命題への消去だけだからである。
+**補題** (`ext-⊆ᵇ`{.Agda}) 相互の包含は等しさを与える。これは累積階層の外延性 `extensionality`{.Agda} を、二つの包含を仮定として読んだものである。
 <!--/-->
 
+```agda
+ext-⊆ᵇ : {A B : S} → A ⊆ᵇ B → B ⊆ᵇ A → A ≡ B
+ext-⊆ᵇ {A} {B} = extensionality A B
+```
+
 <!--en-->
-The statement is a conditional: if inclusion `A ⊆ᵇ B` is refutable, then a truncated witness exists, a member `a` of `A` with `a ∉ B`. The conclusion is deliberately an existence claim under `∥ ∥₁` rather than a chosen pair. The first classical move decides the truncated existence statement `Witness` itself. Note the level bookkeeping: the witness statement is an hProp at `ℓ-suc ℓ`, exactly where the module's `lem` applies, so no lifting is needed. In the positive branch the witness is already in hand; the interesting branch is the negative one.
+**Lemma** (`¬⊆ᵇ→witness`{.Agda}) If `A`{.Agda} is not included in `B`{.Agda}, then an element of `A`{.Agda} outside `B`{.Agda} exists, in the sense of the sheaf existential.
 <!--zh-->
-陈述是条件式的：若包含 `A ⊆ᵇ B` 可被反驳，则存在一个截断的见证，即 `A` 的一个元素 `a` 使 `a ∉ B`。结论刻意写成 `∥ ∥₁` 下的存在陈述，而非选定的对。第一步经典动作是判定截断的存在陈述 `Witness` 本身。注意层级的记账：见证陈述是 `ℓ-suc ℓ` 处的 hProp，恰好是模块的 `lem` 适用的地方，因此无须抬升。正分支中见证已在手；有趣的是负分支。
+**引理** (`¬⊆ᵇ→witness`{.Agda}) 若 `A`{.Agda} 不包含于 `B`{.Agda}，则在层化存在量化的意义下，存在 `A`{.Agda} 的一个元素在 `B`{.Agda} 之外。
 <!--ja-->
-この主張は条件文である。包含 `A ⊆ᵇ B` が反証可能なら、切り詰められた証人、すなわち `a ∉ B` を満たす `A` の要素 `a` が存在する。結論は選ばれた対ではなく、意図的に `∥ ∥₁` の下の存在主張になっている。最初の古典的な動作は、切り詰められた存在文 `Witness` 自体を判定することである。レベルの計算に注意してほしい。証人の文は `ℓ-suc ℓ` の hProp であり、モジュールの `lem` が適用できるちょうどその場所にあるので、持ち上げは不要である。肯定的な分岐では証人はすでに手にあり、興味があるのは否定的な分岐である。
+**補題** (`¬⊆ᵇ→witness`{.Agda}) `A`{.Agda} が `B`{.Agda} に含まれないなら、層化存在量化の意味で、`A`{.Agda} の要素で `B`{.Agda} の外にあるものが存在する。
 <!--/-->
 
 ```agda
 ¬⊆ᵇ→witness : (A B : S) → (A ⊆ᵇ B → ⊥₀)
-            → ∥ Σ[ a ∶ S ] (⟨ a ∈ˢ A ⟩ × (⟨ a ∈ˢ B ⟩ → ⊥₀)) ∥₁
-¬⊆ᵇ→witness A B ¬sub = decide (lem Witness)
+            → ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀)) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** Search for the witness among the names of the members of `A`{.Agda}. The type `X`{.Agda} of names whose member lies outside `B`{.Agda} is small, so at its own level the sheaf existential is its double negation (`¬¬→∥∥♯₀`{.Agda}), and `out`{.Agda} turns a name into a witness. It remains to show that `X`{.Agda} is irrefutable. Suppose `¬x`{.Agda}, that no name is in `X`{.Agda}; we contradict `¬sub`{.Agda} by showing `A ⊆ᵇ B`{.Agda}. Let `x ∈ᵗ A`{.Agda}. The statement `x ∈ᵗ B`{.Agda} is null and has a small copy, hence is stable by `null→stableˢ`{.Agda}, so it suffices to refute `¬x∈B`{.Agda}; but then the name of `x`{.Agda} would lie in `X`{.Agda}.
+<!--zh-->
+**证明** 在 `A`{.Agda} 的成员的名字中寻找见证。其成员在 `B`{.Agda} 之外的名字构成的类型 `X`{.Agda} 是小的，所以在它自己的等级上，层化存在量化就是它的双重否定 (`¬¬→∥∥♯₀`{.Agda})，而 `out`{.Agda} 把名字变成见证。剩下要证明 `X`{.Agda} 是不可反驳的。设 `¬x`{.Agda}，即没有名字属于 `X`{.Agda}；我们通过证明 `A ⊆ᵇ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾。设 `x ∈ᵗ A`{.Agda}。命题 `x ∈ᵗ B`{.Agda} 是零化命题且有小副本，所以由 `null→stableˢ`{.Agda} 是稳定命题，只需反驳 `¬x∈B`{.Agda}；但这时 `x`{.Agda} 的名字就属于 `X`{.Agda}。
+<!--ja-->
+**証明** `A`{.Agda} の成員の名前の中から証人を探す。成員が `B`{.Agda} の外にある名前の型 `X`{.Agda} は小さいので、それ自身のレベルでは層化存在量化はその二重否定であり (`¬¬→∥∥♯₀`{.Agda})、`out`{.Agda} が名前を証人に変える。あとは `X`{.Agda} が反論不能であることを示せばよい。`¬x`{.Agda}、すなわちどの名前も `X`{.Agda} に属さないと仮定し、`A ⊆ᵇ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。`x ∈ᵗ A`{.Agda} とする。`x ∈ᵗ B`{.Agda} は零化命題で小さな複製をもつので、`null→stableˢ`{.Agda} により安定であり、`¬x∈B`{.Agda} を反駁すれば十分である。しかしそのとき `x`{.Agda} の名前は `X`{.Agda} に属する。
+<!--/-->
+
+```agda
+¬⊆ᵇ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ irrefutable)
   where
-  Witness : hProp (ℓ-suc ℓ)
 ```
 
 <!--en-->
-Suppose `Witness` is refutable. Then the refutation of inclusion can itself be refuted: for arbitrary `x`, we decide the membership `x ∈ˢ B` separately, and on the negative branch assemble the witness `x` with `x ∈ˢ A` and the refutation of `x ∈ˢ B` into an inhabitant of `Witness`, contradicting the given refutation. So inclusion holds after all, and feeding it to the assumed refutation of inclusion yields the empty type. This is exactly the pattern announced above: the single global decision on `Witness` plus a pointwise decision on each `x ∈ˢ B` together convert "no witness exists" into "inclusion holds".
+The type `X`{.Agda} collects the names of the members of `A`{.Agda} whose membership in `B`{.Agda} fails, read through its small copy; it lives at level `ℓ`{.Agda}.
 <!--zh-->
-设 `Witness` 可被反驳。那么对包含的反驳本身也可被反驳：对任意的 `x`，单独判定成员关系 `x ∈ˢ B`；在负分支中，把元素 `x` 连同 `x ∈ˢ A` 与对 `x ∈ˢ B` 的反驳组装成 `Witness` 的一个元素，与所给反驳矛盾。于是包含终究成立，把它交给假设的对包含的反驳就得到空类型。这正是上面宣布的模式：对 `Witness` 的一次全局判定，加上对每个 `x ∈ˢ B` 的逐点判定，共同把「不存在见证」转化为「包含成立」。
+类型 `X`{.Agda} 收集 `A`{.Agda} 的成员中不属于 `B`{.Agda} 者的名字，成员关系经由其小副本来读；它位于等级 `ℓ`{.Agda}。
 <!--ja-->
-`Witness` が反証可能だとする。すると包含の反証自身も反証できる。任意の `x` に対して所属 `x ∈ˢ B` を独立に判定し、否定的な分岐では要素 `x` を `x ∈ˢ A` と `x ∈ˢ B` の反証とともに `Witness` の元へ組み立てる。これは与えられた反証に矛盾する。したがって包含は結局成り立ち、それを仮定された包含の反証に渡せば空型が得られる。これはまさに上で述べたパターンである。`Witness` への一度の大域判定と、各 `x ∈ˢ B` への点ごとの判定が、「証人は存在しない」を「包含は成り立つ」へ変える。
+型 `X`{.Agda} は、`A`{.Agda} の成員のうち `B`{.Agda} への帰属が成り立たないものの名前を集める。帰属はその小さな複製を通して読む。この型はレベル `ℓ`{.Agda} にある。
 <!--/-->
 
 ```agda
-  Witness = ∥ Σ[ a ∶ S ] (⟨ a ∈ˢ A ⟩ × (⟨ a ∈ˢ B ⟩ → ⊥₀)) ∥₁
-          , isPropPropTrunc
-  decide : Dec ⟨ Witness ⟩ → ⟨ Witness ⟩
-  decide (yes wit) = wit
-  decide (no ¬wit) = ⊥₀-rec (¬sub sub)
+  X : Type ℓ
+  X = Σ[ m ∶ ⟪ A ⟫ ] (⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩ → ⊥₀)
 ```
 
 <!--en-->
-The pointwise decision is worth pausing on, because it shows how a truncated conclusion tolerates a truncated input. To prove `x ∈ˢ B` from `x ∈ˢ A`, decide that single membership with `lem`. If it holds, done. If it fails, the refutation of `x ∈ˢ B`, together with `x ∈ˢ A` and `x`, is exactly the data of a witness, and its truncation `∣ x , (x∈A , ¬x∈B) ∣₁` is an inhabitant of `Witness`, contradicting the negative branch's hypothesis.
+A name in `X`{.Agda} gives a witness: its member lies in `A`{.Agda} by `member`{.Agda}, and outside `B`{.Agda} through the copy.
 <!--zh-->
-逐点判定值得停一停，因为它显示了截断的结论如何容纳截断的输入。要从 `x ∈ˢ A` 证明 `x ∈ˢ B`，用 `lem` 判定这一个成员关系。若成立则完成。若失败，对 `x ∈ˢ B` 的反驳连同 `x ∈ˢ A` 与 `x` 恰好是见证的数据，其截断 `∣ x , (x∈A , ¬x∈B) ∣₁` 是 `Witness` 的一个元素，与负分支的假设矛盾。
+`X`{.Agda} 中的名字给出见证：它的成员由 `member`{.Agda} 属于 `A`{.Agda}，并经由副本在 `B`{.Agda} 之外。
 <!--ja-->
-点ごとの判定に少し立ち止まる価値がある。切り詰められた結論が切り詰められた入力をどう受け入れるかを示しているからである。`x ∈ˢ A` から `x ∈ˢ B` を証明するには、その一つの所属を `lem` で判定する。成り立てば終わりである。失敗するなら、`x ∈ˢ B` の反証は `x ∈ˢ A` と `x` とともにまさに証人のデータであり、その切り詰め `∣ x , (x∈A , ¬x∈B) ∣₁` は `Witness` の元となり、否定分岐の仮定に矛盾する。
+`X`{.Agda} の名前は証人を与える。その成員は `member`{.Agda} により `A`{.Agda} に属し、複製を通して `B`{.Agda} の外にある。
 <!--/-->
 
 ```agda
-    where
-    sub : A ⊆ᵇ B
-    sub x x∈A = at (FOL.Semantics.decideMembership 𝒮ᵥ lem x B)
-      where
-      at : Dec ⟨ x ∈ˢ B ⟩ → ⟨ x ∈ˢ B ⟩
+  out : X → Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀))
+  out (m , ¬m) = ⟪ A ⟫↪ m , member A m , λ h → ¬m (equivFun (∈-small (⟪ A ⟫↪ m) B .snd) h)
 ```
 
 <!--en-->
-Assembling the pieces: the outer decision on `Witness` returns the truncated witness directly in the positive case, and in the negative case derives a contradiction from the assumed failure of inclusion. The helper `¬⊆ᵇ→witness` is now available for both directions of the trichotomy argument, and it never promises more than a truncated witness. Keeping the truncation explicit is what makes the later elimination legal: propositional truncation may be eliminated only into propositions, and the membership statements the next subsection eliminates into are exactly that.
+Irrefutability is the argument of the proof: from `¬x`{.Agda} every element of `A`{.Agda} lies in `B`{.Agda}, against `¬sub`{.Agda}.
 <!--zh-->
-把各部分组装起来：对 `Witness` 的外层判定在正情形直接返回截断见证；在负情形，从假设的包含失败导出矛盾。辅助引理 `¬⊆ᵇ→witness` 现在可供三歧论证的两个方向使用，而且它承诺的从来不超过一个截断见证。保持截断显式正是使后面的消去合法的原因：命题截断只能消去到命题，而下一小节消去进入的成员关系陈述恰好是命题。
+不可反驳性就是证明中的论证：由 `¬x`{.Agda}，`A`{.Agda} 的每个元素都属于 `B`{.Agda}，与 `¬sub`{.Agda} 矛盾。
 <!--ja-->
-部品を組み立てる。`Witness` に対する外側の判定は、肯定的な場合は切り詰められた証人を直接返し、否定的な場合は仮定された包含の失敗から矛盾を導く。補題 `¬⊆ᵇ→witness` はこれで三分性の議論の両方向で使えるが、切り詰められた証人以上のことは決して約束しない。切り詰めを明示的に保つことが後の消去を正当化する理由である。命題切り詰めは命題へしか消去できず、次の節で消去される所属の文はまさに命題だからである。
+反論不能性が証明の論証である。`¬x`{.Agda} から `A`{.Agda} のすべての要素が `B`{.Agda} に属し、`¬sub`{.Agda} に反する。
 <!--/-->
 
 ```agda
-      at (yes x∈B) = x∈B
-      at (no ¬x∈B) = ⊥₀-rec (¬wit ∣ x , (x∈A , ¬x∈B) ∣₁)
+  irrefutable : isIrrefutable ∥ X ∥ₚ
+  irrefutable ¬x = ¬sub λ x x∈A →
+    null→stableˢ ((x ∈ˢ B) .fst) (∈-small x B) ((x ∈ˢ B) .snd) λ ¬x∈B →
+      ¬x ∣ ∈-asFiber x∈A .fst
+         , (λ s → ¬x∈B (subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
+                          (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) s))) ∣₁
 ```
 
 <!--en-->
-## Trichotomy
+## Comparing two ordinals
 
-Everything is now in place for the main theorem. The comparison is stated as a three-way sum: either `A` is a member of `B`, or the two are equal by a path, or `B` is a member of `A`. The proof runs well-founded induction twice, once on each argument, so that at a leaf it may recurse into members of either ordinal. The two inclusions `A ⊆ᵇ B` and `B ⊆ᵇ A` are decided in each induction step by excluded middle; the previous subsection then does the rest. Note the direction bookkeeping that the reader should carry through the case analysis: failure of `B ⊆ᵇ A` produces a member of `B` outside `A` and concludes `A ∈ˢ B`, while failure of `A ⊆ᵇ B` produces a member of `A` outside `B` and concludes `B ∈ˢ A`.
+Two ordinals are comparable: one belongs to the other, or they are equal. The type `Tri A B`{.Agda} lists the three alternatives, and the theorem states them under the sheaf existential.
 <!--zh-->
-## 三歧
+## 比较两个序数
 
-主要定理的准备工作已经齐备。比较写成三向和：或者 `A` 是 `B` 的元素，或者二者由一条路径相等，或者 `B` 是 `A` 的元素。证明对两个自变量各作一次良基归纳，使得在叶子处可以递归到任一序数的元素内部。两个包含 `A ⊆ᵇ B` 与 `B ⊆ᵇ A` 在每个叶子处由排中律判定；上一小节完成了其余工作。读者在情形分析中应当带上的方向记账是：`B ⊆ᵇ A` 失败产生一个属于 `B` 而不属于 `A` 的元素，结论是 `A ∈ˢ B`；`A ⊆ᵇ B` 失败产生一个属于 `A` 而不属于 `B` 的元素，结论是 `B ∈ˢ A`。
+任意两个序数都可比较：一个属于另一个，或者二者相等。类型 `Tri A B`{.Agda} 列出这三种情形，定理则在层化存在量化之下陈述它们。
 <!--ja-->
-## 順序数の三分性
+## 二つの順序数の比較
 
-主定理のための準備はすべて整った。比較は三分岐の直和として述べられる。`A` が `B` の要素であるか、両者がパスによって等しいか、`B` が `A` の要素であるか。証明は整礎帰納を引数ごとに一度ずつ、計二回実行し、葉のところでどちらの順序数の要素にも再帰できるようにする。二つの包含 `A ⊆ᵇ B` と `B ⊆ᵇ A` は各葉で排中律によって判定され、残りは前節が担った。場合分けを通して読者が手にしておくべき向きの対応は次のとおりである。`B ⊆ᵇ A` の失敗は `B` に属し `A` に属さない要素を生み、結論は `A ∈ˢ B` である。`A ⊆ᵇ B` の失敗は `A` に属し `B` に属さない要素を生み、結論は `B ∈ˢ A` である。
+任意の二つの順序数は比較できる。一方が他方に属するか、二つが等しい。型 `Tri A B`{.Agda} がこの三つの場合を並べ、定理はそれらを層化存在量化の下で述べる。
 <!--/-->
 
 <!--en-->
-The statement `Tri A B` packages the three possible answers in one type, built from nested sums. Its two outer cases are membership in the structure sense; the middle case is a path of equality. The type sits at `Type (ℓ-suc ℓ)`, which is the level forced by the membership propositions inside it.
+**Construction** (`Tri`{.Agda} `Tri♯`{.Agda})
+
+- `Tri`{.Agda} The type `Tri A B`{.Agda} is the sum of `A ∈ᵗ B`{.Agda}, `A ≡ B`{.Agda} and `B ∈ᵗ A`{.Agda}.
+- `Tri♯`{.Agda} The proposition `Tri♯ A B`{.Agda} is its sheaf existential, a null proposition.
 <!--zh-->
-陈述 `Tri A B` 把三种可能的答案打包进一个类型，由嵌套的和构造。外侧两种情形是结构意义的成员关系；中间情形是相等的路径。类型位于 `Type (ℓ-suc ℓ)`，这是其内部的成员关系命题所要求的层级。
+**构造** (`Tri`{.Agda} `Tri♯`{.Agda})
+
+- `Tri`{.Agda} 类型 `Tri A B`{.Agda} 是 `A ∈ᵗ B`{.Agda}、`A ≡ B`{.Agda} 与 `B ∈ᵗ A`{.Agda} 的和。
+- `Tri♯`{.Agda} 命题 `Tri♯ A B`{.Agda} 是它的层化存在量化，是零化命题。
 <!--ja-->
-主張 `Tri A B` は三つの答えを一つの型にまとめ、入れ子になった直和で組み立てる。外側の二つの場合は構造の意味での所属であり、中央の場合は等号のパスである。この型は `Type (ℓ-suc ℓ)` に住み、これは内部の所属命題が要求するレベルである。
+**構成** (`Tri`{.Agda} `Tri♯`{.Agda})
+
+- `Tri`{.Agda} 型 `Tri A B`{.Agda} は `A ∈ᵗ B`{.Agda}、`A ≡ B`{.Agda}、`B ∈ᵗ A`{.Agda} の直和である。
+- `Tri♯`{.Agda} 命題 `Tri♯ A B`{.Agda} はその層化存在量化であり、零化命題である。
 <!--/-->
 
 ```agda
 Tri : S → S → Type (ℓ-suc ℓ)
-Tri A B = ⟨ A ∈ˢ B ⟩ ⊎ ((A ≡ B) ⊎ ⟨ B ∈ˢ A ⟩)
+Tri A B = (A ∈ᵗ B) ⊎ ((A ≡ B) ⊎ (B ∈ᵗ A))
 
-ord-tri : (A : S) → IsOrd A → (B : S) → IsOrd B → Tri A B
-ord-tri = WF.WFI.induction regularityV {P = P} stepA
+Tri♯ : S → S → hProp (ℓ-suc ℓ)
+Tri♯ A B = ∥ Tri A B ∥♯ₚ[ ℓ ]
+```
+
+<!--en-->
+**Theorem** (`ord-tri`{.Agda}) For ordinals `A`{.Agda} and `B`{.Agda}, the sheaf existential of `Tri A B`{.Agda} holds.
+<!--zh-->
+**定理** (`ord-tri`{.Agda}) 对序数 `A`{.Agda} 与 `B`{.Agda}，`Tri A B`{.Agda} 的层化存在量化成立。
+<!--ja-->
+**定理** (`ord-tri`{.Agda}) 順序数 `A`{.Agda} と `B`{.Agda} について、`Tri A B`{.Agda} の層化存在量化が成り立つ。
+<!--/-->
+
+```agda
+ord-tri : (A : S) → IsOrd A → (B : S) → IsOrd B → ∥ Tri A B ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** We induct along membership on `A`{.Agda}, and for fixed `A`{.Agda} on `B`{.Agda}. Both inductions run into null propositions, because the conclusion is a sheaf existential.
+<!--zh-->
+**证明** 先对 `A`{.Agda} 沿成员关系归纳，再对固定的 `A`{.Agda} 对 `B`{.Agda} 归纳。两次归纳的目标都是零化命题，因为结论是层化存在量化。
+<!--ja-->
+**証明** まず `A`{.Agda} について、次に固定した `A`{.Agda} のもとで `B`{.Agda} について、帰属関係に沿って帰納する。結論が層化存在量化なので、どちらの帰納も零化命題への帰納である。
+<!--/-->
+
+```agda
+ord-tri = ∈-induction ZA nullZA stepA
   where
 ```
 
 <!--en-->
-The theorem's shape is a well-founded induction supplied by regularity. The predicate being proven, `P A`, says that `A` behaves correctly for every ordinal `B` it is compared with, taking the two ordinality certificates as hypotheses. Regularity thus provides induction on the first argument: to prove `P A`, it suffices to prove `P A'` for every member `A'` of `A`. This is the first of the two nested inductions; the second, on `B`, will appear inside the step.
+The outer predicate `ZA`{.Agda} asks, for an ordinal `A`{.Agda}, that every ordinal `B`{.Agda} satisfy `Tri♯ A B`{.Agda}.
 <!--zh-->
-定理的形状是正则公理供给的良基归纳。被证的谓词 `P A` 说的是：`A` 与任何与之比较的序数 `B` 都表现正确，并把两个序数性证明当作假设。于是正则公理给出对第一个自变量的归纳：要证 `P A`，只需对 `A` 的每个元素 `A'` 证 `P A'`。这是两层嵌套归纳中的第一层；第二层对 `B`，将出现在步内。
+外层谓词 `ZA`{.Agda} 要求：对序数 `A`{.Agda}，每个序数 `B`{.Agda} 都满足 `Tri♯ A B`{.Agda}。
 <!--ja-->
-定理の形は、正則性公理が供給する整礎帰納である。証明される述語 `P A` は、比較される任意の順序数 `B` に対して `A` が正しく振る舞うこと、二つの順序数性の証明を仮定として取ることを述べる。これにより正則性は第一引数上の帰納を与える。`P A` を証明するには、`A` の各要素 `A'` について `P A'` を証明すれば十分である。これは入れ子になった二つの帰納の第一で、第二の `B` 上の帰納はステップの中に現れる。
+外側の述語 `ZA`{.Agda} は、順序数 `A`{.Agda} について、すべての順序数 `B`{.Agda} が `Tri♯ A B`{.Agda} を満たすことを求める。
 <!--/-->
 
 ```agda
-  P : S → Type (ℓ-suc ℓ)
-  P A = IsOrd A → (B : S) → IsOrd B → Tri A B
-
-  stepA : (A : S) → (∀ A' → ⟨ A' ∈ˢ A ⟩ → P A') → P A
-  stepA A IHA ordA =
-    WF.WFI.induction regularityV {P = λ B → IsOrd B → Tri A B} stepB
+  ZA : S → hProp (ℓ-suc ℓ)
+  ZA A = (IsOrd A → (B : S) → IsOrd B → ∥ Tri A B ∥♯[ ℓ ])
+       , isPropΠ λ _ → isPropΠ λ B → isPropΠ λ _ → Tri♯ A B .snd
 ```
 
 <!--en-->
-The outer step receives the induction hypothesis for every member of `A` and immediately runs a second well-founded induction, this time on `B`, with its own predicate `λ B → IsOrd B → Tri A B`. At the inner leaf the two inclusions are decided by `lem` applied to the packaged propositions `⊆ᵇ-prop A B` and `⊆ᵇ-prop B A`. These two decisions begin the classical case analysis; the earlier helper also uses excluded middle to obtain a truncated counterexample from each failed inclusion.
+It is null: once `o`{.Agda}, `B`{.Agda} and `o'`{.Agda} are fixed, its values lie in the null proposition `Tri♯ A B`{.Agda}, so `null∥∥♯`{.Agda} transports a family over an irrefutable proposition to a value.
 <!--zh-->
-外层步拿到 `A` 每个元素的归纳假设，随即运行第二个良基归纳，这次对 `B`，谓词是 `λ B → IsOrd B → Tri A B`。在内层归纳步中，两个包含由 `lem` 应用于打包命题 `⊆ᵇ-prop A B` 与 `⊆ᵇ-prop B A` 来判定。这两个判定开启经典的分情形；前面的辅助引理也使用排中律，把每个包含失败转成截断的反例。
+它是零化的：固定 `o`{.Agda}、`B`{.Agda} 与 `o'`{.Agda} 之后，它的取值落在零化命题 `Tri♯ A B`{.Agda} 中，所以 `null∥∥♯`{.Agda} 把不可反驳命题上的族化为一个值。
 <!--ja-->
-外側のステップは `A` の各要素に対する帰納仮説を受け取り、すぐに第二の整礎帰納を実行する。今度は `B` 上で、述語は `λ B → IsOrd B → Tri A B` である。内側の帰納ステップでは、二つの包含がパッケージされた命題 `⊆ᵇ-prop A B` と `⊆ᵇ-prop B A` に `lem` を適用して判定される。この二つの判定が古典的な場合分けを開始する。前の補題も排中律を使い、それぞれの包含の失敗から切り詰められた反例を得る。
+これは零化的である。`o`{.Agda}、`B`{.Agda}、`o'`{.Agda} を固定すれば値は零化命題 `Tri♯ A B`{.Agda} に入るので、`null∥∥♯`{.Agda} が反論不能な命題上の族を一つの値にまとめる。
 <!--/-->
 
 ```agda
+  nullZA : (A : S) → isNull ℓ (ZA A)
+  nullZA A P d f o B o' = null∥∥♯ _ P d λ p → f p o B o'
+```
+
+<!--en-->
+In the outer step, assume the claim for all elements of `A`{.Agda}, as `IHA`{.Agda}, and that `A`{.Agda} is an ordinal. Then fix `A`{.Agda} and induct on `B`{.Agda}.
+<!--zh-->
+在外层归纳步中，假设命题对 `A`{.Agda} 的所有元素成立 (记作 `IHA`{.Agda})，并设 `A`{.Agda} 是序数。然后固定 `A`{.Agda}，对 `B`{.Agda} 归纳。
+<!--ja-->
+外側のステップでは、`A`{.Agda} のすべての要素について主張が成り立つと仮定し (これを `IHA`{.Agda} とする)、`A`{.Agda} を順序数とする。そして `A`{.Agda} を固定し、`B`{.Agda} について帰納する。
+<!--/-->
+
+```agda
+  stepA : (A : S) → (∀ A' → A' ∈ᵗ A → ⟨ ZA A' ⟩) → ⟨ ZA A ⟩
+  stepA A IHA ordA = ∈-induction ZB nullZB stepB
     where
-    stepB : (B : S) → (∀ B' → ⟨ B' ∈ˢ B ⟩ → IsOrd B' → Tri A B')
-          → IsOrd B → Tri A B
-    stepB B IHB ordB = decide (lem (⊆ᵇ-prop A B)) (lem (⊆ᵇ-prop B A))
+```
+
+<!--en-->
+For fixed `A`{.Agda}, the inner predicate `ZB`{.Agda} asks that an ordinal `B`{.Agda} satisfy `Tri♯ A B`{.Agda}. It is null for the same reason.
+<!--zh-->
+对固定的 `A`{.Agda}，内层谓词 `ZB`{.Agda} 要求序数 `B`{.Agda} 满足 `Tri♯ A B`{.Agda}。它因同样的原因是零化的。
+<!--ja-->
+`A`{.Agda} を固定したとき、内側の述語 `ZB`{.Agda} は順序数 `B`{.Agda} が `Tri♯ A B`{.Agda} を満たすことを求める。同じ理由でこれも零化的である。
+<!--/-->
+
+```agda
+    ZB : S → hProp (ℓ-suc ℓ)
+    ZB B = (IsOrd B → ∥ Tri A B ∥♯[ ℓ ]) , isPropΠ λ _ → Tri♯ A B .snd
+    nullZB : (B : S) → isNull ℓ (ZB B)
+    nullZB B P d f o = null∥∥♯ _ P d λ p → f p o
+```
+
+<!--en-->
+In the inner step, assume the claim for all ordinal elements `B'`{.Agda} of `B`{.Agda}, as `IHB`{.Agda}.
+<!--zh-->
+在内层归纳步中，假设命题对 `B`{.Agda} 的所有序数元素 `B'`{.Agda} 成立 (记作 `IHB`{.Agda})。
+<!--ja-->
+内側のステップでは、`B`{.Agda} の順序数である各要素 `B'`{.Agda} について主張が成り立つと仮定する (これを `IHB`{.Agda} とする)。
+<!--/-->
+
+```agda
+    stepB : (B : S) → (∀ B' → B' ∈ᵗ B → IsOrd B' → ∥ Tri A B' ∥♯[ ℓ ])
+          → IsOrd B → ∥ Tri A B ∥♯[ ℓ ]
+```
+
+<!--en-->
+The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda} with the small copy `⊆ᵇ-small A B`{.Agda}, so `byCasesˢ`{.Agda} can split on whether `A`{.Agda} is included in `B`{.Agda}. Suppose `A ⊆ᵇ B`{.Agda} and split again on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}. If `B`{.Agda} is not included in `A`{.Agda}, `¬⊆ᵇ→witness`{.Agda} supplies an element of `B`{.Agda} outside `A`{.Agda}, and `fromB`{.Agda} turns it into `A ∈ᵗ B`{.Agda}. If `A`{.Agda} is not included in `B`{.Agda}, the same lemma supplies an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. Each result is injected into the sheaf existential by `∣_∣♯`{.Agda}.
+<!--zh-->
+目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上有小副本 `⊆ᵇ-small A B`{.Agda} 的命题，所以 `byCasesˢ`{.Agda} 可以对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。若 `B`{.Agda} 不包含于 `A`{.Agda}，`¬⊆ᵇ→witness`{.Agda} 给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素，`fromB`{.Agda} 把它变成 `A ∈ᵗ B`{.Agda}。若 `A`{.Agda} 不包含于 `B`{.Agda}，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。每个结果都由 `∣_∣♯`{.Agda} 注入层化存在量化。
+<!--ja-->
+ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題で小さな複製 `⊆ᵇ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかで場合分けできる。`A ⊆ᵇ B`{.Agda} とし、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。`B`{.Agda} が `A`{.Agda} に含まれないなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを与え、`fromB`{.Agda} がそれを `A ∈ᵗ B`{.Agda} に変える。`A`{.Agda} が `B`{.Agda} に含まれないなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。それぞれの結果は `∣_∣♯`{.Agda} によって層化存在量化に入れられる。
+<!--/-->
+
+```agda
+    stepB B IHB ordB =
+      byCasesˢ (⊆ᵇ-prop A B) (⊆ᵇ-small A B) (Tri♯ A B) (null∥∥♯ _)
+        (λ A⊆B → byCasesˢ (⊆ᵇ-prop B A) (⊆ᵇ-small B A) (Tri♯ A B) (null∥∥♯ _)
+          (λ B⊆A → ∣ inr (inl (ext-⊆ᵇ A⊆B B⊆A)) ∣♯)
+          (λ ¬B⊆A → ∣ inl (rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) fromB
+                                (¬⊆ᵇ→witness B A ¬B⊆A)) ∣♯))
+        (λ ¬A⊆B → ∣ inr (inr (rec♯ ((B ∈ˢ A) .fst) ((B ∈ˢ A) .snd) fromA
+                                   (¬⊆ᵇ→witness A B ¬A⊆B))) ∣♯)
       where
 ```
 
 <!--en-->
-The first failure case supposes `B ⊆ᵇ A` fails, so a member `b` of `B` outside `A` is merely known to exist. The helper `fromB` shows what one such explicit pair would give: since `b` is a member of the ordinal `B`, `mem-ord` certifies that `b` is itself an ordinal, and the inner induction hypothesis `IHB` may compare `A` with `b`. Its first outcome is `A ∈ˢ b`; ordinal transitivity, the first component of `IsOrd B`, then lifts this through `b ∈ˢ B` to `A ∈ˢ B`.
+Suppose `A ⊆ᵇ B`{.Agda} and let `b`{.Agda} be an element of `B`{.Agda} outside `A`{.Agda}. The element `b`{.Agda} is an ordinal by `mem-ord`{.Agda}, so the inner induction hypothesis `IHB`{.Agda} compares `A`{.Agda} with `b`{.Agda}. The goal `A ∈ᵗ B`{.Agda} is null, so `rec♯`{.Agda} lets us treat the three alternatives one at a time, in the function `at`{.Agda}.
 <!--zh-->
-第一个失败情形假设 `B ⊆ᵇ A` 失败，于是仅仅存在 `B` 的一个不属于 `A` 的元素 `b`。辅助引理 `fromB` 表明这样一个显式的对能给出什么：由于 `b` 是序数 `B` 的元素，`mem-ord` 证明 `b` 自身是序数，内层归纳假设 `IHB` 便可比较 `A` 与 `b`。其第一种结果是 `A ∈ˢ b`；序数的传递性，即 `IsOrd B` 的第一个分量，再把它经由 `b ∈ˢ B` 提升为 `A ∈ˢ B`。
+设 `A ⊆ᵇ B`{.Agda}，并设 `b`{.Agda} 是 `B`{.Agda} 中在 `A`{.Agda} 之外的元素。由 `mem-ord`{.Agda}，`b`{.Agda} 是序数，所以内层归纳假设 `IHB`{.Agda} 比较 `A`{.Agda} 与 `b`{.Agda}。目标 `A ∈ᵗ B`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们逐个处理这三种情形，即函数 `at`{.Agda}。
 <!--ja-->
-最初の失敗の場合は `B ⊆ᵇ A` が失敗すると仮定し、`B` のうち `A` に属さない要素 `b` が単に存在するとしか分からない。補題 `fromB` は、そのような明示的な対が一つあれば何が得られるかを示す。`b` は順序数 `B` の要素なので、`mem-ord` が `b` 自身も順序数であることを証明し、内側の帰納仮説 `IHB` が `A` と `b` を比較できる。その第一の結果は `A ∈ˢ b` である。順序数の推移性、すなわち `IsOrd B` の第一成分が、これを `b ∈ˢ B` を経て `A ∈ˢ B` まで持ち上げる。
+`A ⊆ᵇ B`{.Agda} とし、`b`{.Agda} を `B`{.Agda} の要素で `A`{.Agda} の外にあるものとする。`b`{.Agda} は `mem-ord`{.Agda} により順序数なので、内側の帰納仮定 `IHB`{.Agda} が `A`{.Agda} と `b`{.Agda} を比較する。ゴール `A ∈ᵗ B`{.Agda} は零化命題なので、`rec♯`{.Agda} により三つの場合を一つずつ扱える。これが関数 `at`{.Agda} である。
 <!--/-->
 
 ```agda
-      fromB : Σ[ b ∶ S ] (⟨ b ∈ˢ B ⟩ × (⟨ b ∈ˢ A ⟩ → ⊥₀)) → ⟨ A ∈ˢ B ⟩
-      fromB (b , (b∈B , ¬b∈A)) = at (IHB b b∈B (mem-ord {A = B} ordB b b∈B))
+      fromB : Σ[ b ∶ S ] ((b ∈ᵗ B) × (b ∈ᵗ A → ⊥₀)) → A ∈ᵗ B
+      fromB (b , (b∈B , ¬b∈A)) = rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) at
+        (IHB b b∈B (mem-ord {A = B} ordB b b∈B))
         where
-        at : Tri A b → ⟨ A ∈ˢ B ⟩
+```
+
+<!--en-->
+If `A ∈ᵗ b`{.Agda}, then `A ∈ᵗ B`{.Agda}, because `b ∈ᵗ B`{.Agda} and the ordinal `B`{.Agda} is transitive. If `A ≡ b`{.Agda}, then `b ∈ᵗ B`{.Agda} transports to `A ∈ᵗ B`{.Agda}. The third alternative `b ∈ᵗ A`{.Agda} contradicts the hypothesis `¬b∈A`{.Agda}. Thus `A ∈ᵗ B`{.Agda} in every case.
+<!--zh-->
+若 `A ∈ᵗ b`{.Agda}，则因 `b ∈ᵗ B`{.Agda} 且序数 `B`{.Agda} 传递，得 `A ∈ᵗ B`{.Agda}。若 `A ≡ b`{.Agda}，则 `b ∈ᵗ B`{.Agda} 传输为 `A ∈ᵗ B`{.Agda}。第三种情形 `b ∈ᵗ A`{.Agda} 与假设 `¬b∈A`{.Agda} 矛盾。因此在每种情形下都有 `A ∈ᵗ B`{.Agda}。
+<!--ja-->
+`A ∈ᵗ b`{.Agda} なら、`b ∈ᵗ B`{.Agda} かつ順序数 `B`{.Agda} が推移的なので `A ∈ᵗ B`{.Agda} である。`A ≡ b`{.Agda} なら、`b ∈ᵗ B`{.Agda} を輸送して `A ∈ᵗ B`{.Agda} を得る。第三の場合 `b ∈ᵗ A`{.Agda} は仮定 `¬b∈A`{.Agda} に反する。したがってどの場合も `A ∈ᵗ B`{.Agda} である。
+<!--/-->
+
+```agda
+        at : Tri A b → A ∈ᵗ B
         at (inl A∈b)       = ordB .fst A∈b b∈B
-```
-
-<!--en-->
-The other two outcomes of comparing `A` with `b` are handled in turn. If `A ≡ b` by a path, then transporting `b ∈ˢ B` backward along that path, which is what `subst` with `sym` does, yields `A ∈ˢ B`. And if `b ∈ˢ A`, the choice of `b` as outside `A` is contradicted directly. All three branches land in the same proposition `⟨ A ∈ˢ B ⟩`, which is exactly why a merely existing witness suffices here: the truncated pair is eliminated into a proposition, never into data.
-<!--zh-->
-比较 `A` 与 `b` 的另外两种结果依次处理。若 `A ≡ b` 是一条路径，则沿该路径把 `b ∈ˢ B` 反向搬运，即用 `subst` 配 `sym` 所做的，得到 `A ∈ˢ B`。若 `b ∈ˢ A`，则与 `b` 被选为 `A` 之外直接矛盾。三个分支都落入同一命题 `⟨ A ∈ˢ B ⟩`，这正是仅仅存在的见证在此够用的原因：截断的对被消去进命题，从不消去进数据。
-<!--ja-->
-`A` と `b` の比較の残り二つの結果を順に処理する。`A ≡ b` がパスで与えられれば、そのパスに沿って `b ∈ˢ B` を逆方向へ輸送する、すなわち `subst` に `sym` を組み合わせる操作により `A ∈ˢ B` が得られる。また `b ∈ˢ A` なら、`b` を `A` の外として選んだことに直接矛盾する。三つの分岐はすべて同じ命題 `⟨ A ∈ˢ B ⟩` に着地する。これこそ、切り詰められた存在証人でここでは十分な理由である。切り詰められた対は命題へ消去されるのであって、データへ消去されることはない。
-<!--/-->
-
-```agda
-        at (inr (inl A≡b)) = subst (λ w → ⟨ w ∈ˢ B ⟩) (sym A≡b) b∈B
+        at (inr (inl A≡b)) = subst (_∈ᵗ B) (sym A≡b) b∈B
         at (inr (inr b∈A)) = ⊥₀-rec (¬b∈A b∈A)
-
-      fromA : Σ[ a ∶ S ] (⟨ a ∈ˢ A ⟩ × (⟨ a ∈ˢ B ⟩ → ⊥₀)) → ⟨ B ∈ˢ A ⟩
-      fromA (a , (a∈A , ¬a∈B)) =
-        at (IHA a a∈A (mem-ord {A = A} ordA a a∈A) B ordB)
 ```
 
 <!--en-->
-The mirrored helper `fromA` covers the other failure: `A ⊆ᵇ B` fails, so some member `a` of `A` lies outside `B`. Now the outer induction hypothesis does the work, since it compares `A`'s members and is applied at `a`. If `a` turns out to be in `B`, the choice of `a` is contradicted; if `a ≡ B`, transport gives `B ∈ˢ A`; and if `B ∈ˢ a`, transitivity of `A` lifts it through `a ∈ˢ A`. Note the asymmetry the mirror introduces: the equality branch transports `a ∈ˢ A` along the path rather than reversing it, because this time the compared pair sits the other way round.
+The other case is symmetric. Let `a`{.Agda} be an element of `A`{.Agda} outside `B`{.Agda}. It is an ordinal by `mem-ord`{.Agda}, and the outer induction hypothesis `IHA`{.Agda}, applied to `a`{.Agda} and `B`{.Agda}, compares them. Again `rec♯`{.Agda} treats the alternatives one at a time, now to prove `B ∈ᵗ A`{.Agda}.
 <!--zh-->
-镜像的辅助引理 `fromA` 覆盖另一个失败：`A ⊆ᵇ B` 失败，于是 `A` 的某个元素 `a` 不在 `B` 内。此时由外层归纳假设承担工作，因为它比较 `A` 的元素，并在 `a` 处应用。若 `a` 结果属于 `B`，则与 `a` 的选取矛盾；若 `a ≡ B`，搬运给出 `B ∈ˢ A`；若 `B ∈ˢ a`，则 `A` 的传递性把它经由 `a ∈ˢ A` 提升。注意镜像引入的不对称：相等分支沿路径搬运 `a ∈ˢ A` 而非反向搬运，因为这次被比较的一对方向相反。
+另一种情形是对称的。设 `a`{.Agda} 是 `A`{.Agda} 中在 `B`{.Agda} 之外的元素。由 `mem-ord`{.Agda}，它是序数，外层归纳假设 `IHA`{.Agda} 作用于 `a`{.Agda} 与 `B`{.Agda}，比较二者。`rec♯`{.Agda} 仍然逐个处理这些情形，这次是为了证明 `B ∈ᵗ A`{.Agda}。
 <!--ja-->
-鏡像の補題 `fromA` はもう一つの失敗を扱う。`A ⊆ᵇ B` が失敗すれば、`A` のある要素 `a` が `B` の外にある。今度は外側の帰納仮説が仕事をする。`A` の要素を比較するもので、`a` で適用される。`a` が結局 `B` に属するなら `a` の選択に矛盾し、`a ≡ B` なら輸送により `B ∈ˢ A` が得られ、`B ∈ˢ a` なら `A` の推移性がこれを `a ∈ˢ A` を経て持ち上げる。鏡像が持ち込む非対称に注意してほしい。等号の分岐はパスに沿って `a ∈ˢ A` を輸送するのであって逆向きにはしない、今回は比較される組の向きが逆だからである。
+もう一方の場合は対称的である。`a`{.Agda} を `A`{.Agda} の要素で `B`{.Agda} の外にあるものとする。`a`{.Agda} は `mem-ord`{.Agda} により順序数であり、外側の帰納仮定 `IHA`{.Agda} を `a`{.Agda} と `B`{.Agda} に適用して比較する。ここでも `rec♯`{.Agda} が場合を一つずつ扱い、今度は `B ∈ᵗ A`{.Agda} を示す。
 <!--/-->
 
 ```agda
+      fromA : Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀)) → B ∈ᵗ A
+      fromA (a , (a∈A , ¬a∈B)) = rec♯ ((B ∈ˢ A) .fst) ((B ∈ˢ A) .snd) at
+        (IHA a a∈A (mem-ord {A = A} ordA a a∈A) B ordB)
         where
-        at : Tri a B → ⟨ B ∈ˢ A ⟩
+```
+
+<!--en-->
+The alternative `a ∈ᵗ B`{.Agda} contradicts `¬a∈B`{.Agda}. If `a ≡ B`{.Agda}, then `a ∈ᵗ A`{.Agda} transports to `B ∈ᵗ A`{.Agda}. If `B ∈ᵗ a`{.Agda}, then `B ∈ᵗ A`{.Agda}, because `a ∈ᵗ A`{.Agda} and the ordinal `A`{.Agda} is transitive. Thus `B ∈ᵗ A`{.Agda} in every case.
+<!--zh-->
+情形 `a ∈ᵗ B`{.Agda} 与 `¬a∈B`{.Agda} 矛盾。若 `a ≡ B`{.Agda}，则 `a ∈ᵗ A`{.Agda} 传输为 `B ∈ᵗ A`{.Agda}。若 `B ∈ᵗ a`{.Agda}，则因 `a ∈ᵗ A`{.Agda} 且序数 `A`{.Agda} 传递，得 `B ∈ᵗ A`{.Agda}。因此在每种情形下都有 `B ∈ᵗ A`{.Agda}。
+<!--ja-->
+場合 `a ∈ᵗ B`{.Agda} は `¬a∈B`{.Agda} に反する。`a ≡ B`{.Agda} なら、`a ∈ᵗ A`{.Agda} を輸送して `B ∈ᵗ A`{.Agda} を得る。`B ∈ᵗ a`{.Agda} なら、`a ∈ᵗ A`{.Agda} かつ順序数 `A`{.Agda} が推移的なので `B ∈ᵗ A`{.Agda} である。したがってどの場合も `B ∈ᵗ A`{.Agda} である。
+<!--/-->
+
+```agda
+        at : Tri a B → B ∈ᵗ A
         at (inl a∈B)       = ⊥₀-rec (¬a∈B a∈B)
-        at (inr (inl a≡B)) = subst (λ w → ⟨ w ∈ˢ A ⟩) a≡B a∈A
+        at (inr (inl a≡B)) = subst (_∈ᵗ A) a≡B a∈A
         at (inr (inr B∈a)) = ordA .fst B∈a a∈A
-```
-
-<!--en-->
-With the two converters in hand, the four verdict combinations sort into the three answers. If both inclusions hold, mutual inclusion is equality by the previous subsection, and the middle answer is returned. If `A ⊆ᵇ B` holds but `B ⊆ᵇ A` fails, the truncated witness for the failure is eliminated with `rec₁`, which is legal precisely because the target `⟨ A ∈ˢ B ⟩` is a proposition, its propositionhood supplied by the second component of the membership hProp. The result is the left answer `A ∈ˢ B`: this is the branch where failure of `B ⊆ᵇ A` concludes that `A` belongs to `B`.
-<!--zh-->
-两个转换器在手后，四种判定组合归入三种答案。若两个包含都成立，由上一小节可知互相包含就是相等，返回中间答案。若 `A ⊆ᵇ B` 成立而 `B ⊆ᵇ A` 失败，则用 `rec₁` 消去该失败的截断见证，这之所以合法，恰恰因为目标 `⟨ A ∈ˢ B ⟩` 是命题，其命题性由元素 hProp 的第二个分量提供。结果是左侧答案 `A ∈ˢ B`：这正是 `B ⊆ᵇ A` 失败而结论为 `A` 属于 `B` 的分支。
-<!--ja-->
-二つの変換器が手にあれば、四つの判定の組み合わせは三つの答えに整理される。両方の包含が成り立てば、相互包含は等号であり、中央の答えが返る。`A ⊆ᵇ B` が成り立ち `B ⊆ᵇ A` が失敗する場合は、その失敗の切り詰められた証人を `rec₁` で消去する。これが正当なのは、目標 `⟨ A ∈ˢ B ⟩` が命題であり、その命題性が所属 hProp の第二成分から供給されるからである。結果は左の答え `A ∈ˢ B` である。`B ⊆ᵇ A` の失敗から `A` が `B` に属すると結論するのがこの分岐である。
-<!--/-->
-
-```agda
-      decide : Dec (A ⊆ᵇ B) → Dec (B ⊆ᵇ A) → Tri A B
-      decide (yes A⊆B) (yes B⊆A) = inr (inl (ext-⊆ᵇ A⊆B B⊆A))
-      decide (yes A⊆B) (no ¬B⊆A) =
-        inl (rec₁ ((A ∈ˢ B) .snd) fromB (¬⊆ᵇ→witness B A ¬B⊆A))
-```
-
-<!--en-->
-The last combination covers failure of `A ⊆ᵇ B`, whatever the second verdict is, and the mirrored converter delivers `B ∈ˢ A`. Together with the two cases above, every leaf now returns an inhabitant of `Tri A B`, so the double induction closes and `ord-tri` stands as a theorem about arbitrary ordinals `A` and `B`. Later chapters on stage orders and on cardinals, for example `L.GCH.CardinalSquareLaw`, take it as their comparison primitive.
-<!--zh-->
-最后一种组合覆盖 `A ⊆ᵇ B` 的失败，无论第二个判定如何，镜像转换器交付 `B ∈ˢ A`。与上面两种情形合并，每个叶子现在都返回 `Tri A B` 的一个元素，于是双层归纳闭合，`ord-tri` 成为关于任意序数 `A` 与 `B` 的定理。后续关于层序与基数的章节，例如 `L.GCH.CardinalSquareLaw`，把它当作自己的比较原语。
-<!--ja-->
-最後の組み合わせは、二番目の判定がどうであれ `A ⊆ᵇ B` の失敗を扱い、鏡像の変換器が `B ∈ˢ A` を届ける。上の二つの場合と合わせて、各葉は今や `Tri A B` の元を返し、二重の帰納は閉じて、`ord-tri` は任意の順序数 `A` と `B` についての定理として立つ。段階順序や基数に関する後の章、たとえば `L.GCH.CardinalSquareLaw` は、これを比較の原始部品として使う。
-<!--/-->
-
-```agda
-      decide (no ¬A⊆B) _ =
-        inr (inr (rec₁ ((B ∈ˢ A) .snd) fromA (¬⊆ᵇ→witness A B ¬A⊆B)))
 ```
 
 <!--en-->
 ## Recap
 
-Together with the previously available irreflexivity of hierarchy membership and the transitivity contained in `IsOrd`, `ord-tri` now supplies comparison of any two ordinals. These comparison laws are the order-theoretic foundation for the stage monotonicity and cardinal arguments later in the book.
-
-`ord-tri` compares any two ordinals, and the book supplies one instance of the excluded middle for it, taken as a module parameter. This is the boundary the groundwork was built to make auditable: nothing is postulated, and uses of `ord-tri` must supply the module’s excluded-middle parameter. The chapters that follow put the comparison to the question it was needed for: which ordinals appear at which stage of the constructible hierarchy.
+Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs no resizing of null propositions: Ω♯-resizing, which gives every set its small type of members, is enough.
 <!--zh-->
 ## 小结
 
-结合层级成员关系已有的非自反性和 `IsOrd` 所含的传递性，`ord-tri` 现在给出任意两个序数的比较。这些比较定律构成后续层单调性与基数论证的序论基础。
-
-`ord-tri` 比较任意两个序数，而本书为它提供一份排中律实例，并把它取作模块参数。这正是奠基部分为使其可审计而搭建的那道边界：无一处 postulate，使用 `ord-tri` 时必须提供本模块的排中律参数。随后的章节把这个比较用在它被需要的那个问题上：哪些序数出现在可构造层级的哪个层。
+任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证不需要零化命题降级：为每个集合提供小成员类型的 Ω♯ 降级就足够了。
 <!--ja-->
 ## まとめ
 
-階層の所属について既に得られた非反射性と `IsOrd` に含まれる推移性に加えて、`ord-tri` が任意の二つの順序数の比較を与える。これらの比較法則は、後の段階の単調性と基数の議論に必要な順序論的基礎となる。
-
-`ord-tri` は任意の二つの順序数を比較し、本書はそのために排中律の実例を一つ供給する。これはモジュールパラメータとして与えられる。これこそ基盤の部分が監査可能にするために築いた境界である。何一つ postulate されず、`ord-tri` を使うには、このモジュールの排中律パラメータを与える必要がある。続く章々は、この比較をそれが必要とされた問い、すなわちどの順序数が構成可能階層のどの段階に現れるか、に用いる。
+任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に零化命題リサイズは要らない。すべての集合に小さな成員の型を与える Ω♯ リサイズで足りる。
 <!--/-->

@@ -12,95 +12,57 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-Everything in this chapter takes place at a single type-theoretic universe level `ℓ`, fixed once and used throughout. The hierarchy `V ℓ` of sets at this level is the target of the eventual coding, and the first-order language is the setting in which parameters live. The plan is uniform: given a constructible set `W`, read its members as constant symbols, name them by abstract indices, and transport each name to the set it denotes in `V ℓ`. Nothing in that plan depends on which `W` is chosen, so it is carried out for an arbitrary `W`.
+This chapter takes the indices of the members of a constructible set as an alphabet of constants, with an embedding that sends each index to the member it denotes. Relabeling along the embedding gives the code `ct`{.Agda} of a term and the code `cd`{.Agda} of a formula over that alphabet, and `cd-subst`{.Agda} records that the code is unchanged when a formula is transported across an equality of arities. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章的一切都在唯一一个类型论宇宙层级 `ℓ` 上进行，它只固定一次并贯穿全章。该层级上的集合层级 `V ℓ` 是最终编码的目标，而一阶语言则是参数所处的舞台。方案是统一的：给定可构造集合 `W`，把其元素读作常元符号，用抽象索引为它们命名，再把每个名字传输到它在 `V ℓ` 中指称的集合。这一方案不依赖于所选的 `W`，因此对任意的 `W` 通用。
+本章把可构造集合的成员的下标取作常元的字母表，并给出把每个下标送到它所指成员的嵌入。沿该嵌入重新标注常元，就得到该字母表上项的码 `ct`{.Agda} 与公式的码 `cd`{.Agda}；`cd-subst`{.Agda} 记录了把公式沿元数的相等传送时，其码保持不变。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-この章のすべては、ただ一度だけ固定され章全体を通じて用いられる単一の型論的宇宙レベル `ℓ` の上で行われる。このレベルの集合の階層 `V ℓ` が最終的な符号化の目標であり、一階言語はパラメータが置かれる舞台である。方針は一様である。構成可能集合 `W` が与えられれば、その要素を定数記号として読み、抽象的なインデックスで名前を付け、各名前を `V ℓ` の中でそれが指す集合へ輸送する。この方針はどの `W` を選ぶかに依存しないので、任意の `W` に対して通用する。
+本章は、構成可能集合の要素の添字を定数のアルファベットとして取り、各添字をそれが指す要素に送る埋め込みを与える。この埋め込みに沿って定数を付け替えると、そのアルファベット上の項の符号 `ct`{.Agda} と論理式の符号 `cd`{.Agda} が得られる。`cd-subst`{.Agda} は、論理式をアリティの等式に沿って移しても符号が変わらないことを記録する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.CodeAlphabet {ℓ : Level} where
+module L.Coding.CodeAlphabet {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; Term )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )
-open import V.Coding {ℓ} using ( module VCode )
-open import L.Constructible {ℓ} using ( 𝒮ʟ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member )
+open import V.Coding {ℓ} Ω♯r using ( module VCode )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
 ```
 
 <!--en-->
+## Naming the members of a constructible set
 
-A statement about a constructible set `W` typically mentions members of `W`: to say, for instance, that some `x` in `W` satisfies a property, the formula carries `x` as a parameter. Internally, such parameters appear as constant symbols of a first-order language. The ambient coding of syntax, however, expects constants that are sets of the hierarchy `V ℓ`, not abstract references to members of an arbitrary set. So a bridge is needed: a language whose alphabet indexes the members of `W`, together with an embedding that gives each index its denotation as a set.
-
-This chapter builds that bridge for a fixed `W`. The alphabet is the type of member indices of the underlying set of `W`; the embedding sends each index to the set it designates, and supplies a certificate that this set is a member of `W`. Relabeling constants along the embedding turns every term and formula over the alphabet into syntax over sets, to which the existing `V`-valued coding applies, yielding the term code `ct` and the formula code `cd`. Because the coding ignores arities, transporting a formula across an equality of arities leaves its code unchanged, as `cd-subst` records.
+A statement about a constructible set `W`{.Agda} usually mentions members of `W`{.Agda}, so a formula about `W`{.Agda} carries them as parameters, that is, as constants of the first-order language. The syntax `Formula K n`{.Agda} is generic in its alphabet of constants `K`{.Agda}: it never looks at what the constants are. The coding of syntax by sets, on the other hand, is defined for formulas whose constants are themselves sets of `V♯`{.Agda}. We therefore take for `K`{.Agda} a type of names for the members of `W`{.Agda}, and replace each name by the set it denotes. Three items of the surrounding development are used below: membership in the hierarchy, written `x ∈ᵗ y`{.Agda}, the carrier `S`{.Agda} of the constructible universe, and `constSubstCommSlice`{.Agda}, which the last lemma needs: a function into a fixed type does not notice a transport of its argument along the index.
 <!--zh-->
+## 为可构造集合的元素命名
 
-关于可构造集合 `W` 的陈述往往会提到 `W` 的元素：比如说，要断言 `W` 中某个 `x` 满足一条性质，公式就要带着 `x` 作为参数。在集合论内部，这样的参数以一阶语言的常元符号出现。然而，外围的语法编码要求常元是层级 `V ℓ` 中的集合，而不是对任意集合元素的抽象指称。因此需要一座桥：一种字母表可索引 `W` 元素的语言，连同把每个索引送到其集合指称的嵌入。
-
-本章对固定的 `W` 搭建这座桥。字母表是 `W` 底层集合的元素索引类型；嵌入把每个索引送到它所指称的集合，并附上该集合属于 `W` 的证书。沿嵌入改标每个常元后，字母表上的每个词项与每条公式都成为以集合为常元的语法，从而适用已有的取值于 `V` 的编码，得到词项码 `ct` 与公式码 `cd`。由于该编码不查看元数，沿元数相等路径传输公式不会改变其码，这正是 `cd-subst` 所记录的事实。
+关于可构造集合 `W`{.Agda} 的陈述通常会提到 `W`{.Agda} 的元素，所以关于 `W`{.Agda} 的公式要把这些元素当作参数携带，也就是一阶语言的常元。句法 `Formula K n`{.Agda} 对常元的字母表 `K`{.Agda} 是泛型的：它从不检查常元是什么。而用集合对句法编码，只对常元本身是 `V♯`{.Agda} 的集合的公式有定义。因此我们取 `K`{.Agda} 为 `W`{.Agda} 的元素的名字的类型，再把每个名字换成它所指的集合。下面要用到周围开发中的三样东西：[层级]{.term-ref #hierarchy}中的成员关系 `x ∈ᵗ y`{.Agda}，可构造宇宙的载体 `S`{.Agda}，以及最后一条引理需要的 `constSubstCommSlice`{.Agda}：取值于固定类型的函数察觉不到其参数沿索引所作的传送。
 <!--ja-->
+## 構成可能集合の要素に名前を付ける
 
-構成可能集合 `W` についての主張は、しばしば `W` の要素に言及する。たとえば `W` に属するある `x` が性質を満たすと言うには、論理式は `x` をパラメータとして伴わなければならない。集合論の内部では、このようなパラメータは一階言語の定数記号として現れる。しかし周囲の構文符号化は、定数が任意の集合の要素への抽象的な参照ではなく、階層 `V ℓ` の集合であることを要求する。そこで橋渡しが必要になる。アルファベットが `W` の要素を索引づけ、各インデックスに集合としての指示対象を与える埋め込みをそろえた言語である。
-
-この章では、固定された `W` に対しその橋を構築する。アルファベットは `W` の台集合の要素へのインデックスの型であり、埋め込みは各インデックスをそれが指す集合へ送り、その集合が `W` に属することの証拠を添える。埋め込みに沿って各定数を書き換えれば、アルファベット上のすべての項と論理式は集合を定数とする構文になり、既存の `V` 値の符号化が適用できて、項の符号 `ct` と論理式の符号 `cd` が得られる。符号化はアリティを調べないので、アリティの相等の経路に沿って論理式を輸送しても符号は変わらず、これが `cd-subst` の記録する事実である。
-<!--/-->
-
-
-
-```agda
-open import Cubical.Foundations.Prelude using ( J; substRefl )
-```
-
-<!--en-->
-The object-language syntax is generic in its alphabet. A type `Formula K n` of formulas over constants `K` and arity `n` never inspects what the constants are; it only arranges them into logical structure. Consequently, any function on the alphabet extends to a relabeling of syntax: mapping each constant through the function rewrites every occurrence while leaving connectives, quantifiers and variables untouched. Here the function will be the embedding of member indices into `V ℓ`, and the relabeled formulas will have sets as constants, which is precisely the input format of the set-valued syntax coding over the hierarchy. What remains is to choose the alphabet and the embedding so that the constants are genuinely the members of `W`.
-<!--zh-->
-对象语言的语法对字母表是泛的。常元类型为 `K`、元数为 `n` 的公式类型 `Formula K n` 从不查看常元本身是什么，只把它们安排进逻辑结构中。因此，字母表上的任何函数都能扩充为语法的改标：把每个常元沿该函数映射，即可改写每一处出现，而联结词、量词与变元保持不变。这里所用的函数将是把元素索引嵌入 `V ℓ` 的映射，改标后的公式以集合为常元，恰好是层级上取值于集合的语法编码所要求的输入格式。剩下的只是选好字母表与嵌入，使这些常元确实是 `W` 的元素。
-<!--ja-->
-対象言語の構文はアルファベットに対して汎用である。定数の型 `K` とアリティ `n` に対する論理式の型 `Formula K n` は、定数が何であるかを決して調べず、それらを論理構造へ配置するだけである。したがって、アルファベット上の任意の関数は構文の書き換えへ拡張される。各定数をその関数を通して写せば、すべての出現が書き換えられ、論理結合子・量化子・変数はそのまま保たれる。ここで使う関数は要素のインデックスを `V ℓ` へ埋め込む写像であり、書き換え後の論理式は集合を定数とするので、階層上の集合値の構文符号化が要求する入力の形式にちょうど合う。残るのは、これらの定数が実際に `W` の要素になるようにアルファベットと埋め込みを選ぶことである。
-<!--/-->
-
-<!--en-->
-Two distinctions organize the construction. First, a member of a set of the hierarchy is presented by an abstract index `q` in `⟪ a ⟫`, and the embedding `⟪ a ⟫↪` sends that index to the set it designates; the index is a name, the value `⟪ a ⟫↪ q` is the denotation in `V ℓ`, and the two roles are kept apart. Second, `W` is not an arbitrary set but an element of the carrier `S` of the constructible structure, so it comes with an underlying set `W .fst` of the hierarchy and a constructibility certificate; this is what licenses reading its members as parameters of a language about constructible sets. The alphabet will be `⟪ W .fst ⟫` itself, and the next section assembles these pieces into the codes `ct` and `cd`.
-<!--zh-->
-两个区分组织了整个构造。其一，层级的集合的元素由 `⟪ a ⟫` 中的抽象索引 `q` 呈现，嵌入 `⟪ a ⟫↪` 把该索引送到它所指称的集合；索引是名字，值 `⟪ a ⟫↪ q` 是它在 `V ℓ` 中的指称，两种角色始终分开。其二，`W` 不是任意集合，而是可构造结构载体 `S` 的元素，因而带有层级中的底层集合 `W .fst` 与可构造性证书；正是这一点使我们能把它的元素读作关于可构造集合的语言的参数。字母表将取为 `⟪ W .fst ⟫` 本身，下一节把这些部件装配成码 `ct` 与 `cd`。
-<!--ja-->
-二つの区別が構成を組織する。第一に、階層の集合の要素は `⟪ a ⟫` の抽象的なインデックス `q` によって提示され、埋め込み `⟪ a ⟫↪` はそのインデックスを指された集合へ送る。インデックスは名前であり、値 `⟪ a ⟫↪ q` は `V ℓ` における指示対象であり、この二つの役割は終始区別される。第二に、`W` は任意の集合ではなく、構成可能な構造の台 `S` の要素なので、階層における台集合 `W .fst` と構成可能性の証拠を伴う。まさにこのおかげで、その要素を構成可能集合についての言語のパラメータとして読むことができる。アルファベットは `⟪ W .fst ⟫` そのものにとられ、次の節でこれらの部品が符号 `ct` と `cd` へと組み上げられる。
+構成可能集合 `W`{.Agda} についての主張は通常 `W`{.Agda} の要素に言及するので、`W`{.Agda} についての論理式はそれらの要素を引数として、すなわち一階言語の定数として持つ。構文 `Formula K n`{.Agda} は定数のアルファベット `K`{.Agda} について汎用であり、定数が何であるかを調べることはない。一方、集合による構文の符号化は、定数そのものが `V♯`{.Agda} の集合である論理式に対して定義されている。そこで `K`{.Agda} として `W`{.Agda} の要素の名前の型を取り、各名前をそれが指す集合に置き換える。以下では、周囲の展開から三つのものを使う。階層での帰属関係 `x ∈ᵗ y`{.Agda}、構成可能宇宙の台 `S`{.Agda}、そして最後の補題が必要とする `constSubstCommSlice`{.Agda} である。これは、固定された型に値をとる関数が、引数の添字に沿った輸送に気づかないことを述べる。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Properties using
-  ( ∈∈ₛ; ⟪_⟫; ⟪_⟫↪; ∈ₛ⟪_⟫↪_ )
-
-open hPropView 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open import Cubical.Foundations.Transport using ( constSubstCommSlice )
+open ZFStructure 𝒮ʟ using ( S )
 ```
 
 <!--en-->
-## Embedding constants and coding syntax
-
-The section fixes a constructible set `W` as an element of the carrier `S` and asks how to code syntax over `W` as sets. Three steps compose: extract the type `Ab` of available constant symbols, embed each symbol into the hierarchy `V ℓ` with a certificate that it lies in `W`, and then apply the set-valued coding to the relabeled terms and formulas. The final lemma disposes of a bookkeeping issue arising because formulas are indexed by their arity.
+Nothing below depends on which `W`{.Agda} is chosen, so the module `Alphabet`{.Agda} fixes an arbitrary `W : S`{.Agda}. Only its underlying set `W .fst`{.Agda} is used; the rest of an element of `S`{.Agda} is the proof that this set is constructible.
 <!--zh-->
-## 嵌入常元并编码语法
-
-本节把可构造集合 `W` 取为载体 `S` 的一个元素，考察如何把 `W` 上的语法编码为集合。构造由三步复合而成：提取可用常元符号的类型 `Ab`，把每个符号嵌入层级 `V ℓ` 并附上它确实属于 `W` 的证书，然后对换标后的词项与公式施以取值于集合的编码。末尾的引理处理一个因公式按元数索引而产生的记账问题。
+下面的内容都不依赖于具体选取哪个 `W`{.Agda}，所以模块 `Alphabet`{.Agda} 固定任意的 `W : S`{.Agda}。只用到它的[底层]{.gloss}集合 `W .fst`{.Agda}；`S`{.Agda} 的元素的其余部分，是这个集合可构造的证明。
 <!--ja-->
-## 定数を埋め込んで構文を符号化する
-
-この節では、構成可能集合 `W` を台 `S` の要素として取り、`W` 上の構文をどのように集合へ符号化するかを考える。構成は三段階の合成である。まず利用可能な定数記号の型 `Ab` を取り出し、次に各記号を階層 `V ℓ` へ埋め込み、それが実際に `W` に属することの証拠を添え、最後に書き換え後の項と論理式に集合値の符号化を施す。最後の補題は、論理式がアリティで索引づけられることに由来する簿記上の問題を片づける。
-<!--/-->
-
-<!--en-->
-An element `W : S` packages a set of the hierarchy with structure data; `W .fst` is its underlying set. The type `Ab` is then `⟪ W .fst ⟫`, the type of indices for members of that set, and `ι` is the embedding `⟪ W .fst ⟫↪` that sends each index to the member it designates inside `V ℓ`. So an inhabitant of `Ab` is exactly an available constant symbol, and `ι` computes its denotation as a set.
-<!--zh-->
-元素 `W : S` 把层级中的一个集合与结构数据打包在一起；`W .fst` 是其底层集合。于是 `Ab` 就是 `⟪ W .fst ⟫`，即该集合元素的索引类型，而 `ι` 是嵌入 `⟪ W .fst ⟫↪`，把每个索引送到它在 `V ℓ` 中所指称的元素。因此 `Ab` 的元素恰好就是一个可用常元符号，`ι` 则算出它作为集合的指称。
-<!--ja-->
-要素 `W : S` は、階層のある集合を構造のデータとともに束ねたものである。`W .fst` がその台集合になる。したがって `Ab` は `⟪ W .fst ⟫`、つまりその集合の要素へのインデックスの型であり、`ι` は埋め込み `⟪ W .fst ⟫↪` で、各インデックスを `V ℓ` 内の指された要素へ送る。つまり `Ab` の要素こそが利用可能な定数記号であり、`ι` は集合としてのその指示対象を計算する。
+以下のどれも `W`{.Agda} の選び方に依存しないので、モジュール `Alphabet`{.Agda} は任意の `W : S`{.Agda} を固定する。使うのはその基礎となる集合 `W .fst`{.Agda} だけであり、`S`{.Agda} の要素の残りの部分は、この集合が構成可能であることの証明である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -111,60 +73,96 @@ module Alphabet (W : S) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Definition** (`Ab`{.Agda}) The alphabet is the canonical presentation `⟪ W .fst ⟫`{.Agda} of the underlying set of `W`{.Agda}. This is a type at the universe level `ℓ`{.Agda}, equivalent to the type of members of `W .fst`{.Agda}, so every member has exactly one name, and an element of `Ab`{.Agda} is a name, not yet a set.
+<!--zh-->
+**定义** (`Ab`{.Agda}) 字母表是 `W`{.Agda} 的[底层]{.gloss}集合的典范呈现 `⟪ W .fst ⟫`{.Agda}。它是宇宙等级 `ℓ`{.Agda} 上的类型，等价于 `W .fst`{.Agda} 的元素类型，所以每个元素恰有一个名字，而 `Ab`{.Agda} 的元素是名字，还不是集合。
+<!--ja-->
+**定義** (`Ab`{.Agda}) アルファベットは `W`{.Agda} の基礎となる集合の正準な提示 `⟪ W .fst ⟫`{.Agda} である。これは宇宙レベル `ℓ`{.Agda} の型で、`W .fst`{.Agda} の要素の型と同値なので、各要素はちょうど一つの名前を持ち、`Ab`{.Agda} の元は名前であってまだ集合ではない。
+<!--/-->
+
 ```agda
   Ab : Type ℓ
   Ab = ⟪ W .fst ⟫
+```
 
-  ι : Ab → V ℓ
+<!--en-->
+**Construction** (`ι`{.Agda}) The embedding `⟪ W .fst ⟫↪`{.Agda} sends a name to the set it denotes. The two roles stay apart: a name `q : Ab`{.Agda} is only an index, and `ι q : V♯`{.Agda} is the member of `W .fst`{.Agda} that it indexes.
+<!--zh-->
+**构造** (`ι`{.Agda}) 嵌入 `⟪ W .fst ⟫↪`{.Agda} 把名字送到它所指的集合。两种角色保持分开：名字 `q : Ab`{.Agda} 只是指标，`ι q : V♯`{.Agda} 才是它所编号的 `W .fst`{.Agda} 的元素。
+<!--ja-->
+**構成** (`ι`{.Agda}) 埋め込み `⟪ W .fst ⟫↪`{.Agda} は名前をそれが指す集合に送る。二つの役割は区別される。名前 `q : Ab`{.Agda} は添字にすぎず、`ι q : V♯`{.Agda} がそれが添字づける `W .fst`{.Agda} の要素である。
+<!--/-->
+
+```agda
+  ι : Ab → V♯
   ι = ⟪ W .fst ⟫↪
 ```
 
 <!--en-->
-The membership certificate `ι∈` says that for every constant symbol `q`, the set `ι q` genuinely is a member of `W .fst`; it is read off from the library's equivalence between membership and the classified membership relation `∈ₛ`. With the alphabet in place, `cd` and `ct` are now almost forced: `mapFo ι` and `mapTm ι` rewrite a formula or term by replacing each constant `con q` with `con (ι q)`, and the brackets `⌜_⌝` and `⌜_⌝ᵗ` from the hierarchy coding then package the result as a set. The logical skeleton of the formula survives the relabeling untouched, which is exactly why the coding can be reused.
+**Lemma** (`ι∈`{.Agda}) Every denotation belongs to the set that was named: `ι q ∈ᵗ W .fst`{.Agda} for each name `q`{.Agda}. This is the lemma `member`{.Agda} of the presentation applied to `W .fst`{.Agda}, and it shows that the constants of the relabeled language really are members of `W`{.Agda}.
 <!--zh-->
-成员关系证书 `ι∈` 说明：对每个常元符号 `q`，集合 `ι q` 确实是 `W .fst` 的元素；它由库中成员关系与带分类的成员关系 `∈ₛ` 之间的等价直接读出。字母表就位后，`cd` 与 `ct` 几乎是被逼出来的：`mapFo ι` 与 `mapTm ι` 把每处常元 `con q` 替换为 `con (ι q)` 来改写公式或词项，随后层级编码的括号 `⌜_⌝` 与 `⌜_⌝ᵗ` 把所得结果打包为集合。改标后公式的逻辑骨架原样保留，这正是能够复用该编码的原因。
+**引理** (`ι∈`{.Agda}) 每个所指都属于被取名的那个集合：对每个名字 `q`{.Agda} 有 `ι q ∈ᵗ W .fst`{.Agda}。这就是呈现的引理 `member`{.Agda} 作用于 `W .fst`{.Agda}，它说明重新标注后的语言的常元确实是 `W`{.Agda} 的元素。
 <!--ja-->
-所属の証拠 `ι∈` は、各定数記号 `q` に対して集合 `ι q` が実際に `W .fst` の要素であることを述べる。これは、所属関係と分類つきの所属関係 `∈ₛ` との間のライブラリの同値からそのまま読み取れる。アルファベットが整うと、`cd` と `ct` はほとんど自動的に決まる。`mapFo ι` と `mapTm ι` が各定数 `con q` を `con (ι q)` に置き換えて論理式や項を書き換え、階層符号化の括弧 `⌜_⌝` と `⌜_⌝ᵗ` がその結果を集合としてまとめるのである。書き換えの後も論理式の論理的な骨格はそのまま保たれるので、既存の符号化をそのまま再利用できる。
+**補題** (`ι∈`{.Agda}) どの指示対象も、名前を付けた集合に属する。すなわち各名前 `q`{.Agda} について `ι q ∈ᵗ W .fst`{.Agda} が成り立つ。これは提示の補題 `member`{.Agda} を `W .fst`{.Agda} に適用したものであり、付け替えた言語の定数が確かに `W`{.Agda} の要素であることを示す。
 <!--/-->
 
 ```agda
-  ι∈ : (q : Ab) → ⟨ ι q ∈ W .fst ⟩
-  ι∈ q = ∈∈ₛ {a = ι q} {b = W .fst} .snd (∈ₛ⟪ W .fst ⟫↪ q)
-
-  cd : ∀ {n} → Formula Ab n → V ℓ
-  cd ψ = VCode.⌜ mapFo ι ψ ⌝
-
-  ct : ∀ {n} → Term Ab n → V ℓ
+  ι∈ : (q : Ab) → ι q ∈ᵗ W .fst
+  ι∈ q = member (W .fst) q
 ```
 
 <!--en-->
-A formula of type `Formula Ab n` carries an arity `n`, and in dependent type theory that index is part of the type. If a proof later needs `n` and `n'` to be equal, it transports the formula along a path `e : n ≡ n'`, and the transported formula is a different inhabitant syntactically even when the underlying formula is the same. The lemma `cd-subst` shows that this makes no difference for coding: `cd` applied to the transported formula equals `cd` applied to the original. The proof is by `J` on `e`, where the reflexive case holds because transporting along `refl` is the identity and `substRefl` makes that reduction explicit, leaving `cong cd` to equate the two applications.
+**Construction** (`cd`{.Agda} `ct`{.Agda}) Relabeling along `ι`{.Agda} replaces each constant by the set it denotes and leaves variables, connectives and quantifiers alone. This is `mapTm ι`{.Agda} on terms and `mapFo ι`{.Agda} on formulas. The relabeled syntax has sets of `V♯`{.Agda} as constants, which is the input that the coding brackets of `VCode`{.Agda} expect, so applying them gives the codes of syntax over the alphabet, for every arity `n`{.Agda}.
+
+- `cd`{.Agda} The code of a formula `ψ`{.Agda} over `Ab`{.Agda}.
+- `ct`{.Agda} The code of a term `t`{.Agda} over `Ab`{.Agda}.
 <!--zh-->
-类型 `Formula Ab n` 的公式带有元数 `n`，而在依值类型论中该索引是类型的一部分。若某个证明稍后需要 `n` 与 `n'` 相等，它会沿路径 `e : n ≡ n'` 对公式作传输；传输后的公式在语法上是另一个居民，即便底层的公式未变。引理 `cd-subst` 表明这对编码毫无影响：作用于传输后公式的 `cd` 等于作用于原公式的 `cd`。证明对 `e` 使用 `J`，自反情形成立是因为沿 `refl` 的传输是恒等，而 `substRefl` 把这一化简显式化，剩下由 `cong cd` 把两次作用等同起来。
+**构造** (`cd`{.Agda} `ct`{.Agda}) 沿 `ι`{.Agda} 重新标注，把每个常元换成它所指的集合，而变元、联结词与量词保持不变；对词项这是 `mapTm ι`{.Agda}，对公式这是 `mapFo ι`{.Agda}。重新标注后的句法以 `V♯`{.Agda} 的集合为常元，这正是 `VCode`{.Agda} 的编码括号所要求的输入，所以对每个元数 `n`{.Agda}，套上括号就得到字母表上句法的码。
+
+- `cd`{.Agda} 字母表 `Ab`{.Agda} 上公式 `ψ`{.Agda} 的码。
+- `ct`{.Agda} 字母表 `Ab`{.Agda} 上词项 `t`{.Agda} 的码。
 <!--ja-->
-型 `Formula Ab n` の論理式はアリティ `n` を伴い、依存型理論ではこのインデックスが型の一部である。後の証明で `n` と `n'` の相等が必要になると、経路 `e : n ≡ n'` に沿って論理式を輸送する。輸送された論理式は、元の論理式が同じでも、構文の上では別の要素である。補題 `cd-subst` は、これが符号化には何の影響も与えないことを示す。輸送後の論理式に適用した `cd` は、元の論理式に適用した `cd` と等しいのである。証明は `e` に対する `J` によるもので、反射的な場合は `refl` に沿った輸送が恒等写像であり、`substRefl` がこの簡約を明示するため成立し、残りは `cong cd` で二つの適用を結ぶ。
+**構成** (`cd`{.Agda} `ct`{.Agda}) `ι`{.Agda} に沿って付け替えると、各定数はそれが指す集合に置き換わり、変数、結合子、量化子はそのままである。これは項に対しては `mapTm ι`{.Agda}、論理式に対しては `mapFo ι`{.Agda} である。付け替えた構文は `V♯`{.Agda} の集合を定数とし、これは `VCode`{.Agda} の符号化括弧が要求する入力そのものなので、各アリティ `n`{.Agda} についてそれを施せばアルファベット上の構文の符号が得られる。
+
+- `cd`{.Agda} アルファベット `Ab`{.Agda} 上の論理式 `ψ`{.Agda} の符号。
+- `ct`{.Agda} アルファベット `Ab`{.Agda} 上の項 `t`{.Agda} の符号。
 <!--/-->
 
 ```agda
-  ct t = VCode.⌜ mapTm ι t ⌝ᵗ
+  cd : ∀ {n} → Formula Ab n → V♯
+  cd ψ = VCode.⌜ mapFo ι ψ ⌝
 
-  cd-subst : ∀ {n n'} (e : n ≡ n') (ψ : Formula Ab n) → cd (subst (Formula Ab) e ψ) ≡ cd ψ
-  cd-subst {n} e ψ = J (λ n' e' → cd (subst (Formula Ab) e' ψ) ≡ cd ψ)
-    (cong cd (substRefl {B = Formula Ab} ψ)) e
+  ct : ∀ {n} → Term Ab n → V♯
+  ct t = VCode.⌜ mapTm ι t ⌝ᵗ
 ```
+
+<!--en-->
+**Lemma** (`cd-subst`{.Agda}) A formula of type `Formula Ab n`{.Agda} has its arity in its type. Given a path `e : n ≡ n'`{.Agda} of arities, `subst (Formula Ab) e ψ`{.Agda} is the same formula transported to the other arity, and the lemma says that its code is the code of `ψ`{.Agda}, so the code does not notice how an arity is presented. **Proof** The code `cd`{.Agda} takes its values in the fixed type `V♯`{.Agda}, so the lemma is an instance of `constSubstCommSlice`{.Agda}, read in the reverse direction.
+<!--zh-->
+**引理** (`cd-subst`{.Agda}) 类型为 `Formula Ab n`{.Agda} 的公式把元数写在类型里。给定元数的路径 `e : n ≡ n'`{.Agda}，`subst (Formula Ab) e ψ`{.Agda} 是传送到另一个元数上的同一条公式，引理说它的码就是 `ψ`{.Agda} 的码，所以码不会察觉元数是怎样呈现的。**证明** 码 `cd`{.Agda} 取值于固定类型 `V♯`{.Agda}，所以这条引理是 `constSubstCommSlice`{.Agda} 的一个实例，方向反过来读。
+<!--ja-->
+**補題** (`cd-subst`{.Agda}) 型が `Formula Ab n`{.Agda} の論理式は、アリティを型の中に持つ。アリティのパス `e : n ≡ n'`{.Agda} が与えられると、`subst (Formula Ab) e ψ`{.Agda} は同じ論理式を別のアリティへ移したものであり、補題はその符号が `ψ`{.Agda} の符号であることを述べる。したがって符号はアリティがどう提示されているかに影響されない。**証明** 符号 `cd`{.Agda} は固定された型 `V♯`{.Agda} に値をとるので、この補題は `constSubstCommSlice`{.Agda} の事例であり、逆向きに読んだものである。
+<!--/-->
+
+```agda
+  cd-subst : ∀ {n n'} (e : n ≡ n') (ψ : Formula Ab n) → cd (subst (Formula Ab) e ψ) ≡ cd ψ
+  cd-subst e ψ = sym (constSubstCommSlice (Formula Ab) V♯ (λ _ → cd) e ψ)
+```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-`Alphabet W` regards the members of a constructible set `W` as the constant symbols of a first-order language, embeds each of them into the ambient hierarchy with the certificate `ι∈`, and returns the resulting set codes of terms and formulas through `ct` and `cd`. Because the coding never inspects the arity, `cd-subst` guarantees that transporting a formula across an equality of arities does not change its code.
+The alphabet `Ab`{.Agda} names the members of a constructible set `W`{.Agda}, the embedding `ι`{.Agda} sends each name to the set it denotes, and `ι∈`{.Agda} certifies that this set belongs to `W`{.Agda}. Relabeling along `ι`{.Agda} turns terms and formulas over `Ab`{.Agda} into syntax over `V♯`{.Agda}, whose codes are `ct`{.Agda} and `cd`{.Agda}, and `cd-subst`{.Agda} shows that these codes do not depend on how an arity is presented.
 <!--zh-->
 ## 小结
 
-`Alphabet W` 把可构造集合 `W` 的元素看作一阶语言的常元符号，将每个元素嵌入外围层级并附上证书 `ι∈`，再通过 `ct` 与 `cd` 给出词项与公式所得的集合码。由于编码从不查看元数，`cd-subst` 保证了沿元数相等的路径传输公式不会改变其码。
+字母表 `Ab`{.Agda} 给可构造集合 `W`{.Agda} 的元素取名，嵌入 `ι`{.Agda} 把每个名字送到它所指的集合，`ι∈`{.Agda} 保证这个集合属于 `W`{.Agda}。沿 `ι`{.Agda} 重新标注，把 `Ab`{.Agda} 上的词项与公式变成 `V♯`{.Agda} 上的句法，它们的码是 `ct`{.Agda} 与 `cd`{.Agda}，而 `cd-subst`{.Agda} 说明这些码不依赖于元数是怎样呈现的。
 <!--ja-->
 ## まとめ
 
-`Alphabet W` は構成可能集合 `W` の要素を一階言語の定数記号とみなし、それぞれを証拠 `ι∈` とともに周囲の階層へ埋め込み、`ct` と `cd` によって項と論理式の集合としての符号を与える。符号化がアリティを決して調べないため、`cd-subst` は、アリティの相等の経路に沿って論理式を輸送してもその符号が変わらないことを保証する。
+アルファベット `Ab`{.Agda} は構成可能集合 `W`{.Agda} の要素に名前を付け、埋め込み `ι`{.Agda} は各名前をそれが指す集合に送り、`ι∈`{.Agda} はこの集合が `W`{.Agda} に属することを保証する。`ι`{.Agda} に沿った付け替えは、`Ab`{.Agda} 上の項と論理式を `V♯`{.Agda} 上の構文に変え、その符号が `ct`{.Agda} と `cd`{.Agda} である。`cd-subst`{.Agda} は、これらの符号がアリティの提示のされ方に依存しないことを示す。
 <!--/-->

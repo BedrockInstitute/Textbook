@@ -12,388 +12,616 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
+This chapter proves the reflection step for a single existential formula: parameters drawn from an ordinal stage receive an answering stage, the least one that holds a witness, and iterating this step along a ladder of ordinals gives a [limit stage]{.term-ref #limit-stage} `top`{.Agda} that is closed under witnesses. For parameters in that stage, the existential formula holds in the constructible universe exactly when it has a witness in the stage (`reflect`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+本章证明单个存在公式的反射步骤：取自某个序数[层]{.term-ref #stage}的参数获得一个应答[层]{.term-ref #stage}，即含有见证的最小[层]{.term-ref #stage}；沿一列序数梯子迭代这一步骤，得到对见证封闭的[极限层]{.term-ref #limit-stage} `top`{.Agda}。对该[层]{.term-ref #stage}中的参数，存在公式在可构造宇宙中成立，当且仅当它在该[层]{.term-ref #stage}中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
+本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.ExistentialReflection {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.ExistentialReflection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+        ; module Connectives )
+open import Base.ResizedLEM using ( module Classical )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∃̇_ )
-import FOL.Semantics
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Model {ℓ} using ( union-family-in; union-family-out )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-in; Lset-out
-        ; Lset→isL )
-open import L.Ordinal {ℓ} using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
-open import L.Stage {ℓ} lem using ( LeastOrd; leastOrd )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import L.Constructible {ℓ} Ω♯r
+  using ( 𝒮ʟ; isL; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨_ )
+open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
+open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
 
 <!--en-->
+## The setting
 
-For one existential formula and parameters from a constructible stage, this chapter builds a larger ordinal stage that contains witnesses whenever the ambient constructible universe does. Iterating the witness-selection step and taking an ordinal limit makes the stage closed under answers to that formula.
+Existential reflection compares the quantifier of an existential formula over the whole constructible universe with the same quantifier over one stage. For a formula `∃̇ ψ`{.Agda}, the body `ψ`{.Agda} has `k + 1`{.Agda} free variables: position zero holds the quantified variable and the remaining positions hold `k`{.Agda} parameters, an environment `ρ`{.Agda}. We use the carrier `S`{.Agda} of constructible sets. The membership of `V♯`{.Agda} is written `_∈_`{.Agda}, with `_∈ᵗ_`{.Agda} the type of its proofs, and the connectives of the null propositions interpret the logical symbols.
 <!--zh-->
+## 设置
 
-对一条存在公式以及来自某个可构造层的参数，本章构造一个更大的序数层：只要环境可构造宇宙中存在见证，该层也包含见证。迭代见证选择步骤并取序数极限，可使这一层包含该公式对其中参数所需的见证。
+存在反射把存在公式的量词在整个可构造宇宙上的取值，与同一个量词在某一个[层]{.term-ref #stage}上的取值作比较。对公式 `∃̇ ψ`{.Agda}，主体 `ψ`{.Agda} 有 `k + 1`{.Agda} 个自由变元：位置零放被量化的变元，其余位置放 `k`{.Agda} 个参数，即一个环境 `ρ`{.Agda}。我们使用可构造集合的载体 `S`{.Agda}。`V♯`{.Agda} 的成员关系写作 `_∈_`{.Agda}，`_∈ᵗ_`{.Agda} 是它的证明的类型，零化命题的联结词解释各逻辑符号。
 <!--ja-->
+## 設定
 
-一つの存在論理式と構成可能段階から取ったパラメータに対し、周囲の構成可能宇宙に証人があればそれを含む、より大きな順序数段階を構成する。証人を選ぶ操作を反復して順序数極限を取ると、その論理式への解答について閉じた段階が得られる。
+存在反映は、存在論理式の量化子を構成可能宇宙全体で考えたものと、同じ量化子を一つの段階で考えたものを比較する。論理式 `∃̇ ψ`{.Agda} について、本体 `ψ`{.Agda} は `k + 1`{.Agda} 個の自由変数をもつ。位置 0 に量化される変数があり、残りの位置に `k`{.Agda} 個のパラメータ、すなわち環境 `ρ`{.Agda} がある。構成可能集合の台 `S`{.Agda} を使う。`V♯`{.Agda} の帰属関係は `_∈_`{.Agda} と書き、`_∈ᵗ_`{.Agda} はその証明の型であり、零化命題の結合子が論理記号を解釈する。
+<!--/-->
+
+```agda
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
+open Connectives {ℓ}
+```
+
+<!--en-->
+Classical reasoning is available inside the null propositions. The module `Classical`{.Agda}, instantiated with the null resizing `nr`{.Agda} of this chapter, provides `byCases`{.Agda}: a null goal can be proved by cases on any proposition of the large universe, with no decision made from outside. It is used once below, to distinguish whether the existential holds.
+<!--zh-->
+经典推理在零化命题内部可用。模块 `Classical`{.Agda} 以本章的零化命题降级 `nr`{.Agda} 实例化，提供 `byCases`{.Agda}：零化的目标可以对大宇宙中的任意命题分情形来证明，而无需从外部作出判定。它在下面只用一次，用来区分存在命题是否成立。
+<!--ja-->
+古典的な推論は零化命題の内部で使える。モジュール `Classical`{.Agda} を本章の零化命題リサイズ `nr`{.Agda} で実例化すると `byCases`{.Agda} が得られる。これは、零化命題であるゴールを大きな宇宙の任意の命題についての場合分けで証明でき、外部からの判定を必要としない。以下で一度だけ、存在命題が成り立つかどうかを区別するために使う。
+<!--/-->
+
+```agda
+open Classical nr using ( byCases )
+```
+
+<!--en-->
+Satisfaction `γ ⊨ φ`{.Agda} inside the constructible universe is the shared relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery for the class `isL`{.Agda}.
+<!--zh-->
+可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 是 `L.Constructible`{.Agda} 针对类 `isL`{.Agda} 从绝对性设施得到的共用关系。
+<!--ja-->
+構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} がクラス `isL`{.Agda} について絶対性の仕組みから作る共有の関係である。
 <!--/-->
 
 <!--en-->
-It can be done, and the argument is Montague's. Fix a matrix and an environment of
-parameters. If a witness exists at all, there is a least stage containing one,
-and that stage is a set-sized answer to a class-sized question. Range over all
-tuples of parameters drawn from one stage, bound the answers, and the result is a
-single stage that answers for every tuple from the stage below. Iterate that step
-through the natural numbers and take the union: the limit answers for its own
-parameters, because any finite tuple from the limit already lies in some finite
-layer, whose answers were bounded at the next.
-
-Two departures from the usual practice occur here. The choice of witness is where a
-well-ordering of L is normally invoked, and it is not needed: what the
-argument requires is a canonical *ordinal*, not a canonical element, and the
-ordinals are already well-ordered by membership. So the least stage that holds a
-witness is taken directly, by the descent of the stage chapter, without deciding
-which witness is there. And the parameters are a tuple from the start. Writing the
-one-parameter case first and generalizing later would mean writing the whole
-construction twice, since every step of it is indifferent to how many parameters
-there are; the only place the tuple matters is in locating it, where finitely many
-layers have to be merged into one.
+The ladder construction below merges two finite indices, and for this we need the commutativity of addition of natural numbers, `+-comm`{.Agda} from the Cubical library.
 <!--zh-->
-这一构造可以完成，其论证出自 Montague。固定一个矩阵与一个参数环境。若见证存在，就有一个包含见证的最小层，从而以一个集合大小的层控制原本涉及真类的搜索。取遍某一层中的全部参数元组，并为所得各层取一个共同上界，便得到单一层，其中包含下方层每个元组所需的见证。沿自然数迭代这一步并取并，所得极限也具有相同性质：极限中的任何有穷元组早已属于某个有穷层，而该层所需见证的层在下一层已被界住。
-
-此处有两点与通常做法不同。通常会在选择见证时使用 L 的良序，而这里并不需要：论证所需的是典范的**序数**，而非典范的元素，并且序数已经由成员关系良序化。因此，可由讨论层的一章的下降论证直接取包含见证的最小层，而不指定其中究竟是哪一个见证。此外，参数从一开始就是元组。若先处理单参数情形再作推广，就要把整个构造写两遍，因为构造的每一步都不依赖参数的个数；只有在定位元组时需要考虑这一点，并把有穷多个层合并成一个。
+下面的梯子构造要合并两个有限的下标，为此需要自然数加法的交换律，即 Cubical 库中的 `+-comm`{.Agda}。
+<!--ja-->
+以下の梯子の構成では二つの有限な添字を併合するので、自然数の加法の可換性、すなわち Cubical ライブラリの `+-comm`{.Agda} が必要になる。
 <!--/-->
 
 ```agda
 open import Cubical.Data.Nat using ( +-comm )
-
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; sett; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ∈∈ₛ; ∈-asFiber; ⟪_⟫; ⟪_⟫↪; ∈ₛ⟪_⟫↪_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( ∅; ⋃_ )
-
-open hPropView 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
-## Environments drawn from a stage
+## Environments inside a stage
 
-An element of a stage becomes an element of the class model by the tower's
-membership criterion, so a stage's index set is a supply of parameters, and a
-tuple of indices is a supply of environments. That is what makes the bounding
-lemma applicable below: the tuples form a type of the ambient size, being a
-vector over one.
+The parameters of a formula are constructible sets, and we must say when they lie in a stage and enumerate them by a small type. A stage `Lset σ`{.Agda} for an ordinal `σ`{.Agda} is presented by the small type `⟪ Lset σ ⟫`{.Agda}. Every member of such a stage is constructible, because `σ`{.Agda} is an ordinal, and `LsetElt σ oσ m`{.Agda} is the member presented by the index `m`{.Agda}, packaged as an element of `S`{.Agda}.
 <!--zh-->
-## 取自一层的环境
+## [层]{.term-ref #stage}内的环境
 
-参数取自层的索引集，索引元组则给出环境：层的一个元素经塔的成员关系判据成为类模型的一个元素。正是这一点使下面的界层引理得以适用：诸元组构成周遭大小的类型，因为它正是其上的向量。
+公式的参数是可构造集合，我们需要说明它们何时落在某个[层]{.term-ref #stage}中，并用小类型把它们枚举出来。对序数 `σ`{.Agda}，[层]{.term-ref #stage} `Lset σ`{.Agda} 由小类型 `⟪ Lset σ ⟫`{.Agda} 呈现。这样的[层]{.term-ref #stage}的每个元素都是可构造的，因为 `σ`{.Agda} 是序数；`LsetElt σ oσ m`{.Agda} 是下标 `m`{.Agda} 所呈现的元素，被打包成 `S`{.Agda} 的元素。
 <!--ja-->
-## 環境を一つの段階から取る
+## 段階の中の環境
 
-`LsetEnv`{.Agda} は段階の小さな提示からパラメータ環境を作り、`Below σ ρ`{.Agda} は環境の全成分が `Lset σ`{.Agda} に属することを表す。この条件は段階を大きくすると保存される。
-<!--/-->
-
-<!--en-->
-An environment *lies below* a stage when each of its entries does. Reading the
-tuple of indices back off such an environment is the inverse operation, and it
-returns the equation as well, since the construction will need to know that the
-environment it bounded is the one it was given. The equation is where
-constructibility being a proposition is used: two elements of the model agree as
-soon as their underlying sets do.
-<!--zh-->
-一个环境**落在**某层之下，指它的每一项都落在其下。从这样的环境读回索引元组是逆向的操作，且同时给出等式，因为构造需要知道：它所界定的环境正是输入的那一个。等式正是用到「可构造性是命题」之处：模型的两个元素，只要底集相同就相等。
+論理式のパラメータは構成可能集合であり、それらがいつ段階に属するかを述べ、小さな型で列挙する必要がある。順序数 `σ`{.Agda} に対して、段階 `Lset σ`{.Agda} は小さな型 `⟪ Lset σ ⟫`{.Agda} で提示される。`σ`{.Agda} は順序数なので、そのような段階のすべての要素は構成可能であり、`LsetElt σ oσ m`{.Agda} は添字 `m`{.Agda} が提示する要素を `S`{.Agda} の要素として包んだものである。
 <!--/-->
 
 ```agda
-LsetElt : (σ : V ℓ) → IsOrd σ → ⟪ Lset σ ⟫ → S
-LsetElt σ oσ m = ⟪ Lset σ ⟫↪ m
-               , Lset→isL σ oσ (⟪ Lset σ ⟫↪ m)
-                   (∈∈ₛ {a = ⟪ Lset σ ⟫↪ m} {b = Lset σ} .snd (∈ₛ⟪ Lset σ ⟫↪ m))
+LsetElt : (σ : V♯) → IsOrd σ → ⟪ Lset σ ⟫ → S
+LsetElt σ oσ m = ⟪ Lset σ ⟫↪ m , Lset→isL σ oσ (⟪ Lset σ ⟫↪ m) (member (Lset σ) m)
+```
 
-LsetEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} → Vec (⟪ Lset σ ⟫) k → Vec S k
+<!--en-->
+A vector of indices gives an environment, entry by entry.
+<!--zh-->
+下标向量逐项给出一个环境。
+<!--ja-->
+添字のベクトルは、成分ごとに環境を与える。
+<!--/-->
+
+```agda
+LsetEnv : (σ : V♯) (oσ : IsOrd σ) {k : ℕ} → Vec (⟪ Lset σ ⟫) k → Vec S k
 LsetEnv σ oσ []       = []
 LsetEnv σ oσ (m ∷ ms) = LsetElt σ oσ m ∷ LsetEnv σ oσ ms
+```
 
-Below : (σ : V ℓ) {k : ℕ} → Vec S k → Type (ℓ-suc ℓ)
+<!--en-->
+An environment lies below `σ`{.Agda} when all its entries belong to `Lset σ`{.Agda}. The definition is by recursion on the vector, with `⊤*`{.Agda} for the empty environment.
+<!--zh-->
+环境的所有分量都属于 `Lset σ`{.Agda} 时，称它在 `σ`{.Agda} 之下。定义对向量递归，空环境对应 `⊤*`{.Agda}。
+<!--ja-->
+環境のすべての成分が `Lset σ`{.Agda} に属するとき、その環境は `σ`{.Agda} の下にあるという。定義はベクトルについての再帰であり、空の環境には `⊤*`{.Agda} を対応させる。
+<!--/-->
+
+```agda
+Below : (σ : V♯) {k : ℕ} → Vec S k → Type (ℓ-suc ℓ)
 Below σ []      = ⊤*
-Below σ (p ∷ ρ) = ⟨ p .fst ∈ Lset σ ⟩ × Below σ ρ
+Below σ (p ∷ ρ) = (p .fst ∈ᵗ Lset σ) × Below σ ρ
+```
 
-Below-mono : {σ τ : V ℓ} → ⟨ σ ∈ τ ⟩ → {k : ℕ} {ρ : Vec S k}
-           → Below σ ρ → Below τ ρ
-Below-mono σ∈τ {ρ = []}    _         = tt*
-Below-mono σ∈τ {ρ = p ∷ ρ} (h , hs) =
-  Lset-mono σ∈τ h , Below-mono σ∈τ hs
+<!--en-->
+Stages increase along membership, so an environment below `σ`{.Agda} is below every `τ`{.Agda} with `σ ∈ᵗ τ`{.Agda}.
+<!--zh-->
+[层]{.term-ref #stage}沿成员关系递增，所以在 `σ`{.Agda} 之下的环境，在每个满足 `σ ∈ᵗ τ`{.Agda} 的 `τ`{.Agda} 之下。
+<!--ja-->
+段階は帰属に沿って増大するので、`σ`{.Agda} の下にある環境は、`σ ∈ᵗ τ`{.Agda} を満たすすべての `τ`{.Agda} の下にある。
+<!--/-->
 
-indexEnv : (σ : V ℓ) (oσ : IsOrd σ) {k : ℕ} (ρ : Vec S k) → Below σ ρ
+```agda
+Below-mono : {σ τ : V♯} → σ ∈ᵗ τ → {k : ℕ} {ρ : Vec S k} → Below σ ρ → Below τ ρ
+Below-mono σ∈τ {ρ = []}    _        = tt*
+Below-mono σ∈τ {ρ = p ∷ ρ} (h , hs) = Lset-mono σ∈τ h , Below-mono σ∈τ hs
+```
+
+<!--en-->
+**Lemma** (`indexEnv`{.Agda}) Every environment below `σ`{.Agda} is `LsetEnv σ oσ ms`{.Agda} for some vector of indices `ms`{.Agda}. The environments below a stage are therefore the images of a small type, which is what the bounding of ordinals will require.
+<!--zh-->
+**引理** (`indexEnv`{.Agda}) 在 `σ`{.Agda} 之下的每个环境都是某个下标向量 `ms`{.Agda} 对应的 `LsetEnv σ oσ ms`{.Agda}。因此一个[层]{.term-ref #stage}之下的环境是某个小类型的像，这正是后面界定序数时所需要的。
+<!--ja-->
+**補題** (`indexEnv`{.Agda}) `σ`{.Agda} の下にあるすべての環境は、ある添字のベクトル `ms`{.Agda} について `LsetEnv σ oσ ms`{.Agda} に等しい。したがって段階の下にある環境は小さな型の像であり、これは後で順序数の上界を取るときに必要になる。
+<!--/-->
+
+```agda
+indexEnv : (σ : V♯) (oσ : IsOrd σ) {k : ℕ} (ρ : Vec S k) → Below σ ρ
          → Σ[ ms ∶ Vec (⟪ Lset σ ⟫) k ] (LsetEnv σ oσ ms ≡ ρ)
+```
+
+<!--en-->
+**Proof** We recurse on the environment. The empty environment is given by the empty vector.
+<!--zh-->
+**证明** 我们对环境递归。空环境由空向量给出。
+<!--ja-->
+**証明** 環境についての再帰で示す。空の環境は空のベクトルで与えられる。
+<!--/-->
+
+```agda
 indexEnv σ oσ []      _        = [] , refl
+```
+
+<!--en-->
+For `p ∷ ρ`{.Agda}, the index of the first entry is combined with the vector for the tail, and the equality of environments is built from the equality for the first entry and the equality for the tail.
+<!--zh-->
+对 `p ∷ ρ`{.Agda}，首项的下标与尾部的向量合在一起，环境的等式由首项的等式和尾部的等式构成。
+<!--ja-->
+`p ∷ ρ`{.Agda} については、先頭の成分の添字と尾部のベクトルを合わせ、環境の等式は先頭の成分の等式と尾部の等式から作る。
+<!--/-->
+
+```agda
 indexEnv σ oσ (p ∷ ρ) (h , hs) = (m ∷ rest .fst) , cong₂ _∷_ eltEq (rest .snd)
   where
-  fib = ∈-asFiber {a = p .fst} {b = Lset σ} h
-  m   = fib .fst
+```
+
+<!--en-->
+The index `m`{.Agda} of the first entry comes from its membership in the stage by `∈-asFiber`{.Agda}.
+<!--zh-->
+首项的下标 `m`{.Agda} 由它属于该[层]{.term-ref #stage}的证明经 `∈-asFiber`{.Agda} 得到。
+<!--ja-->
+先頭の成分の添字 `m`{.Agda} は、それが段階に属することから `∈-asFiber`{.Agda} によって得られる。
+<!--/-->
+
+```agda
+  m : ⟪ Lset σ ⟫
+  m = ∈-asFiber h .fst
+```
+
+<!--en-->
+The presented member equals `p`{.Agda}: their underlying sets agree, and constructibility is a proposition, so `Σ≡Prop`{.Agda} applies.
+<!--zh-->
+呈现的元素等于 `p`{.Agda}：它们的[底层]{.gloss}集合相同，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 适用。
+<!--ja-->
+提示された要素は `p`{.Agda} に等しい。基礎集合が一致し、構成可能性は命題なので、`Σ≡Prop`{.Agda} が使える。
+<!--/-->
+
+```agda
   eltEq : LsetElt σ oσ m ≡ p
-  eltEq = Σ≡Prop (λ x → ⟨ isL x ⟩isProp) (fib .snd)
+  eltEq = Σ≡Prop (λ x → ⟨ isL x ⟩isProp) (∈-asFiber h .snd)
+```
+
+<!--en-->
+The tail is indexed by the recursive call.
+<!--zh-->
+尾部的下标由递归调用给出。
+<!--ja-->
+尾部の添字は再帰呼び出しで与えられる。
+<!--/-->
+
+```agda
+  rest : Σ[ ms ∶ Vec (⟪ Lset σ ⟫) _ ] (LsetEnv σ oσ ms ≡ ρ)
   rest = indexEnv σ oσ ρ hs
 ```
 
 <!--en-->
-## The answering stage
+## Witnesses and answering stages
 
-Fix a matrix in one witness variable and `k` parameters. "Some witness for this
-environment lives in this stage" is a property of ordinals, so the stage
-chapter's descent applies to it directly. Its premise is that some ordinal has
-the property, which follows from satisfiability alone: a witness is an element of
-L, and an element of L lies in some stage by definition.
+Let `ψ`{.Agda} be a formula with parameters `ρ`{.Agda}. Three truth values concern it: the satisfaction of `ψ`{.Agda} at a candidate witness `q`{.Agda}, the existence of a witness, and the existence of a witness inside a given stage. The first is `Sat ψ ρ q`{.Agda}, the satisfaction of `ψ`{.Agda} at the environment `q ∷ ρ`{.Agda}.
 <!--zh-->
-## 作答层
+## 见证与应答[层]{.term-ref #stage}
 
-固定一个矩阵，其中含一个见证变元与 `k` 个参数。「这个环境的某个见证落在该层里」是序数的一条性质，故讨论层的那一章的下降直接适用于它。它的前提是某个序数具有该性质，而这仅凭可满足性即得：见证是 L 的元素，而 L 的元素按定义落在某一层里。
+设 `ψ`{.Agda} 是带参数 `ρ`{.Agda} 的公式。有三个真值与它相关：`ψ`{.Agda} 在候选见证 `q`{.Agda} 处的满足、见证的存在，以及在给定[层]{.term-ref #stage}内见证的存在。第一个是 `Sat ψ ρ q`{.Agda}，即 `ψ`{.Agda} 在环境 `q ∷ ρ`{.Agda} 处的满足。
 <!--ja-->
-## 解答を含む段階
+## 証拠と応答段階
 
-存在論理式が真なら、その証人は構成可能なので最小の段階を持つ。選択した証人とその段階を一つの順序数上界へ集めることで、与えられた環境への解答を含む段階を得る。
-<!--/-->
-
-<!--en-->
-Totality then wants a value even when no witness exists, and the excluded middle
-supplies the case distinction. As in the stage chapter, the distinction is made
-by an explicit auxiliary rather than by a `with`, because the load-bearing lemma
-below has to name the very same decision value and match on it.
-<!--zh-->
-其次，全函数性要求即便见证不存在也得有个值，而排中律给出分情形。一如讨论层的那一章，分情形由显式的辅助函数而非 `with` 作出，因为下面那条承重引理必须点名同一个判定值并在其上匹配。
+`ψ`{.Agda} をパラメータ `ρ`{.Agda} をもつ論理式とする。これに関わる真理値は三つある。候補の証拠 `q`{.Agda} での `ψ`{.Agda} の充足、証拠の存在、そして与えられた段階の中での証拠の存在である。一つ目は `Sat ψ ρ q`{.Agda}、すなわち環境 `q ∷ ρ`{.Agda} での `ψ`{.Agda} の充足である。
 <!--/-->
 
 ```agda
-Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → hProp (ℓ-suc ℓ)
+Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → Ω♯⁺ ℓ
 Sat ψ ρ q = (q ∷ ρ) ⊨ ψ
-
-SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → hProp (ℓ-suc ℓ)
-SatEx ψ ρ = ∃[ q ∶ S ] Sat ψ ρ q
-
-satExDecision : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
-              → Dec ⟨ SatEx ψ ρ ⟩
-satExDecision ψ ρ = FOL.Semantics.decideSatisfaction 𝒮ʟ id lem ρ (∃̇ ψ)
-
-Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V ℓ → hProp (ℓ-suc ℓ)
-Wit ψ ρ σ = ∃[ q ∶ S ] ((q .fst ∈ Lset σ) ⊓ Sat ψ ρ q)
-
-witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
-          → ∥ (Σ[ α ∶ V ℓ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩)) ∥₁
-witnessed ψ ρ = rec₁ squash₁
-  (λ { (q , satq) → map₁
-      (λ { (α , (oα , q∈Lα)) → α , (oα , ∣ q , (q∈Lα , satq) ∣₁) })
-      (q .snd) })
-
-pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
-     → LeastOrd (Wit ψ ρ)
-pick ψ ρ sat = leastOrd (Wit ψ ρ) (witnessed ψ ρ sat)
-
-decideStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
-            → Dec ⟨ SatEx ψ ρ ⟩ → V ℓ
-decideStage ψ ρ (yes sat) = pick ψ ρ sat .fst
-decideStage ψ ρ (no _)    = ∅
-
-pickStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V ℓ
-pickStage ψ ρ = decideStage ψ ρ (satExDecision ψ ρ)
-
-decideStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
-                  (d : Dec ⟨ SatEx ψ ρ ⟩)
-                → IsOrd (decideStage ψ ρ d)
-decideStage-ord ψ ρ (yes sat) = pick ψ ρ sat .snd .fst
-decideStage-ord ψ ρ (no _)    = ∅-ord
-
-pickStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
-              → IsOrd (pickStage ψ ρ)
-pickStage-ord ψ ρ = decideStage-ord ψ ρ (satExDecision ψ ρ)
 ```
 
 <!--en-->
-And the property the whole construction rests on: if the environment is
-satisfiable at all, its answering stage really does hold a witness. The proof has
-to know which branch the decision took, and it cannot ask, because the decision
-is a value of the excluded middle and nothing computes it. So it does the
-standard thing: quantify over the branch, remember the equation that the branch
-*is* the decision, and transport along it. In the false branch the hypothesis
-refutes itself.
+The existence of a witness is the sheaf existential of these satisfactions. By definition, it is the satisfaction of `∃̇ ψ`{.Agda} at `ρ`{.Agda}.
 <!--zh-->
-最后是整个构造所倚赖的那条性质：若环境根本可满足，则它的作答层确实装着一个见证。证明必须知道判定走的是哪一支，而它问不出来，因为判定是排中律的一个值，没有东西算得出它。于是它做那件标准的事：对分支作量化，记住「该分支**就是**那个判定」这条等式，并沿之搬运。在假分支上，假设自我反驳。
-<!--/-->
-
-```agda
-pickWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩
-            → ⟨ Wit ψ ρ (pickStage ψ ρ) ⟩
-pickWitness ψ ρ sat = go (satExDecision ψ ρ) refl
-  where
-  go : (d : Dec ⟨ SatEx ψ ρ ⟩)
-     → satExDecision ψ ρ ≡ d → ⟨ Wit ψ ρ (pickStage ψ ρ) ⟩
-  go (yes s) e = subst (λ d → ⟨ Wit ψ ρ (decideStage ψ ρ d) ⟩) (sym e)
-                   (pick ψ ρ s .snd .snd .fst)
-  go (no ¬s) e = ⊥₀-rec (¬s sat)
-```
-
-<!--en-->
-## Ladders and their limits
-
-What the argument actually needs is not one particular tower but a **ladder**: an
-ascending chain of ordinals indexed by the naturals. Its limit is the union, an
-ordinal because the union of a family of ordinals is; each rung belongs to the
-limit, since it belongs to its own successor and the successor is one of the sets
-being unioned; and the chain reaches forward, a rung belonging to every strictly
-later one, by composing one step with the transitivity of the later rung.
-<!--zh-->
-## 梯与其极限
-
-论证真正需要的不是某座特定的塔，而是一架**梯**：由自然数索引的、上升的序数链。它的极限是并，且是序数，因为序数族之并是序数；每一级都属于极限，因为它属于自己的后继，而后继是被取并的集合之一；而这条链向前够得着，一级属于此后每个严格更晚的级，只需把一步与更晚那级的传递性复合。
+见证的存在是这些满足的层化存在量化。按定义，它就是 `∃̇ ψ`{.Agda} 在 `ρ`{.Agda} 处的满足。
 <!--ja-->
-## 梯子とその極限
-
-解答を含む段階を取る操作を自然数に沿って反復し、その順序数上界を極限とする。各有限段階は次へ含まれるため、極限段階は一回の解答操作で外へ出ない。
-<!--/-->
-
-<!--en-->
-Stating the reach with the gap as an explicit summand, rather than through an
-order relation, is what makes two rungs mergeable by addition alone. That matters
-because merging rungs is the only thing a tuple of parameters costs, and it is
-worth not paying for arithmetic to do it.
-
-Separating the ladder from the tower is worth a moment's care, because the next
-chapter needs a ladder built differently: one whose single step closes *all* the
-matrices of a formula at once. Everything below is proved of the ladder, so that
-chapter builds its ladder and gets the argument, rather than running it again.
-<!--zh-->
-把「够得着」的间隔写成显式的加项而非诉诸序关系，正是使两级仅凭加法即可合并的原因。这要紧，因为合并诸级是参数元组所付的唯一代价，而不必为此额外买一套算术。
-
-把梯与塔分开值得费些心思，因为下一章需要一架造法不同的梯：其单步一举闭合一条公式的**全部**矩阵。以下一切都是关于梯来证的，于是那一章只须造它的梯，便可得到这套论证，而不必重跑一遍。
+証拠の存在は、これらの充足の層化存在量化である。定義により、それは `∃̇ ψ`{.Agda} の `ρ`{.Agda} での充足にほかならない。
 <!--/-->
 
 ```agda
-ClosedFor : (β : V ℓ) {k : ℕ} (ψ : Formula S (suc k)) → Type (ℓ-suc ℓ)
-ClosedFor β {k} ψ = (ρ : Vec S k) → Below β ρ → ⟨ SatEx ψ ρ ⟩ → ⟨ Wit ψ ρ β ⟩
+SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → Ω♯⁺ ℓ
+SatEx ψ ρ = ∃̃[ q ∶ S ] Sat ψ ρ q
 ```
+
+<!--en-->
+The existence of a witness inside the stage `σ`{.Agda} also requires the underlying set of the witness to belong to `Lset σ`{.Agda}.
+<!--zh-->
+在[层]{.term-ref #stage} `σ`{.Agda} 内存在见证，还要求见证的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
+<!--ja-->
+段階 `σ`{.Agda} の中に証拠が存在するには、さらに証拠の基礎集合が `Lset σ`{.Agda} に属することが要る。
+<!--/-->
+
+```agda
+Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
+Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
+```
+
+<!--en-->
+**Lemma** (`witnessed`{.Agda}) If a witness exists, then some ordinal `α`{.Agda} has a witness in `Lset α`{.Agda}. The conclusion is a truncated existence, because we learn that such an `α`{.Agda} exists but not which one. The goal is null, so `rec♯`{.Agda} eliminates the existence of the witness `u`{.Agda}. Constructibility of `u`{.Agda} is itself such a truncated existence of a stage, and `map♯`{.Agda} pairs that stage with the witness inside it.
+<!--zh-->
+**引理** (`witnessed`{.Agda}) 若见证存在，则某个序数 `α`{.Agda} 在 `Lset α`{.Agda} 中有见证。结论是截断存在，因为我们只知道这样的 `α`{.Agda} 存在，而不知道是哪一个。目标是零化命题，所以 `rec♯`{.Agda} 消去见证 `u`{.Agda} 的存在。`u`{.Agda} 的可构造性本身就是某个[层]{.term-ref #stage}的截断存在，`map♯`{.Agda} 把那个[层]{.term-ref #stage}与其中的见证配成一对。
+<!--ja-->
+**補題** (`witnessed`{.Agda}) 証拠が存在するなら、ある順序数 `α`{.Agda} について `Lset α`{.Agda} の中に証拠がある。結論は切り詰められた存在である。そのような `α`{.Agda} が存在することは分かるが、どれであるかは分からないからである。ゴールは零化命題なので、`rec♯`{.Agda} が証拠 `u`{.Agda} の存在を除去する。`u`{.Agda} の構成可能性自体がある段階の切り詰められた存在であり、`map♯`{.Agda} がその段階と、その中の証拠を対にする。
+<!--/-->
+
+```agda
+witnessed : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩♯
+          → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩♯) ∥♯[ ℓ ]
+witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+  λ u → map♯ (λ t → t .fst , (t .snd .fst , ∣ u .fst , (t .snd .snd , u .snd) ∣♯)) (u .fst .snd)
+```
+
+<!--en-->
+**Definition** (`Answers`{.Agda}) A stage `σ`{.Agda} answers the question for `ψ`{.Agda} and `ρ`{.Agda} when the existence of a witness implies the existence of a witness in `Lset σ`{.Agda}. This is an implication of null propositions, and it does not require deciding whether a witness exists.
+<!--zh-->
+**定义** (`Answers`{.Agda}) [层]{.term-ref #stage} `σ`{.Agda} 对 `ψ`{.Agda} 与 `ρ`{.Agda} 的问题作出应答，是指见证的存在蕴涵 `Lset σ`{.Agda} 中见证的存在。这是零化命题之间的蕴涵，不要求判定见证是否存在。
+<!--ja-->
+**定義** (`Answers`{.Agda}) 段階 `σ`{.Agda} が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答するとは、証拠の存在が `Lset σ`{.Agda} の中の証拠の存在を含意することである。これは零化命題の間の含意であり、証拠が存在するかどうかを判定する必要はない。
+<!--/-->
+
+```agda
+Answers : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
+Answers ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
+```
+
+<!--en-->
+**Lemma** (`answered`{.Agda}) Some ordinal answers the question for `ψ`{.Agda} and `ρ`{.Agda}.
+<!--zh-->
+**引理** (`answered`{.Agda}) 某个序数对 `ψ`{.Agda} 与 `ρ`{.Agda} 的问题作出应答。
+<!--ja-->
+**補題** (`answered`{.Agda}) ある順序数が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答する。
+<!--/-->
+
+```agda
+answered : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
+         → ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Answers ψ ρ α ⟩♯) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** The goal is a truncated existence, which is null, so we may argue by cases on whether a witness exists, with `byCases`{.Agda}. If a witness exists, `witnessed`{.Agda} gives an ordinal containing one, and that witness proves the implication. If none exists, the empty ordinal `∅`{.Agda} answers, because the hypothesis of the implication is refuted. The case distinction decides nothing from outside; it produces only a truncated existence.
+<!--zh-->
+**证明** 目标是截断存在，它是零化命题，所以可以用 `byCases`{.Agda} 对见证是否存在分情形。若见证存在，`witnessed`{.Agda} 给出含有一个见证的序数，该见证证明了这个蕴涵。若不存在，则空序数 `∅`{.Agda} 作出应答，因为这个蕴涵的前提被反驳。这一分情形并不从外部判定任何事情，它只产生一个截断存在。
+<!--ja-->
+**証明** ゴールは切り詰められた存在であり、零化命題なので、`byCases`{.Agda} によって証拠が存在するかどうかで場合分けできる。証拠が存在するなら、`witnessed`{.Agda} が証拠を含む順序数を与え、その証拠が含意を証明する。存在しないなら、含意の前提が反駁されるので、空の順序数 `∅`{.Agda} が応答する。この場合分けは外部から何も判定せず、切り詰められた存在を作るだけである。
+<!--/-->
+
+```agda
+answered ψ ρ = byCases (SatEx ψ ρ .fst) Goal (null∥∥♯ _)
+  (λ s → map♯ (λ t → t .fst , (t .snd .fst , λ _ → t .snd .snd)) (witnessed ψ ρ s))
+  (λ ¬s → ∣ ∅ , (∅-ord , λ s → ⊥₀-rec (¬s s)) ∣♯)
+  where
+```
+
+<!--en-->
+The goal is the truncated existence of an answering ordinal, as a proposition of the large universe.
+<!--zh-->
+目标是应答序数的截断存在，作为大宇宙中的命题。
+<!--ja-->
+ゴールは、応答する順序数の切り詰められた存在であり、大きな宇宙の命題として扱う。
+<!--/-->
+
+```agda
+  Goal : hProp (ℓ-suc ℓ)
+  Goal = ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Answers ψ ρ α ⟩♯) ∥♯ₚ[ ℓ ]
+```
+
+<!--en-->
+**Construction** (`pick`{.Agda}) The answering ordinals have a least element, and it is available as data: from the truncated existence of an ordinal with a property valued in the null propositions, `leastOrd`{.Agda} extracts the least such ordinal.
+<!--zh-->
+**构造** (`pick`{.Agda}) 应答序数有最小元，并且它可作为数据取得：从取值于零化命题的性质的序数的截断存在出发，`leastOrd`{.Agda} 提取出最小的这样的序数。
+<!--ja-->
+**構成** (`pick`{.Agda}) 応答する順序数には最小元があり、それをデータとして取り出せる。零化命題に値をとる性質をもつ順序数の切り詰められた存在から、`leastOrd`{.Agda} がそのような最小の順序数を取り出す。
+<!--/-->
+
+```agda
+opaque
+  pick : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → LeastOrd (Answers ψ ρ)
+  pick ψ ρ = leastOrd (Answers ψ ρ) (λ σ → nr (Answers ψ ρ σ .fst) (Answers ψ ρ σ .snd)) (answered ψ ρ)
+```
+
+<!--en-->
+**Definition** (`pickStage`{.Agda}) The least answering ordinal, which we call the answering stage of `ψ`{.Agda} at `ρ`{.Agda}, is the first component of `pick`{.Agda}.
+<!--zh-->
+**定义** (`pickStage`{.Agda}) 最小的应答序数，我们称之为 `ψ`{.Agda} 在 `ρ`{.Agda} 处的应答[层]{.term-ref #stage}，它是 `pick`{.Agda} 的第一分量。
+<!--ja-->
+**定義** (`pickStage`{.Agda}) 最小の応答する順序数を、`ρ`{.Agda} での `ψ`{.Agda} の応答段階と呼ぶ。これは `pick`{.Agda} の第一成分である。
+<!--/-->
+
+```agda
+pickStage : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯
+pickStage ψ ρ = pick ψ ρ .fst
+```
+
+<!--en-->
+**Lemma** (`pickStage-ord`{.Agda}) The answering stage is an ordinal.
+<!--zh-->
+**引理** (`pickStage-ord`{.Agda}) 应答[层]{.term-ref #stage}是序数。
+<!--ja-->
+**補題** (`pickStage-ord`{.Agda}) 応答段階は順序数である。
+<!--/-->
+
+```agda
+pickStage-ord : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → IsOrd (pickStage ψ ρ)
+pickStage-ord ψ ρ = pick ψ ρ .snd .fst
+```
+
+<!--en-->
+**Lemma** (`pickWitness`{.Agda}) If a witness exists, then one lies in the answering stage. This is the answering implication applied to the existence of the witness.
+<!--zh-->
+**引理** (`pickWitness`{.Agda}) 若见证存在，则应答[层]{.term-ref #stage}中有一个见证。这就是把应答蕴涵作用于见证的存在。
+<!--ja-->
+**補題** (`pickWitness`{.Agda}) 証拠が存在するなら、応答段階の中に証拠がある。これは応答の含意を証拠の存在に適用したものである。
+<!--/-->
+
+```agda
+pickWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → ⟨ SatEx ψ ρ ⟩♯
+            → ⟨ Wit ψ ρ (pickStage ψ ρ) ⟩♯
+pickWitness ψ ρ = pick ψ ρ .snd .snd .fst
+```
+
+<!--en-->
+**Definition** (`ClosedFor`{.Agda}) A stage `β`{.Agda} is closed under witnesses for `ψ`{.Agda} when every environment below `β`{.Agda} that has a witness has one inside `Lset β`{.Agda}.
+<!--zh-->
+**定义** (`ClosedFor`{.Agda}) [层]{.term-ref #stage} `β`{.Agda} 对 `ψ`{.Agda} 的见证封闭，是指在 `β`{.Agda} 之下且有见证的每个环境，在 `Lset β`{.Agda} 内也有见证。
+<!--ja-->
+**定義** (`ClosedFor`{.Agda}) 段階 `β`{.Agda} が `ψ`{.Agda} の証拠について閉じているとは、`β`{.Agda} の下にある環境で証拠をもつものすべてが、`Lset β`{.Agda} の中にも証拠をもつことである。
+<!--/-->
+
+```agda
+ClosedFor : (β : V♯) {k : ℕ} (ψ : Formula S (suc k)) → Type (ℓ-suc ℓ)
+ClosedFor β {k} ψ = (ρ : Vec S k) → Below β ρ → ⟨ SatEx ψ ρ ⟩♯ → ⟨ Wit ψ ρ β ⟩♯
+```
+
+<!--en-->
+## The ladder of stages
+
+An answering stage serves one environment, but a closed stage must answer for all environments below it, and a larger stage has more environments and needs larger answers. We therefore iterate. The answering stages of all environments below a stage lie below a larger stage, whose environments are answered in turn, and so on. The module `Ladder`{.Agda} takes a resulting sequence of ordinals `G n`{.Agda}, each a member of the next, and shows that its union `top`{.Agda} is a stage closed under witnesses, once the answers for the environments below `G n`{.Agda} all belong to `G (suc n)`{.Agda}.
+<!--zh-->
+## [层]{.term-ref #stage}的梯子
+
+一个应答[层]{.term-ref #stage}只服务于一个环境，而封闭的[层]{.term-ref #stage}必须为它之下的所有环境作出应答，更大的[层]{.term-ref #stage}有更多的环境，需要更大的应答。因此我们迭代：某个[层]{.term-ref #stage}之下所有环境的应答[层]{.term-ref #stage}，落在一个更大的[层]{.term-ref #stage}之下；这个更大的[层]{.term-ref #stage}的环境又得到应答，如此继续。模块 `Ladder`{.Agda} 取这样得到的序数序列 `G n`{.Agda}，其中每个都是下一个的元素，并证明：只要 `G n`{.Agda} 之下的环境的应答都属于 `G (suc n)`{.Agda}，它们的并 `top`{.Agda} 就是对见证封闭的[层]{.term-ref #stage}。
+<!--ja-->
+## 段階の梯子
+
+応答段階は一つの環境に対応するだけだが、閉じた段階はその下にあるすべての環境に応答しなければならず、大きな段階には環境がより多くあり、より大きな応答が要る。そこで反復する。ある段階の下にあるすべての環境の応答段階は、より大きな段階の下にあり、その段階の環境が次に応答され、これが続く。モジュール `Ladder`{.Agda} は、こうして得られる順序数の列 `G n`{.Agda} を取る。各 `G n`{.Agda} は次の要素である。`G n`{.Agda} の下の環境の応答がすべて `G (suc n)`{.Agda} に属するなら、その和集合 `top`{.Agda} が証拠について閉じた段階であることを示す。
+<!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Ladder (G : ℕ → V ℓ) (G-ord : (n : ℕ) → IsOrd (G n))
-              (G-up : (n : ℕ) → ⟨ G n ∈ G (suc n) ⟩) where
+module Ladder (G : ℕ → V♯) (G-ord : (n : ℕ) → IsOrd (G n))
+              (G-up : (n : ℕ) → G n ∈ᵗ G (suc n)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
-```agda
-  reach : (n d : ℕ) → ⟨ G n ∈ G (suc (d + n)) ⟩
-  reach n 0    = G-up n
-  reach n (suc d) =
-    G-ord (suc (suc (d + n))) .fst {x = G (suc (d + n))} {y = G n}
-      (reach n d) (G-up (suc (d + n)))
-
-  fam : Lift {ℓ-zero} {ℓ} ℕ → V ℓ
-  fam i = G (lower i)
-
-  top : V ℓ
-  top = ⋃ (sett (Lift {ℓ-zero} {ℓ} ℕ) fam)
-
-  top-ord : IsOrd top
-  top-ord = setUnion-ord (Lift {ℓ-zero} {ℓ} ℕ) fam (λ i → G-ord (lower i))
-
-  G∈top : (n : ℕ) → ⟨ G n ∈ top ⟩
-  G∈top n = union-family-in (Lift {ℓ-zero} {ℓ} ℕ) fam (lift (suc n)) (G n) (G-up n)
-```
-
 <!--en-->
-The closure argument needs its parameters on a rung, not merely under the limit.
-For one parameter, two inversions get it there: an ordinal in the limit belongs
-to one of the sets being unioned, hence to a rung; and a set in the stage of the
-limit belongs, by the tower's characterization, to the operator applied to the
-stage of some smaller ordinal, so locating that ordinal and going back in places
-the set in that rung's stage.
-
-For a tuple, the rungs found for the entries have to be merged, and the reach
-lemma merges two of them: from rungs `n` and `m`, both reach rung `suc (n + m)`,
-one of them directly and the other after commuting the sum. Recursion on the
-tuple merges all of them, and monotonicity carries the earlier entries up.
+**Lemma** (`reach`{.Agda}) Every ordinal of the ladder belongs to all later ordinals: `G n ∈ᵗ G (suc (d + n))`{.Agda} for every `d`{.Agda}. The proof is by induction on `d`{.Agda}.
 <!--zh-->
-闭包论证要它的参数落在某一级上，而不只是落在极限之下。对单个参数，两次反演把它送到那里：极限中的序数属于被取并的集合之一，因而属于某一级；而极限之层中的集合，按塔的刻画，属于某个更小序数之层上的算子，故把那个序数定位，再走「进去」，就把该集合放进了那一级的层。
-
-对元组，为各项找到的诸级必须合并，而「够得着」引理合并其中两个：自级 `n` 与级 `m` 都够得着级 `suc (n + m)`，一个直接够到，另一个在交换加法之后够到。沿元组递归把它们全部合并，而单调性把靠前的诸项抬高。
+**引理** (`reach`{.Agda}) 梯子中的每个序数都属于所有后面的序数：对每个 `d`{.Agda}，有 `G n ∈ᵗ G (suc (d + n))`{.Agda}。证明对 `d`{.Agda} 归纳。
+<!--ja-->
+**補題** (`reach`{.Agda}) 梯子の各順序数は、それより後のすべての順序数に属する。すなわち、すべての `d`{.Agda} について `G n ∈ᵗ G (suc (d + n))`{.Agda} である。証明は `d`{.Agda} についての帰納法による。
 <!--/-->
 
 ```agda
-  δ∈top→fin : (δ : V ℓ) → ⟨ δ ∈ top ⟩ → ∥ (Σ[ N ∶ ℕ ] ⟨ δ ∈ G N ⟩) ∥₁
-  δ∈top→fin δ δ∈ = map₁ (λ { (i , h) → lower i , h })
-    (union-family-out (Lift {ℓ-zero} {ℓ} ℕ) fam δ δ∈)
+  reach : (n d : ℕ) → G n ∈ᵗ G (suc (d + n))
+  reach n 0       = G-up n
+```
 
-  localize₁ : (e : V ℓ) → ⟨ e ∈ Lset top ⟩ → ∥ (Σ[ N ∶ ℕ ] ⟨ e ∈ Lset (G N) ⟩) ∥₁
-  localize₁ e e∈ = rec₁ squash₁
-    (λ { (δ , (δ∈top , e∈𝒟ₒδ)) → map₁
-        (λ { (N , δ∈GN) → N , Lset-in (G N) δ e δ∈GN e∈𝒟ₒδ })
-        (δ∈top→fin δ δ∈top) })
+<!--en-->
+In the successor step, `G n`{.Agda} belongs to `G (suc (d + n))`{.Agda} by induction, and that ordinal belongs to `G (suc (suc (d + n)))`{.Agda} by `G-up`{.Agda}. The transitivity of the latter ordinal gives the claim.
+<!--zh-->
+在后继步骤中，由归纳假设 `G n`{.Agda} 属于 `G (suc (d + n))`{.Agda}，而由 `G-up`{.Agda}，该序数属于 `G (suc (suc (d + n)))`{.Agda}。后者作为序数是传递的，由此得到结论。
+<!--ja-->
+後者のステップでは、帰納法の仮定により `G n`{.Agda} は `G (suc (d + n))`{.Agda} に属し、`G-up`{.Agda} によりその順序数は `G (suc (suc (d + n)))`{.Agda} に属する。後者の順序数の推移性が主張を与える。
+<!--/-->
+
+```agda
+  reach n (suc d) =
+    G-ord (suc (suc (d + n))) .fst {x = G (suc (d + n))} {y = G n}
+      (reach n d) (G-up (suc (d + n)))
+```
+
+<!--en-->
+The ladder is a family indexed by the natural numbers lifted to level `ℓ`{.Agda}, so that it is a small family and its union is a set of `V♯`{.Agda}.
+<!--zh-->
+梯子是由提升到等级 `ℓ`{.Agda} 的自然数编号的族，所以它是小族，它的并是 `V♯`{.Agda} 的集合。
+<!--ja-->
+梯子は、レベル `ℓ`{.Agda} に持ち上げた自然数で添字付けられた族であり、小さな族なので、その和集合は `V♯`{.Agda} の集合である。
+<!--/-->
+
+```agda
+  fam : Lift {ℓ-zero} {ℓ} ℕ → V♯
+  fam i = G (lower i)
+```
+
+<!--en-->
+The union of the family is the [limit stage]{.term-ref #limit-stage} `top`{.Agda}.
+<!--zh-->
+这个族的并就是[极限层]{.term-ref #limit-stage} `top`{.Agda}。
+<!--ja-->
+この族の和集合が[極限段階]{.term-ref #limit-stage} `top`{.Agda} である。
+<!--/-->
+
+```agda
+  top : V♯
+  top = ⋃ᶠ (Lift {ℓ-zero} {ℓ} ℕ) fam
+```
+
+<!--en-->
+A union of ordinals is an ordinal, by `setUnion-ord`{.Agda}.
+<!--zh-->
+序数的并是序数，这是 `setUnion-ord`{.Agda}。
+<!--ja-->
+順序数の和集合は順序数である。これは `setUnion-ord`{.Agda} による。
+<!--/-->
+
+```agda
+  top-ord : IsOrd top
+  top-ord = setUnion-ord (Lift {ℓ-zero} {ℓ} ℕ) fam (λ i → G-ord (lower i))
+```
+
+<!--en-->
+Each ordinal `G n`{.Agda} belongs to `top`{.Agda}, because it belongs to `G (suc n)`{.Agda}, which is in the family.
+<!--zh-->
+每个序数 `G n`{.Agda} 都属于 `top`{.Agda}，因为它属于 `G (suc n)`{.Agda}，而后者在这个族中。
+<!--ja-->
+各順序数 `G n`{.Agda} は `top`{.Agda} に属する。それが族に含まれる `G (suc n)`{.Agda} に属するからである。
+<!--/-->
+
+```agda
+  G∈top : (n : ℕ) → G n ∈ᵗ top
+  G∈top n = ⋃ᶠ← ∣ lift (suc n) , G-up n ∣♯
+```
+
+<!--en-->
+Conversely, a member of `top`{.Agda} belongs to some `G N`{.Agda}. The membership in a union is a sheaf existential, so the conclusion is again a truncated existence.
+<!--zh-->
+反过来，`top`{.Agda} 的每个元素属于某个 `G N`{.Agda}。属于一个并是层化存在量化，所以结论同样是截断存在。
+<!--ja-->
+逆に、`top`{.Agda} の要素はある `G N`{.Agda} に属する。和集合への所属は層化存在量化なので、結論はここでも切り詰められた存在である。
+<!--/-->
+
+```agda
+  δ∈top→fin : (δ : V♯) → δ ∈ᵗ top → ∥ Σ[ N ∶ ℕ ] (δ ∈ᵗ G N) ∥♯[ ℓ ]
+  δ∈top→fin δ δ∈ = map♯ (λ t → lower (t .fst) , t .snd) (⋃ᶠ→ δ∈)
+```
+
+<!--en-->
+**Lemma** (`localize₁`{.Agda}) A set in `Lset top`{.Agda} lies in `Lset (G N)`{.Agda} for some `N`{.Agda}. By `Lset-out`{.Agda}, membership in `Lset top`{.Agda} means that the set is a definable subset of `Lset δ`{.Agda} for some `δ`{.Agda} in `top`{.Agda}; the previous lemma puts `δ`{.Agda} in some `G N`{.Agda}, and `Lset-in`{.Agda} puts the set in `Lset (G N)`{.Agda}.
+<!--zh-->
+**引理** (`localize₁`{.Agda}) `Lset top`{.Agda} 中的集合对某个 `N`{.Agda} 属于 `Lset (G N)`{.Agda}。由 `Lset-out`{.Agda}，属于 `Lset top`{.Agda} 意味着该集合是 `top`{.Agda} 中某个 `δ`{.Agda} 的 `Lset δ`{.Agda} 的可定义子集；上一条引理把 `δ`{.Agda} 放入某个 `G N`{.Agda}，`Lset-in`{.Agda} 再把该集合放入 `Lset (G N)`{.Agda}。
+<!--ja-->
+**補題** (`localize₁`{.Agda}) `Lset top`{.Agda} の集合は、ある `N`{.Agda} について `Lset (G N)`{.Agda} に属する。`Lset-out`{.Agda} により、`Lset top`{.Agda} に属することは、その集合が `top`{.Agda} のある `δ`{.Agda} について `Lset δ`{.Agda} の定義可能部分集合であることを意味する。前の補題が `δ`{.Agda} をある `G N`{.Agda} に入れ、`Lset-in`{.Agda} がその集合を `Lset (G N)`{.Agda} に入れる。
+<!--/-->
+
+```agda
+  localize₁ : (e : V♯) → e ∈ᵗ Lset top → ∥ Σ[ N ∶ ℕ ] (e ∈ᵗ Lset (G N)) ∥♯[ ℓ ]
+  localize₁ e e∈ = rec♯ ∥ Σ[ N ∶ ℕ ] (e ∈ᵗ Lset (G N)) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    (λ t → map♯ (λ u → u .fst , Lset-in (G (u .fst)) (t .fst) e (u .snd) (t .snd .snd))
+                (δ∈top→fin (t .fst) (t .snd .fst)))
     (Lset-out top e e∈)
+```
 
-  localize : {j : ℕ} (ρ : Vec S j) → Below top ρ → ∥ (Σ[ N ∶ ℕ ] Below (G N) ρ) ∥₁
-  localize []      _        = ∣ zero , tt* ∣₁
-  localize (p ∷ ρ) (h , hs) = rec₁ squash₁
-    (λ { (N , h') → map₁ (merge N h') (localize ρ hs) })
+<!--en-->
+**Lemma** (`localize`{.Agda}) Every environment below `top`{.Agda} is below some `G N`{.Agda}. The conclusion is again a truncated existence.
+<!--zh-->
+**引理** (`localize`{.Agda}) `top`{.Agda} 之下的每个环境都在某个 `G N`{.Agda} 之下。结论同样是截断存在。
+<!--ja-->
+**補題** (`localize`{.Agda}) `top`{.Agda} の下にあるすべての環境は、ある `G N`{.Agda} の下にある。結論はここでも切り詰められた存在である。
+<!--/-->
+
+```agda
+  localize : {j : ℕ} (ρ : Vec S j) → Below top ρ → ∥ Σ[ N ∶ ℕ ] Below (G N) ρ ∥♯[ ℓ ]
+  localize []      _        = ∣ zero , tt* ∣♯
+```
+
+<!--en-->
+**Proof** The empty environment is below `G 0`{.Agda}. For `p ∷ ρ`{.Agda}, we localize the first entry and the tail separately, obtaining indices `N`{.Agda} and `M`{.Agda}, and merge them.
+<!--zh-->
+**证明** 空环境在 `G 0`{.Agda} 之下。对 `p ∷ ρ`{.Agda}，我们分别局部化首项与尾部，得到下标 `N`{.Agda} 与 `M`{.Agda}，再把它们合并。
+<!--ja-->
+**証明** 空の環境は `G 0`{.Agda} の下にある。`p ∷ ρ`{.Agda} については、先頭の成分と尾部を別々に局所化して添字 `N`{.Agda} と `M`{.Agda} を得て、それらを併合する。
+<!--/-->
+
+```agda
+  localize (p ∷ ρ) (h , hs) = rec♯ ∥ Σ[ N ∶ ℕ ] Below (G N) (p ∷ ρ) ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    (λ u → map♯ (merge (u .fst) (u .snd)) (localize ρ hs))
     (localize₁ (p .fst) h)
     where
-    merge : (N : ℕ) → ⟨ p .fst ∈ Lset (G N) ⟩
+```
+
+<!--en-->
+Merging takes the first entry in `Lset (G N)`{.Agda} and the tail below `G M`{.Agda}, and returns one index below which the whole environment lies.
+<!--zh-->
+合并取在 `Lset (G N)`{.Agda} 中的首项和在 `G M`{.Agda} 之下的尾部，返回一个下标，整个环境都在它之下。
+<!--ja-->
+併合は、`Lset (G N)`{.Agda} にある先頭の成分と `G M`{.Agda} の下にある尾部を取り、環境全体がその下にあるような一つの添字を返す。
+<!--/-->
+
+```agda
+    merge : (N : ℕ) → p .fst ∈ᵗ Lset (G N)
           → Σ[ M ∶ ℕ ] Below (G M) ρ
           → Σ[ M ∶ ℕ ] Below (G M) (p ∷ ρ)
+```
+
+<!--en-->
+We take `suc (M + N)`{.Agda}. By `reach`{.Agda}, `G N`{.Agda} belongs to `G (suc (M + N))`{.Agda}, and so does `G M`{.Agda}, after rewriting the sum by `+-comm`{.Agda}. The monotonicity of stages carries the first entry up, and the monotonicity of `Below`{.Agda} carries the tail up.
+<!--zh-->
+我们取 `suc (M + N)`{.Agda}。由 `reach`{.Agda}，`G N`{.Agda} 属于 `G (suc (M + N))`{.Agda}，`G M`{.Agda} 也是如此，只需先用 `+-comm`{.Agda} 改写其中的和。[层]{.term-ref #stage}的单调性把首项上推，`Below`{.Agda} 的单调性把尾部上推。
+<!--ja-->
+`suc (M + N)`{.Agda} を取る。`reach`{.Agda} により `G N`{.Agda} は `G (suc (M + N))`{.Agda} に属し、`G M`{.Agda} も、和を `+-comm`{.Agda} で書き換えれば同様に属する。段階の単調性が先頭の成分を引き上げ、`Below`{.Agda} の単調性が尾部を引き上げる。
+<!--/-->
+
+```agda
     merge N h' (M , hs') = suc (M + N)
       , ( Lset-mono (reach N M) h'
-        , Below-mono (subst (λ n → ⟨ G M ∈ G (suc n) ⟩) (+-comm N M)
-                        (reach M N)) hs' )
+        , Below-mono (subst (λ n → G M ∈ᵗ G (suc n)) (+-comm N M) (reach M N)) hs' )
+```
 
-  land : (q : S) (σ τ : V ℓ)
-       → ⟨ q .fst ∈ Lset σ ⟩ → ⟨ σ ∈ τ ⟩ → ⟨ τ ∈ top ⟩ → ⟨ q .fst ∈ Lset top ⟩
+<!--en-->
+**Lemma** (`land`{.Agda}) If a set belongs to `Lset σ`{.Agda}, with `σ ∈ᵗ τ`{.Agda} and `τ ∈ᵗ top`{.Agda}, then it belongs to `Lset top`{.Agda}. Stages increase along membership, and we apply this twice.
+<!--zh-->
+**引理** (`land`{.Agda}) 若一个集合属于 `Lset σ`{.Agda}，且 `σ ∈ᵗ τ`{.Agda}、`τ ∈ᵗ top`{.Agda}，则它属于 `Lset top`{.Agda}。[层]{.term-ref #stage}沿成员关系递增，我们把这一点用了两次。
+<!--ja-->
+**補題** (`land`{.Agda}) 集合が `Lset σ`{.Agda} に属し、`σ ∈ᵗ τ`{.Agda} かつ `τ ∈ᵗ top`{.Agda} なら、それは `Lset top`{.Agda} に属する。段階は帰属に沿って増大するので、これを二回適用する。
+<!--/-->
+
+```agda
+  land : (q : S) (σ τ : V♯)
+       → q .fst ∈ᵗ Lset σ → σ ∈ᵗ τ → τ ∈ᵗ top → q .fst ∈ᵗ Lset top
   land q σ τ fq∈σ σ∈τ τ∈top =
     Lset-mono {α = top} {β = τ} τ∈top (Lset-mono {α = τ} {β = σ} σ∈τ fq∈σ)
 ```
 
 <!--en-->
-## Closure
-
-A ladder **answers** for a matrix when every environment indexed from a rung has
-its answering stage on the next rung. That one hypothesis is all the closure
-argument uses about how the ladder was built, and it is what the next section and
-the next chapter each supply in their own way.
+The remaining hypothesis concerns the answers. Fix the formula `ψ`{.Agda}. Suppose that for every `n`{.Agda} and every vector of indices `ms`{.Agda} into `Lset (G n)`{.Agda}, the answering stage of the corresponding environment belongs to `G (suc n)`{.Agda}. Then the next ordinal of the ladder accommodates all the answers for the environments drawn from the present one. The inner module fixes `ψ`{.Agda} and this hypothesis `answers`{.Agda}.
 <!--zh-->
-## 封闭性
-
-一架梯对某矩阵**作答**，指凡由某级索引出的环境，其作答层都落在下一级上。关于梯如何构造，闭包论证用到的假设仅此一条，而下一节与下一章各以自己的方式给出它。
+剩下的假设涉及应答。固定公式 `ψ`{.Agda}。设对每个 `n`{.Agda} 和 `Lset (G n)`{.Agda} 的每个下标向量 `ms`{.Agda}，相应环境的应答[层]{.term-ref #stage}都属于 `G (suc n)`{.Agda}。那么梯子的下一个序数就容纳了取自当前序数的环境的所有应答。内层模块固定 `ψ`{.Agda} 与这个假设 `answers`{.Agda}。
 <!--ja-->
-## 閉性
-
-`ClosedFor β ψ`{.Agda} は、`β` より前の段階から取ったパラメータに対する `ψ` の証人を `Lset β`{.Agda} が含むことを表す。梯子の極限はこの条件を満たし、より大きな順序数へも移せる。
-<!--/-->
-
-<!--en-->
-Given it, the limit is closed for the matrix. Locate the environment on a rung
-and name it there: it is the image of some tuple of indices of that rung's stage,
-up to an equality that the reading lemma returns along with the tuple. Its
-answering stage is on the next rung, so whatever lives in the answering stage
-lives in that rung's stage, hence under the limit; two applications of
-monotonicity, and the equation transported back.
-<!--zh-->
-有了它，极限对该矩阵闭合。把环境定位到某一级：它是那一级之层的某个索引元组的像，至多相差一个等式，而读取引理把它连同元组一并给出。它的作答层落在下一级上，故落在作答层里的东西便落在那一级的层里，因而落在极限之下；再用两次单调性，把那个等式移回去。
+残る仮定は応答に関わる。論理式 `ψ`{.Agda} を固定する。すべての `n`{.Agda} と `Lset (G n)`{.Agda} へのすべての添字ベクトル `ms`{.Agda} について、対応する環境の応答段階が `G (suc n)`{.Agda} に属するとする。すると梯子の次の順序数は、現在の順序数から取った環境のすべての応答を収める。内側のモジュールは `ψ`{.Agda} とこの仮定 `answers`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -401,92 +629,159 @@ monotonicity, and the equation transported back.
 ```agda
   module _ {k : ℕ} (ψ : Formula S (suc k))
            (answers : (n : ℕ) (ms : Vec (⟪ Lset (G n) ⟫) k)
-                    → ⟨ pickStage ψ (LsetEnv (G n) (G-ord n) ms) ∈ G (suc n) ⟩)
+                    → pickStage ψ (LsetEnv (G n) (G-ord n) ms) ∈ᵗ G (suc n))
            where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Lemma** (`closure`{.Agda}) The stage `top`{.Agda} is closed under witnesses for `ψ`{.Agda}.
+
+**Proof** Let `ρ`{.Agda} be an environment below `top`{.Agda} with a witness. By `localize`{.Agda} it is below some `G N`{.Agda}, and it remains to find a witness in `Lset top`{.Agda}. The goal is null, so `rec♯`{.Agda} eliminates the truncated existence of `N`{.Agda}.
+<!--zh-->
+**引理** (`closure`{.Agda}) [层]{.term-ref #stage} `top`{.Agda} 对 `ψ`{.Agda} 的见证封闭。
+
+**证明** 设 `ρ`{.Agda} 是 `top`{.Agda} 之下且有见证的环境。由 `localize`{.Agda}，它在某个 `G N`{.Agda} 之下，剩下要在 `Lset top`{.Agda} 中找到一个见证。目标是零化命题，所以 `rec♯`{.Agda} 消去 `N`{.Agda} 的截断存在。
+<!--ja-->
+**補題** (`closure`{.Agda}) 段階 `top`{.Agda} は `ψ`{.Agda} の証拠について閉じている。
+
+**証明** `ρ`{.Agda} を `top`{.Agda} の下にあり、証拠をもつ環境とする。`localize`{.Agda} により、それはある `G N`{.Agda} の下にあり、あとは `Lset top`{.Agda} の中に証拠を見つければよい。ゴールは零化命題なので、`rec♯`{.Agda} が `N`{.Agda} の切り詰められた存在を除去する。
+<!--/-->
+
 ```agda
     closure : ClosedFor top ψ
-    closure ρ below sat = rec₁ squash₁ atRung (localize ρ below)
+    closure ρ below sat = rec♯ (Wit ψ ρ top .fst) (Wit ψ ρ top .snd) atRung (localize ρ below)
       where
-      atRung : Σ[ N ∶ ℕ ] Below (G N) ρ → ⟨ Wit ψ ρ top ⟩
-      atRung (N , belowN) = map₁ found (pickWitness ψ ρₘ satₘ)
+```
+
+<!--en-->
+For a fixed `N`{.Agda} with `ρ`{.Agda} below `G N`{.Agda}, we use the answering stage of an environment of indices that presents `ρ`{.Agda}, and `pickWitness`{.Agda} gives a witness in it. The truncated existence is handled under `map♯`{.Agda}.
+<!--zh-->
+对固定的 `N`{.Agda}，当 `ρ`{.Agda} 在 `G N`{.Agda} 之下时，我们使用呈现 `ρ`{.Agda} 的下标环境的应答[层]{.term-ref #stage}，`pickWitness`{.Agda} 在其中给出一个见证。截断存在在 `map♯`{.Agda} 之下处理。
+<!--ja-->
+`ρ`{.Agda} が `G N`{.Agda} の下にあるような `N`{.Agda} を固定し、`ρ`{.Agda} を提示する添字の環境の応答段階を使う。`pickWitness`{.Agda} がその中の証拠を与える。切り詰められた存在は `map♯`{.Agda} の下で扱う。
+<!--/-->
+
+```agda
+      atRung : Σ[ N ∶ ℕ ] Below (G N) ρ → ⟨ Wit ψ ρ top ⟩♯
+      atRung (N , belowN) = map♯ found (pickWitness ψ ρₘ satₘ)
         where
+```
+
+<!--en-->
+Because `ρ`{.Agda} is below `G N`{.Agda}, `indexEnv`{.Agda} gives a vector of indices `ms`{.Agda} that presents `ρ`{.Agda}.
+<!--zh-->
+因为 `ρ`{.Agda} 在 `G N`{.Agda} 之下，`indexEnv`{.Agda} 给出呈现 `ρ`{.Agda} 的下标向量 `ms`{.Agda}。
+<!--ja-->
+`ρ`{.Agda} は `G N`{.Agda} の下にあるので、`indexEnv`{.Agda} は `ρ`{.Agda} を提示する添字のベクトル `ms`{.Agda} を与える。
+<!--/-->
+
+```agda
+        idx : Σ[ ms ∶ Vec (⟪ Lset (G N) ⟫) k ] (LsetEnv (G N) (G-ord N) ms ≡ ρ)
         idx = indexEnv (G N) (G-ord N) ρ belowN
+```
+
+<!--en-->
+We write `ρₘ`{.Agda} for the environment given by these indices, and `e`{.Agda} for the equality between it and `ρ`{.Agda}.
+<!--zh-->
+我们把这些下标给出的环境记作 `ρₘ`{.Agda}，把它与 `ρ`{.Agda} 的等式记作 `e`{.Agda}。
+<!--ja-->
+これらの添字が与える環境を `ρₘ`{.Agda} と書き、それと `ρ`{.Agda} の等式を `e`{.Agda} と書く。
+<!--/-->
+
+```agda
         ρₘ : Vec S k
         ρₘ = LsetEnv (G N) (G-ord N) (idx .fst)
         e : ρₘ ≡ ρ
         e = idx .snd
-        satₘ : ⟨ SatEx ψ ρₘ ⟩
-        satₘ = subst (λ r → ⟨ SatEx ψ r ⟩) (sym e) sat
-        found : Σ[ q ∶ S ] (⟨ q .fst ∈ Lset (pickStage ψ ρₘ) ⟩ × ⟨ Sat ψ ρₘ q ⟩)
-              → Σ[ q ∶ S ] (⟨ q .fst ∈ Lset top ⟩ × ⟨ Sat ψ ρ q ⟩)
-        found (q , (fq∈pick , satq)) = q
-          , ( land q (pickStage ψ ρₘ) (G (suc N))
-                fq∈pick (answers N (idx .fst)) (G∈top (suc N))
-            , subst (λ r → ⟨ Sat ψ r q ⟩) e satq )
 ```
 
 <!--en-->
-This gives the theorem that later chapters use. For an environment under the
-limit, the class model satisfies the existential exactly when a witness lies in
-the limit's stage. Forwards is closure; backwards is forgetting where the witness
-lives.
-
-The forward direction needs no translation step, because the two sides are the
-same proposition already: the semantics of an existential quantifier is the
-truncated sum over the carrier, and that is what `SatEx`{.Agda} was defined to
-be. So the theorem is closure with its statement rewritten, and moving between
-syntax and the meta-level requires no further work.
+The existence of a witness for `ρ`{.Agda} transports along `e`{.Agda} to the existence of a witness for `ρₘ`{.Agda}.
 <!--zh-->
-于是有了后续诸章将要使用的定理。对落在极限之下的环境，类模型满足那个存在量词，恰当极限之层中有一个见证。正向就是闭包，反向则不再追问见证落在哪一级。
-
-正向不需要翻译的一步，因为两侧本已是同一个命题：存在量词的语义是沿载体的截断和，而 `SatEx`{.Agda} 当初正是照这个定义写的。故定理只是闭包换了个说法，在语法与元层之间往返不需任何额外代价。
+`ρ`{.Agda} 有见证这一事实沿 `e`{.Agda} 传输为 `ρₘ`{.Agda} 有见证。
+<!--ja-->
+`ρ`{.Agda} に証拠があることは、`e`{.Agda} に沿って `ρₘ`{.Agda} に証拠があることに輸送される。
 <!--/-->
 
 ```agda
-    reflect-bwd : (ρ : Vec S k) → ⟨ Wit ψ ρ top ⟩ → ⟨ ρ ⊨ (∃̇ ψ) ⟩
-    reflect-bwd ρ = map₁ (λ { (q , (_ , satq)) → q , satq })
-
-    reflect : (ρ : Vec S k) → Below top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
-    reflect ρ below = ⇔toPath (closure ρ below) (reflect-bwd ρ)
+        satₘ : ⟨ SatEx ψ ρₘ ⟩♯
+        satₘ = subst (λ r → ⟨ SatEx ψ r ⟩♯) (sym e) sat
 ```
-</div>
-</details>
-
-</div>
-</details>
 
 <!--en-->
-## The step for a single matrix
-
-And the step. A stage's index set is a type of the ambient size, and so
-is any tuple over it, so the bounding lemma applies: the answering stages of all
-the environments drawn from one stage have a common bound. Merging that bound
-with the stage itself gives the step, which therefore both contains its argument,
-so that iterating it climbs, and contains every answer for the argument's
-environments, which is exactly the answering hypothesis.
+It remains to move a witness from the answering stage of `ρₘ`{.Agda} to `Lset top`{.Agda}, and from `ρₘ`{.Agda} back to `ρ`{.Agda}.
 <!--zh-->
-## 单个母式的步骤
-
-最后是那一步。层的索引集是周遭大小的类型，其上的元组也是，故界层引理适用：取自同一层的全部环境，其作答层有公共上界。把那个上界与该层本身合并，就得到步进，它因而既包含自己的自变量而使迭代得以攀升，又包含自变量的诸环境的每个回答，而后者恰是那条作答假设。
+剩下要把见证从 `ρₘ`{.Agda} 的应答[层]{.term-ref #stage}移到 `Lset top`{.Agda}，并把 `ρₘ`{.Agda} 换回 `ρ`{.Agda}。
 <!--ja-->
-## 一つの母式に対する段階
-
-一つの存在母式と出発段階に対し、順序数の段階を一つ進め、出発段階を含み、その母式へのすべての必要な解答について閉じた新しい段階を返す。
+あとは、証拠を `ρₘ`{.Agda} の応答段階から `Lset top`{.Agda} へ移し、`ρₘ`{.Agda} を `ρ`{.Agda} に戻すだけである。
 <!--/-->
 
+```agda
+        found : Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset (pickStage ψ ρₘ)) × ⟨ Sat ψ ρₘ q ⟩♯)
+              → Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset top) × ⟨ Sat ψ ρ q ⟩♯)
+```
+
 <!--en-->
-The step is sealed. Unfolded, it is a bound built from a bound built from the
-excluded middle, and the closure argument matches on rungs repeatedly; a
-transparent definition would push that whole tower into every conversion check.
-The three properties open the seal once each, and the last of them is the one
-place transitivity is used, so the chain from the answer through the bound into
-the step is closed inside the seal and the caller sees only its conclusion.
+The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypothesis `answers`{.Agda}, this answering stage belongs to `G (suc N)`{.Agda}, and `G (suc N)`{.Agda} belongs to `top`{.Agda}, so `land`{.Agda} puts `q`{.Agda} in `Lset top`{.Agda}. The satisfaction of `ψ`{.Agda} at `q ∷ ρₘ`{.Agda} transports back along `e`{.Agda} to `q ∷ ρ`{.Agda}.
 <!--zh-->
-步进被封印。展开来，它是由排中律所造的界再造出的界，而闭包论证反复在诸级上匹配；透明的定义会把那整座塔推进每一次转换检查。三条性质各开封一次，其中最后一条是唯一用到传递性之处，故从回答经上界进入步进的这条链封在印内，调用方只见其结论。
+见证 `q`{.Agda} 属于 `Lset (pickStage ψ ρₘ)`{.Agda}。由假设 `answers`{.Agda}，这个应答[层]{.term-ref #stage}属于 `G (suc N)`{.Agda}，而 `G (suc N)`{.Agda} 属于 `top`{.Agda}，所以 `land`{.Agda} 把 `q`{.Agda} 放入 `Lset top`{.Agda}。`ψ`{.Agda} 在 `q ∷ ρₘ`{.Agda} 处的满足沿 `e`{.Agda} 传输回 `q ∷ ρ`{.Agda}。
+<!--ja-->
+証拠 `q`{.Agda} は `Lset (pickStage ψ ρₘ)`{.Agda} に属する。仮定 `answers`{.Agda} により、この応答段階は `G (suc N)`{.Agda} に属し、`G (suc N)`{.Agda} は `top`{.Agda} に属するので、`land`{.Agda} が `q`{.Agda} を `Lset top`{.Agda} に入れる。`q ∷ ρₘ`{.Agda} での `ψ`{.Agda} の充足は、`e`{.Agda} に沿って `q ∷ ρ`{.Agda} に輸送して戻される。
+<!--/-->
+
+```agda
+        found (q , (fq∈pick , satq)) = q
+          , ( land q (pickStage ψ ρₘ) (G (suc N))
+                fq∈pick (answers N (idx .fst)) (G∈top (suc N))
+            , subst (λ r → ⟨ Sat ψ r q ⟩♯) e satq )
+```
+
+<!--en-->
+**Lemma** (`reflect-bwd`{.Agda}) A witness inside `Lset top`{.Agda} is in particular a witness: the existence of one gives the satisfaction of `∃̇ ψ`{.Agda} at `ρ`{.Agda}, by forgetting that the witness lies in the stage.
+<!--zh-->
+**引理** (`reflect-bwd`{.Agda}) `Lset top`{.Agda} 内的见证当然是见证：它的存在给出 `∃̇ ψ`{.Agda} 在 `ρ`{.Agda} 处的满足，只需忘掉见证位于该[层]{.term-ref #stage}这一点。
+<!--ja-->
+**補題** (`reflect-bwd`{.Agda}) `Lset top`{.Agda} の中の証拠はもちろん証拠である。その存在は、証拠が段階にあることを忘れることで、`ρ`{.Agda} での `∃̇ ψ`{.Agda} の充足を与える。
+<!--/-->
+
+```agda
+    reflect-bwd : (ρ : Vec S k) → ⟨ Wit ψ ρ top ⟩♯ → ⟨ ρ ⊨ (∃̇ ψ) ⟩♯
+    reflect-bwd ρ = map♯ (λ t → t .fst , t .snd .snd)
+```
+
+<!--en-->
+**Theorem** (`reflect`{.Agda}) For an environment `ρ`{.Agda} below `top`{.Agda}, the satisfaction of `∃̇ ψ`{.Agda} in the constructible universe is the existence of a witness in `Lset top`{.Agda}. By `Ω♯⁺≡`{.Agda} the equality is two implications, which are `closure`{.Agda} and `reflect-bwd`{.Agda}.
+<!--zh-->
+**定理** (`reflect`{.Agda}) 对 `top`{.Agda} 之下的环境 `ρ`{.Agda}，`∃̇ ψ`{.Agda} 在可构造宇宙中的满足，就是 `Lset top`{.Agda} 中见证的存在。由 `Ω♯⁺≡`{.Agda}，这个等式是两个蕴涵，即 `closure`{.Agda} 与 `reflect-bwd`{.Agda}。
+<!--ja-->
+**定理** (`reflect`{.Agda}) `top`{.Agda} の下にある環境 `ρ`{.Agda} について、`∃̇ ψ`{.Agda} の構成可能宇宙での充足は、`Lset top`{.Agda} の中の証拠の存在にほかならない。`Ω♯⁺≡`{.Agda} により、この等式は二つの含意、すなわち `closure`{.Agda} と `reflect-bwd`{.Agda} である。
+<!--/-->
+
+```agda
+    reflect : (ρ : Vec S k) → Below top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
+    reflect ρ below = Ω♯⁺≡ (closure ρ below) (reflect-bwd ρ)
+```
+
+</div>
+</details>
+
+</div>
+</details>
+
+<!--en-->
+## One step up the ladder
+
+The ladder requires that each ordinal contains the answers for the environments drawn from the previous one. The module `Single`{.Agda} constructs, for every ordinal `σ`{.Agda}, an ordinal `Fstep σ oσ`{.Agda} that does this. The environments below `σ`{.Agda} are indexed by the small type of vectors of indices into `Lset σ`{.Agda}, by `indexEnv`{.Agda}, so the family of their answering stages is small and has a bounding ordinal.
+<!--zh-->
+## 梯子上的一步
+
+梯子要求每个序数都容纳取自前一个序数的环境的应答。模块 `Single`{.Agda} 对每个序数 `σ`{.Agda} 构造满足此要求的序数 `Fstep σ oσ`{.Agda}。`σ`{.Agda} 之下的环境由 `indexEnv`{.Agda} 知被 `Lset σ`{.Agda} 的下标向量这一小类型编号，所以它们的应答[层]{.term-ref #stage}所成的族是小的，并有上界序数。
+<!--ja-->
+## 梯子の一段
+
+梯子は、各順序数が前の順序数から取った環境の応答を収めることを要求する。モジュール `Single`{.Agda} は、各順序数 `σ`{.Agda} に対して、これを満たす順序数 `Fstep σ oσ`{.Agda} を構成する。`σ`{.Agda} の下にある環境は、`indexEnv`{.Agda} により、`Lset σ`{.Agda} への添字ベクトルという小さな型で添字付けられるので、それらの応答段階の族は小さく、上界順序数をもつ。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -497,66 +792,106 @@ module Single {k : ℕ} (ψ : Formula S (suc k)) where
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Construction** (`Fbnd`{.Agda}) For every ordinal `σ`{.Agda} there is an ordinal above the answering stage of every environment presented by a vector of indices into `Lset σ`{.Agda}.
+<!--zh-->
+**构造** (`Fbnd`{.Agda}) 对每个序数 `σ`{.Agda}，存在一个序数，它高于由 `Lset σ`{.Agda} 的下标向量所呈现的每个环境的应答[层]{.term-ref #stage}。
+<!--ja-->
+**構成** (`Fbnd`{.Agda}) 各順序数 `σ`{.Agda} に対して、`Lset σ`{.Agda} への添字ベクトルが提示するすべての環境の応答段階より上にある順序数が存在する。
+<!--/-->
+
 ```agda
-  Fbnd : (σ : V ℓ) (oσ : IsOrd σ)
-       → Σ[ β ∶ V ℓ ] (IsOrd β × ((ms : Vec (⟪ Lset σ ⟫) k)
-                                 → ⟨ pickStage ψ (LsetEnv σ oσ ms) ∈ β ⟩))
+  Fbnd : (σ : V♯) (oσ : IsOrd σ)
+       → Σ[ β ∶ V♯ ] (IsOrd β × ((ms : Vec (⟪ Lset σ ⟫) k)
+                               → pickStage ψ (LsetEnv σ oσ ms) ∈ᵗ β))
+```
+
+<!--en-->
+The family of answering stages is indexed by the small type of vectors, and each member is an ordinal by `pickStage-ord`{.Agda}, so `boundingOrd`{.Agda} supplies the bound.
+<!--zh-->
+应答[层]{.term-ref #stage}的族由向量这一小类型编号，每个成员由 `pickStage-ord`{.Agda} 是序数，所以 `boundingOrd`{.Agda} 给出上界。
+<!--ja-->
+応答段階の族は小さなベクトルの型で添字付けられ、各要素は `pickStage-ord`{.Agda} により順序数なので、`boundingOrd`{.Agda} が上界を与える。
+<!--/-->
+
+```agda
   Fbnd σ oσ = boundingOrd (Vec (⟪ Lset σ ⟫) k)
                 (λ ms → pickStage ψ (LsetEnv σ oσ ms))
                 (λ ms → pickStage-ord ψ (LsetEnv σ oσ ms))
+```
 
+<!--en-->
+**Definition** (`Fstep`{.Agda}) The step `Fstep σ oσ`{.Agda} is an ordinal above both the bound `Fbnd σ oσ`{.Agda} and `σ`{.Agda} itself, from `bound2`{.Agda}.
+<!--zh-->
+**定义** (`Fstep`{.Agda}) 步骤 `Fstep σ oσ`{.Agda} 是由 `bound2`{.Agda} 得到的、高于上界 `Fbnd σ oσ`{.Agda} 以及 `σ`{.Agda} 本身的序数。
+<!--ja-->
+**定義** (`Fstep`{.Agda}) 一段 `Fstep σ oσ`{.Agda} は、`bound2`{.Agda} から得られる、上界 `Fbnd σ oσ`{.Agda} と `σ`{.Agda} 自身の両方より上にある順序数である。
+<!--/-->
+
+```agda
   opaque
-    Fstep : (σ : V ℓ) → IsOrd σ → V ℓ
+    Fstep : (σ : V♯) → IsOrd σ → V♯
     Fstep σ oσ = bound2 (Fbnd σ oσ .fst) σ (Fbnd σ oσ .snd .fst) oσ .fst
+```
 
+<!--en-->
+**Lemma** (`Fstep-ord`{.Agda}) The step is an ordinal, by the ordinal certificate that `bound2`{.Agda} returns.
+<!--zh-->
+**引理** (`Fstep-ord`{.Agda}) 这一步是序数，这由 `bound2`{.Agda} 返回的序数证书给出。
+<!--ja-->
+**補題** (`Fstep-ord`{.Agda}) 一段は順序数である。これは `bound2`{.Agda} が返す順序数の証明書による。
+<!--/-->
+
+```agda
   opaque
     unfolding Fstep
 
-    Fstep-ord : (σ : V ℓ) (oσ : IsOrd σ) → IsOrd (Fstep σ oσ)
+    Fstep-ord : (σ : V♯) (oσ : IsOrd σ) → IsOrd (Fstep σ oσ)
     Fstep-ord σ oσ = bound2 (Fbnd σ oσ .fst) σ (Fbnd σ oσ .snd .fst) oσ .snd .fst
+```
 
-    pickLand : (σ : V ℓ) (oσ : IsOrd σ) (ms : Vec (⟪ Lset σ ⟫) k)
-             → ⟨ pickStage ψ (LsetEnv σ oσ ms) ∈ Fstep σ oσ ⟩
+<!--en-->
+**Lemma** (`pickLand`{.Agda}) The answering stage of every environment presented by a vector of indices into `Lset σ`{.Agda} belongs to `Fstep σ oσ`{.Agda}.
+<!--zh-->
+**引理** (`pickLand`{.Agda}) 由 `Lset σ`{.Agda} 的下标向量所呈现的每个环境的应答[层]{.term-ref #stage}，都属于 `Fstep σ oσ`{.Agda}。
+<!--ja-->
+**補題** (`pickLand`{.Agda}) `Lset σ`{.Agda} への添字ベクトルが提示するすべての環境の応答段階は、`Fstep σ oσ`{.Agda} に属する。
+<!--/-->
+
+```agda
+    pickLand : (σ : V♯) (oσ : IsOrd σ) (ms : Vec (⟪ Lset σ ⟫) k)
+             → pickStage ψ (LsetEnv σ oσ ms) ∈ᵗ Fstep σ oσ
+```
+
+<!--en-->
+**Proof** The answering stage belongs to the bound `Fbnd σ oσ`{.Agda}, by the property of the bound, and the bound belongs to `Fstep σ oσ`{.Agda}. The ordinal `Fstep σ oσ`{.Agda} is transitive, which gives the claim.
+<!--zh-->
+**证明** 由上界的性质，应答[层]{.term-ref #stage}属于上界 `Fbnd σ oσ`{.Agda}，而上界属于 `Fstep σ oσ`{.Agda}。序数 `Fstep σ oσ`{.Agda} 是传递的，由此得到结论。
+<!--ja-->
+**証明** 上界の性質により、応答段階は上界 `Fbnd σ oσ`{.Agda} に属し、上界は `Fstep σ oσ`{.Agda} に属する。順序数 `Fstep σ oσ`{.Agda} は推移的なので、主張が従う。
+<!--/-->
+
+```agda
     pickLand σ oσ ms =
       Fstep-ord σ oσ .fst {x = Fbnd σ oσ .fst}
                           {y = pickStage ψ (LsetEnv σ oσ ms)}
         (Fbnd σ oσ .snd .snd ms)
         (bound2 (Fbnd σ oσ .fst) σ (Fbnd σ oσ .snd .fst) oσ .snd .snd .fst)
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-A **ladder** is an ascending chain of ordinals; it **answers** for a matrix when
-each rung's environments have their answering stages on the next rung; and when
-it does, its limit is closed for that matrix, which `reflect`{.Agda} restates as
-the reflection of an existential. `Single`{.Agda} builds the step for one
-matrix, by bounding a stage's answers and merging with the stage.
+Existential reflection is `reflect`{.Agda}. The answering stage `pickStage`{.Agda} of a formula and an environment is the least ordinal that holds a witness whenever there is one, and its existence uses a single case distinction by `byCases`{.Agda}. For a ladder whose ordinals contain the answers for the environments drawn from the previous one, the union `top`{.Agda} is closed under witnesses by `closure`{.Agda}. The step `Fstep`{.Agda} supplies, for every ordinal, the next ordinal of such a ladder, because the environments below a stage are indexed by a small type. For parameters in `Lset top`{.Agda}, the existential formula therefore holds in the constructible universe exactly when it has a witness in `Lset top`{.Agda}.
 <!--zh-->
 ## 小结
 
-一架**梯**是上升的序数链；它对某矩阵**作答**，指每一级的环境，其作答层都落在下一级上；而当它作答时，它的极限对该矩阵闭合，`reflect`{.Agda} 把这一点重述为存在量词的反射。`Single`{.Agda} 造出单矩阵的步进，办法是界住一层的诸回答，再与该层合并。
+存在反射就是 `reflect`{.Agda}。公式与环境的应答[层]{.term-ref #stage} `pickStage`{.Agda} 是在见证存在时含有见证的最小序数，它的存在只用到一次由 `byCases`{.Agda} 作出的分情形。对于一个梯子，若其中每个序数都容纳取自前一个序数的环境的应答，则由 `closure`{.Agda}，它们的并 `top`{.Agda} 对见证封闭。步骤 `Fstep`{.Agda} 为每个序数提供这种梯子的下一个序数，因为一个[层]{.term-ref #stage}之下的环境由小类型编号。因此，对 `Lset top`{.Agda} 中的参数，存在公式在可构造宇宙中成立，当且仅当它在 `Lset top`{.Agda} 中有见证。
 <!--ja-->
 ## まとめ
 
-一つの存在論理式について、パラメータを含む段階から始め、証人の段階を反復して順序数極限を取る。得られた段階は元の段階を含み、その論理式の存在証人について反映する。
-<!--/-->
-
-<!--en-->
-The construction used the excluded middle twice, once to decide satisfiability
-and once inside the descent, and used the axiom of choice not at all. That is the
-point of taking the least *stage* rather than the least *witness*: the ordinals
-come well-ordered, and nothing here has to ask for a well-ordering of L.
-
-What this chapter achieves is one quantifier, with any number of parameters. An
-arbitrary formula may contain many quantifiers, hence many matrices, and no
-limit taken for a single matrix covers them all; the next chapter builds a
-ladder whose step closes all of them at once, and thereby obtains everything
-above directly, without redoing any of the individual arguments.
-<!--zh-->
-这个构造用了两次排中律，一次判定可满足性，一次在下降之内，而选择公理一次也没用。这正是取最小**层**而非最小**见证**的用意：序数自带良序，而此处无须用到 L 的良序。
-
-本章的成果是一个量词，可带任意多个参数。任意公式可以含有许多量词，因而有许多矩阵，而没有哪个针对单一矩阵的极限能同时覆盖全部；下一章将构造一架梯，其一次步进同时闭合所有矩阵，并随之直接得到上面的一切，无须对其中任何一步重做论证。
+存在反映が `reflect`{.Agda} である。論理式と環境の応答段階 `pickStage`{.Agda} は、証拠が存在するときそれを含む最小の順序数であり、その存在は `byCases`{.Agda} による場合分けを一度だけ使う。各順序数が前の順序数から取った環境の応答を収める梯子では、`closure`{.Agda} により、その和集合 `top`{.Agda} が証拠について閉じている。一段 `Fstep`{.Agda} は、各順序数に対してそのような梯子の次の順序数を与える。段階の下にある環境が小さな型で添字付けられるからである。したがって `Lset top`{.Agda} のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、`Lset top`{.Agda} の中に証拠があることと同値である。
 <!--/-->

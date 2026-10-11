@@ -12,210 +12,115 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ` and excluded middle at level `ℓ-suc ℓ`. Every construction below, including the final bounded-subset theorem, depends on this single classical hypothesis and on no choice principle.
+This chapter proves the bounded subset theorem: for an infinite internal cardinal and a constructible set all of whose members lie in the cardinal, there is, as a sheaf existential, an ordinal whose stage contains the set and which admits a coded injection into the cardinal (`internal-bounded-subset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. It uses neither directly. Both are passed on to the chapters it imports, where null resizing is spent, for instance, on counting a stage (`stage-counted`{.Agda}) and a Skolem hull.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上的排中律。下文全部构造，包括最终的有界子集定理，都只依赖这一项经典假设，而不依赖任何选择原理。
+本章证明有界子集定理：对一个无穷的内部基数，以及一个其全部元素都属于该基数的可构造集合，在层化存在量化的意义下存在一个序数，其[层]{.term-ref #stage}包含该集合，且该序数有到该基数的编码单射 (`internal-bounded-subset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身不直接使用它们，而是把两者传给所导入的各章；零化命题降级在那些章中用于计数层 (`stage-counted`{.Agda}) 与 Skolem 壳等处。
 <!--ja-->
-宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` における排中律を固定する。以下のすべての構成は、最後の有界部分集合定理も含め、この一つの古典的仮定だけに依存し、選択原理には依存しない。
+本章は有界部分集合定理を証明する。無限な内部基数と、その要素がすべてその基数に属する構成可能集合に対して、層化存在量化の意味で、その段階がこの集合を含み、かつその基数への符号化された単射をもつ順序数が存在する (`internal-bounded-subset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身はどちらも直接には使わず、導入する各章へ渡す。それらの章では、零化命題リサイズがたとえば段階の計数 (`stage-counted`{.Agda}) や Skolem 包の計数に使われる。
 <!--/-->
 
 ```agda
-module L.GCH.BoundedSubset {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.GCH.BoundedSubset {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; extensionalV; regularityV )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-layer; layer-trans )
-open import L.Ordinal {ℓ} using ( #∈ω )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset→∈ )
-open import L.Axioms.Basic {ℓ} using ( LsetS )
-open import L.Axioms.Numerals {ℓ} using ( pairʟ )
-open import L.Stage {ℓ} lem using ( stage; stage-ord; stage-mem )
-open import L.Cardinal {ℓ} lem using ( InjL; IsCardinalL )
-open import L.GCH.Assembly {ℓ} lem using ( InternalBoundedSubset )
-open import L.InjectionComposition {ℓ} lem using ( inclusion-coded; injl-trans )
-open import L.GCH.SkolemHull {ℓ} lem
+open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
+open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s )
+open import L.Constructible {ℓ} Ω♯r
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans )
+open import L.Ordinal {ℓ} Ω♯r using ( #∈ω )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
+open import L.GCH.Assembly {ℓ} nr Ω♯r using ( InternalBoundedSubset )
+open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module UnionKit; module HullStage; module HullElemDown )
-open import L.GCH.CardinalSquareLaw {ℓ} lem using ( prodL; ω⊆; Goal; module Step )
-open import L.GCH.AdequateStages {ℓ} lem using ( superadequate-above; Superadequate )
-open import L.GCH.StageCountingTools {ℓ} lem using ( move )
-open import L.GCH.StageInjection {ℓ} lem using ( stage-counted; module Site )
-open import L.GCH.OmegaRecursion {ℓ} lem using ( pairʟ-in )
-open import L.GCH.HullCounting {ℓ} lem
+open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; ω⊆; pair-law )
+open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( superadequate-above; Superadequate )
+open import L.GCH.StageCountingTools {ℓ} nr Ω♯r using ( move )
+open import L.GCH.StageInjection {ℓ} nr Ω♯r using ( stage-counted; module Site )
+open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( pairʟ-in )
+open import L.GCH.HullCounting {ℓ} nr Ω♯r
   using ( ord⊆Lset; module Union2; tag-union; module Point; module Count )
 ```
 
 <!--en-->
+## Bounding a subset of a cardinal
 
-The bounded-subset theorem starts with an internal cardinal `κ` whose underlying set is an ordinal and does not belong to `ω`, together with an arbitrary constructible set `y` whose ambient members all lie in `κ`. Under propositional truncation, it gives a constructible ordinal `β` such that `y ∈ Lset β` and a coded injection `β ↪ κ` exists. It assumes no formula defining `y`, selects no least stage, and makes no uniform choice of `β` as `y` varies.
+Let `κ`{.Agda} be an infinite internal cardinal of the constructible universe, and let `y`{.Agda} be a constructible set whose members all belong to `κ`{.Agda}. At which stage of the constructible hierarchy does `y`{.Agda} appear? Nothing in the hypotheses defines `y`{.Agda}, so we cannot read a stage off a defining formula. Gödel's answer is that `y`{.Agda} lies in a stage `Lset β`{.Agda} whose index `β`{.Agda} is itself counted by `κ`{.Agda}. The hypothesis on the members is stated for all ambient sets `z`{.Agda}, so it covers members that carry no proof of constructibility of their own, while `κ`{.Agda} and `y`{.Agda} are elements of `S`{.Agda}.
+
+The proof is the hull argument of the stage estimate with a different start set. We enlarge the stage `Lset κ`{.Agda} by the single point `y`{.Agda}, take the Skolem hull of the result in a stage far above, and collapse it. The start set is transitive and has `y`{.Agda} as a member, so the collapse fixes `y`{.Agda}, and `y`{.Agda} lies in the stage `Lset β`{.Agda} onto which the hull collapses. The size is controlled by counting: `Lset κ`{.Agda} injects into `κ`{.Agda} by the stage estimate, a single point injects into `κ`{.Agda}, the square law absorbs the union back into `κ`{.Agda}, and the counting of hulls carries the bound to the hull and from there to `β`{.Agda}.
+
+We write `S`{.Agda} for the carrier of the constructible universe and `x ∈ᵗ y`{.Agda} for the underlying type of the membership truth value of `V♯`{.Agda}.
 <!--zh-->
+## 为基数的子集取界
 
-有界子集定理从如下数据出发：内部基数 `κ` 的底层集合是序数且不属于 `ω`，任意可构造集合 `y` 的每个外围元素都属于 `κ`。定理在命题截断下给出可构造序数 `β`，使 `y ∈ Lset β`，并存在编码单射 `β ↪ κ`。这里不假设 `y` 由某个公式定义，不选取最小层，也不随 `y` 统一选取 `β`。
+设 `κ`{.Agda} 是可构造宇宙的无穷内部基数，设 `y`{.Agda} 是一个可构造集合，其全部元素都属于 `κ`{.Agda}。`y`{.Agda} 在可构造层级的哪一[层]{.term-ref #stage}出现？假设里没有任何东西定义 `y`{.Agda}，所以我们无法从定义公式读出它所在的层。Gödel 的回答是：`y`{.Agda} 落在某一层 `Lset β`{.Agda} 中，其索引 `β`{.Agda} 本身可由 `κ`{.Agda} 计数。关于元素的假设对所有环境集合 `z`{.Agda} 陈述，因此也涵盖自身不带可构造性证明的元素，而 `κ`{.Agda} 与 `y`{.Agda} 是 `S`{.Agda} 的元素。
+
+证明是层估计中的壳论证，只是换了起始集合。我们把层 `Lset κ`{.Agda} 添上单点 `y`{.Agda}，在远高处的层中取其结果的 Skolem 壳，再对它作塌缩。起始集合是传递的，并以 `y`{.Agda} 为元素，所以塌缩固定 `y`{.Agda}，而 `y`{.Agda} 就落在壳所塌缩到的层 `Lset β`{.Agda} 中。大小由计数控制：层估计给出 `Lset κ`{.Agda} 到 `κ`{.Agda} 的单射，单点也单射到 `κ`{.Agda}，平方律把并重新吸收到 `κ`{.Agda} 中，壳的计数再把这个界带到壳上，并由此带到 `β`{.Agda}。
+
+我们用 `S`{.Agda} 记可构造宇宙的载体，用 `x ∈ᵗ y`{.Agda} 记 `V♯`{.Agda} 中成员关系真值的底层类型。
 <!--ja-->
+## 基数の部分集合を有界化する
 
-有界部分集合定理では、台となる集合が順序数であり `ω` に属さない内部基数 `κ` と、周囲の各要素が `κ` に属する任意の構成可能集合 `y` を考える。命題的切り詰めのもとで、`y ∈ Lset β` を満たし、符号化された単射 `β ↪ κ` が存在するような構成可能順序数 `β` が得られる。`y` を定義する論理式は仮定せず、最小の段階も選ばず、`y` ごとに `β` を一様に選ぶこともない。
-<!--/-->
+`κ`{.Agda} を構成可能宇宙の無限な内部基数とし、`y`{.Agda} を、そのすべての要素が `κ`{.Agda} に属する構成可能集合とする。`y`{.Agda} は構成可能階層のどの[段階]{.term-ref #stage}に現れるか。仮定には `y`{.Agda} を定義するものが何もないので、定義する論理式から段階を読み取ることはできない。Gödel の答えは、`y`{.Agda} が、添字 `β`{.Agda} 自身が `κ`{.Agda} で数えられるような段階 `Lset β`{.Agda} に入る、というものである。要素についての仮定はすべての周囲の集合 `z`{.Agda} について述べられるので、自身では構成可能性の証明をもたない要素も含む。一方、`κ`{.Agda} と `y`{.Agda} は `S`{.Agda} の要素である。
 
-<!--en-->
-The proof is classical only through the displayed instance of excluded middle. This hypothesis supports the earlier constructions of stages, hulls, and coded maps used here; it does not turn the final truncated existence into a chosen family of witnesses.
-<!--zh-->
-本证明的经典性只来自这里显式给出的排中律实例。该假设支撑本章所用的层、壳与编码映射等先前构造；它不会把最终的截断存在变成一族已选定的见证。
-<!--ja-->
-この証明で用いる古典性は、ここで明示された排中律の実例だけである。この仮定は、本章で利用する段階、包、符号化された写像の先行する構成を支えるが、最後の切り詰められた存在を、選択された証人の族へ変えるものではない。
-<!--/-->
+証明は、段階の評価で用いた包の議論を、始集合を変えて行うものである。段階 `Lset κ`{.Agda} に一点 `y`{.Agda} を加え、その結果の Skolem 包をずっと上の段階の中で取り、崩壊させる。始集合は推移的で `y`{.Agda} を要素にもつので、崩壊は `y`{.Agda} を動かさず、`y`{.Agda} は包が崩壊して行き着く段階 `Lset β`{.Agda} に入る。大きさは計数で制御される。段階の評価が `Lset κ`{.Agda} から `κ`{.Agda} への単射を与え、一点集合も `κ`{.Agda} へ単射に入り、平方律が合併をふたたび `κ`{.Agda} に収め、包の計数がこの上界を包へ、さらに `β`{.Agda} へ運ぶ。
 
-
-
-<!--en-->
-Two levels of objects must be kept separate throughout the argument. Symbols such as `κ`, `α₀`, `lam`, and later `β` denote sets in the ambient cumulative hierarchy, some proved to be ordinals; `Lset κ`, `Lset α₀`, `Lset lam`, and `Lset β` denote the corresponding constructible stages. Membership in a stage index and membership in its indexed stage are different assertions.
-<!--zh-->
-整个论证必须始终区分两类对象。`κ`、`α₀`、`lam` 以及后文的 `β` 等符号表示外围累积层级中的集合，其中一些会被证明为序数；`Lset κ`、`Lset α₀`、`Lset lam` 与 `Lset β` 则表示相应的可构造层。属于层索引与属于该索引所确定的层是两个不同的断言。
-<!--ja-->
-議論を通して、二つの種類の対象を区別しなければならない。`κ`、`α₀`、`lam`、そして後の `β` は周囲の累積階層の集合を表し、そのうちいくつかは順序数であることが示される。一方、`Lset κ`、`Lset α₀`、`Lset lam`、`Lset β` は、それぞれに対応する構成可能段階である。段階の添字に属することと、その添字が定める段階に属することは別の主張である。
-<!--/-->
-
-<!--en-->
-The first task is to place both `κ` and `y` in one sufficiently high constructible stage. Since `y` is already supplied as a constructible set, an occurrence stage can be obtained directly; no formula defining `y`, and no finite list of defining parameters, enters this construction.
-<!--zh-->
-第一项任务是把 `κ` 与 `y` 一同放进某个足够高的可构造层。由于 `y` 已作为可构造集合给出，可以直接取得它的某个出现层；这一构造不使用定义 `y` 的公式，也不使用任何有限的定义参数表。
-<!--ja-->
-最初の課題は、`κ` と `y` を一つの十分高い構成可能段階へ入れることである。`y` はすでに構成可能な集合として与えられているので、それが現れる段階を直接得られる。`y` を定義する論理式も、有限個の定義パラメータの列も、この構成には入らない。
-<!--/-->
-
-<!--en-->
-The central strategy is to enlarge `Lset κ` by the single point `y`, generate an elementary Skolem hull from that transitive starting set, and apply condensation. Counting the starting set by `κ` will count the whole hull by `κ`; condensation will then convert the collapsed hull into a stage `Lset β`.
-<!--zh-->
-核心策略是把单点 `y` 添入 `Lset κ`，从这个传递起始集生成初等 Skolem 壳，再应用凝聚。先用 `κ` 计数起始集，便可进一步用 `κ` 计数整个壳；凝聚随后把塌缩后的壳识别为某个层 `Lset β`。
-<!--ja-->
-中心となる方針は、`Lset κ` に一点 `y` を加え、この推移的な出発集合から初等 Skolem 包を生成し、凝縮を適用することである。出発集合を `κ` で数えれば、包全体も `κ` で数えられる。その後、凝縮によって崩壊した包がある段階 `Lset β` と同一視される。
-<!--/-->
-
-<!--en-->
-This plan needs two different kinds of control. A sufficiently closed ordinal `lam` provides the ambient stage in which the hull and condensation argument can be carried out. Coded injections control size: first `X ↪ κ`, then `M ↪ κ`, and finally `β ↪ κ`.
-<!--zh-->
-这条路线需要两种不同的控制。一个具有充分闭包性质的序数 `lam` 提供环境层，使壳与凝聚论证能在其中进行。编码单射则控制大小：先得到 `X ↪ κ`，再得到 `M ↪ κ`，最终得到 `β ↪ κ`。
-<!--ja-->
-この方針には、二種類の制御が必要である。十分な閉性をもつ順序数 `lam` は、包と凝縮の議論を行う周囲の段階を与える。符号化された単射は大きさを制御し、まず `X ↪ κ`、次に `M ↪ κ`、最後に `β ↪ κ` を与える。
-<!--/-->
-
-<!--en-->
-The size estimate begins with two elementary pieces. The stage `Lset κ` can be coded into `κ`, and a singleton can also be coded into `κ`. Finite tags keep their images disjoint, while the square law for the infinite internal cardinal `κ` absorbs the resulting product back into `κ`.
-<!--zh-->
-大小估计从两个简单部分开始。层 `Lset κ` 可以编码单射入 `κ`，单点集也可以编码单射入 `κ`。有限标签使两部分的像保持分离，而无穷内部基数 `κ` 的平方律把所得乘积重新吸收到 `κ` 中。
-<!--ja-->
-大きさの評価は、二つの基本的な部分から始まる。段階 `Lset κ` は `κ` へ符号化でき、単元集合も `κ` へ符号化できる。有限のタグが二つの像を区別し、無限の内部基数 `κ` に対する平方法則が、得られた積を再び `κ` へ収める。
-<!--/-->
-
-<!--en-->
-Several equalities below are proved by comparing membership in both directions. The alternatives arising from union membership are propositionally truncated, but each target membership statement is a proposition, so those alternatives may be used locally without selecting a lasting branch.
-<!--zh-->
-下文若干相等通过双向比较成员关系来证明。并集成员关系给出的分支带有命题截断，但每个目标成员关系陈述本身都是命题，因此可以局部使用这些分支，而不必选定并保留某个分支。
-<!--ja-->
-以下では、いくつかの等しさを、所属を両方向に比較して証明する。合併への所属から得られる場合分けは命題的に切り詰められているが、行き先となる所属の主張はいずれも命題である。したがって、どちらかの分岐を選んで保持することなく、その場合分けを局所的に利用できる。
+構成可能宇宙の台を `S`{.Agda}、`V♯`{.Agda} の所属の真理値の基礎型を `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Properties using ( ∈∈ₛ )
+open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Finite von Neumann numerals provide the tags used in the union coding, while ordinal successor closure is part of the environment needed for the hull. Well-foundedness supports the square law. Propositional truncation records the existence of coded injections without exposing a chosen graph.
+The module `At`{.Agda} collects the hypotheses of the theorem: the cardinal `κ`{.Agda} with its ordinality `oκ`{.Agda}, its cardinality `cκ`{.Agda} and the fact `κ∉ω`{.Agda} that it is infinite, and the set `y`{.Agda} with the inclusion `y⊆κ`{.Agda}. The rest of the chapter is the proof, carried out in the body of the module.
 <!--zh-->
-有限 von Neumann 数码提供并集编码所需的标签，序数后继闭包则是壳所需环境的一部分。良基性支撑平方律。命题截断记录编码单射的存在，却不暴露一张选定的图。
+模块 `At`{.Agda} 汇集定理的假设：基数 `κ`{.Agda} 及其序数性 `oκ`{.Agda}、基数性 `cκ`{.Agda} 与它无穷这一事实 `κ∉ω`{.Agda}，以及集合 `y`{.Agda} 和包含关系 `y⊆κ`{.Agda}。本章其余部分就是证明，在该模块的主体中进行。
 <!--ja-->
-有限 von Neumann 数項は合併の符号化に使うタグを与え、順序数の後続に関する閉性は包に必要な環境の一部をなす。整礎性は平方法則を支える。命題的切り詰めは、特定のグラフを公開せずに、符号化された単射の存在を記録する。
-<!--/-->
-
-```agda
-open import Cubical.HITs.CumulativeHierarchy.Constructions using ( module InfinitySet; ⁅_⁆s )
-open InfinitySet {ℓ} using ( #_; ω; sucV )
-import Cubical.Induction.WellFounded as WF
-```
-
-<!--en-->
-Whenever an injection is asserted through `InjL`, its graph exists only under propositional truncation. The proof may compose such existences inside propositions, but it never obtains a distinguished injection that can be used as computational data outside the truncation.
-<!--zh-->
-凡是通过 `InjL` 断言单射时，其图都只在命题截断下存在。证明可以在命题内部复合这些存在性，却不会得到一条能在截断之外作为计算数据使用的指定单射。
-<!--ja-->
-`InjL` によって単射を主張する場合、そのグラフが存在するのは命題的切り詰めの内側だけである。証明は命題の内部でそのような存在を合成できるが、切り詰めの外で計算データとして使える特定の単射を得ることはない。
-<!--/-->
-
-<!--en-->
-The subset premise is deliberately stated with ambient membership. Thus an arbitrary ambient set `z` may be tested for membership in `y` and then in `κ`; `z` is not required to arrive together with its own proof of constructibility.
-<!--zh-->
-子集前提刻意用外围成员关系来陈述。因此可以对任意外围集合 `z` 检验它属于 `y`，继而推出它属于 `κ`；并不要求 `z` 一开始就附带自身的可构造性证明。
-<!--ja-->
-部分集合の仮定は、意図的に周囲の所属を用いて述べられる。したがって、任意の周囲の集合 `z` について、`y` への所属から `κ` への所属を導ける。`z` 自身の構成可能性の証明が、初めから添えられている必要はない。
-<!--/-->
-
-```agda
-open hPropView 𝒮ᵥ using ( _∈ˢ_ )
-```
-
-<!--en-->
-By contrast, `κ` and `y` are elements of the constructible carrier `S`: each packages an ambient set with evidence that it belongs to `L`. The eventual witness is packaged in the same way, so the theorem produces a constructible ordinal rather than an arbitrary ambient ordinal.
-<!--zh-->
-与之相对，`κ` 与 `y` 是可构造载体 `S` 的元素：二者都把外围集合与其属于 `L` 的证据打包在一起。最终见证也以同样方式打包，因此定理给出的是可构造序数，而不是任意外围序数。
-<!--ja-->
-これに対して、`κ` と `y` は構成可能な台 `S` の要素であり、周囲の集合と、それが `L` に属する証拠とを組にしている。最後の証人も同じ形でまとめられるので、定理が与えるのは任意の周囲の順序数ではなく、構成可能な順序数である。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ using ( S )
-```
-
-<!--en-->
-## Bounding a constructible subset of a cardinal
-<!--zh-->
-## 为基数的可构造子集取界
-<!--ja-->
-## 基数の構成可能な部分集合を有界化する
-<!--/-->
-
-<!--en-->
-Fix a constructible set `κ` whose underlying set is an ordinal, an internal cardinal, and not a member of `ω`. Also fix an arbitrary constructible set `y` and assume pointwise that every ambient member of `y` belongs to `κ`. These are the complete hypotheses: in particular, no definition of `y` by a formula or by finitely many parameters is assumed.
-<!--zh-->
-固定可构造集合 `κ`，假设其底层集合是序数、是内部基数且不属于 `ω`。再固定任意可构造集合 `y`，并逐点假设 `y` 的每个外围元素都属于 `κ`。这些就是全部前提；特别地，不假设 `y` 由公式或有限多个参数定义。
-<!--ja-->
-台となる集合が順序数であり、内部の基数であり、`ω` の要素ではない構成可能集合 `κ` を固定する。さらに任意の構成可能集合 `y` を固定し、`y` の周囲の各要素が `κ` に属すると点ごとに仮定する。仮定はこれですべてである。とくに、`y` が論理式や有限個のパラメータで定義されるとは仮定しない。
+モジュール `At`{.Agda} は定理の仮定を集める。基数 `κ`{.Agda} とその順序数性 `oκ`{.Agda}、基数性 `cκ`{.Agda}、無限性 `κ∉ω`{.Agda}、そして集合 `y`{.Agda} と包含 `y⊆κ`{.Agda} である。本章の残りは証明であり、このモジュールの本体で行う。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module At (κ : S) (oκ : IsOrd (κ .fst)) (cκ : IsCardinalL κ)
-          (κ∉ω : ⟨ κ .fst ∈ˢ ω ⟩ → ⊥₀)
-          (y : S) (y⊆κ : (z : V ℓ) → ⟨ z ∈ˢ y .fst ⟩ → ⟨ z ∈ˢ κ .fst ⟩) where
+          (κ∉ω : κ .fst ∈ᵗ ω → ⊥₀)
+          (y : S) (y⊆κ : (z : V♯) → z ∈ᵗ y .fst → z ∈ᵗ κ .fst) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The assumptions that `κ` is an ordinal and `κ ∉ ω` imply `ω ⊆ κ`. Since every finite von Neumann numeral `# k` belongs to `ω`, it follows that `# k ∈ κ` for every `k`. These elements will serve as the finite tags in the union coding.
+**Lemma** (`num∈κ`{.Agda}) Every numeral `# k`{.Agda} belongs to `κ`{.Agda}. Since `κ`{.Agda} is an ordinal that is not in `ω`{.Agda}, the ordinal `ω`{.Agda} is included in `κ`{.Agda} (`ω⊆`{.Agda}), and the numerals belong to `ω`{.Agda} (`#∈ω`{.Agda}). These elements will serve as the tags of a union.
 <!--zh-->
-由 `κ` 的序数性与 `κ ∉ ω` 可得 `ω ⊆ κ`。每个有限 von Neumann 数码 `# k` 都属于 `ω`，所以对每个 `k` 都有 `# k ∈ κ`。这些元素将充当并集编码中的有限标签。
+**引理** (`num∈κ`{.Agda}) 每个数码 `# k`{.Agda} 都属于 `κ`{.Agda}。因为 `κ`{.Agda} 是序数且不属于 `ω`{.Agda}，所以 `ω`{.Agda} 包含于 `κ`{.Agda} (`ω⊆`{.Agda})，而数码属于 `ω`{.Agda} (`#∈ω`{.Agda})。这些元素将充当并的标签。
 <!--ja-->
-`κ` が順序数であることと `κ ∉ ω` から、`ω ⊆ κ` が従う。有限 von Neumann 数項 `# k` はどれも `ω` に属するので、すべての `k` について `# k ∈ κ` である。これらの要素を、合併の符号化における有限のタグとして使う。
+**補題** (`num∈κ`{.Agda}) どの数項 `# k`{.Agda} も `κ`{.Agda} に属する。`κ`{.Agda} は `ω`{.Agda} に属さない順序数なので、`ω`{.Agda} は `κ`{.Agda} に含まれ (`ω⊆`{.Agda})、数項は `ω`{.Agda} に属する (`#∈ω`{.Agda})。これらの要素を、合併のタグとして使う。
 <!--/-->
 
 ```agda
-  num∈κ : (k : ℕ) → ⟨ # k ∈ κ .fst ⟩
+  num∈κ : (k : ℕ) → # k ∈ᵗ κ .fst
   num∈κ k = ω⊆ (κ .fst) oκ κ∉ω (# k) (#∈ω k)
 ```
 
 <!--en-->
-The ordinal `κ` and the constructible stage indexed by it are different sets. We therefore package `Lset κ` as the internal set `Lκ`; this stage will form the large part of the starting set, while `κ` itself remains the cardinal into which that starting set is coded.
+**Definition** (`Lκ`{.Agda}) The ordinal `κ`{.Agda} and the stage indexed by it are different sets. We package `Lset κ`{.Agda} as the constructible set `Lκ`{.Agda}. This stage is the large part of the start set, while `κ`{.Agda} remains the cardinal into which the start set is coded.
 <!--zh-->
-序数 `κ` 与以它为指标的可构造层是两个不同的集合。因此把 `Lset κ` 打包为内部集合 `Lκ`；该层将构成起始集的主要部分，而 `κ` 自身仍是起始集所要编码单射入的基数。
+**定义** (`Lκ`{.Agda}) 序数 `κ`{.Agda} 与以它为索引的层是两个不同的集合。我们把 `Lset κ`{.Agda} 打包成可构造集合 `Lκ`{.Agda}。该层是起始集合的主要部分，而 `κ`{.Agda} 仍是起始集合所要编码单射入的基数。
 <!--ja-->
-順序数 `κ` と、それを添字とする構成可能段階は別の集合である。そこで `Lset κ` を内部集合 `Lκ` としてまとめる。この段階が出発集合の主要部分となり、`κ` 自身は、その出発集合を符号化して入れる基数として残る。
+**定義** (`Lκ`{.Agda}) 順序数 `κ`{.Agda} と、それを添字とする段階は別の集合である。`Lset κ`{.Agda} を構成可能集合 `Lκ`{.Agda} にまとめる。この段階は始集合の主要部分であり、`κ`{.Agda} は始集合を符号化して入れる基数であり続ける。
 <!--/-->
 
 ```agda
@@ -224,11 +129,11 @@ The ordinal `κ` and the constructible stage indexed by it are different sets. W
 ```
 
 <!--en-->
-To place `κ` and `y` in one common stage, first form their unordered pair inside `L`. A stage containing this pair will contain both entries by transitivity, so one occurrence-stage construction suffices for the two objects.
+To put `κ`{.Agda} and `y`{.Agda} into one stage, we first form their unordered pair `P₀`{.Agda} inside the constructible universe. A stage that contains the pair contains both entries by transitivity, so one stage serves for both objects. The block is private, since later code uses only the index of the stage and the facts proved about it.
 <!--zh-->
-为了把 `κ` 与 `y` 放进同一个层，先在 `L` 内形成二者的无序对。任何包含该对的传递层都会包含它的两个元素，因此只需一次出现层构造便能同时处理这两个对象。
+为了把 `κ`{.Agda} 与 `y`{.Agda} 放进同一个层，我们先在可构造宇宙内部形成它们的无序对 `P₀`{.Agda}。包含该对的层由传递性包含它的两个元素，所以一个层就能同时处理这两个对象。这一块是私有的，因为后面的代码只用到该层的索引以及关于它所证明的事实。
 <!--ja-->
-`κ` と `y` を一つの共通の段階へ入れるため、まず `L` の内部で両者の無順序対を作る。この対を含む推移的な段階は、その二つの要素も含むので、一度の出現段階の構成で両方を扱える。
+`κ`{.Agda} と `y`{.Agda} を一つの段階に入れるため、まず構成可能宇宙の内部で両者の無順序対 `P₀`{.Agda} を作る。この対を含む段階は推移性によりその二つの要素も含むので、一つの段階で両方の対象を扱える。このブロックは非公開である。後のコードが使うのは、段階の添字とそれについて証明された事実だけだからである。
 <!--/-->
 
 ```agda
@@ -238,65 +143,55 @@ To place `κ` and `y` in one common stage, first form their unordered pair insid
 ```
 
 <!--en-->
-Choose an ordinal stage index `α₀` at whose stage the pair occurs. This is a convenient occurrence index supplied by constructibility; nothing here says that `α₀` is the least stage at which the pair appears.
+The function `stage`{.Agda} gives the index `α₀`{.Agda} of the least stage that contains `P₀`{.Agda}, and `stage-ord`{.Agda} says that this index is an ordinal. We need the ordinality twice: the next step asks for a superadequate index above `α₀`{.Agda}, and the transitivity of ordinals will carry `κ`{.Agda} from below `α₀`{.Agda} to the index we choose.
 <!--zh-->
-选取序数层索引 `α₀`，使该无序对出现在其所索引的层中。这只是由可构造性给出的一个方便的出现索引；这里没有断言 `α₀` 是该对最早出现的层。
+函数 `stage`{.Agda} 给出包含 `P₀`{.Agda} 的最小层的索引 `α₀`{.Agda}，`stage-ord`{.Agda} 说明这个索引是序数。我们两次用到序数性：下一步要在 `α₀`{.Agda} 之上取超充分的索引，而序数的传递性将把 `κ`{.Agda} 从 `α₀`{.Agda} 之下送到我们所选的索引。
 <!--ja-->
-この無順序対が現れる、順序数である段階の添字 `α₀` を取る。これは構成可能性から得られる扱いやすい添字にすぎず、`α₀` がこの対の現れる最小の段階だとは主張していない。
+関数 `stage`{.Agda} は `P₀`{.Agda} を含む最小の段階の添字 `α₀`{.Agda} を与え、`stage-ord`{.Agda} はこの添字が順序数であることを述べる。順序数性は二度使う。次の段階で `α₀`{.Agda} より上の強化された十分な添字を取るためと、順序数の推移性によって `κ`{.Agda} を `α₀`{.Agda} の下から選んだ添字へ運ぶためである。
 <!--/-->
 
 ```agda
-    α₀ : V ℓ
+    α₀ : V♯
     α₀ = stage (P₀ .fst) (P₀ .snd)
-```
 
-<!--en-->
-The chosen stage index `α₀` is an ordinal. This matters because the next construction asks for a superadequate ordinal strictly above it and because ordinal transitivity will later carry `κ` from below `α₀` into `lam`.
-<!--zh-->
-所选层索引 `α₀` 是序数。这一点很关键：下一步要取得严格高于它的超充分序数，稍后还要用序数的传递性把 `κ` 从 `α₀` 以下继续送入 `lam`。
-<!--ja-->
-選んだ段階の添字 `α₀` は順序数である。次にこれより真に上にある、十分性を強めた順序数を取るため、また後で順序数の推移性によって `κ` を `α₀` の下から `lam` へ運ぶために、この事実が必要である。
-<!--/-->
-
-```agda
     oα₀ : IsOrd α₀
     oα₀ = stage-ord (P₀ .fst) (P₀ .snd)
 ```
 
 <!--en-->
-The cardinal `κ` belongs to `Lset α₀`. Indeed, `κ` is a member of the unordered pair, the pair belongs to `Lset α₀`, and this stage is transitive. This is stage membership, not yet the ordinal membership `κ ∈ α₀` used later.
+**Lemma** (`κ∈Lα₀`{.Agda}) The cardinal `κ`{.Agda} belongs to `Lset α₀`{.Agda}. **Proof** It is a member of the pair (`pairʟ-in`{.Agda}), the pair belongs to `Lset α₀`{.Agda} (`stage-mem`{.Agda}), and stages are transitive (`Lset-trans`{.Agda}). This is membership in a stage, not yet the ordinal membership of `κ`{.Agda} in `α₀`{.Agda}.
 <!--zh-->
-基数 `κ` 属于 `Lset α₀`。这是因为 `κ` 是无序对的元素，该无序对属于 `Lset α₀`，而这一层是传递集。这里得到的是层成员关系，尚不是后文所用的序数成员关系 `κ ∈ α₀`。
+**引理** (`κ∈Lα₀`{.Agda}) 基数 `κ`{.Agda} 属于 `Lset α₀`{.Agda}。**证明** 它是该对的元素 (`pairʟ-in`{.Agda})，该对属于 `Lset α₀`{.Agda} (`stage-mem`{.Agda})，而各层是传递的 (`Lset-trans`{.Agda})。这里得到的是层的成员关系，尚不是 `κ`{.Agda} 属于 `α₀`{.Agda} 的序数成员关系。
 <!--ja-->
-基数 `κ` は `Lset α₀` に属する。`κ` は無順序対の要素であり、その対は `Lset α₀` に属し、この段階は推移的だからである。ここで得たのは段階への所属であって、後で使う順序数への所属 `κ ∈ α₀` ではない。
+**補題** (`κ∈Lα₀`{.Agda}) 基数 `κ`{.Agda} は `Lset α₀`{.Agda} に属する。**証明** `κ`{.Agda} は対の要素であり (`pairʟ-in`{.Agda})、対は `Lset α₀`{.Agda} に属し (`stage-mem`{.Agda})、段階は推移的である (`Lset-trans`{.Agda})。ここで得たのは段階への所属であり、`κ`{.Agda} の `α₀`{.Agda} への順序数としての所属ではない。
 <!--/-->
 
 ```agda
-    κ∈Lα₀ : ⟨ κ .fst ∈ˢ Lset α₀ ⟩
-    κ∈Lα₀ = layer-trans (Lset-layer α₀) {x = P₀ .fst} {y = κ .fst}
+    κ∈Lα₀ : κ .fst ∈ᵗ Lset α₀
+    κ∈Lα₀ = Lset-trans α₀ {x = P₀ .fst} {y = κ .fst}
       (pairʟ-in κ y κ (inl refl)) (stage-mem (P₀ .fst) (P₀ .snd))
 ```
 
 <!--en-->
-The same transitivity argument places `y` in `Lset α₀` through the other member of the pair. Unlike `κ`, the set `y` is not assumed to be an ordinal, so this fact will be transported to `Lset lam` by stage monotonicity rather than converted into membership in `α₀`.
+**Lemma** (`y∈Lα₀`{.Agda}) The same argument places `y`{.Agda} in `Lset α₀`{.Agda} through the other entry of the pair. Unlike `κ`{.Agda}, the set `y`{.Agda} is not known to be an ordinal, so this fact will be carried to higher stages by monotonicity and never turned into a membership in an index.
 <!--zh-->
-同一个传递性论证经无序对的另一元素把 `y` 放进 `Lset α₀`。与 `κ` 不同，并未假设 `y` 是序数，所以后文会用层的单调性把这一事实搬到 `Lset lam`，而不会把它转换成 `y ∈ α₀`。
+**引理** (`y∈Lα₀`{.Agda}) 同一个论证经该对的另一个元素把 `y`{.Agda} 放进 `Lset α₀`{.Agda}。与 `κ`{.Agda} 不同，并不知道 `y`{.Agda} 是序数，所以这一事实将靠单调性送到更高的层，而不会转成对某个索引的成员关系。
 <!--ja-->
-同じ推移性の議論により、無順序対のもう一つの要素を通して `y` も `Lset α₀` に入る。`κ` と違い、`y` は順序数とは仮定されていない。したがって後では、この事実を段階の単調性によって `Lset lam` へ運び、`y ∈ α₀` へ変換することはしない。
+**補題** (`y∈Lα₀`{.Agda}) 同じ議論により、対のもう一つの要素を通して `y`{.Agda} も `Lset α₀`{.Agda} に入る。`κ`{.Agda} と違い、`y`{.Agda} が順序数であることは分かっていない。そこでこの事実は、単調性によってより高い段階へ運ばれ、添字への所属に変えられることはない。
 <!--/-->
 
 ```agda
-    y∈Lα₀ : ⟨ y .fst ∈ˢ Lset α₀ ⟩
-    y∈Lα₀ = layer-trans (Lset-layer α₀) {x = P₀ .fst} {y = y .fst}
+    y∈Lα₀ : y .fst ∈ᵗ Lset α₀
+    y∈Lα₀ = Lset-trans α₀ {x = P₀ .fst} {y = y .fst}
       (pairʟ-in κ y y (inr refl)) (stage-mem (P₀ .fst) (P₀ .snd))
 ```
 
 <!--en-->
-Now choose explicitly a superadequate ordinal `lam` with `α₀ ∈ lam`. This strict extension provides enough closure for the later hull and condensation arguments. Although `lam` itself is explicit, the adequate subindices promised by its superadequacy remain under propositional truncation.
+The function `superadequate-above`{.Agda} gives a stage index above `α₀`{.Agda} with the closure properties that the hull argument needs. The tuple `sa`{.Agda} collects the index with the facts about it.
 <!--zh-->
-现在显式选取超充分序数 `lam`，满足 `α₀ ∈ lam`。这个严格扩张提供后续壳与凝聚论证所需的闭包性质。`lam` 自身虽是显式数据，但其超充分性所保证的局部充分指标仍处于命题截断下。
+函数 `superadequate-above`{.Agda} 给出 `α₀`{.Agda} 之上的层索引，它具有壳论证所需的封闭性质。元组 `sa`{.Agda} 把这个索引与关于它的事实收在一起。
 <!--ja-->
-ここで `α₀ ∈ lam` を満たす、十分性を強めた順序数 `lam` を明示的に取る。この真の拡張が、後の包と凝縮の議論に必要な閉性を与える。`lam` 自身は明示的なデータであるが、その強められた十分性が保証する局所的な十分な添字は、命題的切り詰めの内側にとどまる。
+関数 `superadequate-above`{.Agda} は、`α₀`{.Agda} より上にあり、包の議論が必要とする閉性をもつ段階の添字を与える。組 `sa`{.Agda} はこの添字とそれについての事実を集める。
 <!--/-->
 
 ```agda
@@ -304,255 +199,236 @@ Now choose explicitly a superadequate ordinal `lam` with `α₀ ∈ lam`. This s
 ```
 
 <!--en-->
-Write this high ordinal as `lam`, corresponding to `λ` in the exposition. Its particular construction will play no further role; the proof uses its ordinality, successor closure, superadequacy, and its position above `α₀`.
+We read off the index `lam`{.Agda} and the proof `ordλ`{.Agda} that it is an ordinal. The block is `opaque`, so later code sees only the stated facts about `lam`{.Agda} and never how it was constructed.
 <!--zh-->
-把这个高序数在代码中记作 `lam`，正文中记作 `λ`。它的具体构造后文不再起作用；证明只使用其序数性、后继闭包、超充分性以及它高于 `α₀` 这一事实。
+我们读出索引 `lam`{.Agda} 以及它是序数的证明 `ordλ`{.Agda}。这一块是 `opaque` 的，所以后面的代码只看到关于 `lam`{.Agda} 所陈述的事实，而看不到它是怎样构造的。
 <!--ja-->
-この高い順序数を、コードでは `lam`、本文では `λ` と書く。その具体的な構成は以後使わず、順序数性、後続に関する閉性、強められた十分性、および `α₀` より上にあるという事実だけを使う。
+添字 `lam`{.Agda} と、それが順序数であるという証明 `ordλ`{.Agda} を取り出す。このブロックは `opaque` であり、後続のコードは `lam`{.Agda} について述べられた事実だけを見て、その構成法は見ない。
 <!--/-->
 
 ```agda
   opaque
-    lam : V ℓ
+    lam : V♯
     lam = sa .fst
-```
 
-<!--en-->
-The first retained fact is that `lam` is an ordinal. Consequently it is transitive, which will allow ordinal memberships below `lam` to be carried farther upward.
-<!--zh-->
-首先保留的事实是 `lam` 为序数。因此它是传递集，这使得 `lam` 以下的序数成员关系可以继续向上传递。
-<!--ja-->
-最初に保つ事実は、`lam` が順序数であることである。したがって `lam` は推移的であり、`lam` より下の順序数の所属をさらに上へ運べる。
-<!--/-->
-
-```agda
     ordλ : IsOrd lam
     ordλ = sa .snd .fst
 ```
 
 <!--en-->
-The second retained fact is closure under ordinal successor: whenever `d ∈ lam`, also `sucV d ∈ lam`. This closure is one of the structural hypotheses under which the finite Skolem construction remains inside the stage indexed by `lam`.
+Two further projections are passed unchanged to the hull modules: the closure of `lam`{.Agda} under successor, `succλ`{.Agda}, and its superadequacy, `sup`{.Agda}, which says that each member of `lam`{.Agda} lies, in the sheaf-existential sense, below a smaller adequate index.
 <!--zh-->
-其次保留对序数后继的闭包：只要 `d ∈ lam`，便有 `sucV d ∈ lam`。这项闭包是保证有限 Skolem 构造留在 `lam` 所索引层内的结构前提之一。
+另外两个投影原样传给壳的各模块：`lam`{.Agda} 对后继的封闭 `succλ`{.Agda}，以及它的超充分性 `sup`{.Agda}；后者说，`lam`{.Agda} 的每个元素在层化存在量化的意义下，都落在某个更小的充分层索引之下。
 <!--ja-->
-次に保つのは、順序数の後続に関する閉性である。`d ∈ lam` ならば `sucV d ∈ lam` でもある。この閉性は、有限 Skolem 構成が `lam` を添字とする段階の内部にとどまるための構造的仮定の一つである。
+さらに二つの射影が、そのまま包の各モジュールへ渡される。`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。後者は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
 <!--/-->
 
 ```agda
-    succλ : (d : V ℓ) → ⟨ d ∈ˢ lam ⟩ → ⟨ sucV d ∈ˢ lam ⟩
+    succλ : (d : V♯) → d ∈ᵗ lam → sucV d ∈ᵗ lam
     succλ = sa .snd .snd .snd .fst .snd .fst
-```
 
-<!--en-->
-Superadequacy says that for each `d ∈ lam` there merely exists an adequate ordinal `γ` with `d ∈ γ ∈ lam`. It supplies local adequate room below `lam` without choosing a least `γ` or a family of such choices.
-<!--zh-->
-超充分性表示：对每个 `d ∈ lam`，都仅仅存在充分序数 `γ`，满足 `d ∈ γ ∈ lam`。它在 `lam` 以下提供局部的充分空间，却不选取最小的 `γ`，也不选取这样一族 `γ`。
-<!--ja-->
-強められた十分性とは、各 `d ∈ lam` に対して、`d ∈ γ ∈ lam` を満たす十分な順序数 `γ` が単に存在することである。これは `lam` より下に局所的な十分な余地を与えるが、最小の `γ` も、そのような `γ` の族も選ばない。
-<!--/-->
-
-```agda
     sup : Superadequate lam
     sup = sa .snd .snd .snd .snd
 ```
 
 <!--en-->
-The cardinal `κ` belongs to the ordinal index `lam`. Because both `κ` and `α₀` are ordinals, `κ ∈ Lset α₀` first yields `κ ∈ α₀`. The relation `α₀ ∈ lam` and the transitivity of the ordinal `lam` then give `κ ∈ lam`. This conclusion concerns the index `lam`, rather than the stage `Lset lam`.
+**Lemma** (`κ∈λ`{.Agda}) The cardinal `κ`{.Agda} belongs to `lam`{.Agda}. **Proof** Both `κ`{.Agda} and `α₀`{.Agda} are ordinals, so `ord∈Lset→∈`{.Agda} turns `κ ∈ Lset α₀`{.Agda} into `κ ∈ α₀`{.Agda}. Then `α₀ ∈ lam`{.Agda} and the transitivity of the ordinal `lam`{.Agda} give `κ ∈ lam`{.Agda}. This is membership in the index `lam`{.Agda}, not in the stage `Lset lam`{.Agda}.
 <!--zh-->
-基数 `κ` 属于序数索引 `lam`。由于 `κ` 与 `α₀` 都是序数，先由 `κ ∈ Lset α₀` 得到 `κ ∈ α₀`；再结合 `α₀ ∈ lam` 与序数 `lam` 的传递性，得到 `κ ∈ lam`。这个结论说的是属于索引 `lam`，而不是属于层 `Lset lam`。
+**引理** (`κ∈λ`{.Agda}) 基数 `κ`{.Agda} 属于 `lam`{.Agda}。**证明** `κ`{.Agda} 与 `α₀`{.Agda} 都是序数，所以 `ord∈Lset→∈`{.Agda} 把 `κ ∈ Lset α₀`{.Agda} 变成 `κ ∈ α₀`{.Agda}。再由 `α₀ ∈ lam`{.Agda} 和序数 `lam`{.Agda} 的传递性得到 `κ ∈ lam`{.Agda}。这里是属于索引 `lam`{.Agda}，而不是属于层 `Lset lam`{.Agda}。
 <!--ja-->
-基数 `κ` は順序数の添字 `lam` に属する。`κ` と `α₀` はともに順序数なので、まず `κ ∈ Lset α₀` から `κ ∈ α₀` が得られる。さらに `α₀ ∈ lam` と順序数 `lam` の推移性から、`κ ∈ lam` が従う。この結論は添字 `lam` への所属であり、段階 `Lset lam` への所属ではない。
+**補題** (`κ∈λ`{.Agda}) 基数 `κ`{.Agda} は `lam`{.Agda} に属する。**証明** `κ`{.Agda} と `α₀`{.Agda} はどちらも順序数なので、`ord∈Lset→∈`{.Agda} が `κ ∈ Lset α₀`{.Agda} を `κ ∈ α₀`{.Agda} に変える。次に `α₀ ∈ lam`{.Agda} と順序数 `lam`{.Agda} の推移性から `κ ∈ lam`{.Agda} が従う。これは添字 `lam`{.Agda} への所属であり、段階 `Lset lam`{.Agda} への所属ではない。
 <!--/-->
 
 ```agda
-    κ∈λ : ⟨ κ .fst ∈ˢ lam ⟩
+    κ∈λ : κ .fst ∈ᵗ lam
     κ∈λ = ordλ .fst (ord∈Lset→∈ α₀ oα₀ (κ .fst) oκ κ∈Lα₀) (sa .snd .snd .fst)
 ```
 
 <!--en-->
-For `y`, the required conclusion is instead membership in the stage `Lset lam`. Since `α₀ ∈ lam`, monotonicity gives `Lset α₀ ⊆ Lset lam`; applying it to the earlier fact `y ∈ Lset α₀` yields `y ∈ Lset lam`. No ordinality of `y` is needed.
+**Lemma** (`y∈Lλ`{.Agda}) The set `y`{.Agda} belongs to the stage `Lset lam`{.Agda}. **Proof** Since `α₀ ∈ lam`{.Agda}, the monotonicity `Lset-mono`{.Agda} of stages gives `Lset α₀ ⊆ Lset lam`{.Agda}, and we apply it to `y ∈ Lset α₀`{.Agda}. No ordinality of `y`{.Agda} is needed.
 <!--zh-->
-对 `y`，所需结论则是它属于层 `Lset lam`。由 `α₀ ∈ lam`，层的单调性给出 `Lset α₀ ⊆ Lset lam`；把它用于先前的 `y ∈ Lset α₀`，便得到 `y ∈ Lset lam`。这里不需要假设 `y` 是序数。
+**引理** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} 属于层 `Lset lam`{.Agda}。**证明** 由 `α₀ ∈ lam`{.Agda}，各层的单调性 `Lset-mono`{.Agda} 给出 `Lset α₀ ⊆ Lset lam`{.Agda}，我们把它用于 `y ∈ Lset α₀`{.Agda}。这里不需要 `y`{.Agda} 是序数。
 <!--ja-->
-一方、`y` について必要なのは、段階 `Lset lam` への所属である。`α₀ ∈ lam` から、段階の単調性により `Lset α₀ ⊆ Lset lam` が得られる。これを先の `y ∈ Lset α₀` に適用すると、`y ∈ Lset lam` となる。`y` が順序数であるという仮定は必要ない。
+**補題** (`y∈Lλ`{.Agda}) 集合 `y`{.Agda} は段階 `Lset lam`{.Agda} に属する。**証明** `α₀ ∈ lam`{.Agda} なので、段階の単調性 `Lset-mono`{.Agda} が `Lset α₀ ⊆ Lset lam`{.Agda} を与え、これを `y ∈ Lset α₀`{.Agda} に適用する。`y`{.Agda} が順序数であることは要らない。
 <!--/-->
 
 ```agda
-    y∈Lλ : ⟨ y .fst ∈ˢ Lset lam ⟩
+    y∈Lλ : y .fst ∈ᵗ Lset lam
     y∈Lλ = Lset-mono {α = lam} {β = α₀} (sa .snd .snd .fst) y∈Lα₀
 ```
 
 <!--en-->
-Every ambient member of `y` lies in `Lset κ`. Indeed, the subset hypothesis sends `z ∈ y` to `z ∈ κ`; since `κ` is an ordinal, such a `z` is itself an ordinal, lies in its successor stage, and hence lies in `Lset κ` by cumulativity. Thus `y ⊆ κ` supplies the stage inclusion needed to make the starting set transitive.
+**Lemma** (`y⊆Lκ`{.Agda}) Every ambient member of `y`{.Agda} lies in `Lset κ`{.Agda}. **Proof** The hypothesis `y⊆κ`{.Agda} sends a member `z`{.Agda} of `y`{.Agda} to a member of the ordinal `κ`{.Agda}, and `ord⊆Lset`{.Agda} puts every member of an ordinal into the stage with that index. This inclusion will make the start set transitive.
 <!--zh-->
-`y` 的每个外围元素都属于 `Lset κ`。子集前提先把 `z ∈ y` 送到 `z ∈ κ`；由于 `κ` 是序数，这样的 `z` 本身也是序数，属于自己的后继层，再由累积性得到 `z ∈ Lset κ`。因此，`y ⊆ κ` 给出了使起始集成为传递集所需的层包含关系。
+**引理** (`y⊆Lκ`{.Agda}) `y`{.Agda} 的每个环境元素都落在 `Lset κ`{.Agda} 中。**证明** 假设 `y⊆κ`{.Agda} 把 `y`{.Agda} 的元素 `z`{.Agda} 送到序数 `κ`{.Agda} 的元素，而 `ord⊆Lset`{.Agda} 把序数的每个元素放进以它为索引的层。这一包含关系将使起始集合成为传递集。
 <!--ja-->
-`y` の周囲の各要素は `Lset κ` に属する。部分集合の仮定により `z ∈ y` から `z ∈ κ` が得られる。`κ` は順序数なので、このような `z` も順序数であり、自身の後続段階に属し、累積性によって `z ∈ Lset κ` となる。したがって `y ⊆ κ` から、出発集合を推移的にするために必要な段階への包含が得られる。
+**補題** (`y⊆Lκ`{.Agda}) `y`{.Agda} の周囲の要素はすべて `Lset κ`{.Agda} に入る。**証明** 仮定 `y⊆κ`{.Agda} は `y`{.Agda} の要素 `z`{.Agda} を順序数 `κ`{.Agda} の要素へ送り、`ord⊆Lset`{.Agda} は順序数の各要素をその添字の段階に入れる。この包含が、始集合を推移的にする。
 <!--/-->
 
 ```agda
-  y⊆Lκ : (z : V ℓ) → ⟨ z ∈ˢ y .fst ⟩ → ⟨ z ∈ˢ Lset (κ .fst) ⟩
+  y⊆Lκ : (z : V♯) → z ∈ᵗ y .fst → z ∈ᵗ Lset (κ .fst)
   y⊆Lκ z hz = ord⊆Lset (κ .fst) oκ z (y⊆κ z hz)
 ```
 
 <!--en-->
-Form the starting set `X = Lset κ ∪ {y}` inside `Lset lam`. It contains `y` and is transitive: elements inherited from `Lset κ` stay in that transitive stage, while an element of `y` lies in `κ` by hypothesis and hence in `Lset κ`. This transitivity is precisely what will make the collapse fix `y` later.
+**Construction** (`UK`{.Agda} `X`{.Agda})
+
+- `UK`{.Agda} The module `UnionKit`{.Agda} builds the start set, the union of `Lset κ`{.Agda} and the singleton of `y`{.Agda}, inside `Lset lam`{.Agda}, and proves what the hull argument needs of it. The set lies in `Lset lam`{.Agda} (`X⊆Lλ`{.Agda}) and `∅`{.Agda} belongs to `lam`{.Agda} (`∅∈λ`{.Agda}). The inclusion `Lα∈X`{.Agda} and the membership `x∈X`{.Agda} say that `Lset κ`{.Agda} is included in the set and that `y`{.Agda} belongs to it. By `X-mem`{.Agda} and `sgl≡`{.Agda}, a member of the set lies, in the sheaf-existential sense, in `Lset κ`{.Agda} or equals `y`{.Agda}. Finally `Xtr`{.Agda} says that the set is transitive: members of `Lset κ`{.Agda} stay in it, and members of `y`{.Agda} lie in `Lset κ`{.Agda} by `y⊆Lκ`{.Agda}. Transitivity is what lets the collapse fix `y`{.Agda}.
+- `X`{.Agda} The start set itself, as an ambient set.
 <!--zh-->
-在 `Lset lam` 内形成起始集 `X = Lset κ ∪ {y}`。它包含 `y`，并且是传递集：来自 `Lset κ` 的元素仍留在这个传递层中；来自 `y` 的元素则由假设属于 `κ`，因而属于 `Lset κ`。这项传递性正是后文使塌缩固定 `y` 的原因。
+**构造** (`UK`{.Agda} `X`{.Agda})
+
+- `UK`{.Agda} 模块 `UnionKit`{.Agda} 在 `Lset lam`{.Agda} 内构造起始集合，即 `Lset κ`{.Agda} 与 `y`{.Agda} 的单元素集之并，并证明壳论证对它所需要的性质。该集合位于 `Lset lam`{.Agda} 之内 (`X⊆Lλ`{.Agda})，且 `∅`{.Agda} 属于 `lam`{.Agda} (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} 与成员关系 `x∈X`{.Agda} 说明 `Lset κ`{.Agda} 包含于该集合，且 `y`{.Agda} 属于它。由 `X-mem`{.Agda} 与 `sgl≡`{.Agda}，该集合的元素在层化存在量化的意义下属于 `Lset κ`{.Agda} 或等于 `y`{.Agda}。最后 `Xtr`{.Agda} 说该集合是传递集：`Lset κ`{.Agda} 的元素仍在其中，而 `y`{.Agda} 的元素由 `y⊆Lκ`{.Agda} 属于 `Lset κ`{.Agda}。传递性正是塌缩得以固定 `y`{.Agda} 的原因。
+- `X`{.Agda} 起始集合本身，作为环境集合。
 <!--ja-->
-`Lset lam` の内部で、出発集合 `X = Lset κ ∪ {y}` を作る。これは `y` を含み、しかも推移的である。`Lset κ` に由来する要素は、その推移的な段階にとどまる。また `y` の要素は、仮定により `κ` に属し、したがって `Lset κ` に属する。この推移性こそが、後で崩壊に `y` を固定させる。
+**構成** (`UK`{.Agda} `X`{.Agda})
+
+- `UK`{.Agda} モジュール `UnionKit`{.Agda} は、`Lset κ`{.Agda} と `y`{.Agda} の一元集合の合併である始集合を `Lset lam`{.Agda} の内部に作り、包の議論がそれに必要とする性質を証明する。この集合は `Lset lam`{.Agda} の内部にあり (`X⊆Lλ`{.Agda})、`∅`{.Agda} は `lam`{.Agda} に属する (`∅∈λ`{.Agda})。包含 `Lα∈X`{.Agda} と所属 `x∈X`{.Agda} は、`Lset κ`{.Agda} がこの集合に含まれ、`y`{.Agda} がそれに属することを述べる。`X-mem`{.Agda} と `sgl≡`{.Agda} により、この集合の要素は層化存在量化の意味で `Lset κ`{.Agda} に属するか `y`{.Agda} に等しい。最後に `Xtr`{.Agda} はこの集合が推移的であることを述べる。`Lset κ`{.Agda} の要素はその中にとどまり、`y`{.Agda} の要素は `y⊆Lκ`{.Agda} により `Lset κ`{.Agda} に属する。推移性こそが、崩壊が `y`{.Agda} を動かさない理由である。
+- `X`{.Agda} 始集合そのもの。周囲の集合として扱う。
 <!--/-->
 
 ```agda
   module UK = UnionKit (κ .fst) lam (y .fst) oκ ordλ κ∈λ y⊆Lκ y∈Lλ κ∉ω
     using ( X; X⊆Lλ; ∅∈λ; Lα∈X; x∈X; X-mem; sgl≡; Xtr )
-```
 
-<!--en-->
-From now on, `X` denotes this transitive enlargement of `Lset κ`. The two features to retain are complementary: `y ∈ X` ensures that the hull contains the set we want to locate, and transitivity ensures that the collapse does not alter it.
-<!--zh-->
-下文用 `X` 表示这个由 `Lset κ` 扩张而成的传递集。需要保留的两项性质彼此配合：`y ∈ X` 保证壳包含待定位的集合，传递性则保证塌缩不会改变它。
-<!--ja-->
-以下では、この `Lset κ` の推移的な拡張を `X` と書く。覚えておくべき二つの性質は互いに補い合う。`y ∈ X` によって、位置を定めたい集合が包に入り、推移性によって、崩壊がその集合を変えない。
-<!--/-->
-
-```agda
-  X : V ℓ
+  X : V♯
   X = UK.X
 ```
 
 <!--en-->
-For counting, construct the singleton `{y}` internally together with its injection into `κ`, using the tag `0 ∈ κ`, and take its internal union with `Lκ`. This produces a coded presentation of the same set `Lset κ ∪ {y}` whose two pieces already carry the injections needed for the tagged-union argument.
+To count the start set we need the same union presented inside the constructible universe, with the data that count its parts. The module `Point`{.Agda} forms the singleton `Y`{.Agda} of `y`{.Agda} as a constructible set, with `Y-in`{.Agda} and `Y-out`{.Agda} for its members, and a coded injection `injL`{.Agda} of `Y`{.Agda} into `κ`{.Agda}, which sends the point to the numeral `0`{.Agda} and uses `num∈κ 0`{.Agda}. The module `Union2`{.Agda} forms the internal union of `Lκ`{.Agda} and `Y`{.Agda}, with `in₁`{.Agda}, `in₂`{.Agda} and `out`{.Agda} for its members. We call this union `Xʟ`{.Agda}.
 <!--zh-->
-为了计数，在内部构造单点集 `{y}` 及其到 `κ` 的编码单射，其中使用标签 `0 ∈ κ`，再把它与 `Lκ` 作内部并。这样得到同一集合 `Lset κ ∪ {y}` 的编码呈现，其两个部分已经分别带有带标签并集论证所需的单射。
+为了计数起始集合，我们需要在可构造宇宙内部呈现同一个并，并带有计数其各部分的数据。模块 `Point`{.Agda} 把 `y`{.Agda} 的单元素集 `Y`{.Agda} 形成为可构造集合，用 `Y-in`{.Agda} 与 `Y-out`{.Agda} 刻画它的元素，并给出 `Y`{.Agda} 到 `κ`{.Agda} 的编码单射 `injL`{.Agda}，它把这个点送到数码 `0`{.Agda}，用到 `num∈κ 0`{.Agda}。模块 `Union2`{.Agda} 形成 `Lκ`{.Agda} 与 `Y`{.Agda} 的内部并，用 `in₁`{.Agda}、`in₂`{.Agda} 与 `out`{.Agda} 刻画它的元素。我们把这个并记作 `Xʟ`{.Agda}。
 <!--ja-->
-数え上げのため、タグ `0 ∈ κ` を用いて、単元集合 `{y}` とその `κ` への符号化された単射を内部で構成し、それを `Lκ` と内部で合併する。こうして同じ集合 `Lset κ ∪ {y}` の符号化された提示が得られ、その二つの部分には、タグ付き合併の議論に必要な単射がすでに備わっている。
+始集合を数えるには、同じ合併を構成可能宇宙の内部で、その各部分を数えるデータとともに提示する必要がある。モジュール `Point`{.Agda} は `y`{.Agda} の一元集合 `Y`{.Agda} を構成可能集合として作り、その要素を `Y-in`{.Agda} と `Y-out`{.Agda} で扱い、`Y`{.Agda} から `κ`{.Agda} への符号化された単射 `injL`{.Agda} を与える。この単射は一点を数項 `0`{.Agda} へ送り、`num∈κ 0`{.Agda} を使う。モジュール `Union2`{.Agda} は `Lκ`{.Agda} と `Y`{.Agda} の内部での合併を作り、その要素を `in₁`{.Agda}、`in₂`{.Agda}、`out`{.Agda} で扱う。この合併を `Xʟ`{.Agda} と呼ぶ。
 <!--/-->
 
 ```agda
   module Pt = Point κ (num∈κ 0) y using ( Y; Y-out; Y-in; injL )
   module U = Union2 Lκ Pt.Y using ( D; out; in₁; in₂ )
-```
 
-<!--en-->
-Call this internally constructed union `Xʟ`. It represents the same mathematical union as `X`, but its construction carries the internal coding data needed to prove an injection into `κ`.
-<!--zh-->
-把这个内部构造的并记作 `Xʟ`。它与 `X` 表示同一个数学并集，但其构造附带了证明它编码单射入 `κ` 所需的内部数据。
-<!--ja-->
-この内部で構成した合併を `Xʟ` と書く。これは `X` と同じ数学的な合併を表すが、その構成には、`κ` への符号化された単射を示すために必要な内部データが伴っている。
-<!--/-->
-
-```agda
   Xʟ : S
   Xʟ = U.D
 ```
 
 <!--en-->
-To identify `Xʟ` with `X`, compare their members in both directions. In the forward direction, membership in the internally coded union yields, under propositional truncation, either a member of `Lset κ` or a member of the coded singleton; both cases imply membership in `X`. The elimination is valid because membership in `X` is a proposition.
+**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in `Ω♯⁺ ℓ`{.Agda} are equal when each implies the other (`Ω♯⁺≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-为了把 `Xʟ` 与 `X` 识别起来，双向比较二者的元素。正向中，属于内部编码并意味着在命题截断下分成两种情形：属于 `Lset κ`，或属于编码单点集；两种情形都推出属于 `X`。由于属于 `X` 是命题，这次消去是合法的。
+**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 `Ω♯⁺ ℓ`{.Agda} 中的两个真值若互相蕴涵则相等 (`Ω♯⁺≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-`Xʟ` と `X` を同一視するため、両者の要素を二方向に比較する。順方向では、内部で符号化された合併への所属から、命題的切り詰めのもとで、`Lset κ` の要素である場合と、符号化された単元集合の要素である場合に分かれる。どちらからも `X` への所属が従う。`X` への所属は命題なので、この除去は正当である。
+**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、`Ω♯⁺ ℓ`{.Agda} の二つの真理値は互いに他を含意すれば等しい (`Ω♯⁺≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
 <!--/-->
 
 ```agda
   Xʟ-eq : Xʟ .fst ≡ X
-  Xʟ-eq = extensionalV {a = Xʟ .fst} {b = X} (λ z → ⇔toPath (fwd z) (bwd z))
+  Xʟ-eq = extensionalV {a = Xʟ .fst} {b = X} (λ z → Ω♯⁺≡ (fwd z) (bwd z))
     where
-    fwd : (z : V ℓ) → ⟨ z ∈ˢ Xʟ .fst ⟩ → ⟨ z ∈ˢ X ⟩
-    fwd z h = rec₁ ((z ∈ˢ X) .snd) go (U.out zS h)
 ```
 
 <!--en-->
-In the stage case, the left inclusion places the member in `X`. The temporary packaging of `z` as constructible is justified by transitivity of `L`: since `z` belongs to the constructible set `Xʟ`, it is constructible as well.
+For `fwd`{.Agda}, a member of the internal union is, by `out`{.Agda}, in `Lset κ`{.Agda} or in `Y`{.Agda}, in the sheaf-existential sense. The goal, membership in `X`{.Agda}, is a null proposition, so `rec♯`{.Agda} lets us use the two alternatives locally without choosing one.
 <!--zh-->
-在层这一分支中，左侧包含把该元素放入 `X`。把 `z` 暂时打包为可构造集合是由 `L` 的传递性保证的：既然 `z` 属于可构造集合 `Xʟ`，它自身也可构造。
+对 `fwd`{.Agda}，内部并的元素由 `out`{.Agda} 在层化存在量化的意义下属于 `Lset κ`{.Agda} 或属于 `Y`{.Agda}。目标，即属于 `X`{.Agda}，是零化命题，所以 `rec♯`{.Agda} 允许我们局部使用这两种情形，而不必选定其中一种。
 <!--ja-->
-段階の側の場合、左の包含によって、その要素は `X` に入る。`z` を一時的に構成可能集合としてまとめられるのは、`L` の推移性による。`z` は構成可能集合 `Xʟ` の要素なので、`z` 自身も構成可能である。
+`fwd`{.Agda} では、内部の合併の要素は `out`{.Agda} により、層化存在量化の意味で `Lset κ`{.Agda} か `Y`{.Agda} に属する。目標である `X`{.Agda} への所属は零化命題なので、`rec♯`{.Agda} により、どちらか一方を選ぶことなく二つの場合を局所的に使える。
 <!--/-->
 
 ```agda
+    fwd : (z : V♯) → z ∈ᵗ Xʟ .fst → z ∈ᵗ X
+    fwd z h = rec♯ ((z ∈ X) .fst) ((z ∈ X) .snd) go (U.out zS h)
       where
+```
+
+<!--en-->
+The element `z`{.Agda} is constructible, being a member of the constructible set `Xʟ`{.Agda}, and this is what `out`{.Agda} asks for. The two cases are typed by `go`{.Agda}.
+<!--zh-->
+元素 `z`{.Agda} 是可构造的，因为它是可构造集合 `Xʟ`{.Agda} 的元素，这正是 `out`{.Agda} 所要求的。两种情形的类型由 `go`{.Agda} 给出。
+<!--ja-->
+要素 `z`{.Agda} は構成可能集合 `Xʟ`{.Agda} の要素なので構成可能であり、これが `out`{.Agda} の要求するものである。二つの場合の型は `go`{.Agda} が与える。
+<!--/-->
+
+```agda
       zS : S
       zS = z , isL-trans {x = Xʟ .fst} {y = z} h (Xʟ .snd)
-      go : ⟨ z ∈ˢ Lset (κ .fst) ⟩ ⊎ ⟨ z ∈ˢ Pt.Y .fst ⟩ → ⟨ z ∈ˢ X ⟩
+      go : (z ∈ᵗ Lset (κ .fst)) ⊎ (z ∈ᵗ Pt.Y .fst) → z ∈ᵗ X
+```
+
+<!--en-->
+A member of `Lset κ`{.Agda} belongs to `X`{.Agda} by `Lα∈X`{.Agda}. A member of `Y`{.Agda} equals `y`{.Agda} by `Y-out`{.Agda}, and `y`{.Agda} belongs to `X`{.Agda} by `x∈X`{.Agda}.
+<!--zh-->
+`Lset κ`{.Agda} 的元素由 `Lα∈X`{.Agda} 属于 `X`{.Agda}。`Y`{.Agda} 的元素由 `Y-out`{.Agda} 等于 `y`{.Agda}，而 `y`{.Agda} 由 `x∈X`{.Agda} 属于 `X`{.Agda}。
+<!--ja-->
+`Lset κ`{.Agda} の要素は `Lα∈X`{.Agda} により `X`{.Agda} に属する。`Y`{.Agda} の要素は `Y-out`{.Agda} により `y`{.Agda} に等しく、`y`{.Agda} は `x∈X`{.Agda} により `X`{.Agda} に属する。
+<!--/-->
+
+```agda
       go (inl hz) = UK.Lα∈X z hz
+      go (inr hz) = subst (λ w → w ∈ᵗ X) (sym (Pt.Y-out zS hz)) UK.x∈X
 ```
 
 <!--en-->
-In the singleton case, the coded member is equal to `y`, already known to belong to `X`. Conversely, membership in `X` splits, again only under propositional truncation, into the `Lset κ` side and the singleton side; the target membership in `Xʟ` is a proposition, so this second elimination is equally legitimate.
+For `bwd`{.Agda}, a member of `X`{.Agda} is, by `X-mem`{.Agda}, in `Lset κ`{.Agda} or in the singleton of `y`{.Agda}, again in the sheaf-existential sense, and the goal, membership in `Xʟ`{.Agda}, is a null proposition.
 <!--zh-->
-在单点分支中，编码元素等于已知属于 `X` 的 `y`。反向中，属于 `X` 同样只在命题截断下拆分为 `Lset κ` 一侧与单点一侧；目标「属于 `Xʟ`」是命题，因此第二次消去同样合法。
+对 `bwd`{.Agda}，`X`{.Agda} 的元素由 `X-mem`{.Agda} 同样在层化存在量化的意义下属于 `Lset κ`{.Agda} 或属于 `y`{.Agda} 的单元素集，而目标，即属于 `Xʟ`{.Agda}，是零化命题。
 <!--ja-->
-単元集合の側では、符号化された要素は、すでに `X` に属すると分かっている `y` に等しくなる。逆方向では、`X` への所属が、やはり命題的切り詰めのもとで `Lset κ` の側と単元集合の側に分かれる。行き先である `Xʟ` への所属は命題なので、この二度目の除去も正当である。
+`bwd`{.Agda} では、`X`{.Agda} の要素は `X-mem`{.Agda} により、やはり層化存在量化の意味で `Lset κ`{.Agda} か `y`{.Agda} の一元集合に属し、目標である `Xʟ`{.Agda} への所属は零化命題である。
 <!--/-->
 
 ```agda
-      go (inr hz) = subst (λ w → ⟨ w ∈ˢ X ⟩) (sym (Pt.Y-out zS hz)) UK.x∈X
-    bwd : (z : V ℓ) → ⟨ z ∈ˢ X ⟩ → ⟨ z ∈ˢ Xʟ .fst ⟩
-    bwd z h = rec₁ ((z ∈ˢ Xʟ .fst) .snd) go (UK.X-mem z h)
+    bwd : (z : V♯) → z ∈ᵗ X → z ∈ᵗ Xʟ .fst
+    bwd z h = rec♯ ((z ∈ Xʟ .fst) .fst) ((z ∈ Xʟ .fst) .snd) go (UK.X-mem z h)
       where
-      go : ⟨ z ∈ˢ Lset (κ .fst) ⟩ ⊎ ⟨ z ∈ˢ ⁅ y .fst ⁆s ⟩ → ⟨ z ∈ˢ Xʟ .fst ⟩
 ```
 
 <!--en-->
-The reverse cases enter the two summands of `Xʟ`. A member of `Lset κ` enters on the left, with constructibility inherited from that stage; a member of `{y}` is first identified with `y` and then enters through the coded singleton. Thus extensionality proves `Xʟ .fst ≡ X` without retaining either truncated case split.
+A member of `Lset κ`{.Agda} enters the first part of the union through `in₁`{.Agda}; it is constructible by the transitivity of `isL`{.Agda}, because `Lκ`{.Agda} is constructible. The only member of the singleton equals `y`{.Agda} by `sgl≡`{.Agda}, and `y`{.Agda} enters the second part through `in₂`{.Agda} and `Y-in`{.Agda}.
 <!--zh-->
-反向的两个分支分别进入 `Xʟ` 的两个并项。`Lset κ` 的元素从左侧进入，其可构造性由该层继承；`{y}` 的元素先与 `y` 识别，再从编码单点集一侧进入。因此外延性给出 `Xʟ .fst ≡ X`，而不保留任何一次截断的分支选择。
+`Lset κ`{.Agda} 的元素通过 `in₁`{.Agda} 进入并的第一部分；因为 `Lκ`{.Agda} 是可构造的，由 `isL`{.Agda} 的传递性它是可构造的。单元素集的唯一元素由 `sgl≡`{.Agda} 等于 `y`{.Agda}，而 `y`{.Agda} 通过 `in₂`{.Agda} 与 `Y-in`{.Agda} 进入第二部分。
 <!--ja-->
-逆方向の二つの場合は、`Xʟ` の二つの成分へそれぞれ入る。`Lset κ` の要素は、その段階から構成可能性を受け継いで左側に入り、`{y}` の要素は、まず `y` と同一視されてから、符号化された単元集合の側に入る。こうして外延性により `Xʟ .fst ≡ X` が得られ、切り詰められた場合分けはどちらも保持されない。
+`Lset κ`{.Agda} の要素は `in₁`{.Agda} を通して合併の第一の部分に入る。`Lκ`{.Agda} が構成可能なので、`isL`{.Agda} の推移性によりその要素は構成可能である。一元集合の唯一の要素は `sgl≡`{.Agda} により `y`{.Agda} に等しく、`y`{.Agda} は `in₂`{.Agda} と `Y-in`{.Agda} を通して第二の部分に入る。
 <!--/-->
 
 ```agda
+      go : (z ∈ᵗ Lset (κ .fst)) ⊎ (z ∈ᵗ ⁅ y .fst ⁆s) → z ∈ᵗ Xʟ .fst
       go (inl hz) = U.in₁ (z , isL-trans {x = Lset (κ .fst)} {y = z} hz (Lκ .snd)) hz
-      go (inr hz) = subst (λ w → ⟨ w ∈ˢ Xʟ .fst ⟩) (sym (UK.sgl≡ z hz)) (U.in₂ y Pt.Y-in)
+      go (inr hz) = subst (λ w → w ∈ᵗ Xʟ .fst) (sym (UK.sgl≡ z hz)) (U.in₂ y Pt.Y-in)
 ```
 
 <!--en-->
-The starting set is constructible, since the internal copy is constructible and the two copies have equal underlying sets.
+**Lemma** (`X-isL`{.Agda}) The start set is constructible, because the internal union is, and the two have the same underlying set. We package `X`{.Agda} with this proof as the element `XS`{.Agda} of `S`{.Agda}.
 <!--zh-->
-起始集合可构造，因为内部副本可构造且两副本底层集合相等。
+**引理** (`X-isL`{.Agda}) 起始集合是可构造的，因为内部并是可构造的，而二者的底层集合相同。我们把 `X`{.Agda} 连同这个证明打包成 `S`{.Agda} 的元素 `XS`{.Agda}。
 <!--ja-->
-始集合は構成可能である。内部の写しが構成可能で、二つの写しの底の集合が等しいからである。
+**補題** (`X-isL`{.Agda}) 始集合は構成可能である。内部の合併が構成可能であり、両者の基礎となる集合が等しいからである。`X`{.Agda} をこの証明とともに、`S`{.Agda} の要素 `XS`{.Agda} にまとめる。
 <!--/-->
 
 ```agda
   X-isL : ⟨ isL X ⟩
   X-isL = subst (λ w → ⟨ isL w ⟩) Xʟ-eq (Xʟ .snd)
-```
 
-<!--en-->
-Package `X` together with this constructibility proof as `XS : S`. Its underlying ambient set is still exactly `X`; the packaging merely supplies the internal domain required by `InjL`.
-<!--zh-->
-把 `X` 连同这份可构造性证明打包为 `XS : S`。它的底层外围集合仍恰好是 `X`；这项打包只提供 `InjL` 所要求的内部定义域。
-<!--ja-->
-`X` とこの構成可能性の証明を組にして、`XS : S` とする。台となる周囲の集合は依然としてちょうど `X` であり、この包装は `InjL` が要求する内部の定義域を与えるだけである。
-<!--/-->
-
-```agda
   XS : S
   XS = X , X-isL
 ```
 
 <!--en-->
-The infinite-cardinal square law gives the propositionally truncated existence of a coded injection `κ × κ ↪ κ`. Its hypotheses are exactly the facts fixed at the start: `κ` is an ordinal internal cardinal and is not a member of `ω`. No bijection or chosen injection graph is produced.
+**Lemma** (`pairκ`{.Agda}) The square law for the infinite internal cardinal `κ`{.Agda}: the set `prodL κ`{.Agda} of ordered pairs of elements of `κ`{.Agda} injects into `κ`{.Agda} by a coded injection. It absorbs the product that the tagged union will produce back into `κ`{.Agda}.
 <!--zh-->
-无穷基数平方律给出编码单射 `κ × κ ↪ κ` 的命题截断存在。它所需的前提正是开头固定的事实：`κ` 是序数、内部基数且不属于 `ω`。这里既不产生双射，也不产生一张选定的单射图。
+**引理** (`pairκ`{.Agda}) 无穷内部基数 `κ`{.Agda} 的平方律：`κ`{.Agda} 的元素的有序对所成之集 `prodL κ`{.Agda} 通过编码单射单射到 `κ`{.Agda} 中。它把带标签的并将产生的乘积重新吸收到 `κ`{.Agda} 中。
 <!--ja-->
-無限基数の平方法則により、符号化された単射 `κ × κ ↪ κ` の存在が命題的切り詰めのもとで得られる。その仮定は冒頭で固定した事実、すなわち `κ` が順序数であり内部の基数であり、`ω` の要素ではないことに一致する。全単射も、特定の単射のグラフも得られない。
+**補題** (`pairκ`{.Agda}) 無限な内部基数 `κ`{.Agda} に対する平方律。`κ`{.Agda} の要素の順序対全体の集合 `prodL κ`{.Agda} は、符号化された単射によって `κ`{.Agda} へ単射に入る。これは、タグ付き合併が作る積をふたたび `κ`{.Agda} に収める。
 <!--/-->
 
 ```agda
   pairκ : InjL (prodL κ) κ
-  pairκ = WF.WFI.induction regularityV {P = Goal} Step.result (κ .fst) (κ .snd) oκ cκ κ∉ω
+  pairκ = pair-law κ oκ cκ κ∉ω
 ```
 
 <!--en-->
-The two component injections feed the tagged-union construction, giving a coded injection `Xʟ ↪ κ × κ`: tags `#0` and `#1` distinguish the stage part from the singleton part. Composing with the square-law injection gives `Xʟ ↪ κ`, and transport along `Xʟ .fst ≡ X` changes the domain to the constructible package `XS`. The result is the required coded injection `X ↪ κ`, still under propositional truncation.
+**Lemma** (`base`{.Agda}) The start set injects into `κ`{.Agda}. **Proof** The stage estimate `stage-counted`{.Agda} gives a coded injection of `Lκ`{.Agda} into `κ`{.Agda}; its last argument `refl`{.Agda} says that `Lκ`{.Agda} has the underlying set `Lset κ`{.Agda}. The point `Y`{.Agda} injects by `Pt.injL`{.Agda}. The function `tag-union`{.Agda} tags the two parts with the numerals `0`{.Agda} and `1`{.Agda} and injects their union into `prodL κ`{.Agda}, and `pairκ`{.Agda} continues into `κ`{.Agda}. Finally `move`{.Agda} carries the resulting injection from `Xʟ`{.Agda} to `XS`{.Agda}, which have the same underlying set by `Xʟ-eq`{.Agda}.
 <!--zh-->
-两条分量单射输入带标签并的构造，得到编码单射 `Xʟ ↪ κ × κ`：标签 `#0` 与 `#1` 区分层部分和单点集部分。再与平方律给出的单射复合，得到 `Xʟ ↪ κ`；最后沿 `Xʟ .fst ≡ X` 搬运定义域，把它换成可构造包装 `XS`。所得正是需要的编码单射 `X ↪ κ`，并且仍处于命题截断下。
+**引理** (`base`{.Agda}) 起始集合单射到 `κ`{.Agda} 中。**证明** 层估计 `stage-counted`{.Agda} 给出 `Lκ`{.Agda} 到 `κ`{.Agda} 的编码单射；它的最后一个自变元 `refl`{.Agda} 说 `Lκ`{.Agda} 的底层集合是 `Lset κ`{.Agda}。点 `Y`{.Agda} 由 `Pt.injL`{.Agda} 单射。函数 `tag-union`{.Agda} 用数码 `0`{.Agda} 与 `1`{.Agda} 给两个部分加标签，把它们的并单射到 `prodL κ`{.Agda} 中，再由 `pairκ`{.Agda} 继续进入 `κ`{.Agda}。最后 `move`{.Agda} 把所得单射从 `Xʟ`{.Agda} 搬到 `XS`{.Agda}，二者的底层集合由 `Xʟ-eq`{.Agda} 相同。
 <!--ja-->
-二つの成分の単射をタグ付き合併の構成に入れると、符号化された単射 `Xʟ ↪ κ × κ` が得られる。タグ `#0` と `#1` が、段階の側と単元集合の側を区別する。これを平方法則の単射と合成して `Xʟ ↪ κ` を得た後、`Xʟ .fst ≡ X` に沿って定義域を構成可能な包装 `XS` へ移す。こうして必要な符号化された単射 `X ↪ κ` が、引き続き命題的切り詰めのもとで得られる。
+**補題** (`base`{.Agda}) 始集合は `κ`{.Agda} へ単射に入る。**証明** 段階の評価 `stage-counted`{.Agda} が `Lκ`{.Agda} から `κ`{.Agda} への符号化された単射を与える。その最後の引数 `refl`{.Agda} は、`Lκ`{.Agda} の基礎となる集合が `Lset κ`{.Agda} であることを述べる。一点集合 `Y`{.Agda} は `Pt.injL`{.Agda} で単射に入る。関数 `tag-union`{.Agda} は二つの部分に数項 `0`{.Agda} と `1`{.Agda} のタグを付けて、その合併を `prodL κ`{.Agda} へ単射に入れ、`pairκ`{.Agda} が `κ`{.Agda} へ続ける。最後に `move`{.Agda} が、得られた単射を `Xʟ`{.Agda} から `XS`{.Agda} へ運ぶ。両者の基礎となる集合は `Xʟ-eq`{.Agda} により等しい。
 <!--/-->
 
 ```agda
@@ -564,35 +440,25 @@ The two component injections feed the tagged-union construction, giving a coded 
 ```
 
 <!--en-->
-Let `M` be the Skolem hull generated by `X` inside `Lset lam`. The Tarski-Vaught theorem for this hull shows that `M` is elementary in the sense required by condensation. The whole transitive set `X` is the starting set, so this is the same hull that contains `y` and whose collapse will later fix `y`.
+Finally the elementarity `elem`{.Agda} of the hull of `X`{.Agda} in `Lset lam`{.Agda} comes from `HullElemDown`{.Agda}, and the counting of hulls turns `base`{.Agda} into `hull↪κ`{.Agda}, the coded injection of the hull into `κ`{.Agda}. It uses that `κ`{.Agda} is an infinite cardinal.
 <!--zh-->
-令 `M` 为 `X` 在 `Lset lam` 内生成的 Skolem 壳。适用于这个壳的 Tarski-Vaught 定理表明，`M` 具有凝聚所需的初等性。整个传递集 `X` 就是起始集，因此这正是包含 `y`、且其塌缩稍后将固定 `y` 的同一个壳。
+最后，`X`{.Agda} 在 `Lset lam`{.Agda} 中的壳的初等性 `elem`{.Agda} 来自 `HullElemDown`{.Agda}，而壳的计数把 `base`{.Agda} 变成 `hull↪κ`{.Agda}，即壳到 `κ`{.Agda} 的编码单射。它用到 `κ`{.Agda} 是无穷基数。
 <!--ja-->
-`M` を、`Lset lam` の内部で `X` が生成する Skolem 包とする。この包に対する Tarski-Vaught の定理により、`M` は凝縮に必要な意味で初等的である。推移的集合 `X` 全体が出発集合なので、これは `y` を含み、後でその崩壊が `y` を固定する、同じ一つの包である。
+最後に、`X`{.Agda} の `Lset lam`{.Agda} における包の初等性 `elem`{.Agda} は `HullElemDown`{.Agda} から得られ、包の計数が `base`{.Agda} を、包から `κ`{.Agda} への符号化された単射 `hull↪κ`{.Agda} に変える。これは `κ`{.Agda} が無限基数であることを使う。
 <!--/-->
 
 ```agda
   elem = HullElemDown.elem lam ordλ X UK.X⊆Lλ UK.∅∈λ
-```
 
-<!--en-->
-The hull-counting theorem propagates `X ↪ κ` through the finite stages of Skolem closure and then through their union. It yields the existence, under propositional truncation, of a coded injection `M ↪ κ`. The hull is therefore both elementary enough for condensation and small enough to remain controlled by `κ`.
-<!--zh-->
-壳计数定理把 `X ↪ κ` 依次传过 Skolem 闭包的有限阶段及这些阶段的并，得到编码单射 `M ↪ κ` 在命题截断下的存在性。于是，这个壳既具有应用凝聚所需的初等性，其大小又仍受 `κ` 控制。
-<!--ja-->
-包の数え上げ定理は、`X ↪ κ` を Skolem 閉包の有限段階へ順に伝え、さらにそれらの合併へ伝える。その結果、符号化された単射 `M ↪ κ` の存在が命題的切り詰めのもとで得られる。したがって、この包は凝縮を適用するのに必要な初等性をもち、その大きさも引き続き `κ` によって制御される。
-<!--/-->
-
-```agda
   hull↪κ = Count.hull↪κ lam ordλ succλ X UK.X⊆Lλ UK.∅∈λ elem sup X-isL κ oκ cκ κ∉ω base
 ```
 
 <!--en-->
-Condensation supplies an explicit ordinal `β` and identifies the collapse image of `M` with `Lset β`. It also packages `Lset β` and `M` as constructible sets and gives the propositionally truncated coded injection `Lset β ↪ M` induced by the inverse collapse. Here `β` is the stage index, while `Lset β` is the stage it indexes.
+Now the module `Site`{.Agda} of the stage estimate applies to `X`{.Agda}. It returns the ordinal `β`{.Agda}, its packaging `βL`{.Agda} as a constructible set, the equation `ext`{.Agda} saying that the collapse of the hull is `Lset β`{.Agda}, the stage `Lβ`{.Agda} as a constructible set, the hull `hullL`{.Agda} and the coded injection `Lβ↪M`{.Agda} of the stage into the hull.
 <!--zh-->
-凝聚给出显式序数 `β`，并把 `M` 的塌缩像识别为 `Lset β`。它还把 `Lset β` 与 `M` 打包为可构造集合，并通过逆塌缩给出编码单射 `Lset β ↪ M` 的命题截断存在。这里 `β` 是层索引，`Lset β` 才是它所索引的层。
+现在把层估计中的模块 `Site`{.Agda} 用于 `X`{.Agda}。它返回序数 `β`{.Agda}，它作为可构造集合的打包 `βL`{.Agda}，说壳的塌缩就是 `Lset β`{.Agda} 的等式 `ext`{.Agda}，作为可构造集合的层 `Lβ`{.Agda}，壳 `hullL`{.Agda}，以及该层到壳中的编码单射 `Lβ↪M`{.Agda}。
 <!--ja-->
-凝縮は明示的な順序数 `β` を与え、`M` の崩壊像を `Lset β` と同一視する。さらに `Lset β` と `M` を構成可能集合としてまとめ、逆崩壊から得られる符号化された単射 `Lset β ↪ M` の存在を命題的切り詰めのもとで与える。ここで `β` は段階の添字であり、`Lset β` がそれによって添字づけられる段階である。
+ここで段階の評価のモジュール `Site`{.Agda} を `X`{.Agda} に適用する。結果は、順序数 `β`{.Agda}、それを構成可能集合にまとめた `βL`{.Agda}、包の崩壊が `Lset β`{.Agda} であるという等式 `ext`{.Agda}、構成可能集合としての段階 `Lβ`{.Agda}、包 `hullL`{.Agda}、そして段階から包への符号化された単射 `Lβ↪M`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -601,11 +467,11 @@ Condensation supplies an explicit ordinal `β` and identifies the collapse image
 ```
 
 <!--en-->
-We now use three aspects of this single hull construction: the hull `M`, the inclusion `X ⊆ M`, and the collapse map `π` with image `πX`. The associated fixed-point theorem applies to transitive subsets of `M`. These facts will first show that `y` is unchanged by the collapse and then place that same `y` in the stage identified by condensation.
+To locate `y`{.Agda} in the collapse we need the hull `M`{.Agda} again, the inclusion `X⊆M`{.Agda} of the start set into it, and the collapse `π`{.Agda} with its image `πX`{.Agda}, the theorem `fixes`{.Agda} on fixed points and the rule `πX-intro`{.Agda} for membership in the image.
 <!--zh-->
-下面使用同一个壳构造的三个方面：壳 `M`、包含关系 `X ⊆ M`，以及像为 `πX` 的塌缩映射 `π`。相应的不动点定理适用于 `M` 的传递子集。这些事实将先证明塌缩不改变 `y`，再把同一个 `y` 放入凝聚所识别出的层中。
+要在塌缩中定位 `y`{.Agda}，我们再次需要壳 `M`{.Agda}、起始集合到壳中的包含 `X⊆M`{.Agda}，以及塌缩 `π`{.Agda} 及其像 `πX`{.Agda}、关于不动点的定理 `fixes`{.Agda} 和关于属于该像的规则 `πX-intro`{.Agda}。
 <!--ja-->
-ここからは、一つの包の構成について三つの側面を使う。包 `M`、包含 `X ⊆ M`、そして像を `πX` とする崩壊写像 `π` である。対応する不動点定理は、`M` の推移的部分集合に適用できる。これらの事実から、まず崩壊が `y` を変えないことを示し、次に同じ `y` を凝縮によって同一視された段階へ入れる。
+崩壊の中で `y`{.Agda} の位置を調べるために、包 `M`{.Agda}、始集合の包への包含 `X⊆M`{.Agda}、崩壊 `π`{.Agda} とその像 `πX`{.Agda}、不動点についての定理 `fixes`{.Agda}、像への所属の規則 `πX-intro`{.Agda} をふたたび必要とする。
 <!--/-->
 
 ```agda
@@ -616,53 +482,51 @@ We now use three aspects of this single hull construction: the hull `M`, the inc
 ```
 
 <!--en-->
-The set `y` belongs to the Skolem hull `M`: it was placed in the starting set `X`, and every member of `X` lies in the hull generated from `X`.
+**Lemma** (`y∈M`{.Agda}) The set `y`{.Agda} belongs to the hull, because it belongs to the start set and the start set is included in the hull.
 <!--zh-->
-集合 `y` 属于 Skolem 壳 `M`：它已被放入起点集 `X`，而 `X` 的每个元素都属于由 `X` 生成的壳。
+**引理** (`y∈M`{.Agda}) 集合 `y`{.Agda} 属于壳，因为它属于起始集合，而起始集合包含于壳。
 <!--ja-->
-集合 `y` は Skolem 包 `M` に属する。`y` は始点集合 `X` に入っており、`X` の各要素は `X` から生成された包に属するからである。
+**補題** (`y∈M`{.Agda}) 集合 `y`{.Agda} は包に属する。始集合に属し、始集合は包に含まれるからである。
 <!--/-->
 
 ```agda
-  y∈M : ⟨ y .fst ∈ˢ HS.M ⟩
+  y∈M : y .fst ∈ᵗ HS.M
   y∈M = HSH.X⊆M (y .fst) UK.x∈X
 ```
 
 <!--en-->
-The collapse fixes `y`: because the starting set `X` is transitive and contained in the hull, the collapse map acts as the identity on every member of `X`, and `y` is one of them.
+**Lemma** (`πy`{.Agda}) The collapse fixes `y`{.Agda}. **Proof** The theorem `fixes`{.Agda} says that the collapse is the identity on any transitive subset of the hull. The start set is transitive (`Xtr`{.Agda}), is included in the hull, and has `y`{.Agda} as a member.
 <!--zh-->
-塌缩固定 `y`：因为起点集 `X` 传递且包含于壳中，塌缩映射在 `X` 的每个元素上恒等，而 `y` 即为其中之一。
+**引理** (`πy`{.Agda}) 塌缩固定 `y`{.Agda}。**证明** 定理 `fixes`{.Agda} 说，塌缩在壳的任何传递子集上是恒等映射。起始集合是传递的 (`Xtr`{.Agda})，包含于壳，并以 `y`{.Agda} 为元素。
 <!--ja-->
-崩壊は `y` を固定する。始点の集合 `X` が推移的で包の中にあるため、崩壊の写像は `X` のすべての要素の上で恒等であり、`y` もその一つである。
+**補題** (`πy`{.Agda}) 崩壊は `y`{.Agda} を動かさない。**証明** 定理 `fixes`{.Agda} は、崩壊が包の任意の推移的部分集合の上で恒等写像であることを述べる。始集合は推移的 (`Xtr`{.Agda}) で、包に含まれ、`y`{.Agda} を要素にもつ。
 <!--/-->
 
 ```agda
   πy : HSC.π (y .fst) ≡ y .fst
-  πy = HSC.fixes X
-    (λ a a∈ₛX → ∈∈ₛ {a = a} {b = HS.M} .fst (HSH.X⊆M a (∈∈ₛ {a = a} {b = X} .snd a∈ₛX)))
-    UK.Xtr (y .fst) UK.x∈X
+  πy = HSC.fixes X HSH.X⊆M UK.Xtr (y .fst) UK.x∈X
 ```
 
 <!--en-->
-The collapse image contains `π(y)`, since `y` belongs to the hull. Condensation identifies that image with the constructible stage `Lset β`, and the fixed-point equation `π(y) = y` then gives `y ∈ Lset β`. The point is that the collapse has not replaced `y` by another set: it has located the original `y` inside a controlled constructible stage.
+**Lemma** (`y∈Lβ`{.Agda}) The set `y`{.Agda} belongs to the stage `Lset β`{.Agda}. **Proof** Since `y`{.Agda} belongs to the hull, its image `π y`{.Agda} belongs to the image of the collapse (`πX-intro`{.Agda}), which is `Lset β`{.Agda} by `ext`{.Agda}. The previous lemma replaces `π y`{.Agda} by `y`{.Agda}. The collapse has not replaced `y`{.Agda} by another set: it has located the original `y`{.Agda} in a controlled stage.
 <!--zh-->
-由于 `y` 属于壳，塌缩像包含 `π(y)`。凝聚把这个像认同为可构造层 `Lset β`，再由不动点等式 `π(y) = y` 得到 `y ∈ Lset β`。关键在于，塌缩没有用另一个集合替换 `y`，而是把原来的 `y` 定位在一个受控的可构造层中。
+**引理** (`y∈Lβ`{.Agda}) 集合 `y`{.Agda} 属于层 `Lset β`{.Agda}。**证明** 因为 `y`{.Agda} 属于壳，它的像 `π y`{.Agda} 属于塌缩的像 (`πX-intro`{.Agda})，由 `ext`{.Agda} 这个像就是 `Lset β`{.Agda}。上一条引理把 `π y`{.Agda} 换成 `y`{.Agda}。塌缩并没有用另一个集合替换 `y`{.Agda}，而是把原来的 `y`{.Agda} 定位在一个受控的层中。
 <!--ja-->
-`y` は包に属するので、崩壊像は `π(y)` を含む。凝縮によってこの像は構成可能段階 `Lset β` と同一視され、不動点の等式 `π(y) = y` から `y ∈ Lset β` が従う。ここで崩壊は `y` を別の集合に置き換えたのではなく、もとの `y` を制御された構成可能段階の中に位置づけている。
+**補題** (`y∈Lβ`{.Agda}) 集合 `y`{.Agda} は段階 `Lset β`{.Agda} に属する。**証明** `y`{.Agda} は包に属するので、その像 `π y`{.Agda} は崩壊の像に属し (`πX-intro`{.Agda})、この像は `ext`{.Agda} により `Lset β`{.Agda} である。直前の補題が `π y`{.Agda} を `y`{.Agda} に置き換える。崩壊は `y`{.Agda} を別の集合に置き換えたのではなく、元の `y`{.Agda} を制御された段階の中に位置づけたのである。
 <!--/-->
 
 ```agda
-  y∈Lβ : ⟨ y .fst ∈ˢ Lset St.β ⟩
-  y∈Lβ = subst (λ w → ⟨ w ∈ˢ Lset St.β ⟩) πy
-    (subst (λ w → ⟨ HSC.π (y .fst) ∈ˢ w ⟩) St.ext (HSC.πX-intro (y .fst) y∈M))
+  y∈Lβ : y .fst ∈ᵗ Lset St.β
+  y∈Lβ = subst (λ w → w ∈ᵗ Lset St.β) πy
+    (subst (λ w → HSC.π (y .fst) ∈ᵗ w) St.ext (HSC.πX-intro (y .fst) y∈M))
 ```
 
 <!--en-->
-The ordinal `β` injects into `κ` by a chain of three coded injections: the inclusion from `β` into the level `Lset β` by ordinal membership, the restricted inverse collapse from `Lset β` into the hull `M`, and the hull counting from `M` into `κ`. The chain gives a coded injection, not a bare ordinal comparison.
+**Lemma** (`β↪κ`{.Agda}) The ordinal `β`{.Agda} injects into `κ`{.Agda} by a coded injection. **Proof** Every member of `β`{.Agda} lies in `Lset β`{.Agda} by `ord⊆Lset`{.Agda}, so `inclusion-coded`{.Agda} injects `βL`{.Agda} into `Lβ`{.Agda}. Then `Lβ↪M`{.Agda} continues into the hull and `hull↪κ`{.Agda} into `κ`{.Agda}, and `injl-trans`{.Agda} composes the three coded injections.
 <!--zh-->
-序数 `β` 经三条编码单射的链注入 `κ`：由序数成员关系从 `β` 到层 `Lset β` 的包含、由受限逆塌缩从 `Lset β` 到壳 `M` 的单射、以及由壳计数从 `M` 到 `κ` 的单射。这条链给出的是编码单射，而非裸序数比较。
+**引理** (`β↪κ`{.Agda}) 序数 `β`{.Agda} 通过编码单射单射到 `κ`{.Agda} 中。**证明** `β`{.Agda} 的每个元素由 `ord⊆Lset`{.Agda} 属于 `Lset β`{.Agda}，所以 `inclusion-coded`{.Agda} 把 `βL`{.Agda} 单射到 `Lβ`{.Agda}。随后 `Lβ↪M`{.Agda} 进入壳，`hull↪κ`{.Agda} 进入 `κ`{.Agda}，由 `injl-trans`{.Agda} 复合这三个编码单射。
 <!--ja-->
-順序数 `β` は、三つの符号化された単射の鎖によって `κ` へ単射する。順序数の所属による `β` から `Lset β` への包含、制限された逆崩壊による `Lset β` から包 `M` への単射、そして包の計数による `M` から `κ` への単射である。この鎖が与えるのは符号化された単射であり、裸の順序数の比較ではない。
+**補題** (`β↪κ`{.Agda}) 順序数 `β`{.Agda} は、符号化された単射によって `κ`{.Agda} へ単射に入る。**証明** `β`{.Agda} の各要素は `ord⊆Lset`{.Agda} により `Lset β`{.Agda} に属するので、`inclusion-coded`{.Agda} が `βL`{.Agda} を `Lβ`{.Agda} へ単射に入れる。続いて `Lβ↪M`{.Agda} で包へ、`hull↪κ`{.Agda} で `κ`{.Agda} へ進み、`injl-trans`{.Agda} が三つの符号化された単射を合成する。
 <!--/-->
 
 ```agda
@@ -673,30 +537,68 @@ The ordinal `β` injects into `κ` by a chain of three coded injections: the inc
 ```
 
 <!--en-->
-The local witness now packages the constructible ordinal `β`, its ordinality, the fact that `y` belongs to the stage `Lset β`, and the coded injection `β ↪ κ`. Here `β` is the stage index being returned, whereas `Lset β` is the constructible stage in which `y` has been located.
+**Lemma** (`result`{.Agda}) There is a constructible ordinal `b`{.Agda} such that `y`{.Agda} lies in the stage `Lset b`{.Agda} and `b`{.Agda} injects into `κ`{.Agda} by a coded injection. **Proof** We take `b`{.Agda} to be `βL`{.Agda}, the ordinal `β`{.Agda} packaged as a constructible set, and collect the ordinality `oβ`{.Agda}, the landing `y∈Lβ`{.Agda} and the injection `β↪κ`{.Agda}.
 <!--zh-->
-局部见证现把可构造序数 `β`、它的序数性、`y` 属于层 `Lset β` 的事实，以及编码单射 `β ↪ κ` 打包在一起。这里返回的是层指标 `β`，而 `Lset β` 是已经容纳 `y` 的可构造层；二者不可混同。
+**引理** (`result`{.Agda}) 存在可构造序数 `b`{.Agda}，使 `y`{.Agda} 落在层 `Lset b`{.Agda} 中，并且 `b`{.Agda} 通过编码单射单射到 `κ`{.Agda} 中。**证明** 取 `b`{.Agda} 为 `βL`{.Agda}，即打包成可构造集合的序数 `β`{.Agda}，并汇集序数性 `oβ`{.Agda}、落点 `y∈Lβ`{.Agda} 与单射 `β↪κ`{.Agda}。
 <!--ja-->
-局所的な証人は、構成可能順序数 `β`、その順序数性、`y` が段階 `Lset β` に属するという事実、そして符号化された単射 `β ↪ κ` をまとめる。ここで返されるのは段階の添字 `β` であり、`Lset β` は `y` が位置づけられた構成可能段階である。この二つは区別される。
+**補題** (`result`{.Agda}) 構成可能な順序数 `b`{.Agda} で、`y`{.Agda} が段階 `Lset b`{.Agda} に入り、`b`{.Agda} が符号化された単射によって `κ`{.Agda} へ単射に入るものが存在する。**証明** `b`{.Agda} として `βL`{.Agda}、すなわち構成可能集合にまとめた順序数 `β`{.Agda} をとり、順序数性 `oβ`{.Agda}、着地 `y∈Lβ`{.Agda}、単射 `β↪κ`{.Agda} を集める。
 <!--/-->
 
 ```agda
-  result : Σ[ b ∶ S ] (IsOrd (b .fst) × ⟨ y .fst ∈ˢ Lset (b .fst) ⟩ × InjL b κ)
+  result : Σ[ b ∶ S ] (IsOrd (b .fst) × y .fst ∈ᵗ Lset (b .fst) × InjL b κ)
   result = St.βL , St.oβ , y∈Lβ , β↪κ
 ```
+
 </div>
 </details>
 
 <!--en-->
-Finally, `∣_∣₁` places the entire local witness under propositional truncation. The final theorem therefore retains only that some constructible ordinal `β` satisfies `y ∈ Lset β` and admits a coded injection `β ↪ κ`. It provides neither a least nor a canonical `β`, and it makes no uniform choice of witnesses as `y` varies.
+## The bounded subset theorem
+
+The lemma `result`{.Agda} gives an explicit ordinal, but that ordinal comes out of the choices made inside the proof: the stage index `α₀`{.Agda}, the superadequate index `lam`{.Agda} and the hull. The theorem therefore states its conclusion as a sheaf existential, which records that such an ordinal exists, with its ordinality, the landing of `y`{.Agda} in its stage and the injection, and selects neither a least stage nor a uniform choice of the ordinal as `y`{.Agda} varies.
+
+**Theorem** (`internal-bounded-subset`{.Agda}) The estimate `InternalBoundedSubset`{.Agda} holds.
 <!--zh-->
-最后，`∣_∣₁` 把整个局部见证置于命题截断下。因此，最终定理只保留如下存在性：某个可构造序数 `β` 满足 `y ∈ Lset β`，并存在编码单射 `β ↪ κ`。它既不提供最小或规范的 `β`，也不随 `y` 统一选取见证。
+## 有界子集定理
+
+引理 `result`{.Agda} 给出一个显式的序数，但这个序数来自证明内部所作的选取：层索引 `α₀`{.Agda}、超充分索引 `lam`{.Agda} 和壳。因此定理把结论陈述为层化存在量化，它记录这样的序数存在，连同序数性、`y`{.Agda} 在其层中的落点与单射，既不选取最小的层，也不随 `y`{.Agda} 的变化统一选取序数。
+
+**定理** (`internal-bounded-subset`{.Agda}) 估计 `InternalBoundedSubset`{.Agda} 成立。
 <!--ja-->
-最後に、`∣_∣₁` は局所的な証人全体を命題的切り詰めのもとに置く。したがって、最後の定理が保つのは、ある構成可能順序数 `β` が `y ∈ Lset β` を満たし、符号化された単射 `β ↪ κ` が存在するということだけである。最小または標準的な `β` も、`y` ごとの証人の一様な選択も与えない。
+## 有界部分集合定理
+
+補題 `result`{.Agda} は明示的な順序数を与えるが、その順序数は証明の内部での選択、すなわち段階の添字 `α₀`{.Agda}、強化された十分な添字 `lam`{.Agda}、包から出てくる。そこで定理は結論を層化存在量化として述べる。これは、そのような順序数が、順序数性、`y`{.Agda} のその段階への着地、単射とともに存在することを記録するだけで、最小の段階も、`y`{.Agda} が動くときの順序数の一様な選択も与えない。
+
+**定理** (`internal-bounded-subset`{.Agda}) 評価 `InternalBoundedSubset`{.Agda} が成り立つ。
 <!--/-->
 
 ```agda
 internal-bounded-subset : InternalBoundedSubset
-internal-bounded-subset κ oκ cκ κ∉ω y y⊆κ =
-  ∣ At.result κ oκ cκ κ∉ω y y⊆κ ∣₁
 ```
+
+<!--en-->
+**Proof** For given `κ`{.Agda} and `y`{.Agda}, the witness `At.result`{.Agda} is wrapped into the sheaf existential by `∣_∣♯`{.Agda}.
+<!--zh-->
+**证明** 对给定的 `κ`{.Agda} 与 `y`{.Agda}，见证 `At.result`{.Agda} 由 `∣_∣♯`{.Agda} 装入层化存在量化。
+<!--ja-->
+**証明** 与えられた `κ`{.Agda} と `y`{.Agda} について、証人 `At.result`{.Agda} を `∣_∣♯`{.Agda} で層化存在量化に入れる。
+<!--/-->
+
+```agda
+internal-bounded-subset κ oκ cκ κ∉ω y y⊆κ =
+  ∣ At.result κ oκ cκ κ∉ω y y⊆κ ∣♯
+```
+
+<!--en-->
+## Recap
+
+The chapter placed a subset `y`{.Agda} of an infinite internal cardinal `κ`{.Agda} in a stage whose index injects into `κ`{.Agda}. The start set `Lset κ ∪ {y}`{.Agda} is transitive and constructible; the stage estimate, the singleton, the tagged union and the square law count it by `κ`{.Agda}; the counting of hulls carries the bound to the Skolem hull; and the module `Site`{.Agda} identifies the collapse of the hull with a stage `Lset β`{.Agda} that contains `y`{.Agda}, because the collapse fixes `y`{.Agda}. The theorem `internal-bounded-subset`{.Agda} states the result as a sheaf existential.
+<!--zh-->
+## 小结
+
+本章把无穷内部基数 `κ`{.Agda} 的子集 `y`{.Agda} 放进一个索引可单射到 `κ`{.Agda} 的层中。起始集合 `Lset κ ∪ {y}`{.Agda} 是传递的、可构造的；层估计、单元素集、带标签的并与平方律用 `κ`{.Agda} 对它计数；壳的计数把这个界带到 Skolem 壳上；模块 `Site`{.Agda} 则把壳的塌缩等同于包含 `y`{.Agda} 的层 `Lset β`{.Agda}，因为塌缩固定 `y`{.Agda}。定理 `internal-bounded-subset`{.Agda} 把结果陈述为层化存在量化。
+<!--ja-->
+## まとめ
+
+本章は、無限な内部基数 `κ`{.Agda} の部分集合 `y`{.Agda} を、添字が `κ`{.Agda} へ単射に入る段階の中に置いた。始集合 `Lset κ ∪ {y}`{.Agda} は推移的かつ構成可能であり、段階の評価、一元集合、タグ付き合併、平方律がそれを `κ`{.Agda} で数え、包の計数がこの上界を Skolem 包へ運び、モジュール `Site`{.Agda} が、包の崩壊を `y`{.Agda} を含む段階 `Lset β`{.Agda} と同一視する。崩壊が `y`{.Agda} を動かさないからである。定理 `internal-bounded-subset`{.Agda} は結果を層化存在量化として述べる。
+<!--/-->

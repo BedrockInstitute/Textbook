@@ -12,249 +12,97 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-Fix `lem : LEM (ℓ-suc ℓ)`. All constructions in this module are relative to
-this one host assumption. The mathematical conclusions are the separation and
-replacement schemes for arbitrary first-order formulas in the constructible
-model; the object-theoretic axiom of choice is neither assumed nor proved here.
-The dependence on excluded middle enters through the least-stage and formula
-reflection results used below: the former decides whether a smaller qualifying
-stage merely exists, and the latter decides the matrix in the reverse direction
-of the unbounded universal case.
+This chapter proves separation and replacement in the constructible universe for arbitrary first-order formulas (`hasSeparationL`{.Agda}, `hasReplacementL`{.Agda}). Separation relativizes the formula to a stage obtained by reflection, which makes its quantifiers bounded and reduces it to the bounded case; replacement places the image of a functional relation in a stage and then separates it. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-固定 `lem : LEM (ℓ-suc ℓ)`。本模块的一切构造都相对于这一条宿主层假设。数学结论是可构造模型中适用于任意一阶公式的分离模式与替换模式；此处既不假设也不证明对象理论的选择公理。对排中律的依赖来自下文所用的最早层与公式反射定理：前者判定是否仅仅存在更小的合格层，后者在无界全称量词的反向判定矩阵是否成立。
+本章在可构造宇宙中，对任意一阶公式证明分离与替换 (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分离把公式相对化到由反射得到的某一[层]{.term-ref #stage}，使其量词有界，从而归结为有界的情形；替换则先把函数式关系的像放入某一[层]{.term-ref #stage}，再对它作分离。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-`lem : LEM (ℓ-suc ℓ)` を固定する。このモジュールのすべての構成は、この一つのホスト側の仮定に相対的である。数学的な結論は、構成可能モデルにおける任意の一階論理式に対する分出公理図式と置換公理図式である。対象理論の選択公理は、ここでは仮定も証明もされない。排中律への依存は、後で使う最小段階と論理式の反映の定理を通して入る。前者では条件を満たすより小さな段階が単に存在するかを判定し、後者では非有界全称量化子の逆向きで行列が成り立つかを判定する。
+本章は構成可能宇宙において、任意の一階論理式に対する分出と置換を証明する (`hasSeparationL`{.Agda}、`hasReplacementL`{.Agda})。分出は論理式を、反映によって得られる段階へ相対化して量化子を有界にし、有界な場合に帰着させる。置換は関数的な関係の像をある段階に入れ、そのうえで分出する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Axioms.Full {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.Axioms.Full {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( con; Formula; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 open import FOL.Manipulation.Relativization using ( relativize; Δ₀-relativize )
-import FOL.Absoluteness
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-layer; layer-trans; Lset-mono )
-open import L.Stage {ℓ} lem using ( stage; stage-ord; stage-mem )
-open import L.Axioms.Separation {ℓ} lem
-  using ( module FunctionalImage; separateΔ₀ )
-open import L.Axioms.Basic {ℓ} using ( LsetS )
-open import L.FormulaReflection {ℓ} lem using ( mkReflect )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; Lset; Lset-trans; Lset-mono; _⊨_ )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Axioms.Separation {ℓ} Ω♯r using ( module FunctionalImage; separateΔ₀ )
+open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.FormulaReflection {ℓ} nr Ω♯r using ( mkReflect )
 ```
 
 <!--en-->
-Bounded separation can form the subset of a constructible set defined by a
-Δ₀ formula, but the separation scheme permits an arbitrary first-order
-formula. This chapter closes that gap by reflecting one formula at a stage
-containing the set to be separated. It then proves full replacement by placing
-all values of a functional relation on the source set in one stage and
-collecting them with the full separation result. These are the two
-formula-scheme fields proved here;
-the complete ZF and ZFC records are assembled later.
+## The setting
+
+Separation and replacement are the two axiom schemas of the theory, and their instances are indexed by formulas. We state them in the constructible structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the constructible sets and whose membership `_∈ˢ_`{.Agda} takes values in the null propositions. The statements use `SetOf Q`{.Agda}, the type of sets whose members are exactly the elements satisfying `Q`{.Agda}, from the vocabulary `ModelL`{.Agda} of a set-theoretic structure. The axiom for a class `Q`{.Agda} is the contractibility of `SetOf Q`{.Agda}.
 <!--zh-->
-有界分离能够形成由 Δ₀ 公式定义的可构造子集，但分离模式允许任意一阶公式。本章先在一个包含待分离集合的层上反射一条指定公式，以此弥合两者之间的差距；随后把函数性关系在源集合上的所有值置于同一层，再用刚得到的完整分离收集它们，从而证明完整替换。本章证明的正是这两个公式模式字段；完整的 ZF 与 ZFC record 留待后文装配。
+## 设置
+
+分离与替换是理论中的两个公理模式，其实例由公式编号。我们在可构造结构 `𝒮ʟ`{.Agda} 中陈述它们，其载体 `S`{.Agda} 由可构造集合组成，成员关系 `_∈ˢ_`{.Agda} 取值于零化命题。陈述用到集合论结构的词汇 `ModelL`{.Agda} 中的 `SetOf Q`{.Agda}，即元素恰是满足 `Q`{.Agda} 者的集合所成的类型。类 `Q`{.Agda} 对应的公理是 `SetOf Q`{.Agda} 的可缩性。
 <!--ja-->
-有界な分出公理は、Δ₀ 論理式で定義される構成可能な部分集合を作れるが、分出公理図式は任意の一階論理式を許す。本章では、分出する集合を含む段階で一つの論理式を反映することにより、この隔たりを埋める。次に、始集合上の関数的関係のすべての値を一つの段階へ入れ、得られた完全な分出公理で集めることにより、完全な置換公理を証明する。本章で証明するのは、この二つの公理図式の欄である。ZF と ZFC のレコード全体は後の章で組み立てる。
-<!--/-->
+## 設定
 
-<!--en-->
-The sole classical parameter is the host principle `LEM`. At the stated
-universe level it decides each proposition by returning either a proof or a
-refutation. This is not a host-level axiom of choice and gives no operation
-that selects witnesses from an arbitrary family of propositionally truncated
-existences. It is also distinct from the choice axiom later interpreted inside
-the set-theoretic model.
-<!--zh-->
-唯一的经典参数是宿主层原理 `LEM`。在指定的宇宙层级上，它对每个命题返回证明或反驳。它不是宿主层选择公理，也不给出从任意一族命题截断存在中选取见证的操作；它还不同于后文在集合论模型内部解释的选择公理。
-<!--ja-->
-古典的なパラメータは、ホスト側の原理 `LEM` だけである。指定された宇宙レベルで、各命題について証明か反駁のいずれかを返す。これはホスト側の選択公理ではなく、命題的切り詰めを受けた存在の任意の族から証人を選ぶ操作も与えない。また、後に集合論のモデル内で解釈される選択公理とも異なる。
-<!--/-->
-
-
-
-<!--en-->
-The argument moves between syntax and semantics. A value of `Formula S n` is
-an object-language formula with `n` variable positions and constants drawn from
-`S`; `con` inserts such a constant. Renaming changes which environment position
-a variable reads and comes with a satisfaction theorem. Relativization replaces
-each unbounded quantifier by one bounded by a chosen constant, and
-`Δ₀-relativize` proves structurally that the resulting formula is bounded. The
-agreement of the original and relativized formulas will come from reflection,
-not from the syntactic transformation alone.
-<!--zh-->
-论证需要在句法与语义之间往返。`Formula S n` 的元素是有 `n` 个变元位置、常元取自 `S` 的对象语言公式，`con` 把这样的常元放入公式。改名改变变元读取的环境位置，并带有相应的满足关系定理。相对化把每个无界量词改为由选定常元约束的量词，`Δ₀-relativize` 则从公式结构证明结果是有界公式。原公式与相对化公式的一致来自反射，而不是单凭这次句法变换。
-<!--ja-->
-議論では構文と意味論の間を行き来する。`Formula S n` の要素は、`n` 個の変数位置をもち、`S` の要素を定数とする対象言語の論理式である。`con` はそのような定数を論理式へ入れる。改名は変数が読む環境の位置を変え、それに対応する充足関係の定理を伴う。相対化は各非有界量化子を、選んだ定数で有界な量化子に置き換え、`Δ₀-relativize` は得られた論理式が有界であることを構造的に証明する。元の論理式と相対化された論理式の一致は反映から得られるのであり、構文変換だけからは得られない。
-<!--/-->
-
-<!--en-->
-Two structures interpret this language. The ambient cumulative hierarchy
-`𝒮ᵥ` interprets all sets in `V ℓ`, while `𝒮ʟ` has as elements the sets equipped
-with proofs of constructibility. For an index `β`, `Lset β` is the corresponding
-constructible stage; its layer proof yields transitivity, and strict membership
-between ordinal indices lets membership be raised by `Lset-mono`. For every
-constructible set, `stage` gives the least ordinal index whose stage contains it,
-together with ordinality and membership proofs. Only the latter two facts, not
-minimality itself, are used in this chapter.
-<!--zh-->
-这套语言有两种结构解释。外围的累积层级结构 `𝒮ᵥ` 解释 `V ℓ` 中的所有集合；`𝒮ʟ` 的元素则是配有可构造性证明的集合。对指标 `β`，`Lset β` 是相应的可构造层；它的层证明给出传递性，而序数指标之间的严格成员关系使 `Lset-mono` 可以把成员关系提升到更高层。对每个可构造集，`stage` 给出包含它的最小序数层指标，以及序数性与成员关系的证明。本章只使用后两项事实，不使用极小性本身。
-<!--ja-->
-この言語には二つの構造による解釈がある。周囲の累積階層の構造 `𝒮ᵥ` は `V ℓ` のすべての集合を解釈し、`𝒮ʟ` の要素は構成可能性の証明を備えた集合である。添字 `β` に対し、`Lset β` は対応する構成可能段階である。その段階であることの証明から推移性が得られ、順序数添字どうしの厳密な所属に沿って `Lset-mono` が所属を上の段階へ移す。構成可能集合ごとに、`stage` はその集合を含む最小の順序数段階の添字を、順序数性と所属の証明とともに与える。本章で使うのは後の二つの事実であり、最小性そのものではない。
-<!--/-->
-
-<!--en-->
-Bounded separation and reflection provide the bridge to arbitrary formulas.
-For a bounded unary formula, `separateΔ₀` constructs the unique constructible
-set with the required members. For one arbitrary formula `φ` and one ordinal
-`δ`, `mkReflect` produces an ordinal `β` with `δ ∈ β` and identifies `φ` with
-its relativization on environments lying in `Lset β`. This is reflection for
-the specified formula and parameters, not an elementary-submodel assertion
-about `Lset β`. For replacement, `FunctionalImage` gives one ordinal stage
-containing every `y` related to some `x ∈ˢ a`, and `LsetS` presents that stage
-as an object-language constant.
-<!--zh-->
-有界分离与反射共同搭起通往任意公式的桥梁。对有界的一元公式，`separateΔ₀` 构造具有所需元素的唯一可构造集。对一条任意公式 `φ` 和一个序数 `δ`，`mkReflect` 产生满足 `δ ∈ β` 的序数 `β`，并在条目落于 `Lset β` 的环境上认同 `φ` 与其相对化。这只是针对指定公式与参数的反射，并不声称 `Lset β` 是初等子模型。对于替换，`FunctionalImage` 给出一个序数层，容纳每个与某个 `x ∈ˢ a` 相关的 `y`；`LsetS` 则把该层表示成对象语言常元。
-<!--ja-->
-有界な分出公理と反映が、任意の論理式への橋渡しをする。有界な一変数論理式に対し、`separateΔ₀` は必要な要素をもつ一意な構成可能集合を作る。一つの任意の論理式 `φ` と一つの順序数 `δ` に対し、`mkReflect` は `δ ∈ β` を満たす順序数 `β` を作り、成分が `Lset β` に属する環境上で `φ` とその相対化を同一視する。これは指定された論理式とパラメータについての反映であり、`Lset β` が初等部分モデルであるという主張ではない。置換公理のためには、`FunctionalImage` が、ある `x ∈ˢ a` と関係するすべての `y` を含む一つの順序数段階を与え、`LsetS` がその段階を対象言語の定数として表す。
-<!--/-->
-
-<!--en-->
-Several host constructions make the semantic equalities precise. `⇔toPath`
-turns implications in both directions between proposition-valued truths into a
-path, after which function extensionality can identify predicates pointwise.
-The indexed existential used in `hProp` is propositionally truncated. In the
-replacement proof, `rec₁` eliminates such an existence only into another
-proposition, while `map₁` transforms witnesses without taking them outside the
-truncation. Neither operation chooses a source globally.
-<!--zh-->
-若干宿主层构造使语义等同成为精确的路径。`⇔toPath` 把命题值真值之间的双向蕴含变成路径，随后函数外延性便可从逐点路径认同两个谓词。`hProp` 中的索引存在经过命题截断。在替换证明中，`rec₁` 只把这种存在消去到另一个命题，`map₁` 则在不把见证带出命题截断的前提下变换见证。这两种操作都不会全局选定一个源。
-<!--ja-->
-いくつかのホスト側の構成により、意味論上の一致が正確なパスになる。`⇔toPath` は命題値の真理の間の双方向の含意をパスに変え、関数外延性は各点でのパスから述語を同一視する。`hProp` の添字付き存在は命題的切り詰めを受けている。置換公理の証明では、`rec₁` はそのような存在を別の命題へだけ除去し、`map₁` は証人を切り詰めの外へ出さずに変換する。どちらの操作も、始域の要素を大域的に選ばない。
+分出と置換は理論の二つの公理図式であり、その実例は論理式で添字付けられる。これらを構成可能構造 `𝒮ʟ`{.Agda} の中で述べる。その台 `S`{.Agda} は構成可能集合からなり、帰属関係 `_∈ˢ_`{.Agda} は零化命題に値をとる。主張には、集合論的構造の語彙 `ModelL`{.Agda} の `SetOf Q`{.Agda}、すなわち `Q`{.Agda} を満たす要素だけを要素とする集合の型を使う。クラス `Q`{.Agda} に対する公理は `SetOf Q`{.Agda} の可縮性である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
+open ZFStructure 𝒮ʟ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ}
 ```
 
 <!--en-->
-The carrier `S` of `𝒮ʟ` consists of an underlying set in `V ℓ` together with
-a proof of its constructibility. Its equality and membership relations inspect
-the underlying sets, so `x ∈ˢ a` supplies the ambient membership used later by
-stage transitivity. Object-language formulas range over this carrier; their
-constants and environment entries therefore retain the constructibility
-certificates needed to remain inside the model.
+Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation `γ ⊨ φ`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery and shares with every later chapter. The module `Ren`{.Agda} provides the renaming theorem for this structure, which we use to exchange two variables of a formula.
 <!--zh-->
-`𝒮ʟ` 的载体 `S` 由 `V ℓ` 中的底层集合及其可构造性证明组成。其相等与成员关系只考察底层集合，因此 `x ∈ˢ a` 给出后文配合层传递性使用的外围成员关系。对象语言公式以这一载体为论域，所以它们的常元与环境条目都保留了留在模型内部所需的可构造性证书。
+公式在 `𝒮ʟ`{.Agda} 中由满足关系 `γ ⊨ φ`{.Agda} 解释，这个关系由 `L.Constructible`{.Agda} 从绝对性设施得到，并为后续各章共用。模块 `Ren`{.Agda} 为这个结构提供改名定理，我们用它交换公式的两个变元。
 <!--ja-->
-`𝒮ʟ` の台 `S` は、`V ℓ` の集合と、その構成可能性の証明からなる。その等しさと所属関係は基礎にある集合だけを見るので、`x ∈ˢ a` は、後で段階の推移性と組み合わせる外側の所属を与える。対象言語の論理式はこの台にわたって量化するため、その定数と環境の各成分は、モデル内にとどまるために必要な構成可能性の証明を保っている。
-<!--/-->
-
-```agda
-open hPropView 𝒮ʟ
-```
-
-<!--en-->
-For a host predicate `Q : S → hProp (ℓ-suc ℓ)`, `SetOf Q` is the type of pairs
-consisting of a model element `b` and a pointwise path `(x ∈ˢ b) ≡ Q x`.
-Thus `isContr (SetOf Q)` expresses strong unique existence: its centre supplies
-an actual realizing set, and its contraction identifies every other realizer
-with that centre. The predicate `Q` is a host-level function, even when it is
-built from satisfaction of an object-language formula. Projecting the centre is
-ordinary data extraction and uses no description principle.
-<!--zh-->
-对宿主层谓词 `Q : S → hProp (ℓ-suc ℓ)`，`SetOf Q` 是如下配对的类型：一个模型元素 `b`，以及逐点路径 `(x ∈ˢ b) ≡ Q x`。因此，`isContr (SetOf Q)` 表达强的唯一存在：其中心给出一个实际的实现集合，其收缩则把每个其他实现者与该中心认同。即使 `Q` 由对象语言公式的满足关系构成，它仍是宿主层函数。从中心作投影只是取出已有数据，不使用摹状原理。
-<!--ja-->
-ホスト側の述語 `Q : S → hProp (ℓ-suc ℓ)` に対し、`SetOf Q` は、モデルの要素 `b` と、各点でのパス `(x ∈ˢ b) ≡ Q x` の組からなる型である。したがって `isContr (SetOf Q)` は強い一意存在を表す。その中心が実際の実現集合を与え、収縮が他のすべての実現者を中心と同一視する。`Q` は、対象言語の論理式の充足関係から作られる場合でも、ホスト側の関数である。中心からの射影は、すでにあるデータを取り出すだけで、記述原理を使わない。
+論理式は、充足関係 `γ ⊨ φ`{.Agda} によって `𝒮ʟ`{.Agda} の中で解釈される。この関係は `L.Constructible`{.Agda} が絶対性の仕組みから作り、後の章と共有するものである。モジュール `Ren`{.Agda} はこの構造に対する改名定理を提供し、これを論理式の二つの変数を入れ替えるために使う。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
-```
-
-<!--en-->
-The absoluteness construction gives the same syntax an ambient reading in
-`𝒮ᵥ` and an inner reading in `𝒮ʟ`. Here the inner relation `_⊨ᵐ_` is renamed
-`_⊨_`. Consequently `γ ⊨ φ` is itself a host-level proposition asserting that
-the object-language formula `φ` is true in the constructible structure under
-the finite environment `γ`; it should not be confused with substituting an
-arbitrary host predicate into the syntax.
-<!--zh-->
-绝对性构造为同一套句法给出 `𝒮ᵥ` 中的外围读法与 `𝒮ʟ` 中的内层读法；这里把内层关系 `_⊨ᵐ_` 政名为 `_⊨_`。因此，`γ ⊨ φ` 本身是一个宿主层命题，断言对象语言公式 `φ` 在有限环境 `γ` 下于可构造结构中为真；不能把它混同于把任意宿主层谓词代入句法。
-<!--ja-->
-絶対性の構成は、同じ構文に対して `𝒮ᵥ` での外側の読みと `𝒮ʟ` での内側の読みを与える。ここでは内側の関係 `_⊨ᵐ_` を `_⊨_` と改名する。したがって `γ ⊨ φ` は、それ自体がホスト側の命題であり、有限環境 `γ` のもとで対象言語の論理式 `φ` が構成可能構造において真であることを述べる。任意のホスト側の述語を構文へ代入することとは異なる。
-<!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
-
-<!--en-->
-To compare the two variable orders used later, instantiate the renaming
-semantics for `𝒮ʟ`, with constants interpreted by the identity function.
-`Ren.Agrees` states pointwise that a renamed variable position reads the same
-entry as the corresponding position in another environment. Whenever this
-agreement is given, `Ren.⊨-rename` identifies satisfaction of the renamed
-formula with satisfaction of the original formula in the rearranged
-environment.
-<!--zh-->
-为了比较后文使用的两种变元次序，这里在 `𝒮ʟ` 上实例化改名语义，并以恒等函数解释常元。`Ren.Agrees` 逐点断言：经改名的变元位置与另一环境中的对应位置读出同一条目。一旦给出这种一致，`Ren.⊨-rename` 就把改名公式的满足关系与原公式在重排环境中的满足关系认同起来。
-<!--ja-->
-後で使う二つの変数順序を比較するため、定数を恒等関数で解釈して、`𝒮ʟ` における改名の意味論を具体化する。`Ren.Agrees` は各点で、改名された変数位置と別の環境の対応する位置が同じ成分を読むことを述べる。この一致が与えられると、`Ren.⊨-rename` は、改名後の論理式の充足関係を、並べ替えた環境における元の論理式の充足関係と同一視する。
-<!--/-->
-
-```agda
 module Ren = Sat 𝒮ʟ id
 ```
 
 <!--en-->
-## Two small tools
-<!--zh-->
-## 两件小工具
-<!--ja-->
-## 二つの補助道具
-<!--/-->
+## Two auxiliary facts
 
-<!--en-->
-The first local lemma records transitivity on underlying sets. If `x ∈ y` and
-`y ∈ Lset β`, then `x ∈ Lset β`, because every constructible stage is a
-transitive set. The variables here lie in `V ℓ`; the lemma does not manufacture
-a proof that `x` is constructible. At its later use, `x : S` already carries
-that proof, while `transIn` supplies only the stage-membership fact required by
-reflection.
+A member of a member of a stage lies in the stage, because stages are transitive. This is `Lset-trans`{.Agda}, which we use below under the name `transIn`{.Agda}.
 <!--zh-->
-第一条局部引理记录底层集合上的传递性。若 `x ∈ y` 且 `y ∈ Lset β`，则 `x ∈ Lset β`，因为每个可构造层都是传递集。这里的变元属于 `V ℓ`；该引理并不构造 `x` 的可构造性证明。后文使用它时，`x : S` 已经自带这份证明，而 `transIn` 只补出反射所需的层成员关系。
+## 两个辅助事实
+
+[层]{.term-ref #stage}的元素的元素仍属于该[层]{.term-ref #stage}，因为[层]{.term-ref #stage}是传递的。这就是 `Lset-trans`{.Agda}，下面以名字 `transIn`{.Agda} 使用它。
 <!--ja-->
-最初の局所補題は、基礎にある集合についての推移性を記録する。`x ∈ y` かつ `y ∈ Lset β` ならば、各構成可能段階は推移的集合なので `x ∈ Lset β` である。ここで変数は `V ℓ` の要素であり、この補題は `x` の構成可能性の証明を作らない。後で使うときには `x : S` がすでにその証明をもち、`transIn` は反映に必要な段階への所属だけを与える。
+## 二つの補助的な事実
+
+段階は推移的なので、段階の要素の要素はその段階に属する。これが `Lset-trans`{.Agda} であり、以下では名前 `transIn`{.Agda} で使う。
 <!--/-->
 
 ```agda
 private
-  transIn : (β : V ℓ) {x y : V ℓ} → ⟨ x ∈ y ⟩ → ⟨ y ∈ Lset β ⟩ → ⟨ x ∈ Lset β ⟩
-  transIn β = layer-trans (Lset-layer β)
+  transIn : (β : V♯) {x y : V♯} → x ∈ᵗ y → y ∈ᵗ Lset β → x ∈ᵗ Lset β
+  transIn β = Lset-trans β
 ```
 
 <!--en-->
-Replacement uses a binary formula in two environment orders. In the model
-statement, `(y ∷ x ∷ []) ⊨ φ` places the image `y` in slot zero and the source
-`x` in slot one. After an existential quantifier binds the source, however, its
-body is evaluated in `(x ∷ y ∷ [])`, with the newly bound source in slot zero.
-The function `swap` exchanges precisely these two positions of `Fin 2`; it does
-not reverse the mathematical relation.
+The second fact concerns replacement. A formula with two free variables in the replacement schema reads its environment as `y ∷ x ∷ []`{.Agda}, with the value first and the argument second. The image of `a`{.Agda} will be described by a bounded existential quantifier over the arguments, and in its body the quantified argument occupies the first position. We therefore exchange the two variable positions. The map `swap`{.Agda} on `Fin 2`{.Agda} is this exchange.
 <!--zh-->
-替换对同一条二元公式使用两种环境次序。在模型的陈述中，`(y ∷ x ∷ []) ⊨ φ` 把像 `y` 放在零号槽，把源 `x` 放在一号槽。存在量词绑定源之后，其主体却在 `(x ∷ y ∷ [])` 中求值，新绑定的源位于零号槽。函数 `swap` 恰好交换 `Fin 2` 的这两个位置，并不反转数学关系。
+第二个事实与替换有关。替换模式中带两个自由变元的公式按 `y ∷ x ∷ []`{.Agda} 读取环境，先是值，后是自变元。`a`{.Agda} 的像将由对自变元的有界存在量词描述，而在其主体中，被量化的自变元占据第一个位置。因此我们交换两个变元位置。`Fin 2`{.Agda} 上的映射 `swap`{.Agda} 就是这一交换。
 <!--ja-->
-置換公理では、一つの二変数論理式を二通りの環境順序で使う。モデルでの主張 `(y ∷ x ∷ []) ⊨ φ` では、像 `y` がスロット零、始域の要素 `x` がスロット一に置かれる。しかし、存在量化子が始域の要素を束縛した後、その本体は `(x ∷ y ∷ [])` で評価され、新たに束縛された `x` がスロット零に置かれる。関数 `swap` は `Fin 2` のこの二つの位置だけを交換し、数学的関係の向きを逆にするものではない。
+二つ目の事実は置換に関わる。置換図式で自由変数を二つもつ論理式は、環境を `y ∷ x ∷ []`{.Agda} と読み、値が先で引数が後である。`a`{.Agda} の像は引数にわたる有界存在量化子で記述され、その本体では量化された引数が最初の位置を占める。そこで二つの変数位置を入れ替える。`Fin 2`{.Agda} 上の写像 `swap`{.Agda} がこの入れ替えである。
 <!--/-->
 
 ```agda
@@ -264,14 +112,11 @@ not reverse the mathematical relation.
 ```
 
 <!--en-->
-Applying formula renaming to `swap` gives `swapFo`. If `φ` expects the image in
-position zero and the source in position one, then `swapFo φ` can be evaluated
-with the source first. This is a syntactic rearrangement of the free positions;
-its semantic justification is supplied separately by renaming correctness.
+Renaming a formula along `swap`{.Agda} gives the formula `swapFo φ`{.Agda} with the two variables exchanged.
 <!--zh-->
-把公式改名用于 `swap`，便得到 `swapFo`。若 `φ` 预期像在零号位置、源在一号位置，那么 `swapFo φ` 就可以在源居首的环境中求值。这只是自由位置的句法重排；其语义依据另由改名正确性给出。
+沿 `swap`{.Agda} 对公式改名，得到交换了两个变元的公式 `swapFo φ`{.Agda}。
 <!--ja-->
-論理式の改名を `swap` に適用して `swapFo` を得る。`φ` が像を位置零、始域の要素を位置一で読むなら、`swapFo φ` は始域の要素を先に置いた環境で評価できる。これは自由変数位置の構文的な並べ替えであり、その意味論上の根拠は改名の正しさから別に得られる。
+論理式を `swap`{.Agda} に沿って改名すると、二つの変数を入れ替えた論理式 `swapFo φ`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -280,15 +125,11 @@ its semantic justification is supplied separately by renaming correctness.
 ```
 
 <!--en-->
-For concrete elements `x` and `z`, the two environments agree under this
-transposition. At position zero, `swap` reads the second entry of
-`x ∷ z ∷ []`, namely `z`; at position one it reads `x`. Both required paths
-therefore compute to `refl`, giving the complete proof of `Ren.Agrees` for a
-two-entry environment.
+The environments `x ∷ z ∷ []`{.Agda} and `z ∷ x ∷ []`{.Agda} agree along `swap`{.Agda}: each position of the first holds the value that the other holds at the exchanged position, and both cases are `refl`{.Agda}.
 <!--zh-->
-对具体元素 `x` 与 `z`，两个环境在这次换位下逐点一致。在零号位置，`swap` 从 `x ∷ z ∷ []` 读出第二项 `z`；在一号位置则读出 `x`。因此，两条所需路径都直接计算为 `refl`，这就完整证明了二元环境所需的 `Ren.Agrees`。
+环境 `x ∷ z ∷ []`{.Agda} 与 `z ∷ x ∷ []`{.Agda} 沿 `swap`{.Agda} 相符：前者的每个位置所取的值，正是后者在交换后的位置所取的值，两种情形都是 `refl`{.Agda}。
 <!--ja-->
-具体的な要素 `x` と `z` に対し、二つの環境はこの転置のもとで各点ごとに一致する。位置零では、`swap` は `x ∷ z ∷ []` の第二成分 `z` を読み、位置一では `x` を読む。したがって必要な二つのパスはいずれも `refl` に計算され、二成分の環境に対する `Ren.Agrees` の証明が完成する。
+環境 `x ∷ z ∷ []`{.Agda} と `z ∷ x ∷ []`{.Agda} は `swap`{.Agda} に沿って一致する。前者の各位置の値は、後者の入れ替えた位置の値であり、どちらの場合も `refl`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -298,17 +139,11 @@ two-entry environment.
 ```
 
 <!--en-->
-Renaming correctness now gives the exact semantic conversion used in
-replacement:
-`(x ∷ z ∷ []) ⊨ swapFo φ` is the same proposition as
-`(z ∷ x ∷ []) ⊨ φ`. Reading `x` as the source and `z` as the image, the left
-side is the order created by the bounded existential and the right side is the
-image-first order required by the model. The path works in both directions by
-ordinary transport.
+**Lemma** (`⊨-swap`{.Agda}) The swapped formula is satisfied at `x ∷ z ∷ []`{.Agda} exactly when the original formula is satisfied at `z ∷ x ∷ []`{.Agda}. This is the renaming theorem `Ren.⊨-rename`{.Agda} for the two agreeing environments.
 <!--zh-->
-改名正确性现在给出替换所需的精确语义转换：`(x ∷ z ∷ []) ⊨ swapFo φ` 与 `(z ∷ x ∷ []) ⊨ φ` 是同一个命题。把 `x` 读作源、`z` 读作像时，左边是有界存在量词产生的次序，右边是模型要求的像在前次序。这条路径可借通常的运输双向使用。
+**引理** (`⊨-swap`{.Agda}) 交换后的公式在 `x ∷ z ∷ []`{.Agda} 处被满足，当且仅当原公式在 `z ∷ x ∷ []`{.Agda} 处被满足。这是改名定理 `Ren.⊨-rename`{.Agda} 对两个相符环境的应用。
 <!--ja-->
-改名の正しさから、置換公理で使う正確な意味論的変換が得られる。`(x ∷ z ∷ []) ⊨ swapFo φ` は `(z ∷ x ∷ []) ⊨ φ` と同じ命題である。`x` を始域の要素、`z` を像と読むと、左辺は有界存在量化子が作る順序であり、右辺はモデルが要求する像を先に置く順序である。このパスは通常の輸送により両方向に使える。
+**補題** (`⊨-swap`{.Agda}) 入れ替えた論理式が `x ∷ z ∷ []`{.Agda} で充足されることは、元の論理式が `z ∷ x ∷ []`{.Agda} で充足されることと同値である。これは二つの一致する環境に対する改名定理 `Ren.⊨-rename`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -319,167 +154,146 @@ ordinary transport.
 
 <!--en-->
 ## Separation
+
+Bounded separation, `separateΔ₀`{.Agda}, handles formulas whose quantifiers are all bounded. An arbitrary formula `φ`{.Agda} may quantify over the whole constructible universe, so it is not of that kind. Reflection supplies a stage `Lset β`{.Agda} such that, for parameters in the stage, `φ`{.Agda} holds in the universe exactly when its relativization to `Lset β`{.Agda} holds. The relativized formula is bounded, and since the source set `a`{.Agda} lies in the stage, which is transitive, all candidates for membership lie in the stage as well. Separating by the relativized formula therefore separates by `φ`{.Agda}.
+
+**Theorem** (`hasSeparationL`{.Agda}) For every constructible set `a`{.Agda} and every formula `φ`{.Agda} with one free variable, there is exactly one constructible set whose members are the elements of `a`{.Agda} that satisfy `φ`{.Agda}.
 <!--zh-->
 ## 分离
-<!--ja-->
-## 分出公理
-<!--/-->
 
-<!--en-->
-Full separation quantifies over every unary object-language formula
-`φ : Formula S 1`, with no boundedness hypothesis. Its target says that there
-is a unique model set whose members are exactly those `x` that both belong to
-`a` and satisfy `φ`. The proof applies bounded separation to the relativized
-formula and then transports the entire contractible type of realizers along
-`sym Q≡`. Thus uniqueness comes from `separateΔ₀`; it is not reconstructed after
-reflection.
-<!--zh-->
-完整分离量化每条一元对象语言公式 `φ : Formula S 1`，不带有界性假设。其目标说：存在唯一的模型集合，其元素恰是既属于 `a` 又满足 `φ` 的元素 `x`。证明先把有界分离用于相对化后的公式，再沿 `sym Q≡` 运输实现者的整个可缩类型。因此，唯一性来自 `separateΔ₀`，无需在反射之后重新证明。
+有界分离 `separateΔ₀`{.Agda} 处理量词全部有界的公式。任意公式 `φ`{.Agda} 可以对整个可构造宇宙作量化，所以不属于这一类。反射给出一个[层]{.term-ref #stage} `Lset β`{.Agda}，对该[层]{.term-ref #stage}中的参数，`φ`{.Agda} 在宇宙中成立，当且仅当它相对化到 `Lset β`{.Agda} 后成立。相对化后的公式是有界的；又因为源集合 `a`{.Agda} 属于这个[层]{.term-ref #stage}，而[层]{.term-ref #stage}是传递的，所以所有可能成为元素的对象也都在该[层]{.term-ref #stage}中。因此用相对化后的公式作分离，就是用 `φ`{.Agda} 作分离。
+
+**定理** (`hasSeparationL`{.Agda}) 对每个可构造集合 `a`{.Agda} 和带一个自由变元的每个公式 `φ`{.Agda}，恰有一个可构造集合，其元素是 `a`{.Agda} 中满足 `φ`{.Agda} 的元素。
 <!--ja-->
-完全な分出公理は、有界性の仮定を置かず、すべての一変数対象言語論理式 `φ : Formula S 1` を量化する。その目標は、`a` に属し、かつ `φ` を満たす `x` だけを要素とするモデル内の集合が一意に存在することである。証明は相対化された論理式に有界な分出公理を適用し、実現者全体の可縮な型を `sym Q≡` に沿って輸送する。したがって一意性は `separateΔ₀` から得られ、反映の後で証明し直す必要はない。
+## 分出
+
+有界な分出 `separateΔ₀`{.Agda} は、量化子がすべて有界な論理式を扱う。任意の論理式 `φ`{.Agda} は構成可能宇宙全体にわたって量化しうるので、その種類ではない。反映は段階 `Lset β`{.Agda} を与え、この段階のパラメータについて、`φ`{.Agda} が宇宙で成り立つことと、`Lset β`{.Agda} への相対化が成り立つことが同値になる。相対化した論理式は有界であり、元の集合 `a`{.Agda} はこの段階に属し、段階は推移的なので、要素になりうるものはすべてこの段階にある。したがって相対化した論理式による分出は、`φ`{.Agda} による分出にほかならない。
+
+**定理** (`hasSeparationL`{.Agda}) 任意の構成可能集合 `a`{.Agda} と、自由変数を一つもつ任意の論理式 `φ`{.Agda} に対して、`a`{.Agda} の要素のうち `φ`{.Agda} を満たすものをちょうど要素とする構成可能集合がただ一つ存在する。
 <!--/-->
 
 ```agda
 hasSeparationL : (a : S) (φ : Formula S 1)
-               → isContr (SetOf (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ)))
+               → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+```
+
+<!--en-->
+**Proof** Write `c`{.Agda} for the constructible set `Lset β`{.Agda}, where `β`{.Agda} is the stage obtained by reflection below. The relativization `relativize c φ`{.Agda} is bounded by `Δ₀-relativize`{.Agda}, so `separateΔ₀`{.Agda} separates from `a`{.Agda} by it. It remains to show that the class defined by `relativize c φ`{.Agda} equals the class defined by `φ`{.Agda}, which is the equality `Q≡`{.Agda}, and to transport along its inverse.
+<!--zh-->
+**证明** 记 `c`{.Agda} 为可构造集合 `Lset β`{.Agda}，其中 `β`{.Agda} 是下面由反射得到的[层]{.term-ref #stage}。`Δ₀-relativize`{.Agda} 说明 `relativize c φ`{.Agda} 是有界的，所以 `separateΔ₀`{.Agda} 可用它从 `a`{.Agda} 中分离。剩下要证明由 `relativize c φ`{.Agda} 定义的类等于由 `φ`{.Agda} 定义的类，这就是等式 `Q≡`{.Agda}，然后沿它的逆传输。
+<!--ja-->
+**証明** 以下で反映によって得られる段階を `β`{.Agda} とし、構成可能集合 `Lset β`{.Agda} を `c`{.Agda} と書く。`Δ₀-relativize`{.Agda} により `relativize c φ`{.Agda} は有界なので、`separateΔ₀`{.Agda} がこれによって `a`{.Agda} から分出する。あとは `relativize c φ`{.Agda} が定めるクラスと `φ`{.Agda} が定めるクラスが等しいこと、すなわち等式 `Q≡`{.Agda} を示し、その逆に沿って輸送すればよい。
+<!--/-->
+
+```agda
 hasSeparationL a φ =
   subst (λ Q → isContr (SetOf Q)) (sym Q≡)
     (separateΔ₀ a (relativize c φ) (Δ₀-relativize c φ))
-```
-
-<!--en-->
-Begin by placing the parameter `a` below the stage where reflection will be
-used. Its underlying set has the least-stage index `sa`, and `stage-ord` proves
-that this index is an ordinal. Applying `mkReflect φ` with `sa` produces an
-ordinal `β`, a strict membership `sa ∈ β`, and a path between the satisfaction
-propositions of `φ` and its relativization for every environment lying in
-`Lset β`. Supplying `sa` at this
-point matters: the reflection theorem is built to contain that index and is not
-being enlarged afterwards.
-<!--zh-->
-先把参数 `a` 放到将要使用反射的层之下。其底层集合的最早层指标是 `sa`，`stage-ord` 证明该指标为序数。以 `sa` 为输入对 `φ` 应用 `mkReflect`，得到序数 `β`、严格成员关系 `sa ∈ β`，以及对每个落在 `Lset β` 中的环境，`φ` 与其相对化的满足命题之间的路径。此时把 `sa` 传入构造十分关键：反射层从一开始就被构造成包含该指标，而不是事后再扩张。
-<!--ja-->
-まず、反映を使う段階の中にパラメータ `a` が入るよう準備する。その基礎にある集合の最小段階添字を `sa` とし、`stage-ord` がこの添字の順序数性を証明する。`sa` を与えて `mkReflect φ` を適用すると、順序数 `β`、厳密な所属 `sa ∈ β`、および `Lset β` に入るすべての環境について `φ` とその相対化の充足命題を結ぶパスが得られる。ここで `sa` を渡すことには意味がある。反映段階は初めからこの添字を含むように作られるのであり、後から拡大されるのではない。
-<!--/-->
-
-```agda
   where
-  sa  = stage (a .fst) (a .snd)
-  R   = mkReflect φ sa (stage-ord (a .fst) (a .snd))
-  β   = R .fst
-  oβ  = R .snd .fst
 ```
 
 <!--en-->
-The index `β`, the underlying set `Lset β`, and the model element `c` are three
-different objects. Using `oβ : IsOrd β`, the term `LsetS β oβ` forms an element
-`c : S` from the stage and its constructibility proof. This is
-exactly the form required by `relativize`: its new quantifier bounds are
-object-language constants, so the stage must be represented inside the model
-rather than used only as an ambient set.
+The set `a`{.Agda} is constructible, so it has a least stage, whose index we call `sa`{.Agda}.
 <!--zh-->
-指标 `β`、底层集合 `Lset β` 与模型元素 `c` 是三个不同的对象。利用证明 `oβ : IsOrd β`，项 `LsetS β oβ` 由该层及其可构造性证明构成元素 `c : S`。这恰是 `relativize` 所需的形式：新量词的界是对象语言常元，因此该层必须在模型内部表示，不能只作为外围集合使用。
+集合 `a`{.Agda} 是可构造的，所以它有最小的[层]{.term-ref #stage}，其索引记作 `sa`{.Agda}。
 <!--ja-->
-添字 `β`、基礎にある集合 `Lset β`、モデルの要素 `c` は、それぞれ異なる対象である。証明 `oβ : IsOrd β` により、`LsetS β oβ` はその段階を構成可能性の証明と組にして、要素 `c : S` にする。これは `relativize` が必要とする形である。新しい量化子の境界は対象言語の定数なので、段階は周囲の集合として使うだけでなく、モデルの内部で表されなければならない。
+集合 `a`{.Agda} は構成可能なので最小の段階をもち、その添字を `sa`{.Agda} と呼ぶ。
 <!--/-->
 
 ```agda
-  c   = LsetS β oβ
+  sa : V♯
+  sa = stage (a .fst) (a .snd)
 ```
 
 <!--en-->
-The parameter now lies in the reflection stage. `stage-mem` gives
-`a .fst ∈ Lset sa`, while the reflection data give the strict ordinal membership
-`sa ∈ β`. Monotonicity of the constructible hierarchy combines them to obtain
-`fa∈β : a .fst ∈ Lset β`. This does not identify `a` with an ordinal: `sa` and
-`β` are indices, whereas `a .fst` is the set being placed in the higher stage.
+Reflection applied to `φ`{.Agda} and the ordinal `sa`{.Agda} gives the data `R`{.Agda}. Its components are an ordinal `β`{.Agda} with `sa ∈ᵗ β`{.Agda}, and for every environment `γ`{.Agda} with entries in `Lset β`{.Agda} the equality of the satisfaction of `φ`{.Agda} and of its relativization to `Lset β`{.Agda}.
 <!--zh-->
-现在可把参数放入反射层。`stage-mem` 给出 `a .fst ∈ Lset sa`，而反射数据给出严格的序数成员关系 `sa ∈ β`。可构造层级的单调性把二者合成，得到 `fa∈β : a .fst ∈ Lset β`。这并未把 `a` 与序数认同：`sa` 和 `β` 是指标，`a .fst` 才是被放入更高层的集合。
+对 `φ`{.Agda} 与序数 `sa`{.Agda} 应用反射，得到数据 `R`{.Agda}。它的分量是满足 `sa ∈ᵗ β`{.Agda} 的序数 `β`{.Agda}，以及对每个元素都在 `Lset β`{.Agda} 中的环境 `γ`{.Agda}，`φ`{.Agda} 的满足与它相对化到 `Lset β`{.Agda} 后的满足相等。
 <!--ja-->
-これでパラメータを反映段階へ入れられる。`stage-mem` は `a .fst ∈ Lset sa` を与え、反映のデータは順序数の厳密な所属 `sa ∈ β` を与える。構成可能階層の単調性により、この二つから `fa∈β : a .fst ∈ Lset β` が得られる。ここで `a` を順序数と同一視してはいない。`sa` と `β` は添字であり、`a .fst` は上の段階へ入れられる集合である。
+`φ`{.Agda} と順序数 `sa`{.Agda} に反映を適用すると、データ `R`{.Agda} が得られる。その成分は、`sa ∈ᵗ β`{.Agda} を満たす順序数 `β`{.Agda} と、成分がすべて `Lset β`{.Agda} にある各環境 `γ`{.Agda} について、`φ`{.Agda} の充足とそれを `Lset β`{.Agda} へ相対化したものの充足が等しいという主張である。
 <!--/-->
 
 ```agda
-  fa∈β : ⟨ a .fst ∈ Lset β ⟩
-  fa∈β = Lset-mono {α = β} {β = sa} (R .snd .snd .fst)
-           (stage-mem (a .fst) (a .snd))
+  R : Σ[ β ∶ V♯ ] Σ[ oβ ∶ _ ] ((sa ∈ᵗ β) × _)
+  R = mkReflect φ sa (stage-ord (a .fst) (a .snd))
 ```
 
 <!--en-->
-Reflection is available only for environments whose entries lie in
-`Lset β`, so the membership conjunct in separation does essential work. Given
-`x ∈ˢ a`, transitivity combines this fact with `fa∈β` to put `x .fst` in
-`Lset β`; `_` supplies the vacuous condition for the empty tail of the
-one-entry environment. The reflection component of `R` then gives `bridge`, a
-path from satisfaction of `φ` at `x` to satisfaction of its relativization.
-No comparison is asserted for arbitrary `x : S` outside `a`.
+We name the ordinal `β`{.Agda} and the constructible set `c`{.Agda}, which is the stage `Lset β`{.Agda} packaged with the ordinal certificate by `LsetS`{.Agda}.
 <!--zh-->
-反射只适用于条目落在 `Lset β` 中的环境，因此分离谓词中的元素合取项不可缺少。给定 `x ∈ˢ a`，传递性把该事实与 `fa∈β` 合起来，得到 `x .fst ∈ Lset β`；`_` 则给出单元素环境空尾部的平凡条件。于是，`R` 的反射分量给出 `bridge`，即 `φ` 在 `x` 处的满足关系与其相对化的满足关系之间的路径。对于 `a` 外的任意 `x : S`，这里不作比较。
+我们给序数命名为 `β`{.Agda}，并把[层]{.term-ref #stage} `Lset β`{.Agda} 连同序数证书经 `LsetS`{.Agda} 打包为可构造集合 `c`{.Agda}。
 <!--ja-->
-反映を適用できるのは、成分が `Lset β` に属する環境だけなので、分出公理の述語にある所属の連言が本質的な役割を果たす。`x ∈ˢ a` が与えられると、推移性によりこの事実と `fa∈β` から `x .fst ∈ Lset β` が得られ、`_` が一成分環境の空の末尾に対する自明な条件を与える。そこで `R` の反映成分を使うと、`x` における `φ` の充足関係から、その相対化の充足関係へのパス `bridge` が得られる。`a` の外にある任意の `x : S` については、比較を主張しない。
+順序数に `β`{.Agda} と名付け、段階 `Lset β`{.Agda} を順序数の証明書とともに `LsetS`{.Agda} で包んだ構成可能集合を `c`{.Agda} とする。
 <!--/-->
 
 ```agda
-  bridge : (x : S) → ⟨ x ∈ˢ a ⟩
-         → ((x ∷ []) ⊨ φ) ≡ ((x ∷ []) ⊨ relativize c φ)
+  β : V♯
+  β = R .fst
+  c : S
+  c = LsetS β (R .snd .fst)
+```
+
+<!--en-->
+The stage index `sa`{.Agda} lies below `β`{.Agda}, and `a`{.Agda} lies in `Lset sa`{.Agda} by `stage-mem`{.Agda}. Stages increase along membership by `Lset-mono`{.Agda}, so `a`{.Agda} is a member of `Lset β`{.Agda}.
+<!--zh-->
+层索引 `sa`{.Agda} 属于 `β`{.Agda}，而 `stage-mem`{.Agda} 说明 `a`{.Agda} 属于 `Lset sa`{.Agda}。[层]{.term-ref #stage}沿成员关系递增，这是 `Lset-mono`{.Agda}，所以 `a`{.Agda} 是 `Lset β`{.Agda} 的元素。
+<!--ja-->
+段階の添字 `sa`{.Agda} は `β`{.Agda} に属し、`stage-mem`{.Agda} により `a`{.Agda} は `Lset sa`{.Agda} に属する。段階は帰属に沿って増大するので、`Lset-mono`{.Agda} により `a`{.Agda} は `Lset β`{.Agda} の要素である。
+<!--/-->
+
+```agda
+  fa∈β : a .fst ∈ᵗ Lset β
+  fa∈β = Lset-mono {α = β} {β = sa} (R .snd .snd .fst) (stage-mem (a .fst) (a .snd))
+```
+
+<!--en-->
+Let `x`{.Agda} be an element of `a`{.Agda}. By `transIn`{.Agda}, `x`{.Agda} belongs to `Lset β`{.Agda}, so the environment `x ∷ []`{.Agda} has all its entries in the stage, and the reflection property applies to it. The one-entry environment is completed by `tt*`{.Agda}, the trivial condition on the empty tail. This gives the equality of the satisfaction of `φ`{.Agda} and of `relativize c φ`{.Agda} at `x`{.Agda}, for every element `x`{.Agda} of `a`{.Agda}.
+<!--zh-->
+设 `x`{.Agda} 是 `a`{.Agda} 的元素。由 `transIn`{.Agda}，`x`{.Agda} 属于 `Lset β`{.Agda}，所以环境 `x ∷ []`{.Agda} 的所有分量都在该[层]{.term-ref #stage}中，反射性质适用于它；这个只有一个分量的环境以 `tt*`{.Agda} 补全，它是空尾部上的平凡条件。这样，对 `a`{.Agda} 的每个元素 `x`{.Agda}，便得到 `φ`{.Agda} 与 `relativize c φ`{.Agda} 在 `x`{.Agda} 处的满足相等。
+<!--ja-->
+`x`{.Agda} を `a`{.Agda} の要素とする。`transIn`{.Agda} により `x`{.Agda} は `Lset β`{.Agda} に属するので、環境 `x ∷ []`{.Agda} の成分はすべてこの段階にあり、反映の性質が適用できる。成分が一つの環境は、空の尾部に対する自明な条件 `tt*`{.Agda} で完成する。こうして `a`{.Agda} のすべての要素 `x`{.Agda} について、`φ`{.Agda} と `relativize c φ`{.Agda} の `x`{.Agda} での充足が等しいことが得られる。
+<!--/-->
+
+```agda
+  bridge : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ((x ∷ []) ⊨ φ) ≡ ((x ∷ []) ⊨ relativize c φ)
   bridge x x∈a = R .snd .snd .snd (x ∷ []) (transIn β x∈a fa∈β , tt*)
 ```
 
 <!--en-->
-It remains to compare the two host predicates. In each direction, a proof of
-the common membership conjunct `x ∈ˢ a` is retained, and only the satisfaction
-proof is transported along `bridge` or its inverse. `⇔toPath` turns these two
-maps into a path between the proposition values at `x`, and `funExt` assembles
-the pointwise paths into `Q≡`. This is equality of predicates; no existential
-truncation is eliminated and no extensionality argument about candidate sets is
-performed here.
+The two classes both have the form "belongs to `a`{.Agda} and satisfies a formula". Function extensionality and `Ω♯⁺≡`{.Agda} reduce their equality to two implications at each `x`{.Agda}. In both the first component, the membership in `a`{.Agda}, is kept, and the second is transported along `bridge x`{.Agda} forward or backward.
 <!--zh-->
-最后要比较两个宿主层谓词。在每个方向上，共同的成员关系证明 `x ∈ˢ a` 都被原样保留，只有满足关系的证明沿 `bridge` 或其逆向运输。`⇔toPath` 把这两个映射变成 `x` 处两个命题值之间的路径，`funExt` 再把逐点路径合成为 `Q≡`。这只是谓词的相等；此处既不消去存在的命题截断，也不对候选集合作外延性论证。
+两个类的形式相同：「属于 `a`{.Agda} 且满足某个公式」。函数外延性与 `Ω♯⁺≡`{.Agda} 把它们的相等化为每个 `x`{.Agda} 处的两个蕴涵。在两个蕴涵中，第一分量，即属于 `a`{.Agda}，保持不变，第二分量沿 `bridge x`{.Agda} 正向或反向传输。
 <!--ja-->
-残る仕事は、二つのホスト側の述語を比較することである。どちらの方向でも、共通の所属証明 `x ∈ˢ a` はそのまま保ち、充足関係の証明だけを `bridge` またはその逆向きに沿って輸送する。`⇔toPath` はこの二つの写像を `x` における命題値の間のパスに変え、`funExt` が各点でのパスを `Q≡` へまとめる。これは述語の等しさである。ここでは存在の命題的切り詰めを除去せず、候補集合について外延性を使う議論も行わない。
+二つのクラスはどちらも「`a`{.Agda} に属し、ある論理式を満たす」という形をしている。関数外延性と `Ω♯⁺≡`{.Agda} により、それらの等式は各 `x`{.Agda} での二つの含意に帰着する。どちらでも第一成分、つまり `a`{.Agda} への所属は保たれ、第二成分は `bridge x`{.Agda} に沿って順方向または逆方向に輸送される。
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ φ))
-     ≡ (λ x → (x ∈ˢ a) ⊓ ((x ∷ []) ⊨ relativize c φ))
-  Q≡ = funExt (λ x → ⇔toPath
-    (λ { (x∈a , h) → x∈a , subst ⟨_⟩ (bridge x x∈a) h })
-    (λ { (x∈a , h) → x∈a , subst ⟨_⟩ (sym (bridge x x∈a)) h }))
+  Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
+     ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ relativize c φ))
+  Q≡ = funExt (λ x → Ω♯⁺≡
+    (λ h → h .fst , subst ⟨_⟩♯ (bridge x (h .fst)) (h .snd))
+    (λ h → h .fst , subst ⟨_⟩♯ (sym (bridge x (h .fst))) (h .snd)))
 ```
 
 <!--en-->
-## Where the images live
-<!--zh-->
-## 诸像所在的层
-<!--ja-->
-## 像を収める段階
-<!--/-->
+## Replacement
 
-<!--en-->
-For every `x ∈ˢ a`, the hypothesis makes the dependent sum of related values
-`Σ y , (y ∷ x ∷ []) ⊨ φ` contractible. Its centre supplies a value and its
-contraction identifies every related value with that centre, so this step uses
-no host-level axiom of choice. `FunctionalImage` ranges over the small
-presentation `⟪ a .fst ⟫`; for each small index it takes the least stage of the
-corresponding centre, and `boundingOrd` bounds all those stages by one ordinal
-`βimg`. Given an arbitrary member `x ∈ˢ a`, `∈-asFiber` returns a small index
-whose represented value is equal to the underlying set of `x`. That path moves
-the relation to the source represented by that index; contractibility then
-identifies its chosen centre with every related `y` and transports the common
-stage bound along that equality. The least-stage operation in this construction
-still depends on `lem`, although no choice axiom is used.
+Replacement asks for the image of a set `a`{.Agda} under a functional formula `φ`{.Agda}, the formula having the value `y`{.Agda} in its first variable and the argument `x`{.Agda} in its second. The image is a set because all its elements lie in one stage. The module `FunctionalImage`{.Agda} of the chapter on bounded separation finds this stage for an arbitrary relation `R`{.Agda} that is functional on `a`{.Agda}, that is, for which each `x`{.Agda} in `a`{.Agda} has a contractible type of related values. The module `Images`{.Agda} instantiates it with `R x y`{.Agda} the satisfaction of `φ`{.Agda} at `y ∷ x ∷ []`{.Agda}, and re-exports the result, so that the stage index `βimg`{.Agda}, its ordinal certificate `βimg-ord`{.Agda}, and the containment `range∈βimg`{.Agda} of every related value in `Lset βimg`{.Agda} become available.
 <!--zh-->
-对每个 `x ∈ˢ a`，假设都使相关值的依值和 `Σ y , (y ∷ x ∷ []) ⊨ φ` 可缩。其中心给出一个值，收缩则把每个相关值与该中心认同，所以这一步不使用宿主层选择公理。`FunctionalImage` 遍历小表示 `⟪ a .fst ⟫`；它为每个小指标所表示元素的中心取最早层，再由 `boundingOrd` 用一个序数 `βimg` 界住所有这些层。给定任意元素 `x ∈ˢ a`，`∈-asFiber` 返回一个小指标，以及该指标的表示值与 `x` 的底层集合相等的路径。沿此路径可把关系搬到该指标所表示的源，再由可缩性把所选中心与每个相关的 `y` 认同，并沿这一相等搬运公共层界。这一构造中的最早层操作仍依赖 `lem`，但不使用选择公理。
+## 替换
+
+替换要求：对集合 `a`{.Agda} 与函数性公式 `φ`{.Agda}，给出 `a`{.Agda} 的像；其中公式 `φ`{.Agda} 的第一个变元是值 `y`{.Agda}，第二个变元是自变元 `x`{.Agda}。像之所以是集合，是因为它的所有元素落在同一个[层]{.term-ref #stage}中。有界分离一章的模块 `FunctionalImage`{.Agda} 对在 `a`{.Agda} 上函数性的任意关系 `R`{.Agda} 找到这个[层]{.term-ref #stage}，所谓函数性，是指 `a`{.Agda} 的每个 `x`{.Agda} 都有一个可缩的相关值类型。模块 `Images`{.Agda} 取 `R x y`{.Agda} 为 `φ`{.Agda} 在 `y ∷ x ∷ []`{.Agda} 处的满足，并重新导出其结果，于是层索引 `βimg`{.Agda}、它的序数证书 `βimg-ord`{.Agda}，以及每个相关值都属于 `Lset βimg`{.Agda} 这一事实 `range∈βimg`{.Agda} 都可使用。
 <!--ja-->
-各 `x ∈ˢ a` に対し、仮定は関係する値の依存和 `Σ y , (y ∷ x ∷ []) ⊨ φ` を可縮にする。その中心が一つの値を与え、収縮が関係するすべての値を中心と同一視するので、この段階ではホスト側の選択公理を使わない。`FunctionalImage` は小さな表示 `⟪ a .fst ⟫` にわたる。各小さな添字が表す要素について中心の最小段階を取り、`boundingOrd` がそれらすべてを一つの順序数 `βimg` で上から抑える。任意の `x ∈ˢ a` が与えられると、`∈-asFiber` は小さな添字と、その表示値が `x` の基礎にある集合に等しいというパスを返す。そのパスに沿って関係を添字が表す始域の要素へ移し、可縮性によって選ばれた中心を関係する各 `y` と同一視し、その等しさに沿って共通の段階上界を移す。この構成の最小段階を求める操作は依然として `lem` に依存するが、選択公理は使わない。
+## 置換
+
+置換は、集合 `a`{.Agda} と関数的な論理式 `φ`{.Agda} に対して `a`{.Agda} の像を与えることを求める。ここで `φ`{.Agda} の第一の変数が値 `y`{.Agda}、第二の変数が引数 `x`{.Agda} である。像が集合になるのは、そのすべての要素が一つの段階にあるからである。有界な分出の章のモジュール `FunctionalImage`{.Agda} は、`a`{.Agda} 上で関数的な任意の関係 `R`{.Agda}、すなわち `a`{.Agda} の各 `x`{.Agda} に対して関係する値の型が可縮であるような関係について、この段階を見つける。モジュール `Images`{.Agda} は `R x y`{.Agda} を `φ`{.Agda} の `y ∷ x ∷ []`{.Agda} での充足として実例化し、その結果を再公開する。これにより、段階の添字 `βimg`{.Agda}、その順序数の証明書 `βimg-ord`{.Agda}、関係するすべての値が `Lset βimg`{.Agda} に属するという `range∈βimg`{.Agda} が使えるようになる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module Images (a : S) (φ : Formula S 2)
-              (fc : (x : S) → ⟨ x ∈ˢ a ⟩
-                  → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩)) where
+              (fc : (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -487,67 +301,31 @@ module Images (a : S) (φ : Formula S 2)
 ```agda
   open FunctionalImage a (λ x y → (y ∷ x ∷ []) ⊨ φ) fc public
 ```
+
 </div>
 </details>
 
 <!--en-->
-## Replacement
+**Theorem** (`hasReplacementL`{.Agda}) For every constructible set `a`{.Agda} and every formula `φ`{.Agda} with two free variables that is functional on `a`{.Agda}, there is exactly one constructible set whose members are the values `y`{.Agda} such that `φ`{.Agda} holds at `y ∷ x ∷ []`{.Agda} for some `x`{.Agda} in `a`{.Agda}.
 <!--zh-->
-## 替换
+**定理** (`hasReplacementL`{.Agda}) 对每个可构造集合 `a`{.Agda} 和在 `a`{.Agda} 上函数性的带两个自由变元的每个公式 `φ`{.Agda}，恰有一个可构造集合，其元素是使得 `φ`{.Agda} 在 `y ∷ x ∷ []`{.Agda} 处对 `a`{.Agda} 中某个 `x`{.Agda} 成立的那些值 `y`{.Agda}。
 <!--ja-->
-## 置換公理
-<!--/-->
-
-<!--en-->
-The hypothesis of `hasReplacementL` makes each value fibre over a member of
-`a` contractible, while its conclusion makes the type of model sets realizing
-the image predicate contractible. These are different uniqueness statements:
-the first supplies one value for each source, and the second supplies one set
-containing exactly all such values. The source existential in the image
-predicate is propositionally truncated, so it records existence without
-exposing a chosen source. The `opaque` boundary changes only Agda's
-definitional reduction; it changes neither this statement nor its assumptions.
-<!--zh-->
-`hasReplacementL` 的假设使 `a` 的每个元素之上的值纤维可缩，而其结论使实现像谓词的模型集合所成之类型可缩。这是两种不同的唯一性：前者为每个源给出唯一的值，后者给出恰好收集所有这些值的唯一集合。像谓词中的源存在经过命题截断，只记录源的存在而不暴露一个选定的源。`opaque` 边界只改变 Agda 的定义性化归，既不改变这个陈述，也不增添假设。
-<!--ja-->
-`hasReplacementL` の仮定は、`a` の各要素上の値のファイバーを可縮にし、その結論は像の述語を実現するモデル内の集合の型を可縮にする。これは異なる二つの一意性である。前者は各始域の要素に一つの値を与え、後者はそれらすべてをちょうど集める一つの集合を与える。像の述語にある始域の要素の存在は命題的切り詰めを受けているため、存在するという事実だけを記録し、選ばれた要素を外へ出さない。`opaque` の境界が変えるのは Agda の定義上の簡約だけであり、この主張も仮定も変えない。
+**定理** (`hasReplacementL`{.Agda}) 任意の構成可能集合 `a`{.Agda} と、`a`{.Agda} 上で関数的で自由変数を二つもつ任意の論理式 `φ`{.Agda} に対して、`a`{.Agda} のある `x`{.Agda} について `φ`{.Agda} が `y ∷ x ∷ []`{.Agda} で成り立つような値 `y`{.Agda} をちょうど要素とする構成可能集合がただ一つ存在する。
 <!--/-->
 
 ```agda
 opaque
   hasReplacementL : (a : S) (φ : Formula S 2)
-                → ((x : S) → ⟨ x ∈ˢ a ⟩
-                     → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩))
-                → isContr (SetOf (λ y → ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ)))
+                  → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
+                  → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
 ```
 
 <!--en-->
-The replacement proof now has exactly the two ingredients it needs. From the
-pointwise contractible fibres, `Images` provides an ordinal stage containing
-every value related to a member of `a`. Full separation on that stage, with the
-unary formula `imageFo`, gives a contractible type of sets realizing
-`BoundedImage`. The path `Q≡` proved below identifies that predicate with the
-image predicate `Image`, which has no stage condition; transport along
-`sym Q≡` therefore gives
-the required contractible type `SetOf Image`. This is full replacement for the
-arbitrary formula `φ`, rather than an application of the earlier bounded
-replacement theorem.
-
-Later, `L.Model` uses `hasSeparationL` and `hasReplacementL` as two of the
-twelve fields of `L⊨ZF`. Only after that ZF record has been assembled does
-`hasChoiceL L⊨ZF` supply the object-theoretic choice field used to form
-`L⊨ZFC`. Here `lem : LEM (ℓ-suc ℓ)` is the classical host assumption, while
-`fc` is the stated pointwise total-and-unique-value hypothesis. Projecting the centres
-already contained in `fc` requires no host-level axiom of choice, and the later
-choice field is a conclusion, not a premise of this proof.
+**Proof** The image lies in the stage `Lset βimg`{.Agda}, so it equals the class of the elements of this stage that satisfy the formula "some element of `a`{.Agda} is related to me". Full separation, proved above, separates this class from the constructible set `LsetS βimg βimg-ord`{.Agda}. The equality of the two classes is `Q≡`{.Agda} below, and we transport along its inverse.
 <!--zh-->
-替换证明现在已有恰好两项所需材料。由逐点可缩纤维，`Images` 给出一个序数层，容纳与 `a` 的元素相关的每个值。在该层上把完整分离用于一元公式 `imageFo`，便得到实现 `BoundedImage` 的集合所成的可缩类型。下文证明的路径 `Q≡` 将这一谓词认同于不带层条件的像谓词 `Image`；因此沿 `sym Q≡` 运输，就得到所要求的可缩类型 `SetOf Image`。这正是任意公式 `φ` 的完整替换，而不是对前一章有界替换定理的调用。
-
-稍后，`L.Model` 把 `hasSeparationL` 与 `hasReplacementL` 用作 `L⊨ZF` 十二个字段中的两个。只有在这份 ZF record 装配完成之后，`hasChoiceL L⊨ZF` 才给出组成 `L⊨ZFC` 所需的对象理论选择字段。此处 `lem : LEM (ℓ-suc ℓ)` 是经典的宿主层假设，`fc` 则是定理明列的逐点唯一存在假设。从 `fc` 已经携带的中心作投影不需要宿主层选择公理；后文的选择字段是所得结论，并非本证明的前提。
+**证明** 像落在[层]{.term-ref #stage} `Lset βimg`{.Agda} 中，所以它等于该[层]{.term-ref #stage}中满足公式「`a`{.Agda} 中有某个元素与我相关」的元素所成的类。上面证明的完整分离从可构造集合 `LsetS βimg βimg-ord`{.Agda} 中分离出这个类。两个类的相等是下面的 `Q≡`{.Agda}，我们沿它的逆传输。
 <!--ja-->
-置換公理の証明に必要な二つの材料が、これでそろった。各点での可縮なファイバーから、`Images` は `a` の要素と関係するすべての値を含む一つの順序数段階を与える。その段階において一変数論理式 `imageFo` に完全な分出公理を適用すると、`BoundedImage` を実現する集合からなる可縮型が得られる。以下で証明するパス `Q≡` は、この述語を段階条件のない像の述語 `Image` と同一視する。したがって `sym Q≡` に沿って輸送すれば、必要な可縮型 `SetOf Image` が得られる。これは任意の論理式 `φ` に対する完全な置換公理であり、前章の有界な置換公理の定理を適用したものではない。
-
-後に `L.Model` は、`hasSeparationL` と `hasReplacementL` を `L⊨ZF` の十二の欄のうち二つとして用いる。その ZF レコードを組み立てた後で初めて、`hasChoiceL L⊨ZF` が `L⊨ZFC` を作るための対象理論の選択の欄を与える。ここで `lem : LEM (ℓ-suc ℓ)` は古典的なホスト側の仮定であり、`fc` は定理に明記された各点での一意存在の仮定である。`fc` がすでに含む中心を射影するのにホスト側の選択公理は必要ない。後で得られる選択の欄は結論であって、この証明の前提ではない。
+**証明** 像は段階 `Lset βimg`{.Agda} に属するので、この段階の要素のうち、論理式「`a`{.Agda} のある要素が自分と関係する」を満たすものからなるクラスに等しい。上で証明した完全な分出が、構成可能集合 `LsetS βimg βimg-ord`{.Agda} からこのクラスを分出する。二つのクラスの等式が以下の `Q≡`{.Agda} であり、その逆に沿って輸送する。
 <!--/-->
 
 ```agda
@@ -555,42 +333,39 @@ choice field is a conclusion, not a premise of this proof.
     subst (λ Q → isContr (SetOf Q)) (sym Q≡)
       (hasSeparationL (LsetS βimg βimg-ord) imageFo)
     where
+```
+
+<!--en-->
+Opening `Images`{.Agda} for these data brings `βimg`{.Agda}, `βimg-ord`{.Agda} and `range∈βimg`{.Agda} into scope.
+<!--zh-->
+为这些数据打开 `Images`{.Agda}，就把 `βimg`{.Agda}、`βimg-ord`{.Agda} 与 `range∈βimg`{.Agda} 引入作用域。
+<!--ja-->
+これらのデータに対して `Images`{.Agda} を開くと、`βimg`{.Agda}、`βimg-ord`{.Agda}、`range∈βimg`{.Agda} が使えるようになる。
+<!--/-->
+
+```agda
     open Images a φ fc
 ```
 
 <!--en-->
-The predicate required by replacement is stated directly in the variable order
-of the model axiom. A candidate `y` belongs to `Image` precisely when some
-`x ∈ˢ a` satisfies `φ` in the environment `y ∷ x ∷ []`, with the image first
-and the source second. The indexed existential in `hProp` uses propositional
-truncation: it retains the fact that a suitable source exists while forgetting
-which source was used. Thus contractibility of `SetOf Image` will say that
-there is a unique model set with exactly these image members; it does not say
-that the image itself has only one member.
+The class `Image`{.Agda} assigns to `y`{.Agda} the truth value that some `x`{.Agda} in `a`{.Agda} is related to it by `φ`{.Agda}, the sheaf existential of the conjunction of the two conditions.
 <!--zh-->
-替换所要求的谓词直接采用模型公理中的变元次序。候选者 `y` 属于 `Image`，当且仅当存在某个 `x ∈ˢ a`，使 `φ` 在环境 `y ∷ x ∷ []` 中成立，其中像在前，源在后。`hProp` 中的索引存在采用命题截断：它保留适当的源存在这一事实，却忘去具体使用了哪个源。因此，`SetOf Image` 的可缩性表示恰有一个模型集合以这些像为元素，并不表示像集本身只有一个元素。
+类 `Image`{.Agda} 给 `y`{.Agda} 指派的真值是：`a`{.Agda} 中某个 `x`{.Agda} 通过 `φ`{.Agda} 与它相关；这是两个条件之合取的层化存在量化。
 <!--ja-->
-置換公理が要求する述語を、モデルの公理と同じ変数順序で直接述べる。候補 `y` が `Image` に属すのは、ある `x ∈ˢ a` について、像を先、始域の要素を後に置いた環境 `y ∷ x ∷ []` で `φ` が成り立つとき、またそのときに限る。`hProp` の添字付き存在は命題的切り詰めを用いる。適切な始域の要素が存在するという事実は保つが、それがどの要素かは忘れる。したがって `SetOf Image` の可縮性が述べるのは、ちょうどこれらの像を要素とするモデル内の集合が一意に存在することであり、像集合そのものの要素が一つしかないということではない。
+クラス `Image`{.Agda} は `y`{.Agda} に、`a`{.Agda} のある `x`{.Agda} が `φ`{.Agda} によって `y`{.Agda} と関係するという真理値を割り当てる。これは二つの条件の連言の層化存在量化である。
 <!--/-->
 
 ```agda
-    Image : S → hProp (ℓ-suc ℓ)
-    Image y = ∃[ x ∶ S ] (x ∈ˢ a) ⊓ ((y ∷ x ∷ []) ⊨ φ)
+    Image : S → Ω♯⁺ ℓ
+    Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
 ```
 
 <!--en-->
-To obtain the same condition by separation, it must be expressed as a unary
-object-language formula. In `imageFo`, the bounded existential ranges over
-members of the constant `a`; when its source witness `x` is introduced, the
-body is evaluated in the environment `x ∷ y ∷ []`. Since `φ` expects
-`y ∷ x ∷ []`, the body is `swapFo φ`, and `⊨-swap` proves that this change of
-positions preserves the intended relation. Only this newly added existential
-is bounded by `a`. The formula `φ` may still contain unbounded quantifiers, so
-`imageFo` need not be a Δ₀ formula and must be handled by full separation.
+The formula `imageFo`{.Agda} has the one free variable `y`{.Agda}. It is the bounded existential quantifier over the members of the constant `a`{.Agda}, applied to the swapped formula: in the body the quantified `x`{.Agda} stands first and `y`{.Agda} second, as `swapFo φ`{.Agda} expects.
 <!--zh-->
-要用分离得到同一条件，须先把它表达成一元对象语言公式。在 `imageFo` 中，有界存在量词遍历常元 `a` 的元素；引入源见证 `x` 后，公式体在环境 `x ∷ y ∷ []` 中求值。由于 `φ` 预期的是 `y ∷ x ∷ []`，公式体取为 `swapFo φ`，而 `⊨-swap` 证明这次位置交换保持原来要表达的关系。只有新添的这一个存在量词受 `a` 约束；`φ` 仍可含无界量词，所以 `imageFo` 未必是 Δ₀ 公式，必须由完整分离处理。
+公式 `imageFo`{.Agda} 带一个自由变元 `y`{.Agda}。它是对常元 `a`{.Agda} 的元素作有界存在量化，量化的主体是交换后的公式：在主体中，被量化的 `x`{.Agda} 在前，`y`{.Agda} 在后，正合 `swapFo φ`{.Agda} 的要求。
 <!--ja-->
-同じ条件を分出公理によって得るには、それを一変数の対象言語論理式として表す必要がある。`imageFo` の有界存在量化子は定数 `a` の要素にわたる。始域の証人 `x` を導入すると、本体は環境 `x ∷ y ∷ []` で評価される。`φ` が想定する環境は `y ∷ x ∷ []` なので、本体には `swapFo φ` を置き、`⊨-swap` が、この位置交換によって意図した関係が保たれることを証明する。`a` によって有界なのは、新たに加えたこの存在量化子だけである。`φ` は非有界な量化子を含み得るので、`imageFo` は Δ₀ 論理式とは限らず、完全な分出公理によって扱う必要がある。
+論理式 `imageFo`{.Agda} は自由変数 `y`{.Agda} を一つもつ。これは定数 `a`{.Agda} の要素にわたる有界存在量化であり、その本体は入れ替えた論理式である。本体では量化された `x`{.Agda} が先で `y`{.Agda} が後であり、`swapFo φ`{.Agda} の期待どおりである。
 <!--/-->
 
 ```agda
@@ -599,111 +374,71 @@ is bounded by `a`. The formula `φ` may still contain unbounded quantifiers, so
 ```
 
 <!--en-->
-Full separation is applied inside the model set representing the common stage,
-so the predicate it realizes contains two conditions. The first places `y` in
-`Lset βimg`; the second says that `y` satisfies `imageFo`. This first conjunct
-is the domain condition contributed by separation, rather than a bound on every
-quantifier of the formula. It is redundant for genuine image values because
-`range∈βimg` already places all of them in the common stage. The remaining proof
-shows that adding or removing this stage condition does not change the
-extension of the image predicate.
+The bounded image restricts the same description to the stage: `y`{.Agda} belongs to `Lset βimg`{.Agda} and satisfies `imageFo`{.Agda}.
 <!--zh-->
-完整分离施于表示公共层的模型集合之内，所以它实现的谓词含有两个条件。第一项把 `y` 放入 `Lset βimg`，第二项断言 `y` 满足 `imageFo`。第一个合取项是分离所带来的论域条件，并不表示公式的每个量词都有界。对真正的像值而言，这一条件是多余的，因为 `range∈βimg` 已把所有像值放进公共层。余下的证明说明，添加或去掉这项层条件都不改变像谓词的外延。
+有界的像把同一描述限制在这个[层]{.term-ref #stage}中：`y`{.Agda} 属于 `Lset βimg`{.Agda} 且满足 `imageFo`{.Agda}。
 <!--ja-->
-完全な分出公理は共通の段階を表すモデル内の集合に適用されるので、それが実現する述語は二つの条件を含む。第一の条件は `y` を `Lset βimg` に置き、第二の条件は `y` が `imageFo` を満たすと述べる。第一の連言は分出公理が加える領域の条件であり、論理式のすべての量化子を有界にするものではない。真に像となる値については、`range∈βimg` がすでにすべてを共通の段階へ入れているため、この条件は余分である。残る証明は、この段階条件を加えても除いても、像の述語の外延が変わらないことを示す。
+有界な像は同じ記述をこの段階に制限したものである。`y`{.Agda} は `Lset βimg`{.Agda} に属し、`imageFo`{.Agda} を満たす。
 <!--/-->
 
 ```agda
-    BoundedImage : S → hProp (ℓ-suc ℓ)
-    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ⊓ ((y ∷ []) ⊨ imageFo)
+    BoundedImage : S → Ω♯⁺ ℓ
+    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->
-The equality `Q≡` is obtained pointwise. For each candidate `y`, `into y` and
-`out y` prove the two implications between `Image y` and `BoundedImage y`;
-`⇔toPath` turns them into a path of proposition values, and `funExt` combines
-these paths into equality of predicates. The forward implication begins with a
-propositionally truncated source. `rec₁` may inspect such a witness here
-because its target is the proposition underlying `BoundedImage y`, as certified
-by `(BoundedImage y) .snd`. The witness is used only within that propositional
-target and cannot be returned as untruncated data.
+The two classes are equal because they are functions into the null propositions, so function extensionality and `Ω♯⁺≡`{.Agda} reduce the equality to two implications at each `y`{.Agda}, named `into`{.Agda} and `out`{.Agda}.
 <!--zh-->
-相等 `Q≡` 由逐点论证得到。对每个候选者 `y`，`into y` 与 `out y` 给出 `Image y` 和 `BoundedImage y` 之间的两个方向；`⇔toPath` 把它们化为命题值之间的路径，`funExt` 再把这些逐点路径合成谓词的相等。正向从经过命题截断的源开始。此处 `rec₁` 可以考察这样的见证，因为它的目标是 `BoundedImage y` 的底层命题，`(BoundedImage y) .snd` 正是对此的证明。见证只在这个命题目标内部使用，不能作为未截断的数据返回。
+两个类相等，因为它们是到零化命题的函数，于是函数外延性与 `Ω♯⁺≡`{.Agda} 把相等化为每个 `y`{.Agda} 处的两个蕴涵，分别命名为 `into`{.Agda} 与 `out`{.Agda}。
 <!--ja-->
-等式 `Q≡` は各点での議論から得られる。候補 `y` ごとに、`into y` と `out y` が `Image y` と `BoundedImage y` の間の二つの含意を与える。`⇔toPath` はそれらを命題値の間のパスにし、`funExt` は各点のパスを述語の等式へまとめる。順方向は、命題的切り詰めを受けた始域の要素から始まる。ここで `rec₁` がその証人を調べられるのは、行き先が `BoundedImage y` の基礎にある命題だからであり、`(BoundedImage y) .snd` がまさにそのことを証明する。証人はこの命題の中でだけ使われ、切り詰められていないデータとして返されることはない。
+二つのクラスは零化命題への関数なので、関数外延性と `Ω♯⁺≡`{.Agda} により等式は各 `y`{.Agda} での二つの含意に帰着する。それらを `into`{.Agda} と `out`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
     Q≡ : Image ≡ BoundedImage
-    Q≡ = funExt (λ y → ⇔toPath (into y) (out y))
+    Q≡ = funExt (λ y → Ω♯⁺≡ (into y) (out y))
       where
-      into : (y : S) → ⟨ Image y ⟩ → ⟨ BoundedImage y ⟩
-      into y = rec₁ ((BoundedImage y) .snd) λ { (x , (x∈a , h)) →
 ```
 
 <!--en-->
-Inside this permitted propositional elimination, suppose the source is `x`,
-with proofs `x ∈ˢ a` and `(y ∷ x ∷ []) ⊨ φ`. The range theorem
-`range∈βimg` supplies the first conjunct by placing `y` in the common stage. For
-the second conjunct, the same `x` is repackaged under propositional truncation.
-The reverse of the path `⊨-swap φ x y` transports satisfaction of `φ` at
-`y ∷ x ∷ []` to satisfaction of `swapFo φ` at `x ∷ y ∷ []`, which is exactly
-the body of `imageFo`. Thus the branch constructs both parts of
-`BoundedImage y` without extracting a source from the truncation.
+For `into`{.Agda}, the goal is a null proposition, so the sheaf existential in the hypothesis can be eliminated by `rec♯`{.Agda}. Given an `x`{.Agda} in `a`{.Agda} related to `y`{.Agda}, `range∈βimg`{.Agda} places `y`{.Agda} in `Lset βimg`{.Agda}. The same `x`{.Agda} witnesses `imageFo`{.Agda} at `y`{.Agda}, after the transport along `⊨-swap`{.Agda} that exchanges the two variables.
 <!--zh-->
-在这次合法的命题消去内部，设源为 `x`，并有证明 `x ∈ˢ a` 与 `(y ∷ x ∷ []) ⊨ φ`。值域定理 `range∈βimg` 把 `y` 放入公共层，从而给出第一个合取项。对于第二个合取项，同一个 `x` 被重新包入命题截断。沿路径 `⊨-swap φ x y` 的反向运输，把 `φ` 在 `y ∷ x ∷ []` 中的满足变为 `swapFo φ` 在 `x ∷ y ∷ []` 中的满足，后者恰是 `imageFo` 的公式体。因此，这个分支构造出 `BoundedImage y` 的两个部分，却没有从命题截断中取出一个源作为结果。
+对 `into`{.Agda}，目标是零化命题，所以假设中的层化存在量化可以用 `rec♯`{.Agda} 消去。给定与 `y`{.Agda} 相关的 `a`{.Agda} 中元素 `x`{.Agda}，`range∈βimg`{.Agda} 把 `y`{.Agda} 放入 `Lset βimg`{.Agda}。同一个 `x`{.Agda} 见证 `imageFo`{.Agda} 在 `y`{.Agda} 处成立，只需先沿 `⊨-swap`{.Agda} 传输以交换两个变元。
 <!--ja-->
-この許された命題への除去の内部で、始域の要素を `x` とし、`x ∈ˢ a` と `(y ∷ x ∷ []) ⊨ φ` の証明があるとする。値域についての定理 `range∈βimg` は `y` を共通の段階へ入れ、第一の連言を与える。第二の連言では、同じ `x` を命題的切り詰めの中へ再び包む。パス `⊨-swap φ x y` の逆向きに沿う輸送は、`y ∷ x ∷ []` における `φ` の充足を、`x ∷ y ∷ []` における `swapFo φ` の充足へ移す。後者はちょうど `imageFo` の本体である。このように、この枝は始域の要素を切り詰めから結果として取り出すことなく、`BoundedImage y` の二つの部分を構成する。
+`into`{.Agda} では、ゴールが零化命題なので、仮定の層化存在量化を `rec♯`{.Agda} で除去できる。`y`{.Agda} と関係する `a`{.Agda} の要素 `x`{.Agda} が与えられると、`range∈βimg`{.Agda} が `y`{.Agda} を `Lset βimg`{.Agda} に入れる。同じ `x`{.Agda} が `imageFo`{.Agda} の `y`{.Agda} での成立を保証する。ただしその前に、二つの変数を入れ替える `⊨-swap`{.Agda} に沿って輸送する。
 <!--/-->
 
 ```agda
-        range∈βimg x x∈a y h
-        , ∣ x , (x∈a , subst ⟨_⟩ (sym (⊨-swap φ x y)) h) ∣₁ }
+      into : (y : S) → ⟨ Image y ⟩♯ → ⟨ BoundedImage y ⟩♯
+      into y = rec♯ (BoundedImage y .fst) (BoundedImage y .snd) λ t →
+          range∈βimg (t .fst) (t .snd .fst) y (t .snd .snd)
+        , ∣ t .fst , (t .snd .fst , subst ⟨_⟩♯ (sym (⊨-swap φ (t .fst) y)) (t .snd .snd)) ∣♯
 ```
 
 <!--en-->
-For the reverse implication, the stage-membership component is simply
-discarded. Satisfaction of `imageFo` already contains, under propositional
-truncation, a source `x`, its membership in `a`, and satisfaction of
-`swapFo φ` at `x ∷ y ∷ []`. The map `map₁` keeps the same source and
-membership proof inside the truncation while transport along `⊨-swap φ x y`
-changes the last component to satisfaction of `φ` at `y ∷ x ∷ []`. The result
-is `Image y`. Together with the forward implication this proves `Q≡`, and the
-transport in the defining equation above converts the set obtained by full
-separation into the unique set required by full replacement. No witness is
-selected during this comparison.
+For `out`{.Agda}, the second component of the hypothesis is a sheaf existential, and `map♯`{.Agda} acts under it. Its witness `x`{.Agda} in `a`{.Agda} satisfies the swapped formula at `x ∷ y ∷ []`{.Agda}, and `⊨-swap`{.Agda} returns the satisfaction of `φ`{.Agda} at `y ∷ x ∷ []`{.Agda}.
 <!--zh-->
-反向蕴含直接丢弃层成员关系这一分量。`imageFo` 的满足已经在命题截断之下包含一个源 `x`、它属于 `a` 的证明，以及 `swapFo φ` 在 `x ∷ y ∷ []` 中成立的证明。`map₁` 把同一个源及其成员关系证明保留在命题截断内部，同时沿 `⊨-swap φ x y` 运输，把最后一项变为 `φ` 在 `y ∷ x ∷ []` 中的满足；所得正是 `Image y`。它与正向蕴含共同证明 `Q≡`，而定义等式开头的运输则把完整分离得到的集合变为完整替换所要求的唯一集合。这次比较没有选出任何见证。
+对 `out`{.Agda}，假设的第二分量是层化存在量化，`map♯`{.Agda} 在它之下作用。它的见证 `x`{.Agda} 属于 `a`{.Agda}，且满足交换后的公式在 `x ∷ y ∷ []`{.Agda} 处的条件，`⊨-swap`{.Agda} 则还原出 `φ`{.Agda} 在 `y ∷ x ∷ []`{.Agda} 处的满足。
 <!--ja-->
-逆向きの含意では、段階への所属の成分をそのまま捨てる。`imageFo` の充足はすでに、命題的切り詰めの下に、始域の要素 `x`、それが `a` に属すことの証明、そして `x ∷ y ∷ []` における `swapFo φ` の充足を含んでいる。`map₁` は同じ始域の要素と所属の証明を命題的切り詰めの内側に保ったまま、`⊨-swap φ x y` に沿う輸送によって最後の成分を `y ∷ x ∷ []` における `φ` の充足へ変える。得られるのは `Image y` である。これと順方向の含意から `Q≡` が証明され、上の定義式の冒頭にある輸送が、完全な分出公理で得た集合を、完全な置換公理が要求する一意な集合へ変える。この比較では証人を一つも選び出していない。
+`out`{.Agda} では、仮定の第二成分が層化存在量化であり、その下で `map♯`{.Agda} が作用する。その証人 `x`{.Agda} は `a`{.Agda} に属し、入れ替えた論理式を `x ∷ y ∷ []`{.Agda} で満たす。`⊨-swap`{.Agda} が `φ`{.Agda} の `y ∷ x ∷ []`{.Agda} での充足を取り戻す。
 <!--/-->
 
 ```agda
-      out : (y : S) → ⟨ BoundedImage y ⟩ → ⟨ Image y ⟩
-      out y (_ , h) = map₁ (λ { (x , (x∈a , h')) →
-        x , (x∈a , subst ⟨_⟩ (⊨-swap φ x y) h') }) h
+      out : (y : S) → ⟨ BoundedImage y ⟩♯ → ⟨ Image y ⟩♯
+      out y h = map♯ (λ t → t .fst , (t .snd .fst , subst ⟨_⟩♯ (⊨-swap φ (t .fst) y) (t .snd .snd)))
+                     (h .snd)
 ```
 
 <!--en-->
 ## Recap
+
+Separation for an arbitrary formula `φ`{.Agda} is `hasSeparationL`{.Agda}. Reflection gives a stage in which `φ`{.Agda} and its relativization agree on the parameters of the source, bounded separation applies to the relativization, and the two classes coincide. Replacement is `hasReplacementL`{.Agda}. The image of a functional formula lies in one stage by `FunctionalImage`{.Agda}, and full separation of the stage by the image formula gives the image, after exchanging the two variables.
 <!--zh-->
 ## 小结
+
+对任意公式 `φ`{.Agda} 的分离是 `hasSeparationL`{.Agda}。反射给出一个[层]{.term-ref #stage}，在其中 `φ`{.Agda} 与它的相对化对源集合的参数取相同的值，有界分离适用于相对化后的公式，两个类重合。替换是 `hasReplacementL`{.Agda}。函数性公式的像由 `FunctionalImage`{.Agda} 落在同一个[层]{.term-ref #stage}中，再对该[层]{.term-ref #stage}用像公式作完整分离，并交换两个变元，便得到这个像。
 <!--ja-->
 ## まとめ
-<!--/-->
 
-<!--en-->
-Full separation and full replacement arise from two reductions. Reflection for
-the chosen formula, on environments inside a stage containing the source set,
-turns its truth into that of a Δ₀ relativization; bounded separation then gives
-full separation. A pointwise contractible value fibre, the source set's small
-presentation, and ordinal bounding place every related value in one stage;
-full separation then collects the image and gives full replacement. Both
-results retain the single classical parameter `LEM (ℓ-suc ℓ)` and use no
-host-level axiom of choice. They later fill the separation and replacement
-fields of `L⊨ZF`; this chapter does not assemble the full ZF or ZFC record.
-<!--zh-->
-完整分离与完整替换来自两次归约。先在包含源集合的层内环境上反射指定公式，把它的真假化为其 Δ₀ 相对化公式的真假；有界分离随即给出完整分离。逐点可缩的值纤维、源集合的小表示与序数定界再把每个相关值置于同一层，完整分离于是能够收集像并给出完整替换。两项结果都保留唯一的经典参数 `LEM (ℓ-suc ℓ)`，且不使用宿主层选择公理。后文会用它们填入 `L⊨ZF` 的分离与替换字段；本章本身不装配完整的 ZF 或 ZFC record。
-<!--ja-->
-完全な分出公理と完全な置換公理は、二つの還元から得られる。まず、始集合を含む段階内の環境上で指定された論理式を反映し、その真理値を Δ₀ 相対化の真理値へ移す。すると、有界な分出公理から完全な分出公理が得られる。次に、各点で可縮な値のファイバー、始集合の小さな表示、順序数による上界を用いて、関係するすべての値を一つの段階へ入れる。完全な分出公理がその像を集め、完全な置換公理を与える。二つの結果は、古典的なパラメータ `LEM (ℓ-suc ℓ)` だけを保ち、ホスト側の選択公理を使わない。これらは後に `L⊨ZF` の分出と置換の欄を満たす。本章自体は ZF や ZFC のレコード全体を組み立てない。
+任意の論理式 `φ`{.Agda} に対する分出が `hasSeparationL`{.Agda} である。反映は、`φ`{.Agda} とその相対化が元の集合のパラメータについて一致する段階を与え、有界な分出が相対化した論理式に適用され、二つのクラスが一致する。置換が `hasReplacementL`{.Agda} である。関数的な論理式の像は `FunctionalImage`{.Agda} によって一つの段階に入り、その段階から像の論理式で完全に分出すれば、二つの変数を入れ替えたうえで像が得られる。
 <!--/-->

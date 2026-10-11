@@ -13,7 +13,8 @@ module FOL.Manipulation.ParameterAbstraction where
 
 ```agda
 open import Base.Prelude
-open import FOL.ZFStructure using ( ZFStructure; ZFStructureₕ )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import FOL.Syntax using
   ( Term; con; var
   ; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -237,15 +238,16 @@ Adequacy is the statement that the abstraction does not change meaning. It compa
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ} (𝒮 : ZFStructureₕ ℓ) where
+module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
+  open Connectives {ℓ}
 
-  private module Sem = FOL.Semantics 𝒮
+  private module Sem = FOL.Semantics 𝒮 (sheafTruth _)
 ```
 
 <!--en-->
@@ -370,7 +372,7 @@ Then the twelve cases of the induction, ten formula cases here and the two term 
 <!--zh-->
 然后是归纳的十二个情形：十个公式情形在此处理，两个词项情形刚刚证毕。命题的每条原语子句都是同余，因为语义为每个构造子指派的恰是相应的逻辑运算，中间无须任何转换。四条约束子句向环境添加一个取值，并在扩张后的环境处援引归纳假设，而关于诸参数位的那条假设**原样**适用：左侧的前置与安置的 `suc` 移位由计算相互抵消，于是约束子不需要自己的引理。两条有界子句照它们的构造子那样一分为二，词项在左，公式体在右。
 <!--ja-->
-続いて帰納法の十二の場合である。ここで十個の論理式の場合を扱い、二つの項の場合は先ほど証明済みである。命題の各原始節はすべて合同である。意味論が各構成子に割り当てるのは対応する論理演算そのものであり、間に変換の層がないからである。四つの束縛節は環境に値を一つ追加し、拡張後の環境で帰納法の仮定を用いるが、パラメータ位置に関する仮定は**そのまま**通用する。左側への要素の追加と配置の `suc` による移し替えは計算によって打ち消し合うので、束縛子は固有の補題を必要としない。二つの有界節は、その構成子と同じく左に項、右に本体という形で二分割される。
+続いて帰納法の十二の場合である。ここで十個の論理式の場合を扱い、二つの項の場合は先ほど証明済みである。命題の各原始節はすべて合同である。意味論が各構成子に割り当てるのは対応する論理演算そのものであり、間に変換を挟まないからである。四つの束縛節は環境に値を一つ追加し、拡張後の環境で帰納法の仮定を用いるが、パラメータ位置に関する仮定は**そのまま**通用する。左側への要素の追加と配置の `suc` による移し替えは計算によって打ち消し合うので、束縛子は固有の補題を必要としない。二つの有界節は、その構成子と同じく左に項、右に本体という形で二分割される。
 <!--/-->
 
 <!--en-->
@@ -392,7 +394,7 @@ The formula-level statement `⊨-place` has the same shape as the term lemma, wi
 <!--en-->
 The per-operand hypothesis is precisely what the splitting invariant supplies: the joint hypothesis `h` for `constantsTm t ++ constantsTm u`, restricted on the left by `padRight` and on the right by `padLeft`. The equality atom `t ≐ u` is handled identically, with the structure's equality `≈ˢ` in place of membership, and the two propositional connectives that follow need only the formula-level induction in place of the term lemma.
 <!--zh-->
-每个运算项的假设恰由拆分不变量供给：针对 `constantsTm t ++ constantsTm u` 的合并假设 `h`，左侧经 `padRight` 限制，右侧经 `padLeft` 限制。相等原子 `t ≐ u` 的处理完全相同，只是以结构的相等 `≈ˢ` 代替属于；随后的命题联结词只需把词项引理换成公式层归纳。
+每个运算项的假设恰由拆分不变量供给：针对 `constantsTm t ++ constantsTm u` 的合并假设 `h`，左侧经 `padRight` 限制，右侧经 `padLeft` 限制。相等原子 `t ≐ u` 的处理完全相同，只是以结构的相等 `≈ˢ` 代替属于；随后的命题联结词只需把词项引理换成对公式的归纳。
 <!--ja-->
 各被演算子の仮定は、分割の不変条件が供給するものそのものである。`constantsTm t ++ constantsTm u` に対する結合仮定 `h` を、左では `padRight` で、右では `padLeft` で制限したものである。等号の原子 `t ≐ u` もまったく同様に扱われ、所属の代わりに構造の等号 `≈ˢ` が現れる。続く命題的な接続詞では、項の補題を論理式レベルの帰納に置き換えるだけである。
 <!--/-->
@@ -406,11 +408,11 @@ The per-operand hypothesis is precisely what the splitting invariant supplies: t
 ```
 
 <!--en-->
-Conjunction is the first purely propositional clause. The semantics defines satisfaction of `φ ∧̇ ψ` by applying propositional conjunction `_⊓_` to the two satisfaction values, so the clause is `cong₂ _⊓_` under the two induction hypotheses, with `h` split between `constantsFo φ` and `constantsFo ψ`. The proof treats `(γ ⊨ φ) ⊓ (γ ⊨ ψ)` simply as a proposition in `hProp ℓ`: it uses congruence alone, without assuming or decomposing any pair representation.
+Conjunction is the first purely propositional clause. The semantics defines satisfaction of `φ ∧̇ ψ` by applying propositional conjunction `_∧_` to the two satisfaction values, so the clause is `cong₂ _∧_` under the two induction hypotheses, with `h` split between `constantsFo φ` and `constantsFo ψ`. The proof treats `(γ ⊨ φ) ∧ (γ ⊨ ψ)` simply as a proposition in `hProp ℓ`: it uses congruence alone, without assuming or decomposing any pair representation.
 <!--zh-->
-合取是第一条纯命题子句。语义把 `φ ∧̇ ψ` 的满足定义为将命题合取 `_⊓_` 施于两个满足值，故该子句是在两条归纳假设之下的 `cong₂ _⊓_`，其中 `h` 在 `constantsFo φ` 与 `constantsFo ψ` 之间拆分。证明只把 `(γ ⊨ φ) ⊓ (γ ⊨ ψ)` 当作 `hProp ℓ` 中的命题，并且只使用同余，不假定它具有对的表示，也不将其拆解。
+合取是第一条纯命题子句。语义把 `φ ∧̇ ψ` 的满足定义为将命题合取 `_∧_` 施于两个满足值，故该子句是在两条归纳假设之下的 `cong₂ _∧_`，其中 `h` 在 `constantsFo φ` 与 `constantsFo ψ` 之间拆分。证明只把 `(γ ⊨ φ) ∧ (γ ⊨ ψ)` 当作 `hProp ℓ` 中的命题，并且只使用同余，不假定它具有对的表示，也不将其拆解。
 <!--ja-->
-連言が最初の純粋に命題的な節である。意味論は `φ ∧̇ ψ` の充足を、二つの充足値に命題の連言 `_⊓_` を施したものとして定義するので、この節は二つの帰納法の仮定の下での `cong₂ _⊓_` になり、`h` は `constantsFo φ` と `constantsFo ψ` の間で分割される。証明は `(γ ⊨ φ) ⊓ (γ ⊨ ψ)` を単に `hProp ℓ` の命題として扱い、合同だけを用いる。対による表現を仮定することも、それを分解することもない。
+連言が最初の純粋に命題的な節である。意味論は `φ ∧̇ ψ` の充足を、二つの充足値に命題の連言 `_∧_` を施したものとして定義するので、この節は二つの帰納法の仮定の下での `cong₂ _∧_` になり、`h` は `constantsFo φ` と `constantsFo ψ` の間で分割される。証明は `(γ ⊨ φ) ∧ (γ ⊨ ψ)` を単に `hProp ℓ` の命題として扱い、合同だけを用いる。対による表現を仮定することも、それを分解することもない。
 <!--/-->
 
 ```agda
@@ -418,15 +420,15 @@ Conjunction is the first purely propositional clause. The semantics defines sati
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
-    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ _⊓_
+    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ _∧̃_
 ```
 
 <!--en-->
-Disjunction repeats the pattern with propositional disjunction `⊔`, and implication with propositional implication `⇒`. The three propositional clauses differ only in which logical operation `cong₂` is applied to; everything else, including the split hypothesis, is identical.
+Disjunction repeats the pattern with propositional disjunction `∨`, and implication with propositional implication `⇒`. The three propositional clauses differ only in which logical operation `cong₂` is applied to; everything else, including the split hypothesis, is identical.
 <!--zh-->
-析取以命题析取 `⊔` 重复同一模式，蕴涵则使用其蕴涵运算 `⇒`。三条命题子句只在 `cong₂` 所施加的逻辑运算上不同；包括拆分后的假设在内，其余完全一致。
+析取以命题析取 `∨` 重复同一模式，蕴涵则使用其蕴涵运算 `⇒`。三条命题子句只在 `cong₂` 所施加的逻辑运算上不同；包括拆分后的假设在内，其余完全一致。
 <!--ja-->
-選言は命題の選言 `⊔` で、含意はその含意の演算 `⇒` で同じパターンを繰り返す。三つの命題的な節が違うのは、`cong₂` が施される論理演算だけである。分割された仮定を含め、その他の部分はまったく同じである。
+選言は命題の選言 `∨` で、含意はその含意の演算 `⇒` で同じパターンを繰り返す。三つの命題的な節が違うのは、`cong₂` が施される論理演算だけである。分割された仮定を含め、その他の部分はまったく同じである。
 <!--/-->
 
 ```agda
@@ -434,7 +436,7 @@ Disjunction repeats the pattern with propositional disjunction `⊔`, and implic
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ _⊔_
+    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ _∨̃_
 ```
 
 <!--en-->
@@ -450,7 +452,7 @@ At this point the pattern is worth stating once: every remaining clause either a
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ _⇒_
+    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ _⇒̃_
 ```
 
 <!--en-->
@@ -478,11 +480,11 @@ The unbounded quantifier `∃̇ φ` is the binder case, and its content is that 
 <!--/-->
 
 ```agda
-    ⊨-place (∃̇ φ)   θ γ σ h = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∃̇ φ)   θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇ φ)   θ γ σ h = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∀̇ φ)   θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇∈ t φ) θ γ σ h = cong (λ P → ∀[ x ∶ S ] P x) (funExt (λ x → cong₂ _⇒_
+    ⊨-place (∀̇∈ t φ) θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _⇒̃_
 ```
 
 <!--en-->
@@ -498,15 +500,15 @@ The universal quantifier `∀̇` is the same argument with the algebra's univers
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
-    ⊨-place (∃̇∈ t φ) θ γ σ h = cong (λ P → ∃[ x ∶ S ] P x) (funExt (λ x → cong₂ _⊓_
+    ⊨-place (∃̇∈ t φ) θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _∧̃_
 ```
 
 <!--en-->
-The bounded quantifiers combine the two moves. For `∀̇∈ t φ` the traversal abstracted the term `t` at the front of the context, through `padRight` past the body's occurrences, and shifted the body's placement by `suc` composed with `padLeft` past the term's occurrence. The clause is accordingly a `cong₂ _⇒_` of `x`'s membership in the abstracted bound, via the term lemma, and the recursive claim at `x ∷ γ`, via the shifted induction; `leftHalf` and `rightHalf` split `h` between `constantsTm t` and `constantsFo φ`. The existential bounded quantifier `∃̇∈` mirrors it with `⊓` in place of `⇒`. Every constructor of the language is now covered by the same invariant.
+The bounded quantifiers combine the two moves. For `∀̇∈ t φ` the traversal abstracted the term `t` at the front of the context, through `padRight` past the body's occurrences, and shifted the body's placement by `suc` composed with `padLeft` past the term's occurrence. The clause is accordingly a `cong₂ _⇒_` of `x`'s membership in the abstracted bound, via the term lemma, and the recursive claim at `x ∷ γ`, via the shifted induction; `leftHalf` and `rightHalf` split `h` between `constantsTm t` and `constantsFo φ`. The existential bounded quantifier `∃̇∈` mirrors it with `∧` in place of `⇒`. Every constructor of the language is now covered by the same invariant.
 <!--zh-->
-有界量词把两种手法合起来。对 `∀̇∈ t φ`，遍历把词项 `t` 在语境前段抽象，经越过公式体出现的 `padRight`；并把公式体的安置经 `padLeft` 越过词项出现后再移位 `suc`。相应地，该子句是二者的 `cong₂ _⇒_`：一侧经词项引理得到 `x` 属于抽象后界定项，另一侧经移位后的归纳得到在 `x ∷ γ` 处的递归命题；`leftHalf` 与 `rightHalf` 把 `h` 在 `constantsTm t` 与 `constantsFo φ` 之间拆分。存在型有界量词 `∃̇∈` 以 `⊓` 代替 `⇒` 与之互为镜像。至此，语言的每个构造子都由同一不变量覆盖。
+有界量词把两种手法合起来。对 `∀̇∈ t φ`，遍历把词项 `t` 在语境前段抽象，经越过公式体出现的 `padRight`；并把公式体的安置经 `padLeft` 越过词项出现后再移位 `suc`。相应地，该子句是二者的 `cong₂ _⇒_`：一侧经词项引理得到 `x` 属于抽象后界定项，另一侧经移位后的归纳得到在 `x ∷ γ` 处的递归命题；`leftHalf` 与 `rightHalf` 把 `h` 在 `constantsTm t` 与 `constantsFo φ` 之间拆分。存在型有界量词 `∃̇∈` 以 `∧` 代替 `⇒` 与之互为镜像。至此，语言的每个构造子都由同一不变量覆盖。
 <!--ja-->
-有界量化子は二つの動きを組み合わせる。`∀̇∈ t φ` では、走査は項 `t` を文脈の前の方で、本体の出現を越える `padRight` によって抽象化し、本体の配置は項の出現を越える `padLeft` との合成によって `suc` だけずらした。したがってこの節は `cong₂ _⇒_` である。一方は項の補題によって `x` が抽象化された界に属することを、他方はずらした帰納によって `x ∷ γ` での再帰的主張を結ぶ。`leftHalf` と `rightHalf` が `h` を `constantsTm t` と `constantsFo φ` の間で分割する。存在形の有界量化子 `∃̇∈` は `⇒` の代わりに `⊓` を用いる鏡像である。これで言語のすべての構成子が同じ不変条件で扱われた。
+有界量化子は二つの動きを組み合わせる。`∀̇∈ t φ` では、走査は項 `t` を文脈の前の方で、本体の出現を越える `padRight` によって抽象化し、本体の配置は項の出現を越える `padLeft` との合成によって `suc` だけずらした。したがってこの節は `cong₂ _⇒_` である。一方は項の補題によって `x` が抽象化された界に属することを、他方はずらした帰納によって `x ∷ γ` での再帰的主張を結ぶ。`leftHalf` と `rightHalf` が `h` を `constantsTm t` と `constantsFo φ` の間で分割する。存在形の有界量化子 `∃̇∈` は `⇒` の代わりに `∧` を用いる鏡像である。これで言語のすべての構成子が同じ不変条件で扱われた。
 <!--/-->
 
 ```agda

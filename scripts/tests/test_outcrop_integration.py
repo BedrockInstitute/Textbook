@@ -57,9 +57,15 @@ f = isSetClass
 
     def test_every_ci_job_installs_into_its_final_python_environment(self):
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
-        jobs = re.split(r'^  [\w-]+:\n', workflow.split('\njobs:\n', 1)[1], flags=re.M)[1:]
-        self.assertEqual(len(jobs), 4)
-        for job in jobs:
+        body = workflow.split('\njobs:\n', 1)[1]
+        names = re.findall(r'^  ([\w-]+):\n', body, flags=re.M)
+        jobs = dict(zip(names, re.split(r'^  [\w-]+:\n', body, flags=re.M)[1:]))
+        self.assertEqual(list(jobs), ['typecheck', 'site-backend', 'pages', 'pages-deploy', 'cloudflare'])
+        # pages-deploy only publishes the uploaded artifact; it checks out and installs nothing.
+        deploy = jobs.pop('pages-deploy')
+        self.assertIn('uses: actions/deploy-pages@', deploy)
+        self.assertNotIn('actions/checkout@', deploy)
+        for job in jobs.values():
             setup = job.index('uses: actions/setup-python@')
             install = job.index('python3 -m pip install ./outcrop')
             self.assertLess(setup, install)

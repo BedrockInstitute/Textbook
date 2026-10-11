@@ -27,7 +27,6 @@ class SiteCacheTests(unittest.TestCase):
             'scripts/site/site-cache.py': (False, False, False),
             'site/README.md': (False, False, False),
             'site/inline-latex-approvals.json': (False, False, False),
-            'site/host-lem-inventory.json': (False, False, False),
             'outcrop/src/outcrop/site/site_lint.py': (False, False, False),
             'outcrop/src/outcrop/core/prose_lint.py': (False, False, False),
             'outcrop/src/outcrop/adapters/source_stage.py': (False, False, False),

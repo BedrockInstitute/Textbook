@@ -12,160 +12,158 @@
 
 ```agda
 open import Base.Prelude
+open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
+This chapter proves that the subformula closure of a formula satisfies `closedAt`{.Agda}. It first proves the seven closure conditions for any set with the property `Peel`{.Agda}, that every member is the key of a formula whose own closure lies in the set, and then obtains the result for the closure itself as `closureClosed`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+本章证明一条公式的子公式闭包满足 `closedAt`{.Agda}。先对任意具有 `Peel`{.Agda} 性质的集合证明七条封闭条件，该性质说每个成员都是某条公式的键，而这条公式自己的闭包落在该集合之内；再把结果落到闭包本身，得到 `closureClosed`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
+本章は、論理式の部分式の閉包が `closedAt`{.Agda} を満たすことを証明する。まず、`Peel`{.Agda} という性質、すなわちすべての要素がある論理式の鍵であり、その論理式自身の閉包が集合に含まれるという性質を持つ任意の集合について、七つの閉包条件を証明する。そのうえで閉包そのものについての結果を `closureClosed`{.Agda} として得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Coding.SubformulaClosure {ℓ : Level} where
+module L.Coding.SubformulaClosure {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; module Connectives; recΩ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
-open import V.Coding {ℓ} using ( pr )
-open import L.Constructible {ℓ} using ( 𝒮ʟ; isL; isL-trans )
-open import L.Coding.Closure {ℓ} using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSameClosed-in; unSuccClosed-in; binSuccClosed-in )
-open import L.Coding.CodeConstructibility {ℓ}
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
+open import V.Coding {ℓ} Ω♯r using ( pr )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_ )
+open import L.Coding.Closure {ℓ} Ω♯r
+  using ( closedAt; closedAt-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
+open import L.Coding.CodeConstructibility {ℓ} Ω♯r
   using ( closure; closureL; closure-inv; byTag; Concl; key )
 ```
 
 <!--en-->
-A recursion over formula codes needs an index set containing the immediate
-subformula keys required by each constructor. This chapter proves the seven
-object-language closure conditions first for any set with the `Peel` property,
-then for the actual subformula closure of a formula.
+## The demand of the seven constructors
+
+A recursion over formula codes needs a set of keys that contains, together with each key, the keys of the immediate subformulas that its constructor demands. A key has the shape `pr ar (pr (# k) p)`{.Agda}: an arity `ar`{.Agda}, a tag `k`{.Agda} and a payload `p`{.Agda}, and the tag decides what is demanded. The bounded formula `closedAt`{.Agda} states the demand inside `L` as seven conjuncts, one for each constructor that has subformulas. For the three binary connectives (tags 2, 3 and 4) the payload is the pair of the two subformula codes, and the two keys `pr ar a`{.Agda} and `pr ar b`{.Agda} are demanded at the same arity. For the two quantifiers (tags 6 and 7) the payload is the code of the body, which has one more variable, so `pr (sucV ar) p`{.Agda} is demanded. For the two bounded quantifiers (tags 8 and 9) the payload pairs a term code with the body, and only the key `pr (sucV ar) b`{.Agda} of the body `b`{.Agda} is demanded.
+
+The closure of a formula was built to meet this demand. We first isolate what the proof uses about the set, which is the property `Peel`{.Agda}, and prove all seven conjuncts for any set that has it. The closure is then the instance supplied by `closure-inv`{.Agda}.
 <!--zh-->
-公式编码上的递归需要一个索引集，其中包含每个构造子所要求的直接子公式键。本章先对任意具有 `Peel` 性质的集合证明七条对象语言闭包条件，再把结果用于公式的实际子公式闭包。
+## 七个构造子的要求
+
+对公式码的递归需要一个键集：集合中每个键，连同其构造子所要求的直接子公式的键，也在其中。键的形状是 `pr ar (pr (# k) p)`{.Agda}，由元数 `ar`{.Agda}、标签 `k`{.Agda} 和载荷 `p`{.Agda} 组成，标签决定所要求的内容。有界公式 `closedAt`{.Agda} 在 `L` 内部把这一要求写成七个合取项，每个有子公式的构造子各占一项。对三个二元联结词 (标签 2、3、4)，载荷是两个子公式的码之对，要求同一元数下的两个键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。对两个量词 (标签 6 和 7)，载荷是量词体的码，量词体多一个变元，所以要求 `pr (sucV ar) p`{.Agda}。对两个有界量词 (标签 8 和 9)，载荷把一个词项的码与量词体配成对，只要求量词体 `b`{.Agda} 的键 `pr (sucV ar) b`{.Agda}。
+
+公式的闭包正是为满足这一要求而构造的。我们先分离出证明对集合所用到的性质，即 `Peel`{.Agda}，并对任何具有该性质的集合证明七个合取项；闭包则是由 `closure-inv`{.Agda} 提供的实例。
 <!--ja-->
-論理式コード上の再帰には、各構成子が要求する直接の部分式の鍵を含む添字集合が必要である。本章では、まず `Peel` 性をもつ任意の集合について対象言語の七つの閉包条件を証明し、次に論理式の実際の部分式閉包へ適用する。
+## 七つの構成子の要求
+
+論理式の符号に関する再帰には、鍵の集合であって、各鍵とともに、その構成子が要求する直接の部分式の鍵も含むものが必要である。鍵は `pr ar (pr (# k) p)`{.Agda} の形をしており、アリティ `ar`{.Agda}、タグ `k`{.Agda}、ペイロード `p`{.Agda} からなる。何が要求されるかはタグが決める。有界な論理式 `closedAt`{.Agda} は、この要求を `L` の内部で七つの連言肢として述べる。部分式をもつ構成子ごとに一つずつある。三つの二項結合子 (タグ 2、3、4) ではペイロードが二つの部分式の符号の対であり、同じアリティの二つの鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} が要求される。二つの量化子 (タグ 6 と 7) ではペイロードが本体の符号で、本体は変数が一つ多いので、`pr (sucV ar) p`{.Agda} が要求される。二つの有界量化子 (タグ 8 と 9) ではペイロードが項の符号と本体の対であり、本体 `b`{.Agda} の鍵 `pr (sucV ar) b`{.Agda} だけが要求される。
+
+論理式の閉包はこの要求を満たすように作られている。まず、証明が集合について用いる性質 `Peel`{.Agda} を取り出し、それをもつ任意の集合について七つの連言肢を証明する。閉包は、`closure-inv`{.Agda} が与えるその例である。
 <!--/-->
 
 <!--en-->
-The proof is short because the two halves it needs were built to meet here. An
-element of the closure is the key of a formula, and it brings a closure of its
-own that sits inside; a key of a given constructor shape has known subkeys, and
-which ones is computed from the shape's tag. So each of the seven clauses is the
-same four moves: take the element apart, read its tag, ask what that tag demands,
-and hand back what the formula's own closure already contains.
+Membership in the hierarchy is written `_∈ᵗ_`{.Agda}, and the connectives on null propositions come from `Connectives`{.Agda}. The type `S`{.Agda} is the carrier of the constructible universe: a set of the hierarchy together with a proof that it is constructible. Satisfaction in `L` is written `_⊨_`{.Agda}, the shared reading of formulas inside the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-证明之所以短，是因为它所需的两个部分本就是为在此处结合而构造的。闭包的元素是某条公式的键，而该公式自身带有含于其中的闭包；给定构造子形状的键有已知的诸子键，具体是哪几个由该形状的标签算出。故七条子句里的每一条都是同样四步：把元素拆开、读出它的标签、由该标签确定需要什么，再给出该公式自己的闭包早已含有的那些键。
+[层级]{.term-ref #hierarchy}中的成员关系记作 `_∈ᵗ_`{.Agda}，零化命题上的联结词来自 `Connectives`{.Agda}。类型 `S`{.Agda} 是可构造宇宙的载体：[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证明。`L` 中的满足关系记作 `_⊨_`{.Agda}，它是从 `L.Constructible`{.Agda} 导入的、各章共用的在可构造宇宙内部读取公式的方式。
+<!--ja-->
+階層の所属関係は `_∈ᵗ_`{.Agda} と書き、零化命題上の結合子は `Connectives`{.Agda} から来る。型 `S`{.Agda} は構成可能宇宙の台であり、階層の集合とその構成可能性の証明の組である。`L` での充足関係は `_⊨_`{.Agda} と書く。これは `L.Constructible`{.Agda} から取り込む、各章が共有する、構成可能宇宙の内部で論理式を読む方法である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( V; _∈_ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions using ( module InfinitySet )
-open InfinitySet using ( #_; sucV )
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open Connectives {ℓ}
 
-open hPropView 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
+open ZFStructure 𝒮ʟ using ( S )
 ```
 
 <!--en-->
-## The closure as a model element
+## The closure as an element of the model
+
+Fix a type `K`{.Agda} of constants and an interpretation `f`{.Agda} of the constants as sets of the hierarchy, each of which is constructible by `h`{.Agda}. Formulas then carry constants from `K`{.Agda}, and both the keys `key`{.Agda} and the closures `closure`{.Agda} are computed from `f`{.Agda} and `h`{.Agda}.
 <!--zh-->
 ## 作为模型元素的闭包
+
+固定一个常元的类型 `K`{.Agda}，以及把常元解释为[层级]{.term-ref #hierarchy}中集合的 `f`{.Agda}；`h`{.Agda} 保证每个解释都是可构造的。公式于是携带取自 `K`{.Agda} 的常元，键 `key`{.Agda} 与闭包 `closure`{.Agda} 都由 `f`{.Agda} 和 `h`{.Agda} 算出。
 <!--ja-->
 ## モデルの要素としての閉包
-<!--/-->
 
-<!--en-->
-`clo φ` packages the externally constructed set `closure f h φ` with its
-constructibility proof, making it an element of `L` against which `closedAt` can
-be evaluated.
-<!--zh-->
-`clo φ` 把外部构造的集合 `closure f h φ` 与其可构造性证明封装起来，使其成为 `L` 的元素，因而可以在它上面求值 `closedAt`。
-<!--ja-->
-`clo φ` は外側で構成した集合 `closure f h φ` とその構成可能性の証明を組み合わせ、`closedAt` を評価できる `L` の要素にする。
+定数の型 `K`{.Agda} と、定数を階層の集合として解釈する `f`{.Agda} を固定する。`h`{.Agda} によって、その解釈はどれも構成可能である。論理式は `K`{.Agda} の定数をもち、鍵 `key`{.Agda} と閉包 `closure`{.Agda} はどちらも `f`{.Agda} と `h`{.Agda} から計算される。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {K : Type ℓ} (f : K → V ℓ) (h : (k : K) → ⟨ isL (f k) ⟩) where
+module _ {K : Type ℓ} (f : K → V♯) (h : (k : K) → ⟨ isL (f k) ⟩) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+The private abbreviation `Cl`{.Agda} is the closure at the fixed `f`{.Agda} and `h`{.Agda}, and only shortens the statements below.
+<!--zh-->
+私有的缩写 `Cl`{.Agda} 是在固定的 `f`{.Agda} 与 `h`{.Agda} 下的闭包，只是缩短下面的陈述。
+<!--ja-->
+非公開の略記 `Cl`{.Agda} は、固定した `f`{.Agda} と `h`{.Agda} での閉包であり、以下の記述を短くするだけである。
+<!--/-->
+
 ```agda
   private
-    Cl : ∀ {n} → Formula K n → V ℓ
+    Cl : ∀ {n} → Formula K n → V♯
     Cl = closure f h
+```
 
+<!--en-->
+**Definition** (`clo`{.Agda}) The closure `closure f h φ`{.Agda} of a formula `φ`{.Agda} is a set of the hierarchy, and `closureL f h φ`{.Agda} shows that it is constructible. Paired together they form an element of `S`{.Agda}, which is what `closedAt`{.Agda} can be evaluated against inside `L`.
+<!--zh-->
+**定义** (`clo`{.Agda}) 公式 `φ`{.Agda} 的闭包 `closure f h φ`{.Agda} 是[层级]{.term-ref #hierarchy}中的一个集合，`closureL f h φ`{.Agda} 说明它可构造。二者配成对，就是 `S`{.Agda} 的一个元素，`closedAt`{.Agda} 正是在 `L` 内部对这样的元素求值。
+<!--ja-->
+**定義** (`clo`{.Agda}) 論理式 `φ`{.Agda} の閉包 `closure f h φ`{.Agda} は階層の集合であり、`closureL f h φ`{.Agda} がその構成可能性を示す。二つを組にすると `S`{.Agda} の要素になり、`closedAt`{.Agda} は `L` の内部でこの要素について評価される。
+<!--/-->
+
+```agda
   clo : ∀ {n} → Formula K n → S
   clo φ = closure f h φ , closureL f h φ
 ```
 
 <!--en-->
-## Recovering subformula keys
-<!--zh-->
-## 恢复子公式键
-<!--ja-->
-## 部分式の鍵を復元する
-<!--/-->
+## Peeling a set into keys
 
-<!--en-->
-`Peel C` says that every member of `C` is the key of a formula whose own closure
-is contained in `C`. This is exactly the information needed to recover the
-immediate subformula keys demanded by a constructor tag.
-<!--zh-->
-`Peel C` 表示 `C` 的每个元素都是某个公式的键，而且该公式自身的闭包包含于 `C`。这恰是根据构造子标签恢复所需直接子公式键的信息。
-<!--ja-->
-`Peel C` は、`C` の各要素がある論理式の鍵であり、その論理式自身の閉包が `C` に含まれることを表す。これは構成子のタグが要求する直接の部分式の鍵を復元するために必要な情報そのものである。
-<!--/-->
+A member of the closure is the key of some subformula, and the closure of that subformula is contained in the closure we started from. This is information the closure carries because it was assembled from subformulas, and it is all that the seven conjuncts use. We name it as a property of an arbitrary set of the hierarchy.
 
-<!--en-->
-Stating it separately is not tidiness. A later chapter cuts a set of codes out of
-a stage and has to prove the same closedness for it, and that set is not a
-closure of anything; what it has instead is a characterization of its members as
-keys, and `Peel`{.Agda} is what a characterization turns into. So the seven
-clauses are proved once, for any set that peels, and the closure is the first of
-the two instances rather than the subject.
+**Definition** (`Peel`{.Agda}) A set `C`{.Agda} peels when every member `x`{.Agda} of `C`{.Agda} is the key `key f h ψ`{.Agda} of some formula `ψ`{.Agda}, of some arity `m`{.Agda}, whose own closure `Cl ψ`{.Agda} lies inside `C`{.Agda}. The formula is given by a [sheaf existential]{.term-ref #sheaf-existential}, so `Peel`{.Agda} promises that it exists without choosing it.
 <!--zh-->
-把它单独陈述出来不是为了整洁。后面有一章从一层里切出一个码集，须为它证同一条封闭性，而那个集合不是任何东西的闭包；它手上有的是「其诸元素即诸键」这条刻画，而 `Peel`{.Agda} 正是一条刻画所化成的东西。故七条子句只证一次，对任何可剥开的集合成立，而闭包是那两个实例中的头一个，不是主角。
+## 把集合剥离为键
+
+闭包的每个元素都是某个子公式的键，而该子公式的闭包包含在我们出发的那个闭包之中。闭包携带这一信息，是因为它由子公式汇集而成；七个合取项用到的也只有这一点。我们把它命名为任意[层级]{.term-ref #hierarchy}集合的一条性质。
+
+**定义** (`Peel`{.Agda}) 集合 `C`{.Agda} 称为可剥离的，若 `C`{.Agda} 的每个元素 `x`{.Agda} 都是某个公式 `ψ`{.Agda} (某个元数 `m`{.Agda} 的) 的键 `key f h ψ`{.Agda}，并且 `ψ`{.Agda} 自己的闭包 `Cl ψ`{.Agda} 落在 `C`{.Agda} 之内。这个公式由[层化存在量化]{.term-ref #sheaf-existential}给出，所以 `Peel`{.Agda} 只断言它存在，而不选定它。
+<!--ja-->
+## 集合を鍵へと剥がす
+
+閉包の要素はどれもある部分式の鍵であり、その部分式の閉包は出発点の閉包に含まれる。閉包は部分式から組み立てられているので、この情報を担っており、七つの連言肢が用いるのもこれだけである。これを、階層の任意の集合がもつ性質として名づける。
+
+**定義** (`Peel`{.Agda}) 集合 `C`{.Agda} が剥がせるとは、`C`{.Agda} のどの要素 `x`{.Agda} も、あるアリティ `m`{.Agda} のある論理式 `ψ`{.Agda} の鍵 `key f h ψ`{.Agda} であり、`ψ`{.Agda} 自身の閉包 `Cl ψ`{.Agda} が `C`{.Agda} に含まれることである。論理式は[層化存在量化]{.term-ref #sheaf-existential}で与えられるので、`Peel`{.Agda} はその存在を述べるだけで、論理式を選びはしない。
 <!--/-->
 
 ```agda
-  Peel : V ℓ → Type (ℓ-suc ℓ)
-  Peel C = (x : V ℓ) → ⟨ x ∈ C ⟩
+  Peel : V♯ → Type (ℓ-suc ℓ)
+  Peel C = (x : V♯) → x ∈ᵗ C
          → ∥ (Σ[ m ∶ ℕ ] Σ[ ψ ∶ Formula K m ]
-               ((x ≡ key f h ψ) × ((z : V ℓ) → ⟨ z ∈ Cl ψ ⟩ → ⟨ z ∈ C ⟩))) ∥₁
+               ((x ≡ key f h ψ) × ((z : V♯) → z ∈ᵗ Cl ψ → z ∈ᵗ C))) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-## The seven closure conditions
-<!--zh-->
-## 七条闭包子句
-<!--ja-->
-## 七つの閉包節
-<!--/-->
+## The seven conjuncts for a peeling set
 
-<!--en-->
-The helpers `same`, `one`, `up`, and `sndUp` turn a peeled formula key into the
-subkeys required by binary, unary, arity-raising, and bounded-quantifier
-constructors. Their seven tag instances prove the seven closure conditions.
+Fix an element `D`{.Agda} of `S`{.Agda} and a proof `peel`{.Agda} that its underlying set peels. Everything below is stated for this pair.
 <!--zh-->
-辅助构造 `same`、`one`、`up` 与 `sndUp` 把剥出的公式键转成二元、一元、提升元数及有界量词构造子所需的子键；它们在七个标签上的实例证明七条闭包条件。
-<!--ja-->
-補助構成 `same`、`one`、`up`、`sndUp` は、取り出した論理式の鍵を、二項、単項、アリティを増やす構成子、有界量化子が要求する部分鍵へ変換する。七つのタグへの適用が七つの閉包条件を証明する。
-<!--/-->
+## 可剥离集合的七个合取项
 
-<!--en-->
-The truncation that peeling returns is eliminated straight away, which is allowed
-because what is being produced is a membership, or a pair of them, and membership
-is a proposition.
-<!--zh-->
-剥开所返回的那个截断当场消掉，这是允许的，因为要产出的是一条成员关系、或一对成员关系，而成员关系是命题。
+固定 `S`{.Agda} 的一个元素 `D`{.Agda}，以及它的[底层]{.gloss}集合可剥离的证明 `peel`{.Agda}。下面的一切都对这一对给出。
+<!--ja-->
+## 剥がせる集合についての七つの連言肢
+
+`S`{.Agda} の要素 `D`{.Agda} と、その基礎の集合が剥がせることの証明 `peel`{.Agda} を固定する。以下はすべてこの組について述べる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -176,133 +174,212 @@ is a proposition.
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda}, since the helpers speak about its members.
+<!--zh-->
+在私有块中，我们把 `D`{.Agda} 的[底层]{.gloss}集合记作 `C`{.Agda}，因为下面的辅助引理谈论的是它的元素。
+<!--ja-->
+非公開のブロックの中で、`D`{.Agda} の基礎の集合を `C`{.Agda} と書く。以下の補助補題はその要素について述べるからである。
+<!--/-->
+
 ```agda
     private
-      C : V ℓ
+      C : V♯
       C = D .fst
+```
 
-      viaKey : (k : ℕ) (c : S) (ar p : V ℓ)
-             → ⟨ c .fst ∈ C ⟩ → c .fst ≡ pr ar (pr (# k) p)
-             → (T : Type (ℓ-suc ℓ)) → isProp T
-             → (Concl f h C k ar p → T) → T
-      viaKey k c ar p c∈ sh T pT g = rec₁ pT
-        (λ { (m , ψ , q , incl) →
-          g (byTag f h C ψ k ar p incl (sym q ∙ sh)) })
+<!--en-->
+**Lemma** (`viaKey`{.Agda}) Suppose a member `c`{.Agda} of `C`{.Agda} is a key of the form `pr ar (pr (# k) p)`{.Agda}. Then any null proposition `Q`{.Agda} holds as soon as it follows from the demand `Concl f h C k ar p`{.Agda} that the tag `k`{.Agda} makes of `C`{.Agda}.
+<!--zh-->
+**引理** (`viaKey`{.Agda}) 设 `C`{.Agda} 的元素 `c`{.Agda} 是形如 `pr ar (pr (# k) p)`{.Agda} 的键。那么只要零化命题 `Q`{.Agda} 能从标签 `k`{.Agda} 对 `C`{.Agda} 提出的要求 `Concl f h C k ar p`{.Agda} 推出，`Q`{.Agda} 就成立。
+<!--ja-->
+**補題** (`viaKey`{.Agda}) `C`{.Agda} の要素 `c`{.Agda} が `pr ar (pr (# k) p)`{.Agda} の形の鍵であるとする。このとき、タグ `k`{.Agda} が `C`{.Agda} に課す要求 `Concl f h C k ar p`{.Agda} から零化命題 `Q`{.Agda} が従うなら、`Q`{.Agda} が成り立つ。
+<!--/-->
+
+```agda
+      viaKey : (k : ℕ) (c : S) (ar p : V♯)
+             → c .fst ∈ᵗ C → c .fst ≡ pr ar (pr (# k) p)
+             → (Q : Ω♯⁺ ℓ)
+             → (Concl f h C k ar p → ⟨ Q ⟩♯) → ⟨ Q ⟩♯
+```
+
+<!--en-->
+**Proof** Peeling the set of `c`{.Agda} gives a formula `ψ`{.Agda} with `c .fst ≡ key f h ψ`{.Agda} and with the closure of `ψ`{.Agda} inside `C`{.Agda}. The goal `⟨ Q ⟩♯`{.Agda} is null, so `recΩ`{.Agda} eliminates the sheaf existential. Then `byTag`{.Agda} turns the equation `key f h ψ ≡ pr ar (pr (# k) p)`{.Agda} and the inclusion into the demand `Concl f h C k ar p`{.Agda}, and the hypothesis `g`{.Agda} concludes.
+<!--zh-->
+**证明** 对 `c`{.Agda} 的集合作剥离，得到一个公式 `ψ`{.Agda}，使 `c .fst ≡ key f h ψ`{.Agda}，并且 `ψ`{.Agda} 的闭包落在 `C`{.Agda} 之内。目标 `⟨ Q ⟩♯`{.Agda} 是零化的，所以 `recΩ`{.Agda} 可以消去层化存在量化。随后 `byTag`{.Agda} 把等式 `key f h ψ ≡ pr ar (pr (# k) p)`{.Agda} 与这个包含关系变成要求 `Concl f h C k ar p`{.Agda}，由假设 `g`{.Agda} 得出结论。
+<!--ja-->
+**証明** `c`{.Agda} の集合を剥がすと、`c .fst ≡ key f h ψ`{.Agda} であり `ψ`{.Agda} の閉包が `C`{.Agda} に含まれるような論理式 `ψ`{.Agda} が得られる。ゴール `⟨ Q ⟩♯`{.Agda} は零化命題なので、`recΩ`{.Agda} が層化存在量化を除去する。次に `byTag`{.Agda} が等式 `key f h ψ ≡ pr ar (pr (# k) p)`{.Agda} と包含関係を要求 `Concl f h C k ar p`{.Agda} に変え、仮定 `g`{.Agda} が結論を与える。
+<!--/-->
+
+```agda
+      viaKey k c ar p c∈ sh Q g = recΩ Q
+        (λ t → g (byTag f h C (t .snd .fst) k ar p (t .snd .snd .snd) (sym (t .snd .snd .fst) ∙ sh)))
         (peel (c .fst) c∈)
+```
 
+<!--en-->
+**Lemma** (`same`{.Agda}) Let `use`{.Agda} derive, from the demand that a binary tag `k`{.Agda} makes, both memberships `pr ar a`{.Agda} and `pr ar b`{.Agda} in `C`{.Agda}. Then `D`{.Agda}, as the first entry of any environment, satisfies the conjunct `binShapeAt zero k (bothSameAt zero)`{.Agda} of `closedAt`{.Agda}.
+<!--zh-->
+**引理** (`same`{.Agda}) 设 `use`{.Agda} 能从二元标签 `k`{.Agda} 提出的要求推出 `pr ar a`{.Agda} 与 `pr ar b`{.Agda} 都属于 `C`{.Agda}。那么 `D`{.Agda} 作为任意环境的第一个分量，满足 `closedAt`{.Agda} 的合取项 `binShapeAt zero k (bothSameAt zero)`{.Agda}。
+<!--ja-->
+**補題** (`same`{.Agda}) 二項のタグ `k`{.Agda} が課す要求から、`pr ar a`{.Agda} と `pr ar b`{.Agda} がともに `C`{.Agda} に属することを `use`{.Agda} が導くとする。このとき `D`{.Agda} は、任意の環境の最初の成分として、`closedAt`{.Agda} の連言肢 `binShapeAt zero k (bothSameAt zero)`{.Agda} を満たす。
+<!--/-->
+
+```agda
       same : ∀ {m} (γ : Vec S m) (k : ℕ)
-           → ((ar a b : V ℓ) → Concl f h C k ar (pr a b)
-              → ⟨ pr ar a ∈ C ⟩ × ⟨ pr ar b ∈ C ⟩)
-           → ⟨ (D ∷ γ) ⊨ binShapeAt zero k (bothSameAt zero) ⟩
+           → ((ar a b : V♯) → Concl f h C k ar (pr a b)
+              → pr ar a ∈ᵗ C × pr ar b ∈ᵗ C)
+           → ⟨ (D ∷ γ) ⊨ binShapeAt zero k (bothSameAt zero) ⟩♯
+```
+
+<!--en-->
+**Proof** The lemma `binSameClosed-in`{.Agda} reduces the conjunct to a statement about each member `c`{.Agda} of `C`{.Agda} whose set has the form `pr ar (pr (# k) (pr a b))`{.Agda}. For such a `c`{.Agda} the goal is the conjunction of the two memberships, a null proposition, so `viaKey`{.Agda} applies with `use`{.Agda} as the continuation.
+<!--zh-->
+**证明** 引理 `binSameClosed-in`{.Agda} 把这个合取项归约为关于 `C`{.Agda} 的每个元素 `c`{.Agda} 的陈述，其中 `c`{.Agda} 的集合形如 `pr ar (pr (# k) (pr a b))`{.Agda}。对这样的 `c`{.Agda}，目标是两个成员关系的合取，它是零化命题，所以可以用 `use`{.Agda} 作为后续，应用 `viaKey`{.Agda}。
+<!--ja-->
+**証明** 補題 `binSameClosed-in`{.Agda} は、この連言肢を `C`{.Agda} の各要素 `c`{.Agda} についての主張へ還元する。ここで `c`{.Agda} の集合は `pr ar (pr (# k) (pr a b))`{.Agda} の形である。そのような `c`{.Agda} についてゴールは二つの所属の連言であり、零化命題なので、`use`{.Agda} を継続として `viaKey`{.Agda} が適用できる。
+<!--/-->
+
+```agda
       same γ k use = binSameClosed-in zero k (D ∷ γ)
         (λ c ar a b c∈ sh →
-          viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh _
-            (isProp× ((pr (ar .fst) (a .fst) ∈ C) .snd)
-                     ((pr (ar .fst) (b .fst) ∈ C) .snd))
-            (use (ar .fst) (a .fst) (b .fst)))
-
-      one : ∀ {m} (γ : Vec S m) (k : ℕ)
-          → ((ar a : V ℓ) → Concl f h C k ar a → ⟨ pr ar a ∈ C ⟩)
-          → ⟨ (D ∷ γ) ⊨ unShapeAt zero k (oneSameAt zero) ⟩
-      one γ k use = unSameClosed-in zero k (D ∷ γ)
-        (λ c ar a c∈ sh →
-          viaKey k c (ar .fst) (a .fst) c∈ sh _
-            ((pr (ar .fst) (a .fst) ∈ C) .snd) (use (ar .fst) (a .fst)))
-
-      up : ∀ {m} (γ : Vec S m) (k : ℕ)
-         → ((ar a : V ℓ) → Concl f h C k ar a → ⟨ pr (sucV ar) a ∈ C ⟩)
-         → ⟨ (D ∷ γ) ⊨ unShapeAt zero k (oneSuccAt zero) ⟩
-      up γ k use = unSuccClosed-in zero k (D ∷ γ)
-        (λ c ar a c∈ sh →
-          viaKey k c (ar .fst) (a .fst) c∈ sh _
-            ((pr (sucV (ar .fst)) (a .fst) ∈ C) .snd) (use (ar .fst) (a .fst)))
-
-      sndUp : ∀ {m} (γ : Vec S m) (k : ℕ)
-            → ((ar a b : V ℓ) → Concl f h C k ar (pr a b)
-               → ⟨ pr (sucV ar) b ∈ C ⟩)
-            → ⟨ (D ∷ γ) ⊨ binShapeAt zero k (succSndAt zero) ⟩
-      sndUp γ k use = binSuccClosed-in zero k (D ∷ γ)
-        (λ c ar a b c∈ sh →
-          viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh _
-            ((pr (sucV (ar .fst)) (b .fst) ∈ C) .snd)
+          viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh
+            ((pr (ar .fst) (a .fst) ∈ C) ∧̃ (pr (ar .fst) (b .fst) ∈ C))
             (use (ar .fst) (a .fst) (b .fst)))
 ```
 
 <!--en-->
-## Combining the closure conditions
+**Lemma** (`up`{.Agda}) For a quantifier tag `k`{.Agda}, let `use`{.Agda} derive `pr (sucV ar) a`{.Agda} in `C`{.Agda} from the demand. Then `D`{.Agda} satisfies the conjunct `unShapeAt zero k (oneSuccAt zero)`{.Agda}.
 <!--zh-->
-## 七条子句的合取
+**引理** (`up`{.Agda}) 对量词的标签 `k`{.Agda}，设 `use`{.Agda} 能从要求推出 `pr (sucV ar) a`{.Agda} 属于 `C`{.Agda}。那么 `D`{.Agda} 满足合取项 `unShapeAt zero k (oneSuccAt zero)`{.Agda}。
 <!--ja-->
-## 七つの節の連言
-<!--/-->
-
-<!--en-->
-`closedOf` combines the seven tag instances into the conjunction `closedAt` for
-any model element whose underlying set satisfies `Peel`; `closureClosed` supplies
-`closure-inv` to obtain the result for `clo φ`.
-<!--zh-->
-`closedOf` 把七个标签实例合成任意底层集合满足 `Peel` 的模型元素的合取 `closedAt`；`closureClosed` 提供 `closure-inv`，得到 `clo φ` 的结论。
-<!--ja-->
-`closedOf` は七つのタグの適用を、台となる集合が `Peel` を満たす任意のモデル要素についての連言 `closedAt` にまとめる。`closureClosed` は `closure-inv` を渡して `clo φ` に対する結果を得る。
-<!--/-->
-
-<!--en-->
-`closureClosed`{.Agda} is then the instance at a closure, and its peeling is
-`closure-inv`{.Agda} unchanged: the two statements are the same type, because
-`Peel`{.Agda} was read off that lemma's conclusion.
-<!--zh-->
-`closureClosed`{.Agda} 于是就是落在闭包处的那个实例，而它的剥开就是原样的 `closure-inv`{.Agda}：两条陈述是同一个类型，因为 `Peel`{.Agda} 本就是照着那条引理的结论读出来的。
+**補題** (`up`{.Agda}) 量化子のタグ `k`{.Agda} について、要求から `pr (sucV ar) a`{.Agda} が `C`{.Agda} に属することを `use`{.Agda} が導くとする。このとき `D`{.Agda} は連言肢 `unShapeAt zero k (oneSuccAt zero)`{.Agda} を満たす。
 <!--/-->
 
 ```agda
-    closedOf : ∀ {m} (γ : Vec S m) → ⟨ (D ∷ γ) ⊨ closedAt zero ⟩
-    closedOf γ =
-        same γ 2 (λ _ a b r → r a b refl)
+      up : ∀ {m} (γ : Vec S m) (k : ℕ)
+         → ((ar a : V♯) → Concl f h C k ar a → pr (sucV ar) a ∈ᵗ C)
+         → ⟨ (D ∷ γ) ⊨ unShapeAt zero k (oneSuccAt zero) ⟩♯
+```
+
+<!--en-->
+**Proof** The argument is the one for `same`{.Agda} with `unSuccClosed-in`{.Agda} in place of `binSameClosed-in`{.Agda}. The goal is the single membership of `pr (sucV (ar .fst)) (a .fst)`{.Agda} in `C`{.Agda}, and `viaKey`{.Agda} reduces it to `use`{.Agda}.
+<!--zh-->
+**证明** 论证与 `same`{.Agda} 相同，只是用 `unSuccClosed-in`{.Agda} 代替 `binSameClosed-in`{.Agda}。目标是 `pr (sucV (ar .fst)) (a .fst)`{.Agda} 属于 `C`{.Agda} 这一个成员关系，`viaKey`{.Agda} 把它归约为 `use`{.Agda}。
+<!--ja-->
+**証明** 議論は `same`{.Agda} と同じで、`binSameClosed-in`{.Agda} の代わりに `unSuccClosed-in`{.Agda} を用いる。ゴールは `pr (sucV (ar .fst)) (a .fst)`{.Agda} が `C`{.Agda} に属するという単一の所属であり、`viaKey`{.Agda} がそれを `use`{.Agda} へ還元する。
+<!--/-->
+
+```agda
+      up γ k use = unSuccClosed-in zero k (D ∷ γ)
+        (λ c ar a c∈ sh →
+          viaKey k c (ar .fst) (a .fst) c∈ sh
+            (pr (sucV (ar .fst)) (a .fst) ∈ C) (use (ar .fst) (a .fst)))
+```
+
+<!--en-->
+**Lemma** (`sndUp`{.Agda}) For a bounded quantifier tag `k`{.Agda}, let `use`{.Agda} derive `pr (sucV ar) b`{.Agda} in `C`{.Agda} from the demand, where the payload is `pr a b`{.Agda}. Then `D`{.Agda} satisfies the conjunct `binShapeAt zero k (succSndAt zero)`{.Agda}.
+<!--zh-->
+**引理** (`sndUp`{.Agda}) 对有界量词的标签 `k`{.Agda}，设 `use`{.Agda} 能从要求推出 `pr (sucV ar) b`{.Agda} 属于 `C`{.Agda}，其中载荷是 `pr a b`{.Agda}。那么 `D`{.Agda} 满足合取项 `binShapeAt zero k (succSndAt zero)`{.Agda}。
+<!--ja-->
+**補題** (`sndUp`{.Agda}) 有界量化子のタグ `k`{.Agda} について、ペイロードが `pr a b`{.Agda} であるとき、要求から `pr (sucV ar) b`{.Agda} が `C`{.Agda} に属することを `use`{.Agda} が導くとする。このとき `D`{.Agda} は連言肢 `binShapeAt zero k (succSndAt zero)`{.Agda} を満たす。
+<!--/-->
+
+```agda
+      sndUp : ∀ {m} (γ : Vec S m) (k : ℕ)
+            → ((ar a b : V♯) → Concl f h C k ar (pr a b)
+               → pr (sucV ar) b ∈ᵗ C)
+            → ⟨ (D ∷ γ) ⊨ binShapeAt zero k (succSndAt zero) ⟩♯
+```
+
+<!--en-->
+**Proof** The shape is again that of `same`{.Agda}, but only the second component of the payload is used, so `binSuccClosed-in`{.Agda} replaces `binSameClosed-in`{.Agda} and the goal is the membership of `pr (sucV (ar .fst)) (b .fst)`{.Agda} in `C`{.Agda}.
+<!--zh-->
+**证明** 形状仍与 `same`{.Agda} 相同，但只用到载荷的第二分量，所以用 `binSuccClosed-in`{.Agda} 代替 `binSameClosed-in`{.Agda}，目标是 `pr (sucV (ar .fst)) (b .fst)`{.Agda} 属于 `C`{.Agda}。
+<!--ja-->
+**証明** 形は `same`{.Agda} と同じだが、ペイロードの第二成分だけを使うので、`binSameClosed-in`{.Agda} の代わりに `binSuccClosed-in`{.Agda} を用いる。ゴールは `pr (sucV (ar .fst)) (b .fst)`{.Agda} が `C`{.Agda} に属することである。
+<!--/-->
+
+```agda
+      sndUp γ k use = binSuccClosed-in zero k (D ∷ γ)
+        (λ c ar a b c∈ sh →
+          viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh
+            (pr (sucV (ar .fst)) (b .fst) ∈ C)
+            (use (ar .fst) (a .fst) (b .fst)))
+```
+
+<!--en-->
+**Lemma** (`closedOf`{.Agda}) For every environment tail `γ`{.Agda}, the entry `D`{.Agda} satisfies `closedAt zero`{.Agda}, the conjunction of the seven conjuncts.
+<!--zh-->
+**引理** (`closedOf`{.Agda}) 对每个环境尾部 `γ`{.Agda}，分量 `D`{.Agda} 满足 `closedAt zero`{.Agda}，即七个合取项之合取。
+<!--ja-->
+**補題** (`closedOf`{.Agda}) 任意の環境の残り `γ`{.Agda} について、成分 `D`{.Agda} は `closedAt zero`{.Agda}、すなわち七つの連言肢の連言を満たす。
+<!--/-->
+
+```agda
+    closedOf : ∀ {m} (γ : Vec S m) → ⟨ (D ∷ γ) ⊨ closedAt zero ⟩♯
+```
+
+<!--en-->
+**Proof** The seven conjuncts are `same`{.Agda} at the tags 2, 3 and 4, `up`{.Agda} at 6 and 7, and `sndUp`{.Agda} at 8 and 9. In each case the demand `Concl f h C k ar p`{.Agda} unfolds, for its tag, to the hypothesis that the helper expects. For the binary connectives and the bounded quantifiers it is a function of two components `u`{.Agda} and `v`{.Agda} and an equation `p ≡ pr u v`{.Agda}, and we apply it to `a`{.Agda}, `b`{.Agda} and `refl`{.Agda}. For the quantifiers it already is the wanted membership. The lemma `closedAt-in`{.Agda} turns the seven conjuncts into a satisfaction of `closedAt zero`{.Agda}.
+<!--zh-->
+**证明** 七个合取项依次是：标签 2、3、4 处的 `same`{.Agda}，标签 6、7 处的 `up`{.Agda}，标签 8、9 处的 `sndUp`{.Agda}。每一处，要求 `Concl f h C k ar p`{.Agda} 在相应标签下展开后，就是辅助引理所需的假设。对二元联结词和有界量词，它是关于两个分量 `u`{.Agda}、`v`{.Agda} 和一个等式 `p ≡ pr u v`{.Agda} 的函数，我们把它作用于 `a`{.Agda}、`b`{.Agda} 和 `refl`{.Agda}。对量词，它本身就是所要的成员关系。引理 `closedAt-in`{.Agda} 把七个合取项变成 `closedAt zero`{.Agda} 的满足。
+<!--ja-->
+**証明** 七つの連言肢は、タグ 2、3、4 での `same`{.Agda}、タグ 6、7 での `up`{.Agda}、タグ 8、9 での `sndUp`{.Agda} である。どの場合も、要求 `Concl f h C k ar p`{.Agda} はそのタグで展開すると、補助補題が必要とする仮定になる。二項結合子と有界量化子では、それは二つの成分 `u`{.Agda}、`v`{.Agda} と等式 `p ≡ pr u v`{.Agda} についての関数であり、`a`{.Agda}、`b`{.Agda}、`refl`{.Agda} に適用する。量化子では、それ自体が欲しい所属である。補題 `closedAt-in`{.Agda} が七つの連言肢を `closedAt zero`{.Agda} の充足に変える。
+<!--/-->
+
+```agda
+    closedOf γ = closedAt-in zero (D ∷ γ)
+      ( same γ 2 (λ _ a b r → r a b refl)
       , ( same γ 3 (λ _ a b r → r a b refl)
       , ( same γ 4 (λ _ a b r → r a b refl)
       , ( up γ 6 (λ _ _ r → r)
       , ( up γ 7 (λ _ _ r → r)
       , ( sndUp γ 8 (λ _ a b r → r a b refl)
-      , sndUp γ 9 (λ _ a b r → r a b refl) )))))
+      , sndUp γ 9 (λ _ a b r → r a b refl) ))))))
 ```
+
 </div>
 </details>
+
+<!--en-->
+**Theorem** (`closureClosed`{.Agda}) The closure of any formula `φ`{.Agda}, as an element of `S`{.Agda}, satisfies `closedAt zero`{.Agda} in every environment.
+<!--zh-->
+**定理** (`closureClosed`{.Agda}) 任意公式 `φ`{.Agda} 的闭包，作为 `S`{.Agda} 的元素，在每个环境中满足 `closedAt zero`{.Agda}。
+<!--ja-->
+**定理** (`closureClosed`{.Agda}) 任意の論理式 `φ`{.Agda} の閉包は、`S`{.Agda} の要素として、すべての環境で `closedAt zero`{.Agda} を満たす。
+<!--/-->
+
 ```agda
   closureClosed : ∀ {n m} (φ : Formula K n) (γ : Vec S m)
-                → ⟨ (clo φ ∷ γ) ⊨ closedAt zero ⟩
+                → ⟨ (clo φ ∷ γ) ⊨ closedAt zero ⟩♯
+```
+
+<!--en-->
+**Proof** The set `closure f h φ`{.Agda} peels by `closure-inv f h φ`{.Agda}. Indeed, for `C`{.Agda} equal to `closure f h φ`{.Agda} the definition of `Peel`{.Agda} unfolds to the conclusion of that lemma, with `key`{.Agda} and `closure`{.Agda} in place of the general `Of`{.Agda}. So `closedOf`{.Agda} applies to `clo φ`{.Agda}.
+<!--zh-->
+**证明** 集合 `closure f h φ`{.Agda} 由 `closure-inv f h φ`{.Agda} 可剥离。事实上，当 `C`{.Agda} 取 `closure f h φ`{.Agda} 时，`Peel`{.Agda} 的定义展开后就是该引理的结论，只是把一般的 `Of`{.Agda} 换成了 `key`{.Agda} 与 `closure`{.Agda}。于是 `closedOf`{.Agda} 可作用于 `clo φ`{.Agda}。
+<!--ja-->
+**証明** 集合 `closure f h φ`{.Agda} は `closure-inv f h φ`{.Agda} によって剥がせる。実際、`C`{.Agda} を `closure f h φ`{.Agda} とすると、`Peel`{.Agda} の定義は展開してこの補題の結論になる。一般の `Of`{.Agda} が `key`{.Agda} と `closure`{.Agda} に置き換わるだけである。したがって `closedOf`{.Agda} が `clo φ`{.Agda} に適用できる。
+<!--/-->
+
+```agda
   closureClosed φ γ = closedOf (clo φ) (closure-inv f h φ) γ
 ```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
+
+The lemma `closedOf`{.Agda} proves the seven conjuncts of `closedAt`{.Agda} for any set that peels, and `closureClosed`{.Agda} is the case of a closure. All seven rest on one argument: take a member apart as a key, read its tag, and let `byTag`{.Agda} return what the formula's own closure already contains. Thus the subformula closure of a formula contains, along with each of its keys, the keys of the immediate subformulas that the constructor of that key demands.
 <!--zh-->
 ## 小结
+
+引理 `closedOf`{.Agda} 对任何可剥离的集合证明 `closedAt`{.Agda} 的七个合取项，`closureClosed`{.Agda} 是闭包这一情形。这七项依据同一个论证：把元素拆成键，读出它的标签，再让 `byTag`{.Agda} 交还公式自己的闭包已经包含的内容。因此，公式的子公式闭包在包含每个键的同时，也包含该键的构造子所要求的直接子公式的键。
 <!--ja-->
 ## まとめ
-<!--/-->
 
-<!--en-->
-`closedOf`{.Agda} is the hypothesis a recursion over subcodes needs about its
-index set, discharged for any set that peels; `closureClosed`{.Agda} is that
-statement at a closure. Nothing in either is about satisfaction: the seven clauses
-say only which keys a key of a given shape brings in, and a set that peels holds
-exactly those.
-<!--zh-->
-`closedOf`{.Agda} 给出对子码递归的索引集所需的假设，并适用于任何可剥开的集合；`closureClosed`{.Agda} 则将该结论用于闭包。两者都不涉及满足关系：七条子句只说明给定形状的键会引入哪些键，而可剥开的集合恰好包含这些键。
-<!--ja-->
-任意の Peel 性を持つ集合について closedOf が部分式閉包条件を証明し、closureClosed がそれを論理式の実際の閉包に適用する。内容は満足関係の値ではなく、各コード形が要求する部分鍵の包含である。
-<!--/-->
-
-<!--en-->
-What it cost is worth recording, because the same shape is what the satisfaction
-instance will pay. Four readers, seven lines of instantiation, and one lemma per
-reader; the content is in `byTag`{.Agda} one chapter earlier, where the ten
-constructors were matched against the seven demands once and for all rather than
-ten times seven. `byTag`{.Agda} was already written against an arbitrary target
-set, which is why generality here is free: the closure was never the subject, only
-the first thing handed in.
-<!--zh-->
-它的代价值得记下，因为满足关系那个实例要付的是同样的形状。四个读式、七行实例化、每个读式一条引理；内容在早一章的 `byTag`{.Agda} 里，那里把十个构造子与七项要求一次性对上，而不是对上十乘七次。`byTag`{.Agda} 本就是对着任意目标集写的，这正是此处的一般性免费的原因：闭包从来不是主角，只是头一个被递进来的东西。
+補題 `closedOf`{.Agda} は、剥がせる任意の集合について `closedAt`{.Agda} の七つの連言肢を証明し、`closureClosed`{.Agda} は閉包の場合である。七つはどれも同じ議論に基づく。要素を鍵として分解し、そのタグを読み、論理式自身の閉包がすでに含むものを `byTag`{.Agda} に返してもらう。したがって、論理式の部分式の閉包は、各鍵とともに、その鍵の構成子が要求する直接の部分式の鍵も含む。
 <!--/-->

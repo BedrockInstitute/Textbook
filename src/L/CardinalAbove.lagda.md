@@ -12,554 +12,503 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Classical using ( LEM; lowerLEM )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-The argument is parameterized by excluded middle one universe level above the sets under discussion. Later, the same assumption will be lowered to decide a small proposition when the Hartogs relation is encoded by Booleans. No choice principle is assumed.
+This chapter proves that above every infinite cardinal of the constructible universe that is an ordinal there is a larger one that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+
+No choice principle is available, so a set need not be well-ordered, and a larger cardinal cannot be found by well-ordering a power set. Hartogs' construction works for every set. It collects the transitive well-founded relations on the presentation of the set, collapses each of them to an ordinal, and bounds all the collapses by one ordinal. If that ordinal injected into the set, the injection would pull its membership relation back to one of the collected relations, and the bound would contain itself.
 <!--zh-->
-本论证以高于所讨论集合一个宇宙层级的排中律为参数。稍后会把同一假设降到较低层级，用来判定一个小命题，并将 Hartogs 关系编码为布尔值。这里不假设选择公理。
+本章证明：在可构造宇宙中，任何作为序数的无穷基数之上，都有一个更大的、同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+
+没有选择原理可用，集合不一定能被良序化，所以不能靠给幂集配上良序来找到更大的基数。Hartogs 的构造对每个集合都有效。它收集集合的呈现上的传递良基关系，把每个关系塌缩成序数，再取一个序数作为所有塌缩的上界。若这个序数能单射到该集合中，这个单射就会把它的成员关系拉回成被收集的某个关系，于是这个界会属于它自己。
 <!--ja-->
-この議論は、対象となる集合より一つ高い宇宙レベルの排中律を引数に取る。後で同じ仮定を低いレベルへ移し、小さな命題を判定して Hartogs の関係をブール値で符号化する。選択公理は仮定しない。
+本章は、構成可能宇宙において、順序数である任意の無限基数の上に、同じく順序数であるより大きい基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+
+選択原理は使えないので、集合が整列可能とは限らず、冪集合を整列して大きい基数を見つけることはできない。Hartogs の構成はすべての集合に対して働く。集合の提示の上の推移的で整礎な関係を集め、それぞれを順序数に崩壊させ、すべての崩壊の上界として一つの順序数をとる。その順序数が集合へ単射に入るなら、その単射は帰属関係を、集められた関係の一つへ引き戻し、上界は自分自身に属することになる。
 <!--/-->
 
 ```agda
-module L.CardinalAbove {ℓ : Level} (lem : LEM (ℓ-suc ℓ)) where
+module L.CardinalAbove {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import FOL.ZFStructure using ( module hPropView )
-open import V.Hierarchy {ℓ} using ( 𝒮ᵥ; ∈-irrefl; regularityV )
-open import V.Presentation {ℓ} using ( member; fiber; ↪-inj )
-open import V.Model {ℓ} using ( self∈sucV )
-open import L.Constructible {ℓ}
-  using ( 𝒮ʟ; IsOrd; Lset→isL; isTransV; isPropIsTransV )
-open import L.Ordinal {ℓ} using ( mem-ord; suc-ord; boundingOrd )
-open import L.Ordinal.Stages {ℓ} lem using ( ord∈Lset-suc )
-open import L.Ordinal.Linear {ℓ} lem using ( Tri; ord-tri )
-open import L.Cardinal {ℓ} lem using ( IsCardinalL; _↪_ )
-open import L.CantorBernstein {ℓ} lem using ( readL )
-open import L.Mostowski {ℓ} using ( module Mostowski )
+open import Base.DoubleNegationSheaf
+  using ( isNull; isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
+        ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+open import Base.Resizing using ( module Encoding )
+open import Base.InternalLEM using ( hasSize; ∥∥♯-small )
+open import Base.SheafAccessibility using ( module Sheafified )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import V.Hierarchy {ℓ}
+  using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
+open import V.Presentation {ℓ} Ω♯r
+  using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫; isSheaf⟪⟫ )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; ω; separateˢ; separateˢ→; separateˢ← )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; boundingOrd )
+open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
+open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; _↪_ )
+open import L.CantorBernstein {ℓ} Ω♯r using ( readL )
+open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
 ```
 
 <!--en-->
+## Ambient cardinals
 
-Given an infinite cardinal of `L`, this chapter constructs a strictly larger cardinal, represented by an ordinal of `L`. The construction builds one explicit candidate above the given cardinal; it does not select the least such candidate, which is the task of the later assembly.
+The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}, and the constructible universe carries `𝒮ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}.
 <!--zh-->
+## 环境中的基数
 
-给定 `L` 中的一个无限基数，本章构造一个严格更大的基数，并由 `L` 中的序数表示。该构造只给出给定基数之上的一个显式候选；并不选取最小候选，那是后续装配工作的任务。
+本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。
 <!--ja-->
+## 周囲の階層の基数
 
-`L` の無限基数が与えられたとき、この章は真に大きい基数を構成し、それを `L` の順序数で表す。構成は、与えられた基数より上の一つの明示的な候補を作るだけで、最小の候補を選ぶのは後の組み立ての仕事である。
-<!--/-->
-
-<!--en-->
-The base library is opened, and excluded middle is received at the raised level and also lowered to the inner level, where a Bool-valued relation will be decided by it.
-<!--zh-->
-打开基础库，并在抬升层级取得排中律，再把它降到内层。后文有一条布尔值关系需要由它判定。
-<!--ja-->
-基礎ライブラリを開き、上げられたレベルで排中律を受け取り、さらに内側のレベルへ降ろす。後で、ブール値の関係をこれで判定するためである。
-<!--/-->
-
-
-
-<!--en-->
-Two properties of the ambient cumulative hierarchy drive the later contradictions. Membership is well-founded, and no set is a member of itself. A presentation supplies indices for a set's members, while `self∈sucV` places a set in its ordinal successor.
-<!--zh-->
-环境累积层级的两条性质推动后面的反证：成员关系是良基的，而且集合不属于自身。呈现为集合的元素提供索引，而 `self∈sucV` 把集合放入它的序数后继。
-<!--ja-->
-周囲の累積階層における二つの性質が、後の背理法を支える。所属は整礎的であり、どの集合も自分自身には属しない。提示は集合の要素に添字を与え、`self∈sucV` は集合をその順序数としての後続に入れる。
-<!--/-->
-
-<!--en-->
-The constructible side supplies its carrier, transitive constructibility, the ordinal predicate, the stage reading of constructible sets, ordinal facts, and the internal cardinality predicate with its injections.
-<!--zh-->
-可构造一侧供给：其载体、传递的可构造性、序数谓词、可构造集合的层读取、序数事实，以及内部基数性谓词与其单射。
-<!--ja-->
-構成可能な側は、その台、推移的な構成可能性、順序数の述語、構成可能な集合の段階の読み、順序数の事実、そして内部の基数性の述語とその単射を供給する。
-<!--/-->
-
-<!--en-->
-Two bridges will connect the construction. The reading lemma turns a coded injection inside `L` into an actual injection between presentations, and the Mostowski development collapses a transitive well-founded relation to sets. These bridges let an ambient Hartogs argument yield an internal cardinal statement.
-<!--zh-->
-两座桥梁将连接整个构造。读取引理把 `L` 内部的编码单射变为呈现之间的实际单射，Mostowski 塌缩则把传递良基关系化为集合。借助二者，环境中的 Hartogs 论证最终给出内部基数陈述。
-<!--ja-->
-二つの橋渡しが構成を結ぶ。読み取り補題は `L` 内部の符号化された単射を提示の間の実際の単射に変え、Mostowski 崩壊は推移的で整礎的な関係を集合へ移す。これらにより、周囲での Hartogs の議論から内部の基数に関する主張が得られる。
-<!--/-->
-
-<!--en-->
-The hierarchy contributes membership bridges, presentations, embedding machinery, the separation construction with its axiom, and the union operation.
-<!--zh-->
-层级贡献成员关系桥、呈现、嵌入机制、带公理的分离构造，以及并运算。
-<!--ja-->
-階層は、所属の橋、提示、埋め込みの仕組み、公理を伴う分出の構成、そして和の演算を供給する。
+本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮ʟ`{.Agda} をもつ。後者をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。
 <!--/-->
 
 ```agda
-open import Cubical.HITs.CumulativeHierarchy.Base using ( sett; setIsSet )
-open import Cubical.HITs.CumulativeHierarchy.Properties
-  using ( ∈∈ₛ; ⟪_⟫; ⟪_⟫↪; _∈ₛ_; extensionality; isEmb⟪_⟫↪ )
-open import Cubical.HITs.CumulativeHierarchy.Constructions
-  using ( module InfinitySet; module SeparationSet; ⋃_ )
+module SL = ZFStructure 𝒮ʟ
+open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The proof uses `ω` only in the public statement and uses ordinal successors to create bounds. Sums express the cases of ordinal trichotomy, while Booleans encode the small relation used in the Hartogs construction; the proposition-level lemmas justify the later eliminations from truncated existence.
+Two facts from the Cubical library are used below. An injective function out of a set into a set is an embedding (`injEmbedding`{.Agda}), and an embedding has propositional fibres (`isEmbedding→hasPropFibers`{.Agda}); in the Hartogs argument this makes the fibres of a pulled-back injection propositions. Implicit dependent functions into propositions are again propositions (`isPropImplicitΠ`{.Agda}), which the transitivity law needs in order to be a proposition.
 <!--zh-->
-证明只在公开陈述中使用 `ω`，并用序数后继建立上界。和类型表达序数三分法的各个分支，布尔值编码 Hartogs 构造所用的小关系；关于命题性的引理则保证稍后可以从截断存在中消去。
+下面用到 Cubical 库的两个事实。从集合到集合的单射函数是嵌入 (`injEmbedding`{.Agda})，而嵌入的纤维是命题 (`isEmbedding→hasPropFibers`{.Agda})；在 Hartogs 论证中，拉回所得单射的纤维因此是命题。取值于命题的隐式依值函数仍是命题 (`isPropImplicitΠ`{.Agda})，传递性定律需要它来说明自己是命题。
 <!--ja-->
-証明で `ω` を使うのは公開された主張だけであり、上界を作る際には順序数の後続を使う。直和は順序数の三分性の場合分けを表し、ブール値は Hartogs の構成で用いる小さな関係を符号化する。命題性に関する補題は、後で切り詰められた存在から除去できることを保証する。
+以下では Cubical ライブラリの二つの事実を使う。集合から集合への単射的な関数は埋め込みであり (`injEmbedding`{.Agda})、埋め込みのファイバーは命題である (`isEmbedding→hasPropFibers`{.Agda})。Hartogs の議論では、これにより引き戻される単射のファイバーが命題になる。命題に値をとる暗黙の依存関数もまた命題であり (`isPropImplicitΠ`{.Agda})、推移性の法則が命題であるためにこれが必要である。
 <!--/-->
 
 ```agda
-open InfinitySet {ℓ} using ( ω; sucV )
-open import Cubical.Data.Bool using ( false≢true )
+open import Cubical.Foundations.HLevels using ( isPropImplicitΠ )
+open import Cubical.Functions.Embedding using ( isEmbedding; injEmbedding; isEmbedding→hasPropFibers )
 ```
 
 <!--en-->
-Accessibility and well-foundedness, together with the embedding machinery of the cubical library, support the pullback argument of the Hartogs section.
+**Definition** (`IsCardinal`{.Agda}) An ambient set `κ`{.Agda} is a cardinal when it admits no injection into the presentation of any of its members: for every `δ`{.Agda} with `δ ∈ᵗ κ`{.Agda}, a map `⟪ κ ⟫ ↪ ⟪ δ ⟫`{.Agda} yields a contradiction. The presentation `⟪ κ ⟫`{.Agda} is the small type of members of `κ`{.Agda}, which Ω♯-resizing provides, and `_↪_`{.Agda} is a function together with its ordinary injectivity proof, not a Cubical embedding record. Ordinality is not part of the definition; it is proved separately for the cardinal built below.
 <!--zh-->
-可达性与良基性，连同立方库的嵌入机制，支撑 Hartogs 一节的拉回论证。
+**定义** (`IsCardinal`{.Agda}) 环境集合 `κ`{.Agda} 是基数，当它不能单射到它的任何元素的呈现之中：对每个满足 `δ ∈ᵗ κ`{.Agda} 的 `δ`{.Agda}，一个映射 `⟪ κ ⟫ ↪ ⟪ δ ⟫`{.Agda} 都会导出矛盾。呈现 `⟪ κ ⟫`{.Agda} 是 `κ`{.Agda} 的元素所成的小类型，由 Ω♯ 降级提供；`_↪_`{.Agda} 是一个函数连同其通常的单射性证明，并不是 Cubical 的嵌入记录。序数性不属于这个定义，对下面构造的基数另行证明。
 <!--ja-->
-到達可能性と整礎性、そして Cubical ライブラリの埋め込みの仕組みが、Hartogs の節の引き戻しの議論を支える。
+**定義** (`IsCardinal`{.Agda}) 周囲の集合 `κ`{.Agda} が基数であるとは、その任意の要素の提示への単射をもたないことである。`δ ∈ᵗ κ`{.Agda} を満たす各 `δ`{.Agda} について、写像 `⟪ κ ⟫ ↪ ⟪ δ ⟫`{.Agda} は矛盾を導く。提示 `⟪ κ ⟫`{.Agda} は `κ`{.Agda} の要素の小さな型であり、Ω♯ リサイズが与える。`_↪_`{.Agda} は関数と通常の単射性の証明の対であって、Cubical の埋め込みレコードではない。順序数性は定義に含めず、以下で構成する基数について別に証明する。
 <!--/-->
 
 ```agda
-open import Cubical.Induction.WellFounded
-  using ( Acc; acc; WellFounded )
-open import Cubical.Functions.Embedding
-  using ( isEmbedding; injEmbedding; isEmbedding→hasPropFibers
-        ; Embedding-into-isSet→isSet )
+IsCardinal : V♯ → Type (ℓ-suc ℓ)
+IsCardinal κ = (δ : V♯) → δ ∈ᵗ κ → (⟪ κ ⟫ ↪ ⟪ δ ⟫ → ⊥₀)
 ```
 
 <!--en-->
-The empty type refutes impossible cases, and truncated existence is the form in which the chapter's main result is stated.
+**Lemma** (`comp-inj`{.Agda}) Injections compose. The composite of `f`{.Agda} and `g`{.Agda} is the composite function, and its injectivity follows by applying the injectivity of `g`{.Agda} and then that of `f`{.Agda}.
 <!--zh-->
-空类型反驳不可能情形，而截断存在正是本章主结果的陈述形式。
+**引理** (`comp-inj`{.Agda}) 单射可以复合。`f`{.Agda} 与 `g`{.Agda} 的复合就是复合函数，它的单射性先用 `g`{.Agda} 的单射性，再用 `f`{.Agda} 的单射性得到。
 <!--ja-->
-空の型は不可能な場合を反証し、切り詰められた存在が、この章の主な結果の述べ方である。
-<!--/-->
-
-<!--en-->
-The ambient and constructible structures are opened as modules, since both are used throughout.
-<!--zh-->
-外围结构与可构造结构都作为模块打开，因为两者贯穿全章。
-<!--ja-->
-周囲の構造と構成可能な構造の両方が、全章を通して使われるため、モジュールとして開かれる。
-<!--/-->
-
-```agda
-module SV = hPropView 𝒮ᵥ
-module SL = hPropView 𝒮ʟ
-```
-
-<!--en-->
-The ambient membership is opened under its plain name.
-<!--zh-->
-外围成员关系以朴素名字打开。
-<!--ja-->
-周囲の所属が、そのままの名前で開かれる。
-<!--/-->
-
-```agda
-open SV using ( _∈ˢ_ )
-```
-
-<!--en-->
-Ambient cardinality says that `κ` admits no injection into the presentation of any member `δ ∈ κ`. Here an injection is a function equipped with ordinary injectivity, rather than a Cubical embedding record. Ordinality is a separate property and will be proved independently for the candidate constructed below.
-<!--zh-->
-环境基数性断言：对每个元素 `δ ∈ κ`，`κ` 的呈现都不能单射到 `δ` 的呈现。这里的单射是一个函数及其通常的单射性证明，并不是 Cubical 的嵌入记录。序数性是另一项性质，后文会为所构造的候选另行证明。
-<!--ja-->
-周囲での基数性は、各要素 `δ ∈ κ` に対して、`κ` の提示から `δ` の提示への単射が存在しないことを述べる。ここでいう単射は、通常の単射性の証明を伴う関数であり、Cubical の埋め込みレコードではない。順序数性は別の性質であり、後で構成する候補について独立に証明する。
-<!--/-->
-
-```agda
-IsCardinal : SV.S → Type (ℓ-suc ℓ)
-IsCardinal κ = (δ : SV.S) → ⟨ δ ∈ˢ κ ⟩ → (⟪ κ ⟫ ↪ ⟪ δ ⟫ → ⊥₀)
-```
-
-<!--en-->
-Injections between types compose by composing the maps and transporting the injectivity proofs through the composite.
-<!--zh-->
-类型之间的单射通过复合映射并沿复合搬运单射性证明而复合。
-<!--ja-->
-型の間の単射は、写像を合成し、単射性の証明を合成を通して運ぶことで合成される。
+**補題** (`comp-inj`{.Agda}) 単射は合成できる。`f`{.Agda} と `g`{.Agda} の合成は合成関数であり、その単射性は `g`{.Agda} の単射性、続いて `f`{.Agda} の単射性を適用して得られる。
 <!--/-->
 
 ```agda
 comp-inj : {A B C : Type ℓ} → A ↪ B → B ↪ C → A ↪ C
-comp-inj (f , injf) (g , injg) =
-  (λ x → g (f x)) , λ x y e → injf x y (injg (f x) (f y) e)
+comp-inj (f , injf) (g , injg) = (λ x → g (f x)) , λ x y e → injf x y (injg (f x) (f y) e)
 ```
 
 <!--en-->
-If `a ∈ b` and `b` is an ordinal, every member of `a` is also a member of `b` by transitivity. An index presenting a member of `a` can therefore be sent to the fiber of the presentation of `b` over that same set, defining an injection `⟪a⟫ ↪ ⟪b⟫`.
+**Lemma** (`ord-emb`{.Agda}) If `a ∈ᵗ b`{.Agda} and `b`{.Agda} is an ordinal, the presentation of `a`{.Agda} injects into that of `b`{.Agda}. By transitivity of `b`{.Agda}, every member of `a`{.Agda} is also a member of `b`{.Agda}, so an index of `a`{.Agda} can be sent to the index of `b`{.Agda} that presents the same set.
 <!--zh-->
-若 `a ∈ b` 且 `b` 是序数，则由传递性，`a` 的每个元素也是 `b` 的元素。因此，可把呈现 `a` 的一个元素的索引送到 `b` 的呈现在同一集合上的纤维，从而定义单射 `⟪a⟫ ↪ ⟪b⟫`。
+**引理** (`ord-emb`{.Agda}) 若 `a ∈ᵗ b`{.Agda} 且 `b`{.Agda} 是序数，则 `a`{.Agda} 的呈现单射到 `b`{.Agda} 的呈现中。由 `b`{.Agda} 的传递性，`a`{.Agda} 的每个元素也是 `b`{.Agda} 的元素，所以 `a`{.Agda} 的一个索引可以送到 `b`{.Agda} 中呈现同一个集合的索引。
 <!--ja-->
-`a ∈ b` であり `b` が順序数なら、推移性により `a` の各要素は `b` の要素でもある。そこで、`a` の要素を提示する添字を、同じ集合の上にある `b` の提示のファイバーへ送り、単射 `⟪a⟫ ↪ ⟪b⟫` を定める。
+**補題** (`ord-emb`{.Agda}) `a ∈ᵗ b`{.Agda} であり `b`{.Agda} が順序数なら、`a`{.Agda} の提示は `b`{.Agda} の提示へ単射に入る。`b`{.Agda} の推移性により `a`{.Agda} の各要素は `b`{.Agda} の要素でもあるので、`a`{.Agda} の添字を、同じ集合を提示する `b`{.Agda} の添字へ送れる。
 <!--/-->
 
 ```agda
-ord-emb : (a b : SV.S) → IsOrd b → ⟨ a ∈ˢ b ⟩ → ⟪ a ⟫ ↪ ⟪ b ⟫
+ord-emb : (a b : V♯) → IsOrd b → a ∈ᵗ b → ⟪ a ⟫ ↪ ⟪ b ⟫
 ord-emb a b ob a∈b = f , inj
   where
-  f : ⟪ a ⟫ → ⟪ b ⟫
-  f m = fiber b {x = ⟪ a ⟫↪ m} (ob .fst (member a m) a∈b) .fst
 ```
 
 <!--en-->
-The embedding is injective, because the fiber identifications of two indices are chained through the equality of their images.
+**Proof** For an index `m`{.Agda} of `a`{.Agda}, the set `⟪ a ⟫↪ m`{.Agda} belongs to `a`{.Agda} by `member`{.Agda}. Transitivity of `b`{.Agda}, the first component of `ob`{.Agda}, then puts it in `b`{.Agda}, and `∈-asFiber`{.Agda} returns an index of `b`{.Agda} together with the equation saying that this index presents the same set. We take its first component as `f m`{.Agda}.
 <!--zh-->
-该嵌入是单射的：两个索引的纤维同一视经由其像的等式串联。
+**证明** 对 `a`{.Agda} 的索引 `m`{.Agda}，集合 `⟪ a ⟫↪ m`{.Agda} 由 `member`{.Agda} 属于 `a`{.Agda}。`b`{.Agda} 的传递性，即 `ob`{.Agda} 的第一分量，再把它放进 `b`{.Agda}，而 `∈-asFiber`{.Agda} 返回 `b`{.Agda} 的一个索引，连同说明这个索引呈现同一个集合的等式。我们取它的第一分量作为 `f m`{.Agda}。
 <!--ja-->
-埋め込みは単射である。二つの索引の繊維の同一視が、像の等式を通して連鎖するからである。
+**証明** `a`{.Agda} の添字 `m`{.Agda} に対して、集合 `⟪ a ⟫↪ m`{.Agda} は `member`{.Agda} により `a`{.Agda} に属する。`b`{.Agda} の推移性、すなわち `ob`{.Agda} の第一成分がそれを `b`{.Agda} に入れ、`∈-asFiber`{.Agda} は `b`{.Agda} の添字と、その添字が同じ集合を提示するという等式の対を返す。その第一成分を `f m`{.Agda} とする。
+<!--/-->
+
+```agda
+  f : ⟪ a ⟫ → ⟪ b ⟫
+  f m = ∈-asFiber (ob .fst (member a m) a∈b) .fst
+```
+
+<!--en-->
+For injectivity, let `f m ≡ f n`{.Agda}. The fibre equations give `⟪ a ⟫↪ m ≡ ⟪ b ⟫↪ (f m)`{.Agda} and `⟪ b ⟫↪ (f n) ≡ ⟪ a ⟫↪ n`{.Agda}, and applying `⟪ b ⟫↪`{.Agda} to the hypothesis connects the middle terms. The chain is a path `⟪ a ⟫↪ m ≡ ⟪ a ⟫↪ n`{.Agda}, and `↪-inj`{.Agda} turns it into `m ≡ n`{.Agda}.
+<!--zh-->
+关于单射性，设 `f m ≡ f n`{.Agda}。纤维上的等式给出 `⟪ a ⟫↪ m ≡ ⟪ b ⟫↪ (f m)`{.Agda} 与 `⟪ b ⟫↪ (f n) ≡ ⟪ a ⟫↪ n`{.Agda}，对假设施用 `⟪ b ⟫↪`{.Agda} 则连接中间两项。这条链是路径 `⟪ a ⟫↪ m ≡ ⟪ a ⟫↪ n`{.Agda}，`↪-inj`{.Agda} 把它变成 `m ≡ n`{.Agda}。
+<!--ja-->
+単射性のため、`f m ≡ f n`{.Agda} とする。ファイバー上の等式は `⟪ a ⟫↪ m ≡ ⟪ b ⟫↪ (f m)`{.Agda} と `⟪ b ⟫↪ (f n) ≡ ⟪ a ⟫↪ n`{.Agda} を与え、仮定に `⟪ b ⟫↪`{.Agda} を施すと中間の二項がつながる。この連鎖は道 `⟪ a ⟫↪ m ≡ ⟪ a ⟫↪ n`{.Agda} であり、`↪-inj`{.Agda} がそれを `m ≡ n`{.Agda} にする。
 <!--/-->
 
 ```agda
   inj : (m n : ⟪ a ⟫) → f m ≡ f n → m ≡ n
-  inj m n e = ↪-inj {a = a}
-    (sym (fiber b {x = ⟪ a ⟫↪ m} (ob .fst (member a m) a∈b) .snd)
+  inj m n e = ↪-inj {v = a}
+    (sym (∈-asFiber (ob .fst (member a m) a∈b) .snd)
       ∙ cong (⟪ b ⟫↪) e
-      ∙ fiber b {x = ⟪ a ⟫↪ n} (ob .fst (member a n) a∈b) .snd)
+      ∙ ∈-asFiber (ob .fst (member a n) a∈b) .snd)
 ```
 
 <!--en-->
-## The target statement
-<!--zh-->
-## 目标陈述
-<!--ja-->
-## 目標となる主張
-<!--/-->
+## The statement and the transfer to the constructible universe
 
-<!--en-->
-The public goal takes a constructible `κ`, together with proofs that its underlying set is an ordinal, is an internal cardinal, and is not a member of `ω`. It asks only for the propositionally truncated existence of a constructible `θ`; no particular witness may be extracted from the theorem.
+The goal fixes what a larger cardinal means inside the constructible universe. For a constructible ordinal `κ`{.Agda} that is an internal cardinal and does not belong to `ω`{.Agda}, we ask for a constructible ordinal `θ`{.Agda} that is an internal cardinal with `κ`{.Agda} below it. Below means membership, as for von Neumann ordinals.
+
+**Definition** (`CardAboveLᵀ`{.Agda}) The conclusion is a sheaf existential. It says that such a `θ`{.Agda} exists, and no particular one can be extracted from it. The proof below consumes only the ordinality of `κ`{.Agda}; the other two hypotheses are part of the statement.
 <!--zh-->
-公开目标给定可构造集合 `κ`，并假设其底层集合是序数、是内部基数且不属于 `ω`。结论只要求某个可构造集合 `θ` 的命题截断存在；不能从该定理中抽取特定见证。
+## 陈述与向可构造宇宙的转移
+
+目标确定了在可构造宇宙内部，更大的基数意味着什么。对一个可构造的序数 `κ`{.Agda}，若它是内部基数且不属于 `ω`{.Agda}，我们要求一个可构造的序数 `θ`{.Agda}，它是内部基数，并且 `κ`{.Agda} 在它之下。这里的「在……之下」指成员关系，如同冯·诺伊曼序数那样。
+
+**定义** (`CardAboveLᵀ`{.Agda}) 结论是层化存在量化。它说这样的 `θ`{.Agda} 存在，并不能从中抽取任何特定的 `θ`{.Agda}。下面的证明只用到 `κ`{.Agda} 的序数性；另外两个假设属于陈述的一部分。
 <!--ja-->
-公開された目標は、構成可能な `κ` と、その台となる集合が順序数であり、内部の基数であり、`ω` の要素ではないという証明を受け取る。結論が要求するのは構成可能な `θ` の命題的に切り詰められた存在だけであり、定理から特定の証人を取り出すことはできない。
+## 主張と構成可能宇宙への移送
+
+目標は、構成可能宇宙の内部で「より大きい基数」が何を意味するかを定める。構成可能な順序数 `κ`{.Agda} が内部の基数であり `ω`{.Agda} に属さないとき、内部の基数である構成可能な順序数 `θ`{.Agda} で、`κ`{.Agda} がその下にあるものを求める。ここで「下にある」とは、フォン・ノイマン順序数のように帰属関係を指す。
+
+**定義** (`CardAboveLᵀ`{.Agda}) 結論は層化存在量化である。そのような `θ`{.Agda} が存在することを述べるだけで、特定の `θ`{.Agda} をそこから取り出すことはできない。以下の証明が使うのは `κ`{.Agda} の順序数性だけであり、他の二つの仮定は主張の一部である。
 <!--/-->
 
 ```agda
 CardAboveLᵀ : Type (ℓ-suc ℓ)
 CardAboveLᵀ =
     (κ : SL.S) → IsOrd (κ .fst) → IsCardinalL κ
-  → (⟨ κ .fst ∈ˢ ω ⟩ → ⊥₀)
-  → ∥ Σ[ θ ∶ SL.S ]
+  → (κ .fst ∈ᵗ ω → ⊥₀)
+  → ∥ Σ[ θ ∶ SL.S ] (IsOrd (θ .fst) × IsCardinalL θ × (κ .fst ∈ᵗ θ .fst)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The produced `θ` must be an ordinal, an internal cardinal, and strictly above `κ`, the last membership expressing the strict inequality of von Neumann ordinals.
+The construction produces ambient cardinals, so it needs a passage to internal ones. A coded injection exists only in the sheaf-existential sense, whereas an ambient cardinal is refuted by an actual injection of presentations. Only one direction of the comparison is needed.
+
+**Lemma** (`ambient→internal`{.Agda}) An ambient cardinal that is constructible is an internal cardinal. Let `δ`{.Agda} be a member of `κ`{.Agda} and let `h`{.Agda} merely be a coded injection of `κ`{.Agda} into `δ`{.Agda}; the goal is the empty type. The empty proposition is null (`null⊥`{.Agda}), so the sheaf existential can be eliminated into it by `rec♯`{.Agda}, and we may use an actual coded injection `w`{.Agda}. The reading lemma `readL`{.Agda} turns `w`{.Agda} into an injection of presentations, which the ambient cardinality `c`{.Agda} refutes. The functions `lift`{.Agda} and `.lower`{.Agda} only pass between `⊥₀`{.Agda} and the underlying type of the empty proposition.
 <!--zh-->
-产出的 `θ` 必须是序数、内部基数，且严格大于 `κ`；最后的成员关系表达的正是 von Neumann 序数的严格不等。
+这个构造产生的是环境中的基数，所以需要一条通往内部基数的途径。编码单射只在层化存在量化的意义下存在，而环境基数被呈现之间的实际单射所反驳。只需要比较的一个方向。
+
+**引理** (`ambient→internal`{.Agda}) 可构造的环境基数是内部基数。设 `δ`{.Agda} 是 `κ`{.Agda} 的元素，并设 `h`{.Agda} 表示仅仅存在从 `κ`{.Agda} 到 `δ`{.Agda} 的编码单射；目标是空类型。空命题是零化的 (`null⊥`{.Agda})，所以层化存在量化可以由 `rec♯`{.Agda} 消去到它之中，于是可以使用一个实际的编码单射 `w`{.Agda}。读引理 `readL`{.Agda} 把 `w`{.Agda} 变成呈现之间的单射，它被环境基数性 `c`{.Agda} 所反驳。函数 `lift`{.Agda} 与 `.lower`{.Agda} 只是在 `⊥₀`{.Agda} 与空命题的底层类型之间转换。
 <!--ja-->
-産み出される `θ` は順序数であり、内部の基数であり、`κ` より真に大きくなければならない。最後の所属が、von Neumann 順序数としての狭義の不等号を表す。
-<!--/-->
+この構成が作るのは周囲の基数なので、内部の基数への移行が要る。符号化された単射は層化存在量化の意味でしか存在しないが、周囲の基数は提示の間の実際の単射によって反証される。必要なのは比較の一方向だけである。
 
-```agda
-       (IsOrd (θ .fst) × IsCardinalL θ × ⟨ κ .fst ∈ˢ θ .fst ⟩) ∥₁
-```
-
-<!--en-->
-## Ordinals as elements of L
-<!--zh-->
-## 序数作为 L 的元素
-<!--ja-->
-## L の要素としての順序数
-<!--/-->
-
-<!--en-->
-An ambient ordinal becomes an element of `L` by being presented at its own successor stage: the stage `Lset (sucV x)` contains `x`, is indexed by an ordinal, and carries the constructibility of `x`. This is a natural representative; the chapter does not claim it to be the earliest stage containing `x`.
-<!--zh-->
-外围序数通过「在其自身后继层处呈现」而成为 `L` 的元素：层 `Lset (sucV x)` 包含 `x`，其指数是序数，并携带 `x` 的可构造性。这是一个自然代表；本章不主张它是最早包含 `x` 的层。
-<!--ja-->
-周囲の順序数は、その自身の後続の段階で提示されることで、`L` の要素になる。段階 `Lset (sucV x)` は `x` を含み、その指数は順序数であり、`x` の構成可能性を運ぶ。これは自然な代表であり、`x` を含む最も早い段階だと主張するものではない。
-<!--/-->
-
-```agda
-ordL : (x : SV.S) → IsOrd x → SL.S
-ordL x ox = x , Lset→isL (sucV x) (suc-ord ox) x (ord∈Lset-suc x ox)
-```
-
-<!--en-->
-## From ambient to internal cardinality
-<!--zh-->
-## 从环境基数性到内部基数性
-<!--ja-->
-## 周囲の基数性から内部の基数性へ
-<!--/-->
-
-<!--en-->
-Ambient cardinality implies internal cardinality, in one direction only. A coded injection is read as an ambient injection by its own reading lemma, so the ambient refutation eliminates the truncated coding; the elimination is legitimate because the target is the empty type.
-<!--zh-->
-环境基数性蕴涵内部基数性，且只有这一个方向。编码单射可由其读取引理读成环境单射，因此环境中的反驳消去截断的编码；由于目标是空类型，消去合法。
-<!--ja-->
-周囲の基数性は内部の基数性を含意する。ただし一方向だけである。符号化された単射はその読みの補題によって周囲の単射として読めるので、周囲での反証が切り詰められた符号を消去する。目標が空の型であるため、この消去は正当である。
+**補題** (`ambient→internal`{.Agda}) 構成可能な周囲の基数は内部の基数である。`δ`{.Agda} を `κ`{.Agda} の要素とし、`κ`{.Agda} から `δ`{.Agda} への符号化された単射が単に存在するとして `h`{.Agda} をとる。目標は空型である。空命題は零化命題なので (`null⊥`{.Agda})、層化存在量化は `rec♯`{.Agda} でその中へ除去でき、実際の符号化された単射 `w`{.Agda} を使ってよい。読み補題 `readL`{.Agda} は `w`{.Agda} を提示の間の単射に変え、それを周囲の基数性 `c`{.Agda} が反証する。関数 `lift`{.Agda} と `.lower`{.Agda} は、`⊥₀`{.Agda} と空命題の基礎型の間を行き来するだけである。
 <!--/-->
 
 ```agda
 ambient→internal : (κ : SL.S) → IsCardinal (κ .fst) → IsCardinalL κ
 ambient→internal κ c δ δ∈κ h =
-  rec₁ isProp⊥ (λ w → c (δ .fst) δ∈κ (readL κ δ w)) h
+  rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ w → lift (c (δ .fst) δ∈κ (readL κ δ w))) h .lower
 ```
 
 <!--en-->
-## Separating smaller cardinals
+## Separating the smaller cardinals
+
+Fix an ambient set `a`{.Agda} and an ordinal bound `β`{.Agda}. The idea of Hartogs is to collect those members of `β`{.Agda} whose presentations inject into the presentation of `a`{.Agda}. This is a separation in the ambient hierarchy, not an application of the separation axiom of the constructible universe. The collected set `θ`{.Agda} turns out to be an ordinal. It is a cardinal as soon as it belongs to `β`{.Agda}, and it belongs to `β`{.Agda} when `β`{.Agda} contains an ordinal that does not inject into `a`{.Agda}. In the later application `a`{.Agda} is itself an ordinal, but only the ordinality of the bound is used inside this module.
 <!--zh-->
-## 分出较小基数
+## 分离较小的基数
+
+固定环境集合 `a`{.Agda} 与序数界 `β`{.Agda}。Hartogs 的想法是，从 `β`{.Agda} 中收集那些呈现可以单射到 `a`{.Agda} 的呈现中的元素。这是环境层级中的分离，并不是对可构造宇宙的分离公理的应用。收集得到的集合 `θ`{.Agda} 是序数。只要它属于 `β`{.Agda}，它就是基数；当 `β`{.Agda} 含有一个不能单射到 `a`{.Agda} 中的序数时，它就属于 `β`{.Agda}。在后面的应用中 `a`{.Agda} 本身也是序数，但这个模块内部只用到界的序数性。
 <!--ja-->
 ## より小さい基数を分出する
-<!--/-->
 
-<!--en-->
-Fix a set `a` and an ordinal bound `β`. This is an ambient Hartogs construction in `V ℓ`, not an invocation of the Separation schema of the internal model `L`. It separates from `β` those members whose presentations inject into the presentation of `a`. The result remains in the ambient argument until it has independently been proved to be an ordinal; only then does the theorem that every ordinal is constructible place it in `L`. In the later application `a` is also an ordinal, but only the ordinality of the bound is needed inside this module.
-<!--zh-->
-固定集合 `a` 与序数界 `β`。这是 `V ℓ` 中的外围 Hartogs 构造，并非调用内部模型 `L` 的分离模式。它从 `β` 中分出呈现可单射到 `a` 的呈现的那些元素。所得集合先始终留在外围论证中，待独立证明其为序数后，才由「每个序数都可构造」这一事实放入 `L`。后续应用中的 `a` 也是序数，但在本模块内部只需要界的序数性。
-<!--ja-->
-集合 `a` と順序数の上界 `β` を固定する。これは `V ℓ` における周囲の Hartogs 構成であり、内部モデル `L` の分出公理図式を使うものではない。提示から `a` の提示への単射をもつ要素を `β` から分出する。得られた集合は、独立に順序数だと示されるまでは周囲の議論にとどまり、その後で初めて、すべての順序数が構成可能であるという定理によって `L` に入る。後の適用では `a` も順序数であるが、このモジュールの内部で必要なのは上界の順序数性だけである。
+周囲の集合 `a`{.Agda} と順序数の上界 `β`{.Agda} を固定する。Hartogs の着想は、`β`{.Agda} の要素のうち、提示が `a`{.Agda} の提示へ単射に入るものを集めることである。これは周囲の階層での分出であり、構成可能宇宙の分出公理の適用ではない。集められた集合 `θ`{.Agda} は順序数になる。`β`{.Agda} に属すれば基数であり、`β`{.Agda} が `a`{.Agda} へ単射に入らない順序数を含むときに `β`{.Agda} に属する。後の適用では `a`{.Agda} も順序数であるが、このモジュールの内部で使うのは上界の順序数性だけである。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Sep (a : SV.S) (β : SV.S) (oβ : IsOrd β) where
+module Sep (a : V♯) (β : V♯) (oβ : IsOrd β) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The separating predicate asks whether a set embeds into `a`, and is stated as a truncated existence. Since it lives in `hProp ℓ` by construction, it can be handed to separation directly, with no resizing step in between.
+**Construction** (`ϕ`{.Agda}) The separating condition on a set `x`{.Agda} says that the presentation of `x`{.Agda} injects into that of `a`{.Agda}. It is stated with the sheaf existential, so that it is a null proposition, which the separation of the hierarchy requires; a bare truncation would not be null. Its level is `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-分离谓词问：一个集合是否嵌入 `a`；它被陈述为截断的存在。由于它按构造居于 `hProp ℓ`，可直接交给分离，中间无需任何命题换级。
+**构造** (`ϕ`{.Agda}) 集合 `x`{.Agda} 上的分离条件说，`x`{.Agda} 的呈现单射到 `a`{.Agda} 的呈现中。它用层化存在量化陈述，从而是零化命题，这是层级的分离所要求的；单纯的截断不是零化的。它的等级是 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
-分出の述語は、ある集合が `a` へ埋め込めるかを問い、切り詰められた存在として述べられる。それは構成によって `hProp ℓ` に住むので、中間の命題リサイズなしに、そのまま分出に渡せる。
+**構成** (`ϕ`{.Agda}) 集合 `x`{.Agda} に対する分出の条件は、`x`{.Agda} の提示が `a`{.Agda} の提示へ単射に入ることである。これは層化存在量化で述べられるので零化命題であり、階層の分出が要求するのはこの性質である。単なる切り詰めは零化命題ではない。そのレベルは `ℓ-suc ℓ`{.Agda} である。
 <!--/-->
 
 ```agda
-  ϕ : SV.S → hProp ℓ
-  ϕ x = ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥₁ , squash₁
+  ϕ : V♯ → hProp (ℓ-suc ℓ)
+  ϕ x = ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
-The separation construction of the hierarchy is opened at the ordinal bound with this predicate.
+Separating by a condition at level `ℓ-suc ℓ`{.Agda} requires a small copy of it, an equivalent proposition at level `ℓ`{.Agda}. Here the copy is free of resizing. The type `⟪ x ⟫ ↪ ⟪ a ⟫`{.Agda} already lies at level `ℓ`{.Agda}, and for such a type `∥∥♯-small`{.Agda} gives the sheaf existential the copy that is the double negation of its ordinary truncation. The two identity functions say that the type is its own small version.
 <!--zh-->
-层级分离构造在该序数界处以这一谓词打开。
+对等级 `ℓ-suc ℓ`{.Agda} 上的条件作分离，需要它的小副本，即等级 `ℓ`{.Agda} 上与之等价的命题。这里的副本不需要降级。类型 `⟪ x ⟫ ↪ ⟪ a ⟫`{.Agda} 本来就在等级 `ℓ`{.Agda} 上，对这样的类型，`∥∥♯-small`{.Agda} 给层化存在量化提供的副本，就是其普通截断的双重否定。两个恒等函数说明该类型就是它自己的小版本。
 <!--ja-->
-階層の分出の構成が、この述語とともに、順序数の上界のもとで開かれる。
+レベル `ℓ-suc ℓ`{.Agda} の条件による分出には、その小さな複製、すなわちレベル `ℓ`{.Agda} の同値な命題が要る。ここでの複製はリサイズを必要としない。型 `⟪ x ⟫ ↪ ⟪ a ⟫`{.Agda} はすでにレベル `ℓ`{.Agda} にあり、そのような型については `∥∥♯-small`{.Agda} が、層化存在量化に、通常の切り詰めの二重否定である複製を与える。二つの恒等関数は、この型が自分自身の小さな版であることを述べる。
 <!--/-->
 
 ```agda
-  open SeparationSet β ϕ using ( SEPAREE; separation-ax )
+  ϕ-small : (x : V♯) → hasSize ℓ (ϕ x)
+  ϕ-small x = ∥∥♯-small (⟪ x ⟫ ↪ ⟪ a ⟫) (λ e → e) (λ e → e)
 ```
 
 <!--en-->
-The separated set is named `θ`: it collects exactly those members of the bound that embed into `a`.
+**Construction** (`θ`{.Agda}) The separated set collects the members of the bound `β`{.Agda} that satisfy `ϕ`{.Agda}. The function `separateˢ`{.Agda} takes the bound, the condition, the proof that every value of the condition is null (`null∥∥♯`{.Agda}) and the small copies `ϕ-small`{.Agda}.
 <!--zh-->
-分离所得集合命名为 `θ`：它恰好收集界中那些可嵌入 `a` 的元素。
+**构造** (`θ`{.Agda}) 分离所得的集合收集界 `β`{.Agda} 中满足 `ϕ`{.Agda} 的元素。函数 `separateˢ`{.Agda} 取界、条件、条件的每个取值都是零化的证明 (`null∥∥♯`{.Agda}) 以及小副本 `ϕ-small`{.Agda}。
 <!--ja-->
-分出された集合は `θ` と名付けられる。それは、上界の要素のうち `a` へ埋め込めるものをちょうど集めた集合である。
+**構成** (`θ`{.Agda}) 分出された集合は、上界 `β`{.Agda} の要素のうち `ϕ`{.Agda} を満たすものを集める。関数 `separateˢ`{.Agda} は、上界、条件、条件の各値が零化命題であることの証明 (`null∥∥♯`{.Agda})、小さな複製 `ϕ-small`{.Agda} を受け取る。
 <!--/-->
 
 ```agda
-  θ : SV.S
-  θ = SEPAREE
+  θ : V♯
+  θ = separateˢ β ϕ (λ _ → null∥∥♯ _) ϕ-small
 ```
 
 <!--en-->
-Membership in `θ` is introduced from membership in the bound together with a truncated embedding into `a`, through the separation axiom.
+The introduction and elimination rules of this separation give three facts about `θ`{.Agda}.
+
+**Lemma** (`θ-in`{.Agda}) A member of `β`{.Agda} whose presentation merely injects into that of `a`{.Agda} belongs to `θ`{.Agda}. Membership in `θ`{.Agda} is introduced from membership in `β`{.Agda} and a sheaf-existential injection into `a`{.Agda}.
 <!--zh-->
-`θ` 中的成员关系由「属于界」连同「截断的到 `a` 嵌入」经分离公理引入。
+这一分离的引入规则与消去规则对 `θ`{.Agda} 给出三个事实。
+
+**引理** (`θ-in`{.Agda}) 呈现仅仅单射到 `a`{.Agda} 的呈现中的 `β`{.Agda} 的元素属于 `θ`{.Agda}。属于 `θ`{.Agda} 可由属于 `β`{.Agda} 与到 `a`{.Agda} 的层化存在量化意义下的单射引入。
 <!--ja-->
-`θ` の中の所属は、上界への所属と、`a` への切り詰められた埋め込みとを、分出の公理を通して導入される。
+この分出の導入規則と除去規則は `θ`{.Agda} について三つの事実を与える。
+
+**補題** (`θ-in`{.Agda}) 提示が `a`{.Agda} の提示へ単に単射に入る `β`{.Agda} の要素は `θ`{.Agda} に属する。`θ`{.Agda} への所属は、`β`{.Agda} への所属と、`a`{.Agda} への層化存在量化の意味での単射から導入される。
 <!--/-->
 
 ```agda
-  θ-in : (x : SV.S) → ⟨ x ∈ˢ β ⟩ → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥₁ → ⟨ x ∈ˢ θ ⟩
-  θ-in x x∈β h =
-    ∈∈ₛ {a = x} {b = θ} .snd
-      (separation-ax x .snd (∈∈ₛ {a = x} {b = β} .fst x∈β , h))
+  θ-in : (x : V♯) → x ∈ᵗ β → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ] → x ∈ᵗ θ
+  θ-in x x∈β h = separateˢ← β ϕ (λ _ → null∥∥♯ _) ϕ-small x∈β h
 ```
 
 <!--en-->
-Conversely, membership in `θ` forgets the separating condition and keeps only membership in the bound.
+**Lemma** (`θ⊆β`{.Agda}) Conversely, a member of `θ`{.Agda} belongs to `β`{.Agda}, by the first component of the elimination rule of separation.
 <!--zh-->
-反过来，`θ` 中的成员关系忘掉分离条件，只保留界中的成员关系。
+**引理** (`θ⊆β`{.Agda}) 反过来，`θ`{.Agda} 的元素属于 `β`{.Agda}，这是分离的消去规则的第一分量。
 <!--ja-->
-逆に、`θ` の中の所属は分出の条件を忘れ、上界への所属だけを残す。
+**補題** (`θ⊆β`{.Agda}) 逆に、`θ`{.Agda} の要素は `β`{.Agda} に属する。これは分出の除去規則の第一成分である。
 <!--/-->
 
 ```agda
-  θ⊆β : (x : SV.S) → ⟨ x ∈ˢ θ ⟩ → ⟨ x ∈ˢ β ⟩
-  θ⊆β x x∈θ =
-    ∈∈ₛ {a = x} {b = β} .snd
-      (separation-ax x .fst (∈∈ₛ {a = x} {b = θ} .fst x∈θ) .fst)
+  θ⊆β : (x : V♯) → x ∈ᵗ θ → x ∈ᵗ β
+  θ⊆β x x∈θ = separateˢ→ β ϕ (λ _ → null∥∥♯ _) ϕ-small x∈θ .fst
 ```
 
 <!--en-->
-The separating condition is recovered only as a truncated existence of an embedding; no concrete embedding is selected from it.
+**Lemma** (`θ-inj`{.Agda}) The second component of the elimination rule recovers the separating condition of a member of `θ`{.Agda}. It is a sheaf existential of an injection, so no concrete injection is chosen from it.
 <!--zh-->
-分离条件只以「嵌入的截断存在」被恢复；并不从中选定任何具体嵌入。
+**引理** (`θ-inj`{.Agda}) 消去规则的第二分量还原出 `θ`{.Agda} 的元素的分离条件。它是单射的层化存在量化，所以不能从中选出具体的单射。
 <!--ja-->
-分出の条件は、埋め込みの切り詰められた存在としてのみ復元される。具体的な埋め込みが選ばれることはない。
+**補題** (`θ-inj`{.Agda}) 除去規則の第二成分は、`θ`{.Agda} の要素の分出の条件を回復する。それは単射の層化存在量化であり、そこから具体的な単射を選び出すことはできない。
 <!--/-->
 
 ```agda
-  θ-inj : (x : SV.S) → ⟨ x ∈ˢ θ ⟩ → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥₁
-  θ-inj x x∈θ = separation-ax x .fst (∈∈ₛ {a = x} {b = θ} .fst x∈θ) .snd
+  θ-inj : (x : V♯) → x ∈ᵗ θ → ∥ ⟪ x ⟫ ↪ ⟪ a ⟫ ∥♯[ ℓ ]
+  θ-inj x x∈θ = separateˢ→ β ϕ (λ _ → null∥∥♯ _) ϕ-small x∈θ .snd
 ```
 
 <!--en-->
-The separated set `θ` is an ordinal. Its transitivity is proved below. Each of its members is transitive because it is also a member of the ordinal `β`; together these are the two parts of `IsOrd θ`.
+**Lemma** (`θ-ord`{.Agda}) The separated set `θ`{.Agda} is an ordinal. Every member of `θ`{.Agda} is a member of the ordinal `β`{.Agda}, so it is transitive, and this is the second component of `IsOrd θ`{.Agda}. It remains to show that `θ`{.Agda} is transitive.
 <!--zh-->
-分离所得集合 `θ` 是序数。下文先证明它自身的传递性；它的每个元素又因同时属于序数 `β` 而是传递集。这两点合起来正是 `IsOrd θ`。
+**引理** (`θ-ord`{.Agda}) 分离所得的集合 `θ`{.Agda} 是序数。`θ`{.Agda} 的每个元素都是序数 `β`{.Agda} 的元素，所以是传递的，这是 `IsOrd θ`{.Agda} 的第二分量。剩下要证明 `θ`{.Agda} 本身是传递的。
 <!--ja-->
-分出された集合 `θ` は順序数である。`θ` 自身の推移性は以下で示す。また、その各要素は順序数 `β` の要素でもあるため推移的である。この二つを合わせると `IsOrd θ` が得られる。
+**補題** (`θ-ord`{.Agda}) 分出された集合 `θ`{.Agda} は順序数である。`θ`{.Agda} の各要素は順序数 `β`{.Agda} の要素なので推移的であり、これが `IsOrd θ`{.Agda} の第二成分である。残るのは `θ`{.Agda} 自身が推移的であることである。
 <!--/-->
 
 ```agda
   θ-ord : IsOrd θ
   θ-ord = trans , (λ x x∈θ → oβ .snd x (θ⊆β x x∈θ))
     where
+```
+
+<!--en-->
+**Proof** Take `y ∈ x ∈ θ`{.Agda}. Since `x`{.Agda} belongs to the ordinal `β`{.Agda}, transitivity of `β`{.Agda} puts `y`{.Agda} in `β`{.Agda}. The set `x`{.Agda} is itself an ordinal (`mem-ord`{.Agda}), so `y ∈ x`{.Agda} gives an injection from `y`{.Agda} into `x`{.Agda} by `ord-emb`{.Agda}. Inside the sheaf existential, composing it with the injection of `x`{.Agda} into `a`{.Agda} gives an injection of `y`{.Agda} into `a`{.Agda}, and `θ-in`{.Agda} returns `y ∈ θ`{.Agda}.
+<!--zh-->
+**证明** 取 `y ∈ x ∈ θ`{.Agda}。因为 `x`{.Agda} 属于序数 `β`{.Agda}，`β`{.Agda} 的传递性把 `y`{.Agda} 放进 `β`{.Agda}。集合 `x`{.Agda} 本身是序数 (`mem-ord`{.Agda})，所以由 `y ∈ x`{.Agda} 以及 `ord-emb`{.Agda} 得到从 `y`{.Agda} 到 `x`{.Agda} 的单射。在层化存在量化之内，把它与 `x`{.Agda} 到 `a`{.Agda} 的单射复合，得到 `y`{.Agda} 到 `a`{.Agda} 的单射，于是 `θ-in`{.Agda} 返回 `y ∈ θ`{.Agda}。
+<!--ja-->
+**証明** `y ∈ x ∈ θ`{.Agda} をとる。`x`{.Agda} は順序数 `β`{.Agda} に属するので、`β`{.Agda} の推移性により `y`{.Agda} は `β`{.Agda} に入る。集合 `x`{.Agda} 自身も順序数であり (`mem-ord`{.Agda})、`y ∈ x`{.Agda} から `ord-emb`{.Agda} により `y`{.Agda} から `x`{.Agda} への単射が得られる。層化存在量化の内側で、これを `x`{.Agda} から `a`{.Agda} への単射と合成すれば `y`{.Agda} から `a`{.Agda} への単射が得られ、`θ-in`{.Agda} が `y ∈ θ`{.Agda} を返す。
+<!--/-->
+
+```agda
     trans : isTransV θ
     trans {x} {y} y∈x x∈θ =
-```
-
-<!--en-->
-To prove transitivity, take `y ∈ x ∈ θ`. Since `x` is a member of the ordinal bound, it is itself an ordinal, so membership gives an injection from `y` into `x`. Composing this with the merely existing injection from `x` into `a` yields the merely existing injection from `y` into `a`; transitivity of the bound also gives `y ∈ β`, so `θ-in` returns `y ∈ θ`.
-<!--zh-->
-为证传递性，取 `y ∈ x ∈ θ`。由于 `x` 是序数界的元素，它本身也是序数，所以成员关系给出从 `y` 到 `x` 的单射。把它与仅仅存在的 `x` 到 `a` 的单射复合，得到仅仅存在的 `y` 到 `a` 的单射；界的传递性还给出 `y ∈ β`，于是 `θ-in` 得到 `y ∈ θ`。
-<!--ja-->
-推移性を示すため、`y ∈ x ∈ θ` とする。`x` は順序数である上界の要素なので、それ自身も順序数であり、所属から `y` から `x` への単射が得られる。これを、単に存在する `x` から `a` への単射と合成すると、単に存在する `y` から `a` への単射が得られる。また上界の推移性から `y ∈ β` も得られるため、`θ-in` により `y ∈ θ` となる。
-<!--/-->
-
-```agda
       θ-in y (oβ .fst y∈x (θ⊆β x x∈θ))
-        (map₁
-          (comp-inj (ord-emb y x (mem-ord {A = β} oβ x (θ⊆β x x∈θ)) y∈x))
-          (θ-inj x x∈θ))
+        (map♯ (comp-inj (ord-emb y x (mem-ord {A = β} oβ x (θ⊆β x x∈θ)) y∈x)) (θ-inj x x∈θ))
 ```
 
 <!--en-->
-The parameter `a` itself belongs to `θ` as soon as it belongs to the bound: the identity map witnesses its embedding into itself.
+**Lemma** (`a∈θ`{.Agda}) If `a`{.Agda} belongs to the bound, it belongs to `θ`{.Agda}: the identity map is an injection of `a`{.Agda} into itself, wrapped by `∣_∣♯`{.Agda}.
 <!--zh-->
-参数 `a` 一旦属于界，它就属于 `θ`：恒等映射见证它嵌入自身。
+**引理** (`a∈θ`{.Agda}) 若 `a`{.Agda} 属于界，则它属于 `θ`{.Agda}：恒等映射是 `a`{.Agda} 到自身的单射，由 `∣_∣♯`{.Agda} 包装。
 <!--ja-->
-引数 `a` は、上界に属すれば `θ` にも属する。恒等写像が、自分自身への埋め込みを証明するからである。
+**補題** (`a∈θ`{.Agda}) `a`{.Agda} が上界に属すなら `θ`{.Agda} に属する。恒等写像が `a`{.Agda} から自身への単射であり、`∣_∣♯`{.Agda} で包まれる。
 <!--/-->
 
 ```agda
-  a∈θ : ⟨ a ∈ˢ β ⟩ → ⟨ a ∈ˢ θ ⟩
-  a∈θ a∈β = θ-in a a∈β ∣ (λ m → m) , (λ m n e → e) ∣₁
+  a∈θ : a ∈ᵗ β → a ∈ᵗ θ
+  a∈θ a∈β = θ-in a a∈β ∣ (λ m → m) , (λ m n e → e) ∣♯
 ```
 
 <!--en-->
-Assume now that `θ ∈ β`. If `θ` injected into some `δ ∈ θ`, the separating condition for `δ` would merely supply an injection `δ ↪ a`. Composing inside the truncation gives an injection `θ ↪ a`; together with `θ ∈ β`, the separation rule would then place `θ` in itself, contradicting irreflexivity. Thus `θ` is an ambient cardinal.
+**Lemma** (`θ-card`{.Agda}) If `θ`{.Agda} belongs to `β`{.Agda}, it is a cardinal. Let `δ ∈ θ`{.Agda} and suppose `f`{.Agda} injects `θ`{.Agda} into `δ`{.Agda}. By `θ-inj`{.Agda}, `δ`{.Agda} merely injects into `a`{.Agda}, so composing with `f`{.Agda} inside the sheaf existential gives a mere injection of `θ`{.Agda} into `a`{.Agda}. Since `θ ∈ β`{.Agda}, `θ-in`{.Agda} then puts `θ`{.Agda} into `θ`{.Agda}, which `∈-irrefl`{.Agda} excludes.
 <!--zh-->
-现在假设 `θ ∈ β`。若 `θ` 能单射到某个 `δ ∈ θ`，则 `δ` 的分离条件仅仅给出单射 `δ ↪ a` 的存在。两者在截断内复合，得到单射 `θ ↪ a` 的存在；再结合 `θ ∈ β`，分离规则便推出 `θ ∈ θ`，与反自反性矛盾。因此 `θ` 是环境基数。
+**引理** (`θ-card`{.Agda}) 若 `θ`{.Agda} 属于 `β`{.Agda}，则它是基数。设 `δ ∈ θ`{.Agda}，并设 `f`{.Agda} 把 `θ`{.Agda} 单射到 `δ`{.Agda}。由 `θ-inj`{.Agda}，`δ`{.Agda} 仅仅单射到 `a`{.Agda}，所以在层化存在量化之内与 `f`{.Agda} 复合，得到 `θ`{.Agda} 到 `a`{.Agda} 的仅仅存在的单射。由于 `θ ∈ β`{.Agda}，`θ-in`{.Agda} 于是把 `θ`{.Agda} 放进 `θ`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。
 <!--ja-->
-ここで `θ ∈ β` と仮定する。`θ` からある `δ ∈ θ` への単射があれば、`δ` の分出条件から、単射 `δ ↪ a` が単に存在することが得られる。切り詰めの中で両者を合成すると、単射 `θ ↪ a` が単に存在する。これと `θ ∈ β` を分出の規則に入れると `θ ∈ θ` となり、非反射性に矛盾する。したがって `θ` は周囲の基数である。
+**補題** (`θ-card`{.Agda}) `θ`{.Agda} が `β`{.Agda} に属すなら、`θ`{.Agda} は基数である。`δ ∈ θ`{.Agda} とし、`f`{.Agda} が `θ`{.Agda} から `δ`{.Agda} への単射だとする。`θ-inj`{.Agda} により `δ`{.Agda} は `a`{.Agda} へ単に単射に入るので、層化存在量化の内側で `f`{.Agda} と合成すれば、`θ`{.Agda} から `a`{.Agda} への単に存在する単射が得られる。`θ ∈ β`{.Agda} なので、`θ-in`{.Agda} は `θ`{.Agda} を `θ`{.Agda} に入れるが、これは `∈-irrefl`{.Agda} が排除する。
 <!--/-->
 
 ```agda
-  θ-card : ⟨ θ ∈ˢ β ⟩ → IsCardinal θ
-  θ-card θ∈β δ δ∈θ f =
-    ∈-irrefl θ (θ-in θ θ∈β (map₁ (comp-inj f) (θ-inj δ δ∈θ)))
+  θ-card : θ ∈ᵗ β → IsCardinal θ
+  θ-card θ∈β δ δ∈θ f = ∈-irrefl θ (θ-in θ θ∈β (map♯ (comp-inj f) (θ-inj δ δ∈θ)))
 ```
 
 <!--en-->
-It remains to prove `θ ∈ β`, and one ordinal `γ ∈ β` with no injection into `a` is enough. Trichotomy compares the two ordinals `θ` and `β`; the next clauses eliminate equality and the case in which `β` lies below `θ`.
+**Lemma** (`θ∈β`{.Agda}) If an ordinal `γ`{.Agda} in the bound has no injection into `a`{.Agda}, then `θ`{.Agda} belongs to the bound. The ordinals `θ`{.Agda} and `β`{.Agda} are compared by trichotomy (`ord-tri`{.Agda}). Its outcome is a sheaf existential, and the goal `θ ∈ β`{.Agda} is a null proposition, so `rec♯`{.Agda} lets us treat the three cases `Tri θ β`{.Agda} one at a time.
 <!--zh-->
-还需证明 `θ ∈ β`，而界内只要有一个不能单射到 `a` 的序数 `γ ∈ β` 即已足够。三分法比较序数 `θ` 与 `β`；接下来的分支将排除相等情形以及 `β` 位于 `θ` 之下的情形。
+**引理** (`θ∈β`{.Agda}) 若界中的某个序数 `γ`{.Agda} 不能单射到 `a`{.Agda}，则 `θ`{.Agda} 属于界。序数 `θ`{.Agda} 与 `β`{.Agda} 由三分律 (`ord-tri`{.Agda}) 比较。其结果是层化存在量化，而目标 `θ ∈ β`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们逐个处理 `Tri θ β`{.Agda} 的三种情形。
 <!--ja-->
-残る課題は `θ ∈ β` の証明であり、`a` へ単射できない順序数 `γ ∈ β` が一つあれば十分である。三分性によって二つの順序数 `θ` と `β` を比較し、次の各場合で等しい場合と `β` が `θ` より下にある場合を退ける。
+**補題** (`θ∈β`{.Agda}) 上界の中の順序数 `γ`{.Agda} が `a`{.Agda} へ単射に入らないなら、`θ`{.Agda} は上界に属する。順序数 `θ`{.Agda} と `β`{.Agda} を三分律 (`ord-tri`{.Agda}) で比べる。その結果は層化存在量化であり、目標 `θ ∈ β`{.Agda} は零化命題なので、`rec♯`{.Agda} によって `Tri θ β`{.Agda} の三つの場合を一つずつ扱える。
 <!--/-->
 
 ```agda
-  θ∈β : (γ : SV.S) → ⟨ γ ∈ˢ β ⟩ → (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀)
-      → ⟨ θ ∈ˢ β ⟩
-  θ∈β γ γ∈β noinj = go (ord-tri θ θ-ord β oβ)
+  θ∈β : (γ : V♯) → γ ∈ᵗ β → (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀) → θ ∈ᵗ β
+  θ∈β γ γ∈β noinj = rec♯ ((θ ∈ β) .fst) ((θ ∈ β) .snd) go (ord-tri θ θ-ord β oβ)
     where
-    go : Tri θ β → ⟨ θ ∈ˢ β ⟩
 ```
 
 <!--en-->
-Trichotomy leaves only `θ ∈ β`. That case gives the result directly. If `θ ≡ β`, transporting `γ ∈ β` makes `γ` a member of `θ`; its separating condition then contradicts the assumed absence of an injection `γ ↪ a`. If `β ∈ θ`, the inclusion `θ ⊆ β` gives `β ∈ β`, again a contradiction. This locates `θ` below the chosen bound without asserting that it is the least ordinal with any property.
+If `θ ∈ β`{.Agda}, there is nothing to prove.
 <!--zh-->
-三分法中只有 `θ ∈ β` 能够成立，此时结论直接得到。若 `θ ≡ β`，沿等式运输 `γ ∈ β` 会使 `γ` 成为 `θ` 的元素；其分离条件随即与「不存在单射 `γ ↪ a`」的假设矛盾。若 `β ∈ θ`，包含关系 `θ ⊆ β` 又会推出 `β ∈ β`。因此这里只把 `θ` 定位在所选上界之下，并未断言它是满足某种性质的最小序数。
+若 `θ ∈ β`{.Agda}，则无需证明。
 <!--ja-->
-三分性のうち成立しうるのは `θ ∈ β` だけで、この場合は結論が直ちに得られる。`θ ≡ β` なら、`γ ∈ β` を等式に沿って運ぶことで `γ ∈ θ` となり、その分出条件が単射 `γ ↪ a` は存在しないという仮定に反する。`β ∈ θ` なら、包含 `θ ⊆ β` から `β ∈ β` が従い、やはり矛盾する。ここで示したのは `θ` が選んだ上界より下にあることだけで、何らかの性質をもつ最小の順序数だとは述べていない。
+`θ ∈ β`{.Agda} なら、示すことはない。
 <!--/-->
 
 ```agda
+    go : Tri θ β → θ ∈ᵗ β
     go (inl θ∈β')      = θ∈β'
-    go (inr (inl e))   =
-      ⊥₀-rec (rec₁ isProp⊥ noinj
-        (θ-inj γ (subst (λ v → ⟨ γ ∈ˢ v ⟩) (sym e) γ∈β)))
+```
+
+<!--en-->
+If `θ ≡ β`{.Agda}, transport gives `γ ∈ θ`{.Agda} from `γ ∈ β`{.Agda}. Then `θ-inj`{.Agda} says that `γ`{.Agda} merely injects into `a`{.Agda}. We eliminate this into the empty proposition, which is null, and obtain the contradiction from the hypothesis `noinj`{.Agda}.
+<!--zh-->
+若 `θ ≡ β`{.Agda}，传输把 `γ ∈ β`{.Agda} 变成 `γ ∈ θ`{.Agda}。于是 `θ-inj`{.Agda} 说明 `γ`{.Agda} 仅仅单射到 `a`{.Agda}。我们把它消去到零化的空命题之中，由假设 `noinj`{.Agda} 得到矛盾。
+<!--ja-->
+`θ ≡ β`{.Agda} なら、輸送により `γ ∈ β`{.Agda} から `γ ∈ θ`{.Agda} が得られる。すると `θ-inj`{.Agda} は、`γ`{.Agda} が `a`{.Agda} へ単に単射に入ることを述べる。これを零化命題である空命題へ除去し、仮定 `noinj`{.Agda} から矛盾を得る。
+<!--/-->
+
+```agda
+    go (inr (inl e))   = ⊥₀-rec (rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ i → lift (noinj i))
+                           (θ-inj γ (subst (γ ∈ᵗ_) (sym e) γ∈β)) .lower)
+```
+
+<!--en-->
+If `β ∈ θ`{.Agda}, then `θ ⊆ β`{.Agda} gives `β ∈ β`{.Agda}, which `∈-irrefl`{.Agda} excludes. Thus only the first case survives.
+<!--zh-->
+若 `β ∈ θ`{.Agda}，则由 `θ ⊆ β`{.Agda} 得到 `β ∈ β`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。因此只有第一种情形成立。
+<!--ja-->
+`β ∈ θ`{.Agda} なら、`θ ⊆ β`{.Agda} から `β ∈ β`{.Agda} が得られるが、これは `∈-irrefl`{.Agda} が排除する。したがって第一の場合だけが残る。
+<!--/-->
+
+```agda
     go (inr (inr β∈θ)) = ⊥₀-rec (∈-irrefl β (θ⊆β β β∈θ))
 ```
+
 </div>
 </details>
 
 <!--en-->
-## Reducing to an ambient bound
-<!--zh-->
-## 归结为环境上界
-<!--ja-->
-## 周囲の上界へ帰着する
-<!--/-->
+## From a non-injectable ordinal to a larger cardinal
 
-<!--en-->
-The Hartogs input is stated in its weakest form: for every ordinal, some ordinal does not inject into it. No constructibility, no coding, and no leastness is carried by this type; the truncated existential names an ordinal and its non-injectivity alone.
+The separation needs one ordinal that does not inject into `a`{.Agda}. The next definition states this input for all ordinals at once, in its weakest form. Nothing about constructibility or leastness is asked, only that such an ordinal exists in the sheaf-existential sense.
+
+**Definition** (`NoInjOrd`{.Agda}) For every ordinal `x`{.Agda} there is, in the sense of the sheaf existential, an ordinal `γ`{.Agda} that does not inject into `x`{.Agda}.
 <!--zh-->
-Hartogs 输入以其最弱形式陈述：对每个序数，都存在某个序数不能单射入它。该类型不携带可构造性、编码或最小性；截断存在只命名一个序数及其不可注入性。
+## 从不可单射的序数到更大的基数
+
+分离需要一个不能单射到 `a`{.Agda} 中的序数。下面的定义把这一输入对所有序数一次性陈述，且取最弱的形式。它不要求关于可构造性或最小性的任何信息，只要求这样的序数在层化存在量化的意义下存在。
+
+**定义** (`NoInjOrd`{.Agda}) 对每个序数 `x`{.Agda}，在层化存在量化的意义下存在一个不能单射到 `x`{.Agda} 中的序数 `γ`{.Agda}。
 <!--ja-->
-Hartogs の入力は、最も弱い形で述べられる。すべての順序数に対して、それに単射しない順序数が存在する、ということである。この型は構成可能性も符号化も最小性も運ばない。切り詰められた存在が名指すのは、順序数とその非単射性だけである。
+## 単射に入らない順序数から、より大きい基数へ
+
+分出には、`a`{.Agda} へ単射に入らない順序数が一つ要る。次の定義は、この入力をすべての順序数について一度に、最も弱い形で述べる。構成可能性や最小性については何も要求せず、そのような順序数が層化存在量化の意味で存在することだけを求める。
+
+**定義** (`NoInjOrd`{.Agda}) すべての順序数 `x`{.Agda} に対して、層化存在量化の意味で、`x`{.Agda} へ単射に入らない順序数 `γ`{.Agda} が存在する。
 <!--/-->
 
 ```agda
 NoInjOrd : Type (ℓ-suc ℓ)
-NoInjOrd = (x : SV.S) → IsOrd x
-         → ∥ Σ[ γ ∶ SV.S ] (IsOrd γ × (⟪ γ ⟫ ↪ ⟪ x ⟫ → ⊥₀)) ∥₁
+NoInjOrd = (x : V♯) → IsOrd x → ∥ Σ[ γ ∶ V♯ ] (IsOrd γ × (⟪ γ ⟫ ↪ ⟪ x ⟫ → ⊥₀)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The positional lemma compares two ordinals and concludes that the first belongs to the second. Trichotomy decides three cases, and two of them are contradictory.
+A non-injectable ordinal lies above `a`{.Agda}.
+
+**Lemma** (`above`{.Agda}) If `a`{.Agda} and `γ`{.Agda} are ordinals and `γ`{.Agda} does not inject into `a`{.Agda}, then `a ∈ γ`{.Agda}. We compare `γ`{.Agda} and `a`{.Agda} by trichotomy, whose outcome is a sheaf existential; the goal `a ∈ γ`{.Agda} is a null proposition, so `rec♯`{.Agda} applies. Two of the three cases give an injection of `γ`{.Agda} into `a`{.Agda}, and only the third survives.
 <!--zh-->
-位置性引理比较两个序数并断言前者属于后者。三分法判定三种情形，其中两种矛盾。
+不可单射的序数位于 `a`{.Agda} 之上。
+
+**引理** (`above`{.Agda}) 若 `a`{.Agda} 与 `γ`{.Agda} 是序数，且 `γ`{.Agda} 不能单射到 `a`{.Agda} 中，则 `a ∈ γ`{.Agda}。我们用三分律比较 `γ`{.Agda} 与 `a`{.Agda}，其结果是层化存在量化；目标 `a ∈ γ`{.Agda} 是零化命题，所以可以应用 `rec♯`{.Agda}。三种情形中有两种给出 `γ`{.Agda} 到 `a`{.Agda} 的单射，只有第三种成立。
 <!--ja-->
-位置づけの補題は、二つの順序数を比較し、最初のものが二つ目に属することを結論する。三岐性が三つの場合を判定し、そのうち二つは矛盾する。
+単射に入らない順序数は `a`{.Agda} より上にある。
+
+**補題** (`above`{.Agda}) `a`{.Agda} と `γ`{.Agda} が順序数で、`γ`{.Agda} が `a`{.Agda} へ単射に入らないなら、`a ∈ γ`{.Agda} である。`γ`{.Agda} と `a`{.Agda} を三分律で比べると、その結果は層化存在量化であり、目標 `a ∈ γ`{.Agda} は零化命題なので `rec♯`{.Agda} が使える。三つの場合のうち二つは `γ`{.Agda} から `a`{.Agda} への単射を与え、第三の場合だけが残る。
 <!--/-->
 
 ```agda
-above : (a γ : SV.S) → IsOrd a → IsOrd γ → (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀)
-      → ⟨ a ∈ˢ γ ⟩
-above a γ oa oγ noinj = go (ord-tri γ oγ a oa)
+above : (a γ : V♯) → IsOrd a → IsOrd γ → (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀) → a ∈ᵗ γ
+above a γ oa oγ noinj = rec♯ ((a ∈ γ) .fst) ((a ∈ γ) .snd) go (ord-tri γ oγ a oa)
   where
-  idInj : ⟪ γ ⟫ ↪ ⟪ γ ⟫
 ```
 
 <!--en-->
-The identity injection of the ordinal into itself is named first. If the second ordinal were below the first, or equal to it, the transported injection would contradict the non-injectivity hypothesis.
+The identity injection of `γ`{.Agda} into itself is named first, since the equality case transports it along `γ ≡ a`{.Agda}.
 <!--zh-->
-先命名序数到其自身的恒等单射。若第二序数低于或等于第一序数，经搬运的单射将与不可注入假设矛盾。
+先给出 `γ`{.Agda} 到自身的恒等单射，因为相等的情形要把它沿 `γ ≡ a`{.Agda} 传输。
 <!--ja-->
-まず、順序数から自分自身への恒等単射に名前を付ける。二つ目の順序数が一つ目より下か等しいなら、運ばれた単射が非単射性の仮定と矛盾する。
+先に `γ`{.Agda} から自身への恒等単射に名前を付ける。等しい場合に、これを `γ ≡ a`{.Agda} に沿って輸送するからである。
 <!--/-->
 
 ```agda
+  idInj : ⟪ γ ⟫ ↪ ⟪ γ ⟫
   idInj = (λ m → m) , (λ m n e → e)
-  go : Tri γ a → ⟨ a ∈ˢ γ ⟩
-  go (inl γ∈a)      = ⊥₀-rec (noinj (ord-emb γ a oa γ∈a))
-  go (inr (inl e))  =
-    ⊥₀-rec (noinj (subst (λ v → ⟪ γ ⟫ ↪ ⟪ v ⟫) e idInj))
 ```
 
 <!--en-->
-Only the third case of the trichotomy survives, which is the announced membership.
+If `γ ∈ a`{.Agda}, then `ord-emb`{.Agda} injects `γ`{.Agda} into `a`{.Agda}, against the hypothesis.
 <!--zh-->
-只有三分法的第三种情形存留，即所宣告的成员关系。
+若 `γ ∈ a`{.Agda}，则 `ord-emb`{.Agda} 把 `γ`{.Agda} 单射到 `a`{.Agda} 中，与假设矛盾。
 <!--ja-->
-三岐性の三つ目の場合だけが残り、それが宣言された所属である。
+`γ ∈ a`{.Agda} なら、`ord-emb`{.Agda} が `γ`{.Agda} を `a`{.Agda} へ単射に入れ、仮定に反する。
+<!--/-->
+
+```agda
+  go : Tri γ a → a ∈ᵗ γ
+  go (inl γ∈a)       = ⊥₀-rec (noinj (ord-emb γ a oa γ∈a))
+```
+
+<!--en-->
+If `γ ≡ a`{.Agda}, the identity injection of `γ`{.Agda}, transported along the equation, is an injection of `γ`{.Agda} into `a`{.Agda}, again against the hypothesis.
+<!--zh-->
+若 `γ ≡ a`{.Agda}，`γ`{.Agda} 的恒等单射沿该等式传输后，就是 `γ`{.Agda} 到 `a`{.Agda} 的单射，同样与假设矛盾。
+<!--ja-->
+`γ ≡ a`{.Agda} なら、`γ`{.Agda} の恒等単射を等式に沿って輸送したものが `γ`{.Agda} から `a`{.Agda} への単射となり、やはり仮定に反する。
+<!--/-->
+
+```agda
+  go (inr (inl e))   = ⊥₀-rec (noinj (subst (λ v → ⟪ γ ⟫ ↪ ⟪ v ⟫) e idInj))
+```
+
+<!--en-->
+The remaining case is the conclusion `a ∈ γ`{.Agda}.
+<!--zh-->
+剩下的情形就是结论 `a ∈ γ`{.Agda}。
+<!--ja-->
+残る場合が結論 `a ∈ γ`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -567,167 +516,290 @@ Only the third case of the trichotomy survives, which is the announced membershi
 ```
 
 <!--en-->
-Suppose an explicit ordinal `γ` with no injection into `a` has been given. The separated set formed from this witness is explicitly available and is proved to be an ordinal, an ambient cardinal, and strictly above `a`. The surrounding existence claim may still be truncated; this lemma itself maps an unpacked witness to an unpacked result.
+**Lemma** (`cardAboveAt`{.Agda}) Given an ordinal `a`{.Agda} and an ordinal `γ`{.Agda} with no injection into `a`{.Agda}, there is an ordinal cardinal `θ`{.Agda} with `a ∈ θ`{.Agda}. The lemma applies the separation `Sep`{.Agda} with the bound `sucV γ`{.Agda}, the successor of `γ`{.Agda}, which is an ordinal by `suc-ord`{.Agda}. The conclusion lists the ordinality `S.θ-ord`{.Agda}, the cardinality `S.θ-card θ∈sγ`{.Agda} and the membership `S.a∈θ a∈sγ`{.Agda}, whose two hypotheses are proved in the `where`{.Agda} block.
 <!--zh-->
-设已显式给出一个不能单射到 `a` 的序数 `γ`。由该见证形成的分离集是显式可得的，并被证明是序数、环境基数且严格位于 `a` 之上。外围的存在陈述仍可带有命题截断；本引理只是把已拆出的见证映为已拆出的结果。
+**引理** (`cardAboveAt`{.Agda}) 给定序数 `a`{.Agda} 与不能单射到 `a`{.Agda} 中的序数 `γ`{.Agda}，存在序数基数 `θ`{.Agda} 使 `a ∈ θ`{.Agda}。该引理以 `γ`{.Agda} 的后继 `sucV γ`{.Agda} 为界应用分离 `Sep`{.Agda}，由 `suc-ord`{.Agda}，这个界是序数。结论依次给出序数性 `S.θ-ord`{.Agda}、基数性 `S.θ-card θ∈sγ`{.Agda} 和成员关系 `S.a∈θ a∈sγ`{.Agda}，后两者的假设在 `where`{.Agda} 块中证明。
 <!--ja-->
-`a` へ単射できない順序数 `γ` が明示的に与えられたとする。この証人から作る分出集合は明示的に得られ、順序数であり、周囲の基数であり、`a` より真に大きいことが証明される。外側の存在の主張は切り詰められていてもよく、この補題は取り出された証人を取り出された結果へ写す。
+**補題** (`cardAboveAt`{.Agda}) 順序数 `a`{.Agda} と、`a`{.Agda} へ単射に入らない順序数 `γ`{.Agda} が与えられたとき、`a ∈ θ`{.Agda} を満たす順序数の基数 `θ`{.Agda} が存在する。この補題は、`γ`{.Agda} の後者 `sucV γ`{.Agda} を上界として分出 `Sep`{.Agda} を適用する。`suc-ord`{.Agda} により、この上界は順序数である。結論は順序数性 `S.θ-ord`{.Agda}、基数性 `S.θ-card θ∈sγ`{.Agda}、帰属 `S.a∈θ a∈sγ`{.Agda} を並べ、後の二つの仮定は `where`{.Agda} ブロックで証明する。
 <!--/-->
 
 ```agda
-cardAboveAt : (a : SV.S) → IsOrd a
-  → Σ[ γ ∶ SV.S ] (IsOrd γ × (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀))
-  → Σ[ θ ∶ SV.S ] (IsOrd θ × IsCardinal θ × ⟨ a ∈ˢ θ ⟩)
-cardAboveAt a oa (γ , oγ , noinj) =
-  S.θ , S.θ-ord , S.θ-card θ∈sγ , S.a∈θ a∈sγ
-```
-
-<!--en-->
-Use the ordinal successor `sucV γ` as the bound for separation. The witness lies in its own successor. The lemma `above` gives `a ∈ γ`, and transitivity of the successor ordinal then also places `a` inside the bound.
-<!--zh-->
-取序数后继 `sucV γ` 作为分离所用的界。见证 `γ` 属于它自己的后继；引理 `above` 给出 `a ∈ γ`，再由后继序数的传递性得到 `a` 也属于该界。
-<!--ja-->
-分出の上界として順序数の後続 `sucV γ` を使う。証人 `γ` は自分自身の後続に属する。補題 `above` から `a ∈ γ` が得られ、後続順序数の推移性により `a` もこの上界に属する。
-<!--/-->
-
-```agda
+cardAboveAt : (a : V♯) → IsOrd a
+  → Σ[ γ ∶ V♯ ] (IsOrd γ × (⟪ γ ⟫ ↪ ⟪ a ⟫ → ⊥₀))
+  → Σ[ θ ∶ V♯ ] (IsOrd θ × IsCardinal θ × (a ∈ᵗ θ))
+cardAboveAt a oa (γ , oγ , noinj) = S.θ , S.θ-ord , S.θ-card θ∈sγ , S.a∈θ a∈sγ
   where
-  module S = Sep a (sucV γ) (suc-ord oγ)
-  γ∈sγ : ⟨ γ ∈ˢ sucV γ ⟩
-  γ∈sγ = self∈sucV γ
-  a∈sγ : ⟨ a ∈ˢ sucV γ ⟩
 ```
 
 <!--en-->
-The two needed side conditions now follow. From `a ∈ γ ∈ sucV γ` we obtain `a ∈ sucV γ`, so the identity injection places `a` in the separated set. The witness `γ ∈ sucV γ` and its failure to inject into `a` force the separated set itself to lie below the bound, enabling the cardinal proof.
+The module `S`{.Agda} is the separation at the bound `sucV γ`{.Agda}. The witness `γ`{.Agda} lies in its own successor, by `self∈sucV`{.Agda}.
 <!--zh-->
-所需的两个旁条件现在都可得到。由 `a ∈ γ ∈ sucV γ` 推出 `a ∈ sucV γ`，所以恒等单射把 `a` 放入分离集。另一方面，见证满足 `γ ∈ sucV γ` 且不能单射到 `a`，因而迫使分离集本身位于界内，使基数性证明得以应用。
+模块 `S`{.Agda} 是在界 `sucV γ`{.Agda} 处的分离。见证 `γ`{.Agda} 由 `self∈sucV`{.Agda} 属于它自己的后继。
 <!--ja-->
-必要な二つの条件がそろう。`a ∈ γ ∈ sucV γ` から `a ∈ sucV γ` が得られるので、恒等単射によって `a` は分出集合に入る。また、証人は `γ ∈ sucV γ` を満たし、`a` へ単射できないため、分出集合自身が上界の中にあることが強制され、基数性の証明を適用できる。
+モジュール `S`{.Agda} は上界 `sucV γ`{.Agda} での分出である。証人 `γ`{.Agda} は `self∈sucV`{.Agda} によりそれ自身の後者に属する。
 <!--/-->
 
 ```agda
+  module S = Sep a (sucV γ) (suc-ord oγ)
+  γ∈sγ : γ ∈ᵗ sucV γ
+  γ∈sγ = self∈sucV γ
+```
+
+<!--en-->
+By `above`{.Agda}, `a ∈ γ`{.Agda}, and transitivity of the successor ordinal then gives `a ∈ sucV γ`{.Agda}. Hence `S.a∈θ`{.Agda} applies and puts `a`{.Agda} into `θ`{.Agda}.
+<!--zh-->
+由 `above`{.Agda} 得 `a ∈ γ`{.Agda}，后继序数的传递性于是给出 `a ∈ sucV γ`{.Agda}。因此 `S.a∈θ`{.Agda} 适用，把 `a`{.Agda} 放进 `θ`{.Agda}。
+<!--ja-->
+`above`{.Agda} により `a ∈ γ`{.Agda} であり、後者の順序数の推移性から `a ∈ sucV γ`{.Agda} が得られる。したがって `S.a∈θ`{.Agda} が適用でき、`a`{.Agda} が `θ`{.Agda} に入る。
+<!--/-->
+
+```agda
+  a∈sγ : a ∈ᵗ sucV γ
   a∈sγ = suc-ord oγ .fst (above a γ oa oγ noinj) γ∈sγ
-  θ∈sγ : ⟨ S.θ ∈ˢ sucV γ ⟩
+```
+
+<!--en-->
+The witness `γ`{.Agda} and its failure to inject into `a`{.Agda} place `θ`{.Agda} below the bound by `S.θ∈β`{.Agda}, and this enables the cardinality proof `S.θ-card`{.Agda}.
+<!--zh-->
+见证 `γ`{.Agda} 及其不能单射到 `a`{.Agda} 中，由 `S.θ∈β`{.Agda} 把 `θ`{.Agda} 放在界之下，这使基数性证明 `S.θ-card`{.Agda} 得以应用。
+<!--ja-->
+証人 `γ`{.Agda} と、それが `a`{.Agda} へ単射に入らないことから、`S.θ∈β`{.Agda} により `θ`{.Agda} は上界の下に置かれ、基数性の証明 `S.θ-card`{.Agda} が使えるようになる。
+<!--/-->
+
+```agda
+  θ∈sγ : S.θ ∈ᵗ sucV γ
   θ∈sγ = S.θ∈β γ γ∈sγ noinj
 ```
 
 <!--en-->
-The ambient existence theorem restores the truncation: from the Hartogs input, which supplies a witness for every ordinal, it produces, for the given ordinal `a`, the truncated ambient cardinal above it.
+**Lemma** (`ambientCardAbove`{.Agda}) Under the Hartogs input, every ordinal `a`{.Agda} has an ambient ordinal cardinal above it, in the sense of the sheaf existential. The input supplies `γ`{.Agda} in a sheaf existential, and `map♯`{.Agda} applies `cardAboveAt`{.Agda} inside it.
 <!--zh-->
-环境存在定理恢复截断：由对每个序数都供给见证的 Hartogs 输入，它为给定序数 `a` 产出其上方的环境基数的截断存在。
+**引理** (`ambientCardAbove`{.Agda}) 在 Hartogs 输入之下，每个序数 `a`{.Agda} 在层化存在量化的意义下都有环境中的序数基数位于其上。输入在层化存在量化中提供 `γ`{.Agda}，`map♯`{.Agda} 在其内部应用 `cardAboveAt`{.Agda}。
 <!--ja-->
-周囲の存在定理が切り詰めを回復する。すべての順序数に証人を供給する Hartogs の入力から、与えられた順序数 `a` の上の周囲の基数の、切り詰められた存在を産み出す。
+**補題** (`ambientCardAbove`{.Agda}) Hartogs の入力のもとで、すべての順序数 `a`{.Agda} の上には、層化存在量化の意味で、周囲の順序数の基数がある。入力が層化存在量化の中で `γ`{.Agda} を与え、`map♯`{.Agda} がその内側で `cardAboveAt`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-ambientCardAbove : NoInjOrd → (a : SV.S) → IsOrd a
-  → ∥ Σ[ θ ∶ SV.S ] (IsOrd θ × IsCardinal θ × ⟨ a ∈ˢ θ ⟩) ∥₁
-ambientCardAbove ni a oa = map₁ (cardAboveAt a oa) (ni a oa)
+ambientCardAbove : NoInjOrd → (a : V♯) → IsOrd a
+  → ∥ Σ[ θ ∶ V♯ ] (IsOrd θ × IsCardinal θ × (a ∈ᵗ θ)) ∥♯[ ℓ ]
+ambientCardAbove ni a oa = map♯ (cardAboveAt a oa) (ni a oa)
 ```
 
 <!--en-->
-The ambient existence theorem is now transferred to `L`. Of the three mathematical hypotheses on `κ`, this construction uses its ordinality to invoke the ambient theorem. Its internal cardinality and its being outside `ω` are stronger assumptions of the stated result, appropriate to the later application to infinite cardinals, but no step of this existence proof consumes them.
+**Theorem** (`noInjOrd→CardAboveLᵀ`{.Agda}) The Hartogs input implies the target statement. Given a constructible ordinal `κ`{.Agda}, we take the ambient cardinal above `κ .fst`{.Agda} from `ambientCardAbove`{.Agda} and transfer it, inside the sheaf existential, by the function `build`{.Agda}.
 <!--zh-->
-现在把环境中的存在定理转入 `L`。关于 `κ` 的三项数学假设中，这个构造使用其序数性来调用环境定理。内部基数性以及 `κ` 不属于 `ω` 是所陈述结果保留的较强假设，适合稍后对无限基数的应用，但本存在性证明的步骤并未使用它们。
+**定理** (`noInjOrd→CardAboveLᵀ`{.Agda}) Hartogs 输入蕴涵目标陈述。给定可构造的序数 `κ`{.Agda}，我们从 `ambientCardAbove`{.Agda} 取得 `κ .fst`{.Agda} 之上的环境基数，并在层化存在量化之内用函数 `build`{.Agda} 转移它。
 <!--ja-->
-ここで、周囲での存在定理を `L` へ移す。`κ` に関する三つの数学的仮定のうち、この構成が周囲の定理を適用するために使うのは順序数性である。内部での基数性と `ω` に属さないことは、後で無限基数に適用するのに適した、定理のより強い仮定であるが、この存在証明の各段階では使われない。
+**定理** (`noInjOrd→CardAboveLᵀ`{.Agda}) Hartogs の入力は目標の主張を含意する。構成可能な順序数 `κ`{.Agda} が与えられたとき、`ambientCardAbove`{.Agda} から `κ .fst`{.Agda} の上にある周囲の基数をとり、層化存在量化の内側で関数 `build`{.Agda} によって移送する。
 <!--/-->
 
 ```agda
 noInjOrd→CardAboveLᵀ : NoInjOrd → CardAboveLᵀ
-noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω =
-  map₁ build (ambientCardAbove ni (κ .fst) oκ)
+noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω = map♯ build (ambientCardAbove ni (κ .fst) oκ)
   where
-  build : Σ[ θ ∶ SV.S ] (IsOrd θ × IsCardinal θ × ⟨ κ .fst ∈ˢ θ ⟩)
 ```
 
 <!--en-->
-The ambient cardinal is presented as an element of `L` at its own successor stage, its cardinality is transported into the internal predicate by the one-directional comparison, and the membership of `κ` below it passes through unchanged.
+**Proof** The function `build`{.Agda} sends an ambient triple `(θ , oθ , cθ , κ∈θ)`{.Agda} to a constructible one. Every ordinal is constructible, and `ordL`{.Agda} packages `θ`{.Agda} with this proof as an element of `SL.S`{.Agda}. The ordinality and the membership of `κ`{.Agda} pass unchanged, and `ambient→internal`{.Agda} supplies the internal cardinality.
 <!--zh-->
-环境基数在其自身后继层处呈现为 `L` 的元素，其基数性经单向比较转入内部谓词，而 `κ` 位于其下的成员关系原样通过。
+**证明** 函数 `build`{.Agda} 把环境中的三元组 `(θ , oθ , cθ , κ∈θ)`{.Agda} 送到可构造的三元组。每个序数都是可构造的，`ordL`{.Agda} 把 `θ`{.Agda} 与这一证明打包成 `SL.S`{.Agda} 的元素。序数性与 `κ`{.Agda} 的属于关系保持不变，内部基数性由 `ambient→internal`{.Agda} 提供。
 <!--ja-->
-周囲の基数は、その自身の後続の段階で `L` の要素として提示され、その基数性は一方向の比較によって内部の述語へ運ばれ、`κ` がその下に属することはそのまま通る。
+**証明** 関数 `build`{.Agda} は周囲の組 `(θ , oθ , cθ , κ∈θ)`{.Agda} を構成可能な組へ送る。すべての順序数は構成可能であり、`ordL`{.Agda} が `θ`{.Agda} をこの証明とともに `SL.S`{.Agda} の要素としてまとめる。順序数性と `κ`{.Agda} の所属はそのまま保たれ、内部の基数性は `ambient→internal`{.Agda} が与える。
 <!--/-->
 
 ```agda
-        → Σ[ θ ∶ SL.S ]
-            (IsOrd (θ .fst) × IsCardinalL θ × ⟨ κ .fst ∈ˢ θ .fst ⟩)
-  build (θ , oθ , cθ , κ∈θ) =
-    ordL θ oθ , oθ , ambient→internal (ordL θ oθ) cθ , κ∈θ
+  build : Σ[ θ ∶ V♯ ] (IsOrd θ × IsCardinal θ × (κ .fst ∈ᵗ θ))
+        → Σ[ θ ∶ SL.S ] (IsOrd (θ .fst) × IsCardinalL θ × (κ .fst ∈ᵗ θ .fst))
+  build (θ , oθ , cθ , κ∈θ) = ordL θ oθ , oθ , ambient→internal (ordL θ oθ) cθ , κ∈θ
 ```
 
 <!--en-->
 ## The Hartogs ordinal
+
+It remains to supply the Hartogs input: for any ambient set `a`{.Agda}, an ordinal `μ`{.Agda} with no injection of its presentation into that of `a`{.Agda}. Two resizing principles meet here, and each has a precise task.
+
+Ω♯-resizing gives a small type `Ω`{.Agda} of codes for the truth values in `Ω♯ ℓ`{.Agda}, through the module `Encoding`{.Agda}. A relation on a presentation is a function into `Ω`{.Agda}, so the relations form a type at level `ℓ`{.Agda}. The relations that matter are the transitive and well-founded ones. That property, `Good R`{.Agda} below, is a null proposition at level `ℓ-suc ℓ`{.Agda}: accessibility evidence glues along irrefutable propositions of level `ℓ`{.Agda}, so it lives one level up. The collapses of these relations are to be bounded by `boundingOrd`{.Agda}, which bounds a family of ordinals indexed by a type of level `ℓ`{.Agda}. The type of well-founded relations must therefore be small, and this is what [null resizing]{.term-ref #null-resizing} provides. It is the only use of `nr`{.Agda} in this chapter.
+
+**Construction** (`small`{.Agda}) A null proposition `P`{.Agda} at level `ℓ-suc ℓ`{.Agda} has a small copy `small P nP`{.Agda}, the first component of `nr P nP`{.Agda}. The four definitions of the block that begins here are opaque, so that later goals mention `small`{.Agda} and not the instance `nr`{.Agda}.
 <!--zh-->
 ## Hartogs 序数
+
+剩下要提供 Hartogs 输入：对任意环境集合 `a`{.Agda}，一个序数 `μ`{.Agda}，使它的呈现不能单射到 `a`{.Agda} 的呈现中。两条降级原理在这里相遇，各自承担确定的任务。
+
+Ω♯ 降级通过模块 `Encoding`{.Agda}，给出 `Ω♯ ℓ`{.Agda} 中真值的编码所成的小类型 `Ω`{.Agda}。呈现上的关系是取值于 `Ω`{.Agda} 的函数，所以关系构成等级 `ℓ`{.Agda} 上的类型。我们关心的关系是传递且良基的那些。这一性质，即下面的 `Good R`{.Agda}，是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题：可及性的证据沿等级 `ℓ`{.Agda} 上的不可反驳命题粘合，因此位于高一级。这些关系的塌缩要由 `boundingOrd`{.Agda} 来取上界，它为由等级 `ℓ`{.Agda} 的类型索引的序数族取上界。所以良基关系的类型必须是小的，这正是[零化命题降级]{.term-ref #null-resizing}所提供的。它是本章对 `nr`{.Agda} 的唯一使用。
+
+**构造** (`small`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的零化命题 `P`{.Agda} 有小副本 `small P nP`{.Agda}，即 `nr P nP`{.Agda} 的第一分量。从这里开始的块中的四个定义是不透明的，使后面的目标提到的是 `small`{.Agda}，而不是实例 `nr`{.Agda}。
 <!--ja-->
 ## Hartogs 順序数
+
+残るのは Hartogs の入力を与えることである。任意の周囲の集合 `a`{.Agda} に対して、提示が `a`{.Agda} の提示へ単射に入らないような順序数 `μ`{.Agda} を作る。ここで二つのリサイズの原理が出会い、それぞれが定まった役割をもつ。
+
+Ω♯ リサイズは、モジュール `Encoding`{.Agda} を通して、`Ω♯ ℓ`{.Agda} の真理値の符号からなる小さな型 `Ω`{.Agda} を与える。提示の上の関係は `Ω`{.Agda} に値をとる関数なので、関係はレベル `ℓ`{.Agda} の型をなす。重要なのは推移的で整礎な関係である。この性質、すなわち以下の `Good R`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。到達可能性の証拠はレベル `ℓ`{.Agda} の反論不能な命題に沿って貼り合わされるので、一つ上のレベルに住む。これらの関係の崩壊には `boundingOrd`{.Agda} で上界をとるが、これはレベル `ℓ`{.Agda} の型で添字づけられた順序数の族に上界を与える。したがって整礎な関係の型は小さくなければならず、それを与えるのが[零化命題リサイズ]{.term-ref #null-resizing}である。本章で `nr`{.Agda} を使うのはここだけである。
+
+**構成** (`small`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の零化命題 `P`{.Agda} は小さな複製 `small P nP`{.Agda}、すなわち `nr P nP`{.Agda} の第一成分をもつ。ここから始まるブロックの四つの定義は不透明であり、後のゴールに現れるのは実例 `nr`{.Agda} ではなく `small`{.Agda} になる。
 <!--/-->
 
+```agda
+opaque
+  small : (P : hProp (ℓ-suc ℓ)) → isNull ℓ P → hProp ℓ
+  small P nP = nr P nP .fst
+```
+
 <!--en-->
-The Hartogs construction is organized in a module over an arbitrary ambient set `a`. It produces an ordinal that cannot inject into `a` without assuming that `a` is itself an ordinal; ordinality is required only later, when non-injectivity is converted into the strict comparison `a ∈ γ`.
+**Lemma** (`smallEquiv`{.Agda}) The second component of `nr P nP`{.Agda} is an equivalence between `P`{.Agda} and its small copy.
 <!--zh-->
-Hartogs 构造在任意环境集合 `a` 上组织成一个模块。它不要求 `a` 本身是序数，就能产生一个不能单射到 `a` 的序数；只有稍后把不可注入性转成严格比较 `a ∈ γ` 时，才需要 `a` 的序数性。
+**引理** (`smallEquiv`{.Agda}) `nr P nP`{.Agda} 的第二分量是 `P`{.Agda} 与它的小副本之间的等价。
 <!--ja-->
-Hartogs の構成は、任意の周囲の集合 `a` を引数とするモジュールにまとめられる。`a` 自身が順序数であると仮定せずに、`a` へ単射できない順序数を作る。`a` の順序数性が必要になるのは、後で非単射性を厳密な比較 `a ∈ γ` へ変えるときだけである。
+**補題** (`smallEquiv`{.Agda}) `nr P nP`{.Agda} の第二成分は、`P`{.Agda} とその小さな複製の間の同値である。
+<!--/-->
+
+```agda
+  smallEquiv : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ ≃ ⟨ small X nX ⟩
+  smallEquiv X nX = nr X nX .snd
+```
+
+<!--en-->
+**Construction** (`toSmall`{.Agda} `fromSmall`{.Agda})
+
+- `toSmall`{.Agda} is the forward map of the equivalence, from `P`{.Agda} to its small copy.
+- `fromSmall`{.Agda} is its inverse.
+<!--zh-->
+**构造** (`toSmall`{.Agda} `fromSmall`{.Agda})
+
+- `toSmall`{.Agda} 是该等价的正向映射，从 `P`{.Agda} 到它的小副本。
+- `fromSmall`{.Agda} 是它的逆。
+<!--ja-->
+**構成** (`toSmall`{.Agda} `fromSmall`{.Agda})
+
+- `toSmall`{.Agda} はこの同値の順方向の写像で、`P`{.Agda} からその小さな複製へ向かう。
+- `fromSmall`{.Agda} はその逆である。
+<!--/-->
+
+```agda
+  toSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ → ⟨ small X nX ⟩
+  toSmall X nX = equivFun (smallEquiv X nX)
+
+  fromSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ small X nX ⟩ → ⟨ X ⟩
+  fromSmall X nX = invEq (smallEquiv X nX)
+```
+
+<!--en-->
+The encoding of truth values is opened for the rest of the chapter. It provides the small type `Ω`{.Agda}, the equivalence `decode`{.Agda} to `Ω♯ ℓ`{.Agda}, its inverse `code`{.Agda}, and the law `decode-code`{.Agda}.
+<!--zh-->
+从这里起，真值的编码在本章其余部分保持打开。它提供小类型 `Ω`{.Agda}、到 `Ω♯ ℓ`{.Agda} 的等价 `decode`{.Agda}、其逆 `code`{.Agda} 以及规律 `decode-code`{.Agda}。
+<!--ja-->
+真理値の符号化を、本章の残りのために開く。これは小さな型 `Ω`{.Agda}、`Ω♯ ℓ`{.Agda} への同値 `decode`{.Agda}、その逆 `code`{.Agda}、法則 `decode-code`{.Agda} を与える。
+<!--/-->
+
+```agda
+open Encoding Ω♯r
+```
+
+<!--en-->
+The module below fixes the set `a`{.Agda}. Its first stage collects the transitive well-founded relations on `⟪ a ⟫`{.Agda}. The second stage collapses each of them to an ordinal, and the third bounds the collapses by `μ`{.Agda}. The last stage shows that an injection of `μ`{.Agda} into `a`{.Agda} is impossible.
+<!--zh-->
+下面的模块固定集合 `a`{.Agda}。第一阶段收集 `⟪ a ⟫`{.Agda} 上的传递良基关系。第二阶段把其中每个关系塌缩成序数，第三阶段取 `μ`{.Agda} 作为这些塌缩的上界。最后一个阶段证明 `μ`{.Agda} 不可能单射到 `a`{.Agda} 中。
+<!--ja-->
+次のモジュールは集合 `a`{.Agda} を固定する。第一段階では `⟪ a ⟫`{.Agda} の上の推移的で整礎な関係を集める。第二段階ではそれぞれを順序数に崩壊させ、第三段階で崩壊の上界 `μ`{.Agda} をとる。最後の段階で、`μ`{.Agda} が `a`{.Agda} へ単射に入ることはありえないと示す。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Hartogs (a : SV.S) where
+module Hartogs (a : V♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-A relation on the presentation of `a` is a Boolean-valued function of two arguments.
+**Construction** (`Rel`{.Agda}) A relation on the presentation of `a`{.Agda} is a function that assigns a small truth value code to each pair of indices.
 <!--zh-->
-`a` 的呈现上的关系是一个二元布尔值函数。
+**构造** (`Rel`{.Agda}) `a`{.Agda} 的呈现上的关系，是给每一对索引指定一个小真值编码的函数。
 <!--ja-->
-`a` の提示の上の関係は、二つの引数をもつブール値の関数である。
+**構成** (`Rel`{.Agda}) `a`{.Agda} の提示の上の関係とは、各添字の対に小さな真理値の符号を割り当てる関数である。
 <!--/-->
 
 ```agda
   Rel : Type ℓ
-  Rel = ⟪ a ⟫ → ⟪ a ⟫ → Bool
+  Rel = ⟪ a ⟫ → ⟪ a ⟫ → Ω
 ```
 
 <!--en-->
-A Boolean relation holds of two arguments when its value is the Boolean true; the reading is a proposition, since Booleans form a set.
+**Construction** (`Holds`{.Agda}) A relation `R`{.Agda} holds at `x`{.Agda} and `y`{.Agda} when the truth value decoded from `R x y`{.Agda} holds. The result is a type at level `ℓ`{.Agda}, and it is a proposition because decoded truth values are null propositions.
 <!--zh-->
-布尔关系对其两个参数成立，当其取值为布尔真；由于布尔值构成集合，这一读取是命题。
+**构造** (`Holds`{.Agda}) 关系 `R`{.Agda} 在 `x`{.Agda} 与 `y`{.Agda} 处成立，当从 `R x y`{.Agda} 解码出的真值成立。其结果是等级 `ℓ`{.Agda} 上的类型，并且是命题，因为解码出的真值是零化命题。
 <!--ja-->
-ブールの関係が二つの引数について成立するのは、その値がブールの真であるときである。ブール値は集合を作るので、この読みは命題である。
+**構成** (`Holds`{.Agda}) 関係 `R`{.Agda} が `x`{.Agda} と `y`{.Agda} で成り立つとは、`R x y`{.Agda} から復号された真理値が成り立つことである。結果はレベル `ℓ`{.Agda} の型であり、復号された真理値は零化命題なので命題である。
 <!--/-->
 
 ```agda
-  Holds : Rel → ⟪ a ⟫ → ⟪ a ⟫ → Type ℓ-zero
-  Holds R x y = R x y ≡ true
+  Holds : Rel → ⟪ a ⟫ → ⟪ a ⟫ → Type ℓ
+  Holds R x y = ⟨ decode (R x y) ⟩♯
 ```
 
 <!--en-->
-A well-founded relation on the presentation of `a` is a Boolean relation that is transitive and well-founded. It is not required to be linear or trichotomous, so a member of this type is not yet a well order.
+**Definition** (`Good`{.Agda}) The relations to collect are the transitive and well-founded ones. Transitivity is the usual law for `Holds R`{.Agda}, and well-foundedness is the sheafified one, `Sheafified.WellFounded♯`{.Agda}, of the relation `Holds R`{.Agda} and the level `ℓ`{.Agda}. The pair is private, since only its small copy is used later.
 <!--zh-->
-`a` 的呈现上的良基关系是一个传递且良基的布尔关系。它不要求线性或三歧性，因此该类型的元素还不是良序。
+**定义** (`Good`{.Agda}) 要收集的关系是传递且良基的那些。传递性是 `Holds R`{.Agda} 的通常定律，良基性是关于关系 `Holds R`{.Agda} 与等级 `ℓ`{.Agda} 的层化良基性 `Sheafified.WellFounded♯`{.Agda}。这个二元组是私有的，因为后面只用到它的小副本。
 <!--ja-->
-`a` の提示の上の整礎的な関係とは、推移的かつ整礎的なブールの関係である。線形性や三岐性は要求されないので、この型の要素はまだ整列順序ではない。
+**定義** (`Good`{.Agda}) 集める関係は推移的で整礎なものである。推移性は `Holds R`{.Agda} についての通常の法則であり、整礎性は関係 `Holds R`{.Agda} とレベル `ℓ`{.Agda} についての層化された整礎性 `Sheafified.WellFounded♯`{.Agda} である。この対は非公開であり、後で使うのはその小さな複製だけである。
+<!--/-->
+
+```agda
+  private
+    Good : Rel → hProp (ℓ-suc ℓ)
+    Good R = (({x y z : ⟪ a ⟫} → Holds R x y → Holds R y z → Holds R x z)
+             × Sheafified.WellFounded♯ (Holds R) ℓ)
+```
+
+<!--en-->
+That the pair is a proposition has two sources. Transitivity is an implicit dependent function into propositions, because every decoded truth value is a proposition, and accessibility is a proposition by `isPropAcc♯`{.Agda}.
+<!--zh-->
+这个二元组是命题，有两个来源。传递性是取值于命题的隐式依值函数，因为每个解码出的真值都是命题；可及性是命题，由 `isPropAcc♯`{.Agda} 保证。
+<!--ja-->
+この対が命題であることには二つの源がある。推移性は命題に値をとる暗黙の依存関数であり、復号された真理値がすべて命題だからである。到達可能性は `isPropAcc♯`{.Agda} により命題である。
+<!--/-->
+
+```agda
+           , isProp× (isPropImplicitΠ λ x → isPropImplicitΠ λ y → isPropImplicitΠ λ z →
+                        isPropΠ λ (_ : Holds R x y) → isPropΠ λ (_ : Holds R y z) → decode (R x z) .fst .snd)
+                     (isPropΠ λ x → Sheafified.isPropAcc♯ (Holds R) ℓ {x})
+```
+
+<!--en-->
+**Lemma** (`nullGood`{.Agda}) For every relation `R`{.Agda}, the proposition `Good R`{.Agda} is null. Let `P`{.Agda} be irrefutable and let `f`{.Agda} give a proof of `Good R`{.Agda} under each proof of `P`{.Agda}. Transitivity is glued because the decoded truth value `decode (R x z)`{.Agda} is null, and well-foundedness is glued by the nullness of accessibility evidence, `nullAcc♯`{.Agda}. This nullness is what makes the resizing of `Good R`{.Agda} available.
+<!--zh-->
+**引理** (`nullGood`{.Agda}) 对每个关系 `R`{.Agda}，命题 `Good R`{.Agda} 是零化的。设 `P`{.Agda} 不可反驳，设 `f`{.Agda} 在 `P`{.Agda} 的每个证明之下给出 `Good R`{.Agda} 的证明。传递性可以粘合，因为解码出的真值 `decode (R x z)`{.Agda} 是零化的；良基性由可及性证据的零化性 `nullAcc♯`{.Agda} 粘合。正是这一零化性使 `Good R`{.Agda} 可以降级。
+<!--ja-->
+**補題** (`nullGood`{.Agda}) 任意の関係 `R`{.Agda} について、命題 `Good R`{.Agda} は零化命題である。`P`{.Agda} を反論不能とし、`f`{.Agda} が `P`{.Agda} の各証明のもとで `Good R`{.Agda} の証明を与えるとする。推移性が貼り合わされるのは、復号された真理値 `decode (R x z)`{.Agda} が零化命題だからであり、整礎性は到達可能性の証拠の零化性 `nullAcc♯`{.Agda} によって貼り合わされる。`Good R`{.Agda} のリサイズを可能にするのはこの零化性である。
+<!--/-->
+
+```agda
+    nullGood : (R : Rel) → isNull ℓ (Good R)
+    nullGood R P d f =
+        (λ {x} {y} {z} hxy hyz → decode (R x z) .snd P d λ p → f p .fst hxy hyz)
+      , λ x → Sheafified.nullAcc♯ (Holds R) ℓ x P d λ p → f p .snd x
+```
+
+<!--en-->
+**Definition** (`WFR`{.Agda}) A well-founded relation is a relation together with an element of the small copy of `Good R`{.Agda}. Because the copy lives at level `ℓ`{.Agda}, the type `WFR`{.Agda} lives at level `ℓ`{.Agda} too, and this is the smallness that the bounding step needs.
+<!--zh-->
+**定义** (`WFR`{.Agda}) 良基关系是一个关系，连同 `Good R`{.Agda} 的小副本中的一个元素。因为副本位于等级 `ℓ`{.Agda}，类型 `WFR`{.Agda} 也位于等级 `ℓ`{.Agda}，这正是取上界的步骤所需要的小性。
+<!--ja-->
+**定義** (`WFR`{.Agda}) 整礎な関係とは、関係と、`Good R`{.Agda} の小さな複製の要素との対である。複製がレベル `ℓ`{.Agda} にあるので、型 `WFR`{.Agda} もレベル `ℓ`{.Agda} にあり、これが上界をとる段階の必要とする小ささである。
 <!--/-->
 
 ```agda
   WFR : Type ℓ
-  WFR = Σ[ R ∶ Rel ]
-          ( ({x y z : ⟪ a ⟫} → Holds R x y → Holds R y z → Holds R x z)
-          × WellFounded (λ x y → Holds R x y) )
+  WFR = Σ[ R ∶ Rel ] ⟨ small (Good R) (nullGood R) ⟩
 ```
 
 <!--en-->
-Each well-founded Boolean relation is given its own collapse module.
+The second stage fixes one well-founded relation `w`{.Agda} and collapses it. The relation is the first component of `w`{.Agda}, and the small copy yields back the proof that it is transitive and well-founded.
 <!--zh-->
-每条良基布尔关系都配有自己的塌缩模块。
+第二阶段固定一个良基关系 `w`{.Agda} 并塌缩它。关系是 `w`{.Agda} 的第一分量，小副本则还原出它传递且良基的证明。
 <!--ja-->
-整礎的なブールの関係のそれぞれに、固有の崩壊のモジュールが用意される。
+第二段階では一つの整礎な関係 `w`{.Agda} を固定して崩壊させる。関係は `w`{.Agda} の第一成分であり、小さな複製から、それが推移的で整礎であることの証明が回復される。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -739,233 +811,221 @@ Each well-founded Boolean relation is given its own collapse module.
 <div class="submodule-fold-content">
 
 <!--en-->
-Fix one such relation `w`. Its first component is the Boolean relation `R`; the remaining components certify transitivity and well-foundedness. The collapse argument keeps these roles separate because the relation determines membership, while the proofs justify recursion and ordinal transitivity.
+The proof `good`{.Agda} that the relation is transitive and well-founded is recovered from the small copy by `fromSmall`{.Agda}, the resizing equivalence read from the small copy back to `Good R`{.Agda}.
 <!--zh-->
-固定这样一条关系 `w`。它的第一分量是布尔关系 `R`，其余分量分别证明传递性与良基性。塌缩论证将这些作用分开：关系决定成员关系，而证明保证递归有效并给出序数的传递性。
+关系传递且良基的证明 `good`{.Agda} 由 `fromSmall`{.Agda} 从小副本还原，也就是把降级等价从小副本读回 `Good R`{.Agda}。
 <!--ja-->
-このような関係 `w` を一つ固定する。第一成分はブール関係 `R` であり、残りの成分が推移性と整礎性を保証する。崩壊の議論ではこれらの役割を分ける。関係が所属を定め、証明が再帰の正当性と順序数の推移性を与えるからである。
+関係が推移的で整礎であることの証明 `good`{.Agda} は、`fromSmall`{.Agda} によって小さな複製から回復される。これはリサイズの同値を、小さな複製から `Good R`{.Agda} へ読み戻すことである。
 <!--/-->
 
 ```agda
-    R : Rel
-    R = w .fst
+    private
+      good : ⟨ Good (w .fst) ⟩
+      good = fromSmall (Good (w .fst)) (nullGood (w .fst)) (w .snd)
 ```
 
 <!--en-->
-On the collapsed side, the relation is read through a lifted form of the Boolean holds, so that it lives at the level the Mostowski development expects.
+**Construction** (`_≺_`{.Agda}) The relation `x ≺ y`{.Agda} abbreviates `Holds (w .fst) x y`{.Agda}.
 <!--zh-->
-在塌缩一侧，该关系以布尔成立的提升形式读取，从而居于 Mostowski 一章所期望的层级。
+**构造** (`_≺_`{.Agda}) 关系 `x ≺ y`{.Agda} 是 `Holds (w .fst) x y`{.Agda} 的简写。
 <!--ja-->
-崩壊の側では、関係は、ブールが成立することを持ち上げた形で読まれる。これで、Mostowski の展開が期待するレベルに合うのである。
+**構成** (`_≺_`{.Agda}) 関係 `x ≺ y`{.Agda} は `Holds (w .fst) x y`{.Agda} の略記である。
 <!--/-->
 
 ```agda
     _≺_ : ⟪ a ⟫ → ⟪ a ⟫ → Type ℓ
-    x ≺ y = Lift (Holds R x y)
+    x ≺ y = Holds (w .fst) x y
 ```
 
 <!--en-->
-The lifted relation inherits transitivity from the original Bool-valued relation. Lowering the two lifted hypotheses exposes Boolean equalities that can be composed by the transitivity stored in `w`, and lifting the result returns it at the universe level required by the collapse.
+**Lemma** (`≺-trans`{.Agda}) The relation is transitive: this is the first component of `good`{.Agda}.
 <!--zh-->
-提升后的关系继承原 Bool 值关系的传递性。先降低两条提升后的假设，便得到可由 `w` 中所存传递性复合的布尔等式；再提升结果，即回到塌缩所要求的宇宙层级。
+**引理** (`≺-trans`{.Agda}) 这个关系是传递的：这是 `good`{.Agda} 的第一分量。
 <!--ja-->
-持ち上げた関係は、もとの Bool 値関係から推移性を受け継ぐ。二つの仮定をいったん下ろすと、`w` に収められた推移性で合成できるブール等式が得られ、その結果を再び持ち上げれば、崩壊が要求する宇宙レベルに戻る。
+**補題** (`≺-trans`{.Agda}) この関係は推移的である。これは `good`{.Agda} の第一成分である。
 <!--/-->
 
 ```agda
     ≺-trans : {x y z : ⟪ a ⟫} → x ≺ y → y ≺ z → x ≺ z
-    ≺-trans p q = lift ((w .snd) .fst (lower p) (lower q))
+    ≺-trans = good .fst
 ```
 
 <!--en-->
-Well-foundedness is preserved by the same change of universe. Starting from the accessibility tree for the Bool-valued relation, `go` recursively replaces every predecessor edge by its lifted counterpart, producing an accessibility tree for `_≺_`.
+**Lemma** (`≺-wf`{.Agda}) The relation is well-founded in the sheafified sense: this is the second component of `good`{.Agda}.
 <!--zh-->
-同样的宇宙层级变换也保持良基性。`go` 从 Bool 值关系的可及性树出发，递归地把每条前驱边换成其提升版本，从而得到 `_≺_` 的可及性树。
+**引理** (`≺-wf`{.Agda}) 这个关系在层化的意义下是良基的：这是 `good`{.Agda} 的第二分量。
 <!--ja-->
-同じ宇宙レベルの変更によって整礎性も保たれる。`go` は Bool 値関係の到達可能性の木から出発し、各前者の辺を持ち上げた辺に再帰的に置き換えて、`_≺_` の到達可能性の木を作る。
+**補題** (`≺-wf`{.Agda}) この関係は層化の意味で整礎である。これは `good`{.Agda} の第二成分である。
 <!--/-->
 
 ```agda
-    ≺-wf : WellFounded _≺_
-    ≺-wf x = go x ((w .snd) .snd x)
-      where
-      go : (y : ⟪ a ⟫) → Acc (λ u v → Holds R u v) y → Acc _≺_ y
-      go y (acc h) = acc (λ z k → go z (h z (lower k)))
+    ≺-wf : Sheafified.WellFounded♯ _≺_ ℓ
+    ≺-wf = good .snd
 ```
 
 <!--en-->
-The lifted relation now meets the two hypotheses of the Mostowski construction: it is transitive and well founded. We may therefore use its collapse `col`; the accompanying laws describe membership in each collapse value and prove that every such value is an ordinal.
+The Mostowski collapse needs exactly these two properties. The function `col`{.Agda} sends a point `p`{.Agda} to the set of collapse values of its predecessors, and `col-eq`{.Agda} records this equation. Membership between collapse values is the relation: `col-in`{.Agda} gives `col r ∈ col p`{.Agda} from `r ≺ p`{.Agda}, and `col-out`{.Agda} recovers, in the sheaf existential, a predecessor of every member of `col p`{.Agda}. Every collapse value is an ordinal (`col-ord`{.Agda}).
 <!--zh-->
-提升后的关系现已满足 Mostowski 构造的两项假设：它既传递又良基。因此可以使用其塌缩 `col`；配套定律刻画各塌缩值中的成员关系，并证明每个塌缩值都是序数。
+Mostowski 塌缩恰好需要这两条性质。函数 `col`{.Agda} 把点 `p`{.Agda} 送到其前驱的塌缩值所成的集合，`col-eq`{.Agda} 记录这一等式。塌缩值之间的成员关系就是这个关系：`col-in`{.Agda} 由 `r ≺ p`{.Agda} 给出 `col r ∈ col p`{.Agda}，`col-out`{.Agda} 则在层化存在量化中还原出 `col p`{.Agda} 的每个元素的一个前驱。每个塌缩值都是序数 (`col-ord`{.Agda})。
 <!--ja-->
-持ち上げた関係は、Mostowski の構成に必要な二つの仮定、すなわち推移性と整礎性を満たした。そこで、その崩壊 `col` を使える。付随する法則は各崩壊値の所属を記述し、すべての崩壊値が順序数であることを示す。
+Mostowski 崩壊が必要とするのは、まさにこの二つの性質である。関数 `col`{.Agda} は点 `p`{.Agda} を、その前者の崩壊値の集合へ送り、`col-eq`{.Agda} はこの等式を記録する。崩壊値の間の帰属関係はこの関係にほかならない。`col-in`{.Agda} は `r ≺ p`{.Agda} から `col r ∈ col p`{.Agda} を与え、`col-out`{.Agda} は層化存在量化の中で `col p`{.Agda} の各要素の前者を回復する。すべての崩壊値は順序数である (`col-ord`{.Agda})。
 <!--/-->
 
 ```agda
-    open Mostowski ⟪ a ⟫ _≺_ ≺-wf ≺-trans public
-      using ( col; col-eq; col-in; col-out; col-ord )
+    open Mostowski ⟪ a ⟫ _≺_ ≺-wf ≺-trans public using ( col; col-eq; col-in; col-out; col-ord )
 ```
 
 <!--en-->
-Collect all collapse values into their image `ot`. Although the name suggests an order type, an arbitrary member of `WFR` need not be a well order, and no uniqueness or isomorphism theorem is asserted here. What matters is simply that this image can be proved to be an ordinal.
+**Construction** (`ot`{.Agda}) The image of the collapse is the set of all collapse values, indexed by the presentation of `a`{.Agda}. The name suggests an order type, but the relation need not be linear, and no uniqueness or isomorphism theorem is claimed. What matters is that the image is an ordinal.
 <!--zh-->
-把所有塌缩值收集为其像 `ot`。名称虽暗示序型，但 `WFR` 的任意元素未必是良序，此处也没有断言唯一性或同构定理。论证所需的只是证明这个像为序数。
+**构造** (`ot`{.Agda}) 塌缩的像是全部塌缩值所成的集合，以 `a`{.Agda} 的呈现为索引。这个名字让人联想到序型，但该关系不必是线性的，这里也不主张任何唯一性或同构定理。重要的是这个像是序数。
 <!--ja-->
-すべての崩壊値を像 `ot` として集める。この名前は順序型を思わせるが、`WFR` の任意の要素が整列順序であるとは限らず、ここでは一意性や同型に関する定理も主張しない。必要なのは、この像が順序数であることだけである。
+**構成** (`ot`{.Agda}) 崩壊の像は、`a`{.Agda} の提示で添字づけられた、すべての崩壊値の集合である。この名前は順序型を連想させるが、関係は線形とは限らず、一意性や同型の定理も主張しない。重要なのは、この像が順序数であることである。
 <!--/-->
 
 ```agda
-    ot : SV.S
+    ot : V♯
     ot = sett ⟪ a ⟫ col
 ```
 
 <!--en-->
-Each `col p` belongs to the image. The displayed witness is the index `p` together with reflexivity, wrapped in propositional truncation because membership in an image remembers only that some preimage exists.
+**Lemma** (`ot-in`{.Agda}) Each collapse value belongs to the image. The witness is the index `p`{.Agda} together with `refl`{.Agda}, wrapped by `∣_∣♯`{.Agda}, because membership in an image only remembers that some index exists.
 <!--zh-->
-每个 `col p` 都属于该像。这里给出的见证是索引 `p` 与自反等式，并包在命题截断中，因为像中的成员关系只保留某个原像存在这一事实。
+**引理** (`ot-in`{.Agda}) 每个塌缩值都属于这个像。见证是索引 `p`{.Agda} 连同 `refl`{.Agda}，由 `∣_∣♯`{.Agda} 包装，因为属于一个像，只记得存在某个索引。
 <!--ja-->
-各 `col p` はこの像に属する。ここで与える証人は添字 `p` と反射律であり、像への所属は逆像が存在することだけを残すため、命題的切り詰めで包まれている。
+**補題** (`ot-in`{.Agda}) 各崩壊値は像に属する。証人は添字 `p`{.Agda} と `refl`{.Agda} の対であり、`∣_∣♯`{.Agda} で包まれる。像への所属は、ある添字が存在することしか覚えていないからである。
 <!--/-->
 
 ```agda
-    ot-in : (p : ⟪ a ⟫) → ⟨ col p ∈ˢ ot ⟩
-    ot-in p = ∣ p , refl ∣₁
+    ot-in : (p : ⟪ a ⟫) → col p ∈ᵗ ot
+    ot-in p = ∣ p , refl ∣♯
 ```
 
 <!--en-->
-The image is an ordinal. First, a member of the image is merely equal to some collapse value, hence is transitive because that collapse value is an ordinal. Second, the image itself is transitive: if `y ∈ x` and `x` is represented by `col p`, `col-out` merely presents `y` as `col r` for a predecessor `r`; the canonical image witness for `r` then puts `y` in `ot`. Both truncated existences are eliminated only into proposition-valued membership or transitivity goals.
+**Lemma** (`ot-ord`{.Agda}) The image is an ordinal. Its two components are shown separately and named `mem`{.Agda}, for the transitivity of the members, and `tr`{.Agda}, for the transitivity of the image.
 <!--zh-->
-这个像是序数。首先，像的元素仅仅等于某个塌缩值，而该塌缩值是序数，所以该元素传递。其次，像自身传递：若 `y ∈ x` 且 `x` 由 `col p` 表示，`col-out` 仅仅把 `y` 表示成某个前驱 `r` 的 `col r`；随后 `r` 的典范像见证便给出 `y ∈ ot`。两次截断存在都只消去到命题值的成员关系或传递性目标中。
+**引理** (`ot-ord`{.Agda}) 这个像是序数。它的两个分量分别证明并命名：`mem`{.Agda} 表示元素的传递性，`tr`{.Agda} 表示像本身的传递性。
 <!--ja-->
-この像は順序数である。まず、像の要素はある崩壊値と単に等しく、その崩壊値が順序数なので、その要素は推移的である。次に、像そのものも推移的である。`y ∈ x` で、`x` が `col p` によって表されるなら、`col-out` は `y` をある前者 `r` の `col r` として命題的切り詰めのもとで提示する。そこで `r` に対する正準な像の証人から `y ∈ ot` が得られる。二つの切り詰められた存在はいずれも、命題値の所属または推移性の目標にだけ除去される。
+**補題** (`ot-ord`{.Agda}) 像は順序数である。二つの成分を別々に示し、要素の推移性を `mem`{.Agda}、像自身の推移性を `tr`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
     ot-ord : IsOrd ot
     ot-ord = tr , mem
       where
-      mem : (x : SV.S) → ⟨ x ∈ˢ ot ⟩ → isTransV x
-      mem x x∈ = rec₁ (isPropIsTransV x)
 ```
 
 <!--en-->
-The member's transitivity is transported from the collapse's ordinality along the presentation equation, and the outer elimination consumes the truncated decomposition of the member inside the image.
+Every member of the image is transitive. A member `x`{.Agda} of the image is merely a collapse value, and transitivity is a null proposition, so `rec♯`{.Agda} lets us suppose that `x`{.Agda} is `col p`{.Agda} for an index `p`{.Agda}. That value is an ordinal by `col-ord`{.Agda}, and transport along the equation gives transitivity of `x`{.Agda}.
 <!--zh-->
-元素的传递性沿呈现等式从塌缩的序数性运输而来，而外层消去消耗该元素在像内截断的分解。
+像的每个元素都是传递的。像的元素 `x`{.Agda} 仅仅是某个塌缩值，而传递性是零化命题，所以 `rec♯`{.Agda} 允许我们假设 `x`{.Agda} 对某个索引 `p`{.Agda} 就是 `col p`{.Agda}。该值由 `col-ord`{.Agda} 是序数，沿等式传输即得 `x`{.Agda} 的传递性。
 <!--ja-->
-要素の推移性は、崩壊の順序数性から、提示の等式に沿って運ばれ、外側の消去が、像の中のその要素の切り詰められた分解を消費する。
+像の各要素は推移的である。像の要素 `x`{.Agda} は単にある崩壊値であり、推移性は零化命題なので、`rec♯`{.Agda} により、ある添字 `p`{.Agda} について `x`{.Agda} が `col p`{.Agda} であると仮定してよい。その値は `col-ord`{.Agda} により順序数であり、等式に沿って輸送すれば `x`{.Agda} の推移性が得られる。
 <!--/-->
 
 ```agda
+      mem : (x : V♯) → x ∈ᵗ ot → isTransV x
+      mem x x∈ = rec♯ (isTransVₚ x) (nullIsTransV x)
         (λ z → subst isTransV (z .snd) (col-ord (z .fst) .fst)) x∈
-      tr : isTransV ot
-      tr {x} {y} y∈x x∈ot = rec₁ ((y ∈ˢ ot) .snd) outer x∈ot
-        where
-        outer : Σ[ p ∶ ⟪ a ⟫ ] (col p ≡ x) → ⟨ y ∈ˢ ot ⟩
 ```
 
 <!--en-->
-The truncated decomposition names an index `r` whose collapse is `y` and proves that `r` precedes `p`. The collapse law places `col r` in `col p`, while the canonical image witness `ot-in r` places `col r` in `ot`. Transport along the equation `col r ≡ y` therefore gives `y ∈ ot`.
+The image itself is transitive. Let `y ∈ x`{.Agda} with `x`{.Agda} in the image. The goal `y ∈ ot`{.Agda} is a null proposition, so `rec♯`{.Agda} lets us suppose that `x`{.Agda} is `col p`{.Agda}; this supposition is the function `outer`{.Agda}, defined next.
 <!--zh-->
-截断的分解给出索引 `r`，使其坍缩为 `y`，并证明 `r` 先于 `p`。坍缩定律把 `col r` 放入 `col p`，而典范像见证 `ot-in r` 把 `col r` 放入 `ot`。沿等式 `col r ≡ y` 运输，便得到 `y ∈ ot`。
+像本身是传递的。设 `y ∈ x`{.Agda}，其中 `x`{.Agda} 属于像。目标 `y ∈ ot`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们假设 `x`{.Agda} 是 `col p`{.Agda}；这个假设就是函数 `outer`{.Agda}，下面给出。
 <!--ja-->
-切り詰められた分解から、崩壊が `y` であり、かつ `p` に先行する添字 `r` が得られる。崩壊の法則は `col r` を `col p` に入れ、正準な像の証人 `ot-in r` は `col r` を `ot` に入れる。したがって、等式 `col r ≡ y` に沿って運べば `y ∈ ot` が得られる。
+像自身も推移的である。`x`{.Agda} が像に属し、`y ∈ x`{.Agda} とする。目標 `y ∈ ot`{.Agda} は零化命題なので、`rec♯`{.Agda} により `x`{.Agda} が `col p`{.Agda} であると仮定してよい。この仮定が関数 `outer`{.Agda} であり、次に定義する。
 <!--/-->
 
 ```agda
-        outer (p , e) =
-          rec₁ ((y ∈ˢ ot) .snd)
-            (λ z → subst (λ v → ⟨ v ∈ˢ ot ⟩) ((z .snd) .snd) (ot-in (z .fst)))
-            (col-out p y (subst (λ v → ⟨ y ∈ˢ v ⟩) (sym e) y∈x))
+      tr : isTransV ot
+      tr {x} {y} y∈x x∈ot = rec♯ ((y ∈ ot) .fst) ((y ∈ ot) .snd) outer x∈ot
+        where
 ```
+
+<!--en-->
+Given `p`{.Agda} and the equation `col p ≡ x`{.Agda}, the elimination rule `col-out`{.Agda} presents `y`{.Agda}, in a second sheaf existential, as `col r`{.Agda} for a predecessor `r`{.Agda} of `p`{.Agda}. The goal is again null, so we may suppose such an `r`{.Agda}. Since `col r`{.Agda} belongs to the image by `ot-in`{.Agda}, so does `y`{.Agda}, after transport along the equation.
+<!--zh-->
+给定 `p`{.Agda} 与等式 `col p ≡ x`{.Agda}，消去规则 `col-out`{.Agda} 在第二个层化存在量化中，把 `y`{.Agda} 呈现为 `p`{.Agda} 的某个前驱 `r`{.Agda} 的 `col r`{.Agda}。目标同样是零化命题，所以可以假设有这样的 `r`{.Agda}。由于 `col r`{.Agda} 由 `ot-in`{.Agda} 属于像，沿等式传输后 `y`{.Agda} 也属于像。
+<!--ja-->
+`p`{.Agda} と等式 `col p ≡ x`{.Agda} が与えられたとき、除去規則 `col-out`{.Agda} は、第二の層化存在量化の中で、`y`{.Agda} を `p`{.Agda} のある前者 `r`{.Agda} についての `col r`{.Agda} として提示する。目標はやはり零化命題なので、そのような `r`{.Agda} を仮定してよい。`col r`{.Agda} は `ot-in`{.Agda} により像に属するので、等式に沿った輸送の後、`y`{.Agda} も像に属する。
+<!--/-->
+
+```agda
+        outer : Σ[ p ∶ ⟪ a ⟫ ] (col p ≡ x) → y ∈ᵗ ot
+        outer (p , e) = rec♯ ((y ∈ ot) .fst) ((y ∈ ot) .snd)
+          (λ z → subst (_∈ᵗ ot) ((z .snd) .snd) (ot-in (z .fst)))
+          (col-out p y (subst (y ∈ᵗ_) (sym e) y∈x))
+```
+
 </div>
 </details>
 
 <!--en-->
-The Hartogs candidate `μ` is the union of the successors of all collapse images arising from `WFR`. Including each successor, rather than only the image itself, ensures that every `Col.ot w` is a strict member of the common bound. This construction bounds all such images without claiming that any of them is a uniquely determined order type.
+The third stage bounds the collapses. The type `WFR`{.Agda} is small, so the family `Col.ot`{.Agda} of collapse images, indexed by `WFR`{.Agda}, is a small family of ordinals. This is where the smallness of `WFR`{.Agda}, and with it null resizing, enters the construction.
+
+**Construction** (`bound`{.Agda}) The bounding principle `boundingOrd`{.Agda} returns a bounding ordinal `β`{.Agda} with `Col.ot w ∈ β`{.Agda} for every `w`{.Agda}, together with the proof that `β`{.Agda} is an ordinal. The bound is private, and the names below project its components.
 <!--zh-->
-Hartogs 候选 `μ` 是 `WFR` 所产生全部塌缩像的后继之并。纳入每个像的后继，而非仅纳入像本身，保证每个 `Col.ot w` 都严格属于这一公共上界。该构造界住所有这些像，却不声称其中任何一个是唯一确定的序型。
+第三阶段为这些塌缩取上界。类型 `WFR`{.Agda} 是小的，所以由 `WFR`{.Agda} 索引的塌缩像族 `Col.ot`{.Agda} 是序数的小族。`WFR`{.Agda} 的小性，连同零化命题降级，正是在这里进入构造的。
+
+**构造** (`bound`{.Agda}) 上界原理 `boundingOrd`{.Agda} 返回一个上界序数 `β`{.Agda}，使对每个 `w`{.Agda} 都有 `Col.ot w ∈ β`{.Agda}，并附带 `β`{.Agda} 是序数的证明。这个界是私有的，下面的名字是它的各个分量的投影。
 <!--ja-->
-Hartogs の候補 `μ` は、`WFR` から得られるすべての崩壊像の後続の和集合である。像そのものだけでなく各像の後続を入れることで、すべての `Col.ot w` がこの共通上界に真に属することが保証される。この構成はそれらの像を一括して抑えるが、どの像についても一意に定まる順序型だとは主張しない。
+第三段階では崩壊の上界をとる。型 `WFR`{.Agda} は小さいので、`WFR`{.Agda} で添字づけられた崩壊の像の族 `Col.ot`{.Agda} は、順序数の小さな族である。`WFR`{.Agda} の小ささ、したがって零化命題リサイズは、ここで構成に入る。
+
+**構成** (`bound`{.Agda}) 上界の原理 `boundingOrd`{.Agda} は、すべての `w`{.Agda} について `Col.ot w ∈ β`{.Agda} となる上界順序数 `β`{.Agda} を、`β`{.Agda} が順序数であることの証明とともに返す。この上界は非公開であり、以下の名前はその成分の射影である。
 <!--/-->
 
 ```agda
-  μ : SV.S
-  μ = ⋃ (sett WFR (λ w → sucV (Col.ot w)))
+  private
+    bound : Σ[ β ∶ V♯ ] (IsOrd β × ((w : WFR) → Col.ot w ∈ᵗ β))
+    bound = boundingOrd WFR Col.ot Col.ot-ord
 ```
 
 <!--en-->
-The bounding ordinal is an ordinal, proved by the bounding lemma from the fact that every member of the family is itself an ordinal.
+**Construction** (`μ`{.Agda}) The Hartogs candidate is the first component of the bound.
 <!--zh-->
-上界序数是序数，由界引理从族中每个元素皆为序数这一事实证明。
+**构造** (`μ`{.Agda}) Hartogs 候选是这个界的第一分量。
 <!--ja-->
-上界の順序数は順序数である。族のすべての要素が順序数であるという事実から、上界の補題によって証明される。
+**構成** (`μ`{.Agda}) Hartogs の候補は、この上界の第一成分である。
+<!--/-->
+
+```agda
+  μ : V♯
+  μ = bound .fst
+```
+
+<!--en-->
+**Lemma** (`μ-ord`{.Agda}) The candidate is an ordinal.
+<!--zh-->
+**引理** (`μ-ord`{.Agda}) 这个候选是序数。
+<!--ja-->
+**補題** (`μ-ord`{.Agda}) この候補は順序数である。
 <!--/-->
 
 ```agda
   μ-ord : IsOrd μ
-  μ-ord = boundingOrd WFR Col.ot Col.ot-ord .snd .fst
+  μ-ord = bound .snd .fst
 ```
 
 <!--en-->
-For every `w : WFR`, its collapse image `Col.ot w` is a member of `μ`. This strict bound is the half of the final contradiction supplied in advance: once the opposite inclusion `μ ⊆ Col.ot w` is obtained for a relation pulled back from a hypothetical injection, self-membership follows.
+**Lemma** (`ot∈μ`{.Agda}) The collapse image of every well-founded relation belongs to `μ`{.Agda}. This is half of the final contradiction, supplied in advance.
 <!--zh-->
-对每个 `w : WFR`，其塌缩像 `Col.ot w` 都属于 `μ`。这个严格上界预先提供最终矛盾的一半：一旦对从假设单射拉回的关系得到反向包含 `μ ⊆ Col.ot w`，便会推出自成员关系。
+**引理** (`ot∈μ`{.Agda}) 每个良基关系的塌缩像都属于 `μ`{.Agda}。这是最终矛盾的一半，预先备好。
 <!--ja-->
-各 `w : WFR` について、その崩壊像 `Col.ot w` は `μ` に属する。この厳密な上界は、最後の矛盾の半分をあらかじめ与える。仮定した単射から引き戻した関係について逆向きの包含 `μ ⊆ Col.ot w` が得られれば、自己所属が従う。
+**補題** (`ot∈μ`{.Agda}) すべての整礎な関係の崩壊の像は `μ`{.Agda} に属する。これは最終的な矛盾の半分であり、あらかじめ用意される。
 <!--/-->
 
 ```agda
-  ot∈μ : (w : WFR) → ⟨ Col.ot w ∈ˢ μ ⟩
-  ot∈μ = boundingOrd WFR Col.ot Col.ot-ord .snd .snd
+  ot∈μ : (w : WFR) → Col.ot w ∈ᵗ μ
+  ot∈μ = bound .snd .snd
 ```
 
 <!--en-->
-For any set `x` in the ambient cumulative hierarchy, its presentation type `⟪ x ⟫` embeds into the hierarchy itself. Since the hierarchy is an h-set, the presentation type is also an h-set. This lets ordinary injectivity into `⟪ a ⟫` be upgraded to proposition-valued fibres.
+The last stage shows that `μ`{.Agda} does not inject into `a`{.Agda}. Suppose `f`{.Agda} is such an injection. The injection pulls the membership relation of `μ`{.Agda} back to a relation on `⟪ a ⟫`{.Agda}, which turns out to be well-founded and transitive and thus is an element of `WFR`{.Agda}. Its collapse reproduces the members of `μ`{.Agda}, so `μ`{.Agda} is included in the collapse image, and the image, which belongs to `μ`{.Agda} by `ot∈μ`{.Agda}, belongs to itself. The module fixes the injection `f`{.Agda}.
 <!--zh-->
-对环境累积层级中的任意集合 `x`，其呈现类型 `⟪ x ⟫` 都嵌入层级本身。层级是 h-集合，因此呈现类型也是 h-集合。于是，到 `⟪ a ⟫` 的普通单射性可以提升为纤维具有命题性。
+最后一个阶段证明 `μ`{.Agda} 不能单射到 `a`{.Agda} 中。设 `f`{.Agda} 是这样的单射。这个单射把 `μ`{.Agda} 的成员关系拉回成 `⟪ a ⟫`{.Agda} 上的关系，而该关系是良基且传递的，因此是 `WFR`{.Agda} 的元素。它的塌缩重现 `μ`{.Agda} 的元素，所以 `μ`{.Agda} 包含于塌缩像，而塌缩像由 `ot∈μ`{.Agda} 属于 `μ`{.Agda}，于是塌缩像属于它自己。该模块固定单射 `f`{.Agda}。
 <!--ja-->
-周囲の累積階層の任意の集合 `x` について、その提示型 `⟪ x ⟫` は階層そのものへ埋め込まれる。階層は h-集合なので、提示型も h-集合である。これにより、`⟪ a ⟫` への通常の単射性を、ファイバーが命題であるという性質へ引き上げられる。
-<!--/-->
-
-```agda
-  isSet⟪⟫ : (x : SV.S) → isSet ⟪ x ⟫
-  isSet⟪⟫ x = Embedding-into-isSet→isSet (⟪ x ⟫↪ , isEmb⟪ x ⟫↪) setIsSet
-```
-
-<!--en-->
-The decider converts a classical case split into a Boolean value, encoding the two branches as `true` and `false`.
-<!--zh-->
-判定器把经典情形分裂转为布尔值，将两支编码为 `true` 与 `false`。
-<!--ja-->
-判定器は、古典的な場合分けをブール値に変え、二つの分岐を `true` と `false` に符号化する。
-<!--/-->
-
-```agda
-  decB : {A : Type ℓ} → Dec A → Bool
-  decB (yes _) = true
-  decB (no _)  = false
-```
-
-<!--en-->
-The excluded-middle instance is lowered from the successor level to the working level, so that propositions living at the working level can be decided.
-<!--zh-->
-排中律实例从后继层级降到工作层级，使工作层级上的命题可被判定。
-<!--ja-->
-排中律の実例は、後続のレベルから作業のレベルへ降ろされ、作業のレベルに住む命題を判定できるようにする。
-<!--/-->
-
-```agda
-  lemℓ : LEM ℓ
-  lemℓ = lowerLEM lem
-```
-
-<!--en-->
-Assume for contradiction an injection `f : ⟪ μ ⟫ ↪ ⟪ a ⟫`. The next construction transports membership among the presented members of `μ` to the image of this injection, producing one of the relations already included in the family `WFR`.
-<!--zh-->
-为导出矛盾，假设有单射 `f : ⟪ μ ⟫ ↪ ⟪ a ⟫`。接下来的构造把 `μ` 的呈现元素之间的成员关系运到该单射的像上，从而得到一个已包含在 `WFR` 族中的关系。
-<!--ja-->
-矛盾を導くため、単射 `f : ⟪ μ ⟫ ↪ ⟪ a ⟫` があると仮定する。以下では、`μ` の提示された要素間の所属をこの単射の像へ移し、すでに族 `WFR` に含まれる関係を作る。
+最後の段階では、`μ`{.Agda} が `a`{.Agda} へ単射に入らないことを示す。そのような単射を `f`{.Agda} とする。この単射は `μ`{.Agda} の帰属関係を `⟪ a ⟫`{.Agda} の上の関係へ引き戻し、その関係は整礎かつ推移的であることが分かるので、`WFR`{.Agda} の要素である。その崩壊は `μ`{.Agda} の要素を再現するので、`μ`{.Agda} は崩壊の像に含まれ、`ot∈μ`{.Agda} により `μ`{.Agda} に属する像は自分自身に属することになる。このモジュールは単射 `f`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -977,37 +1037,36 @@ Assume for contradiction an injection `f : ⟪ μ ⟫ ↪ ⟪ a ⟫`. The next c
 <div class="submodule-fold-content">
 
 <!--en-->
-The underlying function of the embedding is named once for the subsequent constructions.
+**Construction** (`F`{.Agda} `F-emb`{.Agda})
+
+- `F`{.Agda} is the underlying function of the injection.
+- `F-emb`{.Agda} says that `F`{.Agda} is an embedding, because `⟪ a ⟫`{.Agda} is a set and `F`{.Agda} is injective into it.
 <!--zh-->
-嵌入的底层函数为后续构造只命名一次。
+**构造** (`F`{.Agda} `F-emb`{.Agda})
+
+- `F`{.Agda} 是该单射的底层函数。
+- `F-emb`{.Agda} 说明 `F`{.Agda} 是嵌入，因为 `⟪ a ⟫`{.Agda} 是集合，而 `F`{.Agda} 单射到其中。
 <!--ja-->
-埋め込みの基礎となる関数が、以降の構成のために一度だけ名づけられる。
+**構成** (`F`{.Agda} `F-emb`{.Agda})
+
+- `F`{.Agda} は単射の基礎となる関数である。
+- `F-emb`{.Agda} は `F`{.Agda} が埋め込みであることを述べる。`⟪ a ⟫`{.Agda} が集合であり、`F`{.Agda} がその中へ単射だからである。
 <!--/-->
 
 ```agda
     F : ⟪ μ ⟫ → ⟪ a ⟫
     F = f .fst
-```
 
-<!--en-->
-Because both the source and the target are h-sets, the injective function is an embedding: each fibre is a proposition.
-<!--zh-->
-由于源与目标都是 h-集合，单射函数是嵌入：每个纤维是命题。
-<!--ja-->
-源も目標も h-集合なので、単射な関数は埋め込みである。それぞれのファイバーは命題である。
-<!--/-->
-
-```agda
     F-emb : isEmbedding F
     F-emb = injEmbedding (isSet⟪⟫ a) (λ {x} {y} e → f .snd x y e)
 ```
 
 <!--en-->
-The fibre over a point consists of an index of a member of `μ` together with an equation saying that `F` maps that index to the point. Thus an inhabitant of `Fib x` is precisely a presentation of `x` as lying in the image of `F`.
+**Construction** (`Fib`{.Agda}) The fibre of `F`{.Agda} over a point `x`{.Agda} of `⟪ a ⟫`{.Agda} consists of an index of `μ`{.Agda} that `F`{.Agda} maps to `x`{.Agda}. An element of `Fib x`{.Agda} presents `x`{.Agda} as lying in the image of `F`{.Agda}.
 <!--zh-->
-一点上的纤维由 `μ` 的元素索引以及一条等式组成，该等式说明 `F` 把这个索引映到该点。因此，`Fib x` 的元素恰好是 `x` 位于 `F` 的像中的一种呈现。
+**构造** (`Fib`{.Agda}) `F`{.Agda} 在 `⟪ a ⟫`{.Agda} 的点 `x`{.Agda} 上的纤维，由被 `F`{.Agda} 映到 `x`{.Agda} 的 `μ`{.Agda} 的索引构成。`Fib x`{.Agda} 的一个元素把 `x`{.Agda} 呈现为落在 `F`{.Agda} 的像之中。
 <!--ja-->
-ある点上のファイバーは、`μ` の要素の添字と、`F` がその添字をその点へ写すことを示す等式からなる。したがって、`Fib x` の要素は、`x` が `F` の像に属することの提示にほかならない。
+**構成** (`Fib`{.Agda}) `⟪ a ⟫`{.Agda} の点 `x`{.Agda} の上での `F`{.Agda} のファイバーは、`F`{.Agda} が `x`{.Agda} へ写す `μ`{.Agda} の添字からなる。`Fib x`{.Agda} の要素は、`x`{.Agda} が `F`{.Agda} の像にあることを提示する。
 <!--/-->
 
 ```agda
@@ -1016,11 +1075,11 @@ The fibre over a point consists of an index of a member of `μ` together with an
 ```
 
 <!--en-->
-Every fibre of `F` is a proposition. Consequently, whenever two pulled-back relation proofs present the same image point by possibly different indices, those fibre elements are equal. This uniqueness aligns their representatives; it does not choose a representative for points outside the image.
+**Lemma** (`isPropFib`{.Agda}) Every fibre is a proposition, since an embedding has propositional fibres. Hence two presentations of a point of the image by possibly different indices are equal. This aligns the representatives of the point and chooses nothing outside the image.
 <!--zh-->
-`F` 的每个纤维都是命题。因此，两条拉回关系证明即使以可能不同的索引表示同一个像点，这两个纤维元素也必然相等。这种唯一性用于对齐代表；它不会为像外的点选择代表。
+**引理** (`isPropFib`{.Agda}) 每个纤维都是命题，因为嵌入的纤维是命题。所以用可能不同的索引对像中同一个点所作的两个呈现是相等的。这使该点的代表对齐，而不在像之外选取任何东西。
 <!--ja-->
-`F` の各ファイバーは命題である。したがって、二つの引き戻し関係の証明が同じ像の点を異なるかもしれない添字で提示しても、それらのファイバー要素は等しくなる。この一意性は代表を揃えるために使われ、像の外の点に代表を選ぶものではない。
+**補題** (`isPropFib`{.Agda}) 埋め込みのファイバーは命題なので、どのファイバーも命題である。したがって、像の一点を、異なるかもしれない添字で二通りに提示しても、二つは等しい。これは点の代表をそろえるが、像の外では何も選ばない。
 <!--/-->
 
 ```agda
@@ -1029,161 +1088,240 @@ Every fibre of `F` is a proposition. Consequently, whenever two pulled-back rela
 ```
 
 <!--en-->
-The relation `PreT x y` first requires actual fibres witnessing that both `x` and `y` lie in the image of `F`. It then declares `x` to precede `y` exactly when the corresponding presented members of `μ` stand in the small membership relation. Points outside the image therefore have no predecessors in this relation.
+**Construction** (`PreT`{.Agda}) The pulled-back relation relates `x`{.Agda} to `y`{.Agda} when both lie in the image of `F`{.Agda}, through fibre elements `p`{.Agda} and `q`{.Agda}, and the members of `μ`{.Agda} presented by `p`{.Agda} and `q`{.Agda} satisfy the small membership relation `_∈ₛ_`{.Agda}. A point outside the image therefore has no predecessors and is nobody's predecessor.
 <!--zh-->
-关系 `PreT x y` 首先要求实际的纤维见证，说明 `x` 与 `y` 都在 `F` 的像中；随后规定，当且仅当相应的 `μ` 呈现元素满足小成员关系时，`x` 先于 `y`。因此，像外的点在该关系中没有前驱。
+**构造** (`PreT`{.Agda}) 拉回的关系把 `x`{.Agda} 与 `y`{.Agda} 联系起来，当两者都落在 `F`{.Agda} 的像中，经由纤维元素 `p`{.Agda} 与 `q`{.Agda}，且 `p`{.Agda} 与 `q`{.Agda} 所呈现的 `μ`{.Agda} 的元素满足小成员关系 `_∈ₛ_`{.Agda}。所以像之外的点没有前驱，也不是任何点的前驱。
 <!--ja-->
-関係 `PreT x y` はまず、`x` と `y` がともに `F` の像にあることを示す実際のファイバーを要求する。そのうえで、対応する `μ` の提示要素が小所属関係にあるとき、ちょうどそのときに `x` が `y` に先行すると定める。したがって、像の外の点にはこの関係での前者がない。
+**構成** (`PreT`{.Agda}) 引き戻された関係は、`x`{.Agda} と `y`{.Agda} がどちらも `F`{.Agda} の像にあり、ファイバーの要素 `p`{.Agda} と `q`{.Agda} を通して、それらの提示する `μ`{.Agda} の要素が小さな帰属関係 `_∈ₛ_`{.Agda} を満たすときに、`x`{.Agda} を `y`{.Agda} に関係づける。像の外の点は前者をもたず、誰の前者にもならない。
 <!--/-->
 
 ```agda
     PreT : ⟪ a ⟫ → ⟪ a ⟫ → Type ℓ
-    PreT x y = Σ[ p ∶ Fib x ] Σ[ q ∶ Fib y ]
-                 ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q .fst) ⟩
+    PreT x y = Σ[ p ∶ Fib x ] Σ[ q ∶ Fib y ] ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q .fst) ⟩
 ```
 
 <!--en-->
-The pulled-back predecessor relation is a proposition: it is built from two proposition fibres and one membership proposition.
+**Lemma** (`isPropPreT`{.Agda}) The relation is a proposition: its two fibre components are propositions by `isPropFib`{.Agda}, and the small membership is a proposition by its own certificate.
 <!--zh-->
-拉回前驱关系是命题：由两个命题纤维与一个成员关系命题构成。
+**引理** (`isPropPreT`{.Agda}) 这个关系是命题：它的两个纤维分量由 `isPropFib`{.Agda} 是命题，小成员关系由其自带的证书是命题。
 <!--ja-->
-引き戻された前者の関係は命題である。二つの命題であるファイバーと一つの所属の命題からできている。
+**補題** (`isPropPreT`{.Agda}) この関係は命題である。二つのファイバー成分は `isPropFib`{.Agda} により命題であり、小さな帰属関係はそれ自身の証明書により命題である。
 <!--/-->
 
 ```agda
     isPropPreT : (x y : ⟪ a ⟫) → isProp (PreT x y)
-    isPropPreT x y = isPropΣ (isPropFib x) λ p →
-                     isPropΣ (isPropFib y) λ q →
+    isPropPreT x y = isPropΣ (isPropFib x) λ p → isPropΣ (isPropFib y) λ q →
                        (⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q .fst)) .snd
 ```
 
 <!--en-->
-The Bool relation is the decidable encoding of the pulled-back predecessor relation, obtained by applying excluded middle to the proposition-valued relation.
+To package the relation as a small truth value it must be a null proposition, and we reach this through sheaves.
+
+**Lemma** (`isSheafFib`{.Agda}) The fibre of `F`{.Agda} is a sheaf. It is the restriction of the sheaf `⟪ μ ⟫`{.Agda} to the indices whose image is `x`{.Agda}, and that condition is null because `⟪ a ⟫`{.Agda} is a sheaf: an equation that holds under every proof of an irrefutable proposition holds outright (`sepSheaf`{.Agda}).
 <!--zh-->
-布尔关系是拉回前驱关系的可判定编码，由对命题值关系应用排中律而得。
+要把这个关系打包成小真值，它必须是零化命题，而我们通过层来达到这一点。
+
+**引理** (`isSheafFib`{.Agda}) `F`{.Agda} 的纤维是层。它是层 `⟪ μ ⟫`{.Agda} 限制到像为 `x`{.Agda} 的那些索引上；这个条件是零化的，因为 `⟪ a ⟫`{.Agda} 是层：在不可反驳命题的每个证明之下成立的等式就直接成立 (`sepSheaf`{.Agda})。
 <!--ja-->
-ブールの関係は、引き戻された前者の関係の、判定可能な符号化である。命題値の関係に排中律を適用することで得られる。
+この関係を小さな真理値として包むには、それが零化命題でなければならず、そのために層を経由する。
+
+**補題** (`isSheafFib`{.Agda}) `F`{.Agda} のファイバーは層である。それは層 `⟪ μ ⟫`{.Agda} を、像が `x`{.Agda} となる添字に制限したものであり、この条件が零化的なのは `⟪ a ⟫`{.Agda} が層だからである。反論不能な命題の各証明のもとで成り立つ等式は、そのまま成り立つ (`sepSheaf`{.Agda})。
 <!--/-->
 
 ```agda
-    R : Rel
-    R x y = decB (lemℓ (PreT x y , isPropPreT x y))
+    isSheafFib : (x : ⟪ a ⟫) → isSheaf ℓ (Fib x)
+    isSheafFib x = isSheafΣnull (isSheaf⟪⟫ μ) (λ m → (F m ≡ x) , isSet⟪⟫ a _ _)
+      λ m P d → sepSheaf (isSheaf⟪⟫ a) P d (F m) x
 ```
 
 <!--en-->
-If the Boolean relation holds, its value is `true`. Inspecting the excluded-middle decision then recovers `PreT x y`: the positive branch contains the desired proof, while the negative branch would force the Boolean value to be `false` and is therefore contradictory.
+**Construction** (`PreT₀`{.Agda}) The pulled-back relation as a truth value in `Ω♯ ℓ`{.Agda}: the proposition `PreT x y`{.Agda} together with a proof that it is null. The first component is `PreT x y`{.Agda} with `isPropPreT`{.Agda}.
 <!--zh-->
-若布尔关系成立，其值便等于 `true`。检查排中律给出的判定即可恢复 `PreT x y`：肯定支含有所需证明；否定支会迫使布尔值为 `false`，因而导致矛盾。
+**构造** (`PreT₀`{.Agda}) 把拉回的关系作为 `Ω♯ ℓ`{.Agda} 中的真值：命题 `PreT x y`{.Agda} 连同它是零化的证明。第一分量是 `PreT x y`{.Agda} 及 `isPropPreT`{.Agda}。
 <!--ja-->
-ブール関係が成り立つなら、その値は `true` である。排中律による判定を調べると `PreT x y` を復元できる。肯定側には求める証明があり、否定側ではブール値が `false` になるため矛盾する。
+**構成** (`PreT₀`{.Agda}) 引き戻された関係を `Ω♯ ℓ`{.Agda} の真理値として表す。命題 `PreT x y`{.Agda} と、それが零化命題であることの証明の対である。第一成分は `PreT x y`{.Agda} と `isPropPreT`{.Agda} である。
 <!--/-->
 
 ```agda
-    R→Pre : (x y : ⟪ a ⟫) → Holds R x y → PreT x y
-    R→Pre x y e = go (lemℓ (PreT x y , isPropPreT x y)) e
+    PreT₀ : ⟪ a ⟫ → ⟪ a ⟫ → Ω♯ ℓ
+    PreT₀ x y = (PreT x y , isPropPreT x y)
+```
+
+<!--en-->
+The nullness follows from sheaves. A sum over a sheaf of null propositions is a sheaf (`isSheafΣnull`{.Agda}), and a sheaf that is a proposition is null (`isSheaf→null`{.Agda}). Applied twice, once to the fibre over `y`{.Agda} for fixed `p`{.Agda} (the type `Above p`{.Agda}) and once to the fibre over `x`{.Agda}, this reduces nullness to that of the small membership, which is `∈-smallNull`{.Agda}.
+<!--zh-->
+零化性由层得到。一个层上以零化命题为取值的求和是层 (`isSheafΣnull`{.Agda})，是命题的层是零化的 (`isSheaf→null`{.Agda})。应用两次，一次对固定 `p`{.Agda} 时 `y`{.Agda} 上的纤维 (类型 `Above p`{.Agda})，一次对 `x`{.Agda} 上的纤维，就把零化性归结为小成员关系的零化性，即 `∈-smallNull`{.Agda}。
+<!--ja-->
+零化性は層から従う。層の上で零化命題に値をとる和は層であり (`isSheafΣnull`{.Agda})、命題である層は零化命題である (`isSheaf→null`{.Agda})。これを二度適用する。一度は `p`{.Agda} を固定したときの `y`{.Agda} の上のファイバー (型 `Above p`{.Agda}) に、もう一度は `x`{.Agda} の上のファイバーに適用すると、零化性は小さな帰属関係の零化性、すなわち `∈-smallNull`{.Agda} に帰着する。
+<!--/-->
+
+```agda
+              , isSheaf→null (PreT x y , isPropPreT x y)
+                  (isSheafΣnull (isSheafFib x) Above λ p →
+                    isSheaf→null (Above p) (isSheafΣnull (isSheafFib y) (In p)
+                      λ q → ∈-smallNull (⟪ μ ⟫↪ (p .fst)) (⟪ μ ⟫↪ (q .fst))))
+```
+
+<!--en-->
+The auxiliary families are `In p q`{.Agda}, the small membership of the two presented members, and `Above p`{.Agda}, the sum over the fibre of `y`{.Agda} of `In p q`{.Agda}.
+<!--zh-->
+辅助的族是 `In p q`{.Agda}，即两个被呈现的元素的小成员关系，以及 `Above p`{.Agda}，即 `In p q`{.Agda} 在 `y`{.Agda} 的纤维上的求和。
+<!--ja-->
+補助的な族は、提示された二つの要素の小さな帰属関係 `In p q`{.Agda} と、`In p q`{.Agda} を `y`{.Agda} のファイバー上で足し合わせた `Above p`{.Agda} である。
+<!--/-->
+
+```agda
       where
-      go : (d : Dec (PreT x y)) → decB d ≡ true → PreT x y
-      go (yes h) _ = h
+      In : Fib x → Fib y → hProp ℓ
+      In p q = ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q .fst)
+      Above : Fib x → hProp ℓ
+      Above p = (Σ[ q ∶ Fib y ] ⟨ In p q ⟩) , isPropΣ (isPropFib y) λ q → In p q .snd
 ```
 
 <!--en-->
-The refutation branch is impossible: if the predecessor fact does not hold, the decider would have returned `false`, contradicting the `true` membership.
+**Construction** (`R`{.Agda}) The relation `R`{.Agda} is the code of the truth value `PreT₀ x y`{.Agda}, so it belongs to `Rel`{.Agda}. The definition is opaque, and the two maps below are the only way across.
 <!--zh-->
-反驳支不可能：若前驱事实不成立，判定器将返回 `false`，与 `true` 成员关系矛盾。
+**构造** (`R`{.Agda}) 关系 `R`{.Agda} 是真值 `PreT₀ x y`{.Agda} 的编码，所以它属于 `Rel`{.Agda}。这个定义是不透明的，下面的两个映射是仅有的通道。
 <!--ja-->
-反駁の分岐は不可能である。前の事実が成立しなければ、判定器は `false` を返し、`true` の所属と矛盾する。
+**構成** (`R`{.Agda}) 関係 `R`{.Agda} は真理値 `PreT₀ x y`{.Agda} の符号であり、したがって `Rel`{.Agda} に属する。定義は不透明であり、以下の二つの写像が唯一の通路である。
 <!--/-->
 
 ```agda
-      go (no _) e' = ⊥₀-rec (false≢true e')
+    opaque
+      R : Rel
+      R x y = code (PreT₀ x y)
 ```
 
 <!--en-->
-The backward reading constructs the Boolean membership from the pulled-back predecessor fact, by the same classical decision.
+**Lemma** (`R→Pre`{.Agda}) If `Holds R x y`{.Agda}, then `PreT x y`{.Agda}. Decoding a code returns the truth value (`decode-code`{.Agda}), so transport along this equation passes from `Holds R x y`{.Agda} to `PreT x y`{.Agda}.
 <!--zh-->
-向后读法由同一经典判定，从拉回前驱事实构造布尔成员关系。
+**引理** (`R→Pre`{.Agda}) 若 `Holds R x y`{.Agda}，则 `PreT x y`{.Agda}。解码一个编码得回真值 (`decode-code`{.Agda})，所以沿这个等式传输，就从 `Holds R x y`{.Agda} 到达 `PreT x y`{.Agda}。
 <!--ja-->
-後ろ向きの読み出しは、同じ古典的な判定によって、引き戻された前者の事実からブールの所属を作る。
+**補題** (`R→Pre`{.Agda}) `Holds R x y`{.Agda} なら `PreT x y`{.Agda} である。符号を復号すると真理値に戻る (`decode-code`{.Agda}) ので、この等式に沿って輸送すれば `Holds R x y`{.Agda} から `PreT x y`{.Agda} に移れる。
 <!--/-->
 
 ```agda
-    Pre→R : (x y : ⟪ a ⟫) → PreT x y → Holds R x y
-    Pre→R x y h = go (lemℓ (PreT x y , isPropPreT x y))
-      where
-      go : (d : Dec (PreT x y)) → decB d ≡ true
-      go (yes _) = refl
+      R→Pre : (x y : ⟪ a ⟫) → Holds R x y → PreT x y
+      R→Pre x y e = subst ⟨_⟩♯ (decode-code (PreT₀ x y)) e
 ```
 
 <!--en-->
-The empty branch is impossible: the predecessor fact holds by assumption.
+**Lemma** (`Pre→R`{.Agda}) Conversely, `PreT x y`{.Agda} gives `Holds R x y`{.Agda}, by transport along the inverse equation.
 <!--zh-->
-空支不可能：前驱事实由假设成立。
+**引理** (`Pre→R`{.Agda}) 反过来，`PreT x y`{.Agda} 给出 `Holds R x y`{.Agda}，做法是沿逆等式传输。
 <!--ja-->
-空の分岐は不可能である。前の事実は仮定によって成立するからである。
+**補題** (`Pre→R`{.Agda}) 逆に、`PreT x y`{.Agda} は `Holds R x y`{.Agda} を与える。逆向きの等式に沿った輸送による。
 <!--/-->
 
 ```agda
-      go (no n) = ⊥₀-rec (n h)
+      Pre→R : (x y : ⟪ a ⟫) → PreT x y → Holds R x y
+      Pre→R x y h = subst ⟨_⟩♯ (sym (decode-code (PreT₀ x y))) h
 ```
 
 <!--en-->
-To prove transitivity, decode `x R y` and `y R z` into two `PreT` witnesses. They contain four fibre witnesses: one over `x`, two over the shared middle point `y`, and one over `z`. Since the fibre over `y` is a proposition, its two witnesses are equal, so the corresponding members of `μ` can be aligned. Transitivity of the final represented member then composes the two membership steps, producing a `PreT` witness for `x R z`.
+**Lemma** (`R-trans`{.Agda}) The relation `R`{.Agda} is transitive. Let `Holds R x y`{.Agda} and `Holds R y z`{.Agda}. By `R→Pre`{.Agda} they unfold to data, and we must build the data for `x`{.Agda} and `z`{.Agda}.
 <!--zh-->
-为证明传递性，先把 `x R y` 与 `y R z` 解读为两条 `PreT` 见证。它们共含四条纤维见证：`x` 上一条、共同中点 `y` 上两条、`z` 上一条。由于 `y` 上的纤维是命题，其中两条见证相等，因而可以对齐它们所表示的 `μ` 元素。随后利用最后一个表示元素的传递性复合两步成员关系，得到 `x R z` 的 `PreT` 见证。
+**引理** (`R-trans`{.Agda}) 关系 `R`{.Agda} 是传递的。设 `Holds R x y`{.Agda} 与 `Holds R y z`{.Agda}。由 `R→Pre`{.Agda} 它们展开为数据，我们要为 `x`{.Agda} 与 `z`{.Agda} 构造相应的数据。
 <!--ja-->
-推移性を示すため、`x R y` と `y R z` を二つの `PreT` の証人として読み取る。そこには四つのファイバーの証人がある。`x` 上に一つ、共通の中間点 `y` 上に二つ、`z` 上に一つである。`y` 上のファイバーは命題なので二つの証人は等しく、対応する `μ` の要素を揃えられる。そこで最後の提示要素の推移性を使って二段階の所属を合成すると、`x R z` に対する `PreT` の証人が得られる。
+**補題** (`R-trans`{.Agda}) 関係 `R`{.Agda} は推移的である。`Holds R x y`{.Agda} と `Holds R y z`{.Agda} とする。`R→Pre`{.Agda} によりこれらはデータに展開され、`x`{.Agda} と `z`{.Agda} のデータを組み立てる必要がある。
 <!--/-->
 
 ```agda
     R-trans : {x y z : ⟪ a ⟫} → Holds R x y → Holds R y z → Holds R x z
     R-trans {x} {y} {z} e1 e2 = Pre→R x z (p , r , goal)
       where
-      d1 : PreT x y
-      d1 = R→Pre x y e1
 ```
 
 <!--en-->
-Decoding the first relation gives indices `p` and `q` over `x` and `y`; decoding the second gives `q'` and `r` over `y` and `z`. Propositionality of the fibre over `y` identifies `q` with `q'`, allowing the membership represented by the first relation to be rewritten with the same middle index as the second.
+The unfolded data are `d1`{.Agda} for the pair `x`{.Agda}, `y`{.Agda} and `d2`{.Agda} for the pair `y`{.Agda}, `z`{.Agda}.
 <!--zh-->
-解读第一条关系得到 `x` 与 `y` 上的索引 `p`、`q`；解读第二条关系得到 `y` 与 `z` 上的索引 `q'`、`r`。`y` 上纤维的命题性把 `q` 与 `q'` 认同，因而可将第一条关系所表示的成员关系改写为使用与第二条关系相同的中间索引。
+展开所得的数据是：关于 `x`{.Agda}、`y`{.Agda} 的 `d1`{.Agda}，以及关于 `y`{.Agda}、`z`{.Agda} 的 `d2`{.Agda}。
 <!--ja-->
-第一の関係を読み取ると、`x` と `y` 上の添字 `p`、`q` が得られ、第二の関係からは `y` と `z` 上の添字 `q'`、`r` が得られる。`y` 上のファイバーが命題であることから `q` と `q'` が同一視され、第一の関係が表す所属を、第二の関係と同じ中間の添字を使う形に書き換えられる。
+展開されたデータは、対 `x`{.Agda} と `y`{.Agda} についての `d1`{.Agda} と、対 `y`{.Agda} と `z`{.Agda} についての `d2`{.Agda} である。
 <!--/-->
 
 ```agda
+      d1 : PreT x y
+      d1 = R→Pre x y e1
       d2 : PreT y z
       d2 = R→Pre y z e2
-      p  = d1 .fst
-      q  = (d1 .snd) .fst
+```
+
+<!--en-->
+The point `x`{.Agda} is presented by the fibre element `p`{.Agda}, the first component of `d1`{.Agda}.
+<!--zh-->
+点 `x`{.Agda} 由纤维元素 `p`{.Agda} 呈现，它是 `d1`{.Agda} 的第一分量。
+<!--ja-->
+点 `x`{.Agda} は、`d1`{.Agda} の第一成分であるファイバーの要素 `p`{.Agda} で提示される。
+<!--/-->
+
+```agda
+      p : Fib x
+      p = d1 .fst
+```
+
+<!--en-->
+The middle point `y`{.Agda} is presented twice, by `q`{.Agda} from `d1`{.Agda} and by `q'`{.Agda} from `d2`{.Agda}.
+<!--zh-->
+中间的点 `y`{.Agda} 被呈现两次，一次是来自 `d1`{.Agda} 的 `q`{.Agda}，一次是来自 `d2`{.Agda} 的 `q'`{.Agda}。
+<!--ja-->
+中間の点 `y`{.Agda} は二度提示される。`d1`{.Agda} から来る `q`{.Agda} と、`d2`{.Agda} から来る `q'`{.Agda} である。
+<!--/-->
+
+```agda
+      q q' : Fib y
+      q = (d1 .snd) .fst
       q' = d2 .fst
 ```
 
 <!--en-->
-The final member `r` is named, and its transitivity is read from the ordinality of `μ`.
+The point `z`{.Agda} is presented by the fibre element `r`{.Agda}, from `d2`{.Agda}.
 <!--zh-->
-最终元素 `r` 被命名，其传递性由 `μ` 的序数性读取。
+点 `z`{.Agda} 由来自 `d2`{.Agda} 的纤维元素 `r`{.Agda} 呈现。
 <!--ja-->
-最後の要素 `r` が名づけられ、その推移性は `μ` の順序数性から読まれる。
+点 `z`{.Agda} は、`d2`{.Agda} から来るファイバーの要素 `r`{.Agda} で提示される。
 <!--/-->
 
 ```agda
-      r  = (d2 .snd) .fst
-      h1' : ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q' .fst) ⟩
-      h1' = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (t .fst) ⟩)
-              (isPropFib y q q') ((d1 .snd) .snd)
-      rTr : isTransV (⟪ μ ⟫↪ (r .fst))
+      r : Fib z
+      r = (d2 .snd) .fst
 ```
 
 <!--en-->
-The composition of the two membership relations through the transitivity of `r` produces the goal: the first member is inside the third member, which is what the pulled-back relation requires.
+The two fibre elements over `y`{.Agda} are equal by `isPropFib`{.Agda}. The membership of `p`{.Agda} in `q`{.Agda} is therefore transported to a membership of `p`{.Agda} in `q'`{.Agda}, called `h1'`{.Agda}.
 <!--zh-->
-两条成员关系经 `r` 的传递性复合产出目标：第一元素在第三元素之内，这正是拉回关系所需的。
+`y`{.Agda} 上的两个纤维元素由 `isPropFib`{.Agda} 相等。所以 `p`{.Agda} 属于 `q`{.Agda} 的关系被传输成 `p`{.Agda} 属于 `q'`{.Agda}，记作 `h1'`{.Agda}。
 <!--ja-->
-二つの所属の関係を、`r` の推移性を通して合成すると、目標が作られる。第一の要素が第三の要素の中にあること、これが引き戻された関係の要求である。
+`y`{.Agda} の上の二つのファイバーの要素は `isPropFib`{.Agda} により等しい。したがって `p`{.Agda} が `q`{.Agda} に属することは、`p`{.Agda} が `q'`{.Agda} に属することへ輸送され、これを `h1'`{.Agda} とする。
 <!--/-->
 
 ```agda
+      h1' : ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (q' .fst) ⟩
+      h1' = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (t .fst) ⟩) (isPropFib y q q') ((d1 .snd) .snd)
+```
+
+<!--en-->
+The set presented by `r`{.Agda} is a member of the ordinal `μ`{.Agda}, so it is a transitive set, called `rTr`{.Agda}.
+<!--zh-->
+`r`{.Agda} 所呈现的集合是序数 `μ`{.Agda} 的元素，所以是传递集，记作 `rTr`{.Agda}。
+<!--ja-->
+`r`{.Agda} が提示する集合は順序数 `μ`{.Agda} の要素なので、推移的集合であり、これを `rTr`{.Agda} とする。
+<!--/-->
+
+```agda
+      rTr : isTransV (⟪ μ ⟫↪ (r .fst))
       rTr = μ-ord .snd (⟪ μ ⟫↪ (r .fst)) (member μ (r .fst))
+```
+
+<!--en-->
+The small memberships are converted to ambient ones by `∈∈ₛ`{.Agda}. The set presented by `p`{.Agda} belongs to that of `q'`{.Agda}, which belongs to that of `r`{.Agda}, and `rTr`{.Agda} concludes that the set of `p`{.Agda} belongs to the set of `r`{.Agda}. Converting back gives the goal, and `Pre→R`{.Agda} finishes the proof.
+<!--zh-->
+小成员关系由 `∈∈ₛ`{.Agda} 转换为环境中的成员关系。`p`{.Agda} 所呈现的集合属于 `q'`{.Agda} 的，后者属于 `r`{.Agda} 的，`rTr`{.Agda} 得出 `p`{.Agda} 的集合属于 `r`{.Agda} 的集合。再转换回来即得目标，`Pre→R`{.Agda} 完成证明。
+<!--ja-->
+小さな帰属関係は `∈∈ₛ`{.Agda} によって周囲の帰属関係に変換される。`p`{.Agda} の提示する集合は `q'`{.Agda} の提示する集合に属し、それは `r`{.Agda} の提示する集合に属し、`rTr`{.Agda} により `p`{.Agda} の集合は `r`{.Agda} の集合に属する。再び変換するとゴールが得られ、`Pre→R`{.Agda} が証明を完成させる。
+<!--/-->
+
+```agda
       goal : ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (r .fst) ⟩
       goal = ∈∈ₛ {a = ⟪ μ ⟫↪ (p .fst)} {b = ⟪ μ ⟫↪ (r .fst)} .fst
         (rTr (∈∈ₛ {a = ⟪ μ ⟫↪ (p .fst)} {b = ⟪ μ ⟫↪ (q' .fst)} .snd h1')
@@ -1191,419 +1329,435 @@ The composition of the two membership relations through the transitivity of `r` 
 ```
 
 <!--en-->
-Well-foundedness is transported along the injection from the ambient hierarchy's regularity. The auxiliary lemma handles the case where the target is known to equal a specific hierarchy element.
-
-The auxiliary proof constructs accessibility for each predecessor of the given member.
+Well-foundedness of `R`{.Agda} is proved with the sheafified accessibility of the relation `Holds R`{.Agda}. The private module `WR`{.Agda} provides `WR.Acc♯`{.Agda}, its constructor `WR.acc`{.Agda} and its nullness `WR.nullAcc♯`{.Agda}.
 <!--zh-->
-良基性由环境层级中正则公理所给的良基性沿嵌入搬运。辅助引理处理目标已知等于特定层级元素的情形。
-
-辅助证明为给定元素的每个前驱构造可达性。
+`R`{.Agda} 的良基性借助关系 `Holds R`{.Agda} 的层化可及性证明。私有模块 `WR`{.Agda} 提供 `WR.Acc♯`{.Agda}、构造子 `WR.acc`{.Agda} 以及零化性 `WR.nullAcc♯`{.Agda}。
 <!--ja-->
-整礎性は、周囲の階層の正則性から、埋め込みに沿って運ばれる。補助の補題は、目標が特定の階層の要素と等しい場合を扱う。
-
-補助の証明は、与えられた要素のそれぞれの前者に対して、アクセス可能性を構成する。
+`R`{.Agda} の整礎性は、関係 `Holds R`{.Agda} の層化された到達可能性を使って証明される。非公開モジュール `WR`{.Agda} が `WR.Acc♯`{.Agda}、その構成子 `WR.acc`{.Agda}、零化性 `WR.nullAcc♯`{.Agda} を与える。
 <!--/-->
 
 ```agda
-    wfAux : (v : SV.S) → Acc SV._∈ᵗ_ v → (m : ⟪ μ ⟫) → ⟪ μ ⟫↪ m ≡ v
-          → Acc (λ x y → Holds R x y) (F m)
-    wfAux v (acc rec) m e = acc go
-      where
-      go : (r : ⟪ a ⟫) → Holds R r (F m) → Acc (λ x y → Holds R x y) r
+    private module WR = Sheafified (Holds R) ℓ
 ```
 
 <!--en-->
-Each predecessor `r` of the member is decomposed into two `μ` members connected by the pulled-back relation, and the accessibility is transported to the first component.
+**Lemma** (`below`{.Agda}) If `r`{.Agda} is related to `F m`{.Agda} and `p`{.Agda} is a fibre element over `r`{.Agda}, then the set presented by `p`{.Agda} belongs to the set presented by `m`{.Agda}.
 <!--zh-->
-元素的每个前驱 `r` 被分解为由拉回关系连接的两个 `μ` 元素，可达性被运到第一分量。
+**引理** (`below`{.Agda}) 若 `r`{.Agda} 与 `F m`{.Agda} 有关系，且 `p`{.Agda} 是 `r`{.Agda} 上的纤维元素，则 `p`{.Agda} 所呈现的集合属于 `m`{.Agda} 所呈现的集合。
 <!--ja-->
-要素のそれぞれの前者 `r` は、引き戻された関係で結ばれた二つの `μ` の要素に分解され、アクセス可能性は第一の成分へ運ばれる。
+**補題** (`below`{.Agda}) `r`{.Agda} が `F m`{.Agda} と関係し、`p`{.Agda} が `r`{.Agda} の上のファイバーの要素なら、`p`{.Agda} の提示する集合は `m`{.Agda} の提示する集合に属する。
 <!--/-->
 
 ```agda
-      go r rr = subst (Acc (λ x y → Holds R x y)) (p .snd)
-                  (wfAux (⟪ μ ⟫↪ (p .fst)) (rec (⟪ μ ⟫↪ (p .fst)) below)
-                     (p .fst) refl)
+    private
+
+      below : (r : ⟪ a ⟫) (m : ⟪ μ ⟫) → Holds R r (F m) → (p : Fib r)
+            → ⟪ μ ⟫↪ (p .fst) ∈ᵗ ⟪ μ ⟫↪ m
+```
+
+<!--en-->
+**Proof** By `R→Pre`{.Agda}, the relation unfolds to fibre elements over `r`{.Agda} and over `F m`{.Agda} and a small membership between their sets. The fibre elements are equal to `p`{.Agda} and to `(m , refl)`{.Agda} by `isPropFib`{.Agda}, so the membership transports to `p`{.Agda} and `m`{.Agda}, and `∈∈ₛ`{.Agda} converts it into ambient membership.
+<!--zh-->
+**证明** 由 `R→Pre`{.Agda}，该关系展开为 `r`{.Agda} 与 `F m`{.Agda} 上的纤维元素，以及它们的集合之间的小成员关系。由 `isPropFib`{.Agda}，这两个纤维元素分别等于 `p`{.Agda} 与 `(m , refl)`{.Agda}，所以成员关系传输到 `p`{.Agda} 与 `m`{.Agda}，再由 `∈∈ₛ`{.Agda} 转换为环境中的成员关系。
+<!--ja-->
+**証明** `R→Pre`{.Agda} により、この関係は `r`{.Agda} と `F m`{.Agda} の上のファイバーの要素と、それらの集合の間の小さな帰属関係に展開される。ファイバーの要素は `isPropFib`{.Agda} によりそれぞれ `p`{.Agda} と `(m , refl)`{.Agda} に等しいので、帰属は `p`{.Agda} と `m`{.Agda} に輸送され、`∈∈ₛ`{.Agda} が周囲の帰属関係へ変換する。
+<!--/-->
+
+```agda
+      below r m rr p = ∈∈ₛ {a = ⟪ μ ⟫↪ (p .fst)} {b = ⟪ μ ⟫↪ m} .snd
+        (subst2 (λ s t → ⟨ ⟪ μ ⟫↪ (s .fst) ∈ₛ ⟪ μ ⟫↪ (t .fst) ⟩)
+          (isPropFib r ((R→Pre r (F m) rr) .fst) p)
+          (isPropFib (F m) ((R→Pre r (F m) rr) .snd .fst) (m , refl))
+          ((R→Pre r (F m) rr) .snd .snd))
+```
+
+<!--en-->
+**Lemma** (`wfAux`{.Agda}) For every index `m`{.Agda} of `μ`{.Agda}, the point `F m`{.Agda} is accessible. The proof is by well-founded induction on membership in the hierarchy, `Sheafified.induction`{.Agda} with `foundationV`{.Agda}, at the set `⟪ μ ⟫↪ m`{.Agda}.
+<!--zh-->
+**引理** (`wfAux`{.Agda}) 对 `μ`{.Agda} 的每个索引 `m`{.Agda}，点 `F m`{.Agda} 是可及的。证明对层级中的成员关系作良基归纳，即在集合 `⟪ μ ⟫↪ m`{.Agda} 处使用以 `foundationV`{.Agda} 为据的 `Sheafified.induction`{.Agda}。
+<!--ja-->
+**補題** (`wfAux`{.Agda}) `μ`{.Agda} の各添字 `m`{.Agda} について、点 `F m`{.Agda} は到達可能である。証明は階層の帰属関係についての整礎帰納法、すなわち集合 `⟪ μ ⟫↪ m`{.Agda} での、`foundationV`{.Agda} に基づく `Sheafified.induction`{.Agda} による。
+<!--/-->
+
+```agda
+      wfAux : (m : ⟪ μ ⟫) → WR.Acc♯ (F m)
+      wfAux m = Sheafified.induction _∈ᵗ_ ℓ foundationV Z nZ step (⟪ μ ⟫↪ m) m refl
         where
-        d : PreT r (F m)
 ```
 
 <!--en-->
-The predecessor fact is decomposed to name two internal indices: `p` presents the predecessor `r` inside `μ`, and `q` presents the target `F m` inside `μ`. The transported equation identifies the two presentations of the middle member.
+**Proof** The induction predicate `Z`{.Agda} at a set `v`{.Agda} says that every index with set `v`{.Agda} has an accessible image. It is a proposition, because accessibility is.
 <!--zh-->
-前驱事实给出 `p` 与 `q`：`p` 是 `r` 在 `μ` 中的代表，`q` 是 `F m` 在 `μ` 中的代表。
+**证明** 归纳谓词 `Z`{.Agda} 在集合 `v`{.Agda} 处说：每个以 `v`{.Agda} 为集合的索引，其像都是可及的。它是命题，因为可及性是命题。
 <!--ja-->
-前の事実から、`p` と `q` が得られる。`p` は `r` の `μ` の中の代表であり、`q` は `F m` の `μ` の中の代表である。
+**証明** 帰納法の述語 `Z`{.Agda} は、集合 `v`{.Agda} において、集合が `v`{.Agda} であるどの添字についてもその像が到達可能であると述べる。到達可能性が命題なので、これは命題である。
 <!--/-->
 
 ```agda
-        d = R→Pre r (F m) rr
-        p = d .fst
-        q = (d .snd) .fst
-        h : ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ m ⟩
-        h = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (t .fst) ⟩)
+        Z : V♯ → hProp (ℓ-suc ℓ)
+        Z v = ((m : ⟪ μ ⟫) → ⟪ μ ⟫↪ m ≡ v → WR.Acc♯ (F m))
+            , isPropΠ λ _ → isPropΠ λ _ → WR.isPropAcc♯
 ```
 
 <!--en-->
-The two fibre witnesses over `F m` are equal because that fibre is a proposition. Transporting along this equality rewrites the decoded relation as membership of the predecessor represented by `p` in the member represented by `m`. The equation identifying that latter member with `v` then places the predecessor strictly below `v`, where the accessibility recursion applies.
+The predicate is null by `nullAcc♯`{.Agda}, as the induction principle for null propositions requires.
 <!--zh-->
-`F m` 上的两条纤维见证相等，因为该纤维是命题。沿这一等式运输，可把解读出的关系改写为：`p` 所表示的前驱属于 `m` 所表示的元素。再利用后一个元素与 `v` 的等式，便把前驱严格置于 `v` 之下，从而可以应用可达性递归。
+这个谓词由 `nullAcc♯`{.Agda} 是零化的，这正是针对零化命题的归纳原理所要求的。
 <!--ja-->
-`F m` 上の二つのファイバーの証人は、そのファイバーが命題なので等しくなる。この等式に沿って運ぶと、読み取った関係は、`p` が表す先行要素が `m` の表す要素に属するという形に書き換えられる。後者を `v` と同定する等式によって先行要素は `v` より真に下に置かれ、そこで到達可能性の再帰を適用できる。
+この述語は `nullAcc♯`{.Agda} により零化的であり、零化命題に対する帰納法の原理が要求するのはこれである。
 <!--/-->
 
 ```agda
-              (isPropFib (F m) q (m , refl)) ((d .snd) .snd)
-        below : ⟪ μ ⟫↪ (p .fst) SV.∈ᵗ v
-        below = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ˢ t ⟩) e
-                  (∈∈ₛ {a = ⟪ μ ⟫↪ (p .fst)} {b = ⟪ μ ⟫↪ m} .snd h)
+        nZ : (v : V♯) → _
+        nZ v P d g m e = WR.nullAcc♯ (F m) P d λ p → g p m e
 ```
 
 <!--en-->
-Well-foundedness of the pulled-back relation follows from the regularity of the ambient hierarchy: each predecessor of any member lies strictly below some hierarchy element, and the auxiliary lemma produces accessibility there.
+The induction step builds accessibility of `F m`{.Agda} by `WR.acc`{.Agda}. For each `r`{.Agda} related to `F m`{.Agda}, it applies the induction hypothesis to the set of the fibre element `p r rr`{.Agda}, which lies below `v`{.Agda} by `below`{.Agda}, and transports along the fibre equation of `p r rr`{.Agda}.
 <!--zh-->
-拉回关系的良基性来自环境层级的正则公理：任何元素的每个前驱都严格低于某个层级元素，辅助引理在该处产出可达性。
+归纳步骤用 `WR.acc`{.Agda} 构造 `F m`{.Agda} 的可及性。对每个与 `F m`{.Agda} 有关系的 `r`{.Agda}，它对纤维元素 `p r rr`{.Agda} 的集合应用归纳假设，该集合由 `below`{.Agda} 位于 `v`{.Agda} 之下，再沿 `p r rr`{.Agda} 的纤维等式传输。
 <!--ja-->
-引き戻された関係の整礎性は、周囲の階層の正則性から従う。ある要素のそれぞれの前者は、ある階層の要素より厳密に下にあり、補助の補題がそこでアクセス可能性を作る。
+帰納法のステップは `WR.acc`{.Agda} で `F m`{.Agda} の到達可能性を組み立てる。`F m`{.Agda} と関係する各 `r`{.Agda} について、ファイバーの要素 `p r rr`{.Agda} の集合に帰納法の仮定を適用する。この集合は `below`{.Agda} により `v`{.Agda} の下にあり、`p r rr`{.Agda} のファイバーの等式に沿って輸送する。
 <!--/-->
 
 ```agda
-    R-wf : WellFounded (λ x y → Holds R x y)
-    R-wf x = acc go
-      where
-      go : (r : ⟪ a ⟫) → Holds R r x → Acc (λ u v → Holds R u v) r
-      go r rr = subst (Acc (λ u v → Holds R u v)) (p .snd)
+        step : (v : V♯) → ((u : V♯) → u ∈ᵗ v → ⟨ Z u ⟩) → ⟨ Z v ⟩
+        step v ih m e = WR.acc λ r rr →
+          subst WR.Acc♯ (p r rr .snd)
+            (ih (⟪ μ ⟫↪ (p r rr .fst)) (subst (λ t → ⟪ μ ⟫↪ (p r rr .fst) ∈ᵗ t) e (below r m rr (p r rr))) (p r rr .fst) refl)
 ```
 
 <!--en-->
-For an arbitrary predecessor `r` of `x`, decoding the relation supplies a fibre witness `p` over `r`. Regularity gives accessibility of the hierarchy element represented by its index, and `wfAux` transfers that accessibility back to the point `F (p .fst)`. The fibre equation identifies this point with `r`, completing the required accessibility proof.
+The fibre element `p r rr`{.Agda} over `r`{.Agda} comes from `R→Pre`{.Agda}.
 <!--zh-->
-对 `x` 的任意前驱 `r`，解读该关系会给出 `r` 上的纤维见证 `p`。正则公理给出其索引所表示的层级元素的可达性，`wfAux` 再把这份可达性传回点 `F (p .fst)`。纤维等式把该点与 `r` 认同，从而完成所需的可达性证明。
+`r`{.Agda} 上的纤维元素 `p r rr`{.Agda} 来自 `R→Pre`{.Agda}。
 <!--ja-->
-`x` の任意の先行要素 `r` に対して、関係を読み取ると `r` 上のファイバーの証人 `p` が得られる。正則性は、その添字が表す階層の要素の到達可能性を与え、`wfAux` がその到達可能性を点 `F (p .fst)` へ移す。ファイバーの等式がこの点を `r` と同定し、必要な到達可能性の証明が完成する。
+`r`{.Agda} の上のファイバーの要素 `p r rr`{.Agda} は `R→Pre`{.Agda} から来る。
 <!--/-->
 
 ```agda
-                  (wfAux (⟪ μ ⟫↪ (p .fst)) (regularityV (⟪ μ ⟫↪ (p .fst)))
-                     (p .fst) refl)
-        where
-        p = (R→Pre r x rr) .fst
+          where
+          p : (r : ⟪ a ⟫) → Holds R r (F m) → Fib r
+          p r rr = (R→Pre r (F m) rr) .fst
 ```
 
 <!--en-->
-The well-founded transitive relation is packaged with its two proofs, completing the well-founded relation family that the bounding ordinal ranges over.
+**Lemma** (`R-wf`{.Agda}) The relation `R`{.Agda} is well-founded. Every point `x`{.Agda} of `⟪ a ⟫`{.Agda} is accessible: a point related to `x`{.Agda} lies in the image of `F`{.Agda} by `R→Pre`{.Agda}, and `wfAux`{.Agda} gives the accessibility of its preimage. For a point outside the image there is nothing to check, because it has no predecessors.
 <!--zh-->
-良基传递关系连同其两条证明被打包，完成上界序数所遍历的良基关系族。
+**引理** (`R-wf`{.Agda}) 关系 `R`{.Agda} 是良基的。`⟪ a ⟫`{.Agda} 的每个点 `x`{.Agda} 都是可及的：与 `x`{.Agda} 有关系的点由 `R→Pre`{.Agda} 落在 `F`{.Agda} 的像中，而 `wfAux`{.Agda} 给出它的原像的可及性。像之外的点无需检验，因为它没有前驱。
 <!--ja-->
-整礎で推移的な関係が、その二つの証明とともにまとめられ、上界の順序数がわたる整礎な関係の族が完成する。
+**補題** (`R-wf`{.Agda}) 関係 `R`{.Agda} は整礎である。`⟪ a ⟫`{.Agda} のすべての点 `x`{.Agda} は到達可能である。`x`{.Agda} と関係する点は `R→Pre`{.Agda} により `F`{.Agda} の像にあり、`wfAux`{.Agda} がその原像の到達可能性を与える。像の外の点は前者をもたないので、確かめることがない。
+<!--/-->
+
+```agda
+    R-wf : WR.WellFounded♯
+    R-wf x = WR.acc λ r rr → subst WR.Acc♯ ((R→Pre r x rr) .fst .snd) (wfAux ((R→Pre r x rr) .fst .fst))
+```
+
+<!--en-->
+**Construction** (`w`{.Agda}) Transitivity and well-foundedness put the pulled-back relation into `WFR`{.Agda}: it is `R`{.Agda} together with the image of the pair `(R-trans , R-wf)`{.Agda} under `toSmall`{.Agda}, the resizing equivalence read toward the small copy.
+<!--zh-->
+**构造** (`w`{.Agda}) 传递性与良基性把拉回的关系放进 `WFR`{.Agda}：它是 `R`{.Agda} 连同二元组 `(R-trans , R-wf)`{.Agda} 在 `toSmall`{.Agda} 下的像，即朝向小副本读取的降级等价。
+<!--ja-->
+**構成** (`w`{.Agda}) 推移性と整礎性により、引き戻された関係は `WFR`{.Agda} に入る。それは `R`{.Agda} と、対 `(R-trans , R-wf)`{.Agda} の `toSmall`{.Agda} による像との対であり、`toSmall`{.Agda} はリサイズの同値を小さな複製へ向けて読んだものである。
 <!--/-->
 
 ```agda
     w : WFR
-    w = R , R-trans , R-wf
+    w = R , toSmall (Good R) (nullGood R) (R-trans , R-wf)
 ```
 
 <!--en-->
-Apply the collapse construction to the particular relation `w` obtained from the hypothetical injection. Its collapse values and their image will now be compared directly with the presented members of `μ`; no claim that `w` is a well order is needed.
+The collapse of `w`{.Agda} is opened again with its collapse, membership and image laws. It recovers the members of `μ`{.Agda}: it sends the image `F m`{.Agda} of an index `m`{.Agda} back to the set `⟪ μ ⟫↪ m`{.Agda}.
 <!--zh-->
-把塌缩构造应用于由假设单射得到的特定关系 `w`。下文将直接比较其塌缩值及其像与 `μ` 的呈现元素；论证不需要声称 `w` 是良序。
+`w`{.Agda} 的塌缩连同其塌缩函数、成员关系定律与像再次打开。它还原 `μ`{.Agda} 的元素：把索引 `m`{.Agda} 的像 `F m`{.Agda} 送回集合 `⟪ μ ⟫↪ m`{.Agda}。
 <!--ja-->
-仮定した単射から得た特定の関係 `w` に崩壊の構成を適用する。以下では、その崩壊値と像を `μ` の提示要素と直接比較する。`w` が整列順序であるという主張は必要ない。
+`w`{.Agda} の崩壊を、崩壊の関数、帰属の法則、像とともに再び開く。これは `μ`{.Agda} の要素を回復する。添字 `m`{.Agda} の像 `F m`{.Agda} を、集合 `⟪ μ ⟫↪ m`{.Agda} へ送り返す。
 <!--/-->
 
 ```agda
-    open Col w using ( col; col-in; col-out; ot; ot-in; _≺_ )
+    open Col w using ( col; col-in; col-out; ot; ot-in )
 ```
 
 <!--en-->
-The key lemma says that the collapse of the pullback relation reproduces the members of the bounding ordinal: for each `μ` member presented as a hierarchy element, the collapse of its image equals that element. The proof is by well-founded induction on the hierarchy element.
-
-The proof compares members by extensionality in two directions.
+**Lemma** (`key'`{.Agda}) For every index `m`{.Agda} of `μ`{.Agda}, `col (F m)`{.Agda} is equal to `⟪ μ ⟫↪ m`{.Agda}. The proof is again by induction on membership at the set `⟪ μ ⟫↪ m`{.Agda}.
 <!--zh-->
-关键引理说：拉回关系的塌缩重现了上界序数的元素。对呈现为层级元素的每个 `μ` 元素，其像的塌缩等于该元素。证明是对层级元素的良基归纳。
-
-证明在两个方向上以外延性比较元素。
+**引理** (`key'`{.Agda}) 对 `μ`{.Agda} 的每个索引 `m`{.Agda}，`col (F m)`{.Agda} 等于 `⟪ μ ⟫↪ m`{.Agda}。证明仍是在集合 `⟪ μ ⟫↪ m`{.Agda} 处对成员关系作归纳。
 <!--ja-->
-重要な補題はこう言う。引き戻された関係の崩壊は、上界の順序数の要素を再現する。階層の要素として提示された `μ` の各要素について、その像の崩壊はその要素に等しい、と。証明は、階層の要素の上の整礎帰納である。
-
-証明は、二方向で外延性によって要素を比較する。
-<!--/-->
-
-```agda
-    key : (v : SV.S) → Acc SV._∈ᵗ_ v → (m : ⟪ μ ⟫) → ⟪ μ ⟫↪ m ≡ v
-        → col (F m) ≡ ⟪ μ ⟫↪ m
-    key v (acc rec) m e =
-      extensionality (col (F m)) (⟪ μ ⟫↪ m) (fwd , bwd)
-      where
-```
-
-<!--en-->
-For the forward inclusion, suppose `b` belongs to `col (F m)`. The elimination law `col-out` says merely that `b` is the collapse of some predecessor `r` of `F m`. Decoding that predecessor through `PreT` reveals an index below `m`; the induction hypothesis will identify its represented member with `col r` and hence with `b`.
-<!--zh-->
-先证向前包含。设 `b` 属于 `col (F m)`。消去定律 `col-out` 仅仅断言：`b` 是 `F m` 的某个前驱 `r` 的塌缩值。经 `PreT` 解码此前驱，可得到一个位于 `m` 之下的索引；归纳假设将把该索引所表示的元素与 `col r`，继而与 `b` 认同。
-<!--ja-->
-まず順方向の包含を示す。`b` が `col (F m)` に属するとする。除去則 `col-out` は、`b` が `F m` のある前者 `r` の崩壊値であることを命題的切り詰めのもとで述べる。その前者を `PreT` で読み取ると `m` より下の添字が得られ、帰納の仮定が、その添字の表す要素を `col r`、したがって `b` と同一視する。
-<!--/-->
-
-```agda
-      fwd : (b : SV.S) → ⟨ b ∈ₛ col (F m) ⟩ → ⟨ b ∈ₛ ⟪ μ ⟫↪ m ⟩
-      fwd b b∈ = rec₁ ((b ∈ₛ ⟪ μ ⟫↪ m) .snd) go
-                   (col-out (F m) b (∈∈ₛ {a = b} {b = col (F m)} .snd b∈))
-        where
-        go : Σ[ r ∶ ⟪ a ⟫ ] ((r ≺ F m) × (col r ≡ b))
-```
-
-<!--en-->
-The predecessor witness consists of `r ≺ F m` and an equation `col r ≡ b`. Reading the relation proof back through `R→Pre` yields fibres for `r` and `F m`; their indices identify the corresponding presented members of `μ`, while the final component records membership between them.
-<!--zh-->
-前驱见证由 `r ≺ F m` 与等式 `col r ≡ b` 组成。经 `R→Pre` 读回关系证明，可得到 `r` 与 `F m` 的纤维；其中的索引标识相应的 `μ` 呈现元素，最后一个分量则记录二者之间的成员关系。
-<!--ja-->
-前者の証人は `r ≺ F m` と等式 `col r ≡ b` からなる。関係の証明を `R→Pre` で読み戻すと、`r` と `F m` のファイバーが得られる。その添字は対応する `μ` の提示要素を示し、最後の成分はそれらの間の所属を記録する。
-<!--/-->
-
-```agda
-           → ⟨ b ∈ₛ ⟪ μ ⟫↪ m ⟩
-        go (r , rr , cr) = subst (λ t → ⟨ t ∈ₛ ⟪ μ ⟫↪ m ⟩) (cpr ∙ cr) hh
-          where
-          d = R→Pre r (F m) (lower rr)
-          p = d .fst
-```
-
-<!--en-->
-The fibre over `F m` is proposition-valued, so the representative `q` obtained from the relation proof equals the evident representative `(m , refl)`. Transport along this equality turns the decoded membership into the statement that the predecessor index lies inside the set represented by `m`.
-<!--zh-->
-`F m` 上的纤维具有命题性，所以由关系证明得到的代表 `q` 等于显然的代表 `(m , refl)`。沿此等式运输，解码后的成员关系便成为「前驱索引属于 `m` 所表示的集合」这一陈述。
-<!--ja-->
-`F m` 上のファイバーは命題なので、関係の証明から得た代表 `q` は明らかな代表 `(m , refl)` と等しくなる。この等式に沿って輸送すると、読み取った所属は、前者の添字が `m` の表す集合に属すという主張になる。
-<!--/-->
-
-```agda
-          q = (d .snd) .fst
-          hh : ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ m ⟩
-          hh = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ₛ ⟪ μ ⟫↪ (t .fst) ⟩)
-                 (isPropFib (F m) q (m , refl)) ((d .snd) .snd)
-          below : ⟪ μ ⟫↪ (p .fst) SV.∈ᵗ v
-```
-
-<!--en-->
-Using the equation `⟪ μ ⟫↪ m ≡ v`, this membership places the predecessor's represented set below `v` in ambient membership. The recursive hypothesis is therefore available at that predecessor and identifies its collapse with its represented set.
-<!--zh-->
-利用等式 `⟪ μ ⟫↪ m ≡ v`，上述成员关系把前驱所表示的集合置于环境成员关系中的 `v` 之下。因此可以在此前驱处使用递归假设，把其塌缩值与其所表示的集合认同。
-<!--ja-->
-等式 `⟪ μ ⟫↪ m ≡ v` を使うと、この所属は前者の表す集合を周囲の所属における `v` の下に置く。したがって、その前者で再帰の仮定を使い、その崩壊値を提示された集合と同一視できる。
-<!--/-->
-
-```agda
-          below = subst (λ t → ⟨ ⟪ μ ⟫↪ (p .fst) ∈ˢ t ⟩) e
-                    (∈∈ₛ {a = ⟪ μ ⟫↪ (p .fst)} {b = ⟪ μ ⟫↪ m} .snd hh)
-          ih : col (F (p .fst)) ≡ ⟪ μ ⟫↪ (p .fst)
-          ih = key (⟪ μ ⟫↪ (p .fst)) (rec (⟪ μ ⟫↪ (p .fst)) below) (p .fst) refl
-          cpr : ⟪ μ ⟫↪ (p .fst) ≡ col r
-```
-
-<!--en-->
-The induction hypothesis identifies the collapse of the decoded index with the member represented by that index. Since the fibre equation also identifies its image with `r`, congruence of `col` yields the required equation between the represented member and `col r`; composing with `col r ≡ b` completes the forward inclusion.
-<!--zh-->
-归纳假设把解码索引的塌缩值与该索引所表示的元素认同。纤维等式又把该索引的像与 `r` 认同，因此对 `col` 使用同余便得到呈现元素与 `col r` 之间所需的等式；再与 `col r ≡ b` 复合，即完成向前包含。
-<!--ja-->
-帰納の仮定は、復号された添字の崩壊値を、その添字が表す要素と同一視する。ファイバーの等式はさらに、その添字の像を `r` と同一視する。そこで `col` の合同性を使うと、提示要素と `col r` の間の必要な等式が得られ、これを `col r ≡ b` と合成すれば順方向の包含が完了する。
-<!--/-->
-
-```agda
-          cpr = sym ih ∙ cong col (p .snd)
-```
-
-<!--en-->
-For the reverse inclusion, begin with `b` as a member of the set represented by `m`. The aim is to exhibit `b` as a member of `col (F m)`. Transitivity of the ordinal `μ` first promotes `b` to membership in `μ`, allowing its canonical presentation to supply an index `k` for `b`.
-<!--zh-->
-再证反向包含。现从 `b` 属于索引 `m` 所表示的集合出发，目标是证明 `b ∈ col (F m)`。序数 `μ` 的传递性先把 `b` 提升为 `μ` 的元素，于是 `μ` 的典范呈现可以给出表示 `b` 的索引 `k`。
-<!--ja-->
-次に逆方向の包含を示す。`b` が添字 `m` の表す集合に属すると仮定し、`b ∈ col (F m)` を目指す。まず順序数 `μ` の推移性により `b` は `μ` の要素でもあるので、`μ` の正準な提示から `b` を表す添字 `k` が得られる。
-<!--/-->
-
-```agda
-      bwd : (b : SV.S) → ⟨ b ∈ₛ ⟪ μ ⟫↪ m ⟩ → ⟨ b ∈ₛ col (F m) ⟩
-      bwd b b∈ = ∈∈ₛ {a = b} {b = col (F m)} .fst
-                   (subst (λ t → ⟨ t ∈ˢ col (F m) ⟩) (ihk ∙ ek) inCol)
-        where
-        b∈ˢ : ⟨ b ∈ˢ ⟪ μ ⟫↪ m ⟩
-```
-
-<!--en-->
-Here `fiber μ b∈μ` returns an actual index `k` and an equation `⟪ μ ⟫↪ k ≡ b`. This is possible because small membership `_∈ₛ_` is based on the proposition-valued fibre of the canonical presentation. It is a local inverse to that presentation, not a choice from an arbitrary truncated existence.
-<!--zh-->
-这里 `fiber μ b∈μ` 返回实际索引 `k` 与等式 `⟪ μ ⟫↪ k ≡ b`。这是因为小成员关系 `_∈ₛ_` 基于典范呈现中具有命题性的纤维。它是该呈现的局部逆过程，并非从任意截断存在中作选择。
-<!--ja-->
-ここで `fiber μ b∈μ` は、実際の添字 `k` と等式 `⟪ μ ⟫↪ k ≡ b` を返す。小所属 `_∈ₛ_` が正準な提示の命題値ファイバーに基づくためである。これはその提示に対する局所的な逆操作であり、任意の切り詰められた存在からの選択ではない。
-<!--/-->
-
-```agda
-        b∈ˢ = ∈∈ₛ {a = b} {b = ⟪ μ ⟫↪ m} .snd b∈
-        b∈μ : ⟨ b ∈ˢ μ ⟩
-        b∈μ = μ-ord .fst b∈ˢ (member μ m)
-        fb = fiber μ b∈μ
-        k = fb .fst
-```
-
-<!--en-->
-The equation returned by `fiber` lets us rewrite the original membership `b ∈ ⟪ μ ⟫↪ m` as membership of the represented element `⟪ μ ⟫↪ k`. The evident fibres `(k , refl)` and `(m , refl)`, together with this membership, then establish `PreT (F k) (F m)`.
-<!--zh-->
-`fiber` 返回的等式把原有成员关系 `b ∈ ⟪ μ ⟫↪ m` 改写为呈现元素 `⟪ μ ⟫↪ k` 的成员关系。随后，显然的两个纤维 `(k , refl)`、`(m , refl)` 与这条成员关系共同建立 `PreT (F k) (F m)`。
-<!--ja-->
-`fiber` が返す等式により、もとの所属 `b ∈ ⟪ μ ⟫↪ m` を、提示要素 `⟪ μ ⟫↪ k` の所属として書き換えられる。そこで、明らかな二つのファイバー `(k , refl)`、`(m , refl)` とこの所属から `PreT (F k) (F m)` が得られる。
-<!--/-->
-
-```agda
-        ek : ⟪ μ ⟫↪ k ≡ b
-        ek = fb .snd
-        k∈m : ⟨ ⟪ μ ⟫↪ k ∈ₛ ⟪ μ ⟫↪ m ⟩
-        k∈m = subst (λ t → ⟨ t ∈ₛ ⟪ μ ⟫↪ m ⟩) (sym ek) b∈
-        pre : PreT (F k) (F m)
-```
-
-<!--en-->
-Encoding this `PreT` fact as the Bool relation gives `F k ≺ F m`. The collapse introduction law therefore places `col (F k)` inside `col (F m)`. At the same time, the membership of the represented element below `m` places it below the induction parameter `v`, so the recursive hypothesis applies to `k`.
-<!--zh-->
-把这条 `PreT` 事实编码为 Bool 关系，可得 `F k ≺ F m`。因此，塌缩引入定律把 `col (F k)` 放入 `col (F m)`。与此同时，呈现元素属于 `m` 所表示集合这一事实把它置于归纳参数 `v` 之下，所以递归假设可用于 `k`。
-<!--ja-->
-この `PreT` の事実を Bool 関係に符号化すると `F k ≺ F m` が得られる。したがって、崩壊の導入則により `col (F k)` は `col (F m)` に属する。同時に、提示要素が `m` の表す集合に属すことから、それは帰納の引数 `v` より下にあるので、再帰の仮定を `k` に適用できる。
-<!--/-->
-
-```agda
-        pre = (k , refl) , ((m , refl) , k∈m)
-        inCol : ⟨ col (F k) ∈ˢ col (F m) ⟩
-        inCol = col-in (F m) (F k) (lift (Pre→R (F k) (F m) pre))
-        below : ⟪ μ ⟫↪ k SV.∈ᵗ v
-        below = subst (λ t → ⟨ ⟪ μ ⟫↪ k ∈ˢ t ⟩) e
-```
-
-<!--en-->
-The recursive hypothesis gives `col (F k) ≡ ⟪ μ ⟫↪ k`. Composing this with the fibre equation `⟪ μ ⟫↪ k ≡ b` transports the membership just constructed to `b ∈ col (F m)`, completing the reverse inclusion.
-<!--zh-->
-递归假设给出 `col (F k) ≡ ⟪ μ ⟫↪ k`。把它与纤维等式 `⟪ μ ⟫↪ k ≡ b` 复合，便可把刚构造的成员关系运输为 `b ∈ col (F m)`，从而完成反向包含。
-<!--ja-->
-再帰の仮定から `col (F k) ≡ ⟪ μ ⟫↪ k` が得られる。これをファイバーの等式 `⟪ μ ⟫↪ k ≡ b` と合成し、先ほど作った所属を `b ∈ col (F m)` へ輸送すれば、逆方向の包含が完了する。
-<!--/-->
-
-```agda
-                  (∈∈ₛ {a = ⟪ μ ⟫↪ k} {b = ⟪ μ ⟫↪ m} .snd k∈m)
-        ihk : col (F k) ≡ ⟪ μ ⟫↪ k
-        ihk = key (⟪ μ ⟫↪ k) (rec (⟪ μ ⟫↪ k) below) k refl
-```
-
-<!--en-->
-Regularity supplies the accessibility proof needed to specialize the induction to every index `m` of `μ`. Thus `key'` identifies `col (F m)` with the member represented by `m`. The next part of the proof will use these pointwise equalities to establish the inclusion `μ ⊆ Col.ot w`; that inclusion has not yet been asserted here.
-<!--zh-->
-正则公理为 `μ` 的每个索引 `m` 提供专门化该归纳所需的可及性证明。因此，`key'` 把 `col (F m)` 与 `m` 所表示的元素认同。证明的下一部分才会用这些逐点等式建立包含 `μ ⊆ Col.ot w`；此处尚未断言该包含。
-<!--ja-->
-正則性は、`μ` の各添字 `m` で帰納を特殊化するための到達可能性の証明を与える。したがって `key'` は `col (F m)` を `m` が表す要素と同一視する。証明の次の部分で、これらの各点の等式から包含 `μ ⊆ Col.ot w` を導く。この時点ではまだその包含を主張していない。
+**補題** (`key'`{.Agda}) `μ`{.Agda} の各添字 `m`{.Agda} について、`col (F m)`{.Agda} は `⟪ μ ⟫↪ m`{.Agda} に等しい。証明はここでも、集合 `⟪ μ ⟫↪ m`{.Agda} での帰属関係についての帰納法による。
 <!--/-->
 
 ```agda
     key' : (m : ⟪ μ ⟫) → col (F m) ≡ ⟪ μ ⟫↪ m
-    key' m = key (⟪ μ ⟫↪ m) (regularityV (⟪ μ ⟫↪ m)) m refl
-```
-
-<!--en-->
-Every member `b` of `μ` also belongs to the collapse image `ot`. The canonical fibre of `μ` at `b` supplies an index `m` with `⟪ μ ⟫↪ m ≡ b`. The lemma `key'` identifies that representative with `col (F m)`, while `ot-in` places this collapse value in `ot`; transport along the two equalities yields `b ∈ ot`.
-
-Thus the argument establishes only the inclusion `μ ⊆ ot`. Together with `ot ∈ μ`, this inclusion will already be enough for the contradiction, so no equality or order isomorphism between `μ` and `ot` is required.
-<!--zh-->
-`μ` 的每个元素 `b` 也属于坍缩像 `ot`。`μ` 在 `b` 处的典范纤维给出索引 `m`，满足 `⟪ μ ⟫↪ m ≡ b`。引理 `key'` 把这个代表与 `col (F m)` 识别，而 `ot-in` 把该坍缩值放入 `ot`；沿这两个等式传输，便得到 `b ∈ ot`。
-
-因此，这段论证只建立包含关系 `μ ⊆ ot`。结合 `ot ∈ μ`，这一包含关系已经足以导出矛盾，无须证明 `μ` 与 `ot` 相等或序同构。
-<!--ja-->
-`μ` の各要素 `b` は崩壊像 `ot` にも属する。`b` における `μ` の正準なファイバーから、`⟪ μ ⟫↪ m ≡ b` を満たす添字 `m` が得られる。補題 `key'` はこの代表を `col (F m)` と同定し、`ot-in` はその崩壊値を `ot` に入れる。二つの等式に沿って輸送すれば `b ∈ ot` が得られる。
-
-したがって、ここで示されるのは包含 `μ ⊆ ot` だけである。これと `ot ∈ μ` を合わせれば矛盾には十分であり、`μ` と `ot` の等しさや順序同型を示す必要はない。
-<!--/-->
-
-```agda
-    μ⊆ot : (b : SV.S) → ⟨ b ∈ˢ μ ⟩ → ⟨ b ∈ˢ ot ⟩
-    μ⊆ot b b∈μ =
-      subst (λ t → ⟨ t ∈ˢ ot ⟩) (key' (fb .fst) ∙ fb .snd)
-        (ot-in (F (fb .fst)))
+    key' m = Sheafified.induction _∈ᵗ_ ℓ foundationV Z nZ step (⟪ μ ⟫↪ m) m refl
       where
 ```
 
 <!--en-->
-The canonical presentation has proposition-valued fibres, so the representative recovered for `b` is uniquely determined. Keeping that representative and its equation together as `fb` supplies exactly the index used by both `key'` and `ot-in` in the preceding inclusion proof.
+**Proof** The predicate at a set `v`{.Agda} is an equation in `V♯`{.Agda} for every index with set `v`{.Agda}, a proposition because `V♯`{.Agda} is a set.
 <!--zh-->
-典范呈现的纤维具有命题性，因此为 `b` 恢复出的代表唯一确定。把这个代表及其等式合记为 `fb`，便同时为前述包含证明中的 `key'` 与 `ot-in` 提供所需索引。
+**证明** 集合 `v`{.Agda} 处的谓词，是对每个以 `v`{.Agda} 为集合的索引的 `V♯`{.Agda} 中的等式；它是命题，因为 `V♯`{.Agda} 是集合。
 <!--ja-->
-正準な提示のファイバーは命題なので、`b` に対して復元される代表は一意に定まる。その代表と等式をまとめて `fb` として保持することで、直前の包含証明における `key'` と `ot-in` の両方に必要な添字が得られる。
+**証明** 集合 `v`{.Agda} における述語は、集合が `v`{.Agda} であるどの添字についても `V♯`{.Agda} の等式であるというものである。`V♯`{.Agda} が集合なので、これは命題である。
 <!--/-->
 
 ```agda
-      fb = fiber μ b∈μ
+      Z : V♯ → hProp (ℓ-suc ℓ)
+      Z v = ((m : ⟪ μ ⟫) → ⟪ μ ⟫↪ m ≡ v → col (F m) ≡ ⟪ μ ⟫↪ m)
+          , isPropΠ λ _ → isPropΠ λ _ → trunc _ _
 ```
 
 <!--en-->
-By construction of the bound, `ot` is a member of `μ`. Applying the inclusion `μ ⊆ ot` to that particular member gives `ot ∈ ot`, contradicting the irreflexivity of membership. This closes the contradiction generated by the assumed injection `μ ↪ a`.
+The predicate is null by `sep`{.Agda}: elements of `V♯`{.Agda} that agree under every proof of an irrefutable proposition are equal.
 <!--zh-->
-由上界的构造，`ot` 是 `μ` 的元素。把包含关系 `μ ⊆ ot` 用于这个特定元素，便得到 `ot ∈ ot`，与成员关系的非自反性矛盾。这样，由假设的单射 `μ ↪ a` 所引出的矛盾便告完成。
+这个谓词由 `sep`{.Agda} 是零化的：在不可反驳命题的每个证明之下相等的 `V♯`{.Agda} 的元素是相等的。
 <!--ja-->
-上界の構成により、`ot` は `μ` の要素である。この要素に包含 `μ ⊆ ot` を適用すると `ot ∈ ot` が得られ、所属関係の非反射性に反する。これで、仮定した単射 `μ ↪ a` から生じる矛盾が完成する。
+この述語は `sep`{.Agda} により零化的である。反論不能な命題の各証明のもとで一致する `V♯`{.Agda} の要素は等しい。
+<!--/-->
+
+```agda
+      nZ : (v : V♯) → _
+      nZ v P d g m e = sep P d _ _ λ p → g p m e
+```
+
+<!--en-->
+The step is by extensionality of the hierarchy (`extensionality`{.Agda}), which asks for two inclusions between `col (F m)`{.Agda} and `⟪ μ ⟫↪ m`{.Agda}. The induction hypothesis `ih`{.Agda} identifies the collapses at the members of `⟪ μ ⟫↪ m`{.Agda}.
+<!--zh-->
+归纳步骤使用层级的外延性 (`extensionality`{.Agda})，它要求 `col (F m)`{.Agda} 与 `⟪ μ ⟫↪ m`{.Agda} 之间的两个包含关系。归纳假设 `ih`{.Agda} 给出 `⟪ μ ⟫↪ m`{.Agda} 的各个元素处的塌缩的等同。
+<!--ja-->
+ステップは階層の外延性 (`extensionality`{.Agda}) による。これは `col (F m)`{.Agda} と `⟪ μ ⟫↪ m`{.Agda} の間の二つの包含を要求する。帰納法の仮定 `ih`{.Agda} は、`⟪ μ ⟫↪ m`{.Agda} の各要素での崩壊を同一視する。
+<!--/-->
+
+```agda
+      step : (v : V♯) → ((u : V♯) → u ∈ᵗ v → ⟨ Z u ⟩) → ⟨ Z v ⟩
+      step v ih m e = extensionality (col (F m)) (⟪ μ ⟫↪ m) fwd bwd
+        where
+```
+
+<!--en-->
+For the first inclusion, a member `b`{.Agda} of `col (F m)`{.Agda} is, by `col-out`{.Agda}, the collapse of a point `r`{.Agda} related to `F m`{.Agda}. The goal is null, so we may suppose such an `r`{.Agda}.
+<!--zh-->
+对第一个包含，`col (F m)`{.Agda} 的元素 `b`{.Agda} 由 `col-out`{.Agda} 是某个与 `F m`{.Agda} 有关系的点 `r`{.Agda} 的塌缩。目标是零化命题，所以可以假设有这样的 `r`{.Agda}。
+<!--ja-->
+第一の包含では、`col (F m)`{.Agda} の要素 `b`{.Agda} は、`col-out`{.Agda} により、`F m`{.Agda} と関係する点 `r`{.Agda} の崩壊である。目標は零化命題なので、そのような `r`{.Agda} を仮定してよい。
+<!--/-->
+
+```agda
+        fwd : (b : V♯) → b ∈ᵗ col (F m) → b ∈ᵗ ⟪ μ ⟫↪ m
+        fwd b b∈ = rec♯ ((b ∈ ⟪ μ ⟫↪ m) .fst) ((b ∈ ⟪ μ ⟫↪ m) .snd) go (col-out (F m) b b∈)
+          where
+```
+
+<!--en-->
+The function `go`{.Agda} receives `r`{.Agda}, the relation `rr`{.Agda} and the equation `col r ≡ b`{.Agda}, and transports a membership along the composite equation `cpr ∙ cr`{.Agda}.
+<!--zh-->
+函数 `go`{.Agda} 接收 `r`{.Agda}、关系 `rr`{.Agda} 与等式 `col r ≡ b`{.Agda}，并沿复合等式 `cpr ∙ cr`{.Agda} 传输一个成员关系。
+<!--ja-->
+関数 `go`{.Agda} は `r`{.Agda}、関係 `rr`{.Agda}、等式 `col r ≡ b`{.Agda} を受け取り、合成した等式 `cpr ∙ cr`{.Agda} に沿って帰属を輸送する。
+<!--/-->
+
+```agda
+          go : Σ[ r ∶ ⟪ a ⟫ ] ((Holds R r (F m)) × (col r ≡ b)) → b ∈ᵗ ⟪ μ ⟫↪ m
+          go (r , rr , cr) = subst (_∈ᵗ ⟪ μ ⟫↪ m) (cpr ∙ cr) hh
+            where
+```
+
+<!--en-->
+The point `r`{.Agda} comes with a fibre element `p`{.Agda}, and the membership `hh`{.Agda}, from `below`{.Agda}, places the set of `p`{.Agda} in the set of `m`{.Agda}.
+<!--zh-->
+点 `r`{.Agda} 带有纤维元素 `p`{.Agda}，由 `below`{.Agda} 得到的成员关系 `hh`{.Agda} 把 `p`{.Agda} 的集合放进 `m`{.Agda} 的集合。
+<!--ja-->
+点 `r`{.Agda} にはファイバーの要素 `p`{.Agda} が付き、`below`{.Agda} から得られる帰属 `hh`{.Agda} は、`p`{.Agda} の集合を `m`{.Agda} の集合に入れる。
+<!--/-->
+
+```agda
+            p : Fib r
+            p = (R→Pre r (F m) rr) .fst
+            hh : ⟪ μ ⟫↪ (p .fst) ∈ᵗ ⟪ μ ⟫↪ m
+            hh = below r m rr p
+```
+
+<!--en-->
+The induction hypothesis at the set of `p`{.Agda} gives `ih'`{.Agda}, the equation `col (F (p .fst)) ≡ ⟪ μ ⟫↪ (p .fst)`{.Agda}. Composing it with the fibre equation of `p`{.Agda} gives `cpr`{.Agda}, an equation between `⟪ μ ⟫↪ (p .fst)`{.Agda} and `col r`{.Agda}. Transport along `cpr`{.Agda} and `col r ≡ b`{.Agda} then turns `hh`{.Agda} into a membership of `b`{.Agda} in `⟪ μ ⟫↪ m`{.Agda}.
+<!--zh-->
+在 `p`{.Agda} 的集合处的归纳假设给出 `ih'`{.Agda}，即等式 `col (F (p .fst)) ≡ ⟪ μ ⟫↪ (p .fst)`{.Agda}。把它与 `p`{.Agda} 的纤维等式复合，得到 `cpr`{.Agda}，即 `⟪ μ ⟫↪ (p .fst)`{.Agda} 与 `col r`{.Agda} 之间的等式。沿 `cpr`{.Agda} 与 `col r ≡ b`{.Agda} 传输，`hh`{.Agda} 就变成 `b`{.Agda} 属于 `⟪ μ ⟫↪ m`{.Agda} 的关系。
+<!--ja-->
+`p`{.Agda} の集合での帰納法の仮定が `ih'`{.Agda}、すなわち等式 `col (F (p .fst)) ≡ ⟪ μ ⟫↪ (p .fst)`{.Agda} を与える。これを `p`{.Agda} のファイバーの等式と合成すると、`⟪ μ ⟫↪ (p .fst)`{.Agda} と `col r`{.Agda} の間の等式 `cpr`{.Agda} が得られる。`cpr`{.Agda} と `col r ≡ b`{.Agda} に沿って輸送すると、`hh`{.Agda} は `b`{.Agda} が `⟪ μ ⟫↪ m`{.Agda} に属するという主張になる。
+<!--/-->
+
+```agda
+            ih' : col (F (p .fst)) ≡ ⟪ μ ⟫↪ (p .fst)
+            ih' = ih (⟪ μ ⟫↪ (p .fst)) (subst (λ t → ⟪ μ ⟫↪ (p .fst) ∈ᵗ t) e hh) (p .fst) refl
+            cpr : ⟪ μ ⟫↪ (p .fst) ≡ col r
+            cpr = sym ih' ∙ cong col (p .snd)
+```
+
+<!--en-->
+For the second inclusion, let `b`{.Agda} be a member of `⟪ μ ⟫↪ m`{.Agda}. We show that `b`{.Agda} belongs to `col (F m)`{.Agda}.
+<!--zh-->
+对第二个包含，设 `b`{.Agda} 是 `⟪ μ ⟫↪ m`{.Agda} 的元素。我们证明 `b`{.Agda} 属于 `col (F m)`{.Agda}。
+<!--ja-->
+第二の包含では、`b`{.Agda} を `⟪ μ ⟫↪ m`{.Agda} の要素とする。`b`{.Agda} が `col (F m)`{.Agda} に属することを示す。
+<!--/-->
+
+```agda
+        bwd : (b : V♯) → b ∈ᵗ ⟪ μ ⟫↪ m → b ∈ᵗ col (F m)
+        bwd b b∈ = subst (_∈ᵗ col (F m)) (ihk ∙ ek) inCol
+          where
+```
+
+<!--en-->
+Since `μ`{.Agda} is transitive, `b`{.Agda} belongs to `μ`{.Agda}, so it is presented by an index `k`{.Agda}.
+<!--zh-->
+因为 `μ`{.Agda} 是传递的，`b`{.Agda} 属于 `μ`{.Agda}，所以它被某个索引 `k`{.Agda} 呈现。
+<!--ja-->
+`μ`{.Agda} は推移的なので `b`{.Agda} は `μ`{.Agda} に属し、したがってある添字 `k`{.Agda} で提示される。
+<!--/-->
+
+```agda
+          b∈μ : b ∈ᵗ μ
+          b∈μ = μ-ord .fst b∈ (member μ m)
+          k : ⟪ μ ⟫
+          k = ∈-asFiber b∈μ .fst
+```
+
+<!--en-->
+The presentation gives the equation `ek`{.Agda}, and transport along it gives `k∈m`{.Agda}, the membership of the set of `k`{.Agda} in the set of `m`{.Agda}.
+<!--zh-->
+这个呈现给出等式 `ek`{.Agda}，沿它传输得到 `k∈m`{.Agda}，即 `k`{.Agda} 的集合属于 `m`{.Agda} 的集合。
+<!--ja-->
+この提示は等式 `ek`{.Agda} を与え、それに沿って輸送すると `k∈m`{.Agda}、すなわち `k`{.Agda} の集合が `m`{.Agda} の集合に属することが得られる。
+<!--/-->
+
+```agda
+          ek : ⟪ μ ⟫↪ k ≡ b
+          ek = ∈-asFiber b∈μ .snd
+          k∈m : ⟪ μ ⟫↪ k ∈ᵗ ⟪ μ ⟫↪ m
+          k∈m = subst (_∈ᵗ ⟪ μ ⟫↪ m) (sym ek) b∈
+```
+
+<!--en-->
+Then `F k`{.Agda} is related to `F m`{.Agda} by `pre`{.Agda}, whose fibre components are `k`{.Agda} and `m`{.Agda} themselves, so `col-in`{.Agda} puts `col (F k)`{.Agda} in `col (F m)`{.Agda}.
+<!--zh-->
+于是 `pre`{.Agda} 说明 `F k`{.Agda} 与 `F m`{.Agda} 有关系，其纤维分量就是 `k`{.Agda} 与 `m`{.Agda} 本身，所以 `col-in`{.Agda} 把 `col (F k)`{.Agda} 放进 `col (F m)`{.Agda}。
+<!--ja-->
+すると `pre`{.Agda} により `F k`{.Agda} は `F m`{.Agda} と関係し、そのファイバーの成分は `k`{.Agda} と `m`{.Agda} 自身なので、`col-in`{.Agda} が `col (F k)`{.Agda} を `col (F m)`{.Agda} に入れる。
+<!--/-->
+
+```agda
+          pre : PreT (F k) (F m)
+          pre = (k , refl) , ((m , refl) , ∈∈ₛ {a = ⟪ μ ⟫↪ k} {b = ⟪ μ ⟫↪ m} .fst k∈m)
+          inCol : col (F k) ∈ᵗ col (F m)
+          inCol = col-in (F m) (F k) (Pre→R (F k) (F m) pre)
+```
+
+<!--en-->
+The induction hypothesis at `k`{.Agda} identifies `col (F k)`{.Agda} with `⟪ μ ⟫↪ k`{.Agda}, which equals `b`{.Agda}, and one more transport gives `b ∈ col (F m)`{.Agda}.
+<!--zh-->
+在 `k`{.Agda} 处的归纳假设把 `col (F k)`{.Agda} 等同于 `⟪ μ ⟫↪ k`{.Agda}，而后者等于 `b`{.Agda}，再传输一次即得 `b ∈ col (F m)`{.Agda}。
+<!--ja-->
+`k`{.Agda} での帰納法の仮定は `col (F k)`{.Agda} を `⟪ μ ⟫↪ k`{.Agda} と同一視し、それは `b`{.Agda} に等しい。もう一度輸送すると `b ∈ col (F m)`{.Agda} が得られる。
+<!--/-->
+
+```agda
+          ihk : col (F k) ≡ ⟪ μ ⟫↪ k
+          ihk = ih (⟪ μ ⟫↪ k) (subst (λ t → ⟪ μ ⟫↪ k ∈ᵗ t) e k∈m) k refl
+```
+
+<!--en-->
+**Lemma** (`μ⊆ot`{.Agda}) Every member of `μ`{.Agda} belongs to the collapse image. Such a member is presented by an index `k`{.Agda}, it equals `col (F k)`{.Agda} by `key'`{.Agda}, and `ot-in`{.Agda} places `col (F k)`{.Agda} in the image.
+<!--zh-->
+**引理** (`μ⊆ot`{.Agda}) `μ`{.Agda} 的每个元素都属于塌缩像。这样的元素被某个索引 `k`{.Agda} 呈现，由 `key'`{.Agda} 它等于 `col (F k)`{.Agda}，而 `ot-in`{.Agda} 把 `col (F k)`{.Agda} 放进像中。
+<!--ja-->
+**補題** (`μ⊆ot`{.Agda}) `μ`{.Agda} の各要素は崩壊の像に属する。そのような要素は添字 `k`{.Agda} で提示され、`key'`{.Agda} により `col (F k)`{.Agda} に等しく、`ot-in`{.Agda} が `col (F k)`{.Agda} を像に入れる。
+<!--/-->
+
+```agda
+    μ⊆ot : (b : V♯) → b ∈ᵗ μ → b ∈ᵗ ot
+    μ⊆ot b b∈μ = subst (_∈ᵗ ot) (key' (∈-asFiber b∈μ .fst) ∙ ∈-asFiber b∈μ .snd)
+      (ot-in (F (∈-asFiber b∈μ .fst)))
+```
+
+<!--en-->
+**Lemma** (`absurd`{.Agda}) An injection of `μ`{.Agda} into `a`{.Agda} yields a contradiction. The image `ot`{.Agda} of the collapse of `w`{.Agda} belongs to `μ`{.Agda} by `ot∈μ`{.Agda}, so `μ⊆ot`{.Agda} puts `ot`{.Agda} into `ot`{.Agda}, against `∈-irrefl`{.Agda}.
+<!--zh-->
+**引理** (`absurd`{.Agda}) `μ`{.Agda} 到 `a`{.Agda} 的单射导致矛盾。`w`{.Agda} 的塌缩的像 `ot`{.Agda} 由 `ot∈μ`{.Agda} 属于 `μ`{.Agda}，所以 `μ⊆ot`{.Agda} 把 `ot`{.Agda} 放进 `ot`{.Agda}，这与 `∈-irrefl`{.Agda} 矛盾。
+<!--ja-->
+**補題** (`absurd`{.Agda}) `μ`{.Agda} から `a`{.Agda} への単射は矛盾を導く。`w`{.Agda} の崩壊の像 `ot`{.Agda} は `ot∈μ`{.Agda} により `μ`{.Agda} に属するので、`μ⊆ot`{.Agda} が `ot`{.Agda} を `ot`{.Agda} に入れ、`∈-irrefl`{.Agda} に反する。
 <!--/-->
 
 ```agda
     absurd : ⊥₀
     absurd = ∈-irrefl ot (μ⊆ot ot (ot∈μ w))
 ```
+
 </div>
 </details>
 
 <!--en-->
-The local contradiction was proved under an arbitrary injection `f : ⟪ μ ⟫ ↪ ⟪ a ⟫`. The theorem `noInj` now exposes that conclusion at the boundary of the Hartogs module: every proposed injection supplies the pullback relation above and therefore leads to `⊥*`.
+**Lemma** (`noInj`{.Agda}) The Hartogs ordinal does not inject into `a`{.Agda}: the module of the last stage, applied to a given injection, yields the contradiction `absurd`{.Agda}.
 <!--zh-->
-上述局部矛盾是在任意单射 `f : ⟪ μ ⟫ ↪ ⟪ a ⟫` 的假设下证明的。定理 `noInj` 现在把这一结论带到 Hartogs 模块的接口上：每一条候选单射都会给出上面的拉回关系，因而导出 `⊥*`。
+**引理** (`noInj`{.Agda}) Hartogs 序数不能单射到 `a`{.Agda} 中：把最后阶段的模块应用于给定的单射，就得到矛盾 `absurd`{.Agda}。
 <!--ja-->
-上の局所的な矛盾は、任意の単射 `f : ⟪ μ ⟫ ↪ ⟪ a ⟫` を仮定して証明された。定理 `noInj` はこの結論を Hartogs モジュールの外部へ提示する。どの単射を仮定しても、上で用いた引き戻し関係が得られ、したがって `⊥*` に至る。
+**補題** (`noInj`{.Agda}) Hartogs 順序数は `a`{.Agda} へ単射に入らない。最後の段階のモジュールを与えられた単射に適用すると、矛盾 `absurd`{.Agda} が得られる。
 <!--/-->
 
 ```agda
   noInj : (⟪ μ ⟫ ↪ ⟪ a ⟫) → ⊥₀
   noInj f = NoInj.absurd f
 ```
+
 </div>
 </details>
 
 <!--en-->
-## The larger L-cardinal
-<!--zh-->
-## 所得的更大 L 基数
-<!--ja-->
-## 得られた大きい L 基数
-<!--/-->
+## The Hartogs input and the main theorem
 
-<!--en-->
-For each ordinal `x`, the explicit object `Hartogs.μ x` is an ordinal and admits no injection into `x`. These three pieces are then placed under propositional truncation to satisfy `NoInjOrd`. The construction therefore provides a definite witness before packaging it, while callers receive only its truncated existence.
+For every ordinal `x`{.Agda}, the set `Hartogs.μ x`{.Agda} is an ordinal that does not inject into `x`{.Agda}. Packaging this as a sheaf existential is exactly the Hartogs input, and the transfer proved above gives the target statement.
+
+**Lemma** (`noInjOrd`{.Agda}) The Hartogs input holds. The witness is the Hartogs ordinal `Hartogs.μ x`{.Agda}, with its ordinality `Hartogs.μ-ord x`{.Agda} and the non-injectivity `Hartogs.noInj x`{.Agda}, wrapped by `∣_∣♯`{.Agda}.
 <!--zh-->
-对每个序数 `x`，显式对象 `Hartogs.μ x` 是序数，并且不能单射入 `x`。随后把这个对象及其序数性和不可注入性置于命题截断之下，便得到 `NoInjOrd`。因此，打包之前已有确定的见证，而调用者只取得它的截断存在性。
+## Hartogs 输入与主定理
+
+对每个序数 `x`{.Agda}，集合 `Hartogs.μ x`{.Agda} 是一个不能单射到 `x`{.Agda} 中的序数。把它打包成层化存在量化，恰好就是 Hartogs 输入，再由前面证明的转移得到目标陈述。
+
+**引理** (`noInjOrd`{.Agda}) Hartogs 输入成立。见证是 Hartogs 序数 `Hartogs.μ x`{.Agda}，连同它的序数性 `Hartogs.μ-ord x`{.Agda} 与不可单射性 `Hartogs.noInj x`{.Agda}，由 `∣_∣♯`{.Agda} 包装。
 <!--ja-->
-各順序数 `x` に対して、明示的な対象 `Hartogs.μ x` は順序数であり、`x` への単射を持たない。この対象、その順序数性、単射が存在しないことの三つを命題的切り詰めの中に収めると、`NoInjOrd` が得られる。したがって、包装する前には定まった証人があり、呼び出し側が受け取るのはその切り詰められた存在だけである。
+## Hartogs の入力と主定理
+
+すべての順序数 `x`{.Agda} に対して、集合 `Hartogs.μ x`{.Agda} は `x`{.Agda} へ単射に入らない順序数である。これを層化存在量化として包めば、それがまさに Hartogs の入力であり、先に証明した移送によって目標の主張が得られる。
+
+**補題** (`noInjOrd`{.Agda}) Hartogs の入力が成り立つ。証人は Hartogs 順序数 `Hartogs.μ x`{.Agda} であり、その順序数性 `Hartogs.μ-ord x`{.Agda} と単射に入らないこと `Hartogs.noInj x`{.Agda} を伴って、`∣_∣♯`{.Agda} で包まれる。
 <!--/-->
 
 ```agda
 noInjOrd : NoInjOrd
-noInjOrd x ox = ∣ Hartogs.μ x , Hartogs.μ-ord x , Hartogs.noInj x ∣₁
+noInjOrd x ox = ∣ Hartogs.μ x , Hartogs.μ-ord x , Hartogs.noInj x ∣♯
 ```
 
 <!--en-->
-Finally, `noInjOrd→CardAboveLᵀ` turns the Hartogs witness into a strictly larger ambient ordinal cardinal, places that ordinal in `L`, and transfers its ambient cardinality to internal cardinality. The result is propositionally truncated: for the given ordinal cardinal `κ`, some constructible internal cardinal `θ` satisfies `κ ∈ θ`.
-
-This theorem supplies the nonempty collection needed for the later successor-cardinal construction. It does not choose its least member; `L.GCH.Assembly` performs that minimisation after using this witness to bound the search.
+**Theorem** (`CardAboveL`{.Agda}) Above every infinite internal ordinal cardinal there is, in the sense of the sheaf existential, a larger one that is also an ordinal. It is the target statement, obtained from the Hartogs input by `noInjOrd→CardAboveLᵀ`{.Agda}.
 <!--zh-->
-最后，`noInjOrd→CardAboveLᵀ` 把 Hartogs 见证变成一个严格更大的环境序数基数，把该序数放入 `L`，再将其环境基数性传递为内部基数性。所得存在性经过命题截断：对给定的序数基数 `κ`，存在某个可构造的内部基数 `θ`，满足 `κ ∈ θ`。
-
-这个定理为后续的后继基数构造保证所需候选非空，但并不选出其中的最小者。`L.GCH.Assembly` 先用这里的见证限定搜索范围，再完成最小化。
+**定理** (`CardAboveL`{.Agda}) 在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。它就是目标陈述，由 `noInjOrd→CardAboveLᵀ`{.Agda} 从 Hartogs 输入得到。
 <!--ja-->
-最後に、`noInjOrd→CardAboveLᵀ` は Hartogs の証人から真に大きい周囲の順序数基数を作り、その順序数を `L` に入れ、周囲での基数性を内部の基数性へ移す。得られる存在は命題的に切り詰められている。すなわち、与えられた順序数基数 `κ` に対して、`κ ∈ θ` を満たす構成可能な内部基数 `θ` が存在する。
-
-この定理は、後の後続基数の構成に必要な候補が空でないことを保証するが、その最小要素を選ばない。`L.GCH.Assembly` が、ここで得た証人によって探索範囲を定めた後に最小化を行う。
+**定理** (`CardAboveL`{.Agda}) すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。これは目標の主張であり、`noInjOrd→CardAboveLᵀ`{.Agda} によって Hartogs の入力から得られる。
 <!--/-->
 
 ```agda
 CardAboveL : CardAboveLᵀ
 CardAboveL = noInjOrd→CardAboveLᵀ noInjOrd
 ```
+
+<!--en-->
+## Recap
+
+The chapter proved `CardAboveL`{.Agda}: above every infinite internal ordinal cardinal there is, in the sheaf-existential sense, a larger one that is also an ordinal. The proof uses only the ordinality of the given cardinal. The ambient cardinal comes from separation in the successor of a non-injectable ordinal (`cardAboveAt`{.Agda}), and `ambient→internal`{.Agda} moves it into the model. The non-injectable ordinal is the Hartogs ordinal `Hartogs.μ`{.Agda}: the bound of the collapses of all well-founded relations, which cannot inject because an injection would make its bound a member of itself. Thus the construction needs neither well-ordering of the set nor choice. It uses Ω♯-resizing for the presentations of sets and the small codes of relations, and it uses null resizing only in `small`{.Agda}, to make the type of well-founded relations small. The next chapter assembles the generalized continuum hypothesis for the constructible universe from four internal estimates and uses this chapter's `CardAboveL`{.Agda} for the existence of successor cardinals.
+<!--zh-->
+## 回顾
+
+本章证明了 `CardAboveL`{.Agda}：在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。证明只用到给定基数的序数性。环境基数来自在不可单射序数的后继中作分离 (`cardAboveAt`{.Agda})，`ambient→internal`{.Agda} 再把它移入模型。不可单射的序数是 Hartogs 序数 `Hartogs.μ`{.Agda}：所有良基关系的塌缩的界，它不能单射，因为单射会使它的界属于它自己。因此这一构造既不需要给集合配上良序，也不需要选择。它用 Ω♯ 降级来得到集合的呈现和关系的小编码，只在 `small`{.Agda} 中使用零化命题降级，使良基关系的类型变小。下一章由四条内部估计装配可构造宇宙的广义连续统假设，其中后继基数的存在用到本章的 `CardAboveL`{.Agda}。
+<!--ja-->
+## まとめ
+
+本章は `CardAboveL`{.Agda} を証明した。すなわち、すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。証明が使うのは、与えられた基数の順序数性だけである。周囲の基数は、単射に入らない順序数の後者での分出から得られ (`cardAboveAt`{.Agda})、`ambient→internal`{.Agda} がそれをモデルへ移す。単射に入らない順序数が Hartogs 順序数 `Hartogs.μ`{.Agda} であり、これはすべての整礎な関係の崩壊の上界である。単射があればその上界が自分自身に属してしまうので、単射には入れない。したがってこの構成は、集合の整列も選択も必要としない。Ω♯ リサイズは集合の提示と関係の小さな符号に使われ、零化命題リサイズは `small`{.Agda} の中だけで、整礎な関係の型を小さくするために使われる。次章は、構成可能宇宙の一般連続体仮説を四つの内部評価から組み立て、後続基数の存在に本章の `CardAboveL`{.Agda} を使う。
+<!--/-->
