@@ -403,11 +403,11 @@ For this, `w`{.Agda} lies in the stage because it belongs to a member of `a`{.Ag
 ```
 
 <!--en-->
-The representing set reflects the order: `orderL-rep`{.Agda} turns the membership of the pair in `rel`{.Agda} into the relation `lt`{.Agda} of `w`{.Agda} below `z`{.Agda} in `W`{.Agda}.
+The representing set reflects the order: `B.orderL-rep`{.Agda} turns the membership of the pair in `rel`{.Agda} into the relation `lt`{.Agda} of `w`{.Agda} below `z`{.Agda} in `W`{.Agda}.
 <!--zh-->
-表示集合反映这个序：`orderL-rep`{.Agda} 把有序对属于 `rel`{.Agda} 变成 `w`{.Agda} 在 `W`{.Agda} 中低于 `z`{.Agda} 的关系 `lt`{.Agda}。
+表示集合反映这个序：`B.orderL-rep`{.Agda} 把有序对属于 `rel`{.Agda} 变成 `w`{.Agda} 在 `W`{.Agda} 中低于 `z`{.Agda} 的关系 `lt`{.Agda}。
 <!--ja-->
-表現する集合は順序を反映する。`orderL-rep`{.Agda} は、順序対が `rel`{.Agda} に属することを、`W`{.Agda} で `w`{.Agda} が `z`{.Agda} より下にあるという関係 `lt`{.Agda} に変える。
+表現する集合は順序を反映する。`B.orderL-rep`{.Agda} は、順序対が `rel`{.Agda} に属することを、`W`{.Agda} で `w`{.Agda} が `z`{.Agda} より下にあるという関係 `lt`{.Agda} に変える。
 <!--/-->
 
 ```agda
@@ -485,11 +485,11 @@ Minimality: let a member `b`{.Agda} of the stage belong to `x`{.Agda} and lie be
 ```
 
 <!--en-->
-It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set contains the pair of `b`{.Agda} and `z`{.Agda}, by `orderL-fill`{.Agda}, and `appC-adequate`{.Agda}, read backwards, gives the satisfaction.
+It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set contains the pair of `b`{.Agda} and `z`{.Agda}, by `B.orderL-fill`{.Agda}, and `appC-adequate`{.Agda}, read backwards, gives the satisfaction.
 <!--zh-->
-还需证明 `b`{.Agda} 满足 `appC`{.Agda}。表示集合含有 `b`{.Agda} 与 `z`{.Agda} 的有序对，这是 `orderL-fill`{.Agda}；把 `appC-adequate`{.Agda} 倒过来读，就得到满足关系。
+还需证明 `b`{.Agda} 满足 `appC`{.Agda}。表示集合含有 `b`{.Agda} 与 `z`{.Agda} 的有序对，这是 `B.orderL-fill`{.Agda}；把 `appC-adequate`{.Agda} 倒过来读，就得到满足关系。
 <!--ja-->
-残るのは `b`{.Agda} が `appC`{.Agda} を満たすことを示すことである。表現する集合は `b`{.Agda} と `z`{.Agda} の順序対を含み (`orderL-fill`{.Agda})、`appC-adequate`{.Agda} を逆向きに読めば充足が得られる。
+残るのは `b`{.Agda} が `appC`{.Agda} を満たすことを示すことである。表現する集合は `b`{.Agda} と `z`{.Agda} の順序対を含み (`B.orderL-fill`{.Agda})、`appC-adequate`{.Agda} を逆向きに読めば充足が得られる。
 <!--/-->
 
 ```agda

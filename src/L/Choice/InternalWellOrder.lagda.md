@@ -406,11 +406,11 @@ The tower `tw`{.Agda} is the stage `Lset δ`{.Agda}, the entry `rl`{.Agda} reali
 ```
 
 <!--en-->
-For each of the two compared sets, the instance provides `LeastOf`{.Agda}, the statement in the language of the formula that a name is least. The host states leastness by `IsLeastName`{.Agda}. The two statements agree except that they read the equation between the set and the denotation of the name in opposite directions.
+For each of the two compared sets, the instance provides `St.LeastOf`{.Agda}, the statement in the language of the formula that a name is least. The host states leastness by `IsLeastName`{.Agda}. The two statements agree except that they read the equation between the set and the denotation of the name in opposite directions.
 <!--zh-->
-对两个被比较的集合各自，这个实例提供 `LeastOf`{.Agda}，即用公式的语言陈述「某个名字是最小的」。宿主则用 `IsLeastName`{.Agda} 陈述最小性。两种陈述一致，只是对集合与名字指称之间的等式，读取的方向相反。
+对两个被比较的集合各自，这个实例提供 `St.LeastOf`{.Agda}，即用公式的语言陈述「某个名字是最小的」。宿主则用 `IsLeastName`{.Agda} 陈述最小性。两种陈述一致，只是对集合与名字指称之间的等式，读取的方向相反。
 <!--ja-->
-比較される二つの集合のそれぞれについて、この具体化は `LeastOf`{.Agda} を与える。これは、名前が最小であることを論理式の言葉で述べたものである。ホストは最小性を `IsLeastName`{.Agda} で述べる。二つの主張は、集合と名前の表示の間の等式を逆向きに読む点を除いて一致する。
+比較される二つの集合のそれぞれについて、この具体化は `St.LeastOf`{.Agda} を与える。これは、名前が最小であることを論理式の言葉で述べたものである。ホストは最小性を `IsLeastName`{.Agda} で述べる。二つの主張は、集合と名前の表示の間の等式を逆向きに読む点を除いて一致する。
 <!--/-->
 
 ```agda
@@ -448,11 +448,11 @@ The same reversal gives the converse conversion `least-out`{.Agda}. Since revers
 ```
 
 <!--en-->
-Two least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets with `t₁ ≺ₙ t₂`{.Agda} suffice for the final comparison (`holds-in`{.Agda}). This is the filling theorem of name comparison. Both directions sit in an `opaque`{.Agda} block that unfolds `StepHolds`{.Agda}.
+Two least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets with `t₁ NM.≺ₙ t₂`{.Agda} suffice for the final comparison (`holds-in`{.Agda}). This is the filling theorem of name comparison. Both directions sit in an `opaque`{.Agda} block that unfolds `StepHolds`{.Agda}.
 <!--zh-->
-两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda}，只要 `t₁ ≺ₙ t₂`{.Agda}，就足以推出最后的比较 (`holds-in`{.Agda})。这就是名字比较的填入定理。两个方向都在一个展开 `StepHolds`{.Agda} 的 `opaque`{.Agda} 块中。
+两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda}，只要 `t₁ NM.≺ₙ t₂`{.Agda}，就足以推出最后的比较 (`holds-in`{.Agda})。这就是名字比较的填入定理。两个方向都在一个展开 `StepHolds`{.Agda} 的 `opaque`{.Agda} 块中。
 <!--ja-->
-二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} を満たせば、最後の比較が従う (`holds-in`{.Agda})。これは名前の比較の埋め込み定理である。どちらの方向も、`StepHolds`{.Agda} を展開する `opaque`{.Agda} のブロックの中にある。
+二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ NM.≺ₙ t₂`{.Agda} を満たせば、最後の比較が従う (`holds-in`{.Agda})。これは名前の比較の埋め込み定理である。どちらの方向も、`StepHolds`{.Agda} を展開する `opaque`{.Agda} のブロックの中にある。
 <!--/-->
 
 ```agda
@@ -631,11 +631,11 @@ All five hypotheses of `Slots`{.Agda} now hold, and we apply the module.
 ```
 
 <!--en-->
-Suppose the least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets are in the relation `t₁ ≺ₙ t₂`{.Agda}. Converting their leastness to `IsLeastName`{.Agda} and applying `stepAt-fill`{.Agda} puts `a`{.Agda} below `b`{.Agda} in the step order. The two memberships in the next stage complete the comparison `Under`{.Agda}.
+Suppose the least names `t₁`{.Agda} and `t₂`{.Agda} of the two sets are in the relation `t₁ NM.≺ₙ t₂`{.Agda}. Converting their leastness to `IsLeastName`{.Agda} and applying `stepAt-fill`{.Agda} puts `a`{.Agda} below `b`{.Agda} in the step order. The two memberships in the next stage complete the comparison `Under`{.Agda}.
 <!--zh-->
-设两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda} 满足 `t₁ ≺ₙ t₂`{.Agda}。把它们的最小性转换为 `IsLeastName`{.Agda}，再应用 `stepAt-fill`{.Agda}，就得到在步进序中 `a`{.Agda} 低于 `b`{.Agda}。再加上两个属于下一[层]{.term-ref #stage}的成员关系，比较 `Under`{.Agda} 便完成了。
+设两个集合的最小名字 `t₁`{.Agda} 与 `t₂`{.Agda} 满足 `t₁ NM.≺ₙ t₂`{.Agda}。把它们的最小性转换为 `IsLeastName`{.Agda}，再应用 `stepAt-fill`{.Agda}，就得到在步进序中 `a`{.Agda} 低于 `b`{.Agda}。再加上两个属于下一[层]{.term-ref #stage}的成员关系，比较 `Under`{.Agda} 便完成了。
 <!--ja-->
-二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} の関係にあるとする。それらの最小性を `IsLeastName`{.Agda} に変換して `stepAt-fill`{.Agda} を適用すれば、ステップ順序で `a`{.Agda} が `b`{.Agda} より下にある。次の段階への二つの帰属を加えると、比較 `Under`{.Agda} が完成する。
+二つの集合の最小の名前 `t₁`{.Agda} と `t₂`{.Agda} が `t₁ NM.≺ₙ t₂`{.Agda} の関係にあるとする。それらの最小性を `IsLeastName`{.Agda} に変換して `stepAt-fill`{.Agda} を適用すれば、ステップ順序で `a`{.Agda} が `b`{.Agda} より下にある。次の段階への二つの帰属を加えると、比較 `Under`{.Agda} が完成する。
 <!--/-->
 
 ```agda
@@ -915,11 +915,11 @@ The innermost component is the final comparison `h`{.Agda}, which `hstep`{.Agda}
 ```
 
 <!--en-->
-The goal and its nullness are named once. The statement `nGoal`{.Agda} is the fact that `∥ Under … ∥♯[ ℓ ]`{.Agda} is a null proposition.
+The goal and its nullness are named once. The statement `nGoal`{.Agda} is the fact that the goal `GoalP`{.Agda} is a null proposition.
 <!--zh-->
-目标及其零化性各命名一次。陈述 `nGoal`{.Agda} 说明 `∥ Under … ∥♯[ ℓ ]`{.Agda} 是零化命题。
+目标及其零化性各命名一次。陈述 `nGoal`{.Agda} 说明目标 `GoalP`{.Agda} 是零化命题。
 <!--ja-->
-目標とその零化性にそれぞれ一度だけ名前をつける。主張 `nGoal`{.Agda} は、`∥ Under … ∥♯[ ℓ ]`{.Agda} が零化命題であることである。
+目標とその零化性にそれぞれ一度だけ名前をつける。主張 `nGoal`{.Agda} は、目標 `GoalP`{.Agda} が零化命題であることである。
 <!--/-->
 
 ```agda

@@ -289,15 +289,15 @@ Starting from a member, restricting and then gluing returns the member: the firs
 <!--en-->
 ## Members of a presented set
 
-A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`{.Agda} and an indexing map. The idea is to describe a member by what it says about each index: for an index `a`{.Agda}, the truth value of `ix a ~ w`{.Agda} in the bisimulation `_~_`{.Agda}, which is a small truth value in `Ω♯ ℓ`{.Agda}. The type `Ω♯ ℓ`{.Agda} itself lives one level above `ℓ`{.Agda}, so this coding needs the assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to `Ω♯ ℓ`{.Agda}, with the coding maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
+A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`{.Agda} and an indexing map. The idea is to describe a member by what it says about each index: for an index `a`{.Agda}, the truth value of `ix a ~ w`{.Agda} in the bisimulation `_~_`{.Agda}, which is a small truth value, an element of [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} at level `ℓ`{.Agda}. The type of small truth values itself lives one level above `ℓ`{.Agda}, so this coding needs the assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to it, with the coding maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
 <!--zh-->
 ## 呈现集合的元素
 
-集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是 `Ω♯ ℓ`{.Agda} 中的小真值。类型 `Ω♯ ℓ`{.Agda} 本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与 `Ω♯ ℓ`{.Agda} 等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
+集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是小真值，即等级 `ℓ`{.Agda} 上的 [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} 的元素。小真值的类型本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与之等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
 <!--ja-->
 ## 提示された集合の要素
 
-集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と添字づけの写像によって提示される。考え方は、要素を、各添字について何を述べるかで記述することである。添字 `a`{.Agda} に対して、双模倣 `_~_`{.Agda} における `ix a ~ w`{.Agda} の真理値を取る。これは `Ω♯ ℓ`{.Agda} の小さな真理値である。型 `Ω♯ ℓ`{.Agda} 自身は `ℓ`{.Agda} の一つ上のレベルにあるので、この符号化には仮定が必要になる。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、`Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、符号化の写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
+集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と添字づけの写像によって提示される。考え方は、要素を、各添字について何を述べるかで記述することである。添字 `a`{.Agda} に対して、双模倣 `_~_`{.Agda} における `ix a ~ w`{.Agda} の真理値を取る。これは小さな真理値、すなわちレベル `ℓ`{.Agda} の [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} の元である。小さな真理値の型自身は `ℓ`{.Agda} の一つ上のレベルにあるので、この符号化には仮定が必要になる。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、それと同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、符号化の写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
 <!--/-->
 
 ```agda
@@ -305,11 +305,11 @@ open Encoding Ω♯r
 ```
 
 <!--en-->
-**Lemma** (`isSheafΩ`{.Agda}) The coding type is a sheaf. The null propositions `Ω♯ ℓ`{.Agda} form a sheaf, and the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and `Ω♯ ℓ`{.Agda} carries the sheaf condition back by `isSheaf≃`{.Agda}.
+**Lemma** (`isSheafΩ`{.Agda}) The coding type is a sheaf. The null propositions at level `ℓ`{.Agda} form a sheaf (`isSheafHProp♯`{.Agda}), and the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and them carries the sheaf condition back by `isSheaf≃`{.Agda}.
 <!--zh-->
-**引理** (`isSheafΩ`{.Agda}) 编码类型是[层]{.term-ref #sheaf}。零化命题 `Ω♯ ℓ`{.Agda} 构成[层]{.term-ref #sheaf}，而 `Ω`{.Agda} 与 `Ω♯ ℓ`{.Agda} 之间的等价 `Ω♯r .snd`{.Agda} 经 `isSheaf≃`{.Agda} 把[层]{.term-ref #sheaf}的条件传回 `Ω`{.Agda}。
+**引理** (`isSheafΩ`{.Agda}) 编码类型是[层]{.term-ref #sheaf}。等级 `ℓ`{.Agda} 上的零化命题构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，而 `Ω`{.Agda} 与它们之间的等价 `Ω♯r .snd`{.Agda} 经 `isSheaf≃`{.Agda} 把[层]{.term-ref #sheaf}的条件传回 `Ω`{.Agda}。
 <!--ja-->
-**補題** (`isSheafΩ`{.Agda}) 符号化の型は層である。零化命題 `Ω♯ ℓ`{.Agda} は層をなし、`Ω`{.Agda} と `Ω♯ ℓ`{.Agda} の間の同値 `Ω♯r .snd`{.Agda} が、`isSheaf≃`{.Agda} によって層の条件を `Ω`{.Agda} へ戻す。
+**補題** (`isSheafΩ`{.Agda}) 符号化の型は層である。レベル `ℓ`{.Agda} の零化命題は層をなし (`isSheafHProp♯`{.Agda})、`Ω`{.Agda} とそれらの間の同値 `Ω♯r .snd`{.Agda} が、`isSheaf≃`{.Agda} によって層の条件を `Ω`{.Agda} へ戻す。
 <!--/-->
 
 ```agda

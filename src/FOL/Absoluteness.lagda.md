@@ -41,11 +41,11 @@ The chapter derives from the preservation theorem of hyperdoctrines that every �
 <!--/-->
 
 <!--en-->
-Structures here take their truth values in the null propositions: a `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} has a carrier whose equality and membership take values in `Ω♯⁺ ℓ`{.Agda}, so a satisfaction statement is a null proposition with an underlying type, and two satisfaction statements can be compared by path equality. Two further notions carry the mathematics. `Transitive`{.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
+Structures here take their truth values in the null propositions: a `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} has a carrier whose equality and membership take values in `Ω♯⁺ ℓ`{.Agda}, so a satisfaction statement is a null proposition with an underlying type, and two satisfaction statements can be compared by path equality. Two further notions carry the mathematics. [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
 <!--zh-->
-这里的结构以零化命题为真值：`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的载体带有取值于 `Ω♯⁺ ℓ`{.Agda} 的等词与成员关系，因此一条满足陈述是带有底层类型的零化命题，两条满足陈述可以用路径相等来比较。另有两个概念承载数学内容。其一是 `Transitive`{.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
+这里的结构以零化命题为真值：`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的载体带有取值于 `Ω♯⁺ ℓ`{.Agda} 的等词与成员关系，因此一条满足陈述是带有底层类型的零化命题，两条满足陈述可以用路径相等来比较。另有两个概念承载数学内容。其一是 [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
 <!--ja-->
-ここでの構造は零化命題を真理値とする。`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} の台の等号と所属は `Ω♯⁺ ℓ`{.Agda} に値を取るので、充足の主張は基礎型をもつ零化命題になり、二つの充足の主張はパスとしての等しさで比較できる。数学的内容を担う概念がさらに二つある。第一は `Transitive`{.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
+ここでの構造は零化命題を真理値とする。`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} の台の等号と所属は `Ω♯⁺ ℓ`{.Agda} に値を取るので、充足の主張は基礎型をもつ零化命題になり、二つの充足の主張はパスとしての等しさで比較できる。数学的内容を担う概念がさらに二つある。第一は [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
 <!--/-->
 
 <!--en-->
@@ -120,11 +120,11 @@ The carrier of the inner world is the Σ-type `SM`: a pair of an element of `S` 
 ```
 
 <!--en-->
-The outer reading uses the constant interpretation `ι := (λ p → p .fst)`{.Agda}: a constant naming a member of `M`{.Agda} denotes that member itself in `𝒮`{.Agda}. The fixed notation is `_⊨ᵛ_`{.Agda} for satisfaction in `𝒮`{.Agda} and `⟦_⟧ᵛ`{.Agda} for term values.
+The outer reading uses the constant interpretation `ι = (λ p → p .fst)`{.Agda}: a constant naming a member of `M`{.Agda} denotes that member itself in `𝒮`{.Agda}. The fixed notation is `_⊨ᵛ_`{.Agda} for satisfaction in `𝒮`{.Agda} and `⟦_⟧ᵛ`{.Agda} for term values.
 <!--zh-->
-外层读法采用常元解释 `ι := (λ p → p .fst)`{.Agda}：命名某个 `M`{.Agda} 元素的常元在 `𝒮`{.Agda} 中就指那个元素本身。固定记号为：`𝒮`{.Agda} 中的满足写作 `_⊨ᵛ_`{.Agda}，词项取值写作 `⟦_⟧ᵛ`{.Agda}。
+外层读法采用常元解释 `ι = (λ p → p .fst)`{.Agda}：命名某个 `M`{.Agda} 元素的常元在 `𝒮`{.Agda} 中就指那个元素本身。固定记号为：`𝒮`{.Agda} 中的满足写作 `_⊨ᵛ_`{.Agda}，词项取值写作 `⟦_⟧ᵛ`{.Agda}。
 <!--ja-->
-外側の読み方は定数解釈 `ι := (λ p → p .fst)`{.Agda} を用いる。`M`{.Agda} の要素を名指す定数は、`𝒮`{.Agda} の中ではその要素そのものを指す。記号は固定される。`𝒮`{.Agda} での充足は `_⊨ᵛ_`{.Agda}、項の値は `⟦_⟧ᵛ`{.Agda} と書く。
+外側の読み方は定数解釈 `ι = (λ p → p .fst)`{.Agda} を用いる。`M`{.Agda} の要素を名指す定数は、`𝒮`{.Agda} の中ではその要素そのものを指す。記号は固定される。`𝒮`{.Agda} での充足は `_⊨ᵛ_`{.Agda}、項の値は `⟦_⟧ᵛ`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -136,11 +136,11 @@ The outer reading uses the constant interpretation `ι := (λ p → p .fst)`{.Ag
 ```
 
 <!--en-->
-The inner reading uses `ι := id`{.Agda}: inside `𝒮 ↾ M`, a constant is the pair it names, and the relations of the restriction read off that pair's first projection. Hence an inner atomic statement `xm ∈ˢ ym` means exactly `xm .fst ∈ˢ ym .fst` in `𝒮`, which is why the two satisfaction relations can be compared at all. The notation is `_⊨ᵐ_` and `⟦_⟧ᵐ`, so each formula can be read both as `δ ⊨ᵐ φ` (inside) and as `(map (λ p → p .fst) δ) ⊨ᵛ φ` (outside).
+The inner reading uses `ι = id`{.Agda}: inside `𝒮 ↾ M`, a constant is the pair it names, and the relations of the restriction read off that pair's first projection. Hence an inner atomic statement `xm ∈ˢ ym` means exactly `xm .fst ∈ˢ ym .fst` in `𝒮`, which is why the two satisfaction relations can be compared at all. The notation is `_⊨ᵐ_` and `⟦_⟧ᵐ`, so each formula can be read both as `δ ⊨ᵐ φ` (inside) and as `(map (λ p → p .fst) δ) ⊨ᵛ φ` (outside).
 <!--zh-->
-内层读法采用 `ι := id`{.Agda}：在 `𝒮 ↾ M` 中，常元就是它所命名的对，而限制结构的关系读出该对的第一投影。于是内层的原子命题 `xm ∈ˢ ym` 恰好意味着 `𝒮` 中的 `xm .fst ∈ˢ ym .fst`，这正是两条满足关系能够比较的原因。记号为 `_⊨ᵐ_` 与 `⟦_⟧ᵐ`，因此每条公式既可读作内层的 `δ ⊨ᵐ φ`，也可读作外层的 `(map (λ p → p .fst) δ) ⊨ᵛ φ`。
+内层读法采用 `ι = id`{.Agda}：在 `𝒮 ↾ M` 中，常元就是它所命名的对，而限制结构的关系读出该对的第一投影。于是内层的原子命题 `xm ∈ˢ ym` 恰好意味着 `𝒮` 中的 `xm .fst ∈ˢ ym .fst`，这正是两条满足关系能够比较的原因。记号为 `_⊨ᵐ_` 与 `⟦_⟧ᵐ`，因此每条公式既可读作内层的 `δ ⊨ᵐ φ`，也可读作外层的 `(map (λ p → p .fst) δ) ⊨ᵛ φ`。
 <!--ja-->
-内側の読み方は `ι := id`{.Agda} を用いる。`𝒮 ↾ M` の中では定数はそれが名指す対そのものであり、制限の関係はその対の第一射影を読み取る。したがって、内側の原子的な主張 `xm ∈ˢ ym` は、`𝒮` ではちょうど `xm .fst ∈ˢ ym .fst` を意味する。これが二つの充足関係を比較できる理由である。記号は `_⊨ᵐ_` と `⟦_⟧ᵐ` となり、各論理式は内側の `δ ⊨ᵐ φ` としても外側の `(map (λ p → p .fst) δ) ⊨ᵛ φ` としても読める。
+内側の読み方は `ι = id`{.Agda} を用いる。`𝒮 ↾ M` の中では定数はそれが名指す対そのものであり、制限の関係はその対の第一射影を読み取る。したがって、内側の原子的な主張 `xm ∈ˢ ym` は、`𝒮` ではちょうど `xm .fst ∈ˢ ym .fst` を意味する。これが二つの充足関係を比較できる理由である。記号は `_⊨ᵐ_` と `⟦_⟧ᵐ` となり、各論理式は内側の `δ ⊨ᵐ φ` としても外側の `(map (λ p → p .fst) δ) ⊨ᵛ φ` としても読める。
 <!--/-->
 
 ```agda
@@ -150,15 +150,15 @@ The inner reading uses `ι := id`{.Agda}: inside `𝒮 ↾ M`, a constant is the
 <!--en-->
 The two worlds differ only in how environments are read: an inner environment `δ : Vec SM n`{.Agda} names outer values through `fst`{.Agda}, so `map (λ p → p .fst) δ`{.Agda} is the corresponding outer environment. The proofs below, however, work in the semantic hyperdoctrines of the two structures, whose predicates are functions on environments `Fin n → S`. The hyperdoctrine `HV` is the outer one, with constants read through `fst`{.Agda}, and `HM` is the inner one, with constants read as themselves.
 
-Performance note: `HV` and `HM` are the hyperdoctrines `Sem₂`{.Agda} and `Sem₁`{.Agda} of the application `P` of `Pullback`{.Agda}, so the declared type of `restrict`{.Agda} is literally the type of `P.Along.morphism`; two separately built hyperdoctrines would be compared field by field.
+Performance note: `HV` and `HM` are the hyperdoctrines [Sem₂](FOL.ZFStructure.html#Pullback.Sem₂){.Agda} and [Sem₁](FOL.ZFStructure.html#Pullback.Sem₁){.Agda} of the application `P` of `Pullback`{.Agda}, so the declared type of `restrict`{.Agda} is literally the type of `P.Along.morphism`; two separately built hyperdoctrines would be compared field by field.
 <!--zh-->
 两个世界的差别只在环境的读法：内层环境 `δ : Vec SM n`{.Agda} 经 `fst`{.Agda} 给出外层的取值，`map (λ p → p .fst) δ`{.Agda} 就是相应的外层环境。不过下面的证明在两个结构的语义语境谓词预层中进行，其谓词是环境 `Fin n → S` 上的函数。语境谓词预层 `HV` 是外层的那个，常元经 `fst`{.Agda} 解释；`HM` 是内层的那个，常元即其自身。
 
-性能说明：`HV` 与 `HM` 就是 `Pullback`{.Agda} 的应用 `P` 中的语境谓词预层 `Sem₂`{.Agda} 与 `Sem₁`{.Agda}，所以 `restrict`{.Agda} 的声明类型与 `P.Along.morphism` 的类型字面相同；分别构造的两个语境谓词预层会被逐个字段比较。
+性能说明：`HV` 与 `HM` 就是 `Pullback`{.Agda} 的应用 `P` 中的语境谓词预层 [Sem₂](FOL.ZFStructure.html#Pullback.Sem₂){.Agda} 与 [Sem₁](FOL.ZFStructure.html#Pullback.Sem₁){.Agda}，所以 `restrict`{.Agda} 的声明类型与 `P.Along.morphism` 的类型字面相同；分别构造的两个语境谓词预层会被逐个字段比较。
 <!--ja-->
 二つの世界の違いは環境の読み方にだけある。内側の環境 `δ : Vec SM n`{.Agda} は `fst`{.Agda} を通して外側の値を名指すので、`map (λ p → p .fst) δ`{.Agda} が対応する外側の環境である。ただし以下の証明は、二つの構造の意味論的なハイパードクトリンの中で行う。その述語は環境 `Fin n → S` 上の関数である。ハイパードクトリン `HV` は外側のもので定数を `fst`{.Agda} で解釈し、`HM` は内側のもので定数をそれ自身として解釈する。
 
-性能についての注記：`HV` と `HM` は `Pullback`{.Agda} の適用 `P` のハイパードクトリン `Sem₂`{.Agda} と `Sem₁`{.Agda} なので、`restrict`{.Agda} の宣言された型は `P.Along.morphism` の型と字句どおり一致する。別々に作った二つのハイパードクトリンなら、フィールドごとに比較されることになる。
+性能についての注記：`HV` と `HM` は `Pullback`{.Agda} の適用 `P` のハイパードクトリン [Sem₂](FOL.ZFStructure.html#Pullback.Sem₂){.Agda} と [Sem₁](FOL.ZFStructure.html#Pullback.Sem₁){.Agda} なので、`restrict`{.Agda} の宣言された型は `P.Along.morphism` の型と字句どおり一致する。別々に作った二つのハイパードクトリンなら、フィールドごとに比較されることになる。
 <!--/-->
 
 ```agda
@@ -167,11 +167,11 @@ Performance note: `HV` and `HM` are the hyperdoctrines `Sem₂`{.Agda} and `Sem�
 ```
 
 <!--en-->
-A vector is converted into such an environment by `look`{.Agda}, and `agree`{.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
+A vector is converted into such an environment by [look](FOL.Semantics.html#Agree.look){.Agda}, and [agree](FOL.Semantics.html#Agree.agree){.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
 <!--zh-->
-向量经 `look`{.Agda} 转为这样的环境，而 `agree`{.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
+向量经 [look](FOL.Semantics.html#Agree.look){.Agda} 转为这样的环境，而 [agree](FOL.Semantics.html#Agree.agree){.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
 <!--ja-->
-ベクトルは `look`{.Agda} によってそのような環境になり、`agree`{.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
+ベクトルは [look](FOL.Semantics.html#Agree.look){.Agda} によってそのような環境になり、[agree](FOL.Semantics.html#Agree.agree){.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
 <!--/-->
 
 ```agda
@@ -196,15 +196,15 @@ The projection `fsts`{.Agda} sends an inner environment to the outer one by proj
 ```
 
 <!--en-->
-Four small lemmas connect the term evaluation on the two sides. One of them, that a weakened term ignores the new variable, is the lemma `ev-wk`{.Agda} of the chapter on structures, which the outer hyperdoctrine provides as `HV.ev-wk`{.Agda}. The other three are proved here.
+Four small lemmas connect the term evaluation on the two sides. One of them, that a weakened term ignores the new variable, is the lemma [ev-wk](FOL.ZFStructure.html#Semantic.ev-wk){.Agda} of the chapter on structures, which the outer hyperdoctrine provides as `HV.ev-wk`{.Agda}. The other three are proved here.
 
 **Lemma** (`tm-fst`{.Agda}) A constant evaluates to its own first projection on both sides, and a variable is a lookup in both worlds, so the outer value of a term at the projected environment is the first projection of its inner value. Both cases hold by `refl`{.Agda}.
 <!--zh-->
-四条小引理连接两侧的词项求值。其中一条说弱化后的项不理会新变元，它就是结构一章的引理 `ev-wk`{.Agda}，外层语境谓词预层以 `HV.ev-wk`{.Agda} 提供它。其余三条在这里证明。
+四条小引理连接两侧的词项求值。其中一条说弱化后的项不理会新变元，它就是结构一章的引理 [ev-wk](FOL.ZFStructure.html#Semantic.ev-wk){.Agda}，外层语境谓词预层以 `HV.ev-wk`{.Agda} 提供它。其余三条在这里证明。
 
 **引理** (`tm-fst`{.Agda}) 常元在两侧都取自己的第一投影为值，变元在两个世界都只是一次查表，所以词项在投影后环境处的外层取值，就是它内层取值的第一投影。两种情形都由 `refl`{.Agda} 成立。
 <!--ja-->
-四つの小さな補題が両側の項の評価を結ぶ。そのうち、弱めた項が新しい変数を無視するという一つは構造の章の補題 `ev-wk`{.Agda} であり、外側のハイパードクトリンが `HV.ev-wk`{.Agda} として与える。残りの三つをここで証明する。
+四つの小さな補題が両側の項の評価を結ぶ。そのうち、弱めた項が新しい変数を無視するという一つは構造の章の補題 [ev-wk](FOL.ZFStructure.html#Semantic.ev-wk){.Agda} であり、外側のハイパードクトリンが `HV.ev-wk`{.Agda} として与える。残りの三つをここで証明する。
 
 **補題** (`tm-fst`{.Agda}) 定数はどちらの側でも自分の第一射影を値とし、変数はどちらの世界でも一回の参照にすぎない。したがって、項の射影後の環境での外側の値は、その内側の値の第一射影である。どちらの場合も `refl`{.Agda} で成り立つ。
 <!--/-->

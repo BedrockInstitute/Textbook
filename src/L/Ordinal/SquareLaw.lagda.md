@@ -64,11 +64,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The finite counting at the end of the chapter needs only elementary combinatorics from the Cubical library. Multiplication `_·_`{.Agda} gives the size of a product of finite types, and the equivalence `factorEquiv`{.Agda} identifies `Fin n × Fin n`{.Agda} with `Fin (n · n)`{.Agda}. The pigeonhole principle `pigeonhole`{.Agda} says that no function from `Fin (suc n)`{.Agda} to `Fin n`{.Agda} is injective. The order on the natural numbers comes with the fact `isProp≤`{.Agda} that `≤`{.Agda} is a proposition, so that the inequalities which bound an index never matter, and `retEq`{.Agda} is the round-trip law of an equivalence.
+The finite counting at the end of the chapter needs only elementary combinatorics from the Cubical library. Multiplication `_·_`{.Agda} gives the size of a product of finite types, and the equivalence `factorEquiv`{.Agda} identifies `Fin n × Fin n`{.Agda} with `Fin (n · n)`{.Agda}. The pigeonhole principle `pigeonhole`{.Agda} says that no function from `Fin (suc n)`{.Agda} to `Fin n`{.Agda} is injective. The order on the natural numbers comes with the fact `isProp≤`{.Agda} that [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} is a proposition, so that the inequalities which bound an index never matter, and `retEq`{.Agda} is the round-trip law of an equivalence.
 <!--zh-->
-本章末尾的有穷计数只需要 Cubical 库中的初等组合学。乘法 `_·_`{.Agda} 给出有穷类型之积的大小，等价 `factorEquiv`{.Agda} 把 `Fin n × Fin n`{.Agda} 与 `Fin (n · n)`{.Agda} 等同起来。鸽笼原理 `pigeonhole`{.Agda} 说，从 `Fin (suc n)`{.Agda} 到 `Fin n`{.Agda} 的函数都不是单射。自然数的序附带事实 `isProp≤`{.Agda}，即 `≤`{.Agda} 是命题，所以界定指标的不等式的证明无关紧要；`retEq`{.Agda} 是等价的[往返律]{.term-ref #round-trip-law}。
+本章末尾的有穷计数只需要 Cubical 库中的初等组合学。乘法 `_·_`{.Agda} 给出有穷类型之积的大小，等价 `factorEquiv`{.Agda} 把 `Fin n × Fin n`{.Agda} 与 `Fin (n · n)`{.Agda} 等同起来。鸽笼原理 `pigeonhole`{.Agda} 说，从 `Fin (suc n)`{.Agda} 到 `Fin n`{.Agda} 的函数都不是单射。自然数的序附带事实 `isProp≤`{.Agda}，即 [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} 是命题，所以界定指标的不等式的证明无关紧要；`retEq`{.Agda} 是等价的[往返律]{.term-ref #round-trip-law}。
 <!--ja-->
-章末の有限の数え上げに必要なのは、Cubical ライブラリの初等的な組合せ論だけである。乗法 `_·_`{.Agda} は有限型の積の大きさを与え、同値 `factorEquiv`{.Agda} は `Fin n × Fin n`{.Agda} を `Fin (n · n)`{.Agda} と同一視する。鳩の巣原理 `pigeonhole`{.Agda} は、`Fin (suc n)`{.Agda} から `Fin n`{.Agda} への関数が単射でないことを述べる。自然数の順序には、`≤`{.Agda} が命題であるという事実 `isProp≤`{.Agda} が伴い、添字を抑える不等式の証明は問題にならない。`retEq`{.Agda} は同値の[往復則]{.term-ref #round-trip-law}である。
+章末の有限の数え上げに必要なのは、Cubical ライブラリの初等的な組合せ論だけである。乗法 `_·_`{.Agda} は有限型の積の大きさを与え、同値 `factorEquiv`{.Agda} は `Fin n × Fin n`{.Agda} を `Fin (n · n)`{.Agda} と同一視する。鳩の巣原理 `pigeonhole`{.Agda} は、`Fin (suc n)`{.Agda} から `Fin n`{.Agda} への関数が単射でないことを述べる。自然数の順序には、[_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} が命題であるという事実 `isProp≤`{.Agda} が伴い、添字を抑える不等式の証明は問題にならない。`retEq`{.Agda} は同値の[往復則]{.term-ref #round-trip-law}である。
 <!--/-->
 
 ```agda
@@ -198,11 +198,11 @@ The module fixes a strict well-order `u`{.Agda} on a set `X`{.Agda} that is a sh
 ```
 
 <!--en-->
-The module `W`{.Agda} collects the sheafified accessibility of this order, with the constructor `acc`{.Agda} and the fact `nullAcc♯`{.Agda} that accessibility is a null proposition.
+The module `W`{.Agda} collects the sheafified accessibility of this order, with the constructor `W.acc`{.Agda} and the fact `W.nullAcc♯`{.Agda} that accessibility is a null proposition.
 <!--zh-->
-模块 `W`{.Agda} 汇集这一序的层化可及性，包括构造子 `acc`{.Agda} 以及「可及性是零化命题」这一事实 `nullAcc♯`{.Agda}。
+模块 `W`{.Agda} 汇集这一序的层化可及性，包括构造子 `W.acc`{.Agda} 以及「可及性是零化命题」这一事实 `W.nullAcc♯`{.Agda}。
 <!--ja-->
-モジュール `W`{.Agda} は、この順序の層化された到達可能性を集めたもので、構成子 `acc`{.Agda} と、到達可能性が零化命題であるという事実 `nullAcc♯`{.Agda} を含む。
+モジュール `W`{.Agda} は、この順序の層化された到達可能性を集めたもので、構成子 `W.acc`{.Agda} と、到達可能性が零化命題であるという事実 `W.nullAcc♯`{.Agda} を含む。
 <!--/-->
 
 ```agda
@@ -224,11 +224,11 @@ For a first coordinate `a`{.Agda}, the proposition `Z a`{.Agda} says that all pa
 ```
 
 <!--en-->
-**Lemma** (`stepA`{.Agda}) If `Z b`{.Agda} holds for every `b`{.Agda} below `a`{.Agda}, then `Z a`{.Agda} holds. We induct along `_<ᵥ_`{.Agda} on the second coordinate. The accessibility of `(a , x)`{.Agda} is a null proposition (`nullAcc♯`{.Agda}), so induction into it is available, and `stepX`{.Agda} is the induction step.
+**Lemma** (`stepA`{.Agda}) If `Z b`{.Agda} holds for every `b`{.Agda} below `a`{.Agda}, then `Z a`{.Agda} holds. We induct along `_<ᵥ_`{.Agda} on the second coordinate. The accessibility of `(a , x)`{.Agda} is a null proposition (`W.nullAcc♯`{.Agda}), so induction into it is available, and `stepX`{.Agda} is the induction step.
 <!--zh-->
-**引理** (`stepA`{.Agda}) 若对每个低于 `a`{.Agda} 的 `b`{.Agda} 都有 `Z b`{.Agda}，则 `Z a`{.Agda} 成立。我们沿 `_<ᵥ_`{.Agda} 对第二坐标归纳。`(a , x)`{.Agda} 的可及性是零化命题 (`nullAcc♯`{.Agda})，所以可以向它归纳，`stepX`{.Agda} 是归纳步。
+**引理** (`stepA`{.Agda}) 若对每个低于 `a`{.Agda} 的 `b`{.Agda} 都有 `Z b`{.Agda}，则 `Z a`{.Agda} 成立。我们沿 `_<ᵥ_`{.Agda} 对第二坐标归纳。`(a , x)`{.Agda} 的可及性是零化命题 (`W.nullAcc♯`{.Agda})，所以可以向它归纳，`stepX`{.Agda} 是归纳步。
 <!--ja-->
-**補題** (`stepA`{.Agda}) `a`{.Agda} より下のすべての `b`{.Agda} について `Z b`{.Agda} が成り立つなら、`Z a`{.Agda} が成り立つ。第二座標について `_<ᵥ_`{.Agda} に沿って帰納する。`(a , x)`{.Agda} の到達可能性は零化命題 (`nullAcc♯`{.Agda}) なので、それへの帰納が使え、`stepX`{.Agda} が帰納段階である。
+**補題** (`stepA`{.Agda}) `a`{.Agda} より下のすべての `b`{.Agda} について `Z b`{.Agda} が成り立つなら、`Z a`{.Agda} が成り立つ。第二座標について `_<ᵥ_`{.Agda} に沿って帰納する。`(a , x)`{.Agda} の到達可能性は零化命題 (`W.nullAcc♯`{.Agda}) なので、それへの帰納が使え、`stepX`{.Agda} が帰納段階である。
 <!--/-->
 
 ```agda
@@ -266,11 +266,11 @@ Otherwise neither of `b`{.Agda} and `a`{.Agda} is below the other, so they are e
 ```
 
 <!--en-->
-The step `stepX`{.Agda} assembles the accessibility of `(a , x)`{.Agda} from that of all pairs below it, by `acc`{.Agda}.
+The step `stepX`{.Agda} assembles the accessibility of `(a , x)`{.Agda} from that of all pairs below it, by `W.acc`{.Agda}.
 <!--zh-->
-步骤 `stepX`{.Agda} 用 `acc`{.Agda}，由低于 `(a , x)`{.Agda} 的所有有序对的可及性，装配出 `(a , x)`{.Agda} 的可及性。
+步骤 `stepX`{.Agda} 用 `W.acc`{.Agda}，由低于 `(a , x)`{.Agda} 的所有有序对的可及性，装配出 `(a , x)`{.Agda} 的可及性。
 <!--ja-->
-段階 `stepX`{.Agda} は、`acc`{.Agda} により、`(a , x)`{.Agda} より下のすべての対の到達可能性から `(a , x)`{.Agda} の到達可能性を組み立てる。
+段階 `stepX`{.Agda} は、`W.acc`{.Agda} により、`(a , x)`{.Agda} より下のすべての対の到達可能性から `(a , x)`{.Agda} の到達可能性を組み立てる。
 <!--/-->
 
 ```agda
@@ -440,11 +440,11 @@ The statement to prove for `v`{.Agda} is `Z v`{.Agda}: every index naming `v`{.A
 ```
 
 <!--en-->
-In the induction step, let `n`{.Agda} name `v`{.Agda}, by an equation `e`{.Agda}. An index `k`{.Agda} below `n`{.Agda} names an element that belongs to `v`{.Agda}, after transport along `e`{.Agda}. The induction hypothesis at that element gives the accessibility of `k`{.Agda}, and `acc`{.Agda} concludes.
+In the induction step, let `n`{.Agda} name `v`{.Agda}, by an equation `e`{.Agda}. An index `k`{.Agda} below `n`{.Agda} names an element that belongs to `v`{.Agda}, after transport along `e`{.Agda}. The induction hypothesis at that element gives the accessibility of `k`{.Agda}, and `W₁.acc`{.Agda} concludes.
 <!--zh-->
-在归纳步中，设 `n`{.Agda} 通过等式 `e`{.Agda} 命名 `v`{.Agda}。低于 `n`{.Agda} 的指标 `k`{.Agda} 所命名的元素，沿 `e`{.Agda} 传输后属于 `v`{.Agda}。归纳假设在该元素处给出 `k`{.Agda} 的可及性，再由 `acc`{.Agda} 得出结论。
+在归纳步中，设 `n`{.Agda} 通过等式 `e`{.Agda} 命名 `v`{.Agda}。低于 `n`{.Agda} 的指标 `k`{.Agda} 所命名的元素，沿 `e`{.Agda} 传输后属于 `v`{.Agda}。归纳假设在该元素处给出 `k`{.Agda} 的可及性，再由 `W₁.acc`{.Agda} 得出结论。
 <!--ja-->
-帰納段階では、`n`{.Agda} が等式 `e`{.Agda} によって `v`{.Agda} を名指すとする。`n`{.Agda} より下の添字 `k`{.Agda} が名指す要素は、`e`{.Agda} に沿って輸送すると `v`{.Agda} に属する。その要素での帰納法の仮定が `k`{.Agda} の到達可能性を与え、`acc`{.Agda} が結論を出す。
+帰納段階では、`n`{.Agda} が等式 `e`{.Agda} によって `v`{.Agda} を名指すとする。`n`{.Agda} より下の添字 `k`{.Agda} が名指す要素は、`e`{.Agda} に沿って輸送すると `v`{.Agda} に属する。その要素での帰納法の仮定が `k`{.Agda} の到達可能性を与え、`W₁.acc`{.Agda} が結論を出す。
 <!--/-->
 
 ```agda
@@ -939,11 +939,11 @@ The statement `Z t`{.Agda} is a null proposition, as before (`nZ`{.Agda}).
 ```
 
 <!--en-->
-In the induction step, let `q`{.Agda} have image `t`{.Agda}. A pair `q'`{.Agda} below `q`{.Agda} has an image below that of `q`{.Agda} by `subrel`{.Agda}, so the induction hypothesis gives its accessibility, and `acc`{.Agda} concludes.
+In the induction step, let `q`{.Agda} have image `t`{.Agda}. A pair `q'`{.Agda} below `q`{.Agda} has an image below that of `q`{.Agda} by `subrel`{.Agda}, so the induction hypothesis gives its accessibility, and `W≺.acc`{.Agda} concludes.
 <!--zh-->
-在归纳步中，设 `q`{.Agda} 的像为 `t`{.Agda}。低于 `q`{.Agda} 的有序对 `q'`{.Agda}，由 `subrel`{.Agda} 其像低于 `q`{.Agda} 的像，所以归纳假设给出它的可及性，再由 `acc`{.Agda} 得出结论。
+在归纳步中，设 `q`{.Agda} 的像为 `t`{.Agda}。低于 `q`{.Agda} 的有序对 `q'`{.Agda}，由 `subrel`{.Agda} 其像低于 `q`{.Agda} 的像，所以归纳假设给出它的可及性，再由 `W≺.acc`{.Agda} 得出结论。
 <!--ja-->
-帰納段階では、`q`{.Agda} の像が `t`{.Agda} であるとする。`q`{.Agda} より下の対 `q'`{.Agda} の像は、`subrel`{.Agda} により `q`{.Agda} の像より下にあるので、帰納法の仮定がその到達可能性を与え、`acc`{.Agda} が結論を出す。
+帰納段階では、`q`{.Agda} の像が `t`{.Agda} であるとする。`q`{.Agda} より下の対 `q'`{.Agda} の像は、`subrel`{.Agda} により `q`{.Agda} の像より下にあるので、帰納法の仮定がその到達可能性を与え、`W≺.acc`{.Agda} が結論を出す。
 <!--/-->
 
 ```agda
@@ -1028,11 +1028,11 @@ module FiniteBase where
 ```
 
 <!--en-->
-**Lemma** (`fromFin-inj`{.Agda}) The map is injective. Equal indices name equal [numerals]{.term-ref #numeral}, so by the injectivity of [numerals]{.term-ref #numeral} `#-inj′`{.Agda} the numbers are equal. Two elements of `Fin n`{.Agda} with equal numbers are equal, since `≤`{.Agda} is a proposition (`Σ≡Prop`{.Agda} and `isProp≤`{.Agda}).
+**Lemma** (`fromFin-inj`{.Agda}) The map is injective. Equal indices name equal [numerals]{.term-ref #numeral}, so by the injectivity of [numerals]{.term-ref #numeral} `#-inj′`{.Agda} the numbers are equal. Two elements of `Fin n`{.Agda} with equal numbers are equal, since [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} is a proposition (`Σ≡Prop`{.Agda} and `isProp≤`{.Agda}).
 <!--zh-->
-**引理** (`fromFin-inj`{.Agda}) 这个映射是单射。相等的指标命名相等的[数码]{.term-ref #numeral}，所以由[数码]{.term-ref #numeral}的单射性 `#-inj′`{.Agda}，两个数相等。`Fin n`{.Agda} 的两个元素，数相等则相等，因为 `≤`{.Agda} 是命题 (`Σ≡Prop`{.Agda} 与 `isProp≤`{.Agda})。
+**引理** (`fromFin-inj`{.Agda}) 这个映射是单射。相等的指标命名相等的[数码]{.term-ref #numeral}，所以由[数码]{.term-ref #numeral}的单射性 `#-inj′`{.Agda}，两个数相等。`Fin n`{.Agda} 的两个元素，数相等则相等，因为 [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} 是命题 (`Σ≡Prop`{.Agda} 与 `isProp≤`{.Agda})。
 <!--ja-->
-**補題** (`fromFin-inj`{.Agda}) この写像は単射である。等しい添字は等しい[数項]{.term-ref #numeral}を名指すので、[数項]{.term-ref #numeral}の単射性 `#-inj′`{.Agda} により数が等しい。`≤`{.Agda} は命題なので、数が等しい `Fin n`{.Agda} の二つの要素は等しい (`Σ≡Prop`{.Agda} と `isProp≤`{.Agda})。
+**補題** (`fromFin-inj`{.Agda}) この写像は単射である。等しい添字は等しい[数項]{.term-ref #numeral}を名指すので、[数項]{.term-ref #numeral}の単射性 `#-inj′`{.Agda} により数が等しい。[_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} は命題なので、数が等しい `Fin n`{.Agda} の二つの要素は等しい (`Σ≡Prop`{.Agda} と `isProp≤`{.Agda})。
 <!--/-->
 
 ```agda
@@ -1185,11 +1185,11 @@ The function `combine`{.Agda} takes a choice below `N`{.Agda} and an element for
 ```
 
 <!--en-->
-The definition splits `k < suc N`{.Agda} by `<-split`{.Agda}, into `k < N`{.Agda} and `k`{.Agda} equal to `N`{.Agda}. In the first case we use the choice below `N`{.Agda}, with the proof of the bound adjusted, which does not matter since `≤`{.Agda} is a proposition. In the second case we transport the element for the top along the equation.
+The definition splits `k < suc N`{.Agda} by `<-split`{.Agda}, into `k < N`{.Agda} and `k`{.Agda} equal to `N`{.Agda}. In the first case we use the choice below `N`{.Agda}, with the proof of the bound adjusted, which does not matter since [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} is a proposition. In the second case we transport the element for the top along the equation.
 <!--zh-->
-定义由 `<-split`{.Agda} 把 `k < suc N`{.Agda} 分成 `k < N`{.Agda} 与 `k`{.Agda} 等于 `N`{.Agda}。第一种情形用 `N`{.Agda} 以下的选取，界的证明作相应调整，这无关紧要，因为 `≤`{.Agda} 是命题。第二种情形把最顶端的元素沿等式传输。
+定义由 `<-split`{.Agda} 把 `k < suc N`{.Agda} 分成 `k < N`{.Agda} 与 `k`{.Agda} 等于 `N`{.Agda}。第一种情形用 `N`{.Agda} 以下的选取，界的证明作相应调整，这无关紧要，因为 [_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} 是命题。第二种情形把最顶端的元素沿等式传输。
 <!--ja-->
-定義は `<-split`{.Agda} により `k < suc N`{.Agda} を `k < N`{.Agda} と `k`{.Agda} が `N`{.Agda} に等しい場合に分ける。第一の場合は `N`{.Agda} 未満の選択を、上限の証明を調整して使う。`≤`{.Agda} は命題なのでこれは問題にならない。第二の場合は最上段の要素を等式に沿って輸送する。
+定義は `<-split`{.Agda} により `k < suc N`{.Agda} を `k < N`{.Agda} と `k`{.Agda} が `N`{.Agda} に等しい場合に分ける。第一の場合は `N`{.Agda} 未満の選択を、上限の証明を調整して使う。[_≤_](Cubical.Data.Nat.Order.html#_≤_){.Agda} は命題なのでこれは問題にならない。第二の場合は最上段の要素を等式に沿って輸送する。
 <!--/-->
 
 ```agda

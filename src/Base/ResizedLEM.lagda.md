@@ -959,19 +959,19 @@ Excluded middle one level up is excluded middle at the level below together with
 <!--en-->
 ## The atoms on the chain
 
-The truth-value types of this book form a chain. The Booleans map into the small truth values by `bit♯`{.Agda}, these lift into Ω⁺♯ by `liftΩ♯`{.Agda}, and Ω⁺♯ includes into `Ω♯⁺ ℓ`{.Agda} by `Ω⁺♯→Ω♯⁺`{.Agda}; the composite of the last two is `↑⁺`{.Agda}, up to proofs of nullness. Each pointwise principle inside the sheaf says that a map on the chain is an equivalence: weak excluded middle for `bit♯`{.Agda}, stable resizing for `liftΩ♯`{.Agda}, and null resizing for `↑⁺`{.Agda}. Null resizing also says that the last map alone is an equivalence.
+The truth-value types of this book form a chain. The Booleans map into the small truth values by `bit♯`{.Agda}, these lift into Ω⁺♯ by [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda}, and Ω⁺♯ includes into `Ω♯⁺ ℓ`{.Agda} by `Ω⁺♯→Ω♯⁺`{.Agda}; the composite of the last two is [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda}, up to proofs of nullness. Each pointwise principle inside the sheaf says that a map on the chain is an equivalence: weak excluded middle for `bit♯`{.Agda}, stable resizing for [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda}, and null resizing for [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda}. Null resizing also says that the last map alone is an equivalence.
 
 **Lemma** (`NullResizing→isEquivΩ⁺♯→Ω♯⁺`{.Agda}) Under null resizing, the inclusion `Ω⁺♯→Ω♯⁺`{.Agda} is an equivalence. Its inverse `inv`{.Agda} keeps the proposition and replaces its nullness by nullness at level `ℓ-suc ℓ`{.Agda}: a null proposition with a small copy is stable (`null→stableˢ`{.Agda}), and a stable proposition is null at every level (`stable→null`{.Agda}). Both round trips keep the proposition, so `Ω♯⁺≡`{.Agda} and `Ω♯≡`{.Agda} identify them.
 <!--zh-->
 ## 链上的原子
 
-本书的真值类型构成一条链。布尔值经 `bit♯`{.Agda} 映到小真值，小真值经 `liftΩ♯`{.Agda} 抬升到 Ω⁺♯，Ω⁺♯ 再经 `Ω⁺♯→Ω♯⁺`{.Agda} 包含到 `Ω♯⁺ ℓ`{.Agda} 中；后两者的复合就是 `↑⁺`{.Agda}，至多相差零化性的证明。层内的每条逐点原理都说链上某个映射是等价：弱排中律对应 `bit♯`{.Agda}，稳定命题降级对应 `liftΩ♯`{.Agda}，零化命题降级对应 `↑⁺`{.Agda}。零化命题降级还说最后一个映射单独就是等价。
+本书的真值类型构成一条链。布尔值经 `bit♯`{.Agda} 映到小真值，小真值经 [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda} 抬升到 Ω⁺♯，Ω⁺♯ 再经 `Ω⁺♯→Ω♯⁺`{.Agda} 包含到 `Ω♯⁺ ℓ`{.Agda} 中；后两者的复合就是 [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda}，至多相差零化性的证明。层内的每条逐点原理都说链上某个映射是等价：弱排中律对应 `bit♯`{.Agda}，稳定命题降级对应 [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda}，零化命题降级对应 [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda}。零化命题降级还说最后一个映射单独就是等价。
 
 **引理** (`NullResizing→isEquivΩ⁺♯→Ω♯⁺`{.Agda}) 在零化命题降级之下，包含映射 `Ω⁺♯→Ω♯⁺`{.Agda} 是等价。它的逆 `inv`{.Agda} 保留命题，并把它的零化性换成在等级 `ℓ-suc ℓ`{.Agda} 上的零化性：有小副本的零化命题是稳定的 (`null→stableˢ`{.Agda})，而稳定命题在每个等级上都是零化的 (`stable→null`{.Agda})。两条往返都保留命题本身，所以 `Ω♯⁺≡`{.Agda} 与 `Ω♯≡`{.Agda} 把它们等同起来。
 <!--ja-->
 ## 鎖の上の原子
 
-本書の真理値の型は一本の鎖をなす。ブール値は `bit♯`{.Agda} によって小さな真理値へ写り、それは `liftΩ♯`{.Agda} によって Ω⁺♯ へ持ち上がり、Ω⁺♯ は `Ω⁺♯→Ω♯⁺`{.Agda} によって `Ω♯⁺ ℓ`{.Agda} に含まれる。後の二つの合成は、零化性の証明を除いて `↑⁺`{.Agda} である。層の内側の各点の原理はどれも、鎖の上のある写像が同値であることを述べる。弱排中律は `bit♯`{.Agda}、安定命題リサイズは `liftΩ♯`{.Agda}、零化命題リサイズは `↑⁺`{.Agda} についてである。零化命題リサイズは、最後の写像だけでも同値であることを述べる。
+本書の真理値の型は一本の鎖をなす。ブール値は `bit♯`{.Agda} によって小さな真理値へ写り、それは [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda} によって Ω⁺♯ へ持ち上がり、Ω⁺♯ は `Ω⁺♯→Ω♯⁺`{.Agda} によって `Ω♯⁺ ℓ`{.Agda} に含まれる。後の二つの合成は、零化性の証明を除いて [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} である。層の内側の各点の原理はどれも、鎖の上のある写像が同値であることを述べる。弱排中律は `bit♯`{.Agda}、安定命題リサイズは [liftΩ♯](Base.Resizing.html#liftΩ♯){.Agda}、零化命題リサイズは [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} についてである。零化命題リサイズは、最後の写像だけでも同値であることを述べる。
 
 **補題** (`NullResizing→isEquivΩ⁺♯→Ω♯⁺`{.Agda}) 零化命題リサイズのもとでは、包含写像 `Ω⁺♯→Ω♯⁺`{.Agda} は同値である。その逆 `inv`{.Agda} は命題を保ち、その零化性をレベル `ℓ-suc ℓ`{.Agda} での零化性に取り替える。小さな複製をもつ零化命題は安定であり (`null→stableˢ`{.Agda})、安定な命題はどのレベルでも零化命題である (`stable→null`{.Agda})。二つの往復はどちらも命題そのものを保つので、`Ω♯⁺≡`{.Agda} と `Ω♯≡`{.Agda} がそれらを同一視する。
 <!--/-->
@@ -1055,11 +1055,11 @@ isEquivΩ⁺♯→Ω♯⁺↔NullResizing = isEquivΩ⁺♯→Ω♯⁺→NullRes
 ```
 
 <!--en-->
-So null resizing is the collapse of the whole lift `↑⁺`{.Agda} and also the collapse of its last link alone: the collapse of the last link already implies that of the first. This is why null resizing does not split into stable resizing and a further atom. In the figure, the top row is the chain, with the name of each map; $\uparrow^{+}$ is the composite of $\operatorname{lift}\Omega^{\sharp}$ and the inclusion. Below each map stands the atom that makes it an equivalence.
+So null resizing is the collapse of the whole lift [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} and also the collapse of its last link alone: the collapse of the last link already implies that of the first. This is why null resizing does not split into stable resizing and a further atom. In the figure, the top row is the chain, with the name of each map; $\uparrow^{+}$ is the composite of $\operatorname{lift}\Omega^{\sharp}$ and the inclusion. Below each map stands the atom that makes it an equivalence.
 <!--zh-->
-所以零化命题降级既是整段抬升 `↑⁺`{.Agda} 的坍缩，也是它最后一环单独的坍缩：最后一环的坍缩已经推出第一环的坍缩。这就是零化命题降级不能拆成稳定命题降级与另一个原子的原因。图中的顶行是这条链，箭头上标着映射的名字；$\uparrow^{+}$ 是 $\operatorname{lift}\Omega^{\sharp}$ 与包含映射的复合。每个映射下方是使它成为等价的原子。
+所以零化命题降级既是整段抬升 [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 的坍缩，也是它最后一环单独的坍缩：最后一环的坍缩已经推出第一环的坍缩。这就是零化命题降级不能拆成稳定命题降级与另一个原子的原因。图中的顶行是这条链，箭头上标着映射的名字；$\uparrow^{+}$ 是 $\operatorname{lift}\Omega^{\sharp}$ 与包含映射的复合。每个映射下方是使它成为等价的原子。
 <!--ja-->
-したがって零化命題リサイズは、持ち上げ `↑⁺`{.Agda} 全体の崩壊であると同時に、その最後の環だけの崩壊でもある。最後の環の崩壊は、すでに最初の環の崩壊を含意する。零化命題リサイズが安定命題リサイズと別の原子とに分かれないのは、このためである。図中の上の行がこの鎖であり、矢印には写像の名前を記す。$\uparrow^{+}$ は $\operatorname{lift}\Omega^{\sharp}$ と包含写像の合成である。各写像の下には、それを同値にする原子を記す。
+したがって零化命題リサイズは、持ち上げ [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 全体の崩壊であると同時に、その最後の環だけの崩壊でもある。最後の環の崩壊は、すでに最初の環の崩壊を含意する。零化命題リサイズが安定命題リサイズと別の原子とに分かれないのは、このためである。図中の上の行がこの鎖であり、矢印には写像の名前を記す。$\uparrow^{+}$ は $\operatorname{lift}\Omega^{\sharp}$ と包含写像の合成である。各写像の下には、それを同値にする原子を記す。
 <!--/-->
 
 <figure class="book-diagram" id="fig-chain-atoms" aria-describedby="fig-chain-atoms-caption">

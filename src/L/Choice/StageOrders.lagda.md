@@ -298,11 +298,11 @@ The type underlying the truth value of `R a b`{.Agda}.
 ```
 
 <!--en-->
-**Proof** Each conjunct is a proposition. A function into a proposition is a proposition (`isPropΠ`{.Agda}). The sheaf existential is a proposition by its constructor `squash♯`{.Agda}, abbreviated `squash♯′`{.Agda}. The empty type is a proposition. Transitivity ends in `R a c`{.Agda}, which is a proposition because it is a null proposition. Accessibility is a proposition (`isPropAcc♯`{.Agda}).
+**Proof** Each conjunct is a proposition. A function into a proposition is a proposition (`isPropΠ`{.Agda}). The sheaf existential is a proposition by its truncation constructor, abbreviated `squash♯′`{.Agda}. The empty type is a proposition. Transitivity ends in `R a c`{.Agda}, which is a proposition because it is a null proposition. Accessibility is a proposition (`Sheafified.isPropAcc♯`{.Agda}).
 <!--zh-->
-**证明** 每个合取项都是命题。以命题为值的函数是命题 (`isPropΠ`{.Agda})。层化存在量化由其构造子 `squash♯`{.Agda} 是命题，缩写为 `squash♯′`{.Agda}。空类型是命题。传递性以 `R a c`{.Agda} 结尾，它是零化命题，因而是命题。可及性是命题 (`isPropAcc♯`{.Agda})。
+**证明** 每个合取项都是命题。以命题为值的函数是命题 (`isPropΠ`{.Agda})。层化存在量化由其截断构造子是命题，缩写为 `squash♯′`{.Agda}。空类型是命题。传递性以 `R a c`{.Agda} 结尾，它是零化命题，因而是命题。可及性是命题 (`Sheafified.isPropAcc♯`{.Agda})。
 <!--ja-->
-**証明** 各連言肢は命題である。命題に値をとる関数は命題である (`isPropΠ`{.Agda})。層化存在量化は構成子 `squash♯`{.Agda} により命題であり、これを `squash♯′`{.Agda} と略記する。空型は命題である。推移性は `R a c`{.Agda} で終わり、これは零化命題なので命題である。到達可能性は命題である (`isPropAcc♯`{.Agda})。
+**証明** 各連言肢は命題である。命題に値をとる関数は命題である (`isPropΠ`{.Agda})。層化存在量化は切り詰めの構成子により命題であり、これを `squash♯′`{.Agda} と略記する。空型は命題である。推移性は `R a c`{.Agda} で終わり、これは零化命題なので命題である。到達可能性は命題である (`Sheafified.isPropAcc♯`{.Agda})。
 <!--/-->
 
 ```agda
@@ -766,11 +766,11 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 ```
 
 <!--en-->
-**Construction** (`leastNameOf`{.Agda}) Every member `a`{.Agda} of `New δ`{.Agda} merely has a least name. By `Lset-suc`{.Agda}, membership in `Lset (sucV δ)`{.Agda} is membership in the definable power set of `Lset δ`{.Agda}; `names-complete`{.Agda} then gives merely a name that denotes the set, and `leastName`{.Agda} gives merely a least one. No name has been chosen.
+**Construction** (`leastNameOf`{.Agda}) Every member `a`{.Agda} of `New δ`{.Agda} merely has a least name. By `Lset-suc`{.Agda}, membership in `Lset (sucV δ)`{.Agda} is membership in the definable power set of `Lset δ`{.Agda}; `NM.names-complete`{.Agda} then gives merely a name that denotes the set, and `NM.leastName`{.Agda} gives merely a least one. No name has been chosen.
 <!--zh-->
-**构造** (`leastNameOf`{.Agda}) `New δ`{.Agda} 的每个元素 `a`{.Agda} 仅仅有一个最小名字。由 `Lset-suc`{.Agda}，属于 `Lset (sucV δ)`{.Agda} 就是属于 `Lset δ`{.Agda} 的可定义幂集；`names-complete`{.Agda} 于是给出仅仅存在一个指称该集合的名字，`leastName`{.Agda} 给出仅仅存在一个最小名字。没有选取任何名字。
+**构造** (`leastNameOf`{.Agda}) `New δ`{.Agda} 的每个元素 `a`{.Agda} 仅仅有一个最小名字。由 `Lset-suc`{.Agda}，属于 `Lset (sucV δ)`{.Agda} 就是属于 `Lset δ`{.Agda} 的可定义幂集；`NM.names-complete`{.Agda} 于是给出仅仅存在一个指称该集合的名字，`NM.leastName`{.Agda} 给出仅仅存在一个最小名字。没有选取任何名字。
 <!--ja-->
-**構成** (`leastNameOf`{.Agda}) `New δ`{.Agda} のどの要素 `a`{.Agda} も、単に最小の名前をもつ。`Lset-suc`{.Agda} により、`Lset (sucV δ)`{.Agda} への帰属は `Lset δ`{.Agda} の定義可能冪集合への帰属であり、`names-complete`{.Agda} がその集合を指す名前が単に存在することを、`leastName`{.Agda} が最小の名前が単に存在することを与える。名前は何も選ばれていない。
+**構成** (`leastNameOf`{.Agda}) `New δ`{.Agda} のどの要素 `a`{.Agda} も、単に最小の名前をもつ。`Lset-suc`{.Agda} により、`Lset (sucV δ)`{.Agda} への帰属は `Lset δ`{.Agda} の定義可能冪集合への帰属であり、`NM.names-complete`{.Agda} がその集合を指す名前が単に存在することを、`NM.leastName`{.Agda} が最小の名前が単に存在することを与える。名前は何も選ばれていない。
 <!--/-->
 
 ```agda
@@ -926,11 +926,11 @@ If the first name is below the second, the pair of least names is a witness for 
 ```
 
 <!--en-->
-The two witnesses carry two least names `t₂`{.Agda} and `t₂'`{.Agda} of the middle member `b`{.Agda}. By `uniq`{.Agda} they are equal, so `l'`{.Agda} can be transported to start at `t₂`{.Agda}, and the transitivity `≺ₙ-trans`{.Agda} of names composes `t₁ ≺ₙ t₂`{.Agda} with `t₂ ≺ₙ t₃`{.Agda}.
+The two witnesses carry two least names `t₂`{.Agda} and `t₂'`{.Agda} of the middle member `b`{.Agda}. By `uniq`{.Agda} they are equal, so `l'`{.Agda} can be transported to start at `t₂`{.Agda}, and the transitivity `NM.≺ₙ-trans`{.Agda} of names composes `t₁ ≺ₙ t₂`{.Agda} with `t₂ ≺ₙ t₃`{.Agda}.
 <!--zh-->
-两个见证带有中间元素 `b`{.Agda} 的两个最小名字 `t₂`{.Agda} 与 `t₂'`{.Agda}。由 `uniq`{.Agda} 二者相等，所以 `l'`{.Agda} 可以被传输为从 `t₂`{.Agda} 出发，名字的传递性 `≺ₙ-trans`{.Agda} 再把 `t₁ ≺ₙ t₂`{.Agda} 与 `t₂ ≺ₙ t₃`{.Agda} 复合。
+两个见证带有中间元素 `b`{.Agda} 的两个最小名字 `t₂`{.Agda} 与 `t₂'`{.Agda}。由 `uniq`{.Agda} 二者相等，所以 `l'`{.Agda} 可以被传输为从 `t₂`{.Agda} 出发，名字的传递性 `NM.≺ₙ-trans`{.Agda} 再把 `t₁ ≺ₙ t₂`{.Agda} 与 `t₂ ≺ₙ t₃`{.Agda} 复合。
 <!--ja-->
-二つの証人は、中間の要素 `b`{.Agda} の二つの最小の名前 `t₂`{.Agda} と `t₂'`{.Agda} を運ぶ。`uniq`{.Agda} によりそれらは等しいので、`l'`{.Agda} を `t₂`{.Agda} から始まるように輸送でき、名前の推移性 `≺ₙ-trans`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} と `t₂ ≺ₙ t₃`{.Agda} を合成する。
+二つの証人は、中間の要素 `b`{.Agda} の二つの最小の名前 `t₂`{.Agda} と `t₂'`{.Agda} を運ぶ。`uniq`{.Agda} によりそれらは等しいので、`l'`{.Agda} を `t₂`{.Agda} から始まるように輸送でき、名前の推移性 `NM.≺ₙ-trans`{.Agda} が `t₁ ≺ₙ t₂`{.Agda} と `t₂ ≺ₙ t₃`{.Agda} を合成する。
 <!--/-->
 
 ```agda

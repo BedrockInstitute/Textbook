@@ -515,15 +515,15 @@ gstep (∃̇∈ t φ) σ oσ = gstep φ σ oσ
 <!--en-->
 ## The ladder and the induction
 
-Fix a formula `φ₀`{.Agda} whose constants lie below an ordinal `κ`{.Agda}, as the certificate `bdd`{.Agda} records. We build a ladder of ordinals that starts at the empty ordinal, and whose next rung is a box above the present one that contains `κ`{.Agda} and meets all the requirements of `φ₀`{.Agda}. By the previous chapter its union `top`{.Agda}, which we call `β`{.Agda}, is closed under witnesses for every formula whose step ordinal appears in the requirements. A structural induction on the subformulas of `φ₀`{.Agda} then shows that the unbounded quantifiers of `φ₀`{.Agda} over the whole universe agree with the quantifiers over `Lset β`{.Agda}.
+Fix a formula `φ₀`{.Agda} whose constants lie below an ordinal `κ`{.Agda}, as the certificate `bdd`{.Agda} records. We build a ladder of ordinals that starts at the empty ordinal, and whose next rung is a box above the present one that contains `κ`{.Agda} and meets all the requirements of `φ₀`{.Agda}. By the previous chapter its union `Lad.top`{.Agda}, which we call `β`{.Agda}, is closed under witnesses for every formula whose step ordinal appears in the requirements. A structural induction on the subformulas of `φ₀`{.Agda} then shows that the unbounded quantifiers of `φ₀`{.Agda} over the whole universe agree with the quantifiers over `Lset β`{.Agda}.
 <!--zh-->
 ## 梯子与归纳
 
-固定公式 `φ₀`{.Agda}，它的常元都在序数 `κ`{.Agda} 之下，证书 `bdd`{.Agda} 记录这一点。我们构造一个序数梯子，它从空序数出发，下一级是高于当前一级的盒，含有 `κ`{.Agda} 并满足 `φ₀`{.Agda} 的全部要求。由上一章，它的并 `top`{.Agda} (记作 `β`{.Agda}) 对每个步骤序数出现在要求中的公式的见证封闭。随后对 `φ₀`{.Agda} 的子公式作结构归纳，说明 `φ₀`{.Agda} 中对整个宇宙的无界量词，与对 `Lset β`{.Agda} 的量词取值一致。
+固定公式 `φ₀`{.Agda}，它的常元都在序数 `κ`{.Agda} 之下，证书 `bdd`{.Agda} 记录这一点。我们构造一个序数梯子，它从空序数出发，下一级是高于当前一级的盒，含有 `κ`{.Agda} 并满足 `φ₀`{.Agda} 的全部要求。由上一章，它的并 `Lad.top`{.Agda} (记作 `β`{.Agda}) 对每个步骤序数出现在要求中的公式的见证封闭。随后对 `φ₀`{.Agda} 的子公式作结构归纳，说明 `φ₀`{.Agda} 中对整个宇宙的无界量词，与对 `Lset β`{.Agda} 的量词取值一致。
 <!--ja-->
 ## 梯子と帰納法
 
-論理式 `φ₀`{.Agda} を固定し、その定数はすべて順序数 `κ`{.Agda} の下にあるとする。証明書 `bdd`{.Agda} がこれを記録する。空の順序数から始まる順序数の梯子を作る。その次の段は、現在の段より上にあって `κ`{.Agda} を含み、`φ₀`{.Agda} のすべての要求を満たす `Box`{.Agda} である。前章により、その和集合 `top`{.Agda}、すなわち `β`{.Agda} は、一段が要求に現れるすべての論理式の証人について閉じている。続いて `φ₀`{.Agda} の部分論理式についての構造帰納法により、`φ₀`{.Agda} の宇宙全体にわたる非有界量化子が、`Lset β`{.Agda} にわたる量化子と一致することを示す。
+論理式 `φ₀`{.Agda} を固定し、その定数はすべて順序数 `κ`{.Agda} の下にあるとする。証明書 `bdd`{.Agda} がこれを記録する。空の順序数から始まる順序数の梯子を作る。その次の段は、現在の段より上にあって `κ`{.Agda} を含み、`φ₀`{.Agda} のすべての要求を満たす `Box`{.Agda} である。前章により、その和集合 `Lad.top`{.Agda}、すなわち `β`{.Agda} は、一段が要求に現れるすべての論理式の証人について閉じている。続いて `φ₀`{.Agda} の部分論理式についての構造帰納法により、`φ₀`{.Agda} の宇宙全体にわたる非有界量化子が、`Lset β`{.Agda} にわたる量化子と一致することを示す。
 <!--/-->
 
 <details open class="submodule-fold">

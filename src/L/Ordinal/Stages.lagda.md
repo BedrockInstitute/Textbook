@@ -345,11 +345,11 @@ Fix such a `β`{.Agda}. We bound the rank of `x`{.Agda} by `β`{.Agda}: the rank
 ```
 
 <!--en-->
-The ordinal `β`{.Agda} is an element of the ordinal `α`{.Agda}, so it is an ordinal by `mem-ord`{.Agda}. The set `x`{.Agda} is a definable subset of `Lset β`{.Agda}, and a definable subset is included in the set it is defined over, by `Def∋⊆A`{.Agda}; this gives `x⊆Lβ`{.Agda}.
+The ordinal `β`{.Agda} is an element of the ordinal `α`{.Agda}, so it is an ordinal by `mem-ord`{.Agda}. The set `x`{.Agda} is a definable subset of `Lset β`{.Agda}, and a definable subset is included in the set it is defined over, by `DefOf.Def∋⊆A`{.Agda}; this gives `x⊆Lβ`{.Agda}.
 <!--zh-->
-序数 `β`{.Agda} 是序数 `α`{.Agda} 的元素，所以由 `mem-ord`{.Agda} 它是序数。集合 `x`{.Agda} 是 `Lset β`{.Agda} 的可定义子集，而可定义子集包含于它所依附的集合，这是 `Def∋⊆A`{.Agda}；由此得到 `x⊆Lβ`{.Agda}。
+序数 `β`{.Agda} 是序数 `α`{.Agda} 的元素，所以由 `mem-ord`{.Agda} 它是序数。集合 `x`{.Agda} 是 `Lset β`{.Agda} 的可定义子集，而可定义子集包含于它所依附的集合，这是 `DefOf.Def∋⊆A`{.Agda}；由此得到 `x⊆Lβ`{.Agda}。
 <!--ja-->
-順序数 `β`{.Agda} は順序数 `α`{.Agda} の要素なので、`mem-ord`{.Agda} により順序数である。集合 `x`{.Agda} は `Lset β`{.Agda} の定義可能部分集合であり、定義可能部分集合はそれが定義された集合に含まれる (`Def∋⊆A`{.Agda})。これが `x⊆Lβ`{.Agda} を与える。
+順序数 `β`{.Agda} は順序数 `α`{.Agda} の要素なので、`mem-ord`{.Agda} により順序数である。集合 `x`{.Agda} は `Lset β`{.Agda} の定義可能部分集合であり、定義可能部分集合はそれが定義された集合に含まれる (`DefOf.Def∋⊆A`{.Agda})。これが `x⊆Lβ`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -641,11 +641,11 @@ Let `y`{.Agda} belong to the defined subset. We show that `y`{.Agda} is an ordin
 ```
 
 <!--en-->
-A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `defSet⊆A`{.Agda}, so `y ∈ᵗ A`{.Agda}. Its membership in the stage supplies an index `m`{.Agda}, by `∈-asFiber`{.Agda}.
+A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `DefA.defSet⊆A`{.Agda}, so `y ∈ᵗ A`{.Agda}. Its membership in the stage supplies an index `m`{.Agda}, by `∈-asFiber`{.Agda}.
 <!--zh-->
-`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda}。
+`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `DefA.defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda}。
 <!--ja-->
-`A`{.Agda} の定義可能部分集合は `A`{.Agda} に含まれ (`defSet⊆A`{.Agda})、したがって `y ∈ᵗ A`{.Agda} である。段階への所属は、`∈-asFiber`{.Agda} により、添字 `m`{.Agda} を与える。
+`A`{.Agda} の定義可能部分集合は `A`{.Agda} に含まれ (`DefA.defSet⊆A`{.Agda})、したがって `y ∈ᵗ A`{.Agda} である。段階への所属は、`∈-asFiber`{.Agda} により、添字 `m`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -656,11 +656,11 @@ A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `defSet⊆A`{.Agd
 ```
 
 <!--en-->
-The same fibre gives a path `q`{.Agda} from the `m`{.Agda}-th element to `y`{.Agda}. Transport along `q`{.Agda} shows that the `m`{.Agda}-th element belongs to the defined subset. By absoluteness, `abs-defSet`{.Agda} with `φ-ord-Δ₀`{.Agda}, this means that it satisfies `φ`{.Agda} in the whole hierarchy. This is `sat`{.Agda}.
+The same fibre gives a path `q`{.Agda} from the `m`{.Agda}-th element to `y`{.Agda}. Transport along `q`{.Agda} shows that the `m`{.Agda}-th element belongs to the defined subset. By absoluteness, `RefA.abs-defSet`{.Agda} with `φ-ord-Δ₀`{.Agda}, this means that it satisfies `φ`{.Agda} in the whole hierarchy. This is `sat`{.Agda}.
 <!--zh-->
-同一个纤维还给出从第 `m`{.Agda} 个元素到 `y`{.Agda} 的路径 `q`{.Agda}。沿 `q`{.Agda} 传输表明第 `m`{.Agda} 个元素属于被定义的子集。由绝对性，即 `abs-defSet`{.Agda} 配合 `φ-ord-Δ₀`{.Agda}，这意味着它在整个累积层级中满足 `φ`{.Agda}。这就是 `sat`{.Agda}。
+同一个纤维还给出从第 `m`{.Agda} 个元素到 `y`{.Agda} 的路径 `q`{.Agda}。沿 `q`{.Agda} 传输表明第 `m`{.Agda} 个元素属于被定义的子集。由绝对性，即 `RefA.abs-defSet`{.Agda} 配合 `φ-ord-Δ₀`{.Agda}，这意味着它在整个累积层级中满足 `φ`{.Agda}。这就是 `sat`{.Agda}。
 <!--ja-->
-同じファイバーが、`m`{.Agda} 番目の要素から `y`{.Agda} へのパス `q`{.Agda} も与える。`q`{.Agda} に沿って輸送すると、`m`{.Agda} 番目の要素が定義された部分集合に属することが分かる。絶対性、すなわち `abs-defSet`{.Agda} と `φ-ord-Δ₀`{.Agda} により、これはそれが累積階層全体で `φ`{.Agda} を満たすことを意味する。これが `sat`{.Agda} である。
+同じファイバーが、`m`{.Agda} 番目の要素から `y`{.Agda} へのパス `q`{.Agda} も与える。`q`{.Agda} に沿って輸送すると、`m`{.Agda} 番目の要素が定義された部分集合に属することが分かる。絶対性、すなわち `RefA.abs-defSet`{.Agda} と `φ-ord-Δ₀`{.Agda} により、これはそれが累積階層全体で `φ`{.Agda} を満たすことを意味する。これが `sat`{.Agda} である。
 <!--/-->
 
 ```agda

@@ -88,11 +88,11 @@ readL : (a b : S) → Σ[ F ∶ S ] InjCode F a b
 ```
 
 <!--en-->
-**Proof** The module `Small`{.Agda} is applied to the graph and its four conditions. It supplies the function `small`{.Agda} between the presentations and its injectivity `small-inj`{.Agda}, which are the two components required.
+**Proof** The module `Small`{.Agda} is applied to the graph and its four conditions. It supplies the function `Small.small`{.Agda} between the presentations and its injectivity `Small.small-inj`{.Agda}, which are the two components required.
 <!--zh-->
-**证明** 把模块 `Small`{.Agda} 应用于该图及其四个条件。它提供呈现之间的函数 `small`{.Agda} 及其单射性 `small-inj`{.Agda}，正是所需的两个分量。
+**证明** 把模块 `Small`{.Agda} 应用于该图及其四个条件。它提供呈现之间的函数 `Small.small`{.Agda} 及其单射性 `Small.small-inj`{.Agda}，正是所需的两个分量。
 <!--ja-->
-**証明** モジュール `Small`{.Agda} を、グラフとその四つの条件に適用する。それが提示の間の関数 `small`{.Agda} とその単射性 `small-inj`{.Agda} を与え、これが求められる二つの成分である。
+**証明** モジュール `Small`{.Agda} を、グラフとその四つの条件に適用する。それが提示の間の関数 `Small.small`{.Agda} とその単射性 `Small.small-inj`{.Agda} を与え、これが求められる二つの成分である。
 <!--/-->
 
 ```agda
@@ -173,11 +173,11 @@ mutual-inj→bijection a b fwd bwd =
 ```
 
 <!--en-->
-Inside, `bwd`{.Agda} is opened in the same way. With both codes `u`{.Agda} and `v`{.Agda} in hand, `mutual→bijection`{.Agda} of the instantiated module builds the bijection, and `∣_∣♯`{.Agda} places it back under the sheaf existential.
+Inside, `bwd`{.Agda} is opened in the same way. With both codes `u`{.Agda} and `v`{.Agda} in hand, `MutualInjL.mutual→bijection`{.Agda} of the instantiated module builds the bijection, and `∣_∣♯`{.Agda} places it back under the sheaf existential.
 <!--zh-->
-在内部以同样的方式打开 `bwd`{.Agda}。有了两个编码 `u`{.Agda} 与 `v`{.Agda}，实例化模块的 `mutual→bijection`{.Agda} 构造出双射，`∣_∣♯`{.Agda} 把它放回层化存在量化之下。
+在内部以同样的方式打开 `bwd`{.Agda}。有了两个编码 `u`{.Agda} 与 `v`{.Agda}，实例化模块的 `MutualInjL.mutual→bijection`{.Agda} 构造出双射，`∣_∣♯`{.Agda} 把它放回层化存在量化之下。
 <!--ja-->
-内側で `bwd`{.Agda} を同じように開く。二つの符号 `u`{.Agda} と `v`{.Agda} が手元にあれば、具体化されたモジュールの `mutual→bijection`{.Agda} が全単射を作り、`∣_∣♯`{.Agda} がそれを層化存在量化の下へ戻す。
+内側で `bwd`{.Agda} を同じように開く。二つの符号 `u`{.Agda} と `v`{.Agda} が手元にあれば、具体化されたモジュールの `MutualInjL.mutual→bijection`{.Agda} が全単射を作り、`∣_∣♯`{.Agda} がそれを層化存在量化の下へ戻す。
 <!--/-->
 
 ```agda

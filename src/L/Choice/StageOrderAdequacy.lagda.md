@@ -1120,11 +1120,11 @@ The birth stage of a member `a`{.Agda} is `bornOf a`{.Agda}.
 ```
 
 <!--en-->
-It is a member of `α`{.Agda}, as the family records in `bornAt`{.Agda}.
+It is a member of `α`{.Agda}, as the family records in `Family.bornAt`{.Agda}.
 <!--zh-->
-它是 `α`{.Agda} 的元素，族在 `bornAt`{.Agda} 中记录了这一点。
+它是 `α`{.Agda} 的元素，族在 `Family.bornAt`{.Agda} 中记录了这一点。
 <!--ja-->
-それは `α`{.Agda} の要素であり、族は `bornAt`{.Agda} でこれを記録している。
+それは `α`{.Agda} の要素であり、族は `Family.bornAt`{.Agda} でこれを記録している。
 <!--/-->
 
 ```agda

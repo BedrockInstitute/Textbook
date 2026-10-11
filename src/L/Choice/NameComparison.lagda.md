@@ -589,19 +589,19 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 A name stores its parameters as an environment, the set `env g`{.Agda} of the pairs `pr (# (toℕ i)) (g i)`{.Agda} for a family `g : Fin k → V♯`{.Agda}. Its domain should be the numeral `# k`{.Agda}, which is the arity. The formula `domAt e d`{.Agda} says that `d`{.Agda} is the set of first components of the pairs in the graph at `e`{.Agda}. We first prove at the level of sets that the first components of the graph are exactly the members of the numeral, and then read and fill `domAt`{.Agda}.
 
-**Lemma** (`memberOf`{.Agda}) A pair `pr x y`{.Agda} that belongs to `env g`{.Agda} comes from an index `i`{.Agda}, with `x`{.Agda} the numeral of `i`{.Agda} and `y`{.Agda} equal to `g i`{.Agda}. The conclusion is a sheaf existential, because membership in a set built by `sett`{.Agda} only records that a generating entry exists.
+**Lemma** (`memberOf`{.Agda}) A pair `pr x y`{.Agda} that belongs to `env g`{.Agda} comes from an index `i`{.Agda}, with `x`{.Agda} the numeral of `i`{.Agda} and `y`{.Agda} equal to `g i`{.Agda}. The conclusion is a sheaf existential, because membership in a set built by [sett](V.Hierarchy.html#V♯.sett){.Agda} only records that a generating entry exists.
 <!--zh-->
 ## 从环境读出元数
 
 名字把参数存为环境，即对某个族 `g : Fin k → V♯`{.Agda} 的所有对 `pr (# (toℕ i)) (g i)`{.Agda} 构成的集合 `env g`{.Agda}。它的定义域应当是数码 `# k`{.Agda}，也就是元数。公式 `domAt e d`{.Agda} 说 `d`{.Agda} 是 `e`{.Agda} 处的图中各对的第一分量所成的集合。我们先在集合层面证明，图的第一分量恰好是这个数码的成员，再读出并填充 `domAt`{.Agda}。
 
-**引理** (`memberOf`{.Agda}) 属于 `env g`{.Agda} 的对 `pr x y`{.Agda} 来自某个下标 `i`{.Agda}：`x`{.Agda} 是 `i`{.Agda} 的数码，`y`{.Agda} 等于 `g i`{.Agda}。结论是层化存在量化，因为用 `sett`{.Agda} 构造的集合的成员关系只记录存在一个生成条目。
+**引理** (`memberOf`{.Agda}) 属于 `env g`{.Agda} 的对 `pr x y`{.Agda} 来自某个下标 `i`{.Agda}：`x`{.Agda} 是 `i`{.Agda} 的数码，`y`{.Agda} 等于 `g i`{.Agda}。结论是层化存在量化，因为用 [sett](V.Hierarchy.html#V♯.sett){.Agda} 构造的集合的成员关系只记录存在一个生成条目。
 <!--ja-->
 ## 環境からアリティを読む
 
 名前はパラメータを環境として保持する。それは、族 `g : Fin k → V♯`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} 全体の集合 `env g`{.Agda} である。その定義域は数項 `# k`{.Agda}、すなわちアリティであるべきだ。論理式 `domAt e d`{.Agda} は、`d`{.Agda} が `e`{.Agda} のグラフに含まれる対の第一成分の集合であることを述べる。まず集合のレベルで、グラフの第一成分がちょうどこの数項の要素であることを示し、それから `domAt`{.Agda} を読み、また満たす。
 
-**補題** (`memberOf`{.Agda}) `env g`{.Agda} に属する対 `pr x y`{.Agda} は、ある添字 `i`{.Agda} から来る。`x`{.Agda} は `i`{.Agda} の数項であり、`y`{.Agda} は `g i`{.Agda} に等しい。`sett`{.Agda} で作られた集合への所属は生成する項目の存在しか記録しないので、結論は層化存在量化である。
+**補題** (`memberOf`{.Agda}) `env g`{.Agda} に属する対 `pr x y`{.Agda} は、ある添字 `i`{.Agda} から来る。`x`{.Agda} は `i`{.Agda} の数項であり、`y`{.Agda} は `g i`{.Agda} に等しい。[sett](V.Hierarchy.html#V♯.sett){.Agda} で作られた集合への所属は生成する項目の存在しか記録しないので、結論は層化存在量化である。
 <!--/-->
 
 ```agda

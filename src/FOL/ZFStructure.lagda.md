@@ -40,19 +40,19 @@ This chapter specifies the data of a structure, then constructs its restriction 
 <!--en-->
 ## Carrier and relations
 
-In the [object language]{.term-ref #object-language}, `t ≐ u`{.Agda} and `t ∈̇ u`{.Agda} are [formulas]{.term-ref #object-formula}, not yet propositions that can be proved. To interpret them, choose a type `S` of objects and two relations on it. We write `𝒮` for the resulting structure and `x`, `y` for elements of its **carrier** `S`. The superscript `ˢ` marks the relations supplied by `𝒮`.
+In the [object language]{.term-ref #object-language}, joining two terms by [_≐_](FOL.Syntax.html#Formula._≐_){.Agda} or by [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} yields [formulas]{.term-ref #object-formula}, not yet propositions that can be proved. To interpret them, choose a type `S` of objects and two relations on it. We write `𝒮` for the resulting structure and `x`, `y` for elements of its **carrier** `S`. The superscript `ˢ` marks the relations supplied by `𝒮`.
 
 Why supply an equality relation instead of using Agda's path equality `x ≡ y`{.Agda}? The object-language equality sign needs an interpretation of its own. The field `x ≈ˢ y`{.Agda} can assign a truth value even when no path `x ≡ y`{.Agda} is given. At this stage the field is just a binary relation; we have not required the laws of equality or any compatibility with membership.
 <!--zh-->
 ## 载体与关系
 
-在[对象语言]{.term-ref #object-language}中，`t ≐ u`{.Agda} 与 `t ∈̇ u`{.Agda} 是[公式]{.term-ref #object-formula}，还不是可以证明的命题。要解释它们，先选定一个类型 `S`，用它的元素表示所讨论的对象，再在 `S` 上给出相等与成员关系。类型 `S` 称为结构的**载体**。我们把整个结构记作 `𝒮`，把载体中的元素记作 `x`、`y`；关系记号上的 `ˢ` 则表示该关系由 `𝒮` 提供。
+在[对象语言]{.term-ref #object-language}中，用 [_≐_](FOL.Syntax.html#Formula._≐_){.Agda} 或 [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} 连接两个词项，得到的是[公式]{.term-ref #object-formula}，还不是可以证明的命题。要解释它们，先选定一个类型 `S`，用它的元素表示所讨论的对象，再在 `S` 上给出相等与成员关系。类型 `S` 称为结构的**载体**。我们把整个结构记作 `𝒮`，把载体中的元素记作 `x`、`y`；关系记号上的 `ˢ` 则表示该关系由 `𝒮` 提供。
 
 为什么相等关系也要单独给出，而不直接采用 Agda 的路径相等 `x ≡ y`{.Agda}？因为[对象语言]{.term-ref #object-language}中的相等记号可以有自己的解释，不必预先等同于路径相等。结构中的 `x ≈ˢ y`{.Agda} 给出一个真值，并不要求先有一条路径 `x ≡ y`{.Agda}。在这个定义中，`≈ˢ`{.Agda} 只是一个二元关系：我们既不要求它满足相等关系的定律，也不要求它与成员关系相容。
 <!--ja-->
 ## 台と関係
 
-[対象言語]{.term-ref #object-language}の `t ≐ u`{.Agda} と `t ∈̇ u`{.Agda} は[論理式]{.term-ref #object-formula}であり、まだ証明できる命題ではない。その意味を定めるには、対象の型 `S` と、その上の二つの関係を選ぶ。得られる構造を `𝒮`、その**台** `S` の元を `x`、`y` と書く。上付きの `ˢ` は、関係が構造 `𝒮` から与えられることを示す。
+[対象言語]{.term-ref #object-language}で二つの項を [_≐_](FOL.Syntax.html#Formula._≐_){.Agda} や [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} で結んだものは[論理式]{.term-ref #object-formula}であり、まだ証明できる命題ではない。その意味を定めるには、対象の型 `S` と、その上の二つの関係を選ぶ。得られる構造を `𝒮`、その**台** `S` の元を `x`、`y` と書く。上付きの `ˢ` は、関係が構造 `𝒮` から与えられることを示す。
 
 等号の関係まで別に与え、Agda のパス等式 `x ≡ y`{.Agda} をそのまま使わないのはなぜか。[対象言語]{.term-ref #object-language}の等号には独自の解釈が必要だからである。パス `x ≡ y`{.Agda} が与えられていなくても、フィールド `x ≈ˢ y`{.Agda} は真理値を与えられる。この段階では単なる二項関係であり、等号の法則も、所属との整合性もまだ要求しない。
 <!--/-->
@@ -74,11 +74,11 @@ record ZFStructure (ℓ : Level) {ℓΩ : Level} (Ω : Type ℓΩ)
 ```
 
 <!--en-->
-The remaining fields give a truth value for each [ordered pair]{.term-ref #ordered-pair} of carrier elements. The value `x ∈ˢ y`{.Agda} belongs to `Ω`; `t ∈̇ u`{.Agda} from the previous chapter is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
+The remaining fields give a truth value for each [ordered pair]{.term-ref #ordered-pair} of carrier elements. The value `x ∈ˢ y`{.Agda} belongs to `Ω`; a formula built by [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} in the previous chapter is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
 <!--zh-->
-余下两个字段各自接收两个载体元素，并返回一个真值。因此，`x ∈ˢ y`{.Agda} 是 `Ω` 中的一个值，而上一章的 `t ∈̇ u`{.Agda} 只是一段语法。这个 `record`{.Agda} 只提供载体和关系，不规定[词项]{.term-ref #object-term}怎样指代载体元素，也不要求两种关系满足集合论公理。
+余下两个字段各自接收两个载体元素，并返回一个真值。因此，`x ∈ˢ y`{.Agda} 是 `Ω` 中的一个值，而上一章用 [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} 构成的公式只是一段语法。这个 `record`{.Agda} 只提供载体和关系，不规定[词项]{.term-ref #object-term}怎样指代载体元素，也不要求两种关系满足集合论公理。
 <!--ja-->
-残る二つのフィールドは、台の元の組ごとに真理値を与える。`x ∈ˢ y`{.Agda} の値は `Ω` に属するが、前章の `t ∈̇ u`{.Agda} はまだ構文にすぎない。このレコードは、[項]{.term-ref #object-term}が台の元をどう指すかも、二つの関係が集合論の公理を満たすかどうかも定めない。
+残る二つのフィールドは、台の元の組ごとに真理値を与える。`x ∈ˢ y`{.Agda} の値は `Ω` に属するが、前章で [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} から作る論理式はまだ構文にすぎない。このレコードは、[項]{.term-ref #object-term}が台の元をどう指すかも、二つの関係が集合論の公理を満たすかどうかも定めない。
 <!--/-->
 
 ```agda
@@ -154,11 +154,11 @@ Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to 
 ```
 
 <!--en-->
-Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃`{.Agda} and the universal quantifier `∀̃`{.Agda} of `Connectives`{.Agda}.
+Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃[ x ∶ S ] P`{.Agda} and the universal quantifier `∀̃[ x ∶ S ] P`{.Agda} of `Connectives`{.Agda}.
 <!--zh-->
-蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃`{.Agda} 与全称量词 `∀̃`{.Agda}。
+蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃[ x ∶ S ] P`{.Agda} 与全称量词 `∀̃[ x ∶ S ] P`{.Agda}。
 <!--ja-->
-含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃`{.Agda} と全称量化 `∀̃`{.Agda} である。
+含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} と全称量化 `∀̃[ x ∶ S ] P`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -252,7 +252,7 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 
 | notation | what it relates | what it gives |
 | --- | --- | --- |
-| `t ∈̇ u`{.Agda} | two [terms]{.term-ref #object-term} | a [formula]{.term-ref #object-formula}, with no truth value yet |
+| object-language membership | two [terms]{.term-ref #object-term} | a [formula]{.term-ref #object-formula}, with no truth value yet |
 | `x ∈ˢ y`{.Agda} | two carrier elements | a truth value in `Ω`{.Agda} |
 | `x ∈ᵗ y`{.Agda} | the same two elements | the underlying proof type of `x ∈ˢ y`{.Agda}, given by the truth-value object |
 | `x ∈ᶜ M`{.Agda} | an element and a class | the underlying proof type of `M x`{.Agda} |
@@ -262,7 +262,7 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 
 | 记号 | 两侧的对象 | 得到的结果 |
 | --- | --- | --- |
-| `t ∈̇ u`{.Agda} | 两个[词项]{.term-ref #object-term} | 尚未赋予真值的[公式]{.term-ref #object-formula} |
+| 对象语言的成员关系 | 两个[词项]{.term-ref #object-term} | 尚未赋予真值的[公式]{.term-ref #object-formula} |
 | `x ∈ˢ y`{.Agda} | 两个载体元素 | `Ω`{.Agda} 中的真值 |
 | `x ∈ᵗ y`{.Agda} | 同样的两个元素 | 由真值对象给出的 `x ∈ˢ y`{.Agda} 的[底层]{.gloss}证明类型 |
 | `x ∈ᶜ M`{.Agda} | 一个元素与一个类 | `M x`{.Agda} 的[底层]{.gloss}证明类型 |
@@ -272,7 +272,7 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 
 | 記法 | 関係するもの | 得られるもの |
 | --- | --- | --- |
-| `t ∈̇ u`{.Agda} | 二つの[項]{.term-ref #object-term} | まだ真理値を与えていない[論理式]{.term-ref #object-formula} |
+| 対象言語の所属 | 二つの[項]{.term-ref #object-term} | まだ真理値を与えていない[論理式]{.term-ref #object-formula} |
 | `x ∈ˢ y`{.Agda} | 二つの台の元 | `Ω`{.Agda} の真理値 |
 | `x ∈ᵗ y`{.Agda} | 同じ二つの元 | 真理値対象が与える、`x ∈ˢ y`{.Agda} の基礎となる証明の型 |
 | `x ∈ᶜ M`{.Agda} | 元とクラス | `M x`{.Agda} の基礎となる証明の型 |

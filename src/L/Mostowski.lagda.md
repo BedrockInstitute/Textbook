@@ -88,11 +88,11 @@ module Mostowski (A : Type ℓ) (_≺_ : A → A → Type ℓ)
 <div class="submodule-fold-content">
 
 <!--en-->
-The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at level `ℓ`{.Agda}: the recursion principle `Rec`{.Agda}, its computation law `RecLaw`{.Agda}, and the induction principle.
+The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at level `ℓ`{.Agda}: the recursion principle `W.Rec`{.Agda}, its computation law `W.RecLaw`{.Agda}, and the induction principle.
 <!--zh-->
-模块 `W`{.Agda} 汇集等级 `ℓ`{.Agda} 上 `_≺_`{.Agda} 的可及性概念：递归原理 `Rec`{.Agda}、它的计算律 `RecLaw`{.Agda}，以及归纳原理。
+模块 `W`{.Agda} 汇集等级 `ℓ`{.Agda} 上 `_≺_`{.Agda} 的可及性概念：递归原理 `W.Rec`{.Agda}、它的计算律 `W.RecLaw`{.Agda}，以及归纳原理。
 <!--ja-->
-モジュール `W`{.Agda} は、レベル `ℓ`{.Agda} での `_≺_`{.Agda} の到達可能性の概念、すなわち再帰の原理 `Rec`{.Agda}、その計算の法則 `RecLaw`{.Agda}、帰納の原理をまとめる。
+モジュール `W`{.Agda} は、レベル `ℓ`{.Agda} での `_≺_`{.Agda} の到達可能性の概念、すなわち再帰の原理 `W.Rec`{.Agda}、その計算の法則 `W.RecLaw`{.Agda}、帰納の原理をまとめる。
 <!--/-->
 
 ```agda
@@ -151,11 +151,11 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 ```
 
 <!--en-->
-**Proof** The computation law `rec-eq`{.Agda} says that `col p`{.Agda} is `colStep`{.Agda} applied to the recursive values at `access (wf p) z`{.Agda}, the accessibility evidence obtained from `wf p`{.Agda}.
+**Proof** The computation law `W.RecLaw.rec-eq`{.Agda} says that `col p`{.Agda} is `colStep`{.Agda} applied to the recursive values at `W.access (wf p) z`{.Agda}, the accessibility evidence obtained from `wf p`{.Agda}.
 <!--zh-->
-**证明** 计算律 `rec-eq`{.Agda} 说 `col p`{.Agda} 是 `colStep`{.Agda} 作用于递归在 `access (wf p) z`{.Agda} 处的值，这里的可及性证据是由 `wf p`{.Agda} 得到的。
+**证明** 计算律 `W.RecLaw.rec-eq`{.Agda} 说 `col p`{.Agda} 是 `colStep`{.Agda} 作用于递归在 `W.access (wf p) z`{.Agda} 处的值，这里的可及性证据是由 `wf p`{.Agda} 得到的。
 <!--ja-->
-**証明** 計算の法則 `rec-eq`{.Agda} は、`col p`{.Agda} が `colStep`{.Agda} を、`wf p`{.Agda} から得られる到達可能性の証拠 `access (wf p) z`{.Agda} での再帰の値に適用したものであると述べる。
+**証明** 計算の法則 `W.RecLaw.rec-eq`{.Agda} は、`col p`{.Agda} が `colStep`{.Agda} を、`wf p`{.Agda} から得られる到達可能性の証拠 `W.access (wf p) z`{.Agda} での再帰の値に適用したものであると述べる。
 <!--/-->
 
 ```agda
@@ -163,11 +163,11 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 ```
 
 <!--en-->
-That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} uses. Accessibility evidence is a proposition, by `isPropAcc♯`{.Agda}, so the two recursive values agree, and congruence under `sett`{.Agda} finishes the equation.
+That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} uses. Accessibility evidence is a proposition, by `W.isPropAcc♯`{.Agda}, so the two recursive values agree, and congruence under `sett`{.Agda} finishes the equation.
 <!--zh-->
-这份证据与 `col`{.Agda} 所用的证据 `wf (z .fst)`{.Agda} 不同。可及性证据是命题，由 `isPropAcc♯`{.Agda}，所以两个递归值一致，再在 `sett`{.Agda} 之下取同余，等式即告完成。
+这份证据与 `col`{.Agda} 所用的证据 `wf (z .fst)`{.Agda} 不同。可及性证据是命题，由 `W.isPropAcc♯`{.Agda}，所以两个递归值一致，再在 `sett`{.Agda} 之下取同余，等式即告完成。
 <!--ja-->
-その証拠は、`col`{.Agda} が使う証拠 `wf (z .fst)`{.Agda} とは異なる。到達可能性の証拠は `isPropAcc♯`{.Agda} により命題なので、二つの再帰の値は一致し、`sett`{.Agda} の下での合同で等式が終わる。
+その証拠は、`col`{.Agda} が使う証拠 `wf (z .fst)`{.Agda} とは異なる。到達可能性の証拠は `W.isPropAcc♯`{.Agda} により命題なので、二つの再帰の値は一致し、`sett`{.Agda} の下での合同で等式が終わる。
 <!--/-->
 
 ```agda
@@ -292,11 +292,11 @@ The elimination of the sheaf existential is legitimate because the target `isTra
 ```
 
 <!--en-->
-The second component proves that `col p`{.Agda} itself is transitive: given `y ∈ x`{.Agda} and `x ∈ col p`{.Agda}, show `y ∈ col p`{.Agda}. Here the hypothesis `≺-trans`{.Agda} is used. The goal `y ∈ col p`{.Agda} is a membership, hence a null proposition, so the sheaf existentials can be eliminated into it.
+The second component proves that `col p`{.Agda} itself is transitive: given `y ∈ᵗ x`{.Agda} and `x ∈ᵗ col p`{.Agda}, show `y ∈ᵗ col p`{.Agda}. Here the hypothesis `≺-trans`{.Agda} is used. The goal `y ∈ᵗ col p`{.Agda} is a membership, hence a null proposition, so the sheaf existentials can be eliminated into it.
 <!--zh-->
-第二个分量证明 `col p`{.Agda} 自身是传递的：给定 `y ∈ x`{.Agda} 和 `x ∈ col p`{.Agda}，要证 `y ∈ col p`{.Agda}。这里用到假设 `≺-trans`{.Agda}。目标 `y ∈ col p`{.Agda} 是成员关系，因而是零化命题，所以层化存在量化可以消去到其中。
+第二个分量证明 `col p`{.Agda} 自身是传递的：给定 `y ∈ᵗ x`{.Agda} 和 `x ∈ᵗ col p`{.Agda}，要证 `y ∈ᵗ col p`{.Agda}。这里用到假设 `≺-trans`{.Agda}。目标 `y ∈ᵗ col p`{.Agda} 是成员关系，因而是零化命题，所以层化存在量化可以消去到其中。
 <!--ja-->
-第二の成分は、`col p`{.Agda} 自身が推移的であることを示す。`y ∈ x`{.Agda} と `x ∈ col p`{.Agda} が与えられたとき、`y ∈ col p`{.Agda} を示す。ここで仮定 `≺-trans`{.Agda} が使われる。目標 `y ∈ col p`{.Agda} は帰属であり零化命題なので、層化存在量化をその中へ除去できる。
+第二の成分は、`col p`{.Agda} 自身が推移的であることを示す。`y ∈ᵗ x`{.Agda} と `x ∈ᵗ col p`{.Agda} が与えられたとき、`y ∈ᵗ col p`{.Agda} を示す。ここで仮定 `≺-trans`{.Agda} が使われる。目標 `y ∈ᵗ col p`{.Agda} は帰属であり零化命題なので、層化存在量化をその中へ除去できる。
 <!--/-->
 
 ```agda
@@ -304,11 +304,11 @@ The second component proves that `col p`{.Agda} itself is transitive: given `y �
 ```
 
 <!--en-->
-First, `col-out p x`{.Agda} peels `x ∈ col p`{.Agda} into a predecessor `r ≺ p`{.Agda} with `col r ≡ x`{.Agda}, in the sense of the sheaf existential.
+First, `col-out p x`{.Agda} peels `x ∈ᵗ col p`{.Agda} into a predecessor `r ≺ p`{.Agda} with `col r ≡ x`{.Agda}, in the sense of the sheaf existential.
 <!--zh-->
-首先，`col-out p x`{.Agda} 把 `x ∈ col p`{.Agda} 剥成一个前驱 `r ≺ p`{.Agda} 以及 `col r ≡ x`{.Agda}，这是层化存在量化意义下的。
+首先，`col-out p x`{.Agda} 把 `x ∈ᵗ col p`{.Agda} 剥成一个前驱 `r ≺ p`{.Agda} 以及 `col r ≡ x`{.Agda}，这是层化存在量化意义下的。
 <!--ja-->
-まず `col-out p x`{.Agda} が `x ∈ col p`{.Agda} を、前者 `r ≺ p`{.Agda} と `col r ≡ x`{.Agda} に、層化存在量化の意味で剥がす。
+まず `col-out p x`{.Agda} が `x ∈ᵗ col p`{.Agda} を、前者 `r ≺ p`{.Agda} と `col r ≡ x`{.Agda} に、層化存在量化の意味で剥がす。
 <!--/-->
 
 ```agda
@@ -329,11 +329,11 @@ The helper `outer`{.Agda} handles such a predecessor.
 ```
 
 <!--en-->
-The equation transports the hypothesis `y ∈ x`{.Agda} into `y ∈ col r`{.Agda}. Then `col-out r y`{.Agda} gives, again in the sense of the sheaf existential, a predecessor of `r`{.Agda}, which the helper `inner`{.Agda} below handles.
+The equation transports the hypothesis `y ∈ᵗ x`{.Agda} into `y ∈ᵗ col r`{.Agda}. Then `col-out r y`{.Agda} gives, again in the sense of the sheaf existential, a predecessor of `r`{.Agda}, which the helper `inner`{.Agda} below handles.
 <!--zh-->
-等式把假设 `y ∈ x`{.Agda} 传输为 `y ∈ col r`{.Agda}。然后 `col-out r y`{.Agda} 同样在层化存在量化的意义下给出 `r`{.Agda} 的一个前驱，下面的辅助函数 `inner`{.Agda} 处理它。
+等式把假设 `y ∈ᵗ x`{.Agda} 传输为 `y ∈ᵗ col r`{.Agda}。然后 `col-out r y`{.Agda} 同样在层化存在量化的意义下给出 `r`{.Agda} 的一个前驱，下面的辅助函数 `inner`{.Agda} 处理它。
 <!--ja-->
-等式が仮定 `y ∈ x`{.Agda} を `y ∈ col r`{.Agda} に輸送する。そのうえで `col-out r y`{.Agda} が、ここでも層化存在量化の意味で、`r`{.Agda} の前者を与え、これを以下の補助関数 `inner`{.Agda} が扱う。
+等式が仮定 `y ∈ᵗ x`{.Agda} を `y ∈ᵗ col r`{.Agda} に輸送する。そのうえで `col-out r y`{.Agda} が、ここでも層化存在量化の意味で、`r`{.Agda} の前者を与え、これを以下の補助関数 `inner`{.Agda} が扱う。
 <!--/-->
 
 ```agda
@@ -356,11 +356,11 @@ The helper `inner`{.Agda} receives a predecessor `s ≺ r`{.Agda} with `col s �
 ```
 
 <!--en-->
-Now the chain closes. Transitivity of the relation composes `s ≺ r`{.Agda} with `r ≺ p`{.Agda} to give `s ≺ p`{.Agda}, and `col-in p s`{.Agda} promotes `col s`{.Agda} to a member of `col p`{.Agda}. Transport along the equation `e2`{.Agda} replaces `col s`{.Agda} by `y`{.Agda}, which delivers `y ∈ col p`{.Agda}.
+Now the chain closes. Transitivity of the relation composes `s ≺ r`{.Agda} with `r ≺ p`{.Agda} to give `s ≺ p`{.Agda}, and `col-in p s`{.Agda} promotes `col s`{.Agda} to a member of `col p`{.Agda}. Transport along the equation `e2`{.Agda} replaces `col s`{.Agda} by `y`{.Agda}, which delivers `y ∈ᵗ col p`{.Agda}.
 <!--zh-->
-现在链闭合了。关系的传递性把 `s ≺ r`{.Agda} 与 `r ≺ p`{.Agda} 复合为 `s ≺ p`{.Agda}，`col-in p s`{.Agda} 把 `col s`{.Agda} 提升为 `col p`{.Agda} 的成员。沿等式 `e2`{.Agda} 传输，把 `col s`{.Agda} 换成 `y`{.Agda}，就得到 `y ∈ col p`{.Agda}。
+现在链闭合了。关系的传递性把 `s ≺ r`{.Agda} 与 `r ≺ p`{.Agda} 复合为 `s ≺ p`{.Agda}，`col-in p s`{.Agda} 把 `col s`{.Agda} 提升为 `col p`{.Agda} 的成员。沿等式 `e2`{.Agda} 传输，把 `col s`{.Agda} 换成 `y`{.Agda}，就得到 `y ∈ᵗ col p`{.Agda}。
 <!--ja-->
-これで鎖が閉じる。関係の推移性が `s ≺ r`{.Agda} と `r ≺ p`{.Agda} を合成して `s ≺ p`{.Agda} を与え、`col-in p s`{.Agda} が `col s`{.Agda} を `col p`{.Agda} の要素に引き上げる。等式 `e2`{.Agda} に沿った輸送が `col s`{.Agda} を `y`{.Agda} に取り替え、`y ∈ col p`{.Agda} が得られる。
+これで鎖が閉じる。関係の推移性が `s ≺ r`{.Agda} と `r ≺ p`{.Agda} を合成して `s ≺ p`{.Agda} を与え、`col-in p s`{.Agda} が `col s`{.Agda} を `col p`{.Agda} の要素に引き上げる。等式 `e2`{.Agda} に沿った輸送が `col s`{.Agda} を `y`{.Agda} に取り替え、`y ∈ᵗ col p`{.Agda} が得られる。
 <!--/-->
 
 ```agda

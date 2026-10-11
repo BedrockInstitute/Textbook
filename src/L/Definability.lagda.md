@@ -140,11 +140,11 @@ module DefOf (A : S) where
 ```
 
 <!--en-->
-We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structure `𝒮M`{.Agda}, with the truth values `sheafTruth SM`{.Agda}. The module `At`{.Agda} fixes the constant interpretation `ι`{.Agda}. We rename its satisfaction relation to `_⊨ᵐ_`{.Agda} and its evaluation of terms to `⟦_⟧ᵐ`{.Agda}, and we export them. From here on, satisfaction means this relation, with the quantifiers confined to the members of `A`{.Agda}.
+We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structure `𝒮M`{.Agda}, with the truth values `sheafTruth SM`{.Agda}. The module `SemanticsM.At`{.Agda} fixes the constant interpretation `ι`{.Agda}. We rename its satisfaction relation to `_⊨ᵐ_`{.Agda} and its evaluation of terms to `⟦_⟧ᵐ`{.Agda}, and we export them. From here on, satisfaction means this relation, with the quantifiers confined to the members of `A`{.Agda}.
 <!--zh-->
-我们在结构 `𝒮M`{.Agda} 中解释以 `⟪ A ⟫`{.Agda} 的成员为常元的公式，真值取 `sheafTruth SM`{.Agda}。模块 `At`{.Agda} 固定常元解释 `ι`{.Agda}。我们把它的满足关系改名为 `_⊨ᵐ_`{.Agda}，把词项求值改名为 `⟦_⟧ᵐ`{.Agda}，并将它们导出。从这里起，满足关系一律指这个关系，量词只限于 `A`{.Agda} 的成员。
+我们在结构 `𝒮M`{.Agda} 中解释以 `⟪ A ⟫`{.Agda} 的成员为常元的公式，真值取 `sheafTruth SM`{.Agda}。模块 `SemanticsM.At`{.Agda} 固定常元解释 `ι`{.Agda}。我们把它的满足关系改名为 `_⊨ᵐ_`{.Agda}，把词项求值改名为 `⟦_⟧ᵐ`{.Agda}，并将它们导出。从这里起，满足关系一律指这个关系，量词只限于 `A`{.Agda} 的成员。
 <!--ja-->
-`⟪ A ⟫`{.Agda} の成員を定数とする論理式を、構造 `𝒮M`{.Agda} の中で、真理値 `sheafTruth SM`{.Agda} によって解釈する。モジュール `At`{.Agda} は定数解釈 `ι`{.Agda} を固定する。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と改名して公開する。以降、充足とはこの関係を指し、量化子は `A`{.Agda} の成員に限られる。
+`⟪ A ⟫`{.Agda} の成員を定数とする論理式を、構造 `𝒮M`{.Agda} の中で、真理値 `sheafTruth SM`{.Agda} によって解釈する。モジュール `SemanticsM.At`{.Agda} は定数解釈 `ι`{.Agda} を固定する。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と改名して公開する。以降、充足とはこの関係を指し、量化子は `A`{.Agda} の成員に限られる。
 <!--/-->
 
 ```agda

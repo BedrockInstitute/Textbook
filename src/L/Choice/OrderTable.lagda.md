@@ -920,15 +920,15 @@ If `z`{.Agda} is related, then `bound`{.Agda} places it in the container, and th
 <!--en-->
 ## The relation at each ordinal
 
-The table construction asks for a step formula, its two readings, uniqueness of the recorded set, and its existence below a good table. We have all of them: `StepAt`{.Agda} with `step-rel`{.Agda} and `step-table`{.Agda}, uniqueness by `rel-unique`{.Agda}, and existence by `relAt`{.Agda}. The module `Build`{.Agda} of the table construction, applied to them, builds by recursion along the ordinals a table at every constructible ordinal.
+The table construction asks for a step formula, its two readings, uniqueness of the recorded set, and its existence below a good table. We have all of them: `StepAt`{.Agda} with `step-rel`{.Agda} and `step-table`{.Agda}, uniqueness by `rel-unique`{.Agda}, and existence by `relAt`{.Agda}. The module `Table.Build`{.Agda} of the table construction, applied to them, builds by recursion along the ordinals a table at every constructible ordinal.
 <!--zh-->
 ## 每个序数处的关系
 
-表的构造要求一条步进公式、它的两种读法、被记录集合的唯一性，以及在好的表之下的存在性。这些我们都有：`StepAt`{.Agda} 及其读法 `step-rel`{.Agda} 与 `step-table`{.Agda}，唯一性由 `rel-unique`{.Agda} 给出，存在性由 `relAt`{.Agda} 给出。表的构造的模块 `Build`{.Agda} 应用于它们，便沿序数递归地在每个可构造序数处建出一张表。
+表的构造要求一条步进公式、它的两种读法、被记录集合的唯一性，以及在好的表之下的存在性。这些我们都有：`StepAt`{.Agda} 及其读法 `step-rel`{.Agda} 与 `step-table`{.Agda}，唯一性由 `rel-unique`{.Agda} 给出，存在性由 `relAt`{.Agda} 给出。表的构造的模块 `Table.Build`{.Agda} 应用于它们，便沿序数递归地在每个可构造序数处建出一张表。
 <!--ja-->
 ## 各順序数での関係
 
-表の構成が求めるのは、ステップの論理式、その二つの読み、記録される集合の一意性、そして良い表の下での存在である。これらはすべて揃っている。`StepAt`{.Agda} とその読み `step-rel`{.Agda}、`step-table`{.Agda}、一意性は `rel-unique`{.Agda}、存在は `relAt`{.Agda} である。表の構成のモジュール `Build`{.Agda} をこれらに適用すると、順序数に沿った再帰によって、各構成可能順序数での表が作られる。
+表の構成が求めるのは、ステップの論理式、その二つの読み、記録される集合の一意性、そして良い表の下での存在である。これらはすべて揃っている。`StepAt`{.Agda} とその読み `step-rel`{.Agda}、`step-table`{.Agda}、一意性は `rel-unique`{.Agda}、存在は `relAt`{.Agda} である。表の構成のモジュール `Table.Build`{.Agda} をこれらに適用すると、順序数に沿った再帰によって、各構成可能順序数での表が作られる。
 <!--/-->
 
 ```agda

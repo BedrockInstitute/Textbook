@@ -213,11 +213,11 @@ Replacement applied to the recursion `R`{.Agda} collects the ordered pairs of an
 ```
 
 <!--en-->
-**Lemma** (`ran`{.Agda}) The fourth clause of the eventual code is containment in the codomain: every value that occurs in the graph belongs to `cod`{.Agda}. Given a graph entry `pr (x .fst) (y .fst)`{.Agda} in `F`{.Agda}, the lemma `pair-out`{.Agda} yields `m : x ∈ dom`{.Agda} and an equation of `y`{.Agda} with `fn x m`{.Agda}. The field `into x m`{.Agda} puts `fn x m`{.Agda} in `cod`{.Agda}, and the transport must follow the reversed equation, from the chosen value back to `y`{.Agda}. This proves only that the image lies in the codomain, not that every element of the codomain occurs.
+**Lemma** (`ran`{.Agda}) The fourth clause of the eventual code is containment in the codomain: every value that occurs in the graph belongs to `cod`{.Agda}. Given a graph entry `pr (x .fst) (y .fst)`{.Agda} in `F`{.Agda}, the lemma `pair-out`{.Agda} yields `m : x .fst ∈ᵗ dom .fst`{.Agda} and an equation of `y`{.Agda} with `fn x m`{.Agda}. The field `into x m`{.Agda} puts `fn x m`{.Agda} in `cod`{.Agda}, and the transport must follow the reversed equation, from the chosen value back to `y`{.Agda}. This proves only that the image lies in the codomain, not that every element of the codomain occurs.
 <!--zh-->
-**引理** (`ran`{.Agda}) 最终编码的第四个条款是余域包含：图中出现的每个取值都属于 `cod`{.Agda}。给定 `F`{.Agda} 中的图条目 `pr (x .fst) (y .fst)`{.Agda}，引理 `pair-out`{.Agda} 给出 `m : x ∈ dom`{.Agda} 以及 `y`{.Agda} 与 `fn x m`{.Agda} 的等式。字段 `into x m`{.Agda} 把 `fn x m`{.Agda} 放入 `cod`{.Agda}，而传输必须沿反转后的等式，从被选出的取值回到 `y`{.Agda}。这只证明像落在余域之内，并不说余域的每个元素都出现。
+**引理** (`ran`{.Agda}) 最终编码的第四个条款是余域包含：图中出现的每个取值都属于 `cod`{.Agda}。给定 `F`{.Agda} 中的图条目 `pr (x .fst) (y .fst)`{.Agda}，引理 `pair-out`{.Agda} 给出 `m : x .fst ∈ᵗ dom .fst`{.Agda} 以及 `y`{.Agda} 与 `fn x m`{.Agda} 的等式。字段 `into x m`{.Agda} 把 `fn x m`{.Agda} 放入 `cod`{.Agda}，而传输必须沿反转后的等式，从被选出的取值回到 `y`{.Agda}。这只证明像落在余域之内，并不说余域的每个元素都出现。
 <!--ja-->
-**補題** (`ran`{.Agda}) 最終的な符号の第四の条項は余域への包含、すなわちグラフに現れるすべての値が `cod`{.Agda} に属することである。`F`{.Agda} のグラフの項目 `pr (x .fst) (y .fst)`{.Agda} が与えられたとき、補題 `pair-out`{.Agda} は `m : x ∈ dom`{.Agda} と、`y`{.Agda} が `fn x m`{.Agda} に等しいという等式を与える。フィールド `into x m`{.Agda} が `fn x m`{.Agda} を `cod`{.Agda} に入れ、輸送は逆にした等式に沿って、選ばれた値から `y`{.Agda} へ戻らなければならない。これが示すのは像が余域に含まれることだけであり、余域のすべての要素が現れるとは述べない。
+**補題** (`ran`{.Agda}) 最終的な符号の第四の条項は余域への包含、すなわちグラフに現れるすべての値が `cod`{.Agda} に属することである。`F`{.Agda} のグラフの項目 `pr (x .fst) (y .fst)`{.Agda} が与えられたとき、補題 `pair-out`{.Agda} は `m : x .fst ∈ᵗ dom .fst`{.Agda} と、`y`{.Agda} が `fn x m`{.Agda} に等しいという等式を与える。フィールド `into x m`{.Agda} が `fn x m`{.Agda} を `cod`{.Agda} に入れ、輸送は逆にした等式に沿って、選ばれた値から `y`{.Agda} へ戻らなければならない。これが示すのは像が余域に含まれることだけであり、余域のすべての要素が現れるとは述べない。
 <!--/-->
 
 ```agda

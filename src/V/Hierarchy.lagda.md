@@ -603,11 +603,11 @@ foundationV : W.WellFounded♯
 ```
 
 <!--en-->
-**Proof** Accessibility is a proposition (`isPropAcc♯`{.Agda}), so `elimProp`{.Agda} applies, with one case for presented sets and one for glued sets.
+**Proof** Accessibility is a proposition (`W.isPropAcc♯`{.Agda}), so `elimProp`{.Agda} applies, with one case for presented sets and one for glued sets.
 <!--zh-->
-**证明** 可及性是命题 (`isPropAcc♯`{.Agda})，所以 `elimProp`{.Agda} 适用，呈现集合与粘合集合各有一种情形。
+**证明** 可及性是命题 (`W.isPropAcc♯`{.Agda})，所以 `elimProp`{.Agda} 适用，呈现集合与粘合集合各有一种情形。
 <!--ja-->
-**証明** 到達可能性は命題 (`isPropAcc♯`{.Agda}) なので `elimProp`{.Agda} が使え、提示された集合と貼り合わせた集合に一つずつ場合がある。
+**証明** 到達可能性は命題 (`W.isPropAcc♯`{.Agda}) なので `elimProp`{.Agda} が使え、提示された集合と貼り合わせた集合に一つずつ場合がある。
 <!--/-->
 
 ```agda
@@ -616,11 +616,11 @@ foundationV = elimProp (λ x → W.isPropAcc♯) settCase glueCase
 ```
 
 <!--en-->
-A set `sett X ix`{.Agda} is accessible when all its members are. A member `y`{.Agda} is, in the sense of the sheaf existential, a value `ix a`{.Agda} of the family. Accessibility of `y`{.Agda} is a null proposition (`nullAcc♯`{.Agda}), so `rec♯`{.Agda} lets us assume an actual index and use the induction hypothesis at `ix a`{.Agda}, transported along the path to `y`{.Agda}.
+A set `sett X ix`{.Agda} is accessible when all its members are. A member `y`{.Agda} is, in the sense of the sheaf existential, a value `ix a`{.Agda} of the family. Accessibility of `y`{.Agda} is a null proposition (`W.nullAcc♯`{.Agda}), so `rec♯`{.Agda} lets us assume an actual index and use the induction hypothesis at `ix a`{.Agda}, transported along the path to `y`{.Agda}.
 <!--zh-->
-集合 `sett X ix`{.Agda} 当它的所有元素都可及时是可及的。一个元素 `y`{.Agda} 在层化存在量化的意义下是该族的某个取值 `ix a`{.Agda}。`y`{.Agda} 的可及性是零化命题 (`nullAcc♯`{.Agda})，所以 `rec♯`{.Agda} 允许我们假设有一个实际的指标，并在 `ix a`{.Agda} 处使用归纳假设，再沿通往 `y`{.Agda} 的路径传输。
+集合 `sett X ix`{.Agda} 当它的所有元素都可及时是可及的。一个元素 `y`{.Agda} 在层化存在量化的意义下是该族的某个取值 `ix a`{.Agda}。`y`{.Agda} 的可及性是零化命题 (`W.nullAcc♯`{.Agda})，所以 `rec♯`{.Agda} 允许我们假设有一个实际的指标，并在 `ix a`{.Agda} 处使用归纳假设，再沿通往 `y`{.Agda} 的路径传输。
 <!--ja-->
-集合 `sett X ix`{.Agda} は、そのすべての要素が到達可能であるとき到達可能である。要素 `y`{.Agda} は、層化存在量化の意味で、族の値 `ix a`{.Agda} である。`y`{.Agda} の到達可能性は零化命題 (`nullAcc♯`{.Agda}) なので、`rec♯`{.Agda} により実際の添字を仮定して、`ix a`{.Agda} での帰納法の仮定を `y`{.Agda} への経路に沿って輸送して使える。
+集合 `sett X ix`{.Agda} は、そのすべての要素が到達可能であるとき到達可能である。要素 `y`{.Agda} は、層化存在量化の意味で、族の値 `ix a`{.Agda} である。`y`{.Agda} の到達可能性は零化命題 (`W.nullAcc♯`{.Agda}) なので、`rec♯`{.Agda} により実際の添字を仮定して、`ix a`{.Agda} での帰納法の仮定を `y`{.Agda} への経路に沿って輸送して使える。
 <!--/-->
 
 ```agda
@@ -687,11 +687,11 @@ The recursor of the accessibility module is instantiated at this family, under t
 ```
 
 <!--en-->
-**Lemma** (`∈-rec-eq`{.Agda}) The recursion equation: the value at `x`{.Agda} is the step applied to the values at the members of `x`{.Agda}. The law of the recursor is stated for the accessibility proof `foundationV x`{.Agda}, and its recursive calls are made at the proofs `access (foundationV x) y r`{.Agda}. These equal `foundationV y`{.Agda}, because accessibility is a proposition (`isPropAcc♯`{.Agda}).
+**Lemma** (`∈-rec-eq`{.Agda}) The recursion equation: the value at `x`{.Agda} is the step applied to the values at the members of `x`{.Agda}. The law of the recursor is stated for the accessibility proof `foundationV x`{.Agda}, and its recursive calls are made at the proofs `W.access (foundationV x) y r`{.Agda}. These equal `foundationV y`{.Agda}, because accessibility is a proposition (`W.isPropAcc♯`{.Agda}).
 <!--zh-->
-**引理** (`∈-rec-eq`{.Agda}) 递归方程：`x`{.Agda} 处的值是步作用于 `x`{.Agda} 的各元素处的值。递归子的定律是对可及性证明 `foundationV x`{.Agda} 陈述的，它的递归调用是在证明 `access (foundationV x) y r`{.Agda} 处进行的。这些证明等于 `foundationV y`{.Agda}，因为可及性是命题 (`isPropAcc♯`{.Agda})。
+**引理** (`∈-rec-eq`{.Agda}) 递归方程：`x`{.Agda} 处的值是步作用于 `x`{.Agda} 的各元素处的值。递归子的定律是对可及性证明 `foundationV x`{.Agda} 陈述的，它的递归调用是在证明 `W.access (foundationV x) y r`{.Agda} 处进行的。这些证明等于 `foundationV y`{.Agda}，因为可及性是命题 (`W.isPropAcc♯`{.Agda})。
 <!--ja-->
-**補題** (`∈-rec-eq`{.Agda}) 再帰の等式。`x`{.Agda} での値は、`x`{.Agda} の要素での値に段を適用したものである。再帰子の法則は到達可能性の証明 `foundationV x`{.Agda} について述べられ、その再帰呼び出しは証明 `access (foundationV x) y r`{.Agda} のもとで行われる。到達可能性は命題 (`isPropAcc♯`{.Agda}) なので、これらは `foundationV y`{.Agda} に等しい。
+**補題** (`∈-rec-eq`{.Agda}) 再帰の等式。`x`{.Agda} での値は、`x`{.Agda} の要素での値に段を適用したものである。再帰子の法則は到達可能性の証明 `foundationV x`{.Agda} について述べられ、その再帰呼び出しは証明 `W.access (foundationV x) y r`{.Agda} のもとで行われる。到達可能性は命題 (`W.isPropAcc♯`{.Agda}) なので、これらは `foundationV y`{.Agda} に等しい。
 <!--/-->
 
 ```agda

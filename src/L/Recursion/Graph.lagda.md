@@ -205,11 +205,11 @@ module Graph (R₀ : Recursion) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The module `Of`{.Agda} exposes the data of a recursion together with its value function `val`{.Agda}, which takes the centre of the contractible type of values. We rename it `fn`{.Agda}. For an input `x`{.Agda} and a proof `m`{.Agda} that `x`{.Agda} lies in the domain, `fn x m`{.Agda} is the value of the recursion at `x`{.Agda}.
+The module `Of`{.Agda} exposes the data of a recursion together with its value function `Of.val`{.Agda}, which takes the centre of the contractible type of values. We rename it `fn`{.Agda}. For an input `x`{.Agda} and a proof `m`{.Agda} that `x`{.Agda} lies in the domain, `fn x m`{.Agda} is the value of the recursion at `x`{.Agda}.
 <!--zh-->
-模块 `Of`{.Agda} 暴露递归的数据，以及它的取值函数 `val`{.Agda}，后者取值的可缩类型的中心。我们把它改名为 `fn`{.Agda}。对输入 `x`{.Agda} 和 `x`{.Agda} 属于定义域的证明 `m`{.Agda}，`fn x m`{.Agda} 就是递归在 `x`{.Agda} 处的取值。
+模块 `Of`{.Agda} 暴露递归的数据，以及它的取值函数 `Of.val`{.Agda}，后者取值的可缩类型的中心。我们把它改名为 `fn`{.Agda}。对输入 `x`{.Agda} 和 `x`{.Agda} 属于定义域的证明 `m`{.Agda}，`fn x m`{.Agda} 就是递归在 `x`{.Agda} 处的取值。
 <!--ja-->
-モジュール `Of`{.Agda} は再帰のデータと、値の可縮型の中心を取る値の関数 `val`{.Agda} を公開する。これを `fn`{.Agda} と改名する。入力 `x`{.Agda} と、`x`{.Agda} が定義域に属することの証明 `m`{.Agda} に対して、`fn x m`{.Agda} は再帰の `x`{.Agda} での値である。
+モジュール `Of`{.Agda} は再帰のデータと、値の可縮型の中心を取る値の関数 `Of.val`{.Agda} を公開する。これを `fn`{.Agda} と改名する。入力 `x`{.Agda} と、`x`{.Agda} が定義域に属することの証明 `m`{.Agda} に対して、`fn x m`{.Agda} は再帰の `x`{.Agda} での値である。
 <!--/-->
 
 ```agda

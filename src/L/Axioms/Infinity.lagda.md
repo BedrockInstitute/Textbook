@@ -136,11 +136,11 @@ isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL
 ```
 
 <!--en-->
-**Proof** Forward, a member `h`{.Agda} of `ω`{.Agda} is unfolded by `ω→`{.Agda} into a number `n`{.Agda} with `x`{.Agda} equal to `# n`{.Agda} in the hierarchy. Composing this equation with the reverse of `numeralL-fst`{.Agda} identifies `x`{.Agda} with `numeralL n`{.Agda}, and `map♯`{.Agda} applies this under the sheaf existential, after lifting `n`{.Agda}. Backward, a number `n`{.Agda} with `x`{.Agda} equal to `numeralL n`{.Agda} gives, by `numeralL-fst`{.Agda}, an equation of `x`{.Agda} with `# n`{.Agda}, and `ω←`{.Agda} turns it into membership in `ω`{.Agda}.
+**Proof** Forward, a member `h`{.Agda} of `ω`{.Agda} is unfolded by `ω→`{.Agda} into a number `n`{.Agda} with `x`{.Agda} equal to the numeral of `n`{.Agda} in the hierarchy. Composing this equation with the reverse of `numeralL-fst`{.Agda} identifies `x`{.Agda} with `numeralL n`{.Agda}, and `map♯`{.Agda} applies this under the sheaf existential, after lifting `n`{.Agda}. Backward, a number `n`{.Agda} with `x`{.Agda} equal to `numeralL n`{.Agda} gives, by `numeralL-fst`{.Agda}, an equation of `x`{.Agda} with the numeral of `n`{.Agda}, and `ω←`{.Agda} turns it into membership in `ω`{.Agda}.
 <!--zh-->
-**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在[层级]{.term-ref #hierarchy}中等于 `# n`{.Agda}。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `# n`{.Agda} 的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
+**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在[层级]{.term-ref #hierarchy}中等于 `n`{.Agda} 的数码。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `n`{.Agda} 的数码之间的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
 <!--ja-->
-**証明** 順方向では、`ω`{.Agda} の成員 `h`{.Agda} を `ω→`{.Agda} で展開すると、階層で `x`{.Agda} が `# n`{.Agda} に等しい数 `n`{.Agda} が得られる。この等式に `numeralL-fst`{.Agda} の逆を合成すると `x`{.Agda} が `numeralL n`{.Agda} と同一視され、`map♯`{.Agda} が、`n`{.Agda} を持ち上げたうえで、この操作を層化存在量化の下に適用する。逆方向では、`x`{.Agda} が `numeralL n`{.Agda} に等しい数 `n`{.Agda} から、`numeralL-fst`{.Agda} により `x`{.Agda} と `# n`{.Agda} の等式が得られ、`ω←`{.Agda} がそれを `ω`{.Agda} への所属に変える。
+**証明** 順方向では、`ω`{.Agda} の成員 `h`{.Agda} を `ω→`{.Agda} で展開すると、階層で `x`{.Agda} が `n`{.Agda} の数項に等しいような数 `n`{.Agda} が得られる。この等式に `numeralL-fst`{.Agda} の逆を合成すると `x`{.Agda} が `numeralL n`{.Agda} と同一視され、`map♯`{.Agda} が、`n`{.Agda} を持ち上げたうえで、この操作を層化存在量化の下に適用する。逆方向では、`x`{.Agda} が `numeralL n`{.Agda} に等しい数 `n`{.Agda} から、`numeralL-fst`{.Agda} により `x`{.Agda} と `n`{.Agda} の数項の等式が得られ、`ω←`{.Agda} がそれを `ω`{.Agda} への所属に変える。
 <!--/-->
 
 ```agda

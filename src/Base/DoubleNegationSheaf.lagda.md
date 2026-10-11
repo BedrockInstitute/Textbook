@@ -38,15 +38,15 @@ The foundation of this book does not assume excluded middle, so a proposition ca
 <!--en-->
 ## [Irrefutable propositions]{.term-intro #irrefutable-proposition}
 
-**Definition** (`isIrrefutable`{.Agda}) We call `P : hProp ℓ`{.Agda} irrefutable when its double negation `¬ ¬ P`{.Agda} holds. An irrefutable proposition need not be provable; it only excludes every refutation. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type `NonEmpty`{.Agda}. The name irrefutable says that the proposition admits no refutation. Topos theory calls such a proposition ¬¬-dense, after the topological reading in which a dense subset meets every nonempty open set.</aside>.
+**Definition** (`isIrrefutable`{.Agda}) We call `P : hProp ℓ`{.Agda} irrefutable when its double negation `¬ ¬ P`{.Agda} holds. An irrefutable proposition need not be provable; it only excludes every refutation. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}. The name irrefutable says that the proposition admits no refutation. Topos theory calls such a proposition ¬¬-dense, after the topological reading in which a dense subset meets every nonempty open set.</aside>.
 <!--zh-->
 ## [不可反驳命题]{.term-intro #irrefutable-proposition}
 
-**定义** (`isIrrefutable`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是不可反驳的。不可反驳命题不一定可证，它只排除了一切反驳。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 `NonEmpty`{.Agda}。「不可反驳」一名说的是这个命题不容许任何反驳。拓扑斯理论称这样的命题为 ¬¬-稠密的，这一名称来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
+**定义** (`isIrrefutable`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是不可反驳的。不可反驳命题不一定可证，它只排除了一切反驳。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}。「不可反驳」一名说的是这个命题不容许任何反驳。拓扑斯理论称这样的命题为 ¬¬-稠密的，这一名称来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
 <!--ja-->
 ## [反論不能な命題]{.term-intro #irrefutable-proposition}
 
-**定義** (`isIrrefutable`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は反論不能であるという。反論不能な命題は証明可能とは限らず、あらゆる反駁を排除するだけである。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を `NonEmpty`{.Agda} と呼ぶ。「反論不能」という名前は、その命題がいかなる反駁も許さないことをいう。トポス理論では、このような命題を ¬¬-稠密という。「稠密」という呼び方は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
+**定義** (`isIrrefutable`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は反論不能であるという。反論不能な命題は証明可能とは限らず、あらゆる反駁を排除するだけである。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda} と呼ぶ。「反論不能」という名前は、その命題がいかなる反駁も許さないことをいう。トポス理論では、このような命題を ¬¬-稠密という。「稠密」という呼び方は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
 <!--/-->
 
 ```agda
@@ -95,17 +95,17 @@ isPropIsNull ℓ₀ Q = isPropΠ3 λ _ _ _ → ⟨ Q ⟩isProp
 ```
 
 <!--en-->
-**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. Throughout the book, the superscript `♯`{.Agda} after a name marks a [sheafified]{.term-intro #sheafified} notion, one that belongs to the side of null propositions and [sheaves]{.term-ref #sheaf}.
+**Construction** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) The null propositions form a type, and each has an underlying type. Throughout the book, the superscript ♯ after a name marks a [sheafified]{.term-intro #sheafified} notion, one that belongs to the side of null propositions and [sheaves]{.term-ref #sheaf}.
 
 - `hProp♯`{.Agda} The type `hProp♯ ℓ₀ ℓ`{.Agda} pairs a proposition at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is null for `ℓ₀`{.Agda}.
 - `⟨_⟩♯`{.Agda} The type `⟨ A ⟩♯`{.Agda} is the underlying type of the proposition in `A`{.Agda}. Its argument is written as the unfolded pair type, from which Agda can read off both levels; from `hProp♯ ℓ₀ ℓ`{.Agda} alone it could not recover `ℓ`{.Agda} inside `ℓ-max ℓ₀ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 `♯`{.Agda} 在全书中标记[层化]{.term-intro #sheafified}的概念，即属于零化命题与[层]{.term-ref #sheaf}这一侧的概念。
+**构造** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命题构成一个类型，每个零化命题都有底层类型。名字后的上标 ♯ 在全书中标记[层化]{.term-intro #sheafified}的概念，即属于零化命题与[层]{.term-ref #sheaf}这一侧的概念。
 
 - `hProp♯`{.Agda} 类型 `hProp♯ ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的命题与「它相对于 `ℓ₀`{.Agda} 是零化命题」的证明配成一对。
 - `⟨_⟩♯`{.Agda} 类型 `⟨ A ⟩♯`{.Agda} 是 `A`{.Agda} 中命题的底层类型。它的参数写成展开后的对类型，Agda 能从中读出两个等级；若只给出 `hProp♯ ℓ₀ ℓ`{.Agda}，Agda 无法从 `ℓ-max ℓ₀ ℓ`{.Agda} 中还原出 `ℓ`{.Agda}。
 <!--ja-->
-**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの `♯`{.Agda} は、本書全体で[層化]{.term-intro #sheafified}された概念、すなわち零化命題と[層]{.term-ref #sheaf}の側に属する概念を表す。
+**構成** (`hProp♯`{.Agda} `⟨_⟩♯`{.Agda}) 零化命題は一つの型をなし、それぞれが基礎型をもつ。名前の後に付く上付きの ♯ は、本書全体で[層化]{.term-intro #sheafified}された概念、すなわち零化命題と[層]{.term-ref #sheaf}の側に属する概念を表す。
 
 - `hProp♯`{.Agda} 型 `hProp♯ ℓ₀ ℓ`{.Agda} は、レベル `ℓ-max ℓ₀ ℓ`{.Agda} の命題と、それが `ℓ₀`{.Agda} に関して零化命題であることの証明を対にする。
 - `⟨_⟩♯`{.Agda} 型 `⟨ A ⟩♯`{.Agda} は `A`{.Agda} に含まれる命題の基礎型である。引数は展開した対の型として書かれており、Agda はそこから二つのレベルを読み取れる。`hProp♯ ℓ₀ ℓ`{.Agda} だけからでは、`ℓ-max ℓ₀ ℓ`{.Agda} の中の `ℓ`{.Agda} を復元できない。
@@ -1198,11 +1198,11 @@ The truth values of `Ω♯⁺ ℓ`{.Agda} sit one level above the irrefutable hy
 ```
 
 <!--en-->
-The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `Ω♯⁺ ℓ₀`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the superscript `♯`{.Agda}: the superscript reads well after a name but crowds a symbol.
+The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `Ω♯⁺ ℓ₀`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the superscript ♯: the superscript reads well after a name but crowds a symbol.
 <!--zh-->
-这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `Ω♯⁺ ℓ₀`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 `♯`{.Agda}：上标跟在名字后面易读，跟在符号后面则显得臃肿。
+这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `Ω♯⁺ ℓ₀`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替上标 ♯：上标跟在名字后面易读，跟在符号后面则显得臃肿。
 <!--ja-->
-この論理の結合子は、二つのレベルを固定したモジュールにまとめる。反論不能な仮定のレベル `ℓ₀`{.Agda} と、命題のレベル `ℓ`{.Agda} である。真理値 `Ω♯⁺ ℓ₀`{.Agda} は `ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} である場合であり、小さな真理値 `Ω♯ ℓ₀`{.Agda} は二つのレベルが一致する場合である。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。これらの結合子の記号には、上付きの `♯`{.Agda} の代わりに真上にチルダを付ける。上付きは名前の後では読みやすいが、記号の後では煩雑になる。
+この論理の結合子は、二つのレベルを固定したモジュールにまとめる。反論不能な仮定のレベル `ℓ₀`{.Agda} と、命題のレベル `ℓ`{.Agda} である。真理値 `Ω♯⁺ ℓ₀`{.Agda} は `ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} である場合であり、小さな真理値 `Ω♯ ℓ₀`{.Agda} は二つのレベルが一致する場合である。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。これらの結合子の記号には、上付きの ♯ の代わりに真上にチルダを付ける。上付きは名前の後では読みやすいが、記号の後では煩雑になる。
 <!--/-->
 
 <details open class="submodule-fold">

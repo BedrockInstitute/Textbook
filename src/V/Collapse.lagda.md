@@ -503,11 +503,11 @@ The two inclusions that extensionality compares are proved by the recovery lemma
 ```
 
 <!--en-->
-**Proof** The argument mirrors `in⊆`{.Agda}: apply the recovery lemma to the target set `x`{.Agda}, with `π z ∈ π x`{.Agda} obtained from `π∈-fwd`{.Agda} at the pair `(y, z)`{.Agda} and the path `e`{.Agda}. The comparison is simpler. For `b`{.Agda} in `x`{.Agda} and in `X`{.Agda} with `π b ≡ π z`{.Agda}, the induction hypothesis at `b`{.Agda} gives `b ≡ z`{.Agda} directly.
+**Proof** The argument mirrors `in⊆`{.Agda}: apply the recovery lemma to the target set `x`{.Agda}, with `π z ∈ π x`{.Agda} obtained from `π∈-fwd`{.Agda} at the pair `(y , z)`{.Agda} and the path `e`{.Agda}. The comparison is simpler. For `b`{.Agda} in `x`{.Agda} and in `X`{.Agda} with `π b ≡ π z`{.Agda}, the induction hypothesis at `b`{.Agda} gives `b ≡ z`{.Agda} directly.
 <!--zh-->
-**证明** 论证与 `in⊆`{.Agda} 对称：把恢复引理应用于目标集合 `x`{.Agda}，其中 `π z ∈ π x`{.Agda} 由 `π∈-fwd`{.Agda} 在序对 `(y, z)`{.Agda} 处与路径 `e`{.Agda} 得到。比较更简单。对 `x`{.Agda} 中且在 `X`{.Agda} 中的 `b`{.Agda}，若 `π b ≡ π z`{.Agda}，则 `b`{.Agda} 处的归纳假设直接给出 `b ≡ z`{.Agda}。
+**证明** 论证与 `in⊆`{.Agda} 对称：把恢复引理应用于目标集合 `x`{.Agda}，其中 `π z ∈ π x`{.Agda} 由 `π∈-fwd`{.Agda} 在序对 `(y , z)`{.Agda} 处与路径 `e`{.Agda} 得到。比较更简单。对 `x`{.Agda} 中且在 `X`{.Agda} 中的 `b`{.Agda}，若 `π b ≡ π z`{.Agda}，则 `b`{.Agda} 处的归纳假设直接给出 `b ≡ z`{.Agda}。
 <!--ja-->
-**証明** 論証は `in⊆`{.Agda} と対称である。復元の補題を目標の集合 `x`{.Agda} に適用し、`π z ∈ π x`{.Agda} は `π∈-fwd`{.Agda} を対 `(y, z)`{.Agda} に適用してパス `e`{.Agda} と合わせて得る。比較はより簡単で、`x`{.Agda} と `X`{.Agda} に属する `b`{.Agda} が `π b ≡ π z`{.Agda} を満たすなら、`b`{.Agda} での帰納法の仮定が `b ≡ z`{.Agda} を直接与える。
+**証明** 論証は `in⊆`{.Agda} と対称である。復元の補題を目標の集合 `x`{.Agda} に適用し、`π z ∈ π x`{.Agda} は `π∈-fwd`{.Agda} を対 `(y , z)`{.Agda} に適用してパス `e`{.Agda} と合わせて得る。比較はより簡単で、`x`{.Agda} と `X`{.Agda} に属する `b`{.Agda} が `π b ≡ π z`{.Agda} を満たすなら、`b`{.Agda} での帰納法の仮定が `b ≡ z`{.Agda} を直接与える。
 <!--/-->
 
 ```agda

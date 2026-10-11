@@ -405,11 +405,11 @@ If `θ ≡ β`{.Agda}, transport gives `γ ∈ θ`{.Agda} from `γ ∈ β`{.Agda
 ```
 
 <!--en-->
-If `β ∈ θ`{.Agda}, then `θ ⊆ β`{.Agda} gives `β ∈ β`{.Agda}, which `∈-irrefl`{.Agda} excludes. Thus only the first case survives.
+If `β ∈ θ`{.Agda}, then the inclusion `θ⊆β`{.Agda} gives `β ∈ β`{.Agda}, which `∈-irrefl`{.Agda} excludes. Thus only the first case survives.
 <!--zh-->
-若 `β ∈ θ`{.Agda}，则由 `θ ⊆ β`{.Agda} 得到 `β ∈ β`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。因此只有第一种情形成立。
+若 `β ∈ θ`{.Agda}，则由包含关系 `θ⊆β`{.Agda} 得到 `β ∈ β`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。因此只有第一种情形成立。
 <!--ja-->
-`β ∈ θ`{.Agda} なら、`θ ⊆ β`{.Agda} から `β ∈ β`{.Agda} が得られるが、これは `∈-irrefl`{.Agda} が排除する。したがって第一の場合だけが残る。
+`β ∈ θ`{.Agda} なら、包含 `θ⊆β`{.Agda} から `β ∈ β`{.Agda} が得られるが、これは `∈-irrefl`{.Agda} が排除する。したがって第一の場合だけが残る。
 <!--/-->
 
 ```agda
@@ -752,11 +752,11 @@ module Hartogs (a : V♯) where
 ```
 
 <!--en-->
-That the pair is a proposition has two sources. Transitivity is an implicit dependent function into propositions, because every decoded truth value is a proposition, and accessibility is a proposition by `isPropAcc♯`{.Agda}.
+That the pair is a proposition has two sources. Transitivity is an implicit dependent function into propositions, because every decoded truth value is a proposition, and accessibility is a proposition by `Sheafified.isPropAcc♯`{.Agda}.
 <!--zh-->
-这个二元组是命题，有两个来源。传递性是取值于命题的隐式依值函数，因为每个解码出的真值都是命题；可及性是命题，由 `isPropAcc♯`{.Agda} 保证。
+这个二元组是命题，有两个来源。传递性是取值于命题的隐式依值函数，因为每个解码出的真值都是命题；可及性是命题，由 `Sheafified.isPropAcc♯`{.Agda} 保证。
 <!--ja-->
-この対が命題であることには二つの源がある。推移性は命題に値をとる暗黙の依存関数であり、復号された真理値がすべて命題だからである。到達可能性は `isPropAcc♯`{.Agda} により命題である。
+この対が命題であることには二つの源がある。推移性は命題に値をとる暗黙の依存関数であり、復号された真理値がすべて命題だからである。到達可能性は `Sheafified.isPropAcc♯`{.Agda} により命題である。
 <!--/-->
 
 ```agda
@@ -766,11 +766,11 @@ That the pair is a proposition has two sources. Transitivity is an implicit depe
 ```
 
 <!--en-->
-**Lemma** (`nullGood`{.Agda}) For every relation `R`{.Agda}, the proposition `Good R`{.Agda} is null. Let `P`{.Agda} be irrefutable and let `f`{.Agda} give a proof of `Good R`{.Agda} under each proof of `P`{.Agda}. Transitivity is glued because the decoded truth value `decode (R x z)`{.Agda} is null, and well-foundedness is glued by the nullness of accessibility evidence, `nullAcc♯`{.Agda}. This nullness is what makes the resizing of `Good R`{.Agda} available.
+**Lemma** (`nullGood`{.Agda}) For every relation `R`{.Agda}, the proposition `Good R`{.Agda} is null. Let `P`{.Agda} be irrefutable and let `f`{.Agda} give a proof of `Good R`{.Agda} under each proof of `P`{.Agda}. Transitivity is glued because the decoded truth value `decode (R x z)`{.Agda} is null, and well-foundedness is glued by the nullness of accessibility evidence, `Sheafified.nullAcc♯`{.Agda}. This nullness is what makes the resizing of `Good R`{.Agda} available.
 <!--zh-->
-**引理** (`nullGood`{.Agda}) 对每个关系 `R`{.Agda}，命题 `Good R`{.Agda} 是零化的。设 `P`{.Agda} 不可反驳，设 `f`{.Agda} 在 `P`{.Agda} 的每个证明之下给出 `Good R`{.Agda} 的证明。传递性可以粘合，因为解码出的真值 `decode (R x z)`{.Agda} 是零化的；良基性由可及性证据的零化性 `nullAcc♯`{.Agda} 粘合。正是这一零化性使 `Good R`{.Agda} 可以降级。
+**引理** (`nullGood`{.Agda}) 对每个关系 `R`{.Agda}，命题 `Good R`{.Agda} 是零化的。设 `P`{.Agda} 不可反驳，设 `f`{.Agda} 在 `P`{.Agda} 的每个证明之下给出 `Good R`{.Agda} 的证明。传递性可以粘合，因为解码出的真值 `decode (R x z)`{.Agda} 是零化的；良基性由可及性证据的零化性 `Sheafified.nullAcc♯`{.Agda} 粘合。正是这一零化性使 `Good R`{.Agda} 可以降级。
 <!--ja-->
-**補題** (`nullGood`{.Agda}) 任意の関係 `R`{.Agda} について、命題 `Good R`{.Agda} は零化命題である。`P`{.Agda} を反論不能とし、`f`{.Agda} が `P`{.Agda} の各証明のもとで `Good R`{.Agda} の証明を与えるとする。推移性が貼り合わされるのは、復号された真理値 `decode (R x z)`{.Agda} が零化命題だからであり、整礎性は到達可能性の証拠の零化性 `nullAcc♯`{.Agda} によって貼り合わされる。`Good R`{.Agda} のリサイズを可能にするのはこの零化性である。
+**補題** (`nullGood`{.Agda}) 任意の関係 `R`{.Agda} について、命題 `Good R`{.Agda} は零化命題である。`P`{.Agda} を反論不能とし、`f`{.Agda} が `P`{.Agda} の各証明のもとで `Good R`{.Agda} の証明を与えるとする。推移性が貼り合わされるのは、復号された真理値 `decode (R x z)`{.Agda} が零化命題だからであり、整礎性は到達可能性の証拠の零化性 `Sheafified.nullAcc♯`{.Agda} によって貼り合わされる。`Good R`{.Agda} のリサイズを可能にするのはこの零化性である。
 <!--/-->
 
 ```agda
@@ -1399,11 +1399,11 @@ Well-foundedness of `R`{.Agda} is proved with the sheafified accessibility of th
 ```
 
 <!--en-->
-The predicate is null by `nullAcc♯`{.Agda}, as the induction principle for null propositions requires.
+The predicate is null by `Sheafified.nullAcc♯`{.Agda}, as the induction principle for null propositions requires.
 <!--zh-->
-这个谓词由 `nullAcc♯`{.Agda} 是零化的，这正是针对零化命题的归纳原理所要求的。
+这个谓词由 `Sheafified.nullAcc♯`{.Agda} 是零化的，这正是针对零化命题的归纳原理所要求的。
 <!--ja-->
-この述語は `nullAcc♯`{.Agda} により零化的であり、零化命題に対する帰納法の原理が要求するのはこれである。
+この述語は `Sheafified.nullAcc♯`{.Agda} により零化的であり、零化命題に対する帰納法の原理が要求するのはこれである。
 <!--/-->
 
 ```agda

@@ -1593,11 +1593,11 @@ The function `decide-in` receives the two cases of the order as a sum. The first
 ```
 
 <!--en-->
-In each alternative the witnesses rebuild a proof of the order for the given first-appearance stages, which is a sheaf existential `∣ ku , kv , lu , lv , … ∣♯`{.Agda}. In the first alternative the witnesses are `c` and `d`, and `split-out`{.Agda} yields `ku < kv`{.Agda}, wrapped by `inl` and `lift`{.Agda}. In the second, the witness is `c`, and `same-out`{.Agda} yields the equation of first-appearance stages and `before`{.Agda}, wrapped by `inr`.
+In each alternative the witnesses rebuild a proof of the order for the given first-appearance stages, which is a sheaf existential `∣ ku , kv , lu , lv , h ∣♯`{.Agda}, where `h`{.Agda} proves one of the two alternatives. In the first alternative the witnesses are `c` and `d`, and `split-out`{.Agda} yields `ku < kv`{.Agda}, wrapped by `inl` and `lift`{.Agda}. In the second, the witness is `c`, and `same-out`{.Agda} yields the equation of first-appearance stages and `before`{.Agda}, wrapped by `inr`.
 <!--zh-->
-在每个分支中，见证为给定的首现层重建序的证明，它是一个层化存在量化 `∣ ku , kv , lu , lv , … ∣♯`{.Agda}。在第一个分支中见证是 `c` 与 `d`，`split-out`{.Agda} 给出 `ku < kv`{.Agda}，用 `inl` 与 `lift`{.Agda} 包起来。在第二个分支中见证是 `c`，`same-out`{.Agda} 给出首现层的等式与 `before`{.Agda}，用 `inr` 包起来。
+在每个分支中，见证为给定的首现层重建序的证明，它是一个层化存在量化 `∣ ku , kv , lu , lv , h ∣♯`{.Agda}，其中 `h`{.Agda} 证明两个选项之一。在第一个分支中见证是 `c` 与 `d`，`split-out`{.Agda} 给出 `ku < kv`{.Agda}，用 `inl` 与 `lift`{.Agda} 包起来。在第二个分支中见证是 `c`，`same-out`{.Agda} 给出首现层的等式与 `before`{.Agda}，用 `inr` 包起来。
 <!--ja-->
-各選択肢で、証人は与えられた水準についての順序の証明を作り直す。それは層化存在量化 `∣ ku , kv , lu , lv , … ∣♯`{.Agda} である。第一の選択肢では証人は `c` と `d` であり、`split-out`{.Agda} が `ku < kv`{.Agda} を与え、`inl` と `lift`{.Agda} で包む。第二では証人は `c` であり、`same-out`{.Agda} が水準の等式と `before`{.Agda} を与え、`inr` で包む。
+各選択肢で、証人は与えられた水準についての順序の証明を作り直す。それは層化存在量化 `∣ ku , kv , lu , lv , h ∣♯`{.Agda} であり、`h`{.Agda} は二つの選択肢の一方を証明する。第一の選択肢では証人は `c` と `d` であり、`split-out`{.Agda} が `ku < kv`{.Agda} を与え、`inl` と `lift`{.Agda} で包む。第二では証人は `c` であり、`same-out`{.Agda} が水準の等式と `before`{.Agda} を与え、`inr` で包む。
 <!--/-->
 
 ```agda
@@ -2020,11 +2020,11 @@ Finally, `atC` opens the remaining sheaf existential, which gives the witness `d
 ```
 
 <!--en-->
-The module `Keys`{.Agda} of `Adequacy`{.Agda} is parameterized by two sets of the constructible universe, each with two laws in the style of `Rrep`{.Agda} and `Rfill`{.Agda}: one represents the order `≺ˡ`{.Agda} on `Limit`{.Agda}, and the other represents an order `w` on the index type `⟪ A ⟫`{.Agda} of a constructible set `A`. The set `codeOrder`{.Agda} and the lemmas `codeOrder-rep`{.Agda} and `codeOrder-fill`{.Agda} supply the first. The module `CodeKeys`{.Agda} fixes `A`, a proof `pA` that it is constructible, and a well-order `w` on its index type.
+The module `Adequacy.Keys`{.Agda} is parameterized by two sets of the constructible universe, each with two laws in the style of `Rrep`{.Agda} and `Rfill`{.Agda}: one represents the order `≺ˡ`{.Agda} on `Limit`{.Agda}, and the other represents an order `w` on the index type `⟪ A ⟫`{.Agda} of a constructible set `A`. The set `codeOrder`{.Agda} and the lemmas `codeOrder-rep`{.Agda} and `codeOrder-fill`{.Agda} supply the first. The module `CodeKeys`{.Agda} fixes `A`, a proof `pA` that it is constructible, and a well-order `w` on its index type.
 <!--zh-->
-`Adequacy`{.Agda} 的模块 `Keys`{.Agda} 以可构造宇宙的两个集合为参数，每个集合带两条形如 `Rrep`{.Agda} 与 `Rfill`{.Agda} 的定律：一个表示 `Limit`{.Agda} 上的序 `≺ˡ`{.Agda}，另一个表示可构造集合 `A` 的索引类型 `⟪ A ⟫`{.Agda} 上的序 `w`。集合 `codeOrder`{.Agda} 以及引理 `codeOrder-rep`{.Agda} 与 `codeOrder-fill`{.Agda} 提供第一个。模块 `CodeKeys`{.Agda} 固定 `A`、它可构造的证明 `pA`，以及它的索引类型上的良序 `w`。
+模块 `Adequacy.Keys`{.Agda} 以可构造宇宙的两个集合为参数，每个集合带两条形如 `Rrep`{.Agda} 与 `Rfill`{.Agda} 的定律：一个表示 `Limit`{.Agda} 上的序 `≺ˡ`{.Agda}，另一个表示可构造集合 `A` 的索引类型 `⟪ A ⟫`{.Agda} 上的序 `w`。集合 `codeOrder`{.Agda} 以及引理 `codeOrder-rep`{.Agda} 与 `codeOrder-fill`{.Agda} 提供第一个。模块 `CodeKeys`{.Agda} 固定 `A`、它可构造的证明 `pA`，以及它的索引类型上的良序 `w`。
 <!--ja-->
-`Adequacy`{.Agda} のモジュール `Keys`{.Agda} は、構成可能宇宙の二つの集合を引数にとり、それぞれに `Rrep`{.Agda} と `Rfill`{.Agda} の形の二つの法則が付く。一方は `Limit`{.Agda} 上の順序 `≺ˡ`{.Agda} を表し、他方は構成可能集合 `A` の添字の型 `⟪ A ⟫`{.Agda} 上の順序 `w` を表す。集合 `codeOrder`{.Agda} と補題 `codeOrder-rep`{.Agda}、`codeOrder-fill`{.Agda} が第一のものを与える。モジュール `CodeKeys`{.Agda} は、`A`、それが構成可能であるという証明 `pA`、およびその添字の型上の整列順序 `w` を固定する。
+モジュール `Adequacy.Keys`{.Agda} は、構成可能宇宙の二つの集合を引数にとり、それぞれに `Rrep`{.Agda} と `Rfill`{.Agda} の形の二つの法則が付く。一方は `Limit`{.Agda} 上の順序 `≺ˡ`{.Agda} を表し、他方は構成可能集合 `A` の添字の型 `⟪ A ⟫`{.Agda} 上の順序 `w` を表す。集合 `codeOrder`{.Agda} と補題 `codeOrder-rep`{.Agda}、`codeOrder-fill`{.Agda} が第一のものを与える。モジュール `CodeKeys`{.Agda} は、`A`、それが構成可能であるという証明 `pA`、およびその添字の型上の整列順序 `w` を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -2036,11 +2036,11 @@ The module `Keys`{.Agda} of `Adequacy`{.Agda} is parameterized by two sets of th
 <div class="submodule-fold-content">
 
 <!--en-->
-The module `Adequacy`{.Agda}, opened at `A`, `pA` and `w`, provides the indexing `Ad.ix`{.Agda} of the elements of `⟪ A ⟫`{.Agda} by sets of the hierarchy and the module `Keys`{.Agda}.
+The module `Adequacy`{.Agda}, opened at `A`, `pA` and `w`, provides the indexing `Ad.ix`{.Agda} of the elements of `⟪ A ⟫`{.Agda} by sets of the hierarchy and the module `Ad.Keys`{.Agda}.
 <!--zh-->
-模块 `Adequacy`{.Agda} 在 `A`、`pA` 与 `w` 处打开，提供 `⟪ A ⟫`{.Agda} 的元素到[层级]{.term-ref #hierarchy}的集合的索引 `Ad.ix`{.Agda}，以及模块 `Keys`{.Agda}。
+模块 `Adequacy`{.Agda} 在 `A`、`pA` 与 `w` 处打开，提供 `⟪ A ⟫`{.Agda} 的元素到[层级]{.term-ref #hierarchy}的集合的索引 `Ad.ix`{.Agda}，以及模块 `Ad.Keys`{.Agda}。
 <!--ja-->
-`A`、`pA`、`w` で開いたモジュール `Adequacy`{.Agda} は、`⟪ A ⟫`{.Agda} の要素を階層の集合へ移す添字づけ `Ad.ix`{.Agda} と、モジュール `Keys`{.Agda} を与える。
+`A`、`pA`、`w` で開いたモジュール `Adequacy`{.Agda} は、`⟪ A ⟫`{.Agda} の要素を階層の集合へ移す添字づけ `Ad.ix`{.Agda} と、モジュール `Ad.Keys`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -2060,11 +2060,11 @@ The strict order of `w` is written `≺ₚ`{.Agda}.
 ```
 
 <!--en-->
-It remains to represent the order `w` itself. The module `AtParams`{.Agda} takes a set `Ps` with the laws `Prep`{.Agda} and `Pfill`{.Agda}, which say that the ordered pair of the sets assigned to two indices belongs to `Ps` exactly when the first index precedes the second in `w`. It then opens `Keys`{.Agda} with `codeOrder`{.Agda} as the representation of the limit-stage order and `Ps` as that of `w`, and exports the result.
+It remains to represent the order `w` itself. The module `AtParams`{.Agda} takes a set `Ps` with the laws `Prep`{.Agda} and `Pfill`{.Agda}, which say that the ordered pair of the sets assigned to two indices belongs to `Ps` exactly when the first index precedes the second in `w`. It then opens `Ad.Keys`{.Agda} with `codeOrder`{.Agda} as the representation of the limit-stage order and `Ps` as that of `w`, and exports the result.
 <!--zh-->
-剩下的是表示序 `w` 本身。模块 `AtParams`{.Agda} 取一个集合 `Ps` 以及定律 `Prep`{.Agda} 与 `Pfill`{.Agda}，它们说两个索引所指派的集合的有序对属于 `Ps`，当且仅当在 `w` 中第一个索引先于第二个。然后它以 `codeOrder`{.Agda} 作为极限层之序的表示、以 `Ps` 作为 `w` 的表示来打开 `Keys`{.Agda}，并导出结果。
+剩下的是表示序 `w` 本身。模块 `AtParams`{.Agda} 取一个集合 `Ps` 以及定律 `Prep`{.Agda} 与 `Pfill`{.Agda}，它们说两个索引所指派的集合的有序对属于 `Ps`，当且仅当在 `w` 中第一个索引先于第二个。然后它以 `codeOrder`{.Agda} 作为极限层之序的表示、以 `Ps` 作为 `w` 的表示来打开 `Ad.Keys`{.Agda}，并导出结果。
 <!--ja-->
-残るのは順序 `w` 自体を表すことである。モジュール `AtParams`{.Agda} は集合 `Ps` と法則 `Prep`{.Agda}、`Pfill`{.Agda} を取る。それらは、二つの添字に割り当てた集合の順序対が `Ps` に属することと、`w` で第一の添字が第二の添字に先行することが同値であると述べる。そして `codeOrder`{.Agda} を極限段階の順序の表現、`Ps` を `w` の表現として `Keys`{.Agda} を開き、結果を公開する。
+残るのは順序 `w` 自体を表すことである。モジュール `AtParams`{.Agda} は集合 `Ps` と法則 `Prep`{.Agda}、`Pfill`{.Agda} を取る。それらは、二つの添字に割り当てた集合の順序対が `Ps` に属することと、`w` で第一の添字が第二の添字に先行することが同値であると述べる。そして `codeOrder`{.Agda} を極限段階の順序の表現、`Ps` を `w` の表現として `Ad.Keys`{.Agda} を開き、結果を公開する。
 <!--/-->
 
 ```agda

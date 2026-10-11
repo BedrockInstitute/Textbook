@@ -154,11 +154,11 @@ private
 ```
 
 <!--en-->
-**Lemma** (`numeral∈limit`{.Agda}) Every numeral lies in the limit stage. By `numeral-ord`{.Agda} the numeral `# k`{.Agda} is an ordinal, so `ord∈Lset-suc`{.Agda} places it in `Lset (sucV (# k))`{.Agda}, the stage numbered `suc k`{.Agda}. Since `# (suc k)`{.Agda} belongs to `ω`{.Agda} (`#∈ω`{.Agda}), `Lset-mono`{.Agda} lifts the membership to `Lset ω`{.Agda}.
+**Lemma** (`numeral∈limit`{.Agda}) Every numeral lies in the limit stage. By `numeral-ord`{.Agda} the numeral `# k`{.Agda} is an ordinal, so `ord∈Lset-suc`{.Agda} places it in `Lset (# (suc k))`{.Agda}, the stage numbered `suc k`{.Agda}. Since `# (suc k)`{.Agda} belongs to `ω`{.Agda} (`#∈ω`{.Agda}), `Lset-mono`{.Agda} lifts the membership to `Lset ω`{.Agda}.
 <!--zh-->
-**引理** (`numeral∈limit`{.Agda}) 每个数码都属于极限层。由 `numeral-ord`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `ord∈Lset-suc`{.Agda} 把它放进 `Lset (sucV (# k))`{.Agda}，即编号为 `suc k`{.Agda} 的[层]{.term-ref #stage}。又因为 `# (suc k)`{.Agda} 属于 `ω`{.Agda} (`#∈ω`{.Agda})，`Lset-mono`{.Agda} 把成员关系提升到 `Lset ω`{.Agda}。
+**引理** (`numeral∈limit`{.Agda}) 每个数码都属于极限层。由 `numeral-ord`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `ord∈Lset-suc`{.Agda} 把它放进 `Lset (# (suc k))`{.Agda}，即编号为 `suc k`{.Agda} 的[层]{.term-ref #stage}。又因为 `# (suc k)`{.Agda} 属于 `ω`{.Agda} (`#∈ω`{.Agda})，`Lset-mono`{.Agda} 把成员关系提升到 `Lset ω`{.Agda}。
 <!--ja-->
-**補題** (`numeral∈limit`{.Agda}) すべての数項は極限段階に属する。`numeral-ord`{.Agda} により数項 `# k`{.Agda} は順序数なので、`ord∈Lset-suc`{.Agda} がそれを `Lset (sucV (# k))`{.Agda}、すなわち番号 `suc k`{.Agda} の段階に置く。`# (suc k)`{.Agda} は `ω`{.Agda} に属する (`#∈ω`{.Agda}) ので、`Lset-mono`{.Agda} が帰属を `Lset ω`{.Agda} へ持ち上げる。
+**補題** (`numeral∈limit`{.Agda}) すべての数項は極限段階に属する。`numeral-ord`{.Agda} により数項 `# k`{.Agda} は順序数なので、`ord∈Lset-suc`{.Agda} がそれを `Lset (# (suc k))`{.Agda}、すなわち番号 `suc k`{.Agda} の段階に置く。`# (suc k)`{.Agda} は `ω`{.Agda} に属する (`#∈ω`{.Agda}) ので、`Lset-mono`{.Agda} が帰属を `Lset ω`{.Agda} へ持ち上げる。
 <!--/-->
 
 ```agda
@@ -1029,11 +1029,11 @@ If a head is strictly smaller, the vector is smaller by the left summand, withou
 ```
 
 <!--en-->
-Well-foundedness is stated with the sheafified accessibility predicate `Acc♯`{.Agda} of the book: an element is accessible when every element below it is, and accessibility can also be glued along irrefutable propositions. Induction on it eliminates only into null propositions, so every induction below carries a motive together with a proof that it is null. These proofs are routine: a statement about all arguments of a null proposition is null, and `nullAcc♯`{.Agda} is the base case. The module `WV k`{.Agda} instantiates the predicate for vectors of length `k`{.Agda}.
+Well-foundedness is stated with the sheafified accessibility predicate `Sheafified.Acc♯`{.Agda} of the book: an element is accessible when every element below it is, and accessibility can also be glued along irrefutable propositions. Induction on it eliminates only into null propositions, so every induction below carries a motive together with a proof that it is null. These proofs are routine: a statement about all arguments of a null proposition is null, and `Sheafified.nullAcc♯`{.Agda} is the base case. The module `WV k`{.Agda} instantiates the predicate for vectors of length `k`{.Agda}.
 <!--zh-->
-良基性用本书的层化可及性谓词 `Acc♯`{.Agda} 陈述：一个元素可及，当且仅当它之下的每个元素都可及；可及性还可以沿不可反驳命题粘合。对它的归纳只能消去到零化命题中，所以下面的每次归纳都带有一个动机，并附上它是零化的证明。这些证明是例行的：关于一个零化命题的所有参数的陈述仍是零化的，`nullAcc♯`{.Agda} 是基本情形。模块 `WV k`{.Agda} 为长度为 `k`{.Agda} 的向量实例化这个谓词。
+良基性用本书的层化可及性谓词 `Sheafified.Acc♯`{.Agda} 陈述：一个元素可及，当且仅当它之下的每个元素都可及；可及性还可以沿不可反驳命题粘合。对它的归纳只能消去到零化命题中，所以下面的每次归纳都带有一个动机，并附上它是零化的证明。这些证明是例行的：关于一个零化命题的所有参数的陈述仍是零化的，`Sheafified.nullAcc♯`{.Agda} 是基本情形。模块 `WV k`{.Agda} 为长度为 `k`{.Agda} 的向量实例化这个谓词。
 <!--ja-->
-整礎性は、本書の層化された到達可能性述語 `Acc♯`{.Agda} で述べる。要素が到達可能であるとは、その下のすべての要素が到達可能であることであり、到達可能性は反論不能な命題に沿って貼り合わせることもできる。これに関する帰納法は零化命題へしか除去できないので、以下のどの帰納法も、動機と、それが零化的であることの証明をともなう。これらの証明は定型的である。零化命題のすべての引数についての主張は零化的であり、`nullAcc♯`{.Agda} が基本の場合である。モジュール `WV k`{.Agda} は、この述語を長さ `k`{.Agda} のベクトルに対して具体化する。
+整礎性は、本書の層化された到達可能性述語 `Sheafified.Acc♯`{.Agda} で述べる。要素が到達可能であるとは、その下のすべての要素が到達可能であることであり、到達可能性は反論不能な命題に沿って貼り合わせることもできる。これに関する帰納法は零化命題へしか除去できないので、以下のどの帰納法も、動機と、それが零化的であることの証明をともなう。これらの証明は定型的である。零化命題のすべての引数についての主張は零化的であり、`Sheafified.nullAcc♯`{.Agda} が基本の場合である。モジュール `WV k`{.Agda} は、この述語を長さ `k`{.Agda} のベクトルに対して具体化する。
 <!--/-->
 
 ```agda
@@ -1112,11 +1112,11 @@ Every vector below `y ∷ q`{.Agda} is accessible. If it is below by the head, i
 ```
 
 <!--en-->
-The constructor `acc`{.Agda}, applied to `below`{.Agda}, assembles the accessibility of `y ∷ q`{.Agda}.
+The constructor `WV.acc`{.Agda}, applied to `below`{.Agda}, assembles the accessibility of `y ∷ q`{.Agda}.
 <!--zh-->
-构造子 `acc`{.Agda} 作用于 `below`{.Agda}，装配出 `y ∷ q`{.Agda} 的可及性。
+构造子 `WV.acc`{.Agda} 作用于 `below`{.Agda}，装配出 `y ∷ q`{.Agda} 的可及性。
 <!--ja-->
-構成子 `acc`{.Agda} を `below`{.Agda} に適用して、`y ∷ q`{.Agda} の到達可能性を組み立てる。
+構成子 `WV.acc`{.Agda} を `below`{.Agda} に適用して、`y ∷ q`{.Agda} の到達可能性を組み立てる。
 <!--/-->
 
 ```agda

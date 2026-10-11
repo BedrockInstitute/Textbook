@@ -650,11 +650,11 @@ With these laws the module `Precedes`{.Agda} is instantiated at the environment,
 ```
 
 <!--en-->
-By `PrecedesAt-out`{.Agda}, the satisfaction of `PrecedesAt`{.Agda} is `precedes (Rel n)`{.Agda} over the set at `a`{.Agda}, and `qa`{.Agda} with `stageS-fst`{.Agda} identifies this set with `finiteStage n`{.Agda}.
+By `Precedes.PrecedesAt-out`{.Agda}, the satisfaction of `PrecedesAt`{.Agda} is `precedes (Rel n)`{.Agda} over the set at `a`{.Agda}, and `qa`{.Agda} with `stageS-fst`{.Agda} identifies this set with `finiteStage n`{.Agda}.
 <!--zh-->
-由 `PrecedesAt-out`{.Agda}，`PrecedesAt`{.Agda} 的满足就是在 `a`{.Agda} 处的集合上的 `precedes (Rel n)`{.Agda}，而 `qa`{.Agda} 与 `stageS-fst`{.Agda} 把这个集合等同于 `finiteStage n`{.Agda}。
+由 `Precedes.PrecedesAt-out`{.Agda}，`PrecedesAt`{.Agda} 的满足就是在 `a`{.Agda} 处的集合上的 `precedes (Rel n)`{.Agda}，而 `qa`{.Agda} 与 `stageS-fst`{.Agda} 把这个集合等同于 `finiteStage n`{.Agda}。
 <!--ja-->
-`PrecedesAt-out`{.Agda} により、`PrecedesAt`{.Agda} の充足は `a`{.Agda} の集合の上の `precedes (Rel n)`{.Agda} であり、`qa`{.Agda} と `stageS-fst`{.Agda} がこの集合を `finiteStage n`{.Agda} と同定する。
+`Precedes.PrecedesAt-out`{.Agda} により、`PrecedesAt`{.Agda} の充足は `a`{.Agda} の集合の上の `precedes (Rel n)`{.Agda} であり、`qa`{.Agda} と `stageS-fst`{.Agda} がこの集合を `finiteStage n`{.Agda} と同定する。
 <!--/-->
 
 ```agda
@@ -780,11 +780,11 @@ The recovered record may name endpoints different from `w`{.Agda} and `t`{.Agda}
 ```
 
 <!--en-->
-The converted comparison is the input of `PrecedesAt-in`{.Agda}, which produces the satisfaction of `PrecedesAt`{.Agda} after `stageS-fst`{.Agda} turns the stage `finiteStage n`{.Agda} into the entry `stageS n`{.Agda}.
+The converted comparison is the input of `Precedes.PrecedesAt-in`{.Agda}, which produces the satisfaction of `PrecedesAt`{.Agda} after `stageS-fst`{.Agda} turns the stage `finiteStage n`{.Agda} into the entry `stageS n`{.Agda}.
 <!--zh-->
-转换后的比较是 `PrecedesAt-in`{.Agda} 的输入；在 `stageS-fst`{.Agda} 把 `finiteStage n`{.Agda} 换成 `stageS n`{.Agda} 这一项之后，它就产生 `PrecedesAt`{.Agda} 的满足。
+转换后的比较是 `Precedes.PrecedesAt-in`{.Agda} 的输入；在 `stageS-fst`{.Agda} 把 `finiteStage n`{.Agda} 换成 `stageS n`{.Agda} 这一项之后，它就产生 `PrecedesAt`{.Agda} 的满足。
 <!--ja-->
-変換された比較は `PrecedesAt-in`{.Agda} の入力であり、`stageS-fst`{.Agda} が段階 `finiteStage n`{.Agda} を項目 `stageS n`{.Agda} に換えた後で、`PrecedesAt`{.Agda} の充足を生む。
+変換された比較は `Precedes.PrecedesAt-in`{.Agda} の入力であり、`stageS-fst`{.Agda} が段階 `finiteStage n`{.Agda} を項目 `stageS n`{.Agda} に換えた後で、`PrecedesAt`{.Agda} の充足を生む。
 <!--/-->
 
 ```agda
@@ -1181,11 +1181,11 @@ In `StepOf`{.Agda} the relation is read by `Held r`{.Agda}, which is membership 
 ```
 
 <!--en-->
-`PrecedesAt-out`{.Agda} reads the comparison over `A`{.Agda}, and `qA`{.Agda} identifies `A`{.Agda} with `Lset c`{.Agda}.
+`Precedes.PrecedesAt-out`{.Agda} reads the comparison over `A`{.Agda}, and `qA`{.Agda} identifies `A`{.Agda} with `Lset c`{.Agda}.
 <!--zh-->
-`PrecedesAt-out`{.Agda} 读出 `A`{.Agda} 上的比较，`qA`{.Agda} 把 `A`{.Agda} 与 `Lset c`{.Agda} 等同起来。
+`Precedes.PrecedesAt-out`{.Agda} 读出 `A`{.Agda} 上的比较，`qA`{.Agda} 把 `A`{.Agda} 与 `Lset c`{.Agda} 等同起来。
 <!--ja-->
-`PrecedesAt-out`{.Agda} が `A`{.Agda} の上の比較を読み、`qA`{.Agda} が `A`{.Agda} を `Lset c`{.Agda} と同定する。
+`Precedes.PrecedesAt-out`{.Agda} が `A`{.Agda} の上の比較を読み、`qA`{.Agda} が `A`{.Agda} を `Lset c`{.Agda} と同定する。
 <!--/-->
 
 ```agda
@@ -1616,11 +1616,11 @@ The comparison is converted by the same instance of `Precedes`{.Agda} with `Held
 ```
 
 <!--en-->
-Now `PrecedesAt-in`{.Agda} turns the comparison of `StepOf`{.Agda} into the satisfaction of `PrecedesAt`{.Agda}, which completes the last clause of the formula.
+Now `Precedes.PrecedesAt-in`{.Agda} turns the comparison of `StepOf`{.Agda} into the satisfaction of `PrecedesAt`{.Agda}, which completes the last clause of the formula.
 <!--zh-->
-`PrecedesAt-in`{.Agda} 把 `StepOf`{.Agda} 中的比较变成 `PrecedesAt`{.Agda} 的满足，这就完成了公式的最后一个子句。
+`Precedes.PrecedesAt-in`{.Agda} 把 `StepOf`{.Agda} 中的比较变成 `PrecedesAt`{.Agda} 的满足，这就完成了公式的最后一个子句。
 <!--ja-->
-`PrecedesAt-in`{.Agda} は、`StepOf`{.Agda} の比較を `PrecedesAt`{.Agda} の充足に変え、論理式の最後の節を完成させる。
+`Precedes.PrecedesAt-in`{.Agda} は、`StepOf`{.Agda} の比較を `PrecedesAt`{.Agda} の充足に変え、論理式の最後の節を完成させる。
 <!--/-->
 
 ```agda
@@ -2017,11 +2017,11 @@ If the two are equal, then reversing the equation gives what we want.
 ```
 
 <!--en-->
-If `k < suc m`{.Agda}, then removing the successor gives `k ≤ m`{.Agda}, which is impossible together with `m < k`{.Agda} by asymmetry.
+If `k < suc m`{.Agda}, then removing the successor shows that `k`{.Agda} is at most `m`{.Agda}, which is impossible together with `m < k`{.Agda} by asymmetry.
 <!--zh-->
-若 `k < suc m`{.Agda}，去掉后继得 `k ≤ m`{.Agda}，它与 `m < k`{.Agda} 由非对称性不能并存。
+若 `k < suc m`{.Agda}，去掉后继得 `k`{.Agda} 不超过 `m`{.Agda}，这与 `m < k`{.Agda} 由非对称性不能并存。
 <!--ja-->
-`k < suc m`{.Agda} なら、後者を外して `k ≤ m`{.Agda} が得られ、これは非対称性により `m < k`{.Agda} と両立しない。
+`k < suc m`{.Agda} なら、後者を外して `k`{.Agda} が `m`{.Agda} 以下であることが得られ、これは非対称性により `m < k`{.Agda} と両立しない。
 <!--/-->
 
 ```agda
@@ -2185,11 +2185,11 @@ It is maximal in the index. Let `d`{.Agda} be a member of the index with `# m`{.
 ```
 
 <!--en-->
-In that case `j < k = suc m`{.Agda} gives `j ≤ m`{.Agda}, while `# m ∈ # j`{.Agda} gives `m < j`{.Agda}, and asymmetry closes the case.
+In that case `j < k = suc m`{.Agda} shows that `j`{.Agda} is at most `m`{.Agda}, while `# m ∈ # j`{.Agda} gives `m < j`{.Agda}, and asymmetry closes the case.
 <!--zh-->
-这时 `j < k = suc m`{.Agda} 给出 `j ≤ m`{.Agda}，而 `# m ∈ # j`{.Agda} 给出 `m < j`{.Agda}，非对称性使这一情形矛盾。
+这时 `j < k = suc m`{.Agda} 给出 `j`{.Agda} 不超过 `m`{.Agda}，而 `# m ∈ # j`{.Agda} 给出 `m < j`{.Agda}，非对称性使这一情形矛盾。
 <!--ja-->
-この場合、`j < k = suc m`{.Agda} から `j ≤ m`{.Agda} が得られ、`# m ∈ # j`{.Agda} から `m < j`{.Agda} が得られ、非対称性がこの場合を閉じる。
+この場合、`j < k = suc m`{.Agda} から `j`{.Agda} が `m`{.Agda} 以下であることが得られ、`# m ∈ # j`{.Agda} から `m < j`{.Agda} が得られ、非対称性がこの場合を閉じる。
 <!--/-->
 
 ```agda
@@ -2787,11 +2787,11 @@ The underlying set of the member at `i`{.Agda} is the whole ordered pair of `# (
 ```
 
 <!--en-->
-**Definition** (`approxSet`{.Agda}) The table `approxSet k`{.Agda} is the finite set of the underlying pairs, collected by `finSet`{.Agda}. It is opaque. Its constructibility comes from `finSetL`{.Agda}, with the common stage `famBnd k`{.Agda}.
+**Definition** (`approxSet`{.Agda}) The table `approxSet k`{.Agda} is the finite set of the underlying pairs, collected by `finSet`{.Agda}. It is opaque. Its constructibility comes from `FinOf.finSetL`{.Agda}, with the common stage `famBnd k`{.Agda}.
 <!--zh-->
-**定义** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} 是由 `finSet`{.Agda} 收集的底层有序对所成的有限集，它是不透明的。它的可构造性来自 `finSetL`{.Agda}，所用的共同[层]{.term-ref #stage}是 `famBnd k`{.Agda}。
+**定义** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} 是由 `finSet`{.Agda} 收集的底层有序对所成的有限集，它是不透明的。它的可构造性来自 `FinOf.finSetL`{.Agda}，所用的共同[层]{.term-ref #stage}是 `famBnd k`{.Agda}。
 <!--ja-->
-**定義** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} は、基礎となる順序対を `finSet`{.Agda} で集めた有限集合であり、不透明である。その構成可能性は、共通の段階 `famBnd k`{.Agda} を用いた `finSetL`{.Agda} から来る。
+**定義** (`approxSet`{.Agda}) 表 `approxSet k`{.Agda} は、基礎となる順序対を `finSet`{.Agda} で集めた有限集合であり、不透明である。その構成可能性は、共通の段階 `famBnd k`{.Agda} を用いた `FinOf.finSetL`{.Agda} から来る。
 <!--/-->
 
 ```agda

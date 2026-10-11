@@ -380,19 +380,19 @@ Assume that every stage `Lset β`{.Agda} with `β`{.Agda} in `α`{.Agda} is tran
 <!--en-->
 ## Membership in a stage
 
-To say which sets belong to a stage, we first read membership in the opaque operator. A member of `𝒟ₒ A`{.Agda} is the set defined by some formula, and by definition the statement is a sheaf existential over formulas. In a block that unfolds `𝒟ₒ`{.Agda}, the two directions are the identity, because `𝒟 A`{.Agda} is the set `sett (Formula ⟪ A ⟫ 1) DefOf.defSet`{.Agda} indexed by formulas, and membership in a set of this form is the sheaf existential over the fibre of the index map.
+To say which sets belong to a stage, we first read membership in the opaque operator. A member of `𝒟ₒ A`{.Agda} is the set defined by some formula, and by definition the statement is a sheaf existential over formulas. In a block that unfolds `𝒟ₒ`{.Agda}, the two directions are the identity, because `𝒟 A`{.Agda} is the set built by [sett](V.Hierarchy.html#V♯.sett){.Agda} from the index type `Formula ⟪ A ⟫ 1`{.Agda} and the map `DefOf.defSet A`{.Agda}, and membership in a set of this form is the sheaf existential over the fibre of the index map.
 
 **Lemma** (`𝒟ₒ-intro`{.Agda}) If `x`{.Agda} is merely the set that some formula defines, then `x`{.Agda} belongs to `𝒟ₒ A`{.Agda}.
 <!--zh-->
 ## [层]{.term-ref #stage}中的成员关系
 
-要说明哪些集合属于某一[层]{.term-ref #stage}，我们先读不透明算子中的成员关系。`𝒟ₒ A`{.Agda} 的成员是某个公式所定义的集合，按定义这一陈述是对公式的层化存在量化。在展开 `𝒟ₒ`{.Agda} 的块中，两个方向都是恒等，因为 `𝒟 A`{.Agda} 是以公式为索引的集合 `sett (Formula ⟪ A ⟫ 1) DefOf.defSet`{.Agda}，而这种形式的集合中的成员关系就是索引映射的纤维上的层化存在量化。
+要说明哪些集合属于某一[层]{.term-ref #stage}，我们先读不透明算子中的成员关系。`𝒟ₒ A`{.Agda} 的成员是某个公式所定义的集合，按定义这一陈述是对公式的层化存在量化。在展开 `𝒟ₒ`{.Agda} 的块中，两个方向都是恒等，因为 `𝒟 A`{.Agda} 是由 [sett](V.Hierarchy.html#V♯.sett){.Agda} 以索引类型 `Formula ⟪ A ⟫ 1`{.Agda} 和映射 `DefOf.defSet A`{.Agda} 构造的集合，而这种形式的集合中的成员关系就是索引映射的纤维上的层化存在量化。
 
 **引理** (`𝒟ₒ-intro`{.Agda}) 若 `x`{.Agda} 仅仅是某个公式所定义的集合，则 `x`{.Agda} 属于 `𝒟ₒ A`{.Agda}。
 <!--ja-->
 ## 段階への帰属関係
 
-どの集合が段階に属するかを述べるために、まず opaque な作用素への帰属関係を読む。`𝒟ₒ A`{.Agda} の成員とは、ある論理式が定義する集合であり、定義によりこの主張は論理式についての層化存在量化である。`𝒟ₒ`{.Agda} を展開するブロックでは二つの向きは恒等写像である。`𝒟 A`{.Agda} が論理式で添字づけられた集合 `sett (Formula ⟪ A ⟫ 1) DefOf.defSet`{.Agda} であり、この形の集合への帰属関係が添字写像のファイバー上の層化存在量化だからである。
+どの集合が段階に属するかを述べるために、まず opaque な作用素への帰属関係を読む。`𝒟ₒ A`{.Agda} の成員とは、ある論理式が定義する集合であり、定義によりこの主張は論理式についての層化存在量化である。`𝒟ₒ`{.Agda} を展開するブロックでは二つの向きは恒等写像である。`𝒟 A`{.Agda} が [sett](V.Hierarchy.html#V♯.sett){.Agda} によって添字の型 `Formula ⟪ A ⟫ 1`{.Agda} と写像 `DefOf.defSet A`{.Agda} から作られた集合であり、この形の集合への帰属関係が添字写像のファイバー上の層化存在量化だからである。
 
 **補題** (`𝒟ₒ-intro`{.Agda}) `x`{.Agda} が単にある論理式の定義する集合であるなら、`x`{.Agda} は `𝒟ₒ A`{.Agda} に属する。
 <!--/-->

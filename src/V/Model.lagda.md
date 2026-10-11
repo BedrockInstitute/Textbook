@@ -1081,15 +1081,15 @@ The ledger of the theorem, read off the two records:
 <!--en-->
 ## The presentation theorem
 
-Ω♯-resizing is not merely sufficient for presentations; it is what they say. The two-element set `{∅, {∅}}`{.Agda} already has a type of members equivalent to `Ω♯ ℓ`{.Agda}: a small truth value `Q`{.Agda} gives the member glued along the decision of `Q`{.Agda}, which is `{∅}`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where it is refuted, and a member `z`{.Agda} gives the small truth value of `∅ ∈ z`{.Agda}.
+Ω♯-resizing is not merely sufficient for presentations; it is what they say. The two-element set with members `∅`{.Agda} and `{∅}`{.Agda} already has a type of members equivalent to `Ω♯ ℓ`{.Agda}: a small truth value `Q`{.Agda} gives the member glued along the decision of `Q`{.Agda}, which is `{∅}`{.Agda} where `Q`{.Agda} holds and `∅`{.Agda} where it is refuted, and a member `z`{.Agda} gives the small truth value of `∅ ∈ z`{.Agda}.
 <!--zh-->
 ## 呈现定理
 
-Ω♯ 降级对呈现而言不只是充分的；它正是呈现所说的内容。二元集合 `{∅, {∅}}`{.Agda} 的成员类型就已经等价于 `Ω♯ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
+Ω♯ 降级对呈现而言不只是充分的；它正是呈现所说的内容。以 `∅`{.Agda} 与 `{∅}`{.Agda} 为成员的二元集合，其成员类型就已经等价于 `Ω♯ ℓ`{.Agda}：小真值 `Q`{.Agda} 给出沿 `Q`{.Agda} 的判定粘合而得的成员，它在 `Q`{.Agda} 成立处是 `{∅}`{.Agda}，在被反驳处是 `∅`{.Agda}；成员 `z`{.Agda} 则给出 `∅ ∈ z`{.Agda} 的小真值。
 <!--ja-->
 ## 提示定理
 
-Ω♯ リサイズは、提示にとって十分であるだけではない。それは提示が述べることそのものである。二元集合 `{∅, {∅}}`{.Agda} の成員の型はすでに `Ω♯ ℓ`{.Agda} と同値である。小さな真理値 `Q`{.Agda} は、`Q`{.Agda} の判定に沿って貼り合わせた成員を与え、それは `Q`{.Agda} が成り立つところでは `{∅}`{.Agda}、反駁されるところでは `∅`{.Agda} である。成員 `z`{.Agda} は `∅ ∈ z`{.Agda} の小さな真理値を与える。
+Ω♯ リサイズは、提示にとって十分であるだけではない。それは提示が述べることそのものである。`∅`{.Agda} と `{∅}`{.Agda} を成員とする二元集合の成員の型はすでに `Ω♯ ℓ`{.Agda} と同値である。小さな真理値 `Q`{.Agda} は、`Q`{.Agda} の判定に沿って貼り合わせた成員を与え、それは `Q`{.Agda} が成り立つところでは `{∅}`{.Agda}、反駁されるところでは `∅`{.Agda} である。成員 `z`{.Agda} は `∅ ∈ z`{.Agda} の小さな真理値を与える。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1104,17 +1104,17 @@ private module TwoElement where
 **Construction** (`one`{.Agda} `two`{.Agda})
 
 - `one`{.Agda} is the set `{∅}`{.Agda}, indexed by one point.
-- `two`{.Agda} is the set `{∅, {∅}}`{.Agda}, indexed by two points sent to `∅`{.Agda} and to `one`{.Agda}.
+- `two`{.Agda} is the two-element set, indexed by two points sent to `∅`{.Agda} and to `one`{.Agda}.
 <!--zh-->
 **构造** (`one`{.Agda} `two`{.Agda})
 
 - `one`{.Agda} 是集合 `{∅}`{.Agda}，以一个点为索引。
-- `two`{.Agda} 是集合 `{∅, {∅}}`{.Agda}，以两个点为索引，它们分别被送到 `∅`{.Agda} 与 `one`{.Agda}。
+- `two`{.Agda} 是二元集合，以两个点为索引，它们分别被送到 `∅`{.Agda} 与 `one`{.Agda}。
 <!--ja-->
 **構成** (`one`{.Agda} `two`{.Agda})
 
 - `one`{.Agda} は集合 `{∅}`{.Agda} で、一点で添字づけられる。
-- `two`{.Agda} は集合 `{∅, {∅}}`{.Agda} で、二点で添字づけられ、それらは `∅`{.Agda} と `one`{.Agda} に送られる。
+- `two`{.Agda} は二元集合で、二点で添字づけられ、それらは `∅`{.Agda} と `one`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -1388,11 +1388,11 @@ For a proof `q`{.Agda} of `Q`{.Agda}, the gluing law identifies `sub Q`{.Agda} w
 </details>
 
 <!--en-->
-**Theorem** (`presentation`{.Agda}) Every set of the hierarchy has an essentially small type of members exactly when Ω♯-resizing holds. One direction is `small`{.Agda} of the presentation chapter; the other reads a small copy of `Ω♯ ℓ`{.Agda} off the members of `{∅, {∅}}`{.Agda}.
+**Theorem** (`presentation`{.Agda}) Every set of the hierarchy has an essentially small type of members exactly when Ω♯-resizing holds. One direction is [small](V.Presentation.html#small){.Agda} of the presentation chapter; the other reads a small copy of `Ω♯ ℓ`{.Agda} off the members of `two`{.Agda}.
 <!--zh-->
-**定理** (`presentation`{.Agda}) [层级]{.term-ref #hierarchy}中每个集合都有本质上小的成员类型，当且仅当 Ω♯ 降级成立。一个方向是呈现一章的 `small`{.Agda}；另一个方向从 `{∅, {∅}}`{.Agda} 的成员读出 `Ω♯ ℓ`{.Agda} 的小副本。
+**定理** (`presentation`{.Agda}) [层级]{.term-ref #hierarchy}中每个集合都有本质上小的成员类型，当且仅当 Ω♯ 降级成立。一个方向是呈现一章的 [small](V.Presentation.html#small){.Agda}；另一个方向从 `two`{.Agda} 的成员读出 `Ω♯ ℓ`{.Agda} 的小副本。
 <!--ja-->
-**定理** (`presentation`{.Agda}) 階層のすべての集合が本質的に小さな成員の型をもつのは、Ω♯ リサイズが成り立つときであり、そのときに限る。一方の向きは提示の章の `small`{.Agda} であり、他方は `{∅, {∅}}`{.Agda} の成員から `Ω♯ ℓ`{.Agda} の小さな複製を読み取る。
+**定理** (`presentation`{.Agda}) 階層のすべての集合が本質的に小さな成員の型をもつのは、Ω♯ リサイズが成り立つときであり、そのときに限る。一方の向きは提示の章の [small](V.Presentation.html#small){.Agda} であり、他方は `two`{.Agda} の成員から `Ω♯ ℓ`{.Agda} の小さな複製を読み取る。
 <!--/-->
 
 ```agda
