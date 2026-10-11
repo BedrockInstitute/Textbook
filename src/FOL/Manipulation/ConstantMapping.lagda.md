@@ -61,9 +61,9 @@ The syntax is functorial in its constant domain: a map `K → K'` pushes through
 <!--en-->
 On terms the action leaves no room for choice. `mapTm` takes the relabelling function `f : K → K'` and a term of free-variable [arity]{.term-ref #arity} `n`, and returns a term of the same [arity]{.term-ref #arity} `n`: the constant `con k` becomes `con (f k)` and the variable `var i` is returned unchanged. This is a relabelling of constant symbols only; it is not substitution and has no effect on variables.
 <!--zh-->
-在词项上，这个作用没有别的选择。`mapTm` 取改名函数 `f : K → K'` 和自由变元个数为 `n` 的词项，返回的词项仍有同样的个数 `n`：常元 `con k` 变为 `con (f k)`，变元 `var i` 原样返回。这只是对常元符号的改名，不是代入，对变元也没有任何作用。
+在词项上，这个作用没有别的选择。`mapTm` 取改名函数 `f : K → K'` 和自由变元的[元数]{.term-ref #arity}为 `n` 的词项，返回的词项仍有同样的[元数]{.term-ref #arity} `n`：常元 `con k` 变为 `con (f k)`，变元 `var i` 原样返回。这只是对常元符号的改名，不是代入，对变元也没有任何作用。
 <!--ja-->
-項に対する作用には選びようがない。`mapTm` は改名関数 `f : K → K'` と自由変数の個数 `n` の項を受け取り、同じ個数 `n` の項を返す。定数 `con k` は `con (f k)` になり、変数 `var i` はそのまま返る。これは定数記号の改名だけであり、代入ではなく、変数にはいかなる作用も持たない。
+項に対する作用には選びようがない。`mapTm` は改名関数 `f : K → K'` と自由変数の[アリティ]{.term-ref #arity} `n` の項を受け取り、同じ[アリティ]{.term-ref #arity} `n` の項を返す。定数 `con k` は `con (f k)` になり、変数 `var i` はそのまま返る。これは定数記号の改名だけであり、代入ではなく、変数にはいかなる作用も持たない。
 <!--/-->
 
 ```agda
@@ -78,9 +78,9 @@ mapFo : ∀ {ℓ ℓ'} {K : Type ℓ} {K' : Type ℓ'} {n}
 <!--en-->
 An atomic formula shows how the action extends to formulas. The image of `t ∈̇ u` under `mapFo` is `mapTm f t ∈̇ mapTm f u`: the same relation applied to the two mapped terms, over the same [arity]{.term-ref #arity} `n`. So the running example `var 0 ∈̇ con k` maps to `var 0 ∈̇ con (f k)`, in which only the constant has moved.
 <!--zh-->
-原子公式显示了这一作用如何扩展到公式。`t ∈̇ u` 在 `mapFo` 下的像是 `mapTm f t ∈̇ mapTm f u`：同一关系施加于映射后的两个词项，自由变元个数仍是 `n`。于是我们的例子 `var 0 ∈̇ con k` 映为 `var 0 ∈̇ con (f k)`，其中只有常元移动了。
+原子公式显示了这一作用如何扩展到公式。`t ∈̇ u` 在 `mapFo` 下的像是 `mapTm f t ∈̇ mapTm f u`：同一关系施加于映射后的两个词项，[元数]{.term-ref #arity}仍是 `n`。于是我们的例子 `var 0 ∈̇ con k` 映为 `var 0 ∈̇ con (f k)`，其中只有常元移动了。
 <!--ja-->
-原子論理式が、この作用の論理式への拡張のされ方を示す。`t ∈̇ u` の `mapFo` による像は `mapTm f t ∈̇ mapTm f u` である。同じ関係が、写像後の二つの項に、同じ個数 `n` の上で施される。したがって先の例 `var 0 ∈̇ con k` は `var 0 ∈̇ con (f k)` に写り、動くのは定数だけである。
+原子論理式が、この作用の論理式への拡張のされ方を示す。`t ∈̇ u` の `mapFo` による像は `mapTm f t ∈̇ mapTm f u` である。同じ関係が、写像後の二つの項に、同じ[アリティ]{.term-ref #arity} `n` の上で施される。したがって先の例 `var 0 ∈̇ con k` は `var 0 ∈̇ con (f k)` に写り、動くのは定数だけである。
 <!--/-->
 
 ```agda
@@ -94,9 +94,9 @@ mapFo f (φ ∨̇ ψ)  = mapFo f φ ∨̇ mapFo f ψ
 <!--en-->
 A quantified formula shows that logical structure is untouched. Under `mapFo`, a quantifier prefix is kept and its body, of [arity]{.term-ref #arity} `suc n`, is mapped recursively and returned with the same [arity]{.term-ref #arity}; each connective is rebuilt on the mapped subformulas. The operation neither adds nor removes a binder, and no constructor ever changes shape; falsity `⊥̇`, which carries no constant, maps to itself.
 <!--zh-->
-量化公式表明逻辑结构不受影响。在 `mapFo` 下，量词前缀保持不变，其自由变元个数为 `suc n` 的主体被递归映射，个数仍是 `suc n`；每个联结词在映射后的子公式上重建。该操作既不增加也不删除约束子，任何构造子的形状都不会改变；不含常元的假 `⊥̇` 映到自身。
+量化公式表明逻辑结构不受影响。在 `mapFo` 下，量词前缀保持不变，其[元数]{.term-ref #arity}为 `suc n` 的主体被递归映射，[元数]{.term-ref #arity}仍是 `suc n`；每个联结词在映射后的子公式上重建。该操作既不增加也不删除约束子，任何构造子的形状都不会改变；不含常元的假 `⊥̇` 映到自身。
 <!--ja-->
-量化された論理式は、論理構造が損なわれないことを示す。`mapFo` の下で、量化子の前置きはそのまま保たれ、自由変数の個数 `suc n` の本体は再帰的に写像されて同じ個数で返る。各論理結合子は写像後の部分式の上で再構成される。この操作は束縛子を増やしも減らしもせず、どの構成子も形を変えない。定数を含まない偽 `⊥̇` はそのまま写る。
+量化された論理式は、論理構造が損なわれないことを示す。`mapFo` の下で、量化子の前置きはそのまま保たれ、[アリティ]{.term-ref #arity} `suc n` の本体は再帰的に写像されて同じ[アリティ]{.term-ref #arity}で返る。各論理結合子は写像後の部分式の上で再構成される。この操作は束縛子を増やしも減らしもせず、どの構成子も形を変えない。定数を含まない偽 `⊥̇` はそのまま写る。
 <!--/-->
 
 ```agda
@@ -217,9 +217,9 @@ embed = mapFo ⊥*-rec
 <!--zh-->
 ## 小结
 
-`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束子与个数均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
+`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束子与[元数]{.term-ref #arity}均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
 <!--ja-->
 ## まとめ
 
-`mapTm` と `mapFo` は、定数域の写像が構文の水準で行う作用を表す。定数は改名され、変数・束縛子・個数はそのままである。`mapFo-comp` はこの作用が合成に関して関手的であることを証明し、`embed` は無パラメータの場合の例で、後の定数の改名とパラメータ抽象化の基礎になる。
+`mapTm` と `mapFo` は、定数域の写像が構文の水準で行う作用を表す。定数は改名され、変数・束縛子・[アリティ]{.term-ref #arity}はそのままである。`mapFo-comp` はこの作用が合成に関して関手的であることを証明し、`embed` は無パラメータの場合の例で、後の定数の改名とパラメータ抽象化の基礎になる。
 <!--/-->

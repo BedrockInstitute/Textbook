@@ -2602,7 +2602,7 @@ matching = "auto"
 recap_en = "The Kuratowski pair `pr a b`{.Agda}, whose members are the singleton of `a`{.Agda} and the pair of `a`{.Agda} and `b`{.Agda}. Equal ordered pairs have equal coordinates (`pr-inj`{.Agda}). It is a set, unlike a dependent pair of the host."
 recap_zh = "Kuratowski 有序对 `pr a b`{.Agda}，其元素是 `a`{.Agda} 的单元素集以及 `a`{.Agda} 与 `b`{.Agda} 的配对。相等的有序对坐标也相等 (`pr-inj`{.Agda})。它是集合，不同于宿主的依值对。"
 recap_ja = "Kuratowski の順序対 `pr a b`{.Agda}。その要素は `a`{.Agda} の一元集合と、`a`{.Agda} と `b`{.Agda} の対である。等しい順序対は座標も等しい (`pr-inj`{.Agda})。ホストの依存対とは異なり、集合である。"
-notes = "Kuratowski pairs are written with the Latin name in all three languages (Kuratowski 对 / Kuratowski の順序対 are not used). zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this. Earlier uses in FOL.ZFStructure (en) and FOL.Coding (zh) link it explicitly."
+notes = "Kuratowski pairs keep the Latin surname in all three languages: zh Kuratowski 有序对 and ja Kuratowski の順序対, as in V.Coding (some later ja chapters write Kuratowski 順序対); not the transliteration 库拉托夫斯基对. zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this. Earlier uses in FOL.ZFStructure (en) and FOL.Coding (zh) link it explicitly."
 
 [[term]]
 category = "Set theory"

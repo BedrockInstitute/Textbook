@@ -47,15 +47,15 @@ open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
 <!--en-->
 ## Keys of formulas
 
-A satisfaction table records, for each subformula, the set of environments that satisfy it, and it must say which subformula an entry belongs to. The label is the key of the formula: the numeral of its arity paired with its code. The arity is part of the key because the code alone does not determine it, since the code of falsity, for one, does not mention the arity. We work in the constructible universe, where `S`{.Agda} is the carrier and `x ∈ᵗ y`{.Agda} is membership in the hierarchy. The path induction `J`{.Agda} is used once below, to transport along an equality of arities.
+A satisfaction table records, for each subformula, the set of environments that satisfy it, and it must say which subformula an entry belongs to. An entry is identified by the key of its formula: the numeral of its arity paired with its code. The arity is part of the key because the code alone does not determine it, since the code of falsity, for one, does not mention the arity. We work in the constructible universe, where `S`{.Agda} is the carrier and `x ∈ᵗ y`{.Agda} is membership in the hierarchy. The path induction `J`{.Agda} is used once below, to transport along an equality of arities.
 <!--zh-->
 ## 公式的键
 
-满足关系表为每个子公式记录满足它的环境之集，并且必须说明一个条目属于哪个子公式。标签就是公式的键：其元数的数码与其码配成的对。元数是键的一部分，因为仅凭码并不能确定元数，例如假的码就不提及元数。我们在可构造宇宙中工作，`S`{.Agda} 是它的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系。路径归纳 `J`{.Agda} 在下文只用一次，用来沿元数之间的等式传输。
+满足关系表为每个子公式记录满足它的环境之集，并且必须说明一个条目属于哪个子公式。条目由其公式的键来识别：键是其元数的数码与其码配成的对。元数是键的一部分，因为仅凭码并不能确定元数，例如假的码就不提及元数。我们在可构造宇宙中工作，`S`{.Agda} 是它的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系。路径归纳 `J`{.Agda} 在下文只用一次，用来沿元数之间的等式传输。
 <!--ja-->
 ## 論理式の鍵
 
-充足関係表は各部分式について、それを充足する環境の集合を記録し、項目がどの部分式に属するかを示さなければならない。タグは論理式の鍵、すなわちそのアリティの数項と符号の対である。符号だけではアリティが定まらない。たとえば偽の符号はアリティに言及しない。このためアリティを鍵に含める。構成可能宇宙で議論し、`S`{.Agda} はその台、`x ∈ᵗ y`{.Agda} は階層での帰属関係である。経路帰納法 `J`{.Agda} は以下で一度だけ、アリティの間の等式に沿った輸送に使う。
+充足関係表は各部分式について、それを充足する環境の集合を記録し、項目がどの部分式に属するかを示さなければならない。項目はその論理式の鍵で識別される。鍵とは、そのアリティの数項と符号の対である。符号だけではアリティが定まらない。たとえば偽の符号はアリティに言及しない。このためアリティを鍵に含める。構成可能宇宙で議論し、`S`{.Agda} はその台、`x ∈ᵗ y`{.Agda} は階層での帰属関係である。経路帰納法 `J`{.Agda} は以下で一度だけ、アリティの間の等式に沿った輸送に使う。
 <!--/-->
 
 ```agda
