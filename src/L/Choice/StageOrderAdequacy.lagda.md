@@ -1045,7 +1045,7 @@ If the successor is a member of `α`{.Agda}, monotonicity of the stages (`Lset-m
 <!--zh-->
 若后继是 `α`{.Agda} 的元素，[层]{.term-ref #stage}的单调性 (`Lset-mono`{.Agda}) 把成员关系带到 `Lset α`{.Agda}。
 <!--ja-->
-後者が `α`{.Agda} の要素なら、段階の単調性 (`Lset-mono`{.Agda}) が所属を `Lset α`{.Agda} まで運ぶ。
+その後者が `α`{.Agda} の要素なら、段階の単調性 (`Lset-mono`{.Agda}) が所属を `Lset α`{.Agda} まで運ぶ。
 <!--/-->
 
 ```agda
@@ -1058,7 +1058,7 @@ If the successor equals `α`{.Agda}, we rewrite along the equation.
 <!--zh-->
 若后继等于 `α`{.Agda}，沿等式改写即可。
 <!--ja-->
-後者が `α`{.Agda} に等しいなら、その等式に沿って書き換える。
+その後者が `α`{.Agda} に等しいなら、その等式に沿って書き換える。
 <!--/-->
 
 ```agda

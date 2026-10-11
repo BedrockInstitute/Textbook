@@ -164,7 +164,7 @@ The relation `before zero`{.Agda} is false, and `before (suc n)`{.Agda} holds be
 <!--ja-->
 ## 有限段階上の関係を集合にする
 
-関係 `before zero`{.Agda} は偽であり、`before (suc n)`{.Agda} は、`finiteStage n`{.Agda} の中で二つの集合が相違する最初の点 (`before n`{.Agda} で測る) が後者に属するとき、それらの間で成り立つ。集合 `relAt n`{.Agda} も同じ再帰に従う。ゼロでは空集合である。後者では、新しい段階の要素の順序対の中から、論理式 `RelCond`{.Agda} による分出で切り出される。この論理式は、その順序対が `(x , y)`{.Agda} であり、`x`{.Agda} が前の段階の上で `y`{.Agda} に先行すると述べる。このとき前の関係は集合 `relAt n`{.Agda} 自身である。分出には切り出す元の集合が要るので、まず有限段階の要素の順序対をすべて一つの容器に集める。
+関係 `before zero`{.Agda} は偽であり、`before (suc n)`{.Agda} は、`finiteStage n`{.Agda} の中で二つの集合が相違する最初の点 (`before n`{.Agda} で測る) が後者に属するとき、それらの間で成り立つ。集合 `relAt n`{.Agda} も同じ再帰に従う。ゼロでは空集合である。後者 `suc n`{.Agda} では、新しい段階の要素の順序対の中から、論理式 `RelCond`{.Agda} による分出で切り出される。この論理式は、その順序対が `(x , y)`{.Agda} であり、`x`{.Agda} が前の段階の上で `y`{.Agda} に先行すると述べる。このとき前の関係は集合 `relAt n`{.Agda} 自身である。分出には切り出す元の集合が要るので、まず有限段階の要素の順序対をすべて一つの容器に集める。
 <!--/-->
 
 <!--en-->
@@ -357,7 +357,7 @@ At a successor, `hasSeparationL`{.Agda} separates from the container `pairsAt (s
 <!--zh-->
 在后继处，`hasSeparationL`{.Agda} 从容器 `pairsAt (suc n)`{.Agda} 中分离出满足 `RelCond`{.Agda} 的有序对，其中上一个关系 `relAt n`{.Agda}、上一[层]{.term-ref #stage} `stageS n`{.Agda} 和新[层]{.term-ref #stage} `stageS (suc n)`{.Agda} 作为常元。被分离出的集合是唯一解的第一分量。
 <!--ja-->
-後者では、`hasSeparationL`{.Agda} が容器 `pairsAt (suc n)`{.Agda} から、`RelCond`{.Agda} を満たす順序対を分出する。このとき前の関係 `relAt n`{.Agda}、前の段階 `stageS n`{.Agda}、新しい段階 `stageS (suc n)`{.Agda} が定数として入る。分出された集合は、一意な解の第一成分である。
+後者 `suc n`{.Agda} では、`hasSeparationL`{.Agda} が容器 `pairsAt (suc n)`{.Agda} から、`RelCond`{.Agda} を満たす順序対を分出する。このとき前の関係 `relAt n`{.Agda}、前の段階 `stageS n`{.Agda}、新しい段階 `stageS (suc n)`{.Agda} が定数として入る。分出された集合は、一意な解の第一成分である。
 <!--/-->
 
 ```agda
@@ -510,7 +510,7 @@ At a successor, the member satisfies `RelCond`{.Agda}, a formula whose nested ex
 <!--zh-->
 在后继处，这个元素满足 `RelCond`{.Agda}，它的嵌套存在量词都是层化存在量化。目标也是层化存在量化，所以 `bind♯`{.Agda} 依次打开它们，`map♯`{.Agda} 处理最后一个。它们给出等于 `relAt n`{.Agda} 的变元 `r`{.Agda}、等于 `stageS n`{.Agda} 的变元 `a`{.Agda}，以及端点 `x`{.Agda} 与 `y`{.Agda}。为此所需的准备由下面的辅助定义完成。
 <!--ja-->
-後者では、この要素は `RelCond`{.Agda} を満たす。この論理式の入れ子の存在量化はどれも層化存在量化である。ゴールも層化存在量化なので、`bind♯`{.Agda} がそれらを順に開き、`map♯`{.Agda} が最後の一つを処理する。得られるのは、`relAt n`{.Agda} に等しい変数 `r`{.Agda}、`stageS n`{.Agda} に等しい変数 `a`{.Agda}、そして端点 `x`{.Agda} と `y`{.Agda} である。そのための準備は以下の補助定義が行う。
+後者 `suc n`{.Agda} では、この要素は `RelCond`{.Agda} を満たす。この論理式の入れ子の存在量化はどれも層化存在量化である。ゴールも層化存在量化なので、`bind♯`{.Agda} がそれらを順に開き、`map♯`{.Agda} が最後の一つを処理する。得られるのは、`relAt n`{.Agda} に等しい変数 `r`{.Agda}、`stageS n`{.Agda} に等しい変数 `a`{.Agda}、そして端点 `x`{.Agda} と `y`{.Agda} である。そのための準備は以下の補助定義が行う。
 <!--/-->
 
 ```agda
@@ -709,7 +709,7 @@ At a successor we show that the pair `prS x y`{.Agda} meets both parts of the sp
 <!--zh-->
 在后继处，我们证明有序对 `prS x y`{.Agda} 满足规格 `relAt-mem`{.Agda} 的两部分，即属于容器和满足公式 `RelCond`{.Agda}。再沿等式 `prS-fst`{.Agda} 与 `qq`{.Agda} 传输，把这个成员关系移到 `zv`{.Agda} 上。
 <!--ja-->
-後者では、順序対 `prS x y`{.Agda} が仕様 `relAt-mem`{.Agda} の二つの部分、すなわち容器への所属と論理式 `RelCond`{.Agda} をともに満たすことを示す。その後、等式 `prS-fst`{.Agda} と `qq`{.Agda} に沿った輸送で、所属を `zv`{.Agda} に移す。
+後者 `suc n`{.Agda} では、順序対 `prS x y`{.Agda} が仕様 `relAt-mem`{.Agda} の二つの部分、すなわち容器への所属と論理式 `RelCond`{.Agda} をともに満たすことを示す。その後、等式 `prS-fst`{.Agda} と `qq`{.Agda} に沿った輸送で、所属を `zv`{.Agda} に移す。
 <!--/-->
 
 ```agda

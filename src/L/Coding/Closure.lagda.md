@@ -331,7 +331,7 @@ The other two relations raise the arity. The successor is supplied by an existen
 - `oneSuccAt`{.Agda} 用于无界量词，要求后继元数下载荷为 `a3`{.Agda} 的键在集合中。
 - `succSndAt`{.Agda} 用于有界量词，要求后继元数下载荷为 `b4`{.Agda}，即第二分量的键在集合中，因为有界量词的第一分量是词项。
 <!--ja-->
-残る二つの関係はアリティを上げる。後者はモデル上の存在量化子で与えられる。位置 `zero`{.Agda} にある新しい束縛変数は、`sucAtL`{.Agda} によりアリティの後者であり、それとペイロードの対は集合に属する。
+残る二つの関係はアリティを上げる。アリティの後者はモデル上の存在量化子で与えられる。位置 `zero`{.Agda} にある新しい束縛変数は、`sucAtL`{.Agda} によりアリティの後者であり、それとペイロードの対は集合に属する。
 
 **構成** (`oneSuccAt`{.Agda} `succSndAt`{.Agda})
 
