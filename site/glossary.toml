@@ -206,9 +206,9 @@ introduced_in = "V.Hierarchy"
 matching = "auto"
 show_original = ["zh"]
 forms_en = ["cumulative hierarchies"]
-recap_en = "The higher inductive type `V♯`{.Agda} of sets: each set is given by a small family of sets, the type is closed under gluing along irrefutable propositions, and membership `_∈_`{.Agda} takes values in null propositions. It is the carrier of the ambient model."
-recap_zh = "集合的高阶归纳类型 `V♯`{.Agda}：每个集合由一个小的集合族给出，类型在沿不可反驳命题的粘合下封闭，成员关系 `_∈_`{.Agda} 取值于零化命题。它是环境模型的载体。"
-recap_ja = "集合の高階帰納型 `V♯`{.Agda}。各集合は小さな集合の族で与えられ、型は反論不能な命題に沿った貼り合わせで閉じており、帰属関係 `_∈_`{.Agda} は零化命題に値をとる。周囲のモデルの台である。"
+recap_en = "In set theory, all sets obtained from the empty set by iterating the power set and taking unions at limits: the union of the stages Vα. Following HoTT, the book constructs it as the higher inductive type `V♯`{.Agda} of sets, closed under gluing along irrefutable propositions."
+recap_zh = "集合论中由空集出发、反复取幂集并在极限处取并而得的全体集合，即各层 Vα 之并。本书沿用 HoTT 的做法，把它构造为集合的高阶归纳类型 `V♯`{.Agda}，并让它在沿不可反驳命题的粘合下封闭。"
+recap_ja = "集合論で、空集合から冪集合を繰り返しとり、極限で和をとって得られる集合全体、すなわち各段階 Vα の和。本書は HoTT にならい、それを集合の高階帰納型 `V♯`{.Agda} として構成し、反論不能な命題に沿った貼り合わせで閉じさせる。"
 presence = true
 notes = "V; the zh rendering is already in use in site/reading-catalog.json"
 
