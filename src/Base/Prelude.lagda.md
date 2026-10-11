@@ -13,7 +13,7 @@ module Base.Prelude where
 
 <!--en-->
 
-In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct models of set theory, interpret their [sentences]{.term-ref #object-sentence} and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic model.
+In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct [models]{.term-ref #model} of set theory, interpret their [sentences]{.term-ref #object-sentence} and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic [model]{.term-ref #model}.
 
 This chapter introduces that vocabulary through its mathematical meaning and use. There is no need to memorize every symbol: later chapters import these notions together from `Base.Prelude`{.Agda}, and you can return here whenever a definition needs refreshing.
 
@@ -28,7 +28,7 @@ Hover over a marked name or expression to see its type; names in the popup can b
 Keywords and syntax symbols offer brief explanations and links to the official Agda manual, while terms lead back to where they are first introduced. Basic vocabulary leads first to its explanation in this chapter; to explore a library definition further, follow the visible Cubical imports to its source.
 <!--zh-->
 
-本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的模型，解释其中的[句子]{.term-ref #object-sentence}，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论模型内部的对象。
+本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的[模型]{.term-ref #model}，解释其中的[句子]{.term-ref #object-sentence}，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论[模型]{.term-ref #model}内部的对象。
 
 本章从数学含义和实际用法两方面介绍这些词汇。不必一次记住所有符号：后续章节会从 `Base.Prelude`{.Agda} 统一引入它们，遇到不熟悉的概念时，再回到这里查阅即可。
 
@@ -43,7 +43,7 @@ Keywords and syntax symbols offer brief explanations and links to the official A
 关键字和语法符号附有简短解释及 Agda 官方文档链接，术语则链接到首次引入的位置。基础词汇先指向本章的讲解；若想进一步了解库中的定义，可以沿可见的 Cubical 导入代码进入原文。
 <!--ja-->
 
-本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論のモデルを構成し、その[文]{.term-ref #object-sentence}を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論のモデル内部の対象とは異なる。
+本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論の[モデル]{.term-ref #model}を構成し、その[文]{.term-ref #object-sentence}を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論の[モデル]{.term-ref #model}内部の対象とは異なる。
 
 本章では、その語彙を数学的な意味と使い方から紹介する。記号を一度に覚える必要はない。後の章では `Base.Prelude`{.Agda} からまとめて導入するので、必要なときにここへ戻り、意味を確かめればよい。
 
@@ -2133,7 +2133,7 @@ A proposition that depends on an object can select exactly those objects for whi
 
 Here **class** means a class in the sense of set theory, not a type in type theory. Throughout this book, *class* refers to the former and *type* to the latter. The two are closely related in the formalization, but they are not the same notion. A type determines which terms may be its elements; a class selects, by a property, the objects that satisfy it from an already specified type.
 
-This collection of objects under consideration is the class's **[domain]{.term-intro #domain}**. When it is written `A`{.Agda}, the domain is a type `A`{.Agda} whose elements are all the objects currently being classified. Calling `A`{.Agda} a domain says only that a variable `x : A`{.Agda} may range over these objects; it does not equip `A`{.Agda} with membership, operations or any other structure. Later, when we construct a model of set theory, we add a set-theoretic membership relation to `A`{.Agda}. It then also becomes the [carrier]{.term-intro #carrier} of the model, and its elements play the role of sets in that model.
+This collection of objects under consideration is the class's **[domain]{.term-intro #domain}**. When it is written `A`{.Agda}, the domain is a type `A`{.Agda} whose elements are all the objects currently being classified. Calling `A`{.Agda} a domain says only that a variable `x : A`{.Agda} may range over these objects; it does not equip `A`{.Agda} with membership, operations or any other structure. Later, when we construct a [model]{.term-ref #model} of set theory, we add a set-theoretic membership relation to `A`{.Agda}. It then also becomes the [carrier]{.term-intro #carrier} of the [model]{.term-ref #model}, and its elements play the role of sets in that [model]{.term-ref #model}.
 
 A class over a domain `A`{.Agda} is represented by a function:
 
@@ -2141,19 +2141,19 @@ A class over a domain `A`{.Agda} is represented by a function:
 
 For each `x : A`{.Agda}, the proposition `M x`{.Agda} says that `x`{.Agda} has the property specified by the class `M`{.Agda}. Thus `M`{.Agda} does not send `x`{.Agda} to another object that is collected somewhere. It assigns a proposition to each `x`{.Agda}, and the objects satisfying that proposition are precisely the objects belonging to the class.
 
-This explains why we can discuss classes before introducing sets. A class here is a predicate defined in the metatheory. It requires only a domain and the universe of propositions; it neither presupposes that sets have been defined in the object theory nor asserts that the class itself is a set. Once later chapters equip the domain with a set-theoretic structure, such classes can describe the sets in the model that satisfy a chosen property.
+This explains why we can discuss classes before introducing sets. A class here is a predicate defined in the metatheory. It requires only a domain and the universe of propositions; it neither presupposes that sets have been defined in the object theory nor asserts that the class itself is a set. Once later chapters equip the domain with a set-theoretic [structure]{.term-ref #structure}, such classes can describe the sets in the [model]{.term-ref #model} that satisfy a chosen property.
 
 Class membership is written `x ∈ᶜ M`{.Agda} and read "`x`{.Agda} belongs to the class `M`{.Agda}". Its meaning is the proposition that `M`{.Agda} assigns to `x`{.Agda}:
 
 <div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a model of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the [object language]{.term-ref #object-language}.
+To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a [model]{.term-ref #model} of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the [object language]{.term-ref #object-language}.
 <!--zh-->
 一个随对象变化的命题，可以从给定的一批对象中挑出恰好使它成立的对象。集合论把这种由性质划定的对象范围称为类。
 
 这里的「类」是集合论中的 **class**，不是类型论中的 **type**。本书以后约定：**类**专指 class，**类型**专指 type。二者在形式化中关系密切，但不是同一个概念。类型规定哪些项可以作为它的元素；类则在已经给定的一批对象中，用一个性质挑出满足它的对象。
 
-类所考察的这批对象称为它的**[论域]{.term-intro #domain}**。写作 `A`{.Agda} 时，论域就是一个类型 `A`{.Agda}，它的元素是当前接受分类的全部对象。称 `A`{.Agda} 为论域，只说明变量 `x : A`{.Agda} 可以在这些对象中取值，并不表示 `A`{.Agda} 已经具有成员关系、运算或其他结构。后文构造集合论模型时，我们会在 `A`{.Agda} 上加入集合论的成员关系；此时，`A`{.Agda} 也将成为该模型的[载体]{.term-intro #carrier}，它的元素则充当模型中的集合。
+类所考察的这批对象称为它的**[论域]{.term-intro #domain}**。写作 `A`{.Agda} 时，论域就是一个类型 `A`{.Agda}，它的元素是当前接受分类的全部对象。称 `A`{.Agda} 为论域，只说明变量 `x : A`{.Agda} 可以在这些对象中取值，并不表示 `A`{.Agda} 已经具有成员关系、运算或其他结构。后文构造集合论[模型]{.term-ref #model}时，我们会在 `A`{.Agda} 上加入集合论的成员关系；此时，`A`{.Agda} 也将成为该[模型]{.term-ref #model}的[载体]{.term-intro #carrier}，它的元素则充当[模型]{.term-ref #model}中的集合。
 
 论域 `A`{.Agda} 上的类由一个函数表示：
 
@@ -2161,19 +2161,19 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 对于每个 `x : A`{.Agda}，命题 `M x`{.Agda} 表示「`x`{.Agda} 具有类 `M`{.Agda} 所规定的性质」。因此，`M`{.Agda} 并不是把 `x`{.Agda} 送到另一个被收集起来的对象，而是为每个 `x`{.Agda} 给出一个关于它的命题。满足这个命题的对象，正是属于该类的对象。
 
-这也解释了为什么我们还没有引入集合，就已经可以讨论类。此处的类是在元理论中定义的谓词，只需要一个论域和命题宇宙，并不需要先在对象理论中定义集合，也不声称这个类本身是一个集合。等到后文在这个论域上加入集合论结构以后，我们便可以用这种类描述模型中满足某项性质的集合。
+这也解释了为什么我们还没有引入集合，就已经可以讨论类。此处的类是在元理论中定义的谓词，只需要一个论域和命题宇宙，并不需要先在对象理论中定义集合，也不声称这个类本身是一个集合。等到后文在这个论域上加入集合论[结构]{.term-ref #structure}以后，我们便可以用这种类描述[模型]{.term-ref #model}中满足某项性质的集合。
 
 类的成员关系写作 `x ∈ᶜ M`{.Agda}，读作「`x`{.Agda} 属于类 `M`{.Agda}」。它的含义就是 `M`{.Agda} 为 `x`{.Agda} 指定的命题：
 
 <div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层面的谓词与后文在集合论模型中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
+因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层面的谓词与后文在集合论[模型]{.term-ref #model}中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
 <!--ja-->
 対象に依存する命題を使うと、与えられた対象のうち、その命題が成り立つものだけを選び出せる。集合論では、このように性質によって定められる対象の範囲をクラスと呼ぶ。
 
 ここでいう**クラス**は集合論における class であり、型理論における type ではない。本書では以後、集合論の意味のものを**クラス**、型理論の意味のものを**型**と呼び分ける。形式化の中で両者は密接に関係するが、同じ概念ではない。型はどの項がその要素になれるかを定め、クラスは、すでに与えられた対象の中から、ある性質を満たすものを選び出す。
 
-クラスが考察する対象の範囲を、そのクラスの**[論域]{.term-intro #domain}**と呼ぶ。`A`{.Agda} と書くとき、論域は型 `A`{.Agda} であり、その要素が現在分類されるすべての対象である。`A`{.Agda} を論域と呼ぶことは、変数 `x : A`{.Agda} がこれらの対象を動くということだけを表し、`A`{.Agda} に所属関係や演算などの構造がすでに備わっていることを意味しない。後に集合論のモデルを構成するとき、`A`{.Agda} に集合論的な所属関係を加える。そのとき `A`{.Agda} はモデルの[台]{.term-intro #carrier}にもなり、その要素がモデル内の集合の役割を果たす。
+クラスが考察する対象の範囲を、そのクラスの**[論域]{.term-intro #domain}**と呼ぶ。`A`{.Agda} と書くとき、論域は型 `A`{.Agda} であり、その要素が現在分類されるすべての対象である。`A`{.Agda} を論域と呼ぶことは、変数 `x : A`{.Agda} がこれらの対象を動くということだけを表し、`A`{.Agda} に所属関係や演算などの構造がすでに備わっていることを意味しない。後に集合論の[モデル]{.term-ref #model}を構成するとき、`A`{.Agda} に集合論的な所属関係を加える。そのとき `A`{.Agda} は[モデル]{.term-ref #model}の[台]{.term-intro #carrier}にもなり、その要素が[モデル]{.term-ref #model}内の集合の役割を果たす。
 
 論域 `A`{.Agda} 上のクラスは関数で表される。
 
@@ -2181,13 +2181,13 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 各 `x : A`{.Agda} に対して、命題 `M x`{.Agda} は「`x`{.Agda} がクラス `M`{.Agda} の定める性質を持つ」ことを表す。したがって `M`{.Agda} は、`x`{.Agda} をどこかに集められた別の対象へ送るのではない。各 `x`{.Agda} に命題を割り当て、その命題を満たす対象が、まさにそのクラスに属する対象である。
 
-これにより、集合をまだ導入していない段階でクラスを論じられる理由も分かる。ここでのクラスはメタ理論で定義される述語であり、必要なのは論域と命題の宇宙だけである。対象理論で集合がすでに定義されていることを前提とせず、クラス自身が集合であるとも主張しない。後にこの論域へ集合論の構造を加えれば、このようなクラスを使って、モデル内である性質を満たす集合を記述できる。
+これにより、集合をまだ導入していない段階でクラスを論じられる理由も分かる。ここでのクラスはメタ理論で定義される述語であり、必要なのは論域と命題の宇宙だけである。対象理論で集合がすでに定義されていることを前提とせず、クラス自身が集合であるとも主張しない。後にこの論域へ集合論の[構造]{.term-ref #structure}を加えれば、このようなクラスを使って、[モデル]{.term-ref #model}内である性質を満たす集合を記述できる。
 
 クラスへの所属を `x ∈ᶜ M`{.Agda} と書き、「`x`{.Agda} はクラス `M`{.Agda} に属する」と読む。その意味は、`M`{.Agda} が `x`{.Agda} に割り当てる命題である。
 
 <div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。クラスへの所属は対象がある性質を満たすかを述べ、集合間の所属関係は[対象言語]{.term-ref #object-language}の関係である。
+したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論の[モデル]{.term-ref #model}で解釈する集合間の所属関係から区別する。クラスへの所属は対象がある性質を満たすかを述べ、集合間の所属関係は[対象言語]{.term-ref #object-language}の関係である。
 <!--/-->
 
 ```agda

@@ -266,7 +266,7 @@ The constructors `∀̇∈`{.Agda} and `∃̇∈`{.Agda} say *for every member o
 ```
 
 <!--en-->
-The same rules for forming terms and formulas work with different choices of `K`{.Agda}. If `K`{.Agda} is a structure’s carrier, constant symbols can name its elements. Restricting the type of names restricts the available constant parameters; choosing the empty type `⊥*`{.Agda} leaves none. The number of variable positions is chosen independently through `n`{.Agda}.
+The same rules for forming terms and formulas work with different choices of `K`{.Agda}. If `K`{.Agda} is a [structure]{.term-ref #structure}’s carrier, constant symbols can name its elements. Restricting the type of names restricts the available constant parameters; choosing the empty type `⊥*`{.Agda} leaves none. The number of variable positions is chosen independently through `n`{.Agda}.
 
 ## [Sentences]{.term-intro #object-sentence} and [parameter-free formulas]{.term-intro #parameter-free-formula}
 
@@ -280,13 +280,13 @@ There are two distinct ways to rule out names. A **[sentence]{.term-ref #object-
 | neither | `Formula ⊥* 0`{.Agda} |
 : Free variables and constant names are restricted independently
 
-Because the empty type maps to any `K`{.Agda}, a parameter-free formula can be carried into any constant domain by the later constant-mapping operation. Such formulas can be enumerated without first enumerating the elements of a structure. This does not limit coding to parameter-free syntax: later chapters also code formulas whose constants come from a carrier.
+Because the empty type maps to any `K`{.Agda}, a parameter-free formula can be carried into any constant domain by the later constant-mapping operation. Such formulas can be enumerated without first enumerating the elements of a [structure]{.term-ref #structure}. This does not limit coding to parameter-free syntax: later chapters also code formulas whose constants come from a carrier.
 
 ## Recap
 
-The types record which constants and variable positions are available, while the quantifier constructors record how scope changes. They do not yet assign meanings to terms or formulas. To do that, we first need a structure in which their symbols can be interpreted.
+The types record which constants and variable positions are available, while the quantifier constructors record how scope changes. They do not yet assign meanings to terms or formulas. To do that, we first need a [structure]{.term-ref #structure} in which their symbols can be interpreted.
 <!--zh-->
-词项与公式的形成规则适用于不同的常元域 `K`{.Agda}。若取某个结构的载体作为 `K`{.Agda}，常元就能指名其中的任意元素；若只为一部分对象预留名字，可用的常元便随之减少；若取空类型 `⊥*`{.Agda}，就没有可用的常元。变元位置的数量则由 `n`{.Agda} 独立决定。
+词项与公式的形成规则适用于不同的常元域 `K`{.Agda}。若取某个[结构]{.term-ref #structure}的载体作为 `K`{.Agda}，常元就能指名其中的任意元素；若只为一部分对象预留名字，可用的常元便随之减少；若取空类型 `⊥*`{.Agda}，就没有可用的常元。变元位置的数量则由 `n`{.Agda} 独立决定。
 
 ## [句子]{.term-intro #object-sentence}与[无参公式]{.term-intro #parameter-free-formula}
 
@@ -300,13 +300,13 @@ The types record which constants and variable positions are available, while the
 | 两者均无 | `Formula ⊥* 0`{.Agda} |
 : 自由变元与常元名可以分别禁用
 
-空类型总能映入任意 `K`{.Agda}，所以后文的常元映射可以把无参公式送入任意常元域。这样，不必先枚举结构的元素，就能枚举无参公式。不过，能编码的并非只有无参公式：后文也会编码带有载体常元的公式。
+空类型总能映入任意 `K`{.Agda}，所以后文的常元映射可以把无参公式送入任意常元域。这样，不必先枚举[结构]{.term-ref #structure}的元素，就能枚举无参公式。不过，能编码的并非只有无参公式：后文也会编码带有载体常元的公式。
 
 ## 小结
 
-本章只规定词项和公式怎样写：常元与变元位置提供指代方式，量词决定新位置的作用范围。它们究竟指什么、公式何时成立，还没有规定。下一步先建立一个结构，用来解释这些符号。
+本章只规定词项和公式怎样写：常元与变元位置提供指代方式，量词决定新位置的作用范围。它们究竟指什么、公式何时成立，还没有规定。下一步先建立一个[结构]{.term-ref #structure}，用来解释这些符号。
 <!--ja-->
-項と論理式の作り方は、定数域 `K`{.Agda} の選び方によらず同じである。ある構造の台を `K`{.Agda} にすれば、その元を定数で名指せる。名前を付ける対象を一部に限れば、使える定数も減る。空型 `⊥*`{.Agda} を選べば、使える定数はない。変数位置の数は `n`{.Agda} で独立に決める。
+項と論理式の作り方は、定数域 `K`{.Agda} の選び方によらず同じである。ある[構造]{.term-ref #structure}の台を `K`{.Agda} にすれば、その元を定数で名指せる。名前を付ける対象を一部に限れば、使える定数も減る。空型 `⊥*`{.Agda} を選べば、使える定数はない。変数位置の数は `n`{.Agda} で独立に決める。
 
 ## [文]{.term-intro #object-sentence}と[パラメータを持たない論理式]{.term-intro #parameter-free-formula}
 
@@ -320,9 +320,9 @@ The types record which constants and variable positions are available, while the
 | どちらもなし | `Formula ⊥* 0`{.Agda} |
 : 自由変数と定数名は別々に使えなくできる
 
-空型から任意の `K`{.Agda} への写像がある。そこで後の定数写像を使えば、パラメータを持たない論理式をどの定数域にも移せる。構造の元を先に列挙しなくても、この種の論理式なら列挙できる。ただし、符号化できるのはこれだけではない。後の章では、台の元を定数として使う論理式も符号化する。
+空型から任意の `K`{.Agda} への写像がある。そこで後の定数写像を使えば、パラメータを持たない論理式をどの定数域にも移せる。[構造]{.term-ref #structure}の元を先に列挙しなくても、この種の論理式なら列挙できる。ただし、符号化できるのはこれだけではない。後の章では、台の元を定数として使う論理式も符号化する。
 
 ## まとめ
 
-本章で決めたのは、項と論理式の書き方である。定数と変数位置で対象を指し、量化子で新しい位置の作用域を定める。それらが何を指し、論理式がいつ成り立つかは、まだ決めていない。次は、その記号を解釈するための構造を用意する。
+本章で決めたのは、項と論理式の書き方である。定数と変数位置で対象を指し、量化子で新しい位置の作用域を定める。それらが何を指し、論理式がいつ成り立つかは、まだ決めていない。次は、その記号を解釈するための[構造]{.term-ref #structure}を用意する。
 <!--/-->

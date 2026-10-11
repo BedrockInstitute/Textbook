@@ -41,17 +41,17 @@ open import FOL.Syntax
 
 <!--en-->
 
-A model can quantify only over elements of its carrier, whereas terms and formulas initially live in the surrounding type theory. To make syntax available inside the model, this chapter assigns each term and formula an element of the carrier. A code is a tagged pair: the numeric [tag]{.term-intro #tag} identifies the outer constructor, and the [payload]{.term-intro #payload} contains the codes of its immediate parts. Set constants can appear directly as payloads because they already belong to the carrier.
+A [model]{.term-ref #model} can quantify only over elements of its carrier, whereas terms and formulas initially live in the surrounding type theory. To make syntax available inside the [model]{.term-ref #model}, this chapter assigns each term and formula an element of the carrier. A code is a tagged pair: the numeric [tag]{.term-intro #tag} identifies the outer constructor, and the [payload]{.term-intro #payload} contains the codes of its immediate parts. Set constants can appear directly as payloads because they already belong to the carrier.
 
 The construction assumes an injective pairing operation and an injective map from natural numbers. These hypotheses make both components recoverable from a tagged pair. The chapter first proves that term codes are injective, then defines formula codes for all ten constructors. Finally, a tag-indexed description of constructor shapes supports the proof that equal codes determine equal formulas of the same arity.
 <!--zh-->
 
-模型只能对其载体中的元素量化，而词项与公式起初存在于外部的类型论中。为了让模型内部能够使用语法，本章给每个词项和公式指派一个载体元素。一个码是带[标签]{.term-intro #tag}的对：[数码]{.term-ref #numeral}标签识别最外层构造子，[载荷]{.term-intro #payload}保存各直接组成部分的码。集合常元已经属于载体，因此可以直接充当载荷。
+[模型]{.term-ref #model}只能对其载体中的元素量化，而词项与公式起初存在于外部的类型论中。为了让[模型]{.term-ref #model}内部能够使用语法，本章给每个词项和公式指派一个载体元素。一个码是带[标签]{.term-intro #tag}的对：[数码]{.term-ref #numeral}标签识别最外层构造子，[载荷]{.term-intro #payload}保存各直接组成部分的码。集合常元已经属于载体，因此可以直接充当载荷。
 
 构造假设有一个单射配对运算和一个从自然数出发的单射；这两个条件保证带标签对的两部分都能恢复。本章先证明词项编码为单射，再为公式的十个构造子定义编码。最后，由标签索引的构造子形状描述支撑如下证明：同一元数的公式若码相等，则公式相等。
 <!--ja-->
 
-モデルが量化できるのは台の元だけであるが、項と論理式は初め、外側の型理論にある。構文をモデルの内部で利用できるように、本章では各項と論理式に台の元を割り当てる。符号は[タグ]{.term-intro #tag}付きの対であり、[数項]{.term-ref #numeral}のタグが最外側の構成子を識別し、[ペイロード]{.term-intro #payload}が直下の部分の符号を保持する。集合定数はすでに台に属するので、そのままペイロードにできる。
+[モデル]{.term-ref #model}が量化できるのは台の元だけであるが、項と論理式は初め、外側の型理論にある。構文を[モデル]{.term-ref #model}の内部で利用できるように、本章では各項と論理式に台の元を割り当てる。符号は[タグ]{.term-intro #tag}付きの対であり、[数項]{.term-ref #numeral}のタグが最外側の構成子を識別し、[ペイロード]{.term-intro #payload}が直下の部分の符号を保持する。集合定数はすでに台に属するので、そのままペイロードにできる。
 
 構成では、単射な対の操作と自然数からの単射を仮定する。この二つの仮定により、タグ付き対の両成分を復元できる。まず項の符号化が単射であることを証明し、次に論理式の十個の構成子すべてに符号を定める。最後に、タグで添字付けた構成子形状の記述を用いて、同じアリティの論理式は符号が等しければ等しいことを証明する。
 <!--/-->

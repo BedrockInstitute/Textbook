@@ -22,19 +22,19 @@ open import FOL.Hyperdoctrine
 
 <!--en-->
 
-The preceding chapter told us which claims about sets can be written, but not what would make one true. Before asking whether a written claim holds, we must decide what objects its expressions can refer to and how to test the two basic claims: that two objects are equal or that one belongs to the other. A **structure** supplies those choices.
+The preceding chapter told us which claims about sets can be written, but not what would make one true. Before asking whether a written claim holds, we must decide what objects its expressions can refer to and how to test the two basic claims: that two objects are equal or that one belongs to the other. A **[structure]{.term-ref #structure}** supplies those choices.
 
 This chapter specifies the data of a structure, then constructs its restriction to the objects satisfying a chosen property, and finally compares two structures along a map between their carriers. No set-theoretic axiom is assumed here.
 <!--zh-->
 
-上一章规定了关于集合的陈述可以怎样写，却还没有说明它们何时成立。要讨论一条陈述是否成立，首先要选定它所谈论的对象，再为「两个对象相等」和「一个对象属于另一个」给出解释。这些数据合在一起，就构成一个**结构**。
+上一章规定了关于集合的陈述可以怎样写，却还没有说明它们何时成立。要讨论一条陈述是否成立，首先要选定它所谈论的对象，再为「两个对象相等」和「一个对象属于另一个」给出解释。这些数据合在一起，就构成一个**[结构]{.term-ref #structure}**。
 
-本章先定义结构，再把对象的范围限制为满足某种性质的那些对象，构造相应的限制结构，最后沿载体之间的映射比较两个结构。整个过程不假设任何集合论公理。
+本章先定义结构，再把对象的范围限制为满足某种性质的那些对象，构造相应的[限制结构]{.term-ref #structure}，最后沿载体之间的映射比较两个结构。整个过程不假设任何集合论公理。
 <!--ja-->
 
-前章では集合についてどのような主張を書けるかを定めたが、その主張がいつ成り立つかはまだ決めていない。書かれた主張の意味を定めるには、そこで指す対象の範囲と、二つの基本的な関係、すなわち対象どうしの等しさと所属をどう判定するかを選ぶ必要がある。その選択を与えるのが**構造**である。
+前章では集合についてどのような主張を書けるかを定めたが、その主張がいつ成り立つかはまだ決めていない。書かれた主張の意味を定めるには、そこで指す対象の範囲と、二つの基本的な関係、すなわち対象どうしの等しさと所属をどう判定するかを選ぶ必要がある。その選択を与えるのが**[構造]{.term-ref #structure}**である。
 
-本章ではまず構造に必要なデータを定め、続いて、ある性質を満たす対象だけに制限した構造を作り、最後に台の間の写像に沿って二つの構造を比べる。ここでは集合論の公理を仮定しない。
+本章ではまず構造に必要なデータを定め、続いて、ある性質を満たす対象だけに[制限した構造]{.term-ref #structure}を作り、最後に台の間の写像に沿って二つの構造を比べる。ここでは集合論の公理を仮定しない。
 <!--/-->
 
 <!--en-->
@@ -58,11 +58,11 @@ Why supply an equality relation instead of using Agda's path equality `x ≡ y`{
 <!--/-->
 
 <!--en-->
-**Definition** (`ZFStructure`{.Agda}) At carrier level `ℓ`, the `record`{.Agda} takes a truth-value type `Ω` as a parameter. Its fields are a carrier `S : Type ℓ`{.Agda}, a proof that `S` is an h-set, and two relations `S → S → Ω`{.Agda} for equality and membership. The level of `Ω` need not equal `ℓ`. Keeping this underlying definition general lets us choose the truth values separately. No laws for either relation are assumed.
+**Definition** (`ZFStructure`{.Agda}) A [structure]{.term-intro #structure} at carrier level `ℓ` is a `record`{.Agda} that takes a truth-value type `Ω` as a parameter. Its fields are a carrier `S : Type ℓ`{.Agda}, a proof that `S` is an h-set, and two relations `S → S → Ω`{.Agda} for equality and membership. The level of `Ω` need not equal `ℓ`. Keeping this underlying definition general lets us choose the truth values separately. No laws for either relation are assumed.
 <!--zh-->
-**定义** (`ZFStructure`{.Agda}) 给定载体的等级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义结构。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的等级不必与 `ℓ` 相同。这样，[底层]{.gloss}定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
+**定义** (`ZFStructure`{.Agda}) 给定载体的等级 `ℓ` 和真值类型 `Ω`，用 `record`{.Agda} 定义[结构]{.term-intro #structure}。其字段包括载体 `S : Type ℓ`{.Agda}、`S` 为 h-集合的证明，以及两个类型为 `S → S → Ω`{.Agda} 的关系，分别解释相等与成员关系。`Ω` 的等级不必与 `ℓ` 相同。这样，[底层]{.gloss}定义保持一般性，真值类型可以独立选择。两种关系都不附加任何定律。
 <!--ja-->
-**定義** (`ZFStructure`{.Agda}) 台がレベル `ℓ` にあるとき、このレコードは真理値の型 `Ω` を引数に取る。フィールドは台 `S : Type ℓ`{.Agda}、`S` が h-集合である証明、および等号と所属を解釈する二つの `S → S → Ω`{.Agda} 型の関係である。`Ω` のレベルは `ℓ` と一致しなくてもよい。基礎となる定義をこのように一般的に保ち、具体的な真理値は別に選ぶ。この時点で二つの関係には法則を課さない。
+**定義** (`ZFStructure`{.Agda}) 台がレベル `ℓ` にある[構造]{.term-intro #structure}は、真理値の型 `Ω` を引数に取るレコードである。フィールドは台 `S : Type ℓ`{.Agda}、`S` が h-集合である証明、および等号と所属を解釈する二つの `S → S → Ω`{.Agda} 型の関係である。`Ω` のレベルは `ℓ` と一致しなくてもよい。基礎となる定義をこのように一般的に保ち、具体的な真理値は別に選ぶ。この時点で二つの関係には法則を課さない。
 <!--/-->
 
 ```agda
@@ -88,11 +88,11 @@ The remaining fields give a truth value for each [ordered pair]{.term-ref #order
 ```
 
 <!--en-->
-The name `ZFStructure`{.Agda} identifies the language whose symbols are to be interpreted, not a model already satisfying ZF. One could, for example, use natural numbers as the carrier and interpret the membership field by their usual order. That supplies the required data, but certainly does not prove the ZF axioms.
+The name `ZFStructure`{.Agda} identifies the language whose symbols are to be interpreted, not a [model]{.term-ref #model} already satisfying ZF. One could, for example, use natural numbers as the carrier and interpret the membership field by their usual order. That supplies the required data, but certainly does not prove the ZF axioms.
 <!--zh-->
-`ZFStructure`{.Agda} 这个名字表明它解释的是集合论语言，并不表示它已经是 ZF 模型。例如，可以用自然数作载体，用通常的大小关系解释成员关系。即使提供了定义所要求的全部数据，也不能仅凭这些数据断言 ZF 公理成立。
+`ZFStructure`{.Agda} 这个名字表明它解释的是集合论语言，并不表示它已经是 ZF [模型]{.term-ref #model}。例如，可以用自然数作载体，用通常的大小关系解释成员关系。即使提供了定义所要求的全部数据，也不能仅凭这些数据断言 ZF 公理成立。
 <!--ja-->
-`ZFStructure`{.Agda} という名前は解釈する記号が集合論の言語に属することを示すのであって、すでに ZF のモデルであるという意味ではない。たとえば自然数を台とし、通常の大小関係を所属のフィールドに入れても、ここで必要なデータはそろう。しかしそれだけで ZF の公理が証明されるわけではない。
+`ZFStructure`{.Agda} という名前は解釈する記号が集合論の言語に属することを示すのであって、すでに ZF の[モデル]{.term-ref #model}であるという意味ではない。たとえば自然数を台とし、通常の大小関係を所属のフィールドに入れても、ここで必要なデータはそろう。しかしそれだけで ZF の公理が証明されるわけではない。
 <!--/-->
 
 <!--en-->

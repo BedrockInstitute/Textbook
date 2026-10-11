@@ -210,19 +210,19 @@ The quantifier cases finish the induction. Under `∃̇` or `∀̇` the body is 
 
 A partial map can relabel a bounded formula because its certificate supplies the domain proof at every constant occurrence. The resulting formula agrees after both source and target are mapped into a common type, and its Lévy witness is preserved.
 
-The interface is stated in the generality its user needs. Two domains, a common world they both map into, a predicate on the source, a partial map defined under it, and the equation saying the partial map agrees with the two projections. In the intended instance the source is the model's carrier, the target is a stage's member type, the world is the hierarchy, and the equation is the fact that a member of a stage, viewed as a set, is the set it was.
+The interface is stated in the generality its user needs. Two domains, a common world they both map into, a predicate on the source, a partial map defined under it, and the equation saying the partial map agrees with the two projections. In the intended instance the source is the [model]{.term-ref #model}'s carrier, the target is a stage's member type, the world is the hierarchy, and the equation is the fact that a member of a stage, viewed as a set, is the set it was.
 <!--zh-->
 ## 部分常元改名
 
 部分映射能为有界公式作常元改名，因为证书在每次常元出现处提供定义域证明。将源与目标都映入同一类型后，所得公式与原式相符，并且其 Lévy 见证得以保持。
 
-接口按使用者所需的一般性陈述：给定两个域、它们共同映入的一个世界、源上的一个谓词，以及在该谓词之下有定义的一个部分映射，另有一条等式说明该部分映射与两个投影相符。在预期的实例中，源是模型的载体，目标是某一[层]{.term-ref #stage}的元素类型，世界是[层级]{.term-ref #hierarchy}，而那条等式表达的是「[层]{.term-ref #stage}的元素作为集合来看，仍是它原本那个集合」这一事实。
+接口按使用者所需的一般性陈述：给定两个域、它们共同映入的一个世界、源上的一个谓词，以及在该谓词之下有定义的一个部分映射，另有一条等式说明该部分映射与两个投影相符。在预期的实例中，源是[模型]{.term-ref #model}的载体，目标是某一[层]{.term-ref #stage}的元素类型，世界是[层级]{.term-ref #hierarchy}，而那条等式表达的是「[层]{.term-ref #stage}的元素作为集合来看，仍是它原本那个集合」这一事实。
 <!--ja-->
 ## 部分的な定数の改名
 
 部分写像は、有界性の証明書から各定数の出現箇所で定義域の証明を受け取り、有界な論理式の定数を改名できる。始域と終域を共通の型へ写せば結果は元の論理式と一致し、Lévy の証人も保存される。
 
-このインターフェイスは、利用者が必要とする一般性で述べられている。二つの定義域、両者がともに写し込まれる共通の世界、始域上の述語、その述語の下で定義された部分写像、そして部分写像が二つの射影と一致することを言う等式である。意図された具体例では、始域はモデルの台、終域はある段階のメンバー型、世界は[階層]{.term-ref #hierarchy}であり、等式は「段階のメンバーを集合として見れば、それは元の集合そのものである」という事実である。
+このインターフェイスは、利用者が必要とする一般性で述べられている。二つの定義域、両者がともに写し込まれる共通の世界、始域上の述語、その述語の下で定義された部分写像、そして部分写像が二つの射影と一致することを言う等式である。意図された具体例では、始域は[モデル]{.term-ref #model}の台、終域はある段階のメンバー型、世界は[階層]{.term-ref #hierarchy}であり、等式は「段階のメンバーを集合として見れば、それは元の集合そのものである」という事実である。
 <!--/-->
 
 <!--en-->

@@ -40,23 +40,23 @@ open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 
 <!--en-->
 
-A bare structure becomes a model of set theory by supplying witnesses for the ZF axioms. This chapter develops that road in stages: it says what it means for a set to realize a class, proves [realizers]{.term-intro #realizer} unique from an explicit extensionality argument, introduces a description operator that reads a set back off its unique existence, states each axiom once as a named type, and collects the named axioms into a record. It then extends a ZF model to ZFC with the axiom of choice, and closes by splitting the record into ledger records that reuse the same named axioms.
+A bare structure becomes a [model]{.term-ref #model} of set theory by supplying witnesses for the ZF axioms. This chapter develops that road in stages: it says what it means for a set to realize a class, proves [realizers]{.term-intro #realizer} unique from an explicit extensionality argument, introduces a description operator that reads a set back off its unique existence, states each axiom once as a named type, and collects the named axioms into a record. It then extends a ZF [model]{.term-ref #model} to ZFC with the axiom of choice, and closes by splitting the record into ledger records that reuse the same named axioms.
 
-Nothing in a bare structure yet deserves the name set theory. Its membership relation need not admit an empty set, need not pair two elements, and need not gather the subsets of anything. What a universe of sets must provide is exactly what the **axioms of ZF** say, and this chapter states them. A **model of ZF** is a structure whose fields supply the axioms, so "`𝒮` satisfies ZF" means precisely that such a witness exists at `𝒮`.
+Nothing in a bare structure yet deserves the name set theory. Its membership relation need not admit an empty set, need not pair two elements, and need not gather the subsets of anything. What a universe of sets must provide is exactly what the **axioms of ZF** say, and this chapter states them. A **[model]{.term-ref #model} of ZF** is a structure whose fields supply the axioms, so "`𝒮` satisfies ZF" means precisely that such a witness exists at `𝒮`.
 
 The setting is fixed once here: equality and membership in `𝒮` take values in `Ω♯⁺ ℓ`, so every such assertion is a null proposition, and the module runs entirely at one universe level `ℓ` with its axioms living in `Type (ℓ-suc (ℓ-suc ℓ))`.
 <!--zh-->
 
-一个裸结构通过为 ZF 公理提供见证而成为集合论模型。本章分几步走完这条路：先说明集合何时实现一个类，再由显式的外延性论证证明[实现者]{.term-intro #realizer}的唯一性，引入一个从唯一存在读出集合的摹状词算子，然后把每条公理各自陈述一次，写成具名类型，再把这些具名公理汇成一个 record。随后加入选择公理，把 ZF 模型扩展为 ZFC 模型；最后把这个 record 拆成记录账目的几个 record，它们沿用同样的具名公理。
+一个裸结构通过为 ZF 公理提供见证而成为集合论[模型]{.term-ref #model}。本章分几步走完这条路：先说明集合何时实现一个类，再由显式的外延性论证证明[实现者]{.term-intro #realizer}的唯一性，引入一个从唯一存在读出集合的摹状词算子，然后把每条公理各自陈述一次，写成具名类型，再把这些具名公理汇成一个 record。随后加入选择公理，把 ZF [模型]{.term-ref #model}扩展为 ZFC [模型]{.term-ref #model}；最后把这个 record 拆成记录账目的几个 record，它们沿用同样的具名公理。
 
-裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF 模型**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
+裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF [模型]{.term-ref #model}**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
 
 设定在此一次确定：`𝒮` 的等词与成员关系取值于 `Ω♯⁺ ℓ`，所以每条这样的断言都是零化命题；整个模块在同一个宇宙等级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc (ℓ-suc ℓ))` 中。
 <!--ja-->
 
-公理を持たない構造は、ZF の各公理の証人を与えることで集合論のモデルになる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から[実現者]{.term-intro #realizer}の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、各公理を名前つきの型として一度だけ述べ、それらを record にまとめる。続いて選択公理を加えて ZF モデルを ZFC モデルへ拡張し、最後にこの record を帳簿の record に分割する。分割した record も同じ名前つきの公理を使う。
+公理を持たない構造は、ZF の各公理の証人を与えることで集合論の[モデル]{.term-ref #model}になる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から[実現者]{.term-intro #realizer}の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、各公理を名前つきの型として一度だけ述べ、それらを record にまとめる。続いて選択公理を加えて ZF [モデル]{.term-ref #model}を ZFC [モデル]{.term-ref #model}へ拡張し、最後にこの record を帳簿の record に分割する。分割した record も同じ名前つきの公理を使う。
 
-裸の構造には、集合論の名に値するものはまだ何もない。その所属関係が空集合を許すとは限らず、二つの要素を対にできるとも、何かの部分集合を集められるとも限らない。集合の宇宙が何を提供しなければならないかは、まさに **ZF 公理**の述べる通りであり、本章はそれを書き下ろす。**ZF モデル**とは、そのフィールドが公理を供給する構造であり、「`𝒮` が ZF を満たす」とは、そのような証人が `𝒮` で存在することを意味するにすぎない。
+裸の構造には、集合論の名に値するものはまだ何もない。その所属関係が空集合を許すとは限らず、二つの要素を対にできるとも、何かの部分集合を集められるとも限らない。集合の宇宙が何を提供しなければならないかは、まさに **ZF 公理**の述べる通りであり、本章はそれを書き下ろす。**ZF [モデル]{.term-ref #model}**とは、そのフィールドが公理を供給する構造であり、「`𝒮` が ZF を満たす」とは、そのような証人が `𝒮` で存在することを意味するにすぎない。
 
 設定はここで一度だけ確定する。`𝒮` の等号と所属は `Ω♯⁺ ℓ` に値を取るので、その主張はすべて零化命題である。モジュール全体が同じ宇宙レベル `ℓ` で動作し、公理は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。
 <!--/-->
@@ -351,15 +351,15 @@ PowerSet = (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 <!--en-->
 ## Infinity
 
-One axiom remains, the one that forces a genuinely infinite set into existence. The **[numerals]{.term-intro #numeral}** are the von Neumann naturals: `∅`, `∅ ⁺`, `(∅ ⁺) ⁺`, and so on. The axiom is stated about a chain `numeral : ℕ → S` given as data. The record will take the chain as a field, pinned down by two propositional equations phrased in raw membership and equality: the zeroth numeral has no members, and the members of a successor numeral are exactly the previous numeral and its members. By extensionality the two equations yield precisely `numeral zero ≡ ∅` and `numeral (suc n) ≡ numeral n ⁺`, so this is exactly as strong as defining the chain outright. What is gained is latitude: the equations never mention the empty set that the record derives, so a concrete model may present the chain in whatever form is most convenient to compute with on its carrier and discharge them without ever unfolding the description operator.
+One axiom remains, the one that forces a genuinely infinite set into existence. The **[numerals]{.term-intro #numeral}** are the von Neumann naturals: `∅`, `∅ ⁺`, `(∅ ⁺) ⁺`, and so on. The axiom is stated about a chain `numeral : ℕ → S` given as data. The record will take the chain as a field, pinned down by two propositional equations phrased in raw membership and equality: the zeroth numeral has no members, and the members of a successor numeral are exactly the previous numeral and its members. By extensionality the two equations yield precisely `numeral zero ≡ ∅` and `numeral (suc n) ≡ numeral n ⁺`, so this is exactly as strong as defining the chain outright. What is gained is latitude: the equations never mention the empty set that the record derives, so a concrete [model]{.term-ref #model} may present the chain in whatever form is most convenient to compute with on its carrier and discharge them without ever unfolding the description operator.
 <!--zh-->
 ## 无穷
 
-只剩无穷公理，它要求一个真正无穷的集合存在。**[数码]{.term-intro #numeral}**是冯·诺伊曼自然数：`∅`、`∅ ⁺`、`(∅ ⁺) ⁺`，如此继续。这条公理针对作为数据给出的数码链 `numeral : ℕ → S` 陈述。record 将把数码链作为字段，并用两条以裸元素与裸等词表述的命题方程确定它：第零个数码没有元素，后继数码的元素恰是前一个数码及其元素。由外延公理，这两条方程分别给出 `numeral zero ≡ ∅` 与 `numeral (suc n) ≡ numeral n ⁺`，所以其强度与直接定义数码链相同。方程不提及 record 派生出的空集，因此具体模型可以采用最便于载体计算的数码链定义，并在证明方程时避免展开摹状词算子。
+只剩无穷公理，它要求一个真正无穷的集合存在。**[数码]{.term-intro #numeral}**是冯·诺伊曼自然数：`∅`、`∅ ⁺`、`(∅ ⁺) ⁺`，如此继续。这条公理针对作为数据给出的数码链 `numeral : ℕ → S` 陈述。record 将把数码链作为字段，并用两条以裸元素与裸等词表述的命题方程确定它：第零个数码没有元素，后继数码的元素恰是前一个数码及其元素。由外延公理，这两条方程分别给出 `numeral zero ≡ ∅` 与 `numeral (suc n) ≡ numeral n ⁺`，所以其强度与直接定义数码链相同。方程不提及 record 派生出的空集，因此具体[模型]{.term-ref #model}可以采用最便于载体计算的数码链定义，并在证明方程时避免展开摹状词算子。
 <!--ja-->
 ## 無限
 
-残る公理は一つ、真に無限な集合の存在を強制するものである。**[数項]{.term-intro #numeral}**とはフォン・ノイマンの自然数、すなわち `∅`、`∅ ⁺`、`(∅ ⁺) ⁺`、… のことである。この公理は、データとして与えられた列 `numeral : ℕ → S` について述べられる。record はこの列をフィールドとして受け取り、生の所属と等号で述べた二つの命題的等式で固定する。第零の数項は要素をひとつももたず、後者の数項の要素はちょうど直前の数項とその要素である。外延性により、この二つの等式からそれぞれ `numeral zero ≡ ∅` と `numeral (suc n) ≡ numeral n ⁺` が正確に得られるので、列を直接定義するのとちょうど同じ強さである。得られるのは自由度である。等式は record が導く空集合をまったく言及しないため、具体的なモデルは台の上で計算に最も都合のよい形で列を提示し、確定記述の演算子を一切展開せずに等式を満たせる。
+残る公理は一つ、真に無限な集合の存在を強制するものである。**[数項]{.term-intro #numeral}**とはフォン・ノイマンの自然数、すなわち `∅`、`∅ ⁺`、`(∅ ⁺) ⁺`、… のことである。この公理は、データとして与えられた列 `numeral : ℕ → S` について述べられる。record はこの列をフィールドとして受け取り、生の所属と等号で述べた二つの命題的等式で固定する。第零の数項は要素をひとつももたず、後者の数項の要素はちょうど直前の数項とその要素である。外延性により、この二つの等式からそれぞれ `numeral zero ≡ ∅` と `numeral (suc n) ≡ numeral n ⁺` が正確に得られるので、列を直接定義するのとちょうど同じ強さである。得られるのは自由度である。等式は record が導く空集合をまったく言及しないため、具体的な[モデル]{.term-ref #model}は台の上で計算に最も都合のよい形で列を提示し、確定記述の演算子を一切展開せずに等式を満たせる。
 <!--/-->
 
 <!--en-->
@@ -406,15 +406,15 @@ Infinity numeral = isContr (SetOf (λ x → ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-su
 <!--en-->
 ## The axioms, as a record
 
-A model of ZF is a record whose fields supply the named axioms. It lives in `Type (ℓ-suc (ℓ-suc ℓ))` because the axioms quantify over all of `S`. The record states nothing new: each field has the type of the axiom it supplies, so the record reads as the list of the axioms just stated. The list opens with extensionality, foundation and the empty set.
+A [model]{.term-intro #model} of ZF is a record whose fields supply the named axioms. It lives in `Type (ℓ-suc (ℓ-suc ℓ))` because the axioms quantify over all of `S`. The record states nothing new: each field has the type of the axiom it supplies, so the record reads as the list of the axioms just stated. The list opens with extensionality, foundation and the empty set.
 <!--zh-->
 ## 公理，作为 record
 
-ZF 模型是一个 record，其字段提供这些具名公理。由于公理量化了整个 `S`，它住在 `Type (ℓ-suc (ℓ-suc ℓ))`。这个 record 不陈述任何新内容：每个字段的类型就是它所提供的公理，所以 record 读起来就是刚才陈述的公理清单。清单以外延性、基础公理与空集开头。
+ZF [模型]{.term-intro #model}是一个 record，其字段提供这些具名公理。由于公理量化了整个 `S`，它住在 `Type (ℓ-suc (ℓ-suc ℓ))`。这个 record 不陈述任何新内容：每个字段的类型就是它所提供的公理，所以 record 读起来就是刚才陈述的公理清单。清单以外延性、基础公理与空集开头。
 <!--ja-->
 ## record としての ZF 公理
 
-ZF のモデルとは、名前つきの公理をフィールドが与える record である。公理は `S` 全体を量化するので、この record は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。この record は新しいことを何も述べない。各フィールドの型はそれが与える公理そのものであり、record はいま述べた公理のリストとして読める。リストは外延性、基礎の公理、空集合から始まる。
+ZF の[モデル]{.term-intro #model}とは、名前つきの公理をフィールドが与える record である。公理は `S` 全体を量化するので、この record は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。この record は新しいことを何も述べない。各フィールドの型はそれが与える公理そのものであり、record はいま述べた公理のリストとして読める。リストは外延性、基礎の公理、空集合から始まる。
 <!--/-->
 
 ```agda
@@ -459,7 +459,7 @@ Infinity closes the list. The chain of numerals is a field of its own, and the t
 <!--en-->
 ## Why foundation lives at the meta level
 
-Every other axiom speaks either the object language or plain membership; foundation alone reaches for a notion of well-foundedness of the host, the type `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`. The classical reason is that **no first-order sentence expresses external well-foundedness**: by the **compactness theorem** of classical model theory, any sentence true in exactly the well-founded structures would also hold in a structure carrying an infinite descending ∈-chain, since every finite fragment of the extended theory (a fresh constant chain $a_{n+1} \in a_n$) has a model. The book tells this argument but does not depend on it, and compactness is not developed here. The practical reason, visible in the type `WellFounded♯` itself, is what this interface buys. Its accessibility type `Acc♯` is ordinary accessibility that is also closed under gluing along irrefutable propositions at level `ℓ`, and ordinary accessibility maps into it (`fromAcc`). Well-foundedness as explicit data then supports induction along membership into null propositions, recursion into families of sheaves, and `no-descent`, which says that no function `f : ℕ → S` has `f (suc n) ∈ᵗ f n` for every `n`, so the host sees no infinite descending chain. What is surrendered is twofold: induction and recursion are restricted to null propositions and sheaves rather than arbitrary targets, and the condition is still not visible to first-order formulas; this chapter makes no claim about how much that matters beyond what is proved below.
+Every other axiom speaks either the object language or plain membership; foundation alone reaches for a notion of well-foundedness of the host, the type `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`. The classical reason is that **no first-order sentence expresses external well-foundedness**: by the **compactness theorem** of classical model theory, any sentence true in exactly the well-founded structures would also hold in a structure carrying an infinite descending ∈-chain, since every finite fragment of the extended theory (a fresh constant chain $a_{n+1} \in a_n$) holds in some structure. The book tells this argument but does not depend on it, and compactness is not developed here. The practical reason, visible in the type `WellFounded♯` itself, is what this interface buys. Its accessibility type `Acc♯` is ordinary accessibility that is also closed under gluing along irrefutable propositions at level `ℓ`, and ordinary accessibility maps into it (`fromAcc`). Well-foundedness as explicit data then supports induction along membership into null propositions, recursion into families of sheaves, and `no-descent`, which says that no function `f : ℕ → S` has `f (suc n) ∈ᵗ f n` for every `n`, so the host sees no infinite descending chain. What is surrendered is twofold: induction and recursion are restricted to null propositions and sheaves rather than arbitrary targets, and the condition is still not visible to first-order formulas; this chapter makes no claim about how much that matters beyond what is proved below.
 
 ## The derived operations
 
@@ -467,7 +467,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 <!--zh-->
 ## 基础公理为何置于元层面
 
-其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都有模型。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上不可反驳命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向[层]{.term-ref #sheaf}族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和[层]{.term-ref #sheaf}为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
+其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都在某个结构中成立。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上不可反驳命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向[层]{.term-ref #sheaf}族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和[层]{.term-ref #sheaf}为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
 
 ## 派生运算
 
@@ -475,7 +475,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 <!--ja-->
 ## 基礎の公理をメタレベルに置く理由
 
-他の公理はいずれも対象言語か単純な所属で語るが、基礎の公理だけはホストの整礎性の概念、すなわち型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` に頼る。古典的な理由は、**外部の整礎性を表現する一階の文は存在しない**ことである。古典的モデル理論の**コンパクト性定理**により、ちょうど整礎な構造で成り立つ文は、無限降下の ∈-列をもつ構造でも成り立つ。拡張された理論 (新しい定数の列 $a_{n+1} \in a_n$) の各有限断片はモデルを持つからである。本書はこの議論を語るが、これに依存せず、コンパクト性も展開しない。実用的な理由は型 `WellFounded♯` そのものに見える。そこで使う到達可能性 `Acc♯` は、通常の到達可能性に、レベル `ℓ` の反論不能な命題に沿った貼り合わせへの閉性を加えたものであり、通常の到達可能性はそこへ写せる (`fromAcc`)。整礎性を明示的なデータとして持てば、所属に沿った零化命題への帰納、層の族への再帰、そして `no-descent` が使える。`no-descent` は、すべての `n` について `f (suc n) ∈ᵗ f n` となる関数 `f : ℕ → S` が存在しないことを述べ、ホストからは無限降下列が見えない。代償は二つある。帰納と再帰の行き先が任意の型ではなく零化命題と層に限られること、そしてこの条件が一階の論理式からは見えないままであることである。その損失がどの程度重要かについて、本章は以下で証明する範囲を超えて何も主張しない。
+他の公理はいずれも対象言語か単純な所属で語るが、基礎の公理だけはホストの整礎性の概念、すなわち型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` に頼る。古典的な理由は、**外部の整礎性を表現する一階の文は存在しない**ことである。古典的モデル理論の**コンパクト性定理**により、ちょうど整礎な構造で成り立つ文は、無限降下の ∈-列をもつ構造でも成り立つ。拡張された理論 (新しい定数の列 $a_{n+1} \in a_n$) の各有限断片はそれぞれある構造で成り立つからである。本書はこの議論を語るが、これに依存せず、コンパクト性も展開しない。実用的な理由は型 `WellFounded♯` そのものに見える。そこで使う到達可能性 `Acc♯` は、通常の到達可能性に、レベル `ℓ` の反論不能な命題に沿った貼り合わせへの閉性を加えたものであり、通常の到達可能性はそこへ写せる (`fromAcc`)。整礎性を明示的なデータとして持てば、所属に沿った零化命題への帰納、層の族への再帰、そして `no-descent` が使える。`no-descent` は、すべての `n` について `f (suc n) ∈ᵗ f n` となる関数 `f : ℕ → S` が存在しないことを述べ、ホストからは無限降下列が見えない。代償は二つある。帰納と再帰の行き先が任意の型ではなく零化命題と層に限られること、そしてこの条件が一階の論理式からは見えないままであることである。その損失がどの程度重要かについて、本章は以下で証明する範囲を超えて何も主張しない。
 
 ## 公理から得られる演算
 

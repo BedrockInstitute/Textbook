@@ -1434,10 +1434,39 @@ notes = "Descriptive name for the existing ⟦_⟧ function, retaining the chapt
 
 [[term]]
 category = "Logic and philosophy"
+id = "structure"
+audience = "reader"
 en = "structure"
+forms_en = ["structures"]
 zh = "结构"
 ja = "構造"
-notes = "model-theoretic structure, ZFStructure"
+introduced_in = "FOL.ZFStructure"
+matching = "explicit"
+auto_phrases_en = ["restricted structure", "restricted structures", "constructible structure", "constructible structures", "induced structure", "induced structures", "ambient structure", "ZF structure", "ZF structures"]
+auto_phrases_zh = ["限制结构", "受限结构", "受限的结构", "可构造结构", "诱导结构", "诱导的结构", "外围结构", "ZF 结构"]
+auto_phrases_ja = ["制限された構造", "制限した構造", "制限構造", "構成可能構造", "構成可能な構造", "誘導された構造", "誘導する構造", "周囲の構造", "ZF 構造"]
+recap_en = "A carrier, required to be an h-set, with two relations on it, equality and membership, which assign to each pair of elements a value in a chosen type of truth values. Neither relation has to obey any law."
+recap_zh = "由载体及其上的相等与成员关系组成：载体是 h-集合，两个关系为每一对元素给出选定真值类型中的一个值，并且都不必满足任何定律。"
+recap_ja = "台と、その上の等号と所属という二つの関係からなるもの。台は h-集合であり、二つの関係は元の各組に、選んだ真理値の型の値を与える。どちらの関係も法則を満たす必要はない。"
+notes = "Model-theoretic structure for the language of set theory: the record ZFStructure of FOL.ZFStructure, a carrier S (an h-set) with relations _≈ˢ_ and _∈ˢ_ valued in a truth-value type Ω. Reader term since 2026-10-11 (owner decision), introduced at the definition of ZFStructure. Matching is explicit in all three languages because the measured prose uses the word in many unrelated ordinary senses: English 58 of 373 bare occurrences (16%) over 41 distinct contexts (quantifier structure, equality structure, logical structure, the structure of a formula, sheaf structure, ...); Chinese about 100 of 474 (21%), led by the compounds 结构归纳, 结构递归, 结构性, 结构化 and phrases such as 量词结构, 相等结构, 公式的结构; Japanese a similar share led by 構造的 (structural), 構造帰納 and 量化子構造. The audited auto_phrases name only structures in this sense (restricted, constructible, induced, ambient and ZF structures) and link automatically. Inner and outer structure stay explicit, because Chinese 内层 / 外层 are automatic glosses. See dev/resizing/stage3/reports/model-structure-terms.md."
+
+[[term]]
+category = "Logic and philosophy"
+id = "model"
+audience = "reader"
+en = "model"
+forms_en = ["models"]
+zh = "模型"
+ja = "モデル"
+introduced_in = "FOL.ZFModel"
+matching = "auto"
+auto_exclude_en = ["model theory", "model-theoretic"]
+auto_exclude_zh = ["模型论"]
+auto_exclude_ja = ["モデル理論", "モデル論"]
+recap_en = "A [structure]{.term-ref #structure} whose truth values are null propositions, together with witnesses for every axiom of ZF."
+recap_zh = "真值取零化命题的[结构]{.term-ref #structure}，连同 ZF 每条公理的见证。"
+recap_ja = "真理値が零化命題である[構造]{.term-ref #structure}と、ZF のすべての公理の証人との組。"
+notes = "A model of ZF: the record isZFModel of FOL.ZFModel over a structure with truth values in the null propositions. Reader term since 2026-10-11 (owner decision), introduced at isZFModel. Automatic in all three languages: of 255 English, 256 Chinese and 256 Japanese bare occurrences, the only other sense is model theory (en model theory 1, model-theoretic 2; zh 模型论 3; ja モデル理論 1, モデル論 2), excluded here, and one sentence on the compactness theorem in FOL.ZFModel about a model of an arbitrary first-order theory, reworded to speak of a structure. Compounds that denote models of ZF (weak model, basic model, constructible model, ZF / ZFC model) contain the term and link on it; inner model is its own term and wins by longest match. The advisory entries ground model and standard model are unchanged. See dev/resizing/stage3/reports/model-structure-terms.md."
 
 [[term]]
 category = "Logic and philosophy"
