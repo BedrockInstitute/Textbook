@@ -35,12 +35,11 @@ open import Base.InternalLEM using ( byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; ∈-small; locallySmall; recPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡ )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω; boundingOrd )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( Lset-cumul; ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ )
@@ -127,8 +126,6 @@ The carrier `S`{.Agda} of the constructible structure consists of the constructi
 open ZFStructure 𝒮ʟ public using ( S; isSetS; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

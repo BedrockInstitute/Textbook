@@ -47,13 +47,12 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath; ∈-small; recPath )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
@@ -72,22 +71,20 @@ open import L.Recursion.Graph {ℓ} nr Ω♯r public using ( module PairFo )
 <!--en-->
 ## The constructible structure
 
-All statements below are made in the structure of constructible sets. Its carrier `S`{.Agda} consists of the sets of the hierarchy together with a proof that they are constructible, and `x .fst`{.Agda} is the underlying set of an element `x`{.Agda}. The structure supplies the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions, and the fact `isSetS`{.Agda} that its carrier is an h-set. Membership between underlying sets in the hierarchy has the underlying type `_∈ᵗ_`{.Agda}, which lives one level up. Formulas of the first-order language of sets are evaluated in the same structure by the module `AbsL`{.Agda}, obtained by relativizing the hierarchy to constructibility. Its satisfaction `γ ⊨ φ`{.Agda} sends an environment `γ`{.Agda} of constructible sets and a formula `φ`{.Agda} to a null proposition, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}.
+All statements below are made in the structure of constructible sets. Its carrier `S`{.Agda} consists of the sets of the hierarchy together with a proof that they are constructible, and `x .fst`{.Agda} is the underlying set of an element `x`{.Agda}. The structure supplies the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions, and the fact `isSetS`{.Agda} that its carrier is an h-set. Membership between underlying sets in the hierarchy has the underlying type `_∈ᵗ_`{.Agda}, which lives one level up. Formulas of the first-order language of sets are evaluated in the same structure by the shared satisfaction relation of `L.Constructible`{.Agda}, obtained by relativizing the hierarchy to constructibility. Its satisfaction `γ ⊨ φ`{.Agda} sends an environment `γ`{.Agda} of constructible sets and a formula `φ`{.Agda} to a null proposition, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}.
 <!--zh-->
 ## 可构造结构
 
-下面所有陈述都在可构造集合的结构中作出。它的载体 `S`{.Agda} 由层级的集合连同其可构造性的证明构成，`x .fst`{.Agda} 是元素 `x`{.Agda} 的底层集合。这个结构给出成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题，还给出载体是 h-集合的事实 `isSetS`{.Agda}。层级中底层集合之间的成员关系有底层类型 `_∈ᵗ_`{.Agda}，它位于高一个等级。一阶集合论语言的公式由模块 `AbsL`{.Agda} 在同一个结构中求值，该模块把层级相对化到可构造性而得。它的满足关系 `γ ⊨ φ`{.Agda} 把可构造集合的环境 `γ`{.Agda} 和公式 `φ`{.Agda} 送到一个零化命题，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。
+下面所有陈述都在可构造集合的结构中作出。它的载体 `S`{.Agda} 由层级的集合连同其可构造性的证明构成，`x .fst`{.Agda} 是元素 `x`{.Agda} 的底层集合。这个结构给出成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题，还给出载体是 h-集合的事实 `isSetS`{.Agda}。层级中底层集合之间的成员关系有底层类型 `_∈ᵗ_`{.Agda}，它位于高一个等级。一阶集合论语言的公式由 `L.Constructible`{.Agda} 的共用满足关系在同一个结构中求值，这个关系把层级相对化到可构造性而得。它的满足关系 `γ ⊨ φ`{.Agda} 把可构造集合的环境 `γ`{.Agda} 和公式 `φ`{.Agda} 送到一个零化命题，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。
 <!--ja-->
 ## 構成可能構造
 
-以下の主張はすべて構成可能集合の構造の中で述べられる。その台 `S`{.Agda} は階層の集合と、それが構成可能であることの証明からなり、`x .fst`{.Agda} は要素 `x`{.Agda} の基礎となる集合である。この構造は、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} と、台が h-集合であるという事実 `isSetS`{.Agda} を与える。階層での基礎となる集合の間の帰属関係は基礎型 `_∈ᵗ_`{.Agda} をもち、それは一つ上のレベルにある。一階の集合論の言語の論理式は、階層を構成可能性に相対化して得られるモジュール `AbsL`{.Agda} によって、同じ構造の中で評価される。その充足関係 `γ ⊨ φ`{.Agda} は、構成可能集合の環境 `γ`{.Agda} と論理式 `φ`{.Agda} を零化命題に送るので、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。
+以下の主張はすべて構成可能集合の構造の中で述べられる。その台 `S`{.Agda} は階層の集合と、それが構成可能であることの証明からなり、`x .fst`{.Agda} は要素 `x`{.Agda} の基礎となる集合である。この構造は、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} と、台が h-集合であるという事実 `isSetS`{.Agda} を与える。階層での基礎となる集合の間の帰属関係は基礎型 `_∈ᵗ_`{.Agda} をもち、それは一つ上のレベルにある。一階の集合論の言語の論理式は、階層を構成可能性に相対化して得られる `L.Constructible`{.Agda} の共有の充足関係によって、同じ構造の中で評価される。その充足関係 `γ ⊨ φ`{.Agda} は、構成可能集合の環境 `γ`{.Agda} と論理式 `φ`{.Agda} を零化命題に送るので、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; isSetS )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

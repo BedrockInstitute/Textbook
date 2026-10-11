@@ -33,12 +33,11 @@ open import Base.DoubleNegationSheaf
         ; module Connectives; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd )
+  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; isL-𝒟ₒ; extensionalL )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasReplacementL )
@@ -83,17 +82,12 @@ open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
+Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
 <!--zh-->
-对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
+对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
 <!--ja-->
-対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
+対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## What a table records

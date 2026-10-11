@@ -30,10 +30,9 @@ module L.Coding.EnvironmentAgreement {ℓ : Level} (nr : NullResizing ℓ) (Ω�
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport )
 open import L.Coding.Expressions {ℓ} Ω♯r
   using ( envSetAt; extAt-out; extAt-in; extAt-in-both; nn )
@@ -46,27 +45,24 @@ open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
 
 The constructed set `envSet B m`{.Agda} has as members the graphs of the environments of length `m`{.Agda} with values in `B`{.Agda}, and it was built with its membership proved from the outside. The formula `envSetAt Ei di bi`{.Agda}, on the other hand, speaks from the inside. It says of the set held in the slot `Ei`{.Agda} of an ambient environment that its members are exactly the sets for which the environment clause `envOverAt`{.Agda} holds, where the length slot `di`{.Agda} holds the numeral of the length and the base slot `bi`{.Agda} holds the base set. A clause that binds its own base and length refers to the environment set through such a formula, so the formula and the construction must say the same thing. We prove that they do, in two directions: a set that satisfies the description has exactly the members of `envSet B m`{.Agda}, and `envSet B m`{.Agda} itself satisfies the description.
 
-Two structures interpret the language, the hierarchy `𝒮ᵥ`{.Agda} and its restriction `𝒮ʟ`{.Agda} to the constructible sets, named by the class `isL`{.Agda}. The class is transitive by `isL-trans`{.Agda}, and the absoluteness module is instantiated at it, so that satisfaction `_⊨_`{.Agda} is read in the constructible universe, where every formula of this chapter lives. Membership in the hierarchy is `x ∈ᵗ y`{.Agda}.
+Two structures interpret the language, the hierarchy `𝒮ᵥ`{.Agda} and its restriction `𝒮ʟ`{.Agda} to the constructible sets. The class of constructible sets is transitive, and `L.Constructible`{.Agda} instantiates the absoluteness machinery at it once for all chapters, so that satisfaction `_⊨_`{.Agda} is read in the constructible universe, where every formula of this chapter lives. Membership in the hierarchy is `x ∈ᵗ y`{.Agda}.
 <!--zh-->
 ## 环境之集的两种描述
 
 所构造的集合 `envSet B m`{.Agda} 以长度为 `m`{.Agda}、取值于 `B`{.Agda} 的环境的图为成员，它的成员关系是从外部证明的。公式 `envSetAt Ei di bi`{.Agda} 则从内部发言。它对外围环境的槽位 `Ei`{.Agda} 所存的集合断言：其成员恰是使环境子句 `envOverAt`{.Agda} 成立的那些集合，其中长度槽位 `di`{.Agda} 存长度的数码，基槽位 `bi`{.Agda} 存基集。一条约束自己的基与长度的子句，通过这样一条公式来指称环境集，所以公式与构造必须说同一件事。我们分两个方向证明它们确实如此：满足该描述的集合恰有 `envSet B m`{.Agda} 的成员，而 `envSet B m`{.Agda} 自身也满足该描述。
 
-有两个结构解释这门语言：累积层级 `𝒮ᵥ`{.Agda} 及其对可构造集合的限制 `𝒮ʟ`{.Agda}，后者由类 `isL`{.Agda} 命名。该类的传递性由 `isL-trans`{.Agda} 给出，绝对性模块在它上面实例化，于是满足关系 `_⊨_`{.Agda} 在可构造宇宙中读出，本章的每条公式都位于其中。累积层级中的成员关系写作 `x ∈ᵗ y`{.Agda}。
+有两个结构解释这门语言：累积层级 `𝒮ᵥ`{.Agda} 及其对可构造集合的限制 `𝒮ʟ`{.Agda}，可构造集合的类是传递的，`L.Constructible`{.Agda} 为所有章节在它上面实例化一次绝对性设施，于是满足关系 `_⊨_`{.Agda} 在可构造宇宙中读出，本章的每条公式都位于其中。累积层级中的成员关系写作 `x ∈ᵗ y`{.Agda}。
 <!--ja-->
 ## 環境の集合の二つの記述
 
 構成された集合 `envSet B m`{.Agda} は、長さ `m`{.Agda} で値が `B`{.Agda} にある環境のグラフを要素とし、その帰属は外から証明された。一方、論理式 `envSetAt Ei di bi`{.Agda} は内側から語る。それは周囲の環境のスロット `Ei`{.Agda} が保持する集合について、その要素がちょうど環境の節 `envOverAt`{.Agda} が成り立つ集合であると述べる。ここで長さのスロット `di`{.Agda} は長さの数項を、基底のスロット `bi`{.Agda} は基底集合を保持する。自分の基底と長さを束縛する節は、環境の集合をそのような論理式を通して参照するので、論理式と構成は同じことを述べなければならない。二つの向きでそうであることを示す。この記述を満たす集合は `envSet B m`{.Agda} の要素をちょうど要素とし、`envSet B m`{.Agda} 自身もこの記述を満たす。
 
-二つの構造が言語を解釈する。階層 `𝒮ᵥ`{.Agda} と、構成可能集合への制限 `𝒮ʟ`{.Agda} で、後者はクラス `isL`{.Agda} で名指される。このクラスは `isL-trans`{.Agda} により推移的で、絶対性のモジュールをそれに対して具体化するので、充足関係 `_⊨_`{.Agda} は構成可能宇宙で読まれ、本章のすべての論理式はそこにある。階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。
+二つの構造が言語を解釈する。階層 `𝒮ᵥ`{.Agda} と、構成可能集合への制限 `𝒮ʟ`{.Agda} である。構成可能集合のクラスは推移的で、`L.Constructible`{.Agda} がすべての章のために絶対性の仕組みをそれに対して一度だけ具体化するので、充足関係 `_⊨_`{.Agda} は構成可能宇宙で読まれ、本章のすべての論理式はそこにある。階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

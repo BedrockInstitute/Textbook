@@ -35,12 +35,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prʟ; prʟ-fst; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -61,28 +60,25 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 
 The environments of length `n`{.Agda} with values in a constructible set `W`{.Agda} form the set `envSet W n`{.Agda} of the preceding chapters. To treat every length at once, we pair each numeral with its environment set and collect the pairs into one constructible set, the environment tower. The tower has two descriptions. The first is a construction in the model: a bound that contains all the pairs is cut down to the pairs by a separating formula, whose quantifiers are unbounded. The second is a formula `towerAt`{.Agda} in which every quantifier is bounded. It says what a set `E`{.Agda} must contain for the pairs among its members to be exactly the standard entries. This chapter builds the first description, writes the second, and proves that they agree.
 
-The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} holds the constructible sets, `_∈ᵗ_`{.Agda} is membership in the hierarchy, `Connectives`{.Agda} supplies the connectives on null propositions, and `AbsL`{.Agda} gives the satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda}.
+The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} holds the constructible sets, `_∈ᵗ_`{.Agda} is membership in the hierarchy, `Connectives`{.Agda} supplies the connectives on null propositions, and the satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda} is the shared one from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 塔的两种描述
 
 长度为 `n`{.Agda}、取值于可构造集合 `W`{.Agda} 的环境构成前面各章的集合 `envSet W n`{.Agda}。为了一次处理所有长度，我们把每个数码与它的环境集配成对，并把这些对收集为一个可构造集合，即环境塔。塔有两种描述。第一种是模型内的构造：先取一个含有所有这些对的界，再用量词无界的分离公式把它缩小到这些对。第二种是公式 `towerAt`{.Agda}，其中每个量词都有界，它说一个集合 `E`{.Agda} 必须含有什么，才能使它的成员中的有序对恰是标准条目。本章构造第一种描述，写出第二种，并证明两者一致。
 
-词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`AbsL`{.Agda} 给出 `S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda}。
+词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda} 是来自 `L.Constructible`{.Agda} 的共用关系。
 <!--ja-->
 ## 塔の二つの記述
 
 長さ `n`{.Agda} で値が構成可能集合 `W`{.Agda} にある環境は、前の章々の集合 `envSet W n`{.Agda} をなす。すべての長さを一度に扱うために、各数項をその環境集合と対にし、その対を一つの構成可能集合、すなわち環境の塔に集める。塔には二つの記述がある。第一はモデル内の構成で、すべての対を含む上界を、量化子が非有界な分出の論理式によって、それらの対に絞り込む。第二は論理式 `towerAt`{.Agda} で、すべての量化子が有界である。集合 `E`{.Agda} が何を含めば、その要素のうち対であるものがちょうど標準の項目になるかを述べる。本章は第一の記述を構成し、第二の記述を書き、両者が一致することを証明する。
 
-語彙は隣接する章と同じである。台 `S`{.Agda} は構成可能集合を含み、`_∈ᵗ_`{.Agda} は階層での所属であり、`Connectives`{.Agda} は零化命題上の結合子を与え、`AbsL`{.Agda} は `S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} を与える。
+語彙は隣接する章と同じである。台 `S`{.Agda} は構成可能集合を含み、`_∈ᵗ_`{.Agda} は階層での所属であり、`Connectives`{.Agda} は零化命題上の結合子を与え、`S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} は `L.Constructible`{.Agda} から来る共有のものである。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

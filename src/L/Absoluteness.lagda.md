@@ -33,10 +33,9 @@ open import FOL.Syntax using ( Formula )
 open import FOL.LevyHierarchy using ( Δ₀ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo; module Relabel )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
-import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_; abs₀ )
 ```
 
 <!--en-->
@@ -71,17 +70,12 @@ open SemV.At V♯ id using () renaming ( _⊨_ to _⊨v_ )
 ```
 
 <!--en-->
-The reading in `L` comes from the absoluteness machinery. Instantiating `FOL.Absoluteness.Single`{.Agda} at the structure `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity proof `isL-trans`{.Agda} gives satisfaction in the restricted structure, with the elements of `S`{.Agda} as constants. We write `_⊨_`{.Agda} for it. The module also provides `abs₀`{.Agda}, the absoluteness of Δ₀ formulas: an inner satisfaction equals the outer one, taken at the first projections of the environment.
+The reading in `L` is the satisfaction relation `_⊨_`{.Agda} of the restricted structure, with the elements of `S`{.Agda} as constants. It comes from the absoluteness machinery at the structure `𝒮ᵥ`{.Agda} and the class `isL`{.Agda}, applied once in `L.Constructible`{.Agda} and shared by all later chapters. That chapter also provides `abs₀`{.Agda}, the absoluteness of Δ₀ formulas: an inner satisfaction equals the outer one, taken at the first projections of the environment.
 <!--zh-->
-`L` 中的读法来自绝对性的一般设施。把 `FOL.Absoluteness.Single`{.Agda} 实例化在结构 `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性证明 `isL-trans`{.Agda} 上，就得到限制结构中的满足关系，其常元取自 `S`{.Agda} 的元素。我们把它记作 `_⊨_`{.Agda}。这个模块还提供 `abs₀`{.Agda}，即 Δ₀ 公式的绝对性：内层满足等于外层满足，后者在环境的第一投影处取值。
+`L` 中的读法是限制结构中的满足关系 `_⊨_`{.Agda}，其常元取自 `S`{.Agda} 的元素。它来自绝对性的一般设施在结构 `𝒮ᵥ`{.Agda} 与类 `isL`{.Agda} 上的实例，这个实例在 `L.Constructible`{.Agda} 中只应用一次，并为后续各章共用。那一章还提供 `abs₀`{.Agda}，即 Δ₀ 公式的绝对性：内层满足等于外层满足，后者在环境的第一投影处取值。
 <!--ja-->
-`L` での読み方は、絶対性の一般的な仕組みから得られる。`FOL.Absoluteness.Single`{.Agda} を構造 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性の証明 `isL-trans`{.Agda} で実例化すると、`S`{.Agda} の要素を定数とする制限構造での充足関係が得られる。これを `_⊨_`{.Agda} と書く。このモジュールは `abs₀`{.Agda}、すなわち Δ₀ 論理式の絶対性も与える。内側の充足は、環境の第一射影で取った外側の充足に等しい。
+`L` での読み方は、`S`{.Agda} の要素を定数とする制限構造での充足関係 `_⊨_`{.Agda} である。これは絶対性の一般的な仕組みを構造 `𝒮ᵥ`{.Agda} とクラス `isL`{.Agda} で実例化したものであり、`L.Constructible`{.Agda} で一度だけ適用され、後の章が共有する。その章は `abs₀`{.Agda}、すなわち Δ₀ 論理式の絶対性も与える。内側の充足は、環境の第一射影で取った外側の充足に等しい。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Relabelling the constants

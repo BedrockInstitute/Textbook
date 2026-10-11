@@ -36,13 +36,12 @@ open import FOL.Syntax
         ; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
-import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons; lookup-spec )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; consAtL-adequate )
@@ -83,17 +82,12 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The formulas `cond B φ`{.Agda} are read by `_⊨_`{.Agda}, satisfaction in the constructible universe, where the quantifiers range over all constructible sets. It is the generic semantics instantiated at the class `isL`{.Agda}, which is transitive by `isL-trans`{.Agda}.
+The formulas `cond B φ`{.Agda} are read by `_⊨_`{.Agda}, satisfaction in the constructible universe, where the quantifiers range over all constructible sets. It is the generic semantics instantiated at the transitive class of constructible sets, the shared instance of `L.Constructible`{.Agda}.
 <!--zh-->
-公式 `cond B φ`{.Agda} 由 `_⊨_`{.Agda} 读出，它是可构造宇宙中的满足关系，其量词取遍所有可构造集合。它是在类 `isL`{.Agda} 上实例化的泛型语义，该类的传递性由 `isL-trans`{.Agda} 给出。
+公式 `cond B φ`{.Agda} 由 `_⊨_`{.Agda} 读出，它是可构造宇宙中的满足关系，其量词取遍所有可构造集合。它是在可构造集合的传递类上实例化的泛型语义，即 `L.Constructible`{.Agda} 的共用实例。
 <!--ja-->
-論理式 `cond B φ`{.Agda} は `_⊨_`{.Agda} で読まれる。これは構成可能宇宙での充足関係であり、量化子はすべての構成可能集合を走る。これはクラス `isL`{.Agda} で具体化した汎用の意味論であり、このクラスの推移性は `isL-trans`{.Agda} が与える。
+論理式 `cond B φ`{.Agda} は `_⊨_`{.Agda} で読まれる。これは構成可能宇宙での充足関係であり、量化子はすべての構成可能集合を走る。これは構成可能集合の推移的クラスで具体化した汎用の意味論であり、`L.Constructible`{.Agda} の共有の実例である。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## The structure on the members of a base set

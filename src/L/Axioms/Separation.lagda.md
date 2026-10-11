@@ -40,14 +40,13 @@ open import FOL.Manipulation.ConstantBounding
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Semantics
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL; _⊨_; abs₀ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2 )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; 𝒟ₒ→isL; uniqueL )
@@ -101,17 +100,12 @@ open SemV.At V♯ id using () renaming ( _⊨_ to _⊨v_ )
 ```
 
 <!--en-->
-Inside the constructible universe, satisfaction `γ ⊨ φ`{.Agda} is the reading of formulas over constructible sets that the absoluteness module for `isL`{.Agda} provides. From the same module we take `abs₀`{.Agda}, the absoluteness of bounded formulas: for such a formula, the satisfaction inside the constructible universe equals the ambient satisfaction at the environment of underlying sets.
+Inside the constructible universe, satisfaction `γ ⊨ φ`{.Agda} is the reading of formulas over constructible sets that `L.Constructible`{.Agda} obtains from the absoluteness machinery at `isL`{.Agda} and shares with every later chapter. From the same chapter we take `abs₀`{.Agda}, the absoluteness of bounded formulas: for such a formula, the satisfaction inside the constructible universe equals the ambient satisfaction at the environment of underlying sets.
 <!--zh-->
-在可构造宇宙内部，满足关系 `γ ⊨ φ`{.Agda} 是类 `isL`{.Agda} 的绝对性模块所提供的、对可构造集合上公式的读法。我们从同一模块取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于[底层]{.gloss}集合环境处的外围满足。
+在可构造宇宙内部，满足关系 `γ ⊨ φ`{.Agda} 是 `L.Constructible`{.Agda} 在类 `isL`{.Agda} 上从绝对性设施得到、并为后续各章共用的、对可构造集合上公式的读法。我们从同一章取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于[底层]{.gloss}集合环境处的外围满足。
 <!--ja-->
-構成可能宇宙の内部では、充足関係 `γ ⊨ φ`{.Agda} は、`isL`{.Agda} の絶対性のモジュールが与える、構成可能集合上の論理式の読み方である。同じモジュールから `abs₀`{.Agda}、すなわち有界な論理式の絶対性を使う。そのような論理式については、構成可能宇宙の内部での充足は、基礎集合の環境での周囲の充足に等しい。
+構成可能宇宙の内部では、充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} が `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する、構成可能集合上の論理式の読み方である。同じ章から `abs₀`{.Agda}、すなわち有界な論理式の絶対性を使う。そのような論理式については、構成可能宇宙の内部での充足は、基礎集合の環境での周囲の充足に等しい。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## The image of a relation

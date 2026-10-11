@@ -46,13 +46,12 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _≐_; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset→isL )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset→isL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim; mem-ord; ω-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡; isL-ord )
@@ -119,17 +118,12 @@ open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agda} placed in an environment and a formula `φ`{.Agda}, the truth value `γ ⊨ φ`{.Agda} says that `γ`{.Agda} satisfies `φ`{.Agda} when quantifiers range over constructible sets, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of its proofs. Satisfaction of a formula is the way the chapter speaks about graphs from inside the model.
+The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agda} placed in an environment and a formula `φ`{.Agda}, the truth value `γ ⊨ φ`{.Agda} says that `γ`{.Agda} satisfies `φ`{.Agda} when quantifiers range over constructible sets, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of its proofs. Satisfaction of a formula is the way the chapter speaks about graphs from inside the model. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-第二个记号是 `L` 内部的满足关系：对放入环境的可构造集合 `γ`{.Agda} 与公式 `φ`{.Agda}，真值 `γ ⊨ φ`{.Agda} 说，当量词取遍可构造集合时 `γ`{.Agda} 满足 `φ`{.Agda}，而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明所成的类型。通过公式的满足关系，本章得以从模型内部谈论图。
+第二个记号是 `L` 内部的满足关系：对放入环境的可构造集合 `γ`{.Agda} 与公式 `φ`{.Agda}，真值 `γ ⊨ φ`{.Agda} 说，当量词取遍可构造集合时 `γ`{.Agda} 满足 `φ`{.Agda}，而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明所成的类型。通过公式的满足关系，本章得以从模型内部谈论图。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-二つ目の記法は `L` の内部での充足関係である。環境に置いた構成可能集合 `γ`{.Agda} と論理式 `φ`{.Agda} について、真理値 `γ ⊨ φ`{.Agda} は、量化子が構成可能集合を走るときに `γ`{.Agda} が `φ`{.Agda} を満たすことを述べ、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。論理式の充足を通して、本章はモデルの内部からグラフを語る。
+二つ目の記法は `L` の内部での充足関係である。環境に置いた構成可能集合 `γ`{.Agda} と論理式 `φ`{.Agda} について、真理値 `γ ⊨ φ`{.Agda} は、量化子が構成可能集合を走るときに `γ`{.Agda} が `φ`{.Agda} を満たすことを述べ、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。論理式の充足を通して、本章はモデルの内部からグラフを語る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Finite indices and elimination of sheaf existentials

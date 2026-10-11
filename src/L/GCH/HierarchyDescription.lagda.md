@@ -35,13 +35,12 @@ open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀; δ-∧; δ-∃∈ )
 open import FOL.Manipulation.ConstantOccurrences using ( countFo )
 open import FOL.Manipulation.ConstantMapping using ( embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
-import FOL.Absoluteness
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ )
+  ( 𝒮ʟ; isL; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨_; abs₀ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; #∈ω )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
@@ -92,8 +91,6 @@ We begin with notation. Elements of the constructible universe are sets of the h
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_; abs₀ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
 ```
 
@@ -1913,7 +1910,7 @@ read : {n : ℕ} {φ : Formula (⊥* {ℓ-suc ℓ}) n} → Δ₀ φ → (δ : Ve
 
 ```agda
 read {n} {φ} dφ δ =
-    AbsL.abs₀ (mapΔ₀ ⊥*-rec dφ) δ
+    abs₀ (mapΔ₀ ⊥*-rec dφ) δ
 ```
 
 <!--en-->

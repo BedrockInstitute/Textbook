@@ -32,11 +32,10 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_; ⟦_⟧ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
 open import L.Absoluteness {ℓ} Ω♯r using ( InL; liftFo; transferFo )
 open import L.Coding.Environment {ℓ} Ω♯r
@@ -73,18 +72,15 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Formulas are read over the carrier `S`{.Agda} of the constructible universe, whose elements are sets with a certificate of constructibility. The module `AbsL`{.Agda} instantiates the absoluteness machinery at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}. It provides the satisfaction relation `_⊨_`{.Agda} of the restricted structure and the interpretation `⟦ t ⟧ γ`{.Agda} of a term `t`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}.
+Formulas are read over the carrier `S`{.Agda} of the constructible universe, whose elements are sets with a certificate of constructibility. The satisfaction relation `_⊨_`{.Agda} of the restricted structure comes from `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy `𝒮ᵥ`{.Agda} and the class `isL`{.Agda}. That chapter also provides the interpretation `⟦ t ⟧ γ`{.Agda} of a term `t`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}.
 <!--zh-->
-公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。模块 `AbsL`{.Agda} 把绝对性的一般设施实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。它提供限制结构的满足关系 `_⊨_`{.Agda}，以及项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧ γ`{.Agda}。
+公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。限制结构的满足关系 `_⊨_`{.Agda} 来自 `L.Constructible`{.Agda}，那一章把绝对性的一般设施在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 与类 `isL`{.Agda} 上实例化一次。那一章还提供项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧ γ`{.Agda}。
 <!--ja-->
-論理式は、構成可能宇宙の台 `S`{.Agda} の上で読まれる。その要素は構成可能性の証明書を伴う集合である。モジュール `AbsL`{.Agda} は、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} で具体化する。これは制限された構造の充足関係 `_⊨_`{.Agda} と、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での項 `t`{.Agda} の解釈 `⟦ t ⟧ γ`{.Agda} を与える。
+論理式は、構成可能宇宙の台 `S`{.Agda} の上で読まれる。その要素は構成可能性の証明書を伴う集合である。制限された構造の充足関係 `_⊨_`{.Agda} は `L.Constructible`{.Agda} から来る。その章は絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda} とクラス `isL`{.Agda} で一度だけ具体化する。その章はさらに、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での項 `t`{.Agda} の解釈 `⟦ t ⟧ γ`{.Agda} を与える。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
 <!--en-->

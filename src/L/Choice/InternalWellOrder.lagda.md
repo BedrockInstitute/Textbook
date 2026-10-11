@@ -31,12 +31,11 @@ module L.Choice.InternalWellOrder {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r 
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; 𝒟ₒ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; 𝒟ₒ; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; Lset-suc )
@@ -63,22 +62,20 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2; sh3; sh6 )
 <!--en-->
 ## The setting
 
-Everything here takes place in the constructible universe. We read formulas in the structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and whose membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}. The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is provided by the absoluteness module for the transitive class `isL`{.Agda}.
+Everything here takes place in the constructible universe. We read formulas in the structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and whose membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}. The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 设定
 
-本章的一切都发生在可构造宇宙之中。公式在结构 `𝒮ʟ`{.Agda} 中解释，其载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「其可构造」的证明组成，其成员关系 `_∈ˢ_`{.Agda} 的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由传递类 `isL`{.Agda} 的绝对性模块提供。
+本章的一切都发生在可构造宇宙之中。公式在结构 `𝒮ʟ`{.Agda} 中解释，其载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「其可构造」的证明组成，其成员关系 `_∈ˢ_`{.Agda} 的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，是从 `L.Constructible`{.Agda} 导入的、各章共用的可构造宇宙的满足关系。
 <!--ja-->
 ## 設定
 
-本章のすべては構成可能宇宙の中で行われる。論理式は構造 `𝒮ʟ`{.Agda} で解釈する。その台 `S`{.Agda} は `V♯`{.Agda} の集合に「構成可能である」という証明を添えたものからなり、その帰属 `_∈ˢ_`{.Agda} の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、推移的クラス `isL`{.Agda} の絶対性のモジュールが与える。
+本章のすべては構成可能宇宙の中で行われる。論理式は構造 `𝒮ʟ`{.Agda} で解釈する。その台 `S`{.Agda} は `V♯`{.Agda} の集合に「構成可能である」という証明を添えたものからなり、その帰属 `_∈ˢ_`{.Agda} の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

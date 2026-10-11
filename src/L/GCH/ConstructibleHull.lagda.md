@@ -44,7 +44,6 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
@@ -52,7 +51,7 @@ open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡ )
+  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
@@ -123,18 +122,16 @@ open import Cubical.Data.Nat.Order using ( _≤_; left-≤-max; right-≤-max )
 ```
 
 <!--en-->
-Three aliases name the structures in which formulas are read. The structure `𝒮ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The module `AbsL`{.Agda} gives the satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}.
+Two aliases name the structures in which formulas are read. The structure `𝒮ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The shared satisfaction `γ ⊨ φ`{.Agda} of `L.Constructible`{.Agda} reads a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}.
 <!--zh-->
-三个别名给出读取公式所用的结构。可构造集合的结构 `𝒮ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。模块 `AbsL`{.Agda} 给出公式 `φ`{.Agda} 在可构造集合中的满足关系 `γ ⊨ φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。
+两个别名给出读取公式所用的结构。可构造集合的结构 `𝒮ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。来自 `L.Constructible`{.Agda} 的共用满足关系 `γ ⊨ φ`{.Agda} 在可构造集合中读取公式 `φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。
 <!--ja-->
-三つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。モジュール `AbsL`{.Agda} は、論理式 `φ`{.Agda} の構成可能集合での充足関係 `γ ⊨ φ`{.Agda} を与える。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。
+二つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。`L.Constructible`{.Agda} から来る共有の充足関係 `γ ⊨ φ`{.Agda} は、論理式 `φ`{.Agda} を構成可能集合で読む。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。
 <!--/-->
 
 ```agda
 module CS = ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 ```
 

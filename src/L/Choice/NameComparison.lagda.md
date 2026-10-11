@@ -32,13 +32,12 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; ω; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
@@ -102,17 +101,12 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. We write it `_⊨_`{.Agda}. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
+Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. It is written `_⊨_`{.Agda} and imported from `L.Constructible`{.Agda}, which applies the absoluteness machinery once for all chapters. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
 <!--zh-->
-可构造宇宙中的满足关系，是外围结构 `𝒮ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。我们把它写作 `_⊨_`{.Agda}。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
+可构造宇宙中的满足关系，是外围结构 `𝒮ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。它写作 `_⊨_`{.Agda}，从 `L.Constructible`{.Agda} 导入；那一章为所有章节只应用一次绝对性设施。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
 <!--ja-->
-構成可能宇宙での充足関係は、外側の構造 `𝒮ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これを `_⊨_`{.Agda} と書く。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
+構成可能宇宙での充足関係は、外側の構造 `𝒮ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これは `_⊨_`{.Agda} と書かれ、`L.Constructible`{.Agda} から取り込む。その章はすべての章のために絶対性の仕組みを一度だけ適用する。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Parameter-free formulas over the empty alphabet

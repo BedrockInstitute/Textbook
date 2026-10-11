@@ -32,11 +32,10 @@ open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∣_∣♯; r
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r
@@ -50,7 +49,7 @@ A satisfaction table records, beside each key, the set of environments that sati
 
 A code is a tag `# k`{.Agda} paired with a payload, and a key pairs an arity `ar`{.Agda} with the code, so a key has the form `pr ar (pr (# k) p)`{.Agda}. The atoms (tags 0 and 1) and falsity (tag 5) have no subformula and demand nothing. The binary connectives (tags 2, 3 and 4) have two subformulas at the same arity, so they demand the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}. The unbounded quantifiers (tags 6 and 7) bind a variable, so their subformula `a`{.Agda} lives at the successor arity, and they demand `pr (sucV ar) a`{.Agda}. For the bounded quantifiers (tags 8 and 9), the first payload component is a term and only the second component `b`{.Agda} is a subformula, again at the successor arity, so they demand `pr (sucV ar) b`{.Agda}. Seven constructors thus carry an obligation, and `closedAt`{.Agda} states all seven in one formula.
 
-The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨_`{.Agda} is satisfaction in the restriction of `𝒮ᵥ`{.Agda} to the class `isL`{.Agda}, which is transitive by `isL-trans`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
+The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨_`{.Agda} is satisfaction in the restriction of `𝒮ᵥ`{.Agda} to the transitive class of constructible sets, the shared relation imported from `L.Constructible`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
 <!--zh-->
 ## 键与封闭性要求
 
@@ -58,7 +57,7 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 码是标签 `# k`{.Agda} 与载荷配成的对，键则把元数 `ar`{.Agda} 与码配对，所以键的形状是 `pr ar (pr (# k) p)`{.Agda}。原子公式 (标签 0 和 1) 与假 (标签 5) 没有子公式，不提出任何要求。二元联结词 (标签 2、3、4) 有两个同元数的子公式，所以要求键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。无界量词 (标签 6 和 7) 约束一个变元，所以它的子公式 `a`{.Agda} 位于后继元数，要求键 `pr (sucV ar) a`{.Agda}。有界量词 (标签 8 和 9) 的载荷第一分量是词项，只有第二分量 `b`{.Agda} 是子公式，同样位于后继元数，因此要求键 `pr (sucV ar) b`{.Agda}。于是共有七个构造子带有要求，`closedAt`{.Agda} 用一条公式一次说出这七项。
 
-这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在类 `isL`{.Agda} 上所得结构的满足关系，该类的传递性由 `isL-trans`{.Agda} 给出。环境是 `S`{.Agda} 的元素组成的向量。
+这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在可构造集合的传递类上所得结构的满足关系，即从 `L.Constructible`{.Agda} 导入的共用关系。环境是 `S`{.Agda} 的元素组成的向量。
 <!--ja-->
 ## 鍵と閉包の要求
 
@@ -66,14 +65,12 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 符号はタグ `# k`{.Agda} とペイロードの対であり、鍵はアリティ `ar`{.Agda} と符号を対にしたものなので、鍵は `pr ar (pr (# k) p)`{.Agda} の形をもつ。原子論理式 (タグ 0 と 1) と偽 (タグ 5) は部分式をもたず、何も要求しない。二項結合子 (タグ 2、3、4) は同じアリティの二つの部分式をもつので、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を要求する。非有界の量化子 (タグ 6 と 7) は変数を束縛するので、その部分式 `a`{.Agda} は後者のアリティにあり、`pr (sucV ar) a`{.Agda} を要求する。有界量化子 (タグ 8 と 9) では、ペイロードの第一成分が項であり、部分式は第二成分 `b`{.Agda} だけで、やはり後者のアリティにあるので、`pr (sucV ar) b`{.Agda} を要求する。こうして七つの構成子が要求をもち、`closedAt`{.Agda} はその七つを一つの論理式で述べる。
 
-この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨_`{.Agda} は `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限した構造での充足関係である。このクラスの推移性は `isL-trans`{.Agda} が与える。環境は `S`{.Agda} の要素のベクトルである。
+この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨_`{.Agda} は `𝒮ᵥ`{.Agda} を構成可能集合の推移的クラスに制限した構造での充足関係であり、`L.Constructible`{.Agda} から取り込む共有の関係である。環境は `S`{.Agda} の要素のベクトルである。
 <!--/-->
 
 ```agda
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open ZFStructure 𝒮ʟ using ( S )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

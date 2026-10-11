@@ -33,13 +33,12 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt-out )
@@ -64,20 +63,17 @@ open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( keyBridge; fr; 
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, supplied by the module `AbsL`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，由模块 `AbsL`{.Agda} 提供。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者はモジュール `AbsL`{.Agda} が与える。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda} and the satisfaction relation `_⊨_`{.Agda} that later chapters share. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda} 和后续各章共用的满足关系 `_⊨_`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} および後の章が共有する充足関係 `_⊨_`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -33,6 +33,7 @@ open import Base.DoubleNegationSheaf
         ; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
 open import FOL.Syntax using ( Formula )
+import FOL.Absoluteness
 open import V.Hierarchy {ℓ}
   using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction; isProp∈ᵗ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
@@ -699,15 +700,34 @@ nullPathL x y P d f = sepSheaf isSheafL P d x y f
 ```
 
 <!--en-->
+## Satisfaction in the constructible universe
+
+The later chapters read formulas in the constructible universe, and they all read them with one relation. The absoluteness machinery of the first-order part supplies it. Instantiating `FOL.Absoluteness.Single`{.Agda} at the structure `𝒮ᵥ`{.Agda}, the transitive class `isL`{.Agda} and its transitivity proof `isL-trans`{.Agda} gives the instance `AbsL`{.Agda}. This chapter makes three of its names available: the satisfaction relation `_⊨_`{.Agda} for environments of constructible sets, the value `⟦_⟧`{.Agda} of a term in such an environment, and `abs₀`{.Agda}, the absoluteness of Δ₀ formulas. The last says that the inner satisfaction of a Δ₀ formula equals the outer one, taken at the first projections of the environment. The instance is applied here and nowhere else. A fact that one chapter proves about `γ ⊨ φ`{.Agda} is therefore stated with the same relation in every chapter that uses it, so the type checker can match the two statements without unfolding the relation.
+<!--zh-->
+## 可构造宇宙中的满足关系
+
+后续各章都在可构造宇宙中解释公式，而且都用同一个关系来解释。一阶逻辑部分的绝对性设施提供这个关系。把 `FOL.Absoluteness.Single`{.Agda} 实例化在结构 `𝒮ᵥ`{.Agda}、传递类 `isL`{.Agda} 及其传递性证明 `isL-trans`{.Agda} 上，便得到实例 `AbsL`{.Agda}。本章提供其中的三个名字：可构造集合环境下的满足关系 `_⊨_`{.Agda}，项在这种环境下的值 `⟦_⟧`{.Agda}，以及 Δ₀ 公式的绝对性 `abs₀`{.Agda}。最后一个说，Δ₀ 公式的内层满足等于外层满足，后者在环境的第一投影处取值。这个实例只在这里应用。因此，某一章关于 `γ ⊨ φ`{.Agda} 证明的事实，在每个使用它的章节中都用同一个关系陈述，所以类型检查器匹配这两处陈述时无需展开这个关系。
+<!--ja-->
+## 構成可能宇宙での充足関係
+
+後の章はみな構成可能宇宙で論理式を読み、しかも一つの同じ関係で読む。その関係は一階論理の部の絶対性の仕組みが与える。`FOL.Absoluteness.Single`{.Agda} を構造 `𝒮ᵥ`{.Agda}、推移的クラス `isL`{.Agda} とその推移性の証明 `isL-trans`{.Agda} で実例化すると、実例 `AbsL`{.Agda} が得られる。本章はそのうち三つの名前を提供する。構成可能集合の環境での充足関係 `_⊨_`{.Agda}、そのような環境での項の値 `⟦_⟧`{.Agda}、そして Δ₀ 論理式の絶対性 `abs₀`{.Agda} である。最後のものは、Δ₀ 論理式の内側の充足が、環境の第一射影で取った外側の充足に等しいことをいう。この実例はここでだけ適用される。したがって、ある章が `γ ⊨ φ`{.Agda} について証明した事実は、それを使うどの章でも同じ関係で述べられ、型検査器は二つの主張を、この関係を展開せずに突き合わせられる。
+<!--/-->
+
+```agda
+module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
+```
+
+<!--en-->
 ## Recap
 
-The definable power set `𝒟`{.Agda} preserves transitivity (`𝒟-trans`{.Agda}), as do the empty set (`∅-trans`{.Agda}) and unions of small families (`setUnion-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮ᵥ`{.Agda} to it gives the structure `𝒮ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮ʟ`{.Agda}.
+The definable power set `𝒟`{.Agda} preserves transitivity (`𝒟-trans`{.Agda}), as do the empty set (`∅-trans`{.Agda}) and unions of small families (`setUnion-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮ᵥ`{.Agda} to it gives the structure `𝒮ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮ʟ`{.Agda}. The single instance `AbsL`{.Agda} of the absoluteness machinery at this class supplies the satisfaction relation `_⊨_`{.Agda} that all later chapters share.
 <!--zh-->
 ## 小结
 
-可定义幂集 `𝒟`{.Agda} 保持传递性 (`𝒟-trans`{.Agda})，空集 (`∅-trans`{.Agda}) 与小族之并 (`setUnion-trans`{.Agda}) 也是如此。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。
+可定义幂集 `𝒟`{.Agda} 保持传递性 (`𝒟-trans`{.Agda})，空集 (`∅-trans`{.Agda}) 与小族之并 (`setUnion-trans`{.Agda}) 也是如此。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。绝对性设施在这个类上的唯一实例 `AbsL`{.Agda} 提供了后续各章共用的满足关系 `_⊨_`{.Agda}。
 <!--ja-->
 ## まとめ
 
-定義可能冪集合 `𝒟`{.Agda} は推移性を保ち (`𝒟-trans`{.Agda})、空集合 (`∅-trans`{.Agda}) と小さな族の和集合 (`setUnion-trans`{.Agda}) も同様である。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮ʟ`{.Agda} をもつ。
+定義可能冪集合 `𝒟`{.Agda} は推移性を保ち (`𝒟-trans`{.Agda})、空集合 (`∅-trans`{.Agda}) と小さな族の和集合 (`setUnion-trans`{.Agda}) も同様である。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮ʟ`{.Agda} をもつ。このクラスでの絶対性の仕組みの唯一の実例 `AbsL`{.Agda} が、後の章すべてが共有する充足関係 `_⊨_`{.Agda} を与える。
 <!--/-->

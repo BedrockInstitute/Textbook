@@ -32,10 +32,9 @@ open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset-mono; isSheafL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; Lset-mono; isSheafL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -76,17 +75,12 @@ open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Formulas of the first-order syntax are evaluated in `L` by the module `AbsL`{.Agda}. Its satisfaction `_⊨_`{.Agda} sends an [environment]{.term-ref #variable-environment} `γ`{.Agda} and a formula `φ`{.Agda} whose constants lie in `L` to a null proposition. The environment `y ∷ x ∷ []`{.Agda} assigns `y`{.Agda} to the first variable and `x`{.Agda} to the second, so a formula with two free variables reads its value first and its index second.
+Formulas of the first-order syntax are evaluated in `L` by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. This satisfaction `_⊨_`{.Agda} sends an [environment]{.term-ref #variable-environment} `γ`{.Agda} and a formula `φ`{.Agda} whose constants lie in `L` to a null proposition. The environment `y ∷ x ∷ []`{.Agda} assigns `y`{.Agda} to the first variable and `x`{.Agda} to the second, so a formula with two free variables reads its value first and its index second.
 <!--zh-->
-一阶语法的公式由模块 `AbsL`{.Agda} 在 `L` 中求值。它的满足关系 `_⊨_`{.Agda} 把[环境]{.term-ref #variable-environment} `γ`{.Agda} 和常元取自 `L` 的公式 `φ`{.Agda} 送到一个零化命题。环境 `y ∷ x ∷ []`{.Agda} 把 `y`{.Agda} 指派给第一个变元，把 `x`{.Agda} 指派给第二个，所以带两个自由变元的公式先读取值，再读取索引。
+一阶语法的公式由从 `L.Constructible`{.Agda} 导入的共用满足关系在 `L` 中求值。这个满足关系 `_⊨_`{.Agda} 把[环境]{.term-ref #variable-environment} `γ`{.Agda} 和常元取自 `L` 的公式 `φ`{.Agda} 送到一个零化命题。环境 `y ∷ x ∷ []`{.Agda} 把 `y`{.Agda} 指派给第一个变元，把 `x`{.Agda} 指派给第二个，所以带两个自由变元的公式先读取值，再读取索引。
 <!--ja-->
-一階構文の論理式は、モジュール `AbsL`{.Agda} によって `L` の中で評価される。その充足関係 `_⊨_`{.Agda} は、[環境]{.term-ref #variable-environment} `γ`{.Agda} と、定数が `L` にある論理式 `φ`{.Agda} を零化命題に送る。環境 `y ∷ x ∷ []`{.Agda} は `y`{.Agda} を第一の変数に、`x`{.Agda} を第二の変数に割り当てるので、自由変数を二つもつ論理式は、値を先に、添字を後に読む。
+一階構文の論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって `L` の中で評価される。その充足関係 `_⊨_`{.Agda} は、[環境]{.term-ref #variable-environment} `γ`{.Agda} と、定数が `L` にある論理式 `φ`{.Agda} を零化命題に送る。環境 `y ∷ x ∷ []`{.Agda} は `y`{.Agda} を第一の変数に、`x`{.Agda} を第二の変数に割り当てるので、自由変数を二つもつ論理式は、値を先に、添字を後に読む。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## What a recursion supplies

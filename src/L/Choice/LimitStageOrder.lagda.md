@@ -38,7 +38,7 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
@@ -54,7 +54,6 @@ open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using () renaming ( ≺ₚ to limit≺ₚ )
 open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( module Adequacy )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
-import FOL.Absoluteness
 ```
 
 <!--en-->
@@ -97,17 +96,12 @@ import Cubical.Data.Nat.Order as NatOrder
 ```
 
 <!--en-->
-The satisfaction relation of the constructible universe comes from the module `AbsL`{.Agda}. It restricts the structure `𝒮ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership (`isL-trans`{.Agda}), and we write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
+The satisfaction relation of the constructible universe is the shared one, imported from `L.Constructible`{.Agda}. It restricts the structure `𝒮ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership, and we write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
 <!--zh-->
-可构造宇宙的满足关系来自模块 `AbsL`{.Agda}。它把[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在[层级]{.term-ref #hierarchy}中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
+可构造宇宙的满足关系是共用的那个，从 `L.Constructible`{.Agda} 导入。它把[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在[层级]{.term-ref #hierarchy}中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
 <!--ja-->
-構成可能宇宙の充足関係はモジュール `AbsL`{.Agda} から来る。それは階層の構造 `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている (`isL-trans`{.Agda})。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
+構成可能宇宙の充足関係は共有のものであり、`L.Constructible`{.Agda} から取り込む。それは階層の構造 `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 From now on `u ≺ˡ v`{.Agda} abbreviates the strict relation of `limitOrder`{.Agda}. Being a sheaf existential over the first-appearance stages of `u` and `v` and the two cases for them, it is a null proposition.

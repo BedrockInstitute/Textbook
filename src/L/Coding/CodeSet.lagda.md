@@ -33,13 +33,12 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
 open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
@@ -100,19 +99,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The module `AbsL`{.Agda} supplies the satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda}.
+The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda} is the shared one, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。模块 `AbsL`{.Agda} 提供 `S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda}。
+谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。`S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda} 是共用的那个，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。モジュール `AbsL`{.Agda} は `S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} を与える。
+述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。`S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} は共有のものであり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

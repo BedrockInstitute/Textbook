@@ -32,12 +32,11 @@ open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( ω-ord; #∈ω )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
@@ -78,17 +77,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
+Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
+满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
+充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 The finite side is the numeral dictionary of `FiniteBase`{.Agda}. A member of `ω`{.Agda} is a numeral, in the sense of a sheaf existential (`ω-mem→numeral`{.Agda}). The map `fromFin`{.Agda} sends the standard finite set to the presentation of a numeral, injectively (`fromFin-inj`{.Agda}) and surjectively up to a sheaf existential (`fromFin-onto`{.Agda}). The module `AbstractChase`{.Agda} derives the exclusion from these facts.

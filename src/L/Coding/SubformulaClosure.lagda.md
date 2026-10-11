@@ -31,11 +31,10 @@ module L.Coding.SubformulaClosure {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) whe
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_ )
 open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
@@ -63,11 +62,11 @@ The closure of a formula was built to meet this demand. We first isolate what th
 <!--/-->
 
 <!--en-->
-Membership in the hierarchy is written `_∈ᵗ_`{.Agda}, and the connectives on null propositions come from `Connectives`{.Agda}. The type `S`{.Agda} is the carrier of the constructible universe: a set of the hierarchy together with a proof that it is constructible. Satisfaction in `L` is written `_⊨_`{.Agda}, the reading of formulas inside the constructible universe supplied by the module `AbsL`{.Agda}.
+Membership in the hierarchy is written `_∈ᵗ_`{.Agda}, and the connectives on null propositions come from `Connectives`{.Agda}. The type `S`{.Agda} is the carrier of the constructible universe: a set of the hierarchy together with a proof that it is constructible. Satisfaction in `L` is written `_⊨_`{.Agda}, the shared reading of formulas inside the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-[层级]{.term-ref #hierarchy}中的成员关系记作 `_∈ᵗ_`{.Agda}，零化命题上的联结词来自 `Connectives`{.Agda}。类型 `S`{.Agda} 是可构造宇宙的载体：[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证明。`L` 中的满足关系记作 `_⊨_`{.Agda}，它是模块 `AbsL`{.Agda} 提供的、在可构造宇宙内部读取公式的方式。
+[层级]{.term-ref #hierarchy}中的成员关系记作 `_∈ᵗ_`{.Agda}，零化命题上的联结词来自 `Connectives`{.Agda}。类型 `S`{.Agda} 是可构造宇宙的载体：[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证明。`L` 中的满足关系记作 `_⊨_`{.Agda}，它是从 `L.Constructible`{.Agda} 导入的、各章共用的在可构造宇宙内部读取公式的方式。
 <!--ja-->
-階層の所属関係は `_∈ᵗ_`{.Agda} と書き、零化命題上の結合子は `Connectives`{.Agda} から来る。型 `S`{.Agda} は構成可能宇宙の台であり、階層の集合とその構成可能性の証明の組である。`L` での充足関係は `_⊨_`{.Agda} と書く。これはモジュール `AbsL`{.Agda} が与える、構成可能宇宙の内部で論理式を読む方法である。
+階層の所属関係は `_∈ᵗ_`{.Agda} と書き、零化命題上の結合子は `Connectives`{.Agda} から来る。型 `S`{.Agda} は構成可能宇宙の台であり、階層の集合とその構成可能性の証明の組である。`L` での充足関係は `_⊨_`{.Agda} と書く。これは `L.Constructible`{.Agda} から取り込む、各章が共有する、構成可能宇宙の内部で論理式を読む方法である。
 <!--/-->
 
 ```agda
@@ -75,9 +74,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 
 open ZFStructure 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

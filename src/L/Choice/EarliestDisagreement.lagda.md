@@ -37,7 +37,7 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; Lset-mono )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; Lset-mono; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using
   ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
@@ -55,7 +55,6 @@ open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
 open import L.Coding.Expressions {ℓ} Ω♯r
   using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6 )
-import FOL.Absoluteness
 import FOL.ZFModel
 ```
 
@@ -109,17 +108,12 @@ open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Satisfaction of a formula in the constructible universe is the satisfaction of the hierarchy restricted to the class `isL`{.Agda}, which is closed under membership (`isL-trans`{.Agda}). We write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda}.
+Satisfaction of a formula in the constructible universe is the satisfaction of the hierarchy restricted to the class `isL`{.Agda}, which is closed under membership. It is the relation shared by every chapter, imported from `L.Constructible`{.Agda}. We write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda}.
 <!--zh-->
-可构造宇宙中公式的满足关系，就是[层级]{.term-ref #hierarchy}的满足关系限制在类 `isL`{.Agda} 上，而这个类对成员关系封闭 (`isL-trans`{.Agda})。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ`{.Agda} 满足公式 `φ`{.Agda} 这一真值。
+可构造宇宙中公式的满足关系，就是[层级]{.term-ref #hierarchy}的满足关系限制在类 `isL`{.Agda} 上，而这个类对成员关系封闭。它是各章共用的关系，从 `L.Constructible`{.Agda} 导入。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ`{.Agda} 满足公式 `φ`{.Agda} 这一真值。
 <!--ja-->
-構成可能宇宙での論理式の充足関係は、階層の充足関係をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている (`isL-trans`{.Agda})。環境 `γ`{.Agda} が論理式 `φ`{.Agda} を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。
+構成可能宇宙での論理式の充足関係は、階層の充足関係をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。これは各章が共有する関係であり、`L.Constructible`{.Agda} から取り込む。環境 `γ`{.Agda} が論理式 `φ`{.Agda} を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 A formula is read over `S`{.Agda}, while the statements about stages and numerals concern sets of the hierarchy. Four packages connect the two by attaching to a set the proof that it is constructible. They are opaque, so later arguments cannot depend on the form of the proof component, and each comes with an equation that reveals the underlying set. Three of them come from the chapter on the order of the limit stage: `numS k`{.Agda} is the numeral `# k`{.Agda} (`numS-fst`{.Agda}), `memS A z h`{.Agda} is a member `z`{.Agda} of an element `A`{.Agda} (`memS-fst`{.Agda}), and `prS a b`{.Agda} is the ordered pair `pr (a .fst) (b .fst)`{.Agda} of two elements (`prS-fst`{.Agda}). The fourth packages the finite stages and is defined here.

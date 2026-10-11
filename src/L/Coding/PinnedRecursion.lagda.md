@@ -33,13 +33,12 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
-import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ-fst; codeBridge )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -85,18 +84,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction in `L` comes from the absoluteness module instantiated at the class of constructible sets `isL`{.Agda}, and its relation `_⊨ᵐ_`{.Agda} is renamed `_⊨_`{.Agda}. Thus `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda} in `L`.
+Satisfaction in `L` is the relation `_⊨_`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class of constructible sets and shares with every later chapter. Thus `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda} in `L`.
 <!--zh-->
-`L` 中的满足关系来自在可构造集合类 `isL`{.Agda} 上实例化的绝对性模块，它的关系 `_⊨ᵐ_`{.Agda} 在此改名为 `_⊨_`{.Agda}。于是 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是环境 `γ`{.Agda} 在 `L` 中满足公式 `φ`{.Agda} 的证明的类型。
+`L` 中的满足关系是 `L.Constructible`{.Agda} 在可构造集合类上由绝对性设施得到、并为后续各章共用的关系 `_⊨_`{.Agda}。于是 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是环境 `γ`{.Agda} 在 `L` 中满足公式 `φ`{.Agda} 的证明的类型。
 <!--ja-->
-`L` での充足関係は、構成可能集合のクラス `isL`{.Agda} で具体化した絶対性のモジュールから来る。その関係 `_⊨ᵐ_`{.Agda} をここでは `_⊨_`{.Agda} と改名する。したがって `⟨ γ ⊨ φ ⟩♯`{.Agda} は、環境 `γ`{.Agda} が `L` で論理式 `φ`{.Agda} を充足することの証明の型である。
+`L` での充足関係は、`L.Constructible`{.Agda} が構成可能集合のクラスで絶対性の仕組みから作り、後の章と共有する関係 `_⊨_`{.Agda} である。したがって `⟨ γ ⊨ φ ⟩♯`{.Agda} は、環境 `γ`{.Agda} が `L` で論理式 `φ`{.Agda} を充足することの証明の型である。
 <!--/-->
-
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Two routes to a key

@@ -32,10 +32,9 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt; appAt; appAt-adequate )
 open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1; i2; i3; i4; i5; i6; i7; i8; i9; i10; i11; sh; nn )
@@ -47,19 +46,16 @@ open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, supplied by the module `AbsL`{.Agda}. Truth values of this logic are null propositions, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the underlying type of one.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. Truth values of this logic are null propositions, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the underlying type of one.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，由模块 `AbsL`{.Agda} 提供。这一逻辑的真值是零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是其中一个的底层类型。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。这一逻辑的真值是零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是其中一个的底层类型。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者はモジュール `AbsL`{.Agda} が与える。この論理の真理値は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその基礎型である。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。この論理の真理値は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその基礎型である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

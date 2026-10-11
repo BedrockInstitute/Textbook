@@ -31,13 +31,12 @@ module L.Choice.NameComparisonAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ; absurd♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; LsetS )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
@@ -113,17 +112,12 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```
 
 <!--en-->
-The absoluteness module is instantiated at the class `isL`{.Agda} of constructible sets, which is closed under members by `isL-trans`{.Agda}. Opening it exposes the satisfaction relation of the constructible structure, which we write `_⊨_`{.Agda}. For an environment `γ`{.Agda} of elements of `S`{.Agda} and a formula `φ`{.Agda} with constants from `S`{.Agda}, `γ ⊨ φ`{.Agda} is a null proposition, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type. Every satisfaction below is of this form.
+The satisfaction relation `_⊨_`{.Agda} of the constructible structure is the one that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class `isL`{.Agda} of constructible sets and shares with every later chapter. For an environment `γ`{.Agda} of elements of `S`{.Agda} and a formula `φ`{.Agda} with constants from `S`{.Agda}, `γ ⊨ φ`{.Agda} is a null proposition, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type. Every satisfaction below is of this form.
 <!--zh-->
-绝对性模块在可构造集合的类 `isL`{.Agda} 处实例化，`isL-trans`{.Agda} 保证该类对元素封闭。打开它便得到可构造结构的满足关系，我们把它写作 `_⊨_`{.Agda}。对 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 和常元取自 `S`{.Agda} 的公式 `φ`{.Agda}，`γ ⊨ φ`{.Agda} 是一个零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。下文的每条满足关系都是这种形式。
+可构造结构的满足关系 `_⊨_`{.Agda}，是 `L.Constructible`{.Agda} 在可构造集合的类 `isL`{.Agda} 处由绝对性设施得到、并为后续各章共用的那个关系。对 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 和常元取自 `S`{.Agda} 的公式 `φ`{.Agda}，`γ ⊨ φ`{.Agda} 是一个零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。下文的每条满足关系都是这种形式。
 <!--ja-->
-絶対性のモジュールは、構成可能集合のクラス `isL`{.Agda} で具体化される。このクラスが要素について閉じていることは `isL-trans`{.Agda} が保証する。これを開くと構成可能な構造の充足関係が得られ、これを `_⊨_`{.Agda} と書く。`S`{.Agda} の要素の環境 `γ`{.Agda} と、定数を `S`{.Agda} から取る論理式 `φ`{.Agda} に対し、`γ ⊨ φ`{.Agda} は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。以下の充足関係はすべてこの形をしている。
+構成可能な構造の充足関係 `_⊨_`{.Agda} は、`L.Constructible`{.Agda} が構成可能集合のクラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有するものである。`S`{.Agda} の要素の環境 `γ`{.Agda} と、定数を `S`{.Agda} から取る論理式 `φ`{.Agda} に対し、`γ ⊨ φ`{.Agda} は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。以下の充足関係はすべてこの形をしている。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Positions and vectors

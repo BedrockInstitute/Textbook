@@ -33,11 +33,10 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset→isL; _⊨_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( bound-below₂ )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( Mem; relOf )
@@ -67,19 +66,16 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The module `ModelL`{.Agda} collects the vocabulary of a set-theoretic structure over `𝒮ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF. The construction below uses separation and intersection from such a model. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨ φ`{.Agda}, and comes from the absoluteness module for the transitive class `isL`{.Agda}.
+The module `ModelL`{.Agda} collects the vocabulary of a set-theoretic structure over `𝒮ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF. The construction below uses separation and intersection from such a model. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-模块 `ModelL`{.Agda} 汇集 `𝒮ʟ`{.Agda} 之上集合论结构的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}。下面的构造使用这样一个模型的分离与交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨ φ`{.Agda}，它来自传递类 `isL`{.Agda} 的绝对性模块。
+模块 `ModelL`{.Agda} 汇集 `𝒮ʟ`{.Agda} 之上集合论结构的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}。下面的构造使用这样一个模型的分离与交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-モジュール `ModelL`{.Agda} は `𝒮ʟ`{.Agda} の上の集合論的構造の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。以下の構成は、そのようなモデルの分出と共通部分を使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨ φ`{.Agda} と書き、推移的クラス `isL`{.Agda} の絶対性のモジュールから来る。
+モジュール `ModelL`{.Agda} は `𝒮ʟ`{.Agda} の上の集合論的構造の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。以下の構成は、そのようなモデルの分出と共通部分を使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( isZFModel )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

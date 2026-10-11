@@ -34,12 +34,11 @@ open import Base.DoubleNegationSheaf
 open import Base.ResizedLEM using ( module Classical )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL )
+  using ( 𝒮ʟ; isL; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
 open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
@@ -77,17 +76,12 @@ open Classical nr using ( byCases )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} inside the constructible universe comes from the absoluteness module for the class `isL`{.Agda}.
+Satisfaction `γ ⊨ φ`{.Agda} inside the constructible universe is the shared relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery for the class `isL`{.Agda}.
 <!--zh-->
-可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 来自类 `isL`{.Agda} 的绝对性模块。
+可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 是 `L.Constructible`{.Agda} 针对类 `isL`{.Agda} 从绝对性设施得到的共用关系。
 <!--ja-->
-構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} は、クラス `isL`{.Agda} の絶対性のモジュールから得られる。
+構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} がクラス `isL`{.Agda} について絶対性の仕組みから作る共有の関係である。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 The ladder construction below merges two finite indices, and for this we need the commutativity of addition of natural numbers, `+-comm`{.Agda} from the Cubical library.

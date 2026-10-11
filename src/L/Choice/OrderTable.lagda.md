@@ -32,12 +32,11 @@ open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; IsOrd; isPropIsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; isPropIsOrd; _⊨_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
@@ -69,19 +68,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
+A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
 <!--zh-->
-取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
+取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
 <!--ja-->
-零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
+零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

@@ -34,12 +34,11 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
@@ -103,17 +102,12 @@ open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe. We write it `δ ⊨ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter. We write it `δ ⊨ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨ φ`{.Agda}；它是零化命题，`⟨ δ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨ φ`{.Agda}；它是零化命题，`⟨ δ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨ φ ⟩♯`{.Agda} がその基礎となる型である。
+`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨ φ ⟩♯`{.Agda} がその基礎となる型である。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Keys in the ambient hierarchy

@@ -31,29 +31,25 @@ module L.Coding.HierarchySequence {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r 
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
 open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-in; DefAt-out )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, supplied by the module `AbsL`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，由模块 `AbsL`{.Agda} 提供。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者はモジュール `AbsL`{.Agda} が与える。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->
@@ -87,17 +83,16 @@ StepBody b f = (var (suc (suc zero)) ∈̇ var (sh4 b))
 ```
 
 <!--en-->
-**Definition** (`StepAt`{.Agda}) The formula `StepAt v b f`{.Agda} describes the set at `v`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda}, `w`{.Agda} and `d`{.Agda} satisfy the body. The condition is written once, inside `extAt`{.Agda}, and both readings of the extension are its projections. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
+**Definition** (`StepAt`{.Agda}) The formula `StepAt v b f`{.Agda} describes the set at `v`{.Agda} by extension: its members are the sets `z`{.Agda} for which some `c`{.Agda}, `w`{.Agda} and `d`{.Agda} satisfy the body. The condition is written once, inside `extAt`{.Agda}, and both readings of the extension are its projections.
 <!--zh-->
-**定义** (`StepAt`{.Agda}) 公式 `StepAt v b f`{.Agda} 按外延描述 `v`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda}、`w`{.Agda} 和 `d`{.Agda} 满足主体。条件只在 `extAt`{.Agda} 之内写一次，外延的两个读法都是它的投影。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
+**定义** (`StepAt`{.Agda}) 公式 `StepAt v b f`{.Agda} 按外延描述 `v`{.Agda} 处的集合：它的成员是这样的集合 `z`{.Agda}，使得某些 `c`{.Agda}、`w`{.Agda} 和 `d`{.Agda} 满足主体。条件只在 `extAt`{.Agda} 之内写一次，外延的两个读法都是它的投影。
 <!--ja-->
-**定義** (`StepAt`{.Agda}) 論理式 `StepAt v b f`{.Agda} は `v`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda}、`w`{.Agda}、`d`{.Agda} が本体を満たすような集合 `z`{.Agda} である。条件は `extAt`{.Agda} の中で一度だけ書かれ、外延の二つの読解はその射影である。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
+**定義** (`StepAt`{.Agda}) 論理式 `StepAt v b f`{.Agda} は `v`{.Agda} の集合を外延で記述する。その要素は、ある `c`{.Agda}、`w`{.Agda}、`d`{.Agda} が本体を満たすような集合 `z`{.Agda} である。条件は `extAt`{.Agda} の中で一度だけ書かれ、外延の二つの読解はその射影である。
 <!--/-->
 
 ```agda
-opaque
-  StepAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
-  StepAt v b f = extAt v (∃̇ (∃̇ (∃̇ (StepBody b f))))
+StepAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
+StepAt v b f = extAt v (∃̇ (∃̇ (∃̇ (StepBody b f))))
 ```
 
 <!--en-->
@@ -369,19 +364,6 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 ```
 
 <!--en-->
-The readings below unfold the opaque definition of `StepAt`{.Agda}.
-<!--zh-->
-下面的读法展开 `StepAt`{.Agda} 的不透明定义。
-<!--ja-->
-以下の読み方は `StepAt`{.Agda} の不透明な定義を展開する。
-<!--/-->
-
-```agda
-  opaque
-    unfolding StepAt
-```
-
-<!--en-->
 **Theorem** (`StepAt-out`{.Agda}) If `StepAt v b f`{.Agda} is satisfied and `PowOK b f γ`{.Agda} holds, then every member of the set at `v`{.Agda} is, under the sheaf existential, a witness of `StepOf`{.Agda}.
 <!--zh-->
 **定理** (`StepAt-out`{.Agda}) 若 `StepAt v b f`{.Agda} 得到满足且 `PowOK b f γ`{.Agda} 成立，则 `v`{.Agda} 处集合的每个成员，在层化存在量化之下，都是 `StepOf`{.Agda} 的一个见证。
@@ -390,8 +372,8 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
-               → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
+  StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+             → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -403,7 +385,7 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-out h ok z z∈ = unfold ok z (extAt-out v Φ γ h z z∈)
+  StepAt-out h ok z z∈ = unfold ok z (extAt-out v Φ γ h z z∈)
 ```
 
 <!--en-->
@@ -415,8 +397,8 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
-                → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
+  StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+              → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
 ```
 
 <!--en-->
@@ -428,7 +410,7 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-back h ok z s = extAt-in v Φ γ h z (fill ok z s)
+  StepAt-back h ok z s = extAt-in v Φ γ h z (fill ok z s)
 ```
 
 <!--en-->
@@ -440,10 +422,10 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-in : PowOK b f γ
-              → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
-              → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
-              → ⟨ γ ⊨ StepAt v b f ⟩♯
+  StepAt-in : PowOK b f γ
+            → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
+            → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
+            → ⟨ γ ⊨ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -455,9 +437,9 @@ The readings below unfold the opaque definition of `StepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    StepAt-in ok into back = extAt-in-both v Φ γ
-      (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
-      (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
+  StepAt-in ok into back = extAt-in-both v Φ γ
+    (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
+    (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
 ```
 
 </div>

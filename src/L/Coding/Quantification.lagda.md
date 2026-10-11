@@ -33,11 +33,10 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy  using ( Δ₀ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; ⁅_⁆s; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
 open import L.Absoluteness {ℓ} Ω♯r using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; container )
@@ -63,9 +62,6 @@ A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-envi
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 open ZFStructure 𝒮ʟ using ( S )
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

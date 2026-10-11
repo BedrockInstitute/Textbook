@@ -36,10 +36,9 @@ module L.Coding.SatisfactionGraphSet {ℓ : Level} (nr : NullResizing ℓ) (Ω�
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
 open import FOL.Syntax using ( Formula )
 open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table )
@@ -67,17 +66,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Formulas are read in the constructible universe by the module `AbsSF`{.Agda}. It gives the satisfaction `_⊨_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
+Formulas are read in the constructible universe by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. It gives the satisfaction `_⊨_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
 <!--zh-->
-公式在可构造宇宙中由模块 `AbsSF`{.Agda} 读取。它把一条公式在某个环境下的满足关系 `_⊨_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
+公式在可构造宇宙中由共用的满足关系读取，该关系从 `L.Constructible`{.Agda} 导入。它把一条公式在某个环境下的满足关系 `_⊨_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
 <!--ja-->
-論理式は、モジュール `AbsSF`{.Agda} によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
+論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
 <!--/-->
-
-```agda
-module AbsSF = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsSF using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## The graph of the satisfaction table

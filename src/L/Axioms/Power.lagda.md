@@ -31,12 +31,11 @@ module L.Axioms.Power {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resiz
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( 𝒫V; power← )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -77,17 +76,12 @@ open ModelL using ( SetOf; _⊆ˢ_ )
 ```
 
 <!--en-->
-Formulas are interpreted in `𝒮ʟ`{.Agda} through the absoluteness module for the class `isL`{.Agda}, which is transitive by `isL-trans`{.Agda}. Its satisfaction relation, which we write `γ ⊨ φ`{.Agda}, evaluates a formula `φ`{.Agda} at an environment `γ`{.Agda} of constructible sets.
+Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the transitive class `isL`{.Agda} and shares with every later chapter. This relation, which we write `γ ⊨ φ`{.Agda}, evaluates a formula `φ`{.Agda} at an environment `γ`{.Agda} of constructible sets.
 <!--zh-->
-公式在 `𝒮ʟ`{.Agda} 中的解释经由类 `isL`{.Agda} 的绝对性模块给出，该类由 `isL-trans`{.Agda} 保证是传递的。它的满足关系写作 `γ ⊨ φ`{.Agda}，在可构造集合的环境 `γ`{.Agda} 处对公式 `φ`{.Agda} 求值。
+公式在 `𝒮ʟ`{.Agda} 中由满足关系解释，这个关系由 `L.Constructible`{.Agda} 在传递类 `isL`{.Agda} 上从绝对性设施得到，并为后续各章共用。这个满足关系写作 `γ ⊨ φ`{.Agda}，在可构造集合的环境 `γ`{.Agda} 处对公式 `φ`{.Agda} 求值。
 <!--ja-->
-論理式は、クラス `isL`{.Agda} の絶対性のモジュールを通して `𝒮ʟ`{.Agda} の中で解釈される。このクラスは `isL-trans`{.Agda} によって推移的である。その充足関係を `γ ⊨ φ`{.Agda} と書き、構成可能集合の環境 `γ`{.Agda} で論理式 `φ`{.Agda} を評価する。
+論理式は、`L.Constructible`{.Agda} が推移的クラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する充足関係によって `𝒮ʟ`{.Agda} の中で解釈される。その充足関係を `γ ⊨ φ`{.Agda} と書き、構成可能集合の環境 `γ`{.Agda} で論理式 `φ`{.Agda} を評価する。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Subsets as a formula

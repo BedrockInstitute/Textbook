@@ -37,10 +37,9 @@ open import FOL.Syntax
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedTm; BoundedFo )
 open import FOL.Manipulation.Relativization using ( relativize; module Correct )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ∅ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; Lset; Lset-trans; _⊨_; ⟦_⟧ )
 open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; bound2 )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Separation {ℓ} Ω♯r using ( Below′; liftFoTo; mkBoundedFo )
@@ -69,17 +68,12 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} and the evaluation of terms `⟦ t ⟧ γ`{.Agda} inside the constructible universe come from the absoluteness module for the class `isL`{.Agda}.
+Satisfaction `γ ⊨ φ`{.Agda} and the evaluation of terms `⟦ t ⟧ γ`{.Agda} inside the constructible universe are the shared ones that `L.Constructible`{.Agda} obtains from the absoluteness machinery.
 <!--zh-->
-可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 与词项求值 `⟦ t ⟧ γ`{.Agda} 来自类 `isL`{.Agda} 的绝对性模块。
+可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 与词项求值 `⟦ t ⟧ γ`{.Agda} 是 `L.Constructible`{.Agda} 从绝对性设施得到的共用关系与求值。
 <!--ja-->
-構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} と項の評価 `⟦ t ⟧ γ`{.Agda} は、クラス `isL`{.Agda} の絶対性のモジュールから得られる。
+構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} と項の評価 `⟦ t ⟧ γ`{.Agda} は、`L.Constructible`{.Agda} が絶対性の仕組みから作る共有のものである。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
-```
 
 <!--en-->
 For an ordinal `β`{.Agda}, the module `Cor`{.Agda} instantiates the correctness theorem of relativization at the constructible set `LsetS β oβ`{.Agda}. It provides the reading `γ ⊨ᴬ φ`{.Agda} in which the unbounded quantifiers range over `Lset β`{.Agda}, and the theorem `relativize-correct`{.Agda} that this reading is the satisfaction of the relativized formula.

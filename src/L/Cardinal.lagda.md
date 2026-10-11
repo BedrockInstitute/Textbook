@@ -30,13 +30,12 @@ module L.Cardinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset→isL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( ordSWO )
@@ -84,17 +83,12 @@ open ModelL using ( _⊆ˢ_ )
 ```
 
 <!--en-->
-The satisfaction symbol `_⊨_`{.Agda} is fixed to the interpretation in the constructible structure. In a judgment `γ ⊨ φ`{.Agda}, the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. This is the semantic content of the first three conditions of `InjCode`{.Agda} below: they are statements of the object language that hold inside `L`, even though they are proved in the ambient type theory.
+The satisfaction symbol `_⊨_`{.Agda} is fixed to the interpretation in the constructible structure. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. In a judgment `γ ⊨ φ`{.Agda}, the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. This is the semantic content of the first three conditions of `InjCode`{.Agda} below: they are statements of the object language that hold inside `L`, even though they are proved in the ambient type theory.
 <!--zh-->
-满足关系符号 `_⊨_`{.Agda} 固定为可构造结构中的解释。在判断 `γ ⊨ φ`{.Agda} 中，环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。这就是下面 `InjCode`{.Agda} 前三个条件的语义内容：它们是在 `L` 内部成立的对象语言陈述，尽管证明是在外围的类型论中进行的。
+满足关系符号 `_⊨_`{.Agda} 固定为可构造结构中的解释。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。在判断 `γ ⊨ φ`{.Agda} 中，环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。这就是下面 `InjCode`{.Agda} 前三个条件的语义内容：它们是在 `L` 内部成立的对象语言陈述，尽管证明是在外围的类型论中进行的。
 <!--ja-->
-充足の記号 `_⊨_`{.Agda} は、構成可能構造での解釈に固定される。判断 `γ ⊨ φ`{.Agda} では、環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。これが以下の `InjCode`{.Agda} の最初の三つの条件の意味内容である。これらは `L` の内部で成り立つ対象言語の主張であり、その証明は外側の型理論で行われる。
+充足の記号 `_⊨_`{.Agda} は、構成可能構造での解釈に固定される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。判断 `γ ⊨ φ`{.Agda} では、環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。これが以下の `InjCode`{.Agda} の最初の三つの条件の意味内容である。これらは `L` の内部で成り立つ対象言語の主張であり、その証明は外側の型理論で行われる。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 We first define an injection between types. An element of `X ↪ Y`{.Agda} is a function `f : X → Y`{.Agda} together with a proof that `f x ≡ f y`{.Agda} implies `x ≡ y`{.Agda}. The function is concrete data and can be projected from the pair. Neither surjectivity nor an inverse is included, and no set, certificate of constructibility, satisfaction judgment or sheaf existential occurs. The typical endpoints are the canonical presentations of two sets, which are types at level `ℓ`{.Agda}.

@@ -32,12 +32,11 @@ open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; self∈sucV )
 open import V.Collapse {ℓ} Ω♯r using ( isExt )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; L≡ )
+  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; ordL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -94,8 +93,6 @@ The constructible universe has the carrier `S`{.Agda}, whose elements are sets o
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
 ```
 

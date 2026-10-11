@@ -31,11 +31,10 @@ module L.Coding.Injection {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( appAt; appAt-adequate; svAt; svAt-out; domAt; domAt-in )
 ```
@@ -45,26 +44,24 @@ open import L.Coding.Model {ℓ} Ω♯r
 
 A graph that a formula can quantify over and a function between the member types of two sets are two representations of an injection, and this chapter relates them in three steps. First, injectivity gets a formula of the object language. Second, a single-valued graph with exact domain is read as a function into the model. Third, that function is restricted to the canonical presentations of its domain and range, which are types at level `ℓ`{.Agda}.
 
-An element of the constructible universe is a set of `V♯`{.Agda} together with a certificate that it is constructible, so an assertion about a graph in the model is a statement about the first projections of its entries. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. Satisfaction `γ ⊨ φ`{.Agda} is the truth value of the formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda}. It comes from the absoluteness machinery instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}.
+An element of the constructible universe is a set of `V♯`{.Agda} together with a certificate that it is constructible, so an assertion about a graph in the model is a statement about the first projections of its entries. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. Satisfaction `γ ⊨ φ`{.Agda} is the truth value of the formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda}. It comes from the absoluteness machinery instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter.
 <!--zh-->
 ## 对象语言中的单射性
 
 公式可以对之量化的图，与两个集合的元素类型之间的函数，是单射的两种表示，本章分三步把它们联系起来。第一步，为单射性写出对象语言的公式。第二步，把单值且定义域恰当的图读成进入模型的函数。第三步，把这个函数限制到其定义域与值域的典范呈现上，它们是等级 `ℓ`{.Agda} 的类型。
 
-可构造宇宙的元素是 `V♯`{.Agda} 的一个集合连同它可构造的证书，所以关于模型中图的断言，是关于其各项的第一投影的陈述。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。满足关系 `γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，它来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。
+可构造宇宙的元素是 `V♯`{.Agda} 的一个集合连同它可构造的证书，所以关于模型中图的断言，是关于其各项的第一投影的陈述。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。满足关系 `γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，它来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。
 <!--ja-->
 ## 対象言語における単射性
 
 論理式が量化できるグラフと、二つの集合の要素の型の間の関数は、単射の二つの表現であり、本章は三段階でそれらを結びつける。第一に、単射性に対象言語の論理式を与える。第二に、一価で定義域が正確なグラフを、モデルへの関数として読む。第三に、その関数を定義域と値域の正準な提示へ制限する。それらはレベル `ℓ`{.Agda} の型である。
 
-構成可能宇宙の要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明書の対であるから、モデルの中のグラフについての主張は、その項目の第一射影についての陳述になる。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。充足 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値であり、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものから来る。
+構成可能宇宙の要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明書の対であるから、モデルの中のグラフについての主張は、その項目の第一射影についての陳述になる。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。充足 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値であり、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

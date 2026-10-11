@@ -35,12 +35,11 @@ open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
         ; ∀̇_; ∀̇∈; ∃̇_; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-import FOL.Absoluteness
 import FOL.Coding
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_; ⟦_⟧ )
 open import L.Absoluteness {ℓ} Ω♯r using ( liftFo; transferFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
@@ -75,17 +74,12 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-Satisfaction in the constructible universe comes from the absoluteness machinery, instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}. We write `γ ⊨ φ`{.Agda} for the truth value of the formula `φ`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}, and `⟦ t ⟧ γ`{.Agda} for the element of `S`{.Agda} that the term `t`{.Agda} denotes. Transitivity is also what makes a member of a constructible set constructible, which will supply witnesses inside the model.
+Satisfaction in the constructible universe comes from the absoluteness machinery, instantiated once in `L.Constructible`{.Agda} at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, and shared by every later chapter. We write `γ ⊨ φ`{.Agda} for the truth value of the formula `φ`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}, and `⟦ t ⟧ γ`{.Agda} for the element of `S`{.Agda} that the term `t`{.Agda} denotes. Transitivity is also what makes a member of a constructible set constructible, which will supply witnesses inside the model.
 <!--zh-->
-可构造宇宙中的满足关系来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
+可构造宇宙中的满足关系来自绝对性的一般设施，它在 `L.Constructible`{.Agda} 中于[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上实例化一次，并为后续各章共用。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
 <!--ja-->
-構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られ、階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} で具体化される。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証拠を与える。
+構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られる。それは `L.Constructible`{.Agda} で階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} によって一度だけ具体化され、後の章が共有する。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証拠を与える。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
-```
 
 <!--en-->
 ## Lookup in a projected environment

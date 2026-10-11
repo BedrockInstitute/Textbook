@@ -33,11 +33,10 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; L≡ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; IsOrd; Lset; Lset-mono; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ∈#-elim; boundingOrd )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( finSet; finSet-in; finSet-out; module FinOf )
@@ -90,17 +89,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-A formula is evaluated in the universe by the module `AbsL`{.Agda}, which instantiates the absoluteness machinery at the hierarchy, the constructibility predicate `isL`{.Agda} and its transitivity `isL-trans`{.Agda}. Its satisfaction `γ ⊨ φ`{.Agda} is a null proposition for every [environment]{.term-ref #variable-environment} `γ`{.Agda} of elements of `S`{.Agda}. A formula with two free variables reads its value first and its index second, so it is evaluated at an environment `y ∷ x ∷ []`{.Agda}.
+A formula is evaluated in the universe by the shared satisfaction relation of `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy and the constructibility predicate. Its satisfaction `γ ⊨ φ`{.Agda} is a null proposition for every [environment]{.term-ref #variable-environment} `γ`{.Agda} of elements of `S`{.Agda}. A formula with two free variables reads its value first and its index second, so it is evaluated at an environment `y ∷ x ∷ []`{.Agda}.
 <!--zh-->
-公式在宇宙中的求值由模块 `AbsL`{.Agda} 完成，它在[层级]{.term-ref #hierarchy}、可构造性谓词 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 处实例化绝对性的机制。对由 `S`{.Agda} 的元素组成的每个[环境]{.term-ref #variable-environment} `γ`{.Agda}，它的满足关系 `γ ⊨ φ`{.Agda} 都是零化命题。带两个自由变元的公式先读取值，再读取索引，所以在环境 `y ∷ x ∷ []`{.Agda} 处求值。
+公式在宇宙中的求值由 `L.Constructible`{.Agda} 的共用满足关系完成，那一章在[层级]{.term-ref #hierarchy}与可构造性谓词处把绝对性的机制实例化一次。对由 `S`{.Agda} 的元素组成的每个[环境]{.term-ref #variable-environment} `γ`{.Agda}，它的满足关系 `γ ⊨ φ`{.Agda} 都是零化命题。带两个自由变元的公式先读取值，再读取索引，所以在环境 `y ∷ x ∷ []`{.Agda} 处求值。
 <!--ja-->
-論理式は、モジュール `AbsL`{.Agda} によって宇宙の中で評価される。このモジュールは、絶対性の仕組みを階層、構成可能性の述語 `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものである。その充足関係 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる各[環境]{.term-ref #variable-environment} `γ`{.Agda} について零化命題である。自由変数を二つもつ論理式は、値を先に、添字を後に読むので、環境 `y ∷ x ∷ []`{.Agda} で評価される。
+論理式は、`L.Constructible`{.Agda} の共有の充足関係によって宇宙の中で評価される。その章は、絶対性の仕組みを階層と構成可能性の述語で一度だけ具体化する。その充足関係 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる各[環境]{.term-ref #variable-environment} `γ`{.Agda} について零化命題である。自由変数を二つもつ論理式は、値を先に、添字を後に読むので、環境 `y ∷ x ∷ []`{.Agda} で評価される。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 The formulas below place a table in a longer environment than the one a given step formula expects. The renaming theorem `Ren.⊨-rename`{.Agda} bridges the two: if two environments agree along a renaming of positions, as `Ren.Agrees`{.Agda} states, then a renamed formula holds in the longer environment exactly when the original holds in the shorter one.

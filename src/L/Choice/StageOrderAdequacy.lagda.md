@@ -33,13 +33,12 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ∈sucV→ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; IsOrd; isPropIsOrd; Lset-mono; Lset→isL; 𝒟ₒ; _⊨_; ⟦_⟧ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡ )
@@ -84,17 +83,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda} is obtained from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} (`isL-trans`{.Agda}), and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}. Terms are evaluated by `⟦ t ⟧`{.Agda}. An adequacy theorem for a formula equates such a satisfaction with a statement of the host language.
+Satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda} is the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}. Terms are evaluated by `⟦ t ⟧`{.Agda}, which `L.Constructible`{.Agda} provides with it. An adequacy theorem for a formula equates such a satisfaction with a statement of the host language.
 <!--zh-->
-公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} (`isL-trans`{.Agda}) 得到；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由 `⟦ t ⟧`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
+公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由同样来自 `L.Constructible`{.Agda} 的 `⟦ t ⟧`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
 <!--ja-->
-論理式 `φ`{.Agda} の `S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足関係 `γ ⊨ φ`{.Agda} は、階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} (`isL-trans`{.Agda}) から得られる。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。項は `⟦ t ⟧`{.Agda} で評価される。論理式の妥当性定理とは、そのような充足を、ホスト言語の主張に等しいと示すことである。
+論理式 `φ`{.Agda} の `S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。項は、同じく `L.Constructible`{.Agda} が与える `⟦ t ⟧`{.Agda} で評価される。論理式の妥当性定理とは、そのような充足を、ホスト言語の主張に等しいと示すことである。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
-```
 
 <!--en-->
 ## Terms under binders, and stages as elements

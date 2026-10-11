@@ -42,12 +42,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_; ∃̇∈ )
 import FOL.ZFModel
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
 open import V.Presentation {ℓ} Ω♯r using ( extract⟪⟫ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; IsOrd; isL; isL-trans; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡ )
+  using ( 𝒮ʟ; IsOrd; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
@@ -94,17 +93,12 @@ module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFModel; module isZFModel; ℩-spec
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is provided by the absoluteness module for the transitive class `isL`{.Agda}, and we write it `_⊨_`{.Agda}.
+The satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}.
 <!--zh-->
-公式在可构造集合环境中的满足关系 `γ ⊨ φ`{.Agda} 由传递类 `isL`{.Agda} 的绝对性模块提供，我们把它写作 `_⊨_`{.Agda}。
+公式在可构造集合环境中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。
 <!--ja-->
-論理式の、構成可能集合の環境における充足関係 `γ ⊨ φ`{.Agda} は、推移的クラス `isL`{.Agda} の絶対性のモジュールが与える。これを `_⊨_`{.Agda} と書く。
+論理式の、構成可能集合の環境における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## Subsets belong to the power set

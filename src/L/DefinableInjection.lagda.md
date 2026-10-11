@@ -31,10 +31,9 @@ module L.DefinableInjection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Recursion {ℓ} nr Ω♯r using ( Recursion )
 open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
@@ -64,8 +63,6 @@ As before, `S`{.Agda} is the carrier of the constructible structure, `x ∈ᵗ y
 ```agda
 open ZFStructure 𝒮ʟ using ( S )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

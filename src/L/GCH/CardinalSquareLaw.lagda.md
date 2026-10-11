@@ -36,14 +36,13 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
@@ -112,17 +111,12 @@ open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way.
+Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。
+满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。
+充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using (_⊨ᵐ_)
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 **Lemma** (`isPropInjL`{.Agda}) Being injected is a proposition: `InjL x y`{.Agda} is a sheaf existential, and `∥ Σ[ F ∶ S ] InjCode F x y ∥♯ₚ[ ℓ ]`{.Agda} packages it together with the proof that it is a proposition. The induction at the end of the chapter needs it, because the statement proved for each cardinal must be a proposition.

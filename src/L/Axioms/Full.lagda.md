@@ -34,10 +34,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( con; Formula; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 open import FOL.Manipulation.Relativization using ( relativize; Δ₀-relativize )
-import FOL.Absoluteness
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; Lset; Lset-trans; Lset-mono; _⊨_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Separation {ℓ} Ω♯r using ( module FunctionalImage; separateΔ₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -65,18 +64,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-Formulas are interpreted in `𝒮ʟ`{.Agda} through the absoluteness module for the class `isL`{.Agda}, whose satisfaction relation we write `γ ⊨ φ`{.Agda}. The module `Ren`{.Agda} provides the renaming theorem for this structure, which we use to exchange two variables of a formula.
+Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation `γ ⊨ φ`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery and shares with every later chapter. The module `Ren`{.Agda} provides the renaming theorem for this structure, which we use to exchange two variables of a formula.
 <!--zh-->
-公式在 `𝒮ʟ`{.Agda} 中的解释经由类 `isL`{.Agda} 的绝对性模块给出，其满足关系写作 `γ ⊨ φ`{.Agda}。模块 `Ren`{.Agda} 为这个结构提供改名定理，我们用它交换公式的两个变元。
+公式在 `𝒮ʟ`{.Agda} 中由满足关系 `γ ⊨ φ`{.Agda} 解释，这个关系由 `L.Constructible`{.Agda} 从绝对性设施得到，并为后续各章共用。模块 `Ren`{.Agda} 为这个结构提供改名定理，我们用它交换公式的两个变元。
 <!--ja-->
-論理式は、クラス `isL`{.Agda} の絶対性のモジュールを通して `𝒮ʟ`{.Agda} の中で解釈され、その充足関係を `γ ⊨ φ`{.Agda} と書く。モジュール `Ren`{.Agda} はこの構造に対する改名定理を提供し、これを論理式の二つの変数を入れ替えるために使う。
+論理式は、充足関係 `γ ⊨ φ`{.Agda} によって `𝒮ʟ`{.Agda} の中で解釈される。この関係は `L.Constructible`{.Agda} が絶対性の仕組みから作り、後の章と共有するものである。モジュール `Ren`{.Agda} はこの構造に対する改名定理を提供し、これを論理式の二つの変数を入れ替えるために使う。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
 open ModelL using ( SetOf )
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
 module Ren = Sat 𝒮ʟ id
 ```
 

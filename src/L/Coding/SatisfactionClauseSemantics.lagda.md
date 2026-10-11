@@ -33,11 +33,10 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
@@ -94,17 +93,15 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the generic semantics instantiated at the class `isL`{.Agda} of constructible sets, which is transitive by `isL-trans`{.Agda}. The module `AbsL`{.Agda} provides its judgment, which we write `_⊨_`{.Agda}. The connectives on truth values, such as `_∧̃_`{.Agda}, come from `Connectives`{.Agda}.
+Satisfaction in the constructible universe is the generic semantics instantiated at the transitive class of constructible sets. Its judgment, written `_⊨_`{.Agda}, is the shared one, imported from `L.Constructible`{.Agda}. The connectives on truth values, such as `_∧̃_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙中的满足关系，是在可构造集合的类 `isL`{.Agda} 上实例化的泛型语义，该类的传递性由 `isL-trans`{.Agda} 给出。模块 `AbsL`{.Agda} 提供它的判断，我们把它写作 `_⊨_`{.Agda}。真值上的联结词，例如 `_∧̃_`{.Agda}，取自 `Connectives`{.Agda}。
+可构造宇宙中的满足关系，是在可构造集合的传递类上实例化的泛型语义。它的判断写作 `_⊨_`{.Agda}，是共用的那个，从 `L.Constructible`{.Agda} 导入。真值上的联结词，例如 `_∧̃_`{.Agda}，取自 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙での充足関係は、構成可能集合のクラス `isL`{.Agda} で具体化した汎用の意味論であり、このクラスの推移性は `isL-trans`{.Agda} が与える。モジュール `AbsL`{.Agda} がその判断を与え、これを `_⊨_`{.Agda} と書く。真理値の上の結合子、たとえば `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
+構成可能宇宙での充足関係は、構成可能集合の推移的クラスで具体化した汎用の意味論である。その判断は `_⊨_`{.Agda} と書き、共有のものを `L.Constructible`{.Agda} から取り込む。真理値の上の結合子、たとえば `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
 open Connectives {ℓ}
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
 ```
 
 <!--en-->

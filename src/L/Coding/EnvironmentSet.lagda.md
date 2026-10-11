@@ -32,13 +32,12 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; IsOrd; Lset; Lset-mono )
+  using ( 𝒮ʟ; isL; isL-trans; isSheafL; IsOrd; Lset; Lset-mono; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; ∈#-elim )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -93,18 +92,12 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, supplied by the module `AbsL`{.Agda}.
+The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-关系 `_⊨_`{.Agda} 是可构造宇宙中的满足关系，由模块 `AbsL`{.Agda} 提供。
+关系 `_⊨_`{.Agda} 是可构造宇宙中的满足关系，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-関係 `_⊨_`{.Agda} は構成可能宇宙での充足関係で、モジュール `AbsL`{.Agda} が与える。
+関係 `_⊨_`{.Agda} は構成可能宇宙での充足関係で、`L.Constructible`{.Agda} から取り込む共有の関係である。
 <!--/-->
-
-```agda
-
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans
-open AbsL renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 ## A stage below a small family

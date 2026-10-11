@@ -38,10 +38,9 @@ open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-import FOL.Absoluteness
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset→isL; L≡ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset→isL; L≡; _⊨_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf ) renaming ( Mem to MemOf )
@@ -73,17 +72,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is provided by the absoluteness module for the transitive class `isL`{.Agda}, and we write it `_⊨_`{.Agda}. It is a truth value of `Ω♯⁺ ℓ`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}. It is a truth value of `Ω♯⁺ ℓ`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨ φ`{.Agda} 由传递类 `isL`{.Agda} 的绝对性模块提供，我们把它写作 `_⊨_`{.Agda}。它是 `Ω♯⁺ ℓ`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。它是 `Ω♯⁺ ℓ`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、推移的クラス `isL`{.Agda} の絶対性のモジュールが与える。これを `_⊨_`{.Agda} と書く。それは `Ω♯⁺ ℓ`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
+論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。それは `Ω♯⁺ ℓ`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
-
-```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ isL isL-trans using ( _⊨ᵐ_ )
-open AbsL using () renaming ( _⊨ᵐ_ to _⊨_ )
-```
 
 <!--en-->
 Leastness will be tested in an environment with one more entry than the one in which `P`{.Agda} is given. Renaming the variable positions of a formula along a map `ρ`{.Agda} (`renameFo`{.Agda}) does not change what the formula says, provided the new environment agrees with the old one along `ρ`{.Agda}. The type `Agrees`{.Agda} states this agreement, and `⊨-rename`{.Agda} concludes that the renamed formula and the original have the same satisfaction. We open both through the module `Ren`{.Agda}.
