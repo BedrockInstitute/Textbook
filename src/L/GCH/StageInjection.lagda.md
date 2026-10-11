@@ -854,7 +854,7 @@ The remaining hypothesis of `At`{.Agda} is that `μ`{.Agda} is not in `ω`{.Agda
 
 ```agda
     μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-    μ∉ω h = no-fin δ μ oδ δ∉ω oμ h δ↪μ
+    μ∉ω h = no-fin δ μ oδ δ∉ω h δ↪μ
 ```
 
 <!--en-->

@@ -1910,16 +1910,16 @@ If `a`{.Agda} belonged to `ω`{.Agda}, that would contradict the hypothesis. If 
 ```
 
 <!--en-->
-**Lemma** (`no-fin`{.Agda}) No infinite ordinal `a`{.Agda} has a coded injection into a finite ordinal `b`{.Agda}. Both are elements of `S`{.Agda}, `a`{.Agda} is not a member of `ω`{.Agda}, and `b`{.Agda} is.
+**Lemma** (`no-fin`{.Agda}) No infinite ordinal `a`{.Agda} has a coded injection into a finite ordinal `b`{.Agda}. Both are elements of `S`{.Agda}, `a`{.Agda} is not a member of `ω`{.Agda}, and `b`{.Agda} is. A member of `ω`{.Agda} is already an ordinal, so no separate ordinality of `b`{.Agda} is assumed.
 <!--zh-->
-**引理** (`no-fin`{.Agda}) 无穷序数 `a`{.Agda} 没有到有限序数 `b`{.Agda} 的编码单射。两者都是 `S`{.Agda} 的元素，`a`{.Agda} 不属于 `ω`{.Agda}，而 `b`{.Agda} 属于 `ω`{.Agda}。
+**引理** (`no-fin`{.Agda}) 无穷序数 `a`{.Agda} 没有到有限序数 `b`{.Agda} 的编码单射。两者都是 `S`{.Agda} 的元素，`a`{.Agda} 不属于 `ω`{.Agda}，而 `b`{.Agda} 属于 `ω`{.Agda}。`ω`{.Agda} 的成员本身就是序数，所以不另外假设 `b`{.Agda} 的序数性。
 <!--ja-->
-**補題** (`no-fin`{.Agda}) 無限順序数 `a`{.Agda} から有限順序数 `b`{.Agda} への符号化された単射は存在しない。どちらも `S`{.Agda} の要素であり、`a`{.Agda} は `ω`{.Agda} に属さず、`b`{.Agda} は `ω`{.Agda} に属する。
+**補題** (`no-fin`{.Agda}) 無限順序数 `a`{.Agda} から有限順序数 `b`{.Agda} への符号化された単射は存在しない。どちらも `S`{.Agda} の要素であり、`a`{.Agda} は `ω`{.Agda} に属さず、`b`{.Agda} は `ω`{.Agda} に属する。`ω`{.Agda} の要素はそれ自体順序数なので、`b`{.Agda} の順序数性は別に仮定しない。
 <!--/-->
 
 ```agda
 no-fin : (a b : S) → IsOrd (a .fst) → (a .fst ∈ᵗ ω → ⊥₀)
-       → IsOrd (b .fst) → b .fst ∈ᵗ ω → InjL a b → ⊥₀
+       → b .fst ∈ᵗ ω → InjL a b → ⊥₀
 ```
 
 <!--en-->
@@ -1931,7 +1931,7 @@ no-fin : (a b : S) → IsOrd (a .fst) → (a .fst ∈ᵗ ω → ⊥₀)
 <!--/-->
 
 ```agda
-no-fin a b oa a∉ω ob b∈ω = absurd♯ (λ c →
+no-fin a b oa a∉ω b∈ω = absurd♯ (λ c →
   finite-excl-ω (b .fst) b∈ω (λ x → h c x , h c x)
 ```
 
@@ -3459,7 +3459,7 @@ The representative `μ`{.Agda} is not finite. If it were, the injection of `γ`{
 
 ```agda
       μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-      μ∉ω h = no-fin γ μ oγ γ∉ω oμ h γ↪μ
+      μ∉ω h = no-fin γ μ oγ γ∉ω h γ↪μ
 ```
 
 <!--en-->

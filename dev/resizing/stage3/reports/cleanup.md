@@ -196,3 +196,30 @@ Not touched: FOL.Syntax, Origin, `site/glossary.toml`, `site/reading-catalog.jso
 `human_reviewed` flags, `outcrop/`, `scripts/`, the Makefile. No git state was changed. Agda
 always ran with `GHCRTS="-A64m -I0 -M8g"`, one process of this work at a time, after a
 `pgrep` wait; twice the wait covered other agents' interaction processes.
+
+## Follow-up: further unused hypotheses (owner-approved, after `3f4819e6`)
+
+Deleted, every caller in this tree, pure deletions:
+
+- `L.GCH.Assembly.SuccCardExists`: hypotheses `IsCardinalL κ` and `κ .fst ∈ᵗ ω → ⊥₀`
+  removed; `succCardExists κ oκ`; caller `gch-from-internal-bill` now calls
+  `succCardExists κ ordκ`. The estimate now says that every constructible ordinal has a
+  successor cardinal; the definition, section, theorem and recap prose say so in en, zh and ja.
+- `L.GCH.CardinalSquareLaw.no-fin`: hypothesis `IsOrd (b .fst)` removed; callers in
+  CardinalSquareLaw (`μ∉ω`), `L.GCH.StageInjection:857` and `L.GCH.FiniteSequenceCoding:2149`.
+  The lemma prose notes that a member of `ω` is already an ordinal.
+
+The chain stops there. `gch-from-internal-bill` still uses `cardκ` and `κ∉ω` for
+`power-into-succ`; they are bound by `GCHStatement`, which is unchanged. `oμ` stays used in
+all three `no-fin` callers. Origin, `L⊨GCH`, `L⊨ZFC` and `V⊨ZF` are unchanged. Lines: -1
+(the `SuccCardExists` type).
+
+| check | result |
+|---|---|
+| `make typecheck LOCAL_PARALLEL=0` | first run exit 2 (two `no-fin` callers outside CardinalSquareLaw), then 0 |
+| per-module, A = tree of `3f4819e6`, B = follow-up, order A B B A | Assembly 2.00, 2.00 / 1.98, 2.08 s; CardinalSquareLaw 7.12, 7.11 / 7.22, 7.12 s; StageInjection 3.99, 3.97 / 4.00, 4.24 s; FiniteSequenceCoding 4.45, 4.54 / 4.46, 4.49 s. Largest delta +0.14 s, below max(0.5 s, 5 %). |
+| `check-literary-exposition.py --check` on the four chapters | 0, 0, 0, 0 |
+| `check-glossary.py --check`, `lint-agda.py`, `lint-prose.py --check` | 0, 0, 0 |
+
+Files: `src/L/GCH/Assembly.lagda.md`, `src/L/GCH/CardinalSquareLaw.lagda.md`,
+`src/L/GCH/StageInjection.lagda.md`, `src/L/GCH/FiniteSequenceCoding.lagda.md`, this report.

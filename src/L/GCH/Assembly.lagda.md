@@ -139,37 +139,36 @@ SuccIntoPower zf =
 ```
 
 <!--en-->
-**Definition** (`SuccCardExists`{.Agda}) The fourth estimate says that every infinite ordinal internal cardinal has a successor cardinal, in the sense of the sheaf existential. A caller cannot select a global representative from the conclusion. This is the estimate the chapter proves.
+**Definition** (`SuccCardExists`{.Agda}) The fourth estimate says that every constructible ordinal has a successor cardinal, the least internal cardinal above it, in the sense of the sheaf existential. The application needs it only for infinite internal cardinals, but the proof uses neither fact, so the estimate does not assume them. A caller cannot select a global representative from the conclusion. This is the estimate the chapter proves.
 <!--zh-->
-**定义** (`SuccCardExists`{.Agda}) 第四条估计说，每个无穷的序数内部基数都有后继基数，这是在层化存在量化的意义下。调用者不能从结论中选出一个全局的代表。本章证明的就是这条估计。
+**定义** (`SuccCardExists`{.Agda}) 第四条估计说，每个可构造序数都有后继基数，即它之上的最小内部基数，这是在层化存在量化的意义下。应用中只需要对无穷的内部基数使用它，但证明用不到这两个事实，所以这条估计不假设它们。调用者不能从结论中选出一个全局的代表。本章证明的就是这条估计。
 <!--ja-->
-**定義** (`SuccCardExists`{.Agda}) 第四の評価は、無限な順序数の内部の基数がすべて後続基数をもつことを、層化存在量化の意味で述べる。呼び出す側は結論から大域的な代表を選ぶことはできない。本章が証明するのはこの評価である。
+**定義** (`SuccCardExists`{.Agda}) 第四の評価は、すべての構成可能な順序数が後続基数、すなわちその上の最小の内部の基数をもつことを、層化存在量化の意味で述べる。応用で必要なのは無限な内部の基数の場合だけであるが、証明はこの二つの事実をどちらも使わないので、評価はそれらを仮定しない。呼び出す側は結論から大域的な代表を選ぶことはできない。本章が証明するのはこの評価である。
 <!--/-->
 
 ```agda
 SuccCardExists : Type (ℓ-suc ℓ)
 SuccCardExists =
-    (κ : SL.S) → IsOrd (κ .fst) → IsCardinalL κ
-  → (κ .fst ∈ᵗ ω → ⊥₀)
+    (κ : SL.S) → IsOrd (κ .fst)
   → ∥ Σ[ δ ∶ SL.S ] SuccCardL δ κ ∥♯[ ℓ ]
 ```
 
 <!--en-->
 ## Larger internal cardinals exist
 
-Let `κ`{.Agda} be an infinite ordinal internal cardinal, and let `θ`{.Agda} be an ordinal internal cardinal with `κ ∈ᵗ θ`{.Agda}, which `CardAboveL`{.Agda} provides. The module `Reduce`{.Agda} below turns this into a least cardinal above `κ`{.Agda}. The search space is the small presentation of the ordinal `sucV (θ .fst)`{.Agda}. Its indices stand for the ordinals up to `θ`{.Agda}, and `θ`{.Agda} itself is among them, so the family of candidates is nonempty. The strict well-order of this presentation by membership lets the search find the least candidate.
+Let `κ`{.Agda} be a constructible ordinal, and let `θ`{.Agda} be an ordinal internal cardinal with `κ ∈ᵗ θ`{.Agda}, which `CardAboveL`{.Agda} provides. The module `Reduce`{.Agda} below turns this into a least cardinal above `κ`{.Agda}. The search space is the small presentation of the ordinal `sucV (θ .fst)`{.Agda}. Its indices stand for the ordinals up to `θ`{.Agda}, and `θ`{.Agda} itself is among them, so the family of candidates is nonempty. The strict well-order of this presentation by membership lets the search find the least candidate.
 
 The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `byCases`{.Agda} of internal excluded middle one level up, and null resizing is what lets us use it.
 <!--zh-->
 ## 更大的内部基数存在
 
-设 `κ`{.Agda} 是无穷的序数内部基数，设 `θ`{.Agda} 是满足 `κ ∈ᵗ θ`{.Agda} 的序数内部基数，它由 `CardAboveL`{.Agda} 提供。下面的模块 `Reduce`{.Agda} 把它化为 `κ`{.Agda} 之上的最小基数。搜索空间是序数 `sucV (θ .fst)`{.Agda} 的小呈现。它的索引代表不超过 `θ`{.Agda} 的序数，`θ`{.Agda} 本身也在其中，所以候选族非空。这个呈现按成员关系构成的严格良序，让搜索得以找到最小的候选。
+设 `κ`{.Agda} 是可构造序数，设 `θ`{.Agda} 是满足 `κ ∈ᵗ θ`{.Agda} 的序数内部基数，它由 `CardAboveL`{.Agda} 提供。下面的模块 `Reduce`{.Agda} 把它化为 `κ`{.Agda} 之上的最小基数。搜索空间是序数 `sucV (θ .fst)`{.Agda} 的小呈现。它的索引代表不超过 `θ`{.Agda} 的序数，`θ`{.Agda} 本身也在其中，所以候选族非空。这个呈现按成员关系构成的严格良序，让搜索得以找到最小的候选。
 
 最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是高一级内部排中律的推论 `byCases`{.Agda}，而零化命题降级使我们能够使用它。
 <!--ja-->
 ## より大きい内部の基数が存在する
 
-`κ`{.Agda} を無限な順序数の内部の基数とし、`θ`{.Agda} を `κ ∈ᵗ θ`{.Agda} を満たす順序数の内部の基数とする。これは `CardAboveL`{.Agda} が与える。以下のモジュール `Reduce`{.Agda} は、これを `κ`{.Agda} より上の最小の基数に変える。探索空間は順序数 `sucV (θ .fst)`{.Agda} の小さな提示である。その添字は `θ`{.Agda} までの順序数を表し、`θ`{.Agda} 自身もその中にあるので、候補の族は空でない。この提示の帰属による狭義の整列順序が、最小の候補の探索を可能にする。
+`κ`{.Agda} を構成可能な順序数とし、`θ`{.Agda} を `κ ∈ᵗ θ`{.Agda} を満たす順序数の内部の基数とする。これは `CardAboveL`{.Agda} が与える。以下のモジュール `Reduce`{.Agda} は、これを `κ`{.Agda} より上の最小の基数に変える。探索空間は順序数 `sucV (θ .fst)`{.Agda} の小さな提示である。その添字は `θ`{.Agda} までの順序数を表し、`θ`{.Agda} 自身もその中にあるので、候補の族は空でない。この提示の帰属による狭義の整列順序が、最小の候補の探索を可能にする。
 
 最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが一つ上のレベルの内部排中律の系 `byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
 <!--/-->
@@ -570,16 +569,16 @@ Finally, the membership of `c`{.Agda} in `δ`{.Agda} is converted into the stric
 </details>
 
 <!--en-->
-**Theorem** (`succCardExists`{.Agda}) Every infinite ordinal internal cardinal `κ`{.Agda} has a successor cardinal, in the sense of the sheaf existential. The chapter on larger cardinals gives `CardAboveL`{.Agda}, a sheaf existential of a cardinal `θ`{.Agda} above `κ`{.Agda}. It supplies no leastness and chooses no `θ`{.Agda}, so we work in each local branch with `bind♯`{.Agda}, and the result remains under the sheaf existential.
+**Theorem** (`succCardExists`{.Agda}) Every constructible ordinal `κ`{.Agda} has a successor cardinal, in the sense of the sheaf existential. The chapter on larger cardinals gives `CardAboveL`{.Agda}, a sheaf existential of a cardinal `θ`{.Agda} above `κ`{.Agda}. It supplies no leastness and chooses no `θ`{.Agda}, so we work in each local branch with `bind♯`{.Agda}, and the result remains under the sheaf existential.
 <!--zh-->
-**定理** (`succCardExists`{.Agda}) 每个无穷的序数内部基数 `κ`{.Agda} 在层化存在量化的意义下都有后继基数。关于更大基数的章节给出 `CardAboveL`{.Agda}，即 `κ`{.Agda} 之上某个基数 `θ`{.Agda} 的层化存在量化。它不提供最小性，也不选取 `θ`{.Agda}，所以我们用 `bind♯`{.Agda} 在每个局部分支中工作，结果仍然在层化存在量化之下。
+**定理** (`succCardExists`{.Agda}) 每个可构造序数 `κ`{.Agda} 在层化存在量化的意义下都有后继基数。关于更大基数的章节给出 `CardAboveL`{.Agda}，即 `κ`{.Agda} 之上某个基数 `θ`{.Agda} 的层化存在量化。它不提供最小性，也不选取 `θ`{.Agda}，所以我们用 `bind♯`{.Agda} 在每个局部分支中工作，结果仍然在层化存在量化之下。
 <!--ja-->
-**定理** (`succCardExists`{.Agda}) 無限な順序数の内部の基数 `κ`{.Agda} はすべて、層化存在量化の意味で後続基数をもつ。より大きい基数の章は `CardAboveL`{.Agda}、すなわち `κ`{.Agda} の上にある基数 `θ`{.Agda} の層化存在量化を与える。これは最小性を与えず `θ`{.Agda} も選ばないので、`bind♯`{.Agda} によって各局所的な分岐で議論し、結果は層化存在量化の下にとどまる。
+**定理** (`succCardExists`{.Agda}) 構成可能な順序数 `κ`{.Agda} はすべて、層化存在量化の意味で後続基数をもつ。より大きい基数の章は `CardAboveL`{.Agda}、すなわち `κ`{.Agda} の上にある基数 `θ`{.Agda} の層化存在量化を与える。これは最小性を与えず `θ`{.Agda} も選ばないので、`bind♯`{.Agda} によって各局所的な分岐で議論し、結果は層化存在量化の下にとどまる。
 <!--/-->
 
 ```agda
 succCardExists : SuccCardExists
-succCardExists κ oκ cκ κ∉ω = bind♯ (CardAboveL κ oκ) build
+succCardExists κ oκ = bind♯ (CardAboveL κ oκ) build
   where
 ```
 
@@ -1011,7 +1010,7 @@ gch-from-internal-bill :
 ```agda
 gch-from-internal-bill zf scc ibs sip κ ordκ cardκ κ∉ω =
 
-  map♯ step (succCardExists κ ordκ cardκ κ∉ω)
+  map♯ step (succCardExists κ ordκ)
   where
   open ModelL.isZFModel zf using ( 𝒫 )
 ```
@@ -1058,13 +1057,13 @@ The injection `pis`{.Agda} is the lemma `power-into-succ`{.Agda}.
 <!--en-->
 ## Recap
 
-The chapter proved `SuccCardExists`{.Agda}: above an infinite ordinal internal cardinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and the least cardinal above `κ`{.Agda} is found among the members of the successor of `θ`{.Agda} by a search in a small well-ordered presentation. The search uses internal excluded middle one level up through `Classical.byCases nr`{.Agda}, which is where null resizing enters this chapter directly. The remaining ingredients are the landing of the power set in the stage `Lset δ`{.Agda} and its coded injection into `δ`{.Agda}, and `gch-from-internal-bill`{.Agda} combines them with the conditional reverse comparison to obtain `GCHStatement`{.Agda}. Thus the generalized continuum hypothesis for the constructible universe is reduced to the three internal estimates `StageCountedCoded`{.Agda}, `InternalBoundedSubset`{.Agda} and `SuccIntoPower`{.Agda}.
+The chapter proved `SuccCardExists`{.Agda}: above a constructible ordinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and the least cardinal above `κ`{.Agda} is found among the members of the successor of `θ`{.Agda} by a search in a small well-ordered presentation. The search uses internal excluded middle one level up through `Classical.byCases nr`{.Agda}, which is where null resizing enters this chapter directly. The remaining ingredients are the landing of the power set in the stage `Lset δ`{.Agda} and its coded injection into `δ`{.Agda}, and `gch-from-internal-bill`{.Agda} combines them with the conditional reverse comparison to obtain `GCHStatement`{.Agda}. Thus the generalized continuum hypothesis for the constructible universe is reduced to the three internal estimates `StageCountedCoded`{.Agda}, `InternalBoundedSubset`{.Agda} and `SuccIntoPower`{.Agda}.
 <!--zh-->
 ## 回顾
 
-本章证明了 `SuccCardExists`{.Agda}：在无穷的序数内部基数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，`κ`{.Agda} 之上的最小基数，是在 `θ`{.Agda} 的后继的元素之中，通过对一个小的良序呈现的搜索找到的。搜索通过 `Classical.byCases nr`{.Agda} 使用高一级的内部排中律，本章正是在这里直接用到零化命题降级。其余的材料是幂集落在层 `Lset δ`{.Agda} 中，以及它到 `δ`{.Agda} 的编码单射，`gch-from-internal-bill`{.Agda} 把它们与条件性的反向比较结合起来，得到 `GCHStatement`{.Agda}。因此可构造宇宙的广义连续统假设归结为三条内部估计：`StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda} 与 `SuccIntoPower`{.Agda}。
+本章证明了 `SuccCardExists`{.Agda}：在可构造序数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，`κ`{.Agda} 之上的最小基数，是在 `θ`{.Agda} 的后继的元素之中，通过对一个小的良序呈现的搜索找到的。搜索通过 `Classical.byCases nr`{.Agda} 使用高一级的内部排中律，本章正是在这里直接用到零化命题降级。其余的材料是幂集落在层 `Lset δ`{.Agda} 中，以及它到 `δ`{.Agda} 的编码单射，`gch-from-internal-bill`{.Agda} 把它们与条件性的反向比较结合起来，得到 `GCHStatement`{.Agda}。因此可构造宇宙的广义连续统假设归结为三条内部估计：`StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda} 与 `SuccIntoPower`{.Agda}。
 <!--ja-->
 ## まとめ
 
-本章は `SuccCardExists`{.Agda} を証明した。無限な順序数の内部の基数 `κ`{.Agda} の上には基数 `θ`{.Agda} があり、`κ`{.Agda} より上の最小の基数は、`θ`{.Agda} の後者の要素の中から、小さな整列された提示での探索によって見つかる。探索は `Classical.byCases nr`{.Agda} を通して一つ上のレベルの内部排中律を使い、本章が零化命題リサイズを直接使うのはここである。残る材料は、冪集合が段階 `Lset δ`{.Agda} に着地することと、その `δ`{.Agda} への符号化された単射であり、`gch-from-internal-bill`{.Agda} がそれらを条件つきの逆向きの比較と組み合わせて `GCHStatement`{.Agda} を得る。したがって、構成可能宇宙の一般連続体仮説は三つの内部評価 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda}、`SuccIntoPower`{.Agda} に帰着する。
+本章は `SuccCardExists`{.Agda} を証明した。構成可能な順序数 `κ`{.Agda} の上には基数 `θ`{.Agda} があり、`κ`{.Agda} より上の最小の基数は、`θ`{.Agda} の後者の要素の中から、小さな整列された提示での探索によって見つかる。探索は `Classical.byCases nr`{.Agda} を通して一つ上のレベルの内部排中律を使い、本章が零化命題リサイズを直接使うのはここである。残る材料は、冪集合が段階 `Lset δ`{.Agda} に着地することと、その `δ`{.Agda} への符号化された単射であり、`gch-from-internal-bill`{.Agda} がそれらを条件つきの逆向きの比較と組み合わせて `GCHStatement`{.Agda} を得る。したがって、構成可能宇宙の一般連続体仮説は三つの内部評価 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda}、`SuccIntoPower`{.Agda} に帰着する。
 <!--/-->

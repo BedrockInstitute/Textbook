@@ -2146,5 +2146,5 @@ The square law needs `μ`{.Agda} to be infinite, that is, not a member of `ω`{.
 
 ```agda
       μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-      μ∉ω h = no-fin α μ oα α∉ω oμ h α↪μ
+      μ∉ω h = no-fin α μ oα α∉ω h α↪μ
 ```
